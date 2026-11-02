@@ -1022,8 +1022,6 @@ void CWndGuildCtrlEx::OnDraw( C2DRender* p2DRender )
 		__MESSENGER_PLAYER stPlayer = *(iter);
 		
 		// Draw Channel Icon
-		//if( stPlayer.m_nChannel != 100 && stPlayer.m_nChannel > 0 && stPlayer.m_nChannel < 11)
-		//	pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( 12, pt.y ), 34 + stPlayer.m_nChannel - 1, &pVertices, WNDCOLOR_WHITE );
 
 		if( stPlayer.m_nChannel != 100 && stPlayer.m_nChannel > 0 && stPlayer.m_nChannel < 11)
 		{
@@ -1200,7 +1198,6 @@ void CWndGuildCtrlEx::OnLButtonDblClk( UINT nFlags, CPoint point )
 		else
 		{
 			CString szMessage;
-//			if( dwState == FRS_OFFLINE )
 				szMessage = prj.GetText( TID_GAME_NOTLOGIN );                               //"??? is not connected";
 
 			g_WndMng.PutString( szMessage, NULL, prj.GetTextColor(TID_GAME_NOTLOGIN) );		
@@ -1876,10 +1873,7 @@ int CWndCampus::GetDiscipleDrawCount( void ) const
 //-----------------------------------------------------------------------------
 __MESSENGER_PLAYER* CWndCampus::GetSelectedDiscipleID( int nSelectedNumber )
 {
-//	vector < __MESSENGER_PLAYER >::iterator iter = m_vDisciplePlayer.begin();
-//	iter += nSelectedNumber;
 	//	BEGINTEST100113	??????????
-//	return	( ( __MESSENGER_PLAYER* )( &iter ) );
 	if( nSelectedNumber >= (int)( m_vDisciplePlayer.size() ) || nSelectedNumber < 0 )	//gmpbigsun: with => || nSelectedNumber < 0 )
 		return NULL;
 	return	&m_vDisciplePlayer[nSelectedNumber];

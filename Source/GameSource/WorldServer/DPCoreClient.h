@@ -68,11 +68,8 @@ public:
 	void	SendPlayMusic( DWORD dwWorldID, u_long idmusic );
 	void	SendPlaySound( DWORD dwWorldID, u_long idsound );
 // #ifdef __LAYER_1015
-// 	void	SendSummonPlayer( u_long idOperator, DWORD dwWorldID, const D3DXVECTOR3 & vPos, u_long idPlayer, int nLayer );
 // #else	// __LAYER_1015
-// 	void	SendSummonPlayer( u_long idOperator, DWORD dwWorldID, const D3DXVECTOR3 & vPos, u_long idPlayer );
 // #endif	// __LAYER_1015
-//	void	SendTeleportPlayer( u_long idOperator, u_long idPlayer );
 	void	SendKillPlayer( u_long idOperator, u_long idPlayer );
 	void	SendGetPlayerAddr( u_long idOperator, u_long idPlayer );
 	void	SendGetPlayerCount( u_long idOperator );
@@ -95,7 +92,6 @@ public:
 
 	void	SendSeasonEffectByGM( const bool effect );
 
-//	void	SendSetPointParam( CMover* pMover, int nParam, int nVal );
 	void	SendGuildCombatState( int nState );
 	void	SendGCRemoveParty( u_long uidPartyid, u_long uidPlayer );
 // 	void	SendGCAddParty( u_long idLeader, LONG nLeaderLevel, LONG nLeaderJob, DWORD dwLSex, 
@@ -226,7 +222,6 @@ protected:
 	void	OnPing( CAr & ar, DPID, DPID, OBJID );
 
 //private:
-	//void	onStart_PeriodRepetitionAlarm();
 
 };
 

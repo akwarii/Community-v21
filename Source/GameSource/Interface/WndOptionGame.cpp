@@ -281,7 +281,6 @@ BOOL CWndOptionGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		{
 			CWndGuideSystem* pWndGuide = NULL;
 			pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
-			//pWndGuide->SetVisible(FALSE);
 			pWndGuide->m_wndGuideText->SetVisible(FALSE);
 			*g_Option.m_pGuide = 2;
 		}

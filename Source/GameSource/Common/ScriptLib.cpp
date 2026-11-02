@@ -520,7 +520,6 @@ int APIENTRY  MonHuntStartParty( NPCDIALOG_INFO*  pInfo, int nQuest, int nState,
 				}
 
 				// Players who were already inside... whose party broke... are summoned to town...
-//				g_xWSUserManager->ReplaceWorldArea( pProp->dwWorldId, WI_WORLD_MADRIGAL, 6968.0f, 3328.8f, 0.5f, FALSE );				
 				// Delete for now
 				pProcessor->RemoveAllDynamicObj( pProp );
 				
@@ -967,9 +966,6 @@ int APIENTRY EquipItem( NPCDIALOG_INFO* pInfo, DWORD dwID )
 			}
 
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "Q";
-			//aLogItem.SendName = pUser->GetName();
-			//aLogItem.RecvName = "QUEST";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "Q" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "QUEST" );
@@ -1372,7 +1368,6 @@ void Get2Tkn( CScript *pScript )
 // User-defined functions 
 ////////////////////////////////
 
-// SayName(int nId,int nNameId,LPCTSTR lpszStr,...);
 int SayName( CScript *pScript )
 {
 	int array[32], v1,v2, i = 0;
@@ -1401,7 +1396,6 @@ int SayName( CScript *pScript )
 	return 1;
 }
 // When sending a dialogue message from server to client 
-// Speak(int nId,LPCTSTR lpszStr,...);
 int Speak( CScript *pScript )
 {
 	int array[32], v1, i = 0;
@@ -1428,7 +1422,6 @@ int Speak( CScript *pScript )
 }
 
 // When sending a dialogue message from server to client 
-// SpeakName(int nId,int nNameId,LPCTSTR lpszStr,...);
 int SpeakName( CScript *pScript )
 {
 	int array[32], v1,v2, i = 0;
@@ -1710,7 +1703,6 @@ int EndQuest( CScript* pScript )
 	return __EndQuest( pScript->GetPcId(), v1, FALSE );
 }
 
-// void AddQuestKey( int nQuest_szTitle, LPCTSTR lpKey, int nParam );
 int AddQuestKey( CScript* pScript )
 {
 	int nParam = 0;
@@ -1756,7 +1748,6 @@ int AddQuestKey( CScript* pScript )
 
 	return __AddQuestKey( pScript->GetPcId(), nQuest, strKey, nParam );
 }
-// SysMessage( int nLeft, int nTop, int nTight, int nBottom, LPCTSTR lpszMessage );
 int SysMessage( CScript* pScript )
 {
 	CRect rect;
@@ -1841,7 +1832,6 @@ int CreateChar( CScript* pScript )
 		// The same key is present. Not allowed until it is removed.
 		return FALSE;
 	}
-	//CWorld* pWorld = g_WorldMng.GetWorld( globalArray[1] );
 	MoverProp* pMoverProp = prj.GetMoverProp( nMoverIdx );
 	if( pMoverProp && pMoverProp->dwID != 0 )
 	{
@@ -1869,7 +1859,6 @@ int CreateChar( CScript* pScript )
 	}
 	return TRUE;
 }    
-// RemoveMover( int nMoverId );
 int RemoveMover( CScript* pScript )
 {
 	BOOL bResult = FALSE;
@@ -2299,7 +2288,6 @@ int MonHuntStartParty( CScript* pScript )
 				}
 
 				// Players who were already inside... whose party broke... are summoned to town...
-//				g_xWSUserManager->ReplaceWorldArea( pProp->dwWorldId, WI_WORLD_MADRIGAL, 6968.0f, 3328.8f, 0.5f, FALSE );				
 
 				BOOL bSuccess = FALSE;
 

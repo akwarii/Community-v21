@@ -68,7 +68,6 @@ CRespawnInfo::CRespawnInfo( const CRespawnInfo & ri )
 	m_nActiveAttackNum = ri.m_nActiveAttackNum;
 	memcpy_s( &m_CtrlElem, sizeof( m_CtrlElem ), &ri.m_CtrlElem, sizeof( m_CtrlElem ) );
 	m_cbRespawn	= (u_short)( m_cb );
-//	m_uTime		/= 2;	
 	m_bHalf		= FALSE;
 #ifdef __S1108_BACK_END_SYSTEM
 	m_nMaxcb = ri.m_nMaxcb;
@@ -116,7 +115,6 @@ BOOL CRespawnInfo::GenResPoint( CWorld* pWorld )
 		if( nSize >= MAX_RESPOINT_PER_REGION )
 			break;
 	}
-//	FLTRACE_LOG( PROGRAM_NAME, _T( "nFail=%d" ), nFail );
 	return TRUE;
 }
 #endif	// __RES0807
@@ -194,7 +192,6 @@ CRespawnInfo& CRespawnInfo::operator=( const CRespawnInfo & ri )
 	memcpy_s( &m_CtrlElem, sizeof( m_CtrlElem ), &ri.m_CtrlElem, sizeof( m_CtrlElem ) );
 
 	m_cbRespawn	= (u_short)( m_cb );
-//	m_uTime		/= 2;	
 	m_bHalf		= FALSE;
 
 #ifdef __S1108_BACK_END_SYSTEM
@@ -665,7 +662,6 @@ lbl_retry:
 					else
 					{
 						uRespawned++;
-//					InterlockedDecrement( &pi->m_cb );
 #ifdef __S1108_BACK_END_SYSTEM
 						InterlockedIncrement( &pi->m_cb );
 #else // __S1108_BACK_END_SYSTEM

@@ -15,8 +15,6 @@ public:
 	CWndShortcut();
 	~CWndShortcut();
 
-	//BOOL Create(LPCTSTR lpszCaption,DWORD dwStyle,const RECT& rect,CWndBase* pParentWnd,UINT nID,CSprPack* pSprPack,int nSprIdx,int nColorTable = 0);
-	//BOOL Create(LPCTSTR lpszCaption,DWORD dwStyle,const RECT& rect,CWndBase* pParentWnd,UINT nID);// { return Create(lpszCaption,dwStyle,rect,pParentWnd,nID,NULL,0); }
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	BOOL Process();
 	virtual	void PaintFrame( C2DRender* p2DRender );
@@ -39,8 +37,6 @@ public:
 	void SetState(BOOL bHighlight); // Sets the highlighting state of a button control
 	int  GetCheck() const; // Retrieves the check state of a button control.
 	void SetCheck(int nCheck); // Sets the check state of a button control.
-	//UINT GetButtonStyle() const; // Retrieves information about the button control style.
-	//void SetButtonStyle(UINT nStyle, BOOL bRedraw = TRUE); // Changes the style of a button.
 	void SetString(CString strSndEffect); 
 	BOOL IsHighLight() { return m_bHighLight; }
 	void SetFontColor     (DWORD dwColor) { m_nFontColor      = (DWORD)dwColor; }

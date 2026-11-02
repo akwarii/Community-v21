@@ -423,8 +423,6 @@ void CWndText::OnDraw( C2DRender* p2DRender )
 				iter = next;
 			}
 		}
-		 //m_ptCaret = ptCaret; 
-		 //m_timerCaret.Reset(); 
 	}
 	else
 	{
@@ -614,7 +612,6 @@ LONG CWndText::GetOffset(CPoint point)
 			//gmpbigsun( 20100818 ) : If pt.x is negative, it is calculated as next-begin even though the mouse is actually further ahead.
 			// It must be converted to an absolute value to get the correct result.
 			 int absX = abs( pt.x );
-			//if(pt.x-dwBegin < (dwBegin+size.cx)-pt.x)
 			if(absX-dwBegin < (dwBegin+size.cx)-absX)		//#9849
 				return iter-begin;
 			else 
@@ -679,7 +676,6 @@ void CWndText::OnRButtonUp(UINT nFlags, CPoint point)
 
 BOOL CWndText::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 { 
-//	m_wndMenu.SetVisible( FALSE );
 	return CWndBase::OnChildNotify( message, nID, pLResult ); 
 } 
 
@@ -704,7 +700,6 @@ BOOL CWndText::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 } 
 void CWndText::OnMouseMove(UINT nFlags, CPoint point)
 {
-	//return;
 	if(m_bLButtonDown == TRUE)
 	{
 		m_string.ClearStyle( ESSTY_BLOCK );

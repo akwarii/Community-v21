@@ -141,7 +141,6 @@ namespace	election
 {
 	int	AddDepositRequirements( FLWSUser* pUser, __int64 iTotal, __int64 & iDeposit )
 	{
-//		if( !pUser->IsMaster() && !pUser->IsHero() )
 		if( pUser->GetLegendChar() <= LEGEND_CLASS_NORMAL )
 		{
 			return TID_GAME_ELECTION_ADD_DEPOSIT_E001;	// "Only Hero and Master grade characters can bid for lord candidacy."
@@ -162,7 +161,6 @@ namespace	election
 
 		iDeposit	= iTotal - iOld;
 		if( iDeposit > INT_MAX || iDeposit < 0 || pUser->CheckUserGold( ( int ) iDeposit, false ) == false )		//Valid range : 0 <= iDeposit <= INT_MAX 
-		//		if( iDeposit > INT_MAX || pUser->GetGold() < static_cast<int>( iDeposit ) )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "Check_ - \tPenya:[%I64d]" ), iDeposit );
 			return TID_GAME_ELECTION_ADD_DEPOSIT_E002;	// "The bid amount is insufficient."
@@ -185,7 +183,6 @@ namespace	election
 
 			if( lstrlen( pCandidate->GetPledge() ) > 0 )
 			{
-//				if( pUser->GetGold() < CCandidate::nSetPledgeCost )
 				if( pUser->CheckUserGold( CCandidate::nSetPledgeCost, false ) == false )
 				{
 					return TID_GAME_ELECTION_SET_PLEDGE_E002;

@@ -3933,18 +3933,7 @@ PFN GetFunction( const char* szFunction )
 extern LPCTSTR GetDialogText( DWORD dwText );	// NpcScript.cpp 
 
 //int CNpcScript::GetVal()
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			return pTable->GetVal( m_pInfo );
-//		}
-//	}
 //
-//	return 0;
-//}
 
 int CNpcScript::GetSrcId()
 {
@@ -4164,7 +4153,6 @@ int CNpcScript::GetGuildQuestState( int nQuest )
 	return 0;
 }
 
-// if( IsWormonServer() == TRUE )
 int CNpcScript::IsWormonServer() 
 {
 	if( m_pInfo != NULL )
@@ -4179,7 +4167,6 @@ int CNpcScript::IsWormonServer()
 	return 0;
 }
 
-// if( MonHuntStart( QUEST_WARMON_LV1, QS_BEGIN, QS_END, 1 ) == FALSE )
 int CNpcScript::MonHuntStart(int nQuest, int nState, int nState2, int n )   
 {
 	if( m_pInfo != NULL )
@@ -4194,7 +4181,6 @@ int CNpcScript::MonHuntStart(int nQuest, int nState, int nState2, int n )
 	return 0;
 }
 
-// if( MonHuntStartParty( QUEST_BOSS_LV1, QS_BEGIN, QS_END, 1 ) == TRUE )
 int CNpcScript::MonHuntStartParty(int nQuest, int nState, int nState2, int n ) 
 {
 	if( m_pInfo != NULL )
@@ -4211,31 +4197,10 @@ int CNpcScript::MonHuntStartParty(int nQuest, int nState, int nState2, int n )
 
 // DropQuestItem( II_SYS_SYS_QUE_HEROTALE01, 1000 );	,	
 //void CNpcScript::DropQuestItem( DWORD dwID, DWORD dwProb )  
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			pTable->DropQuestItem( m_pInfo, dwID, dwProb );
-//		}
-//	}
-//}
 
 // ExpQuestEffect(NPCDIALOG_INFO* pInfo, DWORD dwID, BOOL bNPC )
 //void CNpcScript::ExpQuestEffect( DWORD dwID, BOOL bNPC ) 	
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			pTable->ExpQuestEffect( m_pInfo, dwID, bNPC );
-//		}
-//	}
-//}
 
-// RemoveItem( II_SYS_SYS_QUE_SBURUDENGTOOTH, 10 );	
 void CNpcScript::RemoveItem(DWORD dwID, int nCount )	
 {
 	if( m_pInfo != NULL )
@@ -4248,20 +4213,8 @@ void CNpcScript::RemoveItem(DWORD dwID, int nCount )
 	}
 }
 
-// if( GetLocalEventState(0) == 1 ) 
 //int CNpcScript::GetLocalEventState( int nEvent ) 
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			return pTable->GetLocalEventState( m_pInfo, nEvent );
-//		}
-//	}
 //
-//	return 0;
-//}
 
 void CNpcScript::InitStat()
 {
@@ -4276,52 +4229,12 @@ void CNpcScript::InitStat()
 }
 
 //void CNpcScript::InitStr()
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			pTable->InitStr( m_pInfo );
-//		}
-//	}
-//}
 
 //void CNpcScript::InitSta()
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			pTable->InitSta( m_pInfo );
-//		}
-//	}
-//}
 
 //void CNpcScript::InitDex()
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			pTable->InitDex( m_pInfo );
-//		}
-//	}
-//}
 //
 //void CNpcScript::InitInt()
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			pTable->InitInt( m_pInfo );
-//		}
-//	}
-//}
  
 // GetItemNum(II_SYS_SYS_QUE_BOMBTIMER) >= 5
 int  CNpcScript::GetItemNum( DWORD dwID )        
@@ -4338,7 +4251,6 @@ int  CNpcScript::GetItemNum( DWORD dwID )
 	return 0;
 }
 
-// RemoveAllItem( II_SYS_SYS_QUE_HEROLIFE01 );
 void CNpcScript::RemoveAllItem( DWORD dwID )     
 {
 	if( m_pInfo != NULL )
@@ -4350,7 +4262,6 @@ void CNpcScript::RemoveAllItem( DWORD dwID )
 		}
 	}
 }
-// ChangeJob( 10 );
 void CNpcScript::ChangeJob(int nJob )  	
 {
 	if( m_pInfo != NULL )
@@ -4362,52 +4273,16 @@ void CNpcScript::ChangeJob(int nJob )
 		}
 	}
 }
-// if( GetPlayerSex() == 0)
 //int CNpcScript::GetPlayerSex()      
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			return pTable->GetPlayerSex( m_pInfo );
-//		}
-//	}
 //
-//	return 0;
-//}
-//EquipItem( II_ARM_S_CLO_CLO_SYSCLOAK03 );
 //void CNpcScript::EquipItem( DWORD dwID )  
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			pTable->EquipItem( m_pInfo, dwID );
-//		}
-//	}
-//}
 
 //int CNpcScript::IsPlayerSkillPoint() 
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			return pTable->IsPlayerSkillPoint( m_pInfo );
-//		}
-//	}
 //
-//	return 0;
-//}
 
 // /SetScriptTimer( 15 );
 //void CNpcScript::SetScriptTimer(int /*nTimer*/)   
-//{
 //// do nothing
-//}
 
 
 void CNpcScript::AddKey( DWORD szWord )           
@@ -4429,79 +4304,16 @@ void CNpcScript::AddKey( DWORD szWord )
 }
 
 //void CNpcScript::AddKey( DWORD szWord, DWORD szKey )           
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			LPCTSTR lpszWord = GetDialogText( szWord );
-//			LPCTSTR lpszKey = GetDialogText( szKey );
-//			if( lpszWord == NULL || lpszKey == NULL )
-//			{
-//				return;
-//			}
 //
-//			pTable->AddKey( m_pInfo, lpszWord, lpszKey, 0 );
-//		}
-//	}
-//}
 //
 //void CNpcScript::AddKey( DWORD szWord , DWORD szKey, int nParam )          
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			LPCTSTR lpszWord = GetDialogText( szWord );
-//			LPCTSTR lpszKey = GetDialogText( szKey );
-//			if( lpszWord == NULL || lpszKey == NULL )
-//			{
-//				return;
-//			}
 //
-//			pTable->AddKey( m_pInfo, lpszWord, lpszKey, nParam );
-//		}
-//	}
-//}
 
 //void CNpcScript::AddAnswer( DWORD szWord, DWORD szKey, int n )          
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			LPCTSTR lpszWord = GetDialogText( szWord );
-//			LPCTSTR lpszKey = GetDialogText( szKey );
-//			if( lpszWord == NULL || lpszKey == NULL )
-//			{
-//				return;
-//			}
 //
-//			pTable->AddAnswer( m_pInfo, lpszWord, lpszKey, n );
-//		}
-//	}
-//}
 //
 //void CNpcScript::AddAnswer( DWORD szWord )  
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			LPCTSTR lpszWord = GetDialogText( szWord );
-//			if( lpszWord == NULL )
-//			{
-//				return;
-//			}
 //
-//			pTable->AddAnswer( m_pInfo, lpszWord, "", 0 );
-//		}
-//	}
-//}
 
 void CNpcScript::RemoveKey(DWORD szKey )  // RemoveKey( "Decanes" );
 {
@@ -4522,26 +4334,12 @@ void CNpcScript::RemoveKey(DWORD szKey )  // RemoveKey( "Decanes" );
 }
 //
 //void CNpcScript::RemoveAllKey()
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			pTable->RemoveAllKey( m_pInfo );
-//		}
-//	}
-//}
 
 //void CNpcScript::SetMark()
-//{
 //	// do nothing
-//}
 //
 //void CNpcScript::GoMark()
-//{
 //	// do nothing
-//}
 
 int CNpcScript::IsParty()
 {
@@ -4586,18 +4384,7 @@ int CNpcScript::GetPartyNum()
 }
 
 //int CNpcScript::GetPartyLevel()
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			return pTable->GetPartyLevel( m_pInfo );
-//		}
-//	}
 //
-//	return 0;
-//}
 
 int CNpcScript::IsPartyGuild() // IsPartyGuild() == 2
 {
@@ -4654,16 +4441,6 @@ void CNpcScript::CreateGuild()
 }
 
 //void CNpcScript::DestroyGuild()
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			pTable->DestroyGuild( m_pInfo );
-//		}
-//	}
-//}
 
 void CNpcScript::PlaySound( DWORD szSound ) // PlaySound( "vocNpc-open1.wav" );
 {
@@ -4684,97 +4461,20 @@ void CNpcScript::PlaySound( DWORD szSound ) // PlaySound( "vocNpc-open1.wav" );
 }
 
 //int CNpcScript::GetLang()
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			return pTable->GetLang( m_pInfo );
-//		}
-//	}
 //
-//	return -1;
-//}
 
-//void CNpcScript::Run( DWORD szKey, int n ) // Run("Key_End", 0);	          
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			LPCTSTR lpszKey = GetDialogText( szKey );
-//			if( lpszKey == NULL )
-//			{
-//				return;
-//			}
 //
-//			pTable->Run( m_pInfo, lpszKey, n );
-//		}
-//	}
-//}
 
 //int CNpcScript::GetQuestId() // if( GetQuestId() == 500 )
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			return pTable->GetQuestId( m_pInfo );
-//		}
-//	}
 //
-//	return 0;
-//}
 
-// BeginQuest( QUEST2_HEROWAY );
 //void CNpcScript::BeginQuest( int nQuest ) 
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			pTable->BeginQuest( m_pInfo, nQuest );
-//		}
-//	}
-//}
 
-// EndQuest( QUEST2_HEROMIND );
 //void CNpcScript::EndQuest( int nQuest ) 
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			pTable->EndQuest( m_pInfo, nQuest );
-//		}
-//	}
-//}
 
-// AddQuestKey( GetQuestId(), "Quest1_Begin" );
 //void CNpcScript::AddQuestKey( int nQuest, DWORD szKey )   
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			LPCTSTR lpszKey = GetDialogText( szKey );
-//			if( lpszKey == NULL )
-//			{
-//				return;
-//			}
 //
-//			pTable->AddQuestKey( m_pInfo, nQuest, lpszKey );
-//		}
-//	}
-//}
 
-// SayQuest( QUEST_HERORAN_TRN1, QSAY_EXTRA01 );
 void CNpcScript::SayQuest( int nQuest, int nDialog ) 
 {
 	if( m_pInfo != NULL )
@@ -4787,7 +4487,6 @@ void CNpcScript::SayQuest( int nQuest, int nDialog )
 	}
 }
 
-// PrintSystemMessage(TID_GAME_LACKSPACE);
 void CNpcScript::PrintSystemMessage( int nID ) 
 {
 	if( m_pInfo != NULL )
@@ -4801,47 +4500,13 @@ void CNpcScript::PrintSystemMessage( int nID )
 }
 
 //int CNpcScript::GetDay()
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			return pTable->GetDay( m_pInfo );
-//		}
-//	}
 //
-//	return 0;
-//}
 
 //int CNpcScript::GetMin()
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			return pTable->GetMin( m_pInfo );
-//		}
-//	}
 //
-//	return 0;
-//}
 //int CNpcScript::GetHour()
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			return pTable->GetHour( m_pInfo );
-//		}
-//	}
 //
-//	return 0;
-//}
 
-// AddCondKey( "Father's Burden","CARGO" );
 void CNpcScript::AddCondKey( DWORD szWord, DWORD szKey )  
 {
 	if( m_pInfo != NULL )
@@ -4888,46 +4553,19 @@ void CNpcScript::LaunchQuest() // LaunchQuest();
 }
 
 //int CNpcScript::GetParam1()
-//{
 //	// do nothing
-//	return 0;
-//}
 //
 //int CNpcScript::GetParam2()
-//{
 //	// do nothing
-//	return 0;
-//}
 //
 //int CNpcScript::GetParam3()
-//{
 //	// do nothing
-//	return 0;
-//}
 //
 //int CNpcScript::GetParam4()
-//{
 //	// do nothing
-//	return 0;
-//}
 
 //void CNpcScript::Trace( DWORD szMsg )
-//{
-//	if( m_pInfo != NULL )
-//	{
-//		Functions* pTable = m_pInfo->GetFunctions();
-//		if( pTable != NULL )
-//		{
-//			LPCTSTR lpszMsg = GetDialogText( szMsg );
-//			if( lpszMsg == NULL )
-//			{
-//				return;
-//			}
 //
-//			pTable->Trace( m_pInfo, lpszMsg );
-//		}
-//	}
-//}
 
 void CNpcScript::Exit()
 {

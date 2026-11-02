@@ -41,7 +41,6 @@ CUser::CUser( DPID dpid )
 	//////////////////////////////////////////////////////////////////////////
 
 	//	mulcom	BEGIN100409	NPROTECT
-	//m_tAuth		= time( NULL );
 	m_tAuth		= time( NULL ) + AUTH_PERIOD;
 	//	mulcom	END100409	NPROTECT
 
@@ -138,30 +137,9 @@ BOOL CUserMng::AddUser( DPID dpid, CUser* pUser )
 		//////////////////////////////////////////////////////////////////////////
 		//	BEGIN100616
 
-// 		if( bResult == true )
-// 		{
-// 			char	szUserIP[MAX_USERIP];
-// 			mem_set( szUserIP, 0, sizeof(szUserIP) );
 // 
-// 			g_dpLoginSrvr.GetPlayerAddr( dpid, szUserIP );
 // 
-// 			if( strcmp( szUserIP, "59.10.106.2" ) == 0 || strcmp( szUserIP, "192.168.107.44" ) == 0 )
-// 			{
-// 				pUser->SetConnectLevel( CL_DEVELOPMENT );
-// 				pUser->SetAuth( TRUE );
-// 			}
-// 			else
-// 			{
-// 				pUser->SetConnectLevel( CL_NORMAL );
-// 			}
-// 		}
-// 		else
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "AddUser Critial Error insert falied" ) );
-// 		}
 // 
-// 		pUser->SetConnectLevel( CL_NORMAL );
-// 		pUser->SetAuth( FALSE );
 
 		//	END100616
 		//////////////////////////////////////////////////////////////////////////
@@ -187,7 +165,6 @@ BOOL CUserMng::AddUser( const char* pKey, CUser* pUser )
 	bool result = m_ac2User.insert( std::map<std::string, CUser*>::value_type( pKey, pUser ) ).second;
 	return ( result == true );
 
-//	return FALSE;
 }
 
 CUser* CUserMng::GetUser( const char* pKey )
@@ -249,7 +226,6 @@ void CUserMng::DestroyAbnormalPlayer( void )
 #else
 	DWORD t		= timeGetTime();
 	CTime time	= CTime::GetCurrentTime();
-	//CString strTime	= time.Format( "%Y/%m/%d %H:%M:%S" );
 	CMclAutoLock	Lock( m_AddRemoveLock );
 
 	for( C2User::iterator i = m_dpid2User.begin(); i != m_dpid2User.end(); ++i )
@@ -313,20 +289,6 @@ void CUserMng::CheckAll()
 						g_dpLoginSrvr.DestroyPlayer( pUser->m_dpid );
 					}
 
-// 					DWORD dwError	= pUser->m_csa.GetAuthQuery();
-// 					if( dwError == ERROR_SUCCESS )
-// 					{
-// 						pUser->m_nWrite++;
-// 						pUser->m_tAuth	= t + AUTH_PERIOD;
-// 						BEFORESEND( ar, PACKETTYPE_AUTHQUERY );
-// 						ar.Write( (void*)&pUser->m_csa.m_AuthQuery, sizeof(GG_AUTH_DATA) );
-// 						SEND( ar, &g_dpLoginSrvr, pUser->m_dpid );
-// 					}
-// 					else
-// 					{
-// 						FLERROR_LOG( PROGRAM_NAME, _T( "CSAUTH//0//%d, %d, %d//%d, %d, %d, %d" ), dwError, pUser->m_nWrite, pUser->m_nRead, pUser->m_csa.m_AuthQuery.dwIndex, pUser->m_csa.m_AuthQuery.dwValue1, pUser->m_csa.m_AuthQuery.dwValue2, pUser->m_csa.m_AuthQuery.dwValue3 );
-// 						g_dpLoginSrvr.DestroyPlayer( pUser->m_dpid );
-// 					}
 				}
 				//	END100616	WARNINGCODE
 				//////////////////////////////////////////////////////////////////////////
@@ -346,8 +308,6 @@ void CUserMng::XTrapUpdate()
 	for( C2User::iterator i = m_dpid2User.begin(); i != m_dpid2User.end(); ++i )
 	{
 		CUser* pUser	= i->second;
-	//	if( pUser->GetAuth() == FALSE )		// Check those who have been authenticated
-	//		continue;
 
 		FLXTrap_Server::GetInstance().UpdateCheckSession( g_dpLoginSrvr, pUser->m_dpid, pUser->m_XTrapSession );
 	}

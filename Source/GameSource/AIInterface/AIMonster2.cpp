@@ -1,5 +1,4 @@
 // TODO: Make the flying-type check for the target consistent in other code too.
-// g_xWSUserManager->AddDlgEmoticon( pMover, DLGEMOT_EVADE );
 // AIMSG_INIT_TARGETCLEAR
 
 #include "stdafx.h"
@@ -66,7 +65,6 @@ READ_TYPE ReadAILine( FILE* fp, char szTokens[3][64] )
 	if( szTokens[0][0] == '/' && szTokens[0][1] == '/' )
 		return READ_COMMENT;
 	
-//	printf("%s %s\n", szTokens[0], szTokens[1] );
 	return (READ_TYPE)n;
 }
 
@@ -76,7 +74,6 @@ BOOL ReadAIScriptHelper( FILE* fp )
 	char szTokens[3][64];
 	string strState;
 	int nAI = FSM_TYPE_0;
-	//int nState;
 	int nBlock = 0;
 	CFSMstate* pState = NULL;
 
@@ -104,7 +101,6 @@ BOOL ReadAIScriptHelper( FILE* fp )
 				if( memcmp( "TYPE", szTokens[0], 4 ) == 0 )
 				{
 					nAI = atoi( szTokens[1] );
-					//printf("type:%d\n", nAI);
 				}
 			}
 			else if( nBlock == 1 )
@@ -120,7 +116,6 @@ BOOL ReadAIScriptHelper( FILE* fp )
 					SAFE_DELETE( pState );
 				}
 
-				//printf("state:%s(%d)\n", szTokens[0], nState );
 			}
 			break;
 		case READ_TOKEN3:
@@ -135,7 +130,6 @@ BOOL ReadAIScriptHelper( FILE* fp )
 		}		
 	}
 
-//	return TRUE;
 }
 
 
@@ -184,9 +178,6 @@ BOOL ReadAIScript()
 	FILE *fp = FLStdFileOpen( szFullPath, "rt" );
 	if( fp == NULL )
 	{
-// 		char szMsg[80] = { 0, };
-// 		FLSPrintf( szMsg, _countof( szMsg ), "%s file not found.", szFile );
-// 		AfxMessageBox( szFile );
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
 		return FALSE;
 	}
@@ -331,10 +322,7 @@ void CAIMonster2::OnBeginState( int /*nInput*/, DWORD /*dwParam1*/, DWORD /*dwPa
 		}
 		break;
 	case AI2_IDLE:
-//		if( pMover->TryDelete_IntoIdleMode() == TRUE )
-//			return;
 
-		//m_dwReattack = GetTickCount() + xRandom( 0, 2000 );
 		m_dwReattack = GetTickCount() + 2000;
 		m_idTarget = NULL_ID;			
 		m_vTarget.x = m_vTarget.y = m_vTarget.z = 0.0f;
@@ -359,7 +347,6 @@ void CAIMonster2::OnBeginState( int /*nInput*/, DWORD /*dwParam1*/, DWORD /*dwPa
 
 		// Set the target to move to as idTarget.
 		pMover->SetDestObj( m_idTarget, m_fAttackRange, TRUE );
-		//g_xWSUserManager->AddMoverSetDestObj( pMover, m_idTarget, m_fAttackRange );
 		break;
 	case AI2_SEARCH:
 		break;
@@ -427,7 +414,6 @@ void CAIMonster2::MoveToDst( const D3DXVECTOR3& vDst )
 BOOL CAIMonster2::SelectTarget()
 {
 	CMover	*pMover = GetMover();
-//	CWorld	*pWorld = GetWorld();
 	int		nAttackFirstRange = pMover->GetProp()->m_nAttackFirstRange;
 
 	FLOAT fRadius = pMover->GetRadiusXZ();		// Radius of this
@@ -529,8 +515,6 @@ BOOL CAIMonster2::SelectTarget()
 BOOL CAIMonster2::Search()
 {
 	CMover	*pMover = GetMover();
-//	CWorld	*pWorld = GetWorld();
-//	CModelObject *pModel = (CModelObject *)pMover->GetModel();
 
 	FLOAT fRadius = pMover->GetRadiusXZ();		// Radius of this
 	FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
@@ -639,10 +623,6 @@ BOOL CAIMonster2::BeginAttack()
 	if( m_idTarget == NULL_ID )
 		return FALSE;
 
-//	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( OT_MOVER, pMover->GetIndex() );
-//	if( lpModelElem == NULL )
-//		return FALSE;
-//	if( lpModelElem->m_nMax 
 	dwMsg = OBJMSG_ATK1;
 
 	int nResult = pMover->DoAttackMelee( m_idTarget, dwMsg, dwItemID );

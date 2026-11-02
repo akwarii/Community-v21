@@ -9,7 +9,6 @@ CDialogMsg g_DialogMsg;
 
 CDialogMsg::CDialogMsg()
 {
-//	m_textArray.SetSize(7);
 	m_nLineSpace = 1;
 	m_nBeginLine =  0;
 	m_nAddLineNum = 0;
@@ -162,8 +161,6 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 	CSize size;	
 	LPCUSTOMTEXT lpCustomText;
 
-//	CD3DFont* pOldFont = p2DRender->GetFont();
-//	p2DRender->SetFont( CWndBase::m_Theme.m_pFontWndTitle );
 	
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
 	
@@ -465,7 +462,6 @@ g_ShoutChat:
 				*/
 				
 				lpCustomText->m_string.SetAlpha( nAlpha );
-//				p2DRender->TextOut_EditString( point.x, point.y, lpCustomText->m_string, 0, 0, 0 );
 				p2DRender->TextOut_EditString( (int)( x ), (int)( y ), lpCustomText->m_string, 0, 0, 0 );
 			}
 			}
@@ -562,21 +558,16 @@ g_ShoutChat:
 
 void CDialogMsg::SetLinePos(C2DRender* p2DRender,int nLinePos)
 {
-//	MakeImageString(p2DRender);
 }
 void CDialogMsg::SetRectPage(C2DRender* p2DRender,CRect rect)
 {
 	ClearAllMessage();
 	m_rectPage = rect;
-	//SetSize(rect.Height() / ( p2DRender->GetFontManager()->GetHanFontSize().cy + m_nLineSpace));
-//	MakeImageString(p2DRender);
 }
 void CDialogMsg::SetLineNum(C2DRender* p2DRender,int nLineNum)
 {
 	ClearAllMessage();
-	//rectPage = rect;
 	SetSize(nLineNum);
-//	MakeImageString(p2DRender);
 }
 void CDialogMsg::Scroll()
 {

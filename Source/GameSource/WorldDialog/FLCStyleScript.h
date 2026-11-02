@@ -8,7 +8,6 @@
 // Cannot provide variety of function arguments 
 //		( Solvable with boost::any, but the wrapped function must be called when calling the function )
 
-//class CNpcScript;
 
 enum E_OPERATION_TYPE
 {
@@ -59,7 +58,6 @@ private:
 
 	//
 	static IExecuter *					new_Arg( vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end );
-	//static IExecuter_BinaryOperation *	new_Operation( const size_t line, IExecuter & l, const string & op, IExecuter & r );
 	static FLExecuter_Function *		new_Funtion( const string & name, vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end );
 
 	//Operation 
@@ -104,11 +102,8 @@ public:
 
 //// Does nothing
 //class FLExecuter_Noop : public IExecuter
-//{
 //public:
-//	virtual int				Execute();
 //	virtual size_t			GetLine()	{			return 0;		}
-//};
 
 // Number
 class FLExecuter_Number : public IExecuter
@@ -142,8 +137,6 @@ private:
 
 
 
-//class FLExecuter_Sentence;
-//class FLExecuter_Sequence;
 class FLExecuter_If : public IExecuter
 {
 public:
@@ -293,21 +286,8 @@ private:
 
 
 //IExecuter_BinaryOperation * NewOperation( const E_OPERATION_TYPE eOperationType, IExecuter & l, const string & op, IExecuter & r )
-//{
-//	switch( eOperationType )
-//	{
 //	case LOGIC_CALC_OPERATION:
-//		return new FLExecuter_LogicCmp( l.GetLine(), l, op, r );
 //	case ARITHMETIC_COMPARE_OPERATION:
-//		return new FLExecuter_ArithmeticCmp( l.GetLine(), l, op, r );
 //	case CALC_ADD_SUB_OPERATION:
-//		return new FLExecuter_CalcAddSub( l.GetLine(), l, op, r );
 //	case CALC_MUL_DIV_OPERATION:
-//		return new FLExecuter_CalcMulDiv( l.GetLine(), l, op, r );
 //	default:
-//		{
-//			DEBUG_BREAK;
-//		}
-//		return NULL;
-//	}
-//}

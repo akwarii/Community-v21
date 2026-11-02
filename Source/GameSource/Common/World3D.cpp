@@ -148,13 +148,9 @@ void CWorld::RenderBase( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 	// Camera transform ( View transform )
 	m_pCamera->Transform( pd3dDevice, this );
 	// Mipmap settings
-	//pd3dDevice->SetSamplerState( 0, D3DSAMP_MAXMIPLEVEL, 0 );
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPFILTER, D3DTEXF_POINT );
 	float fBias=-0.0f;
-	//m_pd3dDevice->SetTextureStageState(0, D3DTSS_MAXMIPLEVEL, 2);
-	//m_pd3dDevice->SetTextureStageState(0, D3DTSS_MIPMAPLODBIAS , *((LPDWORD) (&fBias)));
 	m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPMAPLODBIAS , FtoDW(fBias));
-	//m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPMAPLODBIAS , 0 );
 
 	SetLight( TRUE ); // Terrain must always be lit.
 
@@ -181,7 +177,6 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 	if( g_Option.m_nBloom && !pWorldMap->IsRender() )
 	{
 		//	Uses RenderBase to render the texture rendered on another render target onto this.
-		// RenderBase( pd3dDevice, pFont );		// This must be run beforehand from outside.
 		
 			g_Glare.m_Src.RenderNormal( pd3dDevice );	// Paste the original game screen onto the screen
 			g_Glare.RenderGlareEffect( pd3dDevice );	// Overlay the blurred screen on top of it.
@@ -225,19 +220,14 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 		// Camera transform ( View transform )
 		m_pCamera->Transform( pd3dDevice, this );
 		// Mipmap settings
-		//pd3dDevice->SetSamplerState( 0, D3DSAMP_MAXMIPLEVEL, 0 );
 		pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPFILTER, D3DTEXF_POINT );
 		float fBias=-0.0f;
-		//m_pd3dDevice->SetTextureStageState(0, D3DTSS_MAXMIPLEVEL, 2);
-		//m_pd3dDevice->SetTextureStageState(0, D3DTSS_MIPMAPLODBIAS , *((LPDWORD) (&fBias)));
 		m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPMAPLODBIAS , FtoDW(fBias));
-		//m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPMAPLODBIAS , 0 );
 		
 		SetLight( TRUE ); // Terrain must always be lit.
 		SetFogEnable( m_pd3dDevice, m_bViewFog );
 		
 		// Render terrain
-		//m_pd3dDevice->SetRenderState( D3DRS_AMBIENT, D3DCOLOR_ARGB( 255,0,0,0) ); 
 		if( g_Option.m_nShadow < 2 ) SetStateShadowMap( m_pd3dDevice, 2, m_pCamera->m_matView );
 		RenderTerrain();
 		if( g_Option.m_nShadow < 2 ) ResetStateShadowMap( m_pd3dDevice, 2 );
@@ -271,13 +261,11 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 	}
 	
 #else
-	//RenderWater();
 
 	// Render bound box
 	RenderBoundBox();
 
 	// Render gizmo
-//	RenderGizmo();
 	RenderAxis();
 #endif
 	
@@ -298,11 +286,7 @@ int ObjSortNearToFar( const VOID* arg1, const VOID* arg2 )
     D3DXVECTOR3 vPos2 = (*(CObj**)arg2)->GetPos();
 	D3DXVECTOR3 vDir = (*(CObj**)arg1)->GetWorld()->m_pCamera->GetPos();//m_vPos2;
     
-    //FLOAT d1 = vPos1.x * vDir.x + vPos1.z * vDir.z;
-    //FLOAT d2 = vPos2.x * vDir.x + vPos2.z * vDir.z;
 
-//	FLOAT d1 =  sqrt( (vPos1.x - vDir.x ) * ( vPos1.x - vDir.x ) + ( vPos1.z - vDir.z ) * ( vPos1.z - vDir.z ) );
-//	FLOAT d2 =  sqrt( (vPos2.x - vDir.x ) * ( vPos2.x - vDir.x ) + ( vPos2.z - vDir.z ) * ( vPos2.z - vDir.z ) );
 	FLOAT d1 =  (vPos1.x - vDir.x ) * ( vPos1.x - vDir.x ) + ( vPos1.z - vDir.z ) * ( vPos1.z - vDir.z );
 	FLOAT d2 =  (vPos2.x - vDir.x ) * ( vPos2.x - vDir.x ) + ( vPos2.z - vDir.z ) * ( vPos2.z - vDir.z );
 
@@ -319,11 +303,7 @@ int ObjSortFarToNear( const VOID* arg1, const VOID* arg2 )
     D3DXVECTOR3 vPos2 = (*(CObj**)arg2)->GetPos();
 	D3DXVECTOR3 vDir = (*(CObj**)arg1)->GetWorld()->m_pCamera->GetPos();//m_vPos2;
     
-    //FLOAT d1 = vPos1.x * vDir.x + vPos1.z * vDir.z;
-    //FLOAT d2 = vPos2.x * vDir.x + vPos2.z * vDir.z;
 
-//	FLOAT d1 =  sqrt( (vPos1.x - vDir.x ) * ( vPos1.x - vDir.x ) + ( vPos1.z - vDir.z ) * ( vPos1.z - vDir.z ) );
-//	FLOAT d2 =  sqrt( (vPos2.x - vDir.x ) * ( vPos2.x - vDir.x ) + ( vPos2.z - vDir.z ) * ( vPos2.z - vDir.z ) );
 	// The actual distance is not needed, so there seems to be no need to apply sqrt.
 	// sqrt is a very slow function.
 	// Tell me if problems occur. xuzhu.
@@ -471,8 +451,6 @@ void CWorld::RenderTerrain()
 		}
 		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_DISABLE);
 		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE);
-		//m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_DISABLE);
-		//m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_DISABLE);
 		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_DISABLE);
 		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE);
 		m_pd3dDevice->SetTextureStageState( 2, D3DTSS_COLOROP,   D3DTOP_DISABLE);
@@ -484,14 +462,11 @@ void CWorld::RenderTerrain()
 extern DWORD LODLEVELRANGE3;
 void CWorld::RenderWater()
 {
-//	SetLight( m_bViewLight );		//!!gmpbigsun: This function calculates lighting.. why does it need recalculating for water?
-//	SetFogEnable( m_pd3dDevice, m_bViewFog );
 
 	if( FALSE == m_bViewWater )
 		return;
 
 	int x, z, i, j;
-//	int px,pz;
 	WorldPosToLand( m_pCamera->m_vPos, x, z );
 
 	for( i = z - m_nVisibilityLand; i <= z + m_nVisibilityLand; i++)
@@ -509,7 +484,6 @@ void CWorld::RenderWater()
 				D3DXVECTOR3 kPos = g_pPlayer->GetPos();
 				int nHeightDiff = (int)kPos.y - (int)pWH->byWaterHeight;
 				
-			//	if(m_apLand[ nOffset ]->isVisibile())
 				if( (int)LODLEVELRANGE3 > nHeightDiff )
 				{
 					m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, m_bViewLight );
@@ -711,7 +685,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 						if( m_nObjCullSize < MAX_DISPLAYOBJ )
 						{
 							if( pObj->m_pModel!=NULL && pObj->m_pModel->GetModelType() != MODELTYPE_SFX ) // kentauji edited
-//								if( pObj->m_pModel->GetModelType() != MODELTYPE_ANIMATED_BILLBOARD )
 							{
 								if( m_bCullObj )
 								{
@@ -757,15 +730,12 @@ void CWorld::RenderObject( CD3DFont* pFont )
 			m_aobjCull[ i ]->m_ppViewPtr = &m_aobjCull[ i ];			//sun! What irresponsible coding.. This one seems to be the problem when deleting objects.
 
 		m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );
-	//	SetLight( m_bViewLight );
 		::SetLight( m_bViewLight );
 		::SetFog( m_bViewFog );
 
 		// Now output objects
 		m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 		{
-			//static D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 100.0f );
-			//SetFogEnable( m_pd3dDevice, FALSE );
 			::SetTransformView( m_pCamera->m_matView );		// Call this before CModelObject::Render(). This is so it does not call pd3dDevice->GetTransform() internally.
 			::SetTransformProj( m_matProj );
 
@@ -854,13 +824,8 @@ void CWorld::RenderObject( CD3DFont* pFont )
 #else //__CSC_UPDATE_WORLD3D
 				if( m_bViewFog )
 				{
-					//m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, m_bViewFog );
-					//m_pd3dDevice->SetRenderState( D3DRS_FOGTABLEMODE,   D3DFOG_NONE );
-					//m_pd3dDevice->SetRenderState( D3DRS_FOGVERTEXMODE,  D3DFOG_LINEAR );
-					//m_pd3dDevice->SetRenderState( D3DRS_RANGEFOGENABLE, TRUE );
 					if( pObj->m_pModel->m_bSkin )	// Skinned ones
 					{
-//						m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 						vConst.w = (m_fFogEndValue - pObj->m_fDistCamera) / (m_fFogEndValue - m_fFogStartValue);
 		#ifdef __YENV
 						g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
@@ -872,17 +837,12 @@ void CWorld::RenderObject( CD3DFont* pFont )
 						{
 							SetDiffuse( 0, 0, 0 );
 							SetAmbient( m_light.Ambient.r * 2.0f, m_light.Ambient.g * 2.0f, m_light.Ambient.b * 2.0f );
-//							SetAmbient( 1.0f, 1.0f, 1.0f );
 						} else
 						{	// Skinned background
 							SetLightVec( m_light.Direction );
 						}
 					} else
 					{	// Non-skinned ones
-//						m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, m_bViewFog );
-//						m_pd3dDevice->SetRenderState( D3DRS_FOGTABLEMODE,   D3DFOG_NONE );
-//						m_pd3dDevice->SetRenderState( D3DRS_FOGVERTEXMODE,  D3DFOG_LINEAR );
-//						m_pd3dDevice->SetRenderState( D3DRS_RANGEFOGENABLE, TRUE );
 						SetAmbient( m_light.Ambient.r+0.3f, m_light.Ambient.g+0.3f, m_light.Ambient.b+0.3f );						
 					}
 				}
@@ -905,10 +865,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				bool bRenderedShadow = false;
 				D3DXVECTOR3 kMyPos = g_pPlayer->GetPos( );			//Assume the main character is always valid.
 
-				//m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, m_bViewFog );
-				//m_pd3dDevice->SetRenderState( D3DRS_FOGTABLEMODE,   D3DFOG_NONE );
-				//m_pd3dDevice->SetRenderState( D3DRS_FOGVERTEXMODE,  D3DFOG_LINEAR );
-				//m_pd3dDevice->SetRenderState( D3DRS_RANGEFOGENABLE, TRUE );
 				for( i = 0; i < m_nObjCullSize; i++)
 				{
 					pObj = m_aobjCull[ i ];
@@ -933,11 +889,8 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					
 					if( m_bViewFog )
 					{
-						//SetDiffuse( 0, 0, 0 );
-						//SetAmbient( m_light.Ambient.r, m_light.Ambient.g, m_light.Ambient.b );
 						if( pObj->m_pModel->m_bSkin )	// Skinned ones
 						{
-//							m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 							// Those using a vertex shader need fog applied manually, hence this.
 							vConst.w = (m_fFogEndValue - pObj->m_fDistCamera) / (m_fFogEndValue - m_fFogStartValue);
 #ifdef __YENV
@@ -951,10 +904,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 							}
 						} else
 						{	// Non-skinned ones
-//							m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, m_bViewFog );
-//							m_pd3dDevice->SetRenderState( D3DRS_FOGTABLEMODE,   D3DFOG_NONE );
-//							m_pd3dDevice->SetRenderState( D3DRS_FOGVERTEXMODE,  D3DFOG_LINEAR );
-//							m_pd3dDevice->SetRenderState( D3DRS_RANGEFOGENABLE, TRUE );
 #ifdef __YENV
 							SetAmbient( m_light.Ambient.r+0.3f, m_light.Ambient.g+0.3f, m_light.Ambient.b+0.3f );						
 #endif //__YENV						
@@ -1022,11 +971,9 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 				
 				g_Shadow.m_nNoEffect = 1;
-				//				g_Shadow.Render( pd3dDevice, &mWorldShadow );
 				CMover *pMoverShadow = NULL;
 
 				pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
-//				pd3dDevice->SetRenderState(D3DRS_DEPTHBIAS, 1 );
 				
 				for( i = 0; i < m_nObjCullSize; i++)
 				{
@@ -1098,7 +1045,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					}
 				}
 
-//				pd3dDevice->SetRenderState(D3DRS_DEPTHBIAS, 0 );
 				
 				bias = 0;
 				if( g_ModelGlobal.m_bDepthBias )
@@ -1111,7 +1057,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 
 #ifdef __CLIENT
 	g_TailEffectMng.Render( m_pd3dDevice );
-	//			g_Tail.Render( m_pd3dDevice );
 #endif
 	
 	// Water surface curtain processing (when the camera goes under water, draw the water texture across the whole screen so it looks like being submerged)
@@ -1128,11 +1073,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 		if( !pWaterTexture )
 		{
 			// That texture does not exist, and it kept leaving error logs, so commented out - lenahyang
-			//HRESULT hr = LoadTextureFromRes( m_pd3dDevice, MakePath( DIR_SFXTEX, _T( "Test_underwater.dds" ) ), &pWaterTexture );
-			//if( hr != D3D_OK ) 
-			//{
 				pWaterTexture = prj.m_terrainMng.GetTerrain( 20 )->m_pTexture;
-			//}
 		}
 
 		LPWATERHEIGHT lpWaterHeight = GetWaterHeight( (int)( m_pCamera->m_vPos.x ), (int)( m_pCamera->m_vPos.z ) );
@@ -1151,7 +1092,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 			m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
 			m_pd3dDevice->SetRenderState( D3DRS_SRCBLEND, D3DBLEND_SRCALPHA );
 			m_pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
-			//m_pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, FALSE );
 			m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 			m_pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 			m_pd3dDevice->SetRenderState( D3DRS_ZENABLE, FALSE );
@@ -1162,7 +1102,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 			m_pd3dDevice->SetFVF ( D3DFVF_D3DSFXVERTEX );
 			m_pd3dDevice->SetTextureStageState( 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE );
 			D3DSFXVERTEX pVertices[4];
-//			D3DSFXVERTEX* pVertices = new D3DSFXVERTEX[ 4 ];
 			pVertices[ 0 ].p = D3DXVECTOR3(-2.0f,-2.0f,1.0f);
 			pVertices[ 0 ].tu1 = .0f;
 			pVertices[ 0 ].tv1 = .0f;
@@ -1179,7 +1118,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 			m_pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 			m_pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 			m_pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
-//			delete pVertices;
 		}
 	}
 
@@ -1188,7 +1126,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 	for( i = 0; i < m_nSfxCullSize; i++ )
 		m_asfxCull[ i ]->m_ppViewPtr = &m_asfxCull[ i ];	
 
-	//SetFogEnable( m_pd3dDevice, FALSE );
 	m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 	m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );////_bViewLight );
 	CObj* pObj;
@@ -1223,8 +1160,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 	//
 	// 4. Output semi-transparent objects
 	//   Effects must be visible beneath semi-transparent objects, so objects turning semi-transparent are output last.
-//	m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, TRUE );
-//	m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );////_bViewLight );
 #ifdef __CSC_UPDATE_WORLD3D
 	i = m_nObjCullSize;
 	while(i--)
@@ -1263,8 +1198,6 @@ void CWorld::RenderObject( CD3DFont* pFont )
 		}
 #endif //__CSC_UPDATE_WORLD3D
 	}					
-//	m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-//	m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );////_bViewLight );
 	//
 	// 5. Names are drawn last
 	// 
@@ -1334,10 +1267,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 		m_pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 		m_pd3dDevice->SetRenderState( D3DRS_ZENABLE, FALSE );
 		m_pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
-		//m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, 0x7fffffff );
-		//m_pd3dDevice->SetTexture( 0, prj.m_terrainMng.GetTerrain( 20 )->m_pTexture );
 		m_pd3dDevice->SetFVF ( D3DFVF_3DVERTEX );
-		//m_pd3dDevice->SetTextureStageState( 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE );
 		
 		FVF_3DVERTEX* pVertices = new FVF_3DVERTEX[ 4 ];
 		pVertices[ 0 ].vPos = D3DXVECTOR3(-2.0f,-2.0f,1.0f);
@@ -1453,8 +1383,6 @@ void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax )
 	D3DXVec3Normalize( &vLightDir, &vLightDir );	// Normalize light direction
 
 	float fDistLight = -100.0f;
-//	if( g_pPlayer->m_fDistCamera < 9.0f )
-//		fDistLight = -30.0;
 	fDistLight = 20.0f + (g_pPlayer->m_fDistCamera - 4.0f) * 5.375f;
 
 	D3DXVECTOR3 vLightPos = vLightDir * -fDistLight;		// Make the light shine from 28m away in the light direction. 28 is the appropriate value.
@@ -1485,26 +1413,20 @@ void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax )
 				continue;
 			if( pObj->m_pModel && pObj->m_pModel->m_pModelElem->m_bShadow )		// Only do those that need to cast shadows.
 			{
-//				pObj->m_pModel->m_nNoTexture = 1;
 				pObj->m_pModel->m_nNoEffect = 2;	// Use only the state that drops just the key value.
 				pObj->Render( pd3dDevice );
 				pObj->m_pModel->m_nNoEffect = 0;
-//				pObj->m_pModel->m_nNoTexture = 0;
 			}
 		}
 	}
 
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );	//
-//	pd3dDevice->SetRenderState( D3DRS_AMBIENT, D3DCOLOR_ARGB( 0,0,0,0) ); //m_dwAmbient );//D3DCOLOR_ARGB( 255,128,128,128) );//D3DCOLOR_ARGB( 255,50,50,70) );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, D3DZB_FALSE );
 	
 
-//	pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB(255,255,255,255) );
-//	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TFACTOR);
-//	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_DIFFUSE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
@@ -1667,7 +1589,6 @@ BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, 
 		( pWaterHeight->byWaterTexture & (byte)(~MASK_WATERFRAME)) == WTYPE_WATER )
 	{
 		fWaterHeight = (FLOAT)pWaterHeight->byWaterHeight;
-		//vDest->y += 0.5f;
 		
 		if( fWaterHeight < vDest->y )
 		{
@@ -1689,15 +1610,11 @@ BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, 
 		{
 			b1 = TRUE;
 			vDist1 = tempVec2 - *vDest;		// Direction vector from the person to the intersection point
-//			*(vOut)=tempVec2;
-//			vOut->y+=1.1f;
-//			return TRUE;
 			break;
 		}
 
 		// If the character is on water and not submerged, check collision with the water surface so the camera does not go underwater.
 		D3DXVECTOR3 vWaterVec = tempVec2;
-		//vWaterVec.y+=0.5f;
 		if( bWaterChkDn )
 		{
 			if(vWaterVec.y<fWaterHeight+0.3f)
@@ -1720,7 +1637,6 @@ BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, 
 		else vIntersect.y += .6f;			
 
 		vDist2 = vIntersect - *vDest;		// Direction vector from the person to the intersection point
-//		*vOut = vIntersect;
 	}
 	FLOAT	fDist1, fDist2;
 	if( b1 == TRUE && b2 == TRUE )	// Intersected with both terrain and objects
@@ -1758,7 +1674,6 @@ BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, 
 }
 void CWorld::SetLight( BOOL bLight )
 {
-	//ACE("SetLight %d \n", bLight);
 	
 #ifndef  __WORLDSERVER 
 	DWORD dwAmbient = D3DCOLOR_ARGB( 0,0,0,0);
@@ -1886,12 +1801,9 @@ void CWorld::SetLight( BOOL bLight )
 			if( nHour < 0 ) nHour = 0;
 			if( nHour > 23 ) nHour = 23;
 
-			//if( m_bFixedHour )
-			//	nHour = m_nFixedHour, nMin = 0;
 			LIGHTCOLOR lightColorPrv = m_k24Light[ ( nHour - 1 == -1 ) ? 23 : nHour - 1 ];
 			LIGHTCOLOR lightColor = m_k24Light[ nHour ];
 
-			//m_lightColor = lightColorPrv;
 			lightColorPrv.r1 += ( lightColor.r1 - lightColorPrv.r1) * nMin / 60;
 			lightColorPrv.g1 += ( lightColor.g1 - lightColorPrv.g1) * nMin / 60;
 			lightColorPrv.b1 += ( lightColor.b1 - lightColorPrv.b1) * nMin / 60;
@@ -1963,9 +1875,6 @@ void CWorld::SetLight( BOOL bLight )
 			pLight->SetDir( vecSun.x, vecSun.y, vecSun.z ); 
 			pLight->Appear( m_pd3dDevice, TRUE );
 
-			//	D3DXVECTOR3 vecSun = D3DXVECTOR3( 0.0f, 0.5f,0.5f);
-			//	D3DXVec3Normalize(&(vecSun),&(vecSun));
-			//	pLight->SetDir( -vecSun.x, -vecSun.y, -vecSun.z ); 
 
 			DWORD dwR, dwG, dwB;
 			dwR = (DWORD)( pLight->Ambient.r * 255 );
@@ -2245,11 +2154,6 @@ void CWorld::SetFogEnable(LPDIRECT3DDEVICE9 pd3dDevice,BOOL bEnable)
 	if(bEnable)
 	{
 		DWORD dwColor = CWorld::GetDiffuseColor();
-		//DWORD dwRed   = ( dwColor & 0x00ff0000 ) >> 16;
-		//DWORD dwGreen = ( dwColor & 0x0000ff00 ) >> 8;
-		//DWORD dwBlue  = ( dwColor & 0x000000ff );
-		//dwColor = D3DCOLOR_ARGB( 255, dwRed + 30, dwGreen + 30, dwBlue + 30 );
-		//pd3dDevice->SetRenderState( D3DRS_FOGCOLOR,  0xffc7daff );//CWorld::m_dwBgColor ) ;//CWorld::m_dwBgColor );
 		pd3dDevice->SetRenderState( D3DRS_FOGCOLOR,  dwColor );//CWorld::m_dwBgColor ) ;//CWorld::m_dwBgColor );
 		pd3dDevice->SetRenderState( D3DRS_FOGSTART,   FtoDW(m_fFogStartValue) );
 		pd3dDevice->SetRenderState( D3DRS_FOGEND,     FtoDW(m_fFogEndValue) );
@@ -2321,8 +2225,6 @@ BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3D
 		if( pObj ) 
 		{
 			vPickObj = *pVector;		// If picked on an object, save it.
-//			bTriangle1 = TRUE;
-//			return TRUE;
 		}
 	}
 	
@@ -2519,7 +2421,6 @@ FLOAT CWorld::IntersectRayTerrain( const D3DXVECTOR3 &vPickRayOrig, const D3DXVE
 	vPickRayAdd.z *= (FLOAT)MPU * 2;
 	vPickRayAdd.y *= (FLOAT)MPU * 2;
 	vPickRayCur = vPickRayOrig;
-//	vPickRayAdd = vPickRayDir;// * MPU;
 	do 
 	{
 		vPickRayCur += vPickRayAdd;
@@ -2722,16 +2623,9 @@ CObj* CWorld::FindObject( DWORD dwObjectFilter, CObj* pExceptionObj,  BOOL bOnly
 	//D3DXVECTOR3 vIntersect  ;
 	//D3DXVECTOR3 vLength;
 	//D3DXVECTOR3 v1, v2, v3, v4;
-	//BOOL bTriangle1 = FALSE;
 	//D3DXVECTOR3 vecIntersect;
 	//FLOAT fDist;               // Ray-Intersection Parameter Distance
-	//FLOAT fNearDist = m_fFarPlane;      
-	//CObj* pSelectObj = NULL;
 	//
-	//GetPickRay( rectClient, ptClient, pmatProj, pmatView, &vPickRayOrig, &vPickRayDir );
-	//vPickRayDir2 = vPickRayDir;
-	//vPickRayDir2.y = 0.0f;
-	//D3DXVec3Normalize( &vPickRayDir2, &vPickRayDir2 );
 	int nCount = 0;
 	
 	CObj* pObj;
@@ -2860,7 +2754,6 @@ CULLSTATE CullObject( CULLINFO* pCullInfo, D3DXVECTOR3* pVecBounds, D3DXPLANE* p
 #ifdef __CSC_UPDATE_WORLD3D
 	return CS_INSIDE;
 #else
-//    return CS_OUTSIDE;
 
     // Now see if any of the frustum edges penetrate any of the faces of
     // the bounding box
@@ -3104,7 +2997,6 @@ void CWorld::CalculateBound()
 
 void CWorld::RenderGrid()
 {
-	//if( m_bViewGrid || m_bViewGridPatch || m_bViewGridLandscape )
 	{ 
 		if( m_bViewGrid )
 	 		RenderGrids( CRect( 0, 0, WORLD_WIDTH * MPU, WORLD_HEIGHT * MPU) , 1, 0xff808080 );
@@ -3128,8 +3020,6 @@ void CWorld::RenderGrids( CRect rect,WORD dx,DWORD color)
 	int endx  =rect.right /MPU;
 	int endy  =rect.bottom/MPU;
 
-	//if(startx>endx) swap(startx,endx);
-	//if(starty>endy) swap(starty,endy);
 	if(startx<0) startx=0;
 	if(starty<0) starty=0;
 	if(endx>m_nLandWidth*MAP_SIZE) endx=m_nLandWidth*MAP_SIZE;
@@ -3147,15 +3037,10 @@ void CWorld::RenderGrids( CRect rect,WORD dx,DWORD color)
 	if(endworldy>=m_nLandHeight) endworldy=m_nLandHeight-1;
 
 	m_pd3dDevice->SetRenderState( D3DRS_ZENABLE, FALSE );
-//	m_pd3dDevice->SetRenderState( D3DRS_ZBIAS ,1);
 
 	m_pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
 //	D3DXMATRIX matWorld,matTemp;
-//	D3DXMatrixIdentity( &matWorld );
-//	matWorld._42=0.05;
-//	m_pd3dDevice->GetTransform( D3DTS_WORLD, &matTemp);
-//	m_pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 	m_pd3dDevice->SetTexture( 0, NULL );
 	m_pd3dDevice->SetRenderState(D3DRS_SRCBLEND,D3DBLEND_ONE);
 	m_pd3dDevice->SetRenderState(D3DRS_DESTBLEND,D3DBLEND_ZERO);
@@ -3163,7 +3048,6 @@ void CWorld::RenderGrids( CRect rect,WORD dx,DWORD color)
 	m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR,  color );
 
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1);
-//	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TFACTOR);
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTA_TFACTOR);
 	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_DISABLE);
@@ -3181,9 +3065,7 @@ void CWorld::RenderGrids( CRect rect,WORD dx,DWORD color)
 	}
 	m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );
 	m_pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
-	//m_pd3dDevice->SetRenderState( D3DRS_ZBIAS ,0);
 	m_pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
-//	m_pd3dDevice->SetTransform( D3DTS_WORLD, &matTemp);
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP, D3DTA_TEXTURE);
 }

@@ -60,7 +60,6 @@ bool FLQuery_Regist::Execute( CQuery & query )
 	//////////////////////////////////////////////////////////////////////////
 
 
-// 	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
 // 	FLSPrintf( szQuery, _countof( szQuery ), " uspConsignmentSale_Insert "
 // 		"@nPrice=%d"
 // 		",@nOnePrice=%d"
@@ -298,8 +297,6 @@ bool FLQuery_Regist::Execute( CQuery & query )
 
 
 	//Expiration time
-	//const FLTm tmCurr				= DATE_TIMER().GetCurrentTime();
-	//const long nCurrSec				= FLTimeToSecond( tmCurr.year, tmCurr.hour, tmCurr.minute, tmCurr.second );
 	const long nPeriodSec			= req.m_uRemainHour * FLTm::ONE_HOUR_SECOND;
 	kSaleInfo.tmExpiredDate			= DATE_TIMER().GetCurrentTime();
 	if( FLAddDateTime( kSaleInfo.tmExpiredDate, nPeriodSec ) == FALSE )
@@ -339,7 +336,6 @@ bool FLQuery_CancelRegisted::Execute( CQuery & query )
 		ack.m_u64SaleSRL		= req.m_u64SaleSRL;
 		ack.m_eResult			= FLPacket_CancelRegistedAck::E_AREADY_CANCELED;
 		CDPTrans::GetInstance()->SendPacket( m_kDBOverlappedPlus.dpid, &ack );
-		//FLERROR_LOG( PROGRAM_NAME, "[ NO DATA - CANCEL PROCESS - SRL(%I64u) ]", req.m_u64SaleSRL );
 		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
 		return true;
 	}
@@ -350,7 +346,6 @@ bool FLQuery_CancelRegisted::Execute( CQuery & query )
 	FLSPrintf( szQuery, _countof( szQuery ), "{ call uspConsignmentSale_Delete ( ?, ?, ? ) }" );
 	if( query.PrepareQuery( szQuery ) == FALSE )
 	{
-		//DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );		
 		return true;
 	}
@@ -424,7 +419,6 @@ bool FLQuery_BuyItem::Execute( CQuery & query )
 		ack.m_eResult			= FLPacket_CancelRegistedAck::E_AREADY_CANCELED;
 		CDPTrans::GetInstance()->SendPacket( m_kDBOverlappedPlus.dpid, &ack );
 		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
-		//FLERROR_LOG( PROGRAM_NAME, "[ NO DATA - CANCEL PROCESS - SRL(%I64u) ]", req.m_u64SaleSRL );
 		return true;
 	}
 	DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
@@ -595,7 +589,6 @@ bool FLQuery_SaleGoldInfoList::Execute( CQuery & query )
 	{ 
 		FLPacket_SaleGoldInfoListAck::FLSaleGoldInfo info;
 
-		//query.SetTable( "T1" );
 		info.u64SaleGoldSRL		= query.GetInt64( "u64ItemInstanceSRL" );
 		info.nGold				= query.GetInt( "nGold" );
 

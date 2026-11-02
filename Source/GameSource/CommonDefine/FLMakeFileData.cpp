@@ -125,7 +125,6 @@ bool	FLMakeFileData::MakeFileDataFromList( const TCHAR* szFileName )
 
 			Decrypt( szBuffer, szDecrypt );
 
-			//memset( szTokens, 0, sizeof( szTokens ) );
 			TCHAR	szTokens[3][_MAX_PATH] = { 0 };
 
 #if	defined(_MSC_VER) && (_MSC_VER >= 1400)
@@ -152,7 +151,6 @@ bool	FLMakeFileData::MakeFileDataFromList( const TCHAR* szFileName )
 			if( dwFileSize != 0 && n64FileTime != 0 )
 			{
 				T_FILE_INFO tFileInfo = { 0 };
-				//mem_set( &tFileInfo, 0, sizeof( tFileInfo ) );
 				tFileInfo.byCompare = FILECOMPARE_NOT_COMPARE;
 				tFileInfo.dwFileSize = dwFileSize;
 				tFileInfo.n64FileTime = n64FileTime;

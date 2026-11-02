@@ -4,7 +4,6 @@
 #include "NPGameLib.h"
 
 #ifdef __Gameguard
-//#pragma comment( lib, "NPGameLib.lib" )
 
 static	CTimer	g_timer( SEC( 10 ) );
 

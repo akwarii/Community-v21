@@ -87,7 +87,6 @@ FLWSUser::FLWSUser( DPID dpidCache, DPID dpidUser )
 
 FLWSUser::~FLWSUser()
 {
-	//RemoveItFromView2();	// npc
 }
 
 BOOL FLWSUser::IsValid()
@@ -114,7 +113,6 @@ void FLWSUser::Init( DPID dpidCache, DPID dpidUser )
 	m_dwTickFromClient = 0;
 	//////////////////////////////////////////////////////////////////////////
 
-//	::memset( (PT_HACK_CHECK_DATA)&m_tHackCheckData, 0, sizeof(m_tHackCheckData) );
 
 
 	m_dwSerial = 0;	
@@ -131,9 +129,6 @@ void FLWSUser::Init( DPID dpidCache, DPID dpidUser )
 	memset( &m_playAccount, 0, sizeof(m_playAccount) );
 
 
-//	m_idTargetCollect = NULL_ID;	
-//	m_nCollect = 0;					
-//	m_tmCollect = 0;
 	m_idChatting = 0;
 	memset( m_pWall, 0, sizeof(m_pWall) );
 	m_dwLeavePenatyTime = 0;
@@ -248,7 +243,6 @@ BOOL FLWSUser::TryRemoveNotUsingItem( const DWORD dwItemID, const int nItemCount
 			{
 				UpdateItem( pItemElem->m_dwObjId, UI_NUM, pItemElem->m_nItemNum - nRemain );
 				nRemain				= 0;
-				//nCount			= 0;
 				break;
 			}
 		}
@@ -284,18 +278,8 @@ void FLWSUser::ExpUpSetting( void )
 }
 
 //void FLWSUser::RemoveItFromView2( BOOL bRemoveall )
-//{
 //	CCtrl* pCtrl;
 //
-//	std::map<DWORD, CCtrl*>::iterator it = m_2npc.begin();
-//	for( ; it != m_2npc.end(); ++it )
-//	{
-//		pCtrl = it->second;
-//		pCtrl->PCRemoveKey( GetId() );
-//	}
-//	if( bRemoveall )
-//		m_2npc.clear();
-//}
 
 
 
@@ -443,7 +427,6 @@ void FLWSUser::Process()
 
 	if( dwTick > m_dwTickSFS )					// Every 1 second
 	{
-//		m_dwTickSFS = dwTick + 1000;
 		m_dwTickSFS	+= 1000;	// Error per second is 33 ms on average	- Kang
 		CheckFiniteItem();
 
@@ -515,10 +498,6 @@ void FLWSUser::Process()
 					FLItemElem* pItemElem = (FLItemElem*)GetItemId( pAIPet->GetPetItemId() );
 					InactivateEatPet();
 					ActivateEatPet( pItemElem );
-// 					if( IsUsableItem( pItemElem ) )
-// 					{
-// 						g_pItemUsing->DoUseItem( this, MAKELONG( ITYPE_ITEM, pItemElem->m_dwObjId ), pItemElem->m_dwObjId );
-// 					}
 				}
 				else
 					InactivateEatPet();
@@ -561,23 +540,9 @@ int	FLWSUser::Notify( void )
 }
 
 //int FLWSUser::FlushSnapshot()
-//{
-//	static u_int uOffset	= sizeof(DPID)+sizeof(DWORD)+sizeof(OBJID)+sizeof(short);
 //	LPBYTE lpBuf;
 //	u_long nBufSize;
 //
-//	if( m_Snapshot.cb > 0 )
-//	{
-//		lpBuf	= m_Snapshot.ar.GetBuffer( &nBufSize );
-//		*(UNALIGNED WORD*)( lpBuf + sizeof(DPID) + sizeof(DWORD) + sizeof(OBJID) )	= m_Snapshot.cb;
-//		g_DPSrvr.Send( (LPVOID)lpBuf, nBufSize, m_Snapshot.dpidCache );
-//		*(UNALIGNED DWORD*)( lpBuf + sizeof(DPID) )		= PACKETTYPE_SNAPSHOT;
-//		m_Snapshot.cb	= 0;
-//		m_Snapshot.ar.ReelIn( uOffset );
-//		return nBufSize;
-//	}
-//	return 0;
-//}
 
 void FLWSUser::SetAllAction()
 {
@@ -2201,15 +2166,10 @@ void FLWSUser::AddGetDestObj( OBJID objid, OBJID objidDest, FLOAT fRange )
 }
 
 //  void FLWSUser::AddQueryGetPos( OBJID idFrom )
-//  {
-//  	if( IsDelete() )	return;
 //  	
-//  	m_Snapshot.cb++;
-//  	m_Snapshot.ar << GetId();
 //  	m_Snapshot.ar << SNAPSHOTTYPE_QUERYGETPOS;
 //  	m_Snapshot.ar << idFrom;
 //  	
-//  }
 
 void FLWSUser::AddGetPos( OBJID objid, const D3DXVECTOR3 & vPos, float fAngle )
 {
@@ -2469,16 +2429,10 @@ void FLWSUser::AddQueryEquip( FLWSUser* pUser )
 			pItemElem->Serialize( m_Snapshot.ar );
 
 // 			EQUIP_INFO_ADD kEquip;
-// 			kEquip.CopyItemOption( *pItemElem );
 // 
-// 			kEquip.Serialize( m_Snapshot.ar );
 
-// 			pItemElem->SerializePiercingOption( m_Snapshot.ar );
-// 			pItemElem->SerializeRandomOptionExtension( m_Snapshot.ar );
 // 			m_Snapshot.ar << pItemElem->m_byItemResist;
 // 			m_Snapshot.ar << pItemElem->m_nResistAbilityOption;
-// 			m_Snapshot.ar << pItemElem->GetRandomOptionOriginID();
-// 			m_Snapshot.ar << pItemElem->GetLevelDown();
 
 			cbEquip++;
 		}
@@ -2686,15 +2640,9 @@ void	FLWSUser::ProcessCollecting( void )
 			itemElem.SetSerialNumber();
 			if( CreateItem( &itemElem ) == TRUE )
 			{
-//				PT_ITEM_SPEC pItemProp		= itemElem.GetProp();
-//				if( pItemProp )
-//					AddDefinedText( TID_GAME_REAPITEM, "\"%s\"", pItemProp->szName );
 				AddRestartCollecting( dwItemId );
 				// log
 				LogItemInfo	log;
-				//log.Action	= "c";
-				//log.SendName	= GetName();
-				//log.RecvName	= "CreateItem";
 				FLStrcpy( log.Action, _countof( log.Action ), "c" );
 				FLStrcpy( log.SendName, _countof( log.SendName ), GetName() );
 				FLStrcpy( log.RecvName, _countof( log.RecvName ), "CreateItem" );
@@ -2742,9 +2690,6 @@ void FLWSUser::StartCollecting( void )
 	g_xWSUserManager->AddStartCollecting( this );
 	// log
 	LogItemInfo	log;
-	//log.Action	= "c";
-	//log.SendName	= GetName();
-	//log.RecvName	= "StartCollecting";
 	FLStrcpy( log.Action, _countof( log.Action ), "c" );
 	FLStrcpy( log.SendName, _countof( log.SendName ), GetName() );
 	FLStrcpy( log.RecvName, _countof( log.RecvName ), "StartCollecting" );
@@ -2769,9 +2714,6 @@ void FLWSUser::StopCollecting( void )
 	g_xWSUserManager->AddStopCollecting( this );
 	// log
 	LogItemInfo	log;
-	//log.Action	= "c";
-	//log.SendName	= GetName();
-	//log.RecvName	= "StopCollecting";
 	FLStrcpy( log.Action, _countof( log.Action ), "c" );
 	FLStrcpy( log.SendName, _countof( log.SendName ), GetName() );
 	FLStrcpy( log.RecvName, _countof( log.RecvName ), "StopCollecting" );
@@ -2904,16 +2846,12 @@ void FLWSUser::RemoveAngel( void )
 		if( pItemProp )
 		{
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "&";
-			//aLogItem.SendName	= GetName();
-			//aLogItem.RecvName	= "ANGEL_DIE";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "&" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), GetName() );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ANGEL_DIE" );
 			aLogItem.WorldId	= GetWorld()->GetID();
 			aLogItem.Gold		= aLogItem.Gold2	= GetGold();
 			aLogItem.Gold_1		= (DWORD)( m_nAngelExp );
-			//aLogItem.ItemName	= pItemProp->szName;
 			FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", pItemProp->dwID );
 			g_DPSrvr.OnLogItem( aLogItem );
 		}
@@ -3088,52 +3026,15 @@ void FLWSUser::AdjustPartyQuest( DWORD dwWorldId )
 }
 
 // void	FLWSUser::AdjustAuthority()
-// {
-// 	if( g_xFlyffConfig->GetMainLanguage() == LANG_USA )
-// 	{
-// 		CString strIp	= m_playAccount.lpAddr;
-// 		if( strIp.Find( "59.10.106.2" ) < 0 && strIp.Find( "64.71.27.34" ) < 0
 // 			&& strIp.Find( "172.16.100." ) < 0 )
-// 		{
-// 			m_dwAuthorization	= AUTH_GENERAL;
-// 		}
-// 	}
-// 	else if( g_xFlyffConfig->GetMainLanguage() == LANG_VTN )
-// 	{
-// 		CString strIp	= m_playAccount.lpAddr;
-// 		if( strIp.Find( "59.10.106.2" ) < 0 && strIp.Find( "222.252.24.47" ) < 0 && strIp.Find( "222.255.38.14" ) < 0
 // 			&& strIp.Find( "172.16.100." ) < 0 )
-// 		{
-// 			m_dwAuthorization	= AUTH_GENERAL;
-// 		}
-// 	}
 // 	//	mulcom	BEGIN100302	Restrict Russia GM permissions to specific IPs
-// 	else if( g_xFlyffConfig->GetMainLanguage() == LANG_RUS )
-// 	{
-// 		CString strIp	= m_playAccount.lpAddr;
-// 		if( strIp.Find( "59.10.106.2" ) < 0 && strIp.Find( "195.218.191.95" ) < 0
 // 			&& strIp.Find( "93.157.148.25" ) < 0 && strIp.Find( "213.129.119.90" ) < 0 )
-// 		{
-// 			m_dwAuthorization	= AUTH_GENERAL;
-// 		}
-// 	}
 // 	//	mulcom	END100302	Restrict Russia GM permissions to specific IPs
 // 	//	mulcom	BEGIN100304	Restrict Taiwan GM permissions to specific IPs
-// 	else if( g_xFlyffConfig->GetMainLanguage() == LANG_TWN )
-// 	{
-// 		CString strIp	= m_playAccount.lpAddr;
-// 		if( strIp.Find( "59.10.106.2" ) < 0 && strIp.Find( "60.251.100.51" ) < 0 && strIp.Find( "60.251.100.52" ) < 0
 // 			&& strIp.Find( "172.16.100." ) < 0 && strIp.Find( "175.98.112." ) < 0 )
-// 		{
-// 			m_dwAuthorization	= AUTH_GENERAL;
-// 		}
-// 	}
 // 	//	mulcom	END100304	Restrict Taiwan GM permissions to specific IPs
 // 	//	mulcom	BEGIN100305	Restrict Japan GM permissions to specific IPs
-// 	else if( g_xFlyffConfig->GetMainLanguage() == LANG_JAP )
-// 	{
-// 		CString strIp	= m_playAccount.lpAddr;
-// 		if( strIp.Find( "59.10.106.2" ) < 0 && strIp.Find( "219.111.2.70" ) < 0
 // 			&& strIp.Find( "180.235.103." ) < 0 && strIp.Find( "192.168.160.212" ) < 0
 // 			&& strIp.Find( "192.168.160.175" ) < 0 && strIp.Find( "192.168.160.249" ) < 0
 // 			&& strIp.Find( "10.73.1.134" ) < 0 && strIp.Find( "10.73.1.68" ) < 0 
@@ -3141,42 +3042,20 @@ void FLWSUser::AdjustPartyQuest( DWORD dwWorldId )
 // 			&& strIp.Find( "210.148.99.131" ) < 0 && strIp.Find( "122.211.251.100" ) < 0 
 // 			&& strIp.Find( "122.211.251.101" ) < 0
 // 			&& strIp.Find( "172.16.100." ) < 0 )
-// 		{
-// 			m_dwAuthorization	= AUTH_GENERAL;
-// 		}
-// 	}
 // 	//	mulcom	END100305	Restrict Japan GM permissions to specific IPs
 // 	//	mulcom	BEGIN100309	Restrict Europe (Germany/France) GM permissions to specific IPs
-// 	else if( g_xFlyffConfig->GetMainLanguage() == LANG_GER || g_xFlyffConfig->GetMainLanguage() == LANG_FRE )
-// 	{
-// 		CString strIp	= m_playAccount.lpAddr;
-// 		if( strIp.Find( "59.10.106.2" ) < 0 && strIp.Find( "87.198.181.130" ) < 0
 // 			&& strIp.Find( "172.16.100." ) < 0 )
-// 		{
-// 			m_dwAuthorization	= AUTH_GENERAL;
-// 		}
-// 	}
 // 	//	mulcom	END100309	Restrict Europe (Germany/France) GM permissions to specific IPs
 // 	//	mulcom	BEGIN100309	Restrict Thailand GM permissions to specific IPs
-// 	else if( g_xFlyffConfig->GetMainLanguage() == LANG_THA )
-// 	{
-// 		CString strIp	= m_playAccount.lpAddr;
-// 		if( strIp.Find( "59.10.106.2" ) < 0 && strIp.Find( "203.107.158.41" ) < 0
 // 			&& strIp.Find( "203.107.158.42" ) < 0 && strIp.Find( "203.107.158.43" ) < 0
 // 			&& strIp.Find( "203.107.158.44" ) < 0 && strIp.Find( "203.107.158.45" ) < 0
 // 			&& strIp.Find( "203.107.158.46" ) < 0 && strIp.Find( "58.64.24.253" ) < 0
 // 			&& strIp.Find( "172.16.100." ) < 0 && strIp.Find( "58.10.124.160" ) < 0
 // 			&& strIp.Find( "61.91.25.66" ) < 0 )
-// 		{
-// 			m_dwAuthorization	= AUTH_GENERAL;
-// 		}
-// 	}
 // 	//	mulcom	END100309	Restrict Thailand GM permissions to specific IPs
 // 
 // #ifdef __INTERNALSERVER
-// 	m_dwAuthorization	= AUTH_ADMINISTRATOR;
 // #endif // __INTERNALSERVER
-// }
 
 void FLWSUser::AddCouple()
 {
@@ -3422,16 +3301,10 @@ BOOL FLWSUserManager::AddPlayer( FLWSUser *pUser, DWORD dwWorldID )
 #endif	// __LAYER_1015
 	pUser->SetValid( bResult );
 
-// 	if( pUser->ReallocSerialNumber() == TRUE )
-// 	{
 // #ifdef __LAYER_1015
-// 		g_dpDBClient.SavePlayer( pUser, dwWorldID, pUser->GetPos(), pUser->GetLayer() );
 // #else	// __LAYER_1015
-// 		g_dpDBClient.SavePlayer( pUser, dwWorldID, pUser->GetPos() );
 // #endif	// __LAYER_1015
-// 	}
 //
-//	pUser->RegisterItemSerialNumber();
 
 	//////////////////////////////////////////////////////////////////////////
 	if( g_pEventArenaGlobal->IsArenaChannel() )
@@ -3589,8 +3462,6 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 	// Secret room - if guild master, treat as defeat; otherwise kick them out
 	if( CSecretRoomMng::GetInstance()->IsInTheSecretRoom( pUser ) )
 	{
-		//if( CSecretRoomMng::GetInstance()->IsGuildMaster( pUser ) )
-		//	CSecretRoomMng::GetInstance()->SetFailGuild( pUser );
 		
 		dwWorldId = WI_WORLD_MADRIGAL;
 		vPos = CSecretRoomMng::GetInstance()->GetRevivalPos( pUser );
@@ -3641,10 +3512,8 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 		// END110502
 		//////////////////////////////////////////////////////////////////////////
 
-		//CInstanceDungeonHelper::GetInstance()->GoOut( pUser );
 		CInstanceDungeonHelper::GetInstance()->LeaveDungeon( pUser, pUser->GetWorld()->GetID() );	//@@@@@@@@@@@@@@
 		
-		//CInstanceDungeonHelper::GetInstance()->GoOut( pUser );
 		if( pUser->m_idMarkingWorld == WI_WORLD_MADRIGAL )
 		{
 			dwWorldId = pUser->m_idMarkingWorld;
@@ -3674,7 +3543,6 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 
 	g_dpDBClient.SendLogConnect( pUser );
 	CPCBang::GetInstance()->DestroyPCBangPlayer( pUser->m_idPlayer );
-//	GuildHouseMng->GoOutGuildHouse( pUser );
 	GuildHouseMng->CheckDestroyGuildHouse( pUser );
 
 	g_dpDBClient.CalluspXXXMultiServer( 0, pUser );
@@ -3693,7 +3561,6 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 	//////////////////////////////////////////////////////////////////////////
 
 
-	//if( pWorld->DoNotAdd( pUser ) )		// If pUser is in m_apAddObjs, it is not in the LINKMAP. 
 	if( pUser->m_nAddObjsArrayIndex >= 0 )
 	{
 		pWorld->removeObjectAtProcessArray( pUser );
@@ -3756,20 +3623,14 @@ void FLWSUserManager::ModifyMode( DWORD dwMode )
 }
 
 // void FLWSUserManager::AddEventMessage( CCtrl* pCtrl, const TCHAR* szChat, int nFlag, DWORD dwItemId )
-// {
 // 	CAr ar;
 // 	
-// 	ar << GETID( pCtrl ) << SNAPSHOTTYPE_EVENTMESSAGE;
-// 	ar.WriteString( szChat );
 // 	ar << nFlag;
 // 	ar << dwItemId;
 // 	
-// 	GETBLOCK( ar, lpBuf, nBufSize );
 // 	
 // 	FOR_VISIBILITYRANGE( pCtrl )
-// 	USERPTR->AddBlock( lpBuf, nBufSize );
 // 	NEXT_VISIBILITYRANGE( pCtrl )
-// }
 
 void	FLWSUserManager::AddDlgEmoticon( CCtrl* pCtrl, int nIdx )
 {
@@ -6364,7 +6225,6 @@ void FLWSUserManager::OutputStatistics( void )
 	int cb	= 0;
 	int nTotal	= 0;
 
-	//mem_set( acbUser, 0, sizeof(acbUser) );
 	int	acbUser[MAX_LEGEND_LEVEL] = { 0 };
 
 	std::map<DWORD, FLWSUser*>::iterator it;
@@ -7267,7 +7127,6 @@ void FLWSUserManager::CallTheRoll( int nBit )
 						itemElem.SetFlag( static_cast< BYTE >( vecCallTheRollItem.at( i ).nBinds ) );
 						itemElem.SetSerialNumber();
 
-						//mem_set( szText, 0, sizeof( szText ) );
 						TCHAR szText[512] = {0, };
 						FLSPrintf( szText, _countof( szText ), GETTEXT( TID_GAME_EVENT_MAIL_CALLTHEROLL ), nCount, itemElem.GetProp()->szName );
 						g_dpDBClient.SendQueryPostMail( pUser->m_idPlayer, 0, itemElem, 0, (char*)GETTEXT( TID_GAME_EVENT_MAIL_CALLTHEROLL_TITLE ), szText );
@@ -7286,7 +7145,6 @@ void FLWSUserManager::CallTheRoll( int nBit )
 						itemElem.SetFlag( static_cast< BYTE >( vecCallTheRollItem.at( i ).nBinds ) );
 						itemElem.SetSerialNumber();
 
-						//mem_set( szText, 0, sizeof( szText ) );
 						TCHAR szText[512] = {0, };
 						FLSPrintf( szText, _countof( szText ), GETTEXT( TID_GAME_EVENT_MAIL_CALLTHEROLL ), nCount, itemElem.GetProp()->szName );
 						g_dpDBClient.SendQueryPostMail( pUser->m_idPlayer, 0, itemElem, 0, (char*)GETTEXT( TID_GAME_EVENT_MAIL_CALLTHEROLL_TITLE ), szText );
@@ -8612,13 +8470,10 @@ void	FLWSUser::SelectAwakeningValue( DWORD dwItemObjID, SERIALNUMBER iSerialNumb
 		pItem->GetRandomOption( toClient.kRandomOption );
 		AddPacket( &toClient );
 
-//		UpdateItemEx( (BYTE)( pItem->m_dwObjId ), UI_RANDOMOPTITEMID, pItem->GetRandomOptItemId() );
 
 		//	mulcom	BEGIN100426	Awakening Protection Scroll log.
-		//FLERROR_LOG( PROGRAM_NAME, _T( "UserID [%d] : ItemSerialNumber[%d] SelectAwakeningValue bySelectFlag[%d]" ), (int)( GetId() ), pItem->GetSerialNumber(), (int)( bySelectFlag ) );
 
 		TCHAR	szSelectValue[128] = { 0 };
- 		//mem_set( szSelectValue, 0, sizeof(szSelectValue) );
 
 		if( bySelectFlag == 1 )			//	_AWAKE_OLD_VALUE
 		{
@@ -8786,34 +8641,13 @@ void	FLWSUser::UnregisterItemSerialNumber()
 }
 
 // DWORD	FLWSUser::CheckValidMove( const D3DXVECTOR3 & vPos )
-// {
-// 	DWORD dwReturn	= MOVE_NONE;
 // 
-// 	const DWORD dwCurrTick		= GetTickCount();
 // 
-// 	const DWORD dwTickGap		= dwCurrTick - m_tMoveCheckData.dwLastMoveTick;
 // 
-// 	m_tMoveCheckData.dwLastMoveTick	= dwCurrTick;
 // 
-// 	const FLOAT fLimitDistance	= GetSpeed( m_pActMover->m_fSpeed ) * 100.0F;
 // 
-// 	D3DXVECTOR3 vDist	= GetPos() - vPos;
-// 	const FLOAT fDist	= sqrtf( vDist.x * vDist.x + vDist.z * vDist.z );
 // 
-// 	if( fLimitDistance >= fDist )
-// 	{
-// 		if( dwTickGap >= VALID_PLAYER_MOVE_TICK )
-// 		{
-// 			dwReturn	= MOVE_VALID;
-// 		}
-// 	}
-// 	else
-// 	{
-// 		dwReturn	= MOVE_INVALID;
-// 	}
 // 
-// 	return dwReturn;
-// }
 
 #ifdef __ENCHANT_BARUNA16
 
@@ -8865,7 +8699,6 @@ BOOL FLWSUser::getBarunaNPCInfo( /*const DWORD dwOldLevel, */DWORD & o_dwExp, DW
 
 	const DWORD dwCurrLevelExp	= o_dwExp - g_xBarunaUpgradeNpc->GetExpRequired( o_dwLevel - 1 );
 	o_dwExpRatio				= ( DWORD )( ( float )dwCurrLevelExp / g_xBarunaUpgradeNpc->GetEachExp( o_dwLevel ) * 100 );
-	//o_dwExpRatio		= ( DWORD )( o_dwExp / g_xBarunaUpgradeNpc->GetEachExp( o_dwLevel ) * 100 );
 	return TRUE;
 }
 
@@ -9023,33 +8856,16 @@ void FLWSUser::AddCooperativeContributions_Info( nsCooperativeContributions::FLC
 	if( IsDelete() )	return;
 
 
-	//CMover * pNPC	= prj.GetMover( NPCobjid );
-	//if( IsValidObj( pNPC ) == FALSE )
-	//	return;
 
-	//if( IsRangeObj( pNPC->GetPos(), MAX_LEN_MOVER_MENU ) == FALSE )
-	//	return;
 
-	//LPCHARACTER pCharacter	= prj.GetCharacter( pNPC->m_szCharacterKey );
-	//if( pCharacter == NULL )
-	//	return;
 
-	//const DWORD dwContributionID	= pCharacter->m_dwContributionID;
-	//FLContribution * pContribution	= COOPERATIVE_CONTRIBUTIONS().FindContribution( dwContributionID );
-	//if( pContribution == NULL )
-	//	return;
 
-	//if( pContribution->IsEventPeriod() == FALSE )
-	//{
-	//	AddDefinedText( TID_MMI_COOPERATION_DONATION02 );
-	//}
 
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_INFO_ACK;
 
 	T_PACKET_COOPERATIVE_CONTRIBUTIONS_GET_INFO_HEADER_ACK ack;
-//	ack.dwContributionID	= dwContributionID;							//Not needed because the NPC holds all of it.
 	ack.dwDescription_TextID = contribution.m_dwDescription_TextID;
 	ack.dwEndCond_TextID	= contribution.m_dwEndCond_TextID;
 
@@ -9092,7 +8908,6 @@ void FLWSUser::AddCooperativeContributions_Info( nsCooperativeContributions::FLC
 	{
 		IGlobalReward * p		= *it;
 		p->SerializeOut_Info( m_Snapshot.ar );
-	//	m_Snapshot.ar << p->GetRewardTextID();
 	}
 }
 
@@ -9110,34 +8925,17 @@ void	FLWSUser::AddCooperativeContributions_Contribute( const T_PACKET_COOPERATIV
 
 
 //void	FLWSUser::AddCooperativeContributions_ContributeItem( const T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK::E_RESULT eResult, const DWORD dwContributionID, const DWORD dwItemID, const DWORD dwItemCount )
-//{
-//	m_Snapshot.cb++;
-//	m_Snapshot.ar << GetId();
 //	m_Snapshot.ar << SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ITEM_ACK;
 //
 //	T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK ack;
-//	ack.eResult				= eResult;
-//	ack.dwContributionID	= dwContributionID;
-//	ack.dwItemID			= dwItemID;
-//	ack.dwContribuedCount	= dwItemCount;
 //
-//	m_Snapshot.ar.Write( &ack, sizeof( ack ) );
-//}
 //
 // 
 //void	FLWSUser::AddCooperativeContributions_ContributeGold( const T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK::E_RESULT eResult, const DWORD dwContributionID, const DWORD dwGoldCount )
-//{
-//	m_Snapshot.cb++;
-//	m_Snapshot.ar << GetId();
 //	m_Snapshot.ar << SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_GOLD_ACK;
 //
 //	T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK ack;
-//	ack.eResult				= eResult;
-//	ack.dwContributionID	= dwContributionID;
-//	ack.dwContribuedCount	= dwGoldCount;
 //
-//	m_Snapshot.ar.Write( &ack, sizeof( ack ) );
-//}
 
 
 void	FLWSUser::AddCooperativeContributions_GetRanking( const T_PACKET_COOPERATIVE_CONTRIBUTIONS_GET_RANKING_ACK::E_RESULT eResult, const T_W2DB_PACKET_CONTRIBUTION_GET_RANKING_ACK * pRanking )
@@ -9318,26 +9116,12 @@ void	FLWSUser::AddColosseum_Retried( const int nStage, const DWORD dwRetryStageW
 }
 
 // void	FLWSUser::AddColosseum_AllClear( const DWORD dwRemainTick, const DWORD dwCompleteTimeTick, CInstanceDungeonBase::DUNGEON_DATA::FLLevelProp::RewardVec & vecReward, const int nWeeklyRank )
-// {
-// 	m_Snapshot.cb++;
-// 	m_Snapshot.ar << GetId();
 // 	m_Snapshot.ar << SNAPSHOTTYPE_COLOSSEUM_ALL_CLEAR;
 // 
 // 	T_PACKET_COLOSSEUM_ALL_CLEAR_HEADER ack;
-// 	ack.dwRemainTick		= dwRemainTick;
-// 	ack.dwCompleteTimeTick	= dwCompleteTimeTick;
-// 	ack.nWeeklyRank			= nWeeklyRank;
 // 
-// 	ack.nRewardCount		= vecReward.size();
-// 	m_Snapshot.ar.Write( &ack, sizeof( ack ) );
 // 
 // 	//Variable arguments
-// 	for( CInstanceDungeonBase::DUNGEON_DATA::FLLevelProp::RewardVec::iterator it = vecReward.begin(); it != vecReward.end(); ++it )
-// 	{
-// 		IDungeonReward * p	= *it;
-// 		p->PushSnapshotTail( m_Snapshot.ar );
-// 	}
-// }
 
 void	FLWSUser::AddColosseum_AllClear( const T_PACKET_COLOSSEUM_ALL_CLEAR_HEADER & toClient )
 {
@@ -9480,11 +9264,7 @@ void	FLWSUser::AddPetLootOption()
 #endif // PAT_LOOTOPTION
 
 //void	FLWSUser::AddColosseum_Kick()
-//{
-//	m_Snapshot.cb++;
-//	m_Snapshot.ar << GetId();
 //	m_Snapshot.ar << SNAPSHOTTYPE_COLOSSEUM_KICK;
-//}
 
 //-Colosseum
 

@@ -28,8 +28,6 @@
 #include "../CommonDefine/Packet/FLPacket_ConsignmentSale.h"
 
 	//	mulcom	BEGIN100415
-	//const int	MAX_GETTHREAD_SIZE		= 8;
-	//const int	MAX_PUTTHREAD_SIZE		= 16;
 	const int	MAX_GETTHREAD_SIZE		= 7;		
 	const int	MAX_PUTTHREAD_SIZE		= 14;
 	//	mulcom	END100415
@@ -234,7 +232,6 @@ typedef struct tagDB_OVERLAPPED_PLUS
 	int		nQueryMode;
 	//	mulcom	BEGIN100415	Use memory pool for DB_OVERLAPPED_PLUS.
 	BYTE*	lpBuf;
-	//BYTE	lpBuf[CAr::nGrowSize * 2];
 	//	mulcom	END100415	Use memory pool for DB_OVERLAPPED_PLUS.
 	u_long	uBufSize;
 	ACCOUNT_INFO	AccountInfo;
@@ -246,7 +243,6 @@ typedef struct tagDB_OVERLAPPED_PLUS
 	{
 		//	mulcom	BEGIN100415	Use memory pool for DB_OVERLAPPED_PLUS.
 		lpBuf	= NULL;
-		//mem_set( lpBuf, 0, sizeof(lpBuf) );
 		//	mulcom	END100415	Use memory pool for DB_OVERLAPPED_PLUS.
 		
 		uBufSize = 0;
@@ -534,8 +530,6 @@ inline BOOL ACCOUNT_CACHE::IsReleaseable()
 
 #define	MAX_QUERY_RESERVED	2
 
-//typedef CMyMap2<CMover*>	C2Mover;
-//typedef CMyBucket2<CMover*> CMoverBucket;
 typedef	std::set<std::string>			SET_STRING;
 typedef std::map<u_long, std::string>	ULONG2STRING;
 typedef std::map<int, std::string>	INT2STRING;
@@ -558,34 +552,13 @@ typedef	struct	_ItemStruct
 }	ItemStruct, *PItemStruct;
 
 // typedef	struct	_ItemContainerStruct
-// {
-// 	char	szItem[6144];
-// 	char	szIndex[512];
-// 	char	szObjIndex[512];
-// 	char	szExt[2048];
-// 	char	szPiercing[8000];
-// 	char	szPet[4200];	// 42 * 100
 // 
 // 	_ItemContainerStruct()
-// 		{
-// 			*szItem	= '\0';
-// 			*szIndex	= '\0';
-// 			*szObjIndex	= '\0';
-// 			*szExt	= '\0';
-// 			*szPiercing	= '\0';
-// 			*szPet	= '\0';
-// 		}
 // }	ItemContainerStruct, *PItemContainerStruct;
 
 // typedef	struct	_PocketStruct : public ItemContainerStruct
-// {
-// 	BOOL	bExpired;
 // 	time_t	tExpirationDate;
 // 	_PocketStruct() : ItemContainerStruct()
-// 	{
-// 		bExpired	= TRUE;
-// 		tExpirationDate		= 0;
-// 	}
 // }	PocketStruct,	*PPocketStruct;
 
 
@@ -1045,7 +1018,6 @@ public:
 			::memset( arrCombinedRandomOptionExtensionDstID, 0, sizeof( arrCombinedRandomOptionExtensionDstID ) );
 			::memset( arrCombinedRandomOptionExtensionAdjValue, 0, sizeof( arrCombinedRandomOptionExtensionAdjValue ) );
 
-			//szState[0]							= _T( '\0' );
 			FLStrcpy( szState, _countof( szState ), _T( "T" ) );
 		}
 
@@ -1568,7 +1540,6 @@ public:
 	// END110119
 	//////////////////////////////////////////////////////////////////////////
 
-//	void	SavePlayer( CQuery *qry, CQuery* pQueryLog, CMover* pMover, char* szQuery, size_t cchQuery );
 	void	SavePlayTime( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );	
 
 	static void	SaveHonor( CQuery *qry, u_long uidPlayer, int * aHonor, char* szQuery, size_t cchQuery );
@@ -1582,9 +1553,6 @@ public:
 	static void	SaveJobLv( CMover* pMover, char* szJobLv, size_t cchJobLv );
 	static void	SaveQuest( CMover* pMover, char* szQuestCnt, size_t cchQuestCnt, char* szm_aCompleteQuest, size_t cchCompleteQuest, char* szCheckedQuest, size_t cchCheckedQuest );
 
-//	void	SaveInventory( CMover* pMover, PItemContainerStruct pItemContainerStruct );
-//	void	SaveBank( CMover* pMover, CItemContainer<FLItemElem>* pPlayerBank, PItemContainerStruct pItemContainerStruct );
-//	void	SaveGuildBank( CItemContainer<FLItemElem>*  pGuildBank, PItemContainerStruct pItemContainerStruct );
 
 	static void	SaveEquipment( CMover* pMover, char* szEquipmen, size_t cchEquipmen );
 	static void	SaveTaskBar( CMover* pMover, char* szAppletTaskBar, size_t cchAppletTaskBar, char* szItemTaskBar, size_t cchItemTaskBar, char* szSkillTaskBar, size_t cchSkillTaskBar );
@@ -1594,7 +1562,6 @@ public:
 	static void	MakeQueryPocket( char* szQuery, size_t cchQuery, const PocketParam & p );
 
 	static void	DBQryAddBankSave( char* szSql, size_t cchSql, const ADDBANK_QUERYINFO & info );
-//	void	SaveOneItem( FLItemElem* pItemElem, PItemStruct pItemStruct );
 	void	SendPlayerList( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	static void	SendJoin( CMover* pMover, LPDB_OVERLAPPED_PLUS lpDBOP, DWORD dwAuthKey, 
 						  DWORD dwBillingClass, LPCTSTR szPartyName, LPCTSTR szBankPass, 
@@ -1608,7 +1575,6 @@ public:
 	void	ChangeBankPass( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	void	Gamema_Chat( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 
-//	u_long	GetPlayerID( LPCSTR lpszPlayer );
 
 	BOOL	LoadPlayerData( void );
 
@@ -1685,7 +1651,6 @@ public:
 
 	void	AddPartyName( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 
-//	BOOL	call_uspLoggingTrade( CQuery* pQuery, const T_TRADE_ITEM_LOG & kTradeItemLog );
 
 	void	call_uspLoggingTrade( CQuery & kQuery, const int nTradeID, const DWORD dwWorldID );
 
@@ -1714,7 +1679,6 @@ public:
 	void	ChangeQuestUpdate( CQuery* pQuery );
 	void	ChangeJobNameUpdate( CQuery* pQuery );
 	void	ChangeSexUpdate( CQuery* pQuery );
-	//void	GetBank( BOOL bCache, ACCOUNT_CACHE* AccountCache, CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus, int nMySlot, char* pszBankPW );
 	static BOOL	GetBank( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus, int nSlot );
 	static BOOL	GetInventory( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 
@@ -1722,7 +1686,6 @@ public:
 	void	GetPiercingInfoFromMail( CQuery* pQuery, FLItemElem* pItemElem );
 
 	static BOOL	GetPocket( CMover* pMover, CQuery* pQuery, LPDB_OVERLAPPED_PLUS pov );
-//	void	SavePocket( CMover* pMover, PPocketStruct pPocketStruct );
 
 	static BOOL	GetEquipment( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	static BOOL	GetTaskBar( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
@@ -1763,7 +1726,6 @@ public:
 	void	MakeLogGuildItem( CItemContainer<FLItemElem>* pGuildBank, TCHAR* pszItemLog, size_t cchItemLog );
 	//////////////////////////////////////////////////////////////////////////
 	void	DBQryWar( char* szSql, size_t cchSql, const WAR_QUERYINFO & info );
-//	static void	DBQryNewItemLog( char* qryLog, size_t cchLog, const LogItemInfo & info );
 	static BOOL	DBQryNewItemLog( CQuery & kQuery, const LogItemInfo & info );
 	static void	WriteLogItem( const LogItemInfo & kLogItemInfo );
 
@@ -1806,8 +1768,6 @@ public:
 	//////////////////////////////////////////////////////////////////////////
 	// BEGIN110119
 
-// 	static void	MakeQueryAddMail( char * o_szSql, const size_t cchSql, const CMail * pMail, const u_long idReceiver );
-// 	static void	MakeQueryMailParam( char* o_szSql, const size_t cchSql, const CMail * pMail, const u_long idReceiver );
 	
 	// END110119
 	//////////////////////////////////////////////////////////////////////////
@@ -1856,8 +1816,6 @@ private:
 	void	DeleteMessenger( CQuery* pQuery, LPDB_OVERLAPPED_PLUS pov );
 	void	UpdateMessenger( CQuery* pQuery, LPDB_OVERLAPPED_PLUS pov );
 
-//	BOOL	IsAbnormalPlayerData( CMover* pMover );
-//	BOOL	NormalizePlayerData( CMover* pMover );
 public:
 	static int		SelectTag( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus, u_long uidPlayer, TAG_ENTRY* tags );
 
@@ -2034,16 +1992,6 @@ private:
 
 	//// Trade brokerage
 	//
-	//void	ConsignmentSale_GetRegistedCount( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
-	//void	ConsignmentSale_Regist( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus ); 
-	//void	ConsignmentSale_CancelRegisted( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
-	//void	ConsignmentSale_RegistedInfoList( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
-	//void	ConsignmentSale_GetPrice( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
-	//void	ConsignmentSale_ClearReserveInfo( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
-	//void	ConsignmentSale_BuyItem( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
-	//void	ConsignmentSale_CollectSaleGold( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
-	//void	ConsignmentSale_Search( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
-	//void	ConsignmentSale_SaleGoldInfoList( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 
 
 	//////////////////////////////////////////////////////////////////////////
@@ -2079,7 +2027,6 @@ public:
 	//////////////////////////////////////////////////////////////////////////
 	void	GuildBankInputItem( CQuery* pQuery, CQuery* pQueryLog, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	void	GuildBankOutputItem( CQuery* pQuery, CQuery* pQueryLog, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
-//	void	GuildBankInputGold( CQuery* pQuery, CQuery* pQueryLog, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	void	GuildBankOutputGold( CQuery* pQuery, CQuery* pQueryLog, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	//////////////////////////////////////////////////////////////////////////
 #ifdef PASSWORD_RESET_2ND

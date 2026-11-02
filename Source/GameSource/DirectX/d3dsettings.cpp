@@ -9,7 +9,6 @@
 //#define STRICT
 //#include "stdafx.h"
 #include "stdafx.h"
-//#include <windows.h>
 #include <windowsx.h>
 #include <tchar.h>
 #include <stdio.h>

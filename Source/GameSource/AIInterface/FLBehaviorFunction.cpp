@@ -65,16 +65,12 @@ void FLPartyAggroLeaderBehavior::TryDoSummon( CMover & Leader, CWorld * pWorld/*
 	if( pProp == NULL )
 		return;
 
-	//const float fBaseAngle	= 180.f / Prop.m_mapSubMonsters.size();
-	//const float fDist		= 1.0f;
 
 	// Filter the list and summon only the dead or missing ones
 	int i = 0;
 	for( Map::const_iterator it = pProp->m_mapSummonMonsters.begin(); it != pProp->m_mapSummonMonsters.end(); ++it, ++i )
 	{
 		MoverProp::FLMonsterKey monsterKey		= it->first;
-		//const DWORD	dwMoverIndex	= it->first;
-		//const DWORD dwSequence		= it->second;
 
 		CalledMonsterMap::const_iterator subIt = m_mapCalledMonster.find( monsterKey );
 		if( subIt != m_mapCalledMonster.end() )
@@ -83,8 +79,6 @@ void FLPartyAggroLeaderBehavior::TryDoSummon( CMover & Leader, CWorld * pWorld/*
 			CMover * pSub			= prj.GetMover( objid );
 			if( pSub != NULL )
 				continue;
-			//if( IsValidObj( pSub ) == TRUE && pSub->IsLive() )
-			//	continue;
 		}
 
 		const D3DXVECTOR3 vPos	= GetSubMonsterPosition( Leader.GetPos(), Leader.GetAngle(), i, pProp->m_mapSummonMonsters.size(), SUB_MONSTER_DIST );
@@ -187,7 +181,6 @@ void FLPartyAggroLeaderBehavior::SetSubMonsterPos( CMover & Leader )
 
 		pMover->SetStop();
 		const D3DXVECTOR3 vDest = GetSubMonsterPosition( Leader.GetDestPos(), Leader.GetAngle(), i, m_mapCalledMonster.size(), SUB_MONSTER_DIST );
-		//pMover->SetPos(  );
 		SetMoveToDest( *pMover, vDest );
 	}
 }
@@ -201,7 +194,6 @@ D3DXVECTOR3				FLPartyAggroLeaderBehavior::GetSubMonsterPosition( const D3DXVECT
 	AngleToVectorXZ( &vSub, fSubAngle, fDist );						
 
 	const D3DXVECTOR3 vPos	= vCenterPos + vSub;
-	//const D3DXVECTOR3 vPos	= Leader.GetDestPos() + vSub;
 	return vPos;
 }
 
@@ -304,7 +296,6 @@ void FLRunawayNSelfHealBehavior::StartInit( CMover & Src, CMover & Target )
 
 void FLRunawayNSelfHealBehavior::RunawayUpdate( CMover & Src, CMover & Target ) /*, const D3DXVECTOR3 & vPosBegin, const float fPatrolRange ) //MoveProcessRunaway */
 {
-	//if( m_tmStopMoverTimeOut < tmTick && Src.m_pActMover->IsMove() == FALSE )
 	if( m_tmStopMoverTimeOut > ::GetTickCount() || Src.m_pActMover->IsMove() == TRUE )
 		return;
 
@@ -331,7 +322,6 @@ void FLRunawayNSelfHealBehavior::RunawayUpdate( CMover & Src, CMover & Target ) 
 
 void FLRunawayNSelfHealBehavior::SetStopMoverTimeOut( CMover & Src, const DWORD tmStopInterval )
 {
-	//m_tmStopMoverTimeOut = tmStopInterval;
 	m_tmStopMoverTimeOut	= ::GetTickCount() + tmStopInterval;
 	Src.SetStop();
 }
@@ -373,7 +363,6 @@ DWORD FLAttackBehavior::GetAttackPointTime() const
 void FLAttackBehavior::SetRageTimeOutTime( const DWORD tmRangTimeOutInterval ) 
 {
 	m_tmRageTimeOut			= std::max( ::GetTickCount() + tmRangTimeOutInterval, tmRangTimeOutInterval );		// Chase after attack 
-	//m_tmRageTimeOut			= tmRageTimeOut;
 }
 
 DWORD FLAttackBehavior::GetRageTimeOutTime() const
@@ -477,7 +466,6 @@ void FLAttackBehavior::SetMoveForRangeAttacking( CMover & Src, CMover & Target )
 
 BOOL FLAttackBehavior::TryAttack( CMover & Src, CMover & Target, const BOOL bRangeAttack, const DWORD tmRageTimeoutInterval )
 {
-	//CMover & Src			= AI.GetMover();
 	MoverProp *pProp		= Src.GetProp();
 	if( pProp == NULL )
 		return FALSE;
@@ -492,9 +480,7 @@ BOOL FLAttackBehavior::TryAttack( CMover & Src, CMover & Target, const BOOL bRan
 		nTargetJob = 0;
 	}
 
-	//const BOOL bRangeAttack = ( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F ) ? TRUE : FALSE;	// Is there a long-range attack AI.
 
-	//FLAggro::SumFirstTargetAggro( Src, Target.GetId() );
 
 	const DWORD dwAtkMethod		= ( bRangeAttack ) ? GetAtkMethod_Far( Src ) : GetAtkMethod_Near( Src );
 	const DWORD dwAtkRange		= GetAtkRange( Src, dwAtkMethod );
@@ -517,7 +503,6 @@ BOOL FLAttackBehavior::TryAttack( CMover & Src, CMover & Target, const BOOL bRan
 		if( Src.IsRangeObj( &Target, fRange ) )			// 3D distance check?
 		{
 			DoAttack( Src, Target, dwAtkMethod, tmRageTimeoutInterval );	//@@@@@@@@@@@@@@@@@@@@@@@@ Attack	
-			//			m_bGoTarget = TRUE;  // <- what is this for? 
 			// If it attacked, reset the attack delay.
 			const int nDelay	= (int)pProp->dwReAttackDelay - SEC( 1 ) + xRandom( SEC( 2 ) );
 			m_tmAttackPoint		= ::GetTickCount() + nDelay;
@@ -531,7 +516,6 @@ BOOL FLAttackBehavior::TryAttack( CMover & Src, CMover & Target, const BOOL bRan
 
 BOOL FLAttackBehavior::DoAttack( CMover & Src, CMover & Target, const DWORD dwAttackMethod, const DWORD tmRageTimeoutInterval )
 {
-	//CMover & Src			= AI.GetMover();
 	if( IsInvalidObj( &Src ) || dwAttackMethod == 0 )	
 		return FALSE;
 
@@ -566,13 +550,9 @@ BOOL FLAttackBehavior::DoAttack( CMover & Src, CMover & Target, const DWORD dwAt
 		else
 		{
 			Src.DoAttackMelee( &Target, OBJMSG_ATK1 );
- 			//int nError = Src.SendActMsg( OBJMSG_ATK1, Target.GetId(), 0, 0 );
- 			//if( nError > 0 ) 
- 			//	g_xWSUserManager->AddMeleeAttack( &Src, OBJMSG_ATK1, Target.GetId(), 0, MAKELONG( 0, (WORD)nError ) );
 		}
 	}
 
-	//m_tmRageTimeOut			= ::GetTickCount() + tmRageTimeoutInterval;		// Chase for s_tmAttack seconds after attacking.
 	m_tmRageTimeOut			= std::max( ::GetTickCount() + tmRageTimeoutInterval, tmRageTimeoutInterval );		// Chase after attack 
 	return TRUE;
 }
@@ -591,7 +571,6 @@ DWORD FLAttackBehavior::GetAtkRange( CMover & Src, const DWORD dwAtkMethod )
 
 DWORD FLAttackBehavior::GetAtkMethod_Near( CMover & Src )
 {
-//	MoverProp* pMoverProp = Src.GetProp();
 	const DWORD dwRandom = xRandom( 100 );
 	const int nDeathblow = (int)( Src.GetHitPointPercent() / 4.5f );
 	if( nDeathblow )
@@ -623,7 +602,6 @@ DWORD FLAttackBehavior::GetAtkMethod_Near( CMover & Src )
 
 DWORD FLAttackBehavior::GetAtkMethod_Far( CMover & Src )
 {
-//	MoverProp* pMoverProp = Src.GetProp();
 	const DWORD dwRandom = xRandom( 100 );
 
 	// Special attack check succeeded!
@@ -807,7 +785,6 @@ void FLCallHelperBehavior::TryCallHelper( CMover & Src, CMover & Target )
 			// FOR_LINKMAP itself is slow, so this loop was put inside.
 			for( int i = 0; i < pProp->m_nCallHelperMax; i++ )
 			{
-				//int nCallHelperIdx = Src.GetProp()->m_nCallHelperIdx[ i ];
 				const int nCallHelperNum = Src.GetProp()->m_nCallHelperNum[ i ];
 				// Calling anyone, or || when the option is to call only the same race, is it the same index?
 				// And.............
@@ -928,21 +905,15 @@ SetMoveToDest( CMover & Src, const OBJID dwOBJID )
 
 	Src.SetSpeedFactor( 2.0F );
 
-	//CMover * pTarget	= prj.GetMover( dwOBJID );
-	//if( IsValidObj( pTarget ) == TRUE )
-	//	SetTaget( pTarget->GetId(), pTarget->m_idparty );
 
 
 	Src.SetDestObj( dwOBJID, 0.0f, TRUE );
 
-//	g_xWSUserManager->AddMoverSetDestObj( &Src, dwOBJID );
 }
 
 void				
 SetReturnToBegin( CMover & Src, const D3DXVECTOR3 & vPosBegin )
 {
-	//Src.SetTarget( NULL_ID, 0 );
-	//Src.AIInit();
 
 	Src.SetSpeedFactor( 2.66F );
 	SetMoveToDest( Src, vPosBegin );
@@ -952,7 +923,6 @@ void
 SetMaxHP( CMover & Src )
 {
 	Src.SetPointParam( DST_HP, Src.GetMaxHitPoint() );
-	//Src.RemoveAllEnemies(); //list of those who hit it
 }
 
 
@@ -965,19 +935,11 @@ SetMaxHP( CMover & Src )
 
 
 //CMover * TryScanValidTargetByAggroFSM( FLAggro & AggroMng )
-//{
 //	//	if( AggroMng.GetOwnerObjID() == NULL_ID )
 //	//		return NULL;
 //
-//	CMover * pAggroOwner		= prj.GetMover( AggroMng.GetOwnerObjID() );
-//	if( IsValidObj( pAggroOwner ) == FALSE )
-//		return NULL;
 //
 //	OBJID aggroOBJID;
-//	if( AggroMng.GetMaxAggro( aggroOBJID ) == TRUE )
-//	{
-//		CMover * pAggroTarget	= prj.GetMover( aggroOBJID );
-//		if( IsValidObj( (CObj*)pAggroTarget ) == FALSE ||
 //			pAggroTarget->GetWorld()->GetID() != pAggroOwner->GetWorld()->GetID() ||
 //			pAggroTarget->IsDie() == TRUE ||
 //			pAggroTarget->HasBuffByIk3( IK3_TEXT_DISGUISE ) == TRUE ||										// if disguised 
@@ -985,17 +947,7 @@ SetMaxHP( CMover & Src )
 //			pAggroTarget->IsRegionAttr( RA_SAFETY ) == TRUE ||												// if in a safe zone
 //			pAggroTarget->IsFly() != pAggroOwner->IsFlyingNPC()												// if one side is flying.
 //			)		
-//		{
-//			AggroMng.RemoveMover( /**pAggroOwner,*/ aggroOBJID );
-//		}
-//		else
-//		{
-//			return pAggroTarget;
-//		}
-//	}
 //
-//	return NULL;
-//}
 
 
 BOOL	FLScanTarget::IsValidTarget( CMover & AIMover, CMover & Target, const FLAIOptionalFlags & kOptionalFlags )
@@ -1010,11 +962,6 @@ BOOL	FLScanTarget::IsValidTarget( CMover & AIMover, CMover & Target, const FLAIO
 		return FALSE;
 
 	// Invincible
-	//if( kOptionalFlags.bIgnoreMatchless == FALSE )
-	//{
-	//	if( Target.m_dwMode & ( MATCHLESS_MODE | MATCHLESS2_MODE ) )
-	//		return FALSE;
-	//}
 
 	// Stealth
 	if( kOptionalFlags.bIgnoreTransparent == FALSE )
@@ -1052,36 +999,18 @@ CMover * FLScanTarget::Stalking( CMover & AIMover, const OBJID objid, const FLAI
 
 //CMover *				
 //ScanTargetByNear( CMover & Behavior, CObj & CenterObj, const int nRangeMeter/*, const E_AI_TARGET_TYPE eTargetType*/ )
-//{
-//	const D3DXVECTOR3 vCenter	= CenterObj.GetPos();
 //
 //	CObj * pObj;
-//	CMover * pTarget		= NULL;
-//	const float fRadius		= ( float )( nRangeMeter * nRangeMeter );
 //	D3DXVECTOR3 vDist;
 //
 //	FOR_LINKMAP( CenterObj.GetWorld(), vCenter, pObj, nRangeMeter, CObj::linkPlayer, Behavior.GetLayer() )
-//	{
-//		FLASSERT( pObj->GetType() == OT_MOVER && static_cast< CMover * >( pObj )->IsPlayer() );
-//		pTarget				= static_cast< CMover * >( pObj );
-//		vDist			= pTarget->GetPos() - vCenter;
-//		if( D3DXVec3LengthSq( & vDist ) < fRadius )
-//		{
-//			if( IsValidObj( (CObj*)pTarget ) == TRUE &&
 //				pTarget->IsDie() == FALSE &&
 //				pTarget->HasBuffByIk3( IK3_TEXT_DISGUISE ) == FALSE &&										// if disguised 
 //				pTarget->HasBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) == FALSE &&		// if in stealth
 //				pTarget->IsRegionAttr( RA_SAFETY ) == FALSE &&// if in a safe zone
 //				pTarget->IsFly() == Behavior.IsFlyingNPC() &&
 //				pTarget->IsMode( TRANSPARENT_MODE ) == FALSE )	//Transparent state?
-//			{
-//				return pTarget;
-//			}
-//		}
-//	}
 //	END_LINKMAP
-//		return NULL;
-//}
 
 CMover * FLScanTarget::ByNear( CMover & Behavior, CObj & CenterObj, const int nRangeMeter, const FLAIOptionalFlags & kOptionalFlags  )
 {
@@ -1139,19 +1068,11 @@ CMover * FLScanTarget::ByAggro( CMover & AIMover, const FLAIOptionalFlags & kOpt
 }
 
 //CMover * TryScanValidTargetByAggro( CMover & AggroOwner )
-//{
 //	//Find the aggro object and 
-//	if( AggroOwner.m_pAIInterface == NULL || AggroOwner.m_pAIInterface->GetAggroMng() == NULL )
-//		return NULL;
 //
-//	FLAggro & AggroMng		= * AggroOwner.m_pAIInterface->GetAggroMng(); 
 //
 //
 //	OBJID aggroOBJID;
-//	if( AggroMng.GetMaxAggro( aggroOBJID ) == TRUE )
-//	{
-//		CMover * pAggroTarget	= prj.GetMover( aggroOBJID );
-//		if( IsValidObj( (CObj*)pAggroTarget ) == FALSE ||
 //			pAggroTarget->GetWorld()->GetID() != AggroOwner.GetWorld()->GetID() ||
 //			pAggroTarget->IsDie() == TRUE ||
 //			pAggroTarget->HasBuffByIk3( IK3_TEXT_DISGUISE ) == TRUE ||										// if disguised 
@@ -1159,127 +1080,29 @@ CMover * FLScanTarget::ByAggro( CMover & AIMover, const FLAIOptionalFlags & kOpt
 //			pAggroTarget->IsRegionAttr( RA_SAFETY ) == TRUE ||												// if in a safe zone
 //			pAggroTarget->IsFly() != AggroOwner.IsFlyingNPC()													// if one side is flying.
 //			)		
-//		{
-//			AggroMng.RemoveMover( /*AggroOwner,*/ aggroOBJID );
-//		}
-//		else
-//		{
-//			return pAggroTarget;
-//		}
-//	}
 //
-//	return NULL;
-//}
 
 
 //CMover * TryScanValidTargetByAggroFSM( const FLAIOptionalFlags & kOptionalFlags, FLAggro & AggroMng )
-//{
-//	CMover * pAggroOwner	= prj.GetMover( AggroMng.GetOwnerObjID() );
-//	if( IsValidObj( pAggroOwner ) == FALSE )
-//		return NULL;
 //
 //	OBJID aggroOBJID;
-//	if( AggroMng.GetMaxAggro( aggroOBJID ) == TRUE )
-//	{
-//		CMover * pAggroTarget	= prj.GetMover( aggroOBJID );
-//		if( IsValidObj( (CObj*)pAggroTarget ) == FALSE 
 //			|| IsValidTarget( kOptionalFlags, *pAggroOwner, *pAggroTarget ) == FALSE )
-//		{
-//			AggroMng.RemoveMover( /**pAggroOwner,*/ aggroOBJID );
-//		}
-//		else
-//		{
-//			return pAggroTarget;
-//		}
-//	}
 //
-//	return NULL;
-//}
 
 //BOOL					AutoChoiceRangeAttack( CMover & Src, CMover & Target )			//SelectAttackType
-//{
-//	MoverProp * pProp	= Src.GetProp();
 //	
 //
-//	int	nTargetJob		= 0;
-//	if( Target.IsPlayer() == TRUE )		nTargetJob = Target.GetJob();				// Target's job.
-//	const BOOL bRange	= ( pProp->m_bRangeAttack[ nTargetJob ] ) ? TRUE : FALSE;	// If the AI has a distance, it has a ranged AI.
-//	const int nRange	= pProp->m_bRangeAttack[ nTargetJob ] & 0x7F;
 //
-//	const BOOL bMelee	= ( BOOL )pProp->m_bMeleeAttack;							// Whether the AI also has a melee attack.
-//	if( bRange && bMelee )															// Has both ranged and melee
-//	{
-//		const D3DXVECTOR3 vDist	= Target.GetPos() - Src.GetPos();					// Distance to the target.
-//		const float fDistSq		= D3DXVec3LengthSq( &vDist );
 //
-//		const int nHalfRange	= nRange / 2;										// Half of the range.
-//		if( fDistSq < ( nHalfRange * nHalfRange ) )									// If it is too close to keep distance.
-//		{
-//			return FALSE;								// Use a melee attack.
-//		}
-//		else
-//		{
-//			return TRUE;								// There is distance to spare, so ranged attack.
-//		}
-//	} 
-//	else if( bRange == TRUE && bMelee == FALSE )		// Has ranged only
-//	{
-//		return TRUE;
-//	}
-//	else if( bRange == FALSE && bMelee == FALSE )		// Has ranged only
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID ATTACK TYPE : None RangeAttack & None MeeleeAttack : MonsterID(%d) ]" ), Src.GetIndex() );
-//	}
 //
 //	// Has melee only
-//	return FALSE;
-//}
 
 //void						SetMoveForRangeAttacking( CMover & Src, CMover & Target )
-//{
-//	int nTargetJob		= std::max( Target.GetJob(), 0 );
-//	if( nTargetJob >= MAX_JOB )
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "range violation %d" ), nTargetJob );
-//		nTargetJob = 0;
-//	}
 //
-//	MoverProp * pProp	= Src.GetProp();
-//	const FLOAT	fRange  = ( FLOAT )( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F );		// Range
-//	const BOOL bKeepRange = ( pProp->m_bRangeAttack[ nTargetJob ] & 0x80) ? TRUE : FALSE;	// Is the top 1 bit on? //keep-distance flag
 //
-//	const D3DXVECTOR3 vTargetTo = Target.GetPos() - Src.GetPos();
-//	const FLOAT fDist	= ::D3DXVec3Length( &vTargetTo );		// Distance to the enemy.
-//	if( bKeepRange )
-//	{
-//		if( ::fabs( fDist - fRange ) < 1.0f )	// If the difference between the enemy distance and range is within 1 meter, no need to move any more.
-//		{
-//			if( Src.IsEmptyDest() == FALSE )	// Moving.
-//				SetMoveToDest( Src, Src.GetPos() );	// Move to current position - on the server same as stop. On the client, move to the server's position.
-//		} 
-//		else
-//		{
 //			// fRangekeep the distance of ...
-//			if( fDist < fRange )	
-//			{
-//				const FLOAT fAngle	= GetDegreeX( Src.GetPos(), Target.GetPos() );	// Swapping the dest and src parameters gives the opposite direction.
-//				D3DXVECTOR3 vDst	= Src.GetPos() + VelocityToVec( fAngle, 10 );
-//				SetMoveToDest( Src, vDst );  // Run in the opposite direction to widen the distance.
-//			} 
-//			else
-//				SetMoveToDest( Src, Target.GetId() );	// The distance to the target is longer than the range, so approach.
-//		}
-//	} 
 //	else	// not keepRange
-//	{
-//		if( fDist < fRange )		// If within range, stay in place.
-//		{
-//			if( Src.IsEmptyDest() == FALSE )	// Moving.
-//				SetMoveToDest( Src, Src.GetPos() );		// Move to current position - on the server same as stop. On the client, move to the server's position.
 //		} else
-//			SetMoveToDest( Src, Target.GetId() );	// If out of range, approach the target.
-//	}
-//}
 
 BOOL					RecvConditionUpdate( CMover & Src )
 {
@@ -1316,195 +1139,55 @@ BOOL					RecvConditionUpdate( CMover & Src )
 
 //#undef max
 //BOOL		TryAttack( CMover & Src, CMover & Target, const BOOL bRangeAttack, const DWORD tmRageTimeout )	//SubAttackChance
-//{
 //	//CMover & Src			= AI.GetMover();
-//	MoverProp *pProp		= Src.GetProp();
-//	if( pProp == NULL )
-//		return FALSE;
 //
-//	int	nTargetJob			= 0;
-//	if( Target.IsPlayer() )
-//		nTargetJob			= std::max( Target.GetJob(), 0 );
 //
-//	if( nTargetJob >= MAX_JOB )
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "range violation %d" ), nTargetJob );
-//		nTargetJob = 0;
-//	}
 //
 //	//const BOOL bRangeAttack = ( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F ) ? TRUE : FALSE;	// Is there a long-range attack AI.
 //
-//	FLAggro::SumFirstTargetAggro( Src, Target.GetId() );
 //
-//	const DWORD dwAtkMethod		= ( bRangeAttack ) ? GetAtkMethod_Far( Src ) : GetAtkMethod_Near( Src );
-//	const DWORD dwAtkRange		= GetAtkRange( Src, dwAtkMethod );
 //	// If long-range attack is selected?
-//	if( dwAtkRange == AR_RANGE || dwAtkRange == AR_WAND )
-//	{
 //		// Judge effective distance
-//		const FLOAT fRange		= ( float )( pProp->m_bRangeAttack[ nTargetJob ] & 0x7F ) + 1.0f;		// Just fire up to about range +1 meter.
 //
-//		const D3DXVECTOR3 vTargetTo = Src.GetPos() - Target.GetPos();	
-//		if( IsInRange( vTargetTo, fRange ) == TRUE )		// Has it approached to the attack distance specified by the AI?
-//		{
-//			DoAttack( Src, Target, dwAtkMethod, tmRageTimeout );	//@@@@@@@@@@@@@@@@@@@@@@@@ Attack		
-//			Src.m_AIMonsterData.tmAttackPoint	= ::GetTickCount() + SEC( 3 );		// Long-range state. Set a 3 second attack delay.
-//		}
-//	} 
-//	else
-//	{
-//		const FLOAT fRange	= Src.GetAttackRange( dwAtkRange );
-//		if( Src.IsRangeObj( &Target, fRange ) )			// 3D distance check?
-//		{
-//			DoAttack( Src, Target, dwAtkMethod, tmRageTimeout );	//@@@@@@@@@@@@@@@@@@@@@@@@ Attack	
 ////			m_bGoTarget = TRUE;  // <- what is this for? 
 //			// If it attacked, reset the attack delay.
-//			const int nDelay	= (int)pProp->dwReAttackDelay - SEC( 1 ) + xRandom( SEC( 2 ) );
-//			Src.m_AIMonsterData.tmAttackPoint	= ::GetTickCount() + nDelay;
-//			FLTRACE_LOG( PROGRAM_NAME, _T( "AtkDelay:%d" ), (int)nDelay );
-//		}
-//	}
 //	// Melee attack is handled in ARRIVAL. Wouldn't it be fine to handle it here?
 //
-//	return TRUE;
-//}
 
 //BOOL						DoAttack( CMover & Src, CMover & Target, const DWORD dwAttackMethod, const DWORD tmRageTimeout )
-//{
 //	//CMover & Src			= AI.GetMover();
-//	if( IsInvalidObj( &Src ) || dwAttackMethod == 0 )	
-//		return FALSE;
 //
-//	const DWORD dwAtkItemID = GetAtkItemId( Src, dwAttackMethod );
-//	ItemProp* pItemProp		= prj.GetItemProp( dwAtkItemID );
-//	if( pItemProp == NULL )
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s %d %d" ), Src.GetName(), dwAttackMethod, dwAtkItemID );
-//		return FALSE;
-//	}
 //
-//	if( pItemProp->dwAttackRange == AR_RANGE || pItemProp->dwAttackRange == AR_WAND )
-//	{
 //		// A long-range attack is determined by getting the attribute from the attack item attribute of the selected attack method (dwAtkMethod).
 //		// The server creates idSfx and registers it to itself. Later, when the client reports a hit to the server, compare against it and apply damage.
-//		const int idSfxHit	= Src.m_sfxHitArray.Add( 0, Target.GetId(), AF_GENERIC, 0 );	// This part seems like it should go inside DoAttackRange.
-//		if( dwAtkItemID == NULL_ID )
-//			FLERROR_LOG( PROGRAM_NAME, _T( "Warning: dwAtk2 of %s is not specified" ), Src.GetName() );
 //
-//		if( Src.DoAttackRange( &Target, dwAtkItemID, idSfxHit ) != 1 )
-//			Src.m_sfxHitArray.RemoveSfxHit( idSfxHit, FALSE );	// Remove what was added to sfxHitArray.Add. 
-//	}
-//	else
-//	{
 //		// A special (finishing) attack cannot get its info from properties, so it is decided by the attack method (dwAtkMethod).
 //		// The special attack routine may also perform a short-range attack internally.
-//		if( dwAtkItemID == NULL_ID )
-//			FLERROR_LOG( PROGRAM_NAME, _T( "Warning: attack %d of %s is not specified" ), Src.GetName(), dwAttackMethod );
-//		if( dwAttackMethod == 3 )
-//			Src.DoAttackSP( &Target, dwAtkItemID );
-//		else
-//		{
-//			int nError = Src.SendActMsg( OBJMSG_ATK1, Target.GetId(), 0, 0 );
-//			if( nError > 0 ) 
-//				g_xWSUserManager->AddMeleeAttack( &Src, OBJMSG_ATK1, Target.GetId(), 0, MAKELONG( 0, (WORD)nError ) );
-//		}
-//	}
 //
-//	Src.m_AIMonsterData.tmRageTimeOut			= ::GetTickCount() + tmRageTimeout;		// Chase for s_tmAttack seconds after attacking.
-//	return TRUE;
-//}
 
 
 //DWORD					GetAtkMethod_Near( CMover & Src )
-//{
-//	MoverProp* pMoverProp = Src.GetProp();
-//	const DWORD dwRandom = xRandom( 100 );
-//	const int nDeathblow = (int)( Src.GetHitPointPercent() / 4.5f );
-//	if( nDeathblow )
-//	{
-//		if( !xRandom( nDeathblow ) )
-//			return 3;
-//	}
 //
-//	switch( Src.m_dwBelligerence )
-//	{
 //	case BELLI_MELEE2X:
-//		if( dwRandom < 60 )
-//			return 1;
-//		return 2;
-//		break;
 //	case BELLI_MELEE:
-//		if( dwRandom < 80 )
-//			return 1;
-//		return 2;
-//		break;
 //	case BELLI_RANGE:
-//		if( dwRandom < 50 )
-//			return 1;
-//		return 2;
-//		break;
-//	}
-//	return 1;
-//}
 
 
 //DWORD				GetAtkMethod_Far( CMover & Src )
-//{
-//	MoverProp* pMoverProp = Src.GetProp();
-//	const DWORD dwRandom = xRandom( 100 );
 //
 //	// Special attack check succeeded!
-//	const int nDeathblow = (int)( Src.GetHitPointPercent() / 4.5f );
-//	if( nDeathblow )
-//	{
-//		if( !xRandom( nDeathblow ) )
-//			return 3;
-//	}
 //
-//	switch( Src.m_dwBelligerence )
-//	{
 //	case BELLI_MELEE2X:
-//		if( dwRandom < 50 )
-//			return 1;
-//		return 2;
-//		break;
 //	case BELLI_MELEE:
-//		if( dwRandom < 30 )
-//			return 1;
-//		return 2;
-//		break;
 //	case BELLI_RANGE:
-//		if( dwRandom < 20 )
-//			return 1;
-//		return 2;
-//	}
-//	return 1;
-//}
 //
 //DWORD					GetAtkRange( CMover & Src, const DWORD dwAtkMethod )
-//{
 //	//ItemProp* pItemProp = GetAtkProp( dwAtkMethod );
-//	ItemProp * pItemProp	= prj.GetItemProp( GetAtkItemId( Src, dwAtkMethod ) );
 //#ifdef _DEBUG
-//	if( pItemProp == NULL )
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp->dwAtk%dis NULL. (%s)" ), dwAtkMethod, Src.GetName() );
-//	}
 //#endif
-//	return pItemProp->dwAttackRange;
-//}
 //
 //DWORD					GetAtkItemId( CMover & Src, const DWORD dwAtkMethod )
-//{
-//	switch( dwAtkMethod )
-//	{ 
 //	case 1:
-//		return Src.GetProp()->dwAtk1;
 //	case 2:
-//		return Src.GetProp()->dwAtk2;
 //	case 3:
-//		return Src.GetProp()->dwAtk3;
-//	}
-//	return 0;
-//}
 

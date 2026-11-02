@@ -21,7 +21,6 @@ void	IndonesiaAuthTimeout( void* pParam, AUTH_INFO* pAuthInfo )
 	FLIDNAuthClient* pIDNAuthClient = reinterpret_cast< FLIDNAuthClient* >( pParam );
 	if( pIDNAuthClient != NULL )
 	{
-		//pIDNAuthClient->SendLogoutNTY( pAuthInfo->AccountInfo.szAccount );
 		FLERROR_LOG( PROGRAM_NAME, _T( "Indonesia Auth Login Timeout: %s" ), pAuthInfo->AccountInfo.szAccount );
 	}
 }

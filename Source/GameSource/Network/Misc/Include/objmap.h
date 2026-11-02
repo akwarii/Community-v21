@@ -57,7 +57,6 @@ public:
 
 	int GetCount( void )
 		{
-//			CMclAutoLock Lock( m_AccessLock );
 			return m_nTop;
 		}
 };
@@ -105,10 +104,6 @@ inline BOOL CObjMap::Add( CCtrl* pCtrl )
 		pCtrl->SetId( id );
 	#endif
 	}
-	//else
-	//{
-	//	int i = 0;
-	//}
 
 	if( m_map.insert(std::make_pair( id, pCtrl ) ).second )
 		return TRUE;

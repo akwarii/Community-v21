@@ -22,7 +22,6 @@ CWndSummonAngel::CWndSummonAngel()
 	m_pStatic[2] = NULL;
 	m_nitemcount = 0;
 	m_nowStarting = FALSE;
-//	m_isCreateSuccess = FALSE;
 }
 
 CWndSummonAngel::~CWndSummonAngel() 
@@ -44,8 +43,6 @@ void CWndSummonAngel::OnDestroy()
 	if(m_pWndInventory != NULL)
 		m_pWndInventory->CISetDieFlag_ItemCtrl( FALSE );		//Why TRUE?
 	
-// 	if(m_pWndInventory != NULL)
-// 		m_pWndInventory->m_wndItemCtrl.SetDieFlag(FALSE);
 }
 
 void CWndSummonAngel::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
@@ -421,7 +418,6 @@ void CWndSummonAngel::ReFreshAll(BOOL extracheck)
 	m_nMoonstone = 0;
 	m_nitemcount = 0;
 	m_nowStarting = FALSE;
-//	m_isCreateSuccess = FALSE;
 	SummonRateRefresh();
 }
 
@@ -525,7 +521,6 @@ void CWndSummonAngel::SummonRateRefresh()
 /*
 void CWndSummonAngel::CreateAngelIs(BOOL isSuccess, char* createAngel)
 {
-//	m_isCreateSuccess = isSuccess;
 	m_CreateAngel.Format("%s", createAngel);
 	SummonAngel();
 }

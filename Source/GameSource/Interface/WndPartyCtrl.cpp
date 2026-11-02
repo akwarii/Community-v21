@@ -24,7 +24,6 @@ CWndPartyCtrl::CWndPartyCtrl()
 }
 CWndPartyCtrl::~CWndPartyCtrl()
 {
-//	ResetContent();
 	DeleteDeviceObjects();
 }
 void CWndPartyCtrl::Create( DWORD dwListCtrlStyle, RECT& rect, CWndBase* pParentWnd, UINT nID )
@@ -86,7 +85,6 @@ void CWndPartyCtrl::OnDraw( C2DRender* p2DRender )
 
 	CPoint pt( 3, 3 );
 
-//	pt.y -= ( m_nFontHeight + 3 ) * m_wndScrollBar.GetScrollPos();
 
 //sun: 11, Messenger window improvement
 	CWndMessenger* pWndMessenger = (CWndMessenger*)GetWndBase( APP_MESSENGER_ );
@@ -247,7 +245,6 @@ void CWndPartyCtrl::OnRButtonDblClk( UINT nFlags, CPoint point)
 }
 void CWndPartyCtrl::OnSize( UINT nType, int cx, int cy )
 {
-//	m_string.Reset( g_2DRender.m_pFont, &GetClientRect() );
 
 	CRect rect = GetWindowRect();
 	rect.left = rect.right - 15;

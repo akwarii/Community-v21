@@ -40,10 +40,6 @@ void CWndTutorial::OnInitialUpdate()
 	LoadTutorial( MakePath( DIR_CLIENT,  _T( "tutorial.inc" ) ) );
 
 	// Part that moves the window to the center.
-	// CRect rectRoot = m_pWndRoot->GetLayoutRect();
-	// CRect rectWindow = GetWindowRect();
-	// CPoint point( rectRoot.right - rectWindow.Width(), 110 );
-	// Move( point );
 	MoveParentCenter();
 } 
 // Calling this function for the first time opens the window.
@@ -112,10 +108,8 @@ BOOL CWndTutorial::LoadTutorial(LPCTSTR lpszFileName)
 	s.tok = 0;
 	m_mapTutorial.clear();
 
-	// {
 	//	Title (string)
 	//	Content (string)
-	// }
 	while( s.tok != FINISHED )
 	{
 		s.GetToken();	// {

@@ -60,7 +60,6 @@ void CCreateMonster::LoadScript()
 			pCreateMonsterProp->dwKeepTime = static_cast<DWORD>( lua.GetFieldToNumber( -1, "dwKeepTime" ) );
 		}
 
-		//lua_getfield( lua.GetLuaState(), -1, "tMonster" );
 		lua.GetField( -1, "tMonster" );
 		lua.PushNil();
 		while( lua.TableLoop( -2 ) )
@@ -206,12 +205,6 @@ void CCreateMonster::CreateMonster( FLWSUser* pUser, DWORD dwObjId, D3DXVECTOR3 
 		if( pWorld->ADDOBJ( pObj, FALSE, pUser->GetLayer() ) == TRUE )
 		{
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "i";
-			//aLogItem.SendName = pUser->GetName();
-			//char szTemp[128] = {0,};
-			//FLSPrintf( szTemp, _countof( szTemp ), "M_C_%s", pMoverProp->szName ); 
-			//mem_set( szTemp+31, 0, sizeof(szTemp)-31 );
-			//aLogItem.RecvName = szTemp;
 
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "i" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
@@ -252,12 +245,6 @@ void CCreateMonster::RemoveInfo( CMover* pMover )
 	if( pMover )
 	{
 		LogItemInfo aLogItem;
-		//aLogItem.Action = "i";
-		//aLogItem.SendName = CPlayerDataCenter::GetInstance()->GetPlayerString( createMonsterInfo.dwOwnerId );
-		//char szTemp[128] = {0,};
-		//FLSPrintf( szTemp, _countof( szTemp ), "M_%c_%s", createMonsterInfo.chState, pMover->GetName() ); 
-		//memset( szTemp+31, 0, sizeof(szTemp)-31 );
-		//aLogItem.RecvName = szTemp;
 
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "i" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), CPlayerDataCenter::GetInstance()->GetPlayerString( createMonsterInfo.dwOwnerId ) );

@@ -334,26 +334,10 @@ void CWndGHTeleporter::OnLButtonDown( UINT nFlags, CPoint point )
 
 	m_nSelectedSlot = selectedSlot;
 // 
-// 	size_t size = m_cWndItems.size();
-// 	if( size == 0 )
-// 		return;
 // 
-// 	HOUSING_ITEM& kFirst =  m_cWndItems[ 0 ];
-// 	if( !kFirst.m_bDeploy )
-// 		--selectedSlot;
 // 
-// 	if( selectedSlot > size -1 )
-// 		return;
 // 
-// 	HOUSING_ITEM& kItem = m_cWndItems[ selectedSlot ];
 // 	
-// 	m_GlobalShortcut.m_pFromWnd = this;
-// 	m_GlobalShortcut.m_dwShortcut = SHORTCUT_ITEM;
-// 	m_GlobalShortcut.m_dwType     = ITYPE_ITEM;
-// 	m_GlobalShortcut.m_dwId       = 0;
-// 	m_GlobalShortcut.m_dwIndex    = kItem.m_nIndex;
-// 	m_GlobalShortcut.m_pTexture   = m_pTexture[ selectedSlot ];
-// 	m_GlobalShortcut.m_dwData     = selectedSlot;
 }
 
 void CWndGHTeleporter::OnDraw(C2DRender* p2DRender)
@@ -451,37 +435,14 @@ void CWndGHTeleporter::OnMouseWndSurface( CPoint point )
 	if( m_cWndItems.empty( ) )
 		return;
 	
-// 	for(int i=0; i<MAX_VIS; i++)
-// 	{
-// 		wndCtrl = GetWndCtrl( m_nCtrlId[i] );
-// 		rect = wndCtrl->rect;
-// 		if( rect.PtInRect( point ) )
-// 		{
-// 			ClientToScreen( &point );
-// 			ClientToScreen( &rect );
 // 
-// 			DWORD dwIndex = pItem->GetGeneralPiercingItemID( i );
-// 			if(  0 != dwIndex )	
-// 			{
-// 				if( NULL == m_pItemElem[ i ] )
-// 					m_pItemElem[ i ] = new FLItemElem;
 // 			
-// 				m_pItemElem[ i ]->m_dwItemId = dwIndex;
 // 
-// 				time_t endTime = pItem->GetVisPetPiercingItemKeepTime( i );
 // 				//DWORD remainTime = endTime - timeGetTime( );
-// 				m_pItemElem[ i ]->m_dwKeepTime = endTime;
 // 			
 // 			}else
-// 			{
-// 				SAFE_DELETE( m_pItemElem[ i ] );
-// 				continue;
-// 			}
 // 
-// 			g_WndMng.PutToolTip_Item( (FLItemBase*)m_pItemElem[i], point, &rect );
-// 		}
 // 
-// 	}
 }
 
 GH_Fntr_Info* CWndGHTeleporter::GetInstalledItem( int& serverSlot )
@@ -802,5 +763,4 @@ void CWndGHUpkeep::OnOK()
 	data.dwItemId = nBuy; //Period (days)
 	GuildHouse->SendClientToWorld( GUILDHOUSE_PCKTTYPE_UPKEEP, data, NULL_ID );
 
-//	PLAYSND( SND_INF_TRADE );
 }

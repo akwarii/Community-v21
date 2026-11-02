@@ -58,7 +58,6 @@ FLNPCSummoner::TryInactivateNPCByRange( FLWSUser & Owner, const float fRange )
 {
 	if( Owner.IsPlayer() == FALSE )
 	{
-		//FLERROR_LOG( PROGRAM_NAME, _T( "[ Owner is not player : name(%s) ]" ), Owner.GetName() );
 		return E_OPERATION::NO_OPERATION;
 	}
 
@@ -82,7 +81,6 @@ FLNPCSummoner::TryInactivateNPCByRange( FLWSUser & Owner, const float fRange )
 		)
 	{
 		return InactivateNPC( Owner );
-//		return E_OPERATION::INACTIVE;
 	}
 
 	return E_OPERATION::NO_OPERATION;
@@ -208,9 +206,6 @@ FLNPCSummoner::InactivateNPC( FLWSUser & Owner )
 //
 //
 //BOOL FLCalledNPCMng::OnUseSkill( FLWSUser & Owner )
-//{
-//	return FALSE;
-//}
 //
 //
 //
@@ -219,13 +214,6 @@ FLNPCSummoner::InactivateNPC( FLWSUser & Owner )
 //
 //
 //BOOL FLCalledNPCMng::OnUseItem( FLWSUser & Owner, FLItemElem & ItemElem )
-//{
-//	PT_ITEM_SPEC pSpec	= ItemElem.GetProp();
-//	if( pSpec == NULL )
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "[ NOT EXIST ITEM SPEC - User(%u) ItemIndex(%u) ObjIndex(%u) ObjID(%u) ]" ), Owner.m_idPlayer, ItemElem.m_dwItemId, ItemElem.m_dwObjIndex, ItemElem.m_dwObjId );
-//		return FALSE;
-//	}
 //
 //	//if( ITEM_CALL_NPC_MAX >= bimapCalledNPC.size() )
 //	//{
@@ -247,10 +235,8 @@ FLNPCSummoner::InactivateNPC( FLWSUser & Owner )
 //	//}
 //
 //	//return InactivateNPC( Owner, ItemElem );
-//}
 //
 //BOOL FLCalledNPCMng::InactivateNPC( FLWSUser & Owner, FLItemElem & ItemElem )
-//{
 //	//PT_ITEM_SPEC pSpec	= ItemElem->GetProp();
 //	//if( pSpec == NULL )
 //	//{
@@ -279,17 +265,8 @@ FLNPCSummoner::InactivateNPC( FLWSUser & Owner )
 //	//bimapUsedItem.erase( ItemElem.m_dwObjId );
 //
 //	//g_dpDBClient.CalluspPetLog( Owner.m_idPlayer, ItemElem.GetSerialNumber(), 0, PETLOGTYPE_RELEASE, ItemElem.m_pPet );
-//	return TRUE;
-//}
 //
 //BOOL FLCalledNPCMng::activateNPC( FLWSUser & Owner, FLItemElem & ItemElem )
-//{
-//	PT_ITEM_SPEC pSpec	= ItemElem.GetProp();
-//	if( pSpec == NULL )
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "[ NOT EXIST ITEM SPEC - User(%u) ItemIndex(%u) ObjIndex(%u) ObjID(%u) ]" ), Owner.m_idPlayer, ItemElem.m_dwItemId, ItemElem.m_dwObjIndex, ItemElem.m_dwObjId );
-//		return FALSE;
-//	}
 ////
 ////	CMover  * pNPC			= CreateNPC( Owner.GetId(), *Owner.GetWorld(), pSpec->szTextFileName, Owner.GetPos(), pSpec->dwLinkKind, 1		//1 == aggressiveness
 ////#ifdef __LAYER_1015
@@ -329,7 +306,6 @@ FLNPCSummoner::InactivateNPC( FLWSUser & Owner )
 ////	g_dpDBClient.CalluspPetLog( Owner.m_idPlayer, ItemElem.GetSerialNumber(), 0, PETLOGTYPE_CALL, ItemElem.m_pPet );
 ////
 ////	return E_OPERATION::ACTIVE;
-//}
 //
 
 

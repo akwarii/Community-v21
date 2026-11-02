@@ -15,22 +15,14 @@ CTextureManager		g_TextureMng;
 
 CTextureManager :: CTextureManager()
 {
-//	int		i;
 
 	memset( m_pMaterial, 0, sizeof(m_pMaterial) );
-//	for( i = 0; i < MAX_MATERIAL; i ++ )
-//	{
-//		m_pMaterial[i].m_bActive = FALSE;
-//		m_pMaterial[i].strBitMapFileName[0] = 0;
-//	}
 	m_nMaxTexture = 0;
-	//m_pd3dDevice = NULL;
 }
 
 CTextureManager :: ~CTextureManager()
 {
 	DeleteDeviceObjects();
-//	m_pd3dDevice = NULL;
 }
 HRESULT CTextureManager::DeleteDeviceObjects()
 {
@@ -161,8 +153,6 @@ MATERIAL*	CTextureManager :: AddMaterial( LPDIRECT3DDEVICE9 pd3dDevice, D3DMATER
 	pMaterial->Power = 0.0f;
 
 	pMList->m_Material = *pMaterial;
-//	memcpy( &pMList->m_Material, pMaterial, sizeof(D3DMATERIAL9) );  // Copy material contents
-//	memcpy( pMList->strBitMapFileName, strFileName, strlen(strFileName) );  // Copy texture filename
 
 	FLStrcpy( pMList->strBitMapFileName, _countof( pMList->strBitMapFileName ), strFileName );		// Copy texture filename
 	pMList->m_pTexture = pTexture;

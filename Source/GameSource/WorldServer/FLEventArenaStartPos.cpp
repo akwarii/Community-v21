@@ -206,7 +206,6 @@ const T_WORLD_POSITION*	FLEventArenaStartPos::GetWall()	const
 T_WORLD_POSITION	FLEventArenaStartPos::GetDeathNPC()	const
 {
 	T_WORLD_POSITION tPos;
-	//::mem_set( &tPos, 0, sizeof( tPos ) );
 
 	const T_EVENT_ARENA_START_POSITION_SPEC* pSpec = GetRandPos( m_vecDeathNPC );
 	if( pSpec != NULL )

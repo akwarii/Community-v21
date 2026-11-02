@@ -530,7 +530,6 @@ BOOL CAIEgg::StateInit( const AIMSG & msg )
 
 BOOL CAIEgg::MoveProcessIdle( const AIMSG & msg )
 {
-//	static	CTimer	tmTrace( 333.33F );
 	
 	CMover *pMover = GetMover();
 	CMover *pOwner = prj.GetMover( m_idOwner ); 
@@ -548,8 +547,6 @@ BOOL CAIEgg::MoveProcessIdle( const AIMSG & msg )
 		FLOAT fAngH		= pOwner->GetAngleX();
 
 		D3DXVECTOR3 vPos;
-//		AngleToVector( &vPos, fAngXZ, -fAngH, 1.0f );
-//		vPos	+= pOwner->GetPos();
 		vPos	= pOwner->GetPos();
 		vPos.y	= pOwner->GetWorld()->GetLandHeight( pOwner->GetPos() );
 
@@ -583,21 +580,12 @@ BOOL CAIEgg::MoveProcessIdle( const AIMSG & msg )
 		if( fDistSq >1.0f )
 		{
 			MoveToDst( vPos );
-//			m_nState = PETSTATE_TRACE;
 		}
 	}
 	/*
 	else if( m_nState == PETSTATE_TRACE )
 	{
-//		if( pOwner->IsRangeObj( pMover, 0 ) == TRUE )	// Approached the master.
-//		if( pMover->IsEmptyDestPos() )
-//		if( tmTrace.Over() )
-//		{
-//			tmTrace.Reset();
 			m_nState = PETSTATE_IDLE;	// Switch to idle state
-//			pMover->SendActMsg( OBJMSG_STOP );	// Stop motion
-//			pMover->ClearDest();	// Clear movement target.
-//		}
 	}
 	*/
 	return TRUE;

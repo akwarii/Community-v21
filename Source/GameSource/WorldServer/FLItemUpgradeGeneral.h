@@ -14,7 +14,6 @@ class FLItemUpgradeGeneral : public FLItemUpgradeBase
 		FLItemUpgradeGeneral();
 		virtual ~FLItemUpgradeGeneral();
 
-//		static FLItemUpgradeGeneral*	GetInstance();
 
 		bool			LoadScript( const TCHAR* pszFileName );
 

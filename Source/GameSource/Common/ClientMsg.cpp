@@ -9,10 +9,8 @@ CClientMsg g_ClientMsg;
 
 CClientMsg::CClientMsg()
 {
-//	m_textArray.SetSize( 10 );
 	m_nLineSpace = 1;
 	m_nBeginLine =  0;
-	//m_nAddLineNum = 0;
 	m_timer.Set(5000);
 	m_pFont = NULL;
 	m_pFontEffect = NULL;
@@ -25,10 +23,8 @@ CClientMsg::~CClientMsg()
 }
 void CClientMsg::SetClientMessage( int nSize, int nLineSpace )
 {
-//	m_textArray.SetSize( nSize );
 	m_nLineSpace = nLineSpace;
 	m_nBeginLine =  0;
-	//m_nAddLineNum = 0;
 	m_timer.Set(3000);
 }
 void CClientMsg::ClearAllMessage()
@@ -37,17 +33,12 @@ void CClientMsg::ClearAllMessage()
 	for( int i = 0; i < m_textArray.GetSize(); i++ )
 	{
 		lpClientMsg = (LPCLIENTMSG)m_textArray.GetAt(i);
-		//if(pImage->m_pDibBitmap)
-			//delete pImage->m_pDibBitmap;
 		SAFE_DELETE( lpClientMsg );
 	}
 	m_textArray.RemoveAll();
-//	m_nAddLineNum = 0;  
 }
 void CClientMsg::Render( CPoint point, C2DRender* p2DRender )
 {
-	//point.x = 1024 / 2;
-	//point.y = 768 / 2 + 100;
 	CSize size;	
 	m_nLineSpace = -3;
 	LPCLIENTMSG lpClientMsg;
@@ -65,7 +56,6 @@ void CClientMsg::Render( CPoint point, C2DRender* p2DRender )
 			pt.x = pt.x - size.cx / 2;
 			pt.y = pt.y + ( ( m_textArray.GetSize() * ( size.cy + m_nLineSpace ) ) / 2 ) + nLine;
 			lpClientMsg->m_string.SetColor( ( lpClientMsg->m_nAlpha << 24 ) | ( lpClientMsg->m_dwRGB & 0x00ffffff ) );
-			//p2DRender->TextOut_EditString( pt.x - 1, pt.y - 1, lpClientMsg->m_string );
 			p2DRender->TextOut_EditString( pt.x, pt.y, lpClientMsg->m_string );
 			
 			if( lpClientMsg->m_nAlpha != 255 )
@@ -93,21 +83,16 @@ void CClientMsg::Render( CPoint point, C2DRender* p2DRender )
 }
 void CClientMsg::SetLinePos(C2DRender* p2DRender,int nLinePos)
 {
-//	MakeImageString(p2DRender);
 }
 void CClientMsg::SetRectPage(C2DRender* p2DRender,CRect rect)
 {
 	ClearAllMessage();
 	m_rectPage = rect;
-	//SetSize(rect.Height() / ( p2DRender->GetFontManager()->GetHanFontSize().cy + m_nLineSpace));
-//	MakeImageString(p2DRender);
 }
 void CClientMsg::SetLineNum(C2DRender* p2DRender,int nLineNum)
 {
 	ClearAllMessage();
-	//rectPage = rect;
 	SetSize(nLineNum);
-//	MakeImageString(p2DRender);
 }
 void CClientMsg::Scroll()
 {
@@ -144,7 +129,6 @@ void CClientMsg::AddMessage( LPCTSTR lpszMessage, DWORD RGB, BOOL bEffect )
 	lpClientMsg->m_string.SetParsingString( lpszMessage, 0xffffffff );
 	lpClientMsg->m_pFont = bEffect ? m_pFontEffect : m_pFont;
 	lpClientMsg->m_nAlpha = 255;
-	//m_textArray.SetAt( m_nAddLineNum, lpClientMsg );
 	m_textArray.Add(lpClientMsg);
 	int nMax = 6;
 	if( m_textArray.GetSize() > nMax )
@@ -152,6 +136,5 @@ void CClientMsg::AddMessage( LPCTSTR lpszMessage, DWORD RGB, BOOL bEffect )
 		SAFE_DELETE_CONST( (LPCLIENTMSG)m_textArray.GetAt( 0 ) );
 		m_textArray.RemoveAt( 0 );
 	}
-	//m_nAddLineNum++;
 	m_timer.Set( 3000 );
 }

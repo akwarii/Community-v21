@@ -279,7 +279,6 @@ BOOL CLEvent::DoTestAddComponent( CLEComponent* pComponent )
 		FLSPrintf( lpString, _countof( lpString ), prj.GetText( TID_GAME_L_EVENT_CREATE_S006 ), CPlayerDataCenter::GetInstance()->GetPlayerString( m_pLord->Get() ), pComponent->GetIFactor() * 100 );
 	}
 	
-//	if( g_xFlyffConfig->GetMainLanguage() != LANG_GER && g_xFlyffConfig->GetMainLanguage() != LANG_FRE )
 	{
 		CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 		if( pWndWorld )

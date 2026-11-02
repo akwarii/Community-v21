@@ -121,7 +121,6 @@ void CGuildHouseDBCtrl::CreateGuildHouse( CAr & ar, DPID dpId )
 	DWORD dwPlayerId, dwGuildId;
 	ar >> dwPlayerId >> dwGuildId;
 	
-//	BOOL bResult = FALSE;
 	CQuery* pQuery = GetQueryObject();
 
 	BEFORESENDDUAL( arCreate, PACKETTYPE_GUILDHOUSE_BUY, DPID_UNKNOWN, DPID_UNKNOWN );

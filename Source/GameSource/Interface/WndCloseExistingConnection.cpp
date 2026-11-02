@@ -38,7 +38,6 @@ void CWndCloseExistingConnection::OnInitialUpdate()
 
 	m_wndText.Create( WBS_NODRAWFRAME, rect, this, 0 );
 	m_wndText.SetString( _T( prj.GetText(TID_DIAG_0065) ) );//prj.GetTextColor(TID_DIAG_0065) );
-	//m_wndText.SetString( _T( "This account is currently connected. Do you want to disconnect the existing connection?" ), 0xff000000 );
 	m_wndText.ResetString();
 
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -84,7 +83,6 @@ BOOL CWndCloseExistingConnection::OnChildNotify( UINT message, UINT nID, LRESULT
 	}
 	else if( nID == WIDC_NO )
 	{
-//		g_dpCertified.Destroy( TRUE );
 		CWndLogin* pWndLogin	= (CWndLogin*)g_WndMng.GetWndBase( APP_LOGIN );
 		if( pWndLogin )
 			pWndLogin->GetDlgItem( WIDC_OK )->EnableWindow( TRUE );

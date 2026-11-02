@@ -39,8 +39,6 @@ public:
 	float m_GreenAngelRate;
 
 	BOOL m_nowStarting;
-//	BOOL m_isCreateSuccess;
-//	CString m_CreateAngel;
 	
 	CWndInventory* m_pWndInventory;
 public: 
@@ -67,8 +65,6 @@ public:
 	int HitTest( CPoint point );
 	void SummonRateRefresh();
 	void ReFreshAll(BOOL extracheck);
-//	void CreateAngelIs(BOOL isSuccess, char* createAngel);
-//	void SummonAngel();
 	void SetDie(FLItemElem* pItemElem);
 }; 
 

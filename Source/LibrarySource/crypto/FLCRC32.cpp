@@ -184,8 +184,6 @@ void CRC32::Update(const byte *s, unsigned int n)
 void CRC32::ThrowIfInvalidTruncatedSize(unsigned int size) const
 {
 	(size);
-//	if (size > DigestSize())
-//		throw InvalidArgument("HashTransformation: can't truncate a " + IntToString(DigestSize()) + " byte digest to " + IntToString(size) + " bytes");
 
 #ifdef _DEBUG
 	if (size > DigestSize())

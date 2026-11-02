@@ -126,7 +126,6 @@ struct	MOTION_ATTR
 {
 	MOTION_ATTR() : m_dwAttr( 0 ), m_nSndID( 0 ), m_fFrame( 0.0 ) {}
 	DWORD	m_dwAttr;
-//	char	m_szFileName[32];
 	int		m_nSndID;		// Sound resource ID
 	float	m_fFrame;		// Exact frame number in decimal units
 };

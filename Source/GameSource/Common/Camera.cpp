@@ -23,9 +23,6 @@ void CCamera::Transform( LPDIRECT3DDEVICE9 pd3dDevice, CWorld* pWorld )
 	D3DXVECTOR3	vTempPos = m_vPos;
 	if( m_nQuakeSec > 0 )
 	{
-//		float x = (float)(8.0f - xRandom(16)) / 256.0f;
-//		float y = (float)(8.0f - xRandom(16)) / 256.0f;
-//		float z = (float)(8.0f - xRandom(16)) / 256.0f;
 
 		float x = (m_fQuakeSize / 2.0f) - xRandomF( m_fQuakeSize );
 		float y = (m_fQuakeSize / 2.0f) - xRandomF( m_fQuakeSize );
@@ -78,7 +75,6 @@ void CCamera::SetQuake( int nSec, float fSize )
 }
 void CCamera::Reset() 
 { 
-	//m_vPos2 = m_vPos; 
 }
 void CCamera::ControlCamera( DWORD dwStyle )
 {
@@ -198,7 +194,6 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 	if(m_nCamMode == CM_MYROOM)
 	{
 		if(m_fZoom <= 0.5f) m_fZoom = 0.5f;
-	//	if(m_fZoom >= 3.0f) m_fZoom = 3.0f;
 	}
 
 	CMover* pMoverTarget = (CMover*)g_WorldMng.Get()->GetObjFocus() ;
@@ -276,14 +271,12 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 	extern float fDiv;
 	
 	if( fDiv == 2.0f )
-		//vTemp = D3DXVECTOR3( 0.0f, 0.0f, -0.0f - (m_fZoom / 2.0f) * 2.0f );
 		vTemp = D3DXVECTOR3( 0.0f, 0.0f, -0.0f - 2.0f );
 	else
 	{
 		if( g_pShip )
 			vTemp = D3DXVECTOR3( 0.0f, 0.0f, -4.0f - m_fZoom * 16.0f );
 		else
-			//vTemp = D3DXVECTOR3( 0.0f, 0.0f, -50.0f );
 			vTemp = D3DXVECTOR3( 0.0f, 0.0f, -4.0f - m_fZoom * 2.0f );
 	}
 	
@@ -368,7 +361,6 @@ CToolCamera::CToolCamera()
 	m_fYawVelocity = 0;
 	m_fPitch = 0;
 	m_fPitchVelocity = 0;
-	//m_matOrientation = 0;
 }
 void CToolCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice, float fFactor )
 {
@@ -377,7 +369,6 @@ void CToolCamera::Transform( LPDIRECT3DDEVICE9 pd3dDevice, CWorld* pWorld )
 {
     D3DXQUATERNION qR;
     D3DXQuaternionRotationYawPitchRoll( &qR, m_fYaw, m_fPitch, 0.0f );
-    //D3DXMatrixAffineTransformation( &m_matOrientation, 1.25f, NULL, &qR, &m_vPos );
 	D3DXMatrixAffineTransformation( &m_matOrientation, 1.0f, NULL, &qR, &m_vPos );
     D3DXMatrixInverse( &m_matView, NULL, &m_matOrientation );
     pd3dDevice->SetTransform( D3DTS_VIEW, &m_matView );

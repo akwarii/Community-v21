@@ -148,7 +148,6 @@ BOOL CFunnyCoin::IsUsable( FLWSUser* pUser )
 
 				if( IsAckWaitPlayer( pUser->m_idPlayer ) )
 				{
-					//pUser->AddText( "Please try again in a moment..." );
 					return FALSE;
 				}
 

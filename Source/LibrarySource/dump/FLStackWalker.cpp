@@ -167,7 +167,6 @@ bool	FLStackWalker::LoadFunctions( HANDLE hProcess )
 			{
 				DWORD dwOptions = m_pSymGetOptions();
 				m_pSymSetOptions( dwOptions | SYMOPT_DEFERRED_LOADS | SYMOPT_LOAD_LINES | SYMOPT_UNDNAME );
-				//m_pSymSetOptions( dwOptions | SYMOPT_FAIL_CRITICAL_ERRORS ); //| SYMOPT_LOAD_LINES );
 				return true;
 			}
 		}

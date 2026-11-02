@@ -37,30 +37,13 @@ void FLItemReward_User::SerializeOut_Info( CAr & ar )
 
 BOOL FLItemReward_User::TryReward( const DWORD /*dwContributionID*/, FLWSUser & /*User*/ )
 {
-	//const FLContribution * pProp		= COOPERATIVE_CONTRIBUTIONS().FindContribution( dwContributionID );
-	//if( pProp == NULL )
-	//{
-	//	Error( "[ INVALID dwContributionID(%u) ]", dwContributionID );
-	//	return FALSE;
-	//}
 
 
 	//// header
-	//BEFORESENDDUAL( ar, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_REWARD_ITEM_REQ, DPID_UNKNOWN, DPID_UNKNOWN );
 	//T_W2DB_PACKET_COOPERATIVE_CONTRIBUTIONS_REWARD_ITEM_REQ reward;
-	//reward.idPlayer			= User.m_idPlayer;
-	//reward.dwContributionID	= dwContributionID;
-	//reward.tmExpire			= pProp->m_tmEndDate;
-	//FLStrcpy( reward.szRewardKind, _countof( reward.szRewardKind ), "ITEM" ); 
-	//FLStrcpy( reward.szMailTitle, _countof( reward.szMailTitle ), pProp->m_szMailTitle ); 
-	//FLStrcpy( reward.szMailText, _countof( reward.szMailText ), pProp->m_szMailText ); 
 	////reward.dwRewardCount	= m_mapRewardItemProp.size();
-	//reward.dwItemID			= m_dwItemID;
-	//reward.nItemCount		= m_nItemCount;
 
-	//ar.Write( & reward, sizeof( reward ) );
 
-	//SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );	
 	return TRUE;
 }
 
@@ -77,76 +60,30 @@ void FLItemReward_User::Query_TryWriteRewardInfo( const DWORD dwContributionID, 
 	BEFORESENDDUAL( ar, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_TRY_WRITE_ITEM_REWARD_INFO_REQ, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar.Write( &req, sizeof( req ) );
 	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );	
-	//return TRUE;
 }
 //
 //FLItemRewards_User::FLItemRewards_User()
-//{
-//}
 //	
 //FLItemRewards_User::~FLItemRewards_User()
-//{
-//}
 //
 //void FLItemRewards_User::PushRewardItem( const DWORD dwItemID, const DWORD dwItemCount, const DWORD dwTextID )
-//{
-//	if( m_mapRewardItemProp.size() >= MAX_MAIL_ITEM )
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "[ OVERFLOW REWARD ITEM (%u) ]" ), dwItemID );
-//		return;
-//	}
 //
 //	//typedef					FLCooperativeContributions::ItemCountMap	Map;
-//	if( m_mapRewardItemProp.insert( ItemCountMap::value_type( dwItemID, dwItemCount ) ).second == false )
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATE ITEM INDEX(%u) ]" ), dwItemID );
-//		return;
-//	}
 //
-//	pushTextID( dwTextID );
-//}
 //
 //BOOL FLItemRewards_User::TryReward( const DWORD dwContributionID, FLWSUser & User )
-//{
-//	const FLContribution * pProp		= COOPERATIVE_CONTRIBUTIONS().FindContribution( dwContributionID );
-//	if( pProp == NULL )
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID dwContributionID(%u) ]" ), dwContributionID );
-//		return FALSE;
-//	}
 //
-//	if( m_mapRewardItemProp.size() == 0 )
-//	{
-//		return FALSE;
-//	}
 //
 //	// header
-//	BEFORESENDDUAL( ar, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_REWARD_ITEM_REQ, DPID_UNKNOWN, DPID_UNKNOWN );
 //	T_W2DB_PACKET_COOPERATIVE_CONTRIBUTIONS_REWARD_ITEM_REQ reward;
-//	reward.idPlayer			= User.m_idPlayer;
-//	reward.dwContributionID	= dwContributionID;
-//	reward.tmExpire			= pProp->tmEndDate;
-//	FLStrcpy( reward.szRewardKind, _countof( reward.szRewardKind ), "ITEM" ); 
-//	FLStrcpy( reward.szMailTitle, _countof( reward.szMailTitle ), pProp->szMailTitle ); 
-//	FLStrcpy( reward.szMailText, _countof( reward.szMailText ), pProp->szMailText ); 
-//	reward.dwRewardCount	= m_mapRewardItemProp.size();
 //
-//	ar.Write( & reward, sizeof( reward ) );
 //
 //\t// Sequence data
 //	//typedef					FLCooperativeContributions::ItemCountMap	Map;
-//	for( ItemCountMap::iterator it = m_mapRewardItemProp.begin(); it != m_mapRewardItemProp.end(); ++it )
-//	{
-//		const DWORD dwItemID	= it->first;
-//		const DWORD dwItemCount = it->second;
 //
 //		ar << dwItemID << dwItemCount;
-//	}
 //
-//	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );	
 //
-//	return TRUE;
-//}
 //	
 
 
@@ -154,39 +91,21 @@ void FLItemReward_User::Query_TryWriteRewardInfo( const DWORD dwContributionID, 
 //--------------------------------------------------------------------------------------------------------------------------------//
 
 //void FLGlobalRewardAlarm_ExpFactor::onReward()
-//{
-//	for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
-//	{
-//		FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
-//		if( pUser == NULL )
-//			continue;
 //
-//		onRewardNotify( *pUser );
-//	}
-//}
 
 void FLGlobalRewardAlarm_ExpFactor::onExpired()
 {
 	////////////////////////////////////////////////////////////////////////////////
 	//neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
-	//for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
-	//{
-	//	FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
-	//	if( pUser == NULL )
-	//		continue;
 
-	//	pUser->AddCooperativeContributions_SetGlobalBuffReward( REWARD_EXP_RATE );
-	//}
 	////////////////////////////////////////////////////////////////////////////////
 }
 
 //void FLGlobalRewardAlarm_ExpFactor::onRewardNotify( FLWSUser & User )
-//{
 //	////////////////////////////////////////////////////////////////////////////////
 //\t//neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_EXP_RATE );
 //	////////////////////////////////////////////////////////////////////////////////
-//}
 
 void FLGlobalRewardAlarm_ExpFactor::SerializeOut_Info( CAr & ar, DWORD & dwTextID, DWORD & t )
 {
@@ -207,51 +126,29 @@ FLGlobalRewardAlarm_ExpFactor & FLGlobalRewardAlarm_ExpFactor::GetInstance()
 	return inst;
 }
 //void FLGlobalRewardAlarm_ExpFactor::SerializeType( CAr & ar )
-//{
 //	ar << REWARD_EXP_RATE;
-//}
 //--------------------------------------------------------------------------------------------------------------------------------//
 
 
 //void FLGlobalRewardAlarm_DropRate::onReward()
-//{
-//	for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
-//	{
-//		FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
-//		if( pUser == NULL )
-//			continue;
 //
-//		onRewardNotify( *pUser );
-//	}
-//}
 
 void FLGlobalRewardAlarm_DropRate::onExpired()
 {
 	////////////////////////////////////////////////////////////////////////////////
 	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
-	//for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
-	//{
-	//	FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
-	//	if( pUser == NULL )
-	//		continue;
 
-	//	pUser->AddCooperativeContributions_SetGlobalBuffReward( REWARD_DROP_RATE );
-	//}
 	////////////////////////////////////////////////////////////////////////////////
 }
 
 //void FLGlobalRewardAlarm_DropRate::onRewardNotify( FLWSUser & User )
-//{
 //	////////////////////////////////////////////////////////////////////////////////
 //\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_DROP_RATE );
 //	////////////////////////////////////////////////////////////////////////////////
-//}
 
 //void FLGlobalRewardAlarm_DropRate::SerializeType( CAr & ar )
-//{
 //	ar << REWARD_DROP_RATE;
-//}
 
 void FLGlobalRewardAlarm_DropRate::SerializeOut_Info( CAr & ar, DWORD & dwTextID, DWORD & t )
 {
@@ -275,44 +172,25 @@ FLGlobalRewardAlarm_DropRate & FLGlobalRewardAlarm_DropRate::GetInstance()
 
 
 //void FLGlobalRewardAlarm_ShopBuyFactor::onReward()
-//{
-//	for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
-//	{
-//		FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
-//		if( pUser == NULL )
-//			continue;
 //
 //	//	onRewardNotify( *pUser );
-//	}
-//}
 
 void FLGlobalRewardAlarm_ShopBuyFactor::onExpired()
 {
 	////////////////////////////////////////////////////////////////////////////////
 	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
-	//for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
-	//{
-	//	FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
-	//	if( pUser == NULL )
-	//		continue;
 
-	//	pUser->AddCooperativeContributions_SetGlobalBuffReward( REWARD_SHOP_BUY_FACTOR );
-	//}
 	////////////////////////////////////////////////////////////////////////////////
 }
 
 //void FLGlobalRewardAlarm_ShopBuyFactor::onRewardNotify( FLWSUser & User )
-//{
 //	////////////////////////////////////////////////////////////////////////////////
 //\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_SHOP_BUY_FACTOR );
 //	////////////////////////////////////////////////////////////////////////////////	
-//}
 
 //void FLGlobalRewardAlarm_ShopBuyFactor::SerializeType( CAr & ar )
-//{
 //	ar << REWARD_SHOP_BUY_FACTOR;
-//}
 
 void FLGlobalRewardAlarm_ShopBuyFactor::SerializeOut_Info( CAr & ar, DWORD & dwTextID, DWORD & t )
 {
@@ -336,44 +214,25 @@ FLGlobalRewardAlarm_ShopBuyFactor & FLGlobalRewardAlarm_ShopBuyFactor::GetInstan
 
 
 //void FLGlobalRewardAlarm_ShopSellFactor::onReward()
-//{
-//	for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
-//	{
-//		FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
-//		if( pUser == NULL )
-//			continue;
 //
 //	//	onRewardNotify( *pUser );
-//	}
-//}
 
 void FLGlobalRewardAlarm_ShopSellFactor::onExpired()
 {
 	////////////////////////////////////////////////////////////////////////////////
 	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
-	//for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
-	//{
-	//	FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
-	//	if( pUser == NULL )
-	//		continue;
 
-	//	pUser->AddCooperativeContributions_SetGlobalBuffReward( REWARD_SHOP_SELL_FACTOR );
-	//}
 	////////////////////////////////////////////////////////////////////////////////
 }
 
 //void FLGlobalRewardAlarm_ShopSellFactor::onRewardNotify( FLWSUser & User )
-//{
 //	////////////////////////////////////////////////////////////////////////////////
 //\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_SHOP_SELL_FACTOR );
 //	////////////////////////////////////////////////////////////////////////////////	
-//}
 
 //void FLGlobalRewardAlarm_ShopSellFactor::SerializeType( CAr & ar )
-//{
 //	ar << REWARD_SHOP_SELL_FACTOR;
-//}
 
 void FLGlobalRewardAlarm_ShopSellFactor::SerializeOut_Info( CAr & ar, DWORD & dwTextID, DWORD & t )
 {
@@ -397,44 +256,25 @@ FLGlobalRewardAlarm_ShopSellFactor & FLGlobalRewardAlarm_ShopSellFactor::GetInst
 
 
 //void FLGlobalRewardAlarm_DefencePower::onReward()
-//{
-//	for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
-//	{
-//		FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
-//		if( pUser == NULL )
-//			continue;
 //
 //	//	onRewardNotify( *pUser );
-//	}
-//}
 
 void FLGlobalRewardAlarm_DefencePower::onExpired()
 {
 	////////////////////////////////////////////////////////////////////////////////
 	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
-	//for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
-	//{
-	//	FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
-	//	if( pUser == NULL )
-	//		continue;
 
-	//	pUser->AddCooperativeContributions_SetGlobalBuffReward( REWARD_DEFENCE_POWER );
-	//}
 	////////////////////////////////////////////////////////////////////////////////	
 }
 
 //void FLGlobalRewardAlarm_DefencePower::onRewardNotify( FLWSUser & User )
-//{
 //	////////////////////////////////////////////////////////////////////////////////
 //\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_DEFENCE_POWER );
 //	////////////////////////////////////////////////////////////////////////////////
-//}
 
 //void FLGlobalRewardAlarm_DefencePower::SerializeType( CAr & ar )
-//{
 //	ar << REWARD_DEFENCE_POWER;
-//}
 
 void FLGlobalRewardAlarm_DefencePower::SerializeOut_Info( CAr & ar, DWORD & dwTextID, int & t )
 {
@@ -456,44 +296,25 @@ FLGlobalRewardAlarm_DefencePower & FLGlobalRewardAlarm_DefencePower::GetInstance
 
 
 //void FLGlobalRewardAlarm_AttackPower::onReward()
-//{
-//	for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
-//	{
-//		FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
-//		if( pUser == NULL )
-//			continue;
 //
 //	//	onRewardNotify( *pUser );
-//	}
-//}
 
 void FLGlobalRewardAlarm_AttackPower::onExpired()
 {
 	////////////////////////////////////////////////////////////////////////////////
 	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
-	//for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
-	//{
-	//	FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
-	//	if( pUser == NULL )
-	//		continue;
 
-	//	pUser->AddCooperativeContributions_SetGlobalBuffReward( REWARD_ATTACK_POWER );
-	//}
 	////////////////////////////////////////////////////////////////////////////////
 }
 
 //void FLGlobalRewardAlarm_AttackPower::onRewardNotify( FLWSUser & User )
-//{
 //	////////////////////////////////////////////////////////////////////////////////
 //\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_ATTACK_POWER );
 //	////////////////////////////////////////////////////////////////////////////////
-//}
 
 //void FLGlobalRewardAlarm_AttackPower::SerializeType( CAr & ar )
-//{
 //	ar << REWARD_ATTACK_POWER;
-//}
 
 void FLGlobalRewardAlarm_AttackPower::SerializeOut_Info( CAr & ar, DWORD & dwTextID, int & t )
 {

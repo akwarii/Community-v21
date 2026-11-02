@@ -149,13 +149,11 @@ void CAIMonster::MoveToDst(	OBJID dwIdTarget )
 		SetTarget( pTarget->GetId(), pTarget->m_idparty );
 
 	pMover->SetDestObj( dwIdTarget, 0.0f, TRUE ); // Reset the target.
-	//g_xWSUserManager->AddMoverSetDestObj( (CMover*)pMover, dwIdTarget );
 }
 
 void CAIMonster::MoveToRandom( UINT nState )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	D3DXVECTOR3 vPos = pMover->GetPos();
 	DWORD x1 = xRand();
@@ -212,7 +210,6 @@ BOOL CAIMonster::SubItemLoot()
 {
 	CMover* pMover = GetMover();
 	CWorld* pWorld = GetWorld();
-//	MoverProp *pProp = pMover->GetProp();
 	D3DXVECTOR3 vPos = pMover->GetPos();
 	CObj *pObj = NULL;
 	int nRange = 0;
@@ -290,7 +287,6 @@ void CAIMonster::DoReturnToBegin( BOOL bReturn )
 BOOL CAIMonster::MoveProcessIdle( const AIMSG & /*msg*/ )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
 
 	// Do not process movement when in damage state or dead
@@ -403,14 +399,11 @@ BOOL CAIMonster::MoveProcessIdle( const AIMSG & /*msg*/ )
 BOOL CAIMonster::StateIdle( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT ) 
-//		if( pMover->TryDelete_IntoIdleMode() == TRUE )
-//			return TRUE;
 
 		int nRangeMove = (int)( RANGE_MOVE );
 		if( pMover->IsFlyingNPC() )
@@ -521,7 +514,6 @@ BOOL CAIMonster::StateEvade( const AIMSG & /*msg*/ )
 BOOL CAIMonster::StateStand( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	BeginAIHandler( )
 
@@ -563,7 +555,6 @@ BOOL CAIMonster::StateStand( const AIMSG & msg )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_COLLISION )  // Collided while wandering!"
-//		MoveToRandom( STATE_IDLE );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_ARRIVAL )
@@ -635,7 +626,6 @@ BOOL CAIMonster::StateStand( const AIMSG & msg )
 BOOL CAIMonster::StatePatrol( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	BeginAIHandler( )
 
@@ -693,9 +683,7 @@ BOOL CAIMonster::StatePatrol( const AIMSG & msg )
 		g_xWSUserManager->AddMotionArrive( pMover, (m_vecPatrolInfo.m_dwDelay == 0 ) ? OBJMSG_STOP_RUN: OBJMSG_STOP );
 		SetStop( SEC(m_vecPatrolInfo.m_dwDelay) );
 		D3DXVECTOR3 v3Pos = m_vDestPos;
-//		FLTRACE_LOG( PROGRAM_NAME, _T( "Before = %d\t After = %d" ), pMover->m_dwPatrolIndexCount, pMover->m_dwPatrolIndexCount+1 );		
 		CPatrolPath::GetInstance()->GetNextPosInfo( (CObj*)pMover, v3Pos, m_vDestPos, m_vecPatrolInfo );
-//		CPatrolPath::GetInstance()->GetNextPosInfo( pMover->m_dwPatrolIndex, pMover->m_dwPatrolIndexCount, v3Pos, m_vDestPos, m_vecPatrolInfo );
 		m_vPosBegin = m_vDestPos;			
 	}
 		
@@ -709,7 +697,6 @@ BOOL CAIMonster::StatePatrol( const AIMSG & msg )
 BOOL CAIMonster::MoveProcessStand( const AIMSG & /*msg*/ )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
 
 	// Do not process movement when in damage state or dead
@@ -811,7 +798,6 @@ BOOL CAIMonster::MoveProcessStand( const AIMSG & /*msg*/ )
 BOOL CAIMonster::MoveProcessPatrol( const AIMSG & /*msg*/ )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
 
 	// Do not process movement when in damage state or dead
@@ -824,7 +810,6 @@ BOOL CAIMonster::MoveProcessPatrol( const AIMSG & /*msg*/ )
 		if( IsInRange( m_vPosBegin - pMover->GetPos(), 3.0f ) )		// Returned to the start point.
 		{
 			DoReturnToBegin( FALSE );
-//			SendAIMsg( AIMSG_ARRIVAL, NULL_ID );
 		}
 
 		if( TIMEGETTIME - m_tmReturnToBegin >= SEC(10) )	// 10 seconds have passed since starting to go home.
@@ -1030,7 +1015,6 @@ NEXT2:
 DWORD CAIMonster::GetAtkMethod_Far()
 {
 	CMover* pMover = GetMover();
-//	MoverProp* pMoverProp = pMover->GetProp();
 	DWORD dwRandom = xRandom( 100 );
 
 	// Special attack roll succeeded!
@@ -1063,7 +1047,6 @@ DWORD CAIMonster::GetAtkMethod_Far()
 DWORD CAIMonster::GetAtkMethod_Near()
 {
 	CMover* pMover = GetMover();
-//	MoverProp* pMoverProp = pMover->GetProp();
 	DWORD dwRandom = xRandom( 100 );
 	int nDeathblow = (int)( pMover->GetHitPointPercent() / 4.5f );
 	if( nDeathblow )
@@ -1161,8 +1144,6 @@ void CAIMonster::DoAttack( DWORD dwAtkMethod, CMover* pTarget )
 			pMover->DoAttackSP( pTarget, dwItemID );
 		else
 		{
-			//int nError = pMover->SendActMsg( OBJMSG_ATK1, pTarget->GetId(), 0, 0 );
-			//if( nError > 0 ) 
 			if( pMover->DoAttackMelee( pTarget, OBJMSG_ATK1 ) )
  			{
 				//Matches angle and pos when issuing an attack command.. strange
@@ -1173,10 +1154,7 @@ void CAIMonster::DoAttack( DWORD dwAtkMethod, CMover* pTarget )
 				g_xWSUserManager->AddSetPosAngle( pMover, pMover->GetPos(), pMover->GetAngle() );
 
 				//
-				//g_xWSUserManager->AddMeleeAttack( pMover, OBJMSG_ATK1, pTarget->GetId(), 0, MAKELONG( 0, (WORD)nError ) );
 			}
- 			//else
- 			//	nError = -1;		// Set to place a breakpoint.
 		}
 	}
 
@@ -1189,7 +1167,6 @@ void CAIMonster::DoAttack( DWORD dwAtkMethod, CMover* pTarget )
 BOOL CAIMonster::SubAttackChance( const AIMSG & /*msg*/, CMover *pTarget )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
 	int		nTargetJob = 0;
 	if( pTarget->IsPlayer() )
@@ -1198,7 +1175,6 @@ BOOL CAIMonster::SubAttackChance( const AIMSG & /*msg*/, CMover *pTarget )
 	BOOL bAttack = TRUE;
 	D3DXVECTOR3	vTargetTo = pTarget->GetPos() - pMover->GetPos();	
 	
-//	BOOL bRangeAttack = (pProp->m_bRangeAttack[ nTargetJob ] & 0x7F) ? TRUE : FALSE;	// Is there a long-range attack AI?
 
 	if( pProp->m_bRecvCond )	// Is there a recovery AI
 	{
@@ -1278,7 +1254,6 @@ int CAIMonster::SelectAttackType( CMover *pTarget )
 	int nAttackType = 0;
 
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
 	
 	int		nTargetJob = 0;
@@ -1391,7 +1366,6 @@ BOOL CAIMonster::MoveProcessRage( const AIMSG & msg )
 		|| pTarget->GetWorld() != pMover->GetWorld()
 		)	
 	{
-//		int nAttackFirstRange	= pProp->m_nAttackFirstRange;
 		CMover* pTarget	= NULL;
 		if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pWorld->GetID() ) )
 			pTarget	= ScanTargetNext( pMover, 160, m_dwIdTarget, m_uParty );
@@ -1705,7 +1679,6 @@ BOOL CAIMonster::MoveProcessRagePatrol( const AIMSG & msg )
 BOOL CAIMonster::StateRagePatrol( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	if( IsInvalidObj(pMover) )	return FALSE;
 
 	BeginAIHandler( )
@@ -1744,7 +1717,6 @@ BOOL CAIMonster::StateRagePatrol( const AIMSG & msg )
 			m_bGoTarget = TRUE;
 		}
 		MoverProp* pMoverProp = pMover->GetProp();
-//		int nHPPercent = pMover->GetHitPointPercent( 100 );
 /*
 		// If current HP percent is lower than the flee HP percent, run away.
 		if( nHPPercent < pMoverProp->m_nRunawayHP )
@@ -1815,8 +1787,6 @@ BOOL CAIMonster::StateRagePatrol( const AIMSG & msg )
 BOOL CAIMonster::StateRage( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
-//	MoverProp *pProp	= pMover->GetProp();
 	if( IsInvalidObj(pMover) )	return FALSE;
 
 	DWORD dwAIState = pMover->m_dwAIInterfaceState;
@@ -1929,7 +1899,6 @@ BOOL CAIMonster::StateRage( const AIMSG & msg )
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 //	OnMessage( AIMSG_NOMOVE ) 
 		// Cannot reach the target and the opponent has flown up. In that case switch to IDLE, otherwise run away (situation where a ranged attacker is on top of an obstacle)
-//		MoveToRandom( STATE_RAGE );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_BEGINMOVE )
@@ -1955,7 +1924,6 @@ BOOL CAIMonster::StateRage( const AIMSG & msg )
 BOOL CAIMonster::MoveProcessRunaway()
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	// Do not process movement when in damage state or dead
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL))
@@ -2008,7 +1976,6 @@ BOOL CAIMonster::MoveProcessRunaway()
 BOOL CAIMonster::StateRunaway( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	DWORD dwAIState = pMover->m_dwAIInterfaceState;
 
@@ -2149,7 +2116,6 @@ void CMonsterSkill::LoadScript()
 		DWORD dwMonsterId = CScript::GetDefineNum( Lua.GetFieldToString( -1, "strMonsterId" ) );
 		std::vector<__MONSTERSKILL> vecMonsterSkill;
 
-		//lua_getfield( Lua.GetLuaState(), -1, "tSkill" );
 		Lua.GetField( -1, "tSkill" );
 		Lua.PushNil();
 		while( Lua.TableLoop( -2 ) )
@@ -2208,7 +2174,6 @@ BOOL CMonsterSkill::ApplySkill( CMover* pAttacker, CMover* pTarget, DWORD dwAtkM
 		return FALSE;
 
 	std::vector<__MONSTERSKILL> &vecMonsterSkill	= it->second;
-//	vecMonsterSkill.assign( it->second.begin(), it->second.end() );
 	
 	// Decide the skill to be used.
 	BOOL bSuccess = FALSE;
@@ -2253,7 +2218,6 @@ BOOL CMonsterSkill::ApplySkill( CMover* pAttacker, CMover* pTarget, DWORD dwAtkM
 	pSkillProp->dwReferTarget2 = NULL_ID;
 	pAddSkillProp->dwSkillTime = vecMonsterSkill[i].dwSkillTime;
 	
-	//g_xWSUserManager->AddCreateSfxObj( pAttacker, pSkillProp->dwSfxObj ); // Skill casting effect
 	if( vecMonsterSkill[i].nRange == 0 ) // If range is 0, apply the skill to the target only
 	{
 		g_cSkillSystem->ApplySkill( pAttacker, pTarget, pSkillProp, pAddSkillProp, vecMonsterSkill[i].bIgnoreSkillProb );

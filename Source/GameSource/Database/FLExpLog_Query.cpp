@@ -9,14 +9,10 @@ FLExpLog_Query::FLExpLog_Query( CMover & kMover, const char command )//, const B
 m_command( command )
 {
 	m_kMover.Copy( &kMover, TRUE );
-	//m_kMover.m_dwGold			= kMover.m_dwGold;
-	//m_kMover.m_bLogout		= kMover.m_bLogout;
-	//FLStrcpy( m_kMover.m_szAccount, _countof( m_kMover.m_szAccount ), kMover.m_szAccount );
 }
 
 FLExpLog_Query::~FLExpLog_Query()
 {
-	//SAFE_DELETE( m_kMover );
 }
 
 

@@ -23,7 +23,6 @@ void CWndSealChar::OnInitialUpdate()
 	
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
-	//	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	CString strTemp;
 
 
@@ -190,7 +189,6 @@ BOOL CWndSealCharSelect::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 			else if(i == 1)
 				pWndCWndSealCharSend->SetData(m_idSrc2,m_szSrc2);
 
-	//		g_DPlay.SendSealChar(  );		// Character seal request
 			bResult = TRUE;
 		}
 	}
@@ -239,7 +237,6 @@ void CWndSealCharSend::OnInitialUpdate()
 	
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
-	//	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	CString strTemp;
 
 	strTemp.Format( _T( prj.GetText(TID_DIAG_SEAL_CHAR_SEND_TEXT01) ), m_szSrc1); // Change this to change the message
@@ -290,7 +287,6 @@ BOOL CWndSealCharSend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 
 		g_DPlay.SendSealCharConm( m_idSrc1 );		// Character seal request
 		bResult = TRUE;
-//		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//Disconnected from the server.		  
 
 	}
 	// Must!!! Set to TRUE and remove it from memory!!
@@ -333,7 +329,6 @@ void CWndSealCharSet::OnInitialUpdate()
 	
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
-	//	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	CString strTemp;
 
 	strTemp.Format( _T( prj.GetText(TID_DIAG_SEAL_CHAR_SET_TEXT01) ), m_szSrc1); // Change this to change the message
@@ -384,7 +379,6 @@ BOOL CWndSealCharSet::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		g_DPlay.SendSealCharSet(m_dwData);
 	
-//		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//Disconnected from the server.		
 
 	}
 	// Must!!! Set to TRUE and remove it from memory!!

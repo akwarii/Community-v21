@@ -113,7 +113,6 @@ void FLDBConsignmentSale::_SearchItemList( nsConsignmentSale::FLPacketWDB_Search
 	switch( req.m_eOrderingOption )
 	{
 	case FLPacketWDB_SearchReq::E_NONE:
-		//__noop;		//break;
 	case FLPacketWDB_SearchReq::E_ITEM_NAME:
 		getList_FromMap( vec, req, m_mapSorted_ItemName, COUNT_MAX );
 		break;
@@ -150,7 +149,6 @@ void FLDBConsignmentSale::_SearchItemList( nsConsignmentSale::FLPacketWDB_Search
 		; i < dwTotCount && i < ( dwRealStartIndex + CONSIGNMENT_SALE_ITEM_LIST_MAX )
 		; ++i )
 	{
-	//	const DWORD real_i	= ( req.m_bASC == TRUE ) ? i : dwTotCount - ( i + 1 );
 
 		const UINT64 u64SRL	= vec.at( i );
 		std::map< UINT64, FLSaleInfo >::const_iterator it = m_mapSaleInfo.find( u64SRL );
@@ -299,9 +297,6 @@ void FLDBConsignmentSale::ToOneSaleInfo( nsConsignmentSale::FLOneSaleInfo & o_kO
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TM(%s) ]" ), FLTmToString( tmCurr, FLTm::E_FORMAT::YYYYMMDD_HHMMSS ) );
 	}
 
-	//const FLTm tmCurr				= DATE_TIMER().GetCurrentTime();
-	//const UINT64 u64ExpiredSec		= FLTimeToSecond( o_kOneSaleInfo.tmExpiredDate.year, o_kOneSaleInfo.tmExpiredDate.hour, o_kOneSaleInfo.tmExpiredDate.minute, o_kOneSaleInfo.tmExpiredDate.second );
-	//const UINT64 u64CurrSec			= FLTimeToSecond( tmCurr.year, tmCurr.hour, tmCurr.minute, tmCurr.second );
 	o_kOneSaleInfo.dwRemainSec		= ( tExpired > tCurr ) ? ( DWORD )( tExpired - tCurr ) : 0;
 	FLStrcpy( o_kOneSaleInfo.szItemName, _countof( o_kOneSaleInfo.szItemName ), kSaleInfo.szItemName );
 }
@@ -371,7 +366,6 @@ bool FLDBConsignmentSale::popItem( const UINT64 u64SaleInfoSRL, FLSaleInfo & o_k
 
 	o_kSaleInfo				= it->second;
 
-	//m_mapSaleInfo.erase( u64SaleInfoSRL );
 	m_mapSaleInfo.erase( it );
 
 	m_mapSorted_ItemName.erase( FLStringKey( o_kSaleInfo.u64ItemInstanceSRL, o_kSaleInfo.szItemName ) );

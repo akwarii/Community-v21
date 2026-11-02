@@ -289,7 +289,6 @@ void CWndRankInfoTabPlayTime::OnDraw( C2DRender* p2DRender )
 	}
 	
 	pWndWorld->m_texMsgIcon.Render( m_pApp->m_pd3dDevice, pVertex, ( (int) pVertices - (int) pVertex ) / sizeof( TEXTUREVERTEX2 ) );
-	//	delete pVertex;
 	SAFE_DELETE_ARRAY( pVertex );
 } 
 void CWndRankInfoTabPlayTime::OnInitialUpdate() 

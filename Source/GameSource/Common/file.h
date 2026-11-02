@@ -96,8 +96,6 @@ public:
 		
 		virtual int	 Flush();
 		
-		//BOOL FindFile(char *szSerchPath, LPCTSTR lpszFileName, TCHAR *mode, int f );
-		//BOOL FindFileFromResource( char *filepath, LPCTSTR lpszFileName );
 
 		static void ScanResource( LPCTSTR lpszRootPath );
 		static void FreeResource();

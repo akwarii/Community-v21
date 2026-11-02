@@ -77,7 +77,6 @@ bool FLCStyleScript::CompileScript( FLCStyleReader & reader, map< string, FLExec
 		RELEASE_ASSERT( c.e == FLCStyleReader::SPECIAL_VALUE && ::strcmp( c.s.c_str(), ")" ) == 0 );
 
 
-		// {
 		const FLCStyleReader::FLToken open = FLCStyleReader::PopToken( it, it_end );
 		RELEASE_ASSERT( open.e == FLCStyleReader::SPECIAL_VALUE && ::strcmp( open.s.c_str(), "{" ) == 0 );
 
@@ -311,7 +310,6 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 	}
 
 	FLExecuter_Sentence * pSentence = new_Sentence( it, it_end );
-	//IExecuter * pSentence = new_Sentence( it, it_end );
 	if( pSentence == NULL )							//There is no condition.
 	{
 		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) : If condition is missing or invalid.", op.l, op.s.c_str() );
@@ -332,169 +330,63 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 
 //FLExecuter_Sentence * 
 //FLCStyleScript::new_Sentence( vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end )
-//{
-//	FLExecuter_Sentence * pSentence	= new FLExecuter_Sentence( 0 );
 //
 //	//IExecuter *		pVec = NULL;
-//	E_OPERATION_TYPE old			= NONE_OPERATION;
-//	FLExecuter_CalcVec * pCalcVec	= NULL;
 //
 //	// When the argument is not an operation
-//	IExecuter * pLeft				= new_Arg( it, it_end );
-//	const FLCStyleReader::FLToken op= FLCStyleReader::GetToken( it, it_end );
-//	if( ::strcmp( op.s.c_str(), ")" ) == 0 || ::strcmp( op.s.c_str(), ";" ) == 0 || ::strcmp( op.s.c_str(), "," ) == 0 )	// only a left argument here
-//	{
-//		pSentence->Add( *pLeft );
-//		return pSentence;
-//	}
 //
 //	//When the argument is an operation
-//	for( ;; )
-//	{
 //		// If finished
-//		const FLCStyleReader::FLToken op	= FLCStyleReader::GetToken( it, it_end );
-//		if( ::strcmp( op.s.c_str(), ")" ) == 0 || ::strcmp( op.s.c_str(), ";" ) == 0 || ::strcmp( op.s.c_str(), "," ) == 0 )// only a left argument here
-//		{
-//			if( pCalcVec != NULL )
-//				pSentence->Add( *pCalcVec );
-//			break;
-//		}
 //
 //		//skip op
-//		++it;
 //
 //		// operation type check
-//		const E_OPERATION_TYPE curr	= GetOperationType( op.s );
-//		if( curr == NONE_OPERATION )
-//		{
-//			FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) is an invalid symbol.", op.l, op.s.c_str() );
-//			DEBUG_BREAK;
-//			return NULL;
-//		}
 //
 //
 //		// right
-//		IExecuter * pRight	= new_Arg( it, it_end );
 //
 //
 //		// If it is an arithmetic operation.
-//		if( old != curr && curr == CALC_OPERATION )			//if first of operation		NEW VEC 
-//		{
-//			pCalcVec		= new FLExecuter_CalcVec( op.l );
-//		}
 //
-//		if( curr == CALC_OPERATION )						//if operation				VEC->add
-//		{
-//			FLExecuter_Calc * pCalc = new FLExecuter_Calc( pLeft->GetLine(), *pLeft, op.s, *pRight );
-//			pCalcVec->Add( *pCalc );
 //
-//			old				= curr;
-//			pLeft			= pCalc;
-//			continue;
-//		}
 //
-//		if( old != curr && old == CALC_OPERATION )			//if last of operation		GROUP->add
-//		{
-//			pSentence->Add( *pCalcVec );
 //
-//			pCalcVec		= NULL;
-//			old				= curr;
 //
-//			continue;
-//		}
 //
 //		// For cases other than arithmetic operations 
-//		pLeft					= new_Operation( pLeft->GetLine(), *pLeft, op.s, *pRight );
 //
-//		pSentence->Add( * pLeft );
-//	}
 //
-//	return pSentence;
-//}
 
 //
 //FLExecuter_Sentence * 
 //FLCStyleScript::new_Sentence( vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end )
-//{
-//	FLExecuter_Sentence * pSentence	= new FLExecuter_Sentence( 0 );
 //
 //
 //	// When the argument is not an operation
-//	IExecuter * pLeft				= new_Arg( it, it_end );
-//	const FLCStyleReader::FLToken op= FLCStyleReader::GetToken( it, it_end );
-//	if( ::strcmp( op.s.c_str(), ")" ) == 0 || ::strcmp( op.s.c_str(), ";" ) == 0 || ::strcmp( op.s.c_str(), "," ) == 0 )	// only a left argument here
-//	{
-//		pSentence->Add( *pLeft );
-//		return pSentence;
-//	}
 //
 //	//IExecuter *		pVec = NULL;
-//	E_OPERATION_TYPE old			= NONE_OPERATION;
-//	FLExecuter_CalcVec * pCalcVec	= NULL;
 //
 //	//When the argument is an operation
-//	for( ;; )
-//	{
 //		// If finished
-//		const FLCStyleReader::FLToken op	= FLCStyleReader::GetToken( it, it_end );
-//		if( ::strcmp( op.s.c_str(), ")" ) == 0 || ::strcmp( op.s.c_str(), ";" ) == 0 || ::strcmp( op.s.c_str(), "," ) == 0 )// only a left argument here
-//		{
-//			if( pCalcVec != NULL )
-//				pSentence->Add( *pCalcVec );
-//			break;
-//		}
 //
 //		//skip op
-//		++it;
 //
 //		// operation type check
-//		const E_OPERATION_TYPE curr	= GetOperationType( op.s );
-//		if( curr == NONE_OPERATION )
-//		{
-//			FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) is an invalid symbol.", op.l, op.s.c_str() );
-//			DEBUG_BREAK;
-//			return NULL;
-//		}
 //
 //
 //		// right
-//		IExecuter * pRight	= new_Arg( it, it_end );
 //
 //
 //		// If it is an arithmetic operation.
-//		if( old != curr && curr == CALC_OPERATION )			//if first of operation		NEW VEC 
-//		{
-//			pCalcVec		= new FLExecuter_CalcVec( op.l );
-//		}
 //
-//		if( curr == CALC_OPERATION )						//if operation				VEC->add
-//		{
-//			FLExecuter_Calc * pCalc = new FLExecuter_Calc( pLeft->GetLine(), *pLeft, op.s, *pRight );
-//			pCalcVec->Add( *pCalc );
 //
-//			old				= curr;
-//			pLeft			= pCalc;
-//			continue;
-//		}
 //
-//		if( old != curr && old == CALC_OPERATION )			//if last of operation		GROUP->add
-//		{
-//			pSentence->Add( *pCalcVec );
 //
-//			pCalcVec		= NULL;
-//			old				= curr;
 //
-//			continue;
-//		}
 //
 //		// For cases other than arithmetic operations 
-//		pLeft					= new_Operation( pLeft->GetLine(), *pLeft, op.s, *pRight );
 //
-//		pSentence->Add( * pLeft );
-//	}
 //
-//	return pSentence;
-//}
 
 
 IExecuter * 
@@ -564,26 +456,13 @@ FLCStyleScript::new_Arg( vector< FLCStyleReader::FLToken >::const_iterator & it,
 		break;
 	}
 
-//	return NULL;
 }
 
 //IExecuter_BinaryOperation * 
 //FLCStyleScript::new_Operation( const size_t line, IExecuter & l, const string & op, IExecuter & r )
-//{
-//	const E_OPERATION_TYPE e = GetOperationType( op );
 //
-//	if( e == LOGIC_CALC_OPERATION )
-//		return new FLExecuter_LogicCmp( line, l, op, r );
-//	else if( e == ARITHMETIC_COMPARE_OPERATION )
-//		return new FLExecuter_ArithmeticCmp( line, l, op, r );
-//	else if( e == CALC_OPERATION )
-//		return new FLExecuter_Calc( line, l, op, r );
 //	
 //
-//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) value(%s) is neither an arithmetic nor a comparison operation. ]", line, op.c_str() );
-//	DEBUG_BREAK;
-//	return NULL;
-//}
 
 FLExecuter_Function * 
 FLCStyleScript::new_Funtion( const string & name, vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end )
@@ -651,10 +530,6 @@ bool FLCStyleScript::CallFunction( const string & func )
 //------------------------------------------------------------------------------------------------//
 
 //int FLExecuter_Noop::Execute()
-//{
-//	DebugOutput( "[%06d] _noop : 0 ", GetLine() );
-//	return 0;
-//}
 
 //------------------------------------------------------------------------------------------------//
 
@@ -705,8 +580,6 @@ int FLExecuter_Function::Execute()
 	// execute
 	if( GetNPCScriptInstance().m_pInfo == NULL )			
 	{
-		//FLERROR_LOG( PROGRAM_NAME, _T("[ line(%u) func(%s) : ]"), m_line, m_strFuntion.c_str() );	//  May be NULL due to the recursive call of CWorldDialog::Run.
-		//DEBUG_BREAK;
 		return 0;
 	}
 	
@@ -717,149 +590,41 @@ int FLExecuter_Function::Execute()
 
 //FLExecuter_Calc::FLExecuter_Calc( const size_t line, IExecuter & l, const std::string & op, IExecuter & r )
 //: IExecuter_BinaryOperation( line, l, op, r )
-//{
-//	if( FLCStyleScript::GetOperationType( op ) != CALC_OPERATION )
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) is an invalid operation argument.]", l.GetLine(), op.c_str() );
-//		DEBUG_BREAK;
-//	}
-//}
 //
 //FLExecuter_Calc::~FLExecuter_Calc()
-//{
-//	delete m_l;
-//	delete m_r;
-//}
 //
 //int FLExecuter_Calc::Execute()
-//{
-//	return execute( *m_l, m_op, *m_r );
-//}
 //
 //int FLExecuter_Calc::Execute_ModifyLeftValue( const int l )
-//{
-//	FLExecuter_Number tmp( 0, l );
-//	return execute( tmp, m_op, *m_r );
-//}
 //
 //int FLExecuter_Calc::Execute_ModifyRightValue( const int r )
-//{
-//	FLExecuter_Number tmp( 0, r );
-//	return execute( *m_l, m_op, tmp );
-//}
 //
 //int FLExecuter_Calc::Execute_ModifyValue( const int l, const int r )
-//{
-//	FLExecuter_Number tmpL( 0, l );
-//	FLExecuter_Number tmpR( 0, r );
-//	return execute( tmpL, m_op, tmpR );
-//}
 //
 //int FLExecuter_Calc::execute( IExecuter & l, const std::string & op, IExecuter & r )
-//{
-//	const int nl			= l.Execute();
-//	const int nr			= r.Execute();
 //
-//	DebugOutput( "[%06d] %d (%s) %d ", m_line, nl, op.c_str(), nr );
 //
 //	// Arithmetic operation
-//	if( ::strcmp( op.c_str(), "+" ) == 0 )
-//	{
-//		return nl + nr;
-//	}
-//	else if( ::strcmp( op.c_str(), "-" ) == 0 )
-//	{
-//		return nl - nr;
-//	}
-//	else if( ::strcmp( op.c_str(), "/" ) == 0 )
-//	{
-//		return nl / nr;
-//	}
-//	else if( ::strcmp( op.c_str(), "*" ) == 0 )
-//	{
-//		return nl * nr;
-//	}
 //
-//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) is an invalid operation argument.]", l.GetLine(), op.c_str() );
-//	DEBUG_BREAK;
-//	return 0;
-//}
 //------------------------------------------------------------------------------------------------//
 
 //FLExecuter_Cmp::FLExecuter_Cmp( const size_t line, IExecuter & l, const std::string & op, IExecuter & r )
 //: IExecuter_BinaryOperation( line, l, op, r )
-//{
-//	DEBUG_ASSERT( FLCStyleScript::GetOperationType( op ) == COMPARE_OPERATION );
-//}
 //
 //FLExecuter_Cmp::~FLExecuter_Cmp()
-//{
-//	delete m_l;
-//	delete m_r;
-//}
 //
 //int FLExecuter_Cmp::Execute()
-//{
-//	return execute( *m_l, m_op, *m_r );
-//}
 //
 //int FLExecuter_Cmp::Execute_ModifyLeftValue( const int l )
-//{
-//	FLExecuter_Number ll( 0, l );
-//	return execute( ll, m_op, *m_r );
-//}
 //
 //int FLExecuter_Cmp::Execute_ModifyRightValue( const int r )
-//{
-//	FLExecuter_Number rr( 0, r );
-//	return execute( *m_l, m_op, rr );
-//}
 //
 //int FLExecuter_Cmp::Execute_ModifyValue( const int l, const int r )
-//{
-//	FLExecuter_Number ll( 0, l );
-//	FLExecuter_Number rr( 0, r );
-//	return execute( ll, m_op, rr );
-//}
 //
 //int FLExecuter_Cmp::execute( IExecuter & l, const std::string & op, IExecuter & r )
-//{
-//	DebugOutput( "[%06d] ? (%s) ? ", m_line, op.c_str() );
 //
 //	//// Comparison operation
-//	if( ::strcmp( op.c_str(), "==" ) == 0 )
-//	{
-//		return l.Execute() == r.Execute();
-//	}
-//	else if( ::strcmp( op.c_str(), "||" ) == 0 )
-//	{
-//		return l.Execute() || r.Execute();	
-//	}
-//	else if( ::strcmp( op.c_str(), "&&" ) == 0 )
-//	{
-//		return l.Execute() && r.Execute();
-//	}
-//	else if( ::strcmp( op.c_str(), "<=" ) == 0 )
-//	{
-//		return l.Execute() <= r.Execute();
-//	}
-//	else if( ::strcmp( op.c_str(), ">=" ) == 0 )
-//	{
-//		return l.Execute() >= r.Execute();
-//	}
-//	else if( ::strcmp( op.c_str(), "<" ) == 0 )
-//	{
-//		return l.Execute() < r.Execute();
-//	}
-//	else if( ::strcmp( op.c_str(), ">" ) == 0 )
-//	{
-//		return l.Execute() > r.Execute();
-//	}
 //
-//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) is an invalid comparison argument.]", l.GetLine(), op.c_str() );
-//	DEBUG_BREAK;
-//	return 0;
-//}
 
 
 //------------------------------------------------------------------------------------------------//
@@ -957,90 +722,21 @@ int FLExecuter_If::Execute()
 
 //
 //FLExecuter_CalcVec::~FLExecuter_CalcVec()
-//{
-//	for( vector< FLExecuter_Calc * >::iterator it = m_vecMulDiv.begin(); it != m_vecMulDiv.end(); ++it )
-//	{
-//		IExecuter_BinaryOperation * p	= *it;
-//		delete p;
-//	}
-//
-//	for( vector< FLExecuter_Calc * >::iterator it = m_vecSumSub.begin(); it != m_vecSumSub.end(); ++it )
-//	{
-//		IExecuter_BinaryOperation * p	= *it;
-//		delete p;
-//	}
 //
 //
-//}
+//
 //
 //void FLExecuter_CalcVec::Add( FLExecuter_Calc & p )
-//{
-//	if( ::strcmp( p.m_op.c_str(), "/" ) == 0 || ::strcmp( p.m_op.c_str(), "*" ) == 0 )
-//	{
-//		m_vecMulDiv.push_back( &p );
-//		return;
-//	}
 //
-//	if( ::strcmp( p.m_op.c_str(), "+" ) == 0 || ::strcmp( p.m_op.c_str(), "-" ) == 0 )
-//	{
-//		m_vecSumSub.push_back( &p );
-//		return;
-//	}
 //
-//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) (%s) is an invalid operation object.]", p.GetLine(), p.m_op.c_str() );
-//	DEBUG_BREAK;
-//}
 //
 //int FLExecuter_CalcVec::Execute()
-//{
-//	if( m_vecMulDiv.empty() == true && m_vecSumSub.empty() == true )
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) nothing to compute ]", GetLine() );
-//		DEBUG_BREAK;
-//		return 0;
-//	}
 //
 //
-//	int left			= 0;
 //
-//	if( m_vecMulDiv.empty() == false )
-//	{
-//		vector< FLExecuter_Calc * >::iterator it = m_vecMulDiv.begin();
-//		IExecuter * p	= *it;
-//		left			= p->Execute();
-//		++it;
-//		for( ; it != m_vecMulDiv.end(); ++it )
-//		{
-//			IExecuter_BinaryOperation * p	= *it;
-//			left			= p->Execute_ModifyLeftValue( left );
-//		}
 //
-//		for( vector< FLExecuter_Calc * >::iterator it = m_vecSumSub.begin(); it != m_vecSumSub.end(); ++it )
-//		{
-//			IExecuter_BinaryOperation * p	= *it;
-//			left			= p->Execute_ModifyLeftValue( left );
-//		}
-//		return left;
-//	}
-//	else if( m_vecSumSub.empty() == false )
-//	{
-//		vector< FLExecuter_Calc * >::iterator it = m_vecSumSub.begin();
-//		IExecuter * p	= *it;
-//		left			= p->Execute();
-//		++it;
 //
-//		for( ; it != m_vecSumSub.end(); ++it )
-//		{
-//			IExecuter_BinaryOperation * p	= *it;
-//			left			= p->Execute_ModifyLeftValue( left );
-//		}
-//		return left;
-//	}
 //
-//	FLERROR_LOG( PROGRAM_NAME, "[ line(%u) nothing to compute ]", GetLine() );
-//	DEBUG_BREAK;
-//	return 0;
-//}
 
 
 //--------------------------------------------------------------------------------------------------------//

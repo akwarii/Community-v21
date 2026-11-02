@@ -234,7 +234,6 @@ void CPlayerMng::PackName( CAr & ar )
 
 void CPlayerMng::AddItToSetofOperator( u_long uPlayerId )
 {
-//	CMclAutoLock	Lock( m_AddRemoveLock );
 	m_set.insert( uPlayerId );
 }
 

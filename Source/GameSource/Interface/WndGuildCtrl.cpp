@@ -21,7 +21,6 @@ CWndGuildCtrl::CWndGuildCtrl()
 }
 CWndGuildCtrl::~CWndGuildCtrl()
 {
-//	ResetContent();
 	DeleteDeviceObjects();
 }
 void CWndGuildCtrl::Create( DWORD dwListCtrlStyle, RECT& rect, CWndBase* pParentWnd, UINT nID )
@@ -395,7 +394,6 @@ void CWndGuildCtrl::OnLButtonDblClk( UINT nFlags, CPoint point )
 //sun: 11, character info integration
 		PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pGuildMember->m_idPlayer );
 		if( pPlayerData->data.uLogin > 0 )
-//		if( pGuildMember->m_nLogin == 1 )	//sun: 11, character info integration
 		{
 			m_nCurSelect = nSelect;
 			if( pGuildMember->m_idPlayer != g_pPlayer->m_idPlayer )

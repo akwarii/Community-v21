@@ -24,7 +24,6 @@ struct	PARTYQUESTPROP
 	char	szTitle[MAX_PARTY_QUEST_TITLE_LEN];
 	int		nLevel;
 	char	szDesc[MAX_PARTY_QUEST_STATE][MAX_PARTY_QUEST_DESC_LEN];
-//	DWORD	dwWormon;
 	DWORD	dwWorldId;
 	char    szWorldKey[32];
 //	D3DXVECTOR3		vPos;
@@ -33,17 +32,13 @@ struct	PARTYQUESTPROP
 	int y1;
 	int x2;
 	int y2;
-//	DWORD	dwTime;
 	
 	PARTYQUESTPROP()
 		{
 			ZeroMemory( szTitle, sizeof(szTitle) );
 			nLevel	= 0;
-//			dwTime	= 0;
 			ZeroMemory( szDesc, sizeof(szDesc) );
-//			dwWormon	= 0;
 			dwWorldId	= 0;
-//			vPos	= D3DXVECTOR3( 0, 0, 0 );
 			vecWormon.clear();
 			x1	= y1	= x2	= y2	= 0;
 			ZeroMemory( szWorldKey, sizeof(szWorldKey) );		
@@ -98,7 +93,6 @@ typedef struct	__PARTYQUESTRECT
 }
 PARTYQUESTRECT, *PPARTYQUESTRECT;
 
-//class CGuild;
 class CPartyQuestProcessor
 {
 private:
@@ -120,7 +114,6 @@ public:
 	BOOL	IsQuesting( int nQuestId );
 	static	CPartyQuestProcessor* GetInstance( void );
 	void	RemoveAllDynamicObj( PARTYQUESTPROP* pProp );
-	//void	RemoveAllDynamicObj( DWORD dwWorldID, D3DXVECTOR3 vPos, int nRange );
 	void	SendQuestLimitTime( int nState, DWORD dwTime, u_long idParty );
 	void	AddQuestRect( int nId, DWORD dwWorldId, int x1, int y1, int x2, int y2 );
 	int		PtInQuestRect( DWORD dwWorldId, const D3DXVECTOR3 & vPos );

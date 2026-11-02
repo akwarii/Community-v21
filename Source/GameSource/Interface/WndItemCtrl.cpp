@@ -35,7 +35,6 @@ CWndItemCtrl::~CWndItemCtrl()
 	g_toolTip.CancelToolTip();
 	g_toolTipSub1.CancelToolTip();
 	g_toolTipSub2.CancelToolTip();
-//	ResetContent();
 }
 void CWndItemCtrl::Create( DWORD dwListCtrlStyle, RECT& rect, CWndBase* pParentWnd, UINT nID )
 {
@@ -82,7 +81,6 @@ void CWndItemCtrl::UpdateTooltip( void )
 	int nHeight = rect.Height() / 32;
 
 	CPoint point= GetMousePoint();
-//	ClientToScreen( &point );
 
 	// Scrollbar related
 	CPoint pt;
@@ -96,41 +94,9 @@ void CWndItemCtrl::UpdateTooltip( void )
 		{
 			nItemRender = MAX_HUMAN_PARTS;
 			dwItemSize = m_pInvenSlotPorc->m_pItemContainer->GetMax();
-// 			for( DWORD i = pt.y; i < m_pInvenSlotPorc->m_pItemContainer->GetMax(); i++ ) 
-// 			{
-// 				if( (int)i < 0 )
-// 					continue;
 // 
-// 				int x = ( i - pt.y ) % nWidth;
-// 				int y = ( i - pt.y ) / nWidth;
 // 
-// 				FLItemElem* pItemElem = GetItem( i );
-// 				if( pItemElem == NULL )
-// 					continue;
 // 
-// 				CRect rectHittest = CRect( x * 32, y * 32, x * 32 + 32 - 2, y * 32 + 32 - 2 );
-// 				if( rectHittest.PtInRect( point ) )
-// 				{
-// 					CPoint point2 = point;
-// 					ClientToScreen( &point2 );
-// 					ClientToScreen( &rectHittest );
-// 					if( m_dwFrame == APP_SHOP_ )		// >Shop
-// 						g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_ );
-// 					else if( m_dwFrame == APP_SHOP_CART_ )// _JIN_SHOP_CART
-// 						g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_CART_ );
-// 					else if( m_dwFrame == APP_INVENTORY || m_dwFrame == APP_BANK )	// >My inventory
-// 					{
-// 						if( g_WndMng.GetWndBase( APP_REPAIR ) )
-// 						{
-// 							g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_REPAIR );		
-// 						}
-// 						else
-// 						{
-// 							g_WndMng.PutToolTipItemAndSubToolTip( pItemElem, point2, &rectHittest, APP_INVENTORY );
-// 						}
-// 					}
-// 				}
-// 			}
 		}
 		break;
 	case CS_VER2:
@@ -248,40 +214,9 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 			{
 				dwItemSize = m_pInvenSlotPorc->m_pItemContainer->GetMax();
 				nItemRender = MAX_HUMAN_PARTS;
-// 				for( DWORD i = pt.y; i < dwItemSize ; i++ ) 
-// 				{
-// 					if( i < 0 ) continue;
-// 					int x = ( i - pt.y ) % nWidth;
-// 					int y = ( i - pt.y ) / nWidth;
-// 					FLItemElem* pItemElem = GetItem( i );
-// 					if( pItemElem == NULL ) continue;
-// 					CRect rectHittest = CRect( x * 32, y * 32, x * 32 + 32 - 2, y * 32 + 32 - 2 );
 // 
-// 					if( rectHittest.PtInRect( point ) )
-// 					{
-// 						CPoint point2 = point;
-// 						ClientToScreen( &point2 );
-// 						ClientToScreen( &rectHittest );
 // 
-// 						if( m_dwFrame == APP_SHOP_ )		// >Shop
-// 							g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_ );
-// 						else if( m_dwFrame == APP_SHOP_CART_ )// _JIN_SHOP_CART
-// 							g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_CART_ );			
-// 						else if( m_dwFrame == APP_INVENTORY || m_dwFrame == APP_BANK )	// >My inventory
-// 						{
-// 							if( g_WndMng.GetWndBase( APP_REPAIR ) )
-// 							{
-// 								g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_REPAIR );		
-// 							}
-// 							else
-// 							{
-// 								g_WndMng.PutToolTipItemAndSubToolTip( pItemElem, point2, &rectHittest, APP_INVENTORY );
-// 							}
-// 						}
 // 
-// 						m_nOnSelect = i;
-// 					}
-// 				}
 			}
 			break;
 		case CS_VER2:
@@ -651,7 +586,6 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 
 		for( DWORD i = 0; i < m_pInvenSlotPorc->m_pItemContainer->GetMax(); i++ ) 
 		{
-			//LVITEM* pItems = (LVITEM*)m_aItems.GetAt( m_pItemContainer->m_apIndex[ i ] );
 			DWORD dwColor = 0xffffffff;
 			if( i == m_nCurSelect )
 				dwColor = 0xff00ff00; 
@@ -693,15 +627,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 		DWORD dwItemSize = 0;
 		DWORD dwItemMaxSize = 0;
 	
-// 		nPage = nHeight;
-// 		nRange = m_pItemContainer->GetSize() / nWidth;// - nPage;
-// 		if( m_pItemContainer->GetSize() % nWidth )
-// 			nRange++;
-// 		m_wndScrollBar.SetScrollRange( 0, nRange );
-// 		m_wndScrollBar.SetScrollPage( nPage );
 // 
-// 		pt.y = 0;
-// 		pt.y += m_wndScrollBar.GetScrollPos() * nWidth;
 		switch(_GetContentState(CT_NEW_INVENTORY))
 		{
 		case CS_VER1:
@@ -826,7 +752,6 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 							m_pTexItemCheck->Render( p2DRender, CPoint( x * SLOTSIZE, y * SLOTSIZE_SY ) );
 
 					}
-//					if( IsUsingItem( pItemElem ) || pItemElem->m_bRepair )		//sun: >8th Angel summon Neuz, World, Trans
 
 					else if( m_nOnSelect == i )
 					{
@@ -926,7 +851,6 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 						|| ( g_xSpecManager->IsChargeZoneTicket( pItemElem->m_dwItemId ) != false && pItemElem->IsFlag( FLItemElem::is_using ) != FALSE ) ))
 						RanderIcon( p2DRender, pItemElem, x * SLOTSIZE, y * SLOTSIZE_SY, nParent, 60 );
 
-					//					if( IsUsingItem( pItemElem ) || pItemElem->m_bRepair )		//sun: >8th Angel summon Neuz, World, Trans
 
 					else if( m_nOnSelect == i )
 					{
@@ -1334,7 +1258,6 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 			HLITEM_DATA& pData = pWndChat->m_kTempHLData_Send;
 			if( 0 != pData._masterID )
 			{
-//				g_WndMng.OpenMessageBox( ">Just do one for now T_T" );
 				return;
 			}
 
@@ -1356,7 +1279,6 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 		if( (pItemElem->m_nItemNum != pItemElem->GetExtra() && m_useDieFlag) || 
 			( IsUsingItem( pItemElem ) == FALSE && pItemElem->m_bRepair == FALSE) )
 		{
-			//if( m_useDieFlag || IsSelectedItem( nItem ) == FALSE )
 			{
 				m_dwSelectAry.RemoveAll();
 				m_dwSelectAry.Add( nItem );
@@ -1595,10 +1517,7 @@ void CWndItemCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 			return;
 	}
 	
-	//ReleaseCapture();
 	m_bDrag = FALSE;
-	//if(	CWndBase::m_GlobalShortcut.IsEmpty() == FALSE )
-	//	return;
 	int nItem = HitTest( point );
 	if( nItem == -1 ) return;
 
@@ -1644,7 +1563,6 @@ void CWndItemCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 				m_dwSelectAry.RemoveAt( j );
 			m_nCurSelect = nItem;
 			m_pFocusItem = pItemElem;
-		//	m_rect = rect;
 		}
 		else
 		if( IsSelectedItem( nItem ) )
@@ -1671,12 +1589,9 @@ void CWndItemCtrl::OnMouseMove(UINT nFlags, CPoint point)
 	
 	if( m_bDrag == FALSE )
 		return;
-	//FLTRACE_LOG( PROGRAM_NAME, _T( "hello" ) );
 	m_bDrag = FALSE;
 	CPoint pt( 3, 3 );
 	CRect rect;
-	//if( m_rect.PtInRect( point ) )
-	//{
 	CWndBase* pWndBase = this->GetParentWnd();
 	
 	int nParent;
@@ -1781,21 +1696,10 @@ int CWndItemCtrl::HitTest( CPoint point )
 		if(_GetContentState(CT_NEW_INVENTORY) == CS_VER2)
 		{
 			dwItemSize = m_pInvenSlotPorc->m_InvenSlot[m_nTabCurSel]->GetSize();
-// 			switch(m_nTabCurSel)
-// 			{
 // 			case 0:
-// 				nItemRender = MAX_HUMAN_PARTS;
-// 				break;
 // 			case 1:
-// 				nItemRender = MAX_INVENINDEX_GENERAL;
-// 				break;
 // 			case 2:
-// 				nItemRender = MAX_INVENINDEX_PET;
-// 				break;
 // 			case 3:
-// 				nItemRender = MAX_INVENINDEX_COSTUME;
-// 				break;
-// 			}
 		}
 		else
 		{
@@ -1873,17 +1777,6 @@ int CWndItemCtrl::HitTest( CPoint point )
 				{
 					nItemRender = MAX_HUMAN_PARTS;
 					dwItemSize = m_pInvenSlotPorc->m_pItemContainer->GetMax();
-// 					for( int i = pt.y; i < (int)( m_pInvenSlotPorc->m_pItemContainer->GetMax() ); i++ ) 
-// 					{
-// 						int x = ( i - pt.y ) % nWidth;
-// 						int y = ( i - pt.y ) / nWidth;
-// 						rect.SetRect( x * 32, y * 32, x * 32 + 32, y * 32 + 32 );
-// 						if( rect.PtInRect( point ) )
-// 						{
-// 							nDstId = i;
-// 							break;
-// 						}
-// 					}
 				}
 				break;
 			case CS_VER2:
@@ -1979,7 +1872,6 @@ BOOL CWndItemCtrl::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			dwItemSize = m_pInvenSlotPorc->m_pItemContainer->GetSize();
 		}
 		if( nDstIndex == -1 ) nDstIndex = dwItemSize;
-//			return FALSE;
 
 		if( pShortcut->m_pFromWnd == this )
 		{
@@ -2161,13 +2053,10 @@ void CWndItemCtrl::OnRButtonUp( UINT nFlags, CPoint point )
 	}
 
 	////Brokered trade
-	//DoConsignmentMarketWorking( point );
 
 	////Two-handed weapon synthesis
-	//DoComposeTwohandWeaponWorking( point );
 
 	////Appearance change
-	//DoChangeLookWorking( point );
 	return;
 }
 
@@ -2277,7 +2166,6 @@ void CWndItemCtrl::OnRButtonDown( UINT nFlags, CPoint point )
 			if( pItemProp->dwItemKind2 == IK2_TEXT ) 
 			{
 				CString strText = pItemProp->szTextFileName;
-				//strText = strText.Left( 5 );
 				strText.MakeLower();
 				if( strText.Find( "book_" ) != -1 )
 				{
@@ -2406,7 +2294,6 @@ void CWndItemCtrl::OnRButtonDblClk( UINT nFlags, CPoint point)
 }
 void CWndItemCtrl::OnSize( UINT nType, int cx, int cy )
 {
-//	m_string.Reset( g_2DRender.m_pFont, &GetClientRect() );
 
 	CRect rect = GetWindowRect();
 	rect.left = rect.right - 15;
@@ -2442,7 +2329,6 @@ void CWndItemCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
 					int nHeight = rect.Height() / 32;
 					int nPage = nHeight;
 					int nRange = m_pInvenSlotPorc->m_pItemContainer->GetSize() / nWidth;// - nPage;
-					//if( !( nRange - nPage <= 0 ) )
 					m_rectClient.right -= 15; // If the scroll bar is visible
 				}
 			}
@@ -2468,7 +2354,6 @@ void CWndItemCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
 					int nHeight = rect.Height() / 32;
 					int nPage = nHeight;
 					int nRange = m_pInvenSlotPorc->m_InvenSlot[m_nTabCurSel]->GetSize() / nWidth;// - nPage;
-					//if( !( nRange - nPage <= 0 ) )
 					m_rectClient.right -= 15; // If the scroll bar is visible
 				}
 			}
@@ -2485,7 +2370,6 @@ void CWndItemCtrl::PaintFrame( C2DRender* p2DRender )
 {
 	return;
 	CRect rect = GetWindowRect();
-	//m_pTheme->RenderWndTextFrame( p2DRender, &rect );
 	/*
 	DWORD dwColor1 = D3DCOLOR_ARGB( 100, 0, 0,  0 );//D3DCOLOR_TEMP( 255,   0,   0,  50 );//
 	DWORD dwColor2 = D3DCOLOR_ARGB( 180, 240, 240,  240 );//D3DCOLOR_TEMP( 255,  80,  80, 120 );//

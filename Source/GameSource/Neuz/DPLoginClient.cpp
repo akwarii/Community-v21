@@ -147,7 +147,6 @@ void CDPLoginClient::SendCreatePlayer(BYTE nSlot, LPCSTR lpszPlayer/*, LPDWORD a
 	if( strlen( lpszPlayer ) > 16 )
 		FLERROR_LOG( PROGRAM_NAME, _T( "Abnormal character name F: %s" ), lpszPlayer );
 	
-	//	ar.Write( adwEquipment, sizeof(DWORD) * MAX_HUMAN_PARTS );
 
 	ar << nFace << nCostume << nSkinSet << nHairMesh;
 	ar << dwHairColor;
@@ -253,13 +252,11 @@ void CDPLoginClient::OnError( CAr & ar )
 	case ERROR_DUPLICATE_ACCOUNT:
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0042) ) );
-//				g_WndMng.OpenMessageBox( _T( "This account is currently connected." ) );
 			break;
 		}
 	case ERROR_USER_EXISTS:
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0034) ) );
-//				g_WndMng.OpenMessageBox( _T( "This character name is already in use" ) );
 			CWndCreateChar* pWnd = (CWndCreateChar*)g_WndMng.GetWndBase( APP_CREATE_CHAR );
 			if( pWnd )
 			{
@@ -275,19 +272,16 @@ void CDPLoginClient::OnError( CAr & ar )
 				( (CWndCreateChar*)pWndBase )->Destroy();
 			g_WndMng.ObjectExecutor( SHORTCUT_APPLET, APP_SELECT_CHAR );
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0018) ) );
-//				g_WndMng.OpenMessageBox( _T( "This slot is in use." ) );
 			break;
 		}
 	case ERROR_ILLEGAL_VER:
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0035) ) );
-//				g_WndMng.OpenMessageBox( _T( "This client is an older version" ) );
 			break;
 		}
 	case ERROR_INVALID_NAME_CHARACTER:
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0020) ) );
-//				g_WndMng.OpenMessageBox( _T( "This name cannot be used" ) );
 			CWndCreateChar* pWnd = (CWndCreateChar*)g_WndMng.GetWndBase( APP_CREATE_CHAR );
 			if( pWnd )
 				pWnd->GetDlgItem( WIDC_OK )->EnableWindow( TRUE );
@@ -296,7 +290,6 @@ void CDPLoginClient::OnError( CAr & ar )
 	case ERROR_NO_SUCH_GROUP:
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0039) ) );
-//				g_WndMng.OpenMessageBox( _T( "Invalid input. Please enter again" ) );
 			CWndDeleteChar* pWnd = (CWndDeleteChar*)g_WndMng.GetWndBase( APP_DELETE_CHAR );
 			if( pWnd )
 			{
@@ -436,7 +429,6 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 		pMover->m_dwIndex = dwIndex;
 		g_Neuz.m_apPlayer[bySlot]	= pMover;
 
-		//g_Neuz.m_apPlayer[slot]	= (CMover*)CreateObj( g_Neuz.m_pd3dDevice, OT_MOVER, dwIndex, FALSE );
 		g_Neuz.m_apPlayer[bySlot]->m_bPlayer	= TRUE;
 		g_Neuz.m_apPlayer[bySlot]->InitProp();
 
@@ -567,7 +559,6 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 			}
 		}
 		pWndSelectChar->SelectCharacter( pWndSelectChar->m_nSelectCharacter );
-//		g_WndMng.OpenCustomBox( _T( "This account cannot connect"), new CWndAllCharBlockBox );
 		// All characters are blocked.		
 	}
 }
@@ -577,30 +568,14 @@ void CDPLoginClient::OnAuthQuery( CAr & /*ar*/ )
 	return;
 
 // #ifdef _USE_XTRAP
-// 	FLERROR_LOG( PROGRAM_NAME, _T( "====Received OnAuthQuery But Our system is using the XTRAP!!====" ) );
-// 	::AfxMessageBox( "Conflict between NProtect and XTrap!!!" );
-// 	::PostMessage( g_Neuz.GetSafeHwnd(), WM_CLOSE, 0, 0 );
-// 	return;
 // #endif 
 // 
-// 	static	GG_AUTH_DATA	s_AuthData;
-// 	ar.Read( (void*)&s_AuthData, sizeof(GG_AUTH_DATA) );
-// 	GetNProtect()->Auth2( &s_AuthData );
 // 
 // #ifdef NO_GAMEGUARD
 // 	// The client is NO_GAMEGUARD but the server is running with GameGuard 
 // 	// If OK is pressed with the message that GameGuard is not installed, the client exits.
 // 
-// 	SAFE_DELETE( g_WndMng.m_pWndConfirmVis );
-// 	g_WndMng.m_pWndConfirmVis = new CWndConfirmVis;
-// 	CWndConfirmVis* pWnd = g_WndMng.m_pWndConfirmVis;
-// 	if( pWnd )
-// 	{
-// 		pWnd->m_eSection = CWndConfirmVis::ETC_GAMEGUARD_ERR;		
-// 		pWnd->Initialize( &g_WndMng );
-// 	}
 // 
-// 	FLERROR_LOG( PROGRAM_NAME, _T( "====Received OnAuthQuery But not installed GAMEGUARD!!====" ) );
 // #endif //NO_GAMEGUARD
 }
 #ifdef __gameguard

@@ -57,7 +57,6 @@ CWndPiercing::CWndPiercing()
 
 CWndPiercing::~CWndPiercing()
 {
-//	SAFE_DELETE( m_pPiercingMessageBox );
 	if( m_pSfx )
 	{
 		m_pSfx->Delete();
@@ -192,11 +191,6 @@ BOOL CWndPiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( PtInRect(&m_Rect[0], point) )
 	{
 // //sun: 9th,10th refinement __ULTIMATE
-// 		if( pItemElem->GetProp()->dwItemKind3 != IK3_SUIT )
-// 		{
-// 			g_WndMng.PutString( prj.GetText(TID_PIERCING_POSSIBLE_ITEM), NULL, prj.GetTextColor(TID_PIERCING_POSSIBLE_ITEM) );
-// 			return FALSE;
-// 		}
 		
 		// Cannot pierce more than 4
 //sun: 12, Weapon piercing
@@ -251,7 +245,6 @@ BOOL CWndPiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				&& pItemElem->GetProp()->dwID != ITEM_INDEX( 25580, II_GEN_MAT_COSMOSTONE)
 #endif
 				)
-//			if( pItemElem->GetProp()->dwID != II_GEN_MAT_DIE_EIGHT && pItemElem->GetProp()->dwID != II_GEN_MAT_DIE_TEN )	//sun: 8th refinement item change( < 8 )
 			{
 				g_WndMng.PutString( prj.GetText(TID_SBEVE_NOTUSEITEM), NULL, prj.GetTextColor(TID_SBEVE_NOTUSEITEM) );
 				return FALSE;
@@ -299,7 +292,6 @@ BOOL CWndPiercing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				if( !m_pItemElem[0] || !m_pItemElem[1] )
 					return FALSE;
 
-//				SAFE_DELETE( m_pPiercingMessageBox );
 				m_pPiercingMessageBox = new CPiercingMessageBox;
 				m_pPiercingMessageBox->m_Objid[0] = m_pItemElem[0]->m_dwObjId;
 				m_pPiercingMessageBox->m_Objid[1] = m_pItemElem[1]->m_dwObjId;

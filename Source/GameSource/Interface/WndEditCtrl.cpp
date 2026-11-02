@@ -879,11 +879,6 @@ CWndCandList::~CWndCandList()
 } 
 void CWndCandList::UpdateCandList( CPoint windowPos )
 { 
-	//if( m_ptWindowPos != CPoint( 0, 0 ) && m_ptWindowPos != windowPos )
-	//{
-		//g_imeMgr.NotifyIME( m_hWnd, NI_CLOSECANDIDATE,0,0);
-	//	return;
-	//}
 	CANDIDATELIST candidateList;
 
 	g_imeMgr.GetCandidateList(&candidateList);
@@ -1322,7 +1317,6 @@ void CWndEdit::OnSetFocus(CWndBase* pOldWnd)
 	}
 	// If m_stringBack is cleared properly when input completes, this is not needed here.
 	// Doing it here may make the string being typed disappear.
-	//m_stringBack.Empty();
 
 	CWndText::OnSetFocus( pOldWnd );
 }
@@ -1592,7 +1586,6 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 			}
 		case WM_KEYUP:
 			{
-				//FLTRACE_LOG( PROGRAM_NAME, _T( "WM_KEYUP %x" ), wparam );
 				if( wparam == 0x0d )
 				{
 					int a = 0;
@@ -1679,8 +1672,6 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 #endif // __IMPROVE_MAP_SYSTEM
 	case WM_KEYDOWN:
 		{
-//			int	i;
-			//FLTRACE_LOG( PROGRAM_NAME, _T( "WM_KEYDOWN %x" ), wparam );
 			switch( wparam )
 			{
 				case 3: // Ctrl-C : Copy
@@ -1879,7 +1870,6 @@ void CWndEdit::DeleteBlock( )
 LONG CWndEdit::OnInputLangChange(WPARAM dwCommand, LPARAM dwData)
 {
 	g_imeMgr.InputLangChange(m_hWnd, (HKL)dwData);
-//	Empty();
 
 	g_imeMgr.ClearComposition();
 	
@@ -1989,12 +1979,6 @@ LONG CWndEdit::OnIMEControl(WPARAM dwCommand, LPARAM dwData)
 void CWndEdit::OnChar_(UINT nChar)
 {
 // Fixed the problem where English letters typed could exceed the horizontal size of the chat window - 2009/11/05
-// 	if( !IsWndStyle( EBS_AUTOHSCROLL ) && !IsWndStyle( EBS_AUTOVSCROLL ) )
-// 	{
-// 		CString strTemp = m_string + (CHAR)nChar; // Append str at the end first to check the length.
-// 		if( m_pFont->GetTextExtent( strTemp ).cx >= GetClientRect().Width() )
-// 			return;
-// 		FLTRACE_LOG( PROGRAM_NAME, _T( "(UINT nChar = %x)" ),nChar );
 
 	if( ( nChar == 8 ) || ( nChar == 27 )) // backspace
 	{
@@ -2246,8 +2230,6 @@ BOOL CWndEdit::ChangeCandidate()
 // IMN_CLOSECANDIDATE:
 BOOL CWndEdit::CloseCandidate()
 {
-	//SAFE_DELETE( m_pWndCandList );
-	//SAFE_DELETE( m_pWndHCandList );
 	if(m_pWndCandList)
 		m_pWndCandList->Destroy();
 

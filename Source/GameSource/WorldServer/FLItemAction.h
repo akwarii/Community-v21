@@ -32,15 +32,9 @@ private:
 //
 //public:
 //	union
-//	{
 //		UINT64				u64Value;
 //
 //		struct
-//		{
-//			DWORD				dwMain;
-//			DWORD				dwSub;
-//		};
-//	};
 };
 
 
@@ -57,10 +51,6 @@ public:
 private:
 	bool					isItemValid_Common( FLWSUser & kUser, const DWORD dwInvenIndex );
 
-	//IItem_UseFunc *			getItemUseFunc( const DWORD dwMainCategory, const DWORD dwSubCategory );
-	//IItem_ApplyFunc *		getItemApplyFunc( const DWORD dwMainCategory, const DWORD dwSubCategory );
-	//void					registUseFunc( const DWORD dwMainCategory, const DWORD dwSubCategory, IItem_UseFunc * p );
-	//void					registApplyFunc( const DWORD dwMainCategory, const DWORD dwSubCategory, IItem_ApplyFunc * p );
 
 	IItem_UseFunc *			getItemUseFunc( const DWORD dwKind1, const DWORD dwKind2, const DWORD dwKind3 );
 	IItem_ApplyFunc *		getItemApplyFunc( const DWORD dwKind1, const DWORD dwKind2, const DWORD dwKind3 );
@@ -84,11 +74,4 @@ public:
 
 	//@@@@@@@@@@@@ Needs to be generalized in Use : consider taking InvenIndex instead of an Item object.
 	//static void				DoPermanence( FLWSUser & kUser, FLItemElem & io_kUseItem, const BOOL bPermanence, const int nNum )
-	//{
-	//	if( bPermanence != TRUE )
-	//	{
-	//		g_DPSrvr.PutItemLog( &kUser, "*", "remove charge potion", &io_kUseItem, nNum );
-	//		kUser.RemoveItem( io_kUseItem.m_dwObjId, nNum );
-	//	}
-	//}
 };

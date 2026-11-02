@@ -8,7 +8,6 @@ CMiniGameTyping::CMiniGameTyping(void)
 
 CMiniGameTyping::CMiniGameTyping( CMiniGameBase* /*pMiniGame*/ )
 {
-	//CMiniGameTyping* pMiniGameTyping = static_cast<CMiniGameTyping*>( pMiniGame );
 }
 
 CMiniGameTyping::~CMiniGameTyping(void)
@@ -64,7 +63,6 @@ void CMiniGameTyping::MakeQuestion()
 				case 0:	strTemp += static_cast<char>( xRandom( 48, 58 ) );	break;	// Digits 0 ~ 9
 				case 1:	strTemp += static_cast<char>( xRandom( 97, 110 ) );	break;	// English lowercase a ~ m
 				case 2:	strTemp += static_cast<char>( xRandom( 110, 123 ) );	break;	// English lowercase n ~ z
-				//case 2:	strTemp += static_cast<char>( xRandom( 65, 91 ) );	break;	// English uppercase
 			}
 		}
 		m_vecTyping.push_back( strTemp );

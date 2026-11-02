@@ -111,7 +111,6 @@ void CMail::Serialize( CAr & ar, BOOL bData )
 
 			// Mail log
 //			//	BEGINTEST
-// 			FLINFO_LOG( PROGRAM_NAME, _T( "m_nMail:%d, m_idSender:%d" ), m_nMail, m_idSender );
 
 			BYTE byItemElem;
 			ar >> byItemElem;
@@ -230,7 +229,6 @@ u_long CMailBox::AddMail( CMail* pMail )
 		else
 		{
 // 			//	BEGINTEST
-// 			FLINFO_LOG( PROGRAM_NAME, _T( "Sender[%d] nMail[%d]" ), pMail->m_idSender, pMail->m_nMail );
 		}
 	}
 #endif	// __DBSERVER
@@ -243,7 +241,6 @@ void CMailBox::Write( CAr & ar )
 	ar << (int)size();
 
 // 	//	BEGINTEST
-// 	FLINFO_LOG( PROGRAM_NAME, _T( "Size: [%d]" ), (int)size() );
 
 	for( MailVectorItr i = begin(); i != end(); ++i )
 	{
@@ -268,7 +265,6 @@ void CMailBox::Read( CAr & ar )
 		if( pMail )
 		{
 // 			//	BEGINTEST
-// 			FLINFO_LOG( PROGRAM_NAME, _T( "CMailBox::Read " ) );
 
 			pMail->Clear();
 			pMail->Serialize( ar, TRUE );
@@ -277,12 +273,9 @@ void CMailBox::Read( CAr & ar )
 		{
 
 // 			//	BEGINTEST
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "pMail == NULL" ) );
 
 			// mail not found
 			FLERROR_LOG( PROGRAM_NAME, _T( "GetMail return NULL. nMail : %d" ), nMail );
-			//temp.Clear();
-			//temp.Serialize( ar, TRUE );
 			CMail* pNewMail = new CMail;
 			if( pNewMail != NULL )
 			{
@@ -540,7 +533,6 @@ u_long CPost::AddMail( u_long idReceiver, CMail* pMail )
 		else
 		{
 // 			//	BEGINTEST
-// 			FLINFO_LOG( PROGRAM_NAME, _T( "[%d]" ), idReceiver );
 		}
 	}
 	return pMailBox->AddMail( pMail );

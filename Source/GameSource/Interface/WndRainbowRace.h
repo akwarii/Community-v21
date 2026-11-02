@@ -103,7 +103,6 @@ public:
 	BOOL m_bLoadTexMap;
 	BOOL m_bFocus;
 	BOOL m_bPush;
-//	BOOL m_bMove;
 	CPoint m_ptPush;
 	int m_nAlpha;
 	BOOL m_bReverse;
@@ -113,7 +112,6 @@ public:
 	virtual ~CWndRainbowRaceMiniGameButton();
 	
 	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-//	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
 	virtual	void OnInitialUpdate();
 	virtual void CWndRainbowRaceMiniGameButton::PaintFrame( C2DRender* p2DRender );
 	virtual void OnDraw(C2DRender* p2DRender);
@@ -122,8 +120,6 @@ public:
 	virtual HRESULT DeleteDeviceObjects();
 	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual void OnLButtonUp( UINT nFlags, CPoint point );
-//	virtual void OnMouseWndSurface( CPoint point );
-//	virtual void OnMouseMove(UINT nFlags, CPoint point);
 	virtual BOOL Process();
 };
 

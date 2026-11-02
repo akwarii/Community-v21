@@ -64,10 +64,6 @@ public:
 	D3DXMATRIX*		GetInvTM()				{ return &m_mInvTM; }
 
 #ifdef __WORLDSERVER
-	//void			PCSetAt( OBJID objid, CCtrl* pCtrl );	
-	//BOOL			PCRemoveKey( OBJID objid );	
-	//void			RemoveItFromView( BOOL bRemoveall = FALSE );
-	//BOOL			IsNearPC( OBJID objid );
 	BOOL			IsNearPC( FLWSUser* pUser );
 	LONG			GetRespawn()			{ return m_lRespawn; }
 	void			SetRespawn( LONG n, BYTE nType )	{ m_lRespawn = n; m_nRespawnType = nType; }	
@@ -80,14 +76,8 @@ public:
 #ifdef __WORLDSERVER
 
 //inline void CCtrl::PCSetAt( OBJID objid, CCtrl* pCtrl )	
-//{	
-//	m_2pc[ objid ] = (FLWSUser *)pCtrl;
-//}
 //
 //inline BOOL CCtrl::PCRemoveKey( OBJID objid )	
-//{	
-//	return m_2pc.erase( objid ) > 0;
-//}
 
 #endif	// __WORLDSERVER
 

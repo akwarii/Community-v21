@@ -93,7 +93,6 @@ void CWndCoupon100722::OnInitialUpdate()
 		Destroy();
 	}
 
-//	AddWndStyle( WBS_MODAL );
 	AddWndStyle( WBS_TOPMOST );
 
 	pWnd1->SetMaxStringNumber( 4 );
@@ -138,7 +137,6 @@ BOOL CWndCoupon100722::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		if( SendPacket() )
 			Destroy();
 
-		//return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 	}
 
 
@@ -186,27 +184,7 @@ BOOL CWndCoupon100722::Process()
 	}
 
 	//
-	//LPCTSTR pStr = pWnd1->GetString();
 
-	//if( strlen( pStr ) > 3 )
-	//{
-	//	pStr = pWnd2->GetString();
-	//	if( strlen( pStr ) > 3 )
-	//	{
-	//		pStr = pWnd3->GetString();
-	//		if( strlen( pStr ) > 3 )
-	//		{
-	//			CWndButton* pBtnOK = ( CWndButton* )GetDlgItem( WIDC_BUTTONOK );
-	//			pBtnOK->SetFocus( );
-	//		}
-	//		else 
-	//			pWnd3->SetFocus();
-	//	}
-	//	else
-	//		pWnd2->SetFocus();
-	//}
-	//else 
-	//	pWnd1->SetFocus();
 
 	return TRUE;
 
@@ -298,7 +276,6 @@ BOOL CWndCoupon100722::SendPacket( )
     	
 	//ok... let's send packet
 	T_PACKET_COUPON_NUMBER kData = { 0 };
-	//mem_set( &kData, 0, sizeof( kData ) );
 	kData.dwPlayerId = g_pPlayer->m_idPlayer;
 	FLStrcpy( kData.szCouponNumber, _countof( kData.szCouponNumber ), szCoupon );
 	g_DPlay.SendCouponNumber( &kData );

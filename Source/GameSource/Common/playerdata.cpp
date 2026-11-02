@@ -93,7 +93,6 @@ PlayerData*	CPlayerDataCenter::AddPlayerData( u_long idPlayer, PlayerData & pd )
 		pd.data.uLogin	= ptr->data.uLogin;
 	}
 	memcpy( ptr, &pd, sizeof(PlayerData) );
-//	FLTRACE_LOG( PROGRAM_NAME, _T( "%s, v = %d, l = %d" ), ptr->szPlayer, ptr->data.nVer, ptr->data.uLogin );
 	return ptr;
 }
 
@@ -139,7 +138,6 @@ int CPlayerDataCenter::Serialize( CAr & ar, int nFirst, int nCount )
 	{
 		u_long uSize;
 		ar >> uSize;
-//		int nRet	= uSize;
 		for( u_long i = 0; i < uSize; i++ )
 		{
 			u_long idPlayer;
@@ -190,7 +188,6 @@ int CPlayerDataCenter::Serialize( CAr & ar, int nFirst, int nCount )
 
 const char*	CPlayerDataCenter::GetPlayerString( u_long idPlayer )
 {
-//	CMclAutoLock	Lock( m_Access );
 	PlayerData* pPlayerData		= GetPlayerData( idPlayer );
 	if( pPlayerData )
 		return pPlayerData->szPlayer;

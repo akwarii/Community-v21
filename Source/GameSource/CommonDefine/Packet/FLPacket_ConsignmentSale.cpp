@@ -136,11 +136,6 @@ FLPacket_RegistedInfoListAck::FLPacket_RegistedInfoListAck( const int nPacketID 
 
 FLPacket_RegistedInfoListAck::~FLPacket_RegistedInfoListAck()
 {
-	//for( SaleInfoVec::iterator it = m_vecSaleInfoList.begin(); it != m_vecSaleInfoList.end(); ++it )
-	//{
-	//	FLOneSaleInfo * pOneRegistedInfo	= *it;
-	//	SAFE_DELETE( pOneRegistedInfo );
-	//}
 }
 
 bool FLPacket_RegistedInfoListAck::BodySerialize( CAr & kAr ) const
@@ -160,7 +155,6 @@ bool FLPacket_RegistedInfoListAck::BodyDeserialize( CAr & kAr )
 {
 	kAr >> m_dwCount;
 
-	//for( SaleInfoVec::iterator it = m_vecSaleInfoList.begin(); it != m_vecSaleInfoList.end(); ++it )
 	for( DWORD i = 0; i < m_dwCount; ++i )
 	{
 		FLOneSaleInfo kOneRegistedInfo;
@@ -431,7 +425,6 @@ bool FLPacket_SearchAck::BodyDeserialize( CAr & kAr )
 {
 	kAr >> m_dwCount >> m_dwCountMax >> m_dwPage /*>> m_dwPageMax*/;
 
-	//for( SaleInfoVec::iterator it = m_vecSaleInfoList.begin(); it != m_vecSaleInfoList.end(); ++it )
 	for( DWORD i = 0; i < m_dwCount; ++i )
 	{
 		FLOneSaleInfo kOneSaleInfo;
@@ -628,27 +621,12 @@ FLOneSaleInfo & FLOneSaleInfo::operator=( const FLOneSaleInfo & r )
 
 //
 //bool FLOneSaleInfo::Serialize( CAr & o_kAr )
-//{
-//	if( o_kAr.IsStoring() == TRUE )
-//	{
-//		kOneSaleInfo.Serialize( o_kAr );
 //		o_kAr << dwRemainSec;
-//	}
-//	else
-//	{
-//		kOneSaleInfo.Serialize( o_kAr );
 //		o_kAr >> dwRemainSec;
-//	}
-//	return true;
-//}
 //
 //FLOneSaleInfo & FLOneSaleInfo::operator=( const FLOneSaleInfo & r )
-//{
-//	kOneSaleInfo		= r.kOneSaleInfo;
 //	
 //
-//	return *this;
-//}
 //
 //
 

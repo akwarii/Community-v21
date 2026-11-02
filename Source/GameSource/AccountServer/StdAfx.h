@@ -84,7 +84,6 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "..\Common\FLContentSwitch.h"
 #include "..\CommonDefine\FLReturnStateCode.h"
 
-//#include <dxutil.h>
 #include <data.h>
 #include <file.h>
 #include <scanner.h>

@@ -204,7 +204,6 @@ void CObj::InsPrevNode(CObj* pObj)
 	m_pPrev = pObj;
 
 	++ms_uLinkedObjCount;
-	//FLDEBUG_LOG( PROGRAM_NAME, _T("[] LINKED OBJ COUNT --> %u"), ms_uLinkedObjCount );
 }
 //
 // Parameters 
@@ -222,7 +221,6 @@ void CObj::InsNextNode(CObj* pObj)
 	m_pNext = pObj;
 
 	++ms_uLinkedObjCount;
-	//FLDEBUG_LOG( PROGRAM_NAME, _T("[] LINKED OBJ COUNT --> %u"), ms_uLinkedObjCount );
 }
 //
 // Remarks   
@@ -245,7 +243,6 @@ void CObj::DelNode()
 	m_pNext = m_pPrev = NULL;
 
 	--ms_uLinkedObjCount;
-	//FLDEBUG_LOG( PROGRAM_NAME, _T("[] LINKED OBJ COUNT --> %u"), ms_uLinkedObjCount );
 }
 
 #endif //not __WORLDSERVER
@@ -784,7 +781,6 @@ void CObj::SetAIInterface( DWORD dwAIInterface, DWORD dwState )
 	{
 		case AII_MONSTER:		
 			m_pAIInterface		= new CAIMonster( this );	
-			//m_pFSM			= new FLArenaReaper( *static_cast< CMover * >( this ) );
 			break;
 		case AII_CLOCKWORKS:	m_pAIInterface = new CAIClockWorks( this );			break;
 		case AII_PET:			m_pAIInterface = new CAIPet( this );				break;
@@ -1079,9 +1075,7 @@ void CObj::CalcLinkLevel()
 
 #ifdef __WORLDSERVER
 	#ifdef __LAYER_1015
-		//m_dwLinkLevel = m_pWorld->m_linkMap.CalcLinkLevel( this, fThisWidth, GetLayer() );
 	#else	// __LAYER_1015
-		//m_dwLinkLevel = m_pWorld->m_linkMap.CalcLinkLevel( this, fThisWidth );
 	#endif	// __LAYER_1015
 #else
 

@@ -38,9 +38,6 @@ struct CON_DATA
 		switch( vt )
 		{
 		case VT_FUNCTION : _func.func = func; break;
-	//	case VT_INT : _func.ival = *((int*)func);
-	//	case VT_FLOAT: _func.fval = *((float*)func);
-	//	case VT_BOOLEAN : _func.bTrue = *((bool*)func);
 		}
 		
 	}

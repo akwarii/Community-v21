@@ -170,18 +170,13 @@ public:
 
 
 
-//BOOL					IsValidTarget( CMover & AIMover, CMover & Target, const FLAIOptionalFlags & kOptionalFlags );
-//CMover *				StalkingTarget( CMover & AIMover, const OBJID objid, const FLAIOptionalFlags & kOptionalFlags );
 ////CMover *				ScanTargetByNear( CMover & Src, CObj & CenterObj, const int nRangeMeter/*, const E_AI_TARGET_TYPE eTargetType*/ );		
-//CMover *				ScanTargetByNear( CMover & Behavior, CObj & CenterObj, const int nRangeMeter, const FLAIOptionalFlags & kOptionalFlags  );
 
 
 
 //#ifdef __AGGRO16
-//class FLAggro;
 ////CMover *				TryScanValidTargetByAggro( CMover & Src );
 ////CMover *				TryScanValidTargetByAggroFSM( FLAggro & AggroMng );
-//CMover *				TryScanValidTargetByAggro( CMover & AIMover,  const FLAIOptionalFlags & kOptionalFlags );
 //#endif // __AGGRO16
 
 

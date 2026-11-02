@@ -21,11 +21,7 @@ bool FLShutdownRule::IsShutDownTime()
 
 bool FLShutdownRule::IsShutDownAge( const CTime & tmBirthDate )
 {
-	//const CTime tmExpired		= tmBirthDate + CTimeSpan( FLShutdownRule::SHUTDOWN_AGE * 365, 0, 0, 0 );
-	//return ( tmExpired <= CTime::GetCurrentTime() ) ? false : true;
 
-	//const CTime tmMinBirth		=CTime::GetCurrentTime() - CTimeSpan( FLShutdownRule::SHUTDOWN_AGE * 365, 0, 0, 0 );
-	//return ( tmBirthDate >= tmMinBirth );
 	
 	struct tm tCurr;
 	if( tmBirthDate.GetLocalTm( &tCurr ) == NULL )

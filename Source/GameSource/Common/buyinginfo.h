@@ -41,7 +41,6 @@ typedef struct _BUYING_INFO3: public _BUYING_INFO2
 	DWORD	dwTickCount;
 	_BUYING_INFO3() : _BUYING_INFO2()
 		{
-//			dwTickCount		= GetTickCount();
 		}
 }
 BUYING_INFO3, *PBUYING_INFO3;

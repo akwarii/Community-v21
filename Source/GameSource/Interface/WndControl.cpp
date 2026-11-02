@@ -29,7 +29,6 @@ CWndStatic::CWndStatic()
 }
 void CWndStatic::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
-	//rectWnd.DeflateRect( 2, 2 );
 	m_rectWindow = rectWnd;
 	m_rectClient = m_rectWindow;
 	
@@ -99,12 +98,6 @@ void CWndStatic::OnDraw( C2DRender* p2DRender )
 				point.y = 2;
 		}
 
-		//p2DRender->TextOut( 6, 0, m_strTitle, D3DCOLOR_ARGB( 255, 217, 91, 51) );
-		//p2DRender->TextOut( 7, 0, m_strTitle, D3DCOLOR_ARGB( 255, 217, 91, 51) );
-		//p2DRender->TextOut( 6, 2, m_strTitle, D3DCOLOR_ARGB( 255, 217, 91, 51) );
-		//p2DRender->TextOut( 8, 0, m_strTitle, D3DCOLOR_ARGB( 255, 217, 91, 51) );
-		//p2DRender->TextOut( 7, 2, m_strTitle, D3DCOLOR_ARGB( 255, 217, 91, 51) );
-		//p2DRender->TextOut( 8, 2, m_strTitle, D3DCOLOR_ARGB( 255, 217, 91, 51) );
 		p2DRender->TextOut( 0 + point.x, point.y, m_strTitle, m_dwColor );//m_dwColor );
 		p2DRender->TextOut( 1 + point.x, point.y, m_strTitle, m_dwColor );
 		p2DRender->SetFont( pOldFont );
@@ -114,14 +107,10 @@ void CWndStatic::OnDraw( C2DRender* p2DRender )
 //fdef __CLIENT
 		CD3DFont* pOldFont = p2DRender->GetFont();
 		p2DRender->SetFont( CWndBase::m_Theme.m_pFontWndTitle );
-		//p2DRender->TextOut( 9, 0, m_strTitle, 0xff6464ff );
-		//p2DRender->TextOut( 9, 2, m_strTitle, 0xff6464ff );
-		//p2DRender->TextOut( 11, 0, m_strTitle, 0xff6464ff );
 		p2DRender->TextOut( 11, 2, m_strTitle, 0xffffffff );
 		p2DRender->TextOut( 10, 1, m_strTitle, 0xffffffff );//m_dwColor );
 		p2DRender->SetFont( pOldFont );
 //#else		
-//		p2DRender->TextOut( 10, 0, m_strTitle, 0xffffffff );
 //#endif
 		CSize size = p2DRender->m_pFont->GetTextExtent( m_strTitle );
 		p2DRender->RenderLine( CPoint( rect.left,  rect.top    ), CPoint( rect.left , rect.bottom ), 0xffffffff );
@@ -129,7 +118,6 @@ void CWndStatic::OnDraw( C2DRender* p2DRender )
 		p2DRender->RenderLine( CPoint( rect.right, rect.top    ), CPoint( rect.right, rect.bottom ), 0xffffffff );
 		p2DRender->RenderLine( CPoint( rect.left + size.cx + 15,  rect.top    ), CPoint( rect.right, rect.top    ), 0xffffffff );
 		p2DRender->RenderLine( CPoint( rect.left,  rect.top ), CPoint( rect.left + 5, rect.top    ), 0xffffffff );
-		//p2DRender->RenderRoundRect( rect, 0xfff0f0f0 );
 		*/
 	}
 	else
@@ -201,14 +189,6 @@ void CWndStatic::OnDraw( C2DRender* p2DRender )
 				pNewFont = CWndBase::m_Theme.m_pFontText;
 
 			p2DRender->SetFont( pNewFont );
-			//p2DRender->TextOut( 6, 0, m_strTitle, D3DCOLOR_ARGB( 255, 217, 91, 51) );
-			//p2DRender->TextOut( 7, 0, m_strTitle, D3DCOLOR_ARGB( 255, 217, 91, 51) );
-			//p2DRender->TextOut( 6, 2, m_strTitle, D3DCOLOR_ARGB( 255, 217, 91, 51) );
-			//p2DRender->TextOut( 8, 0, m_strTitle, D3DCOLOR_ARGB( 255, 217, 91, 51) );
-			//p2DRender->TextOut( 7, 2, m_strTitle, D3DCOLOR_ARGB( 255, 217, 91, 51) );
-			//p2DRender->TextOut( 8, 2, m_strTitle, D3DCOLOR_ARGB( 255, 217, 91, 51) );
-			//p2DRender->TextOut( 1, 0, m_strTitle, 0xff10106f );//m_dwColor );
-			//p2DRender->TextOut( 0, 0, m_strTitle, 0xff7070cf );//m_dwColor );
 
 			//added by gmpbigsun( 20110627 )
 			if( IsWndStyle( WSS_TORIGHT_AXISX ) )
@@ -234,7 +214,6 @@ void CWndStatic::OnDraw( C2DRender* p2DRender )
 			}
 
 			p2DRender->TextOut( 0 + point.x + m_nOffsetX, point.y,  m_strTitle, m_dwColor );//m_dwColor );
-//			p2DRender->TextOut( 1 + point.x + m_nOffsetX, point.y,  m_strTitle, m_dwColor );//m_dwColor );
 
 			p2DRender->SetFont( pOldFont );
 		}
@@ -283,7 +262,6 @@ void CWndStatic::PaintFrame( C2DRender* p2DRender )
 void CWndCustom::OnDraw( C2DRender* p2DRender )
 {
 	p2DRender->RenderFillRect( GetWindowRect(), 0xff808080 );
-	//return TRUE;
 }
 
 
@@ -321,11 +299,9 @@ CWndListCtrl::~CWndListCtrl()
 		}
 		SAFE_DELETE_ARRAY( pItems );
 	}
-//	ResetContent();
 }
 void CWndListCtrl::Create( DWORD dwListCtrlStyle, RECT& rect, CWndBase* pParentWnd, UINT nID )
 {
-	//m_dwListCtrlStyle = dwListCtrlStyle;
 	CWndBase::Create( dwListCtrlStyle | WBS_CHILD, rect, pParentWnd, nID );
 }
 void CWndListCtrl::LoadListBoxScript(LPCTSTR lpFileName) 
@@ -356,11 +332,7 @@ void CWndListCtrl::InterpriteScript(CScanner& scanner,CPtrArray& ptrArray)
 }
 void CWndListCtrl::OnInitialUpdate()
 {
-	//CSize size = m_pSprPack->GetAt(13)->GetSize();
-	//CRect rect = GetClientRect();
-	//rect.left = rect.right - size.cx;
 	CRect rect = GetWindowRect();
-	//rect.right += 5;
 	m_wndScrollBar.AddWndStyle( WBS_DOCKING );
 	m_wndScrollBar.Create( WBS_VERT, rect, this, 1000 );//,m_pSprPack,-1);
 }
@@ -373,7 +345,6 @@ void CWndListCtrl::OnDraw(C2DRender* p2DRender)
 	//
 	// Report output 
 	//
-//	if( IsWndStyle( WLVS_REPORT ) )
 	{
 		pt.y -= (m_nFontHeight + 3) * m_wndScrollBar.GetScrollPos();
 		for( int i = 0; i < m_aItems.GetSize(); i++ ) 
@@ -422,7 +393,6 @@ void CWndListCtrl::OnDraw(C2DRender* p2DRender)
 				p2DRender->RenderFillRect( CRect( x * 32, y * 32, x * 32 + 32 - 2, y * 32 + 32 - 2 ), 0xff707070 );
 			else
 				p2DRender->RenderFillRect( CRect( x * 32, y * 32, x * 32 + 32 - 2, y * 32 + 32 - 2 ), 0xffffffff );
-			//p2DRender->TextOut( x * 32, y * 32, pItems->pszText, 0xff000000 );
 		}
 		// Scroll bar related 
 		int nPage = nHeight;
@@ -459,7 +429,6 @@ void CWndListCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 	//
 	// Report output 
 	//
-	//if( IsWndStyle( WLVS_REPORT ) )
 	{
 		pt.y -= (m_nFontHeight + 3) * m_wndScrollBar.GetScrollPos();
 		for( int i = 0; i < m_aItems.GetSize(); i++ ) 
@@ -515,7 +484,6 @@ void CWndListCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 	//
 	// Report output 
 	//
-	//if( IsWndStyle( WLVS_REPORT ) )
 	{
 		pt.y -= (m_nFontHeight + 3) * m_wndScrollBar.GetScrollPos();
 		for( int i = 0; i < m_aItems.GetSize(); i++ ) 
@@ -585,7 +553,6 @@ void CWndListCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
 	m_rectClient = m_rectWindow;
 	m_rectClient.DeflateRect( 4, 4 );
 
-	//if( IsWndStyle( WLVS_REPORT ) )
 	{
 		int nPage = GETRANGE;//GetClientRect().Height() / (m_nFontHeight + 3);
 		int nRange = m_aItems.GetSize();// - nPage;
@@ -611,7 +578,6 @@ void CWndListCtrl::PaintFrame( C2DRender* p2DRender )
 	CRect rect = GetWindowRect();
 	m_pTheme->RenderWndTextFrame( p2DRender, &rect );
 
-	//if( IsWndStyle( WLVS_REPORT ) )
 	{
 		// Column output
 		int x = 0;
@@ -684,7 +650,6 @@ BOOL CWndListCtrl::SetItem( const LVITEM* pItem )
 }
 int CWndListCtrl::InsertItem( const LVITEM* pItem )
 {
-//	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) ) 
 	if( pItem->iItem > m_aItems.GetSize() ) 
 			return -1; // Already exists.
 	LVITEM* pNewItems = new LVITEM[ m_aColumns.GetSize() ];

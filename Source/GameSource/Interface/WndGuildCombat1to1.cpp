@@ -13,8 +13,6 @@ CWndGuildCombat1to1Selection::CWndGuildCombat1to1Selection()
 	m_vecGuildList.clear();
 	m_mapSelectPlayer.clear();
 	m_vecSelectPlayer.clear();
-//	nMaxJoinMember = 0;
-//	nMaxWarMember  = 0;
 }
 
 CWndGuildCombat1to1Selection::~CWndGuildCombat1to1Selection() 
@@ -22,9 +20,6 @@ CWndGuildCombat1to1Selection::~CWndGuildCombat1to1Selection()
 }
 
 //void CWndGuildCombat1to1Selection::SetDefender( u_long uiPlayer ) 
-//{
-//	m_uidDefender = uiPlayer;
-//}
 
 void CWndGuildCombat1to1Selection::AddCombatPlayer( u_long uiPlayer ) 
 {
@@ -37,7 +32,6 @@ void CWndGuildCombat1to1Selection::AddCombatPlayer( u_long uiPlayer )
 	CGuildMember* pMember = i->second;
 				
 	CString str;
-	//str.Format( "Lv%.2d	%.16s %.10s", pMember->m_nLevel, prj.GetPlayerString( pMember->m_idPlayer ), prj.m_aJob[ pMember->m_nJob ].szName );
 //sun: 11, character info integration
 	PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 	str.Format( "No.%d  %s%.2d	%.16s %.10s", pWndList->GetCount()+1, prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
@@ -98,8 +92,6 @@ void CWndGuildCombat1to1Selection::RemoveCombatPlayer( int nIndex )
 	std::vector<u_long>::iterator erase_pos = m_vecSelectPlayer.begin();
 	std::advance( erase_pos, nIndex );
 
-//	if( m_vecSelectPlayer[nIndex] == m_uidDefender )
-//		SetDefender( -1 );
 
 	m_vecSelectPlayer.erase( erase_pos );
 
@@ -196,24 +188,13 @@ void CWndGuildCombat1to1Selection::OnDraw( C2DRender* p2DRender )
 	{
 		pWndStatic->EnableWindow( FALSE );
 
-//		if( m_uidDefender <= 0 )
-//		{
-//			pWndStatic->SetVisible( FALSE );
-//		}
-//		else
-//		{
 			pWndStatic->SetVisible( TRUE );
 
 			for( int i=0; i<m_vecSelectPlayer.size(); i++ )
 			{
-//				if( m_uidDefender == m_vecSelectPlayer[i] )
-//				{
-//					break;
-//				}
 			}
 
 			pWndStatic->Move( 330, ( i * 17 ) + 75 );			
-//		}
 	}
 
 	CRect crect;
@@ -283,7 +264,6 @@ void CWndGuildCombat1to1Selection::OnLButtonDown( UINT nFlags, CPoint point )
 
 void CWndGuildCombat1to1Selection::Reset()
 {
-//	m_uidDefender = 0;
 	UpDateGuildListBox();
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
 	pWndListBox->ResetContent();
@@ -404,7 +384,6 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 		pWndListBox->SetString( nCurSel-1, temp2 );
 
 		pWndListBox->SetCurSel(nCurSel-1);
-		//m_nDefenderIndex = nCurSel-1;
 	}
 	else if( nID == WIDC_BUTTON4 ) // Move participant order down
 	{
@@ -446,7 +425,6 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 		pWndListBox->SetString( nCurSel+1, temp2 );
 
 		pWndListBox->SetCurSel(nCurSel+1);
-		//m_nDefenderIndex = nCurSel+1;
 	}
 	else if( nID == WIDC_RESET )
 	{
@@ -623,7 +601,6 @@ void CWndGuildCombat1to1Offer::SetGold( DWORD nCost )
 	//_SUN_CHECKDATA_
 	if( nCost > MAX_PEYNA_PERSON )
 	{
-//		g_DPlay.SendError( CLERR_PENYA_OVERLIMIT_P, nCost );
 		FLERROR_LOG( PROGRAM_NAME, _T( "penya %x" ), nCost );
 		return;
 	}

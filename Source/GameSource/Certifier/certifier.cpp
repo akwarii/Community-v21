@@ -4,7 +4,6 @@
 #undef IDC_STATIC
 #endif
 
-//#include <vld/vld.h>
 
 #include "resource.h"
 #include "dpcertifier.h"
@@ -84,7 +83,6 @@ LRESULT	CALLBACK	WndProc(HWND, UINT, WPARAM, LPARAM);
 #include <dump/FLDumpInstaller.h>
 #include "../CommonDefine/FLCommonDumper.h"
 
-//#include <bugtrap/FLBugTrapper.h>
 
 #include <FLIncludeAllLibrary.h>
 //	ENDTEST100111	DUMP
@@ -106,9 +104,7 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 #endif
 
 // #ifdef __MAINSERVER
-// 	FLBugTrapper::Install( PROGRAM_NAME );
 // #else
-// 	FLBugTrapper::Install( PROGRAM_NAME, true );
 // #endif // __MAINSERVER
 	//	ENDTEST100111	FFL_DUMP
 	//////////////////////////////////////////////////////////////////////////
@@ -206,8 +202,6 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	if( Script( "Certifier.ini" ) == FALSE )
 		return FALSE;
 
-//	if( CQuery::EnableConnectionPooling() )
-//		FLTRACE_LOG( PROGRAM_NAME, _T( "EnableConnectionPooling" ) );
 
 	if( g_DbManager.CreateDbWorkers() == FALSE )
 	{
@@ -382,7 +376,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	{
 		case WM_COMMAND:
 			wmId    = LOWORD(wParam); 
-			//wmEvent = HIWORD(wParam); 
 			// Parse the menu selections:
 			switch (wmId)
 			{

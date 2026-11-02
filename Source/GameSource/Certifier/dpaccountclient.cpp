@@ -46,7 +46,6 @@ void CDPAccountClient::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSiz
 
 
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
-//	FLASSERT( pfn );
 	if( pfn )
 		( this->*( pfn ) )( ar, dpid2 );
 }
@@ -63,7 +62,6 @@ void CDPAccountClient::SendAddAccount( char* lpAddr, LPCTSTR lpszAccount, BYTE c
 
 	ar << dwPCBangClass;
 	
-//	if( _GetContentState( CT_SHUTDOWN_RULE  ) == CS_VER1 )
 	{
 		ar << tmBirthDate;
 	}

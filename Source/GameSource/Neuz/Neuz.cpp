@@ -333,16 +333,13 @@ void CNeuzApp::InitNProtect()
 		case NPGAMEMON_ERROR_NPSCAN:
 		default:
 			// Output an appropriate exit message; after UI initialization, the game UI may be used instead of MessageBox
-			//wsprintf( msg, "GameGuard execution error : %lu", dwResult );
 			FLSPrintf( msg, _countof( msg ), m_strArray.GetAt(10), dwResult );
 			lpszMsg = msg;
 			break;
 		}
 		if( lpszMsg )
 			FLERROR_LOG( PROGRAM_NAME, _T( "nProtect GameGuard : %s" ), lpszMsg );
-//			MessageBox( GetSafeHwnd(), lpszMsg, "nProtect GameGuard", MB_OK );
 
-		//ExitProcess( -1 );
 		::PostMessage( g_Neuz.GetSafeHwnd(), WM_CLOSE, 0, 0 );
 
 	}
@@ -383,7 +380,6 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 		g_Option.m_nShadow = 2;		// Turn off the real-time shadow feature.
 		FLERROR_LOG( PROGRAM_NAME, _T( "g_Option.m_nShadow = 2" ) );
 		MessageBox( GetSafeHwnd(), m_strArray.GetAt(13), m_strArray.GetAt(11), MB_OK );
-		//MessageBox( GetSafeHwnd(), "Shadows cannot be used on this graphics card. Changing the shadow setting to Low.", "Notice", MB_OK );
 		
 	}
 	
@@ -393,7 +389,6 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 		g_Option.m_nTextureQuality = 1;		// With 64MB or less of texture memory, lower the texture quality.
 		FLERROR_LOG( PROGRAM_NAME, _T( "g_Option.m_nTextureQuality = 1" ) );
 		MessageBox( GetSafeHwnd(), m_strArray.GetAt(15), m_strArray.GetAt(14), MB_OK );
-		//MessageBox( GetSafeHwnd(), "Not enough available texture memory, so the texture quality is being lowered.", "Warning", MB_OK );
 	}
 	if( g_Option.m_nShadow < 2 )
 	{
@@ -402,10 +397,8 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 			g_Option.m_nShadow = 2;		// With 64MB or less of texture memory, shadows cannot be used.
 			FLERROR_LOG( PROGRAM_NAME, _T( "g_Option.m_nShadow = 2" ) );
 			MessageBox( GetSafeHwnd(), m_strArray.GetAt(16), m_strArray.GetAt(14), MB_OK );
-			//MessageBox( GetSafeHwnd(), "Not enough available texture memory, so the shadow feature is being disabled.", "Warning", MB_OK  );
 		} else
 		{
-//			CreateShadowMap( m_pd3dDevice, m_d3dpp.BackBufferFormat );
 			BOOL bSuccess = CreateShadowMap( m_pd3dDevice, D3DFMT_R5G6B5 );
 			if( bSuccess == FALSE )
 			{	
@@ -676,27 +669,11 @@ HRESULT CNeuzApp::CaptureBitmap()
 
 	if( pDestSurface->LockRect( &lockedRect, rectIn, D3DLOCK_READONLY  ) == D3D_OK )// Lock
 	{
-	//	LPDWORD pWord = (LPDWORD)lockedRect.pBits;
-	//	memcpy( bmp.GetData(), pWord, viewport.Width * viewport.Height * 4 );
 
 		//
-		//LPWORD pWord = (LPWORD)lockedRect.pBits;
 
-		//for(int y = 0; y < viewport.Height; y++ )
-		//{
-		//	for(int x = 0; x < viewport.Width; x++)
-		//	{
 		///		WORD wData = pWord[ y * viewport.Width + x ]; 
 		//		// 16 bit color
-		//		BYTE byData1 = ( wData & 0xf800 ) >> 8;
-		//		BYTE byData2 = ( wData & 0x07e0 ) >> 3;
-		//		BYTE byData3 = ( wData & 0x001f ) << 3 ;
-		//		DWORD dwOffset = ( y * viewport.Width + x ) * 3;
-		//		lpData[ dwOffset + 0 ] = byData3;
-		//		lpData[ dwOffset + 1 ] = byData2;
-		//		lpData[ dwOffset + 2 ] = byData1;
-		//	}
-		//}
 		//
 		
 
@@ -709,7 +686,6 @@ HRESULT CNeuzApp::CaptureBitmap()
 	}
 	pDestSurface->Release();
 	avi.AddFrame( g_bmp );
-	//SAFE_DELETE( lpData );
 	return S_OK;
 }
 #endif
@@ -746,7 +722,6 @@ HRESULT CNeuzApp::CaptureBitmap()
 
 		TCHAR szFileName[ 128 ];
 		_stprintf( szFileName, _T( "Capture\\%s%06d.bmp" ), m_szCaptureFileName, m_nCaptureCnt );
-//	SaveBMP( szFileName, (LPBYTE)lockedRect.pBits, CSize( viewport.Width, viewport.Height ) );
 		delete lpData;
 		m_nCaptureCnt++;
 
@@ -772,9 +747,6 @@ HRESULT CNeuzApp::Render()
 	if( pWndWorld )
 		pWndWorld ->ClearFlyTarget();		// Clear the list of attackable targets during flight.	
 
-	//pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, D3DCOLOR_ARGB( 255, 90, 146, 222 ), 1.0f, 0 ) ;
-	//m_pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, D3DCOLOR_ARGB( 255, 255, 255, 255 ), 1.0f, 0 ) ;
-	//m_pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, D3DCOLOR_ARGB( 255, 0, 0, 0 ), 1.0f, 0 ) ;
 	// Begin the scene
 	
 	if( g_Option.m_nShadow < 2 )		// Create shadow maps for High/Medium only.
@@ -1172,11 +1144,7 @@ BOOL CALLBACK NPGameMonCallback( DWORD dwMsg, DWORD dwArg )
 					SEND( ar, &g_dpLoginClient, DPID_SERVERPLAYER );
 
 // 					GG_AUTH_DATA AuthData;
-// 					memcpy( &AuthData, (PVOID)dwArg, sizeof(GG_AUTH_DATA) );
 // 					
-// 					BEFORESENDSOLE( ar, PACKETTYPE_AUTHQUERY, DPID_UNKNOWN );
-// 					ar.Write( (void*)&AuthData, sizeof(GG_AUTH_DATA) );
-// 					SEND( ar, &g_dpLoginClient, DPID_SERVERPLAYER );
 
 					if( g_Neuz.m_loginSI.nCount == 1 )
 					{
@@ -1224,7 +1192,6 @@ BOOL CALLBACK NPGameMonCallback( DWORD dwMsg, DWORD dwArg )
 
 	if( bAppExit )
 	{
-		//ExitProcess( 0 );
 		::PostMessage( g_Neuz.GetSafeHwnd(), WM_CLOSE, 0, 0 );
 		return false;
 	}
@@ -1236,7 +1203,6 @@ BOOL CALLBACK NPGameMonCallback( DWORD dwMsg, DWORD dwArg )
 void CNeuzApp::HashMD5( char* szResult, size_t cchResult, LPCTSTR szPWD )
 {
 	char szBuffer[256];
-	//char* szKey = Settings::NEUZ_PHASH;
 
 	FLSPrintf( szBuffer, _countof( szBuffer ), "%s%s", Settings::NEUZ_PHASH, szPWD );
 	md5( szResult, cchResult, szBuffer );
@@ -1253,11 +1219,6 @@ void CNeuzApp::GetDeleteKey( LPCTSTR szNo, TCHAR* deleteKey, const size_t lenDel
 		switch( g_xFlyffConfig->GetMainLanguage() )
 		{
 // 		case LANG_JAP:
-// 			if( m_bThroughPortal )
-// 				strcpy( szKey, szNo );	// Hangame is already encrypted 
-// 			else
-// 				HashMD5( szKey, szNo );
-// 			break;
 		case LANG_USA:
 		case LANG_ID:
 		case LANG_PHP:
@@ -1324,10 +1285,7 @@ int g_nOldVirtKey = 0;
 //// Make certain keys respond when pressed...
 //// The remaining keys respond when released
 //static BOOL IsPushedKey( int nVirtKey )
-//{
-//	const PFLSHORTCUTKEY_CONTROL pShortcutKey_Control = g_xKeyManager->GetShortcutKey_Control();
 //
-//	if( nVirtKey == VK_LEFT					||
 //		nVirtKey == VK_RIGHT				||
 //		nVirtKey == VK_UP					||
 //		nVirtKey == VK_DOWN					||
@@ -1338,12 +1296,7 @@ int g_nOldVirtKey = 0;
 //		nVirtKey == pShortcutKey->KeyLeft	||
 //		nVirtKey == pShortcutKey->KeyRight	||
 //		nVirtKey == pShortcutKey->KeyJump )
-//	{
-//		return TRUE;
-//	}
 //
-//	return FALSE;
-//}
 
 LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 {
@@ -1351,7 +1304,6 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 	if( bHook )
 		return 0;
 
-//	g_Console.Log( "MSG %d", msg );
 
 	CWndEdit* pWndEdit = CWndEdit::GetWndEditCtrl();
 	if( pWndEdit )
@@ -1359,7 +1311,6 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 // Function Keys can be used in chat situations in 9th
 		if( !( ( msg == WM_KEYDOWN || msg == WM_KEYUP ) && (wParam == VK_ESCAPE || wParam == VK_F1 || wParam == VK_F2 || wParam == VK_F3 ||
 			wParam == VK_F4 || wParam == VK_F5 || wParam == VK_F6 || wParam == VK_F7 || wParam == VK_F8 || wParam == VK_F9) ) )
-//		if( !( ( msg == WM_KEYDOWN || msg == WM_KEYUP ) && wParam == VK_ESCAPE ) )	// In 9th, Function Key can be used in chat( < 9 )
 		{
 			if( pWndEdit->IsYouMessage( msg, wParam, lParam ) )	
 				return 0;
@@ -1710,7 +1661,6 @@ BOOL CNeuzApp::KillWindow( int wParam )
 		else if( wParam == VK_ESCAPE )
 		{
 //sun: 13, Character info window renewal
-	//CWndBase* pWndBase	= g_WndMng.GetWndBase( APP_CHARACTER3 );		//gmpbigsun(20100625) : not used
 
 			pWndStateConfirm->Destroy();
 		}
@@ -1766,7 +1716,6 @@ void CNeuzApp::BeginLoadThread()
 	m_hThread = (HANDLE) _beginthreadex( NULL, 0, LoadProperty, (LPVOID)this, 0, &dwThreadId );
 
 //  gmpbigsun( 20120629 ) : Deferred to Select server ::Connected
-//	WaitLoading();
 }
 //---------------------------------------------------------------------------------------------
 
@@ -1816,7 +1765,6 @@ void UpdateLogoWnd( HWND hWnd )
 	{   
 		HGDIOBJ hbmpOld = ::SelectObject( hdcMemory, hbmpMem);
 
-		//POINT ptWinPos = { m_rcWindow.left, m_rcWindow.top };
 		POINT ptWinPos = { rcWindow.left-107, rcWindow.top-139 };
 		Gdiplus::Graphics graph(hdcMemory);
 		graph.SetSmoothingMode(Gdiplus::SmoothingModeNone);
@@ -1986,7 +1934,6 @@ HRESULT CNeuzApp::InitDeviceObjects()
 //sun: 11, Gathering system
 	m_TexCltGauge[0].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "GauAccelBG.TGA" ), 0xffff00ff, TRUE );
 	m_TexCltGauge[1].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauAccelInner.TGA" ), 0xffff00ff, TRUE );
-	//m_TexCltGauge[2].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, "GauPartyHp_Dbf.TGA" ), 0xffff00ff, TRUE );
 	
 	//sun: 8th Angel summon Neuz, World, Trans
 	m_TextureAngelGauge[0].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauAngelExpBG.TGA" ), 0xffff00ff, TRUE );
@@ -2243,12 +2190,10 @@ BOOL CNeuzApp::LoadAllModel( )
 				pModel = pModelMng->LoadModel( m_pd3dDevice, nType, pModelElem->m_dwIndex );
 				if( NULL == pModel )
 				{
-					//FLASSERT( 0 && "pModel is NULL" );
 				}
 			}
 			else 
 			{
-				//FLASSERT( 0 && "pModelElem is NULL" );
 			}
 
 			//MODELTYPE_MESH type stores a pointer internally. 

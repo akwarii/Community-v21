@@ -300,7 +300,6 @@ void CWndQuizEventButton::OnInitialUpdate()
 	CRect rectWindow = GetWindowRect();
 	CPoint point;
 	
-	//point.x = rectRoot.right - rectWindow.Width() - 5;
 	point.x = rectRoot.left + 10;
 	point.y = rectRoot.top + rectWindow.Height() + 100;
 

@@ -68,7 +68,6 @@ extern	CWorldMng			g_WorldMng;
 extern	CChattingMng		g_ChattingMng;
 extern	CGuildCombat		g_GuildCombatMng;
 
-//static const TCHAR	LOG_BUYING_INFO[] = _T( "BuyingInfo" );
 
 
 CCommonCtrl* CreateExpBox( FLWSUser* pUser );
@@ -86,7 +85,6 @@ BOOL CanAdd( DWORD dwGold, int nPlus )
 
 	if( n64Gold < 0 || ( n64Gold + (__int64)nPlus ) < 0 || ( n64Gold + (__int64)nPlus ) > INT_MAX )
 	{
-		//		FLERROR_LOG( PROGRAM_NAME, _T( "CanAdd Invalid. HaveGold:[%d], AddGold:[%d]" ), dwGold, nPlus );
 		return FALSE;
 	}
 
@@ -98,15 +96,12 @@ CDPSrvr::CDPSrvr()
 	ON_MSG( PACKETTYPE_JOIN, OnAddUser );
 	ON_MSG( PACKETTYPE_LEAVE, OnRemoveUser );
 	ON_MSG( PACKETTYPE_REPLACE, OnReplace );
-//	ON_MSG( PACKETTYPE_SUMMONPLAYER, OnSummonPlayer );
-//	ON_MSG( PACKETTYPE_TELEPORTPLAYER, OnTeleportPlayer );
 	ON_MSG( PACKETTYPE_CORR_REQ, OnCorrReq );
 	ON_MSG( PACKETTYPE_SCRIPTDLG, OnScriptDialogReq );
 	ON_MSG( PACKETTYPE_TRADEPUT, OnTradePut );
 	ON_MSG( PACKETTYPE_TRADEPULL, OnTradePull );
 	ON_MSG( PACKETTYPE_TRADEPUTGOLD, OnTradePutGold );
 	//raiders.2006.11.28
-	//	ON_MSG( PACKETTYPE_TRADECLEARGOLD, OnTradeClearGold );
 	ON_MSG( PACKETTYPE_SFX_ID, OnSfxID );
 	ON_MSG( PACKETTYPE_SFX_CLEAR, OnSfxClear );
 	ON_MSG( PACKETTYPE_CREATE_GUILDCLOAK, OnCreateGuildCloak );
@@ -152,9 +147,6 @@ CDPSrvr::CDPSrvr()
 		ON_MSG( PACKETTYPE_TRADECANCEL, OnTradeCancel );
 	ON_MSG( PACKETTYPE_DOUSEITEM, OnDoUseItem );
 	ON_MSG( PACKETTYPE_DO_USE_ITEM_TARGET, OnDoUseItemTarget );
-	//	ON_MSG( PACKETTYPE_REMOVE_ITEM_LEVEL_DOWN, OnRemoveItemLevelDown );
-	//	ON_MSG( PACKETTYPE_AWAKENING, OnAwakening );
-	//	ON_MSG( PACKETTYPE_BLESSEDNESS_CANCEL, OnBlessednessCancel );
 
 	ON_MSG( PACKETTYPE_DO_USE_ITEM_INPUT, OnDoUseItemInput );
 
@@ -189,8 +181,6 @@ CDPSrvr::CDPSrvr()
 	ON_MSG( PACKETTYPE_REMOVEAPPLETTASKBAR, OnRemoveAppletTaskBar );
 	ON_MSG( PACKETTYPE_ADDITEMTASKBAR, OnAddItemTaskBar );
 	ON_MSG( PACKETTYPE_REMOVEITEMTASKBAR, OnRemoveItemTaskBar );
-// 	ON_MSG( PACKETTYPE_QUERYGETPOS, OnQueryGetPos );
-// 	ON_MSG( PACKETTYPE_GETPOS, OnGetPos );
 	ON_MSG( PACKETTYPE_QUERYGETDESTOBJ, OnQueryGetDestObj );
 	ON_MSG( PACKETTYPE_GETDESTOBJ, OnGetDestObj );
 	ON_MSG( PACKETTYPE_MEMBERREQUEST, OnPartyRequest );
@@ -254,7 +244,6 @@ CDPSrvr::CDPSrvr()
 
 	ON_MSG( PACKETTYPE_REMOVEQUEST, OnRemoveQuest );
 	ON_MSG( PACKETTYPE_COMMERCIALELEM, OnCommercialElem );
-	//	ON_MSG( PACKETTYPE_DO_COLLECT, OnDoCollect );
 
 	ON_MSG( PACKETTYPE_NW_WANTED_GOLD, OnNWWantedGold );
 	ON_MSG( PACKETTYPE_NW_WANTED_LIST, OnNWWantedList );
@@ -319,7 +308,6 @@ CDPSrvr::CDPSrvr()
 	ON_MSG( PACKETTYPE_ULTIMATE_REMOVEGEM, OnUltimateRemoveGem );
 	ON_MSG( PACKETTYPE_ULTIMATE_ENCHANTWEAPON, OnUltimateEnchantWeapon );
 
-//	ON_MSG( PACKETTYPE_EXCHANGE, OnExchange );
 
 	ON_MSG( PACKETTYPE_PET_RELEASE, OnPetRelease );
 	ON_MSG( PACKETTYPE_USE_PET_FEED, OnUsePetFeed );
@@ -378,7 +366,6 @@ CDPSrvr::CDPSrvr()
 
 	ON_MSG( PACKETTYPE_TUTORIAL_STATE, OnTutorialState );
 
-	//	ON_MSG( PACKETTYPE_PICKUP_PET_AWAKENING_CANCEL, OnPickupPetAwakeningCancel );
 
 	ON_MSG( PACKETTYPE_OPTION_ENABLE_RENDER_MASK, OnOptionEnableRenderMask );
 	ON_MSG( PACKETTYPE_OPTION_ENABLE_RENDER_COSTUME, OnOptionEnableRenderCostume );
@@ -478,8 +465,6 @@ CDPSrvr::CDPSrvr()
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_REQ, OnCooperativeContributions_ContributeReq );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_RANKING_REQ, OnCooperativeContributions_GetRanking );
 
-	//	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ITEM_REQ, OnCooperativeContributions_ContributeItemReq );
-	//	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_GOLD_REQ, OnCooperativeContributions_ContributeGoldReq );
 	// Cooperative donation
 
 	ON_MSG( PACKETTYPE_COLOSSEUM_ENTER_REQ, OnColosseum_Enter );
@@ -559,7 +544,6 @@ CDPSrvr::CDPSrvr()
 
 	ON_MSG( PACKETTYPE_CHARACTER_SERVER_TRANSFORM_TO_OTHER_SERVER_REQ, OnReqCharacterServerTransform );
 
-	//ON_MSG( PACKETTYPE_DO_APPLY_TARGET_ITEM, OnDoApplyItem );
 
 	ON_MSG( PACKETTYPE_TELEPORT_TO_NPC, OnTeleportToNPC );
 
@@ -622,9 +606,6 @@ void CDPSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID i
 	GETTYPE( ar )	
 
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
-	//FLWSUser* pUser	= g_xWSUserManager->GetUser( idFrom, *(UNALIGNED LPDPID)lpMsg );
-	//if( pUser )
-	//	FLINFO_LOG( PROGRAM_NAME, _T( "[ UserMessageHandler %d %x ]" ), pUser->m_idPlayer, dw );
 	if( pfn ) 
 	{
 		( this->*( pfn ) )( ar, idFrom, *(UNALIGNED LPDPID)lpMsg, lpBuffer, uBufSize );
@@ -693,12 +674,8 @@ void CDPSrvr::OnAddUser( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long
 	memcpy_s( pUser->m_playAccount.lpAddr, sizeof( pUser->m_playAccount.lpAddr ), lpAddr, 16 );
 
 	//	TRANS
-	//BEFORESENDDUAL( arJoin, PACKETTYPE_JOIN, dpidCache, dpidUser );
 	//arJoin << dwAuthKey;
-	//arJoin.WriteString( lpszAccount );
-	//arJoin.WriteString( lpszpw );
 	//arJoin << nSlot << idPlayer;
-	//SEND( arJoin, &g_dpDBClient, DPID_SERVERPLAYER );
 	FLPacketWtoDB_ChannelJoinReq req;
 	req.m_kAccount.dwAuthKey		= dwAuthKey;
 	req.m_kAccount.bySlot			= nSlot;
@@ -747,13 +724,10 @@ void CDPSrvr::OnChat( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/,
 
 		if( !( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 30011, II_SYS_SYS_SCR_FONTEDIT ) ) ) )
 		{
-			//			strChat		= sChat;
-			//			strChat.Replace( "\\n", " " );
 			ParsingEffect( sChat, _countof( sChat ), strlen(sChat) );
 		}
 		strChat	= sChat;
 		strChat.Replace( "\\n", " " );
-		//		RemoveCRLF( sChat );
 
 
 		g_xWSUserManager->AddChat( pUser, strChat );
@@ -898,7 +872,6 @@ void CDPSrvr::OnAlignItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf
 void CDPSrvr::OnDropItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	// Added no-drop code due to the Europe item duplication issue
-	//	return;
 	
 	
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -943,7 +916,6 @@ void CDPSrvr::OnDropItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 	//////////////////////////////////////////////////////////////////////////
 
 
-	//FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj(pUser) )
 	{
 		//////////////////////////////////////////////////////////////////////////
@@ -1269,7 +1241,6 @@ void CDPSrvr::OnCreateGuildCloak( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, L
 			pGuild->m_nGoldGuild -= 10000;
 
 			// Pay money from the guild bank and create the guild cloak in the guild bank.
-			//			BYTE nId;
 			FLItemElem itemElem;
 			if( pGuild->m_dwLogo == 999 )	// When set to a custom logo.
 				itemElem.m_dwItemId	= ITEM_INDEX( 4601, II_ARM_S_CLO_CLO_BLANK );		// Create a plain cloak for customization.
@@ -1379,76 +1350,22 @@ void CDPSrvr::OnGetDestObj( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 }
 
 //  void CDPSrvr::OnQueryGetPos( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
-//  {
 //  	OBJID objid;
 //  	ar >> objid;
 //  
-//  	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-//  	if( IsValidObj( pUser ) )
-//  	{
-//  		if( pUser->IsDie() == TRUE )
-//  		{
-//  			return;
-//  		}
 //  
-//    CMover* pMover = prj.GetMover( objid );  // The other party
-//  		if( IsValidObj( pMover ) )
-//  		{
-//  			if( FALSE == pMover->IsPlayer() )
-//  			{
-//  				pUser->AddGetPos( objid, pMover->GetPos(), pMover->GetAngle() );
-//  			}
-//  			else
-//  			{
-//  				( (FLWSUser*)pMover )->AddQueryGetPos( pUser->GetId() );
-//  			}
-//  		}
-//  	}
-//  }
 // 
 //  void CDPSrvr::OnGetPos( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
-//  {
 //  	D3DXVECTOR3 vPos;
-//  	float fAngle;
 //  	OBJID objid;
 //  	ar >> vPos >> fAngle >> objid;
 //  
-//  	if( _isnan((double)fAngle) )
-//  		return;
 //  
-//  	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-//  	if( IsValidObj( pUser ) )
-//  	{
-//  		if( pUser->IsDie() == TRUE )
-//  		{
-//  			return;
-//  		}
 //  
-//  		D3DXVECTOR3 vDistance	= pUser->GetPos() - vPos;
-//  		if( D3DXVec3LengthSq( &vDistance ) > 1000000.0F )
-//  		{
 //  			//			FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_GETPOS" ) );
-//  			return;
-//  		}
 //  
-//  		if( NULL_ID == objid )
-//  		{
-//  			pUser->SetPos( vPos );
-//  			pUser->SetAngle( fAngle );
 //  
-//  			pUser->m_fWaitQueryGetPos	= FALSE;
 //  
-//  			if( FALSE == pUser->IsEmptyDestPos() )
-//  				pUser->SetDestPos( pUser->GetDestPos(), pUser->m_bForward, FALSE );
-//  		}
-//  		else
-//  		{
-//  			FLWSUser* ptr	= prj.GetUser( objid );
-//  			if( IsValidObj( ptr ) )
-//  				ptr->AddGetPos( pUser->GetId(), vPos, fAngle );
-//  		}
-//  	}
-//  }
 
 void CDPSrvr::OnPartyRequest( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
@@ -1511,7 +1428,6 @@ void	CDPSrvr::OnConfirmPartyRequest( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 		switch( dwResult )
 		{
 		case FSC_PARTY_INVITE_MEMBER_HAVE_PARTY:
-//			pLeader->AddPartyRequestCancel( uLeaderPlayerID, uMemberPlayerID, 1 );
 			pLeader->AddDefinedText( TID_GAME_PARTYEXISTCHR, "\"%s\"", pMember->GetName() );
 			break;
 
@@ -1863,7 +1779,6 @@ void CDPSrvr::OnGuildContribution( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 
 	if( nGold > 0 )
 	{
-		//		if( pUser->GetGold() >= nGold ) 
 		if( pUser->CheckUserGold( nGold, false ) == true )
 		{
 			if( g_DPCoreClient.SendGuildStat( pUser, GUILD_STAT_PENYA, nGold ) )
@@ -1871,16 +1786,12 @@ void CDPSrvr::OnGuildContribution( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 				pUser->AddGold( -nGold );
 
 				LogItemInfo aLogItem;
-				//aLogItem.Action = "W";
-				//aLogItem.SendName = pUser->GetName();
-				//aLogItem.RecvName = "GUILDBANK";
 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "W" );
 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDBANK" );
 				aLogItem.WorldId = pUser->GetWorld()->GetID();
 				aLogItem.Gold = pUser->GetGold() + nGold;
 				aLogItem.Gold2 = pUser->GetGold();
-				//aLogItem.ItemName = "SEED";
 				FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 				aLogItem.kLogItem.nQuantity = nGold;
 				OnLogItem( aLogItem );
@@ -1916,9 +1827,6 @@ void CDPSrvr::OnGuildContribution( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 				if( g_DPCoreClient.SendGuildStat( pUser, GUILD_STAT_PXPCOUNT, nValue ) )
 				{
 					LogItemInfo aLogItem;
-					//aLogItem.Action = "V";
-					//aLogItem.SendName = pUser->GetName();
-					//aLogItem.RecvName = "GUILDBANK";
 					FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "V" );
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDBANK" );
@@ -2167,7 +2075,6 @@ void CDPSrvr::OnDuelPartyYes( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUser*/, L
 				return;
 			}
 			CParty *pDstParty = g_PartyMng.GetParty( pDst->m_idparty );		// Get the challenged player's party.
-			//			if( pDstParty == NULL || pDstParty->IsMember( pDst->m_idPlayer ) == FALSE )
 			if( pDstParty == NULL || pDstParty->IsLeader( pDst->m_idPlayer ) == FALSE )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read opponent party %d %s" ), pDst->m_idparty, pDst->GetName() );
@@ -2389,7 +2296,6 @@ void CDPSrvr::OnRemoveItemTaskBar( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 
 void CDPSrvr::OnPlayerBehavior( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	//	FLTRACE_LOG( PROGRAM_NAME, _T( "OnPlayerBehavior()" ) );
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 
 	if( IsInvalidObj( pUser ) )
@@ -2441,7 +2347,6 @@ void CDPSrvr::OnPlayerSetDestObj( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 
 			pUser->SetDestObj( objid, fRange, TRUE );
 
-			//g_xWSUserManager->AddMoverSetDestObj( (CMover*)pUser, objid, fRange );
 		}
 
 	}
@@ -2456,9 +2361,6 @@ void CDPSrvr::OnDoUseItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpB
 		return;
 
 //#ifdef __INTERNALSERVER
-//	CAr kTestAr( ar );
-//	if( FLItemAction::GetInstance().ItemApplyHandler( *pUser, kTestAr ) == TRUE )
-//		return;
 //#endif
 
 
@@ -2470,18 +2372,10 @@ void CDPSrvr::OnDoUseItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpB
 
 	// On failure, try the existing item Use
 	g_pItemUsing->HandleDoUseItem( pUser, ar );
-	//g_pItemUsing->HandleDoUseItem( g_xWSUserManager->GetUser( dpidCache, dpidUser ), ar );
 }
 
 //void CDPSrvr::OnDoApplyItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
-//{
-//	FLWSUser * pUser		= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-//	if( IsValidObj( pUser ) == FALSE )
-//		return;
 
-//	if( FLItemAction::GetInstance().ItemApplyHandler( *pUser, ar ) == TRUE )
-//		return;
-//}
 
 void CDPSrvr::OnOpenShopWnd( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
@@ -2590,13 +2484,8 @@ void CDPSrvr::OnBuyItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 			return;
 		}
 
-		//int nCost = (int)pItemElem->GetCost();
-		//nCost = (int)( prj.m_fShopCost * nCost );
 		////nCost = (int)( nCost * ( prj.m_EventLua.GetShopBuyFactor() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_SHOP_BUY_FACTOR().GetRewardValue() ) );
-		//const float fMulRate = ( prj.m_EventLua.GetShopBuyFactor() - 1.0f ) + ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_SHOP_BUY_FACTOR().GetRewardValue() - 1.0f ) + 1.0f;
-		//nCost	= ( int )( nCost * fMulRate );
 
-		//int nCost		= ( int )( pItemElem->GetCost() * FLGetGlobalBuyFactor() );
 
 		__int64 n64Cost	= pItemElem->GetCost();
 		if( FLGetGlobalBuyFactor( n64Cost ) == FALSE )
@@ -2631,7 +2520,6 @@ void CDPSrvr::OnBuyItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 		if( nGold <= 0 )
 			return;
 
-		//		if( pUser->GetGold() >= nGold )
 		if( pUser->CheckUserGold( nGold, false ) == true )
 		{
 #ifdef __PERIN_BUY_BUG
@@ -2639,7 +2527,6 @@ void CDPSrvr::OnBuyItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "__PERIN_BUY_BUG -> [PlayerId:%07d(%s)], [LastTick:%d], [CurTick:%d], [LastTryItem:%d], [Packet:%d,%d,%d,%d]" ),
 					pUser->m_idPlayer, pUser->GetName(), pUser->m_dwLastBuyItemTick, GetTickCount(), pUser->m_dwLastTryBuyItem, cTab, dwItemObjID, nNum, dwItemId );
-				//g_DPSrvr.QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer );
 				return;
 			}
 			pUser->m_dwLastTryBuyItem = pItemElem->m_dwItemId;
@@ -2654,9 +2541,6 @@ void CDPSrvr::OnBuyItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 			if( pUser->CreateItem( &itemElem ) )
 			{
 				LogItemInfo aLogItem;
-				//aLogItem.Action = "B";
-				//aLogItem.SendName = pUser->GetName();
-				//aLogItem.RecvName = pVendor->GetName();
 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "B" );
 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), pVendor->GetName() );
@@ -2740,28 +2624,9 @@ void CDPSrvr::OnBuyChipItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 			pUser->AddDefinedText( TID_GAME_LACKSPACE );
 			return;
 
-			// 			int nChipNum = pItemElem->GetChipCost() * nNum;
-			// 			PT_ITEM_SPEC pChipItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 26460, II_CHP_RED ) );
-			// 			if( nChipNum < (int)( pChipItemProp->dwPackMax ) )
-			// 			{
 			// 				FLItemElem* pTempElem;
-			// 				int bEmpty = FALSE;
-			// 				for( DWORD i = 0; i < pUser->m_Inventory.GetMax(); i++ )
-			// 				{
-			// 					pTempElem = pUser->m_Inventory.GetAtId( i );
-			// 					if( IsUsableItem(pTempElem) && pChipItemProp->dwID == pTempElem->m_dwItemId )
-			// 					{
-			// 						if( pTempElem->m_nItemNum <= nChipNum )
-			// 							bEmpty = TRUE;
-			// 						break;
-			// 					}
-			// 				}
-			// 				if( !bEmpty )
-			// 				{
 			//     // Output the text saying the inventory is full
 			// 					
-			// 				}
-			// 			}
 		}
 
 		// Delete chips equal to the purchase price
@@ -2777,11 +2642,6 @@ void CDPSrvr::OnBuyChipItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		{
 			// Leave a log
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "B";
-			//aLogItem.SendName = pUser->GetName();
-			//CString strTemp;
-			//strTemp.Format( "%s_C", pVendor->GetName() );
-			//aLogItem.RecvName = (LPCTSTR)strTemp;
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "B" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			CString strTemp;
@@ -2797,11 +2657,6 @@ void CDPSrvr::OnBuyChipItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		else
 		{
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "B";
-			//aLogItem.SendName = pUser->GetName();
-			//CString strTemp;
-			//strTemp.Format( "%s_CF", pVendor->GetName() );
-			//aLogItem.RecvName = (LPCTSTR)strTemp;
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "B" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			CString strTemp;
@@ -2917,120 +2772,37 @@ void CDPSrvr::OnSellItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 	pUser->Add_SellItemToNPC_Ack( toClient );
 
 
-// 	DWORD dwItemObjID;
-// 	int nNum;
 // 
 // 	ar >> dwItemObjID >> nNum;
-// 	if( nNum < 1 )
-// 		return;
 // 
-// 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-// 	if( IsValidObj( pUser ) && IsValidObj( pUser->m_vtInfo.GetOther() ) )
-// 	{
-// 		if( pUser->IsDie() == TRUE )
-// 		{
-// 			return;
-// 		}
 // 
-//    if( pUser->m_vtInfo.GetOther()->IsNPC() == FALSE )  // What if the sale target is not an NPC?
-// 			return;
 // 
-// 		if( !CNpcChecker::GetInstance()->IsCloseNpc( MMI_TRADE, pUser->GetWorld(), pUser->GetPos() ) )
-// 			return;
 // 
-// 		FLItemElem* pItemElem = pUser->m_Inventory.GetAtId( dwItemObjID );		
-// 		if( IsUsableItem( pItemElem ) == FALSE )
-// 			return;
 // 
-// 		PT_ITEM_SPEC pProp	= pItemElem->GetProp();
-// 		if( pProp->dwItemKind3 == IK3_EVENTMAIN )
-// 			return;
 // 
-// 		if( pItemElem->IsQuest() )
-// 			return;
 // 
-// 		if( pUser->m_Inventory.IsEquip( dwItemObjID ) )
-// 		{
-// 			pUser->AddDefinedText( TID_GAME_EQUIPTRADE, "" );
-// 			return;
-// 		}
-// 		if( pItemElem->m_dwItemId == ITEM_INDEX( 26476, II_SYS_SYS_SCR_SEALCHARACTER ) )
-// 			return;
 // 
-// 		if( pItemElem->m_dwItemId == ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN ) )
-// 			return;
 // 
-// 		if( nNum > pItemElem->m_nItemNum )
-// 			nNum = pItemElem->m_nItemNum;
-// 		if( nNum < 1 )
-// 			nNum = 1;
 // 
-// 		int nGold = ( pItemElem->GetCost() / 4 );
 // 		//nGold	= ( int )( nGold * FLGetGlobalSellFactor() );
 // 
-// 		if( FLGetGlobalSellFactor( nGold ) == FALSE )
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "[ CRITICAL ERROR : ItemID(%u) ]" ), pItemElem->m_dwItemId );
-// 			return;
-// 		}
 // 
 // 
-// 		if( nGold == 0 )
-// 			nGold = 1;
-// 		int nTax = 0;
-// 		if( CTax::GetInstance()->IsApplyTaxRate( pUser, pItemElem ) )
-// 			nTax = (int)( nGold * CTax::GetInstance()->GetSalesTaxRate( pUser ) );
-// 		nGold -= nTax;
-// 		nGold *= nNum;
-// 		nTax  *= nNum;
-// 		float fTmpGold = (float)( pUser->GetGold() + nGold );
 // 
-// 		if( fTmpGold >= 2100000000 )
-// 		{
-// 			return;
-// 		}
 // 
-// 		if( pUser->CheckUserGold( nGold, true ) == false )
-// 		{
-// 			return;
-// 		}
 // 
 // 		//		if( pItemElem->m_dwItemId == II_RID_RID_BOR_EVEINSHOVER || pItemElem->m_dwItemId == ITEM_INDEX( 5801, II_RID_RID_BOR_LADOLF ) )
 // 		//			return;
-// 		if( pProp->dwParts == PARTS_RIDE && pProp->dwItemJob == JOB_VAGRANT )
-// 			return;
 // 
-// 		if( pUser->IsUsing( pItemElem ) )
-// 		{
-// 			pUser->AddDefinedText( TID_GAME_CANNOT_DO_USINGITEM );
-// 			return;
-// 		}
 // 
 // 		LogItemInfo aLogItem;
 // 		//aLogItem.Action = "S";
 // 		//aLogItem.SendName = pUser->GetName();
 // 		//aLogItem.RecvName = pUser->m_vtInfo.GetOther()->GetName();
-// 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "S" );
-// 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
-// 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), pUser->m_vtInfo.GetOther()->GetName() );
-// 		aLogItem.WorldId = pUser->GetWorld()->GetID();
-// 		aLogItem.Gold = pUser->GetGold();
-// 		aLogItem.Gold2 = pUser->GetGold() + nGold;
-// 		OnLogItem( aLogItem, pItemElem, nNum );
-// 		int nCost	= (int)pItemElem->GetCost() / 4;
 // 
-// 		if( nCost < 1 )	
-// 			nCost = 1;
 // 
-// 		if( nGold < 1 )
-// 			nGold = 1;
 // 
-// 		pUser->AddGold( nGold );
-// 		if( nTax )
-// 			CTax::GetInstance()->AddTax( CTax::GetInstance()->GetContinent( pUser ), nTax, TAX_SALES );
 // 
-// 		pUser->RemoveItem( dwItemObjID, nNum );
-// 	}
 }
 
 // Tell whether to show the password change window or the password confirmation window
@@ -3332,9 +3104,6 @@ void CDPSrvr::OnBankToBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 					pUser->UpdateItemBank( nPutSlot, dwItemObjID, UI_NUM, pItemElem->m_nItemNum - nItemNum );		// Withdraw from bank and send
 
 					LogItemInfo aLogItem;
-					//aLogItem.Action = "A";
-					//aLogItem.SendName = pUser->GetName();
-					//aLogItem.RecvName = "BANK";
 					FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "A" );
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "BANK" );
@@ -3377,15 +3146,11 @@ void CDPSrvr::OnBankToBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 					pUser->AddPutGoldBank( nPutSlot, pUser->GetGold(), pUser->m_dwGoldBank[nPutSlot] );
 
 					LogItemInfo aLogItem;
-					//aLogItem.Action = "A";
-					//aLogItem.SendName = pUser->GetName();
-					//aLogItem.RecvName = "BANK";
 					FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "A" );
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "BANK" );
 					aLogItem.WorldId = pUser->GetWorld()->GetID();
 					aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-					//aLogItem.ItemName = "SEED";
 					FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 					aLogItem.kLogItem.nQuantity = nGold;
 
@@ -3454,8 +3219,6 @@ void CDPSrvr::OnPutItemBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 				( pProp->dwItemKind3 == IK3_CLOAK && pItemElem->m_idGuild != 0 ) )
 				return;
 
-			//			if( pItemElem->m_dwItemId == II_RID_RID_BOR_EVEINSHOVER || pItemElem->m_dwItemId == ITEM_INDEX( 5801, II_RID_RID_BOR_LADOLF ) )
-			//				return;
 			if( pProp->dwParts == PARTS_RIDE && pProp->dwItemJob == JOB_VAGRANT )
 				return;
 
@@ -3471,7 +3234,6 @@ void CDPSrvr::OnPutItemBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 			if( nItemNum < 1 )
 				nItemNum	= 1;
 
-			//			if( MAX_BANK > pUser->m_Bank[nSlot].GetCount() )
 			if( pUser->m_Bank[nSlot].IsFull( pItemElem, nItemNum ) == TRUE )
 			{
 				// Cannot put it in because it is full. Message handling
@@ -3486,15 +3248,8 @@ void CDPSrvr::OnPutItemBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 				itemElem.m_nItemNum		= nItemNum;
 
 				// If only part is taken
-// 				if( itemElem.m_nItemNum < pItemElem->m_nItemNum )
-// 				{
-// 					itemElem.SetSerialNumber();
-// 				}
 
 				LogItemInfo aLogItem;
-				//aLogItem.Action = "P";
-				//aLogItem.SendName = pUser->GetName();
-				//aLogItem.RecvName = "BANK";
 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "P" );
 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "BANK" );
@@ -3608,10 +3363,6 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 			itemElem.m_nItemNum	= nItemNum;
 
 			// If only part is taken
-// 			if( itemElem.m_nItemNum < pItemElem->m_nItemNum )
-// 			{
-// 				itemElem.SetSerialNumber();
-// 			}
 			//////////////////////////////////////////////////////////////////////////
 
 			//////////////////////////////////////////////////////////////////////////
@@ -3638,9 +3389,6 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 			//////////////////////////////////////////////////////////////////////////
 			// Log
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "W";
-			//aLogItem.SendName = pUser->GetName();
-			//aLogItem.RecvName = "GUILDBANK";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "W" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDBANK" );
@@ -3659,198 +3407,72 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 }
 
 // void CDPSrvr::OnGetItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
-// {
-// 	if( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) == FALSE )		
-// 		return;
 // 
-// 	DWORD dwItemObjID;
-// 	int nItemNum;
-// 	BYTE mode;
 // 
 // 	ar >> dwItemObjID >> nItemNum >> mode;
 // 
-// 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );	
-// 	if( IsValidObj( pUser ) )
-// 	{
-// 		if( pUser->IsDie() == TRUE )
-// 		{
-// 			return;
-// 		}
 // 
-// 		if( !pUser->GetWorld() || !GuildHouseMng->IsGuildHouse( pUser->GetWorld()->GetID() ) )
-// 			if( !CNpcChecker::GetInstance()->IsCloseNpc( MMI_GUILDBANKING, pUser->GetWorld(), pUser->GetPos() ) )
-// 				return;
 // 
-//    if (mode == 0) // When taking Gold out of the guild bank
-// 		{
 // 			// DOWRD -> int
-// 			int nGetGold = nItemNum;
 // 
 // 			//////////////////////////////////////////////////////////////////////////
 // 			//	BEGIN100708
-// 			if( nGetGold < 0 )
-// 			{
 // 				FLERROR_LOG( PROGRAM_NAME, _T( "mode 0 Error m_idPlayer [%d], UserGold:[%d], AddGold:[%d]" ),
-// 					pUser->m_idPlayer, pUser->GetGold(), nGetGold );
 // 
-// 				return;
-// 			}
 // 			//	END100708
 // 			//////////////////////////////////////////////////////////////////////////
 // 
-// 			if( pUser->CheckUserGold( nGetGold, true ) == false )
-// 				return;
 // 
-// 			CGuild*	pGuild = pUser->GetGuild();
-// 			if (pGuild && pGuild->IsGetPenya(pUser->m_idPlayer))
-// 			{
-// 				if( (DWORD)nGetGold > pGuild->m_nGoldGuild )
-// 				{
-// 					return;
-// 				}
 // 
-// 				pUser->AddGold( nGetGold, FALSE );
-// 				pGuild->m_nGoldGuild -= nGetGold;
-//        pUser->AddGetGoldGuildBank( nGetGold, 0, pUser->m_idPlayer, 0 );  // 0 is for the client that triggered the update
-// 				pGuild->DecrementMemberContribution( pUser->m_idPlayer, nGetGold, 0 );
 // 
 // 				//////////////////////////////////////////////////////////////////////////
-// 				UpdateGuildBank( pGuild, GUILD_GET_PENYA, 1, pUser->m_idPlayer, NULL, nGetGold );
 // 				//////////////////////////////////////////////////////////////////////////
-// 				CWorld * pWorld = pUser->GetWorld();
-// 				if( pWorld != NULL )
-// 				{
 // #ifdef __LAYER_1015
-// 					g_dpDBClient.SavePlayer( pUser, pWorld->GetID(), pUser->GetPos(), pUser->GetLayer() );
 // #else	// __LAYER_1015
-// 					g_dpDBClient.SavePlayer( pUser, pWorld->GetID(), pUser->GetPos() );
 // #endif	// __LAYER_1015
-// 				}
 // 				//////////////////////////////////////////////////////////////////////////
 // 
 // 				LogItemInfo aLogItem;
 // 				//aLogItem.Action = "Y";
 // 				//aLogItem.SendName = "GUILDBANK";
 // 				//aLogItem.RecvName = pUser->GetName();
-// 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "Y" );
-// 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "GUILDBANK" );
-// 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), pUser->GetName() );
 // 
-// 				aLogItem.WorldId = pUser->GetWorld()->GetID();
-// 				aLogItem.Gold = pUser->GetGold() - nGetGold;
-// 				aLogItem.Gold2 = pUser->GetGold();
 // 				//aLogItem.ItemName = "SEED";
-// 				FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
-// 				aLogItem.kLogItem.nQuantity = nGetGold;
-// 				OnLogItem( aLogItem );
 // 
 // 				CGuildMember*	pMember;
 // 				FLWSUser*			pUsertmp;
-// 				std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.begin();
-// 				for( ; i != pGuild->m_mapPMember.end(); ++i )
-// 				{
-// 					pMember		= i->second;
-// 					pUsertmp	= (FLWSUser*)prj.GetUserByID( pMember->m_idPlayer );
-// 					if( IsValidObj( pUsertmp ) && pUsertmp != pUser )
-// 					{
-//            pUsertmp->AddGetGoldGuildBank( nGetGold, 2, pUser->m_idPlayer, 0 );  // 2 is for clients that need to be updated
-// 					}
-// 				}
 // 
-//        g_DPCoreClient.SendGuildMsgControl_Bank_Penya( pUser, nGetGold, 2, 0 );   // 2 is for clients of other world servers that need to be updated
-// 			}
 //     //  Notify the Core server that all servers must be updated.
-// 		}
-//    else if (mode == 1) // When taking an item out of the guild bank
-// 		{
-// 			CGuild*			pGuild = pUser->GetGuild();
-// 			if (pGuild && pGuild->IsGetItem(pUser->m_idPlayer))
-// 			{
-// 				if( pGuild->m_GuildBank.GetAllocedSerialNumber() == FALSE )
-// 				{
-//          FLERROR_LOG( PROGRAM_NAME, _T( "Guild bank item serial number is not initialized" ) );
-// 					return;
-// 				}
 // 
-// 				FLItemElem* pItemElem	= pGuild->m_GuildBank.GetAtId( dwItemObjID );
 // 
-// 				if( NULL == pItemElem )
-// 					return;
 // 
-// 				PT_ITEM_SPEC pItemProp		= pItemElem->GetProp();
-// 				if( !pItemProp )
-// 					return;
 // 
-// 				if( nItemNum > pItemElem->m_nItemNum )
-// 				{
-// 					nItemNum = pItemElem->m_nItemNum;
-// 				}
-// 				if( nItemNum < 1 )
-// 				{
-// 					nItemNum	= 1;
-// 				}
 // 
-// 				if( pUser->m_Inventory.IsFull( pItemElem, nItemNum ) )
-// 				{
 //          // Cannot put it in because it is full. Message handling
-// 					pUser->AddBankIsFull();
-// 					return;
-// 				}
 // 
 // 				FLItemElem itemElem;
-// 				itemElem	= *pItemElem;
-// 				itemElem.m_nItemNum		= nItemNum;
-// 				itemElem.m_dwObjId		= pItemElem->m_dwObjId;
 // 
 //        // If only part is taken
-// 				if( itemElem.m_nItemNum < pItemElem->m_nItemNum )
-// 				{
-// 					itemElem.SetSerialNumber();
-// 				}
 // 
-// 				if (pItemElem->m_nItemNum > nItemNum )
-// 					pItemElem->m_nItemNum	= pItemElem->m_nItemNum - nItemNum;
-// 				else 
-// 					pGuild->m_GuildBank.RemoveAtId( dwItemObjID );
 // 
-// 				pUser->m_Inventory.Add( &itemElem );
 // 
 // 				//////////////////////////////////////////////////////////////////////////
 //        // Save
-// 				UpdateGuildBank(pGuild, GUILD_GET_ITEM, 0, pUser->m_idPlayer, &itemElem, 0, nItemNum );
 // 				//////////////////////////////////////////////////////////////////////////
-// 				CWorld * pWorld = pUser->GetWorld();
-// 				if( pWorld != NULL )
-// 				{
 // #ifdef __LAYER_1015
-// 					g_dpDBClient.SavePlayer( pUser, pWorld->GetID(), pUser->GetPos(), pUser->GetLayer() );
 // #else	// __LAYER_1015
-// 					g_dpDBClient.SavePlayer( pUser, pWorld->GetID(), pUser->GetPos() );
 // #endif	// __LAYER_1015
-// 				}
 // 				//////////////////////////////////////////////////////////////////////////
 // 
 // 				LogItemInfo aLogItem;
 // 				//aLogItem.Action = "Y";
 // 				//aLogItem.SendName = "GUILDBANK";
 // 				//aLogItem.RecvName = pUser->GetName();
-// 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "Y" );
-// 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "GUILDBANK" );
-// 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), pUser->GetName() );
 // 
 // 
-// 				aLogItem.WorldId = pUser->GetWorld()->GetID();
-// 				aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-// 				OnLogItem( aLogItem, &itemElem, nItemNum );
 // 
 //        // Notify the client that the item was added to the inventory.
-// 				pUser->AddGetItemGuildBank( &itemElem );
 //        // Notify all clients except oneself.
-// 				g_xWSUserManager->AddGetItemElem( pUser, &itemElem );
-// 			}
-// 		}
-// 	}
-// }
 
 void CDPSrvr::OnGetItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
@@ -3979,7 +3601,6 @@ void CDPSrvr::OnGetItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 		// If only part is taken
 		if( kOutputItemElem.m_nItemNum < pItemElem->m_nItemNum )
 		{
-//			kOutputItemElem.SetSerialNumber();
 
 			pItemElem->m_nItemNum	= pItemElem->m_nItemNum - nGetItemQuantity;
 		}
@@ -4130,15 +3751,8 @@ void CDPSrvr::OnGetItemBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 			itemElem.m_nItemNum		= nItemNum;
 
 			// If only part is taken
-// 			if( itemElem.m_nItemNum < pItemElem->m_nItemNum )
-// 			{
-// 				itemElem.SetSerialNumber();
-// 			}
 
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "G";
-			//aLogItem.SendName = "BANK";
-			//aLogItem.RecvName = pUser->GetName();
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "G" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "BANK" );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), pUser->GetName() );
@@ -4197,9 +3811,6 @@ void CDPSrvr::OnPutGoldBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 			if( CanAdd( pUser->m_dwGoldBank[nSlot], nGold ) == TRUE )
 			{
 				LogItemInfo aLogItem;
-				//aLogItem.Action = "P";
-				//aLogItem.SendName = pUser->GetName();
-				//aLogItem.RecvName = "BANK";
 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "P" );
 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "BANK" );
@@ -4208,7 +3819,6 @@ void CDPSrvr::OnPutGoldBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 				aLogItem.WorldId = pUser->GetWorld()->GetID();
 				aLogItem.Gold = pUser->GetGold();
 				aLogItem.Gold2 = pUser->GetGold() - nGold;
-				//aLogItem.ItemName = "SEED";
 				FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 				aLogItem.kLogItem.nQuantity = nGold;
 
@@ -4281,16 +3891,12 @@ void CDPSrvr::OnGetGoldBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		}
 
 		LogItemInfo aLogItem;
-		//aLogItem.Action = "G";
-		//aLogItem.SendName = "BANK";
-		//aLogItem.RecvName = pUser->GetName();
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "G" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "BANK" );
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), pUser->GetName() );
 		aLogItem.WorldId = pUser->GetWorld()->GetID();
 		aLogItem.Gold = pUser->GetGold();
 		aLogItem.Gold2 = pUser->GetGold() + nMoveGold;
-		//aLogItem.ItemName = "SEED";
 		FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 		aLogItem.kLogItem.nQuantity = nMoveGold;
 
@@ -4545,137 +4151,35 @@ void CDPSrvr::OnMeleeAttack( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	if( nRet != -2 )	// -2 means the command is completely ignored.
 	{
 		g_xWSUserManager->AddMeleeAttack( pUser, dwAtkMsg, objid, nParam2, nParam3 );
-//		pUser->m_tHackCheckData.dwLastAttackTick = GetTickCount();
 	}
 */
 
-// 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-// 	if( IsValidObj( pUser ) )
-// 	{
-// 		if( pUser->GetIndex() == 0 )
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_MELEE_ATTACK" ) );
-// 			return;
-// 		}
-// 		PT_ITEM_SPEC pHandItemProp	= pUser->GetActiveHandItemProp();
-// 		FLOAT f	= pHandItemProp? pHandItemProp->fAttackSpeed: 0.1F;
-// 		if( f != fVal )
-// 		{
-// 			pUser->AddDefinedText( TID_GAME_MODIFY_ATTACK_SPEED );
-// 			return;
-// 		}
 // 
-// 		CMover* pTargetObj	= prj.GetMover( objid );
-// 		if( IsValidObj( pTargetObj ) )
-// 		{
-// 			if( pUser->IsDie() == TRUE || pTargetObj->IsDie() == TRUE )
-// 			{
-// 				return;
-// 			}
 // 
 // 			//////////////////////////////////////////////////////////////////////////
 //     //  Attack distance check
 // 			//////////////////////////////////////////////////////////////////////////
-// 			FLOAT fDistance	= 0.0F;
-// 			D3DXVECTOR3 vDist = pUser->GetPos() - pTargetObj->GetPos();
-// 			fDistance	=  sqrtf(vDist.x * vDist.x + vDist.z * vDist.z);
 // 
-// 			FLOAT fUserModelSize	= 2.0F;
-// 			if( pUser->GetModel() != NULL )
-// 			{
-// 				fUserModelSize = pUser->GetModel()->GetMaxWidth() / 2.0F;
-// 			}
-// 			else
-// 			{
-// 				FLERROR_LOG( PROGRAM_NAME, _T( "pUser->GetModel() == NULL" ) );
-// 			}
 // 			
-// 			FLOAT fTargetModelSize	= 2.0F;
-// 			if( pTargetObj->GetModel() != NULL )
-// 			{
-// 				fTargetModelSize	= pTargetObj->GetModel()->GetMaxWidth();
-// 			}
-// 			else
-// 			{
-// 				FLERROR_LOG( PROGRAM_NAME, _T( "pTargetObject->GetModel() == NULL" ) );
-// 			}
 // 
-// 			FLOAT	fAttackDistance = 0.0F;
-// 			fAttackDistance	= fDistance - fUserModelSize - fTargetModelSize;
 // 
-// 			FLOAT	fAttackRange	= 0.0F;
-// 			if( pHandItemProp != NULL )
-// 			{
-// 				fAttackRange = pUser->GetAttackRange( pHandItemProp->dwAttackRange );
-// 			}
-// 			else
-// 			{
-// 				FLERROR_LOG( PROGRAM_NAME, _T( "pHandItemProp == NULL, pUserName [%s]" ), pUser->GetName() );
-// 				fAttackRange = pUser->GetAttackRange( AR_SHORT );
-// 			}
 // 
-// 			if( fAttackDistance > fAttackRange )
-// 			{
-// 				FLTRACE_LOG( PROGRAM_NAME, _T( "AttackRange Hack pUserName [%s], AttackDistance[%f], AttackRange[%f]" ), pUser->GetName(), fAttackDistance, fAttackRange );
-// 				return;
-// 			}
 // 
-// 			DWORD	dwCurrentTick	= 0;
-// 			DWORD	dwAttackTick	= 0;
-// 			DWORD	dwAttackSpeed	= 1000;
-// 			float	fAttackSpeed	= 0.0f;
 // 
-// 			dwCurrentTick	= GetTickCount();
 // 
-// 			if( dwCurrentTick > pUser->m_tHackCheckData.dwLastAttackTick )
-// 			{
-// 				dwAttackTick	= dwCurrentTick - pUser->m_tHackCheckData.dwLastAttackTick;
 // 
-// 				fAttackSpeed = pUser->GetAttackSpeed();
-// 				if(fAttackSpeed <= 0.0f )
-// 				{
-// 					fAttackSpeed = 1.0f;
-// 				}
 // 
-// 				if( pHandItemProp != NULL )
-// 				{
-// 					float	fMaxFrame = (float)( _GetAniFrameNAT(pHandItemProp->dwSubCategory) );
-// 					dwAttackSpeed	= (DWORD)( ( fMaxFrame * 2.0f / 60.0f ) * (1.0f/fAttackSpeed) * 1000.0f * 0.9f);
-// 				}
-// 				else
-// 				{
-// 					FLERROR_LOG( PROGRAM_NAME, _T( "pHandItemProp == NULL, pUserName [%s]" ), pUser->GetName() );
-// 				}
-// 			}
 // // 			else
 // // 			{
 // // 				FLERROR_LOG( PROGRAM_NAME, _T( "pHandItemProp == NULL, pUserName [%s]" ), pUser->GetName() );
 // // 			}
 // 
-// 			if( dwAttackSpeed > dwAttackTick )
-// 			{
-// 				FLTRACE_LOG( PROGRAM_NAME, _T( "AttackSpeed Hack pUserName [%s], dwAttackSpeed[%d], dwAttackTick[%d]" ), pUser->GetName(), dwAttackSpeed, dwAttackTick );
-// 				return;
-// 			}
-// 			else
-// 			{
 // //				FLTRACE_LOG( PROGRAM_NAME, _T( "AttackSpeed [%d]" ), dwAttackSpeed );
-// 			}
 // 
 // //			FLTRACE_LOG( PROGRAM_NAME, _T( "AttackSpeed Hack pUserName [%s], dwAttackSpeed[%d], dwAttackTick[%d]" ), pUser->GetName(), dwAttackSpeed, dwAttackTick );
 // 
-// 			int nRet = pUser->SendActMsg( (OBJMSG)dwAtkMsg, objid, nParam2, nParam3 );
 // 
-// 			if( nRet == 0 && pUser->IsFly() == FALSE )
-// 				pUser->m_pActMover->m_qMeleeAtkMsg.AddTail( new ACTMSG( dwAtkMsg, objid, nParam2, nParam3 ) );
 // 
-//     if( nRet != -2 )  // -2 means the command is completely ignored.
-// 			{
-// 				g_xWSUserManager->AddMeleeAttack( pUser, dwAtkMsg, objid, nParam2, nParam3 );
-// 				pUser->m_tHackCheckData.dwLastAttackTick = GetTickCount();
-// 			}
-// 		}
-// 	}
 }
 
 void CDPSrvr::OnMeleeAttack2( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
@@ -4783,130 +4287,35 @@ void CDPSrvr::OnRangeAttack( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	if( pUser->DoAttackRange( pTargetObj, dwItemID, idSfxHit ) == 0 )
 	{
 		pUser->m_pActMover->m_qMagicAtkMsg.AddTail( new MAGICATKMSG( dwAtkMsg, objid, 1, dwItemID, 0, idSfxHit ) );
-//		pUser->m_tHackCheckData.dwLastAttackTick = GetTickCount();
 	}
 
 	
-// 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-// 	if( IsValidObj( pUser ) )
-// 	{
-// 		if( pUser->GetIndex() == 0 )
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_RANGE_ATTACK" ) );
-// 			return;
-// 		}
-// 		PT_ITEM_SPEC pHandItemProp	= pUser->GetActiveHandItemProp();
-// 		if( pHandItemProp == NULL )
-// 		{
-// 			pUser->AddDefinedText( TID_GAME_MODIFY_ATTACK_SPEED );
-// 			return;
-// 		}
 // 
 // 
-// 		CMover* pTargetObj	= prj.GetMover( objid );
 // 
-// 		if( IsValidObj( pTargetObj ) ) 
-// 		{
-// 			if( pUser->IsDie() == TRUE || pTargetObj->IsDie() == TRUE )
-// 			{
-// 				return;
-// 			}
 // 
 // 			//////////////////////////////////////////////////////////////////////////
 //     //  Attack distance check
 // 			//////////////////////////////////////////////////////////////////////////
-// 			FLOAT fDistance	= 0.0F;
-// 			D3DXVECTOR3 vDist = pUser->GetPos() - pTargetObj->GetPos();
-// 			fDistance	=  sqrtf(vDist.x * vDist.x + vDist.z * vDist.z);
 // 
-// 			FLOAT fUserModelSize	= 2.0F;
-// 			if( pUser->GetModel() != NULL )
-// 			{
-// 				fUserModelSize = pUser->GetModel()->GetMaxWidth() / 2.0F;
-// 			}
-// 			else
-// 			{
-// 				FLERROR_LOG( PROGRAM_NAME, _T( "pUser->GetModel() == NULL" ) );
-// 			}
 // 
-// 			FLOAT fTargetModelSize	= 2.0F;
-// 			if( pTargetObj->GetModel() != NULL )
-// 			{
-// 				fTargetModelSize	= pTargetObj->GetModel()->GetMaxWidth();
-// 			}
-// 			else
-// 			{
-// 				FLERROR_LOG( PROGRAM_NAME, _T( "pTargetObject->GetModel() == NULL" ) );
-// 			}
 // 
-// 			FLOAT	fAttackDistance = 0.0F;
-// 			fAttackDistance	= fDistance - fUserModelSize - fTargetModelSize;
 // 
-// 			FLOAT	fAttackRange	= 0.0F;
-// 			if( pHandItemProp != NULL )
-// 			{
-// 				fAttackRange = pUser->GetAttackRange( pHandItemProp->dwAttackRange );
-// 			}
-// 			else
-// 			{
-// 				FLERROR_LOG( PROGRAM_NAME, _T( "pHandItemProp == NULL, pUserName [%s]" ), pUser->GetName() );
-// 				fAttackRange = pUser->GetAttackRange( AR_SHORT );
-// 			}
 // 
-// 			if( fAttackDistance > fAttackRange )
-// 			{
-// 				FLTRACE_LOG( PROGRAM_NAME, _T( "AttackRange Hack pUserName [%s], AttackDistance[%f], AttackRange[%f]" ), pUser->GetName(), fAttackDistance, fAttackRange );
-// 				return;
-// 			}
 // 
-// 			DWORD	dwCurrentTick	= 0;
-// 			DWORD	dwAttackTick	= 0;
-// 			DWORD	dwAttackSpeed	= 1000;
-// 			float	fAttackSpeed	= 0.0f;
 // 
-// 			dwCurrentTick	= GetTickCount();
 // 
-// 			if( dwCurrentTick > pUser->m_tHackCheckData.dwLastAttackTick )
-// 			{
-// 				dwAttackTick	= dwCurrentTick - pUser->m_tHackCheckData.dwLastAttackTick;
 // 
-// 				fAttackSpeed = pUser->GetAttackSpeed();
-// 				if(fAttackSpeed <= 0.0f )
-// 				{
-// 					fAttackSpeed = 1.0f;
-// 				}
 // 
-// 				if( pHandItemProp != NULL )
-// 				{
-// 					float	fMaxFrame = (float)( _GetAniFrameNAT(pHandItemProp->dwSubCategory) );
-// 					dwAttackSpeed	= (DWORD)( ( fMaxFrame * 2.0f / 60.0f ) * (1.0f/fAttackSpeed) * 1000.0f * 0.9f);
-// 				}
-// 				else
-// 				{
-// 					FLERROR_LOG( PROGRAM_NAME, _T( "pHandItemProp == NULL, pUserName [%s]" ), pUser->GetName() );
-// 				}
-// 			}
 // // 			else
 // // 			{
 // // 				FLTRACE_LOG( PROGRAM_NAME, _T( "pHandItemProp == NULL, pUserName [%s]" ), pUser->GetName() );
 // // 			}
 // 
-// 			if( dwAttackSpeed > dwAttackTick )
-// 			{
-// 				FLTRACE_LOG( PROGRAM_NAME, _T( "RangeAttackSpeed Hack pUserName [%s], dwAttackSpeed[%d], dwAttackTick[%d]" ), pUser->GetName(), dwAttackSpeed, dwAttackTick );
-// 				return;
-// 			}
 // 
 // //			FLTRACE_LOG( PROGRAM_NAME, _T( "AttackSpeed Hack pUserName [%s], dwAttackSpeed[%d], dwAttackTick[%d]" ), pUser->GetName(), dwAttackSpeed, dwAttackTick );
 // 
 // 
-// 			if( pUser->DoAttackRange( pTargetObj, dwItemID, idSfxHit ) == 0 )
-// 			{
-// 				pUser->m_pActMover->m_qMagicAtkMsg.AddTail( new MAGICATKMSG( dwAtkMsg, objid, 1, dwItemID, 0, idSfxHit ) );
-// 				pUser->m_tHackCheckData.dwLastAttackTick = GetTickCount();
-// 			}
-// 		}
-// 	}
 }
 
 void CDPSrvr::OnTeleSkill( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
@@ -5107,17 +4516,8 @@ void CDPSrvr::OnModifyMode( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 
 // GM summon command
 // void CDPSrvr::OnSummonPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
-// {
-// 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-// 	if( IsValidObj( pUser ) )
-// 	{
-// 		if( pUser->IsDie() == TRUE )
-// 		{
-// 			return;
-// 		}
 // 
 // 		u_long idOperator;
-// 		DWORD dwWorldID;
 // 		D3DXVECTOR3 vPos;
 // 		u_long uIdofMulti;
 // 
@@ -5128,58 +4528,22 @@ void CDPSrvr::OnModifyMode( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 // 
 // 		DPID dpid;
 // 		ar >> dpid;
-// 		if( pUser->m_Snapshot.dpidUser != dpid )
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "[%s] try to hack : PACKETTYPE_SUMMONPLAYER" ), pUser->GetName() );
-// 			return;
-// 		}
 // #ifdef __LAYER_1015
-// 		int nLayer;
 // 		ar >> nLayer;
 // #endif	// __LAYER_1015
 // 
-// 		if( !pUser->GetWorld() )
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_SUMMONPLAYER//1" ) );
-// 			return;
-// 		}
 // 
-// 		pUser->REPLACE( uIdofMulti, dwWorldID, vPos, REPLACE_FORCE, nLayer );
-// 	}
-// }
 
 // void CDPSrvr::OnTeleportPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
-// {
 // 	u_long idOperator;
-// 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-// 	if( IsValidObj( pUser ) == FALSE )
-// 	{
-// 		return;
-// 	}
 // 
-// 	CWorld* pWorld = pUser->GetWorld();
-// 	if( pWorld != NULL )
-// 	{
-// 		if( pUser->IsDie() == TRUE )
-// 		{
-// 			return;
-// 		}
 // 
 // 		ar >> idOperator;
 // 		DPID dpid;
 // 		ar >> dpid;
-// 		if( pUser->m_Snapshot.dpidUser != dpid )
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "[%s] try to hack : PACKETTYPE_TELEPORTPLAYER" ), pUser->GetName() );
-// 			return;
-// 		}
 // #ifdef __LAYER_1015
-// 		g_DPCoreClient.SendSummonPlayer( pUser->m_idPlayer, pWorld->GetID(), pUser->GetPos(), idOperator, pUser->GetLayer() );
 // #else	// __LAYER_1015
-// 		g_DPCoreClient.SendSummonPlayer( pUser->m_idPlayer, pWorld->GetID(), pUser->GetPos(), idOperator );
 // #endif	// __LAYER_1015
-// 	}
-// }
 
 void CDPSrvr::OnChangeFace( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
@@ -5203,7 +4567,6 @@ void CDPSrvr::OnChangeFace( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 
 		if(!bUseCoupon)
 		{
-			//			if( pUser->GetGold() < cost )
 			if( pUser->CheckUserGold( cost, false ) == false )
 			{
 				pUser->AddDefinedText( TID_GAME_LACKMONEY, "" );
@@ -5370,82 +4733,19 @@ void	CDPSrvr::OnLogItem( LogItemInfo & kLogItemInfo, FLItemElem* pItemElem, int 
 	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );
 
 
-// 	if( pItemElem != NULL )
-// 	{
-// 		info.ItemNo = pItemElem->GetSerialNumber();
 // 		//info.ItemName = pItemElem->GetProp()->szName;
-// 		FLSPrintf( info.szItemName, _countof( info.szItemName ), "%d", pItemElem->GetProp()->dwID );
-// 		info.itemNumber = nItemCount;
-// 		info.nItemResist = pItemElem->m_byItemResist;
-// 		info.nResistAbilityOption = pItemElem->m_nResistAbilityOption;
-// 		info.nAbilityOption = pItemElem->GetAbilityOption();
-// 		info.Negudo = pItemElem->m_nHitPoint;
-// 		info.MaxNegudo	= pItemElem->m_nRepair;
-// 		info.m_bCharged = pItemElem->m_bCharged;
-// 		info.m_dwKeepTime = pItemElem->m_dwKeepTime;
-// 		info.nPiercedSize = pItemElem->GetGeneralPiercingSize();
-// 		for( size_t i=0; i<pItemElem->GetGeneralPiercingSize(); i++ )
-// 			info.adwItemId[i] = pItemElem->GetGeneralPiercingItemID( i );
-// 		info.nUMPiercedSize = pItemElem->GetUltimatePiercingSize();
-// 		for( size_t i=0; i<pItemElem->GetUltimatePiercingSize(); i++ )
-// 			info.adwUMItemId[i] = pItemElem->GetUltimatePiercingItemID( i );
 // 
-// 		if( pItemElem->m_pPet )
-// 		{
-// 			CPet* pPet = pItemElem->m_pPet;
 // 
-// 			info.nPetKind = pPet->GetKind();
-// 			info.nPetLevel = pPet->GetLevel();
-// 			info.dwPetExp = pPet->GetExp();
-// 			info.wPetEnergy = pPet->GetEnergy();
-// 			info.wPetLife = pPet->GetLife();
-// 			info.nPetAL_D = pPet->GetAvailLevel( PL_D );
-// 			info.nPetAL_C = pPet->GetAvailLevel( PL_C );
-// 			info.nPetAL_B = pPet->GetAvailLevel( PL_B );
-// 			info.nPetAL_A = pPet->GetAvailLevel( PL_A );
-// 			info.nPetAL_S = pPet->GetAvailLevel( PL_S );
-// 		}
 // 		// mirchang_100514 TransformVisPet_Log
-// 		else if( pItemElem->IsTransformVisPet() == TRUE )
-// 		{
-// 			info.nPetKind = (BYTE)100;
-// 		}
 // 		// mirchang_100514 TransformVisPet_Log
 // 
 // 		//////////////////////////////////////////////////////////////////////////
-// 		info.dwCouplePlayerId				= pItemElem->GetCoupleId();
-// 		info.nLevelDown						= pItemElem->GetLevelDown();
-// 		info.wRandomOptionOriginId			= pItemElem->GetRandomOptionOriginID();
-// 		info.nRandomOptionExtensionSize		= pItemElem->GetRandomOptionExtensionSize();
-// 		info.wRandomOptionExtensionFlag		= pItemElem->GetRandomOptionExtensionFlag();
 // 
-// 		for( size_t Nth = 0; Nth < MAX_RANDOMOPTION_SIZE; ++Nth )
-// 		{
-// 			info.awDstID[Nth]	= pItemElem->GetRandomOptionExtensionDstID( Nth );
-// 			info.ashAdjValue[Nth]	= pItemElem->GetRandomOptionExtensionAdjValue( Nth );
-// 		}
 // 		//////////////////////////////////////////////////////////////////////////
-// 	}
 // 
-// 	BEFORESENDDUAL( ar, PACKETTYPE_LOG_ALLITEM, DPID_UNKNOWN, DPID_UNKNOWN );
-// 	ar.WriteString( info.Action );
-// 	ar.WriteString( info.SendName );
-// 	ar.WriteString( info.RecvName );
 // 
 // 	//////////////////////////////////////////////////////////////////////////
 //   // mirchang_101011 Added Send, Recv PlayerID to LOG_ITEM_STR
-// 	if( info.SendName != NULL && _tcslen( info.SendName ) > 0 )
-// 	{
-// 		TCHAR szSendName[MAX_NAME] = { 0, };
-// 		FLStrcpy( szSendName, _countof( szSendName ), info.SendName );
-// 		info.idSendPlayer = CPlayerDataCenter::GetInstance()->GetPlayerId( szSendName );
-// 	}
-// 	if( info.RecvName != NULL && _tcslen( info.RecvName ) > 0 )
-// 	{
-// 		TCHAR szRecvName[MAX_NAME] = { 0, };
-// 		FLStrcpy( szRecvName, _countof( szRecvName ), info.RecvName );
-// 		info.idRecvPlayer = CPlayerDataCenter::GetInstance()->GetPlayerId( szRecvName );
-// 	}
 // 
 // 	ar << info.idSendPlayer;
 // 	ar << info.idRecvPlayer;
@@ -5457,11 +4757,6 @@ void	CDPSrvr::OnLogItem( LogItemInfo & kLogItemInfo, FLItemElem* pItemElem, int 
 //   ar << info.ItemNo; // Item unique number
 //   ar << info.Negudo; // Durability
 //   ar << info.MaxNegudo; // Durability
-// 	if( _tcslen( info.szItemName ) == 0 )
-// 	{
-// 		FLSPrintf( info.szItemName, _countof( info.szItemName ), "%d", -1 );
-// 	}
-// 	ar.WriteString( info.szItemName );
 // 	ar << info.itemNumber;
 // 	ar << info.nAbilityOption;
 // 	ar << info.Gold_1;
@@ -5472,10 +4767,8 @@ void	CDPSrvr::OnLogItem( LogItemInfo & kLogItemInfo, FLItemElem* pItemElem, int 
 // 	ar << info.m_bCharged;
 // 	ar << info.m_dwKeepTime;
 // 	ar << info.nPiercedSize;
-// 	for( size_t i=0; i<info.nPiercedSize; i++ )
 // 		ar << info.adwItemId[i];
 // 	ar << info.nUMPiercedSize;
-// 	for( size_t i=0; i<info.nUMPiercedSize; i++ )
 // 		ar << info.adwUMItemId[i];
 // 
 // 	ar << info.nPetKind;
@@ -5495,13 +4788,9 @@ void	CDPSrvr::OnLogItem( LogItemInfo & kLogItemInfo, FLItemElem* pItemElem, int 
 // 	ar << info.nRandomOptionExtensionSize;
 // 	ar << info.wRandomOptionExtensionFlag;
 // 
-// 	for( size_t nIndex = 0; nIndex < MAX_RANDOMOPTION_SIZE; ++nIndex )
-// 	{
 // 		ar << info.awDstID[nIndex];
 // 		ar << info.ashAdjValue[nIndex];
-// 	}
 // 
-// 	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );
 }
 
 
@@ -5554,7 +4843,6 @@ void CDPSrvr::OnRepairItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 
 		FLItemElem* apItemRepair[MAX_REPAIRINGITEM];
 		int		anRepair[MAX_REPAIRINGITEM] = { 0 };
-		//mem_set( anRepair, 0, sizeof(anRepair) );
 
 		FLItemElem* pItemElem;
 		int nCost	= 0;
@@ -5625,7 +4913,6 @@ void CDPSrvr::OnSetHair( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 
 		nCost	= CMover::GetHairCost( (CMover*)pUser, nR, nG, nB, nHair );
 
-		//		if( pUser->GetGold() < nCost  && !bUseCoupon)
 		if( pUser->CheckUserGold( nCost, false ) == false && bUseCoupon == FALSE )
 		{
 			pUser->AddDefinedText( TID_GAME_LACKMONEY, "" );
@@ -5844,30 +5131,8 @@ int GetEnchantPercent( DWORD dwID, int n )
 }
 
 // void CDPSrvr::OnRemoveItemLevelDown( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize)
-// {
-// 	DWORD dwId;
 // 	ar >> dwId;
-// 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-// 	if( IsValidObj( pUser ) )
-// 	{
-// 		if( pUser->IsDie() == TRUE )
-// 		{
-// 			return;
-// 		}
 // 
-// 		FLItemElem* pItemElem	= (FLItemElem*)pUser->GetItemId( dwId );
-// 		if( !IsUsableItem( pItemElem ) )
-// 			return;
-// 		if( pItemElem->GetLevelDown() == 0 )
-// 		{
-// 			pUser->AddDefinedText( TID_GAME_INVALID_TARGET_ITEM );
-// 			return;
-// 		}
-// 		PutItemLog( pUser, "v", "OnRemoveItemLevelDown", pItemElem );
-// 		pItemElem->InitializeLevelDown();
-// 		pUser->UpdateItemEx( (BYTE)( pItemElem->m_dwObjId ), UI_RANDOMOPTITEMID, pItemElem->GetRandomOptItemId() );
-// 	}
-// }
 
 void CDPSrvr::OnDoUseItemTarget( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/)
 {
@@ -5947,37 +5212,29 @@ void CDPSrvr::OnDoUseItemTarget( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		// 			b	= DoUseItemTarget_InitializeRandomOption( pUser, pTarget, CRandomOptionProperty::eAwakening,
 		// 				TID_GAME_AWAKECANCEL_INFO, TID_GAME_AWAKECANCEL,
 		// 				"r", "::AwakeCancel" );
-		// 			break;
 		// 		case ITEM_INDEX( 26461, II_SYS_SYS_SCR_AWAKE ):
 		// 			b	= DoUseItemTarget_GenRandomOption( pUser, pTarget, CRandomOptionProperty::eAwakening, 
 		// 				0, TID_GAME_INVALID_TARGET_ITEM, TID_GAME_AWAKE_OR_BLESSEDNESS01,
 		// 				"r", "::Awake" );
-		// 			break;
 		// 		case ITEM_INDEX( 26463, II_SYS_SYS_SCR_BLESSEDNESS ):
 		// 		case ITEM_INDEX( 26564, II_SYS_SYS_SCR_BLESSEDNESS02 ):
 		// 			b	= DoUseItemTarget_GenRandomOption( pUser, pTarget, CRandomOptionProperty::eBlessing, 
 		// 				0, TID_GAME_USE_BLESSEDNESS_INFO, TID_GAME_BLESSEDNESS_INVALID_ITEM,
 		// 				"r", "::Blessedness" );
-		// 			break;
 		//     case ITEM_INDEX( 26614, II_SYS_SYS_SCR_EATPETAWAKE ):  // Eat Pet awakening
 		// 			b	= DoUseItemTarget_GenRandomOption( pUser, pTarget, CRandomOptionProperty::eEatPet,
 		// 				TID_GAME_PETAWAKE_S00, TID_GAME_PETAWAKE_E00, TID_GAME_PETAWAKE_E00,
 		// 				"r", "EATPETAWAKE" );
-		// 			break;
 		//     case ITEM_INDEX( 20024, II_SYS_SYS_SCR_PETAWAKE ):  // System pet awakening
 		// 			b	= DoUseItemTarget_GenRandomOption( pUser, pTarget, CRandomOptionProperty::eSystemPet, 
 		// 				TID_GAME_PETAWAKE_S00, TID_GAME_PETAWAKE_E00, TID_GAME_PETAWAKE_E00,
 		// 				"r", "PETAWAKE" );
-		// 			break;
 		//     case ITEM_INDEX( 20025, II_SYS_SYS_SCR_PETAWAKECANCEL ):  // System pet awakening cancel
 		// 			b	= DoUseItemTarget_InitializeRandomOption( pUser, pTarget, CRandomOptionProperty::eSystemPet,
 		// 				TID_GAME_PETAWAKECANCEL_S00, TID_GAME_PETAWAKECANCEL_E00,
 		// 				"r", "PETAWAKECANCEL" );
-		// 			break;
 		// 		case ITEM_INDEX( 26458, II_SYS_SYS_SCR_LEVELDOWN01 ):
 		// 		case ITEM_INDEX( 26459, II_SYS_SYS_SCR_LEVELDOWN02 ):
-		// 			b	= DoUseItemTarget_ItemLevelDown( pUser, pMaterial, pTarget );
-		// 			break;
 	default:
 		break;
 	}
@@ -6139,7 +5396,6 @@ void CDPSrvr::OnRemoveAttribute( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		return;
 	}
 	// You must hold at least 100,000 Penya to remove the element.
-	//	if( pUser->GetGold() < nPayPenya )
 	if( pUser->CheckUserGold( nPayPenya, false ) == false )
 	{
 		pUser->AddRemoveAttribute( FALSE );
@@ -6161,9 +5417,6 @@ void CDPSrvr::OnRemoveAttribute( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 
 		// Elemental smelting removal success log
 		LogItemInfo aLogItem;
-		//aLogItem.Action = "O";
-		//aLogItem.SendName = pUser->GetName();
-		//aLogItem.RecvName = "REMOVE_ATTRIBUTE";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "O" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "REMOVE_ATTRIBUTE" );
@@ -6283,17 +5536,13 @@ void CDPSrvr::OnRandomScroll( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 			pUser->UpdateItem( (BYTE)pItemElem0->m_dwObjId, UI_RANDOMOPTITEMID, nKind );
 
 			LogItemInfo aLogItem;
-			//aLogItem.SendName = pUser->GetName();
-			//aLogItem.RecvName = "RANDOMSCROLL";
 
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "RANDOMSCROLL" );
 			aLogItem.WorldId = pUser->GetWorld()->GetID();
 			aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-			//aLogItem.Action = "(";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "(" );
 			OnLogItem( aLogItem, pItemElem0, pItemElem0->m_nItemNum );
-			//aLogItem.Action = ")";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), ")" );
 			OnLogItem( aLogItem, pItemElem1, pItemElem1->m_nItemNum );
 
@@ -6444,9 +5693,6 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 		// Log
 		g_dpDBClient.SendLogSMItemUse( "5", pUser, pItemElem1, pItemElem1->GetProp() );
 		LogItemInfo aLogItem;
-		//aLogItem.Action = "5";
-		//aLogItem.SendName = pUser->GetName();
-		//aLogItem.RecvName = pUser->GetName();
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "5" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), pUser->GetName() );
@@ -6454,7 +5700,6 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 		aLogItem.Gold = pUser->GetGold();
 		aLogItem.Gold2 = pUser->GetGold();
 		aLogItem.kLogItem.dwSerialNumber = pItemElem0->GetSerialNumber();
-		//aLogItem.ItemName = pItemElem0->GetProp()->szName;
 		FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", pItemElem0->GetProp()->dwID );
 		aLogItem.kLogItem.nQuantity = pItemElem0->m_nItemNum;
 		aLogItem.kLogItem.nAbilityOption = pItemElem0->GetAbilityOption();
@@ -6519,30 +5764,12 @@ void CDPSrvr::OnBuyingInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 		, uPlayerID, bi2.dwItemId, bi2.dwItemNum );
 
 	
-// 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-// 	if( IsValidObj( pUser ) == FALSE )
-// 	{
-// 		g_dpDBClient.SendBuyingInfo( &bi2, iSerialNumber );
-// 		return;
-// 	}
 // 
-// 	CWorld* pWorld = pUser->GetWorld();
 // 	
-// 	if( pWorld != NULL )
-// 	{
-// 		bi2.dwRetVal	= 0;
 // 		FLItemElem itemElem;
-// 		itemElem.m_dwItemId		= bi2.dwItemId;
-// 		itemElem.m_nItemNum		= (int)bi2.dwItemNum;
-// 		itemElem.m_bCharged		= TRUE;
-// 		bi2.dwRetVal	= pUser->CreateItem( &itemElem );
 // #ifdef __LAYER_1015
-// 		g_dpDBClient.SavePlayer( pUser, pWorld->GetID(), pUser->GetPos(), pUser->GetLayer() );
 // #else	// __LAYER_1015
-// 		g_dpDBClient.SavePlayer( pUser, pWorld->GetID(), pUser->GetPos() );
 // #endif	// __LAYER_1015
-// 	}
-// 	g_dpDBClient.SendBuyingInfo( &bi2, iSerialNumber );
 // 	//	FLINFO_LOG( LOG_BUYING_INFO, _T( "dwServerIndex = %d\tdwPlayerId = %d\tdwItemId = %d\tdwItemNum = %d" ),
 // 	//	bi2.dwServerIndex, bi2.dwPlayerId, bi2.dwItemId, bi2.dwItemNum );
 // 	FLTRACE_LOG( PROGRAM_NAME, _T( "dwServerIndex = %d\tdwPlayerId = %d\tdwItemId = %d\tdwItemNum = %d" ),
@@ -6560,7 +5787,6 @@ void CDPSrvr::OnEnterChattingRoom( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 			return;
 		}
 
-		//BOOL bChatting = FALSE;
 		if( pUser->m_idChatting == 0 )
 		{
 			ar >> uidChattingRoom;
@@ -6583,17 +5809,9 @@ void CDPSrvr::OnEnterChattingRoom( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 
 					pUser->AddNewChatting( pChatting );
 				}
-				//else
-				//{
-				//	bChatting	= TRUE;
-				//}
 			}
 
 		}
-		//else
-		//{
-		//	bChatting	= TRUE;
-		//}
 	}
 }
 
@@ -6701,7 +5919,6 @@ void CDPSrvr::OnCloseChattingRoom( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, 
 
 void CDPSrvr::OnCommonPlace( CAr & /*ar*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	//		BYTE nType;
 	//		ar >> nType;
 }
 
@@ -6816,7 +6033,6 @@ void CDPSrvr::OnNWWantedGold( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 
 	int nTax = MulDiv( nGold, 10, 100 );					// 10% of the placed bounty is paid as a fee.
 
-	//	if( pUser->GetGold() >= (nGold + nTax) ) 
 	if( pUser->CheckUserGold( ( nGold + nTax ), false ) == true )
 	{
 		pUser->AddGold( -(nGold + nTax) );
@@ -6904,7 +6120,6 @@ void CDPSrvr::OnNWWantedInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 
 	{
 		int nGold = REQ_WANTED_GOLD;
-		//		if( pUser->GetGold() >= nGold ) 
 		if( pUser->CheckUserGold( nGold, false ) == true )
 		{
 			D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );		// Location of the wanted criminal
@@ -7082,9 +6297,6 @@ void CDPSrvr::OnQuerySetGuildName( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 void CDPSrvr::PutCreateItemLog( FLWSUser* pUser, FLItemElem* pItemElem, const char* szAction, const char* recv )
 {
 	LogItemInfo logitem;
-	//logitem.Action		= szAction;
-	//logitem.SendName = pUser->GetName();
-	//logitem.RecvName = recv;
 	FLStrcpy( logitem.Action, _countof( logitem.Action ), szAction );
 	FLStrcpy( logitem.SendName, _countof( logitem.SendName ), pUser->GetName() );
 	FLStrcpy( logitem.RecvName, _countof( logitem.RecvName ), recv );
@@ -7093,7 +6305,6 @@ void CDPSrvr::PutCreateItemLog( FLWSUser* pUser, FLItemElem* pItemElem, const ch
 	logitem.Gold = pUser->GetGold();
 	logitem.Gold2 = 0;
 	logitem.kLogItem.dwSerialNumber = pItemElem->GetSerialNumber();
-	//logitem.ItemName = pItemElem->GetProp()->szName;
 	FLSPrintf( logitem.kLogItem.szItemName, _countof( logitem.kLogItem.szItemName ), "%d", pItemElem->GetProp()->dwID );
 	logitem.kLogItem.nQuantity = pItemElem->m_nItemNum;
 	logitem.kLogItem.nAbilityOption = 0;
@@ -7179,7 +6390,6 @@ void CDPSrvr::OnCheering( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 			g_xWSUserManager->AddMoverBehavior( pSrc, TRUE );
 			//g_xWSUserManager->AddMoverBehavior( pSrc, pSrc->GetPos(), pSrc->m_pActMover->m_vDelta,
 			//	pSrc->GetAngle(), pSrc->m_pActMover->GetState(), pSrc->m_pActMover->GetStateFlag(), 
-			//	pSrc->m_dwMotion, pSrc->m_pActMover->m_nMotionEx, pSrc->m_pModel->m_nLoop, pSrc->m_dwMotionOption, g_TickCount.GetTickCount(), TRUE );
 
 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 10445, II_CHEERUP ) ); // Cheer item
 			if( pItemProp )
@@ -7347,10 +6557,7 @@ void CDPSrvr::OnQueryPostMail( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /
 	ar.ReadString( lpszTitle, _countof( lpszTitle ) );
 	ar.ReadString( lpszText, _countof( lpszText ) );
 
-	//DWORD nPostGold = 100;
 
-	//if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
-	//	nPostGold = 500;
 
 	const int nCommissionGold		= ( g_xFlyffConfig->GetMainLanguage() == LANG_KOR ) ? 100 : 500;
 	const int nTotGold				= nCommissionGold + nGold;				
@@ -7430,11 +6637,6 @@ void CDPSrvr::OnQueryPostMail( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /
 					return;
 				}
 
-				//				if( pItemElem->m_dwItemId == II_RID_RID_BOR_EVEINSHOVER || pItemElem->m_dwItemId == ITEM_INDEX( 5801, II_RID_RID_BOR_LADOLF ) )
-				//				{
-				//					pUser->AddDiagText( prj.GetText( TID_GAME_CANNOT_POST ) );
-				//					return;
-				//				}
 				if( pProp->dwParts == PARTS_RIDE && pProp->dwItemJob == JOB_VAGRANT )
 				{
 					pUser->AddDiagText( prj.GetText( TID_GAME_CANNOT_POST ) );
@@ -7451,7 +6653,6 @@ void CDPSrvr::OnQueryPostMail( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /
 					return;
 				}
 			}
-			//			if( pUser->GetGold() < (int)( ( nPostGold + nGold ) ) )
 			if( pUser->CheckUserGold( nTotGold, false ) == false )
 			{
 				pUser->AddDiagText( prj.GetText( TID_GAME_LACKMONEY ) );
@@ -7476,7 +6677,6 @@ void CDPSrvr::OnQueryPostMail( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /
 			}
 
 			// 			//	BEGINTEST
-			// 			FLERROR_LOG( PROGRAM_NAME, _T( "Receiver[%d] Sender[%d]" ), idReceiver, pUser->m_idPlayer );
 
 			g_dpDBClient.SendQueryPostMail( idReceiver, pUser->m_idPlayer, itemElem, nGold, lpszTitle, lpszText );
 		}
@@ -7489,7 +6689,6 @@ void CDPSrvr::OnQueryPostMail( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /
 	else
 	{
 		// 		//	BEGINTEST
-		// 		FLERROR_LOG( PROGRAM_NAME, _T( "pUser == NULL [%d]" ), dpidUser );
 	}
 
 }
@@ -7591,7 +6790,6 @@ void CDPSrvr::OnQueryGetMailItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 						return;
 					}
 					pUser->AddGold( -pay );
-					//pUser->AddGold( -((int)fPay) );
 				}
 			}
 		}
@@ -7675,7 +6873,6 @@ void CDPSrvr::OnQueryReadMail( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /
 void CDPSrvr::OnQueryMailBox( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	// 	//	BEGINTEST
-	// 	FLERROR_LOG( PROGRAM_NAME, _T( "[%d]" ), dpidUser );
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 
@@ -7715,7 +6912,6 @@ void CDPSrvr::OnQueryMailBox( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYT
 					}
 
 					// 						//	BEGINTEST
-					// 						FLERROR_LOG( PROGRAM_NAME, _T( "CMailBox::data [%d]" ), dpidUser );
 				}
 				break;
 			case CMailBox::nodata:	// If the mailbox has no data, request the info from the trans server; state is reading
@@ -7739,13 +6935,11 @@ void CDPSrvr::OnQueryMailBox( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYT
 						g_dpDBClient.SendQueryMailBoxCount( pUser->m_idPlayer, pUser->GetCountClientReq() );
 					}
 					// 						//	BEGINTEST
-					// 						FLERROR_LOG( PROGRAM_NAME, _T( "CMailBox::read [%d]" ), dpidUser );
 				}
 				break;
 			default:
 				{
 					// 						//	BEGINTEST
-					// 						FLERROR_LOG( PROGRAM_NAME, _T( "default [%d]" ), dpidUser );
 				}
 				break;
 			}
@@ -7915,9 +7109,6 @@ void CDPSrvr::OnGCSelectPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 				std::vector< u_long > vecSelectPlayer;
 				BOOL bMasterOrKinpin = FALSE;
 				BOOL bDefender = FALSE;
-//				BOOL bLevel = FALSE;
-//				BOOL bLogOut = FALSE;
-//				BOOL bGuildMember = FALSE;
 				BOOL bMastertoDefender = FALSE;
 				vecSelectPlayer.clear();
 				ar >> uidDefender;
@@ -8684,9 +7875,6 @@ void CDPSrvr::OnRemoveInvenItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 	pUser->AddDefinedText( TID_GAME_SUCCESS_REMOVE_ITEM, "\"%s\" \"%s\"", pItemElem->GetProp()->szName, strNum );
 
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "*";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "GARBAGE";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "*" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GARBAGE" );
@@ -9483,9 +8671,6 @@ void CDPSrvr::OnBuyPVendorItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 
 			LogItemInfo info;
 
-			//info.Action = "Z";
-			//info.SendName = pUser->GetName();
-			//info.RecvName = pPVendor->GetName();
 			FLStrcpy( info.Action, _countof( info.Action ), "Z" );
 			FLStrcpy( info.SendName, _countof( info.SendName ), pUser->GetName() );
 			FLStrcpy( info.RecvName, _countof( info.RecvName ), pPVendor->GetName() );
@@ -9495,9 +8680,6 @@ void CDPSrvr::OnBuyPVendorItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 			info.Gold_1 = pPVendor->GetGold();
 			OnLogItem( info, &result.item, nNum );
 
-			//info.Action = "X";
-			//info.SendName = pPVendor->GetName();
-			//info.RecvName = pUser->GetName();
 			FLStrcpy( info.Action, _countof( info.Action ), "X" );
 			FLStrcpy( info.SendName, _countof( info.SendName ), pPVendor->GetName() );
 			FLStrcpy( info.RecvName, _countof( info.RecvName ), pUser->GetName() );
@@ -9617,7 +8799,6 @@ void CDPSrvr::OnRegisterPVendorItem( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 		{
 			// No private shop near an NPC (3m) - a confirmation window is shown when attempted
 			pUser->AddDiagText( prj.GetText( TID_GAME_NPC_RADIUS ) );
-			//			pUser->AddDefinedText( TID_GAME_NPC_RADIUS );
 			return;
 		}
 
@@ -9645,8 +8826,6 @@ void CDPSrvr::OnRegisterPVendorItem( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 			if( pProp->dwItemKind3 == IK3_CLOAK  && pItemElem->m_idGuild != 0 )
 				return;
 
-			//			if( pItemElem->m_dwItemId == II_RID_RID_BOR_EVEINSHOVER || pItemElem->m_dwItemId == ITEM_INDEX( 5801, II_RID_RID_BOR_LADOLF ) )
-			//				return;
 			if( pProp->dwParts == PARTS_RIDE && pProp->dwItemJob == JOB_VAGRANT )
 				return;
 
@@ -9668,7 +8847,6 @@ void CDPSrvr::OnRegisterPVendorItem( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 			if( nNum < 1 )	
 				nNum = 1;
 
-//			PT_ITEM_SPEC pItemProp	= pItemElem->GetProp();
 
 			pUser->m_vtInfo.VendorSetItem( dwItemObjID, byNth, nNum, nCost );
 			pUser->AddRegisterPVendorItem( byNth, 0, dwItemObjID, nNum, nCost );
@@ -9849,9 +9027,6 @@ void CDPSrvr::OnAngleBuff( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /
 			pUser->RemoveIk3Buffs( IK3_ANGEL_BUFF );
 
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "&";
-			//aLogItem.SendName = pUser->GetName();
-			//aLogItem.RecvName = "ANGEL_CREATE_COMPLETED";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "&" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ANGEL_CREATE_COMPLETED" );
@@ -9994,7 +9169,6 @@ void CDPSrvr::OnAlphabetStart( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /
 		prj.m_MiniGame.ResultItem_Alphabet( pUser, nResult );
 	else
 		pUser->AddAlphabetResult( nResult );
-	//	else
 }
 
 void CDPSrvr::OnFiveSystemOpenWnd( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
@@ -10090,7 +9264,6 @@ void CDPSrvr::OnUltimateMakeItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 	}
 
 	OBJID objItemId[MAX_JEWEL];
-	//	for( int i=0; i<MAX_JEWEL; i++ )
 	//		ar >> objItemId[i];
 	ar.Read( objItemId, sizeof(OBJID) * MAX_JEWEL );
 
@@ -10243,30 +9416,17 @@ void CDPSrvr::OnUltimateEnchantWeapon( CAr & ar, DPID dpidCache, DPID dpidUser, 
 }
 
 // void CDPSrvr::OnExchange( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
-// {
-// 	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
-// 	if( IsValidObj( pUser ) == FALSE )
-// 		return;
 // 
-// 	int nMMIid;
-// 	int nListNum;
 // 
 // 	ar >> nMMIid;
 // 	ar >> nListNum;
 // 
 // 	//////////////////////////////////////////////////////////////////////////
 // 	//	BEGIN100708
-// 	if( nListNum < 0 )
-// 	{
-// 		FLERROR_LOG( PROGRAM_NAME, _T( "-- CDPSrvr::OnExchange" ) );
 // 
-// 		return;
-// 	}
 // 	//	END100708
 // 	//////////////////////////////////////////////////////////////////////////
 // 
-// 	g_pExchangeEvent->OnDoExchange( pUser, nMMIid, nListNum );
-// }
 
 void CDPSrvr::InviteParty( u_long uLeaderid, u_long uMemberid, BOOL bTroup )
 {
@@ -10280,7 +9440,6 @@ void CDPSrvr::InviteParty( u_long uLeaderid, u_long uMemberid, BOOL bTroup )
 
 	if( IsValidObj( pMember ) == FALSE )
 	{
-//		pLeader->AddPartyRequestCancel( uLeaderid, uMemberid, 4 );
 		pLeader->AddDefinedText( TID_GAME_PARTYINVATEOTHERSVR );
 		return;
 	}
@@ -10295,7 +9454,6 @@ void CDPSrvr::InviteParty( u_long uLeaderid, u_long uMemberid, BOOL bTroup )
 		switch( dwResult )
 		{
 		case FSC_PARTY_INVITE_MEMBER_HAVE_PARTY:
-//			pLeader->AddPartyRequestCancel( uLeaderid, uMemberid, 1 );
 			pLeader->AddDefinedText( TID_GAME_PARTYEXISTCHR, "\"%s\"", pMember->GetName() );
 			break;
 
@@ -10330,63 +9488,15 @@ void CDPSrvr::InviteParty( u_long uLeaderid, u_long uMemberid, BOOL bTroup )
 
 
 
-// 	FLWSUser* pUser = g_xWSUserManager->GetUserByPlayerID( uMemberid );
-// 	FLWSUser* pLeaderUser = g_xWSUserManager->GetUserByPlayerID( uLeaderid );
 // 
-// 	if( IsValidObj( pLeaderUser ) && IsValidObj( pUser ) )
-// 	{
 //    // You cannot form a party in the arena.
-// 		CWorld* pWorld = pUser->GetWorld();
-// 		if( ( pWorld && pWorld->GetID() == WI_WORLD_GUILDWAR ) || pLeaderUser->GetWorld() && pLeaderUser->GetWorld()->GetID() == WI_WORLD_GUILDWAR )
-// 		{			
-//       pLeaderUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_PARTY) );// "To be fixed: You cannot form a party in the guild war arena" );
-// 			return;
-// 		}
 // 
-// 		if( g_GuildCombat1to1Mng.IsPossibleUser( pUser ) )
-// 		{
-//       pLeaderUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_PARTY) );// "To be fixed: You cannot form a party in the guild war arena" );
-// 			return;
-// 		}
 // 
-// 		if( 0 < pUser->m_nDuel ||  0 < pLeaderUser->m_nDuel )
-// 		{
-// 			return;
-// 		}
 // 
 // 		//////////////////////////////////////////////////////////////////////////
 //    // Party invitation not allowed in event arena
-// 		if( g_pEventArenaGlobal->IsArenaChannel() )
-// 		{
-//       FLERROR_LOG( PROGRAM_NAME, _T( "Party invitation not allowed in event arena User: %s" ), pLeaderUser->GetName() );
-// 			return;
-// 		}
 // 		//////////////////////////////////////////////////////////////////////////
 // 
-// 		if( pLeaderUser->m_nDuel == 2 )
-// 		{			
-//       pLeaderUser->AddDefinedText( TID_GAME_PPVP_ADDPARTY, "" );  // Cannot invite during a party duel.
-// 		} 
-// 		else
-// 		{
-//       if( 0 < (CMover*)pUser->GetPartyId() )  // When a party already exists
-// 			{
-// 				pLeaderUser->AddPartyRequestCancel( uLeaderid, uMemberid, 1 );
-// 			}
-// 			else
-// 			{
-// 				if( pUser->IsAttackMode() )
-// 					pLeaderUser->AddDefinedText( TID_GAME_BATTLE_NOTPARTY, "" );
-// 				else
-// 					pUser->AddPartyRequest( pLeaderUser, pUser, bTroup );
-// 			}
-// 		}
-// 	}
-// 	else
-// 	{
-// 		if( IsValidObj( pLeaderUser ) )
-// 			pLeaderUser->AddPartyRequestCancel( uLeaderid, uMemberid, 4 );
-// 	}
 }
 
 void CDPSrvr::InviteCompany( FLWSUser* pUser, OBJID objid )
@@ -10509,60 +9619,27 @@ CCommonCtrl* CreateExpBox( FLWSUser* /*pUser*/ )
 {
 	return NULL;
 
-	//CWorld* pWorld = pUser->GetWorld();
 
-	//if( pWorld == NULL  )
-	//	return NULL;
 
 	/////////////////////////////////////////////////////////////////////////
 	//// If EXP is not deducted, do not drop!!!
-	//CMover* pMover = (CMover*)pUser;
 
-	//float fRate = 0.1f, fDecExp = 0.0f;
-	//BOOL  bPxpClear = FALSE, bLvDown = FALSE;
-	//int   nLevel	= pMover->GetLevel();	
-	//pMover->GetDieDecExp( nLevel, fRate, fDecExp, bPxpClear, bLvDown );
-	//if( fDecExp )
-	//{
-	//	pMover->GetDieDecExpRate( fDecExp, 0, FALSE );
-	//}
 
 	//// Do not create an EXP box when using a Scroll of Blessing...
 
-	//if( pMover->IsSMMode( SM_REVIVAL ) )
-	//	fDecExp = 0.0f;
 	///*
-	//if( pMover->GetExp1() == 0 )
-	//fDecExp = 0.0f;	
 	//*/	
-	//if( pMover->m_bLastPK || pMover->m_bGuildCombat || pMover->m_bLastDuelParty )  // EXP is never deducted...
-	//	fDecExp = 0.0f;			
 
-	//if( fDecExp == 0.0f )
-	//	return NULL;
 
-	//CCommonCtrl* pCtrl	= (CCommonCtrl*)CreateObj( D3DDEVICE, OT_CTRL, 46 );
 
-	//if( !pCtrl )
-	//	return NULL;
 	/////////////////////////////////////////////////////////////////////////
 
-	//pCtrl->m_CtrlElem.m_dwSet    = UA_PLAYER_ID;
-	//pCtrl->m_idExpPlayer = pUser->m_idPlayer;
 
-	//EXPINTEGER nDecExp = (EXPINTEGER)(prj.m_aExpCharacter[pUser->m_nLevel+1].nExp1 * fDecExp );  // Max EXP of current level * percent
 
-	//if( nDecExp > pMover->GetExp1() )
-	//	nDecExp = pMover->GetExp1();
 
-	//pCtrl->m_nExpBox     = (EXPINTEGER)(nDecExp * 0.3f);
-	//pCtrl->m_dwDelete    = timeGetTime() + MIN( 30 );
 
-	//pCtrl->SetPos( pUser->GetPos() );
 
-	//pUser->AddDefinedText(TID_GAME_EXPBOX_INFO_MSG, "" );
 	////pUser->AddChatText( TID_GAME_EXPBOX_INFO_MSG, "");
-	//return pCtrl;
 }
 
 void CDPSrvr::OnPetRelease( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
@@ -10741,9 +9818,6 @@ void CDPSrvr::OnMakePetFeed( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		{
 			//Feed making log: pMaterial is the feed material to be removed, itemElem.m_nItemNum is the amount of newly created feed
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "~";
-			//aLogItem.SendName = pUser->GetName();
-			//aLogItem.RecvName = "PET_FOOD_MATERIAL_REMOVE";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "~" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "PET_FOOD_MATERIAL_REMOVE" );
@@ -10752,7 +9826,6 @@ void CDPSrvr::OnMakePetFeed( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 			aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
 			OnLogItem( aLogItem, pMaterial, nNum );
 
-			//aLogItem.RecvName = "PET_FOOD_CREATE";
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "PET_FOOD_CREATE" );
 			OnLogItem( aLogItem, &itemElem, itemElem.m_nItemNum );
 
@@ -10995,9 +10068,6 @@ void CDPSrvr::OnLegendSkillStart( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 	{
 		//////////////////////////////////////////////////////////////////////////
 		LogItemInfo aLogItem;
-		//aLogItem.Action = "+";
-		//aLogItem.SendName = pUser->GetName();
-		//aLogItem.RecvName = "LEGENDSKILL_USE";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "LEGENDSKILL_USE" );
@@ -11214,7 +10284,6 @@ void CDPSrvr::OnQueryStopCollecting( CAr & /*ar*/, DPID dpidCache, DPID dpidUser
 
 void CDPSrvr::OnQueryGuildBankLogList( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	//	bool bMK = FALSE;
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) ) 
 	{
@@ -11261,10 +10330,7 @@ void CDPSrvr::OnHonorChangeReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 					
 	
 // Fame buff test
-//				pUser->AddBuff( BUFF_EQUIP, ITEM_INDEX( 10490, II_SYS_SYS_SCR_SCUD ), 1, 999999999, 0, BT_TICK );
 //				//pDest->AddBuff( BUFF_ITEM, (WORD)( pItemProp->dwID ), 0, dwSkillTime, 0, BT_TICK, pSrc->GetId() );
-//				PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 10490, II_SYS_SYS_SCR_SCUD ) );
-//				g_xApplyItemEffect->ApplyParameter( pUser, pUser, pItemProp, TRUE );
 				g_xWSUserManager->AddHonorTitleChange( pUser, nChange );
 			}
 		}
@@ -11272,7 +10338,6 @@ void CDPSrvr::OnHonorChangeReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 		{
 			pUser->m_nHonor = nChange;
 // Fame buff test
-//			pUser->RemoveBuff( BUFF_EQUIP, ITEM_INDEX( 10490, II_SYS_SYS_SCR_SCUD ) );
 			g_xWSUserManager->AddHonorTitleChange( pUser, nChange );
 		}
 	}
@@ -11352,7 +10417,6 @@ void CDPSrvr::OnSealCharReq( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE
 			return;
 		}
 		g_dpDBClient.SendQueryGetSealChar( pUser->m_idPlayer,pUser->m_playAccount.lpszAccount);
-		//		pUser->AddDefinedText( TID_GAME_SEALCHAR_NO_CHARSEND );
 	}
 }
 void CDPSrvr::OnSealCharConmReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
@@ -11445,7 +10509,6 @@ void CDPSrvr::OnSealCharConmReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		itemElemSend.m_nItemNum	= 1;
 		itemElemSend.SetSerialNumber();
 
-		//		lstrcpy( itemElemSend.m_szItemText, pUser->GetName() );
 		memcpy_s( itemElemSend.m_szItemText, sizeof( itemElemSend.m_szItemText ), pUser->GetName(), sizeof(itemElemSend.m_szItemText) );
 
 		itemElemSend.m_nRepairNumber	= static_cast< BYTE >( pUser->GetLevel() );//nlevel
@@ -11461,12 +10524,9 @@ void CDPSrvr::OnSealCharConmReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		itemElemSend.SetGeneralPiercingItemID( 3, static_cast<DWORD>( pUser->m_Stat.GetInt() ) );		//nINT
 
 		LogItemInfo aLogItem;
-		//aLogItem.RecvName = "SEALCHAR";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "SEALCHAR" );
 		g_dpDBClient.SendQueryPostMail( objidSend, 0, itemElemSend, 0, itemElemSend.GetProp()->szName, 	(char*)GETTEXT( TID_MMI_SEALCHARITEM ) );
 
-		//aLogItem.Action = "+";
-		//aLogItem.SendName = pUser->GetName();
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 
@@ -11476,7 +10536,6 @@ void CDPSrvr::OnSealCharConmReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 
 		PT_ITEM_SPEC pItemProp  = pItemElemtmp->GetProp();
 		g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemtmp, pItemProp );		
-		//		pItemElemtmp->UseItem();
 		OBJID       dwTmpObjId = pItemElemtmp->m_dwObjId;
 		pUser->RemoveItem( dwTmpObjId, 1 );
 
@@ -11485,10 +10544,6 @@ void CDPSrvr::OnSealCharConmReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 
 		g_dpDBClient.SendQueryGetSealCharConm( pUser->m_idPlayer);
 
-		//		pUser->UpdateItem( pItemElemtmp->m_dwObjId, UI_NUM, pItemElemtmp->m_nItemNum );
-		//		g_xWSUserManager->DestroyPlayer( pUser );
-		//		g_xWSUserManager->RemoveUser( pUser->m_dwSerial );
-		//		g_DPCoreClient.SendKillPlayer( pUser->m_idPlayer, pUser->m_idPlayer );
 		QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer ); // pUser->m_Snapshot.dpidUser holds the socket number.
 	}
 }
@@ -11616,16 +10671,9 @@ void	CDPSrvr::OnMoveItemOnPocket( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 			}
 
 			// If only part is taken
-// 			if( item.m_nItemNum < pItem->m_nItemNum )
-// 			{
-// 				item.SetSerialNumber();
-// 			}
 
 			// log
 			LogItemInfo	log;
-			//log.Action	= "m";
-			//log.SendName	= pUser->GetName();
-			//log.RecvName	= "OnMoveItemOnPocket";
 
 			FLStrcpy( log.Action, _countof( log.Action ), "m" );
 			FLStrcpy( log.SendName, _countof( log.SendName ), pUser->GetName() );
@@ -11691,9 +10739,6 @@ void	CDPSrvr::OnAvailPocket( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 					pUser->m_Pocket.SetAttribute( CPocketController::avail, nPocket, pItemProp->dwSkillTime );
 					// log
 					LogItemInfo	log;
-					//log.Action	= "u";
-					//log.SendName	= pUser->GetName();
-					//log.RecvName	= "OnAvailPocket";
 					FLStrcpy( log.Action, _countof( log.Action ), "u" );
 					FLStrcpy( log.SendName, _countof( log.SendName ), pUser->GetName() );
 					FLStrcpy( log.RecvName, _countof( log.RecvName ), "OnAvailPocket" );
@@ -11713,93 +10758,19 @@ void	CDPSrvr::OnAvailPocket( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 }
 
 // void	CDPSrvr::OnBlessednessCancel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
-// {
-// 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-// 	if( IsValidObj( pUser ) ) 
-// 	{
-// 		if( !CNpcChecker::GetInstance()->IsCloseNpc( MMI_BLESSING_CANCEL, pUser->GetWorld(), pUser->GetPos() ) )
-// 			return;
 // 
-// 		int nItem;
 // 		ar >> nItem;
-// 		FLItemElem* pItem	= (FLItemElem*)pUser->GetItemId( nItem );
-// 		if( IsUsableItem( pItem ) )
-// 		{
-// 			if( g_xRandomOptionProperty->GetRandomOptionKind( pItem ) == CRandomOptionProperty::eBlessing
 // 				&& g_xRandomOptionProperty->GetRandomOptionSize( pItem->GetRandomOptItemId() ) > 0 )
-// 			{
-// 				g_xRandomOptionProperty->InitializeRandomOption( pItem->GetRandomOptItemIdPtr() );
-// 				pUser->UpdateItemEx( (BYTE)( pItem->m_dwObjId ), UI_RANDOMOPTITEMID, pItem->GetRandomOptItemId() );
-// 				pUser->AddDiagText( prj.GetText( TID_GAME_BLESSEDNESS_CANCEL_INFO ) );
 // 				// log
 // 				LogItemInfo	log;
-// 				log.Action	= "r";
-// 				log.SendName	= pUser->GetName();
-// 				log.RecvName	= "OnBlessednessCancel";
-// 				log.WorldId		= pUser->GetWorld()->GetID();
-// 				log.Gold	= pUser->GetGold();
-// 				log.Gold2	= pUser->GetGold();
-// 				OnLogItem( log, pItem, 1 );
-// 			}
-// 			else
-// 			{
-// 				pUser->AddDefinedText( TID_GAME_BLESSEDNESS_CANCEL );	
-// 			}
-// 		}		
-// 	}
-// }
 
 // void	CDPSrvr::OnAwakening( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
-// {
-// 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-// 	if( IsValidObj( pUser ) ) 
-// 	{
-// 		if( !CNpcChecker::GetInstance()->IsCloseNpc( MMI_ITEM_AWAKENING, pUser->GetWorld(), pUser->GetPos() ) )
-// 			return;
 // 
-// 		const int	nCost	= 100000;
 // 		//		if( pUser->GetGold() < nCost )
-// 		if( pUser->CheckUserGold( nCost, false ) == false )
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "CheckUserGold - \tPenya:[%d]" ), nCost );
-// 			pUser->AddDefinedText( TID_GAME_LACKMONEY, "" );
-// 			return;
-// 		}
-// 		int	nItem;
 // 		ar >> nItem;
-// 		FLItemElem* pItem	= pUser->m_Inventory.GetAtId( nItem );
-// 		if( IsUsableItem( pItem ) )
-// 		{
-// 			int nRandomOptionKind	= g_xRandomOptionProperty->GetRandomOptionKind( pItem );
 // 
-// 			if( nRandomOptionKind != CRandomOptionProperty::eAwakening )
-// 			{
-// 				pUser->AddDefinedText( TID_GAME_INVALID_TARGET_ITEM );
-// 				return;
-// 			}
-// 			if( g_xRandomOptionProperty->GetRandomOptionSize( pItem->GetRandomOptItemId() ) > 0 )
-// 			{
-// 				pUser->AddDefinedText( TID_GAME_AWAKE_OR_BLESSEDNESS01 );
-// 				return;
-// 			}
-// 			g_xRandomOptionProperty->InitializeRandomOption( pItem->GetRandomOptItemIdPtr() );
-// 			g_xRandomOptionProperty->GenRandomOption( pItem->GetRandomOptItemIdPtr(), nRandomOptionKind, pItem->GetProp()->dwParts );
-// 			pUser->UpdateItemEx( (BYTE)( pItem->m_dwObjId ), UI_RANDOMOPTITEMID, pItem->GetRandomOptItemId() );
-// 			pUser->AddGold( -nCost );
-// 			pUser->AddDefinedText( TID_GAME_AWAKENING_SUCCESS );
 // 			// log
 // 			LogItemInfo	log;
-// 			log.Action	= "r";
-// 			log.SendName	= pUser->GetName();
-// 			log.RecvName	= "OnAwakening";
-// 			log.WorldId		= pUser->GetWorld()->GetID();
-// 			log.Gold	= pUser->GetGold() + nCost;
-// 			log.Gold2	= pUser->GetGold();
-// 			log.Gold_1	= -nCost;
-// 			OnLogItem( log, pItem, 1 );
-// 		}
-// 	}
-// }
 
 void	CDPSrvr::OnNPCBuff( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
@@ -11930,9 +10901,6 @@ void	CDPSrvr::OnQuePetResurrection( CAr & ar, DPID dpidCache, DPID dpidUser, LPB
 
 		// log
 		LogItemInfo	log;
-		//log.Action	= "x";
-		//log.SendName	= pUser->GetName();
-		//log.RecvName	= "OnQuePetResurrection";
 		FLStrcpy( log.Action, _countof( log.Action ), "x" );
 		FLStrcpy( log.SendName, _countof( log.SendName ), pUser->GetName() );
 		FLStrcpy( log.RecvName, _countof( log.RecvName ), "OnQuePetResurrection" );
@@ -12106,9 +11074,6 @@ void CDPSrvr::PutItemLog( FLWSUser* pUser, const char* szAction, const char* szC
 	}
 
 	LogItemInfo	log;
-	//log.Action		= szAction;
-	//log.SendName	= pUser->GetName();
-	//log.RecvName	= szContext;
 	FLStrcpy( log.Action, _countof( log.Action ), szAction );
 	FLStrcpy( log.SendName, _countof( log.SendName ), pUser->GetName() );
 	FLStrcpy( log.RecvName, _countof( log.RecvName ), szContext );
@@ -12133,14 +11098,10 @@ void CDPSrvr::PutPenyaLog( FLWSUser* pUser, const char* szAction, const char* sz
 
 	// Must be called after all results are processed
 	LogItemInfo	log;
-	//log.Action		= szAction;
-	//log.SendName	= pUser->GetName();
-	//log.RecvName	= szContext;
 	FLStrcpy( log.Action, _countof( log.Action ), szAction );
 	FLStrcpy( log.SendName, _countof( log.SendName ), pUser->GetName() );
 	FLStrcpy( log.RecvName, _countof( log.RecvName ), szContext );
 	log.WorldId		= pUser->GetWorld() ? pUser->GetWorld()->GetID() : WI_WORLD_NONE;	// chipi_090623 fix - For a buff that expired on first login, it comes in without a world.
-	//log.ItemName	= "SEED";
 	FLSPrintf( log.kLogItem.szItemName, _countof( log.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 	log.Gold		= pUser->GetGold() + nCost;
 	log.Gold2		= pUser->GetGold();
@@ -12340,7 +11301,6 @@ void CDPSrvr::OnTeleportToHeavenTower( CAr & ar, DPID dpidCache, DPID dpidUser, 
 		return;
 	}
 
-	//	if( pUser->GetGold() < nCost )
 	if( pUser->CheckUserGold( nCost, false ) == false )
 	{
 		pUser->AddDefinedText( TID_GAME_LACKMONEY );
@@ -12409,28 +11369,11 @@ void CDPSrvr::OnTutorialState( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, 
 
 // Pickup pet awakening cancel menu selection handler
 // void CDPSrvr::OnPickupPetAwakeningCancel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
-// {
-// 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-// 	if( !IsValidObj( pUser ) )
-// 		return;
-// 	if( !CNpcChecker::GetInstance()->IsCloseNpc( MMI_PET_AWAK_CANCEL, pUser->GetWorld(), pUser->GetPos() ) )
-// 		return;
 // 
-// 	DWORD dwItem;
 // 	ar >> dwItem;
-// 	FLItemElem* pItem	= (FLItemElem*)pUser->GetItemId( dwItem );
-// 	if( !IsUsableItem( pItem ) )
-// 		return;
 // 
-// 	if( DoUseItemTarget_InitializeRandomOption( pUser, pItem, CRandomOptionProperty::eEatPet,
 // 		TID_GAME_PICKUP_PET_AWAKENING_CANCEL_S001, TID_GAME_PICKUP_PET_AWAKENING_CANCEL_E001,
 // 		"k", "PPAC" ) )
-// 	{
-// 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
-// 		if( pUser->IsMode( TRANSPARENT_MODE ) == 0 )
-// 			g_xWSUserManager->AddCreateSfxObj( pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
-// 	}
-// }
 
 void CDPSrvr::OnDoUseItemInput( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 {
@@ -12943,7 +11886,6 @@ void CDPSrvr::OnReqGuildHouseInfoWnd( CAr & ar, DPID dpidCache, DPID dpidUser, L
 	if( IsValidObj( pUser ) == TRUE )
 	{
 		T_PACKET_GUILDHOUSE_INFO tGuildHouseInfo = { 0 };
-		//mem_set( &tGuildHouseInfo, 0, sizeof( tGuildHouseInfo ) );
 
 		ar.Read( (void*)&tGuildHouseInfo, sizeof( T_PACKET_GUILDHOUSE_INFO ) );
 
@@ -12957,7 +11899,6 @@ void CDPSrvr::OnReqGuildHouseCommentChange( CAr & ar, DPID dpidCache, DPID dpidU
 	if( IsValidObj( pUser ) == TRUE )
 	{
 		T_PACKET_GUILDHOUSE_INFO tGuildHouseInfo = { 0 };
-		//mem_set( &tGuildHouseInfo, 0, sizeof( tGuildHouseInfo ) );
 
 		ar.Read( (void*)&tGuildHouseInfo, sizeof( T_PACKET_GUILDHOUSE_INFO ) );
 
@@ -12977,7 +11918,6 @@ void	CDPSrvr::OnCouponNumber( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u
 	if( IsValidObj( pUser ) == TRUE )
 	{
 		T_PACKET_COUPON_NUMBER tCouponNumber = { 0 };
-		//mem_set( &tCouponNumber, 0, sizeof( tCouponNumber ) );
 		ar.Read( (void*)(&tCouponNumber), sizeof( T_PACKET_COUPON_NUMBER ) );
 
 		if( pUser->m_dwLastInputCouponNumberTick + 1000 > GetTickCount() )
@@ -13016,7 +11956,6 @@ void	CDPSrvr::OnReqItemLinkInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 	if( IsValidObj( pUser ) == TRUE )
 	{
 		T_PACKET_ITEM_LINK tItemLink = { 0 };
-		//mem_set( &tItemLink, 0, sizeof( tItemLink ) );
 
 		ar.Read( (void*)(&tItemLink), sizeof( T_PACKET_ITEM_LINK ) );
 
@@ -13053,7 +11992,6 @@ void	CDPSrvr::OnReqExtractOper( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE,
 		}
 
 		T_PACKET_OPER_EXTRACT tOperExtract = { 0 };
-		//mem_set( &tOperExtract, 0, sizeof( tOperExtract ) );
 
 		ar.Read( (void*)&tOperExtract, sizeof( T_PACKET_OPER_EXTRACT ) );
 
@@ -13102,7 +12040,6 @@ void	CDPSrvr::OnReqCreateOper( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, 
 		}
 
 		T_PACKET_OPER_CREATE tOperCreate = { 0 };
-		//mem_set( &tOperCreate, 0, sizeof( tOperCreate ) );
 
 		ar.Read( (void*)&tOperCreate, sizeof( T_PACKET_OPER_CREATE ) );
 
@@ -13134,7 +12071,6 @@ void	CDPSrvr::OnReqCreateCid( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u
 		}
 
 		T_PACKET_CID_CREATE tCidCreate = { 0 };
-		//mem_set( &tCidCreate, 0, sizeof( tCidCreate ) );
 
 		ar.Read( (void*)&tCidCreate, sizeof( T_PACKET_CID_CREATE ) );
 
@@ -13166,7 +12102,6 @@ void	CDPSrvr::OnReqUpgradeCidPiece( CAr & ar, DPID dpidCache, DPID dpidUser, LPB
 		}
 
 		T_PACKET_CIDPIECE_UPGRADE tCidPieceUpgrade = { 0 };
-		//mem_set( &tCidPieceUpgrade, 0, sizeof( tCidPieceUpgrade ) );
 
 		ar.Read( (void*)&tCidPieceUpgrade, sizeof( T_PACKET_CIDPIECE_UPGRADE ) );
 
@@ -13198,7 +12133,6 @@ void	CDPSrvr::OnReqCreateOperCid( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 		}
 
 		T_PACKET_OPERCID_CREATE tOperCidCreate = { 0 };
-		//mem_set( &tOperCidCreate, 0, sizeof( tOperCidCreate ) );
 
 		ar.Read( (void*)&tOperCidCreate, sizeof( T_PACKET_OPERCID_CREATE ) );
 
@@ -13275,8 +12209,6 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 	T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_REQ req;
 	ar.Read( &req, sizeof( req ) );
 
-	//	if( req.nItemCount <= 0 )
-	//		return;
 
 	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) == FALSE )
@@ -13317,7 +12249,6 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 	}
 
 	if( pContribution->IsComplete() == TRUE )
-		//if( pGlobalEndCondition->IsComplete( pContribution->m_dwID ) == TRUE )
 	{
 		pUser->AddDefinedText( TID_MMI_COOPERATION_DONATION03 );
 		pUser->AddCooperativeContributions_Contribute( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK::ALREADY_COMPLETE );
@@ -13327,7 +12258,6 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 	const BOOL bRet			= pGlobalEndCondition->Contribute( *pUser );
 	if( bRet == FALSE )
 	{
-		//pUser->AddDefinedText( TID_MMI_COOPERATION_DONATION04 );
 		pUser->AddCooperativeContributions_Contribute( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK::NOT_ENOUGH );
 		return;
 	}
@@ -13340,46 +12270,22 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 
 
 	// Actual donation
-	//if( pUser->TryRemoveNotUsingItem( req.dwItemID, pGlobalEndCondition->GetContributionUnit() ) == FALSE )
-	//{
-	//	pUser->AddCooperativeContributions_Contribute( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK::NOT_ENOUGH );
-	//	return;
-	//}
-	//  COOPERATIVE_CONTRIBUTIONS().Query_ContributeItem( pUser->GetId(), pContribution->m_dwID, req.dwItemID, pGlobalEndCondition->GetContributionUnit() );  //Send after returning from db
 
 }
 
 
 //
 //void	CDPSrvr::OnCooperativeContributions_ContributeItemReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
-//{
-//	using namespace nsCooperativeContributions;
 //
 //	T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ITEM_REQ req;
-//	ar.Read( &req, sizeof( req ) );
 //
 ////	if( req.nItemCount <= 0 )
 ////		return;
 //
-//	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
-//	if( IsValidObj( pUser ) == FALSE )
-//		return;
 //
-//	CMover * pNPC	= prj.GetMover( req.dwObjidNPC );
-//	if( IsValidObj( pNPC ) == FALSE )
-//		return;
 //
-//	if( pUser->IsRangeObj( pNPC->GetPos(), MAX_LEN_MOVER_MENU ) == FALSE )
-//		return;
 //
-//	LPCHARACTER pCharacter	= prj.GetCharacter( pNPC->m_szCharacterKey );
-//	if( pCharacter == NULL )
-//		return;
 //
-//	const DWORD dwContributionID		= pCharacter->m_dwContributionID;
-//	FLContribution * pContribution		= COOPERATIVE_CONTRIBUTIONS().FindContribution( dwContributionID );
-//	if( pContribution == NULL )
-//		return;
 //
 //  ////If there are multiple conditions or none
 //	//if( pContribution->IsValid_EndCondition() == false )
@@ -13388,71 +12294,32 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 //	//	return;
 //	//}
 //	
-//	IGlobalEndCondition * pGlobalEndCondition = pContribution->GetGlobalEndCondition( CONTRIBUTION_ITEM, req.dwItemID );
-//	if( pGlobalEndCondition == NULL )
-//		return;
 //
-//	if( pContribution->IsBeginCondition( *pUser ) == FALSE )
-//	{
 //		pUser->AddCooperativeContributions_ContributeItem( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ITEM_ACK::INVALID_BEGIN_CONDITION
 //			, pContribution->m_dwID, req.dwItemID, 0 );
-//		return;
-//	}
 //
-//	if( pContribution->IsEventPeriod() == FALSE )
-//	{
 //		pUser->AddCooperativeContributions_ContributeItem( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ITEM_ACK::INVALID_PERIOD
 //			, pContribution->m_dwID, req.dwItemID, 0 );
-//		return;
-//	}
 //
-//	if( pGlobalEndCondition->IsComplete( pContribution->m_dwID ) == TRUE )
-//	{
 //		pUser->AddCooperativeContributions_ContributeItem( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ITEM_ACK::ALREADY_COMPLETE
 //			, pContribution->m_dwID, req.dwItemID, 0 );
-//		return;
-//	}
 //
 // Actual donation
-//	if( pUser->TryRemoveNotUsingItem( req.dwItemID, pGlobalEndCondition->GetContributionUnit() ) == FALSE )
-//	{
 //		pUser->AddCooperativeContributions_ContributeItem( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ITEM_ACK::NOT_ENOUGH
 //			, pContribution->m_dwID, req.dwItemID, 0 );
-//		return;
-//	}
 //	
-//  COOPERATIVE_CONTRIBUTIONS().Query_ContributeItem( pUser->GetId(), pContribution->m_dwID, req.dwItemID, pGlobalEndCondition->GetContributionUnit() );  //Send after returning from db
-//}
 //
 //void	CDPSrvr::OnCooperativeContributions_ContributeGoldReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
-//{
-//	using namespace nsCooperativeContributions;
 //
 //	T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_GOLD_REQ req;
-//	ar.Read( &req, sizeof( req ) );
 //
 //	//if( req.nGoldCount <= 0 )
 //	//	return;
 //	//
-//	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
-//	if( IsValidObj( pUser ) == FALSE )
-//		return;
 //
-//	CMover * pNPC	= prj.GetMover( req.dwObjidNPC );
-//	if( IsValidObj( pNPC ) == FALSE )
-//		return;
 //
-//	if( pUser->IsRangeObj( pNPC->GetPos(), MAX_LEN_MOVER_MENU ) == FALSE )
-//		return;
 //
-//	LPCHARACTER pCharacter	= prj.GetCharacter( pNPC->m_szCharacterKey );
-//	if( pCharacter == NULL )
-//		return;
 //
-//	const DWORD dwContributionID		= pCharacter->m_dwContributionID;
-//	FLContribution * pContribution = COOPERATIVE_CONTRIBUTIONS().FindContribution( dwContributionID );
-//	if( pContribution == NULL )
-//		return;
 //
 //  ////If there are multiple conditions or none
 //	//if( pContribution->IsValid_EndCondition() == false )
@@ -13462,39 +12329,13 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 //	//}
 //
 //Error if there is no condition
-//	IGlobalEndCondition * pGlobalEndCondition = pContribution->GetGlobalEndCondition( CONTRIBUTION_GOLD, 0 );
-//	if( pGlobalEndCondition == NULL )
-//		return;
 //
-//	if( pContribution->IsBeginCondition( *pUser ) == FALSE )
-//	{
-//		pUser->AddCooperativeContributions_ContributeGold( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_GOLD_ACK::INVALID_BEGIN_CONDITION, pContribution->m_dwID, 0 );
-//		return;
-//	}
 //
-//	if( pContribution->IsEventPeriod() == FALSE )
-//	{
-//		pUser->AddCooperativeContributions_ContributeGold( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_GOLD_ACK::INVALID_PERIOD, pContribution->m_dwID, 0 );
-//		return;
-//	}
 //
-//	if( pGlobalEndCondition->IsComplete( pContribution->m_dwID ) == TRUE )
-//	{
-//		pUser->AddCooperativeContributions_ContributeGold( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_GOLD_ACK::ALREADY_COMPLETE, pContribution->m_dwID, 0 );
-//		return;
-//	}
 //
 // Actual donation
-//	if( pUser->GetGold() < static_cast< int >( pGlobalEndCondition->GetContributionUnit() ) )
-//	{
-//		pUser->AddCooperativeContributions_ContributeGold( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_GOLD_ACK::NOT_ENOUGH, pContribution->m_dwID, 0 );
-//		return;
-//	}
 //
-//	pUser->AddGold( -( int )pGlobalEndCondition->GetContributionUnit() );
 //	
-//  COOPERATIVE_CONTRIBUTIONS().Query_ContributeGold( pUser->GetId(), pContribution->m_dwID, pGlobalEndCondition->GetContributionUnit() );  //Send donation info after returning from DB.
-//}
 
 void CDPSrvr::OnCooperativeContributions_GetRanking( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 {
@@ -13563,19 +12404,11 @@ void CDPSrvr::OnColosseum_Enter( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		return;
 	}
 	////Whether party leader.
-	//if( pParty->IsLeader( pUser->m_idPlayer ) == FALSE )
-	//	return;
 
-	//if( req.bGuild == TRUE && pParty->IsGuildParty() == FALSE )  //Whether guild party.
-	//{
-	//	pUser->AddColosseum_Enter( T_PACKET_COLOSSEUM_ENTER_ACK::RST_FAIL );
 	//  //@@@@@  Not a guild party.
-	//	return;
-	//}
 
 
 	//Automatically checked whether it is a party.
-//	BOOL DoEnter			= FALSE;
 	const DWORD dwDungeonID = nPartyID;
 
 	DWORD dwGuildID			= 0;
@@ -13594,13 +12427,6 @@ void CDPSrvr::OnColosseum_Enter( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 	}
 
 	//const DWORD dwGuildID	= ( req.bGuild == TRUE ) ? pUser->GetGuild()
-	//CMover * pLeader		= pParty->GetLeader();
-	//if( IsValidObj( pLeader ) == FALSE )
-	//{
-	//	pUser->AddColosseum_Enter( T_PACKET_COLOSSEUM_ENTER_ACK::RST_FAIL );
-	//	pUser->AddDefinedText( TID_COLOSSEUM_NOTENTERTIME01 );
-	//	return;
-	//}
 	//
 	//const DWORD 
 
@@ -13666,8 +12492,6 @@ void CDPSrvr::OnColosseum_Leave( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 	if( pParty == NULL )
 		return;
 	//Whether party leader.
-	//if( pParty->IsLeader( pUser->m_idPlayer ) == FALSE )
-	//	return;
 
 	const DWORD dwDungeonID = nPartyID;
 	//Automatically checked whether it is a party.
@@ -13884,7 +12708,6 @@ void CDPSrvr::OnColosseum_RankingInfo( CAr & /*ar*/, DPID dpidCache, DPID dpidUs
 	T_W2DB_PACKET_COLOSSEUM_GET_RANKING_INFO query;
 	query.idPlayer			= pUser->m_idPlayer;
 	query.dwWorldID			= WI_WORLD_COLOSSEUM;
-	//query.eDungeonLevel		= eDungeonLevel;
 
 	BEFORESENDDUAL( send, PACKETTYPE_COLOSSEUM_GET_RANKING_INFO, DPID_UNKNOWN, DPID_UNKNOWN );
 	send.Write( &query, sizeof( query ) );
@@ -13892,154 +12715,59 @@ void CDPSrvr::OnColosseum_RankingInfo( CAr & /*ar*/, DPID dpidCache, DPID dpidUs
 
 
 	//#ifdef _DEBUG
-	//	{
-	//		using namespace nsConsignmentSale;
-	//		static int i = 0;
-	//
-	//		const int maxi = 7;
 	//
 	//
 	//
-	//		if( ( i % maxi ) == 0 )
-	//		{
-	//			for( int c = 0, j = 0; c < 900100; ++j )
-	//			{
-	//				FLItemElem* pItem		= pUser->m_Inventory.GetAtId( j % pUser->m_Inventory.GetMax() );
-	//				if( pItem == NULL )
-	//				{ 
-	//					continue;
-	//				}
 	//
-	//				PT_ITEM_SPEC pSpec		= pItem->GetProp();
+	//
 	//
 	//        //        2. Send it.
 	//				FLPacketWDB_RegistReq kReqDB;
-	//				kReqDB.m_uPlayerID			= pUser->m_idPlayer;
-	//				kReqDB.m_nPrice				= ::xRand() % 1000 + 100;
-	//				kReqDB.m_nOnePrice			= kReqDB.m_nPrice / pItem->m_nItemNum;
 	//
-	//				FLStrcpy( kReqDB.m_szItemName, _countof( kReqDB.m_szItemName ), pSpec->szName );
-	//				FLStrcpy( kReqDB.m_szPlayerName, _countof( kReqDB.m_szPlayerName ), pUser->GetName() );
 	//
-	//				kReqDB.m_dwItemType1		= pSpec->dwMainCategory;	//@@@@@@@@@@@@@@@@@@
-	//				kReqDB.m_dwItemType2		= pSpec->dwSubCategory;//@@@@@@@@@@@@@@@@@@
-	//				kReqDB.m_dwGrade			= pSpec->dwItemGrade;	//@@@@@@@@@@@@@@@@@@
-	//				kReqDB.m_nLimitLevel		= pSpec->nLimitLevel;	
-	//				kReqDB.m_uRemainHour		= 24 * 7;//@@@@@@@@@@@@@@@@@@
-	//				kReqDB.m_kItemElem			= *pItem;
 	//
-	//				g_dpDBClient.SendPacket( &kReqDB );
-	//				++c;
-	//			}
 	//
 	//			/*FLPacket_RegistReq req;
-	//			req.m_dwItemObjID		= 0;
-	//			req.m_nItemCount		= 1;
-	//			req.m_nItemCost		= 200;
 	//
 	//			CAr ar;
-	//			req.Serialize( ar );
 	//			u_long size;
-	//			LPBYTE buff		= 	ar.GetBuffer( &size ) +  sizeof(DWORD);
-	//			CAr ar2( buff, size );
 	//			OnConsignmentSale_RegistReq( ar2, dpidCache, dpidUser, 0, 0 );*/
-	//		}
 	//
-	//		if( ( i % maxi ) == 1 )
-	//		{
 	//			FLPacket_CancelRegistedReq req;
-	//			req.m_u64SaleSRL		= 0;
 	//
 	//			CAr ar;
-	//			req.Serialize( ar );
 	//			u_long size;
-	//			LPBYTE buff		= 	ar.GetBuffer( &size ) +  sizeof(DWORD);
-	//			CAr ar2( buff, size );
-	//			OnConsignmentSale_CancelRegistedReq( ar2, dpidCache, dpidUser, 0, 0 );
-	//		}
 	//
-	//		if( ( i % maxi ) == 2 )
-	//		{
 	//			FLPacket_RegistedInfoListReq req;
 	//
 	//			CAr ar;
-	//			req.Serialize( ar );
 	//			u_long size;
-	//			LPBYTE buff		= 	ar.GetBuffer( &size ) +  sizeof(DWORD);
-	//			CAr ar2( buff, size );
-	//			OnConsignmentSale_RegistedInfoListReq( ar2, dpidCache, dpidUser, 0, 0 );
-	//		}
 	//
-	//		if( ( i % maxi ) == 3 )
-	//		{
 	//			FLPacket_BuyItemReq req;
-	//			req.m_u64SaleSRL		= 0;
 	//
 	//			CAr ar;
-	//			req.Serialize( ar );
 	//			u_long size;
-	//			LPBYTE buff		= 	ar.GetBuffer( &size ) +  sizeof(DWORD);
-	//			CAr ar2( buff, size );
-	//			OnConsignmentSale_BuyItemReq( ar2, dpidCache, dpidUser, 0, 0 );
-	//		}
 	//
-	//		if( ( i % maxi ) == 4 )
-	//		{
 	//			FLPacket_CollectSaleGoldReq req;
-	//			req.m_u64SaleGoldSRL		= 0;
 	//
 	//			CAr ar;
-	//			req.Serialize( ar );
 	//			u_long size;
-	//			LPBYTE buff		= 	ar.GetBuffer( &size ) +  sizeof(DWORD);
-	//			CAr ar2( buff, size );
-	//			OnConsignmentSale_CollectSaleGoldReq( ar2, dpidCache, dpidUser, 0, 0 );
-	//		}
 	//
-	//		if( ( i % maxi ) == 5 )
-	//		{
 	//			FLPacket_SearchReq req;
-	//			req.m_eOrderingOption	= FLPacketWDB_SearchReq::E_ONE_PRICE;
-	//			req.m_bASC				= TRUE;
-	//			req.m_dwPage				= 2;
-	//			req.m_arrGrade[ 0 ]		= ITEM_GRADE_NONE;
-	//			req.m_arrGrade[ 1 ]		= ITEM_GRADE_NONE;
-	//			req.m_arrGrade[ 2 ]		= ITEM_GRADE_NONE;
-	//			req.m_arrGrade[ 3 ]		= ITEM_GRADE_NONE;
-	//			req.m_nLimitLevelMin		= 0;
-	//			req.m_nLimitLevelMax		= 100;
 	//
-	//			req.m_dwItemType1		= TYPE1_NONE;
-	//			req.m_dwItemType2		= TYPE2_NONE;
 	//
-	//			req.m_szSearchName[0]	= '\0';
-	//			req.m_bSearchBySameName	= FALSE;
 	//
 	//			CAr ar;
-	//			req.Serialize( ar );
 	//			u_long size;
-	//			LPBYTE buff		= 	ar.GetBuffer( &size ) +  sizeof(DWORD);
-	//			CAr ar2( buff, size );
 	//
-	//			OnConsignmentSale_SearchReq( ar2, dpidCache, dpidUser, 0, 0 );
-	//		}
 	//
-	//		if( ( i % maxi ) == 6 )
-	//		{
 	//			FLPacket_SaleGoldInfoListReq req;
 	//
 	//			CAr ar;
-	//			req.Serialize( ar );
 	//			u_long size;
-	//			LPBYTE buff		= 	ar.GetBuffer( &size ) +  sizeof(DWORD);
-	//			CAr ar2( buff, size );
-	//			OnConsignmentSale_SaleGoldInfoListReq( ar2, dpidCache, dpidUser, 0, 0 );
-	//		}
 	//
 	//
-	//		++i;
 	//
-	//	}
 	//#endif //_DEBUG
 
 }
@@ -14062,15 +12790,10 @@ void CDPSrvr::OnConsignmentSale_UserInfoReq( CAr & ar, DPID dpidCache, DPID dpid
 
 
 	//FLSnapshot_UserInfoAck ack;
-	//ack.m_dwDefaultRegistCount		= CONSIGNMENT_SALE_SPEC().m().nDefaultRegistLimit;
-	//ack.m_dwDefaultRegistCountMax	= pUser->m_kConsignmentSaleData.nDefaultRegistCount;
-	//ack.m_dwExtendRegistCount		= pUser->m_kConsignmentSaleData.nItemRegistCount;
-	//ack.m_dwExtendRegistCountMax	= FLConsignmentSale::GetExtendRegistCountMax( *pUser );
 
 
 
 
-	//pUser->AddPacket( &ack );
 	FLPacketWDB_GetRegistedCountReq kReqDB;
 	kReqDB.m_uPlayerID		= pUser->m_idPlayer;
 
@@ -14107,44 +12830,13 @@ void CDPSrvr::OnConsignmentSale_RegistReq( CAr & ar, DPID dpidCache, DPID dpidUs
 	}
 
 	////1. 
-	//FLItemElem* pItem		= pUser->m_Inventory.GetAtId( kReq.m_dwItemObjID );
-	//if( pItem == NULL )
-	//	return;
 
-	//if( pItem->IsOwnState() == TRUE || IsUsableItem( pItem ) == FALSE )
-	//{
-	//	pUser->AddDefinedText( TID_MMI_TRADESYSTEM_ITEMREGISTERERROR01 );
-	//	return;
-	//}
 
-	//if( pUser->IsUsing( pItem ) == TRUE )
-	//{
-	//	pUser->AddDefinedText( TID_MMI_TRADESYSTEM_ITEMRESEARCH01 );
-	//	return;
-	//}
 
-	//PT_ITEM_SPEC pSpec		= pItem->GetProp();
-	//if( pSpec == NULL )
-	//{
-	//	FLERROR_LOG( PROGRAM_NAME, "[ INVALID ITEM(%u) ]", pItem->m_dwItemId );
-	//	return;
-	//}
 
-	//if( pSpec->bCanTrade == FALSE )
-	//{
-	//	pUser->AddDefinedText( TID_MMI_TRADESYSTEM_ITEMREGISTERERROR01, "\"%s\"", ( pSpec->szName[ 0 ] == '\0' ) ? "no item" : pSpec->szName );
 	//	FLSnapshot_RegistAck ack;
-	//	ack.m_eResult		= FLSnapshot_RegistAck::E_OVERFLOW;
-	//	return;
-	//}
 
-	//if( pItem->m_nItemNum < kReq.m_nItemCount )
-	//{
-	//	pUser->AddDefinedText( TID_MMI_TRADESYSTEM_ITEMREGISTERERROR02 );
 	//	FLSnapshot_RegistAck ack;
-	//	ack.m_eResult		= FLSnapshot_RegistAck::E_OVERFLOW;
-	//	return;
-	//}
 
 	FLPacketWDB_CheckRegistedCountReq kReqDB;
 	kReqDB.m_uPlayerID		= pUser->m_idPlayer;
@@ -14175,7 +12867,6 @@ void CDPSrvr::OnConsignmentSale_CancelRegistedReq( CAr & ar, DPID dpidCache, DPI
 	kReq.Deserialize( ar );
 
 	FLPacketWDB_CancelRegistedReq kReqDB;
-	//static_cast< FLPacket_CancelRegistedReq >( kReqDB )= kReq;
 	kReqDB.m_uPlayerID		= pUser->m_idPlayer;
 	kReqDB.m_u64SaleSRL		= kReq.m_u64SaleSRL;
 
@@ -14203,7 +12894,6 @@ void CDPSrvr::OnConsignmentSale_RegistedInfoListReq( CAr & ar, DPID dpidCache, D
 	kReq.Deserialize( ar );
 
 	FLPacketWDB_RegistedInfoListReq kReqDB;
-	//static_cast< FLPacket_RegistedInfoListReq >( kReqDB )= kReq;
 	kReqDB.m_uPlayerID		= pUser->m_idPlayer;
 
 	g_dpDBClient.SendPacket( dpidCache, dpidUser, &kReqDB );
@@ -14227,11 +12917,8 @@ void CDPSrvr::OnConsignmentSale_BuyItemReq( CAr & ar, DPID dpidCache, DPID dpidU
 	kReqDB.m_uPlayerID		= pUser->m_idPlayer;
 	kReqDB.m_u64SaleSRL		= kReq.m_u64SaleSRL;
 	//FLPacketWDB_BuyItemReq kReqDB;
-	//static_cast< FLPacket_BuyItemReq >( kReqDB )= kReq;
-	//kReqDB.m_uPlayerID		= pUser->m_idPlayer;
 
 	//FLItemElem kItemElem;
-	//PutItemLog( pUser, "1", "ConsignementSale BuyStart", kItemElem, 0 );
 
 	g_dpDBClient.SendPacket( dpidCache, dpidUser, &kReqDB );
 }
@@ -14251,7 +12938,6 @@ void CDPSrvr::OnConsignmentSale_CollectSaleGoldReq( CAr & ar, DPID dpidCache, DP
 	kReq.Deserialize( ar );
 
 	FLPacketWDB_CollectSaleGoldReq kReqDB;
-	//static_cast< FLPacket_CollectSaleGoldReq >( kReqDB )= kReq;
 	kReqDB.m_uPlayerID		= pUser->m_idPlayer;
 	FLStrcpy( kReqDB.m_szPlayerName, _countof( kReqDB.m_szPlayerName ), pUser->GetName() );
 	kReqDB.m_u64SaleGoldSRL = kReq.m_u64SaleGoldSRL;
@@ -14283,7 +12969,6 @@ void CDPSrvr::OnConsignmentSale_SearchReq( CAr & ar, DPID dpidCache, DPID dpidUs
 	kReq.Deserialize( ar );
 
 	FLPacketWDB_SearchReq kReqDB;
-	//static_cast< FLPacket_SearchReq >( kReqDB )= kReq;
 	kReqDB.m_uPlayerID		= pUser->m_idPlayer;
 
 	kReqDB.m_eOrderingOption	= kReq.m_eOrderingOption;	
@@ -14326,7 +13011,6 @@ void CDPSrvr::OnConsignmentSale_SaleGoldInfoListReq( CAr & ar, DPID dpidCache, D
 	kReq.Deserialize( ar );
 
 	FLPacketWDB_SaleGoldInfoListReq kReqDB;
-	//static_cast< FLPacket_SaleGoldInfoListReq >( kReqDB )= kReq;
 	kReqDB.m_uPlayerID		= pUser->m_idPlayer;
 	FLStrcpy( kReqDB.m_szPlayerName, _countof( kReqDB.m_szPlayerName ), pUser->GetName() );
 
@@ -14358,19 +13042,9 @@ void	CDPSrvr::OnConsignmentSale_CalcTaxReq( CAr & ar, DPID dpidCache, DPID dpidU
 
 
 //void CDPSrvr::OnXTrapCommandResponse( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
-//{
-//	if( FLXTrap_Server::GetInstance().IsActive() == FALSE )
-//		return;
 //
-//	FLWSUser * pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-//	if( IsValidObj( pUser ) == FALSE )
-//		return;
 //
-//	char recvBuffer[ XTRAP_SETINFO_PACKETBUFF_SIZE ] = { 0 };
-//	ar.Read( recvBuffer, sizeof( recvBuffer ) );
 //
-//	FLXTrap_Server::GetInstance().Response( pUser->m_XTrapSession, recvBuffer );
-//}
 
 
 /////////////////////////////////////////////////////////////////////////

@@ -89,14 +89,12 @@ BOOL CWndGuildName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		if( nLength < 3 || nLength > 32 )
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0011) ) );
-			//				g_WndMng.OpenMessageBox( _T( "Enter a name of 3 to 16 characters." ) );
 			return TRUE;
 		}
 		else
 		if( isdigit2( c ) && !IsDBCSLeadByte( strGuild.GetAt( 0 ) ) )
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0012) ) );
-			//				g_WndMng.OpenMessageBox( _T( "The first character of the name cannot be a digit." ) );
 			return TRUE;
 		}
 		else
@@ -232,14 +230,12 @@ BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			if( nLength < nMinLen || nLength > nMaxLen )
 			{
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0011_01) ) );
-//				g_WndMng.OpenMessageBox( _T( "Enter a name of 3 to 16 characters." ) );
 				return TRUE;
 			}
 			else
 			if( IsDBCSLeadByte( c ) == FALSE && isdigit2( c ) ) 
 			{
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0012) ) );
-//				g_WndMng.OpenMessageBox( _T( "The first character of the name cannot be a digit." ) );
 				return TRUE;
 			}
 			else
@@ -277,7 +273,6 @@ BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 				)
 			{
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0020) ) );
-				//				g_WndMng.OpenMessageBox( _T( "This name cannot be used" ) );
 				return TRUE;
 			}
 			CGuild* pGuild = g_pPlayer->GetGuild();
@@ -302,7 +297,6 @@ BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 	else if( nID == WIDC_CANCEL )
 	{
 		Destroy();
-		//		g_WndMng.OpenMessageBox( _T( "You must set the Advanced Party name." ) );
 	}
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 }

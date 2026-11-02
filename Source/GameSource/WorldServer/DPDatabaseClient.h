@@ -319,14 +319,11 @@ public:
 
 	// Cooperative donation
 private:
-	//void	OnCooperativeContributions_ContributionInfo( CAr & ar, DPID, DPID );
 	void	OnCooperativeContributions_Contribute( CAr & ar, DPID, DPID );
 	void	OnCooperativeContributions_GetRanking( CAr & ar, DPID, DPID );
 	void	OnCooperativeContributions_GetContributed( CAr & ar, DPID, DPID );
 	BOOL	cooperativeContributions_SetContributedAndTryReward( const DWORD dwContributionID, const DWORD dwContirbutedCount );
-//	void	OnCooperativeContributions_TryRewardItem( CAr & ar, DPID, DPID );
 	void	OnCooperativeContributions_TryWriteItemRewardInfo( CAr & ar, DPID, DPID );
-	//void	OnCooperativeContributions_RewardItem( CAr & ar, DPID, DPID );
 	// Cooperative donation
 
 	//Colosseum

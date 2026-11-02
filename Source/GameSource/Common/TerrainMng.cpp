@@ -127,7 +127,6 @@ BOOL CTerrainMng::LoadScript( LPCTSTR lpszFileName )
 			if( nBrace == 0 )
 				continue;
 		}
-		//i = _ttoi( scanner.token );
 		scanner.GetToken(); // { or filename
 
 		if( *scanner.token == '{' )

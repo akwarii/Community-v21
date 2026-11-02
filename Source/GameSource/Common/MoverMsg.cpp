@@ -73,8 +73,6 @@ void CMover::SetDestObj( OBJID objid, float fRange, BOOL bSend )
 	m_oaCmd = OBJACT_NONE;		// If only this is called without going through the CMD_ series, release the Cmd.
 #endif // Client
 
-//	if( IsPlayer() )
-//		FLTRACE_LOG( PROGRAM_NAME, _T( "SetDestObj %08x" ), objid );
 }
 
 //
@@ -170,7 +168,6 @@ FLOAT	CMover::GetAttackRange( DWORD dwAttackRange )
 int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType )
 {
 	m_oaCmd = OBJACT_NONE;
-	//FLTRACE_LOG( PROGRAM_NAME, _T( "CMD_SetUseSkill( " ) );
 	if( m_pActMover->IsFly() )	return 0;				// Skill use prohibited while flying.
 	if( m_pActMover->IsActAttack() )	return 0;
 	if( m_pActMover->IsActJump() )	return 0;			// Prohibited while jumping.
@@ -390,31 +387,26 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 	{
 	case EXT_SELFCHGPARAMET:	// Type used on the caster itself
 		idTarget = GetId();		// Set the target to oneself.
-		//SetDestObj( idTarget, fArrivalRange, TRUE );		// Set idTarget as the move target. << why is this needed? -.-?
 		bSetDestObj = true;
 		break;
 	case EXT_MAGICATKSHOT:
 	case EXT_MAGICATK:			// Attack the target with magic from a distance
 	case EXT_MAGICSHOT:
 		if( idTarget == NULL_ID )	return 0;			// Fail if there is no target or it is invalid.
-		//SetDestObj( idTarget, fArrivalRange, TRUE );		// Set idTarget as the move target. The approach range is the fArrivalRange value..
 		bSetDestObj = true;
 		break;
 	case EXT_ANOTHERWITH:		// Cast on myself or another person
 		if( idTarget == NULL_ID )	// If no target is selected
 			idTarget = GetId();		// Target oneself
-		//SetDestObj( idTarget, fArrivalRange, TRUE );		// Set idTarget as the move target.
 		bSetDestObj = true;
 		break;
 	case EXT_AROUNDATK:			// Target the enemies around me.
 		idTarget = GetId();		// Set the target to oneself.
-		//SetDestObj( idTarget, fArrivalRange, TRUE );		// Set idTarget as the move target.
 		bSetDestObj = true;
 		break;
 	case EXT_OBJCHGPARAMET:		// Use on others
 	default:	// Otherwise, close in on all.
 		if( idTarget == NULL_ID )	return 0;			// Fail if there is no target or it is invalid.
-		//SetDestObj( idTarget, fArrivalRange, TRUE );		// Set idTarget as the move target.
 		bSetDestObj = true;
 		break;
 	}
@@ -461,7 +453,6 @@ void	CMover::CMD_SetMeleeAttack( OBJID idTarget, FLOAT fRange )
 		return;
 
 	SetDestObj( idTarget, fRange, TRUE );		// Set idTarget as the move target.
-//	g_xWSUserManager->AddMoverSetDestObj( this, idTarget, fRange );
 #endif // WORLDSERVER
 }
 

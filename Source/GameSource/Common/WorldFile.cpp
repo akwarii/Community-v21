@@ -243,7 +243,6 @@ BOOL CWorld::OpenWorld( LPCTSTR lpszFileName, BOOL bDir )
 	m_apWaterHeight = new WATERHEIGHT[ NUM_PATCHES_PER_SIDE * m_nLandWidth * NUM_PATCHES_PER_SIDE * m_nLandHeight ];
 	memset( m_apWaterHeight, 0, sizeof( WATERHEIGHT) * NUM_PATCHES_PER_SIDE * m_nLandWidth * NUM_PATCHES_PER_SIDE * m_nLandHeight );
 
-	//FLINFO_LOG( PROGRAM_NAME, _T( "[ MAP WIDTH WidthMAX(%d) HeightMAX(%d) ]" ), s_nLandWidthMax, s_nLandHeightMax );
 	
 #else	// __WORLDSERVER
 	m_apLand = new CLandscape * [ m_nLandWidth * m_nLandHeight ];
@@ -315,7 +314,6 @@ BOOL CWorld::LoadObject()
 		if( pObj->GetType() == OT_MOVER )
 		{
 			pObj->InitMotion( ((CMover *)pObj)->m_dwMotion );
-//			FLERROR_LOG( "CHARACTER_POS", "%s\t( \"%s\", %d, %4.0f, %4.0f );\t%4.0f", strLandName, static_cast<CMover*>(pObj)->m_szCharacterKey, m_dwWorldID, vPos.x, vPos.z, vPos.y );
 		}
 		pObj->UpdateLocalMatrix();
 		
@@ -887,8 +885,6 @@ BOOL CWorld::ReadWorld( const CRect & /*rcLandscape*/ )
 					pBkgnd	= ReadObj( &f );
 					vPos	= pBkgnd->GetPos();
 
-				//	vPos.x	+= x * LANDREALSCALE;
-				//	vPos.z	+= y * LANDREALSCALE;
 
 					vPos.x	+= x * MAP_SIZE * m_iMPU;
 					vPos.z	+= y * MAP_SIZE * m_iMPU;
@@ -914,7 +910,6 @@ BOOL CWorld::ReadWorld( const CRect & /*rcLandscape*/ )
 					{
 						if( pBkgnd->m_pModel && TRUE == pBkgnd->m_pModel->IsHaveCollObj() )
 						{
-//							pBkgnd->InitMotion( pBkgnd->m_dwMotion );
 							pBkgnd->SetWorld( this );
 							InsertObjLink( pBkgnd );
 							m_vecBackground.push_back( pBkgnd );
@@ -971,7 +966,6 @@ BOOL CWorld::ReadWorld( D3DXVECTOR3 vPos, BOOL bEraseOldLand  )
 				if( pLand == NULL )
 				{
 					//! gmpbigsun : pLand has already been allocated; why was it not deleted;;;
-					// delete pLand;
 
 					strLandTemp.Format( "%s%s%02d-%02d.lnd", m_szFilePath, strLandName, j , i );
 					pLand = new CLandscape;
@@ -1188,12 +1182,7 @@ BOOL CWorld::IsUsableDYO( CObj* pObj )
 
 // 			// don't load designer & artist in taiwan & japan
 // 			// Excluded in Japan and Taiwan
-// 			if( g_xFlyffConfig->GetMainLanguage() == LANG_TWN || g_xFlyffConfig->GetMainLanguage() == LANG_HK )// || g_xFlyffConfig->GetMainLanguage() == LANG_JAP )
-// 			{
-// 				if( _stricmp( pCharacter->m_szKey, "MaFl_HairShop" ) == 0
 // 					|| _stricmp( pCharacter->m_szKey, "MaFl_FaceOff" ) == 0 )
-// 					return FALSE;
-// 			}
 
 			// 13th Rainbow Race - display only on the channel in progress...
 			if( _stricmp( pCharacter->m_szKey, "MaFl_RainbowStart" ) == 0 )
@@ -1227,9 +1216,6 @@ BOOL CWorld::IsUsableDYO2( LPCHARACTER pCharacter )
 #ifdef __LAYER_1021
 BOOL CWorld::CreateLayer( int nLayer )
 {
-//	FLASSERT( IsExpandable() );
-//	if( !IsExpandable() )
-//		return FALSE;
 	FLASSERT( nLayer != 0 );
 	if( nLayer == 0 )
 		return FALSE;
@@ -1279,7 +1265,6 @@ BOOL CWorld::HasNoObj_Add( int nLayer )
 BOOL CWorld::HasNobody_Replace( int nLayer )
 {
 	return g_WorldMng.HasNobody_Replace( GetID(), nLayer );
-//	return TRUE;
 }
 
 BOOL CWorld::IsLayerPlayer( CObj* pObj, int nLayer )
@@ -1307,7 +1292,6 @@ void CWorld::DriveOut( int nLayer )
 					}
 					else if( GuildHouseMng->IsGuildHouse( GetID() ) )
 					{
-						//pUser->REPLACE( g_uIdofMulti, WI_WORLD_MADRIGAL, pUser->m_vMarkingPos, REPLACE_FORCE, nDefaultLayer );
 						Invalidate( nLayer, FALSE );
 						break;
 					}

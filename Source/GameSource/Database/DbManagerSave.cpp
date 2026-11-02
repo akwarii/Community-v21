@@ -30,26 +30,14 @@ extern	FLMyTrace			g_MyTrace;
 
 
 // void CDbManager::SavePlayer( CQuery *qry, CQuery* pQueryLog, CMover* pMover, char* szQuery, size_t cchQuery )
-// {
-// 	szQuery[0] = '\0';
 // 
 // 	///////// actMover
-// 	char cActMover[50] = {0,};
-// 	FLSPrintf( cActMover, _countof( cActMover ), "%d,%d", pMover->m_pActMover->m_dwState, pMover->m_pActMover->m_dwStateFlag );
 // 
 // 	///////// Skill
-// 	char JobSkill[1024] = {0,};
-// 	char LicenseSkill[1024] = {0,};			
 // 	
 // 	///////// JobLv
-// 	char JobLv[500] = {0,};
-// 	SaveJobLv( pMover, JobLv, _countof( JobLv ) );
 // 	
 // 	///////// Quest
-// 	char QuestCnt[3072]	= { 0, };
-// 	char m_aCompleteQuest[3072] = { 0, };	// 1024 -> 3072
-// 	char CheckedQuest[100] = {0, };
-// 	SaveQuest( pMover, QuestCnt, _countof( QuestCnt ), m_aCompleteQuest, _countof( m_aCompleteQuest ), CheckedQuest, _countof( CheckedQuest ) );
 // 
 // 	///////// Inventory
 // //  	ItemContainerStruct	icsBank[3];
@@ -57,45 +45,21 @@ extern	FLMyTrace			g_MyTrace;
 // //  		SaveBank( pMover, &pMover->m_Bank[k], &icsBank[k] );
 // 
 // 	///////// Equipment
-// 	char Equipment[500] = {0,};
-// 	SaveEquipment( pMover, Equipment, _countof( Equipment ) );
 // 
 // 	///////// CardCube	
-// 	char Card[2]	= "$";
-// 	char sCardIndex[2]	= "$";
-// 	char sCardObjIndex[2]	= "$";
-// 	char Cube[2]	= "$";
-// 	char sCubeIndex[2]	= "$";
-// 	char sCubeObjIndex[2]	= "$";
 // 	
 // 	///////// TaskBar
-// 	char AppletTaskBar[MAX_APPLETTASKBAR] = { 0, }; 
-// 	char ItemTaskBar[MAX_ITEMTASKBAR] = { 0, };  
-// 	char SkillTaskBar[1024] = { 0, };
-// 	SaveTaskBar( pMover, AppletTaskBar, _countof( AppletTaskBar ), ItemTaskBar, _countof( ItemTaskBar ), SkillTaskBar, _countof( SkillTaskBar ) );
 // 
 // 	///////// SM commercial items
-// 	char szSMTime[3072] = { 0, };
-// 	SaveSMCode( pMover, szSMTime, _countof( szSMTime ) );
 // 
-// 	char szSkillInfluence[7500] = { 0, };
-// 	SaveSkillInfluence( pMover, szSkillInfluence, _countof( szSkillInfluence ) );
 // 
-// 	PutExpLog( pQueryLog, pMover, ( pMover->m_dwPeriodicTick == 0 ? 'O': 'P' ) );
 // 
 // 	// BEGIN110520
-// 	const BYTE byProgramDataSlot = GET_PLAYER_SLOT( pMover->m_nDBDataSlot );
-// 	if( byProgramDataSlot < 0 || byProgramDataSlot >= MAX_CHARACTER_SLOT )
-// 	{
-// 		FLERROR_LOG( PROGRAM_NAME, _T( "SavePlayer(%s) - Slot Invalid:[%d]" ), pMover->m_szName, byProgramDataSlot );
-// 		return;
-// 	}
 // 	// END110520
 // 
 // 	//////////////////////////////////////////////////////////////////////////
 // 	// BEGIN110119
 // 
-// 	T_CHARACTER_STR_INFO tCharacter( *pMover, "C1" );
 // 
 // // 	// 1
 // // 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "C1" );
@@ -238,103 +202,27 @@ extern	FLMyTrace			g_MyTrace;
 // // 	tCharacter.dwCampusId		=	pMover->GetCampusId();
 // 
 // 
-// 	if( DBQryCharacter( qry, &tCharacter ) == false )
-// 	{
-// 		return;
-// 	}
 // 
-// 	if( qry->Fetch() )
-// 	{
-// 		int nError = qry->GetInt( "fError" );
-// 		if( nError != 1 )
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "SavePlayer(%s) - fError:%d" ), pMover->m_szName, nError );
-// 			return;
-// 		}
-// 	}
 // 
-// 	SaveHonor( qry, pMover->m_idPlayer, pMover->m_aHonorTitle, szQuery, cchQuery );
 // 
 // #ifdef __SKILL_0205
-// 	SaveSkill( qry, pMover->m_idPlayer, pMover->m_aJobSkill, pMover->m_abUpdateSkill, szQuery, cchQuery );
 // #else	// __SKILL_0205
-// 	SaveSkill( qry, pMover->m_idPlayer, pMover->m_aJobSkill, szQuery );
 // #endif	// __SKILL_0205
 // 
-// 	SaveInventory( pMover, qry );
 // 
-// 	for( int nCharacterSlot = 0; nCharacterSlot < MAX_CHARACTER_SLOT; ++nCharacterSlot )
-// 	{
-// 		u_long uPlayerId = pMover->m_idPlayerBank[ nCharacterSlot ];
-// 		if( uPlayerId != NULL_PLAYER_ID )
-// 		{
 // 			// BEGIN110520
-// 			const int nDBDataSlot = nCharacterSlot + ( GET_PLAYER_PAGE( pMover->m_nDBDataSlot ) * MAX_CHARACTER_SLOT );
 // 			
-// 			SaveCharacterBank( pMover, qry, uPlayerId , nDBDataSlot );
 // 			// END110520
-// 		}
-// 	}
 // 
-// 	for( int nPocket = 0; nPocket < MAX_CHARACTER_POCKET; ++nPocket )
-// 	{
-// 		SaveCharacterPocket( pMover, qry, nPocket );
-// 	}
 // 
 // 	// Save another character's bank
-// 	for( int i = 0; i < MAX_CHARACTER_SLOT; ++i )
-// 	{
-// 		if( pMover->m_idPlayerBank[i] != 0 && i != byProgramDataSlot )
-// 		{
-// 			ADDBANK_QUERYINFO info( "U1" );
-// 			info.idPlayer		= pMover->m_idPlayerBank[i];
-// 			info.dwGoldBank		= pMover->m_dwGoldBank[i];
 // 
-// 			DBQryAddBankSave( szQuery, cchQuery, info );
-// 			{
-// 				qry->BindParameterVarChar( SQL_PARAM_INPUT,  4290,		"$" );
-// 				qry->BindParameterVarChar( SQL_PARAM_INPUT,  215,		"$" );
-// 				qry->BindParameterVarChar( SQL_PARAM_INPUT,  215,		"$" );
-// 				qry->BindParameterInt( SQL_PARAM_INPUT,  	&info.dwGoldBank );
-// 				qry->BindParameterVarChar( SQL_PARAM_INPUT,  2000,		"$" );
-// 				qry->BindParameterVarChar( SQL_PARAM_INPUT,  7800,		"$" );
-// 				qry->BindParameterVarChar( SQL_PARAM_INPUT,  2689,		"$" );
-// 			}
 // 
-// 			if( FALSE == qry->Exec( szQuery ) )
-// 			{
-// 				return;
-// 			}
-// 		}
-// 	}
 // 
-// 	for( int nPocket = 0; nPocket < MAX_CHARACTER_POCKET; ++nPocket )
-// 	{
 // 		PocketParam	p;
-// 		p.idPlayer			= pMover->m_idPlayer;
-// 		p.bExpired			= pMover->m_Pocket.IsExpired( nPocket );
-// 		p.tExpirationDate	= pMover->m_Pocket.GetExpirationDate( nPocket );
 // 
 // 
-// 		MakeQueryPocket( szQuery, cchQuery, p );
-// 		{
-// 			qry->BindParameterInt( SQL_PARAM_INPUT, &nPocket );
-// 			qry->BindParameterVarChar( SQL_PARAM_INPUT, 4290,	 	"$" );
-// 			qry->BindParameterVarChar( SQL_PARAM_INPUT, 215,		 	"$" );
-// 			qry->BindParameterVarChar( SQL_PARAM_INPUT, 215,		 	"$" );
-// 			qry->BindParameterVarChar( SQL_PARAM_INPUT, 2000,	 	"$" );
-// 			qry->BindParameterVarChar( SQL_PARAM_INPUT, 7800,	 	"$" );
-// 			qry->BindParameterVarChar( SQL_PARAM_INPUT, 2689,	 	"$" );
-// 			qry->BindParameterInt( SQL_PARAM_INPUT, &p.bExpired );
-// 			qry->BindParameterInt( SQL_PARAM_INPUT, &p.tExpirationDate );
-// 		}
 // 
-// 		if( !qry->Exec( szQuery ) )
-// 		{
-// 			return;
-// 		}
-// 	}
-// }
 
 void	CDbManager::SaveHonor( CQuery *qry, u_long uidPlayer, int * aHonor, char* szQuery, size_t cchQuery )
 {
@@ -424,8 +312,6 @@ void CDbManager::SaveSkill( CQuery *qry, u_long uidPlayer, LPSKILL aJobSkill, ch
 	for( int i = 0 ; i < MAX_SKILL_JOB ; i++)
 	{
 #ifdef __SKILL_0205
-// 		if( abUpdateSkill[i] == 0 )
-// 			continue;
 #endif	// __SKILL_0205
 		FLSPrintf( szQuery, cchQuery,
 			"uspLearnSkill @serverindex='%02d',@pPlayerID='%07d',@pSkillID=%d,@pSkillLv=%d,@pSkillPosition=%d",
@@ -435,7 +321,6 @@ void CDbManager::SaveSkill( CQuery *qry, u_long uidPlayer, LPSKILL aJobSkill, ch
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 			return;
-//			continue;
 		}
 	}
 }
@@ -489,68 +374,10 @@ void CDbManager::SaveQuest( CMover* pMover, char* szQuestCnt, size_t cchQuestCnt
 }
 
 // void	CDbManager::SavePocket( CMover* pMover, PPocketStruct pPocketStruct )
-// {
-// 	for( int nPocket = 0; nPocket < MAX_POCKET; nPocket++ )
-// 	{
 // 		ItemStruct is;
-// 		BOOL	bExt	= FALSE;
-// 		BOOL	bPiercing	= FALSE;
-// 		BOOL	bPet	= FALSE;
-// 		char sIndex[10]		= { 0,};
-// 		char sObjIndex[16]		= { 0,};
-// 		CPocket* pPocket	= pMover->m_Pocket.GetPocket( nPocket );
-// 		if( pPocket )
-// 		{
-// 			for( DWORD i = 0; i < pPocket->GetMax(); i++ )
-// 			{
-// 				SaveOneItem( pPocket->GetAtId( i ), &is );
-// 				FLStrncat( pPocketStruct[nPocket].szItem, _countof( pPocketStruct[nPocket].szItem ), is.szItem, _countof(is.szItem) );
-// 				FLStrncat( pPocketStruct[nPocket].szExt, _countof( pPocketStruct[nPocket].szExt ), is.szExt, _countof(is.szExt) );
-// 				FLStrncat( pPocketStruct[nPocket].szPiercing, _countof( pPocketStruct[nPocket].szPiercing ), is.szPiercing, _countof(is.szPiercing) );
-// 				FLSPrintf( sIndex, _countof( sIndex ), "%d/", pPocket->m_apIndex[i] );
-// 				FLStrncat( pPocketStruct[nPocket].szIndex, _countof( pPocketStruct[nPocket].szIndex ), sIndex, _countof(sIndex) );
-// 				FLSPrintf( sObjIndex, _countof( sObjIndex ), "%d/", pPocket->m_apItem[i].m_dwObjIndex );
-// 				FLStrcat( pPocketStruct[nPocket].szObjIndex, _countof( pPocketStruct[nPocket].szObjIndex ), sObjIndex );
-// 				FLStrncat( pPocketStruct[nPocket].szPet, _countof( pPocketStruct[nPocket].szPet ), is.szPet, _countof(is.szPet) );
-// 				if( pPocket->m_apItem[i].m_bCharged || 0 < pPocket->m_apItem[i].m_dwKeepTime || 0 != pPocket->m_apItem[i].GetRandomOptItemId() )
-// 					bExt	= TRUE;
-// 				if( pPocket->m_apItem[i].IsPiercedItem() )
-// 					bPiercing	= TRUE;
-// 				if( pPocket->m_apItem[i].m_pPet )
-// 					bPet	= TRUE;
-// 			}
-// 			FLStrncat( pPocketStruct[nPocket].szItem, _countof( pPocketStruct[nPocket].szItem ), NullStr, _countof(NullStr) );
-// 			FLStrncat( pPocketStruct[nPocket].szIndex, _countof( pPocketStruct[nPocket].szIndex ), NullStr, _countof(NullStr) );
-// 			FLStrcat( pPocketStruct[nPocket].szObjIndex, _countof( pPocketStruct[nPocket].szObjIndex ), NullStr );
-// 			if( bExt == FALSE )
-// 				*pPocketStruct[nPocket].szExt	= '\0';
-// 			if( bPiercing == FALSE )
-// 				*pPocketStruct[nPocket].szPiercing	= '\0';
-// 			if( bPet == FALSE )
-// 				*pPocketStruct[nPocket].szPet	= '\0';
-// 			FLStrcat( pPocketStruct[nPocket].szExt, _countof( pPocketStruct[nPocket].szExt ), NullStr );
-// 			FLStrcat( pPocketStruct[nPocket].szPiercing, _countof( pPocketStruct[nPocket].szPiercing ), NullStr );
-// 			FLStrcat( pPocketStruct[nPocket].szPet, _countof( pPocketStruct[nPocket].szPet ), NullStr );
-// 			pPocketStruct[nPocket].bExpired		= pPocket->IsExpired();
-// 			pPocketStruct[nPocket].tExpirationDate	= pPocket->GetExpirationDate();
 // 
 // 			//////////////////////////////////////////////////////////////////////////
-// 			SaveSerialNumberStatus( pPocketStruct[nPocket].szItem, _countof( pPocketStruct[nPocket].szItem ), pPocket->GetAllocedSerialNumber() );
 // 			//////////////////////////////////////////////////////////////////////////
-// 		}
-// 		else
-// 		{
-// 			FLStrcpy( pPocketStruct[nPocket].szItem, _countof( pPocketStruct[nPocket].szItem ), NullStr ); 
-// 			FLStrcpy( pPocketStruct[nPocket].szIndex, _countof( pPocketStruct[nPocket].szIndex ), NullStr ); 
-// 			FLStrcpy( pPocketStruct[nPocket].szObjIndex, _countof( pPocketStruct[nPocket].szObjIndex ), NullStr ); 
-// 			FLStrcpy( pPocketStruct[nPocket].szExt, _countof( pPocketStruct[nPocket].szExt ), NullStr ); 
-// 			FLStrcpy( pPocketStruct[nPocket].szPiercing, _countof( pPocketStruct[nPocket].szPiercing ), NullStr ); 
-// 			FLStrcpy( pPocketStruct[nPocket].szPet, _countof( pPocketStruct[nPocket].szPet ), NullStr ); 
-// 			pPocketStruct[nPocket].bExpired		= TRUE;
-// 			pPocketStruct[nPocket].tExpirationDate	= 0;
-// 		}
-// 	}
-// }
 
 void CDbManager::SaveEquipment( CMover* pMover, char* szEquipment, size_t cchEquipmen )
 {
@@ -564,94 +391,20 @@ void CDbManager::SaveEquipment( CMover* pMover, char* szEquipment, size_t cchEqu
 }
 
 // void CDbManager::SaveBank( CMover* pMover, CItemContainer<FLItemElem  >* pPlayerBank, ItemContainerStruct * pItemContainerStruct )
-// {
 // 	ItemStruct	is;
-// 	char Onem_apIndex[10] = {0,};
-// 	char sPerObjIndex[16]	= { 0, };
-// 	BOOL bExtBank = FALSE;
-// 	BOOL bPirecingBank = FALSE;
 // 
-// 	BOOL	bPet	= FALSE;
 // 
-// 	for( DWORD ch = 0; ch < pPlayerBank->GetMax(); ch++ )	// 0-504
-// 	{	
-// 		SaveOneItem( &pPlayerBank->m_apItem[ch], &is );
-// 		FLStrncat( pItemContainerStruct->szItem, _countof( pItemContainerStruct->szItem ), is.szItem, _countof(is.szItem) );
-// 		FLStrncat( pItemContainerStruct->szExt, _countof( pItemContainerStruct->szExt ), is.szExt, _countof(is.szExt) );
-// 		FLStrncat( pItemContainerStruct->szPiercing, _countof( pItemContainerStruct->szPiercing ), is.szPiercing, _countof(is.szPiercing) );
-// 		FLSPrintf( Onem_apIndex, _countof( Onem_apIndex ), "%d/", pPlayerBank->m_apIndex[ch]);
-// 		FLStrncat( pItemContainerStruct->szIndex, _countof( pItemContainerStruct->szIndex ), Onem_apIndex, _countof(Onem_apIndex) );
-// 		FLSPrintf( sPerObjIndex, _countof( sPerObjIndex ), "%d/", pPlayerBank->m_apItem[ch].m_dwObjIndex );
-// 		FLStrcat( pItemContainerStruct->szObjIndex, _countof( pItemContainerStruct->szObjIndex ), sPerObjIndex );
-// 		FLStrncat( pItemContainerStruct->szPet, _countof( pItemContainerStruct->szPet ), is.szPet, _countof(is.szPet) );
-// 		if( pPlayerBank->m_apItem[ch].m_bCharged || 0 < pPlayerBank->m_apItem[ch].m_dwKeepTime || 0 != pPlayerBank->m_apItem[ch].GetRandomOptItemId() )
-// 			bExtBank = TRUE;
-// 		if( pPlayerBank->m_apItem[ch].IsPiercedItem() )
-// 			bPirecingBank = TRUE;
-// 		if( pPlayerBank->m_apItem[ch].m_pPet )
-// 			bPet	= TRUE;
-// 	}
-// 	FLStrncat( pItemContainerStruct->szItem, _countof( pItemContainerStruct->szItem ), NullStr, _countof(NullStr) );
-// 	FLStrncat( pItemContainerStruct->szIndex, _countof( pItemContainerStruct->szIndex ), NullStr, _countof(NullStr) );
-// 	FLStrcat( pItemContainerStruct->szObjIndex, _countof( pItemContainerStruct->szObjIndex ), NullStr );
-// 	if( bExtBank == FALSE )
-// 		*pItemContainerStruct->szExt	= '\0';
-// 	if( bPirecingBank == FALSE )
-// 		*pItemContainerStruct->szPiercing	= '\0';
-// 	if( bPet == FALSE )
-// 		*pItemContainerStruct->szPet	= '\0';
-// 	FLStrcat( pItemContainerStruct->szExt, _countof( pItemContainerStruct->szExt ), NullStr );
-// 	FLStrcat( pItemContainerStruct->szPiercing, _countof( pItemContainerStruct->szPiercing ), NullStr );
-// 	FLStrcat( pItemContainerStruct->szPet, _countof( pItemContainerStruct->szPet ), NullStr );
 // 
 // 	//////////////////////////////////////////////////////////////////////////
-// 	SaveSerialNumberStatus( pItemContainerStruct->szItem, _countof( pItemContainerStruct->szItem ), pPlayerBank->GetAllocedSerialNumber() );
 // 	//////////////////////////////////////////////////////////////////////////
-// }
 
 // void CDbManager::SaveGuildBank( CItemContainer<FLItemElem>*  pGuildBank, PItemContainerStruct pItemContainerStruct )
-// {
 // 	ItemStruct is;
-// 	char Onem_apIndex[10] = {0,};
-// 	char sPerObjIndex[16]	= { 0, };
-// 	BOOL bExtBank = FALSE;
-// 	BOOL bPirecingBank = FALSE;
-// 	BOOL bPet	= FALSE;
 // 
-// 	for( DWORD ch = 0; ch < pGuildBank->GetMax(); ch++ )	// 0-504
-// 	{	
-// 		SaveOneItem( &pGuildBank->m_apItem[ch], &is );
-// 		FLStrncat( pItemContainerStruct->szItem, _countof( pItemContainerStruct->szItem ), is.szItem, _countof(is.szItem) );
-// 		FLStrncat( pItemContainerStruct->szExt, _countof( pItemContainerStruct->szExt ), is.szExt, _countof(is.szExt) );
-// 		FLStrncat( pItemContainerStruct->szPiercing, _countof( pItemContainerStruct->szPiercing ), is.szPiercing, _countof(is.szPiercing) );
-// 		FLSPrintf( Onem_apIndex, _countof( Onem_apIndex ), "%d/", pGuildBank->m_apIndex[ch]);
-// 		FLStrncat( pItemContainerStruct->szIndex, _countof( pItemContainerStruct->szIndex ), Onem_apIndex, _countof(Onem_apIndex) );
-// 		FLSPrintf( sPerObjIndex, _countof( sPerObjIndex ), "%d/", pGuildBank->m_apItem[ch].m_dwObjIndex );
-// 		FLStrcat( pItemContainerStruct->szObjIndex, _countof( pItemContainerStruct->szObjIndex ), sPerObjIndex );
-// 		FLStrncat( pItemContainerStruct->szPet, _countof( pItemContainerStruct->szPet ), is.szPet, _countof(is.szPet) );
 // 
-// 		if( pGuildBank->m_apItem[ch].m_bCharged || 0 < pGuildBank->m_apItem[ch].m_dwKeepTime || 0 != pGuildBank->m_apItem[ch].GetRandomOptItemId() )
-// 			bExtBank = TRUE;
-// 		if( pGuildBank->m_apItem[ch].IsPiercedItem() )
-// 			bPirecingBank = TRUE;
-// 		if( pGuildBank->m_apItem[ch].m_pPet )
-// 			bPet	= TRUE;
-// 	}
-// 	FLStrncat( pItemContainerStruct->szItem, _countof( pItemContainerStruct->szItem ), NullStr, _countof(NullStr) );
-// 	FLStrncat( pItemContainerStruct->szIndex, _countof( pItemContainerStruct->szIndex ), NullStr, _countof(NullStr));
-// 	FLStrcat( pItemContainerStruct->szObjIndex, _countof( pItemContainerStruct->szObjIndex ), NullStr );
-// 	if( bExtBank == FALSE )
-// 		*pItemContainerStruct->szExt	= '\0';
-// 	if( bPirecingBank == FALSE )
-// 		*pItemContainerStruct->szPiercing	= '\0';
-// 	FLStrcat( pItemContainerStruct->szExt, _countof( pItemContainerStruct->szExt ), NullStr );
-// 	FLStrcat( pItemContainerStruct->szPiercing, _countof( pItemContainerStruct->szPiercing ), NullStr );
-// 	FLStrcat( pItemContainerStruct->szPet, _countof( pItemContainerStruct->szPet ), NullStr );
 // 
 // 	//////////////////////////////////////////////////////////////////////////
-// 	SaveSerialNumberStatus( pItemContainerStruct->szItem, _countof( pItemContainerStruct->szItem ), pGuildBank->GetAllocedSerialNumber() );
 // 	//////////////////////////////////////////////////////////////////////////
-// }
 
 void CDbManager::SaveTaskBar( CMover* pMover, char* szAppletTaskBar, size_t cchAppletTaskBar, char* szItemTaskBar, size_t cchItemTaskBar, char* szSkillTaskBar, size_t cchSkillTaskBar )
 {
@@ -814,19 +567,12 @@ void CDbManager::SavePlayTime( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 	T_CHARACTER_STR_INFO tCharacter( Mover, "U3" );
 	tCharacter.nPlayerSlot	= static_cast<int>( dwTime );
 
-// 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "U3" );
-// 	tCharacter.dwPlayerId = idPlayer;
-// 	tCharacter.nPlayerSlot = dwTime;
 
 	if( DBQryCharacter( qry, &tCharacter ) == false )
 	{
 		return;
 	}
 	
-// 	if( FALSE == qry->Exec( szQuery ) )
-// 	{
-// 		WriteLog( "%s, %d\t%s\r\n\t%s", __FILE__, __LINE__, szQuery, lpDbOverlappedPlus->AccountInfo.szPlayer );
-// 	}
 
 	// END110119
 	//////////////////////////////////////////////////////////////////////////
@@ -843,12 +589,7 @@ void CDbManager::MakeQueryPocket( char* szQuery, size_t cchQuery, const PocketPa
 }
 
 // void CDbManager::SaveOneItem( FLItemElem* pItemElem, PItemStruct pItemStruct )
-// {
-// 	char szPiercing[32]		= {0,};
 // 
-// 	if( pItemElem != NULL && pItemElem->IsEmpty() == FALSE )
-// 	{
-// 		if( pItemElem->m_dwItemId == ITEM_INDEX( 26476, II_SYS_SYS_SCR_SEALCHARACTER ) )
 // 			FLSPrintf( pItemStruct->szItem, _countof( pItemStruct->szItem ), "%d,%d,%d,%d,,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d/",	//17
 // 					pItemElem->m_dwObjId, pItemElem->m_dwItemId,
 // 					0, 0, 
@@ -860,7 +601,6 @@ void CDbManager::MakeQueryPocket( char* szQuery, size_t cchQuery, const PocketPa
 //   					pItemElem->m_idGuild,
 // 					pItemElem->m_nResistSMItemId
 // 				);
-// 		else
 // 			FLSPrintf( pItemStruct->szItem, _countof( pItemStruct->szItem ), "%d,%d,%d,%d,%s,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d/",	//17
 // 					pItemElem->m_dwObjId, pItemElem->m_dwItemId,
 // 					0, 0, pItemElem->m_szItemText,
@@ -881,76 +621,16 @@ void CDbManager::MakeQueryPocket( char* szQuery, size_t cchQuery, const PocketPa
 // 			);
 // 
 // 		// piercing
-// 		PT_ITEM_SPEC itemProp = g_xSpecManager->GetSpecItem( pItemElem->m_dwItemId );
-// 		if( itemProp && itemProp->IsUltimate() )
-// 		{
-// 			FLSPrintf( pItemStruct->szPiercing, _countof( pItemStruct->szPiercing ), "%d", pItemElem->GetUltimatePiercingSize() );
-// 			for( int nPirecing = 0 ; nPirecing < pItemElem->GetUltimatePiercingSize(); ++nPirecing )
-// 			{
-// 				FLSPrintf( szPiercing, _countof( szPiercing ), ",%d", pItemElem->GetUltimatePiercingItemID( nPirecing ) );
-// 				FLStrncat( pItemStruct->szPiercing, _countof( pItemStruct->szPiercing ), szPiercing, _countof(szPiercing) );
-// 			}
-// 			if( pItemElem->GetGeneralPiercingSize() > 0 )
-// 			{
-// 				FLSPrintf( szPiercing, _countof( szPiercing ), ",%d", pItemElem->GetGeneralPiercingSize() );
-// 				FLStrncat( pItemStruct->szPiercing, _countof( pItemStruct->szPiercing ), szPiercing, _countof(szPiercing) );
-// 			}
-// 		}
-// 		else
-// 			FLSPrintf( pItemStruct->szPiercing, _countof( pItemStruct->szPiercing ), "%d", pItemElem->GetGeneralPiercingSize() );
 // 
-// 		for( int nPirecing = 0 ; nPirecing < pItemElem->GetGeneralPiercingSize(); ++nPirecing )
-// 		{
-// 			FLSPrintf( szPiercing, _countof( szPiercing ), ",%d", pItemElem->GetGeneralPiercingItemID( nPirecing ) );
-// 			FLStrncat( pItemStruct->szPiercing, _countof( pItemStruct->szPiercing ), szPiercing, _countof(szPiercing) );
-// 		}
 // 
-// 		if( pItemElem->IsVisPet() )
-// 		{
-// 			for( int nPirecing = 0; nPirecing < pItemElem->GetGeneralPiercingSize(); ++nPirecing )
-// 			{
-// 				FLSPrintf( szPiercing, _countof( szPiercing ), ",%d", pItemElem->GetVisPetPiercingItemKeepTime( nPirecing ) );
-// 				FLStrncat( pItemStruct->szPiercing, _countof( pItemStruct->szPiercing ), szPiercing, _countof(szPiercing) );
-// 			}
-// 		}
 // 
-// 		FLStrcat( pItemStruct->szPiercing, _countof( pItemStruct->szPiercing ), "/" );
 // 
 // 		// pet
-// 		if( pItemElem->m_pPet )
-// 		{
 // 			FLSPrintf( pItemStruct->szPet, _countof( pItemStruct->szPet ), "1,%d,%d,%d,%d,%d", 
 // 				pItemElem->m_pPet->GetKind(), pItemElem->m_pPet->GetLevel(),
 // 				pItemElem->m_pPet->GetExp(), pItemElem->m_pPet->GetEnergy(),
-// 				pItemElem->m_pPet->GetLife() );
-// 			for( int i = PL_D; i <= pItemElem->m_pPet->GetLevel(); i++ )
-// 			{
-// 				char szAvailLevel[16]	= { 0,};
-// 				FLSPrintf( szAvailLevel, _countof( szAvailLevel ), ",%d", pItemElem->m_pPet->GetAvailLevel( i ) );
-// 				FLStrcat( pItemStruct->szPet, _countof( pItemStruct->szPet ), szAvailLevel );
-// 			}
 // 
-// 			char szTemp[MAX_PET_NAME_FMT+1]		= { 0,};
-// 			char szFmt[MAX_PET_NAME_FMT]	= { 0,};
-// 			SetDBFormatStr( szFmt, MAX_PET_NAME_FMT, pItemElem->m_pPet->GetName() );
-// 			FLSPrintf( szTemp, _countof( szTemp ), ",%s", szFmt );
-// 			FLStrcat( pItemStruct->szPet, _countof( pItemStruct->szPet ), szTemp );
-// 			FLStrcat( pItemStruct->szPet, _countof( pItemStruct->szPet ), "/" );
-// 		}
-// 		else
-// 		{
-// 			FLSPrintf( pItemStruct->szPet, _countof( pItemStruct->szPet ), "0/" );
-// 		}
-// 	}
-// 	else
-// 	{
 // 		// item
-// 		ZeroMemory( pItemStruct->szItem, sizeof(pItemStruct->szItem) );
 // 		// ext
-// 		FLSPrintf( pItemStruct->szExt, _countof( pItemStruct->szExt ), "%d,%d,%d/", 0, 0, 0 );
 // 		// piercing
-// 		FLSPrintf( pItemStruct->szPiercing, _countof( pItemStruct->szPiercing ), "%d/", 0 );
 // 		// pet
-// 		FLSPrintf( pItemStruct->szPet, _countof( pItemStruct->szPet ), "0/" );
-// 	}
-// }

@@ -46,7 +46,6 @@ public:
 	void	SendPartyChangeItemMode( u_long idParty, int nItemMode );
 	void	SendPartyChangeExpMode( u_long idParty, int nExpMode );
 
-//	void	SendAddPartyMember( u_long uPartyId, u_long idLeader, long nLeaderLevel, long nLeaderJob, BYTE nLeaderSex, u_long idMember, long nMemberLevel, long nMemberJob, BYTE nMemberSex );
 	void	SendAddPartyMember( const u_long uPartyId, const u_long idLeader, const u_long idMember );
 	void	SendAddFriend( u_long uidSender, u_long uidFriend, BYTE nSenderSex, BYTE nFriendSex, LONG nSendJob, LONG nFriendJob );
 	void	SendRemoveFriend( u_long uidSender, u_long uidFriend );
@@ -183,7 +182,6 @@ private:
 private:
 	void	OnQuizSystemMessage( CAr & ar, DPID, DPID, DPID, u_long );
 
-	//void	OnRemoveGuildMember( CAr & ar, DPID, DPID, DPID, u_long );
 	void	OnRemovePartyMember( CAr & ar, const DPID /*dpidFrom*/, const DPID dpidCache, const DPID dpidUser, const u_long uBufSize );
 
 	void	OnBroadCastMessage( CAr & ar, DPID, DPID, DPID, u_long );

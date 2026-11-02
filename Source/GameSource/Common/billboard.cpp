@@ -147,25 +147,21 @@ HRESULT CBillboard::RestoreDeviceObjects()
 	FLOAT fV2 = (FLOAT)m_pBillboard->rect.bottom / (FLOAT)m_pTexture->m_size.cy;
 
 	pVertices->p = v1;
-	//pVertices->n = D3DXVECTOR3(0,1,0);//D3DXVECTOR3(0,0,-1);
 	pVertices->u = fU1;
 	pVertices->v = fV1;
 	pVertices->color = 0x7fffffff;
 	pVertices++;
 	pVertices->p = v2;
-	//pVertices->n = D3DXVECTOR3(0,1,0);//D3DXVECTOR3(0,0,-1);
 	pVertices->u = fU2;
 	pVertices->v = fV1;
 	pVertices->color = 0x7fffffff;
 	pVertices++;
 	pVertices->p = v3;
-	//pVertices->n = D3DXVECTOR3(0,1,0);//D3DXVECTOR3(0,0,-1);
 	pVertices->u = fU1;
 	pVertices->v = fV2;
 	pVertices->color = 0x7fffffff;
 	pVertices++;
 	pVertices->p = v4;
-	//pVertices->n = D3DXVECTOR3(0,1,0);//D3DXVECTOR3(0,0,-1);
 	pVertices->u = fU2;
 	pVertices->v = fV2;
 	pVertices->color = 0x7fffffff;
@@ -249,21 +245,16 @@ BOOL CBillboard::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmatWor
 			BILLBOARDVERTEX* pVertices;
 
 			m_pVertexBuffer->Lock( 0, m_nVertexNum * sizeof(BILLBOARDVERTEX), (void**)&pVertices, 0 );
-			//if( FAILED(hr) ) return hr;
 
-			//pVertices->p = v1;
 			pVertices->u = fU1;
 			pVertices->v = fV1;
 			pVertices++;
-			//pVertices->p = v2;
 			pVertices->u = fU2;
 			pVertices->v = fV1;
 			pVertices++;
-			//pVertices->p = v3;
 			pVertices->u = fU1;
 			pVertices->v = fV2;
 			pVertices++;
-			//pVertices->p = v4;
 			pVertices->u = fU2;
 			pVertices->v = fV2;
 			pVertices++;
@@ -278,9 +269,6 @@ BOOL CBillboard::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmatWor
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1 );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
 
-	//pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
-	//pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
-//	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1 );
 	pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_SRCALPHA );
 
 	// Set diffuse blending for alpha set in vertices.
@@ -296,9 +284,6 @@ BOOL CBillboard::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmatWor
 		pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
 		pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
 	}
-//	pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, TRUE );
-//	pd3dDevice->SetRenderState( D3DRS_ALPHAREF,        0x08 );
-//	pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL );
 /*
 
 	D3DMATERIAL9 material;	
@@ -327,11 +312,6 @@ BOOL CBillboard::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmatWor
 	{
 		pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 
-//		pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
-//		pd3dDevice->SetTextureStageState( 1, D3DTSS_COLORARG1, D3DTA_CURRENT );
-//		pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_MODULATE );
-//		pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAARG1, D3DTA_CURRENT );
-//		pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAARG2, D3DTA_TFACTOR );
 
 		pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( m_dwBlendFactor, 0, 0, 0) );
 

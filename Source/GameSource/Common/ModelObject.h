@@ -347,7 +347,6 @@ public:
 		if( m_mUpdateBone == NULL )	return;
 		D3DXVec3TransformCoord( pOut, &m_pBone->m_vEvent[nIdx], &m_mUpdateBone[ m_pBone->m_nEventParentIdx[nIdx] ] );
 		// The resulting pOut is local, so it must be multiplied with the final m_mWorld.
-		// vFinal = pOut * m_mWorld;
 	}
 	D3DXMATRIX *GetMatrixBone( int nBoneIdx )
 	{

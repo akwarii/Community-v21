@@ -16,7 +16,6 @@ CDPClientArray	g_DPClientArray;
 
 CDPClient::CDPClient()
 {
-//	ON_MSG( PACKETTYPE_REPLACE, OnReplace );
 	ON_MSG( PACKETTYPE_QUERY_DESTROY_PLAYER, OnQueryDestroyPlayer );
 
 	m_pServer	= NULL;
@@ -107,11 +106,6 @@ void CDPClient::OnQueryDestroyPlayer( CAr & ar, DPID dpid, LPVOID /*lpBuffer*/, 
 }
 
 // void CDPClient::SendBuyingInfo( PBUYING_INFO2 pbi2, CPlayer* pPlayer )
-// {
-// 	BEFORESENDSOLE( ar, PACKETTYPE_BUYING_INFO, pPlayer->GetSerial() );
-// 	ar.Write( (void*)pbi2, sizeof(BUYING_INFO2) );
-// 	SEND( ar, this, DPID_SERVERPLAYER );
-// }
 
 /*------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 CDPClientArray::CDPClientArray()
@@ -131,7 +125,6 @@ void CDPClientArray::Free( void )
 	CMclAutoLock Lock( m_AddRemoveLock );
 
 	pClient		= m_pFirstActive;
-	//while( ( pRemove = pClient ) )
 	for( pRemove = pClient; pRemove != NULL; pRemove = pClient )
 	{
 		pClient->DeleteDPObject();
@@ -142,7 +135,6 @@ void CDPClientArray::Free( void )
 	m_pFirstActive	= NULL;
 
 	pClient		= m_pFirstFree;
-	//while( ( pRemove = pClient ) )
 	for( pRemove = pClient; pRemove != NULL; pRemove = pClient )
 	{
 		pClient->DeleteDPObject();

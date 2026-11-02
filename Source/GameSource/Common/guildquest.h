@@ -26,13 +26,11 @@ struct	GUILDQUESTPROP
 	int y1;
 	int x2;
 	int y2;
-//	DWORD	dwTime;
 	
 	GUILDQUESTPROP()
 		{
 			ZeroMemory( szTitle, sizeof(szTitle) );
 			nLevel	= 0;
-//			dwTime	= 0;
 			ZeroMemory( szDesc, sizeof(szDesc) );
 			dwWormon	= 0;
 			dwWorldId	= 0;

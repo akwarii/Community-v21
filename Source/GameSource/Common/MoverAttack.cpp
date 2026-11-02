@@ -79,7 +79,6 @@ float GetAttackSpeedPlusValue( int n )
 // Get the attack power amplification value from the charge level.
 float GetChargeMultiplier( int nLevel )
 {
-	//FLTRACE_LOG( PROGRAM_NAME, _T( "GetChargeMultiplier(%d)" ), nLevel );
 	FLASSERT( nLevel <= 4 );
 
 	static float factors[5] = { 1.0f, 1.2f, 1.5f, 1.8f, 2.2f };
@@ -168,7 +167,6 @@ float CMover::GetAttackSpeed()
 		// A = int( character attack speed + ( weapon attack speed * ( 4 * dex + ( level / 8 ) ) ) - 3 )
 		// Attack speed = ( ( 50 / 200 - A ) / 2 ) + weight
 		int A = int( pProperty->fAttackSpeed + ( fItem * ( 4.0f * GetDex() + GetLevel() / 8.0f ) ) - 3.0f );
-		//	FLTRACE_LOG( PROGRAM_NAME, _T( "A =%d" ), A );
 		if( 187.5f <= A )
 			A	= (int)( 187.5f );
 		fSpeed = ( ( 50.0f / (200.f - A) ) / 2.0f ) + GetAttackSpeedPlusValue( A );
@@ -239,7 +237,6 @@ int CMover::GetDefenseByItem( BOOL bRandom )
 int	CMover::GetShowDefense( BOOL /*bRandom*/ )
 {
 	ATTACK_INFO info = { 0 };
-	//mem_set( &info, 0x00, sizeof(info) );
 	info.dwAtkFlags = AF_GENERIC;
 #ifdef ADD_CHARACTER_INFO_DISPLAY
 	return CalcDefense( &info, FALSE, FALSE );   // FALSE - get the average of max/min defense.
@@ -331,12 +328,7 @@ BOOL CMover::GetAttackResult( CMover* pDefender )
 
 	return correctedHitRate > static_cast<int>( ::xRandom( 100 ) );
 
-// 	if( nHitRate > MAX_HIT_RATE )
-// 		nHitRate = MAX_HIT_RATE;
-// 	else if( nHitRate < MIN_HIT_RATE )
-// 		nHitRate = MIN_HIT_RATE;
 // 
-// 	return ( (int)( xRandom( 100 ) ) < nHitRate );
 }
 
 // Get the weapon's additional attack power.
@@ -558,7 +550,6 @@ float CMover::GetDEFMultiplier( ATTACK_INFO* pInfo )
 	if( pInfo->GetSkill() == SKILL_INDEX( 137, SI_BLD_DOUBLE_ARMORPENETRATE ) )
 		fFactor *= 0.5f;
 
-//	fFactor		*= (  ( 100.0f + (float)GetParam( DST_ADJDEF_RATE, 0 ) ) / 100.0f ) ;		// Multiply the final returned defense value by the defense increase rate..
 	fFactor		*= (  1.0f + (float)GetParam( DST_ADJDEF_RATE, 0 ) / 100.0f ) ;		// Multiply the final returned defense value by the defense increase rate.
 
 	return fFactor;
@@ -712,29 +703,10 @@ int CMover::GetCriticalProb( void )
 
 	return nCriticalProb > 0 ? nCriticalProb : 0;
 
-// 	int nProb;
-// 	nProb = (GetDex() / 10);
-// 	nProb	= (int)( nProb *  GetJobPropFactor( JOB_PROP_CRITICAL ) );
-// 	nProb = GetParam( DST_CHR_CHANCECRITICAL, nProb );	// related to skills that raise critical chance
-// 	if( nProb < 0 )
-// 		nProb	= 0;
 // 	
-// 	if( IsPlayer() )
-// 	{
-// 		if( m_idparty && (m_dwFlag & MVRF_CRITICAL) )	// Party && critical triggered once?
-// 		{
 // #ifdef __WORLDSERVER
-// 			CParty* pParty = g_PartyMng.GetParty( m_idparty );
-// 			if( pParty && pParty->IsMember( m_idPlayer ) )
-// 				nProb += (pParty->m_nSizeofMember / 2);	
 // #else // __WORLDSERVER
-// 			if( g_Party.IsMember( m_idPlayer ) )
-// 				nProb += (g_Party.m_nSizeofMember / 2);	
 // #endif // __WORLDSERVER			
-// 			m_dwFlag &= (~MVRF_CRITICAL);
-// 		}
-// 	}
-// 	return nProb;
 }
 
 #ifdef __WORLDSERVER
@@ -757,7 +729,6 @@ int CMover::CalcLinkAttackDamage( int nDamage )
 				float fDist;
 				D3DXVECTOR3	vDist;
 //sun: 12, party skill item fix
-//				if( pParty->m_nModeTime[PARTY_PARSKILL_MODE] )
 				if( pParty->IsActivatedEffect( PARTY_EFFECT_PARSKILLFULL ) == true )
 				{
 					nJoinMember = pParty->m_nSizeofMember;
@@ -1097,7 +1068,6 @@ int CMover::CalcPropDamage( CMover* pDefender, DWORD /*dwAtkFlags*/ )
 // Calculate AF_MAGICSKILL element damage.
 int CMover::GetMagicSkillPower( ATTACK_INFO* pInfo )
 {
-//	CMover* pDefender = pInfo->pDefender; 
 	int nSkill = pInfo->GetSkill();
 	int nATK = GetMeleeSkillPower( pInfo );
 	nATK = GetParam( DST_ADDMAGIC, nATK );		// Additional magic power adjustment value.
@@ -1111,30 +1081,11 @@ int CMover::GetMagicSkillPower( ATTACK_INFO* pInfo )
 		return nATK;
 	}
 
-// 	float fRatio = 0.0f;
-// 	switch( pSkillProp->dwSkillSpellType )
-// 	{
 // 	case ST_FIRE:	
-// 		fRatio	= GetParam( DST_MASTRY_FIRE, 0 ) / 100.0f;
-// 		nATK	= (int)( nATK + (nATK * fRatio) );
-// 		break;
 // 	case ST_WATER:	
-// 		fRatio	= GetParam( DST_MASTRY_WATER, 0 ) / 100.0f;
-// 		nATK	= (int)( nATK + (nATK * fRatio) );
-// 		break;
 // 	case ST_ELECTRICITY:	
-// 		fRatio	= GetParam( DST_MASTRY_ELECTRICITY, 0 ) / 100.0f;
-// 		nATK	= (int)( nATK + (nATK * fRatio) );
-// 		break;
 // 	case ST_WIND:	
-// 		fRatio	= GetParam( DST_MASTRY_WIND, 0 ) / 100.0f;
-// 		nATK	= (int)( nATK + (nATK * fRatio) );
-// 		break;
 // 	case ST_EARTH:	
-// 		fRatio	= GetParam( DST_MASTRY_EARTH, 0 ) / 100.0f;
-// 		nATK	= (int)( nATK + (nATK * fRatio) );
-// 		break;
-// 	}
 
 	//////////////////////////////////////////////////////////////////////////
 	int nRate = 0;
@@ -1313,155 +1264,45 @@ void CMover::GetDamagePropertyFactor( CMover* pDefender, int* pnATKFactor, int* 
 	*/
 	/************************************************************************/
 
-// 	if( _GetContentState( CT_ATTR_SYSTEM_MODIFY ) == CS_VER1 )
-// 	{
-// 		*pnATKFactor = 10000;	// 14th onward changed to n/10000 factor
-// 		*pnDEFFactor = 10000;	// 14th onward changed to n/10000 factor
 // 
 // 		//////////////////////////////////////////////////////////////////////////
 // 		// Attacker weapon element
 // 		FLItemElem kAtkItemElem;
 // 
-// 		if( IsPlayer() )
-// 		{
-// 			FLItemElem* pItemElem = GetWeaponItem( nParts );
-// 			if( pItemElem != NULL && pItemElem->m_byItemResist > SAI79::NO_PROP && pItemElem->m_byItemResist < SAI79::END_PROP )
-// 			{
-// 				kAtkItemElem.m_dwItemId	= pItemElem->m_dwItemId;
-// 				kAtkItemElem.SetItemResist( pItemElem->m_byItemResist );
 // 
-// 				const int nSetResistAbilityOption	= pItemElem->m_nResistAbilityOption + GetAdjParam( DST_CHR_WEAEATKCHANGE );
 // 				
-// 				kAtkItemElem.SetResistAbilityOption( nSetResistAbilityOption );
-// 			}
-// 		}
-// 		else
-// 		{
-// 			kAtkItemElem.m_dwItemId	= GetProp()->dwVirtItem[0];
-// 			kAtkItemElem.SetItemResist( static_cast<BYTE>( GetProp()->eElementType ) );
-// 			kAtkItemElem.SetResistAbilityOption( GetProp()->wElementAtk );
-// 		}
 // 		//////////////////////////////////////////////////////////////////////////
 // 
 // 		//////////////////////////////////////////////////////////////////////////
 // 		// Defender armor element
 // 		FLItemElem kDefItemElem;
 // 
-// 		if( pDefender->IsPlayer() )
-// 		{
-// 			FLItemElem* pItemElem = pDefender->GetEquipItem( PARTS_UPPER_BODY );	//Get the suit's element..
-// 			if( pItemElem )
-// 			{
-// 				kDefItemElem.m_dwItemId		= pItemElem->m_dwItemId;
-// 				kDefItemElem.SetItemResist( pItemElem->m_byItemResist );
-// 				kDefItemElem.SetResistAbilityOption( pItemElem->m_nResistAbilityOption );
-// 			}
-// 		}
-// 		else
-// 		{
-// 			kDefItemElem.m_dwItemId		= GetProp()->dwVirtItem[0];
-// 			kDefItemElem.SetItemResist( static_cast<BYTE>( pDefender->GetProp()->eElementType ) );
-// 			kDefItemElem.SetResistAbilityOption( pDefender->GetProp()->wElementAtk );
-// 		}
 // 		//////////////////////////////////////////////////////////////////////////
 // 
-// 		const BYTE byAtkResistType			= kAtkItemElem.GetItemResist();
-// 		const BYTE byDefResistType			= kDefItemElem.GetItemResist();
 // 
-// 		const int nAtkResistAbilityOption	= kAtkItemElem.GetResistAbilityOption();
-// 		const int nDefResistAbilityOption	= kDefItemElem.GetResistAbilityOption();
 // 
-// 		const bool bAtkResistType			= ( byAtkResistType > SAI79::NO_PROP && byAtkResistType < SAI79::END_PROP );
-// 		const bool bDefResistType			= ( byDefResistType > SAI79::NO_PROP && byDefResistType < SAI79::END_PROP );
 // 
-// 		if( bAtkResistType == false && bDefResistType == false )
-// 		{
 // 			// If neither attacker nor defender has an element, the adjustment is the default value..
-// 			return;
-// 		}
 // 
-// 		const BYTE byRelationType = SAI79::GetRelationType( byAtkResistType, byDefResistType );
 // 
-// 		switch( byRelationType )
-// 		{
 // 		case SAI79::RELATION_NONE:		// No affinity
 // 		case SAI79::RELATION_EQUAL:		// Equal
-// 			{
-// 				if( bAtkResistType == true && bDefResistType == false )
-// 				{
-// 					*pnATKFactor += g_pItemUpgradeManager->GetAttributeDamageFactor( kAtkItemElem );
-// 				}
-// 				else if( bAtkResistType == false && bDefResistType == true )
-// 				{
-// 					kDefItemElem.SetResistAbilityOption( nDefResistAbilityOption - 3 );
 // 
-// 					*pnDEFFactor += g_pItemUpgradeManager->GetAttributeDefenseFactor( kDefItemElem );
-// 				}
-// 				else
-// 				{
-// 					if( nAtkResistAbilityOption > nDefResistAbilityOption )
-// 					{
-// 						kAtkItemElem.SetResistAbilityOption( nAtkResistAbilityOption - nDefResistAbilityOption );
 // 
-// 						*pnATKFactor += g_pItemUpgradeManager->GetAttributeDamageFactor( kAtkItemElem );
-// 					}
-// 					else if( nDefResistAbilityOption > nAtkResistAbilityOption )
-// 					{
-// 						kDefItemElem.SetResistAbilityOption( nDefResistAbilityOption - nAtkResistAbilityOption );
 // 
-// 						*pnDEFFactor += g_pItemUpgradeManager->GetAttributeDefenseFactor( kDefItemElem );
-// 					}
-// 				}
-// 			}
-// 			break;
 // 
 // 		case SAI79::RELATION_ATK_DOMINANT:		// Attacker dominant
-// 			{
-// 				const int nATK_Level	= nAtkResistAbilityOption;
-// 				const int nDEF_Level	= nDefResistAbilityOption - 5;
 // 
-// 				if( nATK_Level > nDEF_Level )
-// 				{
-// 					kAtkItemElem.SetResistAbilityOption( nATK_Level - nDEF_Level );
 // 
-// 					*pnATKFactor += g_pItemUpgradeManager->GetAttributeDamageFactor( kAtkItemElem );
 // 
-// 					*pnATKFactor += g_pItemUpgradeManager->GetAttributeAddAtkDmgFactor( kAtkItemElem );
-// 				}
-// 				else if( nATK_Level < nDEF_Level )
-// 				{
-// 					kDefItemElem.SetResistAbilityOption( nDEF_Level - nATK_Level );
 // 
-// 					*pnDEFFactor += g_pItemUpgradeManager->GetAttributeDefenseFactor( kDefItemElem );
-// 				}
-// 			}
-// 			break;
 // 
 // 		case SAI79::RELATION_DEF_DOMINANT:		// Defender dominant
-// 			{
-// 				const int nDEF_Level	= nDefResistAbilityOption;
-// 				const int nATK_Level	= nAtkResistAbilityOption - 5;
 // 
-// 				if( nDEF_Level > nATK_Level )
-// 				{
-// 					kDefItemElem.SetResistAbilityOption( nDEF_Level - nATK_Level );
 // 
-// 					*pnDEFFactor += g_pItemUpgradeManager->GetAttributeDefenseFactor( kDefItemElem );
-// 				}
-// 				else if( nDEF_Level < nATK_Level )
-// 				{
-// 					kAtkItemElem.SetResistAbilityOption( nATK_Level - nDEF_Level );
 // 
-// 					*pnATKFactor += g_pItemUpgradeManager->GetAttributeDamageFactor( kAtkItemElem );
-// 				}
-// 			}
-// 			break;
 // 
 // 		default:
-// 			break;
-// 		}
-// 	}
-// 	else
 	{
 		*pnATKFactor = 10000;	// Changed to n/10000 factor from the 14th onward
 		*pnDEFFactor = 10000;	// Changed to n/10000 factor from the 14th onward
@@ -1590,7 +1431,6 @@ int CMover::GetHitPower( ATTACK_INFO* pInfo  )
 			}
 		}
 
-//		float fCriticalBonus	= 1 + (float)GetParam( DST_CRITICAL_BONUS, 0  ) / 100.0F;
 
 		float fCriticalBonus	= 1.0f + ( static_cast<float>( GetParam( DST_CRITICAL_BONUS ) ) / 100.0f );
 
@@ -1624,7 +1464,6 @@ int CMover::GetHitPower( ATTACK_INFO* pInfo  )
 	if( pInfo->IsRangeAttack() )						// For a player's ranged attack
 		nATK	= (int)( nATK * GetChargeMultiplier( pInfo->GetChargeLevel() ) );		// Amplification handling by charge level
 
-//	FLTRACE_LOG( PROGRAM_NAME, _T( "nMin:%d nMax:%d nATK:%d nATKFactor:%d" ), nMin, nMax, nATK, nATKFactor ); 
 	return nATK;
 }
 
@@ -1875,7 +1714,6 @@ void CMover::OnAttacked( CMover* pAttacker, int nDamage, BOOL bTarget, int nRefl
 	CMover* pDefender = this;
 	if( pDefender == pAttacker )
 	{
-//		FLASSERT( FALSE );	// For now, in the current design there is no case of attacking oneself..
 		return;
 	}
 
@@ -2196,10 +2034,6 @@ void CMover::SetDamagedMotion( CMover* pAttacker, DWORD dwAtkFlags )
 		return;
 
 	// No damage motion handling while moving.
-// 	if( m_pActMover->IsMove() == TRUE )
-// 	{
-// 		return;
-// 	}
 
 	m_dwMotion = static_cast< DWORD >( -1 );
 
@@ -2321,8 +2155,6 @@ float CMover::GetResist( SAI79::ePropType type )
 void CMover::OnAttackSFX( OBJID	idTarget, int nMagicPower, DWORD dwSkill, int nDmgCnt, float	fDmgAngle, float fDmgPower,  DWORD dwAtkFlags, BOOL bControl )
 {
 #ifdef __WORLDSERVER
-//	if( dwSkill == SI_MAG_FIRE_HOTAIR )		// ˬ	// 06-10-23
-//		return;
 
 //sun: 8, // __S8_PK
 	SFXHIT_INFO si	= 

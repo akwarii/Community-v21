@@ -150,106 +150,35 @@ bool	FLExchangeEvent::DoExchange( FLWSUser* pUser, const FLPacketItemExchangeReq
 
 	//////////////////////////////////////////////////////////////////////////
 
-//	BYTE byAttributeKind = SAI79::NO_PROP;
 
-// 	if( kExchangeItemList.byExchangeType == EXCHANGE_TYPE_NORMAL_ITEM || kExchangeItemList.byExchangeType == EXCHANGE_TYPE_ENCHANT_ITEM )
-// 	{
-// 		if( RemoveExchangeItem( pUser, kExchangeItemList.vecConditionItem, kExchangeItemList.byExchangeType, pMsg->nExchangeCount, &byAttributeKind ) == false )
-// 		{
-// 			return false;
-// 		}
 // 
 // 		ExchangeItemVec vecPaymentItem;
-// 		vecPaymentItem.clear();
 // 
-// 		if( GetPaymentItemList( kExchangeItemList.vecPaymentItem, kExchangeItemList.dwPaymentLimitCount, vecPaymentItem ) == false )
-// 		{
-// 			return false;
-// 		}
 // 
-// 		PayExchangeItem( pUser, vecPaymentItem, kExchangeItemList.byExchangeType, byAttributeKind, pMsg->nExchangeCount );
-// 	}
-// 	else if( kExchangeItemList.byExchangeType == EXCHANGE_TYPE_ENCHANT_MOVE )
-// 	{
-//  		ExchangeItemCItr	kConditionItemItr	= kExchangeItemList.vecConditionItem.begin();
 //  
-//  		if( kConditionItemItr == kExchangeItemList.vecConditionItem.end() )
-//  		{
-//  			FLERROR_LOG( PROGRAM_NAME, _T( "kConditionItemItr is NULL. dwMenuID [%d] dwListNth [%d]" ), pMsg->dwMenuID, pMsg->dwListNth );
-//  			return false;
-//  		}
 //  
-// 		const T_EXCHANGE_ITEM tConditionItem	= *kConditionItemItr;
-// 		PT_ITEM_SPEC pConditionItemSpec	= g_xSpecManager->GetSpecItem( tConditionItem.dwItemID );
 // 
-// 		if( pConditionItemSpec == NULL )
-// 		{
 // 			FLERROR_LOG( PROGRAM_NAME, _T( "pConditionItemSpec is NULL. dwMenuID [%d] dwListNth [%d] dwItemID [%d]" )
 // 				, pMsg->dwMenuID, pMsg->dwListNth, tConditionItem.dwItemID );
-// 			return false;
-// 		}
 // 
-// 		ExchangeItemCItr	kPaymentItemItr		= kExchangeItemList.vecPaymentItem.begin();
 // 
-// 		if( kPaymentItemItr == kExchangeItemList.vecPaymentItem.end() )
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "kPaymentItemItr is NULL. dwMenuID [%d] dwListNth [%d]" ), pMsg->dwMenuID, pMsg->dwListNth );
-// 			return false;
-// 		}
 // 
-// 		const T_EXCHANGE_ITEM tPaymentItem	= *kPaymentItemItr;
-// 		PT_ITEM_SPEC pPaymentItemSpec	= g_xSpecManager->GetSpecItem( tPaymentItem.dwItemID );
 // 
-// 		if( pPaymentItemSpec == NULL )
-// 		{
 // 			FLERROR_LOG( PROGRAM_NAME, _T( "pPaymentItemSpec is NULL. dwMenuID [%d] dwListNth [%d] dwItemID [%d]" )
 // 				, pMsg->dwMenuID, pMsg->dwListNth, tPaymentItem.dwItemID );
-// 			return false;
-// 		}
 // 
-// 		DWORD	dwRemoveItemObjID = GetRemoveItemObjID( pUser, tConditionItem, kExchangeItemList.byExchangeType );
 // 
-// 		FLItemElem* pRemoveItemElem		= NULL;
-// 		pRemoveItemElem = pUser->m_Inventory.GetAtId( dwRemoveItemObjID );
 // 
-// 		if( pRemoveItemElem == NULL )
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "[ REMOVE ITEM IS NULL. ItemID(%d), Quantity(%d) ]" ), tConditionItem.dwItemID, tConditionItem.nItemQuantity );
-// 			return false;
-// 		}
 // 
 // 		FLItemElem kItemElem;
-// 		kItemElem.m_dwItemId		= tPaymentItem.dwItemID;
-// 		kItemElem.m_nItemNum		= tPaymentItem.nItemQuantity;
-// 		kItemElem.m_byFlag			= tPaymentItem.byItemFlag;
-// 		kItemElem.m_bCharged		= kItemElem.GetProp()->bCharged;
 // 
 // 		FLRandomOption	kRandomOption;
-// 		pRemoveItemElem->GetRandomOption( kRandomOption );
-// 		kItemElem.CopyRandomOption( kRandomOption );
 // 
-// 		kItemElem.SetSerialNumber();
 // 
-// 		if( pUser->CreateItem( &kItemElem ) == TRUE )
-// 		{
-// 			g_DPSrvr.PutItemLog( pUser, "=", "EXCHANGE_REMOVE", pRemoveItemElem, tConditionItem.nItemQuantity );
-// 			pUser->RemoveItem( pRemoveItemElem->m_dwObjId, tConditionItem.nItemQuantity );
 // 
-// 			g_DPSrvr.PutItemLog( pUser, "=", "EXCHANGE_CREATE", &kItemElem );
 // 
-// 			pUser->AddDefinedText( TID_EXCHANGE_SUCCESS, "\"%s\" %d", pPaymentItemSpec->szName, kItemElem.m_nItemNum );
-// 		}
-// 		else
-// 		{
-// 			g_DPSrvr.PutItemLog( pUser, "=", "EXCHANGE_CREATE_FAIL", &kItemElem );
-// 		}
-// 	}
-// 	else
-// 	{
 // 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID EXCHANGE TYPE. MENU_ID(%u), LIST_NTH(%u), TYPE(%d) ]" )
 // 			, pMsg->dwMenuID, pMsg->dwListNth, kExchangeItemList.byExchangeType );
-// 		FLASSERT( 0 );
-// 	}
 
 	return true;
 }

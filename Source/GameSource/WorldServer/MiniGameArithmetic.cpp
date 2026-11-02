@@ -87,7 +87,6 @@ int	CMiniGameArithmetic::GetDivisor( int nDivided )
 {
 	std::vector<int> vDivisors;
 	vDivisors.push_back( 1 );
-//	int nFound	= 0;
 	BOOL bLoop = TRUE;
 	while( bLoop )
 	{
@@ -106,8 +105,6 @@ int	CMiniGameArithmetic::GetDivisor( int nDivided )
 				break;
 			}
 		}
-//		if( nFound == 0 )
-//			bLoop = FALSE;
 	}
 
 	int n	= xRandom( vDivisors.size() ) + 1;

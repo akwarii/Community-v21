@@ -438,7 +438,6 @@ void CWndButton::OnLButtonUp(UINT nFlags, CPoint point)
 			m_bCheck = !m_bCheck;
 
 		CWndBase* pWnd = m_pParentWnd;
-		//if( ! (pWnd->GetStyle() & WBS_CHILD ) )
 			pWnd->OnChildNotify( WNM_CLICKED, m_nIdWnd, (LRESULT*)this); 
 
 		if( (m_dwStyle & WBS_RADIO) && m_pParentWnd)

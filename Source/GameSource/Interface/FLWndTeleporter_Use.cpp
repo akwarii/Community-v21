@@ -254,7 +254,6 @@ void CFLWndTeleporter_Use::SetDelAllUserPoint()
 		{
 			return;
 		}
-		//SAFE_DELETE(*Iterator);
 	}
 	m_vecTeleportationPositionRect_User.clear();
 	m_pTeleportIconInfo = NULL;
@@ -372,7 +371,6 @@ void CFLWndTeleporter_Use::RenderAddUserPoint( C2DRender* p2DRender,
 				fRevisedTeleportationPositionTextureSizeRatio, 
 				fRevisedTeleportationPositionTextureSizeRatio );
 		}
-		//p2DRender->RenderRect(rectTeleportationPositionIcon,0xff000000);
 	}
 }
 

@@ -38,33 +38,18 @@ class FLPacketItemUpgradeMixReq;
 
 
 // struct T_ITEM_UPGRADE_HANDLER_KEY
-// {
 // 	T_ITEM_UPGRADE_HANDLER_KEY( const DWORD ItemKind1, const DWORD ItemKind2, const DWORD ItemKind3, const DWORD ItemGrade )
 // 		: dwItemKind1( ItemKind1 ), dwItemKind2( ItemKind2 ), dwItemKind3( ItemKind3 ), dwItemGrade( ItemGrade )
-// 	{
-// 	}
 // 
 // 	bool	operator	== ( const T_ITEM_UPGRADE_HANDLER_KEY & rhs ) const
-// 	{
-// 		return dwItemKind1 == rhs.dwItemKind1 && dwItemKind2 == rhs.dwItemKind2 && dwItemKind3 == rhs.dwItemKind3 && dwItemGrade == rhs.dwItemGrade;
-// 	}
 // 
 // 	bool	operator	<	( const T_ITEM_UPGRADE_HANDLER_KEY & rhs ) const
-// 	{
-// 		return ( dwItemKind1 != rhs.dwItemKind1 )
 // 			? ( dwItemKind1 < rhs.dwItemKind1 )	: ( dwItemKind2 != rhs.dwItemKind2 )
 // 				? ( dwItemKind2 < rhs.dwItemKind2 )	: ( dwItemKind3 != rhs.dwItemKind3 )
 // 					? ( dwItemKind3 < rhs.dwItemKind3 )	: ( dwItemGrade < rhs.dwItemGrade );
-// 	}
 // 
 // 	private:
-// 		const DWORD		dwItemKind1;
-// 		const DWORD		dwItemKind2;
-// 		const DWORD		dwItemKind3;
-// 		const DWORD		dwItemGrade;
-// };
 // 
-// typedef std::map< T_ITEM_UPGRADE_HANDLER_KEY, FLItemUpgradeBase* >		ItemUpgradeHandlerMap;
 
 
 class FLItemUpgradeManager

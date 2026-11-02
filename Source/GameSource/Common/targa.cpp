@@ -55,13 +55,10 @@ BOOL CTarga::Load( LPCSTR lpszFileName, LPBYTE* lppData, SIZE* pSize )
 	}
 	else pPal = NULL;
 	*/
-	//CreateDIBSection(pDc,pPal,m_header.ImageWidth,-m_header.ImageHeight,pDestBPP);	
 	m_pData = new BYTE[ m_header.ImageWidth * m_header.ImageHeight * 4];
 	pSize->cx = m_header.ImageWidth;
 	pSize->cy = m_header.ImageHeight;
 	readImage (&m_header,(DWORD**)&ppPal, pDestBPP,(char*)m_pBuf);
-	//DecodeBitmap(m_pData,m_pBuf+sizeof(m_header),GetWidth()-m_header.x2);
-	//DecodeBitmap(m_pData,m_pBuf+sizeof(m_header),m_header.ImageWidth-m_header.x2);
 	*lppData = m_pData;
 	FreeBuffer();
 	
@@ -70,7 +67,6 @@ BOOL CTarga::Load( LPCSTR lpszFileName, LPBYTE* lppData, SIZE* pSize )
 /*
 void CTarga::CreateTarga(CDC* pDc,CDibPalette* pPal)
 {
-	//memcpy(&m_header,m_pBuf,sizeof(m_header));
 	DWORD * ppPal;
 	int pDestBPP = 0;
 	m_nTgaDataIdx = 0; 
@@ -90,7 +86,6 @@ void CTarga::CreateTarga(CDC* pDc,CDibPalette* pPal)
 	else pPal = NULL;
 	CreateDIBSection(pDc,pPal,m_header.ImageWidth,-m_header.ImageHeight,pDestBPP);	
 	readImage (&m_header,(DWORD**)&ppPal, pDestBPP,(char*)m_pBuf);
-	//DecodeBitmap(m_pData,m_pBuf+sizeof(m_header),GetWidth()-m_header.x2);
 	FreeBuffer();
 }
 */
@@ -275,7 +270,6 @@ void CTarga::readData( TGAHEADER * header,bool bCompressed,DWORD * pPal,int Dest
   bool bYReversed = ((m_header.ImagDesc & 32) == 32);
 
   UCHAR * pDest = (UCHAR*) m_pData;
-//  UCHAR ** pLineArray = pBmp->GetLineArray();
 
 	if(bYReversed == FALSE)
 	{

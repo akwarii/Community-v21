@@ -35,46 +35,23 @@ void CLayeredLinkMap::Release()
 	for( MLM::iterator i = m_mapLinkMap.begin(); i != m_mapLinkMap.end(); ++i )
 	{
 		CLinkMap* pLinkMap	= i->second;
-		//pLinkMap->Release();
 		SAFE_DELETE( pLinkMap );
 	}
 	m_mapLinkMap.clear();
 }
 //
 //int CLayeredLinkMap::GetLinkWidth( DWORD dwLinkType, int nLinkLevel, int nLayer )
-//{
-//	CLinkMap* pLinkMap	= GetLinkMap( nLayer );
-//	return pLinkMap->GetLinkWidth( dwLinkType, nLinkLevel );
-//}
 //
 //CObj** CLayeredLinkMap::GetObj( DWORD dwLinkType, DWORD dwLinkLevel, int nLayer )
-//{
-//	CLinkMap* pLinkMap	= GetLinkMap( nLayer );
-//	return pLinkMap->GetObj( dwLinkType, dwLinkLevel );
-//}
 //
 //DWORD CLayeredLinkMap::CalcLinkLevel( CObj* pObj, float fObjWidth, int nLayer )
-//{
-//	CLinkMap* pLinkMap	= GetLinkMap( nLayer );
-//	return pLinkMap->CalcLinkLevel( pObj, fObjWidth );
-//}
 //
 //int	CLayeredLinkMap::GetMaxLinkLevel( DWORD dwLinkType, int nLayer )
-//{
-//	CLinkMap* pLinkMap	= GetLinkMap( nLayer );
-//	return pLinkMap->GetMaxLinkLevel( dwLinkType );
-//}
 //
 //void CLayeredLinkMap::SetMaxLinkLevel( DWORD dwLinkType, int nLevel, int nLayer )
-//{
-//	CLinkMap* pLinkMap	= GetLinkMap( nLayer );
-//	pLinkMap->SetMaxLinkLevel( dwLinkType, nLevel );
-//}
 //
 BOOL CLayeredLinkMap::InsertObjLink( CObj* pObj )
 {
-	//CLinkMap* pLinkMap	= GetLinkMap( pObj->GetLayer() );
-	//return pLinkMap->InsertObjLink( pObj );
 
 	CLinkMap* pLinkMap	= GetLinkMap( pObj->GetLayer() );
 	if( pLinkMap == NULL )
@@ -88,20 +65,8 @@ BOOL CLayeredLinkMap::InsertObjLink( CObj* pObj )
 	return ( ret == true ) ? TRUE : FALSE;
 
 
-	//if( pObj->IsCCtrl() == true )
-	//{
-	//	CCtrl * pCtrl			= static_cast< CCtrl * >( pObj );
-	//	pLinkMap->m_kMapGrid.Enter( pCtrl, pCtrl->GetPos() );			//@@@@@@@@@@@@@@@@@@@
-	//	return TRUE;
-	//}
 
-	//if( pObj->IsCollitionObj() == true )
-	//{
-	//	pLinkMap->m_kMapGrid.EnterCollision( pObj, pObj->GetPos() );
-	//	return TRUE;
-	//}
 
-	//DEBUG_BREAK;
 }
 
 BOOL CLayeredLinkMap::RemoveObjLink( CObj* pObj )
@@ -120,40 +85,18 @@ BOOL CLayeredLinkMap::RemoveObjLink( CObj* pObj )
 //
 BOOL CLayeredLinkMap::RemoveObjLink2( CObj* pObj )
 {
-	//CLinkMap* pLinkMap	= GetLinkMap( pObj->GetLayer() );
-	//return pLinkMap->RemoveObjLink2( pObj );
 	return RemoveObjLink( pObj );
 }
 //
 //BOOL CLayeredLinkMap::RemoveObjLink( CObj* pObj )
-//{
-//	CLinkMap* pLinkMap	= GetLinkMap( pObj->GetLayer() );
-//	return pLinkMap->RemoveObjLink( pObj );
-//}
 //
 //CObj* CLayeredLinkMap::GetObjInLinkMap( const D3DXVECTOR3 & vPos, DWORD dwLinkType, int nLinkLevel, int nLayer )
-//{
-//	CLinkMap* pLinkMap	= GetLinkMap( nLayer );
-//	return pLinkMap->GetObjInLinkMap( vPos, dwLinkType, nLinkLevel );
-//}
 //
 //BOOL CLayeredLinkMap::SetObjInLinkMap( const D3DXVECTOR3 & vPos, DWORD dwLinkType, int nLinkLevel, CObj* pObj, int nLayer )
-//{
-//	CLinkMap* pLinkMap	= GetLinkMap( nLayer );
-//	return pLinkMap->SetObjInLinkMap( vPos, dwLinkType, nLinkLevel, pObj );
-//}
 //
 //void CLayeredLinkMap::AddItToView( CCtrl* pCtrl )
-//{
-//	CLinkMap* pLinkMap	= GetLinkMap( pCtrl->GetLayer() );
-//	pLinkMap->AddItToView( pCtrl );
-//}
 //
 //void CLayeredLinkMap::ModifyView( CCtrl* pCtrl )
-//{
-//	CLinkMap* pLinkMap	= GetLinkMap( pCtrl->GetLayer() );
-//	pLinkMap->ModifyView( pCtrl );
-//}
 
 BOOL CLayeredLinkMap::CreateLinkMap( int nLayer )
 {
@@ -192,7 +135,6 @@ void CLayeredLinkMap::DeleteLinkMap( int nLayer )
 	if( i != m_mapLinkMap.end() )
 	{
 		CLinkMap* pLinkMap	= i->second;
-		//pLinkMap->Release();
 		SAFE_DELETE( pLinkMap );
 		m_mapLinkMap.erase( i );
 	}
@@ -241,15 +183,8 @@ bool CLayeredLinkMap::OnMove( CObj * pObj, const D3DXVECTOR3 & vOldPos, const D3
 	const bool ret			= pLinkMap->m_kMapGrid.TryMove( pObj, vOldPos, vNewPos );	
 	DEBUG_ASSERT( ret == true );
 
-	//if( pObj->IsCCtrl() == true )
-	//	if( pLinkMap->m_kMapGrid.TryMove( static_cast< CMover * >( pObj ), vOldPos, vNewPos ) == false )
-	//		return false;
 
-	//if( pObj->IsCollitionObj() == true )
-	//	if( pLinkMap->m_kMapGrid.TryMoveCollision( pObj, vOldPos, vNewPos ) == false )
-	//		return false;
 
-	//return true;
 	return ret;
 }
 

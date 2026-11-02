@@ -54,7 +54,6 @@
 #define NOHELP
 #define _WINUSER_
 
-//#include <windows.h>
 
 typedef LPSTR str_type;
 

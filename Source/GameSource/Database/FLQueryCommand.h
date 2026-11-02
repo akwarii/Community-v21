@@ -10,15 +10,12 @@ class FLDataBase;
 class FLQueryCommand : public OVERLAPPED
 {
 	//enum	E_COMMAND_RESULT
-	//{
 	//	SUCCESS				= 0,
 	//	DISCONNECT,
 	//	QUERY_FAIL,
-	//};  
 
 
 public:
-//	FLQueryCommand( const DPID dpid, const DPID dpidCache, const DPID dpidUser );
 	FLQueryCommand(/* DB_OVERLAPPED_PLUS & kDbOverlappedPlus */);
 	virtual ~FLQueryCommand();
 

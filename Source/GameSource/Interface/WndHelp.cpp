@@ -79,12 +79,8 @@ BOOL CWndHelp::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 void CWndHelp::OnSize(UINT nType, int cx, int cy)
 {
 	DWORD dwRight = m_rectClient.Width() * 50 / 100;
-	//m_wndViewCtrl.SetWndRect( CRect( 5, 5, dwRight,m_rectClient.Height() - 5 ) );
 
-	//DWORD dwLeft = m_rectClient.Width() * 50 / 100;
 	CRect rect;
-	//rect.SetRect( dwRight + 5, 25, m_rectClient.Width() - 5, m_rectClient.Height() - 5 );
-	//m_wndText.SetWndRect( rect );
 
 	CWndNeuz::OnSize( nType, cx, cy );
 }
@@ -93,10 +89,7 @@ void CWndHelp::OnLButtonUp(UINT nFlags, CPoint point)
 	if(IsWndRoot())
 		return;
 
-	//if(IsWndStyle(WBS_CAPTION) && m_bPickup)
 	{//
-	//	m_wndTitleBar.m_wndMinimize.SetVisible(TRUE);
-		//m_wndTitleBar.m_wndMaximize.SetVisible(TRUE);
 	}
 }
 void CWndHelp::OnLButtonDown(UINT nFlags, CPoint point)
@@ -104,7 +97,6 @@ void CWndHelp::OnLButtonDown(UINT nFlags, CPoint point)
 //	CWndBase::OnLButtonDown(nFlags,point
 	if(IsWndRoot())
 		return;
-//	return;
 }
 BOOL CWndHelp::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 {
@@ -115,7 +107,6 @@ BOOL CWndHelp::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 				LPTREEELEM lpTreeElem = (LPTREEELEM)pLResult;
 				if(lpTreeElem)
 				{
-					//m_strArray.RemoveAll();
 					m_strKeyword = lpTreeElem->m_strKeyword;
 
 					CString string = prj.GetHelp( m_strKeyword );
@@ -123,12 +114,7 @@ BOOL CWndHelp::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 					CWndTreeCtrl* pWndTreeCtrl = (CWndTreeCtrl*)GetDlgItem( WIDC_TREE1 );
 					CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 					pWndText->SetString( string );
-					//pWndText->m_string.SetString( string );
-					//pWndText->m_string.Reset( m_pFont, &pWndText->GetClientRect() );
 					pWndText->UpdateScrollBar();
-					//m_wndText.m_string.SetString( string );
-					//m_wndText.m_string.Reset( m_pFont, &m_wndText.GetClientRect() );
-					//m_wndText.UpdateScrollBar();
 
 					/*
 					CStringArray* pStrArray = prj.GetHelp(lpTreeElem->m_strKeyword);
@@ -140,10 +126,7 @@ BOOL CWndHelp::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 						rect.right -= 50;
 						rect.bottom -= 100;
 						//CFont* pOldFont =
-							//m_pMemDC->SelectObject(&g_pMainFrame->m_fontStatus);
 						ClipStrArray(&g_Neuz.m_2DRender,rect,0,pStrArray,&m_strArray);
-						//m_pMemDC->SelectObject(pOldFont);
-						//ClipStrArray(m_pMemDC,rect,0,pStrArray,&m_strArray);
 					}
 					*/
 				}
@@ -174,8 +157,6 @@ void CWndHelpFAQ::OnDraw(C2DRender* p2DRender)
 
 	rect.SetRect( dwLeft + 5, 5, m_rectClient.Width() - 5, 23 );
 
-//	p2DRender->RenderFillRect ( rect, D3DCOLOR_ARGB(255,150,150,200), D3DCOLOR_ARGB(255,100,100,150), D3DCOLOR_ARGB(255,150,150,200), D3DCOLOR_ARGB(255,100,100,150));
-	//p2DRender->RenderRoundRect( rect, D3DCOLOR_ARGB(255,200,200,250) );
 
 	p2DRender->TextOut( rect.left + 10, rect.top + 10, m_strKeyword, 0xff000000 );
 	*/
@@ -205,37 +186,20 @@ void CWndHelpFAQ::OnInitialUpdate()
 	CWndNeuz::OnInitialUpdate();
 
 	DWORD dwRight = m_rectClient.Width() * 50 / 100;
-	//m_wndViewCtrl.Create( WBS_CHILD, CRect( 5, 5, dwRight,m_rectClient.Height() - 5 ), this, 1005 );//,m_pSprPack,-1);//m_pSprPack,16);
 
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LIST1 );
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
-//	pWndText->AddWndStyle( WBS_VSCROLL );
-	//pWndTreeCtrl->LoadTreeScript( MakePath( DIR_CLIENT,  _T( "treeFaq.inc" ) ) );
 	CRect rect( 210, 0, 300, 100 );
-//	pWndListBox->AddWndStyle( WBS_NODRAWFRAME );
-	//pWndListBox->m_nFontColor = 0xff000000;
-	//pWndListBox->m_nSelectColor = 0xff0000ff;
 
 	LoadFAQ( MakePath( DIR_CLIENT,  _T( "Faq.inc" ) ) );
-	//m_wndText.AddWndStyle( WBS_VSCROLL );
-	//m_wndText.Create( 0, rect, this, 10 );
-	//rect = m_wndText.GetClientRect();
 
-	//m_wndText.m_string.SetString( _T("I\n proud\n before the Taegeukgi, I firmly pledge to devote body and mind in loyalty for the eternal glory of my country and people.\n Hallelujah ") );
-	//m_wndText.m_string.Reset( m_pFont, &rect );
 
-	//pWndTreeCtrl->m_nFontColor = 0xff000000;
-	//pWndTreeCtrl->m_nSelectColor = 0xff8080f0;
 
-	//SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, "WndHelp.bmp" ), TRUE );
-	//FitTextureSize();
 	MoveParentCenter();
 }
 BOOL CWndHelpFAQ::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
 	CRect rect = m_pWndRoot->MakeCenterRect(400,350);
-//etTitle( GETTEXT( TID_APP_HELPER_HELP ) );
-	//return CWndNeuz::Create(0|WBS_MOVE|WBS_SOUND|WBS_CAPTION|WBS_THICKFRAME,rect,pWndParent,dwWndId);
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_HELPER_FAQ, 0, CPoint( 0, 0 ), pWndParent );
 
 }
@@ -267,12 +231,8 @@ BOOL CWndHelpFAQ::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 void CWndHelpFAQ::OnSize(UINT nType, int cx, int cy)
 {
 	DWORD dwRight = m_rectClient.Width() * 50 / 100;
-	//m_wndViewCtrl.SetWndRect( CRect( 5, 5, dwRight,m_rectClient.Height() - 5 ) );
 
-	//DWORD dwLeft = m_rectClient.Width() * 50 / 100;
 	CRect rect;
-	//rect.SetRect( dwRight + 5, 25, m_rectClient.Width() - 5, m_rectClient.Height() - 5 );
-	//m_wndText.SetWndRect( rect );
 
 	CWndNeuz::OnSize( nType, cx, cy );
 }
@@ -281,10 +241,7 @@ void CWndHelpFAQ::OnLButtonUp(UINT nFlags, CPoint point)
 	if(IsWndRoot())
 		return;
 
-	//if(IsWndStyle(WBS_CAPTION) && m_bPickup)
 	{//
-	//	m_wndTitleBar.m_wndMinimize.SetVisible(TRUE);
-		//m_wndTitleBar.m_wndMaximize.SetVisible(TRUE);
 	}
 }
 void CWndHelpFAQ::OnLButtonDown(UINT nFlags, CPoint point)
@@ -292,7 +249,6 @@ void CWndHelpFAQ::OnLButtonDown(UINT nFlags, CPoint point)
 //	CWndBase::OnLButtonDown(nFlags,point
 	if(IsWndRoot())
 		return;
-//	return;
 }
 BOOL CWndHelpFAQ::LoadFAQ( LPCTSTR lpszFileName )
 {
@@ -418,7 +374,6 @@ void CWndHelp::OnInitialUpdate()
 	rect.top = rect.bottom - 63;
 	m_wndButton.MoveRectCenter(rect);
 //#ifdef _NEWTITLEMENU
-//	m_wndEditCtrl.Create(g_pMainFrame->m_hWnd,g_pMemDC->m_hDC,WBS_CHILD,CRect(0,0,210,rect.bottom-55),this,1005);//m_pSprPack,16);Init(g_pMainFrame->m_hWnd,0,0,g_pMemDC->m_hDC);
 //#endif
 }
 BOOL CWndHelp::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
@@ -457,7 +412,6 @@ BOOL CWndHelp::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 							m_pMemDC->SelectObject(&g_pMainFrame->m_fontStatus);
 						ClipStrArray(m_pMemDC,rect,0,pStrArray,&m_strArray);
 						m_pMemDC->SelectObject(pOldFont);
-						//ClipStrArray(m_pMemDC,rect,0,pStrArray,&m_strArray);
 					}
 				}
 			}
@@ -538,8 +492,6 @@ BOOL CWndHelpTip::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		Destroy();
 		break;
 	//case WIDC_CLOSE:
-	//	Destroy();
-	//	return TRUE;
 	}
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 } 

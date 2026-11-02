@@ -8,26 +8,20 @@
 
 
 //class FLContextSwitch
-//{
 //public:
-//	static FLContextSwitch &	GetInstance();
 //
 //\tFLContextSwitch();\t\t\t\t// If the map size differs from the content size
 //
-//	bool					Regist( const size_t uStartMainVer, const ContentType eCT, const size_t uCTVer );
-//	bool					UnRegist( const size_t uMainVer, const ContentType eCT );
 //
 //\tbool\t\t\t\t\tVersionUp( const size_t uStartMainVer, const ContentType eCT, const size_t uCTVer );\t//in must not be 0 and must be higher than the existing version
 //\tbool\t\t\t\t\tVersionDown( const size_t uMainVer, const ContentType eCT, const size_t uCTVer );\t//in must not be 0 and must be lower than the existing version\t\t
 //
-//	bool					IsActive( const ContentType eCT, const size_t uCTVer );
 //
 //private:
 //\t// Make the map an array from 0 to the current version and
 //\t// on regist, insert from the current version to the final version
 //\t// on UnRegist, remove them
 //		//eCT(key)  uCTVer(value)
-//};
 
 
 
@@ -38,7 +32,6 @@ FLItemAction::FLItemAction()
 	if( _GetContentState( CT_ELLDINS_JAR ) == CS_VER1 )
 	{
 		// Use
-		//registUseFunc( IK1_CHARGED, IK2_POTION, IK3_SAVEPOTION, &FLItemAction_SavePotionStorage::GetInstance() );
 		registUseFunc( IK1_ACTIVE, IK2_ELLDINPOTION, IK3_SAVEPOTION, &FLItemAction_SavePotionStorage::GetInstance() );
 
 		//Apply
@@ -66,7 +59,6 @@ FLItemAction & FLItemAction::GetInstance()
 IItem_UseFunc * FLItemAction::getItemUseFunc( const DWORD dwKind1, const DWORD dwKind2, const DWORD dwKind3 )
 {
 	//#define		SWITCH_CASE( key1, key2, val1, val2, ret )		if( key1 == ##val1 && key1 == ##val2 )		return ret;
-	//SWITCH_CASE( TYPE1_POTION, TYPE2_POTION_SAVE, dwMainCategory, dwSubCategory, &FLItemAction_SavePotionStorage::GetInstance() );
 
 	UseFuncMap::iterator it	= m_mapUseFunc.find( FLItemCategoryKey( dwKind1, dwKind2, dwKind3 ) );
 	if( it == m_mapUseFunc.end() )
@@ -252,7 +244,6 @@ bool FLItemCommonFunction::HasSameGroup( const int nItemGroup, const int nUseLim
 
 		if( nUseLimitGroup == pItemSpec->nItemGroup && ( pItemElem->m_dwKeepTime != 0 ) )
 			return true;
-		//if( nItemGroup == pItemSpec->nItemGroup 
 
 	}
 

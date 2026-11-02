@@ -6,8 +6,6 @@
 // Copyright (c) Microsoft Corporation. All rights reserved
 //-----------------------------------------------------------------------------
 #include "stdafx.h"
-//#include <windows.h>
-//#include <mmsystem.h>
 #include <tchar.h>
 #include <stdio.h> 
 #include <stdarg.h>
@@ -1040,7 +1038,6 @@ bool CArrayList::Contains( void* pEntryData )
 // Desc: cchDestChar is the size in BYTEs of strDest.  Be careful not to 
 //       pass use sizeof() if the strDest is a string pointer.  
 //       eg.
-//       TCHAR* sz = new TCHAR[100]; // sizeof(sz)  == 4
 //       TCHAR sz2[100];             // sizeof(sz2) == 200
 //-----------------------------------------------------------------------------
 HRESULT DXUtil_ConvertAnsiStringToWideCb( WCHAR* wstrDestination, const CHAR* strSource, int cbDestChar )

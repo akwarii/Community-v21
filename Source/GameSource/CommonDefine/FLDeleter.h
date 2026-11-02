@@ -57,10 +57,8 @@ struct AssDeleter
 
 //template< typename T >
 //struct NonDeleter : public unary_function< T, void >
-//{
 //	void operator( ) ( T& t )
 //	{}
-//};
 
 
 #endif //__FLDELETER_H_

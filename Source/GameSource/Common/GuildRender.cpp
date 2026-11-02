@@ -18,17 +18,12 @@ CGuildTexture::CGuildTexture()
 {
 	m_nMax = 0;
 	memset( m_Texture, 0, sizeof(m_Texture) );
-//	m_pTextures = NULL;  // Specify start position.
-//	m_pFree = NULL;
 }
 
 CGuildTexture::~CGuildTexture()
 {
-	// DeleteDevicesObject();  // Delete texture device
 	m_nMax = 0;
 	memset( m_Texture, 0, sizeof(m_Texture) );
-//	m_pTextures = NULL;  // Specify start position.
-//	m_pFree = NULL;
 }
 
 //
@@ -45,7 +40,6 @@ LPDIRECT3DTEXTURE9 CGuildTexture::LoadGuildTexture( DWORD idGuild )
 	D3DMATERIAL9	mMaterial;
 	char	szName[128] = { 0 };
 
-	//mem_set( szName, 0, sizeof(szName) );
 
 	for( i = 0; i < MAX_GUILD_TEXTURE; i ++ )
 	{

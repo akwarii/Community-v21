@@ -79,7 +79,6 @@ LPMODELELEM CModelMng::GetModelElem( DWORD dwType, DWORD dwIndex )
 	if( pElem == NULL )
 	{
 		if( dwType == OT_ITEM )	// If it is an item, use the money model
-//			return m_aaModelElem[ OT_ITEM ].GetAt( ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 			return m_aaModelElem[ OT_ITEM ].GetAt( ITEM_INDEX( 500, II_ARM_M_VAG_HELMET02 ) );	// Replace with the normal armor appearance
 		else
 		{
@@ -224,7 +223,6 @@ CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* lpszFileName,
 
 	HRESULT hr;
 	CModel* pModel = NULL;
-//	CModel* pModelBill = NULL;
 	int nModelType = lpModelElem->m_dwModelType;
 	
 	MapStrToPtrItor mapItor;
@@ -292,7 +290,6 @@ CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* lpszFileName,
 			pModel->InitDeviceObjects( pd3dDevice );
 			pModel->m_pModelElem = lpModelElem;
 			pModel->m_pModelElem->m_bUsed = TRUE;
-			//mem_set( szFileName, 0, sizeof(szFileName) );
 			TCHAR szFileName[MAX_PATH]= { 0 };
 			FLStrncpy( szFileName, _countof( szFileName ), lpszFileName, _tcslen( lpszFileName ) - 4 );	// Strip .o3d and copy only the file name part
 			FLStrcat( szFileName, _countof( szFileName ), _T(".chr") );
@@ -473,7 +470,6 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 				modelElem.m_apszMotion = new TCHAR[ nMax * 32 ];
 				modelElem.m_nMax = nMax;
 				ZeroMemory( modelElem.m_apszMotion, sizeof( TCHAR ) * nMax * 32 );
-				//FLTRACE_LOG( PROGRAM_NAME, _T( " %s %p" ), modelElem.m_szName, modelElem.m_apszMotion);
 				while( *script.token != '}' )
 				{
 					if( _countof(szMotion) <= strlen(script.token) + 1 )

@@ -193,7 +193,6 @@ int		CActionMover :: ProcessAction( const D3DXVECTOR3 *vPos )
 
 	if( IsFly() == FALSE )
 		m_vDelta.x	= m_vDelta.z	= 0.0f;		
-//	m_vDelta.x	= m_vDelta.z = m_vDelta.y	= 0.0f;		
 	
 	BOOL bFly = FALSE;
 	if( pMover->IsFlyingNPC() )		// Is it a flying-type mover.

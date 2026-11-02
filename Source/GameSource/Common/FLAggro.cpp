@@ -14,7 +14,6 @@
 
 FLAggroProp::FLAggroProp()
 {
-	//memset( &m_Data, 0, sizeof( m_Data ) );
 }
 
 const FLAggroProp::FLData *		FLAggroProp::GetProp( const DWORD dwAggroID )
@@ -158,9 +157,7 @@ BOOL FLAggroProp::Load()
 
 	return TRUE;
 
-	//FLIniFile ini( _T( "propAggro.txt" ) );
 
-	//if( ini.IniReadInt( _T( "PROPERTY" ), _T( "BUFF_AGGRO_RATE" ), m_Data.nBuffAggroRate ) == FALSE ||
 	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "DEBUFF_AGGRO_RATE" ), m_Data.nDebuffAggroRate ) == FALSE ||
 	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "FIRST_ATTACK_AGGRO_RATE" ), m_Data.nFirstAttackAggroRate ) == FALSE ||
 	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "FIRST_TARGET_AGGRO_RATE" ), m_Data.nFirstTargetAggroRate ) == FALSE ||
@@ -170,8 +167,6 @@ BOOL FLAggroProp::Load()
 	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "OVER_HEAL_ADDISION_DICE" ), m_Data.nOverHealAdditionDice ) == FALSE ||
 	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "SI_LOD_SUP_ANGER" ), m_Data.nLodSupAnger ) == FALSE ||
 	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "SI_LOD_SUP_PULLING" ), m_Data.nLodSupPulling ) == FALSE )
-	//	return FALSE;
-	//return TRUE;
 
 	
 	
@@ -258,8 +253,6 @@ void  FLAggro::SumBuffAggro( CMover & Behavior, CMover & Target )
 		if( pPropData == NULL )
 			continue;
 
-	//	if( g_eLocal.GetState( EVE_STEAL ) == FALSE && Behavior.IsSteal( pMonster ) == TRUE )
-	//		continue;
 
 		const UINT64 u64Aggro	= ( UINT64 )( pMonster->GetMaxOriginHitPoint() * ( pPropData->nBuffAggroRate / 100.0f ) * AGGRO_UNIT_VALUE );
 		SumAggro( *pMonster, Behavior, u64Aggro );
@@ -304,7 +297,6 @@ void  FLAggro::SumHealAggro( CMover & Healer, CMover & Target, const int nOverHe
 
 		// add aggro
 		int nAggroRate			= ( nOverHeal > 0 ) ? pPropData->nOverHealAdditionDice : 0;
-		//int nAggro				= 0;
 		UINT64 u64Aggro				= 0;
 		switch( dwExeTarget )
 		{
@@ -324,13 +316,10 @@ void  FLAggro::SumHealAggro( CMover & Healer, CMover & Target, const int nOverHe
 			break;
 
 		default:
-			//FLERROR_LOG( PROGRAM_NAME, _T( "[ SumHealAggro : INVALID dwExeTarget(%d) ]" ), dwExeTarget );
 			return;
 		}
 
-//		SumAggro( *pMonster, Healer, nAggro );
 
-		//sumAggro_autoLink( *pMonster, Healer, ( nAggro == 0 ) ? 1 : nAggro );
 		sumAggro_autoLink( *pMonster, Healer, u64Aggro );
 	}
 
@@ -374,10 +363,6 @@ BOOL FLAggro::SumFirstAttackerAggro( CMover & Monster, const OBJID nAttackerObji
 		return FALSE;
 	}
 
-	//if( pAggro->m_nFirstTargetObjID != NULL_ID )
-	//{
-	//	return FALSE;
-	//}
 
 	// add aggro
 	const UINT64 u64Aggro			= ( UINT64 )( Monster.GetMaxOriginHitPoint() * ( pPropData->nFirstAttackAggroRate / 100.0f ) * AGGRO_UNIT_VALUE );

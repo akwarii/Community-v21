@@ -42,7 +42,6 @@ int		FLVSPrintf( char* szDest, size_t cchDest, const char* szFormat, va_list arg
 			size_t nRemaining = 0;
 
 			HRESULT hResult = ::StringCchVPrintfExA( szDest, cchDest, &szEnd, &nRemaining, 0, szFormat, args );
-//			HRESULT hResult = ::StringCchVPrintfA( szDest, cchDest, szFormat, args );
 
 			FLASSERT( SUCCEEDED( hResult ) );
 			FLASSERT( cchDest >= nRemaining );
@@ -80,7 +79,6 @@ char*	FLStrcpy( char* szDest, size_t cchDest, const char* szSrc )
 #endif
 
 			::StringCchCopyExA( szDest, cchDest, szSrc, &szEnd, &nRemaining, 0 );
-//			::StringCchCopyA( szDest, cchDest, szSrc );
 
 #ifdef	_DEBUG
 			FLASSERT( SUCCEEDED( hResult ) );
@@ -114,7 +112,6 @@ char*	FLStrncpy( char* szDest, size_t cchDest, const char* szSrc, size_t cchSrc 
 #endif
 
 			::StringCchCopyNExA( szDest, cchDest, szSrc, cchSrc, &szEnd, &nRemaining, 0 );
-//			::StringCchCopyNA( szDest, cchDest, szSrc, cchSrc );
 
 #ifdef	_DEBUG
 			FLASSERT( SUCCEEDED( hResult ) );
@@ -147,7 +144,6 @@ char*	FLStrcat( char* szDest, size_t cchDest, const char* szSrc )
 #endif
 
 			::StringCchCatExA( szDest, cchDest, szSrc, &szEnd, &nRemaining, 0 );
-//			::StringCchCatA( szDest, cchDest, szSrc );
 
 #ifdef	_DEBUG
 			FLASSERT( SUCCEEDED( hResult ) );
@@ -180,7 +176,6 @@ char*	FLStrncat( char* szDest, size_t cchDest, const char* szSrc, size_t cchAppe
 #endif
 
 			::StringCchCatNExA( szDest, cchDest, szSrc, cchAppend, &szEnd, &nRemaining, 0 );
-//			::StringCchCatNA( szDest, cchDest, szSrc, cchAppend );
 
 #ifdef	_DEBUG
 			FLASSERT( SUCCEEDED( hResult ) );
@@ -591,7 +586,6 @@ int		FLVSPrintf( wchar_t* szDest, size_t cchDest, const wchar_t* szFormat, va_li
 			size_t nRemaining = 0;
 
 			HRESULT hResult = ::StringCchVPrintfExW( szDest, cchDest, &szEnd, &nRemaining, 0, szFormat, args );
-//			HRESULT hResult = ::StringCchVPrintfW( szDest, cchDest, szFormat, args );
 
 			FLASSERT( SUCCEEDED( hResult ) );
 			FLASSERT( cchDest >= nRemaining );
@@ -629,7 +623,6 @@ wchar_t*	FLStrcpy( wchar_t* szDest, size_t cchDest, const wchar_t* szSrc )
 #endif
 
 			::StringCchCopyExW( szDest, cchDest, szSrc, &szEnd, &nRemaining, 0 );
-//			::StringCchCopyW( szDest, cchDest, szSrc );
 
 #ifdef	_DEBUG
 			FLASSERT( SUCCEEDED( hResult ) );
@@ -663,7 +656,6 @@ wchar_t*	FLStrncpy( wchar_t* szDest, size_t cchDest, const wchar_t* szSrc, size_
 #endif
 
 			::StringCchCopyNExW( szDest, cchDest, szSrc, cchSrc, &szEnd, &nRemaining, 0 );
-//			::StringCchCopyNW( szDest, cchDest, szSrc, cchSrc );
 
 #ifdef	_DEBUG
 			FLASSERT( SUCCEEDED( hResult ) );
@@ -696,7 +688,6 @@ wchar_t*	FLStrcat( wchar_t* szDest, size_t cchDest, const wchar_t* szSrc )
 #endif
 
 			::StringCchCatExW( szDest, cchDest, szSrc, &szEnd, &nRemaining, 0 );
-//			::StringCchCatW( szDest, cchDest, szSrc );
 
 #ifdef	_DEBUG
 			FLASSERT( SUCCEEDED( hResult ) );
@@ -729,7 +720,6 @@ wchar_t*	FLStrncat( wchar_t* szDest, size_t cchDest, const wchar_t* szSrc, size_
 #endif
 
 			::StringCchCatNExW( szDest, cchDest, szSrc, cchAppend, &szEnd, &nRemaining, 0 );
-//			::StringCchCatNW( szDest, cchDest, szSrc, cchAppend );
 
 #ifdef	_DEBUG
 			FLASSERT( SUCCEEDED( hResult ) );

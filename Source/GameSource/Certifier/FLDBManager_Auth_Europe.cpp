@@ -163,7 +163,6 @@ void	GetGPAuthResult( const char* szUrl, int nMode, int nGameMode, const char* s
 
 	CHttpFile*	pFile	= NULL;
 	char pszSendMsg[255]	= { 0,};
-	//	char pszHeader[255]		= { 0,};
 	CString strHeaders;
 	int nReadSize	= 0;
 
@@ -213,8 +212,6 @@ void	GetGPAuthResult( const char* szUrl, int nMode, int nGameMode, const char* s
 	}
 
 	//	mulcom	BEGIN100524	HTTP Read ReadHuge
-	//	nReadSize	= (int)pFile->ReadHuge( strResult.GetBuffer( (int)( pFile->GetLength() ) ), (unsigned int)( pFile->GetLength() ) );
-	//mem_set( szResult, 0, sizeof( szResult ) );
 	char szResult[4096] = {0, };
 	nReadSize	= (int)pFile->Read( szResult, sizeof( szResult ) );
 
@@ -253,7 +250,6 @@ DONE:
 		VALID_CRLF( nLast, result, strResult )
 			VALID_STR( nLast - nFirst, 255, result, strResult )
 
-		//FLStrcpy( result.szResult, _countof( result.szResult ), (LPCSTR)strResult.Mid( nFirst, nLast - nFirst ) );
 
 		//  [2/13/2015 ChangSeop.Kim]
 		WCHAR szUnicode[256] = { 0 };
@@ -270,7 +266,6 @@ DONE:
 
 			result.nResult	= -1;
 			*result.szResult	= '\0';
-			//			FLTRACE_LOG( PROGRAM_NAME, (LPCTSTR)strResult );
 
 			return;
 		}

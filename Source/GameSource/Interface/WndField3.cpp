@@ -150,10 +150,8 @@ BOOL CWndReawakening::Process( void )
 		}
 	}
 
-//	g_Console.Log( " m_fKeepingTime %f", m_fKeepingTime );
 
 	//Roulette speed
-	//m_fOffset += ( fFrameUP * m_fKeepingTime * 0.2f ); 
 	m_fOffset += ( fFrameUP * m_fKeepingTime * 1.0f ); 
 	
 	BOOL bFinishColor = FALSE;
@@ -211,7 +209,6 @@ BOOL CWndReawakening::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	switch( nID )
 	{
 	case WIDC_START:
-		//StartAnimation( );
 		//send packet
 
 		{
@@ -229,7 +226,6 @@ BOOL CWndReawakening::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 
 			//Radio diable
-			//EnableRadioGroup( FALSE );
 		}
 		break;
 
@@ -364,7 +360,6 @@ BOOL CWndReawakening::CheckItem( DWORD dwItemId )
 	FLItemElem* pMaterialItem = g_pPlayer->m_Inventory.GetAtId( m_dwMaterialItem );
 	if( NULL == pMaterialItem )
 	{
-		//g_WndMng.OpenMessageBox( "Cannot proceed any further because there are no scroll items" );
 		Destroy( );
 		return FALSE;
 	}
@@ -601,8 +596,6 @@ void CWndReawakening::UpdateRadioButton( )
 		short shAdjValue = pItem->GetRandomOptionExtensionAdjValue( Nth );
 
 	//Pass if it is an awakening-protected option
-	//	if( pItem->IsSetSafeGuardRandomOptionExtensionFlag() == true )
-	//		continue;
 		
 		if( IsDst_Rate( wDstID ) == TRUE )
 		{
@@ -628,8 +621,6 @@ void CWndReawakening::UpdateRadioButton( )
 
 void CWndReawakening::StartAnimation( )
 {
-	//m_fKeepingTime = 6.0f;
-	//m_fKeepingTime2 = 4.0f;
 	m_fKeepingTime = 2.0f;
 	m_fKeepingTime2 = 0.5f;
 	m_fOffset = 0.0f;
@@ -659,7 +650,6 @@ void CWndReawakening::Finish( )
 void CWndReawakening::DropedIcon( DWORD dwItemId )
 {
 	SetSlotItem( NULL_ID );
-	//Reset( );
 }
 
 void CWndReawakening::Reset( )
@@ -682,11 +672,6 @@ void CWndReawakening::Reset( )
 
 	m_queVirtualSlotData.clear();
 	
-	//m_queVirtualSlotData.push_back( CWndReawakening::DATA( 0, "11111111111111111111111" ) );
-	//m_queVirtualSlotData.push_back( CWndReawakening::DATA( 1, "22222222222222222222222" ) );
-	//m_queVirtualSlotData.push_back( CWndReawakening::DATA( 2, "33333333333333333333333" ) );
-	//m_queVirtualSlotData.push_back( CWndReawakening::DATA( 3, "44444444444444444444444" ) );
-	//m_queVirtualSlotData.push_back( CWndReawakening::DATA( 4, "55555555555555555555555" ) );
 }
 
 void CWndReawakening::DrawSlotAnimation( C2DRender* p2DRender )

@@ -46,13 +46,9 @@ public:
 	BOOL	SetItem(const LVITEM* pItem);
 	BOOL	SetItem(int nItem, int nSubItem, UINT nMask, LPCTSTR lpszItem,
 					int nImage, UINT nState, UINT nStateMask, LPARAM lParam);
-//	UINT	GetCallbackMask() const;
-//	BOOL	SetCallbackMask(UINT nMask);
-//	int		GetNextItem(int nItem, int nFlags) const;
 	int		GetSelectedItem( int i );
 	UINT	GetSelectedCount();
 	BOOL	IsSelectedItem( int iItem );
-//	BOOL	GetItemRect(int nItem, LPRECT lpRect, UINT nCode) const;
 	BOOL	SetItemPosition(int nItem, POINT pt);
 	BOOL	GetItemPosition(int nItem, LPPOINT lpPoint) const;
 	int		GetStringWidth(LPCTSTR lpsz) const;
@@ -105,7 +101,6 @@ public:
 	BOOL	SetCheck(int nItem, BOOL fCheck = TRUE);
 
 // Operations
-//	int		InsertItem(const LVITEM* pItem);
 	int		InsertItem(int nItem, LPCTSTR lpszItem);
 	int		InsertItem(int nItem, LPCTSTR lpszItem, int nImage);
 	BOOL	DeleteItem(int nItem);
@@ -179,7 +174,6 @@ public:
 	void	UpdateTooltip( void );		//sun: 9th Succession system related Clienet
 
 	////{{AFX_MSG(CListCtrl)
-	//afx_msg void OnNcDestroy();
 	////}}AFX_MSG
 	//DECLARE_MESSAGE_MAP()
 

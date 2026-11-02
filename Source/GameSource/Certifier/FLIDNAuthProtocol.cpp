@@ -25,7 +25,6 @@ bool	FLIDNAuthProtocol::FetchStream( CBuffer** pBuffer, CBufferQueue* pQueue )
 	u_long nRemnant;
 	LPBYTE ptr	= (*pBuffer)->GetReadableBuffer( &nRemnant );
 
-//	CBuffer* pOld	= NULL;
 	u_long uPacketSize;
 
 	while( 1 )

@@ -101,7 +101,6 @@ void CWndElldinsJar::OnInitialUpdate()
 //---------------------------------------------------------------------------------------------
 // Is it an unsealed Eldin's Jar item?
 // param	: item id
-// return	: found(true) / not found(false)
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::IsUnSealElldinsJar( DWORD dwItemID )
 {
@@ -139,7 +138,6 @@ bool CWndElldinsJar::IsUnSealElldinsJar( DWORD dwItemID )
 //---------------------------------------------------------------------------------------------
 // Is it a potion usable in Eldin's Jar?
 // param	: item id
-// return	: possible(true) / impossible(false)
 //---------------------------------------------------------------------------------------------
 bool CWndElldinsJar::IsPossibleRegisterElldinsJarPotion( DWORD dwItemID, eSlot eSlotIndex )
 {

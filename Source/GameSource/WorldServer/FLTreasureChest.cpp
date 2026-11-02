@@ -60,7 +60,6 @@ bool	FLTreasureChest::DoOpenTreasureChest( FLWSUser* pUser, const FLPacketTreasu
 		return false;
 	}
 
-//	T_TREASURE_ITEM kTreasureItem[ MAX_TREASURE_ITEM_COUNT ] = { 0 };
 	
 	TreasureItemVec vecTreasureItem;
 

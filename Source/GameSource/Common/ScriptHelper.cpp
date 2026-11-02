@@ -192,7 +192,6 @@ int __SayQuest( int nPcId,int nQuestId, int nIdx )
 }
 int __RunQuest( int nPcId, int /*nNpcId*/, int nQuestId )
 {
-//	CMover* pMover = prj.GetMover( nNpcId );
 	QuestProp* pQuestProp = prj.m_aPropQuest.GetAt( nQuestId );
 
 	if( pQuestProp )
@@ -460,7 +459,6 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 			timeNext = CTime::GetCurrentTime() + CTimeSpan( 0, 0, pQuestProp->m_nRewardBuffTime, 0 );
 		}
 
-		//CTime tm	= CTime::GetCurrentTime() + CTimeSpan( 0, 0, pQuestProp->m_nEndRewardBuffTime, 0 );
 		time_t t	= (time_t)( timeNext.GetTime() );
 		// wID: dwItemId
 		// dwLevel
@@ -620,10 +618,6 @@ void __QuestEnd( int nPcId, int nNpcId, int& /*nGlobal*/, int nQuestId, BOOL bBu
 				if( _strcmpi( pQuestProp->m_szEndCondCharacter, pMover->m_szCharacterKey ) == 0 && __IsEndQuestCondition( pUser, nQuestId ) )
 				{
 					__processCompleteQuest( nPcId, nQuestId );
-					//__SayQuest( nPcId, nQuestId, QSAY_END_COMPLETE1 );
-					//__SayQuest( nPcId, nQuestId, QSAY_END_COMPLETE2 );
-					//__SayQuest( nPcId, nQuestId, QSAY_END_COMPLETE3 );
-					//__AddAnswer( nPcId,"__OK__", "QUEST_END_COMPLETE", 0, nQuestId );
 				}
 				else
 				{
@@ -653,10 +647,6 @@ void __QuestEnd( int nPcId, int nNpcId, int& /*nGlobal*/, int nQuestId, BOOL bBu
 						if( __IsEndQuestCondition( pUser, lpQuest->m_wId ) )
 						{
 							__processCompleteQuest( nPcId, lpQuest->m_wId );
-							//__SayQuest( nPcId, lpQuest->m_wId, QSAY_END_COMPLETE1 );
-							//__SayQuest( nPcId, lpQuest->m_wId, QSAY_END_COMPLETE2 );
-							//__SayQuest( nPcId, lpQuest->m_wId, QSAY_END_COMPLETE3 );
-							//__AddAnswer( nPcId,"__OK__", "QUEST_END_COMPLETE", 0, lpQuest->m_wId );
 							bDialogText = FALSE;
 							break;
 						}
@@ -886,9 +876,6 @@ void __CreateItem( DWORD dwIdMover, int v1, int v2, int v3, BYTE v4 )
 	if( pUser->CreateItem( &itemElem ) )
 	{
 		LogItemInfo aLogItem;
-		//aLogItem.Action = "Q";
-		//aLogItem.SendName = pUser->GetName();
-		//aLogItem.RecvName = "QUEST";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "Q" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "QUEST" );
@@ -957,5 +944,4 @@ void __processCompleteQuest( const int nPCID, const int nQuestID )
 	__SayQuest( nPCID, nQuestID, QSAY_END_COMPLETE3 );
 	__AddAnswer( nPCID,"__OK__", "QUEST_END_COMPLETE", 0, nQuestID );
 
-	//COOPERATIVE_CONTRIBUTIONS().OnCompleteQuest( nPCID, nQuestID );
 }

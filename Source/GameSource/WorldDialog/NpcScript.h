@@ -8,7 +8,6 @@
 BOOL						InitDLL( const char* szFile );
 BOOL						MakeKeyIndex();
 int							GetKeyIndex( const char * szKey );
-//int GetKeyIndex( const string & szKey );
 bool						CompileScript( FLCStyleReader & script );
 
 bool						FindNPCFunction( const string & func );

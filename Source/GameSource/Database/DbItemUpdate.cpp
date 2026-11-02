@@ -46,8 +46,6 @@ void CDbManager::ItemUpdateThread( void )
 			ChangeSkillUpdate( pQuery );
 			ChangeMonsterUpdate( pQuery );
 			ChangeQuestUpdate( pQuery );	
-//			ChangeJobNameUpdate( pQuery );
-//			ChangeSexUpdate( pQuery );			
 			FLTRACE_LOG( PROGRAM_NAME, _T( "Item Update Complete GOOD !!!" ) );
 		}
 		FLTRACE_LOG( PROGRAM_NAME, _T( "Worker ITEM_UPDATE" ) );

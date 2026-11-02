@@ -357,7 +357,6 @@ DWORD	FLItemUpgradeSystemPet::DoUpgradeItemRandomOptionGenerateRetry( FLWSUser* 
 		g_DPSrvr.PutItemLog( pUser, "u", "AWAKE_RETRY_MATERIAL", pMaterialItem );
 		g_pItemUsing->CompleteUseItem( pUser, pMaterialItem->m_dwObjId );
 
-//		pUser->AddDefinedText( TID_GAME_AWAKENING_SUCCESS );
 
 		dwResult = FSC_ITEMUPGRADE_UPGRADE_SUCCESS;
 	}

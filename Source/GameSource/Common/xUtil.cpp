@@ -189,10 +189,6 @@ LPCTSTR GetCPUInfo( void )
 #endif // client
 
 //int StringFind( const char* string, int c )
-//{
-//	const char* pdest = strchr( string, c );
-//	return ( pdest ) ? pdest - string : -1;
-//}
 
 void StringTrimRight( char* szString )
 {
@@ -246,7 +242,6 @@ void MakeEven( long& x )
 }
 
 //int			VMessageBox( const UINT nType, const TCHAR * fmt, ... )
-//{
 //	//va_list args;
 //	//va_start( args, fmt );
 //
@@ -255,5 +250,3 @@ void MakeEven( long& x )
 //	//va_end(args);
 //
 //	//return ::AfxMessageBox( szOut, nType );
-//	return 0;
-//}

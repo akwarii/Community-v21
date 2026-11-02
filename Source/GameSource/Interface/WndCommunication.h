@@ -47,7 +47,6 @@ public:
 	void  PutString( LPCTSTR lpszString ); 
 	void  PutString( LPCTSTR lpszString, DWORD dwColor ); 
 	void  PutString( LPCTSTR lpszString, DWORD dwColor, DWORD dwPStyle ); 
-//	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
 	virtual BOOL Initialize(CWndBase* pWndParent = NULL,DWORD dwWndId = 0);
 	// message
@@ -56,7 +55,6 @@ public:
 	virtual void OnSize(UINT nType, int cx, int cy);
 	virtual void OnLButtonUp(UINT nFlags, CPoint point);
 	virtual void OnLButtonDown(UINT nFlags, CPoint point);
-//	virtual BOOL OnEraseBkgnd(C2DRender* p2DRender);
 	virtual void OnDestroy();
 	virtual void OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags);
 	virtual void OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags);
@@ -80,7 +78,6 @@ struct HLITEM_DATA
 	
 	void reset() { _masterID = _itemID = _index = _level = 0, _wLine = _wSeq = 0, pItem = NULL; }
 
-//	char _szOrg[ 64 ];
 	CString _szOrg;		//original string ( $i........$ni )
 	DWORD _masterID;	//master mover ID
 	DWORD _itemID;		//item oid

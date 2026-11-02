@@ -198,7 +198,6 @@ template <class T> void CItemContainer<T>::Serialize( CAr & ar ) const
 				m_apItem[ dwObjId ].Serialize( ar );
 				++dwSize;
 
-				//FLASSERT( m_apItem[ch].GetSerialNumber() != 0 );
 			}
 		}
 
@@ -967,10 +966,6 @@ template <class T> bool CItemContainer<T>::Swap( DWORD dwSrcObjIndex, DWORD dwDe
 		return false;
 	}
 
-// 	if( dwSrcObjIndex < MAX_HUMAN_PARTS || dwDestObjIndex < MAX_HUMAN_PARTS )
-// 	{
-// 		return false;
-// 	}
 
 	FLItemElem* pSrFLItemElem		= (FLItemElem*)GetAtId( m_apIndex[ dwSrcObjIndex ] );
 	FLItemElem* pDestItemElem	= (FLItemElem*)GetAtId( m_apIndex[ dwDestObjIndex ] );
@@ -999,7 +994,6 @@ template <class T> bool CItemContainer<T>::Swap( DWORD dwSrcObjIndex, DWORD dwDe
 		return false;
 	}
 
-//	return false;
 }
 
 template <class T> BOOL CItemContainer<T>::IsFull( T* pElem, int nNum )
@@ -1168,7 +1162,6 @@ template <class T> BOOL CItemContainer<T>::Add( T* pElem )
 						nNumtmp					-= (int)pItemProp->dwPackMax;
 
 // #ifdef __WORLDSERVER
-// 						pElem->SetSerialNumber();
 // #endif // __WORLDSERVER
 					}
 					else
@@ -1306,7 +1299,6 @@ template <class T> BOOL CItemContainer<T>::Add( T* pElem, DWORD* pItemObjID, int
 						++( *pCount );
 
 // #ifdef __WORLDSERVER
-// 						pElem->SetSerialNumber();
 // #endif // __WORLDSERVER
 					}
 					else
@@ -1742,7 +1734,6 @@ template <class T> bool CItemContainer<T>::AddItemToItem( DWORD dwSrcObjIndex, D
 		return false;
 	}
 
-//	return false;
 }
 #ifdef INVENTORY_ITEM_ALIGN
 template <class T> void CItemContainer<T>::Align(DWORD dwIndex)
@@ -1867,7 +1858,6 @@ template <class T> bool CItemContainer<T>::ChangeItemToItem( DWORD dwSrcObjIndex
 		return true;
 	}
 
-//	return false;
 }
 
 // When an item is moved to an empty slot - for inventory, movement may be impossible depending on the item type
@@ -1929,7 +1919,6 @@ template <class T> bool CItemContainer<T>::MoveItemToEmpty( DWORD dwSrcObjIndex,
 		return true;
 	}
 
-//	return false;
 }
 //////////////////////////////////////////////////////////////////////////
 

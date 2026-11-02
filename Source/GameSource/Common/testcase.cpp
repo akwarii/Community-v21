@@ -29,7 +29,6 @@ CTestCaseMgr* CTestCaseMgr::Instance()
 
 void CTestCaseMgr::Test()
 {
-//	BOOL bResult	= TRUE;
 	for( VTC::iterator i = m_vTestCases.begin(); i != m_vTestCases.end(); ++i )
 		(*i)->Test();
 }

@@ -47,7 +47,6 @@ void FLShutdownRule_Mng::TryShutdown()
 			continue;
 
 		pUser->AddDefinedText( TID_MMI_SHUTDOWNNOTICE02 );
-		//g_xWSUserManager->RemoveUser( pUser->m_Snapshot.dpidUser );
 		g_DPSrvr.QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer );
 	}	
 

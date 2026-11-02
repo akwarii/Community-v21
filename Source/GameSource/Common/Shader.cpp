@@ -65,7 +65,6 @@ HRESULT CShader::LoadEffect( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName )
 	}
 	
 	m_pEffect->SetTechnique( hTechnique );
-//	m_pEffect->SetTexture( "DiffuseTexture", m_pTexture0 );
 
 	return S_OK;
 }

@@ -45,7 +45,6 @@ bool	FLItemAction_PK_Penalty::Use( FLWSUser & kUser, FLItemElem & kItemElem, CAr
 	// When the PK disposition value reaches 0, the Angel buff is removed..
 	if( kUser.HasBuffByIk3( IK3_ANGEL_BUFF ) == TRUE && kUser.GetPKPropensity() == 0 )
 	{
-//		kUser.RemoveIk3Buffs( IK3_ANGEL_BUFF );
 		kUser.RemoveAngel();
 	}
 	//////////////////////////////////////////////////////////////////////////

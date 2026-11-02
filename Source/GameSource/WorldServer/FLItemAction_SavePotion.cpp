@@ -133,7 +133,6 @@ bool FLItemAction_SavePotionCharge::Apply( FLWSUser & kUser, FLItemElem & io_kUs
 	kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT03, "%d %d", nFillHP, pDestSpec->nAdjParamVal[0] );
 
 	// Delete / log\t\t//Want to generalize
-//	if( pSrcSpec->bPermanence != TRUE )
 	{
 		g_DPSrvr.PutItemLog( &kUser, "*", "charge potion", &io_kUseItem, nConsumeCount );
 		kUser.RemoveItem( io_kUseItem.m_dwObjId, nConsumeCount );

@@ -56,7 +56,6 @@ BOOL GetPWDFromToken( const char* szToken, char* szPWD )
 
 	{
 		// uncomment this block to make encrypted password
-		// unsigned char input[24] = { '1', '2', };       // original password
 		unsigned char input[24] = {0, };       // original password
 		unsigned char output[24];
 		
@@ -257,7 +256,6 @@ BOOL CQuery::Connect(int Type, char *ConStr, char *UID, const char *PWD)
 		return FALSE;
 	}
 
-//	::SQLSetStmtOption(hStmt, SQL_QUERY_TIMEOUT, 10);  // 10 sec timeout 
 	return TRUE;
 }
 #endif
@@ -411,17 +409,8 @@ BOOL	CQuery::BindParameterVarChar( SQLSMALLINT ParamType, SQLUINTEGER ColumnSize
 //                            SQLPOINTER  parameterValuePtr,
 //                            SQLINTEGER bufferLength,
 //                            SQLINTEGER *strLen_or_IndPtr)
-// {
 // 	SQLRETURN result = ::SQLBindParameter( hStmt, parameterNumber, inputOutputType, valueType, parameterType, columnSize,
 // 		                                decimalDigits, parameterValuePtr, bufferLength, strLen_or_IndPtr );
-// 	if( result != SQL_SUCCESS )
-// 	{
-// 		FLERROR_LOG( PROGRAM_NAME, _T( "result : %d, ThreadID : %d" ), result, ::GetCurrentThreadId() );
-// 		return FALSE;
-// 	}
-// 	else
-// 		return TRUE;
-// }
 
 // Execute the SQL statement. On failure, print diagnostic info and return FALSE.
 BOOL CQuery::Exec(LPCTSTR szSQL)
@@ -467,7 +456,6 @@ BOOL CQuery::Exec(LPCTSTR szSQL)
 
 BOOL CQuery::MoreResults()
 {
-//	Clear();	// Experimentally, always run in a cleared state.
 	
 	SQLRETURN ret = SQLMoreResults( hStmt );
 	switch( ret ) {
@@ -864,7 +852,6 @@ BOOL CQuery::PrepareQuery( const TCHAR * szQuery )
 	if( result != SQL_SUCCESS )
 	{
 		PrintDiag( szQuery, SQL_HANDLE_STMT );
-		//FLERROR_LOG( PROGRAM_NAME, _T( "SQLPrepare :: result, (%s) " ), result,  );
 		return FALSE;
 	}
 
@@ -931,61 +918,13 @@ BOOL CQuery::GetColumns( SQLCHAR * szTable, ColumnInfoVec & o_vecColumnInfo )
 	}
 
 
-	//const size_t DB_STR_MAX = 31;
 
-	//char szCatalog[ DB_STR_MAX ]		= { 0 };
-	//char szSchema[ DB_STR_MAX ]			= { 0 };
-	//char szTableName[ DB_STR_MAX ]		= { 0 };
-	//char szColumnName[ DB_STR_MAX ]		= { 0 };
-	//SQLSMALLINT shDataType				= 0;
-	//char szDataTypeName[ DB_STR_MAX ]	= { 0 };
-	//SQLINTEGER nColSize					= 0;
-	//SQLINTEGER nBufferLen				= 0;
-	//SQLSMALLINT shDecimalDigits			= 0;
-	//SQLSMALLINT shNumPrecRadix			= 0;
-	//SQLSMALLINT shNullAble				= 0;
-	//char szRemark[ DB_STR_MAX ]			= { 0 };
-	//char szColumnDefault[ DB_STR_MAX ]	= { 0 };
-	//SQLSMALLINT shSqlDataType			= 0;
-	//SQLSMALLINT shSqlDataTypeSub		= 0;
-	//SQLSMALLINT shCharOctetLen			= 0;
-	//SQLSMALLINT shOrdinalPosition		= 0;
- //   char szIsNullAble[ DB_STR_MAX ]		= { 0 };
 
 	//SQLLEN len;
 
-	//::SQLBindCol( hStmt, 1, SQL_C_CHAR, szCatalog, _countof( szCatalog ), &len );
-	//::SQLBindCol( hStmt, 2, SQL_C_CHAR, szSchema, _countof( szSchema ), &len );
-	//::SQLBindCol( hStmt, 3, SQL_C_CHAR, szTableName, _countof( szTableName ), &len );
-	//::SQLBindCol( hStmt, 4, SQL_C_CHAR, szColumnName, _countof( szColumnName ), &len );
-	//::SQLBindCol( hStmt, 5, SQL_C_SSHORT, &shDataType, 0, &len );
-	//::SQLBindCol( hStmt, 6, SQL_C_CHAR, szDataTypeName, _countof( szDataTypeName ), &len );
-	//::SQLBindCol( hStmt, 7, SQL_C_SLONG, &nColSize, 0, &len );
-	//::SQLBindCol( hStmt, 8, SQL_C_SLONG, &nBufferLen, 0, &len );
-	//::SQLBindCol( hStmt, 9, SQL_C_SSHORT, &shDecimalDigits, 0, &len );
-	//::SQLBindCol( hStmt, 10, SQL_C_SSHORT, &shNumPrecRadix, 0, &len );
-	//::SQLBindCol( hStmt, 11, SQL_C_SSHORT, &shNullAble, 0, &len );
-	//::SQLBindCol( hStmt, 12, SQL_C_CHAR, szRemark, _countof( szRemark ), &len );
-	//::SQLBindCol( hStmt, 13, SQL_C_CHAR, szColumnDefault, _countof( szColumnDefault ), &len );
-	//::SQLBindCol( hStmt, 14, SQL_C_SSHORT, &shSqlDataType, 0, &len );
-	//::SQLBindCol( hStmt, 15, SQL_C_SSHORT, &shSqlDataTypeSub, 0, &len );
-	//::SQLBindCol( hStmt, 16, SQL_C_SSHORT, &shCharOctetLen, 0, &len );
-	//::SQLBindCol( hStmt, 17, SQL_C_SSHORT, &shOrdinalPosition, 0, &len );
-	//::SQLBindCol( hStmt, 18, SQL_C_CHAR, szIsNullAble, _countof( szIsNullAble ), &len );
 
-	//for( ;; )
-	//{
-	//	const SQLRETURN ret		= ::SQLFetch( hStmt );
-	//	if( ret == SQL_ERROR )
-	//	{
-	//		PrintDiag( NULL, SQL_HANDLE_STMT );
-	//		return FALSE;
-	//	}
 
-	//	if( ret == SQL_NO_DATA )
-	//		break;
 
-	//	char szOut[ 1024 ]	= { 0 };
 	//	FLSPrintf( szOut, _countof( szOut ), "[ szCatalog(%s) szSchema(%s) szTableName(%s) szColumnName(%s)\
 	//		shDataType(%d) szDataTypeName(%s) nColSize(%d) nBufferLen(%d) shDecimalDigits(%d)\
 	//		shNumPrecRadix(%d) shNullAble(%d) szRemark(%s) szColumDefault(%s) shSqlDataType(%d)\
@@ -995,8 +934,6 @@ BOOL CQuery::GetColumns( SQLCHAR * szTable, ColumnInfoVec & o_vecColumnInfo )
 	//		, shNumPrecRadix, shNullAble, szRemark, szColumnDefault, shSqlDataType
 	//		, shSqlDataTypeSub, shCharOctetLen, shOrdinalPosition, szIsNullAble );
 
-	//	int i = 0;
-	//}
 
 
 
@@ -1006,15 +943,7 @@ BOOL CQuery::GetColumns( SQLCHAR * szTable, ColumnInfoVec & o_vecColumnInfo )
 }
 
 //void CQuery::SetTable( const char * szTableName )
-//{
-//	if( szTableName == NULL )
-//	{
-//		szTable[ 0 ]		= '\0';
-//		return;
-//	}
 //
-//	FLStrcpy( szTable, _countof( szTable ), szTableName );
-//}
 
 EXPINTEGER CQuery::GetExpInteger( int nCol )
 {

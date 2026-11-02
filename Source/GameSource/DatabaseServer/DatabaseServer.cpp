@@ -6,7 +6,6 @@
 #undef IDC_STATIC
 #endif
 
-//#include <vld/vld.h>
 
 
 #include "resource.h"
@@ -97,8 +96,6 @@ BOOL	Script( LPCSTR lpszFileName );
 #define	TID_QUERY_REMOVE_GUILD_BANK_TBL	3
 #define	TIMER_ID_EVENT_GENERIC	4
 
-//#if defined(__INTERNALSERVER)
-//	static char g_szINI[] = "databaseserver.ini";
 //#else
 	static char g_szINI[] = "..\\script\\databaseserver.ini";
 //#endif
@@ -110,7 +107,6 @@ BOOL	Script( LPCSTR lpszFileName );
 #include <dump/FLDumpInstaller.h>
 #include "../CommonDefine/FLCommonDumper.h"
 
-//#include <bugtrap/FLBugTrapper.h>
 
 #include <FLIncludeAllLibrary.h>
 //	ENDTEST100111	FFL_DUMP
@@ -133,9 +129,7 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 #endif
 
 // #ifdef __MAINSERVER
-// 	FLBugTrapper::Install( PROGRAM_NAME );
 // #else
-// 	FLBugTrapper::Install( PROGRAM_NAME, true );
 // #endif // __MAINSERVER
 	//	ENDTEST100111	FFL_DUMP
 	//////////////////////////////////////////////////////////////////////////
@@ -187,7 +181,6 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
 	wcex.hInstance		= hInstance;
 	wcex.hIcon			= LoadIcon(hInstance, (LPCTSTR)IDI_DATABASESERVER);
 	wcex.hCursor		= LoadCursor(NULL, IDC_ARROW);
-//	wcex.hbrBackground	= (HBRUSH)(COLOR_WINDOW+1);
 	wcex.hbrBackground	= (HBRUSH)COLOR_MENUTEXT;
 	wcex.lpszMenuName	= (LPCSTR)IDC_DATABASESERVER;
 	wcex.lpszClassName	= szWindowClass;
@@ -277,7 +270,6 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 
 	if( !CEventGeneric::GetInstance()->LoadScript( "propEvent.script" ) )
 	{
-//		FLASSERT( 0 );
 		AfxMessageBox( "propEvent.script" );
 	}
 	SetTimer( hWnd, TIMER_ID_EVENT_GENERIC, MIN( 1 ), NULL );
@@ -297,7 +289,6 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	{
 		FLASSERT( 0 );
 	}
-	//CQuizDBMng::GetInstance()->PostRequest( QUERY_QUIZ_INIT );
 
 	GuildHouseDBMng->PostRequest( GUILDHOUSE_LOAD );
 	CCampusHelper::GetInstance()->PostRequest( CAMPUS_LOAD );
@@ -336,7 +327,6 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 		return FALSE;
 	g_dpAccountClient.SendAddIdofServer( g_appInfo.dwSys );
 
-	//NotifyProcessStart( g_appInfo.dwId );	
 
 	int x = 0, y = 0;
 	SetWindowPos( hWnd, NULL, x, y, 400, 416, SWP_SHOWWINDOW );
@@ -384,7 +374,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	{
 		case WM_COMMAND:
 			wmId    = LOWORD(wParam); 
-			//wmEvent = HIWORD(wParam); 
 			// Parse the menu selections:
 			switch (wmId)
 			{
@@ -475,7 +464,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 							LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus		= g_DbManager.AllocRequest();
 							lpDbOverlappedPlus->nQueryMode	= QM_GETMAIL_REALTIME;
 							PostQueuedCompletionStatus( g_DbManager.m_hIOCPGuild, 1, NULL, &lpDbOverlappedPlus->Overlapped );
-							//g_DbManager.QueryGetMailRealTime();
 						}
 						break;
 						
@@ -508,9 +496,6 @@ BOOL Script( LPCSTR lpszFileName )
 {
 	CDbManager& db = CDbManager::GetInstance();
 
-//	BOOL	bToolRemoveQuest	= FALSE;
-//	BOOL	bToolItemId		= FALSE;
-//	BOOL	bToolRestorePet	= FALSE;
 	CScanner s;
 
 	if( s.Load( lpszFileName ) )

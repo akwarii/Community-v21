@@ -40,7 +40,6 @@ public:
 	void					Load();
 
 	void					DropItemNGold( CMover & kMonster, FLWSUser & kUser );
-	//void					DropItemNGold( CMover & kMonster, CMover & kUser );
 
 private:
 	typedef					std::map< DWORD/*MonsterID*/, FLMonsterDropSet_Mng >	DropSetMngMap;

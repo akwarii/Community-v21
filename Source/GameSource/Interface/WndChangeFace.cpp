@@ -29,9 +29,6 @@ void CWndChangeFace::OnDraw( C2DRender* p2DRender )
 
 		rect.OffsetRect( m_nSelectFace * 86, 0 );
 
-		//point.x -= 10;
-		//point.y -= 25;
-		//point.x /= 86;
 
 		p2DRender->RenderRect( rect, 0xff0000ff );	
 
@@ -117,7 +114,6 @@ CWndChangeSex::CWndChangeSex()
 { 
 	m_nSelectFace = 0;
 	m_pModel          = NULL;
-//	m_dwItemId	= 0;
 	m_dwItemId	= NULL_ID;
 	m_dwObjId	= NULL_ID;
 } 

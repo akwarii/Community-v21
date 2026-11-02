@@ -52,8 +52,6 @@ void FLDropPenalty_ByLevelDist::Load()
 		const float fItemRate	= kScript.GetFloat( TRUE );
 		const float fGoldRate	= kScript.GetFloat( TRUE );
 
-		//if( line == 1 )\t\t\t\t\t// Skip title
-		//	continue;
 
 		//2. insert
 		if( nLevelMax == 0 )

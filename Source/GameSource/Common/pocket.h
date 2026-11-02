@@ -61,7 +61,6 @@ public:
 #ifdef __WORLDSERVER
 	void	ProcessExpiring( void );
 #endif	// __WORLDSERVER
-//	CPocket*	GetPocket( int nPocket );
 
 #ifdef __CLIENT
 	FLItemElem*	GetAt( int nPocket, int nIndex );

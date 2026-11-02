@@ -8,7 +8,6 @@ CWndScrollBar::CWndScrollBar()
 	m_nScrollMinPos = 0;
 	m_nScrollMaxPos = 0;
 	m_nScrollPage = 0;
-	//m_dwScrollStyle = 0;
 	m_byWndType = WTYPE_SCROLLBAR;
 }
 CWndScrollBar::~CWndScrollBar()
@@ -310,12 +309,10 @@ BOOL CWndScrollBar::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		case 1000: 
 			if(--m_nScrollPos < m_nScrollMinPos)
 				m_nScrollPos = m_nScrollMinPos;
-			//FLTRACE_LOG( PROGRAM_NAME, _T( "%d" ), m_nScrollPos);
 			break;
 		case 1001:
 			if(++m_nScrollPos > m_nScrollMaxPos - m_nScrollPage)
 				m_nScrollPos--;// = m_nScrollMaxPos - m_nScrollPage;
-			//FLTRACE_LOG( PROGRAM_NAME, _T( "%d" ), m_nScrollPos);
 			break;
 	}
 	return TRUE;
@@ -333,7 +330,6 @@ void CWndScrollBar::OnSize(UINT nType, int cx, int cy)
 	m_wndArrow1.SetWndRect( CRect( rect.left, rect.top, rect.right, rect.top + rect.Width() ) );
 	m_wndArrow2.SetWndRect( CRect( rect.left, rect.bottom - rect.Width(), rect.right, rect.bottom) );
 
-//	m_string.Reset( m_pFont, &GetClientRect() );
 	CWndBase::OnSize( nType, cx, cy);
 }
 

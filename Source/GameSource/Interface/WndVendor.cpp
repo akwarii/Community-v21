@@ -155,7 +155,6 @@ void CWndVendor::ReloadItemList()
 						// If the counts differ, adjust the count 	
 						if(g_Neuz.m_aSavedInven[i].m_nExtra > pItemElem->m_nItemNum)
 						{
-							//g_Neuz.m_aSavedInven[i].m_nExtra = pItemElem->m_nItemNum;
 							// 100304_mirchang vendor item check
 							g_Neuz.m_aSavedInven[i].m_dwObjId = 0;
 							g_Neuz.m_aSavedInven[i].m_nExtra = 0;
@@ -251,7 +250,6 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 
 //sun: 9th Succession system related Client
-//					PT_ITEM_SPEC pItemProp = pItemBase->GetProp();
 					FLItemElem* pItemElem = (FLItemElem*)pItemBase;
 					if( pItemElem->IsFlag( FLItemElem::expired ) )
 						return TRUE;
@@ -359,7 +357,6 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			pBox->SetVendorName( strFormat );
 			pBox->SetValue( prj.GetText( TID_GAME_VENDOR_START ) );
 
-//			g_DPlay.SendPVendorOpen( (const char*)strFormat );
 
 			CWndButton* pWndButton	= (CWndButton*)GetDlgItem( WIDC_OK );
 			pWndButton->SetVisible( FALSE );
@@ -417,8 +414,6 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			FLItemBase	apItem_VT[MAX_VENDITEM];		/// vendor and trader share pointer array
 			ZeroMemory( apItem_VT, sizeof( apItem_VT ) );
 
-			//if( g_pPlayer->m_vtInfo.IsVendorOpen() )
-			//{
 				for( int i = 0; i < MAX_VENDITEM; i++ )
 				{
 					// Clear the list. 
@@ -432,7 +427,6 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 				// Also clear the save buffer
 				memset(g_Neuz.m_aSavedInven, 0, sizeof(g_Neuz.m_aSavedInven));
-			//}
 		}
 
 	}
@@ -494,7 +488,6 @@ CWndVendorMessage::~CWndVendorMessage()
 		m_wndInfo.Destroy();
 	}
 
-//	g_Chatting.m_nSizeofMember = 0;
 } 
 void CWndVendorMessage::OnDraw( C2DRender* p2DRender ) 
 { 
@@ -641,7 +634,6 @@ void CWndVendorMessage::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
 		strMessage.Format( "#cffff0000%s%s :#nc\n  %s\n", lpszFrom, prj.GetText(TID_GAME_FROM3), lpszMessage );
 	else
 		strMessage.Format( "#cff0000ff%s%s :#nc\n  %s\n", lpszFrom, prj.GetText(TID_GAME_FROM3), lpszMessage );
-	//  	strMessage.Format( "#cff0000ff%s's words :#nc\n  %s\n", lpszFrom, lpszMessage );
 	
 	m_wndChat.AddString( strMessage );
 	m_wndChat.m_wndScrollBar.SetMaxScrollPos();

@@ -241,8 +241,6 @@ std::map<DWORD, int> CEventLua::GetItem( DWORD dwLevel )
 {
 	std::map<DWORD, int> mapItem;
 
-// 	if( _GetContentState( CT_DROP_ITEM_REFORM ) == CS_VER1 )
-// 		return mapItem;
 
 	if( !IsPossible() )
 		return mapItem;
@@ -538,8 +536,6 @@ void CEventLua::SetLevelUpGift( FLWSUser* pUser, int nLevel )
 			itemElem.SetSerialNumber();
 			
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "E";
-			//aLogItem.SendName = pUser->GetName();
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "E" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			aLogItem.WorldId = pUser->GetWorld()->GetID();
@@ -548,14 +544,12 @@ void CEventLua::SetLevelUpGift( FLWSUser* pUser, int nLevel )
 			
 			if( pUser->CreateItem( &itemElem ) )
 			{	// Write log
-				//aLogItem.RecvName = "EVENT_LEVELUP_GIFT";
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "EVENT_LEVELUP_GIFT" );
 				g_DPSrvr.OnLogItem( aLogItem, &itemElem, nItemNum );
 			}
 			else
 			{	// Pay by mail
 				g_dpDBClient.SendQueryPostMail( pUser->m_idPlayer, 0, itemElem, 0, "", "" );
-				//aLogItem.RecvName = "EVENT_LEVELUP_GIFT_POST";
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "EVENT_LEVELUP_GIFT_POST" );
 				g_DPSrvr.OnLogItem( aLogItem, &itemElem, nItemNum );
 			}
@@ -678,8 +672,6 @@ void CEventLua::EventSpawnProcess()
 	{
 		return;
 	}
-	//if( m_mapSpawnList.size() <= 0 )
-	//	return;
 
 	for( std::map<BYTE, VECSPAWNINFO>::iterator itMap=m_mapSpawnList.begin(); itMap!=m_mapSpawnList.end(); itMap++ )
 	{
@@ -1093,79 +1085,29 @@ float CEventLua::GetTroupeExpUpFactor( DWORD dwTroupeMemberCount )
 
 //////////////////////////////////////////////////////////////////////////
 // void	CEventLua::GetDailyKeepConnectEvent()
-// {
-// 	if( IsPossible() == FALSE )
-// 	{
-// 		return;
-// 	}
 // 
-// 	m_kFlyffPiece.Init();
 // 
-// 	if( m_Lua.GetLuaFunction( "GetDailyKeepConnectEvent" ) )
-// 	{
-// 		m_Lua.CallLuaFunction( 0, 1 );
-// 		if( m_Lua.IsNil( -1 ) )
-// 		{
-// 			m_Lua.Pop(0);
-// 			return;
-// 		}
 // 
-// 		m_Lua.PushNil();
-// 		while( m_Lua.TableLoop(-2) )
-// 		{
-// 			const int nDay			= static_cast<int>( m_Lua.GetFieldToNumber( -1, "nDay" ) );
-// 			const DWORD dwKeepTime	= static_cast<DWORD>( m_Lua.GetFieldToNumber( -1, "dwKeepTime" ) );
-// 			const DWORD dwItemID	= static_cast<DWORD>( CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strItemID" ) ) );
-// 			const int nMinQuantity	= static_cast<int>( m_Lua.GetFieldToNumber( -1, "nMinQuantity" ) );
-// 			const int nMaxQuantity	= static_cast<int>( m_Lua.GetFieldToNumber( -1, "nMaxQuantity" ) );
-// 			const BYTE byFlag		= static_cast<BYTE>( m_Lua.GetFieldToNumber( -1, "byFlag" ) );
 // 
-// 			T_DAILY_CONNECTION_DATA kConnectionData( nDay, dwKeepTime );
-// 			T_DAILY_ITEM_DATA kItemData( dwItemID, nMinQuantity, nMaxQuantity, byFlag );
 // 
-// 			m_kFlyffPiece.InsertDailyConnectionData( kConnectionData );
-// 			m_kFlyffPiece.InsertDailyItemData( nDay, kItemData );
 // 
-// 			m_Lua.Pop(1);
-// 		}
-// 	}
-// 	m_Lua.Pop(0);
 // 
-// 	const bool bActivate = m_kFlyffPiece.CheckDailySettingData();
 // 
-// 	m_kFlyffPiece.SetActivate( bActivate );
-// }
 // 
 // void	CEventLua::OnDailyKeepConnection( FLWSUser* pUser, const DWORD dwTick ) const
-// {
-// 	m_kFlyffPiece.OnDailyKeepConnection( pUser, dwTick );
-// }
 // 
 // bool	CEventLua::StartBurningMode( const T_BURNING_MODE & kMode )
-// {
-// 	return m_kFlyffPiece.SetBurningMode( kMode );
-// }
 // 
 // bool	CEventLua::EndBurningMode()
-// {
-// 	return m_kFlyffPiece.InitializeBurningMode();
-// }
 // 
 // void	CEventLua::ProcessCheckBurningMode( const time_t time )
-// {
-// 	const DWORD dwEndMode = m_kFlyffPiece.ProcessCheckBurningMode( time );
 // 
-// 	if( dwEndMode != E_BURNING_MODE_NONE && g_uIdofMulti == 1 )
-// 	{
 // // 		FLPacketBroadCastMessageNoti toCoreSrvr;
 // // 		toCoreSrvr.byBroadCastType	= BROADCAST_TYPE_PUTSTRING;
 // // 		FLStrcpy( toCoreSrvr.szMessage, _countof( toCoreSrvr.szMessage ), prj.GetText( TID_MMI_FLYFFPIECE_TEXT07 ) );
 // // 
 // // 		g_DPCoreClient.SendPacket( &toCoreSrvr );
 // 
-// 		g_DPCoreClient.SendSystem( prj.GetText( TID_MMI_FLYFFPIECE_TEXT07 ) );
-// 	}
-// }
 //////////////////////////////////////////////////////////////////////////
 
 #endif // __WORLDSERVER
@@ -1224,7 +1166,6 @@ void CEventLuaProxy::Initialize( CEventLua* pEventLua )
 	pEventLua->GetTroupeExpUpEvent();
 
 	//////////////////////////////////////////////////////////////////////////
-//	pEventLua->GetDailyKeepConnectEvent();
 	//////////////////////////////////////////////////////////////////////////
 }
 #endif // __WORLDSERVER

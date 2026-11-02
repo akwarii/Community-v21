@@ -39,26 +39,16 @@ FLSnapshotCharacterServerTransformNoti::FLSnapshotCharacterServerTransformNoti()
 FLPacket( SNAPSHOTTYPE_CHARACTER_SERVER_TRANSFORM_OPEN_NOTI )
 {
 	dwItemObjID		= NULL_ID;
-//	vecServerInfo.clear();
 }
 
 bool	FLSnapshotCharacterServerTransformNoti::BodySerialize( CAr& kAr )	const
 {
 	kAr << dwItemObjID;
 	
-// 	BYTE byCount = 0;
-// 	ptrdiff_t nCountPos = kAr.ReserveSpace( sizeof( byCount ) );
 // 
-// 	std::vector< T_SERVER_INFO >::const_iterator pos = vecServerInfo.begin();
-// 	std::vector< T_SERVER_INFO >::const_iterator end = vecServerInfo.end();
 // 
-// 	for( ; pos != end; ++pos )
-// 	{
 // 		kAr << *pos;
-// 		++byCount;
-// 	}
 // 
-// 	kAr.WriteReservedSpace( nCountPos, &byCount, sizeof( byCount ) );
 
 	return true;
 }
@@ -67,15 +57,10 @@ bool	FLSnapshotCharacterServerTransformNoti::BodyDeserialize( CAr& kAr )
 {
 	kAr >> dwItemObjID;
 
-// 	BYTE byCount = 0;
 // 	kAr >> byCount;
 // 
-// 	for( BYTE byNth = 0; byNth < byCount; ++byNth )
-// 	{
 // 		T_SERVER_INFO kServerInfo;
 // 		kAr >> kServerInfo;
-// 		vecServerInfo.push_back( kServerInfo );
-// 	}
 
 	return true;
 }

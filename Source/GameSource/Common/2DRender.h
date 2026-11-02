@@ -29,12 +29,8 @@ public:
 	CRectClip(POINT topLeft,POINT bottomRight) : CRect(topLeft,bottomRight) { }
 
 	BOOL Clipping(CRect& rect) const;
-//BOOL Clipping(CRect& os,Rect& is);
 
-	//BOOL Clipping(CPtSz& os,CPtSz& is) const;
 
-	//BOOL PtSzLapRect(CPtSz ptSz) const;
-	//BOOL PtSzInRect (CPtSz ptSz) const;
 	BOOL RectLapRect(CRect rect) const;
 	BOOL RectInRect (CRect rect) const;
 };
@@ -78,9 +74,6 @@ inline void SetDrawVertex( DRAWVERTEX* pVertices, FLOAT x, FLOAT y, DWORD dwColo
 }
 inline void SetTextureVertex( TEXTUREVERTEX* pVertices, FLOAT x, FLOAT y, FLOAT u, FLOAT v )
 {
-	//pVertices->x     = (FLOAT)x - 0.5f;
-	//pVertices->y     = (FLOAT)y - 0.5f;
-	//pVertices->z     = 0.0f;
 	pVertices->vec = D3DXVECTOR3( x - 0.5f, y - 0.5f, 0 );
 	pVertices->rhw   = 1.0f;
 	pVertices->u     = u;
@@ -88,9 +81,6 @@ inline void SetTextureVertex( TEXTUREVERTEX* pVertices, FLOAT x, FLOAT y, FLOAT 
 }
 inline void SetTextureVertex2( TEXTUREVERTEX2* pVertices, FLOAT x, FLOAT y, FLOAT u, FLOAT v, DWORD dwColor )
 {
-	//pVertices->x     = (FLOAT)x - 0.5f;
-	//pVertices->y     = (FLOAT)y - 0.5f;
-	//pVertices->z     = 0.0f;
 	pVertices->vec = D3DXVECTOR3( x - 0.5f, y - 0.5f, 0 );
 	pVertices->rhw   = 1.0f;
 	pVertices->u     = u;
@@ -219,7 +209,6 @@ public:
 	BOOL CreateTexture( LPDIRECT3DDEVICE9 pd3dDevice, int nWidth, int nHeight, 
 						   UINT Levels, DWORD Usage, D3DFORMAT Format, D3DPOOL Pool = D3DPOOL_DEFAULT );
 	BOOL LoadTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileName, D3DCOLOR d3dKeyColor, BOOL bMyLoader = FALSE );
-	//BOOL LoadTextureFromRes( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileName, D3DCOLOR d3dKeyColor, BOOL bMyLoader = FALSE );
 	void Render( C2DRender* p2DRender, CPoint pt, DWORD dwBlendFactorAlhpa = 255 ) {
 		p2DRender->RenderTexture( pt, this, dwBlendFactorAlhpa ); 
 	}
@@ -249,9 +238,7 @@ public:
 		p2DRender->RenderTextureColor( pt, this, fscalX, fscalY, color ); 
 	}
 
-//	void RenderEffect1( C2DRender* p2DRender, CPoint pt );
 	
-	//CSize ComputeSize( CSize size );
 };
 class CTexturePack
 {

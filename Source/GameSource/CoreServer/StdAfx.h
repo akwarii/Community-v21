@@ -18,7 +18,6 @@
 
 #pragma	warning( push )
 #pragma warning( disable : 4819 )	
-//#include <d3dx9math.h>
 #pragma	warning( pop )
 
 #include <map>
@@ -64,7 +63,6 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include <Scanner.h>
 #include <projectcmn.h>
 #include <Timer.h>
-//#include <d3dfont.h>
 #include <DefineJob.h>
 #include <DefineNeuz.h>
 #include <authorization.h>

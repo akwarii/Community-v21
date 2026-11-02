@@ -88,17 +88,9 @@ private:
 
 
 //struct FLAutoFalse
-//{
 //	FLAutoFalse( BOOL & bFlag ) : m_bActive( true )	{}
 //	~FLAutoFalse()	
-//	{		
-//		if( m_bActive == true )
-//			m_bFlag				= FALSE;	
-//	}
 //
 //	void					Disable() { m_bActive	= false; }
 //
 //private:
-//	bool					m_bActive;
-//	BOOL &					m_bFlag;
-//};

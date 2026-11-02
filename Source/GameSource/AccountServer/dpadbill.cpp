@@ -4,7 +4,6 @@
 
 extern	CDPDBSrvr	g_dpDbSrvr;
 extern	char g_szBillingIP[16];
-//static const TCHAR	LOG_BUYING_INFO[] = _T( "BuyingInfo" );
 
 CDPAdbill::CDPAdbill()
 {
@@ -69,7 +68,6 @@ void CDPAdbill::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/, 
 	// END110315 game shop buying info
 	//////////////////////////////////////////////////////////////////////////
 
-//	FLTRACE_LOG( PROGRAM_NAME, _T( "RECV PACKETTYPE_BUYING_INFO FROM ADBILLSOFT" ) );
 	FLTRACE_LOG( PROGRAM_NAME, _T( "ACCOUNTSERVER.EXE\t// Recv from billing\t// dwServerIndex = %d\tdwPlayerId = %d\tdwSenderId=%d\tdwItemId = %d\tdwItemNum = %d" ),
 		pbi3->dwServerIndex, pbi3->dwPlayerId, pbi3->dwSenderId, pbi3->dwItemId, pbi3->dwItemNum );
 

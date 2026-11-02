@@ -100,11 +100,6 @@ void CDPLoginSrvr::OnPreJoin( CAr & ar )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "AddPlayer() return false, %d, %s" ), idPlayer, lpszPlayer );
 		CPlayer* pPlayer	= g_PlayerMng.GetPlayer( idPlayer );
-//		if( !pPlayer )
-//		{
-//			FLERROR_LOG( PROGRAM_NAME, _T( "ID not found" ) );
-//			pPlayer		= g_PlayerMng.GetPlayer( lpszPlayer );
-//		}
 		if( pPlayer )
 		{
 			if( *pPlayer->lpszAccount != '\0' )

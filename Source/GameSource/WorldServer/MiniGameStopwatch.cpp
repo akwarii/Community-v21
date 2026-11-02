@@ -10,7 +10,6 @@ CMiniGameStopwatch::CMiniGameStopwatch(void)
 CMiniGameStopwatch::CMiniGameStopwatch( CMiniGameBase* /*pMiniGame*/ )
 : m_nTargetTime( 0 )
 {
-	//CMiniGameStopwatch* pMiniGameStopwatch = static_cast<CMiniGameStopwatch*>( pMiniGame );
 }
 
 CMiniGameStopwatch::~CMiniGameStopwatch(void)

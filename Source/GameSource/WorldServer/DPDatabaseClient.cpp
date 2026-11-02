@@ -205,13 +205,10 @@ CDPDatabaseClient::CDPDatabaseClient()
 	ON_MSG( PACKETTYPE_SERIALNUMBER_ACK, OnSerialNumberAck );
 
 	//Cooperative donation
-	//ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_CONTRIBUTION_INFO_AND_CLEAR_EXPIRED_ACK, OnCooperativeContributions_ContributionInfo );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK, OnCooperativeContributions_Contribute );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_RANKING_ACK, OnCooperativeContributions_GetRanking );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_CONTRIBUTED_ACK, OnCooperativeContributions_GetContributed );
-	//ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_TRY_REWARD_ITEM_ACK, OnCooperativeContributions_TryRewardItem );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_TRY_WRITE_ITEM_REWARD_INFO_ACK, OnCooperativeContributions_TryWriteItemRewardInfo );
-	//ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_REWARD_ITEM_ACK, OnCooperativeContributions_RewardItem );
 	//Cooperative donation
 
 	//Colosseum
@@ -220,7 +217,6 @@ CDPDatabaseClient::CDPDatabaseClient()
 	// Teleport map
 	ON_MSG( PACKETTYPE_TELEPORT_MAP_POINT_LIST_NOTI, OnTeleportMapPointListNoti );
 
-	//ON_MSG( PACKETTYPE_CONSIGNMENT_SALE_USER_INFO_ACK, OnConsignmentSale_UserInfoAck );
 
 	ON_MSG( PACKETTYPE_CONSIGNMENT_SALE_SELL_ITEM_NOTI, OnConsignmentSale_SellItemNoti );
 	ON_MSG( PACKETTYPE_CONSIGNMENT_SALE_REGIST_ACK, OnConsignmentSale_RegistAck );
@@ -431,7 +427,6 @@ void CDPDatabaseClient::SendGuildCombatResult( void )
 {
 	BEFORESENDDUAL( ar, PACKETTYPE_RESULT_GUILDCOMBAT, DPID_UNKNOWN, DPID_UNKNOWN );
 
-	//	float fRequstCanclePercent = g_GuildCombatMng.m_nRequestCanclePercent / 100.0f;
 	float fNotRequestPercent = g_GuildCombatMng.m_nNotRequestPercent / 100.0f;
 	ar << g_GuildCombatMng.m_uWinGuildId;
 	ar << g_GuildCombatMng.m_nWinGuildCount;
@@ -580,7 +575,6 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 
 	DWORD dwWorldId, dwIndex;
 	DWORD dwSavePlayerTime = 0;
-	//	DWORD dwSaveFlyTime = 0;
 	int nMaximumLevel = 0;
 	DWORD dwAuthKey;
 	ar >> dwAuthKey;
@@ -650,7 +644,6 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 
 		//////////////////////////////////////////////////////////////////////////
 		// skill point check
-//		pUser->CorrectErrorsSkillPoint();
 		//////////////////////////////////////////////////////////////////////////
 
 		pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 10445, II_CHEERUP ) );
@@ -832,7 +825,6 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 		nOnError	= 700;
 #endif	// __ON_ERROR
 
-//		pUser->AdjustAuthority();
 
 		pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ) );
 
@@ -980,7 +972,6 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 		}
 		
 #endif
-		//pUser->AddGCIsRequest( g_GuildCombatMng.IsRequestWarGuild( pUser->m_idGuild, TRUE ) );
 		if( g_GuildCombatMng.m_nState != CGuildCombat::CLOSE_STATE )
 		{
 			g_xWSUserManager->AddGCGuildStatus( pUser->m_idGuild, pUser );
@@ -1007,8 +998,6 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 			}
 		}
 
-		// 		if( !pUser->GetWorld() )
-		// 			pUser->Replace( g_uIdofMulti, WI_WORLD_MADRIGAL, D3DXVECTOR3( 6983.0f, 0.0f, 3330.0f ) );
 
 		if( pUser->IsCollecting() )
 			pUser->StopCollecting();
@@ -1356,16 +1345,12 @@ void CDPDatabaseClient::OnGetPenyaGuildGC( CAr & ar, DPID, DPID )
 				((FLWSUser*)pMover)->AddGCGetPenyaGuild( nGetResult, nGetPenya );
 
 				LogItemInfo aLogItem;
-				//aLogItem.Action		= "9";
-				//aLogItem.SendName	= pMover->GetName();
-				//aLogItem.RecvName	= "GUILDCOMBAT_VG";
 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "9" );
 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pMover->GetName() );
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT_VG" );
 				aLogItem.WorldId	= pMover->GetWorld()->GetID();
 				aLogItem.Gold		= (DWORD)( pMover->GetGold() - nGetPenya );
 				aLogItem.Gold2		= pMover->GetGold();
-				//aLogItem.ItemName	= "SEED";
 				FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 				aLogItem.kLogItem.nQuantity	= static_cast<int>( nGetPenya );
 				g_DPSrvr.OnLogItem( aLogItem );
@@ -1418,16 +1403,12 @@ void CDPDatabaseClient::OnGetPenyaPlayerGC( CAr & ar, DPID, DPID )
 				((FLWSUser*)pMover)->AddGCGetPenyaPlayer( nGetResult, nGetPenya );
 
 				LogItemInfo aLogItem;
-				//aLogItem.Action		= "9";
-				//aLogItem.SendName	= pMover->GetName();
-				//aLogItem.RecvName	= "GUILDCOMBAT_VP";
 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "9" );
 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pMover->GetName() );
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT_VP" );
 				aLogItem.WorldId	= pMover->GetWorld()->GetID();
 				aLogItem.Gold		= (DWORD)( pMover->GetGold() - nGetPenya );
 				aLogItem.Gold2		= pMover->GetGold();
-				//aLogItem.ItemName	= "SEED";
 				FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 				aLogItem.kLogItem.nQuantity	= static_cast<int>( nGetPenya );
 				g_DPSrvr.OnLogItem( aLogItem );
@@ -1483,22 +1464,11 @@ void CDPDatabaseClient::SendUpdatePlayerData( FLWSUser* pUser )
 void	CDPDatabaseClient::SendPacket( const FLPacket* pPacket )
 {
 	SendPacket( DPID_UNKNOWN, DPID_UNKNOWN, pPacket );
-	//if( pPacket == NULL )
-	//{
-	//	return;
-	//}
 
 	//CAr ar;
-	//u_long nBufSize = 0;
 	//ar << DPID_UNKNOWN << DPID_UNKNOWN;
 
-	//if( pPacket->Serialize( ar ) == false )
-	//{
-	//	return;
-	//}
 
-	//LPBYTE lpBuf	= ar.GetBuffer( &nBufSize );
-	//Send( lpBuf, nBufSize, DPID_SERVERPLAYER );
 }
 
 void	CDPDatabaseClient::SendPacket( const DPID dpidCache, const DPID dpidUser, const FLPacket* pPacket )
@@ -1882,34 +1852,13 @@ void CDPDatabaseClient::SendLogSMItemUse( const char *Action, FLWSUser* pUser, F
 //   //   1 - Paid item used.
 //   //   2 - Paid item use expired.
 // 
-// 	BEFORESENDDUAL( ar, PACKETTYPE_LOG_ITEM, DPID_UNKNOWN, DPID_UNKNOWN );
-// 	ar.WriteString( Action );
-// 	ar.WriteString( pUser->GetName() );
-// 	if( strlen( szName1 ) > 0 )
-// 		ar.WriteString( szName1 );
-// 	else 
-// 		ar.WriteString( pUser->GetName() );
 // 
 // 	//////////////////////////////////////////////////////////////////////////
 //   // mirchang_101011 Added Send, Recv PlayerID to LOG_ITEM_STR
 // 	u_long idSendPlayer, idRecvPlayer;
-// 	idSendPlayer = idRecvPlayer = 0;
 // 
-// 	TCHAR szSendName[MAX_NAME] = { 0, };
-// 	TCHAR szRecvName[MAX_NAME] = { 0, };
 // 
-// 	FLStrcpy( szSendName, _countof( szSendName ), pUser->GetName() );
-// 	if( _tcslen( szName1 ) > 0 )
-// 	{
-// 		FLStrcpy( szRecvName, _countof( szRecvName ), szName1 );
-// 	}
-// 	else
-// 	{
-// 		FLStrcpy( szRecvName, _countof( szRecvName ), pUser->GetName() );
-// 	}
 // 
-// 	idSendPlayer = CPlayerDataCenter::GetInstance()->GetPlayerId( szSendName );
-// 	idRecvPlayer = CPlayerDataCenter::GetInstance()->GetPlayerId( szRecvName );
 // 
 // 	ar << idSendPlayer;
 // 	ar << idRecvPlayer;
@@ -1917,125 +1866,30 @@ void CDPDatabaseClient::SendLogSMItemUse( const char *Action, FLWSUser* pUser, F
 // 
 //   // chipi_090623 fix - For a buff that expired on first login, it comes in without a world. // Begin
 // 	// ar << pUser->GetWorld()->GetID();
-// 	DWORD dwWorldId = pUser->GetWorld() ? pUser->GetWorld()->GetID() : WI_WORLD_NONE;
 // 	ar << dwWorldId;
 // 	// chipi_090623 // End
-// 	ar << pUser->GetGold();
-// 	ar << pUser->GetGold();
 // 
 // 
-// 	if( pItemElem == NULL )
-// 	{
-// 		ar << static_cast<SERIALNUMBER>( 0 );
-// 		ar << static_cast<int>( 0 );
-// 		ar << static_cast<int>( 0 );
-// 		char szItemId[32] = {0, };
-// 		FLSPrintf( szItemId, _countof( szItemId ), "%d", pItemProp->dwID );
-// 		ar.WriteString( szItemId );
-// 		ar << static_cast<DWORD>( 1 );
-// 		ar << static_cast<int>( 0 );
 // 
-// 		const BYTE byProgramDataSlot	= GET_PLAYER_SLOT( pUser->m_nDBDataSlot );
 // 		ar << pUser->m_dwGoldBank[byProgramDataSlot];
-// 		ar << static_cast<int>( 0 );
-// 		ar << static_cast<int>( 0 );
-// 		ar << static_cast<int>( 0 );
-// 		ar << static_cast<int>( 0 );
-// 		ar << static_cast<BOOL>( 0 );
-// 		ar << static_cast<DWORD>( 0 );
-// 		ar << static_cast<int>( 0 );
-// 		ar << static_cast<int>( 0 );
 // 
-// 		ar << static_cast<BYTE>( 0 );
-// 		ar << static_cast<BYTE>( 0 );
-// 		ar << static_cast<DWORD>( 0 );
-// 		ar << static_cast<WORD>( 0 );
-// 		ar << static_cast<WORD>( 0 );
-// 		ar << static_cast<BYTE>( 0 );
-// 		ar << static_cast<BYTE>( 0 );
-// 		ar << static_cast<BYTE>( 0 );
-// 		ar << static_cast<BYTE>( 0 );
-// 		ar << static_cast<BYTE>( 0 );
 // 
-// 		ar << static_cast<DWORD>( 0 );
-// 		ar << static_cast<int>( 0 );
-// 		ar << static_cast<WORD>( 0 );
-// 		ar << static_cast<DWORD>( 0 );
-// 		ar << static_cast<WORD>( 0 );
 // 
-// 		for( DWORD dwNth = 0; dwNth < MAX_RANDOMOPTION_SIZE; ++dwNth )
-// 		{
-// 			ar << static_cast<DWORD>( 0 );
-// 			ar << static_cast<int>( 0 );
-// 		}
-// 	}
-// 	else
-// 	{
-// 		ar << pItemElem->GetSerialNumber();
 // 		ar << pItemElem->m_nHitPoint;
 // 		ar << pItemElem->m_nRepair;
 // 		//ar.WriteString( (char*)pItemElem->GetProp()->szName );
-// 		char szItemId[32] = {0, };
-// 		FLSPrintf( szItemId, _countof( szItemId ), "%d", pItemElem->GetProp()->dwID );
-// 		ar.WriteString( szItemId );
-// 		ar << static_cast<DWORD>( pItemElem->m_nItemNum );
-// 		ar << pItemElem->GetAbilityOption();
 // 
-// 		const BYTE byProgramDataSlot	= GET_PLAYER_SLOT( pUser->m_nDBDataSlot );
 // 		ar << pUser->m_dwGoldBank[byProgramDataSlot];
-// 		ar << static_cast<int>( 0 );
-// 		ar << static_cast<int>( 0 );
-// 		ar << static_cast<int>( pItemElem->m_byItemResist );
-// 		ar << static_cast<int>( pItemElem->m_nResistAbilityOption );
 // 		ar << pItemElem->m_bCharged;
 // 		ar << pItemElem->m_dwKeepTime;
 // 
-// 		ar << pItemElem->GetGeneralPiercingSize();
-// 		for( size_t i=0; i<pItemElem->GetGeneralPiercingSize(); i++ )
-// 		{
-// 			ar << pItemElem->GetGeneralPiercingItemID( i );
-// 		}
 // 
-// 		ar << pItemElem->GetUltimatePiercingSize();
-// 		for( size_t i=0; i<pItemElem->GetUltimatePiercingSize(); i++ )
-// 		{
-// 			ar << pItemElem->GetUltimatePiercingItemID( i );
-// 		}
 // 
 // 		// mirchang_100514 TransformVisPet_Log
-// 		if( pItemElem->IsTransformVisPet() == TRUE )
-// 		{
-// 			ar << static_cast<BYTE>( 100 );
-// 		}
-// 		else
-// 		{
-// 			ar << static_cast<BYTE>( 0 );
-// 		}
 // 
-// 		ar << static_cast<BYTE>( 0 );
-// 		ar << static_cast<DWORD>( 0 );
-// 		ar << static_cast<WORD>( 0 );
-// 		ar << static_cast<WORD>( 0 );
-// 		ar << static_cast<BYTE>( 0 );
-// 		ar << static_cast<BYTE>( 0 );
-// 		ar << static_cast<BYTE>( 0 );
-// 		ar << static_cast<BYTE>( 0 );
-// 		ar << static_cast<BYTE>( 0 );
 // 		// mirchang_100514 TransformVisPet_Log
 // 
-// 		ar << pItemElem->GetCoupleId();
-// 		ar << pItemElem->GetLevelDown();
-// 		ar << pItemElem->GetRandomOptionOriginID();
-// 		ar << pItemElem->GetRandomOptionExtensionSize();
-// 		ar << pItemElem->GetRandomOptionExtensionFlag();
 // 
-// 		for( DWORD dwNth = 0; dwNth < MAX_RANDOMOPTION_SIZE; ++dwNth )
-// 		{
-// 			ar << pItemElem->GetRandomOptionExtensionDstID( dwNth );
-// 			ar << pItemElem->GetRandomOptionExtensionAdjValue( dwNth );
-// 		}
-// 	}
-// 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPDatabaseClient::SendChangeBankPass( const char* szName, const char *szNewPass, u_long uidPlayer )
@@ -2067,13 +1921,9 @@ void CDPDatabaseClient::SendLogUniqueItem2( CMover* pMover, PT_ITEM_SPEC pItemPr
 	ar.WriteString( pMover->GetName() );
 	ar << pMover->GetWorld()->GetID();
 	ar << pMover->GetPos();
-	//	if( rItemElem.m_szItemText[0] == '\0' )
-	//ar.WriteString( pItemProp->szName );
 	char szItemId[32] = {0, };
 	FLSPrintf( szItemId, _countof( szItemId ), "%d", pItemProp->dwID );
 	ar.WriteString( szItemId );
-	//	else
-	//		ar.WriteString( rItemElem.m_szItemText );
 	ar << nOption;
 	ar << pMover->m_idPlayer;
 	SEND( ar, this, DPID_SERVERPLAYER );
@@ -2323,9 +2173,6 @@ void CDPDatabaseClient::SendPing( void )
 		}
 
 // #ifdef	__MAINSERVER
-// 		FLCommonDumper kDumper( _T( "Assert_" ) );
-// 		FLDumpRunner::DumpNow( &kDumper, FLDUMP_LEVEL_HEAVY, 0, _T( "TRANS : is not alive" ), _T( __FUNCTION__ ), __T( __FILE__ ), __LINE__ );
-// 		::PostQuitMessage( 0 );
 // #endif
 	}
 
@@ -2354,7 +2201,6 @@ void CDPDatabaseClient::OnPing( CAr & ar, DPID, DPID )
 void CDPDatabaseClient::SendQueryMailBox( u_long idReceiver )
 {
 	// 	//	BEGINTEST
-	// 	FLERROR_LOG( PROGRAM_NAME, _T( "[%d]" ), idReceiver );
 
 	BEFORESENDDUAL( ar, PACKETTYPE_QUERYMAILBOX, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << idReceiver;
@@ -2383,14 +2229,12 @@ void CDPDatabaseClient::OnMailBox( CAr & ar, DPID, DPID )
 	if( pMailBox )
 	{
 		// 		//	BEGINTEST
-		// 		FLERROR_LOG( PROGRAM_NAME, _T( "[%d]" ), idReceiver );
 
 		pMailBox->Read( ar );	// pMailBox->m_nStatus	= CMailBox::data;
 		FLWSUser* pUser	= g_xWSUserManager->GetUserByPlayerID( idReceiver );
 		if( IsValidObj( pUser ) )
 		{
 			// 			//	BEGINTEST
-			// 			FLERROR_LOG( PROGRAM_NAME, _T( "AddMailBox [%d]" ), idReceiver );
 
 			pUser->AddMailBox( pMailBox );
 			pUser->ResetCheckClientReq();
@@ -2467,7 +2311,6 @@ void CDPDatabaseClient::OnMailBoxReq( CAr & ar, DPID, DPID )
 void CDPDatabaseClient::SendQueryPostMail( u_long idReceiver, u_long idSender, FLItemElem& itemElem, int nGold, char* lpszTitle, char* lpszText )
 {
 	// 	//	BEGINTEST
-	// 	FLERROR_LOG( PROGRAM_NAME, _T( "Receiver[%d] Sender[%d]" ), idReceiver, idSender );
 
 	BEFORESENDDUAL( ar, PACKETTYPE_QUERYPOSTMAIL, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << idReceiver << idSender;
@@ -2517,7 +2360,6 @@ void CDPDatabaseClient::SendQueryReadMail( u_long idReceiver, u_long nMail )
 void CDPDatabaseClient::OnPostMail( CAr & ar, DPID, DPID )
 {
 	// 	//	BEGINTEST
-	// 	FLERROR_LOG( PROGRAM_NAME, _T( "CDPDatabaseClient::OnPostMail" ) );
 
 	BOOL	bResult;
 	u_long idReceiver;
@@ -2676,7 +2518,6 @@ void CDPDatabaseClient::OnGetMailItem( CAr & ar, DPID, DPID )
 
 	if( !itemRestore.IsEmpty() && g_uIdofMulti== uQuery )
 	{
-		//g_dpDBClient.SendQueryPostMail( idReceiver, 0, itemRestore, 0, "", "" );
 
 		FLERROR_LOG( _T( "Mail_Fail" ), _T( "Unkonwn failed. Multi: %u, idReceiver: %u, Mail: %u, Item Serial: %u, Index: %u, Count: %u" ),
 			uQuery, idReceiver, nMail, itemRestore.GetSerialNumber(), itemRestore.m_dwItemId, itemRestore.m_nItemNum );
@@ -2819,7 +2660,6 @@ void CDPDatabaseClient::OnGetMailGold( CAr & ar, DPID, DPID )
 	if( nRestore > 0 && g_uIdofMulti == uQuery )
 	{
 		//FLItemElem itemElem;		// empty item
-		//g_dpDBClient.SendQueryPostMail( idReceiver, 0, itemElem, nRestore, "", "" );
 
 		FLERROR_LOG( _T( "Mail_Fail" ), _T( "Unkonwn failed. Multi: %u, idReceiver: %u, Mail: %u, Gold: %u" ), uQuery, idReceiver, nMail, nRestore );
 	}
@@ -3330,13 +3170,8 @@ void CDPDatabaseClient::OnSealCharGetFromDB( CAr & ar, DPID, DPID )
 				PT_ITEM_SPEC pItemProp  = pItemElem->GetProp();
 
 				g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElem, pItemProp );		
-				//				pItemElem->UseItem();
 				OBJID       dwTmpObjId = pItemElem->m_dwObjId;
 				pUser->RemoveItem( dwTmpObjId, 1 );
-				//		pUser->UpdateItem( pItemElemtmp->m_dwObjId, UI_NUM, pItemElemtmp->m_nItemNum );
-				//		g_xWSUserManager->DestroyPlayer( pUser );
-				//		g_xWSUserManager->RemoveUser( pUser->m_dwSerial );
-				//		g_DPCoreClient.SendKillPlayer( pUser->m_idPlayer, pUser->m_idPlayer );
 				g_DPSrvr.QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer ); // pUser->m_Snapshot.dpidUser holds the socket number.
 			}
 		}
@@ -4244,7 +4079,6 @@ void	CDPDatabaseClient::SendCouponNumber( const PT_PACKET_COUPON_NUMBER ptCoupon
 void	CDPDatabaseClient::OnCouponNumber( CAr & ar, DPID, DPID )
 {
 	T_PACKET_COUPON_NUMBER tCouponNumber = { 0 };
-	//mem_set( &tCouponNumber, 0, sizeof( tCouponNumber ) );
 	ar.Read( (void*)(&tCouponNumber), sizeof( T_PACKET_COUPON_NUMBER ) );
 
 	FLWSUser* pUser = g_xWSUserManager->GetUserByPlayerID( tCouponNumber.dwPlayerId );
@@ -4256,7 +4090,6 @@ void	CDPDatabaseClient::OnCouponNumber( CAr & ar, DPID, DPID )
 			itemElem.m_dwItemId = tCouponNumber.dwItemId;
 			itemElem.m_nItemNum = 1;
 			itemElem.SetSerialNumber();
-			//itemElem.SetFlag( FLItemElem::binds );
 
 			PT_ITEM_SPEC pItemProp = itemElem.GetProp();
 			if( pItemProp != NULL )
@@ -4307,7 +4140,6 @@ void	CDPDatabaseClient::SendSerialNumberReq( DWORD dwCount )
 void	CDPDatabaseClient::OnSerialNumberAck( CAr & ar, DPID, DPID )
 {
 	T_PACKET_SERIALNUMBER_ACK tMsg = { 0 };
-	//mem_set( &tMsg, 0, sizeof( tMsg ) );
 
 	ar.Read( &tMsg, sizeof( T_PACKET_SERIALNUMBER_ACK ) );
 
@@ -4369,7 +4201,6 @@ void CDPDatabaseClient::OnCooperativeContributions_GetContributed( CAr & ar, DPI
 {
 	if( _GetContentState( CT_DONATION ) != CS_VER1 )
 		return;
-	//using namespace nsCooperativeContributions;
 
 	T_W2DB_PACKET_COOPERATIVE_CONTRIBUTIONS_GET_INFO_ACK ack;
 	ar.Read( &ack, sizeof( ack ) );
@@ -4378,29 +4209,14 @@ void CDPDatabaseClient::OnCooperativeContributions_GetContributed( CAr & ar, DPI
 }
 //
 //void CDPDatabaseClient::OnCooperativeContributions_TryRewardItem( CAr & ar, DPID, DPID )
-//{
-//	if( _GetContentState( CT_DONATION ) != CS_VER1 )
-//		return;
 //
 //	T_W2DB_PACKET_TRY_REWARD_ITEM_ACK ack;
-//	ar.Read( &ack, sizeof( ack ) );
 //
 //	//ack.dwContributionID;
-//	switch( ack.eResult )
-//	{
 //	case T_W2DB_PACKET_TRY_REWARD_ITEM_ACK::RST_SUCCESS:
-//		break;
 //	case T_W2DB_PACKET_TRY_REWARD_ITEM_ACK::RST_FAIL:
-//		break;
 //	case T_W2DB_PACKET_TRY_REWARD_ITEM_ACK::RST_ALREADY_REWARD:
-//		break;
 //	default:
-//		{
-//			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID RESULT (%d) : ContributionID(%u) ]" ), ack.dwContributionID );
-//		}
-//		break;
-//	}
-//}
 
 
 BOOL	CDPDatabaseClient::cooperativeContributions_SetContributedAndTryReward( const DWORD dwContributionID, const DWORD dwContirbutedCount )
@@ -4425,9 +4241,7 @@ BOOL	CDPDatabaseClient::cooperativeContributions_SetContributedAndTryReward( con
 
 	if( pContribution->IsComplete() == TRUE )
 	{
-		//COOPERATIVE_CONTRIBUTIONS().TryRewardAllUser( dwContributionID );
 		pContribution->TryRewardAllUser();
-		//		pContribution->Query_TryRewardItem();
 	}
 
 	return TRUE;
@@ -4726,7 +4540,6 @@ void CDPDatabaseClient::OnConsignmentSale_CancelRegistedAck( CAr & ar, DPID, DPI
 	FLSnapshot_CancelRegistedAck kAck;
 	kAck.m_eResult			= kDBAck.m_eResult;
 	kAck.m_u64SaleSRL		= kDBAck.m_u64SaleSRL;
-	//	kAck.m_eRegistMode		= kDBAck.m_eRegistMode;
 
 	if( kDBAck.m_eResult != FLPacketWDB_CancelRegistedAck::E_SUCCESS )
 	{
@@ -5086,7 +4899,6 @@ void	CDPDatabaseClient::OnGuildBankOutputItemAck( CAr & ar, DPID, DPID )
 			FLERROR_LOG( _T( "FAIL_GUILDBANK_OUTPUT_ITEM" ), _T( "[ FAILED CREATE ITEM for PLAYER. GUILD_ID(%06d), PLAYER_ID(%07d), ITEM_SERIAL(%u) ]" )
 				, fromTrans.dwGuildID, fromTrans.dwPlayerID, fromTrans.kOutputItemElem.GetSerialNumber() );
 
-//			g_DPSrvr.PutItemLog( pUser, "F", "FAIL_GUILDBANK", &fromTrans.kOutputItemElem );
 			g_DPSrvr.SendPutItemLog( pUser, "F", "FAIL_GUILDBANK", pUser->GetName(), &fromTrans.kOutputItemElem, fromTrans.kOutputItemElem.m_nItemNum );
 			
 			return;
@@ -5094,7 +4906,6 @@ void	CDPDatabaseClient::OnGuildBankOutputItemAck( CAr & ar, DPID, DPID )
 
 		g_dpDBClient.SavePlayer( pUser, pWorld->GetID(), pUser->GetPos(), pUser->GetLayer() );
 
-//		g_DPSrvr.PutItemLog( pUser, "Y", "GUILDBANK", &fromTrans.kOutputItemElem );
 		g_DPSrvr.SendPutItemLog( pUser, "Y", "GUILDBANK", pUser->GetName(), &fromTrans.kOutputItemElem, fromTrans.kOutputItemElem.m_nItemNum );
 
 		// Notify the client that the item was added to the inventory.
@@ -5171,7 +4982,6 @@ void	CDPDatabaseClient::OnGuildBankOutputGoldAck( CAr & ar, DPID, DPID )
 			FLERROR_LOG( _T( "FAIL_GUILDBANK_OUTPUT_GOLD" ), _T( "[ FAILED ADD GOLD for PLAYER. GUILD_ID(%06d), PLAYER_ID(%07d), GOLD(%d) ]" )
 				, fromTrans.dwGuildID, fromTrans.dwPlayerID, nOutputGold );
 
-//			g_DPSrvr.SendPutPenyaLog( pUser, "F", "FAIL_GUILDBANK", pUser->GetName(), -nOutputGold );
 
 			aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "F" );
@@ -5185,7 +4995,6 @@ void	CDPDatabaseClient::OnGuildBankOutputGoldAck( CAr & ar, DPID, DPID )
 
 		g_dpDBClient.SavePlayer( pUser, pWorld->GetID(), pUser->GetPos(), pUser->GetLayer() );
 
-//		g_DPSrvr.SendPutPenyaLog( pUser, "Y", "GUILDBANK", pUser->GetName(), -nOutputGold );
 		
 		aLogItem.Gold = pUser->GetGold() - nOutputGold;
 		aLogItem.Gold2 = pUser->GetGold();
@@ -5210,7 +5019,6 @@ void	CDPDatabaseClient::OnGuildBankOutputGoldAck( CAr & ar, DPID, DPID )
 		FLERROR_LOG( _T( "FAIL_GUILDBANK_OUTPUT_GOLD" ), _T( "[ FAILED UPDATE DB GUILD TABLE. GUILD_ID(%06d), PLAYER_ID(%07d), GOLD(%u) ]" )
 			, fromTrans.dwGuildID, fromTrans.dwPlayerID, fromTrans.dwOutputGold );
 
-//		g_DPSrvr.SendPutPenyaLog( pUser, "F", "FAIL_GUILDBANK", pUser->GetName(), -nOutputGold );
 		
 		aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "F" );

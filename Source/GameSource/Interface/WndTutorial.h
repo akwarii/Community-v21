@@ -8,8 +8,6 @@ struct TUTORIAL_STRING
 	CString		strContents;
 };
 
-// typedef std::map<int, TUTORIAL_STRING>::value_type mgValType;
-// typedef std::map<int, TUTORIAL_STRING>::iterator mgMapItor;
 
 class CWndTutorial : public CWndNeuz 
 { 

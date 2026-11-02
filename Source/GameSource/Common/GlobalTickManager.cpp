@@ -76,11 +76,7 @@ BOOL EAPlayers::IsRedTeam( const std::string& strName )
 
 	return FALSE;
 
-	//StringIter iter = std::find( m_vecRedTeamMembers.begin(), m_vecRedTeamMembers.end(), strName );
-	//if( iter != m_vecRedTeamMembers.end() )
-	//	return TRUE;
 
-	//return FALSE;
 }
 
 BOOL EAPlayers::IsBlueTeam( const std::string& strName )
@@ -94,11 +90,7 @@ BOOL EAPlayers::IsBlueTeam( const std::string& strName )
 
 	return FALSE;
 
-	//StringIter iter = std::find( m_vecBlueTeamMembers.begin(), m_vecBlueTeamMembers.end(), strName );
-	//if( iter != m_vecBlueTeamMembers.end() )
-	//	return TRUE;
 
-	//return FALSE;
 }
 
 void EAPlayers::Update( )
@@ -124,7 +116,6 @@ void EAPlayers::Update( )
 		}
 		else
 		{
-			//FLASSERT( 0 );
 		}
 	}
 }

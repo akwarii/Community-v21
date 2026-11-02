@@ -37,8 +37,6 @@ DWORD CCooltimeMgr::GetGroup( PT_ITEM_SPEC pItemProp )
 			break;
 
 //		case IK2_POTION:
-//			dwCooltimeItemGroup = 3;
-//			break;
 
 		default:
 			{

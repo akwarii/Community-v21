@@ -44,13 +44,6 @@ bool	FLItemAction_PartyLevelUp::Use( FLWSUser & kUser, FLItemElem & kItemElem, C
 	Forcing the level adjustment without checking things like the party level or remaining points is by design...
 	*/
 
-// 	for( size_t Nth = 0; Nth < MAX_ITEM_PARAM; ++Nth )
-// 	{
-// 		if( pItemProp->dwDestParam[ Nth ] == DST_PARTY_LEVEL_UP )
-// 		{
-// 			pParty->SetPartyLevel( &kUser, pItemProp->nAdjParamVal[ Nth ], pItemProp->nEffectValue, 0 );
-// 		}
-// 	}
 
 	pParty->SetPartyLevel( &kUser, MIN_PARSKILL_MODE_LEVEL, pItemProp->nEffectValue, 0 );
 

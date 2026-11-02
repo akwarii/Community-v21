@@ -176,7 +176,6 @@ inline BOOL IsAcValid( const TCHAR* lpszAccount, int nLang )
 	{
 		CHAR c	= strAccount.GetAt( 0 );
 		int nMaxLength = 20;
-		//if ( nLang == 13 )	// For the Philippines, change the maximum account length.
 		{
 			nMaxLength = 40;
 		}

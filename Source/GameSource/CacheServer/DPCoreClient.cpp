@@ -21,7 +21,6 @@ CDPCoreClient::CDPCoreClient()
 
 	ON_MSG( PACKETTYPE_CLOSE_EXISTING_CONNECTION, OnCloseExistingConnection );
 
-//	ON_MSG( PACKETTYPE_BUYING_INFO, OnBuyingInfo );
 }
 
 CDPCoreClient::~CDPCoreClient()
@@ -206,28 +205,10 @@ void CDPCoreClient::SendToServer( DPID dpidUser, LPVOID lpMsg, DWORD dwMsgSize )
 }
 
 // void CDPCoreClient::OnBuyingInfo( CAr & ar, DPID dpid )
-// {
 // 	BUYING_INFO2 bi2;
-// 	ar.Read( (void*)&bi2, sizeof(BUYING_INFO2) );
 // 
-// 	CMclAutoLock	Lock( CPlayerMng::Instance()->m_AddRemoveLock );
 // 	
-// 	CPlayer* pPlayer = CPlayerMng::Instance()->GetPlayer( dpid );
-// 	if( pPlayer != NULL && pPlayer->GetClient() != NULL && pPlayer->GetClient()->m_pServer != NULL )
-// 	{
-// 		pPlayer->GetClient()->SendBuyingInfo( &bi2, pPlayer );
-// 	}
-// 	else
-// 	{
-// 		SendBuyingInfo( &bi2 );
-// 	}
-// }
 
 // void CDPCoreClient::SendBuyingInfo( PBUYING_INFO2 pbi2 )
-// {
-// 	BEFORESENDSOLE( ar, PACKETTYPE_BUYING_INFO, DPID_UNKNOWN );
-// 	ar.Write( (void*)pbi2, sizeof(BUYING_INFO2) );
-// 	SEND( ar, this, DPID_SERVERPLAYER );
-// }
 
 CDPCoreClient	g_DPCoreClient;

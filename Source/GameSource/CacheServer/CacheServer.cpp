@@ -6,7 +6,6 @@
 #undef IDC_STATIC
 #endif
 
-//#include <vld/vld.h>
 
 #include "resource.h"
 #include "DPCoreClient.h"
@@ -51,7 +50,6 @@ BOOL				Script( LPCSTR lpszFileName );
 #include <dump/FLDumpInstaller.h>
 #include "../CommonDefine/FLCommonDumper.h"
 
-//#include <bugtrap/FLBugTrapper.h>
 
 #include <FLIncludeAllLibrary.h>
 //	ENDTEST100111	FFL_DUMP
@@ -77,9 +75,7 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 #endif
 
 // #ifdef __MAINSERVER
-// 	FLBugTrapper::Install( PROGRAM_NAME );
 // #else
-// 	FLBugTrapper::Install( PROGRAM_NAME, true );
 // #endif // __MAINSERVER
 	//	ENDTEST100111	FFL_DUMP
 	//////////////////////////////////////////////////////////////////////////
@@ -210,7 +206,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	{
 		case WM_COMMAND:
 			wmId    = LOWORD(wParam); 
-			//wmEvent = HIWORD(wParam); 
 			// Parse the menu selections:
 			switch (wmId)
 			{
@@ -234,7 +229,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 		case WM_PAINT:
 			hdc = BeginPaint(hWnd, &ps);
 //			RECT rt;
-//			GetClientRect(hWnd, &rt);
 			g_MyTrace.Paint( hdc );
 			EndPaint(hWnd, &ps);
 			break;

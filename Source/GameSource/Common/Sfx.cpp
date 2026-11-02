@@ -58,7 +58,6 @@ void CSfxGenNormalDmg01::Process()
 void CSfxGenNormalDmg01::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pSfxObj->m_vPos = GetPos();		// 2006/6/20 xuzhu
-//	m_pSfxObj->m_vPos = GetPos()+D3DXVECTOR3(.0f,1.0f,.0f);
 	m_pSfxObj->m_vScale = GetScale();
 	m_pSfxObj->Render( pd3dDevice );
 }
@@ -493,7 +492,6 @@ void CSfxGenMoveMark::Process()
 	if(m_pSfxObj->Process())
 	{
 			
- 		//g_pMoveMark=NULL;
 		Delete();
 		
 	}
@@ -660,7 +658,6 @@ void CSfxItemWandAtkAir::Process()
 			m_vDelta += vAcc;		// Add the new force to the existing inertia.
 		}
 		m_vDelta *= 0.985f;		// Apply friction so the speed does not increase beyond a certain level.
-		//m_vDelta *= 0.965f;		// Apply friction so the speed does not increase beyond a certain level.
 		D3DXVECTOR3 vPos = GetPos();
 		vPos += m_vDelta;
 		SetPos( vPos );		// Update the current position.
@@ -1404,7 +1401,6 @@ void CSfxItemRangeAtk_JunkBow::Process()
 		m_pSfxObj->m_vPos = vPos;
 		SetPos( vPos );
 		
-		//if( m_bDir )
 		{
 			// Rotate the model direction using the magic object's direction vector~~~
 			D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
@@ -1765,8 +1761,6 @@ void CSfxAtkStraight::Process()
 	
 //sun: Fire Meteonyker!!!
 	#ifdef __CLIENT
-		//D3DXVECTOR3 vDir = v3 - v1;
-		//D3DXVec3Normalize( &vDir, &vDir );
 		D3DXVECTOR3 vTemp = D3DXVECTOR3( 0.0f, 0.0f, 0.0f );
 		D3DXVECTOR3 vScal = D3DXVECTOR3( 0.3f, 0.3f, 0.3f );
 		D3DXVECTOR3 vModelScal = GetScale();
@@ -1777,12 +1771,8 @@ void CSfxAtkStraight::Process()
 
 		for( int i = 0; i < 2; i ++ )
 		{
-			//vTemp = vDir * (xRandomF( 0.2f ) + 0.1f );
-			//vTemp *= 0.8f;
-			//vTemp.y -= (xRandomF( 0.05f ) + 0.01f );
 			
 			//extern CPartsFireDragon	g_FireDragon;
-			//g_FireDragon.Create( D3DDEVICE, m_pSfxObj->m_vPos, XI_NAT_FIRE01_ADV, vScal, vTemp );
 		}
 	#endif
 
@@ -2778,7 +2768,6 @@ void CSfxSkillMagHotAir::Process()
 	{
 		int	nMaxDmgCnt = (pAddSkillProp->dwSkillTime / pAddSkillProp->dwPainTime) + 1;		// How many times damage is taken.
 		// Kang	2006/11/9	// Send only the first one, then handle persistent damage afterwards
-//		DamageToTarget( m_nDmgCnt++, 0, 0, nMaxDmgCnt );
 		if( m_nDmgCnt++ == 0 )
 			DamageToTarget( m_nDmgCnt, 0, 0, nMaxDmgCnt );
 		if( m_nDmgCnt >= nMaxDmgCnt )
@@ -4077,8 +4066,6 @@ void CSfxLinkMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 
 	D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );
-//	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
-//	pModel->GetEventPos( &vPos, 0 );	// Back coordinates
 	
 	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );
 	
@@ -4112,8 +4099,6 @@ void CSfxHitParts::Process( )
 		return;
 	}
 	
-//	D3DXVECTOR3 vPos = pMover->GetPos( );
-//	SetPos( vPos );
 	
 	if( m_pSfxObj->Process() )
 	{
@@ -4140,8 +4125,6 @@ void CSfxHitParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 
 	D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );
-//	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
-//	pModel->GetEventPos( &vPos, 0 );	// Back coordinates
 
 	CModelObject* pModel = (CModelObject *)pMover->m_pModel;
 	if( !pModel )
@@ -4182,7 +4165,6 @@ void CSfxHitParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	
 
 	m_pSfxObj->m_vPos = GetPos();
-//	m_pSfxObj->m_vRotate.y = GetAngle();
 	m_pSfxObj->m_vScale = GetScale();
 	m_pSfxObj->m_matScale = m_matScale;
 	m_pSfxObj->Render2( pd3dDevice, NULL );
@@ -4208,8 +4190,6 @@ void CSfxAttackParts::Process( )
 		return;
 	}
 	
-//	D3DXVECTOR3 vPos = pMover->GetPos( );
-//	SetPos( vPos );
 	
 	if( m_pSfxObj->Process() )
 	{
@@ -4234,8 +4214,6 @@ void CSfxAttackParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 
 	D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );
-//	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
-//	pModel->GetEventPos( &vPos, 0 );	// Back coordinates
 
 	CModelObject* pModel = (CModelObject *)pMover->m_pModel;
 	if( !pModel )
@@ -4271,13 +4249,11 @@ void CSfxAttackParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	
 	D3DXQuaternionRotationMatrix( &qRst, &mPartMatrix );			// Convert the left arm matrix to a quaternion.
 	QuaternionRotationToYPW( qRst, vYPW );
-//	vYPW.y += D3DXToRadian( -90.0f );
 	m_pSfxObj->m_vRotate.x = D3DXToDegree(vYPW.x);
 	m_pSfxObj->m_vRotate.y = D3DXToDegree(vYPW.y);
 	m_pSfxObj->m_vRotate.z = D3DXToDegree(vYPW.z);
 	
 	m_pSfxObj->m_vPos = GetPos();
-//	m_pSfxObj->m_vRotate.y = GetAngle();
 	m_pSfxObj->m_vScale = GetScale();
 	m_pSfxObj->m_matScale = m_matScale;
 	m_pSfxObj->Render2( pd3dDevice, NULL );
@@ -4286,7 +4262,6 @@ void CSfxAttackParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 void CSfxRotate_New::Process()
 {
 	CSfx::Process();
-//	m_nFrame++;
 	
 	CMover *pMover = prj.GetMover( m_idSrc );
 	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete

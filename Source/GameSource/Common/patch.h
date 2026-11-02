@@ -32,7 +32,6 @@ public:
 	CPatch() { m_pHeightMap = NULL; m_nBottomLevel = m_nRightLevel = m_nLeftLevel = m_nTopLevel = m_nLevel = 0; }
 	~CPatch();
 
-//\tvoid SetExPatch(BOOL bEnable); // No longer used. A feature was added before but then removed.
 
 	void Init( int heightX, int heightY, int worldX, int worldY, FLOAT *hMap ); // Initialize patch. (Specify its position in the whole world and the address of the height map this patch will use.)
 	BOOL isVisibile( ) { return m_bVisible; } // Return the culled result.

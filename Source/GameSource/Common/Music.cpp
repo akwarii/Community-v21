@@ -349,7 +349,6 @@ S32 get_sound_file()
                           OFN_HIDEREADONLY;
    fn.lpstrDefExt       = "xmi";
 */
-  // return( GetOpenFileName(&fn)?1:0 );
    return 1;
 
 }
@@ -361,7 +360,6 @@ static BOOL open_file( LPCTSTR lpszFileName, S32 save_position, int nLoopCount )
    S32 usemidi;
    S32 type;
 
-// S32 pos=((open) && (audio) && (save_position))?AIL_quick_ms_position(audio):0;
    S32 pos=((openFile) && (audio) && (save_position))?AIL_quick_ms_position(audio):0;
 
    if( _tcscmp( lpszFileName, filename ) != 0 )
@@ -373,19 +371,12 @@ static BOOL open_file( LPCTSTR lpszFileName, S32 save_position, int nLoopCount )
    else
 		AIL_quick_play( audio, nLoopCount );
   //loadagain:
-   //set_title("Loading...");
 
    if (filedata==0) {
 	   return FALSE;
     err:
      MessageBox(hwnd,AIL_last_error(),"Error opening file.",MB_OK);
 
-     //if (get_sound_file())
-       //goto loadagain;
-     //else {
-       //DestroyWindow(hwnd);
-       //return FALSE;
-     //}
    }
 
    //
@@ -447,10 +438,8 @@ static BOOL open_file( LPCTSTR lpszFileName, S32 save_position, int nLoopCount )
        SendMessage(forceDLSHwnd,CB_SETCURSEL,(UINT)forceDLS,0);
        AIL_mem_free_lock(filedata);
 	   return FALSE;
-       //goto loadagain;
      }
 
-     //DestroyWindow(hwnd);
 
    } else {
 
@@ -549,7 +538,6 @@ static BOOL open_file( LPCTSTR lpszFileName, S32 save_position, int nLoopCount )
        // Set devices strings
        //
 
-       //set_device_strings();
 
        //
        // set the initial reverb
@@ -563,7 +551,6 @@ static BOOL open_file( LPCTSTR lpszFileName, S32 save_position, int nLoopCount )
 
        AIL_quick_play(audio, nLoopCount );
 
-       //set_title(filename);
 
        length=AIL_quick_ms_length( audio );
 
@@ -968,7 +955,6 @@ int PASCAL WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance,
    ShowWindow(hwnd,nCmdShow);
 
 #ifdef IS_WIN32
- //  InitCommonControls();
 #endif
 
    //
@@ -1088,7 +1074,6 @@ void InitCustomSound( BOOL bEnable )
 	bits=16;//GetProfileInt(SECTION,"Bits",(UINT)bits);
 	chans=2;//GetProfileInt(SECTION,"Channels",(UINT)chans);
 	forceDLS=0;//GetProfileInt(SECTION,"ForceDLS",(UINT)forceDLS);
-//	GetProfileString(SECTION,"DLSFilename","",DLSfilename,128);
 }
 void UnInitCustomSound()
 {
@@ -1116,10 +1101,8 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 		g_bFadeOutMusic = TRUE;
 	}
 	else
-	//get_sound_file();
 	if( open_file( lpszFileName, 0, nLoopCount ) ) 
 	{
-		//SetTimer(hwnd,1,1000,0);
 		g_fCurrentVolume = g_fMusicVolume;
 		AIL_set_digital_master_volume_level( dig, g_fMusicVolume );
 		F32 fVolume = AIL_digital_master_volume_level( dig );
@@ -1192,12 +1175,9 @@ BOOL PlayBGM( DWORD dwIdMusic )
 void StopMusic()
 {
     AIL_quick_halt(audio);
-	//close_if_open();
 }
 void SetVolume( FLOAT fVolume )
 {
-//	if( fVolume ) 
-//		fVolume = 0.25f;
 	if( fVolume > 1.0f )
 		fVolume = 1.0f;
 
@@ -1213,7 +1193,6 @@ FLOAT GetVolume()
 	if( dig )
 		fVolume = AIL_digital_master_volume_level( dig );
 
-	//if( fVolume ) return 0.25f;
 	return fVolume;
 	return 0.0f;
 }
@@ -1236,8 +1215,6 @@ BOOL IsStopMusic()
 	return FALSE;
 }
 
-//X=GetProfileInt(SECTION,"X",(UINT)X);
-//Y=GetProfileInt(SECTION,"Y",(UINT)Y);
 
 /*
 void AIL_set_digital_master_volume_level(
@@ -1404,7 +1381,6 @@ void SetVolume( FLOAT fVolume )
 FLOAT GetVolume()
 {
 	return g_fMusicVolume;
-	//return (FLOAT)FSOUND_GetVolume( g_FModData._iChannel );
 }
 
 BOOL IsPlayingMusic()

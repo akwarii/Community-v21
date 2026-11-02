@@ -251,7 +251,6 @@ BOOL CEveSchool::LoadPos( LPCSTR lpszFileName )
 D3DXVECTOR3 CEveSchool::GetPos( u_long id )
 {
 	if( id > MAX_SCHOOL || id < 1 )
-//		return D3DXVECTOR3( 0, 0, 0 );
 		return m_vDefault;
 	return m_avPos[id-1];
 }
@@ -507,9 +506,6 @@ void CGuildCombat::JoinWar( FLWSUser* pUser, int nMap , BOOL bWar)
 	v3Pos[2] = D3DXVECTOR3(1265, 83, 1254);
 	v3Pos[3] = D3DXVECTOR3(1314, 83, 1253);
 
-// 	int nPos = xRandom(4);
-// 	if( nMap == 99 )
-// 		nMap = nPos;
 
 	if( nMap < 0 || nMap >= maxPos ) {
 		nMap = xRandom( maxPos );
@@ -683,7 +679,6 @@ void CGuildCombat::GuildCombatRequest( FLWSUser* pUser, DWORD dwPenya )
 
 
 		// Check whether the player holds the applied Penya
-//		if( pUser->GetGold() < (int)( (dwPenya-dwExistingPenya) ) )
 		if( pUser->CheckUserGold( (int)( (dwPenya-dwExistingPenya) ), false ) == false )
 		{
 			pUser->AddDiagText( prj.GetText( TID_GAME_GUILDCOMBAT_REQUEST_NOTPENYA ) );
@@ -691,16 +686,12 @@ void CGuildCombat::GuildCombatRequest( FLWSUser* pUser, DWORD dwPenya )
 		}
 
 		LogItemInfo aLogItem;
-		//aLogItem.Action = "9";
-		//aLogItem.SendName = pUser->GetName();
-		//aLogItem.RecvName = "GUILDCOMBAT";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "9" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT" );
 		aLogItem.WorldId = pUser->GetWorld()->GetID();
 		aLogItem.Gold = pUser->GetGold();
 		aLogItem.Gold2 = pUser->GetGold() -(dwPenya-dwExistingPenya);
-		//aLogItem.ItemName = "SEED";
 		FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 		aLogItem.kLogItem.nQuantity = dwPenya-dwExistingPenya;
 		g_DPSrvr.OnLogItem( aLogItem );
@@ -973,9 +964,6 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 				if ( pGuild->m_GuildBank.Add( &itemElem ) )
 				{
 					LogItemInfo aLogItem;
-					//aLogItem.Action = "W";
-					//aLogItem.SendName = "GUILDCOMBAT";
-					//aLogItem.RecvName = "GUILDBANK";
 					FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "W" );
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "GUILDCOMBAT" );
 					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDBANK" );
@@ -992,9 +980,6 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 				else
 				{
 					LogItemInfo aLogItem;
-					//aLogItem.Action = "W";
-					//aLogItem.SendName = "GUILDCOMBAT_NOT";
-					//aLogItem.RecvName = "GUILDBANK";
 					FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "W" );
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "GUILDCOMBAT_NOT" );
 					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDBANK" );
@@ -1121,91 +1106,30 @@ void CGuildCombat::GuildCombatResultRanking()
 	} //for i
 
 	// Give item (Red Chip)
-//	for( int i=0; i<(int)( vecGCRanking.size() ); i++ )
-//	{
-//		if( i >= 3 ) break;
 //
-//		__REQUESTGUILD RequestGuild = vecGCRanking[i];
-//		__GuildCombatMember* pGCMember = FindGuildCombatMember( RequestGuild.uidGuild );
-//		if( !pGCMember )
-//		{
-//			FLERROR_LOG( PROGRAM_NAME, _T( "pGCMember is NULL" ) );
-//			continue;
-//		}
 //
 //		FLItemElem itemElem;
 ////		itemElem.m_dwItemId = ITEM_INDEX( 26460, II_CHP_RED );
 //
-//		const DWORD dwRewardItemID	= GetRewardItemID();
-//		itemElem.m_dwItemId = dwRewardItemID;
 //
-//		float fChipNum = m_nJoinPanya * vecGCRanking.size() * 0.9f * 0.00001f * 0.1f;
-//		switch( i )
-//		{
 //			case 0 :	// 1st place
-//				fChipNum *= 0.7f;
-//				break;
 //			case 1 :	// 2nd place
-//				fChipNum *= 0.2f;
-//				break;
 //			case 2 :	// 3rd place
-//				fChipNum *= 0.1f;
-//				break;
-//		}
-//		itemElem.m_nItemNum = (int)fChipNum;
-//		if( itemElem.m_nItemNum < 1 )
-//			itemElem.m_nItemNum		= 1;
-//		itemElem.m_bCharged = itemElem.GetProp()->bCharged;
 //
 //		LogItemInfo aLogItem;
 //		//aLogItem.Action = "W";
-//		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "W" );
-//		aLogItem.Gold_1 = i;
 //					
-//		for( int j=0 ; j<(int)( pGCMember->vecGCSelectMember.size() ); j++ )
-//		{
-//			__JOINPLAYER* pJoinPlayer = pGCMember->vecGCSelectMember.at( j );
-//			if( !pJoinPlayer )
-//			{
-//				FLERROR_LOG( PROGRAM_NAME, _T( "pJoinPlayer is NULL" ) );
-//				continue;
-//			}
 //
-//			FLWSUser* pUsertmp = (FLWSUser*)prj.GetUserByID( pJoinPlayer->uidPlayer );
-//			if( IsValidObj( pUsertmp ) )
-//			{
 //				//aLogItem.SendName = pUsertmp->GetName();
-//				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUsertmp->GetName() );
 //				// Give item
-//				itemElem.SetSerialNumber();
-//				if( pUsertmp->CreateItem( &itemElem ) )
-//				{
 //					//aLogItem.RecvName = "GUILDCOMBAT_CHIP";
-//					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT_CHIP" );
-//					pUsertmp->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_WARGUILDWINCHIP, "%d", itemElem.m_nItemNum );
-//				}
-//				else
-//				{
-//					g_dpDBClient.SendQueryPostMail( pUsertmp->m_idPlayer, 0, itemElem, 0, itemElem.GetProp()->szName, itemElem.GetProp()->szName );
 //					//pUsertmp->AddDefinedText( TID_GAME_MINIGAME_ITEM_POST, "" );
 //					//aLogItem.RecvName = "GUILDCOMBAT_CHIP_POST";
-//					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT_CHIP_POST" );
-//				}
 ////				int cbChip	= pUsertmp->GetItemNum( ITEM_INDEX( 26460, II_CHP_RED ) );
-//				const int cbChip	= pUsertmp->GetItemNum( dwRewardItemID );
 //
-//				aLogItem.Gold	= cbChip;
-//				aLogItem.Gold2	= cbChip + itemElem.m_nItemNum;
-//				aLogItem.Gold_1 = itemElem.m_nItemNum;
-//				g_DPSrvr.OnLogItem( aLogItem, &itemElem, itemElem.m_nItemNum );
-//				FLTRACE_LOG( PROGRAM_NAME, _T( "GC REDCHIP - %s, rank %d, %s : %d pcs" ), pUsertmp->GetName(), i+1, itemElem.GetProp()->szName, itemElem.m_nItemNum );
-//			}
-//		}
-//	}
 
 	for( int i=0; i<(int)( vecGCRanking.size() ); i++ )
 	{
-		//if( i >= 3 ) break;
 
 		__REQUESTGUILD RequestGuild = vecGCRanking[i];
 		__GuildCombatMember* pGCMember = FindGuildCombatMember( RequestGuild.uidGuild );
@@ -1229,7 +1153,6 @@ void CGuildCombat::GuildCombatResultRanking()
 			itemElem.m_bCharged = itemElem.GetProp()->bCharged;
 
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "W";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "W" );
 			aLogItem.Gold_1 = i;
 						
@@ -1245,24 +1168,19 @@ void CGuildCombat::GuildCombatResultRanking()
 				FLWSUser* pUsertmp = (FLWSUser*)prj.GetUserByID( pJoinPlayer->uidPlayer );
 				if( IsValidObj( pUsertmp ) )
 				{
-					//aLogItem.SendName = pUsertmp->GetName();
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUsertmp->GetName() );
 					// Give item
 					itemElem.SetSerialNumber();
 					if( pUsertmp->CreateItem( &itemElem ) )
 					{
-						//aLogItem.RecvName = "GUILDCOMBAT_CHIP";
 						FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT_CHIP" );
 						pUsertmp->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_WARGUILDWINCHIP, "%d", itemElem.m_nItemNum );
 					}
 					else
 					{
 						g_dpDBClient.SendQueryPostMail( pUsertmp->m_idPlayer, 0, itemElem, 0, itemElem.GetProp()->szName, itemElem.GetProp()->szName );
-						//pUsertmp->AddDefinedText( TID_GAME_MINIGAME_ITEM_POST, "" );
-						//aLogItem.RecvName = "GUILDCOMBAT_CHIP_POST";
 						FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT_CHIP_POST" );
 					}
-	//				int cbChip	= pUsertmp->GetItemNum( ITEM_INDEX( 26460, II_CHP_RED ) );
 					int cbChip	= pUsertmp->GetItemNum( m_vecRewardItem[k].m_dwRewardItemID );
 
 					aLogItem.Gold	= cbChip;
@@ -1560,24 +1478,18 @@ u_long CGuildCombat::GetBestPlayer( u_long* dwGetGuildId, int* nGetPoint )
 					CMover* pMover = prj.GetUserByID( pJoinPlayer->uidPlayer );
 					if( IsValidObj( pMover ) )
 					{
-						//if( nMaxLevel < pMover->GetLevel() )
 						if( nMinLevel > pMover->GetLevel() )
 						{
-							//nMaxLevel = pMover->GetLevel();
-							//nMaxExp = pMover->GetExp1();
 							nMinLevel = pMover->GetLevel();
 							nMinExp = pMover->GetExp1();
 							uBestPlayer = pJoinPlayer->uidPlayer;
 							*nGetPoint = pJoinPlayer->nPoint;
 							*dwGetGuildId = pGCMember->uGuildId;
 						}
-						//else if( nMaxLevel == pMover->GetLevel() )
 						else if( nMinLevel == pMover->GetLevel() )
 						{
 							if( nMinExp > pMover->GetExp1() )
 							{
-								//nMaxLevel = pMover->GetLevel();
-								//nMaxExp = pMover->GetExp1();
 								nMinLevel = pMover->GetLevel();
 								nMinExp = pMover->GetExp1();
 								uBestPlayer = pJoinPlayer->uidPlayer;
@@ -1781,7 +1693,6 @@ void CGuildCombat::SetMaintenance()
 			{
 				pGCMember->nJoinCount = 0;
 				pGCMember->nWarCount = 0;
-//				BOOL bMaxWarCount = FALSE;
 				FLERROR_LOG( PROGRAM_NAME, _T( "SelectMember size, %d" ), pGCMember->vecGCSelectMember.size() );		//Test
 				for( int i = 0; i < (int)( pGCMember->vecGCSelectMember.size() ) ; ++i )
 				{
@@ -1798,7 +1709,6 @@ void CGuildCombat::SetMaintenance()
 					if( IsValidObj( pMover ) && pMover->GetWorld()->GetID() == WI_WORLD_GUILDWAR )
 					{
 						pGCMember->nWarCount++;
-//						pJoinPlayer->bEntry	= TRUE;
 						pJoinPlayer->dwTelTime	= timeGetTime();
 						((FLWSUser*)pMover)->AddGCJoinWarWindow( pJoinPlayer->nMap, m_nMaxMapTime );
 						pGCMember->lspFifo.pop_front();
@@ -2083,7 +1993,6 @@ BOOL CGuildCombat::IsSelectPlayer( FLWSUser* pUser )
 void CGuildCombat::Process()
 {
 #ifdef __WORLDSERVER
-//	FLTRACE_LOG( PROGRAM_NAME, _T( "<%d>, <%d>" ), m_nState, m_nGuildCombatState);
 
 	if( m_nState != CLOSE_STATE )
 	{
@@ -2235,9 +2144,6 @@ void CGuildCombat::ProcessCommand()
 			break;
 		case JOINMSG:
 			{
-// 				CString str;
-// 				str.Format( prj.GetText( GuildCombatProcess[m_nProcessGo].dwCommand ), GuildCombatProcess[m_nProcessGo].dwTime / 1000 );
-//				SendJoinMsg( str );
 			}
 			break;
 		case WORLDMSG:
@@ -2251,7 +2157,6 @@ void CGuildCombat::ProcessCommand()
 			{
 				if( g_eLocal.GetState( EVE_GUILDCOMBAT ) )
 					g_DPCoreClient.SendGuildCombatState( GuildCombatProcess[m_nProcessGo].dwCommand );
-//				m_nState = GuildCombatProcess[m_nProcessGo].dwCommand;
 			}
 			break;
 		case WARSTATE:
@@ -2460,7 +2365,6 @@ BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
 		}
 		else if( s.Token == _T( "REWARD_ITEM" ) )
 		{
-			//s.GetToken();
 			__GCREWARDITEM rewardItem;
 			rewardItem.m_dwRank = s.GetNumber();
 			rewardItem.m_nWinCount  = s.GetNumber();
@@ -2473,11 +2377,9 @@ BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
 				RELEASE_BREAK;
 				return FALSE;
 			}
-			//s.GetToken();
 			rewardItem.m_nItemNum = s.GetNumber();
 			m_vecRewardItem.push_back(rewardItem);
 
-			//SetRewardItemID( dwRewardItemID );
 		}
 
 		else if( s.Token == _T( "OPEN" ) )
@@ -2589,7 +2491,6 @@ void CGuildCombat::SendGCLog( void )
 		__GuildCombatMember* pGCMember = FindGuildCombatMember( RequestGuild.uidGuild );
 		if( pGCMember != NULL )
 		{
-//			int nPoint = 0;
 			for( int veci = 0 ; veci < (int)( pGCMember->vecGCSelectMember.size() ) ; ++veci )
 			{
 				__JOINPLAYER* pJoinPlayer = pGCMember->vecGCSelectMember.at( veci );
@@ -2648,7 +2549,6 @@ void CGuildCombat::SetPlayerChange( FLWSUser* pUser, FLWSUser* /*pLeader*/ )
 					if( pJoinPlayer == *i1 )
 						return;
 				}
-//				pJoinPlayer->bEntry	= FALSE;
 				pJoinPlayer->dwTelTime	= 0;
 				pUser->m_nGuildCombatState	= 0;
 				g_xWSUserManager->AddGuildCombatUserState( pUser );
@@ -2666,7 +2566,6 @@ void CGuildCombat::SetPlayerChange( FLWSUser* pUser, FLWSUser* /*pLeader*/ )
 					if( IsValidObj( pMover ) && pMover->GetWorld()->GetID() == WI_WORLD_GUILDWAR )
 					{
 						pGCMember->nWarCount++;
-//						pJoinPlayer->bEntry	= TRUE;
 						pJoinPlayer->dwTelTime	= timeGetTime();
 						((FLWSUser*)pMover)->AddGCJoinWarWindow( pJoinPlayer->nMap, m_nMaxMapTime );
 						pGCMember->lspFifo.pop_front();

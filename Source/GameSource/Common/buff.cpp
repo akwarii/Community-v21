@@ -85,8 +85,6 @@ void	IBuff::SetPain( DWORD dwPain, BYTE byBuffTickType, DWORD dwNowTick )
 
 void IBuff::SetTotal( DWORD tmTotal )
 {
-//	if( tmTotal > GetRemain() )
-//		m_tmTotal = tmTotal;
 	m_tmTotal	= max( tmTotal, GetRemain() );
 }
 
@@ -94,12 +92,6 @@ void IBuff::SetTotal( DWORD tmTotal )
 BOOL IBuff::IsAddable( CMover* /*pMover*/ )
 {
 	// mirchang_?
-// 	int nTotal	= static_cast<int>( GetTotal() );
-// 	FLASSERT( nTotal >= 0 );
-// 	if( nTotal < 0 )
-// 	{
-// 		return FALSE;
-// 	}
 	return TRUE;
 }
 
@@ -232,15 +224,12 @@ void IBuff::Serialize( CAr & ar, CMover*
 			{
 				DWORD dwNowTick = ::timeGetTime();
 				tmTotal = ( dwNowTick - GetInst() ) >= GetTotal() ? 0 : ( GetTotal() - ( dwNowTick - GetInst() ) );
-				//tmTotal	= GetTotal() - ( g_tmCurrent - GetInst() );
 			}
 			else
 			{
 				tmTotal	= GetTotal();
 			}
 		}
-//		if( static_cast<int>( tmTotal ) < 0 )
-//			tmTotal	= 0;
 		ar << tmTotal;
 #else	// __WORLDSERVER
 		ar << m_tmTotal;
@@ -475,9 +464,6 @@ void IBuffItemBase::Release( CBuffMgr* pBuffMgr )
 				pBuffMgr->GetMover()->ResetDestParam( pProp->dwDestParam[ Nth ], pProp->nAdjParamVal[ Nth ], TRUE );
 			}
 		}
-// 		pBuffMgr->GetMover()->ResetDestParam( pProp->dwDestParam1, pProp->nAdjParamVal1, TRUE );
-// 		pBuffMgr->GetMover()->ResetDestParam( pProp->dwDestParam2, pProp->nAdjParamVal2, TRUE );
-// 		pBuffMgr->GetMover()->ResetDestParam( pProp->dwDestParam3, pProp->nAdjParamVal3, TRUE );
 		if( strlen( pProp->szTextFileName ) > 0 && IK3_ANGEL_BUFF != pProp->dwItemKind3 && IK2_PAPERING != pProp->dwItemKind2 )
 		{
 			if( NULL_ID != pProp->dwActiveSkill )
@@ -646,7 +632,6 @@ void CBuffItem::AddTotal( DWORD tmTotal )
 
 DWORD CBuffItem::GetDisguise()
 {
-//	char szCommand[100]	= { 0,};
 	PT_ITEM_SPEC pProp	= GetSpecItem();
 	if( pProp && pProp->dwItemKind3 == IK3_TEXT_DISGUISE )
 	{
@@ -937,24 +922,7 @@ BOOL CBuffSkill::IsAttacker( CMover* pMover, OBJID oiAttacker )
 #ifdef __WORLDSERVER
 bool	CBuffSkill::IsValidBuff( CMover* /*pMover*/ )
 {
-// 	if( pMover != NULL )
-// 	{
-// 		SkillProp* pSkillProp = NULL;
-// 		AddSkillProp* pAddSkillProp = NULL;
-// 		pMover->GetSkillProp( &pSkillProp, &pAddSkillProp, GetId(), GetLevel(), "CBuffSkill::IsValidBuff" );
-// 		if( pSkillProp != NULL && pAddSkillProp != NULL )
-// 		{
-// 			DWORD dwAddSkillTime1, dwAddSkillTime2;
-// 			dwAddSkillTime1 = dwAddSkillTime2 = 0;
-// 			pMover->SubReferTime( &dwAddSkillTime1, &dwAddSkillTime2, pSkillProp, pAddSkillProp );
-// 			if( (pAddSkillProp->dwSkillTime + dwAddSkillTime1 + dwAddSkillTime2) >= GetTotal() )
-// 			{
-// 				return true;
-// 			}
-// 		}
-// 	}
 // 
-// 	return false;
 
 	return true;
 }
@@ -988,34 +956,13 @@ void CBuffPet::Release( CBuffMgr* pBuffMgr )
 
 ////////////////////////////////////////////////////////////////////////////////
 // BOOL CBuffItem2::Timeover( CMover* pMover, DWORD tmCurrent )
-// {
-// 	time_t	t	= time_null();
-// 	if( (DWORD)( t ) >= GetLevel() )
-// 	{
 // #ifdef __WORLDSERVER
-// 		PT_ITEM_SPEC pProp	= GetSpecItem();
-// 		if( pProp && pMover->IsPlayer() )
-// 			g_dpDBClient.SendLogSMItemUse( "2", static_cast<FLWSUser*>( pMover ), NULL, pProp );
 // #endif	// __WORLDSERVER
-// 		return TRUE;
-// 	}
-// 	return FALSE;
-// }
 // 
 // void CBuffItem2::SerializeLevel( CAr & ar )
-// {
-// 	if( ar.IsStoring() )
-// 	{
-// 		time_t t	= static_cast<time_t>( GetLevel() ) - time_null();
 // 		ar << t;
-// 	}
-// 	else
-// 	{
 // 		time_t t;
 // 		ar >> t;
-// 		SetLevel( time_null() + t );
-// 	}
-// }
 #endif	// __DBSERVER
 
 CBuffMgr::CBuffMgr()
@@ -1094,43 +1041,14 @@ BOOL CBuffMgr::Overwrite( IBuff* pNewBuff )
 	}
 
 
-// 	IBuff* pOld	= GetBuff( pBuff->GetType(), pBuff->GetId() );
-// 	if( pOld )
-// 	{
 // 		//////////////////////////////////////////////////////////////////////////
 // 		// mirchang_101101
-// 		if( pOld->GetType() == BUFF_ITEM )
-// 		{
-// 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pOld->GetId() );
-// 			if( pItemProp != NULL )
-// 			{
-// 				if( pItemProp->nMaxDuplication > 1 )
-// 				{
-// 					return FALSE;
-// 				}
-// 			}
-// 		}
 // 		//////////////////////////////////////////////////////////////////////////
 // 
-// 		if( pOld->GetLevel() == pBuff->GetLevel() )
-// 		{
-// 			pOld->AddTotal( pBuff->GetTotal() );
-// 			return TRUE;
-// 		}
-// 		else if( pOld->GetLevel() < pBuff->GetLevel() )
-// 		{
-// 			pBuff->SetAdjValue( pOld->GetAdjValue() );
-// 			RemoveBuff( pOld, FALSE );
-// 		}
-// 		else	// if( pOld->GetLevel() > pBuff->GetLevel() )	// ignore
-// 			return TRUE;
-// 	}
-// 	return FALSE;
 }
 
 BOOL CBuffMgr::HasBuff( WORD wType, WORD wId )
 {
-	//return GetBuff( wType, wId ) != NULL;
 
 	//////////////////////////////////////////////////////////////////////////
 	// mirchang_100806 Added check for buffs scheduled for deletion
@@ -1188,7 +1106,6 @@ IBuff* CBuffMgr::GetBuffByIk3( DWORD dwIk3 )
 
 BOOL CBuffMgr::HasBuffByIk3( DWORD dwIk3 )
 {
-	//return GetBuffByIk3( dwIk3 ) != NULL;
 
 	//////////////////////////////////////////////////////////////////////////
 	// mirchang_100806 Added check for buffs scheduled for deletion
@@ -1444,7 +1361,6 @@ void CBuffMgr::RemoveBuff( IBuff* pBuff, BOOL bFake )
 		return;
 	}
 
-//	g_xWSUserManager->AddRemoveSkillInfluence( GetMover(), pBuff->GetType(), pBuff->GetId() );
 
 	if( pBuff->GetType() == BUFF_ITEM )
 	{
@@ -1655,7 +1571,6 @@ void CBuffMgr::Serialize( CAr & ar )
 {
 	if( ar.IsStoring() )
 	{
-		// ar << m_mapBuffs.size();
 		// chipi_090217
 		ar << m_listBuffs.size() - GetRemoveBuffSize();
 		for( BuffItr it = m_listBuffs.begin(); it != m_listBuffs.end(); ++it )

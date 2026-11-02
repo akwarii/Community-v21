@@ -86,7 +86,6 @@ void CWorld::OutProcessing( )
 		if( GuildDeploy()->IsReady( ) )
 			GuildDeploy()->EndDeploy( );
 
-//		GuildDeploy()->Init();
 		ForceTexture( NULL );
 	
 	}
@@ -273,7 +272,6 @@ BOOL CWorld::CheckInOutContinent( )
 	// From here on, being in a continent is guaranteed
 	if( pInfo->_strName != m_strCurContName )	// If different from before
 	{
-	//	if( string::npos != m_strCurContName.find( ".wld" ) ) //  Was a world before.
 			MoveInContinent( *pInfo );	// Entered a continent!
 	}
 
@@ -310,9 +308,6 @@ void CWorld::MoveInContinent( const ENVIR_INFO& kInfo )
 	if( kInfo._iBGM > 0 )
 	{
 		//A convention with triggers is required
-		//m_dwIdMusic = kInfo._iBGM;
-		//PlayBGM( m_dwIdMusic );
-		//g_WndMng.m_pWndWorld->m_dwIdBgmMusic = m_dwIdMusic;	// Why the heck is this controlled in wndWorld.. ugh
 	}
 
 	//skybox
@@ -370,8 +365,6 @@ void CWorld::MoveOutContinent( const std::string& worldname )
 	StartEV( m_kCurContinent );
 
 	//A convention with triggers is required
-	//m_dwIdMusic = 0;
-	//g_WndMng.m_pWndWorld->m_dwIdBgmMusic = 0;
 }
 
 inline float LerpValueToValue( const float oldVal_, const float newVal_, const float dt_ )

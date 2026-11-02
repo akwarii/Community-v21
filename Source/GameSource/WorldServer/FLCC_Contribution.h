@@ -19,7 +19,6 @@ public:
 	FLContribution( const DWORD dwContributionID );
 	virtual ~FLContribution();
 
-	//BOOL					HasEndCondition( const E_CONTRIBUTION_KIND eContributionKind, const DWORD dwIndexOfKind );
 	IGlobalEndCondition *	GetGlobalEndCondition();
 	IGlobalEndCondition *	GetGlobalEndCondition( const E_CONTRIBUTION_KIND eContributionKind, const DWORD dwIndexOfKind );	//Code from when the original design required that multiple conditions could be included
 
@@ -32,15 +31,12 @@ public:
 	BOOL					IsExpired() const;								// Has the event expired?
 
 	//void\t\t\t\t\tQuery_TryRewardItem();\t\t\t\t\t\t\t// Due to DB limits, completion of the donation cannot be checked, so it must be attempted every time it completes
-	//bool					IsValid_EndCond() const;
 
 //private:
-//	void					tryRewardOneUser( FLWSUser & User );
 
 public:
 	typedef					FLVector_autoDelete< IUserBeginCondition * >	UserBeginConditionVec;
 	typedef					FLVector_autoDelete< IUserReward * >			UserRewardVec;
-	//typedef					FLVector_autoDelete< IUserRewards * >			UserRewardsVec;
 	typedef					FLVector_autoDelete< IGlobalReward * >			GlobalRewardVec;
 	typedef					FLVector_autoDelete< IGlobalEndCondition * >	GlobalConditionVec;			
 

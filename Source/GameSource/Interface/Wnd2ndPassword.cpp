@@ -139,7 +139,6 @@ BOOL CWnd2ndPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					}
 					str2ndPasswordNumber = strNewPassword;
 					
-					//g_DPlay.SendChangeBankPass( "0000", str2ndPasswordNumber, NULL_ID, 0 );
 					g_dpLoginClient.SendChangeBankPass( g_Neuz.m_apPlayer[m_nSelectCharacter]->GetName(), str2ndPasswordNumber, g_Neuz.m_apPlayer[m_nSelectCharacter]->m_idPlayer );
 					Destroy();
 					break;

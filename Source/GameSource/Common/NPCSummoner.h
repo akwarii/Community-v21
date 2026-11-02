@@ -34,14 +34,12 @@ private:
 };
 
 
-//#include <boost/bimap.hpp>
 
 // ItemObjID, 
 // NPCObjID -> ItemObjID
 // ItemID,	( item use count & cooltime manager )
 
 //class FLCalledNPCMng
-//{
 //public:
 //	struct E_OPERATION {	enum E {
 //		NO_OPERATION,
@@ -49,20 +47,12 @@ private:
 //		ACTIVE,
 //	};						};
 //
-//	enum					{	ITEM_CALL_NPC_MAX	= 3 };
 //
 //public:
-//	FLCalledNPCMng();
-//	virtual ~FLCalledNPCMng();
 //	
-//	BOOL					OnUseSkill( FLWSUser & Owner );
-//	BOOL					OnUseItem( FLWSUser & Owner, FLItemElem & ItemElem );
 //
-//	void					TryInactivateByRangeInfo( FLWSUser & Owner );
-//	BOOL					InactivateNPC( FLWSUser & Owner, FLItemElem & ItemElem );
 //
 //private:
-//	BOOL					activateNPC( FLWSUser & Owner, FLItemElem & ItemElem );
 //
 //private:
 //	//typedef					boost::bimap< DWORD/*ItemID */, OBJID /*NPC ObjID*/ >	ItemID_NPCBimap;
@@ -72,7 +62,6 @@ private:
 //	//ItemID_NPCBimap			bimapCalledNPC;
 //	//ItemObjID_ItemIDBimap	bimapUsedItem;
 //	//NPC_RangeMap			mapRangeInfo;
-//};
 //
 //
 //

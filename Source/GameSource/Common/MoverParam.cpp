@@ -798,7 +798,6 @@ void CMover::SetPointParam( int nDstParameter, int nValue, BOOL bTrans )	// Forc
 			}
 			break;
 		case DST_GOLD:
-			//m_dwGold	= (DWORD)nValue;
 //#ifdef __PERIN_BUY_BUG	// chipi_091219 added
 //#ifdef __WORLDSERVER
 #if defined( __PERIN_BUY_BUG ) && defined( __WORLDSERVER )
@@ -882,15 +881,6 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 		if( m_nAngelExp < nMaxAngelExp )
 		{
 			//////////////////////////////////////////////////////////////////////////
-// 			if( HasBuffByIk3( IK3_PKPENALTYSCROLL_C ) == TRUE )
-// 			{
-// 				m_nAngelExp += ( nExp / 2 );
-// 			}
-// 			else
-// 			{
-// 				nExp /= 2;
-// 				m_nAngelExp += nExp;
-// 			}
  			nExp /= 2;
  			m_nAngelExp += nExp;
 			//////////////////////////////////////////////////////////////////////////
@@ -907,16 +897,12 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 				if( pItemProp )
 				{
 					LogItemInfo aLogItem;
-					//aLogItem.Action		= "&";
-					//aLogItem.SendName	= ((FLWSUser*)this)->GetName();
-					//aLogItem.RecvName	= "ANGEL_EXP_LOG";
 					FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "&" );
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), ((FLWSUser*)this)->GetName() );
 					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ANGEL_EXP_LOG" );
 
 					aLogItem.WorldId	= ((FLWSUser*)this)->GetWorld()->GetID();
 					aLogItem.Gold		= aLogItem.Gold2 = ((FLWSUser*)this)->GetGold();
-					//aLogItem.ItemName	= pItemProp->szName;
 					FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", pItemProp->dwID );
 					aLogItem.Gold_1		= (DWORD)( m_nAngelExp );
 					g_DPSrvr.OnLogItem( aLogItem );
@@ -990,16 +976,9 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 			return FALSE;
 		}
 // #else // __VER >= 17
-// 		if( m_nLevel > MAX_3RD_LEGEND_LEVEL )
-// 		{
-// 			m_nLevel	= MAX_3RD_LEGEND_LEVEL;
-// 			m_nExp1		= ( prj.m_aExpCharacter[m_nLevel + 1].nExp1 - 1 );
-// 			return FALSE;
-// 		}
 // #endif // __VER >= 17
 	}
 	
-//	int nLevelbuf = m_nLevel;
 	int nNextLevel = m_nLevel + 1;
 
 	m_nExp1 += nExp;									// exp increases regardless of pxp. Hooray!
@@ -1014,7 +993,6 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 //sun: 8, // __S8_PK
 #ifdef __WORLDSERVER
 		if( bMonster && IsChaotic() )
-//		if( bMonster && bChaoPlayer )
 		{
 			m_dwPKExp	= (DWORD)( m_dwPKExp + nExp );
 			DWORD dwPropensity = GetPKPropensity(); // undorflow
@@ -1065,7 +1043,6 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 		}
 
 		EXPINTEGER nExptmp;
-//		BOOL f	= FALSE;
 
 		{
 			m_Stat.SetRemainStatPoint( m_Stat.GetRemainStatPoint() + prj.m_aExpCharacter[ nNextLevel ].dwLPPoint );
@@ -1083,8 +1060,6 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 
 			m_nLevel	= nNextLevel;
 
-//			if( m_nLevel > m_nDeathLevel )
-//				f	= TRUE;
 
 			BOOL bLevelUp = TRUE;
 			if( IsBaseJob() && m_nLevel > MAX_JOB_LEVEL ) 
@@ -1237,74 +1212,26 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 // bExp2Clear : whether to set pxp to 0 or not.
 // bLvDown : whether to level down or not.
 // BOOL CMover::DecExperience( EXPINTEGER nExp, BOOL /*bExp2Clear*/, BOOL bLvDown )
-// {
-// 	if( nExp < 0 )	// The value must always be positive.
-// 		return FALSE;
 // 	
-// 	int nPrevLevel	= m_nLevel - 1;
-// 	if( nPrevLevel < 1 )	// Does not go below level 1.
-// 		return FALSE;
 // 
-// 	m_nExp1		-= nExp;	// Reduce exp by nExp. Exp2 to 0%.
 // 
-// 	if( m_nExp1 < 0 )
-// 	{
-// 		if( bLvDown )	// Situation where level down occurs.
-// 		{
 // //sun: 8,  
-// 			--m_nLevel;
-// 			m_nExp1 = (EXPINTEGER)(prj.m_aExpCharacter[m_nLevel+1].nExp1 + m_nExp1 );
 // 
-// 			return TRUE;	// Return TRUE if leveled down
-// 		}
-// 		else
-// 		{
-// 			m_nExp1		= 0;
 // #ifdef __WORLDSERVER
-// 			g_dpDBClient.SendLogLevelUp( this, 7 );
 // #endif // __WORLDSERVER
-// 		}
-// 	}
-// 	return FALSE;
-// }
 
 // Exp decreases by a % of the current level max exp
-// ex) fPercent = 0.2f;		// 20%
 // BOOL CMover::DecExperiencePercent( float fPercent, BOOL bExp2Clear, BOOL bLvDown )
-// {
-// 	EXPINTEGER	nExpOld		= m_nExp1;		// exp before reduction
-// 	EXPINTEGER	nMaxExp		= prj.m_aExpCharacter[m_nLevel+1].nExp1;	// max exp before reduction.
-// 	int	nOldLv	= m_nLevel;		// level before reduction.
 // 
-// 	if( fPercent == 0.0f )	
-// 		return FALSE;	// No need to calculate if reducing 0%.
 // 
-// 	EXPINTEGER	nDecExp = (EXPINTEGER)(prj.m_aExpCharacter[m_nLevel+1].nExp1 * fPercent );	// max exp of current level * percent
-// 	bLvDown		= DecExperience( nDecExp, bExp2Clear, bLvDown );
 // 
-// 	if( bLvDown )	// When the level actually went down.
-// 	{
-// 		if( m_nLevel - nOldLv < -1 )	// The level must never go down two or more steps.
 // 			FLERROR_LOG( PROGRAM_NAME, _T( "%s abnormal level down. %d -> %d  %I64d(%f)" )
 // 			, m_szName, nOldLv, m_nLevel, nDecExp, fPercent );
 // 
-// 		EXPINTEGER	nDecExp2	= ( prj.m_aExpCharacter[m_nLevel+1].nExp1 - m_nExp1 ) + nExpOld;	// Points actually reduced.
-// 		if( nDecExp2 > nDecExp )	// Warn if the amount actually reduced is more than originally intended.
 // 			FLERROR_LOG( PROGRAM_NAME, _T( "%s(Lv%d) exp reduced abnormally. %I64d %I64d(%f) %I64d %I64d" )
-// 			, m_szName, GetLevel(), nMaxExp, nDecExp, fPercent, nExpOld, m_nExp1 );
-// 	}
-// 	else
-// 	{
-// 		EXPFLOAT fOldPercent = static_cast<EXPFLOAT>( nExpOld ) / static_cast<EXPFLOAT>( nMaxExp );		// percent before reduction.
-// 		EXPFLOAT fCurPercent = static_cast<EXPFLOAT>( m_nExp1 ) / static_cast<EXPFLOAT>( nMaxExp );		// percent after reduction.
 // 
-// 		if( fOldPercent - fCurPercent > 0.060f )
 // 			FLERROR_LOG( PROGRAM_NAME, _T( "%s(Lv%d) exp reduced abnormally. %I64d %I64d(%f) %I64d(%f) %I64d(%f)" )
-// 			, m_szName, GetLevel(), nMaxExp, nDecExp, fPercent, nExpOld, fOldPercent, m_nExp1, fCurPercent );
-// 	}
 // 
-// 	return bLvDown;
-// }
 
 // Gain flight exp
 BOOL CMover::AddFxp( int nFxp )
@@ -1645,11 +1572,8 @@ int CMover::SumEquipDefenseAbility( LONG* pnMin, LONG* pnMax )
 		for( int i = 0; i < MAX_HUMAN_PARTS; i++ )
 		{
 			pItemElem = GetEquipItem( i ); //m_Inventory.GetAtId( m_adwEquipment[ i ] );
-			//if(pItem && !pItem->IsBreakableItem() && (pItem->m_nHit_Point == 1 || pItem->m_nHit_Point == 0))
-			//	continue; IK2_ARMOR
 			// IK_ARMOR is no longer checked, so take care that no defense value is put on head or bracelet items, etc.
 			// Weapon ability is not included in defense
-			//if( pItemElem && pItemElem->GetProp()->dwItemKind2 < IK2_WEAPON_DIRECT && pItemElem->GetProp()->dwItemKind2 > IK2_WEAPON_GUN )  //&& ( pItemElem->m_nHit_Point > 1 || pItemElem->m_nHit_Point == -1) )
 			if( pItemElem )
 			{
 				pItemProp = pItemElem->GetProp();
@@ -1828,8 +1752,6 @@ BOOL CMover::SetDark( BOOL bApply, DWORD tmMaxTime, int nAdjHitRate )
 		{
 			ResetDestParam( DST_CHRSTATE, CHS_DARK, TRUE );		// Release darkness state
 			ResetDestParam( DST_ADJ_HITRATE, m_wDarkVal, TRUE );	// Release the hit rate that was adjusted during darkness
-//			if( m_wDarkCnt >= 0 )
-//				FLERROR_LOG( PROGRAM_NAME, _T( "SetDark : %d" ), m_wDarkVal );
 		}
 		m_wDarkCnt = 0;
 		m_wDarkVal = 0;
@@ -1892,13 +1814,6 @@ void CMover::RemoveDebuff( DWORD dwState )
 		SetBleeding( FALSE );
 	
 	// TODO : not used
-// 	if( dwState & CHS_DEBUFFALL )
-// 	{
-// 		RemoveDstParamBuffs( DST_SPEED );
-// 		RemoveDstParamBuffs( DST_CHR_CHANCEPOISON );
-// 		RemoveDstParamBuffs( DST_CHR_CHANCESTUN );
-// 		RemoveDstParamBuffs( DST_CHR_CHANCEBLEEDING );
-// 	}
 
 	// Reset is called inside this.
 	SetDestParam( DST_CURECHR, dwState, NULL_CHGPARAM );
@@ -1951,13 +1866,7 @@ void CMover::SetDestParam( int nItemIdx, BOOL bSend )
 		}
 	}
 
-// 	if( pItemProp->dwDestParam1 != -1 )
-// 		SetDestParam( pItemProp->dwDestParam1, pItemProp->nAdjParamVal1, pItemProp->dwChgParamVal1, bSend );
-// 	if( pItemProp->dwDestParam2 != -1 )
-// 		SetDestParam( pItemProp->dwDestParam2, pItemProp->nAdjParamVal2, pItemProp->dwChgParamVal2, bSend );
 // //sun: 10, __PROP_0827
-// 	if( pItemProp->dwDestParam3 != -1 )
-// 		SetDestParam( pItemProp->dwDestParam3, pItemProp->nAdjParamVal3, pItemProp->dwChgParamVal3, bSend );
 }
 
 //--------------------------------------------------------------------------
@@ -2377,7 +2286,6 @@ void CMover::ResetDestParam( int nDstParameter, int nAdjParameterValue, BOOL fSe
 	
 	if( nDstParameter >= MAX_ADJPARAMARY || nDstParameter < 0 )
 	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "ResetDestParam %s : invalid value nDstParam : %d" ), m_szName, nDstParameter );
 		return;
 	}
 	if( nAdjParameterValue != 0 ) 
@@ -2424,7 +2332,6 @@ void CMover::ResetDestParamSync( int nDstParameter,int nAdjParameterValue, int n
 {
 	if( nDstParameter >= MAX_ADJPARAMARY || nDstParameter < 0 )
 	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "ResetDestParam %s : invalid value nDstParam : %d" ), m_szName, nDstParameter );
 		return;
 	}
 
@@ -2486,19 +2393,16 @@ int CMover::GetParam( int nDest, int nParam )
 // Get HP 
 int CMover::GetHitPoint()
 {
-//	return GetParam( DST_HP, m_nHitPoint );
 	return min( GetParam( DST_HP, m_nHitPoint ), GetMaxHitPoint() );
 }
 // Get MP 
 int CMover::GetManaPoint()
 {
-//	return GetParam( DST_MP, m_nManaPoint );
 	return min( GetParam( DST_MP, m_nManaPoint ), GetMaxManaPoint() );
 }
 // Get FP
 int CMover::GetFatiguePoint()
 {
-//	return GetParam( DST_FP, m_nFatiguePoint );
 	return min( GetParam( DST_FP, m_nFatiguePoint ), GetMaxFatiguePoint() );
 }
 
@@ -2603,7 +2507,6 @@ int CMover::GetMaxOriginHitPoint( BOOL bOriginal )
 	__int64 n64Val = ((__int64)pMoverProp->dwAddHp * nRate) / 10000;
 	return (int)n64Val;
 
-	//		return int( pMoverProp->dwAddHp * prj.m_fMonsterHitpointRate * pMoverProp->m_fHitPoint_Rate ); 
 #else // __S1108_BACK_END_SYSTEM
 	return pMoverProp->dwAddHp; 
 #endif // __S1108_BACK_END_SYSTEM
@@ -2624,7 +2527,6 @@ int CMover::GetMaxOriginManaPoint( BOOL bOriginal )
 		JobProp* pProperty = prj.GetJobProp( GetJob() ); 
 		float factor = pProperty->fFactorMaxMP;
 
-// 		int nMaxMP = (int)( ((((m_nLevel*2.0f) + ( nInt*8.0f))*factor) + 22.0f)+( nInt*factor) );
 
 		float fMaxMP = ( ( ( ( (float)m_nLevel * 2.0f ) + ( (float)nInt * 8.0f ) ) * factor ) + ( (float)nInt * factor ) ) + 22.0f;
 
@@ -2959,8 +2861,6 @@ FLOAT CMover::GetSpeed(FLOAT fSrcSpeed)
 	}
 
 	int nChgValue	= GetChgParam( DST_SPEED );
-//	if( nChgValue != 0x7FFFFFFF )
-//		return fSrcSpeed * (nChgValue / 100.0f);		// ex) fSrcSpeed * 0.5f
 
 	// Î≈
 	if( nChgValue != 0x7FFFFFFF )
@@ -3033,7 +2933,6 @@ LPQUEST CMover::FindQuest( int nQuestId )
 }
 BOOL CMover::RemoveQuest( int nQuestId )
 {
-//	QuestProp* pProp = prj.m_aPropQuest.GetAt( nQuestId );
 
 	for( size_t i = 0; i < m_nQuestSize; i++ )
 	{
@@ -3157,7 +3056,6 @@ BOOL CMover::__SetQuest( LPQUEST lpQuest, LPQUEST lpNewQuest )
 
 			QuestProp* pProp = prj.m_aPropQuest.GetAt( lpNewQuest->m_wId );
 			// If the quest type is request office, it does not go into the completed array. 
-			//if( pProp->m_nQuestType != QT_REQUEST && pProp->m_bRepeat == FALSE )
 			if( pProp && pProp->m_bRepeat == FALSE )
 				m_aCompleteQuest[ m_nCompleteQuestSize++ ] = lpNewQuest->m_wId; 
 			lpQuest = NULL;
@@ -3342,32 +3240,13 @@ int CMover::GetItemEnduranceWeight( int /*nEndurance*/ )
 
 // //sun: 11, awakening, blessing
 // void CMover::UpdateItemEx( unsigned char id, char cParam, __int64 iValue )
-// {
-// 	FLItemElem* pItemElem	= (FLItemElem*)GetItemId( id );
 // 
-// 	if( pItemElem )
-// 	{
-// 		switch( cParam )
-// 		{
 // 			case UI_RANDOMOPTITEMID:
-// 				{
-// 					pItemElem->SetRandomOptItemId( iValue );
-// 					break;
-// 				}
 // 			default:
-// 				break;
-// 		}
 // #ifdef __CLIENT
-// 		CWndInventory* pWnd		= (CWndInventory*)g_WndMng.GetWndBase( APP_INVENTORY );
-// 		if( pWnd )
-// 			pWnd->UpdateTooltip();
 // #endif	// __CLIENT
-// 	}
 // #ifdef __WORLDSERVER
-// 	if( IsPlayer() )
-// 		( (FLWSUser*)this )->AddUpdateItemEx( id, cParam, iValue );
 // #endif
-// }
 
 void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 {
@@ -3613,7 +3492,6 @@ void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 		CWndInventory* pWnd	= (CWndInventory*)g_WndMng.GetWndBase( APP_INVENTORY );
 		if( pWnd )
 			pWnd->OnMouseWndSurface( pWnd->GetMousePoint() );
-		//	pWnd->UpdateTooltip();
 
 #endif	// __CLIENT
 	}
@@ -3663,7 +3541,6 @@ float CMover::GetItemDropRateFactor( CMover* /*pAttacker*/ )
 
 	fFactor		*= CEventGeneric::GetInstance()->GetItemDropRateFactor();
 
-	//fFactor	*= prj.m_EventLua.GetDropFactor() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_DROP_RATE().GetRewardValue();	//sun: 9, event (Lua script applied)
 	const float fMulRate = ( prj.m_EventLua.GetItemDropRate() - 1.0f ) + ( ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_DROP_RATE().GetRewardValue() / ( float )REWARD_PRECISION ) - 1.0f ) + 1.0f;
 	fFactor			*= fMulRate;
 
@@ -3731,8 +3608,6 @@ float CMover::GetExpFactor( void )
 #ifdef __WORLDSERVER
 
 	fFactor	*= CEventGeneric::GetInstance()->GetExpFactor();
-	//fFactor	*= prj.m_EventLua.GetExpFactor() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_EXP_FACTOR().GetRewardValue();	//sun: 9, event (Lua script applied)
-	//const float fMulRate = ( prj.m_EventLua.GetExpFactor() - 1.0f ) + ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_EXP_FACTOR().GetRewardValue() - 1.0f ) + 1.0f;
 	const float fMulRate	= ( prj.m_EventLua.GetExpFactor() - 1.0f ) + ( ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_EXP_FACTOR().GetRewardValue() / ( float )REWARD_PRECISION ) - 1.0f ) + 1.0f;
 	fFactor			*= fMulRate;
 

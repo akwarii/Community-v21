@@ -364,7 +364,6 @@ BOOL CWndGuideSystem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		m_wndMenuPlace.CheckMenuItem( nID, nState );
 		m_wndMenuPlace.CheckMenuItem( 0, FALSE );
 		m_wndMenuPlace.CheckMenuItem( 1, FALSE );
-//		m_wndMenuPlace.CheckMenuItem( 2, FALSE );
 		SetFocus();
 		switch( nID )
 		{
@@ -372,7 +371,6 @@ BOOL CWndGuideSystem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 				if(g_pPlayer)
 					SetAni( g_pPlayer->GetJob(), ANI_BYTE );
-				//Destroy();
 				
 				if( m_wndGuideText->m_VecGuideText.size() )
 					m_wndGuideText->m_bVisible = FALSE;
@@ -383,21 +381,12 @@ BOOL CWndGuideSystem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			break;
 		// gmpbigsun( 20101202 ) : removed the view-guide menu
 		//case 1: // View
-		//	if( m_wndGuideText->m_VecGuideText.size() )
-		//		m_wndGuideText->m_bVisible = TRUE;
 
-		//	if(m_wndGuideText->m_bVisible) 
-		//	{
-		//		if(m_CurrentGuide.m_nEventMsg != 0) m_wndGuideText->AddGuideText(m_CurrentGuide);
-		//	}
-		//	break;
 		case 1:
 			{
 				SAFE_DELETE(m_pWndTutorialView);
 				m_pWndTutorialView = new CWndTutorial;
 				m_pWndTutorialView->Initialize(this);
-				//m_bIsViewVisible = !m_bIsViewVisible;
-				//m_pWndTutorialView->m_bVisible = m_bIsViewVisible;
 			}
 			break;
 		}
@@ -461,8 +450,6 @@ void CWndGuideSystem::OnInitialUpdate()
 	m_wndMenuPlace.CheckMenuItem( 1, FALSE );
 
 // gmpbigsun( 20101202 ) : removed the view-guide menu
-//	m_wndMenuPlace.AppendMenu( 0, 1 , prj.GetText(TID_GAME_GUIDE_OPEN) );
-//	m_wndMenuPlace.CheckMenuItem( 1, m_wndGuideText->m_bVisible );
 	
 	m_dwGuideLevel = 1;
 }
@@ -526,8 +513,6 @@ BOOL CWndGuideSystem::Process()
 				if(m_CurrentGuide.m_nLevel > g_Option.m_nTutorialLv)
 				{
 					g_Option.m_nTutorialLv = m_CurrentGuide.m_nLevel;
-					//if(g_Option.m_nTutorialLv > 0)
-					//	m_pWndTutorialView->AddToList(g_Option.m_nTutorialLv - 1);
 				}
 				m_CurrentGuide.init();
 			}
@@ -592,8 +577,6 @@ BOOL CWndGuideSystem::PassToNext()
 			if(m_CurrentGuide.m_nLevel > g_Option.m_nTutorialLv)
 			{
 				g_Option.m_nTutorialLv = m_CurrentGuide.m_nLevel;
-				//if(g_Option.m_nTutorialLv > 0)
-				//	m_pWndTutorialView->AddToList(g_Option.m_nTutorialLv - 1);
 			}
 			m_CurrentGuide.init();
 		}
@@ -834,13 +817,10 @@ void CWndGuideSystem::OnSize( UINT nType, int cx, int cy )
 }
 void CWndGuideSystem::OnLButtonUp( UINT nFlags, CPoint point )
 {
-//	m_wndGuideText->UpDate();
-//	m_wndGuideText->m_bVisible = FALSE;
 }
 void CWndGuideSystem::OnLButtonDown( UINT nFlags, CPoint point )
 {
 	m_wndMenuPlace.SetVisible( FALSE );
-	//m_wndGuideText->m_bVisible = FALSE;
 	
 	if( IsPickupSpace(point) )
 	{
@@ -993,11 +973,6 @@ BOOL CWndGuideTextMgr::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 				break;
 			}
 		//default:
-		//	{
-		//		m_bVisible = FALSE;
-		//		CWndWorld* pWndWorld = (CWndWorld*)GetWndBase( APP_WORLD );
-		//	}
-		//	break;
 	}
 
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
@@ -1020,9 +995,6 @@ BOOL CWndGuideTextMgr::OnEraseBkgnd( C2DRender* p2DRender )
 	p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 	if(m_pTextureBG)
 		m_pTextureBG->Render( p2DRender, CPoint(8,0), CPoint( rect.right, rect.bottom ), 200 );
-	//p2DRender->RenderFillRect( CRect( 8, -8, rect.right, rect.bottom ), D3DXCOLOR( 1.0f, 1.0f, 1.0f, 0.8f ) );
-	//p2DRender->RenderFillRect( CRect( rect.right, 8, rect.right+3, rect.bottom+3 ), D3DXCOLOR( 0.0f, 0.0f, 0.0f, 1.0f ) );
-	//p2DRender->RenderFillRect( CRect( 8+3, rect.bottom, rect.right+3, rect.bottom+3 ), D3DXCOLOR( 0.0f, 0.0f, 0.0f, 1.0f ) );
 	
 	return TRUE;
 }
@@ -1159,7 +1131,6 @@ void CWndGuideTextMgr::UpDate()
 		
 		GUIDE_STRUCT guide;
 		guide = m_VecGuideText[m_nCurrentVector];
-		//_SetGuideText(guide);
 	}
 	else
 		m_bVisible = FALSE;

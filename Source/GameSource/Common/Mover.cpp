@@ -164,7 +164,6 @@ CMover::~CMover()
 	SAFE_DELETE( m_pAngel );		//sun: 8th Angel summon Neuz, World, Trans
 	SAFE_DELETE( m_pBalloon );		//sun:10, __EVE_BALLOON
 // Code that tried to attach wings to the cloak		2016.07.11
-//	SAFE_DELETE( m_pCloakWing );
 #endif //__CLIENT
 
 #ifdef __WORLDSERVER
@@ -219,10 +218,8 @@ CMover::~CMover()
 
 void CMover::Init()
 {
-//	m_dwUpdateDestTick	= 0;
 
 	::memset( (PT_MOVE_CHECK_DATA)&m_tMoveCheckData, 0, sizeof(m_tMoveCheckData) );
-	//	m_pNewAIInterface	= NULL;
 
 	m_dwMotion		    = static_cast< DWORD >( -1 );
 	m_dwMotionOption    = 0;
@@ -373,9 +370,6 @@ void CMover::Init()
 	m_nQuestKeeping	= 0;			// Related to guild quest and Clockworks quest
 	m_nPartyQuestKeeping	= 0;
 
-	//	m_idCollecter	= NULL_ID;
-	//	m_nResource		= 0;
-	//	m_nCollectOwnCnt = 0;
 #endif // __WORLDSERVER
 
 #ifdef __CLIENT
@@ -437,7 +431,6 @@ void CMover::Init()
 	m_fOldLengthSq = 0.0f;
 
 	// Code that tried to attach wings to the cloak		2016.07.11
-	//m_pCloakWing = NULL;
 
 #endif //__CLIENT
 	m_dwStateMode = 0;
@@ -575,8 +568,6 @@ BOOL CMover::AddGold( int nGold, BOOL bSend )
 	}
 
 	//#ifdef __WORLDSERVER
-	//	if( m_vtInfo.TradeGetGold() != 0 )
-	//		return FALSE;
 	//#endif	// __WORLDSERVER
 
 	__int64 n64Total = static_cast<__int64>( GetGold() ) + n64Gold;
@@ -642,43 +633,11 @@ int	CMover::GetHairCost( CMover* pMover, BYTE nR, BYTE nG, BYTE nB, BYTE nHair )
 	return (nHairCost + nHairColorCost);
 
 	// sun: 8th hair shop related fix and plastic surgery feature added. ( < 8 )
-	//int nHairColorCostR = 0;
-	//int nHairColorCostG = 0;
-	//int nHairColorCostB = 0;
 	//
-	//if( nR >= nOrignalR  )
-	//	nHairColorCostR = (nR - nOrignalR)*13;
-	//else
-	//	nHairColorCostR = (nOrignalR - nR)*7;
 	//
-	//if( nG >= nOrignalG  )
-	//	nHairColorCostG = (nG - nOrignalG)*13;
-	//else
-	//	nHairColorCostG = (nOrignalG - nG)*7;
 	//
-	//if( nB >= nOrignalB  )
-	//	nHairColorCostB = (nB - nOrignalB)*13;
-	//else
-	//	nHairColorCostB = (nOrignalB - nB)*7;
 	//
-	//if( pMover->m_dwHairMesh+1 != nHair+1 )
-	//{
-	//	switch( nHair+1 )
-	//	{
-	//		case 1: nHairCost = 2500;	break;
-	//		case 2:	nHairCost = 2500;	break;
-	//		case 3:	nHairCost = 2500;	break;
-	//		case 4:	nHairCost = 2500;	break;
-	//		case 5:	nHairCost = 2500;	break;
-	//		default: nHairCost = 4000;	break;
-	//	}
-	//}
-	//else
-	//{
-	//	nHairCost = 0;
-	//}
 
-	//return ( nHairColorCostR + nHairColorCostG + nHairColorCostB + nHairCost );
 }
 
 #ifdef __WORLDSERVER
@@ -792,18 +751,11 @@ void CMover::SubSMMode()
 								ResetDestParam( pItemProp->dwDestParam[ Nth ], pItemProp->nAdjParamVal[ Nth ] );
 							}
 						}
-// 						if( pItemProp->dwDestParam1 != -1 )
-// 							ResetDestParam( pItemProp->dwDestParam1, pItemProp->nAdjParamVal1 );
-// 						if( pItemProp->dwDestParam2 != -1 )
-// 							ResetDestParam( pItemProp->dwDestParam2, pItemProp->nAdjParamVal2 );
-// 						if( pItemProp->dwDestParam3 != -1 )
-// 							ResetDestParam( pItemProp->dwDestParam3, pItemProp->nAdjParamVal3 );
 					}
 					//sun: 12, // 12th party paid item
 					// 090917 mirchang - Party Skill item use period ended
 					else if( i == SM_PARTYSKILL30 || i == SM_PARTYSKILL15 || i == SM_PARTYSKILL1 )
 					{
-//						g_DPCoreClient.SendUserPartySkill( m_idPlayer, PARTY_PARSKILL_MODE, 0, 0, 1 );
 
 						g_PartyMng.NotiRefreshPartyEffectModeToCS( m_idPlayer, m_idparty, PARTY_EFFECT_PARSKILLFULL );
 					}
@@ -832,7 +784,6 @@ void CMover::SubSMMode()
 
 void CMover::ClearAllSMMode()
 {
-//	time_t tmCur = (time_t)( CTime::GetCurrentTime().GetTime() );
 	for( int i = 0 ; i < SM_MAX ; ++i )
 	{
 		if( m_dwSMTime[i] > 0 )
@@ -927,18 +878,11 @@ void CMover::ClearAllSMMode()
 							ResetDestParam( pItemProp->dwDestParam[ Nth ], pItemProp->nAdjParamVal[ Nth ] );
 						}
 					}
-// 					if( pItemProp->dwDestParam1 != -1 )
-// 						ResetDestParam( pItemProp->dwDestParam1, pItemProp->nAdjParamVal1 );
-// 					if( pItemProp->dwDestParam2 != -1 )
-// 						ResetDestParam( pItemProp->dwDestParam2, pItemProp->nAdjParamVal2 );
-// 					if( pItemProp->dwDestParam3 != -1 )
-// 						ResetDestParam( pItemProp->dwDestParam3, pItemProp->nAdjParamVal3 );
 				}
 				//sun: 12, // 12th party paid item
 				// 090917 mirchang - Party Skill item use period ended
 				else if( i == SM_PARTYSKILL30 || i == SM_PARTYSKILL15 || i == SM_PARTYSKILL1 )
 				{
-//					g_DPCoreClient.SendUserPartySkill( m_idPlayer, PARTY_PARSKILL_MODE, 0, 0, 1 );
 
 					g_PartyMng.NotiRefreshPartyEffectModeToCS( m_idPlayer, m_idparty, PARTY_EFFECT_PARSKILLFULL );
 				}
@@ -1099,14 +1043,10 @@ void CMover::ProcessQuest()
 			}
 			else
 			{
-				//FLERROR_LOG( PROGRAM_NAME, _T( "ProcessQuest : pQuestProp is NULL." ) );
-				//FLTRACE_LOG( PROGRAM_NAME, _T( "%s's Quest %d pQuestProp is NULL." ), m_szName, lpQuest->m_wId );
 			}
 		}
 		else
 		{
-			//FLERROR_LOG( PROGRAM_NAME, _T( "ProcessQuest : lpQuest is NULL." ) );
-			//FLTRACE_LOG( PROGRAM_NAME, _T( "%s's lpQuest is NULL." ), m_szName );
 		}
 	}
 #else // __WORLDSERVER
@@ -1265,7 +1205,6 @@ void CMover::ProcessAbnormalState()
 			{
 				m_nHealCnt	= (short)( PROCESS_COUNT * 2.0f );		// Cooldown 2 seconds
 				SetDestParam( DST_HP, nHeal, NULL_CHGPARAM, TRUE );
-				//SetPointParam( DST_HP, nHeal );
 				// mirchang_100830 Prayer of Revival..
 			}
 		}
@@ -1569,7 +1508,6 @@ void CMover::InitProp( BOOL bInitAI )
 		m_dwTypeFlag |= OBJTYPE_FLYING;
 
 	//#ifdef __WORLDSERVER
-	//	m_nResource = pProp->dwMaterialAmount;		// Resource amount.
 	//#endif
 
 	if( IsPlayer() )
@@ -1581,198 +1519,48 @@ void CMover::InitProp( BOOL bInitAI )
 }
 
 // void CMover::InitLevel( int nJob, LONG nLevel, BOOL bGamma )
-// {
 // #ifdef __WORLDSERVER
 // 	// This is where level-up happens via GM command
-// 	MoverProp* pProp = GetProp();
-// 	if( pProp )
-// 	{
 // 		// Keep the Vagrant skill values.
-// 		int nJobSkillBuf[MAX_JOB_SKILL];
-// 		int nJobSkillLevelBuf[MAX_JOB_SKILL];
-// 		for( int i = 0 ; i < MAX_JOB_SKILL ; ++i )
-// 		{
-// 			nJobSkillBuf[ i ] = m_aJobSkill[ i ].dwSkill;
-// 			nJobSkillLevelBuf[ i ] = m_aJobSkill[ i ].dwLevel;
-// 		}
-// 		ZeroMemory( m_aJobSkill, sizeof( m_aJobSkill ) );
 // 
 // 		LPSKILL lpSkill;
 // 		// Initialize job skills
-// 		for( int i = 0; i < MAX_SKILL_JOB; i++ )
-// 		{
-// 			m_aJobSkill[ i ].dwSkill = NULL_ID;
-// 			m_aJobSkill[ i ].dwLevel = 0;
-// 		}
 // 
 // 		// 1. Vagrant skills are simply granted
-// 		m_nJob	= JOB_VAGRANT;
-// 		SkillProp** apSkillProp = prj.m_aJobSkill[ m_nJob ];
-// 		int nJobNum = prj.m_aJobSkillNum[ m_nJob ];
-// 		for( int i = 0; i < nJobNum; i++ )
-// 		{
-// 			SkillProp* pSkillProp = apSkillProp[ i ];
-// 			lpSkill = &m_aJobSkill[ i ];
-// 			lpSkill->dwSkill = pSkillProp->dwID;
-// 		}
 // 		// 2. Initialize base stats
-// 		m_nLevel	= 1;
-// 		m_nStr	= m_nSta	= m_nDex	= m_nInt	= 15;
-// 		m_nRemainGP = 0;
-// 		m_nSkillLevel = 0;
-// 		m_nSkillPoint = 0;	
 // 
 // 		// 3. LP, GP, job
 // 		//////////////////////////////////////////////////////////////////////////
 // 		// stat point
-// 		for( int i = 1 ; i < nLevel ; i++ )
-// 		{
-// 			m_nLevel	= i + 1;
-// 			m_nRemainGP += prj.m_aExpCharacter[ m_nLevel ].dwLPPoint;
 // 
 // 			//sun: 10th Succession system	Neuz, World, Trans
 // 
-// 			if( MAX_PROFESSIONAL <= nJob && i > 59 )
-// 			{
-// 				++m_nRemainGP;
-// 			}
 // 
-// 			if( nJob < MAX_PROFESSIONAL )
-// 			{
-// 				if( ( i + 1 ) == MAX_JOB_LEVEL )
-// 				{
-// 					if( nJob < MAX_EXPERT )
-// 					{
-// 						AddChangeJob( nJob );
-// 					}
-// 					else
-// 					{
-// 						if( nJob % 2 != 0 )
-// 						{
-// 							AddChangeJob( ( nJob - 5 ) / 2 );
-// 						}
-// 						else
-// 						{
-// 							AddChangeJob( ( nJob - 4 ) / 2 );
-// 						}
-// 					}
-// 				}
-// 				else
-// 					if( ( i + 1 ) == MAX_JOB_LEVEL + MAX_EXP_LEVEL )
-// 					{
-// 						AddChangeJob( nJob );
-// 					}
-// 			}
-// 			else
-// 			{
-// 				if( ( i + 1 ) == MAX_JOB_LEVEL )
-// 				{
-// 					if( nJob < MAX_MASTER )
-// 					{
-// 						if( nJob % 2 != 0 )
-// 						{
-// 							AddChangeJob( ( nJob - 15 ) / 2 );
-// 						}
-// 						else
-// 						{
-// 							AddChangeJob( ( nJob - 14 ) / 2 );
-// 						}
-// 					}
 // 
 // #ifdef __3RD_LEGEND16
 // 
-// 					else if( nJob < MAX_HERO )
-// 					{
-// 						if( nJob % 2 != 0 )
-// 						{
-// 							AddChangeJob( ( nJob - 23 ) / 2 );
-// 						}
-// 						else
-// 						{
-// 							AddChangeJob( ( nJob - 22 ) / 2 );
-// 						}
-// 					}
 // 
-// 					else if( nJob < MAX_LEGEND_HERO )
-// 					{
-// 						if( nJob % 2 != 0 )
-// 						{
-// 							AddChangeJob( ( nJob - 31 ) / 2 );
-// 						}
-// 						else
-// 						{
-// 							AddChangeJob( ( nJob - 30 ) / 2 );
-// 						}
-// 					}
 // 
 // #else // __3RD_LEGEND16
 // 
-// 					else
-// 					{
-// 						if( nJob % 2 != 0 )
-// 						{
-// 							AddChangeJob( ( nJob - 23 ) / 2 );
-// 						}
-// 						else
-// 						{
-// 							AddChangeJob( ( nJob - 22 ) / 2 );
-// 						}
-// 					}
 // 
 // #endif // __3RD_LEGEND16
 // 
-// 				}
-// 				else
-// 					if( ( i + 1 ) == MAX_JOB_LEVEL + MAX_EXP_LEVEL )
-// 					{
-// 						if( nJob < MAX_MASTER )
-// 						{
-// 							AddChangeJob( nJob - 10 );
-// 							AddChangeJob( nJob );
-// 						}
 // 
 // #ifdef __3RD_LEGEND16
-// 						else if( nJob < MAX_HERO )
-// 						{
-// 							AddChangeJob( nJob - 18 );
-// 							AddChangeJob( nJob - 8);
-// 							AddChangeJob( nJob );
-// 						}
 // 
-// 						else if( nJob < MAX_LEGEND_HERO )
-// 						{
-// 							AddChangeJob( nJob - 26 );
-// 							AddChangeJob( nJob - 16 );
-// 							AddChangeJob( nJob - 8 );
-// 							AddChangeJob( nJob );
-// 						}
 // 
 // #else // __3RD_LEGEND16
 // 
-// 						else
-// 						{
-// 							AddChangeJob( nJob - 18 );
-// 							AddChangeJob( nJob - 8);
-// 							AddChangeJob( nJob );
-// 						}
 // 
 // #endif // __3RD_LEGEND16
 // 
-// 					}
-// 			}
 // 
-// 		}
 // 
-// 		if( MAX_MASTER <= nJob )
-// 		{
-// 			m_nRemainGP += 12;
-// 		}
 // 		// END stat point
 // 		//////////////////////////////////////////////////////////////////////////
 // 
-// 		int nSkillPoint = GetTotalSkillPoint( nJob, m_nLevel );
 // 
-// 		m_nSkillLevel = m_nSkillPoint = nSkillPoint;
 // 		
 // 
 // // 		int nPoint = 0;
@@ -1858,92 +1646,20 @@ void CMover::InitProp( BOOL bInitAI )
 // // 
 // // 		m_nSkillLevel = m_nSkillPoint = nPoint;
 // 
-// 		SetJobLevel( nLevel, nJob );
-// 		m_nDeathLevel = nLevel;
 // 		//sun: 10th Succession system	Neuz, World, Trans
-// 		if(IsMaster())
-// 		{
-// 			int dwTmpSkLevel = 1;//60, 72, 84, 96, 108
-// 			if( nLevel > 59 && nLevel < 72 )
-// 				dwTmpSkLevel = 1;
-// 			else if( nLevel > 71 && nLevel < 84 )
-// 				dwTmpSkLevel = 2;
-// 			else if( nLevel > 83 && nLevel < 96 )
-// 				dwTmpSkLevel = 3;
-// 			else if( nLevel > 95 && nLevel < 108 )
-// 				dwTmpSkLevel = 4;
-// 			else if( nLevel > 107 && nLevel < 120 )
-// 				dwTmpSkLevel = 5;
-// 			for( int i = 0; i < MAX_SKILL_JOB; i++ ) 
-// 			{				
-// 				LPSKILL lpSkill = &(m_aJobSkill[i]);
-// 				if( lpSkill && lpSkill->dwSkill != NULL_ID )
-// 				{
-// 					SkillProp* pSkillProp    = prj.GetSkillProp( lpSkill->dwSkill );			
-// 					if( pSkillProp == NULL )
-// 						continue;
-// 					if( pSkillProp->dwSkillKind1 != JTYPE_MASTER )
-// 						continue;
-// 					lpSkill->dwLevel = dwTmpSkLevel;
-// 				}
-// 			}
-// 		}
 // #ifdef __3RD_LEGEND16
-// 		else if( IsHero() == TRUE || IsLegendHero() == TRUE )
 // #else // __3RD_LEGEND16
-// 		else if(IsHero())
 // #endif // __3RD_LEGEND16
-// 		{
-// 			for( int i = 0; i < MAX_SKILL_JOB; i++ ) 
-// 			{				
-// 				LPSKILL lpSkill = &(m_aJobSkill[i]);
-// 				if( lpSkill && lpSkill->dwSkill != NULL_ID )
-// 				{
-// 					SkillProp* pSkillProp    = prj.GetSkillProp( lpSkill->dwSkill );			
-// 					if( pSkillProp == NULL )
-// 						continue;
-// 					if( pSkillProp->dwSkillKind1 != JTYPE_MASTER )
-// 						continue;
-// 					lpSkill->dwLevel = 5;
-// 				}
-// 			}
-// 		}
 // 
-// 		if( bGamma )
-// 		{
-// 			m_nExp1 = 0;
-// 		}
 // 
-// 		if( m_nLevel >= 20 )
-// 			SetFlightLv( 1 );
-// 		else
-// 			SetFlightLv( 0 );
 // 
-// 		( (FLWSUser*)this )->AddSetChangeJob( nJob );
-// 		g_xWSUserManager->AddNearSetChangeJob( this, nJob, &((FLWSUser*)this)->m_aJobSkill[MAX_JOB_SKILL] );
 // 
 // 		//sun: 11, character info integration
-// 		g_dpDBClient.SendUpdatePlayerData( (FLWSUser*)this );
 // 
-// 		SetHitPoint( GetMaxHitPoint() );
-// 		SetManaPoint( GetMaxManaPoint() );
-// 		SetFatiguePoint( GetMaxFatiguePoint() );
 // 
-// 		g_xWSUserManager->AddSetLevel( this, (WORD)m_nLevel );
-// 		( (FLWSUser*)this )->AddSetGrowthLearningPoint( m_nRemainGP );
-// 		( (FLWSUser*)this )->AddSetExperience( GetExp1(), (WORD)m_nLevel, m_nSkillPoint, m_nSkillLevel );
-// 		( (FLWSUser*)this )->m_playTaskBar.InitTaskBarShorcutKind( SHORTCUT_SKILL );
-// 		( (FLWSUser*)this )->AddTaskBar();
-// 		((FLWSUser*)this)->AddSetState( m_nStr, m_nSta, m_nDex, m_nInt, m_nRemainGP );
 // 		//sun: 13, Master
-// 		((FLWSUser*)this)->CheckHonorStat();
-// 		((FLWSUser*)this)->AddHonorListAck();
-// 		g_xWSUserManager->AddHonorTitleChange( this, m_nHonor);
 // 
-// 		g_pMadrigalGift->OnLevel( static_cast<FLWSUser*>( this ) );
-// 	}
 // #endif // __WORLDSERVER
-// }
 
 void CMover::InitLevel( int nJob, LONG nLevel, BOOL bGamma )
 {
@@ -2104,55 +1820,17 @@ void CMover::InitLevel( int nJob, LONG nLevel, BOOL bGamma )
 //////////////////////////////////////////////////////////////////////////
 // #ifdef __WORLDSERVER
 // void	CMover::CorrectErrorsSkillPoint()
-// {
-// 	const DWORD dwLevel				= ( m_nDeathLevel > m_nLevel ) ? m_nDeathLevel : m_nLevel;
 // 
-// 	const int nTotalSkillPoint		= FLCommonFunction::GetTotalSkillPoint( m_nJob, dwLevel );
-// 	const int nUseSkillPoint		= GetUseSkillPoint();
 // 
 // 	// If the total skill points the character has differs from the total it should have, redistribute..
-// 	if( m_nSkillLevel != nTotalSkillPoint )
-// 	{
-// 		m_nSkillLevel = nTotalSkillPoint;
 // 
-// 		const int nRewardPoint = nTotalSkillPoint - nUseSkillPoint - m_nSkillPoint;
 // 
-// 		g_dpDBClient.SendLogSkillPoint( LOG_SKILLPOINT_GET_REWARD, nRewardPoint, this, NULL );
-// 	}
 // 
 // 	// Update remaining skill points
-// 	if( nTotalSkillPoint > nUseSkillPoint )
-// 	{
-// 		m_nSkillPoint = ( nTotalSkillPoint - nUseSkillPoint );
-// 	}
-// 	else
-// 	{
-// 		m_nSkillPoint = 0;
-// 	}
-// }
 // 
 // int		CMover::GetUseSkillPoint() const
-// {
-// 	int nUseSkillPoint = 0;
 // 
-// 	for( int i = 0 ; i < MAX_SKILL_JOB ; ++i )
-// 	{
-// 		const SKILL* pSkill = &m_aJobSkill[ i ];
-// 		if( pSkill != NULL && pSkill->dwSkill != NULL_ID )
-// 		{
-// 			const SkillProp* pSkillProp = prj.GetSkillProp( pSkill->dwSkill );
-// 			if( pSkillProp != NULL )
-// 			{
-// 				if( pSkill->dwLevel > 0 && pSkillProp->dwSkillKind1 != JTYPE_MASTER && pSkillProp->dwSkillKind1 != JTYPE_HERO )
-// 				{
-// 					nUseSkillPoint += ( pSkill->dwLevel * prj.GetSkillPoint( pSkillProp ) ); 
-// 				}
-// 			}
-// 		}
-// 	}
 // 
-// 	return nUseSkillPoint;
-// }
 // #endif // __WORLDSERVER 
 //////////////////////////////////////////////////////////////////////////
 
@@ -2201,26 +1879,12 @@ BOOL CMover::InitSkillExp()
 				pSkill->dwLevel = 0;
 			}
 
-			//if( 0 < pSkill->dwLevel )
-			//	m_nSkillPoint += (  pSkill->dwLevel * prj.GetSkillPoint( pSkillProp ) ); 
-			//pSkill->dwLevel = 0;
 
 		}			
 	}
 
 	//sun: 10th Succession system	Neuz, World, Trans
-// 	int nMaxPoint = SKILLPOINT_MAX;	// Set to the maximum, that of JOB_ELEMENTOR
-// 	if( m_nJob == JOB_KNIGHT || m_nJob == JOB_BLADE || m_nJob == JOB_KNIGHT_MASTER || m_nJob == JOB_BLADE_MASTER || m_nJob == JOB_KNIGHT_HERO || m_nJob == JOB_BLADE_HERO )
-// 		nMaxPoint = SKILLPOINT_MAX_MERCENARY;
-// 	else if( m_nJob == JOB_JESTER || m_nJob == JOB_RANGER || m_nJob == JOB_JESTER_MASTER || m_nJob == JOB_RANGER_MASTER || m_nJob == JOB_JESTER_HERO || m_nJob == JOB_RANGER_HERO )
-// 		nMaxPoint = SKILLPOINT_MAX_ACROBAT;
-// 	else if( m_nJob == JOB_RINGMASTER || m_nJob == JOB_RINGMASTER_MASTER || m_nJob == JOB_RINGMASTER_HERO )
-// 		nMaxPoint = SKILLPOINT_MAX_RINGMASTER;
-// 	else if( m_nJob == JOB_BILLPOSTER || m_nJob == JOB_PSYCHIKEEPER || m_nJob == JOB_BILLPOSTER_MASTER || m_nJob == JOB_PSYCHIKEEPER_MASTER || m_nJob == JOB_BILLPOSTER_HERO || m_nJob == JOB_PSYCHIKEEPER_HERO )
-// 		nMaxPoint = SKILLPOINT_MAX_BILLPO_PSYCHI;
 // 
-// 	if( m_nSkillPoint > nMaxPoint)
-// 		m_nSkillPoint = nMaxPoint;
 
 #ifdef __WORLDSERVER
 	( (FLWSUser*)this )->m_playTaskBar.InitTaskBarShorcutKind( SHORTCUT_SKILL );
@@ -2247,18 +1911,7 @@ int CMover::GetCurrentMaxSkillPoint()
 		}			
 	}
 
-// 	int nMaxPoint = SKILLPOINT_MAX;	// Set to the maximum, that of JOB_ELEMENTOR
-// 	if( m_nJob == JOB_KNIGHT || m_nJob == JOB_BLADE || m_nJob == JOB_KNIGHT_MASTER || m_nJob == JOB_BLADE_MASTER || m_nJob == JOB_KNIGHT_HERO || m_nJob == JOB_BLADE_HERO )
-// 		nMaxPoint = SKILLPOINT_MAX_MERCENARY;
-// 	else if( m_nJob == JOB_JESTER || m_nJob == JOB_RANGER || m_nJob == JOB_JESTER_MASTER || m_nJob == JOB_RANGER_MASTER || m_nJob == JOB_JESTER_HERO || m_nJob == JOB_RANGER_HERO )
-// 		nMaxPoint = SKILLPOINT_MAX_ACROBAT;
-// 	else if( m_nJob == JOB_RINGMASTER || m_nJob == JOB_RINGMASTER_MASTER || m_nJob == JOB_RINGMASTER_HERO )
-// 		nMaxPoint = SKILLPOINT_MAX_RINGMASTER;
-// 	else if( m_nJob == JOB_BILLPOSTER || m_nJob == JOB_PSYCHIKEEPER || m_nJob == JOB_BILLPOSTER_MASTER || m_nJob == JOB_PSYCHIKEEPER_MASTER || m_nJob == JOB_BILLPOSTER_HERO || m_nJob == JOB_PSYCHIKEEPER_HERO )
-// 		nMaxPoint = SKILLPOINT_MAX_BILLPO_PSYCHI;
 // 
-// 	if( nCurrentMaxSkillPoint > nMaxPoint)
-// 		nCurrentMaxSkillPoint = nMaxPoint;
 
 	return nCurrentMaxSkillPoint;
 }
@@ -2555,7 +2208,6 @@ BOOL CMover::Replace( u_long uIdofMulti, DWORD dwWorldID, const D3DXVECTOR3& vPo
 	}
 
 	// Stop moving.
-	//ClearDest();
 	SendActMsg( OBJMSG_ACC_STOP );
 	SendActMsg( OBJMSG_STOP_TURN );
 	SendActMsg( OBJMSG_STAND );
@@ -2570,8 +2222,6 @@ BOOL CMover::Replace( u_long uIdofMulti, DWORD dwWorldID, const D3DXVECTOR3& vPo
 
 	//////////////////////////////////////////////////////////////////////////
 	// BEGIN110503 Release pickup pet only when moving to another world
-// 	if( HasActivatedEatPet() )
-//		InactivateEatPet();
 	// END110503
 	//////////////////////////////////////////////////////////////////////////
 
@@ -2602,7 +2252,6 @@ BOOL CMover::Replace( u_long uIdofMulti, DWORD dwWorldID, const D3DXVECTOR3& vPo
 		lpReplaceObj->pObj	= this;
 	}
 
-	//lpReplaceObj->dwOldWorldID = pWorld->GetID();
 	lpReplaceObj->dwWorldID	 = dwWorldID;
 	lpReplaceObj->vPos       = vPos;
 	lpReplaceObj->uIdofMulti = uIdofMulti;
@@ -2610,17 +2259,10 @@ BOOL CMover::Replace( u_long uIdofMulti, DWORD dwWorldID, const D3DXVECTOR3& vPo
 	lpReplaceObj->nLayer	= nLayer;
 #endif	// __LAYER_1015
 
-	//if( IsPlayer() )
-	//{
 	//	// What if moving from dungeon to dungeon??
 	//	// It would be better to simply check pWorld->GetID() != dwWorldID for the second check.
-	//	if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pWorld->GetID() )
 	//		&& !CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( dwWorldID ) )
-	//	{
 	//		//Decrease the entry head count.
-	//		CInstanceDungeonHelper::GetInstance()->LeaveDungeon( static_cast<FLWSUser*>( this ), pWorld->GetID() );
-	//	}
-	//}
 
 	return TRUE;
 }
@@ -2696,12 +2338,8 @@ BOOL CMover::CreateItem( FLItemBase* pItemBase, DWORD* pItemObjID, int* pQuantit
 		pItemElem->SetFlag( FLItemElem::binds );
 	}
 
-// 	if( pItemProp->nResetBindCondition == BIND_CONDITION_GET
 // 		&& pItemElem->IsFlag( FLItemElem::binds ) == FALSE
 // 		&& pItemElem->IsFlag( FLItemElem::reset_bind ) == TRUE )
-// 	{
-// 		pItemElem->SetFlag( FLItemElem::binds );
-// 	}
 	//////////////////////////////////////////////////////////////////////////
 
 	BOOL fSuccess	= FALSE;
@@ -2854,7 +2492,6 @@ void CMover::RemoveItemIK3( DWORD dwItemKind3 )
 				{
 					// If the inventory is full and it is equipped, it cannot be removed.
 					// FLERROR_LOG( PROGRAM_NAME, _T( "RemoveItemIK3->DoEquip : User = %s, Item = %d %d %d" ), 
-					// GetName(), pItemElem->m_dwObjId, pItemElem->GetProp()->dwItemKind3, dwItemKind3 );
 				}
 			}
 			else
@@ -3153,10 +2790,6 @@ CItem* CMover::DropItem( DWORD dwID, int nDropNum, const D3DXVECTOR3 &vPos, BOOL
 	*( (FLItemElem*)pItem->m_pItemBase )		= *( (FLItemElem*)pItemBase );
 	( (FLItemElem*)pItem->m_pItemBase )->m_nItemNum		= nDropNum;
 
-// 	if( nDropNum < nNum )
-// 	{
-// 		pItem->m_pItemBase->SetSerialNumber();
-// 	}
 
 	if( pItemBase->IsQuest() )
 		pItem->m_idHolder	= m_idPlayer;
@@ -3164,9 +2797,6 @@ CItem* CMover::DropItem( DWORD dwID, int nDropNum, const D3DXVECTOR3 &vPos, BOOL
 	if( ( (FLItemElem*)pItemBase )->IsLogable() )
 	{
 		LogItemInfo aLogItem;
-		//aLogItem.Action = "D";
-		//aLogItem.SendName = GetName();
-		//aLogItem.RecvName = "GROUND";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "D" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), GetName() );
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GROUND" );
@@ -3242,38 +2872,13 @@ REGIONELEM* CMover::UpdateRegionAttr()
 
 //
 //REGIONELEM* CMover::UpdateRegion_ToIndun( const DWORD dwWorldID )
-//{
-//	REGIONELEM* pPortkey = NULL;
-//	const DWORD dwCheck = ( RA_SAFETY | RA_PENALTY_PK | RA_PK | RA_FIGHT ) ;
 //
 //	//D3DXVECTOR3 vPos = GetPos();
 //	//POINT pt = { (LONG)( vPos.x ), (LONG)( vPos.z ) };
 //	LPREGIONELEM lpRegionElem;
-//	int nSize = GetWorld()->m_aRegion.GetSize();
-//	DWORD	dwRegionAttr	= 0;
-//	for( int i = 0; i < nSize; i++ )
-//	{
-//		lpRegionElem = GetWorld()->m_aRegion.GetAt( i );
 //
-//		dwRegionAttr	|= lpRegionElem->m_dwAttribute;
-//		if( lpRegionElem->m_dwIdTeleWorld != WI_WORLD_NONE )
-//			pPortkey = lpRegionElem;
-//	}
 //
-//	if( dwRegionAttr & dwCheck )
-//	{
-//		m_dwOldRegionAttr	= m_dwRegionAttr;
-//		m_dwRegionAttr	= dwRegionAttr;
-//	}
-//	else
-//	{
-//		m_dwOldRegionAttr	= m_dwRegionAttr;
-//		m_dwRegionAttr	= GetWorld()->m_nPKMode;
-//	}
 //
-//	SetPosChanged( FALSE );
-//	return pPortkey;
-//}
 
 //Check whether moved to another area ( peace area, penalty PK area, free PK area )
 BOOL CMover::IsRegionMove( DWORD dwOldAttr, DWORD dwRegionAttr )
@@ -3438,8 +3043,6 @@ void CMover::ProcessRegion()
 						g_xWSUserManager->AddPushPower( this, GetPos(), GetAngle(), GetAngle() + 180.0f, fPushPower );
 					}
 				}
-				//if( CInstanceDungeonHelper::GetInstance()->GetDungeonLevel( pPortkey->m_dwIdTeleWorld, static_cast<FLWSUser*>( this )->GetLayer(), eDungeonLevel ) == TRUE )
-                //    CInstanceDungeonHelper::GetInstance()->EnteranceDungeon( static_cast<FLWSUser*>( this ), pPortkey->m_dwIdTeleWorld, eDungeonLevel );
 			}
 			else
 				REPLACE( g_uIdofMulti, pPortkey->m_dwIdTeleWorld, pPortkey->m_vTeleWorld, REPLACE_NORMAL, static_cast<FLWSUser*>( this )->GetLayer() );
@@ -3533,7 +3136,6 @@ PT_ITEM_SPEC CMover::GetActiveHandItemProp( int nParts )
 		}
 		if( m_dwVirtType == VT_SKILL )
 		{
-			//return prj.GetSkillProp( m_dwVirtItem );
 		}
 	}
 	return NULL;
@@ -3659,10 +3261,7 @@ BOOL CMover::IsDualWeapon()
 
 void CMover::ProcessAniSpeed()
 {
-//	static DWORD i = 0;
-//	++i;
 
-//	if( IsPlayer() )
 	{
 		switch( m_pActMover->GetState() & OBJSTA_ATK_ALL )
 		{
@@ -3686,10 +3285,6 @@ void CMover::ProcessAniSpeed()
 			}
 		}
 	} 
-// 	else
-// 	{	
-// 		m_fAniSpeed = 1.0f;
-// 	}
 }
 
 #ifdef __CLIENT
@@ -4023,8 +3618,6 @@ void CMover::Process()
 	BOOL			bCollision;	
 
 #ifdef __WORLDSERVER
-	//if( /*m_2pc.size() == 0 &&*/ m_dwAIInterface != AII_PET )		//no pc nearby .. and not a pet either    //return if not a pc (and no pc nearby) and not a pet
-	//	return;
 
 
 	DEBUG_ASSERT( m_nNearPCCount >= 0 );
@@ -4032,28 +3625,15 @@ void CMover::Process()
 		return;
 
 
-	//const DWORD UPDATE_TICK		= 1000;
 
-	//if( m_dwUpdateDestTick + UPDATE_TICK < ::GetTickCount() ) //no need to send for those attacking
-	//{
 	////	if( IsEmptyDest() == FALSE )
-	//	{
-	//		if( IsEmptyDestObj() == FALSE )
-	//			g_xWSUserManager->AddUpdateMoverSetDestObj( this );
-	//		else if( IsEmptyDestPos() == FALSE )
-	//			g_xWSUserManager->AddUpdateMoverSetDestPos( this );
 
 	//		//g_xWSUserManager->AddSetPosAngle( this, GetPos(), GetAngle() );
-	//	}
-	//	m_dwUpdateDestTick		= ::GetTickCount();
-	//}
 #endif	// __WORLDSERVER
 
 
 #ifdef __CLIENT
 	//sun: 12, option window improvement
-	//if(IsPlayer()) 
-	//{
 	O3D_ELEMENT* pMask = pModel->GetParts(PARTS_MASK);
 	if(pMask)
 	{
@@ -4062,7 +3642,6 @@ void CMover::Process()
 		else
 			pModel->SetEffect(PARTS_MASK, XE_HIDE);
 	}
-	//}
 
 	// Variable adjustment
 	if( m_nDmgCnt > 0 )		
@@ -4092,8 +3671,6 @@ void CMover::Process()
 		m_pLadolf->FrameMove();
 	
 	// Code that tried to attach wings to the cloak		2016.07.11
-	//if( m_pCloakWing )
-	//	m_pCloakWing->FrameMove();
 
 	//sun: 8th Angel summon Neuz, World, Trans
 	if( IsPlayer() && HasBuffByIk3( IK3_ANGEL_BUFF ) )
@@ -4299,7 +3876,6 @@ void CMover::Process()
 			{
 				FLOAT fFactor	= 1.0F;
 
-//				if( !( IsPlayer() && IsFly() ) && ( m_pActMover->IsState( OBJSTA_FMOVE ) || m_pActMover->IsState( OBJSTA_TURN_ALL ) ) )
 				if( IsFly() == FALSE
 					&& m_pActMover->IsState( OBJSTA_ATK_ALL ) == FALSE
 					&& ( m_pActMover->IsState( OBJSTA_FMOVE ) || m_pActMover->IsState( OBJSTA_TURN_ALL ) )
@@ -4307,8 +3883,6 @@ void CMover::Process()
 				{
 					int nMaxFrame	= pModel->GetMaxFrame();
 					FLOAT fSpeed	= GetSpeed( m_pActMover->m_fSpeed );
-					//					FLOAT fMaxWidth	= pModel->GetMaxWidth();
-					//					FLOAT fMaxHeight	= pModel->GetMaxHeight();
 					MoverProp* pProp	= GetProp();
 					if( IsNPC() )
 					{
@@ -4373,27 +3947,12 @@ void CMover::Process()
 		if( GetWorld()->GetLandscape( vPos ) )
 #endif
 		{
-// 			if( IsPlayer() == TRUE )
-// 			{
-// 				if( m_vPos != vPos )
-// 				{
-// 					FLOAT fDistance	= 0.0F;
-// 					D3DXVECTOR3 vDist = m_vPos - vPos;
-// 					fDistance	=  sqrtf(vDist.x * vDist.x + vDist.z * vDist.z);
 // 
-// 					const DWORD dwCurrTick	= GetTickCount();
 // 
-// 					const DWORD	dwTickGap	= dwCurrTick - m_tMoveCheckData.dwLastMoveTick;
 // 
-// 					FLTRACE_LOG( PROGRAM_NAME, _T( " MoveTick [%d], fDistance [%f]" ), dwTickGap, fDistance );
 // 
-// 					m_tMoveCheckData.dwLastMoveTick	= dwCurrTick;
 // 
-// 					m_tMoveCheckData.dwPrevMoveTick	= m_tMoveCheckData.dwLastMoveTick;
 // 
-// 					m_tMoveCheckData.dwLastMoveTick	= GetTickCount();
-// 				}
-// 			}
 			
 			SetPos( vPos );
 
@@ -4425,8 +3984,6 @@ void CMover::Process()
 
 		if( IsNPC() )
 		{
-			//			if( m_nCollectOwnCnt > 0 )
-			//				--m_nCollectOwnCnt;
 
 			if( (m_nCount & 127) == 0 )		// About once every 8 seconds
 			{
@@ -5221,7 +4778,6 @@ void CMover::OnArrive( DWORD dwParam1, DWORD dwParam2 )
 
 void CMover::OnArriveAtPos()
 {  
-//	SetPos( m_vDestPos );
 	SendActMsg( m_dwMotionArrive );			
 	OnArrive( NULL_ID, 1 );
 	ClearDestPos();
@@ -5650,7 +5206,6 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 #ifdef __WORLDSERVER
 	if( IsPlayer() && m_nDead )
 	{
-		//FLERROR_LOG( PROGRAM_NAME, _T( "%s died again within 5 seconds of dying. Seems to have died twice?" ), GetName() );		//There is a lot of code that can make it die again. Logs get printed like crazy
 		return 0;
 	}
 
@@ -5744,7 +5299,6 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 			//sun: 9, 9th-10th pet
 			// Pets do not die when all characters die from combat between characters.	// 0723
 			if( IsValidObj( pAttacker ) == FALSE || pAttacker->IsNPC() )
-				//			if( m_bLastPK == FALSE && m_bGuildCombat == FALSE )
 			{
 				// When a character dies, the summoned pet also dies
 				CPet* pPet	= GetPet();
@@ -5757,7 +5311,6 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 						// If life is 0 or more, revive
 						pPet->SetLife( static_cast< WORD >( nLife ) );
 						pPet->SetEnergy( CPetProperty::GetInstance()->GetMaxEnergy( pPet->GetLevel() ) );
-						//					pPet->SetExp( 0 );
 
 						g_dpDBClient.CalluspPetLog( m_idPlayer, pItemElem->GetSerialNumber(), 0, PETLOGTYPE_DEATH, pPet );
 					}
@@ -5786,7 +5339,6 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 	}
 	if( fValid )
 	{
-		//		g_DPCoreClient.SendMoverDeath( this, pAttacker, dwMsg );
 		g_xWSUserManager->AddMoverDeath( this, pAttacker, dwMsg );
 
 		RemoveAllEnemies();		// pAttacker->SendAIMsg( AIMSG_DSTDIE, GetId() );
@@ -5804,49 +5356,14 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 	// When a monster is killed, determine whether the monster is required by a quest and increase the kill count
 	if( IsPlayer() == FALSE && pAttacker && pAttacker->IsPlayer() )
 	{
-		//for( size_t i = 0; i < pAttacker->m_nQuestSize; i++ )
-		//{
-		//	LPQUEST lpQuest = (LPQUEST) &pAttacker->m_aQuest[ i ]; 
-		//	if( !lpQuest )	continue;
-		//	QuestProp* pQuestProp = prj.m_aPropQuest.GetAt( lpQuest->m_wId );
-		//	if( !pQuestProp )	continue;
 
-		//	for( int j = 0; j < MAX_QUEST_KILL_NPC_COUNT; ++j )
-		//	{
 		//		// Is it the same NPC as the end condition of the quest in progress?
-		//		if( pQuestProp->m_nEndCondKillNPCIdx[ j ] != static_cast< int >( GetIndex() ) )	continue;
 
 		//		// If it is a party quest
 		//		//if( pQuestProp->m_nBeginCondParty == 2 )
 		//		//{
-		//		CParty* pParty	= g_PartyMng.GetParty( pAttacker->m_idparty );
 		//		// If a party member is doing that quest..
-		//		if( pParty && pParty->IsMember( pAttacker->m_idPlayer ) )
-		//		{
-		//			for( int k = 0; k < pParty->GetSizeofMember(); ++k )
-		//			{
-		//				PartyMember* pPartyMember	= &pParty->m_aMember[k];
-		//				CMover* pMember		= prj.GetUserByID( pPartyMember->m_uPlayerId );
-		//				if( IsValidObj( pMember ) && IsValidArea( pMember, 64.0f ) )
-		//				{
-		//					LPQUEST pMemberQuest	= pMember->GetQuest( lpQuest->m_wId );
-		//					if( pMemberQuest && pMemberQuest->m_nKillNPCNum[j]  < pQuestProp->m_nEndCondKillNPCNum[j] )
-		//					{
-		//						++pMemberQuest->m_nKillNPCNum[j];
-		//						( (FLWSUser*)pMember )->AddSetQuest( pMemberQuest ); 
-		//					}
-		//				}
-		//			}
-		//		}
 		//		//}
-		//		else
-		//			if( lpQuest->m_nKillNPCNum[ j ]  < pQuestProp->m_nEndCondKillNPCNum[ j ] )
-		//			{
-		//				++lpQuest->m_nKillNPCNum[ j ];
-		//				( (FLWSUser*)pAttacker )->AddSetQuest( lpQuest );
-		//			}
-		//	}
-		//}
 
 
 		CParty* pParty	= g_PartyMng.GetParty( pAttacker->m_idparty );
@@ -5964,7 +5481,6 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 #endif //__WORLDSERVER	
 
 #if defined __WORLDSERVER && defined __AGGRO16
-	//pMonster->SendAIMsg( AIMSG_DSTDIE, m_objid );				//Because m_AggroOwnerList.erase happens inside.. collect in vec then send
 	typedef			std::vector< OBJID >		MonsterVec;
 	MonsterVec vecMonster;
 	vecMonster.reserve( m_AggroOwnerList.size() );
@@ -5998,7 +5514,6 @@ void	CMover::EndPVP(int	nPVPHP)
 		m_bPVPEnd = FALSE;		
 	else
 		SetPointParam( DST_HP, nPVPHP );	// 2007/11 fix (HP async problem)
-	//m_nHitPoint = nPVPHP;
 }
 //
 // Handling after the duel ends
@@ -6138,8 +5653,6 @@ int	CMover::SubPK( CMover *pAttacker, int nReflect )
 		pAttacker->SetPKValue( pAttacker->GetPKValue() + 1 );
 		((FLWSUser*)pAttacker)->AddPKValue();
 
-// 		pAttacker->SetPKPropensity( pAttacker->GetPKPropensity() + NextPKPropensity( pAttacker->GetPKValue() ) );
-// 		g_xWSUserManager->AddPKPropensity( pAttacker );
 
 		//////////////////////////////////////////////////////////////////////////
 		const int nRemainCount = pAttacker->GetRemainCountBuff( IK3_PKPENALTYSCROLL_A );
@@ -6255,7 +5768,6 @@ void CMover::SubPVP( CMover *pAttacker, int nReflect )
 			}
 			( (FLWSUser*)this )->AddDuelCancel( m_idDuelOther );
 			ClearDuel();
-			//return;	// mirchang 100114 If PKed by another user during a duel, go to SubPK()..
 		}
 	}
 	else if( m_nDuel == 2 )
@@ -6460,13 +5972,9 @@ int CMover::SubExperience( CMover *pDead )
 	EXPFLOAT fExpValue = 0;
 	float	fFxpValue = 0.0f;
 #ifdef __S1108_BACK_END_SYSTEM
-	//			fExpValue	= pMoverProp->nExpValue * static_cast<EXPFLOAT>( prj.m_fMonsterExpRate ) * static_cast<EXPFLOAT>( pMoverProp->m_fExp_Rate );
-	//			fFxpValue	= pMoverProp->nFxpValue * prj.m_fMonsterExpRate * pMoverProp->m_fExp_Rate;
 	fExpValue	= pMoverProp->nExpValue * static_cast<EXPFLOAT>( pMoverProp->m_fExp_Rate );
 	fFxpValue	= pMoverProp->nFxpValue * pMoverProp->m_fExp_Rate;
 #else // __S1108_BACK_END_SYSTEM
-	//			fExpValue	= pMoverProp->nExpValue * static_cast<EXPFLOAT>( prj.m_fMonsterExpRate );
-	// 			fFxpValue	= pMoverProp->nFxpValue * prj.m_fMonsterExpRate;
 	fExpValue	= pMoverProp->nExpValue;
 	fFxpValue	= pMoverProp->nFxpValue;
 #endif // __S1108_BACK_END_SYSTEM
@@ -6598,7 +6106,6 @@ void CMover::AddExperienceKillMember( CMover *pDead, EXPFLOAT fExpValue, MoverPr
 				int nMaxLevel	= 0;
 				int nMemberSize		= 0;
 				FLWSUser* apMember[MAX_PTMEMBER_SIZE] = { 0 };
-				//mem_set( apMember, 0, sizeof(apMember) );
 				// 1. Check nearby members
 				if( pEnemy->GetPartyMemberFind( pParty, apMember, &nTotalLevel, &nMaxLevel10, &nMaxLevel, &nMemberSize ) == FALSE )
 					break;
@@ -6730,7 +6237,6 @@ void CMover::AddExperiencePartyContribution( CMover *pDead, FLWSUser* apMember[]
 	float fMaxMemberLevel = 0.0f;
 	for( int i = 0 ; i < nMemberSize ; i++ )
 	{
-//		float fContribution = 0;
 		int nHit = pDead->GetEnemyHit( apMember[i]->GetId() );
 		if( nHit )
 		{
@@ -6797,7 +6303,6 @@ void CMover::AddExperiencePartyContribution( CMover *pDead, FLWSUser* apMember[]
 void CMover::AddExperiencePartyLevel( FLWSUser* apMember[], CParty* pParty, EXPFLOAT fExpValue, float /*fFxpValue*/, int nMemberSize, int nMaxLevel10 )
 {
 	EXPINTEGER nMemberExp;
-	//	int	  nMemberFxp;
 	float fMaxMemberLevel = 0.0f;
 	for( int i = 0 ; i < nMemberSize ; i++ )
 	{
@@ -6857,7 +6362,6 @@ BOOL CMover::IsAttackAble( CObj *pObj )
 
 	BOOL bAble	= FALSE;	
 
-//	CWorld* pWorld = GetWorld();
 	if( pObj )
 	{
 		if( IsStateMode( STATE_BASEMOTION_MODE ) )	
@@ -7090,7 +6594,6 @@ BOOL CMover::IsPKInspection( CMover* pOther )
 #ifdef __WORLDSERVER
 BOOL CMover::IsPVPInspection( CMover* pMover, int nFlag )
 {
-	//int nError	= 0;
 
 	DWORD dwAttr	= GetPKPVPRegionAttr();
 	//sun: 8,     // 8th: allow PVP regardless of duel zone   Neuz, World
@@ -7145,7 +6648,6 @@ BOOL CMover::IsPVPInspection( CMover* pMover, int nFlag )
 			CParty* pDest	= g_PartyMng.GetParty( pMover->m_idparty );
 			if( pSrc && pDest )
 			{
-//				DWORD dwTick	= GetTickCount();
 				u_long anPlayer[MAX_PTMEMBER_SIZE*2];
 				int	nSize	= 0;
 				for( int i = 0; i < pSrc->GetSizeofMember(); i++ )
@@ -7298,7 +6800,6 @@ BOOL CMover::SubPKPVPInspectionBase( CMover* pMover, CMover* pMover1, DWORD dwPK
 		if( IsValidObj( pMover ) )
 			((FLWSUser*)pMover)->AddDefinedText( TID_PK_CHANGEJOB_NO, "" );	// PVP is possible only after the 1st job change
 #endif // __WORLDSERVER
-		//		pMover->PrintString( pMover1, TID_GAME_PVP_LOWLEVEL2 );
 		return FALSE;
 	}
 	if( IsFly() )	// Is flying
@@ -7311,7 +6812,6 @@ BOOL CMover::SubPKPVPInspectionBase( CMover* pMover, CMover* pMover1, DWORD dwPK
 		if( IsValidObj( pMover ) )
 			((FLWSUser*)pMover)->AddDefinedText( TID_PK_NOFLIGHT_DURING, "" );	// Cannot duel while flying
 #endif // __WORLDSERVER		
-		//		pMover->PrintString( pMover1, TID_GAME_PVP_LOWLEVEL2 );
 		return FALSE;
 	}
 
@@ -7343,7 +6843,6 @@ BOOL CMover::SubPKPVPInspectionBase( CMover* pMover, CMover* pMover1, DWORD dwPK
 		if( IsValidObj( pMover ) )
 			((FLWSUser*)pMover)->AddDefinedText( TID_PK_SAME_NO, "" );	// You must be in the same area to PVP
 #endif // __WORLDSERVER	
-		//		pMover->PrintString( pMover1, TID_GAME_PVP_SAFEZONENOATTACK );	//g_WndMng.PutString( prj.GetText( TID_GAME_PVP_SAFEZONENOATTACK ), NULL, prj.GetTextColor( TID_GAME_PVP_SAFEZONENOATTACK ) );
 		return FALSE;
 	}
 	return TRUE;
@@ -7416,126 +6915,34 @@ int CMover::IsSteal( CMover *pTarget )
 // The part that reduces experience on death.
 //
 // void  CMover::GetDieDecExp( int nLevel, FLOAT& fRate, FLOAT& fDecExp, BOOL& bPxpClear, BOOL& bLvDown )
-// {
 // 	//sun: 8,  
-// 	bPxpClear = FALSE;
 // 
 // 	// HP recovery rate (%)
-// 	DWORD	veci = 0;
-// 	for( veci = 0 ; veci < prj.m_vecRevivalPenalty.size() ; ++veci )
-// 	{
-// 		if( veci == 0 && nLevel <= prj.m_vecRevivalPenalty[veci].nLevel )
-// 			break;
-// 		if( veci != 0 && prj.m_vecRevivalPenalty[veci-1].nLevel < nLevel && nLevel <= prj.m_vecRevivalPenalty[veci].nLevel )
-// 			break;
-// 	}
-// 	if( prj.m_vecRevivalPenalty.size() <= veci )
-// 	{
-// 		veci = prj.m_vecRevivalPenalty.size()-1;
-// 	}
-// 	fRate = (float)prj.m_vecRevivalPenalty[veci].nValue / 10000.0f;
 // 
 // 	// Experience down (%)
-// 	for( veci = 0 ; veci < prj.m_vecDecExpPenalty.size() ; ++veci )
-// 	{
-// 		if( veci == 0 && nLevel <= prj.m_vecDecExpPenalty[veci].nLevel )
-// 			break;
-// 		if( veci != 0 && prj.m_vecDecExpPenalty[veci-1].nLevel < nLevel && nLevel <= prj.m_vecDecExpPenalty[veci].nLevel )
-// 			break;
-// 	}
-// 	if( prj.m_vecDecExpPenalty.size() <= veci )
-// 	{
-// 		veci = prj.m_vecDecExpPenalty.size()-1;
-// 	}
-// 	fDecExp = (float)prj.m_vecDecExpPenalty[veci].nValue / 10000.0f;
 // 
 // 	// Level down (yes/no)
-// 	for( veci = 0 ; veci < prj.m_vecLevelDownPenalty.size() ; ++veci )
-// 	{
-// 		if( veci == 0 && nLevel <= prj.m_vecLevelDownPenalty[veci].nLevel )
-// 			break;
-// 		if( veci != 0 && prj.m_vecLevelDownPenalty[veci-1].nLevel < nLevel && nLevel <= prj.m_vecLevelDownPenalty[veci].nLevel )
-// 			break;
-// 	}
-// 	if( prj.m_vecLevelDownPenalty.size() <= veci )
-// 	{
-// 		veci = prj.m_vecLevelDownPenalty.size()-1;
-// 	}
-// 	bLvDown = (prj.m_vecLevelDownPenalty[veci].nValue)? TRUE : FALSE;
 // 
-// }
 // 
 // void CMover::GetDieDecExpRate( FLOAT& fDecExp, DWORD dwDestParam, BOOL bResurrection )
-// {
 // 	// Reviving with Lodestar/Light reduces experience.
-// 	if( dwDestParam != 0 )
-// 	{
-// 		FLOAT fAddDec = (float)(100 - dwDestParam) / 100.0f;
-// 		fDecExp = fDecExp - (fDecExp * fAddDec);
-// 	}
 // 
-// 	if( IsChaotic() && ( IsSMMode( SM_REVIVAL ) || bResurrection ) )
-// 		fDecExp = fDecExp * 0.9f;
-// 	else if( IsSMMode( SM_REVIVAL ) )
-// 		fDecExp = 0.0f;
-// }
 // 
 // float CMover::SubDieDecExp( BOOL bTransfer, DWORD dwDestParam, BOOL bResurrection )
-// {
-// 	if( IsNPC() )	
-// 		return 0.0f;
 // 
-// 	float fRate = 0.1f, fDecExp = 0.0f;
-// 	BOOL  bPxpClear = FALSE, bLvDown = FALSE;
-// 	int nLevel	= GetLevel();
 // 
-// 	GetDieDecExp( nLevel, fRate, fDecExp, bPxpClear, bLvDown );
 // 
-// 	if( m_bLastPK )		// Never reduce experience...
-// 		return fRate;
 // 
-// 	if( m_bGuildCombat )
-// 		return fRate;
 // 
-// 	if( m_bLastDuelParty )
-// 	{
-// 		m_bLastDuelParty = FALSE;
-// 		return fRate;
-// 	}
 // 
-// 	if( fDecExp )
-// 	{
-// 		if( IsAfterDeath() == FALSE ) 
-// 		{
-// 			m_nDeathExp = m_nExp1;		// Record the current experience as the experience at death
-// 			m_nDeathLevel = m_nLevel;	// Record the current level
-// 		}
 // 
-// 		GetDieDecExpRate( fDecExp, dwDestParam, bResurrection );
 // 
-// 		if( bResurrection == FALSE && IsSMMode( SM_REVIVAL ) )
-// 			((FLWSUser*)this)->SetSMMode( SM_REVIVAL, 0 );
 // 
-// 		bLvDown = DecExperiencePercent( fDecExp, bPxpClear, bLvDown );
 // 
-// 		if( bTransfer )
-// 		{
-// 			if( bLvDown )	// Did the level go down?
-// 			{
-// 				g_xWSUserManager->AddSetLevel( this, (WORD)m_nLevel );		// Send level change info to those around, other than this.
-// 				((FLWSUser *)this)->AddSetGrowthLearningPoint( m_Stat.GetRemainStatPoint() );		// Send GP change info to the user concerned.
 // 
-// 				g_dpDBClient.SendUpdatePlayerData( static_cast<FLWSUser*>( this ) );		// Update player data
-// 			}
 // 
-// 			( (FLWSUser *)this )->AddSetExperience( GetExp1(), (WORD)m_nLevel,  m_nSkillPoint, m_nSkillLevel, m_nDeathExp, (WORD)m_nDeathLevel );		// Send the changed exp1, exp2 info to the user concerned.
 // 
-// 			g_pMadrigalGift->OnLevel( static_cast<FLWSUser*>( this ) );
-// 		}
-// 	}
 // 
-// 	return fRate;	// How much HP to recover on revival.
-// }
 
 #endif // WORLDSERVER
 
@@ -7631,20 +7038,8 @@ BOOL CMover::OnDie( CMover & kAttacker )
 
 	return DropItem( *pMaxHiter );
 
-	//OBJID objid				= GetMaxEnemyHitID();
-	//if( objid != NULL_ID )
-	//{
-	//	CMover * pMover		= prj.GetMover( objid );
-	//	if( IsValidObj( pMover ) )
-	//		return DropItem( *pMover );
-	//	else
-	//		objid			= NULL_ID;
-	//}
 
-	//if( objid == NULL_ID )
-	//	return DropItem( kAttacker );
 
-	//return FALSE;
 }
 
 BOOL CMover::DropItem( CMover & kAttacker )
@@ -7676,7 +7071,6 @@ BOOL CMover::DropItem( CMover & kAttacker )
 
 
 	// Spit out the item the NPC looted.
-//	MoverProp* pMoverProp	= GetProp();
 	if( GetProp()->m_nLoot == 2 )	// 2nd d option.  An option where it eats an item and even spits it out.
 	{
 		DWORD dwStart = m_Inventory.GetMax() - m_Inventory.GetSize();
@@ -7707,10 +7101,6 @@ bool	CMover::IsForceItemDropMonster( CMover* pAttacker )
 	if( IsPlayer() == FALSE && pAttacker != NULL && pAttacker->IsPlayer() != FALSE )
 	{
 // 		// mirchang_110628 Patch job so monsters killed in the Colosseum have no drop-rate reduction due to level difference..
-// 		if( CInstanceDungeonHelper::GetInstance()->GetDungeonKind( static_cast<FLWSUser*>( pAttacker ) ) == IDKIND_COLOSSEUM )
-// 		{
-// 			return true;
-// 		}
 
 		DWORD dwIndex = GetIndex();
 
@@ -8014,9 +7404,6 @@ BOOL CMover::DropItem( CMover* pAttacker )
 										{
 											FLItemElem* pItemElem	= (FLItemElem*)pItemBase;
 											LogItemInfo aLogItem;
-											//aLogItem.Action = "Q";
-											//aLogItem.SendName = pMember->m_szName;
-											//aLogItem.RecvName = "QUEST";
 											FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "Q" );
 											FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pMember->m_szName );
 											FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "QUEST" );
@@ -8070,9 +7457,6 @@ BOOL CMover::DropItem( CMover* pAttacker )
 								{
 									FLItemElem* pItemElem	= (FLItemElem*)pItemBase;
 									LogItemInfo aLogItem;
-									//aLogItem.Action = "Q";
-									//aLogItem.SendName = pAttacker->m_szName;
-									//aLogItem.RecvName = "QUEST";
 									FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "Q" );
 									FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pAttacker->m_szName );
 									FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "QUEST" );
@@ -8100,7 +7484,6 @@ BOOL CMover::DropItem( CMover* pAttacker )
 					if( pParty->m_dwModeTime[PARTY_GIFTBOX_MODE] || pParty->m_dwModeTime[PARTY_FORTUNECIRCLE_MODE] )
 					{
 						//sun: 12, Party Skill item fix
-//						if( pParty->m_nModeTime[PARTY_PARSKILL_MODE] )
 						if( pParty->IsActivatedEffect( PARTY_EFFECT_PARSKILLFULL ) == true )
 						{
 							if( pParty->m_dwModeTime[PARTY_GIFTBOX_MODE] )
@@ -8196,7 +7579,6 @@ BOOL CMover::DropItem( CMover* pAttacker )
 							{
 								FLItemElem itemElem;
 								itemElem.m_dwItemId	= lpDropItem->dwIndex;
-								//itemElem.m_nItemNum	= (int)( xRandom( dwNumMax ) + 1 );
 								itemElem.m_nItemNum	= (int)( xRandom( dwNumMax - dwNumMin ) + dwNumMin );
 								itemElem.m_nItemNum	= max( 1, itemElem.m_nItemNum );	// Seems it has to drop at least one lol
 
@@ -8227,7 +7609,6 @@ BOOL CMover::DropItem( CMover* pAttacker )
 							}
 							FLItemElem* pItemElem	= new FLItemElem;
 							pItemElem->m_dwItemId	= lpDropItem->dwIndex;
-							//pItemElem->m_nItemNum	= (int)( xRandom( dwNumMax ) + 1 );
 							pItemElem->m_nItemNum	= (int)( xRandom( dwNumMax - dwNumMin ) + dwNumMin );
 							pItemElem->m_nItemNum	= max( 1, pItemElem->m_nItemNum );	// Seems it has to drop at least one lol
 
@@ -8678,7 +8059,6 @@ void CMover::ProcessRecovery()
 						{
 							int		j;
 							OBJID	pDstMember[ MAX_PTMEMBER_SIZE ] = { NULL_ID };
-							//mem_set( pDstMember, 0xff, sizeof(pDstMember) );
 							CMover *pMember2;
 
 							for( j = 0; j < pParty->m_nSizeofMember; j ++ )
@@ -8768,37 +8148,10 @@ void CMover::ProcessRecovery()
 		CParty* pParty = g_PartyMng.GetParty( m_idparty );
 		if( pParty && pParty->IsMember( m_idPlayer ) )
 		{
-// 			if( pParty->m_nKindTroup == PARTY_KIND_EXTEND && pParty->m_nModeTime[PARTY_STRETCHING_MODE] )
-// 			{
 // 				//sun: 12, Party Skill item fix
-// 				BOOL nMItem = FALSE;
-// 				FLWSUser* pLeader = g_xWSUserManager->GetUserByPlayerID( pParty->m_aMember[0].m_uPlayerId );
-// 				if( pParty->m_nModeTime[PARTY_PARSKILL_MODE] )
-// 				{
-// 					nMItem = TRUE;
-// 				}
-// 				else
-// 				{
-// 					if( IsValidObj( (CObj*)pLeader ) )
-// 					{
-// 						if( IsValidArea( pLeader, 255.0f ) )
-// 							nMItem = TRUE;
-// 					}				
-// 				}
-// 				if( nMItem )
-// 				{
-// 					if( IsValidObj( pLeader ) && ( pLeader->GetJob() == JOB_ASSIST || pLeader->GetJob() == JOB_RINGMASTER || pLeader->GetJob() == JOB_BILLPOSTER ) )
-// 						fRecovery = 1.8f;
-// 					else
-// 						fRecovery = 1.5f;
-// 				}
-// 			}
 
 			if( pParty->CanApplySkillMode( m_idPlayer, PARTY_STRETCHING_MODE ) == true )
 			{
-// 				if( IsValidObj( pLeader ) && ( pLeader->GetJob() == JOB_ASSIST || pLeader->GetJob() == JOB_RINGMASTER || pLeader->GetJob() == JOB_BILLPOSTER ) )
-// 					fRecovery = 1.8f;
-// 				else
 					fRecovery = 1.5f;
 			}
 		}
@@ -8814,7 +8167,6 @@ void CMover::ProcessRecovery()
 	{
 		// When standing
 		m_dwTickRecovery = dwCurTick + NEXT_TICK_RECOVERY; // Prevent sitting recovery.
-		//if( m_pActMover->IsActAttack() == FALSE )	
 		if( IsAttackMode() == FALSE )	// IsActAttack is only during an attack action, IsAttackMode is during combat
 		{
 			// Only when not in attack state, HP fills at regular intervals.
@@ -9210,7 +8562,6 @@ int CMover::GetSetItem( FLItemElem* pItemElem )
 int CMover::GetSetItemParts(DWORD dwParts)
 {
 	FLItemElem* pItemElem = NULL;
-//	PT_ITEM_SPEC pItemProp = NULL;
 
 	pItemElem = GetEquipItem( dwParts );
 
@@ -9265,7 +8616,6 @@ void CMover::SetSetItemAvail( int nAbilityOption )
 	PSETITEMAVAIL pSetItemAvail		= prj.GetSetItemAvail( nAbilityOption );
 	if( pSetItemAvail )
 	{
-		//		FLTRACE_LOG( PROGRAM_NAME, _T( "SetSetItemAvail" ) );
 		if( pSetItemAvail->nHitRate != 0 )
 			SetDestParam( DST_ADJ_HITRATE, pSetItemAvail->nHitRate, NULL_CHGPARAM );
 		if( pSetItemAvail->nBlock != 0 )
@@ -9292,7 +8642,6 @@ void CMover::ResetSetItemAvail( int nAbilityOption )
 	PSETITEMAVAIL pSetItemAvail		= prj.GetSetItemAvail( nAbilityOption );
 	if( pSetItemAvail )
 	{
-		//		FLTRACE_LOG( PROGRAM_NAME, _T( "ResetSetItemAvail" ) );
 		if( pSetItemAvail->nHitRate != 0 )
 			ResetDestParam( DST_ADJ_HITRATE, pSetItemAvail->nHitRate, TRUE );
 		if( pSetItemAvail->nBlock != 0 )
@@ -9327,7 +8676,6 @@ void CMover::DestParamPiercingAvail( FLItemElem* pItemElem, BOOL bSET )
 	}
 
 	PIERCINGAVAIL piercingAvail_1 = { 0 };
-	//mem_set( &piercingAvail, 0, sizeof(piercingAvail) );
 
 	pItemElem->GetPiercingAvail( &piercingAvail_1 );
 
@@ -9339,7 +8687,6 @@ void CMover::DestParamPiercingAvail( FLItemElem* pItemElem, BOOL bSET )
 			ResetDestParam( piercingAvail_1.anDstParam[i], piercingAvail_1.anAdjParam[i], TRUE );
 	}
 
-	//mem_set( &piercingAvail, 0, sizeof(piercingAvail) );
 	PIERCINGAVAIL piercingAvail_2 = { 0 };
 
 	pItemElem->GetCombinedPiercingAvail( &piercingAvail_2 );
@@ -9525,7 +8872,6 @@ LPCTSTR CMover::GetName( BOOL bNickname )
 void CMover::SetDestParamSetItem( FLItemElem* pItemElem )
 {
 	ITEMAVAIL itemAvail; // = { 0 };
-	//mem_set( &itemAvail, 0, sizeof(itemAvail) );
 
 	if( pItemElem && !pItemElem->IsFlag( FLItemElem::expired ) )
 	{
@@ -9567,7 +8913,6 @@ void CMover::ResetDestParamSetItem( FLItemElem* pItemElem )
 		if( pSetItem )
 		{
 			ITEMAVAIL itemAvail; // = { 0 };
-			//mem_set( &itemAvail, 0, sizeof(itemAvail) );
 			int nEquiped	= GetEquipedSetItemNumber( pSetItem, pItemElem );
 			pSetItem->GetItemAvail( &itemAvail, nEquiped, FALSE );
 			for( int i = 0; i < itemAvail.nSize; i++ )
@@ -9816,7 +9161,6 @@ void CMover::OverCoatItemRenderCheck( CModelObject* pModel )
 		O3D_ELEMENT *pElemLowerBody = NULL;
 		pElemLowerBody = pModel->GetParts( PARTS_LOWER_BODY );
 
-		//if( !IsOptionRenderCostume(1) && pModel->GetParts( PARTS_CLOTH ) != NULL && pItemElem == NULL)
 		if( !IsOptionRenderCostume(1) && pItemElem == NULL)
 		{
 			if( pElemLowerBody == NULL)
@@ -9839,7 +9183,6 @@ void CMover::OverCoatItemRenderCheck( CModelObject* pModel )
 		O3D_ELEMENT *pElemLowerBody = NULL;
 		pElemLowerBody = pModel->GetParts( PARTS_LOWER_BODY );
 
-		//if( !IsOptionRenderCostume(1) && pModel->GetParts( PARTS_CLOTH ) != NULL)
 		if( !IsOptionRenderCostume(1) && m_aEquipInfo[PARTS_UPPER_BODY].dwItemID == 0)
 		{
 			SetDefaultLowerBody(pModel);
@@ -9878,7 +9221,6 @@ void CMover::OverCoatItemRenderCheck( CModelObject* pModel )
 
 		if( pElem2 )
 		{
-			//pElem2->m_nEffect &= ~XE_HIDE;
 			if( IsActiveMover() )
 			{
 				FLItemElem* pItemElemOvercoat = GetEquipItem( nArryEquip2[j] );
@@ -9950,24 +9292,8 @@ FLItemBase*	CMover::GetVendorItem()
 
 void CMover::AddSkillPoint( int nPoint )
 {
-// 	int nMaxPoint = SKILLPOINT_MAX;	// Set to the maximum, that of JOB_ELEMENTOR
-// 	if( IsPro() )
-// 	{
-// 		if( m_nJob == JOB_KNIGHT || m_nJob == JOB_BLADE )
-// 			nMaxPoint = SKILLPOINT_MAX_MERCENARY;
-// 		else if( m_nJob == JOB_JESTER || m_nJob == JOB_RANGER )
-// 			nMaxPoint = SKILLPOINT_MAX_ACROBAT;
-// 		else if( m_nJob == JOB_RINGMASTER )
-// 			nMaxPoint = SKILLPOINT_MAX_RINGMASTER;
-// 		else if( m_nJob == JOB_BILLPOSTER || m_nJob == JOB_PSYCHIKEEPER )
-// 			nMaxPoint = SKILLPOINT_MAX_BILLPO_PSYCHI;
-// 	}
 // 
-// 	if( m_nSkillLevel >= nMaxPoint )
-// 		return;
 // 
-// 	if( nMaxPoint < m_nSkillLevel + nPoint )	// If adding more would exceed (currently does not exceed)
-// 		nPoint = nMaxPoint - m_nSkillLevel;	// Grant only the points short of the max
 
 	m_nSkillPoint += nPoint;
 	m_nSkillLevel += nPoint;
@@ -9978,7 +9304,6 @@ BOOL CMover::IsAttackMode()
 {
 	// 9th addition (auto recovery 10 seconds after hit or being hit)
 	return ( m_nAtkCnt && m_nAtkCnt < (SEC1 * 10) );
-	//	return ( m_nAtkCnt && m_nAtkCnt < (SEC1 * 5) );		// 9th addition (auto recovery 10 seconds after hit or being hit)( < 9 )
 }
 
 BOOL CMover::IsDropable( FLItemElem* pItemElem, BOOL bPK )
@@ -10054,7 +9379,6 @@ bool __IsEndQuestCondition( CMover* pMover, int nQuestId )
 			nResult++;
 		else
 		{
-			//			if( pMover->GetGold() >= pQuestProp->m_nEndCondGold )
 			if( pMover->CheckUserGold( pQuestProp->m_nEndCondGold, false ) == true )
 			{
 				nResult++;
@@ -10138,7 +9462,6 @@ bool __IsEndQuestCondition( CMover* pMover, int nQuestId )
 							nResult++;
 					}
 				}
-				//		else
 				// Party status 16 19
 				if( pQuestProp->m_nEndCondParty == 0 )
 					nResult++;
@@ -11572,12 +10895,6 @@ void CMover::ProcessPet( void )
 					g_WndMng.m_pWndPetStatus->Initialize();
 				}
 
-				//	if( FALSE == g_WndMng.GetWndBase( APP_BUFFPET_STATUS ) )
-				//	{
-				//		SAFE_DELETE( g_WndMng.m_pWndBuffPetStatus );
-				//		g_WndMng.m_pWndBuffPetStatus = new CWndBuffPetStatus;
-				//		g_WndMng.m_pWndBuffPetStatus->Initialize();
-				//		}
 			}
 		}				
 	}
@@ -11591,8 +10908,6 @@ void CMover::ProcessPet( void )
 			if( g_WndMng.GetWndBase( APP_PET_STATUS )  && this->IsActiveMover() )
 				g_WndMng.m_pWndPetStatus->Destroy();
 
-			//	if( g_WndMng.GetWndBase( APP_BUFFPET_STATUS ) && this->IsActiveMover( ) )
-			//		g_WndMng.m_pWndBuffPetStatus->Destroy();
 		}
 	}
 
@@ -11708,7 +11023,6 @@ void CMover::ProcessPetAvail( void )
 void CMover::ProcessPetEnergy( void )
 {
 	//#ifdef __INTERNALSERVER
-	//	if( ( m_nCount & 3 ) != 0 )	// Energy decreases by 1p every 0.2 seconds
 	//#else	// __INTERNALSERVER
 	if( ( m_nCount & 15 ) != 0 )	// Energy decreases by 1p every 1 second
 		//#endif	// __INTERNALSERVER
@@ -11762,7 +11076,6 @@ void CMover::ProcessPetEnergy( void )
 			// If life is 0 or more, revive
 			pPet->SetLife( static_cast< WORD >( nLife ) );
 			pPet->SetEnergy( CPetProperty::GetInstance()->GetMaxEnergy( pPet->GetLevel() ) );
-			//			pPet->SetExp( 0 );
 
 			g_dpDBClient.CalluspPetLog( m_idPlayer, pItemElem->GetSerialNumber(), 0, PETLOGTYPE_DEATH, pPet );
 		}
@@ -11792,7 +11105,6 @@ void CMover::ProcessPetEnergy( void )
 void CMover::ProcessPetExp( void )
 {
 	//#ifdef __INTERNALSERVER
-	//	if( ( m_nCount & 3 ) != 0 )	// 0.2 seconds
 	//#else	// __INTERNALSERVER
 	if( ( m_nCount & 1023 ) != 0 )	// // Experience rises once per minute
 		//#endif	// // Experience rises once per minute
@@ -12201,7 +11513,6 @@ void	CMover::ProcessCollecting( void )
 				if( pSfx )
 				{
 					pSfx->SetAngle( -GetAngle() + 90.0f );
-					//pSfx->SetAngleX(90.0f);
 					m_dwFlag	|= MVRF_COLLECT;
 				}
 			}
@@ -12386,7 +11697,6 @@ void CMover::SetGold( int nGold )
 	DWORD dwCheckGold = nGold;
 	if( dwCheckGold > MAX_PEYNA_PERSON )
 	{
-		//		g_DPlay.SendError( CLERR_PENYA_OVERLIMIT_P, nGold );
 		g_WndMng.OpenMessageBox( "Over the limited money" );
 		FLERROR_LOG( PROGRAM_NAME, _T( "nGold %x" ), dwCheckGold );
 		return;
@@ -12799,9 +12109,6 @@ bool	CMover::pushedByAnotherPower( const float angle, const float power )
 			return false;
 		}
 
-// 		if( IsRank( RANK_SUPER ) || IsRank( RANK_MIDBOSS ) ) {
-// 			return false;
-// 		}
 	}
 
 	AngleToVectorXZ( &m_pActMover->m_vDeltaE, angle, power );

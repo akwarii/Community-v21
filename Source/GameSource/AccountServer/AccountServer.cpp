@@ -6,7 +6,6 @@
 #undef IDC_STATIC
 #endif
 
-//#include <vld/vld.h>
 
 #include "resource.h"
 #include "dpsrvr.h"
@@ -63,7 +62,6 @@ BOOL	CALLBACK	SetTimeDlgProc( HWND hDlg, UINT iMessage, WPARAM wParam, LPARAM lP
 #include <dump/FLDumpInstaller.h>
 #include "../CommonDefine/FLCommonDumper.h"
 
-//#include <bugtrap/FLBugTrapper.h>
 
 #include <FLIncludeAllLibrary.h>
 // //	ENDTEST100111	FFL_DUMP
@@ -387,7 +385,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 
 		case WM_COMMAND:
 			wmId    = LOWORD(wParam); 
-			//wmEvent = HIWORD(wParam); 
 			// Parse the menu selections:
 			switch (wmId)
 			{
@@ -431,7 +428,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 					}
 				case IDM_OPT_INTERNAL_IP:
 					{
-//						g_dpSrvr.LoadAddrPmttd( "pmttd.ini" );
 						CConnectionIPCheck::GetInstance()->Load( "pmttd.ini" );
 						g_dpSrvr.LoadIPCut( "IPCut.ini" );
 						break;

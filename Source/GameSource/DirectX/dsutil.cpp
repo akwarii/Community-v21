@@ -29,7 +29,6 @@ BOOL CSoundManager::Play( int nId, const D3DXVECTOR3* pvPosition, D3DXVECTOR3* p
 	{
 		TCHAR szFileName[ MAX_PATH ]; 
 		MakePath( szFileName, _countof( szFileName ), DIR_SOUND, GetFileName( nId ) ); 
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szFileName );
 		return Play( szFileName, pvPosition, pvVelocity, bIsAutoplay, bIsVoice );  
 	}
 	return FALSE;
@@ -115,9 +114,6 @@ void CSoundManager::SetListener( D3DXVECTOR3 vecPos, FLOAT fAngle )
 
 	m_vPosListener = vecPos;
 
-	//m_pDSListener->SetOrientation( m_vOrientFront.x,  m_vOrientFront.y,  m_vOrientFront.z,  m_vOrientTop.x,  m_vOrientTop.y,  m_vOrientTop.z, DS3D_DEFERRED );//DS3D_IMMEDIATE );
-	//m_pDSListener->SetPosition(	vecPos.x, vecPos.y, vecPos.z, DS3D_DEFERRED  );//DS3D_IMMEDIATE );
-//	m_pDSListener->CommitDeferredSettings();
 }
 
 
@@ -126,10 +122,7 @@ void CSoundManager::Stop()
 	if( !m_bSuccess )
 		return;
 	
-	//if( m_pSound )
 	{
-//		m_pSound->Stop();
-	//	m_pSound->Reset();
 	}
 }
 
@@ -159,7 +152,6 @@ BOOL CSoundManager::Play( LPTSTR pszFileName, const D3DXVECTOR3* pvPosition, D3D
 	CSound* pSound = GetSound( pszFileName );
 	if( pSound == NULL )
 	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "file not found: %s" ), pszFileName );
 		return FALSE;
 	}
 	DWORD dwIndex = pSound->GetFreeBufferIndex();;
@@ -187,7 +179,6 @@ BOOL CSoundManager::Play( LPTSTR pszFileName, const D3DXVECTOR3* pvPosition, D3D
 			Line2 = Line2 / vlength;
 			// Get radian 
 			FLOAT a = acos( D3DXVec3Dot( &Line1, &Line2 ) );
-			//a = ( D3DX_PI * 2.0f ) - a;
 			if( vPos.x < m_world.m_vCenter.x )
 				a = ( D3DX_PI * 2.0f ) - a;
 			// If the mouse moved up/down, start rotating. (can be known by checking pt.y)
@@ -206,7 +197,6 @@ BOOL CSoundManager::Play( LPTSTR pszFileName, const D3DXVECTOR3* pvPosition, D3D
 					pObj->SetPos( vPos );
 				}
 				pObj->AddAngle( -(360.0f * b / ( D3DX_PI * 2.0f ) ));
-				//pObj->SetOnLand();								
 			}
 		}
 		*/
@@ -214,14 +204,12 @@ BOOL CSoundManager::Play( LPTSTR pszFileName, const D3DXVECTOR3* pvPosition, D3D
 		FLOAT fRadian = sqrt( 
 			fabs ( vPos.x ) * fabs ( vPos.x ) +	fabs ( vPos.z ) * fabs ( vPos.z ) );
 
-	//Radian *= 2.0f;
 
 		if( fRadian > 100.0f )
 			return FALSE;
 
 		D3DXVECTOR3 Line1 = D3DXVECTOR3( 0.0f, 0.0f, -1.0f );
 		D3DXVECTOR3 Line2 = -vPos;
-		//Line2 = m_world.m_vCenter - Line2;
 		// Nomralize Vectors
 		FLOAT vlength = sqrt( ( Line2.x * Line2.x ) + ( Line2.z * Line2.z ) ); 
 		
@@ -230,7 +218,6 @@ BOOL CSoundManager::Play( LPTSTR pszFileName, const D3DXVECTOR3* pvPosition, D3D
 			Line2 = Line2 / vlength;
 		// Get radian 
 		FLOAT a = acos( D3DXVec3Dot( &Line1, &Line2 ) );
-		//a = ( D3DX_PI * 2.0f ) - a;
 		if( vPos.x < 0 )
 			a = ( D3DX_PI * 2.0f ) - a;
 		a += -m_fTheta;
@@ -271,12 +258,9 @@ BOOL CSoundManager::Play( LPTSTR pszFileName, const D3DXVECTOR3* pvPosition, D3D
    pSound->m_pBufferParams[dwIndex].flMinDistance = 4.0f;
    pSound->m_pBufferParams[dwIndex].flMaxDistance = 70.0f;
 
-    //if( m_pDSListener )
-      //  m_pDSListener->SetAllParameters( &m_dsListenerParams, dwApplyFlag );
    pSound->m_apDS3DBuffer[ dwIndex ]->SetAllParameters( &pSound->m_pBufferParams[dwIndex], DS3D_IMMEDIATE );//DS3D_IMMEDIATE );//DS3D_IMMEDIATE );
 
    pSound->GetBuffer(pSound->GetFreeBufferIndex())->SetVolume( (LONG)( fVolume ) );
-//   pSound->GetBuffer(pSound->GetFreeBufferIndex())->SetVolume( m_nSoundVolume );
    
    if( bIsAutoplay )
    {
@@ -299,50 +283,34 @@ CSound* CSoundManager::GetSound( LPTSTR pszFileName )
 
 	if( m_map.Lookup(  pszFileName, (void*&)pSound ) )
 	{
-		//pSound->Stop();
-		//pSound->Reset();
 		return pSound;
 	}
-//	if( m_pSound )
-	//{
-		//m_pSound->Stop();
-		//m_pSound->Reset();
-	//}
 
 	// Stop the timer while dialogs are displayed
-//	m_bAllowMovementTimer = FALSE;
 
 	// Free any previous sound, and make a new one
-	//SAFE_DELETE( m_pSound );
 
 	CWaveFile waveFile;
 	waveFile.Open( pszFileName, NULL, WAVEFILE_READ );
 	WAVEFORMATEX* pwfx = waveFile.GetFormat();
 	if( pwfx == NULL )
 	{
-		//SetDlgItemText( hDlg, IDC_STATUS, TEXT("Invalid wave file format.") );
 		return NULL;
 	}
 	if( pwfx->nChannels > 1 )
 	{
 		// Too many channels in wave.  Sound must be mono when using DSBCAPS_CTRL3D
-		//SetDlgItemText( hDlg, IDC_STATUS, TEXT("Wave file must be mono for 3D control.") );
-		//SetDlgItemText( hDlg, IDC_FILENAME, TEXT("") );
 		return NULL;
 	}
 	if( pwfx->wFormatTag != WAVE_FORMAT_PCM )
 	{
 		// Sound must be PCM when using DSBCAPS_CTRL3D
-		//SetDlgItemText( hDlg, IDC_STATUS, TEXT("Wave file must be PCM for 3D control.") );
-		//SetDlgItemText( hDlg, IDC_FILENAME, TEXT("") );
 		return NULL;
 	}
 	// User selected DS3DALm_NO_VIRTUALIZATION  
 	guid3DAlgorithm = DS3DALG_NO_VIRTUALIZATION;
 	// User selected DS3DALm_HRTF_FULL  
-	//guid3DAlgorithm = DS3DALm_HRTF_FULL;
 	// User selected DS3DALm_HRTF_LIGHT
-	//guid3DAlgorithm = DS3DALm_HRTF_LIGHT;
 
 	// Load the wave file into a DirectSound buffer
 	hr = Create( &pSound, pszFileName, DSBCAPS_CTRL3D | DSBCAPS_MUTE3DATMAXDISTANCE , guid3DAlgorithm, 10 );  
@@ -357,19 +325,15 @@ CSound* CSoundManager::GetSound( LPTSTR pszFileName )
 							//			"DirectSound Sample", MB_OK );
 		}
 		// Unknown error, but not a critical failure, so just update the status
-		//SetDlgItemText( hDlg, IDC_FILENAME, TEXT("Could not create sound buffer.") );
 		return NULL;
 	}
 	m_map.SetAt( pszFileName, pSound );
 
 	// Get the 3D buffer from the secondary buffer
 	//LPDIRECTSOUND3DBUFFER pDS3DBuffer;     
-	//if( FAILED( hr = pSound->Get3DBufferInterface( 0, &pDS3DBuffer ) ) )
 	if( FAILED( hr = pSound->Get3DBufferInterface( ) ) )
 	{
 		DXTRACE_ERR_MSGBOX( TEXT("Get3DBufferInterface"), hr );
-		//SetDlgItemText( hDlg, IDC_STATUS, TEXT("Could not get 3D buffer.") );
-		//SetDlgItemText( hDlg, IDC_FILENAME, TEXT("") );
 		return NULL;
 	}
 	/*
@@ -385,16 +349,9 @@ CSound* CSoundManager::GetSound( LPTSTR pszFileName )
 
 	*/
 	//DSBCAPS dsbcaps;
-	//ZeroMemory( &dsbcaps, sizeof(DSBCAPS) );
-	//dsbcaps.dwSize = sizeof(DSBCAPS);
 
-	//LPDIRECTSOUNDBUFFER pDSB = pSound->GetBuffer( 0 );
-	//pDSB->GetCaps( &dsbcaps );
-	//if( ( dsbcaps.dwFlags & DSBCAPS_LOCHARDWARE ) != 0 )
 		;//SetDlgItemText( hDlg, IDC_STATUS, TEXT("File loaded using hardware mixing.") );
-	//else
 		;//SetDlgItemText( hDlg, IDC_STATUS, TEXT("File loaded using software mixing.") );
-	//m_bAllowMovementTimer = TRUE;
 	// Play buffer always in looped mode just for this sample
 	
 	return pSound;
@@ -492,9 +449,6 @@ CSoundManager::~CSoundManager()
 	// Release all remaining pointers
 	SAFE_RELEASE( m_pSourceNext);
 	SAFE_RELEASE( m_pSourceCurrent);
-	//SAFE_RELEASE( m_pMediaSeeking);
-	//SAFE_RELEASE( m_pMediaControl);
-	//SAFE_RELEASE( m_pGraphBuilder);
 
 	// Clean up COM
 	CoUninitialize();
@@ -521,7 +475,6 @@ HRESULT CSoundManager::Initialize( HWND  hWnd,
     // Create IDirectSound using the primary sound device
     if( FAILED( hr = DirectSoundCreate8( NULL, &m_pDS, NULL ) ) )
 	{
-		//return DXTRACE_ERR_MSGBOX( TEXT("DirectSoundCreate8"), hr );
 		m_bSuccess = FALSE;
 
 #ifdef __BUILD_FOR_MSGBOX
@@ -535,7 +488,6 @@ HRESULT CSoundManager::Initialize( HWND  hWnd,
     // Set DirectSound coop level 
     if( FAILED( hr = m_pDS->SetCooperativeLevel( hWnd, dwCoopLevel ) ) )
 	{
-        //return DXTRACE_ERR_MSGBOX( TEXT("SetCooperativeLevel"), hr );
 		m_bSuccess = FALSE;
 #ifdef __BUILD_FOR_MSGBOX
 #else
@@ -547,7 +499,6 @@ HRESULT CSoundManager::Initialize( HWND  hWnd,
     // Set primary buffer format
     if( FAILED( hr = SetPrimaryBufferFormat( dwPrimaryChannels, dwPrimaryFreq, dwPrimaryBitRate ) ) )
 	{
-        //return DXTRACE_ERR_MSGBOX( TEXT("SetPrimaryBufferFormat"), hr );
 		m_bSuccess = FALSE;
 #ifdef __BUILD_FOR_MSGBOX
 #else
@@ -1248,8 +1199,6 @@ HRESULT CSound::Get3DBufferInterface( DWORD dwIndex )
     if( dwIndex >= m_dwNumBuffers )
         return E_INVALIDARG;
 
-    //*ppDS3DBuffer = NULL;
-		//m_pDS3DBuffer = NULL;
 
     return m_apDSBuffer[dwIndex]->QueryInterface( IID_IDirectSound3DBuffer, 
                                                   (VOID**)&m_pDS3DBuffer );
@@ -1286,7 +1235,6 @@ HRESULT CSound::Play( DWORD dwPriority, DWORD dwFlags, DWORD* pdwIndex)
     if( m_apDSBuffer == NULL )
         return CO_E_NOTINITIALIZED;
 
-    //LPDIRECTSOUNDBUFFER pDSB = GetFreeBuffer();
 
 		DWORD dwIndex;
 		

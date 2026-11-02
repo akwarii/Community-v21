@@ -72,7 +72,6 @@ union FLTm
 	struct 
 	{
 		unsigned __int64	padding		: 24;	//	Padding
-		//unsigned __int64	milisec		: 10;		
 	
 		unsigned __int64	second		: 6;	
 		unsigned __int64	minute		: 6;	
@@ -99,7 +98,6 @@ union FLTm
 
 // calculation
 BOOL						FLAddDateTime( FLTm & o_fltm, const long nSecond );				// YYYYMMDD and HHMMSS formats are not supported.
-//__time64_t					FLGetDistance( const FLTm & left, const FLTm & right );
 
 // convert 
 BOOL						FLDateTimeToTimeT( __time64_t & o_timet, const FLTm fltm );			// YYYYMMDD and HHMMSS formats are not supported. Because _mktime64 is used internally
@@ -107,7 +105,6 @@ BOOL						FLTimeTToDateTime( FLTm & o_fltm, const __time64_t t );
 FLTm						FLStringToFLTm( const TCHAR * szDateTime, const FLTm::E_FORMAT::E eStrFormat );
 tstring						FLTmToString( const FLTm & tm, const FLTm::E_FORMAT::E eFormat );		
 long						FLTimeToSecond( const long hour, const long minute, const long second );
-//UINT64						FLTimeToSecond( const long year, const long hour, const long minute, const long second );
 
 // extract
 FLTm						FLExtractDate( const FLTm & fltm );
@@ -117,7 +114,6 @@ FLTm						FLExtractTime( const FLTm & fltm );
 FLTm						FLMergeTm( const FLTm & tmDateArea, const FLTm & tmTimeArea );
 
 // compare
-//BOOL						FLLessThanTimeOnly( const FLDateTime::FLTm & src, const FLDateTime::FLTm & dst );
 
 // constant
 FLTm						FLInvalidDateTime();
@@ -128,8 +124,6 @@ CTime						FLStringToCTime( const char * szDateTime, const FLTm::E_FORMAT::E eFo
 int							FLDateStringToInt( const char * szDateTime );
 
 
-//const char CTIME_MIN_STR[]		= "197001011200";
-//const int CTIME_MIN				= atoi( CTIME_MIN_STR );
 //
 const char CTIME_DATE_MIN_STR[]	= "1970-01-02";
 const int CTIME_DATE_MIN		= 19700102;

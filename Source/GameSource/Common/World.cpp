@@ -214,12 +214,6 @@ void CWorld::Free()
 	SAFE_DELETE_ARRAY( m_apWaterHeight );
 
 //	CCtrlRegion* pCtrlRegion;
-//	while( !m_lspCtrlRegion.empty() )
-//	{
-//		pCtrlRegion	= m_lspCtrlRegion.front();
-//		m_lspCtrlRegion.pop_front();
-//		SAFE_DELETE( pCtrlRegion );
-//	}
 #else	// __WORLDSERVER
 	// Destroy Light
 	POSITION pos 
@@ -629,7 +623,6 @@ BOOL CWorld::AddObjArray( CObj* pObj )
 void CWorld::RemoveObjArray( CObj* pObj )
 {
 #ifdef __WORLDSERVER
-	//if( pObj->m_dwObjAryIdx == 0xffffffff )
 	if( pObj->m_dwObjAryIdx < 0 || pObj->m_dwObjAryIdx >= MAX_DYNAMICOBJ )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "invalid pObj->m_dwObjAryIdx : %u" ), pObj->m_dwObjAryIdx );
@@ -745,9 +738,7 @@ CObj* CWorld::GetObjInLinkMap( const D3DXVECTOR3 & vPos, DWORD dwLinkType, int n
 		return NULL;
 #ifdef __WORLDSERVER
 //#ifdef __LAYER_1015
-//	return m_linkMap.GetObjInLinkMap( vPos, dwLinkType, nLinkLevel, nLayer );
 //#else	// __LAYER_1015
-//	return m_linkMap.GetObjInLinkMap( vPos, dwLinkType, nLinkLevel );
 //#endif	// __LAYER_1015
 #else	// __WORLDSERVER
 	FLOAT rX = vPos.x / MPU;
@@ -1327,9 +1318,7 @@ void CWorld::GetLandTri( float x, float z, D3DXVECTOR3* pTri )
 
 #ifdef __WORLDSERVER
 //void CWorld::AddItToView( CCtrl* pCtrl )
-//{
 //	//m_linkMap.AddItToView( pCtrl );
-//}
 
 #ifdef _DEBUG
 int nTick	= 0;
@@ -1338,9 +1327,7 @@ int nTime	= 0;
 #endif
 
 //void CWorld::ModifyView( CCtrl* pCtrl )
-//{
 //	//m_linkMap.ModifyView( pCtrl );
-//}
 
 
 BOOL CWorld::PreremoveObj( OBJID objid )
@@ -1383,7 +1370,6 @@ void CWorld::_add( void )
 	for( int i = 0; i < m_cbAddObjs; i++ )
 	{
 		pObj	= m_apAddObjs[i];
-		//if( NULL == pObj )	
 		if( !::IsValidObj( pObj ) )
 			continue;
 
@@ -1410,7 +1396,6 @@ void CWorld::_add( void )
 				{
 					if( m_bAddItToGlobalId[i] )
 						pCtrl->AddItToGlobalId();	// Put into prj.m_objmap and prj.m_idPlayerToUserPtr.
-					//AddItToView( pCtrl );
 				}
 				else
 				{
@@ -1470,51 +1455,24 @@ void CWorld::_modifylink( void )
 			dwLinkType	= pObj->GetLinkType();
 			nLinkLevel	= (int)pObj->GetLinkLevel();
 #ifdef __LAYER_1015
-//			int nLayer	= pObj->GetLayer();
 #endif	// __LAYER_1015
 
-		//	if( pObj->GetType() == OT_MOVER && ( (CMover*)pObj )->IsPlayer() )
-			//	FLERROR_LOG( PROGRAM_NAME, _T( "ML//%s//%d" ), ( (CMover*)pObj )->GetName(), ( (CMover*)pObj )->m_idPlayer );
-
-//			if( pObj->GetType() == OT_MOVER && ( (CMover*)pObj )->IsPlayer() && nLinkLevel != 0 )
-//				FLERROR_LOG( PROGRAM_NAME, _T( "ML//%s//%d//%d" ), ( (CMover*)pObj )->GetName(), ( (CMover*)pObj )->m_idPlayer, nLinkLevel );
-//#ifdef __LAYER_1015
-//			if( !pObj->m_pPrev && GetObjInLinkMap( vOld, dwLinkType, nLinkLevel, nLayer ) != pObj )
-//#else	// __LAYER_1015
-//			if( !pObj->m_pPrev && GetObjInLinkMap( vOld, dwLinkType, nLinkLevel ) != pObj )
-//#endif	// __LAYER_1015
-//			{
-//				FLERROR_LOG( PROGRAM_NAME, _T( "ML//BINGO//%d//%d//%d" ), pObj->GetType(), pObj->GetIndex(), pObj->GetLinkLevel() );
-//				RemoveObjLink2( pObj );
-//			}
 
 //#ifdef __LAYER_1015
-//			if( GetObjInLinkMap( vOld, dwLinkType, nLinkLevel, nLayer ) == pObj )
-//				SetObjInLinkMap( vOld, dwLinkType, nLinkLevel, pObj->m_pNext, nLayer );
 //#else	// __LAYER_1015
-//			if( GetObjInLinkMap( vOld, dwLinkType, nLinkLevel ) == pObj )
-//				SetObjInLinkMap( vOld, dwLinkType, nLinkLevel, pObj->m_pNext );
 //#endif	// __LAYER_1015
-//			pObj->DelNode();
+
+//#ifdef __LAYER_1015
+//#else	// __LAYER_1015
+//#endif	// __LAYER_1015
 //
 //#ifdef __LAYER_1015
-//			pObjtmp = GetObjInLinkMap( vCur, dwLinkType, nLinkLevel, nLayer );
-//			if( pObjtmp != NULL )
-//				pObjtmp->InsNextNode( pObj );
-//			else
-//				SetObjInLinkMap( vCur, dwLinkType, nLinkLevel, pObj, nLayer );
 //#else	// __LAYER_1015
-//			if( ( pObjtmp = GetObjInLinkMap( vCur, dwLinkType, nLinkLevel ) ) )
-//				pObjtmp->InsNextNode( pObj );
-//			else
-//				SetObjInLinkMap( vCur, dwLinkType, nLinkLevel, pObj );
 //#endif	// __LAYER_1015
 
 			pObj->SetLinkPos( pObj->GetRemovalPos() );
 			pObj->SetRemovalPos( D3DXVECTOR3( 0, 0, 0 ) );
 
-//			if( pObj->IsDynamicObj() )
-//				ModifyView( ( CCtrl* )pObj );
 		}
 	}
 	m_cbModifyLink	= 0;
@@ -1574,7 +1532,6 @@ void CWorld::_replace( void )
 		if( ::IsInvalidObj( pMover ) )
 			continue;
 
-		//const DWORD dwOldWorldID = m_aReplaceObj[i].dwOldWorldID;
 		dwWorldID	= m_aReplaceObj[i].dwWorldID;
 		vPos  	    = m_aReplaceObj[i].vPos;
 		uIdofMulti	= m_aReplaceObj[i].uIdofMulti;
@@ -1597,7 +1554,6 @@ void CWorld::_replace( void )
 				vPos.y = GetFullHeight( vPos );  // Check
 			}
 			g_xWSUserManager->AddSetPos( pMover, vPos );
-			//vPos.y = GetFullHeight( vPos );  // Check
 			pMover->SetPos( vPos );
 			if( pMover->IsPlayer() )
 				( (FLWSUser*)pMover )->Notify();	
@@ -1622,8 +1578,6 @@ void CWorld::_replace( void )
 					continue;
 				}
 
-				//pUser->RemoveItFromView( TRUE );		// pc
-				//pUser->RemoveItFromView2( TRUE );		// npc
 //sun: 9, 9-10th pet
 				if( pUser->HasPet() )
 				{
@@ -1677,7 +1631,6 @@ void CWorld::_replace( void )
 				pUser->Notify();	
 				RemoveObj( pUser );						// pWorld = NULL, RemoveObjLink, RemoveObjArray
 				pUser->SetPos( vPos );
-			//	pUser->PCSetAt( pUser->GetId(), pUser );
 				pUser->AddAddObj( pUser );
 				pWorld->ADDOBJ( pUser, FALSE, nLayer );			// set pWorld 
 
@@ -2009,9 +1962,6 @@ CMover* CWorld::FindMover( LPCTSTR szName )
 void CWorld::Expand()
 {
 	m_respawner.Expand( nDefaultLayer );
-// 	int nExpand	= CTicketProperty::GetInstance()->GetExpanedLayer( GetID() );
-// 	for( int nLayer = -1, i = 0; i < nExpand; i++, nLayer-- )
-// 		CreateLayer( nLayer );
 
 	PT_WORLD_EXPAND_LAYER pSpec	= g_xSpecManager->GetSpecWorldExpandLayer( GetID() );
 	if( pSpec != NULL )

@@ -989,7 +989,6 @@ CGuildDeployManager::~CGuildDeployManager(void)
 
 	m_pOriginTile = NULL;
 	m_pOriginWall = NULL;
-//	SAFE_DELETE(m_pClonedModel);
 }
 
 CGuildDeployManager* CGuildDeployManager::GetInstance()
@@ -1034,7 +1033,6 @@ BOOL	CGuildDeployManager::LoadToDeploy(int nItemId, const HOUSING_ITEM& housingI
 // gmpbigun:  clone model!!
  	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( OT_CTRL, nItemId );
  
-//	SAFE_DELETE( m_pClonedModel );
  	m_pClonedModel = new CModelObject;
  	m_pClonedModel->SetModelType( OT_CTRL ); 
  	m_pClonedModel->m_pModelElem = lpModelElem;
@@ -1141,11 +1139,8 @@ void	CGuildDeployManager::Init()
 	m_bIsColl		= FALSE;
 	m_nNumTex		= 0;
 	m_nBlendFactor  = 80;
-//	m_fAngle		= 0.0f;
 	m_vecOriginal.clear();
 
-//	SAFE_DELETE( m_pClonedModel );
-//	m_pClonedModel = NULL;
 
 	m_pOriginWall = NULL;
 	m_pOriginTile = NULL;
@@ -1190,7 +1185,6 @@ BOOL	CGuildDeployManager::CheckCollision()
 
 		// Check for unreachable areas
 		// gmpbigsun: for the medium size, we must also check each bounding box corner of the object being installed (because it is a single solid piece)
-		// if( medium size )
 		//   Check the 8 corner points
 		D3DXVECTOR3 vPos = m_pTargetObj->GetPos( );
 		int nAttr = pWorld->GetHeightAttribute( vPos.x, vPos.z );

@@ -235,7 +235,6 @@ unsigned WINAPI FLDBChild::ThreadProc( void * pVoid )
 
 		if( dwBytesTransferred == DB_EXIT ) //End
 			break;
-			//return 0;
 
 		if( pQueryWrapper == NULL )
 			continue;

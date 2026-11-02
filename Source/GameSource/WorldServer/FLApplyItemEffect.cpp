@@ -162,7 +162,6 @@ void	FLApplyItemEffect::RemoveEquipActiveSkill( CMover* pSrc, FLItemElem* pItemE
 		{
 			pSrc->RemoveBuff( BUFF_SKILL, (WORD)pItemProp->dwEquipActiveSkillId );
 
-			//pSrc->OnEndSkillState( pItemProp->dwEquipActiveSkillId, pItemProp->dwEquipActiveSkillLv );
 		}
 		RemoveEquipActiveSkillPiercing( pSrc, pItemElem );
 	}
@@ -302,7 +301,6 @@ void	FLApplyItemEffect::RemoveEquipActiveSkillPiercing( CMover* pSrc, FLItemElem
 			{
 				pSrc->RemoveBuff( BUFF_SKILL, (WORD)pItemProp->dwEquipActiveSkillId );
 				
-				//pSrc->OnEndSkillState( pItemProp->dwEquipActiveSkillId, pItemProp->dwEquipActiveSkillLv );
 			}
 		}
 	}
@@ -326,28 +324,9 @@ int		FLApplyItemEffect::GetAdjValueDuplicationBuff( FLWSUser* pUser, DWORD dwIte
 }
 
 // int		FLApplyItemEffect::GetAdjValueSingularBuff( FLWSUser* pUser, FLItemElem* pTargetItem, DWORD dwItemKind3 )
-// {
-// 	int nValue = 0;
 // 
-// 	if( IsValidObj( pUser ) == TRUE && IsUsableItem( pTargetItem ) == TRUE )
-// 	{
-// 		IBuff* pBuff = pUser->GetBuffByIk3( dwItemKind3 );
-// 		if( pBuff != NULL && pBuff->GetType() == BUFF_ITEM )
-// 		{
-// 			PT_ITEM_SPEC pBuffProp = g_xSpecManager->GetSpecItem( pBuff->GetId() );
-// 			if( pBuffProp != NULL )
-// 			{
-// 				if( pBuffProp->nTargetMinEnchant <= pTargetItem->GetAbilityOption()
 // 					&& pTargetItem->GetAbilityOption() <= pBuffProp->nTargetMaxEnchant )
-// 				{
-// 					nValue = pBuffProp->nEffectValue;
-// 				}
-// 			}
-// 		}
-// 	}
 // 
-// 	return nValue;
-// }
 
 int		FLApplyItemEffect::GetAdjValueGeneralEnchantRateBuff( FLWSUser* pUser, FLItemElem* pTargetItem, DWORD dwItemKind3, bool bRemove )
 {
@@ -565,7 +544,6 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 	int		nDestData[3];	// TODO : ????????????
 
 	//sun: 9, Added and applied AddSkillProp column for PvP
-//	BOOL bPVP	= pSrc->GetType() == OT_MOVER && pSrc->IsPlayer() && pDest->IsPlayer();
 
 	for( i = 0; i < MAX_ITEM_PARAM; i ++ )
 	{
@@ -792,7 +770,6 @@ void	FLApplyItemEffect::SendDamageAroundPos( const D3DXVECTOR3 *pvPos, int nDmgT
 		return;
 	}
 
-//	BOOL	bDamage = FALSE;
 
 	if( nApplyType & OBJTYPE_PLAYER )	// Is the target a player?
 	{

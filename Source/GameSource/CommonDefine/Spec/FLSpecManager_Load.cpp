@@ -125,21 +125,9 @@ bool	FLSpecManager::LoadSpecItem()
 			tItemSpec.nDestData1[ Nth ]			= scanner.GetNumber();
 		}
 
-// 		tItemSpec.dwDestParam[0]				= static_cast<DWORD>( scanner.GetNumber() );
-// 		tItemSpec.dwDestParam[1]				= static_cast<DWORD>( scanner.GetNumber() );
-// 		tItemSpec.dwDestParam[2]				= static_cast<DWORD>( scanner.GetNumber() );
 // 
-// 		tItemSpec.nAdjParamVal[0]				= scanner.GetNumber();
-// 		tItemSpec.nAdjParamVal[1]				= scanner.GetNumber();
-// 		tItemSpec.nAdjParamVal[2]				= scanner.GetNumber();
 // 
-// 		tItemSpec.dwChgParamVal[0]				= static_cast<DWORD>( scanner.GetNumber() );
-// 		tItemSpec.dwChgParamVal[1]				= static_cast<DWORD>( scanner.GetNumber() );
-// 		tItemSpec.dwChgParamVal[2]				= static_cast<DWORD>( scanner.GetNumber() );
 // 
-// 		tItemSpec.nDestData1[0]					= scanner.GetNumber();
-// 		tItemSpec.nDestData1[1]					= scanner.GetNumber();
-// 		tItemSpec.nDestData1[2]					= scanner.GetNumber();
 		
 		tItemSpec.dwActiveSkill					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwActiveSkillLv				= static_cast<DWORD>( scanner.GetInt64() );
@@ -399,7 +387,6 @@ bool	FLSpecManager::LoadSpecTeleportMap()
 	while( kScanner.tok != FINISHED )
 	{
 		T_TELEPORTMAP_POINT tSpec = { 0 };
-		//::mem_set( &tSpec, 0, sizeof( tSpec ) );
 
 		tSpec.dwIndex = dwIndex;
 		tSpec.byType = TELEPORT_MAP_TYPE_SPEC;
@@ -443,7 +430,6 @@ bool	FLSpecManager::LoadSpecWorldExpandLayer()
 	while( kScanner.tok != FINISHED )
 	{
 		T_WORLD_EXPAND_LAYER	kLayer = { 0 };
-		//mem_set( &kLayer, 0, sizeof( kLayer ) );
 
 		kLayer.dwWorldID			= dwIndex;
 		kLayer.byExpandLayerCount	= static_cast<BYTE>( kScanner.GetNumber() );
@@ -476,7 +462,6 @@ bool	FLSpecManager::LoadSpecChargeZoneWorld()
 	while( kScanner.tok != FINISHED )
 	{
 		T_CHARGE_ZONE_WORLD		kWorld = { 0 };
-		//mem_set( &kWorld, 0, sizeof( kWorld ) );
 
 		kWorld.dwIndex			= dwIndex;
 		kWorld.dwWorldID		= static_cast<DWORD>( kScanner.GetNumber() );
@@ -531,7 +516,6 @@ bool	FLSpecManager::LoadSpecChargeZoneTicket()
 	while( kScanner.tok != FINISHED )
 	{
 		T_CHARGE_ZONE_TICKET	kTicket = { 0 };
-		//mem_set( &kTicket, 0, sizeof( kTicket ) );
 
 		kTicket.dwItemID	= dwIndex;
 		kTicket.dwPointID	= static_cast<DWORD>( kScanner.GetNumber() );
@@ -594,7 +578,6 @@ bool	FLSpecManager::LoadSpecTreasureKey()
 	while( kScanner.tok != FINISHED )
 	{
 		T_TREASURE_KEY	kKey = { 0 };
-		//mem_set( &kKey, 0, sizeof( kKey ) );
 
 		kKey.dwItemID			= dwIndex;
 		kKey.dwTreasureItemID	= static_cast<DWORD>( kScanner.GetNumber() );
@@ -713,7 +696,6 @@ bool	FLSpecManager::LoadSpecTreasureChest()
 	while( kScanner.tok != FINISHED )
 	{
 		T_TREASURE_CHEST	kChest = { 0 };
-		//mem_set( &kChest, 0, sizeof( kChest ) );
 
 		kChest.dwItemID		= dwIndex;
 

@@ -109,7 +109,6 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 							}
 						}
 						
-						//if(g_pMoveMark!=NULL) g_pMoveMark->m_pSfxObj->m_nCurFrame=180;
 						g_pMoveMark = NULL;
 
 						CreateSfx(g_Neuz.m_pd3dDevice,XI_INDEX( 63, XI_GEN_MOVEMARK01 ),pWndWorld->m_vTelePos);
@@ -244,10 +243,6 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 			break;
 		//---------------------------------------------
 		case OBJACT_COLLECT:
-//			ClearDestObj();	// Otherwise stop when the target is reached.
-//			SendActMsg( OBJMSG_STOP );
-//			SetAngle( GetDegree(pObj->GetPos(), GetPos()) );		// Turn toward the target.
-//			g_DPlay.SendDoCollect( pObj );						// Send to the server.
 			break;
 		//---------------------------------------------
 		default:
@@ -321,11 +316,7 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 				break;
 			}
 
-// 			BOOL bSuccess = DoUseSkill( 0, nSkillIdx, idTarget, sutType, FALSE );		// Start using the skill once the destination is reached.
 // 
-// 			if( bSuccess == FALSE )
-// 				if( IsPlayer() )
-// 					((FLWSUser *)this)->m_playTaskBar.OnEndSkillQueue( (FLWSUser *)this );
 
 			const DWORD dwResult = DoUseSkill( 0, nSkillIdx, idTarget, sutType, FALSE );		// Start using the skill once the destination is reached.
 
@@ -334,9 +325,6 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 				static_cast<FLWSUser*>( this )->m_playTaskBar.OnEndSkillQueue( static_cast<FLWSUser*>( this ) );
 			}
 
-			//ClearDestObj();		// Stop chasing when the target is reached.
-			//SendActMsg( OBJMSG_STOP );
-			//g_xWSUserManager->AddMoverBehavior( this, TRUE );
 		}
 		break;
 
@@ -348,8 +336,6 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 
 	SetCmd( OBJACT_NONE );
 	
-	//if( IsPlayer() )
-	//	((FLWSUser*)this)->AddQueryGetDestObj( NULL_ID );
 }
 #endif // not CLIENT
 
@@ -464,7 +450,6 @@ void	CMover::ProcessMovePattern( void )
 		case 0:			
 			m_nMoveEvent ++;
 			m_nMoveEventCnt = 0;
-			// break;		// do not add break.
 		case 1:		// Section S - 1: turning left for n seconds.
 			SendActMsg( OBJMSG_FORWARD );
 			if( (m_nMoveEventCnt & 3) == 0 )
@@ -476,7 +461,6 @@ void	CMover::ProcessMovePattern( void )
 			{
 				m_nMoveEventCnt = 0;
 				m_nMoveEvent ++;
-//				SendActMsg( OBJMSG_STOP );
 			}
 			break;
 		case 2:		// Section 1 - 2: turning right for n seconds, rising then descending.
@@ -574,7 +558,6 @@ void	CMover::ProcessMovePattern( void )
 		case 0:			
 			m_nMoveEvent ++;
 			m_nMoveEventCnt = 0;
-			// break;		// do not add break.
 		case 1:		// Straight course within section S - 1
 			SendActMsg( OBJMSG_FORWARD );
 			

@@ -20,7 +20,6 @@ struct IGlobalEndCondition : boost::noncopyable	{
 	//virtual size_t\t\tGetContributionUnit() const = 0;\t\t\t\t\t\t// Unit donated at one time
 	virtual BOOL		IsSameInfo( const E_CONTRIBUTION_KIND eContributionKind, const DWORD dwIndexOfKind ) = 0;	// Check whether it is the same donation info
 	virtual BOOL		IsComplete( const DWORD dwContributionID ) = 0;			// Is it complete?
-	//virtual BOOL		TrySetContributedCount( const E_CONTRIBUTION_KIND eContributionKind, const DWORD dwIndexOfKind, const DWORD dwContributedCount ) = 0;
 };
 
 // Rewards that must be given to each individual user
@@ -51,16 +50,13 @@ struct IGlobalReward : boost::noncopyable	{
 
 // Multiple rewards that must be given to each individual user
 //struct IUserRewards	: boost::noncopyable	{
-//	typedef				std::vector< DWORD >		TextIDVec;
 //
 //public:
-//	virtual BOOL		TryReward( const DWORD dwContributionID, FLWSUser & User ) = 0;
 //	const TextIDVec &	GetRewardTextIDList() const		{		return m_vecTextID;		}
 //
 //protected:
 //	void				pushTextID( const DWORD dwTextID )		{		m_vecTextID.push_back( dwTextID );	}
 //protected:
 //	TextIDVec			m_vecTextID;
-//};
 
 #endif //__FLQUEST_INTERFACE_H__

@@ -48,7 +48,6 @@ void CWndRepairItem::OnInitialUpdate()
 	memset( m_adwIdRepair, 0xff, sizeof(m_adwIdRepair) );
 	m_dwCost = 0;
 
-//	CWndTabCtrl* pTabCtrl = (CWndTabCtrl*) GetDlgItem( WIDC_INVENTORY );
 
 	CWndEdit* pWndEdit = (CWndEdit*) GetDlgItem( WIDC_EDIT1 );
 	pWndEdit->EnableWindow( FALSE );
@@ -58,13 +57,7 @@ void CWndRepairItem::OnInitialUpdate()
 	m_wndItemCtrl.Create( WLVS_ICON | WBS_NODRAWFRAME, CRect( 6, 24, 174, 192 ), this, 11 );
 	m_wndItemCtrl.InitItem( m_adwIdRepair );
 
-//	pRepairItem.SetItemContainer( ITYPE_ITEM, MAX_REPAIR );
-//	m_wndItemCtrl.InitItem( &pRepairItem, APP_REPAIR );
 //	WTCITEM tabTabItem;
-//	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
-//	tabTabItem.pszText = "Item";
-//	tabTabItem.pWndBase = &m_wndItemCtrl;
-//	pTabCtrl->InsertItem( 0, &tabTabItem );
 
 	CWndInventory* pWndInventory = (CWndInventory*)g_WndMng.CreateApplet( APP_INVENTORY );
 	CRect rectInventory = pWndInventory->GetWindowRect( TRUE );
@@ -172,17 +165,12 @@ BOOL CWndRepairItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						g_WndMng.PutString( prj.GetText(TID_GAME_REPAIR_EQUIP), NULL, prj.GetTextColor( TID_GAME_REPAIR_EQUIP ) );
 					}
 				}
-//				if( itemElem )
-//				{
-//					pRepairItem.Add( itemElem->m_dwItemId, itemElem->m_nItemNum, itemElem->m_nAbilityOption, itemElem->m_dwSerialNumber );
-//				}
 
 				/*
 				CWndItemCtrl* pWndItemCtrl = (CWndItemCtrl*)lpShortcut->m_pFromWnd;
 				UINT SelectCount = pWndItemCtrl->GetSelectedCount();
 				if( SelectCount != 1)
 				{
-					//g_WndMng.PutString( "Equipped items cannot be put in", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
 					
 				}

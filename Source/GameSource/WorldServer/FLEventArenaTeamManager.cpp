@@ -187,7 +187,6 @@ FLEventArenaTeam*	FLEventArenaTeamManager::FindMyTeam( FLWSUser* pUser )	const
 FLEventArenaTeam*	FLEventArenaTeamManager::NewTeam( const TCHAR* pszName )
 {
 	T_EVENT_ARENA_TEAM_INFO tTeamInfo;// = { 0 };
-	//::mem_set( &tTeamInfo, 0, sizeof( tTeamInfo ) );
 
 	tTeamInfo.dwID = m_vecTeams.size()+1;
 	FLStrcpy( tTeamInfo.szName, _countof( tTeamInfo.szName ), pszName );

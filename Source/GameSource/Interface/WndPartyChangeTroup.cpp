@@ -36,7 +36,6 @@ void CWndPartyChangeName::OnInitialUpdate()
 		FLStrcpy( m_sParty, _countof( m_sParty ), g_pPlayer->m_szPartyName );
 	}
 
-	//sprintf( m_sParty, "Advanced Party" );
 	
 	CWndEdit *pEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	pEdit->SetString( m_sParty );
@@ -92,7 +91,6 @@ BOOL CWndPartyChangeName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 			if( IsDBCSLeadByte( c ) == FALSE && isdigit2( c ) ) 
 			{
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0012) ) );
-//				g_WndMng.OpenMessageBox( _T( "The first character of the name cannot be a number." ) );
 				return TRUE;
 			}
 			else
@@ -111,7 +109,6 @@ BOOL CWndPartyChangeName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 							if( IsHangul( word ) == FALSE ) 
 							{
 								g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0014) ) );
-//								g_WndMng.OpenMessageBox( _T( "The name cannot contain Chinese characters or special characters." ) );
 								return TRUE;
 							}
 						}
@@ -123,7 +120,6 @@ BOOL CWndPartyChangeName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 						{
 							// It is not a special character either (i.e. a control character or one of !@#$%^&**()... )
 							g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0013) ) );
-//							g_WndMng.OpenMessageBox( _T( "The name cannot contain control characters, spaces, or special characters." ) );
 							return TRUE;
 						}
 					}
@@ -159,14 +155,10 @@ BOOL CWndPartyChangeName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 	else if( nID == WIDC_CANCEL )
 	{
 		Destroy();
-//		g_WndMng.OpenMessageBox( _T( "You must set an Advanced Party name." ) );
 	}
 /*	else if( nID == WTBID_CLOSE )
 	{
 		g_WndMng.OpenMessageBox( _T( "You must set an Advanced Party name." ) );
-//		SAFE_DELETE( g_WndMng.m_pWndPartyChangeName );
-//		g_WndMng.m_pWndPartyChangeName = new CWndPartyChangeName;
-//		g_WndMng.m_pWndPartyChangeName->Initialize( );	
 		return FALSE;
 	}
 */

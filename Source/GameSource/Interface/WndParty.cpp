@@ -126,8 +126,6 @@ void CWndParty::OnDraw( C2DRender* p2DRender )
 			pWndButton->SetCheck(TRUE);
 			pWndButton = (CWndButton*)GetDlgItem( WIDC_RADIO6 );
 			pWndButton->SetCheck(FALSE);
-//			pWndButton = (CWndButton*)GetDlgItem( WIDC_RADIO7 );
-//			pWndButton->SetCheck(FALSE);
 		}
 		break;
 	case 1:
@@ -136,8 +134,6 @@ void CWndParty::OnDraw( C2DRender* p2DRender )
 			pWndButton->SetCheck(FALSE);
 			pWndButton = (CWndButton*)GetDlgItem( WIDC_RADIO6 );
 			pWndButton->SetCheck(TRUE);
-//			pWndButton = (CWndButton*)GetDlgItem( WIDC_RADIO7 );
-//			pWndButton->SetCheck(FALSE);
 		}
 		break;
 	case 2:
@@ -146,8 +142,6 @@ void CWndParty::OnDraw( C2DRender* p2DRender )
 			pWndButton->SetCheck(FALSE);
 			pWndButton = (CWndButton*)GetDlgItem( WIDC_RADIO6 );
 			pWndButton->SetCheck(FALSE);
-//			pWndButton = (CWndButton*)GetDlgItem( WIDC_RADIO7 );
-//			pWndButton->SetCheck(TRUE);
 		}
 		break;
 	}
@@ -216,9 +210,6 @@ void CWndParty::OnInitialUpdate()
 	m_pBtnPartyQuick = (CWndButton*)GetDlgItem( WIDC_BUTTON2 );		//sun: 8th: Party window related changes Neuz
 
 	//COMMENT BEGIN ( ver<8 )
-	//m_pBtnPartyQuick = (CWndButton*)GetDlgItem( WIDC_BUTTON2 );
-	//m_pBtnPartyQuick->EnableWindow(FALSE);
-	//m_pBtnPartyQuick->SetVisible(FALSE);
 	//COMMENT END
 
 	if( g_Party.GetSizeofMember() < 2 )
@@ -242,13 +233,9 @@ void CWndParty::OnInitialUpdate()
 	rect.top = 15;
 
 	//gmpbigsun( 100416 ) : Removed Error
-	//FLINFO_LOG( PROGRAM_NAME, _T( "m_wndPartyInfo.Create - IN" ) );
 	m_wndPartyInfo.Create( WBS_CHILD | WBS_NOFRAME | WBS_NODRAWFRAME, rect, pWndTabCtrl, APP_PARTY_INFO );
-	//FLINFO_LOG( PROGRAM_NAME, _T( "m_wndPartyInfo.Create - OUT" ) );
 
-	//FLINFO_LOG( PROGRAM_NAME, _T( "m_wndPartySkill.Create - IN" ) );
 	m_wndPartySkill.Create( WBS_CHILD | WBS_NOFRAME | WBS_NODRAWFRAME , rect, pWndTabCtrl, APP_PARTY_SKILL );
-	//FLINFO_LOG( PROGRAM_NAME, _T( "m_wndPartySkill.Create - OUT" ) );
 
 	WTCITEM tabTabItem;
 	
@@ -419,12 +406,10 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			
 			if(nID==WIDC_EXP_SHARE) nTroupsShareExp   = 0;
 			else if(nID==WIDC_RADIO6) nTroupsShareExp = 1;
-	//		else if(nID==WIDC_RADIO7) nTroupsShareExp = 2;
 			
 			if( nTroupsShareExp == 2 )
 			{
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0004) ) );
-				//			g_WndMng.OpenMessageBox( _T("Equal EXP distribution is not supported yet.") );
 			}
 			else
 			{
@@ -454,7 +439,6 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		if( nID != WTBID_CLOSE && nID != WTBID_HELP )
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0008) ) );
-//			g_WndMng.OpenMessageBox( "Cannot change because you are not the leader or the party is not an Advanced Party." );
 	}
 
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
@@ -950,7 +934,6 @@ CWndPartySkill::~CWndPartySkill()
 } 
 void CWndPartySkill::OnDraw( C2DRender* p2DRender ) 
 { 
-//	if( g_Party.m_nKindTroup )
 	{
 		CRect rect = GetClientRect();
 		int nWidth = rect.Width() / 3;
@@ -976,7 +959,6 @@ void CWndPartySkill::OnDraw( C2DRender* p2DRender )
 						{
 							// Usable skill
 							p2DRender->TextOut( point1.x, point1.y, pSkillProp->szName, m_dwColor );
-							//m_aSlotQueue[nIndex].m_pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, lpSkill->GetProp()->szIcon/*pItemBase->GetProp()->szIcon*/), 0xffff00ff, FALSE );
 							p2DRender->RenderTexture( point2, m_atexSkill[ i * 3 + j ] );
 							
 						}
@@ -1051,18 +1033,13 @@ void CWndPartySkill::OnMouseMove(UINT nFlags, CPoint point)
 {
 	if( m_nSkillSelect == -1 || IsPush() == FALSE )
 		return;
-	//	FLTRACE_LOG( PROGRAM_NAME, _T( " hello " ) );
 	CPoint pt( 3, 3 );
 	CRect rect;
-	//if( m_rect.PtInRect( point ) )
-	//{
-	//DWORD dwSkill = m_apJobSkill[ m_nCurSelect ].dwSkill;
 	SkillProp* pSkillProp =  prj.GetPartySkill( m_nSkillSelect + 1 );
 	if( pSkillProp ) //&& g_Party.m_nSizeofMember >= 2 )
 	{
 		if( int(g_Party.GetLevel() - pSkillProp->dwReqDisLV) >= 0 )
 		{
-			//FLItemElem* pItemElem = &m_pItemContainer->m_apItem[ m_pItemContainer->m_apIndex[ m_nCurSelect ] ] ;
 			m_GlobalShortcut.m_dwShortcut  = SHORTCUT_SKILL;
 			m_GlobalShortcut.m_dwType  = 2;//m_nJob;//(DWORD)pItemElem;//->m_dwItemId;
 			m_GlobalShortcut.m_dwIndex = m_nSkillSelect + 1;//m_nSkillSelect;//m_nCurSelect;//(DWORD)pItemElem;//->m_dwItemId;
@@ -1070,7 +1047,6 @@ void CWndPartySkill::OnMouseMove(UINT nFlags, CPoint point)
 			m_GlobalShortcut.m_dwId     = m_nSkillSelect + 1; // The current select is effectively the ID.
 			m_GlobalShortcut.m_pTexture = m_atexSkill[ m_nSkillSelect ];//L;//pItemElem->m_pTexture;
 			FLStrcpy( m_GlobalShortcut.m_szString, _countof( m_GlobalShortcut.m_szString ), pSkillProp->szName);
-			//}
 		}
 	}
 }
@@ -1112,7 +1088,6 @@ void CWndPartySkill::OnSize( UINT nType, int cx, int cy ) \
 } 
 void CWndPartySkill::OnLButtonDblClk( UINT nFlags, CPoint point)
 {
-//	if( g_Party.m_nSizeofMember >= 2 && g_Party.m_nKindTroup == PARTY_KIND_EXTEND )
 	{
 		CRect rect = GetClientRect();
 		int nWidth = rect.Width() / 3;

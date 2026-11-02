@@ -47,7 +47,6 @@ int		FLUseActiveItem::OnDoUseActiveItem( FLWSUser* pUser, FLItemElem* pSrcItem, 
 	case ERR_MISMATCH_USE_LEVEL:		// Cannot use. This item can only be used at level %s.
 		{
 			TCHAR szMessage[10] = { 0 };
-			//mem_set( szMessage, 0, sizeof( szMessage ) );
 			FLSPrintf( szMessage, _countof( szMessage ), "%d - %d", pSrcItemProp->nMinLimitLevel, pSrcItemProp->nMaxLimitLevel );
 			pUser->AddDefinedText( TID_GAME_EXP_NOTUSELEVEL, "\"%s\"", szMessage );
 		}
@@ -115,7 +114,6 @@ int		FLUseActiveItem::OnDoUseActiveItem( FLWSUser* pUser, FLItemElem* pSrcItem )
 	case ERR_MISMATCH_USE_LEVEL:		// Cannot use. This item can only be used at level %s.
 		{
 			TCHAR szMessage[10] = { 0 };
-			//mem_set( szMessage, 0, sizeof( szMessage ) );
 			FLSPrintf( szMessage, _countof( szMessage ), "%d - %d", pSrcItemProp->nMinLimitLevel, pSrcItemProp->nMaxLimitLevel );
 			pUser->AddDefinedText( TID_GAME_EXP_NOTUSELEVEL, "\"%s\"", szMessage );
 		}

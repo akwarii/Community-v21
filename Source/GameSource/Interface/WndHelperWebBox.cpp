@@ -34,13 +34,9 @@ void CWndHelperWebBox::OnInitialUpdate( void )
 		SetWndRect( rectHelperWebBox );
 	}
 
-//	DelWndStyle( WBS_MOVE );
 	AddWndStyle( WBS_TOPMOST );
-//	AddWndStyle( WBS_THICKFRAME );		//allow resizing
 
-//	CHelperWebBox::GetInstance()->Initialize();
 
-//	MoveParentCenter();
 }
 //-----------------------------------------------------------------------------
 BOOL CWndHelperWebBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
@@ -55,32 +51,8 @@ BOOL CWndHelperWebBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		}
 		
 	//case WIDC_BUTTON_GO_BACK:
-	//	{
-	//		CHelperWebBox* pHelperWebBox = CHelperWebBox::GetInstance();
-	//		if( pHelperWebBox && pHelperWebBox->GetDialogBoxHandle() )
-	//		{
-	//			::SendMessage( pHelperWebBox->GetDialogBoxHandle(), WEB_CTRL_GO_BACK, 0, 0 );
-	//		}
-	//		break;
-	//	}
 	//case WIDC_BUTTON_GO_FORWARD:
-	//	{
-	//		CHelperWebBox* pHelperWebBox = CHelperWebBox::GetInstance();
-	//		if( pHelperWebBox && pHelperWebBox->GetDialogBoxHandle() )
-	//		{
-	//			::SendMessage( pHelperWebBox->GetDialogBoxHandle(), WEB_CTRL_GO_FORWARD, 0, 0 );
-	//		}
-	//		break;
-	//	}
 	//case WIDC_BUTTON_GO_FIRST_PAGE:
-	//	{
-	//		CHelperWebBox* pHelperWebBox = CHelperWebBox::GetInstance();
-	//		if( pHelperWebBox && pHelperWebBox->GetDialogBoxHandle() )
-	//		{
-	//			pHelperWebBox->GoFirstPage();
-	//		}
-	//		break;
-	//	}
 	}
 	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
@@ -124,7 +96,6 @@ void CWndHelperWebBox::Release( void )
 //-----------------------------------------------------------------------------
 void CWndHelperWebBox::OnSize( UINT nType, int cx, int cy )
 {
-//	CHelperWebBox::GetInstance()->OnSize( cx, cy );
 	CWndNeuz::OnSize( nType, cx, cy );
 }
 //-----------------------------------------------------------------------------
@@ -153,7 +124,6 @@ void CWndHelperWebBox::SetMode( WEB_MODE mode )
 	}
 	else if( WMODE_HELPER == mode )
 	{
-	//	CHelperWebBox::GetInstance()->InitializeWebInformation();
 		this->SetWndSize( 800, 600 );
 		CHelperWebBox::GetInstance()->SetSize( CHelperWebBox::HELPER_WEB_SIZE_NORMAL_X, CHelperWebBox::HELPER_WEB_SIZE_NORMAL_Y );
 

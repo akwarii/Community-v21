@@ -23,7 +23,6 @@ class CAIMeteonyker : public CAIInterface
 //	Burn (debuff)	The target takes 500 damage per tick for 120 seconds.
 	BOOL	ProcessBurn( BOOL bUnconditional = FALSE );
 //	4. When own HP drops to 30% or below, recover 50% HP once only.
-//	BOOL	m_bHeal;
 
 //	5. Changed	// Every 20th attack triggers a 'wide-area attack' or 'special attack'
 	int		m_cbAttack;

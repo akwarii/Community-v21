@@ -5,7 +5,6 @@
 
 typedef	struct	_T_FILE_INFO
 {	
-//	bool		bDir;						// is Directory?
 	DWORD		dwFileSize;					// Size
 	__int64		n64FileTime;				// Modify Time
 	TCHAR		szFullFileName[MAX_PATH];	// Path	

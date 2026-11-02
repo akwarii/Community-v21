@@ -15,7 +15,6 @@ class FLItemElem;
 class CWndPartyCtrl : public CWndBase
 {
 	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray); 
-	//void PaintListBox(C2DRender* p2DRender,CPoint& pt,CPtrArray& ptrArray);
 	int           m_nCurSelect  ;
 	int           m_nFontHeight ;
 	CWndScrollBar m_wndScrollBar;
@@ -39,8 +38,6 @@ public:
 // Attributes
 	COLORREF GetBkColor() const;
 	BOOL SetBkColor(COLORREF cr);
-	//CImageList* GetImageList(int nImageList) const;
-	//CImageList* SetImageList(CImageList* pImageList, int nImageListType);
 	int GetItemCount() const;
 	BOOL GetItem(LVITEM* pItem) const;
 	BOOL SetItem(const LVITEM* pItem);
@@ -82,9 +79,6 @@ public:
 	BOOL GetColumnOrderArray(LPINT piArray, int iCount = -1);
 	CSize SetIconSpacing(CSize size);
 	CSize SetIconSpacing(int cx, int cy);
-	//CHeaderCtrl* GetHeaderCtrl();
-	//HCURSOR GetHotCursor();
-	//HCURSOR SetHotCursor(HCURSOR hc);
 	BOOL GetSubItemRect(int iItem, int iSubItem, int nArea, CRect& ref);
 	int GetHotItem();
 	int SetHotItem(int iIndex);
@@ -113,8 +107,6 @@ public:
 	int InsertItem(int nItem, LPCTSTR lpszItem, int nImage);
 	BOOL DeleteItem(int nItem);
 	BOOL DeleteAllItems();
-	//int FindItem(LVFINDINFO* pFindInfo, int nStart = -1) const;
-	//int HitTest(LVHITTESTINFO* pHitTestInfo) const;
 	int HitTest(CPoint pt, UINT* pFlags = NULL) const;
 	BOOL EnsureVisible(int nItem, BOOL bPartialOK);
 	BOOL Scroll(CSize size);
@@ -125,12 +117,9 @@ public:
 	int InsertColumn(int nCol, LPCTSTR lpszColumnHeading,
 		int nFormat = LVCFMT_LEFT, int nWidth = -1, int nSubItem = -1);
 	BOOL DeleteColumn(int nCol);
-//	CImageList* CreateDragImage(int nItem, LPPOINT lpPoint);
 	BOOL Update(int nItem);
-	//BOOL SortItems(PFNLVCOMPARE pfnCompare, DWORD dwData);
 
 // Overridables
-	//virtual void DrawItem(LPDRAWITEMSTRUCT lpDrawItemStruct);
 	virtual	void SetWndRect(CRect rectWnd, BOOL bOnSize = TRUE );
 	virtual void OnInitialUpdate();
 	virtual void OnDraw(C2DRender* p2DRender);
@@ -153,16 +142,13 @@ public:
 public:
 	int InsertItem(UINT nMask, int nItem, LPCTSTR lpszItem, UINT nState,
 		UINT nStateMask, int nImage, LPARAM lParam);
-	//virtual ~CWndItemList();
 	
 	void ScrollBarPos( int nPos );
 
 protected:
 	void RemoveImageList(int nImageList);
-//	virtual BOOL OnChildNotify(UINT, WPARAM, LPARAM, LRESULT*);
 protected:
 	////{{AFX_MSG(CListCtrl)
-	//afx_msg void OnNcDestroy();
 	////}}AFX_MSG
 	//DECLARE_MESSAGE_MAP()
 };

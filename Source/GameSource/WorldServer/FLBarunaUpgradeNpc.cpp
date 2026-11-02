@@ -54,19 +54,16 @@ bool	FLBarunaUpgradeNpc::LoadScript()
 		const DWORD dwLevel			= static_cast< DWORD >( kLua.ToNumber( -2 ) );
 		if( dwValidLevel != dwLevel )			//Check for missing level values
 		{
-			//VMessageBox( MB_OK, _T( "[ MISSING LEVEL : ItemKind(%s) Level(%u) ]" ), szBarunaNPCLevel, dwValidLevel );	
 			FLERROR_LOG( PROGRAM_NAME, _T( "[ MISSING LEVEL : ItemKind(%s) Level(%d) ]" ), szBarunaNPCLevel, dwValidLevel );	
 			RELEASE_BREAK;
 			return false;
 		}
 
 		T_BARUNA_NPC_LEVEL LevelElem = { 0 };
-		//mem_set( &LevelElem, 0, sizeof( LevelElem ) );
 
 		LevelElem.dwExpRequired	= static_cast< DWORD >( kLua.GetFieldToNumber( -1, "dwExpRequired" ) );
 		if( LevelElem.dwExpRequired <= dwExpRequiredOld ) 
 		{
-			//VMessageBox( MB_OK, _T( "[ INVALID dwExpRequired : ItemKind(%s) Level(%u) dwExpRequired(%u) OldExpRequired(%u) ]" ), szBarunaNPCLevel, dwValidLevel, LevelElem.dwExpRequired, dwExpRequiredOld );	
 			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID dwExpRequired : ItemKind(%s) Level(%u) dwExpRequired(%u) OldExpRequired(%u) ]" ), szBarunaNPCLevel, dwValidLevel, LevelElem.dwExpRequired, dwExpRequiredOld );	
 			RELEASE_BREAK;
 			return false;

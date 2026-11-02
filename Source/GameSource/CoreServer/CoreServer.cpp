@@ -3,7 +3,6 @@
 #undef IDC_STATIC
 #endif
 
-//#include <vld/vld.h>
 
 #include "resource.h"
 #include "dpcoresrvr.h"
@@ -87,7 +86,6 @@ void				OnTimer( WORD wTimerID );
 #include <dump/FLDumpInstaller.h>
 #include "../CommonDefine/FLCommonDumper.h"
 
-//#include <bugtrap/FLBugTrapper.h>
 
 #include <FLIncludeAllLibrary.h>
 //	ENDTEST100111	FFL_DUMP
@@ -113,9 +111,7 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 #endif
 
 // #ifdef __MAINSERVER
-// 	FLBugTrapper::Install( PROGRAM_NAME );
 // #else
-// 	FLBugTrapper::Install( PROGRAM_NAME, true );
 // #endif // __MAINSERVER
 
 	if (!g_xFlyffConfig->LoadFlyffConfig( "config.ini" ))
@@ -161,7 +157,6 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
 	wcex.hInstance		= hInstance;
 	wcex.hIcon			= LoadIcon(hInstance, (LPCTSTR)IDI_CORESERVER);
 	wcex.hCursor		= LoadCursor(NULL, IDC_ARROW);
-//	wcex.hbrBackground	= (HBRUSH)(COLOR_WINDOW+1);
 	wcex.hbrBackground	= (HBRUSH)COLOR_MENUTEXT;
 	wcex.lpszMenuName	= (LPCSTR)IDC_CORESERVER;
 	wcex.lpszClassName	= szWindowClass;
@@ -279,7 +274,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	{
 		case WM_COMMAND:
 			wmId    = LOWORD(wParam); 
-			//wmEvent = HIWORD(wParam); 
 			// Parse the menu selections:
 			switch (wmId)
 			{
@@ -300,7 +294,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 		case WM_PAINT:
 			hdc = BeginPaint(hWnd, &ps);
 //			RECT rt;
-//			GetClientRect(hWnd, &rt);
 			g_MyTrace.Paint( hdc );
 			EndPaint(hWnd, &ps);
 			break;

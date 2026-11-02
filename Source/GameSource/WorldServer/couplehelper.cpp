@@ -79,7 +79,6 @@ void CCoupleHelper::PlayProposeAnimation( FLWSUser* pProposer, FLWSUser* pTarget
 	g_xWSUserManager->AddMoverBehavior( pProposer );
 	//g_xWSUserManager->AddMoverBehavior( pProposer, pProposer->GetPos(), pProposer->m_pActMover->m_vDelta,
 	//	pProposer->GetAngle(), pProposer->m_pActMover->GetState(), pProposer->m_pActMover->GetStateFlag(), 
-	//	pProposer->m_dwMotion, pProposer->m_pActMover->m_nMotionEx, pProposer->m_pModel->m_nLoop, pProposer->m_dwMotionOption, g_TickCount.GetTickCount(), TRUE );
 }
 
 void CCoupleHelper::OnProposeResult( CAr & ar )

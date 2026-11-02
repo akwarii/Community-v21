@@ -599,8 +599,6 @@ void CWndGuildHousing::OnInitialUpdate()
 
 		//////////////////////////////////////////////////////////////////////////
 		//	BEGIN110321	Guild furniture storage UI category change
-// 		nIndex = pWndCombo->AddString( GETTEXT( TID_MMI_GHOUSE_WARDROBE ) );
-// 		pWndCombo->SetItemData( nIndex, IK3_WARDROBE );
 
 		nIndex = pWndCombo->AddString( GETTEXT( TID_MMI_GHOUSE_CRYSTAL ) );
 		pWndCombo->SetItemData( nIndex, IK3_REST );
@@ -1262,34 +1260,9 @@ void CWndGuildHousing::UpdateSortTextColor( int oldType, int newType )
 	// 2010_04_06 : ascending/descending text display -> icon display
 	m_nSelectedSort = newType;
 
-	//static const DWORD orgColor = 0xff2e70a9;		//Hmm ...
-	//static const CString strUP = "^";
-	//static const CString strDOWN = " ";
-	//CWndStatic* pStatic = NULL;
-	//pStatic = (CWndStatic*)GetDlgItem( oldType );
-	//if( pStatic )
-	//{
-	//	pStatic->m_dwColor = orgColor;
-	//	CString curTitle = pStatic->GetTitle( );
 
-	//	if( -1 != curTitle.Find( strUP ) || -1 != curTitle.Find( strDOWN ) )
-	//	{
-	//		curTitle.Delete( curTitle.GetLength() - 1, 1 );
-	//		pStatic->SetTitle( curTitle );
-	//	}
-	//}
 
-	//pStatic = (CWndStatic*)GetDlgItem( newType );
-	//if( pStatic )
-	//{
-	//	pStatic->m_dwColor = 0xffff1111;
-	//	CString curTitle = pStatic->GetTitle( );
-	//	if( m_bIsGreater )
-	//		curTitle = curTitle + strUP;
-	//	else curTitle = curTitle + strDOWN;
 
-	//	pStatic->SetTitle( curTitle );
-	//}
 }
 
 BOOL CWndGuildHousing::InitBySection( GH_SECTION eSection )
@@ -1364,8 +1337,6 @@ void CWndGuildHousing::AutoAddingComboItems( )
 
 		//////////////////////////////////////////////////////////////////////////
 		//	BEGIN110321	Guild furniture storage UI category change
-// 		nIndex = pWndCombo->AddString( GETTEXT( TID_MMI_GHOUSE_WARDROBE ) );
-// 		pWndCombo->SetItemData( nIndex, IK3_WARDROBE );
 
 		nIndex = pWndCombo->AddString( GETTEXT( TID_MMI_GHOUSE_CRYSTAL ) );
 		pWndCombo->SetItemData( nIndex, IK3_REST );
@@ -1682,10 +1653,6 @@ void CWndGuildHouseBid::OnDraw( C2DRender* p2DRender )
 
 		DWORD dwDts = g_tmCurrent - m_dwWaitTime;
 
-//		CRect rect = pWndBtnOK->GetWindowRect();
-//		CString str;
-//		str.Format( "%d Sec...", dwDts / 1000 );
-//		p2DRender->TextOut( rect.left + 2, rect.bottom - 2, str, 0xffff0000 );
 
 		if( dwDts > 5000 ) // If waiting for the result response from the server and 5 seconds have passed 
 		{
@@ -1736,8 +1703,6 @@ BOOL CWndGuildHouseBid::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			penya = _atoi64( str1.GetString() );
 			penrin = _atoi64( str2.GetString() );
 
-		//	sscanf( str1.GetBuffer(0), "%d", &penya );
-		//	sscanf( str2.GetBuffer(0), "%d", &penrin );
 
 			if( penya < 0 || penrin < 0 )
 			{
@@ -1763,16 +1728,6 @@ BOOL CWndGuildHouseBid::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 				break;
 			}
 
-//			if( penrin > 0 )
-//			{
-//				CString temp;
-//				temp.Format( " (%d penrin, %d penya) Are you sure? ", penrin, penya );
-//				if( AfxMessageBox( (LPCTSTR)temp, MB_OKCANCEL ) == IDCANCEL )
-//				{
-//					ResetInputMoneyWindows( );
-//					break;
-//				}
-//			}
 									
 			g_DPlay.SendReqGuildHouseTenderJoin( kData._id, (int)penrin, (int)penya );
 
@@ -1963,8 +1918,6 @@ void CWndGuildHouseBid::RefreshWnd_HouseInfo( )
 			{
 				static char * unknown_guild = "unknown guild";
 				szGuildName = unknown_guild;
-			//	pWndGuildList->AddString( "unknown guild" );
-			//	continue;
 			}
 			else
 			{
@@ -1989,7 +1942,6 @@ void CWndGuildHouseBid::RefreshWnd_HouseInfo( )
 
 	str.Empty();
 	str.Format( "%d", kData._nBidMinPenya );
-//	MakeMoneyStyle( str );
 	pWndPenya->SetTitle( str );
 
 	//Reset input field

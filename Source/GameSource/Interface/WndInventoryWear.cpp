@@ -625,41 +625,16 @@ bool CWndInventoryWear::IsValidShortCutInfo( LPSHORTCUT pShortcut )
 //---------------------------------------------------------------------------------------------
 BOOL CWndInventoryWear::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
-	//if( false == IsValidShortCutInfo( pShortcut ) )
-	//	return FALSE;
 
-	//if( IsOpenTradeWindows() )
-	//	return FALSE;
 
-	//if( IsOpenRepairWindows() )
-	//	return FALSE;
 
 	///// Let's think about whether this could cause any errors
 	///// Let's check whether the inventory can be closed while holding an item
-	//CWndBase* pWndInventoryItem( static_cast<CWndInventoryItem*>( g_WndMng.GetWndBase( APP_INVENTORY_ITEM ) ) ); 
-	//FLERROR_ASSERT_LOG_RETURN( pWndInventoryItem, FALSE, _T("[>Window Inventory (Costume)] >The item inventory (item) window is not open. Cannot equip") );
 
-	//FLItemElem* pItemElem( (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId ) );
-	//FLERROR_ASSERT_LOG_RETURN( pItemElem, FALSE, _T("[>Window Inventory (Costume)] >The item pointer is invalid. Cannot equip") );
 
-	//PT_ITEM_SPEC pItemSpec( pItemElem->GetProp() );
-	//FLERROR_ASSERT_LOG_RETURN( pItemElem, FALSE, _T("[>Window Inventory (Costume)] >The item property pointer is invalid. Cannot equip") );
 
-	//if( NULL_ID == pItemSpec->dwParts )
-	//	return false;
 	//
-	//if( pItemElem->IsUseBindState() )
-	//{
 	//	SAFE_DELETE(g_WndMng.m_pWndEquipBindConfirm)
-	//	g_WndMng.m_pWndEquipBindConfirm = new CWndEquipBindConfirm(CWndEquipBindConfirm::EQUIP_DRAG_AND_DROP);
-	//	if( g_WndMng.m_pWndEquipBindConfirm )
-	//	{
-	//		g_WndMng.m_pWndEquipBindConfirm->SetInformation(pItemElem);
-	//		g_WndMng.m_pWndEquipBindConfirm->Initialize(NULL);
-	//	}
-	//}
-	//else
-	//	g_DPlay.SendDoEquip( pItemElem );
 
 	return CWndBase::OnDropIcon( pShortcut, point );
 }

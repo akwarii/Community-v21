@@ -20,7 +20,6 @@ LPDIRECT3DVERTEXDECLARATION9 g_pSkinVertexDeclaration;
 LPDIRECT3DVERTEXDECLARATION9 g_pShadowVertexDeclaration;
 LPDIRECT3DVERTEXSHADER9 g_pSkiningVS;
 LPDIRECT3DVERTEXSHADER9 g_pShadowVS;
-//DWORD	g_dwSkiningVS = 0xFFFFFFFF;
 
 D3DXMATRIX	g_mReflect = D3DXMATRIX(  0.50f, 0.00f, 0.00f, 0.00f,
 									  0.00f,-0.50f, 0.00f, 0.00f,
@@ -349,8 +348,6 @@ void	CObject3D :: Init( void )
 {
 	m_pGroup	  = &m_Group[0];
 	memset( m_Group, 0, sizeof(m_Group) );
-//	m_pObject	  = NULL;
-//	_mUpdate	  = NULL;
 	m_pmExternBone = m_pmExternBoneInv = NULL;
 	m_pBaseBone	   = NULL;
 	m_pBaseBoneInv = NULL;
@@ -359,7 +356,6 @@ void	CObject3D :: Init( void )
 	m_CollObject.m_Type = GMT_ERROR;
 	m_nID = 0;
 	m_nHavePhysique = FALSE;
-//	m_nMaxObject = 0;
 	m_nMaxBone = 0;
 	m_bSendVS = 0;
 	m_bLOD = 0;
@@ -613,7 +609,6 @@ HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFF
 	UNREFERENCED_PARAMETER( pObject );		UNREFERENCED_PARAMETER( ppd3d_VB );	UNREFERENCED_PARAMETER( pool );
 	return S_OK;
 #else
-//	pool = D3DPOOL_MANAGED;
 	
 	HRESULT		hr;
 	int			nVertexSize;
@@ -788,7 +783,6 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 	char szName[MAX_PATH] = { 0, };
 	FLStrcpy( m_szFileName, _countof( m_szFileName ), szFileName );
 	FLStrLowercase( m_szFileName, _countof( m_szFileName ) );
-//	strcpy( szName, GetFileName(szFileName) );
 	GetFileName( szFileName, szName, _countof( szName ) );
 
 	TCHAR buff[MAX_PATH] = { 0, };
@@ -897,7 +891,6 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 		
 		GMOBJECT	*pObject;
 		int		nParentIdx;
-		//BOOL	bAnimate = FALSE;
 		int		nType;
 		//------  Geometry Object
 		for( int j = 0; j < pGroup->m_nMaxObject; j ++ )
@@ -1007,7 +1000,6 @@ int		CObject3D :: LoadObject( LPCTSTR szFileName )
 		}
 	} // LOD_GROUP
 	// expand into 8 vectors using the bounding box vMin, vMax values
-//	SetBB( m_vBBVList, m_vBBMin, m_vBBMax );
 
 	// create the matrix list for updates. - created if there is at least one normal-type object.
 	if( bNormalObj == TRUE )
@@ -1156,7 +1148,6 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 		pObject->m_pVertexList	= new D3DXVECTOR3[ pObject->m_nMaxVertexList ];
 		SKINVERTEX *pVB			= new SKINVERTEX[ pObject->m_nMaxVB ];	// Indexed Vertex buffer -
 		pObject->m_pVB = pVB;
-//		pObject->_pVB			= new SKINVERTEX[ pObject->m_nMaxVB ];
 	} else
 	{
 		pObject->m_pVertexList	= new D3DXVECTOR3[ pObject->m_nMaxVertexList ];
@@ -1195,7 +1186,6 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 	char			szBitmap[256];
 	int				nLen;
 	
-//nt				nIdx = 0;
 	int				bIsMaterial;
 #if	!defined(__WORLDSERVER)
 	MATERIAL		*mMaterialAry[16] = { 0 };
@@ -1206,8 +1196,6 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 	if( bIsMaterial )
 	{
 		
-		//mem_set( mMaterialAry, 0, sizeof(mMaterialAry) );
-//		for( i = 0; i < 16; i ++ )	mMaterialAry[i] = NULL;
 		
 		file->Read( &pObject->m_nMaxMaterial, 4, 1 );				// read the number of materials used
 
@@ -1283,7 +1271,6 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 					{
 						char	szTexture[MAX_PATH], szFileExt[MAX_PATH];
 						char	strFileName[64];
-						//char*	strFileName = mMaterialAry[ pObject->m_pMtrlBlk[i].m_nTextureID ]->strBitMapFileName;
 						FLStrcpy( strFileName, _countof( strFileName ), mMaterialAry[ pObject->m_pMtrlBlk[i].m_nTextureID ]->strBitMapFileName );		
 					
 						::GetFileTitle( strFileName, szTexture, _countof( strFileName ) );
@@ -1307,7 +1294,6 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 						char	szTexture[MAX_PATH], szFileExt[MAX_PATH];
 						char	strFileName[64];
 						FLStrcpy( strFileName, _countof( strFileName ), mMaterialAry[ pObject->m_pMtrlBlk[i].m_nTextureID ]->strBitMapFileName );		
-					//	char*	strFileName		= mMaterialAry[ pObject->m_pMtrlBlk[i].m_nTextureID ]->strBitMapFileName;
 						
 						::GetFileTitle( strFileName, szTexture, _countof( strFileName ) );
 						lstrcat( szTexture, "-s." );
@@ -1340,13 +1326,8 @@ int		CObject3D::LoadGMObject( CResFile *file, GMOBJECT *pObject )
 					
 			#endif //__YENV
 				}
-//				if( (pObject->m_pMtrlBlk[i].m_nReflect & 0xfffffffe) == 0 )	// if there is no value in anything except the last 1 bit, it may be an old version.
-//				{
 //					// convert in this case.
-//					if( pObject->m_pMtrlBlk[i].m_n2Side )			pObject->m_pMtrlBlk[i].m_nReflect |= XE_2SIDE;
-//					if( pObject->m_pMtrlBlk[i].m_nOpacity )			pObject->m_pMtrlBlk[i].m_nReflect |= XE_OPACITY;
 //					// XE_REFLECT already has its value in m_nReflect, so no need to set it separately.
-//				}
 
 
 			}
@@ -1449,7 +1430,6 @@ int		CObject3D::SaveTMAni( FILE *fp, GMOBJECT *pObject )
 	return SUCCESS;
 }
 
-//static int	_nSlideCnt = 0;
 
 //
 // find the triangle intersecting the Line and calculate the Slide vector.
@@ -1465,7 +1445,6 @@ int		CObject3D::SlideVectorXZ( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 	D3DXMATRIX	mTM, mInv;
 	int		nMaxFace;
 	GMOBJECT* pObject = &m_CollObject;		// collision check using the collision mesh.
-//	GMOBJECT* pObject = m_Group[0].m_pObject;
 	NORMALVERTEX *pVB;
 	WORD		*pIB;
 	int		j;
@@ -1510,7 +1489,6 @@ int		CObject3D::SlideVectorXZ( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 			v3 = &pVB[ *pIB++ ].position;
 
 //			FLOAT fU, fV;
-//			bRet = D3DXIntersectTri( v1, v2, v3, &vInvPos, &vInvDir, &fU, &fV, &fDist );
 			bRet = IsTouchRayTri( v1, v2, v3, &vInvPos, &vInvDir, &fDist );
 
 			if( bRet && fDist >= 0.0f )	// do not check back-facing faces.
@@ -1540,8 +1518,6 @@ int		CObject3D::SlideVectorXZ( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 					// Now vIntersect and vN are ready in world coordinates.
 					vTemp = vEnd - vIntersect;		// intersection point - line end vector, called V
 					CalcSlideVec( &vTemp, vTemp, vN );
-//					vTemp += vIntersect;
-//					*pOut = vTemp - vPos;
 					*pOut = vTemp;
 
 					vTemp += vPos;
@@ -1549,13 +1525,11 @@ int		CObject3D::SlideVectorXZ( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 					if( ++nSlideCnt < 3 )  // prevent infinite recursion
 						SlideVectorXZ( pOut, vPos, vTemp, mWorld, bCollObj, nSlideCnt );		// why is the start point vPos here -.-;;;
 					
-//					nSlideCnt = 0;
 					return 1;
 				}
 			}
 		}
 	}
-//	_nSlideCnt = 0;
 	return 0;
 }
 
@@ -1627,7 +1601,6 @@ int		CObject3D::SlideVectorXZ2( D3DXVECTOR3 *pOut, D3DXVECTOR3 *pIntersect, cons
 					{
 						// found a triangle touching the Line.
 						
-	//					fDist *= 0.5f;
 						if(fDist < 0.0f)
 							vIntersect = vPos - fDist * vDir;	// calculate the intersection point.
 						else 
@@ -1779,19 +1752,16 @@ int		CObject3D::SlideVectorUnder( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, co
 	D3DXMATRIX	mTM, mInv;
 	int		nMaxFace;
 	GMOBJECT* pObject = &m_CollObject;
-//	GMOBJECT* pObject = m_Group[0].m_pObject;
 	NORMALVERTEX *pVB;
 	WORD		*pIB;
 	int		j;
 	FLOAT	fDist;
 	BOOL	bRet;
 
-//	if( _mUpdate == NULL )		return FAIL;
 
 	if( pObject->m_Type == GMT_ERROR )
 		return 0;
 
-//	for( i = 0; i < nMaxObj; i++ )
 	{
 		if( pObject->m_Type == GMT_SKIN )	
 			FLERROR_LOG( PROGRAM_NAME, _T( "SlideVectorUnder: skin object found. Error %s" ), m_szFileName );
@@ -1801,7 +1771,6 @@ int		CObject3D::SlideVectorUnder( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, co
 		pVB = (NORMALVERTEX*)(pObject->m_pVB);
 		pObject++;
 		mTM = mWorld;		// the tool does not use LocalTM.
-//		mTM = m_Group[0].m_pObject[0].m_mLocalTM * mWorld;
 
 		D3DXMatrixInverse( &mInv, NULL, &mTM );
 		D3DXVec3TransformCoord( &vInvPos, &vPos, &mInv );	// transform the Line start point to Geometry space
@@ -1947,7 +1916,6 @@ D3DXVECTOR3 *GetLastPickTri( void )
 #endif // __CLIENT
 
 // the capacity is large because skin objects need to recalculate bone-transformed vertices, and those transformed vertices go into vPool.
-//static D3DXVECTOR3	_vPool[4096];
 static D3DXVECTOR3	_vPool[5120];		//Basilisk 
 
 //sun: 13, housing system
@@ -2243,7 +2211,6 @@ D3DXVECTOR3 *CObject3D::IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DX
 			mInv._41 = 0;	mInv._42 = 0;	mInv._43 = 0;	// vRayDir has only a direction vector, so remove the position.
 			D3DXVec3TransformCoord( &vInvRayDir, &vRayDir, &mInv );
 			int *pPhysique = pObj->m_pPhysiqueVertex;
-//			D3DXVECTOR3	*pVList = pObj->m_pVertexList;
 			pIB	= pObj->m_pIB;
 			pIIB = pObj->m_pIIB;
 			pVB = (SKINVERTEX *)pObj->m_pVB;
@@ -2267,7 +2234,6 @@ D3DXVECTOR3 *CObject3D::IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DX
 			for( j = 0; j < nMax; j ++ )
 			{
 				nVIdx = *pIIB++;
-//				D3DXVec3TransformCoord( v4, &pVList[nVIdx], &pBone[ pPhysique[nVIdx] ] );
 				matIdx = pPhysique[ nVIdx ];	// 2link is ignored and only one of them is used, so the calculation may not be exact.
 				mTM = pBoneInv[ matIdx ] * pBone[ matIdx ];
 				D3DXVec3TransformCoord( v4, &pVB[j].position, &mTM );
@@ -2373,19 +2339,16 @@ void	CObject3D::LoadTextureEx( int nNumEx, GMOBJECT *pObj, MATERIAL *pmMaterial[
 	char	szNum[16];
 	D3DMATERIAL9	mMaterial = { 0 };
 
-	//memset( &mMaterial, 0, sizeof(mMaterial) );
 
 	// load the extended texture by appending -et to the texture in use.
 	for( i = 0; i < pObj->m_nMaxMaterial; i ++ )
 	{
 		if( IsEmpty( pObj->m_MaterialAry[i].strBitMapFileName ) )	continue;
 		FLStrcpy( szTexture, _countof( szTexture ), pObj->m_MaterialAry[i].strBitMapFileName );		// mvr_bang.dds
-//		strcpy( szTexture, ::GetFileTitle( pObj->m_MaterialAry[i].strBitMapFileName ) );	// mvr_bang
 		GetFileTitle( pObj->m_MaterialAry[i].strBitMapFileName, szTexture, _countof( szTexture ) );	// mvr_bang
 		FLStrcat( szTexture, _countof( szTexture ), "-et" );		// append -et.  mvr_bang-et.
 		FLSPrintf( szNum, _countof( szNum ), "%02d.", nNumEx );	
 		FLStrcat( szTexture, _countof( szTexture ), szNum );			// -et01 ~ 07
-//		strcat( szTexture, ::GetFileExt( pObj->m_MaterialAry[i].strBitMapFileName ) );		// mvr_bang-et.dds
 		GetFileExt( pObj->m_MaterialAry[i].strBitMapFileName, szFileExt, _countof( szFileExt ) );	// mvr_bang-et.dds
 		FLStrcat( szTexture, _countof( szTexture ), szFileExt );
 
@@ -2417,11 +2380,9 @@ void	CObject3D::SetTextureEx( GMOBJECT *pObj, int nNumEx )
 	}
 	pTextureEx = pObj->m_pMtrlBlkTexture + (pObj->m_nMaxMtrlBlk * nNumEx);		// extension pointer.
 	
-//	if( bUse )
 	if( 1 )
 	{
 		MATERIAL	*mMaterial[16] = { 0 };
-		//mem_set( mMaterial, 0, sizeof(mMaterial) );
 		
 		if( pTextureEx[0] == NULL )		// the extended texture has never been loaded.
 		{
@@ -2526,8 +2487,6 @@ void	CObject3D::Animate( FLOAT fFrameCurrent, int nNextFrame )
 
 				if( pObj->m_nParentIdx != -1 )
 					mUpdate[i] *= mParent[ pObj->m_nParentIdx ];
-//				else
-//					mUpdate[i] *= *mCenter;		// the root is multiplied with center first.
 					
 			} else
 			// when this object has no frames
@@ -2536,7 +2495,6 @@ void	CObject3D::Animate( FLOAT fFrameCurrent, int nNextFrame )
 					mUpdate[i] = pObj->m_mLocalTM * mParent[ pObj->m_nParentIdx ];
 				else
 					mUpdate[i] = pObj->m_mLocalTM;					// if there is no parent, it is the root.
-//					mUpdate[i] = pObj->m_mLocalTM * *mCenter;		// if there is no parent, it is the root. the root is multiplied with center first.
 			}
 		} else
 		// when there are no frames.
@@ -2545,7 +2503,6 @@ void	CObject3D::Animate( FLOAT fFrameCurrent, int nNextFrame )
 				mUpdate[i] = pObj->m_mLocalTM * mParent[ pObj->m_nParentIdx ];
 			else
 				mUpdate[i] = pObj->m_mLocalTM;		// if there is no parent, it is the root. 
-//				mUpdate[i] = pObj->m_mLocalTM * *mCenter;		// if there is no parent, it is the root. the root is multiplied with center first.
 		}
 
 		// mUpdate[i]  final WorldTM
@@ -2617,7 +2574,6 @@ HRESULT		CObject3D::SetVertexBuffer( GMOBJECT * /*pObj*/ )
 //
 HRESULT CObject3D::SendVertexBuffer( GMOBJECT *pObj, LPDIRECT3DVERTEXBUFFER9 pd3d_VB )
 {
-//	LPDIRECT3DDEVICE9 pd3dDevice = m_pd3dDevice;
 	HRESULT	hr;
 	VOID*	pVertices;
 	int		nMax;
@@ -2645,7 +2601,6 @@ HRESULT CObject3D::SendVertexBuffer( GMOBJECT *pObj, LPDIRECT3DVERTEXBUFFER9 pd3
 //
 HRESULT CObject3D::SendIndexBuffer( GMOBJECT *pObj )
 {
-//	LPDIRECT3DDEVICE9 pd3dDevice = m_pd3dDevice;
 	VOID*	pVertices;
 	int		nMax;
 
@@ -2667,27 +2622,16 @@ void CObject3D::SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFact
 	// set
 	if( pBlock->m_dwEffect & XE_2SIDE )
 		m_pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
-	//m_pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
 
 	if( m_nNoEffect == 1 )	return;
 	
 	if( dwBlendFactor != 0xff000000 ) // 
-	//if( nBlendFactor < 255 ) // 
 	{
 		if( m_nNoEffect )	return;
 		DWORD dwBlendF =  dwBlendFactor;
-		//m_pd3dDevice->SetRenderState( D3DRS_ALPHAREF, 0 );
-		//m_pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL );		// exclude a specific alpha key value.
-		//m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
-		//m_pd3dDevice->SetRenderState( D3DRS_ALPHAREF,        0xb0 );
-		//pd3dDevice->SetRenderState( D3DRS_SRCBLEND, D3DBLEND_SRCALPHA  );
-		//pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
-		//m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( nBlendF, 0, 0, 0) );
 		m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, dwBlendF );
 		m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 		m_pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, TRUE );
-		//pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TFACTOR );
-		//pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1 );
 		m_pd3dDevice->SetRenderState( D3DRS_ALPHAREF, 0 );
 		m_pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL );		// exclude a specific alpha key value.
 		
@@ -2700,10 +2644,6 @@ void CObject3D::SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFact
 	{
 		m_pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, TRUE );
 		m_pd3dDevice->SetRenderState( D3DRS_ALPHAREF,        0xb0 );
-		//m_pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_ALWAYS   );		
-		//m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE );
-		//m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
-		//m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
 		m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1 );
 		m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
 		if( m_nNoEffect )	return;
@@ -2744,9 +2684,6 @@ void CObject3D::SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFact
 	    
 		m_pd3dDevice->SetTexture( 0, m_pMteData->_pTex[0] );
 
-//		m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_MODULATE );
-//		m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
-//		m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG2, D3DTA_TFACTOR  );
 
 		m_pd3dDevice->SetTexture( 1, m_pMteData->_pTex[1] );
 
@@ -2794,8 +2731,6 @@ void CObject3D::SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFact
         m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 
 		//D3DRS_ALPHATESTENABLE must be turned off to expect the blending effect.
-//		m_pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, FALSE );
-//		m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 
 		m_pd3dDevice->SetTransform( D3DTS_TEXTURE1, &g_mReflect );
 		extern LPDIRECT3DTEXTURE9 g_pReflectMap;
@@ -2811,8 +2746,6 @@ void CObject3D::SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFact
 		g_mReflect._41 += 0.004f;
 		g_mReflect._42 += 0.004f;
 
-//		g_mReflect._41 = 1.0f / xRandomF( 10.0f );
-//		g_mReflect._42 = 1.0f / xRandomF( 10.0f );;
 
 		if( g_mReflect._41 > 1.0f )
 			g_mReflect._41 = 0.0f;
@@ -2859,14 +2792,11 @@ void CObject3D::SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFact
 	if( (pBlock->m_dwEffect & XE_HIGHLIGHT_OBJ ) || (nEffect & XE_HIGHLIGHT_OBJ) ) 
 	{
 		if( m_nNoEffect )	return;
-//		m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE ); 
 		m_pd3dDevice->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_DESTCOLOR ); 
 		m_pd3dDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ZERO ); 
 		m_pd3dDevice->SetRenderState(D3DRS_BLENDOP, D3DBLENDOP_ADD); 
 	}
 	
-//	m_pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE);
-//	m_pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 
 }
 
@@ -2880,7 +2810,6 @@ void CObject3D::ResetState( MATERIAL_BLOCK* pBlock,  int nEffect, DWORD dwBlendF
 		m_pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
 	if( m_nNoEffect == 1 )	return;
 	
-	//if( nBlendFactor == 255 )
 	if( dwBlendFactor == 0xff000000 )
 	{
 		m_pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, FALSE );
@@ -2896,8 +2825,6 @@ void CObject3D::ResetState( MATERIAL_BLOCK* pBlock,  int nEffect, DWORD dwBlendF
 		m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 255, 0, 0, 0) );
 		m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
 		
-		//m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TFACTOR );
-		//m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1 );
 	}
 	
 	if( 0 ) //pBlock->m_nOpacity )
@@ -2916,8 +2843,6 @@ void CObject3D::ResetState( MATERIAL_BLOCK* pBlock,  int nEffect, DWORD dwBlendF
 			m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 255, 0, 0, 0) );
 			m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
 			
-			//m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TFACTOR );
-			//m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1 );
 		}
 	} else
 	if( (pBlock->m_dwEffect & XE_REFLECT) || (nEffect & XE_REFLECT) )
@@ -3024,9 +2949,7 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 
 		}
 	}
-//	pd3dDevice->SetVertexShader( D3DFVF_SKINVERTEX );
 	pd3dDevice->SetVertexDeclaration( g_pSkinVertexDeclaration );
-//	return;
 #ifndef __YENV	
 	HRESULT hr = pd3dDevice->SetVertexShader( g_pSkiningVS );
 #endif //__YENV
@@ -3110,12 +3033,9 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 #ifdef	__YENV		
 		if( g_Option.m_bSpecBump )
 		{
-			//if( pNoSpecTexture )
 				g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexSpecular, pNoSpecTexture );
 				g_Neuz.m_pEffect->SetTexture( "Tex_EnvironmentMap", g_Neuz.m_pEnvTex );
 				
-				//else
-			//	g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexSpecular, *pBlkTexture );
 		}
 #endif //__YENV			
 
@@ -3132,10 +3052,8 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 	#endif //__YENV_WITHOUT_BUMP
 			{
 				if( dwBlendFactor != 0xff000000 )
-				//	g_Neuz.m_pEffect->Pass(5);
 					g_Neuz.m_pEffect->BeginPass( 5 );
 				else
-				//	g_Neuz.m_pEffect->Pass(4);
 					g_Neuz.m_pEffect->BeginPass( 4 );
 					
 				D3DXMATRIX mWorld2 = *mWorld;
@@ -3147,7 +3065,6 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 				
 				if( m_nNoTexture )
 				{
-				//	g_Neuz.m_pEffect->Pass(3);
 					g_Neuz.m_pEffect->BeginPass( 3 );
 					g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexDiffuse, NULL );
 			#ifndef __YENV_WITHOUT_BUMP			
@@ -3169,7 +3086,6 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 					
 					// set light direction
 
-//					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &D3DXVECTOR4( 0.0f, -1.0f, 0.0f, 1.0f) );
 					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &v );
 					
 					// fog
@@ -3205,7 +3121,6 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 			else
 			{
 				g_Neuz.m_pEffect->BeginPass( 3 );
-			//	g_Neuz.m_pEffect->Pass(3);
 
 				D3DXMATRIX mWorld2 = *mWorld;
 				D3DXMATRIX m;
@@ -3276,7 +3191,6 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 	}
 
 	// for things using vertex shaders, fog must be turned off to render properly.
-//	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, s_bFog );
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetVertexDeclaration( NULL );
 	
@@ -3297,9 +3211,7 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 {
 	MATERIAL_BLOCK	*pBlock;
 	int		nMaxMtrl, nMaxVB;
-//	int		i;
 //	D3DXMATRIX	m1;
-//	D3DXMATRIX *mUpdate = _mUpdate;
 	pd3dDevice->SetVertexShader( NULL );
 
 	pd3dDevice->SetVertexDeclaration( NULL );
@@ -3347,7 +3259,6 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 	
 	pd3dDevice->SetIndices( pObj->m_pd3d_IB );
 	
-//	m1 = mUpdate[i] * mWorld;		// it seems fine for mUpdate to arrive already multiplied by mWorld.
 	pd3dDevice->SetTransform( D3DTS_WORLD, mWorld );
 
 	pBlock   = pObj->m_pMtrlBlk;
@@ -3394,7 +3305,6 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 			pNoSpecTexture = pObj->m_pNoSpecTexture[0];
 			pNormalTexture = pObj->m_pNormalTexture[0];
 			
-			//if( pNoSpecTexture )
 			g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexSpecular, pNoSpecTexture );
 #ifdef __YENV
 			g_Neuz.m_pEffect->SetTexture( "Tex_EnvironmentMap", g_Neuz.m_pEnvTex );
@@ -3441,7 +3351,6 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 					DWORD dwColor = CWorld::GetDiffuseColor();
 					pd3dDevice->SetRenderState( D3DRS_FOGCOLOR,  dwColor );//CWorld::m_dwBgColor ) ;//CWorld::m_dwBgColor );
 					
-					//g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, &D3DXVECTOR4( 1.0f, 0.0f, 0.0f, 0.0f) );	
 					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );	
 					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );
 					
@@ -3455,17 +3364,14 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 					// the vertex shader must support 1.1 and the pixel shader must be 2.0 or higher...
 					if( nEffect & XE_NOBUMP )
 						g_Neuz.m_pEffect->BeginPass(0);		
-					//	g_Neuz.m_pEffect->Pass(0);		
 					else				
 		#ifdef __YENV_WITHOUT_BUMP
 					if( pNoSpecTexture && g_Option.m_bSpecBump  )
 					{
 						if( nBlendFactor != 0xff000000 )
 							g_Neuz.m_pEffect->BeginPass(2);
-						//	g_Neuz.m_pEffect->Pass(2);
 						else
 							g_Neuz.m_pEffect->BeginPass(1);
-						//	g_Neuz.m_pEffect->Pass(1);					
 
 						m_pd3dDevice->SetVertexDeclaration( m_pNormalDecl );
 					}
@@ -3476,10 +3382,8 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 					{
 						if( nBlendFactor != 0xff000000 )
 							g_Neuz.m_pEffect->BeginPass(2);
-						//	g_Neuz.m_pEffect->Pass(2);
 						else
 							g_Neuz.m_pEffect->BeginPass(1);
-						//	g_Neuz.m_pEffect->Pass(1);
 						
 						// normal map
 						g_Neuz.m_pEffect->SetTexture( g_Neuz.m_hTexBump, pNormalTexture );				
@@ -3489,7 +3393,6 @@ void	CObject3D::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, cons
 					}
 					else
 						g_Neuz.m_pEffect->BeginPass(0);
-					//	g_Neuz.m_pEffect->Pass(0);		
 		#endif //__YENV_WITHOUT_BUMP
 				}
 
@@ -3573,28 +3476,13 @@ void	CObject3D::SetShader( const D3DXMATRIX *mWorld )
 	D3DXMATRIX	mView, mProj;
 	D3DXMATRIX	mViewProj, mViewProjTranspose, mInvWorld;
 	
-	//		static D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 100.0f );
 	D3DXVECTOR4 vLight = s_vLight;
-//	D3DXVECTOR4 vLight( 0.0f, 0.0f, 1.0f, 0.0f );
-//	D3DXVECTOR4 vEyePos( 0.0f, 1.0f, -5.0f, 0.0f );
-//	D3DXVec4Normalize( &vLight, &vLight );
-	//	FLOAT       fDiffuse[] = { 1.00f, 1.00f, 0.00f, 0.00f };
-	//	FLOAT       fAmbient[] = { 0.25f, 0.25f, 0.25f, 0.25f };
-//	static FLOAT       fDiffuse[] = { 1.00f, 1.00f, 1.00f, 1.00f };
-	//		static FLOAT       fDiffuse[] = { 1.00f, 1.00f, 1.00f, 1.00f };
-//	static FLOAT       fAmbient[] = { 1.00f, 1.00f, 1.00f, 1.00f };
-//	static FLOAT       fSpecular[] ={ 1.00f, 1.00f, 1.00f, 128.00f };
-//	static FLOAT       fLightCol[] ={ 1.00f, 1.00f, 1.00f, 1.00f };
-//	m_pd3dDevice->GetTransform( D3DTS_VIEW,       &mView );
-//	m_pd3dDevice->GetTransform( D3DTS_PROJECTION, &mProj );
-//	mViewProj = *mWorld * mView * mProj;
 	mViewProj = *mWorld * s_mView * s_mProj;
 	D3DXMatrixTranspose( &mViewProjTranspose, &mViewProj );
 	D3DXMatrixTranspose( &mWorldTranspose, mWorld );
 	
 	D3DXMatrixInverse( &mInvWorld, NULL, mWorld );
 	D3DXVec4Transform( &vLight, &vLight, &mInvWorld );
-//	D3DXVec4Transform( &vEyePos, &vEyePos, &mInvWorld );
 	D3DXVec4Normalize( &vLight, &vLight );
 	
 #ifdef __YENV	
@@ -3619,14 +3507,9 @@ void	CObject3D::SetShader( const D3DXMATRIX *mWorld )
 	*/
 #else //__YENV
 	m_pd3dDevice->SetVertexShaderConstantF( 84, (float*)&mViewProjTranspose, 4 );
-	//		m_pd3dDevice->SetVertexShaderConstantF( 88, (float*)&mWorldTranspose, 4 );
-//	m_pd3dDevice->SetVertexShaderConstantF( 88, (float*)&vEyePos,  1 );
-//	m_pd3dDevice->SetVertexShaderConstantF( 89, (float*)&fSpecular, 1 );
-//	m_pd3dDevice->SetVertexShaderConstantF( 90, (float*)&fLightCol, 1 );
 	m_pd3dDevice->SetVertexShaderConstantF( 92, (float*)&vLight,   1 );
 	m_pd3dDevice->SetVertexShaderConstantF( 93, (float*)&s_fDiffuse, 1 );
 	m_pd3dDevice->SetVertexShaderConstantF( 94, (float*)&s_fAmbient, 1 );
-	//		m_pd3dDevice->SetVertexShaderConstant( 95, &vConst, 1 );
 #endif //__YENV
 
 }
@@ -3642,7 +3525,6 @@ void	CObject3D::Render( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER9 *p
 	D3DXMATRIX	m1;
 	D3DXMATRIX	*pBone = NULL;
 
-//	m_tmCreate = g_tmCurrent;	// if it has been rendered even once, it must be regarded as still in use.
 
 	// if there is an animation or an externally specified skeleton, Animate must run.
 	if( m_pGroup->_mUpdate )		// if there is maxframe, Animate must run whether the bones are external or built-in.
@@ -3858,7 +3740,6 @@ HRESULT CObject3D::ExtractBuffers( int nType, LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB,
 			memcpy( pObj->m_pVB, pVB_BUMP, sizeof(SKINVERTEX_BUMP) * pObj->m_nMaxVB );
 
 			pObj->m_nVertexSize = sizeof(SKINVERTEX_BUMP);		
-			//SendVertexBuffer( pObj, *ppd3d_VB );
 
 
 			SAFE_DELETE_ARRAY( pVB_BUMP );
@@ -3977,7 +3858,6 @@ HRESULT CObject3D::ExtractBuffers( int nType, LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB,
 			memcpy( pObj->m_pVB, pVB_BUMP, sizeof(NORMALVERTEX_BUMP) * pObj->m_nMaxVB );
 
 			pObj->m_nVertexSize = sizeof(NORMALVERTEX_BUMP);		
-			//SendVertexBuffer( pObj, pObj->m_pd3d_VB );
 
 
 			SAFE_DELETE_ARRAY( pVB_BUMP );

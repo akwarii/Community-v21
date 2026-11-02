@@ -162,177 +162,45 @@ void CWndCommItemCtrl::OnMouseWndSurface( CPoint point )
 			str += strEnter;
 
 			// It was agreed with planning to show only the usage in the tooltip
-//			if( pItemProp->dwID == ITEM_INDEX( 10430, II_SYS_SYS_SCR_BLESSING ) )
-//			{
-//				strTemp.Format( prj.GetText( TID_GAME_COND_USE ) );	// Duration : 
-//				str += strTemp;
-//			}
-//			else if( pItemProp->dwID == ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) || pItemProp->dwID == ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING )
 //				|| pItemProp->dwID == ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING )
 //				|| pItemProp->dwID == ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 )		//sun: 9,10th Refining __ULTIMATE
 ////sun: 11, Gathering system
 //				|| pItemProp->dwID == ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 )
 //				|| pItemProp->dwID == ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 )
 //			)
-//			{
-//				strTemp.Format( "%s", prj.GetText( TID_GAME_DEMOL_USE ) );
-//				str += strTemp;
-//			}
 //
 //			//sun: 8th Angel summon Neuz, World, Trans
-//			else if( pItemProp->dwItemKind3 == IK3_ANGEL_BUFF )
-//			{
-//				strTemp.Format( "%s", prj.GetText( TID_GAME_TIP_ANGEL_PLAIN ) );
-//				str += strTemp;
-//			}
-//			else if( g_xSpecManager->IsChargeZoneTicket( pItemProp->dwID ) != false )
-//			{
-//				FLItemElem* pTicket	= NULL;
 //
-//				for( DWORD dwObjID = 0; dwObjID < g_pPlayer->m_Inventory.GetMax(); ++dwObjID )
-//				{
-//					pTicket	= g_pPlayer->m_Inventory.GetAtId( dwObjID );
-//					if( pTicket != NULL
 //						&& pTicket->m_dwItemId == pItemProp->dwID
 //						&& pTicket->IsFlag( FLItemElem::expired ) == FALSE
 //						&& pTicket->m_dwKeepTime > 0
 //						)
-//					{
-//						break;
-//					}
-//					else
-//					{
-//						pTicket	= NULL;
-//					}
-//				}
 //				
-//				CString str1, str2;
-//				if( pTicket )
-//				{
-//					time_t t	= pTicket->m_dwKeepTime - time_null();
-//					if( t > 0 )
-//					{
-//						CTimeSpan time( t );
 ////sun: 11, Rental item duration shown in seconds
-//						str1.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(time.GetDays()), time.GetHours(), time.GetMinutes(), time.GetSeconds() );
-//					}
 //
-//					str2	= str1 + prj.GetText( TID_TOOLTIP_PERIOD );
-//					str		+= str2;
-//				}
-//				else
-//				{
 //					//str		= "";
-//				}
-//			}
 ////sun: 9th Succession related Clienet
-//			else if( pItemProp->dwID == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) )
-//			{
 //				//Search for the activated feed pouch.
 //				FLItemElem* ptr;
-//				FLItemElem* pItemElem = NULL;
 //
-//				int nMax = g_pPlayer->m_Inventory.GetMax();
-//				for( int i = 0 ; i < nMax; i++ )
-//				{
-//					ptr	= g_pPlayer->m_Inventory.GetAtId( i );
-//					if( IsUsableItem( ptr ) && ptr->m_dwItemId == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) &&
 //						ptr->m_dwKeepTime > 0 && !ptr->IsFlag( FLItemElem::expired ) )	// Case of an activated feed pouch
-//					{						
-//						pItemElem = ptr;
-//						i = nMax;
-//					}
-//				}
-//				if(pItemElem != NULL)
-//				{
-//					CString strTemp;
 //					//Usage time limit
-//					time_t t = pItemElem->m_dwKeepTime - time_null();
 ////					if( pItemElem->m_dwKeepTime && !pItemElem->IsFlag( FLItemElem::expired ) )
-//					{
-//						if( t > 0 )
-//						{
-//							CTimeSpan ct( t );
 //
-//							if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
-//							{
-//								strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration : 
-//								str += strTemp;
-//								strTemp.Format( " : " );
-//								str += strTemp;
-//							}
 //							
-//							strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// Duration : 
-//							str += strTemp;
-//						}
-//					}
-//				}
-//			}
 ////sun: 11, Gathering system
-//			else if( pItemProp->IsAbsoluteTime() == TRUE )
-//			{
-//				IBuff* pBuff	= g_pPlayer->m_buffs.GetBuff( BUFF_ITEM, (WORD)( pItemProp->dwID ) );
-//				time_t				t = 0;
 //
-//				if( !pBuff )
-//				{
-//					t = 0;
-//				}
-//				else
-//				{
-//					t = (time_t)pBuff->GetLevel() - time_null();
-//					if( t < 0 )  t = 0;
-//				}
 //				
-//				CTimeSpan ts( t );
 //
-//				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
-//				{
-//					strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration : 
-//					str += strTemp;
-//					strTemp.Format( " : " );
-//					str += strTemp;
-//				}
 //				
-//				strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ts.GetDays()), ts.GetHours(), ts.GetMinutes(), ts.GetSeconds() );	// Duration : 
-//				str += strTemp;
-//			}
-//			else
-//			{
 //				//TODO_Misong
-//				long lData;
 //
-//				if( pItemProp->dwCircleTime != NULL_ID )
-//				{
-//					lData = pItemProp->dwCircleTime;
-//				}
-//				else if( pItemProp->dwSkillTime != NULL_ID )
-//				{
-//					lData = (long)(pItemProp->dwSkillTime / 1000.0f);
-//				}
 //
-//				CTimeSpan ct( lData );
-//				strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration : 
-//				str += strTemp;
-//				strTemp.Format( " : " );
-//				str += strTemp;
 //
 //				//gmpbigsun : If the duration is 999999999 or more and there is no other retention time, treat as unlimited
-//				if( pItemProp->dwSkillTime >= 0x3b9ac9ff && 
 //					pItemProp->dwCircleTime == NULL_ID && 
 //					pItemProp->dwAbilityMin == NULL_ID )		
-//				{
-//					strTemp = prj.GetText( TID_GAME_TOOLTIP_PERMANENTTIME_1 ); //"UNLIMITED";
-//					str += strTemp;
-//				}
-//				else
-//				{
-//					strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// Duration : 
-//	  				str += strTemp;
-//				}
-//			}
 //				
-//			str += strEnter;
 			strTemp.Format( prj.GetText( TID_TOOLTIP_USE ), pItemProp->szCommand );	// Purpose :
 			str += strTemp;
 			g_toolTip.PutToolTip( m_dwDraw[i], str, rectHittest, point, 0 );
@@ -574,7 +442,6 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 		{
 			//gmpbigsun( 20111028 ) : Changed to show all buff content as is. #20187
 			bool	bRenderBuff = false;
-			//bRenderBuff = IsRenderBuff( (WORD)pMainProp->dwID );	// Duplicate check removed
 
 			if( bRenderBuff == true )
 			{
@@ -757,7 +624,6 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 					CString strTemp;
 					//Usage time limit
 					time_t t = pItemElem->m_dwKeepTime - time_null();
-//					if( pItemElem->m_dwKeepTime && !pItemElem->IsFlag( FLItemElem::expired ) )
 					{
 						if( t > 0 )
 						{
@@ -794,8 +660,6 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 					string	= str;	
 
 // 
-// 					string	= prj.GetText( TID_TOOLTIP_DATE );
-// 					string.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>( ct.GetDays() ), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );
 				}
 			}
 		}
@@ -816,18 +680,12 @@ void CWndCommItemCtrl::OnDraw( C2DRender* p2DRender )
 
 	CPoint pt( 3, 3 );
 
-//	int		nMaxCount( GetMaxBuff() );
 
 	int		x( NULL );
 	int		nWidth( m_rectClient.Width() );
 
 		// If the visible count is greater than the page line count, adjust the visible count to the page line count 
-	//if( nMax - m_wndScrollBar.GetScrollPos() > m_wndScrollBar.GetScrollPage() )
-	//	nMax = m_wndScrollBar.GetScrollPage() + m_wndScrollBar.GetScrollPos();
-	//if( nMax < m_wndScrollBar.GetScrollPos() )
-	//	nMax = 0;
 	
-	//for( int i = 0; i < m_wndScrollBar.GetScrollPos() && i < nMaxCount; ++i );
 
 	CRect rect( x, pt.y, x + nWidth, pt.y + m_nFontHeight );
 	rect.SetRect( x + 3, pt.y + 6, x + 3 + 32, pt.y + 6 + 32 ); 
@@ -902,7 +760,6 @@ void	CWndCommItemCtrl::InsertRenderBuffList( WORD wRendBuffID )
 	if( bRenderBuff == true )
 	{
 		//gmpbigsun( 20111109 ) : May come in duplicated.
-		//FLERROR_LOG( PROGRAM_NAME, _T( "IsRendBuff[%d]" ), wRendBuffID );
 	}
 	else
 	{
@@ -1187,16 +1044,12 @@ BOOL CWndCommercialElem::IsUpgradeItem( FLItemElem* pItemElem, BOOL bMessage )
 
 	if( pItemElem->m_byItemResist <= SAI79::NO_PROP || SAI79::END_PROP <= pItemElem->m_byItemResist )
 	{
-//		CString str;
-//		str.Format( "%s must have the attribute value applied", pItemElem->GetProp()->szName );
 		g_WndMng.PutString( prj.GetText(TID_GAME_NOTELEMENT), NULL, prj.GetTextColor(TID_GAME_NOTELEMENT) );		
 		return FALSE;
 	}
 
 	if( pItemElem->m_nResistSMItemId != 0 ) // Impossible if the item is already applied
 	{
-//		CString str;
-//		str.Format( "%s is already applied, so it cannot be applied", pItemElem->GetProp()->szName );
 		g_WndMng.PutString( prj.GetText(TID_GAME_ALREADYELEM), NULL, prj.GetTextColor(TID_GAME_ALREADYELEM) );
 		return FALSE;
 	}

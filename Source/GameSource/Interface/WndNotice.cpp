@@ -101,7 +101,6 @@ void CWndInfoNotice::OnInitialUpdate()
 				TCHAR* pChar = new TCHAR[ nLength + 1];
 				file.Read( pChar, nLength );
 				pChar[ nLength ] = 0;
-				//pWndText->SetString( pChar );
 				pWndText->m_string.AddParsingString( pChar );
 				pWndText->ResetString();
 				SAFE_DELETE( pChar );
@@ -119,51 +118,14 @@ void CWndInfoNotice::OnInitialUpdate()
 
 /////////////////////////////////////////////////////////////////////////////////////////
 //  flyingjin :Banner removed
-// 	int nCount = 0;	
 // 	CScript script;
-// 	if( script.Load(MakePath(DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "TexBannerList.inc" )) )
-// 	{
-// 		int nLang;
-// 		nLang = script.GetNumber();
-// 		do 
-// 		{
-// 			if( nLang == g_xFlyffConfig->GetMainLanguage() )
-// 			{
-// 				script.GetToken();
 // 				
-// 				nCount = atoi( script.token );
 // 				
-// 				script.GetToken();				
 // 				
-// 				for( int i=0; i<nCount; i++ )
-// 				{
-// 					CString addStr = script.token;
-// 					m_vecStrBanner.push_back( addStr );
-// 					script.GetToken();
-// 				}
 // 				
-// 				if( nCount <= 0 )
-// 				{
-// 					FLERROR_LOG( PROGRAM_NAME, _T( "The count of TexBannerList.inc is 0" ) );
-// 					return;
-// 				}
 // 				
-// 				break;
-// 			}
-// 			else
-// 				script.GetLastFull();
 // 
-// 			nLang = script.GetNumber();
-// 		} while( script.tok != FINISHED );		
-// 	}
 // 	
-// 	SAFE_DELETE( m_atexPannel );
-// 	if( nCount > 0 )
-// 	{
-// 		m_atexPannel = new IMAGE;
-// 		LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),m_vecStrBanner[xRandom(nCount)] ), m_atexPannel );
-// 		AdjustWndBase();	
-// 	}
 /////////////////////////////////////////////////////////////////////////////////////////	
 } 
 
@@ -173,26 +135,13 @@ void CWndInfoNotice::AfterSkinTexture( LPWORD pDest, CSize size, D3DFORMAT d3dFo
 // 	CPoint pt;
 // 	LPWNDCTRL lpWndCtrl;
 // 	
-// 	CPoint pt2 = m_rectClient.TopLeft() - m_rectWindow.TopLeft();
 // 	
-// 	lpWndCtrl = GetWndCtrl( WIDC_COMMER_BANNER1 );
-// 	pt = lpWndCtrl->rect.TopLeft() + pt2;
 // 	
-// 	if( m_atexPannel ) 
-// 		PaintTexture( pDest, m_atexPannel, pt, size );	
 }
 
 BOOL CWndInfoNotice::Process()
 {
 //  flyingjin : Banner removed
-// 	if( g_tmCurrent > m_dwChangeBannerTime )
-// 	{
-// 		m_dwChangeBannerTime = g_tmCurrent+SEC(10);
-// 		SAFE_DELETE( m_atexPannel );
-// 		m_atexPannel = new IMAGE;
-// 		LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),m_vecStrBanner[xRandom(m_vecStrBanner.size())] ), m_atexPannel );
-// 		AdjustWndBase();	
-// 	}
 // 	
 	return TRUE;
 }
@@ -227,36 +176,13 @@ void CWndInfoNotice::OnLButtonUp( UINT nFlags, CPoint point )
 BOOL CWndInfoNotice::OnSetCursor( CWndBase* pWndBase, UINT nHitTest, UINT message )
 {
 //  flyingjin : Banner removed
-// 	if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
-// 	{
-// 		DWORD dwCursor = 0xffffffff;
 // 
-// 		LPWNDCTRL pCustom = NULL;
-// 		pCustom = GetWndCtrl( WIDC_COMMER_BANNER1 );
-// 		if( PtInRect(&pCustom->rect, GetMousePoint() ) )
-// 		{
-// 			dwCursor = CUR_SELECT; 
-// 		}	
 // 		
-// 		if( dwCursor == 0xffffffff )
-// 			CWndNeuz::OnSetCursor( pWndBase, nHitTest, message );
-// 		else
-// 			SetMouseCursor( dwCursor );
-// 	}
 	return TRUE;
 }
 void CWndInfoNotice::OnLButtonDown( UINT nFlags, CPoint point ) 
 {
 //  flyingjin : Banner removed
-// 	if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
-// 	{
-// 		LPWNDCTRL pCustom = NULL;
-// 		pCustom = GetWndCtrl( WIDC_COMMER_BANNER1 );
-// 		if( PtInRect(&pCustom->rect, point) )
-// 		{
-// 			g_WndMng.ObjectExecutor( SHORTCUT_APPLET, APP_WEBBOX );
-// 		}	
-// 	}
 } 
 BOOL CWndInfoNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
 { 

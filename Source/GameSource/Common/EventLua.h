@@ -241,13 +241,8 @@ public:
 // 		FLFlyffPieceDailyPayment	m_kFlyffPiece;
 // 
 // 	public:
-// 		void	GetDailyKeepConnectEvent();
-// 		void	OnDailyKeepConnection( FLWSUser* pUser, const DWORD dwTick ) const;
 // 
-// 		bool	StartBurningMode( const T_BURNING_MODE & kMode );
-// 		bool	EndBurningMode();
 // 
-// 		void	ProcessCheckBurningMode( const time_t time );
 	//////////////////////////////////////////////////////////////////////////
 
 

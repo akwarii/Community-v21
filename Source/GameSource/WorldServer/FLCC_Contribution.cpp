@@ -52,13 +52,6 @@ IGlobalEndCondition *	FLContribution::GetGlobalEndCondition()
 	if( m_vecGlobalCondition.size() == 0 )
 		return NULL;
 
-	//for( GlobalConditionVec::iterator it = m_vecGlobalCondition.begin(); it != m_vecGlobalCondition.end(); ++it )
-	//{
-	//	IGlobalEndCondition * p = *it;
-	//	const BOOL bRet = p->IsSameInfo( eContributionKind, dwIndexOfKind );
-	//	if( bRet == TRUE )
-	//		return p;
-	//}
 	GlobalConditionVec::iterator it		= m_vecGlobalCondition.begin();
 	IGlobalEndCondition * p = *it;
 	return p;
@@ -90,7 +83,6 @@ void FLContribution::TryRewardAllUser()
 		p->TryReward();
 	}
 
-	//for( g_xWSUserManager.m_users)
 	for( std::map<u_long, CMover*>::const_iterator itUser = prj.m_idPlayerToUserPtr.begin(); itUser != prj.m_idPlayerToUserPtr.end(); ++itUser )
 	{
 		FLWSUser * pUser	= static_cast< FLWSUser * >( itUser->second );
@@ -104,7 +96,6 @@ void FLContribution::TryRewardAllUser()
 			p->TryReward( m_dwID, *pUser );
 		}
 
-		//pUser->AddDefinedText( TID_MMI_COOPERATION_DONATION10 );
 		pUser->AddDefinedText( TID_MMI_COOPERATION_DONATION11 );
 	}
 
@@ -144,7 +135,6 @@ BOOL FLContribution::IsComplete()
 BOOL FLContribution::IsEventPeriod() const
 {
 	const FLTm tmCurr		= DATE_TIMER().GetCurrentTime();
-	//const FLTm tmCurrDate	= FLExtractDate( tmCurr );
 
 	return ( m_tmStartDate <= tmCurr && tmCurr <= m_tmEndDate ) ? TRUE : FALSE;
 }
@@ -154,22 +144,11 @@ BOOL FLContribution::IsExpired() const
 	const FLTm tmCurr		= DATE_TIMER().GetCurrentTime();
 	return ( tmCurr > m_tmEndDate ) ? TRUE : FALSE;
 
-//	const FLTm tmCurr		= DATE_TIMER().GetCurrentTime();
-//	const FLTm tmCurrDate	= FLExtractDate( tmCurr );
 
-//	return ( tmCurrDate > m_tmEndDate ) ? TRUE : FALSE;
 }
 
 //void FLContribution::Query_TryRewardItem()
-//{
 //	T_W2DB_PACKET_TRY_REWARD_ITEM_REQ req;
-//	req.dwContributionID	= m_dwID;
-//	req.tmStart				= m_tmStartDate;
-//	req.tmEnd				= m_tmEndDate;
 //
-//	BEFORESENDDUAL( ar, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_TRY_REWARD_ITEM_REQ, DPID_UNKNOWN, DPID_UNKNOWN );
-//	ar.Write( &req, sizeof( req ) );
-//	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );	
-//}
 
 } /* nsCooperativeContributions */

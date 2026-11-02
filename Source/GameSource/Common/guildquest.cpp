@@ -25,8 +25,6 @@ void CGuildQuestProcessor::Process()
 		if( pElem->nId == i )
 		{
 			CGuild* pGuild	= g_GuildMng.GetGuild( pElem->idGuild );
-//			if( !pGuild )
-//				continue;
 
 			GUILDQUESTPROP* pProp	= prj.GetGuildQuestProp( pElem->nId );
 			if( !pProp )
@@ -188,10 +186,7 @@ void CGuildQuestProcessor::SetGuildQuest( int nQuestId, int nState, int ns, int 
 	pElem->nId	= nQuestId;
 	pElem->nState	= nState;
 	pElem->idGuild	= idGuild;
-//	pElem->dwEndTime	= GetTickCount() + pProp->dwTime;
-//	pElem->nProcess		=  nProcess;
 //#ifdef __INTERNALSERVER
-//	pElem->dwEndTime	= GetTickCount() + MIN( 10 );
 //#else	// __INTERNALSERVER
 	pElem->dwEndTime	= GetTickCount() + MIN( 60 );
 //#endif	// __INTERNALSERVER

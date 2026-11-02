@@ -65,7 +65,6 @@ FLConsignmentSale_Spec::T_STOCK::T_STOCK()
 
 FLConsignmentSale_Spec::FLConsignmentSale_Spec()
 {
-	//Load();
 }
 
 FLConsignmentSale_Spec::~FLConsignmentSale_Spec()
@@ -133,13 +132,9 @@ void FLConsignmentSale_Spec::loadVendibleWorldList()
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
 
-// 	char szCurrPath[ MAX_PATH ];
-// 	::GetCurrentDirectory( sizeof( szCurrPath ), szCurrPath );
-// 	FLStrcat( szCurrPath, _countof( szCurrPath ), szFileName );
 
 	CScript script;
 	if( script.Load( szFullPath ) == FALSE )
-	//if( script.Load( szFileName ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
 		return;

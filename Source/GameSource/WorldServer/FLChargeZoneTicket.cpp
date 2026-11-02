@@ -75,9 +75,6 @@ void	FLChargeZoneTicket::EnterChargeZoneWorld( FLWSUser* pUser, FLPacketChargeZo
 		pUser->UpdateItem( static_cast<BYTE>( pItemElem->m_dwObjId ), UI_KEEPTIME, pItemElem->GetProp()->dwAbilityMin );
 
 		LogItemInfo	kLogItem;
-		//kLogItem.Action		= "e";
-		//kLogItem.SendName	= pUser->GetName();
-		//kLogItem.RecvName	= "DoUseItemTicket";
 		FLStrcpy( kLogItem.Action, _countof( kLogItem.Action ), "e" );
 		FLStrcpy( kLogItem.SendName, _countof( kLogItem.SendName ), pUser->GetName() );
 		FLStrcpy( kLogItem.RecvName, _countof( kLogItem.RecvName ), "DoUseItemTicket" );

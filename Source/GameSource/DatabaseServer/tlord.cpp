@@ -402,7 +402,6 @@ void PostDeposit::operator ()( const SPC & lhs )	const
 	if( fRate == 0.0F )
 		return;
 	// 2008/10/31 - Fixed because of a precision error - Kang
-//	__int64 iDeposit	= lhs->GetDeposit() * fRate;
 	__int64 iDeposit	= (__int64)( lhs->GetDeposit() / 100 * ( fRate * 100 ) );
 
 	// Compose the letter content according to the candidate's rank
@@ -464,7 +463,6 @@ void CTElection::DoReturnDeposit( void )
 			if (fRate == 0.0F)
 				return;
 			// 2008/10/31 - Fixed because of a precision error - Kang
-		//	__int64 iDeposit	= lhs->GetDeposit() * fRate;
 			__int64 iDeposit = (__int64)(lhs->GetDeposit() / 100 * (fRate * 100));
 
 			// Compose the letter content according to the candidate's rank
@@ -554,7 +552,6 @@ void CTElection::PostDepositToAllCandidate( void )
 			if (fRate == 0.0F)
 				return;
 			// 2008/10/31 - Fixed because of a precision error - Kang
-		//	__int64 iDeposit	= lhs->GetDeposit() * fRate;
 			__int64 iDeposit = (__int64)(lhs->GetDeposit() / 100 * (fRate * 100));
 
 			// Compose the letter content according to the candidate's rank

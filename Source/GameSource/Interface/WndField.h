@@ -292,7 +292,6 @@ public:
 		return NULL;
 	}
 	void	SetMover( DWORD		 ObjID );
-//	void	SetEquipInfoAdd( EQUIP_INFO_ADD* aEquipInfoAdd );
 	void	SetEquipInfoAdd( FLItemElem* aEquipInfoAdd );
 	
 	CWndQueryEquip();

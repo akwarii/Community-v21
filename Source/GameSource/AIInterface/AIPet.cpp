@@ -83,7 +83,6 @@ BOOL CAIPet::IsIdleMode()
 void CAIPet::MoveToDst(	D3DXVECTOR3 vDst )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	pMover->SetDestPos( vDst );
 	g_xWSUserManager->AddSetDestPos( pMover, vDst, 1 );
 	
@@ -96,7 +95,6 @@ void CAIPet::MoveToDst(	OBJID idTarget )
 	if( pMover->GetDestId() == idTarget )
 		return;
 	pMover->SetDestObj( idTarget, 0.0f, TRUE ); // Reset the target.
-	//g_xWSUserManager->AddMoverSetDestObj( (CMover*)pMover, idTarget );
 }
 
 
@@ -106,7 +104,6 @@ BOOL CAIPet::SubItemLoot( void )
 	CMover* pMover = GetMover();
 	CMover* pOwner = prj.GetMover( m_idOwner );
 	CWorld* pWorld = GetWorld();
-//	MoverProp *pProp = pMover->GetProp();
 	D3DXVECTOR3 vPos = pMover->GetPos();
 	CObj *pObj = NULL;
 	int nRange = DEFAULT_TILE_SIZE;
@@ -131,7 +128,6 @@ BOOL CAIPet::SubItemLoot( void )
 			PT_ITEM_SPEC pItemProp	= pItem->GetProp();
 			// The reason for adding this separately: right after DoLoot() in StateIdle ARRIVAL, when SubItemLoot() was called again
 			// the looted item had not been deleted yet, so it was found again here.. so I fixed it so duplicate items are not found.
-//			if( pItem->GetId() != m_idLootItem )		
 			if( pItem->IsDelete() == FALSE )
 			{
 				if( pItemProp )
@@ -186,8 +182,6 @@ BOOL CAIPet::LootType( int nType, DWORD dwItemKind2, DWORD dwItemKind3 )
 	bType[10] = (dwItemKind2 == IK2_BUFF);
 	bType[11] = (dwItemKind3 == IK3_PET);
 	bType[12] = (dwItemKind2 == IK2_GEM);
-	//if ( !nType )
-	//	return TRUE;
 	if ( (nType & 0x1) && bType[0] )
 		return TRUE;
 	if ( (nType & 0x2) && bType[1] )
@@ -230,8 +224,6 @@ BOOL CAIPet::MoveProcessIdle( const AIMSG & /*msg*/ )
 {
 	CMover *pMover = GetMover();
 	CMover *pOwner = prj.GetMover( m_idOwner ); 
-//	CWorld *pWorld = GetWorld();
-//	MoverProp *pProp = pMover->GetProp();
 
 
 	// Do not process movement when in damage state or dead
@@ -310,16 +302,13 @@ BOOL CAIPet::MoveProcessIdle( const AIMSG & /*msg*/ )
 BOOL CAIPet::StateIdle( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT ) 
-//		SetStop( SEC( 0 ) );
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT_TARGETCLEAR )
-//		m_dwIdTarget = NULL_ID;
 			
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_PROCESS ) 
@@ -395,8 +384,6 @@ BOOL CAIPet::StateIdle( const AIMSG & msg )
 BOOL CAIPet::MoveProcessRage( const AIMSG & /*msg*/ )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
-//	MoverProp *pProp = pMover->GetProp();
 	
 	// Do not process movement when in damage state or dead
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) )
@@ -408,7 +395,6 @@ BOOL CAIPet::MoveProcessRage( const AIMSG & /*msg*/ )
 BOOL CAIPet::StateRage( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	if( IsInvalidObj(pMover) )	return FALSE;
 
 	BeginAIHandler( )
@@ -443,7 +429,6 @@ BOOL CAIPet::StateRage( const AIMSG & msg )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_EXIT )	
-//		SendAIMsg( AIMSG_SETPROCESS, FALSE );
 
 	EndAIHandler( )
 	

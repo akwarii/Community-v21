@@ -135,7 +135,6 @@ void CWndCommand::OnSize( UINT nType, int cx, int cy ) \
 } 
 void CWndCommand::OnLButtonUp( UINT nFlags, CPoint point ) 
 { 
-//	m_pWndEdit->SetFocus();
 	CWndListBox::OnLButtonUp( nFlags, point );
 	m_pParentWnd->SetFocus();
 } 
@@ -154,11 +153,9 @@ BOOL CWndCommand::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 } 
 void CWndCommand::OnSetFocus( CWndBase* pOldWnd )
 {
-	//m_pWndEdit-etFocus();
 }
 void CWndCommand::OnKillFocus(CWndBase* pNewWnd)
 {
 	if( pNewWnd != m_pParentWnd )
 		Destroy();
-	//m_pWndEdit->SetFocus();
 }

@@ -203,7 +203,6 @@ void	FLItemUpgradeManager::OnDoUpgradeItemPiercingItemInsert( FLWSUser* pUser, c
 	}
 
 	FLSnapshotItemUpgradePiercingItemInsertResultAck kPacket;
-//	kPacket.bSafetyUpgrade		= pMsg->bSafetyUpgrade;
 
 	FLItemElem* pMainItem		= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
 	if( IsUsableItem( pMainItem ) == FALSE )
@@ -247,7 +246,6 @@ void	FLItemUpgradeManager::OnDoUpgradeItemPiercingItemRemove( FLWSUser* pUser, c
 	}
 
 	FLSnapshotItemUpgradePiercingItemRemoveResultAck kPacket;
-//	kPacket.bSafetyUpgrade		= pMsg->bSafetyUpgrade;
 
 	FLItemElem* pMainItem		= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
 	if( IsUsableItem( pMainItem ) == FALSE )
@@ -291,7 +289,6 @@ void	FLItemUpgradeManager::OnDoUpgradeItemRandomOptionGenerate( FLWSUser* pUser,
 	}
 
 	FLSnapshotItemUpgradeRandomOptionGenerateResultAck kPacket;
-//	kPacket.bSafetyUpgrade		= pMsg->bSafetyUpgrade;
 
 	FLItemElem* pMainItem		= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
 	if( IsUsableItem( pMainItem ) == FALSE )
@@ -344,7 +341,6 @@ void	FLItemUpgradeManager::OnDoUpgradeItemRandomOptionGenerateRetry( FLWSUser* p
 	FLSnapshotItemUpgradeRandomOptionGenerateRetryResultAck kPacket;
 	kPacket.dwMainItemObjID		= pMsg->dwMainItemObjID;
 	kPacket.byIndex				= pMsg->byIndex;
-//	kPacket.bSafetyUpgrade		= pMsg->bSafetyUpgrade;
 
 	FLItemElem* pMainItem		= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
 	if( IsUsableItem( pMainItem ) == FALSE )
@@ -393,7 +389,6 @@ void	FLItemUpgradeManager::OnDoUpgradeItemRandomOptionInitialize( FLWSUser* pUse
 	}
 
 	FLSnapshotItemUpgradeRandomOptionInitializeResultAck kPacket;
-//	kPacket.bSafetyUpgrade		= pMsg->bSafetyUpgrade;
 
 	FLItemElem* pMainItem		= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
 	if( IsUsableItem( pMainItem ) == FALSE )
@@ -443,7 +438,6 @@ void	FLItemUpgradeManager::OnDoUpgradeItemEquipLevelDecrease( FLWSUser* pUser, c
 	}
 
 	FLSnapshotItemUpgradeEquipLevelDecreaseResultAck kPacket;
-//	kPacket.bSafetyUpgrade		= pMsg->bSafetyUpgrade;
 
 	FLItemElem* pMainItem		= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
 	if( IsUsableItem( pMainItem ) == FALSE )
@@ -487,7 +481,6 @@ void	FLItemUpgradeManager::OnDoUpgradeItemEquipLevelInitialize( FLWSUser* pUser,
 	}
 
 	FLSnapshotItemUpgradeEquipLevelInitializeResultAck kPacket;
-//	kPacket.bSafetyUpgrade		= pMsg->bSafetyUpgrade;
 
 	FLItemElem* pMainItem		= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
 	if( IsUsableItem( pMainItem ) == FALSE )
@@ -536,7 +529,6 @@ void	FLItemUpgradeManager::OnDoUpgradeItemCombine( FLWSUser* pUser, const FLPack
 	}
 
 	FLSnapshotItemUpgradeCombineResultAck kPacket;
-//	kPacket.bSafetyUpgrade		= pMsg->bSafetyUpgrade;
 
 	FLItemElem* pMainItem		= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
 	if( IsUsableItem( pMainItem ) == FALSE )
@@ -585,7 +577,6 @@ void	FLItemUpgradeManager::OnDoUpgradeItemCombineInitialize( FLWSUser* pUser, co
 	}
 
 	FLSnapshotItemUpgradeCombineInitializeResultAck kPacket;
-//	kPacket.bSafetyUpgrade		= pMsg->bSafetyUpgrade;
 
 	FLItemElem* pMainItem		= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
 	if( IsUsableItem( pMainItem ) == FALSE )
@@ -634,7 +625,6 @@ void	FLItemUpgradeManager::OnDoUpgradeItemLooksChange( FLWSUser* pUser, const FL
 	}
 
 	FLSnapshotItemUpgradeLooksChangeResultAck kPacket;
-//	kPacket.bSafetyUpgrade		= pMsg->bSafetyUpgrade;
 
 	FLItemElem* pMainItem		= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
 	if( IsUsableItem( pMainItem ) == FALSE )
@@ -683,7 +673,6 @@ void	FLItemUpgradeManager::OnDoUpgradeItemLooksInitialize( FLWSUser* pUser, cons
 	}
 
 	FLSnapshotItemUpgradeLooksInitializeResultAck kPacket;
-//	kPacket.bSafetyUpgrade		= pMsg->bSafetyUpgrade;
 
 	FLItemElem* pMainItem		= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
 	if( IsUsableItem( pMainItem ) == FALSE )
@@ -1083,7 +1072,6 @@ void	FLItemUpgradeManager::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacketIt
 		}
 	}
 
-	//pMainItem		= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID[0] );
 	const FLItemUpgradeBase* pItemUpgradeBase = GetItemUpgradeType( pMainItem->GetProp() );
 	if( pItemUpgradeBase == NULL )
 	{
@@ -1095,22 +1083,8 @@ void	FLItemUpgradeManager::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacketIt
 	DWORD	dwItemIndex = NULL_ID;
 	const DWORD dwResult		= pItemUpgradeBase->OnDoUpgradeItemMix( pUser, pMsg, dwItemIndex );
 	
-	//if( dwResult == FSC_ITEMUPGRADE_UPGRADE_SUCCESS )
-	//{
 	//\t//Output success message
-	//	pUser->AddDefinedText( TID_GAME_REMOVEGEM_SUCCESS, "" );
-	//	pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );		
-	//	if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
-	//		g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);	
-	//}
-	//else
-	//{
 	//\t// Output failure message
-	//	pUser->AddDefinedText( TID_GAME_REMOVEGEM_FAILED, "" );
-	//	pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
-	//	if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
-	//		g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);	
-	//}
 	
 	kPacket.dwResult					= dwResult;
 	kPacket.dwResultItemObjID			= dwItemIndex;

@@ -53,7 +53,6 @@ CDPCoreClient::CDPCoreClient()
 	ON_MSG( PACKETTYPE_SHOUT, OnShout );
 	ON_MSG( PACKETTYPE_PLAYMUSIC, OnPlayMusic );
 	ON_MSG( PACKETTYPE_PLAYSOUND, OnPlaySound );
-//	ON_MSG( PACKETTYPE_MODIFYMODE, OnModifyMode );
 	
 	ON_MSG( PACKETTYPE_ERRORPARTY, OnErrorParty );
 	ON_MSG( PACKETTYPE_ADDPARTYMEMBER, OnAddPartyMember );
@@ -358,8 +357,6 @@ void CDPCoreClient::OnLoadWorld( CAr & ar, DPID, DPID, OBJID )
 	CServerDesc desc;
 	desc.Serialize( ar );
 	g_PartyMng.Serialize( ar );
-//	g_GuildMng.Serialize( ar, FALSE );
-//	g_GuildWarMng.Serialize( ar );
 
 	g_pSeasonEffect->deserializeEffect( ar );
 
@@ -410,18 +407,8 @@ void CDPCoreClient::OnLoadWorld( CAr & ar, DPID, DPID, OBJID )
 	//////////////////////////////////////////////////////////////////////////
 
 
-	//switch( _GetContentState( CT_DONATION ) )
-	//{
 	//case CS_VER1:
-	//	{
-	//		COOPERATIVE_CONTRIBUTIONS().Query_GetContributedInfo();
-	//    COOPERATIVE_CONTRIBUTIONS().Query_TryWriteRewardInfo();  // Send the reward item list to db.. ( since rewards are given by db )
-	//	}
-	//	break;
 	//default:
-	//	__noop;
-	//	break;
-	//}
 }
 
 void CDPCoreClient::OnRecharge( CAr & ar, DPID, DPID, OBJID )
@@ -430,7 +417,6 @@ void CDPCoreClient::OnRecharge( CAr & ar, DPID, DPID, OBJID )
 	u_long uBlockSize;
 	
 	ar >> idBase >> uBlockSize;
-//	u_long uMax		= 4096 * 32 + 10240;	// MAX_USER
 	u_long uMax		= 2048 * 128 + 20480;	// MAX_USER
 	if( uBlockSize > uMax )
 	{
@@ -565,8 +551,6 @@ void CDPCoreClient::SendPlaySound( DWORD dwWorldID, u_long idsound )
 // #else	// __LAYER_1015
 // void CDPCoreClient::SendSummonPlayer( u_long idOperator, DWORD dwWorldID, const D3DXVECTOR3 & vPos, u_long idPlayer )
 // #endif	// __LAYER_1015
-// {
-// 	BEFORESENDDUAL( ar, PACKETTYPE_SUMMONPLAYER, DPID_UNKNOWN, DPID_UNKNOWN );
 // 	ar << idOperator;
 // 	ar << g_uIdofMulti;
 // 	ar << dwWorldID;
@@ -574,15 +558,9 @@ void CDPCoreClient::SendPlaySound( DWORD dwWorldID, u_long idsound )
 // #ifdef __LAYER_1015
 // 	ar << nLayer;
 // #endif	// __LAYER_1015
-// 	SEND( ar, this, DPID_SERVERPLAYER );
-// }
 
 // void CDPCoreClient::SendTeleportPlayer( u_long idOperator, u_long idPlayer )
-// {
-// 	BEFORESENDDUAL( ar, PACKETTYPE_TELEPORTPLAYER, DPID_UNKNOWN, DPID_UNKNOWN );
 // 	ar << idOperator << idPlayer;
-// 	SEND( ar, this, DPID_SERVERPLAYER );
-// }
 
 void CDPCoreClient::SendKillPlayer( u_long idOperator, u_long idPlayer )
 {
@@ -650,12 +628,8 @@ void CDPCoreClient::SendGCRemoveParty( u_long uidPartyid, u_long uidPlayer )
 }
 // void CDPCoreClient::SendGCAddParty( u_long idLeader, LONG nLeaderLevel, LONG nLeaderJob, DWORD dwLSex, 
 // 								   u_long idMember, LONG nMemberLevel, LONG nMemberJob, DWORD dwMSex )
-// {
-// 	BEFORESENDDUAL( ar, PACKETTYPE_ADDPARTY_GUILDCOMBAT, DPID_UNKNOWN, DPID_UNKNOWN );
 // 	ar << idLeader << nLeaderLevel << nLeaderJob << dwLSex;
 // 	ar << idMember << nMemberLevel << nMemberJob << dwMSex;
-// 	SEND( ar, this, DPID_SERVERPLAYER );
-// }
 
 void CDPCoreClient::OnShout( CAr & ar, DPID, DPID, OBJID )
 {
@@ -727,7 +701,6 @@ void CDPCoreClient::OnAddPartyMember( CAr & ar, DPID, DPID, OBJID )
 {
 	u_long	idParty, idLeader, idMember;
 // 	LONG nLeaderLevel, nMemberLevel, nLeaderJob, nMemberJob;
-// 	BYTE nLeaderSex, nMemberSex;
 	
 	ar >> idParty;
 	ar >> idLeader;		// >> nLeaderLevel >> nLeaderJob >> nLeaderSex;
@@ -761,8 +734,6 @@ void CDPCoreClient::OnAddPartyMember( CAr & ar, DPID, DPID, OBJID )
 					}
 				}
 			}
-// 			if( IsValidObj( (CObj*)pMember ) )
-// 				pMember->m_idparty	= idParty;
 
 			//////////////////////////////////////////////////////////////////////////
 			g_PartyMng.CheckAddMemberPartyEffect( idMember, idParty );
@@ -934,7 +905,6 @@ void CDPCoreClient::OnRemovePlayerParty( CAr & ar, DPID, DPID, OBJID )
 				pMember->AddSetPartyMemberParam( idPlayer,PP_REMOVE, 1 );
 		}
 
-//    if( i == 0 )  // When the party leader leaves
 		if( pParty->IsLeader( idPlayer ) == TRUE )
 		{
 			if( pParty->m_idDuelParty > 0 )
@@ -960,20 +930,10 @@ void CDPCoreClient::OnRemovePlayerParty( CAr & ar, DPID, DPID, OBJID )
 			{
 				if( pParty->m_dwModeTime[k] )
 				{
-// 					if( k == PARTY_PARSKILL_MODE)
-// 						continue;
 					pParty->m_dwModeTime[k] = 0;
 				}
 			}
 
-// 			CMover* pMover = pParty->GetLeader();
-// 			if( pMover )
-// 			{
-// 				if( pMover->IsSMMode( SM_PARTYSKILL1 ) || pMover->IsSMMode( SM_PARTYSKILL15 ) || pMover->IsSMMode( SM_PARTYSKILL30 ) )
-// 					g_DPCoreClient.SendUserPartySkill( pMover->m_idPlayer, PARTY_PARSKILL_MODE, 1000, 0, 1 );
-// 				else
-// 					g_DPCoreClient.SendUserPartySkill( pMover->m_idPlayer, PARTY_PARSKILL_MODE, 0, 0, 1 );
-// 			}
 
 			if( fRemoveParty )
 			{
@@ -1020,25 +980,9 @@ void CDPCoreClient::OnSetPartyMode( CAr & ar, DPID, DPID, OBJID )
 			pParty->m_nPoint = nPoint;
 
 		// 090917 mirchang - If the mode is Party Skill Full and bOnOff is FALSE, check whether any party member is using a Party Skill Full item, and if so, set the mode again
-// 		if( nMode == PARTY_PARSKILL_MODE && !bOnOff )
-// 		{
-// 			for( int j = 0; j < pParty->m_nSizeofMember; ++j )
-// 			{
-// 				if( pParty->m_aMember[j].m_bRemove )
-// 					continue;
 // 
-// 				FLWSUser* pUser = g_xWSUserManager->GetUserByPlayerID( pParty->m_aMember[j].m_uPlayerId );
-// 				if( IsValidObj( pUser ) && ( pUser->IsSMMode( SM_PARTYSKILL30 ) || pUser->IsSMMode( SM_PARTYSKILL15 ) || pUser->IsSMMode( SM_PARTYSKILL1 ) ) )
-// 				{
-// 					bOnOff = TRUE;
-// 					g_DPCoreClient.SendUserPartySkill( pUser->m_idPlayer, PARTY_PARSKILL_MODE, 1000, 0, 1 );
-// 					break;
-// 				}
-// 			}
-// 		}
 
 		pParty->m_dwModeTime[nMode] = bOnOff;
-//		pParty->m_dwModeTime[nMode] = dwSkillTime;
 		for( int i = 0 ; i < pParty->m_nSizeofMember ; i++ )
 		{
 			FLWSUser* pUser = g_xWSUserManager->GetUserByPlayerID( pParty->m_aMember[i].m_uPlayerId );
@@ -1496,35 +1440,15 @@ void CDPCoreClient::OnDestroyGuild( CAr & ar, DPID, DPID, OBJID )
 			{
 				//User :: OnDestroyGuild
 				//// Guild instance dungeon handling
-				//if( pUsertmp->GetWorld() == NULL )
-				//	continue;
 
-				//if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pUsertmp->GetWorld()->GetID() ) == FALSE )
-				//	continue;
 
-				//if( pUsertmp->GetGuild() == NULL )
-				//	continue;
 
-				//if( pUsertmp->GetPartyId() == 0 )
-				//	continue;
 
-				//CParty* pParty		= g_PartyMng.GetParty( pUsertmp->GetPartyId() );
-				//if( pParty == NULL )
-				//	continue;
 
-				//if( pParty->GetLeader() == NULL )
-				//	continue;
 
-				//INDUN_INFO * pInfo		= CInstanceDungeonParty::GetInstance()->GetDungeonInfo( pParty->m_uPartyId, pUsertmp->GetWorld()->GetID() );
-				//if( pInfo == NULL )	
-				//	continue;
 
-				//if( pInfo->dwGuildID == 0 )			
-				//	continue; 
 
-				//CInstanceDungeonHelper::GetInstance()->GoOut( pUsertmp );  //Kick out
 				pUsertmp->OnRemoveGuildMember();
-				//g_DPCoreClient.SendRemovePartyMember( pParty->GetLeader()->m_idPlayer, pUsertmp->m_idPlayer );
 				
 				// reset
 				pUsertmp->SetRestPoint( 0 );
@@ -1722,35 +1646,16 @@ void CDPCoreClient::OnRemoveGuildMember( CAr & ar, DPID, DPID, OBJID )
 
 				pUser->OnRemoveGuildMember();
 	//   //// Guild instance dungeon handling  OnRemoveGuildMember
-	//			if( pUser->GetWorld() == NULL )
-	//				return;
 
-	//			if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pUser->GetWorld()->GetID() ) == FALSE )
-	//				return;
 
 	////			if( pUser->GetGuild() == NULL )
 	////				return;
 
-	//			if( pUser->GetPartyId() == 0 )
-	//				return;
 
-	//			CParty* pParty		= g_PartyMng.GetParty( pUser->GetPartyId() );
-	//			if( pParty == NULL )
-	//				return;
 
-	//			if( pParty->GetLeader() == NULL )
-	//				return;
 	//			
-	//			INDUN_INFO * pInfo		= CInstanceDungeonParty::GetInstance()->GetDungeonInfo( pParty->m_uPartyId, pUser->GetWorld()->GetID() );
-	//			if( pInfo == NULL )	
-	//				return;
 
-	//			if( pInfo->dwGuildID == 0 )			
-	//				return; 
 
-	//   CInstanceDungeonHelper::GetInstance()->GoOut( pUser );  //Kick out
-				//pParty->DeleteMember( pUser->m_idPlayer );
-				//g_DPCoreClient.SendRemovePartyMember( pParty->GetLeader()->m_idPlayer, pUser->m_idPlayer );
 			}
 		}
 	}
@@ -2738,9 +2643,6 @@ void CDPCoreClient::OnSetPlayerName( CAr& ar, DPID, DPID, OBJID )
 	if( f )
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "WORLDSERVER.EXE\tPACKETTYPE_QUERYSETPLAYERNAME\t//%d:%s\t-%08x" ), idPlayer, lpszPlayer, dwData );
-//		char* lpszOldPlayer	= prj.GetPlayerString( idPlayer );
-//		if( lpszOldPlayer )
-//			CWantedListSnapshot::GetInstance().Rename( lpszOldPlayer, lpszPlayer );
 		CPlayerDataCenter*	pPlayerDataCenter	= CPlayerDataCenter::GetInstance();
 		PlayerData* pPlayerData	= pPlayerDataCenter->GetPlayerData( idPlayer );
 		if( pPlayerData )
@@ -2780,7 +2682,6 @@ void CDPCoreClient::SendChat( u_long idPlayer1, u_long idPlayer2, const char* lp
 
 void CDPCoreClient::OnSetSnoop( CAr & ar, DPID, DPID, OBJID )
 {
-//	FLTRACE_LOG( PROGRAM_NAME, _T( "WORLDSERVER.EXE\t// PACKETTYPE_SETSNOOP" ) );
 	u_long idPlayer, idSnoop;
 	BOOL bRelease;
 	ar >> idPlayer >> idSnoop >> bRelease;
@@ -2922,7 +2823,6 @@ void CDPCoreClient::SendPing( void )
 
 void CDPCoreClient::OnPing( CAr & ar, DPID, DPID, OBJID )
 {
-//	g_PartyMng.PartyMapInfo();
 
 	time_t tSend, tTrans;
 	ar >> tSend >> tTrans;
@@ -2965,12 +2865,8 @@ void CDPCoreClient::OnInstanceDungeonCreate( CAr & ar, DPID, DPID, OBJID )
 	if( g_uKey == ID_Info.uMultiKey )
 		CInstanceDungeonHelper::GetInstance()->OnCreateDungeon( nType, dwDungeonId, dwPlayerID, ID_Info.dwWorldId, ID_Info.uMultiKey, ID_Info.dwGuildID, ID_Info.eDungeonLevel );
 
-	//DWORD dwWorldId;
 	//ULONG uMultiKey;
-	//DWORD dwGuildID;
-	//int eDungeonLevel;
 	//ar >> dwWorldId >> uMultiKey >> dwGuildID >> eDungeonLevel;
-	//CInstanceDungeonHelper::GetInstance()->OnCreateDungeon( nType, dwDungeonId, dwPlayerID, dwWorldId, uMultiKey, dwGuildID, eDungeonLevel );
 }
 
 void CDPCoreClient::SendInstanceDungeonCreate( int nType, DWORD dwDungeonId, INDUN_INFO & ID_Info, const DWORD dwPlayerID )
@@ -3159,10 +3055,7 @@ void	CDPCoreClient::OnStartFlyffPieceBurningMode( CAr & ar, DPID, DPID, OBJID )
 		if( bRet == true )
 		{
 // 			FLPacketBroadCastMessageNoti toCoreSrvr;
-// 			toCoreSrvr.byBroadCastType	= BROADCAST_TYPE_PUTSTRING;
-// 			FLStrcpy( toCoreSrvr.szMessage, _countof( toCoreSrvr.szMessage ), prj.GetText( TID_MMI_FLYFFPIECE_TEXT06 ) );
 // 
-// 			SendPacket( &toCoreSrvr );
 
 			g_DPCoreClient.SendSystem( prj.GetText( TID_MMI_FLYFFPIECE_TEXT06 ) );
 		}
@@ -3189,10 +3082,7 @@ void	CDPCoreClient::OnEndFlyffPieceBurningMode( CAr & ar, DPID, DPID, OBJID )
 		if( bRet == true )
 		{
 // 			FLPacketBroadCastMessageNoti toCoreSrvr;
-// 			toCoreSrvr.byBroadCastType	= BROADCAST_TYPE_PUTSTRING;
-// 			FLStrcpy( toCoreSrvr.szMessage, _countof( toCoreSrvr.szMessage ), prj.GetText( TID_MMI_FLYFFPIECE_TEXT07 ) );
 // 
-// 			SendPacket( &toCoreSrvr );
 
 			g_DPCoreClient.SendSystem( prj.GetText( TID_MMI_FLYFFPIECE_TEXT07 ) );
 		}

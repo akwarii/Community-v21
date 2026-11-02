@@ -118,15 +118,11 @@ BOOL CAIClockWorks::MoveProcessIdle()
 
 BOOL CAIClockWorks::StateIdle( const AIMSG & msg )
 {
-//	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	
 	BeginAIHandler( )
 		
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT ) 
-//		if( pMover->TryDelete_IntoIdleMode() == TRUE )
-//			return TRUE;
 
 		SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );	// The boss has no IDLE pattern. It goes straight into attacking.
 	///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -157,8 +153,6 @@ BOOL CAIClockWorks::StateIdle( const AIMSG & msg )
 BOOL	CAIClockWorks::SelectTarget( void )
 {
 	CMover	*pMover = GetMover();
-//	CWorld	*pWorld = GetWorld();
-//	CModelObject *pModel = (CModelObject *)pMover->GetModel();
 
 	FLOAT fRadius = pMover->GetRadiusXZ();		// this's radius
 	FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
@@ -292,7 +286,6 @@ BOOL	CAIClockWorks::SelectTarget( void )
 BOOL CAIClockWorks::MoveProcessRage()
 {
 	CMover	*pMover = GetMover();
-//	CWorld	*pWorld = GetWorld();
 	CModelObject *pModel = (CModelObject *)pMover->GetModel();
 
 	if( m_bDefenseMode == FALSE && pMover->GetHitPointPercent() <= 100 )		// When HP drops to 20% or below
@@ -376,7 +369,6 @@ BOOL CAIClockWorks::MoveProcessRage()
 				vTarget = m_vTarget;
 			} else
 			{
-//				FLERROR_LOG( PROGRAM_NAME, _T( "No target" ) );
 				return FALSE;
 			}
 
@@ -410,8 +402,6 @@ BOOL CAIClockWorks::MoveProcessRage()
 				return FALSE;
 			}
 
-//			m_nAttackType = CAT_LASER;	// Laser
-//			fArrivalRange = fRadius;		// Approach by the radius length.
 			
 			m_tmTrace = timeGetTime();		// Time the chase started.
 			m_nEvent = EPT_TRACKING;		// Switch to attack-chase state.
@@ -447,7 +437,6 @@ BOOL CAIClockWorks::MoveProcessRage()
 BOOL CAIClockWorks::StateRage( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	
 	BeginAIHandler( )
 		
@@ -528,7 +517,6 @@ BOOL CAIClockWorks::StateRage( const AIMSG & msg )
 			// Area attack;
 			break;
 		case CAT_LASER:
-//			if( from the hit point onward )
 			{
 				//Move laser coordinates;
 				//Area damage;

@@ -429,7 +429,6 @@ void CScript::ExecDefine()
 	if( m_defines.insert(std::make_pair( str, n ) ).second == false )
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "define %s dup" ), Token);
-		//FLERROR_LOG( PROGRAM_NAME, _T( "Define duplication. [%s] [%s] [%d]" ), m_strFileName, str.c_str(), n);
 	}
 }
 

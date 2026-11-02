@@ -17,18 +17,9 @@ void CWndPvp::OnDraw( C2DRender* p2DRender )
 { 
 	CRect rect = GetClientRect();
 	rect.bottom -= 30;
-	//	p2DRender->RenderFillRect( rect, 0xff00ffff );
 	int y = 0, nNext = 16;
 	DWORD dwColor = D3DCOLOR_ARGB(255,0,0,0);
 	//	TCHAR szString[ 32 ];
-	//	p2DRender->TextOut( 5, y, _T( "Name"  ) ); y += nNext;
-	//p2DRender->TextOut( 5, y, _T( "Style" ) ); y += nNext;
-	//	p2DRender->TextOut( 5, y, _T( "Job"   ) ); y += nNext;
-	//p2DRender->TextOut( 5, y, _T( "Guild" ) ); y += nNext;
-	//	p2DRender->TextOut( 5, y, _T( "Level" ) ); y += nNext;
-	//p2DRender->TextOut( 5, y, _T( "Exp1." ) ); y += nNext;
-	//p2DRender->TextOut( 5, y, _T( "Exp2." ) ); y += nNext;
-	//p2DRender->TextOut( 5, y, _T( "Gold"  ) ); y += nNext;
 
 	char szBuff[32];
 	y = 15;
@@ -37,8 +28,6 @@ void CWndPvp::OnDraw( C2DRender* p2DRender )
 	if( IsEmpty(szBuff) ) {	szBuff[0] = '-'; szBuff[1] = NULL; }
 	p2DRender->TextOut( 90, y, szBuff, dwColor); y += nNext;
 
-//	p2DRender->TextOut( 90, y, g_pPlayer->GetFameName()       , dwColor); y += nNext;
-//	p2DRender->TextOut( 90, y, g_pPlayer->GetSlaughterName()  , dwColor ); y += nNext;
 	y = 58;
 	p2DRender->TextOut( 100, y, g_pPlayer->m_nFame	, dwColor ); y += nNext;
 	
@@ -170,7 +159,6 @@ BOOL CWndPvpBase::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
 	CRect rectWindow = m_pWndRoot->GetWindowRect();
 	CRect rect( 240, 0, 240 + 330, 255 - 135 ); 
-	//SetTitle( GETTEXT( TID_APP_CHARACTER )  );
 	return CWndBase::Create(WBS_THICKFRAME|WBS_MOVE|WBS_SOUND|WBS_CAPTION|WBS_EXTENSION,rect,pWndParent,dwWndId);
 }
 BOOL CWndPvpBase::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)

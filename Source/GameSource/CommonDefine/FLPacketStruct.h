@@ -312,18 +312,13 @@ struct T_W2DB_PACKET_TRY_REWARD_ITEM_REQ
 };
 
 //struct T_W2DB_PACKET_TRY_REWARD_ITEM_ACK
-//{
 //	enum E_RESULT
-//	{
 //		RST_FAIL		= 0,
 //		RST_SUCCESS,
 //		RST_ALREADY_REWARD,
-//	};
 //
 //
-//	DWORD					dwContributionID;
 //	E_RESULT				eResult;
-//};
 
 
 //----------------------------------- Cooperative donation end --------------------------------------------//
@@ -333,7 +328,6 @@ struct T_W2DB_PACKET_TRY_REWARD_ITEM_REQ
 
 struct T_PACKET_COLOSSEUM_ENTER_REQ				//Enter dungeon
 {
-//	DWORD	dwWorldID;
 	DWORD	dwDungeonLevel;
 	BOOL	bGuild;
 };
@@ -366,9 +360,7 @@ struct T_PACKET_COLOSSEUM_RETRY_ACK
 
 
 //struct T_PACKET_COLOSSEUM_AUTO_INVITE_REQ	//Dungeon invitation
-//{
 //	TCHAR	szInvitePlayerName[ _MAX_LOGSTR_PLAYERNAME_LEN ];
-//};
 
 struct T_PACKET_COLOSSEUM_AUTO_INVITE_ACK	//Response to dungeon invitation
 {
@@ -453,20 +445,11 @@ struct T_PACKET_COLOSSEUM_GET_RANKING_INFO
 
 //Time related
 //struct T_PACKET_REMAIN_TICK			//Remaining time struct
-//{
-//	DWORD	dwRemainTime;
-//};
 //
-//struct T_PACKET_COLOSSEUM_AUTO_START_WAITING_TICK : public T_PACKET_REMAIN_TICK	{};		//Dungeon auto-start remaining time
-//struct T_PACKET_COLOSSEUM_START_STAGE_WAITING_TICK : public T_PACKET_REMAIN_TICK{};		//Dungeon start wait remaining time
-//struct T_PACKET_COLOSSEUM_RETRY_STAGE_WAITING_TICK : public T_PACKET_REMAIN_TICK{};		//Dungeon retry remaining time ( for time limit )
 //
 
 //
 //struct T_PACKET_COLOSSEUM_RETRIED
-//{
-//	DWORD	dwRetryStageWaitingTick;//STAGE_WAITING_TICK
-//};
 
 
 //------------------------------------ Colosseum end -------------------------------------------//
@@ -507,22 +490,13 @@ struct T_W2DB_PACKET_RECORD_DUNGEON_PLAY_INFO
 };
 
 //struct T_W2DB_PACKET_RECORD_DUNGEON_BEST_COMPLETE_TIME
-//{
-//	DWORD				dwGuildID;
-//	DWORD				dwWorldID;
-//	int					eDungeonLevel;
-//	DWORD				dwCompleteTimeTick;
-//};
 
 
 
 struct T_W2DB_PACKET_COLOSSEUM_GET_RANKING_INFO
 {
 	u_long				idPlayer;
-	//DWORD				dwGuildID;
 	DWORD				dwWorldID;
-	//int					eDungeonLevel;
-	//DWORD				dwCompleteTimeTick;
 	//@m_idGuild		char(6),
 	//	@dwWorldID		int,
 	//	@tPlayTime		int

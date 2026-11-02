@@ -69,7 +69,6 @@ int		FLItemShopping::BuyItemFromNPC( FLWSUser* pUser, const PT_PACKET_SHOPPING_B
 
 int		FLItemShopping::CheckBuyItemFromNPC( FLWSUser* pUser, const PT_PACKET_SHOPPING_BASKET ptShoppingBasket )
 {
-//	int nResult = ERR_GENERAL_ERROR;
 
 	if( IsValidObj( pUser ) == FALSE || pUser->IsDie() == TRUE )
 	{
@@ -166,7 +165,6 @@ int		FLItemShopping::CheckBuyItemFromNPC( FLWSUser* pUser, const PT_PACKET_SHOPP
 
 		if( pNpc->m_nVenderType == VENDOR_TYPE_PENYA )
 		{
-			//__int64 n64Cost = ( __int64 )( pItemElem->GetCost() * FLGetGlobalBuyFactor() );
 			
 			__int64 n64Cost	= pItemElem->GetCost();
 			if( FLGetGlobalBuyFactor( n64Cost ) == FALSE )
@@ -179,10 +177,6 @@ int		FLItemShopping::CheckBuyItemFromNPC( FLWSUser* pUser, const PT_PACKET_SHOPP
 				n64Cost = PERIN_VALUE;
 			}
 
-			//if( n64Cost <= 0 || n64Cost > INT_MAX )
-			//{
-			//	return ERR_SUMCOST_OVERFLOW;
-			//}
 
 			__int64 n64Tax = 0;
 			if( CTax::GetInstance()->IsApplyPurchaseTaxRate( pVendor, pItemElem ) )
@@ -295,12 +289,7 @@ int		FLItemShopping::CreateItemFromNPC( FLWSUser* pUser, const PT_PACKET_SHOPPIN
 							return ERR_SUMCOST_OVERFLOW;
 						}
 
-						//__int64 n64Cost = ( __int64 )( pItemElem->GetCost() * FLGetGlobalBuyFactor() );
-						//__int64 n64Cost = (__int64)pItemElem->GetCost();
-						//n64Cost = (__int64)( n64Cost * prj.m_fShopCost );
 						////n64Cost = (__int64)( (float)n64Cost * ( prj.m_EventLua.GetShopBuyFactor() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_SHOP_BUY_FACTOR().GetRewardValue() ) );
-						//const float fMulRate = ( prj.m_EventLua.GetShopBuyFactor() - 1.0f ) + ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_SHOP_BUY_FACTOR().GetRewardValue() - 1.0f ) + 1.0f;
-						//n64Cost	= ( __int64 )( n64Cost * fMulRate );
 
 						if( pItemElem->IsPerin() == TRUE )
 						{
@@ -345,9 +334,6 @@ int		FLItemShopping::CreateItemFromNPC( FLWSUser* pUser, const PT_PACKET_SHOPPIN
 						if( pUser->CreateItem( &itemElem ) == TRUE )
 						{
 							LogItemInfo aLogItem;
-							//aLogItem.Action = "B";
-							//aLogItem.SendName = pUser->GetName();
-							//aLogItem.RecvName = pVendor->GetName();
 
 							FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "B" );
 							FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
@@ -405,11 +391,6 @@ int		FLItemShopping::CreateItemFromNPC( FLWSUser* pUser, const PT_PACKET_SHOPPIN
 							pUser->RemoveItemA( ITEM_INDEX( 26460, II_CHP_RED ), static_cast<int>( dwChipCost ) );
 
 							LogItemInfo aLogItem;
-							//aLogItem.Action = "B";
-							//aLogItem.SendName = pUser->GetName();
-							//TCHAR szRecvName[128] = {0, };
-							//FLSPrintf( szRecvName, _countof( szRecvName ), "%s_C", pVendor->GetName() );
-							//aLogItem.RecvName = (LPCTSTR)szRecvName;
 							FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "B" );
 							FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 							TCHAR szRecvName[128] = {0, };

@@ -7,13 +7,10 @@ const DWORD POINTVERTEX::FVF = D3DFVF_XYZ | D3DFVF_DIFFUSE;
 D3DXCOLOR g_clrColor = D3DXCOLOR( 1.0f,   0.5f,   0.5f,   1.0f );
 DWORD g_clrColorFade = D3DXCOLOR( 1.0f,   0.25f,  0.25f,  1.0f );
 
-//D3DXCOLOR g_clrColor2 = D3DXCOLOR( 0.125f,   0.5f,   1.0f,   1.0f );
 D3DXCOLOR g_clrColor2 = D3DXCOLOR( 0.35f,   0.35f,   1.00f,   1.0f );
 DWORD g_clrColorFade2 = D3DXCOLOR( 0.0f,   0.0f,  0.0f,  1.0f );
 
 
-//CParticles		g_Particle( 512, 2048, 0 );
-//CParticles		g_Particle2( 512, 2048, 1 );
 
 //-----------------------------------------------------------------------------
 // Name:
@@ -59,8 +56,6 @@ void CParticles::Init( void )
 	m_pVB            = NULL;
 	m_pParticleTexture = NULL;
 	m_pPool	= NULL;
-//	m_pPool = new PARTICLE[ m_dwParticlesLim ];
-//	memset( m_pPool, 0, sizeof(PARTICLE) * m_dwParticlesLim );
 	m_nPoolPtr = 0;
 }
 
@@ -73,7 +68,6 @@ void CParticles::Destroy( void )
 
 void CParticles::Create( DWORD dwFlush, DWORD dwDiscard, int nType )
 {
-//	int		i;
 
 	Init();
 
@@ -170,7 +164,6 @@ HRESULT CParticles::InvalidateDeviceObjects()
 
 HRESULT CParticles::Update( void )
 {
-//	if( m_nType == 1 )	return Update2();
 	if( m_bActive == FALSE )	return S_OK;
 #ifdef __WORLDSERVER
 	return S_OK;
@@ -204,7 +197,6 @@ HRESULT CParticles::Update( void )
             pParticle->m_pNext = m_pParticlesFree;
             m_pParticlesFree = pParticle;
 
-//            if(!pParticle->m_bSpark)
                 m_dwParticles--;
         }
         else
@@ -249,7 +241,6 @@ HRESULT CParticles::Update2( void )
             pParticle->m_pNext = m_pParticlesFree;
             m_pParticlesFree = pParticle;
 
-//            if(!pParticle->m_bSpark)
                 m_dwParticles--;
         }
         else
@@ -274,11 +265,8 @@ HRESULT CParticles::CreateParticle( int nType, const D3DXVECTOR3 &vPos, const D3
 #endif
 	if( m_pParticleTexture == NULL )	return S_OK;
 	PARTICLE *pParticle;
-//    static float fTime = 0.0f;
-    //fTime += fSecsPerFrame;
 	
     // Emit new particles - emit new particles.
-//    DWORD dwParticlesEmit = m_dwParticles + dwNumParticlesToEmit;
 	// make sure the particle count does not exceed the max.
 	if( m_dwParticles >= m_dwParticlesLim )		return E_FAIL;
     
@@ -289,8 +277,6 @@ HRESULT CParticles::CreateParticle( int nType, const D3DXVECTOR3 &vPos, const D3
     }
     else
     {
-//        if( NULL == ( pParticle = new PARTICLE ) )		// let's change to a memory pool later.
-  //          return E_OUTOFMEMORY;
 		pParticle = &m_pPool[ m_nPoolPtr++ ];
 		if( m_nPoolPtr >= (int)m_dwParticlesLim )
 			m_nPoolPtr = 0;
@@ -356,7 +342,6 @@ HRESULT CParticles::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING,  FALSE );
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE,  D3DCULL_CCW );
     pd3dDevice->SetRenderState( D3DRS_AMBIENT, 0xffffffff );
-//	pd3dDevice->SetRenderState( D3DRS_SHADEMODE, D3DSHADE_FLAT );
 	
 	//
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
@@ -435,8 +420,6 @@ HRESULT CParticles::Render( LPDIRECT3DDEVICE9 pd3dDevice )
         DWORD dwDiffuse = (DWORD) clrDiffuse;
 
         // Render each particle a bunch of times to get a blurring effect
-//		dwSteps = 1;
-//        for( DWORD i = 0; i < dwSteps; i++ )
         {
             pVertices->v     = vPos;
             pVertices->color = dwDiffuse;
@@ -470,7 +453,6 @@ HRESULT CParticles::Render( LPDIRECT3DDEVICE9 pd3dDevice )
                 dwNumParticlesToRender = 0;
             }
 
-//            vPos += vVel;		// part for afterimage handling.
         } // for dwSteps
 
         pParticle = pParticle->m_pNext;
@@ -492,7 +474,6 @@ HRESULT CParticles::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
-//	pd3dDevice->SetRenderState( D3DRS_SHADEMODE, D3DSHADE_GOURAUD );
 	
 	
     return S_OK;

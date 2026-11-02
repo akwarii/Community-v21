@@ -20,7 +20,6 @@ class FLRing : boost::noncopyable			//Prevent container copy
 public:
 	struct FLNode : boost::noncopyable		//Prevent copy of inserted nodes
 	{
-		//BOOST_STATIC_ASSERT( ( boost::is_base_and_derived< FLRing< _Type >::FLNode, _Type >::value == true ) );
 		friend				FLRing< _Type >;
 		friend				std::iterator;
 	public:
@@ -39,7 +38,6 @@ public:
 		FLNode *			m_pRNext;
 	};
 
-	//typedef					FLNode		_FLNode;
 
 public:
 	struct iterator			
@@ -74,7 +72,6 @@ public:
 
 		// return node pointer
 		FLNode * _MyNode() const							{		return m_pNode;						}
-		// return node pointer	//@ Needs improvement: trouble if called with m_stHeadNode( == End() )
 		_Type * _MyType() const								{		return static_cast< _Type * >( m_pNode );		}
 
 	private:

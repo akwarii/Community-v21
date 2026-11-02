@@ -72,8 +72,6 @@ BOOL CAIGuard::StateInit( const AIMSG & /*msg*/ )
 BOOL CAIGuard::MoveProcessIdle( const AIMSG & /*msg*/ )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
-//	MoverProp *pProp = pMover->GetProp();
 
 	// Skip movement processing when in damage state or dead 
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) )
@@ -143,14 +141,11 @@ BOOL CAIGuard::MoveProcessIdle( const AIMSG & /*msg*/ )
 BOOL CAIGuard::StateIdle( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT ) 
-//		if( pMover->TryDelete_IntoIdleMode() == TRUE )
-//			return TRUE;
 
 		float fRangeMove = RANGE_MOVE;
 		if( pMover->IsFlyingNPC() )
@@ -229,7 +224,6 @@ BOOL CAIGuard::StateIdle( const AIMSG & msg )
 						BOOL bSuccess = FALSE;
 						if( pItemProp->dwItemKind1 == IK1_GOLD )	// Is the picked-up item money?
 						{
-							//pMover->SetPointParam( DST_GOLD, pMover->GetGold() + pItemElem->m_nItemNum );	// Increase money.
 							pMover->AddGold( pItemElem->m_nItemNum );	// Increase money.
 							bSuccess = TRUE;
 						} else
@@ -280,7 +274,6 @@ BOOL CAIGuard::MoveProcessRage( const AIMSG & msg )
 BOOL CAIGuard::StateRage( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	if( IsInvalidObj(pMover) )	return FALSE;
 
 	BeginAIHandler( )
@@ -376,7 +369,6 @@ BOOL CAIGuard::StateRage( const AIMSG & msg )
 BOOL CAIGuard::MoveProcessRunaway()
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	// Skip movement processing when in damage state or dead 
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL))
@@ -397,7 +389,6 @@ BOOL CAIGuard::StateRunaway( const AIMSG & msg )
 {
 
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	BeginAIHandler( )
 
@@ -418,7 +409,6 @@ BOOL CAIGuard::StateRunaway( const AIMSG & msg )
 			FLOAT fAngle = pMover->GetAngle();
 			D3DXVECTOR3 vDst = pMover->GetPos() + VelocityToVec( fAngle, fRange );
 			MoveToDst( vDst );
-//			SendAIMsg( AIMSG_SETPROCESS, TRUE );
 			m_bFirstRunaway = TRUE; // Is this the first time fleeing?
 		}
 		else
@@ -452,14 +442,12 @@ BOOL CAIGuard::StateRunaway( const AIMSG & msg )
 
 	OnMessage( AIMSG_ARRIVAL )
 		m_bFirstRunaway = FALSE;
-		//SetStop( xRandom( SEC( 2 ) ) + SEC( 1 ) ); // Stop for 2 to 3 seconds 
 		MoverProp* pMoverProp = pMover->GetProp();
 		if( pMoverProp->m_dwRunawayDelay )
 			SetStop( pMover->GetProp()->m_dwRunawayDelay + xRandom( SEC( 1 ) ) ); // + xRandom is to give a slight variable difference.
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_EXIT )	
-//		SendAIMsg( AIMSG_SETPROCESS, FALSE );
 
 	EndAIHandler( )
 

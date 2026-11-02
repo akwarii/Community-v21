@@ -116,10 +116,7 @@ void CDPAccountClient::OnJoin( CAr & ar, LPBYTE lpBuf, u_long uBufSize )
 	FLPacketAtoDB_ChannelJoinAck fromA;
 	fromA.Deserialize( ar );
 	
-//	DWORD dwAuthKey = 0;
 //	ar >> dwAuthKey;	// o
-//	char szAccount[ MAX_ACCOUNT ] = { 0 };
-//	ar.ReadString( szAccount, _countof( szAccount ) );		//@@@@@@@@@@@@@@@@@@@@@@@@@ It is read again in FLQuery_LoadPlayer. 
 	if( fromA.m_eResult == E_LOGIN_SHUTDOWN_RULE )
 	{
 		BEFORESENDDUAL( ar, PACKETTYPE_JOIN, fromA.m_kDpids.dpidCache, fromA.m_kDpids.dpidUser )

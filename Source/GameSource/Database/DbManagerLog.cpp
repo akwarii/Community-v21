@@ -66,14 +66,8 @@ void	CDbManager::LogTradeItem( CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlapp
 
 		kLogItemInfoOwner.kLogItem = kLogItemOwner;
 
-// 		TCHAR szQuery[MAX_QUERY_SIZE] = { 0, };
 // 
-// 		DBQryNewItemLog( szQuery, _countof( szQuery ), kLogItemInfoOwner );
 // 
-// 		if( pQuery->Exec( szQuery ) == FALSE )
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "[ QUERY EXECUTE FAILED(%s) ]" ), szQuery );
-// 		}
 
 		DBQryNewItemLog( *pQuery, kLogItemInfoOwner );
 	}
@@ -103,14 +97,8 @@ void	CDbManager::LogTradeItem( CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlapp
 
 		kLogItemInfoTrader.kLogItem = kLogItemTrader;
 
-// 		TCHAR szQuery[MAX_QUERY_SIZE] = { 0, };
 // 
-// 		DBQryNewItemLog( szQuery, _countof( szQuery ), kLogItemInfoTrader );
 // 
-// 		if( pQuery->Exec( szQuery ) == FALSE )
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "[ QUERY EXECUTE FAILED(%s) ]" ), szQuery );
-// 		}
 
 		DBQryNewItemLog( *pQuery, kLogItemInfoTrader );
 	}
@@ -126,125 +114,55 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 	LogItemInfo kLogItemInfo;
 	kLogItemInfo.Deserialize( arRead );
 
-// 	TCHAR szQuery[MAX_QUERY_SIZE]	= { 0, };
 // 
-// 	DBQryNewItemLog( szQuery, _countof( szQuery ), kLogItemInfo );
 // 
-// 	if( pQuery->Exec( szQuery ) == FALSE )
-// 	{
-// 		FLERROR_LOG( PROGRAM_NAME, _T( "[ EXECUTE FAILED. Query(%s)]" ), szQuery );
-// 	}
 
 	DBQryNewItemLog( *pQuery, kLogItemInfo );
 	//////////////////////////////////////////////////////////////////////////
 
 
-// 	CAr arRead( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 // 
 // 	// If this is the handler part of the Database server, 
 // 	//	ACTION + character1 + character2 + place + seed1 + seed2 + balance1 + balance2 +
 // 	//	item count1 + item count2 + ( item unique number + item name + count )1 + .... + ( item unique number + item name + count )2 + .....
-// 	char chAction[2];
-// 	char lpszPlayer1[36], lpszPlayer2[36], lpszItemText[36];
-// 	arRead.ReadString( chAction, _countof( chAction ) );
-// 	char chswitch = chAction[0];
-// 	arRead.ReadString( lpszPlayer1, _countof( lpszPlayer1 ) );
-// 	arRead.ReadString( lpszPlayer2, _countof( lpszPlayer2 ) );
 // 
 // 	//////////////////////////////////////////////////////////////////////////
 // 	// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 // 	u_long idSendPlayer, idRecvPlayer;
-// 	idSendPlayer = idRecvPlayer = 0;
 // 
 // 	arRead >> idSendPlayer;
 // 	arRead >> idRecvPlayer;
 // 	//////////////////////////////////////////////////////////////////////////
 // 
-// 	CString strPlayer1	= lpszPlayer1;
-// 	CString strPlayer2	= lpszPlayer2;
-// 	strPlayer1.Replace( '\'', ' ' );
-// 	FLStrcpy( lpszPlayer1, _countof( lpszPlayer1 ), (LPCSTR)strPlayer1 );
-// 	strPlayer2.Replace( '\'', ' ' );
-// 	FLStrcpy( lpszPlayer2, _countof( lpszPlayer2 ), (LPCSTR)strPlayer2 );
 // 
-// 	DWORD dwWorldID;
 // 	arRead >> dwWorldID;
 // 	
-// 	int iSeed1, iSeed2;
-// 	int iReMainder1, iReMainder2;
 // 	arRead >> iSeed1 >> iSeed2;
 // 
-// 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 // 
-// 	switch( chswitch )
-// 	{
 // 	case 'T':
-// 		{
-// 			int nTradeID	= GetTradeNo();
 // 			// 0. tblTradeLog. Stores per-trade data (TradeID, time, and place are stored).
 // 			T_TRADE_ITEM_LOG kTradeLog;
-// 			memset( &kTradeLog, 0, sizeof( kTradeLog ) );
 // 			
-// 			kTradeLog.nFlag = 0;
-// 			kTradeLog.nTradeID = nTradeID;
-// 			kTradeLog.dwWorldID = dwWorldID;
 // 			
-// 			call_uspLoggingTrade( qry, kTradeLog );
 // 			
 // 			arRead >> iReMainder1 >> iReMainder2;
 // 			u_long idPlayer1, idPlayer2;
-// 			int nLevel1, nLevel2, nJob1, nJob2;
 // 			arRead >> idPlayer1 >> nLevel1 >> nJob1;
 // 			arRead >> idPlayer2 >> nLevel2 >> nJob2;
-// 			char lpAddr1[100]	= { 0, };
-// 			char lpAddr2[100]	= { 0, };
-// 			arRead.ReadString( lpAddr1, _countof( lpAddr1 ) );
-// 			arRead.ReadString( lpAddr2, _countof( lpAddr2 ) );
 // 			
 // 			// 1. tblTradeDetailLog. Per-person info of the trade (idPlayer, IP, etc.).
-// 			memset( &kTradeLog, 0, sizeof( kTradeLog ) );
 // 			
-// 			kTradeLog.nFlag = 1;
-// 			kTradeLog.nTradeID = nTradeID;
-// 			kTradeLog.idPlayer = idPlayer1;
-// 			kTradeLog.dwTradeGold = iSeed1;
-// 			FLStrcpy( kTradeLog.szAddress, _countof( kTradeLog.szAddress ), lpAddr1 );
-// 			kTradeLog.nLevel = nLevel1;
-// 			kTradeLog.nJob = nJob1;
 // 
-// 			call_uspLoggingTrade( qry, kTradeLog );
 // 
-// 			memset( &kTradeLog, 0, sizeof( kTradeLog ) );
 // 			
-// 			kTradeLog.nFlag = 1;
-// 			kTradeLog.nTradeID = nTradeID;
-// 			kTradeLog.idPlayer = idPlayer2;
-// 			kTradeLog.dwTradeGold = iSeed2;
-// 			FLStrcpy( kTradeLog.szAddress, _countof( kTradeLog.szAddress ), lpAddr2 );
-// 			kTradeLog.nLevel = nLevel2;
-// 			kTradeLog.nJob = nJob2;
 // 
-// 			call_uspLoggingTrade( qry, kTradeLog );
 // 
 // 			u_long uSize1, uSize2;
 // 			arRead >> uSize1 >> uSize2;
-// 			for( DWORD i = 0; i < uSize1; i++ )
-// 			{
-// 				memset( lpszItemText, 0, sizeof( lpszItemText ) );
 // 				SERIALNUMBER iSerialNumber;
-// 				int nItemNum = 0;
-// 				int	  nAbilityOption = 0;
-// 				int	  nItemResist = 0;
-// 				int	  nResistAbilityOption = 0;
-// 				int   nNegudo = 0;
-// 				int	  nMaxNegudo = 0;
-// 				DWORD dwItemId	= 0;
 // 				arRead >> dwItemId;
 // 				arRead >> iSerialNumber;
-// 				arRead.ReadString( lpszItemText, _countof( lpszItemText ) );
-// 				CString strItem	= lpszItemText;
-// 				strItem.Replace( '\'', ' ' );
-// 				FLStrcpy( lpszItemText, _countof( lpszItemText ), (LPCSTR)strItem );
 // 				arRead >> nItemNum;
 // 				arRead >> nAbilityOption;
 // 				arRead >> nItemResist;
@@ -253,45 +171,24 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 				arRead >> nMaxNegudo;
 // 
 // 				LogItemInfo aLogItem;
-// 				memset( &(aLogItem), 0, sizeof( aLogItem ) );
 // 				//aLogItem.SendName = lpszPlayer1;
 // 				//aLogItem.RecvName = lpszPlayer2;
-// 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), lpszPlayer1 );
-// 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), lpszPlayer2 );
 // 
 // 				//////////////////////////////////////////////////////////////////////////
 // 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
-// 				aLogItem.idSendPlayer = idSendPlayer;
-// 				aLogItem.idRecvPlayer = idRecvPlayer;
 // 				//////////////////////////////////////////////////////////////////////////
 // 
-// 				aLogItem.WorldId = dwWorldID;
-// 				aLogItem.Gold = iReMainder1 + iSeed1;
-// 				aLogItem.Gold2 = iReMainder1 + iSeed1;
-// 				aLogItem.ItemNo = iSerialNumber;
 // 				//aLogItem.ItemName = lpszItemText;
-// 				FLStrncpy( aLogItem.szItemName, _countof( aLogItem.szItemName ), lpszItemText, 30 );
 // 
-// 				aLogItem.itemNumber = nItemNum;
-// 				aLogItem.nAbilityOption = nAbilityOption;
-// 				aLogItem.nItemResist = nItemResist;
-// 				aLogItem.nResistAbilityOption = nResistAbilityOption;
-// 				aLogItem.Negudo = nNegudo;
-// 				aLogItem.MaxNegudo = nMaxNegudo;
-// 				aLogItem.Gold_1 = iReMainder2;
 // 				//aLogItem.Action = chAction;
-// 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), chAction );
 // 
 // 				arRead >> aLogItem.m_bCharged;
 // 				arRead >> aLogItem.m_dwKeepTime;
 // 				arRead >> aLogItem.nPiercedSize;
 // 				
-// 				size_t	k = 0;
 // 				
-// 				for( k=0; k<aLogItem.nPiercedSize; k++ )
 // 					arRead >> aLogItem.adwItemId[k];
 // 				arRead >> aLogItem.nUMPiercedSize;
-// 				for( k=0; k<aLogItem.nUMPiercedSize; k++ )
 // 					arRead >> aLogItem.adwUMItemId[k];
 // 
 // 				arRead >> aLogItem.nPetKind;
@@ -311,62 +208,17 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 				arRead >> aLogItem.nRandomOptionExtensionSize;
 // 				arRead >> aLogItem.wRandomOptionExtensionFlag;
 // 				
-// 				for( size_t nIndex = 0; nIndex < MAX_RANDOMOPTION_SIZE; ++nIndex )
-// 				{
 // 					arRead >> aLogItem.awDstID[ nIndex ];
 // 					arRead >> aLogItem.ashAdjValue[ nIndex ];
-// 				}
 // 
-// 				DBQryNewItemLog( szQuery, _countof( szQuery ), aLogItem );
 // 
-// 				if ( FALSE == qry->Exec( szQuery ) )
-// 				{
-// 					FLERROR_LOG( PROGRAM_NAME, _T( "%s, %s" ), lpszPlayer1, lpszPlayer2 );
-// 					return;
-// 				}
 // 				// 2. tblTradeItemLog. Info on items being traded (ItemIndex, SerialNo, etc.).
 // 				T_TRADE_ITEM_LOG kTradeLogSecong;
-// 				memset( &kTradeLogSecong, 0, sizeof( kTradeLogSecong ) );
 // 
-// 				kTradeLogSecong.nFlag							= 2;
-// 				kTradeLogSecong.nTradeID						= nTradeID;
-// 				kTradeLogSecong.idPlayer						= idPlayer2;
-// 				kTradeLogSecong.nItemIndex					= dwItemId;
-// 				kTradeLogSecong.iItemSerialNum				= iSerialNumber;
-// 				kTradeLogSecong.nItemCnt						= nItemNum;
-// 				kTradeLogSecong.nAbilityOpt					= nAbilityOption;
-// 				kTradeLogSecong.nItemResist					= nItemResist;
-// 				kTradeLogSecong.nResistAbilityOpt				= nResistAbilityOption;
-// 				kTradeLogSecong.dwCouplePlayerId				= aLogItem.dwCouplePlayerId;
-// 				kTradeLogSecong.nLevelDown					= aLogItem.nLevelDown;
-// 				kTradeLogSecong.wRandomOptionOriginId			= aLogItem.wRandomOptionOriginId;
-// 				kTradeLogSecong.nRandomOptionExtensionSize	= aLogItem.nRandomOptionExtensionSize;
-// 				kTradeLogSecong.wRandomOptionExtensionFlag	= aLogItem.wRandomOptionExtensionFlag;
-// 				for( size_t nIndex = 0; nIndex < MAX_RANDOMOPTION_SIZE; ++nIndex )
-// 				{
-// 					kTradeLogSecong.awDstID[ nIndex ]		= aLogItem.awDstID[ nIndex ];
-// 					kTradeLogSecong.ashAdjValue[ nIndex ]		= aLogItem.ashAdjValue[ nIndex ];
-// 				}
 // 				
-// 				call_uspLoggingTrade( qry, kTradeLogSecong );
-// 			}
-// 			for( DWORD i = 0; i < uSize2; i++ )
-// 			{
-// 				memset( lpszItemText, 0, sizeof( lpszItemText ) );
 // 				SERIALNUMBER iSerialNumber;
-// 				int nItemNum = 0;
-// 				int	  nAbilityOption = 0;
-// 				int	  nItemResist = 0;
-// 				int	  nResistAbilityOption = 0;
-// 				int   nNegudo = 0;
-// 				int		nMaxNegudo	= 0;
-// 				DWORD dwItemId	= 0;
 // 				arRead >> dwItemId;
 // 				arRead >> iSerialNumber;
-// 				arRead.ReadString( lpszItemText, _countof( lpszItemText ) );
-// 				CString strItem	= lpszItemText;
-// 				strItem.Replace( '\'', ' ' );
-// 				FLStrcpy( lpszItemText, _countof( lpszItemText ), (LPCSTR)strItem );
 // 				arRead >> nItemNum;
 // 				arRead >> nAbilityOption;
 // 				arRead >> nItemResist;
@@ -375,43 +227,23 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 				arRead >> nMaxNegudo;
 // 
 // 				LogItemInfo aLogItem;
-// 				memset( &(aLogItem), 0, sizeof( aLogItem ) );
 // 				//aLogItem.SendName = lpszPlayer2;
 // 				//aLogItem.RecvName = lpszPlayer1;
-// 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), lpszPlayer2 );
-// 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), lpszPlayer1 );
 // 
 // 				//////////////////////////////////////////////////////////////////////////
 // 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
-// 				aLogItem.idSendPlayer = idSendPlayer;
-// 				aLogItem.idRecvPlayer = idRecvPlayer;
 // 				//////////////////////////////////////////////////////////////////////////
 // 
-// 				aLogItem.WorldId = dwWorldID;
-// 				aLogItem.Gold = iReMainder2 + iSeed2;
-// 				aLogItem.Gold2 = iReMainder2 + iSeed2;
-// 				aLogItem.ItemNo = iSerialNumber;
 // 				//aLogItem.ItemName = lpszItemText;
-// 				FLStrncpy( aLogItem.szItemName, _countof( aLogItem.szItemName ), lpszItemText, 30 );
 // 
-// 				aLogItem.itemNumber = nItemNum;
-// 				aLogItem.nAbilityOption = nAbilityOption;
-// 				aLogItem.nItemResist = nItemResist;
-// 				aLogItem.nResistAbilityOption = nResistAbilityOption;
-// 				aLogItem.Negudo = nNegudo;
-// 				aLogItem.MaxNegudo	= nMaxNegudo;
-// 				aLogItem.Gold_1 = iReMainder1;
 // 				//aLogItem.Action = chAction;
-// 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), chAction );
 // 				
 // 				arRead >> aLogItem.m_bCharged;
 // 				arRead >> aLogItem.m_dwKeepTime;
 // 
 // 				arRead >> aLogItem.nPiercedSize;
-// 				for( size_t j=0; j<aLogItem.nPiercedSize; j++ )
 // 					arRead >> aLogItem.adwItemId[j];
 // 				arRead >> aLogItem.nUMPiercedSize;
-// 				for( size_t j=0; j<aLogItem.nUMPiercedSize; j++ )
 // 					arRead >> aLogItem.adwUMItemId[j];
 // 
 // 				arRead >> aLogItem.nPetKind;
@@ -431,132 +263,42 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 				arRead >> aLogItem.nRandomOptionExtensionSize;
 // 				arRead >> aLogItem.wRandomOptionExtensionFlag;
 // 
-// 				for( size_t nIndex = 0; nIndex < MAX_RANDOMOPTION_SIZE; ++nIndex )
-// 				{
 // 					arRead >> aLogItem.awDstID[ nIndex ];
 // 					arRead >> aLogItem.ashAdjValue[ nIndex ];
-// 				}
 // 
-// 				DBQryNewItemLog( szQuery, _countof( szQuery ), aLogItem );
 // 
-// 				if ( FALSE == qry->Exec( szQuery ) )
-// 				{
-// 					FLERROR_LOG( PROGRAM_NAME, _T( "%s, %s" ), lpszPlayer1, lpszPlayer2 );
-// 					return;
-// 				}
 // 				// 2. tblTradeItemLog. Info on items being traded (ItemIndex, SerialNo, etc.).
 // 				T_TRADE_ITEM_LOG kTradeLogThird;
-// 				memset( &kTradeLogThird, 0, sizeof( kTradeLogThird ) );
 // 				
-// 				kTradeLogThird.nFlag							= 2;
-// 				kTradeLogThird.nTradeID						= nTradeID;
-// 				kTradeLogThird.idPlayer						= idPlayer1;
-// 				kTradeLogThird.nItemIndex					= dwItemId;
-// 				kTradeLogThird.iItemSerialNum				= iSerialNumber;
-// 				kTradeLogThird.nItemCnt						= nItemNum;
-// 				kTradeLogThird.nAbilityOpt					= nAbilityOption;
-// 				kTradeLogThird.nItemResist					= nItemResist;
-// 				kTradeLogThird.nResistAbilityOpt				= nResistAbilityOption;
-// 				kTradeLogThird.dwCouplePlayerId				= aLogItem.dwCouplePlayerId;
-// 				kTradeLogThird.nLevelDown					= aLogItem.nLevelDown;
-// 				kTradeLogThird.wRandomOptionOriginId			= aLogItem.wRandomOptionOriginId;
-// 				kTradeLogThird.nRandomOptionExtensionSize	= aLogItem.nRandomOptionExtensionSize;
-// 				kTradeLogThird.wRandomOptionExtensionFlag	= aLogItem.wRandomOptionExtensionFlag;
-// 				for( size_t nIndex = 0; nIndex < MAX_RANDOMOPTION_SIZE; ++nIndex )
-// 				{
-// 					kTradeLogThird.awDstID[ nIndex ]		= aLogItem.awDstID[ nIndex ];
-// 					kTradeLogThird.ashAdjValue[ nIndex ]		= aLogItem.ashAdjValue[ nIndex ];
-// 				}
 // 				
-// 				call_uspLoggingTrade( qry, kTradeLogThird );
-// 			}
-// 			if( iSeed1 > 0 )
-// 			{
 // 				LogItemInfo aLogItem;
-// 				memset( &(aLogItem), 0, sizeof( aLogItem ) );
 // 				//aLogItem.SendName = lpszPlayer1;
 // 				//aLogItem.RecvName = lpszPlayer2;
-// 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), lpszPlayer1 );
-// 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), lpszPlayer2 );
 // 
 // 				//////////////////////////////////////////////////////////////////////////
 // 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
-// 				aLogItem.idSendPlayer = idSendPlayer;
-// 				aLogItem.idRecvPlayer = idRecvPlayer;
 // 				//////////////////////////////////////////////////////////////////////////
 // 
-// 				aLogItem.WorldId = dwWorldID;
-// 				aLogItem.Gold = iReMainder1 + iSeed1;
-// 				aLogItem.Gold2 = iReMainder1;
 // 				//aLogItem.ItemName = "SEED";
-// 				FLSPrintf( aLogItem.szItemName, _countof( aLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
-// 				aLogItem.itemNumber = iSeed1;
-// 				aLogItem.Gold_1 = iReMainder2;
 // 				//aLogItem.Action = chAction;
-// 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), chAction );
-// 				DBQryNewItemLog( szQuery, _countof( szQuery ), aLogItem );
 // 
-// 				if ( FALSE == qry->Exec( szQuery ) )
-// 				{
-// 					FLERROR_LOG( PROGRAM_NAME, _T( "%s, %s" ), lpszPlayer1, lpszPlayer2 );
-// 					return;
-// 				}
-// 			}
-// 			if( iSeed2 > 0 )
-// 			{
 // 				LogItemInfo aLogItem;
-// 				memset( &(aLogItem), 0, sizeof( aLogItem ) );
 // 				//aLogItem.SendName = lpszPlayer2;
 // 				//aLogItem.RecvName = lpszPlayer1;
-// 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), lpszPlayer2 );
-// 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), lpszPlayer1 );
 // 
 // 				//////////////////////////////////////////////////////////////////////////
 // 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
-// 				aLogItem.idSendPlayer = idSendPlayer;
-// 				aLogItem.idRecvPlayer = idRecvPlayer;
 // 				//////////////////////////////////////////////////////////////////////////
 // 
-// 				aLogItem.WorldId = dwWorldID;
-// 				aLogItem.Gold = iReMainder2 + iSeed2;
-// 				aLogItem.Gold2 = iReMainder2;
 // 				//aLogItem.ItemName = "SEED";
-// 				FLSPrintf( aLogItem.szItemName, _countof( aLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
-// 				aLogItem.itemNumber = iSeed2;
-// 				aLogItem.Gold_1 = iReMainder1;
 // 				//aLogItem.Action = chAction;
-// 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), chAction );
-// 				DBQryNewItemLog( szQuery, _countof( szQuery ), aLogItem );
 // 
-// 				if ( FALSE == qry->Exec( szQuery ) )
-// 				{
-// 					FLERROR_LOG( PROGRAM_NAME, _T( "%s, %s" ), lpszPlayer1, lpszPlayer2 );
-// 					return;
-// 				}	
-// 			}
-// 			break;
-// 		}
 // 	default:
-// 		{
-// 			memset( lpszItemText, 0, sizeof( lpszItemText ) );
 // 			SERIALNUMBER	ItemNo;
-// 			DWORD nItemNum = 0;
-// 			int nNegudo = 0; // durability
-// 			int nMaxNegudo	= 0; 
-// 			int	  nAbilityOption = 0;
-// 			DWORD dwGold_1 = 0;
-// 			int nSlot = 0;
-// 			int nSlot1 = 0;
-// 			int nItemResist = 0;
-// 			int nResistAbilityOption = 0;
 // 			
 // 			arRead >> ItemNo;
 // 			arRead >> nNegudo;
 // 			arRead >> nMaxNegudo;
-// 			arRead.ReadString( lpszItemText, _countof( lpszItemText ) );
-// 			CString strItem	= lpszItemText;
-// 			strItem.Replace( '\'', ' ' );
-// 			FLStrcpy( lpszItemText, _countof( lpszItemText ), (LPCSTR)strItem );
 // 			arRead >> nItemNum;
 // 			arRead >> nAbilityOption;
 // 			arRead >> dwGold_1;
@@ -566,45 +308,23 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 			arRead >> nResistAbilityOption;
 // 
 // 			LogItemInfo aLogItem;
-// 			memset( &(aLogItem), 0, sizeof( aLogItem ) );
 // 			//aLogItem.SendName = lpszPlayer1;
 // 			//aLogItem.RecvName = lpszPlayer2;
-// 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), lpszPlayer1 );
-// 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), lpszPlayer2 );
 // 
 // 			//////////////////////////////////////////////////////////////////////////
 // 			// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
-// 			aLogItem.idSendPlayer = idSendPlayer;
-// 			aLogItem.idRecvPlayer = idRecvPlayer;
 // 			//////////////////////////////////////////////////////////////////////////
 // 
-// 			aLogItem.WorldId = dwWorldID;
-// 			aLogItem.Gold = iSeed1;
-// 			aLogItem.Gold2 = iSeed2;
-// 			aLogItem.ItemNo		= ItemNo;
 // 			//aLogItem.ItemName = lpszItemText;
-// 			FLStrncpy( aLogItem.szItemName, _countof( aLogItem.szItemName ), lpszItemText, 30 );
 // 
-// 			aLogItem.itemNumber = nItemNum;
-// 			aLogItem.nAbilityOption = nAbilityOption;
-// 			aLogItem.nItemResist = nItemResist;
-// 			aLogItem.nResistAbilityOption = nResistAbilityOption;
-// 			aLogItem.Negudo = nNegudo;
-// 			aLogItem.MaxNegudo	= nMaxNegudo;
-// 			aLogItem.Gold_1 = dwGold_1;
-// 			aLogItem.nSlot = nSlot;
-// 			aLogItem.nSlot1 = nSlot1;
 // 			//aLogItem.Action = chAction;
-// 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), chAction );
 // 
 // 			arRead >> aLogItem.m_bCharged;
 // 			arRead >> aLogItem.m_dwKeepTime;
 // 
 // 			arRead >> aLogItem.nPiercedSize;
-// 			for( size_t i=0; i<aLogItem.nPiercedSize; i++ )
 // 				arRead >> aLogItem.adwItemId[i];
 // 			arRead >> aLogItem.nUMPiercedSize;
-// 			for( size_t i=0; i<aLogItem.nUMPiercedSize; i++ )
 // 				arRead >> aLogItem.adwUMItemId[i];
 // 
 // 			arRead >> aLogItem.nPetKind;
@@ -624,24 +344,10 @@ void CDbManager::LogItem(CQuery *pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 // 			arRead >> aLogItem.nRandomOptionExtensionSize;
 // 			arRead >> aLogItem.wRandomOptionExtensionFlag;
 // 
-// 			for( size_t nIndex = 0; nIndex < MAX_RANDOMOPTION_SIZE; ++nIndex )
-// 			{
 // 				arRead >> aLogItem.awDstID[ nIndex ];
 // 				arRead >> aLogItem.ashAdjValue[ nIndex ];
-// 			}
 // 
-// 			DBQryNewItemLog( szQuery, _countof( szQuery ), aLogItem );
 // 
-// 			if ( FALSE == qry->Exec( szQuery ) )
-// 			{
-// 				FLERROR_LOG( PROGRAM_NAME, _T( "LogItem %s, %s" ), lpszPlayer1, lpszPlayer2 );
-// 				if( strlen( szQuery ) < 4096 )
-// 					FLERROR_LOG( PROGRAM_NAME, _T( "LogItem Qyery => %s" ), szQuery );
-// 				return;
-// 			}
-// 			break;
-// 		}
-// 	}
 }
 
 void CDbManager::LogPlayDeath(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus)
@@ -673,13 +379,11 @@ void CDbManager::LogPlayDeath(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPl
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 
 	//	mulcom	BEGIN100407	LOG_STR L2 cMurder quotation mark removed
-	//DBQryLog( szQuery, "L2", uidPlayer, iServer_No, 0, iLevel, 0, 0, 0, 0, 0, 0, 0, 0, 0, 'A', dWorld_No, cMurder, Pos.x, Pos.y, Pos.z, iAttackDmg, iMaxHP );
 	CString	strMurderName	= cMurder;
 	strMurderName.Replace( "'", " " );
 
 	//	100805	CSTRING GETBUFFER	CAUTION ??????
 // 	DBQryLog( szQuery, "L2", uidPlayer, iServer_No, 0, iLevel, 0, 0, 0,
-// 		0, 0, 0, 0, 0, 0, 'A', dWorld_No, strMurderName.GetBuffer(), Pos.x, Pos.y, Pos.z, iAttackDmg, iMaxHP );
 	DBQryLog( szQuery, _countof( szQuery ), "L2", uidPlayer, iServer_No, 0, iLevel, 0, 0, 0,
 		0, 0, 0, 0, 0, 0, 'A', dWorld_No, (LPTSTR)( strMurderName.GetString() ), Pos.x, Pos.y, Pos.z, iAttackDmg, iMaxHP );
 	//	mulcom	BEGIN100407	LOG_STR L2 cMurder quotation mark removed
@@ -691,7 +395,6 @@ void CDbManager::LogPlayDeath(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPl
 		return;
 	}
 
-//	qry->Clear();
 }
 
 void CDbManager::LogLevelUp(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus)
@@ -809,8 +512,6 @@ void CDbManager::LogServerDeath(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlapped
 // 		0, 0, 0, 0, 0, 0, 'A',
 // 		0, '\0', 0.0f, 0.0f, 0.0f, 0, 0,
 // 		0, 0, 0, 0, '\0', 0, 0,
-// 		0, strStart.GetBuffer( strStart.GetLength() ) );
-// 	strStart.ReleaseBuffer( strStart.GetLength() );
 	DBQryLog( szQuery, _countof( szQuery ), "L8", 0, iServer_No, 0, 0, 0, 0, 0,
 		0, 0, 0, 0, 0, 0, 'A',
 		0, '\0', 0.0f, 0.0f, 0.0f, 0, 0,
@@ -839,15 +540,12 @@ void	CDbManager::LogGetHonorTime(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 	FLSPrintf( szQuery, _countof( szQuery ),
 		"uspHonorLog @serverindex='%02d',@idPlayer='%07d',@nHonor='%d'",  g_appInfo.dwSys,uidPlayer, nGetHonor );
-//	qry->Clear();
 	if ( FALSE == qry->Exec( szQuery ) )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
-//		qry->Clear();
 		return;
 	}
 
-//	qry->Clear();
 }
 
 void CDbManager::LogUniqueItem(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus)
@@ -899,14 +597,11 @@ void CDbManager::LogQuest(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus)
 	
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 
-//	qry->Clear();
 	if( Action == 1 ) // Quest start
 	{
 		//	100805	CSTRING GETBUFFER	CAUTION
 // 		DBQryLog( szQuery, "L6", uidPlayer, iServer_No, 0, 0, 0, 0, 0, 
 // 			0, 0, 0, 0, 0, 0, 'C', 0, '\0', 0.0f, 0.0f, 0.0f, 0, 0, 0,
-// 			0, 0, 0, '\0', 0, 0, 0, strQuestTime.GetBuffer( strQuestTime.GetLength() ), 0, '\0', nQuest );
-// 		strQuestTime.ReleaseBuffer( strQuestTime.GetLength() );
 		DBQryLog( szQuery, _countof( szQuery ), "L6", uidPlayer, iServer_No, 0, 0, 0, 0, 0, 
 			0, 0, 0, 0, 0, 0, 'C', 0, '\0', 0.0f, 0.0f, 0.0f, 0, 0, 0,
 			0, 0, 0, '\0', 0, 0, 0, (LPTSTR)( strQuestTime.GetString() ), 0, '\0', nQuest );
@@ -917,15 +612,12 @@ void CDbManager::LogQuest(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus)
 			return;
 		}
 
-//		qry->Clear();
 	}
 	else	// Quest complete
 	{
 		//	100805	CSTRING GETBUFFER	CAUTION
 // 		DBQryLog( szQuery, "L7", uidPlayer, iServer_No, 0, 0, 0, 0, 0, 
 // 			0, 0, 0, 0, 0, 0, 'A', 0, '\0', 0.0f, 0.0f, 0.0f, 0, 0, 0,
-// 			0, 0, 0, '\0', 0, 0, 0, strQuestTime.GetBuffer( strQuestTime.GetLength() ), 0, '\0', nQuest );
-// 		strQuestTime.ReleaseBuffer( strQuestTime.GetLength() );
 		DBQryLog( szQuery, _countof( szQuery ), "L7", uidPlayer, iServer_No, 0, 0, 0, 0, 0, 
 			0, 0, 0, 0, 0, 0, 'A', 0, '\0', 0.0f, 0.0f, 0.0f, 0, 0, 0,
 			0, 0, 0, '\0', 0, 0, 0, (LPTSTR)( strQuestTime.GetString() ), 0, '\0', nQuest );
@@ -936,7 +628,6 @@ void CDbManager::LogQuest(CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus)
 			return;
 		}
 
-//		qry->Clear();
 	}
 }
 
@@ -988,22 +679,18 @@ void CDbManager::Gamema_Chat( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPl
 	FLSPrintf( szQuery, _countof( szQuery ),
 		"LOG_GAMEMASTER_STR @im_idPlayer='%07d',@iserverindex='%02d',@iszWords='%s'", uidPlayer, g_appInfo.dwSys, strBuf );
 
-//	qry->Clear();
 	if ( FALSE == qry->Exec( szQuery ) )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
-//		qry->Clear();
 		return;
 	}
 
-//	qry->Clear();
 }
 
 void CDbManager::LogConcurrentUserNumber( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
 	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 	
-	//	qry->Clear();
 	
 	int cbSize;
 	int anCount[64] = { 0 };
@@ -1025,7 +712,6 @@ void CDbManager::LogConcurrentUserNumber( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDb
 	
 	qry->Exec( szQuery );
 	
-	//	qry->Clear();	
 }
 
 void CDbManager::LogPkPvp( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
@@ -1125,7 +811,6 @@ void CDbManager::LogSchool( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus
 		return;
 	}
 			
-//	qry->Clear();		
 }
 
 void CDbManager::LogSkillPoint( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
@@ -1202,7 +887,6 @@ BOOL	CDbManager::DBQryNewItemLog( CQuery & kQuery, const LogItemInfo & kLogItemI
 	kQuery.BindParameterInt( SQL_PARAM_INPUT, &kLog.WorldId );
 	kQuery.BindParameterInt( SQL_PARAM_INPUT, &kLog.Gold );
 	kQuery.BindParameterInt( SQL_PARAM_INPUT, &kLog.Gold2 );
-//	kQuery.BindParameterInt64( SQL_PARAM_INPUT, &kLog.kLogItem.dwSerialNumber );
 	kQuery.BindParameterInt( SQL_PARAM_INPUT, &kLog.kLogItem.dwSerialNumber );
 	kQuery.BindParameterVarChar( SQL_PARAM_INPUT, _countof( kLog.kLogItem.szItemName ) - 1, kLog.kLogItem.szItemName );
 	kQuery.BindParameterInt( SQL_PARAM_INPUT, &kLog.kLogItem.nHitPoint );
@@ -1349,25 +1033,14 @@ BOOL	CDbManager::DBQryNewItemLog( CQuery & kQuery, const LogItemInfo & kLogItemI
 }
 
 // BOOL CDbManager::call_uspLoggingTrade( CQuery* pQuery, const T_TRADE_ITEM_LOG & kTradeItemLog )
-// {
-// 	char pszQuery[1024]	= { 0, };
-// 	switch( kTradeItemLog.nFlag )
-// 	{
 // 		case 0:
-// 			{
 // 				FLSPrintf( pszQuery, _countof( pszQuery ), "uspLoggingTrade @pFlag=0, @pTradeID=%d, @pserverindex='%02d', @pWorldID=%d",
 // 					kTradeItemLog.nTradeID, g_appInfo.dwSys, kTradeItemLog.dwWorldID );
-// 				break;
-// 			}
 // 		case 1:
-// 			{
 // 				FLSPrintf( pszQuery, _countof( pszQuery ), "uspLoggingTrade @pFlag=1, @pTradeID=%d, @pserverindex='%02d', @pWorldID=%d, @pidPlayer='%07d', @pTradeGold=%d, @pPlayerIP='%s', @pLevel=%d, @pJob=%d",
 // 					kTradeItemLog.nTradeID, g_appInfo.dwSys, kTradeItemLog.dwWorldID, kTradeItemLog.idPlayer, kTradeItemLog.dwTradeGold
 // 					, kTradeItemLog.szAddress, kTradeItemLog.nLevel, kTradeItemLog.nJob );
-// 				break;
-// 			}
 // 		case 2:
-// 			{
 // 				FLSPrintf( pszQuery, _countof( pszQuery ), "uspLoggingTrade @pFlag=2, @pTradeID=%d, @pserverindex='%02d', @pidPlayer='%07d'"
 // 					", @pItemIndex='%d', @pItemSerialNum=%d, @pItemCnt=%d, @pAbilityOpt=%d, @pItemResist=%d, @pResistAbilityOpt=%d, @pRandomOpt=%I64d"
 // 					", @idCouplePlayer=%d, @nLevelDown=%d, @nRandomOptionOriginId=%d"
@@ -1387,18 +1060,8 @@ BOOL	CDbManager::DBQryNewItemLog( CQuery & kQuery, const LogItemInfo & kLogItemI
 // 					, kTradeItemLog.kLogItem.arrDstID[1], kTradeItemLog.kLogItem.arrAdjValue[1]
 // 					, kTradeItemLog.kLogItem.arrDstID[2], kTradeItemLog.kLogItem.arrAdjValue[2]
 // 					, kTradeItemLog.kLogItem.arrDstID[3], kTradeItemLog.kLogItem.arrAdjValue[3] );
-// 				break;
-// 			}
-// 	}
 // 
-// 	if ( FALSE == pQuery->Exec( pszQuery ) )
-// 	{
-// 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), pszQuery );
-// 		return FALSE;
-// 	}
 // 
-// 	return TRUE;
-// }
 
 void	CDbManager::WriteLogItem( const LogItemInfo & kLogItemInfo )
 {
@@ -1564,7 +1227,6 @@ void CDbManager::LogExpBox( CQuery* pQuery, LPDB_OVERLAPPED_PLUS pov )
 
 	if ( FALSE == pQuery->Exec( pszQuery ) )
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), pszQuery );
-//	FLTRACE_LOG( PROGRAM_NAME, pszQuery );
 }
 
 void CDbManager::LogInstanceDungeon( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )

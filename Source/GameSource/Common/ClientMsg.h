@@ -32,7 +32,6 @@ class CClientMsg : public CPtrArray
 	int    m_nLinePos;
 	int    m_nLineSpace;
 	int    m_nBeginLine;
-	//int    m_nAddLineNum;
 	void  Scroll();
 public:
 	CD3DFont* m_pFont;
@@ -50,7 +49,6 @@ public:
 	void SetLinePos(C2DRender* p2DRender,int nLinePos);
 	void SetRectPage(C2DRender* p2DRender,CRect rect);
 	void SetLineNum(C2DRender* p2DRender,int nLineNum);
-//	void MakeImageString(C2DRender* p2DRender);
 	void AddMessage( LPCTSTR lpszMessage, DWORD RGB, BOOL bEffect = FALSE );
 
     // Initializing and destroying device-dependent objects

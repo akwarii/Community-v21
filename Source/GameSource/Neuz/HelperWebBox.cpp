@@ -34,7 +34,6 @@ CHelperWebBox* CHelperWebBox::GetInstance( void )
 //-----------------------------------------------------------------------------
 void CHelperWebBox::Initialize( void )
 {
-	//InitWebCtrl( );
 	InitializeWebInformation();
 
 	D3DDEVICE->SetDialogBoxMode( TRUE );
@@ -42,14 +41,6 @@ void CHelperWebBox::Initialize( void )
 	m_hInstance = g_Neuz.m_hInstance;
 	m_hParent = g_Neuz.GetSafeHwnd();
 
-	//if( g_Option.m_nResWidth >= 1024 && g_Option.m_nResHeight >= 768 )
-	//{
-	//	m_rectHelperWeb.SetRect( -1, 0, HELPER_WEB_SIZE_LARGE_X + 5, HELPER_WEB_SIZE_LARGE_Y );
-	//}
-	//else
-	//{
-	//	m_rectHelperWeb.SetRect( -1, 0, HELPER_WEB_SIZE_NORMAL_X + 5, HELPER_WEB_SIZE_NORMAL_Y );
-	//}
 
 	Close();
 
@@ -223,7 +214,6 @@ void CHelperWebBox::AutoPostion( )
 	CWndHelperWebBox* pWndHelperWebBox = ( CWndHelperWebBox* )g_WndMng.GetApplet( APP_WEBBOX2 );
 	if( pWndHelperWebBox )
 	{
-		//CRect rect = pWndHelperWebBox->GetWndRect();	
 		CRect rect = pWndHelperWebBox->GetWndRect();	
 		xLeft = rcCenter.left + rect.left + 8;
 		yTop = rcCenter.top + rect.top + 32;
@@ -238,7 +228,6 @@ void CHelperWebBox::AutoPostion( )
 		GapH = 9;
 
 	SetWindowPos( m_hDialog, NULL, xLeft, yTop+GapH, nHelperWebSizeX, nHelperWebSizeY,  SWP_NOZORDER | SWP_NOACTIVATE );
-	//	MoveWindow( m_hDialog, xLeft, yTop + GapH, nHelperWebSizeX, nHelperWebSizeY, TRUE );
 }
 //-----------------------------------------------------------------------------
 void CHelperWebBox::SetSize( int cx, int cy )
@@ -253,9 +242,6 @@ void CHelperWebBox::SetSize( int cx, int cy )
 void CHelperWebBox::OnSize( int cx, int cy )
 {
 //	CRect rect;
-//	::GetWindowRect( m_hDialog, &rect );
-//	::MoveWindow( m_hDialog, rect.left, rect.top, cx, cy, TRUE );
-//	::SetWindowPos( m_hDialog, NULL, rect.left, rect.top, cx, cy, SWP_FRAMECHANGED );
 }
 //-----------------------------------------------------------------------------
 
@@ -265,11 +251,6 @@ BOOL CALLBACK HelperWebDialogProc( HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lP
 
 	int nHelperWebSizeX = CHelperWebBox::HELPER_WEB_SIZE_NORMAL_X;
 	int nHelperWebSizeY = CHelperWebBox::HELPER_WEB_SIZE_NORMAL_Y;
-//	if( g_Option.m_nResWidth >= 1024 && g_Option.m_nResHeight >= 768 )
-//	{
-//		nHelperWebSizeX = CHelperWebBox::HELPER_WEB_SIZE_NORMAL_X;
-//		nHelperWebSizeY = CHelperWebBox::HELPER_WEB_SIZE_LARGE_Y;
-//	}
 
 	switch( Msg )
 	{

@@ -80,7 +80,6 @@ void CWndMessageBox::OnInitialUpdate()
 
 	rect.DeflateRect( 10, 10, 10, 35 );
 	m_wndText.AddWndStyle( WBS_VSCROLL );
-	//m_wndText.AddWndStyle( WBS_NOFRAME );
 	m_wndText.Create( WBS_NODRAWFRAME, rect, this, 0 );
 
 	switch(m_nType)
@@ -338,7 +337,6 @@ void CWndMessageBoxUpper::OnInitialUpdate()
 
 	rect.DeflateRect( 10, 10, 10, 35 );
 	m_wndText.AddWndStyle( WBS_VSCROLL );
-	//m_wndText.AddWndStyle( WBS_NOFRAME );
 	m_wndText.Create( WBS_NODRAWFRAME, rect, this, 0 );
 
 	switch(m_nType)
@@ -476,7 +474,6 @@ BOOL CWndMessageBoxUpper::Initialize( LPCTSTR lpszMessage, CWndBase* pWndParent,
 {
 	m_bPostLogoutMsg = bPostLogoutMsg;
 	CRect rect = m_pWndRoot->MakeCenterRect( 250, 130 );
-	//Create( _T( "Message Box" ), nType, rect, APP_MESSAGEBOX );
 	if( g_WndMng.m_pWndWorld && g_WndMng.m_pWndWorld->GetMouseMode() == 1 )	// In FPS mode
 	{
 		g_WndMng.m_pWndWorld->SetMouseMode( 0 );

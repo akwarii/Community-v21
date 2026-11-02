@@ -137,13 +137,11 @@ HRESULT CCaption::InvalidateDeviceObjects()
 }
 void CCaption::Render( CPoint ptBegin, C2DRender* p2DRender )
 {
-	//CD3DFont* pFontOld = p2DRender->GetFont();
 	int nCount = m_nCount > m_aCaption.GetSize() ? m_aCaption.GetSize() : m_nCount;
 
 	for( int i = 0; i < nCount; i++ )
 	{
 		LPCAPTION lpCaption = ( LPCAPTION ) m_aCaption.GetAt( i );
-		//p2DRender->SetFont( lpCaption->m_pFont );
 		CRect rect = p2DRender->m_clipRect;//GetWndRect();
 		CPoint point = CPoint( rect.Width() / 2, 0 );
 
@@ -161,14 +159,12 @@ void CCaption::Render( CPoint ptBegin, C2DRender* p2DRender )
 		}
 
 		point.x	= (LONG)( point.x - ( ( size.cx / 2 ) * fXScale ) );
-		//point.y -= ( size.cy / 2 ) * fYScale;
 		point += ptBegin;
 
 		//gmpbigsun(20111027) : Correction when exceeding the screen size
 		if( point.x < 1 )
 			point.x = 1;
 
-//		CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 
 		if( lpCaption->m_nAlpha )
 		{
@@ -193,7 +189,6 @@ void CCaption::Render( CPoint ptBegin, C2DRender* p2DRender )
 		}
 		ptBegin.y += size.cy;
 	}
-//	p2DRender->SetFont( pFontOld );
 }
 void CCaption::AddCaption( LPCTSTR lpszCaption, CD3DFontAPI* pFont, BOOL bChatLog, DWORD dwColor )
 {
@@ -404,7 +399,6 @@ void CCapTime::Render( CPoint ptBegin, C2DRender* p2DRender )
 	strTemp.AddParsingString( strTime );
 	strTime = strTemp;
 
-	//p2DRender->SetFont( lpCaption->m_pFont );
 	CRect rect = p2DRender->m_clipRect;//GetWndRect();
 	CPoint point = CPoint( rect.Width() / 2, 0 );
 	FLOAT fXScale = m_fXScale; // Up to 7x size 
@@ -413,7 +407,6 @@ void CCapTime::Render( CPoint ptBegin, C2DRender* p2DRender )
 	point.y	= (LONG)( point.y - ( ( m_size.cy / 2 ) * fYScale ) );
 	point += ptBegin;
 
-	//CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 
 	//gmpbigsun( 20110926 ) : safety
 	if( fXScale < 1.0f || fYScale < 1.0f )
@@ -597,15 +590,11 @@ CWndWorld::CWndWorld()
 	m_bFreeMove = FALSE;
 	m_bBGM = FALSE;
 	SetFullMax( TRUE );
-//	m_pWndWorld = this;
 	g_WndMng.m_pWndWorld = this;
 	m_fHigh = -1.0f;
 	m_fLow  = 999999.0f;
-	//m_bCameraLock=FALSE;
-	//m_pSelectObj = NULL;
 	m_bNewSelect = TRUE;
 	m_bFlyMove = FALSE;
-	//m_pWndDialog = NULL;
 	m_nMouseMode = 0;
 
 	s_bUped = s_bDowned = s_bLefted = s_bRighted = FALSE;
@@ -629,9 +618,7 @@ CWndWorld::CWndWorld()
 	m_bAutoAttack = FALSE;
 	m_dwNextSkill = NEXTSKILL_NONE;
 
-	//m_pCaptureObj = NULL;
 
-	//m_pWndTradeGold = NULL;
 	m_objidTracking		= NULL_ID;
 	m_dwDropTime	= GetTickCount();
 	
@@ -728,7 +715,6 @@ CWndWorld::CWndWorld()
 
 CWndWorld::~CWndWorld()
 {
-	//SAFE_DELETE( m_pWndDialog );
 	g_ClientMsg.ClearAllMessage();
 	DeleteDeviceObjects();
 	SAFE_DELETE( m_pEAShow );
@@ -760,7 +746,6 @@ void CWndWorld::OnDraw( C2DRender* p2DRender )
 	{
 		nHour	= g_GameTimer.m_nHour;
 		FLSPrintf( str, _countof( str ), _T("gametime : %04d %02d:%02d:%02d	\r\n"), g_GameTimer.m_nDay, g_GameTimer.m_nHour, g_GameTimer.m_nMin, g_GameTimer.m_nSec );
-		//OutputDebugStr( str );
  	}
 #endif //_DEBUG	
 	
@@ -794,9 +779,6 @@ void CWndWorld::OnDraw( C2DRender* p2DRender )
 
 	g_DialogMsg.Render( p2DRender );
 	// 768 : 484 = Height : y
-	//p2DRender->SetFont( 	CWndBase::m_Theme.m_pFontWorld );
-	//g_ClientMsg.Render( CPoint( p2DRender->m_clipRect.Width() / 2 , 520 * p2DRender->m_clipRect.Height() / 768 ), p2DRender );
-	//p2DRender->SetFont( 	CWndBase::m_Theme.m_pFontText );
 	// 768 : 184 = Height : y
 	g_Caption1.Render( CPoint( 0, 184 * p2DRender->m_clipRect.Height() / 768 ), p2DRender );
 	g_CapTime.Render( CPoint( 0, 50 * p2DRender->m_clipRect.Height() / 768 ), p2DRender );
@@ -807,7 +789,6 @@ void CWndWorld::OnDraw( C2DRender* p2DRender )
 		strTime.Format( "pm %dh, %dm, %ds\n", g_GameTimer.m_nHour - 12, g_GameTimer.m_nMin, g_GameTimer.m_nSec );
 	else
 		strTime.Format( "am %dh, %dm, %ds\n", g_GameTimer.m_nHour, g_GameTimer.m_nMin, g_GameTimer.m_nSec );
-	//p2DRender->TextOut( 0, 500, strTime );
 #endif	
 
 #ifdef __YCLOTH
@@ -816,7 +797,6 @@ void CWndWorld::OnDraw( C2DRender* p2DRender )
 		D3DXMATRIX matWorld;
 
 		D3DXMatrixScaling( &matWorld, 0.1f, 0.1f, 0.1f );
-		//matWorld *= g_pPlayer->GetMatrixTrans();
 
 		p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ZENABLE,      TRUE );
 
@@ -878,11 +858,9 @@ void CWndWorld::Projection( LPDIRECT3DDEVICE9 pd3dDevice )
 	}
 	else
 	{
-		//CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetApplet( APP_WORLD );
 		CRect rect = GetClientRect();
 		viewport.Width = rect.Width();
 		viewport.Height = rect.Height();
-		//m_pd3dDevice->SetViewport(&viewport);
 	}
 	// Projection 
 	g_WorldMng.Get()->Projection( pd3dDevice, viewport.Width, viewport.Height );
@@ -892,9 +870,6 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 {
 	Projection( D3DDEVICE );
 	// Removed because Clear also exists in CNeuzApp:Render() and is redundant. -XuZhu-
-	//p2DRender->m_pd3dDevice->Clear(0, NULL,  D3DCLEAR_TARGET, CWorld::m_dwBgColor, 1.0f, 0 ) ;
-	//if( m_nWinSize != WSIZE_MAX )
-		//p2DRender->m_pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, D3DCOLOR_ARGB( 255, 90, 146, 222 ), 1.0f, 0 ) ;
 	DWORD dwColor = CWorld::GetDiffuseColor();
 	p2DRender->m_pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, dwColor /*D3DCOLOR_ARGB( 255, 255, 255, 255 )*/, 1.0f, 0 ) ;
 
@@ -1085,9 +1060,6 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 		RenderAltimeter();
 
 
-	//p2DRender->SetFont( 	CWndBase::m_Theme.m_pFontWorld );
-	//g_ClientMsg.Render( CPoint( 0, 0 ), p2DRender );
-	//p2DRender->SetFont( 	CWndBase::m_Theme.m_pFontText );
 
 	CRect rectClient = GetClientRect();
 	g_Neuz.m_camera.Transform( g_Neuz.m_pd3dDevice, g_WorldMng.Get() );
@@ -1148,7 +1120,6 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 	if(!g_WndMng.m_clearFlag)
 		RenderBuff( p2DRender );
 
-//	RenderBuff( p2DRender );		//sun : <8
 
 #ifdef __INTERNALSERVER
 	if( m_QuestTime.bFlag )
@@ -1212,7 +1183,6 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 //sun: 11, One-on-one guild battle
 	if( g_pPlayer && g_pPlayer->GetWorld() && g_GuildCombat1to1Mng.IsPossibleMover(g_pPlayer) )
 	{
-//		if(g_GuildCombat1to1Mng.m_nState == CGuildCombat1to1Mng::GC1TO1_ENTRANCE || g_GuildCombat1to1Mng.m_nState == CGuildCombat1to1Mng::GC1TO1_WAR)
 		{
 			DrawGuildCombat1to1Info(p2DRender);
 			DrawGuildCombat1to1PlayerInfo(p2DRender);
@@ -1287,7 +1257,6 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 			if( nOldPoint != nPoint )
 				nRate++;
 
-//			if( nPoint > 0 )
 			{
 				if( g_pPlayer->GetGuild() )
 				{
@@ -1301,7 +1270,6 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 				}
 				
 
-				//mem_set( szBuf, 0, sizeof(szBuf) );
 				char szBuf[MAX_NAME] = {0,};	
 
 				GetStrCut( str, szBuf, 5 );
@@ -1389,12 +1357,10 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 				bPlayerRender = TRUE;
 			}				
 
-//			if( nPoint > 0 )
 			{
 //sun: 11, Character info integration
 				str	= CPlayerDataCenter::GetInstance()->GetPlayerString( uiPlayer );
 
-				//memset( szBuf, 0, sizeof(szBuf) );
 				char szBuf[MAX_NAME] = {0,};	
 				
 				GetStrCut( str, szBuf, 5 );
@@ -1444,7 +1410,6 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 			cPoint.y += nGap;
 
 			str = g_pPlayer->GetName();
-			//memset( szBuf, 0, sizeof(szBuf) );
 			char szBuf[MAX_NAME] = {0,};	
 			
 			GetStrCut( str, szBuf, 5 );
@@ -1480,7 +1445,6 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 			int	  nGap  = 16;
 			__GUILDRATE GuildRate;
 			DWORD dwFontColor = 0xFFFFFF99;
-			//char szBuf[MAX_NAME] = {0,};
 			
 			CPoint cPoint;
 			CRect  crBoard;
@@ -1514,7 +1478,6 @@ BOOL CWndWorld::OnEraseBkgnd(C2DRender* p2DRender)
 
 				str	= CPlayerDataCenter::GetInstance()->GetPlayerString( GuildRate.m_uidPlayer );	//sun: 11, Character info integration
 				
-				//memset( szBuf, 0, sizeof(szBuf) );
 				char szBuf[MAX_NAME] = {0,};	
 				
 				GetStrCut( str, szBuf, 5 );
@@ -1733,12 +1696,6 @@ bool prKCountAsce(__SRGUILDINFO guild1, __SRGUILDINFO guild2)
 
 void CWndWorld::RenderEffect_StageStart( C2DRender* p2DRender )
 {
-	//m_fEffectTime_StateStart -= _GetDeltaTimeSec();
-	//if( m_fEffectTime_StateStart <= 0.0f )
-	//{
-	//	m_fEffectTime_StateStart = 0.0f;
-	//	return;
-	//}
 
 	DWORD dwAhpha = 255;
 
@@ -2200,7 +2157,6 @@ void CWndWorld::DrawGuildCombat1to1PlayerInfo(C2DRender *p2DRender)
 				crBoard.right = cPoint.x + 200;
 				break;
 		}
-		//crBoard.right = cPoint.x + 155;
 		
 		crBoard.bottom = crBoard.top + ((g_GuildCombat1to1Mng.m_vecGuildCombat1to1_Players.size()+2) * 18);
 		p2DRender->RenderFillRect( crBoard, D3DCOLOR_ARGB( 60, 192, 217, 217 ) );
@@ -2634,7 +2590,6 @@ void CWndWorld::GetBoundRect( CObj* pObj, CRect* pRect )
 		D3DXVec3Project( &vOut[ i ], &pBB->m_vPos[ i ], &vp, &pWorld->m_matProj, &pWorld->m_pCamera->m_matView, &matWorld );	
 
 	CRect rectClient = GetClientRect();
-	//m_rectBound.SetRect( rectClient.right, rectClient.bottom, rectClient.left, rectClient.top );
 	pRect->SetRect( 65535, 65535, -65535, -65535 );
 	for( int i = 0; i < 8; i++ )
 	{
@@ -2744,8 +2699,6 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 	if( pObj && pObj->GetType() == OT_MOVER )
 	{
 		CMover* pMover = (CMover*)pObj;
-		//		if( pMover->m_pActMover->IsDie() )		
-		//			pObj = NULL;	// Do not show targeting mark if the mover is dead
 		if( IsValidObj( pMover ) && ( pMover->IsPeaceful() == FALSE || pMover->IsPlayer() ) )
 		{
 			BOOL bSkip = FALSE;
@@ -2767,7 +2720,6 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 			{
 				// Gauge output
 				CRect rect;// = GetClientRect();
-				//	pMover->m_nHitPoint = 50;
 				int nWidthClient = 200;
 				//100 : rect = hp : x
 				int nWidth;
@@ -2775,13 +2727,9 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 				CString strTemp;
 				
 				// HP
-				//nWidth = nWidthClient * ((float)pMover->GetHitPoint() / pMover->GetMaxHitPoint());
 				nWidth = (int)( (__int64)nWidthClient * (__int64)pMover->GetHitPoint() / (__int64)pMover->GetMaxHitPoint() );
-				//if( m_nHPWidth != nWidth ) 
 				{
-					//m_nHPWidth = nWidth;
 					int nPos = ( GetClientRect().Width() - nWidthClient ) / 2;
-					//if( )
 					rect = CRect( nPos, 30, nPos + nWidthClient, 0 );
 					CPoint point = rect.TopLeft();
 					CRect rectTemp = rect; 
@@ -2794,9 +2742,7 @@ void CWndWorld::RenderSelectObj_TargetWnd( C2DRender* p2DRender, CObj* pObj )
 					m_Theme.MakeGaugeVertex( p2DRender->m_pd3dDevice, &rectTemp, D3DCOLOR_ARGB( 128, 255, 15, 15 ), m_pVBGauge, &m_texGauEmptyNormal );
 					m_Theme.RenderGauge( p2DRender->m_pd3dDevice, m_pVBGauge, &m_texGauEmptyNormal );
 					
-					//p2DRender->RenderTexture( CPoint( nPos-60, 7 ), &m_texTargetGauge );
 					
-					//int nPos = ( GetClientRect().Width() - nWidthClient ) / 2;
 					
 					CD3DFont* pOldFont = p2DRender->GetFont();
 					p2DRender->SetFont( m_Theme.m_pFontWorld );
@@ -3155,9 +3101,7 @@ void CWndWorld::RenderAltimeter()
 	}
 	else
 	{
-		//int nHeight =  rect.Height() * 60 / 100;
 		rect.left = rect.right - 30;
-		//rect.bottom = rect.top + nHeight;
 	}
 	g_Neuz.m_2DRender.RenderFillRect( rect, D3DCOLOR_ARGB( 0x30, 0, 0, 0 ) );
 	rect.top += 10;
@@ -3218,7 +3162,6 @@ void CWndWorld::RenderAltimeter()
 				fLow2 = fLow1;
 		}
 	}
-//	CWorld* pWorld = &g_World;
 	CWorld* pWorld	= g_WorldMng.Get();
 
 //	FOR_LAND( &g_World, pLand, g_World.m_nVisibilityLand, FALSE )
@@ -3384,8 +3327,6 @@ void CWndWorld::OnInitialUpdate()
 	m_texGauFlight.LoadScript( D3DDEVICE, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"Theme_GauFlight.inc" ) );		// Gauge interface in fly mode
 	m_texFontDigital.LoadScript( D3DDEVICE, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"Theme_FontDigital1.inc" ) );		// Digital-style font.
 	
-	//m_texFlaris.LoadTexture( D3DDEVICE, MakePath( DIR_EFFECT, "WelcomeToFlaris.tga" ), 0xff000000 );
-	//m_texFlaris.m_ptCenter = CPoint( m_texFlaris.m_size.cx / 2, m_texFlaris.m_size.cy / 2 );
 
 	m_meshArrow.InitDeviceObjects( m_pApp->m_pd3dDevice );
 	m_meshArrow.LoadModel( "etc_arrow.o3d" );
@@ -3489,7 +3430,6 @@ void CWndWorld::OnInitialUpdate()
 #ifdef DAILY_QUEST
 //#ifndef __INTERNALSERVER
 						if ( pItemProp->dwItemKind3 != IK3_DAILY_QUEST )	// Hide it if it is a buff item for daily quests.
-//#endif // !__INTERNALSERVER
 #endif // DAILY_QUEST
 						{
 						buffskill.m_pTexture = m_textureMng.AddTexture( m_pApp->m_pd3dDevice,  MakePath( DIR_ITEM, pItemProp->szIcon ), 0xffff00ff );
@@ -3676,7 +3616,6 @@ void CWndWorld::OnInitialUpdate()
 		if(!pWndBase)
 		{
 			g_nSkillCurSelect = -1;
-			//g_WndMng.ObjectExecutor( SHORTCUT_APPLET, APP_SKILL3 );
 		}
 	}
 
@@ -3900,8 +3839,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		case MMI_GUILDCOMBAT_RANKING:
 			{
 				g_DPlay.SendGCPlayerPoint();
-				//g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_RANKING_TEST) );
-				//g_DPlay.SendGuildCombatRanking( g_pPlayer->GetId() );
 			}
 			break;
 		// Composition of participants
@@ -4291,7 +4228,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				
 				SAFE_DELETE( g_WndMng.m_pWndLvReqDown );
 				g_WndMng.m_pWndLvReqDown = new CWndLvReqDown;
-				//g_WndMng.m_pWndLvReqDown->Initialize();
 				g_WndMng.m_pWndLvReqDown->Initialize( &g_WndMng, APP_LVREQDOWN );
 			}
 			break;
@@ -4307,7 +4243,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				
 				SAFE_DELETE( g_WndMng.m_pWndAwakening );
 				g_WndMng.m_pWndAwakening = new CWndAwakening;
-				//g_WndMng.m_pWndAwakening->Initialize();	
 				g_WndMng.m_pWndAwakening->Initialize( &g_WndMng, APP_AWAKENING );
 			}
 			break;
@@ -4323,7 +4258,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				
 				SAFE_DELETE( g_WndMng.m_pWndBlessingCancel );
 				g_WndMng.m_pWndBlessingCancel = new CWndBlessingCancel;
-				//g_WndMng.m_pWndAwakening->Initialize();	
 				g_WndMng.m_pWndBlessingCancel->Initialize( &g_WndMng, APP_CANCEL_BLESSING );
 			}
 			break;
@@ -4339,7 +4273,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				
 				SAFE_DELETE(g_WndMng.m_pPetRes);
 				g_WndMng.m_pPetRes = new CWndPetRes;
-				//g_WndMng.m_pPetRes->Initialize();
 				g_WndMng.m_pPetRes->Initialize( &g_WndMng, APP_PET_RES );
 			}
 			break;
@@ -4463,14 +4396,12 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BANK_PASSWORD );
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "You are already using the bank", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText( TID_GAME_BANKSTILLUSING ), NULL, prj.GetTextColor(TID_GAME_BANKSTILLUSING ) );
 					break;
 				}				
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_REPAIR );
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "Cannot use while repairing items", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText( TID_GAME_REPAIR_NOACTION ), NULL, prj.GetTextColor(TID_GAME_REPAIR_NOACTION  ) );
 					break;
 				}
@@ -4492,7 +4423,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				}
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "Cannot use the hair shop during a transaction", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText( TID_GAME_TRADENOTBEAUTYSHOP ), NULL, prj.GetTextColor(TID_GAME_TRADENOTBEAUTYSHOP ) );
 					break;
 				}
@@ -4500,16 +4430,13 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN );
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "You are already using makeup", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_FACESHOPUSING), NULL, prj.GetTextColor(TID_GAME_FACESHOPUSING) );
 					break;
 				}
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );		// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "You are already using the hair shop", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_BEAUTYSHOPUSING), NULL, prj.GetTextColor(TID_GAME_BEAUTYSHOPUSING) );
 					break;
 				}
@@ -4572,7 +4499,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					break;
 				}
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 				{
@@ -4620,10 +4546,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				}
 
 				// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
-				//g_WndMng.CreateApplet( APP_INVENTORY );				
-				//SAFE_DELETE( g_WndMng.m_pWndBeautyShop );				
-				//g_WndMng.m_pWndBeautyShop = new CWndBeautyShop;
-				//g_WndMng.m_pWndBeautyShop->Initialize( NULL, APP_BEAUTY_SHOP );
 			}
 			break;
 // sun: 8th hair shop related changes and added plastic surgery feature.
@@ -5326,7 +5248,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BANK_PASSWORD );
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "You are already using the bank", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_BANKSTILLUSING ), NULL, prj.GetTextColor(TID_GAME_BANKSTILLUSING ) );
 					break;
 				}
@@ -5335,17 +5256,14 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN );
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "You are already using makeup", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_FACESHOPUSING), NULL, prj.GetTextColor(TID_GAME_FACESHOPUSING) );
 					break;
 				}
 				
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "You are already using the hair shop", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_BEAUTYSHOPUSING ), NULL, prj.GetTextColor(TID_GAME_BEAUTYSHOPUSING ) );
 					break;
 				}
@@ -5363,7 +5281,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "Cannot use while repairing items", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText( TID_GAME_REPAIR_NOACTION ), NULL, prj.GetTextColor( TID_GAME_REPAIR_NOACTION ) );
 					break;
 				}
@@ -5456,7 +5373,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				}
 				
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 				{
@@ -5559,7 +5475,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					break;
 				}
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 				{
@@ -5653,13 +5568,11 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN );
 				if( pWndBaseBuf )
 				{
-					//g_WndMng.PutString( "You are already using makeup", NULL, 0xffffff00 );
 					g_WndMng.PutString( prj.GetText(TID_GAME_FACESHOPUSING), NULL, prj.GetTextColor(TID_GAME_FACESHOPUSING) );
 					break;
 				}
 				
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8th hair shop related changes and added plastic surgery feature. ( < 8 )
 
 				if( pWndBaseBuf )
 				{
@@ -5796,7 +5709,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				if( pWndBaseBuf )
 					break;
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );		// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 					break;
@@ -5862,7 +5774,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				if( pWndBaseBuf )
 					break;
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 					break;
@@ -5933,7 +5844,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				if( pWndBaseBuf )
 					break;
 				pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-				//pWndBaseBuf = g_WndMng.GetWndBase( APP_BEAUTY_SHOP );		// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBaseBuf )
 					break;
@@ -6064,7 +5974,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				CWorldMap::GetInstance()->LoadWorldMap();
 				CWorldMap::GetInstance()->ProcessingTeleporter( pFocusMover );
 
-				//g_DPlay.SendTeleporterReq( pFocusMover->m_szCharacterKey, 0 );
 #endif // __IMPROVE_MAP_SYSTEM
 			}
 			break;
@@ -6261,8 +6170,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				if( g_WndMng.m_pWndGHBid )
 					SAFE_DELETE( g_WndMng.m_pWndGHBid );
 
-			//	g_WndMng.m_pWndGHBid = new CWndGuildHouseBid;
-			//	g_WndMng.m_pWndGHBid->Initialize( );
 
 				//Send the request packet, then create the window after receiving the response
 				g_DPlay.SendReqGuildHouseTenderMainWnd( WI_GUILDHOUSE_MIDDLE, pFocusMover->GetIndex() );
@@ -6281,8 +6188,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				if( g_WndMng.m_pWndGHNotice )
 					SAFE_DELETE( g_WndMng.m_pWndGHNotice );
 
-			//	g_WndMng.m_pWndGHNotice = new CWndGuildHouseNotice;
-			//	g_WndMng.m_pWndGHNotice->Initialize( );
 
 				T_PACKET_GUILDHOUSE_INFO kData;
 				kData.dwGuildHouseNpcIndex = pFocusMover->GetIndex( );
@@ -6406,7 +6311,6 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		case MMI_COLOSSEUM_COLOENTER02:
 			if( _GetContentState( CT_COLOSSEUM ) == CS_VER1 )
 			{
-				//g_WndMng.OpenMessageBox( prj.GetText( TID_COLOSSEUM_COLORANKERROR01 ) );	//Ranking not supported yet
 				g_DPlay.SendColosseumGetRankingInfo( );
 			}
 			break;
@@ -6614,11 +6518,9 @@ BOOL CWndWorld::UseFocusObj( CCtrl* pFocusObj )
 	if( g_pPlayer->m_dwMode & DONMOVE_MODE )	return FALSE;	// In money-move mode, nothing can be done.
 //sun: 10th Succession system	Neuz, World, Trans
 
-//	if( g_pPlayer->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)	return FALSE;
 
 	if( g_pPlayer->GetAdjParam( DST_CHRSTATE ) & CHS_SETSTONE)	return FALSE;
 
-//	DEBUG_CHATMSG( "Target use", NULL, 0xffffffff );
 	
 	CWorld* pWorld = g_WorldMng();
 	CRect rect = GetClientRect();
@@ -6686,8 +6588,6 @@ BOOL CWndWorld::UseFocusObj( CCtrl* pFocusObj )
 
 BOOL CWndWorld::UseSkillToFocusObj( CCtrl* pFocusObj )
 {
-//	if( pFocusObj && IsValidObj( pFocusObj ) && pFocusObj->GetType() != OT_OBJ )
-//	if( pFocusObj && pFocusObj->GetType() != OT_OBJ )
 	{
 		CWndTaskBar* pTaskBar = g_WndMng.m_pWndTaskBar;
 		BOOL bRet = pTaskBar->UseSkillQueue( (CCtrl*)pFocusObj );
@@ -6722,12 +6622,9 @@ CObj* CWndWorld::PickObj( POINT point, BOOL bOnlyNPC )
 	CObj* pObj = NULL;
 
 // 	//gmpbigsun( 20100827 ) #9971 : Try picking only when the UI that captured the mouse pointer is the world ( when the mouse is not over another UI )
-// 	if( m_pWndOnSetCursor && m_pWndOnSetCursor->GetWndId() == APP_WORLD )
-// 	{
 		// Box picking first.
 		pObj = pWorld->PickObject_Fast( rectClient, point, &pWorld->m_matProj, &g_Neuz.m_camera.m_matView, 
 				OF_MOVER|OF_ITEM|OF_CTRL,  CMover::GetActiveMover(), TRUE, bOnlyNPC );
-//	}
 
 	if( pObj )
 	{
@@ -7159,7 +7056,6 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 		return;
 //sun: 10th Succession system	Neuz, World, Trans
 
-//	if( g_pPlayer->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)			return;
 
 	if( g_pPlayer->GetAdjParam( DST_CHRSTATE ) & CHS_SETSTONE)		return;
 
@@ -7306,8 +7202,6 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 					if(m_pNextTargetObj != NULL) //If there is a next target, selecting the attacking one again removes the next target
 						m_pNextTargetObj = NULL;
 
-					//if( g_Option.m_bAutoAttack )		// Here it is - auto attack ON
-					//	m_bAutoAttack = TRUE;					  // Auto attack.
 					PT_ITEM_SPEC pItemProp = g_pPlayer->GetActiveHandItemProp();
 					if( pItemProp )
 					{   
@@ -7424,9 +7318,6 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 						m_bAutoAttack = FALSE;
 						ShowMoverMenu( pMover );
 
-// 						Acmd_Test* pNewAcmd = new Acmd_Test;
-// 						pNewAcmd->_pModel = &m_meshArrow;
-// 						InsertAcmd( pNewAcmd );
 					}
 				} 
 			}
@@ -7435,8 +7326,6 @@ void CWndWorld::OnLButtonDown(UINT nFlags, CPoint point)
 			if( pSelectObj != pSelectOld )
 			{
 				m_timerFocusAttack.Reset();
-				//static int a; a++;
-				//FLTRACE_LOG( PROGRAM_NAME, _T( "debug %d" ), a );
 			}
 			m_dwPowerTick = ::GetTickCount();
 		}
@@ -7475,7 +7364,6 @@ void CWndWorld::OnRButtonUp(UINT nFlags, CPoint point)
 	}
 
 	CMover* pMover = CMover::GetActiveMover();
-//	pMover->SendActMsg( OBJMSG_ACC_STOP );	// Stop acceleration
 #ifndef __VRCAMERA
 	if( g_pPlayer && g_pPlayer->m_pActMover->IsFly() && !g_Neuz.m_camera.IsLock() )
 		g_Neuz.m_camera.Unlock();
@@ -7514,7 +7402,6 @@ void CWndWorld::OnRButtonDown(UINT nFlags, CPoint point)
 		m_bCameraMode = TRUE;
 	}
 #endif
-//	m_bAutoAttack = FALSE;
 	m_ptMouseSpot = point;
 	SetCapture();
 	m_timerRButtonDown.Set( 0 );;
@@ -7522,7 +7409,6 @@ void CWndWorld::OnRButtonDown(UINT nFlags, CPoint point)
 	// so skip skill use or focusing.
 	if( m_timerLButtonDown.GetLeftTime() < 200 )
 		return;
-//	CRect rect = GetClientRect();
 	if( g_Option.m_nInterface == 0 )	// Right-click is skill only in the old interface mode.
 	{
 		CWorld* pWorld = g_WorldMng();
@@ -7640,7 +7526,6 @@ void CWndWorld::OnMButtonDblClk( UINT nFlags, CPoint point)
 void CWndWorld::OnRButtonDblClk( UINT nFlags, CPoint point)
 {
 	CMover* pMover = CMover::GetActiveMover();
-//	CRect rect = GetClientRect();
 	CWorld* pWorld = g_WorldMng.Get();
 	// Release focus target
 	CObj* pTargetObj = CObj::m_pObjHighlight;
@@ -7744,8 +7629,6 @@ void CWndWorld::OnMouseMove(UINT nFlags, CPoint point)
 		if(g_Neuz.m_camera.m_fRotx > 360 ) g_Neuz.m_camera.m_fRotx = g_Neuz.m_camera.m_fRotx - 360;
 		if(g_Neuz.m_camera.m_fRotx < 0) g_Neuz.m_camera.m_fRotx = 360 + g_Neuz.m_camera.m_fRotx;
 
-		//if(g_Neuz.m_camera.m_fRotx>180) g_Neuz.m_camera.m_fRotx=-180;
-		//if(g_Neuz.m_camera.m_fRotx<-180) g_Neuz.m_camera.m_fRotx=180;
 
 		g_Neuz.m_camera.m_fRoty += point.y - m_ptMouseOld.y;
 		if(g_Neuz.m_camera.m_fRoty>80-g_Neuz.m_camera.m_fZoom*4) g_Neuz.m_camera.m_fRoty=80-g_Neuz.m_camera.m_fZoom*4;
@@ -7824,8 +7707,6 @@ void CWndWorld::OnMouseMove(UINT nFlags, CPoint point)
 	else
 		g_Neuz.m_pd3dDevice->ShowCursor( TRUE );
 
-//	if( pt2.x > 800 )
-//		g_Neuz.m_pd3dDevice->ShowCursor( TRUE );
 	
 	
 	
@@ -7894,9 +7775,6 @@ void CWndWorld::OnMouseMove(UINT nFlags, CPoint point)
 		if(g_Neuz.m_camera.m_fRotx > 360 ) g_Neuz.m_camera.m_fRotx = g_Neuz.m_camera.m_fRotx - 360;
 		if(g_Neuz.m_camera.m_fRotx < 0) g_Neuz.m_camera.m_fRotx = 360 + g_Neuz.m_camera.m_fRotx;
 
-		//if(g_Neuz.m_camera.m_fRotx>180) g_Neuz.m_camera.m_fRotx=-180;
-		//if(g_Neuz.m_camera.m_fRotx<-180) g_Neuz.m_camera.m_fRotx=180;
-//		g_Neuz.m_camera.m_fRotx = -g_Neuz.m_camera.m_fRotx;
 		
 		g_Neuz.m_camera.m_fRoty += ((point.y - m_ptMouseOld.y) * fRotSpeed );
 		if(g_Neuz.m_camera.m_fRoty>80-g_Neuz.m_camera.m_fZoom*4) 
@@ -7985,68 +7863,18 @@ void CWndWorld::OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags)
 			g_WndMng.PutString( strCameraZoomText, NULL, 0xff00ff00 );
 		}
 	}
-//	else if( nChar == VK_TAB )
-//	{		
-//		CWorld* pWorld = g_WorldMng.Get();
-//		CMover* pMover = NULL;
 //
 //// Tab key fix
-//		if( n_nMoverSelectCount > MAX_MOVERSELECT )
-//			n_nMoverSelectCount = 0;
 //
-//		int i=0;
-//		int nSelect=0;
-//		float fDist = 1000.0f;
-//		CMover* pfocusMover = NULL;
-//		for( ; i<MAX_MOVERSELECT; i++ )
-//		{
-//			if( n_nMoverSelectCount == i )
-//				continue;
 //
-//			pfocusMover = CWorld::m_amvrSelect[i];
 //
-//			if( pfocusMover )
-//			{
-//				D3DXVECTOR3 vDist = pfocusMover->GetPos() - g_pPlayer->GetPos();
-//				FLOAT fLength = D3DXVec3Length( &vDist );
-//				if ( fDist > fLength )
-//				{
-//					pMover = pfocusMover;
-//					fDist = fLength;
-//					nSelect = i;
-//				}
 //
-//			}
-//		}
 //
 //		
-//		if ( pMover )
-//		{
-//			if ( pMover->IsPlayer() )
-//			{
-//				if( !pMover->IsMode( TRANSPARENT_MODE )	&& !pMover->IsDie() ) // Cannot target when the target is in invisible mode.
-//					pWorld->SetObjFocus( pMover );
-//			}
-//			else if ( pMover->IsPeaceful() == FALSE )
-//			{
-//				CObj* pSelectOld = pWorld->GetObjFocus();
-//				CObj* pSelectObj = CObj::m_pObjHighlight;	// Object the cursor is currently over.
-//				if ( !pSelectOld ) m_bAutoAttack = FALSE;
-//				if(!m_bAutoAttack && !pMover->IsMode( TRANSPARENT_MODE ) && !pMover->IsDie() ) // Cannot target when the target is in invisible mode.
-//					pWorld->SetObjFocus( pMover );
 //
-//				m_pRenderTargetObj = pMover;
-//				if( pSelectOld != NULL && m_bAutoAttack && pSelectOld != pMover ) //When a target is already locked and attacking, and another target is locked
-//				{
-//					m_pNextTargetObj = pMover;
-//				}
-//			}
-//		}
-//		
-//		n_nMoverSelectCount = nSelect;
 //		
 //		
-//	}
+//		
 //sun: 9, Added full map menu to the start menu
 	if( nChar == VK_ESCAPE )	
 	{
@@ -8061,7 +7889,6 @@ void CWndWorld::OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags)
 	{
 		if( nChar == 'C' )	
 		{
-			//			CObj* pTargetObj = CObj::m_pObjHighlight;		// The object the cursor was over is the highlight object.
 			CObj* pTargetObj = pWorld->GetObjFocus();		// Selected object.
 			if( g_pPlayer->m_pActMover->IsFly() == FALSE )
 			{
@@ -8164,8 +7991,6 @@ BOOL CWndWorld::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
 
 	// Added no-drop code due to the Europe item duplication issue
-	//g_WndMng.PutString( prj.GetText(TID_GAME_DIALOGNODROPITEM), NULL, prj.GetTextColor(TID_GAME_DIALOGNODROPITEM) );
-	//return FALSE;
 	if ( g_xFlyffConfig->GetMainLanguage() == LANG_JAP )
 	{
 		g_WndMng.PutString( prj.GetText(TID_GAME_DIALOGNODROPITEM), NULL, prj.GetTextColor(TID_GAME_DIALOGNODROPITEM) );
@@ -8201,7 +8026,6 @@ BOOL CWndWorld::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( pWndFrame && pWndFrame->GetWndId() == APP_INVENTORY )
 		{
 			g_WndMng.PutString( prj.GetText(TID_GAME_DIALOGNODROPITEM), NULL, prj.GetTextColor(TID_GAME_TRADELIMITITEM) );
-			//g_WndMng.PutString( "You cannot discard items during a trade.", NULL, 0xffff0000 );
 			SetForbid( TRUE );
 			return FALSE;
 		}
@@ -8313,7 +8137,6 @@ BOOL CWndWorld::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					}
 					else
 					{
-						//SAFE_DELETE( g_WndMng.m_pWndDropItem );
 						g_WndMng.m_pWndDropItem = new CWndDropItem;
 						g_WndMng.m_pWndDropItem->m_pItemElem = pItemElem;
 						g_WndMng.m_pWndDropItem->m_vPos = vPos;
@@ -8616,7 +8439,6 @@ void CWndWorld::CloseUIWhenCharacterMove()
 //---------------------------------------------------------------------------------------------
 // Close open UIs
 // param	: void
-// return	: removed (true) / no UI (false) 
 //---------------------------------------------------------------------------------------------
 bool CWndWorld::CheckOpenedUI( UINT nUIID )
 {
@@ -8650,7 +8472,6 @@ BOOL CWndWorld::Process()
 			g_Neuz.m_camera.m_fRotx = -g_pPlayer->GetAngle();
 			
 #ifdef	KEYBOARD_SET		// Camera lock setting is here.
-		//g_pPlayer->SetAngle(-g_Neuz.m_camera.m_fRotx);	//Changed camera lock part 
 #endif
 			 
 		}
@@ -8762,15 +8583,6 @@ BOOL CWndWorld::Process()
 			if( m_bLButtonDown && m_bSelectTarget )
 			{
 				__noop;
-// 				if( pObj )
-// 				{
-// 					if( pObj->GetType() == OT_ITEM || pObj->GetType() == OT_CTRL )
-// 					{
-// 						if( m_bLButtonDown && !m_bLButtonDowned )
-// 							g_pPlayer->CMD_SetUseItem( (CCtrl*)pObj );	// If a target is given, move automatically 
-// 						m_bLButtonDowned = m_bLButtonDown;
-// 					}
-// 				}
 			} else
 			{
 				// Player mouse and keyboard control handling 
@@ -8792,8 +8604,6 @@ BOOL CWndWorld::Process()
 					if( pWndNavigator && lpRegionElem->m_szTitle[0] == 0 )
 						pWndNavigator->SetRegionName( "" );
 
-					//if( lpRegionElem->m_bDirectMusic )
-					//	lpRegionElem->m_bPlayDirectMusic = TRUE;
 
 					m_dwIdBgmMusic = lpRegionElem->m_dwIdMusic;
 					if( lpRegionElem->m_bDirectMusic == TRUE )
@@ -8804,7 +8614,6 @@ BOOL CWndWorld::Process()
 					{
 						m_bBGM = FALSE;
 					}
-//					if( IsStopMusic()  ) //|| lpRegionElem->m_bDirectMusic ) ) //&& !lpRegionElem->m_bPlayDirectMusic )
 					{
 						//gmpbigsun( 20100906 ) : On music failure, fall back to the world's music
 						BOOL bOK = PlayMusic( lpRegionElem->m_dwIdMusic );
@@ -8820,7 +8629,6 @@ BOOL CWndWorld::Process()
 					}
 					lpRegionElem->m_bInside = TRUE;
 
-					//if( lpRegionElem->m_szDesc[ 0 ] )
 					{
 						BOOL bResult = TRUE;
 						if( lpRegionElem->m_dwAttribute & RA_INN )
@@ -9215,7 +9023,6 @@ HRESULT CWndWorld::InvalidateDeviceObjects()
 	m_meshArrow.InvalidateDeviceObjects();
 	m_meshArrowWanted.InvalidateDeviceObjects();
 	
-//	m_texTarget.InvalidateDeviceObjects();
     SAFE_RELEASE( m_pVBGauge );
 
 	if( m_pFontAPICaption )
@@ -9236,7 +9043,6 @@ HRESULT CWndWorld::InvalidateDeviceObjects()
 }
 HRESULT CWndWorld::DeleteDeviceObjects()
 {
-//	m_AdvMgr.RemoveButton();
 
 	CWndBase::DeleteDeviceObjects();
 	
@@ -9284,7 +9090,6 @@ void CWndWorld::UseSkill()
 {
 	CWorld* pWorld = g_WorldMng.Get();
 	
-//	CObj* pTargetObj = CObj::m_pObjHighlight;		// The object the cursor was over is the highlight object.
 	CObj* pTargetObj = pWorld->GetObjFocus();		// Use on the selected target
 	if( g_pPlayer->m_pActMover->IsFly() == FALSE )
 	{
@@ -9714,10 +9519,6 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 					}
 					str.Format("\n%s%s",strTime,strTemp);
 
-// 					if( ct.GetHours() >= 1 )
-// 						str.Format( "\n%.2d:%.2d:%.2d\n%s", ct.GetHours(), ct.GetMinutes(), ct.GetSeconds(), prj.GetText( TID_GAME_SUMMON_BUFF_ICON ) );	//h:m:s 
-// 					else
-// 						str.Format( "\n%.2d:%.2d\n%s", ct.GetMinutes(), ct.GetSeconds(), prj.GetText( TID_GAME_SUMMON_BUFF_ICON ) );						// min:sec
 					RenderOptBuffTime( p2DRender, pInfo->pt, ct, D3DCOLOR_XRGB( 240, 240, 0 ) );
 				}
 				break;
@@ -9881,7 +9682,6 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 
 					CTimeSpan ts( dwTime / SEC( 1 ) );
 					strTemp.Format( prj.GetText( TID_GAME_TOOLTIP_PLAYTIME_1 ), ts.GetHours(), ts.GetMinutes(), ts.GetSeconds() );
-					//strTemp = '\n' + strTemp;
 					strEdit.AddString( strTemp, prj.GetTextColor( TID_GAME_TOOLTIP_PLAYTIME_1 ) );
 
 					float	fGettingRate = 100.0f;
@@ -9950,7 +9750,6 @@ void CWndWorld::PutPetTooltipInfo( FLItemElem* pItemElem, CEditString* pEdit )
 	CString strTemp;
 	pEdit->Empty();
 	//Name
-//	strTemp.Format( "%s", pItemElem->GetProp()->szName );
 	strTemp		= pItemElem->GetName();
 	pEdit->AddString( strTemp, D3DCOLOR_XRGB(46, 112, 169), ESSTY_BOLD );
 	
@@ -10040,9 +9839,6 @@ void CWndWorld::PutPetTooltipInfo( FLItemElem* pItemElem, CEditString* pEdit )
 		}
 		
 		//Description
-//		strTemp.Format( "%s", pItemElem->GetProp()->szCommand );
-//		pEdit->AddString( "\n" );
-//		pEdit->AddString( strTemp, D3DCOLOR_XRGB(178, 0, 255) );
 	}
 }
 
@@ -10169,8 +9965,6 @@ void CWndWorld::RenderExpBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BUFFICON_
 		dwColor = D3DCOLOR_XRGB( 240, 0, 0 );
 	
 	CString strTemp;
-	//	strTemp.Format( "X %d", nExpCount );
-	//	p2DRender->TextOut(  pInfo->pt.x+5, pInfo->pt.y+32, strTemp, dwColor );
 	strEdit.AddString( '\n' );
 //sun: 11, Changed experience item display method
 	
@@ -10240,22 +10034,7 @@ void CWndWorld::RenderExpBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BUFFICON_
 			strTime.Format(prj.GetText(TID_MMI_BUFFTIME_MINUTE_SECOND01), ct.GetMinutes(), ct.GetSeconds() );						// min:sec
 		}
 
-// 		if( ct.GetDays() >= 1 )
-// 		{
-// 			strTime.Format( " %.2I64d:%.2d:%.2d:%.2d ", ct.GetDays(), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );
-// 		}
-// 		else if( ct.GetHours() >= 1 )
-// 		{
-// 			strTime.Format( " %.2d:%.2d:%.2d ", ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	//h:m:s 
-// 		}
-// 		else
-// 		{
-// 			strTime.Format( " %.2d:%.2d ", ct.GetMinutes(), ct.GetSeconds() );						// min:sec
-// 		}
 		strEdit.AddString( strTime );
-		//		if( i+1 < nExpCount )
-		//			strEdit.AddString( '/', D3DCOLOR_ARGB( 255, 220, 80, 200 ) );
-		//		RenderOptBuffTime( p2DRender, pInfo->pt, ct, D3DCOLOR_XRGB( 240, 240, 0 ) );
 	}
 	
 	
@@ -10360,10 +10139,6 @@ void CWndWorld::RenderSMBuff( C2DRender *p2DRender, BUFFICON_INFO* pInfo, CPoint
 					else
 						str.Format( prj.GetText(TID_MMI_BUFFTIME_MINUTE_SECOND01), ct.GetMinutes(), ct.GetSeconds() );
 
-// 					if( ct.GetHours() >= 1 )
-// 						str.Format( "\n%.2d:%.2d:%.2d", ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );
-// 					else
-// 						str.Format( "\n%.2d:%.2d", ct.GetMinutes(), ct.GetSeconds() );
 
 					str = CString("\n") + str;		//gmpbigsun( 20110608 ) : Line break
 				}
@@ -10541,7 +10316,6 @@ void CWndWorld::RenderBuff(C2DRender *p2DRender)
         bNearByLeader = true;
 
 
-//	if( g_Party.m_nModeTime[PARTY_PARSKILL_MODE] || bNearByLeader )
 	if( g_Party.IsActivatedEffect( PARTY_EFFECT_PARSKILLFULL ) == true || bNearByLeader )
 	{
 		for( BuffItr it2 = m_buffs.m_listBuffs.begin(); it2 != m_buffs.m_listBuffs.end(); ++it2 )
@@ -10866,7 +10640,6 @@ void CWndWorld::RenderMoverBuff( CMover* pMover, C2DRender *p2DRender)
 				if( bTime && pBuff->GetTotal() > 0  )					
 				{
 					CTimeSpan ct( (long)(dwOddTime / 1000.0f) );		// Convert the remaining time to seconds and pass it
-					//str.Format( "\n%.2d:%.2d", ct.GetMinutes(), ct.GetSeconds() );		// Output remaining time in min/sec form.
 					str.Format( prj.GetText(TID_MMI_BUFFTIME_MINUTE_SECOND), ct.GetMinutes(), ct.GetSeconds() );		// Output remaining time in min/sec form.
 					strEdit += str;
 				}
@@ -11074,7 +10847,6 @@ CAdvMgr::CAdvMgr()
 }
 CAdvMgr::~CAdvMgr()
 {
-	//RemoveButton( );
 	for( std::vector<BUTTON_INFO>::iterator iter = m_vecButton.begin(); iter != m_vecButton.end(); ++iter )
 	{
 		BUTTON_INFO* vecButton	= &(*iter);

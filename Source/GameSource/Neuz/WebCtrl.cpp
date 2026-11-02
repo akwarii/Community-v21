@@ -10,7 +10,6 @@
 #include <ATLBASE.H> 
 #include <ATLCONV.H>
 
-//#include <afxinet.h>
 #include <Mshtml.h>
 
 #include "webbox.h"
@@ -197,13 +196,11 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
          /*   CComVariant varURL(*pDispParams->rgvarg[5].pvarVal);
             varURL.ChangeType(VT_BSTR);
 			
-			//OLE2T(varURL.bstrVal);
 
 			char TempChar[256];
 
 
 			
-			//strcpy(TempChar, (char*)(LPSTR)OLE2T(varURL.bstrVal) );
 
 			char temp[120];
 			mem_set(temp, 0, 120);
@@ -234,33 +231,11 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 				ShowWindow( CWebBox::GetInstance()->m_hDlg, SW_SHOW );
 				ShowWindow( CHelperWebBox::GetInstance()->GetDialogHandle(), SW_SHOW );
 
-				//if (pDispParams->rgvarg[0].vt == (VT_BYREF|VT_VARIANT))
-				//{
-				//	CComVariant varURL(*pDispParams->rgvarg[0].pvarVal);
-				//	varURL.ChangeType(VT_BSTR);
-				//	char TempChar[1024];
-				//	strcpy(TempChar, (char*)(LPSTR)OLE2T(varURL.bstrVal) );
-				//	if( !strcmp(TempChar, "http://119.46.99.241/play/games/ack_token.aspx#_=_") )
-				//	{
-				//		CWebCtrl *pthis = (CWebCtrl *) GetProp( CHelperWebBox::GetInstance()->GetDialogBoxHandle(), "this" );
-				//		if( pthis )
-				//		{
 				//			//AfxMessageBox( "OpenURL pFile is NULL!!" );
 				//			LPDISPATCH pdisp;
-				//			pthis->m_pweb->get_Document(&pdisp);
-				//			CComQIPtr<IHTMLDocument2> doc = (LPUNKNOWN)pdisp;
-				//			this->Release();
 				//			CComQIPtr<IHTMLElement> iElementtest;
-				//			doc->get_body(&iElementtest);
 
-				//			CComBSTR tmpstr = _T("");
-				//			iElementtest->get_outerHTML(&tmpstr);
-				//			USES_CONVERSION;
-				//			char* htmlcode = OLE2A(tmpstr);
-				//		}
 				//		
-				//	}
-				//}
 				
 				
 					
@@ -348,7 +323,6 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 					CWebCtrl *pthis = (CWebCtrl *) GetProp( CHelperWebBox::GetInstance()->GetDialogBoxHandle(), "this" );
 					if( pthis )
 					{
-						//AfxMessageBox( "OpenURL pFile is NULL!!" );
 						/*LPDISPATCH pdisp;
 						pthis->m_pweb->get_Document(&pdisp);
 						CComQIPtr<IHTMLDocument2> doc = (LPUNKNOWN)pdisp;
@@ -362,30 +336,15 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 						char* htmlcode = OLE2A(tmpstr);*/
 
 						//LPDISPATCH pdisp;
-						//pthis->m_pweb->get_Document(&pdisp);
-						//CComQIPtr<IHTMLDocument2> doc = (LPUNKNOWN)pdisp;
-						//this->Release();
 						//CComQIPtr<IHTMLElement> iElementtest;
 
 						///*BSTR bstr = SysAllocString(OLESTR("Written by IHTMLDocument2::write()."));
-						//SAFEARRAY *psaStrings = SafeArrayCreateVector(VT_VARIANT, 0, 1);
 						//VARIANT *param;
-						//HRESULT hr = SafeArrayAccessData(psaStrings, (LPVOID*)&param);
-						//param->vt = VT_BSTR;
-						//param->bstrVal = bstr;
-						//hr = SafeArrayUnaccessData(psaStrings);
 						//doc->write(psaStrings);*/
 
-						//doc->get_body(&iElementtest);
 
-						//CComBSTR tmpstr = _T("");
-						//iElementtest->get_outerHTML(&tmpstr);
 						///*iElementtest->get_outerText(&tmpstr);
-						//iElementtest->get_title(&tmpstr);
-						//iElementtest->get_innerHTML(&tmpstr);
 						//iElementtest->get_innerText(&tmpstr);*/
-						//USES_CONVERSION;
-						//char* htmlcode = OLE2A(tmpstr);
 
 						/*IHTMLDocument2 * pDoc = NULL;
 						IDispatch * pDisp = NULL;
@@ -714,7 +673,6 @@ void CWebCtrl::Navigate( char* szURL, char* szPostData, char* szHeaders )
 	if (pvarHeaders)
 		VariantClear( pvarHeaders );
 
-//	m_pweb->Navigate2( &v, NULL, NULL, NULL, NULL );
 }
 
 /*
@@ -774,17 +732,11 @@ LRESULT CWebCtrl::WebCtrlProc( UINT uMsg, WPARAM wParam, LPARAM lParam )
 			memset( g_postdata, 0, sizeof( g_postdata ) );
 			FLStrcpy( g_postdata, _countof( g_postdata ), (char*)lParam );
 			FLTRACE_LOG( PROGRAM_NAME, _T( "POST: %s" ), g_postdata );
-//			{
-//				FLTRACE_LOG( PROGRAM_NAME, _T( "POST: %s" ), g_postdata );
-//			}
 			break;
 		case WEB_CTRL_HEADER:
 			memset(g_header, 0, sizeof( g_header ));
 			FLStrcpy( g_header, _countof( g_header ), (char*)lParam );
 			FLTRACE_LOG( PROGRAM_NAME, _T( "HEADER: %s" ), g_header );
-//			{
-//				FLTRACE_LOG( PROGRAM_NAME, _T( "HEADER: %s" ), g_header );
-//			}
 			break;
 		case WEB_CTRL_NAVIGATE:
 			Navigate( g_address, g_postdata, g_header );
@@ -831,11 +783,9 @@ LRESULT CWebCtrl::WebCtrlProc( UINT uMsg, WPARAM wParam, LPARAM lParam )
 			}
 			else 
 			{
-				//FLERROR_LOG( PROGRAM_NAME, _T( "WM_SIZE error, width %d height %d" ), LOWORD( lParam ), HIWORD( lParam ) );
 			}
 
 	        m_pContainer->setLocation( -2, -2, m_cxWidth + m_cxScroll, m_cxHeight + m_cyScroll );
-//			m_pContainer->setLocation( -2, -2, LOWORD(lParam) + m_cxScroll, HIWORD(lParam) + m_cyScroll );
 	        break;
 
 	  case WEB_CTRL_SHOW:
@@ -899,7 +849,6 @@ bool WINAPI InitWebCtrl()
       wc2.style         = CS_DBLCLKS | CS_GLOBALCLASS | CS_NOCLOSE | CS_OWNDC ;
       wc2.lpfnWndProc   = ::WebCtrlProc;
       wc2.hInstance     = hinst;
-      //wc.hCursor       = LoadCursor( NULL, IDC_ARROW );
 	  wc2.hCursor       = LoadCursor( hinst, /*MAKEINTRESOURCE(IDC_CURSOR1)*/NULL );
       wc2.lpszClassName = WC_WEBCTRL;
 

@@ -71,7 +71,6 @@ void CDbManager::SendJoin( CMover* pMover, LPDB_OVERLAPPED_PLUS lpDBOP, DWORD dw
 	ar << pMover->m_nCoupon;
 
 	ar << pMover->m_dwPCBangClass;
-//	ar << pMover->m_nRestPoint << static_cast<time_t>( pMover->m_tLogOut ? time_null() - pMover->m_tLogOut : 0 );
 
 	//////////////////////////////////////////////////////////////////////////
 	ar << pMover->m_nRestPoint;
@@ -129,9 +128,6 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 	FLStrcpy( Mover.m_szAccount, _countof( Mover.m_szAccount ), lpDBOP->AccountInfo.szAccount );
 
 	T_CHARACTER_STR_INFO tCharacter( Mover, "S8" );
-// 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "S8" );
-// 	tCharacter.dwPlayerId = idPlayer;
-// 	FLStrcpy( tCharacter.szAccount, _countof( tCharacter.szAccount ), lpDBOP->AccountInfo.szAccount );
 
 	if( DBQryCharacter( qry, &tCharacter ) == false )
 	{
@@ -152,7 +148,6 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 	m_joinLock.Leave();
 
 	// BEGIN110520
-//	BYTE nSlot = (BYTE)qry->GetInt( "playerslot" );
 	const BYTE byDBDataSlot			= static_cast<BYTE>( qry->GetInt( "playerslot" ) );
 	const BYTE byProgramDataSlot	= GET_PLAYER_SLOT( byDBDataSlot );
 	// END110520
@@ -161,7 +156,6 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 	CMover	mover;
 
 	// BEGIN110520
-//	mover.m_nSlot	= nSlot;
 	mover.m_nDBDataSlot				= byDBDataSlot;		// Store the character's own slot number
 	// END110520
 
@@ -286,7 +280,6 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 		{
 			qry->GetStr( "m_BankPw", szBankPass, _countof( szBankPass ) );
 		}
-		//GetBank( &mover, qry, lpDBOP, nPlayerSlot );
 		// mirchang_100416 VERIFYSTRING use return value
 		if( GetBank( &mover, qry, lpDBOP, nProgramDataSlot ) == FALSE )
 		{
@@ -306,7 +299,6 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 	{
 		while( qry->Fetch() )
 		{
-			//GetPocket( &mover, qry, lpDBOP );
 			// mirchang_100416 VERIFYSTRING use return value
 			if( GetPocket( &mover, qry, lpDBOP ) == FALSE )
 			{

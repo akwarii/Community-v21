@@ -56,7 +56,6 @@ void CWorldMng::Free()
 	CWorld* pWorld, *pRemove;
 
 	pWorld	= GetFirstActive();
-	//while( ( pRemove = pWorld ) )
 	for( pRemove = pWorld; pRemove != NULL; pRemove = pWorld )
 	{
 		pWorld	= pWorld->nextptr;
@@ -310,7 +309,6 @@ BOOL CWorldMng::LoadScript( LPCTSTR lpszFileName )
 			if( nBrace == 0 )
 				continue;
 		}
-//		i	= _ttoi( scanner.token );
 		scanner.GetToken();		// { or filename
 
 		if( scanner.Token == "SetTitle" )
@@ -334,7 +332,6 @@ BOOL CWorldMng::LoadScript( LPCTSTR lpszFileName )
 
 
 			WORLD world = { 0 };
-			// mem_set( &world, 0, sizeof(world) );
 
 			world.m_dwId = i;
 			scanner.GetToken();		// fileName
@@ -680,17 +677,13 @@ DWORD CWorldMng::GetObjCount()
 
 	CWorld* pWorld = GetFirstActive();
 
-//	FLDEBUG_LOG( PROGRAM_NAME, _T("[ ------------- start Obj Count ------------- ]") );
 	while( pWorld )
 	{
-//		dwCount += pWorld->GetObjCount();
 		dwCount	+=	pWorld->GetRunnableObjectCount();
 
-//		FLDEBUG_LOG( PROGRAM_NAME, _T("[ WordID:(%u) - Count(%u) ]"), pWorld->GetID(), pWorld->GetRunnableObjectCount() );
 
 		pWorld = pWorld->nextptr;
 	}
-//	FLDEBUG_LOG( PROGRAM_NAME, _T("[ -------------- end Obj Count(%u) -------------- ]"), dwCount );
 
 	return dwCount;
 }

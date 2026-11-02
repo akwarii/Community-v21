@@ -31,7 +31,6 @@ void CVTInfo::Clear()
 // Get the trade counterpart.
 CMover* CVTInfo::GetOther() const
 {
-//	return m_pOther;
 	if( m_objId == NULL_ID )
 		return NULL;
 
@@ -41,7 +40,6 @@ CMover* CVTInfo::GetOther() const
 // Set the trade counterpart.
 void CVTInfo::SetOther( CMover* pMover )
 {
-//	m_pOther = pMover;
 	if( pMover )
 	{
 		m_objId = pMover->GetId();
@@ -118,7 +116,6 @@ void CVTInfo::TradeSetGold( DWORD dwGold )
 	//_SUN_CHECKDATA_
 	if( dwGold > MAX_PEYNA_PERSON )
 	{
-//		g_DPlay.SendError( CLERR_PENYA_OVERLIMIT_P, 0 );
 		return;
 	}
 #endif	//__CLIENT
@@ -250,7 +247,6 @@ BOOL CheckTradeGold( CMover* pMover, int nMinus, int nPlus )
 {
 	if( nMinus >= 0 )
 	{
-//		if( pMover->GetGold() >= nMinus )
 		if( pMover->CheckUserGold( nMinus, false ) == true )
 		{
 			int nGold = pMover->GetGold() - nMinus;
@@ -363,44 +359,24 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 		ownerar << m_pOwner->GetGold();
 		traderar << pTrader->GetGold();
 
-//  	logar.WriteString( "T" );
-//  	logar.WriteString( pTrader->GetName() );
-//  	logar.WriteString( m_pOwner->GetName() );
 // 
 // 		//////////////////////////////////////////////////////////////////////////
 // 		// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 // #ifdef __WORLDSERVER
 // 		u_long idSendPlayer, idRecvPlayer;
-// 		idSendPlayer = idRecvPlayer = 0;
 // 
-// 		TCHAR szSendName[MAX_NAME] = { 0, };
-// 		TCHAR szRecvName[MAX_NAME] = { 0, };
 // 
-// 		FLStrcpy( szSendName, _countof( szSendName ), pTrader->GetName() );
-// 		FLStrcpy( szRecvName, _countof( szRecvName ), m_pOwner->GetName() );
 // 
-// 		idSendPlayer = CPlayerDataCenter::GetInstance()->GetPlayerId( szSendName );
-// 		idRecvPlayer = CPlayerDataCenter::GetInstance()->GetPlayerId( szRecvName );
 // 
 // 		logar << idSendPlayer;
 // 		logar << idRecvPlayer;
 // #endif // __WORLDSERVER
 // 		//////////////////////////////////////////////////////////////////////////
 // 
-// 		logar << m_pOwner->GetWorld()->GetID();
 // 		logar << nTraderGold << nUserGold;
-// 		logar << pTrader->GetGold() << m_pOwner->GetGold();
-// 		logar << m_pOwner->m_idPlayer << m_pOwner->GetLevel() << m_pOwner->GetJob();
-// 		logar << pTrader->m_idPlayer << pTrader->GetLevel() << pTrader->GetJob();
 // #ifdef __WORLDSERVER
-// 		logar.WriteString( ( (FLWSUser*)m_pOwner )->m_playAccount.lpAddr );
-// 		logar.WriteString( ( (FLWSUser*)pTrader )->m_playAccount.lpAddr );
 // #endif	// __WORLDSERVER
 // 
-// 		u_long uSize1	= 0;
-// 		ptrdiff_t nSizeTag1 = logar.ReserveSpace( sizeof( uSize1 ) );
-// 		u_long uSize2	= 0;
-// 		ptrdiff_t nSizeTag2 = logar.ReserveSpace( sizeof( uSize1 ) );
 
 		//////////////////////////////////////////////////////////////////////////
 		// Number of items to delete
@@ -451,10 +427,6 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 			itemElem.m_nItemNum		= pItemBase->GetExtra();
 
 			// If only taking part of it 
-// 			if( itemElem.m_nItemNum < pItemElem->m_nItemNum )
-// 			{
-// 				itemElem.SetSerialNumber();
-// 			}
 
 			pItemElem->m_nItemNum	= pItemElem->m_nItemNum - itemElem.m_nItemNum;
 			pItemElem->SetExtra( 0 );
@@ -521,13 +493,8 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 			++kLogTradeTrader.dwTradeItemCount;
 #endif // __WORLDSERVER
 
-// 			uSize1++;
 // 			logar << pItemBase->m_dwItemId;
-// 			logar << pItemBase->GetSerialNumber();
 // 			//ar.WriteString( pItemBase->GetProp()->szName );
-// 			char szItemId[32] = { 0, };
-// 			FLSPrintf( szItemId, _countof( szItemId ), "%d", pItemBase->GetProp()->dwID );
-// 			logar.WriteString( szItemId );
 
 			// Increase count
 			++nUserCount;
@@ -563,10 +530,6 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 			itemElem.m_nItemNum		= pItemBase->GetExtra();
 
 			// If only taking part of it 
-// 			if( itemElem.m_nItemNum < pItemElem->m_nItemNum )
-// 			{
-// 				itemElem.SetSerialNumber();
-// 			}
 
 			pItemElem->m_nItemNum	= pItemElem->m_nItemNum - itemElem.m_nItemNum;
 			pItemElem->SetExtra( 0 );
@@ -637,13 +600,8 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 				vecLogItemOwner.push_back( kLogItemOwner );
 #endif // __WORLDSERVER
 
-// 				uSize2++;
 // 				logar << pItemElem->m_dwItemId;
-// 				logar << pItemElem->GetSerialNumber();
 // 				//ar.WriteString( pItemBase->GetProp()->szName );
-// 				char szItemId[32] = {0, };
-// 				FLSPrintf( szItemId, _countof( szItemId ), "%d", pItemElem->GetProp()->dwID );
-// 				logar.WriteString( szItemId );
 // 
 				pTrader->m_Inventory.Add( pItemElem );
 
@@ -660,8 +618,6 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 		nTraderCount = 0;
 		// End of Trader
 
-// 		logar.WriteReservedSpace( nSizeTag1, &uSize1, sizeof( uSize1 ) );
-// 		logar.WriteReservedSpace( nSizeTag2, &uSize2, sizeof( uSize2 ) );
 
 #ifdef __WORLDSERVER
 		//////////////////////////////////////////////////////////////////////////
@@ -846,9 +802,7 @@ BOOL CVTInfo::VendorSellItem( CMover* pBuyer, BYTE byNth, DWORD dwItemId, int nN
 		nNum = pItemBase->GetExtra();
 
 //	06.10.26
-//	if( pItemBase->m_nCost > 0 && (float)pBuyer->GetGold() < (float)nNum * (float)pItemBase->m_nCost )
 
-	//if( pItemBase->m_nCost > 0 &&  pBuyer->CheckUserGold( nNum * pItemBase->m_nCost, false ) == false )		
 	//->
 	const __int64 nnPenya	= ( __int64 )( (float)nNum * (float)pItemBase->m_nCost );
 	if( nnPenya < 0 || nnPenya > INT_MAX )
@@ -878,7 +832,6 @@ BOOL CVTInfo::VendorSellItem( CMover* pBuyer, BYTE byNth, DWORD dwItemId, int nN
 	FLItemElem itemElem;
 	itemElem	= *pItemElem;
 	itemElem.m_nItemNum	 = nNum;
-//	itemElem.SetSerialNumber();
 
 	if( pBuyer->CreateItem( &itemElem ) == FALSE )
 	{

@@ -292,7 +292,6 @@ BOOL CWndMapEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				pUserMarkPositionInfo->GetPositionX();
 
 				pWndChat->m_wndEdit.AddString( strUserMarkText, 0xff0505ff );
-				//pWndChat->m_wndEdit.SetString( strUserMarkText, 0xff0505ff );
 				pWndChat->m_wndEdit.SetFocus();
 
 				m_dwSelectedUserMarkID = 0;
@@ -436,23 +435,10 @@ void CWndMapEx::OnLButtonDown( UINT nFlags, CPoint point )
 		m_WndMenuUserMark.SetVisible( FALSE );
 
 		//gmpbigsun: Changed to right-click
-		//if( g_WndMng.m_pWndWorld->m_bCtrlPushed == TRUE )
-		//{
-		//	D3DXVECTOR3 vReconvertedPosition( 0.0F, 0.0F, 0.0F );
 		//	ReconvertPosition( 
 		//		vReconvertedPosition, 
 		//		D3DXVECTOR3( static_cast< FLOAT >( point.x ), 0.0F, static_cast< FLOAT >( point.y ) ), 
 		//		m_bySelectedMapLocationID );
-		//	if( IsPositionInSelectedMapArea( vReconvertedPosition ) == TRUE )
-		//	{
-		//		prj.m_MapInformationManager.InsertUserMarkPositionInfo( prj.GetText( TID_GAME_MAP_EX_MARK_INITIAL_TITLE_NAME ), vReconvertedPosition.x, vReconvertedPosition.z );
-		//	}
-		//	else
-		//	{
-		//		g_WndMng.PutString( prj.GetText( TID_ERROR_MAP_EX_MARK_INVALID_POSITION ), NULL, prj.GetTextColor( TID_ERROR_MAP_EX_MARK_INVALID_POSITION ) );
-		//	}
-		//	return;
-		//}
 
 		if( m_eConstructionMode == TELEPORTATION )
 		{
@@ -526,7 +512,6 @@ void CWndMapEx::OnRButtonDown( UINT nFlags, CPoint point )
 	}
 	else
 	{
-		//if( g_WndMng.m_pWndWorld->m_bCtrlPushed == TRUE )
 		if( GetAsyncKeyState( VK_CONTROL ) & 0x80000 )
 		{
 			D3DXVECTOR3 vReconvertedPosition( 0.0F, 0.0F, 0.0F );
@@ -753,7 +738,6 @@ void CWndMapEx::ResetNPCPosition( void )
 		//@@ Bug: bug where NPC positions were not displayed correctly on the world map.
 		//@@ [2012/10/22] Modified by KYT: also check ID and ParentID together.
 
-		// if( dwSelectedNPCNameItemData == pMapComboBoxData->GetID() )
 		if( dwSelectedNPCNameItemData == pMapComboBoxData->GetID() &&
 			m_dwSelectedMapID == pMapComboBoxData->GetParentID() )
 		{
@@ -1158,49 +1142,12 @@ void CWndMapEx::ProcessVisualSetting( void )
 	else pWndComboBoxNpcName->SetVisible( TRUE );
 
 	//gmpbigsun: Commented out the code below because it is an unused feature
-	//if( prj.m_bMapTransparent == FALSE )
-	//{
-	//	m_byTransparentStateAlpha = NORMAL_STATE_ALPHA;
 
-	//	CWndComboBox* pWndComboBoxMapCategory = ( CWndComboBox* )GetDlgItem( WIDC_COMBOBOX_MAP_CATEGORY );
-	//	if( pWndComboBoxMapCategory && pWndComboBoxMapCategory->IsVisible() == FALSE )
-	//	{
-	//		pWndComboBoxMapCategory->SetVisible( TRUE );
-	//	}
 
-	//	CWndComboBox* pWndComboBoxMapName = ( CWndComboBox* )GetDlgItem( WIDC_COMBOBOX_MAP_NAME );
-	//	if( pWndComboBoxMapName && pWndComboBoxMapName->IsVisible() == FALSE )
-	//	{
-	//		pWndComboBoxMapName->SetVisible( TRUE );
-	//	}
 
-	//	CWndComboBox* pWndComboBoxNpcName = ( CWndComboBox* )GetDlgItem( WIDC_COMBOBOX_NPC_NAME );
-	//	if( pWndComboBoxNpcName && pWndComboBoxNpcName->IsVisible() == FALSE )
-	//	{
-	//		pWndComboBoxNpcName->SetVisible( TRUE );
-	//	}
 
-	//	CWndButton* pWndButtonMonsterInfo = ( CWndButton* )GetDlgItem( WIDC_BUTTON_MONSTER_INFO );
-	//	if( pWndButtonMonsterInfo && pWndButtonMonsterInfo->IsVisible() == FALSE )
-	//	{
-	//		pWndButtonMonsterInfo->SetVisible( TRUE );
-	//	}
-	//}
-	//else
-	//{
-	//	m_byTransparentStateAlpha = TRANSPARENT_STATE_ALPHA;
 
-	//	CWndComboBox* pWndComboBoxMapCategory = ( CWndComboBox* )GetDlgItem( WIDC_COMBOBOX_MAP_CATEGORY );
-	//	if( pWndComboBoxMapCategory && pWndComboBoxMapCategory->IsVisible() == TRUE )
-	//	{
-	//		pWndComboBoxMapCategory->SetVisible( FALSE );
-	//	}
 
-	//	CWndComboBox* pWndComboBoxMapName = ( CWndComboBox* )GetDlgItem( WIDC_COMBOBOX_MAP_NAME );
-	//	if( pWndComboBoxMapName && pWndComboBoxMapName->IsVisible() == TRUE )
-	//	{
-	//		pWndComboBoxMapName->SetVisible( FALSE );
-	//	}
 
 	//	//CWndComboBox* pWndComboBoxNpcName = ( CWndComboBox* )GetDlgItem( WIDC_COMBOBOX_NPC_NAME );
 	//	//if( pWndComboBoxNpcName && pWndComboBoxNpcName->IsVisible() == TRUE )
@@ -1208,12 +1155,6 @@ void CWndMapEx::ProcessVisualSetting( void )
 	//	//	pWndComboBoxNpcName->SetVisible( FALSE );
 	//	//}
 
-	//	CWndButton* pWndButtonMonsterInfo = ( CWndButton* )GetDlgItem( WIDC_BUTTON_MONSTER_INFO );
-	//	if( pWndButtonMonsterInfo && pWndButtonMonsterInfo->IsVisible() == TRUE )
-	//	{
-	//		pWndButtonMonsterInfo->SetVisible( FALSE );
-	//	}
-	//}
 }
 //-----------------------------------------------------------------------------
 void CWndMapEx::RenderBackground( C2DRender* p2DRender )
@@ -1993,8 +1934,6 @@ BOOL CWndMapEx::ScanQuest( )
 				{
 					//In progress
 					bProcessing = TRUE;
-				//	m_mapQuestEmoData.insert( std::map<int, int>::value_type( nQuest, 2 ) );
-				//	continue;
 				}
 			}
 			

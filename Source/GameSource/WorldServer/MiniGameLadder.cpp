@@ -8,7 +8,6 @@ CMiniGameLadder::CMiniGameLadder(void)
 
 CMiniGameLadder::CMiniGameLadder( CMiniGameBase* /*pMiniGame*/ )
 {
-	//CMiniGameLadder* pMiniGameLadder = static_cast<CMiniGameLadder*>( pMiniGame );
 }
 
 CMiniGameLadder::~CMiniGameLadder(void)

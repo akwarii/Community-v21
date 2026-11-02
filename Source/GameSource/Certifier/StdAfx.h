@@ -64,7 +64,6 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "..\CommonDefine\FLReturnStateCode.h"
 
 
-//#include <DXUtil.h>
 #include <data.h>
 #include <Query.h>
 #include <file.h>

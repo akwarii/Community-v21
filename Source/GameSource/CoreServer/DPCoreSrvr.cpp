@@ -43,8 +43,6 @@ CDPCoreSrvr::CDPCoreSrvr()
 	ON_MSG( PACKETTYPE_GMSAY, OnGMSay );
 	ON_MSG( PACKETTYPE_PLAYMUSIC, OnPlayMusic );
 	ON_MSG( PACKETTYPE_PLAYSOUND, OnPlaySound );
-//	ON_MSG( PACKETTYPE_SUMMONPLAYER, OnSummonPlayer );
-//	ON_MSG( PACKETTYPE_TELEPORTPLAYER, OnTeleportPlayer );
 	ON_MSG( PACKETTYPE_KILLPLAYER, OnKillPlayer );
 	ON_MSG( PACKETTYPE_GETPLAYERADDR, OnGetPlayerAddr );
 	ON_MSG( PACKETTYPE_GETPLAYERCOUNT, OnGetPlayerCount );
@@ -152,7 +150,6 @@ void CDPCoreSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DP
 			case PACKETTYPE_PASSAGE:
 				{
 					WORD wWorldSrvr		= LOWORD( *(UNALIGNED DWORD*)lpMsg );
-//					FLASSERT( wWorldSrvr >= 0 );
 
 					if( wWorldSrvr > 0 ) {	// explicit
 						dpid	= GetWorldSrvrDPID( (u_long)wWorldSrvr );
@@ -219,10 +216,6 @@ void CDPCoreSrvr::OnAddConnection( CAr & ar, DPID dpid, DPID, DPID, u_long )
 		BEFORESENDDUAL( arSend, PACKETTYPE_LOAD_WORLD, DPID_UNKNOWN, DPID_UNKNOWN );
 		pServerDesc->Serialize( arSend );
 		g_PartyMng.Serialize( arSend );
-// 		g_GuildMng.m_AddRemoveLock.Enter();
-// 		g_GuildMng.Serialize( arSend, FALSE );
-// 		g_GuildWarMng.Serialize( arSend );
-// 		g_GuildMng.m_AddRemoveLock.Leave();
 
 		g_pSeasonEffect->serializeEffect( arSend );
 		arSend << s_dwEvent;
@@ -236,7 +229,6 @@ void CDPCoreSrvr::OnAddConnection( CAr & ar, DPID dpid, DPID, DPID, u_long )
 		SendCWWantedList( dpid );
 #endif
 
-//		CInstanceDungeonHelper::GetInstance()->SendInstanceDungeonAllInfo( dpid );
 	}
 	else
 	{
@@ -264,7 +256,6 @@ void CDPCoreSrvr::OnRemoveConnection( DPID dpid )
 		m_mapWorldKeyToDPID.erase( uWorldSrvr );
 		const u_long uIdofMulti	= uWorldSrvr / 100;
 		m_mapWorldIDToDPID.erase( uIdofMulti );
-//		SendUnify( (u_short)uWorldSrvr );
 		g_MyTrace.Add( uWorldSrvr, TRUE, "%04d", uWorldSrvr );
 
 		CInstanceDungeonHelper::GetInstance()->DestroyAllDungeonByMultiKey( uWorldSrvr );
@@ -312,12 +303,6 @@ void CDPCoreSrvr::OnJoin( CAr & ar, DPID dpid, DPID, DPID, u_long )
 	if( bOperator )
 		g_PlayerMng.AddItToSetofOperator( idPlayer );
 
-// 	if( pPlayer )
-// 	{
-// 		CParty* pParty	= g_PartyMng.GetParty( pPlayer->m_uPartyId );
-// 		if( pParty )
-// 			g_dpCoreSrvr.SendSetPartyMode( pParty->m_uPartyId, PARTY_PARSKILL_MODE, FALSE );
-// 	}
 }
 
 void CDPCoreSrvr::SendDuplicate( u_long uWorldSrvr )
@@ -499,8 +484,6 @@ void CDPCoreSrvr::OnPlaySound( CAr & ar, DPID, DPID, DPID, u_long )
 }
 
 // void CDPCoreSrvr::OnSummonPlayer( CAr & ar, DPID, DPID, DPID, u_long )
-// {
-// 	DWORD dwWorldID;
 // 	u_long idOperator, idPlayer;
 // 	D3DXVECTOR3 vPos;
 // 
@@ -510,48 +493,21 @@ void CDPCoreSrvr::OnPlaySound( CAr & ar, DPID, DPID, DPID, u_long )
 // 	ar >> dwWorldID;
 // 	ar >> vPos >> idPlayer;
 // #ifdef __LAYER_1015
-// 	int nLayer;
 // 	ar >> nLayer;
 // #endif	// __LAYER_1015
 // 
 // 	CPlayer* pOperator, *pPlayer;
-// 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-// 	pOperator	= g_PlayerMng.GetPlayer( idOperator );
-// 	pPlayer		= g_PlayerMng.GetPlayer( idPlayer );
 // 
-// 	if( pOperator && pPlayer )
-// 	{
 // #ifdef __LAYER_1015
-// 		g_DPCacheSrvr.SendSummonPlayer( idOperator, uIdofMulti, dwWorldID, vPos, pPlayer, nLayer );
 // #else	// __LAYER_1015
-// 		g_DPCacheSrvr.SendSummonPlayer( idOperator, uIdofMulti, dwWorldID, vPos, pPlayer );
 // #endif	// __LAYER_1015
-// 	}
-// 	else
-// 	{
-// 		g_DPCacheSrvr.SendSay( "", "", idOperator, idPlayer, "", pOperator, 1 ); // The player is not connected. 
 // 		// player not found
-// 	}
-// }
 
 // void CDPCoreSrvr::OnTeleportPlayer( CAr & ar, DPID, DPID, DPID, u_long )
-// {
 // 	u_long idOperator, idPlayer;
 // 	ar >> idOperator >> idPlayer;
 // 
 // 	CPlayer* pOperator, *pPlayer;
-// 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-// 	pOperator	= g_PlayerMng.GetPlayer( idOperator );
-// 	pPlayer		= g_PlayerMng.GetPlayer( idPlayer );
-// 	if( pOperator && pPlayer )
-// 	{
-// 		g_DPCacheSrvr.SendTeleportPlayer( idOperator, pPlayer );
-// 	}
-// 	else
-// 	{
-// 		g_DPCacheSrvr.SendSay( "", "", idOperator, idPlayer, "", pOperator, 1 ); // The player is not connected. 
-// 	}
-// }
 
 void CDPCoreSrvr::OnKillPlayer( CAr & ar, DPID, DPID, DPID, u_long )
 {
@@ -757,8 +713,6 @@ void CDPCoreSrvr::OnPartyLevel( CAr & ar, DPID, DPID, DPID, u_long )
 		}
 		else
 		{
-// 			if( int( ( ( 50 + pParty->GetLevel() ) * pParty->GetLevel() / 13 ) * 10 ) <= pParty->m_nExp )
-// 				pParty->m_nExp = int( ( ( 50 + pParty->GetLevel() ) * pParty->GetLevel() / 13 ) * 10 ) - 1;
 			
 			const int nMaxExp = ( ( 50 + pParty->GetLevel() ) * pParty->GetLevel() / 13 ) * 10;
 			if( pParty->m_nExp >= nMaxExp )
@@ -897,12 +851,6 @@ void CDPCoreSrvr::OnPartySkillUse( CAr & ar, DPID, DPID, DPID, u_long /*uBufSize
  				return;
 
 			pParty->m_nPoint -= nRemovePoint;
-// 			if( nMode == PARTY_PARSKILL_MODE && dwSkillTime == 0 )
-// 			{
-// 			    pParty->SetPartyMode( nMode, dwSkillTime , 0 );	
-// 				SendSetPartyMode( pParty->m_uPartyId, nMode, FALSE );
-// 				return;
-// 			}
 
             pParty->SetPartyMode( nMode, dwSkillTime , nCachMode );		
 			SendSetPartyMode( pParty->m_uPartyId, nMode, TRUE, pParty->m_nPoint, pParty->GetPartyModeTime(nMode) );
@@ -1052,13 +1000,9 @@ void CDPCoreSrvr::SendPartyChangeItemMode( u_long idParty, int nItemMode )
 }
 
 // void CDPCoreSrvr::SendAddPartyMember( u_long uPartyId, u_long idLeader, long nLeaderLevel, long nLeaderJob, BYTE nLeaderSex, u_long idMember, long nMemberLevel, long nMemberJob, BYTE nMemberSex )
-// {
-// 	BEFORESENDDUAL( ar, PACKETTYPE_ADDPARTYMEMBER, DPID_UNKNOWN, DPID_UNKNOWN );
 // 	ar << uPartyId;
 // 	ar << idLeader << nLeaderLevel << nLeaderJob << nLeaderSex;
 // 	ar << idMember << nMemberLevel << nMemberJob << nMemberSex;
-// 	SEND( ar, this, DPID_ALLPLAYERS );
-// }
 
 void CDPCoreSrvr::SendAddPartyMember( const u_long uPartyId, const u_long idLeader, const u_long idMember )
 {
@@ -1174,7 +1118,6 @@ void CDPCoreSrvr::OnCreateGuild( CAr & ar, DPID, DPID, DPID, u_long )
 		if( pGuild->AddMember( pMember ) )	// master
 		{
 			pPlayer->m_idGuild	= idGuild;
-//			apPlayer[cb++]	= pPlayer;
 			// member
 			for( int i = 1; i < nSize; i++ )
 			{
@@ -1187,7 +1130,6 @@ void CDPCoreSrvr::OnCreateGuild( CAr & ar, DPID, DPID, DPID, u_long )
 					if( pPlayertmp )
 					{
 						pPlayertmp->m_idGuild	= idGuild;
-//						apPlayer[cb++]	= pPlayertmp;
 					}
 				}
 				else
@@ -1209,8 +1151,6 @@ void CDPCoreSrvr::OnCreateGuild( CAr & ar, DPID, DPID, DPID, u_long )
 	{
 		SAFE_DELETE( pGuild );
 	}
-//	for( int i = 0; i < cb; i++ )
-//		g_DPCacheSrvr.SendGuild( pGuild, apPlayer[i] );
 }
 
 void CDPCoreSrvr::OnGuildChat( CAr & ar, DPID, DPID, DPID, u_long )
@@ -1484,29 +1424,24 @@ void CDPCoreSrvr::OnWarTimeout( CAr & ar, DPID, DPID, DPID, u_long )
 	if( !pDecl || !pAcpt )
 		return;
 
-//	if( pWar )
 	{
 		if( pWar->m_Decl.nAbsent > pWar->m_Acpt.nAbsent )
 		{
 			g_GuildWarMng.Result( pWar, pDecl, pAcpt, WR_ACPT_AB );
-//			g_GuildWarMng.Result( pWar, pDecl, pAcpt, WR_ACPT_GN );
 		}
 		else if( pWar->m_Decl.nAbsent < pWar->m_Acpt.nAbsent )
 		{
 			g_GuildWarMng.Result( pWar, pDecl, pAcpt, WR_DECL_AB );
-//			g_GuildWarMng.Result( pWar, pDecl, pAcpt, WR_DECL_GN );
 		}
 		else
 		{
 			if( pWar->m_Decl.nDead > pWar->m_Acpt.nDead )
 			{
 				g_GuildWarMng.Result( pWar, pDecl, pAcpt, WR_ACPT_DD );
-//				g_GuildWarMng.Result( pWar, pDecl, pAcpt, WR_ACPT_GN );
 			}
 			else if( pWar->m_Decl.nDead < pWar->m_Acpt.nDead )
 			{
 				g_GuildWarMng.Result( pWar, pDecl, pAcpt, WR_DECL_DD );
-//				g_GuildWarMng.Result( pWar, pDecl, pAcpt, WR_DECL_GN );
 			}
 			else
 			{
@@ -1815,7 +1750,6 @@ void CDPCoreSrvr::OnWCWantedReward( CAr & ar, DPID dpid, DPID, DPID, u_long )
 		FLSPrintf( szGold, _countof( szGold ), "%I64d", nGold );
 
 		CString strGold = GetNumberFormatEx( szGold );
-		//sprintf( szMsg, "%s caught the wanted criminal %s and obtained a bounty of %s Penya.", szAttacker, szReward, strGold );
 		FLSPrintf( szMsg, _countof( szMsg ), szFormat, szReward, strGold );
 		g_DPCacheSrvr.SendSystem( szMsg );
 
@@ -2138,13 +2072,9 @@ void CDPCoreSrvr::OnInstanceDungeonCreate( CAr & ar, DPID, DPID, DPID, u_long )
 	ID_Info.Serialize( ar );
 	CInstanceDungeonHelper::GetInstance()->OnCreateDungeon( nType, dwDungeonId, dwPlayerID, ID_Info.dwWorldId, ID_Info.uMultiKey, ID_Info.dwGuildID, ID_Info.eDungeonLevel );
 
-	//DWORD dwWorldId;
 	//ULONG uMultiKey;
-	//DWORD dwGuildID;
-	//int eDungeonLevel;
 	//ar >> dwWorldId >> uMultiKey >> dwGuildID >> eDungeonLevel;
 	//
-	//CInstanceDungeonHelper::GetInstance()->OnCreateDungeon( nType, dwDungeonId, dwPlayerID, dwWorldId, uMultiKey, dwGuildID, eDungeonLevel );
 }
 
 void CDPCoreSrvr::SendInstanceDungeonCreate( int nType, DWORD dwDungeonId, INDUN_INFO & ID_Info, const DWORD dwPlayerID )
@@ -2277,9 +2207,6 @@ void	CDPCoreSrvr::SendBuyingInfo( PBUYING_INFO2 pbi2, DPID dpid )
 }
 
 //void CDPCoreSrvr::OnRemoveGuildMember( CAr & ar, DPID /*dpidFrom*/, DPID dpidCache, DPID dpidUser, u_long uBufSize )
-//{
-//	g_DPCacheSrvr.OnRemoveGuildMember( ar, dpidCache, dpidUser, uBufSize );
-//}
 
 void	CDPCoreSrvr::OnAddPartyMember( CAr & ar, DPID, DPID, DPID, u_long )
 {

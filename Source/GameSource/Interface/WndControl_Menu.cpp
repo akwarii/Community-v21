@@ -612,7 +612,6 @@ void CWndMenu::SetWndRect( CRect rectWnd, BOOL bOnSize )
 	m_rectWindow = rectWnd;
 	m_rectClient = m_rectWindow;
 	/// Must check
-	//m_rectClient.DeflateRect( 3, 3 );
 	m_rectLayout = m_rectClient;
 	if( bOnSize && ( rectOld.Width() != m_rectClient.Width() || rectOld.Height() != m_rectClient.Height() ) )
 		OnSize( 0, m_rectClient.Width(), m_rectClient.Height() );

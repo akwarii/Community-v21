@@ -1369,7 +1369,6 @@ void CRijndael::Decrypt(char const* in, char* result, size_t n, int iMode)
 		for(i=0,pin=in,presult=result; i<(int)( n/m_blockSize ); i++)
 		{
 			EncryptBlock(m_chain, presult);
-			//memcpy(presult, pin, m_blockSize);
 			Xor(presult, pin);
 			memcpy(m_chain, pin, m_blockSize);
 			pin += m_blockSize;

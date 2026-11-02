@@ -51,7 +51,6 @@ void CContDamageCtrl::ApplyDamage( void )
 void CContDamageCtrl::Process()
 {
 	SkillProp *pSkillProp = m_pSkillProp;
-//	AddSkillProp *pAddSkillProp = m_pAddSkillProp;
 	
 	if( pSkillProp->tmContinuousPain == NULL_ID )
 		FLERROR_LOG( PROGRAM_NAME, _T( "SkillProp tmContinuousPain of %s is -1" ), pSkillProp->dwID );

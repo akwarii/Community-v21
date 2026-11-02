@@ -46,7 +46,6 @@
 //	  DECLAREAPPLETallocates the corresponding class when an execute command is issued and returns the pointer to
 //	  the main processor. If this function is not defined, the main processor cannot run the class.
 //	  DECLAREAPPLETis a define that simply defines creating an AppMain function. Usage is as follows.
-//	  DECLAREAPPLET( function name, new className ); 
 //	
 //	Step. 3 - Add to the map. For the tooltip setting of the last field, see Resource\textClient.script. 
 //---------------------------------------------------------------------------------------------
@@ -186,7 +185,6 @@ void CWndMgr::AddAllApplet()
 	AddAppletFunc( AppMain_WndInventoryWear			, APP_INVENTORY_WEAR			, _T( "WndInventoryWear" )  	, _T( "" )						, _T( "" )											, 0										);
 	AddAppletFunc( AppMain_WndInventoryItem			, APP_INVENTORY_ITEM			, _T( "WndInventoryItem" )  	, _T( "" )						, _T( "" )											, 0										);
 
-	//if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 		AddAppletFunc( AppMain_WndStatus			, APP_STATUS1                 	, _T( "WndStatus" )       		, _T( "Icon_Status.dds" )		, GETTEXT( TID_TIP_STATUS )							, 0								);	
 
 	if( CS_VER1 == _GetContentState( CT_ELLDINS_JAR ) )

@@ -36,24 +36,8 @@ BOOL FLWSUser::DoCollect( CMover *pTarget )
 						bAble = FALSE;		// Cannot take it.
 			}
 		}
-//		else
 			// If the owner is gone, it can simply be taken.
 //
-//		if( pTarget->m_idCollecter != GetId() )	// That owner is not me, and
-//		{
-//			CMover *pCollecter = prj.GetMover( pTarget->m_idCollecter );
-//			if( IsValidObj( pCollecter ) )
-//			{
-//				if( m_idparty && m_idparty != pCollecter->m_idparty )	// not a party member either, and
-//				{
-//					if( pTarget->m_nCollectOwnCnt > 0 ) // If the time has not yet fully elapsed
-//					{
-//						AddDefinedText( TID_COLLECT_ERROROTHER );
-//						return FALSE;				// this cannot take pTarget.
-//					}
-//				}
-//			}
-//		}
 
 	}
 
@@ -72,7 +56,6 @@ BOOL FLWSUser::DoCollect( CMover *pTarget )
 	if( CMover::DoCollect( pTarget ) == TRUE )
 	{
 		m_idTargetCollect = pTarget->GetId();	// Mark that pTarget is being gathered.
-//		pTarget->m_idCollecter = GetId();		// Mark the target as mine.
 		m_nCollect = 0;
 		m_tmCollect = g_tmCurrent;
 	} else

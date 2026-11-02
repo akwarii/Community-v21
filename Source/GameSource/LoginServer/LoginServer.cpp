@@ -16,7 +16,6 @@
 #include "user.h"
 
 
-//#include <vld/vld.h>
 #ifdef __gameguard
 #include <gameguard/ggsrv30.h>
 #ifdef	_DLL
@@ -59,7 +58,6 @@ BOOL	Script(LPCSTR lpszFileName);
 #include <dump/FLDumpInstaller.h>
 #include "../CommonDefine/FLCommonDumper.h"
 
-//#include <bugtrap/FLBugTrapper.h>
 
 #include <FLIncludeAllLibrary.h>
 //	ENDTEST100111	FFL_DUMP
@@ -181,9 +179,6 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 #ifdef __gameguard
 	if (g_dpLoginSrvr.IsUseGameGuard() == true)
 	{
-//		DWORD dw = InitGameguardAuth( NULL, 5, true, 0x3 );
-//		DWORD dw = InitGameguardAuth( NULL, 1000, true, 0 );
-//		DWORD dw = InitGameguardAuth( NULL, 1000, true, 0x03 );
 		const UINT32 dw = InitCSAuth3("./");
 		if (dw != ERROR_SUCCESS)
 		{
@@ -219,7 +214,6 @@ void ExitInstance(void)
 	if (g_dpLoginSrvr.IsUseGameGuard() == true)
 	{
 		CloseCSAuth3();
-		//CleanupGameguardAuth();
 	}
 #endif
 	//	END100616
@@ -247,7 +241,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	{
 		case WM_COMMAND:
 			wmId = LOWORD(wParam);
-			//wmEvent = HIWORD(wParam); 
 			// Parse the menu selections:
 			switch (wmId)
 			{
@@ -258,7 +251,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 					break;
 				case IDM_DO_UPDATE_GAMEGUARD_AUTH_DLL:
 				{
-					//AddAuthProtocol( "./ggauth01.dll" );
 					break;
 				}
 				default:
@@ -286,7 +278,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 				break;
 				case	NPROTECT_UPDATE_TIMER:
 				{
-					//GGAuthUpdateTimer();
 				}
 				break;
 #endif

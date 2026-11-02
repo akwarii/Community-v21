@@ -124,9 +124,7 @@ void CWndQuest::Update( int nNewQuestId )
 
 	CString strQuest;
 
-	//pTreeCtrl->GetText( pTreeCtrl->GetCurSel(), strQuest );
 
-	//pTreeCtrl->m_dwColor = 0xff000000;
 
 	CDWordArray aOldHeadData;
 	if( CTreeInformationManager::m_eQuestListGroup != CTreeInformationManager::COMPLETE_QUEST_LIST )
@@ -413,10 +411,7 @@ BOOL CWndQuest::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				{
 					if( lpTreeElem && lpTreeElem->m_ptrArray.GetSize() == 0 )
 					{
-//						if( /*g_WndMng.m_pWndQuestDetail && */nQuestID == g_WndMng.m_pWndQuestDetail->GetQuestID() )
 // 							SAFE_DELETE( g_WndMng.m_pWndQuestDetail )
-// 						else
-// 						{
 							SAFE_DELETE( g_WndMng.m_pWndQuestDetail )
 								g_WndMng.m_pWndQuestDetail = new CWndQuestDetail( nQuestID );
 							CWndQuestDetail* pWndQuestDetail = g_WndMng.m_pWndQuestDetail;
@@ -428,7 +423,6 @@ BOOL CWndQuest::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							CWndQuestQuickInfo* pWndQuestQuickInfo = g_WndMng.m_pWndQuestQuickInfo;
 							if( pWndQuestQuickInfo )
 								pWndQuestQuickInfo->SetUpdateTextSwitch( TRUE );
-				//		}
 					}
 					RemoveQuest();
 					break;

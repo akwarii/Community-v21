@@ -29,8 +29,6 @@ public:
 
 public:
 	virtual void			onExpired() = 0;
-	//virtual void			onReward() = 0;
-	//virtual void			onRewardNotify( FLWSUser & User ) = 0;
 };
 
 
@@ -48,7 +46,6 @@ public:
 	virtual BOOL			TryReward();
 	virtual void			Clean_ExpiredReward();
 	
-	//virtual void			RewardNotify( FLWSUser & User );
 	
 private:
 	/*const*/ _ValueType					m_fRewardConst;
@@ -70,11 +67,9 @@ public:
 	FLGlobalRewardAlarm( const _Ty valueBase ) : m_valueBase( valueBase ), m_value( valueBase ){}
 	~FLGlobalRewardAlarm() {}
 
-	//virtual void			SeralizeInfo( CAr & ar, DWORD dwTextID, _Ty t ) = 0;
 	virtual void			SetRewardValue( const _Ty value );
 	virtual _Ty				GetRewardValue() const;
 	virtual _Ty				GetBaseRewardValue() const;
-	//virtual void			onRewardNotify( FLWSUser & User ) = 0;
 
 protected:
 	const _Ty				m_valueBase;
@@ -105,9 +100,7 @@ _Ty FLGlobalRewardAlarm<_Ty>::GetBaseRewardValue() const
 
 
 //enum 
-//{
 #define	REWARD_PRECISION		100
-//};
 
 
 //Global reward data classes
@@ -121,12 +114,9 @@ public:
 
 	virtual void			SerializeOut_Info( CAr & ar, DWORD & dwTextID, DWORD & t );
 	virtual void			SerializeOut_Rewarded( CAr & ar );
-	//virtual void			SerializeType( CAr & ar );
 
 private:
-	//virtual void			onReward();
 	virtual void			onExpired();
-	//virtual void			onRewardNotify( FLWSUser & User );
 };
 
 inline static FLGlobalRewardAlarm_ExpFactor &		GLOBAL_REWARD_ALARM_EXP_FACTOR()			{	return FLGlobalRewardAlarm_ExpFactor::GetInstance();	}
@@ -141,12 +131,9 @@ public:
 
 	virtual void			SerializeOut_Info( CAr & ar, DWORD & dwTextID, DWORD & t );
 	virtual void			SerializeOut_Rewarded( CAr & ar );
-	//virtual void			SerializeType( CAr & ar );
 
 private:
-	//virtual void			onReward();
 	virtual void			onExpired();
-	//virtual void			onRewardNotify( FLWSUser & User );
 };
 inline static FLGlobalRewardAlarm_DropRate &			GLOBAL_REWARD_ALARM_DROP_RATE()			{	return FLGlobalRewardAlarm_DropRate::GetInstance();	}
 
@@ -161,12 +148,9 @@ public:
 
 	virtual void			SerializeOut_Info( CAr & ar, DWORD & dwTextID, DWORD & t );
 	virtual void			SerializeOut_Rewarded( CAr & ar );
-	//virtual void			SerializeType( CAr & ar );
 
 private:
-	//virtual void			onReward();
 	virtual void			onExpired();
-	//virtual void			onRewardNotify( FLWSUser & User );
 };
 inline static FLGlobalRewardAlarm_ShopBuyFactor &	GLOBAL_REWARD_ALARM_SHOP_BUY_FACTOR()	{	return FLGlobalRewardAlarm_ShopBuyFactor::GetInstance();	}
 
@@ -180,12 +164,9 @@ public:
 
 	virtual void			SerializeOut_Info( CAr & ar, DWORD & dwTextID, DWORD & t );
 	virtual void			SerializeOut_Rewarded( CAr & ar );
-	//virtual void			SerializeType( CAr & ar );
 
 private:
-	//virtual void			onReward();
 	virtual void			onExpired();
-	//virtual void			onRewardNotify( FLWSUser & User );
 };
 inline static FLGlobalRewardAlarm_ShopSellFactor &	GLOBAL_REWARD_ALARM_SHOP_SELL_FACTOR()	{	return FLGlobalRewardAlarm_ShopSellFactor::GetInstance();	}
 
@@ -198,12 +179,9 @@ public:
 
 	virtual void			SerializeOut_Info( CAr & ar, DWORD & dwTextID, int & t );
 	virtual void			SerializeOut_Rewarded( CAr & ar );
-	//virtual void			SerializeType( CAr & ar );
 
 private:
-	//virtual void			onReward();
 	virtual void			onExpired();
-	//virtual void			onRewardNotify( FLWSUser & User );
 };
 inline static FLGlobalRewardAlarm_DefencePower &		GLOBAL_REWARD_ALARM_DEFENCE_POWER()		{	return FLGlobalRewardAlarm_DefencePower::GetInstance();	}
 
@@ -216,12 +194,9 @@ public:
 
 	virtual void			SerializeOut_Info( CAr & ar, DWORD & dwTextID, int & t );
 	virtual void			SerializeOut_Rewarded( CAr & ar );
-	//virtual void			SerializeType( CAr & ar );
 
 private:
-	//virtual void			onReward();
 	virtual void			onExpired();
-	//virtual void			onRewardNotify( FLWSUser & User );
 };
 inline static FLGlobalRewardAlarm_AttackPower &		GLOBAL_REWARD_ALARM_ATTACK_POWER()		{	return FLGlobalRewardAlarm_AttackPower::GetInstance();	}
 
@@ -234,7 +209,6 @@ inline static FLGlobalRewardAlarm_AttackPower &		GLOBAL_REWARD_ALARM_ATTACK_POWE
 
 //-------------------------------------------------------------------------------------------------------------------------------//
 
-//typedef						std::map< DWORD, DWORD >					ItemCountMap;
 
 class FLItemReward_User : public IUserReward
 {
@@ -255,7 +229,6 @@ private:
 };
 //
 //class FLRewardBuff_User : public IUserReward
-//{
 //public:
 //	FLRewardBuff_User( const WORD wSkillID, const DWORD dwSkillLevel, const BYTE byBuffTickType, const DWORD dwRemainTick, const DWORD dwRewardTextID )
 //L	: m_wSkillID( wSkillID )
@@ -263,44 +236,24 @@ private:
 //	, m_byBuffTickType( byBuffTickType )
 //	, m_dwRemainTick( dwRemainTick )
 //	, m_dwRewardTextID( dwRewardTextID )
-//	{
-//	}
 //
 //	virtual ~FLRewardBuff_User()
-//	{
 //
-//	}
 //
 //	virtual BOOL			TryReward( const DWORD dwContiributionID, FLWSUser & User )
-//	{
-//		if( User.HasBuff( BUFF_SKILL, m_wSkillID ) == FALSE )
-//			User.AddBuff( BUFF_SKILL, m_wSkillID, 0, m_dwRemainTick, 0, m_byBuffTickType, NULL_ID );
-//	}
 //
 //	virtual DWORD			GetRewardTextID() const { return m_dwRewardTextID; }
 //
 //private:
-//	const WORD				m_wSkillID;
-//	const DWORD				m_dwSkillLevel;
-//	const BYTE				m_byBuffTickType;
-//	const DWORD				m_dwRemainTick;
 //
-//	const DWORD				m_dwRewardTextID;
-//};
 
-//typedef						std::map< DWORD/*ItemID*/, DWORD/*ItemCount*/ >					ItemCountMap;
 //
 //class FLItemRewards_User : public IUserRewards
-//{
 //public:
-//	FLItemRewards_User(); 
-//	virtual ~FLItemRewards_User();
 //
-//	virtual BOOL			TryReward( const DWORD dwContributionID, FLWSUser & User );
 //	//virtual DWORD			GetRewardTextID() const	{ return m_dwRewardTextID; }
 //
 //	size_t					Size() const { return m_mapRewardItemProp.size(); }
-//	void					PushRewardItem( const DWORD dwItemID, const DWORD dwItemCount, const DWORD dwTextID );
 //
 //private:
 //	ItemCountMap			m_mapRewardItemProp;
@@ -308,7 +261,6 @@ private:
 ////	const DWORD				m_dwItemCount;
 ////	const DWORD				m_dwRewardTextID;
 ////	ItemCountMap			m_mapRewardItemProp;
-//};
 //
 
 

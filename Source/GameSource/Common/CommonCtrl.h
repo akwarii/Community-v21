@@ -112,7 +112,6 @@ public:
 	void			DropItem();
 	void			SetActionPlay();
 //#ifdef __WORLDSERVER
-//	void			SendActionError();
 //#endif //__WORLDSERVER
 	CtrlProp*		GetProp() { return prj.GetCtrlProp( GetIndex() ); }
 

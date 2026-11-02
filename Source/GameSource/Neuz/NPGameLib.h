@@ -161,7 +161,6 @@ extern "C" {
 	NPGAMEDLL_API DWORD __cdecl SetModulePathA(LPCSTR szModulePath);	// 2008.10.31
 	NPGAMEDLL_API DWORD __cdecl SetModulePathW(LPCWSTR szModulePath); // 2008.10.31
 	NPGAMEDLL_API BOOL  __cdecl IsAdminPrivilege();	// 2009.02.25
-	//NPGAMEDLL_API BOOL	__cdecl GGDirect3DCreate9( UINT SDKVersion,  OUT LPVOID* pOriDirect3DCreate9Return ); // 2012.03.27
 	NPGAMEDLL_API void	__cdecl ProtectWDDM(); // 2012.03.27
 	NPGAMEDLL_API DWORD __cdecl SetUserIDA(LPCSTR szModulePath);	// 2013.03.04
 	NPGAMEDLL_API DWORD __cdecl SetUserIDW(LPCWSTR szModulePath); // 2013.03.04
@@ -362,7 +361,6 @@ class CNPDword
 {
 public:
 	CNPDword();
-	//CNPDword(DWORD dwSize);
 	~CNPDword();
 	DWORD Get();
 	void Set(DWORD dwValue);

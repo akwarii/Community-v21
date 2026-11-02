@@ -38,7 +38,6 @@ public:
 	CRTMessenger();
 	virtual	~CRTMessenger();
 //
-//	void	SetFriend( u_long idFriend, BOOL bBlock, DWORD dwState );
 	void	SetFriend( u_long idFriend, Friend * pFriend );
 	void	RemoveFriend( u_long idFriend )		{	erase( idFriend );	}
 	Friend*	GetFriend( u_long idFriend );
@@ -49,7 +48,6 @@ public:
 	DWORD	GetState( void )	{	return m_dwState;	}
 	void	SetState( DWORD dwState )	{	m_dwState	= dwState;	}
 
-//	void	Serialize( CAr & ar );
 	int	Serialize( CAr & ar );
 
 	virtual	CRTMessenger &	CRTMessenger::operator =( CRTMessenger & rRTMessenger );

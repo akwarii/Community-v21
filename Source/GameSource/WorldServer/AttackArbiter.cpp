@@ -567,7 +567,6 @@ void CAttackArbiter::ChanceSkill( int nDestParam, CCtrl *pAttackCtrl, CCtrl *pDe
 			pAddSkillProp = prj.GetAddSkillProp( dwAddSkill );
 			if( pAddSkillProp )
 				g_cSkillSystem->DoActiveSkill( pAttacker, pAddSkillProp->dwSkillPropID, pAddSkillProp->dwSkillLvl, pDefender );		// dwActiveSkill Lv1 is activated.
-			//				m_pDefender->SetPoison( TRUE, m_pAttacker->GetId(), m_pAttacker->GetChgParam( DST_CHR_CHANCEPOISON ), m_pAttacker->m_tmPoisonUnit, m_pAttacker->m_wPoisonDamage );
 		}
 		
 	}
@@ -717,8 +716,6 @@ int CAttackArbiter::MinusHP( int *pnDamage )
 				nHP = 1;									// Restore hp to 1
 		}
 
-	//	else
-	//    nHP = 0;  // If not semi-invincible, just dying is correct.
 		*pnDamage = m_pDefender->GetHitPoint() - nHP;
 	}
 	/*

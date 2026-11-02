@@ -202,8 +202,6 @@ void	FLItemBase::SetSerialNumber( void )
 
 void	FLItemBase::SetSerialNumber( const SERIALNUMBER iSerialNumber )
 {
-//	FLASSERT( iSerialNumber );
-//	m_iSerialNumber		= ( iSerialNumber != 0 ) ? iSerialNumber : CSerialNumber::GetInstance()->Get();
 
 	m_iSerialNumber		= iSerialNumber;
 }

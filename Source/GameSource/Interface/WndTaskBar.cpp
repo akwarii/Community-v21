@@ -480,7 +480,6 @@ CWndTaskBar::CWndTaskBar()
 {
 	m_nCurQueue = -1;
 	m_nCurQueueNum = 0;
-	//m_nPosition = TASKBAR_RIGHT;//LEFT;//TASKBAR_TOP;
 	m_nPosition = TASKBAR_BOTTOM;//LEFT;//TASKBAR_TOP;
 	memset( m_aSlotApplet, 0, sizeof( m_aSlotApplet ) );
 	memset( m_aSlotItem  , 0, sizeof( m_aSlotItem ) );
@@ -497,7 +496,6 @@ CWndTaskBar::CWndTaskBar()
 	m_paSlotItem = m_aSlotItem[ m_nSlotIndex ];
 	m_nActionPoint = 0;
 	m_dwHighAlpha = 0;
-//	m_nMaxSlotApplet = 5;
 
 	m_bLockActionSlot = FALSE;
 }
@@ -517,7 +515,6 @@ void CWndTaskBar::InitTaskBar()
 {
 	m_nCurQueue = -1;
 	m_nCurQueueNum = 0;
-	//m_nPosition = TASKBAR_RIGHT;//LEFT;//TASKBAR_TOP;
 	m_nPosition = TASKBAR_BOTTOM;//LEFT;//TASKBAR_TOP;
 	memset( m_aSlotApplet, 0, sizeof( m_aSlotApplet ) );
 	memset( m_aSlotItem  , 0, sizeof( m_aSlotItem ) );
@@ -533,7 +530,6 @@ void CWndTaskBar::InitTaskBar()
 	m_paSlotItem = m_aSlotItem[ m_nSlotIndex ];
 	m_nActionPoint = 0;
 	m_dwHighAlpha = 0;
-	//m_nMaxSlotApplet = 5;
 }
 
 void CWndTaskBar::PutTooTip( LPSHORTCUT pShortcut, CPoint point, CRect* pRect, BOOL bConvert )
@@ -1004,7 +1000,6 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 		// Draw hotkey
 		CHAR cHotkey = ( i == 9 ) ? '0' : '1' + i;
 		CPoint ptHotkey( point.x + 8, point.y - 9 );
-		//DRAW_HOTKEY( p2DRender, ptHotkey, cHotkey );
 		point += CPoint( ICON_SIZE, 0 );
 	}
 	
@@ -1013,7 +1008,6 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 
 	// Skill queue
 	point = POINT_QUEUE;
-	//p2DRender->TextOut( point.x - 5, point.y - 16, "ACTION SLOT" );
 	for( int i = 0; i < m_nCurQueueNum; i++ )
 	{
 		LPSHORTCUT lpShortcut = &m_aSlotQueue[ i ] ;
@@ -1022,9 +1016,6 @@ void CWndTaskBar::OnDraw( C2DRender* p2DRender )
 			if( lpShortcut->m_pTexture )
 			{
 				p2DRender->RenderTexture( point, lpShortcut->m_pTexture );
-//				LPSKILL pSkill = g_pPlayer->GetSkill( lpShortcut->m_dwType, lpShortcut->m_dwId );
-//				if( g_pPlayer->m_nReUseDelay[ lpShortcut->m_dwId ] > 0 )
-//					p2DRender->TextOut( point.x, point.y, g_pPlayer->m_nReUseDelay[ lpShortcut->m_dwId ] );
 
 			}
 		}
@@ -1221,7 +1212,6 @@ HRESULT CWndTaskBar::RestoreDeviceObjects()
 BOOL CWndTaskBar::Initialize(CWndBase* pWndParent,DWORD dwWndId)
 {
 	CRect rect = g_Neuz.GetDeviceRect();
-	//m_rectLayout = rect;
 /*
 	switch( m_nPosition )
 	{
@@ -1239,16 +1229,8 @@ BOOL CWndTaskBar::Initialize(CWndBase* pWndParent,DWORD dwWndId)
 		break;
 	}
 	*/
-	//m_pWndRoot->SetWndRect( rectRoot );
 
 //CMainFrame
-	//rect.top = rect.bottom;
-	//rect.bottom += TASKBAR_HEIGHT;
-//	rect.bottom = CLIENT_HEIGHT;
-	//m_strMessage = lpszMessage;
-	//m_dwType = nType;
-	//SetTitle("Message window");
-//	return CWndBase::Create( 0 | /*WBS_MODAL|*/ WBS_MANAGER | WBS_SOUND | WBS_NOFRAME, rect, &g_WndMng, APP_TASKBAR );
 	BOOL bResult;
 	if( g_Option.m_nResWidth == 800 )
 	{
@@ -1412,24 +1394,11 @@ BOOL CWndTaskBar::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 void CWndTaskBar::OnSize(UINT nType, int cx, int cy)
 {
 	CWndNeuz::OnSize( nType, cx, cy );
-//	CRect rect = GetClientRect();
-//	rect.DeflateRect( 5, 5);
-//	rect.right = 37;
-	//ect rect( 5, 5, 44, 40 );//GetClientRect();
-	//wndMenu.SetWndRect( rect );
 
-//ect = GetClientRect();
 
 	// Create Command button
-	//for(int i = 0; i < 10; i++)
-		//m_pWndCommand[i].SetWndRect(CRect(60+i*18,3,76+i*18,21));
 
-	//int i;
 	// Create Tray button
-	//int nMax = 3;
-	//int nStart = (rect.Width() - nMax * 26);
-	//for(i = 0; i < nMax; i++)
-//		m_pWndTray[i].SetWndRect(CRect(nStart + i * 25, 6, nStart + 24 + i * 25, 30));
 }
 void CWndTaskBar::RemoveSkillQueue( int nIndex, BOOL bSend )
 {
@@ -1507,10 +1476,7 @@ void CWndTaskBar::OnRButtonUp( UINT nFlags, CPoint point )
 BOOL CWndTaskBar::SetShortcut( int nIndex, DWORD dwShortcut, DWORD dwType, DWORD dwId, CTexture* pTexture, int nWhere )
 {
 	LPSHORTCUT pShortcut = NULL;
-	//CWndShortcut* pWndButton = new CWndShortcut;
-//	pWndButton->Create( _T( "" ), 0, CRect( 65 + nIndex * 32, 3, 65 + nIndex * 32 + 32 , 3 + 32), this, dwId );
 
-	//pShortcut = m_aSlotApplet[ nIndex ];
 //sun: 11, Taskbar expansion
 	// Limit Chat Shortcut to 10
 	if(dwShortcut == SHORTCUT_CHAT)
@@ -1561,8 +1527,6 @@ BOOL CWndTaskBar::SetShortcut( int nIndex, DWORD dwShortcut, DWORD dwType, DWORD
 		{
 			AppletFunc* pAppletFunc = g_WndMng.GetAppletFunc( dwId );
 			pShortcut->m_pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice,  MakePath( DIR_ICON, pAppletFunc->m_pszIconName ), 0xffff00ff );
-				//pWndButton->SetTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, pAppletFunc->m_pszIconName ) );
-			//pCardElem->m_pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ITEM, pCardElem->GetProp()->szIcon), 0xff000000 );
 
 		}
 		else
@@ -1581,7 +1545,6 @@ BOOL CWndTaskBar::SetShortcut( int nIndex, DWORD dwShortcut, DWORD dwType, DWORD
 			{
 				pMotionProp->pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, pMotionProp->szIconName ), 0xffff00ff );
 				pShortcut->m_pTexture = pMotionProp->pTexture;
-				//pWndButton->SetTexture( g_Neuz.m_pd3dDevice, pItemBase->m_pTexture );
 			}
 			else
 				return FALSE;
@@ -1642,7 +1605,6 @@ BOOL CWndTaskBar::SetShortcut( int nIndex, DWORD dwShortcut, DWORD dwType, DWORD
 	pShortcut->m_dwUserId   = 0 ;
 	pShortcut->m_dwData     = nWhere;
 	FLStrcpy( pShortcut->m_szString, _countof( pShortcut->m_szString ), m_GlobalShortcut.m_szString );//, sizeof(pShortcut->m_szString) );
-	//pWndButton->SetTitle( m_GlobalShortcut.m_szString );
 //sun: 12, Lord
 	if( dwShortcut == SHORTCUT_LORDSKILL)
 		pShortcut->m_dwId--;
@@ -1744,7 +1706,6 @@ BOOL CWndTaskBar::CheckAddSkill( int nSkillStyleSrc, int nQueueDest  )
 		else
 			dwComboStylePrev = 0;
 		dwSkill = g_pPlayer->GetSkill( 0, m_aSlotQueue[ nQueueDest ].m_dwId )->dwSkill;
-		//dwSkill = m_aSlotQueue[ nQueueDest ].m_dwId;	// Skill in the slot to insert into
 		if( dwSkill )
 			dwComboStyleDest = prj.GetSkillProp( dwSkill )->dwComboStyle;		// Style of that slot
 		else
@@ -1822,7 +1783,6 @@ BOOL CWndTaskBar::SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CTexture*
 		return FALSE;
 	}
 
-//	DWORD dwComboStyleDest;
 //	SkillProp* pItemProp1, * pItemProp2,* pItemProp3; 
 	if( nIndex < m_nCurQueueNum ) // insert		// nIndex is the index of the slot to set
 	{
@@ -1889,12 +1849,10 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			{
 				RemoveSkillQueue( lpShortcut->m_dwIndex );
 				return TRUE;
-				//g_DPlay.SendSkillTaskBar( );
 			}
 			lpShortcut->Empty();
 			return TRUE;
 		}
-	//	return TRUE;
 	}
 	CWndBase* pWndFrame =  pShortcut->m_pFromWnd->GetFrameWnd();
 
@@ -1914,8 +1872,6 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // Party skills cannot be put in
 	{
 		if( !g_pPlayer->isLearnSkill( pShortcut->m_dwId ) )
-// 		LPSKILL pSkill = g_pPlayer->GetSkill( 0, pShortcut->m_dwId );
-// 		if( pSkill && (pSkill->dwLevel <= 0 || g_pPlayer->CheckSkill( pSkill->dwSkill ) == FALSE) )
 		{
 			SetForbid( TRUE );
 			return FALSE;
@@ -1944,12 +1900,9 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 				if( &m_aSlotApplet[ point.x ] == lpCurShortcut )
 				{
-					//SetForbid( TRUE );
 					return FALSE;
 				}
 				// The original is the action slot.
-				//if( lpCurShortcut->m_dwData == 2 )
-				//	RemoveSkillQueue( lpCurShortcut->m_dwIndex );
 			}
 			if( pShortcut->m_dwShortcut == SHORTCUT_SKILL )	
 			{
@@ -1976,11 +1929,6 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
 				}				
 				*/
-				//if( pProp->dwComboStyle != CT_STEP )
-				//{
-				//	SetForbid( TRUE );
-				//	return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
-				//}
 			}
 
 #ifdef __MAINSERVER
@@ -1992,7 +1940,6 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			bForbid = FALSE;
 		}
 		rect = RECT_ITEM;
-//		rect.right += 32;
 		if( rect.PtInRect( point ) )
 		{
 			point.x -= rect.left;
@@ -2005,8 +1952,6 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				if( &m_aSlotItem[ m_nSlotIndex ][ point.x ] == lpCurShortcut )
 					return FALSE;
 				// The original is the action slot.
-				//if( lpCurShortcut->m_dwData == 2 )
-				//	RemoveSkillQueue( lpCurShortcut->m_dwIndex );
 			}
 			if( pShortcut->m_dwShortcut == SHORTCUT_CHAT )
 			{
@@ -2080,7 +2025,6 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( lpShortcut->m_dwData == 2 )
 		{
 			RemoveSkillQueue( lpShortcut->m_dwIndex );
-			//g_DPlay.SendSkillTaskBar( );
 			return TRUE;
 		}
 		lpShortcut->Empty();
@@ -2140,8 +2084,6 @@ void CWndTaskBar::OnMouseMove(UINT nFlags, CPoint point)
 {
 	if( m_bLButtonDown && IsPush() )
 	{
-	//PSHORTCUT pShortcut = Select( point );
-	//	if( pShortcut && pShortcut == m_pSelectShortcut && !pShortcut->IsEmpty() )
 		if( m_pSelectShortcut && !m_pSelectShortcut->IsEmpty() ) //&& m_pSelectShortcut->m_dwShortcut != SHORTCUT_SKILL )
 		{
 #ifdef __MAINSERVER
@@ -2189,7 +2131,6 @@ BOOL CWndTaskBar::OnEraseBkgnd(C2DRender* p2DRender)
 void CWndTaskBar::PaintFrame( C2DRender* p2DRender )
 {
 	CRect rect = GetWindowRect();
-	//m_pTheme->RenderWndTaskBar( p2DRender, &rect );
 	CWndBase::PaintFrame( p2DRender );
 }
 
@@ -2218,9 +2159,7 @@ BOOL CWndTaskBar::UseSkillQueue( CCtrl* pTargetObj )
 	if( m_nExecute > 0 )	return FALSE;	// If the skill bar is already running, do not enter again.
 	if( g_pPlayer->m_pActMover->IsActAttack() )			return FALSE;		// If an attack motion is already in progress, do not enter.
 	if( g_pPlayer->m_pActMover->IsActJump() )			return FALSE;		// Skills cannot be used while jumping.
-//	if( g_pPlayer->m_pActMover->IsActDamage() )			return FALSE;		// Skills cannot be used during damage motion.
 	if( g_pPlayer->m_pActMover->IsFly() )				return FALSE;
-//	if( g_pPlayer->m_dwFlag & MVRF_SKILL )		return FALSE;				// Cannot be used if a skill is already in use.
 	if( pTargetObj && pTargetObj->GetType() != OT_MOVER )	return FALSE;
 	if( g_pPlayer->m_dwReqFlag & REQ_USESKILL )
 	{
@@ -2260,17 +2199,8 @@ BOOL CWndTaskBar::UseSkillQueue( CCtrl* pTargetObj )
 		{
 			OnCancelSkill();	// If even the first skill failed, cancel using the skill queue.
 		}
-// 		else
-// 		{	// success
 // 			// AP is not consumed when using stage 1.
-// 			PT_ITEM_SPEC pItemProp = g_pPlayer->GetActiveHandItemProp();
-// 			if( pItemProp )
-// 			{   // Change to NEXTSKILL_NONE only when what is held in hand is not a staff or cheer stick. If not, the skill does not continue.
-// 				if( pItemProp->dwItemKind3 != IK3_STAFF && pItemProp->dwItemKind3 != IK3_CHEERSTICK )			
-// 					g_WndMng.m_pWndWorld->SetNextSkill( NEXTSKILL_NONE );	// 2006/06/12 Since the skill queue was executed, clear the skill queue use command.-xuzhu-
-// 			}
 // 
-// 		}
 		return TRUE;
 	} else
 		g_WndMng.m_pWndWorld->SetNextSkill( NEXTSKILL_NONE );	// Cancel if the action skill is empty.
@@ -2328,11 +2258,7 @@ BOOL CWndTaskBar::Process( void )
 			if( IsInvalidObj(pObj) )						// If the target disappeared during execution, stop using the skill.
 				OnCancelSkill();
 		}
-//		if( pObj && pObj->IsDie() )						// If the target died during execution, stop skill bar execution.
-//			OnCancelSkill();
 
-//		if( (g_pPlayer->m_dwFlag & MVRF_SKILL) == 0 )
-//			OnCancelSkill();													// Release skill use
 	}
 	// Drag highlight slot alpha handling
 	if( m_GlobalShortcut.IsEmpty() == FALSE )
@@ -2429,7 +2355,6 @@ BOOL CWndTaskBar::Process( void )
 	UpdateItem();
 	
 	return TRUE;
-	//return CWndBase::Process();
 }
 
 // Cancels (stops) skill bar use.
@@ -2500,10 +2425,7 @@ void CWndTaskMenu::OnDraw(C2DRender* p2DRender)
 	DWORD dwColor3t = D3DCOLOR_ARGB( 155, 250, 250, 250 );
 	DWORD dwColor3b = D3DCOLOR_ARGB(  55,  00,  00,  00 );
 	
-	//p2DRender->RenderRoundRect( rect, dwColor1t, dwColor1t, dwColor1b, dwColor1b );
 	rect.DeflateRect(1,1);
-	//p2DRender->RenderRoundRect( rect, dwColor2t, dwColor2t, dwColor2b, dwColor2b );
-//	rect.DeflateRect(1,1);
 
 	CRect rect1 = rect; rect1.bottom = rect1.top + 40;
 	CRect rect2 = rect; rect2.top    = rect2.top + 40;
@@ -2511,13 +2433,7 @@ void CWndTaskMenu::OnDraw(C2DRender* p2DRender)
 	p2DRender->RenderFillRect( rect1, dwColor3t, dwColor3t, dwColor3b, dwColor3b );
 	p2DRender->RenderFillRect( rect2, dwColor3b, dwColor3b, dwColor4b, dwColor4b );
 
-//	p2DRender->RenderLine( CPoint( 10, 5 * 22 + 54 ), CPoint( 140, 5 * 22 + 54 ), dwColor1t );
 	// Fill the client area
-	//OnEraseBkgnd(p2DRender);
-	//.OffsetRect(-rect.TopLeft());
-	//p2DRender->PaintRect( rect,MKHIGHRGB(255>>3,255>>3,255>>3) );
-	//p2DRender->TextOut( 5,20,"HP : 100 / 100", dwColor1t );
-	//p2DRender->TextOut( 5,35,"MP : 100 / 100", dwColor1t );
 }
 BOOL CWndTaskMenu::Process()
 {
@@ -2560,12 +2476,10 @@ BOOL CWndTaskMenu::Process()
 				if( rcMenu.right > rcLayout.right )
 				{
 					pt.x = rcButton.left - rcMenu.Width();
-					//pWndButton->m_pWndMenu->Move( CPoint( rcButton.left - rcMenu.Width(), rcButton.top ) );
 				}
 				if( rcMenu.bottom > rcLayout.bottom )
 				{
 					pt.y -= rcMenu.bottom - rcLayout.bottom;
-					//pWndButton->m_pWndMenu->Move( CPoint( rcButton.left - rcMenu.Width(), rcButton.top ) );
 				}
 				pWndButton->m_pWndMenu->Move( pt );
 				pWndButton->m_pWndMenu->SetVisible( TRUE );
@@ -2627,7 +2541,6 @@ void CWndTaskMenu::OnInitialUpdate()
 
 	CWndButton* pWndButton1 = AppendMenu( this, 0, 0 , GETTEXT( TID_APP_COMMUNICATION ) ); pWndButton1->SetTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_Folder.dds" ) ) );
 	CWndButton* pWndButton2 = AppendMenu( this, 0, 0 , GETTEXT( TID_APP_COMMUNITY     ) ); pWndButton2->SetTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_Folder.dds" ) ) );
-//	CWndButton* pWndButton3 = AppendMenu( this, 0, 0 , GETTEXT( TID_APP_FIND          ) ); pWndButton3->SetTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_Folder.dds" ) ) );
 	CWndButton* pWndButton5 = AppendMenu( this, 0, 0 , GETTEXT( TID_APP_INFOMATION    ) ); pWndButton5->SetTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_Folder.dds" ) ) );
 	CWndButton* pWndButton6 = AppendMenu( this, 0, 0 , GETTEXT( TID_APP_HELPER        ) ); pWndButton6->SetTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_Folder.dds" ) ) ); // User, Synapse
 	
@@ -2650,8 +2563,6 @@ void CWndTaskMenu::OnInitialUpdate()
 	pWndButton = AppendMenu( this, 0, APP_LOGOUT    , GETTEXT( TID_APP_LOGOUT      ) );
 	pWndButton = AppendMenu( this, 0, APP_QUIT      , GETTEXT( TID_APP_QUIT          ) );
 
-//	if( g_xFlyffConfig->GetMainLanguage() == LANG_TWN )
-//		pWndButton	= AppendMenu( this, 0, APP_WEBBOX2	, GETTEXT( TID_TIP_QOODO	) );
 
 	CWndBase::SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), _T( "WndTaskMenu.tga" ) ), TRUE );
 
@@ -2662,8 +2573,6 @@ void CWndTaskMenu::OnInitialUpdate()
 	}
 	SetWndRect( CRect( 0, 0, m_pTexture->m_size.cx, m_pTexture->m_size.cy ) );
 
-//	CRect rect = g_WndMng.m_pWndTaskBar->m_wndMenu.GetScreenRect();
-//	Move( CPoint( 0, rect.top - GetWindowRect().Height() ) );
 
 	m_pMenu1 = new CWndMenu;
 	m_pMenu1->CreateMenu( this );
@@ -2705,7 +2614,6 @@ void CWndTaskMenu::OnInitialUpdate()
 	pWndButton = AppendMenu( m_pMenu6, 0, APP_HELPER_FAQ  , GETTEXT( TID_APP_HELPER_FAQ  ) );
 
 	pWndButton = AppendMenu( m_pMenu6, 0, APP_INFOPANG , GETTEXT( TID_APP_INFOPANG ) );		//sun: 12, Tutorial improvements
-	//pWndButton->SetTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_Folder.dds" ) ) );
 
 #ifdef __INTERNALSERVER
 	pWndButton = AppendMenu( m_pMenu6, 0, APP_WEBBOX2 , GETTEXT( TID_GAME_HELPER_WEB_BOX_ICON_TITLE ) );
@@ -2740,7 +2648,6 @@ CWndButton* CWndTaskMenu::AppendMenu( CWndMenu* pWndMenu, UINT nFlags, UINT nIDN
 		SetTexture( pWndButton );
 	}
 	
-//	SetWndRect( CRect( 0, 0, 180, 50 + 5 + 5 + ( m_awndMenuItem.GetSize() * 22 ) ) );
 
 	return pWndButton;
 	/*
@@ -2800,10 +2707,7 @@ void CWndTaskMenu::OnSize(UINT nType, int cx, int cy)
 }
 void CWndTaskMenu::OnLButtonUp(UINT nFlags, CPoint point)
 {
-	//if(IsWndStyle(WBS_CAPTION) && m_bPickup)
 	{//
-	//	m_wndTitleBar.m_wndMinimize.SetVisible(TRUE);
-		//m_wndTitleBar.m_wndMaximize.SetVisible(TRUE);
 	}
 }
 void CWndTaskMenu::OnLButtonDown(UINT nFlags, CPoint point)
@@ -2811,7 +2715,6 @@ void CWndTaskMenu::OnLButtonDown(UINT nFlags, CPoint point)
 //	CWndBase::OnLButtonDown(nFlags,point
 	if(IsWndRoot())
 		return;
-//	return;
 
 }
 
@@ -2829,8 +2732,6 @@ void CWndTaskMenu::PaintFrame( C2DRender* p2DRender )
 BOOL CWndTaskMenu::OnEraseBkgnd( C2DRender* p2DRender )
 {
 	CRect rect = GetWindowRect();
-//	rect.top += 50;
-//	p2DRender->RenderFillRect(rect, D3DCOLOR_ARGB( 255, 255,255,255 ) );
 	return CWndBase::OnEraseBkgnd( p2DRender );
 }
 
@@ -3140,12 +3041,10 @@ BOOL CWndActionSlot_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				m_nEff2_Slot = nSlot;
 				PLAYSND( SND_PC_ACTIONREMOVE );
 				return TRUE;
-				//g_DPlay.SendSkillTaskBar( );
 			}
 			lpShortcut->Empty();
 			return TRUE;
 		}
-	//	return TRUE;
 	}
 
 	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType == 0 )		// Register only if it is a skill
@@ -3182,9 +3081,7 @@ BOOL CWndActionSlot_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			m_nEff2_Slot = nSlot;
 			if( m_pWndMaster->m_nCurQueueNum > 0 && m_nEff2_Slot >= m_pWndMaster->m_nCurQueueNum )
 				m_nEff2_Slot = ( m_pWndMaster->m_nCurQueueNum - 1 ); 
-	//		SetForbid( TRUE );
 
-	//		bForbid = FALSE;
 
 			PLAYSND( SND_PC_ACTIONREGISTER );
 		}
@@ -3214,7 +3111,6 @@ void CWndActionSlot_HUD::OnLButtonDown(UINT nFlags, CPoint point)
 			SetCapture();
 
 			
-		//	pWndWorld->SetNextActionSkill( );
 			return;
 		}
 	}
@@ -3471,7 +3367,6 @@ void CWndActionSlot_HUD::OnDraw( C2DRender* p2DRender )
 
 		CPoint kSlotPt = m_kSlotPoint[ m_nOnSlot ];
 		kSlotPt -= CPoint ( 9, 9 );
-	//	p2DRender->RenderTextureWithEffect1( kSlotPt, &m_kTexSlotEff1, nAlpha2 );
 		p2DRender->RenderTexture( kSlotPt, &m_kTexSlotEff1, nAlpha2 );
 	}
 
@@ -3863,7 +3758,6 @@ BOOL CWndActionSlot_HUD::MakeCircleSlot( )
 	pd3dDevice->SetRenderState(D3DRS_ALPHABLENDENABLE, FALSE);
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
-//	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, TRUE );
 
 	pd3dDevice->SetRenderTarget( 0, pOldSurface );//, pOldSurfaceZ );
 	pOldSurface->Release();
@@ -4183,9 +4077,6 @@ void CWndTaskBar_HUD::UsedSkill( int nType, BOOL bSkillPassed )
 {
 	//SUT_QUEUESTART		Initial start
 	//SUT_QUEUEING Started next after the initial start.
-	//int nAngle = 60;
-	//if( bPassed )
-	//	nAngle += 60;
 
 	if( SUT_QUEUESTART == nType )
 		m_pWndActionSlot->Start( bSkillPassed );
@@ -4386,44 +4277,9 @@ BOOL CWndTaskBar_HUD::SetShortcut2( int nPage, int nIndex, DWORD dwShortcut, DWO
 BOOL CWndTaskBar_HUD::Process( void )
 {
 	// Things whose tooltips must be refreshed continuously go here...
-	//CPoint point = GetMousePoint();
 
-	//CRect rect = CRect( POINT_APPLET_X, POINT_APPLET_Y, POINT_APPLET_X + ICON_SIZE, POINT_APPLET_Y + ICON_SIZE );
-	//for( int i = 0; i < m_nMaxSlotApplet; i++ )
-	//{
-	//	LPSHORTCUT lpShortcut = &m_aSlotApplet[ i ] ;
-	//	if( !lpShortcut->IsEmpty() && rect.PtInRect( point) )
-	//	{
-	//		MotionProp* pMotionProp = prj.GetMotionProp( lpShortcut->m_dwId );
 	//		
-	//		if( IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )
-	//			PutTooTip( lpShortcut, point, &rect );
-	//	}
-	//	rect += CPoint( ICON_SIZE, 0 );
-	//}
 	//
-	//rect = CRect( POINT_ITEM_X, POINT_ITEM_Y, POINT_ITEM_X + ICON_SIZE, POINT_ITEM_Y + ICON_SIZE );
-	//for( int i = 0; i < MAX_SLOT_ITEM; i++ )
-	//{
-	//	LPSHORTCUT lpShortcut = &m_paSlotItem[ i ] ;
-	//	if( !lpShortcut->IsEmpty() && rect.PtInRect( point)  )
-	//	{
-	//		if( IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )
-	//			PutTooTip( lpShortcut, point,&rect );
-	//	}
-	//	rect += CPoint( ICON_SIZE, 0 );
-	//}
-	//rect = CRect( POINT_QUEUE_X, POINT_QUEUE_Y, POINT_QUEUE_X + SKILL_SIZE, POINT_QUEUE_Y + SKILL_SIZE );
-	//for( int i = 0; i < MAX_SLOT_QUEUE; i++ )
-	//{
-	//	LPSHORTCUT lpShortcut = &m_aSlotQueue[ i ] ;
-	//	if( !lpShortcut->IsEmpty() && rect.PtInRect( point)  )
-	//	{
-	//		if( IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )
-	//			PutTooTip( lpShortcut, point,&rect );
-	//	}
-	//	rect += CPoint( SKILL_SIZE, 0 );
-	//}
 
 	if( m_nExecute )
 	{
@@ -4433,21 +4289,10 @@ BOOL CWndTaskBar_HUD::Process( void )
 			if( IsInvalidObj(pObj) )						// If the target disappeared during execution, stop using the skill.
 				OnCancelSkill();
 		}
-//		if( pObj && pObj->IsDie() )						// If the target died during execution, stop skill bar execution.
-//			OnCancelSkill();
 
-//		if( (g_pPlayer->m_dwFlag & MVRF_SKILL) == 0 )
-//			OnCancelSkill();													// Release skill use
 	}
 	// Drag highlight slot alpha handling
-//	if( m_GlobalShortcut.IsEmpty() == FALSE )
-//	{
-//		m_dwHighAlpha += 10;
-//		if( m_dwHighAlpha >= 256 )
-//			m_dwHighAlpha = 0;
-//	}
 	// Hotkeys cannot be used while dragging
-//	else
 	{
 		////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 		// Hotkey handling
@@ -4631,8 +4476,6 @@ BOOL CWndTaskBar_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // Party skills cannot be put in
 	{
 		if( !g_pPlayer->isLearnSkill( pShortcut->m_dwId ) )
-// 		LPSKILL pSkill = g_pPlayer->GetSkill( 0, pShortcut->m_dwId );
-// 		if( pSkill && (pSkill->dwLevel <= 0 || g_pPlayer->CheckSkill( pSkill->dwSkill ) == FALSE) )
 		{
 			SetForbid( TRUE );
 			return FALSE;
@@ -4691,8 +4534,6 @@ BOOL CWndTaskBar_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		bForbid = FALSE;
 	}
 
-//	if( pShortcut->m_pFromWnd != this )
-//		SetForbid( bForbid );
 
 	// When thrown inside, or moved within, delete the original part
 	// When an item on the taskbar was dragged onto an empty part inside a slot
@@ -4709,7 +4550,6 @@ BOOL CWndTaskBar_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( lpShortcut->m_dwData == 2 )
 		{
 			RemoveSkillQueue( lpShortcut->m_dwIndex );
-			//g_DPlay.SendSkillTaskBar( );
 			return TRUE;
 		}
 		lpShortcut->Empty();
@@ -4759,7 +4599,6 @@ void CWndTaskBar_HUD::OnMouseWndSurface( CPoint point )
 		{
 			if( FALSE == lpShortcut->IsEmpty() )
 			{
-			//	if( FALSE == IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )		//#24359 Motion tooltip not displayed issue
 				{
 					PutTooTip( lpShortcut, point, &rect );
 					return;
@@ -4774,15 +4613,7 @@ void CWndTaskBar_HUD::OnMouseWndSurface( CPoint point )
 void CWndTaskBar_HUD::OnRButtonUp(UINT nFlags, CPoint point)
 {
 	//Delete icon
-	//int nSlot = GetSlotIndexByPoint( point );
-	//if( -1 == nSlot || nSlot >= MAX_SLOT_ITEM )
-	//	return;
 	//
-	//if( FALSE == m_paSlotItem[ nSlot ].IsEmpty() )
-	//{
-	//	m_paSlotItem[ nSlot ].Empty();
-	//	g_DPlay.SendRemoveItemTaskBar( (BYTE)( m_nSlotIndex ), (BYTE)( nSlot ) );	// Send item deletion to server			
-	//}
 }
 
 void CWndTaskBar_HUD::OnLButtonUp(UINT nFlags, CPoint point)
@@ -4880,7 +4711,6 @@ BOOL CWndTaskBar_HUD::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 
 		case WIDC_BUTTON2:		//page up
-			//SetItemSlot( m_nSlotIndex );
 			ExtendPage( 1 );
 			break;
 
@@ -4909,7 +4739,6 @@ BOOL CWndTaskBar_HUD::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	}
 
 	return TRUE;
-//	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 } 
 
 void CWndTaskBar_HUD::OnDraw( C2DRender* p2DRender ) 
@@ -5070,7 +4899,6 @@ void CWndTaskBar_HUD::OnDraw( C2DRender* p2DRender )
 						
 						CSize size = m_p2DRender->m_pFont->GetTextExtent( szTemp );
 						p2DRender->TextOut( point.x + 32 - size.cx, point.y + 32 - size.cy + 2, szTemp, 0xffffffff );
-						//p2DRender->TextOut( point.x + 31 - size.cx, point.y + 31 - size.cy, szTemp, 0xffb0b0f0 );
 					}
 			
 					DWORD dwGroup = g_pPlayer->m_cooltimeMgr.GetGroup( pItemElem->GetProp() );
@@ -5450,7 +5278,6 @@ void CWndTaskBar_HUD_EX1::OnInitialUpdate()
 	// Write your code here
 		
 	// Part that moves the window to the center.
-	//MoveParentCenter();
 
 	m_kTexSlot.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "WndExpansionSlot01_1.tga" ), 0xffff00ff, TRUE ); 
 
@@ -5586,7 +5413,6 @@ void CWndTaskBar_HUD_EX1::OnMouseWndSurface( CPoint point )
 		{
 			if( FALSE == lpShortcut->IsEmpty() )
 			{
-				//if( FALSE == m_pWndMaster->IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )	//#24359 Motion tooltip not displayed issue
 				{
 					ClientToScreen( &point );
 					ClientToScreen( &rect );
@@ -5681,8 +5507,6 @@ BOOL CWndTaskBar_HUD_EX1::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // Party skills cannot be put in
 	{
 		if( !g_pPlayer->isLearnSkill( pShortcut->m_dwId ) )
-// 		LPSKILL pSkill = g_pPlayer->GetSkill( 0, pShortcut->m_dwId );
-// 		if( pSkill && (pSkill->dwLevel <= 0 || g_pPlayer->CheckSkill( pSkill->dwSkill ) == FALSE) )
 		{
 			SetForbid( TRUE );
 			return FALSE;
@@ -5741,8 +5565,6 @@ BOOL CWndTaskBar_HUD_EX1::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		bForbid = FALSE;
 	}
 
-//	if( pShortcut->m_pFromWnd != this )
-//		SetForbid( bForbid );
 
 	// When thrown inside, or moved within, delete the original part
 	// When an item on the taskbar was dragged onto an empty part inside a slot
@@ -5759,7 +5581,6 @@ BOOL CWndTaskBar_HUD_EX1::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( lpShortcut->m_dwData == 2 )
 		{
 			m_pWndMaster->RemoveSkillQueue( lpShortcut->m_dwIndex );
-			//g_DPlay.SendSkillTaskBar( );
 			return TRUE;
 		}
 		lpShortcut->Empty();
@@ -5837,7 +5658,6 @@ void CWndTaskBar_HUD_EX1::OnDraw( C2DRender* p2DRender )
 						
 						CSize size = m_p2DRender->m_pFont->GetTextExtent( szTemp );
 						p2DRender->TextOut( point.x + 32 - size.cx, point.y + 32 - size.cy + 2, szTemp, 0xffffffff );
-						//p2DRender->TextOut( point.x + 31 - size.cx, point.y + 31 - size.cy, szTemp, 0xffb0b0f0 );
 					}
 			
 
@@ -5887,23 +5707,7 @@ void CWndTaskBar_HUD_EX1::OnDraw( C2DRender* p2DRender )
 
 	p2DRender->SetFont( pOldFont );
 
-	//int nGarbage = 80;
-	//int nWidth = m_rectWindow.Width();
-	//int nRealWidth = nWidth - nGarbage;
-	//if( nRealWidth > 36 )
-	//{
-	//	int nViewMax = nRealWidth / 36;
 
-	//	LPWNDCTRL pWndSlot = NULL;
-	//	for( int i = 0; i < nViewMax; ++i )
-	//	{
-	//		pWndSlot = GetWndCtrl( m_pWndMaster->m_dwSlotIDs[i] );
-	//		if( pWndSlot )
-	//		{
-	//			m_kTexSlot.Render( p2DRender, pWndSlot->rect.TopLeft() );
-	//		}
-	//	}
-	//}
 }
 
 void CWndTaskBar_HUD_EX1::CustomInit( const int nPage )
@@ -6121,7 +5925,6 @@ void CWndTaskBar_HUD_EX2::OnInitialUpdate()
 	// Write your code here
 		
 	// Part that moves the window to the center.
-	//MoveParentCenter();
 
 	m_pWndMaster = (CWndTaskBar_HUD*)m_pParentWnd;
 
@@ -6162,7 +5965,6 @@ void CWndTaskBar_HUD_EX2::OnMouseWndSurface( CPoint point )
 		{
 			if( FALSE == lpShortcut->IsEmpty() )
 			{
-				//if( FALSE == m_pWndMaster->IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )	//#24359 Motion tooltip not displayed issue
 				{
 					ClientToScreen( &point );
 					ClientToScreen( &rect );
@@ -6231,15 +6033,7 @@ void CWndTaskBar_HUD_EX2::OnMouseMove(UINT nFlags, CPoint point)
 void CWndTaskBar_HUD_EX2::OnRButtonUp(UINT nFlags, CPoint point)
 {
 	////Delete icon
-	//int nSlot = GetSlotIndexByPoint( point );
-	//if( -1 == nSlot || nSlot >= MAX_SLOT_ITEM )
-	//	return;
 	//
-	//if( FALSE == m_paSlotItem[ nSlot ].IsEmpty() )
-	//{
-	//	m_paSlotItem[ nSlot ].Empty();
-	//	g_DPlay.SendRemoveItemTaskBar( (BYTE)( m_nMyPage ), (BYTE)( nSlot ) );	// Send item deletion to server			
-	//}
 }
 
 BOOL CWndTaskBar_HUD_EX2::IsPickupSpace( CPoint point )
@@ -6316,8 +6110,6 @@ BOOL CWndTaskBar_HUD_EX2::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // Party skills cannot be put in
 	{
 		if( !g_pPlayer->isLearnSkill( pShortcut->m_dwId ) )
-// 		LPSKILL pSkill = g_pPlayer->GetSkill( 0, pShortcut->m_dwId );
-// 		if( pSkill && (pSkill->dwLevel <= 0 || g_pPlayer->CheckSkill( pSkill->dwSkill ) == FALSE) )
 		{
 			SetForbid( TRUE );
 			return FALSE;
@@ -6376,8 +6168,6 @@ BOOL CWndTaskBar_HUD_EX2::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		bForbid = FALSE;
 	}
 
-	//if( pShortcut->m_pFromWnd != this )
-	//	SetForbid( bForbid );
 
 	// When thrown inside, or moved within, delete the original part
 	// When an item on the taskbar was dragged onto an empty part inside a slot
@@ -6394,7 +6184,6 @@ BOOL CWndTaskBar_HUD_EX2::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( lpShortcut->m_dwData == 2 )
 		{
 			m_pWndMaster->RemoveSkillQueue( lpShortcut->m_dwIndex );
-			//g_DPlay.SendSkillTaskBar( );
 			return TRUE;
 		}
 		lpShortcut->Empty();
@@ -6479,7 +6268,6 @@ void CWndTaskBar_HUD_EX2::OnDraw( C2DRender* p2DRender )
 						
 						CSize size = m_p2DRender->m_pFont->GetTextExtent( szTemp );
 						p2DRender->TextOut( point.x + 32 - size.cx, point.y + 32 - size.cy + 2, szTemp, 0xffffffff );
-						//p2DRender->TextOut( point.x + 31 - size.cx, point.y + 31 - size.cy, szTemp, 0xffb0b0f0 );
 					}
 				
 					DWORD dwGroup = g_pPlayer->m_cooltimeMgr.GetGroup( pItemElem->GetProp() );
@@ -6672,7 +6460,6 @@ void CWndTaskBar_HUD_EX3::OnInitialUpdate()
 	// Write your code here
 		
 	// Part that moves the window to the center.
-	//MoveParentCenter();
 	
 	m_pWndMaster = (CWndTaskBar_HUD*)m_pParentWnd;
 
@@ -6714,7 +6501,6 @@ void CWndTaskBar_HUD_EX3::OnMouseWndSurface( CPoint point )
 		{
 			if( FALSE == lpShortcut->IsEmpty() )
 			{
-			//	if( FALSE == m_pWndMaster->IsShortcut( lpShortcut, SHORTCUT_MOTION, MOT_BASE_CHEER ) )	//#24359 Motion tooltip not displayed issue
 				{
 					ClientToScreen( &point );
 					ClientToScreen( &rect );
@@ -6853,8 +6639,6 @@ BOOL CWndTaskBar_HUD_EX3::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( pShortcut->m_dwShortcut == SHORTCUT_SKILL && pShortcut->m_dwType != 2 ) // Party skills cannot be put in
 	{
 		if( !g_pPlayer->isLearnSkill( pShortcut->m_dwId ) )
-// 		LPSKILL pSkill = g_pPlayer->GetSkill( 0, pShortcut->m_dwId );
-// 		if( pSkill && (pSkill->dwLevel <= 0 || g_pPlayer->CheckSkill( pSkill->dwSkill ) == FALSE) )
 		{
 			SetForbid( TRUE );
 			return FALSE;
@@ -6913,8 +6697,6 @@ BOOL CWndTaskBar_HUD_EX3::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		bForbid = FALSE;
 	}
 
-//	if( pShortcut->m_pFromWnd != this )
-//		SetForbid( bForbid );
 
 	// When thrown inside, or moved within, delete the original part
 	// When an item on the taskbar was dragged onto an empty part inside a slot
@@ -6931,7 +6713,6 @@ BOOL CWndTaskBar_HUD_EX3::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( lpShortcut->m_dwData == 2 )
 		{
 			m_pWndMaster->RemoveSkillQueue( lpShortcut->m_dwIndex );
-			//g_DPlay.SendSkillTaskBar( );
 			return TRUE;
 		}
 		lpShortcut->Empty();
@@ -7017,7 +6798,6 @@ void CWndTaskBar_HUD_EX3::OnDraw( C2DRender* p2DRender )
 						
 						CSize size = m_p2DRender->m_pFont->GetTextExtent( szTemp );
 						p2DRender->TextOut( point.x + 32 - size.cx, point.y + 32 - size.cy + 2, szTemp, 0xffffffff );
-					//	p2DRender->TextOut( point.x + 31 - size.cx, point.y + 31 - size.cy, szTemp, 0xffb0b0f0 );
 					}
 			
 					DWORD dwGroup = g_pPlayer->m_cooltimeMgr.GetGroup( pItemElem->GetProp() );
@@ -7063,9 +6843,6 @@ void CWndTaskBar_HUD_EX3::OnDraw( C2DRender* p2DRender )
 			}
 
 			// Draw hotkey
-//			strBuffer.Format( "f%d", (i+1) );
-//			CPoint ptHotkey( point.x + 8, point.y );
-//			p2DRender->TextOut( ptHotkey.x - 0 + 2, ptHotkey.y, strBuffer, 0xffffffff ); 
 
 		}
 	}

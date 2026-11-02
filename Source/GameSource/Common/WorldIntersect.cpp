@@ -145,19 +145,7 @@ BOOL	CWorld::ProcessObjCollision(D3DXVECTOR3 vPos, CObj* pTargetObj, CObj* pWall
 	END_LINKMAP
 	
 // 	FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkStatic, 0)
-// 	{
-// 		if(pWallObj == pObj)
-// 		{
 // 			// pWallObj is a special box wrapping the entire wall, so failing collision means being outside the room
-// 			if(TestOBBIntersect(&pObj->m_OBB, &pTargetObj->m_OBB))
-// 			{
-// 				if(TestTriIntersect(pObj, pTargetObj))
-// 						return TRUE;	
-// 			}
-// 			else	
-// 				return TRUE;
-// 		}
-// 	}
 // 	END_LINKMAP
 
 	return FALSE;
@@ -172,16 +160,8 @@ BOOL	CWorld::TestTriIntersect(CObj* pWallObj, CObj* pTargetObj)
 	// old codes
 	//GMOBJECT* pTargetGm;
 
-	//if(((CModelObject*)pTargetObj->m_pModel)->GetObject3D()->m_CollObject.m_Type != GMT_ERROR)
-	//{
 	//	// If there is a collision object, use the collision object
-	//	pTargetGm = &((CModelObject*)pTargetObj->m_pModel)->GetObject3D()->m_CollObject;
-	//}
-	//else
-	//	pTargetGm = ((CModelObject*)pTargetObj->m_pModel)->GetObject3D()->GetGMOBJECT();
 
-	//if( ((CModelObject*)pWallObj->m_pModel)->GetObject3D()->SimpleTriIntersect(pWallObj->GetMatrixWorld(), pTargetGm, pTargetObj->GetMatrixWorld()))
-	//return TRUE;
 	
 	return FALSE;
 
@@ -318,7 +298,6 @@ FLOAT CWorld::GetUnderHeight( const D3DXVECTOR3 &vPos )
 	FOR_LINKMAP_COLLISION( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	{
 		// Test of ray (vPos-vDir) against object OBB.
-	//	if( pObj != NULL )			//@@@@@@@@@@@@@@@@@
 		{
 
 		pModel = pObj->m_pModel;
@@ -394,7 +373,6 @@ FLOAT CWorld::GetOverHeightForPlayer( D3DXVECTOR3 &vPos, CObj* /*pExceptionObj*/
 	FLOAT fDist;
 
 	CObj* pObj;
-//	CObj* pMinObj = NULL;
 	CModel* pModel;
 	int nRange = 0;
 	vEnd = vPos + vDir;
@@ -402,35 +380,10 @@ FLOAT CWorld::GetOverHeightForPlayer( D3DXVECTOR3 &vPos, CObj* /*pExceptionObj*/
 	Segment3 point( vPos, vPos );
 
 //	FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
-//	{
-//		pModel = pObj->m_pModel;
-//		if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
-//		{
-//			if( pModel->TestIntersectionOBB_Line( point, pObj ) == TRUE )
-//			{
-//				pMinObj = pObj;
-//			}
-//			else
-//			{
-//				pMinObj = pObj;
-//				goto LP1;
-//			}
-//		}
-//	}
 //	END_LINKMAP
 //LP1:
-//	if( pMinObj )	// Is there a closest object hit by the ray
-//	{
-//		pModel = pMinObj->m_pModel;
 //		// Detailed check with ray and triangles
 //		D3DXVECTOR3	*pTri[3];
-//		((CModelObject *)pModel)->GetObject3D()->FindTouchTriLine( pTri, vPos, vEnd, pMinObj->GetMatrixWorld(), &fDist );
-//		if( *pTri )
-//		{
-//			vIntersect = vPos + fDist * vDir;
-//			return vIntersect.y;
-//		}
-//	}
 
 	float fLastY = 65535.0f;
 	//FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
@@ -576,7 +529,6 @@ BOOL	CWorld::ProcessCollision( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 			// if it does not intersect, just return FALSE.
 			if( ((CModelObject *)pModel)->GetObject3D()->SlideVectorXZ2( &vSlide, &vIntersect, vPos, vEnd, pObj->GetMatrixWorld() ) == TRUE )
 			{
-				//D3DXVECTOR3 vE = vIntersect + vSlide;
 				*pOut = vSlide;
 			//sun: 11, Collision issue fix
 				if( (++nSlideCnt <= 1) && ((D3DXVec3Length(&vDir) < 3.0f)) )
@@ -1219,7 +1171,6 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D
 	CObj* pMinObj = NULL;
 	CModel* pModel;
 	int nRange = 0;
-	//return GetLandHeight( vPos.x, vPos.z );
 	vEnd = vPos + vDir;
 	int		nCount = 0;
 	Segment3 segment( vPos, vEnd );

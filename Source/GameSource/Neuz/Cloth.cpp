@@ -51,8 +51,6 @@ void CCloth::ResetCloth(D3DXMATRIX *pWorldM)
 	{
 		for(int j=0; j<m_nGridSize; ++j)
 		{
-			//m_pBalls1[i*m_nGridSize+j].m_v3Pos  = D3DXVECTOR3( float(j)-float(m_nGridSize-1)/2, 8.5f, float(i)-float(m_nGridSize-1)/2);
-			//D3DXVec3TransformCoord( &m_pBalls1[i*m_nGridSize+j].m_v3Pos, &D3DXVECTOR3( float(j)-float(m_nGridSize-1)/2, 0.0f, float(i)-float(m_nGridSize-1)/2), pWorldM );
 			D3DXVec3TransformCoord( &m_pBalls1[i*m_nGridSize+j].m_v3Pos, 
 									&D3DXVECTOR3( float(j*0.005f)-float((m_nGridSize-1)*0.005f)/2, 0.0f, float(i*0.005f)-float((m_nGridSize-1)*0.005f)/2), pWorldM );
 			m_pBalls1[i*m_nGridSize+j].m_v3Velo = D3DXVECTOR3(0.0f,0.0f,0.0f);
@@ -334,13 +332,9 @@ void CCloth::Process(float f, D3DXVECTOR3 v3Pos1, D3DXVECTOR3 v3Pos2 )
 				flength = D3DXVec3LengthSq( &m_pNextBalls[i].m_v3Pos );
 				if(flength<4.0f*1.08f*4.0f*1.08f)
 				{
-					//D3DXVec3Normalize( &v3Normal, &m_pNextBalls[i].m_v3Pos );
-					//m_pNextBalls[i].m_v3Pos= v3Normal*4.0f*1.08f;
 				}
 
 				//Check against floor
-				//if(nextBalls[i].position.y<-8.5f)
-				//	nextBalls[i].position.y=-8.5f;
 			}
 		}
 
@@ -529,7 +523,6 @@ void CCloth::Init( int nGridSize, D3DXVECTOR3 v3Gravity, FLOAT fSpringConstant,
 
 	if(!m_pBalls1 || !m_pBalls2 || !m_pSprings)
 	{
-		//FLTRACE_LOG( PROGRAM_NAME, _T( "CCloth::Init" ) );
 		return;
 	}
 	

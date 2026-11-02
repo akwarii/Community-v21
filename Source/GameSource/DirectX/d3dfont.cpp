@@ -37,12 +37,8 @@ CD3DFontAPI::CD3DFontAPI( const TCHAR* strFontName, DWORD dwHeight, DWORD dwFlag
     m_dwSpacing            = 0;
     m_pd3dDevice           = NULL;
 
-//_nFontSize  = 12;
     m_pFont       = NULL;
-    //m_pFont2      = NULL;
-    //m_pStatsFont  = NULL;
     m_pD3DXSprite = NULL;
-    //m_strTextBuffer = NULL;
 	
 	m_nOutLine = 0;
 
@@ -93,7 +89,6 @@ HRESULT CD3DFontAPI::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 	
 	int nH = m_dwFontHeight;
 
-	//FLERROR_LOG( PROGRAM_NAME, _T( "just before creation" ) );
 
     nHeight = -nH * nLogPixelsY / 72;
     hr = D3DXCreateFont( m_pd3dDevice,          // D3D device
@@ -109,7 +104,6 @@ HRESULT CD3DFontAPI::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 		m_strFontName,              // pFaceName
 		&m_pFont);              // ppFont
 
-	//FLERROR_LOG( PROGRAM_NAME, _T( "after creation m_pFont %p" ), m_pFont );
 
 	/*
     nHeight = -nH * nLogPixelsY / 72;
@@ -127,12 +121,10 @@ HRESULT CD3DFontAPI::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
     if( FAILED( hr = D3DXCreateSprite( m_pd3dDevice, &m_pD3DXSprite ) ) )
         return hr;
 
-	//FLERROR_LOG( PROGRAM_NAME, _T( "D3DXCreateSprite : after creation m_pD3DXSprite %p" ), m_pD3DXSprite );
 
 	GetTextExtentPoint32(  m_pFont->GetDC(), "Ȱ", 2, &m_sizeBitmap );
 	m_dwMaxHeight = m_sizeBitmap.cy;//+ ( m_nOutLine * 2 );
 
-	//FLERROR_LOG( PROGRAM_NAME, _T( "GetTextExtentPoint32 : after" ) );
 	
 	return S_OK;
 }
@@ -142,16 +134,12 @@ HRESULT CD3DFontAPI::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 //-----------------------------------------------------------------------------
 HRESULT CD3DFontAPI::RestoreDeviceObjects()
 {
-	//FLERROR_LOG( PROGRAM_NAME, _T( "1" ) );
 	
     // Restore the fonts
-    //m_pStatsFont->OnResetDevice();
 	if( m_pFont )
 		m_pFont->OnResetDevice();
 
-	//FLERROR_LOG( PROGRAM_NAME, _T( "2" ) );
 
-    //m_pFont2->OnResetDevice();
 	if( m_pD3DXSprite )
 		m_pD3DXSprite->OnResetDevice();
 
@@ -182,18 +170,12 @@ HRESULT CD3DFontAPI::RestoreDeviceObjects()
 //-----------------------------------------------------------------------------
 HRESULT CD3DFontAPI::InvalidateDeviceObjects()
 {
-	//if( m_pStatsFont )
-	//	m_pStatsFont->OnLostDevice();
 
-	//FLERROR_LOG( PROGRAM_NAME, _T( "1" ) );
 
 	if( m_pFont )
 		m_pFont->OnLostDevice();
 
-	//FLERROR_LOG( PROGRAM_NAME, _T( "2" ) );
 
-	//if( m_pFont2 )
-	//	m_pFont2->OnLostDevice();
 	
 	if( m_pD3DXSprite )
 		m_pD3DXSprite->OnLostDevice();
@@ -211,11 +193,8 @@ HRESULT CD3DFontAPI::InvalidateDeviceObjects()
 HRESULT CD3DFontAPI::DeleteDeviceObjects()
 {
 	SAFE_RELEASE( m_pFont );
-    //SAFE_RELEASE( m_pFont2 );
-    //SAFE_RELEASE( m_pStatsFont );
     SAFE_RELEASE( m_pD3DXSprite );
 	
-	//SAFE_DELETE_ARRAY( m_strTextBuffer );
 	
     return S_OK;
 }
@@ -1058,7 +1037,6 @@ HFONT CD3DFont::GetFont(WORD wCodePage)
 			const char* fontFace = m_strFontName;
 
 			LOGFONT logFont = { 0 };
-			//mem_set(&logFont, 0, sizeof(logFont));
 			logFont.lfCharSet = pLangData->stFont.fdLang.charset;
 
 			if(EnumFontFamiliesEx(GetDC(NULL), &logFont, (FONTENUMPROC)EnumFontFamExProc, (LONG)pLangData->stFont.fdLang.faceNT, 0) == 0) 
@@ -1251,7 +1229,6 @@ HRESULT CD3DFont::DrawText( FLOAT sx, FLOAT sy, FLOAT fXScale, FLOAT fYScale, DW
 		FLOAT fStartX = sx;
 		sx = _fsx;
 		sy = _fsy;
-		//for( int i = nPos; i < nPos + nLine; i++ )
 		for( int i = nPos; i < nMax; i++ )
 		{
 			CString string = strEditString.GetLine( i );

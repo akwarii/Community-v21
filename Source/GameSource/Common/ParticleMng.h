@@ -32,7 +32,6 @@ protected:
     DWORD	m_dwBase;
 	DWORD	m_dwFlush;
     DWORD	m_dwDiscard;
-//	float	m_fTime;
 	
     DWORD     m_dwParticles;
     DWORD     m_dwParticlesLim;
@@ -58,7 +57,6 @@ public:
 	void Create( DWORD dwFlush, DWORD dwDiscard, int nType );
 	
 	HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName );
-//	HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
 	HRESULT RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
     HRESULT InvalidateDeviceObjects();
 	

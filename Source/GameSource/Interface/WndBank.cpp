@@ -217,7 +217,6 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					UINT SelectCount = pWndItemCtrl->GetSelectedCount();
 					if( SelectCount != 1)
 					{
-						//g_WndMng.PutString( "Equipped items cannot be put in", NULL, 0xffffff00 );
 						g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
 						
 					}
@@ -273,8 +272,6 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 					CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 					CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-					//CString strMain = "How much do you want to move?";
-					//CString strCount = " SEED : ";
 					CString strMain = prj.GetText(TID_GAME_MOVEPENYA);//"How much do you want to move?";
 					CString strCount = prj.GetText(TID_GAME_PENYACOUNT );// " pennya : ";
 					pStatic->m_strTitle = strMain;
@@ -305,7 +302,6 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					UINT SelectCount = pWndItemCtrl->GetSelectedCount();
 					if( SelectCount != 1)
 					{
-						//g_WndMng.PutString( "Equipped items cannot be put in", NULL, 0xffffff00 );
 						g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
 						
 					}
@@ -392,8 +388,6 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 					CWndStatic* pStatic	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_STATIC );
 					CWndStatic* pStaticCount	= (CWndStatic *)g_WndMng.m_pWndTradeGold->GetDlgItem( WIDC_CONTROL1 );
-					//CString strMain = "How much do you want to move?";
-					//CString strCount = " SEED : ";
 					CString strMain = prj.GetText(TID_GAME_MOVEPENYA);//"How much do you want to move?";
 					CString strCount = prj.GetText(TID_GAME_PENYACOUNT );// " pennya : ";
 					pStatic->m_strTitle = strMain;
@@ -407,13 +401,11 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		switch( nID )
 		{
 			case 100: // icon
-//				m_wndItemCtrl.SetWndRect( m_wndItemCtrl.GetWindowRect( TRUE ) );
 				break;
 			case WTBID_REPORT:
 				break;
 			case WTBID_CLOSE: // End
 				{
-//					g_DPlay.SendCloseBankWnd();
 				}
 				break;
 		}
@@ -564,14 +556,12 @@ BOOL CWndConfirmBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				{
 					m_pPass->SetString( "" );
 					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0025) ) );
-//					g_WndMng.OpenMessageBox( "Only 4 digits are allowed. Please enter again" );
 				}
 			}
 			else
 			{
 				m_pPass->SetString( "" );
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0025) ) );
-//				g_WndMng.OpenMessageBox( "Only 4 digits are allowed. Please enter again" );
 			}
 		}
 	}
@@ -692,9 +682,6 @@ BOOL CWndBankPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 			char szLastPass[10] ={0,};
 			char szNewPass[10] ={0,};
 			char szConfirmPass[10] ={0,};
-//			strncpy( szLastPass, m_pLastPass->GetString(), 10 );
-//			strncpy( szNewPass, m_pNewPass->GetString(), 10 );
-//			strncpy( szConfirmPass, m_pConfirmPass->GetString(), 10 );
 			FLStrcpy( szLastPass, _countof( szLastPass ), m_pLastPass->GetString() );
 			FLStrcpy( szNewPass, _countof( szNewPass ), m_pNewPass->GetString() );
 			FLStrcpy( szConfirmPass, _countof( szConfirmPass ), m_pConfirmPass->GetString() );
@@ -729,7 +716,6 @@ BOOL CWndBankPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 						m_pNewPass->SetString( "" );
 						m_pConfirmPass->SetString( "" );
 						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0025) ) );
-//						g_WndMng.OpenMessageBox( "Only 4 digits are allowed. Please enter again" );
 					}					
 				}
 				else
@@ -737,7 +723,6 @@ BOOL CWndBankPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 					m_pNewPass->SetString( "" );
 					m_pConfirmPass->SetString( "" );
 					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0022) ) );
-//					g_WndMng.OpenMessageBox( "The new password and confirmation do not match. Please enter again" );					
 				}
 			}
 			else
@@ -753,7 +738,6 @@ BOOL CWndBankPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 				m_pNewPass->SetString( "" );
 				m_pConfirmPass->SetString( "" );
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0025) ) );
-//				g_WndMng.OpenMessageBox( "Only 4 digits are allowed. Please enter again" );
 			}
 		}
 	}

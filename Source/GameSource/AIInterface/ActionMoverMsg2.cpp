@@ -304,8 +304,6 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 
 	case OBJMSG_ACC_START:
 // Flight fuel
-//		if( pMover->m_nFuel <= 0 )
-//			return 0;
 		AddStateFlag( OBJSTAF_ACC );
 		break;
 	case OBJMSG_ACC_STOP:
@@ -363,7 +361,6 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 		{
 			float fAng	= D3DXToRadian( nParam1 );
 			float fAngX		= D3DXToRadian( nParam2 );
-//			float f		= 2.0f * m_fDistance / 0.10f;
 			float f		= m_fDistance * 0.2f;
 			float fDist	= cosf( fAngX ) * f;
 			m_vDelta.x		= sinf( fAng ) * fDist;

@@ -83,9 +83,6 @@ struct	MATERIAL_BLOCK
 	int		m_nStartVertex;			// start index in the vertex buffer
 	int		m_nPrimitiveCount;		// primitive (triangle) count
 	int		m_nTextureID;			// texture number
-//	int		m_n2Side;				// 2 side render block
-//	int		m_nReflect;
-//	int		m_nOpacity;
 	DWORD	m_dwEffect;
 	int		m_nAmount;		// opacity
 	int		m_nMaxUseBone;
@@ -235,7 +232,6 @@ public:
 	int		m_nNoEffect;				// do not touch the state settings.
 	
 	// used if there is its own keyframe animation.
-//	double		m_dKPS;
 	float		m_fPerSlerp;
 	int			m_nMaxFrame;
 //	D3DXVECTOR3		m_vBBVList[8];				// read bound box vlist
@@ -283,7 +279,6 @@ public:
 	int		GetMaxBone( void )	{ return m_nMaxBone; }
 	D3DXMATRIX *GetBaseBone( void ) { return m_pBaseBone; }
 	void	SetExternBone( D3DXMATRIX *pmBone, D3DXMATRIX *pmBoneInv ) { if(m_pBaseBone == NULL) { m_pmExternBone = pmBone; m_pmExternBoneInv = pmBoneInv; } }	// only skins have already allocated m_pBaseBone.
-//	int		Find( int nID );
 	void	SetTexture( LPCTSTR szTexture );		// manually specify the texture.
 	void	SetTexture( LPDIRECT3DTEXTURE9 pTexture );
 	void	SetTextureEx( GMOBJECT *pObj, int nNumEx );

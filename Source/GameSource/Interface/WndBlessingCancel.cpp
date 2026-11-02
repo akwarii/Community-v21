@@ -107,7 +107,6 @@ BOOL CWndBlessingCancel::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 			// Must call the function that requests processing from the server
 			if(m_pItemElem)
 			{
-//				g_DPlay.SendBlessednessCancel(m_pItemElem->m_dwObjId);
 
 				FLPacketItemUpgradeRandomOptionInitializeReq kPacket;
 				
@@ -151,7 +150,6 @@ BOOL  CWndBlessingCancel::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	PT_ITEM_SPEC pItemProp = pTempElem->GetProp();
 
 	if( pItemProp->IsCostumeParts() == TRUE	&& pTempElem->IsSetRandomOptionExtension() == true )
-//     if( g_xRandomOptionProperty->GetRandomOptionKind( pTempElem ) == CRandomOptionProperty::eBlessing
 // 		&& g_xRandomOptionProperty->GetRandomOptionSize( pTempElem->GetRandomOptItemId() ))
 	{
 		// Only items in a degraded state can be placed. 

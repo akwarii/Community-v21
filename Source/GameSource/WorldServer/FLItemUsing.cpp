@@ -383,9 +383,6 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 				{
 					// Housing list add log
 					LogItemInfo aLogItem;
-					//aLogItem.Action	= "f";
-					//aLogItem.SendName	= pUser->GetName();
-					//aLogItem.RecvName = "HOUSING_USE";
 					FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "f" );
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "HOUSING_USE" );
@@ -441,15 +438,11 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 
 					// Angel related log
 					LogItemInfo aLogItem;
-					//aLogItem.Action = "&";
-					//aLogItem.SendName = pUser->GetName();
-					//aLogItem.RecvName = "ANGEL_SUMMON";
 					FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "&" );
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ANGEL_SUMMON" );
 					aLogItem.WorldId = pUser->GetWorld()->GetID();
 					aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-					//aLogItem.ItemName = pItemProp->szName;
 					FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", pItemProp->dwID );
 					g_DPSrvr.OnLogItem( aLogItem );
 
@@ -706,7 +699,6 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 
 		case IK2_SKILL:
 			{
-//				BOOL bUseItem = FALSE;
 				DWORD dwActiveSkill = pItemProp->dwActiveSkill;
 				if( dwActiveSkill != NULL_ID )		// There is an additional activation skill.
 				{
@@ -772,20 +764,11 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 			break;
 		}	// switch ik2
 
-// 		switch( pItemProp->dwItemKind3 )
-// 		{
 // 		case IK3_EGG:
-// 			DoUseSystemPet( pUser, pItemElem );
-// 			break;
 // 		case IK3_PET:
-// 			DoUseEatPet( pUser, pItemElem );
-// 			break;
 // #ifdef __ENCHANT_BARUNA16
 // 		case IK3_SUMMON_NPC:
-// 			DoUseSummonNPC( pUser, *pItemElem );
-// 			break;
 // #endif //__ENCHANT_BARUNA16
-// 		}	// switch ik3
 	}
 
 	return TRUE;
@@ -911,9 +894,6 @@ BOOL	FLItemUsing::DoUseGiftbox( FLWSUser* pUser, FLItemElem* pItemElem, DWORD dw
 		{
 			pUser->AddDefinedText( TID_GAME_REAPITEM, "\"%s\"", itemElem.GetProp()->szName );						
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "E";
-			//aLogItem.SendName = pUser->GetName();
-			//aLogItem.RecvName = "GIFTBOX";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "E" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GIFTBOX" );
@@ -972,9 +952,6 @@ void	FLItemUsing::DoUseEveFBOX( FLWSUser* pUser, FLItemElem* pItemElem )
 	if( pUser->CreateItem( &itemElem ) )
 	{
 		LogItemInfo aLogItem;
-		//aLogItem.Action = "E";
-		//aLogItem.SendName = pUser->GetName();
-		//aLogItem.RecvName = "GIFTBOX";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "E" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GIFTBOX" );
@@ -1225,7 +1202,6 @@ BOOL	FLItemUsing::DoUseItemWarp( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLItem
 							)
 						{
 							pDestUser->SummonPlayer( pUser );
-//							g_DPCoreClient.SendTeleportPlayer( pUser->m_idPlayer, idCouple );
 						}
 						else
 						{
@@ -1490,7 +1466,6 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 				//sun: 12, Pa-skill item modification
 			{
 				pUser->SetSMMode( SM_PARTYSKILL1, pItemProp->dwCircleTime );
-//				g_DPCoreClient.SendUserPartySkill( pUser->m_idPlayer, PARTY_PARSKILL_MODE, 1000, 0, 1 );
 
 				if( pUser->m_idparty > 0 )
 				{
@@ -1507,7 +1482,6 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 				//sun: 12, Pa-skill item modification
 			{
 				pUser->SetSMMode( SM_PARTYSKILL15, pItemProp->dwCircleTime );
-//				g_DPCoreClient.SendUserPartySkill( pUser->m_idPlayer, PARTY_PARSKILL_MODE, 1000, 0, 1 );
 
 				if( pUser->m_idparty > 0 )
 				{
@@ -1524,7 +1498,6 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 				//sun: 12, Pa-skill item modification
 			{
 				pUser->SetSMMode( SM_PARTYSKILL30, pItemProp->dwCircleTime );
-//				g_DPCoreClient.SendUserPartySkill( pUser->m_idPlayer, PARTY_PARSKILL_MODE, 1000, 0, 1 );
 
 				if( pUser->m_idparty > 0 )
 				{
@@ -1650,12 +1623,6 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 						pUser->SetDestParam( pItemProp->dwDestParam[ Nth ], pItemProp->nAdjParamVal[ Nth ], pItemProp->nAdjParamVal[ Nth ] );
 					}
 				}
-// 				if( pItemProp->dwDestParam1 != -1 )
-// 					pUser->SetDestParam( pItemProp->dwDestParam1, pItemProp->nAdjParamVal1, pItemProp->nAdjParamVal1 );
-// 				if( pItemProp->dwDestParam2 != -1 )
-// 					pUser->SetDestParam( pItemProp->dwDestParam2, pItemProp->nAdjParamVal2, pItemProp->nAdjParamVal2 );
-// 				if( pItemProp->dwDestParam3 != -1 )
-// 					pUser->SetDestParam( pItemProp->dwDestParam3, pItemProp->nAdjParamVal3, pItemProp->nAdjParamVal2 );
 				pUser->SetSMMode( SM_VELOCIJUMP, pItemProp->dwCircleTime );
 			}
 			else
@@ -1675,12 +1642,6 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 						pUser->SetDestParam( pItemProp->dwDestParam[ Nth ], pItemProp->nAdjParamVal[ Nth ], pItemProp->nAdjParamVal[ Nth ] );
 					}
 				}
-// 				if( pItemProp->dwDestParam1 != -1 )
-// 					pUser->SetDestParam( pItemProp->dwDestParam1, pItemProp->nAdjParamVal1, pItemProp->nAdjParamVal1 );
-// 				if( pItemProp->dwDestParam2 != -1 )
-// 					pUser->SetDestParam( pItemProp->dwDestParam2, pItemProp->nAdjParamVal2, pItemProp->nAdjParamVal2 );
-// 				if( pItemProp->dwDestParam3 != -1 )
-// 					pUser->SetDestParam( pItemProp->dwDestParam3, pItemProp->nAdjParamVal3, pItemProp->nAdjParamVal2 );
 				pUser->SetSMMode( SM_JUMP, pItemProp->dwCircleTime );
 			}
 			else
@@ -1813,25 +1774,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 						FLERROR_LOG( PROGRAM_NAME, _T( "II_SYS_SYS_SCR_RETURN selected village is NULL" ) );
 					}
 
-// 					if( lpszKey )
-// 					{
-// 						PRegionElem pRgnElem = g_WorldMng.GetRevivalPos( WI_WORLD_MADRIGAL, lpszKey );
-// 						if( pRgnElem != NULL )
-// 						{
-// 							pUser->REPLACE( g_uIdofMulti, pRgnElem->m_dwWorldId, pRgnElem->m_vPos, REPLACE_NORMAL, nRevivalLayer );
-// 						}
-// 						else
-// 						{
 // 							FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED GET RETURN REGION. USER:(%07d), WORLD_ID:(%d), RETURN_REGION:(%s) ]" )
-// 								, pUser->m_idPlayer, pWorld->GetID(), lpszKey );
-// 							return 0;
-// 						}
-// 					}
-// 					else
-// 					{
-// 						FLERROR_LOG( PROGRAM_NAME, _T( "II_SYS_SYS_SCR_RETURN selected village is NULL" ) );
-// 						return 0;
-// 					}
 				}
 			}
 		}
@@ -1922,9 +1865,6 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 
 					// chipi080711 - Perin usage log
 					LogItemInfo aLogItem;
-					//aLogItem.Action = "C";
-					//aLogItem.SendName = pUser->GetName();
-					//aLogItem.RecvName = "USE_PERIN";
 					FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "C" );
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "USE_PERIN" );
@@ -1932,7 +1872,6 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 					aLogItem.Gold = (DWORD)( fTmpGold );
 					aLogItem.Gold2 = pUser->GetGold();
 					aLogItem.Gold_1  = pUser->GetGold() - static_cast<int>(fTmpGold);
-					//aLogItem.ItemName = pItemElem->GetName();
 					FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", pItemProp->dwID );
 					aLogItem.kLogItem.nQuantity = 1;
 					aLogItem.kLogItem.dwSerialNumber = pItemElem->GetSerialNumber();
@@ -2030,7 +1969,6 @@ int		FLItemUsing::DoUseItemInput( FLWSUser* pUser, PT_ITEM_SPEC pProp, FLItemEle
 	default:
 		return 1;
 	}
-//	return 1;
 }
 
 BOOL	FLItemUsing::DoUseItemSexChange( FLWSUser* pUser, int nFace )
@@ -2099,36 +2037,15 @@ BOOL	FLItemUsing::DoUseItemBlinkWing( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, F
 			return FALSE;
 	}
 
-// 	if( pUser->GetWorld()->m_dwWorldID == WI_WORLD_GUILDWAR )
-// 		return FALSE;
 // 
 // \t//sun: 11, One-on-one guild war
-// 	if( g_GuildCombat1to1Mng.IsPossibleUser( pUser ) )
-// 	{
-// 		if( pUser->IsPlayer() )
-// 			pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_NOBLINKWING );
-// 		return FALSE;
-// 	}
 // 
 // \t//sun: 12, Secret Room
-// 	if( CSecretRoomMng::GetInstance()->IsInTheSecretRoom( pUser ) )
-// 	{
-// 		if( pUser->IsPlayer() )
-// 			pUser->AddDefinedText( TID_GAME_SECRETROOM_USEBRINKITEM );
-// 		return FALSE;
-// 	}
 // 
 // \t//sun: 13, Rainbow Race
-// 	if( CRainbowRaceMng::GetInstance()->IsEntry( pUser->m_idPlayer ) )
-// 	{
-// 		if( pUser->IsPlayer() )
-// 			pUser->AddDefinedText( TID_GAME_RAINBOWRACE_NOTELEPORT );
-// 		return FALSE;
-// 	}
 // 
 // \t//sun: 13, Housing system
 // \tif( pUser->GetWorld()->GetID() == WI_WORLD_MINIROOM )\t// Blinkwing prohibited in housing.
-// 		return FALSE;
 
 	if( !canUseTeleportation( pUser ) ) {
 		return FALSE;
@@ -2146,7 +2063,6 @@ BOOL	FLItemUsing::DoUseItemBlinkWing( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, F
 			if( IsUsableItem( pItemElem ) == FALSE )
 				return FALSE;
 
-//			pItemElem->UseItem();
 			pUser->UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_NUM, pItemElem->m_nItemNum );
 		}
 
@@ -2193,7 +2109,6 @@ BOOL	FLItemUsing::DoUseItemBlinkWing( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, F
 			if( IsUsableItem( pItemElem ) == FALSE )
 				return FALSE;
 
-//			pItemElem->UseItem();
 			pUser->UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_NUM, pItemElem->m_nItemNum );
 		}
 
@@ -2488,8 +2403,6 @@ bool FLItemUsing::UnbindPeriodLock( FLWSUser & kUser, FLItemElem & kItemElem )
 		return false;
 	}
 
-	//if( kItemElem.IsFlag( FLItemElem::normal ) == FALSE )
-	//	return false;
 
 	kUser.UpdateItem( static_cast<BYTE>( kItemElem.m_dwObjId ), UI_KEEPTIME, kItemElem.GetProp()->dwAbilityMin );
 	kItemElem.SetFlag( FLItemElem::is_using );

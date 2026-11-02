@@ -677,7 +677,6 @@ CWndRainbowRaceMiniGameButton::CWndRainbowRaceMiniGameButton()
 	m_bLoadTexMap = FALSE;
 	m_bFocus = FALSE;
 	m_bPush = FALSE;
-//	m_bMove = FALSE;
 	m_ptPush.x = -1;
 	m_ptPush.y = -1;
 	m_nAlpha = 255;
@@ -798,7 +797,6 @@ void CWndRainbowRaceMiniGameButton::OnMouseMove(UINT nFlags, CPoint point)
 BOOL CWndRainbowRaceMiniGameButton::Process()
 {
 	CPoint ptMouse = GetMousePoint();
-//	ClientToScreen( &ptMouse );
 
 	CRect rectWindow = GetWindowRect();
 	if(rectWindow.PtInRect(ptMouse))
@@ -1828,7 +1826,6 @@ BOOL CWndRRMiniGameStopWatch::Process()
 
 	if(m_dwTime > SEC(60))
 	{
-		//m_dwStartTime = GetTickCount();
 		CWndButton* pWndButton = (CWndButton*)GetDlgItem(WIDC_START);
 		if(pWndButton)
 			pWndButton->SetTexture( m_pParentWnd->m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), _T( "ButtStart.bmp" ) ), TRUE );
@@ -2645,15 +2642,6 @@ BOOL CWndRRMiniGameLadder::MakeLadder()
 {
 	for(int i=0; i<15; i++)
 	{
-//		CString strtemp;
-//		for(int k=0; k<10; k++)
-//		{
-//			CString str;
-//			str.Format("%d ", m_nLadder[14][k]);
-//			strtemp += str;
-//		}
-//		strtemp += "\n";
-//		FLTRACE_LOG( PROGRAM_NAME, strtemp );
 
 		for(int j=0; j<10; j++)
 		{

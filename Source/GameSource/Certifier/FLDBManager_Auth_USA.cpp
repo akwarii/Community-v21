@@ -117,8 +117,6 @@ void CDbManager::Certify_USA( CQuery & query, LPDB_OVERLAPPED_PLUS pov, CAccount
 
 		FLStrcpy( pov->AuthInfo.AccountInfo.szBak, _countof( pov->AuthInfo.AccountInfo.szBak ), pov->AuthInfo.AccountInfo.szAccount );
 		FLStrcpy( pov->AuthInfo.AccountInfo.szAccount, _countof( pov->AuthInfo.AccountInfo.szAccount ), tAuthResult.szGPotatoID );
-		//FLSPrintf( pov->AuthInfo.AccountInfo.szAccount, _countof( pov->AuthInfo.AccountInfo.szAccount ), "%d", tAuthResult.nGPotatoNo );
-		//FLSPrintf( pov->AuthInfo.AccountInfo.szAccount, _countof( pov->AuthInfo.AccountInfo.szAccount ), "%s %d", tAuthResult.szGPotatoID, tAuthResult.nGPotatoNo );
 		CUser* pUser = CUserMng::GetInstance()->GetUser( pov->AuthInfo.dpId );
 		if ( pUser )	pUser->nGPotatoNo = tAuthResult.nGPotatoNo;
 		OnCertifyQueryOK( query, pov, tAuthResult.szCheck );
@@ -182,7 +180,6 @@ void	GetUSAAuthResult( LPDB_OVERLAPPED_PLUS pov, T_USA_AUTH_RESLUT & result )
 		, GAMECD, pov->AuthInfo.AccountInfo.szAccount, pov->AuthInfo.AccountInfo.szPassword, sAddr );
 	strHeaders	= "Content-Type: application/x-www-form-urlencoded";
 
-	//FLINFO_LOG( PROGRAM_NAME, _T( "SendMsg : [%s]" ), pszSendMsg );
 
 
 	//////////////////////////////////////////////////////////////////////////
@@ -297,9 +294,6 @@ DONE:
 
 		if( result.nResult != 0 )
 		{
-//			result.nResult	= -1;
-//			*result.szResult	= '\0';
-//			FLERROR_LOG( PROGRAM_NAME, (LPCTSTR)strResult );
 			return;
 		}
 
@@ -424,13 +418,11 @@ DONE:
 	//////////////////////////////////////////////////////////////////////////
 	//	BEGIN100519
 
-//	FLINFO_LOG( PROGRAM_NAME, _T( "Login Fail : %s" ),result.szResult );
 
 	dwEndTick	= ::GetTickCount();
 
 	if( dwEndTick >= dwStartTick + SEC(10) )
 	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "GetGPAuthResult Time Over 10 Sec, Tick[%d], Account[%s], Password[%s]" ), (int)( dwEndTick - dwStartTick ), sAccount, sPassword );
 	}
 	//	END100519
 	//////////////////////////////////////////////////////////////////////////

@@ -38,7 +38,6 @@ void	CBones :: Init( void )
 	D3DXMatrixIdentity( &m_mLocalKnuckle );
 
 	memset( m_vEvent, 0, sizeof(m_vEvent) );
-//	memset( m_pEventParent, 0, sizeof(m_pEventParent) );
 	memset( m_nEventParentIdx, 0, sizeof(m_nEventParentIdx) );
 
 }
@@ -136,7 +135,6 @@ int		CBones :: LoadBone( LPCTSTR szFileName )
 	resFp.Read( &m_mLocalKnuckle, sizeof(D3DXMATRIX), 1 );
 	
 	// Version with m_vEvent added.
-//	int		nParentIdx[4];
 	if( nVer == 5 )
 	{
 		resFp.Read( m_vEvent, sizeof(D3DXVECTOR3) * 4, 1 );
@@ -154,10 +152,6 @@ int		CBones :: LoadBone( LPCTSTR szFileName )
 	}
 
 	// Allocate as a pointer.
-//	for( i = 0; i < 4; i ++ )
-//	{
-//		m_pEventParent[i] = &m_pBones[ nParentIdx[i] ];
-//	}
 
 	resFp.Close();
 
@@ -360,8 +354,6 @@ int		CMotion :: LoadMotion( LPCTSTR szFileName )
 {
 	int		nNumBone = 0;
 	int		nNumFrame = 0;
-//	int		nNumSize;
-//	int		i, j;
 	int		nVer = 0;
 
 	CResFile resFp;
@@ -495,14 +487,6 @@ void	CMotion :: ReadTM( CResFile *file, int nNumBone, int nNumFrame )
 			file->Read( m_pBoneFrame[i].m_pFrame, sizeof(TM_ANIMATION) * nNumFrame, 1 );		// Read in one go.
 			p += nNumFrame;
 			nCnt += nNumFrame;
-//			for( j = 0; j < nNumFrame; j ++ )
-//			{
-//				file->Read( &(p->m_mAniTM), sizeof(D3DXMATRIX), 1 );
-//				file->Read( &(p->m_qRot), sizeof(D3DXQUATERNION), 1 );
-//				file->Read( &(p->m_vPos), sizeof(D3DXVECTOR3), 1 );
-//				p ++;
-//				nCnt ++;
-//			}
 		} else			// The current bone has no frames
 		{
 			file->Read( &(m_pBoneFrame[i].m_mLocalTM), sizeof(D3DXMATRIX), 1 );			// If there are no frames, read only LocalTM
@@ -527,7 +511,6 @@ void	CMotion :: AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, floa
 	TM_ANIMATION	*pFrame = NULL;					// Current frame
 	TM_ANIMATION	*pNext = NULL;					// Next frame
 	TM_ANIMATION	*pFrameOld = NULL;				// Frame of the previous motion
-//	D3DXMATRIX	*pMatBone = m_mUpdateBone;
 	D3DXMATRIX	*pMatBones = pmUpdateBone;			// Start pointer of the update matrix list
 	int			nCurrFrame;
 	float		fSlp;
@@ -547,7 +530,6 @@ void	CMotion :: AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, floa
 	fSlp = fFrameCurrent - (float)nCurrFrame;	// Get only the decimal part
 	/////////////////////////////
 
-//	int	nNextFrame = GetNextFrame();
 	pBoneFrame	  = m_pBoneFrame;
 	pBoneFrameOld = pMotionOld->m_pBoneFrame;		// Bone hierarchy of the previous motion
 	// Loop over the bone count
@@ -596,10 +578,7 @@ void	CMotion :: AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, floa
 
 			if( pBone->m_pParent )
 				m2 *= pMatBones[ pBone->m_nParentIdx ];		// If there is no parent it is the root, and multiplying by the identity matrix is unnecessary, so it was omitted.
-//				else
-//\t\t\t\t\tm2 = m2 * *pmWorld;  // This part was omitted.  mCenter is the identity matrix.
 			
-			// WorldTM = LocalTM * ParentTM;
 			// Store the final transformed world matrix in a member so Render() can call SetTransform.
 		} else
 		// When this bone has no frames.
@@ -641,8 +620,6 @@ void	CMotion :: AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, floa
 
 			if( pBone->m_pParent )
 				m2 *= pMatBones[ pBone->m_nParentIdx ];
-//				else
-//					m2 = m2 * *pmWorld;
 		}
 
 		*pmUpdateBone = m2;		// Final world transform matrix of this bone

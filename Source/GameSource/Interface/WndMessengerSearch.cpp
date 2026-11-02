@@ -41,7 +41,6 @@ void CWndMessengerSearch::OnInitialUpdate()
 	
 	m_wndFriend.Create( WLVS_ICON, CRect( 0, 0, 250, 250 ), pWndTabCtrl, 11 );
 	m_wndFriend.AddWndStyle( WBS_NODRAWFRAME );
-//	m_wndFriend.InitItem( g_pPlayer->m_nJob, g_pPlayer->m_nJob, g_pPlayer->m_aJobSkill, APP_MESSENGER_SEARCH );
 
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 	tabTabItem.pszText = prj.GetText(TID_APP_COMMUNITY_FRIEND);//"Friend";

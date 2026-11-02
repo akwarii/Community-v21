@@ -19,21 +19,12 @@ enum BILLING_RETURN
 };
 
 //struct BILLING_INFO
-//{
-//	const char*		szAccount;
-//	DWORD			dwKey;
-//	long			lResult;				// Billing result value 
-//	const CTime*	pTimeOverDays; 
-//	char			cbLastOneLogon;			// Flag used in Taiwan; the 30-minute notice is given only if 'Y'. 
 //
 //	BILLING_INFO() : 
 //		szAccount( NULL ), 
 //		dwKey( 0 ),
 //		lResult( OTHER_ERROR ),
 //		cbLastOneLogon( 'N' )		
-//	{
-//	}
-//};
 
 enum ACCOUNT_STATUS
 {
@@ -52,7 +43,6 @@ public:
 
 	BOOL	IsAdult();
 	void	SetTimeOverDays(  const CTime* pOverDays );
-	//void	SendBillingResult( BILLING_INFO* pResult );
 
 //	Attributes
 public:
@@ -126,7 +116,6 @@ public:
 	void	RemoveAccount( DWORD dpid1, DWORD dpid2 );
 	void	PreventExcess();
 	BOOL	IsTimeCheckAddr();
-	//void	SendBillingResult( BILLING_INFO* pResult );
 
 public:
 	CMclCritSec		m_AddRemoveLock;

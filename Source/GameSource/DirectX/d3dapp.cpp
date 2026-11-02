@@ -9,12 +9,9 @@
 //#define INITGUID
 #include "stdafx.h"
 
-//#include <windows.h>
-//#include <windowsx.h>
 #include <mmsystem.h>
 #include <stdio.h>
 #include <tchar.h>
-//#include <dxdiag.h>
 #include <D3D9.h>
 #include "DXUtil.h"
 #include "D3DUtil.h"
@@ -65,7 +62,6 @@ LONGLONG	GetTimer( void )
 CD3DApplication* g_pD3DApp = NULL;
 
 
-//HRESULT GetDirectXVersionViaDxDiag( DWORD* pdwDirectXVersionMajor, DWORD* pdwDirectXVersionMinor, TCHAR* pcDirectXVersionLetter );
 
 //-----------------------------------------------------------------------------
 // Name: CD3DApplication()
@@ -138,11 +134,7 @@ void CD3DApplication::SetDeviceCursor( HCURSOR hCursor )
 		D3DUtil_SetDeviceCursor( m_pd3dDevice, hCursor, FALSE );
 		m_pd3dDevice->ShowCursor( TRUE );
 		// Confine cursor to fullscreen window
-		//ClipCursor();
 		//RECT rcWindow;
-		//GetWindowRect( m_hWnd, &rcWindow );
-		//ClipCursor( &rcWindow ); // Keep the window from leaving rcWindow.
-		//ClipCursor( NULL );
 	}
 }
 
@@ -230,22 +222,6 @@ HRESULT CD3DApplication::Create( HINSTANCE hInstance )
 	//gmpbigsun( 20120621 ) : Hide the client while loading completes at startup
 	//Fullscreen mode starts in windowed mode and switches to FullScreen when loading completes.
 
-	//if( g_xFlyffConfig->IsFakeFullMode() == true )
-	//{
-	//	if( !g_Option.m_bStartFullScreen )
-	//	{
-	//		m_dwWindowStyle = WS_OVERLAPPEDWINDOW; // | WS_VISIBLE;
-	//		m_dwWindowStyle &= ~WS_MAXIMIZEBOX;
-	//		m_dwWindowStyle &= ~WS_MINIMIZEBOX;
-	//		m_dwWindowStyle &= ~WS_SYSMENU;
-	//	}
-	//	else
-	//		m_dwWindowStyle = WS_POPUP; // | WS_VISIBLE;
-	//}
-	//else
-	//{
-	//	m_dwWindowStyle = WS_OVERLAPPED | WS_CAPTION;
-	//}
 
 	m_dwWindowStyle = WS_OVERLAPPED | WS_CAPTION;
 
@@ -598,9 +574,6 @@ LRESULT CD3DApplication::MsgProc( HWND hWnd, UINT uMsg, WPARAM wParam,
             if( SIZE_MINIMIZED == wParam )
             {
 				ClipCursor();
-                //if( m_bClipCursorWhenFullscreen && !m_bWindowed )
-                  //  ClipCursor( NULL );
-//                Pause( true ); // Pause while we're minimized - fixed by xuzhu
                 m_bMinimized = true;
                 m_bMaximized = false;
             }
@@ -643,11 +616,7 @@ LRESULT CD3DApplication::MsgProc( HWND hWnd, UINT uMsg, WPARAM wParam,
             if( m_bActive ) //&& m_bReady ) //&& !m_bWindowed )
             {
 				//RECT rcWindow;
-				//GetWindowRect( m_hWnd, &rcWindow );
-				//ClipCursor( &rcWindow ); // Keep the window from leaving rcWindow.
-				//ClipCursor( NULL ); // Keep the window from leaving rcWindow.
 
-//				SetCursor( NULL );
 				/*
 				HCURSOR hCursor;
 	#ifdef _WIN64
@@ -658,8 +627,6 @@ LRESULT CD3DApplication::MsgProc( HWND hWnd, UINT uMsg, WPARAM wParam,
 				D3DUtil_SetDeviceCursor( m_pd3dDevice, hCursor, TRUE );
 				m_pd3dDevice->ShowCursor( TRUE );
 				*/
-              //  if( m_bShowCursorWhenFullscreen )
-//                m_pd3dDevice->ShowCursor( TRUE );
                 return TRUE; // prevent Windows from setting cursor to window class cursor
             }
             break;
@@ -973,14 +940,8 @@ HRESULT CD3DApplication::Initialize3DEnvironment()
 		ClipCursor( );
 
         // Set up the fullscreen cursor
-		//D3DUtil_SetDeviceCursor( m_pd3dDevice, m_pTexCursor, 0, 10, 10  );
-//        D3DUtil_SetDeviceCursor( m_pd3dDevice, m_hCursor, FALSE );
-//        m_pd3dDevice->ShowCursor( TRUE );
         // Confine cursor to fullscreen window
         //RECT rcWindow;
-        //GetWindowRect( m_hWnd, &rcWindow );
-        //ClipCursor( &rcWindow ); // Keep the window from leaving rcWindow.
-		//ClipCursor( NULL );
 
         // Initialize the app's device-dependent objects
         hr = InitDeviceObjects();
@@ -1070,8 +1031,6 @@ void CD3DApplication::BuildPresentParamsFromSettings()
     {
         m_d3dpp.BackBufferWidth  = m_rcWindowClient.right - m_rcWindowClient.left;
         m_d3dpp.BackBufferHeight = m_rcWindowClient.bottom - m_rcWindowClient.top;
-       //m//_d3dpp.BackBufferFormat = pAdapterInfo->d3ddmDesktop.Format;
-//		m_d3dpp.SwapEffect             = D3DSWAPEFFECT_COPY;
     }
     else
     {
@@ -1079,7 +1038,6 @@ void CD3DApplication::BuildPresentParamsFromSettings()
         m_d3dpp.BackBufferHeight = pModeInfo->Height;
         m_d3dpp.BackBufferFormat = pModeInfo->Format;
 		m_d3dpp.FullScreen_PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
-//		m_d3dpp.SwapEffect             = D3DSWAPEFFECT_FLIP;
     }
 */
 
@@ -1152,7 +1110,6 @@ HRESULT CD3DApplication::Reset3DEnvironment()
     pBackBuffer->Release();
 
 	// Set up the fullscreen cursor
-	//D3DUtil_SetDeviceCursor( m_pd3dDevice, m_pTexCursor, 0, 10, 10  );
     D3DUtil_SetDeviceCursor( m_pd3dDevice, m_hCursor, FALSE );
 
     m_pd3dDevice->ShowCursor( TRUE );
@@ -1161,9 +1118,6 @@ HRESULT CD3DApplication::Reset3DEnvironment()
 	ClipCursor();
 
     //RECT rcWindow;
-    //GetWindowRect( m_hWnd, &rcWindow );
-    //ClipCursor( &rcWindow ); // Keep the window from leaving rcWindow.
-    //ClipCursor( NULL );
 
     // Initialize the app's device-dependent objects
     hr = RestoreDeviceObjects();
@@ -1195,21 +1149,14 @@ HRESULT CD3DApplication::Reset3DEnvironment()
 HRESULT CD3DApplication::ToggleFullscreen()
 {
 //#ifdef __CLIENT
-//	if( g_xFlyffConfig->IsFakeFullMode() == true )	
-//		return S_OK;
 //#endif	// __CLIENT
 
 	if( FALSE == g_Option.m_nToggleScreen )
 		return S_OK;
 
-	//if( m_bStartFullscreen )
-	//{
 	//	//gmpbigsun( 20110609 ) : Force windowed mode on reconnect after switching from initial full mode to windowed mode.
-	//	g_Option.m_bStartFullScreen = false;
-	//	g_Option.Save( "neuz.ini" );
 
 	////	return S_FALSE;
-	//}
 
     HRESULT hr;
     int AdapterOrdinalOld = m_d3dSettings.AdapterOrdinal();
@@ -1452,8 +1399,6 @@ INT CD3DApplication::Run()
             {
                 TranslateMessage( &msg );
 				
-				//if( msg.message == WM_SYSKEYDOWN || msg.message == WM_SYSKEYUP )
-				//	continue;
 
                 DispatchMessage( &msg );
             }
@@ -1500,11 +1445,6 @@ HRESULT CD3DApplication::Render3DEnvironment()
 {
     HRESULT hr;
 
-//	if( ::IsIconic( m_hWnd ) )
-//	{
-//		::ShowWindow( m_hWnd, SW_SHOWMAXIMIZED );
-//		return S_OK;
-//	}
 
 #ifdef __CLIENT
 	g_dpLoginClient.Ping();
@@ -1532,7 +1472,6 @@ HRESULT CD3DApplication::Render3DEnvironment()
             // If the device was lost, do not render until we get it back
             if( D3DERR_DEVICELOST == hr )
 			{
-				//FLERROR_LOG( PROGRAM_NAME, _T( "TestCooperativeLevelreturn value : D3DERR_DEVICELOST" ) );
                 return S_OK;
 			}
 			
@@ -1739,7 +1678,6 @@ void CD3DApplication::Cleanup3DEnvironment()
 			TCHAR szString[ 256 ];
 			FLSPrintf( szString, _countof( szString ), "Number of unreleased objects in Device : %d", nCount );
 			MessageBox( NULL, szString, "MASQUERADE", MB_ICONERROR|MB_OK );
-            //DisplayErrorMsg( D3DAPPERR_NONZEROREFCOUNT, MSGERR_APPMUSTEXIT );
 		}
 #endif
         m_pd3dDevice = NULL;

@@ -49,7 +49,6 @@ public:
 	void					Load();
 
 	void					DropItem( CMover & kMonster, FLWSUser & kAttacker );
-	//void					DropItem( CMover & kMonster, CMover & kUser );
 
 private:
 	void					load_DropLevelSpec();

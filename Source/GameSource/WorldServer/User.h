@@ -55,12 +55,9 @@ class CLordSkill;
 /// Class representing the player
 
 // typedef	struct	_T_HACK_CHECK_DATA
-// {
-// 	DWORD	dwLastAttackTick;
 // 
 // } T_HACK_CHECK_DATA, *PT_HACK_CHECK_DATA;
 // 
-// const DWORD		VALID_PLAYER_MOVE_TICK		= 100;
 
 struct T_MENU_INPUT_CHECK_DATA
 {
@@ -134,8 +131,6 @@ public:
 	DWORD			m_dwSavePlayerTime;					/// Sum of the last saved play time 
 
 //	OBJID			m_idTargetCollect;					/// Resource monster gathering target - because the target can change during gathering
-//	int				m_nCollect;							/// Current resource gathering amount
-//	DWORD			m_tmCollect;						/// Resource gathering timer - once per second
 
 	__int64	m_nEventFlag;
 	DWORD	m_dwEventTime;	// Minute-unit coefficient
@@ -196,12 +191,9 @@ public:
 
 	//void			NPCSetAt( OBJID objid, CCtrl* pCtrl )	{	m_2npc[objid] = pCtrl;	}
 	//BOOL			NPCRemoveKey( OBJID objid )		{	return m_2npc.erase( objid ) > 0; }
-	//void			RemoveItFromView2( BOOL bRemoveall = FALSE );
 
 	void			Open( DWORD dwWorldId );
-//	void			Notify();
 	int		Notify( void );													//Send the Snapshot.
-	//int				FlushSnapshot();
 
 
 //	void			Flush()	{	Notify();	m_Snapshot.Flush();		}
@@ -249,7 +241,6 @@ public:
 	void			AddTradePull( OBJID objid, BYTE byNth );
 	void			AddTradePutGold( OBJID objid, DWORD dwGold );
 //raiders.2006.11.28
-//	void			AddTradeClearGold( OBJID objid );
 	void			AddTradeCancel( OBJID objid, u_long uidPlayer, int nMode = 0 );
 	void			AddTradeOk( OBJID objid )	{	AddHdr( objid, SNAPSHOTTYPE_TRADEOK );	}
 	void			AddTradeConsent( CAr& ar );
@@ -343,7 +334,6 @@ public:
 	void			AddPlayerData( void );
 
 	void			AddSetSkill( DWORD dwSkill, DWORD dwSkillLevel );
-// 	void			AddQueryGetPos( OBJID objid );
 	void			AddGetPos( OBJID objid, const D3DXVECTOR3 & vPos, float fAngle );
 	void			AddRevivalBySkillMessage();
 	void			AddCorrReq( CMover *pMover );
@@ -388,8 +378,6 @@ public:
 
 	void			AddQueryGetDestObj( OBJID objid );
 	void			AddGetDestObj( OBJID objid, OBJID objidDest, FLOAT fRange );
-//	BOOL			DoCollect( CMover *pTarget );		// Start gathering.
-//	int				OnActCollecting();					// Called continuously while gathering.
 	void			AddCommonSkill( DWORD dwSkill, DWORD dwLevel );
 	void			AddExpBoxCoolTime( OBJID objid, DWORD dwTime );
 	void			AddPlaySound2( const char* szSound );
@@ -452,7 +440,6 @@ public:
 	void			AddMonsterProp();
 #endif // __S1108_BACK_END_SYSTEM
 
-//	void			AddCreateAngel(BOOL isSuccess, char* createAngel);
 	void			AddAngelInfo( BOOL bComplete = FALSE );
 	
 	void			AddKawibawiboResult( int nResult, int nWinCount, DWORD dwItemId = 0, int nItemCount = 0, DWORD dwNextItemId = 0, int nNextItemCount = 0 );
@@ -539,7 +526,6 @@ public:
 	void	AdjustMailboxState( void );
 	void	AddEventLuaDesc( void );
 	void	AdjustPartyQuest( DWORD dwWorldId );
-//	void	AdjustAuthority();
 
 public:
 	MEMPOOLER_DECLARE( FLWSUser );
@@ -707,9 +693,7 @@ public:
 	void	AddColosseum_AllDie( const int nStage, const DWORD dwRetryRemainTick );
 
 	void	AddColosseum_Retried( const int nStage, const DWORD dwRetryStageWaitingTick );
-//	void	AddColosseum_AllClear( const DWORD dwRemainTick, const DWORD dwCompleteTimeTick, CInstanceDungeonBase::DUNGEON_DATA::FLLevelProp::RewardVec & vecReward, const int nWeeklyRank = 0 );
 	void	AddColosseum_AllClear( const T_PACKET_COLOSSEUM_ALL_CLEAR_HEADER & toClient );
-	//void	AddColosseum_Kick();
 
 	void	AddColosseum_RegistAdditionalRealMonsterRateItemAck( const BOOL bSuccess );
 	void	AddColosseum_UnRegistAdditionalRealMonsterRateItemAck( const BOOL bSuccess );
@@ -717,8 +701,6 @@ public:
 
 	void	AddColosseum_ColosseumRanking( const T_PACKET_COLOSSEUM_GET_RANKING_INFO & ranking );
 
-	//void	AddColosseum_RewardInfo( CInstanceDungeonBase::DUNGEON_DATA::RewardVec & vecReward );
-	//void	AddColosseum_RewardItemInfo( CInstanceDungeonBase::DUNGEON_DATA::RewardVec & vecReward );
 	//-Colosseum
 
 	//////////////////////////////////////////////////////////////////////////
@@ -743,7 +725,6 @@ public:
 	void	RegisterItemSerialNumber();
 	void	UnregisterItemSerialNumber();
 
-//	DWORD	CheckValidMove( const D3DXVECTOR3 & vPos );
 
 	enum {	MOVE_NONE = 0, MOVE_INVALID, MOVE_VALID	};
 
@@ -799,7 +780,6 @@ class FLWSUserManager
 		void			RemoveUser( DWORD dwSerial );
 		FLWSUser*			GetUser( DPID dpidCache, DPID dpidUser );
 		FLWSUser*			GetUserByPlayerID( u_long idPlayer );
-	//	void			Notify();
 	#ifdef __LAYER_1015
 		BOOL			AddPlayer( FLWSUser* pUser, DWORD dwWorldID, int nLayer );
 	#else	// __LAYER_1015
@@ -866,7 +846,6 @@ class FLWSUserManager
 
 		void			AddSetHair( FLWSUser* pUser, BYTE nHair, BYTE r, BYTE g, BYTE b );
 
-	//	void			AddDoCollect( FLWSUser* pUser, OBJID idTarget );
 		void			AddCreateSkillEffect( CMover *pAttacker, OBJID idTarget, DWORD dwSkill, DWORD dwLevel );
 		void			AddSetStun( CMover *pMover, int nMaxTime );
 		void			AddSendActMsg( CMover *pMover, OBJMSG dwMsg, int nParam1 = 0, int nParam2 = 0, int nParam3 = 0 );
@@ -876,7 +855,6 @@ class FLWSUserManager
 		void			AddWorldCreateSfxObj( DWORD dwSfxObj, float x, float y, float z, BOOL bFlag, DWORD dwWorldId );
 		void			AddMoverBehavior( CMover* pMover, BOOL bTransferToMe = FALSE );
 		void			AddUseSkill( CMover* pMover, DWORD dwSkill, DWORD dwLevel, OBJID objid, int nUseType, int nCastingTime );
-//		void			AddEventMessage( CCtrl* pCtrl, const TCHAR* szChat, int nFlag, DWORD dwItemId = 0);
 		void			AddMotion( CMover* pMover, DWORD dwMsg );
 		void			AddRemoveAllSkillInfluence( CMover* pMover );
 		void			AddCreateGuild( u_long idPlayer, const char* lpszPlayer, u_long idGuild, const char* szGuild );

@@ -38,8 +38,6 @@ public:
 	virtual	void	SetWndRect( CRect rectWnd, BOOL bOnSize = TRUE );
 	virtual	void	OnInitialUpdate( void );
 	virtual	void	OnDraw( C2DRender* p2DRender );
-//	virtual	void	OnLButtonUp( UINT nFlags, CPoint point );
-//	virtual	void	OnLButtonDown( UINT nFlags, CPoint point );
 	virtual	void	OnRButtonUp( UINT nFlags, CPoint point );
 	virtual	void	OnRButtonDown( UINT nFlags, CPoint point );
 	virtual	void	OnLButtonDblClk( UINT nFlags, CPoint point );

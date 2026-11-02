@@ -32,7 +32,6 @@ public:
 
 	BOOL SendPacket( );
 //#ifdef BARUNA_ULTIMATE_UPDATE
-//	BOOL SendUltimatePacket();
 //#endif
 	void ReceivedPacket( );
 

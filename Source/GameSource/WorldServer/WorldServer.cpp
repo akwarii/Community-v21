@@ -1,6 +1,5 @@
 #include "StdAfx.h"
 
-//#include <vld/vld.h> //Visual Leak detector
 
 #include <ui/FLUIMessageLoop.h>
 
@@ -63,7 +62,6 @@ char				g_szCoreAddr[16];
 //#ifdef __IDC
 static char  		g_szINI[] = "..\\script\\WorldServer.ini";
 //#else	
-//static char  		g_szINI[] = "WorldServer.ini";
 //#endif	
 
 extern	CGuildMng			g_GuildMng;
@@ -86,7 +84,6 @@ FLLogPubLoggingDialog	g_cLogPubDialog;
 #include <dump/FLDumpInstaller.h>
 #include "../CommonDefine/FLCommonDumper.h"
 
-//#include <bugtrap/FLBugTrapper.h>
 
 #include <FLIncludeAllLibrary.h>
 //	ENDTEST100111	FFL_DUMPk
@@ -123,22 +120,18 @@ int APIENTRY WinMain(HINSTANCE hInstance,
 #endif
 
 // #ifdef __MAINSERVER
-// 	FLBugTrapper::Install( PROGRAM_NAME );
 // #else
-// 	FLBugTrapper::Install( PROGRAM_NAME, true );
 // #endif // __MAINSERVER
 	//	ENDTEST100111	FFL_DUMP
 	//////////////////////////////////////////////////////////////////////////
 
 
-	//_CrtSetBreakAlloc( 628278 );	// memory leak detection
 	// Initialize global strings
 	LoadString(hInstance, IDS_APP_TITLE, g_szTitle, MAX_LOADSTRING);
 	LoadString(hInstance, IDC_WORLDSERVER, g_szWindowClass, MAX_LOADSTRING);
 	MyRegisterClass(hInstance);
 
 	//neodeath random NPC
-	//DEBUG_EXCUTE( DATE_TIMER().SetTimeSpeed_DebugMode( 330 ) );		//Time speed-up setting for testing  
 
 	//////////////////////////////////////////////////////////////////////////
 	// mirchang_100914 load config file
@@ -242,14 +235,12 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 						g_DPCoreClient.SendPing();
 						break;
 					case 1:
-						// g_xWSUserManager->OutputStatistics();
 						break;
 				}
 				break;
 			}
 		case WM_COMMAND:
 			wmId    = LOWORD(wParam);
-			//wmEvent = HIWORD(wParam); 
 			switch (wmId)
 			{
 				case IDM_EXIT:
@@ -302,11 +293,6 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
     // Set up the highest resolution timer we can manage 
 //	TIMECAPS tc; 
 //	UINT nPeriod;
-//	if( TIMERR_NOERROR == timeGetDevCaps(&tc, sizeof(tc)) ) 
-//		nPeriod = tc.wPeriodMin;
-//	else
-//		nPeriod = 1;  
-//	timeBeginPeriod( nPeriod ); 
 
 	HWND hWnd;
 	g_hMainWnd	= hWnd	= CreateWindow(g_szWindowClass, g_szTitle, WS_OVERLAPPEDWINDOW,
@@ -555,7 +541,6 @@ BOOL Script( LPCSTR lpszFileName )
 		}			
 		else if( s.Token == "SCHOOL" )
 		{
-			//g_eLocal.SetState( EVE_SCHOOL, 1 );
 		}
 		else if( s.Token == "GUILDCOMBAT")
 		{

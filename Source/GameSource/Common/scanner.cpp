@@ -482,8 +482,6 @@ BOOL CScanner::Read( CFileIO* pFile, BOOL )
 
 	const int nSize			= m_nProgSize + 2;
 	char* pProg				= new char[ nSize ];
-//	if( !pProg )
-//		return 0;
 
 	m_pProg = m_pBuf = pProg;
 	pFile->Read( m_pBuf, m_nProgSize );
@@ -492,21 +490,11 @@ BOOL CScanner::Read( CFileIO* pFile, BOOL )
 	*(pProg + m_nProgSize + 1 ) = '\0';
 
 	WideToMultiByte( pProg, nSize );
-	//if( (BYTE)*(pProg + 0 ) == 0xff && (BYTE)*(pProg + 1 ) == 0xfe ) // is unicode ?
-	//{
 	//\t// If the text is Unicode, convert to multibyte
-	//	char* lpMultiByte = new char[ nSize ];
 	//	int nResult = WideCharToMultiByteEx( g_xFlyffConfig->GetCodePage(), 0, 
 	//		                               (LPCWSTR)(pProg + 2), -1, 
 	//		                               lpMultiByte, nSize, 
 	//									   NULL, NULL );
-	//	if( nResult > 0 )
-	//	{
-	//		lpMultiByte[nResult-1] = 0;
-	//		memcpy( pProg, lpMultiByte, nResult );
-	//	}
-	//	SAFE_DELETE_ARRAY( lpMultiByte );
-	//}
 	return 1;
 }
 
@@ -616,7 +604,6 @@ void CScanner::SetProg( LPVOID pProg )
 	m_bMemFlag = 1; m_pProg = m_pBuf = (CHAR*)m_strStore.GetString();
 
 	// old codes
-	// m_bMemFlag = 1; m_pProg = m_pBuf = (CHAR*)pProg;
 }
 int CScanner::GetLineNum( LPVOID lpProg )
 {
@@ -893,8 +880,6 @@ int CScanner::GetToken( BOOL bComma )
 			m_pProg	+= count;
 			pszCur	+= count;
 		}
-//		while( !isdelim( *m_pProg ) ) 
-//			*pszCur++ = *m_pProg++;
 		tokenType = NUMBER; 
 		goto EXIT;
 	}

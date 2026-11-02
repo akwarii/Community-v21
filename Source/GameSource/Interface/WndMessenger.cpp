@@ -174,20 +174,16 @@ void CWndMessenger::OnInitialUpdate()
 
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
 	
-	//m_wndAdminBalanceExp.Create( WBS_CHILD | WBS_NODRAWFRAME, rect, pWndTabCtrl, APP_ADMIN_BALANCE_EXP );
-	//m_wndPartySkill.Create( WBS_CHILD | WBS_NOFRAME | WBS_NODRAWFRAME , rect, pWndTabCtrl, APP_PARTY_SKILL );
 	WTCITEM tabTabItem;
 
 	m_wndFriend.Create( WLVS_ICON, CRect( 0, 0, 250, 250 ), pWndTabCtrl, 11 );
 	m_wndFriend.AddWndStyle( WBS_NODRAWFRAME );
-//	m_wndFriend.InitItem( g_pPlayer->m_nJob, g_pPlayer->m_nJob, g_pPlayer->m_aJobSkill );
 	if( g_WndMng.m_RTMessenger.size() )
 	{
 		g_DPlay.SendGetFriendState();
 	}
 	m_wndParty.Create( WLVS_ICON, CRect( 0, 0, 250, 250 ), pWndTabCtrl, 12 );
 	m_wndParty.AddWndStyle( WBS_NODRAWFRAME );
-//	m_wndParty.InitItem( g_pPlayer->m_nJob, g_pPlayer->m_nJob, g_pPlayer->m_aJobSkill );
 
 	m_wndGuild.Create( WLVS_ICON, CRect( 0, 0, 250, 250 ), pWndTabCtrl, 13 );
 	m_wndGuild.AddWndStyle( WBS_NODRAWFRAME );
@@ -259,7 +255,6 @@ BOOL CWndMessenger::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 { 
 	if( nID == WIDC_ADD )
 	{
-//		if( g_WndMng.GetWndBase( APP_ADD_FRIEND ) == FALSE )
 		if( !g_WndMng.m_pWndAddFriend )
 		{
 			g_WndMng.m_pWndAddFriend = new CWndAddFriend;
@@ -275,9 +270,6 @@ BOOL CWndMessenger::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	else
 	if( nID == WIDC_FIND )
 	{
-//		SAFE_DELETE( g_WndMng.m_pWndMessengerSearch );
-//		g_WndMng.m_pWndMessengerSearch = new CWndMessengerSearch;
-//		g_WndMng.m_pWndMessengerSearch->Initialize( &g_WndMng, APP_MESSENGER_SEARCH );
 		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0027) ) );
 	}
 	else
@@ -313,7 +305,6 @@ BOOL CWndMessenger::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 void CWndMessenger::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
 	AdjustMinRect( &rectWnd, 16 * 11, 16 * 10 );
-//	AdjustMaxRect( &rectWnd, 16 * 12, 16 * 12 );
 	CWndNeuz::SetWndRect( rectWnd, bOnSize );
 }
 /*
@@ -858,7 +849,6 @@ void CWndInstantMsg::OnInitialUpdate()
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), rectRoot.bottom  - rectWindow.Height() );
 	Move( point );
-	//MoveParentCenter();
 } 
 // The window opens when this function is called for the first time.
 BOOL CWndInstantMsg::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
@@ -1038,7 +1028,6 @@ BOOL CWndMessage::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 void CWndMessage::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
 	AdjustMinRect( &rectWnd, 16 * 10, 16 * 10 );
-//	AdjustMaxRect( &rectWnd, 16 * 12, 16 * 12 );
 	CWndNeuz::SetWndRect( rectWnd, bOnSize );
 }
 void CWndMessage::OnSize( UINT nType, int cx, int cy ) \
@@ -1067,15 +1056,9 @@ void CWndMessage::OnSize( UINT nType, int cx, int cy ) \
 	rect.left = rect.right - 74;
 	rect.right -= 4;
 	rect.bottom -= 4;
-	//pWndSend->SetWndRect( rect );
 	pWndSend->Move( rect.TopLeft() );//rect.right + 4, rect.top );
 
-	//pAdd->Move( rect.left + 5, rect.bottom + 2 );
-	//pFind->Move( rect.left + 25, rect.bottom + 2 );
 	
-	//m_wndPlace.Move( CPoint( 0, 0 ) );
-	//m_wndZoomIn.Move( CPoint(0, cy - 32 ) );
-	//m_wndZoomOut.Move( CPoint(0, cy - 16 ) );
 	
 	CWndNeuz::OnSize( nType, cx, cy ); 
 } 
@@ -1103,7 +1086,6 @@ BOOL CWndMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					g_DPlay.SendChat( string );
 					pWndText->Empty();
 				}
-				//				pWndText->ResetString();
 			}
 			break;
 		case WIDC_SEND: // Body
@@ -1120,7 +1102,6 @@ BOOL CWndMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					
 					g_DPlay.SendChat( string );
 					pWndText->Empty();
-	//				pWndText->ResetString();
 				}
 			}
 			break;
@@ -1135,10 +1116,8 @@ void CWndMessage::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
 
 	if( !strcmp( lpszFrom, g_pPlayer->GetName() ) )
 		strMessage.Format( "#cffff0000%s%s :#nc\n  %s\n", lpszFrom, prj.GetText(TID_GAME_FROM3), lpszMessage );
-	//  	strMessage.Format( "#cffff0000%s's words:#nc\n  %s\n", lpszFrom, lpszMessage );
 	else
 		strMessage.Format( "#cff0000ff%s%s :#nc\n  %s\n", lpszFrom, prj.GetText(TID_GAME_FROM3), lpszMessage );
-	//  	strMessage.Format( "#cff0000ff%s's words:#nc\n  %s\n", lpszFrom, lpszMessage );
 	
 	pWndText->AddString( strMessage );
 	pWndText->m_wndScrollBar.SetMaxScrollPos();
@@ -1169,7 +1148,6 @@ void CWndMessageNote::OnInitialUpdate()
 { 
 	CWndNeuz::OnInitialUpdate(); 
 	// Code here
-//	m_pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	m_pEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	m_pEdit->AddWndStyle( EBS_WANTRETURN );//| WBS_VSCROLL  );
 	m_pEdit->SetNativeMode();

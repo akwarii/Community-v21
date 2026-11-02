@@ -14,13 +14,11 @@ typedef	FLPacketPrefix_PlayerID< FLPacket_CancelRegistedAck >	FLPacketWDB_Cancel
 
 typedef	FLPacketPrefix_PlayerID< FLPacket_BuyItemAck >			FLPacketWDB_BuyItemAck;
 typedef	FLPacketPrefix_PlayerID< FLPacket_SellItemNoti >		FLPacketWDB_SellItemNoti;
-//typedef	FLPacketPrefix_PlayerID< FLPacket_CollectSaleGoldReq >	FLPacketWDB_CollectSaleGoldReq;		//szPlayerName
 typedef	FLPacketPrefix_PlayerIDAndName< FLPacket_CollectSaleGoldReq >	FLPacketWDB_CollectSaleGoldReq;
 typedef	FLPacketPrefix_PlayerID< FLPacket_CollectSaleGoldAck >	FLPacketWDB_CollectSaleGoldAck;
 
 typedef	FLPacketPrefix_PlayerID< FLPacket_SearchReq >			FLPacketWDB_SearchReq;
 typedef	FLPacketPrefix_PlayerID< FLPacket_SearchAck >			FLPacketWDB_SearchAck;
-//typedef	FLPacketPrefix_PlayerID< FLPacket_SaleGoldInfoListReq >	FLPacketWDB_SaleGoldInfoListReq;	//szPlayerName
 typedef	FLPacketPrefix_PlayerIDAndName< FLPacket_SaleGoldInfoListReq >	FLPacketWDB_SaleGoldInfoListReq;
 typedef	FLPacketPrefix_PlayerID< FLPacket_SaleGoldInfoListAck >	FLPacketWDB_SaleGoldInfoListAck;
 
@@ -214,7 +212,6 @@ public:
 
 	//Itemlog info
 	DWORD					m_dwWorldID;
-//	int						m_nGold;
 };
 
 struct FLPacketWDB_RegistAck : public FLPacket

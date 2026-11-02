@@ -110,17 +110,11 @@ void LogPerformance( DWORD dwCurTick )
 	if( dwElapsed > 1000 )
 	{
 //#ifdef _DEBUG
-		//static int nHour = 0;
-		//if( nHour != g_GameTimer.m_nHour )
-		//{
 
 		//	//OutputDebugStr( str );
 		//	
-		//}
 		//TCHAR str[ 1024 ];
 		////nHour	= g_GameTimer.m_nHour;
-		//FLSPrintf( str, _countof( str ), _T("gametime : %04d %02d:%02d:%02d	\r\n"), g_GameTimer.m_nDay, g_GameTimer.m_nHour, g_GameTimer.m_nMin, g_GameTimer.m_nSec );
-		//SetLogInfo( LOGTYPE_CCU, str );
 //#else
 		SetLogInfo( LOGTYPE_CCU, "CCU:%d", g_xWSUserManager->GetCount() );
 //#endif //_DEBUG
@@ -187,8 +181,6 @@ BOOL CRunObject::Init( void )
 		return FALSE;
 	}
 
-// 	if ( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) )
-// 		g_dpDBClient.SendQueryGuildBank( g_uKey );
 	if( g_eLocal.GetState( EVE_WORMON ) )
 		g_dpDBClient.SendQueryGuildQuest();
 
@@ -298,7 +290,6 @@ void CRunObject::Run( void )
 			if( timeoutRespawn.TimeoutReset( g_tmCurrent ) )
 			{
 				u_long uRespawned = g_WorldMng.Respawn();
-//				if( uRespawned > 0 )
 					SetLogInfo( LOGTYPE_RESPAWN, "Respawn:%d Object:%d", uRespawned, g_WorldMng.GetObjCount() );
 			}
 
@@ -343,7 +334,6 @@ void CRunObject::Run( void )
 				if( g_eLocal.GetState( EVE_GUILDWAR ) )
 					g_GuildWarMng.Process();
 
-//				g_PartyMng.PartyMapInfo();
 
 				// Random event monster, ticks once per second
 				CRangdaController::Instance()->OnTimer();
@@ -367,7 +357,6 @@ void CRunObject::Run( void )
 #endif	// __EVENT_0117
 
 			//neodeath alarm
-			//DATETIME_ALARMCLOCK().Update( DATE_TIMER().GetCurrentTime() );
 			PERIOD_REPETITION_ALARM_MNG().Update();
 
 //			//Cooperative donation
@@ -383,7 +372,6 @@ void CRunObject::Run( void )
 			g_PartyMng.PartyMapInfo();
 
 
-			//if( _GetContentState( CT_SHUTDOWN_RULE ) == CS_VER1 )
 			if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
 				FLShutdownRule_Mng::GetInstance().TryShutdown();
 		}

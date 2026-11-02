@@ -1342,7 +1342,6 @@ bool	FLItemUpgradeGeneral::CanUpgradeItemCard( FLWSUser* pUser, const FLPacketIt
 		// The client already handled items that can be raised, so return without any other message.
 		if( pProtectionItem->m_dwItemId != ITEM_INDEX( 24843, II_SYS_SYS_SCR_SMELPROT5 ) )
 		{
-			//pUser->AddDefinedText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT10 );
 			return false;
 		}
 	}
@@ -1353,7 +1352,6 @@ bool	FLItemUpgradeGeneral::CanUpgradeItemCard( FLWSUser* pUser, const FLPacketIt
 	const T_CARD_COMBINE_DATA* pCombineCardData = GetCardCombineData( pMainProp, m_vecCardCombineData );
 	if( pCombineCardData == NULL )
 	{
-		//pUser->AddDefinedText( TID_MMI_TWOHANDEDWEAPONMERGE_ERRORTEXT03 );
 		// The message needs to be changed.
 		return false;
 	}
@@ -1774,7 +1772,6 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemRandomOptionGenerateRetry( FLWSUser* pU
 		g_DPSrvr.PutItemLog( pUser, "u", "AWAKE_RETRY_MATERIAL", pMaterialItem );
 		pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
 
-//		pUser->AddDefinedText( TID_GAME_AWAKENING_SUCCESS );
 
 		dwResult = FSC_ITEMUPGRADE_UPGRADE_SUCCESS;
 	}
@@ -2012,7 +2009,6 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemCard( FLWSUser* pUser, const FLPacketIt
 	{
 		
 		FLItemElem CreateItem;
-		//CreateItem	= *pMainItem;
 		CreateItem.m_dwItemId = pMainItem->GetProp()->dwReferTarget1;
 		CreateItem.m_nItemNum = 1;
 		CreateItem.SetSerialNumber();
@@ -2031,7 +2027,6 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemCard( FLWSUser* pUser, const FLPacketIt
 		else
 		{
 			FLStrcpy( szComment, _countof( szComment ), _T( "CARD_COMBINE_CRATE_FAIL" ) );
-			//pUser->AddDefinedText( TID_MMI_CARDUPGRADE_SUCCESSTEXT02 );
 			dwResult = FSC_ITEMUPGRADE_UPGRADE_FAIL;
 		}
 		g_DPSrvr.PutItemLog( pUser, "O", szComment, pMainItem );

@@ -296,7 +296,6 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 	// Horizontal movement
 	//case OBJSTA_LEFT:
 	//case OBJSTA_RIGHT:
-	//	break;
 	// In sitting motion.
 	case OBJSTA_SIT:
 		if( pMover->m_dwMotion == MTI_SIT )		// Sitting down
@@ -408,66 +407,18 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 	case OBJSTA_LTURN:
 		if( IsActAttack() )		break;
 		pMover->AddAngle( 4 );
-//		{
-//			if( pMover->m_dwFlag & MVRF_NOMOVE )	
-//				break;		// If movement is prohibited, just return.
 ////sun: 10th Succession system	Neuz, World, Trans
-//			if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)	break;
 //
-//			FLOAT fT = pMover->GetAngle();
-//			FLOAT fT2 = g_Neuz.m_camera.m_fRotx;
 //
-//			if(fT2>180.0f)
-//			{
-//				fT2 = 180.0f - (fT2-180.0f);
-//			}
-//			else
-//			{
-//				fT2 = 180.0f + (180.0f-fT2);
-//			}
 //			//FLOAT fT2 = pMover->GetAngle() - g_Neuz.m_camera.m_fRotx;
 //			//fT = pMover->GetAngle() + fT2;
-//			fT += 90.0f;
-//			if( fT > 360.0f )
-//				fT -= 360.0f;
-//			pMover->SetAngle( fT2 );
 //
-//			fT = D3DXToRadian(fT2);
 //
-//			if( IsStateFlag( OBJSTAF_WALK ) )		// Walking mode
-//			{				
-//				m_vDelta.x	= sinf( fT ) * (fSpeed/4.0f);
-//				m_vDelta.z	= -cos( fT ) * (fSpeed/4.0f);
 //
-//				if( GetState() != OBJSTA_LMOVE )	break;		// Motion only plays while moving forward
-//				if( IsStateFlag( OBJSTAF_COMBAT ) )	// Combat mode
-//					pMover->SetMotion( MTI_WALK );		// Walk in combat mode
-//				else
-//					pMover->SetMotion( MTI_WALK );		// Just walk
-//			}
-//			else
-//			{
-//				if( pMover->m_dwTypeFlag & OBJTYPE_FLYING )
-//				{
-//					FLOAT fAngXZ = pMover->GetAngle();
-//					FLOAT fAngH  = pMover->GetAngleX();
-//					AngleToVector( &m_vDelta, fAngXZ, -fAngH, fSpeed );
-//				}
-//				else
-//				{
-//					m_vDelta.x = sinf(fT) * fSpeed;
-//					m_vDelta.z = -cosf(fT) * fSpeed;
-//				}
 //
 //				//if( GetState() != OBJSTA_LMOVE )	break;		// Motion only plays while moving forward
-//				pMover->SetMotion( MTI_RUN );
-//			}
 //#ifdef __CLIENT		
-//			if( pMover->IsNPC() )
-//				if( pModel->IsAttrHit() )
-//					GetWorld()->m_pCamera->SetQuake( 15 );
 //#endif // CLIENT
-//		}
 		
 
 		
@@ -542,15 +493,12 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 
 	// Jump - land
 	case OBJSTA_SJUMP4:
-		//if( pMover->m_dwFlag & MVRF_NOMOVE )	break;		// If movement is prohibited, just return.
 		ResetState( OBJSTA_JUMP_ALL );
 		if( pModel->IsEndFrame() || ( GetState() & OBJSTA_DMG_ALL ) )	// If the landing motion is finished or it was taking damage, release the landing state and finish.
 		{
 			ResetState( OBJSTA_JUMP_ALL );
 #ifdef __CLIENT
 			// OnActLanding() moved from // chipi_2012/09/12
-			//if( pMover->IsActiveMover() )
-			//	g_DPlay.SendPlayerBehavior();
 #endif // __CLIENT
 			break;
 		}
@@ -707,7 +655,6 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 	case OBJSTA_DISAPPEAR:	// Disappearing state
 #ifndef __CLIENT
 		if( m_nCount > FRAME_PER_SEC )	// Disappears after 1 second
-//		if( m_nCount++ > SEC1 )
 		{
 			pMover->Delete();
 		}
@@ -839,13 +786,11 @@ void	CActionMover::ProcessStateMagicCasting( DWORD dwState, int /*nParam*/ )
 		if( pModel->IsEndFrame() )	// If the animation has ended, next.
 		{
 			pMover->SetMotion( pMover->m_dwMotion + 1, ANILOOP_LOOP, MOP_SWDFORCE | MOP_NO_TRANS | MOP_FIXED );		// To the next motion
-//			m_nCount = 0;
 			SetState( OBJSTA_ATK_ALL, OBJSTA_ATK_CASTING2 );
 		}
 	} 
 	else if( dwState == OBJSTA_ATK_CASTING2 )	// In cast time delay
 	{
-//		if( ++m_nCount >= m_nCastingTime )
 		if( m_nCount >= ( m_nCastingTime ) )
 		{
 			int dwMotion = pMover->m_dwMotion + 1;
@@ -975,13 +920,6 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 						{
 							
 							pMover->DoAttackMelee( pHitObj, dwNextMsg, 0 );
-							//int nError	= SendActMsg( dwNextMsg, m_objidHit, MAKELONG( 0, 0 ), MAKELONG( 0, 0 ) );
-							//if( nError > 0 )	
-							//{
-// 								PT_ITEM_SPEC pHandItemProp		= pMover->GetActiveHandItemProp();
-// 								FLOAT fVal	= pHandItemProp? pHandItemProp->fAttackSpeed: 0.0F;
-							//	g_DPlay.SendMeleeAttack ( dwNextMsg, m_objidHit, MAKELONG( 0, 0 ), MAKELONG( 0, (WORD)nError )/*, fVal*/ );
-							//}
 							
 						}
 						else
@@ -1169,11 +1107,6 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 		// When the pose count ends, start being pushed back
 		// 2006.09.16 raiders blocked. Reason: m_fAccAng of CActionMover is an unused variable
 			--pModel->m_nPause; 
-//			if( --pModel->m_nPause == 0 )		
-//			{
-//				if( pHitObj )
-//					pHitObj->m_pActMover->m_fAccAng = pMover->GetAngle();				// Pushed in the direction the attacker is facing
-//			}
 		// Pause > 0 
 		}
 		else

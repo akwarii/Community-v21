@@ -49,8 +49,6 @@ BOOL CRainbowNPCInformationPack::LoadScript( const CString& strFileName )
 
 			D3DXIMAGE_INFO imageInfo;
 
-// 			if( bMultiLanguage == TRUE )
-// 			{
 // 				LoadTextureFromRes( 
 // 					D3DDEVICE, 
 // 					MakePath( _T( DIR_THEME ), g_xFlyffConfig->GetMainLanguage(), strTexturePackFileName ), 
@@ -66,9 +64,6 @@ BOOL CRainbowNPCInformationPack::LoadScript( const CString& strFileName )
 // 					&imageInfo, 
 // 					NULL, 
 // 					&m_pTexture );
-// 			}
-// 			else
-// 			{
 				LoadTextureFromRes( 
 					D3DDEVICE, 
 					MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexturePackFileName ), 
@@ -84,7 +79,6 @@ BOOL CRainbowNPCInformationPack::LoadScript( const CString& strFileName )
 					&imageInfo, 
 					NULL, 
 					&m_pTexture );
-// 			}
 
 			m_size.cx = imageInfo.Width;
 			m_size.cy = imageInfo.Height;

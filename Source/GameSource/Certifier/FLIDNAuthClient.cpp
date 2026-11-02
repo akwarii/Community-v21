@@ -84,7 +84,6 @@ void	FLIDNAuthClient::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize
 {
 	DWORD dwType = T_IDN_AUTH_MESSAGE_HEADER::GetType( lpMsg, dwMsgSize );
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dwType );
-	//	FLASSERT( pfn );
 	if( pfn )
 	{
 		CAr ar( lpMsg, dwMsgSize );

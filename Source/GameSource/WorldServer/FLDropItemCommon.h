@@ -68,7 +68,6 @@ public:
 	DropItemVec				m_vecDropItem;
 
 	DWORD					m_dwMainProb;
-	//BOOL					m_bQuestSet;
 	E_DROP_SET_KIND			m_eSetKind;
 	std::string				m_strMainProbName;
 };
@@ -78,15 +77,12 @@ public:
 class FLDoDrop
 {
 //public:
-//	static void				Drop( CMover & kMonster, FLWSUser & kAttacker );
 
 //private:
 public:
-	//static float			GetItemDropRateFactor( CMover & kMonster, FLWSUser & kAttacker, const BOOL bQuest );
 	static float			GetItemDropRateFactor( CMover * pMonster, FLWSUser & kAttacker, const FLDropSet::E_DROP_SET_KIND eSetKind );
 
 	static int				GetAdditinalLoopCount( FLWSUser & kAttacker );
-	//static float			GetItemDropRateFactor( FLWSUser & kAttacker, const BOOL bQuest );
 
 	static float			GetGoldDropRateFactor( CMover & kMonster, FLWSUser & kAttacker );
 	static void				DropItem( CMover & kMonster, FLWSUser & kAttacker, const DWORD dwOwnerPlayerID, const DWORD dwItemID, const int nItemCount );

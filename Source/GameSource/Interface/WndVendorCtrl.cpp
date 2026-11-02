@@ -235,8 +235,6 @@ BOOL CWndVendorCtrl::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	CPoint pt( 3, 3 );
 	if( pShortcut->m_dwType == ITYPE_ITEM && pShortcut->m_dwData == 0 )
 	{
-		//		CWndBase* pParent	= (CWndBase*)GetParentWnd();
-		//		pParent->OnChildNotify( WIN_ITEMDROP, m_nIdWnd, (LRESULT*)pShortcut );
 		return TRUE;
 	}
 	else
@@ -376,7 +374,6 @@ void CWndVendorCtrl::OnLButtonDblClk( UINT nFlags, CPoint point )
 			SAFE_DELETE( pWndVendor->m_pWndVendorBuy );
 			pWndVendor->m_pWndVendorBuy		= new CWndVendorBuy( pItemBase, nItem );
 			pWndVendor->m_pWndVendorBuy->Initialize( pWndVendor, APP_VENDOR_BUY );
-//			pParent->OnChildNotify( WIN_DBLCLK, m_nIdWnd, (LRESULT*)m_pFocusItem );
 		}
 	}
 }
@@ -395,7 +392,6 @@ void CWndVendorCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
 	m_rectWindow	= rectWnd;
 	m_rectClient	= m_rectWindow;
-//	m_rectClient.DeflateRect( 3, 3 );
 
 	if( bOnSize )
 		OnSize( 0, m_rectClient.Width(), m_rectClient.Height() );

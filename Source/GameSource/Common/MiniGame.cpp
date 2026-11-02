@@ -81,9 +81,6 @@ int CMiniGame::Result_Kawibawibo( FLWSUser* pUser )
 		if( pUser->m_nKawibawiboState != KAWIBAWIBO_DRAW && pUser->m_nKawibawiboState != KAWIBAWIBO_WIN )
 		{
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "+";
-			//aLogItem.SendName = pUser->GetName();
-			//aLogItem.RecvName = "KAWIBAWIBO_USE_ITEM";
 
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
@@ -101,9 +98,6 @@ int CMiniGame::Result_Kawibawibo( FLWSUser* pUser )
 		{
 			pUser->m_nKawibawiboWin = 0;
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "+";
-			//aLogItem.SendName = pUser->GetName();
-			//aLogItem.RecvName = "KAWIBAWIBO_LOST";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "KAWIBAWIBO_LOST" );
@@ -120,9 +114,6 @@ int CMiniGame::Result_Kawibawibo( FLWSUser* pUser )
 		if( (DWORD)( nRandom ) < Kawibawibo.dwDraw )	// Draw
 		{
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "+";
-			//aLogItem.SendName = pUser->GetName();
-			//aLogItem.RecvName = "KAWIBAWIBO_DRAW";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ),  "KAWIBAWIBO_DRAW" );
@@ -138,9 +129,6 @@ int CMiniGame::Result_Kawibawibo( FLWSUser* pUser )
 		{
 			pUser->m_nKawibawiboWin = 0;
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "+";
-			//aLogItem.SendName = pUser->GetName();
-			//aLogItem.RecvName = "KAWIBAWIBO_LOST";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "KAWIBAWIBO_LOST" );
@@ -154,9 +142,6 @@ int CMiniGame::Result_Kawibawibo( FLWSUser* pUser )
 		// When won
 		++pUser->m_nKawibawiboWin;
 		LogItemInfo aLogItem;
-		//aLogItem.Action = "+";
-		//aLogItem.SendName = pUser->GetName();
-		//aLogItem.RecvName = "KAWIBAWIBO_WIN";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "KAWIBAWIBO_WIN" );
@@ -197,19 +182,15 @@ BOOL CMiniGame::ResultItem_Kawibawibo( FLWSUser* pUser )
 
 		if( pUser->CreateItem( &itemElem ) )
 		{
-			//aLogItem.RecvName = "KAWIBAWIBO_PRIZE";
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "KAWIBAWIBO_PRIZE" );
 			pUser->AddKawibawiboResult( KAWIBAWIBO_GETITEM, aLogItem.Gold_1, Kawibawibo.dwItemId, Kawibawibo.nItemCount );		
 		}
 		else
 		{
-			//aLogItem.RecvName = "KAWIBAWIBO_PRIZE_POST";
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "KAWIBAWIBO_PRIZE_POST" );
 			g_dpDBClient.SendQueryPostMail( pUser->m_idPlayer, 0, itemElem, 0, itemElem.GetProp()->szName, (char*)GETTEXT( TID_MMI_KAWIBAWIBO ) );
 			pUser->AddDefinedText( TID_GAME_MINIGAME_ITEM_POST, "" );
 		}
-		//aLogItem.Action = "+";
-		//aLogItem.SendName = pUser->GetName();
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 		aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
@@ -242,9 +223,6 @@ BOOL CMiniGame::Result_Reassemble( FLWSUser* pUser, OBJID* objItemId, int nCount
 	for( int i=0; i<nCount ; ++i )
 	{
 		LogItemInfo aLogItem;
-		//aLogItem.Action = "+";
-		//aLogItem.SendName = pUser->GetName();
-		//aLogItem.RecvName = "REASSEMBLE_USE";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "REASSEMBLE_USE" );
@@ -274,19 +252,15 @@ BOOL CMiniGame::ResultItem_Reassemble( FLWSUser* pUser )
 	LogItemInfo aLogItem;
 	if( pUser->CreateItem( &itemElem ) )
 	{
-//		aLogItem.RecvName = "REASSEMBLE_PRIZE";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "REASSEMBLE_PRIZE" );
 		pUser->AddReassembleResult( ItemGame.dwItemId, ItemGame.nItemCount );
 	}
 	else
 	{
-//		aLogItem.RecvName = "REASSEMBLE_PRIZE_POST";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "REASSEMBLE_PRIZE_POST" );
 		g_dpDBClient.SendQueryPostMail( pUser->m_idPlayer, 0, itemElem, 0, itemElem.GetProp()->szName, (char*)GETTEXT( TID_MMI_REASSEMBLE ) );
 		pUser->AddDefinedText( TID_GAME_MINIGAME_ITEM_POST, "" );
 	}
-	//aLogItem.Action = "+";
-	//aLogItem.SendName = pUser->GetName();
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
@@ -315,7 +289,6 @@ CMiniGame::__ITEMGAME CMiniGame::GetReassembleRandomItem()
 int CMiniGame::Result_Alphabet( FLWSUser* pUser, OBJID* objItemId, int nCount, int nQuestionID )
 {
 	// Check Penya..
-//	if( pUser->GetGold() < m_nPayPenya )
 	if( pUser->CheckUserGold( m_nPayPenya, false ) == false )
 	{
 		return ALPHABET_NOTENOUGH_MONEY;
@@ -351,17 +324,13 @@ int CMiniGame::Result_Alphabet( FLWSUser* pUser, OBJID* objItemId, int nCount, i
 	}
 
 	pUser->AddGold( -m_nPayPenya );	// Pay Penya
-	//g_DPSrvr.PutPenyaLog( pUser, "+", "ALPHABET_USE", m_nPayPenya );
 	// Delete the used alphabet items
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "+";
-	//aLogItem.SendName = pUser->GetName();
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 
 	char szTemp[32] = {0,};
 	FLSPrintf( szTemp, _countof( szTemp ), "ALPHABET_USE_%s", strWord );
-	//aLogItem.RecvName = szTemp;
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), szTemp );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
 	aLogItem.Gold = pUser->GetGold() + m_nPayPenya;
@@ -447,20 +416,16 @@ BOOL CMiniGame::ResultItem_Alphabet( FLWSUser* pUser, int nNum )
 	LogItemInfo aLogItem;
 	if( pUser->CreateItem( &itemElem ) )
 	{
-		//aLogItem.RecvName = "ALPABET_PRIZE";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ALPABET_PRIZE" );
 		pUser->AddDefinedText( TID_GAME_REAPITEM, "\"%s\"", pItemProp->szName );
 		pUser->AddAlphabetResult( nNum, ItemGame.dwItemId, ItemGame.nItemCount );
 	}
 	else
 	{
-		//aLogItem.RecvName = "ALPABET_PRIZE_POST";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ALPABET_PRIZE_POST" );
 		g_dpDBClient.SendQueryPostMail( pUser->m_idPlayer, 0, itemElem, 0, itemElem.GetProp()->szName, (char*)GETTEXT( TID_MMI_FINDWORD ) );
 		pUser->AddDefinedText( TID_GAME_MINIGAME_ITEM_POST, "" );
 	}
-	//aLogItem.Action = "+";
-	//aLogItem.SendName = pUser->GetName();
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
@@ -493,11 +458,8 @@ void CMiniGame::DestroyWnd_FiveSystem( FLWSUser* pUser )
 	if( nPenya <= 0 )
 		return;
 	
-// 	int nTotal = pUser->GetGold() + nPenya;
-// 	if( nTotal < 0 )		// overflow?
 	if( pUser->CheckUserGold( nPenya, true ) == false )
 	{
-		//aLogItem.RecvName = "FIVESYSTEM_CANCEL_POST";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "FIVESYSTEM_CANCEL_POST" );
 		FLItemElem ItemElem;
 		g_dpDBClient.SendQueryPostMail( pUser->m_idPlayer, 0, ItemElem, nPenya, (char*)GETTEXT( TID_GAME_SELLING_COST_0 ), (char*)GETTEXT( TID_MMI_FIVESYSTEM ) );
@@ -505,19 +467,15 @@ void CMiniGame::DestroyWnd_FiveSystem( FLWSUser* pUser )
 	}
 	else
 	{
-		//aLogItem.RecvName = "FIVESYSTEM_CANCEL";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "FIVESYSTEM_CANCEL" );
 		pUser->AddGold( nPenya );
 	}
 
-	//aLogItem.Action = "+";
-	//aLogItem.SendName = pUser->GetName();
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
 	aLogItem.Gold = pUser->GetGold() - nPenya;
 	aLogItem.Gold2 = pUser->GetGold();
-	//aLogItem.ItemName = "SEED";
 	FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 	aLogItem.kLogItem.nQuantity = nPenya;
 	g_DPSrvr.OnLogItem( aLogItem );	
@@ -545,19 +503,15 @@ int CMiniGame::Bet_FiveSystem( FLWSUser* pUser, int nBetNum, int nBetPenya )
 		return FIVESYSTEM_NOTENOUGH;
 
 	LogItemInfo aLogItem;
-//	aLogItem.RecvName = "FIVESYSTEM_USE";
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "FIVESYSTEM_USE" );
 	BOOL bAddGold = TRUE;
 	if( 0 < pUser->m_nBetFiveSystem[nBetNum] - nBetPenya )		// Refund amount for betting less than before
 	{
-// 		int nTotal = pUser->GetGold() + pUser->m_nBetFiveSystem[nBetNum] - nBetPenya;
-// 		if( nTotal < 0 )		// overflow?
 		if( pUser->CheckUserGold( pUser->m_nBetFiveSystem[nBetNum] - nBetPenya, true ) == false )
 		{
 			FLItemElem ItemElem;
 			g_dpDBClient.SendQueryPostMail( pUser->m_idPlayer, 0, ItemElem, pUser->m_nBetFiveSystem[nBetNum] - nBetPenya, (char*)GETTEXT( TID_GAME_SELLING_COST_0 ), (char*)GETTEXT( TID_MMI_FIVESYSTEM ) );
 			pUser->AddDefinedText( TID_GAME_MINIGAME_PENYA_POST, "" );
-			//aLogItem.RecvName = "FIVESYSTEM_USE_POST";
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "FIVESYSTEM_USE_POST" );
 			bAddGold = FALSE;
 		}
@@ -566,15 +520,12 @@ int CMiniGame::Bet_FiveSystem( FLWSUser* pUser, int nBetNum, int nBetPenya )
 	if( bAddGold )
 		pUser->AddGold( pUser->m_nBetFiveSystem[nBetNum] - nBetPenya );
 
-	//aLogItem.Action = "+";
-	//aLogItem.SendName = pUser->GetName();
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
 	aLogItem.Gold = pUser->GetGold() - ( pUser->m_nBetFiveSystem[nBetNum] - nBetPenya );
 	aLogItem.Gold2 = pUser->GetGold();
-	//aLogItem.ItemName = "SEED";
 	FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 	aLogItem.kLogItem.nQuantity = pUser->m_nBetFiveSystem[nBetNum] - nBetPenya;
 	g_DPSrvr.OnLogItem( aLogItem );
@@ -634,30 +585,23 @@ BOOL CMiniGame::ResultPenya_FiveSystem( FLWSUser* pUser, int nResult )
 		pUser->m_nBetFiveSystem[i] = 0;
 
 	LogItemInfo aLogItem;
-	//aLogItem.RecvName = "FIVESYSTEM_PRIZE";
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "FIVESYSTEM_PRIZE" );
 
-// 	int nTotal = pUser->GetGold() + SetPenya;
-// 	if( nTotal < 0 )		// overflow?
 	if( pUser->CheckUserGold( SetPenya, true ) == false )
 	{
 		FLItemElem ItemElem;
 		g_dpDBClient.SendQueryPostMail( pUser->m_idPlayer, 0, ItemElem, SetPenya, (char*)GETTEXT( TID_GAME_SELLING_COST_0 ), (char*)GETTEXT( TID_MMI_FIVESYSTEM ) );
 		pUser->AddDefinedText( TID_GAME_MINIGAME_PENYA_POST, "" );
-		//aLogItem.RecvName = "FIVESYSTEM_PRIZE_POST";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "FIVESYSTEM_PRIZE_POST" );
 	}
 	else
 		pUser->AddGold( SetPenya );
 
-	//aLogItem.Action = "+";
-	//aLogItem.SendName = pUser->GetName();
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "+" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
 	aLogItem.Gold = pUser->GetGold() - SetPenya;
 	aLogItem.Gold2 = pUser->GetGold();
-	//aLogItem.ItemName = "SEED";
 	FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 	aLogItem.kLogItem.nQuantity = SetPenya;
 	g_DPSrvr.OnLogItem( aLogItem );
@@ -799,7 +743,6 @@ BOOL CMiniGame::Load_KawiBawiBo()
 			KawiBawiBo.nItemCount = s.GetNumber();
 
 			m_mapKawiBawiBo.insert(std::make_pair( nWinCount, KawiBawiBo) );
-//			m_mapKawiBawiBo.insert( std::map<int, __KAWIBAWIBO>::value_type( nWinCount, KawiBawiBo ) );
 
 			if( nMaxWin < nWinCount )
 				nMaxWin = nWinCount;

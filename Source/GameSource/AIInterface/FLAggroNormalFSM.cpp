@@ -176,7 +176,6 @@ FLAggroNormalFSM::sendAIMsg( const DWORD dwMessage, const DWORD dwParam1, const 
 }
 
 //void FLAggroNormalFSM::SetManualTarget( const OBJID objid )
-//{
 //	//if( GetAggroMng() == NULL )
 //	//	return;
 //
@@ -185,7 +184,6 @@ FLAggroNormalFSM::sendAIMsg( const DWORD dwMessage, const DWORD dwParam1, const 
 //	//GetAggroMng()->SumAggro( GetMover(), objid, std::numeric_limits< UINT64 >::max() );
 //
 //	//ChangeState( m_RageState );
-//}
 //--------------------------------------------------------------------------------------------------------//
 
 void FLAggroNormalFSM::FLIdleState::OnEnter( FLAggroNormalFSM & FSM )
@@ -248,7 +246,6 @@ void FLAggroNormalFSM::FLIdleState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 			if( IsValidObj( pLeader ) == TRUE && pLeader->IsLive() )		
 			{
 				//Receive instructions from the leader.
-				//FSM.m_LeaderBehavior.SetSubMonsterPos( FSM.GetMover() );	//Adjust subordinates
 			}
 			else	//Own patrol
 			{

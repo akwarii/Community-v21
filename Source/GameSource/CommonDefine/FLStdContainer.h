@@ -8,14 +8,10 @@
 
 //template < class _Ty, template < typename > class _Deleter, class _Ax = std::allocator< _Ty> >
 //class FLVector : public std::vector< _Ty, _Ax >
-//{
 //public:
 //	FLVector() {}
 //	virtual ~FLVector() 
-//	{ 
 //		_Deleter< std::vector< _Ty, _Ax > >() ( *this ); 
-//	}
-//};
 
 
 #include <boost/static_assert.hpp>
@@ -101,15 +97,9 @@ class FLMap_DeleteSecond : public FLMap< _Kty, _Ty, AssDeleter< std::map< _Kty, 
 
 //template <typename T>      // template paramter (data type parameter)
 //inline bool less_fun( const T & a, const T & b )
-//{
-//	return a < b;
-//}
 //
 //template <typename T>      // template paramter (data type parameter)
 //inline bool greater_fun( const T & a, const T & b )
-//{
-//	return a > b;
-//}
 
 
 #endif //__FLSTDCONTAINER_H__

@@ -285,21 +285,8 @@ void CGuildMember::Serialize( CAr & ar )
 
 CGuildMember & CGuildMember::operator = ( CGuildMember & source )
 {
-//	m_nGiveGold	= source.m_nGiveGold;
-//	m_dwGivePxpCount	= source.m_dwGivePxpCount;
-//	m_dwSex	= source.m_dwSex;
 	m_idPlayer	= source.m_idPlayer;
-//	m_idSelectedVote	= source.m_idSelectedVote;
-//	m_nJob	= source.m_nJob;
-//	m_nLevel	= source.m_nLevel;
-//	m_nLogin	= source.m_nLogin;
-//	m_nLose	= source.m_nLose;
 	m_nMemberLv	= source.m_nMemberLv;
-//	m_nMultiNo	= source.m_nMultiNo;
-//	m_nPay	= source.m_nPay;
-//	m_nSurrender	= source.m_nSurrender;
-//	m_nWin	= source.m_nWin;
-//	lstrcpy( m_szAlias, source.m_szAlias );
 	return *this;
 }
 
@@ -495,9 +482,6 @@ int CGuild::GetMaxMemberLvSize( int nMemberLv )
 
 int	CGuild::GetMaxMemberSize( void )
 {
-//	if( m_nLevel < 1 || m_nLevel > MAX_GUILD_LEVEL )
-//		return 0;
-//	return( CGuild::sm_anMaxMemberSize[m_nLevel-1] );
 	return (int)CGuildTable::GetInstance().GetMaxMemeber( m_nLevel );
 }
 
@@ -636,7 +620,6 @@ bool CGuild::ModifyVote( u_long idVote, BYTE cbOperation, BYTE cbExtra )
 	switch( cbOperation )
 	{
 	case REMOVE_VOTE:
-		//RemoveVote( idVote );
 		{
 		std::list <CGuildVote*>::iterator it = m_votes.begin();
 			for ( ; it != m_votes.end() ; ++it )
@@ -670,25 +653,9 @@ CGuildWar* CGuild::GetWar( void )
 
 CGuild & CGuild::operator = ( CGuild & source )
 {
-//	memcpy( m_adwPenya, source.m_adwPenya, sizeof(DWORD)*MAX_GM_LEVEL );
-//	memcpy( m_adwPower, source.m_adwPower, sizeof(DWORD)*MAX_GM_LEVEL );
-//	m_bActive	= source.m_bActive;
-//	m_bSendPay	= source.m_bSendPay;
-//	m_dwContributionPxp	= source.m_dwContributionPxp;
-//	m_dwFlag	= source.m_dwFlag;
-//	m_dwLogo	= source.m_dwLogo;
-//	m_idEnemyGuild	= source.m_idEnemyGuild;
 	m_idGuild	= source.m_idGuild;
 	m_idMaster	= source.m_idMaster;
-//	m_idWar	= source.m_idWar;
-//	m_nGoldGuild	= source.m_nGoldGuild;
-//	m_nLevel	= source.m_nLevel;
-//	m_nLose	= source.m_nLose;
-//	m_nSurrender	= source.m_nSurrender;
-//	m_nWin	= source.m_nWin;
-//	m_nWinPoint	= source.m_nWinPoint;
 	FLStrcpy( m_szGuild, _countof( m_szGuild ), source.m_szGuild );
-//	lstrcpy( m_szNotice, source.m_szNotice );
 	for( std::map<u_long, CGuildMember*>::iterator i = source.m_mapPMember.begin(); i != source.m_mapPMember.end(); ++ i )
 	{
 		CGuildMember* pMember	= new CGuildMember;
@@ -955,13 +922,6 @@ BOOL CGuild::RemoveQuest( int nQuestId )
 //#ifdef __WORLDSERVER
 //	FLWSUser* pUser;
 //	CGuildMember* pMember;
-//	for( std::map<u_long, CGuildMember*>::iterator i = m_mapPMember.begin(); i != m_mapPMember.end(); ++i )
-//	{
-//		pMember	= i->second;
-//		pUser	= (FLWSUser*)prj.GetUserByID( pMember->m_idPlayer );
-//		if( IsValidObj( pUser ) )
-//			pUser->AddRemoveGuildQuest( nQuestId );
-//	}
 //#endif	// __WORLDSERVER
 }
 
@@ -1094,7 +1054,6 @@ void CGuildMng::Process( void )
 {
 	CTime timeCurr	= CTime::GetCurrentTime();
 	int nHour = timeCurr.GetHour();
-//	int nMin = timeCurr.GetMinute();
 	if( m_bSendPay == FALSE && nHour == 21 )
 	{
 		m_bSendPay = TRUE;

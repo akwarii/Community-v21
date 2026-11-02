@@ -145,7 +145,6 @@ void CFLWndTeleporter_General::RenderTeleportationPosition( C2DRender* p2DRender
 				fRevisedTeleportationPositionTextureSizeRatio, 
 				fRevisedTeleportationPositionTextureSizeRatio );
 		}
-		//p2DRender->RenderRect(rectTeleportationPositionIcon,0xff000000);
 	}
 }
 //-------------------------------------------------------------------------------------------------

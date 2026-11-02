@@ -22,8 +22,6 @@ CTimer::CTimer( float fInterval, BOOL bFirstTimeOut)
 
 double CTimer::GetTime()
 {
-	//LARGE_INTEGER largeTime = { 0, 0 };
-	//QueryPerformanceCounter(&largeTime);
 #ifdef __GLOBAL_COUNT_0705
 	return (double)g_tmCurrent; //((double) largeTime.LowPart + (double) largeTime.HighPart * (double) 0xffffffffffffffff);
 #else // __GLOBAL_COUNT_0705 
@@ -113,7 +111,6 @@ int CGameTimer::GetSunPercent()
 	}
 	if( nResult < 0 ) nResult = 0;
 	if( nResult > 100 ) nResult = 100;
-//	if( nResult > 0 && nResult < 100 )
 //	;//FLTRACE_LOG( PROGRAM_NAME, _T( "sun %d" ), nResult );
 	return nResult;
 }
@@ -141,7 +138,6 @@ int CGameTimer::GetMoonPercent()
 	if( nResult < 0 ) nResult = 0;
 	if( nResult > 100 ) nResult = 100;
 	*/
-//	if( nResult > 0 && nResult < 100 )
 //	;//	FLTRACE_LOG( PROGRAM_NAME, _T( "Moon %d" ), nResult );
 	return nResult;
 }
@@ -156,68 +152,18 @@ int CGameTimer::GetMoonPercent()
 ////#define MULTIPLE 6
 //
 //CGameTimer::CGameTimer()
-//{
-//	m_nSec = 0;
-//	m_nMin = 0;
-//	m_nHour = 0;
-//	m_nDay = 0;
-//	m_dBeginTime = 0;
-//	m_dCurrentTime = 0;
-//	SetCurrentTime( 3, 15 );
-//	m_bFixed = FALSE;
-//}
 //CGameTimer::CGameTimer( double dCurrentime )
-//{
-//	m_nSec = 0;
-//	m_nMin = 0;
-//	m_nHour = 0;
-//	m_nDay = 0;
-//	m_dBeginTime = 0;
-//	m_dCurrentTime = 0;
-//	SetCurrentTime( dCurrentime );
-//	m_bFixed = FALSE;
-//}
 //CGameTimer::~CGameTimer()
-//{
-//}
 //void CGameTimer::SetCurrentTime( double dCurrentime ) 
-//{ 
-//	m_dCurrentTime = dCurrentime; 
-//    m_dBeginTime = (double)timeGetTime();
-//}
 //double CGameTimer::GetCurrentTime() 
-//{ 
-//	double dTime = (double)timeGetTime();
-//	return dTime - m_dBeginTime + m_dCurrentTime;
-//}
 //void CGameTimer::SetCurrentTime( int nDay, int nHour )
-//{
-//	int nSec = ( ( nDay * 24 ) + nHour ) * 60 * 60;
-//	SetCurrentTime( nSec * TIMESPEED ); 
 //
 //	//const int nSec = ( ( nDay * 24 ) + nHour ) * 60 * 60;
 //	//SetCurrentTime( nSec * 1000 );
-//}
 //
 //void CGameTimer::Compute()
-//{
-//	if( m_bFixed )
-//		return;
-//	long lCurTime = (long)( GetCurrentTime() );		
-//	int nSec, nMin, nHour, nDay;
-//	lCurTime /= TIMESPEED;
 //
-//	nSec    = lCurTime / 60;
-//	m_nSec  = lCurTime % 60;
-//	nMin    = nSec  / 60; // Divide by 60 seconds.
-//	m_nMin  = nSec  % 60; // Divide by 60 seconds.
-//	nHour   = nMin  / 24; // Divide by 24 hours.
-//	m_nHour = nMin  % 24; // Divide by 24 hours.
-//	nDay    = nHour / 30; // Divide by 30 days.
-//	m_nDay  = nHour % 30; // Divide by 30 days.
 //	
-//	m_nHour++; // 1 based
-//	m_nDay++; // 1 based
 //	//m_nHour = 19;	
 //
 //	//if( m_bFixed )
@@ -239,15 +185,8 @@ int CGameTimer::GetMoonPercent()
 //	//m_nHour++; // 1 based
 //	//m_nDay++; // 1 based
 //	////m_nHour = 19;	
-//}
 //
 //void CGameTimer::SetTime( int nDay, int nHour, int nMin, int nSec )
-//{
-//	m_nDay = nDay;
-//	m_nHour = nHour;
-//	m_nMin = nMin;
-//	m_nSec = nSec;
-//}
 //--------------------------------------------------------------------  Old code --------------------------------------------------------------------//
 
 #include "FLGameTimer.h"
@@ -272,8 +211,6 @@ CGameTimer::CGameTimer( double dCurrentime )
 	m_nMin = 0;
 	m_nHour = 0;
 	m_nDay = 0;
-//	m_dBeginTime = 0;
-//	m_dCurrentTime = 0;
 	SetCurrentTime( dCurrentime );
 	m_bFixed = FALSE;
 }
@@ -287,14 +224,11 @@ void CGameTimer::SetCurrentTime( double dCurrentime )
 	FLGameTimerCommon::FLGameTime tm;
 	GAME_TIMER().GameSecondToGameDateTime( tm, ( __int64 )( dCurrentime / 1000 ) );
 	GAME_TIMER().Initialize( tm );
-	//Compute();
 #ifdef _DEBUG
 	TCHAR str[ 1024 ];
 	FLSPrintf( str, _countof( str ), _T("set time : %04d %02I64u:%02I64u:%02I64u	\r\n"), tm.wAccumulatedDay, tm.time.hour, tm.time.minute, tm.time.second );
-	//OutputDebugStr( str );
 #endif //_DEBUG
 
-	//SetLogInfo( LOGTYPE_CCU, str );
 }
 
 double CGameTimer::GetCurrentTime() 
@@ -323,35 +257,12 @@ void CGameTimer::Compute()
 	//////////////////////////////////////////////////////////////////////////
 	
 
-	//const __int64 nnGameTick = ( __int64 )GetCurrentTime() * ( __int64 )TIME_MULTIPLE;
 
 	//FLGameTimerCommon::FLGameTime tm;
-	//GAME_TIMER().GameSecondToGameDateTime( tm, nnGameTick );
-	//m_nSec					= tm.time.second;
-	//m_nMin					= tm.time.minute;
-	//m_nHour					= tm.time.hour;
-	//m_nDay					= tm.wAccumulatedDay % 30;
 
-	//m_nHour++; // 1 based
-	//m_nDay++; // 1 based
 
-	//if( m_bFixed )
-	//	return;
-	//long lCurTime = (long)( GetCurrentTime() );		
-	//int nSec, nMin, nHour, nDay;
-	//lCurTime /= TIMESPEED;
 
-	//nSec    = lCurTime / 60;
-	//m_nSec  = lCurTime % 60;
-	//nMin    = nSec  / 60; // Divide by 60 seconds.
-	//m_nMin  = nSec  % 60; // Divide by 60 seconds.
-	//nHour   = nMin  / 24; // Divide by 24 hours.
-	//m_nHour = nMin  % 24; // Divide by 24 hours.
-	//nDay    = nHour / 30; // Divide by 30 days.
-	//m_nDay  = nHour % 30; // Divide by 30 days.
 
-	//m_nHour++; // 1 based
-	//m_nDay++; // 1 based
 }
 
 void CGameTimer::SetTime( int nDay, int nHour, int nMin, int nSec )
@@ -478,7 +389,6 @@ int		CDate :: GetDay( void )
 }
 int CDate::ComputeShade(int nMax)
 {
-//	int nVal;
 	int nResult = 0;
 	if(m_nHour >= 21 || m_nHour <= 4)
 		return nMax-1;
@@ -534,7 +444,6 @@ void CDate::Process()
 {
 	while(m_delay.Over())
 	{
-		//m_delay.Set(m_nDelay);//m_nDelay);
 		m_nSecond++;
 		if(m_nSecond >= 60)
 		{

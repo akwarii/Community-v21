@@ -187,7 +187,6 @@ void CWndNavigator::OnInitialUpdate()
 
 		// Optimal size 160 * 148
 		// This is D3DPOOL_DEFAULT, so do it in Restore!
-	//	m_kTexRenderTarget.CreateTexture( pd3dDevice, m_kSizeCircle.cx, m_kSizeCircle.cy, 1, D3DUSAGE_RENDERTARGET, D3DFMT_X8R8G8B8, D3DPOOL_DEFAULT );
 	}
 }  
 
@@ -658,7 +657,6 @@ void CWndNavigator::MakeVertexQuestEmoticon( C2DRender* p2DRender, const CPoint 
 			int nQuestEmoState( pMover->m_nQuestEmoticonIndex & 0xFF );
 			if( nQuestEmoState >= eState_Max )
 			{
-//				FLASSERT( NULL );
 				continue;
 			}
 
@@ -1018,14 +1016,12 @@ void CWndNavigator::RenderMark( C2DRender* p2DRender, CMover* Player )
 		point.x = (LONG)( ( rect.Width() / 2 ) - ( Pos.x + 2 ) );
 		point.y = (LONG)( ( rect.Height() / 2 ) - ( Pos.z + 2 ) );
 		
-		//m_texNavPos.MakeVertex(p2DRender, point, 1, &pVertices);
 		m_texNavPos.Render( p2DRender, point, m_iFrame, 255, 0.5f, 0.5f);
 
 		CRect rectHit( point.x - 8, point.y - 8, point.x + 8, point.y + 8);
 		CPoint ptMouse = GetMousePoint();
 		if( rectHit.PtInRect( ptMouse ) )
 		{
-//			CString toolTip("Mark : ");
 			CString toolTip		= prj.GetText( TID_GAME_NAV_MARK );
 			toolTip += Player->GetName( TRUE );
 			ClientToScreen( &ptMouse );
@@ -1058,14 +1054,12 @@ void CWndNavigator::RenderMarkAll( C2DRender* p2DRender , CMover * Player )
 			point.x = (LONG)( ( rect.Width() / 2 ) - ( Pos.x + 2 ) );
 			point.y = (LONG)( ( rect.Height() / 2 ) - ( Pos.z + 2 ) );
 			
-			//m_texNavPos.MakeVertex(p2DRender, point, 1, &pVertices);
 			m_texNavPos.Render( p2DRender, point, m_iFrame, 255, 0.5f, 0.5f);
 
 			CRect rectHit( point.x - 8, point.y - 8, point.x + 8, point.y + 8);
 			CPoint ptMouse = GetMousePoint();
 			if( rectHit.PtInRect( ptMouse ) )
 			{
-//				CString toolTip("Mark : ");
 				CString toolTip		= prj.GetText( TID_GAME_NAV_MARK );
 				toolTip += g_pPlayer->m_vOtherPoint.at( i ).Name.c_str();
 				ClientToScreen( &ptMouse );
@@ -1116,10 +1110,6 @@ void CWndNavigator::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 
 BOOL CWndNavigator::UpdateRenderTarget( )
 {
-	//CRect rectWnd = GetWndRect( );
-	//rectWnd.right = rectWnd.left + 256;
-	//rectWnd.bottom = rectWnd.top + 256;
-	//SetWndRect( rectWnd, TRUE );
 
 	//gmpbigsun: Render the result of combining the 4 minimaps onto the preset RenderTarget Texture.
 	//Later, at Draw time, the combined result is combined with the alpha map and drawn.
@@ -1133,8 +1123,6 @@ BOOL CWndNavigator::UpdateRenderTarget( )
 		return FALSE;
 
 //	SIZE size;
-//	size.cx = 256;
-//	size.cy = 256;
 
 	CRect rect = GetClientRect();
 	LPDIRECT3DDEVICE9 pd3dDevice = g_Neuz.m_pd3dDevice;
@@ -1250,14 +1238,11 @@ void CWndNavigator::ResizeMiniMap()
 BOOL CWndNavigator::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 {
 	CRect rect = GetWindowRect( TRUE );
-	//int nImageBlock = pLand->m_texMiniMap.m_size.cx;
 
 	CWndBase* pWndBase = (CWndBase*) pLResult;
 
 	if( pWndBase->m_pParentWnd == &m_wndMenuPlace )
 	{
-	//	g_WndMng.m_nObjectFilter = nID;
-		//m_wndMenuPlace.CheckMenuRadioItem( 0, 2, nID, TRUE );
 		int nState = !m_wndMenuPlace.GetMenuState( nID, 0 );
 		m_wndMenuPlace.CheckMenuItem( nID, nState );
 		SetFocus();
@@ -1439,8 +1424,6 @@ void CWndNavigator::SetWndRect( CRect rectWnd, BOOL bOnSize )
 
 	AdjustMinRect( &rectWnd, 16 * 6, 16 * 7 );
 	AdjustMaxRect( &rectWnd, 16 * 12, 16 * 13 );
-//	m_kSizeCircle.cx = rectWnd.Width();
-//	m_kSizeCircle.cy = rectWnd.Height();
 	CWndNeuz::SetWndRect( rectWnd, bOnSize );
 }
 void CWndNavigator::OnSize(UINT nType, int cx, int cy)
@@ -1562,7 +1545,6 @@ void CWndNavigator::OnLButtonDown(UINT nFlags, CPoint point)
 	
 	CObj* pObj;
 	CLandscape* pLand;
-//	CWorld* pWorld	= g_WorldMng();
 	CMover *pMover;
 	FOR_LAND( pWorld, pLand, pWorld->m_nVisibilityLand, FALSE )
 	{

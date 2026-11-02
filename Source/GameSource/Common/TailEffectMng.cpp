@@ -145,10 +145,8 @@ HRESULT CTailEffectBelt::FrameMove( void )
         pTail = *ppTail;
 		
         // Calculate new position
-//		pTail->m_fFade += 0.030f;
 		pTail->m_fFade += m_fFadeSpeed;
 		
-//		pTail->m_vPos;		// The tail's initial coordinates do not change.
 		
         if( pTail->m_fFade > 2.0f )
             pTail->m_fFade = 2.0F;
@@ -251,13 +249,10 @@ HRESULT CTailEffectBelt::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE );
 	
-//	pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_ONE );
-//	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ONE );
 	pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_SRCALPHA );
 	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING,  FALSE );
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE,  D3DCULL_NONE );
-//    pd3dDevice->SetRenderState( D3DRS_AMBIENT, 0xffffffff );
 
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
@@ -501,14 +496,10 @@ HRESULT CTailEffectModel::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			continue;
 			
 		m_pModel->SetEffect( 0, XE_NOBUMP );
-//		pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE);
-		//pd3dDevice->SetRenderState( D3DRS_ZENABLE, FALSE );
 		pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 		m_pModel->SetBlendFactor(m_vecTail[i].m_nFactor);
 		m_pModel->Render( pd3dDevice, &(m_vecTail[i].m_mWorld) );
 		pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
-//		pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE);
-		//pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 	}
 	
     return S_OK;
@@ -590,7 +581,6 @@ CTailEffect *CTailEffectMng::AddEffect( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR sz
 		else
 			m_TailEffects[ i ] = new CTailEffectModel;
 		
-		//if( m_TailEffects[ i ]->IsActive() == TRUE )	continue;
 
 		m_TailEffects[ i ]->Create( nType, fFadeSpeed );		// Allocate tail memory, and
 		m_TailEffects[ i ]->InitDeviceObjects( pd3dDevice, szFileName );	// read the texture, and

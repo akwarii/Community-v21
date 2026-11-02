@@ -33,11 +33,9 @@ public:
 	virtual void OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags);
 	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD dwWndId = 0 );
 	virtual BOOL Initialize( LPCTSTR lpszMessage, CWndBase* pWndParent, DWORD nType = MB_OK );
-	//BOOL Initialize(CString strMessage,UINT nType = MB_OK);
 
 	// message
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
-//	virtual BOOL OnCommand(UINT nID,DWORD dwMessage);
 
 	void	setCode( const UINT code )	{	m_code = code;	}
 	UINT	getCode() const	{	return m_code;	}
@@ -66,11 +64,9 @@ public:
 	virtual	void OnInitialUpdate();
 	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD dwWndId = 0 );
 	virtual BOOL Initialize( LPCTSTR lpszMessage, CWndBase* pWndParent, DWORD nType = MB_OK, BOOL bPostLogoutMsg = FALSE );
-	//BOOL Initialize(CString strMessage,UINT nType = MB_OK);
 	
 	// message
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
-	//	virtual BOOL OnCommand(UINT nID,DWORD dwMessage);
 };
 #define DECLARE_WNDMESSAGEBOX( class_name ) \
 	class class_name : public CWndMessageBox \

@@ -6,7 +6,6 @@
 #include <network/FLDPMng.h>
 #include <MsgHdr.h>
 
-//class CAccount;
 class CDPLoginSrvr : public CDPMng
 {
 public:
@@ -18,7 +17,6 @@ public:
 	virtual void	SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID idFrom );
 	virtual void	UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID idFrom );
 
-//	void	SendPlayerList( CAccount* pAccount, DPID dpid );
 	void	SendPlayerList( const char* lpszAccount, const char* lpszPassword, DPID dpid, DWORD dwAuthKey, BYTE bySelectPage = 0 );
 	void	SendError( LONG lError, DPID dpid );	//
 	void	SendCloseExistingConnection( const char* lpszAccount, LONG lError );

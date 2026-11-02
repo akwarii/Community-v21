@@ -120,7 +120,6 @@ void CHousingDBCtrl::LoadHousingInfo( DWORD dwPlayerId, DPID dpId )
 void CHousingDBCtrl::InsertFurnitureList( DWORD dwPlayerId, DWORD dwItemId, DPID dpId )
 {
 	HOUSINGINFO housingInfo( dwItemId );	// Build the save info.
-	// int n = sizeof(time_t);
 	// time_t size comes out as 4 bytes.
 	// In VS2003 I think it is __int64..., so for now force a cast to __int64
 	if( GetQueryObject()->Execute( "usp_Housing_Insert '%02d', '%07d', %d, %I64d",

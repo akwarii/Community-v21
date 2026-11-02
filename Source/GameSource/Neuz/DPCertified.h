@@ -25,7 +25,6 @@ public:
 //	Operations
 	LONG	GetNetError();
 	LONG	GetErrorCode()	{ return m_lError; }
-//	void	Destroy( BOOL bDestroy );
 	BOOL	IsDestroyed( void );
 	BOOL	IsConnected( void );
 	void	Ping( void );

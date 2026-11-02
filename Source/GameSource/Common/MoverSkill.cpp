@@ -563,7 +563,6 @@ int	 CMover::DoAttackMagic( CObj *pTargetObj, int nMagicPower, int idSfxHit )
 					g_xWSUserManager->AddSetPosAngle( this, GetPos(), GetAngle() );
 #endif //__WORDSERVER
 			}
-			//SetAngle( GetDegree(pTargetObj->GetPos(), GetPos()) );		// Turn toward the target.
 		}
 
 		SetActParam( OBJACT_MAGIC_ATTACK, idTarget, nMagicPower, 0, CheckAttackDistance( pTargetObj, pItemProp->dwAttackRange ) ? AF_MAGIC : AF_MISS );		// Register parameters to use during execution
@@ -756,7 +755,6 @@ int		CMover::DoAttackSP( CObj *pTargetObj, DWORD dwItemID )
 #endif //__WORDSERVER
 		}
 
-		//SetAngle( GetDegree(pTargetObj->GetPos(), GetPos()) );		// Turn toward the target.
 		SetActParam( OBJACT_SP_ATTACK, idTarget, (int)dwItemID );	// Register effect identifier
 		
 #ifdef __WORLDSERVER
@@ -1036,7 +1034,6 @@ void CMover::ActivateSystemPet( FLItemElem* pItemElem )
 	// pet, log
 //sun: ?, __PET_1024
 	g_xWSUserManager->AddPetCall( this, pItemElem->m_dwObjId, pItemElem->m_pPet->GetIndex(), (BYTE)pItemElem->m_pPet->GetLevel(), pItemElem->m_pPet->GetName() );
-//	g_xWSUserManager->AddPetCall( this, pItemElem->m_dwObjId, pItemElem->m_pPet->GetIndex(), (BYTE)pItemElem->m_pPet->GetLevel() );
 	
 	if( bFirst )
 		static_cast<FLWSUser*>(this )->AddPet( pItemElem->m_pPet, PF_PET );
@@ -1159,9 +1156,6 @@ void CMover::SetPetVisDST( FLItemElem* pItemElem )
 				{
 					g_xApplyItemEffect->SetDestParameter( this, Nth, pItemProp );
 				}
-// 				g_xApplyItemEffect->SetDestParameter( this, 0, pItemProp );
-// 				g_xApplyItemEffect->SetDestParameter( this, 1, pItemProp );
-// 				g_xApplyItemEffect->SetDestParameter( this, 2, pItemProp );
 			}
 			else
 			{
@@ -1188,9 +1182,6 @@ void CMover::ResetPetVisDST( FLItemElem* pItemElem )
 				{
 					g_xApplyItemEffect->ResetDestParameter( this, Nth, pItemProp );
 				}
-// 				g_xApplyItemEffect->ResetDestParameter( this, 0, pItemProp );
-// 				g_xApplyItemEffect->ResetDestParameter( this, 1, pItemProp );
-// 				g_xApplyItemEffect->ResetDestParameter( this, 2, pItemProp );
 			}
 		}
 	}
@@ -1198,24 +1189,7 @@ void CMover::ResetPetVisDST( FLItemElem* pItemElem )
 
 void CMover::ProcessVisPet()
 {
-// 	if( HasActivatedVisPet() )
-// 	{
-// 		FLItemElem* pItemElem = GetVisPetItem();
-// 		if( pItemElem )
-// 		{
-// 			for( size_t i=0; i<pItemElem->GetGeneralPiercingSize(); i++ )
-// 			{
 // //				skilltime == 999999999 continue;
-// 				if( pItemElem->GetGeneralPiercingItemID( i ) != 0 && time_null() >= pItemElem->GetVisPetPiercingItemKeepTime( i ) )
-// 				{
-// 					PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pItemElem->GetGeneralPiercingItemID( i ) );
-// 					if( pItemProp )
-// 						static_cast<FLWSUser*>( this )->AddDefinedText( TID_GAME_BUFFPET_TIMEOUTVIS, "\"%s\"", pItemProp->szName );
-// 					CItemUpgrade::GetInstance()->RemovePetVisItem( static_cast<FLWSUser*>( this ), i, TRUE );
-// 				}
-// 			}
-// 		}		
-// 	}
 
 	if( !HasActivatedVisPet() ) {
 		return;
@@ -1288,50 +1262,13 @@ std::vector<BYTE> CMover::GetValidVisTable( FLItemElem* pItemElem )
 
 
 //BOOL CMover::SetValidNeedVis( FLItemElem* pItemElem, int nPos, std::vector<BYTE> & vecValid )
-//{
-//	if( vecValid.at( nPos ) != UNDEFINED_NEEDVIS )
-//		return ( vecValid.at( nPos ) == SUCCSESS_NEEDVIS );
 //
-//	PT_ITEM_SPEC pPropVis = g_xSpecManager->GetSpecItem( pItemElem->GetGeneralPiercingItemID( nPos ) );
-//	if( !pPropVis )
-//	{
-//		vecValid.at( nPos ) = FAILED_BOTH_NEEDVIS;
-//		return FALSE;
-//	}
 //
-//	if( pPropVis->dwReferTarget1 == NULL_ID && pPropVis->dwReferTarget2 == NULL_ID )
-//	{
-//		vecValid.at( nPos ) = SUCCSESS_NEEDVIS;
-//		return TRUE;
-//	}
 //
-//	BOOL bResult1 = FALSE, bResult2 = FALSE;
-//	if( pPropVis->dwReferTarget1 == NULL_ID ) bResult1 = TRUE;
-//	if( pPropVis->dwReferTarget2 == NULL_ID ) bResult2 = TRUE;
 //
-//	for( size_t i=0; i<pItemElem->GetGeneralPiercingSize(); i++ )
-//	{
-//		if( pPropVis->dwReferTarget1 == pItemElem->GetGeneralPiercingItemID( i ) )
-//			bResult1 = SetValidNeedVis( pItemElem, i, vecValid );
 //
-//		if( pPropVis->dwReferTarget2 == pItemElem->GetGeneralPiercingItemID( i ) )
-//			bResult2 = SetValidNeedVis( pItemElem, i, vecValid );
 //
-//		if( bResult1 && bResult2 )
-//		{
-//			vecValid.at( nPos ) = SUCCSESS_NEEDVIS;
-//			return TRUE;
-//		}
-//	}
 //
-//	if( !bResult1 && bResult2 )
-//		vecValid.at( nPos ) = FAILED_1ST_NEEDVIS;
-//	else if( bResult1 && !bResult2 )
-//		vecValid.at( nPos ) = FAILED_2ND_NEEDVIS;
-//	else
-//		vecValid.at( nPos ) = FAILED_BOTH_NEEDVIS;
-//	return FALSE;
-//}
 
 
 BOOL CMover::SetValidNeedVis( FLItemElem* pItemElem, int nPos, std::vector<BYTE> & vecValid )
@@ -1357,31 +1294,9 @@ BOOL CMover::SetValidNeedVis( FLItemElem* pItemElem, int nPos, std::vector<BYTE>
 }
 
 //BYTE CMover::IsSatisfyNeedVis( FLItemElem* pItemElemVisPet, PT_ITEM_SPEC pItemPropVis )
-//{
-//	if( pItemPropVis )
-//	{
-//		DWORD	dwNeeds[2] = { pItemPropVis->dwReferTarget1, pItemPropVis->dwReferTarget2 };
-//		if( dwNeeds[0] == NULL_ID && dwNeeds[1] == NULL_ID )
-//			return SUCCSESS_NEEDVIS;
 //		
-//		std::vector<BYTE> vecValidTable = GetValidVisTable( pItemElemVisPet );
-//		for( size_t i=0; i<pItemElemVisPet->GetGeneralPiercingSize(); i++ )	// If the required vis is not satisfied, stats were not applied, so the stats must not be subtracted.
-//		{
-//			DWORD dwVis = pItemElemVisPet->GetGeneralPiercingItemID( i );
-//			if( dwNeeds[0] == dwVis && vecValidTable.at( i ) == SUCCSESS_NEEDVIS && time_null() < pItemElemVisPet->GetVisPetPiercingItemKeepTime( i ) )	dwNeeds[0] = NULL_ID;
-//			if( dwNeeds[1] == dwVis && vecValidTable.at( i ) == SUCCSESS_NEEDVIS && time_null() < pItemElemVisPet->GetVisPetPiercingItemKeepTime( i ) )	dwNeeds[1] = NULL_ID;
-//			if( dwNeeds[0] == NULL_ID && dwNeeds[1] == NULL_ID )
-//				return SUCCSESS_NEEDVIS;
-//		}
 //			
-//		if( dwNeeds[0] != NULL_ID && dwNeeds[1] == NULL_ID )
-//			return FAILED_1ST_NEEDVIS;
-//		else if( dwNeeds[0] == NULL_ID && dwNeeds[1] != NULL_ID )
-//			return FAILED_2ND_NEEDVIS;
-//	}
 //
-//	return FAILED_BOTH_NEEDVIS;
-//}
 
 
 BYTE CMover::IsSatisfyNeedVis( FLItemElem* pItemElemVisPet, PT_ITEM_SPEC pItemPropVis )

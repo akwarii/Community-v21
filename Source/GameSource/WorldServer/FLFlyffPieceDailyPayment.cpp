@@ -81,42 +81,14 @@ bool	FLFlyffPieceDailyPayment::SetBurningMode( const T_BURNING_MODE & kMode )
 	UNREFERENCED_PARAMETER( kMode );
 	return false;
 
-// 	if( IsActivate() == false )
-// 	{
-// 		return false;
-// 	}
 // 
-// 	if( m_mapBurningModeData.empty() == false )
-// 	{
-// 		return false;
-// 	}
 // 
-// 	if( kMode.dwBurningMode == 0 || kMode.dwBurningMode > E_MODE_ALL )
-// 	{
-// 		return false;
-// 	}
 // 
-// 	const DWORD dwBurningModeMinute	= kMode.dwMinute > MAX_BURNING_MINUTE ? MAX_BURNING_MINUTE : kMode.dwMinute;
 // 
-// 	const CTime time		= CTime::GetCurrentTime() + CTimeSpan( 0, 0, dwBurningModeMinute, 0 );
-// 	const time_t EndTime	= static_cast<time_t>( time.GetTime() );
 // 
-// 	if( kMode.dwBurningMode & E_ITEM_QUANTITY_MAX )
-// 	{
-// 		m_mapBurningModeData.insert( BurningModeDataMap::value_type( E_ITEM_QUANTITY_MAX, EndTime ) );
-// 	}
 // 
-// 	if( kMode.dwBurningMode & E_CONNECTION_TICK_DECREASE )
-// 	{
-// 		m_mapBurningModeData.insert( BurningModeDataMap::value_type( E_CONNECTION_TICK_DECREASE, EndTime ) );
-// 	}
 // 
-// 	if( m_mapBurningModeData.empty() == true )
-// 	{
-// 		return false;
-// 	}
 // 
-// 	return true;
 }
 
 bool	FLFlyffPieceDailyPayment::InitializeBurningMode()
@@ -139,13 +111,7 @@ bool	FLFlyffPieceDailyPayment::IsActivateBurningMode( const E_BURNING_MODE eBurn
 		return false;
 	}
 
-// 	const time_t CurrTime	= time( NULL );
-// 	const time_t EndTime	= itr->second;
 // 	
-// 	if( CurrTime >= EndTime )
-// 	{
-// 		return false;
-// 	}
 
 	return true;
 }
@@ -198,10 +164,7 @@ void	FLFlyffPieceDailyPayment::Process( const time_t time )
 	if( dwEndMode != E_BURNING_MODE_NONE && g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) )
 	{
 // 		FLPacketBroadCastMessageNoti toCoreSrvr;
-// 		toCoreSrvr.byBroadCastType	= BROADCAST_TYPE_PUTSTRING;
-// 		FLStrcpy( toCoreSrvr.szMessage, _countof( toCoreSrvr.szMessage ), prj.GetText( TID_MMI_FLYFFPIECE_TEXT07 ) );
 // 
-// 		g_DPCoreClient.SendPacket( &toCoreSrvr );
 
 		g_DPCoreClient.SendSystem( prj.GetText( TID_MMI_FLYFFPIECE_TEXT07 ) );
 	}
@@ -418,16 +381,8 @@ bool	FLFlyffPieceDailyPayment::InsertDailyIndex( const int nDay, const DWORD dwI
 		return bRet;
 	}
 
-	// 	IndexMap::const_iterator itr = m_mapIndex.find( nDay );
-	// 	if( itr != m_mapIndex.end() )
-	// 	{
-	// 		FLASSERT( 0 );
-	// 		return false;
-	// 	}
 	//
-	//	const bool bRet = m_mapIndex.insert( IndexMap::value_type( nDay, dwIndex ) ).second;
 	// 
-	// 	return bRet;
 }
 
 bool	FLFlyffPieceDailyPayment::InsertDailyPeriodData( const DWORD dwIndex, const T_PERIOD_DATA & kData )
@@ -993,7 +948,6 @@ bool	FLFlyffPieceDailyPayment::UpdatePlayerTick( const T_PLAYER_INDEX_KEY & kKey
 		return false;
 	}
 
-//	m_mapConnectionPlayer.erase( itr );
 	itr->second		= dwCurrTick;
 
 	return true;
@@ -1015,34 +969,10 @@ DWORD	FLFlyffPieceDailyPayment::CheckBurningMode( const time_t time )
 
 	return E_BURNING_MODE_NONE;
 
-// 	DWORD dwEndMode	= E_BURNING_MODE_NONE;
 // 
-// 	if( m_mapBurningModeData.empty() == true )
-// 	{
-// 		return dwEndMode;
-// 	}
 // 
-// 	if( IsActivate() == false )
-// 	{
-// 		m_mapBurningModeData.clear();
-// 		return E_MODE_ALL;
-// 	}
 // 
-// 	for( BurningModeDataMap::iterator pos = m_mapBurningModeData.begin(); pos != m_mapBurningModeData.end();  )
-// 	{
-// 		const time_t EndTime = pos->second;
-// 		if( EndTime <= time )
-// 		{
-// 			dwEndMode	|=	pos->first;
-// 			m_mapBurningModeData.erase( pos++ );
-// 		}
-// 		else
-// 		{
-// 			++pos;
-// 		}
-// 	}
 // 
-// 	return dwEndMode;
 }
 
 }	// namespace nsFlyffPieceDailyPayment

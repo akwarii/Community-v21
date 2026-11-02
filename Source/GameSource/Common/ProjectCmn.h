@@ -1087,20 +1087,11 @@ class CWndBase;
 typedef struct tagSHORTCUT
 {
 // Original code 
-//#if defined ( __CLIENT )
 //	CWndBase* m_pFromWnd   ;
 //	CTexture* m_pTexture   ;
-//	DWORD	m_dwItemId;			//sun: 8th work
-//	int m_nExtraFrame;			//v19 quick slot bar
 //
 //	tagSHORTCUT::tagSHORTCUT( void ) : m_pFromWnd( NULL ), m_pTexture( NULL ), m_nExtraFrame ( 0 ) {}
 //#endif	// __CLIENT
-//	DWORD     m_dwShortcut ; 
-//	DWORD     m_dwId       ; 
-//	DWORD     m_dwType     ; 
-//	DWORD     m_dwIndex    ; 
-//	DWORD     m_dwUserId   ; 
-//	DWORD     m_dwData     ; 
 //	TCHAR     m_szString[MAX_SHORTCUT_STRING]; // SHORTCUT_CHAT case: stored.
 //	BOOL IsEmpty() { return m_dwShortcut == SHORTCUT_NONE; }
 //	void Empty() { m_dwShortcut = SHORTCUT_NONE; }

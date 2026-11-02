@@ -50,61 +50,18 @@ BOOL CAccount::IsAdult()
 }
 //
 //void CAccount::SendBillingResult( BILLING_INFO* pResult )
-//{
-//	BYTE cbResult;
-//	switch( pResult->lResult )
-//	{
 //	case SUCCESS:
-//		cbResult = ACCOUNT_CHECK_OK;
-//		m_TimeOverDays	= *(pResult->pTimeOverDays);
-//		m_cbLastOneLogon = pResult->cbLastOneLogon;
-//		break;
 //	case BILLING_INFO_FAILED:
-//		cbResult = ACCOUNT_BILLING_INFO_FAILED;
-//		break;
 //	case DATABASE_ERROR:
-//		cbResult = ACCOUNT_BILLING_DATABASE_ERROR;
-//		break;
 //	case TIME_OVER:
-//		cbResult = ACCOUNT_BILLING_TIME_OVER;
-//		break;
 //	case OTHER_ERROR:
 //	default:
-//		cbResult = ACCOUNT_BILLING_OTHER_ERROR;
-//		break;
-//	}
 //
-//	if( m_nStatus == ACCOUNT_STATUS_SECONDQUERY )
-//	{
-//		if( pResult->lResult == SUCCESS )
-//		{
-//			m_nStatus = ACCOUNT_STATUS_INITIAL;								// GOTO BEGIN
-//			FLTRACE_LOG( PROGRAM_NAME, _T( "%s ACCOUNT_STATUS_SECONDQUERY -> ACCOUNT_STATUS_INITIAL" ), pResult->szAccount );
-//		}
-//		else
-//			g_dpSrvr.CloseExistingConnection( pResult->szAccount, ERROR_BILLING_TIME_OVER );	// END
-//	}
 //	else  // ACCOUNT_STATUS_INITIAL or ACCOUNT_STATUS_NOTIFIED
-//	{
-//		time_t lTimeSpan = 0;
-//		if( pResult->lResult == SUCCESS )
-//		{
 //			// If less than 1 day of payment remains, show an 'X hours Y minutes left' message when the user logs in 
-//			time_t tm = (time_t)( m_TimeOverDays.GetTime() );
-//			time_t cur = time( NULL );
-//			if( tm > cur )
-//			{
-//				time_t diff = tm - cur;
-//				CTimeSpan span( diff );
-//				if( span.GetTotalHours() < 24 )
-//					lTimeSpan = diff;
-//			}
-//		}
 //		
 //		g_dpSrvr.OnAfterChecking( cbResult, pResult->szAccount, m_dpid1, m_dpid2, 
 //								  m_dwAuthKey, m_cbAccountFlag, lTimeSpan, "", "" );
-//	}
-//}
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 CAccountMng::CAccountMng()
@@ -312,9 +269,6 @@ void CAccountMng::AddConnection( DWORD dpid1 )
 		m_dpidToIndex.insert( std::map<DWORD, int>::value_type( dpid1, m_nSizeof ) );
 		m_nSizeof++;
 	}
-//	else
-//	{
-//	}
 }
 
 void CAccountMng::RemoveConnection( DWORD dpid1 )
@@ -414,15 +368,8 @@ CAccount* CAccountMng::GetAccount( LPCTSTR lpszAccount, DWORD dwKey )
 
 //// Send the billing check result (lResult) to szAccount 
 //void CAccountMng::SendBillingResult( BILLING_INFO* pResult )
-//{
-//	CMclAutoLock	Lock( m_AddRemoveLock );
 //
-//	CAccount* pAccount = GetAccount( pResult->szAccount, pResult->dwKey );
-//	if( pAccount == NULL )
-//		return;		// may be logout
 //
-//	pAccount->SendBillingResult( pResult );
-//}
 
 // Check the date to decide whether to release the accounts
 BOOL CAccountMng::IsTimeCheckAddr()

@@ -652,7 +652,6 @@ CEmitter* CParticle::GetEmitter(int index)
 
 void CParticle::DeleteEmitter(int index)
 {
-    //g_MyDialog->Pause( TRUE );
     
     list< CEmitter* >::iterator    iter    = m_listEmitter.begin();
     list< CEmitter* >::iterator    iterEnd = m_listEmitter.end();
@@ -675,7 +674,6 @@ void CParticle::DeleteEmitter(int index)
         Count++;
     }
 
-    //g_MyDialog->Pause( FALSE );
 }
 
 HRESULT CEmitter::Reset()

@@ -68,7 +68,6 @@ void CWndDebugInfo::OnInitialUpdate()
 	pWndButton = (CWndButton*)GetDlgItem( WIDC_LOD_OBJ    ); 			pWndButton->SetCheck( g_WorldMng()->m_bViewLODObj    );
 	pWndButton = (CWndButton*)GetDlgItem( WIDC_ANIMATION  ); 			pWndButton->SetCheck( CObj::IsAnimate()	 	      );
 	pWndButton = (CWndButton*)GetDlgItem( WIDC_LIGHT      ); 			pWndButton->SetCheck( g_WorldMng()->m_bViewLight     );
-	//pWndButton = (CWndButton*)GetDlgItem( WIDC_CAPTURE    );			pWndButton->SetCheck( 	 	);
 	pWndButton = (CWndButton*)GetDlgItem( WIDC_HIDE       ); 			pWndButton->SetCheck( !g_pPlayer->IsVisible() );
 	pWndButton = (CWndButton*)GetDlgItem( WIDC_WIREFRAME  ); 			pWndButton->SetCheck( g_WorldMng()->m_bViewWireframe  );
 	pWndButton = (CWndButton*)GetDlgItem( WIDC_OBJECT     ); 			pWndButton->SetCheck( g_WorldMng()->m_bViewAllObjects );
@@ -122,8 +121,6 @@ void CWndDebugInfo::OnInitialUpdate()
 			if( i3 < MAX_COMMAND )
 			{
 				m_wndDebug[ i3 ].Create( aszCommand[ i3], WBS_CHECK, CRect( rectClient.left + 2, rectClient.top, rectClient.left + 100, rectClient.top + 20 ), this, 100 + i3 ); 
-				//m_wndDebug[ i3 ].SetPushColor( D3DCOLOR_ARGB( 255, 255, 255, 255 ) );
-				//m_wndDebug[ i3 ].SetFontColor( D3DCOLOR_ARGB( 255, 000, 000, 255 ) );
 			}
 			rectClient.left += 100;
 		}
@@ -137,15 +134,6 @@ void CWndDebugInfo::OnInitialUpdate()
 	m_wndSetColor.Create  ( _T( "Color"   ), 0, CRect( 135, 230, 190, 250 ), this, 1005 ); 
 	m_wndSetFace.Create   ( _T( "Face"    ), 0, CRect( 195, 230, 250, 250 ), this, 1006 ); 
 
-//	m_wndDebug[ 0  ].SetCheck( g_World.m_bViewGrid      );
-//	m_wndDebug[ 1  ].SetCheck( g_World.m_bViewWireframe );
-//	m_wndDebug[ 2  ].SetCheck( g_World.m_bViewSkybox    );
-//	m_wndDebug[ 3  ].SetCheck( g_World.m_bViewTerrain   );
-//	m_wndDebug[ 4  ].SetCheck( g_World.m_bViewObject    );
-//	m_wndDebug[ 5  ].SetCheck( g_World.m_bViewFog       );
-//	m_wndDebug[ 6  ].SetCheck( g_World.m_bViewLOD       );
-//	m_wndDebug[ 7  ].SetCheck( g_World.m_bViewWater     );
-//	m_wndDebug[ 8  ].SetCheck( g_World.m_bViewName      );
 	m_wndDebug[ 0  ].SetCheck( g_WorldMng()->m_bViewGrid      );
 	m_wndDebug[ 1  ].SetCheck( g_WorldMng()->m_bViewWireframe );
 	m_wndDebug[ 2  ].SetCheck( g_WorldMng()->m_bViewSkybox    );
@@ -158,15 +146,11 @@ void CWndDebugInfo::OnInitialUpdate()
 
 	m_wndDebug[ 9  ].SetCheck( CObj::IsAnimate()  );
 	m_wndDebug[ 10 ].SetCheck( GetFrameSkip() );
-//	m_wndDebug[ 11 ].SetCheck( g_World.m_bCullObj );
-//	m_wndDebug[ 12 ].SetCheck( g_World.m_bViewLight );
-//	m_wndDebug[ 13 ].SetCheck( g_World.m_bViewWeather );
 	m_wndDebug[ 11 ].SetCheck( g_WorldMng()->m_bCullObj );
 	m_wndDebug[ 12 ].SetCheck( g_WorldMng()->m_bViewLight );
 	m_wndDebug[ 13 ].SetCheck( g_WorldMng()->m_bViewWeather );
 	m_wndDebug[ 14 ].SetCheck( m_pTheme->m_bNudeSkin );
 	m_wndDebug[ 15 ].SetCheck( g_Neuz.m_bCapture );
-//	m_wndDebug[ 16 ].SetCheck( g_World.m_bViewBoundBox );
 	m_wndDebug[ 16 ].SetCheck( g_WorldMng()->m_bViewBoundBox );
 	m_wndDebug[ 17 ].SetCheck( CObj::m_bCollision );
 	
@@ -178,7 +162,6 @@ BOOL CWndDebugInfo::Initialize(CWndBase* pWndParent,DWORD dwWndId)
 	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DEBUGINFO, 0, CPoint( 0, 0 ), pWndParent );
 /*	
-//	CRect rect(0,0,280,190);
 	CRect rect(0,0,280,270);
 	SetTitle("Debug info");
 	return CWndNeuz::Create( 0 | WBS_MOVE | WBS_SOUND | WBS_THICKFRAME | WBS_CAPTION, rect, &g_WndMng, dwWndId);
@@ -187,7 +170,6 @@ BOOL CWndDebugInfo::Initialize(CWndBase* pWndParent,DWORD dwWndId)
 BOOL CWndDebugInfo::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 {
 	CWndButton* pWndButton = (CWndButton*)*pLResult;
-	//if( message == WNM_CLICKED )
 	{
 		switch( nID )
 		{
@@ -227,7 +209,6 @@ BOOL CWndDebugInfo::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 			}
 			break;
 			*/
-//		case 100: g_World.m_bViewGrid      = !g_World.m_bViewGrid      ; 
 		case WIDC_GRID: g_WorldMng()->m_bViewGrid      = !g_WorldMng()->m_bViewGrid      ; 
 /*
 			m_wndListBox.Create( WBS_MENU | WBS_NOFRAME, CRect(10,10,100,100), this, 10);
@@ -240,17 +221,7 @@ BOOL CWndDebugInfo::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 */		//	m_wndListBox.AddString("test1");m_wndListBox.AddString("test1");m_wndListBox.AddString("test1");
 				
 			break;
-//		case 101: g_World.m_bViewWireframe = !g_World.m_bViewWireframe ; break;
-//		case 102: g_World.m_bViewSkybox    = !g_World.m_bViewSkybox    ; break;
-//		case 103: g_World.m_bViewTerrain   = !g_World.m_bViewTerrain   ; break;
-//		case 104: g_World.m_bViewObject    = !g_World.m_bViewObject    ; break;
 //		case 105: 
-//			g_World.m_bViewFog = !g_World.m_bViewFog; 			    
-//			g_World.SetFogEnable( g_Neuz.m_pd3dDevice, g_World.m_bViewFog ); 
-//			break;
-//		case 106: g_World.m_bViewLOD       = !g_World.m_bViewLOD       ; break;
-//		case 107: g_World.m_bViewWater     = !g_World.m_bViewWater     ; break;
-//		case 108: g_World.m_bViewName      = !g_World.m_bViewName      ; break;
 		case WIDC_WIREFRAME: g_WorldMng()->m_bViewWireframe = !g_WorldMng()->m_bViewWireframe ; break;
 		case WIDC_SKYBOX: g_WorldMng()->m_bViewSkybox    = !g_WorldMng()->m_bViewSkybox    ; break;
 		case WIDC_TERRAIN: g_WorldMng()->m_bViewTerrain   = !g_WorldMng()->m_bViewTerrain   ; break;
@@ -268,15 +239,11 @@ BOOL CWndDebugInfo::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 		case WIDC_FOG: g_WorldMng()->m_bViewFog = !g_WorldMng()->m_bViewFog; break;
 		case WIDC_CHECK1: g_WorldMng()->m_bViewHP      = !g_WorldMng()->m_bViewHP      ; break;
 			
-//		case 111: g_World.m_bCullObj = !g_World.m_bCullObj; break;
-//		case 112: g_World.m_bViewLight = !g_World.m_bViewLight; break;
-//		case 113: g_World.m_bViewWeather = !g_World.m_bViewWeather; break;
 		case WIDC_CULLOBJ: g_WorldMng()->m_bCullObj = !g_WorldMng()->m_bCullObj; break;
 		case WIDC_LIGHT: g_WorldMng()->m_bViewLight = !g_WorldMng()->m_bViewLight; break;
 		case WIDC_WEATHER: g_WorldMng()->m_bViewWeather = !g_WorldMng()->m_bViewWeather; break;
 		case WIDC_ATTRIBUTE: g_WorldMng()->m_bViewHeightAttribute = !g_WorldMng()->m_bViewHeightAttribute; break;
 		case WIDC_HIDE: g_pPlayer->SetVisible( !g_pPlayer->IsVisible() ); break;
-		//case WIDC_114: m_pTheme->m_bNudeSkin = !m_pTheme->m_bNudeSkin; break;
 			/*
 		case 115: 
 			if( g_Neuz.m_bCapture == FALSE )
@@ -293,16 +260,11 @@ BOOL CWndDebugInfo::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 			break;
 			*/
 		case WIDC_BOUNDBOX: 
-//			g_World.m_bViewBoundBox = !g_World.m_bViewBoundBox;
 			g_WorldMng()->m_bViewBoundBox = !g_WorldMng()->m_bViewBoundBox;
 			break;
 		case WIDC_COLLISION:
 			CObj::m_bCollision = !CObj::m_bCollision;
 			break;
-//			{
-//				CWndSample* pWndSample = new CWndSample;
-//				pWndSample->Initialize();
-//			}
 		case WIDC_IDSTATE:
 			g_WorldMng()->m_bViewIdState = !g_WorldMng()->m_bViewIdState;
 			break;

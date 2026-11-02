@@ -188,7 +188,6 @@ BOOL CEventGeneric::LoadScript( LPCSTR lpFilename )
 		return FALSE;
 	s.GetToken();	// subject or FINISHED
 	
-//	int nEvent	= 500;
 
 	while( s.tok != FINISHED )
 	{
@@ -196,7 +195,6 @@ BOOL CEventGeneric::LoadScript( LPCSTR lpFilename )
 		{
 			PEVENT_GENERIC pEvent	= new EVENT_GENERIC;
 			pEvent->nId		= s.GetNumber();
-//			pEvent->nId	= nEvent++;
 			pEvent->nFlag	= 0x00000001 << ( pEvent->nId - 500 );
 			m_lspEvent.push_back( pEvent );
 
@@ -216,8 +214,6 @@ BOOL CEventGeneric::LoadScript( LPCSTR lpFilename )
 						if( nLang == g_xFlyffConfig->GetMainLanguage() )
 						{
 							CString str		= token;
-//							if( str.IsEmpty() )
-//								str	= "Empty";
 							FLStrcpy( pEvent->pszTitle, _countof( pEvent->pszTitle ), (LPCSTR)str );
 						}
 						nLang	= s.GetNumber();
@@ -420,7 +416,6 @@ bool CEventGeneric::AddCallTheRollItem( int nCallTheRollCount, DWORD dwItemId, i
 		return true;
 	}
 
-//	return false;
 }
 
 bool CEventGeneric::GetCallTheRollItem( int nCallTheRollCount, std::vector<T_CALLTHEROLL_ITEM> & vecCallTheRollItem )
@@ -699,7 +694,6 @@ void CEventGeneric::Spawn( void )
 						( (CItem*)pObj )->m_pItemBase	= pItemElem;
 						pObj->SetPos( v );
 //#ifdef _DEBUG
-						//g_xWSUserManager->AddWorldMsg( WI_WORLD_MADRIGAL, lpOutputString );
 						FLTRACE_LOG( PROGRAM_NAME, _T( "spawn: type = %d, index = %d, world = %d, x = %f, z = %f" ), OT_ITEM, pItemElem->m_dwItemId, pWorld->GetID(), pObj->GetPos().x, pObj->GetPos().z );
 //#endif	// _DEBUG
 						if( pWorld->ADDOBJ( pObj, TRUE, nTempLayer ) == FALSE )

@@ -72,7 +72,6 @@ static const TCHAR	LOG_GUILD_BANK_TBL[]	= _T( "GUILD_BANK_TBL" );
 static const TCHAR	LOG_GUILD_BANK_EXT_TBL[]	= _T( "GUILD_BANK_EXT_TBL" );
 static const TCHAR	LOG_TBL_POCKET[]	= _T( "tblPocket" );
 static const TCHAR	LOG_TBL_POCKET_EXT[]	= _T( "tblPocketExt" );
-//static const TCHAR	LOG_QUERY_ITEM_ID[]	= _T( "queryItemid" );
 static const TCHAR	LOG_IR[]	= _T( "ir" );
 static const TCHAR	LOG_QUERY[]	= _T( "query" );
 static const TCHAR	LOG_QUERY_RESTORE_PET[]	= _T( "queryRestorePet" );
@@ -183,7 +182,6 @@ void CDbManager::CreatePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_USA )
 	{
 		TCHAR szPlayerName[256] = {0, };
-		//mems_et( szPlayerName, 0, sizeof( szPlayerName ) );
 		FLStrncpy( szPlayerName, _countof( szPlayerName ), lpDbOverlappedPlus->AccountInfo.szPlayer, 255 );
 
 		int nLen = _tcslen( szPlayerName );
@@ -205,7 +203,6 @@ void CDbManager::CreatePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 					|| ( szPlayerName[i] >= 'A' && szPlayerName[i] <= 'Z' )
 					|| ( szPlayerName[i] >= '0' && szPlayerName[i] <= '9' ) )
 				{
-					// ok;
 				}
 				else
 				{
@@ -282,36 +279,17 @@ void CDbManager::CreatePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 	Mover.SetSex( nSex );
 
 	T_CHARACTER_STR_INFO tCharacter( Mover, "I1" );
-// 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "I1" );
-// 	FLStrcpy( tCharacter.szAccount, _countof( tCharacter.szAccount ), lpDbOverlappedPlus->AccountInfo.szAccount );
-// 	FLStrcpy( tCharacter.szPlayerName, _countof( tCharacter.szPlayerName ), lpDbOverlappedPlus->AccountInfo.szPlayer );
 // 
 // 	// BEGIN110520
-// 	tCharacter.nPlayerSlot = nSlot;
 // //	tCharacter.nPlayerSlot = nSlot + ( lpDbOverlappedPlus->AccountInfo.byPlayerSelectPage * MAX_CHARACTER_SLOT );
 // 	// END110520
 // 
-// 	tCharacter.dwWorldId = dwWorldID;
-// 	tCharacter.dwIndex = dwIndex;
-// 	tCharacter.fPos_x = vPos.x;
-// 	tCharacter.fPos_y = vPos.y;
-// 	tCharacter.fPos_z = vPos.z;
-// 	tCharacter.dwSkinSet = nSkinSet;
-// 	tCharacter.dwHairMesh = nHairMesh;
-// 	tCharacter.dwHairColor = dwHairColor;
-// 	tCharacter.dwHeadMesh = nHeadMesh;
-// 	tCharacter.dwSex = nSex;
 
 	if( DBQryCharacter( qry, &tCharacter ) == false )
 	{
 		return;
 	}
 
-// 	if( FALSE == qry->Exec( szQuery ) )
-// 	{
-// 		WriteLog( "%s, %d\r\n\t%s", __FILE__, __LINE__, szQuery );
-// 		return;
-// 	}
 
 	// END110119
 	//////////////////////////////////////////////////////////////////////////
@@ -326,8 +304,6 @@ void CDbManager::CreatePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 			nidPlayer = qry->GetInt( "m_idPlayer" );	
 
 			PlayerData pd;
-//			pd.nJob	= 0;
-//			pd.dwState	= 0;
 			pd.data.nLevel	= 1;
 			pd.data.nSex	= nSex;
 			pd.data.nVer	= 1;
@@ -407,21 +383,12 @@ void CDbManager::RemovePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 	FLStrncpy( Mover.m_szName, _countof( Mover.m_szName ), szNo, _countof( Mover.m_szName ) - 1 );
 	
 	T_CHARACTER_STR_INFO tCharacter( Mover, "D1" );
-// 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "D1" );
-// 	tCharacter.dwPlayerId = idPlayer;
-// 	FLStrcpy( tCharacter.szAccount, _countof( tCharacter.szAccount ), lpDbOverlappedPlus->AccountInfo.szAccount );
-// 	FLStrcpy( tCharacter.szPlayerName, _countof( tCharacter.szPlayerName ), szNo );
 
 	if( DBQryCharacter( qry, &tCharacter ) == false )
 	{
 		return;
 	}
 
-// 	if( FALSE == qry->Exec( szQuery ) )
-// 	{
-// 		WriteLog( "%s, %d\t%s\r\n\t%s, %s", __FILE__, __LINE__, szQuery, lpDbOverlappedPlus->AccountInfo.szAccount, lpDbOverlappedPlus->AccountInfo.szPassword );
-// 		return;
-// 	}
 
 	// END110119
 	//////////////////////////////////////////////////////////////////////////
@@ -547,20 +514,12 @@ void CDbManager::SendPlayerList( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 	FLStrncpy( Mover.m_szName, _countof( Mover.m_szName ), lpDbOverlappedPlus->AccountInfo.szPassword, _countof( Mover.m_szName ) - 1 );
 
 	T_CHARACTER_STR_INFO tCharacter( Mover, "S2" );
-// 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "S2" );
-// 	FLStrcpy( tCharacter.szAccount, _countof( tCharacter.szAccount ), lpDbOverlappedPlus->AccountInfo.szAccount );
-// 	FLStrncpy( tCharacter.szPlayerName, _countof( tCharacter.szPlayerName ), lpDbOverlappedPlus->AccountInfo.szPassword, 32 );
 
 	if( DBQryCharacter( qry, &tCharacter ) == false )
 	{
 		return;
 	}
 
-// 	if( FALSE == qry->Exec( szQuery ) )
-// 	{
-// 		WriteLog( "%s, %d\t%s\r\n\t%s, %s", __FILE__, __LINE__, szQuery, lpDbOverlappedPlus->AccountInfo.szAccount, lpDbOverlappedPlus->AccountInfo.szPassword );
-// 		return;
-// 	}
 
 	// END110119
 	//////////////////////////////////////////////////////////////////////////
@@ -576,27 +535,9 @@ void CDbManager::SendPlayerList( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 
 	ptrdiff_t nPlayerCountTag = ar.ReserveSpace( sizeof( countPlayer ) );
 
-//	DWORD	adwWorldId[MAX_CHARACTER_SLOT]	= { 0, };
 	D3DXVECTOR3	avPos[MAX_CHARACTER_SLOT];
 
 	// BEGIN110520
-// 	ACCOUNT_CACHE* pAccount		= NULL;
-// 	g_DbManager.m_AddRemoveLock.Enter();
-// 	{
-// 		pAccount = m_AccountCacheMgr.Find( lpDbOverlappedPlus->AccountInfo.szAccount );
-// 		if( pAccount )
-// 		{
-// 			for( int i = 0; i < MAX_CHARACTER_SLOT; i++ )
-// 			{
-// 				if( pAccount->pMover[i] )
-// 				{
-// 					adwWorldId[i] = pAccount->pMover[i]->m_dwWorldID;
-// 					avPos[i]      = pAccount->pMover[i]->m_vPos;
-// 				}
-// 			}
-// 		}
-// 	}
-// 	g_DbManager.m_AddRemoveLock.Leave();
 	// END110520
 	
 	//	mulcom	BEGIN100218	S2 Patch
@@ -648,11 +589,9 @@ void CDbManager::SendPlayerList( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 		if( nError == 1 || nError == 2 )	// 1 : wrong password 2 : no account
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s, %s, %d" ), Mover.m_szAccount, Mover.m_szName, nError );
-//			qry->Clear();
 			return;
 		}
 
-//		int islot = qry->GetInt("playerslot");
 
 		//	mulcom	BEGIN100218	S2 Patch
 
@@ -689,20 +628,7 @@ void CDbManager::SendPlayerList( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 		mover.m_vPos.y		= qry->GetFloat( "m_vPos_y");
 		mover.m_vPos.z		= qry->GetFloat( "m_vPos_z");
 
-// 		BOOL bRefresh	= qry->GetInt( "m_idCompany" ) > 0;
 // 
-// 		if( adwWorldId[nProgramDataSlot] > 0 && bRefresh == FALSE )
-// 		{
-// 			dwWorldID		= adwWorldId[nProgramDataSlot];
-// 			mover.m_vPos	= avPos[nProgramDataSlot];
-// 		}
-// 		else
-// 		{
-// 			dwWorldID		= qry->GetInt( "dwWorldID" );
-// 			mover.m_vPos.x	= qry->GetFloat( "m_vPos_x");
-// 			mover.m_vPos.y	= qry->GetFloat( "m_vPos_y");
-// 			mover.m_vPos.z	= qry->GetFloat( "m_vPos_z");
-// 		}
 		// END110520
 
 		mover.m_dwMode	= 0;
@@ -1081,7 +1007,6 @@ BOOL	CDbManager::LoadPlayerData( void )
 		pd.data.nSex	= static_cast< BYTE >( query.GetInt( "m_dwSex" ) );
 		pd.data.nJob	= static_cast< BYTE >( query.GetInt( "m_nJob" ) );
 		pd.data.nLevel	= static_cast< BYTE >( query.GetInt( "m_nLevel" ) );
-//		pd.data.dwState	= (DWORD)query.GetInt( "m_nMessengerState" );
 		pd.data.nVer		= 1;	//
 		pd.data.uLogin	= 0;
 		PlayerData* pPlayerData	= CPlayerDataCenter::GetInstance()->AddPlayerData( idPlayer, pd );
@@ -1268,10 +1193,6 @@ BOOL CDbManager::SendItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry1,
 	FLStrncpy( Mover.m_szName, _countof( Mover.m_szName ), lpDbOverlappedPlus->AccountInfo.szPassword, _countof( Mover.m_szName ) - 1 );
 
 	T_CHARACTER_STR_INFO tCharacter( Mover, "S4" );
-// 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "S4" );
-// 	tCharacter.dwPlayerId = pMover->m_idPlayer;
-// 	FLStrcpy( tCharacter.szAccount, _countof( tCharacter.szAccount ), lpDbOverlappedPlus->AccountInfo.szAccount );
-// 	FLStrncpy( tCharacter.szPlayerName, _countof( tCharacter.szPlayerName ), lpDbOverlappedPlus->AccountInfo.szPassword, 32 );
 
 	if( DBQryCharacter( qry, &tCharacter ) == false )
 	{
@@ -1359,27 +1280,11 @@ BOOL CDbManager::SendItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry1,
 				aLogItem.kLogItem.dwSerialNumber = iSerialNumber;
 
 
-// 				FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.szItemName ), "%d", kSendItem.itemElem.m_dwItemId );
-// 				aLogItem.kLogItem.nQuantity = kSendItem.Item_Count;
-// 				aLogItem.kLogItem.dwSerialNumber = iSerialNumber;
 // 
-// 				aLogItem.kLogItem.nAbilityOption = pItemElem->GetAbilityOption();
-// 				aLogItem.kLogItem.byItemResist = pItemElem->m_byItemResist;
-// 				aLogItem.nResistAbilityOption = pItemElem->m_nResistAbilityOption;
 // 
 // 				//////////////////////////////////////////////////////////////////////////
 // 				// BEGIN110614
-// 				aLogItem.dwCouplePlayerId			= pItemElem->GetCoupleId();
-// 				aLogItem.nLevelDown					= pItemElem->GetLevelDown();
-// 				aLogItem.wRandomOptionOriginId		= pItemElem->GetRandomOptionOriginID();
-// 				aLogItem.nRandomOptionExtensionSize	= pItemElem->GetRandomOptionExtensionSize();
-// 				aLogItem.wRandomOptionExtensionFlag	= pItemElem->GetRandomOptionExtensionFlag();
 // 
-// 				for( size_t Nth = 0; Nth < MAX_RANDOMOPTION_SIZE; ++Nth )
-// 				{
-// 					aLogItem.awDstID[Nth]	= pItemElem->GetRandomOptionExtensionDstID( Nth );
-// 					aLogItem.ashAdjValue[Nth]	= pItemElem->GetRandomOptionExtensionAdjValue( Nth );
-// 				}
 				// END110614
 				//////////////////////////////////////////////////////////////////////////
 
@@ -1399,127 +1304,54 @@ BOOL CDbManager::SendItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry1,
 
 
 	//////////////////////////////////////////////////////////////////////////
-// 	BOOL bResult	= FALSE;
-// 	while( qry->Fetch() )
-// 	{
 // 		__SendItemContents SendItemContents;
 // 
-// 		FLItemElem* pItemElem = &SendItemContents.itemElem;
-// 		pItemElem->m_bCharged = TRUE;
 // 
-// 		if( GetSendItem( qry, &SendItemContents ) == FALSE )
-// 		{
 // 			FLERROR_LOG( PROGRAM_NAME, _T( "CDbManager::SendItemtoCharacter. PlayerName = %s, Item_Name = %s" )
 // 				, pMover->m_szName, SendItemContents.OneItem );
-// 			continue;
-// 		}
 // 
-// 		if( 0 == strcmp( SendItemContents.OneItem, "penya" ) )				// Check whether it is Penya
-// 		{
 // 			// Give Penya
-// 			if( SendPenya( qry1, pMover, SendItemContents.Item_Count, SendItemContents.nNo ) == FALSE )
-// 			{
 // 				FLERROR_LOG( PROGRAM_NAME, _T( "CDbManager::SendItemtoCharacter. PlayerName = %s, Item_Count = %d" )
 // 					, pMover->m_szName, SendItemContents.Item_Count );
-// 				continue;
-// 			}
 // 
-// 			bResult		= TRUE;
 // 			
 // 			LogItemInfo aLogItem;
 // 			//aLogItem.SendName = pMover->m_szName;
 // 			//aLogItem.RecvName = "DB";
-// 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pMover->m_szName );
-// 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "DB" );
 // 
 // 			//////////////////////////////////////////////////////////////////////////
 // 			// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
-// 			aLogItem.idSendPlayer = pMover->m_idPlayer;
-// 			aLogItem.idRecvPlayer = 0;
 // 			//////////////////////////////////////////////////////////////////////////
 // 
-// 			aLogItem.Gold = pMover->GetGold() - SendItemContents.Item_Count;
-// 			aLogItem.Gold2 = pMover->GetGold();
 // 			//aLogItem.ItemName = "SEED";
-// 			FLSPrintf( aLogItem.szItemName, _countof( aLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
-// 			aLogItem.itemNumber = SendItemContents.Item_Count;
 // 			//aLogItem.Action = "U";
-// 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "U" );
 // 
 // #ifdef MODIFY_INVEN_ITEM_DISSOLUTION_BUG
-// 			UNREFERENCED_PARAMETER( qrylog );
-// 			LOG_DB().PostQueryCommand( pMover->m_szAccount[ 0 ], new FLItem_LogQuery( "LC", aLogItem, pMover->m_idPlayer, SendItemContents.nNo, SendItemContents.OneItem ) );
 // #else
-// 			if( ItemLogQuery( qrylog, "LC", aLogItem, pMover->m_idPlayer, SendItemContents.nNo, SendItemContents.OneItem ) == FALSE )
-// 			{
-// 				continue;
-// 			}
 // #endif 
-// 		}
 // 		else	// Give item
-// 		{
-// 			SERIALNUMBER iSerialNumber = SendItem( qry1, pMover, SendItemContents );
-// 			if( iSerialNumber != 0 )
-// 			{
-// 				bResult		= TRUE;
 // 				LogItemInfo aLogItem;
 // 				//aLogItem.SendName = pMover->m_szName;
 // 				//aLogItem.RecvName = "DB";
-// 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pMover->m_szName );
-// 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "DB" );
 // 
 // 				//////////////////////////////////////////////////////////////////////////
 // 				// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
-// 				aLogItem.idSendPlayer = pMover->m_idPlayer;
-// 				aLogItem.idRecvPlayer = 0;
 // 				//////////////////////////////////////////////////////////////////////////
 // 
-// 				aLogItem.Gold = pMover->GetGold();
-// 				aLogItem.Gold2 = pMover->GetGold();
 // 				//aLogItem.ItemName = SendItemContents.OneItem;
-// 				FLSPrintf( aLogItem.szItemName, _countof( aLogItem.szItemName ), "%d", SendItemContents.itemElem.m_dwItemId );
-// 				aLogItem.itemNumber = SendItemContents.Item_Count;
-// 				aLogItem.ItemNo = iSerialNumber;
 // 
-// 				aLogItem.nAbilityOption = pItemElem->GetAbilityOption();
-// 				aLogItem.nItemResist = pItemElem->m_bItemResist;
-// 				aLogItem.nResistAbilityOption = pItemElem->m_nResistAbilityOption;
 // 
 // 				//////////////////////////////////////////////////////////////////////////
 // 				// BEGIN110614
-// 				aLogItem.dwCouplePlayerId			= pItemElem->GetCoupleId();
-// 				aLogItem.nLevelDown					= pItemElem->GetLevelDown();
-// 				aLogItem.wRandomOptionOriginId		= pItemElem->GetRandomOptionOriginID();
-//                 aLogItem.nRandomOptionExtensionSize	= pItemElem->GetRandomOptionExtensionSize();
-// 				aLogItem.wRandomOptionExtensionFlag	= pItemElem->GetRandomOptionExtensionFlag();
 // 
-// 				for( size_t Nth = 0; Nth < MAX_RANDOMOPTION_SIZE; ++Nth )
-// 				{
-// 					aLogItem.awDstID[Nth]	= pItemElem->GetRandomOptionExtensionDstID( Nth );
-// 					aLogItem.ashAdjValue[Nth]	= pItemElem->GetRandomOptionExtensionAdjValue( Nth );
-// 				}
 // 				// END110614
 // 				//////////////////////////////////////////////////////////////////////////
 // 
 // 				//aLogItem.Action = "U";
-// 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "U" );
 // 
 // #ifdef MODIFY_INVEN_ITEM_DISSOLUTION_BUG
-// 				UNREFERENCED_PARAMETER( qrylog );
-// 				LOG_DB().PostQueryCommand( pMover->m_szAccount[ 0 ], new FLItem_LogQuery( "LC", aLogItem, pMover->m_idPlayer, SendItemContents.nNo, SendItemContents.OneItem ) );
 // #else
-// 				if( ItemLogQuery( qrylog, "LC", aLogItem, pMover->m_idPlayer, SendItemContents.nNo, SendItemContents.OneItem ) == FALSE )
-// 				{
-// 					continue;
-// 				}
 // #endif 
-// 			}
-// 			else
-// 			{
-// 				continue;
-// 			}
-// 		}
-// 	}
 	//////////////////////////////////////////////////////////////////////////
 
 	return bResult;
@@ -1764,16 +1596,6 @@ BOOL CDbManager::SendPenya( CQuery *pQry, CMover* pMover, int nPenya, int nNo )
 		return FALSE;
 	}
  
-//	ULONGLONG ullSumGold = pMover->m_dwGold + nPenya;
-//	DWORD dwError = 0xffffffff;
-//	if( dwError < ullSumGold )
-//	{
-//		pMover->m_dwGold = dwError;
-//	}
-//	else
-//	{
-//		pMover->m_dwGold = ullSumGold;
-//	}
 	pMover->AddGold( nPenya, FALSE );
 	return TRUE;
 }
@@ -1888,7 +1710,6 @@ BOOL CDbManager::SendItemDeleteQuery( CQuery *pQry, int nNo )
 	CMover Mover;
 
 	T_CHARACTER_STR_INFO tCharacter( Mover, "S5" );
-// 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "S5" );
  	tCharacter.nPlayerSlot = nNo;
 
 	if( DBQryCharacter( pQry, &tCharacter ) == false )
@@ -1924,14 +1745,7 @@ BOOL CDbManager::ItemLogQuery( CQuery *pQryLog, char *szQueryState, const LogIte
 		return FALSE;
 	}
 	
-// 	DBQryNewItemLog( szQuerylog, _countof( szQuerylog ), info );
 // 	
-// 	if( FALSE == pQryLog->Exec( szQuerylog ) )
-// 	{
-// 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuerylog );
-// 		return FALSE;
-// 	}
-// 	return TRUE;
 
 	return DBQryNewItemLog( *pQryLog, info );
 }
@@ -1947,8 +1761,6 @@ BOOL CDbManager::RemoveItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry
 	Mover.m_idPlayer	= pMover->m_idPlayer;
 
 	T_CHARACTER_STR_INFO tCharacter( Mover, "S6" );
-// 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "S6" );
-// 	tCharacter.dwPlayerId = pMover->m_idPlayer;
 
 	if( DBQryCharacter( qry, &tCharacter ) == false )
 	{
@@ -1975,10 +1787,6 @@ BOOL CDbManager::RemoveItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry
 	
 	while( qry->Fetch() )
 	{
-		//int nNo = 0;
-		//char OneItem[MAX_PATH] = { 0, };
-		//int Item_Count = 0, m_nAbilityOption = 0, nItemResist = 0, nResistAbilityOption = 0;
-		//char chState = 0;
 		FLRemoveItem item;
 
 		if( GetRemoveItem( qry, item.nNo, item.OneItem, _countof( item.OneItem ), item.Item_Count, item.nAbilityOption, item.nItemResist, item.nResistAbilityOption, item.chState ) == FALSE )
@@ -2013,7 +1821,6 @@ BOOL CDbManager::RemoveItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry
 
 		if( bIsPenya )				// Check whether it is Penya
 		{
-			//sprintf( OneItem, "SEED" );
 			FLSPrintf( item.OneItem, _countof( item.OneItem ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 			iSerialNumber = 0;
 		}
@@ -2029,17 +1836,13 @@ BOOL CDbManager::RemoveItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry
 
 		if( item.chState == 'I' )
 		{
-			//aLogItem.Action = "I";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "I" );
 		}
 		else
 		{
-			//aLogItem.Action = "K";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "K" );
 		}
 
-		//aLogItem.SendName = pMover->m_szName;
-		//aLogItem.RecvName = "DB";
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pMover->m_szName );
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "DB" );
 
@@ -2049,7 +1852,6 @@ BOOL CDbManager::RemoveItemtoCharacter( CMover* pMover, CQuery *qry, CQuery *qry
 		aLogItem.idRecvPlayer = 0;
 		//////////////////////////////////////////////////////////////////////////
 
-		//aLogItem.ItemName = OneItem;
 		// mirchang_100409 item name -> item Id
 		char szItemId[32] = {0, };
 		if( lstrlen( item.OneItem ) > 0 )
@@ -2108,7 +1910,6 @@ BOOL CDbManager::RemoveItemDeleteQuery( CQuery *pQry, int nNo )
 	CMover Mover;
 
 	T_CHARACTER_STR_INFO tCharacter( Mover, "S7" );
-// 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "S7" );
  	tCharacter.nPlayerSlot = nNo;
 
 	if( DBQryCharacter( pQry, &tCharacter ) == false )
@@ -2146,7 +1947,6 @@ BOOL CDbManager::CreateDbWorkers( void )
 		m_hThreadGet[i]		= chBEGINTHREADEX( NULL, 0, _GetThread, (LPVOID)this, 0, &dwThreadId ); 
 		FLASSERT( m_hThreadGet[i] );
 		SetThreadPriority( m_hThreadGet[i], THREAD_PRIORITY_BELOW_NORMAL );
-//		Sleep( 1000 );
 		if( WaitForSingleObject( s_hHandle, SEC( 3 ) ) == WAIT_TIMEOUT )
 			FLTRACE_LOG( PROGRAM_NAME, _T( "DATABASESERVER.EXE\t// TIMEOUT\t// ODBC" ) );
 	}
@@ -2157,7 +1957,6 @@ BOOL CDbManager::CreateDbWorkers( void )
 		m_hThreadPut[i]		= chBEGINTHREADEX( NULL, 0, _PutThread, (LPVOID)this, 0, &dwThreadId ); 
 		FLASSERT( m_hThreadPut[i] );
 		SetThreadPriority( m_hThreadPut[i], THREAD_PRIORITY_BELOW_NORMAL );
-//		Sleep( 1000 );
 		if( WaitForSingleObject( s_hHandle, SEC( 3 ) ) == WAIT_TIMEOUT )
 			FLTRACE_LOG( PROGRAM_NAME, _T( "DATABASESERVER.EXE\t// TIMEOUT\t// ODBC" ) );
 	}
@@ -2605,35 +2404,15 @@ void CDbManager::PutThread( void )	// log
 				break;
 
 			//case QM_CONSIGNMENT_SALE_GET_REGISTED_COUNT:
-			//	ConsignmentSale_GetRegistedCount( pQueryChar, pQueryLog, lpDbOverlappedPlus );
-			//	break;
 			//case QM_CONSIGNMENT_SALE_REGIST:
-			//	ConsignmentSale_Regist( pQueryChar, pQueryLog, lpDbOverlappedPlus );
-			//	break;
 			//case QM_CONSIGNMENT_SALE_CANCEL_REGISTED:
-			//	ConsignmentSale_CancelRegisted( pQueryChar, pQueryLog, lpDbOverlappedPlus );
-			//	break;
 			//case QM_CONSIGNMENT_SALE_REGISTED_INFO_LIST:
-			//	ConsignmentSale_RegistedInfoList( pQueryChar, pQueryLog, lpDbOverlappedPlus );
-			//	break;
 			//case QM_CONSIGNMENT_SALE_GET_PRICE:
-			//	ConsignmentSale_GetPrice( pQueryChar, pQueryLog, lpDbOverlappedPlus );
-			//	break;
 			//case QM_CONSIGNMENT_SALE_CLEAR_RESERVED_INFO:
-			//	ConsignmentSale_ClearReserveInfo( pQueryChar, pQueryLog, lpDbOverlappedPlus );
-			//	break;
 			//case QM_CONSIGNMENT_SALE_BUY_ITEM:
-			//	ConsignmentSale_BuyItem( pQueryChar, pQueryLog, lpDbOverlappedPlus );
-			//	break;
 			//case QM_CONSIGNMENT_SALE_COLLECT_SALE_GOLD:
-			//	ConsignmentSale_CollectSaleGold( pQueryChar, pQueryLog, lpDbOverlappedPlus );
-			//	break;
 			//case QM_CONSIGNMENT_SALE_SEARCH:
-			//	ConsignmentSale_Search( pQueryChar, pQueryLog, lpDbOverlappedPlus );
-			//	break;
 			//case QM_CONSIGNMENT_SALE_SALE_GOLD_INFO_LIST:
-			//	ConsignmentSale_SaleGoldInfoList( pQueryChar, pQueryLog, lpDbOverlappedPlus );
-			//	break;
 
 			case QM_CHARACTER_SERVER_TRANSFORM:
 				CharacterServerTransform( pQueryChar, lpDbOverlappedPlus );
@@ -2695,7 +2474,6 @@ void CDbManager::UpdateThread( void )
 			return;
 		}
 
-//		SetEvent( m_hWait );
 
 		pMover	= (CMover*)dwCompletionKey;
 		SavePlayer( pQuery, pQueryLog, pMover, szQuery, MAX_QUERY_SIZE );
@@ -2774,14 +2552,12 @@ void CDbManager::CreateGuild( CQuery* pQuery, CQuery* pQueryLog, LPDB_OVERLAPPED
 		if( info[i].idPlayer != 0 )
 		{
 			GUILD_QUERYINFO qi2( "A2" );
-//			qi2.idPlayer	= idPlayer;
 			qi2.idPlayer	= info[i].idPlayer;
 			qi2.idGuild	= idGuild;
 			qi2.nLevel		= ( i == 0? GUD_MASTER: GUD_ROOKIE );
 			DBQryGuild( szQuery, _countof( szQuery ), qi2 );
 			if( FALSE == pQuery->Exec( szQuery ) )
 			{
-//				FLERROR_LOG( PROGRAM_NAME, _T( "CreateGuild(): A2" ) );
 			}
 		}
 	}
@@ -3538,18 +3314,15 @@ void CDbManager::OpenQueryGuildBank( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOv
 	//	CItemContainer<FLItemElem>	GuildBank;	// Guild bank
 		int							nGoldGuild; // Guild Credit
 		int							nGuildId	= 0;
-//		int							nBufsize	= 0;
 		int							nCount		= 0;
 		ptrdiff_t					nCountTag	= ar2.ReserveSpace( sizeof( nCount ) );
 
 		// 5. Store the query result.
-		//while( bFetch = pQuery->Fetch() )
 		for( bFetch = pQuery->Fetch(); bFetch == TRUE ; bFetch = pQuery->Fetch() )
 		{
 			nCount++;
 			CItemContainer<FLItemElem>	GuildBank;	// Guild bank
 			GuildBank.SetItemContainer( ITYPE_ITEM, CONTAINER_TYPE_GUILD_BANK, MAX_GUILDBANK );
-	//		GuildBank.Clear();
 			
 			nGuildId		= pQuery->GetInt( "m_idGuild" );
 			nGoldGuild		= pQuery->GetInt( "m_nGuildGold" );
@@ -3569,134 +3342,26 @@ void CDbManager::OpenQueryGuildBank( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOv
 				return;
 			}
 			
-// 			int		CountStr		= 0;
-// 			int		IndexItem		= 0;
-// 			int		itemCount		= 0;
-// 			bool	bExistOldData	= false;
 // 			
 // 
-// 			char	Bank[7500]		= { 0, };
-// 			pQuery->GetStr( "m_GuildBank", Bank, _countof( Bank ) );
-// 			VERIFY_GUILD_STRING( Bank, g_GuildMng.GetGuild(nGuildId)->m_szGuild );
-// 			while( '$' != Bank[CountStr] )
-// 			{
-// 				bExistOldData	= true;
 // 
 // 				FLItemElem BufItemElem;
-// 				IndexItem = GetOneItem( &BufItemElem, Bank, &CountStr );
-// 				if( IndexItem == -1 )
-// 				{
-// 					FLERROR_LOG( PROGRAM_NAME, _T( "No property. %d, %d" ), nGuildId, BufItemElem.m_dwItemId );
-// 				}
-// 				else
-// 				{
-// 					if( IndexItem >= MAX_GUILDBANK )
-// 					{
-// 						FLERROR_LOG( PROGRAM_NAME, _T( "IndexItem %d, %d" ), nGuildId, IndexItem );
-// 						FLERROR_LOG( PROGRAM_NAME, _T( "GuildBank = %s" ), Bank );
-// 						return;
-// 					}
-// 					GuildBank.m_apItem[IndexItem] = BufItemElem;
-// 				}
-// 			}
-// 
-// 			GuildBank.SetAllocedSerialNumber( GetSerialNumberStatus( Bank, &CountStr ) );
 // 
 // 
-// 			CountStr		= 0;
-// 			char m_apIndex[512]		= { 0, };
-// 			pQuery->GetStr( "m_apIndex", m_apIndex, _countof( m_apIndex ) );
-// 			VERIFY_GUILD_STRING( m_apIndex, g_GuildMng.GetGuild(nGuildId)->m_szGuild );
-// 			while( '$' != m_apIndex[CountStr] )
-// 			{
-// 				GuildBank.m_apIndex[itemCount]	= (DWORD)GetIntFromStr( m_apIndex, &CountStr );
-// 				itemCount++;
-// 			}
+// 
 // 			
-// 			CountStr	= 0;
-// 			int IndexObjIndex	= 0;
-// 			char ObjIndex[512]	= {0,};
-// 			pQuery->GetStr( "m_dwObjIndex", ObjIndex, _countof( ObjIndex ) );
-// 			VERIFY_GUILD_STRING( ObjIndex, g_GuildMng.GetGuild(nGuildId)->m_szGuild );
-// 			while( '$' != ObjIndex[CountStr] )
-// 			{
-// 				GuildBank.m_apItem[IndexObjIndex].m_dwObjIndex	= (DWORD)GetIntFromStr( ObjIndex, &CountStr );
-// 				IndexObjIndex++;
-// 			}
 // 		
 // 
-// 			CountStr	= 0;
-// 			int nExtBank = 0;
-// 			char ExtBank[2000] = {0,};
-// 			pQuery->GetStr( "m_extGuildBank", ExtBank, _countof( ExtBank ) );
-// 			VERIFYSTRING( ExtBank, g_GuildMng.GetGuild(nGuildId)->m_szGuild );
-// 			while( '$' != ExtBank[CountStr] )
-// 			{
-// 				GuildBank.m_apItem[nExtBank].m_bCharged					= (BOOL)GetIntPaFromStr( ExtBank, &CountStr );
-// 				if( GuildBank.m_apItem[nExtBank].m_bCharged != 1 )
-// 					GuildBank.m_apItem[nExtBank].m_bCharged	= 0;
-// 				GuildBank.m_apItem[nExtBank].m_dwKeepTime				= (DWORD)GetIntPaFromStr( ExtBank, &CountStr );
 // 
 // //				GuildBank.m_apItem[nExtBank].SetRandomOptItemId( GetInt64PaFromStr( ExtBank, &CountStr ) );
 // 
-// 				__int64 n64RandomOpionId = GetInt64PaFromStr( ExtBank, &CountStr );
-// 				GuildBank.m_apItem[nExtBank].RandomOptionDataConverting( n64RandomOpionId );
 // 
-// 				GuildBank.m_apItem[nExtBank].m_bTranformVisPet = static_cast<BOOL>( GetIntPaFromStr( ExtBank, &CountStr ) );
 // 
-// 				++CountStr;
-// 				++nExtBank;
-// 			}
 // 		
-// 			CountStr	= 0;
-// 			int nPirecingBank = 0;
-// 			char PirecingBank[4000] = {0,};
-// 			pQuery->GetStr( "m_GuildBankPiercing", PirecingBank, _countof( PirecingBank ) );
-// 			VERIFYSTRING( PirecingBank, g_GuildMng.GetGuild(nGuildId)->m_szGuild );
-// 			while( '$' != PirecingBank[CountStr] )
-// 			{
-// 				LoadPiercingInfo( GuildBank.m_apItem[nPirecingBank], PirecingBank, &CountStr );
-// 				++nPirecingBank;
-// 			}
 // 
-// 			CountStr	= 0;
-// 			int nGuildBankPet = 0;
-// 			char szGuildBankPet[4200] = {0,};
-// 			pQuery->GetStr( "szGuildBankPet", szGuildBankPet, _countof( szGuildBankPet ) );
-// 			VERIFYSTRING( szGuildBankPet, g_GuildMng.GetGuild(nGuildId)->m_szGuild );
-// 			while( '$' != szGuildBankPet[CountStr] )
-// 			{
 // 	//			SAFE_DELETE( GuildBank.m_apItem[nGuildBankPet].m_pPet );
-// 				BOOL bPet	= (BOOL)GetIntFromStr( szGuildBankPet, &CountStr );
-// 				if( bPet )
-// 				{
-// 					CPet* pPet	= GuildBank.m_apItem[nGuildBankPet].m_pPet	= new CPet;
-// 					BYTE nKind	= (BYTE)GetIntFromStr( szGuildBankPet, &CountStr );
-// 					pPet->SetKind( nKind );
-// 					BYTE nLevel	= (BYTE)GetIntFromStr( szGuildBankPet, &CountStr );
-// 					pPet->SetLevel( nLevel );
-// 					DWORD dwExp	= (DWORD)GetIntFromStr( szGuildBankPet, &CountStr );
-// 					pPet->SetExp( dwExp );
-// 					WORD wEnergy	= (WORD)GetIntFromStr( szGuildBankPet, &CountStr );
-// 					pPet->SetEnergy( wEnergy );
-// 					WORD wLife	= (WORD)GetIntPaFromStr( szGuildBankPet, &CountStr );
-// 					pPet->SetLife( wLife );
-// 					for( int i = PL_D; i <= pPet->GetLevel(); i++ )
-// 					{
-// 						BYTE nAvailLevel	= (BYTE)GetIntPaFromStr( szGuildBankPet, &CountStr );
-// 						pPet->SetAvailLevel( i, nAvailLevel );
-// 					}
-// 					char szFmt[MAX_PET_NAME_FMT]	= { 0,};
-// 					GetStrFromStr( szGuildBankPet, szFmt, &CountStr );
-// 					char szName[MAX_PET_NAME]	= { 0,};
-// 					GetDBFormatStr( szName, MAX_PET_NAME, szFmt );
-// 					pPet->SetName( szName );
-// 				}
 // 	//			++CountStr;
-// 				++nGuildBankPet;
-// 			}
 // 
-// 			GuildBank.RefreshIndex();
 
 			ar2 << nGuildId;
 			ar2 << nGoldGuild;
@@ -3712,8 +3377,6 @@ void CDbManager::OpenQueryGuildBank( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOv
 		// Send the packet to the world server.
 		SEND( ar2, CDPTrans::GetInstance(), lpDbOverlappedPlus->dpid );
 
-// 		if( bFetch == FALSE )
-// 			break;
 	} while( bFetch == TRUE );
 
 	SAFE_DELETE( pBankQuery );
@@ -3752,7 +3415,6 @@ void CDbManager::UpdateGuildBankUpdate( CQuery* pQuery, CQuery* pQueryLog, LPDB_
 		idPlayer = 0;
 
 //	ItemContainerStruct icsGuildBank;
-//	SaveGuildBank( &GuildBank, &icsGuildBank );
 
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 	FLSPrintf( szQuery, _countof( szQuery ),
@@ -4368,7 +4030,6 @@ bool	CDbManager::DbQryMail( CQuery* pQuery, const PT_MAIL_STR_INFO ptMail )
 	pQuery->BindParameterInt( SQL_PARAM_INPUT, &ptMail->nRepair );
 	pQuery->BindParameterInt( SQL_PARAM_INPUT, &ptMail->nMaterial );
 	pQuery->BindParameterInt( SQL_PARAM_INPUT, &ptMail->nFlag );
-//	pQuery->BindParameterInt64( SQL_PARAM_INPUT, &ptMail->dwSerialNumber );
 	pQuery->BindParameterInt( SQL_PARAM_INPUT, &ptMail->dwSerialNumber );
 	pQuery->BindParameterInt( SQL_PARAM_INPUT, &ptMail->nOPtion );
 	pQuery->BindParameterInt( SQL_PARAM_INPUT, &ptMail->nItemResist );
@@ -4817,24 +4478,9 @@ void	CDbManager::WriteFileLogCharacter( const TCHAR* _pFileName, const TCHAR* _p
 //////////////////////////////////////////////////////////////////////////
 
 //void CDbManager::MakeQueryAddMail( char * szSql, const size_t cchSql, const CMail * pMail, const u_long idReceiver )
-//{
 //	FLItemElem item;
 //	CPet pet;
-//	BOOL bPet	= FALSE;
-//	if( pMail->m_pItemElem )
-//	{
-//		item	= *pMail->m_pItemElem;
-//		if( pMail->m_pItemElem->m_pPet )
-//		{
-//			pet		= *pMail->m_pItemElem->m_pPet;
-//			bPet	= TRUE;
-//		}
-//	}
-//	else
-//		item.m_nItemNum = 0;
 //
-//	if( item.GetProp() && item.GetProp()->IsUltimate() )
-//	{
 //		FLSPrintf( szSql, cchSql, "{call MAIL_STR('A1', %d, '%02d', '%07d', '%07d', %d, %d, %d, ?, ?,"
 //			"%d, %d, %d, %d, %d, %d, %d, %d,"
 //			"%d, %d, %d, %d, %d, %d, %d,"
@@ -4859,9 +4505,6 @@ void	CDbManager::WriteFileLogCharacter( const TCHAR* _pFileName, const TCHAR* _p
 //			, item.GetGeneralPiercingItemID( 5 ), item.GetGeneralPiercingItemID( 6 ), item.GetGeneralPiercingItemID( 7 ), item.GetGeneralPiercingItemID( 8 ),  item.GetGeneralPiercingItemID( 9 )
 //			, item.GetGeneralPiercingSize()
 //			);
-//	}
-//	else
-//	{
 //		FLSPrintf( szSql, cchSql, "{call MAIL_STR('A1', %d, '%02d', '%07d', '%07d', %d, %d, %d, ?, ?,"
 //			"%d, %d, %d, %d, %d, %d, %d, %d,"
 //			"%d, %d, %d, %d, %d, %d, %d,"
@@ -4886,19 +4529,12 @@ void	CDbManager::WriteFileLogCharacter( const TCHAR* _pFileName, const TCHAR* _p
 //			, 0, 0, 0, 0, 0
 //			, 0
 //			);
-//	}
-//}
 
 //////////////////////////////////////////////////////////////////////////
 // BEGIN110119
 
 // void CDbManager::MakeQueryAddMail( char * szSql, const size_t cchSql, const CMail * pMail, const u_long idReceiver )
-// {
-// 	FLSPrintf( szSql, cchSql, "{call MAIL_STR(" );
-// 	const size_t size		= FLStrlen( szSql, cchSql );
 // 
-// 	MakeQueryMailParam( szSql + size, cchSql - size, pMail, idReceiver );
-// }
 
 // END110119
 //////////////////////////////////////////////////////////////////////////
@@ -4920,7 +4556,6 @@ void CDbManager::MakeQuery_CooperativeContributionsRewardItemMail( const u_long 
 	//////////////////////////////////////////////////////////////////////////
 	// BEGIN110119
 
-// 	MakeQueryMailParam( o_szSql + size, cchSql - size, pMail, idReceiver );
 
 	// END110119
 	//////////////////////////////////////////////////////////////////////////
@@ -4931,24 +4566,9 @@ void CDbManager::MakeQuery_CooperativeContributionsRewardItemMail( const u_long 
 // BEGIN110119
 
 // void CDbManager::MakeQueryMailParam( char * szSql, const size_t cchSql, const CMail * pMail, const u_long idReceiver )
-// {
 // 	FLItemElem item;
 // 	CPet pet;
-// 	BOOL bPet	= FALSE;
-// 	if( pMail->m_pItemElem )
-// 	{
-// 		item	= *pMail->m_pItemElem;
-// 		if( pMail->m_pItemElem->m_pPet )
-// 		{
-// 			pet		= *pMail->m_pItemElem->m_pPet;
-// 			bPet	= TRUE;
-// 		}
-// 	}
-// 	else
-// 		item.m_nItemNum = 0;
 // 
-// 	if( item.GetProp() && item.GetProp()->IsUltimate() )
-// 	{
 // 		FLSPrintf( szSql, cchSql, "'A1', %d, '%02d', '%07d', '%07d', %d, %d, %d, ?, ?,"
 // 			"%d, %d, %d, %d, %d, %d, %d, %d,"
 // 			"%d, %d, %d, %d, %d, %d, %d,"
@@ -4973,9 +4593,6 @@ void CDbManager::MakeQuery_CooperativeContributionsRewardItemMail( const u_long 
 // 			, item.GetGeneralPiercingItemID( 5 ), item.GetGeneralPiercingItemID( 6 ), item.GetGeneralPiercingItemID( 7 ), item.GetGeneralPiercingItemID( 8 ),  item.GetGeneralPiercingItemID( 9 )
 // 			, item.GetGeneralPiercingSize()
 // 			);
-// 	}
-// 	else
-// 	{
 // 		FLSPrintf( szSql, cchSql, "'A1', %d, '%02d', '%07d', '%07d', %d, %d, %d, ?, ?,"
 // 			"%d, %d, %d, %d, %d, %d, %d, %d,"
 // 			"%d, %d, %d, %d, %d, %d, %d,"
@@ -5000,8 +4617,6 @@ void CDbManager::MakeQuery_CooperativeContributionsRewardItemMail( const u_long 
 // 			, 0, 0, 0, 0, 0
 // 			, 0
 // 			);
-// 	}
-// }
 
 // END110119
 //////////////////////////////////////////////////////////////////////////
@@ -5433,7 +5048,6 @@ void CDbManager::GuildThread( void )
 			case QM_QUERY_MAIL_BOX:
 				{
 // 					//	BEGINTEST
-// 					FLINFO_LOG( PROGRAM_NAME, _T( "QM_QUERY_MAIL_BOX" ) );
 
 					CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 					u_long idReceiver;
@@ -5457,10 +5071,6 @@ void CDbManager::GuildThread( void )
 				}
 				break;
 			//case QM_COOPERATIVE_CONTRIBUTIONS_GET_CONTRIBUTION_INFO_AND_CLEAR_EXPIRED:
-			//	{
-			//		ExecCooperativeContributions_GetContributionInfo_And_ClearExpired( pQuery, lpDbOverlappedPlus );
-			//	}
-			//	break;
 			case QM_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE:
 				{
 					ExecCooperativeContributions_Contribute( pQuery, lpDbOverlappedPlus );
@@ -5479,10 +5089,6 @@ void CDbManager::GuildThread( void )
 				}
 				break;
 			//case QM_COOPERATIVE_CONTRIBUTIONS_TRY_REWARD_ITEM:
-			//	{
-			//		ExecCooperativeContributions_TryRewardItem( pQuery, lpDbOverlappedPlus );
-			//	}
-			//	break;
 			case QM_COOPERATIVE_CONTRIBUTIONS_TRY_WRITE_ITEM_REWARD_INFO:
 				{
 					ExecCooperativeContributions_TryWriteItemRewardInfo( pQuery, lpDbOverlappedPlus );
@@ -5513,10 +5119,6 @@ void CDbManager::GuildThread( void )
 				break;
 
 // 			case GUILD_BANK_INPUT_GOLD:
-// 				{
-// 					GuildBankInputGold( pQuery, pQueryLog, lpDbOverlappedPlus );
-// 				}
-// 				break;
 
 			case GUILD_BANK_OUTPUT_GOLD:
 				{
@@ -5774,19 +5376,7 @@ void CDbManager::OutGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverla
 
 	if( pQuery->Exec( szQuery ) )
 	{
-// 		BOOL bFind = FALSE;
 // 		__GUILDCOMBATJOIN GCJoin;
-// 		for( DWORD gci = 0 ; gci < m_vecGuildCombat.size() ; ++gci )
-// 		{
-// 			if( idGuild == m_vecGuildCombat[gci].uGuildId )
-// 			{
-// 				bFind = TRUE;
-// 				GCJoin = m_vecGuildCombat[gci];
-// 				break;
-// 			}
-// 		}
-// 		if( bFind )
-// 			GCJoin.bRequest = FALSE;
 
 		for( std::vector< __GUILDCOMBATJOIN >::iterator pos = m_vecGuildCombat.begin(); pos != m_vecGuildCombat.end(); ++pos )
 		{
@@ -5899,8 +5489,6 @@ void CDbManager::ResultGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOve
 			ar >> nPrizePlyaer;
 			if( m_uBestPlayer == uidPlayer )
 				nPrizePlyaer = 1;
-//			if( 0 < nPrizePlyaer )
-//				m_uBestPlayer = uidPlayer;
 
 			memset( szQuery, 0, sizeof( szQuery ) );
 			FLSPrintf( szQuery, _countof( szQuery ), "uspGradeCombatPlayer %d,'%02d','%06d','%07d',%d,%I64d", 
@@ -6136,9 +5724,6 @@ void CDbManager::SetPlayerName( CQuery* pQueryChar, CQuery* pQueryLog, LPDB_OVER
 	FLStrcpy( Mover.m_szName, _countof( Mover.m_szName ), lpszPlayer );
 
 	T_CHARACTER_STR_INFO tCharacter( Mover, "U4" );
-// 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "U4" );
-// 	tCharacter.dwPlayerId = idPlayer;
-// 	FLStrcpy( tCharacter.szPlayerName, _countof( tCharacter.szPlayerName ), lpszPlayer );
 
 	if( DBQryCharacter( pQueryChar, &tCharacter ) == true )
 	{
@@ -6401,7 +5986,6 @@ bool CDbManager::DBQryCharacter( CQuery* pQuery, const PT_CHARACTER_STR_INFO ptC
 	}
 
 	WriteLogCharacter( ptCharacter );
-	//SendMessage ( hMainWnd, WM_CLOSE, 0, 0 );
 	
 	return false;
 }
@@ -6728,9 +6312,7 @@ BOOL CDbManager::LoadPost( void )
 		pMail->m_byRead	= (BYTE)m_qryPostProc.GetInt( "byRead" );
 
 		//	mulcom	BEGIN100420	
-		//m_qryPostProc.GetStr( "szTitle", pMail->m_szTitle );
 		char	szTempTitle[128] = { 0 };
-		//mem_set( szTempTitle, 0, sizeof(szTempTitle) );
 		m_qryPostProc.GetStr( "szTitle", szTempTitle, _countof( szTempTitle ) );
 		
 		::memcpy( pMail->m_szTitle, szTempTitle, sizeof(pMail->m_szTitle) );
@@ -7182,7 +6764,6 @@ void	CDbManager::PostMail( CQuery & kQuery, const u_long uReceiver, const u_long
 
 		CPost *pPost    = CPost::GetInstance();
 
-		//	CMclAutoLock	Lock( pPost->m_csPost );
 		pPost->m_csPost.Enter();
 		BOOL bResult	= CPost::GetInstance()->AddMail( uReceiver, pMail ) > 0;
 		pPost->m_csPost.Leave();
@@ -7239,7 +6820,6 @@ void CDbManager::RemoveMail( CQuery* pQuery, LPDB_OVERLAPPED_PLUS pov )
 	ar >> idReceiver >> nMail;
 
 	CPost *pPost    = CPost::GetInstance();
-//	CMclAutoLock	Lock( pPost->m_csPost );
 	pPost->m_csPost.Enter();	// l
 
 	CMailBox* pMailBox	= pPost->GetMailBox( idReceiver );
@@ -7302,7 +6882,6 @@ void CDbManager::RemoveMailItem( CQuery* pQuery, LPDB_OVERLAPPED_PLUS pov )
 	ar >> idReceiver >> nMail >> uQuery;
 
 	CPost* pPost = CPost::GetInstance();
-//	CMclAutoLock	Lock( pPost->m_csPost );
 	pPost->m_csPost.Enter();	// l
 
 	CMailBox* pMailBox	= pPost->GetMailBox( idReceiver );
@@ -7339,7 +6918,6 @@ void CDbManager::RemoveMailGold( CQuery* pQuery, LPDB_OVERLAPPED_PLUS pov )
 	ar >> idReceiver >> nMail >> uQuery;
 
 	CPost* pPost = CPost::GetInstance();
-//	CMclAutoLock	Lock( pPost->m_csPost );
 	pPost->m_csPost.Enter();	// l
 
 	CMailBox* pMailBox	= pPost->GetMailBox( idReceiver );
@@ -7376,7 +6954,6 @@ void CDbManager::ReadMail( CQuery* pQuery, LPDB_OVERLAPPED_PLUS pov )
 	ar >> idReceiver >> nMail;
 
 	CPost* pPost = CPost::GetInstance();
-//	CMclAutoLock	Lock( pPost->m_csPost );
 	pPost->m_csPost.Enter();	// l
 
 	CMailBox* pMailBox	= pPost->GetMailBox( idReceiver );
@@ -7460,7 +7037,6 @@ BOOL CDbManager::QueryGetMailRealTime( CQuery* pQuery )
 		pMail->m_byRead	= (BYTE)pQuery->GetInt( "byRead" );
 
 		//	mulcom	BEGIN100420	
-		//pQuery->GetStr( "szTitle", pMail->m_szTitle );
 		char	szTempTitle[128] = { 0 };
 		pQuery->GetStr( "szTitle", szTempTitle, _countof( szTempTitle ) );
 
@@ -7642,7 +7218,6 @@ void CDbManager::call_uspXXXMultiServer( CQuery* pQuery, LPDB_OVERLAPPED_PLUS po
 
 DB_OVERLAPPED_PLUS*		CDbManager::AllocRequest( void )
 {
-	//	return	m_pDbIOData->Alloc();
 	DB_OVERLAPPED_PLUS* ptr	= m_pDbIOData->Alloc();
 	memset( ptr, 0, sizeof(*ptr) );
 	return ptr;
@@ -7981,7 +7556,6 @@ void CDbManager::GuildBankLogView( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOver
 	}
 	else
 	{
-//		BEFORESENDSOLE( out, PACKETTYPE_GUILDLOG_VIEW, dpidMulti);
 		BEFORESENDDUAL( out, PACKETTYPE_GUILDLOG_VIEW, DPID_UNKNOWN, DPID_UNKNOWN);
 		int		nCount = 0,m_Item = 0,Item_count = 0,nAbilityOption = 0;
 		CTime	date;
@@ -8022,7 +7596,6 @@ void CDbManager::GuildBankLogView( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOver
 
 		out.WriteReservedSpace( nCountTag, &nCount, sizeof( nCount ) );
 		SEND( out, CDPTrans::GetInstance(), dpidMulti );
-//		SEND( out, CDPTrans::GetInstance(), g_uIdofMulti );
 	}
 }
 
@@ -8069,7 +7642,6 @@ void CDbManager::SealChar( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPl
 		ptrdiff_t nCountTag = out.ReserveSpace( sizeof( nCount ) );
 		out << idReceiver;
 
-//		char szDate[13] = {0,};
 		while( pQuery->Fetch() )
 		{
 			playerslot = pQuery->GetInt( "playerslot" );		// 
@@ -8109,7 +7681,6 @@ void CDbManager::SealCharConm( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlapp
 	ar >> idPlayer;
 	ar >> g_uIdofMulti;			
 
-//	DPID	dpidMulti = lpDbOverlappedPlus->dpid;
 
 	//////////////////////////////////////////////////////////////////////////
 	// BEGIN110119
@@ -8184,7 +7755,6 @@ void CDbManager::SealCharGet( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 		out << idReceiver;	
 		out << dwGetID;	
 
-//		char szDate[13] = {0,};
 		while( pQuery->Fetch() )
 		{
 			playerslot = pQuery->GetInt( "playerslot" );
@@ -8228,7 +7798,6 @@ void CDbManager::SealCharSet( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappe
 	ar >> lSetPlayerSlot;			
 	ar >> dwSealPlayerID;			
 
-//	DPID	dpidMulti = lpDbOverlappedPlus->dpid;
 
 	
 	//////////////////////////////////////////////////////////////////////////
@@ -8408,7 +7977,6 @@ void	CDbManager::ExecCooperativeContributions_Contribute( CQuery* pQuery, LPDB_O
 			T_W2DB_PACKET_CONTRIBUTE_ACK ack;
 			ack.idPlayer				= req.idPlayer;
 			ack.dwContributionID		= req.dwContributionID;
-			//ack.tmStart					= req.tmStart;			//ack.eContributionKind		= req.eContributionKind;	//ack.dwIndexOfKind			= req.dwIndexOfKind;
 
 			BEFORESENDDUAL( out, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK, DPID_UNKNOWN, DPID_UNKNOWN );
 			ack.dwContiributionCount	= pQuery->GetInt( "dwContributedCount" );
@@ -8460,7 +8028,6 @@ void	CDbManager::ExecCooperativeContributions_GetContributed( CQuery* pQuery, LP
 			ack.dwContributionID		= req.dwContributionID;
 			ack.tmStart					= req.tmStart;
 			ack.tmEnd					= req.tmEnd;
-			//ack.eContributionKind		= req.eContributionKind;			//ack.dwIndexOfKind			= req.dwIndexOfKind;
 
 			BEFORESENDDUAL( out, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_CONTRIBUTED_ACK, DPID_UNKNOWN, DPID_UNKNOWN );
 			ack.dwContiributionCount	= pQuery->GetInt( "dwContributedCount" );
@@ -8507,48 +8074,20 @@ void	CDbManager::ExecCooperativeContributions_GetRanking( CQuery* pQuery, LPDB_O
 }
 //
 //void	CDbManager::ExecCooperativeContributions_TryRewardItem( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
-//{
 //	T_W2DB_PACKET_TRY_REWARD_ITEM_REQ req;
 //
-//	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
-//	ar.Read( &req, sizeof( req ) );
 //
-//	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
 //	FLSPrintf( szQuery, _countof( szQuery ), "{ ? = call usp_CooperativeContributions_TryRewardItem ( '%02d', %u, '%s', '%s' ) }"
 //		, g_appInfo.dwSys, req.dwContributionID
-//		, FLTmToString( req.tmStart, FLTm::E_FORMAT::YYYYMMDD_HHMMSS ).c_str(), FLTmToString( req.tmEnd, FLTm::E_FORMAT::YYYYMMDD_HHMMSS ).c_str() );
 //
-//	if( pQuery->PrepareQuery( szQuery ) == FALSE )
-//	{
-//		return;
-//	}
 //
-//	int nOutBind		= 0;
-//	SQLINTEGER cbLen	= SQL_NTS;
-//	int nRet			= 0;
-//	BOOL bRet			= TRUE;
 //
-//	bRet				&= pQuery->BindParameter( ++nOutBind, SQL_PARAM_OUTPUT, SQL_C_SLONG, SQL_INTEGER, 0, 0, &nRet, 0, &cbLen );
 //
-//	if( pQuery->Exec( szQuery ) == FALSE )
-//	{ 
-//		FLERROR_LOG( PROGRAM_NAME, _T( "[Exec] %s" ), szQuery ); 
-//	}
-//	else
-//	{
-//		T_W2DB_PACKET_TRY_REWARD_ITEM_ACK ack = { 0 };
 //		//pQuery->GetStr( "m_szName", ack.arrNameString[ i ], _countof( ack.arrNameString[ i ] ) );
-//		ack.dwContributionID= req.dwContributionID;
 //		//ack.eResult			= static_cast< T_W2DB_PACKET_TRY_REWARD_ITEM_ACK::E_RESULT >( pQuery->GetInt( "nRet" ) );
-//		ack.eResult			= static_cast< T_W2DB_PACKET_TRY_REWARD_ITEM_ACK::E_RESULT >( nRet ); //static_cast< T_W2DB_PACKET_TRY_REWARD_ITEM_ACK::E_RESULT >( pQuery->GetInt( "nRet" ) );
 //		//ack.eResult			= ( T_W2DB_PACKET_TRY_REWARD_ITEM_ACK::E_RESULT )pQuery->GetInt( "nResult" ); //static_cast< T_W2DB_PACKET_TRY_REWARD_ITEM_ACK::E_RESULT >( pQuery->GetInt( "nRet" ) );
 //
-//		BEFORESENDDUAL( out, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_TRY_REWARD_ITEM_ACK, DPID_UNKNOWN, DPID_UNKNOWN );
-//		out.Write( &ack, sizeof( ack ) );
 //
-//		SEND( out, CDPTrans::GetInstance(), DPID_ALLPLAYERS );
-//	}
-//}
 
 void	CDbManager::ExecCooperativeContributions_TryWriteItemRewardInfo( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
@@ -8570,7 +8109,6 @@ void	CDbManager::ExecCooperativeContributions_TryWriteItemRewardInfo( CQuery* pQ
 
 	int nRet			= 0;
 
-	//bRet				&= pQuery->BindParameter( ++nOutBind, SQL_RETURN_VALUE, SQL_C_SLONG, SQL_INTEGER, 0, 0, &nRet, 0, &cbLen );
 	pQuery->BindParameterInt( SQL_PARAM_OUTPUT, &nRet );
 
 	if( pQuery->Exec( szQuery ) == FALSE )
@@ -8580,7 +8118,6 @@ void	CDbManager::ExecCooperativeContributions_TryWriteItemRewardInfo( CQuery* pQ
 	else
 	{
 		T_W2DB_PACKET_TRY_WRITE_ITEM_REWARD_INFO_ACK ack = { 0 };
-		//pQuery->GetStr( "m_szName", ack.arrNameString[ i ], _countof( ack.arrNameString[ i ] ) );
 		ack.dwContributionID= req.dwContributionID;
 		ack.tmStart			= req.tmStart;
 		ack.tmEnd			= req.tmEnd;
@@ -8677,7 +8214,6 @@ void	CDbManager::ExecRecord_GetDungeonRanking( CQuery* pQuery, LPDB_OVERLAPPED_P
 	T_PACKET_COLOSSEUM_GET_RANKING_INFO ack = { 0 };
 
 	const int RANKING_KIND_MAX = 3;
-	//const int DUNGEON_LEVEL_MAX = 2;
 
 	for( int eDungeonLevel = 0; eDungeonLevel < T_PACKET_COLOSSEUM_GET_RANKING_INFO::DUNGEON_LEVEL_MAX; ++eDungeonLevel )
 	{
@@ -8699,7 +8235,6 @@ void	CDbManager::ExecRecord_GetDungeonRanking( CQuery* pQuery, LPDB_OVERLAPPED_P
 			}
 
 			//Get own info
-			//pQuery->GetInt( "m_rank" );
 			char szGuild[ MAX_G_NAME ] = { 0 };
 			pQuery->GetStr( "m_szGuild", szGuild, _countof( szGuild ) );
 			const DWORD dwClearTick		= pQuery->GetInt( "tBestCompleteTime" );
@@ -8768,15 +8303,9 @@ void	CDbManager::ExecRecord_GetDungeonRanking( CQuery* pQuery, LPDB_OVERLAPPED_P
 }
 //
 //void	CDbManager::ExecRecord_SearchDungeonBestPlay( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
-//{
-//	if( pQuery == NULL )
-//		return;
 //
 ////	T_W2DB_PACKET_RECORD_DUNGEON_BEST_COMPLETE_TIME req;
 //
-//	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
-//	ar.Read( &req, sizeof( req ) );
-//}
 
 
 void	CDbManager::SelectSerialNumber( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
@@ -9187,7 +8716,6 @@ bool	CDbManager::UpdateInventory( CMover* pMover, CQuery* pQuery )
 	FLERROR_LOG( PROGRAM_NAME, _T( "UpdateInventory Fetch Failed. Player:[%07d]" ), pMover->m_idPlayer );
 	return false;
 
-	//return false;
 }
 
 void	CDbManager::InsertInventory( CMover* pMover, CQuery* pQuery )
@@ -9491,7 +9019,6 @@ bool	CDbManager::LoadCharacterPocket( CMover* pMover, CQuery* pQuery, int nPocke
 
 	const DWORD MAX_PARAMETER = 3;
 
-//	int nSlot = 0;
 
 	MakeQueryBindParameter( szQuery, _countof( szQuery ), "uspRowPocketLoad", MAX_PARAMETER );
 
@@ -9835,59 +9362,25 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 }
 
 //void CDbManager::ConsignmentSale_GetRegistedCount( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
-//{
-//	using namespace nsConsignmentSale;
 //
-//	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 //
 //	FLPacketWDB_GetRegistedCountReq req;
-//	req.Deserialize( ar );
-//
-//	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
-//	FLSPrintf( szQuery, _countof( szQuery ), "{ call test_uspConsignmentSale_GetRegistedCount ( ?, ? ) }" );
-//
-//	TCHAR szServerIndex[SERVER_INDEX_BUFFER_LEN]	= { 0, };
-//	TCHAR szPlayerId[PLAYER_ID_BUFFER_LEN]		= { 0, };
-//	FLSPrintf( szServerIndex, _countof( szServerIndex ), "%02d", g_appInfo.dwSys );
-//	FLSPrintf( szPlayerId, _countof( szPlayerId ), "%07d", req.m_uPlayerID );
-//
-//	int i					= 0;
-//	SQLINTEGER cbLen = SQL_NTS;
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR,  SQL_CHAR,		_countof(szPlayerId)-1,		0, szPlayerId, 0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR,  SQL_CHAR,		_countof(szServerIndex)-1,	0, szServerIndex, 0, &cbLen );
 //
 //
-//	if( pQuery->Exec( szQuery ) == FALSE )
-//	{ 
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
-//		return;
-//	}
 //
-//	if( pQuery->Fetch() == FALSE )		// NO_DATA
-//	{ 
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
-//		return;
-//	}
+//
+//
+//
 //
 //	FLPacketWDB_GetRegistedCountAck ack;
-//	ack.m_uPlayerID				= req.m_uPlayerID;
-//	ack.m_dwDefaultRegistModeCount = pQuery->GetInt( "nDefaultRegistModeCount" );
-//	ack.m_dwItemRegistModeCount = pQuery->GetInt( "nItemRegistModeCount" );
 //
-//	CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//}
 //
 //
 //void CDbManager::ConsignmentSale_Regist( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
-//{
-//	using namespace nsConsignmentSale;
 //
-//	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 //
 //	FLPacketWDB_RegistReq req;
-//	req.Deserialize( ar );
 //
-//	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
 //	FLSPrintf( szQuery, _countof( szQuery ), " test2_uspConsignmentSale_Insert "
 //		"@nPrice=%d"
 //		",@nOnePrice=%d"
@@ -10057,10 +9550,6 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //		, req.m_kItemElem.GetRandomOptionExtensionAdjValue( 3 )
 //	);
 //
-//	if( pQuery->PrepareQuery( szQuery ) == FALSE )
-//	{
-//			FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );	return;
-//	}
 //
 ////	int i					= 0;
 ////	SQLINTEGER cbLen		= SQL_NTS;
@@ -10069,117 +9558,43 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 ////	pQuery->BindParameter( ++i, SQL_PARAM_OUTPUT, SQL_C_SLONG, SQL_INTEGER, 0, 0, &nRet, 0, &cbLen );
 //
 //	FLPacketWDB_RegistAck ack;
-//	ack.m_uPlayerID				= req.m_uPlayerID;
 //
-//	if( pQuery->Exec( szQuery ) == FALSE )
-//	{ 
 ////		ack.m_eResult				= FLPacketWDB_RegistAck::E_FAILURE;
 ////		CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
-//		return;
-//	}
 //
-//	if( pQuery->Fetch() == FALSE )		// NO_DATA
-//	{ 
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
-//		return;
-//	}
 //
-//	const int nRet				= pQuery->GetInt( "nRet" );
-//	if( nRet != 0 )
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "[ ret(%d) (%s) ]" ), nRet, szQuery ); 
-//		return;
-//	}
 //
 //	//ItemLog
-//	{
 //		LogItemInfo info;
 //		MakeItemLogInfo( info, "s", "ConsignmentSale RegistEnd"
 //			, req.m_szPlayerName, req.m_uPlayerID, NULL_PLAYER_ID, req.m_dwWorldID, req.m_kItemElem, req.m_kItemElem.m_nItemNum, 0, 0 );
-//		if( Exec_ItemLogQuery( *pLogQuery, info ) == FALSE )
-//			FLERROR_LOG( PROGRAM_NAME, _T( "[ (%s) ]" ), szQuery ); 
-//	}
 //
-//	ack.m_eResult				= FLPacketWDB_RegistAck::E_SUCCESS;
-//	CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//}
 //
 //
 //void CDbManager::ConsignmentSale_CancelRegisted( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
-//{
-//	using namespace nsConsignmentSale;
 //
-//	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 //
 //	FLPacketWDB_CancelRegistedReq req;
-//	req.Deserialize( ar );
 //
 //
-//	if( DB_CONSIGNMENT_SALE()._AddReserve( req.m_u64SaleSRL ) == false )
-//	{
 //		FLPacketWDB_CancelRegistedAck ack;
-//		ack.m_uPlayerID			= req.m_uPlayerID;
-//		ack.m_u64SaleSRL		= req.m_u64SaleSRL;
-//		ack.m_eResult			= FLPacket_CancelRegistedAck::E_AREADY_CANCELED;
-//		CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//		return;
-//	}
 //
 //
 //
-//	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
 //	//FLSPrintf( szQuery, _countof( szQuery ), "{ call test2_uspConsignmentSale_Delete ( ?, ?, ? ) }" );
-//	FLSPrintf( szQuery, _countof( szQuery ), "{ ? = call test2_uspConsignmentSale_Delete ( ?, ?, ? ) }" );
 //	//FLSPrintf( szQuery, _countof( szQuery ), "{ ? = call test2_uspConsignmentSale_Delete ( '%s', '%s', %I64u ) }",
 //	//	szPlayerId,	szServerIndex, req.m_u64SaleSRL	);
 //
 //
-//	if( pQuery->PrepareQuery( szQuery ) == FALSE )
-//	{
-//		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );	FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );		return;
-//	}
-//
-//	int i					= 0;
-//	SQLINTEGER cbLen		= SQL_NTS;
-//	int nRet				= 0;
-//
-//	TCHAR szServerIndex[SERVER_INDEX_BUFFER_LEN]	= { 0, };
-//	FLSPrintf( szServerIndex, _countof( szServerIndex ), "%02d", g_appInfo.dwSys );
-//	TCHAR szPlayerId[PLAYER_ID_BUFFER_LEN]		= { 0, };
-//	FLSPrintf( szPlayerId, _countof( szPlayerId ), "%07d", req.m_uPlayerID );
-//
-//	pQuery->BindParameter( ++i, SQL_PARAM_OUTPUT, SQL_C_SLONG, SQL_INTEGER, 0, 0, &nRet, 0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR,  SQL_CHAR,		_countof(szPlayerId)-1,		0, szPlayerId,			0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR,  SQL_CHAR,		_countof(szServerIndex)-1,	0, szServerIndex,		0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_UBIGINT, SQL_INTEGER,						0,	0, &req.m_u64SaleSRL,	0, 0 );
 //
 //
-//	if( pQuery->Exec( szQuery ) == FALSE )
-//	{ 
-//		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
-//		return;
-//	}
+//
+//
+//
 //
 //	FLPacketWDB_CancelRegistedAck ack;
-//	ack.m_uPlayerID			= req.m_uPlayerID;
-//	ack.m_u64SaleSRL		= req.m_u64SaleSRL;
 //
-//	if( pQuery->Fetch() == FALSE )		// NO_DATA
-//	{ 
-//		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
-//		return;
-//	}
 //
-//	if( nRet != 0 )
-//	{
-//		ack.m_eResult			= FLPacket_CancelRegistedAck::E_AREADY_CANCELED;
-//		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
-//		CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//		return;
-//	}
 //
 //	//FLPacketWDB_CancelRegistedAck ack;
 //	//ack.m_uPlayerID			= req.m_uPlayerID;
@@ -10226,136 +9641,58 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 ////	ack.m_u64SaleSRL		= pQuery->GetInt64( "T2.u64ItemInstanceSRL" );
 //	
 //	FLItemElem kItemElem;
-//	int nSerialNumberStatus	= 0;
-//	LoadOneItemCommon( *pQuery, /*"T2",*/ 0, 0, kItemElem, nSerialNumberStatus );
 //
 //
 //	//ItemLog
-//	{
 //		LogItemInfo info;
 //		MakeItemLogInfo( info, "s", "ConsignmentSale CancelComplete"
 //			, req.m_szPlayerName, req.m_uPlayerID, NULL_PLAYER_ID, req.m_dwWorldID, kItemElem, kItemElem.m_nItemNum, 0, 0 );
-//		if( Exec_ItemLogQuery( *pLogQuery, info ) == FALSE )
-//			FLERROR_LOG( PROGRAM_NAME, _T( "[ (%s) ]" ), szQuery ); 
-//	}
 //	
 //
-//	PostMail( *pQuery, req.m_uPlayerID, 0, kItemElem, 0, "", "" );
 //
-//	ack.m_eResult				= FLPacket_CancelRegistedAck::E_SUCCESS;
-//	CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
 //
-//	DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
-//}
 //
 //void CDbManager::ConsignmentSale_RegistedInfoList( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
-//{
-//	using namespace nsConsignmentSale;
 //
-//	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 //
 //	FLPacketWDB_RegistedInfoListReq req;
-//	req.Deserialize( ar );
-//
-//	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
-//	FLSPrintf( szQuery, _countof( szQuery ), "{ call test_uspConsignmentSale_GetRegistedList ( ?, ? ) }" );
-//
-//	TCHAR szServerIndex[SERVER_INDEX_BUFFER_LEN]	= { 0, };
-//	TCHAR szPlayerId[PLAYER_ID_BUFFER_LEN]		= { 0, };
-//	FLSPrintf( szServerIndex, _countof( szServerIndex ), "%02d", g_appInfo.dwSys );
-//	FLSPrintf( szPlayerId, _countof( szPlayerId ), "%07d", req.m_uPlayerID );
-//
-//	int i					= 0;
-//	SQLINTEGER cbLen = SQL_NTS;
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR,  SQL_CHAR,		_countof(szPlayerId)-1,	0, szPlayerId, 0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR,  SQL_CHAR,		_countof(szServerIndex)-1,		0, szServerIndex, 0, &cbLen );
 //
 //
-//	if( pQuery->Exec( szQuery ) == FALSE )
-//	{ 
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
-//		return;
-//	}
+//
+//
+//
 //
 //	FLPacketWDB_RegistedInfoListAck ack;
-//	ack.m_uPlayerID				= req.m_uPlayerID;
 //
 //	// Fill in the first query result.
-//	while( pQuery->Fetch() == TRUE )		// NO_DATA
-//	{ 
-//		int nSerialNumberStatus			= 0;
 //
 //		FLOneSaleInfo kOneSaleInfo;
-//		LoadOneSaleInfoHeader( *pQuery, /*"T1",*/ kOneSaleInfo );
-//		LoadOneItemCommon( *pQuery, /*"T2",*/ 0, 0, kOneSaleInfo.kItemElem, nSerialNumberStatus );
 //
-//		const FLTm tmCurr			= DATE_TIMER().GetCurrentTime();
-//		const long nExpiredSec		= FLTimeToSecond( kOneSaleInfo.tmExpiredDate.year, kOneSaleInfo.tmExpiredDate.hour, kOneSaleInfo.tmExpiredDate.minute, kOneSaleInfo.tmExpiredDate.second );
-//		const long nCurrSec			= FLTimeToSecond( tmCurr.year, tmCurr.hour, tmCurr.minute, tmCurr.second );
-//		kOneSaleInfo.dwRemainSec	= ( nExpiredSec > nCurrSec ) ? ( nExpiredSec - nCurrSec ) : 0;
 //		
-//		ack.m_vecSaleInfoList.push_back( kOneSaleInfo );
-//	}
 //
-//	CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
 //
-//}
 //
 //void CDbManager::ConsignmentSale_GetPrice( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
-//{
-//	using namespace nsConsignmentSale;
 //
-//	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 //
 //	FLPacketWDB_GetPriceReq req;
-//	req.Deserialize( ar );
 //
-//	if( DB_CONSIGNMENT_SALE()._AddReserve( req.m_u64SaleSRL ) == false )
-//	{	
 //		FLPacketWDB_GetPriceAck ack;
-//		ack.m_uPlayerID			= req.m_uPlayerID;
-//		ack.m_u64SaleSRL		= req.m_u64SaleSRL;
-//		ack.m_eResult			= FLPacketWDB_GetPriceAck::E_ALREADY_DELETE;
-//		CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//		return;
-//	}
 //
-//	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
-//	FLSPrintf( szQuery, _countof( szQuery ), "{ call test_uspConsignmentSale_GetPrice ( ?, ? ) }" );
 //
 //	//OUT
-//	int i		= 0;
-//	SQLINTEGER cbLen	= SQL_NTS;
 //
 //	//IN
-//	TCHAR szServerIndex[SERVER_INDEX_BUFFER_LEN]	= { 0, };
-//	FLSPrintf( szServerIndex, _countof( szServerIndex ), "%02d", g_appInfo.dwSys );
 //
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR,  SQL_CHAR,		_countof(szServerIndex)-1,	0, szServerIndex, 0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_UBIGINT, SQL_INTEGER,0,							0, &req.m_u64SaleSRL,	0, 0 );
 //
 //	//EXEC
-//	if( pQuery->Exec( szQuery ) == FALSE )
-//	{ 
-//		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
-//		return;
-//	}
 //
-//	if( pQuery->Fetch() == FALSE )		// NO_DATA
-//	{ 
 //		////This data has already been deleted.
 //		//ack.m_eResult		= FLPacketWDB_GetPriceAck::E_ALREADY_DELETE;
 //		//CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
-//		return;
-//	}
 //
 //
 //	FLPacketWDB_GetPriceAck ack;
-//	ack.m_uPlayerID			= req.m_uPlayerID;
-//	ack.m_u64SaleSRL		= req.m_u64SaleSRL;
 //
 //	//const int nError		= pQuery->GetInt( "nError" );
 //	//if( nError != CQuery::CQUERYNOCOL )		//if there is an error
@@ -10377,33 +9714,16 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //	//	return;
 //	//}
 //
-//	const u_long uSellerPlayerID	= static_cast< u_long >( pQuery->GetInt( "m_idPlayer" ) );
-//
-//	if( req.m_uPlayerID == uSellerPlayerID )
-//	{
-//		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
-//		ack.m_eResult			= FLPacketWDB_GetPriceAck::E_CANNOT_BUY_SAME_OWNER_ITEM;	
-//		CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//		return;
-//	}
 //
 //
-//	ack.m_eResult			= FLPacketWDB_GetPriceAck::E_SUCCESS;
-//	ack.m_nPrice			= pQuery->GetInt( "nPrice" );
+//
 //	
-//	CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//}
 //
 //void CDbManager::ConsignmentSale_ClearReserveInfo( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
-//{
-//	using namespace nsConsignmentSale;
 //
-//	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 //
 //	FLPacketWDB_ClearReservedInfoNoti noti;
-//	noti.Deserialize( ar );
 //
-//	DB_CONSIGNMENT_SALE()._RemoveReserve( noti.m_u64SaleSRL );
 //
 //	//char szQuery[ MAX_QUERY_SIZE ] = { 0 };
 //	//FLSPrintf( szQuery, _countof( szQuery ), "{ call test_uspConsignmentSale_TryClearReserveInfo ( ?, ? ) }" );
@@ -10425,56 +9745,27 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //	//	FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
 //	//	return;
 //	//}
-//}
 //
 //
 //void CDbManager::ConsignmentSale_BuyItem( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
-//{
-//	using namespace nsConsignmentSale;
 //
-//	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 //
 //	FLPacketWDB_BuyItemReq req;
-//	req.Deserialize( ar );
 //
-//	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
 //	//FLSPrintf( szQuery, _countof( szQuery ), "{ call test_uspConsignmentSale_BuyItem ( ?, ? ) }" );
-//	FLSPrintf( szQuery, _countof( szQuery ), "{ ? = call test_uspConsignmentSale_BuyItem ( ?, ? ) }" );
 //
 //	//OUT
-//	int i					= 0;
-//	SQLINTEGER cbLen		= SQL_NTS;
-//	int nRet				= 0;
 //
 //	//IN
-//	TCHAR szServerIndex[SERVER_INDEX_BUFFER_LEN]	= { 0, };
-//	FLSPrintf( szServerIndex, _countof( szServerIndex ), "%02d", g_appInfo.dwSys );
 //
-//	pQuery->BindParameter( ++i, SQL_PARAM_OUTPUT, SQL_C_SLONG, SQL_INTEGER, 0, 0, &nRet, 0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR,  SQL_CHAR,		_countof(szServerIndex)-1,	0, szServerIndex, 0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_UBIGINT, SQL_INTEGER,0,							0, &req.m_u64SaleSRL,	0, 0 );
 //
 //	//EXEC
-//	if( pQuery->Exec( szQuery ) == FALSE )
-//	{ 
-//		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
-//		return;
-//	}
 //
 //
 //	FLPacketWDB_BuyItemAck ack;
-//	ack.m_uPlayerID			= req.m_uPlayerID;
-//	ack.m_u64SaleSRL		= req.m_u64SaleSRL;
 //
 //
-//	if( pQuery->Fetch() == FALSE )		// NO_DATA
-//	{ 
-//		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
 //
-//		ack.m_eResult			= FLPacketWDB_BuyItemAck::E_ALREADY_DELETE;
-//		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
-//		CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
 //
 //		//FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
 //	//	ack.m_eResult				= FLPacketWDB_BuyItemAck::E_ALREADY_DELETE;
@@ -10483,30 +9774,13 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //		// Logging & restore gold
 //		LogItemInfo info;
 //		FLItemElem kItemElem;
-//		MakeItemLogInfo( info, "s", "ConsignmentSale Buy-RecoverPrice", req.m_szPlayerName, req.m_uPlayerID, NULL_PLAYER_ID, req.m_dwWorldID, kItemElem, kItemElem.m_nItemNum, 0, req.m_nPrice );
-//		if( Exec_ItemLogQuery( *pLogQuery, info ) == FALSE )
-//			FLERROR_LOG( PROGRAM_NAME, _T( "[ (%s) ]" ), szQuery ); 
 //
-//		PostMail( *pQuery, req.m_uPlayerID, 0, kItemElem, req.m_nPrice, "", "" );
-//		return;
-//	}
 //
-//	if( nRet != 0 )
-//	{
-//		ack.m_eResult			= FLPacketWDB_BuyItemAck::E_ALREADY_DELETE;
-//		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
-//		CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
 //
 //		// Logging & restore gold
 //		LogItemInfo info;
 //		FLItemElem kItemElem;
-//		MakeItemLogInfo( info, "s", "ConsignmentSale Buy-RecoverPrice", req.m_szPlayerName, req.m_uPlayerID, NULL_PLAYER_ID, req.m_dwWorldID, kItemElem, kItemElem.m_nItemNum, 0, req.m_nPrice );
-//		if( Exec_ItemLogQuery( *pLogQuery, info ) == FALSE )
-//			FLERROR_LOG( PROGRAM_NAME, _T( "[ (%s) ]" ), szQuery ); 
 //
-//		PostMail( *pQuery, req.m_uPlayerID, 0, kItemElem, req.m_nPrice, "", "" );
-//		return;
-//	}
 //
 //
 //	//const int nError		= pQuery->GetInt( "nError" );
@@ -10543,153 +9817,59 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //
 //	//Get item info in order to send mail
 //	FLItemElem kItemElem;
-//	int nSerialNumberStatus = 0;
 //
 //	//pQuery->SetTable( "T1" );
-//	const int eRegistMode	= pQuery->GetInt( "eRegistMode" );
-//	const int nGold			= pQuery->GetInt( "nPrice" );
-//	const u_long uPlayerID	= static_cast<u_long>( pQuery->GetInt( "m_idPlayer" ) );
-//	LoadOneItemCommon( *pQuery, /*"T2",*/ 0, 0, kItemElem, nSerialNumberStatus );
 //
 //	LogItemInfo info;
 //	MakeItemLogInfo( info, "s", "ConsignmentSale BuyEnd"
 //		, req.m_szPlayerName, req.m_uPlayerID, NULL_PLAYER_ID, req.m_dwWorldID, kItemElem, kItemElem.m_nItemNum, 0, 0 );
-//	Exec_ItemLogQuery( *pLogQuery, info );
 //
-//	PostMail( *pQuery, req.m_uPlayerID, 0, kItemElem, 0, "", "" );
 //
-//	ack.m_eResult				= FLPacketWDB_BuyItemAck::E_SUCCESS;
-//	CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
 //
 //	FLPacketWDB_SellItemNoti noti;
 //
-//	noti.m_uPlayerID			= uPlayerID;
-//	FLStrcpy( noti.m_szPlayerName, _countof( noti.m_szPlayerName ), req.m_szPlayerName );
-//	noti.m_dwItemID				= kItemElem.m_dwItemId;
-//	noti.m_nGold				= nGold;
-//	noti.m_eRegistMode			= static_cast< E_REGIST_MODE >( eRegistMode );	
 //
-//	DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
-//	CDPTrans::GetInstance()->SendPacket( DPID_ALLPLAYERS, &noti );
-//}
 
 //void CDbManager::ConsignmentSale_BuyItem( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
-//{
 //	//Reuse FLPacket_CancelRegistedReq
-//	using namespace nsConsignmentSale;
 //
-//	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 //
 //	FLPacketWDB_BuyItemReq req;
-//	req.Deserialize( ar );
 //
-//	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
-//	FLSPrintf( szQuery, _countof( szQuery ), "{ ?=call test_uspConsignmentSale_BuyItem2 ( ?, ? ) }" );
-//	if( pQuery->PrepareQuery( szQuery ) == FALSE )
-//	{
-//		return;
-//	}
 //
 //	//OUT
-//	int i		= 0;
-//	SQLINTEGER cbLen	= SQL_NTS;
-//	int nRet			= 0;
 //
-//	pQuery->BindParameter( ++i, SQL_PARAM_OUTPUT, SQL_C_SLONG, SQL_INTEGER, 0, 0, &nRet, 0, &cbLen );
 //
 //	//IN
-//	TCHAR szServerIndex[SERVER_INDEX_BUFFER_LEN]	= { 0, };
-//	FLSPrintf( szServerIndex, _countof( szServerIndex ), "%02d", g_appInfo.dwSys );
 //
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR,  SQL_CHAR,		_countof(szServerIndex)-1,	0, szServerIndex, 0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_UBIGINT, SQL_INTEGER,0,							0, &req.m_u64SaleSRL,	0, 0 );
 //
 //	//EXEC
-//	if( pQuery->Exec( szQuery ) == FALSE )
-//	{ 
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
-//		return;
-//	}
 //
-//	if( pQuery->Fetch() == FALSE )		// NO_DATA
-//	{ 
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
-//		return;
-//	}
 //
 //	FLPacketWDB_BuyItemAck ack;
-//	ack.m_uPlayerID			= req.m_uPlayerID;
 //
 //	//const int nRet			= pQuery->GetInt( "nRet" );
-//	if( nRet == 0 )
-//	{
 //
-//		ack.m_eResult				= FLPacketWDB_BuyItemAck::E_ALREADY_DELETE;
-//		CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//		return;
-//	}
 //
 //	//Get item info in order to send mail
 //	FLItemElem kItemElem;
-//	int nSerialNumberStatus = 0;
-//	LoadOneItemCommon( *pQuery, "", 0, 0, kItemElem, nSerialNumberStatus );
 //
-//	ack.m_eResult				= FLPacketWDB_BuyItemAck::E_SUCCESS;
-//	CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//}
 
 
 //void CDbManager::ConsignmentSale_CollectSaleGold( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
-//{
-//	using namespace nsConsignmentSale;
 //
-//	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 //
 //	FLPacketWDB_CollectSaleGoldReq req;
-//	req.Deserialize( ar );
-//
-//	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
-//	FLSPrintf( szQuery, _countof( szQuery ), "{ ? = call test_uspConsignmentSale_CollectSaleGold ( ?, ?, ? ) }" );
-//
-//	TCHAR szServerIndex[SERVER_INDEX_BUFFER_LEN]	= { 0, };
-//	TCHAR szPlayerId[PLAYER_ID_BUFFER_LEN]		= { 0, };
-//	FLSPrintf( szServerIndex, _countof( szServerIndex ), "%02d", g_appInfo.dwSys );
-//	FLSPrintf( szPlayerId, _countof( szPlayerId ), "%07d", req.m_uPlayerID );
-//
-//	int i					= 0;
-//	SQLINTEGER cbLen = SQL_NTS;
-//	int nRet				= 0;
-//	pQuery->BindParameter( ++i, SQL_PARAM_OUTPUT, SQL_C_SLONG, SQL_INTEGER, 0, 0, &nRet, 0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR,  SQL_CHAR,		_countof(szPlayerId)-1,		0, szPlayerId, 0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR,  SQL_CHAR,		_countof(szServerIndex)-1,	0, szServerIndex, 0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_UBIGINT, SQL_INTEGER,0,							0, &req.m_u64SaleGoldSRL,	0, 0 );
 //
 //
-//	if( pQuery->Exec( szQuery ) == FALSE )
-//	{ 
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s " ), szQuery ); 
-//		return;
-//	}
+//
+//
+//
 //
 //	FLPacketWDB_CollectSaleGoldAck ack;
-//	ack.m_uPlayerID				= req.m_uPlayerID;
-//	ack.m_u64SaleGoldSRL		= req.m_u64SaleGoldSRL;
 //
 //
-//	if( pQuery->Fetch() == FALSE )		// NO_DATA
-//	{ 
-//		ack.m_eResult				= FLPacketWDB_CollectSaleGoldAck::E_AREADY_COLLECT;
-//		CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s " ), szQuery ); 
-//		return;
-//	}
 //
-//	if( nRet != 0 )
-//	{
-//		ack.m_eResult			= FLPacketWDB_CollectSaleGoldAck::E_AREADY_COLLECT;
-//		CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//		return;
-//	}
 //
 //
 //	//const int nError			= pQuery->GetInt( "nError" );
@@ -10711,168 +9891,68 @@ void	CDbManager::DeleteGuildBank( DWORD dwGuildId, CQuery* pQuery )
 //	//	return;
 //	//}
 //
-//	ack.m_u64SaleGoldSRL		= req.m_u64SaleGoldSRL;//->GetInt64( "u64SaleGoldSRL" );
-//	ack.m_nGold					= pQuery->GetInt( "nGold" );
 //
 //	//Gold log
 //	//(x)MakeItemLogInfo( info, "s", "ConsignmentSale RegistEnd"
 //	//	, req.m_szPlayerName, req.m_uPlayerID, NULL_PLAYER_ID, req.m_dwWorldID, kItemElem, kItemElem.m_nItemNum, req.m_nGold, 0 );
 //	//@@@@@@@@@@@@@@@@@@@@@
 //
-//	PostMail( *pQuery, req.m_uPlayerID, 0, FLItemElem(), ack.m_nGold, "", "" );
 //
-//	ack.m_eResult				= FLPacketWDB_CollectSaleGoldAck::E_SUCCESS;
-//	CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//}
 //
 //void CDbManager::ConsignmentSale_Search( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
-//{
-//	using namespace nsConsignmentSale;
 //
-//	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 //
 //	FLPacketWDB_SearchReq req;
-//	req.Deserialize( ar );
 //
-//	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
-//	FLSPrintf( szQuery, _countof( szQuery ), "{ call test_uspConsignmentSale_Search ( ?,?, ?,?, ?, ?,?,?,?, ?,?, ?,?, ?,?, ?,? ) }" );
 //
-//	TCHAR szServerIndex[ SERVER_INDEX_BUFFER_LEN ]	= { 0 };
-//	FLSPrintf( szServerIndex, _countof( szServerIndex ), "%02d", g_appInfo.dwSys );
-//	unsigned int LIST_COUNT_MAX		= CONSIGNMENT_SALE_ITEM_LIST_MAX;
 //
-//	TCHAR szOrderingColumn[ FLPacketWDB_SearchReq::ODERING_COLUMN_STRING_BUFFER_MAX ] = { 0 };
-//	FLSPrintf( szOrderingColumn, _countof( szOrderingColumn ), FLPacketWDB_SearchReq::EnumToString( req.m_eOrderingOption ) );
 //
 //    
-//	int i					= 0;
-//	SQLINTEGER cbLen = SQL_NTS;
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR,  SQL_CHAR,		_countof( szServerIndex )-1,0, szServerIndex,			0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_ULONG, SQL_INTEGER,	0,							0, &LIST_COUNT_MAX,			0, 0 );
 //
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR, SQL_VARCHAR,		_countof( szOrderingColumn )-1,0, szOrderingColumn,		0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_LONG, SQL_INTEGER,	0,							0, &req.m_bASC,				0, 0 );
 //
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_ULONG, SQL_INTEGER,	0,							0, &req.m_dwPage,			0, 0 );
 //
-//	for( size_t index = 0; index < FLPacketWDB_SearchReq::GRADE_MULTI_CHECK_MAX; ++index )
-//	{
-//		pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_ULONG, SQL_INTEGER,	0,						0, &req.m_arrGrade[ index ],0, 0 );
-//	}
 //
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_ULONG, SQL_INTEGER,	0,							0, &req.m_nLimitLevelMin,		0, 0 );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_ULONG, SQL_INTEGER,	0,							0, &req.m_nLimitLevelMax,		0, 0 );
 //
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_LONG, SQL_INTEGER,	0,							0, &req.m_nAbilityOptionMin,0, 0 );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_LONG, SQL_INTEGER,	0,							0, &req.m_nAbilityOptionMax,0, 0 );
 //
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_ULONG, SQL_INTEGER,	0,							0, &req.m_dwItemType1,		0, 0 );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_ULONG, SQL_INTEGER,	0,							0, &req.m_dwItemType2,		0, 0 );
 //
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR, SQL_VARCHAR,		_countof( req.m_szSearchName )-1,	0, req.m_szSearchName,		0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_LONG, SQL_INTEGER,	0,							0, &req.m_bSearchBySameName,0, 0 );
 //
 //
 //	FLPacketWDB_SearchAck ack;
-//	ack.m_uPlayerID				= req.m_uPlayerID;
 //
-//	if( pQuery->Exec( szQuery ) == FALSE )
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s " ), szQuery ); 
-//		return;
-//	}
 //
-//	while( pQuery->Fetch() == FALSE )
-//	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s " ), szQuery ); 
-//		return;
-//	}
 //
-//	ack.m_dwCountMax		= pQuery->GetInt( "nTotCount" );
-//	ack.m_dwPage			= min( req.m_dwPage, ack.m_dwCountMax / LIST_COUNT_MAX );
 //
 //	// Fill in the first query result.
 //
-//	if( pQuery->MoreResults() == TRUE )
-//	{
-//		while( pQuery->Fetch() == TRUE )		// NO_DATA
-//		{ 
-//			int nSerialNumberStatus			= 0;
 //
 //			FLOneSaleInfo kOneSaleInfo;// = new FLOneSaleInfo;
-//			LoadOneSaleInfoHeader( *pQuery, /*"T1",*/ kOneSaleInfo );
-//			LoadOneItemCommon( *pQuery, /*"T2",*/ 0, 0, kOneSaleInfo.kItemElem, nSerialNumberStatus );
-//
-//			const FLTm tmCurr			= DATE_TIMER().GetCurrentTime();
-//			const long nExpiredSec		= FLTimeToSecond( kOneSaleInfo.tmExpiredDate.year, kOneSaleInfo.tmExpiredDate.hour, kOneSaleInfo.tmExpiredDate.minute, kOneSaleInfo.tmExpiredDate.second );
-//			const long nCurrSec			= FLTimeToSecond( tmCurr.year, tmCurr.hour, tmCurr.minute, tmCurr.second );
-//			kOneSaleInfo.dwRemainSec	= ( nExpiredSec > nCurrSec ) ? ( nExpiredSec - nCurrSec ) : 0;
-//			ack.m_vecSaleInfoList.push_back( kOneSaleInfo );
-//		}
-//	}
 //
 //
-//	CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//}
+//
 //
 //void CDbManager::ConsignmentSale_SaleGoldInfoList( CQuery* pQuery, CQuery* pLogQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
-//{
-//	using namespace nsConsignmentSale;
 //
-//	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 //
 //	FLPacketWDB_SaleGoldInfoListReq req;
-//	req.Deserialize( ar );
 //
-//	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
-//	FLSPrintf( szQuery, _countof( szQuery ), "{ call test_uspConsignmentSale_GetSaleGoldInfoList ( ?, ? ) }" );
 //
-//	TCHAR szServerIndex[SERVER_INDEX_BUFFER_LEN]	= { 0, };
-//	TCHAR szPlayerId[PLAYER_ID_BUFFER_LEN]		= { 0, };
-//	FLSPrintf( szServerIndex, _countof( szServerIndex ), "%02d", g_appInfo.dwSys );
-//	FLSPrintf( szPlayerId, _countof( szPlayerId ), "%07d", req.m_uPlayerID );
 //
-//	int i					= 0;
-//	SQLINTEGER cbLen = SQL_NTS;
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR,  SQL_CHAR,		_countof(szPlayerId)-1,		0, szPlayerId, 0, &cbLen );
-//	pQuery->BindParameter( ++i, SQL_PARAM_INPUT, SQL_C_CHAR,  SQL_CHAR,		_countof(szServerIndex)-1,	0, szServerIndex, 0, &cbLen );
 //
-//	if( pQuery->Exec( szQuery ) == FALSE )
-//	{ 
-//		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
-//		return;
-//	}
 //
 //	FLPacketWDB_SaleGoldInfoListAck ack;
-//	ack.m_uPlayerID				= req.m_uPlayerID;
 //
-//	while( pQuery->Fetch() == TRUE )		// NO_DATA
-//	{ 
 //		FLPacket_SaleGoldInfoListAck::FLSaleGoldInfo info;
 //		//pQuery->SetTable( "T1" );
-//		info.u64SaleGoldSRL		= pQuery->GetInt64( "u64ItemInstanceSRL" );
 //		//info.dwItemID			= static_cast<DWORD>( pQuery->GetInt( "dwItemID" ) );
-//		info.nGold				= pQuery->GetInt( "nGold" );
 //		
-//		char szSaleDate[ DB_DATETIME_BUFFER_LEN ] = { 0 };
-//		pQuery->GetStr( "tRegDate", szSaleDate, _countof( szSaleDate ) );
-//		szSaleDate[ _countof( szSaleDate ) - DB_DATETIME_MILLISECOND_LEN - 1 ] = '\0';
-//		info.kSaleDate		= FLStringToFLTm( szSaleDate, FLTm::E_FORMAT::YYYYMMDD_HHMMSS );
 //
 //		FLItemElem kItemElem;
-//		int nSerialNumberStatus = 0;
-//		LoadOneItemCommon( *pQuery, /*"T2",*/ 0, 0, kItemElem, nSerialNumberStatus );
-//		info.kItemElem		= kItemElem;
 //
-//		ack.m_vecSaleGoldInfo.push_back( info );
-//	}
 //
 //	//MoreResult // kItemElem
 //
 //
 //
-//	CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &ack );
-//}
 
 //////////////////////////////////////////////////////////////////////////
 void	CDbManager::CharacterServerTransform( CQuery* pQuery, LPDB_OVERLAPPED_PLUS pDbOverlappedPlus )
@@ -11008,7 +10088,6 @@ void	CDbManager::RefreshTaskBar( CMover* pMover )
 
 void CDbManager::LoadOneSaleInfoHeader( CQuery & kQuery/*, const char * pszTableName*/, nsConsignmentSale::FLOneSaleInfo & o_kOneSaleInfo )
 {
-	//kQuery.SetTable( pszTableName );
 
 	o_kOneSaleInfo.u64SaleSRL		= kQuery.GetInt64( "u64ItemInstanceSRL" );
 	o_kOneSaleInfo.nItemCostTot		= kQuery.GetInt( "nPrice" );
@@ -11024,7 +10103,6 @@ void CDbManager::LoadOneSaleInfoHeader( CQuery & kQuery/*, const char * pszTable
 
 void CDbManager::LoadOneSaleInfo_ForServer( CQuery & kQuery, FLDBConsignmentSale::FLSaleInfo & o_kSaleInfo )
 {
-	//kQuery.SetTable( pszTableName );
 	o_kSaleInfo.u64ItemInstanceSRL	= kQuery.GetInt64( "u64ItemInstanceSRL" );
 	o_kSaleInfo.uPlayerID			= kQuery.GetInt( "m_idPlayer" );
 	o_kSaleInfo.nPrice				= kQuery.GetInt( "nPrice" );
@@ -11051,7 +10129,6 @@ void CDbManager::LoadOneSaleInfo_ForServer( CQuery & kQuery, FLDBConsignmentSale
 
 void CDbManager::LoadOneItemCommon( CQuery & kQuery/*, const char * pszTableName*/, const DWORD dwObjID, const DWORD dwCurrObjIndex, FLItemElem & o_kItemElem, int & o_nSerialNumberStatus )
 {
-	//kQuery.SetTable( pszTableName );
 
 	o_kItemElem.m_dwObjId				= dwObjID;
 	o_kItemElem.m_dwObjIndex			= dwCurrObjIndex;
@@ -11103,18 +10180,6 @@ void CDbManager::LoadOneItemCommon( CQuery & kQuery/*, const char * pszTableName
 
 // 	//////////////////////////////////////////////////////////////////////////
 // 	// mirchang_101215 Case of a time-limited item whose duration is not set..
-// 	if( o_kItemElem.m_dwKeepTime == 0 )
-// 	{
-// 		PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( o_kItemElem.m_dwItemId );
-// 		if( pItemProp != NULL )
-// 		{
-// 			if( ( pItemProp->dwFlag & IP_FLAG_PERIOD ) || ( o_kItemElem.m_byFlag & FLItemElem::period ) )
-// 			{
-// 				CTime tm	= CTime::GetCurrentTime() + CTimeSpan( 0, 0, pItemProp->dwSkillTime, 0 );
-// 				o_kItemElem.m_dwKeepTime	= static_cast<DWORD>( ( tm.GetTime() ) );
-// 			}
-// 		}
-// 	}
 // 	//////////////////////////////////////////////////////////////////////////
 
 	__int64 n64RandomOptionId	= 0;
@@ -11496,7 +10561,6 @@ void	CDbManager::SaveOneItemCommon( CQuery & kQuery, T_ITEM_QUERY_INFO & kItem )
 	kQuery.BindParameterInt( SQL_PARAM_INPUT, &kItem.dwItemID );
 	kQuery.BindParameterInt( SQL_PARAM_INPUT, &kItem.dwObjIndex );
 	kQuery.BindParameterInt( SQL_PARAM_INPUT, &kItem.nItemNum );
-//	kQuery.BindParameterInt64( SQL_PARAM_INPUT, &kItem.dwSerialNumber );
 	kQuery.BindParameterInt( SQL_PARAM_INPUT, &kItem.dwSerialNumber );
 	kQuery.BindParameterInt( SQL_PARAM_INPUT, &kItem.nAbilityOption );
 	kQuery.BindParameterInt( SQL_PARAM_INPUT, &kItem.nItemResist );
@@ -11588,14 +10652,6 @@ void	CDbManager::SaveOneItemCommon( CQuery & kQuery, T_ITEM_QUERY_INFO & kItem )
 
 BOOL CDbManager::Exec_ItemLogQuery( CQuery & kLogQuery, const LogItemInfo & info )
 {
-// 	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
-// 	DBQryNewItemLog( szQuery, _countof( szQuery ), info );
-// 	if( kLogQuery.Exec( szQuery ) == FALSE )
-// 	{
-// 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAIL - ITEM LOG(%s) ]" ), szQuery );
-// 		return FALSE;
-// 	}
-// 	return TRUE;
 
 	return DBQryNewItemLog( kLogQuery, info );
 }
@@ -11787,12 +10843,9 @@ void	CDbManager::GuildBankOutputItem( CQuery* pQuery, CQuery* pQueryLog, LPDB_OV
 }
 
 // void	CDbManager::GuildBankInputGold( CQuery* pQuery, CQuery* pQueryLog, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
-// {
-// 	CAr ar( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
 // 
 // 	FLPacketGuildBankInputGoldReq	fromWorld;
 // 
-// 	fromWorld.Deserialize( ar );
 // 
 // 	/************************************************************************/
 // 	/* 
@@ -11804,23 +10857,12 @@ void	CDbManager::GuildBankOutputItem( CQuery* pQuery, CQuery* pQueryLog, LPDB_OV
 // 
 // 	//////////////////////////////////////////////////////////////////////////
 // 	// Update guild gold. 
-// 	const DWORD dwPlayerID_Contribution	= fromWorld.bUpdateContribution == true ? fromWorld.dwPlayerID : NULL_PLAYER_ID;
-// 	TCHAR szQuery[ MAX_QUERY_SIZE ]		= { 0, };
 // 	FLSPrintf( szQuery, _countof( szQuery ), "GUILD_BANK_STR 'U1','%06d','%02d','%d','%s','%s','%s','%07d','%s','%s','%s'",
 // 		fromWorld.dwGuildID, g_appInfo.dwSys, fromWorld.dwGuildGold, "$", "$", "$", dwPlayerID_Contribution, "$", "$", "$" );
 // 
 // 	FLPacketGuildBankInputGoldAck toWorld;
-// 	toWorld.dwPlayerID		= fromWorld.dwPlayerID;
-// 	toWorld.dwInputGold		= fromWorld.dwInputGold;
 // 
-// 	if( FALSE == pQuery->Exec( szQuery ) )
-// 	{
-// 		FLERROR_LOG( PROGRAM_NAME, _T( "update guild bank:%s " ), szQuery );
-// 		toWorld.bSuccess	= false;
-// 		CDPTrans::GetInstance()->SendPacket( lpDbOverlappedPlus->dpid, &toWorld );
-// 	}
 // 	//////////////////////////////////////////////////////////////////////////
-// }
 
 void	CDbManager::GuildBankOutputGold( CQuery* pQuery, CQuery* pQueryLog, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {

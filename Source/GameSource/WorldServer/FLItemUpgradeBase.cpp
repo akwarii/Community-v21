@@ -723,31 +723,10 @@ bool	FLItemUpgradeBase::LoadCombineData( CLuaBase & kLua, CombineDataVec & vecCo
 			return false;
 		}
 
-// 		kLua.GetField( -1, "tItemKind3" );
-// 		kLua.PushNil();
-// 		while( kLua.TableLoop( -2 ) )
-// 		{
-// 			const DWORD dwItemKind3	= static_cast<DWORD>( CScript::GetDefineNum( kLua.GetFieldToString( -1, "strItemKind3" ) ) );
 // 
-// 			if( dwItemKind3 == NULL_ID || dwItemKind3 >= MAX_ITEM_KIND3 )
-// 			{
-// 				FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID ITEM KIND : Kind3(%d)]" ), dwItemKind3 );
-// 				RELEASE_BREAK;
-// 				return false;
-// 			}
 // 
-// 			kCombineData.vecItemKind3.push_back( dwItemKind3 );
 // 
-// 			kLua.Pop( 1 );
-// 		}
-// 		kLua.Pop( 1 );
 // 
-// 		if( kCombineData.vecItemKind3.empty() == true )
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "[ EMPTY COMBINE ITEM KIND ]" ) );
-// 			RELEASE_BREAK;
-// 			return false;
-// 		}
 
 		vecCombineData.push_back( kCombineData );
 

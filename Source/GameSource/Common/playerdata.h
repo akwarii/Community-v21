@@ -7,7 +7,6 @@ typedef struct _sPlayerData
 {
 	BYTE	nJob;
 	BYTE	nLevel;
-//	DWORD	dwState;
 	BYTE	nSex;
 	int		nVer;
 	BYTE	uLogin;

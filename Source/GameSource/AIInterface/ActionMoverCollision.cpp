@@ -126,7 +126,6 @@ BOOL CActionMover::ProcessCollisionFly( D3DXVECTOR3 *pPos )
 BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 {
 	CMover*			pMover = m_pMover;
-//	CModelObject	*pModel = (CModelObject *)pMover->m_pModel;
 	D3DXVECTOR3		vDelta = m_vDeltaAccu;
 	BOOL			fResult = FALSE;
 	CWorld*			pWorld = GetWorld();
@@ -228,7 +227,6 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 #else	// __LAYER_1015
 				fResult	= pWorld->ProcessCollision( &vDeltaXZ, vKneePos, vDeltaXZ, 0 );
 #endif	// __LAYER_1015
-				//vDeltaXZ /= fR;								// After the collision calculation is done, restore the vector length.
 			}
 		}
 

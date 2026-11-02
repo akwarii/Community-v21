@@ -43,12 +43,9 @@ void CWndPartyConfirm::OnInitialUpdate()
 
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 //	CWndStatic* pWndStatic;
-//	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	CString strTemp;
 	strTemp.Format(_T(prj.GetText(TID_DIAG_0072)),m_szLeaderName); // Change this to change the message
-//	strTemp.Format(_T("%s invites you to the party. Do you want to join?"),m_szLeaderName); // Change this to change the message
 	pWndText->SetString( strTemp );
-//	pWndStatic->SetTitle(strTemp); 
 	
 	// Part that moves the window to the center.
 	/*

@@ -31,7 +31,6 @@ public:
 	~CWndRankWarTabLose(); 
 
 	int		m_nCurrentList;			// Start index of the member list to be output.
-//	int		m_nSelect;
 	int		m_nMxOld, m_nMyOld;			// Previous coordinates.
 	
 	virtual BOOL OnMouseWheel( UINT nFlags, short zDelta, CPoint pt );
@@ -55,7 +54,6 @@ public:
 	~CWndRankWarTabWin(); 
 
 	int		m_nCurrentList;			// Start index of the member list to be output.
-//	int		m_nSelect;
 	int		m_nMxOld, m_nMyOld;			// Previous coordinates.
 	
 	virtual BOOL OnMouseWheel( UINT nFlags, short zDelta, CPoint pt );

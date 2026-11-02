@@ -9,16 +9,9 @@
 
 //
 //FLDateTime::FLTm	FLGetCurrentTime()
-//{
-//	__time64_t t		= ::_time64( NULL );	
 //
-//	t					*= FLDateTimeSpeedProp::GetInstance().GetMultiple();
 //
 //	FLDateTime::FLTm ret_tm;
-//	if( FLTimeTToDateTime( ret_tm, t ) == FALSE )
-//		return INVALID_DATETIME;
-//	return ret_tm;
-//}
 
 BOOL						FLAddDateTime( FLTm & o_fltm, const long nSecond )		//@@@@@ Only DateTime can be used
 {
@@ -31,14 +24,10 @@ BOOL						FLAddDateTime( FLTm & o_fltm, const long nSecond )		//@@@@@ Only DateT
 }
 
 //BOOL					FLGetDistance( __time64_t o_t, const FLTm & left, const FLTm & right )
-//{
 //	// In mktime, year, month and day cannot each be 0, so 1 year 1 month 1 day must be added for correct calculation
-//	const __time64_t SECOND_1YEAR_1MONTH_1DAY = ONE_YEAR_SECOND + 31 * ONE_DAY_SECOND + ONE_DAY_SECOND;
 //	
 //
 //
-//	return 0;
-//}
 
 BOOL						FLDateTimeToTimeT( __time64_t & o_timet, const FLTm fltm )
 {
@@ -75,10 +64,6 @@ BOOL						FLTimeTToDateTime( FLTm & o_fltm, const __time64_t t )
 	conv_tm = *ptm;
 #endif
 
-	//const __time64_t tCorrection	= ::_mktime64( tm );
-	//tm								= ::_localtime64( &t );
-	//if( tm == NULL )
-	//	return FALSE;
 
 	o_fltm.year			= conv_tm.tm_year + 1900;
 	o_fltm.month		= conv_tm.tm_mon + 1;
@@ -160,11 +145,7 @@ FLTm						FLStringToFLTm( const TCHAR * szDateTime, const FLTm::E_FORMAT::E eStr
 
 	//Error check.
 	//__time64_t t;
-	//if( FLDateTimeToTimeT( t, ret_tm ) == FALSE )
-	//	return INVALID_DATETIME;
 
-	//if( FLTimeTToDateTime( ret_tm, t ) == FALSE )
-	//	return INVALID_DATETIME;
 
 	return ret_tm;
 }
@@ -211,20 +192,12 @@ long						FLTimeToSecond( const long hour, const long minute, const long second 
 
 //
 //UINT64						FLTimeToSecond( const long year, const long hour, const long minute, const long second )
-//{
-//	return ( UINT64 )( year * FLTm::ONE_YEAR_SECOND ) + ( UINT64 )( hour * FLTm::ONE_HOUR_SECOND ) + ( UINT64 )( minute * FLTm::ONE_MINUTE_SECOND ) + ( UINT64 )( second );
-//}
 
 
 FLTm						FLExtractDate( const FLTm & fltm )
 {
 	FLTm ret_tm;
 	ret_tm.value			= ( fltm.value >> 41 ) << 41;
-	//ret_tm.value			= ( fltm.value >> 17 ) << 17;
-	//ret_tm.hour				= 0;
-	//ret_tm.minute			= 0;
-	//ret_tm.second			= 0;
-	//ret_tm.padding			= 0;
 	return ret_tm;
 }
 
@@ -234,11 +207,6 @@ FLTm						FLExtractTime( const FLTm & fltm )
 {
 	FLTm ret_tm;
 	ret_tm.value			= ( fltm.value << 23 ) >> 23;
-	//ret_tm.value			= ( fltm.value << 47 ) >> 47;
-	//ret_tm.year				= 0;
-	//ret_tm.month			= 0;
-	//ret_tm.day				= 0;
-	//ret_tm.padding			= 0;
 	return ret_tm;
 }
 
@@ -252,18 +220,11 @@ FLTm						FLMergeTm( const FLTm & tmDateArea, const FLTm & tmTimeArea )
 
 
 //BOOL				FLLessThanTimeOnly( const FLDateTime::FLTm & src, const FLDateTime::FLTm & dst )
-//{
-//	return ( src.value << 47 ) < ( dst.value << 47 );
-//}
 
 //BOOL /*FLDateTime::*/FLEqualTimeOnly( const FLDateTime::FLTm & src, const FLDateTime::FLTm & dst )
-//{
-//	return ( src.value << 47 ) == ( dst.value << 47 );
-//}
 
 FLTm	FLInvalidDateTime()
 {
-//	FLTm tm	= { std::numeric_limits< unsigned __int64 >::max() };
 	FLTm tm;
 	tm.value		= std::numeric_limits< unsigned __int64 >::max();
 	return tm;
@@ -301,7 +262,6 @@ FLTm			FLDateTimer::GetCurrentTime()
 	m_wMultiple				= std::max( ( WORD )1, m_wMultiple );
 	tCurr					= m_tStart + ( tDiff * m_wMultiple );
 //#else
-//	const __time64_t tCurr	= ::_time64( NULL );	
 //#endif //_DEBUG
 
 	struct tm conv_tm;
@@ -346,7 +306,6 @@ void FLDateTimer::SetTimeSpeed_DebugMode( const WORD wMultiple )			//Time sudden
 	m_wMultiple						= ( wMultiple < 1 ) ? 1 : wMultiple;
 }
 
-//#endif //_DEBUG;
 
 
 

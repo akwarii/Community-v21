@@ -298,7 +298,6 @@ BOOL CProject::LoadPropSkill( LPCTSTR lpszFileName, CIndexArray< SkillProp >* ap
 //#endif	// __CLIENT
 		prop.dwID = dwID;
 		scanner.GetToken();
-//		_tcscpy( prop.szName, scanner.token );
 		scanner.Token.TrimRight();
 		FLStrcpy( prop.szName, _countof( prop.szName ), (LPCSTR)scanner.Token );
 
@@ -495,8 +494,6 @@ BOOL CProject::LoadText( LPCTSTR lpszFileName )
 			scanner.GetToken();
 			CString str	= scanner.token;
 			str.Replace( "\"", "" );
-//			if( str.IsEmpty() )
-//				str	= "Empty";
 #ifdef _DEBUG
 			if( strArray.GetSize() > (int)( dwId ) )
 				if( strArray.GetAt( dwId ).IsEmpty() == FALSE )
@@ -636,7 +633,6 @@ bool CProject::LoadStrings()
 // 		,"World\\WdVolcaneRed\\WdVolcaneRed.strings"
 // 		,"World\\WdVolcaneYellow\\WdVolcaneYellow.strings"
 // 
-// #if !defined(__DBSERVER)
 // 		,"World\\WdArena\\WdArena.strings"
 // #endif	// __DBSERVER
 // 
@@ -652,7 +648,6 @@ bool CProject::LoadStrings()
 // 		,"World\\WdHeaven06_1\\wdheaven06_1.strings"
 // 		, "honorList.strings"	//sun: 13, master
 // 
-// #if !defined(__DBSERVER)
 // 		, "World\\WdCisland\\WdCisland.strings"
 // #endif // __DBSERVER
 // 
@@ -686,17 +681,9 @@ bool CProject::LoadStrings()
 // 		, "World\\WdMarket\\WdMarket.strings"
 // 		, "World\\WdDarkRartesia\\WdDarkRartesia.strings"
 // 
-// 	};
 // 
-// 	int n = sizeof(lpszFiles) / sizeof(lpszFiles[0]);
-// 	for( int i=0; i<n; ++i )
-// 	{
 // 		CScript s;
-// 		if( s.Load( lpszFiles[i] ) == TRUE )
-// 			s.LoadString();
-// 	}		
 // 
-// 	LoadText( "textClient.script" );
 }
 
 bool	CProject::LoadDefines()
@@ -748,7 +735,6 @@ bool	CProject::LoadDefines()
 	return ( dwLine > 0 ) ? true : false;
 
 // 	const char* pszCDefines[] =
-// 	{
 // 		"define.h",
 // 		"defineNeuz.h",
 // 		"defineQuest.h",
@@ -775,16 +761,8 @@ bool	CProject::LoadDefines()
 // 		, "defineEventArena.h"
 // 		, "defineItemGrade.h"
 // 		, "defineItemType.h"
-// 	};
 // 
-// 	for( int i = 0; i < _countof( pszCDefines ); ++i )
-// 	{
 // 		CScript kScript;
-// 		if( kScript.Load( pszCDefines[i] ) == TRUE )
-// 		{
-// 			kScript.PreScan();
-// 		}
-// 	}
 
 	// TODO txt defines
 	/*
@@ -842,13 +820,11 @@ BOOL CProject::IsInvalidName( LPCSTR szName )
 	TCHAR pszName[ 64 ] = { 0, };
 	FLStrcpy( pszName, _countof( pszName ), szName );
 	FLStrLowercase( pszName, _countof( pszName ) );
-//	string str	= pszName;
 	CString str = pszName;
 	for(std::set<std::string>::iterator i = m_sInvalidNames.begin(); i != m_sInvalidNames.end(); ++i )
 	{
 		std::string strstr = *i;
 		
-//		if( str.find( *i, 0 ) != -1 )
 		if( str.Find( (*i).c_str(), 0 ) != -1 )
 			return TRUE;
 	}

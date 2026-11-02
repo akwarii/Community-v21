@@ -749,9 +749,6 @@ void CEditString::Empty( )
 	m_abyStyle.RemoveAll();
 	m_awCodePage.RemoveAll();
 	m_adwLineOffset.Add( 0 );
-	//m_adwColor.Add( 0 );
-	//m_abyStyle.Add( 0 );
-	//m_adwLineOffset.Add( 0 );
 }
 
 void CEditString::GetTextFormat( CString& str )
@@ -823,22 +820,7 @@ void CEditString::GetTextFormat( CString& str )
 
 #ifdef __HYPERLINK_ITEM16
 			//gmpbigsun: What was the code below trying to do?? If the hyper style and the color differ, is it always an item link?
-			//if( dwStyleHI != dwOldStyleHI || dwColor != dwOldColor )
-			//{
-			//	if( nHIMarkCnt )
-			//	{
-			//		str += "$ni";
-			//		nHIMarkCnt--;
-			//	}
 
-			//	if( dwColor != 0xff000000 )
-			//	{
-			//		CString strColor;
-			//		strColor.Format( "$i%x", dwColor );
-			//		str += strColor;	
-			//		nHIMarkCnt++;
-			//	}
-			//}
 #endif // __HYPERLINK_ITEM16
 
 			if( dwStyleU != dwOldStyleU )
@@ -1100,7 +1082,6 @@ void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WOR
 						dwCurStyle |= ESSTY_HYPERLINK_ITEM;
 					}
 
-					//i += 7;
 					i += ( 7 + 8 + 4 );
 					break;
 				}
@@ -1128,17 +1109,6 @@ void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WOR
 				}
 			default:
 				{
-					//if( dwPStyle & PS_USE_MACRO )
-					//{
-					//	strTemp += lpsz[ i - 1 ];
-					//	adwColor.Add( dwCurColor );
-					//	abyStyle.Add( (BYTE)( dwCurStyle ) );
-					//	awCodePage.Add( (WORD)( wCurCodePage ) );
-					//	strTemp += lpsz[ i ];
-					//	adwColor.Add( dwCurColor );
-					//	abyStyle.Add( (BYTE)( dwCurStyle ) );
-					//	awCodePage.Add( (WORD)( wCurCodePage ) );
-					//}
 
 					break;
 				}
@@ -1168,9 +1138,6 @@ void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WOR
 		}
 	}
 	string += strTemp;
-	//*((CString*)this) = string; 
-	//m_adwColor.RemoveAll();
-	//m_adwColor.Append( adwColor );
 }
 
 
@@ -1234,7 +1201,6 @@ int CEditString::DeleteLine( int nBeginLine, int nCount )
 		m_adwLineOffset.SetAt( j, nNewOffset );
 	}
 
-	//ign( m_pFont, 0 );//nLine );
 	return TRUE;
 }
 TCHAR CEditString::GetAt( int nIndex ) const
@@ -1426,8 +1392,6 @@ CString CEditString::GetLine(DWORD dwLine)
 		else 
 			size = GetLength() - begin;
 		retval = Mid( begin, size ); 
-		//retval.Remove('\r');
-		//retval.Remove('\n');
 	}
 	return retval;
 }

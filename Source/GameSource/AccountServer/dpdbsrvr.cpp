@@ -41,10 +41,7 @@ void CDPDBSrvr::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/, D
 	switch( lpMsg->dwType )
 	{
 		case DPSYS_CREATEPLAYERORGROUP:
-//			{
-//				LPDPMSG_CREATEPLAYERORGROUP lpCreatePlayer	= (LPDPMSG_CREATEPLAYERORGROUP)lpMsg;
 				break;
-//			}
 		case DPSYS_DESTROYPLAYERORGROUP:
 			{
 				LPDPMSG_DESTROYPLAYERORGROUP lpDestroyPlayer	= (LPDPMSG_DESTROYPLAYERORGROUP)lpMsg;
@@ -176,26 +173,6 @@ void CDPDBSrvr::OnGetPlayerList( CAr & ar, DPID dpid, LPBYTE lpBuf, u_long uBufS
 		SendFail( ERROR_FLYFF_ACCOUNT, szAccount, dpid );
 	}
 
-// 	CAccount* pAccount	= g_AccountMng.GetAccount( szAccount );
-// 	if( pAccount && pAccount->m_dwAuthKey == dwAuthKey && pAccount->m_cbRef == 0 )
-// 	{
-// 		pAccount->m_cbRef++;
-// 		Send( (LPVOID)lpBuf, (DWORD)uBufSize, dpid );
-// 		pAccount->m_fRoute	= TRUE;
-// 		pAccount->m_dwIdofServer	= g_AccountMng.GetIdofServer( dpid );
-// 		pAccount->m_uIdofMulti	= uIdofMulti;
-// 		u_long uId	= pAccount->m_dwIdofServer * 100 + uIdofMulti;
-// 		std::map<u_long, LPSERVER_DESC>::iterator i	= g_dpSrvr.m_2ServersetPtr.find( uId );
-// 		if( i != g_dpSrvr.m_2ServersetPtr.end() )
-// 		{
-// 			g_dpSrvr.DestroyPlayer( pAccount->m_dpid1, pAccount->m_dpid2 );
-// 		}
-// 	}
-// 	else
-// 	{
-// 		FLERROR_LOG( PROGRAM_NAME, _T( "OnGetPlayerList - Account Invalid. Account:[%s]" ), szAccount );
-// 		SendFail( ERROR_FLYFF_ACCOUNT, szAccount, dpid );		// ^
-// 	}
 	// END110520
 }
 
@@ -263,7 +240,6 @@ void CDPDBSrvr::SendPlayerCount( void )
 		int cbSize = 0;
 		int anCount[64];
 		DPID adpid[64] = { 0xffff, };
-			//mem_set( adpid, 0xff, sizeof(adpid) );
 
 		DWORD dwIdofServer;
 		g_AccountMng.m_AddRemoveLock.Enter();
@@ -449,27 +425,10 @@ void CDPDBSrvr::OnBuyingInfo( CAr & ar, DPID /*dpid*/, LPBYTE lpBuf, u_long uBuf
 }
 //
 //bool CDPDBSrvr::inShutDownRule( const CTime & tmBirthDate )
-//{
 //	//If 16 years old or older
-//	const CTime tmExpired		= tmBirthDate + CTimeSpan( FLShutdownRule::SHUTDOWN_AGE * 365, 0, 0, 0 );
-//	if( tmExpired >= CTime::GetCurrentTime() )
-//		return false;
 //
 //	//If it is shutdown time
-//	const CTime & tmCurr		= CTime::GetCurrentTime();
-//	if( FLShutdownRule::SHUTDOWN_START_HOUR > FLShutdownRule::SHUTDOWN_END_HOUR )
-//	{
-//		if( FLShutdownRule::SHUTDOWN_START_HOUR > tmCurr.GetHour() && tmCurr.GetHour() > FLShutdownRule::SHUTDOWN_END_HOUR )
-//			return false;
-//	}
-//	else
-//	{
-//		if( FLShutdownRule::SHUTDOWN_START_HOUR > tmCurr.GetHour() || tmCurr.GetHour() > FLShutdownRule::SHUTDOWN_END_HOUR )
-//			return false;
-//	}
 //
-//	return true;
-//}
 
 
 CDPDBSrvr	g_dpDbSrvr;

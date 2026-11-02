@@ -156,7 +156,6 @@ typedef struct tagQuest
 	WORD		m_wTime;
 	WORD		m_wId;
 	// Add
-	//BYTE		m_nKillNPCNum[ 2 ];	// chipi_091015 - Expand NPC Kill Quest count ( BYTE -> WORD )
 	WORD		m_nKillNPCNum[ MAX_QUEST_KILL_NPC_COUNT ];	// chipi_091015 - Expand NPC Kill Quest count ( BYTE -> WORD )
 	BYTE		m_bPatrol   : 1;
 	BYTE		m_bReserve2 : 1;
@@ -357,8 +356,6 @@ public:
  	void	ClearEquipInfo( void )
  	{
  		memset( m_aEquipInfo, 0, sizeof(m_aEquipInfo) );
-// 		for( int i = 0; i < MAX_HUMAN_PARTS; i++ )
-// 			m_aEquipInfo[i].dwId	= NULL_ID;
  	}
 #endif // __DBSERVER
 	
@@ -410,8 +407,6 @@ public:
 
 	virtual void	Serialize( CAr & ar, int nMethod );
 
-//	BOOL	IsAbnormalPlayerData();
-//	BOOL	NormalizePlayerData();
 	BOOL	RemoveItemIK3();
 	BYTE	GetSex() { return m_bySex; }
 	void	SetSex( BYTE bySex ) { m_bySex = bySex; }

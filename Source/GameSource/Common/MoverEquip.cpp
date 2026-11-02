@@ -276,8 +276,6 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 		return;
 	}
 	// Set the base parts (skin, hair, etc).
-	//LPSKINSET lpSkinset = prj.m_PartsMng.GetSkinSet( nSex, nSkinSet );
-	//LPCTSTR lpHair = prj.m_PartsMng.GetHairMeshName( nSex, nHairMesh );
 	TCHAR lpszTemp[ 64 ] = { 0, };
 	if( bIfParts )
 	{
@@ -299,8 +297,6 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 	{
 		if( i == PARTS_HAIR || i == PARTS_HEAD  )//|| i == PARTS_CAP || i == PARTS_HAND || i == PARTS_FOOT )
 			continue;
-//		DWORD dwParts = -1;
-//		FLItemElem* pItemElem = NULL;
 		PT_ITEM_SPEC pItemProp = NULL;
 		// Fetch the property
 		pItemProp = GetInventoryProp( pEquipInfo, pInventory, i );
@@ -336,7 +332,6 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 	{
 		if( i == PARTS_HAIR || i == PARTS_HEAD  )//|| i == PARTS_CAP || i == PARTS_HAND || i == PARTS_FOOT )
 			continue;
-//		DWORD dwParts = -1;
 		FLItemElem* pItemElem = NULL;
 		PT_ITEM_SPEC pItemProp = NULL;
 		if( pInventory == NULL ) // fake only
@@ -379,11 +374,9 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 				prj.m_modelMng.MakePartsName( szPartsName, _countof( szPartsName ), _T( "part" ), pItemProp->dwID, nSex );
 			else
 				prj.m_modelMng.MakeModelName( szPartsName, _countof( szPartsName ), OT_ITEM, pItemProp->dwID );
-			//prj.m_modelMng.MakePartsName( szPartsName, _T( "item" ), pItemProp->dwID );
 			if( bIfParts || ( i == PARTS_RWEAPON || i == PARTS_LWEAPON || i == PARTS_SHIELD ) )
 			{
 				// Code that tried to attach wings to the cloak		2016.07.11
-				//if ( pItemProp->dwItemKind3 != IK3_WING )			// If wings are on a part other than the flying object, do not display them	05
 					pModel->LoadElement( szPartsName, i /*pItemProp->dwParts*/ );
 			}
 		}
@@ -429,10 +422,6 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 					default:
 						((CModelObject*)pModel)->SetParent( PARTS_RWEAPON, ((CModelObject*)pModel)->GetRHandIdx() );
 					}
-//					if( pItemProp->dwItemKind3 == IK3_KNUCKLEHAMMER )
-//						((CModelObject*)pModel)->SetParent( PARTS_RWEAPON, ((CModelObject*)pModel)->GetRArmIdx() );
-//					else
-//						((CModelObject*)pModel)->SetParent( PARTS_RWEAPON, ((CModelObject*)pModel)->GetRHandIdx() );
 				}
 				else 
 					pModel->TakeOffParts( i );
@@ -502,7 +491,6 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 	DWORD dwParts = pItemProp->dwParts;
 	BOOL bIfParts = pMover ? pMover->GetProp()->bIfParts : 0;
 	TCHAR lpszTemp[ 64 ];
-//	BOOL bFake = (pInventory == NULL) ? TRUE : FALSE;
 	if( dwParts == NULL_ID )
 		return FALSE;
 
@@ -564,8 +552,6 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 			}
 			//////////////////////////////////////////////////////////////////////////
 			// Try to unequip.
-//			if( nPart >= 0  )		// Only when parts are specified directly
-//				dwParts = nPart;	// Unequip the part that was told to be unequipped..
 		}
 	} // Dual wield handling.
 	
@@ -825,7 +811,6 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 			prj.m_modelMng.MakePartsName( szPartsName, _countof( szPartsName ), _T( "part" ), pItemProp->dwID, nSex );
 		else
 			prj.m_modelMng.MakeModelName( szPartsName, _countof( szPartsName ), OT_ITEM, pItemProp->dwID );
-			//prj.m_modelMng.MakePartsName( szPartsName, _T( "item" ), pItemProp->dwID );
 		switch( dwParts )
 		{
 		case PARTS_RWEAPON: 
@@ -862,10 +847,6 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 				default:
 					((CModelObject*)pModel)->SetParent( PARTS_RWEAPON, ((CModelObject*)pModel)->GetRHandIdx() );
 				}
-	//			if( pItemProp->dwItemKind3 == IK3_KNUCKLEHAMMER )
-	//				((CModelObject*)pModel)->SetParent( PARTS_RWEAPON, ((CModelObject*)pModel)->GetRArmIdx() );
-	//			else
-	//				((CModelObject*)pModel)->SetParent( PARTS_RWEAPON, ((CModelObject*)pModel)->GetRHandIdx() );
 			}
 			break;
 		case PARTS_LWEAPON: 
@@ -906,7 +887,6 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 			if( bIfParts )
 			{
 				// Code that tried to attach wings to the cloak		2016.07.11
-				//if ( pItemProp->dwItemKind3 != IK3_WING )				// If wings are on a part other than the flying object, do not display them	05
 					((CModelObject*)pModel)->LoadElement( szPartsName, dwParts );
 			}
 			break;
@@ -1132,7 +1112,6 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 	if( !pItem )
 		return FALSE;
 	PT_ITEM_SPEC pItemProp	= pItem->GetProp();
-//	OBJID dwObjid	= pItem->m_dwObjId;
 
 	// Broom type check.
 	if( pItemProp->dwParts == PARTS_RIDE )
@@ -1578,12 +1557,10 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 				{
 					if( FALSE == m_pActMover->IsFly() )	// if not in flight
 					{
-//						FLERROR_LOG( PROGRAM_NAME, _T( "OBJSTAF_FLY" ) );
 						SendActMsg( OBJMSG_MODE_FLY, pItemProp->dwID, 0, 1 );	// Switch to flight mode
 					}
 					if( m_dwRideItemIdx == 0 )	// If there is no broom ID
 					{
-//						FLERROR_LOG( PROGRAM_NAME, _T( "m_dwRideItemIdx	= pItemProp->dwID" ) );
 						m_dwRideItemIdx	= pItemProp->dwID;	// Value correction.
 					}
 				} 
@@ -1609,7 +1586,6 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 			else
 			{
 				//gmpbigsun( 20120227 ): log removed
-				//FLERROR_LOG( PROGRAM_NAME, _T( "Illegal dwParts, %s, %d" ), m_szName, i );
 				m_aEquipInfo[i].dwItemID	= 0;
 			}
 		}
@@ -1619,17 +1595,14 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 			{
 				if( m_pActMover->IsFly() )	// is in flight.
 				{
-//					FLERROR_LOG( PROGRAM_NAME, _T( "OBJSTAF_GROUND" ) );
 					SendActMsg( OBJMSG_MODE_GROUND, 0, 0, 1 );	// Then must switch to ground mode.
 				}
 				if( m_dwRideItemIdx != 0 )		// The broom index should also be 0, but something is there.
 				{
-//					FLERROR_LOG( PROGRAM_NAME, _T( "m_dwRideItemIdx	= 0" ) );
 					m_dwRideItemIdx		= 0;	// Then clear to 0.
 				}
 				if( m_Inventory.GetEquip( i ) )
 				{
-//					FLERROR_LOG( PROGRAM_NAME, _T( "pRide is not null" ) );
 					m_Inventory.UnEquip( i );
 				}
 			}
@@ -1737,18 +1710,6 @@ void CMover::SetDestParamEquip( PT_ITEM_SPEC pItemProp, FLItemElem* pItemElem, B
 			SetDestParam( pItemProp->dwDestParam[ Nth ], pItemProp->nAdjParamVal[ Nth ], pItemProp->dwChgParamVal[ Nth ] );
 		}
 	}
-// 	if( pItemProp->dwDestParam[0] != -1 )
-// 	{
-// 		SetDestParam( pItemProp->dwDestParam[0], pItemProp->nAdjParamVal[0], pItemProp->dwChgParamVal[0] );
-// 	}
-// 	if( pItemProp->dwDestParam[1] != -1 )
-// 	{
-// 		SetDestParam( pItemProp->dwDestParam[1], pItemProp->nAdjParamVal[1], pItemProp->dwChgParamVal[1] );
-// 	}
-// 	if( pItemProp->dwDestParam[2] != -1 )
-// 	{
-// 		SetDestParam( pItemProp->dwDestParam[2], pItemProp->nAdjParamVal[2], pItemProp->dwChgParamVal[2] );
-// 	}
 	
 	// Set when the item has an elemental attribute attached.
 	
@@ -1803,7 +1764,6 @@ void CMover::SetDestParamEquip( PT_ITEM_SPEC pItemProp, FLItemElem* pItemElem, B
 		}
 	}
 
-// 	if( pItemProp->dwDestParam[0] == DST_GIFTBOX || pItemProp->dwDestParam[1] == DST_GIFTBOX || pItemProp->dwDestParam[2] == DST_GIFTBOX )
 // 		AddBuff( BUFF_EQUIP, (WORD)( pItemProp->dwID ), 1, 999999999, 0, BT_TICK );	// TODO
 #endif // __WORLDSERVER
 
@@ -1848,13 +1808,7 @@ void CMover::ResetDestParamEquip( PT_ITEM_SPEC pItemProp, FLItemElem* pItemElem 
 		}
 	}
 
-// 	if( pItemProp->dwDestParam1 != -1 )
-// 		ResetDestParam( pItemProp->dwDestParam1, pItemProp->nAdjParamVal1 );
-// 	if( pItemProp->dwDestParam2 != -1 )
-// 		ResetDestParam( pItemProp->dwDestParam2, pItemProp->nAdjParamVal2 );
 // //sun: 10, __PROP_0827
-// 	if( pItemProp->dwDestParam3 != -1 )
-// 		ResetDestParam( pItemProp->dwDestParam3, pItemProp->nAdjParamVal3 );
 	
 	if( pItemElem->m_nResistAbilityOption && pItemElem->GetProp()->dwItemKind1 == IK1_ARMOR )
 	{
@@ -1947,16 +1901,13 @@ void CMover::PickupGold( int nGold, BOOL bDropMob )
 	{
 		// When picking up money with a party, the money is distributed.
 		// Only money dropped by monsters should be distributed.
-//		int nNumInsideMember = 1;		// Check how many people are within xx meters radius around the person picking up money..
 		
 		int	nMaxListMember = 0;
 		FLWSUser* pMember	= NULL;
 		int i;
-//		float fDist;
 		D3DXVECTOR3	vDist;
 
 		// Select only the members within the radius of the money picker.
-		//mem_set( pListMember, 0, sizeof(pListMember) );
 		FLWSUser *pListMember[MAX_PTMEMBER_SIZE] = { 0 };
 		for( i = 0; i < pParty->m_nSizeofMember; i++ )
 		{
@@ -2030,9 +1981,6 @@ void CMover::PickupGoldCore( int nGold )
 		if( nGold >= 500 )
 		{
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "R";
-			//aLogItem.SendName = "GROUND";
-			//aLogItem.RecvName = GetName();
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "R" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "GROUND" );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), GetName() );
@@ -2040,7 +1988,6 @@ void CMover::PickupGoldCore( int nGold )
 			aLogItem.WorldId = GetWorld()->GetID();
 			aLogItem.Gold = GetGold() - nGold;
 			aLogItem.Gold2 = GetGold();
-			//aLogItem.ItemName = "SEED";
 			FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 			aLogItem.kLogItem.nQuantity = nGold;
 			g_DPSrvr.OnLogItem( aLogItem );
@@ -2060,15 +2007,11 @@ CItem* CMover::DropGold( DWORD dwGold, const D3DXVECTOR3& vPos, BOOL bPK )
 	CWorld *pWorld = GetWorld();
 
 	int nGold	= (int)dwGold;
-//	if( nGold > 0 && nGold <= (int)GetGold() )
 	if( nGold > 0 && CheckUserGold( nGold, false ) == true )
 	{
 		if( nGold >= 500 )
 		{
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "D";
-			//aLogItem.SendName = GetName();
-			//aLogItem.RecvName = "GROUND";	// Thrown on the ground
 
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "D" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), GetName() );
@@ -2077,7 +2020,6 @@ CItem* CMover::DropGold( DWORD dwGold, const D3DXVECTOR3& vPos, BOOL bPK )
 			aLogItem.WorldId = pWorld->GetID();
 			aLogItem.Gold = GetGold();
 			aLogItem.Gold2 = GetGold() - nGold;
-			//aLogItem.ItemName = "SEED";
 			FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 			aLogItem.kLogItem.nQuantity = nGold;
 			g_DPSrvr.OnLogItem( aLogItem );
@@ -2187,6 +2129,4 @@ void CMover::UnequipRide()
 void CMover::ClearEquipInfo()
 {
 	memset( m_aEquipInfo, 0, sizeof(m_aEquipInfo) );
-// 	for( int i = 0; i < MAX_HUMAN_PARTS; i++ )
-// 		m_aEquipInfo[i].dwId = NULL_ID;
 }

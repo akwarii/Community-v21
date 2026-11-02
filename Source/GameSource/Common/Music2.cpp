@@ -27,7 +27,6 @@
 CMusicMng g_MusicMng;
 
 static BOOL g_bEnableMusic = TRUE;
-//static BOOL g_bLockMusic = FALSE;
 static BOOL g_bFadeOutMusic = FALSE;
 static TCHAR g_filename[128];
 HSTREAM  g_Stream = NULL;
@@ -139,14 +138,7 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 		return FALSE;
 
 	// if music is still playing, set it up to fade the volume down gradually.
-// 	if( IsPlayingMusic() )
-// 	{
-// 		_tcscpy( g_szFileName, lpszFileName );
-// 		g_bFadeOutMusic = TRUE;
-// 		g_fCurrVolume = g_fMusicVolume;
 // 
-// 		return TRUE;
-// 	}
 
 	// remove!
 	if( g_Stream )
@@ -170,7 +162,6 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 		
 	if( !g_Stream )
 	{
-		//FLERROR_LOG( PROGRAM_NAME, _T( "oh my god... AIL_open_stream error, filename: %s" ), g_filename );
 		sFORCELOCK = TRUE;
 		return FALSE;
 	}
@@ -239,7 +230,6 @@ BOOL PlayBGM( DWORD dwIdMusic )
 
 void LockMusic()
 {
-	//g_bLockMusic = TRUE;
 }
 
 void StopMusic()
@@ -274,7 +264,6 @@ BOOL IsPlayingMusic()
 
 BOOL IsStopMusic()
 {
-//	HSAMPLE hs = AIL_stream_sample_handle( g_Stream );
 	if( !g_Stream )
 		return TRUE;
 
@@ -460,7 +449,6 @@ void SetVolume( FLOAT fVolume )
 FLOAT GetVolume()
 {
 	return g_fMusicVolume;
-	//return (FLOAT)FSOUND_GetVolume( g_FModData._iChannel );
 }
 
 BOOL IsPlayingMusic()

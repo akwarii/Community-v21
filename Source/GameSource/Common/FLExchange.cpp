@@ -134,9 +134,7 @@ bool	FLExchange::CheckExchangeData()
 					return	false;
 				}
 
-//				const DWORD	dwTotalSize = kExchangeItemList.dwPaymentLimitCount;
 
-//				for( DWORD Nth = 0; Nth < dwTotalSize; ++Nth )
 				{
 					const DWORD dwCondItemID				= kExchangeItemList.mapConditionItem.begin()->first;
 					const DWORD dwPayItemID					= kExchangeItemList.mapPaymentItem.begin()->first;
@@ -797,12 +795,8 @@ bool	FLExchange::LoadScript()
 							kScanner.GetToken();
 						}
 
-// 						if( dwSumPaymentProb != MAX_PAYMENT_PROB )
-// 						{
 // 							FLERROR_LOG( PROGRAM_NAME, _T( "[ PAYMENT PROB SUM INVALID. MMI_ID:(%s), PROB:(%d) ]" )
 // 								, szMMIID, dwSumPaymentProb );
-// 							return false;
-// 						}
 					}
 
 					kScanner.GetToken();

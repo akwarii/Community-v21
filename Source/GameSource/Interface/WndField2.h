@@ -73,7 +73,6 @@ public:
 	virtual	void OnInitialUpdate();
 	virtual BOOL Initialize(CWndBase* pWndParent = NULL, DWORD dwWndId = 0);
 	virtual BOOL Process( void );
-//	virtual BOOL OnDropIcon( LPSHORTCUT pShortcut, CPoint point = 0 );
 
 	//message
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
@@ -337,7 +336,6 @@ protected:
 };
 
 //typedef for CDPClient::OnColosseum_AllClear
-//typedef		 T_PACKET_COLOSSEUM_ALL_CLEAR_HEADER::FLRewardItem		FLRewardItem;
 
 //Colosseum end ( reward )
 class CWndColosseumCleared : public CWndNeuz
@@ -544,7 +542,6 @@ public:
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
 	virtual BOOL Initialize(CWndBase* pWndParent = NULL, DWORD dwWndId = 0);
-//	virtual BOOL Process( void );
 
 	//message
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
@@ -597,7 +594,6 @@ public:
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
 	virtual BOOL Initialize(CWndBase* pWndParent = NULL, DWORD dwWndId = 0);
-//	virtual BOOL Process( void );
 
 	//message
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
@@ -618,7 +614,6 @@ public:
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
 	virtual BOOL Initialize(CWndBase* pWndParent = NULL, DWORD dwWndId = 0);
-//	virtual BOOL Process( void );
 
 	//message
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult);
@@ -819,8 +814,6 @@ public:
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
 	virtual BOOL Initialize(CWndBase* pWndParent = NULL, DWORD dwWndId = 0);
-//	virtual void SetWndRect( CRect rectWnd, BOOL bOnSize );
-//	virtual BOOL Process( void );
 
 	//message
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult);
@@ -1064,7 +1057,6 @@ public:
 	virtual BOOL Initialize(CWndBase* pWndParent = NULL, DWORD dwWndId = 0);
 	virtual	void OnInitialUpdate();
 	virtual void OnDraw(C2DRender* p2DRender);
-//	virtual BOOL Process( void );
 
 	//message
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );

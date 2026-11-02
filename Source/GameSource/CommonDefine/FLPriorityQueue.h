@@ -33,7 +33,6 @@ public:
 	BOOL					Top( _Key & o_key, _Ptr & o_t );
 
 private:
-	//typedef					std::multimap< _Key, _Type >	List;
 	typedef					FLRing< FLNode >		List;
 
 	List					m_list;

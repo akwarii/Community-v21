@@ -66,7 +66,6 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 	}
 
 	size_t uStart		= m_uCurser;
-	//size_t count = 0;
 	while( m_uCurser < m_uBufferSize )
 	{
 		const char c			= m_pBuffer[ m_uCurser ];
@@ -76,7 +75,6 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 		{
 			++m_uCurser;
 			++m_uLine;
-		//	count = 0;
 
 			uStart		= m_uCurser;
 			continue;
@@ -129,7 +127,6 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 					{
 						++m_uCurser;
 						++m_uLine;
-						//count = 0;
 						continue;
 					}
 
@@ -264,22 +261,8 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 				return true;
 			}
 		}
-		//while( m_uCurser < m_uBufferSize )
-		//{
-		//	if( ::isdigit( m_pBuffer[ m_uCurser ] ) != 0 )
-		//	{
-		//		++m_uCurser;
-		//		continue;
-		//	}
 
-		//	if( m_uCurser == uStart )
-		//		break;
 
-		//	out.s.assign( &m_pBuffer[ uStart ], ( m_uCurser - uStart ) );
-		//	out.l		= m_uLine;
-		//	out.e		= NUMBERIC_VALUE;
-		//	return true;
-		//}
 
 		//special
 		if( ::ispunct( m_pBuffer[ m_uCurser ] ) != 0 )
@@ -307,7 +290,6 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 		FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : Unusable character (%c). ]", m_szPath, m_uLine, c );	
 		DEBUG_BREAK;
 		return false;
-		//++m_uCurser;
 	}
 
 	out.l		= m_uLine;

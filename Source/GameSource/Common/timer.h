@@ -62,8 +62,6 @@ public:
 
 class CGameTimer
 {
-//	double m_dCurrentTime;
-//	double m_dBeginTime;
 public:
 	BOOL m_bFixed;
 	int m_nSec;
@@ -75,7 +73,6 @@ public:
 	CGameTimer( double dCurrentime );
 	~CGameTimer();
 
-//	void SetCurrentTime( int nDay, int nHour );
 	void SetCurrentTime( double dCurrentime );
 	double GetCurrentTime();
 
@@ -100,7 +97,6 @@ typedef struct tagTIMECOLOR
 class CDate //: public CObject
 {
 	//DECLARE_SERIAL(CDate)
-	//void Serialize (CArchive& ar);
 	CSkipTimer m_delay;
 
 public:

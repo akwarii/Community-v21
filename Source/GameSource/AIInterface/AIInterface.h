@@ -70,8 +70,6 @@ enum
 //	AIMSG_TARGET_FIND,			// PCObjID
 	//AIMSG_FIRST_DAMAGE_NOTI,		//dwParam1 : AttackerObjID
 	//AIMSG_FIRST_TARGET_NOTI,		//dwParam1 : TargetObjID
-	//AIMSG_DEBUFF_NOTI,			//dwParam1 : AttackerObjID		//FLAggro::SumDebuffAggro( *pSrcMover, *pThisMover );
-	//AIMSG_DST_BUFF_NOTI,			//dwParam1 : BehaviorObjID		//FLAggro::SumBuffAggro( *pSrcMover, *pThisMover );
 	//AIMSG_DST_HEAL_NOTI,			//dwParam1 : BehaviorObjID
 };
 
@@ -160,7 +158,6 @@ protected:
 	CWorld* GetWorld() { return m_pObj->GetWorld(); }
 
 	//Other miscellaneous methods 
-	//CMover *				CAIInterface::ScanMaxAggro();
 
 	CMover* ScanTarget( CObj* pObjCenter, int nRangeMeter = 5, int nJobCond = 0, DWORD dwQuest = 0, DWORD dwItem = 0, int nChao = 0 );
 	CMover* ScanTargetStrong( CObj* pObjCenter, FLOAT fRangeMeter );

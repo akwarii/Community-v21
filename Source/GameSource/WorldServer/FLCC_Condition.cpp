@@ -24,24 +24,12 @@ FLItemEndCondition_Global::~FLItemEndCondition_Global()
 }
 
 //DWORD FLItemEndCondition_Global::GetItemID() const
-//{
-//	return m_dwItemID;
-//}
 //
 //DWORD FLItemEndCondition_Global::GetContributed() const
-//{
-//	return m_dwItemContributed;
-//}
 //
 //DWORD FLItemEndCondition_Global::GetConditionMax() const
-//{
-//	return m_dwItemMax;
-//}
 
 //size_t FLItemEndCondition_Global::GetContributionUnit() const
-//{
-//	return m_nContributionUnit;
-//}
 
 
 void FLItemEndCondition_Global::SerializeOut_Info( CAr & ar )
@@ -99,9 +87,6 @@ void FLItemEndCondition_Global::SetContributed( const DWORD dwContributedCount )
 }
 
 //DWORD FLItemEndCondition_Global::GetTextID() const
-//{
-//	return m_dwTextID;
-//}
 
 //------------------------------------------------------------------------------------------------------------------------------------//
 
@@ -127,20 +112,11 @@ void FLGoldEndCondition_Global::SerializeOut_Info( CAr & ar )
 
 
 //int FLGoldEndCondition_Global::GetContributed() const
-//{
-//	return m_nContributedGold;
-//}
 //
 //int FLGoldEndCondition_Global::GetConditionMax() const
-//{
-//	return m_nGoldMax;
-//}
 
 
 //size_t FLGoldEndCondition_Global::GetContributionUnit() const
-//{
-//	return m_dwContributionUnit;
-//}
 
 
 BOOL FLGoldEndCondition_Global::IsSameInfo( const E_CONTRIBUTION_KIND eContributionKind, const DWORD /*dwIndexOfKind*/ )
@@ -193,9 +169,6 @@ BOOL FLGoldEndCondition_Global::Query_Contribute( const DWORD dwContributionID, 
 }
 
 //DWORD FLGoldEndCondition_Global::GetTextID() const
-//{
-//	return m_dwTextID;
-//}
 
 	//-----------------------------------------------------------------------------------------------------//
 

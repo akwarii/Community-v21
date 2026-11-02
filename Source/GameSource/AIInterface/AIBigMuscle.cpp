@@ -125,15 +125,11 @@ BOOL CAIBigMuscle::MoveProcessIdle()
 
 BOOL CAIBigMuscle::StateIdle( const AIMSG & msg )
 {
-//	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	
 	BeginAIHandler( )
 		
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT ) 
-//		if( pMover->TryDelete_IntoIdleMode() == TRUE )
-//			return TRUE;
 		
 ////		SendAIMsg( AIMSG_SETPROCESS, TRUE );
 		SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );	// The boss has no IDLE pattern. It goes straight into attacking.
@@ -157,7 +153,6 @@ BOOL CAIBigMuscle::StateIdle( const AIMSG & msg )
 		
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_EXIT )	
-//		SendAIMsg( AIMSG_SETPROCESS, FALSE );
 		
 	EndAIHandler( )
 			return TRUE;
@@ -166,8 +161,6 @@ BOOL CAIBigMuscle::StateIdle( const AIMSG & msg )
 BOOL	CAIBigMuscle::SelectTarget( void )
 {
 	CMover	*pMover = GetMover();
-//	CWorld	*pWorld = GetWorld();
-//	CModelObject *pModel = (CModelObject *)pMover->GetModel();
 
 	FLOAT fRadius = pMover->GetRadiusXZ();		// this's radius
 	FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
@@ -314,7 +307,6 @@ BOOL	CAIBigMuscle::SelectTarget( void )
 BOOL CAIBigMuscle::MoveProcessRage()
 {
 	CMover	*pMover = GetMover();
-//	CWorld	*pWorld = GetWorld();
 	CModelObject *pModel = (CModelObject *)pMover->GetModel();
 /*
 	if( m_bDefenseMode == FALSE && pMover->GetHitPointPercent() <= 100 )		// When HP drops to 20% or below
@@ -322,7 +314,6 @@ BOOL CAIBigMuscle::MoveProcessRage()
 		m_bDefenseMode = TRUE;
 		pMover->SetDestParam( DST_ADJDEF_RATE, 800, NULL_CHGPARAM );			// Defense +30%.
 #ifdef __INTERNALSERVER
-//		FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "Boss defense increased. Press Enter and keep enjoying the game" ) );
 #endif
 	}
 */
@@ -435,7 +426,6 @@ BOOL CAIBigMuscle::MoveProcessRage()
 				vTarget = m_vTarget;
 			} else
 			{
-//				FLERROR_LOG( PROGRAM_NAME, _T( "No target" ) );
 				return FALSE;
 			}
 
@@ -482,8 +472,6 @@ BOOL CAIBigMuscle::MoveProcessRage()
 				fArrivalRange = 10.0f;
 
 				// Give up on ones that are very far away.
-				//m_idTarget = NULL_ID;
-				//return FALSE;
 			}
 						
 			m_tmTrace = timeGetTime();		// Time the chase started.
@@ -520,7 +508,6 @@ BOOL CAIBigMuscle::MoveProcessRage()
 BOOL CAIBigMuscle::StateRage( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	
 	BeginAIHandler( )
 		
@@ -647,7 +634,6 @@ BOOL CAIBigMuscle::StateRage( const AIMSG & msg )
 		
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_EXIT )	
-//		SendAIMsg( AIMSG_SETPROCESS, FALSE );
 	
 	EndAIHandler( )
 

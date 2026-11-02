@@ -126,7 +126,6 @@ BOOL CFLWndCostume_Mix::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
 BOOL CFLWndCostume_Mix::SendPacket( )
 {
 	T_PACKET_ITEM_MERGE tCostume_Merge = { 0 };
-	//::mem_set( &tCostume_Merge, 0, sizeof( tCostume_Merge ) );
 
 	tCostume_Merge.dwMergeCount = N_MAX;		
 	tCostume_Merge.dwMergeType	= MERGE_RANDOMOPTION;

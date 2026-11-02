@@ -26,7 +26,6 @@ public:
 	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
 	virtual HRESULT RestoreDeviceObjects();
 	virtual BOOL Process();
-//	virtual void OnDestroy( void );
 };
 
 class CWndWebBox2 : public CWndNeuz 
@@ -46,6 +45,5 @@ public:
 	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
 	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
 	virtual HRESULT RestoreDeviceObjects();
-//	virtual void OnDestroy( void );
 };
 #endif // __WNDWEBOX__H

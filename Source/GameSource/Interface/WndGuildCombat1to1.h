@@ -17,10 +17,7 @@ protected:
 
 //	u_long							m_uidDefender;
 //	CTexture						m_TexDefender;
-//	int								m_nDefenderIndex;
 	
-//	int								nMaxJoinMember;
-//	int								nMaxWarMember;
 	
 public: 
 	void Reset();
@@ -37,7 +34,6 @@ public:
 	virtual	void	OnLButtonDown( UINT nFlags, CPoint point );
 	void			EnableFinish( BOOL bFlag );		
 
-//	void			SetDefender( u_long uiPlayer );
 	void			UpDateGuildListBox();
 
 	void			AddCombatPlayer( u_long uiPlayer );
@@ -49,7 +45,6 @@ public:
 	u_long			FindCombatPlayer( u_long uiPlayer );
 	u_long			FindGuildPlayer( u_long uiPlayer );
 
-//	void			SetMemberSize( int nMaxJoin,  int nMaxWar );
 }; 
 
 class CWndGuildCombat1to1Offer : public CWndNeuz
@@ -76,7 +71,6 @@ public:
 	virtual	void	OnLButtonDown( UINT nFlags, CPoint point );
 	virtual void	PaintFrame( C2DRender* p2DRender );
 	void			SetGold( DWORD nCost );
-//	void			SetTotalGold( __int64 nCost );
 	void			SetMinGold( DWORD dwMinGold )		{ m_dwMinGold    = dwMinGold; }
 	void			SetReqGold( DWORD dwReqGold )		{ m_dwReqGold    = dwReqGold; }
 	void			SetBackupGold( DWORD dwBackupGold ) { m_dwBackupGold = dwBackupGold; }

@@ -25,10 +25,6 @@ BOOL CWndWarning::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 { 
 	InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, WBS_KEY, 0, pWndParent );
 	MoveParentCenter();
-//	CWndStatic* pLabel  = (CWndStatic  *)GetDlgItem( WIDC_STATIC1 );
-//	pLabel->m_dwColor = 0xffff0000;
-//	pLabel  = (CWndStatic  *)GetDlgItem( WIDC_STATIC2 );
-//	pLabel->m_dwColor = 0xffff0000;
 
 	return TRUE;
 }
@@ -154,7 +150,6 @@ void CWndConfirmSell::OnDraw( C2DRender* p2DRender )
 		BuyGold = 1;
 
 	BuyGold *= nNumber;
-//	_itot( BuyGold, szNumberGold, 10 );
 	szNumberGold.Format("%u", BuyGold);
 	m_pStaticGold->SetTitle( szNumberGold );
 } 
@@ -177,17 +172,14 @@ BOOL CWndConfirmSell::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 	MoveParentCenter();
 
 	CWndStatic* pLabel  = (CWndStatic  *)GetDlgItem( WIDC_STATIC );
-//	pLabel->m_dwColor = 0xff000000;
 	
 	m_pEdit   = (CWndEdit  *)GetDlgItem( WIDC_EDITSELL );
 	m_pStatic	= (CWndStatic *)GetDlgItem( WIDC_CONTROL1 );
 	m_pStaticGold = (CWndStatic *)GetDlgItem( WIDC_STATIC2 );
-//	m_pStatic->m_dwColor = m_pStaticGold->m_dwColor = 0xff000000;
 	
 	if( m_pItemElem->m_nItemNum == 1 )
 	{
 		m_pEdit->SetString( "1" );
-//		m_pEdit->SetVisible( FALSE );
 	}
 	else
 	{
@@ -208,7 +200,6 @@ BOOL CWndConfirmSell::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 //	TCHAR szNumberGold[ 64 ];
 	CString szNumberGold;
 	szNumberGold.Format("%u", BuyGold);
-//	_itot( BuyGold, szNumberGold, 10 );
 	m_pStaticGold->SetTitle( szNumberGold );	
 	return TRUE;
 }
@@ -299,7 +290,6 @@ void CWndConfirmBuy::OnChangeBuyCount( DWORD dwBuy )
 
 	if( dwBuy != atoi(m_pEdit->GetString()) )
 	{
-//		_itot( dwBuy, szString, 10 );	// integer to string
 		szString.Format("%u", dwBuy);
 		m_pEdit->SetString( szString );
 	}
@@ -336,7 +326,6 @@ void CWndConfirmBuy::OnChangeBuyCount( DWORD dwBuy )
 	}
 	
 	szString.Format("%u", dwTotalBuy);
-//	_itot( dwTotalBuy, szString, 10 );	// integer to string
 
 	m_pStaticGold->SetTitle( szString );
 }
@@ -350,11 +339,9 @@ BOOL CWndConfirmBuy::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 		m_dwItemId	= m_pItemElem->m_dwItemId;
 
 	CWndStatic* pLabel  = (CWndStatic  *)GetDlgItem( WIDC_STATIC );
-//	pLabel->m_dwColor = 0xff000000;
 	m_pEdit   = (CWndEdit  *)GetDlgItem( WIDC_CONTROL2 );
 	m_pStatic	= (CWndStatic *)GetDlgItem( WIDC_CONTROL1 );
 	m_pStaticGold = (CWndStatic *)GetDlgItem( WIDC_STATIC2 );
-//	m_pStatic->m_dwColor = m_pStaticGold->m_dwColor = 0xff000000;
 	m_pStaticGold->AddWndStyle(WSS_MONEY);
 	
 //sun: 11, Using shops with chips (guild war related)
@@ -811,7 +798,6 @@ BOOL CWndShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 								if( pItemElem->IsCharged() )
 								{
 									// 090527 Kim Chang-seop - Fixed the issue where no warning window appeared when selling to a shop via NPC while the paid-area entry ticket still had usage time remaining after use
-									//if( !pItemElem->m_dwKeepTime )
 									bWarning	= TRUE;
 								}
 							}
@@ -1069,16 +1055,12 @@ void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender )
 				}
 				p2DRender->TextOut(nTextX, nYValue+20, strItemCnt, pFontColorWndShop_Cart->m_stShoppingBagItemCountShadow.GetFontColor());			
 				p2DRender->TextOut(nTextX-1, nYValue+19, strItemCnt, pFontColorWndShop_Cart->m_stShoppingBagItemCount.GetFontColor());			
-				//strTemp.Format(" x[%d] y[%d], actual Y value [%d] Height[%d] %s",nX,nY,(m_nCartIcon_PosY*(nY+1)),nYValue);
 			}
 		}
 		
 		strSlotCnt.Format("( %d / %d )",m_vecCart.size(),MAX_CART_SLOT);
 
 		//TestCode---------------------------------------
-//         strTemp2.Format("X[%d] Y[%d]",Mp.x,Mp.y);
-// 		p2DRender->TextOut(100,10,strTemp2,0xff000000);
-// 		p2DRender->TextOut(75,184,strTest,0xff0000ff);
 		//-----------------------------------------------
 	}		
 	else
@@ -1434,7 +1416,6 @@ void CFLWndShop_Cart::Item_DBLCLK(LRESULT* pLResult)
 					SetCartCnt(m_vecCart.size());
 				}
 			}
-			//strString.Format("Itmename[%s(%d)]\n  cartCount[%d]\n ",pShortcut->m_szString,pItemElem->GetProp()->dwNum,m_nCartCnt);
 		}
 	}
 	else
@@ -1486,7 +1467,6 @@ void CFLWndShop_Cart::Item_DROP(UINT nID, LRESULT* pLResult, BOOL bWarning)
 						if( pItemElem->IsCharged() )
 						{
 							// 090527 Kim Chang-seop - Fixed the issue where no warning window appeared when selling to a shop via NPC while the paid-area entry ticket still had usage time remaining after use
-							//if( !pItemElem->m_dwKeepTime )
 							bWarning	= TRUE;
 						}
 					} else
@@ -1611,7 +1591,6 @@ BOOL		CFLWndShop_Cart::OnOK()
 		return FALSE;
 	}
 	T_PACKET_SHOPPING_BASKET ptShopCart = { 0 };
-	//mem_set( &ptShopCart, 0, sizeof( ptShopCart ) );
 
 	ptShopCart.nVendorKind = VENDOR_KIND_NPC;
 	ptShopCart.nVendorNPCType = m_pMover->GetCharacter()->m_nVenderType;
@@ -1670,7 +1649,6 @@ void CFLWndShop_Cart::SetDropItem(int nDropItemIdx)
 	m_pCost->SetTitle( string );
 	m_vecCart.erase(m_vecCart.begin()+nDropItemIdx);
 	SetCartCnt(m_vecCart.size());
-//	strTest.Format("index[%d],Count[%d]cost[%d]",nDropItemIdx,nItemCnt,nCost*nItemCnt);
 }
 
 //------------------------------------------------------------------------------------------------------------------
@@ -1797,7 +1775,6 @@ BOOL CFLWndShop_Cart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 							SetCartCnt(nCartCnt+1);
 						}
 					}
-					//strString.Format("Itmename[%s(%d)]\n  cartCount[%d]\n ",pShortcut->m_szString,pItemElem->GetProp()->dwNum,m_nCartCnt);
 				}
 			}
 			else
@@ -1903,7 +1880,6 @@ UINT CFLWndShop_Cart::GetCostofOneItem( FLItemElem* pItemElem )
 
 CWndBeautyShop::CWndBeautyShop() 
 { 
-//	SetPutRegInfo( FALSE );
 	m_pWndConfirmSell = NULL;
 	m_pModel          = NULL;
 	m_dwHairMesh      = 1;
@@ -1917,9 +1893,6 @@ CWndBeautyShop::CWndBeautyShop()
 	m_nHairColorCost  = 0;
 
 	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
-	//m_nHairColorCostR  = 0;
-	//m_nHairColorCostG  = 0;
-	//m_nHairColorCostB  = 0;
 	
 // sun: 8th hair shop related changes and added plastic surgery feature.
 	for(int i=0; i<4; i++)
@@ -1937,7 +1910,6 @@ CWndBeautyShop::CWndBeautyShop()
 
 CWndBeautyShop::~CWndBeautyShop() 
 { 
-//	m_Texture.DeleteDeviceObjects();
 	SAFE_DELETE( m_pModel );
 	SAFE_DELETE( m_pWndConfirmSell );
 
@@ -1983,7 +1955,6 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 { 
 // sun: 8th hair shop related changes and added plastic surgery feature.
 	if( g_pPlayer == NULL || m_pModel == NULL || m_pApplyModel == NULL )
-//	if( g_pPlayer == NULL || m_pModel == NULL )		// sun: 8th hair shop related changes and added plastic surgery feature. ( < 8 )
 		return;
 
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
@@ -2117,8 +2088,6 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 			{
 				pElement = m_pModel->GetParts(pItemProp->dwBasePartsIgnore);
 				
-				//if( pElement )
-				//	pElement->m_nEffect |= XE_HIDE;
 			}
 
 			// When a cloak outfit is worn, the criterion for hiding hair is changed to the cloak hat
@@ -2220,9 +2189,6 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		m_pApplyModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = m_fColor[2];
 
 		// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
-		//m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[0] = m_fColor[0];
-		//m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[1] = m_fColor[1];
-		//m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = m_fColor[2];
 
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
 #ifdef __YENV
@@ -2290,10 +2256,6 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		m_pApplyModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = 1.0f;
 
 		// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
-		//m_pModel->Render( p2DRender->m_pd3dDevice, &matWorld );
-		//m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[0] = 1.0f;
-		//m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[1] = 1.0f;
-		//m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = 1.0f;
 
 	}
 
@@ -2340,20 +2302,8 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		m_nHairColorCost = 0;
 
 	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
-	//if( nColorR >= nOrignalR  )
-	//	m_nHairColorCostR = (nColorR - nOrignalR)*13;
-	//else
-	//	m_nHairColorCostR = (nOrignalR - nColorR)*7;
 
-	//if( nColorG >= nOrignalG  )
-	//	m_nHairColorCostG = (nColorG - nOrignalG)*13;
-	//else
-	//	m_nHairColorCostG = (nOrignalG - nColorG)*7;
 
-	//if( nColorB >= nOrignalB  )
-	//	m_nHairColorCostB = (nColorB - nOrignalB)*13;
-	//else
-	//	m_nHairColorCostB = (nOrignalB - nColorB)*7;
 
 	CString string;
 	CWndStatic* pCost = (CWndStatic*) GetDlgItem( WIDC_COST );
@@ -2366,7 +2316,6 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 	{
 // sun: 8th hair shop related changes and added plastic surgery feature.
 		string.Format( _T( "%d" ), m_nHairCost + m_nHairColorCost );
-//		string.Format( _T( "%d" ), m_nHairCost + m_nHairColorCostR + m_nHairColorCostG + m_nHairColorCostB );	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 	}
 
 	pCost->SetTitle( string );
@@ -2394,7 +2343,6 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 	{
 // sun: 8th hair shop related changes and added plastic surgery feature.
 		string.Format( _T( "%d" ), m_nHairColorCost );
-//		string.Format( _T( "%d" ), m_nHairColorCostR + m_nHairColorCostG + m_nHairColorCostB );	// sun: 8th hair shop related changes and added plastic surgery feature. ( < 8 )
 	}
 	
 	pCost->SetTitle( string );
@@ -2650,37 +2598,16 @@ BOOL CWndBeautyShop::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 	///
-	//m_ColorRect[0].left   = 44;
-	//m_ColorRect[0].top    = 251;
-	//m_ColorRect[0].right  = 162;
-	//m_ColorRect[0].bottom = 267;
 	//
-	//m_ColorRect[1].left   = 44;
-	//m_ColorRect[1].top    = 272;
-	//m_ColorRect[1].right  = 162;
-	//m_ColorRect[1].bottom = 287;
 
-	//m_ColorRect[2].left   = 44;
-	//m_ColorRect[2].top    = 293;
-	//m_ColorRect[2].right  = 162;
-	//m_ColorRect[2].bottom = 307;
 
-	//m_nHairCost   = 0;
-	//m_nHairColorCostR  = 0;
-	//m_nHairColorCostG  = 0;
-	//m_nHairColorCostB  = 0;
 
-	//ReSetBar( m_fColor[0], m_fColor[1], m_fColor[2] );
 
-	//m_OriginalColorScrollBar[0] = m_ColorScrollBar[0];
-	//m_OriginalColorScrollBar[1] = m_ColorScrollBar[1];
-	//m_OriginalColorScrollBar[2] = m_ColorScrollBar[2];
 
 	m_Texture.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"yellowbuttten.tga" ), 0xffff00ff, TRUE );
 
 // sun: 8th hair shop related changes and added plastic surgery feature.
 	return InitDialog( g_Neuz.GetSafeHwnd(), APP_BEAUTY_SHOP_EX, 0, 0, pWndParent );
-//	return InitDialog( g_Neuz.GetSafeHwnd(), APP_BEAUTY_SHOP, 0, 0, pWndParent );		// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 }
 
 // sun: 8th hair shop related changes and added plastic surgery feature.
@@ -2768,12 +2695,6 @@ void CWndBeautyShop::ReSetBar( FLOAT r, FLOAT g, FLOAT b )
 	m_ColorScrollBar[2].y = m_ColorRect[2].top;
 
 	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
-	//m_ColorScrollBar[0].x = (LONG)( (((m_ColorRect[0].right-m_ColorRect[0].left) * fR) / 100.0f) + m_ColorRect[0].left );
-	//m_ColorScrollBar[0].y = m_ColorRect[0].top - 20;
-	//m_ColorScrollBar[1].x = (LONG)( (((m_ColorRect[1].right-m_ColorRect[1].left) * fG) / 100.0f) + m_ColorRect[1].left );
-	//m_ColorScrollBar[1].y = m_ColorRect[1].top - 20;
-	//m_ColorScrollBar[2].x = (LONG)( (((m_ColorRect[2].right-m_ColorRect[2].left) * fB) / 100.0f) + m_ColorRect[2].left );
-	//m_ColorScrollBar[2].y = m_ColorRect[2].top - 20;
 }
 
 void CWndBeautyShop::OnMouseWndSurface( CPoint point )
@@ -2782,7 +2703,6 @@ void CWndBeautyShop::OnMouseWndSurface( CPoint point )
 		return;
 // sun: 8th hair shop related changes and added plastic surgery feature.
 	CRect rect = CRect( 44, 198, 186, 398 );
-//	CRect rect = CRect( 22, 198, 186, 298 );	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 
 	if( !rect.PtInRect( point ) )
 		m_bLButtonClick = FALSE;
@@ -2889,7 +2809,6 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			case WIDC_BUTTON1: 
 				{
 					//This is ResetButton
-					//m_pModel->DeleteDeviceObjects();
 
 					m_dwHairMesh = g_pPlayer->m_dwHairMesh+1;
 
@@ -2905,7 +2824,6 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		
 
 					// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
-//					CMover::UpdateParts( g_pPlayer->GetSex(), g_pPlayer->m_dwSkinSet, g_pPlayer->m_dwFace, m_dwHairMesh-1, g_pPlayer->m_dwHeadMesh,g_pPlayer->m_aEquipInfo, m_pModel, &g_pPlayer->m_Inventory );
 					
 					m_fColor[0] = g_pPlayer->m_fHairColorR;
 					m_fColor[1] = g_pPlayer->m_fHairColorG;
@@ -2940,32 +2858,15 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					if( g_pPlayer->m_dwHairMesh != m_dwHairMesh-1 )
 					{
 						//gmpbigsun( 20100913, #0010464 ) : Commented out the problem where a strange amount was shown when clicking the page button
-						//switch( m_dwHairMesh )
-						//{
 						//	case 1:
-						//		m_nHairCost = 2500;
-						//		break;
 						//	case 2:
-						//		m_nHairCost = 2500;
-						//		break;
 						//	case 3:
-						//		m_nHairCost = 2500;
-						//		break;
 						//	case 4:
-						//		m_nHairCost = 2500;
-						//		break;
 						//	case 5:
-						//		m_nHairCost = 2500;
-						//		break;
 						//	default:
-						//		m_nHairCost = 4000;
-						//		break;
-						//}
 					}
 					//flyingjin 201001
 					//Commented out the problem where the price became 0 every time the button was pressed
-					//else
-					//	m_nHairCost = 0;
 				}
 				break;
 			case WIDC_HAIRSTYLE_RIGHT: // hair
@@ -2986,32 +2887,15 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					if( g_pPlayer->m_dwHairMesh != m_dwHairMesh-1 )
 					{
 						//gmpbigsun( 20100913, #0010464 ) : Commented out the problem where a strange amount was shown when clicking the page button
-						//switch( m_dwHairMesh )
-						//{
 						//case 1:
-						//	m_nHairCost = 2500;
-						//	break;
 						//case 2:
-						//	m_nHairCost = 2500;
-						//	break;
 						//case 3:
-						//	m_nHairCost = 2500;
-						//	break;
 						//case 4:
-						//	m_nHairCost = 2500;
-						//	break;
 						//case 5:
-						//	m_nHairCost = 2500;
-						//	break;
 						//default:
-						//	m_nHairCost = 4000;
-						//	break;
-						//}
 					}
 					//flyingjin 201001
 					//Commented out the problem where the price became 0 every time the button was pressed
-					//else
-					//	m_nHairCost = 0;
 				}
 				break;
 			case WIDC_OK:
@@ -3082,7 +2966,6 @@ void CWndBeautyShop::OnDestroyChildWnd( CWndBase* pWndChild )
 		SAFE_DELETE( m_pWndConfirmSell );
 
 	//gmpbigsun( 20100913, #0010488 ) : The confirm window was registered as a child, so the model is not deleted even if No is selected in the confirm window
-	//SAFE_DELETE( m_pModel );
 }
 
 void CWndBeautyShop::OnDestroy( void )

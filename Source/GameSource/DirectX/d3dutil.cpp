@@ -7,7 +7,6 @@
 //-----------------------------------------------------------------------------
 #include "stdafx.h"
 
-//#include <Windows.h>
 #include <WindowsX.h>
 #include <tchar.h>
 #include <stdio.h>

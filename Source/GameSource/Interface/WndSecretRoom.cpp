@@ -115,7 +115,6 @@ void CWndSecretRoomSelection::RemoveCombatPlayer( int nIndex )
 		std::map<u_long, CGuildMember*>::iterator iter = pGuild->m_mapPMember.find( m_vecSelectPlayer[i] );
 		CGuildMember* pMember = iter->second;
 		PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
-		//temp.Format( "No.%d  %s%.2d	%.16s %.10s", i+1, pPlayerData->data.nLevel,prj.GetText(TID_SKILL_BUFFICONLEVEL01), pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
 		int n1 = pPlayerData->data.nLevel;
 		temp.Format( "No.%d Lv%d%.16s %.10s", i+1, n1,  pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
@@ -208,12 +207,6 @@ void CWndSecretRoomSelection::OnInitialUpdate()
 	CWndNeuz::OnInitialUpdate(); 
 
 	// Determine whether the time has passed
-//	if( g_GuildCombat1to1Mng.m_nState != CGuildCombat1to1Mng::GC1TO1_OPEN )
-//	{
-//		g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_CANNOT_MAKEUP) ); //Cannot make the roster right now.
-//		Destroy();
-//		return;
-//	}
 	
 	MoveParentCenter();
 
@@ -250,7 +243,6 @@ void CWndSecretRoomSelection::Reset()
 	pWndListBox->ResetContent();
 	m_vecSelectPlayer.clear();
 
-//	AddCombatPlayer(g_pPlayer->m_idPlayer);
 }
 
 BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
@@ -302,7 +294,6 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 		}
  
 		AddCombatPlayer( m_vecGuildList[nCurSel] );		
-		//RemoveGuildPlayer( nCurSel );		
 	}
 	else if( nID == WIDC_BUTTON2 ) // Cancel participant
 	{
@@ -342,12 +333,6 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 	else if( nID == WIDC_FINISH )
 	{
 		// Determine whether the time has passed
-//		if( g_GuildCombat1to1Mng.m_nState != CGuildCombat1to1Mng::GC1TO1_OPEN )
-//		{
-//			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_CANNOT_MAKEUP) ); //Cannot make the roster right now.
-//			Destroy();
-//			return FALSE;
-//		}
 		
 		if( CSecretRoomMng::GetInstance()->m_nMinGuildMemberNum > (int)( m_vecSelectPlayer.size() ) )
 		{
@@ -482,7 +467,6 @@ void CWndSecretRoomOffer::SetGold( DWORD nCost )
 	//_SUN_CHECKDATA_
 	if( nCost > MAX_PEYNA_PERSON )
 	{
-//		g_DPlay.SendError( CLERR_PENYA_OVERLIMIT_P, nCost );
 		FLERROR_LOG( PROGRAM_NAME, _T( "penya %x" ), nCost );
 		return;
 	}
@@ -1049,7 +1033,6 @@ void CWndSecretRoomOfferState::SetGold( int nGold )
 	DWORD dwCheckGold = nGold;
 	if( dwCheckGold > MAX_PEYNA_PERSON )
 	{
-//		g_DPlay.SendError( CLERR_PENYA_OVERLIMIT_P, dwCheckGold );
 		FLERROR_LOG( PROGRAM_NAME, _T( "penya %x" ), dwCheckGold );
 		return;
 	}
@@ -2276,7 +2259,6 @@ void CWndSecretRoomQuick::SetGuildMember(u_long uGuildMemberId)
 void CWndSecretRoomQuick::SortMemberList()
 {
 	u_long memberList[MAX_SECRETROOM_MEMBER] = { 0 };
-	//mem_set( memberList, 0, sizeof(memberList) );
 
 	int nCount = m_vecGuildMemberId.size();
 	for(int i=0; i<nCount-1; i++)

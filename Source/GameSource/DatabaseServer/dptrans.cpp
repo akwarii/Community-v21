@@ -218,15 +218,11 @@ CDPTrans::CDPTrans()
 	ON_MSG( PACKETTYPE_BASEGAMESETTING_REQ, OnBaseGameSettingReq );
 
 	//Cooperative donation
-	//ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_CONTRIBUTION_INFO_AND_CLEAR_EXPIRED_REQ, OnCooperativeContributions_GetContributionInfo_N_ClearExpired );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_CONTRIBUTED_REQ, OnCooperativeContributions_GetContributed );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_REQ, OnCooperativeContributions_Contribute );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_RANKING_REQ, OnCooperativeContributions_GetRanking );
-	//ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_TRY_REWARD_ITEM_REQ, OnCooperativeContributions_TryRewardItem );
 	ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_TRY_WRITE_ITEM_REWARD_INFO_REQ, OnCooperativeContributions_TryWirteItemRewardInfo );
 
-	//ON_MSG( PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_REWARD_ITEM_REQ, OnCooperativeContributions_RewardItem );
-	//ON_MSG( PACKETTYPE_REWARD_ITEM_NOTI, OnRewardItem );
 
 	//Colosseum
 	ON_MSG( PACKETTYPE_RECORD_DUNGEON_PLAY_INFO, OnRecord_DungeonBestCompleteTime );
@@ -250,13 +246,11 @@ CDPTrans::CDPTrans()
 	ON_MSG( PACKETTYPE_CONSIGNMENT_SALE_SEARCH_REQ, OnConsignmentSale_SearchReq );
 	ON_MSG(	PACKETTYPE_CONSIGNMENT_SALE_COLLECT_SALE_GOLD_INFO_LIST_REQ, OnConsignmentSale_SaleGoldInfoListReq );
 
-	//ON_MSG( PACKETTYPE_CONSIGNMENT_SALE_USER_INFO_REQ, OnConsignmentSale_GetRegistedCount );
 
 	ON_MSG( PACKETTYPE_CHARACTER_SERVER_TRANSFORM_TO_OTHSER_SERVER_NOTI, OnCharacterServerTransformNoti );
 
 	ON_MSG( PACKETTYPE_GUILD_BANK_INPUT_ITEM_REQ, OnGuildBankInputItem );
 	ON_MSG( PACKETTYPE_GUILD_BANK_OUTPUT_ITEM_REQ, OnGuildBankOutputItem );
-//	ON_MSG( PACKETTYPE_GUILD_BANK_INPUT_GOLD_REQ, OnGuildBankInputGold );
 	ON_MSG( PACKETTYPE_GUILD_BANK_OUTPUT_GOLD_REQ, OnGuildBankOutputGold );
 }
 
@@ -329,9 +323,6 @@ void CDPTrans::OnAddConnection( DPID dpid )
 	//////////////////////////////////////////////////////////////////////////
 	// mirchang_100813 Make it send after connecting to core...
 
-	//SendBaseGameSetting( TRUE, lpCreatePlayer->dpId );
-	//SendMonsterRespawnSetting( 0, NULL, lpCreatePlayer->dpId );
-	//SendMonsterPropSetting( TRUE, lpCreatePlayer->dpId );
 
 	//////////////////////////////////////////////////////////////////////////
 
@@ -351,7 +342,6 @@ void CDPTrans::OnAddConnection( DPID dpid )
 		SendEventLuaState( mapEventList, FALSE, dpid );
 	}
 
-	//g_DbManager.LoadGC1to1TenderGuild();
 	LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus		= g_DbManager.AllocRequest();
 	lpDbOverlappedPlus->nQueryMode	= GC1TO1_LOAD;
 	PostQueuedCompletionStatus( g_DbManager.m_hIOCPGuild, 1, dpid, &lpDbOverlappedPlus->Overlapped );
@@ -397,7 +387,6 @@ void CDPTrans::SendAllGuildCombat( DPID dpId )
 void CDPTrans::SendAllPlayerData( DPID dpid )
 {
 /*
-//	BEFORESENDDUAL( ar, PACKETTYPE_ALL_PLAYER_DATA, DPID_UNKNOWN, DPID_UNKNOWN );
 	CAr ar( 27002420 );
 	int nBufSize;
 	ar << DPID_UNKNOWN << DPID_UNKNOWN << PACKETTYPE_ALL_PLAYER_DATA;
@@ -416,7 +405,6 @@ void CDPTrans::SendAllPlayerData( DPID dpid )
 		SEND( ar, this, dpid );
 	}
 
-//	FLTRACE_LOG( PROGRAM_NAME, _T( "SendAllPlayerData: nTotal = %d, nFirst = %d" ), nTotal, nFirst );
 }
 
 void CDPTrans::SendAddPlayerData( u_long idPlayer, PlayerData* pPlayerData )
@@ -487,7 +475,6 @@ void CDPTrans::SendBaseGameSetting( BOOL bFirst, DPID dpid )
 		ar << prj.m_fMonsterExpRate	<< prj.m_fGoldDropRate << prj.m_fItemDropRate << prj.m_fMonsterHitRate;
 		ar << prj.m_fShopCost << prj.m_fMonsterRebirthRate << prj.m_fMonsterHitpointRate << prj.m_fMonsterAggressiveRate << prj.m_fMonsterRespawnRate;
 	}
-//	SEND( ar, this, DPID_ALLPLAYERS );
 	SEND( ar, this, dpid );
 #endif // __S1108_BACK_END_SYSTEM
 }
@@ -598,15 +585,11 @@ void CDPTrans::OnJoin( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYT
 
 	//CAr ar1;
 	//ar1 << PACKETTYPE_JOIN;
-	//ar1.Write( lpBuf, uBufSize );
 	//ar1 << dpid << dpidCache << dpidUser;
 
 
-	//ar1 << static_cast<DWORD>( 0 );		//@@@@@@@@@@@@@@ ?????????????????
 
 	//u_long nBlockSize;
-	//LPBYTE pBlock	= ar1.GetBuffer( &nBlockSize );
-	//g_dpAccountClient.Send( pBlock, nBlockSize, DPID_SERVERPLAYER );
 
 	FLPacketWtoDB_ChannelJoinReq fromW;
 	fromW.Deserialize( ar );
@@ -1160,7 +1143,6 @@ void CDPTrans::OnReadMail( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID
 void CDPTrans::SendPostMail( BOOL bResult, u_long idReceiver, CMail* pMail )
 {
 // 	//	BEGINTEST
-// 	FLINFO_LOG( PROGRAM_NAME, _T( "Result[%d], Receiver[%d]" ), bResult, idReceiver );
 
 	BEFORESENDDUAL( ar, PACKETTYPE_QUERYPOSTMAIL, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << bResult << idReceiver;
@@ -1198,7 +1180,6 @@ void CDPTrans::SendReadMail( u_long idReceiver, u_long nMail )
 
 void CDPTrans::SendAllMail( DPID dpid )
 {
-//	BEFORESENDDUAL( ar, PACKETTYPE_ALLMAIL, DPID_UNKNOWN, DPID_UNKNOWN );
 
 	CAr ar( 5100016 );
 
@@ -2237,10 +2218,8 @@ void	CDPTrans::OnBaseGameSettingReq( CAr & /*ar*/, DPID dpid, DPID /*dpidCache*/
 
 
 //void CDPTrans::OnCooperativeContributions_GetContributionInfo_N_ClearExpired( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
-//{
 //	PostOverlappedPlus( QM_COOPERATIVE_CONTRIBUTIONS_GET_CONTRIBUTION_INFO_AND_CLEAR_EXPIRED, g_DbManager.m_hIOCPGuild, 1, NULL
 //		, dpid, dpidCache, dpidUser, lpBuf, uBufSize );
-//}
 
 void CDPTrans::OnCooperativeContributions_Contribute( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 {
@@ -2261,10 +2240,8 @@ void CDPTrans::OnCooperativeContributions_GetRanking( CAr & /*ar*/, DPID dpid, D
 }
 
 //void CDPTrans::OnCooperativeContributions_TryRewardItem( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
-//{
 //	PostOverlappedPlus( QM_COOPERATIVE_CONTRIBUTIONS_TRY_REWARD_ITEM, g_DbManager.m_hIOCPGuild, 1, NULL
 //		, dpid, dpidCache, dpidUser, lpBuf, uBufSize );
-//}
 //
 
 void CDPTrans::OnCooperativeContributions_TryWirteItemRewardInfo( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
@@ -2277,9 +2254,6 @@ void CDPTrans::OnCooperativeContributions_TryWirteItemRewardInfo( CAr & /*ar*/, 
 
 //
 //void CDPTrans::OnRewardItem( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
-//{
-//	PostOverlappedPlus( QM_REWARD_ITEM, g_DbManager.m_hIOCPGuild, 1, NULL, dpid, dpidCache, dpidUser, lpBuf, uBufSize );
-//}
 
 void CDPTrans::OnRecord_DungeonBestCompleteTime( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 {
@@ -2330,15 +2304,8 @@ void CDPTrans::OnConsignmentSale_CheckRegistedCount( CAr & /*ar*/, DPID dpid, DP
 	FLDBConsignmentSale::FLRegistCount kRegistCount = DB_CONSIGNMENT_SALE()._SendGetRegistedCount( dpid, req.m_uPlayerID, req );
 
 	//FLPacketWDB_CheckRegistedCountAck ack;
-	//ack.m_uPlayerID		= req.m_uPlayerID;
-	//ack.m_dwDefaultRegistCount	= kRegistCount.arrCount[ DEFAULT_REGIST_MODE ];
-	//ack.m_dwItemRegistCount		= kRegistCount.arrCount[ ITEM_REGIST_MODE ];
 	//	
-	//ack.m_dwItemObjID			= req.m_dwItemObjID;
-	//ack.m_nItemCost				= req.m_nItemCost;
-	//ack.m_nItemCount			= req.m_nItemCount;
 
-	//CDPTrans::GetInstance()->SendPacket( dpid, &ack );
 }
 
 void CDPTrans::OnConsignmentSale_RegistReq( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
@@ -2400,7 +2367,6 @@ void CDPTrans::OnConsignmentSale_GetPriceReq( CAr & /*ar*/, DPID dpid, DPID /*dp
 		return;
 	}
 
-	//u_long uSalerID				= NULL_PLAYER_ID;
 	if( DB_CONSIGNMENT_SALE()._GetPriceInfo( ack.m_uSalerID, ack.m_nPrice, req.m_u64SaleSRL ) == FALSE )
 	{
 		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
@@ -2503,15 +2469,6 @@ void	CDPTrans::OnGuildBankOutputItem( CAr & /*ar*/, DPID dpid, DPID dpidCache, D
 }
 
 // void	CDPTrans::OnGuildBankInputGold( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
-// {
-// 	LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus = g_DbManager.AllocRequest();
-// 	g_DbManager.MakeRequest( lpDbOverlappedPlus, lpBuf, uBufSize );
-// 	lpDbOverlappedPlus->dpid		= dpid;
-// 	lpDbOverlappedPlus->dpidCache	= dpidCache;
-// 	lpDbOverlappedPlus->dpidUser	= dpidUser;
-// 	lpDbOverlappedPlus->nQueryMode	= GUILD_BANK_INPUT_GOLD;
-// 	PostQueuedCompletionStatus( g_DbManager.m_hIOCPGuild, 1, NULL, &lpDbOverlappedPlus->Overlapped );
-// }
 
 void	CDPTrans::OnGuildBankOutputGold( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 {

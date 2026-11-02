@@ -11,11 +11,9 @@
 
  
 
-//#include <ocidl.h>
 #include <shlobj.h>
 #include <EXDISPID.H>
 #include <ATLBASE.H>
-//#include <ATLCONV.H>
 
 #define WC_WEBCTRLA "WebCtrl32"
 #define WC_WEBCTRLW "WebCtrl32"
@@ -70,9 +68,7 @@ public:
 	int m_cxWidth;
 	int m_cxHeight;
 
-//	virtual ~CWebCtrl();
 public:
-//	void Navigate( LPTSTR );
 	void Navigate( char* szURL, char* szPostData = NULL , char* szHeaders = NULL) ; 
 	void ShowScroll( BOOL bShow );
 };
@@ -85,6 +81,5 @@ static char g_postdata[WEB_STR_LEN] ;
 static char g_header[WEB_STR_LEN] ; 
 
 
-//HWND WINAPI CreateWebControl(LPCTSTR pszText, DWORD dwStyles, int x, int y, int cx,int cy, HWND hWndParent, UINT uId );
 
 #endif // !defined(AFX_WEBCTRL_H__9B4BB033_6A45_4F9C_BAE0_76F7BF476070__INCLUDED_)

@@ -14,7 +14,6 @@ static map< string, int >	g_mapKey;
 static vector<string>		g_strings;
 static int g_nLanguage;
 
-//static FLCStyleScript		g_kNPCScript;
 
 static map< string, FLExecuter_Sequence * >		g_mapExternFunc;
 static CNpcScript			g_kNPCScript;
@@ -235,10 +234,6 @@ int WideCharToMultiByteEx(
 //-----------------------------------------------------------------------------------------------------------------------------------//
 
 //CNpcScript & CNpcScript::GetInstance()
-//{
-//	static CNpcScript inst;
-//	return inst;
-//}
 
 //@@@@@ Not satisfied with this
 int CNpcScript::CallIncomeFunc( /*CNpcScript & kNPCScript,*/ const char * szFunc, const vector< int > & args )
@@ -487,28 +482,21 @@ BOOL LoadDialogText( LPCTSTR szFile )
 				if( nResult > 0 )
 				{
 					lpMultiByte[nResult-1] = 0;
-					//char szBuffer[1024] = { 0, };
-					//int nIndex = 0;
 
 					std::string strBuffer;
 
 					CHAR* pCur = lpMultiByte;
 					while(*pCur != '\0')
 					{
-						//szBuffer[nIndex] = *pCur;
 						if(*pCur == '\r')
 						{
-							//szBuffer[nIndex] = 0;
-							//g_strings.push_back( szBuffer );
 							g_strings.push_back( strBuffer );
 							strBuffer.clear();
-							//nIndex = 0;
 							pCur += 2;
 						}
 						else
 						{
 							strBuffer.push_back( *pCur );
-							//nIndex++;
 							pCur++;
 						}
 					}
@@ -536,7 +524,6 @@ BOOL LoadDialogText( LPCTSTR szFile )
 			{
 				if( szBuffer[0] != '\0' )
 					szBuffer[ strlen( szBuffer ) - 1 ] = 0;
-					//szBuffer[ _countof( szBuffer ) - 1 ] = 0;
 					
 				g_strings.push_back( std::string( szBuffer ) );
 			}
@@ -566,7 +553,6 @@ LPCTSTR GetDialogText( DWORD dwText )
 
 BOOL InitDLL( LPCTSTR szFile )
 {
-	//g_strings.reserve( 100 );
 
 	if( g_strings.size() > 0 )		// for single initilize
 		return TRUE;
@@ -598,7 +584,6 @@ bool CallNPCFunction( /*CNpcScript & kNPCScript,*/ const string & func )
 	if( it == g_mapExternFunc.end() )
 	{
 #ifdef _DEBUG
-	//	FLERROR_LOG( PROGRAM_NAME, _T("[ func(%s) : NOT FOUND ]"), func.c_str() );
 	//@@@@@@@	DEBUG_BREAK;
 #endif //_DEBUG
 		return false;
@@ -611,66 +596,34 @@ bool CallNPCFunction( /*CNpcScript & kNPCScript,*/ const string & func )
 
 //
 //bool CompileScript( FLCStyleReader & script )
-//{	
 //	vector< FLCStyleReader::FLToken > v;
 //
 //	// read
-//	RELEASE_ASSERT( reader.Load( v ) == true );
 //
 //	// complie
 //
-//	vector< FLCStyleReader::FLToken >::const_iterator it = v.begin();
-//	vector< FLCStyleReader::FLToken >::const_iterator it_end = v.end();
-//	while( it != it_end )
-//	{
 //  // void function start
-//		const FLCStyleReader::FLToken ret = FLCStyleReader::PopToken( it, it_end );
-//		if( ret.e == FLCStyleReader::EOF_VALUE )
-//			break;
 //
-//		RELEASE_ASSERT( ret.e == FLCStyleReader::NAME_VALUE && ::strcmp( ret.s.c_str(), "void" ) == 0 );
 //
 //		// namespace
-//		const FLCStyleReader::FLToken nameSpace = FLCStyleReader::PopToken( it, it_end );
-//		RELEASE_ASSERT( nameSpace.e == FLCStyleReader::NAME_VALUE && ::strcmp( nameSpace.s.c_str(), "CNpcScript" ) == 0 );
 //
 //		// ::
-//		const FLCStyleReader::FLToken n1 = FLCStyleReader::PopToken( it, it_end );
-//		RELEASE_ASSERT( n1.e == FLCStyleReader::SPECIAL_VALUE && ::strcmp( n1.s.c_str(), ":" ) == 0 );
-//		const FLCStyleReader::FLToken n2 = FLCStyleReader::PopToken( it, it_end );
-//		RELEASE_ASSERT( n2.e == FLCStyleReader::SPECIAL_VALUE && ::strcmp( n2.s.c_str(), ":" ) == 0 );
 //
 //
 //  // function name
-//		const FLCStyleReader::FLToken func = FLCStyleReader::PopToken( it, it_end );
-//		RELEASE_ASSERT( func.e == FLCStyleReader::NAME_VALUE );
 //
 //		// (
-//		const FLCStyleReader::FLToken o = FLCStyleReader::PopToken( it, it_end );
-//		RELEASE_ASSERT( o.e == FLCStyleReader::SPECIAL_VALUE && ::strcmp( o.s.c_str(), "(" ) == 0  );
 //		//	)
-//		const FLCStyleReader::FLToken c = FLCStyleReader::PopToken( it, it_end );
-//		RELEASE_ASSERT( c.e == FLCStyleReader::SPECIAL_VALUE && ::strcmp( c.s.c_str(), ")" ) == 0 );
 //
 //
 //		// {
-//		const FLCStyleReader::FLToken open = FLCStyleReader::PopToken( it, it_end );
-//		RELEASE_ASSERT( open.e == FLCStyleReader::SPECIAL_VALUE && ::strcmp( open.s.c_str(), "{" ) == 0 );
 //
 //  // function body
-//		FLExecuter_Sequence * p = compileProcess( it, it_end );
-//		RELEASE_ASSERT( p != NULL );
 //
 //  // function end  // }
-//		const FLCStyleReader::FLToken close = FLCStyleReader::PopToken( it, it_end );
-//		RELEASE_ASSERT( close.e == FLCStyleReader::SPECIAL_VALUE && ::strcmp( close.s.c_str(), "}" ) == 0 );
 //
 //		// insert
-//		RELEASE_ASSERT( g_mapExternFunc.insert( make_pair( func.s, p ) ).second == TRUE );
-//	}
-//	return true;
 //
-//}
 
 /////////////////////////////////////////////////////////////////////////////
 // CNpcScript
@@ -683,25 +636,14 @@ void CNpcScript::DoExec( const char* szName, const char* szKey )
 		return;
 	}
 
-	//const string strKey( szKey );
 	int nIndex = GetKeyIndex( szKey );
 	if( nIndex < 0 )
 		return;
 
 	char szFunction[64] = { 0, };
 	StringCchPrintfEx( szFunction, sizeof( szFunction ) /sizeof( szFunction[0] ), NULL, NULL, 0, "%s_%d", szName, nIndex );
-//	PFN pmf = GetFunction( szFunction );
-//	if( pmf )
-//	{
 //		(this->*pmf)();
-//	}
 //#ifdef _DEBUG
-//	else
-//	{
-//		char szBuffer[1024] = { 0, };
-//		StringCchPrintfEx( szBuffer, sizeof( szBuffer ) /sizeof( szBuffer[0] ), NULL, NULL, 0, "%s key:%s\n", szFunction, szKey );
-//		OutputDebugString( szBuffer );
-//	}
 //#endif
 	
 	CallNPCFunction( /**this,*/ szFunction );
@@ -723,11 +665,6 @@ BOOL CNpcScript::Find( const char* szName, const char* szKey )
 
 	return FindNPCFunction( szFunction );
 	//FLCStyleScript
-	//PFN pmf = GetFunction( szFunction );
-	//if( pmf )
-	//	return TRUE;
-	//else
-	//	return FALSE;
 
 
 }

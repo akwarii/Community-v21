@@ -315,35 +315,11 @@ bool	FLCommonFunction::IsMasterJob( const DWORD dwJob )
 }
 
 // int		FLCommonFunction::GetTotalStatPoint( const DWORD _Job, const DWORD _Level )
-// {
-// 	if( _Job < JOB_VAGRANT || _Job >= MAX_JOB || _Level < 0 || _Level >= MAX_EXPCHARACTER )
-// 	{
-// 		FLASSERT( 0 );
-// 		return -1;
-// 	}
 // 
-// 	int SumStatPoint	= 0;
 // 
 // \t// Default.
-// 	for( DWORD Nth = 2; Nth <= _Level; ++Nth )
-// 	{
-// 		SumStatPoint	+= prj.m_aExpCharacter[ Nth ].dwLPPoint;
-// 	}
 // 
 // \t// When Master or above.
-// 	if( _Job >= MAX_PROFESSIONAL )
-// 	{
-// 		for( DWORD Nth = 61; Nth <= _Level; ++Nth )
-// 		{
-// 			SumStatPoint	+= 1;
-// 		}
-// 	}
 // 
 // \t// Hero transcendence quest reward.
-// 	if( _Job >= MAX_MASTER )
-// 	{
-// 		SumStatPoint	+= 12;
-// 	}
 // 
-// 	return SumStatPoint;
-// }

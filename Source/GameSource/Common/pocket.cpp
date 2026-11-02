@@ -46,7 +46,6 @@ BOOL CPocketController::IsAvailable( int nPocket, BOOL bExpiration )
 	}
 
 	return FALSE;
-//	return( m_apPocket[nPocket] && ( !bExpiration || !m_apPocket[nPocket]->IsExpired() ) );
 }
 
 void CPocketController::Avail( int nPocket, time_t t )
@@ -88,23 +87,7 @@ void CPocketController::Avail( int nPocket, time_t t )
 		SetExpirationDate( nPocket, 0 );
 	}
 	
-// 	if( m_apPocket[nPocket] )
-// 	{
-// 		if( m_apPocket[nPocket]->IsExpired() )
-// 			m_apPocket[nPocket]->SetExpirationDate( tCurrent + t );
-// 		else
-// 			m_apPocket[nPocket]->SetExpirationDate( m_apPocket[nPocket]->GetExpirationDate() + t );
-// 	}
-// 	else
-// 	{
-// 		m_apPocket[nPocket]		= new CPocket;
-// 		m_apPocket[nPocket].SetItemContainer( ITYPE_ITEM, CONTAINER_TYPE_POCKET, nPocket == 0? MAX_DEFAULT_POCKET: MAX_EXTENSION_POCKET );
-// 		m_apPocket[nPocket]->SetExpirationDate( tCurrent + t );
-// 	}
-// 	m_apPocket[nPocket]->SetExpired( FALSE );
 // 
-// 	if( t == 0 )
-// 		m_apPocket[nPocket]->SetExpirationDate( 0 );
 }
 
 #if defined(__WORLDSERVER) || defined(__CLIENT)
@@ -295,19 +278,6 @@ BOOL	CPocketController::IsAllClean( void )
 
 	return TRUE;
 
-// 	int nCount	= 0,nCountMax = 0;
-// 	for( int i = 0; i < MAX_CHARACTER_POCKET; i++ )
-// 	{
-// 		if( m_apPocket[i] != NULL )
-// 		{
-// 			nCount	+= m_apPocket[i]->GetEmptyCountByInventoryType( INVEN_TYPE_NONE );
-// 			nCountMax	+= m_apPocket[i]->GetMax();
-// 		}
-// 	}
-// 	if( nCount == nCountMax)
-// 		return TRUE;
-// 	else
-// 		return FALSE;
 }
 
 int		CPocketController::GetCount( DWORD dwItemId )
@@ -513,11 +483,6 @@ BOOL	CPocketController::IsExistDoNotHaveItemServerTransform()
 }
 
 // CPocket*	CPocketController::GetPocket( int nPocket )
-// {
-// 	if( IsAvailable( nPocket, FALSE ) )
-// 		return m_apPocket[nPocket];
-// 	return NULL;
-// }
 
 #ifdef __WORLDSERVER
 void	CPocketController::ProcessExpiring( void )

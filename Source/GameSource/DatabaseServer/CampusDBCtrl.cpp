@@ -354,8 +354,6 @@ int CCampusDBCtrl::UpdateCampusPoint( u_long idPlayer, int nCampusPoint )
 	Mover.m_idPlayer		= idPlayer;
 
 	CDbManager::T_CHARACTER_STR_INFO tCharacter( Mover, "U5" );
-// 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "U5" );
-// 	tCharacter.dwPlayerId = idPlayer;
  	tCharacter.nPlayerSlot = nCampusPoint;
 
 	if( g_DbManager.DBQryCharacter( pQuery, &tCharacter ) == false )
@@ -363,7 +361,6 @@ int CCampusDBCtrl::UpdateCampusPoint( u_long idPlayer, int nCampusPoint )
 		return nTotalPoint;
 	}
 
-// 	if( pQuery->Exec( szQuery ) == FALSE )
 // 	{ WriteLog( "%s, %d\t%s", __FILE__, __LINE__, szQuery ); return INT_MAX; }
 
 	// END110119
@@ -386,13 +383,10 @@ void CCampusDBCtrl::UpdateCampusId( u_long idPlayer, u_long idCampus )
 	Mover.m_idPlayer		= idPlayer;
 
 	CDbManager::T_CHARACTER_STR_INFO tCharacter( Mover, "U6" );
-// 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "U6" );
-// 	tCharacter.dwPlayerId = idPlayer;
  	tCharacter.nPlayerSlot = idCampus;
 
 	g_DbManager.DBQryCharacter( pQuery, &tCharacter );
 
-// 	if( pQuery->Exec( szQuery ) == FALSE )
 // 	{ WriteLog( "%s, %d\t%s", __FILE__, __LINE__, szQuery ); return; }
 	
 	// END110119

@@ -30,8 +30,6 @@
 #include <strsafe.h>
 #pragma warning( pop )
 
-//#include <atltypes.h>
-//#include <atlstr.h>
 
 using namespace std;
 

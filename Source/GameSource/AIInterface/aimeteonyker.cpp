@@ -59,7 +59,6 @@ void CAIMeteonyker::Init( void )
 {
 	SetTarget( NULL_ID, 0 );
 	m_cbRetaliation	= CB_RETALIATION;	// Triggers once per 30 seconds
-//	m_bHeal		= FALSE;	// Healed?
 	m_dwAtk		= OBJMSG_NONE;
 	m_idLastAttacker	= NULL_ID;
 
@@ -116,7 +115,6 @@ void CAIMeteonyker::MoveToDst(	const D3DXVECTOR3& vDst )
 void CAIMeteonyker::MoveToRandom( UINT nState )
 {
 	CMover* pMover	= GetMover();
-//	CWorld* pWorld	= GetWorld();
 
 	D3DXVECTOR3 vPos	= pMover->GetPos();
 	DWORD x1	= xRand();
@@ -174,10 +172,6 @@ void CAIMeteonyker::DoReturnToBegin( BOOL bReturn )
 	{
 		m_bReturnToBegin	= FALSE;
 		SetTarget( NULL_ID, 0 );
-//		CMover* pMover	= GetMover();
-//		pMover->SetPointParam( DST_HP, pMover->GetMaxHitPoint() );
-//		pMover->RemoveAllEnemies();
-//		m_bHeal		= FALSE;
 	}
 }
 
@@ -189,7 +183,6 @@ BOOL CAIMeteonyker::StateInit( const AIMSG & /*msg*/ )
 BOOL CAIMeteonyker::MoveProcessIdle( void )
 {
 	CMover* pMover	= GetMover();
-//	CWorld* pWorld	= GetWorld();
 	MoverProp *pProp	= pMover->GetProp();
 
 	if( pMover->IsDie() || ( pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) )
@@ -258,13 +251,10 @@ BOOL CAIMeteonyker::MoveProcessIdle( void )
 BOOL CAIMeteonyker::StateIdle( const AIMSG & msg )
 {
 	CMover* pMover	= GetMover();
-//	CWorld* pWorld	= GetWorld();
 
 	BeginAIHandler()
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT )
-//		if( pMover->TryDelete_IntoIdleMode() == TRUE )
-//			return TRUE;
 
 		int nRangeMove	= (int)( RANGE_MOVE );
 		D3DXVECTOR3	vTargetTo	= pMover->GetPos() - m_vPosBegin;
@@ -307,7 +297,6 @@ BOOL CAIMeteonyker::StateIdle( const AIMSG & msg )
 BOOL CAIMeteonyker::StateRage( const AIMSG & msg )
 {
 	CMover* pMover	= GetMover();
-//	CWorld* pWorld	= GetWorld();
 
 	BeginAIHandler()
 	///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -464,7 +453,6 @@ BOOL CAIMeteonyker::MoveProcessRage( void )
 	D3DXVECTOR3	vTargetTo = pTarget->GetPos() - pMover->GetPos();	
 	
 	D3DXVECTOR3 v1	= pMover->GetPos() - m_vPosBegin;
-//	FLOAT fRange	= RANGE_MOVE;
 	/*
 	if( IsInRange( v1, RANGE_RETURN_TO_BEGIN + fRange ) == FALSE )
 	{
@@ -506,8 +494,6 @@ BOOL CAIMeteonyker::MoveProcessRage( void )
 			if( ProcessSPAttack() )
 				return TRUE;
 //			//	4. When own HP drops to 30% or below, recover 50% HP once only.
-//			if( ProcessHeal() )
-//				return TRUE;
 			//	5. When own HP reaches 2%, all attack power increases 2x	- propMoverEx.script
 			// Normal attack
 			if( m_dwIdTarget == NULL_ID )
@@ -670,7 +656,6 @@ BOOL	CAIMeteonyker::ProcessSummon( BOOL bUnconditional )
 		// The attack pattern is an area attack on nearby users.
 		m_dwAtk		= OBJMSG_ATK2;
 		MoveToDst( pMover->GetPos() );
-//		pMover->PostAIMsg( AIMSG_ARRIVAL );
 		return TRUE;
 	}
 	return FALSE;
@@ -693,7 +678,6 @@ BOOL	CAIMeteonyker::ProcessBurn( BOOL bUnconditional )
 			// Area attack X 130%
 			// Mvr_Meteonyker_dmg4.ani 
 			m_dwAtk	= OBJMSG_ATK4;
-//			PostAIMsg( AIMSG_ARRIVAL );
 			MoveToDst( pTarget->GetId() );
 			return TRUE;
 		}
@@ -721,23 +705,17 @@ void	CAIMeteonyker::ProcessRecovery( void )
 // Works only in idle state
 // 60 seconds after the last hit, 50 HP is recovered every 2 seconds.
 //	m_tmAttack is the elapsed time of 20 seconds after the last attack
-//	time_t	tm	= m_tmAttack + SEC( 40 );	// Elapsed time of 1 minute after the last attack.
-//	if( g_tmCurrent > tm )	// If 1 minute has passed since the last attack, recovery is possible.
-//	{
 		if( g_tmCurrent > (DWORD)( m_tmRecovery ) )	// If the 2-second recovery tick has elapsed,
 		{
 			m_tmRecovery	= g_tmCurrent + SEC( 2 );
 			CMover* pMover	= GetMover();
 			pMover->IncHitPoint( 50 );
 		}
-//	}
 }
 
 BOOL CAIMeteonyker::SelectTarget( void )
 {
 	CMover	*pMover	= GetMover();
-//	CWorld	*pWorld	= GetWorld();
-//	CModelObject *pModel	= (CModelObject *)pMover->GetModel();
 
 	FLOAT fRadius	= pMover->GetRadiusXZ();
 	FLOAT fRadiusSq	= fRadius * fRadius;
@@ -822,7 +800,6 @@ void CAIMeteonyker::MoveToDst(	OBJID dwIdTarget )
 	CMover* pMover = GetMover();
 	if( pMover->GetDestId() == dwIdTarget )
 		return;
-//	GetMover()->SetSpeedFactor( 2.0F );
 
 	CMover* pTarget	= GetTarget( dwIdTarget );
 	if( IsValidObj( pTarget ) )
@@ -895,10 +872,7 @@ CMover* CAIMeteonyker::GetTarget( OBJID objid )
 // Try to summon when there is a SummonAI. Every xx seconds.
 void CAIMeteonyker::SubSummonProcess( CMover * /*pTarget*/ )
 {
-	//if( TIMEGETTIME - m_tmSummon < SEC(10) )		// Try to summon once every 20 seconds.
-	//	return;
 
-	//m_tmSummon = TIMEGETTIME;
 
 	CMover* pMover = GetMover();
 	CWorld* pWorld = GetWorld();
@@ -906,16 +880,7 @@ void CAIMeteonyker::SubSummonProcess( CMover * /*pTarget*/ )
 	// Summon AI
 	if( pProp && pProp->m_nSummProb )	// If there is a value, it has a summon AI.
 	{
-		//for( std::vector<OBJID>::iterator it = m_vecIdSummon.begin(); it!=m_vecIdSummon.end(); )
-		//{
-		//	CMover *pZako = prj.GetMover( (*it) );
-		//	if( IsValidObj(pZako) && pZako->IsLive() )	// We must also check whether those guys are alive.
-		//		it++;
-		//	else
-		//		it = m_vecIdSummon.erase( it );
-		//}
 		
-		//if( pProp->m_nSummNum > (int)( m_vecIdSummon.size() ) )
 		{
 			if( (int)( xRandom(100) ) < pProp->m_nSummProb )	// Try to summon.
 			{

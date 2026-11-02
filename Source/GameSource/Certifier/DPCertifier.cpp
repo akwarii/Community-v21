@@ -52,11 +52,6 @@ CDPCertifier::~CDPCertifier()
 
 void CDPCertifier::SetLimitation( int /*nLimit*/ )
 {
-//	if( g_xFlyffConfig->GetMainLanguage() == LANG_JAP )
-//	{
-//		if( nLimit > 0 )
-//			m_limit.SetLimitation( nLimit );
-//	}
 }
 
 void CDPCertifier::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/, DPID /*dpid*/ )
@@ -91,7 +86,6 @@ void CDPCertifier::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 	GETTYPE( ar );
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
 
-//	FLASSERT( pfn );
 	if( pfn )
 		( this->*( pfn ) )( ar, dpid, (LPBYTE)lpMsg + sizeof(DWORD), dwMsgSize - sizeof(DWORD) );
 }
@@ -318,14 +312,10 @@ void CDPCertifier::OnError( CAr & ar, DPID dpid, LPBYTE /*lpBuf*/, u_long /*uBuf
 	int nError = 0;
 	ar >> nError;
 	
-	//if( nError == ERROR_SHUTDOWN_RULE )
-	//{
-	//	g_dpCertifier.SendError( ERROR_SHUTDOWN_RULE, dpid );
 	////	FLSnapshot_LoginAck ack;
 	////	ack.m_eResult		= E_LOGIN_SHUTDOWN_RULE;
 	////	SendPacket( dpid, &ack );
 	////	return;
-	//}
 
 	DestroyPlayer( dpid );
 }

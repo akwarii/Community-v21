@@ -174,7 +174,6 @@ BOOL TextCmd_Time( CScanner& /*scanner*/ )
 BOOL TextCmd_ChangeShopCost( CScanner & scanner )
 {
 #ifdef __WORLDSERVER
-//	FLWSUser* pUser	= (FLWSUser*)scanner.dwValue;
 	FLOAT f = scanner.GetFloat();
 	int nAllServer = scanner.GetNumber();
 
@@ -323,19 +322,16 @@ BOOL TextCmd_ChangeFace( CScanner & scanner )
 		{
 			pUser->m_dwMode &= ~NOTFRESH_MODE;
 			pUser->AddDefinedText( TID_CHANGEFACE_ONE, "" );
-//			pUser->AddText( "Face change has been used once" );
 		}
 		else
 		{
 			pUser->m_dwMode &= ~NOTFRESH_MODE2;
 			pUser->AddDefinedText( TID_CHANGEFACE_TWO, "" );
-//			pUser->AddText( "Face change has been used 2 times" );
 		}
 	}
 	else
 	{
 		pUser->AddDefinedText( TID_CHANGEFACE_THREE, "" );
-//		pUser->AddText( "Face change was used both times, so it cannot be used" );
 	}
 #else // __WORLDSERVER
 	CWndChangeSex* pWndChangeSex	= (CWndChangeSex*)g_WndMng.GetWndBase( APP_CHANGESEX );
@@ -408,7 +404,6 @@ BOOL TextCmd_Pet( CScanner & s )
 {
 	// /pet 1 100
 #ifdef __WORLDSERVER
-//	FLWSUser* pUser	= (FLWSUser*)s.dwValue;
 	s.GetToken();
 	if( s.tok == FINISHED )
 		return TRUE;
@@ -1128,7 +1123,6 @@ BOOL TextCmd_SetSnoop( CScanner & s )
 BOOL TextCmd_SetSnoopGuild( CScanner & s )
 {
 #ifdef __WORLDSERVER
-//	FLWSUser* pUser	= (FLWSUser*)s.dwValue;
 
 	s.GetToken();
 	if( s.tok != FINISHED )
@@ -1455,14 +1449,12 @@ BOOL TextCmd_SkillLevel( CScanner & scanner )
 		if( nIndex == -1 )
 		{
 			g_WndMng.PutString( prj.GetText(TID_GAME_CHOICESKILL), NULL, 0xffff0000 );
-			//g_WndMng.PutString( "Please select a skill in the skill window", NULL, 0xffff0000 );
 			return FALSE;
 		}
 		LPSKILL pSkillbuf = pSkill->GetSkill( nIndex );
 		if( pSkillbuf == NULL ) 
 		{
 			g_WndMng.PutString( prj.GetText(TID_GAME_CHOICESKILL), NULL, 0xffff0000 );
-			//g_WndMng.PutString( "Please select a skill in the skill window", NULL, 0xffff0000 );
 			return FALSE;
 		}
 
@@ -1472,7 +1464,6 @@ BOOL TextCmd_SkillLevel( CScanner & scanner )
 		{
 			char szMessage[MAX_PATH];
 			FLSPrintf( szMessage, _countof( szMessage ), prj.GetText(TID_GAME_SKILLLEVELLIMIT), pSkillProp->szName, pSkillProp->dwExpertMax );
-//			FLSPrintf( szMessage, _countof( szMessage ), "%s' skill can only be leveled up from 1 to %d", pSkillProp->szName, pSkillProp->dwExpertMax );
 
 			g_WndMng.PutString( szMessage, NULL, 0xffff0000 );
 			return FALSE;
@@ -1480,12 +1471,10 @@ BOOL TextCmd_SkillLevel( CScanner & scanner )
 		char szSkillLevel[MAX_PATH];
 		FLSPrintf( szSkillLevel, _countof( szSkillLevel ), prj.GetText(TID_GAME_GAMETEXT001), pSkillbuf->dwSkill, dwSkillLevel );
 		scanner.SetProg( szSkillLevel );		
-		//sprintf( scanner.pBuf, "/skilllv %d %d", pSkillbuf->dwSkill, dwSkillLevel );
 	}
 	else
 	{
 		g_WndMng.PutString( prj.GetText(TID_GAME_CHOICESKILL), NULL, 0xffff0000 );
-//		g_WndMng.PutString( "Please select a skill in the skill window", NULL, 0xffff0000 );
 		return FALSE;
 	}
 #endif // __CLIENT
@@ -1648,21 +1637,9 @@ BOOL TextCmd_ResistItem( CScanner& scanner )
 	int nResistAbilityOption = scanner.GetNumber();
 	int nAbilityOption	= scanner.GetNumber();
 
-// 	if( bItemResist < 0 || 5 < bItemResist )
-// 	{
-// 		return FALSE;
-// 	}
 // //sun:13, Refine expansion (attribute, normal)
-// 	if( nResistAbilityOption < 0 || CItemUpgrade::GetInstance()->GetMaxAttributeEnchantSize() < nResistAbilityOption 
 // 		|| nAbilityOption < 0 || CItemUpgrade::GetInstance()->GetMaxGeneralEnchantSize() < nAbilityOption )
-// 	{
-// 		return FALSE;
-// 	}
 // 
-// 	if( bItemResist == 0 )
-// 	{
-// 		nResistAbilityOption = 0;
-// 	}
 
 	if( bItemResist < SAI79::NO_PROP || bItemResist >= SAI79::END_PROP )
 	{
@@ -1728,20 +1705,8 @@ BOOL TextCmd_ResistItem( CScanner& scanner )
 	int nResistAbilityOption = scanner.GetNumber();
 	int nAbilityOption	= scanner.GetNumber();
 
-// 	if( bItemResist < 0 || 5 < bItemResist )
-// 	{
-// 		return FALSE;
-// 	}
 // //sun:13, Refine expansion (attribute, normal)
-// 	if( nResistAbilityOption < 0 || 20 < nResistAbilityOption || nAbilityOption < 0 || 10 < nAbilityOption )
-// 	{
-// 		return FALSE;
-// 	}
 // 
-// 	if( bItemResist == 0 )
-// 	{
-// 		nResistAbilityOption = 0;
-// 	}
 
 	if( bItemResist < SAI79::NO_PROP || bItemResist >= SAI79::END_PROP )
 	{
@@ -2205,7 +2170,6 @@ BOOL TextCmd_PartyChat( CScanner& scanner )
 	{
 		// Not a party member, so 
 		// Party chat is not possible because you are not in a party.
-		//g_WndMng.PutString( "Cannot party chat because you are not in a party", NULL, 0xff99cc00 );
 		g_WndMng.PutString( prj.GetText( TID_GAME_PARTYNOTCHAT ), NULL, prj.GetTextColor( TID_GAME_PARTYNOTCHAT ) );
 		
 	}
@@ -2287,13 +2251,11 @@ BOOL TextCmd_SetPetName( CScanner & s )
 BOOL TextCmd_CreateLayer( CScanner & s )
 {
 #ifdef __WORLDSERVER
-//	FLWSUser* pUser	= (FLWSUser*)s.dwValue;
 	DWORD dwWorld	= s.GetNumber();
 	CWorld* pWorld	= g_WorldMng.GetWorld( dwWorld );
 	if( pWorld )
 	{
 		int nLayer	= s.GetNumber();
-//		pWorld->m_linkMap.CreateLinkMap( nLayer );
 		pWorld->CreateLayer( nLayer );
 	}
 #endif	// __WORLDSERVER
@@ -2303,13 +2265,11 @@ BOOL TextCmd_CreateLayer( CScanner & s )
 BOOL TextCmd_DeleteLayer( CScanner & s )
 {
 #ifdef __WORLDSERVER
-//	FLWSUser* pUser	= (FLWSUser*)s.dwValue;
 	DWORD dwWorld	= s.GetNumber();
 	CWorld* pWorld	= g_WorldMng.GetWorld( dwWorld );
 	if( pWorld )
 	{
 		int nLayer	= s.GetNumber();
-//		pWorld->m_linkMap.DeleteLinkMap( nLayer );
 		pWorld->ReleaseLayer( nLayer );		// do not call ReleaseLayer directly
 	}
 #endif	// __WORLDSERVER
@@ -2413,7 +2373,6 @@ BOOL TextCmd_Decouple( CScanner & s )
 BOOL TextCmd_ClearPropose( CScanner & /*s*/ )
 {
 #ifdef __WORLDSERVER
-//	FLWSUser* pUser	= (FLWSUser*)s.dwValue;
 	g_dpDBClient.SendClearPropose();
 #endif	// __WORLDSERVER
 	return TRUE;
@@ -2447,7 +2406,6 @@ BOOL	TextCmd_SetAdmin( CScanner& kScanner )		// Admin & normal mode toggle featu
 	FLWSUser* pUser = reinterpret_cast< FLWSUser* >( kScanner.dwValue );
 	if( IsValidObj( pUser ) )
 	{
-//		pUser->m_dwAuthorization = AUTH_ADMINISTRATOR;
 
 		pUser->m_dwAuthorization	= pUser->m_dwAuthorization == AUTH_ADMINISTRATOR ? AUTH_GENERAL : AUTH_ADMINISTRATOR;
 
@@ -2490,7 +2448,6 @@ BOOL	TextCmd_SetGeneralUser( CScanner& kScanner )
 BOOL TextCmd_Teleport( CScanner& scanner )         
 { 
 #ifdef __WORLDSERVER
-//	TCHAR *lpszPlayer = NULL;
 	int x, z, y = 0;
 	FLWSUser* pUser	= (FLWSUser*)scanner.dwValue;
 
@@ -2593,7 +2550,6 @@ BOOL TextCmd_Out( CScanner& scanner )
 BOOL TextCmd_RemoveNpc( CScanner& s )
 {
 #ifdef __WORLDSERVER
-//	FLWSUser* pUser	= (FLWSUser*)s.dwValue;
 	OBJID objid	= (OBJID)s.GetNumber();
 
 	CMover* pMover	= prj.GetMover( objid );
@@ -2621,7 +2577,6 @@ BOOL TextCmd_CreateItem2( CScanner & s )
 			FLItemElem itemElem;
 			itemElem.m_dwItemId		= pItemProp->dwID;
 			itemElem.m_nItemNum	= 1;
-			//itemElem.m_nHitPoint	= -1;
 			itemElem.SetRandomOptionOriginID( static_cast< WORD >( pRandomOptItem->nId ) );
 			FLWSUser* pUser	= (FLWSUser*)s.dwValue;
 			pUser->CreateItem( &itemElem );
@@ -2679,7 +2634,6 @@ BOOL TextCmd_CreateItem( CScanner& scanner )
 		FLItemElem itemElem;
 		itemElem.m_dwItemId		= pProp->dwID;
 		itemElem.m_nItemNum		= (int)( dwNum );
-		//itemElem.m_nHitPoint	= -1;
 		itemElem.m_bCharged		= dwCharged;
 
 		if( pProp->dwItemKind3 == IK3_EGG && pProp->dwID == ITEM_INDEX( 21039, II_PET_WHITETIGER01 ) )
@@ -3160,7 +3114,6 @@ BOOL TextCmd_PartyInvite( CScanner& scanner )
 {
 #ifdef __WORLDSERVER
 	FLWSUser* pUser = (FLWSUser*)scanner.dwValue;
-//	MoverProp* pMoverProp = NULL;
 	scanner.GetToken();
 
 	u_long uidPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );	//sun: 11, Character info integration
@@ -3204,7 +3157,6 @@ BOOL TextCmd_GuildInvite( CScanner& scanner )
 {
 #ifdef __WORLDSERVER
 	FLWSUser* pUser = (FLWSUser*)scanner.dwValue;
-//	MoverProp* pMoverProp = NULL;
 	scanner.GetToken();
 
 	u_long uidPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerId( scanner.token );		//sun: 11, Character info integration
@@ -3242,7 +3194,6 @@ BOOL TextCmd_CTD( CScanner & s )
 		{
 			FLTRACE_LOG( PROGRAM_NAME, _T( "recv /ctd" ) );
 			REGIONELEM re = { 0 };
-			//mem_set( &re, 0, sizeof(re) );
 			re.m_uItemId	= 0xffffffff;
 			re.m_uiItemCount	= 0xffffffff;
 			re.m_uiMinLevel	= 0xffffffff;
@@ -3477,7 +3428,6 @@ BOOL TextCmd_GetGold( CScanner& scanner )
 BOOL TextCmd_indirect( CScanner& scanner )         
 { 
 #ifdef __WORLDSERVER
-//	FLWSUser* pUser = (FLWSUser*)scanner.dwValue;
 	DWORD dwIdNPC = scanner.GetNumber();
 	TCHAR szString[ 1024 ];
 
@@ -3647,7 +3597,6 @@ BOOL TextCmd_Position( CScanner& /*scanner*/ )
 #ifdef __CLIENT
 	CString string;
 	D3DXVECTOR3 vPos = g_pPlayer->GetPos();
-	//string.Format( "Current coordinates : x = %f, y = %f, z = %f", vPos.x, vPos.y, vPos.z );
 	string.Format( prj.GetText(TID_GAME_NOWPOSITION), vPos.x, vPos.y, vPos.z );
 	g_WndMng.PutString( string, NULL, prj.GetTextColor( TID_GAME_NOWPOSITION ) );
 #endif // __CLIENT
@@ -3734,7 +3683,6 @@ BOOL TextCmd_System( CScanner & scanner )
 #ifdef __WORLDSERVER
 	CHAR szString[512] = "";
 
-//	FLWSUser* pUser	= (FLWSUser*)scanner.dwValue;
 
 	scanner.GetLastFull();
 	if( strlen( scanner.token ) >= 512 )
@@ -3767,7 +3715,6 @@ BOOL TextCmd_LoadScript( CScanner & /*scanner*/ )		{ return TRUE; }
 BOOL TextCmd_FallEffect( CScanner & /*scanner*/ )
 {
 #ifdef __WORLDSERVER
-//	FLWSUser* pUser	 = (FLWSUser*)scanner.dwValue;
 	g_DPCoreClient.SendSeasonEffectByGM( true );
 #endif // __WORLDSERVER
 	return TRUE;
@@ -3776,7 +3723,6 @@ BOOL TextCmd_FallEffect( CScanner & /*scanner*/ )
 BOOL TextCmd_StopEffect( CScanner & /*scanner*/ )
 {
 #ifdef __WORLDSERVER
-//	FLWSUser* pUser	 = (FLWSUser*)scanner.dwValue;
 	g_DPCoreClient.SendSeasonEffectByGM( false );
 #endif // __WORLDSERVER
 	return TRUE;
@@ -4501,8 +4447,6 @@ BOOL TextCmd_SecretRoomEntrance( CScanner& s )
 			pWndWorld->m_stKillCountCiphers[i].fScaleY = 1.0f;
 			pWndWorld->m_stKillCountCiphers[i].nAlpha = 255;
 
-//			pWndWorld->m_bDrawMyGuildKillCount[i] = TRUE;
-//			pWndWorld->m_szMyGuildKillCount[i] = '0';
 		}
 	}
 	
@@ -4517,7 +4461,6 @@ BOOL TextCmd_SecretRoomEntrance( CScanner& s )
 BOOL TextCmd_SecretRoomNext( CScanner& /*s*/ )
 {
 #ifdef __WORLDSERVER
-//	FLWSUser* pUser	= (FLWSUser*)s.dwValue;
 	CSecretRoomMng::GetInstance()->m_dwRemainTime = 0;
 #endif // __WORLDSERVER
 	return TRUE;
@@ -4552,7 +4495,6 @@ BOOL TextCmd_SecretRoomClose( CScanner& s )
 			CSecretRoomContinent* pSRCont = it->second;
 			if( pSRCont && pSRCont->m_nState != SRCONT_CLOSE )
 				pSRCont->m_dwRemainTime = 0;
-				//pSRCont->SetContCloseWait();
 		}
 	}
 	else	
@@ -4642,7 +4584,6 @@ BOOL TextCmd_ElectionSetPledge( CScanner& s )
 		return TRUE;
 	FLStrcpy( szPledge, _countof( szPledge ), s.token );
 	StringTrimRight( szPledge );
-//	RemoveCRLF( szPledge );
 	g_DPlay.SendElectionSetPledge( szPledge );
 #endif	// __CLIENT
 	return TRUE;
@@ -5220,7 +5161,6 @@ BOOL TextCmd_GuildHouseTenderOpen( CScanner & s )
 	if( IsValidObj( pUser ) == TRUE )
 	{
 		T_PACKET_GUILDHOUSE_TENDER_STATE tGHTenderState = { 0 };
-		//::mem_set( &tGHTenderState, 0, sizeof( tGHTenderState ) );
 
 		tGHTenderState.dwGHType = WI_GUILDHOUSE_MIDDLE;
 		tGHTenderState.nState = GH_TENDER_CHECK_OPEN;
@@ -5239,7 +5179,6 @@ BOOL TextCmd_GuildHouseTenderStart( CScanner & s )
 	if( IsValidObj( pUser ) == TRUE )
 	{
 		T_PACKET_GUILDHOUSE_TENDER_STATE tGHTenderState = { 0 };
-		//::mem_set( &tGHTenderState, 0, sizeof( tGHTenderState ) );
 
 		tGHTenderState.dwGHType = WI_GUILDHOUSE_MIDDLE;
 		tGHTenderState.nState = GH_TENDER_TENDER;
@@ -5258,7 +5197,6 @@ BOOL TextCmd_GuildHouseTenderClose( CScanner & s )
 	if( IsValidObj( pUser ) == TRUE )
 	{
 		T_PACKET_GUILDHOUSE_TENDER_STATE tGHTenderState = { 0 };
-		//::mem_set( &tGHTenderState, 0, sizeof( tGHTenderState ) );
 
 		tGHTenderState.dwGHType = WI_GUILDHOUSE_MIDDLE;
 		tGHTenderState.nState = GH_TENDER_TENDER_RESULT;
@@ -5474,39 +5412,19 @@ BOOL TextCmd_ViewGiftPoint( CScanner& scanner )
 }
 
 // BOOL TextCmd_StartFlyffPieceBurningMode( CScanner& scanner )
-// {
 // #ifdef __WORLDSERVER
-// 	FLWSUser* pUser	= (FLWSUser*)scanner.dwValue;
 // 
-// 	if( IsValidObj( pUser ) == TRUE )
-// 	{
 // 		T_BURNING_MODE kMode;
-// 		kMode.dwBurningMode	= scanner.GetNumber();
-// 		kMode.dwMinute		= scanner.GetNumber();
 // 
-// 		BEFOREBROADCAST( ar, PACKETTYPE_START_FLYFF_PIECE_BURNING_MODE );
 // 		ar << pUser->m_idPlayer;
 // 		ar << kMode;
-// 		SEND( ar, &g_DPCoreClient, DPID_SERVERPLAYER );
-// 	}
 // #endif // __WORLDSERVER
-// 	return TRUE;
-// }
 // 
 // BOOL TextCmd_EndFlyffPieceBurningMode( CScanner& scanner )
-// {
 // #ifdef __WORLDSERVER
-// 	FLWSUser* pUser	= (FLWSUser*)scanner.dwValue;
 // 
-// 	if( IsValidObj( pUser ) == TRUE )
-// 	{
-// 		BEFOREBROADCAST( ar, PACKETTYPE_END_FLYFF_PIECE_BURNING_MODE );
 // 		ar << pUser->m_idPlayer;
-// 		SEND( ar, &g_DPCoreClient, DPID_SERVERPLAYER );
-// 	}
 // #endif // __WORLDSERVER
-// 	return TRUE;
-// }
 
 BOOL TextCmd_OpenTreasureChest( CScanner& scanner )
 {
@@ -5699,12 +5617,7 @@ BOOL	TextCmd_NpcOutPut( CScanner & scanner )
 
 		
 
-		//DWORD dwNum	= scanner.GetNumber();
-		//if( dwNum > 100 ) dwNum = 100;
-		//if( dwNum == 0 ) dwNum = 1;
 
-		//BOOL bActiveAttack = scanner.GetNumber();
-		//for( DWORD dw = 0; dw < dwNum; dw++ )
 		{
 			CObj* pObj	= CreateObj( D3DDEVICE, OT_MOVER, pMoverProp->dwID );
 			if( NULL == pObj )	
@@ -5713,10 +5626,7 @@ BOOL	TextCmd_NpcOutPut( CScanner & scanner )
 			pObj->InitMotion( MTI_STAND );
 			pObj->UpdateLocalMatrix();
 
-			//if( bActiveAttack )
-			//	((CMover*)pObj)->m_bActiveAttack = bActiveAttack;
 			
-			//((CMover*)pObj)->SetGold(((CMover*)pObj)->GetLevel()*15);  // Set default Penya when creating monster
 
 			if( pWorld->ADDOBJ( pObj, TRUE, pUser->GetLayer() ) == FALSE )
 			{
@@ -5750,10 +5660,6 @@ BOOL	TextCmd_NpcOutPut( CScanner & scanner )
 #endif
 
 //BOOL	TextCmd_TimerSpeedUp( CScanner & scanner )
-//{
-//	DATE_TIMER().SetTimeSpeed_DebugMode( 333 );
-//	return TRUE;
-//}
 
 
 BEGINE_TEXTCMDFUNC_MAP
@@ -6220,7 +6126,6 @@ int ParsingCommand( LPCTSTR lpszString, CMover* pMover, BOOL bItem )
 		for( int j=0; j < MAX_EMOTICON_NUM; j++ )
 		{
 			if( _stricmp( &(szText[1]), g_DialogMsg.m_EmiticonCmd[ j ].m_szCommand ) == 0 )			
-	//		if( _tcsicmp( szText, g_DialogMsg.m_EmiticonCmd[ j ].m_szCommand ) == 0 )
 			{
 				g_DPlay.SendChat( (LPCSTR)lpszString );
 				return TRUE;
@@ -6304,29 +6209,10 @@ void ParsingEffect( TCHAR* pChar, size_t cchChar, int nLen )
 			}
 		}
 		//////////////////////////////////////////////////////////////////////////
-// 		else if( pChar[ i ] == '$' )	// Command code used for item links : "$i%x%0.8d%0.4d<%s>$ni"
-// 		{
-// 			if( ++i >= nLen )
-// 			{
-// 				break;
-// 			}
 // 
-// 			switch( pChar[ i ] )
-// 			{
 // 			case 'i':
-// 				{
-// 					i	+=	8 + 8 + 4;
-// 				}
-// 				break;
 // 
 // 			default:
-// 				{
-// 					strTemp += pChar[ i - 1 ];
-// 					strTemp += pChar[ i ];
-// 				}
-// 				break;
-// 			}
-// 		}
 		//////////////////////////////////////////////////////////////////////////
 		else
 		{
@@ -6344,6 +6230,5 @@ void ParsingEffect( TCHAR* pChar, size_t cchChar, int nLen )
 		}
 	}
 	
-//	memcpy( pChar, strTemp, sizeof(TCHAR)*nLen );
 	FLStrcpy( pChar, cchChar, strTemp );
 }

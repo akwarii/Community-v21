@@ -131,7 +131,6 @@ void CResFile::AddResource( TCHAR* lpszResName )
 	
 	char *pHeader = new char[ nFileHeaderSize ];
 	// The header is encrypted by default
-	//if( m_bEncryption ) // If encrypted
 	{
 		char *pCryptHeader = new char[ nFileHeaderSize ];
 		file.Read( pCryptHeader, nFileHeaderSize );
@@ -144,9 +143,6 @@ void CResFile::AddResource( TCHAR* lpszResName )
 		SAFE_DELETE_ARRAY( pCryptHeader );
 	}
 	//else // If not encrypted
-	//{
-	//	m_File.Read( pHeader, nFileHeaderSize );
-	//}
 	int nHeaderPosition = 0;
 	char strVersion[8] ="";
 	memcpy( strVersion, &pHeader[ nHeaderPosition ], 7 ); nHeaderPosition += 7;
@@ -181,12 +177,6 @@ void CResFile::AddResource( TCHAR* lpszResName )
 		if( 0 == strcmpi( lpszFileName, szFileName ) )
 		{
 			bFind = TRUE;
-			//strcpy( m_szFileName, szFileName );
-			//m_nFileSize = nFileSize;
-			//m_nFileBeginPosition = nFilePosition;
-			//m_nFileCurrentPosition = nFilePosition;
-			//m_nFileEndPosition = nFilePosition + nFileSize;
-			//m_File.Seek( m_nFileCurrentPosition, CFile::begin );
 			break;
 		}
 		*/
@@ -233,7 +223,6 @@ void CResFile::ScanResource( LPCTSTR lpszRootPath )
 				}
 			}
 			else
-			//if( strstr( c_file.name, ".res" ) != 0 )
 			if( CompareExt( c_file.name, ".res" ) )
 			{
 				FLStrcat( szPath, _countof( szPath ), c_file.name );
@@ -261,7 +250,6 @@ void CResFile::FreeResource()
 }
 BOOL CResFile::Open( LPCTSTR lpszFileName, TCHAR *mode )
 {
-//	FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), lpszFileName );
 
 	if( CS_VER1 == _GetContentState( CT_LOADSEQ_IMAGEDATA ) )
 	{
@@ -292,7 +280,6 @@ BOOL CResFile::Open( LPCTSTR lpszFileName, TCHAR *mode )
 			m_bEncryption = lpRes->bEncryption;
 			m_File.Seek( m_nFileCurrentPosition, CFile::begin );
 			m_bResouceInFile = TRUE;
-			//m_File.Close();
 			return TRUE;
 		}
 
@@ -370,8 +357,6 @@ BOOL CResFile::FindFile(char *szSerchPath, LPCTSTR lpszFileName, TCHAR *mode, in
 		FindClose( hSrch );
 	}
 	// If the file being looked for is external
-	//if( 0 == strcmpi( szFileName, wfd.cFileName ) )
-	//{
 	m_bResouceInFile = FALSE;
 	return CFileIO::Open( lpszFileName, mode );
 }
@@ -393,7 +378,6 @@ BOOL CResFile::FindFileFromResource( char *filepath, LPCTSTR lpszFileName )
 
 	char *pHeader = new char[ nFileHeaderSize ];
 	// The header is encrypted by default 
-	//if( m_bEncryption ) // If encrypted
 	{
 		char *pCryptHeader = new char[ nFileHeaderSize ];
 		m_File.Read( pCryptHeader, nFileHeaderSize );
@@ -406,30 +390,20 @@ BOOL CResFile::FindFileFromResource( char *filepath, LPCTSTR lpszFileName )
 		delete [] pCryptHeader;
 	}
 	//else // If not encrypted
-	//{
-	//	m_File.Read( pHeader, nFileHeaderSize );
-	//}
 	int nHeaderPosition = 0;
 	char strVersion[8] ="";
 	memcpy( strVersion, &pHeader[ nHeaderPosition ], 7 ); nHeaderPosition += 7;
-	//FLTRACE_LOG( PROGRAM_NAME, _T( "1 %s %s %d" ), lpszFileName, strVersion, nHeaderPosition );
 
 	memcpy( &nFileNumber, &pHeader[ nHeaderPosition ], sizeof( short ) ); nHeaderPosition += sizeof( short );
-	//	FLTRACE_LOG( PROGRAM_NAME, _T( "1 -1 %s %s %d" ), lpszFileName, strVersion, nFileNumber );
 	time_t time_;
 	for( int i = 0; i < nFileNumber; i++ )
 	{
-		//FLTRACE_LOG( PROGRAM_NAME, _T( "2 %s %s %d" ), lpszFileName, szFileName, nFileNumber );
 
 		memcpy( &nFileNameLength, &pHeader[ nHeaderPosition ], sizeof( short ) ); nHeaderPosition += sizeof( short );
-		//FLTRACE_LOG( PROGRAM_NAME, _T( "3 %s %s %d" ), lpszFileName, szFileName, nFileNameLength );
 		memcpy( szFileName, &pHeader[ nHeaderPosition ], nFileNameLength ); nHeaderPosition += nFileNameLength;
-		//FLTRACE_LOG( PROGRAM_NAME, _T( "4 %s %s" ), lpszFileName, szFileName );
 		memcpy( &nFileSize, &pHeader[ nHeaderPosition ], sizeof( int ) ); nHeaderPosition += sizeof( int );
 		memcpy( &time_, &pHeader[ nHeaderPosition ], sizeof( time_t ) ); nHeaderPosition += sizeof( time_t );
-		//FLTRACE_LOG( PROGRAM_NAME, _T( "5 %s %s" ), lpszFileName, szFileName );
 		memcpy( &nFilePosition, &pHeader[ nHeaderPosition ], sizeof( int ) ); nHeaderPosition += sizeof( int );
-		//FLTRACE_LOG( PROGRAM_NAME, _T( "6 %s %s" ), lpszFileName, szFileName );
 		// If found
 		if( 0 == strcmpi( lpszFileName, szFileName ) )
 		{
@@ -465,7 +439,6 @@ LPVOID CResFile::Read( void )
 		LPVOID ptr = new BYTE[ size ];
 		if( !ptr ) 
 			return NULL;
-		//m_File.Seek( m_nFileCurrentPosition, CFile::begin );
 		//m_nFileCurrentPosition 
 		m_File.Read( ptr, size );
 		m_nFileCurrentPosition += size;
@@ -485,7 +458,6 @@ size_t CResFile::Read( void *ptr, size_t size, size_t n /* = 1  */ )
 		return CFileIO::Read( ptr, size, n );
 	else
 	{
-		//m_File.Seek( m_nFileCurrentPosition, CFile::begin );
 		size_t size_  = m_File.Read( ptr, size * n );
 		m_nFileCurrentPosition += size_;
 		// If encrypted, decrypt.

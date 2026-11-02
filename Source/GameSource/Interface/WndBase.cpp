@@ -172,121 +172,25 @@ BOOL CWndBase::Create( DWORD dwStyle, const RECT& rect, CWndBase* pParentWnd, UI
 //---------------------------------------------------------------------------------------------
 void CWndBase::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat )
 { 
-	//if( m_strTexture.IsEmpty()		||
 	//	IsVisible() == FALSE		||
 	//	IsWndStyle( WBS_NODRAWFRAME ) )
-	//	return;
 
-	//CString			strTile( m_strTexture );
-	//CString			strFileName( _T("") );
 	//
-	//const UINT		nImageCount = 9;
-	//LPIMAGE			lpImage[nImageCount] = { NULL, };
 
-	//if( m_bTile == FALSE )
-	//{
-	//	LPIMAGE lpImage( NULL );
 
-	//	if( m_strWndTileMap.Lookup( m_strTexture, (void*&)lpImage ) == FALSE )
-	//	{
-	//		lpImage = new IMAGE;
-	//		FLERROR_ASSERT_LOG_RETURN_VOID( lpImage, _T("[Window Base] Image creation failed") );
-	//		if( LoadImage( MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), m_strTexture ), lpImage ) == FALSE )
-	//		{	
-	//			SAFE_DELETE( lpImage );
-	//			FLERROR_ASSERT_LOG_RETURN_VOID( FALSE, _T("[Window Base] Image load failed [ %s ]."), strFileName );	
-	//		}
-	//		m_strWndTileMap.SetAt( m_strTexture, lpImage );
-	//	}
 
-	//	CRect rect = GetWindowRect( TRUE );
-	//	rect += ( m_pParentWnd->GetClientRect( TRUE ).TopLeft() - m_pParentWnd->GetWindowRect( TRUE ).TopLeft() );
 
-	//	PaintTexture( pDest, lpImage, rect.TopLeft(), sizeSurface, d3dFormat );
-	//	return;
-	//}
 
-	//int					nImageWidth( NULL );
-	//int					nImageHeight( NULL );
 
-	//for( UINT nIndex = 0; nIndex < nImageCount; nIndex++ )
-	//{
-	//	strFileName.Format( "WndEditTile%02d.tga", nIndex );
-	//	if( m_strWndTileMap.Lookup( strFileName, (void*&)lpImage[nIndex] ) == FALSE )
-	//	{
-	//		lpImage[nIndex] = new IMAGE;
-	//		FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[Window Tab Control] Image creation failed [ %s ]."), strFileName );	
 	//		
-	//		if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strFileName ), lpImage[nIndex] ) == FALSE )
-	//			FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[Window Tab Control] Image load failed [ %s ]."), strFileName );	
 
-	//		m_strWndTileMap.SetAt( strFileName, lpImage[nIndex] );
-	//	}
 
-	//	if( NULL == nIndex)	// Assumes all images are the same size
-	//	{
-	//		nImageWidth		= lpImage[nIndex]->size.cx;
-	//		nImageHeight	= lpImage[nIndex]->size.cy;
-	//	}
 
-	//	strFileName = _T("");
-	//}
 
-	//CRect rect( 0, 0, 0, 0 );
 
-	//if( m_pParentWnd && IsWndStyle( WBS_CHILD ) )
-	//{
-	//	rect = GetWindowRect( TRUE );
-	//	rect += ( m_pParentWnd->GetClientRect( TRUE ).TopLeft() - m_pParentWnd->GetWindowRect( TRUE ).TopLeft() );
-	//}
-	//else
-	//	rect = GetWindowRect();
 
-	//if(	IsWndStyle( WBS_VSCROLL ) )
-	//	rect.right -= 16;
 
-	//int nWidth( rect.Width() / nImageWidth );
-	//int nHeight( rect.Height() / nImageHeight );
 
-	//CPoint point( 0, 0 );
-	//for( int i = 0; i < nHeight; i++ )
-	//{
-	//	for( int j = 0; j < nWidth; j++ )
-	//	{
-	//		point = CPoint( j * nImageWidth, i * nImageHeight ) + rect.TopLeft();
-	//		if( i == 0 )
-	//		{
-	//			if( j == 0 )
-	//				PaintTexture( pDest, lpImage[ 0 ], point, sizeSurface, d3dFormat );
-	//			else
-	//				if( j == nWidth - 1 )
-	//					PaintTexture( pDest, lpImage[ 2 ], point, sizeSurface, d3dFormat );
-	//				else
-	//					PaintTexture( pDest, lpImage[ 1 ], point, sizeSurface, d3dFormat );
-	//		}
-	//		else
-	//		if( i == nHeight - 1 )
-	//		{
-	//			if( j == 0 )
-	//				PaintTexture( pDest, lpImage[ 6 ], point, sizeSurface, d3dFormat );
-	//			else
-	//				if( j == nWidth - 1 )
-	//					PaintTexture( pDest, lpImage[ 8 ], point, sizeSurface, d3dFormat );
-	//				else
-	//					PaintTexture( pDest, lpImage[ 7 ], point, sizeSurface, d3dFormat );					
-	//		}
-	//		else
-	//		{
-	//			if( j == 0 )
-	//				PaintTexture( pDest, lpImage[ 3 ], point, sizeSurface, d3dFormat );
-	//			else
-	//				if( j == nWidth - 1 )
-	//					PaintTexture( pDest, lpImage[ 5 ], point, sizeSurface, d3dFormat );
-	//				else
-	//					PaintTexture( pDest, lpImage[ 4 ], point, sizeSurface, d3dFormat );				
-	//		}
-	//	}
-	//}
 
 	if( m_strTexture.IsEmpty() || IsVisible() == FALSE || IsWndStyle( WBS_NODRAWFRAME ) )
 		return;
@@ -509,9 +413,6 @@ void CWndBase::AddWnd( CWndBase* pWndBase )
 			if(pWndBase) pWndBase->SetFocus();
 			else m_pWndFocus->OnKillFocus(NULL);
 		}
-		//if(m_pWndFocus)	m_pWndFocus->OnKillFocus(pWndBase);
-		//if(pWndBase) pWndBase->OnSetFocus(m_pWndFocus);
-		//m_pWndFocus = pWndBase;
 	}
 	else
 	{
@@ -520,9 +421,6 @@ void CWndBase::AddWnd( CWndBase* pWndBase )
 			if(pWndBase) pWndBase->SetFocus();
 			else m_pWndFocusChild->OnKillFocus(NULL);
 		}
-		//if(m_pWndFocusChild) m_pWndFocusChild->OnKillFocus(pWndBase);
-		//if(pWndBase)	pWndBase->OnSetFocus(m_pWndFocusChild);
-		//m_pWndFocusChild = pWndBase;
 	}
 }
 void CWndBase::RemoveWnd(CWndBase* pWndBase)
@@ -566,7 +464,6 @@ void CWndBase::RemoveWnd(CWndBase* pWndBase)
 			}
 		}
 		if(pWndBaseTemp) pWndBaseTemp->SetFocus();
-		//else m_pWndFocusChild->OnSetFocus(NULL);
 	}
 }
 void CWndBase::FitTextureSize() 
@@ -943,14 +840,8 @@ CWndBase* CWndBase::GetChildFocus( CWndBase* pWndBase, POINT point )
 		{
 			CPoint ptWindow = point;
 			pWndCur->ScreenToWindow( &ptWindow );
-			//if( pWndCur->IsWndStyle( WBS_CHILD ) )
-			//{
 				if( pWndCur->IsPickupSpace( ptWindow ) )
 					pWndSelect = pWndCur;
-			//}
-			//else
-			//if( pWndCur->GetWindowRect().PtInRect( ptWindow ) )
-			//	pWndSelect = pWndCur;
 			pWndTemp = GetChildFocus( pWndCur, point );
 			if( pWndTemp != pWndCur )
 				pWndSelect = pWndTemp;
@@ -1074,7 +965,6 @@ LRESULT CWndBase::WindowRootProc( UINT message, WPARAM wParam, LPARAM lParam )
 				pWndOnMouseChild = pWndOnMouseMain;
 			if( pWndOnMouseChild )
 			{
-				//pWndOnMouseChild->SetFocus();
 				BOOL bRst = pWndOnMouseChild->OnDropIcon( &m_GlobalShortcut, pWndOnMouseChild->GetMousePoint() );
 
 				//gmpbigsun( 20110809 ) : When a window registered as a child in the main frame, like a tab, is the parent, messages did not reach the parent -_-; so this was added.
@@ -1188,12 +1078,8 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 	
 #endif
 		// If it is the focus window || the parent is the focus window
-		//if(m_pWndFocus == this || IsWndRoot() || (IsParentWnd(m_pWndFocus) && m_pParentWnd->m_pWndFocusChild == this))// && (m_rectWindow.PtInRect(point) || m_bCapture))
-		//if( ( m_pWndFocus == this && m_pWndFocusChild == NULL ) || ( IsParentWnd( m_pWndFocus ) && m_pParentWnd->m_pWndFocusChild == this ) )
 		if( m_pCurFocus == this )//|| ( IsParentWnd( m_pWndFocus ) && m_pParentWnd->m_pWndFocusChild == this ) )
 		{
-		//	if( bMouseInChildWindow == FALSE )
-//			{
 			CRect rect = GetWindowRect( );
 			if( GetWindowRect().PtInRect( GetMousePoint() ) && ( m_bLButtonDown || m_bRButtonDown ) )
 				m_bPush = TRUE;
@@ -1202,11 +1088,8 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 				m_bPush = FALSE;
 			if( m_bPush == FALSE )
 				m_bKeyButton = FALSE;
-			//if(m_bLButtonDown || m_bRButtonDown)
-			//	m_bPush = TRUE;
 			if( IsWindowEnabled() )
 				DefWindowProc(message,wParam,lParam);
-//			}
 		}
 		if( m_pWndOnMouseMove == this )
 		{
@@ -1215,8 +1098,6 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 			OnMouseWndSurface( ptClient );
 		}
 		// If it is outside the window...
-	//	else
-	//		m_bPush = FALSE;
 		if( IsWindowEnabled() )	
 		{
 			//gmpbigsun: Deliver the message to the first window hit. In the guild window another control is hit before the tab control, so apparently you have to click the tab control
@@ -1240,7 +1121,6 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 			SetFocus();
 			break;
 		case WM_KILLFOCUS:
-			//KillFocus();
 			break;
 		case WM_LBUTTONUP:		
 			m_bPush = FALSE;
@@ -1280,8 +1160,6 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 		// 5 = topLeft
 		// 6 = topRight
 		// 7 = bottomLeft
-		// 8 = bottomRigh;
-		//CPoint pt = ptWindow - m_pointOld;
 		if( point.x < 0 || point.y < 0 || point.x > m_pWndRoot->m_rectWindow.right || point.y > m_pWndRoot->m_rectWindow.bottom )
 		{
 			m_bPush = FALSE;
@@ -1300,7 +1178,6 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 		pt.x = ( pt.x / 16 ) * 16;
 		pt.y = ( pt.y / 16 ) * 16;
 
-		//CPoint pt = point - m_pointOld;
 		if(m_nWinSize == 0) // Normal window 
 		{
 			switch(m_nResizeDir)
@@ -1317,12 +1194,7 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 			if( m_bCling ) //&& !IsWndStyle( WBS_NOCLING ) )
 			{
 				CRect rect;
-				//if( m_pParentWnd == m_pWndRoot )
-				//	rect = m_pParentWnd->GetClientRect();
-				//else
-					//rect = m_pParentWnd->GetLayoutRect();
 
-				//rect = m_pParentWnd->GetLayoutRect();
 				rect = m_pWndRoot->GetLayoutRect();
 				if( rectWnd.top < rect.top + 10 ) rectWnd.top = rect.top;
 				if( rectWnd.bottom > rect.bottom - 10 ) rectWnd.bottom = rect.bottom;
@@ -1346,7 +1218,6 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 			}
 		}
 		SetWndRect( rectWnd, TRUE );
-	//	m_pointOld = point - m_rectWindow.TopLeft();
 	}
 	else
 	// Handle moving window 
@@ -1371,11 +1242,9 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 					if( pt.y < rect.top  ) pt.y = rect.top;
 					if( pt.x + w > rect.right  ) pt.x = rect.right  - w;
 					if( pt.y + h > rect.bottom ) pt.y = rect.bottom - h;
-					//rectWnd.SetRect( pt.x, pt.y, pt.x + w, pt.y + h );
 				}
 				rectWnd.SetRect( pt.x, pt.y, pt.x + w, pt.y + h );
 				SetWndRect( rectWnd, TRUE );
-			//m_pointOld = point;
 		}
 	}
 	if( IsWndRoot() )
@@ -1387,13 +1256,10 @@ LRESULT CWndBase::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 		{
 			LPWNDMESSAGE lpWndMessage = (LPWNDMESSAGE)m_postMessage.GetAt(i);
 			lpWndMessage->m_pWndBase->WindowProc(lpWndMessage->m_message,lpWndMessage->m_wParam,lpWndMessage->m_lParam);
-			//lpWndMessage->m_pWndBase->DefWindowProc(lpWndMessage->m_message,lpWndMessage->m_wParam,lpWndMessage->m_lParam);
 			SAFE_DELETE( lpWndMessage );
 			m_postMessage.RemoveAt( i-- );
 		}
 	}
-	//SetWndRect( rectWnd, FALSE);
-	//WndMsgProc( message, wParam, lParam );
 	return TRUE;
 } 
 LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
@@ -1413,7 +1279,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 				if( m_dwStyle & WBS_CHILD && m_bPush == TRUE && m_bEnable == TRUE)
 				{
 					m_pParentWnd->OnCommand( m_nIdWnd, message, this );
-					//FLTRACE_LOG( PROGRAM_NAME, _T( "WM_LBUTTONUP" ) );
 				}
 			}
 			else
@@ -1421,7 +1286,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 			{
 				OnLButtonUp( wParam, ptWindow );
 			}	
-			//ReleaseCapture();
 			break;
 		case WM_LBUTTONDOWN:
 			if( m_rectCurrentClient.PtInRect( point ) ||  m_pWndCapture == this  )
@@ -1433,8 +1297,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 				OnLButtonDown( wParam, ptClient );
 
 				//added by gmpbigsun : The line below seems perfectly normal but behaves strangely, so it is commented out until the reason is known ( 20110527 )
-				//if( m_pParentWnd && (m_dwStyle & WBS_CHILD) && m_bEnable == TRUE )
-				//	m_pParentWnd->OnCommand(m_nIdWnd,message,this);
 			}
 			else
 			if( m_rectCurrentWindow.PtInRect( point ) )
@@ -1445,7 +1307,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 				m_pointOld = point - rectWnd.TopLeft();
 				if( m_pCurFocus == this )
 				{
-					//SetCapture();
 					if( ( m_dwStyle & WBS_THICKFRAME ) )
 					{
 						// 1 = top
@@ -1455,7 +1316,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 						// 5 = topLeft
 						// 6 = topRight
 						// 7 = bottomLeft
-						// 8 = bottomRigh;
 						m_nResizeDir = GetResizeDir( ptWindow );
 						if( m_nResizeDir )
 						{
@@ -1498,8 +1358,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 				m_bLButtonDown = TRUE;
 				m_bLButtonUp   = FALSE;
 				m_pointOld = point - rectWnd.TopLeft();
-				//if((m_dwStyle & WBS_MOVE) && m_pWndFocus == this && IsPickupSpace(ptClient))
-					//m_bPickup = TRUE;
 				OnLButtonDblClk(wParam,ptClient);
 				if( m_dwStyle & WBS_CHILD && m_bEnable == TRUE )
 					m_pParentWnd->OnCommand(m_nIdWnd,message);
@@ -1511,8 +1369,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 				m_bLButtonDown = TRUE;
 				m_bLButtonUp   = FALSE;
 				m_pointOld = point - rectWnd.TopLeft();
-				//if((m_dwStyle & WBS_MOVE) && m_pWndFocus == this && IsPickupSpace(ptClient))
-					//m_bPickup = TRUE;
 				OnNonClientLButtonDblClk(wParam,ptClient);
 				if( m_dwStyle & WBS_CHILD && m_bEnable == TRUE )
 					m_pParentWnd->OnCommand(m_nIdWnd,message);
@@ -1521,8 +1377,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 		case WM_RBUTTONDBLCLK:
 			if( m_rectCurrentClient.PtInRect( point ) ||  m_pWndCapture == this  )
 			{
-				//m_bPush = TRUE;
-				//m_bRButtonDown = TRUE;
 				if(m_dwStyle & WBS_CHILD && m_bEnable == TRUE)
 					m_pParentWnd->OnCommand(m_nIdWnd,message);
 				OnRButtonDblClk(wParam,ptClient);
@@ -1534,8 +1388,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 				m_bPush = TRUE;
 				m_bMButtonDown = TRUE;
 				m_pointOld = point - rectWnd.TopLeft();
-				//if((m_dwStyle & WBS_MOVE) && m_pWndFocus == this && IsPickupSpace(ptClient))
-					//m_bPickup = TRUE;
 				OnMButtonDblClk(wParam,ptClient);
 				if(m_dwStyle & WBS_CHILD && m_bEnable == TRUE)
 					m_pParentWnd->OnCommand(m_nIdWnd,message);
@@ -1577,11 +1429,8 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 		case WM_MOUSEMOVE:
 			if( m_pWndOnMouseMove == this )
 			{
-				//if( m_rectCurrentClient.PtInRect( point ) ||  m_pWndCapture == this  )
 				OnMouseMove(wParam,ptClient);
 			}
-			//else
-			//	m_bPush = FALSE;
 			break;
 			*/
 		case WM_MOUSEWHEEL:
@@ -1595,7 +1444,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 			}
 			break;
 		case WM_SIZE:
-		//	OnSize(m_nWinSize,0,0);
 			break;
 		case WM_MOVE:
 			OnMove(ptClient.x,ptClient.y);
@@ -1666,9 +1514,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 						pWndDefault->m_bPush = FALSE;
 						pWndDefault->m_bLButtonDown = FALSE;
 						pWndDefault->m_bLButtonUp   = TRUE;
-						//FLTRACE_LOG( PROGRAM_NAME, _T( "WM_KEYUP OnCommand" ) );
-						//m_pParentWnd->OnCommand(idWnd,message);
-						//pWndDefault->m_pParentWnd->OnChildNotify( message, idWnd, NULL );
 					}
 				}
 			}
@@ -1681,7 +1526,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 		case WM_CHAR:
 			if(m_pWndFocus->IsWndStyle(WBS_KEY))
 			{
-				//if(m_pWndFocusChild == this)
 				{
 					// Tab stop handling 
 					if(wParam == VK_TAB)
@@ -1708,8 +1552,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 									if(pWndBase->m_bTabStop)
 									{
 										pWndBase->PostMessage(WM_SETFOCUS);
-										//pWndBase->SetFocus();
-										//PLAYSND( pWndBase->m_strSndEffect, NULL );
 										break;
 									}
 								}
@@ -1726,8 +1568,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 									if(pWndBase->m_bTabStop)
 									{
 										pWndBase->PostMessage(WM_SETFOCUS);
-										//pWndBase->SetFocus();
-										//PLAYSND( pWndBase->m_strSndEffect, NULL );
 										break;
 									}
 								}
@@ -1737,7 +1577,6 @@ LRESULT CWndBase::DefWindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 					else
 					if(wParam == VK_ESCAPE)
 					{
-//						if(IsWndRoot() == FALSE && IsWndStyle(WBS_MANAGER) == FALSE)
 //							;//PostMessage(WM_CLOSE);
 					}
 				}
@@ -1835,7 +1674,6 @@ void CWndBase::RemoveDestroyWnd()
 		if(pWndBase)
 		{
 			pWndBase->OnDestroy();
-			//pWndBase->m_nIdWnd = 0;
 			
 			if( pWndBase->m_pParentWnd )
 				pWndBase->m_pParentWnd->RemoveWnd(pWndBase);
@@ -2039,8 +1877,6 @@ void CWndBase::ClipStrArray(C2DRender* p2DRender,CRect rect,int nLineHeight,CStr
 		int nHeight = rect.Height();
 		CSize sizeString;
 		p2DRender->m_pFont->GetTextExtent(string,&sizeString);
-		//sizeString.cy = 13;
-		//sizeString.cx = string.GetLength() * 6;
 		int nLength = string.GetLength();
 		CString strTemp;
 		int c = 0;
@@ -2048,7 +1884,6 @@ void CWndBase::ClipStrArray(C2DRender* p2DRender,CRect rect,int nLineHeight,CStr
 		BOOL bNextLine = FALSE;
 		BOOL bHangul   = FALSE;
 		nLineHeight += sizeString.cy;
-//		sizeString.cy += nLineHeight;
 		do
 		{
 			if(bNextLine) 
@@ -2063,7 +1898,6 @@ void CWndBase::ClipStrArray(C2DRender* p2DRender,CRect rect,int nLineHeight,CStr
 				{
 					chr = string[c++];
 					// When a space is found? (for English-style output)
-//					if(chr == ' ');
 					// Skip if it is an enter code 
 					if(chr != '\r')
 						strTemp += chr;
@@ -2077,8 +1911,6 @@ void CWndBase::ClipStrArray(C2DRender* p2DRender,CRect rect,int nLineHeight,CStr
 						p2DRender->m_pFont->GetTextExtent( strTemp, &sizeTemp );
 						if( sizeTemp.cx + 24 > nWidth ) 
 							break;
-						//if((strTemp.GetLength()*6) > nWidth) 
-							//break; 
 					}
 				} while(c < nLength && chr != '\0' && chr != '\r');
 			}
@@ -2093,14 +1925,10 @@ void CWndBase::ClipStrArray(C2DRender* p2DRender,CRect rect,int nLineHeight,CStr
 }
 void CWndBase::GetLogFont(C2DRender* p2DRender,LOGFONT* pLogFont)
 {
-	//CFont* pFont = p2DRender->GetCurrentFont();
-	//pFont->GetLogFont(pLogFont);
 }
 int CWndBase::GetFontHeight()
 {
 	//CSize size;
-	//m_pFont->GetTextExtent("A",&size);
-	//return abs(size.cy);
 	return m_pFont->GetMaxHeight();
 }
 int CWndBase::GetResizeDir(CPoint ptClient)
@@ -2112,7 +1940,6 @@ int CWndBase::GetResizeDir(CPoint ptClient)
 	// 5 = topLeft
 	// 6 = topRight
 	// 7 = bottomLeft
-	// 8 = bottomRigh;
 
 	CRect rect = GetWindowRect();
 	if(rect.PtInRect(ptClient) == FALSE)
@@ -2148,13 +1975,6 @@ BOOL CWndBase::IsPickupSpace(CPoint ptWindow)
 	{
 		//gmpbigsun( 20110526 ) : If not the caption style, the whole area is used, but the control area must be excluded.
 		// If pt belongs to a child window (button), exclude it from PickupSpace.
-		//CWndBase* pWnd = NULL;
-		//for(int i = 0; i < m_wndArray.GetSize(); i++)
-		//{
-		//	pWnd = (CWndBase*)m_wndArray[i];
-		//	if(pWnd && pWnd->m_rectWindow.PtInRect(ptWindow) )
-		//		return FALSE;
-		//}
 		
 		return TRUE;
 	}
@@ -2450,9 +2270,6 @@ void CWndBase::GradationRect( C2DRender* p2DRender, CRect rect, DWORD dwColor1t,
 }
 BOOL CWndBase::OnEraseBkgnd( C2DRender* p2DRender )
 {
-//	return TRUE;
-//	CPoint pt = m_rectClient.TopLeft() - m_rectWindow.TopLeft();
-//	rect.OffsetRect(pt);
 	/*
 	DWORD dwColor1 = D3DCOLOR_TEMP( 255, 255, 255, 255);
 	DWORD dwColor2 = D3DCOLOR_TEMP( 255, 255, 255, 255);
@@ -2472,13 +2289,8 @@ BOOL CWndBase::OnEraseBkgnd( C2DRender* p2DRender )
 	DWORD dwColor1b = D3DCOLOR_TEMP( 255, 200, 200, 210 );
 	DWORD dwColor2b = D3DCOLOR_TEMP( 255, 143, 173, 245 );
 
-	//p2DRender->RenderFillRect( rect, D3DCOLOR_TEMP( 100, 0, 0, 255 ) );
 	GradationRect( p2DRender, rect, dwColor1t, dwColor1b, dwColor2b ); 
 	*/
-	//C2DTexture* pTexture = m_wndTexture.GetAt( 0 );
-	//pTexture->m_size.cx = rect.Width();
-	//pTexture->m_size.cy = rect.Height();
-	//p2DRender->RenderTexture( rect.TopLeft(), pTexture );
 
 	return TRUE;
 }
@@ -2519,14 +2331,12 @@ void CWndBase::OnMouseWndSurface( CPoint point )
 // Capture the mouse.
 void CWndBase::SetCapture() 
 { 
-	//m_bCapture = TRUE; 
 	m_pWndCapture = this;
 	::SetCapture( m_pApp->GetSafeHwnd() );
 } 
 // Release the capture.
 void CWndBase::ReleaseCapture() 
 { 
-	//m_bCapture = FALSE; 
 	m_pWndCapture = NULL;
 	::ReleaseCapture();
 }
@@ -2536,9 +2346,6 @@ BOOL CWndBase::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 }
 BOOL CWndBase::WindowToScreen( LPPOINT lpPoint )
 {
-	//CRect rect = GetScreenRect();
-	//lpPoint->x += rect.left;
-	//lpPoint->y += rect.top;
 	lpPoint->x += m_rectCurrentWindow.left;
 	lpPoint->y += m_rectCurrentWindow.top;
 	return TRUE;
@@ -2561,9 +2368,6 @@ BOOL CWndBase::WindowToScreen( LPRECT lpRect )
 
 BOOL CWndBase::ClientToScreen( LPPOINT lpPoint )
 {
-	//CRect rect = GetScreenRect();
-	//lpPoint->x += rect.left;
-	//lpPoint->y += rect.top;
 	lpPoint->x += m_rectCurrentClient.left;
 	lpPoint->y += m_rectCurrentClient.top;
 	return TRUE;
@@ -2588,9 +2392,6 @@ BOOL CWndBase::ScreenToWindow( LPPOINT lpPoint )
 	lpPoint->x -= m_rectCurrentWindow.left;
 	lpPoint->y -= m_rectCurrentWindow.top;
 	
-	//CRect rect = GetScreenRect();
-	//lpPoint->x -= rect.left;
-	//lpPoint->y -= rect.top;
 	return TRUE;
 }
 BOOL CWndBase::ScreenToClient( LPPOINT lpPoint )
@@ -2598,9 +2399,6 @@ BOOL CWndBase::ScreenToClient( LPPOINT lpPoint )
 	lpPoint->x -= m_rectCurrentClient.left;
 	lpPoint->y -= m_rectCurrentClient.top;
 
-	//CRect rect = GetScreenRect();
-	//lpPoint->x -= rect.left;
-	//lpPoint->y -= rect.top;
 	return TRUE;
 }
 BOOL CWndBase::ScreenToWindow( LPRECT lpRect )
@@ -2719,7 +2517,6 @@ void CWndBase::AdjustWndBase2( D3DFORMAT d3dFormat )
 	if( pTexture->m_pTexture->LockRect( 0, &lockedRect, 0, 0 ) == D3D_OK )// Lock
 	{
 		LPWORD pDest = (LPWORD)lockedRect.pBits;
-	//	AdditionalSkinTexture( pDest, size1, d3dFormat );
 		for( int i = 0; i < m_wndArray.GetSize(); i++ )
 		{
 			CWndBase* pWndBase = (CWndBase*)m_wndArray.GetAt( i );

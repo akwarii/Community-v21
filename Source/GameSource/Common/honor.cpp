@@ -263,7 +263,6 @@ char	*CTitleManager::GetTitle(int nId)		// Return the title
 {
 	std::map<int, HonorData>::iterator iter;
 	if(nId == -1) return NULL; 
-	//int nGroup = GetIdxType(nId);
 	iter = m_mapAll.find(nId);	// Search by monster ID
 	if(iter != m_mapAll.end()) 
 	{
@@ -356,7 +355,6 @@ int	CTitleManager::GetNeedCount(int nId, int nGroup)		// Return the obtainable c
 				return -1;
 			break;
 	};
-//	return -1;
 }
 
 HonorData*		CTitleManager::GetHonorDataByID(int nId,int nGroup)
@@ -395,7 +393,6 @@ HonorData*		CTitleManager::GetHonorDataByID(int nId,int nGroup)
 				return NULL;
 			break;
 	};
-//	return NULL;
 }
 int	CTitleManager::GetIdx(int nId, int nGroup)		// 
 {
@@ -434,7 +431,6 @@ int	CTitleManager::GetIdx(int nId, int nGroup)		//
 				return -1;
 			break;
 	};
-//	return -1;
 }
 
 

@@ -118,9 +118,6 @@ void	CMover::SetCoolTime( AddSkillProp* pAddSkillProp, LPCTSTR /*szCall*/ )
 //
 BOOL	CMover::OnAttackRange()
 {
-//  	if( GetAct() != OBJACT_RANGE_ATTACK ) {
-//  		return FALSE;
-//  	}
 
 	int		idTarget = GetActParam( 0 );
 	DWORD	dwItemID = GetActParam( 1 );		// Item id to use (charge level if player)
@@ -219,9 +216,6 @@ BOOL	CMover::OnAttackRange()
 //	
 BOOL	CMover::OnAttackMagic()
 {
-//  	if( GetAct() != OBJACT_MAGIC_ATTACK ) {
-//  		return FALSE;
-//  	}
 
 	int		idTarget = GetActParam( 0 );
 	int		nMagicPower = GetActParam( 1 );
@@ -881,40 +875,19 @@ void	CMover::OnAttackMelee_Bear( DWORD dwState, CMover *pHitObj )
 				g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 			
 			//// Strength up
-			//bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 49, SI_ASS_CHEER_HEAPUP ), 1, "OnAttackMelee_BigMuscle" );
-			//if( bSuccess )
-			//	g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 
 			////Cannon Ball
-			//bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 50, SI_ASS_CHEER_CANNONBALL ), 1, "OnAttackMelee_BigMuscle" );
-			//if( bSuccess )
-			//	g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 
 			////Mental Sign
-			//bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 52, SI_ASS_CHEER_MENTALSIGN ), 1, "OnAttackMelee_BigMuscle" );
-			//if( bSuccess )
-			//	g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 
 			////Beef Up
-			//bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 53, SI_ASS_CHEER_BEEFUP ), 1, "OnAttackMelee_BigMuscle" );
-			//if( bSuccess )
-			//	g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 			//
 			//
 			////Cats Reflex
-			//bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 115, SI_ASS_CHEER_CATSREFLEX ), 1, "OnAttackMelee_BigMuscle" );
-			//if( bSuccess )
-			//	g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 
 			////Accuracy
-			//bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 116, SI_ASS_CHEER_ACCURACY ), 1, "OnAttackMelee_BigMuscle" );
-			//if( bSuccess )
-			//	g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 
 			////Haste
-			//bSuccess = GetSkillProp( &pSkillProp, &pAddSkillProp, SKILL_INDEX( 20, SI_ASS_CHEER_HASTE ), 1, "OnAttackMelee_BigMuscle" );
-			//if( bSuccess )
-			//	g_cSkillSystem->DoApplySkill( this, this, pSkillProp, pAddSkillProp , false );
 			
 
 			// The boss monster gradually grows larger.
@@ -1043,24 +1016,7 @@ BOOL	CMover::OnDamage( int nItemID, DWORD dwState, CMover *pHitObj, const D3DXVE
 
 		////< Add aggro >
 		////When a monster hits a PC for the first time
-		//if( IsMonster() == TRUE && m_nFirstHitObjID == NULL_ID )	
-		//{
-		//	FLAggro::SumFirstTargetAggro( *this, pHitObj->GetId() );	
-		//	m_nFirstHitObjID			= pHitObj->GetId();			
-		//}
 		////When a PC hits a Monster
-		//else if( IsPlayer() == TRUE && pHitObj->IsMonster() )					
-		//{
-		//	if( m_nFirstAttackerObjID == NULL_ID )						//PC first hits a Monster
-		//	{
-		//		FLAggro::SumFirstAttackerAggro( *pHitObj, GetId() );
-		//		m_nFirstHitObjID		= pHitObj->GetId();					
-		//	}
-		//	else														
-		//	{
-		//		FLAggro::SumAttackAggro( *pHitObj, this->GetId(), nDamage );
-		//	}
-		//}
 	}
  #endif
 	return nDamage > 0;
@@ -1070,11 +1026,7 @@ BOOL	CMover::OnDamage( int nItemID, DWORD dwState, CMover *pHitObj, const D3DXVE
 // Handler called at the hit point of a normal attack.
 BOOL	CMover::OnAttackMelee( DWORD dwState, CMover *pHitObj )
 {
-//  	if( GetAct() != OBJACT_MELEE_ATTACK ) {
-//  		return FALSE;
-//  	}
 
-//	CModelObject	*pModel = (CModelObject *)m_pModel;
 	int		nItemID = GetActParam( 1 );	// Item id to use
 
 #ifdef __WORLDSERVER
@@ -1121,7 +1073,6 @@ BOOL	CMover::OnAttackMelee( DWORD dwState, CMover *pHitObj )
 //sun: 12, // __MONSTER_SKILL
 	if( IsNPC() && CMonsterSkill::GetInstance()->ApplySkill( this, pHitObj, ATK_MELEE ) )
 	{
-		//m_pActMover->m_nMotionHitCount++;
 		return TRUE;
 	}
 #endif // __WORLDSERVER
@@ -1316,9 +1267,7 @@ BOOL	CMover::OnAttackMeleeContinue( DWORD dwState )
 					if( (m_pActMover->m_nCount & 3) == 0 )
 			#endif
 					{
-//						CWorld *pWorld = GetWorld();
 						D3DXVECTOR3 vOut	= GetPos();
-//						if( pWorld->IntersectObjLine( &vOut, v1, v2, FALSE, TRUE, FALSE ) )
 						{
 							OnDamage( nItemID, dwState, NULL, &vOut );		// Deal damage at the position where the effect bursts.
 	/*
@@ -1430,8 +1379,6 @@ void	CMover::OnActCollision()
 #else	// __WORLDSERVER
 	if( TRUE == IsActiveMover() )
 	{
-		//ClearDest();
-		//SendActMsg( OBJMSG_STAND );
 		CWndWorld* pWndWorld	= (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 		if( pWndWorld )
 		{
@@ -1660,8 +1607,6 @@ BOOL CMover::SubLootDropMobSingle( CItem *pItem )
 		{
 			((FLWSUser*)this)->AddDefinedText( TID_GAME_REAPITEM, "\"%s\"", pItemBase->GetProp()->szName );
 
-			//if( IsLootSendText( pItemBase->GetProp() ) )
-			//	((FLWSUser*)this)->AddChatText( TID_GAME_REAPITEM, "\"%s\"", pItemBase->GetProp()->szName );									
 			
 		}
 		else
@@ -1680,9 +1625,6 @@ BOOL CMover::SubLootDropMobSingle( CItem *pItem )
 				if( ( (FLItemElem*)pItemBase )->m_nItemNum > 9 )
 				{
 					LogItemInfo aLogItem;
-					//aLogItem.Action = "R";
-					//aLogItem.SendName = "GROUND";
-					//aLogItem.RecvName = GetName();
 					FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "R" );
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "GROUND" );
 					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), GetName() );
@@ -1695,9 +1637,6 @@ BOOL CMover::SubLootDropMobSingle( CItem *pItem )
 		default:
 			{
 				LogItemInfo aLogItem;
-				//aLogItem.Action = "R";
-				//aLogItem.SendName = "GROUND";
-				//aLogItem.RecvName = GetName();
 
 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "R" );
 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "GROUND" );
@@ -1724,17 +1663,14 @@ BOOL CMover::SubLootDropMobParty( CItem *pItem, CParty *pParty )
 	int	nMaxListMember = 0;
 	FLWSUser* pMember	= NULL;
 	FLWSUser* pGetUser = NULL;
-//	float fDist;
 	D3DXVECTOR3	vDist;
 	FLItemBase* pItemBase = pItem->m_pItemBase;
 	
 	// Select only the members within the radius of the item picker.
-	//mem_set( pListMember, 0, sizeof(pListMember) );
 	FLWSUser *pListMember[ 8 ] = { 0 };
 	for( int i = 0; i < pParty->m_nSizeofMember; i++ )
 	{
 		pMember		= g_xWSUserManager->GetUserByPlayerID( pParty->m_aMember[i].m_uPlayerId );
-//		if( IsValidObj( (CObj*)pMember ) )
 		// 12-3 (Kang): Item acquisition must be limited to users in the same map within a certain radius.
 		/*  
 		if( IsValidObj( (CObj*)pMember ) && GetWorld() == pMember->GetWorld() )
@@ -1860,9 +1796,6 @@ BOOL CMover::SubLootDropMobParty( CItem *pItem, CParty *pParty )
 				if( ( ( (FLItemElem*)pItemBase )->m_nItemNum ) > 9 )
 				{
 					LogItemInfo aLogItem;
-					//aLogItem.Action = "R";
-					//aLogItem.SendName = "GROUND";
-					//aLogItem.RecvName = pGetUser->GetName();
 					FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "R" );
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "GROUND" );
 					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), pGetUser->GetName() );
@@ -1875,9 +1808,6 @@ BOOL CMover::SubLootDropMobParty( CItem *pItem, CParty *pParty )
 		default:
 			{
 				LogItemInfo aLogItem;
-				//aLogItem.Action = "R";
-				//aLogItem.SendName = "GROUND";
-				//aLogItem.RecvName = pGetUser->GetName();
 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "R" );
 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "GROUND" );
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), pGetUser->GetName() );
@@ -1928,8 +1858,6 @@ BOOL CMover::SubLootDropNotMob( CItem *pItem )
 		{
 			((FLWSUser*)this)->AddDefinedText( TID_GAME_REAPITEM, "\"%s\"", pItemBase->GetProp()->szName );						
 
-			//if( IsLootSendText( pItemBase->GetProp() ) )
-			//	((FLWSUser*)this)->AddChatText( TID_GAME_REAPITEM, "\"%s\"", pItemBase->GetProp()->szName );									
 		}
 		else
 			((FLWSUser*)this)->AddDefinedText( TID_GAME_LACKSPACE );
@@ -1947,9 +1875,6 @@ BOOL CMover::SubLootDropNotMob( CItem *pItem )
 				if( ( (FLItemElem*)pItemBase )->m_nItemNum > 9 )
 				{
 					LogItemInfo aLogItem;
-					//aLogItem.Action = "R";
-					//aLogItem.SendName = "GROUND";
-					//aLogItem.RecvName = GetName();
 					FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "R" );
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "GROUND" );
 					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), GetName() );
@@ -1962,9 +1887,6 @@ BOOL CMover::SubLootDropNotMob( CItem *pItem )
 		default:
 			{
 				LogItemInfo aLogItem;
-				//aLogItem.Action = "R";
-				//aLogItem.SendName = "GROUND";
-				//aLogItem.RecvName = GetName();
 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "R" );
 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "GROUND" );
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), GetName() );
@@ -2023,7 +1945,6 @@ BOOL CMover::DoLoot( CItem *pItem )
 	{
 		pItem->Delete();
 #ifdef __WORLDSERVER
-//		g_xWSUserManager->AddMotion( this, OBJMSG_PICKUP );
 		RemoveInvisible();		// Picking up an item releases invisibility.
 #endif	// __WORLDSERVER
 	}

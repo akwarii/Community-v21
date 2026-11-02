@@ -173,12 +173,10 @@ void CDbManager::SQLAddAccount( CQuery & query, char* szAccount, char* /*szPassw
 	TCHAR szPW[5]	= { 0, };
 	FLStrcpy( szPW, _countof( szPW ), "0000" );		// Used only for statistics.. no need to keep password info..
 
-//	FLSPrintf( szSQL, _countof( szSQL ), "uspAddAccount '%s', '%s', '%c'", szAccount, szPassword, chAuth );
 	FLSPrintf( szSQL, _countof( szSQL ), "uspAddAccount '%s', '%s', '%c'", szAccount, szPW, chAuth );
 
 	if( query.Exec( szSQL ) == FALSE )
 	{
-//		FLERROR_LOG( PROGRAM_NAME, _T( "uspAddAccount is Error. Account[%s], szPassword[%s], chAuth[%c]" ), szAccount, szPassword, chAuth );
 		FLERROR_LOG( PROGRAM_NAME, _T( "uspAddAccount is Error. Account[%s], szPassword[%s], chAuth[%c]" ), szAccount, szPW, chAuth );
 	}
 
@@ -301,7 +299,6 @@ BYTE CDbManager::GetAccountFlag( int f18, LPCTSTR szAccount )
 	if( IsEveSchoolAccount( szAccount ) )
 		cbAccountFlag |= ACCOUNT_FLAG_SCHOOLEVENT;
 
-//	FLTRACE_LOG( PROGRAM_NAME, _T( "%s - f18:%02x cbAccountFlag:%02x" ), szAccount, cb18, cbAccountFlag );
 
 	return cbAccountFlag;
 }
@@ -324,7 +321,6 @@ bool	CDbManager::OnCertifyQueryOK( CQuery & query, LPDB_OVERLAPPED_PLUS pData, c
 	int n18	= 1;
 	if( bGPotatoAuth == FALSE )
 	{
-//		if( _GetContentState( CT_SHUTDOWN_RULE  ) == CS_VER1 )
 		{
 			char szBirthDate[ FLTm::DATE_STRING_MAX ] = { 0 };
 
@@ -332,7 +328,6 @@ bool	CDbManager::OnCertifyQueryOK( CQuery & query, LPDB_OVERLAPPED_PLUS pData, c
 			{
 				tmBirthDate	= FLStringToCTime( CTIME_DATE_MIN_STR, FLTm::E_FORMAT::YYYYMMDD );
 
-//				FLERROR_LOG( PROGRAM_NAME, _T( "OnCertifyQueryOK IsValidColumn( fBirth ) is false" ) );
 			}
 			else
 			{
@@ -383,7 +378,6 @@ bool	CDbManager::OnCertifyQueryOK( CQuery & query, LPDB_OVERLAPPED_PLUS pData, c
 	char lpAddr[16]	= { 0, };
 	g_dpCertifier.GetPlayerAddr( pData->AuthInfo.dpId, lpAddr, _countof( lpAddr ) );
 
-	//g_dpAccountClient.SendAddAccount( lpAddr, pData->AuthInfo.AccountInfo.szAccount, cbAccountFlag, pData->AuthInfo.dpId, fCheck, szCheck, pData->AuthInfo.AccountInfo.szBak, pData->AuthInfo.AccountInfo.dwPCBangClass );
 	g_dpAccountClient.SendAddAccount( lpAddr, pData->AuthInfo.AccountInfo.szAccount, cbAccountFlag, pData->AuthInfo.dpId, fCheck, szCheck, pData->AuthInfo.AccountInfo.szBak, pData->AuthInfo.AccountInfo.dwPCBangClass, tmBirthDate );
 	return true;
 }
@@ -418,8 +412,6 @@ void CDbManager::Certify( CQuery & query, LPDB_OVERLAPPED_PLUS pData, CAccountMg
 	if(  g_xFlyffConfig->GetMainLanguage() == LANG_KOR		//Shutdown-law query for Korea only
 		? ( Query_Account( query, pData ) == true ) 
 		: ( DBQryAccount( &query, pData ) == true ) )
-//	if( DBQryAccount( &query, pData ) == true )
-//	if( Query_Account( query, pData ) == true )
 	{
 		if( query.Fetch() )
 		{
@@ -488,7 +480,6 @@ void CDbManager::CloseExistingConnection( CQuery & query, LPDB_OVERLAPPED_PLUS p
 	if(  g_xFlyffConfig->GetMainLanguage() == LANG_KOR		//Shutdown-law query for Korea only
 		? ( Query_Account( query, pData ) == true ) 
 		: ( DBQryAccount( &query, pData ) == true ) )
-//	if( DBQryAccount( &query, pData ) == true )
 	{
 		if( query.Fetch() )
 		{

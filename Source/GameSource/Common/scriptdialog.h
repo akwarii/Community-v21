@@ -12,8 +12,6 @@ typedef struct tagScript
 //	TCHAR  m_szWord[ 64 ];
 	TCHAR  m_szKey[ 64 ];
 	TCHAR* m_pScript;
-//	BOOL   m_bStatus;
-//	BOOL   m_bHidden;
 } SCRIPT,* LPSCRIPT;
 
 class CScriptDialog // : public CObject
@@ -36,7 +34,6 @@ public:
 	BOOL			InterpretScript(CScript& smc);
 	BOOL			LoadScript(LPCTSTR lpszFileName); 
 	LPSCRIPT		Lookup(LPCTSTR pKey);
-//	LPSCRIPT		Lookup(int nId);
 
 	static	char	s_pszName[64];
 	static	char	s_pszKey[260];

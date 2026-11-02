@@ -23,8 +23,6 @@ CServerDesc::~CServerDesc()
 
 BOOL CServerDesc::IsUnderJurisdiction( DWORD dwWorldID, const D3DVECTOR & /*vPos*/ )
 {
-	//int x	= (int)( vPos.x / MPU / MAP_SIZE );
-	//int z	= (int)( vPos.z / MPU / MAP_SIZE );
 
 	for(std::list<CJurisdiction*>::iterator i = m_lspJurisdiction.begin(); i != m_lspJurisdiction.end(); ++i )
 	{

@@ -83,7 +83,6 @@ public:
 	{
 		u_long	uidPlayer;		// Character ID
 		int		nlife;			// Remaining lives
-//		BOOL	bEntry;			// Participating or not
 		int		nPoint;			// Points
 		int		uKillidGuild;	// Guild killed previously
 		int		nMap;			// War teleport map

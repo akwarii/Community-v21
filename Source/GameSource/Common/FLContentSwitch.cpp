@@ -14,7 +14,6 @@ BOOL FLContentData::IsValidUserKey( ContentType eType )
 
 BOOL FLContentData::SetupAllUserState( ContentState eState )
 {
-	//std::fill( m_cUserData.begin(), m_cUserData.end(), eState );
 	for( CSIter iter = m_cUserData.begin(); iter != m_cUserData.end(); ++iter )
 		iter->second = eState;
 
@@ -35,7 +34,6 @@ BOOL FLContentData::RegisterBaseContent( ContentType eType, DWORD dwBitCombinati
 	if( false == rst.second )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "already exist BaseContent key %d" ), eType );
-		//m_cBaseData[ eType ] = dwBitComposion;
 
 		return FALSE;
 	}
@@ -73,7 +71,6 @@ BOOL FLContentData::RegisterUserContent( ContentType eType, ContentState eState 
 	if( false == rst.second )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "already exist UserContent key %d" ), eType );
-		//m_cBaseData[ eType ] = dwBitComposion;
 
 		return FALSE;
 	}

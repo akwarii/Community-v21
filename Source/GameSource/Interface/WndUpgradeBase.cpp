@@ -169,11 +169,6 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			if( m_pItemElem[0] )
 				return FALSE;
 
-//			if( pItemElem->GetProp()->nLog >=2 )
-//			{
-//				g_WndMng.OpenMessageBox( prj.GetText(TID_UPGRADE_ERROR_NOUNICK), MB_OK, this );
-//				return FALSE;
-//			}
 			
 			if( pItemElem->m_nResistSMItemId != 0 ) // Not possible while a commercial (cash) item is applied
 			{
@@ -211,7 +206,6 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			
 			// Return if not a card or dice item
 		//sun: 8th refine item change
-//			if( pItemElem->GetProp()->dwItemKind3 != IK3_ELECARD && pItemElem->GetProp()->dwItemKind3 != IK3_ENCHANT )
 			if( pItemElem->GetProp()->dwItemKind3 != IK3_ELECARD
 				&& pItemElem->GetProp()->dwItemKind3 != IK3_SMELT_ULTIMATE_MATERIAL
 				&& pItemElem->GetProp()->dwItemKind3 != IK3_SMELT_GENERAL_MATERIAL
@@ -244,7 +238,6 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 
 		//sun: 8th refine item change
-//			if( pItemElem->GetProp()->dwItemKind3 == IK3_ENCHANT )
 			if( pItemElem->GetProp()->dwItemKind3 == IK3_SMELT_ULTIMATE_MATERIAL || pItemElem->GetProp()->dwItemKind3 == IK3_SMELT_GENERAL_MATERIAL )
 			{
 				//*
@@ -364,7 +357,6 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				if( m_dwReqItem[0] != pItemElem->m_dwItemId )
 				{
 					g_WndMng.OpenMessageBox( prj.GetText(TID_UPGRADE_ERROR_WRONGSUPITEM), MB_OK, this );
-					//g_WndMng.OpenMessageBox( "This is not the required supporting stone.", MB_OK, this );
 					return FALSE;
 				}
 
@@ -405,7 +397,6 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				if( m_dwReqItem[0] != pItemElem->m_dwItemId )
 				{
 					g_WndMng.OpenMessageBox( prj.GetText(TID_UPGRADE_ERROR_WRONGSUPITEM), MB_OK, this );
-					//g_WndMng.OpenMessageBox( "This is not the required supporting stone.", MB_OK, this );
 					return FALSE;
 				}
 

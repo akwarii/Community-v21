@@ -23,7 +23,6 @@ void CreateFlyParticle( CMover *pMover, float fAngX, int nType )
 {
 	FLOAT fAngXZ, fAngH, fDist, fSpeed;
 	D3DXVECTOR3 vVel;
-	//D3DXVECTOR3 vPos = pMover->GetPos();
 	D3DXVECTOR3 vPos = pMover->GetScrPos();
 	if( nType == 0 )
 		vPos.y += 0.8f;
@@ -313,7 +312,6 @@ void	CActionMover::ProcessFlyMove( void )
 	if( pMover->IsActiveMover() )
 	{
 		float fSpeedTemp = (sqrt(fLenSq) * 60.0f) * 60.0f * 60.0f;
-	//	g_nFlySpeed = (int)( (sqrt(fLenSq) * 60.0f) * 60.0f * 60.0f );
 		g_nFlySpeed	= (int)( fSpeedTemp / 200.0f );
 	}
 #endif

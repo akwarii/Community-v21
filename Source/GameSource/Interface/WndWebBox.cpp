@@ -33,9 +33,7 @@ BOOL CWndWebBox::Initialize( CWndBase* pWndParent, DWORD nType )
 	//gmpbigsun( 20110707 ) : In certain cases, minimize the game and launch Explorer
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_HK )
 	{
-	//	ShowWindow( g_Neuz.GetSafeHwnd( ), SW_SHOWMINIMIZED );
 		ShellExecute(NULL, "open", CWebBox::GetInstance()->GetAddress(), NULL, NULL, SW_SHOW );
-	//	ShellExecute(NULL, "open", "http://flyff.gamecyber.net/ItemMall/", NULL, NULL, SW_SHOW );
 		m_rectOldBackup = CWndTaskBar::m_pWndRoot->m_rectLayout;
 		Destroy();
 		return FALSE;
@@ -139,10 +137,7 @@ void CWndWebBox::OnInitialUpdate()
 		FrmW	= GetSystemMetrics( SM_CXSIZEFRAME );
 		FrmH	= GetSystemMetrics( SM_CYSIZEFRAME );
 		CapH	= GetSystemMetrics( SM_CYCAPTION );
-//		MenuH	= bMenuNow ? GetSystemMetrics( SM_CYMENU ) : 0;
 		
-//		dwWinW	= clientW + ((FrmW-1) * 2);
-//		dwWinH	= clientH + ((FrmH-1) * 2) + MenuH + CapH; 
 		
 	}
 
@@ -151,7 +146,6 @@ void CWndWebBox::OnInitialUpdate()
 	
 	CWebBox::GetInstance()->Set_Rect(pCustom->rect);
 	
-//	SetVisible(FALSE);
 
 	MoveParentCenter();
 }
@@ -269,10 +263,7 @@ void CWndWebBox2::OnInitialUpdate()
 		FrmW	= GetSystemMetrics( SM_CXSIZEFRAME );
 		FrmH	= GetSystemMetrics( SM_CYSIZEFRAME );
 		CapH	= GetSystemMetrics( SM_CYCAPTION );
-//		MenuH	= bMenuNow ? GetSystemMetrics( SM_CYMENU ) : 0;
 		
-//		dwWinW	= clientW + ((FrmW-1) * 2);
-//		dwWinH	= clientH + ((FrmH-1) * 2) + MenuH + CapH; 
 		
 	}
 
@@ -281,7 +272,6 @@ void CWndWebBox2::OnInitialUpdate()
 	
 	CWebBox::GetInstance()->Set_Rect(pCustom->rect);
 	
-//	SetVisible(FALSE);
 
 	MoveParentCenter();
 }

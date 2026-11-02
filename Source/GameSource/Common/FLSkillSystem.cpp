@@ -1146,7 +1146,6 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 
 	SkillProp*	pSkillProp = NULL;
 	AddSkillProp* pAddSkillProp = NULL;
-//	LPSKILL		pSkill	= NULL;
 
 	BOOL bRet = pUseMover->GetSkillProp( &pSkillProp, &pAddSkillProp, nSkill, dwLevel, "FLSkillSystem::OnMagicSkill" );
 	if( bRet == FALSE )
@@ -1288,8 +1287,6 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 		{
 			D3DXVECTOR3 vSrc	= pUseMover->GetPos();
 			FLOAT		fAngle	= GetDegree( pFocusObj->GetPos(), pUseMover->GetPos() );	// Get the angle between the caster and the target
-			//vSrc.x -= 1.0f;
-			//vSrc.z -= 1.0f;
 
 			CWorld* pFocusObjWorld = pFocusObj->GetWorld();
 			if( NULL == pFocusObjWorld )
@@ -1306,10 +1303,6 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 				return FALSE;
 			}
 
-// 			pFocusObj->SetPos(vSrc);
-// 			g_xWSUserManager->AddSetPos( pFocusObj, vSrc );
-// 			g_xWSUserManager->AddPushPower( pFocusObj, pFocusObj->GetPos(), pFocusObj->GetAngle(), fAngle, 0.2f );
-// 			pFocusObj->ClearDestObj();
 
 			D3DXVECTOR3 pos = pFocusObj->GetPos() - pUseMover->GetPos();
 			const float distance = ::sqrt( D3DXVec3LengthSq( &pos ) ) * -0.1f;
@@ -1365,24 +1358,15 @@ void	FLSkillSystem::OnEndSkillState( CMover* pTarget, DWORD dwSkill, DWORD dwLev
 		pTarget->m_pActMover->ResetState( OBJSTA_ATK_ALL );		// Interrupt the attack motion.  (Let us generalize skills of this pattern from now on)
 	}
 
-	//#if defined( __CLIENT ) 
 	//
 	//\tswitch( dwSkill )\t// 091022 mirchang - delete sfx when Protection and Pen Barrier skill buffs are removed
-	//	{
 	//		case SKILL_INDEX( 65, SI_MAG_FIRE_HOTAIR ):
-	//			SetRemoveSfxObj( pSkillProp->dwSfxObj2 );
-	//			break;
 	//		case SKILL_INDEX( 242, SI_PSY_HERO_STONE ):
 	//		case SKILL_INDEX( 10, SI_MER_SHIELD_PANBARRIER ):
 	//		case SKILL_INDEX( 9, SI_MER_SHIELD_PROTECTION ):
-	//			SetRemoveSfxObj( pSkillProp->dwSfxObj4 );
-	//			break;
 	//
 	//\t\t\t//gmpbigsun( 20100823 ) Hmm .. this should be changed to be removed automatically. For now do it and...
 	//		default:
-	//			SetRemoveSfxObj( pSkillProp->dwSfxObj4 );
-	//			break;
-	//	}
 	//  #endif	// 
 
 #ifdef __WORLDSERVER
@@ -1391,8 +1375,6 @@ void	FLSkillSystem::OnEndSkillState( CMover* pTarget, DWORD dwSkill, DWORD dwLev
 	{
 		pTarget->ResetDestParam( pAddSkillProp->dwDestParam[ Nth ], pAddSkillProp->dwAdjParamVal[ Nth ], TRUE );
 	}
-// 	pTarget->ResetDestParam( pAddSkillProp->dwDestParam1, pAddSkillProp->dwAdjParamVal[0], TRUE );
-// 	pTarget->ResetDestParam( pAddSkillProp->dwDestParam2, pAddSkillProp->dwAdjParamVal[1], TRUE );
 #endif
 }
 
@@ -2235,8 +2217,6 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 						return;
 					}
 
-					//if( !((CMover *)pSrc)->IsPVPTarget((CMover *)this) )
-					//	return;
 				}
 			}
 		}
@@ -2355,10 +2335,7 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 					CMover * pThisMover = static_cast<CMover*>( pTarget );
 					CMover * pSrcMover = static_cast< CMover * >( pUseCtrl );
 
-					//#if defined __WORLDSERVER && defined __AGGRO16
 					//\t\t\t\t\tconst BOOL bCanNotUseBuffInAttackMode\t= ( pSrcMover->IsAttackMode() == TRUE && ( wType == BUFF_SKILL && pSkillProp->dwID == SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) );\t\t//Buff that cannot be used in combat. Hardcode it here.
-					//					if( bCanNotUseBuffInAttackMode == FALSE )
-					//					{
 					//#endif		//__AGGRO16
 					bNew	= pThisMover->AddBuff( wType, (WORD)( pSkillProp->dwID ), nLevel, dwSkillTime + (int)dwTime1 + (int)dwTime2, dwPainTime, pSkillProp->byBuffTickType, pUseCtrl->GetId() );
 #if defined __WORLDSERVER && defined __AGGRO16
@@ -2374,12 +2351,6 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 							FLAggro::SumBuffAggro( *pSrcMover, *pThisMover );
 						}
 					}
-					//}
-					//else if( pSrcMover->IsPlayer() == TRUE )
-					//{
-					//	static_cast< FLWSUser * >( pSrcMover )->AddDefinedText( TID_MMI_GHOUSE_UNSKILL );
-					//	bNew					= FALSE;
-					//}
 
 #endif //__WORLDSERVER __AGGRO16
 				}
@@ -2931,7 +2902,6 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 
 	case DST_HEAL_MP_RATE:	// MP ratio recovery AdjParam(max 10000%)
 		{
-//			CMover* pSrcMover = (CMover*) pUseCtrl;
 			if( pAddSkillProp )
 			{
 				if( pTargetMover->GetMaxManaPoint() > pTargetMover->GetManaPoint() )
@@ -2950,7 +2920,6 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 
 	case DST_HEAL_FP_RATE:	// FP ratio recovery AdjParam(max 10000%)
 		{
-//			CMover* pSrcMover = (CMover*) pUseCtrl;
 			if( pAddSkillProp )
 			{
 				if( pTargetMover->GetMaxFatiguePoint() > pTargetMover->GetFatiguePoint() )
@@ -2980,7 +2949,6 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 		break;
 	case DST_HEAL_MP_VALUE:		// MP absolute recovery AdjParam
 		{
-//			CMover* pSrcMover = (CMover*) pUseCtrl;
 			if( pAddSkillProp )
 			{
 				if( pTargetMover->GetMaxManaPoint() > pTargetMover->GetManaPoint() )
@@ -2992,7 +2960,6 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 		break;
 	case DST_HEAL_FP_VALUE:		// FP absolute recovery AdjParam
 		{
-//			CMover* pSrcMover = (CMover*) pUseCtrl;
 			if( pAddSkillProp )
 			{
 				if( pTargetMover->GetMaxFatiguePoint() > pTargetMover->GetFatiguePoint() )
@@ -3139,12 +3106,9 @@ void	FLSkillSystem::CreateSkillSfx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 					} else
 					{
 						// Output the effect only when it is not already running
-						//						BOOL bRst = ((CMover *)this)->HasBuff( BUFF_SKILL, (WORD)( pSkillProp->dwID ) );
 
 						//gmpbigsun(20100826) : Buff types create their sfx separately in IBuff::Process, so there is no need to create the sfx here.
-						//if( ((CMover *)this)->HasBuff( BUFF_SKILL, (WORD)( pSkillProp->dwID ) ) == FALSE
 						//\t&& pSkillProp->dwID != SI_MER_SHIELD_PROTECTION && pSkillProp->dwID != SI_MER_SHIELD_PANBARRIER )\t// 091022 mirchang - A problem occurred where it is created first here and then the sfx is created again in IBuff.Process. Quick hack.
-						//	pSfx = CreateSfx( D3DDEVICE, pSkillProp->dwSfxObj4, this->GetPos(), this->GetId(), pTarget->GetPos(), pTarget->GetId(), (int)(pAddSkillProp->dwSkillTime / 1000.0f) );
 
 						//gmpbigsun(20100920, #0010102) : Issue where the sustain effect of some skills does not appear
 						//Is there no way to tell whether this is a buff or just sustain??

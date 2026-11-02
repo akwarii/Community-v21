@@ -19,7 +19,6 @@ CCollectingWnd::CCollectingWnd()
 
 	m_bIsCollecting = false;
 	D3DXMatrixIdentity(&m_matModel);
-	//D3DXMatrixScaling(&m_matModel, 3.0f, 3.0f, 3.0f);
 	m_pSfxBase	= NULL;
 	m_pSfx		= NULL;
 	m_fAngle	= 0.0f;
@@ -39,8 +38,6 @@ CCollectingWnd::~CCollectingWnd()
 void CCollectingWnd::OnDraw( C2DRender* p2DRender ) 
 { 
 //sun: 11, Gathering system
-	//if( m_pElem == NULL)
-	//return;
     if(!g_pPlayer) return;
 	LPWNDCTRL wndCtrlPic1 = GetWndCtrl( WIDC_PIC1 );
 	LPWNDCTRL wndCtrlPic2 = GetWndCtrl( WIDC_PIC2 );
@@ -79,8 +76,6 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 			rectTemp = rect; 
 			rectTemp.right = rectTemp.left + nWidth;
 			ClientToScreen( rectTemp );
-			//m_pTheme->MakeGaugeVertex( m_pApp->m_pd3dDevice, &rect, D3DCOLOR_ARGB( 200, 255, 255, 255 ), m_pVBGauge, m_pTexGauFillNormal );
-			//m_pTheme->RenderGauge( p2DRender->m_pd3dDevice, m_pVBGauge, m_pTexGauEmptyNormal );	
 			m_pTheme->MakeGaugeVertex( m_pApp->m_pd3dDevice, &rectTemp, D3DCOLOR_ARGB( 128, 0, 0, 255 ), m_pVBGauge, m_pTexGauFillNormal );
 			m_pTheme->RenderGauge( p2DRender->m_pd3dDevice, m_pVBGauge, m_pTexGauEmptyNormal );	
 		}
@@ -247,7 +242,6 @@ void CCollectingWnd::AddSfx()
 			m_pSfxBase->m_strName = "sfx_collect";
 			m_pSfxBase->Load();
 		}
-		//m_pSfx->m_pSfxBase = m_pSfxBase;
 		m_pSfx->SetSfx(m_pSfxBase);
 		m_pSfx->m_vPos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
 	}*/
@@ -302,7 +296,6 @@ void CCollectingWnd::OnInitialUpdate()
 	if(pCollector)
 	{
 		
-		//CWndStatic* pBettery = (CWndStatic*)GetDlgItem( WIDC_STATIC5 );
 		CWndStatic* pLevel   = (CWndStatic*)GetDlgItem( WIDC_STATIC3 );
 		CWndStatic* pPic1    = (CWndStatic*)GetDlgItem( WIDC_PIC1 );
 		CWndStatic* pPic2    = (CWndStatic*)GetDlgItem( WIDC_PIC2 );
@@ -338,9 +331,7 @@ void CCollectingWnd::OnInitialUpdate()
 		rectTemp = rect; 
 		rectTemp.right = rectTemp.left + nWidth;
 		ClientToScreen( rectTemp );
-		//m_bVBGauge = m_pTheme->MakeGaugeVertex( m_pApp->m_pd3dDevice, &rect, 0x640010ff, m_pVBGauge, m_pTexGauFillNormal );
 
-		//mem_set(szTemp, 0, sizeof( szTemp ));
 		char		szTemp[64] = { 0 };
 		FLSPrintf(szTemp, _countof( szTemp ), "%d  /  5", pCollector->GetAbilityOption());
 		pLevel->SetTitle(szTemp);
@@ -468,9 +459,6 @@ BOOL CCollectingWnd::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 BOOL CCollectingWnd::OnEraseBkgnd(C2DRender* p2DRender)
 {
-	//CRect rect = GetClientRect();
-	//p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE,   TRUE );
-	//p2DRender->RenderFillRect( rect, D3DCOLOR_ARGB( 100, 0, 0, 0 ) );
 
 	return CWndBase::OnEraseBkgnd( p2DRender );
 	

@@ -156,7 +156,6 @@ void CDbManager::CloseExistingConnection_Japan( CQuery & /*query*/, LPDB_OVERLAP
 void	CDbManager::AccountLogOut_Japan( LPDB_OVERLAPPED_PLUS pov )
 {
 	const DWORD dwResult	= NotiAccountLogOut_Japan( pov );
-//	if( dwResult != 0 )
 	{
 		FLINFO_LOG( PROGRAM_NAME, _T( "[ ACCOUNT LOG OUT NOTI RESULT(%u) ]" ), dwResult );
 	}

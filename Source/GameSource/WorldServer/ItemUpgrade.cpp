@@ -247,8 +247,6 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 	}
 
 	LogItemInfo aLogItem;
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "PIERCING";
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "PIERCING" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
@@ -257,7 +255,6 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 
 	if( 0 < nCost )
 	{
-//		if( pUser->GetGold() < nCost )
 		if( pUser->CheckUserGold( nCost, false ) == false )
 		{
 			pUser->AddDefinedText( TID_GAME_LACKMONEY , "" );
@@ -268,9 +265,7 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 
 		aLogItem.Gold = pUser->GetGold() + nCost;
 		aLogItem.Gold2 = pUser->GetGold();
-		//aLogItem.Action = "!";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "!" );
-		//aLogItem.ItemName = "SEED";
 		FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 		aLogItem.kLogItem.nQuantity = nCost;
 		g_DPSrvr.OnLogItem( aLogItem );
@@ -294,11 +289,8 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 	{	// Failure
 		if( pItemElem2 )								// If a commercial item was used...
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "PIERCING_PROTECTED" );
-//			aLogItem.RecvName = "PIERCING_PROTECTED";
-		//aLogItem.Action = "!";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "!" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemElem0, pItemElem0->m_nItemNum );
-		//aLogItem.RecvName = "PIERCING";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "PIERCING" );
 
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
@@ -315,11 +307,9 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 		pUser->UpdateItem( pItemElem0->m_dwObjId, UI_PIERCING_SIZE, pItemElem0->GetGeneralPiercingSize() + 1 );
 		pUser->AddDefinedText( TID_MMI_PIERCINGSUCCESS , "" );
 
-		//aLogItem.Action = "#";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "#" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemElem0, pItemElem0->m_nItemNum );
 	}
-	//aLogItem.Action = "!";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "!" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemElem1, pItemElem1->m_nItemNum );
 
@@ -328,7 +318,6 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 
 	if( dwId3 != NULL_ID )
 	{
-		//aLogItem.Action = "!";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "!" );
 		if( IsUsableItem( pItemElem2 ) )
 		{
@@ -348,7 +337,6 @@ int CItemUpgrade::GetSizeProb( FLItemElem* pItemElem )
 	// As a workaround... if IK3_SOCKETCARD is valid, suit...
 	if( pItemElem->IsPierceAble( IK3_SOCKETCARD ) )
 	{
-		//return m_vecSuitProb.size() >= pItemElem->GetGeneralPiercingSize() ? m_vecSuitProb[pItemElem->GetGeneralPiercingSize()] : 0;
 		std::map<int, int>::iterator it = m_mapSuitProb.find( pItemElem->GetGeneralPiercingSize()+1 );
 		if( it != m_mapSuitProb.end() )
 			return it->second;
@@ -357,7 +345,6 @@ int CItemUpgrade::GetSizeProb( FLItemElem* pItemElem )
 	// If IK3_SOCKETCARD is valid, suit...
 	if( pItemElem->IsPierceAble( IK3_SOCKETCARD3 ) )
 	{
-		//return m_vecSuitProb.size() >= pItemElem->GetGeneralPiercingSize() ? m_vecSuitProb[pItemElem->GetGeneralPiercingSize()] : 0;
 		std::map<int, int>::iterator it = m_mapBarunaSuitProb.find( pItemElem->GetGeneralPiercingSize()+1 );
 		if( it != m_mapBarunaSuitProb.end() )
 			return it->second;
@@ -367,7 +354,6 @@ int CItemUpgrade::GetSizeProb( FLItemElem* pItemElem )
 	// As a workaround... if IK3_SOCKETCARD2 is valid, weapon side...
 	if( pItemElem->IsPierceAble( IK3_SOCKETCARD2 ) )
 	{
-		//return m_vecWeaponProb.size() >= pItemElem->GetGeneralPiercingSize() ? m_vecWeaponProb[pItemElem->GetGeneralPiercingSize()] : 0;
 		std::map<int, int>::iterator it = m_mapWeaponProb.find( pItemElem->GetGeneralPiercingSize()+1 );
 		if( it != m_mapWeaponProb.end() )
 			return it->second;
@@ -452,8 +438,6 @@ void CItemUpgrade::OnPiercing( FLWSUser* pUser, DWORD dwItemId, DWORD dwSocketCa
 		return;
 
 	LogItemInfo aLogItem;
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "PIERCING";
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "PIERCING" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
@@ -461,10 +445,8 @@ void CItemUpgrade::OnPiercing( FLWSUser* pUser, DWORD dwItemId, DWORD dwSocketCa
 
 	if( pUser->Pierce( pItemElem0, pItemElem1->m_dwItemId ) )
 	{
-		//aLogItem.Action = "$";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "$" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemElem0, pItemElem0->m_nItemNum );
-		//aLogItem.Action = "!";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "!" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemElem1, pItemElem1->m_nItemNum );
 
@@ -562,9 +544,6 @@ void CItemUpgrade::OnPiercingRemove( FLWSUser* pUser, DWORD objId1, DWORD objId2
 			pUser->UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_PIERCING, MAKELONG( i, 0 ) );
 
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "$";
-			//aLogItem.SendName = pUser->GetName();
-			//aLogItem.RecvName = "PIERCING_REMOVE";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "$" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "PIERCING_REMOVE" );
@@ -751,14 +730,12 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 	//\tReturn if the item cannot be refined
 	if( !FLItemElem::IsDiceRefineryAble( pMainProp ) )
 	{
-		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
 	
 	//\tReturn if it is an Ultimate Weapon or not a normal protection scroll
 	if( pMainProp->dwReferStat1 == WEAPON_ULTIMATE || pProtScrProp->dwID != ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) )
 	{
-		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
 
@@ -774,7 +751,6 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 	//\tReturn when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= GetMaxGeneralEnchantSize() )
 	{
-		//pUser->AddDefinedText( TID_UPGRADE_MAXOVER );
 		return 3;
 	}
 	
@@ -806,9 +782,6 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 	}
 
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "N";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "UPGRADEITEM_SMELTSAFETY";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "N" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "UPGRADEITEM_SMELTSAFETY" );
@@ -830,13 +803,11 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 	if( (int)( xRandom( 10000 ) ) > nPercent )
 	{
 		// Output failure message
-		//pUser->AddDefinedText( TID_UPGRADE_FAIL );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
 		
-		//aLogItem.Action = "F";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "F" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
@@ -845,14 +816,12 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 	else
 	{
 		// Success
-		//pUser->AddDefinedText( TID_UPGRADE_SUCCEEFUL );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
 		
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_AO,  pItemMain->GetAbilityOption() + 1 );
-		//aLogItem.Action = "H";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "H" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
@@ -891,14 +860,12 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 	//\tReturn if the item cannot be refined
 	if( !FLItemElem::IsDiceRefineryAble( pMainProp ) )
 	{
-		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
 	
 	//\tReturn if it is an Ultimate Weapon or not a normal protection scroll
 	if( pMainProp->dwReferStat1 == WEAPON_ULTIMATE || (pProtScrProp->dwItemKind3 != IK3_BARUNA_PROTECTION && pProtScrProp->dwItemKind3 != IK3_BARUNA_PROTECTION_KEEP))
 	{
-		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
 
@@ -906,7 +873,6 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 	//\tReturn when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= GetMaxBarunaGeneralEnchantSize(pMainProp->dwItemKind1) )
 	{
-		//pUser->AddDefinedText( TID_UPGRADE_MAXOVER );
 		return 3;
 	}
 
@@ -939,7 +905,6 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 	if( dwRandomProb < barunaEnchant.dwSuccessProb + dwAddSuccessProb )		// Success
 	{
 		// Success
-		//pUser->AddDefinedText( TID_UPGRADE_SUCCEEFUL );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
@@ -960,7 +925,6 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 	else if( dwRandomProb < barunaEnchant.dwSuccessProb + barunaEnchant.dwFailProb )	// Failure
 	{
 		// Output failure message
-		//pUser->AddDefinedText( TID_UPGRADE_FAIL );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
@@ -973,7 +937,6 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 	else if( dwRandomProb < barunaEnchant.dwSuccessProb + barunaEnchant.dwFailProb + barunaEnchant.dwMinusProb)	// Decrease
 	{
 		// Output failure message
-		//pUser->AddDefinedText( TID_UPGRADE_FAIL );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
@@ -1042,19 +1005,16 @@ BYTE	CItemUpgrade::SmeltSafetyAccessory(FLWSUser* pUser, FLItemElem* pItemMain, 
 	// Is the material a moonstone?
 	if( pMaterialProp->dwID != ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) && pMaterialProp->dwID != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ) )
 	{
-		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
 	//\tReturn if it is not an accessory protection scroll
 	if( pProtScrProp->dwID != ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ) && pProtScrProp->dwID != ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ))
 	{
-		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
 	//\tReturn when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= _MAX_ENCHANT_LEVEL_ACCESSORY )	// 20
 	{
-		//pUser->AddDefinedText( TID_GAME_ACCESSORY_MAX_AAO );
 		return 3;
 	}
 
@@ -1069,15 +1029,12 @@ BYTE	CItemUpgrade::SmeltSafetyAccessory(FLWSUser* pUser, FLItemElem* pItemMain, 
 
 	// log
 	LogItemInfo aLogItem;
-	//aLogItem.SendName	= pUser->GetName();
-	//aLogItem.RecvName	= "UPGRADEITEM_SMELTSAFETY";
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "UPGRADEITEM_SMELTSAFETY" );
 	aLogItem.WorldId	= pUser->GetWorld()->GetID();
 	aLogItem.Gold	= pUser->GetGold();
 	aLogItem.Gold2	= pUser->GetGold();
 
-	//aLogItem.Action	= "N";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "N" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
@@ -1096,7 +1053,6 @@ BYTE	CItemUpgrade::SmeltSafetyAccessory(FLWSUser* pUser, FLItemElem* pItemMain, 
 		if( pUser->IsMode( TRANSPARENT_MODE ) == 0 )
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
 
-		//aLogItem.Action	= "L";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "L" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
@@ -1111,13 +1067,11 @@ BYTE	CItemUpgrade::SmeltSafetyAccessory(FLWSUser* pUser, FLItemElem* pItemMain, 
 
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_AO,  pItemMain->GetAbilityOption()+1 );
 
-		//aLogItem.Action		= "H";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "H" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
 		return 1;
 	}
-//	return 0;
 }
 
 BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMain, FLItemElem* pItemMaterial, FLItemElem* pItemProtScr )
@@ -1158,7 +1112,6 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 		// Is the material a Cosmostone?
 		if( pMaterialProp->dwID != ITEM_INDEX( 25580, II_GEN_MAT_COSMOSTONE ))
 		{
-			//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 			return 0;
 		}
 		//\tIs it a piercing protection scroll
@@ -1174,7 +1127,6 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 		// Is the material a moonstone?
 		if( pMaterialProp->dwID != ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) && pMaterialProp->dwID != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ) )
 		{
-			//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 			return 0;
 		}
 		//\tIs it a piercing protection scroll
@@ -1187,8 +1139,6 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 
 
 	LogItemInfo aLogItem;
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "PIERCING_SMELTSAFETY";
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "PIERCING_SMELTSAFETY" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
@@ -1197,7 +1147,6 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 
 	if( 0 < nCost )
 	{
-//		if( pUser->GetGold() < nCost )
 		if( pUser->CheckUserGold( nCost, false ) == false )
 		{
 			pUser->AddDefinedText( TID_GAME_LACKMONEY );
@@ -1208,9 +1157,7 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 
 		aLogItem.Gold = pUser->GetGold() + nCost;
 		aLogItem.Gold2 = pUser->GetGold();
-		//aLogItem.Action = "!";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "!" );
-		//aLogItem.ItemName = "SEED";
 		FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 		aLogItem.kLogItem.nQuantity = nCost;
 		g_DPSrvr.OnLogItem( aLogItem );
@@ -1222,7 +1169,6 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 	aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
 
 	// Delete the material and scroll.
-	//aLogItem.Action = "!";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "!" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
@@ -1236,12 +1182,10 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 
 	if( nPercent < (int)( xRandom( 10000 ) ) )
 	{	// Failure
-		//pUser->AddDefinedText( TID_MMI_PIERCINGFAIL );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		if( pUser->IsMode( TRANSPARENT_MODE ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 		
-		//aLogItem.Action = "!";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "!" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
@@ -1249,19 +1193,16 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 	}
 	else
 	{	// Success
-		//pUser->AddDefinedText( TID_MMI_PIERCINGSUCCESS );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		if( pUser->IsMode( TRANSPARENT_MODE ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_PIERCING_SIZE, pItemMain->GetGeneralPiercingSize() + 1 );
 
-		//aLogItem.Action = "#";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "#" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
 		return 1;
 	}
-//	return 0;
 }
 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
@@ -1288,7 +1229,6 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 	//\tIf not a costume
 	if( !pMainProp->IsCostumeEnhanceParts())
 	{
-		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
 
@@ -1309,7 +1249,6 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 	//\tReturn when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= GetMaxCostumeEnchantSize() )
 	{
-		//pUser->AddDefinedText( TID_UPGRADE_MAXOVER );
 		return 3;
 	}
 
@@ -1323,9 +1262,6 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 	int nPercent = GetCostumeEnchantProb( pItemMain->GetAbilityOption() );
 
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "N";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "UPGRADEITEM_SMELTSAFETY";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "N" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "UPGRADEITEM_SMELTSAFETY" );
@@ -1347,13 +1283,11 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 	if( (int)( xRandom( 10000 ) ) > nPercent )
 	{
 		// Output failure message
-		//pUser->AddDefinedText( TID_UPGRADE_FAIL );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
 		
-		//aLogItem.Action = "F";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "F" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
@@ -1362,7 +1296,6 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 	else
 	{
 		// Success
-		//pUser->AddDefinedText( TID_UPGRADE_SUCCEEFUL );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
@@ -1375,7 +1308,6 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_ULTIMATE_PIERCING_SIZE, pItemMain->GetAbilityOption() - 6 );
 #endif
 
-		//aLogItem.Action = "H";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "H" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
@@ -1419,8 +1351,6 @@ void	CItemUpgrade::RefineAccessory( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 
 	// log
 	LogItemInfo aLogItem;
-	//aLogItem.SendName	= pUser->GetName();
-	//aLogItem.RecvName	= "UPGRADEITEM";
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "UPGRADEITEM" );
 	aLogItem.WorldId	= pUser->GetWorld()->GetID();
@@ -1452,7 +1382,6 @@ void	CItemUpgrade::RefineAccessory( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_AO,  pItemMain->GetAbilityOption()+1 );
 
-		//aLogItem.Action		= "H";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "H" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 	}
@@ -1482,11 +1411,9 @@ void	CItemUpgrade::RefineAccessory( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 		}
 	}
 
-	//aLogItem.Action	= "N";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "N" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
-	//pUser->UpdateItem( (BYTE)pItemMaterial->m_dwObjId, UI_NUM, pItemMaterial->m_nItemNum - 1 );
 }
 
 void	CItemUpgrade::RefineCollector( FLWSUser* pUser, FLItemElem* pItemMain, FLItemElem* pItemMaterial )
@@ -1529,8 +1456,6 @@ void	CItemUpgrade::RefineCollector( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 
 	// log
 	LogItemInfo aLogItem;
-	//aLogItem.SendName	= pUser->GetName();
-	//aLogItem.RecvName	= "UPGRADEITEM";
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "UPGRADEITEM" );
 	aLogItem.WorldId	= pUser->GetWorld()->GetID();
@@ -1545,7 +1470,6 @@ void	CItemUpgrade::RefineCollector( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 		if( pUser->IsMode( TRANSPARENT_MODE ) == 0 )
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_AO,  pItemMain->GetAbilityOption()+1 );
-		//aLogItem.Action		= "H";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "H" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 	}
@@ -1559,7 +1483,6 @@ void	CItemUpgrade::RefineCollector( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "F" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 	}
-	//aLogItem.Action	= "N";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "N" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
 	pUser->UpdateItem( (BYTE)pItemMaterial->m_dwObjId, UI_NUM, pItemMaterial->m_nItemNum - 1 );
@@ -1638,9 +1561,6 @@ BYTE	CItemUpgrade::SmeltSafetyAttribute(FLWSUser* pUser, FLItemElem* pItemMain, 
 	}
 
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "N";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "UPGRADEITEM_SMELTSAFETY";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "N" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "UPGRADEITEM_SMELTSAFETY" );
@@ -1666,7 +1586,6 @@ BYTE	CItemUpgrade::SmeltSafetyAttribute(FLWSUser* pUser, FLItemElem* pItemMain, 
 		if( !pUser->IsMode( TRANSPARENT_MODE ) )
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
 
-		//aLogItem.Action = "J";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "J" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
@@ -1682,13 +1601,11 @@ BYTE	CItemUpgrade::SmeltSafetyAttribute(FLWSUser* pUser, FLItemElem* pItemMain, 
 
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_IR, dwValue );
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_RAO,  pItemMain->m_nResistAbilityOption + 1 );
-		//aLogItem.Action = "O";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "O" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
 		return 1;
 	}
-//	return 0;
 }
 
 void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLItemElem* pItemMaterial )
@@ -1780,8 +1697,6 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 	int nPercent = GetGeneralEnchantProb( *pAbilityOption );
 
 	LogItemInfo aLogItem;
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "UPGRADEITEM";
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "UPGRADEITEM" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
@@ -1821,31 +1736,9 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 
 #endif	
 
-// 	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ) ) )
-// 	{
-// 		if( *pAbilityOption < 7 )
-// 		{
-// 			nPercent	+= 1000;
-// 			pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ) );
 // 
-// 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ) );
-// 			if( pItemProp )
-// 				g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pItemProp );
-// 		}
-// 	}
 
-// 	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ) ) )
-// 	{
-// 		if( *pAbilityOption < 7 )
-// 		{
-// 			nPercent	+= 10000;
-// 			pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ) );
 // 
-// 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ) );
-// 			if( pItemProp )
-// 				g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pItemProp );
-// 		}				
-// 	}
 
 	// Get the probability from that item's attribute and normal level.
 	if( (int)( xRandom( 10000 ) ) > nPercent )
@@ -1886,12 +1779,10 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 			pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_AO,  pItemMain->GetAbilityOption()+1 );
 		else
 			pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_AO,  nEnchantAbsoluteOption );
-	//	aLogItem.Action = "H";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "H" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 	}
 
-	//aLogItem.Action = "N";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "N" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
 	// Delete material item - whether success or failure...
@@ -1952,7 +1843,6 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 	//\tIf not a costume
 	if( !pMainProp->IsCostumeEnhanceParts())
 	{
-		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return;
 	}
 
@@ -1965,8 +1855,6 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 	int nPercent = GetCostumeEnchantProb( *pAbilityOption );
 
 	LogItemInfo aLogItem;
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "UPGRADEITEM";
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "UPGRADEITEM" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
@@ -1982,42 +1870,14 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 	}
 
 	// Normal refine
-	//nPercent += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pItemMain, IK3_GENERAL_ENCHANT_RATE, true );
 	//
 	//// Normal + attribute refine
-	//nPercent += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pItemMain, IK3_GEN_ATT_ENCHANT_RATE, true );
 	//
-	//if( pMainProp->dwItemKind1 == IK1_WEAPON )
-	//{
 	//\t// Normal weapon refine
-	//	nPercent += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pItemMain, IK3_GENERAL_WEAPON_ENCHANT_RATE, true );
-	//}
 
-// 	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ) ) )
-// 	{
-// 		if( *pAbilityOption < 7 )
-// 		{
-// 			nPercent	+= 1000;
-// 			pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ) );
 // 
-// 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ) );
-// 			if( pItemProp )
-// 				g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pItemProp );
-// 		}
-// 	}
 
-// 	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ) ) )
-// 	{
-// 		if( *pAbilityOption < 7 )
-// 		{
-// 			nPercent	+= 10000;
-// 			pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ) );
 // 
-// 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ) );
-// 			if( pItemProp )
-// 				g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pItemProp );
-// 		}				
-// 	}
 
 	// Get the probability from that item's attribute and normal level.
 	if( (int)( xRandom( 10000 ) ) > nPercent )
@@ -2061,12 +1921,10 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 		if( pItemMain->GetAbilityOption() > 6 )
 			pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_ULTIMATE_PIERCING_SIZE, pItemMain->GetAbilityOption() - 6 );
 
-	//	aLogItem.Action = "H";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "H" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 	}
 
-	//aLogItem.Action = "N";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "N" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
 	// Delete material item - whether success or failure...
@@ -2151,8 +2009,6 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 	int nPercent = GetAttributeEnchantProb( *pAbilityOption );
 
 	LogItemInfo aLogItem;
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "UPGRADEITEM";
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "UPGRADEITEM" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
@@ -2179,18 +2035,7 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 		}
 	}
 
-// 	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ) ) )
-// 	{
-// 		if( *pAbilityOption < 7 )
-// 		{
-// 			nPercent	+= 10000;
-// 			pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ) );
 // 
-// 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ) );
-// 			if( pItemProp )
-// 				g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pItemProp );
-// 		}				
-// 	}
 
 	// Get the probability from that item's attribute and normal level.
 	if( (int)( xRandom( 10000 ) ) > nPercent )
@@ -2229,12 +2074,10 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_IR,  pItemMaterial->GetProp()->eItemType );
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_RAO,  pItemMain->m_nResistAbilityOption+1 );
-		//aLogItem.Action = "O";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "O" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 	}
 
-	//aLogItem.Action = "N";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "N" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
 	// Delete refining item - whether success or failure...
@@ -2295,18 +2138,14 @@ void CItemUpgrade::ChangeAttribute( FLWSUser* pUser, OBJID dwTargetItem, OBJID d
 
 		// Attribute refine change success log
 		LogItemInfo aLogItem;
-		//aLogItem.SendName = pUser->GetName();
-		//aLogItem.RecvName = "CHANGE_ATTRIBUTE_TARGET";
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "CHANGE_ATTRIBUTE_TARGET" );
 		aLogItem.WorldId = pUser->GetWorld()->GetID();
 		aLogItem.Gold = pUser->GetGold();
 		aLogItem.Gold2 = pUser->GetGold();
-		//aLogItem.Action = "O";
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "O" );
 		g_DPSrvr.OnLogItem( aLogItem, pTargetItemElem );
 		
-		//aLogItem.RecvName = "CHANGE_ATTRIBUTE_MATERIAL";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "CHANGE_ATTRIBUTE_MATERIAL" );
 		g_DPSrvr.OnLogItem( aLogItem, pUseItemElem );
 		pUser->RemoveItem( dwUseItem, 1 );	// Delete paid item
@@ -2673,9 +2512,6 @@ void CItemUpgrade::RemovePetVisItem( FLWSUser* pUser, int nPosition, BOOL bExpir
 void CItemUpgrade::PutPetVisItemLog( FLWSUser* pUser, const char* szAction, const char* szContext, FLItemElem* pItem, int nPosition )
 {	// Must be careful not to call this after the item has been removed
 	LogItemInfo	log;
-	//log.Action	=  szAction;
-	//log.SendName	= pUser->GetName();
-	//log.RecvName	= szContext;
 	FLStrcpy( log.Action, _countof( log.Action ), szAction );
 	FLStrcpy( log.SendName, _countof( log.SendName ), pUser->GetName() );
 	FLStrcpy( log.RecvName, _countof( log.RecvName ), szContext );

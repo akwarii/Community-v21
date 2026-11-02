@@ -14,9 +14,6 @@ public:
 	}
 
 	//void					Memset( const int c )
-	//{
-	//	::memset( m_arr, c, sizeof( m_arr ) );
-	//}
 
 	inline size_t			size() const
 	{
@@ -50,9 +47,6 @@ public:
 	}
 
 	//void					Memset( const int c )
-	//{
-	//	::memset( m_parr, c, sizeof( _Type ) * m_size );
-	//}
 
 	inline size_t			size() const
 	{
@@ -66,6 +60,4 @@ private:
 
 
 //void *		memset_s( void * dst, const int c, const size_t dst_size )
-//{
 //	RELEASE_ASSERT
-//}

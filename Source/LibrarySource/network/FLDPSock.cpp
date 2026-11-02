@@ -432,10 +432,6 @@ unsigned int	__stdcall IoWorkerThread( LPVOID lpvThreadParameter )
 	BOOL fOk;
 	long lIoWorker	= InterlockedIncrement( &pDPSock->m_lActiveIoWorker );
 
-//#pragma	warning( push )
-//#pragma warning( disable : 4127 )	// The conditional expression is constant.
-	//while( 1 )
-//#pragma	warning( pop )
 	for( ;; )
 	{
 		fOk = ::GetQueuedCompletionStatus( pDPSock->GetCompletionPort( lIoWorker - 1 ), &dwBytes, (PULONG_PTR)&hSocket, &lpov, INFINITE );
@@ -576,9 +572,7 @@ unsigned int	__stdcall IoWorkerThread( LPVOID lpvThreadParameter )
 				pClientSock->m_AccessLock.Leave();	// unlock
 			}
 		}
-//		Sleep( 0 );
 	}
-	//return( 0 );
 }
 
 unsigned int	__stdcall	EventWorkerThread( LPVOID lpvThreadParameter )

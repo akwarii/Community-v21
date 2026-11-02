@@ -92,7 +92,6 @@ BOOL IsNative( LPCTSTR lpszStr )
 	}
 	else if( g_xFlyffConfig->GetCodePage() == 950 ) // Hanja: Taiwan
 	{
-//		return IsDBCSLeadByte( *pwSrc );
 
 		if( ((BYTE)*lpszStr >= 0xCA && (BYTE)*lpszStr <= 0xFD) && ( (BYTE)*lpszStr+1 >= 0xA1 ) && ( (BYTE)*lpszStr+1 <= 0xFE) )
 		{
@@ -269,15 +268,12 @@ void PaintTexture( LPVOID pDestData, LPIMAGE pImage, CPoint pt, CSize sizeSurfac
 					{
 						const DWORD bitcount = pImage->nImgBit / 8;
 						UNREFERENCED_PARAMETER( bitcount );
-//						if( dwOffsetSrc >= pImage->dwSize )
 						if( pImage->dwSize != pImage->dwSizeBak )
 						{
 							
 							char szFile[2048] = { 0 };
 
 							FLSPrintf( szFile, _countof( szFile ), "D3DFMT_A4R4G4B4 ERROR IMGBIT_24\n Current = %d   Tex X = %d, Y = %d  [%d,%d]\n LINE = %d\n Size = %d", dwOffsetSrc, sizeTexture.cx, sizeTexture.cy, sizeSurface.cx, sizeSurface.cy, dwLine, pImage->dwSize );
-							//if( byData4 )
-							//	pDest[ dwOffsetDest ] = ( byData4 << 12 ) | ( byData3 << 8 ) | ( byData2 << 4 ) | byData1;
 							AfxMessageBox(szFile, MB_OKCANCEL);
 
 //							dwOffsetSrc = si
@@ -305,8 +301,6 @@ void PaintTexture( LPVOID pDestData, LPIMAGE pImage, CPoint pt, CSize sizeSurfac
 					{
 						if( dwOffsetSrc >= (DWORD)( (sizeTexture.cx * sizeTexture.cy * 4) ) )
 						{
-							//if( byData4 )
-							//	pDest[ dwOffsetDest ] = ( byData4 << 12 ) | ( byData3 << 8 ) | ( byData2 << 4 ) | byData1;
 							AfxMessageBox(" D3DFMT_A4R4G4B4 ERROR IMGBIT_32", MB_OK );
 							break;
 						}
@@ -340,8 +334,6 @@ void PaintTexture( LPVOID pDestData, LPIMAGE pImage, CPoint pt, CSize sizeSurfac
 					{
 						if( dwOffsetSrc >= (DWORD)( (sizeTexture.cx * sizeTexture.cy * 2 ) ) )
 						{
-							//if( byData4 )
-							//	pDest[ dwOffsetDest ] = ( byData4 << 12 ) | ( byData3 << 8 ) | ( byData2 << 4 ) | byData1;
 							AfxMessageBox(" D3DFMT_A8R8G8B8 ERROR IMGBIT_24", MB_OK );
 							break;
 						}
@@ -407,7 +399,6 @@ void AdjustSize( SIZE* pSize )
 		}
 		dwTemp >>= 1;
 	}
-	//return size;
 }
 BOOL LoadImage( LPCTSTR lpszFileName, LPIMAGE lpImage ) //LPBYTE* lppData, SIZE* pSize, int* pnImgBit )
 {

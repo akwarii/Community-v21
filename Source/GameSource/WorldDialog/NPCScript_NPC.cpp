@@ -5,7 +5,6 @@
 void CNpcScript::dudk_drian_0()
 {
 	Speak( NpcId(), 44 );				
-	//SetScriptTimer( 15 );		
 }
 void CNpcScript::dudk_drian_1()
 {
@@ -105,7 +104,6 @@ void CNpcScript::dudk_drian_11()
 void CNpcScript::dudk_kazen_0()
 {
 	Speak( NpcId(), 53 );
-	//SetScriptTimer( 15 );
 }
 void CNpcScript::dudk_kazen_1()
 {
@@ -154,7 +152,6 @@ void CNpcScript::dudk_kazen_10()
 void CNpcScript::dudk_nevil_0()
 {
 	Speak( NpcId(), 58 );
-	//SetScriptTimer( 15 );
 }
 void CNpcScript::dudk_nevil_1()
 {
@@ -200,7 +197,6 @@ void CNpcScript::dudk_nevil_10()
 void CNpcScript::kepe_ciel_0()
 {
 	Speak( NpcId(), 62 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::kepe_ciel_1()
@@ -227,7 +223,6 @@ void CNpcScript::kepe_ciel_10()
 void CNpcScript::kepe_heron_0()
 {
 	Speak( NpcId(), 66 );
-	//SetScriptTimer( 15 );
 }
 void CNpcScript::kepe_heron_1()
 {
@@ -235,7 +230,6 @@ void CNpcScript::kepe_heron_1()
 }
 void CNpcScript::kepe_heron_2()
 {
-	//AddKey( "Forgiveness of sins" );
 	AddKey( 9 );
 	AddKey( 10 );
 	AddKey( 13 );
@@ -281,7 +275,6 @@ void CNpcScript::kepe_heron_10()
 void CNpcScript::kepe_rocbin_0()
 {
 	Speak( NpcId(), 72 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::kepe_rocbin_1()
@@ -307,7 +300,6 @@ void CNpcScript::kepe_rocbin_10()
 void CNpcScript::kepe_shun_0()
 {
 	Speak( NpcId(), 76 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::kepe_shun_1()
@@ -333,7 +325,6 @@ void CNpcScript::kepe_shun_10()
 void CNpcScript::kepe_yuna_0()
 {
 	Speak( NpcId(), 80 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::kepe_yuna_1()
@@ -369,7 +360,6 @@ void CNpcScript::kepe_yuna_10()
 void CNpcScript::mada_achaben_0()
 {
 	Speak( NpcId(), 83 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_achaben_1()
@@ -433,7 +423,6 @@ void CNpcScript::mada_achaben_10()
 void CNpcScript::mada_almani_0()
 {
 	Speak( NpcId(), 88 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_almani_1()
@@ -520,7 +509,6 @@ void CNpcScript::mada_almani_10()
 void CNpcScript::mada_amadolka_0()
 {
 	Speak( NpcId(), 106 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_amadolka_1()
@@ -577,7 +565,6 @@ void CNpcScript::mada_amadolka_10()
 void CNpcScript::mada_andre_0()
 {
 	Speak( NpcId(), 111 );
-	//SetScriptTimer( 15 );
 }
 void CNpcScript::mada_andre_1()
 {
@@ -628,7 +615,6 @@ void CNpcScript::mada_andre_10()
 void CNpcScript::mada_bernard_0()
 {
 	Speak( NpcId(), 58 );
-	//SetScriptTimer( 15 );
 }
 void CNpcScript::mada_bernard_1()
 {
@@ -686,17 +672,7 @@ void CNpcScript::mada_bernard_10()
 void CNpcScript::mada_bernard_16()
 {
 	Say( 120 );
-	//if( GetEmptyInventoryNum( II_SYS_SYS_QUE_DRIANCARGO ) < 1)
-	//{
-	//	PrintSystemMessage(TID_GAME_LACKSPACE);
-	//	Exit();
-	//}
 	//
-	//else
-	//{
-	//	CreateItem( II_SYS_SYS_QUE_DRIANCARGO, 1 );
-	//}
-	//Exit();
 }
 //Script End
 //Script Information----------------------------------------------------------------//
@@ -712,7 +688,6 @@ void CNpcScript::mada_bernard_16()
 void CNpcScript::mada_bolpor_0()
 {
 	Speak( NpcId(), 121 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_bolpor_1()
@@ -776,7 +751,6 @@ void CNpcScript::mada_bolpor_10()
 void CNpcScript::mada_boneper_0()
 {
 	Speak( NpcId(), 126 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_boneper_1()
@@ -850,7 +824,6 @@ void CNpcScript::mada_boneper_10()
 void CNpcScript::mada_capafe_0()
 {
 	Speak( NpcId(), 130 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_capafe_1()
@@ -913,7 +886,6 @@ void CNpcScript::mada_capafe_10()
 void CNpcScript::mada_cell_0()
 {
 	Speak( NpcId(), 134 );
-	//SetScriptTimer( 15 );
 }
 void CNpcScript::mada_cell_1()
 {
@@ -963,7 +935,6 @@ void CNpcScript::mada_cell_17()
 	Say( 139 );
 	Say( 140 );
 	RemoveKey( 17 );
-	//LaunchQuest();
 }
 
 //Script End
@@ -980,7 +951,6 @@ void CNpcScript::mada_cell_17()
 void CNpcScript::mada_chenbing_0()
 {
 	Speak( NpcId(), 141 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_chenbing_1()
@@ -1121,7 +1091,6 @@ void CNpcScript::mada_cloneeshylop_10()
 void CNpcScript::mada_colar_0()
 {
 	Speak( NpcId(), 151 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_colar_1()
@@ -1191,7 +1160,6 @@ void CNpcScript::mada_colar_10()
 void CNpcScript::mada_condram_0()
 {
 	Speak( NpcId(), 155 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_condram_1()
@@ -1256,7 +1224,6 @@ void CNpcScript::mada_condram_10()
 void CNpcScript::mada_corel_0()
 {
 	Speak( NpcId(), 159 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_corel_1()
@@ -1333,7 +1300,6 @@ void CNpcScript::mada_corel_10()
 void CNpcScript::mada_cylor_0()
 {
 	Speak( NpcId(), 163 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_cylor_1()
@@ -1407,7 +1373,6 @@ void CNpcScript::mada_cylor_10()
 void CNpcScript::mada_drest_0()
 {
 	Speak( NpcId(), 167 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_drest_1()
@@ -1474,7 +1439,6 @@ void CNpcScript::mada_drest_10()
 void CNpcScript::mada_eliff_0()
 {
 	Speak( NpcId(), 171 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_eliff_1()
@@ -1553,7 +1517,6 @@ void CNpcScript::mada_eliff_10()
 void CNpcScript::mada_ellend_0()
 {
 	Speak( NpcId(), 176 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_ellend_1()
@@ -1628,7 +1591,6 @@ void CNpcScript::mada_ellend_10()
 void CNpcScript::mada_eshylop_0()
 {
 	Speak( NpcId(), 180 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_eshylop_1()
@@ -1760,7 +1722,6 @@ void CNpcScript::mada_eshylop_10()
 void CNpcScript::mada_fera_0()
 {
 	Speak( NpcId(), 190 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_fera_1()
@@ -1815,7 +1776,6 @@ void CNpcScript::mada_fera_10()
 void CNpcScript::mada_furan_0()
 {
 	Speak( NpcId(), 194 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_furan_1()
@@ -1882,7 +1842,6 @@ void CNpcScript::mada_furan_10()
 void CNpcScript::mada_guildcombatshop_0()
 {
 	Speak( NpcId(), 198 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_guildcombatshop_1()
@@ -1951,7 +1910,6 @@ void CNpcScript::mada_guildcombatshop_10()
 void CNpcScript::mada_hachal_0()
 {
 	Speak( NpcId(), 202 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_hachal_1()
@@ -2016,7 +1974,6 @@ void CNpcScript::mada_hachal_10()
 void CNpcScript::mada_haven_0()
 {
 	Speak(NpcId(), 848 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_haven_1()
@@ -2081,7 +2038,6 @@ void CNpcScript::mada_haven_10()
 void CNpcScript::mada_heedan_0()
 {
 	Speak( NpcId(), 239 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_heedan_1()
@@ -2148,7 +2104,6 @@ void CNpcScript::mada_heedan_10()
 void CNpcScript::mada_heingard_0()
 {
 	Speak( NpcId(), 243 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_heingard_1()
@@ -2235,7 +2190,6 @@ void CNpcScript::mada_heingard_10()
 void CNpcScript::mada_hent_0()
 {
 	Speak( NpcId(), 248 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_hent_1()
@@ -2285,7 +2239,6 @@ void CNpcScript::mada_hent_5()
 void CNpcScript::mada_hent_6()
 {
 	//Retranslated(20060104)
-	//Say( "Unfortunately, I have run out of the Blinkwings I had, gentlemen. Instead, I extended the time. Buy Blinkwings to use them, dismissed!" );
 	if( GetQuestState(QUEST_VOCACR_BFTRN) == QS_BEGIN )
 	{
 		Replace( WI_WORLD_MADRIGAL, 7161, 100, 3264 );
@@ -2329,7 +2282,6 @@ void CNpcScript::mada_hent_10()
 void CNpcScript::mada_homeit_0()
 {
 	Speak( NpcId(), 253 );
-	//SetScriptTimer( 12 );
 }
 
 void CNpcScript::mada_homeit_1()
@@ -2398,7 +2350,6 @@ void CNpcScript::mada_homeit_10()
 void CNpcScript::mada_horison_0()
 {
 	Speak( NpcId(), 258 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_horison_1()
@@ -2473,7 +2424,6 @@ void CNpcScript::mada_horison_10()
 void CNpcScript::mada_jeperdy_0()
 {
 	Speak( NpcId(), 262 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_jeperdy_1()
@@ -2539,7 +2489,6 @@ void CNpcScript::mada_jeperdy_10()
 void CNpcScript::mada_jinitte_0()
 {
 	Speak( NpcId(), 266 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_jinitte_1()
@@ -2603,7 +2552,6 @@ void CNpcScript::mada_jinitte_10()
 void CNpcScript::mada_kablloc_0()
 {
 	Speak( NpcId(), 269 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_kablloc_1()
@@ -2668,7 +2616,6 @@ void CNpcScript::mada_kablloc_10()
 void CNpcScript::mada_kailreard_0()
 {
 	Speak( NpcId(), 271 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_kailreard_1()
@@ -2753,7 +2700,6 @@ void CNpcScript::mada_kailreard_10()
 void CNpcScript::mada_karanduru_0()
 {
 	Speak( NpcId(), 275 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_karanduru_1()
@@ -2830,7 +2776,6 @@ void CNpcScript::mada_karanduru_10()
 void CNpcScript::mada_krinton_0()
 {
 	Speak( NpcId(), 279 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_krinton_1()
@@ -2899,7 +2844,6 @@ void CNpcScript::mada_krinton_10()
 void CNpcScript::mada_laloa_0()
 {
 	Speak( NpcId(), 283 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_laloa_1()
@@ -2965,7 +2909,6 @@ void CNpcScript::mada_laloa_10()
 void CNpcScript::mada_liekyen_0()
 {
 	Speak( NpcId(), 287 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_liekyen_1()
@@ -3033,7 +2976,6 @@ void CNpcScript::mada_liekyen_10()
 void CNpcScript::mada_lobiet_0()
 {
 	Speak( NpcId(), 292 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_lobiet_1()
@@ -3099,7 +3041,6 @@ void CNpcScript::mada_lobiet_10()
 void CNpcScript::mada_lodelight_0()
 {
 	Speak( NpcId(), 296 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_lodelight_1()
@@ -3169,7 +3110,6 @@ void CNpcScript::mada_lodelight_10()
 void CNpcScript::mada_lodelight2_0()
 {
 	Speak( NpcId(), 296 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_lodelight2_1()
@@ -3241,7 +3181,6 @@ void CNpcScript::mada_lodelight2_10()
 void CNpcScript::mada_lorein_0()
 {
 	Speak( NpcId(), 303 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_lorein_1()
@@ -3321,7 +3260,6 @@ void CNpcScript::mada_lorein_10()
 void CNpcScript::mada_lurif_0()
 {
 	Speak( NpcId(), 307 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_lurif_1()
@@ -3381,7 +3319,6 @@ void CNpcScript::mada_lurif_10()
 void CNpcScript::mada_nein_0()
 {
 	Speak( NpcId(), 311 );
-	//SetScriptTimer( 15 );
 }
 void CNpcScript::mada_nein_1()
 {
@@ -3440,7 +3377,6 @@ void CNpcScript::mada_nein_10()
 void CNpcScript::mada_ollien_0()
 {
 	Speak( NpcId(), 316 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_ollien_1()
@@ -3452,7 +3388,6 @@ void CNpcScript::mada_ollien_2()
 {
 	AddKey( 9 );
 	AddKey( 10 );
-	//AddKey( "Stat reset" );		
 }
 
 void CNpcScript::mada_ollien_3()
@@ -3510,7 +3445,6 @@ void CNpcScript::mada_ollien_10()
 void CNpcScript::mada_pereb_0()
 {
 	Speak( NpcId(), 321 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_pereb_1()
@@ -3575,7 +3509,6 @@ void CNpcScript::mada_pereb_10()
 void CNpcScript::mada_phacham_0()
 {
 	Speak( NpcId(), 325 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_phacham_1()
@@ -3641,7 +3574,6 @@ void CNpcScript::mada_phacham_10()
 void CNpcScript::mada_pyre_0()
 {
 	Speak( NpcId(), 330 );
-	//SetScriptTimer( 15 );
 }
 void CNpcScript::mada_pyre_1()
 {
@@ -3700,7 +3632,6 @@ void CNpcScript::mada_pyre_10()
 void CNpcScript::mada_rankashu_0()
 {
 	Speak( NpcId(), 335 );
-	//SetScriptTimer( 15 );
 }
 void CNpcScript::mada_rankashu_1()
 {
@@ -3794,7 +3725,6 @@ void CNpcScript::mada_rankashu_39()
 void CNpcScript::mada_remine_0()
 {
 	Speak( NpcId(), 344 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_remine_1()
@@ -3858,7 +3788,6 @@ void CNpcScript::mada_remine_10()
 void CNpcScript::mada_ride_0()
 {
 	Speak( NpcId(), 349 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_ride_1()
@@ -3933,7 +3862,6 @@ void CNpcScript::mada_ride_10()
 void CNpcScript::mada_romvoette_0()
 {
 	Speak( NpcId(), 353 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_romvoette_1()
@@ -4006,7 +3934,6 @@ void CNpcScript::mada_romvoette_10()
 void CNpcScript::mada_roocky_0()
 {
 	Speak( NpcId(), 357 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_roocky_1()
@@ -4072,7 +3999,6 @@ void CNpcScript::mada_roocky_10()
 void CNpcScript::mada_rupim_0()
 {
 	Speak( NpcId(), 362 );
-	//SetScriptTimer( 12 );
 }
 
 void CNpcScript::mada_rupim_1()
@@ -4141,7 +4067,6 @@ void CNpcScript::mada_rupim_10()
 void CNpcScript::mada_sencyrit_0()
 {
 	Speak( NpcId(), 366 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_sencyrit_1()
@@ -4214,7 +4139,6 @@ void CNpcScript::mada_sencyrit_10()
 void CNpcScript::mada_shyniff_0()
 {
 	Speak( NpcId(), 370 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_shyniff_1()
@@ -4287,7 +4211,6 @@ void CNpcScript::mada_shyniff_10()
 void CNpcScript::mada_stima_0()
 {
 	Speak( NpcId(), 374 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_stima_1()
@@ -4353,7 +4276,6 @@ void CNpcScript::mada_stima_10()
 void CNpcScript::mada_tailer_0()
 {
 	Speak( NpcId(), 379 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_tailer_1()
@@ -4432,7 +4354,6 @@ void CNpcScript::mada_tailer_10()
 void CNpcScript::mada_tandy_0()
 {
 	Speak( NpcId(), 853 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_tandy_1()
@@ -4495,7 +4416,6 @@ void CNpcScript::mada_tandy_10()
 void CNpcScript::mada_wendien_0()
 {
 	Speak( NpcId(), 389 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_wendien_1()
@@ -4568,7 +4488,6 @@ void CNpcScript::mada_wendien_10()
 void CNpcScript::mafl_andy_0()
 {
 	Speak( NpcId(), 393 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_andy_1()
@@ -4633,7 +4552,6 @@ void CNpcScript::mafl_andy_10()
 void CNpcScript::mafl_aramy_0()
 {
 	Speak( NpcId(), 397 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_aramy_1()
@@ -4698,7 +4616,6 @@ void CNpcScript::mafl_aramy_10()
 void CNpcScript::mafl_ata_0()
 {
 	Speak( NpcId(), 401 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ata_1()
@@ -4763,7 +4680,6 @@ void CNpcScript::mafl_ata_10()
 void CNpcScript::mafl_atto_0()
 {
 	Speak( NpcId(), 405 );	
-	//SetScriptTimer( 10 );
 }
 
 void CNpcScript::mafl_atto_1()
@@ -4828,7 +4744,6 @@ void CNpcScript::mafl_atto_10()
 void CNpcScript::mafl_boboko_0()
 {
 	Speak( NpcId(), 409 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_boboko_1()
@@ -4892,7 +4807,6 @@ void CNpcScript::mafl_boboko_10()
 void CNpcScript::mafl_boboku_0()
 {
 	Speak( NpcId(), 414 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_boboku_1()
@@ -4956,7 +4870,6 @@ void CNpcScript::mafl_boboku_10()
 void CNpcScript::mafl_buruto_0()
 {
 	Speak( NpcId(), 419 );	
-	//SetScriptTimer( 13 );
 }
 
 void CNpcScript::mafl_buruto_1()
@@ -5021,7 +4934,6 @@ void CNpcScript::mafl_buruto_10()
 void CNpcScript::mafl_chichi_0()
 {
 	Speak( NpcId(), 423 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_chichi_1()
@@ -5086,7 +4998,6 @@ void CNpcScript::mafl_chichi_10()
 void CNpcScript::mafl_chorus1_0()
 {
 	Speak( NpcId(), 427 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_chorus1_1()
@@ -5145,7 +5056,6 @@ void CNpcScript::mafl_chorus1_10()
 void CNpcScript::mafl_chorus2_0()
 {
 	Speak( NpcId(), 430 );	
-	//SetScriptTimer( 17 );
 }
 
 void CNpcScript::mafl_chorus2_1()
@@ -5204,7 +5114,6 @@ void CNpcScript::mafl_chorus2_10()
 void CNpcScript::mafl_chorus3_0()
 {
 	Speak( NpcId(), 432 );	
-	//SetScriptTimer( 19 );
 }
 
 void CNpcScript::mafl_chorus3_1()
@@ -5263,7 +5172,6 @@ void CNpcScript::mafl_chorus3_10()
 void CNpcScript::mafl_chorus4_0()
 {
 	Speak( NpcId(), 434 );	
-	//SetScriptTimer( 21 );
 }
 
 void CNpcScript::mafl_chorus4_1()
@@ -5322,7 +5230,6 @@ void CNpcScript::mafl_chorus4_10()
 void CNpcScript::mafl_clamb_0()
 {
 	Speak( NpcId(), 436 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_clamb_1()
@@ -5387,7 +5294,6 @@ void CNpcScript::mafl_clamb_10()
 void CNpcScript::mafl_cuarine_0()
 {
 	Speak( NpcId(), 440 );	
-	//SetScriptTimer( 12 );
 }
 
 void CNpcScript::mafl_cuarine_1()
@@ -5452,7 +5358,6 @@ void CNpcScript::mafl_cuarine_10()
 void CNpcScript::mafl_cuzrill_0()
 {
 	Speak( NpcId(), 444 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_cuzrill_1()
@@ -5517,7 +5422,6 @@ void CNpcScript::mafl_cuzrill_10()
 void CNpcScript::mafl_dior_0()
 {
 	Speak( NpcId(), 448 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_dior_1()
@@ -5604,7 +5508,6 @@ void CNpcScript::mafl_dior_10()
 void CNpcScript::mafl_domek_0()
 {
 	Speak( NpcId(), 466 );	
-	//SetScriptTimer( 12 );
 }
 
 void CNpcScript::mafl_domek_1()
@@ -5669,7 +5572,6 @@ void CNpcScript::mafl_domek_10()
 void CNpcScript::mafl_donaris_0()
 {
 	Speak( NpcId(), 470 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_donaris_1()
@@ -5738,7 +5640,6 @@ void CNpcScript::mafl_donaris_10()
 void CNpcScript::mafl_drestly_0()
 {
 	Speak( NpcId(), 474 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_drestly_1()
@@ -5803,7 +5704,6 @@ void CNpcScript::mafl_drestly_10()
 void CNpcScript::mafl_elic_0()
 {
 	Speak( NpcId(), 478 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_elic_1()
@@ -5884,7 +5784,6 @@ void CNpcScript::mafl_elic_10()
 void CNpcScript::mafl_eoners_0()
 {
 	Speak( NpcId(), 482 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_eoners_1()
@@ -5950,7 +5849,6 @@ void CNpcScript::mafl_eoners_10()
 void CNpcScript::mafl_flamayor_0()
 {
 	Speak( NpcId(), 486 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_flamayor_1()
@@ -6019,7 +5917,6 @@ void CNpcScript::mafl_flamayor_10()
 void CNpcScript::mafl_flraness_0()
 {
 	Speak( NpcId(), 490 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_flraness_1()
@@ -6072,7 +5969,6 @@ void CNpcScript::mafl_flraness_10()
 void CNpcScript::mafl_furan_0()
 {
 	Speak( NpcId(), 194 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_furan_1()
@@ -6139,7 +6035,6 @@ void CNpcScript::mafl_furan_10()
 void CNpcScript::mafl_gergantes_0()
 {
 	Speak( NpcId(), 493 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_gergantes_1()
@@ -6207,7 +6102,6 @@ void CNpcScript::mafl_gergantes_10()
 void CNpcScript::mafl_ghalade_0()
 {
 	Speak( NpcId(), 497 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ghalade_1()
@@ -6273,7 +6167,6 @@ void CNpcScript::mafl_ghalade_10()
 void CNpcScript::mafl_goripeg_0()
 {
 	Speak( NpcId(), 501 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_goripeg_1()
@@ -6338,7 +6231,6 @@ void CNpcScript::mafl_goripeg_10()
 void CNpcScript::mafl_gornus_0()
 {
 	Speak( NpcId(), 505 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_gornus_1()
@@ -6460,7 +6352,6 @@ void CNpcScript::mafl_gornus_10()
 void CNpcScript::mafl_guabrill_0()
 {
 	Speak( NpcId(), 514 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_guabrill_1()
@@ -6525,7 +6416,6 @@ void CNpcScript::mafl_guabrill_10()
 void CNpcScript::mafl_guildwarser_0()
 {
 	Speak( NpcId(), 518 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_guildwarser_1()
@@ -6594,7 +6484,6 @@ void CNpcScript::mafl_guildwarser_10()
 void CNpcScript::mafl_hastan_0()
 {
 	Speak( NpcId(), 522 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_hastan_1()
@@ -6659,7 +6548,6 @@ void CNpcScript::mafl_hastan_10()
 void CNpcScript::mafl_himadel_0()
 {
 	Speak( NpcId(), 505 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_himadel_1()
@@ -6780,7 +6668,6 @@ void CNpcScript::mafl_himadel_10()
 void CNpcScript::mafl_hormes_0()
 {
 	Speak( NpcId(), 527 );	
-	//SetScriptTimer( 12 );
 }
 
 void CNpcScript::mafl_hormes_1()
@@ -6845,7 +6732,6 @@ void CNpcScript::mafl_hormes_10()
 void CNpcScript::mafl_hyuit_0()
 {
 	Speak( NpcId(), 531 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_hyuit_1()
@@ -6920,19 +6806,12 @@ void CNpcScript::mafl_hyuit_10()
 void CNpcScript::mafl_is_0()
 {
 	Speak( NpcId(), 535 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_is_1()
 {
 	PlaySound( 536 + Random( 3 ) );
 
-	//switch( Random( 3 ) )
-	//{
-	//case 0:	PlaySound( 536 ); break;
-	//case 1:	PlaySound( 537 ); break;
-	//case 2:	PlaySound( 538 ); break;
-	//}
 
 	LaunchQuest();
 }
@@ -7006,11 +6885,6 @@ void CNpcScript::mafl_is_43()
 void CNpcScript::mafl_is_10()
 {
 	PlaySound( 552 + Random( 2 ) );
-	//switch( Random( 2 ) )
-	//{
-	//case 0:	PlaySound( 552 ); break;
-	//case 1:	PlaySound( 553 ); break;
-	//}
 	Speak( NpcId(), 554 );
 	Exit();
 }
@@ -7029,18 +6903,11 @@ void CNpcScript::mafl_is_10()
 void CNpcScript::mafl_hairshop_0()
 {
 	Speak( NpcId(), 535 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_hairshop_1()
 {
 	PlaySound( 555 + Random( 3 ) );
-	//switch( Random( 3 ) )
-	//{
-	//case 0:	PlaySound( 555 ); break;
-	//case 1:	PlaySound( 556 ); break;
-	//case 2:	PlaySound( 557 ); break;
-	//}
 
 	LaunchQuest();
 }
@@ -7094,11 +6961,6 @@ void CNpcScript::mafl_hairshop_9()
 void CNpcScript::mafl_hairshop_10()
 {
 	PlaySound( 559 + Random( 2 ) );
-	//switch( Random( 2 ) )
-	//{
-	//case 0:	PlaySound( 559 ); break;
-	//case 1:	PlaySound( 560 ); break;
-	//}
 	Speak( NpcId(), 554 );
 	Exit();
 }
@@ -7117,18 +6979,11 @@ void CNpcScript::mafl_hairshop_10()
 void CNpcScript::mafl_ismeralda_0()
 {
 	Speak( NpcId(), 535 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ismeralda_1()
 {
 	PlaySound( 561 + Random( 3 ) );
-	//switch( Random( 3 ) )
-	//{
-	//case 0:	PlaySound( 561 ); break;
-	//case 1:	PlaySound( 562 ); break;
-	//case 2:	PlaySound( 563 ); break;
-	//}
 
 	LaunchQuest();
 }
@@ -7202,11 +7057,6 @@ void CNpcScript::mafl_ismeralda_43()
 void CNpcScript::mafl_ismeralda_10()
 {
 	PlaySound( 565 + Random( 2 ) );
-	//switch( Random( 2 ) )
-	//{
-	//case 0:	PlaySound( 565 ); break;
-	//case 1:	PlaySound( 566 ); break;
-	//}
 	Speak( NpcId(), 554 );
 	Exit();
 }
@@ -7225,18 +7075,11 @@ void CNpcScript::mafl_ismeralda_10()
 void CNpcScript::mafl_ispim_0()
 {
 	Speak( NpcId(), 535 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ispim_1()
 {
 	PlaySound( 567 + Random( 3 ) );
-	//switch( Random( 3 ) )
-	//{
-	//case 0:	PlaySound( 567 ); break;
-	//case 1:	PlaySound( 568 ); break;
-	//case 2:	PlaySound( 569 ); break;
-	//}
 
 	LaunchQuest();
 }
@@ -7310,11 +7153,6 @@ void CNpcScript::mafl_ispim_43()
 void CNpcScript::mafl_ispim_10()
 {
 	PlaySound( 571 + Random( 2 ) );
-	//switch( Random( 2 ) )
-	//{
-	//case 0:	PlaySound( 571 ); break;
-	//case 1:	PlaySound( 572 ); break;
-	//}
 	Speak( NpcId(), 554 );
 	Exit();
 }
@@ -7333,18 +7171,11 @@ void CNpcScript::mafl_ispim_10()
 void CNpcScript::mafl_isruel_0()
 {
 	Speak( NpcId(), 535 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_isruel_1()
 {
 	PlaySound( 573 + Random( 3 ) );
-	//switch( Random( 3 ) )
-	//{
-	//case 0:	PlaySound( 573 ); break;
-	//case 1:	PlaySound( 574 ); break;
-	//case 2:	PlaySound( 575 ); break;
-	//}
 
 	LaunchQuest();
 }
@@ -7418,11 +7249,6 @@ void CNpcScript::mafl_isruel_43()
 void CNpcScript::mafl_isruel_10()
 {
 	PlaySound( 577 + Random( 2 ) );
-	//switch( Random( 2 ) )
-	//{
-	//case 0:	PlaySound( 577 ); break;
-	//case 1:	PlaySound( 578 ); break;
-	//}
 	Speak( NpcId(), 554 );
 	Exit();
 }
@@ -7441,7 +7267,6 @@ void CNpcScript::mafl_isruel_10()
 void CNpcScript::mafl_jeff_0()
 {
 	Speak( NpcId(), 579 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_jeff_1()
@@ -7505,7 +7330,6 @@ void CNpcScript::mafl_jeff_10()
 void CNpcScript::mafl_juglin_0()
 {
 	Speak( NpcId(), 584 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_juglin_1()
@@ -7570,7 +7394,6 @@ void CNpcScript::mafl_juglin_10()
 void CNpcScript::mafl_juria_0()
 {
 	Speak( NpcId(), 588 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_juria_1()
@@ -7581,7 +7404,6 @@ void CNpcScript::mafl_juria_1()
 void CNpcScript::mafl_juria_2()
 {
 	AddKey( 9 );
-	//AddKey( 37 );
 	AddKey( 10 );		
 }
 
@@ -7640,7 +7462,6 @@ void CNpcScript::mafl_juria_10()
 void CNpcScript::mafl_kanane_0()
 {
 	Speak( NpcId(), 505 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_kanane_1()
@@ -7716,7 +7537,6 @@ void CNpcScript::mafl_kanane_3()
 
 void CNpcScript::mafl_kanane_4()
 {
-	//Say( "" );
 }
 
 void CNpcScript::mafl_kanane_5()
@@ -7763,7 +7583,6 @@ void CNpcScript::mafl_kanane_10()
 void CNpcScript::mafl_kidmen_0()
 {
 	Speak( NpcId(), 592 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_kidmen_1()
@@ -7842,7 +7661,6 @@ void CNpcScript::mafl_kidmen_10()
 void CNpcScript::mafl_kimel_0()
 {
 	Speak( NpcId(), 596 );
-	//SetScriptTimer( 12 );
 }
 
 void CNpcScript::mafl_kimel_1()
@@ -7911,7 +7729,6 @@ void CNpcScript::mafl_kimel_10()
 void CNpcScript::mafl_kurumin_0()
 {
 	Speak( NpcId(), 601 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_kurumin_1()
@@ -7976,7 +7793,6 @@ void CNpcScript::mafl_kurumin_10()
 void CNpcScript::mafl_langdrong_0()
 {
 	Speak( NpcId(), 604 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_langdrong_1()
@@ -8041,7 +7857,6 @@ void CNpcScript::mafl_langdrong_10()
 void CNpcScript::mafl_lodelight_0()
 {
 	Speak( NpcId(), 296 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_lodelight_1()
@@ -8111,7 +7926,6 @@ void CNpcScript::mafl_lodelight_10()
 void CNpcScript::mafl_losha_0()
 {
 	Speak( NpcId(), 609 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_losha_1()
@@ -8175,7 +7989,6 @@ void CNpcScript::mafl_losha_10()
 void CNpcScript::mafl_loyah_0()
 {
 	Speak( NpcId(), 614 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_loyah_1()
@@ -8240,7 +8053,6 @@ void CNpcScript::mafl_loyah_10()
 void CNpcScript::mafl_luda_0()
 {
 	Speak( NpcId(), 618 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_luda_1()
@@ -8309,18 +8121,11 @@ void CNpcScript::mafl_luda_10()
 void CNpcScript::mafl_lui_0()
 {
 	Speak( NpcId(), 622 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_lui_1()
 {
 	PlaySound( 1036 + Random( 3 ) );
-	//switch( Random( 3 ) )
-	//{
-	//case 0:	PlaySound( 1036 ); break;
-	//case 1:	PlaySound( 1037 ); break;
-	//case 2:	PlaySound( 1038 ); break;
-	//}
 	LaunchQuest();
 }
 
@@ -8363,11 +8168,6 @@ void CNpcScript::mafl_lui_9()
 void CNpcScript::mafl_lui_10()
 {
 	PlaySound( 1039 + Random( 2 ) );
-	//switch( Random( 2 ) )
-	//{
-	//case 0:	PlaySound( 1039 ); break;
-	//case 1:	PlaySound( 1040 ); break;
-	//}
 	Speak( NpcId(), 626 );
 	Exit();
 }
@@ -8386,7 +8186,6 @@ void CNpcScript::mafl_lui_10()
 void CNpcScript::mafl_maki_0()
 {
 	Speak( NpcId(), 627 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_maki_1()
@@ -8451,7 +8250,6 @@ void CNpcScript::mafl_maki_10()
 void CNpcScript::mafl_marche_0()
 {
 	Speak( NpcId(), 631 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_marche_1()
@@ -8515,7 +8313,6 @@ void CNpcScript::mafl_marche_10()
 void CNpcScript::mafl_martinyc_0()
 {
 	Speak( NpcId(), 636 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_martinyc_1()
@@ -8583,7 +8380,6 @@ void CNpcScript::mafl_martinyc_10()
 void CNpcScript::mafl_mikyel_0()
 {
 	Speak( NpcId(), 640 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_mikyel_1()
@@ -8651,7 +8447,6 @@ void CNpcScript::mafl_mikyel_10()
 void CNpcScript::mafl_mustang_0()
 {
 	Speak( NpcId(), 642 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_mustang_1()
@@ -8734,7 +8529,6 @@ void CNpcScript::mafl_mustang_10()
 void CNpcScript::mafl_nina_0()
 {
 	Speak( NpcId(), 646 );	
-	//SetScriptTimer( 12 );
 }
 
 void CNpcScript::mafl_nina_1()
@@ -8799,7 +8593,6 @@ void CNpcScript::mafl_nina_10()
 void CNpcScript::mafl_noier_0()
 {
 	Speak( NpcId(), 650 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_noier_1()
@@ -8863,7 +8656,6 @@ void CNpcScript::mafl_noier_10()
 void CNpcScript::mafl_official_0()
 {
 	Speak( NpcId(), 655 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_official_1()
@@ -8931,7 +8723,6 @@ void CNpcScript::mafl_official_10()
 void CNpcScript::mafl_phoho_0()
 {
 	Speak( NpcId(), 659 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_phoho_1()
@@ -8996,7 +8787,6 @@ void CNpcScript::mafl_phoho_10()
 void CNpcScript::mafl_pipi_0()
 {
 	Speak( NpcId(), 663 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_pipi_1()
@@ -9063,7 +8853,6 @@ void CNpcScript::mafl_pipi_10()
 void CNpcScript::mafl_radyon_0()
 {
 	Speak( NpcId(), 666 );
-	//SetScriptTimer( 10 );
 }
 
 void CNpcScript::mafl_radyon_1()
@@ -9132,7 +8921,6 @@ void CNpcScript::mafl_radyon_10()
 void CNpcScript::mafl_rudvihil_0()
 {
 	Speak( NpcId(), 670 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_rudvihil_1()
@@ -9201,7 +8989,6 @@ void CNpcScript::mafl_rudvihil_10()
 void CNpcScript::mafl_ryupang_0()
 {
 	Speak( NpcId(), 674 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ryupang_1()
@@ -9266,7 +9053,6 @@ void CNpcScript::mafl_ryupang_10()
 void CNpcScript::mafl_segho_0()
 {
 	Speak( NpcId(), 678 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_segho_1()
@@ -9331,7 +9117,6 @@ void CNpcScript::mafl_segho_10()
 void CNpcScript::mafl_sgradion_0()
 {
 	Speak( NpcId(), 682 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_sgradion_1()
@@ -9395,7 +9180,6 @@ void CNpcScript::mafl_sgradion_10()
 void CNpcScript::mafl_ssotta_0()
 {
 	Speak( NpcId(), 687 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ssotta_1()
@@ -9460,7 +9244,6 @@ void CNpcScript::mafl_ssotta_10()
 void CNpcScript::mafl_teshar_0()
 {
 	Speak( NpcId(), 691 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_teshar_1()
@@ -9525,7 +9308,6 @@ void CNpcScript::mafl_teshar_10()
 void CNpcScript::mafl_tomba_0()
 {
 	Speak( NpcId(), 695 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_tomba_1()
@@ -9591,7 +9373,6 @@ void CNpcScript::mafl_tomba_10()
 void CNpcScript::mafl_tucani_0()
 {
 	Speak( NpcId(), 699 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_tucani_1()
@@ -9661,7 +9442,6 @@ void CNpcScript::mafl_tucani_10()
 void CNpcScript::mafl_ancimys_0()
 {
 	Speak( NpcId(), 879 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ancimys_1()
@@ -9725,7 +9505,6 @@ void CNpcScript::mafl_ancimys_10()
 void CNpcScript::mama_ancimys_0()
 {
 	Speak( NpcId(), 704 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mama_ancimys_1()
@@ -9788,7 +9567,6 @@ void CNpcScript::mama_ancimys_10()
 void CNpcScript::masa_ann_0()
 {
 	Speak( NpcId(), 535 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_ann_1()
@@ -9875,7 +9653,6 @@ void CNpcScript::masa_ann_10()
 void CNpcScript::masa_bill_0()
 {
 	Speak( NpcId(), 711 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_bill_1()
@@ -9939,7 +9716,6 @@ void CNpcScript::masa_bill_10()
 void CNpcScript::masa_bowler_0()
 {
 	Speak( NpcId(), 716 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_bowler_1()
@@ -10009,7 +9785,6 @@ void CNpcScript::masa_bowler_10()
 void CNpcScript::masa_bozman_0()
 {
 	Speak( NpcId(), 720 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_bozman_1()
@@ -10073,7 +9848,6 @@ void CNpcScript::masa_bozman_10()
 void CNpcScript::masa_brodeay_0()
 {
 	Speak( NpcId(), 725 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_brodeay_1()
@@ -10138,18 +9912,11 @@ void CNpcScript::masa_brodeay_10()
 void CNpcScript::masa_bulrox_0()
 {
 	Speak( NpcId(), 729 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_bulrox_1()
 {
 	PlaySound( 1041 + Random( 3 ) );
-	//switch( Random( 3 ) )
-	//{
-	//case 0:	PlaySound( 1041 ); break;
-	//case 1:	PlaySound( 1042 ); break;
-	//case 2:	PlaySound( 1043 ); break;
-	//}
 	LaunchQuest();
 }
 
@@ -10192,11 +9959,6 @@ void CNpcScript::masa_bulrox_9()
 void CNpcScript::masa_bulrox_10()
 {
 	PlaySound( 1044 + Random( 2 ) );
-	//switch( Random( 2 ) )
-	//{
-	//case 0:	PlaySound( 1044 ); break;
-	//case 1:	PlaySound( 1045 ); break;
-	//}
 	Speak( NpcId(), 733 );
 	Exit();
 }
@@ -10215,7 +9977,6 @@ void CNpcScript::masa_bulrox_10()
 void CNpcScript::masa_colack_0()
 {
 	Speak( NpcId(), 734 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_colack_1()
@@ -10284,7 +10045,6 @@ void CNpcScript::masa_colack_10()
 void CNpcScript::masa_drestern_0()
 {
 	Speak( NpcId(), 738 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_drestern_1()
@@ -10339,7 +10099,6 @@ void CNpcScript::masa_drestern_10()
 void CNpcScript::masa_furan_0()
 {
 	Speak( NpcId(), 194 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_furan_1()
@@ -10406,7 +10165,6 @@ void CNpcScript::masa_furan_10()
 void CNpcScript::masa_gothante_0()
 {
 	Speak( NpcId(), 743 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_gothante_1()
@@ -10471,7 +10229,6 @@ void CNpcScript::masa_gothante_10()
 void CNpcScript::masa_hee_0()
 {
 	Speak( NpcId(), 747 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_hee_1()
@@ -10536,7 +10293,6 @@ void CNpcScript::masa_hee_10()
 void CNpcScript::masa_helena_0()
 {
 	Speak( NpcId(), 751 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_helena_1()
@@ -10675,7 +10431,6 @@ void CNpcScript::masa_helena_866()
 void CNpcScript::masa_helgar_0()
 {
 	Speak( NpcId(), 758 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_helgar_1()
@@ -10745,7 +10500,6 @@ void CNpcScript::masa_helgar_10()
 void CNpcScript::masa_heltung_0()
 {
 	Speak( NpcId(), 762 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_heltung_1()
@@ -10815,7 +10569,6 @@ void CNpcScript::masa_heltung_10()
 void CNpcScript::masa_herth_0()
 {
 	Speak( NpcId(), 535 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_herth_1()
@@ -10902,7 +10655,6 @@ void CNpcScript::masa_herth_10()
 void CNpcScript::masa_janne_0()
 {
 	Speak( NpcId(), 535 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_janne_1()
@@ -10989,7 +10741,6 @@ void CNpcScript::masa_janne_10()
 void CNpcScript::masa_jeonghwa_0()
 {
 	Speak( NpcId(), 768 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_jeonghwa_1()
@@ -11054,7 +10805,6 @@ void CNpcScript::masa_jeonghwa_10()
 void CNpcScript::masa_karin_0()
 {
 	Speak( NpcId(), 772 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_karin_1()
@@ -11118,7 +10868,6 @@ void CNpcScript::masa_karin_10()
 void CNpcScript::masa_kimberley_0()
 {
 	Speak( NpcId(), 535 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_kimberley_1()
@@ -11207,7 +10956,6 @@ void CNpcScript::masa_kimberley_10()
 void CNpcScript::masa_lancomi_0()
 {
 	Speak( NpcId(), 778 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_lancomi_1()
@@ -11276,7 +11024,6 @@ void CNpcScript::masa_lancomi_10()
 void CNpcScript::masa_leann_0()
 {
 	Speak( NpcId(), 535 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_leann_1()
@@ -11363,7 +11110,6 @@ void CNpcScript::masa_leann_10()
 void CNpcScript::masa_lodelight_0()
 {
 	Speak( NpcId(), 296 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_lodelight_1()
@@ -11433,7 +11179,6 @@ void CNpcScript::masa_lodelight_10()
 void CNpcScript::masa_lopaze_0()
 {
 	Speak( NpcId(), 782 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_lopaze_1()
@@ -11508,7 +11253,6 @@ void CNpcScript::masa_lopaze_10()
 void CNpcScript::masa_martin_0()
 {
 	Speak( NpcId(), 786 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_martin_1()
@@ -11572,7 +11316,6 @@ void CNpcScript::masa_martin_10()
 void CNpcScript::masa_mayun_0()
 {
 	Speak( NpcId(), 791 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_mayun_1()
@@ -11637,7 +11380,6 @@ void CNpcScript::masa_mayun_10()
 void CNpcScript::masa_parine_0()
 {
 	Speak( NpcId(), 795 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_parine_1()
@@ -11702,7 +11444,6 @@ void CNpcScript::masa_parine_10()
 void CNpcScript::masa_porgo_0()
 {
 	Speak( NpcId(), 799 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_porgo_1()
@@ -11768,7 +11509,6 @@ void CNpcScript::masa_porgo_10()
 void CNpcScript::masa_queercollector_0()
 {
 	Speak( NpcId(), 803 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_queercollector_1()
@@ -11838,7 +11578,6 @@ void CNpcScript::masa_queercollector_10()
 void CNpcScript::masa_rovanett_0()
 {
 	Speak( NpcId(), 807 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_rovanett_1()
@@ -11903,7 +11642,6 @@ void CNpcScript::masa_rovanett_10()
 void CNpcScript::masa_sainmayor_0()
 {
 	Speak( NpcId(), 811 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_sainmayor_1()
@@ -11969,7 +11707,6 @@ void CNpcScript::masa_sainmayor_10()
 void CNpcScript::masa_tina_0()
 {
 	Speak( NpcId(), 815 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_tina_1()
@@ -12056,29 +11793,14 @@ void CNpcScript::masa_tina_10()
 void CNpcScript::masa_troupemember1_0()
 {
 	Speak( NpcId(), 820 + Random( 3 ) );
-	//switch( Random ( 3 ) )
-	//{
 	//case 0:
-	//	{
-	//		Speak( NpcId(), 820 );
 	//		//SetScriptTimer( 15 );
-	//	}
-	//	break;
 
 	//case 1:
-	//	{
-	//		Speak( NpcId(), 821 );
 	//		//SetScriptTimer( 15 );
-	//	}
-	//	break;
 
 	//case 2:
-	//	{
-	//		Speak( NpcId(), 822 );
 	//		//SetScriptTimer( 15 );
-	//	}
-	//	break;
-	//}
 }
 
 void CNpcScript::masa_troupemember1_1()
@@ -12147,29 +11869,14 @@ void CNpcScript::masa_troupemember1_10()
 void CNpcScript::masa_troupemember2_0()
 {
 	Speak( NpcId(), 826 + Random( 3 ) );
-	//switch( Random ( 3 ) )
-	//{
 	//case 0:
-	//	{
-	//		Speak( NpcId(), 826 );
 	//		//SetScriptTimer( 10 );
-	//	}
-	//	break;
 
 	//case 1:
-	//	{
-	//		Speak( NpcId(), 827 );
 	//		//SetScriptTimer( 10 );
-	//	}
-	//	break;
 
 	//case 2:
-	//	{
-	//		Speak( NpcId(), 828 );
 	//		//SetScriptTimer( 10 );
-	//	}
-	//	break;
-	//}
 }
 
 void CNpcScript::masa_troupemember2_1()
@@ -12238,29 +11945,14 @@ void CNpcScript::masa_troupemember2_10()
 void CNpcScript::masa_troupemember3_0()
 {
 	Speak( NpcId(), 831 + Random( 3 ) );
-	//switch( Random ( 3 ) )
-	//{
 	//case 0:
-	//	{
-	//		Speak( NpcId(), 831 );
 	//		//SetScriptTimer( 12 );
-	//	}
-	//	break;
 
 	//case 1:
-	//	{
-	//		Speak( NpcId(), 832 );
 	//		//SetScriptTimer( 12 );
-	//	}
-	//	break;
 
 	//case 2:
-	//	{
-	//		Speak( NpcId(), 833 );
 	//		//SetScriptTimer( 12 );
-	//	}
-	//	break;
-	//}
 }
 
 void CNpcScript::masa_troupemember3_1()
@@ -12329,29 +12021,14 @@ void CNpcScript::masa_troupemember3_10()
 void CNpcScript::masa_troupemember4_0()
 {
 	Speak( NpcId(), 835 + Random( 3 ) );
-	//switch( Random ( 3 ) )
-	//{
 	//case 0:
-	//	{
-	//		Speak( NpcId(), 835 );
 	//		//SetScriptTimer( 15 );
-	//	}
-	//	break;
 
 	//case 1:
-	//	{
-	//		Speak( NpcId(), 836 );
 	//		//SetScriptTimer( 15 );
-	//	}
-	//	break;
 
 	//case 2:
-	//	{
-	//		Speak( NpcId(), 837 );
 	//		//SetScriptTimer( 15 );
-	//	}
-	//	break;
-	//}
 }
 
 void CNpcScript::masa_troupemember4_1()
@@ -12421,29 +12098,14 @@ void CNpcScript::masa_troupemember4_10()
 void CNpcScript::masa_troupemember5_0()
 {
 	Speak( NpcId(), 839 + Random( 3 ) );
-	//switch( Random ( 3 ) )
-	//{
 	//case 0:
-	//	{
-	//		Speak( NpcId(), 839 );
 	//		//SetScriptTimer( 5 );
-	//	}
-	//	break;
 
 	//case 1:
-	//	{
-	//		Speak( NpcId(), 840 );
 	//		//SetScriptTimer( 5 );
-	//	}
-	//	break;
 
 	//case 2:
-	//	{
-	//		Speak( NpcId(), 841 );
 	//		//SetScriptTimer( 5 );
-	//	}
-	//	break;
-	//}
 }
 
 void CNpcScript::masa_troupemember5_1()
@@ -12511,7 +12173,6 @@ void CNpcScript::masa_troupemember5_10()
 void CNpcScript::masa_wingyei_0()
 {
 	Speak( NpcId(), 844 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_wingyei_1()
@@ -12559,7 +12220,6 @@ void CNpcScript::masa_wingyei_5()
 
 void CNpcScript::masa_wingyei_6()
 {
-	//Say( "Unfortunately, I have run out of the Blinkwings I had, gentlemen. Instead, the time has increased, so buy Blinkwings to use them." );
 	if( GetQuestState(QUEST_VOCMAG_BFTRN) == QS_BEGIN )
 	{
 		Replace( WI_WORLD_MADRIGAL, 7161, 100, 3264 );
@@ -12597,7 +12257,6 @@ void CNpcScript::masa_wingyei_10()
 void CNpcScript::mada_darmayor_0()
 {
 	Speak( NpcId(), 858 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_darmayor_1()
@@ -12662,7 +12321,6 @@ void CNpcScript::mada_darmayor_10()
 void CNpcScript::masa_daz_0()
 {
 	Speak( NpcId(), 877 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_daz_1()
@@ -12793,7 +12451,6 @@ void CNpcScript::masa_daz_10()
 void CNpcScript::mafl_iblis01_0()
 {
 	Speak( NpcId(), 884 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_iblis01_1()
@@ -12857,7 +12514,6 @@ void CNpcScript::mafl_iblis01_10()
 void CNpcScript::mafl_iblis02_0()
 {
 	Speak( NpcId(), 888 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_iblis02_1()
@@ -12921,7 +12577,6 @@ void CNpcScript::mafl_iblis02_10()
 void CNpcScript::mafl_iblis03_0()
 {
 	Speak( NpcId(), 892 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_iblis03_1()
@@ -12985,7 +12640,6 @@ void CNpcScript::mafl_iblis03_10()
 void CNpcScript::mafl_iblis04_0()
 {
 	Speak( NpcId(), 896  );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_iblis04_1()
@@ -13049,7 +12703,6 @@ void CNpcScript::mafl_iblis04_10()
 void CNpcScript::mafl_iblis05_0()
 {
 	Speak( NpcId(), 900 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_iblis05_1()
@@ -13113,7 +12766,6 @@ void CNpcScript::mafl_iblis05_10()
 void CNpcScript::mafl_autumnevent01_0()
 {
 	Speak( NpcId(), 904 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_autumnevent01_1()
@@ -13177,7 +12829,6 @@ void CNpcScript::mafl_autumnevent01_10()
 void CNpcScript::mafl_autumnevent02_0()
 {
 	Speak( NpcId(), 908 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_autumnevent02_1()
@@ -13241,7 +12892,6 @@ void CNpcScript::mafl_autumnevent02_10()
 void CNpcScript::mafl_autumnevent03_0()
 {
 	Speak( NpcId(), 912 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_autumnevent03_1()
@@ -13305,7 +12955,6 @@ void CNpcScript::mafl_autumnevent03_10()
 void CNpcScript::mafl_autumnevent04_0()
 {
 	Speak( NpcId(), 916  );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_autumnevent04_1()
@@ -13369,7 +13018,6 @@ void CNpcScript::mafl_autumnevent04_10()
 void CNpcScript::mama_pknpc01_0()
 {
 	Speak( NpcId(), 920  );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mama_pknpc01_1()
@@ -13432,7 +13080,6 @@ void CNpcScript::mama_pknpc01_10()
 void CNpcScript::mafl_teacher01_0()
 {
 	Speak( NpcId(), 924 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_teacher01_1()
@@ -13496,7 +13143,6 @@ void CNpcScript::mafl_teacher01_10()
 void CNpcScript::mafl_teacher02_0()
 {
 	Speak( NpcId(), 928 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_teacher02_1()
@@ -13560,7 +13206,6 @@ void CNpcScript::mafl_teacher02_10()
 void CNpcScript::mafl_teacher03_0()
 {
 	Speak( NpcId(), 932 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_teacher03_1()
@@ -13624,7 +13269,6 @@ void CNpcScript::mafl_teacher03_10()
 void CNpcScript::mafl_cooker01_0()
 {
 	Speak( NpcId(), 936 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_cooker01_1()
@@ -13688,7 +13332,6 @@ void CNpcScript::mafl_cooker01_10()
 void CNpcScript::mafl_cooker02_0()
 {
 	Speak( NpcId(), 940 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_cooker02_1()
@@ -13752,7 +13395,6 @@ void CNpcScript::mafl_cooker02_10()
 void CNpcScript::mafl_arborday01_0()
 {
 	Speak( NpcId(), 944);	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_arborday01_1()
@@ -13817,7 +13459,6 @@ void CNpcScript::mafl_arborday01_10()
 void CNpcScript::mafl_arborday02_0()
 {
 	Speak( NpcId(), 948);	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_arborday02_1()
@@ -13882,7 +13523,6 @@ void CNpcScript::mafl_arborday02_10()
 void CNpcScript::mafl_arborday03_0()
 {
 	Speak( NpcId(), 952 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_arborday03_1()
@@ -13947,7 +13587,6 @@ void CNpcScript::mafl_arborday03_10()
 void CNpcScript::mafl_arborday04_0()
 {
 	Speak( NpcId(), 956 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_arborday04_1()
@@ -14009,7 +13648,6 @@ void CNpcScript::mafl_arborday04_10()
 void CNpcScript::mafl_pang_0()
 {
 	Speak( NpcId(), 960 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_pang_1()
@@ -14074,7 +13712,6 @@ void CNpcScript::mafl_pang_10()
 void CNpcScript::mafl_kawibawibo01_0()
 {
 	Speak( NpcId(), 963 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_kawibawibo01_1()
@@ -14137,7 +13774,6 @@ void CNpcScript::mafl_kawibawibo01_10()
 void CNpcScript::mada_redrobeman_0()
 {
 	Speak( NpcId(), 966 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_redrobeman_1()
@@ -14200,7 +13836,6 @@ void CNpcScript::mada_redrobeman_10()
 void CNpcScript::mada_redrobegirl_0()
 {
 	Speak( NpcId(), 970 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_redrobegirl_1()
@@ -14371,7 +14006,6 @@ void CNpcScript::mada_redrobegirl_10()
 void CNpcScript::mafl_pettamer_0()
 {
 	Speak( NpcId(), 974 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_pettamer_1()
@@ -14433,7 +14067,6 @@ void CNpcScript::mafl_pettamer_10()
 void CNpcScript::mada_gatekeeper_0()
 {
 	Speak( NpcId(), 978 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_gatekeeper_1()
@@ -14496,7 +14129,6 @@ void CNpcScript::mada_gatekeeper_10()
 void CNpcScript::mafl_july01_0()
 {
 	Speak( NpcId(), 982 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_july01_1()
@@ -14559,7 +14191,6 @@ void CNpcScript::mafl_july01_10()
 void CNpcScript::mafl_july02_0()
 {
 	Speak( NpcId(), 986 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_july02_1()
@@ -14621,7 +14252,6 @@ void CNpcScript::mafl_july02_10()
 void CNpcScript::mafl_bobochan_0()
 {
 	Speak( NpcId(), 990 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_bobochan_1()
@@ -14683,7 +14313,6 @@ void CNpcScript::mafl_bobochan_10()
 void CNpcScript::mafl_nestle02_0()
 {
 	Speak( NpcId(), 994 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_nestle02_1()
@@ -14745,7 +14374,6 @@ void CNpcScript::mafl_nestle02_10()
 void CNpcScript::mafl_nestle03_0()
 {
 	Speak( NpcId(), 997 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_nestle03_1()
@@ -14807,7 +14435,6 @@ void CNpcScript::mafl_nestle03_10()
 void CNpcScript::mafl_kawibawibo03_0()
 {
 	Speak( NpcId(), 1000 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_kawibawibo03_1()
@@ -14869,7 +14496,6 @@ void CNpcScript::mafl_kawibawibo03_10()
 void CNpcScript::mafl_strangecollector_0()
 {
 	Speak( NpcId(), 1004 );	
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_strangecollector_1()
@@ -14933,7 +14559,6 @@ void CNpcScript::mafl_strangecollector_10()
 void CNpcScript::mafl_amos_0()
 {
 	Speak( NpcId(), 1008 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_amos_1()
@@ -15002,7 +14627,6 @@ void CNpcScript::mafl_amos_10()
 void CNpcScript::mafl_annie_0()
 {
 	Speak( NpcId(), 1012 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_annie_1()
@@ -15071,7 +14695,6 @@ void CNpcScript::mafl_annie_10()
 void CNpcScript::mafl_waforu_0()
 {
 	Speak( NpcId(), 1016 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_waforu_1()
@@ -15140,7 +14763,6 @@ void CNpcScript::mafl_waforu_10()
 void CNpcScript::mafl_santa01_0()
 {
 	Speak( NpcId(), 1020 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_santa01_1()
@@ -15209,7 +14831,6 @@ void CNpcScript::mafl_santa01_10()
 void CNpcScript::mafl_harold_0()
 {
 	Speak( NpcId(), 1024 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_harold_1()
@@ -15278,7 +14899,6 @@ void CNpcScript::mafl_harold_10()
 void CNpcScript::mafl_dick_0()
 {
 	Speak( NpcId(), 1028 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_dick_1()
@@ -15347,7 +14967,6 @@ void CNpcScript::mafl_dick_10()
 void CNpcScript::mafl_helper_0()
 {
 	Speak( NpcId(), 1032 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_helper_1()
@@ -15416,7 +15035,6 @@ void CNpcScript::mafl_helper_10()
 void CNpcScript::mafl_ray_0()
 {
 	Speak( NpcId(), 1046 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ray_1()
@@ -15485,7 +15103,6 @@ void CNpcScript::mafl_ray_10()
 void CNpcScript::mafl_forestmanager_0()
 {
 	Speak( NpcId(), 1050 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_forestmanager_1()
@@ -15554,7 +15171,6 @@ void CNpcScript::mafl_forestmanager_10()
 void CNpcScript::mafl_collectormanager_0()
 {
 	Speak( NpcId(), 1054 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_collectormanager_1()
@@ -15623,7 +15239,6 @@ void CNpcScript::mafl_collectormanager_10()
 void CNpcScript::masa_karin_event_0()
 {
 	Speak( NpcId(), 1058 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_karin_event_1()
@@ -15692,7 +15307,6 @@ void CNpcScript::masa_karin_event_10()
 void CNpcScript::mafl_priest_0()
 {
 	Speak( NpcId(), 1062 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_priest_1()
@@ -15761,7 +15375,6 @@ void CNpcScript::mafl_priest_10()
 void CNpcScript::mafl_prepaidcard_0()
 {
 	Speak( NpcId(), 1066 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_prepaidcard_1()
@@ -15830,7 +15443,6 @@ void CNpcScript::mafl_prepaidcard_10()
 void CNpcScript::mafl_july03_0()
 {
 	Speak( NpcId(), 1070 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_july03_1()
@@ -15899,7 +15511,6 @@ void CNpcScript::mafl_july03_10()
 void CNpcScript::mafl_july04_0()
 {
 	Speak( NpcId(), 1074 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_july04_1()
@@ -15968,7 +15579,6 @@ void CNpcScript::mafl_july04_10()
 void CNpcScript::mafl_secretroom_east_0()
 {
 	Speak( NpcId(), 1078 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_secretroom_east_1()
@@ -16037,7 +15647,6 @@ void CNpcScript::mafl_secretroom_east_10()
 void CNpcScript::mafl_secretroom_west_0()
 {
 	Speak( NpcId(), 1082 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_secretroom_west_1()
@@ -16106,7 +15715,6 @@ void CNpcScript::mafl_secretroom_west_10()
 void CNpcScript::mafl_cardmaster_0()
 {
 	Speak( NpcId(), 1086 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_cardmaster_1()
@@ -16175,7 +15783,6 @@ void CNpcScript::mafl_cardmaster_10()
 void CNpcScript::mafl_peach_0()
 {
 	Speak( NpcId(), 1090 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_peach_1()
@@ -16244,7 +15851,6 @@ void CNpcScript::mafl_peach_10()
 void CNpcScript::mafl_miniwheel_0()
 {
 	Speak( NpcId(), 1094 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_miniwheel_1()
@@ -16313,7 +15919,6 @@ void CNpcScript::mafl_miniwheel_10()
 void CNpcScript::mafl_eventball_0()
 {
 	Speak( NpcId(), 1098 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_eventball_1()
@@ -16382,7 +15987,6 @@ void CNpcScript::mafl_eventball_10()
 void CNpcScript::mafl_redrobegirl_0()
 {
 	Speak( NpcId(), 1102 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_redrobegirl_1()
@@ -16451,7 +16055,6 @@ void CNpcScript::mafl_redrobegirl_10()
 void CNpcScript::mafl_charlie_0()
 {
 	Speak( NpcId(), 1106 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_charlie_1()
@@ -16520,7 +16123,6 @@ void CNpcScript::mafl_charlie_10()
 void CNpcScript::mafl_snowman01_0()
 {
 	Speak( NpcId(), 1110 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_snowman01_1()
@@ -16589,7 +16191,6 @@ void CNpcScript::mafl_snowman01_10()
 void CNpcScript::mafl_snowman02_0()
 {
 	Speak( NpcId(), 1114 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_snowman02_1()
@@ -16658,7 +16259,6 @@ void CNpcScript::mafl_snowman02_10()
 void CNpcScript::mafl_grahoo_0()
 {
 	Speak( NpcId(), 1118 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_grahoo_1()
@@ -16727,7 +16327,6 @@ void CNpcScript::mafl_grahoo_10()
 void CNpcScript::mafl_aberoo_0()
 {
 	Speak( NpcId(), 1122 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_aberoo_1()
@@ -16796,7 +16395,6 @@ void CNpcScript::mafl_aberoo_10()
 void CNpcScript::mafl_cook01_0()
 {
 	Speak( NpcId(), 1126 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_cook01_1()
@@ -16865,7 +16463,6 @@ void CNpcScript::mafl_cook01_10()
 void CNpcScript::mafl_alice_0()
 {
 	Speak( NpcId(), 1131 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_alice_1()
@@ -16934,7 +16531,6 @@ void CNpcScript::mafl_alice_10()
 void CNpcScript::mafl_oasis_0()
 {
 	Speak( NpcId(), 1135 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_oasis_1()
@@ -17003,7 +16599,6 @@ void CNpcScript::mafl_oasis_10()
 void CNpcScript::maha_jano_0()
 {
 	Speak( NpcId(), 1139 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maha_jano_1()
@@ -17073,7 +16668,6 @@ void CNpcScript::maha_jano_10()
 void CNpcScript::maha_luca_0()
 {
 	Speak( NpcId(), 1144 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maha_luca_1()
@@ -17140,7 +16734,6 @@ void CNpcScript::maha_luca_10()
 void CNpcScript::maha_vespu_0()
 {
 	Speak( NpcId(), 1149 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maha_vespu_1()
@@ -17208,7 +16801,6 @@ void CNpcScript::maha_vespu_10()
 void CNpcScript::mada_esof_0()
 {
 	Speak( NpcId(), 1155 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_esof_1()
@@ -17276,7 +16868,6 @@ void CNpcScript::mada_esof_10()
 void CNpcScript::maha_ryan_0()
 {
 	Speak( NpcId(), 1160 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maha_ryan_1()
@@ -17344,7 +16935,6 @@ void CNpcScript::maha_ryan_10()
 void CNpcScript::maha_lasa_0()
 {
 	Speak( NpcId(), 1165 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maha_lasa_1()
@@ -17412,7 +17002,6 @@ void CNpcScript::maha_lasa_10()
 void CNpcScript::mafl_meron_0()
 {
 	Speak( NpcId(), 1170 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_meron_1()
@@ -17480,7 +17069,6 @@ void CNpcScript::mafl_meron_10()
 void CNpcScript::mafl_august_0()
 {
 	Speak( NpcId(), 1175 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_august_1()
@@ -17549,7 +17137,6 @@ void CNpcScript::mafl_august_10()
 void CNpcScript::mafl_picksirose_0()
 {
 	Speak( NpcId(), 1179 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_picksirose_1()
@@ -17618,7 +17205,6 @@ void CNpcScript::mafl_picksirose_10()
 void CNpcScript::mafl_heroevent01_0()
 {
 	Speak( NpcId(), 1183 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_heroevent01_1()
@@ -17688,7 +17274,6 @@ void CNpcScript::mafl_heroevent01_10()
 void CNpcScript::mafl_vanharlen_0()
 {
 	Speak( NpcId(), 1187 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_vanharlen_1()
@@ -17757,7 +17342,6 @@ void CNpcScript::mafl_vanharlen_10()
 void CNpcScript::mafl_ete_0()
 {
 	Speak( NpcId(), 1191 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ete_1()
@@ -17827,7 +17411,6 @@ void CNpcScript::mafl_ete_10()
 void CNpcScript::mafl_tonge_0()
 {
 	Speak( NpcId(), 1195 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_tonge_1()
@@ -17897,7 +17480,6 @@ void CNpcScript::mafl_tonge_10()
 void CNpcScript::mafl_missvtn_0()
 {
 	Speak( NpcId(), 1199 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_missvtn_1()
@@ -17967,7 +17549,6 @@ void CNpcScript::mafl_missvtn_10()
 void CNpcScript::mafl_teleporter_03nomal_0()
 {
 	Speak( NpcId(), 1203 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_teleporter_03nomal_1()
@@ -18037,7 +17618,6 @@ void CNpcScript::mafl_teleporter_03nomal_10()
 void CNpcScript::mafl_guildhousesale_0()
 {
 	Speak( NpcId(), 1207 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_guildhousesale_1()
@@ -18107,7 +17687,6 @@ void CNpcScript::mafl_guildhousesale_10()
 void CNpcScript::mafl_christmas_romeo_0()
 {
 	Speak( NpcId(), 1211 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_christmas_romeo_1()
@@ -18177,7 +17756,6 @@ void CNpcScript::mafl_christmas_romeo_10()
 void CNpcScript::mafl_christmas_juliet_0()
 {
 	Speak( NpcId(), 1215 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_christmas_juliet_1()
@@ -18245,7 +17823,6 @@ void CNpcScript::mafl_christmas_juliet_10()
 void CNpcScript::mada_icinis_0()
 {
 	Speak( NpcId(), 1219 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_icinis_1()
@@ -18314,7 +17891,6 @@ void CNpcScript::mada_icinis_10()
 void CNpcScript::mafl_commoner03_0()
 {
 	Speak( NpcId(), 1224 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_commoner03_1()
@@ -18383,7 +17959,6 @@ void CNpcScript::mafl_commoner03_10()
 void CNpcScript::mafl_teleporter_03veteran_0()
 {
 	Speak( NpcId(), 1228 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_teleporter_03veteran_1()
@@ -18452,7 +18027,6 @@ void CNpcScript::mafl_teleporter_03veteran_10()
 void CNpcScript::mafl_teleporter_2_0()
 {
 	Speak( NpcId(), 1576 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_teleporter_2_1()
@@ -18520,7 +18094,6 @@ void CNpcScript::mafl_teleporter_2_10()
 void CNpcScript::mada_laydian_0()
 {
 	Speak( NpcId(), 1232 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_laydian_1()
@@ -18588,7 +18161,6 @@ void CNpcScript::mada_laydian_10()
 void CNpcScript::mafl_cupid_0()
 {
 	Speak( NpcId(), 1236 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_cupid_1()
@@ -18656,7 +18228,6 @@ void CNpcScript::mafl_cupid_10()
 void CNpcScript::mafl_correspondent_0()
 {
 	Speak( NpcId(), 1240 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_correspondent_1()
@@ -18723,7 +18294,6 @@ void CNpcScript::mafl_correspondent_10()
 void CNpcScript::mafl_newbie_0()
 {
 	Speak( NpcId(), 1241 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_newbie_1()
@@ -18791,7 +18361,6 @@ void CNpcScript::mafl_newbie_10()
 void CNpcScript::mafl_bubble_0()
 {
 	Speak( NpcId(), 1246 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_bubble_1()
@@ -18859,7 +18428,6 @@ void CNpcScript::mafl_bubble_10()
 void CNpcScript::mafl_leprechaun_0()
 {
 	Speak( NpcId(), 1250 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_leprechaun_1()
@@ -18927,7 +18495,6 @@ void CNpcScript::mafl_leprechaun_10()
 void CNpcScript::mafl_cupid02_0()
 {
 	Speak( NpcId(), 1255 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_cupid02_1()
@@ -18995,7 +18562,6 @@ void CNpcScript::mafl_cupid02_10()
 void CNpcScript::mafl_Babario_0()
 {
 	Speak( NpcId(), 1259 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_Babario_1()
@@ -19063,7 +18629,6 @@ void CNpcScript::mafl_Babario_10()
 void CNpcScript::mafl_bullsfestival_0()
 {
 	Speak( NpcId(), 1263 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_bullsfestival_1()
@@ -19134,7 +18699,6 @@ void CNpcScript::mafl_bullsfestival_10()
 void CNpcScript::mafl_romina_0()
 {
 	Speak( NpcId(), 1374 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_romina_1()
@@ -19207,7 +18771,6 @@ void CNpcScript::mafl_romina_10()
 void CNpcScript::maew_karl_0()
 {
 	Speak( NpcId(), 1394 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_karl_1()
@@ -19288,7 +18851,6 @@ void CNpcScript::maew_karl_10()
 void CNpcScript::maew_isilis_0()
 {
 	Speak( NpcId(), 1379 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_isilis_1()
@@ -19368,7 +18930,6 @@ void CNpcScript::maew_isilis_10()
 void CNpcScript::maew_branka_0()
 {
 	Speak( NpcId(), 1384 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_branka_1()
@@ -19450,7 +19011,6 @@ void CNpcScript::maew_branka_10()
 void CNpcScript::maew_romain_0()
 {
 	Speak( NpcId(), 1399 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_romain_1()
@@ -19531,7 +19091,6 @@ void CNpcScript::maew_romain_10()
 void CNpcScript::maew_cheirang_0()
 {
 	Speak( NpcId(), 1304 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_cheirang_1()
@@ -19602,7 +19161,6 @@ void CNpcScript::maew_cheirang_10()
 void CNpcScript::maew_huntrang_0()
 {
 	Speak( NpcId(), 1271 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_huntrang_1()
@@ -19673,7 +19231,6 @@ void CNpcScript::maew_huntrang_10()
 void CNpcScript::maew_miorang_0()
 {
 	Speak( NpcId(), 1275 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_miorang_1()
@@ -19745,7 +19302,6 @@ void CNpcScript::maew_miorang_10()
 void CNpcScript::maew_kanrang_0()
 {
 	Speak( NpcId(), 1267 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_kanrang_1()
@@ -19816,7 +19372,6 @@ void CNpcScript::maew_kanrang_10()
 void CNpcScript::maew_karang_0()
 {
 	Speak( NpcId(), 1280 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_karang_1()
@@ -19891,7 +19446,6 @@ void CNpcScript::maew_karang_10()
 void CNpcScript::maew_kurang_0()
 {
 	Speak( NpcId(), 1284 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_kurang_1()
@@ -19962,7 +19516,6 @@ void CNpcScript::maew_kurang_10()
 void CNpcScript::maew_mawrang_0()
 {
 	Speak( NpcId(), 1288 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_mawrang_1()
@@ -20033,7 +19586,6 @@ void CNpcScript::maew_mawrang_10()
 void CNpcScript::maew_maurang_0()
 {
 	Speak( NpcId(), 1292 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_maurang_1()
@@ -20105,7 +19657,6 @@ void CNpcScript::maew_maurang_10()
 void CNpcScript::maew_arang_0()
 {
 	Speak( NpcId(), 1296 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_arang_1()
@@ -20177,7 +19728,6 @@ void CNpcScript::maew_arang_10()
 void CNpcScript::maew_bato_0()
 {
 	Speak( NpcId(), 1349 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_bato_1()
@@ -20256,7 +19806,6 @@ void CNpcScript::maew_bato_10()
 void CNpcScript::maew_meialune_0()
 {
 	Speak( NpcId(), 1344 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_meialune_1()
@@ -20336,7 +19885,6 @@ void CNpcScript::maew_meialune_10()
 void CNpcScript::maew_hawrang_0()
 {
 	Speak( NpcId(), 1354 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_hawrang_1()
@@ -20416,7 +19964,6 @@ void CNpcScript::maew_hawrang_10()
 void CNpcScript::maew_heirang_0()
 {
 	Speak( NpcId(), 1300 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_heirang_1()
@@ -20488,7 +20035,6 @@ void CNpcScript::maew_heirang_10()
 void CNpcScript::maew_ralbadan_0()
 {
 	Speak( NpcId(), 1308 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_ralbadan_1()
@@ -20560,7 +20106,6 @@ void CNpcScript::maew_ralbadan_10()
 void CNpcScript::maew_rutam_0()
 {
 	Speak( NpcId(), 1312 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_rutam_1()
@@ -20702,7 +20247,6 @@ void CNpcScript::maew_raya_10()
 void CNpcScript::maew_harlie_0()
 {
 	Speak( NpcId(), 1320 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_harlie_1()
@@ -20773,7 +20317,6 @@ void CNpcScript::maew_harlie_10()
 void CNpcScript::maew_rodella_0()
 {
 	Speak( NpcId(), 1324 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_rodella_1()
@@ -20844,7 +20387,6 @@ void CNpcScript::maew_rodella_10()
 void CNpcScript::maew_gelga_0()
 {
 	Speak( NpcId(), 1328 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_gelga_1()
@@ -20915,7 +20457,6 @@ void CNpcScript::maew_gelga_10()
 void CNpcScript::maew_huri_0()
 {
 	Speak( NpcId(), 1332 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_huri_1()
@@ -20986,7 +20527,6 @@ void CNpcScript::maew_huri_10()
 void CNpcScript::maew_epie_0()
 {
 	Speak( NpcId(), 1336 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_epie_1()
@@ -21056,7 +20596,6 @@ void CNpcScript::maew_epie_10()
 void CNpcScript::maew_ruoboru_0()
 {
 	Speak( NpcId(), 1340 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_ruoboru_1()
@@ -21127,7 +20666,6 @@ void CNpcScript::maew_ruoboru_10()
 void CNpcScript::maew_ruidan_0()
 {
 	Speak( NpcId(), 1359 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_ruidan_1()
@@ -21197,7 +20735,6 @@ void CNpcScript::maew_ruidan_10()
 void CNpcScript::maew_miriun_0()
 {
 	Speak( NpcId(), 1363 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_miriun_1()
@@ -21270,7 +20807,6 @@ void CNpcScript::maew_miriun_10()
 void CNpcScript::maew_relgantus_0()
 {
 	Speak( NpcId(), 1368 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_relgantus_1()
@@ -21343,7 +20879,6 @@ void CNpcScript::maew_relgantus_10()
 void CNpcScript::maew_emblum_0()
 {
 	Speak( NpcId(), 1389 );
-	//SetScriptTimer( 15 );
 
 }
 
@@ -21430,7 +20965,6 @@ void CNpcScript::maew_mewrang_0()
 {
 
 	Speak( NpcId(), 1404 );
-	//SetScriptTimer( 15 );
 
 }
 
@@ -21508,7 +21042,6 @@ void CNpcScript::maew_mewrang_10()
 void CNpcScript::mada_dark_0()
 {
 	Speak( NpcId(), 1410 );
-	//SetScriptTimer( 15 );
 
 }
 
@@ -21590,7 +21123,6 @@ void CNpcScript::mada_dark_10()
 void CNpcScript::masa_light_0()
 {
 	Speak( NpcId(), 1414 );
-	//SetScriptTimer( 15 );
 
 }
 
@@ -21663,7 +21195,6 @@ void CNpcScript::masa_light_10()
 void CNpcScript::mafl_romero_0()
 {
 	Speak( NpcId(), 1418 );
-	//SetScriptTimer( 15 );
 
 }
 
@@ -21737,7 +21268,6 @@ void CNpcScript::mafl_romero_10()
 void CNpcScript::mafl_frankenstein_0()
 {
 	Speak( NpcId(), 1422 );
-	//SetScriptTimer( 15 );
 
 }
 
@@ -21811,7 +21341,6 @@ void CNpcScript::mafl_frankenstein_10()
 void CNpcScript::masa_roa_0()
 {
 	Speak( NpcId(), 1207 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_roa_1()
@@ -21880,7 +21409,6 @@ void CNpcScript::masa_roa_10()
 void CNpcScript::maew_troy_0()
 {
 	Speak( NpcId(), 1207 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_troy_1()
@@ -21949,7 +21477,6 @@ void CNpcScript::maew_troy_10()
 void CNpcScript::mafl_brooks_0()
 {
 	Speak( NpcId(), 1426 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_brooks_1()
@@ -22018,7 +21545,6 @@ void CNpcScript::mafl_brooks_10()
 void CNpcScript::mafl_demian_0()
 {
 	Speak( NpcId(), 1430 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_demian_1()
@@ -22087,7 +21613,6 @@ void CNpcScript::mafl_demian_10()
 void CNpcScript::mafl_atma_0()
 {
 	Speak( NpcId(), 1434 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_atma_1()
@@ -22156,7 +21681,6 @@ void CNpcScript::mafl_atma_10()
 void CNpcScript::mafl_chance_0()
 {
 	Speak( NpcId(), 1438 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_chance_1()
@@ -22225,7 +21749,6 @@ void CNpcScript::mafl_chance_10()
 void CNpcScript::masa_jacklin_pott_0()
 {
 	Speak( NpcId(), 1443 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_jacklin_pott_1()
@@ -22293,7 +21816,6 @@ void CNpcScript::masa_jacklin_pott_10()
 void CNpcScript::maew_rukas_0()
 {
 	Speak( NpcId(), 1447 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_rukas_1()
@@ -22361,7 +21883,6 @@ void CNpcScript::maew_rukas_10()
 void CNpcScript::maew_raundas_0()
 {
 	Speak( NpcId(), 1452 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_raundas_1()
@@ -22429,7 +21950,6 @@ void CNpcScript::maew_raundas_10()
 void CNpcScript::maew_pinanoco_0()
 {
 	Speak( NpcId(), 1457 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_pinanoco_1()
@@ -22497,7 +22017,6 @@ void CNpcScript::maew_pinanoco_10()
 void CNpcScript::mafl_kawibawibo04_0()
 {
 	Speak( NpcId(), 1462 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_kawibawibo04_1()
@@ -22565,7 +22084,6 @@ void CNpcScript::mafl_kawibawibo04_10()
 void CNpcScript::maew_idelruna_0()
 {
 	Speak( NpcId(), 1466 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_idelruna_1()
@@ -22633,7 +22151,6 @@ void CNpcScript::maew_idelruna_10()
 void CNpcScript::maew_gigaka_0()
 {
 	Speak( NpcId(), 1471 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::maew_gigaka_1()
@@ -22701,7 +22218,6 @@ void CNpcScript::maew_gigaka_10()
 void CNpcScript::masa_christmasrubi_0()
 {
 	Speak( NpcId(), 1476 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_christmasrubi_1()
@@ -22769,7 +22285,6 @@ void CNpcScript::masa_christmasrubi_10()
 void CNpcScript::mada_christmassnow_0()
 {
 	Speak( NpcId(), 1481 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mada_christmassnow_1()
@@ -22840,7 +22355,6 @@ void CNpcScript::mada_christmassnow_10()
 void CNpcScript::mafl_zandark_0()
 {
 	Speak( NpcId(), 1486 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_zandark_1()
@@ -22940,7 +22454,6 @@ void CNpcScript::mafl_zandark_10()
 void CNpcScript::mafl_asis_0()
 {
 	Speak( NpcId(), 1491 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_asis_1()
@@ -23039,7 +22552,6 @@ void CNpcScript::mafl_asis_10()
 void CNpcScript::mafl_ssunder_0()
 {
 	Speak( NpcId(), 1496 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ssunder_1()
@@ -23140,7 +22652,6 @@ void CNpcScript::mafl_ssunder_10()
 void CNpcScript::mafl_masics_0()
 {
 	Speak( NpcId(), 1501 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_masics_1()
@@ -23240,7 +22751,6 @@ void CNpcScript::mafl_masics_10()
 void CNpcScript::mafl_ringda_0()
 {
 	Speak( NpcId(), 1506 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ringda_1()
@@ -23312,7 +22822,6 @@ void CNpcScript::mafl_ringda_10()
 void CNpcScript::mafl_ria_0()
 {
 	Speak( NpcId(), 1511 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ria_1()
@@ -23384,7 +22893,6 @@ void CNpcScript::mafl_ria_10()
 void CNpcScript::mafl_ruks_0()
 {
 	Speak( NpcId(), 1516 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ruks_1()
@@ -23456,7 +22964,6 @@ void CNpcScript::mafl_ruks_10()
 void CNpcScript::mafl_pire_0()
 {
 	Speak( NpcId(), 1521 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_pire_1()
@@ -23529,7 +23036,6 @@ void CNpcScript::mafl_pire_10()
 void CNpcScript::npc_flyffkimpd_0()
 {
 	Speak( NpcId(), 1531 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::npc_flyffkimpd_1()
@@ -23599,7 +23105,6 @@ void CNpcScript::npc_flyffkimpd_10()
 void CNpcScript::mafl_colonpc_0()
 {
 	Speak( NpcId(), 1527 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_colonpc_1()
@@ -23667,7 +23172,6 @@ void CNpcScript::mafl_colonpc_10()
 void CNpcScript::mafl_angel_0()
 {
 	Speak( NpcId(), 1536 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_angel_1()
@@ -23735,7 +23239,6 @@ void CNpcScript::mafl_angel_10()
 void CNpcScript::mafl_devil_0()
 {
 	Speak( NpcId(), 1540 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_devil_1()
@@ -23803,7 +23306,6 @@ void CNpcScript::mafl_devil_10()
 void CNpcScript::mafl_bongbo_0()
 {
 	Speak( NpcId(), 1544 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_bongbo_1()
@@ -23871,7 +23373,6 @@ void CNpcScript::mafl_bongbo_10()
 void CNpcScript::mafl_stake_0()
 {
 	Speak( NpcId(), 1548 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_stake_1()
@@ -23939,7 +23440,6 @@ void CNpcScript::mafl_stake_10()
 void CNpcScript::mafl_jakgui_0()
 {
 	Speak( NpcId(), 1552 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_jakgui_1()
@@ -24007,7 +23507,6 @@ void CNpcScript::mafl_jakgui_10()
 void CNpcScript::mafl_ryar_0()
 {
 	Speak( NpcId(), 1556 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ryar_1()
@@ -24075,7 +23574,6 @@ void CNpcScript::mafl_ryar_10()
 void CNpcScript::mafl_donation_0()
 {
 	Speak( NpcId(), 1560 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_donation_1()
@@ -24144,7 +23642,6 @@ void CNpcScript::mafl_donation_10()
 void CNpcScript::mafl_goni_0()
 {
 	Speak( NpcId(), 1564 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_goni_1()
@@ -24213,7 +23710,6 @@ void CNpcScript::mafl_goni_10()
 void CNpcScript::mafl_festival_0()
 {
 	Speak( NpcId(), 1568 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_festival_1()
@@ -24283,7 +23779,6 @@ void CNpcScript::mafl_festival_10()
 void CNpcScript::mafl_costumenerupa_0()
 {
 	Speak( NpcId(), 1572 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_costumenerupa_1()
@@ -24354,7 +23849,6 @@ void CNpcScript::mafl_costumenerupa_10()
 void CNpcScript::mafl_flame_0()
 {
 	Speak( NpcId(), 1580 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_flame_1()
@@ -24424,7 +23918,6 @@ void CNpcScript::mafl_flame_10()
 void CNpcScript::masp_sanpres_0()
 {
 	Speak( NpcId(), 1584 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masp_sanpres_1()
@@ -24494,7 +23987,6 @@ void CNpcScript::masp_sanpres_10()
 void CNpcScript::mahe_raelra_0()
 {
 	Speak( NpcId(), 1588 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mahe_raelra_1()
@@ -24634,7 +24126,6 @@ void CNpcScript::masp_sancherco_10()
 void CNpcScript::mahe_raila_0()
 {
 	Speak( NpcId(), 1596 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mahe_raila_1()
@@ -24704,7 +24195,6 @@ void CNpcScript::mahe_raila_10()
 void CNpcScript::masp_tomas_0()
 {
 	Speak( NpcId(), 1600 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masp_tomas_1()
@@ -24774,7 +24264,6 @@ void CNpcScript::masp_tomas_10()
 void CNpcScript::mahe_reo_0()
 {
 	Speak( NpcId(), 1604 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mahe_reo_1()
@@ -24844,7 +24333,6 @@ void CNpcScript::mahe_reo_10()
 void CNpcScript::masp_smith_0()
 {
 	Speak( NpcId(), 1608 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masp_smith_1()
@@ -24914,7 +24402,6 @@ void CNpcScript::masp_smith_10()
 void CNpcScript::mahe_rio_0()
 {
 	Speak( NpcId(), 1612 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mahe_rio_1()
@@ -24986,7 +24473,6 @@ void CNpcScript::mahe_rio_10()
 void CNpcScript::mafl_reonan_0()
 {
 	Speak( NpcId(), 1616 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_reonan_1()
@@ -25058,7 +24544,6 @@ void CNpcScript::mafl_reonan_10()
 void CNpcScript::mafl_nerco_0()
 {
 	Speak( NpcId(), 1621 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_nerco_1()
@@ -25129,7 +24614,6 @@ void CNpcScript::mafl_nerco_10()
 void CNpcScript::mafl_hael_0()
 {
 	Speak( NpcId(), 1626 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_hael_1()
@@ -25200,7 +24684,6 @@ void CNpcScript::mafl_hael_10()
 void CNpcScript::masa_luzina_0()
 {
 	Speak( NpcId(), 1631 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_luzina_1()
@@ -25273,7 +24756,6 @@ void CNpcScript::masa_luzina_10()
 void CNpcScript::masa_nercha_0()
 {
 	Speak( NpcId(), 1636 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::masa_nercha_1()
@@ -25345,7 +24827,6 @@ void CNpcScript::masa_nercha_10()
 void CNpcScript::mafl_reodos_0()
 {
 	Speak( NpcId(), 1641 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_reodos_1()
@@ -25416,7 +24897,6 @@ void CNpcScript::mafl_reodos_10()
 void CNpcScript::mafl_hendel_0()
 {
 	Speak( NpcId(), 1646 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_hendel_1()
@@ -25487,7 +24967,6 @@ void CNpcScript::mafl_hendel_10()
 void CNpcScript::mafl_zoro_0()
 {
 	Speak( NpcId(), 1651 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_zoro_1()
@@ -25558,7 +25037,6 @@ void CNpcScript::mafl_zoro_10()
 void CNpcScript::mafl_ellain_0()
 {
 	Speak( NpcId(), 1656 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ellain_1()
@@ -25629,7 +25107,6 @@ void CNpcScript::mafl_ellain_10()
 void CNpcScript::mafl_ainher_0()
 {
 	Speak( NpcId(), 1661 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ainher_1()
@@ -25699,7 +25176,6 @@ void CNpcScript::mafl_ainher_10()
 void CNpcScript::mafl_sury_0()
 {
 	Speak( NpcId(), 1666 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_sury_1()
@@ -25770,7 +25246,6 @@ void CNpcScript::mafl_sury_10()
 void CNpcScript::dudk_drico_0()
 {
 	Speak( NpcId(), 1671 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::dudk_drico_1()
@@ -25838,7 +25313,6 @@ void CNpcScript::dudk_drico_10()
 void CNpcScript::mafl_fwcenter_0()
 {
 	Speak( NpcId(), 1676 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_fwcenter_1()
@@ -25909,7 +25383,6 @@ void CNpcScript::mafl_fwcenter_10()
 void CNpcScript::mafl_shain_0()
 {
 	Speak( NpcId(), 1680 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_shain_1()
@@ -25979,7 +25452,6 @@ void CNpcScript::mafl_shain_10()
 void CNpcScript::mafl_rangpang_0()
 {
 	Speak( NpcId(), 1685 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_rangpang_1()
@@ -26049,7 +25521,6 @@ void CNpcScript::mafl_rangpang_10()
 void CNpcScript::mafl_poneang_0()
 {
 	Speak( NpcId(), 1690 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_poneang_1()
@@ -26119,7 +25590,6 @@ void CNpcScript::mafl_poneang_10()
 void CNpcScript::mafl_reong_0()
 {
 	Speak( NpcId(), 1695 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_reong_1()
@@ -26189,7 +25659,6 @@ void CNpcScript::mafl_reong_10()
 void CNpcScript::mafl_tamtam_0()
 {
 	Speak( NpcId(), 1700 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_tamtam_1()
@@ -26259,7 +25728,6 @@ void CNpcScript::mafl_tamtam_10()
 void CNpcScript::mafl_ranggo_0()
 {
 	Speak( NpcId(), 1705 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_ranggo_1()
@@ -26329,7 +25797,6 @@ void CNpcScript::mafl_ranggo_10()
 void CNpcScript::mafl_toto_0()
 {
 	Speak( NpcId(), 1710 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_toto_1()
@@ -26399,7 +25866,6 @@ void CNpcScript::mafl_toto_10()
 void CNpcScript::mafl_sebrance_0()
 {
 	Speak( NpcId(), 1715 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_sebrance_1()
@@ -26469,7 +25935,6 @@ void CNpcScript::mafl_sebrance_10()
 void CNpcScript::mafl_donjobanni_0()
 {
 	Speak( NpcId(), 1720 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_donjobanni_1()
@@ -26539,7 +26004,6 @@ void CNpcScript::mafl_donjobanni_10()
 void CNpcScript::mafl_mordolrin_0()
 {
 	Speak( NpcId(), 1725 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_mordolrin_1()
@@ -26609,7 +26073,6 @@ void CNpcScript::mafl_mordolrin_10()
 void CNpcScript::mafl_jarcoba_0()
 {
 	Speak( NpcId(), 1730 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_jarcoba_1()
@@ -26679,7 +26142,6 @@ void CNpcScript::mafl_jarcoba_10()
 void CNpcScript::mafl_moneyjoba_0()
 {
 	Speak( NpcId(), 1735 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_moneyjoba_1()
@@ -26749,7 +26211,6 @@ void CNpcScript::mafl_moneyjoba_10()
 void CNpcScript::mafl_givemoney_0()
 {
 	Speak( NpcId(), 1740 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_givemoney_1()
@@ -26819,7 +26280,6 @@ void CNpcScript::mafl_givemoney_10()
 void CNpcScript::mafl_maple_0()
 {
 	Speak( NpcId(), 1744 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_maple_1()
@@ -26890,7 +26350,6 @@ void CNpcScript::mafl_maple_10()
 void CNpcScript::mafl_tifa_0()
 {
 	Speak( NpcId(), 1748 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_tifa_1()
@@ -26961,7 +26420,6 @@ void CNpcScript::mafl_tifa_10()
 void CNpcScript::mafl_snakedak_0()
 {
 	Speak( NpcId(), 1750 );
-	//SetScriptTimer( 15 );
 }
 
 void CNpcScript::mafl_snakedak_1()

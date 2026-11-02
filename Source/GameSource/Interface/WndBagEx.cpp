@@ -51,25 +51,7 @@ void CWndBagEx::InitItem( void )
 		}
 	}
 
-// 	if(g_pPlayer->m_Pocket.IsAvailable(0)) 
-// 	{
-// 		m_wndItemCtrl[0].InitItem( g_pPlayer->m_Pocket.GetPocket(0), APP_CANCEL_BLESSING );
-// 	}
 // 	// Check whether the bag is enabled
-// 	if(g_pPlayer->m_Pocket.IsAvailable(1)) 
-// 	{
-// 		m_bUse[0] = TRUE;
-// 		m_wndItemCtrl[1].InitItem( g_pPlayer->m_Pocket.GetPocket(1), APP_CANCEL_BLESSING );
-// 	}
-// 	else								   
-// 		m_bUse[0] = FALSE;
-// 	if(g_pPlayer->m_Pocket.IsAvailable(2)) 
-// 	{
-// 		m_bUse[1] = TRUE;
-// 		m_wndItemCtrl[2].InitItem( g_pPlayer->m_Pocket.GetPocket(2), APP_CANCEL_BLESSING );
-// 	}
-// 	else								   
-// 		m_bUse[1] = FALSE;
 }
 
 void CWndBagEx::OnDraw( C2DRender* p2DRender ) 
@@ -144,9 +126,6 @@ void CWndBagEx::OnInitialUpdate()
 	CWndTabCtrl* pTab1 = (CWndTabCtrl*) GetDlgItem( WIDC_EXBAG1 );
 	CWndTabCtrl* pTab2 = (CWndTabCtrl*) GetDlgItem( WIDC_EXBAG2 );
 	
-	//pTab0->SetVisible(false);
-	//pTab1->SetVisible(false);
-	//pTab2->SetVisible(false);
 
 	if( g_WndMng.GetApplet( APP_TRADE ) ||
 		g_WndMng.GetWndBase( APP_POST_READ ) || 
@@ -317,7 +296,6 @@ void CWndBagEx::OnMouseWndSurface( CPoint point )
 		{
 			// If in use, show the time
 			time_t nRemain = g_pPlayer->m_Pocket.GetExpirationDate( 1 ) - time( NULL );
-//			time_t nRemain = (g_pPlayer->m_Pocket.GetPocket(1))->GetExpirationDate() - time(NULL);
 			/*
 			int nHour = (int)(nRemain / 3600);
 			int nMin  = (int)((nRemain % 3600) / 60);
@@ -352,7 +330,6 @@ void CWndBagEx::OnMouseWndSurface( CPoint point )
 		{
 			// If in use, show the time
 			time_t nRemain = g_pPlayer->m_Pocket.GetExpirationDate( 2 ) - time( NULL );
-//			time_t nRemain = (g_pPlayer->m_Pocket.GetPocket(2))->GetExpirationDate() - time(NULL);
 			/*
 			int nHour = (int)(nRemain / 3600);
 			int nMin  = (int)((nRemain % 3600) / 60);
@@ -415,7 +392,6 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					UINT SelectCount = pWndItemCtrl->GetSelectedCount();
 					if( SelectCount != 1)
 					{
-						//g_WndMng.PutString( "Equipped items cannot be put in", NULL, 0xffffff00 );
 						g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
 						
 					}
@@ -491,7 +467,6 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					UINT SelectCount = pWndItemCtrl->GetSelectedCount();
 					if( SelectCount != 1)
 					{
-						//g_WndMng.PutString( "Equipped items cannot be put in", NULL, 0xffffff00 );
 						g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
 						
 					}
@@ -540,7 +515,6 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		switch( nID )
 		{
 			case 100: // icon
-//				m_wndItemCtrl.SetWndRect( m_wndItemCtrl.GetWindowRect( TRUE ) );
 				break;
 			case WTBID_REPORT:
 				break;

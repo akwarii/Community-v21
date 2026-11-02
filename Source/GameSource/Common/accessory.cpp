@@ -33,7 +33,6 @@ std::vector<SINGLE_DST>* CAccessoryProperty::GetDst( DWORD dwItemId, int nAbilit
 	std::map<DWORD, std::vector<SINGLE_DST>*>::iterator i	= m_mapAccessory.find( dwItemId );
 	if( i != m_mapAccessory.end() )
 	{
-//		if( nAbilityOption >= 0 && static_cast<int>( i->second->size() ) > nAbilityOption )
 		{
 			return &( i->second[nAbilityOption] );
 		}

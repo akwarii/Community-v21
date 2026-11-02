@@ -17,7 +17,6 @@ class FLScriptFileManager
 
 		bool	LoadMoveFileList( const TCHAR* pszFileName ) const;
 
-//		DWORD	GetOrder( const TCHAR* pszKey ) const;
 
 		void	GetScriptFileFullPath( TCHAR* pszFullPath, size_t size, const TCHAR* pszFileName ) const;
 
@@ -34,7 +33,6 @@ class FLScriptFileManager
 		TCHAR	m_szResourcePath[ _MAX_PATH ];
 		TCHAR	m_szScriptPath[ _MAX_PATH ];
 
-//		enum E_ORDER { E_NONE = 0, E_MOVE, E_DELETE };
 };
 
 #define		g_pScriptFileManager		FLScriptFileManager::GetInstance()

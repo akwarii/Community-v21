@@ -17,7 +17,6 @@
 #define MPU OLD_MPU
 #endif
 
-//const float MPU_INV = 1.0f / float(MPU);
 
 #define INIT_HEIGHT		0
 #define MAX_LAYER		20

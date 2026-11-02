@@ -87,10 +87,8 @@ typedef	struct	tagON_DIE
 typedef struct tagREPLACEOBJ
 {
 	CMover*		pObj;
-//	DWORD		dwOldWorldID;
 	DWORD		dwWorldID;
 	D3DXVECTOR3	vPos;
-//	DWORD		dpid;
 	u_long		uIdofMulti;
 #ifdef __LAYER_1015
 	int		nLayer;
@@ -245,7 +243,6 @@ public:
 
 public:
 	void			Process();
-	//void			ModifyView( CCtrl* pCtrl );
 	BOOL			ReadWorld( const CRect & rcLandscapce ); 
 	BOOL			PreremoveObj( OBJID objid );
 	CObj*			PregetObj( OBJID objid );
@@ -256,7 +253,6 @@ public:
 	CMover*			FindMover( LPCTSTR szName );
 private:
 	int				IsOverlapped( int c, int p, int r, int w );
-	//void			AddItToView( CCtrl* pCtrl );
 	void			_add();
 	void			_process();
 	void			_modifylink();
@@ -274,7 +270,6 @@ public:
 	static CObj*		m_asfxCull[ MAX_DISPLAYSFX ];
 	static int			m_nObjCullSize;
 	static int			m_nSfxCullSize;
-//	static CWeather		m_weather;
 	static CCamera*		m_pCamera;
 	static D3DXMATRIX	m_matProj;
 	static D3DCOLOR		m_dwBgColor;
@@ -631,7 +626,6 @@ public:
 	BOOL			LoadPatrol();
 
 
-	//pWorld->m_linkMap.CreateLinkMap( nLayer );
 };
 
 
@@ -725,9 +719,7 @@ inline CPatch* CWorld::GetPatch( D3DXVECTOR3 vPos )
 
 inline BOOL CWorld::VecInWorld( FLOAT x, FLOAT z )
 {
-//	if( x < 0 || z < 0 || (int)x >= m_nLandWidth * ( MAP_SIZE * MPU ) - 4 || 
 //	(int)z >= m_nLandHeight * ( MAP_SIZE * MPU ) - 4 )
-//		return FALSE;
 
 	float inv_mpu = 1.0f / (float)m_iMPU;
 
@@ -826,7 +818,6 @@ extern CObj *GetLastPickObj( void );
 					; ++__it )																							\
 				{																										\
 					_pObj		= __it._MyType();
-					//_pObj		= __it->second;
 					
 
 #define END_LINKMAP									\

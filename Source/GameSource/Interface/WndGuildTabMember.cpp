@@ -187,7 +187,6 @@ bool prAliasDesc(MEMBERLIST player1, MEMBERLIST player2)
 
 CWndGuildTabMember::CWndGuildTabMember() 
 { 
-//	m_pListCtrl = NULL;
 	m_nMax = 0;
 	m_nCurrentList = 0;
 	m_nSelect = 0;
@@ -205,7 +204,6 @@ CWndGuildTabMember::CWndGuildTabMember()
 
 CWndGuildTabMember::~CWndGuildTabMember() 
 { 
-//	SAFE_DELETE( m_pListCtrl );
 } 
 
 void CWndGuildTabMember::OnDraw( C2DRender* p2DRender ) 
@@ -357,13 +355,7 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 		}
 
 ////sun: 10th Succession system	Neuz, World, Trans
-//		else if( prj.m_aJob[ pMember->nJob ].dwJobType == JTYPE_MASTER )
-//			pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( sx +  50, sy-3 ), ( 70 + pMember->nJob - 16 ) + ( 8 * pMember->nSex ), &pVertices, Color );
-//		else if( prj.m_aJob[ pMember->nJob ].dwJobType == JTYPE_HERO )
-//			pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( sx +  50, sy-3 ), ( 70 + pMember->nJob - 24 ) + ( 8 * pMember->nSex ), &pVertices, Color );
 ////sun: 10th Succession system	Neuz, World, Trans
-//		else
-//			pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( sx +  50, sy-3 ), 12 + pMember->nJob + ( 6 * pMember->nSex ), &pVertices, Color );
 
 //sun: 10th Succession system	Neuz, Worl233d, Trans
 //sun: 11, messenger window improvements
@@ -375,7 +367,6 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 		}
 		else if(prj.m_aJob[ pMember->nJob ].dwJobType == JTYPE_HERO)
 		{
-			//strLevel = "HERO";
 			strLevel.Format("%d-H", pMember->nLevel);					//gmpbigsun(20100920) : #10092 hero level display
 			p2DRender->TextOut( sx + 120, sy, strLevel, dwColor );		//gmpbigsun(20100816) : #9614 spacing adjustment
 		}
@@ -419,7 +410,6 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 //sun: 11, messenger window improvements
 	pWndWorld->m_texPlayerDataIcon.Render( m_pApp->m_pd3dDevice, pVertex, ( (int) pVertices - (int) pVertex ) / sizeof( TEXTUREVERTEX2 ) );
 	
-	//	delete pVertex;
 	SAFE_DELETE_ARRAY( pVertex );
 } 
 void CWndGuildTabMember::OnInitialUpdate() 
@@ -578,7 +568,6 @@ BOOL CWndGuildTabMember::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBas
 				else
 				{
 					if( g_GuildCombatMng.m_bRequest && g_GuildCombatMng.m_nState != CGuildCombat::CLOSE_STATE && g_GuildCombatMng.m_nGCState != CGuildCombat::WAR_CLOSE_STATE )
-					//if( g_GuildCombatMng.m_nState != CGuildCombat::CLOSE_STATE && g_GuildCombatMng.m_nGCState != CGuildCombat::WAR_CLOSE_STATE )
 						g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_GUILDCOMBAT_NOT_LEAVE_GUILD ) );		//"Needs fixing: a guild that applied for guild battle cannot leave the guild during the battle" );
 //sun: 11, 1:1 guild battle
 					else if( g_GuildCombat1to1Mng.m_nState != CGuildCombat1to1Mng::GC1TO1_CLOSE )
@@ -745,8 +734,6 @@ BOOL CWndGuildTabMember::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 {
 	int		nZoom = 64;
 	
-//    if( nFlags & MK_SHIFT )
-//		nZoom /= 8;
 	if( zDelta > 0 )
 		m_nCurrentList -= 3;
 	else

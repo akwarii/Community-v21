@@ -156,7 +156,6 @@ CWndTooltip* CWndTooltip::_GetThis( )
 	{
 		stWnd.Initialize();
 		bInit = TRUE;
-	//	stWnd.SetVisible( FALSE );	//Hide it initially.
 	}
 	return &stWnd;
 }

@@ -107,12 +107,10 @@ void CWndTotalOption::OnInitialUpdate()
 
 //sun: 12, Option window improvement
 	tabTabItem.pszText = prj.GetText(TID_TOOLTIP_OPT_VIDEOAUDIO);
-	//tabTabItem.pszText = prj.GetText(TID_APP_OPTION_VIDEO);
 	tabTabItem.pWndBase = &m_OptTabVideoSnd;
 	pWndTabCtrl->InsertItem( 0, &tabTabItem );
 
 	tabTabItem.pszText = prj.GetText(TID_TOOLTIP_OPT_GAME);
-	//tabTabItem.pszText = prj.GetText(TID_APP_OPTION_GAME);
 	tabTabItem.pWndBase = &m_OptTabGame;
 	pWndTabCtrl->InsertItem( 1, &tabTabItem );
 

@@ -61,7 +61,6 @@ bool	FLDumpInstaller::Install( FLDumper* pDumper, int nLevel )
 
 
 //#ifndef	_DEBUG
-//	::_set_error_mode( _OUT_TO_STDERR );
 //#endif
 
 	::_set_new_mode( 1 ); // Force malloc() to call new handler too

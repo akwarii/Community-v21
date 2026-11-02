@@ -97,18 +97,12 @@ void CGuild::MeritResultMsg( CONTRIBUTION_RESULT cbResult )
 	case CONTRIBUTION_FAIL_MAXLEVEL:	// When the guild has already reached max level.
 		g_WndMng.PutString( prj.GetText( TID_GAME_GUILDMERITMAXLEVEL ), NULL, prj.GetTextColor( TID_GAME_GUILDMERITMAXLEVEL ) );
 		break;
-//	case CONTRIBUTION_FAIL_GUILD_OVERFLOW_PXP:	// When guild PXP exceeds the limit (4.2 billion).
-//		g_WndMng.PutString( prj.GetText( TID_GAME_GUILDMERITMAXLEVEL ), NULL, prj.GetTextColor( TID_GAME_GUILDMERITMAXLEVEL ) );
-//		break;
 	case CONTRIBUTION_FAIL_GUILD_OVERFLOW_PENYA:// When guild Penya exceeds the limit (4.2 billion).
 		g_WndMng.PutString( prj.GetText( TID_GAME_GUILDMAXBANKGOLD ), NULL, prj.GetTextColor( TID_GAME_GUILDMAXBANKGOLD ) );
 		break;
 	case CONTRIBUTION_FAIL_INVALID_CONDITION:	// Contribution failed due to a server error.
 		g_WndMng.PutString( prj.GetText( TID_GAME_GUILDMERITSYSERROR ), NULL, prj.GetTextColor( TID_GAME_GUILDMERITSYSERROR ) );
 		break;
-//	case CONTRIBUTION_FAIL_OVERFLOW_PXP:	// When personal PXP exceeds the limit (4.2 billion).
-//		g_WndMng.PutString( prj.GetText( TID_GAME_GUILDMERITMAXLEVEL ), NULL, prj.GetTextColor( TID_GAME_GUILDMERITMAXLEVEL ) );
-//		break;
 	case CONTRIBUTION_FAIL_OVERFLOW_PENYA:	// When personal Penya exceeds the limit (4.2 billion).
 		g_WndMng.PutString( prj.GetText( TID_GAME_GUILDMERITMAXGOLD ), NULL, prj.GetTextColor( TID_GAME_GUILDMERITMAXGOLD ) );
 		break;

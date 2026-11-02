@@ -80,7 +80,6 @@ void FLLevelDropItem_Mng::load_DropLevelSpec()
 		return;
 	}
 
-	//kScript.GetToken();
 
 	if( kScript.tok == FINISHED )
 		FLERROR_LOG( PROGRAM_NAME, _T( "ERROR FINISHIED" ) );
@@ -126,8 +125,6 @@ void FLLevelDropItem_Mng::load_DropLevelSpec()
 		const int nItemCountMax	= kScript.GetNumber( TRUE );
 		const int nQuestID		= kScript.GetNumber( TRUE );
 
-		//if( line == 1 )\t\t\t\t//Skip title
-		//	continue;
 
 		//2. insert
 		if( dwCurrEventID != NULL_ID && dwCurrEventID != 0 )

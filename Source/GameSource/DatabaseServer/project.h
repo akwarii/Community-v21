@@ -126,7 +126,6 @@ public:
 	std::vector<BEGINITEM>	m_aryBeginItem;
 	CMapStrToPtr	m_mapBeginPos;
 	JOBITEM		m_jobItem[MAX_JOBITEM];
-//	DWORD	m_aExpJobLevel[MAX_EXPJOBLEVEL + 1];
 
 	std::set<std::string>		m_sInvalidNames;
 	BOOL	LoadInvalidName( void );

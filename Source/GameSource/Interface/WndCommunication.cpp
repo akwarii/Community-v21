@@ -113,8 +113,6 @@ void CWndMacroChat::OnLButtonDown(UINT nFlags, CPoint point)
 		m_GlobalShortcut.m_pFromWnd = this;
 		m_GlobalShortcut.m_pTexture = m_pTexMacro; //.m_pFromWnd   = this;
 		m_GlobalShortcut.m_dwData = 0;
-		//CWndEdit* pWndEdit = (CWndEdit*)pWndChat->GetDlgItem( WIDC_EDIT );
-		//strcpy( m_GlobalShortcut.m_szString, pWndEdit->m_string );
 
 		CString strFormat;
 		strFormat = pWndEdit->m_string;
@@ -137,7 +135,6 @@ void CWndMacroChat::OnMouseMove(UINT nFlags, CPoint point)
 }
 void CWndMacroChat::OnInitialUpdate()
 {
-	//m_ptexMacroe.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_ICON, "icon_MacroChat.dds" ), 0xffff00ff );
 	m_pTexMacro = m_textureMng.AddTexture( m_pApp->m_pd3dDevice, MakePath( DIR_ICON, "icon_MacroChat.dds" ), 0xffff00ff );//, bMyLoader );
 	m_texMacroChat.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"wndButtMacroChat.bmp" ), 0xffff00ff );
 }
@@ -170,7 +167,6 @@ CWndChat::CWndChat()
 #endif // __IMPROVE_MAP_SYSTEM
 {
 	m_pWndCommand = NULL;
-//	m_timerInsMsg.Set( MIN( 1 ) );
 	m_timerInsMsg.Set( MIN( 2 ) );  // Increase help display interval
 	m_timerAlertGGrade.Set( MIN(60) );	//sun: 10, __CSC_GAME_GRADE
 	m_nInsMsgCnt = 0;
@@ -195,19 +191,12 @@ void CWndChat::OnDraw(C2DRender* p2DRender)
 {
 	if( g_pPlayer == NULL )
 		return;
-	//if( timer.IsTimeOut() )
-	//{
-	//	timer.Set( SEC( 10 ) );
-	//	if( szMessage[ nMsgCnt ][0] )
-	//		PutString( szMessage[ nMsgCnt ++ ] );
-	//}
 	if( g_Option.m_nInstantHelp )
 	{
 		CString string;
 		if( m_strArray.GetSize() && m_timerInsMsg.TimeOut() )
 		{
 			m_timerInsMsg.Reset();
-			//string = "[Help] ";
 			string  = prj.GetText(TID_SYS_HELP);
 			string += " ";
 			string += m_strArray.GetAt( m_nInsMsgCnt );
@@ -246,7 +235,6 @@ void CWndChat::OnDraw(C2DRender* p2DRender)
 
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR || g_xFlyffConfig->GetMainLanguage() == LANG_TWN || g_xFlyffConfig->GetMainLanguage() == LANG_HK )
 	{
-		//static TCHAR text[12] = { 0 };
 		TCHAR text[12] = { 0, };	//gmpbigsun(20100809) : There is a problem that text is static so it is not always initialized.
 		static wchar_t* wText = g_imeMgr.GetStringIndicator();
 
@@ -309,7 +297,6 @@ void CWndChat::OnInitialUpdate()
 {
 	CWndNeuz::OnInitialUpdate();
 
-	//AddWndStyle( WBS_THICKFRAME );
 
 	m_timerDobe.Set( SEC( 5 ) );
 
@@ -382,11 +369,8 @@ void CWndChat::OnInitialUpdate()
 	rect.left = 75;
 	rect.right -= 134;
 	rect.DeflateRect( 1, 1 );
-	//rect.left = rect.Width() * 20 / 100;
-	//m_wndEdit.AddWndStyle( WBS_NODRAWFRAME );
 	m_wndEdit.Create( g_Neuz.GetSafeHwnd(), WBS_NODRAWFRAME, rect, this, 1001 );
 */
-//	m_texEdit.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, "WndChat2.bmp" ), 0xffff00ff, TRUE );
 /*
 	rect = GetClientRect();
 	rect.top = rect.bottom - 20;
@@ -414,7 +398,6 @@ void CWndChat::OnInitialUpdate()
 /*
 	rect = GetClientRect();
 	rect.left = rect.right - 100;
-	//rect.bottom -= 80;
 	rect.DeflateRect( 1, 1 );
 	m_wndReceiver.AddWndStyle( WBS_VSCROLL );
 	m_wndReceiver.AddWndStyle( WBS_NOFRAME );
@@ -426,7 +409,6 @@ void CWndChat::OnInitialUpdate()
 	m_wndReceiver.m_string.Reset( m_pFont, &rect);
 */
 
-	//CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
 	SetChannel( TRUE );
 	CWndButton* pWndRadio1 = (CWndButton*)GetDlgItem( WIDC_RADIO1 );
 	CWndButton* pWndRadio2 = (CWndButton*)GetDlgItem( WIDC_RADIO2 );
@@ -445,9 +427,7 @@ void CWndChat::OnInitialUpdate()
 			pWndRadio6->SetCheck( TRUE );	
 	}
 	//pWndText->m_string.Init(
-	//pWndText->m_string = g_WndMng.m_ChatString;
 	pWndText->m_nLineSpace = 2;
-	//pWndText->m_string.Reset( m_pFont, &pWndText->GetClientRect() );
 	
 	//pWndText->
 	/*
@@ -463,7 +443,6 @@ void CWndChat::OnInitialUpdate()
 
 	//flyingjin : Remove the Default folder and put in per-country folders
 	LoadTGA( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndChatEdit00_1.tga" ), &m_wndChatEdit[0] );
-//	LoadTGA( MakePath( DIR_THEME, "WndChatEdit00.tga" ), &m_wndChatEdit[0] );	
 
 	LoadTGA( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndChatEdit01.tga" ), &m_wndChatEdit[1] );
 	LoadTGA( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "WndChatEdit02.tga" ), &m_wndChatEdit[2] );
@@ -566,31 +545,17 @@ BOOL CWndChat::Process ()
 	}
 
 	//Transparent
-	//if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
-	//{
-	//	CRect rect = this->GetClientRect();
 
-	//	if( rect.PtInRect( GetMousePoint() ) )
-	//	{
 	//		//if( m_nAlphaCount < 255 )
 	//		//	++m_nAlphaCount;
 	//		//else 
 	//		//	m_nAlphaCount = 255;
-	//		m_nAlphaCount = 255;
 
-	//		this->SwitchMode( MODE_NORMAL );
-	//	}
-	//	else 
-	//	{
 	//		//if( m_nAlphaCount > 0 )
 	//		//	--m_nAlphaCount;
 	//		//else 
 	//		//	m_nAlphaCount = 0;
-	//		m_nAlphaCount = 10;
 
-	//		this->SwitchMode( MODE_TARNSPARENT );
-	//	}
-	//}
 	
 	return CWndBase::Process();
 }
@@ -685,8 +650,6 @@ void CWndChat::OnSetFocus(CWndBase* pOldWnd)
 }
 void CWndChat::OnKillFocus(CWndBase* pNewWnd)
 {
-	//if( m_pWndCommand && pNewWnd != m_pWndCommand )
-	//	m_pWndCommand->Destroy();
 }
 BOOL CWndChat::Initialize(CWndBase* pWndParent,DWORD dwWndId)
 {
@@ -694,7 +657,6 @@ BOOL CWndChat::Initialize(CWndBase* pWndParent,DWORD dwWndId)
 	CRect rect( 154, rectWindow.Height() - 100, 154 + rectWindow.Width() - 300, rectWindow.Height() );
 	SetTitle( GETTEXT( TID_APP_COMMUNICATION_CHAT ) );
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, WBS_KEY| WBS_THICKFRAME, CPoint( 792, 130 ), pWndParent );
-	//return CWndNeuz::Create( 0|WBS_MOVE|/*WBS_DOCKABLE|*/WBS_SOUND|WBS_CAPTION|WBS_THICKFRAME|WBS_MAXIMIZEBOX, rect, &g_WndMng, dwWndId);
 }
 
 /*
@@ -1181,7 +1143,6 @@ void CWndChat::Parsing( CString string )
 		{
 			if( string.Find( pProp->szLink ) != -1 )
 			{
-			//	g_pPlayer->SendActMsg( OBJMSG_MOTION, pProp->dwID );
 			}
 		}
 	}
@@ -1850,10 +1811,7 @@ void CWndChat::OnLButtonUp(UINT nFlags, CPoint point)
 	if(IsWndRoot())
 		return;
 
-	//if(IsWndStyle(WBS_CAPTION) && m_bPickup)
 	{//
-	//	m_wndTitleBar.m_wndMinimize.SetVisible(TRUE);
-		//m_wndTitleBar.m_wndMaximize.SetVisible(TRUE);
 	}
 	if( g_WndMng.m_pWndWorld )
 	{
@@ -1861,7 +1819,6 @@ void CWndChat::OnLButtonUp(UINT nFlags, CPoint point)
 		CPoint p;
 		p.x = point.x + rect.left;
 		p.y = point.y + rect.top;
-//		g_WndMng.m_pWndWorld->m_bLButtonDown = TRUE;
 		g_WndMng.m_pWndWorld->OnLButtonUp( nFlags, p );
 	}
 }
@@ -1893,7 +1850,6 @@ void CWndChat::OnLButtonDown(UINT nFlags, CPoint point)
 				{
 					//Request item data from the server using key, masterID, ItemOID
 					T_PACKET_ITEM_LINK kPacketData = { 0 };
-					//mem_set( &kPacketData, 0, sizeof( kPacketData ) );
 					kPacketData.dwStringId = iter->first;
 					kPacketData.dwPlayerId = kData._masterID;
 					kPacketData.dwObjId = kData._itemID;
@@ -2064,7 +2020,6 @@ void CWndChat::OnRButtonUp(UINT nFlags, CPoint point)
 		CPoint p;
 		p.x = point.x + rect.left;
 		p.y = point.y + rect.top;
-//		g_WndMng.m_pWndWorld->m_bRButtonDown = TRUE;
 		g_WndMng.m_pWndWorld->OnRButtonUp( nFlags, p );
 	}
 }
@@ -2077,7 +2032,6 @@ void CWndChat::OnMouseMove(UINT nFlags, CPoint point)
 		CPoint p;
 		p.x = point.x + rect.left;
 		p.y = point.y + rect.top;
-//		g_WndMng.m_pWndWorld->m_bRButtonDown = TRUE;
 		g_WndMng.m_pWndWorld->OnMouseMove( nFlags, p );
 	}
 }
@@ -2307,7 +2261,6 @@ BOOL CWndChatLog::Initialize(CWndBase* pWndParent,DWORD dwWndId)
 	CRect rect( 154, rectWindow.Height() - 100, 154 + rectWindow.Width() - 300, rectWindow.Height() );
 	SetTitle( GETTEXT( TID_APP_COMMUNICATION_CHAT ) );
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, WBS_THICKFRAME, CPoint( 792, 130 ), pWndParent );
-//	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 792, 130 ), pWndParent );
 }
 
 void CWndChatLog::OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags)
@@ -2420,7 +2373,6 @@ void CWndChatLog::OnSize(UINT nType, int cx, int cy)
 {
 	CRect rectEdit;
 	CRect rect = GetClientRect();
-	//rect.left = 60;
 	rect.top = 10;
 	rect.left = 6;
 	rect.right -= 0;

@@ -1644,7 +1644,6 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemUltimateTrans( FLWSUser* pUser, const FL
 		g_DPSrvr.OnLogItem( aLogItem, &CreateItem, 1 );
 
 			// Grant NPC experience
-		//g_xBarunaUpgradeNpc->AddExpToBarunaNPC( pUser, IUTYPE_ENCHANT_GENERAL, 1, dwResult );
 
 		// Remove material items
 		g_DPSrvr.PutItemLog( pUser, "N", "BARUNA_ULTIMATE_UPDATE_TRANS_MATERIAL1", pMaterialItem1 );

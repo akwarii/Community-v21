@@ -25,8 +25,6 @@ CDPSrvr::CDPSrvr()
 	m_nMaxConn		=	MAX_CONN;
 	m_bReloadPro	= TRUE;
 	
-// 	memset( m_sAddrPmttd, 0, sizeof(m_sAddrPmttd) );
-// 	m_nSizeofAddrPmttd	= 0;
 
 	memset( m_nIPCut, 0, sizeof( m_nIPCut ) );
 	m_nSizeofIPCut	= 0;
@@ -121,7 +119,6 @@ void CDPSrvr::OnAddAccount( CAr & ar, DPID dpid1, DPID dpid2 )
 
 
 	CTime tmBirthDate;
-//	if( _GetContentState( CT_SHUTDOWN_RULE  ) == CS_VER1 )
 	{
 		ar >> tmBirthDate;
 	}
@@ -143,16 +140,7 @@ void CDPSrvr::OnAddAccount( CAr & ar, DPID dpid1, DPID dpid2 )
 			cbResult = ACCOUNT_EXTERNAL_ADDR;
 		}
 
-// 		CMclAutoLock	Lock( m_csAddrPmttd );
 // 
-// 		int i = 0;
-// 		for( ; i < m_nSizeofAddrPmttd; i++ )
-// 		{
-// 			if( strstr( lpAddr, m_sAddrPmttd[i] ) )
-// 				break;		// check passed 
-// 		}
-// 		if( i == m_nSizeofAddrPmttd )
-// 			cbResult = ACCOUNT_EXTERNAL_ADDR;	 
 	}
 
 	{
@@ -221,26 +209,10 @@ void CDPSrvr::OnPing( CAr & /*ar*/, DPID dpid1, DPID dpid2 )
 }
 
 // bool CDPSrvr::LoadAddrPmttd( LPCTSTR lpszFileName )
-// {
-// 	CMclAutoLock	Lock( m_csAddrPmttd );
 // 
-// 	m_nSizeofAddrPmttd	= 0;
 // 
 // 	CScanner s;
 // 
-// 	if( s.Load( lpszFileName ) )
-// 	{
-// 		s.GetToken();
-// 		while( s.tok != FINISHED )
-// 		{
-// 			FLStrcpy( m_sAddrPmttd[m_nSizeofAddrPmttd], _countof( m_sAddrPmttd[m_nSizeofAddrPmttd] ), (LPCSTR)s.Token );
-// 			++m_nSizeofAddrPmttd;
-// 			s.GetToken();
-// 		}
-// 		return true;
-// 	}
-// 	return false;
-// }
 
 
 BOOL CDPSrvr::LoadIPCut( LPCSTR lpszFileName )

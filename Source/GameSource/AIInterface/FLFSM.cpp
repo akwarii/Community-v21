@@ -23,9 +23,5 @@ void IFSM::sendAIMsg( const DWORD dwMessage, const DWORD dwParam1, const DWORD d
 {
 	UpdateAI( dwMessage, dwParam1, dwParam2 );
 	//AIMSG msg;
-	//msg.dwMessage			= dwMessage;
-	//msg.dwParam1			= dwParam1;
-	//msg.dwParam2			= dwParam2;
-	//UpdateAI( msg );
 }
 

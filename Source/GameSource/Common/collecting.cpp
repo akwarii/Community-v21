@@ -23,7 +23,6 @@ int CCollectingProperty::GetCool( int nAbilityOption )
 
 DWORD CCollectingProperty::GetItem( void )
 {
-//	DWORD dwRand	= xRandom( 10000 );	// 0 ~ 9999
 	DWORD dwRand	= xRandom( 1000000000 );	// 0 ~ 999999999
 	for( int i = 0; i < (int)( m_aItem.size() ); i++ )
 	{
@@ -37,7 +36,6 @@ DWORD CCollectingProperty::GetItem( void )
 #ifdef BATTERY_PREMIUM
 DWORD CCollectingProperty::GetPremiumItem( void )
 {
-//	DWORD dwRand	= xRandom( 10000 );	// 0 ~ 9999
 	DWORD dwRand	= xRandom( 1000000000 );	// 0 ~ 999999999
 	for( int i = 0; i < (int)( m_aPremiumItem.size() ); i++ )
 	{

@@ -61,8 +61,6 @@ void FLCooperativeContributions::TryReward_LoginUser( FLWSUser & User )
 		typedef		FLContribution::GlobalRewardVec		GlobalVec;
 		for( GlobalVec::const_iterator itGlobal = contribution.m_vecReward_Global.begin(); itGlobal != contribution.m_vecReward_Global.end(); ++itGlobal )
 		{
-			//IGlobalReward * p = *itGlobal;
-			//p->RewardNotify( User );
 		}
 		
 		//Personal reward
@@ -257,7 +255,6 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				LPCHARACTER pCharacter = prj.GetCharacter( szCharacterKey );
 				if( pCharacter == NULL )  
 				{
-					//VMessageBox( MB_OK, _T( "[ NOT EXIST or CAN'T LOADED NPC(%s) -  character : szCharacterKey ]" ), szCharacterKey );
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ NOT EXIST or CAN'T LOADED NPC(%s) -  character : szCharacterKey ]" ), szCharacterKey );
 					RELEASE_BREAK;
 					return;
@@ -265,10 +262,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 
 				if( pCharacter->m_dwContributionID != 0 )
 				{
-					//VMessageBox( MB_OK, _T( "[ DUPLICATE CHARACTER - szCharacterKey(%s), dwContributionID(%u) ]" ), szCharacterKey, dwContributionID );
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATE CHARACTER - szCharacterKey(%s), dwContributionID(%u) ]" ), szCharacterKey, dwContributionID );
-					//RELEASE_BREAK;
-					//return;	//05
 				}
 
 				pCharacter->m_dwContributionID	= dwContributionID;
@@ -294,7 +288,6 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				const FLTm sDate	= FLStringToFLTm( strStartDate.c_str(), ( strStartDate.size() == FLTm::DATETIME_STRING_MAX - 1 ) ? FLTm::E_FORMAT::YYYYMMDD_HHMMSS : FLTm::E_FORMAT::YYYYMMDD );		//start date
 				if( sDate == INVALID_DATETIME )
 				{
-					//VMessageBox( MB_OK, _T( "[ INVALID DATA : startDate(%s) ]" ), script.Token );
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startDate(%s) ]" ), script.Token );
 					RELEASE_BREAK;
 				}
@@ -306,7 +299,6 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				FLTm eDate			= FLStringToFLTm( strEndDate.c_str(), ( strEndDate.size() == FLTm::DATETIME_STRING_MAX - 1 ) ? FLTm::E_FORMAT::YYYYMMDD_HHMMSS : FLTm::E_FORMAT::YYYYMMDD );	//end date
 				if( eDate == INVALID_DATETIME )
 				{
-					//VMessageBox( MB_OK, _T( "[ INVALID DATA : endDate(%s) ]" ), script.Token );
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endDate(%s) ]" ), script.Token );
 					RELEASE_BREAK;
 				}
@@ -315,7 +307,6 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				{
 					if( FLAddDateTime( eDate, FLTm::ONE_DAY_SECOND ) == FALSE )							
 					{
-						//VMessageBox( MB_OK, _T( "[ INVALID DATA : endDate 2(%s) ]" ), script.Token );
 						FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endDate 2(%s) ]" ), script.Token );
 						RELEASE_BREAK;
 					}
@@ -324,7 +315,6 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				if( sDate >= eDate )
 				{
 					//VMessageBox( MB_OK, _T( "[ INVALID PERIOD DATA: ContributionID(%u) startDate(%s) endDate(%s) ]" )
-					//	, dwContributionID, FLTmToString( sDate, FLTm::E_FORMAT::YYYYMMDD ).c_str(), FLTmToString( eDate, FLTm::E_FORMAT::YYYYMMDD ).c_str() );
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID PERIOD DATA: ContributionID(%u) startDate(%s) endDate(%s) ]" )
 						, dwContributionID, FLTmToString( sDate, FLTm::E_FORMAT::YYYYMMDD ).c_str(), FLTmToString( eDate, FLTm::E_FORMAT::YYYYMMDD ).c_str() );
 					RELEASE_BREAK;
@@ -340,7 +330,6 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				{
 					if( pContribution->m_tmStartDate != INVALID_DATETIME || pContribution->m_tmEndDate != INVALID_DATETIME )
 					{
-						//VMessageBox( MB_OK, _T( "[ DUPLICATE PERIOD : ContributionID(%u) ]" ), dwContributionID );
 						FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATE PERIOD : ContributionID(%u) ]" ), dwContributionID );
 						RELEASE_BREAK;
 					}
@@ -351,7 +340,6 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 					//--------------------------------------------- Validation ---------------------------------------//
 					if( pContribution->m_tmStartDate >= pContribution->m_tmEndDate/*pContribution->IsValid_EndCond() == FALSE*/ )
 					{
-//						FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID CONTRIBUTION INFO (%u) ]" ), pContribution->m_dwID );
 						FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID PERIOD. CONTRIBUTION_ID:(%u) ]" ), pContribution->m_dwID );
 						RELEASE_BREAK;
 					}
@@ -472,7 +460,6 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				script.GetToken();												//"("
 				RELEASE_ASSERT( script.Token == "(" );
 
-				//const float fRate					= script.GetFloat();
 				const DWORD	dwRate					= script.GetNumber();
 				script.GetToken();	script.Token;								//","
 				const DWORD dwRewardTextID			= script.GetNumber();
@@ -491,14 +478,6 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				else if( strFunction == "SetRewardShopSellFactor" )
 					pContribution->m_vecReward_Global.push_back( new FLReward_Global< DWORD >( GLOBAL_REWARD_ALARM_SHOP_SELL_FACTOR(), dwRate, dwRewardTextID ) );
 
-				//if( strFunction == "SetRewardExpRate" )
-				//	pContribution->m_vecReward_Global.push_back( new FLReward_Global< float >( GLOBAL_REWARD_ALARM_EXP_FACTOR(), fRate, dwRewardTextID ) );
-				//else if( strFunction == "SetRewardDropRate" )
-				//	pContribution->m_vecReward_Global.push_back( new FLReward_Global< float >( GLOBAL_REWARD_ALARM_DROP_RATE(), fRate, dwRewardTextID ) );
-				//else if( strFunction == "SetRewardShopBuyFactor" )
-				//	pContribution->m_vecReward_Global.push_back( new FLReward_Global< float >( GLOBAL_REWARD_ALARM_SHOP_BUY_FACTOR(), fRate, dwRewardTextID ) );
-				//else if( strFunction == "SetRewardShopSellFactor" )
-				//	pContribution->m_vecReward_Global.push_back( new FLReward_Global< float >( GLOBAL_REWARD_ALARM_SHOP_SELL_FACTOR(), fRate, dwRewardTextID ) );
 			}
 			else if( script.Token == "SetRewardDefencePower" || script.Token == "SetRewardAttackPower" )
 			{
@@ -523,19 +502,13 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 			}
 			else
 			{
-				//VMessageBox( MB_OK, _T( "[ INVALID TOKEN(%s) ]" ), script.Token );
 				FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TOKEN(%s) ]" ), script.Token );
 				RELEASE_BREAK;
 			}
 		}
 
 		//--------------------------------------------- Validation ---------------------------------------//
-// 		if( pContribution->m_tmStartDate >= pContribution->m_tmEndDate/*pContribution->IsValid_EndCond() == FALSE*/ )
-// 		{
 // 			//VMessageBox( MB_OK, _T( "[ INVALID CONTRIBUTION INFO (%u) ]" ), pContribution->m_dwID );
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID CONTRIBUTION INFO (%u) ]" ), pContribution->m_dwID );
-// 			RELEASE_BREAK;
-// 		}
 
 		//////////////////////////////////////////////////////////////////////////
 		/*

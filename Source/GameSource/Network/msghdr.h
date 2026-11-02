@@ -1679,7 +1679,6 @@ const BYTE ACCOUNT_FLAG_HANGAME		 = 0x08;		// Hangame user
 const BYTE COMMONPLACE_ACTION	= 0x00;
 const BYTE COMMONPLACE_ALPHA	= 0x01;
 const BYTE COMMONPLACE_QUAKE	= 0x02;
-//const BYTE COMMONPLACE_ERROR	= 0x03;
 
 
 //Bounty handling related
@@ -1724,7 +1723,6 @@ const BYTE PK_PINK					= 0x00;		// Send pink state
 const BYTE PK_PROPENSITY			= 0x01;		// Send chaotic disposition
 const BYTE PK_PKVALUE				= 0x02;		// Send chaotic value
 
-//const BYTE ANGEL_WNDCREATE			= 0x00;		// Angel window
 const BYTE ANGEL_INFO				= 0x01;		// Give Angel info (experience, level)
 
 const BYTE TEXT_GENERAL				= 0x01;		// OnText

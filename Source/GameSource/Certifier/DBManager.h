@@ -88,15 +88,6 @@ typedef struct	_USA_AUTH_RESULT
 	char	szCheck[255];
 
 // 	_USA_AUTH_RESULT()
-// 	{
-// 		nResult			= -1;
-// 		*szResult		= '\0';
-// 		*szGPotatoID	= '\0';
-// 		nGPotatoNo		= 0;
-// 		*szNickName		= '\0';
-// 		bGM				= 0;
-// 		*szCheck		= '\0';
-// 	}
 } T_USA_AUTH_RESLUT, *PT_USA_AUTH_RESLUT;
 
 typedef struct	_PHILIPPINES_AUTH_RESULT
@@ -204,7 +195,6 @@ DWORD				NotiAccountLogOut_Japan( LPDB_OVERLAPPED_PLUS pov );
 u_int	__stdcall	USAAuthWorker( LPVOID pParam );
 void				GetUSAAuthResult( LPDB_OVERLAPPED_PLUS pov, T_USA_AUTH_RESLUT & result );
 
-//u_int __stdcall PhilippinesAuthWorker( LPVOID pParam );
 void				GetPhilippinesAuthResult( LPDB_OVERLAPPED_PLUS pov, T_PHILIPPINES_AUTH_RESLUT & result );
 void				CheckInIPBonus( DWORD dpId, T_PHILIPPINES_AUTH_RESLUT result );
 void				CheckOutIPBonus();

@@ -66,7 +66,6 @@ struct ATTACK_INFO
 //gmpbigsun( 20120221 ) : maxframe of the default attack motion per weapon
 // The frame increment is 0.5, so maxframe * 2 * ( 1 / attackspeed ) is the final time between attacks.
 // For dual wielding there is no dual-wield type, so when weapons are held in both hands it must be looked up with TYPE2_USERTYPE1.
-// usage : int nMaxFrame = _GetAniFrameNAT( weapon type );
 #include <defineItemType.h>
 struct ANI_FRAME_NORMALATTACK
 {
@@ -95,7 +94,6 @@ struct ANI_FRAME_NORMALATTACK
 			return	( _mapDatas[ TYPE2_WEAPON_ONESWORD ] );
 		}
 
-//		return	( _mapDatas[ TYPE2_WEAPON_ONESWORD ] );
 	}
 
 	void Init( )
@@ -111,7 +109,6 @@ struct ANI_FRAME_NORMALATTACK
 		_mapDatas.insert( _mapValueType( TYPE2_WEAPON_STAFF,	17 ) );
 		_mapDatas.insert( _mapValueType( TYPE2_WEAPON_YOYO,		24 ) );
 		_mapDatas.insert( _mapValueType( TYPE2_WEAPON_WAND,		36 ) );
-//		_mapDatas.insert( _mapValueType( TYPE2_USERTYPE1,		21 ) );
 	}
 
 	void UnInit( )

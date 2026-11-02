@@ -516,7 +516,6 @@ void CQuiz::Process()
 					if( IsInQuizEventPlayer( pWorld, nDefaultLayer, i ) )
 					{
 						static_cast<FLWSUser*>( pWorld->m_apObject[i] )->AddQuizEventMessage( prj.GetText( TID_GAME_QUIZ_WAIT_QUESTION ) );
-						//if( static_cast<FLWSUser*>( pWorld->m_apObject[i] )->IsAuthHigher( AUTH_GAMEMASTER ) == FALSE )
 						if( GetZoneType( static_cast<CMover*>( pWorld->m_apObject[i] ) ) == ZONE_QUIZ )
 						{
 							bAble = TRUE;
@@ -564,8 +563,6 @@ void CQuiz::DropOutWrongUser( int nQuizId, int nCorrect, int /*nItemId*/, int /*
 				{
 					++nCorrectUser;
 					// 091014 - mirchang : on hold due to possible system load
-					//if( nItemId > 0 )	// If there is an Item Id, give that item to correct answerers
-					//	g_dpDBClient.SendPostPrizeItem( static_cast<FLWSUser*>( pWorld->m_apObject[i] )->m_idPlayer, nItemId, nItemNum );
 				}
 			}
 		}
@@ -612,8 +609,6 @@ void CQuiz::DropOutWrongUser( int nQuizId, int nCorrect, int /*nItemId*/, int /*
 
 BOOL CQuiz::PtInCorrectZoneRect( FLWSUser* pUser, int nCorrect )
 {
-//	if( pUser->IsAuthHigher( AUTH_GAMEMASTER ) )
-//		return FALSE;
 
 	D3DXVECTOR3 vPos = pUser->GetPos();
 	POINT pt = { (int)vPos.x, (int)vPos.z };
@@ -656,7 +651,6 @@ BOOL CQuiz::IsInQuizEventPlayer( CWorld* pWorld, int nLayer, int nIndex )
 
 void CQuiz::GoOut( FLWSUser* pUser )
 {
-//	if( !pUser->IsAuthHigher( AUTH_GAMEMASTER ) )
 		pUser->REPLACE( g_uIdofMulti, WI_WORLD_MADRIGAL, D3DXVECTOR3( 6971.984f, 99.8f, 3336.884f ), REPLACE_NORMAL, nDefaultLayer );
 }
 

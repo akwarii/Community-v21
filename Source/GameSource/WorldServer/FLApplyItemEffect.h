@@ -23,7 +23,6 @@ class FLApplyItemEffect
 
 
 		int		GetAdjValueDuplicationBuff( FLWSUser* pUser, DWORD dwItemKind3, bool bRemove = false );
-//		int		GetAdjValueSingularBuff( FLWSUser* pUser, DWORD dwItemKind3 );
 		int		GetAdjValueGeneralEnchantRateBuff( FLWSUser* pUser, FLItemElem* pTargetItem, DWORD dwItemKind3, bool bRemove = false );
 		int		GetAdjValueAttributeEnchantRateBuff( FLWSUser* pUser, FLItemElem* pTargetItem, DWORD dwItemKind3, bool bRemove = false );
 

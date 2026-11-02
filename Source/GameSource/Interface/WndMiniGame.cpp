@@ -484,7 +484,6 @@ BOOL CWndKawiBawiBoGameWin::OnChildNotify( UINT message, UINT nID, LRESULT* pLRe
 				g_DPlay.SendKawibawiboGetItem();
 				if(m_pWndGame != NULL)
 				{
-					//m_pWndGame->m_nWinningCount = 0;
 					m_pWndGame->m_bCheckCoupon = TRUE;
 				}
 				Destroy();
@@ -492,7 +491,6 @@ BOOL CWndKawiBawiBoGameWin::OnChildNotify( UINT message, UINT nID, LRESULT* pLRe
 			case WIDC_BTN_NEXT: //On Next, increase the win count and continue the game again.
 				if(m_pWndGame != NULL)
 				{
-					//m_pWndGame->m_nWinningCount++;
 					m_pWndGame->m_bCheckCoupon = FALSE;
 				}
 				Destroy();
@@ -1726,7 +1724,6 @@ BOOL CWndPuzzleGame::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
 	FLItemElem* pItemElem  = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
 
-	//if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
 	{
 		int nNum = 0;
 		for(int i=0; i<9; i++)
@@ -1782,7 +1779,6 @@ void CWndPuzzleGame::OnLButtonDblClk( UINT nFlags, CPoint point )
 	{
 		if(m_pItemElem[m_nSelectCtrl] != NULL)
 		{
-			//if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
 			{
 				DWORD dwItemId = m_pItemElem[m_nSelectCtrl]->m_dwItemId;
 				for(int i=0; i<9; i++)
@@ -1808,7 +1804,6 @@ void CWndPuzzleGame::OnLButtonDblClk( UINT nFlags, CPoint point )
 
 void CWndPuzzleGame::SetPicture(FLItemElem* pItemElem)
 {
-	//if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
 	{
 		int nNum = 0;
 		for(int i=0; i<9; i++)

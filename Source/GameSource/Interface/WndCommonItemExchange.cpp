@@ -300,7 +300,6 @@ bool CWndCommonItemExchange::DrawExchangeItemList( C2DRender* const p2DRender )
 //---------------------------------------------------------------------------------------------
 // Check how many of the items needed for the exchange the player has
 // param	: exchange item info
-// return	: items are insufficient ( true ) / items are not insufficient ( false )
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::CheckExchangeConditionItemHaveCount( const T_EXCHANGE_ITEM& stData )
 {

@@ -37,7 +37,6 @@ void FLGoldIconSet::Load()
 		const DWORD dwItemID 	= kScript.GetNumber( TRUE );
 
 		//\t\tif( line == 1 )\t\t\t\t\t// Skip title
-		//			continue;
 
 		//2. insert
 		if( nGoldMax == 0 )

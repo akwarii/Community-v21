@@ -86,7 +86,6 @@ class CD3DFontAPI
 	
 	ID3DXSprite*  m_pD3DXSprite;
 	
-//	int           m_nFontSize;
 	/////////////////////////////////////////
 
 public:
@@ -337,96 +336,54 @@ private:
 
 // Previous source code comment
 //class CD3DFont //: public CD3DFontAPI
-//{
-//    char    m_strFontName[80];            // Font properties
-//    DWORD   m_dwFontHeight;
-//    DWORD   m_dwFontFlags;
 //
-//	DWORD   m_bCaption;
 //    LPDIRECT3DDEVICE9       m_pd3dDevice; // A D3DDevice used for rendering
 //	LPDIRECT3DVERTEXBUFFER9 m_pVB;        // VertexBuffer for rendering text
-//    DWORD   m_dwTexWidth;                 // Texture dimensions
-//    DWORD   m_dwTexHeight;
 //    FLOAT   m_fTextScale;
-//    DWORD   m_dwSpacing;                  // Character pixel spacing per side
 //
 //    // Stateblocks for setting and restoring render states
 //    LPDIRECT3DSTATEBLOCK9 m_pStateBlockSaved;
 //    LPDIRECT3DSTATEBLOCK9 m_pStateBlockDrawText;
 //
-//    HRESULT   CreateGDIFont( HDC hDC, HFONT* pFont );
-//    HRESULT   PaintAlphabet( HDC hDC,DWORD* pBitmapBits, BOOL bMeasureOnly=FALSE );
-//	void CopyToTexture( LPDIRECT3DTEXTURE9 pTex, CSize size, DWORD dwBgColor );
 //	HFONT   m_hFont;
 //	HFONT   m_hFontOld;
 //	HDC     m_hDC;
 //	HBITMAP m_hbmBitmap;
 //	HGDIOBJ m_hbmOld;
-//	DWORD*  m_pBitmapBits;
 //
 //	LPDIRECT3DTEXTURE9 m_pCurTexture;
-//	int m_nCurX,m_nCurY;
 //
-//	void MakeOutLine( int nWidth, WORD* pDst16 );	
-//	LPDIRECT3DTEXTURE9 CreateTexture();
 //public:
 //	CPtrArray m_apTexture;
 //    
-//	DWORD  m_dwColor;
-//	DWORD  m_dwBgColor;
-//	DWORD  m_nOutLine;
-//	DWORD  m_dwFlags;
 //	
 //	SIZE m_sizeBitmap;
 //	
-//	WORD	m_wCodePage;
 //
-//	FONTTEX* GetFontTex(const char* begin, const char* end, WORD wCodePage );
-//	HFONT    GetFont(WORD wCodePage);
 //
-//	typedef	std::map<GLYPHINFO,FONTTEX>	font_tex_map;
-//	typedef	font_tex_map::iterator	font_tex_map_iter;
 //
 //	font_tex_map	m_fontTex;
-//	DWORD			m_dwNumTriangles;
 //
-//	typedef std::map<WORD, HFONT>		font_map;
-//	typedef font_map::iterator		font_map_iter;
 //
 //	font_map		m_fontMap;
 //	
 //    HRESULT DrawText( FLOAT x, FLOAT y, DWORD dwColor, 
-//                      const char* strText, DWORD dwFlags=0L, WORD wCodePage=0 );
 //	HRESULT DrawText( FLOAT x, FLOAT y, FLOAT fXScale, FLOAT fYScale, DWORD dwColor,
-//                            const char* strText, DWORD dwFlags=0L, WORD wCodePage=0  );
 //
-//#if defined( __CLIENT)
 //    HRESULT DrawText( FLOAT x, FLOAT y, DWORD dwColor, 
-//		CEditString& editString, int nPos = 0, int nLine = 0, int nLineSpace = 0, DWORD dwFlags=0L );
 //	HRESULT DrawText( FLOAT x, FLOAT y, FLOAT fXScale, FLOAT fYScale, DWORD dwColor,
-//		CEditString& editString, int nPos = 0, int nLine = 0, int nLineSpace = 0, DWORD dwFlags=0L  );
-//	HRESULT GetTextExtent_EditString( CEditString& editString, SIZE* pSize, int nLineBegin = 0, int nLineCount = -1, WORD wCodePage=0 );
 //	CSize GetTextExtent_EditString( CEditString& editString, int nLineBegin = 0, int nLineCount = -1, WORD wCodePage=0) { SIZE size; GetTextExtent_EditString( editString, &size, nLineBegin, nLineCount, wCodePage ); return size; }
 //#endif
 //    // Function to get extent of text
-//    HRESULT GetTextExtent( const char* strText, SIZE* pSize, WORD wCodePage=0 );
 //    CSize GetTextExtent( LPCTSTR pszText ) { SIZE size; GetTextExtent( pszText, &size ); return size; }
 //
 //    // Initializing and destroying device-dependent objects
-//    HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
-//    HRESULT RestoreDeviceObjects();
-//    HRESULT InvalidateDeviceObjects();
-//    HRESULT DeleteDeviceObjects();
 //
 //    // Constructor / destructor
-//    CD3DFont( const char* strFontName, DWORD dwHeight, DWORD dwFlags=0L);
-//    ~CD3DFont();
 //
 //	// add
-//	DWORD m_dwMaxHeight;
 //
 //	DWORD GetMaxHeight() { return m_dwMaxHeight; }
-//};
 
 
 

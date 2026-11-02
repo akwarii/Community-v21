@@ -8,7 +8,6 @@
 #include "Ship.h"
 
 
-//int		__bTestLOD = 1;
 
 int CWndWorld::ControlPlayer( DWORD dwMessage, CPoint point )
 {
@@ -18,7 +17,6 @@ int CWndWorld::ControlPlayer( DWORD dwMessage, CPoint point )
 		return 0;
 //sun: 10th Succession system	Neuz, World, Trans
 
-//	if( g_pPlayer->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)			return 0;
 
 	if( g_pPlayer->GetAdjParam( DST_CHRSTATE ) & CHS_SETSTONE)
 		return 0;
@@ -275,7 +273,6 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 			// Get the move point and set the target 
 			if( m_bFreeMove )
 			{
-	//			if( m_bLButtonDown )	// Click-to-move is possible only when not in a movement-prohibited state.
 				{
 					{
 						if( m_pWndGuideSystem  && m_pWndGuideSystem->IsVisible())
@@ -334,8 +331,6 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 		}
 	}
 	
-	//if( !pMover->IsEmptyDestPos() || !pMover->IsEmptyDestObj() )
-	//	return nMsg;
 #ifdef __Y_INTERFACE_VER3
 	if( bUp || bDown || bLeft || bRight || bSpace || bLForward || bRForward )	// Auto attack stops when movement key input occurs.
 #else //__Y_INTERFACE_VER3
@@ -383,7 +378,6 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 
 	bool fMoved	= false;
 	bool fBehavior	= false;
-	//TCHAR str[256] = { 0 };
 
 #ifdef KEYBOARD_SET
 	/*if( bLeft ) {
@@ -443,8 +437,6 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	if( bUp ) {
 		if( pMover->SendActMsg( OBJMSG_FORWARD ) == 1 ) {
 
-		//	FLSPrintf( str, _countof( str ), _T("up key	\r\n") );
-		//OutputDebugStr( str );
 			fMoved	= true;
 			fCastCancel	= true;
 		}
@@ -452,8 +444,6 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	else if( bDown ) {
 		if( pMover->SendActMsg( OBJMSG_BACKWARD ) == 1 ) {
 			
-		//FLSPrintf( str, _countof( str ), _T("down key	\r\n") );
-		//OutputDebugStr( str );
 			fMoved	= true;
 			fCastCancel	= true;
 		}
@@ -474,7 +464,6 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	}	
 #endif //__Y_INTERFACE_VER3
 	else 
-//	if( (bUp == FALSE && s_bUped == TRUE) || (bDown == FALSE && s_bDowned == TRUE) )	// Let's process only at the moment the key is released..
 	if( bUp == FALSE || bDown == FALSE )
 	{
 		if( pMover->IsEmptyDest() ) 
@@ -484,35 +473,25 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 				if( pMover->SendActMsg( OBJMSG_STAND ) == 1 )
 				{
 					fMoved	= true;
-//					FLTRACE_LOG( PROGRAM_NAME, _T( "PlayerMoved, " ) );
 				}
 			}
 		}
 	}
-//		s_bUped = bUp;
-//		s_bDowned = bDown;
 
 	if( bLeft ) {
 		if( pMover->SendActMsg( OBJMSG_LTURN ) == 1 ) {
-		//	FLSPrintf( str, _countof( str ), _T("Left key	\r\n") );
-		//OutputDebugStr( str );
 			fMoved	= true;
 		}
 	}
 	else if( bRight ) {
 		if( pMover->SendActMsg( OBJMSG_RTURN ) == 1 ) {
-		//	FLSPrintf( str, _countof( str ), _T("Right key	\r\n") );
-		//OutputDebugStr( str );
 			fMoved	= true;
 		}
 	}
 	else {
 
 		if( pMover->SendActMsg( OBJMSG_STOP_TURN ) == 1 ) {
-		//	FLSPrintf( str, _countof( str ), _T("Stop	\r\n") );
-		//OutputDebugStr( str );
 			fMoved	= true;
-//			fBehavior	= true;
 		}
 	}
 
@@ -635,9 +614,6 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	{
 		if( !s_bTempKeyed )
 		{
-//			pMover->SendActMsg( OBJMSG_TEMP );
-//			g_Option.m_nObjectDetail ++;
-//			if( g_Option.m_nObjectDetail > 2 )	g_Option.m_nObjectDetail = 0;
 		}
 	}
 	s_bTempKeyed = bTempKey;
@@ -826,7 +802,6 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 		}
 	}
 
-//	fTurnAngle	= 0.6f;
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( g_pPlayer->GetRideItemIdx() );
 	if( pItemProp )
 	{
@@ -885,7 +860,6 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 		}
 		if( pMover->SendActMsg( OBJMSG_STOP_TURN ) == 1 ) {
 			fMoved	= true;
-//			fBehavior	= true;
 		}
 	}
 
@@ -920,7 +894,6 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 		if( !m_bTemp3ed )
 		{
 			pMover->SendActMsg( OBJMSG_TEMP2 );
-			//			__bTestLOD ^= 1;
 		}
 	}
 	m_bTemp3ed	= bTempKey;

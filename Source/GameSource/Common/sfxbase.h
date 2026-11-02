@@ -298,7 +298,6 @@ public:
 #endif
 	virtual BOOL Render2( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmWorld = NULL );
 	void RenderParticles2( D3DXVECTOR3 vPos,WORD nFrame,D3DXVECTOR3 fAngle,CSfxPartParticle* pPartParticle,CPtrArray* pParticles, D3DXVECTOR3 vScale = D3DXVECTOR3( 1.0f, 1.0f, 1.0f ) );
-	//void Render(void);
 	BOOL Process(void);
 	BOOL SetFrame( int nFrame );
 #ifdef __CLIENT

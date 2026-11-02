@@ -46,7 +46,6 @@ void CWndGuild::OnInitialUpdate()
 	CRect rect = GetClientRect();
 	rect.left = 5;
 	rect.top = 0;
-	//pWndTabCtrl->Create( WBS_NOFRAME, rect, this, 12 );
 	
 	m_WndGuildTabInfo.Create( WBS_CHILD | WBS_NODRAWFRAME, rect, pWndTabCtrl, APP_GUILD_TABINFO );
 	m_WndGuildTabApp.Create( WBS_CHILD | WBS_NODRAWFRAME, rect, pWndTabCtrl, APP_GUILD_TABAPPELLATION );
@@ -167,7 +166,6 @@ void CWndGuild::SetCurTab( int index )
 CWndGuildConfirm::CWndGuildConfirm() 
 { 
 	m_idMaster = 0;
-//	m_idPlayer = 0;
 } 
 CWndGuildConfirm::~CWndGuildConfirm() 
 { 
@@ -216,7 +214,6 @@ BOOL CWndGuildConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 	{
 		if( g_pPlayer )
 		{
-//			g_DPlay.SendAddGuildMember( m_idMaster, m_idPlayer );
 			GUILD_MEMBER_INFO	info;
 			info.idPlayer	= g_pPlayer->m_idPlayer;
 			g_DPlay.SendAddGuildMember( m_idMaster, info, g_pPlayer->IsAuthorization( AUTH_GAMEMASTER ) );

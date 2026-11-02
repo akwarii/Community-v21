@@ -75,7 +75,6 @@ void	CMover::Init()
 	m_dwType		= OT_MOVER;
 	m_bPlayer	= FALSE;
 	m_idPlayer	= (u_long)0xffffffff;
-	//	memset( m_szName, 0, sizeof(m_szName) );
 	memset( m_szCharacterKey, 0, sizeof(m_szCharacterKey ) );
 	m_nHitPoint		= m_nManaPoint	= m_nFatiguePoint	= 0;
 	m_pActMover		= new CActionMover( this );
@@ -101,7 +100,6 @@ void	CMover::Init()
 	m_dwHeadMesh	= 0;
 	m_nTutorialState	= 0;
 	m_nFxp			= 0;
-	//	m_nTxp			= 0;
 	m_bySex		= SEX_FEMALE;
 	m_dwRideItemIdx		= 0;
 
@@ -841,8 +839,6 @@ void	CMover::CorrectErrorsSkillPoint()
 	{
 		m_nSkillLevel					= nCurrentSkillLevel;
 
-//		const int nRewardPoint = nTotalSkillPoint - nUseSkillPoint - m_nSkillPoint;
-//		g_dpDBClient.SendLogSkillPoint( LOG_SKILLPOINT_GET_REWARD, nRewardPoint, this, NULL );
 	}
 
 	// The remaining skill points are what is left after subtracting the skill points used by skill levels.
@@ -886,18 +882,8 @@ bool	CMover::CheckPlayerOriginStat()
 	const int OriginDex		= m_Stat.GetOriginDex();
 	const int OriginInt		= m_Stat.GetOriginInt();
 
-// 	if( OriginStr < DEFAULT_ORIGIN_STAT_VALUE || OriginSta < DEFAULT_ORIGIN_STAT_VALUE || OriginDex < DEFAULT_ORIGIN_STAT_VALUE || OriginInt < DEFAULT_ORIGIN_STAT_VALUE )
-// 	{
-// 		return false;
-// 	}
 // 
-// 	const DWORD CurrentLevel	= ( m_nDeathLevel > m_nLevel ) ? m_nDeathLevel : m_nLevel;
 // 
-// 	const int TotalStatPoint	= FLCommonFunction::GetTotalStatPoint( m_nJob, CurrentLevel );
-// 	if( TotalStatPoint < 0 )
-// 	{
-// 		return false;
-// 	}
 
 	const int MaxStatPoint		= 1000;		//TotalStatPoint + ( DEFAULT_ORIGIN_STAT_VALUE * 4 );
 
@@ -906,10 +892,6 @@ bool	CMover::CheckPlayerOriginStat()
 		return false;
 	}
 
-// 	if( ( OriginStr + OriginSta + OriginDex + OriginInt + m_Stat.GetRemainStatPoint() ) > MaxStatPoint )
-// 	{
-// 		return false;
-// 	}
 
 	return true;
 }

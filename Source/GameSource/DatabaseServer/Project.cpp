@@ -24,12 +24,8 @@ extern	CGuildMng	g_GuildMng;
 CProject::CProject()
 {
 	memset( m_apszWorld, 0, sizeof(m_apszWorld) );
-//	for( int i = 0; i < MAX_WORLD; i++ )
-//		m_apszWorld[i][0]	= '\0';
-//	m_mapII.SetSize( 128, 128, 128 );
 	m_nMoverPropSize	= 0;
 	m_pPropMover	= new MoverProp[MAX_PROPMOVER];
-//	m_pPropMover	= (MoverProp*)::VirtualAlloc( NULL, sizeof(MoverProp) * MAX_PROPMOVER, MEM_COMMIT, PAGE_READWRITE );
 
 	memset( m_aJobSkill, 0, sizeof( m_aJobSkill ) );
 	memset( m_aJobSkillNum, 0, sizeof( m_aJobSkillNum ) );
@@ -66,8 +62,6 @@ CProject::~CProject()
 {
 	for( CMapStrToPtr::iterator i	= m_mapBeginPos.begin(); i != m_mapBeginPos.end(); ++i )
 		SAFE_DELETE_CONST( (BEGINPOSARR*)i->second );
-//	if( m_pPropMover )
-//		::VirtualFree( m_pPropMover, sizeof(MoverProp) * MAX_PROPMOVER, MEM_DECOMMIT );
 	SAFE_DELETE_ARRAY( m_pPropMover );
 	for( int j = 0; j < m_colorText.GetSize(); j++ )
 	{
@@ -120,11 +114,6 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	do {
 		s.GetToken();
 
-// 		if( s.Token == _T( "propItem" ) )
-// 		{
-// 			s.GetToken();
-// 			LoadPropItem( s.token, &m_aPropItem );
-// 		}
 		if( s.Token == _T( "propMover" ) )
 		{
 			s.GetToken();
@@ -195,7 +184,6 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	CTax::GetInstance()->LoadScript();
 
 	CTitleManager::Instance()->LoadTitle("honorList.txt");
-	//CTitleManager::Instance()->AddValue(MI_AIBATT1, HI_HUNT_MONSTER, 1);
 
 	CCoupleHelper::Instance()->Initialize();
 

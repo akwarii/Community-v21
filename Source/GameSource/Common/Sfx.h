@@ -43,7 +43,6 @@ public:
 	CLight  m_light;
 	int		m_idSfxHit;
 	int		m_nMagicPower;	// Charge stage
-//	DWORD	m_dwSkillLevel;	// Skill level.
 #endif	// 
 
 	CSfx();
@@ -755,7 +754,6 @@ class CSfxSkillMerPanBarrier : public CSfx
 {
 public:
 	//CTimer m_timer;
-	//BOOL m_bSfxObj2;
 	//CSfxModel m_SfxObj2;
 	CSfxSkillMerPanBarrier();
 	virtual ~CSfxSkillMerPanBarrier();
@@ -769,7 +767,6 @@ class CSfxSkillMerProtection : public CSfx
 {
 public:
 	//CTimer m_timer;
-	//BOOL m_bSfxObj2;
 	//CSfxModel m_SfxObj2;
 	CSfxSkillMerProtection();
 	virtual ~CSfxSkillMerProtection();
@@ -852,7 +849,6 @@ public:
 	BOOL m_bHit; // Whether it hit
 	CSfxSkillMagStrongWind();
 	virtual ~CSfxSkillMagStrongWind();
-//	int SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex, D3DXVECTOR3& vPosSrc, OBJID idSrc, D3DXVECTOR3& vPosDest, OBJID idDest, int nSec );
 	virtual void Process();
 	#ifndef __WORLDSERVER
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );

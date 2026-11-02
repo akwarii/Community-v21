@@ -67,7 +67,6 @@ inline BOOL IsEmpty( LPCTSTR str )
 }
 
 void	MakeEven( long& x );
-//int		StringFind( const char* string, int c );
 void	StringTrimRight( char* szString );
 
 
@@ -80,7 +79,6 @@ inline	float xMathCCW( float x1, float y1, float x2, float y2 )
 
 
 
-//int				VMessageBox( const UINT nType, const TCHAR * fmt, ... );
 
 
 

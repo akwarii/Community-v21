@@ -221,130 +221,28 @@ CDbControllerTimer* CDbControllerTimer::GetInstance( void )
 // namespace	post	{
 // 	// implementation
 // 	void PostItem( CQuery* pQuery, const u_long idReceiver, const DWORD dwItemId, const int nItemNum, const char * szTitle, const char * szText )
-// 	{
-// 		CMail* pMail			= new CMail;
-// 		pMail->m_tmCreate		= ::time_null();
-// 		pMail->m_idSender		= 0;
-// 		pMail->m_szTitle[ 0 ]	= '\0';
-// 		pMail->m_szText[ 0 ]	= '\0';
 // 
-// 		if( szTitle != NULL )
-// 			FLSPrintf( pMail->m_szTitle, _countof( pMail->m_szTitle ), szTitle );
-// 		if( szText != NULL )
-// 			FLSPrintf( pMail->m_szText, _countof( pMail->m_szText ), szText );
 // 
-// 		pMail->m_pItemElem	= NULL;
-// 		if( dwItemId != NULL_ID && nItemNum > 0 )
-// 		{
-// 			pMail->m_pItemElem	= new FLItemElem;
-// 			pMail->m_pItemElem->m_dwItemId	= dwItemId;
-// 			pMail->m_pItemElem->m_nItemNum	= nItemNum;
-// 			pMail->m_pItemElem->m_dwKeepTime=	0;
-// 			pMail->m_pItemElem->SetSerialNumber();
-// 		}
 // 
-// 		Post( idReceiver, pMail, pQuery );
-// 	}
 // 
 // 
 // 
 // 	void Post( u_long idReceiver, CMail* pMail, CQuery* pQuery )
-// 	{
-// 		CPost* pPost	= CPost::GetInstance();
-// 		pPost->m_csPost.Enter();
-// 		BOOL bResult	= pPost->AddMail( idReceiver, pMail ) > 0;
-// 		pPost->m_csPost.Leave();
-// 		if( bResult )
-// 		{
 // 			//////////////////////////////////////////////////////////////////////////
 // 			// BEGIN110119
 // 
 // 			CDbManager::T_MAIL_STR_INFO tMail;
-// 			mem_set( &tMail, 0, sizeof( tMail ) );
 // 
-// 			FLStrcpy( tMail.szGu, _countof( tMail.szGu ), "A1" );
-// 			FLStrcpy( tMail.szMailTitle, _countof( tMail.szMailTitle ), pMail->m_szTitle );
-// 			FLStrcpy( tMail.szMailText, _countof( tMail.szMailText ), pMail->m_szText );
-// 			tMail.dwReceivePlayerId = idReceiver;
-// 			tMail = pMail;
 // 
-// 			if( CDbManager::GetInstance().DbQryMail( pQuery, &tMail ) == true )
-// 			{
-// 				CDPTrans::GetInstance()->SendPostMail( TRUE, idReceiver, pMail );
-// 			}
-// 			else
-// 			{
-// 				pPost->m_csPost.Enter();
-// 				CMailBox* pMailBox	= pPost->GetMailBox( idReceiver );
-// 				FLASSERT( pMailBox );
-// 				if( pMailBox )
-// 				{
-// 					pMailBox->RemoveMail( pMail->m_nMail );
-// 				}
-// 				pPost->m_csPost.Leave();
-// 			}
 // 
 // 			// END110119
 // 			//////////////////////////////////////////////////////////////////////////
-// 		}
-// 	}
 // 
 // 	void QueryCooperativeContributions_RewarItemByMail( const u_long idReceiver, const DWORD dwContributionID, const FLTm tExpire, CMail* pMail, CQuery* pQuery )
-// 	{
-// 		char szQuery[ MAX_QUERY_SIZE ]	= { 0 };
-// 		CDbManager::MakeQuery_CooperativeContributionsRewardItemMail( idReceiver, dwContributionID, tExpire, szQuery, _countof( szQuery ), pMail, idReceiver );
-// 		SQLINTEGER cbLen	= SQL_NTS;
 // 		BOOL bOk	= pQuery->BindParameter( 1, SQL_PARAM_INPUT, SQL_C_CHAR, SQL_VARCHAR, 128, 0, (void*)pMail->m_szTitle, 0, &cbLen )
-// 			&& pQuery->BindParameter( 2, SQL_PARAM_INPUT, SQL_C_CHAR, SQL_VARCHAR, 1024, 0, (void*)pMail->m_szText, 0, &cbLen );
-// 		if( bOk )
-// 			bOk		= pQuery->Exec( szQuery );
-// 		if( bOk )
-// 		{
-// 			if( pQuery->Fetch() == TRUE && pQuery->GetInt( "fError" ) == 0 )		//success
-// 			{
-// 				CPost* pPost		= CPost::GetInstance();
-// 				pPost->m_csPost.Enter();
-// 				const BOOL bResult	= pPost->AddMail( idReceiver, pMail ) > 0;
-// 				pPost->m_csPost.Leave();
-// 				if( bResult == TRUE )
-// 					CDPTrans::GetInstance()->SendPostMail( TRUE, idReceiver, pMail );
-// 			}
-// 		}
-// 		else
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "BindParameter() or Exec(): PostDeposit() [%s]" ), szQuery );
-// 		}
-// 	}
 // 
 // 	void	ExecCooperativeContributions_RewarItemByMail( CQuery & Query, const u_long idReceiver, const DWORD dwContributionID, const FLTm tExpire
 // 		, const DWORD dwItemId, const int nItemNum, const char * szTitle, const char * szText )
-// 	{
-// 		if( dwItemId == NULL_ID || nItemNum <= 0 )
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID ARGUMENT : ExecCooperativeContributions_RewarItemByMail ]" ) );
-// 			return;
-// 		}
 // 
-// 		CMail* pMail		= NULL;
-// 		try
-// 		{
-// 			pMail		= new CMail;
-// 			pMail->m_tmCreate	= ::time_null();
-// 			pMail->m_idSender	= 0;
-// 			FLSPrintf( pMail->m_szTitle, _countof( pMail->m_szTitle ), szTitle );
-// 			FLSPrintf( pMail->m_szText, _countof( pMail->m_szText ), szText );
 // 
-// 			pMail->m_pItemElem	= new FLItemElem;
-// 			pMail->m_pItemElem->m_dwItemId	= dwItemId;
-// 			pMail->m_pItemElem->m_nItemNum	= nItemNum;
-// 			pMail->m_pItemElem->m_dwKeepTime=	0;
-// 			pMail->m_pItemElem->SetSerialNumber();
 // 
-// 			post::QueryCooperativeContributions_RewarItemByMail( idReceiver, dwContributionID, tExpire, pMail, &Query );
-// 		}
-// 		catch( ... )
-// 		{
-// 			SAFE_DELETE( pMail );
-// 		}
-// 	}
-// };

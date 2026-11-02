@@ -227,13 +227,9 @@ protected:
 };
 
 // class CBuffItem2 : public IBuffItemBase
-// {
 // public:
 // 	CBuffItem2()	{}
 // 	virtual	~CBuffItem2()	{}
-// 	virtual	void	SerializeLevel( CAr & ar );
-// 	virtual	BOOL	Timeover( CMover* pMover, DWORD tmCurrent );	
-// };
 
 class CBuffEquip : public IBuff
 {

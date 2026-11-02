@@ -553,8 +553,6 @@ void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 
 		nY -= (cPos.cy + (cPos.cy / 2));
 
 // sun!!
-//		nX *= 0.5f;
-//		nY *= 0.5f;
 
 		if( bMyPlayer )			
 			p2DRender->TextOut( nX, nY, szName, 0xff7fff7f );	
@@ -720,7 +718,6 @@ BOOL CWorldMap::LoadWorldMap()
 
 void CWorldMap::DeleteWorldMap()
 {
-//	m_pTexWorldMap->DeleteDeviceObjects();
 	m_bRender = FALSE;
 	m_bTeleportMode = FALSE;
 	m_idTeleporter = NULL_ID;
@@ -730,7 +727,6 @@ void CWorldMap::DeleteWorldMap()
 
 void CWorldMap::DeleteDeviceObjects()
 {
-//	m_pTexWorldMap->DeleteDeviceObjects();
 	m_texArrow[0].DeleteDeviceObjects();
 	m_texArrow[1].DeleteDeviceObjects();
 	m_billArrow[0].DeleteDeviceObjects();
@@ -743,7 +739,6 @@ void CWorldMap::DeleteDeviceObjects()
 
 void CWorldMap::RestoreDeviceObjects()
 {
-//	m_pTexWorldMap->DeleteDeviceObjects();
 	m_texArrow[0].DeleteDeviceObjects();
 	m_billArrow[0].DeleteDeviceObjects();
 	m_texArrow[1].DeleteDeviceObjects();

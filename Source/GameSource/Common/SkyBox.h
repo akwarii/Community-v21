@@ -87,8 +87,6 @@ public:
 
 	D3DXMATRIX m_matStar[2000]; // Position array for stars
 	DWORD m_nFall; // Current number of raindrops
-//	DWORD m_nSnow; // Current number of snowballs
-//	DWORD m_nStar; // Current number of stars
 
 	BOOL m_bOldSkyBox;
 

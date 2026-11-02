@@ -309,8 +309,6 @@ void CParty::DoUsePartySkill( u_long uPartyId, u_long uLeaderid, int nSkill )
 				}
 				//////////////////////////////////////////////////////////////////////////
 
-// 				int nRemovePoint	= pSkillProp->dwReqPartyPoint;
-// 				int nFPoint	= int( GetPoint() - nRemovePoint );
 
 				const int nRemovePoint	= GetReqPointByUseSkill( nSkill );
 				const int nFPoint		= GetPoint() - nRemovePoint;
@@ -531,7 +529,6 @@ void CParty::DoDuelPartyStart( CParty *pDst )
 {
 	int		i, j;
 	OBJID	pDstMember[ MAX_PTMEMBER_SIZE ] = { NULL_ID };
-	//mem_set( pDstMember, 0xff, sizeof(pDstMember) );
 	
 	m_idDuelParty = pDst->m_uPartyId;		// Opponent of this party
 	
@@ -637,7 +634,6 @@ void CParty::DoUsePartyReCall( u_long /*uPartyId*/, u_long uLeaderid, int /*nSki
 			{
 				pLeaderUser->SummonPlayer( pMember );
 
-//				g_DPCoreClient.SendSummonPlayer( pUser->m_idPlayer, pUser->GetWorld()->GetID(), pUser->GetPos(), pMember->m_idPlayer, pUser->GetLayer() );
 			}
 		}
 	}
@@ -934,12 +930,6 @@ void	CParty::InitializeSkillMode()
 }
 
 // void	CParty::InitializeEffectMode()
-// {
-// 	for( size_t Nth = 0; Nth < PARTY_EFFECT_MAX; ++Nth )
-// 	{
-// 		m_arrPartyEffect[ Nth ]	= false;
-// 	}
-// }
 
 bool	CParty::CanChangePartyKind( const DWORD dwPartyKind ) const
 {
@@ -1015,10 +1005,8 @@ CPartyMng::CPartyMng()
 {
 	m_id	= 0;
 #ifdef __WORLDSERVER
-	//m_nSecCount = 0;
 	m_dwPartyMapInfoLastTick		= 0;
 #endif // __WORLDSERVER
-//	m_2Party.SetSize( 1024, 4096, 1024 );
 #ifdef __CORESERVER
 	m_hWorker	= m_hCloseWorker	= NULL;
 #endif // __CORESERVER
@@ -1026,13 +1014,6 @@ CPartyMng::CPartyMng()
 
 CPartyMng::~CPartyMng()
 {
-//	CPartyBucket* pBucket	= m_2Party.GetFirstActive();
-//	while( pBucket )
-//	{
-//		delete pBucket->m_value;
-//		pBucket		= pBucket->pNext;
-//	}
-//	m_2Party.RemoveAll();
 	Clear();
 }
 
@@ -1060,41 +1041,17 @@ void CPartyMng::Clear( void )
 // uLeaderPlayerId : leader, uPartyId : 1st member
 // A party is created with 2 members (a party cannot be created alone)
 // u_long	CPartyMng::NewParty( u_long uLeaderId, LONG /*nLeaderLevel*/, LONG /*nLeaderJob*/, BYTE /*nLeaderSex*/, LPSTR /*szLeaderName*/, u_long uMemberId, LONG /*nMemberLevel*/, LONG /*nMemberJob*/, BYTE /*nMemberSex*/, LPSTR /*szMembername*/, u_long uPartyId )
-// {
 // //	locked
-// 	if( 0 == uPartyId )
-// 	{
-// 		m_id++;
-// 	}
-// 	else
-// 	{
-// 		m_id = uPartyId;
-// 	}
 // 
 // 	
 // \tif( NULL == GetParty( m_id ) ) // If NULL there is no party, so one must be created
-// 	{
-// 		CParty* pParty	= new CParty;
 // 		
 // //		pParty->Lock();
-// 		pParty->SetPartyId( m_id );
 // //sun: 11, Character info integration
-// 		if( TRUE == pParty->NewMember( uLeaderId ) && TRUE == pParty->NewMember( uMemberId ) )
-// 		{
 // //			m_2Party.SetAt( m_id, pParty );
-// 			m_2PartyPtr.insert( C2PartyPtr::value_type( m_id, pParty ) );
-// 			pParty->m_nGetItemPlayerId = pParty->m_aMember[0].m_uPlayerId;
 // //			pParty->Unlock();
-// 			return m_id;
-// 		}
 // \t\telse // Belongs to a party
-// 		{
 // //			pParty->Unlock();
-// 			SAFE_DELETE( pParty );
-// 		}
-// 	}
-// 	return 0;
-// }
 
 u_long	CPartyMng::NewParty( const u_long uLeaderId, const u_long uMemberId, const u_long uPartyId )
 {
@@ -1178,10 +1135,6 @@ BOOL CPartyMng::DeleteParty( u_long uPartyId )
 CParty* CPartyMng::GetParty( u_long uPartyId ) const
 {
 //	CParty* pParty;
-//	if( m_2Party.Lookup( uPartyId, pParty ) )
-//	{
-//		return pParty;
-//	}
 	C2PartyPtr::const_iterator i		= m_2PartyPtr.find( uPartyId );
 	if( i != m_2PartyPtr.end() )
 		return i->second;
@@ -1215,14 +1168,12 @@ void CPartyMng::Serialize( CAr & ar )
 		for( int i = 0 ; i < nCount ; i++ )
 		{
 			CParty* pParty	= new CParty;
-//			pParty->Lock();
 			pParty->Serialize( ar );
 			bool bResult = m_2PartyPtr.insert( C2PartyPtr::value_type( pParty->m_uPartyId, pParty ) ).second;
 			if( bResult == false )
 			{
 				SAFE_DELETE( pParty );
 			}
-//			pParty->Unlock();
 		}
 	}
 #ifndef __WORLDSERVER
@@ -1282,8 +1233,6 @@ void CPartyMng::RemovePartyName( u_long uidPlayer, const char* szPartyName )
 
 	if( iter1 != m_2PartyNameStringPtr.end() )
 		m_2PartyNameStringPtr.erase( iter1 );
-//	m_2PartyNameLongPtr.insert(  std::map<u_long, string>::value_type( uidPlayer, szPartyName ) );
-//	m_2PartyNameStringPtr.insert(  std::map<string, u_long>::value_type(szPartyName, uidPlayer ) );
 }
 
 BOOL CPartyMng::CreateWorkers( void )
@@ -1368,8 +1317,6 @@ void CPartyMng::Worker( void )
 				if( pParty->m_dwModeTime[j] )
 				{
 //sun: 12, Parskill item modification
-// 					if( j == PARTY_PARSKILL_MODE)
-// 						continue;
 
 					const DWORD dwPrevModeTime	= pParty->m_dwModeTime[ j ];
 					const DWORD dwCurrModeTime	= pParty->m_dwModeTime[ j ] - 1000;
@@ -1381,16 +1328,9 @@ void CPartyMng::Worker( void )
 					}
 
 
-// 					pParty->m_nModeTime[j] -= 1000;
-// 					if( pParty->m_nModeTime[j] <= 0 )
-// 					{
-// 						pParty->m_nModeTime[j] = 0;
-// 						g_dpCoreSrvr.SendSetPartyMode( pParty->m_uPartyId, j, FALSE );
-// 					}
 				}
 			}
 		}	// for
-//		FLTRACE_LOG( PROGRAM_NAME, _T( "Worker Party" ) );
 	}
 }
 
@@ -1443,8 +1383,6 @@ void CPartyMng::RemoveConnection( CPlayer* pPlayer )
 		SEND( ar, &g_dpCoreSrvr, DPID_ALLPLAYERS );
 
 //sun: 12, Parskill item modification
-// 		if( pParty->m_nModeTime[PARTY_PARSKILL_MODE] )
-// 			g_dpCoreSrvr.SendSetPartyMode( pParty->m_uPartyId, PARTY_PARSKILL_MODE, FALSE );
 
 		if( i == 0 )
 		{
@@ -1463,8 +1401,6 @@ void CPartyMng::RemoveConnection( CPlayer* pPlayer )
 			{
 				if( pParty->m_dwModeTime[k] )
 				{
-// 					if( k == PARTY_PARSKILL_MODE)
-// 						continue;
 					pParty->m_dwModeTime[k] = 0;
 				}
 			}
@@ -1553,7 +1489,6 @@ void CPartyMng::PartyMapInfo( )
 }
 
 //void CPartyMng::PartyMapInfo( )
-//{
 //\tconst float PARTY_MAP_AROUND = 32.0f * 32.0f;\t// Affected by m_arrVisibilityRangeNum.
 //
 //// 	if( ++m_nSecCount < PARTY_MAP_SEC )
@@ -1561,47 +1496,14 @@ void CPartyMng::PartyMapInfo( )
 //// 
 //// 	m_nSecCount = 0;
 //
-//	if( m_dwPartyMapInfoLastTick + PARTY_MAP_SEC * 1000 > ::GetTickCount() )
-//		return;
 //
-//	m_dwPartyMapInfoLastTick = ::GetTickCount();
 //
 //
 //	D3DXVECTOR3 vPosBuf;
-//	float fDist;
-//	for( C2PartyPtr::iterator i	= m_2PartyPtr.begin(); i != m_2PartyPtr.end(); ++i )
-//	{
-//		CParty* pParty = (CParty*)i->second;
-//		for( int j = 0 ; j < pParty->GetSizeofMember() ; ++j )
-//		{
-//			CMover* pMover = prj.GetUserByID( pParty->GetPlayerId( j ) );
-//			if( !IsValidObj( pMover ) )
-//				continue;
 //			
-//			vPosBuf = pMover->GetPos() - pParty->GetPos( j );
-//			fDist = D3DXVec3LengthSq( &vPosBuf );
-//			if( 0.0f < fDist )
-//			{
-//				pParty->SetPos( j, pMover->GetPos() );
 //				
 //				CMover* pSendMover;
-//				for( int k = 0 ; k < pParty->GetSizeofMember() ; ++k )
-//				{
-//					if( k == j )
-//						continue;
-//					pSendMover = prj.GetUserByID( pParty->GetPlayerId( k ) );
-//					if( !IsValidObj( pSendMover ) )
-//						continue;
 //
-//					vPosBuf = pSendMover->GetPos() - pMover->GetPos();
-//					fDist = D3DXVec3LengthSq( &vPosBuf );
-//					if( fDist > PARTY_MAP_AROUND )
-//						((FLWSUser*)pSendMover)->AddPartyMapInfo( j, pMover->GetPos() );		
-//				}
-//			}
-//		}
-//	}
-//}
 
 #endif // __WORLDSERVER
 
@@ -1773,7 +1675,6 @@ bool	CPartyMng::DisconnectPartyMember( const u_long uPartyID, const u_long uPlay
 #ifdef __CORESERVER
 DWORD	CPartyMng::CanInviteParty( const CPlayer & kSrcPlayer, const CPlayer & kDestPlayer )
 {
-//	CMclAutoLock	Lock( m_AddRemoveLock );
 
 	CParty* pSrcPlayerParty		= GetParty( kSrcPlayer.m_uPartyId );
 	CParty* pDestPlayerParty	= GetParty( kDestPlayer.m_uPartyId );
@@ -1853,10 +1754,6 @@ void	CPartyMng::RefreshPartyEffectMode( const u_long /*uPlayerID*/, const u_long
 		return;
 	}
 
-// 	if( pParty->IsMember( uPlayerID ) == FALSE )
-// 	{
-// 		return;
-// 	}
 
 	if( pParty->IsActivatedEffect( dwEffectMode ) == false )
 	{

@@ -38,7 +38,6 @@ void CWndRegVend::SetItem( int iIndex, FLItemBase* pItemBase )
 		pStatic	= (CWndStatic*)GetDlgItem(WIDC_SELLPRI);
 //sun: 8, // __S8_VENDOR_REVISION
 		FLSPrintf( str, _countof( str ), "%d", 0 );
-//		sprintf( str, "%d", pItemProp->dwCost );
 
 		pStatic->SetTitle( str );
 
@@ -248,7 +247,6 @@ BOOL CWndRegVend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				int nValue = 0;
 //sun: 8, // __S8_VENDOR_REVISION
 				nValue = ( m_dwFocus == 0 ) ? ( (FLItemElem*)m_pItemBase )->m_nItemNum: 2100000000;
-//				nValue = ( m_dwFocus == 0 ) ? ( (FLItemElem*)m_pItemBase )->m_nItemNum: pItemProp->dwCost;
 				
 				CString str;
 				str.Format( "%d", nValue );
@@ -273,7 +271,6 @@ BOOL CWndRegVend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		int nCost	= 0;
 		pWndStatic	= (CWndStatic*)GetDlgItem( WIDC_SELLPRI );
 		str		= pWndStatic->GetTitle();
-		//nCost	= atoi( str );
 
 		__int64  n64Cost = 0;
 		n64Cost = _atoi64(str);
@@ -287,11 +284,6 @@ BOOL CWndRegVend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 		
 //sun: 8, // __S8_VENDOR_REVISION
-//		if( 999999999 < ((EXPINTEGER)nCost*nNum) )
-//		{
-//			g_WndMng.OpenMessageBox( _T(prj.GetText(TID_GAME_VENDOR_MAX_ONE_GOLD)), MB_OK, this );
-//			return TRUE;
-//		}
 		
 		int nGold = g_pPlayer->GetGold();
 		for( int iv = 0 ; iv < MAX_VENDITEM ; ++iv )
@@ -303,7 +295,6 @@ BOOL CWndRegVend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			nGold += ((FLItemElem*)pItemBase)->m_nCost * pItemBase->GetExtra();
 		}					
 		int nOldGold = nGold;
-		//nGold += (nCost * nNum);
 
 		INT64 n64Sum(0);
 		INT64 n64Gold(nGold);
@@ -317,11 +308,6 @@ BOOL CWndRegVend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			return TRUE;
 		}
 
-//		if( nGold <= 0 || nOldGold >= nGold || 2100000000 <= nGold )
-//		{
-//			g_WndMng.OpenMessageBox( _T(prj.GetText(TID_GAME_VENDOR_MAX_ALL_GOLD)), MB_OK, this );
-//			return TRUE;
-//		}
 
 
 		g_DPlay.SendRegisterPVendorItem( m_iIndex, 0, m_pItemBase->m_dwObjId, nNum, nCost );

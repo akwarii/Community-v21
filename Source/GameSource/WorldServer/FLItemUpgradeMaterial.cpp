@@ -79,8 +79,6 @@ DWORD FLItemUpgradeMaterial::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacket
 			return FSC_ITEMUPGRADE_UPGRADE_FAIL;
 		if( pItemElemMat->m_dwKeepTime != 0 || pItemElemMat->IsBindState())	// If it is a time-limited or bound item
 			return FSC_ITEMUPGRADE_UPGRADE_FAIL;
-		//if( !pItemElemMat->GetProp()->IsCostumeEnhanceParts() )
-		//	return FSC_ITEMUPGRADE_UPGRADE_FAIL;
 		if( nMaterialIndex < ITEM_INDEX( 25435, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE06 ) || nMaterialIndex >= ITEM_INDEX( 25439, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE10 ))
 			return FSC_ITEMUPGRADE_UPGRADE_FAIL;
 		// X when equipped
@@ -131,7 +129,6 @@ DWORD FLItemUpgradeMaterial::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacket
 
 
 	FLItemElem CreateItem;
-	//CreateItem	= *pMainItem;
 	CreateItem.m_dwItemId = dwItemIndex;
 	CreateItem.m_nItemNum = 1;
 	CreateItem.SetSerialNumber();

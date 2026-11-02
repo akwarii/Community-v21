@@ -151,7 +151,6 @@ public:
 	void	SendMessageNote( u_long uidTo, LPSTR strMessage );
 	void	SendTradePutGold( DWORD dwGold );
 //raiders.2006.11.28
-//	void	SendTradeClearGold( void );//	{	SendHdr( PACKETTYPE_TRADECLEARGOLD );	}
 
 	void	SendPVendorOpen( const char* szVendor );
 	void	SendPVendorClose( OBJID objidVendor );
@@ -254,8 +253,6 @@ public:
 	void	SendPlayerBehavior( void );
 		
 	void	SendPlayerDestObj( OBJID objid, float fRange = 0.0f );
-// 	void	SendQueryGetPos( CMover* pMover );
-// 	void	SendGetPos( const D3DXVECTOR3 & vPos, float fAngle, OBJID objid );
 	void	SendCtrlCoolTimeCancel();		
 	void	SendQueryGetDestObj( CMover* pMover );
 	void	SendGetDestObj( OBJID objid, OBJID objidDest );
@@ -532,7 +529,6 @@ public:
 	void	OnTradePull( OBJID objid, CAr & ar );
 	void	OnTradePutGold( OBJID objid, CAr & ar );
 //raiders.2006.11.28
-//	void	OnTradeClearGold( OBJID objid );
 	void	OnTradeCancel( OBJID objid, CAr & ar );
 	void	OnTradeOk( OBJID objid, CAr & ar );
 	void	OnTradeConsent( CAr & ar );
@@ -559,7 +555,6 @@ public:
 	void	OnUpdateVendor( OBJID objid, CAr & ar );
 	void	OnUpdateItem( OBJID objid, CAr & ar );
 
-//	void	OnUpdateItemEx( OBJID objid, CAr & ar );		//sun: 11, awakening, blessing
 
 //sun: 11, Pouch
 	void	OnPocketAttribute( CAr & ar );
@@ -754,8 +749,6 @@ public:
 		
 		//________________________________________________________________________________
 	void	OnMoverBehavior( OBJID objid, CAr & ar );
-// 	void	OnQueryGetPos( CAr & ar );
-// 	void	OnGetPos( OBJID objid, CAr & ar );
 	void	OnQueryGetDestObj( CAr & ar );
 	void	OnGetDestObj( OBJID objid, CAr & ar );
 //sun: 11, Character info integration
@@ -805,10 +798,7 @@ public:
 	void	OnPushPower( OBJID objid, CAr & ar );
 		
 public:
-//	void	SendDoCollect( CObj *pObj );
 private:
-//	void	OnDoCollect( OBJID objid, CAr & ar );
-//	void	OnStopCollect( OBJID objid, CAr & ar );
 
 
 	void	OnTag( OBJID objid, CAr & ar );
@@ -822,7 +812,6 @@ private:
 	void	OnNewYear( CAr & ar )	{	m_nCountdown	= 60;	}
 
 	void	OnResetBuffSkill( OBJID objid, CAr & ar );
-//	void	OnEndRecoverMode( OBJID objid, CAr & ar );
 	void	OnWantedInfo( CAr & ar );
 	void	OnWantedList( CAr & ar );
 	void	OnWantedName( CAr & ar );		
@@ -1065,7 +1054,6 @@ public:
 	void	SendRemoveCampusMember( u_long idTarget );
 
 	void	SendSelectedAwakeningValue( DWORD dwObjID, SERIALNUMBER iSerialNum, BYTE bySelectFlag );
-//	void	OnSafeAwakening( CAr& ar );
 
 //////////////////////// Eldin's Jar //////////////////////////////////////
 
@@ -1074,14 +1062,10 @@ public:
 
 //////////////////////// Cooperative Donation //////////////////////////////////////
 	void	SendCooperativeContiributions_Info( const DWORD dwObjidNPC );
-	//void	SendCooperativeContributions_ContributeItem();
-	//void	SendCooperativeContributions_ContributeGold();
 	void	SendCooperativeContributions_Contribute( const DWORD dwObjidNPC );
 	void	SendCooperativeContributions_GetRanking( const DWORD dwObjidNPC );
 
 	void	OnCooperativeContributions_Info( CAr & ar );
-	//void	OnCooperativeContributions_ContributeItemAck( CAr & ar );
-	//void	OnCooperativeContributions_ContributeGoldAck( CAr & ar );
 	void	OnCooperativeContributions_ContributeAck( CAr & ar );
 	void	OnCooperativeContributions_GetRankingAck( CAr & ar );
 	void	OnCooperativeContributions_SetGlobalBuffReward( CAr & ar );

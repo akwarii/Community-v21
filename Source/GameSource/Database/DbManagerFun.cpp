@@ -268,7 +268,6 @@ BOOL CDbManager::GetBank( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lpDb
 		if( iRandomOptItemId == -102 )
 			iRandomOptItemId	= 0;
 
-//		pMover->m_Bank[nSlot].m_apItem[nExtBankCount].SetRandomOptItemId( iRandomOptItemId );
 		pMover->m_Bank[nSlot].m_apItem[nExtBankCount].RandomOptionDataConverting( iRandomOptItemId );
 		pMover->m_Bank[nSlot].m_apItem[nExtBankCount].m_bTranformVisPet = static_cast<BOOL>( GetIntPaFromStr( ExtBank, &CountStr ) );
 
@@ -361,9 +360,6 @@ BOOL CDbManager::GetPocket( CMover* pMover, CQuery* pQuery, LPDB_OVERLAPPED_PLUS
 	{
 		pMover->m_Pocket.Avail( nPocket );
 
-// 		CPocket* pPocket	= pMover->m_Pocket.GetPocket( nPocket );
-// 		pPocket->SetExpired( bExpired );
-// 		pPocket->SetExpirationDate( (time_t)pQuery->GetInt( "tExpirationDate" ) );
 
 		pMover->m_Pocket.SetExpired( nPocket, bExpired );
 		time_t t = static_cast<time_t>( pQuery->GetInt( "tExpirationDate" ) );
@@ -420,7 +416,6 @@ BOOL CDbManager::GetPocket( CMover* pMover, CQuery* pQuery, LPDB_OVERLAPPED_PLUS
 			{
 				iRandomOptItemId	= 0;
 			}
-//			pPocket->m_apItem[i++].SetRandomOptItemId( iRandomOptItemId );
 			pMover->m_Pocket.m_kPocket[nPocket].m_apItem[i++].RandomOptionDataConverting( iRandomOptItemId );
 			nOffset++;
 		}
@@ -561,7 +556,6 @@ BOOL CDbManager::GetInventory( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS
 		__int64 iRandomOptItemId	= GetInt64PaFromStr( ExtInven, &CountStr );
 		if( iRandomOptItemId == -102 )
 			iRandomOptItemId	= 0;
-//		pMover->m_Inventory.m_apItem[nExtInven].SetRandomOptItemId( iRandomOptItemId );
 		pMover->m_Inventory.m_apItem[nExtInven].RandomOptionDataConverting( iRandomOptItemId );
 		pMover->m_Inventory.m_apItem[nExtInven].m_bTranformVisPet = static_cast<BOOL>( GetIntPaFromStr( ExtInven, &CountStr ) );
 
@@ -855,20 +849,17 @@ void CDbManager::GetBaseCharacter( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_
 	pMover->m_nFuel		= qry->GetInt( "m_nFuel" );
 	pMover->m_tmAccFuel	= qry->GetInt( "m_tmAccFuel" );
 	
-//	pMover->m_dwExpertLv	= (DWORD)qry->GetInt( "m_dwExpertLv");
 	pMover->m_idMarkingWorld	= (DWORD)qry->GetInt( "m_idMarkingWorld");
 	pMover->m_vMarkingPos.x		= qry->GetFloat( "m_vMarkingPos_x" );
 	pMover->m_vMarkingPos.y		= qry->GetFloat( "m_vMarkingPos_y" );
 	pMover->m_vMarkingPos.z		= qry->GetFloat( "m_vMarkingPos_z" );
 	pMover->m_Stat.SetRemainStatPoint( qry->GetInt( "m_nRemainGP" ) );
-//	pMover->m_nRemainLP = (long)qry->GetInt( "m_nRemainLP" );
 	pMover->m_kMadrigalGiftPoint.nPoint = (long)qry->GetInt( "m_nRemainLP" );
 
 	int nTutorialState	= qry->GetInt( "m_nFlightLv" );
 	pMover->SetTutorialState( nTutorialState );
 
 	pMover->m_nFxp	= (long)qry->GetInt( "m_nFxp" );
-//	pMover->m_nTxp	= (long)qry->GetInt( "m_nTxp" );
 	pMover->m_dwMode	= (DWORD)qry->GetInt( "m_dwMode" );
 	pMover->m_bPlayer	= 1;
 	pMover->m_nDeathExp	= qry->GetExpInteger( "m_nDeathExp" );
@@ -898,7 +889,6 @@ void	CDbManager::GetHonor( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS /*l
 	}
 	
 	int aTempHonor[3][50]={0,};
-//	int nSec = 0;
 	while( qry->Fetch() )
 	{
 		int nSec = qry->GetInt( "sec" );
@@ -1021,11 +1011,6 @@ BOOL CDbManager::GetSkill( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS /*l
 	while( qry->Fetch() )
 	{
 // 		SKILL BufSkill;
-// 		DWORD dwSkillPosition;
-// 		dwSkillPosition = (DWORD)qry->GetInt( "SkillPosition" );
-// 		BufSkill.dwSkill = (DWORD)qry->GetInt( "SkillID" );
-// 		BufSkill.dwLevel = (DWORD)qry->GetInt( "SkillLv" );
-// 		pMover->m_aJobSkill[dwSkillPosition] = BufSkill;
 
 
 		const DWORD dwSkillPosition		= static_cast<DWORD>( qry->GetInt( "SkillPosition" ) );
@@ -1253,8 +1238,6 @@ BOOL CDbManager::GetSMMode( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lp
 
 BOOL CDbManager::GetSKillInfluence( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
-//	int CountStr	= 0;
-//	int iSkillIndex = 0;
 	char szSKillInfluence[7500]		= {0,};
 	qry->GetStr( "SkillInfluence", szSKillInfluence, _countof( szSKillInfluence ) );
 	VERIFYSTRING_RETURN( szSKillInfluence, pMover->m_szName );
@@ -1283,25 +1266,9 @@ BOOL CDbManager::GetSKillInfluence( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED
 		return FALSE;
 	}
 
-// 	while( '$' != szSKillInfluence[CountStr] )
-// 	{
-// 		WORD wType	= (WORD)GetIntFromStr( szSKillInfluence, &CountStr );
-// 		WORD wId	= (WORD)GetIntFromStr( szSKillInfluence, &CountStr );
-// 		DWORD dwLevel	= (DWORD)GetIntFromStr( szSKillInfluence, &CountStr );
-// 		DWORD tmTotal	= GetIntFromStr( szSKillInfluence, &CountStr );
 // 
-// 		if( wType == 0 && wId == 0 && dwLevel == 0 && tmTotal == 0 )
-// 			break;
 // 
-// 		IBuff* pBuff	= pMover->m_buffs.CreateBuff( wType );
-// 		pBuff->SetId( wId );
-// 		pBuff->SetLevel( dwLevel );
-// 		pBuff->SetTotal( tmTotal );
-// 		bool bResult	= pMover->m_buffs.Add( pBuff );
-// 		FLASSERT( bResult );
 // 		
-// 		++iSkillIndex;
-// 	}
 	return TRUE;
 }
 
@@ -1539,15 +1506,8 @@ SERIALNUMBER CDbManager::RemoveItem( CQuery *pQry, int nNo, CMover* pMover, cons
 				break;
 		}
 		
-		//if( iSerialNumber == 0 )
-		//	return 0;
-		//else
 		return iSerialNumber;
 	}
-//	else
-//	{	// no propItem		
-//		return 0;
-//	}
 	return 0;
 }
 

@@ -8,29 +8,19 @@
 //Downside : an inheriting object must not carelessly touch members such as m_startDate.
 
 //class IPeriodRepetitionAlarm : public FLDateTimeAlarmClock::IAlarm
-//{
 //public:
-//	virtual BOOL			Initialize( const FLTm startDate, const FLTm endDate, const FLTm startTime, const FLTm endTime ) = 0;		
 //
-//	virtual BOOL			Start() = 0;
 //
 //\tvirtual BOOL\t\t\tOnStart() = 0;\t\t\t//If return is FALSE, the next End is not called
 //\tvirtual BOOL\t\t\tOnEnd() = 0;\t\t\t//If return is FALSE, the next Start is not called
-//	virtual void			OnExpired() = 0;
-//	virtual void			OnError() = 0;
 //
 //protected:
-//	FLTm					getStartDate() const;
-//	FLTm					getStartTime() const;
-//	FLTm					getEndDate() const;
-//	FLTm					getEndTime() const;
 //
 //protected:
 //	FLTm					m_startDate;					
 //	FLTm					m_endDate;
 //	FLTm					m_startTime;			
 //	FLTm					m_endTime;
-//};
 
 class IPeriodRepetitionAlarm
 {

@@ -23,8 +23,6 @@ public:
 
 	SERIALNUMBER	Get()
 	{
-		//return xRand();
-		//time_t time2 = GetTimeT(2016,1,1,1,1);
 		time_t t	= ::time( NULL ) - 1451779200;
 		int cur_sec = t;
 		static int last_record_sec = t;
@@ -44,7 +42,6 @@ public:
 			  record_count++;
 			  if (record_count>=8)    
 			 {
-					  //unique_number = (cur_sec <<3) + (record_count%8);
 					 unique_number = static_count++;
 			 }   else
  			{
@@ -97,8 +94,6 @@ public:
 		{
 			m_pRequest = pRequest;
 
-			//SendAllocSerialNumber();
-			//SendAllocSerialNumber();
 			return true;
 		}
 

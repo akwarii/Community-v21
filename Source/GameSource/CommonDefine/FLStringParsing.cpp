@@ -39,7 +39,6 @@ bool	FLSkillStringParsing::GetDataFromString( TCHAR* pszSkillString, std::vector
 	int nCount = 0;
 	while( pszSkillString[nCount] != '$' )
 	{
-		//mem_set( &tSkillData, 0, sizeof( tSkillData ) );
 		T_SKILL_DATA tSkillData	= { 0 };
 		
 		tSkillData.wType		= (WORD)GetIntFromStr( pszSkillString, &nCount );
@@ -117,7 +116,6 @@ bool	FLSkillStringParsing::GetDataFromString( TCHAR* pszSkillString, std::vector
 int		FLSkillStringParsing::GetIntFromStr( TCHAR* pBuf, int* pLocation )
 {
 	TCHAR szBuf[50] = { 0 };
-	//mem_set( szBuf, 0, sizeof( szBuf ) );
 	int nCount=0;
 
 	if( pBuf[*pLocation] == '/' )
@@ -151,7 +149,6 @@ int		FLSkillStringParsing::GetIntFromStr( TCHAR* pBuf, int* pLocation )
 __int64		FLSkillStringParsing::GetInt64FromStr( TCHAR* pBuf, int* pLocation )
 {
 	TCHAR szBuf[50] = { 0 };
-	//mem_set( szBuf, 0, sizeof( szBuf ) );
 	int nCount=0;
 
 	if( pBuf[*pLocation] == '/' )

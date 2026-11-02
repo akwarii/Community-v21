@@ -375,8 +375,6 @@ VS& CCoupleProperty::GetSkill( int nLevel )
 		return m_vSkills.at( nLevel - 1 );
 	}
 
-	//FLASSERT( nLevel <= (int)( m_vSkills.size() ) );
-	//return m_vSkills.at( nLevel-1 );
 
 	return kTemp;
 }

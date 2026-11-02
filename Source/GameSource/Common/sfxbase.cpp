@@ -79,7 +79,6 @@ void CSfxPart::AddKeyFrame(WORD nFrame)
 				m_apKeyFrames.InsertAt(i,pKey);
 				return;
 			}
-//			*(pKey)=*(Key(i));
 		}
 	}
 	pKey->nFrame=nFrame;
@@ -236,7 +235,6 @@ void CSfxPartBill::Render2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAngle, D
 			D3DXMatrixRotationZ( &matAngle, DEGREETORADIAN( Key.vRotate.z ) );
 			D3DXMatrixScaling( &matScale, vScaleTemp.x, vScaleTemp.y, vScaleTemp.z );
 			matTemp2=g_matView;	matTemp2._41=matTemp2._42=matTemp2._43=.0f;
-//			D3DXMatrixInverse(&matInv,NULL,&matTemp2);
 			matTemp=matScale*matAngle*g_matInvView;
 			break;
 		}
@@ -253,7 +251,6 @@ void CSfxPartBill::Render2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAngle, D
 			D3DXMatrixRotationZ( &matAngle, DEGREETORADIAN( Key.vRotate.z ) );
 			D3DXMatrixScaling( &matScale, vScaleTemp.x, vScaleTemp.y, vScaleTemp.z );
 			matTemp2 = g_matView; matTemp2._41 = matTemp2._42 = matTemp2._43 = .0f;
-//			D3DXMatrixInverse(&matInv,NULL,&matTemp2);
 			matTemp = matScale * matAngle * g_matInvView;
 			break;
 		}
@@ -301,12 +298,10 @@ void CSfxPartBill::Render2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAngle, D
 	// The other parts are handled in basically the same way.
 
 //	D3DXMATRIX matWorld;
-//	CSfxMng::m_pd3dDevice->GetTransform(D3DTS_WORLD,&matWorld);
 	CSfxMng::m_pd3dDevice->SetTransform(D3DTS_WORLD,&matTemp1);
 	CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, Key.nAlpha<<24 | 0x404040 );
 
 	CSfxMng::m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2); // Now that setup is done, time to draw
-//	CSfxMng::m_pd3dDevice->SetTransform(D3DTS_WORLD,&matWorld);
 #endif //__CLIENT
 }
 
@@ -353,7 +348,6 @@ void CSfxPartBill::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECT
 			D3DXMatrixRotationZ( &matAngle, DEGREETORADIAN( Key.vRotate.z ) );
 			D3DXMatrixScaling( &matScale, vScaleTemp.x, vScaleTemp.y, vScaleTemp.z );
 			matTemp2=g_matView;	matTemp2._41=matTemp2._42=matTemp2._43=.0f;
-//			D3DXMatrixInverse(&matInv,NULL,&matTemp2);
 			matTemp=matScale*matAngle*g_matInvView;
 			break;
 		}
@@ -370,7 +364,6 @@ void CSfxPartBill::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECT
 			D3DXMatrixRotationZ( &matAngle, DEGREETORADIAN( Key.vRotate.z ) );
 			D3DXMatrixScaling( &matScale, vScaleTemp.x, vScaleTemp.y, vScaleTemp.z );
 			matTemp2 = g_matView; matTemp2._41 = matTemp2._42 = matTemp2._43 = .0f;
-//			D3DXMatrixInverse(&matInv,NULL,&matTemp2);
 			matTemp = matScale * matAngle * g_matInvView;
 			break;
 		}
@@ -409,12 +402,10 @@ void CSfxPartBill::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECT
 	// The other parts are handled in basically the same way.
 
 //	D3DXMATRIX matWorld;
-//	CSfxMng::m_pd3dDevice->GetTransform(D3DTS_WORLD,&matWorld);
 	CSfxMng::m_pd3dDevice->SetTransform(D3DTS_WORLD,&matTemp1);
 	CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, Key.nAlpha<<24 | 0x404040 );
 
 	CSfxMng::m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2); // Now that setup is done, time to draw
-//	CSfxMng::m_pd3dDevice->SetTransform(D3DTS_WORLD,&matWorld);
 }
 #endif
 
@@ -600,7 +591,6 @@ void CSfxPartParticle::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DX
 			D3DXMatrixRotationZ(&matAngle,DEGREETORADIAN(fAngle+Key.vRotate.z));
 			D3DXMatrixScaling(&matScale,Key.vScale.x,Key.vScale.y,1.0f);
 			matTemp2=g_matView;	matTemp2._41=matTemp2._42=matTemp2._43=.0f;
-//			D3DXMatrixInverse(&matInv,NULL,&matTemp2);
 			matTemp=matScale*matAngle*g_matInvView;
 			break;
 		}
@@ -617,7 +607,6 @@ void CSfxPartParticle::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DX
 			D3DXMatrixRotationZ(&matAngle,DEGREETORADIAN(fAngle+Key.vRotate.z));
 			D3DXMatrixScaling(&matScale,Key.vScale.x,Key.vScale.y,1.0f);
 			matTemp2=g_matView;	matTemp2._41=matTemp2._42=matTemp2._43=.0f;
-//			D3DXMatrixInverse(&matInv,NULL,&matTemp2);
 			matTemp=matScale*matAngle*g_matInvView;
 			break;
 		}
@@ -633,7 +622,6 @@ void CSfxPartParticle::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DX
 	D3DXVECTOR3 vTemp2=DEGREETORADIAN(Key.vPosRotate+D3DXVECTOR3(.0f,fAngle,.0f));
 	D3DXMatrixRotationYawPitchRoll(&matTemp2,vTemp2.y,vTemp2.x,vTemp2.z);
 	D3DXVec3TransformCoord(&vTemp,&Key.vPos,&matTemp2);
-	//D3DXMatrixTranslation(&matTrans,vPos.x+vTemp.x,vPos.y+vTemp.y,vPos.z+vTemp.z);
 	D3DXMatrixTranslation( &matTrans, 
 		vPos.x + ( vTemp.x * vScale.x ), 
 		vPos.y + ( vTemp.y * vScale.y ), 
@@ -655,12 +643,10 @@ void CSfxPartParticle::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DX
 		}
 	}
 //	D3DXMATRIX matWorld;
-//	CSfxMng::m_pd3dDevice->GetTransform(D3DTS_WORLD,&matWorld);
 	CSfxMng::m_pd3dDevice->SetTransform(D3DTS_WORLD,&matTemp1);
 	CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, Key.nAlpha<<24 | 0x404040 );
 
 	CSfxMng::m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2);
-//	CSfxMng::m_pd3dDevice->SetTransform(D3DTS_WORLD,&matWorld);
 }
 #endif // __WORLDSERVER
 
@@ -1099,7 +1085,6 @@ void CSfxPartMesh::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECT
 		D3DXMatrixRotationYawPitchRoll(&matAngle,vTemp2.y,vTemp2.x,vTemp2.z);
 		D3DXMatrixScaling( &matScale, vScaleTemp.x, vScaleTemp.y, vScaleTemp.z );
 		matTemp=matScale*matAngle;
-		//matTemp=matScale*matAngle*g_matInvView;
 	}
 
 	D3DXVECTOR3 vTemp2 = DEGREETORADIAN( Key.vPosRotate + D3DXVECTOR3(.0f,fAngle,.0f) );
@@ -1132,7 +1117,6 @@ void CSfxPartMesh::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECT
 	
 	if(pMesh) 
 	{
-//		pMesh->m_nNoEffect = 1;
 /*		DWORD v;
 		pd3dDevice->GetTextureStageState( 0, D3DTSS_ALPHAOP,   &v);
 		pd3dDevice->GetTextureStageState( 0, D3DTSS_ALPHAARG1, &v);
@@ -1170,8 +1154,6 @@ void CSfxPartMesh::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3DXVECT
 		CSfxMng::m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 		CSfxMng::m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
 	}
-	//CSfxMng::m_pd3dDevice->SetRenderState(D3DRS_ZENABLE,FALSE);
-	//CSfxMng::m_pd3dDevice->SetRenderState(D3DRS_ZWRITEENABLE,FALSE);
 	CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 }
 #endif // __WORLDSERVER
@@ -1330,7 +1312,6 @@ void CSfxPartCustomMesh::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3
 	case SFXPARTBILLTYPE_BILL:
 		{
 			D3DXMatrixRotationZ(&matAngle,DEGREETORADIAN(Key.vRotate.z-fAngle));
-//			D3DXMatrixScaling(&matScale,Key.vScale.x,Key.vScale.y,1.0f);
 			matTemp2=g_matView;	matTemp2._41=matTemp2._42=matTemp2._43=.0f;
 			D3DXMatrixInverse(&matInv,NULL,&matTemp2);
 			matTemp=matAngle*matInv;
@@ -1339,7 +1320,6 @@ void CSfxPartCustomMesh::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3
 	case SFXPARTBILLTYPE_BOTTOM:
 		{
 			D3DXMatrixRotationZ(&matAngle,DEGREETORADIAN(Key.vRotate.z));
-//			D3DXMatrixScaling(&matScale,Key.vScale.x,Key.vScale.y,1.0f);
 			D3DXMatrixRotationX(&matTemp2,DEGREETORADIAN(90));
 			matTemp=matAngle*matTemp2;
 			break;
@@ -1347,7 +1327,6 @@ void CSfxPartCustomMesh::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3
 	case SFXPARTBILLTYPE_POLE:
 		{
 			D3DXMatrixRotationZ(&matAngle,DEGREETORADIAN(Key.vRotate.z));
-//			D3DXMatrixScaling(&matScale,Key.vScale.x,Key.vScale.y,1.0f);
 			matTemp2=g_matView;	matTemp2._41=matTemp2._42=matTemp2._43=.0f;
 			D3DXMatrixInverse(&matInv,NULL,&matTemp2);
 			matTemp=matAngle*matInv;
@@ -1357,7 +1336,6 @@ void CSfxPartCustomMesh::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3
 		{
 			D3DXVECTOR3 vTemp2=DEGREETORADIAN(Key.vRotate+D3DXVECTOR3(.0f,fAngle,.0f));
 			D3DXMatrixRotationYawPitchRoll(&matAngle,vTemp2.y,vTemp2.x,vTemp2.z);
-//			D3DXMatrixScaling(&matScale,Key.vScale.x,Key.vScale.y,1.0f);
 			matTemp=matAngle;
 			break;
 		}
@@ -1374,7 +1352,6 @@ void CSfxPartCustomMesh::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3
 	D3DXMatrixRotationYawPitchRoll(&matAngle2,v3Rot.y,v3Rot.x,v3Rot.z);
 	D3DXVec3TransformCoord( &vTemp, &vTemp, &matAngle2 );
 /**/
-	//D3DXMatrixTranslation(&matTrans,vPos.x+vTemp.x,vPos.y+vTemp.y,vPos.z+vTemp.z);
 	D3DXMatrixTranslation( &matTrans, 
 		vPos.x + ( vTemp.x * vScale.x ), 
 		vPos.y + ( vTemp.y * vScale.y ), 
@@ -1410,7 +1387,6 @@ void CSfxPartCustomMesh::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3
 		pVertices[i*2+1].p.z *= vScale.z;
 		
 		pVertices[i*2].tv1 = Key.vPosRotate.y+0.02f; pVertices[i*2+1].tv1 = Key.vPosRotate.z;
-//		pVertices[i*2].tv1 = Key.vPosRotate.y; pVertices[i*2+1].tv1 = Key.vPosRotate.z;
 		if(Key.vPosRotate.x==.0f) 
 		{
 			if(i/2*2==i) 
@@ -1428,7 +1404,6 @@ void CSfxPartCustomMesh::Render( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, D3
 		}
 	}
 
-//	CSfxMng::m_pd3dDevice->SetStreamSource( 0, CSfxMng::m_pSfxVB, 0, sizeof( D3DSFXVERTEX ) );
 	CSfxMng::m_pd3dDevice->SetTransform( D3DTS_WORLD, &matTemp1 );
 	CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, Key.nAlpha << 24 | 0x404040 );
 	CSfxMng::m_pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CW );
@@ -1597,8 +1572,6 @@ CSfxPart* CSfxBase::AddPart(SFXPARTTYPE nType)
 		case SFXPARTTYPE_PARTICLE:
 			{
 				pSfxPart=new CSfxPartParticle;
-				//CPtrArray* pParticles=new CPtrArray;
-				//m_apPart.Add(pParticles);
 				
 				break;
 			}
@@ -2154,7 +2127,6 @@ void CSfxModel::RenderParticles2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAn
 		Key.vPos		+= (pNextKey->vPos-pPrevKey->vPos) * (FLOAT)( (nFrame-pPrevKey->nFrame) ) / (FLOAT)( dFrame );
 		Key.vPosRotate	+= (pNextKey->vPosRotate-pPrevKey->vPosRotate) * (FLOAT)( (nFrame-pPrevKey->nFrame) ) / (FLOAT)( dFrame );
 		Key.vRotate		+= (pNextKey->vRotate-pPrevKey->vRotate) * (FLOAT)( (nFrame-pPrevKey->nFrame) ) / (FLOAT)( dFrame );
-		//Key.vScale	+=(pNextKey->vScale-pPrevKey->vScale)*(nFrame-pPrevKey->nFrame)/dFrame;
 
 		if( !pPartParticle->m_bRepeatScal )
 		{
@@ -2198,7 +2170,6 @@ void CSfxModel::RenderParticles2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAn
 			D3DXVECTOR3 vTemp2=DEGREETORADIAN(Key.vRotate);
 			D3DXMatrixRotationYawPitchRoll(&matAngle,vTemp2.y,vTemp2.x,vTemp2.z);
 			D3DXMatrixRotationYawPitchRoll(&mRot,vRot.y,vRot.x,vRot.z);
-			//			D3DXMatrixScaling(&matScale,Key.vScale.x,Key.vScale.y,1.0f);
 			matTemp=matAngle * mRot;
 			break;
 		}
@@ -2294,11 +2265,8 @@ void CSfxModel::RenderParticles2( D3DXVECTOR3 vPos, WORD nFrame, D3DXVECTOR3 fAn
 			vTemp.z + ( vTemp3.z * m_vScale.z) + vPos.z );
 
 		D3DXMatrixScaling( &matScale, pParticle->vScale.x * m_vScale.x, pParticle->vScale.y * m_vScale.y, 1.0f * m_vScale.z );
-		//D3DXMatrixScaling( &matScale, pParticle->vScale.x, pParticle->vScale.y, 1.0f );
 
 		//D3DXMATRIX mScale;
-		//D3DXMatrixScaling( &mScale, vScale.x, vScale.y, vScale.z );
-		//D3DXMatrixMultiply( &matScale, &matScale, &mScale );
 
 		D3DXMATRIX matRot;
 		D3DXVECTOR3 v3Rot = D3DXVECTOR3(0.0f,0.0f,0.0f);
@@ -2506,7 +2474,6 @@ void CSfxModel::RenderParticles( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, CS
 	// The same sfx can appear multiple times, and each particle's data cannot be shared.
 
 	// The calculation of the base world matrix is not very different from that of the billboard part.
-	//CSfxMng::m_pd3dDevice->SetTexture(0,g_SfxTex.Tex(pPartParticle->m_strTex));
 	SfxKeyFrame* pPrevKey=pPartParticle->GetPrevKey(nFrame);
 	SfxKeyFrame* pNextKey=pPartParticle->GetNextKey(nFrame);
 	if(pPrevKey==NULL || pNextKey==NULL) return;
@@ -2643,8 +2610,6 @@ void CSfxModel::RenderParticles( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, CS
 			vTemp.z + ( vTemp3.z * m_vScale.z) + vPos.z );
 
 		D3DXMatrixScaling( &matScale, pParticle->vScale.x * m_vScale.x, pParticle->vScale.y * m_vScale.y, 1.0f * m_vScale.z );
-		//D3DXMatrixScaling( &matScale, pParticle->vScale.x, pParticle->vScale.y, 1.0f );
-		//D3DXVec3TransformCoord(&vPos,&vPos,&matRot);
 
 		D3DXMATRIX matRot;
 		D3DXVECTOR3 v3Rot = D3DXVECTOR3(0.0f,0.0f,0.0f);
@@ -2662,8 +2627,6 @@ void CSfxModel::RenderParticles( D3DXVECTOR3 vPos, WORD nFrame, FLOAT fAngle, CS
 		
 		
 		//D3DXMATRIX mScale;
-		//D3DXMatrixScaling( &mScale, vScale.x, vScale.y, vScale.z );
-		//D3DXMatrixMultiply( &matScale, &matScale, &mScale );
 		
 		CSfxMng::m_pd3dDevice->SetTransform( D3DTS_WORLD, &matTemp1 );
 
@@ -3597,7 +3560,6 @@ void CSfxModelMng::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	for( SfxModelSetIter iter = _cDatas.begin(); iter != _cDatas.end(); ++iter )
 	{
 		SMSVector& cSMS = iter->second;
-	//	for_each( cSMS.begin(), cSMS.end(), bind2nd( mem_fun( &SfxModelSet::Render ), pd3dDevice ) );
 
 		for( SMSVector::iterator iter2 = cSMS.begin(); iter2 != cSMS.end(); ++iter2 )
 		{
@@ -3712,7 +3674,6 @@ void open_lua_sfx()
 	if( !g_SfxLua )
  	{
 		g_SfxLua = luaL_newstate();
-//		luaL_openlibs(g_SfxLua);
 
 		// push function
 		lua_register( g_SfxLua, "call_sfx", call_sfx );
@@ -3755,7 +3716,6 @@ void run_lua_sfx( int nState, OBJID caller, const char* szMoverName )
 	//	100805	CSTRING GETBUFFER
 	if( 0 != luaL_dofile( g_SfxLua, strFullPath.GetString() ) )
 	{
-	//	FLERROR_LOG( PROGRAM_NAME, _T( "run_lua_sfx : %s" ), (char*)lua_tostring( g_SfxLua, -1 ) );
 		return;
 	}
 #else
@@ -3813,7 +3773,6 @@ void run_lua_sfx( int nState, OBJID caller, const char* szMoverName )
 	lua_getglobal( g_SfxLua, szFunc );
 	lua_pushnumber( g_SfxLua, caller );
 
-//	lua_call( g_SfxLua, 1, 0 ) ;
 
 //_DEBUG
 	if( lua_pcall( g_SfxLua, 1, 0, 0 ) != 0 ) 

@@ -37,22 +37,12 @@ bool FLQuery_SavePlayer::Execute( CQuery & query )
 bool FLQuery_SavePlayer::execQuery( CQuery & query )
 {
 // 	///////// actMover
-// 	char cActMover[50] = {0,};
-// 	FLSPrintf( cActMover, _countof( cActMover ), "%d,%d", m_kMover.m_pActMover->m_dwState, m_kMover.m_pActMover->m_dwStateFlag );
 // 
 // 	///////// Skill
-// 	char JobSkill[1024] = {0,};
-// 	char LicenseSkill[1024] = {0,};			
 // 
 // 	///////// JobLv
-// 	char JobLv[500] = {0,};
-// 	CDbManager::SaveJobLv( &m_kMover, JobLv, _countof( JobLv ) );
 // 
 // 	///////// Quest
-// 	char QuestCnt[3072]	= { 0, };
-// 	char m_aCompleteQuest[3072] = { 0, };	// 1024 -> 3072
-// 	char CheckedQuest[100] = {0, };
-// 	CDbManager::SaveQuest( &m_kMover, QuestCnt, _countof( QuestCnt ), m_aCompleteQuest, _countof( m_aCompleteQuest ), CheckedQuest, _countof( CheckedQuest ) );
 // 
 // 	///////// Inventory
 // 	//  	ItemContainerStruct	icsBank[3];
@@ -60,33 +50,14 @@ bool FLQuery_SavePlayer::execQuery( CQuery & query )
 // 	//  		SaveBank( &m_kMover, &m_kMover.m_Bank[k], &icsBank[k] );
 // 
 // 	///////// Equipment
-// 	char Equipment[500] = {0,};
-// 	CDbManager::SaveEquipment( &m_kMover, Equipment, _countof( Equipment ) );
 // 
 // 	///////// CardCube	
-// 	char Card[2]	= "$";
-// 	char sCardIndex[2]	= "$";
-// 	char sCardObjIndex[2]	= "$";
-// 	char Cube[2]	= "$";
-// 	char sCubeIndex[2]	= "$";
-// 	char sCubeObjIndex[2]	= "$";
 // 
 // 	///////// TaskBar
-// 	char AppletTaskBar[MAX_APPLETTASKBAR] = { 0, }; 
-// 	char ItemTaskBar[MAX_ITEMTASKBAR] = { 0, };  
-// 	char SkillTaskBar[1024] = { 0, };
-// 	CDbManager::SaveTaskBar( &m_kMover, AppletTaskBar, _countof( AppletTaskBar ), ItemTaskBar, _countof( ItemTaskBar ), SkillTaskBar, _countof( SkillTaskBar ) );
 // 
 // 	///////// SM commercial items
-// 	char szSMTime[3072] = { 0, };
-// 	CDbManager::SaveSMCode( &m_kMover, szSMTime, _countof( szSMTime ) );
 // 
-// 	char szSkillInfluence[7500] = { 0, };
-// 	CDbManager::SaveSkillInfluence( &m_kMover, szSkillInfluence, _countof( szSkillInfluence ) );
 
-//	PutExpLog( pQueryLog, &m_kMover, ( m_kMover.m_dwPeriodicTick == 0 ? 'O': 'P' ) );
-//	FLExpLog_Query kLogQuery( m_kMover, ( m_kMover.m_dwPeriodicTick == 0 ? 'O': 'P' ) );
-//	kLogQuery.DirectExecute( LOG_DB(), m_kMover.m_szAccount[ 0 ] );
 	LOG_DB().PostQueryCommand( m_kMover.m_szAccount[ 0 ], new FLExpLog_Query( m_kMover, m_kMover.m_dwPeriodicTick == 0 ? 'O': 'P' ) );
 
 	// BEGIN110520
@@ -104,149 +75,31 @@ bool FLQuery_SavePlayer::execQuery( CQuery & query )
 	CDbManager::T_CHARACTER_STR_INFO tCharacter( m_kMover, "C1" );
 
 // 	// 1
-// 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "C1" );
-// 	tCharacter.dwPlayerId		=	m_kMover.m_idPlayer;
-// 	FLStrcpy( tCharacter.szAccount, _countof( tCharacter.szAccount ), m_kMover.m_szAccount );
-// 	FLStrcpy( tCharacter.szPlayerName, _countof( tCharacter.szPlayerName ), m_kMover.m_szName );
-// 	tCharacter.nPlayerSlot		=	m_kMover.m_nDBDataSlot;
-// 	tCharacter.dwWorldId		=	m_kMover.m_dwWorldID;
-// 	tCharacter.dwIndex			=	m_kMover.m_dwIndex;
-// 	tCharacter.fPos_x			=	m_kMover.m_vPos.x;
-// 	tCharacter.fPos_y			=	m_kMover.m_vPos.y;
 // 
 // 	// 11
-// 	tCharacter.fPos_z			=	m_kMover.m_vPos.z;
-// 	FLStrcpy( tCharacter.szCharacterKey, _countof( tCharacter.szCharacterKey ), m_kMover.m_szCharacterKey );
-// 	tCharacter.dwSkinSet		=	m_kMover.m_dwSkinSet;
-// 	tCharacter.dwHairMesh		=	m_kMover.m_dwHairMesh;
-// 	tCharacter.dwHairColor		=	m_kMover.m_dwHairColor;
-// 	tCharacter.dwHeadMesh		=	m_kMover.m_dwHeadMesh;
-// 	tCharacter.dwSex			=	m_kMover.GetSex();
-// 	tCharacter.fScale_x			=	m_kMover.m_vScale.x;
-// 	tCharacter.dwMotion			=	m_kMover.m_dwMotion;
-// 	tCharacter.fAngle			=	m_kMover.m_fAngle;
 // 
 // 	// 21
-// 	tCharacter.nHitPoint		=	m_kMover.m_nHitPoint;
-// 	tCharacter.nManaPoint		=	m_kMover.m_nManaPoint;
-// 	tCharacter.nFatiguePoint	=	m_kMover.m_nFatiguePoint;
-// 	tCharacter.dwRideItemId		=	m_kMover.m_dwRideItemIdx;
-// 	tCharacter.dwGold			=	m_kMover.GetGold();
-// 	tCharacter.nJob				=	m_kMover.m_nJob;
-// 	FLStrcpy( tCharacter.szActMover, _countof( tCharacter.szActMover ), cActMover );
-// 	tCharacter.nStr				=	m_kMover.m_Stat.GetOriginStr();
-// 	tCharacter.nSta				=	m_kMover.m_Stat.GetOriginSta();
-// 	tCharacter.nDex				=	m_kMover.m_Stat.GetOriginDex();
 // 
 // 	// 31
-// 	tCharacter.nInt				=	m_kMover.m_Stat.GetOriginInt();
-// 	tCharacter.nLevel			=	m_kMover.m_nLevel;
-// 	tCharacter.n64Exp1			=	m_kMover.m_nExp1;
-// 	tCharacter.n64Exp2			=	0;
-// 	FLStrcpy( tCharacter.szJobSkill, _countof( tCharacter.szJobSkill ), JobSkill );
-// 	FLStrcpy( tCharacter.szLicenseSkill, _countof( tCharacter.szLicenseSkill ), LicenseSkill );
-// 	FLStrcpy( tCharacter.szJobLv, _countof( tCharacter.szJobLv ), JobLv );
-// 	tCharacter.dwExpertLv		=	0;
-// 	tCharacter.dwMarkingWorldId	=	m_kMover.m_idMarkingWorld;
-// 	tCharacter.fMarkingPos_x	=	m_kMover.m_vMarkingPos.x;
 // 
 // 	// 41
-// 	tCharacter.fMarkingPos_y	=	m_kMover.m_vMarkingPos.y;
-// 	tCharacter.fMarkingPos_z	=	m_kMover.m_vMarkingPos.z;
-// 	tCharacter.nRemainGP		=	m_kMover.m_Stat.GetRemainStatPoint();
 // //	tCharacter.nRemainLP		=	0;
-// 	tCharacter.nRemainLP		=	m_kMover.m_kMadrigalGiftPoint.nPoint;
-// 	tCharacter.nTutorialState	=	m_kMover.GetTutorialState();		// @im_nFligh
-// 	tCharacter.nFxp				=	m_kMover.m_nFxp;
-// 	tCharacter.nTxp				=	m_kMover.m_nFxp;
-// 	FLStrcpy( tCharacter.szQuestCntArray, _countof( tCharacter.szQuestCntArray ), QuestCnt );
-// 	FLStrcpy( tCharacter.szAuthority, _countof( tCharacter.szAuthority ), "F" );
-// 	tCharacter.dwMode			=	m_kMover.m_dwMode;
 // 
 // 	// 51
-// 	tCharacter.nPartyId			=	m_kMover.m_idparty;
-// 	tCharacter.dwMuerdererId	=	m_kMover.m_idMurderer;
-// 	tCharacter.nFame			=	m_kMover.m_nFame;
-// 	tCharacter.n64DeathExp		=	m_kMover.m_nDeathExp;
-// 	tCharacter.nDeathLevel		=	m_kMover.m_nDeathLevel;
-// 	tCharacter.dwFlyTime		=	m_kMover.m_dwMute;
-// 	tCharacter.dwMessengerState	=	m_kMover.m_RTMessenger.GetState();
-// 	tCharacter.nTotalPlayTime	=	0;
-// 	tCharacter.nPKValue			=	m_kMover.m_nPKValue;
-// 	tCharacter.dwPKPropensity	=	m_kMover.m_dwPKPropensity;
 // 
 // 	// 61
-// 	tCharacter.dwPKExp			=	m_kMover.m_dwPKExp;
-// 	FLStrcpy( tCharacter.szCard, _countof( tCharacter.szCard ), Card );
-// 	FLStrcpy( tCharacter.szIndex_Card, _countof( tCharacter.szIndex_Card ), sCardIndex );
-// 	FLStrcpy( tCharacter.szObjIndex_Card, _countof( tCharacter.szObjIndex_Card ), sCardObjIndex );
-// 	FLStrcpy( tCharacter.szCube, _countof( tCharacter.szCube ), Cube );
-// 	FLStrcpy( tCharacter.szIndex_Cube, _countof( tCharacter.szIndex_Cube ), sCubeIndex );
-// 	FLStrcpy( tCharacter.szObjIndex_Cube, _countof( tCharacter.szObjIndex_Cube ), sCubeObjIndex );
-// 	FLStrcpy( tCharacter.szInventory, _countof( tCharacter.szInventory ), "$" );
-// 	FLStrcpy( tCharacter.szIndex_Inventory, _countof( tCharacter.szIndex_Inventory ), "$" );
-// 	FLStrcpy( tCharacter.szEquipment, _countof( tCharacter.szEquipment ), Equipment );
 // 
 // 	// 71
-// 	FLStrcpy( tCharacter.szObjIndex_Inventory, _countof( tCharacter.szObjIndex_Inventory ), "$" );
-// 	FLStrcpy( tCharacter.szSlotApplet, _countof( tCharacter.szSlotApplet ), AppletTaskBar );
-// 	FLStrcpy( tCharacter.szSlotItem, _countof( tCharacter.szSlotItem ), ItemTaskBar );
-// 	FLStrcpy( tCharacter.szSlotQueue, _countof( tCharacter.szSlotQueue ), SkillTaskBar );
 // 
-// 	if( _GetContentState( CT_NEWUI_19 ) == CS_VER1 )
-// 	{
-// 		tCharacter.nActionPoint		=	m_kMover.m_UserTaskBar.m_nActionPoint;	// @im_SkillBar
-// 	}
 // 
-// 	FLStrcpy( tCharacter.szBank, _countof( tCharacter.szBank ), "$" );
-// 	FLStrcpy( tCharacter.szIndex_Bank, _countof( tCharacter.szIndex_Bank ), "$" );
-// 	FLStrcpy( tCharacter.szObjIndex_Bank, _countof( tCharacter.szObjIndex_Bank ), "$" );
-// 	tCharacter.dwGoldBank		=	m_kMover.m_dwGoldBank[byProgramDataSlot];
-// 	tCharacter.nFuel			=	m_kMover.m_nFuel;
 // 
 // 	// 81
-// 	tCharacter.tmAccFuel		=	m_kMover.m_tmAccFuel;
-// 	FLStrcpy( tCharacter.szSMTime, _countof( tCharacter.szSMTime ), szSMTime );
-// 	FLStrcpy( tCharacter.szSkillInfluence, _countof( tCharacter.szSkillInfluence ), szSkillInfluence );
-// 	tCharacter.dwSkillPoint		=	0;
-// 	FLStrcpy( tCharacter.szCompleteQuest, _countof( tCharacter.szCompleteQuest ), m_aCompleteQuest );
-// 	FLStrcpy( tCharacter.szExtInven, _countof( tCharacter.szExtInven ), "$" );
-// 	FLStrcpy( tCharacter.szExtBank, _countof( tCharacter.szExtBank ), "$" );
-// 	FLStrcpy( tCharacter.szPirecingInven, _countof( tCharacter.szPirecingInven ), "$" );
-// 	FLStrcpy( tCharacter.szPirecingBank, _countof( tCharacter.szPirecingBank ), "$" );
-// 	tCharacter.dwReturnWorldId	=	m_kMover.m_dwReturnWorldID;
 // 
 // 	// 91
-// 	tCharacter.fReturnPos_x		=	m_kMover.m_vReturnPos.x;
-// 	tCharacter.fReturnPos_y		=	m_kMover.m_vReturnPos.y;
-// 	tCharacter.fReturnPos_z		=	m_kMover.m_vReturnPos.z;
-// 	tCharacter.nSkillPoint		=	m_kMover.m_nSkillPoint;
-// 	tCharacter.nSkillLevel		=	m_kMover.m_nSkillLevel;
-// 	tCharacter.n64SkillExp		=	0;
-// 	tCharacter.n64EventFlag		=	m_kMover.m_nEventFlag;
-// 	tCharacter.dwEventTime		=	m_kMover.m_dwEventTime;
-// 	tCharacter.dwEventElapsed	=	m_kMover.m_dwEventElapsed;
-// 	tCharacter.n64AngelExp		=	m_kMover.m_nAngelExp;
 // 
 // 	// 101
-// 	tCharacter.nAngelLevel		=	m_kMover.m_nAngelLevel;
-// 	FLStrcpy( tCharacter.szInventoryPet, _countof( tCharacter.szInventoryPet ), "$" );
-// 	FLStrcpy( tCharacter.szBankPet, _countof( tCharacter.szBankPet ), "$" );
-// 	tCharacter.dwPetId			=	m_kMover.GetPetId();
-// 	tCharacter.nExpLog			=	m_kMover.m_nExpLog;
-// 	tCharacter.nAngelExpLog		=	m_kMover.m_nAngelExpLog;
-// 	tCharacter.nCoupon			=	m_kMover.m_nCoupon;
-// 	tCharacter.nHonor			=	m_kMover.m_nHonor;
-// 	tCharacter.nLayer			=	m_kMover.GetLayer();
-// 	FLStrcpy( tCharacter.szCheckedQuest, _countof( tCharacter.szCheckedQuest ), CheckedQuest );
 // 
 // 	// 111
-// 	tCharacter.nCampusPoint		=	m_kMover.GetCampusPoint();
-// 	tCharacter.dwCampusId		=	m_kMover.GetCampusId();
-// 	tCharacter.dcStr			=	m_kMover.m_Stat.GetDiceStr();
-// 	tCharacter.dcSta			=	m_kMover.m_Stat.GetDiceSta();
-// 	tCharacter.dcDex			=	m_kMover.m_Stat.GetDiceDex();
-// 	tCharacter.dcInt			=	m_kMover.m_Stat.GetDiceInt();
 
 
 	/************************************************************************/
@@ -364,7 +217,6 @@ bool FLQuery_SavePlayer::execQuery( CQuery & query )
 
 bool FLQuery_LoadPlayer::Execute( CQuery & query )
 {
-	//BYTE	_nSlot;		// 0 ~ 2
 	//u_long	idPlayer;
 	DWORD	/*dwAuthKey,*/ dwBillingClass		= 0;
 	char	szBankPass[5]	= { 0, };
@@ -384,13 +236,10 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 	m_kDBOverlappedPlus.dpidUser	= fromA.m_kDpids.dpidUser;
 
 	//arRead >> dwAuthKey;	// o
-	//arRead.ReadString( m_kDBOverlappedPlus.AccountInfo.szAccount, _countof( m_kDBOverlappedPlus.AccountInfo.szAccount ) );
-	//arRead.ReadString( m_kDBOverlappedPlus.AccountInfo.szPassword, _countof( m_kDBOverlappedPlus.AccountInfo.szPassword ) );
 	//arRead >> _nSlot >> idPlayer;
 
 	//arRead >> m_kDBOverlappedPlus.dpid >> m_kDBOverlappedPlus.dpidCache >> m_kDBOverlappedPlus.dpidUser;
 
-	//DWORD dwPCBangClass;
 	//arRead >> dwPCBangClass;
 	//fromA.m_kAtoDB.kDBtoA.kWtoDB.
 
@@ -404,9 +253,6 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 	FLStrcpy( Mover.m_szAccount, _countof( Mover.m_szAccount ), m_kDBOverlappedPlus.AccountInfo.szAccount );
 
 	CDbManager::T_CHARACTER_STR_INFO tCharacter( Mover, "S8" );
-// 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "S8" );
-// 	tCharacter.dwPlayerId = fromA.m_kAccount.uPlayerID;
-// 	FLStrcpy( tCharacter.szAccount, _countof( tCharacter.szAccount ), m_kDBOverlappedPlus.AccountInfo.szAccount );
 
 	if( CDbManager::DBQryCharacter( &query, &tCharacter ) == false )
 	{
@@ -423,13 +269,8 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 	}
 
 	query.GetStr( "m_szName", m_kDBOverlappedPlus.AccountInfo.szPlayer, _countof( m_kDBOverlappedPlus.AccountInfo.szPlayer ) );
-	//m_joinLock.Enter();
-	//FLStrcpy( m_aszJoin[m_nJoin], _countof( m_aszJoin[m_nJoin] ), m_kDBOverlappedPlus.AccountInfo.szPlayer );
-	//m_nJoin	= ( m_nJoin + 1 ) % MAX_JOIN_SIZE;
-	//m_joinLock.Leave();
 
 	// BEGIN110520
-	//	BYTE nSlot = (BYTE)query.GetInt( "playerslot" );
 	const BYTE byDBDataSlot			= static_cast<BYTE>( query.GetInt( "playerslot" ) );
 	const BYTE byProgramDataSlot	= GET_PLAYER_SLOT( byDBDataSlot );
 	// END110520
@@ -438,7 +279,6 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 	CMover	mover;
 
 	// BEGIN110520
-	//	mover.m_nSlot	= nSlot;
 	mover.m_nDBDataSlot				= byDBDataSlot;		// Store the character's own slot number
 	// END110520
 
@@ -485,7 +325,6 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 	mover.m_vReturnPos.z		= query.GetFloat( "m_vReturnPos_z" );
 
 	DWORD dwPlayTime			= query.GetInt( "TotalPlayTime" );
-//	mover.m_dwMute				= query.GetInt( "m_dwFlyTime" );
 	DWORD dwFlyTime				= 0;	//
 	int nMaximumLevel			= query.GetInt( "m_nMaximumLevel" );
 	query.GetStr( "m_tGuildMember", szTimeGuild, _countof( szTimeGuild ) );
@@ -538,7 +377,6 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 	mover.SetCampusId( query.GetInt( "idCampus" ) );
 	// stat dice?
 	mover.m_nRestPoint			= query.GetInt( "m_nRestPoint" );
-//	mover.m_tLogOut				= time_null() - query.GetInt( "m_LogOutTime" );
 	mover.m_tLogOut				= query.GetInt( "m_LogOutTime" );
 
 
@@ -589,7 +427,6 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 		{
 			query.GetStr( "m_BankPw", szBankPass, _countof( szBankPass ) );
 		}
-		//GetBank( &mover, query, m_kDBOverlappedPlus, nPlayerSlot );
 		// mirchang_100416 VERIFYSTRING use return value
 		if( CDbManager::GetBank( &mover, &query, &m_kDBOverlappedPlus, nProgramDataSlot ) == FALSE )
 		{
@@ -609,7 +446,6 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 	{
 		while( query.Fetch() )
 		{
-			//GetPocket( &mover, query, m_kDBOverlappedPlus );
 			// mirchang_100416 VERIFYSTRING use return value
 			if( CDbManager::GetPocket( &mover, &query, &m_kDBOverlappedPlus ) == FALSE )
 			{
@@ -710,9 +546,6 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 		g_DbManager.GetMover_FromAccountCacheMgrB( mover, m_kDBOverlappedPlus.AccountInfo.szAccount, byProgramDataSlot );
 	}
 
-//	PutExpLog( querylog, &mover, 'I' );
-	//FLExpLog_Query kLogQuery( mover, 'I' );
-	//kLogQuery.DirectExecute( LOG_DB(), mover.m_szAccount[ 0 ] );
 	LOG_DB().PostQueryCommand( mover.m_szAccount[ 0 ], new FLExpLog_Query( mover, 'I' ) );
 
 

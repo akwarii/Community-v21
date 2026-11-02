@@ -100,11 +100,6 @@ void COption::Init()
 	m_bIsShowReSkillMessage = TRUE;
 	m_pGuide = NULL;
 
-	//m_dwChatFilter[0] = CHATSTY_GENERAL | CHATSTY_WHISPER | CHATSTY_SHOUT | CHATSTY_PARTY | CHATSTY_GUILD;
-	//m_dwChatFilter[1] = CHATSTY_GENERAL | CHATSTY_WHISPER ;
-	//m_dwChatFilter[2] = CHATSTY_GENERAL | CHATSTY_SHOUT ;
-	//m_dwChatFilter[3] = CHATSTY_GENERAL | CHATSTY_PARTY ;
-	//m_dwChatFilter[4] = CHATSTY_GENERAL | CHATSTY_GUILD;
 
 	//gmpbigsun( 20110113 ): chat filter default value changed
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
@@ -497,7 +492,6 @@ void COption::CheckResolution()
 	BOOL bResolution = FALSE;
 	
 	pD3D9 = Direct3DCreate9( D3D_SDK_VERSION );
-	//UINT numAdapters = pD3D9->GetAdapterCount();
 	
 	D3DFORMAT allowedAdapterFormat = D3DFMT_X8R8G8B8;
 	UINT numAdapterModes = pD3D9->GetAdapterModeCount( 0, allowedAdapterFormat );
@@ -590,7 +584,6 @@ void COption::CheckResolution()
 			break;
 		}
 	}
-	//SAFE_RELEASE( pD3D9 );
 	pD3D9->Release();
 }
 
@@ -600,8 +593,6 @@ int COption::Load( LPCTSTR szFileName )
 	FLStrcpy( m_szFileName, _countof( m_szFileName ), szFileName );
 
 	CScannerEx scan;
-	//if(scan.Load_FileIO( szFileName ) == FALSE )
-	//	return 0;
 
 	//gmpbigsun( 20101230 ): option related ini files linked with resfile
 	if( scan.Load( szFileName ) == FALSE )

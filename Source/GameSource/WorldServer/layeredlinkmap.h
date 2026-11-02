@@ -18,18 +18,9 @@ public:
 public:
 	void	Init( int nLandWidth, int nLandHeight, int nView, BOOL bBaseLayer, int nMPU );
 	void	Release();
-	//int	GetLinkWidth( DWORD dwLinkType, int nLinkLevel, int nLayer );
-	//CObj**	GetObj( DWORD dwLinkType, DWORD dwLinkLevel, int nLayer );
-	//DWORD	CalcLinkLevel( CObj* pObj, float fObjWidth, int nLayer );
-	//int	GetMaxLinkLevel( DWORD dwLinkType, int nLayer );
-	//void	SetMaxLinkLevel( DWORD dwLinkType, int nLevel, int nLayer );
 	BOOL	InsertObjLink( CObj* pObj );
 	BOOL	RemoveObjLink2( CObj* pObj );
 	BOOL	RemoveObjLink( CObj* pObj );
-	//CObj*	GetObjInLinkMap( const D3DXVECTOR3 & vPos, DWORD dwLinkType, int nLinkLevel, int nLayer );
-	//BOOL	SetObjInLinkMap( const D3DXVECTOR3 & vPos, DWORD dwLinkType, int nLinkLevel, CObj* pObj, int nLayer );
-	//void	AddItToView( CCtrl* pCtrl );
-	//void	ModifyView( CCtrl* pCtrl );
 
 	BOOL		CreateLinkMap( int nLayer );
 	CLinkMap*	GetLinkMap( int nLayer );

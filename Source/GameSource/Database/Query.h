@@ -15,7 +15,6 @@ struct QUERY_BINDINFO
 class CQuery
 {
 public:
-//	char *DBName, *DBId, *DBPass;	
 	char DBName[256];
 	char DBId[256];
 	char DBPass[256];
@@ -43,7 +42,6 @@ private:
 	SQLINTEGER		ValueLength;
 
 //public:
-//	void					SetTable( const char * szTableName );
 
 public:
 	SQLHSTMT hStmt;							// Command handle. Defined as public since it may be used directly

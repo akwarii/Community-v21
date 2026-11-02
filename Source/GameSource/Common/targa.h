@@ -78,7 +78,6 @@ public:
 	CTarga();
 	~CTarga();
 	void FreeBuffer();
-	//void CreateTarga( CDC* pDc,CDibPalette* pPal);
 	BOOL Load( LPCSTR lpszFileName, LPBYTE* lppData, SIZE* pSize );
 };
 #endif

@@ -24,9 +24,6 @@ m_nLandWidth( 0 ), m_nLandHeight( 0 )
 #endif	// __LAYER_1015
 , m_iMPU( 0 )
 {
-	//memset( m_infos, 0x00, sizeof(m_infos) );
-	//memset( m_apfMask, 0, sizeof( m_apfMask ) );
-	//memset( m_arrVisibilityRangeNum, 0, sizeof( m_arrVisibilityRangeNum ) );
 }
 
 void CLinkMap::Init( int nLandWidth, int nLandHeight, int nView, int nMPU )
@@ -45,44 +42,13 @@ void CLinkMap::Init( int nLandWidth, int nLandHeight, int nView, int nMPU )
 	m_iMPU = nMPU;
 
 
-	//float fMulGrid = 0.25f * (float)m_iMPU;
-	//FLASSERT( m_iMPU > 0 && m_iMPU < 5 );
 	//
-	//int nLevel, nType;
-	//int nLandscape = MAP_SIZE * m_iMPU;	
 
-	//int nCX = nLandscape * nLandWidth;  // Length of one side of the map (in meters) = landscape length * number of landscapes per side of the map
-	//float* fDivisor;
 
-	//for( nType = 0; nType < MAX_LINKTYPE; nType++  )
-	//{
-	//	LINKMAP_INFO* pInfo = &m_infos[nType];
-	//	if( nType == CObj::linkStatic )
-	//		fDivisor = fStaticGrid;
-	//	else
-	//		fDivisor = g_table;
 
-	//	for( nLevel = 0; nLevel < MAX_LINKLEVEL; nLevel++ )
-	//	{
-	//		int reviseGrid = (int)(fDivisor[ nLevel ] * fMulGrid);
-	//		FLASSERT( reviseGrid > 0 );
-	//\t\t//pInfo->nWidth[nLevel]  = nLandscape / (int)fDivisor[nLevel];  // Dividing the landscape size by the grid size gives
-	//\t\tpInfo->nWidth[nLevel]  = nLandscape / reviseGrid;  // Dividing the landscape size by the grid size gives
 
-	//		int nCount = ( nCX / reviseGrid  ) * ( nCX / reviseGrid );
-	//		pInfo->apObj[nLevel] = new CObj*[ nCount ];
-	//		memset( pInfo->apObj[nLevel], 0x00, sizeof(CObj*) * nCount );
-	//	}
-	//}
 	//
-	//for( int i=0; i < MAX_LINKLEVEL; i++ )
-	//{
 	//	// m_arrVisibilityRangeNum[i] = { 2, 1, 0, 0, 0, 0 };
-	//	m_arrVisibilityRangeNum[i]	= (int)( 2 * nView / pow( 2., i ) );		
-	//	int nSizeOfMask	= ( 2 * m_arrVisibilityRangeNum[i] + 1 ) * ( 2 * m_arrVisibilityRangeNum[i] + 1 );
-	//	m_apfMask[i]	= new BOOL[nSizeOfMask];
-	//	memset( m_apfMask[i], 0, sizeof(BOOL) * nSizeOfMask );
-	//}
 
 	const size_t uWidthMeter	= m_nLandWidth * m_iMPU * MAP_SIZE;
 	const size_t uHeightMeter	= m_nLandHeight * m_iMPU * MAP_SIZE;
@@ -94,154 +60,36 @@ void CLinkMap::Init( int nLandWidth, int nLandHeight, int nView, int nMPU )
 }
 
 //void CLinkMap::Release()
-//{
-//	int nLevel, nType;
-//	for( nLevel = 0; nLevel < MAX_LINKLEVEL; nLevel++ )
-//	{
-//		SAFE_DELETE_ARRAY( m_apfMask[nLevel] );
-//	}
 //
-//	for( nType = 0; nType < MAX_LINKTYPE; nType++ )
-//		for( nLevel = 0; nLevel < MAX_LINKLEVEL; nLevel++ )
-//			SAFE_DELETE_ARRAY( m_infos[nType].apObj[nLevel] );
-//}
 
 // Returns a pointer to the obj pointer located at vPos, dwLinkType, nLinkLevel
 //CObj** CLinkMap::GetObjPtr( const D3DXVECTOR3 & vPos, DWORD dwLinkType, int nLinkLevel )
-//{
-//	CObj** aObjLinkMap	= GetObj( dwLinkType, nLinkLevel );
-//	int nMaxWidth = GetLinkWidth( dwLinkType, nLinkLevel ) * m_nLandWidth;
 //	
-//	int nUnit = (MAP_SIZE * m_nLandWidth) / nMaxWidth;
-//	int nPos = int( vPos.z / m_iMPU / nUnit ) * nMaxWidth + int( vPos.x / m_iMPU / nUnit );
-//	if( nPos >= 0 && nPos < nMaxWidth * nMaxWidth )
-//		return (aObjLinkMap + nPos) ;
-//	return NULL;
-//}
 //
 //BOOL CLinkMap::InsertObjLink( CObj* pObj )
-//{
-//	if( pObj->GetType() == OT_MOVER && ( (CMover*)pObj )->IsPlayer() && pObj->GetLinkLevel() != 0 )
-//		FLERROR_LOG( PROGRAM_NAME, _T( "ML//%s//%d//%d" ), ( (CMover*)pObj )->GetName(), ( (CMover*)pObj )->m_idPlayer, pObj->GetLinkLevel() );
 //	
-//	CObj** ppObj = GetObjPtr( pObj->GetLinkPos(), pObj->GetLinkType(), pObj->GetLinkLevel() );
-//	if( ppObj )
-//	{
-//		CObj* pBegObj = *ppObj;
-//		if( pBegObj )
-//		{
-//			if( pObj->m_pNext || pObj->m_pPrev )
-//			{
-//\t\t\t\tFLERROR_LOG( PROGRAM_NAME, _T( "Whoa, InsertObjWorld: the newly added object has values in Next and Prev?? Type = %d" ), pObj->GetType());
-//			}
-//			pBegObj->InsNextNode(pObj);
-//		}
-//		else 
-//		{
-//			*ppObj = pObj;
-//			if( pObj->m_pNext || pObj->m_pPrev )
-//			{
-//\t\t\t\tFLERROR_LOG( PROGRAM_NAME, _T( "Whoa, InsertObjWorld: the newly added object has values in Next and Prev?? Type = %d" ), pObj->GetType());
-//			}
-//		}
-//	}
-//	else
-//	{
-//\t\tFLERROR_LOG( PROGRAM_NAME, _T( "Whoa, InsObjInFld: something out of range is about to be added?" ) );
-//		return FALSE;
-//	}
 //
-//	if( pObj->GetType() == OT_MOVER )
-//		m_kMapGrid.Enter( static_cast< CMover * >( pObj ), pObj->GetPos() );
 //
-//	return TRUE;
-//}
 //
 //BOOL CLinkMap::RemoveObjLink2( CObj* pObj )
-//{
-//	FLERROR_LOG( PROGRAM_NAME, _T( "ROL//CALLED" ) );
 //
-//	int nLinkLevel	= pObj->GetLinkLevel();
-//	int nLinkType	= pObj->GetLinkType();
-//	CObj** aObjLinkMap	= GetObj( nLinkType, nLinkLevel );
-//	int nMaxWidth	= GetLinkWidth( nLinkType, nLinkLevel ) * m_nLandWidth;
-//	int nMaxPos		= nMaxWidth * nMaxWidth;
 //
-//	for( int nPos = 0; nPos < nMaxPos; nPos++ )
-//	{
-//		if( aObjLinkMap[nPos] == pObj )
-//		{
-//			aObjLinkMap[nPos]	= pObj->GetNextNode();
-//			pObj->DelNode();
-//			FLERROR_LOG( PROGRAM_NAME, _T( "ROL//FIXED//%d, %d" ), pObj->GetType(), pObj->GetIndex() );
 //			
-//			if( pObj->GetType() == OT_MOVER )
-//				m_kMapGrid.Leave( static_cast< CMover * >( pObj ), pObj->GetPos() );
-//			return TRUE;
-//		}
-//	}
-//	FLERROR_LOG( PROGRAM_NAME, _T( "ROL//NOT FIXED//%d, %d" ), pObj->GetType(), pObj->GetIndex() );
-//	return FALSE;
-//}
 //
 //BOOL CLinkMap::RemoveObjLink( CObj* pObj )
-//{
-//	if( pObj->GetType() == OT_MOVER && ( (CMover*)pObj )->IsPlayer() && pObj->GetLinkLevel() != 0 )
-//		FLERROR_LOG( PROGRAM_NAME, _T( "ROL//%s//%d//%d" ), ( (CMover*)pObj )->GetName(), ( (CMover*)pObj )->m_idPlayer, pObj->GetLinkLevel() );
 //
-//	CObj** ppObj = GetObjPtr( pObj->GetLinkPos(), pObj->GetLinkType(), pObj->GetLinkLevel() );
-//	if( ppObj )
-//	{
-//		if( !pObj->m_pPrev && *ppObj != pObj )
-//			return RemoveObjLink2( pObj );
 //
-//		if( *ppObj == pObj )
-//			*ppObj = pObj->GetNextNode();
-//		pObj->DelNode();
 //
-//		if( pObj->GetType() == OT_MOVER )
-//			m_kMapGrid.Leave( static_cast< CMover * >( pObj ), pObj->GetPos() );
-//		return TRUE;
-//	}
 //
-//	D3DXVECTOR3 vPos = pObj->GetLinkPos();
 //	FLERROR_LOG( PROGRAM_NAME, _T( "ROL//POS OVERFLOW//%d, %d, %f, %f, %f, %f, %f, %f" ), 
-//			pObj->GetType(), pObj->GetIndex(), pObj->GetPos().x, pObj->GetPos().y, pObj->GetPos().z, vPos.x, vPos.y, vPos.z );
-//	if( RemoveObjLink2( pObj ) == FALSE )
-//		pObj->DelNode();
-//	return FALSE;
-//}
 //
 //CObj* CLinkMap::GetObjInLinkMap( const D3DXVECTOR3 & vPos, DWORD dwLinkType, int nLinkLevel )
-//{
-//	CObj** ppObj = GetObjPtr( vPos, dwLinkType, nLinkLevel );
-//	if( ppObj )
-//		return *ppObj;
-//	else
-//		return NULL;
-//}
 //
 //BOOL CLinkMap::SetObjInLinkMap( const D3DXVECTOR3 & vPos, DWORD dwLinkType, int nLinkLevel, CObj* pObj )
-//{
-//	CObj** ppObj = GetObjPtr( vPos, dwLinkType, nLinkLevel );
-//	if( ppObj )
-//	{
-//		*ppObj = pObj;
-//		return TRUE;
-//	}
-//	else
-//		return FALSE;
-//}
 
 //void CLinkMap::AddItToView( CCtrl* pCtrl )
-//{
-//	D3DXVECTOR3 vPos	= pCtrl->GetLinkPos();
 //
 //
-//	int nVisibilityRange;
-//	int nMaxWidth, nMaxHeight, nUnit, nUBoundX, nUBoundZ;
-//	int i, j, k;
-//	int nLinkX, nLinkZ;
 //	CObj** apObj;
 ////	CObj* pObj;
 //
@@ -249,495 +97,89 @@ void CLinkMap::Init( int nLandWidth, int nLandHeight, int nView, int nMPU )
 //	CCtrl* pCtrltmp;
 //	
 //	// is player
-//	if( pCtrl->GetType() == OT_MOVER && ( (CMover*)pCtrl )->IsPlayer() )
-//	{
-//		pUser	= (FLWSUser*)pCtrl;
-//		for( i = 0; i < MAX_LINKLEVEL; i++ )
-//		{
-//			nMaxWidth	= GetLinkWidth( CObj::linkDynamic, i) * m_nLandWidth;
-//			nMaxHeight	= GetLinkWidth( CObj::linkDynamic, i) * m_nLandHeight;
 //
-//			nUnit	= (MAP_SIZE * m_nLandWidth) / nMaxWidth;
-//			nLinkX	= (int)( ( vPos.x / m_iMPU ) / nUnit );
-//			nLinkZ	= (int)( ( vPos.z / m_iMPU ) / nUnit );
-//			nVisibilityRange	= m_arrVisibilityRangeNum[i];
-//			nUBoundX	= nLinkX + nVisibilityRange;
-//			nUBoundZ	= nLinkZ + nVisibilityRange;
-//			pUser->m_nOldCenter[i]	= nLinkZ * nMaxWidth + nLinkX;
 //
 ////			player link
-//			apObj	= GetObj( CObj::linkPlayer, i );	
-//			for( j = nLinkZ - nVisibilityRange; j <= nUBoundZ; j++ )
-//			{
-//				if( j < 0 || j >= nMaxHeight )	continue;
-//				for( k = nLinkX - nVisibilityRange; k <= nUBoundX; k++ )
-//				{
-//					if( k < 0 || k >= nMaxWidth )	continue;
-//					pUsertmp	= (FLWSUser*)apObj[j * nMaxWidth + k];
-//					while( pUsertmp )
-//					{
-//						if( !pUsertmp->IsDelete() && pUsertmp != pUser )
-//						{
-//							pUsertmp->PCSetAt( pUser->GetId(), (CCtrl*)pUser );
 //						//	pUsertmp->AddAddObj( (CCtrl*)pUser );
-//							pUser->PCSetAt( pUsertmp->GetId(), (CCtrl*)pUsertmp );
 //						//	pUser->AddAddObj( (CCtrl*)pUsertmp );
-//						}
-//						pUsertmp	= (FLWSUser*)pUsertmp->GetNextNode();
-//					}
-//				}
-//			}
 //
 ////			dynamic link
-//			apObj	= GetObj( CObj::linkDynamic, i );
-//			for( j = nLinkZ - nVisibilityRange; j <= nUBoundZ; j++ )
-//			{
-//				if( j < 0 || j >= nMaxHeight )	continue;
-//				for( k = nLinkX - nVisibilityRange; k <= nUBoundX; k++ )
-//				{
-//					if( k < 0 || k >= nMaxWidth )	continue;
-//					pCtrltmp	= (CCtrl*)apObj[j * nMaxWidth + k];
-//					while( pCtrltmp )
-//					{
-//						if( !pCtrltmp->IsDelete() )
-//						{
-//							pCtrltmp->PCSetAt( pUser->GetId(), (CCtrl*)pUser );
-//							pUser->NPCSetAt( pCtrltmp->GetId(), pCtrltmp );
 //							//pUser->AddAddObj( pCtrltmp );
-//						}
-//						pCtrltmp	= (CCtrl*)pCtrltmp->GetNextNode();
-//					}
-//				}
-//			}
 //
 ////			airship link
-//			apObj	= GetObj( CObj::linkAirShip, i );
-//			for( j = nLinkZ - nVisibilityRange; j <= nUBoundZ; j++ )
-//			{
-//				if( j < 0 || j >= nMaxHeight )	continue;
-//				for( k = nLinkX - nVisibilityRange; k <= nUBoundX; k++ )
-//				{
-//					if( k < 0 || k >= nMaxWidth )	continue;
-//					pCtrltmp	= (CCtrl*)apObj[j * nMaxWidth + k];
-//					while( pCtrltmp )
-//					{
-//						if( !pCtrltmp->IsDelete() )
-//						{
-//							pCtrltmp->PCSetAt( pUser->GetId(), (CCtrl*)pUser );
-//							pUser->NPCSetAt( pCtrltmp->GetId(), pCtrltmp );
 //							//pUser->AddAddObj( pCtrltmp );
-//						}
-//						pCtrltmp	= (CCtrl*)pCtrltmp->GetNextNode();
-//					}
-//				}
-//			}
-//		}
-//	}
 //	else	// is not player
-//	{
 ////		for( i = 0; i < MAX_LINKLEVEL; i++ )
-//		i	= 0;		//
 ////		{
 //		
-//			nMaxWidth	= GetLinkWidth( CObj::linkDynamic, i ) * m_nLandWidth;  // CObj::linkDynamic -> CObj::linkPlayer
-//			nMaxHeight	= GetLinkWidth( CObj::linkDynamic, i ) * m_nLandHeight;
 //
-//			nUnit	= (MAP_SIZE * m_nLandWidth) / nMaxWidth;
-//			nLinkX	= (int)( ( vPos.x / m_iMPU ) / nUnit );
-//			nLinkZ	= (int) ( ( vPos.z / m_iMPU ) / nUnit );
-//			nVisibilityRange	= m_arrVisibilityRangeNum[i];
-//			nUBoundX	= nLinkX + nVisibilityRange;
-//			nUBoundZ	= nLinkZ + nVisibilityRange;
-//			if( pCtrl->GetType() == OT_SHIP || pCtrl->GetType() == OT_MOVER )
-//				pCtrl->m_nOldCenter[i]	= nLinkZ * nMaxWidth + nLinkX;
 //
-//			apObj	= GetObj( CObj::linkPlayer, i );
 //
-//			for( j = nLinkZ - nVisibilityRange; j <= nUBoundZ; j++ )
-//			{
-//				if( j < 0 || j >= nMaxHeight )	continue;
-//				for( k = nLinkX - nVisibilityRange; k <= nUBoundX; k++ )
-//				{
-//					if( k < 0 || k >= nMaxWidth )	continue;
-//					pUsertmp	= (FLWSUser*)apObj[j * nMaxWidth + k];
-//					while( pUsertmp )
-//					{
-//						if( !pUsertmp->IsDelete() )
-//						{
-//							pUsertmp->NPCSetAt( pCtrl->GetId(), pCtrl );
 //							//pUsertmp->AddAddObj( pCtrl );
-//							pCtrl->PCSetAt( pUsertmp->GetId(), (CCtrl*)pUsertmp );
-//						}
-//						pUsertmp	= (FLWSUser*)pUsertmp->GetNextNode();
-//					}
-//				}
-//			}
 ////		}
-//	}
-//}
 //
 //void CLinkMap::ModifyView( CCtrl* pCtrl )
-//{
-//	int nCenter, nOldCenter;
-//	int nMaxWidth, nUnit, nPos, nMaxPos, nVisibilityRange;
-//	int i, j;
 //	
-//	BOOL* pfMask;
-//	int nMaskPos;
 //
 //	CObj** apObj;
 ////	CObj* pObj;
 //	FLWSUser *pUser, *pUsertmp;
 //	CCtrl* pCtrltmp;
 //
-//	D3DXVECTOR3 vPos	= pCtrl->GetLinkPos();
 //
 //	// is player
-//	if( pCtrl->GetType() == OT_MOVER && ( (CMover*)pCtrl )->IsPlayer() )
-//	{
-//		pUser	= (FLWSUser*)pCtrl;
 //		
-//		for( int nLinkLevel = 0; nLinkLevel < MAX_LINKLEVEL; nLinkLevel++ )
-//		{
 ////			player link
-//			apObj	    = GetObj( CObj::linkPlayer, nLinkLevel );
 //
-//			nMaxWidth	= GetLinkWidth( CObj::linkPlayer, nLinkLevel) * m_nLandWidth;
-//			nMaxPos		= nMaxWidth * nMaxWidth;
 //
-//			nUnit	    = (MAP_SIZE * m_nLandWidth) / nMaxWidth;
-//			nCenter		= (int)( vPos.z / m_iMPU / nUnit ) * nMaxWidth + (int)( vPos.x / m_iMPU / nUnit );
-//			nOldCenter	= pUser->m_nOldCenter[nLinkLevel];
 //
-//			if( nCenter == nOldCenter ) 
-//			{
-//				if( nLinkLevel == 0 )	
-//					return;
-//				continue;
-//			}
 //	
-//			nVisibilityRange	= m_arrVisibilityRangeNum[nLinkLevel];
-//			pfMask	= m_apfMask[nLinkLevel];
 //			
-//			for( i = -nVisibilityRange; i <= nVisibilityRange; i++ )
-//			{
-//				for( j = -nVisibilityRange; j <= nVisibilityRange; j++ )
-//				{
-//					nPos	= nCenter + i * nMaxWidth + j;
-//					if( nPos < 0 || nPos >= nMaxPos )	continue;
-//					if( ( nMaskPos = IsOverlapped( nOldCenter, nPos, nVisibilityRange, nMaxWidth ) ) < 0 )
-//					{
-//						pUsertmp	= (FLWSUser*)apObj[nPos];
-//						while( pUsertmp )
-//						{
-//							if( !pUsertmp->IsDelete() && pUsertmp != pUser )
-//							{
-//								pUser->PCSetAt( pUsertmp->GetId(), (CCtrl*)pUsertmp );
 //								//pUser->AddAddObj( (CCtrl*)pUsertmp );
-//								pUsertmp->PCSetAt( pUser->GetId(), (CCtrl*)pUser );
 //								//pUsertmp->AddAddObj( (CCtrl*)pUser );
-//							}
-//							pUsertmp	= (FLWSUser*)pUsertmp->GetNextNode();
-//						}
-//					}
 //					else	// old pos
-//					{
-//						pfMask[nMaskPos]	= TRUE;
-//					}
-//				}
-//			}
 //
-//			for( i = -nVisibilityRange; i <= nVisibilityRange; i ++ )
-//			{
-//				for( j = -nVisibilityRange; j <= nVisibilityRange; j++ )
-//				{
-//					nPos	= nOldCenter + i * nMaxWidth + j;
-//					if( nPos < 0 || nPos >= nMaxPos )	continue;
-//					nMaskPos		= ( i + nVisibilityRange ) * ( 2 * nVisibilityRange + 1 ) + ( j + nVisibilityRange ) ;
-//					if( pfMask[nMaskPos] == FALSE )
-//					{
-//						pUsertmp	= (FLWSUser*)apObj[nPos];
-//						while( pUsertmp )
-//						{
-//							if( !pUsertmp->IsDelete() )
-//							{
-//								pUser->PCRemoveKey( pUsertmp->GetId() );
 //							//	pUser->AddRemoveObj( pUsertmp->GetId() );
-//								pUsertmp->PCRemoveKey( pUser->GetId() );
 //							//	pUsertmp->AddRemoveObj( pUser->GetId() );
-//							}
-//							pUsertmp	= (FLWSUser*)pUsertmp->GetNextNode();
-//						}
-//					}
-//					else
-//					{
-//						pfMask[nMaskPos]	= FALSE;
-//					}
-//				}
-//			}
 //
 ////			dynamic link
-//			apObj	= GetObj( CObj::linkDynamic, nLinkLevel );
 //			
-//			for( i = -nVisibilityRange; i <= nVisibilityRange; i++ )
-//			{
-//				for( j = -nVisibilityRange; j <= nVisibilityRange; j++ )
-//				{
-//					nPos	= nCenter + i * nMaxWidth + j;
-//					if( nPos < 0 || nPos >= nMaxPos )	continue;
-//					if( ( nMaskPos = IsOverlapped( nOldCenter, nPos, nVisibilityRange, nMaxWidth ) ) < 0 )
-//					{
-//						pCtrltmp	= (CCtrl*)apObj[nPos];
-//						while( pCtrltmp )
-//						{
-//							if( !pCtrltmp->IsDelete() )
-//							{
-//								pUser->NPCSetAt( pCtrltmp->GetId(), pCtrltmp );
 //								//pUser->AddAddObj( pCtrltmp );
-//								pCtrltmp->PCSetAt( pUser->GetId(), (CCtrl*)pUser );
-//							}
-//							pCtrltmp	= (CCtrl*)pCtrltmp->GetNextNode();
-//						}
-//					}
 //					else	// old pos
-//					{
-//						pfMask[nMaskPos]	= TRUE;
-//					}
-//				}
-//			}
 //
-//			for( i = -nVisibilityRange; i <= nVisibilityRange; i ++ )
-//			{
-//				for( j = -nVisibilityRange; j <= nVisibilityRange; j++ )
-//				{
-//					nPos	= nOldCenter + i * nMaxWidth + j;
-//					if( nPos < 0 || nPos >= nMaxPos )	continue;
-//					nMaskPos		= ( i + nVisibilityRange ) * ( 2 * nVisibilityRange + 1 ) + ( j + nVisibilityRange ) ;
-//					if( pfMask[nMaskPos] == FALSE )
-//					{
-//						pCtrltmp	= (CCtrl*)apObj[nPos];
-//						while( pCtrltmp )
-//						{
-//							if( !pCtrltmp->IsDelete() )
-//							{
-//								pUser->NPCRemoveKey( pCtrltmp->GetId() );
 //							//	pUser->AddRemoveObj( pCtrltmp->GetId() );
-//								pCtrltmp->PCRemoveKey( pUser->GetId() );
-//							}
-//							pCtrltmp	= (CCtrl*)pCtrltmp->GetNextNode();
-//						}
-//					}
-//					else
-//					{
-//						pfMask[nMaskPos]	= FALSE;
-//					}
-//				}
-//			}
 ////			airship link
-//			apObj	= GetObj( CObj::linkAirShip, nLinkLevel );
 //			
-//			for( i = -nVisibilityRange; i <= nVisibilityRange; i++ )
-//			{
-//				for( j = -nVisibilityRange; j <= nVisibilityRange; j++ )
-//				{
-//					nPos	= nCenter + i * nMaxWidth + j;
-//					if( nPos < 0 || nPos >= nMaxPos )	continue;
-//					if( ( nMaskPos = IsOverlapped( nOldCenter, nPos, nVisibilityRange, nMaxWidth ) ) < 0 )
-//					{
-//						pCtrltmp	= (CCtrl*)apObj[nPos];
-//						while( pCtrltmp )
-//						{
-//							if( !pCtrltmp->IsDelete() )
-//							{
-//								pUser->NPCSetAt( pCtrltmp->GetId(), pCtrltmp );
 //								//pUser->AddAddObj( pCtrltmp );
-//								pCtrltmp->PCSetAt( pUser->GetId(), (CCtrl*)pUser );
-//							}
-//							pCtrltmp	= (CCtrl*)pCtrltmp->GetNextNode();
-//						}
-//					}
 //					else	// old pos
-//					{
-//						pfMask[nMaskPos]	= TRUE;
-//					}
-//				}
-//			}
 //
-//			for( i = -nVisibilityRange; i <= nVisibilityRange; i ++ )
-//			{
-//				for( j = -nVisibilityRange; j <= nVisibilityRange; j++ )
-//				{
-//					nPos	= nOldCenter + i * nMaxWidth + j;
-//					if( nPos < 0 || nPos >= nMaxPos )	continue;
-//					nMaskPos		= ( i + nVisibilityRange ) * ( 2 * nVisibilityRange + 1 ) + ( j + nVisibilityRange ) ;
-//					if( pfMask[nMaskPos] == FALSE )
-//					{
-//						pCtrltmp	= (CCtrl*)apObj[nPos];
-//						while( pCtrltmp )
-//						{
-//							if( !pCtrltmp->IsDelete() )
-//							{
-//								pUser->NPCRemoveKey( pCtrltmp->GetId() );
 //							//	pUser->AddRemoveObj( pCtrltmp->GetId() );
-//								pCtrltmp->PCRemoveKey( pUser->GetId() );
-//							}
-//							pCtrltmp	= (CCtrl*)pCtrltmp->GetNextNode();
-//						}
-//					}
-//					else
-//					{
-//						pfMask[nMaskPos]	= FALSE;
-//					}
-//				}
-//			}
-//			pUser->m_nOldCenter[nLinkLevel]	= nCenter;
-//		}
-//	}
 //	// is not player
-//	else
-//	{
-//		const int nMaxLevel	= 1;
-//		for( int nLinkLevel = 0; nLinkLevel < nMaxLevel; nLinkLevel++ )
-//		{
-//			apObj	    = GetObj( CObj::linkPlayer, nLinkLevel );
-//			nMaxWidth	= GetLinkWidth( CObj::linkPlayer, nLinkLevel) * m_nLandWidth;
-//			nMaxPos		= nMaxWidth * nMaxWidth;
 //
-//			nUnit	    = (MAP_SIZE * m_nLandWidth) / nMaxWidth;
-//			nCenter		= (int)( vPos.z / m_iMPU / nUnit ) * nMaxWidth + (int)( vPos.x / m_iMPU / nUnit );
-//			nOldCenter	= pCtrl->m_nOldCenter[nLinkLevel];
 //
-//			if( nCenter == nOldCenter ) 
-//			{
-//				if( nLinkLevel == 0 )	
-//					return;
-//				continue;
-//			}
 //	
-//			nVisibilityRange	= m_arrVisibilityRangeNum[nLinkLevel];
-//			pfMask	= m_apfMask[nLinkLevel];
 //
-//			for( i = -nVisibilityRange; i <= nVisibilityRange; i++ )
-//			{
-//				for( j = -nVisibilityRange; j <= nVisibilityRange; j++ )
-//				{
-//					nPos	= nCenter + i * nMaxWidth + j;
-//					if( nPos < 0 || nPos >= nMaxPos )	continue;
-//					if( ( nMaskPos = IsOverlapped( nOldCenter, nPos, nVisibilityRange, nMaxWidth ) ) < 0 )
-//					{
-//						pUsertmp	= (FLWSUser*)apObj[nPos];
-//						while( pUsertmp )
-//						{
-//							if( !pUsertmp->IsDelete() )
-//							{
-//								pCtrl->PCSetAt( pUsertmp->GetId(), (CCtrl*)pUsertmp );
-//								pUsertmp->NPCSetAt( pCtrl->GetId(), pCtrl );
 //								//pUsertmp->AddAddObj( pCtrl );
-//							}
-//							pUsertmp	= (FLWSUser*)pUsertmp->GetNextNode();
-//						}
-//					}
 //					else	// old pos
-//					{
-//						pfMask[nMaskPos]	= TRUE;
-//					}
-//				}
-//			}
 //
-//			for( i = -nVisibilityRange; i <= nVisibilityRange; i ++ )
-//			{
-//				for( j = -nVisibilityRange; j <= nVisibilityRange; j++ )
-//				{
-//					nPos	= nOldCenter + i * nMaxWidth + j;
-//					if( nPos < 0 || nPos >= nMaxPos )	continue;
-//					nMaskPos		= ( i + nVisibilityRange ) * ( 2 * nVisibilityRange + 1 ) + ( j + nVisibilityRange ) ;
-//					if( pfMask[nMaskPos] == FALSE )
-//					{
-//						pUsertmp	= (FLWSUser*)apObj[nPos];
-//						while( pUsertmp )
-//						{
-//							if( !pUsertmp->IsDelete() )
-//							{
-//								pCtrl->PCRemoveKey( pUsertmp->GetId() );
-//								pUsertmp->NPCRemoveKey( pCtrl->GetId() );
 //							//	pUsertmp->AddRemoveObj( pCtrl->GetId() );
-//							}
-//							pUsertmp	= (FLWSUser*)pUsertmp->GetNextNode();
-//						}
-//					}
-//					else
-//					{
-//						pfMask[nMaskPos]	= FALSE;
-//					}
-//				}
-//			}
-//			pCtrl->m_nOldCenter[nLinkLevel]	= nCenter;
-//		}
-//	}
-//}
 //
 //int CLinkMap::IsOverlapped( int c, int p, int r, int w )
 //{	/*	c	- old center,	p	- index,	r	- range,	w	- width		*/
-//	int nZ;
-//	float fZ	= (float)( p - c + r ) / w;
 //	
 //	// find row
-//	if( fZ >= 0 )
-//	{
-//		nZ	= (int)fZ;
-//	}
-//	else
-//	{
-//		if( (int)fZ / fZ == 1.0f )
-//			nZ	= (int)fZ;
-//		else
-//			nZ	= (int)( fZ - 1 );
-//	}
 //
-//	int k	= c + nZ * w;
-//	if( nZ >= -r && nZ <= r &&  k - r <= p && p <= k + r )
-//	{
-//		return ( ( nZ + r ) * ( 2 * r + 1 ) + ( p - k/*nX*/ + r ) );	// mask index
-//	}
 //
-//	return -1;
-//}
 //
 //void CLinkMap::SetMaxLinkLevel( DWORD dwLinkType, int nLevel )
-//{
-//	m_infos[dwLinkType].nMaxLevel = nLevel;
-//}
 //
 //// Calculate the link level.
 //DWORD CLinkMap::CalcLinkLevel( CObj* pObj, float fObjWidth )
-//{
-//	float* fGrid = NULL;
-//	DWORD dwLinkType = pObj->GetLinkType();
 //
-//	if( dwLinkType == CObj::linkStatic )
-//		fGrid = fStaticGrid;
-//	else
-//		fGrid = fDynamicGrid;
 //
-//	float fMulGrid = 0.25f * (float)m_iMPU;			//gmpbigsun!!
-//	int nLevel = 0;
-//	for( ; nLevel < MAX_LINKLEVEL; ++nLevel )
-//	{
-//		if( fObjWidth < ( fGrid[nLevel] * fMulGrid ) )
-//			break;
-//	}
 //
-//	if( nLevel == MAX_LINKLEVEL )
-//	{
 //		//FLASSERT( 0 );
-//		FLTRACE_LOG( PROGRAM_NAME, _T( "pObj->m_dwIndex:%d fObjWidth: %f linkType:%d" ), pObj->m_dwIndex, fObjWidth, dwLinkType ); 
-//	}
 //	
-//	nLevel = min( nLevel, (MAX_LINKLEVEL - 1));
 //
-//	if( (nLevel+1) > GetMaxLinkLevel(dwLinkType) )
-//		SetMaxLinkLevel( dwLinkType, nLevel+1 );
-//	return nLevel;
-//}
 //
 //

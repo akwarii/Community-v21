@@ -141,7 +141,6 @@ bool	FLEventArenaSpecLoader::LoadTeamList( const TCHAR* pszTeamList, FLEventAren
 		TCHAR szTeamName[128] = "";
 
 		T_EVENT_ARENA_TEAM_MEMBER_SPEC tMember = { 0 };
-		//::mem_set( &tMember, 0, sizeof( tMember ) );
 
 		kScanner.Token.TrimRight();
 		FLStrcpy( szTeamName, _countof( szTeamName ), kScanner.Token );
@@ -175,7 +174,6 @@ bool	FLEventArenaSpecLoader::LoadTonementList( const TCHAR* pszTonementList, FLE
 	while( kScanner.tok != FINISHED )
 	{
 		T_EVENT_ARENA_TONEMENT_SPEC tTonement = { 0 };
-		//::mem_set( &tTonement, 0, sizeof( tTonement ) );
 
 		kScanner.Token.TrimRight();
 		FLStrcpy( tTonement.szName, _countof( tTonement.szName ), kScanner.Token );
@@ -209,7 +207,6 @@ bool	FLEventArenaSpecLoader::LoadGiveItemList( const TCHAR* pszGiveItemList, FLE
 	while( kScanner.tok != FINISHED )
 	{
 		T_EVENT_ARENA_GIVE_ITEM_SPEC tGiveItem = { 0 };
-		//::mem_set( &tGiveItem, 0, sizeof( tGiveItem ) );
 
 		tGiveItem.dwItemIndex = dwItemIndex;
 		tGiveItem.byCount = static_cast< BYTE >( kScanner.GetNumber() );
@@ -234,7 +231,6 @@ bool	FLEventArenaSpecLoader::LoadTimeConfig( const TCHAR* pszTimeConfig, FLEvent
 	}
 
 	T_EVENT_ARENA_TIME_CONFIG_SPEC tTimeConfig = { 0 };
-	//::mem_set( &tTimeConfig, 0, sizeof( tTimeConfig ) );
 
 	// This data is one line
 	tTimeConfig.dwBattleTime = kScanner.GetNumber();
@@ -262,7 +258,6 @@ bool	FLEventArenaSpecLoader::LoadStartPositionList( const TCHAR* pszStartPositio
 	while( kScanner.tok != FINISHED )
 	{
 		T_EVENT_ARENA_START_POSITION_SPEC tStartPos = { 0 };
-		//::mem_set( &tStartPos, 0, sizeof( tStartPos ) );
 
 		tStartPos.nStartKind = kScanner.GetNumber();
 		tStartPos.nTeam = kScanner.GetNumber();

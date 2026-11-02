@@ -104,7 +104,6 @@ void CWndRankTabBest::OnDraw( C2DRender* p2DRender )
 	}
 	
 	pWndWorld->m_texMsgIcon.Render( m_pApp->m_pd3dDevice, pVertex, ( (int) pVertices - (int) pVertex ) / sizeof( TEXTUREVERTEX2 ) );
-	//	delete pVertex;
 	SAFE_DELETE_ARRAY( pVertex );
 } 
 void CWndRankTabBest::OnInitialUpdate() 
@@ -303,7 +302,6 @@ void CWndRankTabUnited::OnDraw( C2DRender* p2DRender )
 	}
 	
 	pWndWorld->m_texMsgIcon.Render( m_pApp->m_pd3dDevice, pVertex, ( (int) pVertices - (int) pVertex ) / sizeof( TEXTUREVERTEX2 ) );
-	//	delete pVertex;
 	SAFE_DELETE_ARRAY( pVertex );
 } 
 void CWndRankTabUnited::OnInitialUpdate() 
@@ -311,7 +309,6 @@ void CWndRankTabUnited::OnInitialUpdate()
 	CWndNeuz::OnInitialUpdate(); 
 	// Code here
 
-	//	m_nSelect = 0;
 	m_nCurrentList = 0;
 	m_nMxOld = m_nMyOld = 0;
 
@@ -494,7 +491,6 @@ void CWndRankTabPenya::OnDraw( C2DRender* p2DRender )
 	}
 	
 	pWndWorld->m_texMsgIcon.Render( m_pApp->m_pd3dDevice, pVertex, ( (int) pVertices - (int) pVertex ) / sizeof( TEXTUREVERTEX2 ) );
-	//	delete pVertex;
 	SAFE_DELETE_ARRAY( pVertex );
 } 
 void CWndRankTabPenya::OnInitialUpdate() 
@@ -502,7 +498,6 @@ void CWndRankTabPenya::OnInitialUpdate()
 	CWndNeuz::OnInitialUpdate(); 
 	// Code here
 	
-	//	m_nSelect = 0;
 	m_nCurrentList = 0;
 	m_nMxOld = m_nMyOld = 0;
 

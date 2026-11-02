@@ -36,8 +36,6 @@ BOOL FLSpec::Load_CooperativeContributions()
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );
 
 	CFileIO kFile;
-	//const CString kFileName = pszFileName;
-	//kFileName.MakeLower();
 	if( kFile.Open( szFullPath, "rb" ) == FALSE 
 		|| kFile.GetLength() == 0 ) 
 	{

@@ -665,7 +665,6 @@ void CWndGuildTabApp::UpdateData()
 
 		pStatic = (CWndStatic*)GetDlgItem( WIDC_GUILD_NUM_ROOKIE );
 		str.Format( "%.2d/%.2d", pGuild->GetMemberLvSize(GUD_ROOKIE), pGuild->GetMaxMemberSize() );
-//		str.Format( "%.2d/%.2d", pGuild->GetMaxMemberSize(), pGuild->GetMaxMemberSize() );
 		pStatic->SetTitle( str );
 		
 		SetData( pGuild->m_adwPower );

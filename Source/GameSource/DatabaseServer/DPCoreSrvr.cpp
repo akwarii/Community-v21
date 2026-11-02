@@ -76,7 +76,6 @@ void CDPCoreSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DP
 	CAr ar( (LPBYTE)lpMsg, dwMsgSize );
 	GETTYPE( ar );
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
-	//	FLASSERT( pfn );
 	if( pfn )
 		( this->*( pfn ) )( ar, (LPBYTE)lpMsg + sizeof(DWORD), dwMsgSize - sizeof(DWORD) );
 }
@@ -89,7 +88,6 @@ void CDPCoreSrvr::OnAddConnection( DPID dpid )
 
 	SendPartyName( dpid );
 	BEFORESEND( ar, PACKETTYPE_GLOBAL_DATA );
-//	g_DbManager.OpenGuild();
 	g_GuildMng.Serialize( ar, FALSE );
 	CGuildTable::GetInstance().Serialize( ar );
 	g_GuildWarMng.Serialize( ar );

@@ -20,28 +20,18 @@ public:
 	CWebBox();
 	virtual ~CWebBox();
 public:
-//	bool	Invali( void ) ; 
 	void	Init( HINSTANCE hInst, HWND hWnd, char * WebAddress, RECT WebRect );
 	HWND	Begin( BOOL StaticContent = NULL );
 	void	Close( void );
-//	void	Encrypt( char* original, int seed, char* encrypt );
-//	unsigned char*	Decyrpt( unsigned char* original, int seed );
 	void	Destroy();	
 	BOOL	ChangeWebAddress( char* address, char *postdata = NULL, char *header = NULL );
 	BOOL	IsActive( void )	{ return( m_hDlgBox != NULL );	}
 //	BOOL	IsStatic()	{	return( m_hbWebBMP != NULL );	}
 	void	SetWebStatus( DWORD status )	{	m_Status	= status;	}
 
-//	unsigned long	shifter( unsigned long i, bool bForward );
-//	void LongToNts( unsigned long nValue, unsigned char *szValue );
-//	void NtsToLong( unsigned char* szValue,unsigned long& nValue );
 	void	Show( BOOL type );
-//	bool CopyTexture( HDC *pDC );
-//	void ShowWeb() ; 
-//	void Draw() ; 
 	void	Set_Rect( RECT rc );
 	void	UpDate( HDC dc );
-//	BOOL	InitInstance( HINSTANCE hInstance, int nCmdShow );
 	static	CWebBox*	GetInstance( void );
 private:
 	BOOL	m_bItemShop;
@@ -59,14 +49,10 @@ public:
 	BPTexture m_BackTex_Store  ; 
 	D3DXVECTOR3 m_BackImagePos_Store ; //*/
 
-//	void Create(float x, float y ) ; 
-//	void Render_BackImage() ; 
 
 	HWND		m_hDlgBox;
 //	HWND		m_hSubWindow ; 
 	HWND		m_hDlg;
-//	bool        m_bLClick    ; 	
-//	bool        m_bRefresh   ; 
 	HWND	GetParent( void )	{	return m_hParent;	}
 
 	__int64 m_nEventFlag;	//sun 10, __EVENT_1101_2
@@ -79,10 +65,8 @@ private:
 //	HBITMAP		m_hbWebBMP;
 	char*		m_AddressName;
 //	SIZE	    m_SurfaceSize;
-//	BOOL	    m_bNonGDI;
 	
 	bool        m_bShow  ; 
-//	bool        m_WebCount ; 
 
 	DWORD       m_Status ; 
 
@@ -90,11 +74,7 @@ private:
 	bool        m_bStartWeb  ; 
 	bool        m_bStart ;
 	bool        m_bEnd   ;
-//	int			m_nStartWebCount ; 
-//	short       m_BackColor     ; 
 
-//	char        m_U_ID[128]  ; 
-//	char        m_U_PW[128]  ; 
 
 	char	m_szUser[128];
 	int		m_nPlayer;
@@ -108,7 +88,6 @@ private:
 //	HDC         m_hParentDC  ; 
 //	HGDIOBJ		m_Bitmap  ,m_Oldbmp   ; 
 
-//	bool        m_bSmallSize ; 
 
 
 public:

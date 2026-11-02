@@ -39,7 +39,6 @@ void CDbManager::BackSystem( void )
 	prj.m_nAddMonsterPropSize = 0;
 	prj.m_nRemoveMonsterPropSize = 0;
 	int nRemoveMonsterRespawnSize = 0;
-//	int nRemoveMonsterPropSize = 0;
 
 	GetGemeSettingtime( pQuery, 2 );
 	GetBaseGameSetting( pQuery );
@@ -111,7 +110,6 @@ void CDbManager::BackSystem( void )
 void CDbManager::GetGemeSettingtime( CQuery* pQuery, int nChat )
 {
 	char szQuery[1024] = { 0, };
-//	BOOL bResult = FALSE;
 
 	FLSPrintf( szQuery, _countof( szQuery ), "GAME_BACKSYSTEM_STR 'S0'" );
 	if( FALSE == pQuery->Exec( szQuery ) )
@@ -321,7 +319,6 @@ void CDbManager::GetMonsterRespawnSetting( CQuery* pQuery, int& nRemoveMaxRespaw
 	}
 
 	int nResult;
-//	int nAddUpdateSize = 0;
 	MONSTER_RESPAWN MonsterRespawn;
 	while( pQuery->Fetch() )
 	{
@@ -365,7 +362,6 @@ void CDbManager::GetMonsterPropSetting( CQuery* pQuery, char* lpstrTime )
 	}
 
 	int nResult;
-//	int nAddUpdateSize = 0;
 	MONSTER_PROP MonsterProp;
 	while( pQuery->Fetch() )
 	{

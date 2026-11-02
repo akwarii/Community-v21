@@ -154,8 +154,6 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 #ifdef __CLIENT		
 	if( IsActiveMover() && m_pActMover->IsFly() )
 	{
-//		if( g_Neuz.m_camera.m_fZoom < 1.0f )		// Hide it when zoomed in close.
-//			return;
 	}
 
 	D3DXVECTOR3 vPos = GetScrPos();
@@ -176,12 +174,8 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
  #ifdef __CLIENT
 	if( IsPlayer() )
 	{
-		//D3DXVECTOR3 vPosHeel = m_vScrPos + D3DXVECTOR3( 0.0f, 0.07f, 0.0f ) ;
-		//D3DXMatrixTranslation( &m_matTrans, vPosHeel.x, vPosHeel.y, vPosHeel.z );
 	}
-//	if( IsUpdateMatrix() )
 	{
-		//UpdateMatrix();		// On the client, the matrix is updated in Render. On the server, in Process.
 	}
  #endif
 	mWorld = m_matWorld;		// From here on, use matWorld instead of m_matWorld 
@@ -498,14 +492,12 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		{
 			m_pModel->SetBlendFactor(m_wBlendFactor);
 //			Code attempting to change monster display
-//			if( m_pObjHighlight == this )	m_pModel->m_nHighlight = TRUE;
 			m_pModel->Render( pd3dDevice, &mWorld );	// Normal state display
 		}
 
 
 	if( m_pObjHighlight == this )
 	{
-	//	m_pObjHighlight = NULL;
 		if( m_pModel->m_nNoEffect == 0 )
 		{
 			pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE);
@@ -529,85 +521,19 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		m_pActMover->Render( pd3dDevice, &mWorld ); 
 
 	// Code that tried attaching wings to the cloak		2016.07.11
-	//if( !m_pRide && IsMode( TRANSPARENT_MODE ) == 0 )		// Render only when not transparent.
-	//{
-	//	D3DXMATRIX mRide = m_matWorld;
-	//	pItemElem = GetEquipItem( PARTS_CLOAK );
 	//	//O3D_ELEMENT *pElem = pModel->GetParts( PARTS_CLOAK );;
-	//	if( pItemElem )
-	//		pItemProp = pItemElem->GetProp();
-	//	if( pItemProp && pItemProp->dwItemKind3 == IK3_WING )
-	//	{
 	//		//((CModelObject*)m_pModel)->SetEffect(PARTS_CLOAK, XE_HIDE );
 	//		//pElem->m_nEffect |= XE_HIDE;
 
-	//		static const int SPINE1_BONE = 4;	// Spine near the body (the wing movement follows the character body movement)
-	//		static const int SPINE2_BONE = 5;	// Spine near the neck (even if the wing follows the body movement, its position is attached near the neck)
-	//		D3DXMATRIX* pmatSpine1Bone = pModel->GetMatrixBone( SPINE1_BONE );
-	//		D3DXMATRIX* pmatSpine2Bone = pModel->GetMatrixBone( SPINE2_BONE );
-	//		if( pmatSpine1Bone && pmatSpine2Bone )
-	//		{
 	//			D3DXMATRIX matEvent;
-	//			D3DXMatrixIdentity( &matEvent );
-	//			static float fPP1 = 180.0;
-	//			static float fPP2 = -90.0;
-	//			static float fPP3 = 0.0;
 	//			D3DXMATRIX matRotation;
-	//			D3DXMatrixIdentity( &matRotation );
-	//			D3DXMatrixRotationX( &matRotation, D3DXToRadian( fPP1 ) );
-	//			D3DXMatrixMultiply( &matEvent, &matRotation, &matEvent );
-	//			D3DXMatrixRotationZ( &matRotation, D3DXToRadian( fPP2 ) );
-	//			D3DXMatrixMultiply( &matEvent, &matRotation, &matEvent );
-	//			D3DXMatrixRotationY( &matRotation, D3DXToRadian( fPP3 ) );
-	//			D3DXMatrixMultiply( &matEvent, &matRotation, &matEvent );
-	//			D3DXMatrixMultiply( &matEvent, &matEvent, pmatSpine1Bone );
 	//			
 	//			// Temporary position correction for feather wings only (all wings must later be unified to the else-branch code)
-	//			if( pItemProp && ( pItemProp->dwID == ITEM_INDEX( 5819, II_RID_RID_WIN_FEATHER01 ) || pItemProp->dwID == ITEM_INDEX( 5820, II_RID_RID_WIN_FEATHER02 ) ) )
-	//			{
-	//				matEvent._41 = pmatSpine2Bone->_41;
-	//				matEvent._42 = pmatSpine2Bone->_42 - 0.02f;
-	//				matEvent._43 = pmatSpine2Bone->_43 + 0.1f;
-	//			}
-	//			else
-	//			{
-	//				matEvent._41 = pmatSpine2Bone->_41;
-	//				matEvent._42 = pmatSpine2Bone->_42;
-	//				matEvent._43 = pmatSpine2Bone->_43;
-	//			}
 
-	//			D3DXMatrixMultiply( &mRide, &matEvent, &m_matWorld );
-	//		}
 
 	//		
 
-	//		DWORD dwItemID	= m_aEquipInfo[PARTS_CLOAK].dwItemID;
-	//		static int nMode = 0;
-	//		if ( dwItemID )
-	//		{
-	//			CModelObject* pwingModel = (CModelObject*)prj.m_modelMng.LoadModel( D3DDEVICE, OT_ITEM, dwItemID );
-	//			if ( pwingModel )
-	//			{
-	//				if( D3DXVec3LengthSq( &m_pActMover->m_vDelta ) < 0.001f )
-	//				{
-	//					if ( !m_pCloakWing && pwingModel )
-	//					{
-	//					m_pCloakWing =	pwingModel;
-	//					CString strMotion = m_pCloakWing->GetMotionFileName( _T("stand") );
-	//					FLASSERT( strMotion != _T("") );
-	//					m_pCloakWing->LoadMotion( strMotion );
-	//					m_pCloakWing->SetMotionBlending( TRUE );
-	//					m_pCloakWing->SetLoop( ANILOOP_LOOP );
-	//					nMode = 1;
-	//					}
-	//				}
-	//				m_pCloakWing->Render( pd3dDevice, &mRide );
-	//				m_pCloakWing->m_nNoEffect = 0;
-	//			}
-	//		}
-	//	}
 	//	
-	//}
 
 // 05 start
 	/*if( IsMode( TRANSPARENT_MODE ) == 0 )		// Render only when not transparent.
@@ -676,7 +602,6 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		if( m_pRide && m_pActMover->IsFly() )
 		{
 			m_pRide->m_nNoEffect = m_pModel->m_nNoEffect;
-			//D3DXMATRIX mRide = m_matWorld;
 			PT_ITEM_SPEC pRideProp = g_xSpecManager->GetSpecItem( m_dwRideItemIdx );		// Property of the vehicle currently ridden.
 
 			if( pRideProp && pRideProp->dwItemKind3 == IK3_STICK )
@@ -892,7 +817,6 @@ void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 		nLength = (int)( CWorld::m_fFarPlane );
 	if( nLength > CWorld::m_fFarPlane - ( CWorld::m_fFarPlane / 4 ) )
 		return;
-	//m_pModel->SetBlendFactor( 255 );//255 - nBlendFactor );
 
 	FLItemElem* pItemElem = NULL;
 	PT_ITEM_SPEC pItemProp = NULL;
@@ -913,22 +837,7 @@ void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 //gmpbigsun( 20110309 ) : Replace the pItemProp obtained above with the shield one if a shield is equipped 
 //Intent unclear.. commented out
 
-//	if( IsActiveMover() )
-//	{
-//		pItemElem = GetEquipItem( PARTS_SHIELD );	// On the shield
-//		if( pItemElem )
-//			pItemProp = pItemElem->GetProp();
 //	} else
-//	{
-//		DWORD dwItemID = m_aEquipInfo[PARTS_SHIELD].dwId;	// Non-activemover ones are taken out as a virtual item.
-//		if( dwItemID != NULL_ID )
-//			pItemProp = g_xSpecManager->GetSpecItem( dwItemID );
-//	}
-//	if( pItemProp )
-//	{
-//		if( pItemProp->nReflect > 0 )	// If reflect is applied
-//			((CModelObject*)m_pModel)->SetEffect( PARTS_SHIELD, XE_REFLECT );	// Render with the reflect option.
-//	}
 	
 	m_pModel->SetGroup( 0 );
 	if( IsMode( TRANSPARENT_MODE ) == 0 )		// Render only when not transparent.
@@ -1083,7 +992,6 @@ void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int n
 		return;
 	if( !IsVisible() )
 		return;
-	//	pd3dDevice->SetRenderState( D3DRS_ZFUNC, D3DCMP_LESSEQUAL);
 	
 	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
@@ -1110,7 +1018,6 @@ void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int n
 	D3DXVec3Project( &vOut, &vPosHeight, &vp, &GetWorld()->m_matProj,
 		&GetWorld()->m_pCamera->m_matView, &matWorld);
 	
-//	vOut.y -= 40;
 	
 	CPoint point( (LONG)( vOut.x - 80 / 2 ), (LONG)( vOut.y - 40 - 3 ) );		// Gauge width 100
 	CPoint p = CPoint( point.x - 2, point.y - 2 );
@@ -1119,7 +1026,6 @@ void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int n
 	
 	g_Neuz.m_TextureTurboGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.8f, 0.55f);		// Gauge bar border (frame?)
 	
-	//int nHitWidth = nValue * nGaugeWidth / nMaxValue;
 	
 	int nWidth = g_Neuz.m_TextureTurboGauge[1].m_size.cx * nValue / nMaxValue;
 	
@@ -1149,7 +1055,6 @@ void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int n
 	FLSPrintf( szBuff, _countof( szBuff ), "%d", g_nFlySpeed );
 	nLen = strlen( szBuff );
 
-//	vPosHeight = vPos;
 	vPosHeight.x = 0;
 	vPosHeight.z = 0;
 	vPosHeight.y = 0;
@@ -1206,13 +1111,11 @@ void CMover::RenderQuestEmoticon( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	D3DXVec3Project( &vOut, &vPosHeight, &vp, &GetWorld()->m_matProj,
 		&GetWorld()->m_pCamera->m_matView, &matWorld);
-	//vOutFLOAT fHeight = ( vOut[0].y - vOut[4].y ) - 10f;
 	CPoint point;
 	point.x = (LONG)( vOut.x );
 	point.y = (LONG)( vOut.y );
 
 	MakeEven( point.x );
-	//point.x -= pFont->GetTextExtent( szName ).cx / 2;
 	point.y -= 50;
 
 	//_SUN_RENDER_QUESTEMOTICON
@@ -1405,7 +1308,6 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 
 	D3DXVec3Project( &vOut, &vPosHeight, &vp, &GetWorld()->m_matProj,
 		&GetWorld()->m_pCamera->m_matView, &matWorld);
-	//vOutFLOAT fHeight = ( vOut[0].y - vOut[4].y ) - 10f;
 	CPoint point;
 	point.x = (LONG)( vOut.x );
 	point.y = (LONG)( vOut.y );
@@ -1499,8 +1401,6 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 				point.x -= pFont->GetTextExtent( szName ).cx / 2;
 				point.y -= 20;
 			}
-			//sprintf( szNameTemp, "NPC %s", m_szName );
-			//pFont->DrawText( vOut.x + 1, vOut.y + 1, 0xff000000, szName );
 			if( IsPeaceful() )
 			{
 				pFont->DrawText( (FLOAT)( point.x ), (FLOAT)( point.y ), COLOR_NPC, szName );
@@ -1546,7 +1446,6 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 	point.x = (LONG)( vOut.x );
 	point.y = (LONG)( vOut.y );
 	MakeEven( point.x );
-	//pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ZERO );
 	pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_SRCALPHA );
 	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
@@ -1575,25 +1474,18 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		if(checkhero == LEGEND_CLASS_MASTER && m_nLevel >= 60 && m_nLevel <= 120) //When succession was done.
 		{
 			if(/*m_nLevel >= 60 && */m_nLevel < 70) //Commented out in consideration of Level Down.
-			//	strPath = MakePath( DIR_ICON, "icon_Expert1.dds");
 				pTexture = g_Neuz.m_pMasterIcon[0];
 			else if(m_nLevel >= 70 && m_nLevel < 80)
-			//	strPath = MakePath( DIR_ICON, "icon_Expert2.dds");
 				pTexture = g_Neuz.m_pMasterIcon[1];
 			else if(m_nLevel >= 80 && m_nLevel < 90)
-			//	strPath = MakePath( DIR_ICON, "icon_Expert3.dds");
 				pTexture = g_Neuz.m_pMasterIcon[2];
 			else if(m_nLevel >= 90 && m_nLevel < 100)
-			//	strPath = MakePath( DIR_ICON, "icon_Expert4.dds");
 				pTexture = g_Neuz.m_pMasterIcon[3];
 			else if(m_nLevel >= 100 && m_nLevel < 110)
-			//	strPath = MakePath( DIR_ICON, "icon_Expert5.dds");
 				pTexture = g_Neuz.m_pMasterIcon[4];
 			else if(m_nLevel >= 110 && m_nLevel <= 120)
-			//	strPath = MakePath( DIR_ICON, "icon_Expert6.dds");
 				pTexture = g_Neuz.m_pMasterIcon[5];
 
-			//pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, strPath, 0xffff00ff );
 			if(pTexture != NULL)
 			{
 				point.y -= pTexture->m_size.cy + 5;
@@ -1602,8 +1494,6 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		}
 		else if(checkhero == LEGEND_CLASS_HERO) //When a hero.
 		{
-			//strPath = MakePath( DIR_ICON, "icon_Hero.dds");
-			//pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, strPath, 0xffff00ff );
 			pTexture = g_Neuz.m_pHeroIcon;
 			if(pTexture != NULL)
 			{
@@ -1622,7 +1512,6 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		}
 	}
 
-	//pd3dDevice->SetRenderState(D3DRS_DESTBLEND,D3DBLEND_INVSRCALPHA);
 
 	if( pGuild && bSkip == FALSE )
 	{
@@ -2088,8 +1977,6 @@ void CMover::RenderCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 
 void CMover::RenderCtrlCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 {
-//	if( g_pPlayer->IsStateMode( STATE_BASEMOTION_MODE ) == FALSE )
-//		return;
 	if( g_pPlayer->m_dwCtrlReadyTime  == 0xffffffff )
 		return;
 	if( !IsVisible() )
@@ -2133,8 +2020,6 @@ void CMover::RenderCtrlCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 	
 	g_Neuz.m_TextureCastingGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.8f, 0.55f);		
 	
-//	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( g_pPlayer->m_dwUseItemId );
-//	if( pItemProp )
 	{
 		DWORD dwTime =  OPEN_COOLTIME - (g_pPlayer->m_dwCtrlReadyTime - timeGetTime()) ;
 		int nWidth = (int)( g_Neuz.m_TextureHPGauge[1].m_size.cx * ((float)dwTime / OPEN_COOLTIME ) );
@@ -2152,8 +2037,6 @@ void CMover::RenderCtrlCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 //sun: 10th succession system	Neuz, World, Trans
 void CMover::RenderSkillCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 {
-//	if( g_pPlayer->IsStateMode( STATE_BASEMOTION_MODE ) == FALSE )
-//		return;
 	DWORD dwtmpTick = GetTickCount();
 	DWORD dwTmpCastingEndTick = g_pPlayer->m_pActMover->GetCastingEndTick();
 	if( dwTmpCastingEndTick < dwtmpTick )
@@ -2207,8 +2090,6 @@ void CMover::RenderSkillCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 	
 	g_Neuz.m_TextureCastingGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.8f, 0.55f);		
 	
-//	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( g_pPlayer->m_dwUseItemId );
-//	if( pItemProp )
 	{
 		DWORD dwTime =  dwTmpCastingTick - (dwTmpCastingEndTick - dwtmpTick) ;
 		int nWidth = (int)( g_Neuz.m_TextureHPGauge[1].m_size.cx * ((float)dwTime / dwTmpCastingTick ) );

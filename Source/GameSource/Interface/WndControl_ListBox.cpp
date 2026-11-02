@@ -251,7 +251,6 @@ void CWndListBox::OnRButtonUp(UINT nFlags, CPoint point)
 		rect.SetRect( pt.x, pt.y, pt.x + m_rectWindow.Width() - nScrollBarWidth, pt.y + m_nFontHeight );
 		if(rect.PtInRect(point))
 		{
-//			if(m_pFocusItem == pListItem)
 			m_nCurSelect = i;
 			m_pFocusItem = pListItem;		//Right click case ( select + act ), by gmpbigsun
 			if( pListItem )
@@ -260,8 +259,6 @@ void CWndListBox::OnRButtonUp(UINT nFlags, CPoint point)
 				CWndBase* pWnd = m_pParentWnd;
 				pListItem->m_rect.left = point.x;
 				pListItem->m_rect.top = point.y;				
-				//while(pWnd->GetStyle() & WBS_CHILD)
-				//	pWnd = pWnd->GetParentWnd();
 				pWnd->OnChildNotify(WNM_SELCANCEL,m_nIdWnd,(LRESULT*)pListItem);//m_pFocusItem); 
 				return;
 			}
@@ -762,7 +759,6 @@ input d
 */
 int QSortListBox( const VOID* arg1, const VOID* arg2 )
 {
-	//return _stricmp( * ( char** ) arg1, * ( char** ) arg2 );
 	LPCTSTR pSrc = (*(CWndListBox::LISTITEM**)arg1)->m_strWord;
     LPCTSTR pDst = (*(CWndListBox::LISTITEM**)arg2)->m_strWord;
 
@@ -819,7 +815,6 @@ int CWndListBox::SelectString(int nStartAfter,LPCTSTR lpszItem)
 }
 void CWndListBox::OnSize(UINT nType, int cx, int cy)
 {
-//	m_string.Reset( m_pFont, &GetClientRect() );
 
 	CRect rect = GetWindowRect();
 	if( IsWndStyle( WBS_VSCROLL ) ) 
@@ -832,7 +827,6 @@ void CWndListBox::SetWndRect(CRect rectWnd, BOOL bOnSize )
 {
 	m_rectWindow = rectWnd;
 	m_rectClient = m_rectWindow;
-//	m_rectClient.DeflateRect( 4, 4 );
 	if( IsWndStyle( WBS_VSCROLL ) ) 
 		m_rectClient.right -= 15;
 	m_wndScrollBar.SetVisible( IsWndStyle( WBS_VSCROLL ) );

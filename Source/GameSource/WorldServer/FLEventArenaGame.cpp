@@ -526,8 +526,6 @@ bool	FLEventArenaGame::GetBattleResultInfo( int nWinTeam, FLEventArenaBattleResu
 
 	FILETIME tStartTime = { 0 };
 	FILETIME tEndTime = { 0 };
-	//::mem_set( &tStartTime, 0, sizeof( tStartTime ) );
-	//::mem_set( &tEndTime, 0, sizeof( tEndTime ) );
 
 	::SystemTimeToFileTime( &pBattleResultInfo->tBattleStart, &tStartTime );
 	::SystemTimeToFileTime( &pBattleResultInfo->tBattleEnd, &tEndTime );
@@ -629,7 +627,6 @@ void	FLEventArenaGame::PrintBattleResultLog( FLEventArenaBattleResultInfo* pBatt
 void	FLEventArenaGame::GameResultLog( const TCHAR* szCode, const TCHAR* szReason, int nWinTeam )
 {
 	T_GAME_RESULT_INFO tGameResultInfo = { 0 };
-	//::mem_set( &tGameResultInfo, 0, sizeof( tGameResultInfo ) );
 	if( GetGameResultInfo( szCode, szReason, nWinTeam, &tGameResultInfo ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Game Result Info failed." ) );
@@ -1148,7 +1145,6 @@ void	FLEventArenaGame::TerminateGame()
 T_EVENT_ARENA_GAME_INFO	FLEventArenaGame::GetInfo()	const
 {
 	T_EVENT_ARENA_GAME_INFO tInfo = { 0 };
-	//::mem_set( &tInfo, 0, sizeof( tInfo ) );
 
 	tInfo.nState = m_nState;
 	if( m_pTonement != NULL )
@@ -1325,7 +1321,6 @@ void	FLEventArenaGame::CallDeathNPC()
 		if( m_pRedTeam->CallDeathNPC( dwDeathNPC, m_pSpec, m_vecDeathNPCs ) == false ||
 			m_pBlueTeam->CallDeathNPC( dwDeathNPC, m_pSpec, m_vecDeathNPCs ) == false )
 		{
-			//DestroyDeathNPC();
 			FLERROR_LOG( PROGRAM_NAME, _T( "Not all Grim Reapers were summoned." ) );
 		}
 	}

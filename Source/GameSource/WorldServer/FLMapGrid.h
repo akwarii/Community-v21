@@ -2,10 +2,8 @@
 
 
 const size_t DEFAULT_TILE_SIZE	= 36;
-//const size_t DEFAULT_TILE_SIZE	= 16;
 
 const size_t DEFAULT_VIEW_RANGE_COUNT = 3;
-//const size_t DEFAULT_VIEW_RANGE_COUNT = 7;
 
 
 class FLMapGrid
@@ -14,7 +12,6 @@ public:
 	struct FLTile
 	{
 		std::vector< CObj * >			vecObjCollision;
-		//std::map< CCtrl *, CCtrl * >		arrCtrlSightMap[ MAX_LINKTYPE ];
 
 		//FLRing< CObj >				listObjCollision;
 		FLRing< CObj >				listCtrlSight[ MAX_LINKTYPE ];

@@ -33,8 +33,6 @@ public:
 
 	void	OnCloseExistingConnection( CAr & ar, DPID dpid );
 
-//	void	OnBuyingInfo( CAr & ar, DPID dpid );
-//	void	SendBuyingInfo( PBUYING_INFO2 pbi2 );
 };
 
 

@@ -54,11 +54,9 @@ CCommonCtrl::CCommonCtrl()
 	m_CtrlElem.m_dwTrapDelay            = 1000;
 	
 	m_CtrlElem.m_dwTrapKind [0] = SI_GEN_STUNSINGLE;    
-	//m_CtrlElem.m_dwTrapKind [0] = SI_GEN_STUNGROUP;    
 	m_CtrlElem.m_dwTrapLevel[0] = 3;
 
 	m_CtrlElem.m_dwTrapKind [1] = SI_GEN_FLASH;
-	//m_CtrlElem.m_dwTrapKind [0] = SI_GEN_STUNGROUP;    
 	m_CtrlElem.m_dwTrapLevel[1] = 3;
 	
 */		
@@ -369,7 +367,6 @@ void CCommonCtrl::Process()
 				g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 108, XI_SYS_EXCHAN01 ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);						
 				  
 				pUser->AddDefinedText( TID_GAME_EXPBOX_EAT, "" );						
-				//pUser->AddChatText( TID_GAME_EXPBOX_EAT, "");
 
 				m_dwCtrlReadyTime = 0xffffffff;
 				pMover->m_dwCtrlReadyTime = 0xffffffff;
@@ -442,7 +439,6 @@ void CCommonCtrl::Process()
 
 					if( pModel->m_nFrameMax > 0 )
 						m_bAniPlay = TRUE;
-				//	pModel->SetLoop( ANILOOP_LOOP );
 				}
 
 				m_pModel->m_bEndFrame     = FALSE;
@@ -485,7 +481,6 @@ void CCommonCtrl::_ProcessAction()
 
 	
 	// Item, monster drop
-	//if( m_CtrlElem.m_dwMinItemNum > 0 && m_CtrlElem.m_dwMaxiItemNum > m_CtrlElem.m_dwMinItemNum )
 	if( m_CtrlElem.m_dwMinItemNum > 0 && m_CtrlElem.m_dwMaxiItemNum >= m_CtrlElem.m_dwMinItemNum )
 	{
 		DropItem();
@@ -606,7 +601,6 @@ void CCommonCtrl::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		m_pSfxModel->m_vRotate.y = GetAngle();
 		m_pSfxModel->m_vScale = GetScale();
 		m_pSfxModel->m_matScale = m_matScale;
-		//m_pSfxModel->Render( pd3dDevice, NULL );
 		m_pSfxModel->RenderZ( pd3dDevice, NULL );
 		return;
 	}
@@ -703,7 +697,6 @@ void CCommonCtrl::SetActionPlay()
 
 void CCommonCtrl::DropItem()
 {
-	//int nTotalNum = (xRandom(m_CtrlElem.m_dwMaxiItemNum - m_CtrlElem.m_dwMinItemNum) + m_CtrlElem.m_dwMinItemNum) + 1;
 	int nTotalNum = (xRandom(m_CtrlElem.m_dwMaxiItemNum - m_CtrlElem.m_dwMinItemNum) + m_CtrlElem.m_dwMinItemNum);
 	DWORD	dwAdjRand;
 

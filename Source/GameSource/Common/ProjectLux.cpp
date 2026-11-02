@@ -96,7 +96,6 @@ BOOL CProject::LoadPropMoverEx_AI_SCAN( LPCTSTR szFileName, CScript &script, int
 					return FALSE;
 				}
 				nCommand =	AICMD_SCAN;	// scan command
-				//pProp->m_nAttackFirstRange = 3;
 			}
 		}
 	}
@@ -177,7 +176,6 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 				} else
 				if( nCommand == AICMD_RECOVERY )		// recovery xx xx xx (u,m,a) was given in this form.
 				{
-//					script.GetToken();
 					if( _strcmpi( script.token, "u" ) == 0 )		// Target is others.
 						pProp->m_bRecvCondWho = 1;
 					else if( _strcmpi( script.token, "m" ) == 0 )	// Target is self
@@ -210,7 +208,6 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 				pProp->m_tmUnitHelp		= std::numeric_limits< DWORD >::max();			// How often (in seconds) to call helpers. If 0, only once at first.
 				pProp->m_nHelpRangeMul	= 2;			// Default is within 2x sight radius.
 				pProp->m_bHelpWho		= 1;
-				//pProp->m_nCallHelperMax	= 1;			// By default, call any monster in sight.
 			} else
 			// Used in helper..
 			if( _strcmpi( script.token, "all" ) == 0 ||
@@ -236,10 +233,6 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 			if( _strcmpi( script.token, "Randomtarget" ) == 0 )	
 			{
 			} else
-//			if( _strcmpi( script.token, "Loot" ) == 0 )		// Looting. Picking up items.
-//			{
-//				nCommand = AICMD_LOOT;
-//				pProp->m_nLoot = 1;
 //			} else
 			{
 				SYNTAX_ERROR;	// A strange command came in.
@@ -380,12 +373,10 @@ BOOL CProject::LoadPropMoverEx_AI_MOVE( LPCTSTR szFileName, CScript &script, int
 			if( _strcmpi( script.token, "Loot" ) == 0 )		// Looting. Picking up items.
 			{
 				nCommand = AICMD_LOOT;
-//				pProp->m_nLoot = 1;		// Kang: temporarily disabled
 				pProp->m_nLoot	= 0;
 			} else
 			if( _strcmpi( script.token, "d" ) == 0 )		// Loot command option
 			{
-//				pProp->m_nLoot = 2;		// 2 is the d option.
 				pProp->m_nLoot	= 0;	// Kang: temporarily disabled
 			} else
 			{
@@ -435,7 +426,6 @@ BOOL CProject::LoadPropMoverEx_AI( LPCTSTR szFileName, CScript &script, int nVal
 		// Start of sector block.
 		if( script.token[0] == '#' )		// A #???? block must appear.  They are read all at once with #SCAN.
 		{
-//			script.GetToken();	// SCAN/BATTLE/MOVING
 			if( _strcmpi( script.Token, "#SCAN" ) == 0 )	// 
 			{
 				if( LoadPropMoverEx_AI_SCAN( szFileName, script, nVal ) == FALSE )

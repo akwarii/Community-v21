@@ -295,8 +295,6 @@ bool FLMapGrid::tryMoveCollision(CObj* pObj, const D3DXVECTOR3& vOldPixelPos, co
 
 
 	//@@@@@@@@@@@@@@@ Let's optimize this later
-	//LeaveCollision( pObj, vOldPixelPos );
-	//EnterCollision( pObj, vPixelPos );
 	return true;
 }
 
@@ -305,7 +303,6 @@ bool FLMapGrid::tryMoveCollision(CObj* pObj, const D3DXVECTOR3& vOldPixelPos, co
 bool FLMapGrid::enterSight(CCtrl* pCtrl, const D3DXVECTOR3& vPixelPos)
 {
 #ifdef _DEBUG
-//	const bool bPlayer		= ( pCtrl->GetType() == OT_MOVER && static_cast< CMover * >( pCtrl )->IsPlayer() == TRUE  );
 #endif 
 
 	if (IsValidObj(pCtrl) == FALSE)
@@ -344,7 +341,6 @@ bool FLMapGrid::enterSight(CCtrl* pCtrl, const D3DXVECTOR3& vPixelPos)
 bool FLMapGrid::leaveSight(CCtrl* pCtrl, const D3DXVECTOR3& vPixelPos)
 {
 #ifdef _DEBUG
-//	const bool bPlayer		= ( pCtrl->GetType() == OT_MOVER && static_cast< CMover * >( pCtrl )->IsPlayer() == TRUE  );
 #endif 
 
 	if (pCtrl == NULL)
@@ -385,7 +381,6 @@ bool FLMapGrid::leaveSight(CCtrl* pCtrl, const D3DXVECTOR3& vPixelPos)
 bool FLMapGrid::tryMoveSight(CCtrl* pCtrl, const D3DXVECTOR3& vOldPixelPos, const D3DXVECTOR3& vPixelPos)
 {
 #ifdef _DEBUG
-	//	const bool bPlayer		= ( pCtrl->GetType() == OT_MOVER && static_cast< CMover * >( pCtrl )->IsPlayer() == TRUE  );
 #endif 
 
 	if (IsValidObj(pCtrl) == FALSE)
@@ -529,7 +524,6 @@ int FLMapGrid::GetViewRangeCount() const
 void FLMapGrid::addTile(const size_t index, CCtrl* pCtrl)
 {
 #ifdef _DEBUG
-//	const bool bPlayer		= ( pCtrl->GetType() == OT_MOVER && static_cast< CMover * >( pCtrl )->IsPlayer() == TRUE  );
 #endif 
 
 	if (m_dwIndexMax <= index || index < 0)
@@ -547,8 +541,6 @@ void FLMapGrid::addTile(const size_t index, CCtrl* pCtrl)
 
 	const bool ret = m_pTiles[index].listCtrlSight[eLinkType].InsertBack(m_pTiles[index].listCtrlSight[eLinkType].Begin(), pCtrl);
 
-	//m_pTiles[ index ].arrCtrlSightMap[ eLinkType ].insert( make_pair( pCtrl->GetId(), pCtrl->GetId() ) );
-	//const bool ret = m_pTiles[ index ].arrCtrlSightMap[ eLinkType ].insert( make_pair( pCtrl, pCtrl ) ).second;
 
 
 
@@ -558,7 +550,6 @@ void FLMapGrid::addTile(const size_t index, CCtrl* pCtrl)
 void FLMapGrid::tryPopTile(const size_t index, CCtrl* pCtrl)
 {
 #ifdef _DEBUG
-//	const bool bPlayer		= ( pCtrl->GetType() == OT_MOVER && static_cast< CMover * >( pCtrl )->IsPlayer() == TRUE  );
 #endif 
 
 	if (m_dwIndexMax <= index || index < 0)
@@ -574,8 +565,6 @@ void FLMapGrid::tryPopTile(const size_t index, CCtrl* pCtrl)
 		return;
 	}
 
-	//const size_t ret =  m_pTiles[ index ].arrCtrlSightMap[ eLinkType ].erase( pCtrl );
-	//DEBUG_EXCUTE( RELEASE_ASSERT( ret == 1 ) );
 
 	const bool ret = m_pTiles[index].listCtrlSight[eLinkType].UnlinkNode(pCtrl);
 	DEBUG_ASSERT(ret == true);
@@ -642,10 +631,8 @@ void FLMapGrid::onEnter(CCtrl* pSrcCtrl, FLTile& kTile)
 
 	for (size_t i = 0; i < MAX_LINKTYPE; ++i)
 	{
-		//for( std::map< CCtrl *, CCtrl * >::iterator it = kTile.arrCtrlSightMap[ i ].begin(); it != kTile.arrCtrlSightMap[ i ].end();  )
 		for ( /*std::map< CCtrl *, CCtrl * >::iterator*/FLRing<CObj>::iterator it = kTile.listCtrlSight[i].Begin(); it != kTile.listCtrlSight[i].End(); )
 		{
-			//CCtrl * pDestCtrl		= it->second;
 			CCtrl* pDestCtrl = static_cast<CCtrl*>(it._MyNode());
 			if (IsValidObj(pDestCtrl) == FALSE)
 			{
@@ -690,12 +677,8 @@ void FLMapGrid::onLeave(CCtrl* pSrcCtrl, FLTile& kTile)
 
 	for (size_t i = 0; i < MAX_LINKTYPE; ++i)
 	{
-		//for( std::map< OBJID, OBJID >::iterator it = kTile.arrCtrlSightMap[ i ].begin(); it != kTile.arrCtrlSightMap[ i ].end();  )
 		for (FLRing< CObj >::iterator it = kTile.listCtrlSight[i].Begin(); it != kTile.listCtrlSight[i].End(); )
 		{
-			//CCtrl* pDestCtrl	= prj.GetCtrl( it->first );
-			//CCtrl * pDestCtrl		= static_cast< CCtrl * >( it->second );
-			//CCtrl * pDestCtrl		= static_cast< CCtrl * >( it->second );
 			CCtrl* pDestCtrl = static_cast<CCtrl*>(it._MyNode());
 			if (IsValidObj(pDestCtrl) == FALSE)
 			{
@@ -726,25 +709,10 @@ void FLMapGrid::onLeave(CCtrl* pSrcCtrl, FLTile& kTile)
 					--static_cast<CMover*>(pSrcCtrl)->m_nNearPCCount;
 			}
 
-			//if( pSrcCtrl->GetType() == OT_MOVER && pDestCtrl->GetId() != pSrcCtrl->GetId() )
-			//{
-			//	CMover * pSrcMover		= static_cast< CMover * >( pSrcCtrl );
-			//	if( pSrcMover->IsPlayer() == TRUE )
 			//\t\tstatic_cast< FLWSUser * >( pSrcMover )->AddRemoveObj( pDestCtrl->GetId() );\t\t\t\t\t\t\t//Get others' info
 
-			//	if( pDestCtrl->GetType() == OT_MOVER ) 
-			//	{
-			//		CMover * pDestMover	= static_cast< CMover * >( pDestCtrl );
 			//\t\tif( pDestMover->IsPlayer() == TRUE )\t\t// Send my info
-			//		{
-			//			static_cast< FLWSUser * >( pDestMover )->AddRemoveObj( pSrcCtrl->GetId() );
-			//			--pSrcMover->m_nNearPCCount;
-			//		}
 
-			//		if( pSrcMover->IsPlayer() == TRUE )
-			//			--pDestMover->m_nNearPCCount;
-			//	}
-			//}
 
 			++it;
 		}
@@ -761,10 +729,7 @@ void FLMapGrid::onLeave(CCtrl* pSrcCtrl, FLTile& kTile)
 FLMapGrid::FLSyncIterator::FLSyncIterator(const FLMapGrid& mapGrid, const D3DXVECTOR3& vPixelCenterPos)
 	: nReadCount(0), kMapGrid(mapGrid)
 {
-	//const FLTilePos pos		= kMapGrid.getPos( vPixelCenterPos );
 
-//	const size_t maxX	= mapGrid.m_dwWidth * mapGrid.GetTileSize();
-//	const size_t maxY	= mapGrid.m_dwHeight * mapGrid.GetTileSize();
 
 	FLTilePos pos;
 	pos.x = static_cast<int>(vPixelCenterPos.x) / mapGrid.GetTileSize();
@@ -776,11 +741,7 @@ FLMapGrid::FLSyncIterator::FLSyncIterator(const FLMapGrid& mapGrid, const D3DXVE
 	const int y_range_min = pos.y - (mapGrid.GetViewRangeCount() >> 1);
 	const int y_range_max = pos.y + (mapGrid.GetViewRangeCount() >> 1);
 
-// 	if( kMapGrid.validX( x_range_min ) == false && kMapGrid.validX( x_range_max ) == false )
-// 		return;
 // 
-// 	if( kMapGrid.validY( y_range_min ) == false && kMapGrid.validY( y_range_max ) == false )
-// 		return;
 
 	x_start = std::max(x_range_min, 0);
 	y_start = std::max(y_range_min, 0);
@@ -807,11 +768,7 @@ FLMapGrid::FLSyncIterator::FLSyncIterator(const FLMapGrid& mapGrid, const int nT
 	const int y_range_min = pos.y - (nTileRangeCount >> 1);
 	const int y_range_max = pos.y + (nTileRangeCount >> 1);
 
-// 	if( kMapGrid.validX( x_range_min ) == false && kMapGrid.validX( x_range_max ) == false )
-// 		return;
 // 
-// 	if( kMapGrid.validY( y_range_min ) == false && kMapGrid.validY( y_range_max ) == false )
-// 		return;
 
 	x_start = std::max(x_range_min, 0);
 	y_start = std::max(y_range_min, 0);
@@ -849,8 +806,6 @@ FLMapGrid::FLSyncIterator::FLSyncIterator(const FLMapGrid& mapGrid, const D3DXVE
 FLMapGrid::FLSyncIterator::FLSyncIterator(const FLMapGrid& mapGrid, const D3DXVECTOR3& vPixelCenterPos, const D3DXVECTOR3& vPixelPos)
 	: nReadCount(0), kMapGrid(mapGrid)
 {
-// 	if( mapGrid.validPixel( vPixelCenterPos ) == false && mapGrid.validPixel( vPixelPos ) == false )
-// 		return;
 
 	const D3DXVECTOR3 vPixelMin(std::min(vPixelCenterPos.x, vPixelPos.x), vPixelPos.y, std::min(vPixelCenterPos.z, vPixelPos.z));
 	const D3DXVECTOR3 vPixelMax(std::max(vPixelCenterPos.x, vPixelPos.x), vPixelPos.y, std::max(vPixelCenterPos.z, vPixelPos.z));
@@ -871,8 +826,6 @@ FLMapGrid::FLSyncIterator::FLSyncIterator(const FLMapGrid& mapGrid, const D3DXVE
 FLMapGrid::FLSyncIterator::FLSyncIterator(const FLMapGrid& mapGrid, const D3DXVECTOR3& vPixelCenterPos, const D3DXVECTOR3& vPixelPos1, const D3DXVECTOR3& vPixelPos2)
 	: nReadCount(0), kMapGrid(mapGrid)
 {
-// 	if( mapGrid.validPixel( vPixelCenterPos ) == false && mapGrid.validPixel( vPixelPos1 ) == false && mapGrid.validPixel( vPixelPos2 ) == false )
-// 		return;
 
 	const D3DXVECTOR3 vPixelMin(std::min(vPixelCenterPos.x, std::min(vPixelPos1.x, vPixelPos2.x)), vPixelCenterPos.y, std::min(vPixelCenterPos.z, std::min(vPixelPos1.z, vPixelPos2.z)));
 	const D3DXVECTOR3 vPixelMax(std::max(vPixelCenterPos.x, std::max(vPixelPos1.x, vPixelPos2.x)), vPixelCenterPos.y, std::max(vPixelCenterPos.z, std::max(vPixelPos1.z, vPixelPos2.z)));

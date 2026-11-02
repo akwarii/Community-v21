@@ -19,7 +19,6 @@
 // Guild-related constants
 ////////////////////////////////////////////////////////////////////////////////
 
-//const int MAX_G_NAME			= 48;
 
 const int MAX_GM_ALIAS			= 48;
 const int MAX_GM_LEVEL			= 5;

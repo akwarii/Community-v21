@@ -21,9 +21,6 @@ FLStalkerFSM::FLStalkerFSM( CMover & Owner )
 	m_OptinalFlags.bIgnoreTraceTimeOut = TRUE;
 	m_OptinalFlags.bIgnoreTraceRange = TRUE;
 	
-//	m_OptinalFlags.bIgnoreTransparent = TRUE;
-//	m_OptinalFlags.bIgnoreMatchless = TRUE;
-//	m_OptinalFlags.bIgnoreCollision = TRUE;
 
 
 	ClearAll();
@@ -50,7 +47,6 @@ FLStalkerFSM::ClearAll()
 	m_vPosBegin				= D3DXVECTOR3( 0, 0, 0 );			
 	m_vOldPos				= D3DXVECTOR3( 0, 0, 0 );				//Position for checking whether the character is trapped
 
-//	m_TargetOBJID			= NULL_ID;
 }
 
 void 
@@ -189,7 +185,6 @@ void FLStalkerFSM::FLRageState::UpdateAI( FLStalkerFSM & FSM, const AIMSG & msg 
 				if( Owner.IsEmptyDest() == FALSE )	// Moving.
 				{
 					SetMoveToDest( Owner, Owner.GetPos() );	// Move to current position - on the server same as stop. On the client, move to the server's position.
-					//Owner.SetAngle( Owner.GetAngle() );
 				}
 			}
 			else
@@ -197,7 +192,6 @@ void FLStalkerFSM::FLRageState::UpdateAI( FLStalkerFSM & FSM, const AIMSG & msg 
 				SetMoveToDest( Owner, pTarget->GetId() );
 			}
 
-			//SetMoveToDest( Owner, pTarget->GetId() );		// For melee, always approach the target.
 
 			// If it is an attack chance, actually attack
 			if( ::GetTickCount() > FSM.m_Attack.GetAttackPointTime() )
@@ -210,12 +204,6 @@ void FLStalkerFSM::FLRageState::UpdateAI( FLStalkerFSM & FSM, const AIMSG & msg 
 
 	case AIMSG_DSTDIE:
 		{
-			//const OBJID objid	= ( OBJID )msg.dwParam1;
-			//CMover * pTarget		= prj.GetMover( objid );
-			//if( pTarget == NULL )
-			//	FSM.GetMover().SetStop();
-			//else
-			//	SetMoveToDest( Owner, pTarget->GetPos() );
 
 			FSM.ChangeState( FSM.m_TraceCarcassState );
 		}

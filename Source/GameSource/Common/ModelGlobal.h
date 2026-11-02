@@ -271,7 +271,6 @@ class CPartsBeam : public CPartsEffect
 	BOOL	m_bActive;
 	D3DXVECTOR3 m_vBeam[MAX_BEAM * 2];		// Start and end points of the beam.
 	D3DXVECTOR3 m_vCenter[MAX_BEAM];		// Center of the beam.
-//	float		m_fScale[MAX_BEAM];
 	float		m_fSize[MAX_BEAM];
 	FVF_BEAM m_vList[MAX_BEAM * 2 * 2];		// Actual beam vertices transformed according to the camera view..
 	int			m_nLevel[ MAX_BEAM ];
@@ -324,7 +323,6 @@ public:
 		m_pTexture = NULL;
 		memset( m_vBeam, 0, sizeof(m_vBeam) );
 		memset( m_vList, 0, sizeof(m_vList) );
-//		mem_set( m_vCenter, 0, sizeof(m_vCenter) );
 	}
 	~CPartsLaser() {}
 	
@@ -333,7 +331,6 @@ public:
 		
 	void	Create( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, float fSize = 1.0f );
 	void	SetPos( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, float fSize );
-//	void	Generate( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2 );
 	void	Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld, const D3DXVECTOR3 &vEye, const D3DXVECTOR3 &vForward/*, const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, FLOAT fSize = 0*/ );
 };
 
@@ -403,7 +400,6 @@ public:
 	void SetState( LPDIRECT3DDEVICE9 pd3dDevice );
 	void ResetState( LPDIRECT3DDEVICE9 pd3dDevice );
 	void RenderWorld( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax );
-//	void DownSampling( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pSrc, float fOffsetU, float fOffsetV );
 	void RenderGlareEffect( LPDIRECT3DDEVICE9 pd3dDevice );
 	void Blur( LPDIRECT3DDEVICE9 pd3dDevice );
 		

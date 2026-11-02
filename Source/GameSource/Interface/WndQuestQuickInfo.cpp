@@ -230,7 +230,6 @@ BOOL CWndQuestQuickInfo::Process( void )
 		m_bOnSurface = TRUE;
 	else m_bOnSurface = FALSE;
 
-	//m_bOnSurface = ( rtQuickInfoApplet.PtInRect( ptMouse ) == TRUE || m_nResizeDir > 0 || m_bPickup == TRUE ) ? TRUE : FALSE;
 
 	float fDelta = ( static_cast< float >( g_tmCurrent - m_tmOld ) / 1000.0f );
 	m_tmOld = g_tmCurrent;

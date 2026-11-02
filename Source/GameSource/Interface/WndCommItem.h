@@ -9,7 +9,6 @@ class FLItemElem;
 class CWndCommItemCtrl : public CWndBase
 {
 	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray); 
-	//void PaintListBox(C2DRender* p2DRender,CPoint& pt,CPtrArray& ptrArray);
 	int           m_nFontHeight ;
 	CWndScrollBar m_wndScrollBar;
 	

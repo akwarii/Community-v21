@@ -57,7 +57,6 @@ bool	FLItemMergeRandomOption::LoadScript()
 					s.GetToken();	// {
 
 					T_ITEM_DATA	tItemData = { 0 };
-					//mem_set( &tItemData, 0, sizeof( tItemData ) );
 
 					tItemData.dwParts		= dwParts;
 					tItemData.dwItemKind1	= s.GetNumber();	// load itemkind1
@@ -400,25 +399,11 @@ int		FLItemMergeRandomOption::DoItemMerge( FLWSUser* pUser, PT_PACKET_ITEM_MERGE
 			pItemElemSrc->GetRandomOption( toClient.kRandomOption );
 			pUser->AddPacket( &toClient );
 
-// 			int nDestRandomOptSize	= g_xRandomOptionProperty->GetRandomOptionSize( pItemElemDest->GetRandomOptItemId() );
 // 
-// 			for( int j = 0; j < nDestRandomOptSize; ++j )
-// 			{
-// 				int nDst = 0;
-// 				int nAdj = 0;
-// 				if( g_xRandomOptionProperty->GetParam( pItemElemDest->GetRandomOptItemId(), j, &nDst, &nAdj ) == TRUE )
-// 				{
-// 					g_xRandomOptionProperty->SetParam( pItemElemSrc->GetRandomOptItemIdPtr(), nDst, nAdj );
-// 				}
-// 			}
 
-//			pUser->UpdateItemEx( (BYTE)( pItemElemSrc->m_dwObjId ), UI_RANDOMOPTITEMID, pItemElemSrc->GetRandomOptItemId() );
 
 			// log
 			LogItemInfo aLogItem;
-			//aLogItem.Action = "M";
-			//aLogItem.SendName = pUser->GetName();
-			//aLogItem.RecvName = "MERGE_RANDOMOPTION_SUCCESS";
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "M" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "MERGE_RANDOMOPTION_SUCCESS" );
@@ -442,9 +427,6 @@ int		FLItemMergeRandomOption::DoItemMerge( FLWSUser* pUser, PT_PACKET_ITEM_MERGE
 			{
 				// log
 				LogItemInfo aLogItem;
-				//aLogItem.Action = "M";
-				//aLogItem.SendName = pUser->GetName();
-				//aLogItem.RecvName = "MERGE_RANDOMOPTION_FAIL_PROTECT";
 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "M" );
 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "MERGE_RANDOMOPTION_FAIL_PROTECT" );
@@ -461,9 +443,6 @@ int		FLItemMergeRandomOption::DoItemMerge( FLWSUser* pUser, PT_PACKET_ITEM_MERGE
 			{
 				// log
 				LogItemInfo aLogItem;
-				//aLogItem.Action = "M";
-				//aLogItem.SendName = pUser->GetName();
-				//aLogItem.RecvName = "MERGE_RANDOMOPTION_FAIL_DESTROY";
 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "M" );
 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "MERGE_RANDOMOPTION_FAIL_DESTROY" );

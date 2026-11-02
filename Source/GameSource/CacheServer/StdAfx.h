@@ -21,10 +21,6 @@ struct vector3 {
 
 #include <afxwin.h>
 
-//#pragma	warning( push )
-//#pragma warning( disable : 4819 )	
-//#include <d3dx9math.h>
-//#pragma	warning( pop )
 
 #include <mmsystem.h>
 #include <afxdisp.h>        // MFC Automation classes

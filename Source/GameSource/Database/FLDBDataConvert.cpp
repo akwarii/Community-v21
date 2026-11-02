@@ -133,7 +133,6 @@ bool	FLDBDataConvert::ConvertGuildBank()
 			}
 			kGuildBank.m_apItem[nExtBank].m_dwKeepTime				= (DWORD)GetIntPaFromStr( szExtGuildBank, &CountStr );
 
-			//				GuildBank.m_apItem[nExtBank].SetRandomOptItemId( GetInt64PaFromStr( ExtBank, &CountStr ) );
 
 			__int64 n64RandomOpionId = GetInt64PaFromStr( szExtGuildBank, &CountStr );
 			kGuildBank.m_apItem[nExtBank].RandomOptionDataConverting( n64RandomOpionId );
@@ -172,7 +171,6 @@ bool	FLDBDataConvert::ConvertGuildBank()
 
 		while( '$' != szGuildBankPet[CountStr] )
 		{
-			//			SAFE_DELETE( GuildBank.m_apItem[nGuildBankPet].m_pPet );
 			BOOL bPet	= (BOOL)GetIntFromStr( szGuildBankPet, &CountStr );
 			if( bPet )
 			{
@@ -198,7 +196,6 @@ bool	FLDBDataConvert::ConvertGuildBank()
 				CDbManager::GetInstance().GetDBFormatStr( szName, MAX_PET_NAME, szFmt );
 				pPet->SetName( szName );
 			}
-			//			++CountStr;
 			++nGuildBankPet;
 		}
 

@@ -309,8 +309,6 @@ inline FLOAT GetDegree( const D3DXVECTOR3& vDestPos, const D3DXVECTOR3& vSrcPos 
 	FLOAT fDegree = D3DXToDegree( fRadian );
 	if( vDir2.x < 0.0f )
 		fDegree = 360.0f - fDegree;
-//	else
-//		fDegree = fDegree;
 	return fDegree;
 }
 

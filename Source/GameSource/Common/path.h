@@ -1,13 +1,10 @@
 #ifndef __PATH_H
 #define __PATH_H
 
-//CString MakePath( LPCTSTR lpszFileName );
 CString MakePath( LPCTSTR lpszDirName, LPCTSTR lpszFileName );
 CString MakePath( LPCTSTR lpDir, DWORD dwLan, LPCTSTR lpFile );
 void MakePath( CString& strFullPath, LPCTSTR lpszDirName, LPCTSTR lpszFileName );
 void MakePath( TCHAR* lpszFullPath, size_t cchFullPath, LPCTSTR lpszDirName, LPCTSTR lpszFileName );
-//void SetResourcePath();
-//LPCTSTR GetResourcePath();
 
 #define DIR_MUSIC        _T( "Music\\"   )
 #define DIR_SOUND        _T( "Sound\\"   )

@@ -40,7 +40,6 @@ class CMusic
 	BOOL m_bcan_pause;
 	BOOL m_bcan_stop;
 	BOOL m_bplaying;
-	//BOOL m_bscrolling;
 
 	/* thread */
 	HANDLE m_hMPEG_Thread;

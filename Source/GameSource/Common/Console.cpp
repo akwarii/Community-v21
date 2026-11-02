@@ -11,11 +11,7 @@ INT_PTR CALLBACK DlgConsoleProc( HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM 
 	case WM_INITDIALOG: 
 		{
 			::SetWindowPos( hwndDlg, 0, 1200, 10, 0, 0, SW_SHOW );
-//			FLASSERT( DlgConsole::GetSingletonPtr() ) ;
 			//Intialize controls here			
-//			DlgConsole::GetSingleton().ClearOutWindow() ;
-//			DlgConsole::GetSingleton().ClearInWindow() ;
-//			utilx::Console::GetSingleton().SetRenderTarget( (utilx::ConsoleRenderTarget*)DlgConsole::GetSingletonPtr()) ; //Hook Console render target
 			
 		}
 		return TRUE;  
@@ -26,27 +22,15 @@ INT_PTR CALLBACK DlgConsoleProc( HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM 
 			{ 				
 			case IDC_EDIT1:
 				{
-					//switch( HIWORD( wParam ) )
-					//{
 					//case EN_CHANGE : 
 										
-					//	GetWindowText( (HWND)lParam, str, 128 );
-					//	break;
 
 					if( HIWORD(wParam) == EN_MAXTEXT )
 					{
 						::GetDlgItemText( hwndDlg, IDC_EDIT1, szBuf, 512 ) ;			
 						gConsole( )->Parsing( szBuf );
-						//::SetDlgItemText( hwndDlg, IDC_CON_IN, "") ;
 
-						//if( strlen(szBuf) == 0 )
-						//{
-						//	DlgConsole::GetSingleton().Hide() ;
-						//	return TRUE ;
-						//}
 						// 
-						//utilx::Console::GetSingleton().PassLine( szBuf ) ;		
-						//utilx::Console::GetSingleton().Render() ;
 					}
 
 
@@ -111,7 +95,6 @@ LRESULT CALLBACK EditSubProc(HWND hWnd,UINT iMessage,WPARAM wParam,LPARAM lParam
 		if( wParam == VK_OEM_3 )
 		{
 			SetWindowText( hWnd, "" );
-			//gConsole()->ToggleShow( );
 			if( GetFocus( ) == hWnd )
 				SetFocus( gConsole()->GetParentHWnd( ) );
 			else gConsole()->Show( );
@@ -160,7 +143,6 @@ void DlgConsole::Show()
 	SetWindowText( hEdit, "" );
 	SetFocus( hEdit );
 	
-//	::SendDlgItemMessage( _hWnd, IDC_CON_OUT, WM_VSCROLL, (WPARAM)SB_BOTTOM, 0 );
 }
 
 void DlgConsole::Hide()
@@ -196,11 +178,7 @@ int DlgConsole::Log( char* fmt, ... )
 {
 //#ifdef _DEBUG
 	char	buff[1024];
-//	char	date[128];
-//	char	time[128];
 
-//	_strdate( date );
-//	_strtime( time );
 	FLVSPrintf( buff, _countof(buff), fmt, (char *)(&fmt+1) );
 /*
 	// When outputting to Console 
@@ -222,13 +200,8 @@ int DlgConsole::Log( char* fmt, ... )
 	} */
 
 	// When outputting to Log Window
-//	if( m_nTarget & ZF_LOG_TARGET_WINDOW )
-//	{
 		HWND hList = ::GetDlgItem( _hWnd, IDC_CONSOLE_LIST );
 		SendMessage( hList, LB_ADDSTRING, 0, (LPARAM) buff );
-	//	UINT32 n = SendMessage( m_hwndList, LB_GETCOUNT, 0, 0L ) - 1;
-	//	SendMessage( m_hwndList, LB_SETCURSEL, (WPARAM)n, 0L );
-//	}
 
 	int nIndex;
 	nIndex=(int)SendMessage(hList, LB_GETCOUNT, 0, 0);

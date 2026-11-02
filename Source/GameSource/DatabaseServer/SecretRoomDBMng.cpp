@@ -105,7 +105,6 @@ void CSecretRoomDbController::LoadSecretRoom( DPID dpId )
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0,};
 
-//	BYTE nContinent;
 	std::vector<BYTE> vec_nContinent;
 	std::vector<DWORD> vec_dwGuildId;
 	std::vector<int>	vec_nPenya;

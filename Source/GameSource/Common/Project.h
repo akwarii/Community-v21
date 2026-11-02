@@ -341,63 +341,36 @@ typedef struct _NPC_BUFF_SKILL
 } NPC_BUFF_SKILL;
 
 //typedef struct tagCHARACTER
-//{	
 //	tagCHARACTER()
-//	{
-//		Clear();
-//	}
 //
 //	CHAR			m_szKey[ 64 ];
-//	CString			m_strName;
 //	CHAR			m_szChar[ 64 ];
 //	CHAR			m_szDialog[ 64 ];
 //	CHAR			m_szDlgQuest[ 64 ];		// TODO_raiders: Not used. Remove 
-//	int				m_nStructure;
-//	int				m_nEquipNum;
-//	DWORD			m_dwMoverIdx;
-//	DWORD			m_dwMusicId;
-//	DWORD			m_adwEquip[ MAX_HUMAN_PARTS ];
-//	DWORD			m_dwHairMesh;
-//	DWORD			m_dwHairColor;
-//	DWORD			m_dwHeadMesh;
 //	RANDOM_ITEM		m_randomItem;
-//	BOOL			m_abMoverMenu[ MAX_MOVER_MENU ];
-//	CString			m_venderSlot[ 4 ];
 //	CPtrArray		m_venderItemAry[ 4 ];
 //
 //	CWordArray		m_awSrcQuest; // List of quest IDs owned by this character 
 //	CWordArray		m_awDstQuest; // List of quest IDs owned by this character 
 //	CUIntArray		m_anSrcQuestItem; 
 //	CUIntArray		m_anDstQuestItem; 
-//	void Clear();
 //
-//	DWORD			m_dwContributionID;				//Cooperative contribution ID : 
 //
 ////	typedef			std::vector< DWORD >		DWORDArray;
 ////	DWORDArray		m_anContributionIDList;
 //
 ////sun: 11, use shop with chips (guild battle related)
-//	int				m_nVenderType;
 //	CPtrArray		m_venderItemAry2[ 4 ];
 //
-//	std::vector<NPC_BUFF_SKILL> m_vecNPCBuffSkill;
 //
-//	std::vector<DWORD>	m_vecdwLanguage;
-//	BOOL			bOutput;
 ////sun: 13, quest NPC location notification
-//	DWORD			m_dwWorldId;
 //	D3DXVECTOR3		m_vPos;
 //
-//	std::vector<D3DXVECTOR3> m_vecTeleportPos;
 //
 //	//////////////////////////////////////////////////////////////////////////
-//	std::map< DWORD /*MMI_ID*/, T_WORLD_POSITION >	m_mapTeleportMenu;
 //
-//	bool	IsTeleportMenu( const int nMMI_ID ) const;
-//	const T_WORLD_POSITION*	GetTeleportPos( const int nMMI_ID ) const;
 //	//////////////////////////////////////////////////////////////////////////
 //
-//	BOOL m_bForcedMenu;
 //
 //} CHARACTER,* LPCHARACTER;
 
@@ -599,8 +572,6 @@ inline void LOG_CALLSTACK()
 
 #if defined(__INTERNALSERVER)
 	__asm int 3
-	//int *p = NULL;		// Crash on purpose to trace the call stack
-	//*p = 1;
 #endif
 }
 
@@ -686,31 +657,16 @@ public:
 //#define	MAX_PACKITEM		1024
 
 //typedef	struct	_PACKITEMELEM
-//{
-//	DWORD dwPackItem;
-//	int		nSize;
-//	int		nSpan;
-//	DWORD	adwItem[MAX_ITEM_PER_PACK];
-//	int		anAbilityOption[MAX_ITEM_PER_PACK];
-//	int		anNum[MAX_ITEM_PER_PACK];
 //}	PACKITEMELEM,	*PPACKITEMELEM;
 //
 //class CPackItem
-//{
 //private:
-//	int		m_nSize;
 //	PACKITEMELEM	m_packitem[MAX_PACKITEM];
-//	std::map<DWORD, int>	m_mapIdx;
 //
 //public:
-//	CPackItem();
 //	virtual	~CPackItem()	{}
 //
-//	static	CPackItem*	GetInstance( void );
 //
-//	BOOL	AddItem( DWORD dwPackItem, DWORD dwItem, int nAbilityOption, int nNum );
-//	PPACKITEMELEM	Open( DWORD dwPackItem );
-//};
 
 //"PPACKITEMELEM" "CPackItem" After testing is done, delete the two keywords
 class FLPackItemProp
@@ -727,7 +683,6 @@ public:
 
 	typedef	struct _T_ELEM
 	{
-		//int						nSize;
 		DWORD					dwPackItemID;
 		int						nSpan;
 		std::vector< _T_ITEM_INFO >		vecItemInfo;	

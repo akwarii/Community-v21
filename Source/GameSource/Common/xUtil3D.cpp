@@ -271,10 +271,7 @@ BOOL	IsTouchRayTri( const D3DXVECTOR3 *v0, const D3DXVECTOR3 *v1, const D3DXVECT
 	FLOAT fInvDet = 1.0f / det;
 	t *= fInvDet;
 	*pfDist = t;
-//	u *= fInvDet;
-//	v *= fInvDet;
 
-//	*pvIntersect = vOrig + t * vDir;
     return TRUE;
 }
 

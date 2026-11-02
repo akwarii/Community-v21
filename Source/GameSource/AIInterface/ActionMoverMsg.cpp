@@ -74,8 +74,6 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			return 0;
 //#ifdef __CLIENT
 		// Code that attempted to attach wings to the cape		2016.07.11
-//		if ( pMover->m_pCloakWing )
-//				pMover->m_pCloakWing->m_fFrameCurrent	= 0;
 //#endif
 		SetMoveState( OBJSTA_STAND );
 		pMover->SetMotion( MTI_STAND );
@@ -103,7 +101,6 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			}
 		}
 
-	//	pMover->ClearDest();
 		return 0;	// Done this way in ControlGround to match the return value, since it calls STOP when there is no key input.
 		break;
 
@@ -166,14 +163,6 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		break;
 
 	case OBJMSG_COLLECT:
-		//if( IsSit() )		return 0;
-		//if( IsAction() )	return 0;
-		//if( IsActJump() )	return 0;
-		//if( IsActAttack() )	return 0;
-		//if( IsActDamage() )	return 0;
-		//SetState( OBJSTA_ACTION_ALL, OBJSTA_COLLECT );
-		//pMover->SetMotion( MTI_COLLECT, ANILOOP_LOOP, MOP_FIXED );
-		//pMover->RemoveInvisible();
 		
 		// (Gathering)
 		ClearState();
@@ -212,7 +201,6 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 
 	// Move forward!
 	case OBJMSG_TURNMOVE:
-//		if( GetMoveState() == OBJSTA_FMOVE && (int)pMover->GetAngle() == nParam1 )	return 0;	// If in forward state and the angle is the same, invalidate the message 
 		if( pMover->m_dwFlag & MVRF_NOMOVE )	
 			return 0;		// If in movement-prohibited state, just return.
 
@@ -274,7 +262,6 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			ResetState( OBJSTA_DMG_ALL );
 		else if( GetState() & OBJSTA_DMG_ALL )	// Cancel all other hit motions
 			return -3;
-		//if( GetMoveState() == OBJSTA_LMOVE )	return 0;	// Do not process additionally if already in forward state
 		if( IsSit() )		return 0;		// Is it OK to return 0?.
 		if( pMover->m_dwFlag & MVRF_NOMOVE )	
 			return 0;		// If in movement-prohibited state, just return.
@@ -311,7 +298,6 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			ResetState( OBJSTA_DMG_ALL );
 		else if( GetState() & OBJSTA_DMG_ALL )	// Cancel all other hit motions
 			return -3;
-		//if( GetMoveState() == OBJSTA_RMOVE )	return 0;	// Do not process additionally if already in forward state
 		if( IsSit() )		return 0;		// Is it OK to return 0?.
 		if( pMover->m_dwFlag & MVRF_NOMOVE )	
 			return 0;		// If in movement-prohibited state, just return.
@@ -628,8 +614,6 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 				SendActMsg( OBJMSG_MODE_COMBAT );
 
 			int nUseMotion = nParam2;
-//			SendActMsg( OBJMSG_STOP_TURN );
-//			SendActMsg( OBJMSG_STAND );
 			SetState( OBJSTA_ATK_ALL, OBJSTA_ATK_RANGE1 );
 			pMover->SetMotion( nUseMotion, ANILOOP_1PLAY );		// There is no wand motion, so the attack motion is used instead.
 			pHitObj->SetJJim( pMover );			// When an attack starts, mark on the target that I have claimed it.
@@ -696,7 +680,6 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 
 			DWORD dwOption = MOP_SWDFORCE | MOP_NO_TRANS;
 			
-//			if( pMover->IsPlayer() )	Monsters should also get the attack speed..
 			{
 				pMover->m_fAniSpeed = pMover->GetAttackSpeed();
 			}
@@ -740,7 +723,6 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 	case OBJMSG_SP_ATK2:
 		{
 			CMover* pHitObj		= prj.GetMover( nParam1 );
-			//nParam2;		// Weapon used for the special attack. Usually a monster, so a virtual item is passed in.
 			int		nUseMotion	= nParam3;		// Motion to use.
 			if( IsValidObj( (CObj*)pHitObj ) == FALSE )	return( -1 );
 			if( pHitObj->m_pActMover->IsDie() )	return( -1 );
@@ -788,7 +770,6 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			if( GetState() & OBJSTA_ATK_ALL )
 			{
 				//	BEGIN20120425 Removed the part that returned when a skill use arrived while in attack state
-//				return -2;	// Return if already attacking. On the server, let's not have it ignored.
 				//	END20120425
 			}
 #endif
@@ -887,7 +868,6 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 				pMover->PostAIMsg( AIMSG_DAMAGE, pAttacker->GetId(), nDamage );
 
 #if defined __WORLDSERVER && defined __AGGRO16
-			//else if( pAttacker->IsMonster() == TRUE )
 			else
 				pAttacker->PostAIMsg( AIMSG_DSTDAMAGE, pMover->GetId(), nDamage );
 #endif //__WORLDSERVER __AGGRO16

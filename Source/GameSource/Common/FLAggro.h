@@ -130,7 +130,6 @@ private:
 	typedef					std::map< OBJID, UINT64 >		MapOBJIDToAggroValue;
 
 	const DWORD				m_dwAggroID;
-	//const std::string		m_strAggroName;
 
 	MapOBJIDToAggroValue	m_OBJIDToAggroValueMap;
 	OBJID					m_OwnerOBJID;
@@ -139,8 +138,6 @@ private:
 	OBJID					m_nFirstAttackerObjID;		/// When the opponent made the first hit.
 };
 
-//#include <boost/shared_ptr.hpp>
-//typedef						boost::shared_ptr< FLAggro >	AggroPtr;
 
 #endif //__AGGRO16
 

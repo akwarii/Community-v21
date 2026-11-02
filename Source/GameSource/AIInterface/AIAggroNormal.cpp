@@ -148,13 +148,11 @@ void CAIAggroNormal::MoveToDst(	OBJID dwIdTarget )
 		SetTarget( pTarget->GetId(), pTarget->m_idparty );
 
 	pMover->SetDestObj( dwIdTarget, 0.0f, TRUE ); // Reset the target.
-	//g_xWSUserManager->AddMoverSetDestObj( (CMover*)pMover, dwIdTarget );
 }
 
 void CAIAggroNormal::MoveToRandom( UINT nState )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	D3DXVECTOR3 vPos = pMover->GetPos();
 	DWORD x1 = xRand();
@@ -211,7 +209,6 @@ BOOL CAIAggroNormal::SubItemLoot()
 {
 	CMover* pMover = GetMover();
 	CWorld* pWorld = GetWorld();
-//	MoverProp *pProp = pMover->GetProp();
 	D3DXVECTOR3 vPos = pMover->GetPos();
 	CObj *pObj = NULL;
 	int nRange = 0;
@@ -291,7 +288,6 @@ void CAIAggroNormal::DoReturnToBegin( BOOL bReturn )
 BOOL CAIAggroNormal::MoveProcessIdle( const AIMSG & /*msg*/ )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
 
 	// Skip movement processing when in damage state or dead 
@@ -363,14 +359,8 @@ BOOL CAIAggroNormal::MoveProcessIdle( const AIMSG & /*msg*/ )
 		{
 			CMover* pTarget = NULL;
 			int nAttackFirstRange = pProp->m_nAttackFirstRange;
-			//if( nAttackFirstRange > 10 || nAttackFirstRange < 0 )
-			//{
-			//	FLERROR_LOG( PROGRAM_NAME, _T( "m_nAttackFirstRange above:%d %s" ), pProp->m_nAttackFirstRange, pMover->GetName() );
-			//	return TRUE;
-			//}
 
 			// Scan whether there is a player matching some condition.
-			//pTarget = ScanTargetAndSetTarget( nAttackFirstRange, pProp->m_nScanJob, pProp->m_dwScanQuestId, pProp->m_dwScanItemIdx, pProp->m_nScanChao );
 
 			// If no player matches the condition and it is an aggressive mob, do an aggressive-mob style scan.
 			if( pTarget == NULL && GetMover()->m_bActiveAttack )//&& GetMover()->IsRegionAttr( RA_SAFETY ) == FALSE )
@@ -397,14 +387,11 @@ BOOL CAIAggroNormal::MoveProcessIdle( const AIMSG & /*msg*/ )
 BOOL CAIAggroNormal::StateIdle( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT ) 
-//		if( pMover->TryDelete_IntoIdleMode() == TRUE )
-//			return TRUE;
 
 		int nRangeMove = (int)( RANGE_MOVE );
 		if( pMover->IsFlyingNPC() )
@@ -516,7 +503,6 @@ BOOL CAIAggroNormal::StateEvade( const AIMSG & /*msg*/ )
 BOOL CAIAggroNormal::StateStand( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	BeginAIHandler( )
 
@@ -559,7 +545,6 @@ BOOL CAIAggroNormal::StateStand( const AIMSG & msg )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_COLLISION )  // Collided while playing around!"
-//		MoveToRandom( STATE_IDLE );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_ARRIVAL )
@@ -631,7 +616,6 @@ BOOL CAIAggroNormal::StateStand( const AIMSG & msg )
 BOOL CAIAggroNormal::StatePatrol( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	BeginAIHandler( )
 
@@ -690,9 +674,7 @@ BOOL CAIAggroNormal::StatePatrol( const AIMSG & msg )
 		g_xWSUserManager->AddMotionArrive( pMover, (m_vecPatrolInfo.m_dwDelay == 0 ) ? OBJMSG_STOP_RUN: OBJMSG_STOP );
 		SetStop( SEC(m_vecPatrolInfo.m_dwDelay) );
 		D3DXVECTOR3 v3Pos = m_vDestPos;
-//		FLTRACE_LOG( PROGRAM_NAME, _T( "Before = %d\t After = %d" ), pMover->m_dwPatrolIndexCount, pMover->m_dwPatrolIndexCount+1 );		
 		CPatrolPath::GetInstance()->GetNextPosInfo( (CObj*)pMover, v3Pos, m_vDestPos, m_vecPatrolInfo );
-//		CPatrolPath::GetInstance()->GetNextPosInfo( pMover->m_dwPatrolIndex, pMover->m_dwPatrolIndexCount, v3Pos, m_vDestPos, m_vecPatrolInfo );
 		m_vPosBegin = m_vDestPos;			
 	}
 		
@@ -706,7 +688,6 @@ BOOL CAIAggroNormal::StatePatrol( const AIMSG & msg )
 BOOL CAIAggroNormal::MoveProcessStand( const AIMSG & /*msg*/ )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
 
 	// Skip movement processing when in damage state or dead 
@@ -770,11 +751,6 @@ BOOL CAIAggroNormal::MoveProcessStand( const AIMSG & /*msg*/ )
 		{
 			CMover* pTarget = NULL;
 			int nAttackFirstRange = pProp->m_nAttackFirstRange;
-			//if( nAttackFirstRange > 10 || nAttackFirstRange < 0 )
-			//{
-			//	FLERROR_LOG( PROGRAM_NAME, _T( "m_nAttackFirstRange above:%d %s" ), pProp->m_nAttackFirstRange, pMover->GetName() );
-			//	return TRUE;
-			//}
 
 			// Scan whether there is a player matching some condition.
 			if( pProp->m_nScanJob || pProp->m_dwScanQuestId || pProp->m_dwScanItemIdx || pProp->m_nScanChao )
@@ -804,7 +780,6 @@ BOOL CAIAggroNormal::MoveProcessStand( const AIMSG & /*msg*/ )
 BOOL CAIAggroNormal::MoveProcessPatrol( const AIMSG & /*msg*/ )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
 
 	// Skip movement processing when in damage state or dead 
@@ -817,7 +792,6 @@ BOOL CAIAggroNormal::MoveProcessPatrol( const AIMSG & /*msg*/ )
 		if( IsInRange( m_vPosBegin - pMover->GetPos(), 3.0f ) )		// Returned to the start point.
 		{
 			DoReturnToBegin( FALSE );
-//			SendAIMsg( AIMSG_ARRIVAL, NULL_ID );
 		}
 
 		if( TIMEGETTIME - m_tmReturnToBegin >= SEC(10) )	// 10 seconds have passed since starting to return home.
@@ -873,11 +847,6 @@ BOOL CAIAggroNormal::MoveProcessPatrol( const AIMSG & /*msg*/ )
 		{
 			CMover* pTarget = NULL;
 			int nAttackFirstRange = pProp->m_nAttackFirstRange;
-			//if( nAttackFirstRange > 10 || nAttackFirstRange < 0 )
-			//{
-			//	FLERROR_LOG( PROGRAM_NAME, _T( "m_nAttackFirstRange above:%d %s" ), pProp->m_nAttackFirstRange, pMover->GetName() );
-			//	return TRUE;
-			//}
 
 			// Scan whether there is a player matching some condition.
 			if( pProp->m_nScanJob || pProp->m_dwScanQuestId || pProp->m_dwScanItemIdx || pProp->m_nScanChao )
@@ -1023,7 +992,6 @@ NEXT2:
 DWORD CAIAggroNormal::GetAtkMethod_Far()
 {
 	CMover* pMover = GetMover();
-//	MoverProp* pMoverProp = pMover->GetProp();
 	DWORD dwRandom = xRandom( 100 );
 
 	// Critical hit check succeeded!
@@ -1056,7 +1024,6 @@ DWORD CAIAggroNormal::GetAtkMethod_Far()
 DWORD CAIAggroNormal::GetAtkMethod_Near()
 {
 	CMover* pMover = GetMover();
-//	MoverProp* pMoverProp = pMover->GetProp();
 	DWORD dwRandom = xRandom( 100 );
 	int nDeathblow = (int)( pMover->GetHitPointPercent() / 4.5f );
 	if( nDeathblow )
@@ -1155,11 +1122,6 @@ void CAIAggroNormal::DoAttack( DWORD dwAtkMethod, CMover* pTarget )
 		else
 		{
 			pMover->DoAttackMelee( pTarget, OBJMSG_ATK1 );
-// 			int nError = pMover->SendActMsg( OBJMSG_ATK1, pTarget->GetId(), 0, 0 );
-// 			if( nError > 0 ) 
-// 				g_xWSUserManager->AddMeleeAttack( pMover, OBJMSG_ATK1, pTarget->GetId(), 0, MAKELONG( 0, (WORD)nError ) );
-// 			else
-// 				nError = -1;		// Set for placing a breakpoint.
 		}
 	}
 
@@ -1172,7 +1134,6 @@ void CAIAggroNormal::DoAttack( DWORD dwAtkMethod, CMover* pTarget )
 BOOL CAIAggroNormal::SubAttackChance( const AIMSG & /*msg*/, CMover *pTarget )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
 	int		nTargetJob = 0;
 	if( pTarget->IsPlayer() )
@@ -1181,7 +1142,6 @@ BOOL CAIAggroNormal::SubAttackChance( const AIMSG & /*msg*/, CMover *pTarget )
 	BOOL bAttack = TRUE;
 	D3DXVECTOR3	vTargetTo = pTarget->GetPos() - pMover->GetPos();	
 	
-//	BOOL bRangeAttack = (pProp->m_bRangeAttack[ nTargetJob ] & 0x7F) ? TRUE : FALSE;	// Is there a ranged attack AI?
 
 	if( pProp->m_bRecvCond )	// Is there a recovery AI
 	{
@@ -1263,7 +1223,6 @@ int CAIAggroNormal::SelectAttackType( CMover *pTarget )
 	int nAttackType = 0;
 
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
 	
 	int		nTargetJob = 0;
@@ -1378,7 +1337,6 @@ BOOL CAIAggroNormal::MoveProcessRage( const AIMSG & msg )
 	{
 		GetAggroMng()->RemoveMover( /**GetMover(),*/ m_dwIdTarget );
 
-//		int nAttackFirstRange	= pProp->m_nAttackFirstRange;
 
 		CMover* pTarget	= NULL;
 		if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pWorld->GetID() ) )
@@ -1694,7 +1652,6 @@ BOOL CAIAggroNormal::MoveProcessRagePatrol( const AIMSG & msg )
 BOOL CAIAggroNormal::StateRagePatrol( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	if( IsInvalidObj(pMover) )	return FALSE;
 
 	BeginAIHandler( )
@@ -1733,7 +1690,6 @@ BOOL CAIAggroNormal::StateRagePatrol( const AIMSG & msg )
 			m_bGoTarget = TRUE;
 		}
 		MoverProp* pMoverProp = pMover->GetProp();
-//		int nHPPercent = pMover->GetHitPointPercent( 100 );
 		
 		// If current HP percent is lower than the Call HP percent, call allies.
 		if( pMoverProp->m_bHelpWho )	// If there is Help AI.
@@ -1796,8 +1752,6 @@ BOOL CAIAggroNormal::StateRagePatrol( const AIMSG & msg )
 BOOL CAIAggroNormal::StateRage( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
-//	MoverProp *pProp	= pMover->GetProp();
 	if( IsInvalidObj(pMover) )	return FALSE;
 
 	DWORD dwAIState = pMover->m_dwAIInterfaceState;
@@ -1985,7 +1939,6 @@ BOOL CAIAggroNormal::MoveProcessRunaway()
 BOOL CAIAggroNormal::StateRunaway( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 
 	DWORD dwAIState = pMover->m_dwAIInterfaceState;
 

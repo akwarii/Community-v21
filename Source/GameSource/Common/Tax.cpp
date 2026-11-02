@@ -34,7 +34,6 @@ CTax::CTax(void)
 	m_nAdmissionSecretRoomRate = 0;
 	m_nAdmissionLordRate = 0;
 	m_nDBSaveCount = 1;
-//	m_strChangedDate.clear();
 
 	// Create DBController thread
 	if( !m_taxDBController.CreateDbHandler( MIN(1) ) )	// Calls OnTimer() once per minute.
@@ -158,8 +157,6 @@ bool CTax::IsApplyTaxRate( CMover* pMover, FLItemElem* pItemElem )
 	if( !CContinent::IsValidObj( pMover ) || GetContinent( pMover ) == CONT_NODATA || !pItemElem )
 		return false;
 
-	//if( pItemElem->GetProp()->dwItemKind3 == IK3_SCROLL )
-	//	return FALSE;
 	
 	switch( pItemElem->m_dwItemId )
 	{
@@ -199,7 +196,6 @@ void CTax::LoadScript()
 	if( m_nDBSaveCount < 1 )
 		m_nDBSaveCount = 1;
 // #ifndef __MAINSERVER
-// 	m_nDBSaveCount = 1;
 // #endif // __MAINSERVER
 	//m_Lua.GetGlobalString("tOccupationShopItem")
 	m_Lua.GetGloabal( "tOccupationShopItem" );
@@ -426,7 +422,6 @@ void CTax::SetApplyTaxRateNow()		// When changing the tax rate with a GM command
 	g_dpDBClient.SendApplyTaxRateNow();
 #endif // __WORLDSERVER
 #ifdef __DBSERVER
-	//m_taxDBController.PostRequest( QUERY_TAX_CHANGENEXT, 0, 0, 0 );
 	CheckChangeTime( FALSE, TRUE );	// FALSE - not paid out yet, TRUE - force tax rate change by GM command.
 #endif // __DBSERVER
 }
@@ -683,8 +678,6 @@ void CTaxDBController::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletion
 				ar >> nCont >> nTax >> nTaxKind;
 				if( CTax::GetInstance()->AddTax( nCont, nTax, nTaxKind ) )
 				{
- 					//UpdateToDB( nCont );
- 					//UpdateToDB( CONT_ALL );
 					UpdateAllToDB();
 				}
 			}

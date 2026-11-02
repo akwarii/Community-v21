@@ -10,7 +10,6 @@ CMiniGamePairgame::CMiniGamePairgame(void)
 CMiniGamePairgame::CMiniGamePairgame( CMiniGameBase* /*pMiniGame*/ ) 
 : m_nCorrectCount( 0 )
 {
-	//CMiniGamePairgame* pMiniGamePairgame = static_cast<CMiniGamePairgame*>( pMiniGame );
 }
 
 CMiniGamePairgame::~CMiniGamePairgame(void)

@@ -40,7 +40,6 @@ void CObj::Serialize( CAr & ar, int nMethod )	// 21
 
 		// mirchang_100513 type cast fix
 		//ar >> u2;								// m_dwIndex
-		//m_dwIndex	= (DWORD)u2;
 		ar >> m_dwIndex;
 		// mirchang_100513 type cast fix
 
@@ -95,12 +94,6 @@ void CMover::OnApplySM()
 					SetDestParam( pItemProp->dwDestParam[ Nth ], pItemProp->nAdjParamVal[ Nth ], NULL_CHGPARAM );
 				}
 			}
-// 			if( pItemProp->dwDestParam1 != NULL_ID )
-// 				SetDestParam( pItemProp->dwDestParam1, pItemProp->nAdjParamVal1, NULL_CHGPARAM );
-// 			if( pItemProp->dwDestParam2 != NULL_ID )
-// 				SetDestParam( pItemProp->dwDestParam2, pItemProp->nAdjParamVal2, NULL_CHGPARAM );
-// 			if( pItemProp->dwDestParam3 != NULL_ID )
-// 				SetDestParam( pItemProp->dwDestParam3, pItemProp->nAdjParamVal3, NULL_CHGPARAM );
 		}
 	}
 
@@ -237,10 +230,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 				ar.Write( m_aCheckedQuest, sizeof(WORD) * m_nCheckedQuestSize ); 
 
 				ar << m_idMurderer;
-// 				{
-// 					for( int i = 0; i < MAX_HUMAN_PARTS; i++ )
 // 						ar << m_aEquipInfo[i].dwId;
-// 				}
 				ar.Write( (void*)m_aJobSkill, sizeof(SKILL) *  ( MAX_SKILL_JOB ) );
 				
 				ar << (BYTE)m_nCheerPoint << m_dwTickCheer - GetTickCount();
@@ -283,20 +273,9 @@ void CMover::Serialize( CAr & ar, int nMethod )
 #	if defined (__WORLDSERVER) || defined(__CLIENT)
 				ar.WriteString( m_vtInfo.GetTitle() );
 #	endif
-// 				u_char uSize	= 0;
-// 				ptrdiff_t nSizeTag = ar.ReserveSpace( sizeof( uSize ) );
-// 				for( u_char uParts = 0; uParts < MAX_HUMAN_PARTS; uParts++ )
-// 				{
-// 					FLItemElem* pItemElem	= m_Inventory.GetEquip( uParts );
-// 					if( pItemElem )
-// 					{
-// 						uSize++;
 // 						ar << uParts;
 // 						ar << (u_short)pItemElem->m_dwItemId;
 // 						ar << pItemElem->m_byFlag;
-// 					}
-// 				}
-// 				ar.WriteReservedSpace( nSizeTag, &uSize, sizeof( uSize ) );
 //sun: 9, 9th-10th pets
 				DWORD dwPetId	= NULL_ID;
 
@@ -314,8 +293,6 @@ void CMover::Serialize( CAr & ar, int nMethod )
 
 			ar << m_kMadrigalGiftPoint.nPoint;
 
-// 			ar.Write( m_adjParamAry, sizeof( LONG ) * MAX_ADJPARAMARY );
-// 			ar.Write( m_chgParamAry, sizeof( LONG ) * MAX_ADJPARAMARY );
 		}
 		else	// NPC
 		{
@@ -526,10 +503,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 				ar.Read( m_aCheckedQuest, sizeof(WORD) * m_nCheckedQuestSize );
 
 				ar >> m_idMurderer;
-// 				{
-// 					for( int i = 0; i < MAX_HUMAN_PARTS; i++ )
 // 						ar >> m_aEquipInfo[i].dwId;
-// 				}
 #ifdef __SKILL_0205
 				ar.Read( (void*)m_aJobSkill, sizeof(SKILL) *  ( MAX_SKILL_JOB ) );
 
@@ -539,10 +513,6 @@ void CMover::Serialize( CAr & ar, int nMethod )
 				*/
 				/************************************************************************/
 
-// 				for( int i = 0 ; i < MAX_SKILL_JOB; i++)
-// 				{
-// 					m_abUpdateSkill[i]	= (BYTE)( memcmp( &m_aJobSkill[i], &aJobSkill[i], sizeof(SKILL) ) != 0 );
-// 				}
 #else	// __SKILL_0205
 				ar.Read( (void*)m_aJobSkill, sizeof(SKILL) *  ( MAX_SKILL_JOB ) );
 #endif	// __SKILL_0205
@@ -626,20 +596,14 @@ void CMover::Serialize( CAr & ar, int nMethod )
 				ar.ReadString( szPVendor, _countof( szPVendor ) );
 				m_vtInfo.SetTitle( szPVendor );
 			#endif
-// 				for( int i = 0; i < MAX_HUMAN_PARTS; i++ )
-// 					m_aEquipInfo[i].dwId	= NULL_ID;
 
 // 				u_char uSize;
 // 				ar >> uSize;
 // 				u_char uParts;
 // 				u_short	u2;
-// 				for( u_char uCount = 0; uCount < uSize; uCount++ )
-// 				{
 // 					ar >> uParts;
 // 					ar >> u2;
-// 					m_aEquipInfo[uParts].dwId	= (DWORD)u2;
 // 					ar >> m_aEquipInfo[uParts].byFlag;
-// 				}
 
 				if( m_aEquipInfo[PARTS_RIDE].dwItemID != 0 )
 					m_dwRideItemIdx		= m_aEquipInfo[PARTS_RIDE].dwItemID;
@@ -668,8 +632,6 @@ void CMover::Serialize( CAr & ar, int nMethod )
 
 			ar >> m_kMadrigalGiftPoint.nPoint;
 
-// 			ar.Read( m_adjParamAry, sizeof( LONG ) * MAX_ADJPARAMARY );
-// 			ar.Read( m_chgParamAry, sizeof( LONG ) * MAX_ADJPARAMARY );
 		}
 		else	// NPC
 		{
@@ -678,10 +640,6 @@ void CMover::Serialize( CAr & ar, int nMethod )
 		#if defined (__WORLDSERVER) || defined(__CLIENT)
 			SetHairColor( m_dwHairColor );
 		#endif	// __WORLDSERVER	//__CLIENT
-// 			{
-// 				for( int i = 0; i < MAX_HUMAN_PARTS; i++ )
-// 					m_aEquipInfo[i].dwId	= NULL_ID;
-// 			}
 			u_char uSize;
 			ar >> uSize;
 			if( IsEquipableNPC() )

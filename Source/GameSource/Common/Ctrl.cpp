@@ -44,7 +44,6 @@ CCtrl::CCtrl()
 	m_lRespawn	= -1;
 	m_nRespawnType = 0;
 
-	//memset( m_nOldCenter, 0, sizeof(m_nOldCenter) );
 #endif	// __WORLDSERVER
 
 	m_pIAObjLink = NULL;
@@ -57,7 +56,6 @@ CCtrl::~CCtrl()
 	if( IsVirtual() )
 		return;
 
-	//RemoveItFromView();
 	
 #endif	// __WORLDSERVER
 
@@ -135,11 +133,6 @@ void CCtrl::RemoveItFromGlobalId()
 {
 	if( m_objid == NULL_ID )	
 	{
-// 		for( std::map<DWORD, CCtrl*>::iterator it = prj.m_objmap.m_map.begin(); it != prj.m_objmap.m_map.end(); ++it )
-// 		{
-// 			if( it->second == this )
-// 				return;
-// 		}
 
 		return;
 	}
@@ -178,46 +171,14 @@ BOOL CCtrl::ProcessDeleteRespawn()
 }
 
 //void CCtrl::RemoveItFromView( BOOL bRemoveall )
-//{
-//	if( !GetWorld() )	
-//		return;
 //
 //	FLWSUser* pUser;
-//	if( GetType() == OT_MOVER && ( (CMover*)this )->IsPlayer() )
-//	{
-//		std::map<DWORD, FLWSUser* >::iterator it = m_2pc.begin();
-//		while( it != m_2pc.end() )
-//		{
-//			pUser = it->second;
-//			if( pUser != this && pUser->PCRemoveKey( GetId() ) )
-//			{
 //				//		pUser->AddRemoveObj( GetId() );
-//			}
 //		
-//			++it;
-//		}
 //
-//		if( bRemoveall )
-//			m_2pc.clear();
-//	}
-//	else
-//	{
-//		std::map<DWORD, FLWSUser* >::iterator it = m_2pc.begin();
-//		while( it != m_2pc.end() )
-//		{
-//			pUser = it->second;
-//			if( pUser->NPCRemoveKey( GetId() ) )
-//			{
 //		//		pUser->AddRemoveObj( GetId() );
-//			}
-//			++it;
-//		}
 //
-//		if( bRemoveall )
-//			m_2pc.clear();
-//	}
 //
-//}
 
 BOOL CCtrl::IsNearPC( FLWSUser* pUser )
 {
@@ -233,22 +194,12 @@ BOOL CCtrl::IsNearPC( FLWSUser* pUser )
 }
 //
 //BOOL CCtrl::IsNearPC( OBJID objid )
-//{
-//	const float fRange		= 90.0f;		//@@@@@@@@@@@@@@@@@@@@@@@@@@@@
 //
 //	FLWSUser * pUser		= prj.Get
 //
-//	const D3DXVECTOR3 vDistant = GetPos() - pUser;
-//	D3DXVECTOR3 vDist = vDistant;
-//	vDist.y	= 0.0f;
-//	const float fDistSq = D3DXVec3LengthSq( &vDist );	
-//	if( fDistSq > fRange * fRange )	
-//		return FALSE;
-//	return TRUE;
 //
 //	//std::map<DWORD, FLWSUser* >::iterator it = m_2pc.find( objid );
 //	//return ( it != m_2pc.end() ) ;
-//}
 
 #endif	// __WORLDSERVER
 

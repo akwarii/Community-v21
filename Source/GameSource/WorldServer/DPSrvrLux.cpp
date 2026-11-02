@@ -180,7 +180,6 @@ void CDPSrvr::OnShipActMsg( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 		if( IsValidObj( pShip ) )
 		{
 			pShip->SendActMsg( (OBJMSG)dwMsg, nParam1, nParam2, 0 );
-			//			g_DPCoreClient.SendShipActMsg( pUser, dwMsg, nParam1, nParam2 );
 			g_xWSUserManager->AddShipActMsg( pUser, pShip, dwMsg, nParam1, nParam2 );
 		}
 	}

@@ -33,8 +33,6 @@ void CPartyQuestProcessor::Process()
 		if( pElem->nId == i )
 		{
 			CParty* pParty	= g_PartyMng.GetParty( pElem->idParty );
-//			if( !pGuild )
-//				continue;
 
 			PARTYQUESTPROP* pProp	= prj.GetPartyQuestProp( pElem->nId );
 			if( !pProp )
@@ -52,10 +50,6 @@ void CPartyQuestProcessor::Process()
 							CRect rect;
 							rect.SetRect( pProp->x1, pProp->y2, pProp->x2, pProp->y1 );
 
-//							if( pParty )
-//							{
-//								pParty->ReplaceLodestar( rect );
-//							}
 /*
 							CMover* pWormon	= prj.GetMover( pElem->objidWormon );
 							if( pWormon )
@@ -63,11 +57,6 @@ void CPartyQuestProcessor::Process()
 */
 							//CPoint		point;
 							//D3DXVECTOR3 vPos;
-							//point  = rect.CenterPoint();
-							//vPos.x = (float)( point.x );
-							//vPos.z = (float)( point.y );
-							//vPos.y = 100.0f;
-							//RemoveAllDynamicObj( pProp->dwWorldId, vPos, 500 );
 							RemoveAllDynamicObj( pProp );
 
 							RemovePartyQuest( pElem->nId );
@@ -80,17 +69,8 @@ void CPartyQuestProcessor::Process()
 							CRect rect;
 							rect.SetRect( pProp->x1, pProp->y2, pProp->x2, pProp->y1 );
 
-//							if( pParty )
-//							{
-//								pParty->ReplaceLodestar( rect );
-//							}
 							//CPoint		point;
 							//D3DXVECTOR3 vPos;
-							//point  = rect.CenterPoint();
-							//vPos.x = (float)( point.x );
-							//vPos.z = (float)( point.y );
-							//vPos.y = 100.0f;
-							//RemoveAllDynamicObj( pProp->dwWorldId, vPos, 500 );
 							RemoveAllDynamicObj( pProp );
 
 							RemovePartyQuest( pElem->nId );
@@ -157,10 +137,6 @@ void CPartyQuestProcessor::Process()
 
 							if( !bsurvivor  )
 							{
-//								if( pParty )
-//								{
-//									pParty->ReplaceLodestar( rect );
-//								}
 /*
 								CMover* pWormon	= prj.GetMover( pElem->objidWormon );
 								if( pWormon )
@@ -168,11 +144,6 @@ void CPartyQuestProcessor::Process()
 */
 								//CPoint		point;
 								//D3DXVECTOR3 vPos;
-								//point  = rect.CenterPoint();
-								//vPos.x = (float)( point.x );
-								//vPos.z = (float)( point.y );
-								//vPos.y = 100.0f;
-								//RemoveAllDynamicObj( pProp->dwWorldId, vPos, 500 );
 								RemoveAllDynamicObj( pProp );
 								
 								RemovePartyQuest( pElem->nId );
@@ -222,17 +193,8 @@ void CPartyQuestProcessor::Process()
 
 							if( !bexist )
 							{
-//								if( pParty )
-//								{
-//									pParty->ReplaceLodestar( rect );
-//								}
 								//CPoint		point;
 								//D3DXVECTOR3 vPos;
-								//point  = rect.CenterPoint();
-								//vPos.x = (float)( point.x );
-								//vPos.z = (float)( point.y );
-								//vPos.y = 100.0f;
-								//RemoveAllDynamicObj( pProp->dwWorldId, vPos, 500 );
 								RemoveAllDynamicObj( pProp );
 
 								RemovePartyQuest( pElem->nId );
@@ -395,7 +357,6 @@ PPARTYQUESTRECT CPartyQuestProcessor::GetPartyQuestRect( int nQuestId )
 			return &m_pRect[i];
 	}
 	return NULL;
-//	return &m_pRect[nQuestId];
 }
 
 

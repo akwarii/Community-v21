@@ -37,7 +37,6 @@ public:
 
 	DWORD	dwItemObjID;
 	
-//	std::vector< T_SERVER_INFO >	vecServerInfo;
 
 
 private:

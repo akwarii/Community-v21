@@ -782,14 +782,10 @@ void CSecretRoomContinent::SetContTender( FLWSUser* pUser, int nPenya )
 	
 	// Prepare to log
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "h";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "SECRETROOM";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "h" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "SECRETROOM" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
-	//aLogItem.ItemName = "SEED";
 	FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 	aLogItem.Gold = pUser->GetGold();
 
@@ -798,7 +794,6 @@ void CSecretRoomContinent::SetContTender( FLWSUser* pUser, int nPenya )
 	
 	if( nIndex == NULL_ID )
 	{
-//		if( pUser->GetGold() < nPenya )
 		if( pUser->CheckUserGold( nPenya, false ) == false )
 		{
 			pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTENOUGHPENYA );
@@ -823,7 +818,6 @@ void CSecretRoomContinent::SetContTender( FLWSUser* pUser, int nPenya )
 		if( m_vecSecretRoomTender[nIndex].nPenya < nPenya )
 		{
 			// If the held Penya is insufficient
-//			if( pUser->GetGold() < (nPenya - m_vecSecretRoomTender[nIndex].nPenya) )
 			if( pUser->CheckUserGold( nPenya - m_vecSecretRoomTender[nIndex].nPenya, false ) == false )
 			{
 				pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTENOUGHPENYA );
@@ -837,7 +831,6 @@ void CSecretRoomContinent::SetContTender( FLWSUser* pUser, int nPenya )
 				g_dpDBClient.SendSecretRoomUpdateToDB( m_nContinent, m_vecSecretRoomTender[nIndex], 'T' );
 				pUser->AddDefinedText( TID_GAME_SECRETROOM_TENDERCOMPLETE );
 				// Log
-				//aLogItem.RecvName = "SECRETROOM_ADD";
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "SECRETROOM_ADD" );
 				aLogItem.Gold2 = pUser->GetGold();
 				aLogItem.Gold_1 = m_vecSecretRoomTender[nIndex].nPenya - nPenya;
@@ -866,7 +859,6 @@ struct TenderCompare :	public binary_function< __SECRETROOM_TENDER, __SECRETROOM
 void CSecretRoomContinent::SortTenderGuild()
 {
 	// Sort by bid amount
-	//std::sort( m_vecSecretRoomTender.begin(), m_vecSecretRoomTender.end(), TenderCompare() );
 	
 	if( m_vecSecretRoomTender.size() < 2 )
 		return;
@@ -896,7 +888,6 @@ void CSecretRoomContinent::SetContTenderCancelReturn( FLWSUser* pUser )
 	int nPenya = m_vecSecretRoomTender[nIndex].nPenya;
 	nPenya	= (int)( nPenya - ( nPenya * static_cast<float>(CSecretRoomMng::GetInstance()->m_nCancelReturnRate/100.0f) ) );
 	
-//	if( (pUser->GetGold() + nPenya) < 0 )
 	if( pUser->CheckUserGold( nPenya, true ) == false )
 	{
 		pUser->AddDefinedText( TID_GAME_LACKSPACE );
@@ -905,14 +896,10 @@ void CSecretRoomContinent::SetContTenderCancelReturn( FLWSUser* pUser )
 
 	// Prepare to log
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "h";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "SECRETROOM_CANCEL";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "h" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "SECRETROOM_CANCEL" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
-	//aLogItem.ItemName = "SEED";
 	FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 	aLogItem.Gold = pUser->GetGold();
 
@@ -1234,9 +1221,6 @@ void CSecretRoomContinent::SetContCloseWait()
 	for( DWORD i=0; i<m_vecSecretRoomTender.size(); i++ )
 	{
 		// All monsters on the map are removed here.
-//		if( m_vecSecretRoomTender[i].nWarState == MONSTER_FAILED )
-//			continue;
-//		else
 			RemoveAllSecretRoomObj( m_vecSecretRoomTender[i].dwWorldId );
 
 		if( m_vecSecretRoomTender[i].nWarState == MONSTER_WIN )

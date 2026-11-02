@@ -28,9 +28,6 @@ INT APIENTRY RunDialog( LPCTSTR szNpc, LPCTSTR szKey, NPCDIALOG_INFO* pInfo )
 
 
 #ifdef _DEBUG
-	//char szBuffer[256] = { 0, };
-	//StringCchPrintfEx( szBuffer, sizeof( szBuffer ) /sizeof( szBuffer[0] ), NULL, NULL, 0, "RunDialog(%s, %s)\n", szNpc, szKey );
-	//OutputDebugString( szBuffer );
 #endif
 
 	if( szNpc == NULL || szKey == NULL || pInfo == NULL )
@@ -39,13 +36,7 @@ INT APIENTRY RunDialog( LPCTSTR szNpc, LPCTSTR szKey, NPCDIALOG_INFO* pInfo )
 	}
 
 	//CNpcScript obj;
-	//obj.m_pInfo = pInfo;
-	//obj.DoExec( szNpc, szKey );  //@@@@@@@@@@ Call the script I made here.
-	//obj.m_pInfo = NULL;
 	
-	//CNpcScript::GetInstance().m_pInfo = pInfo;
-	//CNpcScript::GetInstance().DoExec( szNpc, szKey );
-	//CNpcScript::GetInstance().m_pInfo = NULL;
 
 	GetNPCScriptInstance().m_pInfo		= pInfo;
 	GetNPCScriptInstance().DoExec( szNpc, szKey );
@@ -63,20 +54,13 @@ INT APIENTRY FindScriptKey( LPCTSTR szNpc, LPCTSTR szKey )
 	}
 
 	//CNpcScript obj;
-	//obj.m_pInfo = NULL;
-	//return obj.Find( szNpc, szKey );
-	//CNpcScript::GetInstance().m_pInfo = NULL;
-	//return CNpcScript::GetInstance().Find( szNpc, szKey );
 
-	//GetNPCScriptInstance().m_pInfo		= NULL;
 	return GetNPCScriptInstance().Find( szNpc, szKey );
 }
 
 void APIENTRY SetLanguage(INT nLanguage)
 {
 	//CNpcScript script;
-	//script.SetLang(nLanguage);
-	//CNpcScript::GetInstance().SetLang( nLanguage );
 
 	GetNPCScriptInstance().SetLang( nLanguage );
 }
@@ -89,7 +73,6 @@ BOOL APIENTRY InitWorldDialog()
 	if( InitDLL( "WorldDialog.txt" ) == FALSE )
 	{
 #ifndef _DEBUG
-//		MessageBox( NULL, "InitDLL return FALSE", "error", MB_OK );
 #else
 		OutputDebugString( "InitDLL(WorldDialog.txt) return FALSE" );
 #endif

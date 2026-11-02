@@ -59,7 +59,6 @@ BOOL CWndCredit::Process()
 		m_nTexCount++;
 		if( m_nTexCount >= MAX_SCREENSHOT )
 			m_nTexCount = 0;
-		//LoadScreenShot();
 	}
 
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_JAP )
@@ -231,7 +230,6 @@ HRESULT CWndCredit::InvalidateDeviceObjects()
 HRESULT CWndCredit::DeleteDeviceObjects()
 {
 	m_pFont->DeleteDeviceObjects();
-	//delete m_pFont;
 	SAFE_DELETE( m_pFont );
 
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_JAP )
@@ -251,9 +249,7 @@ HRESULT CWndCredit::DeleteDeviceObjects()
 }
 void CWndCredit::OnDraw( C2DRender* p2DRender ) 
 { 
-//	p2DRender->RenderTexture( CPoint( 4, 3 ), &m_texScreenShot );
 
-//	p2DRender->RenderTexture( CPoint( 4, 8 ), &m_aTexScreenShot[ m_nTexCount ] );
 	
 	CRect rect = GetClientRect();
 	p2DRender->RenderTextureEx( rect.TopLeft() + CPoint( 10, 12 ), rect.BottomRight() - CPoint( 17, 14 ), &m_aTexScreenShot[ m_nTexCount ], 255, 1.0f, 1.0f );
@@ -271,9 +267,7 @@ void CWndCredit::OnDraw( C2DRender* p2DRender )
 		CSize size = m_pFont->GetTextExtent( string );
 		int nCenter = ( rect.Width() / 2 ) - ( size.cx / 2 );
 		p2DRender->TextOut( nCenter + 0, m_nLine + i * 20, string, 0xffffffff );
-//		p2DRender->TextOut( nCenter + 1, m_nLine + i * 16, string, 0xffffffff );
 	}
-//	p2DRender->TextOut( m_ptWord.x, m_ptWord.y, m_strWord, 0xffffffff );
 	
 	p2DRender->SetFont( pOldFold );
 } 
@@ -312,8 +306,6 @@ void CWndCredit::OnInitialUpdate()
 			pChar[ nLength ] = 0;
 			TCHAR* prog = pChar;
 			m_strArray.RemoveAll();
-		//	while( ( *prog > 0 && *prog <= 0x20 ) && *prog ) 
-		//		prog++;
 			while( *prog != '\0' )
 			{
 				TCHAR szString[ 256 ];
@@ -348,7 +340,6 @@ void CWndCredit::OnInitialUpdate()
  		{
  			CString string;
  			string.Format( "shotCredit%02d.dds", i );
- 			//string = "shotCredit20.dds";
  			
  			m_aTexScreenShot[ i ].LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), string ), 0xffff00ff );
  			
@@ -361,7 +352,6 @@ void CWndCredit::OnInitialUpdate()
 		{
 			CString string;
 			string.Format( "shotCredit%02d.dds", i );
-			//string = "shotCredit20.dds";
 			
 			m_aTexScreenShot[ i ].LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), string ), 0xffff00ff );
 			
@@ -369,10 +359,7 @@ void CWndCredit::OnInitialUpdate()
 		}
 	}
 		
-	//LoadScreenShot();
 
-	//m_pFont->RestoreDeviceObjects();//>InvalidateDeviceObjects();
-	//m_mapFont.SetAt( _T( "Arial Black9"), pFont );
 	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -398,9 +385,6 @@ void CWndCredit::OnInitialUpdate()
 } 
 void CWndCredit::LoadScreenShot()
 {
-	//CString string;
-	//string.Format( "shotCredit%02d.dds", xRandom( 18 ) );
-	//m_texScreenShot.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, string ), 0xffff00ff );
 }
 // Calling this function for the first time opens the window.
 BOOL CWndCredit::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 

@@ -233,11 +233,7 @@ void CModelObject::RenderAttachModel(LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMAT
 			
 			vYPW.x += D3DXToRadian(-90.0f);
 			vYPW.y += D3DXToRadian(90.0f);
-			//vYPW.z += D3DXToRadian(90.0f);
 			D3DXMatrixRotationYawPitchRoll(&matRot,vYPW.y,vYPW.x,vYPW.z);
-			//D3DXMatrixRotationX( &matRot, vYPW.x );
-			//D3DXMatrixRotationY( &matRot, vYPW.y );
-			//D3DXMatrixRotationZ( &matRot, vYPW.z );
 
 			D3DXMATRIX matAttachModelWorld = matRot * matAttachModel * (*mWorld);
 			matAttachModelWorld._41 = vecAttachModel.x;
@@ -510,9 +506,6 @@ void	CModelObject::TakeOffParts( int nParts )
 			SAFE_DELETE(m_pPartsEffect2);
 			SAFE_DELETE(m_pPartsEffect1_Detail);
 			SAFE_DELETE(m_pPartsEffect2_Detail);
-			//m_pPartsEffect = m_pPartsEffect2 = NULL;
-			// m_pPartsEffect1_Detail = NULL;
-			// m_pPartsEffect2_Detail = NULL;
 		}
 	
 		Init( nIdx );
@@ -884,7 +877,6 @@ int CModelObject::LoadClonedElement( LPCTSTR szFileName )
 }
 #endif //__CLIENT
 
-// SetParent( PARTS_LWEAPON, BONE_RHAND );
 // Set the parent of the nParts object to nBoneIdx
 // Used when changing the parent.
 void	CModelObject::SetParent( int nParts, int nBoneIdx )
@@ -1072,15 +1064,10 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 		*/
 #else //__YENV
 		m_pd3dDevice->SetVertexShaderConstantF( 84, (float*)&mViewProjTranspose, 4 );
-//		m_pd3dDevice->SetVertexShaderConstantF( 88, (float*)&mWorldTranspose, 4 );
-//		m_pd3dDevice->SetVertexShaderConstantF( 88, (float*)&vEyePos,  1 );		// specular use
-//		m_pd3dDevice->SetVertexShaderConstantF( 89, (float*)&fSpecular, 1 );	// specular use
-//		m_pd3dDevice->SetVertexShaderConstantF( 90, (float*)&fLightCol, 1 );	// specular use
 		m_pd3dDevice->SetVertexShaderConstantF( 91, (float*)&vLightPos, 1 );
 		m_pd3dDevice->SetVertexShaderConstantF( 92, (float*)&vLight,   1 );
 		m_pd3dDevice->SetVertexShaderConstantF( 93, (float*)&s_fDiffuse, 1 );
 		m_pd3dDevice->SetVertexShaderConstantF( 94, (float*)&s_fAmbient, 1 );
-//		m_pd3dDevice->SetVertexShaderConstant( 95, &vConst, 1 );
 #endif //__YENV
 	}
 
@@ -1246,7 +1233,6 @@ void	CModelObject::RenderEffect( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX 
 {
 
 #ifdef _DEBUG
-//	RenderItemEffect_TEST( mWorld );		//Commented out because the feature is finished; code kept for testing
 #endif
 
 #ifdef __SFX_OPT
@@ -1534,9 +1520,7 @@ HRESULT CModelObject::DeleteDeviceObjects()
 				for( j = 0; j < pElem->m_pObject3D->GetMaxObject(); j ++ )
 					SAFE_RELEASE( pElem->m_ppd3d_VB3[j] );
 				pElem->m_pObject3D->SetLOD(0);
-	//				SAFE_DELETE_ARRAY( pElem->m_ppd3d_VB );	// Must not delete this here. Only delete device resources.
 			}
-//			pObject3D->DeleteDeviceObjects();
 		}
 	}
 
@@ -2145,8 +2129,6 @@ DWORD	CModelObject::GetSfxIDByAttr( int nAttr, int nLevel, DWORD ik3_kind, int n
 	
 	//gmpbigsun( 20120227 ) : log removed.
 	//If not found! write a log
-	//if( FALSE == bFind )
-	//	FLERROR_LOG( PROGRAM_NAME, _T( "nAttr%d, nLevel%d, ik3_kind%d" ), nAttr, nLevel, ik3_kind ) ;
 
 	return nSfx;
 }
@@ -2378,8 +2360,6 @@ void CModelObject::RenderItemEffect_TEST( const D3DXMATRIX* pmWorld )
 	D3DXMatrixMultiply( &m1, pmLocal, &m_mUpdateBone[ pElem->m_nParentIdx ] );
 
 //	D3DXMATRIX matRot;
-//	D3DXMatrixRotationY( &matRot, D3DXToRadian( 90 ) );
-//	m1 = m1 * matRot;
 
 	//Final matrix
 	D3DXMATRIX mRst;
@@ -2529,8 +2509,6 @@ void	CModelObject::GetForcePos( D3DXVECTOR3 *vOut, int nIdx, int nParts, const D
 	}
 		
 	
-//	if( m_pMotion )
-//		m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// Animate the skeleton first if there is one
 	
 	D3DXMatrixMultiply( &m1, pmLocal, &m_mUpdateBone[ pElem->m_nParentIdx ] );
 	if( nIdx == 0 )
@@ -2576,8 +2554,6 @@ void	CModelObject::GetForcePos( D3DXVECTOR3 *vOut, int nIdx, int nParts, const D
 	}
 		
 	
-//	if( m_pMotion )
-//		m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// Animate the skeleton first if there is one
 	
 	D3DXMatrixMultiply( &m1, &mLocal, &m_mUpdateBone[ pElem->m_nParentIdx ] );
 	if( nIdx == 0 )
@@ -2617,8 +2593,6 @@ void	CModelObject::GetHandPos( D3DXVECTOR3 *vOut, int nParts, const D3DXMATRIX &
 	}
 	
 	
-//	if( m_pMotion )
-//		m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );		// Animate the skeleton first if there is one
 	
 	// Multiply the matrix of the animated bone by LocalR/LH to get the final matrix.
 	D3DXMatrixMultiply( &m1, pmLocal, &m_mUpdateBone[ nParentIdx ] );

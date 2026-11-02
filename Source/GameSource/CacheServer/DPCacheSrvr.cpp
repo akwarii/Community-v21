@@ -77,33 +77,10 @@ void CDPCacheSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 		return;
 	}
 
-	//static int nCount = 0;
 	// 
-	//if (pPlayer->m_nReadCount>=30)
-	//{
-	//	FLERROR_LOG( PROGRAM_NAME, _T( "(Char:%s) PacketType : %x ReadCount:%d IP:%s, MsgSize:%d" ),  pPlayer->GetPlayer(), dw, pPlayer->m_nReadCount, pPlayer->GetAddr(), dwMsgSize ); 
-	//}
 
-	//if (pPlayer->m_nLastReadSec != current_sec)
-	//{
-	//	if (pPlayer->m_nReadCount>=30)
- //  		{
-	//		FLERROR_LOG( PROGRAM_NAME, _T( "(Char:%s) PacketType : %x ReadCount:%d IP:%s, MsgSize:%d" ),  pPlayer->GetPlayer(), dw, pPlayer->m_nReadCount, pPlayer->GetAddr(), dwMsgSize ); 
-	//		pPlayer->m_nPenalty++;	
-	//	}
-	//	if ( nCount > 2000 )
-	//		FLERROR_LOG( PROGRAM_NAME, _T( "Count (Char:%s) PacketType : %x ReadCount:%d IP:%s, MsgSize:%d" ),  pPlayer->GetPlayer(), dw, pPlayer->m_nReadCount, pPlayer->GetAddr(), dwMsgSize );
-	//	pPlayer->m_nLastReadSec  = current_sec; 
-	//	pPlayer->m_nReadCount=0;
-	//	nCount = 0;
 	//}	else
-	//{	pPlayer->m_nReadCount++;
-	//	nCount++;
-	//}
- //  	if	(pPlayer->m_nPenalty>=10)
-	//{	pPlayer->m_nPenalty =0;
 	////	DestroyPlayer( idFrom );
-	//}
 //	Due to a Japan connection error, disconnect users who send many packets after the ReadCount check
 
 	if( pfn ) {
@@ -167,7 +144,6 @@ void CDPCacheSrvr::OnAddConnection( CAr & ar, DPID dpid, LPBYTE /*lpBuf*/, u_lon
 		pPlayer->Join( ar );
 		CRTMessenger rtmessenger;
 		int nSize	= rtmessenger.Serialize( ar );
-		//FLERROR_LOG( PROGRAM_NAME, _T( "CRTMessenger.Serialize: %s(%d)" ), pPlayer->GetAddr(), nSize ); //"05"
 		if( nSize )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "CRTMessenger.Serialize: %s(%d)" ), pPlayer->GetAddr(), nSize ); 

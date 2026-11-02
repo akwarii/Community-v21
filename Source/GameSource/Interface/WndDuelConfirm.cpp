@@ -27,7 +27,6 @@ void CWndDuelConfirm::OnInitialUpdate()
 	
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
-	//	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	CString strTemp;
 
 	/*
@@ -166,7 +165,6 @@ BOOL CWndDuelConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						pWndBase->Destroy();
 				}
 				pWndBase	= g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX );
-//				pWndBase	= g_WndMng.GetWndBase( APP_BEAUTY_SHOP );	// sun: 8th hair shop changes and added plastic surgery feature.( < 8 )
 
 				if( pWndBase )
 				{
@@ -367,7 +365,6 @@ void CWndDuelResult::OnInitialUpdate()
 	
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
-	//	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	CString strTemp;
 
 	if( m_bDuelWin == FALSE )

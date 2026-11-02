@@ -211,7 +211,6 @@ CSfx* CreateSfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj,
 		pObj = new CSfxFixed();		// fixed is an effect
 		if( pObj && IsValidObj(pSrc) )
 			pObj->SetAngle( -pSrc->GetAngle() ); // Match the caster's direction.
-//\t\t\tpObj->SetAngle( 180.0f - pSrc->GetAngle() ); // Match the caster's direction.
 
 		break;
 	case XI_INDEX( 378, XI_SKILL_BIL_KNU_SONICHAND02 ):		// Adjusts the angle separately because the sfx direction changed
@@ -249,7 +248,6 @@ CSfx* CreateSfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj,
 	case XI_INDEX( 347, XI_SKILL_BLD_DOUBLESW_BLADEDANCE03 ):
 	case XI_INDEX( 318, XI_SKILL_KNT_TWO_POWERSWING02 ):
 
-//		vPosDest.y += 1.0f;
 		pObj = new CSfxFixed();		// fixed is an effect
 		if( pObj && IsValidObj(pSrc) )
 			pObj->SetAngle( 180.0f - pSrc->GetAngle() ); // Match the caster's direction.
@@ -453,7 +451,6 @@ CSfx* CreateSfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj,
 					CSfxShootWave *pSfxShootWave = (CSfxShootWave *)pObj;
 					pSfxShootWave->SetHitSfx( XI_INDEX( 230, XI_SKILL_MER_ONE_GUILOTIN02 ), idSrc, idDest, 2.0f );
 					pSfxShootWave->SetDir( TRUE );
-//					pSfxShoot->SetSndHit( SND_PC_SKILLM_FIREBOOMERANG2 );
 				}
 				break;
 			case XI_INDEX( 236, XI_SKILL_MAG_FIRE_FIRESTRIKE02 ):
@@ -807,8 +804,6 @@ CObj* CreateObj( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwObjType, DWORD dwObjIndex
 				|| pProp->dwAI == AII_PARTY_AGGRO_LEADER )
 			{
 				pMover->m_pActMover->m_fSpeed	/= 2.0F;
-//				if( pProp->dwClass == RANK_SUPER )
-//					pMover->m_pActMover->m_fSpeed	*= 1.5F;
 			}
 
 		}

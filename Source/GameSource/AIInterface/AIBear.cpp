@@ -123,15 +123,11 @@ BOOL CAIBear::MoveProcessIdle()
 
 BOOL CAIBear::StateIdle( const AIMSG & msg )
 {
-//	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	
 	BeginAIHandler( )
 		
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT ) 
-//		if( pMover->TryDelete_IntoIdleMode() == TRUE )
-//			return TRUE;
 
 ////		SendAIMsg( AIMSG_SETPROCESS, TRUE );
 		SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );	// The boss has no IDLE pattern. It goes straight into attacking.
@@ -155,7 +151,6 @@ BOOL CAIBear::StateIdle( const AIMSG & msg )
 		
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_EXIT )	
-//		SendAIMsg( AIMSG_SETPROCESS, FALSE );
 		
 	EndAIHandler( )
 			return TRUE;
@@ -164,8 +159,6 @@ BOOL CAIBear::StateIdle( const AIMSG & msg )
 BOOL	CAIBear::SelectTarget( void )
 {
 	CMover	*pMover = GetMover();
-//	CWorld	*pWorld = GetWorld();
-//	CModelObject *pModel = (CModelObject *)pMover->GetModel();
 
 	FLOAT fRadius = pMover->GetRadiusXZ();		// this's radius
 	FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
@@ -325,7 +318,6 @@ void CAIBear::SummonMonster( DWORD dwObjIndex, D3DXVECTOR3 vPos )
 BOOL CAIBear::MoveProcessRage()
 {
 	CMover	*pMover = GetMover();
-//	CWorld	*pWorld = GetWorld();
 	CModelObject *pModel = (CModelObject *)pMover->GetModel();
 
 	// Event message
@@ -438,7 +430,6 @@ BOOL CAIBear::MoveProcessRage()
 				vTarget = m_vTarget;
 			} else
 			{
-//				FLERROR_LOG( PROGRAM_NAME, _T( "No target" ) );
 				return FALSE;
 			}
 
@@ -446,7 +437,6 @@ BOOL CAIBear::MoveProcessRage()
 			fDistSq = D3DXVec3LengthSq( &vDist );		// Distance to the destination.
 			FLOAT fArrivalRange = fRadius;			// How close must it get? Default is the radius length.
 	
-//			int ppp = pMover->GetHitPointPercent();
 
 
 			if( fDistSq < fRadiusSq * 32.0f )		// If melee.
@@ -513,7 +503,6 @@ BOOL CAIBear::MoveProcessRage()
 BOOL CAIBear::StateRage( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	
 	BeginAIHandler( )
 		
@@ -652,7 +641,6 @@ BOOL CAIBear::StateRage( const AIMSG & msg )
 		
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_EXIT )	
-//		SendAIMsg( AIMSG_SETPROCESS, FALSE );
 	
 	EndAIHandler( )
 	return TRUE;

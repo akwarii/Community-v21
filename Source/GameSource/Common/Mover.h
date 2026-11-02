@@ -201,14 +201,7 @@ typedef	struct	_EQUIP_INFO
 
 /// Additional equipment info struct
 // typedef	struct	_EQUIP_INFO_ADD
-// {
-// 	BYTE				byItemResist;
-// 	int					nResistAbilityOption;
-// 	WORD				wRandomOptionOriginId;
-// 	int					nLevelDown;
 // 
-// 	DWORD				dwCombinedAddDamage;
-// 	WORD				wCombinedRandomOptionOriginID;
 // 
 // 	FLPiercingOption	kPiercingOption;
 // 	FLRandomOption		kRandomOption;
@@ -217,39 +210,17 @@ typedef	struct	_EQUIP_INFO
 // 	CTexture*			pTexture;
 // #endif	// __CLIENT
 // 	_EQUIP_INFO_ADD()
-// 	{
-// 		byItemResist					= SAI79::NO_PROP;
-// 		nResistAbilityOption			= 0;
-// 		wRandomOptionOriginId			= 0;
-// 		nLevelDown						= 0;
 // 
-// 		dwCombinedAddDamage				= 0;
-// 		wCombinedRandomOptionOriginID	= 0;
 // 
-// 		kPiercingOption.Clear();
-// 		kRandomOption.Clear();
 // 
 // #ifdef __CLIENT
-// 		pTexture	= NULL;
 // #endif	// __CLIENT
-// 	}
 // 
 // 	void	CopyItemOption( FLItemElem & kItemElem )
-// 	{
-// 		byItemResist					= kItemElem.GetItemResist();
-// 		nResistAbilityOption			= kItemElem.GetResistAbilityOption();
-// 		wRandomOptionOriginId			= kItemElem.GetRandomOptionOriginID();
-// 		nLevelDown						= kItemElem.GetLevelDown();
 // 
-// 		dwCombinedAddDamage				= kItemElem.GetCombinedAddDamage();
-// 		wCombinedRandomOptionOriginID	= kItemElem.GetCombinedRandomOptionOriginID();
 // 
-// 		kItemElem.GetPiercingOption( kPiercingOption );
-// 		kItemElem.GetRandomOption( kRandomOption );
-// 	}
 // 
 // 	void	Serialize( CAr & ar )
-// 	{
 // 		ar << byItemResist;
 // 		ar << nResistAbilityOption;
 // 		ar << wRandomOptionOriginId;
@@ -258,14 +229,8 @@ typedef	struct	_EQUIP_INFO
 // 		ar << dwCombinedAddDamage;
 // 		ar << wCombinedRandomOptionOriginID;
 // 
-// 		kPiercingOption.SerializePiercingOption( ar );
-// 		kPiercingOption.SerializeCombinedPiercingOption( ar );
-// 		kRandomOption.SerializeRandomOptionExtension( ar );
-// 		kRandomOption.SerializeCombinedRandomOptionExtension( ar );
-// 	}
 // 
 // 	void	Deserialize( CAr & ar )
-// 	{
 // 		ar >> byItemResist;
 // 		ar >> nResistAbilityOption;
 // 		ar >> wRandomOptionOriginId;
@@ -274,11 +239,6 @@ typedef	struct	_EQUIP_INFO
 // 		ar >> dwCombinedAddDamage;
 // 		ar >> wCombinedRandomOptionOriginID;
 // 
-// 		kPiercingOption.DeserializePiercingOption( ar );
-// 		kPiercingOption.DeserializeCombinedPiercingOption( ar );
-// 		kRandomOption.DeserializeRandomOptionExtension( ar );
-// 		kRandomOption.DeserializeCombinedRandomOptionExtension( ar );
-// 	}
 // 
 // }	EQUIP_INFO_ADD, *PEQUIP_INFO_ADD;
 
@@ -303,7 +263,6 @@ typedef struct tagQuest
 	BYTE		m_nState;
 	WORD		m_wTime;
 	WORD		m_wId;
-//	BYTE		m_nKillNPCNum[ 2 ];	// chipi_091015 - NPC Kill Quest count expansion( BYTE -> WORD )
 	WORD		m_nKillNPCNum[ MAX_QUEST_KILL_NPC_COUNT ];	// chipi_091015 - NPC Kill Quest count expansion( BYTE -> WORD )
 	BYTE		m_bPatrol   : 1;
 	BYTE		m_bDialog   : 1;
@@ -500,7 +459,6 @@ public:
 	enum			{ PLAYER, NPC };			/// CMover type
 
 public:
-	//DWORD			m_dwUpdateDestTick;
 
 	T_MOVE_CHECK_DATA	m_tMoveCheckData;
 
@@ -802,16 +760,10 @@ public:
 	CTimer          m_timerQuestLimitTime;		/// Quest time limit timer
 	DWORD	        m_dwPKTargetLimit;			/// PK pre-emptive attack restriction time
 	DWORD			m_dwTickCreated;			/// Creation time
-//	BOOL			m_bLastPK;					/// Did I last die to a player (including duels), or to something else..
-//	BOOL			m_bLastDuelParty;			/// Died in a party duel??
 	CTime			m_tGuildMember;				/// Guild leave time
-//	BOOL			m_bGuildCombat;				/// In guild battle??
 //	OBJID			m_idCollecter;				/// thisGathering owner of this..
-//	int				m_nResource;				/// Resource amount held. - used on the monster side..
-//	int				m_nCollectOwnCnt;			/// > 0 case: this belongs to m_idCollecter..
 	CSfxHitArray	m_sfxHitArray;				/// sfx hit info array
 	std::map< OBJID, std::queue< SFXHIT_INFO> >	m_mapSFXInfo;		/// Because of sfx hacking ....
-//	std::map< OBJID, int>					m_mapSFXCount;		/// sfx is fired ++
 	std::map< OBJID, std::queue< SFXHIT_COUNT > >	m_mapSFXCount;
 #endif	// __WORLDSERVER
 
@@ -995,7 +947,6 @@ public:
 	virtual	void	Serialize( CAr & ar, int nMethod ); // Serialize; packet contents exchanged between server and client, and client and server, over the network
 	virtual	CModel* LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwType, DWORD dwIndex );
 	virtual void	InitProp( BOOL bInitAI = TRUE );		// Initialize the object with the property contents
-//	virtual int		OnActCollecting();				// UserOnly used by User, so look in FLWSUser..
 	virtual int		SendDamage( DWORD dwAtkFlag, OBJID idAttacker, int nParam = 0, BOOL bTarget = TRUE ) { return m_pActMover->SendDamage( dwAtkFlag, idAttacker, nParam, bTarget );  }
 	virtual int		SendDamageForce( DWORD dwAtkFlag, OBJID idAttacker, int nParam = 0, BOOL bTarget = TRUE ) { return m_pActMover->SendDamageForce( dwAtkFlag, idAttacker, nParam, bTarget ); }	// Strong attack
 
@@ -1007,8 +958,6 @@ public:
 	//////////////////////////////////////////////////////////////////////////
 // #ifdef __WORLDSERVER
 // public:
-// 	void			CorrectErrorsSkillPoint();
-// 	int				GetUseSkillPoint() const;
 // #endif // __WORLDSERVER
 	//////////////////////////////////////////////////////////////////////////
 
@@ -1072,7 +1021,6 @@ public:
 	BOOL			IsEmptyDest()		{ return IsEmptyDestPos() && IsEmptyDestObj(); }
 	BOOL			IsRegionAttr( DWORD dwAttribite ) { return ( m_dwRegionAttr & dwAttribite ) == dwAttribite ? TRUE : FALSE; }
 	REGIONELEM*		UpdateRegionAttr();
-	//REGIONELEM*		UpdateRegion_ToIndun( const DWORD dwWorldID );
 	
 
 
@@ -1186,8 +1134,6 @@ public:
 	float			GetItemDropRateFactor( CMover* pAttacker );
 	float			GetPieceItemDropRateFactor( CMover* pAttacker );
 	BOOL			AddExperience( EXPINTEGER nExp, BOOL bFirstCall = TRUE, BOOL bMultiply = TRUE, BOOL bMonster = FALSE );	// bMultiply: apply commercial items? // bMonster: is it experience gained from killing a monster?
-//	BOOL			DecExperience( EXPINTEGER nExp, BOOL bExp2Clear, BOOL bLvDown );	// Reduces experience..
-//	BOOL			DecExperiencePercent( float fPercent, BOOL bExp2Clear, BOOL bLvDown  );	// Reduces experience by percent..
 	BOOL			AddFxp( int nFxp );
 	BOOL			SetFxp( int nFxp, int nFlightLv );
 
@@ -1343,7 +1289,6 @@ public:
 	CItem*			DropGold( DWORD dwGold, const D3DXVECTOR3& vPos, BOOL bPK = FALSE );
 
 	void			UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime = 0 );
-//	void			UpdateItemEx( unsigned char id, char cParam, __int64 iValue );		//sun: 11, awakening, blessing
 
 	CItem*			_DropItemNPC( DWORD dwItemType, DWORD dwID, int nDropNum, const D3DXVECTOR3 &vPos );
 	CItem*			DropItem( DWORD dwID, int nDropNum, const D3DXVECTOR3 &vPos, BOOL bPlayer = FALSE );
@@ -1397,14 +1342,11 @@ public:
 	void			CMD_SetMoveToPos( const D3DXVECTOR3 &vPos );
 	void			CMD_SetMoveToObj( OBJID idObj );
 	void			CMD_SetUseItem( CCtrl *pCtrl );
-//	void			CMD_SetCollect( CObj *pObj );
 	void			OnAfterUseItem( const PT_ITEM_SPEC pItemProp );
 	void			UnequipRide();		
 	void			EquipItem( FLItemElem *pItemElem, BOOL bEquip, int nPart );
 	BOOL			DoUseItemVirtual( DWORD dwItemId, BOOL bEffectSkip );
 
-//	int				GetCountApplyESScroll();
-//	bool			HasBuffESScroll();
 
 	void			DoPickupItemAround();
 	int				DoAttackMagic( CObj *pTargetObj, int nMagicPower,int idSfxHit = 0 );
@@ -1463,7 +1405,6 @@ public:
 	int				GetMovePattern() { return m_nMovePattern; }
 	int				GetMoveEvent() { return m_nMoveEvent; }
 	void			SetMovePattern( int nPattern );		// Set movement pattern.
-//	BOOL			DoCollect( CMover *pTarget );
 	CGuild*			GetGuild();
 	CGuildWar*		GetWar();
 	BOOL			IsSMMode( int nType ) { return ( m_dwSMTime[nType] > 0 ) ? TRUE : FALSE; }
@@ -1543,13 +1484,10 @@ public:
 	int				GetQueueCastingTime();
 
 	DWORD			DoUseSkill( const int nType, const int nIdx, const OBJID idFocusObj, const SKILLUSETYPE sutType, const BOOL bControl );
-//	float			SubDieDecExp( BOOL bTransfer = TRUE, DWORD dwDestParam = 0, BOOL bResurrection = FALSE  );	// Part that reduces experience on death..
 
 	void			SubAroundExp( CMover *pAttacker, float fRange );		// Distribute experience to users within fRange of this.
 	void			AddPartyMemberExperience( FLWSUser * pUser, EXPINTEGER nExp, int nFxp );
-//	void			GetDieDecExp( int nLevel, FLOAT& fRate, FLOAT& fDecExp, BOOL& bPxpClear, BOOL& bLvDown );
 
-//	void			GetDieDecExpRate( FLOAT& fDecExp, DWORD dwDestParam, BOOL bResurrection );
 
 	BOOL			CreateItem( FLItemBase* pItemBase, DWORD* pItemObjID = NULL, int* pQuantity = NULL, DWORD* pCount = NULL );
 	void			RemoveItem( DWORD dwItemObjID, int nNum );
@@ -1871,7 +1809,6 @@ inline int CMover::SendActMsg( OBJMSG dwMsg, int nParam1, int nParam2, int nPara
 inline int CMover::GetGold()
 {
 	int nGold = m_dwGold;
-//	nGold -= m_vtInfo.TradeGetGold();
 	if( nGold < 0 || nGold > INT_MAX )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Invalid. UserId:[%07d], Gold:[%d]" ), m_idPlayer, m_dwGold );
@@ -1893,16 +1830,13 @@ inline void CMover::SetGold( int nGold )
 
 inline void CMover::ClearCmd() 
 { 
-//	FLTRACE_LOG( PROGRAM_NAME, _T( "ClearCmd %d->0" ), m_oaCmd );
 	m_oaCmd = OBJACT_NONE; 
-//	memset( m_nCParam, 0xcd, sizeof(m_nCParam) );	// 0xcd??
 	memset( m_nCParam, 0, sizeof(m_nCParam) );
 }
 
 inline void CMover::ClearActParam() 
 { 
 	m_oaAct = OBJACT_NONE; 
-//	memset( m_nAParam, 0xcd, sizeof(m_nAParam) );	// 0xcd??
 	memset( m_nAParam, 0, sizeof(m_nAParam) );
 }
 

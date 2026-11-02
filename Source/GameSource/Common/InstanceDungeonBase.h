@@ -32,7 +32,6 @@ enum {	IDKIND_GENERAL = 0, IDKIND_COLOSSEUM	};
 //	NORMAL_LEVEL				= 0,
 //	HIGH_LEVEL, 
 //	__MAX_LEVEL__,
-//};//						};
 
 
 
@@ -130,21 +129,13 @@ struct FLCompleteAllWaitingState : public ITimeAlarmState
 //---------------------------------------------------------------------------------------------------------------------------------------------//
 
 #ifdef __WORLDSERVER
-//enum {		UNLIMIT_TIME = -1,	};
 const DWORD		UNLIMIT_TIME = static_cast< DWORD >( -1 );
 
 //struct MONSTER
-//{
-//	int				nStage;
-//	DWORD			dwMonsterId;
-//	BOOL			bRed;
 //	D3DXVECTOR3		vPos;
-//	DWORD			dwLimitTime;
-//};
 
 struct PAIR_MONSTER
 {
-	//int				nStage;
 	DWORD			dwFakeMonsterID;
 	DWORD			dwRealMonsterID;
 	DWORD			dw10000RealMonsterRate;
@@ -162,7 +153,6 @@ typedef					std::vector< PairMonsterVec >	PairMonsterVec2D;
 #endif // __WORLDSERVER
 
 
-//#include <boost/noncopyable.hpp>
 
 //Progress info
 struct INDUN_INFO //: boost::noncopyable
@@ -181,7 +171,6 @@ public:
 	typedef	std::vector< OBJID >	CalledMonsterVec;
 
 	ITimeAlarmState *		m_pState;
-	//BOOL					bNotEnter;		
 	BOOL					bCreateAndEntered;				//Detect whether someone entered the dungeon due to asynchronous teleport
 	BOOL					bCallRealMonster;
 	DWORD					dw10000AdditionalRealMonsterRate;
@@ -258,24 +247,13 @@ struct COOLTIME_INFO
 typedef std::vector<COOLTIME_INFO> VEC_CTINFO;
 
 //struct FLDungeonKey
-//{
-//	DWORD				dwDungeonID;
 //	E_DUNGUEN_LEVEL::E	eLevel;
-//};
 
 //
 //struct FLWorldID
-//{
-//	DWORD				dwWorldID;
-//	int					eDungeonLevel;
-//};
 //
 //
 //struct FLDungeonID
-//{
-//	DWORD				dwDungeonID;
-//	int					eDungeonLevel;
-//};
 typedef std::map<DWORD/*PlyaerID*/, VEC_CTINFO> MAP_CTINFO;					//DWORD -> FLDungeonID
 
 //////////////////////////////////////////////////////////////////////
@@ -368,7 +346,6 @@ public:
 				{}
 
 			//---- Colosseum
-			//typedef					std::vector< DWORD /*TimeLimitTick */>	TimeLimitVec;
 			typedef					FLVector_autoDelete< IDungeonReward * >	RewardVec;
 
 
@@ -526,7 +503,6 @@ public:
 private:
 	
 
-	//void	SetCertifyKey( ULONG uMultiKey = NULL_ID );
 	//BOOL	IsCertifying()	{ return m_uCertifyKey != NULL_ID; } 
 	int		GetType( DWORD dwWorldId );
 
@@ -538,29 +514,14 @@ private:
 //
 //
 //class FLReward_Item : public IDungeonReward
-//{
 //public:
-//	FLReward_Item( const DWORD dwItemID, const short nItemCount );
-//	virtual ~FLReward_Item();
 //
-//	virtual BOOL			Reward( INDUN_INFO & Info, FLWSUser & User );
-//	virtual void			PushSnapshotTail( CAr & ar );
 //private:
-//	const DWORD				m_dwItemID;
-//	const short				m_nItemCount;
-//};
 //
 //class FLReward_Gold : public IDungeonReward
-//{
 //public:
-//	FLReward_Gold( const int nGold );
-//	virtual ~FLReward_Gold();
 //
-//	virtual BOOL			Reward( INDUN_INFO & Info, FLWSUser & User );
-//	virtual void			PushSnapshotTail( CAr & ar );
 //private:
-//	const int				m_nGold;
-//};
 
 
 #endif // !defined(AFX_INSTANCEDUNGEONBASE_H__5F92E1D4_2A9F_4602_8D26_35E328B9C160__INCLUDED_)

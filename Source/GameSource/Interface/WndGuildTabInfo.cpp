@@ -111,7 +111,6 @@ void CWndGuildNotice::OnInitialUpdate()
 	}
 		
 /*	pNotice->EnableModeChange( FALSE );
-	//pNotice->AddWndStyle( WBS_NODRAWFRAME );
 	pNotice->SetTabStop( TRUE );
 	pNotice->SetString( "Notice" );
 	pNotice->SetFocus(); */
@@ -432,7 +431,6 @@ void CWndGuildTabInfo::UpdateData()
 		pWndText = GetDlgItem( WIDC_GUILDNUMBER );
 		
 		strText.Format( "%d / %d", pGuild->GetSize(), CGuildTable::GetInstance().GetMaxMemeber(pGuild->m_nLevel) );	
-//		strText.Format( "%d / %d", pGuild->GetSize(), prj.GetExpCompany(pGuild->m_nLevel-1)->nMaxMember );	
 		pWndText->SetTitle( strText );  // Guild members
 		pWndText = GetDlgItem( WIDC_GUILDEXPMERIT );
 		strText.Format( "%u", pGuild->m_dwContributionPxp );

@@ -28,7 +28,6 @@ void	CDPSrvr::OnReqBuyItemSoppingBasket( CAr & ar, DPID dpidCache, DPID dpidUser
 	if( IsValidObj( pUser ) == TRUE && pUser->IsDie() == FALSE )
 	{
 		T_PACKET_SHOPPING_BASKET tBasket = { 0 };
-		//mem_set( &tBasket, 0, sizeof( tBasket ) );
 		ar.Read( (void*)&tBasket, sizeof( T_PACKET_SHOPPING_BASKET ) );
 
 		int nResult = g_xItemShopping->BuyItemByBasket( pUser, &tBasket );
@@ -74,7 +73,6 @@ void	CDPSrvr::OnReqResetBind( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u
 	if( IsValidObj( pUser ) == TRUE && pUser->IsDie() == FALSE )
 	{
 		T_PACKET_RESET_BIND tResetBind = { 0 };
-		//mem_set( &tResetBind, 0, sizeof( tResetBind ) );
 		ar.Read( (void*)&tResetBind, sizeof( T_PACKET_RESET_BIND ) );
 
 		tResetBind.bResult = false;
@@ -106,7 +104,6 @@ void	CDPSrvr::OnReqItemMerge( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u
 	if( IsValidObj( pUser ) == TRUE && pUser->IsDie() == FALSE )
 	{
 		T_PACKET_ITEM_MERGE tItemMerge = { 0 };
-		//mem_set( &tItemMerge, 0, sizeof( tItemMerge ) );
 		ar.Read( (void*)&tItemMerge, sizeof( T_PACKET_ITEM_MERGE ) );
 
 		if( _GetContentState( CT_COSTUME_MIX ) == CS_VER1 )
@@ -315,7 +312,6 @@ void	CDPSrvr::OnReqUpgradeItemUltimateTrans( CAr & ar, DPID dpidCache, DPID dpid
 
 		kPacket.Deserialize( ar );
 
-		//g_pItemUpgradeManager->OnDoUpgradeItemGeneralEnchant( pUser, &kPacket );
 		FLSnapshotItemUpgradeUltimateTransResultAck kAckPacket;
 
 		FLItemElem* pMainItem		= pUser->m_Inventory.GetAtId( kPacket.dwMainItemObjID );
@@ -753,7 +749,6 @@ void	CDPSrvr::OnMadrigalGiftRewardItemRecvReq( CAr & /*ar*/, DPID dpidCache, DPI
 	}
 
 // 	FLPacketMadrigalGiftItemReceiveReq fromClient;
-// 	fromClient.Deserialize( ar );
 
 	g_pMadrigalGift->OnReqReceiveGiftItem( pUser );
 }

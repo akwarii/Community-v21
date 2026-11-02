@@ -4,23 +4,14 @@
 
 //template < class _SuffixPacket, class _PrefixStruct >
 //class FLPacketPrefix
-//{
 //private:
 //	virtual bool			BodySerialize( CAr & kAr ) const
-//	{
 //		kAr << m_Prefix;
-//		_SuffixPacket::BodySerialize( kAr );
-//	}
 //
-//	virtual bool			BodyDeserialize( CAr & kAr );
-//	{
 //		kAr >> m_Prefix;
-//		_SuffixPacket::BodyDeserialize( kAr );
-//	}
 //
 //public:
 //	_PrefixStruct			m_Prefix;
-//};
 
 
 
@@ -30,10 +21,6 @@ class FLPacketPrefix_PlayerID : public _SuffixPacket
 public:
 	FLPacketPrefix_PlayerID() : m_uPlayerID( NULL_PLAYER_ID )		{}
 	//FLPacketPrefix_PlayerID & operator = ( FLPacketPrefix_PlayerID & spacket )
-	//{
-	//	*this				= spacket;
-	//	return *this;
-	//}
 
 private:
 	virtual bool			BodySerialize( CAr & kAr ) const

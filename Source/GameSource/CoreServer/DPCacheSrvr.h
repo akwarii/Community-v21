@@ -44,11 +44,8 @@ public:
 	void	SendOneFriendState( CPlayer* pTo, u_long uidPlayer, DWORD dwState );
 	void	SendModifyMode( DWORD dwMode, BYTE f, u_long idFrom, CPlayer* pTo );
 // #ifdef __LAYER_1015
-// 	void	SendSummonPlayer( u_long idOperator, u_long uIdofMulti, DWORD dwWorldID, const D3DXVECTOR3 & vPos, CPlayer* pPlayer, int nLayer );
 // #else	// __LAYER_1015
-// 	void	SendSummonPlayer( u_long idOperator, u_long uIdofMulti, DWORD dwWorldID, const D3DXVECTOR3 & vPos, CPlayer* pPlayer );
 // #endif	// __LAYER_1015
-//	void	SendTeleportPlayer( u_long idOperator, CPlayer* pPlayer );
 	void	SendKillPlayer( CPlayer* pPlayer );
 	void	SendGetPlayerAddr( const CHAR* lpszPlayer, const CHAR* lpAddr, CPlayer* pOperator );
 	void	SendGetPlayerCount( u_short uCount, CPlayer* pOperator );
@@ -143,7 +140,6 @@ public:
 	void	SendWarEnd( u_long idWar, int nWptDecl, int nWptAcpt, int nType );
 	void	SendWarDead( u_long idWar, const char* lpszPlayer, BOOL bDecl, CPlayer* pPlayer );
 	void	SendQueryTruce( CPlayer* pPlayer );
-//	void	SendBuyingInfo( PBUYING_INFO2 pbi2, CPlayer* pPlayer );
 
 private:
 	void	OnAddVote( CAr & ar, DPID dpidCache, DPID dpidUser, u_long uBufSize );
@@ -153,7 +149,6 @@ private:
 	void	OnPartyChangeLeader( CAr & ar, DPID dpidCache, DPID dpidUser, u_long uBufSize );
 	void	OnSendTag( CAr & ar, DPID dpidCache, DPID dpidUser, u_long uBufSize );
 
-//	void	OnBuyingInfo( CAr & ar, DPID dpidCache, DPID dpidUser, u_long uBufSize );
 
 
 private:

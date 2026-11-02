@@ -183,7 +183,6 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						UINT SelectCount = pWndItemCtrl->GetSelectedCount();
 						if( SelectCount != 1)
 						{
-							//g_WndMng.PutString( "Equipped items cannot be put in", NULL, 0xffffff00 );
 							g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
 							
 						}

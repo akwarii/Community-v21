@@ -51,7 +51,6 @@ protected:
 	virtual bool			BodyDeserialize( CAr & kAr );
 
 public:
-	//DWORD					m_dwRemainRegistCount;
 	DWORD					m_dwDefaultRegistCount;
 	DWORD					m_dwExtendRegistCount;
 	DWORD					m_dwDefaultRegistCountMax;
@@ -75,7 +74,6 @@ protected:
 	virtual bool			BodyDeserialize( CAr & kAr );
 
 public:
-	//DWORD					m_dwInvenIndex;
 	DWORD					m_dwItemObjID;
 	int						m_nItemCost;
 	int						m_nItemCount;
@@ -105,10 +103,6 @@ protected:
 public:
 	E_RESULT				m_eResult;
 
-	//DWORD					m_dwDefaultRegistCount;
-	//DWORD					m_dwExtendRegistCount;
-	//DWORD					m_dwDefaultRegistCountMax;
-	//DWORD					m_dwExtendRegistCountMax;
 };
 
 struct FLSnapshot_RegistAck : public FLPacket_RegistAck
@@ -389,7 +383,6 @@ public:
 public:
 	DWORD					m_dwCountMax;
 	DWORD					m_dwPage;
-	//DWORD					m_dwPageMax;
 
 	mutable DWORD			m_dwCount;
 	mutable SaleInfoVec		m_vecSaleInfoList;

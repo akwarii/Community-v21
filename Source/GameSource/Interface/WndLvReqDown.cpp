@@ -113,7 +113,6 @@ BOOL CWndLvReqDown::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			// The function that requests processing from the server must be called
 			if(m_pItemElem)
 			{
-				//g_DPlay.SendRemoveItemLevelDown(m_pItemElem->m_dwObjId);
 
 				FLPacketItemUpgradeEquipLevelInitializeReq kPacket;
 

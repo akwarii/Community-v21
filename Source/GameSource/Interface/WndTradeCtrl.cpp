@@ -125,7 +125,6 @@ BOOL CWndTradeCtrl::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( pItemBase ) 
 		{
 //sun: 9th Succession system related Client
-//			PT_ITEM_SPEC pItemProp = pItemBase->GetProp();
 			FLItemElem* pItemElem = (FLItemElem*)pItemBase;
 			if( pItemElem->IsFlag( FLItemElem::expired ) )
 				return FALSE;

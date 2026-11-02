@@ -73,8 +73,6 @@ void FLDefinedsToString::load()
 			const FLCStyleReader::FLToken str	= FLCStyleReader::PopToken( it, it_end );
 			if( str.e != FLCStyleReader::NAME_VALUE )
 				continue;
-			//if( ::strcmp( str.s.c_str(), "define" ) != 0 )
-			//	continue;
 			const FLCStyleReader::FLToken value	= FLCStyleReader::GetToken( it, it_end );
 			if( value.e != FLCStyleReader::NUMBERIC_VALUE )
 				continue;
@@ -83,7 +81,6 @@ void FLDefinedsToString::load()
 			
 			if (!m_mapDefineds.insert(make_pair(str.s, std::stoul(value.s))).second)
 				FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATE DEFINE : (%s) (%s) ]" ), str.s.c_str(), value.s.c_str() );
-			//RELEASE_ASSERT(  );
 		}
 	}
 }

@@ -168,20 +168,15 @@ BOOL CWndAwakening::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 	PT_ITEM_SPEC pItemProp = pTempElem->GetProp();
 	if( pItemProp->IsWeaponParts() == FALSE && pItemProp->IsArmorParts() == FALSE )
-// 	int nRandomOptionKind	= g_xRandomOptionProperty->GetRandomOptionKind( pTempElem );
-// 	if( nRandomOptionKind  != CRandomOptionProperty::eAwakening )
 	{
 		// Not a suitable target.
-		//g_WndMng.PutString( prj.GetText( TID_GAME_INVALID_TARGET_ITEM ), NULL, prj.GetTextColor( TID_GAME_INVALID_TARGET_ITEM  ) );
 		g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_INVALID_TARGET_ITEM ) );
 		return FALSE;
 	}
 
 	if( pTempElem->IsSetRandomOptionExtension() == true )
-//	if( g_xRandomOptionProperty->GetRandomOptionSize( pTempElem->GetRandomOptItemId() ) > 0 )
 	{
 		// Item is already awakened.
-		//g_WndMng.PutString( prj.GetText( TID_GAME_AWAKE_OR_BLESSEDNESS01 ), NULL, prj.GetTextColor( TID_GAME_AWAKE_OR_BLESSEDNESS01  ) );
 		g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_AWAKE_OR_BLESSEDNESS01 ) );
 		return FALSE;
 	}
@@ -285,18 +280,6 @@ BOOL CWndSelectAwakeCase::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 		m_dwTargetObjId = m_iSerialNum = 0;
 		Destroy();
 	}
-// 	if( nID == WIDC_BUTTON1 )
-// 	{
-// 		g_DPlay.SendSelectedAwakeningValue( m_dwTargetObjId, m_iSerialNum, _AWAKE_OLD_VALUE );
-// 		g_WndMng.PutString( GETTEXT( TID_GAME_REGARDLESS_USE03 ) );	//Selected
-// 		Destroy();
-// 	}
-// 	else if( nID == WIDC_BUTTON2 )
-// 	{
-// 		g_DPlay.SendSelectedAwakeningValue( m_dwTargetObjId, m_iSerialNum, _AWAKE_NEW_VALUE );
-// 		g_WndMng.PutString( GETTEXT( TID_GAME_REGARDLESS_USE03 ) );	//Selected
-// 		Destroy();
-// 	}
 
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
 } 
@@ -348,8 +331,6 @@ void CWndSelectAwakeCase::OnDraw( C2DRender* p2DRender )
 	rect.right = LONG(( rect.left + (AWAKE_KEEP_TIME - m_dwDeltaTime) / 100 ) * 0.6f) ;		//Too much trouble, so just make the bar length the max seconds...
 	rect.bottom = rect.top + 20;
 
-//	if( m_pTexGuage )
-//		p2DRender->RenderFillRect( rect, 0xffff0000, m_pTexGuage->m_pTexture  );
 
 	m_pTheme->RenderGauge(p2DRender, &rect, 0xffffffff, m_pVertexBufferGauge, m_pTexGuage);
 

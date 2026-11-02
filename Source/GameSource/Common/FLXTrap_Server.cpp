@@ -34,12 +34,10 @@ FLXTrap_Server::FLXTrap_Server() : m_bActive( FALSE ), m_nMapLoadedCount( 0 ), m
 #endif
 	
 
-	//this->Start();
 }
 
 FLXTrap_Server::~FLXTrap_Server()
 {
-	//XTrap_S_FinalLoadModule();
 }
 
 
@@ -73,7 +71,6 @@ BOOL	FLXTrap_Server::Start()
 void FLXTrap_Server::SetActive( const BOOL bActive )
 {
 	::InterlockedExchange( ( long * )&m_bActive, bActive );
-	//m_bActive				= bActive;
 }
 
 
@@ -103,7 +100,6 @@ BOOL FLXTrap_Server::AllocSessionBuffer( /*CDPMng & DPMng, const DPID dpid,*/ FL
 	if( uRet != XTRAP_API_RETURN_OK )
 	{
 		FLERROR_LOG( PROGRAM_NAME, "[ ERROR(%u) ]", uRet );
-		//DPMng.DestroyPlayer( dpid );
 		return FALSE;
 	}
 
@@ -122,9 +118,6 @@ void FLXTrap_Server::UpdateCheckSession( CDPMng & DPMng, const DPID dpid, FLSess
 
 	char arrPacketData[ XTRAP_CS4_COMSIZE_PACKDATA ] = { 0 };
 	const unsigned int uRet		= XTrap_CS_Step1( o_Session.buffer, arrPacketData );
-//	BEFORESENDSOLE( ar, PACKETTYPE_XTRAP_COMMAND_REQUEST, dpid );
-//	ar.Write( arrPacketData, sizeof( arrPacketData ) );
-//	SEND( ar, &DPMng, DPID_SERVERPLAYER );
 
 	BEFORESEND( ar, PACKETTYPE_XTRAP_COMMAND_REQUEST );
 	ar.Write( arrPacketData, sizeof( arrPacketData ) );
@@ -181,22 +174,7 @@ BOOL FLXTrap_Server::SetAllowDelayCycle( const unsigned int uAllowDelayCycle )
 
 BOOL FLXTrap_Server::loadMapFile( const char * szMapFile )
 {
-	//const int nRet			= XTrap_S_InitLoadModule( ... );
-	//if( nRet != XTRAP_API_RETURN_OK )
-	//{
-	//	FLERROR_LOG( PROGRAM_NAME, "[ ERROR(%d) ]", nRet );
-	//	if( nRet & BW_XTRAP_NOTLOADED_DLL )
-	//	{
-	//		FLERROR_LOG( PROGRAM_NAME, "[ NOT LOADED XTrap4Server_LoadModule.dll ]" );
-	//	}
-	//	else if( nRet & BW_XTRAP_WISELOGIC_SUPPORT )
-	//	{
-	//		FLERROR_LOG( PROGRAM_NAME, "[ send supportteam@wiselogic.co.kr ]" );
-	//	}
-	//	return FALSE;
-	//}
 
-	//return true;
 
 	if( CSFILE_NUM <= m_nMapLoadedCount )
 	{
@@ -219,8 +197,6 @@ BOOL FLXTrap_Server::loadMapFile( const char * szMapFile )
 
 BOOL FLXTrap_Server::start()
 {
-//	if( loadMapFile( "adfsa.map" ) == false )
-//		return false;
 
 	unsigned int uRet		= XTrap_S_LoadDll();
 	if( uRet & BW_XTRAP_SYSTEM_ERROR ) 

@@ -201,7 +201,6 @@ const T_WORLD_POSITION*	CHARACTER::GetTeleportPos( const int nMMI_ID ) const
 ////////////////////////////////////////////////////////////////////////////////////
 DROPITEM* CDropItemGenerator::GetAt( int nIndex, BOOL /*bUniqueMode*/, float fProbability )
 {
-	//FLASSERT( nIndex < m_dwSize );
 	FLASSERT( nIndex < (int)GetSize() );
 
 	if( fProbability > 0.0f ) 
@@ -297,7 +296,6 @@ m_nMaxSequence( 0 )
 
 	m_nMoverPropSize = 0;
 	m_pPropMover = new MoverProp[MAX_PROPMOVER];
-	//	m_pPropMover = (MoverProp*)::VirtualAlloc( NULL, sizeof(MoverProp) * MAX_PROPMOVER, MEM_COMMIT, PAGE_READWRITE );
 #ifdef __CLIENT
 	m_fShopBuyRate = 1.0f;
 	m_fShopSellRate = 1.0f;
@@ -387,7 +385,6 @@ CProject::~CProject()
 	m_aPropQuest.RemoveAll();
 
 	SAFE_DELETE_ARRAY( m_pPropMover );
-	//	::VirtualFree( m_pPropMover, sizeof(MoverProp) * MAX_PROPMOVER, MEM_DECOMMIT );
 
 #ifdef __CLIENT
 	m_setBlockedUserID.clear();
@@ -577,7 +574,6 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		else if( scanner.Token == "propItem" )
 		{	
 			scanner.GetToken();	
-			//LoadPropItem( "propItem.txt", &m_aPropItem );
 			OnAfterLoadPropItem();
 		}
 		else if( scanner.Token == "character" )
@@ -711,7 +707,6 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 	GuildHouseMng->LoadScript();
 
-//	g_pItemUpgradeManager->Load();
 	g_xBarunaUpgradeNpc->LoadScript();
 	g_xItemExtract->LoadScript();
 	g_xItemMergeManager->LoadScript();
@@ -740,15 +735,11 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #ifdef __WORLDSERVER
 	LoadGuideMaxSeq();	//sun: 12, tutorial improvement
 
-//	CRainbowRaceMng::GetInstance()->LoadScript();	//sun: 13, Rainbow Race
 	CRainbowRaceMng::GetInstance()->Load();
 
 #endif	// __WORLDSERVER
-	//	OutputDropItem();
-	//	return FALSE;
 
 	//	CCoupleTestCase ctc;
-	//	CTestCaseMgr::Instance()->Test();
 
 	//sun: 13, couple system
 #ifdef __WORLDSERVER
@@ -769,7 +760,6 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #ifdef __CLIENT
 //gmpbigsun( 20120703 ) : when LoadMapInformationData is called, an anomaly occurs on the character model. Load it right before the final world entry
 //						  let's find out why later..
-//	m_MapInformationManager.LoadMapInformationData();
 #endif // __CLIENT
 #endif // __IMPROVE_MAP_SYSTEM
 
@@ -785,7 +775,6 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 			MONSTERDROPITEM_MNG().Load();
 			LEVELDROPITEM_MNG().Load();
-//			EVENTDROPITEM_MNG().Load();
 		}
 		break;
 	default:
@@ -1311,7 +1300,6 @@ BOOL CProject::LoadPropPartyQuest( LPCTSTR lpszFilename )
 	while( s.tok != FINISHED )
 	{
 		PARTYQUESTPROP prop;
-		//		ZeroMemory( &prop, sizeof(prop) );
 
 		s.GetToken();
 		while( s.Token[0] != '}' )
@@ -1336,7 +1324,6 @@ BOOL CProject::LoadPropPartyQuest( LPCTSTR lpszFilename )
 				while( s.Token[0] != '}' )
 				{
 					WORMON WorMon = { 0 };
-					//mem_set( &WorMon, 0, sizeof(WorMon) );
 					nErrCnt++;
 
 					WorMon.dwWormon = s.GetNumber();
@@ -2060,7 +2047,6 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				}
 				else if( script.Token == "SetEndCondPetExp" )
 				{
-					// SetEndCondPetExp( 100 );
 					script.GetToken();	// (
 					propQuest.m_nEndCondPetExp	= script.GetNumber();
 				}
@@ -2388,8 +2374,6 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				if( script.Token == "SetPatrolZoneName" )
 				{
 					script.GetToken(); // (
-					//int nNum = script.GetNumber();
-					//script.GetToken(); // ,
 					CString string = GetLangScript( script );
 					if( string.GetLength() < 64 )
 						FLStrcpy( propQuest.m_szPatrolZoneName, _countof( propQuest.m_szPatrolZoneName ), string );
@@ -2709,7 +2693,6 @@ BOOL CProject::LoadPropAddSkill( LPCTSTR lpszFileName )
 BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 {
 	CScript script;
-//	int		nBlock = 0;
 
 	if(script.Load(szFileName)==FALSE)
 		return FALSE;
@@ -2744,7 +2727,6 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 		script.GetToken(); // {
 		script.GetToken(); 
 
-		//while(*script.token != '}')
 		DWORD dwSubMonsterSequence = 0;
 		while( *script.token != '}' )
 		{
@@ -2952,12 +2934,10 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 				}
 				
 #ifdef __WORLDSERVER
-			//	if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )	// modified so that Drop items can be set from the script
 				{
 					pProp->m_DropItemGenerator.AddTail( di, pProp->szName );	// copy
 				}
 #endif
-//				di.dwNumber2 = 0;
 			}
 			else if( script.Token == "DropKind" )
 			{
@@ -3024,10 +3004,6 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 				}
 			}
 #endif //__WORLDSERVER			
-			//else 
-			//{
-			//	FLWARNING_LOG( PROGRAM_NAME, _T( "[ INVALID FUNCTION(%s) ]" ), script.Token );
-			//}
 
 			script.GetToken();
 		} 
@@ -3052,7 +3028,6 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 	while( script.tok != FINISHED)
 	{
 		lpCharacter = new CHARACTER;
-		//	lpCharacter->Clear();
 		// What is added to the map is lowercase. However, if the unique key string is added to the map as lowercase,
 		// the original itself gets damaged, and the list also becomes all lowercase when extracted, so the original is
 		// kept in m_szKey.
@@ -3189,7 +3164,6 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 
 				// sun: 8th hair shop related fixes and added plastic surgery feature.
 				if( ( g_xFlyffConfig->GetMainLanguage() != LANG_TWN && g_xFlyffConfig->GetMainLanguage() != LANG_HK ) || ( nMMI != MMI_BEAUTYSHOP && nMMI != MMI_BEAUTYSHOP_SKIN ) )
-					//				if( g_xFlyffConfig->GetMainLanguage() != LANG_TWN || nMMI != MMI_BEAUTYSHOP )		// sun: 8th hair shop related fixes and added plastic surgery feature.( < 8 )
 					lpCharacter->m_abMoverMenu[ nMMI ] = TRUE;
 			}
 			else if( script.Token == CString( "SetForceMenu" ) )
@@ -3472,7 +3446,6 @@ BOOL CProject::LoadExpTable( LPCTSTR lpszFileName )
 		}
 		else if( script.Token == _T( "attackStyle" ) )
 		{
-			//			ZeroMemory( m_aAttackStyle, sizeof( m_aAttackStyle ) );
 			script.GetToken(); // { 
 			dwVal = script.GetNumber();
 			while( *script.token != '}' )
@@ -3654,7 +3627,6 @@ ObjProp* CProject::GetProp( int nType, int nIndex )
 	switch( nType )
 	{
 	case OT_CTRL: return m_aPropCtrl.GetAt( nIndex ); 
-		//	case OT_ITEM: return m_aPropItem.GetAt( nIndex ); 
 	case OT_MOVER: return GetMoverProp( nIndex ); 
 	}
 	return NULL;
@@ -3664,8 +3636,6 @@ ObjProp* CProject::GetProp( int nType, int nIndex )
 void CProject::ProtectPropMover()
 {
 	// blocked for the backend system.
-	//	DWORD dwOld;
-	//	::VirtualProtect( m_pPropMover, sizeof(MoverProp) * MAX_PROPMOVER, PAGE_READONLY, &dwOld );
 }
 
 #ifdef __S1108_BACK_END_SYSTEM
@@ -3819,7 +3789,6 @@ BOOL CGiftboxMan::AddItem( DWORD dwGiftbox, DWORD dwItem, DWORD dwProbability, i
 	{
 		nIdx1	= m_vGiftBox.size();
 		GIFTBOX giftBox = { 0 };
-		//mem_set( &giftBox, 0, sizeof(giftBox) );
 		m_vGiftBox.push_back( giftBox );
 		m_mapIdx.insert( std::map<DWORD, int>::value_type( dwGiftbox, nIdx1 ) );
 	}
@@ -3902,10 +3871,6 @@ BOOL CGiftboxMan::Open( DWORD dwGiftbox, PGIFTBOXRESULT pGiftboxResult )
 	{
 		if( dwRand >= (DWORD)( low ) && dwRand < pBox->adwProbability[j] )
 		{
-			//			*pdwItem	= pBox->adwItem[j];
-			//			*pnNum	= pBox->anNum[j];
-			//			*pnFlag	= pBox->anFlag[j];
-			//			*pnSpan	= pBox->anSpan[j];
 			pGiftboxResult->dwItem	= pBox->adwItem[j];
 			pGiftboxResult->nNum	= pBox->anNum[j];
 			pGiftboxResult->nFlag	= pBox->anFlag[j];
@@ -4029,30 +3994,10 @@ BOOL CProject::LoadGiftbox( LPCTSTR lpszFileName )
 #endif	// __WORLDSERVER
 
 //CPackItem::CPackItem()
-//{
-//	m_nSize	= 0;
-//	mem_set( m_packitem, 0, sizeof(m_packitem) );
-//}
 //
 //CPackItem* CPackItem::GetInstance( void )
-//{
-//	static CPackItem sPackItem;
-//	return &sPackItem;
-//}
 //
 //BOOL CPackItem::AddItem( DWORD dwPackItem, DWORD dwItem, int nAbilityOption, int nNum )
-//{
-//	std::map<DWORD, int>::iterator i	= m_mapIdx.find( dwPackItem );
-//	int nIdx1	= 0;
-//	if( i != m_mapIdx.end() )
-//	{
-//		nIdx1	= i->second;
-//	}
-//	else
-//	{
-//		nIdx1	= m_nSize++;
-//		m_mapIdx.insert( std::map<DWORD, int>::value_type( dwPackItem, nIdx1 ) );
-//	}
 //
 //	//if( m_nSize >= MAX_PACKITEM )
 //	//{
@@ -4066,21 +4011,8 @@ BOOL CProject::LoadGiftbox( LPCTSTR lpszFileName )
 //	//	return FALSE;
 //	//}
 //
-//	m_packitem[nIdx1].dwPackItem	= dwPackItem;
-//	int nIdx2	= m_packitem[nIdx1].nSize++;
-//	m_packitem[nIdx1].adwItem[nIdx2]	= dwItem;
-//	m_packitem[nIdx1].anAbilityOption[nIdx2]	= nAbilityOption;
-//	m_packitem[nIdx1].anNum[nIdx2]	= nNum;
-//	return TRUE;
-//}
 //
 //PPACKITEMELEM CPackItem::Open( DWORD dwPackItem )
-//{
-//	std::map<DWORD, int>::iterator i		= m_mapIdx.find( dwPackItem );
-//	if( i != m_mapIdx.end() )
-//		return &m_packitem[i->second];	
-//	return NULL;
-//}
 //
 ////-----------------------------------
 
@@ -4115,7 +4047,6 @@ BOOL FLPackItemProp::AddItem( const DWORD dwPackItemID, const DWORD dwItemID, co
 		::ZeroMemory( pElem, sizeof( _T_ELEM ) );
 		if( m_mapPackItem.insert( PackItemMap::value_type( dwPackItemID, pElem ) ).second == false )
 		{
-			//VMessageBox( MB_OK, "[ FLPackItemPropProp::AddItem ][ fail - insert(%u) ]", dwPackItemID );
 			FLERROR_LOG( PROGRAM_NAME, "[ FLPackItemPropProp::AddItem ][ fail - insert(%u) ]", dwPackItemID );
 			SAFE_DELETE( pElem );
 			return FALSE;
@@ -4168,7 +4099,6 @@ BOOL CProject::LoadPackItem( LPCTSTR lpszFileName )
 				nNum	= s.GetNumber();
 
 				FLTRACE_LOG( PROGRAM_NAME, _T( "%d" ), dwPackItem );
-				//if( !CPackItem::GetInstance()->AddItem( dwPackItem, dwItem, nAbilityOption, nNum ) ) ->
 				if( PACK_ITEM_PROP().AddItem( dwPackItem, dwItem, nAbilityOption, nNum ) == FALSE )
 					return FALSE;
 
@@ -4358,7 +4288,6 @@ BOOL CProject::Load_GemAbility()
 	if( !s.Load( "Costume_GemAbility.txt" ) )
 		return FALSE;
 	
-//	int nMaxGemNum = 0;
 	s.GetToken();
 	while( s.tok != FINISHED )
 	{
@@ -4369,7 +4298,6 @@ BOOL CProject::Load_GemAbility()
 			GemAbilityKind.nAbility = CScript::GetDefineNum( s.Token );
 			
 			s.GetToken(); // {
-			//s.GetToken();
 			while( *s.token != '}' )
 			{
 				for( int i=0; i<4; i++ )
@@ -4562,7 +4490,6 @@ CSetItem* CSetItemFinder::GetSetItemByItemId( DWORD dwItemId )
 
 CRandomOptItemGen::CRandomOptItemGen()
 {
-//	int m_nSize		= 0;
 	memset( m_aRandomOptItem, 0, sizeof(m_aRandomOptItem) );
 	memset( m_anIndex, 0, sizeof(m_anIndex) );
 }
@@ -4630,8 +4557,6 @@ void CRandomOptItemGen::Arrange( void )
 	for( int i = nLevel; i <= MAX_MONSTER_LEVEL; i++ )
 		m_anIndex[i-1]	= nPrevious;
 
-	//for( int i = nLevel; i <= MAX_CHARACTER_LEVEL; i++ )
-	//	m_anIndex[i-1]	= nPrevious;
 }
 
 int CRandomOptItemGen::GenRandomOptItem( int nLevel, FLOAT fPenalty, PT_ITEM_SPEC pItemProp, DWORD dwClass )
@@ -4719,7 +4644,6 @@ void CProject::OnAfterLoadPropItem()
 				// let's remove it from the script...
 			case IK3_EVENTMAIN:
 			case IK3_BINDS:
-				//ptItemSpec->dwFlag |= IP_FLAG_BINDS;
 				ptItemSpec->nBindCondition = BIND_CONDITION_GET;
 				break;
 			}
@@ -4779,7 +4703,6 @@ BOOL CProject::LoadExcept( LPCTSTR lpszFilename )
 	{
 		int nLang	= atoi( s.token );
 		//	BEGIN110324	needs checking... -_-;;;
-		//		int nSubLang	= s.GetNumber();	//
 
 		s.GetToken();	// {
 		s.GetToken();	// itemProp & moverProp
@@ -4881,7 +4804,6 @@ BOOL CProject::LoadPropEnchant( LPCTSTR lpszFileName )
 		return FALSE;
 	}
 
-//	int nKind = 0;
 	scanner.GetToken();
 	while( scanner.tok != FINISHED )
 	{
@@ -5000,7 +4922,6 @@ BOOL CProject::LoadPropCtrl( LPCTSTR lpszFileName, CIndexArray<CtrlProp>*	apObjP
 		if( i <= 0 )
 			FLERROR_LOG( PROGRAM_NAME, _T( "While reading %s, ID %d appeared. Last read: %s" ), lpszFileName, i, szTemp );
 		scanner.GetToken();
-		//FLTRACE_LOG( PROGRAM_NAME, _T( "PropCtrl = %d, %s" ), i, scanner.token );
 		FLStrcpy( ctrlProp.szName, _countof( ctrlProp.szName ), scanner.token );
 		m_mapCtrl.insert( std::map<std::string, DWORD>::value_type( ctrlProp.szName, ctrlProp.dwID ) );
 		ctrlProp.dwCtrlKind1 = scanner.GetNumber();
@@ -5293,11 +5214,6 @@ int CProject::GetExpUpItem( FLItemElem* pItemElem, int nOption )
 		}
 	}
 
-	// 	if( nOption < 0 || nOption > 11 )	
-	// 	{
-	// 		FLERROR_LOG( PROGRAM_NAME, _T( "range_error. %d" ), nOption );
-	// 		return 0;
-	// 	}
 
 	switch( pItemProp->dwItemKind3 )
 	{
@@ -5431,13 +5347,10 @@ BOOL	CProject::LoadServerScript( const char* sFile )
 			DWORD	dwProbability	= s.GetNumber();
 			while( *s.token != '}' )
 			{
-				//				ptr1[nLevel][0]	= dwProbability;
 				ptr1[nLevel*MAX_PET_AVAIL_LEVEL]	= dwProbability;
 				for( BYTE i = 1; i < MAX_PET_AVAIL_LEVEL; i++ )
 				{
-					//					ptr1[nLevel][i]	= s.GetNumber();
 					ptr1[nLevel*MAX_PET_AVAIL_LEVEL+i]	= s.GetNumber();
-					//					if( ptr1[nLevel][i] > 0 )
 					if( ptr1[nLevel*MAX_PET_AVAIL_LEVEL+i] > 0 )
 						ptr2[nLevel]	= i;
 				}
@@ -5536,7 +5449,6 @@ void CProject::OutputDropItem( void )
 			// dropitem
 			{
 				int cbDropItem	= pMoverProp->m_DropItemGenerator.GetSize();
-//				int nNumber	= 0;
 				
 				for( int i = 0; i < cbDropItem; i++ )
 				{

@@ -31,7 +31,6 @@ CDPCacheSrvr::CDPCacheSrvr()
 {
 	ON_MSG( PACKETTYPE_JOIN, OnAddPlayer );
 	ON_MSG( PACKETTYPE_DESTROY_PLAYER, OnQueryRemovePlayer );
-//	ON_MSG( PACKETTYPE_ADDPARTYMEMBER, OnAddPartyMember );
 	ON_MSG( PACKETTYPE_REMOVEPARTYMEMBER, OnRemovePartyMember );
 	ON_MSG( PACKETTYPE_CHANGETROUP, OnPartyChangeTroup );
 	ON_MSG( PACKETTYPE_CHANPARTYNAME, OnPartyChangeName );
@@ -63,7 +62,6 @@ CDPCacheSrvr::CDPCacheSrvr()
 	ON_MSG( PACKETTYPE_PARTYCHANGELEADER, OnPartyChangeLeader );
 	ON_MSG( PACKETTYPE_SENDTAG, OnSendTag );
 	ON_MSG( PACKETTYPE_CHG_MASTER, OnChgMaster );
-//	ON_MSG( PACKETTYPE_BUYING_INFO, OnBuyingInfo );
 }
 
 CDPCacheSrvr::~CDPCacheSrvr()
@@ -236,7 +234,6 @@ void CDPCacheSrvr::SendWhisper( const CHAR* sPlayerFrom, const CHAR* sPlayerTo, 
 {
 	if( !pTo )
 		return;
-//	FLASSERT( pTo );
 
 	BEFORESENDSOLE( ar, PACKETTYPE_WHISPER, pTo->dpidUser );
 	ar.WriteString( sPlayerFrom );
@@ -251,7 +248,6 @@ void CDPCacheSrvr::SendSay( const CHAR* sPlayerFrom, const CHAR* sPlayerTo, u_lo
 {
 	if( !pTo )
 		return;
-//	FLASSERT( pTo );
 
 	BEFORESENDSOLE( ar, PACKETTYPE_SAY, pTo->dpidUser );
 	ar.WriteString( sPlayerFrom );
@@ -266,7 +262,6 @@ void CDPCacheSrvr::SendGMSay( const CHAR* sPlayerFrom, const CHAR* sPlayerTo, co
 {
 	if( !pTo )
 		return;
-//	FLASSERT( pTo );
 	
 	BEFORESENDSOLE( ar, PACKETTYPE_GMSAY, pTo->dpidUser );
 	ar.WriteString( sPlayerFrom );
@@ -465,7 +460,6 @@ void CDPCacheSrvr::SendModifyMode( DWORD dwMode, BYTE f, u_long idFrom, CPlayer*
 {
 	if( !pTo )
 		return;
-//	FLASSERT( pTo );
 
 	BEFORESENDSOLE( ar, PACKETTYPE_MODIFYMODE, pTo->dpidUser );
 	ar << dwMode << f << idFrom;
@@ -478,15 +472,8 @@ void CDPCacheSrvr::SendModifyMode( DWORD dwMode, BYTE f, u_long idFrom, CPlayer*
 // #else	// __LAYER_1015
 // void CDPCacheSrvr::SendSummonPlayer( u_long idOperator, u_long uIdofMulti, DWORD dwWorldID, const D3DXVECTOR3 & vPos, CPlayer* pPlayer )
 // #endif	// __LAYER_1015
-// {
-// 	FLASSERT( pPlayer );
 // 
-// 	if( pPlayer == NULL )
-// 	{
-// 		return;
-// 	}
 // 
-// 	BEFORESENDSOLE( ar, PACKETTYPE_SUMMONPLAYER, pPlayer->dpidUser );
 // 	ar << idOperator;
 // 	ar << dwWorldID;
 // 	ar << vPos;
@@ -495,16 +482,10 @@ void CDPCacheSrvr::SendModifyMode( DWORD dwMode, BYTE f, u_long idFrom, CPlayer*
 // #ifdef __LAYER_1015
 // 	ar << nLayer;
 // #endif	// __LAYER_1015
-// 	SEND( ar, this, pPlayer->dpidCache );
-// }
 
 // void CDPCacheSrvr::SendTeleportPlayer( u_long idOperator, CPlayer* pPlayer )
-// {
-// 	BEFORESENDSOLE( ar, PACKETTYPE_TELEPORTPLAYER, pPlayer->dpidUser );
 // 	ar << idOperator;
 // 	ar << pPlayer->dpidUser;
-// 	SEND( ar, this, pPlayer->dpidCache );
-// }
 
 void CDPCacheSrvr::SendKillPlayer( CPlayer* pPlayer )
 {
@@ -631,7 +612,6 @@ void CDPCacheSrvr::OnPartyChangeLeader( CAr & ar, DPID /*dpidCache*/, DPID dpidU
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
 	
 	CPlayer* pLeader = g_PlayerMng.GetPlayerBySerial( dpidUser );
-	//pChangeLeader = g_PlayerMng.GetPlayer( idChangeLeader );
 	
 	if( !pLeader )
 	{
@@ -679,8 +659,6 @@ void CDPCacheSrvr::OnPartyChangeLeader( CAr & ar, DPID /*dpidCache*/, DPID dpidU
 	{
 		if( pParty->m_dwModeTime[j] )
 		{
-// 			if( j == PARTY_PARSKILL_MODE)
-// 				continue;
 			pParty->m_dwModeTime[j] = 0;
 			g_dpCoreSrvr.SendSetPartyMode( pParty->m_uPartyId, j, FALSE );
 		}
@@ -691,7 +669,6 @@ void CDPCacheSrvr::OnPartyChangeLeader( CAr & ar, DPID /*dpidCache*/, DPID dpidU
 }
 
 // void CDPCacheSrvr::OnAddPartyMember( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_long /*uBufSize*/ )
-// {
 // 	u_long idLeader, _idMember;
 // // 	LONG nLeaderLevel, nMemberLevel, nLeaderJob, nMemberJob;
 // // 	DWORD dwLSex, dwMSex;
@@ -700,69 +677,19 @@ void CDPCacheSrvr::OnPartyChangeLeader( CAr & ar, DPID /*dpidCache*/, DPID dpidU
 // 	CPlayer* pLeader;
 // 	CPlayer* pMember;
 // 
-// 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
 // 	
-// 	pLeader	= g_PlayerMng.GetPlayer( idLeader );
-// 	pMember = g_PlayerMng.GetPlayerBySerial( dpidUser );
 // 
-// 	if( !pLeader || !pMember )
-// 		return;
 // 
-// 	CMclAutoLock	Lock1( g_PartyMng.m_AddRemoveLock );
 // 
-// 	CParty* pParty	= g_PartyMng.GetParty( pMember->m_uPartyId );	// member's party
-// 	if( pParty && pParty->IsMember( pMember->uKey ) )
-// 	{
-// 		SendErrorParty( ERROR_DIFFRENTPARTY, pLeader );
-// 		return;
-// 	}
 // 
-// 	pMember->m_uPartyId	= 0;
-// 	pParty	= g_PartyMng.GetParty( pLeader->m_uPartyId );	// leader's party
-// 	if( pParty && pParty->IsMember( pLeader->uKey ) )	// add
-// 	{
-// 		if( FALSE == pParty->IsLeader( pLeader->uKey ) )	// is not leader
-// 		{
-// 			SendErrorParty( ERROR_NOLEADER, pLeader );
-// 			return;
-// 		}
-// 		if( pParty->m_nSizeofMember >= MAX_PTMEMBER_SIZE )
-// 		{
-// 			SendErrorParty( ERROR_FULLPARTY, pLeader );
-// 			return;
-// 		}
-// 		if( pParty->m_idDuelParty > 0 )
-// 		{
-// 			return;
-// 		}
 // 
-// 		if( FALSE == pParty->NewMember( pMember->uKey ) )
-// 		{
 // 			// error
-// 		}
 // 		else	// ok
-// 		{
-// 			pMember->m_uPartyId		= pParty->m_uPartyId;
-// 			g_dpCoreSrvr.SendAddPartyMember( pParty->m_uPartyId, pLeader->uKey, pMember->uKey );
 // // 			// __PARSKILL1001 090917 mirchang - Party Skill item modification
 // // 			g_dpCoreSrvr.SendSetPartyMode( pParty->m_uPartyId, PARTY_PARSKILL_MODE, FALSE );
-// 		}
-// 	}
 // 	else	// new
-// 	{
 // 		u_long uPartyId		=
-// 			g_PartyMng.NewParty( pLeader->uKey, pMember->uKey );
-// 		if( uPartyId != 0 )
-// 		{
-// 			pLeader->m_uPartyId		= pMember->m_uPartyId	= uPartyId;
-// 			g_dpCoreSrvr.SendAddPartyMember( uPartyId, pLeader->uKey, pMember->uKey );
-// 		}
-// 		else
-// 		{
 // //			error
-// 		}
-// 	}
-// }
 
 void CDPCacheSrvr::OnRemovePartyMember( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUser*/, u_long /*uBufSize*/ )
 {
@@ -774,7 +701,6 @@ void CDPCacheSrvr::OnRemovePartyMember( CAr & ar, DPID /*dpidCache*/, DPID /*dpi
 
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
 
-	//pLeader	= g_PlayerMng.GetPlayerBySerial( dpidUser );
 	pLeader	= g_PlayerMng.GetPlayer( _idLeader );
 	pMember = g_PlayerMng.GetPlayer( idMember );
 
@@ -834,8 +760,6 @@ void CDPCacheSrvr::OnRemovePartyMember( CAr & ar, DPID /*dpidCache*/, DPID /*dpi
 				{
 					if( pParty->m_dwModeTime[j] )
 					{
-// 						if( j == PARTY_PARSKILL_MODE)
-// 							continue;
 						pParty->m_dwModeTime[j] = 0;
 						g_dpCoreSrvr.SendSetPartyMode( pParty->m_uPartyId, j, FALSE );
 					}
@@ -844,8 +768,6 @@ void CDPCacheSrvr::OnRemovePartyMember( CAr & ar, DPID /*dpidCache*/, DPID /*dpi
 				g_dpCoreSrvr.SendChangeLeader( pParty->m_uPartyId, idChangeLeader );
 			}
 // 			// 090917 mirchang - Party Skill item modification
-// 			if( pParty->m_nModeTime[PARTY_PARSKILL_MODE] )
-// 				g_dpCoreSrvr.SendSetPartyMode( pParty->m_uPartyId, PARTY_PARSKILL_MODE, FALSE );
 		}
 	}
 	else
@@ -1034,7 +956,6 @@ void CDPCacheSrvr::OnPartyChangeTroup( CAr & ar, DPID /*dpidCache*/, DPID dpidUs
 				FLStrcpy( pParty->m_sParty, _countof( pParty->m_sParty ), lpszPlayer );
 				pParty->SetKind( PARTY_KIND_EXTEND );
 				g_dpCoreSrvr.SendPartyChangeTroup( pParty->m_uPartyId, pParty->m_sParty );
-//				g_dpCoreSrvr.SendSetPartyMode( pParty->m_uPartyId, PARTY_PARSKILL_MODE, FALSE );
 			}
 			else
 			{
@@ -1042,7 +963,6 @@ void CDPCacheSrvr::OnPartyChangeTroup( CAr & ar, DPID /*dpidCache*/, DPID dpidUs
 				{
 					pParty->SetKind( PARTY_KIND_EXTEND );
 					g_dpCoreSrvr.SendPartyChangeTroup( pParty->m_uPartyId, pParty->m_sParty );						
-//					g_dpCoreSrvr.SendSetPartyMode( pParty->m_uPartyId, PARTY_PARSKILL_MODE, FALSE );
 					
 					if( lpszPlayer != NULL )
 						g_PartyMng.RemovePartyName( pPlayer->uKey, lpszPlayer );
@@ -1200,7 +1120,6 @@ void CDPCacheSrvr::OnAddGuildMember( CAr & ar, DPID /*dpidCache*/, DPID dpidUser
 	}
 	pPlayer->m_idGuild	= 0;
 //	3
-//	if( pGuild->GetSize() >= MAX_GM_SIZE )
 	if( pGuild->GetSize() >= pGuild->GetMaxMemberSize() )
 	{
 		// is full
@@ -1329,7 +1248,6 @@ void CDPCacheSrvr::OnGuildMemberLv( CAr & ar, DPID /*dpidCache*/, DPID dpidUser,
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
 
 	CPlayer* pMaster	= g_PlayerMng.GetPlayerBySerial( dpidUser );
-	//CPlayer* pPlayer	= g_PlayerMng.GetPlayer( idPlayer );
 
 	if( !pMaster )
 		return;
@@ -1459,7 +1377,6 @@ void CDPCacheSrvr::OnGuildSetName( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, 
 		CString str1, str2;
 		str1 = pGuild->m_szGuild;
 		str2	= "";
-//		str2 = pPlayer->lpszPlayer;
 		if( str1 == str2 )
 		{
 			if( g_GuildMng.SetName( pGuild, szName ) )
@@ -1528,7 +1445,6 @@ void CDPCacheSrvr::OnGuildClass( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
 	
 	CPlayer* pMaster	= g_PlayerMng.GetPlayerBySerial( dpidUser );
-//	CPlayer* pPlayer	= g_PlayerMng.GetPlayer( idPlayer );
 	
 	if( !pMaster )
 		return;
@@ -1672,7 +1588,6 @@ void CDPCacheSrvr::OnGuildNickName( CAr & ar, DPID /*dpidCache*/, DPID dpidUser,
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
 	
 	CPlayer* pMaster = g_PlayerMng.GetPlayerBySerial( dpidUser );	
-//	CPlayer* pPlayer	= g_PlayerMng.GetPlayer( idPlayer );
 	
 	if( !pMaster )
 		return;
@@ -1703,13 +1618,11 @@ void CDPCacheSrvr::OnGuildNickName( CAr & ar, DPID /*dpidCache*/, DPID dpidUser,
 
 	if( pGuild->IsMaster( pMaster->uKey ) )
 	{
-//		int nLength = GetStrLen( strNickName );
 		int nLen	= lstrlen( strNickName );
 
 		if( nLen < 2 || nLen > 12 )
 		{
 			SendDefinedText( TID_DIAG_0011_01, pMaster->dpidCache, pMaster->dpidUser, "" );
-			//				g_WndMng.OpenMessageBox( _T( "Enter a name of at least 1 and at most 6 Korean characters." ) );
 			return;
 		}
 		
@@ -2540,11 +2453,6 @@ void CDPCacheSrvr::SendUpdateGuildRank()
 }
 
 // void CDPCacheSrvr::SendBuyingInfo( PBUYING_INFO2 pbi2, CPlayer* pPlayer )
-// {
-// 	BEFORESENDSOLE( ar, PACKETTYPE_BUYING_INFO, pPlayer->dpidUser );
-// 	ar.Write( (void*)pbi2, sizeof(BUYING_INFO2) );
-// 	SEND( ar, this, pPlayer->dpidCache );
-// }
 
 void CDPCacheSrvr::SendSetPlayerName( u_long idPlayer, const char* lpszPlayer )
 {
@@ -2612,10 +2520,6 @@ void	CDPCacheSrvr::SendPacket( DWORD dwDPIDUser, DWORD dwDPIDCache, const FLPack
 }
 
 // void	CDPCacheSrvr::OnBuyingInfo( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUser*/, u_long /*uBufSize*/ )
-// {
 // 	BUYING_INFO2 bi2;
-// 	ar.Read( (void*)&bi2, sizeof(BUYING_INFO2) );
-// 	g_dpDatabaseClient.SendBuyingInfo( &bi2 );
-// }
 
 CDPCacheSrvr	g_DPCacheSrvr;

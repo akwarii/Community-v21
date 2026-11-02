@@ -33,7 +33,6 @@ void CWndLordState::OnDraw( C2DRender* p2DRender )
 { 
 	CCElection* pElection	= static_cast<CCElection*>( CCLord::Instance()->GetElection() );
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
-	//CString		strClass, strName;
 	LPWNDCTRL	pCustom = NULL;
 	DWORD	dwColor;
 
@@ -159,7 +158,6 @@ BOOL CWndLordState::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				m_pWndPledge = new CWndLordPledge(pWndListBox->GetCurSel() + 1);
 				m_pWndPledge->Initialize(this);
 				m_nSelect = pWndListBox->GetCurSel() + 1;
-				//m_pWndPledge->SetRanker(pWndListBox->GetCurSel() + 1);
 			}
 			break;
 
@@ -278,8 +276,6 @@ BOOL CWndLordPledge::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			if(!m_bIsFirst) 
 			{
-				//if(g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_MOD_PLEGDE), MB_OKCANCEL, this) == MB_OK)
-				//g_DPlay.SendElectionSetPledge(pWndEdit->GetString());
 				SAFE_DELETE(m_pWndConfirm);
 				m_pWndConfirm = new CWndLordConfirm(pWndEdit->GetString());
 				m_pWndConfirm->Initialize();
@@ -583,7 +579,6 @@ BOOL CWndLordVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 			}
 			// No candidate matches the name
-			// g_WndMng.OpenMessageBox(prj.GetText(TID_GAME_NO_CANDIDATE));
 			break;
 	};
 	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 

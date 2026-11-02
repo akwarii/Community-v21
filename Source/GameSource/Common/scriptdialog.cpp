@@ -107,7 +107,6 @@ BOOL CScriptDialog::InterpretScript( CScript& smc )
 			lpScript->m_pScript = pScript;
 			_tcscpy( lpScript->m_szKey, szSubKey );
 			
-//			lpScript->m_bHidden = FALSE;
 			m_scriptAry.Add( lpScript );
 			if( smc.IsCompilerMode() )
 			{
@@ -171,8 +170,6 @@ BOOL CScriptDialog::LoadScript(LPCTSTR lpszFileName)
 		/* Find the rest of the .c files */
 		while( _findnext( hFile, &c_file ) == 0 )
 		{
-			//strcpy( name, dir );
-			//strcat( name, c_file.name );
 			if( !(c_file.attrib & _A_SUBDIR ) )
 			{
 				string.Format( "%s%s", dir, c_file.name );

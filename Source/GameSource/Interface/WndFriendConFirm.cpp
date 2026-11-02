@@ -28,10 +28,8 @@ void CWndFriendConFirm::OnDraw( C2DRender* p2DRender )
 { 
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
-	//	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	CString strTemp;
 	strTemp.Format(_T( prj.GetText(TID_DIAG_0071) ),m_szLeaderName); // Change this to change the message
-//	strTemp.Format(_T("%s has sent a friend request. Accept?"),m_szLeaderName); // Change this to change the message
 	pWndText->SetString( strTemp );
 } 
 void CWndFriendConFirm::OnInitialUpdate() 
@@ -183,7 +181,6 @@ BOOL CWndAddFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				else
 				{
 					g_DPlay.SendAddFriendNameReqest( szAddName );
-					//g_WndMng.PutString( "Messenger add request in progress. Please wait a moment", NULL, 0xffff0000 );
 					CString str;
 					str.Format( prj.GetText(TID_GAME_MSGINVATE), szAddName );
 					g_WndMng.PutString( str, NULL, prj.GetTextColor(TID_GAME_MSGINVATE) );
@@ -194,23 +191,19 @@ BOOL CWndAddFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 				pWndEdit->SetString("");
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0056) ) );
-//				g_WndMng.OpenMessageBox( "You cannot add yourself. Please enter again." );
 			}			
 		}
 		else
 		{
 			pWndEdit->SetString("");
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0057) ) );
-//			g_WndMng.OpenMessageBox( "The name is too long. Please enter again." );
 		}
 		// Add accept handling here
-//		g_DPlay.SendAddFriend( m_uLeader, m_nLeaderSex );
 	}
 	else 
 	if( nID == WIDC_CANCEL )
 	{
 		// Add reject handling here
-//		g_DPlay.SendFriendCancel( m_uLeader, m_uMember );
 		Destroy( );
 	}
 

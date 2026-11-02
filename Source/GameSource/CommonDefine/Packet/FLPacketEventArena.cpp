@@ -7,7 +7,6 @@
 
 FLEventArenaTeamStream::FLEventArenaTeamStream()
 {
-	//::mem_set( &tTeamInfo, 0, sizeof( tTeamInfo ) );
 }
 
 bool	FLEventArenaTeamStream::Serialize( CAr& kAr )	const

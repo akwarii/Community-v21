@@ -31,14 +31,11 @@ public:
 
 	void	SendJoin( CPlayer* pPlayer );
 
-//	void	SendBuyingInfo( PBUYING_INFO2 pbi2, CPlayer* pPlayer );
 
 	USES_PFNENTRIES( CDPClient, ( CAr & ar, DPID dpidUser, LPVOID lpBuffer, u_long uBufSize ) ) ;
 
 	// Handlers
-//	void	OnControl( CAr & ar, DPID dpidUser, LPVOID lpBuffer, u_long uBufSize );
 	void	OnReplace( CAr & ar, DPID dpidUser, LPVOID lpBuffer, u_long uBufSize);
-//	void	OnDestroyPlayer( CAr & ar, DPID dpidUser, LPVOID lpBuffer, u_long uBufSize);
 	void	OnQueryDestroyPlayer( CAr & ar, DPID dpidUser, LPVOID lpBuffer, u_long uBufSize);
 };
 

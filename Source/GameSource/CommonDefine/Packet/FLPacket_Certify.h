@@ -89,7 +89,6 @@ public:
 
 
 //class FLSnapshot_LoginAck : public FLPacket
-//{
 //public:
 //	FLSnapshot_LoginAck() : FLPacket( SNAPSHOTTYPE_JOIN ), m_eResult( E_LOGIN_FAILURE ) {}
 //
@@ -99,6 +98,5 @@ public:
 //
 //public:
 //	E_LOGIN_RESULT			m_eResult;
-//};
 
 #pragma pack(pop)

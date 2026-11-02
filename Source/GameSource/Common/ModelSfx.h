@@ -36,8 +36,6 @@ public:
 	D3DXVECTOR3		m_vScale; // Object size
 	CModel*         m_pModel;
 	BOOL            m_bDelete;
-	//DWORD           m_dwIndex;
-	//DWORD           m_dwType;
 
 	CSfxObj();
 	~CSfxObj();
@@ -138,13 +136,11 @@ class CModelSfx : public CModel
 public:
 	list<CSfxObj*> m_listSfx;
 	//list<CSfxObj*> m_listParticle;
-	//int m_nNumParticle;
 
 	int LoadModel( LPCTSTR szFileName );
 	void AddSfxObj( CSfxObj* pSfxObj );
 	CModelSfx();
 	~CModelSfx();
-	//void GenerateParticle( D3DXVECTOR3* pvPos ) ;
 	virtual void FrameMove(D3DXVECTOR3 *pvSndPos = NULL );
 #ifdef __CLIENT
 	virtual BOOL Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmWorld = NULL );

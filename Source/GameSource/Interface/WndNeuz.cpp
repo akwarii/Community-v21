@@ -160,7 +160,6 @@ CWndNeuz::CWndNeuz()
 	m_bFullMax = FALSE;	
 	m_dwWID = 0;
 	m_ptMouseCenter = CPoint( -1, -1 );
-//	m_bWndTile = FALSE;//TRUE;
 	m_dwColor = 0xffffffff;
 	m_bPutRegInfo = TRUE;
 	m_d3dFormat = D3DFMT_A4R4G4B4 ;
@@ -168,14 +167,10 @@ CWndNeuz::CWndNeuz()
 
 CWndNeuz::~CWndNeuz()
 {
-	// PLAYSND( SND_INF_CLOSE );
 	for( int i = 0; i < m_wndArrayTemp.GetSize(); i++ )
 		SAFE_DELETE_CONST( (CWndBase*)m_wndArrayTemp.GetAt( i ) );
 #ifdef __CLIENT
 	// Save window info only when destroying windows registered as applets.
-	//if( g_WndMng.GetAppletFunc( GetWndId() ) && m_bPutRegInfo )
-	//	g_WndMng.PutRegInfo( this, 1, FALSE );
-	//	g_WndMng.PutRegInfo( GetWndId(), GetWindowRect( TRUE ), FALSE );
 	// A tile-type window must destroy its texture when the window closes.
 	if( m_strTexture.IsEmpty() == FALSE )
 	{
@@ -294,8 +289,6 @@ void CWndNeuz::OnInitialUpdate()
 		m_wndTitleBar.SetTitle( "Title" );
 		m_wndTitleBar.Replace(); 
 	}
-//	m_wndButton.Create("OK",0,CRect(0,0,0+size.cx,0+size.cy),this,IDOK);//,m_pSprPack,9);
-//	m_wndClose.SetDefault(TRUE);
 
 	LPWNDAPPLET lpWndApplet = m_resMng.GetAt ( GetWndId() );
 	if( lpWndApplet )
@@ -314,9 +307,6 @@ void CWndNeuz::OnInitialUpdate()
 	}
 
 
-//	SetFocus();
-	//m_bWndTile = TRUE;
-//	AdjustWndBase();
 //sun: 8, //__Y_GAMMA_CONTROL_8	
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
 	{
@@ -371,7 +361,6 @@ void CWndNeuz::AdditionalSkinTexture( LPWORD pDest, CSize size1, D3DFORMAT d3dFo
 	6 7 8
 	9 0 1
 	*/
-//	m_strTile = "WndTile00.bmp";
 	int nImgBit = IMGBIT_32;
 	for( ; i < 12; i++ )
 	{
@@ -387,10 +376,6 @@ void CWndNeuz::AdditionalSkinTexture( LPWORD pDest, CSize size1, D3DFORMAT d3dFo
 
 			m_strWndTileMap.SetAt( strFileName, lpImage[i] );
 		}
-		//else
-		//{
-		//	sizeBmp[i] = CSize(16,16);
-		//}
 	}
 	sizeBmp[0] = CSize(16,16);
 	CSize sizeDiv = size2;
@@ -437,9 +422,6 @@ void CWndNeuz::AdditionalSkinTexture( LPWORD pDest, CSize size1, D3DFORMAT d3dFo
 BOOL CWndNeuz::Initialize(CWndBase* pWndParent,DWORD dwStyle)
 {
 	CRect rect(0,0,300,300);
-	//m_strMessage = lpszMessage;
-	//m_nType = nType;
-	//SetTitle("Message window");
 	return CWndBase::Create(dwStyle | WBS_MOVE|/*WBS_MODAL|*/WBS_SOUND|WBS_CAPTION,rect,m_pWndRoot,10);
 }
 BOOL CWndNeuz::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
@@ -507,15 +489,12 @@ void CWndNeuz::SetSizeMax()
 				= m_pWndRoot->FindFullWnd();
 			if(pWndFull)
 				rect = pWndFull->GetWindowRect(TRUE);
-			//rect = pWndFull->GetLayoutRect( TRUE );
 			else
 				if(IsWndStyle(WBS_CHILD))
 					rect = m_pParentWnd->GetClientRect(TRUE);
 				else
 				{
-					//rect = m_pWndRoot->GetWindowRect();
 					rect = m_pWndRoot->GetLayoutRect();
-					//rect.left = rect.Width() - 200;
 				}
 				m_wndTitleBar.GetDlgItem( WTBID_MAX )->SetTitle( _T( "#" ) );
 				m_bFullWnd = TRUE;
@@ -537,7 +516,6 @@ void CWndNeuz::SetSizeMax()
 				rect = m_pParentWnd->GetClientRect(TRUE);
 			else
 			{
-				//rect = m_pWndRoot->GetWindowRect();
 				rect = m_pWndRoot->GetLayoutRect();
 				rect.left = rect.Width() - 200;
 			}
@@ -595,7 +573,6 @@ void CWndNeuz::OnSize(UINT nType, int cx, int cy)
 
 	CWndBase::OnSize( nType, cx, cy );
 
-//	if( rectOld.Width() != m_rectClient.Width() || rectOld.Height() != m_rectClient.Height() )
 
 
 	// Adjust the size of child windows
@@ -865,7 +842,6 @@ CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl )
 	case WTYPE_LISTCTRL:
 		pWndBase = new CWndListCtrl;
 		((CWndListCtrl*)pWndBase)->Create( dwWndStyle, lpWndCtrl->rect, this, lpWndCtrl->dwWndId );
-		//((CWndButton*)pWndBase)->Create( _T( "Button" ), 0, CRect( 0, 0, 100, 20), &m_dialogWnd, 10 );
 		if( lpWndCtrl->strTexture.IsEmpty() == FALSE )
 			((CWndStatic*)pWndBase)->m_strTexture = lpWndCtrl->strTexture;
 		pWndBase->m_bTile = (lpWndCtrl->bTile != FALSE);
@@ -873,12 +849,10 @@ CWndBase* CWndNeuz::CreateControl( HWND hWnd, LPWNDCTRL lpWndCtrl )
 	case WTYPE_TABCTRL:
 		pWndBase = new CWndTabCtrl;
 		((CWndTabCtrl*)pWndBase)->Create( dwWndStyle, lpWndCtrl->rect, this, lpWndCtrl->dwWndId );
-		//((CWndButton*)pWndBase)->Create( _T( "Button" ), 0, CRect( 0, 0, 100, 20), &m_dialogWnd, 10 );
 		break;
 	case WTYPE_TREECTRL:
 		pWndBase = new CWndTreeCtrl;
 		((CWndTreeCtrl*)pWndBase)->Create( dwWndStyle, lpWndCtrl->rect, this, lpWndCtrl->dwWndId );
-		//((CWndButton*)pWndBase)->Create( _T( "Button" ), 0, CRect( 0, 0, 100, 20), &m_dialogWnd, 10 );
 		if( lpWndCtrl->strTexture.IsEmpty() == FALSE )
 			((CWndStatic*)pWndBase)->m_strTexture = lpWndCtrl->strTexture;
 		pWndBase->m_bTile = (lpWndCtrl->bTile != FALSE);
@@ -906,7 +880,6 @@ BOOL CWndNeuz::InitDialog( HWND hWnd, DWORD dwWID, DWORD dwStyle, CPoint ptLeftT
 		GET_CLIENT_POINT( hWnd, point );
 		rect.OffsetRect( -point );
 	}
-	//m_strToolTip = lpWndApplet->strToolTip;
 	if( lpWndApplet->strToolTip.IsEmpty() )
 		return CWndNeuz::Create( lpWndApplet->dwWndStyle | dwStyle, rect, pWndParent, lpWndApplet->dwWndId );
 	return CWndNeuz::Create( lpWndApplet->dwWndStyle | dwStyle | WBS_HELP, rect, pWndParent, lpWndApplet->dwWndId );
@@ -931,7 +904,6 @@ BOOL CWndNeuz::OnSetCursor( CWndBase* pWndBase, UINT nHitTest, UINT message )
 				// 5 = topLeft
 				// 6 = topRight
 				// 7 = bottomLeft
-				// 8 = bottomRigh;
 				switch( nResizeDir )
 				{
 				case 1:
@@ -962,4 +934,3 @@ BOOL CWndNeuz::OnSetCursor( CWndBase* pWndBase, UINT nHitTest, UINT message )
 
 	return TRUE;
 }
-//enum { IDD = IDD_PROP_APPLET_GENERAL };

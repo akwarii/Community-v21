@@ -190,7 +190,6 @@ BOOL CWndAdminCreateItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 				}
 			}
 		}
-	//	nID = WTBID_CLOSE;
 	}
 	else
 	if( nID == WIDC_CANCEL || nID == WTBID_CLOSE )

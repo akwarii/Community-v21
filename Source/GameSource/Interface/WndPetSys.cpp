@@ -137,7 +137,6 @@ BOOL CWndPetAwakCancel::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if(m_pEItemProp != NULL)
 		{
 			m_pTexture = m_pItemElem->m_pTexture;
-			//m_pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ITEM, m_pEItemProp->szIcon), 0xffff00ff );
 		}
 		CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 		pButton->EnableWindow(TRUE);
@@ -765,8 +764,6 @@ void CWndPetStatus::OnDraw( C2DRender* p2DRender )
 	pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER, CWorld::m_dwBgColor, 1.0f, 0 ) ;
 
 
-	//CModelObject* pPetModel	=  g_pPlayer->GetPetModel();
-	//if( pPetModel )
 	if(m_pPetModel != NULL)
 	{
 		// LodGroup setting because Pet LOD was added.
@@ -783,7 +780,6 @@ void CWndPetStatus::OnDraw( C2DRender* p2DRender )
 			if( nLevel >= 2 )	nLevel = 2;
 			if( nLevel < 0 )	
 			{
-				//FLERROR_LOG( PROGRAM_NAME, _T( "%s, lod lv=%d %f" ), m_szName, nLevel, m_fDistCamera );
 				nLevel = 0;
 			}
 			m_pPetModel->SetGroup( nLevel );
@@ -1455,7 +1451,6 @@ void CWndPetMiracle::OnInitialUpdate()
 	CWndButton* pWndButton = (CWndButton*)GetDlgItem(WIDC_BUTTON2);
 	if(pWndButton)
 	{
-		//if(g_xFlyffConfig->GetMainLanguage() == LANG_USA || g_xFlyffConfig->GetMainLanguage() == LANG_VTN)
 			pWndButton->SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "ButChance.bmp" ), 0xffff00ff );
 	}
 
@@ -1798,8 +1793,6 @@ BOOL CWndPetFoodMill::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		if(m_pItemElem != NULL)
 		{
 			PT_ITEM_SPEC pItemProp = m_pItemElem->GetProp();
-//			if( ( pItemProp->dwParts != NULL_ID || pItemProp->dwItemKind3 == IK3_GEM ) && m_pItemElem->IsCharged() == FALSE && pItemProp->dwCost > 0 )
-//			if( pItemProp && (pItemProp->dwItemKind1 == IK1_WEAPON || pItemProp->dwReferStat1 == IK1_ARMOR ||
 //				pItemProp->dwItemKind3 == IK3_GEM) && pItemProp->dwCost > 0)
 			if( pItemProp->dwItemKind3 == IK3_GEM && m_pItemElem->IsCharged() == FALSE && pItemProp->dwCost > 0 )
 			{
@@ -2428,86 +2421,34 @@ void CWndBuffPetStatus::OnInitialUpdate()
 
 
 //void CWndBuffPetStatus::OnDraw(C2DRender* p2DRender)
-//{
-//	if( g_pPlayer == NULL ) 
-//		return;
 //
 //	//Draw slots
-//	DrawSlotItems( p2DRender );
 //
-//	if( !m_pPetModel )
-//		return;
 //
-//	CMover* pMoverPet = prj.GetMover( g_pPlayer->GetEatPetId( ) );
-//	if( !pMoverPet )
-//		return;
 //	
-//	CModelObject* pModel = (CModelObject *)pMoverPet->m_pModel;
-//	if( !pModel )
-//		return;
 //	
-//	LPWNDCTRL lpFace = GetWndCtrl( WIDC_CUSTOM1 );
-//	if( NULL == lpFace )
-//		return;
 //
-//	CRect rect( GetClientRect() );
-//	int nWidthClient = GetClientRect().Width() - 110;
 //
 //	CPoint point;
-//	point = CPoint( lpFace->rect.left-12, lpFace->rect.top-22 );
 //	
-//	if(m_pTexPetStatusBg != NULL)
-//		m_pTexPetStatusBg->Render( p2DRender,  point );
 //		
 //
-//	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
-//	pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER, 0xffa08080, 1.0f, 0 ) ;
 //
-//	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
-//	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
-//	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
-//	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
-//	pd3dDevice->SetRenderState( D3DRS_FILLMODE, D3DFILL_SOLID );
-//	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 //
-//	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
-//	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
-//	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
-//	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
-//	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
 //
-//	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 //
 //	// Viewport setting 
 //	D3DVIEWPORT9 viewport;
 //
-//	viewport.X      = p2DRender->m_ptOrigin.x + lpFace->rect.left;
-//	viewport.Y      = p2DRender->m_ptOrigin.y + lpFace->rect.top;
-//	viewport.Width  = lpFace->rect.Width();
-//	viewport.Height = lpFace->rect.Height();
-//	viewport.MinZ   = 0.0f;
-//	viewport.MaxZ   = 1.0f;
 //
-//	pd3dDevice->SetViewport(&viewport);
 //
 //	// Projection 
 //	D3DXMATRIX matProj;
-//	D3DXMatrixIdentity( &matProj );
-//	FLOAT fAspect = ((FLOAT)viewport.Width) / (FLOAT)viewport.Height;
 //
-//	m_fRadius = pModel->GetRadius( );
 //
 //	// Correction if too small
-//	if( m_fRadius < 0.8f )
-//		m_fRadius = 0.8f;
 //
-//	m_fRadius *= 3.0f;
 //
-//	FLOAT fov = D3DX_PI/m_fRadius; //4.0f;//796.0f;
-//	FLOAT h = cos(fov/2) / sin(fov/2);
-//	FLOAT w = h * fAspect;
-//	D3DXMatrixOrthoLH( &matProj, w, h, CWorld::m_fNearPlane - 0.01f, CWorld::m_fFarPlane );
-//	pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
 //
 //	D3DXMATRIX  matView;
 //
@@ -2517,20 +2458,12 @@ void CWndBuffPetStatus::OnInitialUpdate()
 //	D3DXMATRIXA16 matTrans;
 //
 //	// Initialize 
-//	D3DXMatrixIdentity(&matRot1);
-//	D3DXMatrixIdentity(&matRot2);
-//	D3DXMatrixIdentity(&matTrans);
-//	D3DXMatrixIdentity(&matWorld);
 //
 //	//Set according to pet type.
 //	D3DXVECTOR3 vecEye;
 //	D3DXVECTOR3 vecLookAt;
 //
 //	//CModelObject has no event coordinates but CObject3D does?
-//	D3DXMATRIX* pMat = pModel->GetMatrixBone( 0 );
-//	vecLookAt.x = pMat->_41;
-//	vecLookAt.y = pMat->_42;
-//	vecLookAt.z = pMat->_43;
 //
 //	// When the scale is adjusted in mdlDyna.script it is corrected accordingly; I wrote it but I don't get how it works. Maybe get it exactly right later?
 ////	float fModelScale = pModel->m_pModelElem->m_fScale;
@@ -2539,42 +2472,16 @@ void CWndBuffPetStatus::OnInitialUpdate()
 ////	else if ( fModelScale > 1.0f )
 ////		vecPos *= ( fModelScale  - fModelScale * (0.9f + fModelScale * 0.01f) );
 //
-//	vecEye = vecLookAt;
-//	vecLookAt.z += 1.4f;
 //
-//	vecEye.y += 1.0f;
-//	vecEye.z -= 3.0f; 
 //
-//	D3DXMatrixLookAtLH( &matView, &vecEye, &vecLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
-//	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 //	
-//	D3DXMatrixMultiply(&matWorld, &matWorld,&matRot1);
-//	D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
-//	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 //
 //	// Rendering 
-//	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
-//	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
-//	pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER, CWorld::m_dwBgColor, 1.0f, 0 ) ;
 //
-//	::SetTransformView( matView );
-//	::SetTransformProj( matProj );
 //
 //	//gmpbigsun : window face fixed light
-// 	::SetLight( FALSE );
-// 	::SetFog( FALSE );
-// 	SetDiffuse( 1.0f, 1.0f, 1.0f );
-// 	SetAmbient( 1.0f, 1.0f, 1.0f );
 //
-//	m_pPetModel->SetTextureEx( m_pPetModel->m_pModelElem->m_nTextureEx );
-//	m_pPetModel->Render(pd3dDevice, &matWorld);
 //	
-//	pd3dDevice->SetRenderState( D3DRS_ZENABLE, FALSE );
-//	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
-//	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
-//	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
-//	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE ); 
-//}
 
 
 //---------------------------------------------------------------------------------------------
@@ -3086,7 +2993,6 @@ void CWndBuffPetStatus::OnMouseWndSurface( CPoint point )
 				m_pItemElem[ i ]->m_dwItemId = dwIndex;
 
 				time_t endTime = pItem->GetVisPetPiercingItemKeepTime( i );
-				//DWORD remainTime = endTime - timeGetTime( );
 				m_pItemElem[ i ]->m_dwKeepTime = endTime;
 			
 			}else

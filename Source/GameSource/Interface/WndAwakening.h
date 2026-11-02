@@ -42,10 +42,6 @@ public:
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
 	virtual void OnDraw( C2DRender* p2DRender ); 
 	virtual	void OnInitialUpdate(); 
-//	virtual void OnDestroy();
-//	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-//	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
-//	virtual BOOL OnDropIcon( LPSHORTCUT pShortcut, CPoint point );
 	virtual BOOL process();
 	virtual HRESULT RestoreDeviceObjects();
 	virtual HRESULT InvalidateDeviceObjects();

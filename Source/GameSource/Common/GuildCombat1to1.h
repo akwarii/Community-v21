@@ -196,7 +196,6 @@ public:
 	int		m_dwTime;
 	int		m_nProgWarCount;
 	int		m_nTotalWarCount;
-//	int		m_nRealWarCount;
 	int		m_nIndex[2];
 };
 #endif // __WORLDSERVER

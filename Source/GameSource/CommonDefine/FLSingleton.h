@@ -5,10 +5,8 @@
 
 //template < class _Type >
 //class FLSingleton
-//{
 //public:
 //	static _Type &			GetInstance()	{		static _Type inst;		return inst;		}
-//};
 
 #endif //__FLSINGLETON_H__
 

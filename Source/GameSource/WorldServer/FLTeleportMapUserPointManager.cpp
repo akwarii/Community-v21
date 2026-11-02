@@ -256,7 +256,6 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapToPoint( FLWSUser* pUser, c
 		return;
 	}
 
-//	FLItemElem* pItemElem = (FLItemElem*)pItemBase;
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pItemBase->m_dwItemId );
 	if( pItemProp == NULL )
 	{
@@ -268,7 +267,6 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapToPoint( FLWSUser* pUser, c
 	case IK2_TELEPORTMAP:
 		{
 			T_WORLD_POSITION tPosition;
-			//::mem_set( &tPosition, 0, sizeof( tPosition ) );
 
 			switch( pItemProp->dwItemKind3 )
 			{
@@ -405,7 +403,6 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapAddMyPoint( FLWSUser* pUser
 		return;
 	}
 
-//	FLItemElem* pItemElem = (FLItemElem*)pItemBase;
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pItemBase->m_dwItemId );
 	if( pItemProp == NULL )
 	{
@@ -431,7 +428,6 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapAddMyPoint( FLWSUser* pUser
 					if( pWorld != NULL )
 					{
 						T_TELEPORTMAP_POINT tUserPoint = { 0 };
-						//::mem_set( &tUserPoint, 0, sizeof( tUserPoint ) );
 
 						tUserPoint.dwIndex = pUserPoint->GetEmptyID();
 						if( tUserPoint.dwIndex == 0 )
@@ -516,7 +512,6 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapChgPointName( FLWSUser* pUs
 		return;
 	}
 
-//	FLItemElem* pItemElem = (FLItemElem*)pItemBase;
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pItemBase->m_dwItemId );
 	if( pItemProp == NULL )
 	{
@@ -601,7 +596,6 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapDelPoint( FLWSUser* pUser, 
 		return;
 	}
 
-//	FLItemElem* pItemElem = (FLItemElem*)pItemBase;
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pItemBase->m_dwItemId );
 	if( pItemProp == NULL )
 	{
@@ -689,7 +683,6 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapDelAllPoint( FLWSUser* pUse
 		return;
 	}
 
-//	FLItemElem* pItemElem = (FLItemElem*)pItemBase;
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pItemBase->m_dwItemId );
 	if( pItemProp == NULL )
 	{

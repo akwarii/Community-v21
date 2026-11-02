@@ -73,7 +73,6 @@ public:
 	
 	static CRainbowRaceMng* GetInstance();
 	
-//	BOOL	LoadScript();
 	int		GetMiniGameSize()			{ return m_vecMiniGame.size(); }	// Mini-game count
 	void	SetState( int nState )	{ m_nState = nState; }				// Change State
 	int		GetState()				{ return m_nState; }				// Current State

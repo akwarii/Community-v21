@@ -123,15 +123,11 @@ BOOL CAIKrrr::MoveProcessIdle()
 
 BOOL CAIKrrr::StateIdle( const AIMSG & msg )
 {
-//	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	
 	BeginAIHandler( )
 		
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT ) 
-//		if( pMover->TryDelete_IntoIdleMode() == TRUE )
-//			return TRUE;
 
 ////		SendAIMsg( AIMSG_SETPROCESS, TRUE );
 		SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );	// The boss has no IDLE pattern. It goes straight into attacking.
@@ -155,7 +151,6 @@ BOOL CAIKrrr::StateIdle( const AIMSG & msg )
 		
 		///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_EXIT )	
-//		SendAIMsg( AIMSG_SETPROCESS, FALSE );
 		
 	EndAIHandler( )
 			return TRUE;
@@ -164,8 +159,6 @@ BOOL CAIKrrr::StateIdle( const AIMSG & msg )
 BOOL	CAIKrrr::SelectTarget( void )
 {
 	CMover	*pMover = GetMover();
-//	CWorld	*pWorld = GetWorld();
-//	CModelObject *pModel = (CModelObject *)pMover->GetModel();
 
 	FLOAT fRadius = pMover->GetRadiusXZ();		// this's radius
 	FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
@@ -308,7 +301,6 @@ BOOL	CAIKrrr::SelectTarget( void )
 BOOL CAIKrrr::MoveProcessRage()
 {
 	CMover	*pMover = GetMover();
-//	CWorld	*pWorld = GetWorld();
 	CModelObject *pModel = (CModelObject *)pMover->GetModel();
 /*
 	if( m_bDefenseMode == FALSE && pMover->GetHitPointPercent() <= 100 )		// When HP drops to 20% or below
@@ -316,7 +308,6 @@ BOOL CAIKrrr::MoveProcessRage()
 		m_bDefenseMode = TRUE;
 		pMover->SetDestParam( DST_ADJDEF_RATE, 800, NULL_CHGPARAM );			// Defense +30%.
 #ifdef __INTERNALSERVER
-//		FLERROR_LOG( LOG_BOSS_AI_CAIKRRR, _T( "Boss defense increased. Press Enter and keep enjoying the game" ) );
 #endif
 	}
 */
@@ -336,7 +327,6 @@ BOOL CAIKrrr::MoveProcessRage()
 
 			g_DPCoreClient.SendCaption( prj.GetText(TID_GAME_BOSS_KRR_MSG_01), pTarget->GetWorld()->GetID(), FALSE, pTarget->m_idparty );	
 
-//			m_pEventTarget  = pTarget;
 			m_idEventTarget	= pTarget->GetId();
 		}
 	}
@@ -395,8 +385,6 @@ BOOL CAIKrrr::MoveProcessRage()
 			m_idTarget = NULL_ID;				// Clear the target.
 		} 
 
-//		if( timeGetTime() >= m_tmTimeOver + SEC(15) )				// Just end if more than 10 seconds have passed since the attack started.
-//			m_nEvent = EPT_ATTACK_END;
 	} else
 	if( m_nEvent == EPT_ATTACK_END )
 	{
@@ -450,7 +438,6 @@ BOOL CAIKrrr::MoveProcessRage()
 				vTarget = m_vTarget;
 			} else
 			{
-//				FLERROR_LOG( PROGRAM_NAME, _T( "No target" ) );
 				return FALSE;
 			}
 
@@ -485,8 +472,6 @@ BOOL CAIKrrr::MoveProcessRage()
 				m_nAttackType = CAT_SUMMONS;		// Summon those that are very far away.
 				fArrivalRange = 0.0f;
 				// Give up on ones that are very far away.
-//				m_idTarget = NULL_ID;
-//				return FALSE;
 			}
 						
 			m_tmTrace = timeGetTime();		// Time the chase started.
@@ -522,7 +507,6 @@ BOOL CAIKrrr::MoveProcessRage()
 BOOL CAIKrrr::StateRage( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-//	CWorld* pWorld = GetWorld();
 	
 	BeginAIHandler( )
 		
@@ -649,7 +633,6 @@ BOOL CAIKrrr::StateRage( const AIMSG & msg )
 		
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_EXIT )	
-//		SendAIMsg( AIMSG_SETPROCESS, FALSE );
 	
 	EndAIHandler( )
 	return TRUE;

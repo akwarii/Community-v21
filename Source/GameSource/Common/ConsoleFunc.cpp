@@ -132,7 +132,6 @@ void _play_sound( std::vector< string >& arg )
 #else
 	sscanf( arg[ 1 ].c_str(), "%d", &soundIndex );
 #endif
-	//PlayBGM( musicIndex );
 	PLAYSND( soundIndex );
 
 }
@@ -199,13 +198,6 @@ void _sfx_pos( std::vector< string >& arg )
 		for( int i = 0; i < nRepeat; ++i )
 		{
 			
-// 			CMover* pPet =  prj.GetMover( g_pPlayer->GetEatPetId( ) );
-// 			if( pPet )
-// 			{
-// 				index = pPet->m_dwMoverSfxId;
-// 				pSfx = CreateSfx( D3DDEVICE, index, kPos );
-// 				pSfx->SetScale( D3DXVECTOR3( 2.0f, 2.0f, 2.0f  ) );
-// 			}
 			
 		}
 	}
@@ -333,32 +325,14 @@ void _diffuse( std::vector< string >& arg )
 }
 
 //void _change_reflect_texture1( std::vector< string >& arg )
-//{
-//	if( arg.size() < 2 )
-//		return;
 //
-//	if( g_pReflectMap )
-//		SAFE_RELEASE( g_pReflectMap );
 //	
-//	if( FAILED( LoadTextureFromRes( g_Neuz.m_pd3dDevice, MakePath( DIR_MODELTEX, arg[1].c_str() ), &g_pReflectMap ) ) )
-//		AfxMessageBox( "error! cannot find reflect1 texture file" );
 //
-//	g_Console.Log( "changed reflection texture1" );
-//}
 //
 //void _change_reflect_texture2( std::vector< string >& arg )
-//{
-//	if( arg.size() < 2 )
-//		return;
 //
-//	if( g_pReflectMap2 )
-//		SAFE_RELEASE( g_pReflectMap2 );
 //	
-//	if( FAILED( LoadTextureFromRes( g_Neuz.m_pd3dDevice, MakePath( DIR_MODELTEX, arg[1].c_str() ), &g_pReflectMap2 ) ) )
-//		AfxMessageBox( "error! cannot find reflect1 texture file" );
 //
-//	g_Console.Log( "changed reflection texture2" );
-//}
 
 void _fog_start( std::vector< string >& arg )
 {
@@ -412,20 +386,9 @@ void RandomMoving( DWORD dt )
 		}
 
 		//D3DXVECTOR3 kDir;
-		//float fAngle = float( rand() % 361 );
-		//float fSpeed = float( rand() % 30 );
-		//AngleToVectorXZ( &kDir, fAngle, fSpeed );
 
-		//D3DXVECTOR3 kPos = g_pPlayer->GetPos( );
-		//kPos += kDir;
-		//g_pPlayer->SetDestPos( kPos );
 
-		//static unsigned int index = 0;
-		//g_Console.Log( "(%d) : DestPos( %f, %f )", index, kPos.x, kPos.z );
-		//++index;
 
-		//if( index > 0xfffffff0 )
-		//	index = 0;
 
 		dwDelta = 0;
 	}
@@ -461,8 +424,6 @@ void ConsoleRegister( )
 	CONSOLE_REGISTER( string("ambient"), CON_DATA::VT_FUNCTION, _ambient, string("ambient value") );
 	CONSOLE_REGISTER( string("diffuse"), CON_DATA::VT_FUNCTION, _diffuse, string("diffuse value") );
 
-	//CONSOLE_REGISTER( string("crm1"), CON_DATA::VT_FUNCTION, _change_reflect_texture1, string("change reflect1") );
-	//CONSOLE_REGISTER( string("crm2"), CON_DATA::VT_FUNCTION, _change_reflect_texture2, string("change reflect2") );
 	
 	CONSOLE_REGISTER( string("fog_start"), CON_DATA::VT_FUNCTION, _fog_start, string("fog start") );
 }
@@ -475,16 +436,11 @@ void _auto_start( )
 
 	std::vector< string > arg;
 
-//	arg.clear();
 	arg.push_back( "speed" );
 	arg.push_back( "1" );
 	_set_speed( arg );
 
-// 	arg.clear( );
-// 	arg.push_back( "test" );
-// 	_test_func( arg );
 
-//	g_Console.Show( );
 #endif
 
 }
@@ -535,8 +491,6 @@ void _update_console( )
 				FLPacket_UserInfoReq kPacket;
 				g_DPlay.SendPacket( &kPacket );
 				
-			//	g_WndMng.m_pWndProxyMarket = new CWndConsignmentMarket;
-			//	g_WndMng.m_pWndProxyMarket->Initialize( &g_WndMng );
 			}
 			else
 			{
@@ -599,16 +553,12 @@ void _update_console( )
 			g_bKeyTable[ '6' ] = FALSE;
 			if( g_WndMng.m_pWndTaskBar )
 				((CWndTaskBar_HUD*) g_WndMng.m_pWndTaskBar)->Rotate( );
-//			if( g_WndMng.m_pWndActionSlotHUD )
-//				g_WndMng.m_pWndActionSlotHUD->Rotate( );
 		}
 		else if( g_bKeyTable[ '7' ] )
 		{
 			g_bKeyTable[ '7' ] = FALSE;
 			if( g_WndMng.m_pWndTaskBar )
 				((CWndTaskBar_HUD*) g_WndMng.m_pWndTaskBar)->Rewind( );
-//			if( g_WndMng.m_pWndActionSlotHUD )
-//				g_WndMng.m_pWndActionSlotHUD->Reset( );
 		}
 		else if( g_bKeyTable[ '8' ] )
 		{

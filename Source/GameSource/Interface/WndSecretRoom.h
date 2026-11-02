@@ -42,7 +42,6 @@ public:
 	u_long			FindCombatPlayer( u_long uiPlayer );
 	u_long			FindGuildPlayer( u_long uiPlayer );
 
-//	void			SetMaster();
 }; 
 
 class CWndSecretRoomOffer : public CWndNeuz

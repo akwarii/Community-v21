@@ -19,7 +19,6 @@ static LPCTSTR WEB_POSTDATA_QOODO	= "account=%s&check=%s";
 
 	//sun 10, __EVENT_1101_2
 		static LPCTSTR WEB_ADDRESS_CALLTHEROLL	= "http://www.flyff.com/event/20070718_event_popup_attandance_character.asp";
-//		static LPCTSTR WEB_ADDRESS_CALLTHEROLL	= "http://renewal.flyff.com/event/20070718_event_popup_attandance_character.asp";
 static LPCTSTR WEB_POSTDATA_CALLTHEROLL	= "CName=%s&dwEventFlag=%s";
 /////////////////////////////////////////////////////////////////////////////////////////
 // global function
@@ -64,7 +63,6 @@ void InitWebGlobalVar()
 		break;
 	case LANG_USA:
 		{
-			//WEB_ADDRESS_DEFAULT	= "http://billing.gpotato.com/Flyff/ItemShopGame/login.asp";
 			main_server_connection ? 
 				WEB_ADDRESS_DEFAULT	= "http://us-billing.webzen.com/Flyff/ItemShopGame/login.asp"
 				: WEB_ADDRESS_DEFAULT	= "https://one-alpha-us-billing.webzen.com/Flyff/ItemShopGame/main.asp";
@@ -90,7 +88,6 @@ void InitWebGlobalVar()
 		}
 		break;
 	case LANG_GER:
-		//WEB_ADDRESS_DEFAULT = "http://billing.gpotato.eu/Charge/FlyffItemList.asp";
 		main_server_connection ?
 			WEB_ADDRESS_DEFAULT = "http://eu-billing.webzen.com/Charge/FlyffItemList.asp"
 			: WEB_ADDRESS_DEFAULT = "http://one-alpha-eu-billing.webzen.com/Charge/FlyffItemList.asp";
@@ -105,7 +102,6 @@ void InitWebGlobalVar()
 		WEB_POSTDATA = "user_id=%s&m_idPlayer=%d&server_index=%d&md5=%s&check=%s";
 		break;
 	case LANG_FRE:
-		//WEB_ADDRESS_DEFAULT	= "http://billing.gpotato.eu/Charge/FlyffItemList.asp";
 		main_server_connection ?
 			WEB_ADDRESS_DEFAULT	= "http://eu-billing.webzen.com/Charge/FlyffItemList.asp"
 			: WEB_ADDRESS_DEFAULT	= "http://one-alpha-eu-billing.webzen.com/Charge/FlyffItemList.asp";
@@ -132,7 +128,6 @@ CWebBox::CWebBox()
 	m_hParent	= NULL;
 	m_hDlg	= NULL;
 	m_hDlgBox	= NULL;
-//	m_hSubWindow	= NULL ; 
 	m_hInst		= NULL;
 	ZeroMemory( &m_WebRect, sizeof(RECT) );
 	m_AddressName	= NULL;
@@ -151,10 +146,6 @@ CWebBox::CWebBox()
 CWebBox::~CWebBox()
 {
 	Destroy();
-//	m_BackTex.Destroy();
-//	m_BackImage.Destroy();
-//	m_BackTex_Store.Destroy();
-//	m_BackImage_Store.Destroy();
 }
 
 /*
@@ -199,9 +190,7 @@ void CWebBox::Init( HINSTANCE hInst, HWND hWnd, char * WebAddress, RECT WebRect 
 	m_hInst		= hInst;
 	m_AddressName	= WebAddress;
 	m_WebRect	= WebRect;
-//	m_bNonGDI	= TRUE;
 
-//	LoadSkin("testskin.bmp");
 
 	//  [10/22/2014 ChangSeop.Kim]
 	if( !g_Neuz.m_InGameShopURL.empty() && g_xFlyffConfig->GetMainLanguage() == LANG_USA ) {
@@ -237,7 +226,6 @@ HWND CWebBox::Begin(BOOL StaticContent)
 		WNDCLASS wc;
 	    HINSTANCE hinst	= GetModuleHandle( NULL );
 		mem_set( &wc, 0, sizeof(wc) );
-//		wc.style	= CS_DBLCLKS | CS_GLOBALCLASS | CS_NOCLOSE | CS_OWNDC;
 		wc.style	= CS_HREDRAW | CS_VREDRAW |CS_DBLCLKS;
 		wc.lpfnWndProc	= SubWindowProc;
 		wc.hInstance	= hinst;
@@ -255,7 +243,6 @@ HWND CWebBox::Begin(BOOL StaticContent)
 		HINSTANCE	hInst	= GetModuleHandle( NULL );
 		m_hDlg	= CreateDialog( hInst, MAKEINTRESOURCE( IDD_WEBDLG )
 												, m_hParent, WebDlgProc );
-//		ShowWindow( m_hDlg, SW_SHOW );
 
 		m_hDlgBox	= CreateWindow( WC_WEBCTRL, m_AddressName, WS_EX_TOPMOST | WS_CHILDWINDOW
 									,m_WebRect.left, m_WebRect.top, m_WebRect.right, m_WebRect.bottom
@@ -459,36 +446,18 @@ BOOL CWebBox::InitInstance(HINSTANCE hInstance, int nCmdShow)
 
 bool CWebBox::Start_WebBox( HWND hwnd, HINSTANCE hinstance, float x, float y, char *address )
 {
-//	InitWebCtrl();	
-//	int xsize =0, ysize=0 ; 
 //	D3DXVECTOR2 stsize , stinc , vi; 
 	
-//	if(x == 800 && y == 600)
-//		m_bSmallSize = true ; 
 /*
 	if(m_Status == WEB_STATUS_BLUG)
 	{
 		xsize = (x - WEBPAGE_DEFAULT_X)/2 + WEB_PAGE_INC_X; 
 		ysize = (y - WEBPAGE_DEFAULT_Y)/2 + WEB_PAGE_INC_Y; 
 	}
-//	else if(m_Status == WEB_STATUS_STORE)
 	{
 */
-//		if(!m_bSmallSize)
-//		{		
-//			xsize = (int)( (x - STORE_DEFAULT_X)/2 + STORE_PAGE_INC_X ); 
-//			ysize = (int)( (y - STORE_DEFAULT_Y)/2 + STORE_PAGE_INC_Y ); 
-//		}
-//		else
-//		{
-//			xsize = (x - 800)/2 + STORE_PAGE_INC_X; 
-//			ysize = (y - 600)/2 + STORE_PAGE_INC_Y; 
-//		}
 
-//	}
 	RECT rc	= {	-1, 0, WEB_DEFAULT_X+5, WEB_DEFAULT_Y	};
-//	rc.left = xsize ; 
-//	rc.top = ysize ; 
 /*
 	if(m_Status == WEB_STATUS_BLUG)
 	{
@@ -509,13 +478,10 @@ bool CWebBox::Start_WebBox( HWND hwnd, HINSTANCE hinstance, float x, float y, ch
 		}
 	}
 */
-//	rc.right	= 800;
-//	rc.bottom	= 600;
 
 	Init(hinstance,hwnd, NULL, rc);	
 	Destroy();
 	m_AddressName = address;
-//	InitWebCtrl();	
 	Begin() ;		
 	Show(FALSE) ; 
 
@@ -533,14 +499,8 @@ bool CWebBox::End_WebBox()
 /*
 void CWebBox::Create(float x, float y)
 {
-//	m_BackImagePos.x = (x - WEB_BACK_IMAGE_X)/2 ; 
-//	m_BackImagePos.y = (y - WEB_BACK_IMAGE_Y)/2 ; 
 
-//	m_BackTex.CreateTextureToTex(g_Info,".\\Texture\\WebImage\\webblog.tex",".\\Texture\\WebImage\\") ; 
-//	m_BackImage.Create(&m_BackTex,"Webblog0000.MAK",12,LEFT_TOP|DRAW_MATRIX,4) ; 
 	DWORD color = D3DCOLOR_ARGB(m_BackColor,255,255,255) ; 	
-//	m_BackImage.SetPos(m_BackImagePos) ; 
-//	m_BackImage.SetVertexData(color) ; 
 
 
 	if(g_nGameWidth == 800)
@@ -548,20 +508,12 @@ void CWebBox::Create(float x, float y)
 
 	if(!m_bSmallSize)
 	{
-//		m_BackImagePos_Store.x = (x - STORE_BACK_IMAGE_X)/2 ; 
-//		m_BackImagePos_Store.y = (y - STORE_BACK_IMAGE_Y)/2 ; 
 	}
 	else
 	{
-//		m_BackImagePos_Store.x = 0 ;
-//		m_BackImagePos_Store.y = 0 ;
 
 	}
 
-//	m_BackTex_Store.CreateTextureToTex(g_Info,".\\Texture\\WebImage\\MallTex.TEX",".\\Texture\\WebImage\\") ; 
-//	m_BackImage_Store.Create(&m_BackTex_Store,"mall0000.MAK",12,LEFT_TOP|DRAW_MATRIX,4) ; 
-//	m_BackImage_Store.SetPos(m_BackImagePos_Store) ; 
-//	m_BackImage_Store.SetVertexData(color) ; 
 }
 
 void CWebBox::Render_BackImage()
@@ -576,10 +528,7 @@ void CWebBox::Render_BackImage()
 
 		if(m_Status == WEB_STATUS_BLUG)
 		{
-		//	m_BackImage.SetVertexData(color) ; 
 			
-		//	m_BackImage.SetPos(m_BackImagePos) ; 
-		//	m_BackImage.Draw(); 
 		}
 		else
 		{
@@ -587,11 +536,7 @@ void CWebBox::Render_BackImage()
 			{
 				D3DXVECTOR2 vi ; 
 				vi.x = 800.f / 1024.f ; vi.y = 600.f / 768.f ; 
-		//		m_BackImage_Store.SetScale(vi) ; 
 			}
-		//	m_BackImage_Store.SetVertexData(color) ; 			
-		//	m_BackImage_Store.SetPos(m_BackImagePos_Store) ; 
-		//	m_BackImage_Store.Draw()  ; 
 		}
 
 		if(m_nStartWebCount > BACK_IMAGE_COUNT)
@@ -612,7 +557,6 @@ void CWebBox::Refresh_Web()
 	char address[512], postdata[WEB_STR_LEN], header[WEB_STR_LEN];
 
 	ZeroMemory( address, 512 );
-//	wsprintf( address, WEB_ADDRESS_DEFAULT );
 	sprintf_s( address, _countof( address ), GetAddress() );
 
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_JAP || g_xFlyffConfig->GetMainLanguage() == LANG_THA || g_xFlyffConfig->GetMainLanguage() == LANG_USA || g_xFlyffConfig->GetMainLanguage() == LANG_PHP || g_xFlyffConfig->GetMainLanguage() == LANG_ID || g_xFlyffConfig->GetMainLanguage() == LANG_TWN || g_xFlyffConfig->GetMainLanguage() == LANG_GER || g_xFlyffConfig->GetMainLanguage() == LANG_SPA || g_xFlyffConfig->GetMainLanguage() == LANG_FRE || g_xFlyffConfig->GetMainLanguage() == LANG_POR || g_xFlyffConfig->GetMainLanguage() == LANG_VTN || g_xFlyffConfig->GetMainLanguage() == LANG_RUS )
@@ -759,7 +703,6 @@ bool CWebBox::Process(HWND hWnd,HINSTANCE hInstance, char* szUser, u_long nPlaye
 		D3DDEVICE->SetDialogBoxMode( TRUE );
 		Start_WebBox( hWnd, hInstance, WEB_DEFAULT_X, WEB_DEFAULT_Y, NULL );
 
-//		wsprintf( address, WEB_ADDRESS_DEFAULT );
 		FLSPrintf( address, _countof( address ), GetAddress() );
 		if( g_xFlyffConfig->GetMainLanguage() == LANG_JAP || g_xFlyffConfig->GetMainLanguage() == LANG_THA || g_xFlyffConfig->GetMainLanguage() == LANG_USA || g_xFlyffConfig->GetMainLanguage() == LANG_PHP || g_xFlyffConfig->GetMainLanguage() == LANG_ID || g_xFlyffConfig->GetMainLanguage() == LANG_TWN || g_xFlyffConfig->GetMainLanguage() == LANG_GER || g_xFlyffConfig->GetMainLanguage() == LANG_SPA || g_xFlyffConfig->GetMainLanguage() == LANG_FRE || g_xFlyffConfig->GetMainLanguage() == LANG_HK || g_xFlyffConfig->GetMainLanguage() == LANG_POR || g_xFlyffConfig->GetMainLanguage() == LANG_VTN || g_xFlyffConfig->GetMainLanguage() == LANG_RUS )
 		{
@@ -834,7 +777,6 @@ bool CWebBox::Process(HWND hWnd,HINSTANCE hInstance, char* szUser, u_long nPlaye
 			else if( g_xFlyffConfig->GetMainLanguage() == LANG_GER || g_xFlyffConfig->GetMainLanguage() == LANG_FRE || g_xFlyffConfig->GetMainLanguage() == LANG_USA )
 			{
 				FLSPrintf( postdata, _countof( postdata ), WEB_POSTDATA, m_szUser, m_nPlayer, m_nServer, m_nLevel, out, g_Neuz.m_szCheck );
-//				FLTRACE_LOG( PROGRAM_NAME, postdata );
 			}
 			else if( g_xFlyffConfig->GetMainLanguage() == LANG_TWN )
 			{
@@ -908,13 +850,9 @@ bool CWebBox::Get_Start()
 
 void CWebBox::Set_Start()
 {
-//	m_hBackDC	= NULL;
-//	m_hParentDC	= NULL;
-//	m_Bitmap	= NULL;
 	m_bStart	= true;
 	m_bEnd	= false;
 	m_bStartWeb		= true;
-//	m_bStartWeb		= false;
 }
 
 void CWebBox::Set_End()
@@ -930,9 +868,6 @@ void CWebBox::Set_End()
 
 void CWebBox::UpDate( HDC hdc )
 {	
-//	HDC subdc	= GetDC( m_hSubWindow );
-//	BitBlt( hdc, 0, 0, g_nGameWidth, g_nGameHeight, m_hBackDC, 0, 0, SRCCOPY );
-//	ReleaseDC( m_hSubWindow, hdc );
 }
 
 /*

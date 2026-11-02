@@ -20,7 +20,6 @@ public:
 	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
 	virtual	void OnInitialUpdate();
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-//	virtual void OnMouseWndSurface( CPoint point );
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 	virtual	BOOL Process();
 
@@ -49,7 +48,6 @@ public:
 
 	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
 	virtual	void OnInitialUpdate(); 
-//	virtual void OnMouseWndSurface( CPoint point );
 
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 	virtual void OnMouseWndSurface( CPoint point );

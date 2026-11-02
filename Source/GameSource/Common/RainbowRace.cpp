@@ -262,21 +262,9 @@ CRainbowRaceMng* CRainbowRaceMng::GetInstance()
 }
 
 // BOOL CRainbowRaceMng::LoadScript()
-// {
-// 	const TCHAR szFileName[]	= _T( "RainbowRace.lua" );
 // 
-// 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-// 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
 // 
-// 	if( m_Lua.RunScript( szFullPath ) != 0 )
-// 	{
-// 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
-// 		exit(0);
-// 	}
-// 	m_Lua.Pop( 0 );
 // 
-// 	return TRUE;
-// }
 
 void CRainbowRaceMng::Process()
 {
@@ -311,7 +299,6 @@ void CRainbowRaceMng::Process()
 		{
 			if( !IsApplicationTime() )
 			{
-				//g_DPCoreClient.SendCaption( "The Rainbow application time has ended!!" );	
 				
 				SetNextTime( 0 );
 				SetState( RR_CLOSED );
@@ -323,7 +310,6 @@ void CRainbowRaceMng::Process()
 		{
 			if( GetApplicantNum() > 0 )
 			{
-//				SetNextTime( dwTick + static_cast<DWORD>( m_Lua.GetGlobalNumber( "Wait_Time" ) ) );
 
 				const int Day				= GetCurrentDay();
 				const DWORD WaitingTick		= GetWaitingTick( Day );
@@ -343,7 +329,6 @@ void CRainbowRaceMng::Process()
 		{
 			if( GetNextTime() < dwTick )
 			{
-//				SetNextTime( dwTick + static_cast<DWORD>( m_Lua.GetGlobalNumber( "Ready_Time" ) ) );
 
 				const int Day				= GetCurrentDay();
 				const DWORD ReadyTick		= GetReadyTick( Day );
@@ -360,7 +345,6 @@ void CRainbowRaceMng::Process()
 		{
 			if( GetNextTime() < dwTick )
 			{
-//				SetNPC();	// Create the progress NPC
 				if( SetNPC() == false )
 				{
 					RemoveNPC();
@@ -372,7 +356,6 @@ void CRainbowRaceMng::Process()
 				}
 
 				g_DPCoreClient.SendCaption( GETTEXT( TID_GAME_RAINBOWRACE_CAPTION_START ) );
-//				SetNextTime( dwTick + static_cast<DWORD>( m_Lua.GetGlobalNumber( "Progress_Time" ) ) );
 
 				const int Day				= GetCurrentDay();
 				const DWORD ProgressTick	= GetProgressTick( Day );
@@ -413,16 +396,8 @@ void CRainbowRaceMng::Process()
 
 BOOL CRainbowRaceMng::IsApplicationTime()
 {
-// 	BOOL bIsAppTime = FALSE;
-// 	if( m_Lua.GetLuaFunction( "IsApplicationTime" ) )
-// 	{
-// 		m_Lua.CallLuaFunction( 0, 1 );
-// 		bIsAppTime = static_cast<BOOL>( m_Lua.ToBool( -1 ) );
-// 	}
 // 
-// 	m_Lua.Pop( 0 );
 // 
-// 	return bIsAppTime;
 
 	const int Day = CalcCurrentDay();
 
@@ -447,16 +422,8 @@ BOOL CRainbowRaceMng::IsApplicationTime()
 
 BOOL CRainbowRaceMng::IsOpenTime()
 {
-// 	BOOL bIsOpenTime = FALSE;
-// 	if( m_Lua.GetLuaFunction( "IsOpenTime" ) )
-// 	{
-// 		m_Lua.CallLuaFunction( 0, 1 );
-// 		bIsOpenTime = static_cast<BOOL>( m_Lua.ToBool( -1 ) );
-// 	}
 // 
-// 	m_Lua.Pop( 0 );
 // 
-// 	return bIsOpenTime;
 
 	const int Day = GetCurrentDay();
 
@@ -511,13 +478,6 @@ void CRainbowRaceMng::SetApplicationUser( FLWSUser* pUser )
 		}
 	}
 
-// 	int nPayPenya = 0;
-// 	if( m_Lua.GetLuaFunction( "GetPayPenya" ) )
-// 	{
-// 		m_Lua.CallLuaFunction( 0, 1 );
-// 		nPayPenya = (int)( m_Lua.ToNumber( -1 ) );
-// 	}
-// 	m_Lua.Pop( 0 );
 
 	const int Day			= GetCurrentDay();
 	const int nPayPenya		= GetApplicationPenya( Day );
@@ -598,52 +558,10 @@ void CRainbowRaceMng::BeginRainbowRace()
 
 bool CRainbowRaceMng::SetNPC()
 {
-// 	m_Lua.GetGloabal( "tNPC" );
 // 
-// 	m_Lua.PushNil();
-// 	while( m_Lua.TableLoop( -2 ) )
-// 	{
-// 		DWORD dwNPCID = CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strNPCId" ) );
-// 		string strCharKey = m_Lua.GetFieldToString( -1, "strCharKey" );
-// 		float x = static_cast<float>( m_Lua.GetFieldToNumber( -1, "xPos" ) );
-// 		float y = static_cast<float>( m_Lua.GetFieldToNumber( -1, "yPos" ) );
-// 		float z = static_cast<float>( m_Lua.GetFieldToNumber( -1, "zPos" ) );
-// 		D3DXVECTOR3 vPos( x, y, z );
 // 		
-// 		CMover* pMover	= (CMover*)CreateObj( D3DDEVICE, OT_MOVER, dwNPCID );
-// 		if( !pMover )
-// 		{
 // 			FLERROR_LOG( PROGRAM_NAME, _T( "pMover is NULL - %s, %s" ),
-// 					m_Lua.GetFieldToString( -1, "strNPCId" ), strCharKey.c_str() );
-// 			return;
-// 		}
-// 		FLStrcpy( pMover->m_szCharacterKey, _countof( pMover->m_szCharacterKey ), strCharKey.c_str() );
-// 		pMover->InitNPCProperty();
-// 		pMover->InitCharacter( pMover->GetCharacter() );
-// 		pMover->SetPos( vPos );
-// 		pMover->InitMotion( MTI_STAND );
-// 		pMover->UpdateLocalMatrix();
-// 		pMover->AddItToGlobalId();
-// 		CWorld* pWorld	= g_WorldMng.GetWorld( WI_WORLD_MADRIGAL );
-// 		if( pWorld )
-// 		{
-// 			if( pWorld->ADDOBJ( pMover, FALSE, nDefaultLayer ) == TRUE )
-// 			{
-// 				m_vecNPCId.push_back( pMover->GetId() );
-// 			}
-// 			else
-// 			{
-// 				SAFE_DELETE( pMover );
-// 			}
-// 		}
-// 		else
-// 		{
-// 			SAFE_DELETE( pMover );
-// 		}
 // 
-// 		m_Lua.Pop( 1 );
-// 	}
-// 	m_Lua.Pop( 0 );
 
 	for( nsRainbowRaceData::NPCDataVec::const_iterator pos = m_NPCData.begin(); pos != m_NPCData.end(); ++pos )
 	{
@@ -734,59 +652,14 @@ void CRainbowRaceMng::SetRanking( FLWSUser* pUser )
 
 void CRainbowRaceMng::SetPrize()
 {
-// 	int nCount = 0;
-// 	if( m_Lua.GetLuaFunction( "GetPrize" ) )
-// 	{
-// 		m_Lua.CallLuaFunction( 0, 1 );
-// 		if( m_Lua.IsNil( -1 ) )
-// 		{
-// 			m_Lua.Pop( 0 );
-// 			return;
-// 		}
-// 	}
 // 
-// 	m_Lua.PushNil();
-// 	while( m_Lua.TableLoop( -2 ) )
-// 	{
-// 		int nPenya = 0;
 // 		FLItemElem itemElem;
 // 		
-// 		DWORD dwItemId = static_cast<DWORD>( CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strItemId" ) ) );
-// 		if( dwItemId != NULL_ID )
-// 		{
-// 			itemElem.m_dwItemId = dwItemId;
-// 			itemElem.m_nItemNum = static_cast<int>( m_Lua.GetFieldToNumber( -1, "nItemNum" ) );
-// 			itemElem.SetFlag( static_cast<BYTE>( m_Lua.GetFieldToNumber( -2, "byFlag" ) ) );
-// 			itemElem.m_bCharged = itemElem.GetProp()->bCharged;
-// 		}
-// 		nPenya = static_cast<int>( m_Lua.GetFieldToNumber( -1, "nPenya" ) * GetApplicantNum() );
-// 		if( nPenya < 0 ) // if overflow, 0 Penya
-// 			nPenya = 0;
 // 		
-// 		if( (int)( m_vecdwRankingId.size() ) <= nCount )	// Stop if fewer ranked players than prizes.
-// 			break;
 // 
-// 		char szTitle[100] = {0,}, szText[255] = {0,}, szTemp[100] = {0,};
-// 		FLSPrintf( szTitle, _countof( szTitle ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TITLE ) );
-// 		FLSPrintf( szText, _countof( szText ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TEXT_RANKING ), nCount+1 );
-// 		if( nPenya > 0 )	// If Penya is given, show the Penya amount in the mail body
-// 		{
-// 			FLSPrintf( szTemp, _countof( szTemp ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TEXT_PENYA ), nPenya );
-// 			FLStrcat( szText, _countof( szText ), szTemp );
-// 		}
 // 
-// 		if( dwItemId != NULL_ID )	// If an item is given, show the item name and count in the mail body
-// 		{
-// 			FLSPrintf( szTemp, _countof( szTemp ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TEXT_ITEM ), itemElem.GetName(), itemElem.m_nItemNum );
-// 			FLStrcat( szText, _countof( szText ), szTemp );
-// 		}
 // 
-// 		g_dpDBClient.SendQueryPostMail( m_vecdwRankingId[nCount], 0, itemElem, nPenya, szTitle, szText );
-// 		nCount++;
-// 		m_Lua.Pop( 1 );
-// 	}
 // 
-// 	m_Lua.Pop( 0 );
 
 	if( m_vecdwRankingId.empty() == true )
 	{
@@ -850,33 +723,8 @@ void CRainbowRaceMng::SetPrize()
 
 void CRainbowRaceMng::SetMiniGamePrize( DWORD dwTick )
 {
-// 	for( std::vector<MINIGMAME_PRIZE_LIST>::iterator it=m_vecMiniGamePrizeList.begin(); it!=m_vecMiniGamePrizeList.end(); )
-// 	{
-// 		if( (dwTick != 0) && ((*it).dwCompletedTick + SEC(15) > dwTick) )
-// 		{
-// 			it++;
-// 			continue;
-// 		}
 // 	
-// 		if( m_Lua.GetLuaFunction( "GetMiniGamePrize" ) )
-// 		{
-// 			m_Lua.PushNumber( (*it).nCompletedNum );
-// 			m_Lua.CallLuaFunction( 1, 1 );
-// 			if( !m_Lua.IsNil( -1 ) )
-// 			{
 // 				FLItemElem itemElem;
-// 				itemElem.m_dwItemId = static_cast<DWORD>( CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strItemId" ) ) );
-// 				itemElem.m_nItemNum = static_cast<int>( m_Lua.GetFieldToNumber( -1, "nItemNum" ) );
-// 				itemElem.SetFlag( static_cast<BYTE>( m_Lua.GetFieldToNumber( -1, "byFlag" ) ) );
-// 				itemElem.m_bCharged = itemElem.GetProp()->bCharged;
-// 				char szText[128] = {0,};
-// 				FLStrcpy( szText, _countof( szText ), GETTEXT( TID_GAME_RAINBOWRACE_MINIGAMEPRIZE ) );
-// 				g_dpDBClient.SendQueryPostMail( (*it).dwPlayerId, 0, itemElem, 0, szText, szText );
-// 			}
-// 		}
-// 		it = m_vecMiniGamePrizeList.erase( it );
-// 		m_Lua.Pop( 0 );
-// 	}
 
 
 	const int Day = GetCurrentDay();

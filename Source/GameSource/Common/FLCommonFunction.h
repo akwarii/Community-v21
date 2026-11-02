@@ -14,7 +14,6 @@ class FLCommonFunction
 		static DWORD	GetSubLineJob( const DWORD dwJob );
 		static DWORD	GetJobSkillCount( const DWORD dwJob );
 		static bool		IsMasterJob( const DWORD dwJob );
-//		static int		GetTotalStatPoint( const DWORD _Job, const DWORD _Level );
 };
 
 #endif // __FLCOMMONFUNCTION_H__

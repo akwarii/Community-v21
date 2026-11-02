@@ -36,7 +36,6 @@ BOOL CUltimateWeapon::Load_GemAbility()
 	if( !s.Load( "Ultimate_GemAbility.txt" ) )
 		return FALSE;
 	
-//	int nMaxGemNum = 0;
 	s.GetToken();
 	while( s.tok != FINISHED )
 	{
@@ -243,9 +242,6 @@ int CUltimateWeapon::MakeGem( FLWSUser* pUser, OBJID objItemId, int & nNum )
 	}
 	
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "-";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "ULTIMATE_MAKEGEM";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_MAKEGEM" );
@@ -266,7 +262,6 @@ int CUltimateWeapon::MakeGem( FLWSUser* pUser, OBJID objItemId, int & nNum )
 		itemElem.m_nHitPoint	= 0;
 
 		pUser->CreateItem( &itemElem );
-		//aLogItem.RecvName = "ULTIMATE_MAKEGEM_SUCCESS";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_MAKEGEM_SUCCESS" );
 		g_DPSrvr.OnLogItem( aLogItem, &itemElem, nItemNum );
 		return ULTIMATE_SUCCESS;
@@ -320,9 +315,6 @@ int CUltimateWeapon::SetGem( FLWSUser* pUser, OBJID objItemId, OBJID objGemItemI
 	
 	// Delete gem
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "-";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "ULTIMATE_PIERCING";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_PIERCING" );
@@ -338,12 +330,10 @@ int CUltimateWeapon::SetGem( FLWSUser* pUser, OBJID objItemId, OBJID objGemItemI
 //sun: 12, Weapon piercing
 		pUser->UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_ULTIMATE_PIERCING, MAKELONG( nCount, dwSetItemId ) );
 
-		//aLogItem.RecvName = "ULTIMATE_PIERCING_SUCCESS";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_PIERCING_SUCCESS" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemElem, 1 );
 		return ULTIMATE_SUCCESS;	
 	}
-	//aLogItem.RecvName = "ULTIMATE_PIERCING_FAILED";
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_PIERCING_FAILED" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemElem );
 	return ULTIMATE_FAILED;
@@ -389,9 +379,6 @@ int CUltimateWeapon::RemoveGem( FLWSUser* pUser, OBJID objItemId, OBJID objItemG
 
 	// Delete Moonstone
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "-";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "ULTIMATE_PIERCING_REMOVE";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_PIERCING_REMOVE" );
@@ -410,7 +397,6 @@ int CUltimateWeapon::RemoveGem( FLWSUser* pUser, OBJID objItemId, OBJID objItemG
 			if( pItemElem->GetUltimatePiercingItemID( i ) != 0 )
 			{
 				pUser->UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_ULTIMATE_PIERCING, MAKELONG( i, 0 ) );
-				//aLogItem.RecvName = "ULTIMATE_PIERCING_REMOVE_SUC";
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_PIERCING_REMOVE_SUC" );
 				g_DPSrvr.OnLogItem( aLogItem, pItemElem, 1 );
 				break;
@@ -418,7 +404,6 @@ int CUltimateWeapon::RemoveGem( FLWSUser* pUser, OBJID objItemId, OBJID objItemG
 		}
 		return ULTIMATE_SUCCESS;
 	}
-	//aLogItem.RecvName = "ULTIMATE_PIERCING_REMOVE_FAIL";
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_PIERCING_REMOVE_FAIL" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemElem );
 	return ULTIMATE_FAILED;
@@ -496,9 +481,6 @@ int CUltimateWeapon::MakeItem( FLWSUser* pUser, OBJID* objItemId )
 	}
 	
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "-";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "ULTIMATE_MAKEITEM";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_MAKEITEM" );
@@ -526,7 +508,6 @@ int CUltimateWeapon::MakeItem( FLWSUser* pUser, OBJID* objItemId )
 	itemElem.m_nHitPoint	= 0;
 	
 	pUser->CreateItem( &itemElem );
-	//aLogItem.RecvName = "ULTIMATE_MAKEITEM_SUCCESS";
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_MAKEITEM_SUCCESS" );
 	g_DPSrvr.OnLogItem( aLogItem, &itemElem, 1 );
 	
@@ -614,10 +595,6 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 	}
 
 	LogItemInfo aLogItem;
-//	aLogItem.Action = "-";
-//	aLogItem.SendName = pUser->GetName();
-//	strLog = strTemp + "TRANS";
-//	aLogItem.RecvName = (LPCTSTR)strLog;
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
     FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	strLog = strTemp + "TRANS";
@@ -653,9 +630,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 		pUser->RemoveItem( objItem, 1 );
 		if( pUser->CreateItem( &CreateItem ) )
 		{
-			//aLogItem.RecvName = "ULTIMATE_TRANS_SUCCESS";
 			strLog = strTemp + "TRANS_SUCCESS";
-			//aLogItem.RecvName = (LPCTSTR)strLog;
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), (LPCTSTR)strLog );
 			g_DPSrvr.OnLogItem( aLogItem, &CreateItem, 1 );
 			return ULTIMATE_SUCCESS;
@@ -665,18 +640,14 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 	{
 		if( !bSmelprot3 )
 		{
-			//aLogItem.RecvName = "ULTIMATE_TRANS_FAILED";
 			strLog = strTemp + "TRANS_FAILED";
-			//aLogItem.RecvName = (LPCTSTR)strLog;
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), (LPCTSTR)strLog );
 			g_DPSrvr.OnLogItem( aLogItem, pItemElemWeapon, 1 );
 			pUser->RemoveItem( objItem, 1 );
 		}
 		else
 		{
-			//aLogItem.RecvName = "ULTIMATE_TRANS_PROTECT";
 			strLog = strTemp + "TRANS_PROTECT";
-			//aLogItem.RecvName = (LPCTSTR)strLog;
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), (LPCTSTR)strLog );
 			g_DPSrvr.OnLogItem( aLogItem, pItemElemWeapon );
 		}
@@ -722,9 +693,6 @@ int CUltimateWeapon::EnchantWeapon( FLWSUser* pUser, OBJID objItem, OBJID objIte
 	
 	//Gem exhausted
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "-";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "ULTIMATE_ENCHANT";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_ENCHANT" );
@@ -745,7 +713,6 @@ int CUltimateWeapon::EnchantWeapon( FLWSUser* pUser, OBJID objItem, OBJID objIte
 //sun: 12, Weapon piercing
 			pUser->UpdateItem( (BYTE)pItemElemWeapon->m_dwObjId, UI_ULTIMATE_PIERCING_SIZE, pAbilityOpt - 5 );
 
-		//aLogItem.RecvName = "ULTIMATE_ENCHANT_SUCCESS";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_ENCHANT_SUCCESS" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemElemWeapon, 1 );
 		return ULTIMATE_SUCCESS;
@@ -754,13 +721,11 @@ int CUltimateWeapon::EnchantWeapon( FLWSUser* pUser, OBJID objItem, OBJID objIte
 	{
 		if( bSmelprot3 )	// When using Scroll of Protection (highest grade)
 		{
-			//aLogItem.RecvName = "ULTIMATE_ENCHANT_PROTECT";
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_ENCHANT_PROTECT" );
 			g_DPSrvr.OnLogItem( aLogItem, pItemElemWeapon );
 		}
 		else	// Ultimate weapon destroyed
 		{
-			//aLogItem.RecvName = "ULTIMATE_ENCHANT_FAILED";
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_ENCHANT_FAILED" );
 			g_DPSrvr.OnLogItem( aLogItem, pItemElemWeapon, 1 );
 			pUser->RemoveItem( objItem, 1 );
@@ -793,21 +758,18 @@ BYTE CUltimateWeapon::SmeltSafetyUltimate( FLWSUser* pUser, FLItemElem* pItemMai
 	//	Return if not an Ultimate weapon
 	if( pMainProp->dwReferStat1 != WEAPON_ULTIMATE )
 	{
-		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
 
 	//	Return if not a highest-grade Scroll of Protection
 	if( pProtScrProp->dwID != ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 ))
 	{
-		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return 0;
 	}
 
 	//	Return if the refine value exceeds the max value
 	if( pItemMain->GetAbilityOption() >= 10 )
 	{
-		//pUser->AddDefinedText( TID_UPGRADE_MAXOVER );
 		return 3;
 	}
 
@@ -822,9 +784,6 @@ BYTE CUltimateWeapon::SmeltSafetyUltimate( FLWSUser* pUser, FLItemElem* pItemMai
 
 
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "-";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "ULTIMATE_ENC_SMELTSAFETY";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_ENC_SMELTSAFETY" );
@@ -853,7 +812,6 @@ BYTE CUltimateWeapon::SmeltSafetyUltimate( FLWSUser* pUser, FLItemElem* pItemMai
 		if( ( pUser->IsMode( TRANSPARENT_MODE ) ) == 0 )
 			g_xWSUserManager->AddCreateSfxObj( ( CMover * )pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
 
-		//aLogItem.RecvName = "ULTIMATE_ENC_FAIL_SMELTSAFETY";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_ENC_FAIL_SMELTSAFETY" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
@@ -870,13 +828,11 @@ BYTE CUltimateWeapon::SmeltSafetyUltimate( FLWSUser* pUser, FLItemElem* pItemMai
 		if( pItemMain->GetAbilityOption() > 5 )
 			pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_ULTIMATE_PIERCING_SIZE, pItemMain->GetAbilityOption() - 5 );
 		
-		//aLogItem.RecvName = "ULTIMATE_ENC_SUC_SMELTSAFETY";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_ENC_SUC_SMELTSAFETY" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
 		return 1;
 	}
-//	return 0;
 }
 #endif // __WORLDSERVER
 

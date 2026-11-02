@@ -19,8 +19,6 @@ public:
 	BOOL	m_bReloadPro;
 
 // 	CMclCritSec		m_csAddrPmttd;
-// 	char	m_sAddrPmttd[128][16];
-// 	int		m_nSizeofAddrPmttd;
 	
 
 	CMclCritSec		m_csIPCut;
@@ -37,7 +35,6 @@ public:
 	virtual void	UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID idFrom );
 // Operations
 	void	CloseExistingConnection( LPCTSTR lpszAccount, LONG lError );
-//	bool	LoadAddrPmttd( LPCTSTR lpszFileName );
 	BOOL	LoadIPCut( LPCSTR lpszFileName );
 	void	DestroyPlayer( DPID dpid1, DPID dpid2 );
 

@@ -40,14 +40,12 @@ void CDPLoginSrvr::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/
 		case DPSYS_CREATEPLAYERORGROUP:
 			{
 				LPDPMSG_CREATEPLAYERORGROUP lpCreatePlayer	= (LPDPMSG_CREATEPLAYERORGROUP)lpMsg;
-//				g_MyTrace.Add( FLMyTrace::Key("Login" ), FALSE, "" );
 				OnAddConnection( lpCreatePlayer->dpId );
 				break;
 			}
 		case DPSYS_DESTROYPLAYERORGROUP:
 			{
 				LPDPMSG_DESTROYPLAYERORGROUP lpDestroyPlayer	= (LPDPMSG_DESTROYPLAYERORGROUP)lpMsg;
-//				g_MyTrace.Add( FLMyTrace::Key("Login" ), TRUE, "" );
 				OnRemoveConnection( lpDestroyPlayer->dpId );
 				break;
 			}

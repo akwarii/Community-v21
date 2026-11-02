@@ -30,47 +30,28 @@ public:
 };
 
 		//case SENDPLAYERLIST:
-		//	SendPlayerList( pQuery, lpDbOverlappedPlus );
-		//	break;
 		//case JOIN:
-		//	Join( pQuery, pQuery1, pQueryLog, lpDbOverlappedPlus );
-		//	break;
 		//case CREATEPLAYER:
-		//	CreatePlayer( pQuery, lpDbOverlappedPlus );
-		//	break;
 		//case REMOVEPLAYER:
-		//	RemovePlayer( pQuery, lpDbOverlappedPlus );
-		//	break;
 		//case QM_LOGIN_PROTECT:
-		//	LoginProtectCert( pQuery, lpDbOverlappedPlus );
-		//	break;
 
 //
 //class FLQuery_DisableItems : public FLQueryCommand_HasOverlappedPlus
-//{
 //public:
 //	FLQuery_DisableItems::FLQuery_DisableItems( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize ) 
 //		: FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) {}
 //
-//	virtual void			Execute( CQuery & query );
-//};
 //
 //
 //class FLQuery_DeleteDisableItems : public FLQueryCommand_HasOverlappedPlus
-//{
 //public:
 //	FLQuery_DeleteDisableItems::FLQuery_DeleteDisableItems( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize ) 
 //		: FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) {}
 //
-//	virtual void			Execute( CQuery & query );
-//};
 //
 //
 //class FLQuery_InsertItems : public FLQueryCommand_HasOverlappedPlus
-//{
 //public:
 //	FLQuery_InsertItems::FLQuery_InsertItems( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize ) 
 //		: FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) {}
 //
-//	virtual void			Execute( CQuery & query );
-//};

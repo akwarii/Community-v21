@@ -101,7 +101,6 @@ void CWndFriendCtrl::OnDraw( C2DRender* p2DRender )
 	TEXTUREVERTEX2* pVertex = new TEXTUREVERTEX2[ 6 * 3 * nMax ];
 	TEXTUREVERTEX2* pVertices = pVertex;
 	
-//	for( int i = 0; i < m_wndScrollBar.GetScrollPos() && iter != g_WndMng.m_Messenger.m_aFriend.end(); i++, iter++, m_nDrawCount++ );
 	int i = 0;
 	m_nDrawCount = m_wndScrollBar.GetScrollPos();
 	// Draw Select

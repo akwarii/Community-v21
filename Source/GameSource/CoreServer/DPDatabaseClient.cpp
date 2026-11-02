@@ -71,14 +71,7 @@ void CDPDatabaseClient::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSi
 	if( pfn ) {
 		( this->*( pfn ) )( ar );
 	}
-//	else {
-//		switch( dw ) {
 //			default:
-//				FLTRACE_LOG( PROGRAM_NAME, _T( "Handler not found(%08x)" ), dw );
-//				FLASSERT( 0 );
-//				break;
-//		}
-//	}
 }
 
 void CDPDatabaseClient::OnPartyName( CAr & ar )
@@ -489,10 +482,6 @@ void CDPDatabaseClient::OnBuyingInfo( CAr & ar )
 
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
 	CPlayer* pPlayer	= g_PlayerMng.GetPlayer( bi2.dwPlayerId );
-// 	if( pPlayer != NULL && g_DPCacheSrvr.IsEmptyConnectedClient() == false )
-// 	{
-// 		g_DPCacheSrvr.SendBuyingInfo( &bi2, pPlayer );
-// 	}
 
 	if( pPlayer != NULL )
 	{
@@ -555,9 +544,7 @@ void CDPDatabaseClient::OnSetPlayerName( CAr & ar )
 		CPlayer* pPlayer	= g_PlayerMng.GetPlayer( idPlayer );
 		if( pPlayer )
 		{
-//			g_PlayerMng.m_str2.erase( pPlayer->lpszPlayer );
 			FLStrcpy( pPlayer->lpszPlayer, _countof( pPlayer->lpszPlayer ), lpszPlayer );
-//			g_PlayerMng.m_str2.insert( std::map<string, CPlayer*>::value_type( pPlayer->lpszPlayer, pPlayer ) );
 		}
 		CWantedList::GetInstance().Rename( idPlayer, lpszPlayer );
 		g_DPCacheSrvr.SendSetPlayerName( idPlayer, lpszPlayer );

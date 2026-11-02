@@ -194,7 +194,6 @@ void	CDPCertified::SendPacket( const FLPacket* pPacket )
 
 void CDPCertified::OnKeepAlive( CAr & ar, DPID )
 {
-//	BEFORESENDSOLE( ar2, PACKETTYPE_KEEP_ALIVE, DPID_UNKNOWN );
 	BEFORESEND( ar2, PACKETTYPE_KEEP_ALIVE );
 	SEND( ar2, this, DPID_SERVERPLAYER );
 }
@@ -206,7 +205,6 @@ void CDPCertified::OnCertifyAck( CAr & ar, DPID )
 	ar >> g_Neuz.m_dwAuthKey;
 	ar >> g_Neuz.m_cbAccountFlag;
 
-	//ar.ReadString( g_Neuz.m_szGPotatoNo, _countof( g_Neuz.m_szGPotatoNo ) );
 	char temp[256];
 	ar.ReadString( temp, _countof( g_Neuz.m_szGPotatoNo ) );
 	ar.ReadString( g_Neuz.m_szCheck, _countof( g_Neuz.m_szCheck ) );
@@ -283,7 +281,6 @@ void CDPCertified::OnErrorString( CAr & ar, DPID dpid )
 		pWndLogin->GetDlgItem( WIDC_OK )->EnableWindow( TRUE );
 
 	// After displaying the error, send a packet so the socket gets disconnected. The pain of not being able to shutdown
-	// BEFORESENDSOLE( arWrite, PACKETTYPE_ERROR, DPID_UNKNOWN );
 	BEFORESEND( arWrite, PACKETTYPE_ERROR);		// chipi_090219
 	SEND( arWrite, this, DPID_SERVERPLAYER );
 }
@@ -396,7 +393,6 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 					pWndLogin->GetDlgItem( WIDC_OK )->EnableWindow( TRUE );
 
 				// After displaying the error, send a packet so the socket gets disconnected. The pain of not being able to shutdown
-				//BEFORESENDSOLE( ar, PACKETTYPE_ERROR, DPID_UNKNOWN );
 				BEFORESEND( ar, PACKETTYPE_ERROR );		// chipi_090219 
 				SEND( ar, this, DPID_SERVERPLAYER );
 

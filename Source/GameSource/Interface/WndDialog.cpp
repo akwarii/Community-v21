@@ -647,7 +647,6 @@ void CWndDialog::MakeContextButton()
 		// When it is cut off in the middle
 		if( dwMark == 1 || dwMark == 2 ) //bKeyButton == TRUE )
 		{
-			//bKeyButton = FALSE;
 			bLinkWord = TRUE;
 			m_aContextButton[ m_nContextButtonNum ].rect = rectWord;
 			m_aContextButton[ m_nContextButtonNum ].bStatus = FALSE;
@@ -697,7 +696,6 @@ void CWndDialog::RemoveKeyButton( LPCTSTR lpszKey )
 	for( int i = 0; i < m_nKeyButtonNum; i++ )
 	{
 		lpKeyButton = &m_aKeyButton[ i ];
-		//if( strcmp( lpKeyButton->szWord, lpszWord ) == 0 )
 		if( strcmp( lpKeyButton->szKey, lpszKey ) == 0 )
 		{
 			for( int j = i; j < m_nKeyButtonNum - 1; j++ )
@@ -739,7 +737,6 @@ void CWndDialog::MakeKeyButton()
 
 		CSize size = m_pFont->GetTextExtent( pWndButton->szWord );
 		size.cx += 16;
-		//size.cy += 4;
 		pWndButton->bStatus = FALSE;
 		
 		pWndButton->rect = CRect( lpWndCtrl->rect.left + x, lpWndCtrl->rect.top + y * dwMaxHeight, 

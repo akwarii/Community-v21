@@ -12,14 +12,6 @@ FLItemGold_LogQuery::FLItemGold_LogQuery( const LogItemInfo & info ) : m_kInfo( 
 
 bool FLItemGold_LogQuery::Execute( CQuery & query )
 {
-// 	char szQuery[ MAX_QUERY_SIZE ] = { 0 };
-// 	CDbManager::DBQryNewItemLog( szQuery, _countof( szQuery ), m_kInfo );
-// 	if( query.Exec( szQuery ) == FALSE )
-// 	{
-// 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAIL - ITEM LOG(%s) ]" ), szQuery );
-// 		return false;
-// 	}
-// 	return true;
 
 	return CDbManager::DBQryNewItemLog( query, m_kInfo ) != FALSE;
 }
@@ -49,14 +41,7 @@ bool FLItem_LogQuery::Execute( CQuery & query )
 		return false;
 	}
 
-// 	CDbManager::DBQryNewItemLog( szQuery, _countof( szQuery ), m_kItemInfo );
 // 
-// 	if( FALSE == query.Exec( szQuery ) )
-// 	{
-// 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
-// 		return FALSE;
-// 	}
-// 	return TRUE;
 
 	return CDbManager::DBQryNewItemLog( query, m_kItemInfo ) != FALSE;
 }

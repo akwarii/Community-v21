@@ -10,7 +10,6 @@ CMiniGameDiceplay::CMiniGameDiceplay(void)
 CMiniGameDiceplay::CMiniGameDiceplay( CMiniGameBase* /*pMiniGame*/ )
 : m_nTargetNum( xRandom( 2, 13 ) )
 {
-//	CMiniGameDiceplay* pMiniGameDiceplay = static_cast<CMiniGameDiceplay*>( pMiniGame );
 }
 
 CMiniGameDiceplay::~CMiniGameDiceplay(void)

@@ -149,7 +149,6 @@ void	CAction::ClearState( void )
 {
 	DWORD dwState = m_dwState;
 	// Do not reset everything at once with 0xFFFFFFFF.
-//	ResetState( OBJSTA_MOVE_ALL | OBJSTA_TURN_ALL | OBJSTA_LOOK_ALL | OBJSTA_JUMP_ALL | OBJSTA_ATK_ALL | OBJSTA_DMG_ALL );
 	ResetState( OBJSTA_ALL );
 	
 	if( m_dwState )

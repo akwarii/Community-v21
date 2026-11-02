@@ -176,7 +176,6 @@ void CGuildHouseBase::Setup( const HOUSING_ITEM& kInfo )
 	SendClientToWorld( GUILDHOUSE_PCKTTYPE_SETUP, kSendInfo, kInfo.m_nSlotIndex );
 	m_dwSelectedObjID = NULL_ID;
 	m_iMode = 0;
-	//m_nExtraExp = 0;  //gmpbigsun: the bubble time gauge was being reset... it seems it was initialized without thinking...
 }
 
 void CGuildHouseBase::Reset( )
@@ -519,7 +518,6 @@ BOOL CGuildHouseBase::PreCheckPacket( FLWSUser* pUser, int nPacketType, GH_Fntr_
 				}
 
 				
-				//int nPayPenya = gfi.dwItemId * GetUpkeepPenya();
 				//-->
 				const __int64 n64PayPenya	= gfi.dwItemId * GetUpkeepPenya();
 				if( n64PayPenya < 0 || n64PayPenya > INT_MAX )
@@ -529,7 +527,6 @@ BOOL CGuildHouseBase::PreCheckPacket( FLWSUser* pUser, int nPacketType, GH_Fntr_
 				}
 				const int nPayPenya		= static_cast< int >( n64PayPenya );
 
-				//if( pUser->GetGold() >= nPayPenya )
 				//-->
 				if( pUser->CheckUserGold( nPayPenya, false ) == true )
 				{
@@ -638,9 +635,6 @@ void CGuildHouseBase::SetApplyDST( FLWSUser* pUser )
 				{
 					g_xApplyItemEffect->SetDestParameter( pUser, Nth, pItemProp );
 				}
-// 				g_xApplyItemEffect->SetDestParameter( pUser, 0, pItemProp );
-// 				g_xApplyItemEffect->SetDestParameter( pUser, 1, pItemProp );
-// 				g_xApplyItemEffect->SetDestParameter( pUser, 2, pItemProp );
 			}
 		}
 	}
@@ -662,9 +656,6 @@ void CGuildHouseBase::ResetApplyDST( FLWSUser* pUser )
 				{
 					g_xApplyItemEffect->ResetDestParameter( pUser, Nth, pItemProp );
 				}
-// 				g_xApplyItemEffect->ResetDestParameter( pUser, 0, pItemProp );
-// 				g_xApplyItemEffect->ResetDestParameter( pUser, 1, pItemProp );
-// 				g_xApplyItemEffect->ResetDestParameter( pUser, 2, pItemProp );
 			}
 		}
 	}
@@ -687,9 +678,6 @@ void CGuildHouseBase::SetDSTFunriture( PT_ITEM_SPEC pItemProp )
 				{
 					g_xApplyItemEffect->SetDestParameter( pUser, Nth, pItemProp );
 				}
-// 				g_xApplyItemEffect->SetDestParameter( pUser, 0, pItemProp );
-// 				g_xApplyItemEffect->SetDestParameter( pUser, 1, pItemProp );
-// 				g_xApplyItemEffect->SetDestParameter( pUser, 2, pItemProp );
 			}
 		}
 	}
@@ -712,9 +700,6 @@ void CGuildHouseBase::ResetDSTFunriture( PT_ITEM_SPEC pItemProp )
 				{
 					g_xApplyItemEffect->ResetDestParameter( pUser, Nth, pItemProp );
 				}
-// 				g_xApplyItemEffect->ResetDestParameter( pUser, 0, pItemProp );
-// 				g_xApplyItemEffect->ResetDestParameter( pUser, 1, pItemProp );
-// 				g_xApplyItemEffect->ResetDestParameter( pUser, 2, pItemProp );
 			}
 		}
 	}
@@ -1445,8 +1430,6 @@ void CGuildHouseMng::OnBuyGuildHouse( CAr & ar )
 		{
 			pGuildHouse->SerializeAllInfo( ar );
 			FLWSUser* pUser = static_cast<FLWSUser*>( prj.GetUserByID( dwPlayerId ) );
-			//if( IsValidObj( pUser ) )
-			//	pUser->AddDefinedText( TID_GAME_GUILDHOUSE_PURCHASE );
 
 			CGuild* pGuild = g_GuildMng.GetGuild( dwGuildId );
 			if( pGuild )
@@ -1717,8 +1700,6 @@ void CGuildHouseMng::ProcessExpired()
 #endif // __GUILD_HOUSE_MIDDLE
 			}
 		//	Feature removed (left in case it is needed later...
-		//	else if( it->second->GetFurnitureListSize() == 0 )	// If the guild house is inactive and the furniture list is empty, destroy the guild house.
-		//		GuildHouseDBMng->PostRequest( GUILDHOUSE_REMOVE, NULL, 0, it->first );
 		}
 	}
 }
@@ -1813,7 +1794,6 @@ BOOL CGuildHouseMng::DBLoadGuildHouse( CQuery* pQuery )
 		}
 		else
 		{
-			//return FALSE;
 		}
 
 		if( pQuery->Execute( "usp_GuildHouse_Tender_Load %d, '%02d', '%c'", ptTenderData->nTenderId, g_appInfo.dwSys, 'T' ) )
@@ -1838,7 +1818,6 @@ BOOL CGuildHouseMng::DBLoadGuildHouse( CQuery* pQuery )
 		}
 		else
 		{
-			//return FALSE;
 		}
 	}
 	else

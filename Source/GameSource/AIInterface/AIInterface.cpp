@@ -341,7 +341,6 @@ FLAggro * CAIAggroInterface::GetAggroMng()
 void CAIAggroInterface::Init()
 {
 	GetAggroMng()->Clear();
-	//m_AggroMng.Clear();
 }
 
 
@@ -354,8 +353,6 @@ CMover * CAIAggroInterface::ScanTargetByContidion( const int nRangeMeter, const 
 	if( GetAggroMng() != NULL && GetAggroMng()->GetMaxAggro( aggroOBJID ) == TRUE )
 	{
 		CMover * pAggroTarget	= prj.GetMover( aggroOBJID );
-		//if( IsValidObj( static_cast< CObj * >( static_cast< CCtrl * >( pAggroTarget ) ) ) == FALSE ||
-		//if( IsValidObj( ( CObj * )pAggroTarget ) == FALSE ||
 		if( IsValidObj( (CObj*)pAggroTarget ) == FALSE ||
 			pAggroTarget->GetWorld()->GetID() != GetWorld()->GetID() ||
 			pAggroTarget->IsDie() == TRUE ||
@@ -412,7 +409,6 @@ void CAIAggroInterface::SendAIMsg( DWORD dwMessage, DWORD dwParam1 /*= 0*/, DWOR
 		case AIMSG_DAMAGE:
 			{
 				const OBJID objid = ( OBJID )dwParam1;
-				//const int nDamage		= ( dwParam2 == 0 ); ? 1 : ( int )dwParam2;
 				const int nDamage		= dwParam2;
 				if( nDamage <= 0 )
 					break;

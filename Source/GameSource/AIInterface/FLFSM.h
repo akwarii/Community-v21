@@ -46,7 +46,6 @@ public:
 
 	virtual FLAggro *		GetAggroMng() = 0;
 
-	//virtual const FLAIOptionalFlags &	GetOptionalFlags() const = 0;
 	virtual FLAIOptionalFlags &	GetOptionalFlags() = 0;
 
 protected:
@@ -106,11 +105,9 @@ public:
 	void					ChangeState( FLState & State ); 
 	CMover &				GetMover();
 
-	//virtual const FLAIOptionalFlags &	GetOptionalFlags() const;
 	virtual FLAIOptionalFlags &	GetOptionalFlags();
 
 
-//	private: virtual void			sendAIMsg( const DWORD dwMessage, const DWORD dwParam1, const DWORD dwParam2 );
 
 public:
 	CMover &				m_Owner;				

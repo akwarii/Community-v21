@@ -177,7 +177,6 @@ class	FLSpecManager;
 #include <Item.h>
 #include <Mover.h>
 #include <Region.h>
-//#include <Weather.h>
 #include <World.h>
 #include <GuildCombat1to1.h>
 #include "User.h"

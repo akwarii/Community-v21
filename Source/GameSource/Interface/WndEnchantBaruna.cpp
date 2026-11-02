@@ -73,27 +73,9 @@ void CWndEnchantBaruna::OnDraw( C2DRender* p2DRender )
 { 
 	
 //#ifdef BARUNA_ULTIMATE_UPDATE
-//	CWndStatic* pWndSlot1 = (CWndStatic*)GetDlgItem( WIDC_STATIC2 );
-//	CWndStatic* pWndSlot3 = (CWndStatic*)GetDlgItem( WIDC_STATIC4 );
-//	if ( m_objID_EnchantBaruna[N_ITEM] != NULL_ID )
-//	{
-//		FLItemElem* pMainItem = g_pPlayer->m_Inventory.GetAtId( m_objID_EnchantBaruna[N_ITEM] );
 //		
 //		
 //	
-//		if ( pMainItem && pMainItem->GetAbilityOption() == 20 )
-//		{
-//			pWndSlot1->SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "WndBarunaEnchant04.bmp" ) );
-//			pWndSlot3->SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "WndBarunaEnchant02.bmp" ) );
-//		}
-//		else
-//		{
-//			pWndSlot1->SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "WndBarunaEnchant01.bmp" ) );
-//			pWndSlot3->SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "WndBarunaEnchant02.bmp" ) );
-//		}
-//		p2DRender->RenderTexture( m_rectSlot_EnchantBaruna[N_CHASHITEM].TopLeft(), pWndSlot1->GetTexture() );
-//		p2DRender->RenderTexture( m_rectSlot_EnchantBaruna[N_OFFERSEED].TopLeft(), pWndSlot3->GetTexture() );
-//	}
 //	
 //#endif
 
@@ -101,7 +83,6 @@ void CWndEnchantBaruna::OnDraw( C2DRender* p2DRender )
 	{
 		if( m_pItem[ i ] != NULL )
 		{
-			//if( IsUsableItem( pItem ) )
 				p2DRender->RenderTexture( m_rectSlot_EnchantBaruna[i].TopLeft(), m_pItem[i]->GetTexture() );
 		}
 	}
@@ -132,8 +113,6 @@ void CWndEnchantBaruna::OnInitialUpdate()
 	m_rectSlot_EnchantBaruna[N_ITEM]= pWndSlot2->GetWndRect( );
 	m_rectSlot_EnchantBaruna[N_OFFERSEED] = pWndSlot3->GetWndRect( );
 //#ifdef BARUNA_ULTIMATE_UPDATE
-//	pWndSlot1->m_strTexture	= "back_Slotitem.tga";
-//	pWndSlot3->m_strTexture	= "back_Slotitem.tga";
 //#endif	
 	
 	// Move the window to the center.
@@ -181,13 +160,7 @@ void CWndEnchantBaruna::DoModalConfirm( )
 
 	int nEnchantCount = m_pItem[N_ITEM]->GetAbilityOption( );
 //#ifdef BARUNA_ULTIMATE_UPDATE
-//	if ( nEnchantCount == 20 )
-//	{
 //		//g_DPlay.SendUltimateTransWeapon(m_objID_EnchantBaruna[N_ITEM],m_objID_EnchantBaruna[N_OFFERSEED], m_objID_EnchantBaruna[N_CHASHITEM]);
-//		SendUltimatePacket();
-//	}
-//	else
-//	{
 //#endif
 	//flyingjin : Show a warning message from +3 and above
 	if( nEnchantCount >= _EBARUNA_SAFE_LEVEL && m_pItem[ N_CHASHITEM ] == NULL )		//If refinement is +2 or higher and no refinement-protection cash item is used, a warning message ("may break") is shown
@@ -199,7 +172,6 @@ void CWndEnchantBaruna::DoModalConfirm( )
 		{
 			pWnd->m_eSection = CWndConfirmVis::ETC_BARUNASMELT_NOTICE;	
 			pWnd->m_dwItemIndex = 	m_pItem[N_ITEM]->m_dwItemId;
-			//pWnd->Initialize( &g_WndMng );
 			pWnd->Initialize( this );
 
 			CRect myRect = GetWndRect();
@@ -212,7 +184,6 @@ void CWndEnchantBaruna::DoModalConfirm( )
 	else
 		SendPacket( );
 //#ifdef BARUNA_ULTIMATE_UPDATE
-//	}
 //#endif
 }
 
@@ -241,28 +212,13 @@ BOOL CWndEnchantBaruna::SendPacket( )
 }
 //#ifdef BARUNA_ULTIMATE_UPDATE
 //BOOL CWndEnchantBaruna::SendUltimatePacket()
-//{
-//	m_bSendPacket = TRUE;
 //
 //	FLPacketItemUpgradeUltimateTransReq kPacket;
 //	
-//	kPacket.dwMainItemObjID			= m_objID_EnchantBaruna[N_ITEM];			//Item
-//	kPacket.dwMaterialItemObjID1	= m_objID_EnchantBaruna[N_OFFERSEED];		//Material1
-//	kPacket.dwMaterialItemObjID2	= m_objID_EnchantBaruna[N_CHASHITEM];	//Material2
 //
-//	if( m_pParentWnd )
-//	{
-//		kPacket.dwUpgradeNpcObjID	= ((CWndBarunaNPC*)m_pParentWnd)->GetNpcID( );
-//	}
 //
-//	g_DPlay.SendPacket( &kPacket );
 //
-//	CWndButton* pBtn = ( CWndButton* )GetDlgItem( WIDC_BUTTON1 );
-//	if( pBtn )
-//		pBtn->EnableWindow( FALSE );
 //	
-//	return	TRUE;
-//}
 //#endif
 
 void CWndEnchantBaruna::ReceivedPacket( )
@@ -361,21 +317,12 @@ BOOL CWndEnchantBaruna::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 //#ifdef BARUNA_ULTIMATE_UPDATE
 //	FLItemElem* pMainItem;
 //	
-//	pMainItem = g_pPlayer->m_Inventory.GetAtId( m_objID_EnchantBaruna[N_ITEM] );
 //#endif
 	//check slot
 	if( PtInRect( &m_rectSlot_EnchantBaruna[N_CHASHITEM], point ) )		// cash item
 	{
 //#ifdef BARUNA_ULTIMATE_UPDATE
-//		if ( !pMainItem )
-//		{
-//			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"You must register a Baruna item 
-//			return FALSE; 
-//		}
 //
-//		if ( pMainItem && pMainItem->GetAbilityOption() == 20 )
-//			m_objID_EnchantBaruna[N_CHASHITEM] = pShortcut->m_dwId;
-//		else 
 //#endif
 		if( IK3_BARUNA_PROTECTION == pProp->dwItemKind3 || IK3_BARUNA_PROTECTION_KEEP == pProp->dwItemKind3 )
 		{
@@ -409,11 +356,6 @@ BOOL CWndEnchantBaruna::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( PtInRect( &m_rectSlot_EnchantBaruna[N_OFFERSEED], point ) )		//offerseed
 	{
 //#ifdef BARUNA_ULTIMATE_UPDATE
-//		if ( !pMainItem )
-//		{
-//			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"You must register a Baruna item 
-//			return FALSE; 
-//		}
 //#endif
 		if( IK3_OPERCID == pProp->dwItemKind3 )	
 		{
@@ -430,36 +372,9 @@ BOOL CWndEnchantBaruna::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	
 
 	//check enable button OK
-//	for( int i = 0; i < N_MAX; ++i )
-//	{
-//		if( m_objID[ i ] == 0 )
-//			return FALSE;
-//	}
 //#ifdef BARUNA_ULTIMATE_UPDATE
 //
-//	if ( m_objID_EnchantBaruna[N_ITEM] != NULL_ID )
-//	{
-//		pMainItem = g_pPlayer->m_Inventory.GetAtId( m_objID_EnchantBaruna[N_ITEM] );
-//		CWndStatic* pWndSlot1 = (CWndStatic*)GetDlgItem( WIDC_STATIC2 );
-//		CWndStatic* pWndSlot3 = (CWndStatic*)GetDlgItem( WIDC_STATIC4 );
-//pWndSlot1->SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "WndBarunaEnchant02.bmp" ) );
-//		if( !( pWndSlot1 && pWndSlot3 ) )
-//		{
-//			FLERROR_LOG( PROGRAM_NAME, _T( "CWndEnchantBaruna::OnDropIcon()" ) );
-//			return FALSE;
-//		}
 //	
-//		if ( pMainItem && pMainItem->GetAbilityOption() == 20 )
-//		{
-//			pWndSlot1->m_strTexture	= "WndBarunaEnchant02.bmp";
-//			pWndSlot3->m_strTexture	= "WndBarunaEnchant01.bmp";
-//		}
-//		else
-//		{
-//			pWndSlot1->m_strTexture	= "WndBarunaEnchant01.bmp";
-//			pWndSlot3->m_strTexture	= "WndBarunaEnchant02.bmp";
-//		}
-//	}
 //#endif
 	
 	if( m_pItem[N_OFFERSEED] != NULL && 
@@ -618,7 +533,6 @@ void CWndBarunaUltimateTrans::DoModalConfirm( )
 
 	if ( nEnchantCount == 20 )
 	{
-		//g_DPlay.SendUltimateTransWeapon(m_objID_Baruna[N_ITEM],m_objID_Baruna[N_OFFERSEED], m_objID_Baruna[N_JEWELRY]);
 		SendPacket();
 	}
 
@@ -693,7 +607,6 @@ BOOL CWndBarunaUltimateTrans::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	//check slot
 	if( PtInRect( &m_rectSlot_Baruna[N_JEWELRY], point ) )		// cash item
 	{
-		//if( IK3_BARUNA_PROTECTION == pProp->dwItemKind3 || IK3_BARUNA_PROTECTION_KEEP == pProp->dwItemKind3 )
 		if ( pItem->m_nItemNum >= 5 )
 			m_objID_Baruna[N_JEWELRY] = pShortcut->m_dwId;
 		/*else
@@ -807,7 +720,6 @@ void CWndProduceOfferSeed::OnDraw( C2DRender* p2DRender )
 	{
 		if( m_pItem[ i ] )
 		{	
-			//if( IsUsableItem( pItem ) )
 			p2DRender->RenderTexture( m_rectSlot[i].TopLeft(), m_pItem[ i ]->GetTexture() );
 		}
 	}
@@ -879,7 +791,6 @@ BOOL CWndProduceOfferSeed::SendPacket( )
 {
 	m_bSendPacket = TRUE;
 	T_PACKET_OPERCID_CREATE kPacket = { 0 };
-	//mem_set( &kPacket, 0, sizeof( kPacket ) );
 	kPacket.dwOperObjid = m_pItem[N_OFFER]->m_dwObjId;
 	kPacket.dwCidObjid = m_pItem[N_CID]->m_dwObjId;
 	kPacket.dwBaryummealObjid = m_pItem[N_MEAL]->m_dwObjId;
@@ -1028,16 +939,10 @@ BOOL CWndProduceOfferSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	}
 	else
 	{
-		//AfxMessageBox( "No inventory item" );
 		return FALSE;
 	}
 
 // 	//check enable button OK
-// 	for( int i = 0; i < N_MAX; ++i )
-// 	{
-// 		if( m_objID[ i ] == 0 )
-// 			return FALSE;
-// 	}
 
 	if( m_pItem[N_OFFER] && m_pItem[N_CID] && m_pItem[N_MEAL] )
 	{
@@ -1113,7 +1018,6 @@ void CWndProduceOffer::OnDraw( C2DRender* p2DRender )
 	{
 		if( m_pItem[i] )
 		{
-			//if( IsUsableItem( pItem ) )
 				p2DRender->RenderTexture( m_rectSlot[i].TopLeft(), m_pItem[i]->GetTexture() );
 		}
 	}
@@ -1183,7 +1087,6 @@ BOOL CWndProduceOffer::SendPacket( )
 	m_bSendPacket = TRUE;
 
 	T_PACKET_OPER_CREATE kPacket = { 0 };
-	//mem_set( &kPacket, 0, sizeof( kPacket ) );
 	kPacket.dwOperPieceObjid= m_pItem[N_OFFER]->m_dwObjId;
 	kPacket.dwOperPieceCombineObjid = m_pItem[N_OFFERMIX]->m_dwObjId;
 
@@ -1296,16 +1199,10 @@ BOOL CWndProduceOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	}
 	else
 	{
-		//AfxMessageBox( "No inventory item" );
 		return FALSE;
 	}
 
 // 	//check enable button OK
-// 	for( int i = 0; i < N_MAX; ++i )
-// 	{
-// 		if( m_objID[ i ] == 0 )
-// 			return FALSE;
-// 	}
 
 	if( m_pItem[N_OFFER] && m_pItem[N_OFFERMIX] )
 	{
@@ -1393,7 +1290,6 @@ void CWndProduceSeed::OnDraw( C2DRender* p2DRender )
 	{
 		if( m_pItem[ i ] )
 		{
-			//if( IsUsableItem( m_pItem[ i ] ) )
 				p2DRender->RenderTexture( m_rectSlot[i].TopLeft(), m_pItem[ i ]->GetTexture() );
 		}
 	}
@@ -1473,7 +1369,6 @@ BOOL CWndProduceSeed::SendPacket( )
 	if( pProp->dwItemLV > 1 )	
 	{
 		T_PACKET_CIDPIECE_UPGRADE kPacket = { 0 };
-		//mem_set( &kPacket, 0, sizeof( kPacket ) );
 		kPacket.dwCidPieceObjid = m_pItem[N_CID]->m_dwObjId;
 		kPacket.dwCidPieceCombineObjid = m_pItem[N_CIDMIX]->m_dwObjId;
 		g_DPlay.SendReqCidPieceUpgrade( &kPacket );
@@ -1482,7 +1377,6 @@ BOOL CWndProduceSeed::SendPacket( )
 	else if ( pProp->dwItemLV == 1 )
 	{
 		T_PACKET_CID_CREATE kPacket = { 0 };
-		//mem_set( &kPacket, 0, sizeof( kPacket ) );
 		kPacket.dwCidObjid = m_pItem[N_CID]->m_dwObjId;
 		kPacket.dwCidCombineObjid = m_pItem[N_CIDMIX]->m_dwObjId;
 
@@ -1664,16 +1558,10 @@ BOOL CWndProduceSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	}
 	else
 	{
-//		AfxMessageBox( "No inventory item" );
 		return FALSE;
 	}
 
 // 	//check enable button OK
-// 	for( int i = 0; i < N_MAX; ++i )
-// 	{
-// 		if( m_objID[ i ] == 0 )
-// 			return FALSE;
-// 	}
 
 	if( m_pItem[N_CID] && m_pItem[N_CIDMIX] )
 	{
@@ -1758,7 +1646,6 @@ void CWndExtractOffer::OnDraw( C2DRender* p2DRender )
 	{
 		if( m_pItem[i] )
 		{		
-//			if( IsUsableItem( m_pItem[i] ) )
 				p2DRender->RenderTexture( m_rectSlot[i].TopLeft(), m_pItem[i]->GetTexture() );
 		}
 	}
@@ -1827,7 +1714,6 @@ BOOL CWndExtractOffer::SendPacket( )
 	m_bSendPacket = TRUE;
 
 	T_PACKET_OPER_EXTRACT kPacket = { 0 };
-	//mem_set( &kPacket, 0, sizeof( kPacket ) );
 	kPacket.dwMaterialObjid = m_pItem[N_EXTOFFER]->m_dwObjId;
 	g_DPlay.SendReqOperExtract( &kPacket );
 
@@ -1922,16 +1808,10 @@ BOOL CWndExtractOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	}
 	else
 	{
-	//	AfxMessageBox( "No inventory item" );
 		return FALSE;
 	}
 // 
 // 	//check enable button OK
-// 	for( int i = 0; i < N_MAX; ++i )
-// 	{
-// 		if( m_objID[ i ] == 0 )
-// 			return FALSE;
-// 	}
 	
 	if(m_pItem[N_EXTOFFER])
 	{
@@ -2024,8 +1904,6 @@ void CWndBarunaNPC::OnInitialUpdate()
 	}
 
 	// Move the window to the center.
-//	CRect rectRoot = m_pWndRoot->GetLayoutRect();
-//	CRect rectWindow = GetWindowRect();
 	CPoint point( 0, 110 );
 	Move( point );
 } 
@@ -2090,8 +1968,6 @@ void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
 	CPoint point;
 	point = CPoint( lpFace->rect.left-12, lpFace->rect.top-22 );
 	
-//	if(m_pTexPetStatusBg != NULL)
-//		m_pTexPetStatusBg->Render( p2DRender,  point );		
 
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
 	pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER, 0xffa08080, 1.0f, 0 ) ;
@@ -2154,7 +2030,6 @@ void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
 	D3DXMATRIXA16 matTrans;
 
 	// Initialize
-//	D3DXMatrixIdentity(&matScale);
 	D3DXMatrixIdentity(&matRot1);
 	D3DXMatrixIdentity(&matRot2);
 	D3DXMatrixIdentity(&matTrans);
@@ -2163,7 +2038,6 @@ void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
 	//Set according to the pet type.
 	D3DXVECTOR3 vecEye( .0f, .0f, .0f );
 	D3DXVECTOR3 vecLookAt;
-//	float fScale = 1.0f;
 
 	D3DXMATRIX* pMat = pModelNPC->GetMatrixBone( 0 );
 	vecLookAt.x = pMat->_41;
@@ -2172,16 +2046,12 @@ void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
 	vecEye = vecLookAt;
 	vecLookAt.z += 0.5f;
 
-//	vecEye.x += 0.5f;
 	vecEye.y += 0.5f;
 	vecEye.z -= 3.0f; //* fRadius );
 
-//	fScale = (1.0f / fRadius ) * 1.2f; // ( 2.0f * fRadius );	
-//	D3DXMatrixScaling(&matScale, fScale, fScale, fScale);
 	D3DXMatrixLookAtLH( &matView, &vecEye, &vecLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
 	
-//	D3DXMatrixMultiply(&matWorld,&matWorld,&matScale);
 	D3DXMatrixMultiply(&matWorld, &matWorld,&matRot1);
 	D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
@@ -2604,7 +2474,6 @@ void FLWndBarunaPearcing::OnDraw( C2DRender* p2DRender )
 	{
 		if( m_pItem[ i ] )
 		{
-			//if( IsUsableItem( pItem ) )
 			p2DRender->RenderTexture( m_rectSlot_Pearcing[i].TopLeft(), m_pItem[ i ]->GetTexture() );
 		}
 	}
@@ -3136,7 +3005,6 @@ void CFLWndBaruna_Wakeup::OnDraw			( C2DRender* p2DRender )
 		m_pWndBarunaPenya->SetTileColor(m_dwColor);
 		m_pWndBarunaPenya->SetTitle(m_strPenya);
 
-		//if( IsUsableItem( pItem ) )
 			p2DRender->RenderTexture( m_rectSlot_BrunaITem.TopLeft(), m_pItem->GetTexture() );
 	}
 
@@ -3513,7 +3381,6 @@ void CFLWndBaruna_Wakeup_Cancel::OnDraw			( C2DRender* p2DRender )
 	{
 		if( m_pItem[ i ] )
 		{
-			//if( IsUsableItem( pItem ) )
 				p2DRender->RenderTexture( m_rectSlot_BrunaITem_Cancel[i].TopLeft(), m_pItem[ i ]->GetTexture() );
 		}
 	}
@@ -4040,7 +3907,6 @@ void CFLWndBaruna_Element_Smelt::OnDraw			( C2DRender* p2DRender )
 		if( m_pItem[ i ] )
 		{
 
-			//if( IsUsableItem( pItem ) )
 			p2DRender->RenderTexture( m_rect_Element_Smelt[i].TopLeft(), m_pItem[ i ]->GetTexture() );
 		}
 	}

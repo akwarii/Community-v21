@@ -49,7 +49,6 @@ int		FLUseEffectItem::OnDoUseEffectItem( FLWSUser* pUser, FLItemElem* pItemElem 
 			if( pItemProp->dwItemKind3 == IK3_EXP_RATE )	// If it is an experience increase item, output the increase amount.
 			{
 				TCHAR szMessage[256] = { 0 };
-				//mem_set( szMessage, 0, sizeof( szMessage ) );
 				int nPercent = pUser->GetAdjValueDuplicationBuff( pItemProp->dwItemKind3 );
 				FLSPrintf( szMessage, _countof( szMessage ), "%s %d%% %s",
 					prj.GetText( TID_GAME_EXPITEM_TOOLTIP ), nPercent, prj.GetText( TID_GAME_EXPITEM_TOOLTIP1 ) );
@@ -59,7 +58,6 @@ int		FLUseEffectItem::OnDoUseEffectItem( FLWSUser* pUser, FLItemElem* pItemElem 
 			else if( pItemProp->dwItemKind3 == IK3_GENERAL_WEAPON_ENCHANT_RATE )
 			{
 				TCHAR szMessage[10] = { 0 };
-				//mem_set( szMessage, 0, sizeof( szMessage ) );
 				if( pItemProp->nTargetMinEnchant != pItemProp->nTargetMaxEnchant )
 				{
 					FLSPrintf( szMessage, _countof( szMessage ), "+%d ~ +%d", pItemProp->nTargetMinEnchant, pItemProp->nTargetMaxEnchant );
@@ -107,7 +105,6 @@ int		FLUseEffectItem::OnDoUseEffectItem( FLWSUser* pUser, FLItemElem* pItemElem 
 	case ERR_MISMATCH_USE_LEVEL:		// Cannot use. This item can only be used at level %s.
 		{
 			TCHAR szMessage[10] = { 0 };
-			//mem_set( szMessage, 0, sizeof( szMessage ) );
 			FLSPrintf( szMessage, _countof( szMessage ), "%d - %d", pItemProp->nMinLimitLevel, pItemProp->nMaxLimitLevel );
 			pUser->AddDefinedText( TID_GAME_EXP_NOTUSELEVEL, "\"%s\"", szMessage );
 		}
@@ -116,7 +113,6 @@ int		FLUseEffectItem::OnDoUseEffectItem( FLWSUser* pUser, FLItemElem* pItemElem 
 	case ERR_MAX_OVER:			// Cannot stack. At level %s, this item can be stacked up to %s.
 		{
 			TCHAR szMessage[10] = { 0 };
-			//mem_set( szMessage, 0, sizeof( szMessage ) );
 			FLSPrintf( szMessage, _countof( szMessage ), "%d - %d", pItemProp->nMinLimitLevel, pItemProp->nMaxLimitLevel );
 			TCHAR szMaxCount[4] = {0, };
 			FLSPrintf( szMaxCount, _countof( szMaxCount ), "%d", pItemProp->nMaxDuplication );

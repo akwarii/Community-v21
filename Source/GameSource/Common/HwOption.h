@@ -12,10 +12,8 @@ public:
 		MAX_CAHTFILTER = 6,
 	};
 	TCHAR	m_szFileName[MAX_PATH];
-//	int		m_nSoundEffect;
 	int		m_nResWidth;
 	int		m_nResHeight;
-//	float	m_fMusicVolume;
 	int		m_nTextureQuality;		// Texture quality high 0, medium 1, low 2
 	int		m_nViewArea;			// View range far 0, medium 1, near 2
 	int		m_nObjectDetail;		// Object detail level high 0, medium 1, low 2

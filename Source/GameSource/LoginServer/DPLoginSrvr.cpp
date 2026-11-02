@@ -62,19 +62,8 @@ bool	CDPLoginSrvr::IsUseGameGuard()
 }
 
 // bool	CDPLoginSrvr::IsGameGuardAuth( CUser* pUser )
-// {
-// 	bool	bIsGameGuardAuth	= false;
 // 
-// 	if( IsUseGameGuard() == false )
-// 	{
-// 		bIsGameGuardAuth	= false;
-// 	}
-// 	else
-// 	{
-// 	}
 // 
-// 	return	bIsGameGuardAuth;
-// }
 //	END100616
 //////////////////////////////////////////////////////////////////////////
 
@@ -125,21 +114,8 @@ void CDPLoginSrvr::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/
 							FLERROR_LOG( PROGRAM_NAME, _T( "[NPROTECT] failed create CS certification query. playerID:(%d), uReturn:(%d)" ), pUser->m_idPlayer, uReturn );
 							DestroyPlayer( dpid );
 						}
-// 						DWORD dwError = pUser->m_csa.GetAuthQuery();
 // 
-// 						if( dwError == ERROR_SUCCESS )
-// 						{
-// 							pUser->m_nWrite++;
 // 
-// 							BEFORESEND( ar, PACKETTYPE_AUTHQUERY );
-// 							ar.Write( (void*)&pUser->m_csa.m_AuthQuery, sizeof(GG_AUTH_DATA) );
-// 							SEND( ar, this, dpid );
-// 						}
-// 						else
-// 						{
-// 							FLERROR_LOG( PROGRAM_NAME, _T( "CSAUTH//#//%d, %d, %d//%d, %d, %d, %d" ), dwError, pUser->m_nWrite, pUser->m_nRead, pUser->m_csa.m_AuthQuery.dwIndex, pUser->m_csa.m_AuthQuery.dwValue1, pUser->m_csa.m_AuthQuery.dwValue2, pUser->m_csa.m_AuthQuery.dwValue3 );
-// 							DestroyPlayer( dpid );
-// 						}
 					}
 				}
 #endif
@@ -287,7 +263,6 @@ void CDPLoginSrvr::OnAddConnection( CAr & ar, DPID dpid )
 		g_dpLoginSrvr.SendCacheAddr( pUser->m_nIndexOfCache, dpid );
 
 		// BEGIN110520
-//		g_dpDBClient.SendGetPlayerList( dpid, lpszAccount, lpszPassword, dwAuthKey, (u_long)dwID );
 		g_dpDBClient.SendGetPlayerList( dpid, lpszAccount, lpszPassword, dwAuthKey, (u_long)dwID, bySelectPage );
 		// END110520
 
@@ -389,22 +364,6 @@ void CDPLoginSrvr::OnAuthQuery( CAr & /*ar*/, DPID /*dpid*/ )
 {
 	return;
 
-// 	CMclAutoLock	Lock( g_UserMng.m_AddRemoveLock );
-// 	CUser* pUser	= g_UserMng.GetUser( dpid );
-// 	if( pUser )
-// 	{
-// 		ar.Read( (void*)&pUser->m_csa.m_AuthAnswer, sizeof(GG_AUTH_DATA) );
-// 		DWORD dwError	= pUser->m_csa.CheckAuthAnswer();
-// 		if( dwError == ERROR_SUCCESS )
-// 		{
-// 			pUser->SetAuth( TRUE );		// Authenticated
-// 		}
-// 		else
-// 		{
-// 			FLERROR_LOG( PROGRAM_NAME, _T( "CSAUTH//1//%d" ), dwError );
-// 			DestroyPlayer( pUser->m_dpid );
-// 		}
-// 	}
 }
 
 #ifdef _gaugeguard

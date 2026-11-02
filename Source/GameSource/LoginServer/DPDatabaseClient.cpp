@@ -64,8 +64,6 @@ void CDPDatabaseClient::SendLeave( const char* lpszAccount, u_long idPlayer, DWO
 	FLERROR_LOG( PROGRAM_NAME, _T( "Login CDPDatabaseClient::SendLeave (%s)" ), lpszAccount );
 #endif
 
-//	if( idPlayer == 0 )
-//		return;
 			
 	BEFORESENDSOLE( ar, PACKETTYPE_LEAVE, DPID_UNKNOWN );
 	ar.WriteString( lpszAccount );

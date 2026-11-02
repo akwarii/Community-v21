@@ -207,7 +207,6 @@ bool	FLItemUpgradeCostume::CanUpgradeItemGeneralEnchant( FLWSUser* pUser, const 
 	//\tIf not a costume
 	if( !pMainProp->IsCostumeEnhanceParts())
 	{
-		//pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
 		return false;
 	}
 
@@ -387,8 +386,6 @@ DWORD	FLItemUpgradeCostume::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, const 
 		}*/
 
 		// Probability increase buff
-		//dwAddSuccessProb += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pMainItem, IK3_GENERAL_ENCHANT_RATE, true );
-		//dwAddSuccessProb += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pMainItem, IK3_GEN_ATT_ENCHANT_RATE, true );
 		/*if( pMainItem->GetProp()->dwItemKind2 == IK2_CLOTH )
 		{
 			dwAddSuccessProb += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pMainItem, IK3_GENERAL_WEAPON_ENCHANT_RATE, true );
@@ -500,9 +497,6 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemSetGem( FLWSUser* pUser, const FLPack
 	
 	// Delete jewel
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "-";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "ULTIMATE_PIERCING";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "COSTUME_GEM_PIERCING" );
@@ -511,14 +505,11 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemSetGem( FLWSUser* pUser, const FLPack
 	g_DPSrvr.OnLogItem( aLogItem, pGemItemElem, 1 );	
 	pUser->RemoveItem( pMsg->dwGemItemObjID, 1 );
 	
-	//int nRandom = xRandom( 1000000 );
-	//if( nRandom < m_nSetGemProb )
 	{
 		// Jewel combination
 //sun: 12, Weapon piercing
 		pUser->UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_ULTIMATE_PIERCING, MAKELONG( nCount, dwAblity ) );
 
-		//aLogItem.RecvName = "ULTIMATE_PIERCING_SUCCESS";
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "COSTUME_GEM_PIERCING_SUCCESS" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemElem, 1 );
 		return COSTUME_GEM_SUCCESS;	
@@ -553,9 +544,6 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemRemoveGem( FLWSUser* pUser, const FLP
 
 	// Delete moonstone
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "-";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "ULTIMATE_PIERCING_REMOVE";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "COSTUME_PIERCING_REMOVE" );
@@ -572,7 +560,6 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemRemoveGem( FLWSUser* pUser, const FLP
 		if( pItemElem->GetUltimatePiercingItemID( i ) != 0 )
 		{
 			pUser->UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_ULTIMATE_PIERCING, MAKELONG( i, 0 ) );
-			//aLogItem.RecvName = "ULTIMATE_PIERCING_REMOVE_SUC";
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "COSTUME_PIERCING_REMOVE_SUC" );
 			g_DPSrvr.OnLogItem( aLogItem, pItemElem, 1 );
 			break;
@@ -659,7 +646,6 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacketI
 	dwItemIndex = GetMixRandom(nMaterialCount-3);
 
 	FLItemElem CreateItem;
-	//CreateItem	= *pMainItem;
 	CreateItem.m_dwItemId = dwItemIndex;
 	CreateItem.m_nItemNum = 1;
 	CreateItem.SetSerialNumber();

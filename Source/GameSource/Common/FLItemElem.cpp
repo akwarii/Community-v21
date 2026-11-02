@@ -189,7 +189,6 @@ FLItemElem& FLItemElem::operator =( const FLItemElem & ie )
 {
 	FLItemBase::operator =( ie );
 
-	//SetTexture( ie.GetTexture() );
 #ifdef __CLIENT
 	m_pTexture				= ie.m_pTexture;
 #endif// __CLIENT
@@ -421,8 +420,6 @@ BOOL FLItemElem::IsDiceRefineryAble( PT_ITEM_SPEC pProp )
 		return FALSE;
 
 //#ifdef __ENCHANT_BARUNA16
-//	if( pProp->IsBaruna() )
-//		return FALSE;
 //#endif //__ENCHANT_BARUNA16
 
 	if( pProp->dwItemKind2 == IK2_ARMOR ||
@@ -441,8 +438,6 @@ BOOL FLItemElem::IsEleRefineryAble( PT_ITEM_SPEC pProp )
 		return FALSE;
 
 //#ifdef __ENCHANT_BARUNA16
-// 	if( pProp->IsBaruna() )
-// 		return FALSE;
 //#endif //__ENCHANT_BARUNA16
 
 	if( pProp->dwItemKind3 == IK3_SUIT ||
@@ -478,25 +473,13 @@ BOOL FLItemElem::IsOwnState( void )
 		return TRUE;
 	}
 
-// 	if( (pItemProp->dwFlag & IP_FLAG_BINDS) == IP_FLAG_BINDS )
-// 	{
-// 		return TRUE;
-// 	}
 
 	if( IsBindState() == true )
 	{
 		return TRUE;
 	}
 
-// 	if( IsFlag( FLItemElem::binds ) == TRUE )
-// 	{
-// 		return TRUE;
-// 	}
 // 
-// 	if( pItemProp->nBindCondition == BIND_CONDITION_GET && IsFlag( FLItemElem::reset_bind ) == FALSE )
-// 	{
-// 		return TRUE;
-// 	}
 
 	if( IsSetRandomOptionExtension() == true && ( pItemProp->IsCostumeParts() == TRUE || pItemProp->IsEatPet() == TRUE ) )
 	{
@@ -836,10 +819,6 @@ bool	FLItemElem::IsMathingLooksChangeMaterialItem( const DWORD dwItemID ) const
 		return false;
 	}
 
-// 	if( pSrcItemProp->dwItemSex != pDestItemProp->dwItemSex )
-// 	{
-// 		return false;
-// 	}
 
 	const bool bSexSame = pSrcItemProp->dwItemSex != NULL_ID
 		? ( pSrcItemProp->dwItemSex == pDestItemProp->dwItemSex || pDestItemProp->dwItemSex == NULL_ID )

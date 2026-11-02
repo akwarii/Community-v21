@@ -23,13 +23,11 @@ CSfx::CSfx()
 	m_idSfxHit	= 0;
 	m_nMagicPower = 0;
 	m_dwSkill = NULL_ID;
-//	m_dwSkillLevel = 0;
 #endif	// __CLIENT
 	m_pSfxObj = NULL;
 }
 CSfx::CSfx( int nIndex, const OBJID idSrc, const D3DXVECTOR3& vPosSrc, const OBJID idDest, const D3DXVECTOR3& vPosDest )
 {
-//	SetSfx( nIndex, idSrc, vPosSrc, idDest, vPosDest );
 #ifdef __CLIENT
 	m_idSfxHit	= 0;
 	m_nMagicPower = 0;
@@ -181,11 +179,6 @@ void CSfx::Process()
 			m_vPosDest = pObjDest->GetPos();	// Keep receiving the coordinates at that time.  When it becomes Invalid, it is set to the last coordinates.
 
 			//gmpbigsun( 20101229 ) : Adjust normal sfx scale ( to fit the model size, up to 5x ), 20110116 back
-			//float fR = pObjDest->GetRadius( );
-			//	if( fR > 0.1f && fR < 5.0f )
-			//	SetScale( D3DXVECTOR3( fR, fR, fR ) );
-			//else if( fR >= 5.0f )
-			//	SetScale( D3DXVECTOR3( 5.0f, 5.0f, 5.0f ) );
 		}
 		else
 		{

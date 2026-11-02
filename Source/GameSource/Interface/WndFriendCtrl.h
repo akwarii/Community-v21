@@ -50,7 +50,6 @@ public:
 	void	GetSelectFriend( int SelectCount, u_long & idPlayer, Friend** ppFriend );
 	u_long GetSelectId( int SelectCount );
 	
-//	void InitItem( int nJob, int nExpert, LPSKILL apExpertSkill, u_long uParent = 0 );
 	void SetSearch( int nSelectServer, int nSex, LPCTSTR strId );
 
 	CWndFriendCtrl();
@@ -85,7 +84,6 @@ public:
 	virtual BOOL OnEraseBkgnd(C2DRender* p2DRender);
 	virtual	void PaintFrame(C2DRender* p2DRender);
 	virtual void OnMouseMove(UINT nFlags, CPoint point);
-//	virtual BOOL OnDropIcon( LPSHORTCUT pShortcut, CPoint point = 0 );
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
 
 	virtual HRESULT RestoreDeviceObjects();
@@ -104,7 +102,6 @@ protected:
 	void RemoveImageList(int nImageList);
 protected:
 	////{{AFX_MSG(CListCtrl)
-	//afx_msg void OnNcDestroy();
 	////}}AFX_MSG
 	//DECLARE_MESSAGE_MAP()
 };

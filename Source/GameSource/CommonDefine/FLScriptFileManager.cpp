@@ -77,24 +77,7 @@ bool	FLScriptFileManager::LoadMoveFileList( const TCHAR* pszFileName ) const
 }
 
 // DWORD	FLScriptFileManager::GetOrder( const TCHAR* pszKey ) const
-// {
-// 	TCHAR szKey[ 32 ]	= { 0, };
-// 	FLStrcpy( szKey, _countof( szKey ), pszKey );
-// 	FLStrUppercase( szKey, _countof( szKey ) );
 // 
-// 	if( _tcscmp( szKey, _T( "MOVE" ) ) == 0 )
-// 	{
-// 		return E_MOVE;
-// 	}
-// 	else if( _tcscmp( szKey, _T( "DELETE" ) ) == 0 )
-// 	{
-// 		return E_DELETE;
-// 	}
-// 	else
-// 	{
-// 		return E_NONE;
-// 	}
-// }
 
 bool	FLScriptFileManager::CreateDir( const TCHAR* pszPath, const TCHAR* pszDirName ) const
 {

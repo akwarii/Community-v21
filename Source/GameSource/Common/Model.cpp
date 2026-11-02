@@ -5,7 +5,6 @@
 
 CModel::~CModel()
 {
-//	SAFE_DELETE( m_pBillboard );
 	DeleteDeviceObjects();
 }
 
@@ -19,17 +18,11 @@ void CModel::FrameMove( D3DXVECTOR3 * /*pvSndPos*/, float fSpeed )
 
 	m_fFrameOld = m_fFrameCurrent;			// Save the immediately previous frame number.
 
-// 	if( m_bSlow )
-// 		m_fFrameCurrent += 0.1f;		// Advance animation
-// 	else
-// 		m_fFrameCurrent += (m_fPerSlerp * fSpeed);		// Advance animation
 
 	const float fAddFrame	= m_bSlow == TRUE ? 0.1f : m_fPerSlerp * fSpeed;
 
 	m_fFrameCurrent	+= fAddFrame;
 
-// 	if( m_fFrameOld > (float)(m_nFrameMax - 1) )
-// 		m_fFrameOld -= (float)m_nFrameMax;
 
 	if( m_fFrameOld + fAddFrame > static_cast<float>( m_nFrameMax ) )
 	{
@@ -45,23 +38,7 @@ void CModel::FrameMove( D3DXVECTOR3 * /*pvSndPos*/, float fSpeed )
 
 	m_fSlp = m_fFrameCurrent - static_cast<float>( nCurrFrame );	// Take only the fractional part
 
-// 	if( m_nLoop & ANILOOP_LOOP )	// In looping mode
-// 	{
-// 		if( m_fFrameCurrent > (float)(m_nFrameMax - 1) )
-// 		{
-// 			m_bEndFrame = TRUE;
-// 			nCurrFrame %= m_nFrameMax;	// Return to the beginning
-// 		}
-// 	} 
 // 	else	// If not looping mode, stop at the last frame.
-// 	{
-// 		if( m_fFrameCurrent > (float)(m_nFrameMax - 1) )
-// 		{
-// 			m_bEndFrame = TRUE;
-// 			m_fSlp = 0.0f;
-// 			nCurrFrame = m_nFrameMax - 1;
-// 		}
-// 	}
 
 	if( m_fFrameCurrent + fAddFrame > static_cast<float>( m_nFrameMax ) )
 	{

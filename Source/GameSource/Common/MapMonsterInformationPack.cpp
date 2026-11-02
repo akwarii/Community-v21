@@ -49,8 +49,6 @@ BOOL CMapMonsterInformationPack::LoadScript( const CString& strFileName )
 
 			D3DXIMAGE_INFO ImageInformation;
 // 
-// 			if( bMultiLanguage )
-// 			{
 				LoadTextureFromRes( 
 					D3DDEVICE, 
 					MakePath( _T( DIR_THEME ), g_xFlyffConfig->GetMainLanguage(), strTexturePackFileName ), 
@@ -66,9 +64,6 @@ BOOL CMapMonsterInformationPack::LoadScript( const CString& strFileName )
 					&ImageInformation, 
 					NULL, 
 					&m_pTexture );
-// 			}
-// 			else
-// 			{
 // 				LoadTextureFromRes( 
 // 					D3DDEVICE, 
 // 					MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexturePackFileName ), 
@@ -84,7 +79,6 @@ BOOL CMapMonsterInformationPack::LoadScript( const CString& strFileName )
 // 					&ImageInformation, 
 // 					NULL, 
 // 					&m_pTexture );
-// 			}
 
 			m_size.cx = ImageInformation.Width;
 			m_size.cy = ImageInformation.Height;

@@ -80,9 +80,7 @@ void FLMonsterDropItem_Mng::Load()
 	DWORD dwMonsterID		= 0;
 	int	nLastDropSet_Index	= -1;
 
-	//kScript.GetToken( TRUE );			//SKIP TITLE
 
-	//kScript.GetToken();
 
 	if( kScript.tok == FINISHED )
 		FLERROR_LOG( PROGRAM_NAME, _T( "ERROR FINISHIED" ) );
@@ -113,8 +111,6 @@ void FLMonsterDropItem_Mng::Load()
 		const int nItemCountMax	= kScript.GetNumber( TRUE );
 		const int nQuestID		= kScript.GetNumber( TRUE );
 
-		//if( line == 1 )\t\t\t\t//Skip title
-		//	continue;
 
 		//2. insert
 		if( dwCurrMonsterID != NULL_ID && dwCurrMonsterID != 0 )

@@ -136,9 +136,6 @@ public:
 	CMover* GetLeader( void ) const;
 #endif // __CORESERVER
 //	FLWSUser	*GetMember( int nIdx ) 
-//	{ 
-//		return g_xWSUserManager->GetUserByPlayerID( m_aMember[nIdx].m_uPlayerId );
-//	}
 		
 	void	SetPartyId( u_long uPartyId )		{	 m_uPartyId = uPartyId ;	}
 //sun: 11, Character info integration
@@ -197,7 +194,6 @@ public:
 	bool	SetDisconnectedMember( const u_long uPlayerID );
 	bool	ForceTurnOverLeader();
 	void	InitializeSkillMode();
-//	void	InitializeEffectMode();
 
 	bool	CanChangePartyKind( const DWORD dwPartyType ) const;
 
@@ -227,7 +223,6 @@ private:
 //	CMapParty	m_2Party;
 	C2PartyPtr	m_2PartyPtr;
 #ifdef __WORLDSERVER
-	//int			m_nSecCount;
 	DWORD		m_dwPartyMapInfoLastTick;
 #endif // __WORLDSERVER
 public:
@@ -247,7 +242,6 @@ public:
 	~CPartyMng();
 	void	Clear( void );
 //	Operations
-//	u_long	NewParty( u_long uLeaderId, LONG nLeaderLevel, LONG nLeaderJob, BYTE nLeaderSex, LPSTR szLeaderName, u_long uMemberId, LONG nMemberLevel, LONG nMemberJob, BYTE nMemberSex, LPSTR szMembername, u_long uPartyId = 0 );
 
 	u_long	NewParty( const u_long uLeaderId, const u_long uMemberId, const u_long uPartyId = 0 );
 

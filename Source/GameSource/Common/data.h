@@ -44,7 +44,6 @@ template <class T> inline void CStack<T>::SetSize( int nSize, int nGrowSize )
 
 template <class T> inline void CStack<T>::Push( T data )
 {
-//	FLASSERT( m_nTop < m_nSize );
 	if( m_nTop >= m_nSize )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
@@ -64,7 +63,6 @@ template <class T> inline void CStack<T>::Push( T data )
 
 template <class T> inline T CStack<T>::Pop( void )
 {
-//	FLASSERT( m_nTop );
 	if( m_nTop < 1 )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
@@ -74,7 +72,6 @@ template <class T> inline T CStack<T>::Pop( void )
 
 template <class T> inline T CStack<T>::Peek( void )
 {
-//	FLASSERT( m_nTop );
 	if( m_nTop < 1 )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
@@ -145,7 +142,6 @@ template <class T> inline CQueue<T>::CQueue(int nSize)
 
 template <class T> inline void CQueue<T>::SetSize(int nSize) 
 {
-	//m_nTop = 0;
 	SAFE_DELETE_ARRAY( m_pData );
 	m_pData = new T[m_nSize = nSize];
 }
@@ -179,7 +175,6 @@ template <class T> inline void CQueue<T>::Push(T data)
 template <class T> inline T CQueue<T>::Pop() 
 {
 	T *p;
-//	FLASSERT(!IsEmpty());
 	if( IsEmpty() )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
@@ -191,7 +186,6 @@ template <class T> inline T CQueue<T>::Pop()
 
 template <class T> inline T CQueue<T>::GetPop() 
 {
-//	FLASSERT(!IsEmpty());
 	if( IsEmpty() )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );

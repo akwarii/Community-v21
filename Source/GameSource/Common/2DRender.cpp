@@ -115,7 +115,6 @@ C2DRender::C2DRender()
 	m_pVBRoundRect = NULL; 
 	m_pVBLine = NULL;
 	m_pVBPixel = NULL;
-	//m_pVBTexture = NULL;
 	m_pFont = NULL;
 	m_ptOrigin = 0;
 	m_clipRect.SetRect(0,0,800,600);
@@ -154,14 +153,12 @@ HRESULT C2DRender::RestoreDeviceObjects( D3DSURFACE_DESC*  pd3dsdBackBuffer )
 	m_pd3dDevice->CreateVertexBuffer( sizeof(DRAWVERTEX   )*2, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, D3DFVF_DRAWVERTEX   , D3DPOOL_DEFAULT, &m_pVBPixel, NULL );
 	m_pd3dDevice->CreateVertexBuffer( sizeof(DRAWVERTEX   )*3, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, D3DFVF_DRAWVERTEX   , D3DPOOL_DEFAULT, &m_pVBFillTriangle, NULL );
 	m_pd3dDevice->CreateVertexBuffer( sizeof(DRAWVERTEX   )*4, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, D3DFVF_DRAWVERTEX   , D3DPOOL_DEFAULT, &m_pVBTriangle, NULL );
-	//m_pd3dDevice->CreateVertexBuffer( sizeof(TEXTUREVERTEX)*4, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, D3DFVF_TEXTUREVERTEX, D3DPOOL_DEFAULT, &m_pVBTexture, NULL );
 
 
 //D3DPOOL_SYSTEMMEM
 //r( MAX_NUM_VERTICES*sizeof(FONT2DVERTEX),
   //                                                     D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 0,
     //                                                   D3DPOOL_DEFAULT, &m_pVB ) ) )
-    //{
 	return hr;
 }
 HRESULT C2DRender::InvalidateDeviceObjects()
@@ -176,7 +173,6 @@ HRESULT C2DRender::DeleteDeviceObjects()
 	SAFE_RELEASE(m_pVBRoundRect);
 	SAFE_RELEASE(m_pVBLine     );
 	SAFE_RELEASE(m_pVBPixel    );
-	//SAFE_RELEASE(m_pVBTexture  );
 	SAFE_RELEASE(m_pVBFillTriangle);
 	SAFE_RELEASE(m_pVBTriangle );
 	return hr;
@@ -193,7 +189,6 @@ void C2DRender::SetViewport(CRect rect)
 	viewport.MaxZ   = 1.0f;
 	m_pd3dDevice->SetViewport(&viewport);
 	m_clipRect = rect;
-	//SetViewportOrg(rect.left,rect.top);
 }
 void C2DRender::SetViewport(int nLeft,int nTop,int nRight,int nBottom)
 {
@@ -206,14 +201,12 @@ void C2DRender::SetViewport(int nLeft,int nTop,int nRight,int nBottom)
 	viewport.MinZ   = 0.0f;
 	viewport.MaxZ   = 1.0f;
 	m_pd3dDevice->SetViewport(&viewport);
-	//SetViewportOrg(nLeft,nTop);
 }
 BOOL C2DRender::ResizeFillRectVB( CRect* pRect, DWORD dwColorLT, DWORD dwColorRT, DWORD dwColorLB, DWORD dwColorRB, LPDIRECT3DVERTEXBUFFER9 pVB, LPDIRECT3DTEXTURE9 m_pTexture )
 {
 	DRAWVERTEX* pDrawVertices;
 	HRESULT hr = pVB->Lock( 0,sizeof(DRAWVERTEX)*4,(void**)&pDrawVertices, D3DLOCK_DISCARD );
 	if(hr != D3D_OK) return FALSE;
-//	dwColor |=  0xff000000;
 	pDrawVertices->vec.x     = (FLOAT)pRect->left;
 	pDrawVertices->vec.y     = (FLOAT)pRect->top;
 	pDrawVertices->vec.z     = 0.0f;
@@ -256,41 +249,18 @@ BOOL C2DRender::RenderFillRect( CRect rect, DWORD dwColorLT, DWORD dwColorRT, DW
         if( ( dwColorLT & 0xff000000 ) != 0xff000000 || ( dwColorRT & 0xff000000 ) != 0xff000000 || ( dwColorLB & 0xff000000 ) != 0xff000000 || ( dwColorRB & 0xff000000 ) != 0xff000000 ) ////bSupportsAlphaBlend )
         {
 			m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
-            //m_pd3dDevice->SetRenderState( D3DRS_SRCBLEND,   D3DBLEND_SRCALPHA );
-            //m_pd3dDevice->SetRenderState( D3DRS_DESTBLEND,  D3DBLEND_INVSRCALPHA );
         }
         else
         {
             m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
         }
-        //m_pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE,  TRUE );
-        //m_pd3dDevice->SetRenderState( D3DRS_ALPHAREF,         0x08 );
-        //m_pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC,  D3DCMP_GREATEREQUAL );
-        //m_pd3dDevice->SetRenderState( D3DRS_FILLMODE,   D3DFILL_SOLID );
-        //m_pd3dDevice->SetRenderState( D3DRS_CULLMODE,   D3DCULL_CCW );
-        //m_pd3dDevice->SetRenderState( D3DRS_STENCILENABLE,    FALSE );
-        //m_pd3dDevice->SetRenderState( D3DRS_CLIPPING,         TRUE );
-        //m_pd3dDevice->SetRenderState( D3DRS_CLIPPLANEENABLE,  FALSE );
-        //m_pd3dDevice->SetRenderState( D3DRS_VERTEXBLEND,      D3DVBF_DISABLE );
-        //m_pd3dDevice->SetRenderState( D3DRS_INDEXEDVERTEXBLENDENABLE, FALSE );
-        //m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE,        FALSE );
         //m_pd3dDevice->SetRenderState( D3DRS_COLORWRITEENABLE,
           //  D3DCOLORWRITEENABLE_RED  | D3DCOLORWRITEENABLE_GREEN |
             //D3DCOLORWRITEENABLE_BLUE | D3DCOLORWRITEENABLE_ALPHA );
 
-        //m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE );
-        //m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
-        //m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
         m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_MODULATE );
         m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
         m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE );
-        //m_pd3dDevice->SetTextureStageState( 0, D3DTSS_TEXCOORDINDEX, 0 );
-        //m_pd3dDevice->SetTextureStageState( 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE );
-        //m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_DISABLE );
-        //m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE );
-        //m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_POINT );
-        //m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_POINT );
-        //m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPFILTER, D3DTEXF_NONE );
 
 	m_pd3dDevice->SetTexture( 0, m_pTexture );
 	m_pd3dDevice->SetFVF( D3DFVF_DRAWVERTEX );
@@ -339,7 +309,6 @@ BOOL C2DRender::ResizeRectVB( CRect* pRect, DWORD dwColorLT, DWORD dwColorRT, DW
 	DRAWVERTEX* pDrawVertices;
 	HRESULT hr = pVB->Lock( 0,sizeof(DRAWVERTEX)*5,(void**)&pDrawVertices, D3DLOCK_DISCARD );
 	if(hr != D3D_OK) return FALSE;
-	//dwColor |=  0xff000000;
 	pDrawVertices->vec.x     = (FLOAT)pRect->left;
 	pDrawVertices->vec.y     = (FLOAT)pRect->top;
 	pDrawVertices->vec.z     = 0.0f;
@@ -390,7 +359,6 @@ BOOL C2DRender::ResizeRoundRectVB( CRect* pRect, DWORD dwColorLT, DWORD dwColorR
 	DRAWVERTEX* pDrawVertices;
 	HRESULT hr = pVB->Lock( 0,sizeof(DRAWVERTEX)*8,(void**)&pDrawVertices, D3DLOCK_DISCARD );
 	if(hr != D3D_OK) return FALSE;
-//	dwColor |=  0xff000000;
 	//////////////////////////////////////
 	pDrawVertices->vec.x     = (FLOAT)pRect->left + 1;
 	pDrawVertices->vec.y     = (FLOAT)pRect->top;
@@ -507,8 +475,6 @@ void C2DRender::TextOut_EditString( int x,int y, CEditString& strEditString, int
 		if( nMax > (int)( strEditString.GetLineCount() ) )
 			nMax = strEditString.GetLineCount();
 
-			//nLines = nLength;
-		//for( int i = nPos; i < nPos + nLength; i++ )
 		for( int i = nPos; i < nMax; i++ )
 		{
 			CString string = strEditString.GetLine( i );
@@ -593,7 +559,6 @@ void C2DRender::TextOut( int x,int y, LPCTSTR pszString, DWORD dwColor, DWORD dw
 	if( m_pFont )
 	{
 		SIZE size = m_pFont->GetTextExtent( pszString );
-		//size.cx = 8;
 		CRect rect( x + m_ptOrigin.x, y + m_ptOrigin.y, x + m_ptOrigin.x + size.cx, y + m_ptOrigin.y + size.cy );
 		if( m_clipRect.RectLapRect( rect ) )
 		{
@@ -902,8 +867,6 @@ BOOL C2DRender::RenderTextureRotate( CPoint pt, CTexture* pTexture, DWORD dwBlen
 	FLOAT _right  = pt.x + ( fScaleX * pTexture->m_size.cx );
 	FLOAT _bottom = pt.y + ( fScaleY * pTexture->m_size.cy );
 	
-//	FLOAT cx = _left + ((_right - _left) / 2);		// Center point (absolute coordinates)
-//	FLOAT cy = _top  + ((_bottom - _top) / 2);
 	FLOAT cx = _left + ptCenter.x;		// Center point (absolute coordinates)
 	FLOAT cy = _top  + ptCenter.y;
 	
@@ -1152,7 +1115,6 @@ BOOL C2DRender::RenderTextureForMinimap( const CRect& kRect, CTexture* pTexture,
 
 	m_pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );	
 	m_pd3dDevice->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
-//	m_pd3dDevice->SetRenderState(D3DRS_ALPHATESTENABLE, TRUE);
 
 	m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
 	m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
@@ -1211,8 +1173,6 @@ BOOL C2DRender::RenderTextureUVEx( CPoint ptStart, CPoint ptOffset, CTexture* pT
 	FLOAT top    = static_cast<float>( ptStart.y );
 	FLOAT right  = static_cast<float>( ptStart.x + ptOffset.x );
 	FLOAT bottom = static_cast<float>( ptStart.y + ptOffset.y );
-	//FLOAT right  = static_cast<float>( ptStart.x + 128 );
-	//FLOAT bottom = static_cast<float>( ptStart.y + 128 );
 	
 	TEXTUREVERTEX vertex[ 4 ];
 	TEXTUREVERTEX* pVertices = vertex; 
@@ -1348,18 +1308,9 @@ BOOL C2DRender::RenderTextureWithEffect1( CPoint pt, CTexture* pTexture, DWORD d
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_MODULATE );
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG2, D3DTA_TFACTOR  );
-	//m_pd3dDevice->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
-	//m_pd3dDevice->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-	//m_pd3dDevice->SetTextureStageState(0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1 );
-	//m_pd3dDevice->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
 
-//	m_pd3dDevice->SetTextureStageState(0, D3DTSS_TEXCOORDINDEX, 0);
-//	m_pd3dDevice->SetTextureStageState(1, D3DTSS_TEXCOORDINDEX, 0);
 
-//	m_pd3dDevice->SetTransform( D3DTS_TEXTURE1, &g_mReflect );
 	m_pd3dDevice->SetTexture( 1, g_pReflectMap );
-//	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2 );
-//	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_TEXCOORDINDEX, D3DTSS_TCI_CAMERASPACENORMAL );
 	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLORARG1, D3DTA_TEXTURE );
 	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_ADDSIGNED2X );
 	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLORARG2, D3DTA_CURRENT );
@@ -1413,16 +1364,11 @@ BOOL C2DRender::RenderTextureWithEffect2( CPoint pt, CTexture* pTexture, CTextur
 	SetTextureVertex( pVertices, right, bottom, pTexture->m_fuRB, pTexture->m_fvRB);
 	pVertices++;
 
-//	m_pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
-//	m_pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
 //
-//	m_pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSU, 1 );
-//	m_pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSV, 1 );
 	m_pd3dDevice->SetVertexShader( NULL );
 
 	m_pd3dDevice->SetTexture(0, pTexture->m_pTexture);	
 
-//	m_pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );	
 	m_pd3dDevice->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
 
 	m_pd3dDevice->SetSamplerState( 1, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
@@ -1443,10 +1389,6 @@ BOOL C2DRender::RenderTextureWithEffect2( CPoint pt, CTexture* pTexture, CTextur
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG2, D3DTA_TFACTOR  );
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_TEXCOORDINDEX, 0);
-	//m_pd3dDevice->SetTextureStageState(0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
-	//m_pd3dDevice->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_TEXTURE);
-	//m_pd3dDevice->SetTextureStageState(0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1 );
-	//m_pd3dDevice->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
 
 	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2 );
 	m_pd3dDevice->SetTransform( D3DTS_TEXTURE1, pMat );
@@ -1580,18 +1522,12 @@ BOOL CTexture::CreateTexture( LPDIRECT3DDEVICE9 pd3dDevice,
 		int a = 0;
 	}
 
-//	HRESULT hr = pd3dDevice->CreateTexture( nWidth, nHeight, 1, Usage, Format, Pool, &m_pTexture, NULL );
 
 	HRESULT hr = D3DXCreateTexture( pd3dDevice, nWidth, nHeight, 1, Usage, Format, Pool, &m_pTexture );
 	
 	if( hr != D3D_OK )	
 	{
 #ifdef __CLIENT
-//		if( hr == D3DERR_INVALIDDEVICE )
-//		{
-//			MessageBox( g_Neuz.GetSafeHwnd(), "Sorry. Unsupported graphics card.\r\nSorry. Not support graphic hardware", "Error", MB_OK );
-//			exit(1);
-//		}
 #endif
 		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to create texture. Error = %d, cx = %d, cy = %d" ), hr, nWidth, nHeight );
 		FLASSERT( 0 );
@@ -1631,7 +1567,6 @@ BOOL CTexture::LoadTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileName, D3D
 	if( bMyLoader == FALSE ) // dds only
 	{
 		// item, icon, A1R5G5B5
-		//dKeyColor = 0;
 		D3DXIMAGE_INFO imageInfo;
 		  // Create the texture using D3DX
 		HRESULT hr = ::LoadTextureFromRes( pd3dDevice, pFileName, 
@@ -1772,9 +1707,7 @@ BOOL CTexture::LoadTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileName, D3D
 	if(m_pTexture == NULL )
 		return FALSE;
 #undef BMP32BIT
-	//D3DUtil_SetColorKey( m_pTexture, d3dKeyColor );
 	//D3DSURFACE_DESC surfaceDesc;
-	//m_pTexture->GetLevelDesc( 0,&surfaceDesc );
 
 	m_fuLT = 0.0f;
 	m_fvLT = 0.0f;
@@ -1847,8 +1780,6 @@ void CTexturePack::MakeVertex( C2DRender* p2DRender, CPoint point, int nIndex, T
 	
 	point += p2DRender->m_ptOrigin;
 	CPoint ptCenter = pTexture->m_ptCenter;
-	//ptCenter.x *= fScaleX;
-	//ptCenter.y *= fScaleY;
 	point -= ptCenter;
 	
 	FLOAT left   = (FLOAT)( point.x );
@@ -1876,8 +1807,6 @@ void CTexturePack::MakeVertex( C2DRender* p2DRender, CPoint point, int nIndex, T
 	
 	point += p2DRender->m_ptOrigin;
 	CPoint ptCenter = pTexture->m_ptCenter;
-	//ptCenter.x *= fScaleX;
-	//ptCenter.y *= fScaleY;
 	point -= ptCenter;
 	
 	FLOAT left   = (FLOAT)( point.x );
@@ -1913,7 +1842,6 @@ void CTexturePack::Render( LPDIRECT3DDEVICE9 pd3dDevice, TEXTUREVERTEX* pVertice
 	
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
-	//pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_DISABLE);
 
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_MODULATE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
@@ -2193,7 +2121,6 @@ void CDamageNum::Process()
 		}
 		break;
 	case 1:	// Rising.
-//		m_fDy -= 2.0f;
 		if( m_nCnt >= 8 )
 		{
 			m_nState ++;
@@ -2250,15 +2177,9 @@ void CDamageNum::Render(CTexturePack *textPackNum)
 	D3DXVec3Project( &vTemp, &(m_vPos + D3DXVECTOR3(0, 1.0f, 0)), &g_DamageNumMng.m_viewport, &g_DamageNumMng.m_matProj, &g_DamageNumMng.m_matView, &g_DamageNumMng.m_matWorld );
 	// Set position, size, opacity, etc. according to the current animation progress.
 	fX = vTemp.x;
-//	if( m_nFrame == 1 )
-//		m_fY = vTemp.y;
 //	fY = vTemp.y - m_nFrame * 3;`
-//	if( m_nFrame < 35 )
-//		m_fY -= s_fY[ m_nFrame ];
 
 	fY = m_fY;
-//	FLOAT fScaleX = ( m_nFrame < 4 ) ? 30.5f - ( 29.0f / 10.0f ) * m_nFrame : 1.5f + ( 1.0f / 100.0f ) * ( m_nFrame - 10 );
-//	FLOAT fScaleY = ( m_nFrame < 4 ) ? 0.1f + ( 0.3f / 10.0f ) * m_nFrame : 1.5f + ( 1.0f / 100.0f ) * ( m_nFrame - 10 );
 	FLOAT fScaleX = 2.0f;
 	FLOAT fScaleY = 2.0f;
 	int nAlpha = 255;
@@ -2268,8 +2189,6 @@ void CDamageNum::Render(CTexturePack *textPackNum)
 		nAlpha = 75 - (m_nCnt * 2);
 		if( nAlpha < 0 )	nAlpha = 0;
 	}
-//	if( m_nFrame < 40 )		nAlpha = 255;
-//	else nAlpha = 255 - ( 255.0f / 80 ) * ( m_nFrame - 40 );
 	
 	fScaleX /= 4;
 	fScaleY /= 4;

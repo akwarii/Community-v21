@@ -28,7 +28,6 @@ CGuildCombat1to1::CGuildCombat1to1( std::vector<CGuildCombat1to1Mng::__GC1TO1TEN
 	ClearTime();
 	m_nState = GC1TO1WAR_CLOSE;
 	m_nProgWarCount = m_nTotalWarCount = 0;
-//	m_nRealWarCount = g_GuildCombat1to1Mng.m_nMaxJoinPlayer;
 	m_vecTenderGuild = vecTenderGuild;
 
 	int nIndex = 0;
@@ -170,8 +169,6 @@ void	CGuildCombat1to1::SendWarResultAllPlayer()
 				u_long uIdPlayer = NULL_ID;
 				if( (int)( m_vecTenderGuild.at( m_nIndex[i] ).vecMemberId.size() ) > m_nProgWarCount	)
 					uIdPlayer = m_vecTenderGuild.at( m_nIndex[i] ).vecMemberId.at( m_nProgWarCount );
-				//else
-				//	continue;
 
 				switch( m_nState )
 				{
@@ -259,7 +256,6 @@ void	CGuildCombat1to1::SetWinChip( FLWSUser* pUserWin, FLWSUser* pUserLost, BOOL
 	if( IsPossibleUser( pUserWin ) )
 	{
 		FLItemElem itemElem;
-//		itemElem.m_dwItemId = ITEM_INDEX( 26460, II_CHP_RED );
 
 		const DWORD dwRewardItemID	= g_GuildCombat1to1Mng.GetRewardItemID();
 		itemElem.m_dwItemId = dwRewardItemID;
@@ -271,13 +267,9 @@ void	CGuildCombat1to1::SetWinChip( FLWSUser* pUserWin, FLWSUser* pUserLost, BOOL
 		itemElem.SetSerialNumber();
 
 		LogItemInfo aLogItem;
-		//aLogItem.Action = "W";
-		//aLogItem.SendName = pUserWin->GetName();
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "W" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUserWin->GetName() );
 
-// 		aLogItem.Gold = pUserWin->GetItemNum( ITEM_INDEX( 26460, II_CHP_RED ) );
-// 		aLogItem.Gold2 = pUserWin->GetItemNum( ITEM_INDEX( 26460, II_CHP_RED ) ) + itemElem.m_nItemNum;
 
 		aLogItem.Gold = pUserWin->GetItemNum( dwRewardItemID );
 		aLogItem.Gold2 = pUserWin->GetItemNum( dwRewardItemID ) + itemElem.m_nItemNum;
@@ -287,9 +279,6 @@ void	CGuildCombat1to1::SetWinChip( FLWSUser* pUserWin, FLWSUser* pUserLost, BOOL
 				
 		if( pUserWin->CreateItem( &itemElem ) )
 		{
-			//aLogItem.RecvName = "GUILDCOMBAT1TO1_CHIP";
-			//if( !bDiag )
-				//aLogItem.RecvName = "GUILDCOMBAT1TO1_G_CHIP";
 
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT1TO1_CHIP" );
 			if( !bDiag )
@@ -298,10 +287,6 @@ void	CGuildCombat1to1::SetWinChip( FLWSUser* pUserWin, FLWSUser* pUserLost, BOOL
 		else	// If payout fails (inventory full, etc.), pay by mail
 		{
 			g_dpDBClient.SendQueryPostMail( pUserWin->m_idPlayer, 0, itemElem, 0, itemElem.GetProp()->szName, (char*)GETTEXT( TID_GAME_GUILDCOMBAT1TO1_WINCHIPPOST ) );
-			//pUserWin->AddDefinedText( TID_GAME_MINIGAME_ITEM_POST );
-			//aLogItem.RecvName = "GUILDCOMBAT1TO1_CHIP_POST";
-			//if( !bDiag )
-			//	aLogItem.RecvName = "GUILDCOMBAT1TO1_CHIP_G_POST";
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT1TO1_CHIP_POST" );
 			if( !bDiag )
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT1TO1_CHIP_G_POST" );
@@ -1024,7 +1009,6 @@ void	CGuildCombat1to1Mng::SendNowState( FLWSUser* pUser )
 		case GC1TO1_OPEN :
 		{
 			int nIndex = GetTenderGuildIndexByUser( pUser );
-//			if( nIndex != NULL_ID && IsGuildMaster( pUser ) )
 			if( nIndex != NULL_ID )
 				pUser->AddGC1to1NowState( m_nState, m_nWaitTime );
 			break;
@@ -1319,14 +1303,10 @@ void	CGuildCombat1to1Mng::SetTenderGuild( FLWSUser* pUser, int nPenya )
 
 	// Prepare to write log (item log)
 	LogItemInfo aLogItem;
-	//aLogItem.Action = "9";
-	//aLogItem.SendName = pUser->GetName();
-	//aLogItem.RecvName = "GUILDCOMBAT1TO1";
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "9" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT1TO1" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
-	//aLogItem.ItemName = "SEED";
 	FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 	
 	int nIndex = GetTenderGuildIndexByUser( pUser );
@@ -1360,7 +1340,6 @@ void	CGuildCombat1to1Mng::SetTenderGuild( FLWSUser* pUser, int nPenya )
 	}
 	else	// If this is the guild's first bid..
 	{
-//		if( nPenya > pUser->GetGold() )	// Not enough Penya
 		if( pUser->CheckUserGold( nPenya, false ) == false )
 		{
 			pUser->AddDefinedText( TID_GAME_LACKMONEY );
@@ -1425,8 +1404,6 @@ void	CGuildCombat1to1Mng::SetCancelTenderGuild( FLWSUser* pUser )
 			{
 				int nReturnGold = (int)( (*it).nPenya * ( (float)m_nCancelReturnRate / 100 ) );
 				//Need to handle the exception when the inventory is full..
-//				int nTotal = pUser->GetGold() + nReturnGold;
-//				if( nReturnGold > 0 && nTotal < 0 )	// overflow
 				if( pUser->CheckUserGold( nReturnGold, true ) == false )
 				{
 					pUser->AddDefinedText( TID_GAME_LACKSPACE );
@@ -1444,14 +1421,10 @@ void	CGuildCombat1to1Mng::SetCancelTenderGuild( FLWSUser* pUser )
 
 				// Write log (item log)
 				LogItemInfo aLogItem;
-				//aLogItem.Action = "9";
-				//aLogItem.SendName = pUser->GetName();
-				//aLogItem.RecvName = "GUILDCOMBAT1TO1_CANCELRETURN";
 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "9" );
 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT1TO1_CANCELRETURN" );
 				aLogItem.WorldId = pUser->GetWorld()->GetID();
-				//aLogItem.ItemName = "SEED";
 				FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 				aLogItem.Gold = pUser->GetGold() - nReturnGold;
 				aLogItem.Gold2 = pUser->GetGold();
@@ -1480,7 +1453,6 @@ void	CGuildCombat1to1Mng::SetFailedTenderGuild( FLWSUser* pUser )
 		{
 			if( (*it).ulGuildId == pGuild->GetGuildId() )
 			{
-				//int nReturnGold = (int)( (*it).nPenya * ( (float)m_nFailReturnRate / 100 ) );	
 				//-->
 				const __int64 nnReturnGold = ( __int64 )( (*it).nPenya * ( (float)m_nFailReturnRate / 100 ) );
 				if( nnReturnGold > INT_MAX || nnReturnGold < INT_MIN )
@@ -1492,8 +1464,6 @@ void	CGuildCombat1to1Mng::SetFailedTenderGuild( FLWSUser* pUser )
 				const int nReturnGold		= ( int )nnReturnGold;
 
 				//Need to handle the exception when the inventory is full..
-// 				int nTotal = pUser->GetGold() + nReturnGold;
-// 				if( nReturnGold > 0 && nTotal < 0 )	// overflow
 				if( pUser->CheckUserGold( nReturnGold, true ) == false )
 				{
 					pUser->AddDefinedText( TID_GAME_LACKSPACE );
@@ -1511,14 +1481,10 @@ void	CGuildCombat1to1Mng::SetFailedTenderGuild( FLWSUser* pUser )
 
 				// Write log (item log)
 				LogItemInfo aLogItem;
-				//aLogItem.Action = "9";
-				//aLogItem.SendName = pUser->GetName();
-				//aLogItem.RecvName = "GUILDCOMBAT1TO1_FAILRETURN";
 				FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "9" );
 				FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT1TO1_FAILRETURN" );
 				aLogItem.WorldId = pUser->GetWorld()->GetID();
-				//aLogItem.ItemName = "SEED";
 				FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 				aLogItem.Gold = pUser->GetGold() - nReturnGold;
 				aLogItem.Gold2 = pUser->GetGold();
