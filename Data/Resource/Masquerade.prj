@@ -82,12 +82,10 @@ localDef   "defineText.h"
 localDef   "defineSound.h"
 
 textClient "textClient.script" 
-textServer "textServer.inc" 
 model      "mdlObj.script" 
 model      "mdlDyna.script" 
 world      "World.script"
 terrain    "Terrain.script" 
-beginItem  "beginItem.inc" 
 
 propMover  "propMover.txt"
 propItem   "propItem.txt"
@@ -97,7 +95,7 @@ propTroupeSkill "propTroupeSkill.txt"
 propKarma  "propKarma.txt"
 
 
-propJob   "propJob.txt"
+propJob   "propJob.script"
 propCtrl   "propCtrl.txt"
 propSkillAdd "propSkillAdd.csv"
 
@@ -109,9 +107,7 @@ propQuest "Quest/propQuest.script"
 propQuest "Quest/propQuest-RequestBox.script"
 propQuest "Quest/propQuest-Scenario.script"
 propQuest "Quest/propQuest-RequestBox2.script"
-// 누가 아이디 충돌한 상태로 넣어놓으라고 했어!!!!!!!!!!
-// RequestBox2에 있는 id랑 똑같아서 문제 생겼자나!! 그래서 한시간 동안 삽질했어!!!
-// 누구야 대체!!!!!!
+// NOTE: the ids in propQuest-RequestBox2.script overlap with this file; keep this load order.
 propQuest "Quest/propQuest-DungeonandPK.script" 
 
 
