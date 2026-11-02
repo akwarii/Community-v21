@@ -1,0 +1,27 @@
+---
+name: verify-change
+description: Build, smoke-test the 7 servers, compare error sets and (when the client shows the change) run a client world session. Use after any change to C++ code or to files under Data/Resource.
+---
+
+# Verify a change
+
+Run from the repo root. Stop old processes first: `Get-Process Neuz,'?. *' -EA 0 | Stop-Process -Force` (they lock `Data\Resource\*.h`).
+
+1. **Build** (about 3-5 min, run in the background or with a long timeout):
+   `powershell -ExecutionPolicy Bypass -File build.ps1 *> $env:TEMP\build.txt; Get-Content $env:TEMP\build.txt -Tail 2`
+   `-NoCopy` builds without copying binaries. The normal run also copies `WorldDialog.dll/txt` and the exes to `Data\Program` / `Client`.
+   Look for ` error ` lines (`Select-String -Path ... -Pattern ' error '`).
+2. **Static data checks** when data files or their references changed: `powershell -File check-resources.ps1` (exit 1 = something missing);
+   `py -3 -I scripts/data/ids-check.py` (undefined `IDS_`), `py -3 -I scripts/data/ids-check.py --world` (world region tables).
+3. **Smoke test** (about 100 s): `scripts\dev\smoke-servers.ps1 -Out <dir>` starts the 7 servers in order, collects error lines of the new logs
+   in `Data\Program\Log`, stops them. Keep the output of the last good run (name dirs after the step).
+4. **Compare**: `scripts\dev\compare-errors.ps1 <old>\errors.txt <new>\errors.txt`. Empty output = same error SET. Known noise that
+   is fine: Gigaka model errors, duplicate `TID_MMI_*` defines, `CooperativeContributions` load failure, time-of-day alarms.
+   Any new message needs an explanation before committing.
+5. **Client session** when the client shows the result (UI text, models, shaders, quests, dialogs): see the `drive-client` skill.
+   Compare the client log the same way: `compare-errors.ps1 Client\Log\Neuz_A.log Client\Log\Neuz_B.log -ClientLog`.
+   Expected leftovers: missing icons listed in `MISSING_ASSETS.md`, `char\char_Rhine.tga`, `mdlObj/mdlDyna objtype=3 index=1000`.
+6. **Commit** only verified work; the message states what changed and why, and what was not verified.
+
+Tool projects (`Source/ToolSource`) cannot be built here: say so in the commit message when they were edited.
+For a temporary trace of file accesses add `#ifdef __CLIENT` code to `CFileIO::Open` (file.cpp), write to `C:/Temp`, and revert it before committing.

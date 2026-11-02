@@ -1,0 +1,44 @@
+<#
+.SYNOPSIS
+    Starts the 7 servers from Data\Program, waits, collects the error lines of the new logs, stops them.
+
+.DESCRIPTION
+    Writes status.txt, logs.txt and errors.txt into -Out. Compare two runs with compare-errors.ps1.
+    Takes about 100 seconds. Stop any running Neuz / server process first (they lock Data\Resource\*.h).
+    Build first with build.ps1 (it copies the binaries and WorldDialog.txt into Data\Program).
+#>
+param([Parameter(Mandatory)][string]$Out)
+
+$root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
+$program = Join-Path $root 'Data\Program'
+$logDir = Join-Path $program 'Log'
+New-Item -ItemType Directory -Force $Out | Out-Null
+
+$before = @{}
+Get-ChildItem $logDir -File -ErrorAction SilentlyContinue | ForEach-Object { $before[$_.Name] = $true }
+
+$names = '1. Account.exe', '2. Certifier.exe', '3. Database.exe', '4. Core.exe', '5. Login.exe', '6. Cache.exe', '7. World.exe'
+$procs = @(); $status = @()
+foreach ($n in $names) {
+    $p = Start-Process -FilePath (Join-Path $program $n) -WorkingDirectory $program -PassThru
+    Start-Sleep -Seconds $(if ($n -like '7*') { 40 } else { 7 })
+    $p.Refresh()
+    $status += ('{0,-18} exited={1}  title={2}' -f $n, $p.HasExited, $p.MainWindowTitle)
+    $procs += $p
+}
+Start-Sleep -Seconds 20
+$status | Set-Content (Join-Path $Out 'status.txt')
+
+$new = Get-ChildItem $logDir -File | Where-Object { -not $before.ContainsKey($_.Name) }
+$report = @()
+foreach ($f in $new) {
+    $lines = Get-Content $f.FullName -ErrorAction SilentlyContinue
+    $err = $lines | Where-Object { $_ -match '(?i)error|fail|exception|assert|cannot|can''t' }
+    $report += '{0}  lines={1}  errorLines={2}' -f $f.Name, @($lines).Count, @($err).Count
+    $err | Select-Object -First 40 | ForEach-Object { "    $($f.Name) :: $_" } | Add-Content (Join-Path $Out 'errors.txt')
+}
+$report | Set-Content (Join-Path $Out 'logs.txt')
+
+foreach ($p in $procs) { try { if (-not $p.HasExited) { Stop-Process -Id $p.Id -Force } } catch {} }
+Start-Sleep -Seconds 3
+"done: $($new.Count) new log files"

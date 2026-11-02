@@ -1,0 +1,54 @@
+# Flyff v21 community source
+
+C++ game (MSBuild, Visual Studio 2022 toolset), seven servers (Account, Certifier, Database, Core, Login, Cache, World), the
+Neuz client, tools under `Source/ToolSource` (not buildable here), data under `Data/Resource`, SQL Server 2019 database.
+The working branch is `main`. The state of the long running cleanup and its to-do list is in `CLEANUP_PLAN.md`
+(local file, git-excluded): read it first when asked to continue the cleanup.
+
+## Layout
+
+- `Source/GameSource/<Project>`: server/client code; `Common` is shared. `Source/LibrarySource`, `ThirdParty`.
+- `Data/Resource`: all game data. Sub folders by domain: `Lua/` (+`Func/`), `Arena/`, `Event/`, `Guild/`, `Minigame/`, `ItemData/`,
+  `DropItem/`, `Quest/`, `Character/`, `Language/`, `Shader/`, `Probability/`, `World/*/*.strings` (tracked); asset folders
+  (`Model`, `Icon`, `Item`, `Theme`, `World` binaries...) are git-ignored downloads. `Data/Program` holds the server binaries (+ini).
+- `scripts/dev` (PowerShell: smoke test, client driver, error comparison), `scripts/data` (Python: regroup, translate, checks).
+- Root scripts: `build.ps1` (builds everything and copies binaries + `WorldDialog.txt`), `setup-server.ps1` (database/logins/start),
+  `check-resources.ps1` (every referenced resource file exists), `migrate-assets.ps1`.
+- `.claude/skills`: `verify-change`, `drive-client`, `move-resources`, `translate-data`, `data-file-edits`.
+
+## Verify every change
+
+Build, 7-server smoke test, compare the error SET with the previous run, and for anything the client shows a client world
+session. See the `verify-change` skill. A green build proves little for data; a passing smoke test proves little for the client.
+
+## Rules that are easy to break
+
+- Do not touch `#if __VER` blocks. Never-defined macros that are commented-out or documented switches are not dead code.
+- Encodings: C++ sources and old data are CP949; translated/new data is UTF-8 with BOM; world `.rgn/.wld` are UTF-16.
+  Edit CP949/mixed files byte-safe with Python (latin1 round trip) or `scripts/data/*`; do not use the Edit tool on them.
+  Data files need CRLF (the scanner ends `//` comments at `\r`); `git show` gives LF, so fixtures built from it parse as empty.
+- Do not translate runtime keys (Korean chat aliases in `FuncTextCmd.cpp`, `HwOption.cpp` keywords, font glyph strings,
+  console commands such as `/텔레`, `SendGMSay("건의")`).
+- Data tables are loaded by name: after moving/renaming a file grep the file name AND its stem, update the tools in
+  `Source/ToolSource` (they carry copies of the loaders), `resource.txt`, `Masquerade.prj`, `PreLoadText.txt`, then run `check-resources.ps1`.
+- A missing text makes the client print the raw `IDS_...`/`TID_...` id. `WorldDialog.txt` is indexed by line number
+  (keep line count and order) and its key lines must stay unique.
+- Stop all Neuz/server processes before scripted edits of `Data/Resource/*.h` (they hold them open).
+- LF migration is deferred by the user; keep CRLF in the working tree.
+- Say plainly when a mistake of mine caused a problem, fix it, and note the lesson in the plan.
+
+## Working style
+
+Work autonomously through the plan: commit each verified step (small, one topic, message explains the why), ask only for real
+decisions. Do not claim something works that was not run; say what was not verified (e.g. tools that cannot be built here).
+Use subagents for bulk translation (see `translate-data`), not for searches you can do directly.
+
+## Machine gotchas (Windows, git-bash + PowerShell)
+
+- Python: `py -3 -I <file.py>`; the `python` command is a Store stub. Never pipe a heredoc into python (`py -3 -I -` hangs): write a file first.
+  Heredocs in bash eat backslashes: avoid `\\` in inline Python, use the Write tool for scripts.
+- `Start-Sleep N` followed by other commands in one call can be blocked: put waits inside script files.
+- Long commands (> 2 min) get moved to the background: use `timeout` on the tool call or run in the background and wait for the notification.
+- Console output of Korean needs `sys.stdout.reconfigure(encoding='utf-8')` in Python.
+- clangd is the IDE language server: `Source/GenCompileCommands.py` regenerates `compile_commands.json`; do not hand-edit `.clangd`.
+- Commit trailer required by the harness: `Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>` (use the one in the current system reminder).
