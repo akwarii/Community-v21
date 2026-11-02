@@ -231,22 +231,22 @@ BOOL CWndChangeName::LoadInvalidName( void )
 	switch( g_Option.m_nLanguage )
 	{
 	case LANG_KOR:
-		strFilter = "InvalidName_KOR.txt";
+		strFilter = "Language/InvalidName_KOR.txt";
 		break;
 	case LANG_ENG:
-		strFilter = "InvalidName_ENG.txt";
+		strFilter = "Language/InvalidName_ENG.txt";
 		break;
 	case LANG_JAP:
-		strFilter = "InvalidName_JAP.txt";
+		strFilter = "Language/InvalidName_JAP.txt";
 		break;
 	case LANG_CHI:
-		strFilter = "InvalidName_CHI.txt";
+		strFilter = "Language/InvalidName_CHI.txt";
 		break;
 	case LANG_THA:
-		strFilter = "InvalidName_THA.txt";
+		strFilter = "Language/InvalidName_THA.txt";
 		break;
 	case LANG_TWN:
-		strFilter = "InvalidName_TWN.txt";
+		strFilter = "Language/InvalidName_TWN.txt";
 		break;
 	default:
 		Error( "InvalidName_XXX.inc File Error = %d", g_Option.m_nLanguage );

@@ -40,7 +40,7 @@ static char THIS_FILE[] = __FILE__;
 CString GetLangFileName( int nLang, int nType )
 {
 	char* file[] = { "Filter", "InvalidName", "Notice" };
-	CString fileName = file[nType];
+	CString fileName = CString( "Language/" ) + file[nType];
 
 	switch( nLang )
 	{

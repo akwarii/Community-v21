@@ -20,7 +20,7 @@ CString GetLangFileName( int nLang, int nType )
 #endif	// __VENDOR_1106
 		};
 
-	CString fileName = file[nType];
+	CString fileName = CString( "Language/" ) + file[nType];
 
 	fileName	= fileName + CLangMan::GetInstance()->GetLangData( nLang )->szFileName;
 
