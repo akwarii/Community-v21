@@ -21,7 +21,7 @@ CTax::CTax(void)
 {
 	m_nMinTaxRate = 0;
 	m_nMaxTaxRate = 0;
-	
+
 	m_mapTaxInfo.insert(std::make_pair(CONT_EAST, new __TAXINFO) );		// Eastern occupying guild - includes entrance fee
 	m_mapTaxInfo.find( CONT_EAST )->second->mapTaxDetail.insert(std::make_pair( TAX_ADMISSION, new __TAXDETAIL ) );
 	m_mapTaxInfo.insert(std::make_pair(CONT_WEST, new __TAXINFO) );		// Western occupying guild
@@ -157,7 +157,7 @@ bool CTax::IsApplyTaxRate( CMover* pMover, FLItemElem* pItemElem )
 	if( !CContinent::IsValidObj( pMover ) || GetContinent( pMover ) == CONT_NODATA || !pItemElem )
 		return false;
 
-	
+
 	switch( pItemElem->m_dwItemId )
 	{
 		case ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN ) :			// Penya
@@ -214,12 +214,12 @@ void CTax::CheckChangeTime( BOOL bPay, BOOL bGameMaster )
 	// Check the tax rate change time and change the tax rate.
 	// If bPay is FALSE, payment has not been made, so pay out before the change.
 	// bGameMaster defaults to FALSE, but if a GM forces the next tax rate to apply, it changes regardless of time.
-	
+
 	// If it is a week when the lord is elected (once every 2 weeks)...
 	IElection* pElection	= CTLord::Instance()->GetElection();
 	if( pElection->GetState() == IElection::eVote ) // In voting state
 		return;	// The lord has not been elected yet, so check again at the next TimeOut.
-	
+
 	if( m_Lua.GetLuaFunction( "CheckChangeTime" ) )
 	{
 		m_Lua.PushString( m_strChangedDate.c_str() );
@@ -231,8 +231,8 @@ void CTax::CheckChangeTime( BOOL bPay, BOOL bGameMaster )
 				m_taxDBController.PostRequest( QUERY_TAX_PAY, 0, 0, 0 );
 
 			// Set the current or newly elected lord.
-			m_taxDBController.PostRequest( QUERY_TAX_SETNEXT_LORD, 0, 0, CTLord::Instance()->Get() );			
-			
+			m_taxDBController.PostRequest( QUERY_TAX_SETNEXT_LORD, 0, 0, CTLord::Instance()->Get() );
+
 			// Set the change time to the current time and apply the changed tax rate.
 			m_strChangedDate = m_Lua.ToString( -1 );
 			m_taxDBController.PostRequest( QUERY_TAX_CHANGENEXT, 0, 0, 0 );
@@ -249,7 +249,7 @@ void CTax::SetChangeNextTax()	// Apply the tax rate to be changed
 		__TAXINFO* taxInfo = it->second;
 		taxInfo->dwCurrPlayerID = taxInfo->dwNextPlayerID;
 		taxInfo->dwNextPlayerID = NULL_ID; // Reset for next week
-		
+
 		if( taxInfo->bSetTaxRate )
 		{
 			if( it->first != CONT_ALL )		// The lord is unrelated to the tax rate.
@@ -267,7 +267,7 @@ void CTax::SetChangeNextTax()	// Apply the tax rate to be changed
 				taxInfo->mapTaxDetail.find( TAX_PURCHASE )->second->nTaxRate = m_nMinTaxRate;
 			}
 		}
-		
+
 		// Reset all taxes.
 		for( TAXDETAILMAP::iterator it2=taxInfo->mapTaxDetail.begin(); it2!=taxInfo->mapTaxDetail.end(); it2++ )
 		{
@@ -387,7 +387,7 @@ void CTax::SetNextLord( DWORD dwIdPlayer )	// Set next lord
 	__TAXINFO* taxInfo = GetTaxInfo( CONT_ALL );
 	if( !taxInfo )
 		return;
-	
+
 	taxInfo->bSetTaxRate = TRUE;
 	// Register next ID and reset tax rate
 	taxInfo->dwNextPlayerID = dwIdPlayer;
@@ -409,7 +409,7 @@ void CTax::SetNextTaxRate( BYTE nCont, int nSalesTaxRate, int nPurchaseTaxRate )
 	__TAXINFO* taxInfo = GetTaxInfo( nCont );
 	if( !taxInfo )
 		return;
-	
+
 	taxInfo->bSetTaxRate = TRUE;
 	taxInfo->mapTaxDetail.find( TAX_SALES )->second->nNextTaxRate = nSalesTaxRate;
 	taxInfo->mapTaxDetail.find( TAX_PURCHASE )->second->nNextTaxRate = nPurchaseTaxRate;
@@ -466,7 +466,7 @@ void CTax::Serialize( CAr & ar )	// Send all information needed for the tax rate
 	{
 		int nSize, nSize2;
 		BYTE nCont, nTaxKind;
-				
+
 		ar >> nSize;
 		for( int i=0; i<nSize; i++ )
 		{
@@ -482,7 +482,7 @@ void CTax::Serialize( CAr & ar )	// Send all information needed for the tax rate
 			{
 				ar >> nTaxKind;
 				__TAXDETAIL* taxDetail = taxInfo->mapTaxDetail.find( nTaxKind )->second;
-			
+
 				ar >> taxDetail->nTaxRate;
 			}
 		}
@@ -576,7 +576,7 @@ BOOL CTax::IsOccupationShopItem( DWORD dwItemId )
 		if( m_vecdwOccupationShopItem[i] == dwItemId )
 			return TRUE;
 	}
-	
+
 	return FALSE;
 }
 #endif // __WORLDSERVER
@@ -612,13 +612,13 @@ void CTaxDBController::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletion
 			}
 			break;
 
-		case QUERY_TAX_PAY :	
+		case QUERY_TAX_PAY :
 			{
 				PayTaxToPost();
 				UpdateAllToDB(); // Save the tax info of all continents.
 			}
 			break;
-		
+
 		case QUERY_TAX_CHANGENEXT :
 			{
 				CTax::GetInstance()->SetChangeNextTax();
@@ -627,7 +627,7 @@ void CTaxDBController::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletion
 			}
 			break;
 
-		
+
 		case QUERY_TAX_SETNEXT_SECRETROOMWINGUILD :
 			{
 				CAr ar( pov->lpBuf, pov->uBufSize );
@@ -639,7 +639,7 @@ void CTaxDBController::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletion
 				UpdateToDB( nCont );
 			}
 			break;
-		
+
 		case QUERY_TAX_SETNEXT_LORD :
 			{
 				if( dwCompletionKey == 0 )
@@ -706,7 +706,7 @@ void CTaxDBController::PayTaxToPost()
 			char szQuery[MAX_QUERY_SIZE] = {0,};
 			FLSPrintf( szQuery, _countof( szQuery ), "TAX_INFO_STR 'S3', '%02d', 0, 0, '%07d', '0', 0, '0'", g_appInfo.dwSys, dwReceiverID );
 			if( pQuery->Exec( szQuery ) )
-			{ 
+			{
 				if( pQuery->Fetch() )
 					dwReceiverID = static_cast<DWORD>( pQuery->GetInt( "m_idPlayer" ) <= CQuery::CQUERYNULL ? NULL_ID : pQuery->GetInt( "m_idPlayer" ) );
 				else
@@ -730,7 +730,7 @@ void CTaxDBController::PayTaxToPost()
 		for( TAXDETAILMAP::iterator it2=taxInfo->mapTaxDetail.begin(); it2!=taxInfo->mapTaxDetail.end(); it2++ )
 		{
 			kItemElem.Empty();
-			
+
 			__TAXDETAIL* taxDetail = it2->second;
 
 			switch( it2->first )
@@ -752,7 +752,7 @@ void CTaxDBController::PayTaxToPost()
 			CTime cTime = CTime::GetCurrentTime() - CTimeSpan( 1, 0, 0, 0 );
 			FLSPrintf( strDate, _countof( strDate ), prj.GetText( TID_GAME_TAX_PAY_DATE ), cTime.GetYear(), cTime.GetMonth(), cTime.GetDay() );
 			FLSPrintf( szMailText, _countof( szMailText ), prj.GetText( TID_GAME_TAX_PAY_INFO ), strDate, taxDetail->nTaxCount, taxDetail->nTaxPerin, taxDetail->nTaxGold );
-			
+
 			if( taxDetail->nTaxPerin )
 			{
 				kItemElem.m_dwItemId	= ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN );
@@ -761,7 +761,7 @@ void CTaxDBController::PayTaxToPost()
 			}
 
 			CDbManager::PostMail( *pQuery, dwReceiverID, 0, kItemElem, taxDetail->nTaxGold, szMailTitle, szMailText );
-			
+
 			taxDetail->nTaxCount = 0;
 			taxDetail->nTaxGold = 0;
 			taxDetail->nTaxPerin = 0;
@@ -782,7 +782,7 @@ void CTaxDBController::LoadTaxInfo()
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
 	if( pQuery->Fetch() )
 		m_nTimes = pQuery->GetInt( "nTimes" );
-	
+
 	if( m_nTimes <= 0 ) // If nothing is saved in the DB
 	{
 		// Get the current time.
@@ -802,7 +802,7 @@ void CTaxDBController::LoadTaxInfo()
 		// If there are rows saved in the DB, read the info.
 		BYTE nContinent = it->first;
 		__TAXINFO* taxInfo = it->second;
-		
+
 		FLSPrintf( szQuery, _countof( szQuery ), "TAX_INFO_STR 'S2', '%02d', %d, %d, '0', '0', 0, '0'", g_appInfo.dwSys, m_nTimes, nContinent );
 		if( pQuery->Exec( szQuery ) == FALSE )
 		{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -816,7 +816,7 @@ void CTaxDBController::LoadTaxInfo()
 			char szDate[16] = {0,}; pQuery->GetStr( "change_time", szDate, _countof( szDate ) );
 			tax->m_strChangedDate = szDate;
 		}
-	
+
 		// Detailed info
 		FLSPrintf( szQuery, _countof( szQuery ), "TAX_DETAIL_STR 'S2', '%02d', %d, %d, 0, 0, 0, 0, 0, 0", g_appInfo.dwSys, m_nTimes, nContinent );
 		if( pQuery->Exec( szQuery ) == FALSE )
@@ -846,7 +846,7 @@ void CTaxDBController::InsertToDB()
 	CQuery* pQuery = GetQueryObject();
 
 	char szQuery[MAX_QUERY_SIZE] = {0,};
-	
+
 	m_nTimes++;
 	CTax* pTax = CTax::GetInstance();
 	for( TAXINFOMAP::iterator it=pTax->m_mapTaxInfo.begin(); it!=pTax->m_mapTaxInfo.end(); it++ )
@@ -859,7 +859,7 @@ void CTaxDBController::InsertToDB()
 				g_appInfo.dwSys, m_nTimes, it->first, dwTempId, dwTempNextId, taxInfo->bSetTaxRate, pTax->m_strChangedDate.c_str() );
 		if( pQuery->Exec( szQuery ) == FALSE )
 		{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
-				
+
 		for( TAXDETAILMAP::iterator it2=taxInfo->mapTaxDetail.begin(); it2!=taxInfo->mapTaxDetail.end(); it2++ )
 		{
 			__TAXDETAIL* taxDetail = it2->second;

@@ -9,7 +9,7 @@
   WndId : APP_HOUSING - Housing
   CtrlId : WIDC_BUTTON1 - Install
   CtrlId : WIDC_BUTTON2 - Dismantle
-  CtrlId : WIDC_TEXT1 - 
+  CtrlId : WIDC_TEXT1 -
   CtrlId : WIDC_STATIC1 - Description
   CtrlId : WIDC_STATIC2 - Type
   CtrlId : WIDC_STATIC3 - Item name
@@ -60,26 +60,26 @@ bool CompName_Smaller( HOUSING_ITEM& first, HOUSING_ITEM& second )
 		return false;
 }
 
-CWndHousing::CWndHousing() 
-{ 
+CWndHousing::CWndHousing()
+{
 	m_vecItem.clear();
 	m_mapItem.clear();
 	m_nSortType = WIDC_STATIC2;
 	m_bIsGreater = TRUE;
 	m_nSelected = 0;
-} 
+}
 
-CWndHousing::~CWndHousing() 
-{ 
-} 
+CWndHousing::~CWndHousing()
+{
+}
 
 void CWndHousing::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 {
 	CWndNeuz::SerializeRegInfo( ar, dwVersion );
 }
 
-void CWndHousing::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndHousing::OnDraw( C2DRender* p2DRender )
+{
 	if(m_vecItem.size())
 	{
 		std::vector<HOUSING_ITEM>::iterator iter;
@@ -106,15 +106,15 @@ void CWndHousing::OnDraw( C2DRender* p2DRender )
 			else
 				dwColor = m_dwColor;
 
-			if(nLine < pWndListBox->GetScrollPos()) 
+			if(nLine < pWndListBox->GetScrollPos())
 			{
 				nLine++;
-				continue;	
+				continue;
 			}
 			else
 				nLine++;
 
-			if(nDrawCount >= 10) 
+			if(nDrawCount >= 10)
 				continue;	// Draw only up to 10
 
 			// Type
@@ -175,7 +175,7 @@ void CWndHousing::OnDraw( C2DRender* p2DRender )
 			++nDrawCount;
 		}
 	}
-} 
+}
 
 void CWndHousing::RefreshItemList()
 {
@@ -186,21 +186,21 @@ void CWndHousing::RefreshItemList()
 	// Completely refresh the item list
 	m_vecItem.clear();
 	m_mapItem.clear();
-	
+
 	CHousing::GetInstance()->GetHousingList( m_vecItem );
 
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 
 	pWndListBox->ResetContent();
-	
+
 	for(std::vector<HOUSINGINFO>::iterator iter = m_vecItem.begin(); iter != m_vecItem.end(); ++iter)
 	{
 		PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem(iter->dwItemId);
-		
+
 		pWndListBox->AddString(" ");
 		tmpItem.m_nIndex  = nIndex;
 		tmpItem.m_bDeploy = iter->bSetup;
-		tmpItem.m_dwTime  = iter->tKeepTime; 
+		tmpItem.m_dwTime  = iter->tKeepTime;
 		tmpItem.m_strName = pItemProp->szName;
 		tmpItem.m_strDesc = pItemProp->szCommand;
 		tmpItem.m_nType   = pItemProp->dwItemKind3;
@@ -209,7 +209,7 @@ void CWndHousing::RefreshItemList()
 		m_mapItem.push_back(tmpItem);
 		++nIndex;
 	}
-	
+
 	Sort();
 	m_nSelected = 0;
 }
@@ -248,9 +248,9 @@ void CWndHousing::Sort()
 	}
 }
 
-void CWndHousing::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndHousing::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	RefreshItemList();
 
@@ -294,30 +294,30 @@ void CWndHousing::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndHousing::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndHousing::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_HOUSING, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Use when opening the window directly 
-BOOL CWndHousing::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Use when opening the window directly
+BOOL CWndHousing::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndHousing::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndHousing::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
+BOOL CWndHousing::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndHousing::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
 }
 
 BOOL CWndHousing::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
@@ -325,9 +325,9 @@ BOOL CWndHousing::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 	return TRUE;
 }
 
-void CWndHousing::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-	
+void CWndHousing::OnLButtonUp( UINT nFlags, CPoint point )
+{
+
 	LPWNDCTRL pCustom = NULL;
 	pCustom = GetWndCtrl( WIDC_STATIC2 );
 	if( PtInRect(&pCustom->rect, point) )
@@ -397,13 +397,13 @@ void CWndHousing::OnLButtonUp( UINT nFlags, CPoint point )
 		pWndButton1->EnableWindow(FALSE);
 		pWndButton2->EnableWindow(FALSE);
 	}
-	
-} 
-void CWndHousing::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+
+}
+void CWndHousing::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	int				nLoop		= 0;
 
 	switch(nID)
@@ -414,7 +414,7 @@ BOOL CWndHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				CWndButton*		pWndButton1 = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 				CWndButton*		pWndButton2 = (CWndButton*)GetDlgItem(WIDC_BUTTON2);
 				CWndText*		pWndText	= (CWndText*)GetDlgItem( WIDC_TEXT1 );
-				
+
 				m_nSelected					= pWndListBox->GetCurSel() + 1;
 
 				for(std::vector<HOUSING_ITEM>::iterator iter = m_mapItem.begin(); iter != m_mapItem.end(); ++iter)
@@ -423,10 +423,10 @@ BOOL CWndHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					if(m_nSelected > nLoop)	continue;
 					else if(m_nSelected == nLoop)
 					{
-						
+
 						// Show the description
 						pWndText->SetString(iter->m_strDesc);
-						
+
 						//If installed, enable the release button / disable the install button; otherwise the reverse
 						if(iter->m_bDeploy)
 						{
@@ -439,7 +439,7 @@ BOOL CWndHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 								{
 									if(pWorld->GetID() == WI_WORLD_MINIROOM && CDeployManager::GetInstance()->IsMyRoom())
 										pWndButton2->EnableWindow(TRUE);
-								} 
+								}
 							}
 						}
 						else
@@ -453,7 +453,7 @@ BOOL CWndHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 								{
 									if(pWorld->GetID() == WI_WORLD_MINIROOM && CDeployManager::GetInstance()->IsMyRoom())
 										pWndButton1->EnableWindow(TRUE);
-								} 
+								}
 							}
 						}
 					}
@@ -522,15 +522,15 @@ BOOL CWndHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						pWndButton1->EnableWindow(FALSE);
 						pWndButton2->EnableWindow(FALSE);
 					}
-				}	
+				}
 			}
 			break;
-	
-		
+
+
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CWndGuildHousing
@@ -550,15 +550,15 @@ CWndGuildHousing::~CWndGuildHousing( )
 	SAFE_DELETE( m_pGHShowOne );
 }
 
-BOOL CWndGuildHousing::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGuildHousing::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GH_FURNITURE_STORAGE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndGuildHousing::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndGuildHousing::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndComboBox* pWndCombo = (CWndComboBox*)GetDlgItem( WIDC_COMBOBOX1 );
 	if( pWndCombo )
@@ -633,12 +633,12 @@ void CWndGuildHousing::OnInitialUpdate()
 			rect.bottom = 60 + ( i * sHeight ) + sHeight + ( i + 1 ) * 10;
 		}
 
-		m_wndButton[i].Create( _T(""), WBS_CHILD, rect, this, i ); 
+		m_wndButton[i].Create( _T(""), WBS_CHILD, rect, this, i );
 		m_wndButton[i].SetWndRect( rect );
 		m_wndButton[i].SetVisible( FALSE );
 	}
 
-	//Height of items going into the listbox 
+	//Height of items going into the listbox
 	CWndListBox*	pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	pWndListBox->m_nLineSpace = (int)( ( 40 - pWndListBox->GetFontHeight( ) ) * 0.5f );
 
@@ -661,27 +661,27 @@ void CWndGuildHousing::OnInitialUpdate()
 
 	m_texUp.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "LvUp.bmp" ), WNDCOLOR_DEFAULT_KEY );
 	m_texDown.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"LvDn.bmp" ), WNDCOLOR_DEFAULT_KEY );
-	
-} 
+
+}
 
 
-void CWndGuildHousing::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
+{
 	if( !m_cWndItems.empty() )
 	{
 		std::vector<HOUSING_ITEM>::iterator iter;
 
 		CWndListBox*				pWndListBox( (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 ) );
 		FLERROR_ASSERT_LOG_RETURN_VOID( pWndListBox, _T("[Window Housing] List box pointer is invalid.") );
-	
+
 		LPWNDCTRL					pCustom( GetWndCtrl( WIDC_LISTBOX1 ) );
 		FLERROR_ASSERT_LOG_RETURN_VOID( pCustom, _T("[Window Housing] Custom window pointer is invalid.") );
-		
+
 		PFONTCOLOR_WNDGUILDHOUSING	pFontColorWndGuildHousing( g_WndFontColorManager->GetWndGuildHousing() );
 		PFLCOLOR_WNDGUILDHOUSING	pColorWndWndGuildHousing( g_FLColorManager->GetWndGuildHousing() );
 
 
-		static const int			nListFontHeight = 40; 
+		static const int			nListFontHeight = 40;
 		DWORD						dwColor( m_dwColor );
 		int							nDrawCount( NULL );
 		int							nIndex( NULL );
@@ -693,7 +693,7 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 		CRect renderBoxRect( pCustom->rect );
 		renderBoxRect.left	+= 5;
 		renderBoxRect.right -= 28;
-		
+
 		CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 		FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[Window Housing] Custom window pointer is invalid.") );
 
@@ -703,30 +703,30 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 		{
 			//Selected line
 			bSelected = ( m_nSelected != 0 && (m_nSelected - 1) == nLine );
-	
-			//Skip lines scrolled up out of view 
-			if(nLine < pWndListBox->GetScrollPos()) 
+
+			//Skip lines scrolled up out of view
+			if(nLine < pWndListBox->GetScrollPos())
 			{
 				nLine++;
-				continue;	
+				continue;
 			}
 			else
 				nLine++;
 
-			//Max drawing count 
-			if(nDrawCount >= GH_MAX_VIEW_CAPACITY )		
-				continue;	
+			//Max drawing count
+			if(nDrawCount >= GH_MAX_VIEW_CAPACITY )
+				continue;
 
 			const HOUSING_ITEM& kItem = *iter;
 
 			if( kItem.m_bDeploy )
 				dwColor = pFontColorWndGuildHousing->m_stDeploy.GetFontColor();
-			else 
+			else
 				dwColor = m_dwColor;
 
 			//Render icon
-			CPoint pt( 0, 0 ); 
-			
+			CPoint pt( 0, 0 );
+
 			if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 			{
 				pt.x = pCustom->rect.left + 16;
@@ -741,7 +741,7 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 
 			PT_ITEM_SPEC pProp = g_xSpecManager->GetSpecItem( kItem.m_nIndex );
 			FLERROR_ASSERT_LOG_DO( pProp, continue, _T("[Window Guild Housing] Item property pointer is invalid.") );
-			
+
 			if( !pProp )
 				continue;
 
@@ -749,14 +749,14 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 			CTexture* pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ITEM, pProp->szIcon), WNDCOLOR_DEFAULT_KEY );
 			if( pTexture )
 				p2DRender->RenderTexture( pt, pTexture );
-		
+
 			// Name
 			p2DRender->TextOut( pCustom->rect.left + 60, pCustom->rect.top + 20 + (nIndex)*nListFontHeight, kItem.m_strName, dwColor);
 
 			// Remaining time
 			bool bGoTime = true;
 			time_t		t = (time_t)iter->m_dwTime - time_null();
-			if(t < 0)	
+			if(t < 0)
 			{
 				t = iter->m_dwTime;	// Expired items are removed automatically, so this case means it is not installed yet. ( Prop time setting )
 				bGoTime = false;
@@ -768,12 +768,12 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 				strTime.Format( prj.GetText( TID_PK_LIMIT_DAY ), ts.GetDays() );
 			else if( ts.GetHours( ) )
 				strTime.Format( prj.GetText(TID_PK_LIMIT_HOUR ), ts.GetHours() );
-			else 
+			else
 				strTime.Format( prj.GetText(TID_PK_LIMIT_MINUTE ), ts.GetMinutes() );
 
 			//gmpbigsun(100326) : removed special symbol while in progress, and existing (NEW) -> read from outside
 			if( !bGoTime )
-				strTime = strTime + CString( prj.GetText( TID_GAME_TOOLTIP_NEWFURNITURE ) ); 		//Never installed ( time does not elapse )			
+				strTime = strTime + CString( prj.GetText( TID_GAME_TOOLTIP_NEWFURNITURE ) ); 		//Never installed ( time does not elapse )
 
 			p2DRender->TextOut( pCustom->rect.left + 280, pCustom->rect.top + 20 + (nIndex)*nListFontHeight, strTime, dwColor);
 
@@ -785,10 +785,10 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 				renderBoxRect.bottom = renderBoxRect.top + 40;
 				p2DRender->RenderFillRect( renderBoxRect, pColorWndWndGuildHousing->m_stSelectBoxFill.GetColor() );
 
-				// Function description 
+				// Function description
 				pWndText->SetString( kItem.m_strDesc );
 			}
-		
+
 			++nIndex;
 			++nDrawCount;
 		}
@@ -799,7 +799,7 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 
 	if( m_nSelectedSort != 0 )
 	{
-		//Sort mark 
+		//Sort mark
 		CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( m_nSelectedSort );
 		if( pWndStatic )
 		{
@@ -811,7 +811,7 @@ void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 				p2DRender->RenderTexture( CPoint( rect.left-18, rect.top ), &m_texDown );
 		}
 	}
-} 
+}
 
 void CWndGuildHousing::RefreshItemList( )
 {
@@ -850,7 +850,7 @@ void CWndGuildHousing::RefreshItemList( )
 		if( bShowWanted && m_dwComboCurrIK3 != pProp->dwItemKind3 )			//When a furniture type is selected in the combo box, show only that furniture type.
 			continue;
 
-		// If the current section is furniture, skip teleporters; if it is teleporters, skip furniture 
+		// If the current section is furniture, skip teleporters; if it is teleporters, skip furniture
 		if( GS_FURNITURE == m_eSection )
 		{
 			if( IK2_GUILDHOUSE_NPC == pProp->dwItemKind2 )
@@ -859,8 +859,8 @@ void CWndGuildHousing::RefreshItemList( )
 		else
 		if( GS_TELEPORTER == m_eSection )
 		{
-			// Furniture, wallpaper/flooring 
-			if( IK2_GUILDHOUSE_FURNITURE == pProp->dwItemKind2 || IK2_GUILDHOUSE_PAPERING == pProp->dwItemKind2 )  
+			// Furniture, wallpaper/flooring
+			if( IK2_GUILDHOUSE_FURNITURE == pProp->dwItemKind2 || IK2_GUILDHOUSE_PAPERING == pProp->dwItemKind2 )
 				continue;
 		}
 
@@ -869,22 +869,22 @@ void CWndGuildHousing::RefreshItemList( )
 		tmpItem.m_nIndex = pInfo->dwItemId;
 		tmpItem.m_bDeploy = pInfo->bSetup;
 		tmpItem.m_dwTime = pInfo->tKeepTime;
-		
+
 		// If never installed, the remaining time is not received (from the server). So use Prop data.
 		if( 0 >= tmpItem.m_dwTime )
 			tmpItem.m_dwTime = pProp->dwAbilityMin * 60;
 		tmpItem.dwItemId = pInfo->objId;
-		tmpItem.m_strName = pProp->szName;		//Property name 
-		tmpItem.m_strDesc = pProp->szCommand;	//  "      Description 
+		tmpItem.m_strName = pProp->szName;		//Property name
+		tmpItem.m_strDesc = pProp->szCommand;	//  "      Description
 		tmpItem.m_nSlotIndex = i;
 
 		m_cWndItems.push_back( tmpItem );
-		
+
 		++nIndex;
 	}
 
 	GuildHouse->ApplyEFTexture( );
-	
+
 	Sort();
 
 	// If there is a target, after sorting leave that item selected ...
@@ -904,17 +904,17 @@ void CWndGuildHousing::UpdateIRButton( )
 
 	CWorld* pWorld = g_pPlayer->GetWorld();
 	FLERROR_ASSERT_LOG_RETURN_VOID( pWorld, _T("[Window Guild Housing] World pointer is invalid.") );
-	
+
 	CGuild* pGuild = g_pPlayer->GetGuild();
 	FLERROR_ASSERT_LOG_RETURN_VOID( pGuild, _T("[Window Guild Housing] Guild pointer is invalid.") );
 
 	BOOL bResult( FALSE );
-	
+
 	bResult = pGuild->IsAuthority( g_pPlayer->m_idPlayer, PF_GUILDHOUSE_FURNITURE );
-	
+
 	if( bResult )
 	{
-		if( FALSE == pWorld->IsWorldGuildHouse() )			// If not the guild house world 
+		if( FALSE == pWorld->IsWorldGuildHouse() )			// If not the guild house world
 			bResult = FALSE;
 	}
 
@@ -939,8 +939,8 @@ void CWndGuildHousing::UpdateIRButton( )
 		{
 			//Show the button only if data exists and switch install/dismantle as appropriate.
 			pBtn->SetVisible( TRUE );		//Buttons always start from 0.
-			
-			if( m_cWndItems[ top ].m_bDeploy )		
+
+			if( m_cWndItems[ top ].m_bDeploy )
 			{
 				// Dismantle image ( because it is installed )
 				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
@@ -950,7 +950,7 @@ void CWndGuildHousing::UpdateIRButton( )
 
 				pBtn->SetToolTip( GETTEXT(TID_TOOLTIP_GUILDHOUSE_BUTT_DISMANTLE) );		//The furniture will be dismantled.
 			}
-			else									
+			else
 			{
 				// Install image ( because it is dismantled )
 
@@ -962,11 +962,11 @@ void CWndGuildHousing::UpdateIRButton( )
 				pBtn->SetToolTip( GETTEXT(TID_TOOLTIP_GUILDHOUSE_BUTT_INSTALL) );		//The furniture will be installed.
 			}
 		}
-		else 
+		else
 			pBtn->SetVisible( FALSE );
 	}
 
-	// For the teleporter window, if one is installed, disable the ones that are not installed 
+	// For the teleporter window, if one is installed, disable the ones that are not installed
 	if( bResult && IsSection( GS_TELEPORTER ) )
 	{
 		BOOL bDeploy( FALSE );
@@ -990,7 +990,7 @@ void CWndGuildHousing::UpdateIRButton( )
 
 				if( top < iMaxSize )
 				{
-					if( !m_cWndItems[ top ].m_bDeploy )		
+					if( !m_cWndItems[ top ].m_bDeploy )
 						m_wndButton[i].EnableWindow( FALSE );
 				}
 			}
@@ -1028,8 +1028,8 @@ void CWndGuildHousing::Sort()
 
 }
 
-BOOL CWndGuildHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndGuildHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID >= 0 && nID < GH_MAX_VIEW_CAPACITY )
 	{
 		//A per-item button in the list was pressed..
@@ -1045,9 +1045,9 @@ BOOL CWndGuildHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		CWndListBox*	pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 		int scrollPos = pWndListBox->GetScrollPos( );
 
-		//Fix ScrollPos becoming negative when the mouse wheel is scrolled up 
+		//Fix ScrollPos becoming negative when the mouse wheel is scrolled up
 		if( scrollPos < 0 )
-			pWndListBox->SetScrollPos( 0 );					
+			pWndListBox->SetScrollPos( 0 );
 		int resultIndex = nID + pWndListBox->GetScrollPos( );
 
 		FLASSERT( resultIndex > -1 );
@@ -1055,7 +1055,7 @@ BOOL CWndGuildHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		HOUSING_ITEM& kItem = m_cWndItems[ resultIndex ];
 		FLASSERT( (int)( m_cWndItems.size() ) > resultIndex );
 
-		if( !kItem.m_bDeploy )		//If not installed 
+		if( !kItem.m_bDeploy )		//If not installed
 		{
 			kItem.m_vPos = g_pPlayer->GetPos( );
 			kItem.m_fAngle = 0.0f;
@@ -1068,15 +1068,15 @@ BOOL CWndGuildHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 			{
 				GH_Fntr_Info* pInfo = GuildHouse->GetFurnitureInfoPtr( kItem.m_nSlotIndex );
 				FLASSERT( pInfo );
-				// Check whether a teleporter is already installed 
+				// Check whether a teleporter is already installed
 				GuildHouse->SendClientToWorld( GUILDHOUSE_PCKTTYPE_SETUP, *pInfo, kItem.m_nSlotIndex );
 			}else
 			{
 				GuildDeploy()->LoadToDeploy(pItemProp->dwLinkKind, kItem );
 				GuildHouse->m_iMode = GUILDHOUSE_PCKTTYPE_SETUP;
-				
+
 				CWndWorld* pWndWorld = (CWndWorld*)GetWndBase( APP_WORLD );
-				if(pWndWorld) 
+				if(pWndWorld)
 					pWndWorld->SetFocus();
 
 				GuildHouse->m_nWndDeployingIndex = resultIndex;
@@ -1105,7 +1105,7 @@ BOOL CWndGuildHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 				if(m_nSelected > nLoop)	continue;
 				else if(m_nSelected == nLoop)
 				{
-					//If it is the currently selected item 
+					//If it is the currently selected item
 					GuildHouse->m_dwSelectedObjID = kItem.dwItemId;
 				}
 			}
@@ -1121,7 +1121,7 @@ BOOL CWndGuildHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 					m_dwComboCurrIK3 = pCombo->GetItemData( curSel );
 
 					CWndListBox*	pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
-					pWndListBox->SetCurSel( 0 );		// When a combo box item is selected, scroll position goes to the top 
+					pWndListBox->SetCurSel( 0 );		// When a combo box item is selected, scroll position goes to the top
 					RefreshItemList( );
 				}
 			}
@@ -1130,12 +1130,12 @@ BOOL CWndGuildHousing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 
 
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CWndGuildHousing::SetSelectedByObjID( OBJID objID )
 {
-	// Get the currently held Data index from the object ID. Made for the auto-select feature in the window when an object is selected 
+	// Get the currently held Data index from the object ID. Made for the auto-select feature in the window when an object is selected
 
 	int totalSize = m_cWndItems.size();
 	for( int i = 0; i < totalSize; ++i )
@@ -1146,7 +1146,7 @@ BOOL CWndGuildHousing::SetSelectedByObjID( OBJID objID )
 			m_nSelected = i+1;
 
 			FixScrollBar( m_nSelected );
-			
+
 			return TRUE;
 		}
 	}
@@ -1164,15 +1164,15 @@ void CWndGuildHousing::FixScrollBar( const int nSelected )
 	int curSelected = pWndListBox->GetCurSel( );
 
 	int nDis = 0;
-	if( m_nSelected < ( curScrollPos + 1 ) )			//When the selection box is above the scroll 
+	if( m_nSelected < ( curScrollPos + 1 ) )			//When the selection box is above the scroll
 	{
 		nDis = m_nSelected - 1;
 	}
-	else if ( m_nSelected > curScrollPos + GH_MAX_VIEW_CAPACITY )	// When the selection box is below the max scroll area 
+	else if ( m_nSelected > curScrollPos + GH_MAX_VIEW_CAPACITY )	// When the selection box is below the max scroll area
 	{
 		nDis = m_nSelected - GH_MAX_VIEW_CAPACITY;
 	}
-	else 
+	else
 	{
 		return;
 	}
@@ -1195,9 +1195,9 @@ int CWndGuildHousing::GetWndItemIndexByObjID( OBJID objID )
 	return -1;
 }
 
-void CWndGuildHousing::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-	
+void CWndGuildHousing::OnLButtonUp( UINT nFlags, CPoint point )
+{
+
 	LPWNDCTRL pCustom = NULL;
 	pCustom = GetWndCtrl( WIDC_STATIC1 );
 	if( PtInRect(&pCustom->rect, point) )
@@ -1219,7 +1219,7 @@ void CWndGuildHousing::OnLButtonUp( UINT nFlags, CPoint point )
 	pCustom = GetWndCtrl( WIDC_STATIC2 );
 	if( PtInRect(&pCustom->rect, point) )
 	{
-		//CtrlId : WIDC_STATIC2 - Time 
+		//CtrlId : WIDC_STATIC2 - Time
 		if(m_nSortType == WIDC_STATIC2)
 		{
 			m_bIsGreater = !m_bIsGreater;
@@ -1250,10 +1250,10 @@ void CWndGuildHousing::OnLButtonUp( UINT nFlags, CPoint point )
 			m_nSortType = WIDC_STATIC3;
 			m_bIsGreater = TRUE;
 		}
-		
+
 		RefreshItemList();
 	}
-} 
+}
 
 void CWndGuildHousing::UpdateSortTextColor( int oldType, int newType )
 {
@@ -1271,9 +1271,9 @@ BOOL CWndGuildHousing::InitBySection( GH_SECTION eSection )
 	CWndComboBox* pWndCombo = (CWndComboBox*)GetDlgItem( WIDC_COMBOBOX1 );
 	if( !pWndCombo )
 		return FALSE;
-		
+
 	pWndCombo->SetCurSel( 0 );
-	
+
 	m_dwComboCurrIK3 = 0;
 
 	if( GS_FURNITURE == eSection )
@@ -1286,7 +1286,7 @@ BOOL CWndGuildHousing::InitBySection( GH_SECTION eSection )
 		SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_TELEPORTER ) ); //"Teleporter storage" );
 		pWndCombo->EnableWindow( FALSE );
 	}
-	
+
 	AutoAddingComboItems( );
 	RefreshItemList( );
 
@@ -1368,7 +1368,7 @@ BOOL CWndGuildHousing::Process()
 	static CRect sRect;
 	static CRect sOldRect = GetWindowRect( );
 	static int snBackScrollPos = 0;
-	
+
 	// In install/reinstall mode, hide or restore depending on the current Visible state. ( install convenience )
  	if( GUILDHOUSE_PCKTTYPE_SETUP == GuildHouse->m_iMode )
  	{
@@ -1378,17 +1378,17 @@ BOOL CWndGuildHousing::Process()
  		{
  			m_bDeploying = TRUE;
  			SetVisible( FALSE );
-		
+
 			SAFE_DELETE( m_pGHShowOne );
 			m_pGHShowOne = new CWndGHouseShowOneUnit;
 			m_pGHShowOne->Initialize( this );
 			int wndItemIndex = GuildHouse->m_nWndDeployingIndex;
-			
+
 			FLASSERT( wndItemIndex > -1 && wndItemIndex < (int)( m_cWndItems.size() ) );
 
 			if( wndItemIndex > -1 && wndItemIndex < (int)( m_cWndItems.size() ) )
 				m_pGHShowOne->SetItem( m_cWndItems[ wndItemIndex ] );
-		
+
 		}
 	}
 	else
@@ -1407,12 +1407,12 @@ BOOL CWndGuildHousing::Process()
 		return FALSE;
 
 	time_t	t = (time_t)GuildHouse->GetUpkeepTime() - time_null();
-	if(t < 0)	
+	if(t < 0)
 	{
 		pEndTime->SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_EXPIRATION ) ); //The guild house upkeep period has ended.
 		return CWndBase::Process();
 	}
-		
+
 	CTimeSpan	ts( t );
 	static CString	strDays, strHours, strMins, strSecs;
 	CString strBind;
@@ -1474,15 +1474,15 @@ CWndGHouseShowOneUnit::~CWndGHouseShowOneUnit( )
 {
 }
 
-BOOL CWndGHouseShowOneUnit::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGHouseShowOneUnit::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GH_SHOWONE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndGHouseShowOneUnit::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndGHouseShowOneUnit::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	// Moves the window to center, top.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -1515,21 +1515,21 @@ void CWndGHouseShowOneUnit::OnDraw( C2DRender* p2DRender )
 	PT_ITEM_SPEC pProp = g_xSpecManager->GetSpecItem( m_kItem.m_nIndex );
  	if( !pProp )
 		return;
- 
+
  	CTexture* pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ITEM, pProp->szIcon), WNDCOLOR_DEFAULT_KEY );
  	if( pTexture )
  		p2DRender->RenderTexture( pt, pTexture );
- 
+
  	// Name
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 		p2DRender->TextOut( pCustom->rect.left + 50, pCustom->rect.top + 12, m_kItem.m_strName, m_dwColor );
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		p2DRender->TextOut( pCustom->rect.left + 50, pCustom->rect.top + 14, m_kItem.m_strName, m_dwColor );
- 
+
  	// Remaining time
  	bool bGoTime = true;
  	time_t		t = (time_t)m_kItem.m_dwTime - time_null();
- 	if(t < 0)	
+ 	if(t < 0)
  	{
  		t = m_kItem.m_dwTime;	// Expired items are removed automatically, so this case means it is not installed yet. ( Prop time setting )
  		bGoTime = false;
@@ -1541,12 +1541,12 @@ void CWndGHouseShowOneUnit::OnDraw( C2DRender* p2DRender )
 		strTime.Format( prj.GetText( TID_PK_LIMIT_DAY ), ts.GetDays() );
 	else if( ts.GetHours( ) )
 		strTime.Format( prj.GetText(TID_PK_LIMIT_HOUR ), ts.GetHours() );
-	else 
+	else
 		strTime.Format( prj.GetText(TID_PK_LIMIT_MINUTE ), ts.GetMinutes() );
 
 	if( !bGoTime )
 		strTime = strTime + CString( " (NEW)" );		//Never installed ( time does not elapse )
-	else strTime = strTime + CString( " (¢º)" );		//Installed at least once, so time is elapsing 
+	else strTime = strTime + CString( " (¢º)" );		//Installed at least once, so time is elapsing
 
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 		p2DRender->TextOut( pCustom->rect.left + 200, pCustom->rect.top + 12, strTime, m_dwColor );
@@ -1559,11 +1559,11 @@ void CWndGHouseShowOneUnit::OnDraw( C2DRender* p2DRender )
 	if( ( g_tmCurrent - tmOld ) > 600 )
 	{
 		tmOld = timeGetTime();
-		bRenderBox = !bRenderBox; 
+		bRenderBox = !bRenderBox;
 	}
-	
+
 	if( bRenderBox )
-	{	
+	{
 		PFLCOLOR_WNDGHOUSINGSHOWONEUNIT	pColorWndGHousingShowOneUnit( g_FLColorManager->GetWndGHousingShowOneUnit() );
 		p2DRender->RenderFillRect( pCustom->rect, pColorWndGHousingShowOneUnit->m_stBoxFill.GetColor() );
 	}
@@ -1576,7 +1576,7 @@ void CWndGHouseShowOneUnit::OnDraw( C2DRender* p2DRender )
 
 //CWndGuildHouseBid( Guild house bid )
 CWndGuildHouseBid::CWndGuildHouseBid( )
-: m_bMaster( FALSE ), 
+: m_bMaster( FALSE ),
 m_n64TenderPenya( 0 ),
 m_bWaitResult( FALSE ),
 m_dwWaitTime( 0 )
@@ -1589,15 +1589,15 @@ CWndGuildHouseBid::~CWndGuildHouseBid( )
 	_cBidDatas.clear();
 }
 
-BOOL CWndGuildHouseBid::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGuildHouseBid::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GH_BID, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndGuildHouseBid::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndGuildHouseBid::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	//check validity
 	CWndEdit* pEdit1 = (CWndEdit*) GetDlgItem( WIDC_EDIT1 );
@@ -1635,8 +1635,8 @@ void CWndGuildHouseBid::OnInitialUpdate()
 	ResetInputMoneyWindows( );
 
 	//If not the master (or no guild), disable the bid button
-    CGuild* pGuild = g_pPlayer->GetGuild();
-	if( pGuild )	
+	CGuild* pGuild = g_pPlayer->GetGuild();
+	if( pGuild )
 		m_bMaster = pGuild->IsMaster( g_pPlayer->m_idPlayer );		//GetId()is wrong!!!!!!!!!!!!!!!!!!
 
 	pWndListBox->AddString( prj.GetText( TID_MMI_GHOUSE_NOTBIDTURMNOTLIST ) );
@@ -1654,11 +1654,11 @@ void CWndGuildHouseBid::OnDraw( C2DRender* p2DRender )
 		DWORD dwDts = g_tmCurrent - m_dwWaitTime;
 
 
-		if( dwDts > 5000 ) // If waiting for the result response from the server and 5 seconds have passed 
+		if( dwDts > 5000 ) // If waiting for the result response from the server and 5 seconds have passed
 		{
 			m_dwWaitTime = 0;
 			m_bWaitResult = FALSE;
-		
+
 			CWndButton* pWndBtnOK = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 			if( pWndBtnOK )
 				pWndBtnOK->EnableWindow( TRUE );
@@ -1673,7 +1673,7 @@ BOOL CWndGuildHouseBid::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 	switch( nID )
 	{
 	case WIDC_LISTBOX1:	//One of the house list entries was selected.
-		RequestCurrHouseInfo( );		
+		RequestCurrHouseInfo( );
 		break;
 
 	case WIDC_BUTTON1: // Place bid
@@ -1681,13 +1681,13 @@ BOOL CWndGuildHouseBid::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			CWndEdit* pEdit1 = (CWndEdit*) GetDlgItem( WIDC_EDIT1 );
 			CWndEdit* pEdit2 = (CWndEdit*) GetDlgItem( WIDC_EDIT2 );
 			CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
-	
+
 			int nCurSel = pWndListBox->GetCurSel( );
 			if( nCurSel < 0 || nCurSel >= (int)_cBidDatas.size() )
 				break;
 
 			GHBidData& kData = _cBidDatas[ nCurSel ];
-	
+
 			__int64 penya = 0, penrin = 0;
 			CString str1 =  pEdit1->GetString( );
 			CString str2 = pEdit2->GetString( );
@@ -1713,7 +1713,7 @@ BOOL CWndGuildHouseBid::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 
 			__int64 totalPenya = ( penrin * 100000000 ) + penya;
 
-			//Cannot exceed 2.1 billion in Penya alone. But can exceed with Penrin 
+			//Cannot exceed 2.1 billion in Penya alone. But can exceed with Penrin
 			if( penya > 0x7d2b7500 )
 			{
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_GHOUSE_MONEYEXCESS ) );
@@ -1728,7 +1728,7 @@ BOOL CWndGuildHouseBid::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 				break;
 			}
 
-									
+
 			g_DPlay.SendReqGuildHouseTenderJoin( kData._id, (int)penrin, (int)penya );
 
 			// No duplicate clicks .. release once the response is received.
@@ -1736,7 +1736,7 @@ BOOL CWndGuildHouseBid::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 		}
 
 		break;
-		
+
 	case WIDC_BUTTON2:	// Close
 		Destroy();
 		break;
@@ -1757,7 +1757,7 @@ void CWndGuildHouseBid::SetEnableWindow_Apply( BOOL bEnable, BOOL bWait )
 	if( bWait )
 	{
 		m_bWaitResult = TRUE;
-		m_dwWaitTime = g_tmCurrent; 
+		m_dwWaitTime = g_tmCurrent;
 	}
 }
 
@@ -1779,7 +1779,7 @@ void CWndGuildHouseBid::RequestCurrHouseInfo( )
 		return;
 
 	GHBidData& kData = _cBidDatas[ nCurSel ];
-	
+
 	g_DPlay.SendReqGuildHouseTenderInfoWnd( kData._id );
 
 	CWndListBox* pWndListBox2 = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
@@ -1810,7 +1810,7 @@ void CWndGuildHouseBid::UpdateData_HouseList( DWORD houseID, const TCHAR* szName
 	{
 		pData->_name = CString( szName );
 	}
-	else 
+	else
 	{
 		GHBidData kNewBid;
 		kNewBid._id = houseID;
@@ -1819,7 +1819,7 @@ void CWndGuildHouseBid::UpdateData_HouseList( DWORD houseID, const TCHAR* szName
 		_cBidDatas.push_back( kNewBid );
 	}
 }
-	
+
 void CWndGuildHouseBid::UpdateData_HouseInfo( DWORD houseID, const int nMinPenya, __int64 n64TenderPenya, std::vector< DWORD >& guildIDs )
 {
 	GHBidData* pData = FindData( houseID );
@@ -1865,7 +1865,7 @@ void CWndGuildHouseBid::RefreshWnd_HouseList( )
 		return;
 
 	pWndGuildList->ResetContent( );
-	
+
 	CWndStatic* pWndPenya = (CWndStatic*)GetDlgItem(WIDC_STATIC7);
 	if( !pWndPenya )
 		return;
@@ -1876,7 +1876,7 @@ void CWndGuildHouseBid::RefreshWnd_HouseList( )
 	CWndEdit* pWndEdit = (CWndEdit *)GetDlgItem( WIDC_EDIT1 );
 	if( !pWndEdit )
 		return;
-	
+
 	pWndEdit->Empty();
 }
 
@@ -1924,7 +1924,7 @@ void CWndGuildHouseBid::RefreshWnd_HouseInfo( )
 				szGuildName = pGuild->m_szGuild;
 
 				//Show bid amount ( my guild and bid > 0 )
-				if( g_pPlayer->GetGuild( ) == pGuild && 0 < m_n64TenderPenya )		
+				if( g_pPlayer->GetGuild( ) == pGuild && 0 < m_n64TenderPenya )
 					FLInt64ToString( m_n64TenderPenya, buffer, _countof( buffer ), 10 );		//arg3 : round number
 				else FLStrcpy( buffer, _countof( buffer ), "?" );
 			}
@@ -1960,7 +1960,7 @@ void CWndGuildHouseBid::MakeMoneyStyle( OUT CString& str )
 	{
 		if( i > 0 && i != (len-1) && i % 3 == 0 )		// If i is a multiple of 3
 			rst.Insert( rst.GetLength(), ',' );
-	
+
 		rst.Insert( rst.GetLength(), str.GetAt( i ) );
 	}
 
@@ -1968,7 +1968,7 @@ void CWndGuildHouseBid::MakeMoneyStyle( OUT CString& str )
 }
 
 //---------------------------------------------------------------------------------------------
-// Constructor 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndGuildHouseNotice::CWndGuildHouseNotice( )
 :	m_pEditComment( NULL )
@@ -1978,7 +1978,7 @@ CWndGuildHouseNotice::CWndGuildHouseNotice( )
 
 
 //---------------------------------------------------------------------------------------------
-// Destructor 
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndGuildHouseNotice::~CWndGuildHouseNotice( )
 {
@@ -1989,22 +1989,22 @@ CWndGuildHouseNotice::~CWndGuildHouseNotice( )
 //---------------------------------------------------------------------------------------------
 // Initialization before update
 // param	: parent window, window ID
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
-BOOL CWndGuildHouseNotice::Initialize( CWndBase* pWndParent, DWORD ) 
-{ 
+BOOL CWndGuildHouseNotice::Initialize( CWndBase* pWndParent, DWORD )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILDHOUSE_NOTICE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
 
 //---------------------------------------------------------------------------------------------
 // Initialization before update
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
-void CWndGuildHouseNotice::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndGuildHouseNotice::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -2019,7 +2019,7 @@ void CWndGuildHouseNotice::OnInitialUpdate()
 //---------------------------------------------------------------------------------------------
 // Draw
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndGuildHouseNotice::OnDraw( C2DRender* p2DRender )
 {
@@ -2029,7 +2029,7 @@ void CWndGuildHouseNotice::OnDraw( C2DRender* p2DRender )
 //---------------------------------------------------------------------------------------------
 // Notify children
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
@@ -2047,7 +2047,7 @@ BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 				SAFE_DELETE( m_pEditComment );
 				m_pEditComment = new CWndGHNoticeEdit;
 				FLERROR_ASSERT_LOG_DO( m_pEditComment, break, _T("[Window Medium Guild House Notice] Notice input window pointer is invalid.") );
-				
+
 				m_pEditComment->Initialize( this );
 				 m_pEditComment->SetEditString( _countof( m_kData.szGuildHouseComment ), strComment.GetString() );
 			}
@@ -2080,7 +2080,7 @@ BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 				SAFE_DELETE( m_pEditComment );
 				m_pEditComment = new CWndGHNoticeEdit;
 				FLERROR_ASSERT_LOG_DO( m_pEditComment, break, _T("[Window Medium Guild House Notice] Notice input window pointer is invalid.") );
-				
+
 				m_pEditComment->Initialize( this );
 				m_pEditComment->SetEditString( _countof( m_kData.szGuildHouseComment ), strComment.GetString() );
 			}
@@ -2098,7 +2098,7 @@ BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 			break;
 		}
 	}
-	
+
 	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
@@ -2106,9 +2106,9 @@ BOOL CWndGuildHouseNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 //---------------------------------------------------------------------------------------------
 // Set data
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
-void CWndGuildHouseNotice::SetData( const T_PACKET_GUILDHOUSE_INFO& kData ) 
+void CWndGuildHouseNotice::SetData( const T_PACKET_GUILDHOUSE_INFO& kData )
 {
 	CWndStatic* pWndTitle = (CWndStatic*)GetDlgItem( WIDC_STATIC3 );
 	FLERROR_ASSERT_LOG_RETURN_VOID( pWndTitle, _T("[Window Medium Guild House Notice] Window title pointer is invalid.") );
@@ -2138,7 +2138,7 @@ void CWndGuildHouseNotice::SetData( const T_PACKET_GUILDHOUSE_INFO& kData )
 
 			pWndButton1->EnableWindow( FALSE );
 		}
-		else 
+		else
 			FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[Window Medium Guild House Notice] Guild not found.") );
 	}
 
@@ -2171,15 +2171,15 @@ CWndGHNoticeEdit::~CWndGHNoticeEdit( )
 {
 }
 
-BOOL CWndGHNoticeEdit::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGHNoticeEdit::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILDHOUSE_NOTICE_EDIT, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndGHNoticeEdit::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndGHNoticeEdit::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	//Center
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -2212,7 +2212,7 @@ BOOL CWndGHNoticeEdit::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 const char* CWndGHNoticeEdit::GetEditString( )
 {
 	CWndEdit* pEdit1 = (CWndEdit*) GetDlgItem( WIDC_EDIT1 );
-	
+
 	int n = strlen( pEdit1->m_string.GetString() );
 	return pEdit1->m_string.GetString();
 }
@@ -2224,7 +2224,7 @@ void CWndGHNoticeEdit::SetEditString( const int nMAX, const char* szComment )
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 	{
 		CWndEdit* pEdit1 = (CWndEdit*) GetDlgItem( WIDC_EDIT1 );
-		pEdit1->SetMaxStringNumber( nMAX - 1 );	
+		pEdit1->SetMaxStringNumber( nMAX - 1 );
 
 		if( len <= nMAX )
 			pEdit1->SetString( szComment, 0xff1111ff );
@@ -2233,10 +2233,9 @@ void CWndGHNoticeEdit::SetEditString( const int nMAX, const char* szComment )
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 	{
 		CWndEdit* pEdit1 = (CWndEdit*) GetDlgItem( WIDC_EDIT1 );
-		pEdit1->SetMaxStringNumber( nMAX - 2 );	
+		pEdit1->SetMaxStringNumber( nMAX - 2 );
 
 		if( len <= nMAX )
 			pEdit1->SetString( szComment );
 	}
 }
-

@@ -19,14 +19,14 @@ extern	CDPLoginClient	g_dpLoginClient;
 // IDNO       The No CHILD was selected.
 // IDOK       The OK CHILD was selected.
 // IDRETRY    The Retry CHILD was selected.
-// IDYES      The Yes CHILD was selected. 
+// IDYES      The Yes CHILD was selected.
 //
 // MB_ABORTRETRYIGNORE   The message box contains three pushCHILDs: Abort, Retry, and Ignore.
 // MB_OK   The message box contains one pushCHILD: OK.
 // MB_OKCANCEL   The message box contains two pushCHILDs: OK and Cancel.
 // MB_RETRYCANCEL   The message box contains two pushCHILDs: Retry and Cancel.
 // MB_YESNO   The message box contains two pushCHILDs: Yes and No.
-// MB_YESNOCANCEL   The message box contains three pushCHILDs: Yes, No, and Cancel. 
+// MB_YESNOCANCEL   The message box contains three pushCHILDs: Yes, No, and Cancel.
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -94,7 +94,7 @@ void CWndMessageBox::OnInitialUpdate()
 		case MB_OK:
 			{
 				m_wndButton1.Create(prj.GetText( TID_MMI_UIBUTTON_BUTTON02 ), 0, rect1_1, this, IDOK);
-				
+
 				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 					m_wndButton1.SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "ButtOk.tga" ) );
 				if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
@@ -170,7 +170,7 @@ void CWndMessageBox::OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags)
 				pPassword->SetString("");//>m_string = "";
 				pPassword->PostMessage( WM_SETFOCUS );//SetFocus();
 			}
-			Destroy(); 
+			Destroy();
 		}
 	}
 }
@@ -179,11 +179,11 @@ BOOL CWndMessageBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch(nID)
 	{
-		case IDCANCEL: 
-		case IDABORT: 
+		case IDCANCEL:
+		case IDABORT:
 		case IDIGNORE:
-		case IDNO:    
-		case IDRETRY: 
+		case IDNO:
+		case IDRETRY:
 		case IDOK:
 		case IDYES:
 		case WTBID_CLOSE:		// gmpbigsun( 20110224 ): x button handling
@@ -222,7 +222,7 @@ BOOL CWndMessageBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					ShellExecute( NULL, _T("open"),  url, NULL, NULL, SW_SHOW );
 				}
 
-				Destroy(); 
+				Destroy();
 			}
 			break;
 	}
@@ -235,14 +235,14 @@ BOOL CWndMessageBox::OnCommand( UINT nID, DWORD dwMessage )
 {
 	switch(nID)
 	{
-		case IDABORT: 
-		case IDCANCEL:   
-		case IDIGNORE:   
-		case IDNO:       
-		case IDOK:       
-		case IDRETRY:    
-		case IDYES:   
-			Destroy(); 
+		case IDABORT:
+		case IDCANCEL:
+		case IDIGNORE:
+		case IDNO:
+		case IDOK:
+		case IDRETRY:
+		case IDYES:
+			Destroy();
 			break;
 	}
 	return CWndNeuz::OnCommand( nID, dwMessage );
@@ -265,7 +265,7 @@ BOOL CWndMessageBox::Create( LPCTSTR lpszMessage, UINT nType, const RECT& rect, 
 	m_nType = nType;
 	SetTitle( lpszMessage );
 	CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), nID, WBS_MODAL, CPoint( -1, -1 ), pWndParent );
-	
+
 	m_wndText.SetString( lpszMessage );
 	m_wndText.ResetString();
 	return 1;
@@ -274,7 +274,7 @@ BOOL CWndMessageBox::Create( LPCTSTR lpszMessage, UINT nType, const RECT& rect, 
 void CWndMessageBox::OnEnter( UINT nChar )
 {
 	if( IsDisable() )
-		Destroy(); 
+		Destroy();
 }
 
 BOOL CWndMessageBox::IsDisable( )
@@ -351,7 +351,7 @@ void CWndMessageBoxUpper::OnInitialUpdate()
 		case MB_OK:
 			{
 				m_wndButton1.Create(prj.GetText( TID_MMI_UIBUTTON_BUTTON02 ), 0, rect1_1, this, IDOK);
-				
+
 				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 					m_wndButton1.SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "ButtOk.tga" ) );
 				if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
@@ -410,8 +410,8 @@ void CWndMessageBoxUpper::OnInitialUpdate()
 				m_wndButton3.Create("CANCEL",0, rect3_3,this,IDCANCEL);//,m_pSprPack,9);
 			}
 			break;
-	}	
-	
+	}
+
 	m_wndButton1.SetDefault( TRUE );
 
 	// Make it appear above the gauge
@@ -425,21 +425,21 @@ BOOL CWndMessageBoxUpper::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 {
 	switch(nID)
 	{
-		case IDABORT: 
-		case IDCANCEL:   
-		case IDIGNORE:   
-		case IDNO:       
-		case IDOK:       
-		case IDRETRY:    
+		case IDABORT:
+		case IDCANCEL:
+		case IDIGNORE:
+		case IDNO:
+		case IDOK:
+		case IDRETRY:
 		case IDYES:
-#ifndef _DEBUG			
+#ifndef _DEBUG
 			if( m_bPostLogoutMsg )
 				::PostMessage( g_Neuz.GetSafeHwnd(), WM_LOGOUT, TRUE, 0 );
 #endif
-			Destroy(); 
+			Destroy();
 			break;
 	}
-	
+
 	if( nID == 10000 )
 		return TRUE;
 
@@ -453,14 +453,14 @@ BOOL CWndMessageBox::OnCommand( UINT nID, DWORD dwMessage )
 {
 	switch(nID)
 	{
-		case IDABORT: 
-		case IDCANCEL:   
-		case IDIGNORE:   
-		case IDNO:       
-		case IDOK:       
-		case IDRETRY:    
-		case IDYES:   
-			Destroy(); 
+		case IDABORT:
+		case IDCANCEL:
+		case IDIGNORE:
+		case IDNO:
+		case IDOK:
+		case IDRETRY:
+		case IDYES:
+			Destroy();
 			break;
 	}
 	return CWndNeuz::OnCommand( nID, dwMessage );
@@ -489,4 +489,3 @@ BOOL CWndMessageBoxUpper::Create( LPCTSTR lpszMessage, UINT nType, const RECT& r
 	m_wndText.ResetString();
 	return 1;
 }
-

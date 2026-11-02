@@ -8,33 +8,33 @@ INT_PTR CALLBACK DlgConsoleProc( HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM 
 {
 	switch (uMsg )
 	{
-	case WM_INITDIALOG: 
+	case WM_INITDIALOG:
 		{
 			::SetWindowPos( hwndDlg, 0, 1200, 10, 0, 0, SW_SHOW );
-			//Intialize controls here			
-			
+			//Intialize controls here
+
 		}
-		return TRUE;  
+		return TRUE;
 
 	case WM_COMMAND:
 		{
 			switch( LOWORD( wParam ) )
-			{ 				
+			{
 			case IDC_EDIT1:
 				{
-					//case EN_CHANGE : 
-										
+					//case EN_CHANGE :
+
 
 					if( HIWORD(wParam) == EN_MAXTEXT )
 					{
-						::GetDlgItemText( hwndDlg, IDC_EDIT1, szBuf, 512 ) ;			
+						::GetDlgItemText( hwndDlg, IDC_EDIT1, szBuf, 512 ) ;
 						gConsole( )->Parsing( szBuf );
 
-						// 
+						//
 					}
 
 
-					
+
 				}
 				return TRUE ;
 			default:
@@ -42,7 +42,7 @@ INT_PTR CALLBACK DlgConsoleProc( HWND hwndDlg, UINT uMsg, WPARAM wParam, LPARAM 
 			} //switch( LOWORD( wParam ) )
 		}
 		break ;
-		
+
 	}
 	return FALSE ;
 }
@@ -76,13 +76,13 @@ WNDPROC procEdit;
 
 //sub classing for editbox
 LRESULT CALLBACK EditSubProc(HWND hWnd,UINT iMessage,WPARAM wParam,LPARAM lParam)
-{ 
+{
 	TCHAR str[256];
 	switch (iMessage)
 	{
 	case WM_KEYDOWN:
 		if (wParam==VK_RETURN)
-		{   
+		{
 			GetWindowText(hWnd,str,256);//Get the string from the editor box
 			if( strlen( str ) == 0 )
 				gConsole()->Hide( );
@@ -111,7 +111,7 @@ LRESULT CALLBACK EditSubProc(HWND hWnd,UINT iMessage,WPARAM wParam,LPARAM lParam
 void DlgConsole::Init( HWND hWndParent )
 {
 	_hWndParent = hWndParent;
-	
+
 	HINSTANCE hIns = ( HINSTANCE )::GetWindowLong( hWndParent, GWL_HINSTANCE );
 	FLASSERT( hIns );
 
@@ -142,7 +142,7 @@ void DlgConsole::Show()
 	HWND hEdit = ::GetDlgItem( _hWnd, IDC_CONSOLE_EDIT );
 	SetWindowText( hEdit, "" );
 	SetFocus( hEdit );
-	
+
 }
 
 void DlgConsole::Hide()
@@ -181,7 +181,7 @@ int DlgConsole::Log( char* fmt, ... )
 
 	FLVSPrintf( buff, _countof(buff), fmt, (char *)(&fmt+1) );
 /*
-	// When outputting to Console 
+	// When outputting to Console
 	if( m_nTarget & ZF_LOG_TARGET_CONSOLE )
 	{
 		printf( "(date[%s] time[%s]) : %s\n", date, time, buff );
@@ -207,7 +207,7 @@ int DlgConsole::Log( char* fmt, ... )
 	nIndex=(int)SendMessage(hList, LB_GETCOUNT, 0, 0);
 	SendMessage(hList, LB_SETTOPINDEX, nIndex-1, 0);
 //#endif
-	
+
 	return 1;
 }
 
@@ -244,7 +244,7 @@ CON_DATA* DlgConsole::FindData( const string& key )
 	if( iter != _cConDatas.end() )
 		return &(iter->second);
 
-	return NULL; 
+	return NULL;
 }
 
 void DlgConsole::AddData( const string& key, CON_DATA::VALUE_TYPE eType, void* func, const string& exp )

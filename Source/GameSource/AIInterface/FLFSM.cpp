@@ -13,8 +13,8 @@ void IFSM::PostAIMsg( const DWORD dwMessage, const DWORD dwParam1, const DWORD d
 			m_MsgQ.push( msg );
 			break;
 		}
-	default:	
-		sendAIMsg( dwMessage, dwParam1, dwParam2 );	
+	default:
+		sendAIMsg( dwMessage, dwParam1, dwParam2 );
 		break;
 	}
 }
@@ -24,4 +24,3 @@ void IFSM::sendAIMsg( const DWORD dwMessage, const DWORD dwParam1, const DWORD d
 	UpdateAI( dwMessage, dwParam1, dwParam2 );
 	//AIMSG msg;
 }
-

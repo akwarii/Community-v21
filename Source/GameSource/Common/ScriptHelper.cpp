@@ -48,7 +48,7 @@ BOOL RunPredefineKey( LPCTSTR szKey, CNpcDialogInfo& info )
 	std::map< string, QUEST_ENUM >::iterator it = g_mapQuestKey.find( szKey );
 	if( it == g_mapQuestKey.end() )
 		return FALSE;
-	
+
 	QUEST_ENUM type = it->second;
 	switch( type )
 	{
@@ -79,7 +79,7 @@ BOOL RunPredefineKey( LPCTSTR szKey, CNpcDialogInfo& info )
 #endif // #if defined(__REMOVE_SCIRPT_060712)
 
 
-	
+
 CWorld* __GetWorld( int nPcId, int nSrcId, int nCaller )
 {
 	CWorld* pWorld = NULL;
@@ -101,7 +101,7 @@ int __AddKey( int nPcId, LPCTSTR lpszWord, LPCTSTR lpszKey, DWORD dwParam )
 
 	FLStrcpy( szWord, _countof( szWord ), lpszWord );
 
-	if( lpszKey[0] == '\0' ) 
+	if( lpszKey[0] == '\0' )
 		FLStrcpy( szKey, _countof( szKey ), szWord );
 	else
 		FLStrcpy( szKey, _countof( szKey ), lpszKey );
@@ -123,7 +123,7 @@ int __AddAnswer( int nPcId, LPCTSTR lpszWord, LPCTSTR lpszKey, DWORD dwParam1, i
 
 	FLStrcpy( szWord, _countof( szWord ), lpszWord );
 
-	if( lpszKey[0] == '\0' ) 
+	if( lpszKey[0] == '\0' )
 		FLStrcpy( szKey, _countof( szKey ), szWord );
 	else
 		FLStrcpy( szKey, _countof( szKey ), lpszKey );
@@ -139,7 +139,7 @@ int __AddAnswer( int nPcId, LPCTSTR lpszWord, LPCTSTR lpszKey, DWORD dwParam1, i
 	return 1;
 }
 
-int __RemoveQuest( int nPcId, int nQuest )      
+int __RemoveQuest( int nPcId, int nQuest )
 {
 	QuestProp* pQuestProp	= prj.m_aPropQuest.GetAt( nQuest );
 	if( pQuestProp )
@@ -147,7 +147,7 @@ int __RemoveQuest( int nPcId, int nQuest )
 		FLWSUser* pUser	= prj.GetUser( nPcId );
 		LPQUEST pQuest	= pUser->GetQuest( nQuest );
 
-		if( pQuest && pQuest->m_nState < 14 ) 
+		if( pQuest && pQuest->m_nState < 14 )
 			pUser->AddDefinedText( TID_EVE_CANCELQUEST, "\"%s\"", pQuestProp->m_szTitle );
 		pUser->RemoveQuest( nQuest );
 		pUser->AddRemoveQuest( nQuest );
@@ -208,7 +208,7 @@ int __RunQuest( int nPcId, int /*nNpcId*/, int nQuestId )
 			__AddGold( nPcId, pQuestProp->m_nBeginSetAddGold );
 		}
 
-		// Transformed at quest start 
+		// Transformed at quest start
 		if( pQuestProp->m_nBeginSetDisguiseMoverIndex )
 		{
 			FLWSUser* pUser = prj.GetUser( nPcId );
@@ -304,7 +304,7 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 			}
 		}
 
-		if( pUser->m_Inventory.IsEnoughEmptySpace( vecAddItemInfo ) == false ) 
+		if( pUser->m_Inventory.IsEnoughEmptySpace( vecAddItemInfo ) == false )
 		{
 			pUser->AddDefinedText( TID_QUEST_NOINVENTORYSPACE ); // The quest cannot be completed because there is no inventory space.
 			RunScriptFunc rsf;
@@ -316,7 +316,7 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 
 
 		////////////////////////////
-		// Give reward 
+		// Give reward
 		////////////////////////////
 		for( int i = 0; i < pQuestProp->m_nEndRewardItemNum; i++ )
 		{
@@ -354,8 +354,8 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 
 		if(	pQuestProp->m_nEndRewardGoldMin )
 		{
-			nNum = pQuestProp->m_nEndRewardGoldMax - pQuestProp->m_nEndRewardGoldMin + 1; 
-			int nGold = pQuestProp->m_nEndRewardGoldMin + xRandom( nNum ); 
+			nNum = pQuestProp->m_nEndRewardGoldMax - pQuestProp->m_nEndRewardGoldMin + 1;
+			int nGold = pQuestProp->m_nEndRewardGoldMin + xRandom( nNum );
 			pUser->AddGold( nGold );
 			pUser->AddGoldText( nGold );
 		}
@@ -440,7 +440,7 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 				return FALSE;
 			}
 		}
-		
+
 		CTime timeCur	= CTime::GetCurrentTime();
 		CTime timeNext = timeCur;
 		if ( !pQuestProp->m_nRewardBuffTime )	// When it is a daily quest buff
@@ -466,7 +466,7 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 		pUser->AddBuff( BUFF_ITEM, (WORD)( pQuestProp->m_nRewardBuffIndex ), t, 0, 0, BT_TICK );	// TODO
 #endif // DAILY_QUEST
 		////////////////////////////
-		// Remove item 
+		// Remove item
 		////////////////////////////
 		for( int i = 0; i < 8; i++ )
 		{
@@ -488,7 +488,7 @@ int __EndQuest( int nPcId, int nQuestId, BOOL IsEndQuestCondition )
 				__RemoveQuest( nPcId, pQuestProp->m_anEndRemoveQuest[ i ] );
 			}
 		}
-		// End quest 
+		// End quest
 		__SetQuestState( nPcId, nQuestId, QS_END );
 	}
 	return 1;
@@ -501,7 +501,7 @@ int __AddQuestKey( int nPcId, int nQuestId, LPCTSTR lpKey, int nParam, BOOL bNew
 	QuestProp* pQuestProp = prj.m_aPropQuest.GetAt( nQuestId );
 	if( pQuestProp )
 		FLStrcpy( szWord, _countof( szWord ), pQuestProp->m_szTitle );
-	if( lpKey[0] == '\0' ) 
+	if( lpKey[0] == '\0' )
 		FLStrcpy( szKey, _countof( szKey ), szWord );
 	else
 		FLStrcpy( szKey, _countof( szKey ), lpKey );
@@ -547,7 +547,7 @@ void __QuestEnd( int nPcId, int nNpcId, int& /*nGlobal*/, int nQuestId, BOOL bBu
 
 	__RemoveAllKey( nPcId );
 	pMover->m_pNpcProperty->RunDialog( "#addKey", NULL, 0, nNpcId, nPcId, 0 );
-	
+
 	// Send quest list
 	std::vector<int> vecNewQuest;
 	std::vector<int> vecNextQuest;
@@ -602,10 +602,10 @@ void __QuestEnd( int nPcId, int nNpcId, int& /*nGlobal*/, int nQuestId, BOOL bBu
 		for( DWORD i = 0; i < vecCurrQuest.size(); ++i )
 			__AddQuestKey( nPcId, vecCurrQuest[ i ], "QUEST_END", 0, FALSE );
 	}
-	
+
 	BOOL bDialogText = TRUE;
 	BOOL bCompleteCheck = TRUE;
-	
+
 	if( nQuestId )
 	{
 		lpQuest = pUser->GetQuest( nQuestId );
@@ -630,7 +630,7 @@ void __QuestEnd( int nPcId, int nNpcId, int& /*nGlobal*/, int nQuestId, BOOL bBu
 			}
 		}
 	}
-	
+
 	// Check whether there is a completable quest
 	if( bCompleteCheck )
 	{
@@ -695,11 +695,11 @@ void __QuestBeginYes( int nPcId, int nNpcId, int nQuestId )
 		PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pQuestProp->m_nCheckBuffIndex );
 		if( pItemProp )
 		{
-			if( pUser->IsDoUseBuff( pItemProp ) )		
+			if( pUser->IsDoUseBuff( pItemProp ) )
 			return;
 		}
-		
-		
+
+
 	}
 #endif	// DAILY_QUEST
 	LPQUEST lpQuest		= pUser->GetQuest( nQuestId );
@@ -730,7 +730,7 @@ void __QuestBeginYes( int nPcId, int nNpcId, int nQuestId )
 			{
 				int nQuest = lpChar->m_awSrcQuest.GetAt( i );
 				lpQuestList = pUser->GetQuest( nQuest );
-				
+
 				// new quest
 				if( lpQuestList == NULL && pUser->IsCompleteQuest( nQuest ) == FALSE )
 				{
@@ -752,13 +752,13 @@ void __QuestBeginYes( int nPcId, int nNpcId, int nQuestId )
 						vecCurrQuest.push_back( nQuest );
 				}
 			}
-			
+
 			// sort
 			__QuestSort( vecNewQuest );
 			__QuestSort( vecNextQuest );
 			__QuestSort( vecEndQuest );
 			__QuestSort( vecCurrQuest );
-			
+
 			// send
 			for( DWORD i = 0; i < vecNewQuest.size(); ++i )
 				__AddQuestKey( nPcId, vecNewQuest[ i ], "QUEST_BEGIN", 0, TRUE );
@@ -799,7 +799,7 @@ void __QuestEndComplete( int nPcId, int nNpcId, int& nGlobal, int /*nVal*/, int 
 	}
 	//	mulcom	END100315	Vietnam time limit
 
-	// When the quest is in progress 
+	// When the quest is in progress
 	if( lpQuest && pUser->IsCompleteQuest( nQuestId ) == FALSE
 		&& __IsEndQuestCondition( pUser, nQuestId ) )
 	{
@@ -812,7 +812,7 @@ void __QuestEndComplete( int nPcId, int nNpcId, int& nGlobal, int /*nVal*/, int 
 #ifdef __GUILD_HOUSE_MIDDLE
 		GuildHouseMng->CheckGuildHouseQuest( pUser, nQuestId );
 #endif // __GUILD_HOUSE_MIDDLE
-	}	
+	}
 }
 int __SetQuestState( DWORD dwIdMover, int nQuest, int nState )
 {
@@ -849,7 +849,7 @@ void __SetQuest( DWORD dwIdMover, int nQuest )
 		{
 			pUser->AddDefinedText( TID_EVE_STARTQUEST, "\"%s\"", pQuestProp->m_szTitle );
 		}
-		
+
 		pUser->AddSetQuest( &quest );
 
 		g_dpDBClient.CalluspLoggingQuest( pUser->m_idPlayer, nQuest, 10 );
@@ -885,7 +885,7 @@ void __CreateItem( DWORD dwIdMover, int v1, int v2, int v3, BYTE v4 )
 		g_DPSrvr.OnLogItem( aLogItem, &itemElem, itemElem.m_nItemNum );
 	}
 }
-void __AddGold( DWORD dwIdMover, int nGold )     
+void __AddGold( DWORD dwIdMover, int nGold )
 {
 	FLWSUser* pUser = prj.GetUser( dwIdMover );
 	pUser->AddGold( nGold );

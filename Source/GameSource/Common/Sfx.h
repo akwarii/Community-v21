@@ -26,10 +26,10 @@ protected:
 	CSfxModel m_SfxObj2; // Continuous effect : use it or not
 	CSfxModel m_SfxObj3; // Continuous effect : use it or not
 
-#if defined( __CLIENT ) 
+#if defined( __CLIENT )
 	DWORD	m_dwSkill;		// If it is a skill projectile, the skill ID..
-#endif	// 
-	
+#endif	//
+
 public:
 	int m_nSec;
 	int m_nFrame;
@@ -39,17 +39,17 @@ public:
 	OBJID       m_idDest;   // ID of the one to be hit
 	D3DXVECTOR3 m_vPosDest; // Position to be hit
 //	D3DXVECTOR3 m_vPosCur;  // Current position - why is this even needed.
-#if defined( __CLIENT ) 
+#if defined( __CLIENT )
 	CLight  m_light;
 	int		m_idSfxHit;
 	int		m_nMagicPower;	// Charge stage
-#endif	// 
+#endif	//
 
 	CSfx();
 	CSfx( int nIndex, const OBJID idSrc, const D3DXVECTOR3& vPosSrc, const OBJID idDest, const D3DXVECTOR3& vPosDest );
 	virtual ~CSfx();
 
-#if defined( __CLIENT ) 
+#if defined( __CLIENT )
 	void	SetSkill( DWORD dwSkill )
 	{
 		m_dwSkill = dwSkill;
@@ -59,12 +59,12 @@ public:
 		return m_dwSkill;
 	}
 #endif
-	
+
 	void Process(); // Handle position movement, animation, etc. every frame
 	void DamageToTarget( int nDmgCnt = 0, float fDmgAngle = 0, float fDmgPower = 0, int nMaxDmgCnt = 1 ); // Deal damage when the target is hit
 	BOOL SetIndex( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwIndex, BOOL bInitProp = FALSE );
 
-	virtual	int SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex, const D3DXVECTOR3& vPosSrc, OBJID idSrc, 
+	virtual	int SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex, const D3DXVECTOR3& vPosSrc, OBJID idSrc,
 		const D3DXVECTOR3& vPosDest, OBJID idDest, int nSec = 0 ); // Specify the SFX to use
 
 	virtual void ShootSfx( float fAngXZ, float fAngY, float fSpeed ) {}
@@ -84,15 +84,15 @@ public:
 	DWORD	m_dwSndHit;		// Sound when hit.
 	DWORD	m_dwSfxHit;		// Explosion effect
 	FLOAT	m_fHitScale;	// Explosion scene scaling.
-	
+
 	CSfxShoot();
 	virtual ~CSfxShoot();
-	
+
 	void	SetHitSfx( LPCTSTR szFileName, OBJID idSrc, OBJID idDst, FLOAT fScale = 1.0f );	// Register effect for when hit
 	void	SetHitSfx( DWORD dwIndex, OBJID idSrc, OBJID idDst, FLOAT fScale = 1.0f );	// Register effect for when hit
 	void	SetDir( BOOL bDir );		// Is it a directional sfx.
 	void	SetSndHit( DWORD dwSndHit ) { m_dwSndHit = dwSndHit; }
-	
+
 	virtual void Process();
 #ifndef __WORLDSERVER
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
@@ -124,7 +124,7 @@ public:
 	void DeleteSfx( CMover* pEnemy );
 #ifndef __WORLDSERVER
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
-#endif		
+#endif
 };
 
 class CSfxSetItem : public CSfx
@@ -135,16 +135,16 @@ public:
 	void Process();
 #ifndef __WORLDSERVER
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
-#endif		
+#endif
 };
 
 
 class CSfxCollect : public CSfx
 {
 public:
-	CSfxCollect() {};	
+	CSfxCollect() {};
 	~CSfxCollect() {};
-	
+
 	void Process();
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 };
@@ -153,9 +153,9 @@ public:
 class CSfxClockWorksCharge : public CSfx
 {
 public:
-	CSfxClockWorksCharge() {};	
+	CSfxClockWorksCharge() {};
 	~CSfxClockWorksCharge() {};
-	
+
 	void Process();
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 };
@@ -164,9 +164,9 @@ public:
 class CSfxClockWorksCannon : public CSfx
 {
 public:
-	CSfxClockWorksCannon() {};	
+	CSfxClockWorksCannon() {};
 	~CSfxClockWorksCannon() {};
-	
+
 	void Process();
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 };
@@ -176,9 +176,9 @@ class CSfxMushmootCharge : public CSfx
 {
 public:
 	int	m_nEventPos;
-	CSfxMushmootCharge() {};	
+	CSfxMushmootCharge() {};
 	~CSfxMushmootCharge() {};
-	
+
 	void Process();
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 };
@@ -470,7 +470,7 @@ class CSfxItemRangeAtk1 : public CSfxShoot
 {
 public:
 #ifdef __CLIENT
-	CTailEffectBelt*	m_pTail;		// Tail effect	
+	CTailEffectBelt*	m_pTail;		// Tail effect
 #endif
 	FLOAT			m_fOriLen;
 	D3DXVECTOR3		m_v3SrcPos;
@@ -542,7 +542,7 @@ class CSfxItemRangeAtk_JunkBow : public CSfxShoot
 {
 public:
 #ifdef __CLIENT
-	CTailEffectBelt*	m_pTail[3];		// Tail effect	
+	CTailEffectBelt*	m_pTail[3];		// Tail effect
 #endif
 	FLOAT			m_fOriLen;
 	D3DXVECTOR3		m_v3SrcPos;
@@ -562,7 +562,7 @@ class CSfxItemYoyoAtk : public CSfxShoot
 public:
 #ifdef __CLIENT
 	int				m_nMaxSpline;
-	CTailEffectModel*	m_pTail;		// Tail effect	
+	CTailEffectModel*	m_pTail;		// Tail effect
 	D3DXVECTOR3		m_aSpline[30];
 	int				m_nStep;
 	int				m_nType;
@@ -572,22 +572,22 @@ public:
 	CSfxModel		m_pSfxTailModel[20];
 	void			ProcessTail();
 	void			AddSfxTail( CSfxModel* pSfxModel );	// Register effect for when hit
-	
+
 #endif
 	FLOAT			m_fMaxLength;
 	D3DXVECTOR3		m_v3SrcPos;
 	D3DXVECTOR3		m_vDelta;
 	int				m_nDelayCount;
-	
-	
 
-	
+
+
+
 	FLOAT m_fCenter;		// Target's coordinate.y correction value.
 	FLOAT m_fRadiusXZ;		// Radius of the target's XZ plane.
 
 	void  MakePath(int nType);
 	D3DXVECTOR3	SplineSlerp( D3DXVECTOR3 *v1, D3DXVECTOR3 *v2, D3DXVECTOR3 *v3, D3DXVECTOR3 *v4, float fSlerp );
-	
+
 	CSfxItemYoyoAtk();
 	virtual ~CSfxItemYoyoAtk();
 	virtual void Process();
@@ -609,7 +609,7 @@ public:
 	virtual ~CSfxAtkStraight();
 	virtual void Process();
 	void ShootSfx( float fAngXZ, float fAngH, float fSpeed, DWORD dwExplosion );		// Pre-calculate the projectile's movement increment.
-	
+
 #ifndef __WORLDSERVER
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 #endif	// __WORLDSERVER
@@ -838,12 +838,12 @@ public:
 };
 
 #endif // __CLIENT
-	
+
 
 // Magician skill : Strong Wind
 class CSfxSkillMagStrongWind : public CSfxShoot
 {
-	float m_fAngle;	
+	float m_fAngle;
 public:
 	//CSfxModel m_SfxObj2; // For displaying the effect on hit
 	BOOL m_bHit; // Whether it hit
@@ -965,12 +965,12 @@ public:
 
 	CSfxShootWave();
 	virtual ~CSfxShootWave();
-	
+
 	void	SetHitSfx( LPCTSTR szFileName, OBJID idSrc, OBJID idDst, FLOAT fScale = 1.0f );	// Register effect for when hit
 	void	SetHitSfx( DWORD dwIndex, OBJID idSrc, OBJID idDst, FLOAT fScale = 1.0f );	// Register effect for when hit
 	void	SetDir( BOOL bDir );		// Is it a directional sfx.
 	void	SetSndHit( DWORD dwSndHit ) { m_dwSndHit = dwSndHit; }
-	
+
 	virtual void Process();
 #ifndef __WORLDSERVER
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
@@ -991,22 +991,22 @@ public:
 #endif	// __WORLDSERVER
 };
 
-class CSfxPartsLink : public CSfx	// Effect that persists		
+class CSfxPartsLink : public CSfx	// Effect that persists
 {
 public:
 	BOOL	m_bEndFrame;
 	int		m_nPartsLink;		// Position to link to. 0:right hand 1:left hand
-	CSfxPartsLink() 
-	{ 
+	CSfxPartsLink()
+	{
 		m_bEndFrame = FALSE;
-		m_nPartsLink = 0; 
+		m_nPartsLink = 0;
 	}
 	~CSfxPartsLink() {};
-	
+
 	void Process();
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	virtual void SetPartLink( int nPart ) { m_nPartsLink = nPart; }
-	
+
 };
 
 // sfx linked to a part (used on the Blade's hand)
@@ -1015,7 +1015,7 @@ class CSfxPartsLinkBlade : public CSfxPartsLink		// Blade part link effect : dis
 public:
 	CSfxPartsLinkBlade() {};
 	~CSfxPartsLinkBlade() {};
-	
+
 	void Process();
 };
 
@@ -1024,7 +1024,7 @@ class CSfxPartsLinkJst : public CSfxPartsLink		// Jester part link effect : disa
 public:
 	CSfxPartsLinkJst() {};
 	~CSfxPartsLinkJst() {};
-	
+
 	void Process();
 };
 
@@ -1037,11 +1037,11 @@ public:
 	int		m_nPartsLink;		// Position to link to. 0:right hand 1:left hand
 	CSfxAllowPartsLink() { m_nPartsLink = 0; }
 	~CSfxAllowPartsLink() {};
-	
+
 	void Process();
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	virtual void SetPartLink( int nPart ) { m_nPartsLink = nPart; }
-	
+
 };
 
 #ifndef __WORLDSERVER
@@ -1079,7 +1079,7 @@ public:
 	virtual void Process();
 };
 
-class CSfxLinkMover : public CSfx			
+class CSfxLinkMover : public CSfx
 {
 public:
 	//gmpbigsun : For general scene staging that follows a mover
@@ -1092,7 +1092,7 @@ protected:
 	DWORD  _idSFX;
 };
 
-class CSfxHitParts : public CSfxPartsLink			
+class CSfxHitParts : public CSfxPartsLink
 {
 public:
 	enum HIT_PARTS
@@ -1111,7 +1111,7 @@ protected:
 	BOOL m_bBuff;
 };
 
-class CSfxAttackParts : public CSfxPartsLink			
+class CSfxAttackParts : public CSfxPartsLink
 {
 public:
 	enum HIT_PARTS
@@ -1144,7 +1144,7 @@ public:
 
 
 //Integrated type for lua
-class CSfxUnion : public CCtrl //public CSfx	
+class CSfxUnion : public CCtrl //public CSfx
 {
 public:
 	enum N_PATTERN
@@ -1159,7 +1159,7 @@ public:
 public:
 	//time : included due to flyff's structure ( duration ), _angle : initial angle
 	CSfxUnion( ) { }
-	CSfxUnion( const OBJID _master, const char* _sfx, const char* _bone = "", N_PATTERN _pattern = PATTERN_FIXED, 
+	CSfxUnion( const OBJID _master, const char* _sfx, const char* _bone = "", N_PATTERN _pattern = PATTERN_FIXED,
 		const float _scale = 1.0f, int _sec = 0, float _angle = 0.0f );
 
 	virtual ~CSfxUnion( );

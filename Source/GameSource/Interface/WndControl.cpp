@@ -6,7 +6,7 @@
 #include "Clipboard.h"
 // WARNING!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
 // This class is the basic window base control. Calling mainframe functions or
-// trying to access the applet level in order to modify this control is strictly forbidden!!! Some such cases have already occurred, so 
+// trying to access the applet level in order to modify this control is strictly forbidden!!! Some such cases have already occurred, so
 // the author should fix them!!!! In basic window coding, being unhappy with the window's control box or list box
 // is no reason to modify the API itself. In Windows, functionality is altered through callbacks, hooks, and overrides.
 // Here, the appropriate approach is to inherit from the class and rewrite it by overriding.
@@ -17,9 +17,9 @@
 
 #define GETRANGE ( ( GetClientRect().Height() + m_nLineSpace ) / GetFontHeight() )
 
-CWndStatic::CWndStatic() 
-{ 
-	m_byWndType = WTYPE_STATIC; 
+CWndStatic::CWndStatic()
+{
+	m_byWndType = WTYPE_STATIC;
 	m_dwColor = D3DCOLOR_ARGB(255,46,112,169);//Original default font color
 	m_strTexture = DEF_CTRL_GROUP;
 	m_bTile = TRUE;
@@ -31,11 +31,11 @@ void CWndStatic::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
 	m_rectWindow = rectWnd;
 	m_rectClient = m_rectWindow;
-	
+
 	if( bOnSize )
 		OnSize( 0, m_rectClient.Width(), m_rectClient.Height() );
 }
-BOOL CWndStatic::Create( LPCTSTR lpszCaption, DWORD dwStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID ,int nR,int nG,int nB)	
+BOOL CWndStatic::Create( LPCTSTR lpszCaption, DWORD dwStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID ,int nR,int nG,int nB)
 {
 	if( lpszCaption && strlen( lpszCaption ) ) m_strTitle = lpszCaption;
 	if( !(dwStyle & WSS_GROUPBOX) )
@@ -49,7 +49,7 @@ BOOL CWndStatic::Create( LPCTSTR lpszCaption, DWORD dwStyle, const RECT& rect, C
 void CWndStatic::OnDraw( C2DRender* p2DRender )
 {
 	CPoint point( 4, 4 );
-	
+
 	if( IsWndStyle( WSS_GROUPBOX ) )
 	{
 		CD3DFont* pOldFont = p2DRender->GetFont();
@@ -110,7 +110,7 @@ void CWndStatic::OnDraw( C2DRender* p2DRender )
 		p2DRender->TextOut( 11, 2, m_strTitle, 0xffffffff );
 		p2DRender->TextOut( 10, 1, m_strTitle, 0xffffffff );//m_dwColor );
 		p2DRender->SetFont( pOldFont );
-//#else		
+//#else
 //#endif
 		CSize size = p2DRender->m_pFont->GetTextExtent( m_strTitle );
 		p2DRender->RenderLine( CPoint( rect.left,  rect.top    ), CPoint( rect.left , rect.bottom ), 0xffffffff );
@@ -185,7 +185,7 @@ void CWndStatic::OnDraw( C2DRender* p2DRender )
 			CD3DFont* pNewFont = NULL;
 			if( m_pFont )
 				pNewFont = m_pFont;
-			else 
+			else
 				pNewFont = CWndBase::m_Theme.m_pFontText;
 
 			p2DRender->SetFont( pNewFont );
@@ -269,7 +269,7 @@ void CWndCustom::OnDraw( C2DRender* p2DRender )
 // CWndListCtrl
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-CWndListCtrl::CWndListCtrl() 
+CWndListCtrl::CWndListCtrl()
 {
 	m_nWndColor    = D3DCOLOR_TEMP( 255,  0x5 << 3,  0x5 << 3,  0x5 << 3 );
 	m_nFontColor   = D3DCOLOR_ARGB( 255, 64, 64, 64 );
@@ -304,7 +304,7 @@ void CWndListCtrl::Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase* pP
 {
 	CWndBase::Create( dwListCtrlStyle | WBS_CHILD, rect, pParentWnd, nID );
 }
-void CWndListCtrl::LoadListBoxScript(LPCTSTR lpFileName) 
+void CWndListCtrl::LoadListBoxScript(LPCTSTR lpFileName)
 {
 /*Scanner scanner;
  	if(scanner.Load(lpFileName) == FALSE)
@@ -315,19 +315,19 @@ void CWndListCtrl::LoadListBoxScript(LPCTSTR lpFileName)
 		scanner.GetToken(); // keyword
 	} while(scanner.tok != FINISHED);
 	*/
-}	
-void CWndListCtrl::InterpriteScript(CScanner& scanner,CPtrArray& ptrArray) 
+}
+void CWndListCtrl::InterpriteScript(CScanner& scanner,CPtrArray& ptrArray)
 {
 	/*
 	do {
 		LPLISTITEM lpListItem = new LISTITEM;
 		lpListItem->m_strWord = scanner.Token;
 		ptrArray.Add(lpListItem);
-		scanner.GetToken(); 
+		scanner.GetToken();
 	} while(*scanner.token != '}' && scanner.tok != FINISHED);
 	if(scanner.tok == FINISHED)
 		return;
-	scanner.GetToken(); 
+	scanner.GetToken();
 	*/
 }
 void CWndListCtrl::OnInitialUpdate()
@@ -338,34 +338,34 @@ void CWndListCtrl::OnInitialUpdate()
 }
 
 
-void CWndListCtrl::OnDraw(C2DRender* p2DRender) 
+void CWndListCtrl::OnDraw(C2DRender* p2DRender)
 {
 	CPoint pt( 3, 3 );
 	m_nFontHeight = GetFontHeight();
 	//
-	// Report output 
+	// Report output
 	//
 	{
 		pt.y -= (m_nFontHeight + 3) * m_wndScrollBar.GetScrollPos();
-		for( int i = 0; i < m_aItems.GetSize(); i++ ) 
+		for( int i = 0; i < m_aItems.GetSize(); i++ )
 		{
 			LVITEM* pItems = (LVITEM*)m_aItems.GetAt( i );
-			for( int i2 = 0, x = 0; i2 < m_aColumns.GetSize(); i2++ ) 
+			for( int i2 = 0, x = 0; i2 < m_aColumns.GetSize(); i2++ )
 			{
 				if( i == m_nCurSelect )
-					p2DRender->TextOut( x + 2, pt.y, pItems[ i2 ].pszText, m_nSelectColor ); 
+					p2DRender->TextOut( x + 2, pt.y, pItems[ i2 ].pszText, m_nSelectColor );
 				else
-					p2DRender->TextOut( x + 2, pt.y, pItems[ i2 ].pszText, m_nFontColor ); 
+					p2DRender->TextOut( x + 2, pt.y, pItems[ i2 ].pszText, m_nFontColor );
 				LVCOLUMN* pColumn = (LVCOLUMN*)m_aColumns.GetAt( i2 );
 				x += pColumn->cx + 7;
 			}
 			pt.y += m_nFontHeight + 3;
 		}
-		// Scroll bar related 
+		// Scroll bar related
 		int nPage = GETRANGE;//GetClientRect().Height() / (m_nFontHeight + 3);
 		int nRange = m_aItems.GetSize();// - nPage;
 
-		if(	IsWndStyle( WBS_VSCROLL ) )  
+		if(	IsWndStyle( WBS_VSCROLL ) )
 		{
 			m_wndScrollBar.SetVisible( TRUE );
 			m_wndScrollBar.SetScrollRange( 0, nRange );
@@ -384,7 +384,7 @@ void CWndListCtrl::OnDraw(C2DRender* p2DRender)
 		int nHeight = rect.Height() / 32;
 		pt.y = 0;
 		pt.y += m_wndScrollBar.GetScrollPos() * nWidth;
-		for( int i = pt.y; i < m_aItems.GetSize(); i++ ) 
+		for( int i = pt.y; i < m_aItems.GetSize(); i++ )
 		{
 			int x = ( i - pt.y ) % nWidth;
 			int y = ( i - pt.y ) / nWidth;
@@ -394,7 +394,7 @@ void CWndListCtrl::OnDraw(C2DRender* p2DRender)
 			else
 				p2DRender->RenderFillRect( CRect( x * 32, y * 32, x * 32 + 32 - 2, y * 32 + 32 - 2 ), 0xffffffff );
 		}
-		// Scroll bar related 
+		// Scroll bar related
 		int nPage = nHeight;
 		int nRange = m_aItems.GetSize() / nWidth;// - nPage;
 		if(nRange - nPage <= 0)
@@ -427,11 +427,11 @@ void CWndListCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 	CPoint pt( 3, 3 );
 	CRect rect;
 	//
-	// Report output 
+	// Report output
 	//
 	{
 		pt.y -= (m_nFontHeight + 3) * m_wndScrollBar.GetScrollPos();
-		for( int i = 0; i < m_aItems.GetSize(); i++ ) 
+		for( int i = 0; i < m_aItems.GetSize(); i++ )
 		{
 			LVITEM* pItems = (LVITEM*)m_aItems.GetAt( i );
 			rect.SetRect( pt.x, pt.y, pt.x + m_rectWindow.Width() - m_wndScrollBar.GetClientRect().Width(), pt.y + m_nFontHeight );
@@ -441,7 +441,7 @@ void CWndListCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 				{
 					// The parent must not be a child window to receive the OnCommand message.
 					CWndBase* pWnd = m_pParentWnd;
-					pWnd->OnChildNotify(WNM_SELCHANGE,m_nIdWnd,(LRESULT*)m_pFocusItem); 
+					pWnd->OnChildNotify(WNM_SELCHANGE,m_nIdWnd,(LRESULT*)m_pFocusItem);
 					return;
 				}
 			}
@@ -458,7 +458,7 @@ void CWndListCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 		int nHeight = rect.Height() / 32;
 		pt.y = 0;
 		pt.y += m_wndScrollBar.GetScrollPos() * nWidth;
-		for( int i = pt.y; i < m_aItems.GetSize(); i++ ) 
+		for( int i = pt.y; i < m_aItems.GetSize(); i++ )
 		{
 			int x = ( i - pt.y ) % nWidth;
 			int y = ( i - pt.y ) / nWidth;
@@ -470,7 +470,7 @@ void CWndListCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 				{
 					// The parent must not be a child window to receive the OnCommand message.
 					CWndBase* pWnd = m_pParentWnd;
-					pWnd->OnChildNotify(WNM_SELCHANGE,m_nIdWnd,(LRESULT*)m_pFocusItem); 
+					pWnd->OnChildNotify(WNM_SELCHANGE,m_nIdWnd,(LRESULT*)m_pFocusItem);
 					return;
 				}
 			}
@@ -482,11 +482,11 @@ void CWndListCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 	CPoint pt( 3, 3 );
 	CRect rect;
 	//
-	// Report output 
+	// Report output
 	//
 	{
 		pt.y -= (m_nFontHeight + 3) * m_wndScrollBar.GetScrollPos();
-		for( int i = 0; i < m_aItems.GetSize(); i++ ) 
+		for( int i = 0; i < m_aItems.GetSize(); i++ )
 		{
 			LVITEM* pItems = (LVITEM*)m_aItems.GetAt( i );
 			rect.SetRect( pt.x, pt.y, pt.x + m_rectWindow.Width() - m_wndScrollBar.GetClientRect().Width(), pt.y + m_nFontHeight );
@@ -509,7 +509,7 @@ void CWndListCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 		int nHeight = rect.Height() / 32;
 		pt.y = 0;
 		pt.y += m_wndScrollBar.GetScrollPos() * nWidth;
-		for( int i = pt.y; i < m_aItems.GetSize(); i++ ) 
+		for( int i = pt.y; i < m_aItems.GetSize(); i++ )
 		{
 			int x = ( i - pt.y ) % nWidth;
 			int y = ( i - pt.y ) / nWidth;
@@ -523,7 +523,7 @@ void CWndListCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 			}
 		}
 	}
-} 
+}
 void CWndListCtrl::OnRButtonUp( UINT nFlags, CPoint point )
 {
 }
@@ -540,7 +540,7 @@ void CWndListCtrl::OnSize( UINT nType, int cx, int cy )
 {
 	CRect rect = GetWindowRect();
 
-	if( IsWndStyle( WBS_VSCROLL ) ) 
+	if( IsWndStyle( WBS_VSCROLL ) )
 		rect.left = rect.right - VSCROLL_WIDTH;
 	m_wndScrollBar.SetVisible( IsWndStyle( WBS_VSCROLL ) );
 	m_wndScrollBar.SetWndRect( rect );
@@ -557,8 +557,8 @@ void CWndListCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
 		int nPage = GETRANGE;//GetClientRect().Height() / (m_nFontHeight + 3);
 		int nRange = m_aItems.GetSize();// - nPage;
 		if( !( nRange - nPage <= 0 ) )
-			m_rectClient.right -= 15; // When the scroll bar is visible 
-		m_rectClient.top += 15; // Report column 
+			m_rectClient.right -= 15; // When the scroll bar is visible
+		m_rectClient.top += 15; // Report column
 	}
 	if( IsWndStyle( WLVS_ICON ) )
 	{
@@ -568,7 +568,7 @@ void CWndListCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
 		int nPage = nHeight;
 		int nRange = m_aItems.GetSize() / nWidth;// - nPage;
 		if( !( nRange - nPage <= 0 ) )
-			m_rectClient.right -= 15; // When the scroll bar is visible 
+			m_rectClient.right -= 15; // When the scroll bar is visible
 	}
 	if( bOnSize )
 		OnSize( 0, m_rectClient.Width(), m_rectClient.Height() );
@@ -584,14 +584,14 @@ void CWndListCtrl::PaintFrame( C2DRender* p2DRender )
 		for( int i = 0; i < m_aColumns.GetSize(); i++ )
 		{
 			LVCOLUMN* pColumn = (LVCOLUMN*)m_aColumns.GetAt( i );
-			p2DRender->TextOut( x + 4, 4, pColumn->pszText ); 
-			m_pTheme->GradationRect( p2DRender, FLTempAddr( CRect( x, 0, x + pColumn->cx + 5, 20 ) ), 
+			p2DRender->TextOut( x + 4, 4, pColumn->pszText );
+			m_pTheme->GradationRect( p2DRender, FLTempAddr( CRect( x, 0, x + pColumn->cx + 5, 20 ) ),
 				D3DCOLOR_ARGB( 50, 100, 100, 100 ),
 				D3DCOLOR_ARGB( 90, 255, 255, 255 ),
 				D3DCOLOR_ARGB( 50, 000, 000, 000 ), 20 );
 			x += pColumn->cx + 6;
 		}
-		m_pTheme->GradationRect( p2DRender, FLTempAddr( CRect( x, 0, rect.Width(), 20 ) ), 
+		m_pTheme->GradationRect( p2DRender, FLTempAddr( CRect( x, 0, rect.Width(), 20 ) ),
 			D3DCOLOR_ARGB( 50, 100, 100, 100 ),
 			D3DCOLOR_ARGB( 90, 255, 255, 255 ),
 			D3DCOLOR_ARGB( 50, 000, 000, 000 ), 20 );
@@ -633,7 +633,7 @@ BOOL CWndListCtrl::OnEraseBkgnd( C2DRender* p2DRender )
 }
 BOOL CWndListCtrl::SetItem( const LVITEM* pItem )
 {
-	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) == NULL ) 
+	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) == NULL )
 		return FALSE; // Does not exist.
 	LVITEM* pItems = (LVITEM*)m_aItems.GetAt( pItem->iItem );
 	if( pItems )
@@ -650,7 +650,7 @@ BOOL CWndListCtrl::SetItem( const LVITEM* pItem )
 }
 int CWndListCtrl::InsertItem( const LVITEM* pItem )
 {
-	if( pItem->iItem > m_aItems.GetSize() ) 
+	if( pItem->iItem > m_aItems.GetSize() )
 			return -1; // Already exists.
 	LVITEM* pNewItems = new LVITEM[ m_aColumns.GetSize() ];
 	ZeroMemory( pNewItems, sizeof( LVITEM ) * m_aColumns.GetSize() );
@@ -674,10 +674,10 @@ int CWndListCtrl::InsertColumn( int nCol, const LVCOLUMN* pColumn )
 	size_t nTextSize = _tcslen( pColumn->pszText ) + 1;
 	pNewColumn->pszText = new _TCHAR[ nTextSize ];
 	FLStrcpy( pNewColumn->pszText, nTextSize, pColumn->pszText );
-	if( nCol < m_aColumns.GetSize() && m_aColumns.GetAt( nCol ) ) 
+	if( nCol < m_aColumns.GetSize() && m_aColumns.GetAt( nCol ) )
 		return -1; // Already exists.
 	m_aColumns.SetAtGrow( nCol, (void*)pNewColumn );
-	// Create column button 
+	// Create column button
 	/*
 	CPtrArray m_aWndColumns;
 	CRect rect;// = GetWindowRect();
@@ -687,7 +687,7 @@ int CWndListCtrl::InsertColumn( int nCol, const LVCOLUMN* pColumn )
 	if( nCol )
 	{
 		LVCOLUMN* pNewColumn = (LVCOLUMN*)m_aColumns.GetAt( nCol - 1 );
-		if( 
+		if(
 		i
 	}
 	pWndButton->Create( pColumn->pszText, 0, rect , this, nCol );
@@ -700,4 +700,3 @@ int CWndListCtrl::InsertColumn( int nCol, const LVCOLUMN* pColumn )
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////////////////////
-

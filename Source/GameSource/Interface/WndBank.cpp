@@ -5,51 +5,51 @@
 
 /****************************************************
   WndId : APP_BANK - BANK
-  CtrlId : WIDC_INVENTORY - 
+  CtrlId : WIDC_INVENTORY -
   CtrlId : WIDC_COST - 0
 ****************************************************/
 
-CWndBank::CWndBank() 
-{ 
-} 
-CWndBank::~CWndBank() 
+CWndBank::CWndBank()
+{
+}
+CWndBank::~CWndBank()
 {
 	g_DPlay.SendCloseBankWnd();
 	SAFE_DELETE( g_WndMng.m_pWndTradeGold );
-} 
+}
 
-void CWndBank::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndBank::OnDraw( C2DRender* p2DRender )
+{
 	int     nIndex[3] = { WIDC_CUSTOM4, WIDC_CUSTOM5, WIDC_CUSTOM6 };
 	CString str;
-	
+
 	for( int i = 0 ; i < 3 ; ++i )
 	{
 		str.Format( _T( "%d" ),g_pPlayer->m_dwGoldBank[i] );
-		pCost[i]->SetTitle( str );	
-		
+		pCost[i]->SetTitle( str );
+
 		if( bUse[i] == FALSE )
 		{
 			LPWNDCTRL lpWndCtrl = GetWndCtrl( nIndex[i] );
 			m_pTexture->Render( p2DRender, lpWndCtrl->rect.TopLeft(), 50 );
 		}
 	}
-	
-	
-	
-} 
 
-void CWndBank::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+
+
+}
+
+void CWndBank::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 //sun: 11, Pouch
-	if(GetWndBase( APP_BAG_EX )) 
+	if(GetWndBase( APP_BAG_EX ))
 		GetWndBase( APP_BAG_EX )->Destroy();
 
-	if( g_WndMng.m_pWndTrade || 
+	if( g_WndMng.m_pWndTrade ||
 		g_WndMng.m_pWndShop ||
-		g_WndMng.m_pWndShop_Cart|| 
-		g_WndMng.m_pWndGuildBank || 
+		g_WndMng.m_pWndShop_Cart||
+		g_WndMng.m_pWndGuildBank ||
 		g_WndMng.GetWndVendorBase())
 	{
 		Destroy();
@@ -57,7 +57,7 @@ void CWndBank::OnInitialUpdate()
 	}
 
 	CWndTabCtrl* pTabCtrl = (CWndTabCtrl*) GetDlgItem( WIDC_BANK_0 );
-	
+
 	m_wndItemCtrl[0].Create( WLVS_ICON, CRect( 0, 0, 250, 250 ), pTabCtrl, 11 );
 	m_wndItemCtrl[0].InitItem( &g_pPlayer->m_Bank[0], APP_COMMON_BANK );
 
@@ -67,12 +67,12 @@ void CWndBank::OnInitialUpdate()
 	m_wndItemCtrl[1].InitItem( &g_pPlayer->m_Bank[1], APP_COMMON_BANK );
 
 	CWndTabCtrl* pTabCtrl2 = (CWndTabCtrl*) GetDlgItem( WIDC_BANK_3 );
-	
+
 	m_wndItemCtrl[2].Create( WLVS_ICON, CRect( 0, 0, 250, 250 ), pTabCtrl2, 11 );
 	m_wndItemCtrl[2].InitItem( &g_pPlayer->m_Bank[2], APP_COMMON_BANK );
 
 	WTCITEM tabTabItem;
-	
+
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 	tabTabItem.pszText = prj.GetText(TID_GAME_ITEM);//"Item";
 	tabTabItem.pWndBase = &m_wndItemCtrl[0];
@@ -81,10 +81,10 @@ void CWndBank::OnInitialUpdate()
 	tabTabItem.pWndBase = &m_wndItemCtrl[1];
 	pTabCtrl1->InsertItem( 0, &tabTabItem );
 
-	
+
 	tabTabItem.pWndBase = &m_wndItemCtrl[2];
 	pTabCtrl2->InsertItem( 0, &tabTabItem );
-	
+
 
 	LPWNDCTRL lpWndCtrl = GetWndCtrl( WIDC_BANKGO_0 );
 	m_wndGold[0].Create( "g", WBS_NODRAWFRAME, lpWndCtrl->rect, this, WIDC_BANKGO_0 );
@@ -103,7 +103,7 @@ void CWndBank::OnInitialUpdate()
 	pCost[2] = (CWndStatic*) GetDlgItem( WIDC_BANKGOLD_2 );
 
 	ReSetBank();
-	
+
 	RectItemCtrl[0] = pTabCtrl->m_rectClient + CRect( -3, 2, -18, -20 );
 	RectItemCtrl[1] = pTabCtrl1->m_rectClient + CRect( -3, 2, -19, -20 );
 	RectItemCtrl[2] = pTabCtrl2->m_rectClient + CRect( -3, 2, -20, -20 );
@@ -120,7 +120,7 @@ void CWndBank::OnInitialUpdate()
 	Move( ptMove );
 
 	m_pTexture = m_textureMng.AddTexture( m_pApp->m_pd3dDevice,  MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndCommonBankNotUse.tga" ), 0xffff00ff );
-} 
+}
 
 void CWndBank::ReSetBank( )
 {
@@ -148,41 +148,41 @@ void CWndBank::ReSetBank( )
 			bUse[i] = TRUE;
 		}
 		RectGold[i] = pCost[i]->m_rectClient;
-	}	
+	}
 }
 
 // The window opens when this function is first called.
-BOOL CWndBank::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndBank::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window using the resource set up in Daisy.
 	if( g_pPlayer == NULL )
 		return FALSE;
 //sun: 12, Tutorial improvement
 	CWndGuideSystem* pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
-	if(pWndGuide && pWndGuide->IsVisible()) 
+	if(pWndGuide && pWndGuide->IsVisible())
 	{
 		if(pWndGuide->m_CurrentGuide.m_nVicCondition == OPEN_WINDOW && pWndGuide->m_CurrentGuide.m_nInput == APP_COMMON_BANK)
 			pWndGuide->m_Condition.nOpenedWindowID = 1;
 	}
 
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COMMON_BANK, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndBank::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndBank::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndBank::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndBank::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndBank::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndBank::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndBank::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	// An item was dropped from the inventory into the Bank. Check where it came from and respond appropriately.
 	if( message == WIN_ITEMDROP )
@@ -204,7 +204,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		{
 			nSlot = 2;
 		}
-		
+
 		BOOL bForbid = TRUE;
 		if( nID == 11 ) // item
 		{
@@ -218,7 +218,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					if( SelectCount != 1)
 					{
 						g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
-						
+
 					}
 					else
 					{
@@ -229,14 +229,14 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						}
 						FLItemElem* itemElem = (FLItemElem*)lpShortcut->m_dwData;
 						if( itemElem->m_nItemNum > 1 )
-						{ 
+						{
 							g_WndMng.m_pWndTradeGold = new CWndTradeGold;
 							memcpy( &g_WndMng.m_pWndTradeGold->m_Shortcut, pLResult, sizeof(SHORTCUT) );
 							g_WndMng.m_pWndTradeGold->m_dwGold = itemElem->m_nItemNum;
 							g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_BANK;
 							g_WndMng.m_pWndTradeGold->m_pWndBase = this;
 							g_WndMng.m_pWndTradeGold->m_nSlot = nSlot;
-							
+
 							g_WndMng.m_pWndTradeGold->Initialize( NULL, APP_TRADE_GOLD );
 							g_WndMng.m_pWndTradeGold->MoveParentCenter();
 							//flyingjin : Fixed the issue where moving an item was displayed as moving Penya
@@ -252,7 +252,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						{
 							g_DPlay.SendPutItemBank( nSlot, (BYTE)( lpShortcut->m_dwId ), 1 );
 						}
-						
+
 					}
 				}
 				else
@@ -264,7 +264,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_BANK;
 					g_WndMng.m_pWndTradeGold->m_pWndBase = this;
 					g_WndMng.m_pWndTradeGold->m_nSlot = nSlot;
-					
+
 					g_WndMng.m_pWndTradeGold->Initialize( NULL, APP_TRADE_GOLD );
 					g_WndMng.m_pWndTradeGold->MoveParentCenter();
 					//flyingjin : Fixed the issue where moving an item was displayed as moving Penya
@@ -281,7 +281,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			else if( pWndFrame->GetWndId() == APP_COMMON_BANK )
 			{
 				BYTE nPutSolt;
-			
+
 				SAFE_DELETE( g_WndMng.m_pWndTradeGold );
 				if( lpShortcut->m_dwData != 0 )
 				{
@@ -303,7 +303,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					if( SelectCount != 1)
 					{
 						g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
-						
+
 					}
 					else
 					{
@@ -314,7 +314,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						}
 						FLItemElem* itemElem = (FLItemElem*)lpShortcut->m_dwData;
 						if( itemElem->m_nItemNum > 1 )
-						{ 
+						{
 							g_WndMng.m_pWndTradeGold = new CWndTradeGold;
 							memcpy( &g_WndMng.m_pWndTradeGold->m_Shortcut, pLResult, sizeof(SHORTCUT) );
 							g_WndMng.m_pWndTradeGold->m_dwGold = itemElem->m_nItemNum;
@@ -322,7 +322,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							g_WndMng.m_pWndTradeGold->m_pWndBase = this;
 							g_WndMng.m_pWndTradeGold->m_nSlot = nSlot;
 							g_WndMng.m_pWndTradeGold->m_nPutSlot = nPutSolt;
-							
+
 							g_WndMng.m_pWndTradeGold->Initialize( NULL, APP_TRADE_GOLD );
 							g_WndMng.m_pWndTradeGold->MoveParentCenter();
 							//flyingjin : Fixed the issue where moving an item was displayed as moving Penya
@@ -339,7 +339,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						{
 							g_DPlay.SendPutItemBankToBank( nPutSolt, nSlot, (BYTE)( lpShortcut->m_dwId ), 1 );
 						}
-						
+
 					}
 				}
 				else
@@ -371,7 +371,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					{
 						nPutSolt = 2;
 					}
-					
+
 					// Penya (money)
 					g_WndMng.m_pWndTradeGold = new CWndTradeGold;
 					memcpy( &g_WndMng.m_pWndTradeGold->m_Shortcut, pLResult, sizeof(SHORTCUT) );
@@ -380,7 +380,7 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					g_WndMng.m_pWndTradeGold->m_pWndBase = this;
 					g_WndMng.m_pWndTradeGold->m_nSlot = nSlot;
 					g_WndMng.m_pWndTradeGold->m_nPutSlot = nPutSolt;
-					
+
 					g_WndMng.m_pWndTradeGold->Initialize( NULL, APP_TRADE_GOLD );
 					g_WndMng.m_pWndTradeGold->MoveParentCenter();
 					//flyingjin : Fixed the issue where moving an item was displayed as moving Penya
@@ -409,9 +409,9 @@ BOOL CWndBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 				break;
 		}
-	}	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	}
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -462,20 +462,20 @@ BYTE CWndBank::GetCurrentMoneySlotIndex()
 //---------------------------------------------------------------------------------------------------------------------------
 // Password confirmation window
 //---------------------------------------------------------------------------------------------------------------------------
-CWndConfirmBank::CWndConfirmBank() 
-{ 
+CWndConfirmBank::CWndConfirmBank()
+{
 	m_dwId	= NULL_ID;
 	m_dwItemId	= 0;
-} 
-CWndConfirmBank::~CWndConfirmBank() 
-{ 
-} 
-void CWndConfirmBank::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndConfirmBank::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+CWndConfirmBank::~CWndConfirmBank()
+{
+}
+void CWndConfirmBank::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndConfirmBank::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
 	if( g_WndMng.m_pWndBarunaNPC )
@@ -483,7 +483,7 @@ void CWndConfirmBank::OnInitialUpdate()
 		Destroy();
 		return;
 	}
-	
+
 	CWndEdit *m_pPass   = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	if( m_pPass )
 	{
@@ -496,39 +496,39 @@ void CWndConfirmBank::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is first called.
-BOOL CWndConfirmBank::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndConfirmBank::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CONFIRM_BANK, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndConfirmBank::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndConfirmBank::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndConfirmBank::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndConfirmBank::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndConfirmBank::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndConfirmBank::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndConfirmBank::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndConfirmBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndConfirmBank::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndConfirmBank::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndConfirmBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_OK || message == EN_RETURN )
 	{
 		CWndEdit *m_pPass   = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
@@ -544,14 +544,14 @@ BOOL CWndConfirmBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				{
 					if( isdigit2( szPass[i] ) == FALSE )
 					{
-						bDigit = FALSE;	
+						bDigit = FALSE;
 						break;
 					}
 				}
 				if( bDigit )
-				{ 
+				{
 					g_DPlay.SendConfirmBank( szPass, m_dwId, m_dwItemId );
-				} 
+				}
 				else
 				{
 					m_pPass->SetString( "" );
@@ -569,7 +569,7 @@ BOOL CWndConfirmBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		g_WndMng.m_pWndBankPassword = new CWndBankPassword;
 		g_WndMng.m_pWndBankPassword->SetBankPassword( 1 );
-		g_WndMng.m_pWndBankPassword->Initialize( NULL, APP_BANK_PASSWORD );	
+		g_WndMng.m_pWndBankPassword->Initialize( NULL, APP_BANK_PASSWORD );
 
 		Destroy();
 	}
@@ -577,33 +577,33 @@ BOOL CWndConfirmBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		Destroy();
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 
 //---------------------------------------------------------------------------------------------------------------------------
 // Password change window
 //---------------------------------------------------------------------------------------------------------------------------
-CWndBankPassword::CWndBankPassword() 
-{ 
+CWndBankPassword::CWndBankPassword()
+{
 	m_nFlags = 0;
 	m_dwId	= NULL_ID;
 	m_dwItemId	= 0;
-} 
-CWndBankPassword::~CWndBankPassword() 
-{ 
-} 
-void CWndBankPassword::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
+}
+CWndBankPassword::~CWndBankPassword()
+{
+}
+void CWndBankPassword::OnDraw( C2DRender* p2DRender )
+{
+}
 void CWndBankPassword::SetBankPassword( int nFlags )
 {
 	m_nFlags = nFlags;
 }
-void CWndBankPassword::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndBankPassword::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	CWndEdit *m_pLastPass   = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	CWndEdit *m_pNewPass = (CWndEdit*)GetDlgItem( WIDC_EDIT2 );
@@ -616,7 +616,7 @@ void CWndBankPassword::OnInitialUpdate()
 	}
 
 	if( m_pLastPass && m_pNewPass && m_pConfirmPass )
-	{	
+	{
 		m_pLastPass->AddWndStyle( EBS_PASSWORD );
 		m_pNewPass->AddWndStyle( EBS_PASSWORD );
 		m_pConfirmPass->AddWndStyle( EBS_PASSWORD );
@@ -638,39 +638,39 @@ void CWndBankPassword::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is first called.
-BOOL CWndBankPassword::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndBankPassword::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BANK_PASSWORD, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndBankPassword::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndBankPassword::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndBankPassword::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndBankPassword::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndBankPassword::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndBankPassword::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndBankPassword::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndBankPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndBankPassword::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndBankPassword::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndBankPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_OK || message == EN_RETURN )
 	{
 		CWndEdit *m_pLastPass   = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
@@ -716,7 +716,7 @@ BOOL CWndBankPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 						m_pNewPass->SetString( "" );
 						m_pConfirmPass->SetString( "" );
 						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0025) ) );
-					}					
+					}
 				}
 				else
 				{
@@ -750,5 +750,5 @@ BOOL CWndBankPassword::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		CWndEdit *m_pNewPass = (CWndEdit*)GetDlgItem( WIDC_EDIT2 );
 		m_pNewPass->SetFocus();
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }

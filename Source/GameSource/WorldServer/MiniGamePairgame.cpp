@@ -7,7 +7,7 @@ CMiniGamePairgame::CMiniGamePairgame(void)
 {
 }
 
-CMiniGamePairgame::CMiniGamePairgame( CMiniGameBase* /*pMiniGame*/ ) 
+CMiniGamePairgame::CMiniGamePairgame( CMiniGameBase* /*pMiniGame*/ )
 : m_nCorrectCount( 0 )
 {
 }
@@ -26,7 +26,7 @@ BOOL CMiniGamePairgame::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePac
 	BOOL bReturn = FALSE;
 	if( pMiniGamePacket->nState == MP_OPENWND )
 	{
-		__MINIGAME_EXT_PACKET MP( pMiniGamePacket->wNowGame );	
+		__MINIGAME_EXT_PACKET MP( pMiniGamePacket->wNowGame );
 		MP.nState = MP_OPENWND;
 		m_nCorrectCount = 0;
 		MP.vecszData.push_back( MakeGame() );
@@ -34,7 +34,7 @@ BOOL CMiniGamePairgame::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePac
 		return bReturn;
 	}
 
-	__MINIGAME_PACKET MP( pMiniGamePacket->wNowGame );	
+	__MINIGAME_PACKET MP( pMiniGamePacket->wNowGame );
 
 	int nPos_1 = pMiniGamePacket->nParam1;
 	int nPos_2 = pMiniGamePacket->nParam2;

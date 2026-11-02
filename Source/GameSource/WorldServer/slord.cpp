@@ -160,7 +160,7 @@ namespace	election
 			return TID_GAME_LORD_IS_QUERYING;
 
 		iDeposit	= iTotal - iOld;
-		if( iDeposit > INT_MAX || iDeposit < 0 || pUser->CheckUserGold( ( int ) iDeposit, false ) == false )		//Valid range : 0 <= iDeposit <= INT_MAX 
+		if( iDeposit > INT_MAX || iDeposit < 0 || pUser->CheckUserGold( ( int ) iDeposit, false ) == false )		//Valid range : 0 <= iDeposit <= INT_MAX
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "Check_ - \tPenya:[%I64d]" ), iDeposit );
 			return TID_GAME_ELECTION_ADD_DEPOSIT_E002;	// "The bid amount is insufficient."

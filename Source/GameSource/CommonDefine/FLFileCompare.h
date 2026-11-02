@@ -14,7 +14,7 @@ public:
 				FLFileCompare( void );
 				~FLFileCompare( void );
 
-	
+
 public:
 	static	FLFileCompare*	GetInstance();
 

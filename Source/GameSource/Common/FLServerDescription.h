@@ -18,11 +18,11 @@ class FLServerDescription
 
 		const T_SERVER_DESC*			FindByID( DWORD dwParentID, DWORD dwMyID ) const;
 		const T_SERVER_DESC*			FindByNth( DWORD dwParentID, DWORD dwNth ) const;
-		
+
 
 		void			Add( const T_SERVER_DESC* pServerDesc );
 		void			Clear();
-		
+
 		long			IncreaseConnectionCount( DWORD dwParentID, DWORD dwMyID );
 		long			DecreaseConnectionCount( DWORD dwParentID, DWORD dwMyID );
 		void			SetConnectionCount( DWORD dwParentID, DWORD dwMyID, long lConnectionCount );
@@ -39,7 +39,7 @@ class FLServerDescription
 	private:
 		T_SERVER_DESC*	Find( DWORD dwParentID, DWORD dwMyID );
 
-	
+
 	private:
 		DWORD			m_dwServerIndex;
 		ServerDescVec	m_vecServerDesc;

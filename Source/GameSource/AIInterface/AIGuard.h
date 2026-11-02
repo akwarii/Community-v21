@@ -30,9 +30,8 @@ public:
 
 public:
 	MEMPOOLER_DECLARE( CAIGuard );
-	
+
 	DECLARE_AISTATE( CAIGuard )
 };
 
 #endif
-

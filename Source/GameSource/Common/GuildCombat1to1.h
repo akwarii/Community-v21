@@ -32,10 +32,10 @@ public:
 	enum { GC1TO1_CLOSE, GC1TO1_OPEN, GC1TO1_ENTRANCE, GC1TO1_WAR };
 #ifdef __CLIENT
 	enum {	GC1TO1WAR_CLOSE=100, GC1TO1WAR_WAIT, GC1TO1WAR_WAR,	GC1TO1WAR_FINISH, GC1TO1WAR_CLOSEWAIT };
-#endif // __CLIENT	
+#endif // __CLIENT
 	enum { GC1TO1_PLAYER_READY=200, GC1TO1_PLAYER_WAR, GC1TO1_PLAYER_WIN, GC1TO1_PLAYER_LOSE, GC1TO1_PLAYER_DRAW };
 
-	
+
 	CGuildCombat1to1Mng();
 	virtual ~CGuildCombat1to1Mng();
 
@@ -53,7 +53,7 @@ public:
 #if defined(__WORLDSERVER) || defined(__DBSERVER)
 	CLuaBase	m_Lua;
 	BOOL	LoadScript();
-	
+
 	int	m_nGuildLevel;			// Minimum bidding guild level
 	int	m_nPlayerLife;			// Guild member life count
 	int	m_nMaxJoinGuild;		// Maximum number of war guilds
@@ -122,7 +122,7 @@ public:
 	BOOL	IsGCTenderGuild( FLWSUser* pUser );
 	BOOL	IsLineUpMember( FLWSUser* pUser );
 	BOOL	IsPossibleUser( FLWSUser* pUser );
-		
+
 	void	Process();
 	void	SendNowState( FLWSUser* pUser );
 
@@ -143,8 +143,8 @@ public:
 	void	GuildCombat1to1War();
 	void	SetTeleportToNPC( FLWSUser* pUser );
 	void	SetTeleportToStage( FLWSUser* pUser );
-	
-	std::vector<CGuildCombat1to1>	m_vecGuilCombat1to1;	
+
+	std::vector<CGuildCombat1to1>	m_vecGuilCombat1to1;
 	std::vector<__GC1TO1TENDER>		m_vecTenderGuild;		// Bidding guilds
 	std::vector<__GC1TO1TENDER>		m_vecTenderFailGuild;	// Guilds that failed the bid
 
@@ -158,7 +158,7 @@ public:
 //// CGuildCombat1To1Mng /////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////
 #ifdef __WORLDSERVER
-class CGuildCombat1to1  
+class CGuildCombat1to1
 {
 public:
 	// When changing this, the value in the CGuildCombat1to1Mng class must be changed too.
@@ -184,7 +184,7 @@ public:
 	void	GuildCombat1to1WarResultCheck( BOOL bLogOut=FALSE, FLWSUser* pUserLogOut=NULL );
 	void	SetLost( FLWSUser* pUserDef );
 	void	SetLastWinState( int nIndex );
-	
+
 	void	SetTeleportToWaitStage( FLWSUser* pUser );
 	void	SetTeleportToWarStage( FLWSUser* pUser );
 	void	SetTeleportToWaitStageNowPlayers();

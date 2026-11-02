@@ -17,7 +17,7 @@ CWndListBox::CWndListBox()
 ,	m_bOnItem( FALSE )
 {
 	PFONTCOLOR_WNDLISTBOX pFontColorWndListBox = g_WndFontColorManager->GetWndListBox();
-	
+
 	m_nSelectColor		= pFontColorWndListBox->m_stSelectColor.GetFontColor();
 	m_dwOnMouseColor	= pFontColorWndListBox->m_stMouseOverColor.GetFontColor();
 	m_dwInvalidColor	= pFontColorWndListBox->m_stInvalidColor.GetFontColor();
@@ -44,7 +44,7 @@ BOOL CWndListBox::Create( DWORD dwListBoxStyle, const RECT& rect, CWndBase* pPar
 	return CWndBase::Create( dwListBoxStyle | WBS_CHILD, rect, pParentWnd, nID );
 }
 
-void CWndListBox::LoadListBoxScript(LPCTSTR lpFileName) 
+void CWndListBox::LoadListBoxScript(LPCTSTR lpFileName)
 {
 	CScanner scanner;
  	if(scanner.Load(lpFileName) == FALSE)
@@ -56,17 +56,17 @@ void CWndListBox::LoadListBoxScript(LPCTSTR lpFileName)
 	} while(scanner.tok != FINISHED);
 
 }
-void CWndListBox::InterpriteScript(CScanner& scanner,CPtrArray& ptrArray) 
+void CWndListBox::InterpriteScript(CScanner& scanner,CPtrArray& ptrArray)
 {
 	do {
 		LPLISTITEM lpListItem = new LISTITEM;
 		lpListItem->m_strWord = scanner.Token;
 		ptrArray.Add(lpListItem);
-		scanner.GetToken(); 
+		scanner.GetToken();
 	} while(*scanner.token != '}' && scanner.tok != FINISHED);
 	if(scanner.tok == FINISHED)
 		return;
-	scanner.GetToken(); 
+	scanner.GetToken();
 }
 
 void CWndListBox::OnInitialUpdate()
@@ -85,13 +85,13 @@ void CWndListBox::OnDraw(C2DRender* p2DRender)
 	{
 		nHeight = 5;
 	}
-	else 
+	else
 	{
 		nHeight = 0;
 	}
 
 	m_nFontHeight = GetFontHeight() + m_nLineSpace + nHeight;
-	
+
 	{
 		CPoint pt(TEXTOUT_OFFSET, TEXTOUT_OFFSET);
 		pt.y -= m_nFontHeight * m_wndScrollBar.GetScrollPos();
@@ -103,7 +103,7 @@ void CWndListBox::OnDraw(C2DRender* p2DRender)
 		{
 			int nMinimumHeight = m_wndScrollBar.GetArrowUpButtomTextureSize().cy + m_wndScrollBar.GetArrowDownButtomTextureSize().cy;
 			int nListBoxHeight = GetClientRect().Height();
-			
+
 			if( nMinimumHeight > nListBoxHeight ||
 				nRange < 2 )
 			{
@@ -128,7 +128,7 @@ void  CWndListBox::SetStyleState(BOOL bState,DWORD dwStyle)
 	m_dwFontStyle = dwStyle;
 }
 
-void CWndListBox::PaintListBox(C2DRender* p2DRender,CPoint& pt,CPtrArray& ptrArray) 
+void CWndListBox::PaintListBox(C2DRender* p2DRender,CPoint& pt,CPtrArray& ptrArray)
 {
 	LPLISTITEM pListItem;
 	for(int i = 0; i < ptrArray.GetSize(); i++)
@@ -258,8 +258,8 @@ void CWndListBox::OnRButtonUp(UINT nFlags, CPoint point)
 				// The parent must not be a child window to receive the OnCommand message.
 				CWndBase* pWnd = m_pParentWnd;
 				pListItem->m_rect.left = point.x;
-				pListItem->m_rect.top = point.y;				
-				pWnd->OnChildNotify(WNM_SELCANCEL,m_nIdWnd,(LRESULT*)pListItem);//m_pFocusItem); 
+				pListItem->m_rect.top = point.y;
+				pWnd->OnChildNotify(WNM_SELCANCEL,m_nIdWnd,(LRESULT*)pListItem);//m_pFocusItem);
 				return;
 			}
 		}
@@ -289,7 +289,7 @@ void CWndListBox::OnLButtonDblClk( UINT nFlags, CPoint point)
 				while(pWnd->GetStyle() & WBS_CHILD)
 				{
 					//Notify the direct parent, by gmpbigsun(20110906)
-					pWnd->OnChildNotify(WNM_DBLCLK,m_nIdWnd,(LRESULT*)m_pFocusItem); 
+					pWnd->OnChildNotify(WNM_DBLCLK,m_nIdWnd,(LRESULT*)m_pFocusItem);
 
 					pWnd = pWnd->GetParentWnd();
 					if( NULL == pWnd )
@@ -298,7 +298,7 @@ void CWndListBox::OnLButtonDblClk( UINT nFlags, CPoint point)
 
 				//Notify the final parent.
 				if( pWnd )
-					pWnd->OnChildNotify(WNM_DBLCLK,m_nIdWnd,(LRESULT*)m_pFocusItem); 
+					pWnd->OnChildNotify(WNM_DBLCLK,m_nIdWnd,(LRESULT*)m_pFocusItem);
 
 				return;
 			}
@@ -328,7 +328,7 @@ BOOL CWndListBox::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 		else
 			m_wndScrollBar.SetScrollPos( m_wndScrollBar.GetMinScrollPos() );
 	}
-	
+
 	return TRUE;
 }
 
@@ -514,12 +514,12 @@ int CWndListBox::SetCurSel(int nSelect)
 {
 	if( -1 == nSelect )
 	{
-		m_nCurSelect = nSelect; 
+		m_nCurSelect = nSelect;
 		return 0; //No selection.
 	}
 
 	if(nSelect >= 0 && nSelect < m_listItemArray.GetSize())
-	{	
+	{
 		m_pFocusItem = (LPLISTITEM)m_listItemArray.GetAt(nSelect);
 		m_nCurSelect = nSelect;
 		return m_nCurSelect;
@@ -686,7 +686,7 @@ int CWndListBox::InsertString(int nIndex,LPCTSTR lpszItem)
 {
 	FLASSERT( 0 && "Not supported yet" );
 	return 1;
-} 
+}
 
 void CWndListBox::ResetContent()
 {
@@ -719,7 +719,7 @@ int CWndListBox::FindString( int nStartAfter, LPCTSTR lpszItem ) const
 	int nResult;
 	lpListItem = (LPLISTITEM)m_listItemArray.GetAt( nBegin );
 	nCmp = strcmp( lpListItem->m_strWord, lpszItem );
-	if( nCmp >= 0 ) 
+	if( nCmp >= 0 )
 		nResult = nBegin;
 	else
 	{
@@ -732,7 +732,7 @@ int CWndListBox::FindString( int nStartAfter, LPCTSTR lpszItem ) const
 }
 /*
 
-input d 
+input d
 
 0 5 = 2
 2 5 = 3
@@ -760,13 +760,13 @@ input d
 int QSortListBox( const VOID* arg1, const VOID* arg2 )
 {
 	LPCTSTR pSrc = (*(CWndListBox::LISTITEM**)arg1)->m_strWord;
-    LPCTSTR pDst = (*(CWndListBox::LISTITEM**)arg2)->m_strWord;
+	LPCTSTR pDst = (*(CWndListBox::LISTITEM**)arg2)->m_strWord;
 
 	return _stricmp( pSrc, pDst );
 }
-void CWndListBox::SortListBox() 
+void CWndListBox::SortListBox()
 {
-    qsort( m_listItemArray.GetData(), m_listItemArray.GetSize(), sizeof(LPLISTITEM), QSortListBox ); 
+	qsort( m_listItemArray.GetData(), m_listItemArray.GetSize(), sizeof(LPLISTITEM), QSortListBox );
 }
 
 BOOL CWndListBox::IsInValidArea( CPoint point )
@@ -817,7 +817,7 @@ void CWndListBox::OnSize(UINT nType, int cx, int cy)
 {
 
 	CRect rect = GetWindowRect();
-	if( IsWndStyle( WBS_VSCROLL ) ) 
+	if( IsWndStyle( WBS_VSCROLL ) )
 		rect.left = rect.right - VSCROLL_WIDTH;
 	m_wndScrollBar.SetVisible( IsWndStyle( WBS_VSCROLL ) );
 	m_wndScrollBar.SetWndRect( rect );
@@ -827,7 +827,7 @@ void CWndListBox::SetWndRect(CRect rectWnd, BOOL bOnSize )
 {
 	m_rectWindow = rectWnd;
 	m_rectClient = m_rectWindow;
-	if( IsWndStyle( WBS_VSCROLL ) ) 
+	if( IsWndStyle( WBS_VSCROLL ) )
 		m_rectClient.right -= 15;
 	m_wndScrollBar.SetVisible( IsWndStyle( WBS_VSCROLL ) );
 
@@ -865,7 +865,7 @@ int CWndListBox::GetScrollWidth()
 
 
 //---------------------------------------------------------------------------------------------
-// Constructor 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndComboListBox::CWndComboListBox()
 {
@@ -874,7 +874,7 @@ CWndComboListBox::CWndComboListBox()
 
 
 //---------------------------------------------------------------------------------------------
-// Destructor 
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndComboListBox::~CWndComboListBox()
 {
@@ -884,7 +884,7 @@ CWndComboListBox::~CWndComboListBox()
 //---------------------------------------------------------------------------------------------
 // Load background texture
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndComboListBox::LoadBackgroundTexture()
 {
@@ -893,11 +893,11 @@ void CWndComboListBox::LoadBackgroundTexture()
 	for( UINT nIndex = 0; nIndex < WndListBox::MAX_BACKGROUND_TEXTRUE_COUNT; nIndex++ )
 	{
 		strTexture.Format( _T("WndEditTile%02d.tga"), nIndex );
-		
+
 		m_pTextureBackground[nIndex] = m_textureMng.AddTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexture ), WNDCOLOR_DEFAULT_KEY, TRUE );
-		FLERROR_ASSERT_LOG_DO( m_pTextureBackground[nIndex], continue, _T("[Window Combo Box] Failed to create background texture - [ %s ]."), strTexture.GetString() );	
+		FLERROR_ASSERT_LOG_DO( m_pTextureBackground[nIndex], continue, _T("[Window Combo Box] Failed to create background texture - [ %s ]."), strTexture.GetString() );
 		strTexture = _T("");
-	}	
+	}
 }
 
 
@@ -905,7 +905,7 @@ void CWndComboListBox::LoadBackgroundTexture()
 //---------------------------------------------------------------------------------------------
 // Draw
 // param	: p2DRender
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndComboListBox::PaintFrame( C2DRender* p2DRender )
 {
@@ -915,13 +915,13 @@ void CWndComboListBox::PaintFrame( C2DRender* p2DRender )
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		DrawBackground( p2DRender );
 }
-#endif 
+#endif
 
 
 //---------------------------------------------------------------------------------------------
 // On Kill Focus
 // param	: new window
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndComboListBox::OnKillFocus( CWndBase* pNewWnd )
 {
@@ -933,7 +933,7 @@ void CWndComboListBox::OnKillFocus( CWndBase* pNewWnd )
 //---------------------------------------------------------------------------------------------
 // Add skin texture
 // param	: new window
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndComboListBox::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat )
 {
@@ -946,7 +946,7 @@ void CWndComboListBox::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D
 // Because of the 19th update, when the background is drawn in tile style the window size and texture size mismatch,
 // so this function is used to calculate and draw separately.
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndComboListBox::DrawBackground( C2DRender* p2DRender )
 {
@@ -954,10 +954,10 @@ void CWndComboListBox::DrawBackground( C2DRender* p2DRender )
 		return ;
 
 	CTexture* pTexture = m_pTextureBackground[0];
-	FLERROR_ASSERT_LOG_RETURN_VOID( pTexture, _T("[Window Combo List Box] Background texture pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pTexture, _T("[Window Combo List Box] Background texture pointer is invalid.") );
 
 	CRect rtRect = GetWindowRect();
-	
+
 	int nWidthCount( rtRect.Width() / pTexture->m_size.cx );
 	int nHeightCount( (rtRect.Height() / pTexture->m_size.cy) + 1);
 	int nRemainHeight( pTexture->m_size.cy - ( rtRect.Height() % pTexture->m_size.cy ) );
@@ -975,27 +975,27 @@ void CWndComboListBox::DrawBackground( C2DRender* p2DRender )
 					m_pTextureBackground[ 2 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 				else
 					m_pTextureBackground[ 1 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
-			
+
 			}
 			else if( nHeight == (nHeightCount - 1) )	// Draw last line
 			{
 				if( nWidth == 0 )
 					m_pTextureBackground[ 6 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
-				
+
 				else if( nWidth == (nWidthCount - 1) )
 					m_pTextureBackground[ 8 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 				else
 					m_pTextureBackground[ 7 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 			}
-			else if( nHeight == (nHeightCount - 2) )	// Draw line just above the last	
+			else if( nHeight == (nHeightCount - 2) )	// Draw line just above the last
 			{
-				// When the window size is not evenly divisible by the background texture size 
+				// When the window size is not evenly divisible by the background texture size
 				// Move the bottom line and the line just above it up to match the background texture size
 				// A bug? Only adding + 4 makes the size fit... I will find the cause and fix it later.
 				if( nWidth == 0 )
 				{
 					p2DRender->RenderTextureUVEx(	ptLeftTop,
-													CPoint( m_pTextureBackground[ 3 ]->m_size.cx, (m_pTextureBackground[ 3 ]->m_size.cy ) + 4 ), 
+													CPoint( m_pTextureBackground[ 3 ]->m_size.cx, (m_pTextureBackground[ 3 ]->m_size.cy ) + 4 ),
 													m_pTextureBackground[ 3 ],
 													0.0f,
 													0.0f,
@@ -1006,7 +1006,7 @@ void CWndComboListBox::DrawBackground( C2DRender* p2DRender )
 				else if( nWidth == (nWidthCount - 1) )
 				{
 					p2DRender->RenderTextureUVEx(	ptLeftTop,
-													CPoint( m_pTextureBackground[ 5 ]->m_size.cx, (m_pTextureBackground[ 5 ]->m_size.cy ) + 4 ), 
+													CPoint( m_pTextureBackground[ 5 ]->m_size.cx, (m_pTextureBackground[ 5 ]->m_size.cy ) + 4 ),
 													m_pTextureBackground[ 5 ],
 													0.0f,
 													0.0f,
@@ -1017,7 +1017,7 @@ void CWndComboListBox::DrawBackground( C2DRender* p2DRender )
 				else
 				{
 					p2DRender->RenderTextureUVEx(	ptLeftTop,
-													CPoint( m_pTextureBackground[ 4 ]->m_size.cx, (m_pTextureBackground[ 4 ]->m_size.cy ) + 4 ), 
+													CPoint( m_pTextureBackground[ 4 ]->m_size.cx, (m_pTextureBackground[ 4 ]->m_size.cy ) + 4 ),
 													m_pTextureBackground[ 4 ],
 													0.0f,
 													0.0f,
@@ -1035,7 +1035,7 @@ void CWndComboListBox::DrawBackground( C2DRender* p2DRender )
 				else
 					m_pTextureBackground[ 4 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 			}
-			ptLeftTop.x += pTexture->m_size.cx;	
+			ptLeftTop.x += pTexture->m_size.cx;
 		}
 		ptLeftTop.x = rtRect.left;
 		ptLeftTop.y += pTexture->m_size.cy;

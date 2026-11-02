@@ -14,8 +14,8 @@ extern	CDPClient	g_DPlay;
   WndId : APP_DIALOG - Dialog
 ****************************************************/
 
-CWndDialog::CWndDialog() 
-{ 
+CWndDialog::CWndDialog()
+{
 	m_nWordButtonNum = 0;
 	m_nKeyButtonNum = 0;
 	m_nContextButtonNum = 0;
@@ -29,9 +29,9 @@ CWndDialog::CWndDialog()
 	m_bWordButtonEnable = FALSE;
 	m_dwQuest = 0;
 	ZeroMemory( m_apWndAnswer, sizeof( m_apWndAnswer ) );
-} 
-CWndDialog::~CWndDialog() 
-{ 
+}
+CWndDialog::~CWndDialog()
+{
 	for( int i = 0; i < m_strArray.GetSize(); i++ )
 	{
 		CEditString* pEditString = (CEditString*) m_strArray.GetAt( i );
@@ -41,22 +41,22 @@ CWndDialog::~CWndDialog()
 		SAFE_DELETE( m_apWndAnswer[ i ] )
 	CWndQuest* pWndQuest = (CWndQuest*)g_WndMng.GetWndBase( APP_QUEST_EX_LIST );
 	if( pWndQuest ) pWndQuest->Update();
-} 
+}
 BOOL CWndDialog::OnSetCursor( CWndBase* pWndBase, UINT nHitTest, UINT message )
 {
 	return TRUE;
 }
-BOOL CWndDialog::Process() 
+BOOL CWndDialog::Process()
 {
 	CMover* pMover = prj.GetMover( m_idMover );
 	if( pMover == NULL ) Destroy();
 	return CWndBase::Process();
 }
-void CWndDialog::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndDialog::OnDraw( C2DRender* p2DRender )
+{
 	CWndButton* pEnter = (CWndButton*)GetDlgItem( WIDC_BUTTON1 );
 	DWORD dwMaxHeight = m_pFont->GetMaxHeight() + 6;
-	
+
 	LPWNDCTRL lpWndCtrl = GetWndCtrl( WIDC_CUSTOM1 );
 	POINT pt = lpWndCtrl->rect.TopLeft();
 
@@ -88,7 +88,7 @@ void CWndDialog::OnDraw( C2DRender* p2DRender )
 				CSize size = p2DRender->m_pFont->GetTextExtent( pKeyButton->szWord );
 				p2DRender->RenderLine( CPoint( pKeyButton->rect.left, pKeyButton->rect.top + size.cy ),
 					CPoint( pKeyButton->rect.left + size.cx, pKeyButton->rect.top + size.cy ), dwColor );
-				
+
 			}
 			p2DRender->TextOut( pKeyButton->rect.left, pKeyButton->rect.top,  pKeyButton->szWord, dwColor );
 			p2DRender->TextOut( pKeyButton->rect.left + 1, pKeyButton->rect.top,  pKeyButton->szWord, dwColor );
@@ -97,7 +97,7 @@ void CWndDialog::OnDraw( C2DRender* p2DRender )
 	for( i = 0; i < m_nKeyButtonNum; i++ )
 	{
 		PFONTCOLOR_WNDDIALOG pFontColorWndDialog = g_WndFontColorManager->GetWndDialog();
-		
+
 		DWORD dwColor = ( i == m_nSelectKeyButton ) ? pFontColorWndDialog->m_stKeyButtonDetault.GetFontColor() : pFontColorWndDialog->m_stKeyButtonDetault.GetFontColor();
 		WORDBUTTON* pKeyButton = &m_aKeyButton[ i ];
 		if( pKeyButton->bStatus )
@@ -106,7 +106,7 @@ void CWndDialog::OnDraw( C2DRender* p2DRender )
 			CSize size = p2DRender->m_pFont->GetTextExtent( pKeyButton->szWord );
 			p2DRender->RenderLine( CPoint( pKeyButton->rect.left, pKeyButton->rect.top + size.cy ),
 			CPoint( pKeyButton->rect.left + size.cx, pKeyButton->rect.top + size.cy ), dwColor );
-	
+
 		}
 		p2DRender->TextOut( pKeyButton->rect.left, pKeyButton->rect.top,  pKeyButton->szWord, dwColor );
 		p2DRender->TextOut( pKeyButton->rect.left + 1, pKeyButton->rect.top,  pKeyButton->szWord, dwColor );
@@ -143,7 +143,7 @@ void CWndDialog::OnDraw( C2DRender* p2DRender )
 	}
 	lpWndCtrl = GetWndCtrl( WIDC_CUSTOM3 );
 	m_texChar.Render( p2DRender, lpWndCtrl->rect.TopLeft() );
-} 
+}
 void CWndDialog::OnMouseWndSurface( CPoint point )
 {
 	for( int i = 0; i < m_nWordButtonNum; i++ )
@@ -225,15 +225,15 @@ void CWndDialog::RunScript( const char* szKey, DWORD dwParam, DWORD dwQuest )
 	m_timer.Set( SEC( 1 ) );
 }
 
-void CWndDialog::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndDialog::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndGroupBox* pWndGroupBox = ( CWndGroupBox* )GetDlgItem( WIDC_GROUP_BOX_TITLE );
 	if( pWndGroupBox )
 	{
 		PFONTCOLOR_WNDDIALOG pFontColorWndDialog = g_WndFontColorManager->GetWndDialog();
-		
+
 		pWndGroupBox->m_dwColor = pFontColorWndDialog->m_stGroupBoxTitle.GetFontColor();
 		pWndGroupBox->SetTitle( prj.GetText( TID_GAME_DIALOG ) );
 	}
@@ -269,7 +269,7 @@ void CWndDialog::OnInitialUpdate()
 	{
 		pWndBase->Destroy();
 	}
-	
+
 	CMover* pMover = prj.GetMover( m_idMover );
 	if( pMover == NULL ) return;
 	LPCHARACTER lpCharacter = pMover->GetCharacter();
@@ -291,17 +291,17 @@ void CWndDialog::OnInitialUpdate()
 
 
 	MakeKeyButton();
-	
+
 	m_bSay = FALSE;
 
 	UpdateButtonEnable();
 	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rect = GetWindowRect();
-	int nWidth  = rect.Width(); 
-	int nHeight = rect.Height(); 
+	int nWidth  = rect.Width();
+	int nHeight = rect.Height();
 	int x = rectRoot.left + (rectRoot.Width()  / 2) - (nWidth  / 2);
-	int y = rectRoot.top  + (rectRoot.Height() / 2) - (nHeight / 2);	
+	int y = rectRoot.top  + (rectRoot.Height() / 2) - (nHeight / 2);
 	CPoint point( x, 10 );
 
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
@@ -311,24 +311,24 @@ void CWndDialog::OnInitialUpdate()
 
 	CWndQuest* pWndQuest = (CWndQuest*)g_WndMng.GetWndBase( APP_QUEST_EX_LIST );
 	if( pWndQuest ) pWndQuest->Update();
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndDialog::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndDialog::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DIALOG_EX, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndDialog::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndDialog::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndDialog::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndDialog::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndDialog::OnLButtonUp( UINT nFlags, CPoint point )
+{
 	if( m_timer.IsTimeOut() == FALSE )
 		return;
 
@@ -338,7 +338,7 @@ void CWndDialog::OnLButtonUp( UINT nFlags, CPoint point )
 		for( int i = 0; i < m_nWordButtonNum; i++ )
 		{
 			if( m_aWordButton[ i ].rect.PtInRect( point ) )
-			{			
+			{
 				BeginText();
 				RunScript( m_aWordButton[i].szKey, m_aWordButton[i].dwParam, m_aWordButton[i].dwParam2 );
 				MakeKeyButton();
@@ -391,10 +391,10 @@ void CWndDialog::OnLButtonUp( UINT nFlags, CPoint point )
 			RunScript( strKey, 0, 0 );
 		}
 	}
-} 
-void CWndDialog::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+}
+void CWndDialog::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 void CWndDialog::Say( LPCTSTR lpszString, DWORD dwQuest )
 {
  	QuestProp* pQuestProp = prj.m_aPropQuest.GetAt( dwQuest );
@@ -447,7 +447,7 @@ void CWndDialog::ParsingString( LPCTSTR lpszString )
 	CEditString* pEditString = new CEditString;
 
 	int nLength = editString.GetLength();
-	
+
 	// Left is strWord, right is strOrigital
 	for( int i = 0; i < nLength; i++ )
 	{
@@ -473,7 +473,7 @@ void CWndDialog::ParsingString( LPCTSTR lpszString )
 					bKey = TRUE;
 					int nLen = strWord.GetLength();
 					int nMark = 3;
-					if( nLen == 1 ) 
+					if( nLen == 1 )
 						nMark = 4;
 					if( nLen == 2 && bWirdChar )
 						nMark = 4;
@@ -588,7 +588,7 @@ void CWndDialog::MakeContextButton()
 		int nLength = string.GetLength();
 		x = lpWndCtrl->rect.left;
 		strWord.Empty();
-		
+
 		for( int j = 0; j < nLength; j++ )
 		{
 			if( IsDBCSLeadByte( string[ j ] ) )
@@ -612,12 +612,12 @@ void CWndDialog::MakeContextButton()
 				strWord += strHan;
 				rectWord.right += size.cx;
 			}
-			if( dwMark == 1 || dwMark == 4 ) 
+			if( dwMark == 1 || dwMark == 4 )
 			{
 				rectWord.SetRect( x, y, x + size.cx, y + dwMaxHeight );
 				if( dwMark == 4 ) dwMark = 3;
 			}
-			if( dwMark == 3 ) 
+			if( dwMark == 3 )
 			{
 				m_aContextButton[ m_nContextButtonNum ].rect = rectWord;
 				m_aContextButton[ m_nContextButtonNum ].bStatus = FALSE;
@@ -641,9 +641,9 @@ void CWndDialog::MakeContextButton()
 				strWord.Empty();
 			}
 			x += size.cx;
-		}	
+		}
 		y += dwMaxHeight;
-		
+
 		// When it is cut off in the middle
 		if( dwMark == 1 || dwMark == 2 ) //bKeyButton == TRUE )
 		{
@@ -668,8 +668,8 @@ void CWndDialog::AddKeyButton( LPCTSTR lpszWord, LPCTSTR lpszKey, DWORD dwParam,
 	{
 		lpKeyButton = &m_aKeyButton[ i ];
 		if( strcmp( lpKeyButton->szWord, lpszWord ) == 0 )
-			return; 
-		
+			return;
+
 	}
 	lpKeyButton = &m_aKeyButton[ m_nKeyButtonNum ];
 	FLStrcpy( lpKeyButton->szWord, _countof( lpKeyButton->szWord ), lpszWord );
@@ -738,25 +738,25 @@ void CWndDialog::MakeKeyButton()
 		CSize size = m_pFont->GetTextExtent( pWndButton->szWord );
 		size.cx += 16;
 		pWndButton->bStatus = FALSE;
-		
-		pWndButton->rect = CRect( lpWndCtrl->rect.left + x, lpWndCtrl->rect.top + y * dwMaxHeight, 
+
+		pWndButton->rect = CRect( lpWndCtrl->rect.left + x, lpWndCtrl->rect.top + y * dwMaxHeight,
 			lpWndCtrl->rect.left + x + size.cx, lpWndCtrl->rect.top + y * dwMaxHeight + size.cy );
 
 		if( pWndButton->rect.right > lpWndCtrl->rect.right )
 		{
 			x = 0, y++;
 
-			pWndButton->rect = CRect( lpWndCtrl->rect.left + x * size.cx, lpWndCtrl->rect.top + y * dwMaxHeight, 
+			pWndButton->rect = CRect( lpWndCtrl->rect.left + x * size.cx, lpWndCtrl->rect.top + y * dwMaxHeight,
 				lpWndCtrl->rect.left + ( x * size.cx ) + size.cx, lpWndCtrl->rect.top + y * dwMaxHeight + size.cy );
 		}
-		else if( ( strcmp( pWndButton->szWord, prj.GetText( TID_GAME_NEW_QUEST ) ) == 0 || strcmp( pWndButton->szWord, prj.GetText( TID_GAME_CURRENT_QUEST ) ) == 0 ) && 
+		else if( ( strcmp( pWndButton->szWord, prj.GetText( TID_GAME_NEW_QUEST ) ) == 0 || strcmp( pWndButton->szWord, prj.GetText( TID_GAME_CURRENT_QUEST ) ) == 0 ) &&
 			bQuestButtonLinefeedSwitch == FALSE )
 		{
 			x = 0, ++y;
-			pWndButton->rect = CRect( lpWndCtrl->rect.left + x * size.cx, lpWndCtrl->rect.top + y * dwMaxHeight, 
+			pWndButton->rect = CRect( lpWndCtrl->rect.left + x * size.cx, lpWndCtrl->rect.top + y * dwMaxHeight,
 				lpWndCtrl->rect.left + ( x * size.cx ) + size.cx, lpWndCtrl->rect.top + y * dwMaxHeight + size.cy );
 			bQuestButtonLinefeedSwitch = TRUE;
-		}				
+		}
 		x += size.cx;
 	}
 }
@@ -769,7 +769,7 @@ void CWndDialog::MakeAnswerButton()
 	{
 		DWORD dwMaxHeight = m_pFont->GetMaxHeight() + 6;
 		LPWNDCTRL lpWndCtrl = GetWndCtrl( WIDC_CUSTOM1 );
-		
+
 		int yBegin = lpWndCtrl->rect.top + m_string.GetLineCount() * dwMaxHeight + dwMaxHeight;
 		int x = 0, y = 0;//
 		int nButtonNum = 0;
@@ -788,18 +788,18 @@ void CWndDialog::MakeAnswerButton()
 			CSize size = m_pFont->GetTextExtent( pWordButton->szWord );
 			size.cx += 10;
 
-			pWordButton->rect = CRect( lpWndCtrl->rect.left + x, yBegin + y * dwMaxHeight, 
+			pWordButton->rect = CRect( lpWndCtrl->rect.left + x, yBegin + y * dwMaxHeight,
 				lpWndCtrl->rect.left + x + size.cx, yBegin + y * size.cy + dwMaxHeight );
 			if( pWordButton->rect.right > lpWndCtrl->rect.right )
 			{
 				x = 0, y++;
-				//pWordButton->rect = CRect( lpWndCtrl->rect.left + x * size.cx, lpWndCtrl->rect.top + y * dwMaxHeight, 
+				//pWordButton->rect = CRect( lpWndCtrl->rect.left + x * size.cx, lpWndCtrl->rect.top + y * dwMaxHeight,
 				//	lpWndCtrl->rect.left + x * size.cx + size.cx, lpWndCtrl->rect.top + y * size.cy + dwMaxHeight );
 
-				pWordButton->rect = CRect( lpWndCtrl->rect.left + x, yBegin + y * dwMaxHeight, 
+				pWordButton->rect = CRect( lpWndCtrl->rect.left + x, yBegin + y * dwMaxHeight,
 					lpWndCtrl->rect.left + x + size.cx, yBegin + y * size.cy + dwMaxHeight );
 
-			}				
+			}
 			x += size.cx;
 		}
 		x = lpWndCtrl->rect.left + ( lpWndCtrl->rect.Width() / 2 ) - ( ( 90 * nButtonNum ) / 2 );
@@ -827,10 +827,10 @@ void CWndDialog::MakeAnswerButton()
 			if( strcmp( pWordButton->szWord, "__YES__" ) == 0 )
 			{
 				nWndId =  WIDC_YES;
-		
+
 				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 					strTexture = "buttYes.tga";
-	
+
 				if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 					strTitle = prj.GetText( TID_MMI_UIBUTTON_BUTTON02 );
 
@@ -859,7 +859,7 @@ void CWndDialog::MakeAnswerButton()
 			if( strcmp( pWordButton->szWord, "__OK__" ) == 0 )
 			{
 				nWndId =  WIDC_OK;
-	
+
 				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 					strTexture = "buttOk.tga";
 
@@ -870,7 +870,7 @@ void CWndDialog::MakeAnswerButton()
 			{
 				m_apWndAnswer[ j ] = new CWndAnswer;
 				m_apWndAnswer[ j ]->Create( "", WBS_CHILD, rect, this, nWndId );
-				
+
 				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 					m_apWndAnswer[ j ]->SetTexture( D3DDEVICE, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexture ), 1 );
 				if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
@@ -899,7 +899,7 @@ void CWndDialog::UpdateButtonEnable()
 	else
 	{
 		pEnter->SetVisible( TRUE );
-	}		
+	}
 }
 
 

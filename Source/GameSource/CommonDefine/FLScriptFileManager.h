@@ -9,7 +9,7 @@ class FLScriptFileManager
 		FLScriptFileManager();
 		~FLScriptFileManager();
 
-		
+
 		static FLScriptFileManager* GetInstance();
 
 

@@ -13,7 +13,7 @@ class FLAggro;
 struct FLAIOptionalFlags
 {
 public:
-	FLAIOptionalFlags() 
+	FLAIOptionalFlags()
 		: bIgnoreTraceTimeOut( FALSE ), bIgnoreTraceRange( FALSE ), bIgnoreTransparent( FALSE ), bIgnoreMatchless( FALSE ), bIgnoreCollision( FALSE ), bOneKillMode( FALSE ), bUnconditionalHit( FALSE )
 	{}
 	~FLAIOptionalFlags()   	{}
@@ -62,7 +62,7 @@ template < class _ConcreteFSM >			//template < class _Mover, class _ConcreteFSM 
 class FLFSM : public IFSM
 {
 public:
-	enum E_STATE 
+	enum E_STATE
 	{
 		IDLE_STATE				= 0,
 		RAGE_STATE,
@@ -71,7 +71,7 @@ public:
 	};
 
 public:
-	struct FLState														
+	struct FLState
 	{
 		FLState()				{}
 		~FLState()				{}
@@ -99,10 +99,10 @@ public:
 public:
 	FLFSM( CMover & Owner );
 	virtual ~FLFSM();
-	
+
 	virtual void			UpdateAI( const DWORD dwMessage, const DWORD dwParam1, const DWORD dwParam2 );
 
-	void					ChangeState( FLState & State ); 
+	void					ChangeState( FLState & State );
 	CMover &				GetMover();
 
 	virtual FLAIOptionalFlags &	GetOptionalFlags();
@@ -110,7 +110,7 @@ public:
 
 
 public:
-	CMover &				m_Owner;				
+	CMover &				m_Owner;
 	FLState *				m_pState;
 
 	FLAIOptionalFlags		m_OptinalFlags;
@@ -124,7 +124,7 @@ FLFSM< _ConcreteFSM >::FLFSM( CMover & Owner )
 : m_Owner( Owner )
 , m_pState( & NULL_STATE() )
 {
-	BOOST_STATIC_ASSERT( ( boost::is_base_and_derived< FLFSM< _ConcreteFSM >, _ConcreteFSM >::value == true ) );	
+	BOOST_STATIC_ASSERT( ( boost::is_base_and_derived< FLFSM< _ConcreteFSM >, _ConcreteFSM >::value == true ) );
 }
 
 template < class _ConcreteFSM >
@@ -154,7 +154,7 @@ FLFSM< _ConcreteFSM >::UpdateAI( const DWORD dwMessage, const DWORD dwParam1, co
 }
 
 template < class _ConcreteFSM >
-void 
+void
 FLFSM< _ConcreteFSM >::ChangeState( FLState & State )
 {
 	m_pState->OnLeave( * static_cast< _ConcreteFSM * >( this ) );
@@ -163,7 +163,7 @@ FLFSM< _ConcreteFSM >::ChangeState( FLState & State )
 }
 
 template < class _ConcreteFSM >
-CMover &				
+CMover &
 FLFSM< _ConcreteFSM >::GetMover()
 {
 	return m_Owner;

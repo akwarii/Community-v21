@@ -34,4 +34,3 @@ void CLight::Appear( LPDIRECT3DDEVICE9 pd3dDevice, BOOL bEnable )
 		FLASSERT( 0 );
 	}
 }
-

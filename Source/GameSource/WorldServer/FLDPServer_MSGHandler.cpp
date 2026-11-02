@@ -255,7 +255,7 @@ void	CDPSrvr::OnReqUpgradeItemCombineInitializeData( CAr & ar, DPID dpidCache, D
 		T_COMBINE_DATA kCombineData;
 
 		const bool bResult	= g_pItemUpgradeManager->GetCombineInitializeData( *pItemElem, kCombineData );
-		
+
 		toClient.bCanInitialize		= bResult;
 		toClient.nInitializePenya	= bResult == true ? kCombineData.nInitializePenya : 0;
 
@@ -342,7 +342,7 @@ void	CDPSrvr::OnReqUpgradeItemUltimateTrans( CAr & ar, DPID dpidCache, DPID dpid
 				g_xWSUserManager->AddCreateSfxObj( pUser, dwSfxObjID, pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
 			}
 		}
-		
+
 		kAckPacket.dwResult			= dwResult;
 
 		pUser->AddPacket( &kAckPacket );
@@ -383,7 +383,7 @@ void	CDPSrvr::OnKeyBoardModeSetting( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 		g_xWSUserManager->AddModifyMode( pUser );
 	}
 }
-#endif	// KEYBOARD_SET 
+#endif	// KEYBOARD_SET
 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 void	CDPSrvr::OnReqUpgradeItemSetGem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
@@ -702,7 +702,7 @@ void	CDPSrvr::OnTeleportToNPC( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, 
 
 	DWORD dwNPC_ObjID = 0;
 	int	nMMI_ID = 0;
-	
+
 	ar >> dwNPC_ObjID >> nMMI_ID;
 
 	//pUser->AddGold(-10000);\t\t// Penya consumed on teleport

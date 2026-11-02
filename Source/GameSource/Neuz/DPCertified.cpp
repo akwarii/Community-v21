@@ -97,7 +97,7 @@ void CDPCertified::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 	CAr ar( (LPBYTE)lpMsg, dwMsgSize );
 
 	GETTYPE( ar );
-	
+
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
 
 	if( pfn ) {
@@ -157,7 +157,7 @@ void CDPCertified::SendCertify()
 void CDPCertified::SendCloseExistingConnection()
 {
 	BEFORESEND( ar, PACKETTYPE_CLOSE_EXISTING_CONNECTION );
-	
+
 	int nSiteValue	= 0;
 	CWndLogin* pWndLogin = ( CWndLogin* )g_WndMng.GetApplet( APP_LOGIN );
 	if( pWndLogin ) {
@@ -231,7 +231,7 @@ void CDPCertified::OnCertifyAck( CAr & ar, DPID )
 
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_THA )
 	{
-		long lTimeLeft;	
+		long lTimeLeft;
 		ar >> lTimeLeft;		// For Thailand, receive the remaining time until the coming 22:00.
 		g_Neuz.SetLeftTime( lTimeLeft );
 	}
@@ -275,7 +275,7 @@ void CDPCertified::OnErrorString( CAr & ar, DPID dpid )
 
 	g_WndMng.CloseMessageBox();
 	g_WndMng.OpenMessageBox( szError );
-		
+
 	CWndLogin* pWndLogin	= (CWndLogin*)g_WndMng.GetWndBase( APP_LOGIN );
 	if( pWndLogin )
 		pWndLogin->GetDlgItem( WIDC_OK )->EnableWindow( TRUE );
@@ -330,13 +330,13 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 			break;
 		case ERROR_FLYFF_PERMIT:				// 123L Flyff is rated 12 and over, so you cannot connect to the game.
 			nText = TID_DIAG_0050;
-			break;		
+			break;
 		case ERROR_FLYFF_NEED_AGREEMENT:		// 124L Subscribers under 14 must send a parental consent form to connect to the game. Please visit www.flyff.com to check.
 			nText = TID_DIAG_0001;
 			break;
 		case ERROR_FLYFF_NO_MEMBERSHIP:			// 125L	 This account was withdrawn on the web. Please visit www.flyff.com to check." ) );
 			nText = TID_GAME_ACCOUNTWEBRETIRE;
-			break;		
+			break;
 		case ERROR_BILLING_INFO_FAILED:			// No billing info
 			nText = TID_DIAG_NOCHARGING;
 			break;
@@ -345,7 +345,7 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 			break;
 		case ERROR_BILLING_TIME_OVER:			// Billing usage time expired
 			nText = TID_DIAG_EXPIRY;
-			break;		
+			break;
 		case ERROR_BILLING_OTHER_ERROR:			// Other billing error
 			nText = TID_DIAG_DBERROR2;
 			break;
@@ -356,7 +356,7 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 			nText = TID_GAME_LIMITCONNECTION;
 			break;
 		case ERROR_IP_CUT:						// 132L
-			nText = TID_GAME_OTHERCOUNTRY; 
+			nText = TID_GAME_OTHERCOUNTRY;
 			break;
 		case ERROR_FLYFF_DB_JOB_ING:			// 133L
 			nText = TID_DB_INSPECTION;
@@ -364,7 +364,7 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 		case ERROR_15SEC_PREVENT:				// 134L
 			nText = TID_15SEC_PREVENT;
 			break;
-		case ERROR_15MIN_PREVENT:				// 135L 
+		case ERROR_15MIN_PREVENT:				// 135L
 			nText = TID_15MIN_PREVENT;
 			break;
 		case ERROR_CERT_GENERAL:
@@ -393,14 +393,14 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 					pWndLogin->GetDlgItem( WIDC_OK )->EnableWindow( TRUE );
 
 				// After displaying the error, send a packet so the socket gets disconnected. The pain of not being able to shutdown
-				BEFORESEND( ar, PACKETTYPE_ERROR );		// chipi_090219 
+				BEFORESEND( ar, PACKETTYPE_ERROR );		// chipi_090219
 				SEND( ar, this, DPID_SERVERPLAYER );
 
 				//No message.
 				nText = 0;
 
 			}
-		  		  
+
 			break;
 		case ERROR_JAPAN_AUTH_ID_ERROR:
 			nText = TID_ERROR_JAPAN_AUTH_ID_ERROR;
@@ -439,7 +439,7 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 			break;
 		case ERROR_OK:
 			{
-				BEFORESEND( ar, PACKETTYPE_ERROR );		// chipi_090219 
+				BEFORESEND( ar, PACKETTYPE_ERROR );		// chipi_090219
 				SEND( ar, this, DPID_SERVERPLAYER );
 			}
 			break;
@@ -449,12 +449,12 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 	{
 		g_WndMng.CloseMessageBox();
 		g_WndMng.OpenMessageBox( _T( prj.GetText(nText) ) );
-		
+
 		CWndLogin* pWndLogin	= (CWndLogin*)g_WndMng.GetWndBase( APP_LOGIN );
 		if( pWndLogin )
 		{
 			pWndLogin->GetDlgItem( WIDC_OK )->EnableWindow( FALSE );
-			
+
 			//Clear password
 			CWndEdit* pPassword = (CWndEdit*) pWndLogin->GetDlgItem( WIDC_PASSWORD );
 			if( pPassword )
@@ -463,7 +463,7 @@ void CDPCertified::OnError( CAr & ar, DPID dpid )
 			}
 		}
 
-		BEFORESEND( ar, PACKETTYPE_ERROR );		// chipi_090219 
+		BEFORESEND( ar, PACKETTYPE_ERROR );		// chipi_090219
 		SEND( ar, this, DPID_SERVERPLAYER );
 	}
 }

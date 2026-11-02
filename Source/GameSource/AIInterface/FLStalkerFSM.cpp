@@ -14,13 +14,13 @@ const float MELEE_ATTACK_RANGE = 1.0f;
 
 
 
-FLStalkerFSM::FLStalkerFSM( CMover & Owner ) 
-: FLFSM< FLStalkerFSM >( Owner ) 
+FLStalkerFSM::FLStalkerFSM( CMover & Owner )
+: FLFSM< FLStalkerFSM >( Owner )
 , m_TargetOBJID( NULL_ID )
 {
 	m_OptinalFlags.bIgnoreTraceTimeOut = TRUE;
 	m_OptinalFlags.bIgnoreTraceRange = TRUE;
-	
+
 
 
 	ClearAll();
@@ -35,7 +35,7 @@ void
 FLStalkerFSM::InitProp()
 {
 	ClearAll();
-	
+
 	m_vPosBegin				= GetMover().GetPos();//vPosBegin;
 
 	m_tmRageTimeOutInterval = ( m_OptinalFlags.bIgnoreTraceTimeOut == TRUE ) ? std::numeric_limits< DWORD >::max() : RAGE_TIME_OVER_MAX;
@@ -44,12 +44,12 @@ FLStalkerFSM::InitProp()
 void
 FLStalkerFSM::ClearAll()
 {
-	m_vPosBegin				= D3DXVECTOR3( 0, 0, 0 );			
+	m_vPosBegin				= D3DXVECTOR3( 0, 0, 0 );
 	m_vOldPos				= D3DXVECTOR3( 0, 0, 0 );				//Position for checking whether the character is trapped
 
 }
 
-void 
+void
 FLStalkerFSM::ClearWithoutProp()
 {
 	m_RageState.Clear();
@@ -64,7 +64,7 @@ void FLStalkerFSM::SetManualTarget( const OBJID objid )
 }
 
 
-void			
+void
 FLStalkerFSM::sendAIMsg( const DWORD dwMessage, const DWORD dwParam1, const DWORD dwParam2 )
 {
 	FLFSM< FLStalkerFSM >::sendAIMsg( dwMessage, dwParam1, dwParam2 );
@@ -88,7 +88,7 @@ void FLStalkerFSM::FLIdleState::UpdateAI( FLStalkerFSM & FSM, const AIMSG & msg 
 	case AIMSG_PROCESS:
 		{
 			//If party monster leader, find a target from the subordinates' view.
-			// Do not process movement when in damage state or dead 
+			// Do not process movement when in damage state or dead
 			if( Owner.IsDie() || ( Owner.m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL ) )
 				return;
 
@@ -106,15 +106,15 @@ void FLStalkerFSM::FLIdleState::UpdateAI( FLStalkerFSM & FSM, const AIMSG & msg 
 					{
 						FSM.SetManualTarget( pTemp->GetId() );
 					}
-   
 
-				}                 
+
+				}
 
 #endif //__INTERNALSERVER
 				//--------------------------------------------------------------
 				break;
 			}
-	
+
 			FSM.ChangeState( FSM.m_RageState );
 		}
 		break;
@@ -151,13 +151,13 @@ void FLStalkerFSM::FLRageState::Clear()
 
 void FLStalkerFSM::FLRageState::OnEnter( FLStalkerFSM & FSM )
 {
-	FSM.m_Attack.SetRageTimeOutTime( FSM.m_tmRageTimeOutInterval ); 
+	FSM.m_Attack.SetRageTimeOutTime( FSM.m_tmRageTimeOutInterval );
 
 	FSM.GetMover().SetSpeedFactor( 2.0F );
 }
 
 void FLStalkerFSM::FLRageState::UpdateAI( FLStalkerFSM & FSM, const AIMSG & msg )
-{	
+{
 	CMover & Owner			= FSM.GetMover();
 
 	switch( msg.dwMessage )
@@ -165,7 +165,7 @@ void FLStalkerFSM::FLRageState::UpdateAI( FLStalkerFSM & FSM, const AIMSG & msg 
 	case AIMSG_NONE:
 	case AIMSG_PROCESS:
 		{
-			// Do not process movement when in damage state or dead 
+			// Do not process movement when in damage state or dead
 			if( Owner.IsDie() || ( Owner.m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL ) )
 				return;
 
@@ -209,7 +209,7 @@ void FLStalkerFSM::FLRageState::UpdateAI( FLStalkerFSM & FSM, const AIMSG & msg 
 		}
 		break;
 
-	case AIMSG_COLLISION: 
+	case AIMSG_COLLISION:
 		{
 			if( FSM.m_OptinalFlags.bIgnoreCollision == FALSE )
 				FLSetRandomPos( FSM.GetMover() );
@@ -241,7 +241,7 @@ void FLStalkerFSM::FLTraceCarcassState::UpdateAI( FLStalkerFSM & FSM, const AIMS
 	case AIMSG_PROCESS:
 		{
 			//If party monster leader, find a target from the subordinates' view.
-			// Do not process movement when in damage state or dead 
+			// Do not process movement when in damage state or dead
 			if( Owner.IsDie() || ( Owner.m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL ) )
 				return;
 
@@ -262,7 +262,7 @@ void FLStalkerFSM::FLTraceCarcassState::UpdateAI( FLStalkerFSM & FSM, const AIMS
 				}
 				break;
 			}
-			
+
 			FSM.ChangeState( FSM.m_IdleState );
 		}
 		break;
@@ -280,5 +280,3 @@ void FLStalkerFSM::FLTraceCarcassState::OnLeave( FLStalkerFSM & /*FSM*/ )
 {
 	__noop;
 }
-
-

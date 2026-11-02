@@ -40,7 +40,7 @@ BOOL CInstanceDungeonParty::EnteranceDungeon( FLWSUser* pUser, DWORD dwWorldId, 
 		return TeleportToDungeon( pUser, dwWorldId, pUser->m_idparty, dwGuildID, eDungeonLevel );
 	else
 		pUser->AddDefinedText( TID_GAME_INSTANCE_PARTY );
-	
+
 	return FALSE;
 }
 
@@ -79,11 +79,11 @@ BOOL CInstanceDungeonParty::SetPartyLeaveTime( DWORD dwPlayerId )
 	FLWSUser* pUser = static_cast<FLWSUser*>( prj.GetUserByID( dwPlayerId ) );
 	if( !IsValidObj( pUser ) )
 		return FALSE;
-	
+
 	CWorld* pWorld = pUser->GetWorld();
 	if( !pWorld )
 		return FALSE;
-	
+
 	if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pWorld->GetID() ) )
 	{
 		MAP_PLTIME::iterator it = m_mapPLTime.find( dwPlayerId );
@@ -109,11 +109,11 @@ void CInstanceDungeonParty::Process()
 
 			if( !IsValidObj( pUser ) )
 				return;
-			
+
 			CWorld* pWorld = pUser->GetWorld();
 			if( !pWorld )
 				return;
-			
+
 			if( static_cast< u_long >( pUser->GetLayer() ) != pUser->m_idparty && IsPartyDungeon( pWorld->GetID() ) )
 				CInstanceDungeonHelper::GetInstance()->GoOut( pUser );
 		}

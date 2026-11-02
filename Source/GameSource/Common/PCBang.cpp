@@ -26,7 +26,7 @@ BOOL CPCBangInfo::ProcessRemove( DWORD dwPlayerId )
 {
 	if( m_dwDisconnectTime != 0 && m_dwDisconnectTime + MIN(10) < g_tmCurrent )
 		return TRUE;
-	
+
 	DWORD dwUnitTime = GetUnitTime();
 	if( m_dwUnitTime < dwUnitTime )
 	{
@@ -117,7 +117,7 @@ BOOL CPCBang::LoadScript()
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
 		return FALSE;
 	}
-	
+
 	lua.GetGloabal( "tExp" );
 	lua.PushNil();
 	while( lua.TableLoop( -2 ) )
@@ -160,7 +160,7 @@ void CPCBang::SetPCBangPlayer( FLWSUser* pUser, DWORD dwPCBangClass )
 		m_mapPCBang.insert( MAPPBI::value_type( pUser->m_idPlayer, pi ) );
 		pUser->AddPCBangInfo( &pi );
 	}
-		
+
 	if( IsApply() )
 		pUser->AddBuff( BUFF_EQUIP, ITEM_INDEX( 26790, II_PCBANG_BUFF01 ), 1, 999999999, 0, BT_TICK );	// TODO
 }
@@ -221,7 +221,7 @@ CPCBangInfo* CPCBang::GetPCBangInfo( DWORD dwPlayerId )
 	MAPPBI::iterator it = m_mapPCBang.find( dwPlayerId );
 	if( it == m_mapPCBang.end() )
 		return NULL;
-	
+
 	return &it->second;
 }
 
@@ -255,7 +255,7 @@ float CPCBang::GetPartyExpFactor( FLWSUser* apUser[], int nMemberSize )
 {
 	float fExpFactor = 0.0f;
 	for( int i=0; i<nMemberSize; i++ )
-		fExpFactor += GetExpFactor( apUser[i] ) - 1.0f;		
+		fExpFactor += GetExpFactor( apUser[i] ) - 1.0f;
 	fExpFactor /= nMemberSize;
 	fExpFactor += 1.0f;
 
@@ -277,14 +277,14 @@ float CPCBang::GetPieceItemDropInfo( DWORD dwHour )
 }
 
 float CPCBang::GetPieceItemDropFactor( FLWSUser* pUser )
-{	
+{
 	if( !IsApply() || !IsValidObj( pUser ) || !pUser->m_buffs.HasBuff( BUFF_EQUIP, ITEM_INDEX( 26790, II_PCBANG_BUFF01 ) ) )
 		return 1.0f;
 
 	CPCBangInfo* pPI = GetPCBangInfo( pUser->m_idPlayer );
 	if( pPI )
 		return pPI->GetPieceItemDropFactor();
-	
+
 	return 1.0f;
 }
 #endif // __WORLDSERVER

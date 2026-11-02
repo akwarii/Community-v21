@@ -17,4 +17,3 @@ private:
 	string	m_strCardStream;
 	int		m_nCorrectCount;
 };
-

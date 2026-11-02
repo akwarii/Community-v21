@@ -38,8 +38,8 @@ BOOL IsUsingItem( FLItemBase* pItem )
 //////////////////////////////////////////////////////////////////////////
 
 
-FLItemBase::FLItemBase() 
-{ 
+FLItemBase::FLItemBase()
+{
 	Init();
 }
 
@@ -74,7 +74,7 @@ void	FLItemBase::Init()
 	m_iSerialNumber		= 0;
 #ifdef __CLIENT
 	m_bControlForbidden = FALSE;
-	SetTexture( NULL );	
+	SetTexture( NULL );
 #endif // __CLIENT
 }
 
@@ -93,8 +93,8 @@ void FLItemBase::Empty()
 #endif // __CLIENT
 }
 
-PT_ITEM_SPEC FLItemBase::GetProp() 
-{ 
+PT_ITEM_SPEC FLItemBase::GetProp()
+{
 	return	g_xSpecManager->GetSpecItem( m_dwItemId );
 }
 
@@ -125,7 +125,7 @@ int	FLItemBase::GetCost( void ) const
 	{
 		return -1;
 	}
-	if( pItemProp->dwCost == 0xFFFFFFFF )	
+	if( pItemProp->dwCost == 0xFFFFFFFF )
 	{
 		return -1;
 	}
@@ -134,7 +134,7 @@ int	FLItemBase::GetCost( void ) const
 
 	int nCost;
 	if( pItemElem->GetAbilityOption() )
-	{		
+	{
 		//INT((item price+item price*(0.1+(item enhancement level*item enhancement level)/18))
 		nCost = (int)( pItemProp->dwCost + pItemProp->dwCost * ( 0.1f + ( pItemElem->GetAbilityOption() * pItemElem->GetAbilityOption() ) / 18.0f ) );
 	}
@@ -150,11 +150,11 @@ int	FLItemBase::GetCost( void ) const
 DWORD FLItemBase::GetChipCost()
 {
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( m_dwItemId );
-	if( pItemProp == NULL )		
+	if( pItemProp == NULL )
 	{
 		return NULL_ID;
 	}
-	if( pItemProp->dwReferValue1 == 0xFFFFFFFF )	
+	if( pItemProp->dwReferValue1 == 0xFFFFFFFF )
 	{
 		return NULL_ID;
 	}
@@ -248,7 +248,7 @@ void FLItemBase::SetTexture( CTexture* pTexture )
 	m_pTexture = pTexture;
 }
 
-CTexture* FLItemBase::GetTexture() 
+CTexture* FLItemBase::GetTexture()
 {
 	return m_pTexture;
 }

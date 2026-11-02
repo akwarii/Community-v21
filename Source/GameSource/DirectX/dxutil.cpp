@@ -7,7 +7,7 @@
 //-----------------------------------------------------------------------------
 #include "StdAfx.h"
 #include <tchar.h>
-#include <stdio.h> 
+#include <stdio.h>
 #include <stdarg.h>
 #include "dxutil.h"
 
@@ -23,7 +23,7 @@
 //-----------------------------------------------------------------------------
 // Name: DXUtil_GetDXSDKMediaPathCch()
 // Desc: Returns the DirectX SDK media path
-//       cchDest is the size in TCHARs of strDest.  Be careful not to 
+//       cchDest is the size in TCHARs of strDest.  Be careful not to
 //       pass in sizeof(strDest) on UNICODE builds.
 //-----------------------------------------------------------------------------
 HRESULT DXUtil_GetDXSDKMediaPathCch( TCHAR* strDest, int cchDest )
@@ -67,7 +67,7 @@ HRESULT DXUtil_GetDXSDKMediaPathCch( TCHAR* strDest, int cchDest )
 //-----------------------------------------------------------------------------
 // Name: DXUtil_FindMediaFileCch()
 // Desc: Returns a valid path to a DXSDK media file
-//       cchDest is the size in TCHARs of strDestPath.  Be careful not to 
+//       cchDest is the size in TCHARs of strDestPath.  Be careful not to
 //       pass in sizeof(strDest) on UNICODE builds.
 //-----------------------------------------------------------------------------
 HRESULT DXUtil_FindMediaFileCch( TCHAR* strDestPath, int cchDest, TCHAR* strFilename )
@@ -91,16 +91,16 @@ HRESULT DXUtil_FindMediaFileCch( TCHAR* strDestPath, int cchDest, TCHAR* strFile
         lstrcpyn( strShortName, strShortNameTmp, MAX_PATH );
 
     // first try to find the filename given a full path
-    file = CreateFile( strDestPath, GENERIC_READ, FILE_SHARE_READ, NULL, 
+    file = CreateFile( strDestPath, GENERIC_READ, FILE_SHARE_READ, NULL,
                        OPEN_EXISTING, 0, NULL );
     if( INVALID_HANDLE_VALUE != file )
     {
         CloseHandle( file );
         return S_OK;
     }
-    
+
     // next try to find the filename in the current working directory (path stripped)
-    file = CreateFile( strShortName, GENERIC_READ, FILE_SHARE_READ, NULL, 
+    file = CreateFile( strShortName, GENERIC_READ, FILE_SHARE_READ, NULL,
                        OPEN_EXISTING, 0, NULL );
     if( INVALID_HANDLE_VALUE != file )
     {
@@ -109,7 +109,7 @@ HRESULT DXUtil_FindMediaFileCch( TCHAR* strDestPath, int cchDest, TCHAR* strFile
         CloseHandle( file );
         return S_OK;
     }
-    
+
     // last, check if the file exists in the media directory
     if( FAILED( hr = DXUtil_GetDXSDKMediaPathCch( strDestPath, cchDest ) ) )
         return hr;
@@ -119,7 +119,7 @@ HRESULT DXUtil_FindMediaFileCch( TCHAR* strDestPath, int cchDest, TCHAR* strFile
     else
         return E_INVALIDARG;
 
-    file = CreateFile( strDestPath, GENERIC_READ, FILE_SHARE_READ, NULL, 
+    file = CreateFile( strDestPath, GENERIC_READ, FILE_SHARE_READ, NULL,
                        OPEN_EXISTING, 0, NULL );
     if( INVALID_HANDLE_VALUE != file )
     {
@@ -140,16 +140,16 @@ HRESULT DXUtil_FindMediaFileCch( TCHAR* strDestPath, int cchDest, TCHAR* strFile
 //-----------------------------------------------------------------------------
 // Name: DXUtil_ReadStringRegKeyCch()
 // Desc: Helper function to read a registry key string
-//       cchDest is the size in TCHARs of strDest.  Be careful not to 
+//       cchDest is the size in TCHARs of strDest.  Be careful not to
 //       pass in sizeof(strDest) on UNICODE builds.
 //-----------------------------------------------------------------------------
-HRESULT DXUtil_ReadStringRegKeyCch( HKEY hKey, TCHAR* strRegName, TCHAR* strDest, 
+HRESULT DXUtil_ReadStringRegKeyCch( HKEY hKey, TCHAR* strRegName, TCHAR* strDest,
                                     DWORD cchDest, TCHAR* strDefault )
 {
     DWORD dwType;
     DWORD cbDest = cchDest * sizeof(TCHAR);
 
-    if( ERROR_SUCCESS != RegQueryValueEx( hKey, strRegName, 0, &dwType, 
+    if( ERROR_SUCCESS != RegQueryValueEx( hKey, strRegName, 0, &dwType,
                                           (BYTE*)strDest, &cbDest ) )
     {
         FLStrncpy( strDest, cchDest, strDefault, cchDest );
@@ -176,10 +176,10 @@ HRESULT DXUtil_WriteStringRegKey( HKEY hKey, TCHAR* strRegName,
 {
     if( NULL == strValue )
         return E_INVALIDARG;
-        
+
     DWORD cbValue = ((DWORD)_tcslen(strValue)+1) * sizeof(TCHAR);
 
-    if( ERROR_SUCCESS != RegSetValueEx( hKey, strRegName, 0, REG_SZ, 
+    if( ERROR_SUCCESS != RegSetValueEx( hKey, strRegName, 0, REG_SZ,
                                         (BYTE*)strValue, cbValue ) )
         return E_FAIL;
 
@@ -193,13 +193,13 @@ HRESULT DXUtil_WriteStringRegKey( HKEY hKey, TCHAR* strRegName,
 // Name: DXUtil_ReadIntRegKey()
 // Desc: Helper function to read a registry key int
 //-----------------------------------------------------------------------------
-HRESULT DXUtil_ReadIntRegKey( HKEY hKey, TCHAR* strRegName, DWORD* pdwDest, 
+HRESULT DXUtil_ReadIntRegKey( HKEY hKey, TCHAR* strRegName, DWORD* pdwDest,
                               DWORD dwDefault )
 {
     DWORD dwType;
     DWORD dwLength = sizeof(DWORD);
 
-    if( ERROR_SUCCESS != RegQueryValueEx( hKey, strRegName, 0, &dwType, 
+    if( ERROR_SUCCESS != RegQueryValueEx( hKey, strRegName, 0, &dwType,
                                           (BYTE*)pdwDest, &dwLength ) )
     {
         *pdwDest = dwDefault;
@@ -221,7 +221,7 @@ HRESULT DXUtil_ReadIntRegKey( HKEY hKey, TCHAR* strRegName, DWORD* pdwDest,
 //-----------------------------------------------------------------------------
 HRESULT DXUtil_WriteIntRegKey( HKEY hKey, TCHAR* strRegName, DWORD dwValue )
 {
-    if( ERROR_SUCCESS != RegSetValueEx( hKey, strRegName, 0, REG_DWORD, 
+    if( ERROR_SUCCESS != RegSetValueEx( hKey, strRegName, 0, REG_DWORD,
                                         (BYTE*)&dwValue, sizeof(DWORD) ) )
         return E_FAIL;
 
@@ -235,13 +235,13 @@ HRESULT DXUtil_WriteIntRegKey( HKEY hKey, TCHAR* strRegName, DWORD dwValue )
 // Name: DXUtil_ReadBoolRegKey()
 // Desc: Helper function to read a registry key BOOL
 //-----------------------------------------------------------------------------
-HRESULT DXUtil_ReadBoolRegKey( HKEY hKey, TCHAR* strRegName, BOOL* pbDest, 
+HRESULT DXUtil_ReadBoolRegKey( HKEY hKey, TCHAR* strRegName, BOOL* pbDest,
                               BOOL bDefault )
 {
     DWORD dwType;
     DWORD dwLength = sizeof(BOOL);
 
-    if( ERROR_SUCCESS != RegQueryValueEx( hKey, strRegName, 0, &dwType, 
+    if( ERROR_SUCCESS != RegQueryValueEx( hKey, strRegName, 0, &dwType,
                                           (BYTE*)pbDest, &dwLength ) )
     {
         *pbDest = bDefault;
@@ -263,7 +263,7 @@ HRESULT DXUtil_ReadBoolRegKey( HKEY hKey, TCHAR* strRegName, BOOL* pbDest,
 //-----------------------------------------------------------------------------
 HRESULT DXUtil_WriteBoolRegKey( HKEY hKey, TCHAR* strRegName, BOOL bValue )
 {
-    if( ERROR_SUCCESS != RegSetValueEx( hKey, strRegName, 0, REG_DWORD, 
+    if( ERROR_SUCCESS != RegSetValueEx( hKey, strRegName, 0, REG_DWORD,
                                         (BYTE*)&bValue, sizeof(BOOL) ) )
         return E_FAIL;
 
@@ -277,13 +277,13 @@ HRESULT DXUtil_WriteBoolRegKey( HKEY hKey, TCHAR* strRegName, BOOL bValue )
 // Name: DXUtil_ReadGuidRegKey()
 // Desc: Helper function to read a registry key guid
 //-----------------------------------------------------------------------------
-HRESULT DXUtil_ReadGuidRegKey( HKEY hKey, TCHAR* strRegName, GUID* pGuidDest, 
+HRESULT DXUtil_ReadGuidRegKey( HKEY hKey, TCHAR* strRegName, GUID* pGuidDest,
                                GUID& guidDefault )
 {
     DWORD dwType;
     DWORD dwLength = sizeof(GUID);
 
-    if( ERROR_SUCCESS != RegQueryValueEx( hKey, strRegName, 0, &dwType, 
+    if( ERROR_SUCCESS != RegQueryValueEx( hKey, strRegName, 0, &dwType,
                                           (LPBYTE) pGuidDest, &dwLength ) )
     {
         *pGuidDest = guidDefault;
@@ -305,7 +305,7 @@ HRESULT DXUtil_ReadGuidRegKey( HKEY hKey, TCHAR* strRegName, GUID* pGuidDest,
 //-----------------------------------------------------------------------------
 HRESULT DXUtil_WriteGuidRegKey( HKEY hKey, TCHAR* strRegName, GUID guidValue )
 {
-    if( ERROR_SUCCESS != RegSetValueEx( hKey, strRegName, 0, REG_BINARY, 
+    if( ERROR_SUCCESS != RegSetValueEx( hKey, strRegName, 0, REG_BINARY,
                                         (BYTE*)&guidValue, sizeof(GUID) ) )
         return E_FAIL;
 
@@ -324,7 +324,7 @@ HRESULT DXUtil_WriteGuidRegKey( HKEY hKey, TCHAR* strRegName, GUID guidValue )
 //          TIMER_ADVANCE         - to advance the timer by 0.1 seconds
 //          TIMER_GETABSOLUTETIME - to get the absolute system time
 //          TIMER_GETAPPTIME      - to get the current time
-//          TIMER_GETELAPSEDTIME  - to get the time that elapsed between 
+//          TIMER_GETELAPSEDTIME  - to get the time that elapsed between
 //                                  TIMER_GETELAPSEDTIME calls
 //-----------------------------------------------------------------------------
 FLOAT __stdcall DXUtil_Timer( TIMER_COMMAND command )
@@ -355,7 +355,7 @@ FLOAT __stdcall DXUtil_Timer( TIMER_COMMAND command )
         double fTime;
         double fElapsedTime;
         LARGE_INTEGER qwTime;
-        
+
         // Get either the current time or the stop time, depending
         // on whether we're stopped and what command was sent
         if( m_llStopTime != 0 && command != TIMER_START && command != TIMER_GETABSOLUTETIME)
@@ -370,14 +370,14 @@ FLOAT __stdcall DXUtil_Timer( TIMER_COMMAND command )
             m_llLastElapsedTime = qwTime.QuadPart;
             return (FLOAT) fElapsedTime;
         }
-    
+
         // Return the current time
         if( command == TIMER_GETAPPTIME )
         {
             double fAppTime = (double) ( qwTime.QuadPart - m_llBaseTime ) / (double) m_llQPFTicksPerSec;
             return (FLOAT) fAppTime;
         }
-    
+
         // Reset the timer
         if( command == TIMER_RESET )
         {
@@ -387,7 +387,7 @@ FLOAT __stdcall DXUtil_Timer( TIMER_COMMAND command )
             m_bTimerStopped     = FALSE;
             return 0.0f;
         }
-    
+
         // Start the timer
         if( command == TIMER_START )
         {
@@ -398,7 +398,7 @@ FLOAT __stdcall DXUtil_Timer( TIMER_COMMAND command )
             m_bTimerStopped = FALSE;
             return 0.0f;
         }
-    
+
         // Stop the timer
         if( command == TIMER_STOP )
         {
@@ -410,7 +410,7 @@ FLOAT __stdcall DXUtil_Timer( TIMER_COMMAND command )
             }
             return 0.0f;
         }
-    
+
         // Advance the timer by 1/10th second
         if( command == TIMER_ADVANCE )
         {
@@ -434,28 +434,28 @@ FLOAT __stdcall DXUtil_Timer( TIMER_COMMAND command )
         static double m_fStopTime         = 0.0;
         double fTime;
         double fElapsedTime;
-        
+
         // Get either the current time or the stop time, depending
         // on whether we're stopped and what command was sent
         if( m_fStopTime != 0.0 && command != TIMER_START && command != TIMER_GETABSOLUTETIME)
             fTime = m_fStopTime;
         else
             fTime = GETTIMESTAMP() * 0.001;
-    
+
         // Return the elapsed time
         if( command == TIMER_GETELAPSEDTIME )
-        {   
+        {
             fElapsedTime = (double) (fTime - m_fLastElapsedTime);
             m_fLastElapsedTime = fTime;
             return (FLOAT) fElapsedTime;
         }
-    
+
         // Return the current time
         if( command == TIMER_GETAPPTIME )
         {
             return (FLOAT) (fTime - m_fBaseTime);
         }
-    
+
         // Reset the timer
         if( command == TIMER_RESET )
         {
@@ -465,7 +465,7 @@ FLOAT __stdcall DXUtil_Timer( TIMER_COMMAND command )
             m_bTimerStopped     = FALSE;
             return 0.0f;
         }
-    
+
         // Start the timer
         if( command == TIMER_START )
         {
@@ -476,7 +476,7 @@ FLOAT __stdcall DXUtil_Timer( TIMER_COMMAND command )
             m_bTimerStopped = FALSE;
             return 0.0f;
         }
-    
+
         // Stop the timer
         if( command == TIMER_STOP )
         {
@@ -488,7 +488,7 @@ FLOAT __stdcall DXUtil_Timer( TIMER_COMMAND command )
             }
             return 0.0f;
         }
-    
+
         // Advance the timer by 1/10th second
         if( command == TIMER_ADVANCE )
         {
@@ -511,11 +511,11 @@ FLOAT __stdcall DXUtil_Timer( TIMER_COMMAND command )
 //-----------------------------------------------------------------------------
 // Name: DXUtil_ConvertAnsiStringToWideCch()
 // Desc: This is a UNICODE conversion utility to convert a CHAR string into a
-//       WCHAR string. 
-//       cchDestChar is the size in TCHARs of wstrDestination.  Be careful not to 
-//       pass in sizeof(strDest) 
+//       WCHAR string.
+//       cchDestChar is the size in TCHARs of wstrDestination.  Be careful not to
+//       pass in sizeof(strDest)
 //-----------------------------------------------------------------------------
-HRESULT DXUtil_ConvertAnsiStringToWideCch( WCHAR* wstrDestination, const CHAR* strSource, 
+HRESULT DXUtil_ConvertAnsiStringToWideCch( WCHAR* wstrDestination, const CHAR* strSource,
                                      int cchDestChar )
 {
     if( wstrDestination==NULL || strSource==NULL || cchDestChar < 1 )
@@ -523,7 +523,7 @@ HRESULT DXUtil_ConvertAnsiStringToWideCch( WCHAR* wstrDestination, const CHAR* s
 
     int nResult = MultiByteToWideCharEx( CP_ACP, 0, strSource, -1, wstrDestination, cchDestChar );
     wstrDestination[cchDestChar-1] = 0;
-    
+
     if( nResult == 0 )
         return E_FAIL;
     return S_OK;
@@ -535,19 +535,19 @@ HRESULT DXUtil_ConvertAnsiStringToWideCch( WCHAR* wstrDestination, const CHAR* s
 //-----------------------------------------------------------------------------
 // Name: DXUtil_ConvertWideStringToAnsi()
 // Desc: This is a UNICODE conversion utility to convert a WCHAR string into a
-//       CHAR string. 
+//       CHAR string.
 //       cchDestChar is the size in TCHARs of strDestination
 //-----------------------------------------------------------------------------
-HRESULT DXUtil_ConvertWideStringToAnsiCch( CHAR* strDestination, const WCHAR* wstrSource, 
+HRESULT DXUtil_ConvertWideStringToAnsiCch( CHAR* strDestination, const WCHAR* wstrSource,
                                      int cchDestChar )
 {
     if( strDestination==NULL || wstrSource==NULL || cchDestChar < 1 )
         return E_INVALIDARG;
 
-    int nResult = WideCharToMultiByteEx( CP_ACP, 0, wstrSource, -1, strDestination, 
+    int nResult = WideCharToMultiByteEx( CP_ACP, 0, wstrSource, -1, strDestination,
                                        cchDestChar*sizeof(CHAR), NULL, NULL );
     strDestination[cchDestChar-1] = 0;
-    
+
     if( nResult == 0 )
         return E_FAIL;
     return S_OK;
@@ -559,10 +559,10 @@ HRESULT DXUtil_ConvertWideStringToAnsiCch( CHAR* strDestination, const WCHAR* ws
 //-----------------------------------------------------------------------------
 // Name: DXUtil_ConvertGenericStringToAnsi()
 // Desc: This is a UNICODE conversion utility to convert a TCHAR string into a
-//       CHAR string. 
+//       CHAR string.
 //       cchDestChar is the size in TCHARs of strDestination
 //-----------------------------------------------------------------------------
-HRESULT DXUtil_ConvertGenericStringToAnsiCch( CHAR* strDestination, const TCHAR* tstrSource, 
+HRESULT DXUtil_ConvertGenericStringToAnsiCch( CHAR* strDestination, const TCHAR* tstrSource,
                                            int cchDestChar )
 {
     if( strDestination==NULL || tstrSource==NULL || cchDestChar < 1 )
@@ -573,7 +573,7 @@ HRESULT DXUtil_ConvertGenericStringToAnsiCch( CHAR* strDestination, const TCHAR*
 #else
     FLStrncpy( strDestination, cchDestChar, tstrSource, cchDestChar );
     return S_OK;
-#endif   
+#endif
 }
 
 
@@ -582,11 +582,11 @@ HRESULT DXUtil_ConvertGenericStringToAnsiCch( CHAR* strDestination, const TCHAR*
 //-----------------------------------------------------------------------------
 // Name: DXUtil_ConvertGenericStringToWide()
 // Desc: This is a UNICODE conversion utility to convert a TCHAR string into a
-//       WCHAR string. 
-//       cchDestChar is the size in TCHARs of wstrDestination.  Be careful not to 
-//       pass in sizeof(strDest) 
+//       WCHAR string.
+//       cchDestChar is the size in TCHARs of wstrDestination.  Be careful not to
+//       pass in sizeof(strDest)
 //-----------------------------------------------------------------------------
-HRESULT DXUtil_ConvertGenericStringToWideCch( WCHAR* wstrDestination, const TCHAR* tstrSource, 
+HRESULT DXUtil_ConvertGenericStringToWideCch( WCHAR* wstrDestination, const TCHAR* tstrSource,
                                            int cchDestChar )
 {
     if( wstrDestination==NULL || tstrSource==NULL || cchDestChar < 1 )
@@ -598,7 +598,7 @@ HRESULT DXUtil_ConvertGenericStringToWideCch( WCHAR* wstrDestination, const TCHA
     return S_OK;
 #else
     return DXUtil_ConvertAnsiStringToWideCch( wstrDestination, tstrSource, cchDestChar );
-#endif    
+#endif
 }
 
 
@@ -607,22 +607,22 @@ HRESULT DXUtil_ConvertGenericStringToWideCch( WCHAR* wstrDestination, const TCHA
 //-----------------------------------------------------------------------------
 // Name: DXUtil_ConvertAnsiStringToGeneric()
 // Desc: This is a UNICODE conversion utility to convert a CHAR string into a
-//       TCHAR string. 
-//       cchDestChar is the size in TCHARs of tstrDestination.  Be careful not to 
+//       TCHAR string.
+//       cchDestChar is the size in TCHARs of tstrDestination.  Be careful not to
 //       pass in sizeof(strDest) on UNICODE builds
 //-----------------------------------------------------------------------------
-HRESULT DXUtil_ConvertAnsiStringToGenericCch( TCHAR* tstrDestination, const CHAR* strSource, 
+HRESULT DXUtil_ConvertAnsiStringToGenericCch( TCHAR* tstrDestination, const CHAR* strSource,
                                            int cchDestChar )
 {
     if( tstrDestination==NULL || strSource==NULL || cchDestChar < 1 )
         return E_INVALIDARG;
-        
+
 #ifdef _UNICODE
     return DXUtil_ConvertAnsiStringToWideCch( tstrDestination, strSource, cchDestChar );
 #else
     FLStrncpy( tstrDestination, cchDestChar, strSource, cchDestChar );
     return S_OK;
-#endif    
+#endif
 }
 
 
@@ -631,11 +631,11 @@ HRESULT DXUtil_ConvertAnsiStringToGenericCch( TCHAR* tstrDestination, const CHAR
 //-----------------------------------------------------------------------------
 // Name: DXUtil_ConvertAnsiStringToGeneric()
 // Desc: This is a UNICODE conversion utility to convert a WCHAR string into a
-//       TCHAR string. 
-//       cchDestChar is the size in TCHARs of tstrDestination.  Be careful not to 
+//       TCHAR string.
+//       cchDestChar is the size in TCHARs of tstrDestination.  Be careful not to
 //       pass in sizeof(strDest) on UNICODE builds
 //-----------------------------------------------------------------------------
-HRESULT DXUtil_ConvertWideStringToGenericCch( TCHAR* tstrDestination, const WCHAR* wstrSource, 
+HRESULT DXUtil_ConvertWideStringToGenericCch( TCHAR* tstrDestination, const WCHAR* wstrSource,
                                            int cchDestChar )
 {
     if( tstrDestination==NULL || wstrSource==NULL || cchDestChar < 1 )
@@ -643,7 +643,7 @@ HRESULT DXUtil_ConvertWideStringToGenericCch( TCHAR* tstrDestination, const WCHA
 
 #ifdef _UNICODE
     FLStrncpyW( tstrDestination, cchDestChar, wstrSource, cchDestChar );
-    tstrDestination[cchDestChar-1] = L'\0';    
+    tstrDestination[cchDestChar-1] = L'\0';
     return S_OK;
 #else
     return DXUtil_ConvertWideStringToAnsiCch( tstrDestination, wstrSource, cchDestChar );
@@ -668,7 +668,7 @@ VOID DXUtil_LaunchReadme( HWND hWnd, TCHAR* strLoc )
                 TEXT("DirectX SDK Sample"), MB_ICONWARNING | MB_OK );
 
     return;
-#else 
+#else
 
     bool bSuccess = false;
     bool bFound = false;
@@ -692,10 +692,10 @@ VOID DXUtil_LaunchReadme( HWND hWnd, TCHAR* strLoc )
             lResult = RegQueryValueEx( hKey, _T("DX9SDK Samples Path"), NULL,
                                       &dwType, (BYTE*)strSamplePath, &dwSize );
             strSamplePath[MAX_PATH-1] = 0; // RegQueryValueEx doesn't NULL term if buffer too small
-            
+
             if( ERROR_SUCCESS == lResult )
             {
-                FLSPrintf( strReadmePath, _countof( strReadmePath ), TEXT("%s\\C++\\%s\\readme.txt"), 
+                FLSPrintf( strReadmePath, _countof( strReadmePath ), TEXT("%s\\C++\\%s\\readme.txt"),
                             strSamplePath, strLoc );
                 strReadmePath[1023] = 0;
 
@@ -779,7 +779,7 @@ VOID DXUtil_LaunchReadme( HWND hWnd, TCHAR* strLoc )
 
     if( bFound )
     {
-        // GetProcAddress for ShellExecute, so we don't have to include shell32.lib 
+        // GetProcAddress for ShellExecute, so we don't have to include shell32.lib
         // in every project that uses dxutil.cpp
         LPShellExecute pShellExecute = NULL;
         HINSTANCE hInstShell32 = LoadLibrary(TEXT("shell32.dll"));
@@ -803,7 +803,7 @@ VOID DXUtil_LaunchReadme( HWND hWnd, TCHAR* strLoc )
     if( !bSuccess )
     {
         // Tell the user that the readme couldn't be opened
-        MessageBox( hWnd, TEXT("Could not find readme.txt"), 
+        MessageBox( hWnd, TEXT("Could not find readme.txt"),
                     TEXT("DirectX SDK Sample"), MB_ICONWARNING | MB_OK );
     }
 
@@ -823,7 +823,7 @@ VOID DXUtil_Trace( TCHAR* strMsg, ... )
 {
 #if defined(DEBUG) | defined(_DEBUG)
     TCHAR strBuffer[512];
-    
+
     va_list args;
     va_start(args, strMsg);
     FLVSPrintf( strBuffer, _countof( strBuffer ), strMsg, args );
@@ -851,8 +851,8 @@ HRESULT DXUtil_ConvertStringToGUID( const TCHAR* strSrc, GUID* pGuidDest )
 #else
 	if( _stscanf( strSrc, TEXT("{%8X-%4X-%4X-%2X%2X-%2X%2X%2X%2X%2X%2X}"),
 #endif
-                    &pGuidDest->Data1, 
-                    &aiTmp[0], &aiTmp[1], 
+                    &pGuidDest->Data1,
+                    &aiTmp[0], &aiTmp[1],
                     &aiTmp[2], &aiTmp[3],
                     &aiTmp[4], &aiTmp[5],
                     &aiTmp[6], &aiTmp[7],
@@ -882,8 +882,8 @@ HRESULT DXUtil_ConvertStringToGUID( const TCHAR* strSrc, GUID* pGuidDest )
 
 //-----------------------------------------------------------------------------
 // Name: DXUtil_ConvertGUIDToStringCch()
-// Desc: Converts a GUID to a string 
-//       cchDestChar is the size in TCHARs of strDest.  Be careful not to 
+// Desc: Converts a GUID to a string
+//       cchDestChar is the size in TCHARs of strDest.  Be careful not to
 //       pass in sizeof(strDest) on UNICODE builds
 //-----------------------------------------------------------------------------
 HRESULT DXUtil_ConvertGUIDToStringCch( const GUID* pGuidSrc, TCHAR* strDest, int cchDestChar )
@@ -905,7 +905,7 @@ HRESULT DXUtil_ConvertGUIDToStringCch( const GUID* pGuidSrc, TCHAR* strDest, int
 
 //-----------------------------------------------------------------------------
 // Name: CArrayList constructor
-// Desc: 
+// Desc:
 //-----------------------------------------------------------------------------
 CArrayList::CArrayList( ArrayListType Type, UINT BytesPerEntry )
 {
@@ -922,7 +922,7 @@ CArrayList::CArrayList( ArrayListType Type, UINT BytesPerEntry )
 
 //-----------------------------------------------------------------------------
 // Name: CArrayList destructor
-// Desc: 
+// Desc:
 //-----------------------------------------------------------------------------
 CArrayList::~CArrayList( void )
 {
@@ -975,7 +975,7 @@ HRESULT CArrayList::Add( void* pEntry )
 
 //-----------------------------------------------------------------------------
 // Name: CArrayList::Remove
-// Desc: Remove the item at Entry in the list, and collapse the array. 
+// Desc: Remove the item at Entry in the list, and collapse the array.
 //-----------------------------------------------------------------------------
 void CArrayList::Remove( UINT Entry )
 {
@@ -1009,7 +1009,7 @@ void* CArrayList::GetPtr( UINT Entry )
 
 //-----------------------------------------------------------------------------
 // Name: CArrayList::Contains
-// Desc: Returns whether the list contains an entry identical to the 
+// Desc: Returns whether the list contains an entry identical to the
 //       specified entry data.
 //-----------------------------------------------------------------------------
 bool CArrayList::Contains( void* pEntryData )
@@ -1035,8 +1035,8 @@ bool CArrayList::Contains( void* pEntryData )
 
 //-----------------------------------------------------------------------------
 // Name: BYTE helper functions
-// Desc: cchDestChar is the size in BYTEs of strDest.  Be careful not to 
-//       pass use sizeof() if the strDest is a string pointer.  
+// Desc: cchDestChar is the size in BYTEs of strDest.  Be careful not to
+//       pass use sizeof() if the strDest is a string pointer.
 //       eg.
 //       TCHAR sz2[100];             // sizeof(sz2) == 200
 //-----------------------------------------------------------------------------

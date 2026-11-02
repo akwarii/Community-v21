@@ -5,15 +5,15 @@
 #include "ContinentDef.h"
 
 //-----------------------------------------------------------------------------
-CMapComboBoxData::CMapComboBoxData( DWORD dwID, Category eCategory, const CString& strTitle ) : 
-m_dwID( dwID ), 
-m_eCategory( eCategory ), 
-m_strTitle( strTitle ), 
-m_strPictureFileName( _T( "" ) ), 
-m_pMapTexture( NULL ), 
-m_strMapMonsterInformationFileName( _T( "" ) ), 
-m_byLocationID( CONT_NODATA ), 
-m_pointNPCPosition( -1, -1 ), 
+CMapComboBoxData::CMapComboBoxData( DWORD dwID, Category eCategory, const CString& strTitle ) :
+m_dwID( dwID ),
+m_eCategory( eCategory ),
+m_strTitle( strTitle ),
+m_strPictureFileName( _T( "" ) ),
+m_pMapTexture( NULL ),
+m_strMapMonsterInformationFileName( _T( "" ) ),
+m_byLocationID( CONT_NODATA ),
+m_pointNPCPosition( -1, -1 ),
 m_dwParentID( 0 )
 {
 }

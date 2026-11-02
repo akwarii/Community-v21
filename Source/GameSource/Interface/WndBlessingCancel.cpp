@@ -3,35 +3,35 @@
 
 /****************************************************
   WndId : APP_CALCEL_BLESSING - Item Awakening
-  CtrlId : WIDC_CHANGE - 
-  CtrlId : WIDC_DESC - 
-  CtrlId : WIDC_START - 
+  CtrlId : WIDC_CHANGE -
+  CtrlId : WIDC_DESC -
+  CtrlId : WIDC_START -
 ****************************************************/
 
-CWndBlessingCancel::CWndBlessingCancel() 
-{ 
+CWndBlessingCancel::CWndBlessingCancel()
+{
 
 	m_pItemElem  = NULL;
 	m_pEItemProp = NULL;
 	m_pText		 = NULL;
 	m_pTexture	 = NULL;
-	
-} 
-CWndBlessingCancel::~CWndBlessingCancel() 
-{ 
-} 
-void CWndBlessingCancel::OnDraw( C2DRender* p2DRender ) 
-{ 
+
+}
+CWndBlessingCancel::~CWndBlessingCancel()
+{
+}
+void CWndBlessingCancel::OnDraw( C2DRender* p2DRender )
+{
 
 	LPWNDCTRL wndCtrl = GetWndCtrl( WIDC_CHANGE );
-			
+
 	if(m_pTexture != NULL)
 		m_pTexture->Render( p2DRender, CPoint( wndCtrl->rect.left, wndCtrl->rect.top ) );
 
-} 
-void CWndBlessingCancel::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndBlessingCancel::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_START);
 
@@ -52,22 +52,22 @@ void CWndBlessingCancel::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is first called.
-BOOL CWndBlessingCancel::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndBlessingCancel::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CANCEL_BLESSING, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndBlessingCancel::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndBlessingCancel::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
 void CWndBlessingCancel::OnDestroy()
 {
@@ -78,22 +78,22 @@ void CWndBlessingCancel::OnDestroy()
 	}
 }
 
-BOOL CWndBlessingCancel::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndBlessingCancel::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndBlessingCancel::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndBlessingCancel::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndBlessingCancel::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndBlessingCancel::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndBlessingCancel::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndBlessingCancel::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndBlessingCancel::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndBlessingCancel::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 
 	if( nID == WIDC_START )
 	{
@@ -109,9 +109,9 @@ BOOL CWndBlessingCancel::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 			{
 
 				FLPacketItemUpgradeRandomOptionInitializeReq kPacket;
-				
+
 				kPacket.dwMainItemObjID			= m_pItemElem->m_dwObjId;
-				
+
 				g_DPlay.SendPacket( &kPacket );
 
 				Destroy();
@@ -120,8 +120,8 @@ BOOL CWndBlessingCancel::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 		}
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void  CWndBlessingCancel::OnLButtonDblClk( UINT nFlags, CPoint point )
 {
@@ -152,7 +152,7 @@ BOOL  CWndBlessingCancel::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( pItemProp->IsCostumeParts() == TRUE	&& pTempElem->IsSetRandomOptionExtension() == true )
 // 		&& g_xRandomOptionProperty->GetRandomOptionSize( pTempElem->GetRandomOptItemId() ))
 	{
-		// Only items in a degraded state can be placed. 
+		// Only items in a degraded state can be placed.
 		if(pTempElem != NULL)
 		{
 			if(m_pItemElem) m_pItemElem->SetExtra(0);
@@ -161,7 +161,7 @@ BOOL  CWndBlessingCancel::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			m_pItemElem->SetExtra(m_pItemElem->GetExtra()+1);
 			CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_START);
 			pButton->EnableWindow(TRUE);
-			
+
 			LPWNDCTRL wndCtrl = GetWndCtrl( WIDC_CHANGE );
 			if(m_pEItemProp != NULL)
 			{
@@ -189,12 +189,11 @@ void  CWndBlessingCancel::SetDescription()
 
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "ItemBlessingCancel.inc" ) ));
 	szChar = scanner.m_pProg;
-	
+
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString( szChar );
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 
 }
-

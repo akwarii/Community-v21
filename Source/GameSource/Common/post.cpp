@@ -70,7 +70,7 @@ void CMail::GetMailInfo( int* nKeepingDay, DWORD* dwKeepingTime )
 		*dwKeepingTime	= MAX_KEEP_MAX_DAY * 24;
 		return;
 	}
-	
+
 	const int nGap = static_cast<int>( MAX_KEEP_MAX_DAY - ts.GetDays() );
 
 	if( dwKeepingTime )
@@ -122,7 +122,7 @@ void CMail::Serialize( CAr & ar, BOOL bData )
 			ar >> m_nGold;
 			time_t tm;
 			ar >> tm;
-			m_tmCreate	= time_null() - tm; 
+			m_tmCreate	= time_null() - tm;
 	//		ar >> m_tmCreate;
 			ar >> m_byRead;
 			ar.ReadString( m_szTitle, _countof( m_szTitle ) );
@@ -142,7 +142,7 @@ void CMail::Serialize( CAr & ar, BOOL bData )
 			ar >> m_nMail;
 			time_t tm;
 			ar >> tm;
-			m_tmCreate	= time_null() - tm; 
+			m_tmCreate	= time_null() - tm;
 			ar >> m_byRead;
 		}
 	}

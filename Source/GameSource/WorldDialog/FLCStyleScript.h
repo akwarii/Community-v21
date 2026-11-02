@@ -4,18 +4,18 @@
 #include "FLCStyleParser.h"
 
 // < Problems >
-// Cannot check function return value.. 
-// Cannot provide variety of function arguments 
+// Cannot check function return value..
+// Cannot provide variety of function arguments
 //		( Solvable with boost::any, but the wrapped function must be called when calling the function )
 
 
 enum E_OPERATION_TYPE
 {
 	NONE_OPERATION		= 0,
-	LOGIC_CALC_OPERATION,				//Logical operation		
-	ARITHMETIC_COMPARE_OPERATION,		//Comparison operation		
-	CALC_ADD_SUB_OPERATION, 
-	CALC_MUL_DIV_OPERATION,				//Arithmetic operation		
+	LOGIC_CALC_OPERATION,				//Logical operation
+	ARITHMETIC_COMPARE_OPERATION,		//Comparison operation
+	CALC_ADD_SUB_OPERATION,
+	CALC_MUL_DIV_OPERATION,				//Arithmetic operation
 };
 
 class FLExecuter_Sequence;
@@ -35,7 +35,7 @@ class FLExecuter_CalcSequence;
 class FLCStyleScript
 {
 public:
-	//static FLCStyleScript & 
+	//static FLCStyleScript &
 
 	static bool				CompileScript( FLCStyleReader & reader, map< string, FLExecuter_Sequence * > & o_map );
 
@@ -60,7 +60,7 @@ private:
 	static IExecuter *					new_Arg( vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end );
 	static FLExecuter_Function *		new_Funtion( const string & name, vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end );
 
-	//Operation 
+	//Operation
 	static FLExecuter_CalcSequence *	new_TryLogicCmpSentence( IExecuter * pLeft, vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end );
 	static FLExecuter_CalcSequence *	new_TryArithmeticCmpSentence( IExecuter * pLeft, vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end );
 	static FLExecuter_CalcSequence *	new_TryCalcAddSub( IExecuter * pLeft, vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end );
@@ -80,7 +80,7 @@ public:
 class IExecuter_BinaryOperation : public IExecuter
 {
 public:
-	IExecuter_BinaryOperation( const size_t line, IExecuter & l, const std::string & op, IExecuter & r ) 
+	IExecuter_BinaryOperation( const size_t line, IExecuter & l, const std::string & op, IExecuter & r )
 		: m_line( line ), m_l( &l ), m_op( op ), m_r( &r )	{}
 
 	virtual int				Execute_ModifyLeftValue( const int l ) = 0;
@@ -160,18 +160,18 @@ private:
 
 //One unit of identical operations or consecutive statements executed in order //ex 1) 1 + 2 * 3		ex 2) GetVal(); GetCount()
 
-class FLExecuter_Sentence : public IExecuter			
+class FLExecuter_Sentence : public IExecuter
 {
 public:
 	FLExecuter_Sentence( const size_t line ) : m_line( line ) {}
 	~FLExecuter_Sentence();
 
-	void					Add( IExecuter & p );			
+	void					Add( IExecuter & p );
 
 	virtual int				Execute();
 	virtual size_t			GetLine()	{			return m_line;		}
 
-private:									
+private:
 	const size_t			m_line;
 	vector< IExecuter * >	m_vec;
 };
@@ -277,7 +277,7 @@ public:
 	virtual int				Execute();
 
 	virtual size_t			GetLine();
-	void					PushBack( IExecuter * p );	
+	void					PushBack( IExecuter * p );
 
 private:
 	vector< IExecuter * >		m_vecSequence;

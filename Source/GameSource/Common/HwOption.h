@@ -30,7 +30,7 @@ public:
 	int		m_nToolTipTexture;		// Change tooltip interface
 	int		m_nToolTipText;
 #ifdef __SFX_OPT
-	int		m_nSfxLevel;	
+	int		m_nSfxLevel;
 #endif
 	BOOL	m_nWeatherEffect;
 //#ifdef __YADDSOUND
@@ -48,14 +48,14 @@ public:
 
 	// Chat commands
 	int     m_nChatCommand; // 0 (Korean full sentence), 1 (Korean abbreviation), 2 (English full sentence), 3 (English abbreviation)
-	
+
 	// Beginner help (shown in the chat window)
-	int     m_nInstantHelp; // 
-	
+	int     m_nInstantHelp; //
+
 	// Interface mode
 	int		m_nInterface;	// 0: old version, 1: new version (rotate camera with right click..)
 	BOOL	m_bRollEffect;	// Rolling effect while flying.
-	
+
 	BOOL	m_bSay;			// Whisper accept / reject
 	BOOL	m_bTrade;		// Trade accept / reject
 	BOOL	m_bParty;		// Party accept / reject
@@ -67,16 +67,16 @@ public:
 
 	int		m_nSer;		// Previously connected server
 	int		m_nMSer;	// Previously connected multi server
-	
+
 	BOOL    m_bSaveAccount;
 	TCHAR   m_szAccount[ 64 ];
 	BOOL    m_bNotice;
 	BOOL    m_bTip;
 	time_t  m_tNoticeTime;
-	
-	int		m_nGuide1;	
-	int		m_nGuide2;	
-	int		m_nGuide3;	
+
+	int		m_nGuide1;
+	int		m_nGuide2;
+	int		m_nGuide3;
 
 	int		m_nTutorialLv;	//sun: 12, Tutorial improvement
 	BOOL	m_bViewMask;	//sun: 12, Options window improvement
@@ -95,32 +95,32 @@ public:
 	BOOL	m_bDamageRender;
 
 	BOOL	m_bVisibleBuffTimeRender;
-	
+
 	int		m_MouseSpeed;
-	BOOL	m_bSFXRenderOff;	
+	BOOL	m_bSFXRenderOff;
 	BOOL	m_bCameraLock;
 	BOOL	m_bAutoAttack;
 	int*	m_pGuide;
-	
+
 	//sun: Brightness, gamma, contrast adjustment Neuz
 	int     m_nOverBright;
 	float	m_fGamma;
 	float   m_fContrast;
-	
+
 	int m_BuffStatusMode;	// sun 8th: buff window related change
 
 	BOOL	m_bZoomLimit;	//sun: 11, Added zoom option  // Whether zoom is limited
 
 	COption();
 	~COption();
-	
+
 	void Init();
 	int Load( LPCTSTR szFileName );
 	int Save( LPCTSTR szFileName );
 #ifdef _DEBUG
 	int LoadToolTip( LPCTSTR szFileName );
 #endif // _DEBUG
-	
+
 //sun: Added Wide and high resolution
 	void CheckResolution();
 

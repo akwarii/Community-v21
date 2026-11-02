@@ -25,7 +25,7 @@ enum
 	EVE_RECOMMEND,				//sun: 10, __S_RECOMMEND_EVE
 	EVE_GUILDCOMBAT1TO1,		//sun: 11, One-on-one guild war
 
-	EVE_ARENA, 
+	EVE_ARENA,
 
 	EVE_SECRETROOM,	// 12th Secret Room
 	EVE_RAINBOWRACE,

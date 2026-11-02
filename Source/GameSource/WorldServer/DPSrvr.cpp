@@ -138,7 +138,7 @@ CDPSrvr::CDPSrvr()
 	ON_MSG( PACKETTYPE_GETGOLDBACK, OnGetGoldBank );
 	ON_MSG( PACKETTYPE_MOVEBANKITEM, OnMoveBankItem );
 	ON_MSG( PACKETTYPE_CHANGEBANKPASS, OnChangeBankPass );
-	ON_MSG( PACKETTYPE_CONFIRMBANK, OnConfirmBank );	
+	ON_MSG( PACKETTYPE_CONFIRMBANK, OnConfirmBank );
 	ON_MSG( PACKETTYPE_PLAYERBEHAVIOR, OnPlayerBehavior );
 	ON_MSG( PACKETTYPE_PLAYERSETDESTOBJ, OnPlayerSetDestObj );
 	ON_MSG( PACKETTYPE_TRADE, OnTrade );
@@ -175,7 +175,7 @@ CDPSrvr::CDPSrvr()
 	ON_MSG( PACKETTYPE_SFX_HIT, OnSfxHit );
 	ON_MSG( PACKETTYPE_USESKILL, OnUseSkill );
 	ON_MSG( PACKETTYPE_SETTARGET, OnSetTarget );	// Check whether it needs to be sent to Core.
-	ON_MSG( PACKETTYPE_TELESKILL, OnTeleSkill );	
+	ON_MSG( PACKETTYPE_TELESKILL, OnTeleSkill );
 	ON_MSG( PACKETTYPE_SKILLTASKBAR, OnSkillTaskBar );
 	ON_MSG( PACKETTYPE_ADDAPPLETTASKBAR, OnAddAppletTaskBar );
 	ON_MSG( PACKETTYPE_REMOVEAPPLETTASKBAR, OnRemoveAppletTaskBar );
@@ -269,11 +269,11 @@ CDPSrvr::CDPSrvr()
 	ON_MSG( PACKETTYPE_CREATEMONSTER, OnCreateMonster );
 
 	ON_MSG( PACKETTYPE_IN_GUILDCOMBAT, OnGCApp );
-	ON_MSG( PACKETTYPE_OUT_GUILDCOMBAT, OnGCCancel );	
+	ON_MSG( PACKETTYPE_OUT_GUILDCOMBAT, OnGCCancel );
 	ON_MSG( PACKETTYPE_REQUEST_STATUS, OnGCRequestStatus );
 	ON_MSG( PACKETTYPE_SELECTPLAYER_GUILDCOMBAT, OnGCSelectPlayer );
 	ON_MSG( PACKETTYPE_SELECTMAP_GUILDCOMBAT, OnGCSelectMap );
-	ON_MSG( PACKETTYPE_JOIN_GUILDCOMBAT, OnGCJoin );	
+	ON_MSG( PACKETTYPE_JOIN_GUILDCOMBAT, OnGCJoin );
 	ON_MSG( PACKETTYPE_GETPENYAGUILD_GUILDCOMBAT, OnGCGetPenyaGuild );
 	ON_MSG( PACKETTYPE_GETPENYAPLAYER_GUILDCOMBAT, OnGCGetPenyaPlayer );
 
@@ -328,7 +328,7 @@ CDPSrvr::CDPSrvr()
 	ON_MSG( PACKETTYPE_GC1TO1_MEMBERLINEUPOPENWND, OnGC1to1MemberLineUpOpenWnd );
 	ON_MSG( PACKETTYPE_GC1TO1_MEMBERLINEUP, OnGC1to1MemberLineUp );
 	ON_MSG( PACKETTYPE_GC1TO1_TELEPORTTONPC, OnGC1to1TeleportToNPC );
-	ON_MSG( PACKETTYPE_GC1TO1_TELEPORTTOSTAGE, OnGC1to1TeleportToStage );	
+	ON_MSG( PACKETTYPE_GC1TO1_TELEPORTTOSTAGE, OnGC1to1TeleportToStage );
 
 	ON_MSG( PACKETTYPE_GUILDLOG_VIEW, OnQueryGuildBankLogList );
 	ON_MSG( PACKETTYPE_SEALCHAR_REQ, OnSealCharReq );
@@ -475,7 +475,7 @@ CDPSrvr::CDPSrvr()
 
 	ON_MSG( PACKETTYPE_COLOSSEUM_REGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM, OnColosseum_RegistAdditionalRealMonsterRateItem );	//CS Register item that raises the appearance probability of real monsters
 	ON_MSG( PACKETTYPE_COLOSSEUM_UNREGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM, OnColosseum_UnRegistAdditionalRealMonsterRateItem );	//CS Unregister item that raises the appearance probability of real monsters
-	ON_MSG( PACKETTYPE_COLOSSEUM_GET_RANKING_INFO, OnColosseum_RankingInfo );		
+	ON_MSG( PACKETTYPE_COLOSSEUM_GET_RANKING_INFO, OnColosseum_RankingInfo );
 
 	//////////////////////////////////////////////////////////////////////////
 	// item merge
@@ -563,11 +563,11 @@ CDPSrvr::CDPSrvr()
 #endif	// CARD_UPGRADE_SYSTEM
 #ifdef	KEYBOARD_SET
 	ON_MSG( PACKETTYPE_KEYBOARDMODESETTING,				OnKeyBoardModeSetting );
-#endif	// KEYBOARD_SET 
+#endif	// KEYBOARD_SET
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	ON_MSG( PACKETTYPE_ITEM_UPGRADE_SETGEM_REQ,				OnReqUpgradeItemSetGem );
 	ON_MSG( PACKETTYPE_ITEM_UPGRADE_REMOVEGEM_REQ,			OnReqUpgradeItemRemoveGem );
-#endif	
+#endif
 #ifdef COSTUME_UPGRADE_MIX
 	ON_MSG( PACKETTYPE_ITEM_UPGRADE_MIX_REQ,			OnReqUpgradeItemMix );
 #endif
@@ -603,10 +603,10 @@ void CDPSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID i
 	u_long uBufSize		= dwMsgSize - sizeof(DPID);
 
 	CAr ar( lpBuffer, uBufSize );
-	GETTYPE( ar )	
+	GETTYPE( ar )
 
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
-	if( pfn ) 
+	if( pfn )
 	{
 		( this->*( pfn ) )( ar, idFrom, *(UNALIGNED LPDPID)lpMsg, lpBuffer, uBufSize );
 	}
@@ -624,8 +624,8 @@ void CDPSrvr::OnRemoveConnection( DPID dpid )
 	// and allowed to register.
 	if( dpid == m_dpidCache )
 	{
-		g_xWSUserManager->RemoveAllUsers();		
-		m_dpidCache = DPID_UNKNOWN;	
+		g_xWSUserManager->RemoveAllUsers();
+		m_dpidCache = DPID_UNKNOWN;
 	}
 }
 
@@ -660,7 +660,7 @@ void CDPSrvr::OnAddUser( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long
 
 		// The socket number must be sent to the cache server. ( pUser->m_Snapshot.dpidUser is the socket number )
 		QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer ); // pUser->m_Snapshot.dpidUser holds the socket number.
-		QueryDestroyPlayer( dpidCache, dpidSocket, dpidUser, idPlayer );	
+		QueryDestroyPlayer( dpidCache, dpidSocket, dpidUser, idPlayer );
 		return;
 	}
 
@@ -703,7 +703,7 @@ void CDPSrvr::OnChat( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/,
 	strChat.Replace( "\\n", " " );
 
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		if( pUser->m_dwAuthorization >= AUTH_LOGCHATTING )		// If not a normal user, log it; log everything
 		{
@@ -761,9 +761,9 @@ void CDPSrvr::OnDoEquip( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 	int nPart;
 
 	ar >> dwItemObjID;
-	ar >> nPart;		
+	ar >> nPart;
 
-	if( nPart >= MAX_HUMAN_PARTS )	
+	if( nPart >= MAX_HUMAN_PARTS )
 		return;
 
 	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -801,7 +801,7 @@ void CDPSrvr::OnDoEquip( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 			if( fVal != pItemProp->fFlightSpeed )
 			{
 				pUser->AddDefinedText( TID_GAME_MODIFY_FLIGHT_SPEED );
-				return;	
+				return;
 			}
 		}
 	}
@@ -872,8 +872,8 @@ void CDPSrvr::OnAlignItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf
 void CDPSrvr::OnDropItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	// Added no-drop code due to the Europe item duplication issue
-	
-	
+
+
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) == FALSE ) {
 		return;
@@ -990,7 +990,7 @@ void CDPSrvr::OnScriptDialogReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 			if( pMover->GetNPCOwner() != NULL_ID && pMover->GetNPCOwner() != pUser->GetId() )
 			{
 				pUser->AddDefinedText( TID_GAME_CALLED_NPC_IS_NOT_MINE );
-				return;					
+				return;
 			}
 #endif //__ENCHANT_BARUNA16
 
@@ -1011,9 +1011,9 @@ void CDPSrvr::OnScriptDialogReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 			{
 				if( lstrlen( lpKey ) == 0 )
 					FLStrcpy( lpKey, _countof( lpKey ), _T( "#init" ) );
-				if( nGlobal3 == 0 )	
+				if( nGlobal3 == 0 )
 					nGlobal3 = (int)pMover->GetId();
-				if( nGlobal4 == 0 )	
+				if( nGlobal4 == 0 )
 					nGlobal4 = (int)pUser->GetId();
 
 				pMover->m_pNpcProperty->RunDialog( lpKey, NULL, nGlobal1, (int)pMover->GetId(), (int)pUser->GetId(), nGlobal2 );
@@ -1088,14 +1088,14 @@ void CDPSrvr::OnRevivalCurrentPos( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, 
 	}
 
 	FLItemElem* pItemElem = pUser->m_Inventory.GetAtByItemId( ITEM_INDEX( 25196, II_SYS_SYS_SCR_RESURRECTION_02 ) );
-	if( IsUsableItem( pItemElem ) == FALSE ) 
+	if( IsUsableItem( pItemElem ) == FALSE )
 	{
 		pItemElem = pUser->m_Inventory.GetAtByItemId( ITEM_INDEX( 10431, II_SYS_SYS_SCR_RESURRECTION ) );
 
-		if( IsUsableItem( pItemElem ) == FALSE ) 
+		if( IsUsableItem( pItemElem ) == FALSE )
 			return;
 	}
-		
+
 	pUser->Revival( true, true );
 
 	g_xWSUserManager->AddHdr( pUser, SNAPSHOTTYPE_REVIVAL_TO_CURRENT_POS );
@@ -1147,7 +1147,7 @@ void CDPSrvr::OnRevivalLodestar( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 		if( pUser->GetRevivalPos( pos ) == true ) {
 			pUser->REPLACE( g_uIdofMulti, pos.dwWorldID, pos.tPos, REPLACE_FORCE, pos.layer );
 		}
-	}		
+	}
 }
 
 void CDPSrvr::OnRevivalLodelight( CAr & /*ar*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
@@ -1199,7 +1199,7 @@ void CDPSrvr::OnCorrReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 
 void CDPSrvr::OnCreateGuildCloak( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	if( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) == FALSE )		
+	if( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) == FALSE )
 		return;
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );		// Which user did this come from?
@@ -1254,7 +1254,7 @@ void CDPSrvr::OnCreateGuildCloak( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, L
 			itemElem.m_nItemNum		= 1;
 			// Put the guild ID into the cloak. The client reads the custom cloak based on the number.
 			// For non-custom cloaks, this number is used to show the guild name.
-			itemElem.m_idGuild	= pGuild->m_idGuild;			
+			itemElem.m_idGuild	= pGuild->m_idGuild;
 
 
 			// a. Notify the requesting client that the guild bank Penya was spent.
@@ -1291,7 +1291,7 @@ void CDPSrvr::OnCreateGuildCloak( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, L
 			g_DPCoreClient.SendGuildMsgControl_Bank_Penya( pUser, 10000, 2, 1 ); 	// 2 is for clients of other world servers that need to be updated
 			UpdateGuildBank(pGuild, GUILD_CLOAK, 0, pUser->m_idPlayer, &itemElem, 10000, 1 ); // 0 means update the guild Penya. (actually everything is updated -_-)
 			pUser->AddDefinedText( TID_GAME_GUILDCREATECLOAK, "" );
-		} 
+		}
 		else
 		{
 			pUser->AddDefinedText( TID_GAME_GUILDNEEDGOLD, "" );		// No money in the guild bank!
@@ -1352,20 +1352,20 @@ void CDPSrvr::OnGetDestObj( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 //  void CDPSrvr::OnQueryGetPos( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 //  	OBJID objid;
 //  	ar >> objid;
-//  
-//  
-// 
+//
+//
+//
 //  void CDPSrvr::OnGetPos( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 //  	D3DXVECTOR3 vPos;
 //  	OBJID objid;
 //  	ar >> vPos >> fAngle >> objid;
-//  
-//  
-//  
+//
+//
+//
 //  			//			FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_GETPOS" ) );
-//  
-//  
-//  
+//
+//
+//
 
 void CDPSrvr::OnPartyRequest( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
@@ -1465,7 +1465,7 @@ void CDPSrvr::OnPartySkillUse( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /
 {
 	u_long uLeaderid;
 	int nSkill;
-	ar >> uLeaderid >> nSkill;	
+	ar >> uLeaderid >> nSkill;
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsInvalidObj( pUser ) )
@@ -1512,7 +1512,7 @@ void CDPSrvr::OnAddFriendReqest( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUser*/
 		CWorld* pWorldMember = pMember->GetWorld();
 		if( ( pWorldLeader && pWorldLeader->GetID() == WI_WORLD_GUILDWAR ) ||
 			( pWorldMember && pWorldMember->GetID() == WI_WORLD_GUILDWAR ) )
-		{			
+		{
 			pLeader->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_FRIENDADD) );
 			return;
 		}
@@ -1544,7 +1544,7 @@ void CDPSrvr::OnAddFriendNameReqest( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUs
 	ar.ReadString( szMemberName, _countof( szMemberName ) );
 
 	uMember	= CPlayerDataCenter::GetInstance()->GetPlayerId( szMemberName );
-	FLWSUser* pLeader	= g_xWSUserManager->GetUserByPlayerID( uLeaderid );	
+	FLWSUser* pLeader	= g_xWSUserManager->GetUserByPlayerID( uLeaderid );
 
 	if( IsValidObj( pLeader ) )
 	{
@@ -1769,7 +1769,7 @@ void CDPSrvr::OnGuildContribution( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 		return;
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) == FALSE ) 
+	if( IsValidObj( pUser ) == FALSE )
 		return;
 
 	if( pUser->IsDie() == TRUE )
@@ -1796,7 +1796,7 @@ void CDPSrvr::OnGuildContribution( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 				aLogItem.kLogItem.nQuantity = nGold;
 				OnLogItem( aLogItem );
 			}
-		} 
+		}
 		else
 		{
 			pUser->AddDefinedText( TID_GAME_GUILDNOTENGGOLD, "" );	// Not enough money in inventory
@@ -1818,8 +1818,8 @@ void CDPSrvr::OnGuildContribution( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 			if( pItemElem->m_nItemNum > 0 )
 			{
 				// Contribution differs according to item level.
-				nValue = (pItemElem->GetProp()->dwItemLV + 1) / 2;	
-				nValue *= pItemElem->m_nItemNum;					
+				nValue = (pItemElem->GetProp()->dwItemLV + 1) / 2;
+				nValue *= pItemElem->m_nItemNum;
 			}
 
 			if( nValue > 0 )
@@ -2057,7 +2057,7 @@ void CDPSrvr::OnDuelPartyYes( CAr & ar, DPID /*dpidCache*/, DPID /*dpidUser*/, L
 	u_long uidSrc, uidDst;
 	ar >> uidSrc >> uidDst;
 
-	FLWSUser* pSrc = g_xWSUserManager->GetUserByPlayerID( uidSrc );	
+	FLWSUser* pSrc = g_xWSUserManager->GetUserByPlayerID( uidSrc );
 	FLWSUser* pDst = g_xWSUserManager->GetUserByPlayerID( uidDst );
 	if( IsValidObj(pSrc) && IsValidObj(pDst) )
 	{
@@ -2430,7 +2430,7 @@ void CDPSrvr::OnOpenShopWnd( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 void CDPSrvr::OnCloseShopWnd( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		CMover* pMover = pUser->m_vtInfo.GetOther();
 		if( IsValidObj( pMover ) && pMover->IsNPC() )
@@ -2552,7 +2552,7 @@ void CDPSrvr::OnBuyItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 				pItemElem->SetSerialNumber( itemElem.GetSerialNumber() );
 				OnLogItem( aLogItem, pItemElem, nNum );		// why do not pass &itemElem as argument?
 				pItemElem->SetSerialNumber( 0 );
-				pUser->AddGold( -nGold );	
+				pUser->AddGold( -nGold );
 
 				if( nTax )
 					CTax::GetInstance()->AddTax( CTax::GetInstance()->GetContinent( pUser ), nTax, TAX_PURCHASE );
@@ -2626,7 +2626,7 @@ void CDPSrvr::OnBuyChipItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 			// 				FLItemElem* pTempElem;
 			//     // Output the text saying the inventory is full
-			// 					
+			//
 		}
 
 		// Delete chips equal to the purchase price
@@ -2772,37 +2772,37 @@ void CDPSrvr::OnSellItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 	pUser->Add_SellItemToNPC_Ack( toClient );
 
 
-// 
+//
 // 	ar >> dwItemObjID >> nNum;
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 // 		//nGold	= ( int )( nGold * FLGetGlobalSellFactor() );
-// 
-// 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
+//
+//
 // 		//		if( pItemElem->m_dwItemId == II_RID_RID_BOR_EVEINSHOVER || pItemElem->m_dwItemId == ITEM_INDEX( 5801, II_RID_RID_BOR_LADOLF ) )
 // 		//			return;
-// 
-// 
+//
+//
 // 		LogItemInfo aLogItem;
 // 		//aLogItem.Action = "S";
 // 		//aLogItem.SendName = pUser->GetName();
 // 		//aLogItem.RecvName = pUser->m_vtInfo.GetOther()->GetName();
-// 
-// 
-// 
-// 
+//
+//
+//
+//
 }
 
 // Tell whether to show the password change window or the password confirmation window
@@ -2844,7 +2844,7 @@ void CDPSrvr::OnOpenBankWnd( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 void CDPSrvr::OnOpenGuildBankWnd(CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	if( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) == FALSE )		
+	if( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) == FALSE )
 		return;
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -2871,7 +2871,7 @@ void CDPSrvr::OnOpenGuildBankWnd(CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 
 void CDPSrvr::OnCloseBankWnd( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );	
+	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
 	{
 		pUser->m_bBank = FALSE;
@@ -2883,12 +2883,12 @@ void CDPSrvr::OnDoUseSkillPoint( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 {
 	SKILL aJobSkill[ MAX_SKILL_JOB ] = {0, };
 
-	for( int i = 0; i < MAX_SKILL_JOB; i++ ) 
+	for( int i = 0; i < MAX_SKILL_JOB; i++ )
 	{
 		ar >> aJobSkill[i].dwSkill >> aJobSkill[i].dwLevel;
 	}
 
-	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );	
+	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
 	{
 		if( pUser->IsDie() == TRUE )
@@ -3048,7 +3048,7 @@ void CDPSrvr::OnDoUseSkillPoint( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 
 void CDPSrvr::OnCloseGuildBankWnd( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	if( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) == FALSE )		
+	if( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) == FALSE )
 		return;
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -3062,8 +3062,8 @@ void CDPSrvr::OnCloseGuildBankWnd( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, 
 void CDPSrvr::OnBankToBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	BYTE nFlag, nPutSlot, nSlot;
-	
-	
+
+
 
 	ar >> nFlag >> nPutSlot >> nSlot;
 
@@ -3134,7 +3134,7 @@ void CDPSrvr::OnBankToBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 				int nGold			= dwGold;
 				if( nGold < 0 )
 				{
-					return; 
+					return;
 				}
 
 				if( CanAdd( pUser->m_dwGoldBank[nSlot], nGold ) )
@@ -3159,7 +3159,7 @@ void CDPSrvr::OnBankToBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 					aLogItem.nSlot = nSlot;
 					aLogItem.nSlot1 = nPutSlot;
 					OnLogItem( aLogItem );
-				}	
+				}
 			}
 		}
 	}
@@ -3272,7 +3272,7 @@ void CDPSrvr::OnPutItemBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	if( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) == FALSE )		
+	if( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) == FALSE )
 		return;
 
 	DWORD dwItemObjID;
@@ -3282,7 +3282,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 	ar >> dwItemObjID >> nItemNum >> mode;
 
 
-	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );	
+	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
 	{
 		if( pUser->IsDie() == TRUE )
@@ -3297,7 +3297,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 		if( mode == 0 ) // Gold cannot be put into the guild bank.
 			return;
 
-		FLItemElem* pItemElem = pUser->m_Inventory.GetAtId( dwItemObjID );		
+		FLItemElem* pItemElem = pUser->m_Inventory.GetAtId( dwItemObjID );
 		if( IsUsableItem( pItemElem ) == FALSE )
 			return;
 
@@ -3337,7 +3337,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 		if( nItemNum < 1 )
 			nItemNum = 1;
 
-		//	GUILD_BANK_STR 'S1','000000','01' 
+		//	GUILD_BANK_STR 'S1','000000','01'
 		//  Load the entire GUILD BANK ex ) GUILD_BANK_STR 'S1',@im_idGuild,@iserverindex GUILD_BANK_STR 'S1','000000','01'
 		//  Save the GUILD BANK ex ) GUILD_BANK_STR 'U1',@im_idGuild,@iserverindex,@im_nGoldGuild,@im_apIndex,@im_dwObjIndex,@im_GuildBank GUILD_BANK_STR 'U1','000001','01',0,'$','$','$'
 
@@ -3407,55 +3407,55 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 }
 
 // void CDPSrvr::OnGetItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
-// 
-// 
+//
+//
 // 	ar >> dwItemObjID >> nItemNum >> mode;
-// 
-// 
-// 
+//
+//
+//
 // 			// DOWRD -> int
-// 
+//
 // 			//////////////////////////////////////////////////////////////////////////
 // 			//	BEGIN100708
 // 				FLERROR_LOG( PROGRAM_NAME, _T( "mode 0 Error m_idPlayer [%d], UserGold:[%d], AddGold:[%d]" ),
-// 
+//
 // 			//	END100708
 // 			//////////////////////////////////////////////////////////////////////////
-// 
-// 
-// 
-// 
+//
+//
+//
+//
 // 				//////////////////////////////////////////////////////////////////////////
 // 				//////////////////////////////////////////////////////////////////////////
 // #ifdef __LAYER_1015
 // #else	// __LAYER_1015
 // #endif	// __LAYER_1015
 // 				//////////////////////////////////////////////////////////////////////////
-// 
+//
 // 				LogItemInfo aLogItem;
 // 				//aLogItem.Action = "Y";
 // 				//aLogItem.SendName = "GUILDBANK";
 // 				//aLogItem.RecvName = pUser->GetName();
-// 
+//
 // 				//aLogItem.ItemName = "SEED";
-// 
+//
 // 				CGuildMember*	pMember;
 // 				FLWSUser*			pUsertmp;
-// 
+//
 //     //  Notify the Core server that all servers must be updated.
-// 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
+//
 //          // Cannot put it in because it is full. Message handling
-// 
+//
 // 				FLItemElem itemElem;
-// 
+//
 //        // If only part is taken
-// 
-// 
-// 
+//
+//
+//
 // 				//////////////////////////////////////////////////////////////////////////
 //        // Save
 // 				//////////////////////////////////////////////////////////////////////////
@@ -3463,20 +3463,20 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 // #else	// __LAYER_1015
 // #endif	// __LAYER_1015
 // 				//////////////////////////////////////////////////////////////////////////
-// 
+//
 // 				LogItemInfo aLogItem;
 // 				//aLogItem.Action = "Y";
 // 				//aLogItem.SendName = "GUILDBANK";
 // 				//aLogItem.RecvName = pUser->GetName();
-// 
-// 
-// 
+//
+//
+//
 //        // Notify the client that the item was added to the inventory.
 //        // Notify all clients except oneself.
 
 void CDPSrvr::OnGetItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	if( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) == FALSE )		
+	if( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) == FALSE )
 	{
 		return;
 	}
@@ -3487,7 +3487,7 @@ void CDPSrvr::OnGetItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 
 	ar >> dwItemObjID >> nItemNum >> byMode;
 
-	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );	
+	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) == FALSE )
 	{
 		return;
@@ -3623,10 +3623,10 @@ void CDPSrvr::OnGetItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 
 void CDPSrvr::OnGuildBankMoveItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/)
 {
-	if( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) == FALSE )		
+	if( g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) == FALSE )
 		return;
 
-	
+
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
@@ -3683,7 +3683,7 @@ void CDPSrvr::UpdateGuildBank(CGuild* p_GuildBank, int p_Mode, BYTE cbUpdate, u_
 			ar << pItemElem->m_dwItemId;
 			ar << pItemElem->GetAbilityOption();
 			ar << pItemElem->GetSerialNumber();
-		}		
+		}
 		ar << nItemCount;
 		ar << dwPenya;
 		SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );
@@ -3768,7 +3768,7 @@ void CDPSrvr::OnGetItemBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 			pUser->m_Inventory.Add( &itemElem );		// Put into inventory
 
 			pUser->AddGetItemBank( &itemElem );			// Send to user
-		}		
+		}
 	}
 }
 
@@ -3837,7 +3837,7 @@ void CDPSrvr::OnPutGoldBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 				FLERROR_LOG( PROGRAM_NAME, _T( "CanAddGold Fail. User:[%07d], BankGold:[%d], AddGold:[%d]" )
 					, pUser->m_idPlayer, pUser->m_dwGoldBank[nSlot], nGold );
 			}
-		}		
+		}
 	}
 }
 
@@ -3874,7 +3874,7 @@ void CDPSrvr::OnGetGoldBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 	const BYTE byProgramDataSlot	= GET_PLAYER_SLOT( pUser->m_nDBDataSlot );
 	if( byProgramDataSlot == nSlot || ( pUser->m_idPlayerBank[nSlot] != 0 && pUser->IsCommBank() ) )
-	{	
+	{
 		// DWORD -> int
 		int nBankGold	= pUser->m_dwGoldBank[nSlot];
 		if( nBankGold < 0 )
@@ -3907,8 +3907,8 @@ void CDPSrvr::OnGetGoldBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 		pUser->AddGold( nMoveGold, FALSE );						// Verified in CheckUserGold
 		pUser->m_dwGoldBank[nSlot] -= nMoveGold;				// Verified in if( safety_substitution( pUser->m_dwGoldBank[nSlot], nBankGold ) == false )
-		pUser->AddPutGoldBank( nSlot, pUser->GetGold(), pUser->m_dwGoldBank[nSlot] );		
-	}		
+		pUser->AddPutGoldBank( nSlot, pUser->GetGold(), pUser->m_dwGoldBank[nSlot] );
+	}
 }
 
 void CDPSrvr::OnMoveBankItem( CAr & /*ar*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE /*lpBuf*/, u_long /*uBufSize*/)
@@ -4024,15 +4024,15 @@ void CDPSrvr::OnSfxHit( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*
 	PSfxHit pSfxHit		= NULL;
 	CMover* pAttacker	= NULL;
 
-	ar >> idSfxHit >> nMagicPower >> dwSkill >> idAttacker >> nDmgCnt >> fDmgAngle >> fDmgPower;		
+	ar >> idSfxHit >> nMagicPower >> dwSkill >> idAttacker >> nDmgCnt >> fDmgAngle >> fDmgPower;
 
 	// If idAttacker is NULL_ID, use dpidUser as the attacker
 	if( idAttacker == NULL_ID )
-		pAttacker = g_xWSUserManager->GetUser( dpidCache, dpidUser );	
+		pAttacker = g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	else
 		pAttacker = prj.GetMover( idAttacker );
 
-	if( IsValidObj( pAttacker ) == FALSE ) 
+	if( IsValidObj( pAttacker ) == FALSE )
 		return;
 
 	if( pAttacker->IsDie() == TRUE )
@@ -4041,14 +4041,14 @@ void CDPSrvr::OnSfxHit( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*
 	}
 
 	pSfxHit	= pAttacker->m_sfxHitArray.GetSfxHit( idSfxHit );
-	if( pSfxHit == NULL ) 
+	if( pSfxHit == NULL )
 		return;
 
 	CMover* pTarget	= prj.GetMover( pSfxHit->objid );
 
 	/*
 	// Ë¬	// 06-10-23
-	if( dwSkill == SI_MAG_FIRE_HOTAIR )	
+	if( dwSkill == SI_MAG_FIRE_HOTAIR )
 	{
 	if( IsValidObj( pTarget ) && pTarget->IsLive() )
 	{
@@ -4081,7 +4081,7 @@ void CDPSrvr::OnSfxID( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/
 		int		nMaxDmgCnt;
 
 		ar >> idTarget >> idSfxHit >> dwType >> dwSkill >> nMaxDmgCnt;
-		pUser->m_sfxHitArray.Add( idSfxHit, idTarget, dwType, dwSkill, nMaxDmgCnt );		
+		pUser->m_sfxHitArray.Add( idSfxHit, idTarget, dwType, dwSkill, nMaxDmgCnt );
 	}
 }
 
@@ -4154,32 +4154,32 @@ void CDPSrvr::OnMeleeAttack( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	}
 */
 
-// 
-// 
+//
+//
 // 			//////////////////////////////////////////////////////////////////////////
 //     //  Attack distance check
 // 			//////////////////////////////////////////////////////////////////////////
-// 
-// 			
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 // // 			else
 // // 			{
 // // 				FLERROR_LOG( PROGRAM_NAME, _T( "pHandItemProp == NULL, pUserName [%s]" ), pUser->GetName() );
 // // 			}
-// 
+//
 // //				FLTRACE_LOG( PROGRAM_NAME, _T( "AttackSpeed [%d]" ), dwAttackSpeed );
-// 
+//
 // //			FLTRACE_LOG( PROGRAM_NAME, _T( "AttackSpeed Hack pUserName [%s], dwAttackSpeed[%d], dwAttackTick[%d]" ), pUser->GetName(), dwAttackSpeed, dwAttackTick );
-// 
-// 
-// 
+//
+//
+//
 }
 
 void CDPSrvr::OnMeleeAttack2( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
@@ -4200,7 +4200,7 @@ void CDPSrvr::OnMeleeAttack2( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 
 		CMover* pTargetObj	= prj.GetMover( objid );
 		if( IsValidObj( pTargetObj ) )
-		{			
+		{
 			if( pUser->IsDie() == TRUE || pTargetObj->IsDie() == TRUE || pUser->IsFly() == FALSE )
 			{
 				return;
@@ -4231,7 +4231,7 @@ void CDPSrvr::OnMagicAttack( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	{
 		CMover* pTargetObj	= prj.GetMover( objid );
 
-		if( IsValidObj( pTargetObj ) ) 
+		if( IsValidObj( pTargetObj ) )
 		{
 			if( pUser->IsDie() == TRUE || pTargetObj->IsDie() == TRUE )
 			{
@@ -4247,7 +4247,7 @@ void CDPSrvr::OnMagicAttack( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 }
 
 void CDPSrvr::OnRangeAttack( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
-{	
+{
 	DWORD dwAtkMsg		= 0;
 	OBJID objid			= 0;
 	DWORD dwItemID		= 0;
@@ -4263,7 +4263,7 @@ void CDPSrvr::OnRangeAttack( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	}
 
 	CMover* pTargetObj	= prj.GetMover( objid );
-	if( IsValidObj( pTargetObj ) == FALSE ) 
+	if( IsValidObj( pTargetObj ) == FALSE )
 	{
 		return;
 	}
@@ -4289,33 +4289,33 @@ void CDPSrvr::OnRangeAttack( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		pUser->m_pActMover->m_qMagicAtkMsg.AddTail( new MAGICATKMSG( dwAtkMsg, objid, 1, dwItemID, 0, idSfxHit ) );
 	}
 
-	
-// 
-// 
-// 
-// 
+
+//
+//
+//
+//
 // 			//////////////////////////////////////////////////////////////////////////
 //     //  Attack distance check
 // 			//////////////////////////////////////////////////////////////////////////
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
+//
+//
+//
+//
+//
+//
 // // 			else
 // // 			{
 // // 				FLTRACE_LOG( PROGRAM_NAME, _T( "pHandItemProp == NULL, pUserName [%s]" ), pUser->GetName() );
 // // 			}
-// 
-// 
+//
+//
 // //			FLTRACE_LOG( PROGRAM_NAME, _T( "AttackSpeed Hack pUserName [%s], dwAttackSpeed[%d], dwAttackTick[%d]" ), pUser->GetName(), dwAttackSpeed, dwAttackTick );
-// 
-// 
+//
+//
 }
 
 void CDPSrvr::OnTeleSkill( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
@@ -4415,8 +4415,8 @@ void CDPSrvr::OnSetTarget( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpB
 
 void CDPSrvr::OnSnapshot( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	
-	
+
+
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
 	{
@@ -4516,28 +4516,28 @@ void CDPSrvr::OnModifyMode( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 
 // GM summon command
 // void CDPSrvr::OnSummonPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
-// 
+//
 // 		u_long idOperator;
 // 		D3DXVECTOR3 vPos;
 // 		u_long uIdofMulti;
-// 
+//
 // 		ar >> idOperator;
 // 		ar >> dwWorldID;
 // 		ar >> vPos;
 // 		ar >> uIdofMulti;
-// 
+//
 // 		DPID dpid;
 // 		ar >> dpid;
 // #ifdef __LAYER_1015
 // 		ar >> nLayer;
 // #endif	// __LAYER_1015
-// 
-// 
+//
+//
 
 // void CDPSrvr::OnTeleportPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 // 	u_long idOperator;
-// 
-// 
+//
+//
 // 		ar >> idOperator;
 // 		DPID dpid;
 // 		ar >> dpid;
@@ -4557,7 +4557,7 @@ void CDPSrvr::OnChangeFace( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 	cost = CHANGE_FACE_COST;
 	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
-	{	
+	{
 		if(dwFaceNum == pUser->m_dwHeadMesh ) return;	// Fix hair change bug
 
 		if( pUser->IsDie() == TRUE )
@@ -4592,9 +4592,9 @@ void CDPSrvr::OnChangeFace( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 }
 
 void CDPSrvr::OnExpUp( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
-{	
+{
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		if( pUser->IsDie() == TRUE )
 		{
@@ -4629,14 +4629,14 @@ void	CDPSrvr::OnChangeJob( CAr & /*ar*/, DPID /*dpidCache*/, DPID /*dpidUser*/, 
 	if( TRUE == IsValidObj( ( CObj* )pUser ) )
 	{
 	if( bGamma )
-	{			
+	{
 	if( pUser->IsBaseJob() )	// First job change
 	{
 	if( pUser->GetLevel() != MAX_JOB_LEVEL )
 	{
 	pUser->AddDefinedText( TID_GAME_CHGJOBLEVEL15 ); // "You must be level 15 to change jobs"
 	return;
-	}			
+	}
 
 	if( pUser->AddChangeJob( nJob ) )
 	{
@@ -4671,7 +4671,7 @@ void	CDPSrvr::OnChangeJob( CAr & /*ar*/, DPID /*dpidCache*/, DPID /*dpidUser*/, 
 	else
 	{
 	FLItemElem* pItemElem = pUser->m_Inventory.GetAtByItemId( ITEM_INDEX( 10425, II_SYS_SYS_SCR_CHACLA ) );
-	if( IsUsableItem( pItemElem ) == FALSE || pUser->IsBaseJob() || pUser->GetJob() == nJob ) 
+	if( IsUsableItem( pItemElem ) == FALSE || pUser->IsBaseJob() || pUser->GetJob() == nJob )
 	{	// Return if the item is not in the inventory, the user is a Vagrant, or the job is unchanged
 	return;
 	}
@@ -4734,23 +4734,23 @@ void	CDPSrvr::OnLogItem( LogItemInfo & kLogItemInfo, FLItemElem* pItemElem, int 
 
 
 // 		//info.ItemName = pItemElem->GetProp()->szName;
-// 
-// 
+//
+//
 // 		// mirchang_100514 TransformVisPet_Log
 // 		// mirchang_100514 TransformVisPet_Log
-// 
+//
 // 		//////////////////////////////////////////////////////////////////////////
-// 
+//
 // 		//////////////////////////////////////////////////////////////////////////
-// 
-// 
+//
+//
 // 	//////////////////////////////////////////////////////////////////////////
 //   // mirchang_101011 Added Send, Recv PlayerID to LOG_ITEM_STR
-// 
+//
 // 	ar << info.idSendPlayer;
 // 	ar << info.idRecvPlayer;
 // 	//////////////////////////////////////////////////////////////////////////
-// 
+//
 // 	ar << info.WorldId;
 // 	ar << info.Gold;
 // 	ar << info.Gold2;
@@ -4770,7 +4770,7 @@ void	CDPSrvr::OnLogItem( LogItemInfo & kLogItemInfo, FLItemElem* pItemElem, int 
 // 		ar << info.adwItemId[i];
 // 	ar << info.nUMPiercedSize;
 // 		ar << info.adwUMItemId[i];
-// 
+//
 // 	ar << info.nPetKind;
 // 	ar << info.nPetLevel;
 // 	ar << info.dwPetExp;
@@ -4781,16 +4781,16 @@ void	CDPSrvr::OnLogItem( LogItemInfo & kLogItemInfo, FLItemElem* pItemElem, int 
 // 	ar << info.nPetAL_B;
 // 	ar << info.nPetAL_A;
 // 	ar << info.nPetAL_S;
-// 
+//
 // 	ar << info.dwCouplePlayerId;
 // 	ar << info.nLevelDown;
 // 	ar << info.wRandomOptionOriginId;
 // 	ar << info.nRandomOptionExtensionSize;
 // 	ar << info.wRandomOptionExtensionFlag;
-// 
+//
 // 		ar << info.awDstID[nIndex];
 // 		ar << info.ashAdjValue[nIndex];
-// 
+//
 }
 
 
@@ -4854,7 +4854,7 @@ void CDPSrvr::OnRepairItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 			if( pItemElem )
 			{
 				PT_ITEM_SPEC pItemProp	= pItemElem->GetProp();
-				if( pItemProp && pItemProp->dwItemKind2 >= IK2_WEAPON_HAND && pItemProp->dwItemKind2 <= IK2_ARMORETC && 
+				if( pItemProp && pItemProp->dwItemKind2 >= IK2_WEAPON_HAND && pItemProp->dwItemKind2 <= IK2_ARMORETC &&
 					pItemElem->m_nHitPoint < (int)( pItemProp->dwEndurance ) && pItemElem->m_nRepair < pItemProp->nMaxRepair )
 				{
 					int nRepair	= 100 - ( ( pItemElem->m_nHitPoint * 100 ) / pItemProp->dwEndurance );
@@ -4895,7 +4895,7 @@ void CDPSrvr::OnRepairItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 
 void CDPSrvr::OnSetHair( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	
+
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
@@ -5109,7 +5109,7 @@ void CDPSrvr::OnCreateSfxObj( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 			FLWSUser* pUsertmp	= (FLWSUser*)prj.GetUserByID( uIdPlayer );
 			if( IsValidObj( pUsertmp ) )
 				g_xWSUserManager->AddCreateSfxObj((CMover *)pUsertmp, dwSfxId, pUsertmp->GetPos().x, pUsertmp->GetPos().y, pUsertmp->GetPos().z, bFlag);
-		}		
+		}
 	}
 }
 
@@ -5132,7 +5132,7 @@ int GetEnchantPercent( DWORD dwID, int n )
 
 // void CDPSrvr::OnRemoveItemLevelDown( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize)
 // 	ar >> dwId;
-// 
+//
 
 void CDPSrvr::OnDoUseItemTarget( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/)
 {
@@ -5170,7 +5170,7 @@ void CDPSrvr::OnDoUseItemTarget( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		return;
 	}
 	BOOL	b	= FALSE;
-	switch( pMaterial->m_dwItemId ) 
+	switch( pMaterial->m_dwItemId )
 	{
 	case ITEM_INDEX( 26522, II_SYS_SYS_QUE_PETRESURRECTION02_S ):
 	case ITEM_INDEX( 26523, II_SYS_SYS_QUE_PETRESURRECTION02_A ):
@@ -5213,12 +5213,12 @@ void CDPSrvr::OnDoUseItemTarget( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		// 				TID_GAME_AWAKECANCEL_INFO, TID_GAME_AWAKECANCEL,
 		// 				"r", "::AwakeCancel" );
 		// 		case ITEM_INDEX( 26461, II_SYS_SYS_SCR_AWAKE ):
-		// 			b	= DoUseItemTarget_GenRandomOption( pUser, pTarget, CRandomOptionProperty::eAwakening, 
+		// 			b	= DoUseItemTarget_GenRandomOption( pUser, pTarget, CRandomOptionProperty::eAwakening,
 		// 				0, TID_GAME_INVALID_TARGET_ITEM, TID_GAME_AWAKE_OR_BLESSEDNESS01,
 		// 				"r", "::Awake" );
 		// 		case ITEM_INDEX( 26463, II_SYS_SYS_SCR_BLESSEDNESS ):
 		// 		case ITEM_INDEX( 26564, II_SYS_SYS_SCR_BLESSEDNESS02 ):
-		// 			b	= DoUseItemTarget_GenRandomOption( pUser, pTarget, CRandomOptionProperty::eBlessing, 
+		// 			b	= DoUseItemTarget_GenRandomOption( pUser, pTarget, CRandomOptionProperty::eBlessing,
 		// 				0, TID_GAME_USE_BLESSEDNESS_INFO, TID_GAME_BLESSEDNESS_INVALID_ITEM,
 		// 				"r", "::Blessedness" );
 		//     case ITEM_INDEX( 26614, II_SYS_SYS_SCR_EATPETAWAKE ):  // Eat Pet awakening
@@ -5226,7 +5226,7 @@ void CDPSrvr::OnDoUseItemTarget( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 		// 				TID_GAME_PETAWAKE_S00, TID_GAME_PETAWAKE_E00, TID_GAME_PETAWAKE_E00,
 		// 				"r", "EATPETAWAKE" );
 		//     case ITEM_INDEX( 20024, II_SYS_SYS_SCR_PETAWAKE ):  // System pet awakening
-		// 			b	= DoUseItemTarget_GenRandomOption( pUser, pTarget, CRandomOptionProperty::eSystemPet, 
+		// 			b	= DoUseItemTarget_GenRandomOption( pUser, pTarget, CRandomOptionProperty::eSystemPet,
 		// 				TID_GAME_PETAWAKE_S00, TID_GAME_PETAWAKE_E00, TID_GAME_PETAWAKE_E00,
 		// 				"r", "PETAWAKE" );
 		//     case ITEM_INDEX( 20025, II_SYS_SYS_SCR_PETAWAKECANCEL ):  // System pet awakening cancel
@@ -5246,7 +5246,7 @@ void CDPSrvr::OnDoUseItemTarget( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 
 		PutItemLog( pUser, "u", "OnDoUseItemTarget", pMaterial );
 
-		pUser->UpdateItem( (BYTE)( pMaterial->m_dwObjId ), UI_NUM, pMaterial->m_nItemNum - 1 );	
+		pUser->UpdateItem( (BYTE)( pMaterial->m_dwObjId ), UI_NUM, pMaterial->m_nItemNum - 1 );
 	}
 }
 
@@ -5341,7 +5341,7 @@ void CDPSrvr::OnEnchant( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 
 		// Must check whether it is in the inventory or equipped
 		FLItemElem* pItemElem0	= pUser->m_Inventory.GetAtId( dwItemId );
-		FLItemElem* pItemElem1	= pUser->m_Inventory.GetAtId( dwItemMaterialId );		
+		FLItemElem* pItemElem1	= pUser->m_Inventory.GetAtId( dwItemMaterialId );
 
 		if( IsUsableItem( pItemElem0 ) == FALSE || IsUsableItem( pItemElem1 ) == FALSE )
 		{
@@ -5349,7 +5349,7 @@ void CDPSrvr::OnEnchant( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 		}
 
 		CItemUpgrade::GetInstance()->OnEnchant( pUser, pItemElem0, pItemElem1 );
-	}	
+	}
 }
 
 void CDPSrvr::OnRemoveAttribute( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/)
@@ -5479,11 +5479,11 @@ void CDPSrvr::OnRandomScroll( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 		{
 			pUser->AddDefinedText( TID_GAME_EQUIPPUT , "" );
 			return;
-		}			
+		}
 
 		if( pItemElem1->GetProp()->dwItemKind3 != IK3_RANDOM_SCROLL )
 		{
-			return;					
+			return;
 		}
 
 		if( !(pItemElem0->GetProp()->dwItemKind1 == IK1_WEAPON || pItemElem0->GetProp()->dwItemKind2 == IK2_ARMOR || pItemElem0->GetProp()->dwItemKind2 == IK2_ARMORETC ) )
@@ -5546,11 +5546,11 @@ void CDPSrvr::OnRandomScroll( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), ")" );
 			OnLogItem( aLogItem, pItemElem1, pItemElem1->m_nItemNum );
 
-			pUser->RemoveItem( dwId2, 1 );		
+			pUser->RemoveItem( dwId2, 1 );
 
 			// Item socketing succeeded~
-			pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );			
-			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);			
+			pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
+			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 
 			DWORD dwStringNum = 0;
 			switch( nToolKind )
@@ -5598,9 +5598,9 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 		FLItemElem* pItemElem0	= pUser->m_Inventory.GetAtId( dwItemId0 );
 		FLItemElem* pItemElem1	= pUser->m_Inventory.GetAtId( dwItemId1 );
 
-		if( IsUsableItem( pItemElem0 ) == FALSE || 
-			IsUsableItem( pItemElem1 ) == FALSE || 
-			pItemElem0->GetProp()->nLog >=2 || 
+		if( IsUsableItem( pItemElem0 ) == FALSE ||
+			IsUsableItem( pItemElem1 ) == FALSE ||
+			pItemElem0->GetProp()->nLog >=2 ||
 			pItemElem1->GetProp()->nLog >=2 )
 		{
 			return;
@@ -5615,16 +5615,16 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 		// Smelting is impossible unless it is armor (suit only) or a weapon
 		if( !( ( pItemElem0->GetProp()->dwItemKind2 == IK2_WEAPON_MAGIC ||
 			pItemElem0->GetProp()->dwItemKind2 == IK2_WEAPON_DIRECT ) ||
-			( ( pItemElem0->GetProp()->dwItemKind2 == IK2_ARMOR || pItemElem0->GetProp()->dwItemKind2 == IK2_ARMORETC ) 
+			( ( pItemElem0->GetProp()->dwItemKind2 == IK2_ARMOR || pItemElem0->GetProp()->dwItemKind2 == IK2_ARMORETC )
 			&& pItemElem0->GetProp()->dwItemKind3 == IK3_SUIT )
-			) )		
+			) )
 		{
-			return;			
+			return;
 		}
 
 		if( pItemElem0->m_nResistSMItemId != 0 ) // Not possible if the item is already applied
 		{
-			return;	
+			return;
 		}
 
 		BOOL bResistDelete = FALSE;
@@ -5636,13 +5636,13 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 				pItemElem1->m_dwItemId == ITEM_INDEX( 10278, II_CHR_SYS_SCR_WATEILSTONE ) ||
 				pItemElem1->m_dwItemId == ITEM_INDEX( 10279, II_CHR_SYS_SCR_WINDYOSTONE ) ||
 				pItemElem1->m_dwItemId == ITEM_INDEX( 10280, II_CHR_SYS_SCR_LIGHTINESTONE ) ||
-				pItemElem1->m_dwItemId == ITEM_INDEX( 10281, II_CHR_SYS_SCR_EARTHYSTONE ) ) 
+				pItemElem1->m_dwItemId == ITEM_INDEX( 10281, II_CHR_SYS_SCR_EARTHYSTONE ) )
 
 			{
 				if( pItemElem0->GetProp()->dwItemKind2 == IK2_ARMOR ||
 					pItemElem0->GetProp()->dwItemKind2 == IK2_ARMORETC )
 				{
-					return;	
+					return;
 				}
 			}
 			else // Add elemental defense
@@ -5655,7 +5655,7 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 					if( pItemElem0->GetProp()->dwItemKind2 == IK2_WEAPON_MAGIC ||
 						pItemElem0->GetProp()->dwItemKind2 == IK2_WEAPON_DIRECT )
 					{
-						return;	
+						return;
 					}
 				}
 				else // Remove element
@@ -5663,7 +5663,7 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 					{
 						if( pItemElem0->m_byItemResist == SAI79::NO_PROP )
 						{
-							return;	
+							return;
 						}
 						pItemElem0->m_byItemResist = SAI79::NO_PROP;
 						pItemElem0->m_nResistAbilityOption = 0;
@@ -5671,12 +5671,12 @@ void CDPSrvr::OnCommercialElem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 					}
 					else
 					{
-						return;	
+						return;
 					}
 		}
-		else 
+		else
 		{
-			return;	
+			return;
 		}
 
 		// Success
@@ -5763,9 +5763,9 @@ void CDPSrvr::OnBuyingInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 	FLERROR_LOG( PROGRAM_NAME, _T( "[ HACK! PLAYER_ID(%07d), ITEM_ID(%d), QUANTITY(%d) ]" )
 		, uPlayerID, bi2.dwItemId, bi2.dwItemNum );
 
-	
-// 
-// 	
+
+//
+//
 // 		FLItemElem itemElem;
 // #ifdef __LAYER_1015
 // #else	// __LAYER_1015
@@ -5910,7 +5910,7 @@ void CDPSrvr::OnCloseChattingRoom( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, 
 				if( IsValidObj( pUsertmp ) && pUser->m_idPlayer != pUsertmp->m_idPlayer )
 				{
 					pUsertmp->AddChttingRoomState( pChatting->m_bState );
-				}						
+				}
 			}
 		}
 
@@ -5995,7 +5995,7 @@ void CDPSrvr::OnGameMasterWhisper( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
-	{	
+	{
 		FLSPrintf( szChat, _countof( szChat ), "%s -> %s", sPlayerFrom, lpString );
 		g_dpDBClient.SendLogGamemaChat( pUser, szChat );
 	}
@@ -6083,7 +6083,7 @@ void CDPSrvr::OnNWWantedName( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYT
 	}
 
 	LPCSTR lpszPlayer = "";
-	if( pUser->m_idMurderer )		
+	if( pUser->m_idMurderer )
 	{
 		lpszPlayer	= CPlayerDataCenter::GetInstance()->GetPlayerString( pUser->m_idMurderer );
 		if( lpszPlayer == NULL )
@@ -6128,7 +6128,7 @@ void CDPSrvr::OnNWWantedInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 			LPCTSTR		lpszWorld = "";
 
 			u_long idPlayer		= CPlayerDataCenter::GetInstance()->GetPlayerId( szPlayer );
-			FLWSUser* pTarget	= g_xWSUserManager->GetUserByPlayerID( idPlayer );	
+			FLWSUser* pTarget	= g_xWSUserManager->GetUserByPlayerID( idPlayer );
 			if( IsValidObj(pTarget) && pTarget->GetWorld() )
 			{
 				vPos      = pTarget->GetPos();
@@ -6140,7 +6140,7 @@ void CDPSrvr::OnNWWantedInfo( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 			}
 
 			pUser->AddWantedInfo( vPos, byOnline, dwWorldID, lpszWorld );
-		} 
+		}
 		else
 		{
 			pUser->AddDefinedText( TID_GAME_LACKMONEY, "" );	// Not enough money in inventory
@@ -6168,7 +6168,7 @@ void CDPSrvr::OnStateMode( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpB
 
 	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj(pUser) )
-	{	
+	{
 		if( pUser->IsDie() == TRUE )
 		{
 			return;
@@ -6195,7 +6195,7 @@ void CDPSrvr::OnChangeMode( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj(pUser) )
-	{	
+	{
 		switch( nFlag )
 		{
 		case 0:	// Auto PK ON
@@ -6236,7 +6236,7 @@ void CDPSrvr::OnQuerySetPlayerName( CAr & ar, DPID dpidCache, DPID dpidUser, LPB
 			return;
 
 		if( prj.IsInvalidName( lpszPlayer ) || prj.IsAllowedLetter( lpszPlayer ) == FALSE )
-			pUser->AddDiagText( prj.GetText( TID_DIAG_0020 ) ); 
+			pUser->AddDiagText( prj.GetText( TID_DIAG_0020 ) );
 		prj.Formalize( lpszPlayer, _countof( lpszPlayer ) );
 
 		if( pUser->m_bAllAction )
@@ -6276,7 +6276,7 @@ void CDPSrvr::OnQuerySetGuildName( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 		}
 
 		if( prj.IsInvalidName( lpszGuild ) || prj.IsAllowedLetter( lpszGuild ) == FALSE )
-			pUser->AddDiagText( prj.GetText( TID_DIAG_0020 ) ); 
+			pUser->AddDiagText( prj.GetText( TID_DIAG_0020 ) );
 
 		if( pUser->m_bAllAction )
 		{
@@ -6332,7 +6332,7 @@ void CDPSrvr::OnDoEscape( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*
 			if( !pUser->IsSMMode( SM_ESCAPE ) )
 				pUser->DoUseItemVirtual( ITEM_INDEX( 10435, II_CHR_SYS_SCR_ESCAPEBLINKWING ), FALSE );
 			else
-				pUser->AddDefinedText( TID_GAME_STILLNOTUSE );		
+				pUser->AddDefinedText( TID_GAME_STILLNOTUSE );
 		}
 	}
 }
@@ -6389,7 +6389,7 @@ void CDPSrvr::OnCheering( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 			CMover* pSrc = (CMover*)pUser ;
 			g_xWSUserManager->AddMoverBehavior( pSrc, TRUE );
 			//g_xWSUserManager->AddMoverBehavior( pSrc, pSrc->GetPos(), pSrc->m_pActMover->m_vDelta,
-			//	pSrc->GetAngle(), pSrc->m_pActMover->GetState(), pSrc->m_pActMover->GetStateFlag(), 
+			//	pSrc->GetAngle(), pSrc->m_pActMover->GetState(), pSrc->m_pActMover->GetStateFlag(),
 
 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 10445, II_CHEERUP ) ); // Cheer item
 			if( pItemProp )
@@ -6399,7 +6399,7 @@ void CDPSrvr::OnCheering( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBu
 		}
 		else
 		{
-			pUser->AddDefinedText( TID_CHEER_NO2, "" );	
+			pUser->AddDefinedText( TID_CHEER_NO2, "" );
 		}
 	}
 }
@@ -6472,7 +6472,7 @@ void CDPSrvr::OnOptionEnableRenderCostume( CAr & ar, DPID dpidCache, DPID dpidUs
 		ar >> bEnable;
 
 		DWORD dwMode = 0;
-		
+
 		switch(nCostumeIdx)
 		{
 			case 0:
@@ -6560,7 +6560,7 @@ void CDPSrvr::OnQueryPostMail( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /
 
 
 	const int nCommissionGold		= ( g_xFlyffConfig->GetMainLanguage() == LANG_KOR ) ? 100 : 500;
-	const int nTotGold				= nCommissionGold + nGold;				
+	const int nTotGold				= nCommissionGold + nGold;
 	if( nGold < 0 || nTotGold <= 0 )
 		return;
 
@@ -6876,7 +6876,7 @@ void CDPSrvr::OnQueryMailBox( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYT
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 
-	
+
 
 	if( IsValidObj( pUser ) )
 	{
@@ -7014,7 +7014,7 @@ void CDPSrvr::OnGCApp( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/
 		{
 			DWORD dwPenya;
 			ar >> dwPenya;
-			g_GuildCombatMng.GuildCombatRequest( pUser, dwPenya );	// 
+			g_GuildCombatMng.GuildCombatRequest( pUser, dwPenya );	//
 		}
 	}
 }
@@ -7072,7 +7072,7 @@ void CDPSrvr::OnGCSelectPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 		}
 
 		// Check whether it is time when characters can be selected
-		if( g_GuildCombatMng.m_nGCState != CGuildCombat::NOTENTER_COUNT_STATE ) 
+		if( g_GuildCombatMng.m_nGCState != CGuildCombat::NOTENTER_COUNT_STATE )
 		{
 			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_MAKEUP) ); //You cannot write the roster right now.
 			return;
@@ -7143,7 +7143,7 @@ void CDPSrvr::OnGCSelectPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 				if( 1 < nSize && pGuild->IsMaster( uidDefender ) )
 					bMastertoDefender = TRUE;
 
-				if( bMasterOrKinpin && bMastertoDefender == FALSE 
+				if( bMasterOrKinpin && bMastertoDefender == FALSE
 #ifndef _DEBUG
 					&& bDefender
 #endif // _DEBUG
@@ -7172,9 +7172,9 @@ void CDPSrvr::OnGCSelectPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 									}
 								}
 							}
-						}						
+						}
 					}
-					g_GuildCombatMng.SetDefender( pUser->m_idGuild, uidDefender );			
+					g_GuildCombatMng.SetDefender( pUser->m_idGuild, uidDefender );
 
 					FLERROR_LOG( PROGRAM_NAME, _T( "GuildCombat SelectPlayer GuildID=%d" ), pUser->m_idGuild );
 				}
@@ -7248,7 +7248,7 @@ void CDPSrvr::OnGCGetPenyaGuild( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 			return;
 		}
 
-		CGuild *pGuild = pUser->GetGuild();		
+		CGuild *pGuild = pUser->GetGuild();
 		if( pGuild && pGuild->IsMaster( pUser->m_idPlayer ) )
 		{
 			// Is there an application fee and reward?
@@ -7460,7 +7460,7 @@ void CDPSrvr::OnSummonFriend( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 					pUser->AddDefinedText( TID_GAME_RAINBOWRACE_NOTELEPORT );
 					return;
 				}
-				else if( pUser->GetWorld()->GetID() == WI_WORLD_QUIZ 
+				else if( pUser->GetWorld()->GetID() == WI_WORLD_QUIZ
 					|| pUsertmp->GetWorld()->GetID() == WI_WORLD_QUIZ )
 					pUser->AddDefinedText( TID_GAME_QUIZ_DO_NOT_USE );
 				else
@@ -7479,7 +7479,7 @@ void CDPSrvr::OnSummonFriend( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 			{
 				pUser->AddDefinedText( TID_ERROR_SUMMONFRIEND_NOUSER, "\"%s\"", lpszPlayer );
 			}
-		}	
+		}
 		else
 		{
 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 26201, II_SYS_SYS_SCR_FRIENDSUMMON_A ) );
@@ -7574,10 +7574,10 @@ void CDPSrvr::OnSummonFriendConfirm( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 					strtmp.Format( prj.GetText( TID_GAME_WORLD_NOTUSE ), pUsertmp->GetWorld()->m_szWorldName, pUser->GetWorld()->m_szWorldName );
 					pUsertmp->AddDefinedText( TID_GAME_STATE_NOTSUMMON, "\"%s\"", strtmp.GetString() );
 				}
-				else if( pUser->GetWorld()->GetID() == WI_WORLD_QUIZ 
+				else if( pUser->GetWorld()->GetID() == WI_WORLD_QUIZ
 					|| pUsertmp->GetWorld()->GetID() == WI_WORLD_QUIZ )
 					pUser->AddDefinedText( TID_GAME_QUIZ_DO_NOT_USE );
-				else 
+				else
 				{
 					g_dpDBClient.SendLogSMItemUse( "1", pUsertmp, pItemElem, pItemElem->GetProp(), pUser->GetName() );
 
@@ -7705,14 +7705,14 @@ void CDPSrvr::OnSummonParty( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 					pUser->AddDefinedText( TID_GAME_LIMITED_USE );
 				}
 			}
-		}	
+		}
 		else
 		{
 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ) );
 			if( pItemProp )
 				pUser->AddDefinedText( TID_ERROR_SUMMONPARTY_NOITEM, "\"%s\"", pItemProp->szName );
 		}
-	}	
+	}
 }
 
 void CDPSrvr::OnSummonPartyConfirm( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
@@ -7811,7 +7811,7 @@ void CDPSrvr::OnSummonPartyConfirm( CAr & ar, DPID dpidCache, DPID dpidUser, LPB
 				{
 					pUser->AddDefinedText( TID_GAME_RAINBOWRACE_NOTELEPORT );
 				}
-				else if( pLeader->GetWorld()->GetID() == WI_WORLD_QUIZ 
+				else if( pLeader->GetWorld()->GetID() == WI_WORLD_QUIZ
 					|| pUser->GetWorld()->GetID() == WI_WORLD_QUIZ )
 					pUser->AddDefinedText( TID_GAME_QUIZ_DO_NOT_USE );
 				else
@@ -7819,7 +7819,7 @@ void CDPSrvr::OnSummonPartyConfirm( CAr & ar, DPID dpidCache, DPID dpidUser, LPB
 					pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ) );
 					pUser->REPLACE( g_uIdofMulti, pLeader->GetWorld()->GetID(), pLeader->GetPos(), REPLACE_FORCE, pLeader->GetLayer() );
 					pUser->AddDefinedText( TID_GAME_SUMMON_SUCCESS1, "\"%s\"", pLeader->GetName() );
-					((FLWSUser*)pLeader)->AddDefinedText( TID_GAME_SUMMON_SUCCESS, "\"%s\"", pUser->GetName() );					
+					((FLWSUser*)pLeader)->AddDefinedText( TID_GAME_SUMMON_SUCCESS, "\"%s\"", pUser->GetName() );
 					PT_ITEM_SPEC pItemProptmp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ) );
 					if( pItemProptmp )
 						g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, pItemProptmp->dwSfxObj3 );
@@ -7932,7 +7932,7 @@ void CDPSrvr::OnTrade( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/
 	OBJID objidTrader;
 	ar >> objidTrader;
 
-	
+
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) == FALSE )
 	{
@@ -8015,7 +8015,7 @@ void CDPSrvr::OnConfirmTrade( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 	{
 		// You cannot trade in the arena.
 		if( pWorld && pWorld->GetID() == WI_WORLD_GUILDWAR )
-		{			
+		{
 			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_TRADE) ); //Nothing related to trading can be used in the guild war arena.
 			return;
 		}
@@ -8317,7 +8317,7 @@ void CDPSrvr::OnTradelastConfrim( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, L
 		switch( pTrader->m_vtInfo.TradeGetState() )
 		{
 		case TRADE_STEP_OK:
-			pUser->m_vtInfo.TradeSetState( TRADE_STEP_CONFIRM );	
+			pUser->m_vtInfo.TradeSetState( TRADE_STEP_CONFIRM );
 
 			pUser->AddTradelastConfirmOk( pUser->GetId() );					// Make it show that ok was pressed.
 			( (FLWSUser*)pTrader )->AddTradelastConfirmOk( pUser->GetId() );	// Make it show that ok was pressed.
@@ -8334,14 +8334,14 @@ void CDPSrvr::OnTradelastConfrim( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, L
 				TRADE_CONFIRM_TYPE type = pUser->m_vtInfo.TradeLastConfirm( ownerar, traderar, logar );
 				switch( type )
 				{
-				case TRADE_CONFIRM_ERROR:	
-					pUser->AddTradeCancel( NULL_ID, pUser->m_idPlayer );	
+				case TRADE_CONFIRM_ERROR:
+					pUser->AddTradeCancel( NULL_ID, pUser->m_idPlayer );
 					( (FLWSUser*)pTrader )->AddTradeCancel( NULL_ID, pUser->m_idPlayer );
 					break;
 				case TRADE_CONFIRM_OK:
 					SEND( logar, &g_dpDBClient, DPID_SERVERPLAYER );
 
-					pUser->AddTradeConsent( ownerar );	
+					pUser->AddTradeConsent( ownerar );
 					( (FLWSUser*)pTrader )->AddTradeConsent( traderar );
 
 					CWorld * pUserWorld = pUser->GetWorld();
@@ -8366,10 +8366,10 @@ void CDPSrvr::OnTradelastConfrim( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, L
 					}
 
 					break;
-				}					
+				}
 			}
-			break;	
-		} 
+			break;
+		}
 	}
 }
 
@@ -8403,7 +8403,7 @@ void CDPSrvr::OnTradeOk( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 		if( pUser->m_vtInfo.TradeGetState() == TRADE_STEP_ITEM )
 		{
-			pUser->m_vtInfo.TradeSetState( TRADE_STEP_OK ); 
+			pUser->m_vtInfo.TradeSetState( TRADE_STEP_OK );
 
 			if( pTrader->m_vtInfo.TradeGetState() == TRADE_STEP_OK )	// When the other party pressed ok first and the exchange is established
 			{
@@ -8425,7 +8425,7 @@ void CDPSrvr::OnPVendorOpen( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		return;
 
 	char szPVendor[MAX_VENDORNAME];	// Private shop name ( 48 )
-	ar.ReadString( szPVendor, _countof( szPVendor ) );	
+	ar.ReadString( szPVendor, _countof( szPVendor ) );
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
@@ -8449,7 +8449,7 @@ void CDPSrvr::OnPVendorOpen( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 
 		if( prj.IsInvalidName( szPVendor ) || prj.IsAllowedLetter( szPVendor, TRUE ) == FALSE )
-			pUser->AddDiagText( prj.GetText( TID_DIAG_0020 ) ); 
+			pUser->AddDiagText( prj.GetText( TID_DIAG_0020 ) );
 
 		if( !( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 30011, II_SYS_SYS_SCR_FONTEDIT ) ) ) )
 			ParsingEffect(szPVendor, _countof( szPVendor ), strlen(szPVendor) );
@@ -8463,7 +8463,7 @@ void CDPSrvr::OnPVendorOpen( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		// You cannot open a private shop in the arena.
 		CWorld* pWorld = pUser->GetWorld();
 		if( pWorld && pWorld->GetID() == WI_WORLD_GUILDWAR )
-		{			
+		{
 			pUser->AddText( prj.GetText(TID_GAME_GUILDCOMBAT_CANNOT_TRADE) ); //Nothing related to trading can be used in the guild war arena.
 			return;
 		}
@@ -8504,7 +8504,7 @@ void CDPSrvr::OnPVendorOpen( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 		if( pUser->m_vtInfo.IsVendorOpen() )
 		{
-			if( pUser->m_vtInfo.VendorIsVendor() )	
+			if( pUser->m_vtInfo.VendorIsVendor() )
 			{
 				g_ChattingMng.NewChattingRoom( pUser->m_idPlayer );
 				CChatting * pChatting	= g_ChattingMng.GetChttingRoom( pUser->m_idPlayer );
@@ -8532,14 +8532,14 @@ void CDPSrvr::OnPVendorClose( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 	if( IsValidObj( pUser ) )
 	{
 		ClosePVendor( pUser, objidVendor );
-	}	
+	}
 }
 
 BOOL CDPSrvr::ClosePVendor( FLWSUser* pUser, OBJID objidVendor )
 {
 	if( pUser->GetId() == objidVendor )
 	{
-		if( pUser->m_vtInfo.IsVendorOpen() == FALSE && 
+		if( pUser->m_vtInfo.IsVendorOpen() == FALSE &&
 			pUser->m_vtInfo.VendorIsVendor() == FALSE )
 		{
 			return FALSE;
@@ -8588,7 +8588,7 @@ BOOL CDPSrvr::ClosePVendor( FLWSUser* pUser, OBJID objidVendor )
 				{
 					FLWSUser* pUserBuf = (FLWSUser*)prj.GetUserByID( pChatting->m_idMember[i] );
 					if( IsValidObj( pUserBuf ) )		// Left the chat
-					{							
+					{
 						pUserBuf->AddRemoveChatting( pUser->m_idPlayer );
 					}
 				}
@@ -8608,7 +8608,7 @@ BOOL CDPSrvr::ClosePVendor( FLWSUser* pUser, OBJID objidVendor )
 				{
 					FLWSUser* pUserBuf = (FLWSUser*)prj.GetUserByID( pChatting->m_idMember[i] );
 					if( IsValidObj( pUserBuf ) )		// Left the chat
-					{							
+					{
 						pUserBuf->AddRemoveChatting( pUser->m_idPlayer );
 					}
 				}
@@ -8770,7 +8770,7 @@ void CDPSrvr::OnRegisterPVendorItem( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 
 	if( byNth >= MAX_VENDOR_REVISION )
 		return;
-	if( nCost < 1 )	
+	if( nCost < 1 )
 		nCost = 1;
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
@@ -8809,7 +8809,7 @@ void CDPSrvr::OnRegisterPVendorItem( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 		}
 
 		FLItemElem* pItemElem = (FLItemElem *)pUser->GetItemId( dwItemObjID );
-		if( IsUsableItem( pItemElem ) )		
+		if( IsUsableItem( pItemElem ) )
 		{
 			if( pItemElem->IsQuest() )
 				return;
@@ -8844,7 +8844,7 @@ void CDPSrvr::OnRegisterPVendorItem( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 
 			if( nNum > pItemElem->m_nItemNum )
 				nNum = pItemElem->m_nItemNum;
-			if( nNum < 1 )	
+			if( nNum < 1 )
 				nNum = 1;
 
 
@@ -8872,7 +8872,7 @@ void CDPSrvr::OnCreateAngel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	char str1[1024];
 	ar.ReadString( str1, _countof( str1 ) );
 
-	char * str2 = strstr(str1,"DD"); if  (str2==NULL) return;	
+	char * str2 = strstr(str1,"DD"); if  (str2==NULL) return;
 	*str2 = 0;	str2=str2+2;
 	char * split1 = strchr(str1,'D');	if (split1==NULL) return;
 	*split1 = 0; split1++;
@@ -8889,13 +8889,13 @@ void CDPSrvr::OnCreateAngel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	int id2  = 0;
 	int cnt2 = 0;
 	char * str3 = strstr(str2,"DD");
-	if (str3) 
-	{		
+	if (str3)
+	{
 		char * split2 = strchr(str2,'D');	if (split2==NULL) return;
 		*split2 = 0; split2++;
 		id2 =atoi(str2);
 		cnt2 = atoi(split2);
-		pItemElem2 = (FLItemElem*)pUser->GetItemId( id2 ); 
+		pItemElem2 = (FLItemElem*)pUser->GetItemId( id2 );
 		if(pItemElem2==NULL || !IsUsableItem( pItemElem2 ) ) 		return;
 		int dwid2 = pItemElem2->GetProp()->dwID;
 		if (dwid2 == ITEM_INDEX(2035,II_GEN_MAT_ORICHALCUM01)	|| (dwid2 == ITEM_INDEX(2082,II_GEN_MAT_ORICHALCUM01_1) ) )	nOrichalcum+= cnt2;
@@ -8906,28 +8906,28 @@ void CDPSrvr::OnCreateAngel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 ///////////////////////////////////////////////////////
 
 	// R/B/G/W
-	float greenAngelRate = (float) (nOrichalcum + nMoonstone);    
-	float blueAngelRate  = greenAngelRate * 2.0f;      
-	float whiteAngelRate = greenAngelRate * 0.1f;      
-	float redAngelRate   = 100.0f - ( whiteAngelRate + greenAngelRate + blueAngelRate );    
+	float greenAngelRate = (float) (nOrichalcum + nMoonstone);
+	float blueAngelRate  = greenAngelRate * 2.0f;
+	float whiteAngelRate = greenAngelRate * 0.1f;
+	float redAngelRate   = 100.0f - ( whiteAngelRate + greenAngelRate + blueAngelRate );
 	//  30035, II_SYS_SYS_QUE_ANGEL_RED
 	//  30036, II_SYS_SYS_QUE_ANGEL_BLUE
 	//  30037, II_SYS_SYS_QUE_ANGEL_GREEN
-	//  30038, II_SYS_SYS_QUE_ANGEL_WHITE 
+	//  30038, II_SYS_SYS_QUE_ANGEL_WHITE
 	static DWORD adwItemId[4]	= { 30035, 30036,  30037, 30038};
 	FLOAT fRate[4];
-	fRate[0]	= redAngelRate;                     
-	fRate[1]	= fRate[0] + blueAngelRate;           
-	fRate[2]	= fRate[1] + greenAngelRate;         
-	fRate[3]	= fRate[2] + whiteAngelRate;       
-	float rand = xRandom(1000) / 10.0f;       
+	fRate[0]	= redAngelRate;
+	fRate[1]	= fRate[0] + blueAngelRate;
+	fRate[2]	= fRate[1] + greenAngelRate;
+	fRate[3]	= fRate[2] + whiteAngelRate;
+	float rand = xRandom(1000) / 10.0f;
 	DWORD dwItemId	= 0;
 	for( int i = 0; i < 4; i++ )
 	{	if( rand <= fRate[i] )
 		{	dwItemId = adwItemId[i];
 			break;
 		}
-	}	
+	}
 
 	if( dwItemId <= 0 )
 		return;
@@ -8948,14 +8948,14 @@ void CDPSrvr::OnCreateAngel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
 	if( pItemElem1->GetExtra() > 0 )
 		pItemElem1->SetExtra(0);
-	OnLogItem( aLogItem, pItemElem1, cnt1 );	
+	OnLogItem( aLogItem, pItemElem1, cnt1 );
 	pUser->RemoveItem( pItemElem1->m_dwObjId, cnt1 );
 
 	if(pItemElem2)
 	{
 		if( pItemElem2->GetExtra() > 0 )
 			pItemElem2->SetExtra(0);
-		OnLogItem( aLogItem, pItemElem2, cnt2 );	
+		OnLogItem( aLogItem, pItemElem2, cnt2 );
 		pUser->RemoveItem( pItemElem2->m_dwObjId, cnt2 );
 	}
 
@@ -9008,7 +9008,7 @@ void CDPSrvr::OnAngleBuff( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /
 		switch( pItemProp->dwID )
 		{
 		case ITEM_INDEX( 30035, II_SYS_SYS_QUE_ANGEL_RED ):
-			itemElem.m_dwItemId	= ITEM_INDEX( 30039, II_SYS_SYS_QUE_ANGEL_RED100 );						
+			itemElem.m_dwItemId	= ITEM_INDEX( 30039, II_SYS_SYS_QUE_ANGEL_RED100 );
 			break;
 		case ITEM_INDEX( 30036, II_SYS_SYS_QUE_ANGEL_BLUE ):
 			itemElem.m_dwItemId	= ITEM_INDEX( 30040, II_SYS_SYS_QUE_ANGEL_BLUE100 );
@@ -9036,7 +9036,7 @@ void CDPSrvr::OnAngleBuff( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /
 
 			char szMessage[512] = {0,};
 			FLSPrintf( szMessage, _countof( szMessage ), prj.GetText( TID_EVE_REAPITEM ), itemElem.GetProp()->szName );
-			pUser->AddText( szMessage );			
+			pUser->AddText( szMessage );
 		}
 		else
 			pUser->AddDefinedText( TID_GAME_NOT_INVEN_ANGEL, "" );
@@ -9239,7 +9239,7 @@ void CDPSrvr::OnFiveSystemStart( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 
 	if( !( prj.m_MiniGame.ResultPenya_FiveSystem( pUser, nResult ) ) )
 		pUser->AddFiveSystemResult( CMiniGame::FIVESYSTEM_FAILED );
-}	
+}
 
 void CDPSrvr::OnFiveSystemDestroyWnd( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
@@ -9361,9 +9361,9 @@ void CDPSrvr::OnUltimateRemoveGem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 	{
 		//Output success message
 		pUser->AddDefinedText( TID_GAME_REMOVEGEM_SUCCESS, "" );
-		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );		
+		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
-			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);		
+			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 	}
 	else if(nResult == CUltimateWeapon::ULTIMATE_FAILED)
 	{
@@ -9371,7 +9371,7 @@ void CDPSrvr::OnUltimateRemoveGem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 		pUser->AddDefinedText( TID_GAME_REMOVEGEM_FAILED, "" );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
-			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);				
+			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 	}
 	pUser->AddUltimateWeapon( ULTIMATE_REMOVEGEM, nResult );
 }
@@ -9400,9 +9400,9 @@ void CDPSrvr::OnUltimateEnchantWeapon( CAr & ar, DPID dpidCache, DPID dpidUser, 
 	{
 		//Output success message
 		pUser->AddDefinedText( TID_UPGRADE_SUCCEEFUL, "" );
-		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );		
+		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
-			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);		
+			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 	}
 	else if(nResult == CUltimateWeapon::ULTIMATE_FAILED)
 	{
@@ -9410,29 +9410,29 @@ void CDPSrvr::OnUltimateEnchantWeapon( CAr & ar, DPID dpidCache, DPID dpidUser, 
 		pUser->AddDefinedText( TID_UPGRADE_FAIL, "" );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
-			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);				
+			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 	}
 	pUser->AddUltimateWeapon( ULTIMATE_ENCHANTWEAPON, nResult );
 }
 
 // void CDPSrvr::OnExchange( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
-// 
-// 
+//
+//
 // 	ar >> nMMIid;
 // 	ar >> nListNum;
-// 
+//
 // 	//////////////////////////////////////////////////////////////////////////
 // 	//	BEGIN100708
-// 
+//
 // 	//	END100708
 // 	//////////////////////////////////////////////////////////////////////////
-// 
+//
 
 void CDPSrvr::InviteParty( u_long uLeaderid, u_long uMemberid, BOOL bTroup )
 {
 	FLWSUser* pLeader	= g_xWSUserManager->GetUserByPlayerID( uLeaderid );
 	FLWSUser* pMember	= g_xWSUserManager->GetUserByPlayerID( uMemberid );
-	
+
 	if( IsValidObj( pLeader ) == FALSE )
 	{
 		return;
@@ -9488,15 +9488,15 @@ void CDPSrvr::InviteParty( u_long uLeaderid, u_long uMemberid, BOOL bTroup )
 
 
 
-// 
+//
 //    // You cannot form a party in the arena.
-// 
-// 
-// 
+//
+//
+//
 // 		//////////////////////////////////////////////////////////////////////////
 //    // Party invitation not allowed in event arena
 // 		//////////////////////////////////////////////////////////////////////////
-// 
+//
 }
 
 void CDPSrvr::InviteCompany( FLWSUser* pUser, OBJID objid )
@@ -9544,7 +9544,7 @@ void CDPSrvr::InviteCompany( FLWSUser* pUser, OBJID objid )
 						if( pUsertmp->IsAttackMode() )
 						{
 							pUser->AddDefinedText( TID_GAME_BATTLE_NOTGUILD, "" );
-						} 
+						}
 						else
 						{
 
@@ -9560,7 +9560,7 @@ void CDPSrvr::InviteCompany( FLWSUser* pUser, OBJID objid )
 				}
 			}
 		}
-	}	
+	}
 }
 
 BOOL CDPSrvr::IsInviteAbleGuild( FLWSUser* pUser )
@@ -9628,7 +9628,7 @@ CCommonCtrl* CreateExpBox( FLWSUser* /*pUser*/ )
 	//// Do not create an EXP box when using a Scroll of Blessing...
 
 	///*
-	//*/	
+	//*/
 
 
 
@@ -9839,7 +9839,7 @@ void CDPSrvr::OnMakePetFeed( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 
 void CDPSrvr::OnPetTamerMistake( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	
+
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
 	{
@@ -9893,7 +9893,7 @@ void CDPSrvr::OnPetTamerMistake( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 
 void CDPSrvr::OnPetTamerMiracle( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	
+
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
 	{
@@ -9924,7 +9924,7 @@ void CDPSrvr::OnPetTamerMiracle( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 
 					if( pUser->HasPet() )
 						pUser->RemovePet();
-					pUser->AddPet( pPet, PF_PET_GET_AVAIL );	// í»	// PF_PET_GET_AVAIL 
+					pUser->AddPet( pPet, PF_PET_GET_AVAIL );	// í»	// PF_PET_GET_AVAIL
 					g_xWSUserManager->AddPetLevelup( pUser, MAKELONG( (WORD)pPet->GetIndex(), (WORD)pPet->GetLevel() ) );	// öâ
 					pUser->UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_NUM, pItemElem->m_nItemNum - 1 );
 
@@ -10002,7 +10002,7 @@ void CDPSrvr::OnModifyStatus( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 
 		g_dpDBClient.SendLogLevelUp( pUser, 2 );
 	}
-}	
+}
 
 void CDPSrvr::OnLegendSkillStart( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
@@ -10027,7 +10027,7 @@ void CDPSrvr::OnLegendSkillStart( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 	}
 
 	for( int i = 0; i < MAX_SKILL_JOB; ++i )
-	{				
+	{
 		LPSKILL lpSkill = &(pUser->m_aJobSkill[i]);
 		if( lpSkill->dwSkill != NULL_ID )
 		{
@@ -10081,12 +10081,12 @@ void CDPSrvr::OnLegendSkillStart( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 
 	if( xRandom( 1000 ) > 766 )	// ???
 	{
-		for( int i = 0; i < MAX_SKILL_JOB; ++i ) 
-		{				
+		for( int i = 0; i < MAX_SKILL_JOB; ++i )
+		{
 			LPSKILL lpSkill = &(pUser->m_aJobSkill[i]);
 			if( lpSkill && lpSkill->dwSkill != NULL_ID )
 			{
-				SkillProp* pSkillProp    = prj.GetSkillProp( lpSkill->dwSkill );			
+				SkillProp* pSkillProp    = prj.GetSkillProp( lpSkill->dwSkill );
 				if( pSkillProp == NULL )
 					continue;
 				if( pSkillProp->dwSkillKind1 != JTYPE_HERO )
@@ -10260,7 +10260,7 @@ void CDPSrvr::OnGC1to1TeleportToStage( CAr & /*ar*/, DPID dpidCache, DPID dpidUs
 void CDPSrvr::OnQueryStartCollecting( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		if( pUser->IsDisguise() )
 		{
@@ -10277,7 +10277,7 @@ void CDPSrvr::OnQueryStartCollecting( CAr & /*ar*/, DPID dpidCache, DPID dpidUse
 void CDPSrvr::OnQueryStopCollecting( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 		pUser->StopCollecting();
 }
 
@@ -10285,7 +10285,7 @@ void CDPSrvr::OnQueryStopCollecting( CAr & /*ar*/, DPID dpidCache, DPID dpidUser
 void CDPSrvr::OnQueryGuildBankLogList( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		BYTE byListType;
 		ar >> byListType;
@@ -10307,7 +10307,7 @@ void CDPSrvr::OnQueryGuildBankLogList( CAr & ar, DPID dpidCache, DPID dpidUser, 
 void CDPSrvr::OnHonorListReq( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		pUser->AddHonorListAck();
 	}
@@ -10315,7 +10315,7 @@ void CDPSrvr::OnHonorListReq( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYT
 void CDPSrvr::OnHonorChangeReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		int nChange;
 		ar >> nChange;
@@ -10327,8 +10327,8 @@ void CDPSrvr::OnHonorChangeReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 			if( pUser->GetHonorTitle(nChange) >= nNeed )
 			{
 				pUser->m_nHonor = nChange;
-					
-	
+
+
 // Fame buff test
 //				//pDest->AddBuff( BUFF_ITEM, (WORD)( pItemProp->dwID ), 0, dwSkillTime, 0, BT_TICK, pSrc->GetId() );
 				g_xWSUserManager->AddHonorTitleChange( pUser, nChange );
@@ -10346,7 +10346,7 @@ void CDPSrvr::OnHonorChangeReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 void CDPSrvr::OnSealCharReq( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		CGuild *pGuild = pUser->GetGuild();
 		if( pGuild != NULL )
@@ -10425,7 +10425,7 @@ void CDPSrvr::OnSealCharConmReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 	ar >> objidSend;
 
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		CGuild *pGuild = pUser->GetGuild();
 		if( pGuild != NULL )
@@ -10535,7 +10535,7 @@ void CDPSrvr::OnSealCharConmReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 
 
 		PT_ITEM_SPEC pItemProp  = pItemElemtmp->GetProp();
-		g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemtmp, pItemProp );		
+		g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemtmp, pItemProp );
 		OBJID       dwTmpObjId = pItemElemtmp->m_dwObjId;
 		pUser->RemoveItem( dwTmpObjId, 1 );
 
@@ -10550,12 +10550,12 @@ void CDPSrvr::OnSealCharConmReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 void CDPSrvr::OnSealCharGetReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	DWORD dwData;
-	
+
 
 	ar >> dwData ;
 
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		DWORD dwId;
 		dwId = HIWORD( dwData );
@@ -10615,7 +10615,7 @@ void	CDPSrvr::OnMoveItemOnPocket( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 
 		int nExpiration = TRUE;
 
-		if ( nPocket1 >= 0 && nPocket2 < 0 ) 
+		if ( nPocket1 >= 0 && nPocket2 < 0 )
 			nExpiration = FALSE;
 
 		FLItemElem* pItem	= pUser->GetItemId2( nPocket1, dwItemObjID, nExpiration );	// The portable bag expiration check is done here as well.
@@ -10704,7 +10704,7 @@ void	CDPSrvr::OnMoveItemOnPocket( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 				if ( pItem2 == NULL )
 					pUser->CreateItem2( &item, nPocket2 );
 			}
-			
+
 			FLStrcpy( log.Action, _countof( log.Action ), "m" );
 			FLStrcpy( log.SendName, _countof( log.SendName ), pUser->GetName() );
 			FLStrcpy( log.RecvName, _countof( log.RecvName ), "OnMoveItemOnPocket-Create" );
@@ -10721,7 +10721,7 @@ void	CDPSrvr::OnMoveItemOnPocket( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 void	CDPSrvr::OnAvailPocket( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		int nPocket;
 		DWORD dwItemObjID;
@@ -10758,24 +10758,24 @@ void	CDPSrvr::OnAvailPocket( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 }
 
 // void	CDPSrvr::OnBlessednessCancel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
-// 
+//
 // 		ar >> nItem;
 // 				&& g_xRandomOptionProperty->GetRandomOptionSize( pItem->GetRandomOptItemId() ) > 0 )
 // 				// log
 // 				LogItemInfo	log;
 
 // void	CDPSrvr::OnAwakening( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
-// 
+//
 // 		//		if( pUser->GetGold() < nCost )
 // 		ar >> nItem;
-// 
+//
 // 			// log
 // 			LogItemInfo	log;
 
 void	CDPSrvr::OnNPCBuff( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		CHAR	m_szKey[64];
 		ar.ReadString(m_szKey, _countof( m_szKey ));
@@ -11146,7 +11146,7 @@ void	CDPSrvr::SendPutPenyaLog( FLWSUser* pUser, const TCHAR* pszAction, const TC
 	FLStrcpy( kLogItem.SendName, _countof( kLogItem.SendName ), pszSendName );
 	FLStrcpy( kLogItem.RecvName, _countof( kLogItem.RecvName ), pszRecvName );
 	FLSPrintf( kLogItem.kLogItem.szItemName, _countof( kLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
-	
+
 	kLogItem.WorldId		= pUser->GetWorld() ? pUser->GetWorld()->GetID() : WI_WORLD_NONE;
 	kLogItem.Gold			= pUser->GetGold() + nPenya;
 	kLogItem.Gold2			= pUser->GetGold();
@@ -11369,9 +11369,9 @@ void CDPSrvr::OnTutorialState( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, 
 
 // Pickup pet awakening cancel menu selection handler
 // void CDPSrvr::OnPickupPetAwakeningCancel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
-// 
+//
 // 	ar >> dwItem;
-// 
+//
 // 		TID_GAME_PICKUP_PET_AWAKENING_CANCEL_S001, TID_GAME_PICKUP_PET_AWAKENING_CANCEL_E001,
 // 		"k", "PPAC" ) )
 
@@ -11538,7 +11538,7 @@ void CDPSrvr::OnReqQuestNPCPos( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE,
 void CDPSrvr::OnPropose( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		char szPlayer[MAX_PLAYER]	= { 0,};
 		ar.ReadString( szPlayer, _countof( szPlayer ) );
@@ -11549,28 +11549,28 @@ void CDPSrvr::OnPropose( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long
 void CDPSrvr::OnRefuse( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 		CCoupleHelper::Instance()->OnRefuse( pUser );
 }
 
 void CDPSrvr::OnCouple( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 		CCoupleHelper::Instance()->OnCouple( pUser );
 }
 
 void CDPSrvr::OnDecouple( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 		CCoupleHelper::Instance()->OnDecouple( pUser );
 }
 
 void CDPSrvr::OnMapKey( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		char szFileName[33] = {0,}, szMapKey[33] = {0,};
 		ar.ReadString( szFileName, _countof( szFileName ) );
@@ -11687,7 +11687,7 @@ void CDPSrvr::OnGuildHouseGoOut( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LP
 void CDPSrvr::OnTeleporterReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 {
 	FLWSUser* pUser	=	g_xWSUserManager->GetUser( dpidCache, dpidUser );
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		CHAR	m_szKey[64];
 		int		nIndex;
@@ -12293,7 +12293,7 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 //	//	Error( "[ MISSING END CONDITION INFO (%u) ]", dwContributionID );
 //	//	return;
 //	//}
-//	
+//
 //
 //		pUser->AddCooperativeContributions_ContributeItem( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ITEM_ACK::INVALID_BEGIN_CONDITION
 //			, pContribution->m_dwID, req.dwItemID, 0 );
@@ -12307,7 +12307,7 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 // Actual donation
 //		pUser->AddCooperativeContributions_ContributeItem( T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ITEM_ACK::NOT_ENOUGH
 //			, pContribution->m_dwID, req.dwItemID, 0 );
-//	
+//
 //
 //void	CDPSrvr::OnCooperativeContributions_ContributeGoldReq( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 //
@@ -12335,7 +12335,7 @@ void	CDPSrvr::OnCooperativeContributions_ContributeReq( CAr & ar, DPID dpidCache
 //
 // Actual donation
 //
-//	
+//
 
 void CDPSrvr::OnCooperativeContributions_GetRanking( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
 {
@@ -12415,7 +12415,7 @@ void CDPSrvr::OnColosseum_Enter( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 	if( req.bGuild == TRUE )
 	{
 		if( pUser->GetGuild() != NULL )
-		{		
+		{
 			dwGuildID		= pUser->GetGuild()->GetGuildId();
 		}
 	}
@@ -12428,7 +12428,7 @@ void CDPSrvr::OnColosseum_Enter( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 
 	//const DWORD dwGuildID	= ( req.bGuild == TRUE ) ? pUser->GetGuild()
 	//
-	//const DWORD 
+	//const DWORD
 
 
 	//When an instance dungeon exists
@@ -12473,7 +12473,7 @@ void CDPSrvr::OnColosseum_Enter( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 	}
 
 	pUser->AddColosseum_Enter( T_PACKET_COLOSSEUM_ENTER_ACK::RST_SUCESS );
-	pUser->AddDefinedText( TID_COLOSSEUM_COLOENTER01 );	
+	pUser->AddDefinedText( TID_COLOSSEUM_COLOENTER01 );
 }
 
 
@@ -12569,7 +12569,7 @@ void CDPSrvr::OnColosseum_Retry( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE
 }
 
 void CDPSrvr::OnColosseum_ForceStart( CAr & /*ar*/, DPID dpidCache, DPID dpidUser, LPBYTE, u_long )
-{	
+{
 	FLWSUser* pUser = g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) == FALSE )
 		return;
@@ -12601,7 +12601,7 @@ void CDPSrvr::OnColosseum_ForceStart( CAr & /*ar*/, DPID dpidCache, DPID dpidUse
 	// If in AutoStart state
 	if( pInfo->m_pState == &pInfo->AutoStartState )
 	{
-		pInfo->SetState( & pInfo->StageWaitingState, pData->arrLevelProp[ pInfo->eDungeonLevel ].dwStartStage_WaitingTick );			// 
+		pInfo->SetState( & pInfo->StageWaitingState, pData->arrLevelProp[ pInfo->eDungeonLevel ].dwStartStage_WaitingTick );			//
 	}
 }
 
@@ -12631,7 +12631,7 @@ void CDPSrvr::OnColosseum_InviteAck( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 	////Must not be the party leader
 	if( pParty->IsLeader( pUser->m_idPlayer ) == TRUE )
 	{
-		pUser->AddDefinedText( TID_COLOSSEUM_NOTENTERMATCH01 );	
+		pUser->AddDefinedText( TID_COLOSSEUM_NOTENTERMATCH01 );
 		return;
 	}
 
@@ -12642,7 +12642,7 @@ void CDPSrvr::OnColosseum_InviteAck( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 	INDUN_INFO * pInfo			= CInstanceDungeonParty::GetInstance()->GetDungeonInfo( dwDungeonID, req.dwWorldID );
 	if( pInfo == NULL )
 	{
-		pUser->AddDefinedText( TID_COLOSSEUM_NOTENTERTIME01 );	
+		pUser->AddDefinedText( TID_COLOSSEUM_NOTENTERTIME01 );
 		return;
 	}
 
@@ -12655,7 +12655,7 @@ void CDPSrvr::OnColosseum_InviteAck( CAr & ar, DPID dpidCache, DPID dpidUser, LP
 	// Attempt to enter the dungeon
 	if( CInstanceDungeonHelper::GetInstance()->EnteranceDungeon( pUser, WI_WORLD_COLOSSEUM, dwGuildID, pInfo->eDungeonLevel  ) == TRUE ) //Must tell the argument whether it is a guild dungeon.
 	{
-		pUser->AddDefinedText( TID_COLOSSEUM_COLOENTER01 );	
+		pUser->AddDefinedText( TID_COLOSSEUM_COLOENTER01 );
 	}
 }
 
@@ -12704,14 +12704,14 @@ void CDPSrvr::OnColosseum_RankingInfo( CAr & /*ar*/, DPID dpidCache, DPID dpidUs
 	if( IsValidObj( pUser ) == FALSE )
 		return;
 
-	// Send DB 
+	// Send DB
 	T_W2DB_PACKET_COLOSSEUM_GET_RANKING_INFO query;
 	query.idPlayer			= pUser->m_idPlayer;
 	query.dwWorldID			= WI_WORLD_COLOSSEUM;
 
 	BEFORESENDDUAL( send, PACKETTYPE_COLOSSEUM_GET_RANKING_INFO, DPID_UNKNOWN, DPID_UNKNOWN );
 	send.Write( &query, sizeof( query ) );
-	SEND( send, &g_dpDBClient, DPID_SERVERPLAYER );	
+	SEND( send, &g_dpDBClient, DPID_SERVERPLAYER );
 
 
 	//#ifdef _DEBUG
@@ -12829,7 +12829,7 @@ void CDPSrvr::OnConsignmentSale_RegistReq( CAr & ar, DPID dpidCache, DPID dpidUs
 		return;
 	}
 
-	////1. 
+	////1.
 
 
 
@@ -12841,8 +12841,8 @@ void CDPSrvr::OnConsignmentSale_RegistReq( CAr & ar, DPID dpidCache, DPID dpidUs
 	FLPacketWDB_CheckRegistedCountReq kReqDB;
 	kReqDB.m_uPlayerID		= pUser->m_idPlayer;
 	kReqDB.m_dwItemObjID	= kReq.m_dwItemObjID;
-	kReqDB.m_nItemCost		= kReq.m_nItemCost;		
-	kReqDB.m_nItemCount		= kReq.m_nItemCount;	
+	kReqDB.m_nItemCost		= kReq.m_nItemCost;
+	kReqDB.m_nItemCount		= kReq.m_nItemCount;
 
 	g_dpDBClient.SendPacket( dpidCache, dpidUser, &kReqDB );
 
@@ -12971,22 +12971,22 @@ void CDPSrvr::OnConsignmentSale_SearchReq( CAr & ar, DPID dpidCache, DPID dpidUs
 	FLPacketWDB_SearchReq kReqDB;
 	kReqDB.m_uPlayerID		= pUser->m_idPlayer;
 
-	kReqDB.m_eOrderingOption	= kReq.m_eOrderingOption;	
-	kReqDB.m_bASC				= kReq.m_bASC;				
-	kReqDB.m_dwPage				= kReq.m_dwPage;				
-	kReqDB.m_arrGrade[ 0 ]		= kReq.m_arrGrade[ 0 ];		
-	kReqDB.m_arrGrade[ 1 ]		= kReq.m_arrGrade[ 1 ];		
-	kReqDB.m_arrGrade[ 2 ]		= kReq.m_arrGrade[ 2 ];		
-	kReqDB.m_arrGrade[ 3 ]		= kReq.m_arrGrade[ 3 ];		
+	kReqDB.m_eOrderingOption	= kReq.m_eOrderingOption;
+	kReqDB.m_bASC				= kReq.m_bASC;
+	kReqDB.m_dwPage				= kReq.m_dwPage;
+	kReqDB.m_arrGrade[ 0 ]		= kReq.m_arrGrade[ 0 ];
+	kReqDB.m_arrGrade[ 1 ]		= kReq.m_arrGrade[ 1 ];
+	kReqDB.m_arrGrade[ 2 ]		= kReq.m_arrGrade[ 2 ];
+	kReqDB.m_arrGrade[ 3 ]		= kReq.m_arrGrade[ 3 ];
 
-	kReqDB.m_nLimitLevelMin		= kReq.m_nLimitLevelMin;		
-	kReqDB.m_nLimitLevelMax		= kReq.m_nLimitLevelMax;	
+	kReqDB.m_nLimitLevelMin		= kReq.m_nLimitLevelMin;
+	kReqDB.m_nLimitLevelMax		= kReq.m_nLimitLevelMax;
 
 	kReqDB.m_nAbilityOptionMin	= kReq.m_nAbilityOptionMin;
 	kReqDB.m_nAbilityOptionMax	= kReq.m_nAbilityOptionMax;
 
-	kReqDB.m_dwItemType1		= kReq.m_dwItemType1;		
-	kReqDB.m_dwItemType2		= kReq.m_dwItemType2;		
+	kReqDB.m_dwItemType1		= kReq.m_dwItemType1;
+	kReqDB.m_dwItemType2		= kReq.m_dwItemType2;
 
 	FLStrcpy( kReqDB.m_szSearchName, _countof( kReqDB.m_szSearchName ), kReq.m_szSearchName );
 	kReqDB.m_bSearchBySameName	= kReq.m_bSearchBySameName;

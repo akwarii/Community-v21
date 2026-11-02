@@ -255,4 +255,3 @@ int		FLUseEffectItem::GetLimitCountUseMax( PT_ITEM_SPEC pItemProp )
 
 	return nLimitCount;
 }
-

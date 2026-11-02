@@ -233,4 +233,3 @@ public   :                                                          \
 #endif      // __cplusplus
 
 #endif      // _MEMDUMPERVALIDATOR_H
-

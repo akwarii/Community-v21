@@ -48,10 +48,10 @@ void CDbManager::BackSystem( void )
 	BOOL bComplete = TRUE;
 	HANDLE hHandle	= m_hCloseWorker;
 
-	
-	
+
+
 	int nRemoveRespawn[ 1024 ];
-	
+
 	char chBackEndSystemTime[15];
 	char chBackEndSystemChatTime[15];
 	int	nChatCount;
@@ -74,25 +74,25 @@ void CDbManager::BackSystem( void )
 		{
 			nCount = 0;
 			FLStrcpy( chBackEndSystemTime, _countof( chBackEndSystemTime ), prj.m_chBackEndSystemTime );
-			
+
 			GetGemeSettingtime( pQuery, 1 );
 			if( GetBaseGameSetting( pQuery, chBackEndSystemTime ) )
 			{
 				CDPTrans::GetInstance()->SendBaseGameSetting( FALSE, DPID_ALLPLAYERS );
 			}
-			
+
 			prj.m_nAddMonsterRespawnSize = 0;
 			prj.m_nAddMonsterPropSize = 0;
 			prj.m_nRemoveMonsterPropSize = 0;
 			nRemoveMonsterRespawnSize = 0;
-			
-			
+
+
 			GetMonsterRespawnSetting( pQuery, nRemoveMonsterRespawnSize, nRemoveRespawn, chBackEndSystemTime );
 			if( 0 < prj.m_nAddMonsterRespawnSize || 0 < nRemoveMonsterRespawnSize )
 			{
 				CDPTrans::GetInstance()->SendMonsterRespawnSetting( nRemoveMonsterRespawnSize, nRemoveRespawn, DPID_ALLPLAYERS );
 			}
-			
+
 			GetMonsterPropSetting( pQuery, chBackEndSystemTime );
 			if( 0 < prj.m_nAddMonsterPropSize || 0 < prj.m_nRemoveMonsterPropSize )
 			{
@@ -103,7 +103,7 @@ void CDbManager::BackSystem( void )
 		bComplete = TRUE;
 
 		FLTRACE_LOG( PROGRAM_NAME, _T( "Worker BackSystem" ) );
-	}	
+	}
 	SAFE_DELETE( pQuery );
 }
 
@@ -116,8 +116,8 @@ void CDbManager::GetGemeSettingtime( CQuery* pQuery, int nChat )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return;
-	}	
-	
+	}
+
 	if( pQuery->Fetch() )
 	{
 		if( nChat == 0 )
@@ -132,24 +132,24 @@ void CDbManager::GetGemeSettingtime( CQuery* pQuery, int nChat )
 		else
 		{
 			pQuery->GetStr( "curr_time", prj.m_chBackEndSystemTime, _countof( prj.m_chBackEndSystemTime ) );
-			FLStrcpy( prj.m_chBackEndSystemChatTime, _countof( prj.m_chBackEndSystemChatTime ), prj.m_chBackEndSystemTime );			
+			FLStrcpy( prj.m_chBackEndSystemChatTime, _countof( prj.m_chBackEndSystemChatTime ), prj.m_chBackEndSystemTime );
 		}
-		
-	}		
+
+	}
 }
 
 BOOL CDbManager::GetGMChat( CQuery* pQuery, char * lpstrTime, int& nChatCount )
 {
 	char szQuery[1024];
 	BOOL bResult = FALSE;
-	
+
 	FLSPrintf( szQuery, _countof( szQuery ), "GAME_BACKSYSTEM_STR 'S4','%02d','%s'", g_appInfo.dwSys, lpstrTime );
 	if( FALSE == pQuery->Exec( szQuery ) )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return bResult;
-	}	
-	
+	}
+
 	while( pQuery->Fetch() )
 	{
 		if( nChatCount < 10 )
@@ -162,23 +162,23 @@ BOOL CDbManager::GetGMChat( CQuery* pQuery, char * lpstrTime, int& nChatCount )
 			break;
 		}
 		bResult = TRUE;
-	}		
-	
+	}
+
 	return bResult;
 }
 
 BOOL CDbManager::GetBaseGameSetting( CQuery* pQuery, char * lpstrTime )
 {
 	char szQuery[1024];
-	
+
 	FLSPrintf( szQuery, _countof( szQuery ), "GAME_BACKSYSTEM_STR 'S1','%02d','%s'", g_appInfo.dwSys, lpstrTime );
-	
+
 	if( FALSE == pQuery->Exec( szQuery ) )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return FALSE;
-	}	
-	BOOL bResult = FALSE;	
+	}
+	BOOL bResult = FALSE;
 	int nBufValue = 0;
 	char chBufName[128];
 	int nResult;
@@ -334,7 +334,7 @@ void CDbManager::GetMonsterRespawnSetting( CQuery* pQuery, int& nRemoveMaxRespaw
 			MonsterRespawn.nAggressive = pQuery->GetInt( "Aggressive" );
 			MonsterRespawn.nRange = pQuery->GetInt( "Range" );
 			MonsterRespawn.nTime = pQuery->GetInt( "dwTime" );
-				
+
 			AddMonsterRespawn( MonsterRespawn );
 		}
 		else		// Delete
@@ -345,16 +345,16 @@ void CDbManager::GetMonsterRespawnSetting( CQuery* pQuery, int& nRemoveMaxRespaw
 			}
 		}
 	}
-	
+
 	FLTRACE_LOG( PROGRAM_NAME, _T( "%d MONSTER_RESPAWN" ), prj.m_nMonsterRespawnSize );
 }
 
 void CDbManager::GetMonsterPropSetting( CQuery* pQuery, char* lpstrTime )
 {
 	char szQuery[1024];
-	
+
 	FLSPrintf( szQuery, _countof( szQuery ), "GAME_BACKSYSTEM_STR 'S3','%02d','%s'", g_appInfo.dwSys, lpstrTime );
-	
+
 	if( FALSE == pQuery->Exec( szQuery ) )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
@@ -386,7 +386,7 @@ void CDbManager::GetMonsterPropSetting( CQuery* pQuery, char* lpstrTime )
 			}
 		}
 	}
-	
+
 	FLTRACE_LOG( PROGRAM_NAME, _T( "%d MONSTER_PROP" ), prj.m_nMonsterPropSize );
 
 	return;
@@ -429,7 +429,7 @@ BOOL CDbManager::RemoveMonsterRespawn( int nIndex, int &nMaxRemove, int aRemoveR
 			break;
 		}
 	}
-	
+
 	if( bFind )
 	{
 		for( DWORD i = nRemoveBuf ; i < prj.m_nMonsterRespawnSize - 1 ; ++i )
@@ -455,7 +455,7 @@ BOOL CDbManager::AddMonsterProp( MONSTER_PROP BufMonsterProp )
 		prj.m_aMonsterProp[ prj.m_nMonsterPropSize ].nItemDrop = BufMonsterProp.nItemDrop;
 		prj.m_aMonsterProp[ prj.m_nMonsterPropSize ].nPenya = BufMonsterProp.nPenya;
 		prj.m_aAddProp[ prj.m_nAddMonsterPropSize ] = prj.m_aMonsterProp[ prj.m_nMonsterPropSize ];
-		
+
 		++prj.m_nMonsterPropSize;
 		++prj.m_nAddMonsterPropSize;
 		FLTRACE_LOG( PROGRAM_NAME, _T( "Add MONSTER_PROP : MAX(%d), MonName(%s)" ), prj.m_nMonsterPropSize,  prj.m_aMonsterProp[ prj.m_nMonsterPropSize - 1].szMonsterName);
@@ -463,7 +463,7 @@ BOOL CDbManager::AddMonsterProp( MONSTER_PROP BufMonsterProp )
 	}
 	else
 		FLERROR_LOG( PROGRAM_NAME, _T( "AddMonsterProp Overflow Error" ) );
-	
+
 	return FALSE;
 }
 
@@ -480,7 +480,7 @@ BOOL CDbManager::RemoveMonsterProp( MONSTER_PROP BufMonsterProp )
 			break;
 		}
 	}
-	
+
 	if( bFind )
 	{
 		for( DWORD i = nRemoveBuf ; i < prj.m_nMonsterPropSize - 1 ; ++i )

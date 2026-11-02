@@ -10,12 +10,12 @@ public:
 	static	FLFlyffConfig*		GetInstance();
 
 	bool LoadFlyffConfig( const TCHAR* pFileName );
-	
+
 	int GetMainLanguage() const {	return m_language;	}
 	WORD GetCodePage() const {	return m_code_page;	}
 	bool Is2ndPWDMode() const {	return m_use_bank_password_at_login;	}
 	u_short GetCachePort() const {	return m_port_cache_server;	}
-	
+
 	// Is this an FWC server.. FWC servers have no penalty for password entry errors.
 	bool			IsFWCCertifierIP() const;
 
@@ -34,7 +34,7 @@ public:
  	const TCHAR*	GetCertifierAddr() const							{	return m_certifier_ip.c_str();	}
 	const TCHAR*	GetNProtectConfigFileName() const					{	return m_nprotect_config_file_name.c_str();	}
 	bool			IsConnectedMainServer() const						{	return m_main_server_certifier_ip == m_certifier_ip;	}
-	
+
 	// When logging in to a specific country's website, the password may not be encrypted.
 	void			DeactivatePasswordEncryption( const TCHAR* argument );
 	// Changed if there is ip information in neuz.ini.
@@ -76,4 +76,4 @@ private:
 	/************************************************************************/
 };
 
-#define		g_xFlyffConfig		FLFlyffConfig::GetInstance()	
+#define		g_xFlyffConfig		FLFlyffConfig::GetInstance()

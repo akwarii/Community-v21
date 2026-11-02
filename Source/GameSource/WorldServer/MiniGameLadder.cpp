@@ -21,16 +21,16 @@ BOOL CMiniGameLadder::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePacke
 	}
 
 	BOOL bReturn = FALSE;
-	
+
 	__MINIGAME_PACKET MP( pMiniGamePacket->wNowGame );
 	if( pMiniGamePacket->nState == MP_OPENWND )
 	{
 		MP.nState = MP_OPENWND;
 		SendPacket( pUser, MP );
 		return bReturn;
-	}	
+	}
 
-	
+
 	if( xRandom( 10 ) == 0 ) // Succeeds with a 1/10 chance.
 	{
 		MP.nState = MP_FINISH;
@@ -42,4 +42,3 @@ BOOL CMiniGameLadder::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePacke
 	SendPacket( pUser, MP );
 	return bReturn;
 }
-

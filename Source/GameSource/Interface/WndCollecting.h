@@ -1,14 +1,14 @@
 #ifndef __COLLECTINGWND__H
 #define __COLLECTINGWND__H
 
-class CCollectingWnd : public CWndNeuz 
-{ 
-public: 
-	CCollectingWnd(); 
-	~CCollectingWnd(); 
+class CCollectingWnd : public CWndNeuz
+{
+public:
+	CCollectingWnd();
+	~CCollectingWnd();
 
 	bool		m_bIsCollecting;
-	
+
 	CModelObject	*m_pModel; // Collector model
 	int				m_nDisplay;
 	FLItemElem		*m_pElem;
@@ -32,15 +32,15 @@ public:
 	virtual HRESULT RestoreDeviceObjects();
 	virtual HRESULT InvalidateDeviceObjects();
 	virtual HRESULT DeleteDeviceObjects();
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
 	virtual void OnDestroy();
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual BOOL OnEraseBkgnd(C2DRender* p2DRender);
 	virtual void OnMouseWndSurface( CPoint point );
 	void	Update();
@@ -49,6 +49,6 @@ public:
 
 	void	AddSfx();
 	void	DeleteSfx();
-	
-}; 
+
+};
 #endif

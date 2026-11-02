@@ -14,13 +14,13 @@ class CPatrolPath
 {
 	std::map< DWORD, std::vector<_VECINFO> > m_mapPatrolPath;
 	std::map< DWORD, BOOL	 > m_bReturn;
-	
+
 public:
 	CPatrolPath();
 	~CPatrolPath();
-	
+
 	static	CPatrolPath*				GetInstance( void );
-	
+
 	BOOL			LoadPatrol			( LPCTSTR szFileName );
 	void			AddPatrolIndex		( DWORD dwIndex );
 	BOOL			IsFirstPath			( DWORD dwIndex );

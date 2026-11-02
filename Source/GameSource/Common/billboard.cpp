@@ -7,13 +7,13 @@
 
 struct BILLBOARDVERTEX
 {
-	D3DXVECTOR3 p; 
+	D3DXVECTOR3 p;
 	//D3DXVECTOR3 n;
 	DWORD   color;
 	FLOAT u, v;
 };
-//#define D3DFVF_BILLBOARDVERTEX (D3DFVF_XYZ|D3DFVF_NORMAL|D3DFVF_DIFFUSE|D3DFVF_TEX1) 
-#define D3DFVF_BILLBOARDVERTEX (D3DFVF_XYZ|D3DFVF_DIFFUSE|D3DFVF_TEX1) 
+//#define D3DFVF_BILLBOARDVERTEX (D3DFVF_XYZ|D3DFVF_NORMAL|D3DFVF_DIFFUSE|D3DFVF_TEX1)
+#define D3DFVF_BILLBOARDVERTEX (D3DFVF_XYZ|D3DFVF_DIFFUSE|D3DFVF_TEX1)
 
 CBillboard::CBillboard()
 {
@@ -32,7 +32,7 @@ HRESULT CBillboard::RestoreDeviceObjects()
 {
 	HRESULT hr;
 #ifdef	__WORLDSERVER
-	if( m_pd3dDevice == NULL )	
+	if( m_pd3dDevice == NULL )
 		return S_OK;
 #endif
 	if( m_pVertexBuffer )
@@ -42,7 +42,7 @@ HRESULT CBillboard::RestoreDeviceObjects()
 	if( m_pBillboard->bAnimation )
 	{
 		hr = m_pd3dDevice->CreateVertexBuffer
-			(	
+			(
 				m_nVertexNum * sizeof(BILLBOARDVERTEX),
 				D3DUSAGE_WRITEONLY|D3DUSAGE_DYNAMIC, D3DFVF_BILLBOARDVERTEX,
 				D3DPOOL_SYSTEMMEM, &m_pVertexBuffer, NULL );
@@ -50,7 +50,7 @@ HRESULT CBillboard::RestoreDeviceObjects()
 	else
 	{
 		hr = m_pd3dDevice->CreateVertexBuffer
-			(	
+			(
 				m_nVertexNum * sizeof(BILLBOARDVERTEX),
 				0, D3DFVF_BILLBOARDVERTEX,
 				D3DPOOL_MANAGED, &m_pVertexBuffer ,
@@ -72,7 +72,7 @@ HRESULT CBillboard::RestoreDeviceObjects()
 	D3DXVECTOR3 v4;
 
 	D3DXVECTOR3 vCenter;
-	
+
 
 	CRect rect = m_pBillboard->rect;
 	CPoint ptCenter = m_pBillboard->ptCenter;
@@ -140,7 +140,7 @@ HRESULT CBillboard::RestoreDeviceObjects()
 	v4.x -= vCenter.x;
 	v4.y -= vCenter.y;
 	v4.z -= vCenter.z;
-	
+
 	FLOAT fU1 = (FLOAT)m_pBillboard->rect.left / (FLOAT)m_pTexture->m_size.cx;
 	FLOAT fV1 = (FLOAT)m_pBillboard->rect.top / (FLOAT)m_pTexture->m_size.cy;
 	FLOAT fU2 = (FLOAT)m_pBillboard->rect.right / (FLOAT)m_pTexture->m_size.cx;
@@ -286,7 +286,7 @@ BOOL CBillboard::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmatWor
 	}
 /*
 
-	D3DMATERIAL9 material;	
+	D3DMATERIAL9 material;
 	ZeroMemory( &material, sizeof(material) );
 	material.Diffuse.r = 1.0f;
 	material.Diffuse.g = 1.0f;
@@ -300,7 +300,7 @@ BOOL CBillboard::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmatWor
 	material.Specular.g  = 1.0f;
 	material.Specular.b  = 1.0f;
 	material.Specular.a  = 1.0f;
-	material.Power = 50.0f;   
+	material.Power = 50.0f;
 	pd3dDevice->SetMaterial( &material );
 	*/
 	// Set the object's semi-transparency effect
@@ -338,4 +338,3 @@ BOOL CBillboard::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmatWor
 }
 
 //////////////////////
-

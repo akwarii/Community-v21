@@ -17,7 +17,7 @@ enum
 	QUERY_TIMELIMIT_UPDATE,
 };
 
-class CAccountTimeLimitDBCtrl : public CDbController  
+class CAccountTimeLimitDBCtrl : public CDbController
 {
 public:
 	CAccountTimeLimitDBCtrl();

@@ -57,7 +57,7 @@ public:
 //	Attributes
 	void	SetKey( u_long uKey )	{	m_uKey	= uKey;		m_uIdofMulti	= uKey / 100;	}
 	u_long	GetKey( void )	{	return m_uKey;	}
-	u_long	GetIdofMulti( void )	{	return	m_uIdofMulti;	}	
+	u_long	GetIdofMulti( void )	{	return	m_uIdofMulti;	}
 	void	Serialize( CAr & ar );
 };
 
@@ -70,7 +70,7 @@ public:
 	// Constructions
 	CServerDescArray();
 	virtual	~CServerDescArray();
-	
+
 	void Free( void );
 
 	// Operations

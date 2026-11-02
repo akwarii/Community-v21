@@ -40,9 +40,9 @@ BOOL CWndCommonItemExchangeConfirm::Initialize( CWndBase* pWndParent, DWORD dwWn
 // param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
-void CWndCommonItemExchangeConfirm::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndCommonItemExchangeConfirm::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndButton* pWndButtonOk( static_cast<CWndButton*>( GetDlgItem( WIDC_OK ) ) );
 	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButtonOk, _T("[Generic Item Exchange Window (Exchange Quantity Input)] Edit control pointer is invalid.") );
@@ -52,11 +52,11 @@ void CWndCommonItemExchangeConfirm::OnInitialUpdate()
 	m_pWndEditCount = ( static_cast<CWndEdit*>( GetDlgItem( WIDC_EDIT ) ) );
 	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndEditCount, _T("[Generic Item Exchange Window (Exchange Quantity Input)] Edit control pointer is invalid.") );
 
-	m_pWndEditCount->SetString( _T("0") );	
+	m_pWndEditCount->SetString( _T("0") );
 	m_pWndEditCount->SetFocus();
-	
+
 	MoveParentCenter();
-}  
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -78,7 +78,7 @@ bool CWndCommonItemExchangeConfirm::SetItemExchangeInfo(const DWORD dwMMIDefineI
 	m_dwMMIDefineIndex			= dwMMIDefineIndex;
 	m_nSelectedIndex			= nSelectedIndex;
 	m_nPossibleMaxExchangeCount = PossibleMaxExchangeCount;
-	
+
 	SetTitle( prj.GetText( TID_MMI_EXCHANGEAMOUNT_TITLE ) );
 
 	CWndStatic* pStaticDesc( (CWndStatic*)GetDlgItem( WIDC_STATIC ) );
@@ -118,11 +118,11 @@ BOOL CWndCommonItemExchangeConfirm::ProcessInputCount()
 // param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
-BOOL CWndCommonItemExchangeConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndCommonItemExchangeConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( NULL == m_pWndEditCount )
 		return CWndNeuz::OnChildNotify( message, nID, pLResult );
-	
+
 	if( nID == WIDC_OK || message == EN_RETURN )
 	{
 		if( m_pParentWnd &&
@@ -143,10 +143,10 @@ BOOL CWndCommonItemExchangeConfirm::OnChildNotify( UINT message, UINT nID, LRESU
 
 				CWndCommonItemExchange* pWndCommonItemExchange( static_cast<CWndCommonItemExchange*>( m_pParentWnd ) );
 				if( pWndCommonItemExchange )
-					pWndCommonItemExchange->SetSendPacket();		
+					pWndCommonItemExchange->SetSendPacket();
 			}
 		}
-		
+
 		Destroy();
 	}
 
@@ -158,5 +158,5 @@ BOOL CWndCommonItemExchangeConfirm::OnChildNotify( UINT message, UINT nID, LRESU
 	if( WIDC_CANCEL == nID )
 		Destroy();
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

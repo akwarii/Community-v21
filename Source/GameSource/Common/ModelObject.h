@@ -16,8 +16,8 @@
 
 struct FVF_SWDFORCE
 {
-    D3DXVECTOR3 position;	// The 3D position for the vertex
-    DWORD		color;		// The vertex color
+	D3DXVECTOR3 position;	// The 3D position for the vertex
+	DWORD		color;		// The vertex color
 };
 #define	D3DFVF_SWDFORCE			(D3DFVF_XYZ | D3DFVF_DIFFUSE)
 
@@ -84,7 +84,7 @@ struct O3D_ELEMENT
 	// Instead, a vertex buffer is created in m_ppd3d_VB of CModelObject, the higher dynamic level, and its data is updated there every frame.
 	// The memory buffer holding vertex info is always kept only in CObject3D (read only)
 	// Depending on whether it is a static object or a dynamic object, the vertex buffer is kept in CObject3D or in CModelObject.
-	// 
+	//
 	LPDIRECT3DVERTEXBUFFER9		*m_ppd3d_VB;	// Buffer pool - when deleting, only this needs to be freed.
 	LPDIRECT3DVERTEXBUFFER9		*m_ppd3d_VB1;	// Independent vertex buffers for skin objects, created m_pObject3D->m_nMaxObject of them. - must not be deleted directly.
 	LPDIRECT3DVERTEXBUFFER9		*m_ppd3d_VB2;	// LOD2
@@ -118,7 +118,7 @@ public:
 	LPDIRECT3DTEXTURE9	m_pCloakTexture;				// Externally specified cloak texture
 	O3D_ELEMENT			m_Element[ MAX_ELEMENT ];		// The o3ds that make up the object.  Let's call them Elements.
 	int					m_nEffectCount;					//sun: refine effect enhanced version
-	
+
 public:
 	// Bone / animation
 	// Motion should properly be inside Element, but to simplify the problem
@@ -132,26 +132,26 @@ public:
 	D3DXMATRIX			*m_mUpdateBone;					// Matrices transformed after the skeleton's animation calculation - created as many as the bone count - objects without a skeleton do not use this.
 	CPartsEffect		*m_pPartsEffect;				// Effect attached to parts.
 	CPartsEffect		*m_pPartsEffect2;				// Effect attached to the left-hand weapon.
-	
+
 //sun: refine effect enhanced version
 	CPartsEffect		*m_pPartsEffect1_Detail;				// Effect attached to parts.
 	CPartsEffect		*m_pPartsEffect2_Detail;				// Effect attached to the left-hand weapon.
 
 #ifdef __CLIENT
 	//_SUN_ENCHANT_EFFECT17
-	enum { 
-		PEF_NORMAL_L = 0, 
-		PEF_ATTR_L = 1, 
-		PEF_NORMAL_R = 2, 
-		PEF_ATTR_R = 3, 
-		PEF_MAX = 4 
+	enum {
+		PEF_NORMAL_L = 0,
+		PEF_ATTR_L = 1,
+		PEF_NORMAL_R = 2,
+		PEF_ATTR_R = 3,
+		PEF_MAX = 4
 		};
 
 	CPartsWeaponEffect*		m_pPartsEffectNew[PEF_MAX];			//0 normal, 1 element
 
 #ifdef _DEBUG
 	CPartsWeaponEffect*		m_pPartsEffectNew_Debug[2];
-#endif 
+#endif
 
 #endif //__CLIENT
 
@@ -193,46 +193,46 @@ public:
 #endif //__ATTACH_MODEL
 	CString				GetMotionFileName( const CString& rstrMotion ) const;
 
-	O3D_ELEMENT	*GetParts( int nParts ) 
-	{ 
+	O3D_ELEMENT	*GetParts( int nParts )
+	{
 		for( int i=0; i<MAX_ELEMENT; i++ )
 		{
 			if( m_Element[i].m_nPartsIdx == nParts )
 				return &(m_Element[i]);
 		}
-		return NULL; 
+		return NULL;
 	}
 
-	int	GetPartsIdx( int nParts ) 
-	{ 
+	int	GetPartsIdx( int nParts )
+	{
 		for( int i=0; i<MAX_ELEMENT; i++ )
 		{
 			if( m_Element[i].m_nPartsIdx == nParts )
 				return i;
 		}
-		return -1; 
+		return -1;
 	}
-	
+
 	CObject3D	*GetObject3D( void ) { return m_Element[0].m_pObject3D; }		// This is used for single meshes only.
 
-	CObject3D	*GetObject3D( int nNum ) 
-	{ 
+	CObject3D	*GetObject3D( int nNum )
+	{
 		for( int i=0; i<MAX_ELEMENT; i++ )
 		{
 			if( m_Element[i].m_nPartsIdx == nNum )
 				return m_Element[i].m_pObject3D;
 		}
-		return NULL; 
-	}		
+		return NULL;
+	}
 	void	SetExtTexture( LPDIRECT3DTEXTURE9 pTexture ) { m_pCloakTexture = pTexture; }
 	void	GetForcePos( D3DXVECTOR3 *vOut, int nIdx, int nParts, const D3DXMATRIX &mWorld );
 	void	GetForcePos( D3DXVECTOR3 *vOut, int nIdx, int nParts, const D3DXMATRIX &mWorld, float fScale);
 	void	GetHandPos( D3DXVECTOR3 *vOut, int nParts, const D3DXMATRIX &mWorld );
-		
+
 	int		MovePart( int nDstPart, int nSrcPart );
 	void	SetMotionBlending( BOOL bFlag = TRUE );
 	void	TakeOffParts( int nParts );		// Used when unequipping.
-	void	SetGroup( int nNum ) 
+	void	SetGroup( int nNum )
 	{
 		if( nNum < 0 || nNum >= MAX_GROUP )
 		{
@@ -242,9 +242,9 @@ public:
 
 		for( int i = 0; i < MAX_ELEMENT; i ++ )
 		{
-			if( m_Element[i].m_pObject3D )	
+			if( m_Element[i].m_pObject3D )
 			{
-				if( m_Element[i].m_pObject3D->m_bLOD == 0 )		
+				if( m_Element[i].m_pObject3D->m_bLOD == 0 )
 					m_Element[i].m_pObject3D->SetLOD( 0 );		// If there is no LOD data, always use High level only..
 				else
 				{
@@ -256,16 +256,16 @@ public:
 					case 2:		m_Element[i].m_ppd3d_VBSel = m_Element[i].m_ppd3d_VB3;	break;
 					}
 				}
-				
+
 			}
 		}
 	}		// Set LOD Group
 	// Used to specify each part's rendering effect from outside.	Combine the XE_??? series.
-	O3D_ELEMENT*	SetEffect( int nParts, int nEffect ) 
-	{ 
+	O3D_ELEMENT*	SetEffect( int nParts, int nEffect )
+	{
 		if( GetParts(nParts) )
 		{
-			GetParts(nParts)->m_nEffect |= nEffect; 
+			GetParts(nParts)->m_nEffect |= nEffect;
 
 			//gmpbigsun( 20120105 ) : Design request
 			if( PARTS_HEAD == nParts )
@@ -277,12 +277,12 @@ public:
 			return GetParts(nParts);
 		}
 		return NULL;
-	} 
-	O3D_ELEMENT*	SetEffectOff( int nParts, int nEffect ) 
-	{ 
+	}
+	O3D_ELEMENT*	SetEffectOff( int nParts, int nEffect )
+	{
 		if( GetParts(nParts) )
 		{
-			GetParts(nParts)->m_nEffect &= (~nEffect); 
+			GetParts(nParts)->m_nEffect &= (~nEffect);
 
 			//gmpbigsun( 20120105 ) : Design request
 			if( PARTS_HEAD == nParts )
@@ -294,41 +294,41 @@ public:
 			return GetParts(nParts);
 		}
 		return NULL;
-	} 
+	}
 	void	SetTextureEx( int nNumEx )		// Which texture set to use
 	{
-		
+
 		m_Element[0].m_pObject3D->SetTextureEx( nNumEx );		// Assume monsters use only [0].
 	}
 
-	
+
 	BOOL	IsLoadAttr( void ) { if(m_pMotion) return TRUE; else return FALSE; }
-	MOTION_ATTR *GetMotionAttr( int nNumFrm ) { return m_pMotion->GetMotionAttr(nNumFrm); }	
-	DWORD	IsAttrHit( void ) 
-	{ 
+	MOTION_ATTR *GetMotionAttr( int nNumFrm ) { return m_pMotion->GetMotionAttr(nNumFrm); }
+	DWORD	IsAttrHit( void )
+	{
 		if( m_pMotion )
-			return m_pMotion->IsAttrHit( m_fFrameOld, m_fFrameCurrent ); 
+			return m_pMotion->IsAttrHit( m_fFrameOld, m_fFrameCurrent );
 		else
 			return GetObject3D()->IsAttrHit( m_fFrameCurrent );
 	}	// Does the current frame have a hit attribute?
-	DWORD	IsAttrHit( float fNumFrm ) { 
+	DWORD	IsAttrHit( float fNumFrm ) {
 		if( m_pMotion )
 			return m_pMotion->IsAttrHit( m_fFrameOld, fNumFrm ); // Does frame nNumFrm have a hit attribute?
-		else 
+		else
 			return GetObject3D()->IsAttrHit( fNumFrm );
 	}
-	MOTION_ATTR *IsAttrSound( void ) 
-	{ 
+	MOTION_ATTR *IsAttrSound( void )
+	{
 		if( m_pMotion != NULL )
 		{
-			return m_pMotion->IsAttrSound( m_fFrameOld, m_fFrameCurrent ); 
+			return m_pMotion->IsAttrSound( m_fFrameOld, m_fFrameCurrent );
 		}
 
 		FLERROR_LOG( PROGRAM_NAME, _T( "pMotion==NULL %d %d" ), m_fFrameOld, m_fFrameCurrent );
 		return NULL;
 	}	// Does the current frame have a sound attribute?
-	MOTION_ATTR *IsAttrSound( float fNumFrm ) 
-	{ 
+	MOTION_ATTR *IsAttrSound( float fNumFrm )
+	{
 		if( m_pMotion)	//gmpbigsun: If m_pMotion is NULL, we have a problem ..
 			return m_pMotion->IsAttrSound( m_fFrameOld, fNumFrm ); 	// Does frame nNumFrm have a sound attribute?
 		return NULL;
@@ -339,10 +339,10 @@ public:
 	void	UpdateMatrixBone( void )
 	{
 		if( m_pMotion )		// Update the matrix for the motion of the current frame.
-			m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );	
+			m_pMotion->AnimateBone( m_mUpdateBone, m_pMotionOld, m_fFrameCurrent, GetNextFrame(), m_nFrameOld, m_bMotionBlending, m_fBlendWeight );
 	}
 	void	GetEventPos( D3DXVECTOR3 *pOut, int nIdx = 0 )		// Event coordinates calculated based on the updated bone.
-	{ 
+	{
 		if( m_pBone == NULL )	return;
 		if( m_mUpdateBone == NULL )	return;
 		D3DXVec3TransformCoord( pOut, &m_pBone->m_vEvent[nIdx], &m_mUpdateBone[ m_pBone->m_nEventParentIdx[nIdx] ] );
@@ -371,7 +371,7 @@ public:
 	void	SetTextureMulti( LPCTSTR szBitmap, int nParts );
 	void	ClearTextureEx( int nParts );
 	void	ChangeTexture( int nParts, LPCTSTR szSrc, LPCTSTR szDest );
-	
+
 //_SUN_ENCHANT_EFFECT17  *BEGIN=======================================================================================================
 #ifdef __CLIENT
 
@@ -380,7 +380,7 @@ public:
 
 protected:
 	void	CreateParticle_New( int nParts, const D3DXMATRIX *pmWorld, int nAttr, int nLevel, DWORD ik3_kind, int nType = 0 );
-	CPartsWeaponEffect*	CreateParticle_Internal( int nParts, int nAttr, int nLevel, DWORD ik3_kind, int nType = 0, TCHAR* filenameSFX = NULL );	
+	CPartsWeaponEffect*	CreateParticle_Internal( int nParts, int nAttr, int nLevel, DWORD ik3_kind, int nType = 0, TCHAR* filenameSFX = NULL );
 	void	RenderParticle_New( CPartsWeaponEffect* pEffect, int nParts, DWORD ik3_kind, const D3DXMATRIX* pmWorld );
 	int		GetParticleIndex( int nParts, int nAttr );
 	DWORD	GetSfxIDByAttr( int nAttr, int nLevel, DWORD ik3_kind, int nType = 0 );
@@ -410,18 +410,18 @@ public:
 	void	FrameMove( D3DXVECTOR3 *pvSndPos = NULL, float fSpeed = 1.0f );
 
 	// collision detect
-	BOOL	Intersect( const D3DXVECTOR3 &vRayOrig, const D3DXVECTOR3 &vRayDir, const D3DXMATRIX &mWorld, D3DXVECTOR3* pvIntersect, FLOAT* pfDist, BOOL bColl = FALSE  ) 
-	{ 
-		if( IntersectRayTri( vRayOrig, vRayDir, mWorld, pvIntersect, pfDist, bColl ) ) 
-			return TRUE; 
-		else 
-			return FALSE; 
+	BOOL	Intersect( const D3DXVECTOR3 &vRayOrig, const D3DXVECTOR3 &vRayDir, const D3DXMATRIX &mWorld, D3DXVECTOR3* pvIntersect, FLOAT* pfDist, BOOL bColl = FALSE  )
+	{
+		if( IntersectRayTri( vRayOrig, vRayDir, mWorld, pvIntersect, pfDist, bColl ) )
+			return TRUE;
+		else
+			return FALSE;
 	}
 
-	D3DXVECTOR3 *IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DXVECTOR3 &vRayDir, const D3DXMATRIX &mWorld, D3DXVECTOR3* pvIntersect, FLOAT* pfDist, BOOL bColl = FALSE ) 
-	{	
+	D3DXVECTOR3 *IntersectRayTri( const D3DXVECTOR3 &vRayOrig, const D3DXVECTOR3 &vRayDir, const D3DXMATRIX &mWorld, D3DXVECTOR3* pvIntersect, FLOAT* pfDist, BOOL bColl = FALSE )
+	{
 		O3D_ELEMENT *pElem = m_Element;
-		
+
 		for( int i = 0; i < MAX_ELEMENT; i ++ )
 		{
 			if( pElem->m_pObject3D )
@@ -438,11 +438,11 @@ public:
 		return NULL;
 	}
 	BOOL	IsTouchOBB_Line( const D3DXVECTOR3 &vStart, const D3DXVECTOR3 &vEnd, const D3DXMATRIX &mWorld, D3DXVECTOR3* pvIntersect, BOOL bNeedCollObject = TRUE )
-	{ 
+	{
 		CObject3D *pObj = m_Element[0].m_pObject3D;
 		if( pObj->m_CollObject.m_Type == GMT_ERROR && bNeedCollObject )	// No check if there is no collision mesh.
 			return FALSE;
-		
+
 		return ::IsTouchOBB_Line( m_vMin, m_vMax, mWorld, vStart, vEnd, pvIntersect );
 	}
 

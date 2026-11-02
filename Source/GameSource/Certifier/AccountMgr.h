@@ -12,12 +12,12 @@
 #include "FLDBOverlappedPlus.h"
 
 enum ACCOUNT_CHECK {
-	CHECK_OK,				// Never wrong, or first time 
+	CHECK_OK,				// Never wrong, or first time
 	CHECK_1TIMES_ERROR,		// Wrong once
-	CHECK_3TIMES_ERROR,		// Wrong 3 times 
+	CHECK_3TIMES_ERROR,		// Wrong 3 times
 };
 
-struct ACCOUNT_CACHE 
+struct ACCOUNT_CACHE
 {
 	TCHAR	szAccount[MAX_ACCOUNT];
 	DWORD	m_dwIP;
@@ -44,7 +44,7 @@ class CAccountMgr
 {
 public:
 
-	std::list< ACCOUNT_CACHE* >	m_cache;		// Cache info maintained as LRU 
+	std::list< ACCOUNT_CACHE* >	m_cache;		// Cache info maintained as LRU
 
 public:
 

@@ -22,15 +22,15 @@
 #define MAX_LAYER		20
 
 #define D3DFVF_D3DLANDSCAPEVERTEX (D3DFVF_XYZ|D3DFVF_NORMAL|D3DFVF_TEX2)
-#define D3DFVF_WATERVERTEX (D3DFVF_XYZ|D3DFVF_NORMAL|D3DFVF_DIFFUSE|D3DFVF_TEX1) 
-#define D3DFVF_HGTATTRVERTEX (D3DFVF_XYZ|D3DFVF_NORMAL|D3DFVF_DIFFUSE) 
+#define D3DFVF_WATERVERTEX (D3DFVF_XYZ|D3DFVF_NORMAL|D3DFVF_DIFFUSE|D3DFVF_TEX1)
+#define D3DFVF_HGTATTRVERTEX (D3DFVF_XYZ|D3DFVF_NORMAL|D3DFVF_DIFFUSE)
 
 #define HGT_NOWALK 1000.0f // Walking and jumping prohibited
 #define HGT_NOFLY  2000.0f // Flying prohibited
 #define HGT_NOMOVE 3000.0f // Walking and flying prohibited
 #define HGT_DIE    4000.0f // Death
 
-#define HATTR_NONE   0 
+#define HATTR_NONE   0
 #define HATTR_NOWALK 1 // Walking and jumping prohibited
 #define HATTR_NOFLY  2 // Flying prohibited
 #define HATTR_NOMOVE 3 // Walking and flying prohibited
@@ -40,24 +40,24 @@
 #define WTYPE_CLOUD 0x01
 #define WTYPE_WATER 0x02
 
-struct WATERVERTEX 
-{ 
-	D3DXVECTOR3 p; 
-	D3DXVECTOR3 n; 
-	DWORD color; 
-	FLOAT u, v; 
+struct WATERVERTEX
+{
+	D3DXVECTOR3 p;
+	D3DXVECTOR3 n;
+	DWORD color;
+	FLOAT u, v;
 };
 
-struct HGTATTRVERTEX 
-{ 
-	D3DXVECTOR3 p; 
-	D3DXVECTOR3 n; 
-	DWORD color; 
+struct HGTATTRVERTEX
+{
+	D3DXVECTOR3 p;
+	D3DXVECTOR3 n;
+	DWORD color;
 };
 
 struct D3DLANDSCAPEVERTEX
 {
-	D3DXVECTOR3 p; 
+	D3DXVECTOR3 p;
 	D3DXVECTOR3 n;
 	FLOAT       tu1, tv1;
 	FLOAT       tu2, tv2;
@@ -132,7 +132,7 @@ protected:
 	LPDIRECT3DVERTEXBUFFER9 m_pWaterVertexBuffer;
 
 
-	FLOAT				GetHeightMap( int nOffset );  
+	FLOAT				GetHeightMap( int nOffset );
 	void				OptimizeLayer();
 	CLandLayer*			NewLayer( WORD nTex, BOOL bOverlap = FALSE );	// Return the pointer of the specified layer, gmpbigun: added arg ( bOverlap : allow duplicate creation )
 	int					GetHeightAttribute( int x, int z );
@@ -153,7 +153,7 @@ public:
 	CTexture			m_texMiniMap;
 	CPatch				m_aPatches[NUM_PATCHES_PER_SIDE][NUM_PATCHES_PER_SIDE];	// Patch array
 	CObj**				m_apObjLink[MAX_LINKTYPE][MAX_LINKLEVEL];
-	
+
 	CObj***				GetObjLink( DWORD dwLinkType )	{	return( m_apObjLink[dwLinkType] );	}
 	CObj**				GetObjLink( DWORD dwLinkType, DWORD dwLinkLevel )	{	return( m_apObjLink[dwLinkType][dwLinkLevel] );		}
 	HRESULT				InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice, CWorld* pWorld );

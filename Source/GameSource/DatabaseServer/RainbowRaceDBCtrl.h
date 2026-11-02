@@ -47,4 +47,3 @@ public:
 private:
 	CRainbowRaceDBCtrl	m_RRDbCtrl;
 };
-

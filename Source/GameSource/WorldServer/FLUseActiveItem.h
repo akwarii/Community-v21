@@ -68,4 +68,3 @@ class FLUseActiveItem
 
 
 #endif // __FLUSEACTIVEITEM_H__
-

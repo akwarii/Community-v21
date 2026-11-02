@@ -6,7 +6,7 @@ class CHelperWebBox
 public:
 	enum { HELPER_WEB_SIZE_NORMAL_X = 790, HELPER_WEB_SIZE_NORMAL_Y = 570 };
 	enum { HELPER_WEB_SIZE_LARGE_X = 1014, HELPER_WEB_SIZE_LARGE_Y = 738 };
-    enum 
+	enum
 	{
 		TYPE_A_X = 690,
 		TYPE_A_Y = 560,

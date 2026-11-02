@@ -1,5 +1,5 @@
 
-#pragma once 
+#pragma once
 
 #pragma warning( disable : 4482 )
 
@@ -34,7 +34,7 @@ public:
 
 	virtual	void 			OnInitialUpdate();
 	virtual BOOL			OnDropIcon( LPSHORTCUT pShortcut, CPoint point );
-	virtual BOOL			OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL			OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual void 			OnDraw(C2DRender* p2DRender);
 
 
@@ -46,7 +46,7 @@ private:
 	bool					FindRegister1stPostion( OBJID dwItemID );
 	bool					FindRegister2ndPostion( OBJID dwItemID );
 
-	
+
 
 	bool					IsUnSealElldinsJar( DWORD dwItemID );
 	bool					IsPossibleRegisterElldinsJarPotion( DWORD dwItemID, eSlot eSlotIndex );
@@ -82,13 +82,3 @@ private:
 	CRect					m_Rect[eSlot::eSlot_Max];
 
 };
-
-
-
-
-
-
-
-
-
-

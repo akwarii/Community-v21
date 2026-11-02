@@ -1,6 +1,6 @@
 #include "StdAfx.h"
 #include "party.h"
- 
+
 #ifdef __CLIENT
 	#include "Sfx.h"
 	#include "../Neuz/DPClient.h"
@@ -33,7 +33,7 @@ void CMover::PlayCombatMusic()
 
 	if( GetWorld()->GetID() == WI_DUNGEON_MUSCLE || GetWorld()->GetID() == WI_DUNGEON_KRRR || GetWorld()->GetID() == WI_DUNGEON_BEAR )
 		return;
-		
+
 	if( GetWorld()->m_bIsIndoor == FALSE )
 	{
 		FLOAT x = GetPos().x;
@@ -97,7 +97,7 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 					if( pSkill->dwSkill == SKILL_INDEX( 107, SI_MAG_MAG_BLINKPOOL ) )
 					{
 						CWndWorld* pWndWorld;
-						pWndWorld = (CWndWorld*)g_WndMng.m_pWndWorld;		
+						pWndWorld = (CWndWorld*)g_WndMng.m_pWndWorld;
 						{
 							vStart = GetPos();		vStart.y += 1.0f;
 							vEnd = pWndWorld->m_vTelePos;
@@ -108,7 +108,7 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 								break;
 							}
 						}
-						
+
 						g_pMoveMark = NULL;
 
 						CreateSfx(g_Neuz.m_pd3dDevice,XI_INDEX( 63, XI_GEN_MOVEMARK01 ),pWndWorld->m_vTelePos);
@@ -127,20 +127,20 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 					// Determine whether it is a skill that can attack from behind
 					// The plunder skill can be used from behind (let us decide it on the client for now~)
 					if( pSkill->GetProp() && pSkill->GetProp()->dwAtkStyle == AS_BACK )
-					{						
+					{
 						D3DXVECTOR3 v3Pos;
 						D3DXVECTOR3 v3PosSrc;
 						D3DXVECTOR3 v3PosDest;
-						
+
 						// Direction vector 1
 						v3PosSrc = pObj->GetPos() - GetPos();
 						D3DXVec3Normalize( &v3PosSrc, &v3PosSrc );
-						
+
 						// Direction vector 2
 						AngleToVectorXZ( &v3Pos, pObj->GetAngle(), 3.0f );
 						v3PosDest = (pObj->GetPos()+v3Pos) - pObj->GetPos();
 						D3DXVec3Normalize( &v3PosDest, &v3PosDest );
-						
+
 						FLOAT fDir = D3DXVec3Dot( &v3PosSrc, &v3PosDest );
 
 						// Cannot use the skill unless behind!
@@ -150,7 +150,7 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 							break;
 						}
 					}
-					
+
 					// Must hold the Control key when using a beneficial skill on a chao
 					if( g_eLocal.GetState( EVE_PK ) )
 					{
@@ -161,19 +161,19 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 								if( !(GetAsyncKeyState(VK_CONTROL) & 0x8000) )
 									break;
 					}
-					
+
 					FLTRACE_LOG( PROGRAM_NAME, _T( "OBJACT_USESKILL %d" ), nSkillIdx );
-					
+
 					ClearDestObj();
 					g_DPlay.SendPlayerBehavior();
 					SendActMsg( OBJMSG_STOP );		// Stop in place.
-					
+
 					BOOL bControl = ((GetAsyncKeyState(VK_CONTROL) & 0x8000)? TRUE:FALSE);
 					g_DPlay.SendUseSkill( 0, nSkillIdx, idTarget, sutType, bControl );	// Notify that the skill will be used once the destination is reached.
 					bSendUseSkill = TRUE;
 
 					m_dwReqFlag |= REQ_USESKILL;	// Waiting for response
-					
+
 				}
 				if( !m_SkillTimerStop )
 					m_SkillTimer.Reset();
@@ -183,20 +183,20 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 		case OBJACT_MELEE_ATTACK:
 			if( pObj->GetType() == OT_MOVER )
 			{
-				PT_ITEM_SPEC pItemProp = GetActiveHandItemProp(); 
+				PT_ITEM_SPEC pItemProp = GetActiveHandItemProp();
 				if( pItemProp && pItemProp->dwItemKind3 == IK3_YOYO )
 				{
 					CWorld *pWorld = GetWorld();
 					D3DXVECTOR3 vStart = GetPos();			vStart.y += 0.5f;
 					D3DXVECTOR3 vEnd   = pObj->GetPos();	vEnd.y += 0.5f;
-					
+
 					if( pWorld->IntersectObjLine( NULL, vStart, vEnd, FALSE, FALSE ) )
 					{
 						g_WndMng.PutString( prj.GetText( TID_GAME_BLOCKTARGETING ), NULL, prj.GetTextColor( TID_GAME_BLOCKTARGETING ) );
 						break;
 					}
 				}
-				
+
 				ClearDestObj();
 				g_DPlay.SendPlayerBehavior();
 				DoAttackMelee( (CMover *)pObj );		// Normal attack on pObj.
@@ -212,7 +212,7 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 				int		nMagicPower = GetCmdParam(1);
 				CMover *pTarget = prj.GetMover( idTarget );		// Read the target ID as a pointer.
 				if( IsInvalidObj(pTarget) )		break;			// Cancel if the target is a bogus pointer.
-				
+
 				ClearDestObj();
 				g_DPlay.SendPlayerBehavior();
 				DoAttackMagic( pTarget, nMagicPower );
@@ -228,11 +228,11 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 					int		nPower = GetCmdParam(1);
 					CMover *pTarget = prj.GetMover( idTarget );		// Read the target ID as a pointer.
 					if( IsInvalidObj(pTarget) )		break;			// Cancel if the target is a bogus pointer.
-					
+
 					ClearDestObj();
 					g_DPlay.SendPlayerBehavior();
 					DoAttackRange( pTarget, nPower, 0 );			// Put nPower into dwItemID.
-				}				
+				}
 			}
 			break;
 		//---------------------------------------------
@@ -250,7 +250,7 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 			SendActMsg( OBJMSG_STOP );
 			g_DPlay.SendPlayerBehavior();
 			break;
-			
+
 		}
 
 		//gmpbigsun( 20110417, #23623 ActionSlot bug ) : client set Actionslot to the waiting state by itself, but restore it if Send fails
@@ -308,7 +308,7 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 			CWorld *pWorld = GetWorld();
 			D3DXVECTOR3 vStart = GetPos();			vStart.y += 0.5f;
 			D3DXVECTOR3 vEnd   = pObj->GetPos();	vEnd.y += 0.5f;
- 
+
 			if( pWorld->IntersectObjLine( NULL, vStart, vEnd, FALSE, FALSE ) )	// Check for obstacles between caster and target.
 			{
 				if( IsPlayer() )
@@ -316,7 +316,7 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 				break;
 			}
 
-// 
+//
 
 			const DWORD dwResult = DoUseSkill( 0, nSkillIdx, idTarget, sutType, FALSE );		// Start using the skill once the destination is reached.
 
@@ -335,23 +335,23 @@ void CMover::ProcessMoveArrival( CCtrl *pObj )
 	} // switch
 
 	SetCmd( OBJACT_NONE );
-	
+
 }
 #endif // not CLIENT
 
-// This function.. to be split into an object subclass.. 
+// This function.. to be split into an object subclass..
 void CMover::ProcessMove()
 {
-	if( m_pActMover->IsSit() )//|| m_pActMover->GetMoveState() == OBJSTA_STAND )	
+	if( m_pActMover->IsSit() )//|| m_pActMover->GetMoveState() == OBJSTA_STAND )
 		return;
 
 	if( IsEmptyDest() )
 		return;
 	if( m_pActMover->IsActAttack() )
 		return;
-	
-	D3DXVECTOR3 vPos     = GetPos(); 
-	D3DXVECTOR3 vDestPos = m_vDestPos; 
+
+	D3DXVECTOR3 vPos     = GetPos();
+	D3DXVECTOR3 vDestPos = m_vDestPos;
 
 	if( !IsEmptyDestPos() )	// Coordinates
 	{
@@ -359,7 +359,7 @@ void CMover::ProcessMove()
 		bool bPositiveZ = ( (vPos.z - vDestPos.z) > 0.0f );
 
 #ifdef __CLIENT		// When moving to a mouse destination coordinate, it stopped midway if aligned with an absolute axis.
-		if( ( bPositiveX != m_bPositiveX || bPositiveZ != m_bPositiveZ ) ) 
+		if( ( bPositiveX != m_bPositiveX || bPositiveZ != m_bPositiveZ ) )
 		{
 			if( IsActiveMover( ) )
 			{
@@ -385,7 +385,7 @@ void CMover::ProcessMove()
 			}
 		}
 #else //__CLIENT
-		if( ( bPositiveX != m_bPositiveX || bPositiveZ != m_bPositiveZ ) ) 
+		if( ( bPositiveX != m_bPositiveX || bPositiveZ != m_bPositiveZ ) )
 		{
 			OnArriveAtPos();									// Handling on arriving at the coordinates
 			return;
@@ -401,11 +401,11 @@ void CMover::ProcessMove()
 			return;
 		}
 
-		vDestPos = pObj->GetPos(); 
+		vDestPos = pObj->GetPos();
 		BOOL bRangeObj = pObj->IsRangeObj( this, m_fArrivalRange );
 		if( m_pActMover->IsFly() )
 		{
-			
+
 			if( bRangeObj == TRUE )
 			{
 				ClearDestObj();									// Otherwise stop when the target is reached.
@@ -414,17 +414,17 @@ void CMover::ProcessMove()
 			#endif	// __WORLDSERVER
 			}
 		}
-		else 
-		{			
+		else
+		{
 			if( bRangeObj == TRUE )		// 3D collision failed, but
 			{
 				ProcessMoveArrival( pObj );
-				return;		
+				return;
 			}
 		}
 	}
 
-	// Aerial chase 
+	// Aerial chase
 	if( m_pActMover->IsFly() )
 	{
 		D3DXVECTOR3 v	= vDestPos - vPos;
@@ -433,12 +433,12 @@ void CMover::ProcessMove()
 	}
 	else
 	{
-		if( m_bForward ) 
+		if( m_bForward )
 			SendActMsg( OBJMSG_TURNMOVE, (int)GetDegree( vDestPos, vPos ), (int)GetDegreeX( vDestPos, vPos ) );
-		else 
+		else
 			SendActMsg( OBJMSG_TURNMOVE2, (int)GetDegree( vPos, vDestPos ),  (int)GetDegreeX( vPos, vDestPos ) );
 	}
-} 
+}
 
 // Moving in pattern.
 void	CMover::ProcessMovePattern( void )
@@ -447,7 +447,7 @@ void	CMover::ProcessMovePattern( void )
 	{
 		switch( m_nMoveEvent )
 		{
-		case 0:			
+		case 0:
 			m_nMoveEvent ++;
 			m_nMoveEventCnt = 0;
 		case 1:		// Section S - 1: turning left for n seconds.
@@ -456,7 +456,7 @@ void	CMover::ProcessMovePattern( void )
 				SendActMsg( OBJMSG_LTURN );
 			else
 				SendActMsg( OBJMSG_STOP_TURN );
-			
+
 			if( ++m_nMoveEventCnt > SEC1 * 2 )
 			{
 				m_nMoveEventCnt = 0;
@@ -494,7 +494,7 @@ void	CMover::ProcessMovePattern( void )
 			break;
 		case 3:		// Section 2 - 3: turn right, then turn left.
 			SendActMsg( OBJMSG_FORWARD );
-			if( m_nMoveEventCnt < (SEC1 * 5) / 2 )		// 
+			if( m_nMoveEventCnt < (SEC1 * 5) / 2 )		//
 			{
 				if( (m_nMoveEventCnt & 3) == 0 )
 					SendActMsg( OBJMSG_RTURN );
@@ -507,7 +507,7 @@ void	CMover::ProcessMovePattern( void )
 				else
 					SendActMsg( OBJMSG_STOP_TURN );
 			}
-				
+
 			if( ++m_nMoveEventCnt > SEC1 * 5 )
 			{
 				m_nMoveEventCnt = 0;
@@ -535,7 +535,7 @@ void	CMover::ProcessMovePattern( void )
 			{
 				SendActMsg( OBJMSG_LOOKUP );
 			}
-				
+
 			if( ++m_nMoveEventCnt > SEC1 * 5 )
 			{
 				m_nMoveEventCnt = 0;
@@ -546,7 +546,7 @@ void	CMover::ProcessMovePattern( void )
 				SetAngleX( 0 );		// Level out.
 			}
 			break;
-				
+
 		case 99:
 			break;
 		}
@@ -555,12 +555,12 @@ void	CMover::ProcessMovePattern( void )
 	{
 		switch( m_nMoveEvent )
 		{
-		case 0:			
+		case 0:
 			m_nMoveEvent ++;
 			m_nMoveEventCnt = 0;
 		case 1:		// Straight course within section S - 1
 			SendActMsg( OBJMSG_FORWARD );
-			
+
 			if( ++m_nMoveEventCnt > SEC1 )		// After 1 second, sharp right turn.
 			{
 				FLOAT fAngle = GetAngle();
@@ -586,7 +586,7 @@ void	CMover::ProcessMovePattern( void )
 			break;
 		case 3:		// Third segment within section 1
 			SendActMsg( OBJMSG_FORWARD );
-				
+
 			if( ++m_nMoveEventCnt > SEC1 * 2 )
 			{
 				FLOAT fAngle = GetAngle();
@@ -600,7 +600,7 @@ void	CMover::ProcessMovePattern( void )
 			break;
 		case 4:	// Section 2-1
 			SendActMsg( OBJMSG_FORWARD );
-				
+
 			if( ++m_nMoveEventCnt > SEC1 * 1 )
 			{
 				FLOAT fAngle = GetAngle();
@@ -615,7 +615,7 @@ void	CMover::ProcessMovePattern( void )
 			break;
 		case 5:	// Section 2-2
 			SendActMsg( OBJMSG_FORWARD );
-			
+
 			if( ++m_nMoveEventCnt > SEC1 * 3 )
 			{
 				FLOAT fAngle = GetAngle();
@@ -628,7 +628,7 @@ void	CMover::ProcessMovePattern( void )
 				SetAngleX( 0 );		// Level out.
 			}
 			break;
-			
+
 		case 99:
 			break;
 		}

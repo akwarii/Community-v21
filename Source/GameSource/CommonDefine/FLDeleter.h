@@ -21,7 +21,7 @@ struct Deleter
 };
 
 template< typename T >
-struct PairDeleter 
+struct PairDeleter
 {
 	void operator( ) ( T& t )
 	{

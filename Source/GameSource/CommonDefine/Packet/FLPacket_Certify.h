@@ -5,7 +5,7 @@
 
 struct FLAccount_Common
 {
-	FLAccount_Common() : dwAuthKey( 0 ), bySlot( 0 ), uPlayerID( 0 )		{	szAccount[ 0 ] = '\0';			szPassword[ 0 ] = '\0';	} 
+	FLAccount_Common() : dwAuthKey( 0 ), bySlot( 0 ), uPlayerID( 0 )		{	szAccount[ 0 ] = '\0';			szPassword[ 0 ] = '\0';	}
 
 public:
 	DWORD					dwAuthKey;
@@ -31,7 +31,7 @@ public:
 enum E_LOGIN_RESULT
 {
 	E_LOGIN_SUCCESS			= 0,
-	E_LOGIN_FAILURE, 
+	E_LOGIN_FAILURE,
 	E_LOGIN_SHUTDOWN_RULE,
 };
 

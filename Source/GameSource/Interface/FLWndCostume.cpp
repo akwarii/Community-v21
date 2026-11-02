@@ -2,7 +2,7 @@
 #include "FLWndCostume.h"
 
 //-------------------------------------------------------------------------------------------------
-//				Costume menu 
+//				Costume menu
 //-------------------------------------------------------------------------------------------------
 CFLWndCostume_NPC::CFLWndCostume_NPC()
 {
@@ -56,7 +56,7 @@ void CFLWndCostume_NPC::ReceivedPacket( COSTUME_WND  eWnd , BOOL bResult )
 
 
 //-------------------------------------------------------------------------------------------------
-//       Round 18: Costume synthesis 
+//       Round 18: Costume synthesis
 //-------------------------------------------------------------------------------------------------
 CFLWndCostume_Mix::CFLWndCostume_Mix()
 {
@@ -68,7 +68,7 @@ CFLWndCostume_Mix::CFLWndCostume_Mix()
 }
 //-------------------------------------------------------------------------------------------------
 CFLWndCostume_Mix::~CFLWndCostume_Mix()
-{	
+{
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -89,13 +89,13 @@ BOOL CFLWndCostume_Mix::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 		OnStart();
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //-------------------------------------------------------------------------------------------------
 void CFLWndCostume_Mix::OnStart()
 {
-	//If not using the costume synthesis destruction prevention scroll, show a warning message 
+	//If not using the costume synthesis destruction prevention scroll, show a warning message
 	if(g_pPlayer->HasBuffByIk3( IK3_COSTUME_DEFENDER ) == FALSE)
 	{
 		//Item check confirmation message
@@ -120,14 +120,14 @@ BOOL CFLWndCostume_Mix::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
 		Destroy();
 		break;
 	}
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 //-------------------------------------------------------------------------------------------------
 BOOL CFLWndCostume_Mix::SendPacket( )
 {
 	T_PACKET_ITEM_MERGE tCostume_Merge = { 0 };
 
-	tCostume_Merge.dwMergeCount = N_MAX;		
+	tCostume_Merge.dwMergeCount = N_MAX;
 	tCostume_Merge.dwMergeType	= MERGE_RANDOMOPTION;
 	for( int nInfo = 0 ; nInfo < N_MAX ; nInfo++ )
 	{
@@ -136,9 +136,9 @@ BOOL CFLWndCostume_Mix::SendPacket( )
 	}
 
 	g_DPlay.SendReqItemMerge( &tCostume_Merge );
-	
+
 	//gmpbigsun(20111208) prevent rapid clicking
-	EnableChildWnd( WIDC_BUTTON1, FALSE );		
+	EnableChildWnd( WIDC_BUTTON1, FALSE );
 
 	return	TRUE;
 }
@@ -150,7 +150,7 @@ void CFLWndCostume_Mix::ReceivedPacket(BOOL bResult)
 		//On synthesis success, move the item in ASlot to ResultSlot.
 		for(int nSlot = 0; nSlot < N_MAX; nSlot++)
 		{
-			m_objID_Slot_Result[nSlot] = m_objID_Slot_A[nSlot]; 
+			m_objID_Slot_Result[nSlot] = m_objID_Slot_A[nSlot];
 		}
 		//Clear BSlot.
 		memset( m_objID_Slot_B, NULL_ID, sizeof( m_objID_Slot_B ) );
@@ -161,7 +161,7 @@ void CFLWndCostume_Mix::ReceivedPacket(BOOL bResult)
 	}
 	else
 	{
-		//On failure, empty the slots 
+		//On failure, empty the slots
 		memset( m_objID_Slot_A, NULL_ID, sizeof( m_objID_Slot_A ) );
 		memset( m_objID_Slot_B, NULL_ID, sizeof( m_objID_Slot_B ) );
 		memset( m_objID_Slot_Result, NULL_ID, sizeof( m_objID_Slot_Result ) );
@@ -223,7 +223,7 @@ void CFLWndCostume_Mix::OnInitialUpdate ( )
 {
 	CWndNeuz::OnInitialUpdate();
 
-	if(GetWndBase( APP_BAG_EX )) 
+	if(GetWndBase( APP_BAG_EX ))
 		GetWndBase( APP_BAG_EX )->Destroy();
 
 	//Slot Control Setting ----------------------------------------------------------
@@ -242,19 +242,19 @@ void CFLWndCostume_Mix::OnInitialUpdate ( )
 	CWndStatic* pWndCostume_Result_Glove	= (CWndStatic*)GetDlgItem( WIDC_ST_RESULT_GLOVE );
 	CWndStatic* pWndCostume_Result_Shoes	= (CWndStatic*)GetDlgItem( WIDC_ST_RESULT_SHOES );
 
-	if( !( pWndCostumeHat_A && 
-		pWndCostumeCloth_A && 
-		pWndCostumeGlove_A && 
+	if( !( pWndCostumeHat_A &&
+		pWndCostumeCloth_A &&
+		pWndCostumeGlove_A &&
 		pWndCostumeShoes_A &&
-		pWndCostumeHat_B && 
-		pWndCostumeCloth_B && 
-		pWndCostumeGlove_B && 
+		pWndCostumeHat_B &&
+		pWndCostumeCloth_B &&
+		pWndCostumeGlove_B &&
 		pWndCostumeShoes_B &&
 		pWndCostume_Result_Hat &&
-		pWndCostume_Result_Cloth && 
+		pWndCostume_Result_Cloth &&
 		pWndCostume_Result_Glove &&
 		pWndCostume_Result_Shoes ) )
-	{	
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndCostume_Mix::OnInitialUpdate()" ) );
 	}
 	//Group_A
@@ -319,7 +319,7 @@ void CFLWndCostume_Mix::OnMouseWndSurface( CPoint point )
 				pItemElem = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_Result[i] );
 				if(pItemElem != NULL)
 				{
-					g_WndMng.PutToolTip_Item( pItemElem , pointResult, &m_Rect_TempResult);		
+					g_WndMng.PutToolTip_Item( pItemElem , pointResult, &m_Rect_TempResult);
 				}
 			}
 		}
@@ -336,7 +336,7 @@ void CFLWndCostume_Mix::OnMouseWndSurface( CPoint point )
 				pItemElem = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[i] );
 				if(pItemElem != NULL)
 				{
-					g_WndMng.PutToolTip_Item( pItemElem , pointA, &m_Rect_TempA);		
+					g_WndMng.PutToolTip_Item( pItemElem , pointA, &m_Rect_TempA);
 				}
 			}
 			if(m_rect_Slot_B[i].PtInRect(point))
@@ -350,10 +350,10 @@ void CFLWndCostume_Mix::OnMouseWndSurface( CPoint point )
 				pItemElem = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_B[i] );
 				if(pItemElem != NULL)
 				{
-					g_WndMng.PutToolTip_Item( pItemElem , pointB, &m_Rect_TempB);		
+					g_WndMng.PutToolTip_Item( pItemElem , pointB, &m_Rect_TempB);
 				}
 			}
-		}		
+		}
 	}
 }
 
@@ -364,7 +364,7 @@ DWORD CFLWndCostume_Mix::IsCostume(PT_ITEM_SPEC pProp)
 	{
 	case PARTS_HAT:
 		{
-			if( pProp->dwItemKind1 == IK1_ARMOR && 
+			if( pProp->dwItemKind1 == IK1_ARMOR &&
 				pProp->dwItemKind2 == IK2_CLOTHETC &&
 				pProp->dwItemKind3 == IK3_HAT )
 			{
@@ -374,7 +374,7 @@ DWORD CFLWndCostume_Mix::IsCostume(PT_ITEM_SPEC pProp)
 		}
 	case PARTS_CLOTH:
 		{
-			if( pProp->dwItemKind1 == IK1_ARMOR && 
+			if( pProp->dwItemKind1 == IK1_ARMOR &&
 				pProp->dwItemKind2 == IK2_CLOTH &&
 				pProp->dwItemKind3 == IK3_CLOTH )
 			{
@@ -384,7 +384,7 @@ DWORD CFLWndCostume_Mix::IsCostume(PT_ITEM_SPEC pProp)
 		}
 	case PARTS_GLOVE:
 		{
-			if( pProp->dwItemKind1 == IK1_ARMOR && 
+			if( pProp->dwItemKind1 == IK1_ARMOR &&
 				pProp->dwItemKind2 == IK2_CLOTHETC &&
 				pProp->dwItemKind3 == IK3_GLOVE )
 			{
@@ -394,7 +394,7 @@ DWORD CFLWndCostume_Mix::IsCostume(PT_ITEM_SPEC pProp)
 		}
 	case PARTS_BOOTS:
 		{
-			if( pProp->dwItemKind1 == IK1_ARMOR && 
+			if( pProp->dwItemKind1 == IK1_ARMOR &&
 				pProp->dwItemKind2 == IK2_CLOTHETC &&
 				pProp->dwItemKind3 == IK3_SHOES )
 			{
@@ -435,7 +435,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 	pItem = g_pPlayer->m_Inventory.GetAtId( m_pItemElem->m_dwObjId );
 	for( int n = 0 ; n < N_MAX; n++ )
 	{
-		if( m_nSlotInput[n] == ERROR_SLOT ) 
+		if( m_nSlotInput[n] == ERROR_SLOT )
 		{
 			m_nSlotInput[n] =  A_SLOT;
 		}
@@ -456,7 +456,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 	}
 	FLItemElem* pItem_NextSlot = NULL;
 
-	// Slot registration is blocked if there is no Goddess's Blessing option 
+	// Slot registration is blocked if there is no Goddess's Blessing option
 	if( pItem->IsSetRandomOptionExtension() == true )
 	{
 		FLItemElem* pItem_SlotA = NULL;
@@ -470,10 +470,10 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					if(m_objID_Slot_A[1] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
-						//Extract option count 
-						if(pItem_NextSlot != NULL) 
+						//Extract option count
+						if(pItem_NextSlot != NULL)
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
@@ -503,10 +503,10 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[2] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[2] );
-						//Extract option count 
-						if(pItem_NextSlot != NULL) 
+						//Extract option count
+						if(pItem_NextSlot != NULL)
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
@@ -536,10 +536,10 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[3] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
-						//Extract option count 
-						if(pItem_NextSlot != NULL) 
+						//Extract option count
+						if(pItem_NextSlot != NULL)
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
@@ -566,7 +566,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 							}
 						}
 					}
-					else 
+					else
 					{
 						if( m_pItemElem->m_dwObjId != m_objID_Slot_B[0])// If it is not the same item as the B slot
 						{
@@ -581,15 +581,15 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 				}
 				else if(m_nSlotInput[0] == B_SLOT)//B_Slot
 				{
-					//Extract option count 
+					//Extract option count
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
-					if(pItem_NextSlot == NULL) 
+					if(pItem_NextSlot == NULL)
 					{
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_UNCONDITIONALINCHANT02));
 						return;
 					}
 
-					//Option count must equal ASlot's,,, 
+					//Option count must equal ASlot's,,,
 					if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 					{
 						if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
@@ -615,7 +615,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					{
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_MIXLEVELDIFFERENT));
 					}
-				}				
+				}
 			}
 			break;
 		case PARTS_CLOTH:
@@ -625,10 +625,10 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					if(m_objID_Slot_A[0] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
-						//Extract option count 
-						if(pItem_NextSlot != NULL) 
+						//Extract option count
+						if(pItem_NextSlot != NULL)
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
@@ -659,10 +659,10 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[2] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[2] );
-						//Extract option count 
-						if(pItem_NextSlot != NULL) 
+						//Extract option count
+						if(pItem_NextSlot != NULL)
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 							{
 								//gmpbigsun( 20111018, #19908 ) : pItem_SlotA => pItem_NextSlot ( is that right? -_- )
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
@@ -694,10 +694,10 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[3] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
-						//Extract option count 
-						if(pItem_NextSlot != NULL) 
+						//Extract option count
+						if(pItem_NextSlot != NULL)
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
@@ -725,8 +725,8 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 						}
 
 					}
-					else 
-					{				
+					else
+					{
 						if( m_pItemElem->m_dwObjId != m_objID_Slot_B[1])// If it is not the same item as the B slot
 						{
 							m_objID_Slot_A[1] = m_pItemElem->m_dwObjId;	//Register in slot
@@ -740,14 +740,14 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 				}
 				else if(m_nSlotInput[1] == B_SLOT)//B_Slot
 				{
-					//Extract option count 
+					//Extract option count
 					pItem_SlotA = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
-					if(pItem_SlotA == NULL) 
+					if(pItem_SlotA == NULL)
 					{
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_UNCONDITIONALINCHANT02));
 						return;
 					}
-					//Option count must equal ASlot's,,, 
+					//Option count must equal ASlot's,,,
 					if( pItem_SlotA->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 					{
 						if( pItem_SlotA->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
@@ -773,7 +773,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					{
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_MIXLEVELDIFFERENT));
 					}
-				}				
+				}
 			}
 			break;
 		case PARTS_GLOVE:
@@ -783,10 +783,10 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					if(m_objID_Slot_A[0] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
-						//Extract option count 
-						if(pItem_NextSlot != NULL) 
+						//Extract option count
+						if(pItem_NextSlot != NULL)
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
@@ -817,10 +817,10 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[1] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
-						//Extract option count 
-						if(pItem_NextSlot != NULL) 
+						//Extract option count
+						if(pItem_NextSlot != NULL)
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
@@ -851,10 +851,10 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[3] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
-						//Extract option count 
-						if(pItem_NextSlot != NULL) 
+						//Extract option count
+						if(pItem_NextSlot != NULL)
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
@@ -882,7 +882,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 						}
 
 					}
-					else 
+					else
 					{
 						if( m_pItemElem->m_dwObjId != m_objID_Slot_B[2])// If it is not the same item as the B slot
 						{
@@ -897,14 +897,14 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 				}
 				else if(m_nSlotInput[2] == B_SLOT)//B_Slot
 				{
-					//Extract option count 
+					//Extract option count
 					pItem_SlotA = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[2] );
-					if(pItem_SlotA == NULL) 
+					if(pItem_SlotA == NULL)
 					{
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_UNCONDITIONALINCHANT02));
 						return;
 					}
-					//Option count must equal ASlot's,,, 
+					//Option count must equal ASlot's,,,
 					if( pItem_SlotA->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 					{
 						if( pItem_SlotA->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
@@ -930,7 +930,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					{
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_MIXLEVELDIFFERENT));
 					}
-				}				
+				}
 			}
 			break;
 		case PARTS_BOOTS:
@@ -940,10 +940,10 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					if(m_objID_Slot_A[0] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
-						//Extract option count 
-						if(pItem_NextSlot != NULL) 
+						//Extract option count
+						if(pItem_NextSlot != NULL)
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
@@ -973,10 +973,10 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[1] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
-						//Extract option count 
-						if(pItem_NextSlot != NULL) 
+						//Extract option count
+						if(pItem_NextSlot != NULL)
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
@@ -1006,10 +1006,10 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					else if(m_objID_Slot_A[2] != NULL_ID)
 					{
 						pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[2] );
-						//Extract option count 
-						if(pItem_NextSlot != NULL) 
+						//Extract option count
+						if(pItem_NextSlot != NULL)
 						{
-							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+							if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 							{
 								if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 								{
@@ -1036,7 +1036,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 							}
 						}
 					}
-					else 
+					else
 					{
 						if( m_pItemElem->m_dwObjId != m_objID_Slot_B[3])// If it is not the same item as the B slot
 						{
@@ -1051,14 +1051,14 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 				}
 				else if(m_nSlotInput[3] == B_SLOT)//B_Slot
 				{
-					//Extract option count 
+					//Extract option count
 					pItem_SlotA = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
-					if(pItem_SlotA == NULL) 
+					if(pItem_SlotA == NULL)
 					{
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_UNCONDITIONALINCHANT02));
 						return;
 					}
-					//Option count must equal ASlot's,,, 
+					//Option count must equal ASlot's,,,
 					if( pItem_SlotA->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 					{
 						if( pItem_SlotA->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
@@ -1084,7 +1084,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 					{
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_MIXLEVELDIFFERENT));
 					}
-				}				
+				}
 			}
 			break;
 		}
@@ -1096,11 +1096,11 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 	}
 
 	PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
-	if( m_objID_Slot_A[0] != NULL_ID && 
+	if( m_objID_Slot_A[0] != NULL_ID &&
 		m_objID_Slot_A[1] != NULL_ID &&
 		m_objID_Slot_A[2] != NULL_ID &&
 		m_objID_Slot_A[3] != NULL_ID &&
-		m_objID_Slot_B[0] != NULL_ID && 
+		m_objID_Slot_B[0] != NULL_ID &&
 		m_objID_Slot_B[1] != NULL_ID &&
 		m_objID_Slot_B[2] != NULL_ID &&
 		m_objID_Slot_B[3] != NULL_ID
@@ -1110,7 +1110,7 @@ void CFLWndCostume_Mix::OnRButtonDown  ( UINT nFlags, CPoint point )
 		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
-	else 
+	else
 		return;
 }
 
@@ -1125,7 +1125,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 	}
 
 	// Allow only items from the inventory
-	if( APP_INVENTORY != pWndFrame->GetWndId( ) )			
+	if( APP_INVENTORY != pWndFrame->GetWndId( ) )
 	{
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BARUNAPEARCING_ERRORMSG) );
 		return FALSE;
@@ -1163,15 +1163,15 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				if(m_objID_Slot_A[1] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
-					//Extract option count 
-					if(pItem_NextSlot != NULL) 
+					//Extract option count
+					if(pItem_NextSlot != NULL)
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
 								if( pShortcut->m_dwId != m_objID_Slot_B[0])// If it is not the same item as the B slot
-								{ 
+								{
 									m_objID_Slot_A[0] = pShortcut->m_dwId;	//Register in slot
 								}
 								else
@@ -1197,15 +1197,15 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[2] );
 
-					//Extract option count 
-					if(pItem_NextSlot != NULL) 
+					//Extract option count
+					if(pItem_NextSlot != NULL)
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
 								if( pShortcut->m_dwId != m_objID_Slot_B[0])// If it is not the same item as the B slot
-								{ 
+								{
 									m_objID_Slot_A[0] = pShortcut->m_dwId;	//Register in slot
 								}
 								else
@@ -1229,15 +1229,15 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else if(m_objID_Slot_A[3] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
-					//Extract option count 
-					if(pItem_NextSlot != NULL) 
+					//Extract option count
+					if(pItem_NextSlot != NULL)
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
 								if( pShortcut->m_dwId != m_objID_Slot_B[0])// If it is not the same item as the B slot
-								{ 
+								{
 									m_objID_Slot_A[0] = pShortcut->m_dwId;	//Register in slot
 								}
 								else
@@ -1257,11 +1257,11 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 							g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_MIXLEVELDIFFERENT));
 						}
 					}
-				}			
+				}
 				else
 				{
 					if( pShortcut->m_dwId != m_objID_Slot_B[0])// If it is not the same item as the B slot
-					{ 
+					{
 						m_objID_Slot_A[0] = pShortcut->m_dwId;	//Register in slot
 					}
 					else
@@ -1271,7 +1271,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 					}
 				}
 			}
-			else 
+			else
 			{
 				//This slot cannot be registered.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_REGISTERNOTSLOT));
@@ -1284,10 +1284,10 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				if(m_objID_Slot_A[0] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
-					//Extract option count 
-					if(pItem_NextSlot != NULL) 
+					//Extract option count
+					if(pItem_NextSlot != NULL)
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
@@ -1316,10 +1316,10 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else if(m_objID_Slot_A[2] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[2] );
-					//Extract option count 
-					if(pItem_NextSlot != NULL) 
+					//Extract option count
+					if(pItem_NextSlot != NULL)
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
@@ -1348,10 +1348,10 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else if(m_objID_Slot_A[3] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
-					//Extract option count 
-					if(pItem_NextSlot != NULL) 
+					//Extract option count
+					if(pItem_NextSlot != NULL)
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
@@ -1380,7 +1380,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else
 				{
 					if( pShortcut->m_dwId != m_objID_Slot_B[1])// If it is not the same item as the B slot
-					{ 
+					{
 						m_objID_Slot_A[1] = pShortcut->m_dwId;	//Register in slot
 					}
 					else
@@ -1390,7 +1390,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 					}
 				}
 			}
-			else 
+			else
 			{
 				//This slot cannot be registered.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_REGISTERNOTSLOT));
@@ -1403,10 +1403,10 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				if(m_objID_Slot_A[0] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
-					//Extract option count 
-					if(pItem_NextSlot != NULL) 
+					//Extract option count
+					if(pItem_NextSlot != NULL)
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
@@ -1435,10 +1435,10 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else if(m_objID_Slot_A[1] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
-					//Extract option count 
-					if(pItem_NextSlot != NULL) 
+					//Extract option count
+					if(pItem_NextSlot != NULL)
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
@@ -1467,10 +1467,10 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else if(m_objID_Slot_A[3] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
-					//Extract option count 
-					if(pItem_NextSlot != NULL) 
+					//Extract option count
+					if(pItem_NextSlot != NULL)
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
@@ -1496,10 +1496,10 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 						}
 					}
 				}
-				else 
+				else
 				{
 					if( pShortcut->m_dwId != m_objID_Slot_B[2])// If it is not the same item as the B slot
-					{ 
+					{
 						m_objID_Slot_A[2] = pShortcut->m_dwId;	//Register in slot
 					}
 					else
@@ -1507,7 +1507,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 						//Already registered, so duplicate registration is not possible.
 						g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 					}
-				}				
+				}
 			}
 			else
 			{
@@ -1522,10 +1522,10 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				if(m_objID_Slot_A[0] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
-					//Extract option count 
-					if(pItem_NextSlot != NULL) 
+					//Extract option count
+					if(pItem_NextSlot != NULL)
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
@@ -1554,10 +1554,10 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else if(m_objID_Slot_A[1] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
-					//Extract option count 
-					if(pItem_NextSlot != NULL) 
+					//Extract option count
+					if(pItem_NextSlot != NULL)
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
@@ -1575,7 +1575,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 							{
 								// Handle overflow message for the size of the combined awakening options..
 								g_WndMng.OpenMessageBox( _T( prj.GetText( TID_MMI_COSTUME_MIXLEVELOVER ) ) );
-							}							
+							}
 						}
 						else
 						{
@@ -1586,10 +1586,10 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				else if(m_objID_Slot_A[2] != NULL_ID)
 				{
 					pItem_NextSlot = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[2] );
-					//Extract option count 
-					if(pItem_NextSlot != NULL) 
+					//Extract option count
+					if(pItem_NextSlot != NULL)
 					{
-						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1 
+						if( pItem_NextSlot->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )//Compare with the option count of slot 1
 						{
 							if( pItem_NextSlot->GetRandomOptionExtensionSize() + pItem->GetRandomOptionExtensionSize() <= MAX_RANDOMOPTION_MERGE_SIZE )
 							{
@@ -1615,7 +1615,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 						}
 					}
 				}
-				else 
+				else
 				{
 					if( pShortcut->m_dwId != m_objID_Slot_B[3])// If it is not the same item as the B slot
 					{
@@ -1626,7 +1626,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 						//Already registered, so duplicate registration is not possible.
 						g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_ITEMOVERLAP));
 					}
-				}				
+				}
 			}
 			else
 			{
@@ -1642,16 +1642,16 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 		//Group_B-----------------------------------------------------------------------------------
 		if( PtInRect( &m_rect_Slot_B[0], point ) ) //Hat_B
 		{
-			//Extract option count 
+			//Extract option count
 			nSize_SlotA = 0;
 			nSize_SlotB = 0;
 			pItem_SlotA = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[0] );
-			if(pItem_SlotA == NULL) 
+			if(pItem_SlotA == NULL)
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_UNCONDITIONALINCHANT02));
 				return FALSE;
 			}
-			//Option count must equal ASlot's,,, 
+			//Option count must equal ASlot's,,,
 			if( pItem_SlotA->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 			{
 				if(dwPARTS == PARTS_HAT)
@@ -1680,7 +1680,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 					//This slot cannot be registered.
 					g_WndMng.OpenMessageBox( prj.GetText(TID_COSTUME_REGISTERNOTSLOT));
 				}
-			}	
+			}
 			else
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_MIXLEVELDIFFERENT));
@@ -1691,13 +1691,13 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 			nSize_SlotA = 0;
 			nSize_SlotB = 0;
 			pItem_SlotA = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[1] );
-			if(pItem_SlotA == NULL) 
+			if(pItem_SlotA == NULL)
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_UNCONDITIONALINCHANT02));
 				return FALSE;
 			}
 
-			//Option count must equal ASlot's,,, 
+			//Option count must equal ASlot's,,,
 			if( pItem_SlotA->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 			{
 				if(dwPARTS == PARTS_CLOTH)
@@ -1743,7 +1743,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 				return FALSE;
 			}
 
-			//Option count must equal ASlot's,,, 
+			//Option count must equal ASlot's,,,
 			if( pItem_SlotA->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 			{
 				if(dwPARTS == PARTS_GLOVE)
@@ -1783,12 +1783,12 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 			nSize_SlotA = 0;
 			nSize_SlotB = 0;
 			pItem_SlotA = g_pPlayer->m_Inventory.GetAtId( m_objID_Slot_A[3] );
-			if(pItem_SlotA == NULL) 
+			if(pItem_SlotA == NULL)
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_COSTUME_UNCONDITIONALINCHANT02));
 				return FALSE;
 			}
-			//Option count must equal ASlot's,,, 
+			//Option count must equal ASlot's,,,
 			if( pItem_SlotA->GetRandomOptionExtensionSize() == pItem->GetRandomOptionExtensionSize() )
 			{
 				if(dwPARTS == PARTS_BOOTS)
@@ -1832,11 +1832,11 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 	}
 
 	PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
-	if( m_objID_Slot_A[0] != NULL_ID && 
+	if( m_objID_Slot_A[0] != NULL_ID &&
 		m_objID_Slot_A[1] != NULL_ID &&
 		m_objID_Slot_A[2] != NULL_ID &&
 		m_objID_Slot_A[3] != NULL_ID &&
-		m_objID_Slot_B[0] != NULL_ID && 
+		m_objID_Slot_B[0] != NULL_ID &&
 		m_objID_Slot_B[1] != NULL_ID &&
 		m_objID_Slot_B[2] != NULL_ID &&
 		m_objID_Slot_B[3] != NULL_ID
@@ -1846,7 +1846,7 @@ BOOL CFLWndCostume_Mix::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
-	else 
+	else
 		return FALSE;
 
 	return TRUE;

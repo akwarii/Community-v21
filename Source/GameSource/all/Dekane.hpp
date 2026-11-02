@@ -52,7 +52,7 @@ namespace dbf
 
 /*
 Uses des3 to encrypt the password for the db connections. The Encrypter project was renamed to des3Encrypter and Altered. Just run and convert password.
-#define __PWD_CRYPT_DB				
+#define __PWD_CRYPT_DB
 
 Hardcodes db strings to avoid setting them through the .ini files, although, that is still possible with this type of system. It does skip ODBC.
 */

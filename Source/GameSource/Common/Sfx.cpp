@@ -254,16 +254,16 @@ void CSfxTroStretching01::Process()
 	if(m_pSfxObj->Process())
 	{
 		Delete();
-		
+
 		if( pObjSrc )
 		{
 			D3DXVECTOR3 v = pObjSrc->GetPos();
-			
+
 			SkillProp* pSkillProp = prj.GetPartySkill( SKILL_INDEX( 7, ST_STRETCHING ) );
-			
+
 			CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj2, v, pObjSrc->GetId(), D3DXVECTOR3( 0.0f, 0.0f, 0.0f ), NULL_ID, -1 );	// Create sfx above the head.
 		}
-		
+
 	}
 }
 
@@ -303,7 +303,7 @@ void CSfxTroStretching02::Process()
 
 	CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
 
-	if(pObjSrc) 
+	if(pObjSrc)
 	{
 		if( !pObjSrc->m_pActMover->IsSit() || g_Party.m_dwModeTime[PARTY_STRETCHING_MODE] == 0 )
 		{
@@ -358,15 +358,15 @@ void CSfxTroBlitz::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	CMover* pObjDest = (CMover*)prj.GetCtrl( m_idDest );
 
-	if( IsInvalidObj(pObjDest) )	
+	if( IsInvalidObj(pObjDest) )
 		return;
 
 	m_pSfxObj->m_vPos = pObjDest->GetPos();
 	m_pSfxObj->m_vPos.y += ((pObjDest->m_pModel->GetMaxHeight()*pObjDest->GetScale().y) - (pObjDest->GetScale().y*0.7f));
-	
+
 	m_pSfxObj->m_vRotate=D3DXVECTOR3(.0f,GetAngle(),.0f);
 	m_pSfxObj->m_vScale = pObjDest->GetScale();
-	
+
 	m_pSfxObj->Render( pd3dDevice );
 }
 
@@ -482,18 +482,18 @@ CSfxGenMoveMark::~CSfxGenMoveMark()
 void CSfxGenMoveMark::Process()
 {
 	m_nFrame++;
-	
+
 
 	if	(g_pMoveMark!=this)
 	{	m_pSfxObj->m_nCurFrame=180;
-	}	
+	}
 
 
 	if(m_pSfxObj->Process())
 	{
-			
+
 		Delete();
-		
+
 	}
 }
 void CSfxGenMoveMark::Render( LPDIRECT3DDEVICE9 pd3dDevice )
@@ -591,7 +591,7 @@ CSfxItemWandAtkAir::~CSfxItemWandAtkAir()
 {
 }
 
-int CSfxItemWandAtkAir::SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex, 
+int CSfxItemWandAtkAir::SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex,
 								 D3DXVECTOR3& vPosSrc, OBJID idSrc, D3DXVECTOR3& vPosDest, OBJID idDest, int nSec )
 {
 	CSfx::SetSfx( pd3dDevice, nIndex, vPosSrc, idSrc, vPosDest, idDest, nSec );		// Do the basic initialization first.
@@ -600,7 +600,7 @@ int CSfxItemWandAtkAir::SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex,
 	if( IsInvalidObj(pObjSrc) )		return 0;		// Failed.
 	CMover* pObjDest = prj.GetMover( m_idDest );	// Pointer of the target side.
 	if( IsInvalidObj(pObjDest) )	return 0;		// Failed.
-	
+
 	// !!!!!!!!!!!!! Let's change it so no complex processing is done when calling SetPos on the SFX.
 	SetPos( pObjSrc->GetPos() + D3DXVECTOR3( 0, 1.0f, 0 ) );		// Fired from slightly above the shooter's coordinates.
 	m_pSfxObj->m_vPos = GetPos();
@@ -617,7 +617,7 @@ void CSfxItemWandAtkAir::ShootSfx( float fAngXZ, float fAngY, float fSpeed )
 	AngleToVector( &m_vDelta, fAngXZ, fAngY, fSpeed );		// Initial launch force.	- Released strongly in the direction the wand is facing.
 }
 
-	
+
 void CSfxItemWandAtkAir::Process()
 {
 	FLOAT	fRadius = 0.6f;		// Target radius.
@@ -629,9 +629,9 @@ void CSfxItemWandAtkAir::Process()
 		if( pObjDest->IsNPC() )		// For mobs, make the target size a bit larger.
 			fRadius = 3.0f;
 	}
-	
+
 	if( m_bHit == FALSE )	// If not hit yet
-	{ 
+	{
 		m_pSfxObj->Process(); // process the SFX animation, and
 		if( m_pSfxObj->m_nCurFrame == 20 ) // if it has advanced to frame 20
 		{
@@ -651,7 +651,7 @@ void CSfxItemWandAtkAir::Process()
 		fAngH = -fAngH;
 		D3DXVECTOR3	vAcc;
 		AngleToVector( &vAcc, fAngXZ, fAngH, 0.007f );		// Force toward the target in real time.
-		
+
 		FLOAT fSpeedSq = D3DXVec3LengthSq( &m_vDelta );		// For debugging.  Compute the current projectile speed.
 		if( fSpeedSq < (0.45f * 0.45f) )
 		{
@@ -663,9 +663,9 @@ void CSfxItemWandAtkAir::Process()
 		SetPos( vPos );		// Update the current position.
 
 		m_pSfxObj->m_vRotate.y = m_SfxObj2.m_vRotate.y = fAngXZ;	// Also change the angle of the sfx model.
-		
+
 		if( D3DXVec3LengthSq( &vDist ) < (fRadius * fRadius) )  // If the distance to the target point is xx cm or less...
-		{			
+		{
 			m_bHit = TRUE; // Judge it as hit.
 			m_SfxObj2.m_vPos = GetPos();		// Explode at the current position.
 			DamageToTarget(); // Handle the moment of impact here
@@ -677,21 +677,21 @@ void CSfxItemWandAtkAir::Process()
 				g_ParticleMng.CreateParticle( 0, GetPos(), D3DXVECTOR3(0,0,0), pObjDest->GetPos().y );
 			else
 				g_ParticleMng.CreateParticle( 1, GetPos(), D3DXVECTOR3(0,0,0), pObjDest->GetPos().y );
-			
+
 		}
-		
+
 	}
-	else 
+	else
 	{
 		if( m_SfxObj2.Process() )		// When the SFX output at the final moment of impact finishes playing
-		{ 
+		{
 			Delete(); // delete itself.
 		}
 	}
 	m_pSfxObj->m_vPos = GetPos();
-	
+
 	m_nFrame++;
-	if( m_nFrame >= 60 * 8 )	
+	if( m_nFrame >= 60 * 8 )
 	{
 		m_bHit = TRUE;
 		m_SfxObj2.m_vPos = GetPos();		// Explode at the current position.
@@ -703,11 +703,11 @@ void CSfxItemWandAtkAir::Process()
 void CSfxItemWandAtkAir::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pSfxObj->m_vScale = GetScale();
-	if( m_bHit == FALSE ) 
+	if( m_bHit == FALSE )
 	{
 		m_pSfxObj->Render2( pd3dDevice );
 	}
-	else 
+	else
 	{
 		if( !g_Option.m_bSFXRenderOff )
 			m_SfxObj2.Render( pd3dDevice );
@@ -732,7 +732,7 @@ void CSfxMagicMiAtk1::Process()
 {
 	// This is the general Process for an SFX that flies to the target point and hits.
 	CMover* pObjDest = (CMover*)prj.GetCtrl( m_idDest );
-	if( pObjDest ) 
+	if( pObjDest )
 	{
 		if( pObjDest->IsDie() )
 		{
@@ -743,8 +743,8 @@ void CSfxMagicMiAtk1::Process()
 		// The launch target point is the center of the opponent.
 		float fHeight = fabs(pObjDest->m_pModel->m_vMax.y) / 2.0f;	// Things like Ibat float in the air, so only the Max value, the pure height, is taken.
 		fHeight *= pObjDest->GetScale().x;
-		m_fCenter = fHeight;	
-		
+		m_fCenter = fHeight;
+
 		m_vPosDest = pObjDest->GetPos();		// Update the target position - since the target keeps moving...
 		m_vPosDest.y += m_fCenter;
 		if( m_nFrame == 0 )
@@ -762,9 +762,9 @@ void CSfxMagicMiAtk1::Process()
 		return;
 	}
 
-		
+
 	if( m_bHit == FALSE )		// If not hit yet
-	{ 
+	{
 		m_pSfxObj->Process(); // process the SFX animation, and
 		if( m_pSfxObj->m_nCurFrame == 20 ) // if it has advanced to frame 20
 		{
@@ -775,7 +775,7 @@ void CSfxMagicMiAtk1::Process()
 		D3DXVECTOR3 vDelta = m_vPosDest - vPos;		// Vector from the current position toward the target.
 		D3DXVec3Normalize( &vDelta, &vDelta );		// Normalize to a unit vector - 1 meter.
 		vPos += (vDelta * 0.4f);					// Reduce to 20 cm and add to the current position.
-		
+
 		SetPos( vPos );				// Update the current position.
 		m_pSfxObj->m_vPos = vPos;	// Also update the SFXModel position.
 
@@ -783,7 +783,7 @@ void CSfxMagicMiAtk1::Process()
 		D3DXVECTOR3 vDestNor  = m_vPosDest - vPos;
 		D3DXVECTOR3 vAxis;
 		D3DXQUATERNION   qRot;
-		
+
 		FLOAT       fTheta;
 		D3DXVec3Normalize( &vDestNor, &vDestNor );
 		D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
@@ -799,20 +799,20 @@ void CSfxMagicMiAtk1::Process()
 
 		vDelta = GetPos() - m_vPosDest;
 		if( D3DXVec3LengthSq( &vDelta ) < m_fRadiusXZ * m_fRadiusXZ )		// If the distance to the target point is 20cm or less...
-		{ 
+		{
 			m_SfxObj2.m_vPos = GetPos();//m_vPosDest;		// Explosion effect coordinates at the target's position.
 			m_SfxObj2.m_vPos.y+=1.0f;
 			m_bHit = TRUE; // Judge it as hit.
 		}
 	}
-	else 
+	else
 	{
 		if( m_SfxObj2.m_nCurFrame == 0 )		// m_SfxObj2 is the SFX output at the moment of impact.
-		{ 
+		{
 			DamageToTarget(); // Handle the moment of impact here
 		}
 		if( m_SfxObj2.Process() )		// When the SFX output at the final moment of impact finishes playing
-		{ 
+		{
 			Delete(); // delete itself.
 		}
 	}
@@ -823,11 +823,11 @@ void CSfxMagicMiAtk1::Process()
 void CSfxMagicMiAtk1::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pSfxObj->m_vScale = GetScale();
-	if( m_bHit == FALSE ) 
+	if( m_bHit == FALSE )
 	{
 		m_pSfxObj->Render2( pd3dDevice );
 	}
-	else 
+	else
 	{
 		if( !g_Option.m_bSFXRenderOff )
 			m_SfxObj2.Render( pd3dDevice );
@@ -851,7 +851,7 @@ CSfxItemWandAtk1::~CSfxItemWandAtk1()
 void CSfxItemWandAtk1::Process()
 {
 	CMover* pObjDest = (CMover*)prj.GetCtrl( m_idDest );
-	if( pObjDest ) 
+	if( pObjDest )
 	{
 		if( pObjDest->IsDie() )
 		{
@@ -862,8 +862,8 @@ void CSfxItemWandAtk1::Process()
 		// The launch target point is the center of the opponent.
 		float fHeight = fabs(pObjDest->m_pModel->m_vMax.y) / 2.0f;	// Things like Ibat float in the air, so only the Max value, the pure height, is taken.
 		fHeight *= pObjDest->GetScale().x;
-		m_fCenter = fHeight;	
-		
+		m_fCenter = fHeight;
+
 		m_vPosDest = pObjDest->GetPos();		// Update the target position - since the target keeps moving...
 		m_vPosDest.y += m_fCenter;
 		if( m_nFrame == 0 )
@@ -881,9 +881,9 @@ void CSfxItemWandAtk1::Process()
 		return;
 	}
 
-		
+
 	if( m_bHit == FALSE )		// If not hit yet
-	{ 
+	{
 		m_pSfxObj->Process(); // process the SFX animation, and
 		if( m_pSfxObj->m_nCurFrame == 20 ) // if it has advanced to frame 20
 		{
@@ -894,7 +894,7 @@ void CSfxItemWandAtk1::Process()
 		D3DXVECTOR3 vDelta = m_vPosDest - vPos;		// Vector from the current position toward the target.
 		D3DXVec3Normalize( &vDelta, &vDelta );		// Normalize to a unit vector - 1 meter.
 		vPos += (vDelta * 0.2f);					// Reduce to 20 cm and add to the current position.
-		
+
 		SetPos( vPos );				// Update the current position.
 		m_pSfxObj->m_vPos = vPos;	// Also update the SFXModel position.
 
@@ -902,7 +902,7 @@ void CSfxItemWandAtk1::Process()
 		D3DXVECTOR3 vDestNor  = m_vPosDest - vPos;
 		D3DXVECTOR3 vAxis;
 		D3DXQUATERNION   qRot;
-		
+
 		FLOAT       fTheta;
 		D3DXVec3Normalize( &vDestNor, &vDestNor );
 		D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
@@ -918,20 +918,20 @@ void CSfxItemWandAtk1::Process()
 
 		vDelta = GetPos() - m_vPosDest;
 		if( D3DXVec3LengthSq( &vDelta ) < m_fRadiusXZ * m_fRadiusXZ )		// If the distance to the target point is 20cm or less...
-		{ 
+		{
 			m_SfxObj2.m_vPos = GetPos();//m_vPosDest;		// Explosion effect coordinates at the target's position.
 			m_SfxObj2.m_vPos.y+=1.0f;
 			m_bHit = TRUE; // Judge it as hit.
 		}
 	}
-	else 
+	else
 	{
 		if( m_SfxObj2.m_nCurFrame == 0 )		// m_SfxObj2 is the SFX output at the moment of impact.
-		{ 
+		{
 			DamageToTarget(); // Handle the moment of impact here
 		}
 		if( m_SfxObj2.Process() )		// When the SFX output at the final moment of impact finishes playing
-		{ 
+		{
 			Delete(); // delete itself.
 		}
 	}
@@ -942,11 +942,11 @@ void CSfxItemWandAtk1::Process()
 void CSfxItemWandAtk1::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pSfxObj->m_vScale = GetScale();
-	if( m_bHit == FALSE ) 
+	if( m_bHit == FALSE )
 	{
 		m_pSfxObj->Render2( pd3dDevice );
 	}
-	else 
+	else
 	{
 		if( !g_Option.m_bSFXRenderOff )
 			m_SfxObj2.Render( pd3dDevice );
@@ -977,8 +977,8 @@ void CSfxItemRangeAtk1::Process()
 		Delete();	// Delete this.
 		int a = 0;
 	}
-	
-	if( m_bHit == FALSE ) 
+
+	if( m_bHit == FALSE )
 	{
 		if( m_pSfxObj->Process() )		// Animation loops.
 		{
@@ -990,29 +990,29 @@ void CSfxItemRangeAtk1::Process()
 		vPos += vDelta * 0.7f;			// determine the speed from that vector and move the coordinates.
 		m_pSfxObj->m_vPos = vPos;
 		SetPos( vPos );
-		
+
 		{
 			// Rotate the model direction using the magic object's direction vector~~~
 			D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 			D3DXVECTOR3 vDestNor  = m_vPosDest - m_pSfxObj->m_vPos;
 			D3DXVECTOR3 vAxis;
 			D3DXQUATERNION   qRot;
-			
+
 			FLOAT       fTheta;
 			D3DXVec3Normalize( &vDestNor, &vDestNor );
 			D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
 			fTheta = D3DXVec3Dot( &vDir, &vDestNor );
 			D3DXQuaternionRotationAxis( &qRot, &vAxis, acosf( fTheta ) );
-			
+
 			D3DXVECTOR3 vYPW;
-			
+
 			QuaternionRotationToYPW( qRot, vYPW );
 			m_pSfxObj->m_vRotate.x = m_SfxObj2.m_vRotate.x = D3DXToDegree(vYPW.x);
 			m_pSfxObj->m_vRotate.y = m_SfxObj2.m_vRotate.y = D3DXToDegree(vYPW.y);
 			m_pSfxObj->m_vRotate.z = m_SfxObj2.m_vRotate.z = D3DXToDegree(vYPW.z);
 
 		}
-		
+
 		if( m_pTail )
 		{
 			if( m_pTail->GetType() != 2 )	// If it is a tail that was created and is not for the normal board
@@ -1022,20 +1022,20 @@ void CSfxItemRangeAtk1::Process()
 		{
 			m_pTail = (CTailEffectBelt*)g_TailEffectMng.AddEffect( g_Neuz.m_pd3dDevice, "etc_Tail2.bmp", 2, 0.35f );
 		}
-		
+
 		D3DXVECTOR3	vPos1, vPos2;
 		FLOAT		fAngXZ = GetAngle();
 		FLOAT		fAngH  = GetAngleX();
-		
+
 		fAngXZ -= 90.0f;
 		if( fAngXZ < 0 )
 			fAngXZ += 360.0f;
 		AngleToVector( &vPos1, fAngXZ, -fAngH, 0.05f );
 		vPos1 += GetPos();
-		
+
 		fAngXZ = GetAngle();
 		fAngH  = GetAngleX();
-		
+
 		fAngXZ += 90.0f;
 		if( fAngXZ > 360.0f )
 			fAngXZ -= 360.0f;
@@ -1044,7 +1044,7 @@ void CSfxItemRangeAtk1::Process()
 
 		if( m_pTail )
 			m_pTail->CreateTail( vPos1, vPos2 );
-		
+
 		vDelta = m_pSfxObj->m_vPos - m_vPosDest;		// Distance to the target
 		if( D3DXVec3LengthSq( &vDelta ) < 0.4f * 0.4f )		// Collide when it gets within the explosion distance.
 		{
@@ -1066,7 +1066,7 @@ void CSfxItemRangeAtk1::Process()
 	m_nFrame ++;
 
 	if( m_nFrame >= SEC1 * 10 )		// Disappear after 10 seconds so it does not chase too long
-		Delete();	
+		Delete();
 }
 void CSfxItemRangeAtk1::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
@@ -1078,25 +1078,25 @@ void CSfxItemRangeAtk1::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 D3DXVECTOR3	CSfxItemYoyoAtk::SplineSlerp( D3DXVECTOR3 *v1, D3DXVECTOR3 *v2, D3DXVECTOR3 *v3, D3DXVECTOR3 *v4, float fSlerp )
 {
 	D3DXVECTOR3		vResult;
-	
+
 	float	t = fSlerp;
 	float	t2 = t * t;
 	float	t3 = t2 * t;
-	
+
 	D3DXVECTOR3		m0, m1;
 	const float alpha = 0.0f;
-	
-	m0 = ((1 - alpha) / 2.0f) * 
+
+	m0 = ((1 - alpha) / 2.0f) *
 		((*v2 - *v1) + *v3 - *v2);
 	m1 = ((1 - alpha) / 2.0f) *
 		((*v3 - *v2) + *v4 - *v3);
-	
+
 	vResult = (((2 * t3) - (3 * t2) + 1) * *v2) +
-		((t3 - (2 * t2) + t) * m0) + 
+		((t3 - (2 * t2) + t) * m0) +
 		((t3 - t2) * m1) +
 		(((-2 * t3) + (3 * t2)) *
 		*v3 );
-	
+
 	return vResult;
 }
 
@@ -1122,8 +1122,8 @@ void CSfxItemYoyoAtk::MakePath(int nType)
 {
 	// Length 5 meters
 	m_fMaxLength = 50.0f;
-	
-	CMover* pObj = (CMover*)prj.GetCtrl( m_idSrc );	
+
+	CMover* pObj = (CMover*)prj.GetCtrl( m_idSrc );
 
 	if( !IsValidObj(pObj) )
 	{
@@ -1132,7 +1132,7 @@ void CSfxItemYoyoAtk::MakePath(int nType)
 	}
 
 	FLOAT fLength;
-	
+
 	fLength = D3DXVec3LengthSq( FLTempAddr( D3DXVECTOR3(m_vPosDest - GetPos()) ) );
 
 	if( fLength > 7.0f * 7.0f )  // Cannot fly 7 meters or more
@@ -1150,12 +1150,12 @@ void CSfxItemYoyoAtk::MakePath(int nType)
 
 	m_v3SrcPos = GetPos();
 	D3DXVECTOR3 vLocal;
-	
+
 	// Get the position 5 meters ahead
 	AngleToVectorXZ( &vLocal, 0, fLength );
 	aNewPos[0] = vLocal;
 	aNewPos[0].y -= 0.2f;
-	
+
 	AngleToVectorXZ( &vLocal, 0, fLength+0.5f );
 	aNewPos[1] = vLocal;
 	aNewPos[1].y -= 0.2f;
@@ -1172,11 +1172,11 @@ void CSfxItemYoyoAtk::MakePath(int nType)
 	AngleToVectorXZ( &vLocal, 0, fLength+1.0f );
 	aNewPos[4] = vLocal;
 	aNewPos[4].y += 0.1f;
-	
+
 	AngleToVectorXZ( &vLocal, 0, fLength+0.5f );
 	aNewPos[5] = vLocal;
 	aNewPos[5].y += 0.2f;
-	
+
 	AngleToVectorXZ( &vLocal, 0, fLength );
 	aNewPos[6] = vLocal;
 	aNewPos[6].y += 0.2f;
@@ -1211,17 +1211,17 @@ void CSfxItemYoyoAtk::MakePath(int nType)
 
 	D3DXVECTOR3 vAxis;
 	D3DXQUATERNION   qRot;
-	
+
 	FLOAT       fTheta;
 	D3DXVec3Normalize( &vDestNor, &vDestNor );
 	D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
 	fTheta = D3DXVec3Dot( &vDir, &vDestNor );
 	D3DXQuaternionRotationAxis( &qRot, &vAxis, acosf( fTheta ) );
-	
+
 	D3DXMATRIX mRot;
 	D3DXMatrixRotationQuaternion( &mRot, &qRot );
 	///////////////////////////////////////////////////////////////////////////////////////////////
-				
+
 	// World transform of the spline-interpolated points
 	D3DXVECTOR3 vPosPos    = m_v3SrcPos;
 	D3DXMATRIX mScal;
@@ -1237,19 +1237,19 @@ void CSfxItemYoyoAtk::MakePath(int nType)
 
 void CSfxItemYoyoAtk::Process()
 {
-	CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );	
+	CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
 
 	if( !IsValidObj(pObjSrc) )
 	{
 		Delete();	// Delete this.
 		return;
 	}
-	
-	if( m_bHit == FALSE ) 
+
+	if( m_bHit == FALSE )
 	{
 		if( pObjSrc )
 		{
-			((CModelObject*)pObjSrc->m_pModel)->SetEffect( m_nType, XE_HIDE ); 
+			((CModelObject*)pObjSrc->m_pModel)->SetEffect( m_nType, XE_HIDE );
 		}
 
 		if( m_nDelayCount )
@@ -1263,11 +1263,11 @@ void CSfxItemYoyoAtk::Process()
 		{
 			D3DXVECTOR3 vPos   = GetPos();
 			D3DXVECTOR3 vDelta = m_aSpline[0] - vPos;
-			D3DXVec3Normalize( &vDelta, &vDelta );	
-			vPos += vDelta * 0.3f;		
+			D3DXVec3Normalize( &vDelta, &vDelta );
+			vPos += vDelta * 0.3f;
 			m_pSfxObj->m_vPos = vPos;
 			SetPos( vPos );
-			
+
 			FLOAT fLen = D3DXVec3LengthSq( FLTempAddr( D3DXVECTOR3(m_aSpline[0] - vPos) ) );
 			if( fLen <= 0.05f )
 			{
@@ -1280,7 +1280,7 @@ void CSfxItemYoyoAtk::Process()
 		if( m_nStep == 1 )
 		{
 			D3DXVECTOR3 vPosPos    = m_aSpline[m_nCount];
-			
+
 			m_pSfxObj->m_vPos = vPosPos;
 			SetPos( vPosPos );
 
@@ -1298,7 +1298,7 @@ void CSfxItemYoyoAtk::Process()
 			D3DXVECTOR3 v3SrcPos;
 			CModelObject *pModel = (CModelObject *)pObjSrc->m_pModel;
 			pModel->GetHandPos( &v3SrcPos, m_nType, pObjSrc->GetMatrixWorld() );
-			
+
 			D3DXVECTOR3 vPos   = GetPos();
 			D3DXVECTOR3 vDelta = v3SrcPos - vPos;
 			D3DXVec3Normalize( &vDelta, &vDelta );		// Get the unit vector toward the target, and
@@ -1346,7 +1346,7 @@ void CSfxItemYoyoAtk::Process()
 	m_nFrame ++;
 
 	if( m_nFrame >= SEC1 * 5 )		// Disappear after 5 seconds so it does not chase too long
-		Delete();	
+		Delete();
 }
 
 void CSfxItemYoyoAtk::Render( LPDIRECT3DDEVICE9 pd3dDevice )
@@ -1387,8 +1387,8 @@ void CSfxItemRangeAtk_JunkBow::Process()
 		Delete();	// Delete this.
 		int a = 0;
 	}
-	
-	if( m_bHit == FALSE ) 
+
+	if( m_bHit == FALSE )
 	{
 		if( m_pSfxObj->Process() )		// Animation loops.
 		{
@@ -1400,29 +1400,29 @@ void CSfxItemRangeAtk_JunkBow::Process()
 		vPos += vDelta * 0.7f;			// determine the speed from that vector and move the coordinates.
 		m_pSfxObj->m_vPos = vPos;
 		SetPos( vPos );
-		
+
 		{
 			// Rotate the model direction using the magic object's direction vector~~~
 			D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 			D3DXVECTOR3 vDestNor  = m_vPosDest - m_pSfxObj->m_vPos;
 			D3DXVECTOR3 vAxis;
 			D3DXQUATERNION   qRot;
-			
+
 			FLOAT       fTheta;
 			D3DXVec3Normalize( &vDestNor, &vDestNor );
 			D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
 			fTheta = D3DXVec3Dot( &vDir, &vDestNor );
 			D3DXQuaternionRotationAxis( &qRot, &vAxis, acosf( fTheta ) );
-			
+
 			D3DXVECTOR3 vYPW;
-			
+
 			QuaternionRotationToYPW( qRot, vYPW );
 			m_pSfxObj->m_vRotate.x = m_SfxObj2.m_vRotate.x = D3DXToDegree(vYPW.x);
 			m_pSfxObj->m_vRotate.y = m_SfxObj2.m_vRotate.y = D3DXToDegree(vYPW.y);
 			m_pSfxObj->m_vRotate.z = m_SfxObj2.m_vRotate.z = D3DXToDegree(vYPW.z);
 
 		}
-		
+
 		for( int i=0; i<3; i++ )
 		{
 			if( m_pTail[i] )
@@ -1435,20 +1435,20 @@ void CSfxItemRangeAtk_JunkBow::Process()
 				m_pTail[i] = (CTailEffectBelt*)g_TailEffectMng.AddEffect( g_Neuz.m_pd3dDevice, "etc_Tail2.bmp", 2, 0.35f );
 			}
 		}
-		
+
 		D3DXVECTOR3	vPos1, vPos2;
 		FLOAT		fAngXZ = GetAngle();
 		FLOAT		fAngH  = GetAngleX();
-		
+
 		fAngXZ -= 90.0f;
 		if( fAngXZ < 0 )
 			fAngXZ += 360.0f;
 		AngleToVector( &vPos1, fAngXZ, -fAngH, 0.05f );
 		vPos1 += GetPos();
-		
+
 		fAngXZ = GetAngle();
 		fAngH  = GetAngleX();
-		
+
 		fAngXZ += 90.0f;
 		if( fAngXZ > 360.0f )
 			fAngXZ -= 360.0f;
@@ -1457,7 +1457,7 @@ void CSfxItemRangeAtk_JunkBow::Process()
 
 		vPos1.y -= 0.5f;
 		vPos2.y -= 0.5f;
-		
+
 		for( int i=0; i<3; i++ )
 		{
 			if( m_pTail[i] )
@@ -1468,7 +1468,7 @@ void CSfxItemRangeAtk_JunkBow::Process()
 			vPos1.y += 0.5f;
 			vPos2.y += 0.5f;
 		}
-		
+
 		vDelta = m_pSfxObj->m_vPos - m_vPosDest;		// Distance to the target
 		if( D3DXVec3LengthSq( &vDelta ) < 0.4f * 0.4f )		// Collide when it gets within the explosion distance.
 		{
@@ -1490,7 +1490,7 @@ void CSfxItemRangeAtk_JunkBow::Process()
 	m_nFrame ++;
 
 	if( m_nFrame >= SEC1 * 10 )		// Disappear after 10 seconds so it does not chase too long
-		Delete();	
+		Delete();
 }
 void CSfxItemRangeAtk_JunkBow::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
@@ -1500,7 +1500,7 @@ void CSfxItemRangeAtk_JunkBow::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	D3DXVECTOR3 vPosBackup = m_pSfxObj->m_vPos;
 	// Real arrow
 	m_pSfxObj->Render2( pd3dDevice );
-	
+
 	// Fake 1
 	m_pSfxObj->m_vPos.y += 0.5f;
 	m_pSfxObj->Render2( pd3dDevice );
@@ -1513,7 +1513,7 @@ void CSfxItemRangeAtk_JunkBow::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	// Restore coordinates
 	m_pSfxObj->m_vPos = vPosBackup;
-	
+
 }
 
 
@@ -1549,13 +1549,13 @@ void CSfxItemRangeAtk1_Allow::Process()
 	{
 		m_nFrame++;
 		vPos.y = fHeight;
-		
-		CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 604, XI_SKILL_RAG_BOW_ARROWRAIN01 ), vPos );//, m_idSrc, vPos, m_idDest, 0 );		
+
+		CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 604, XI_SKILL_RAG_BOW_ARROWRAIN01 ), vPos );//, m_idSrc, vPos, m_idDest, 0 );
 		Delete();
 	}
 
 	m_pSfxObj->m_vPos = vPos;
-		
+
 	SetPos( vPos );
 }
 void CSfxItemRangeAtk1_Allow::Render( LPDIRECT3DDEVICE9 pd3dDevice )
@@ -1580,10 +1580,10 @@ CSfxItemRangeAtk1_AllowRain::~CSfxItemRangeAtk1_AllowRain()
 void CSfxItemRangeAtk1_AllowRain::Process()
 {
 	D3DXVECTOR3 vPos = GetPos();
-	
+
 	CWorld* pWorld = g_WorldMng.Get();
 	FLOAT fHeight = pWorld->GetLandHeight_Fast( vPos.x, vPos.z );
-	
+
 	// Dropped from 10 meters above
 	vPos.y = fHeight + xRandomF(2.0f) + 9.0f;
 
@@ -1601,7 +1601,7 @@ void CSfxItemRangeAtk1_AllowRain::Process()
 
 			vPos.x += (xRandomF( 6.0f ) + -3.0f);
 			vPos.z += (xRandomF( 6.0f ) + -3.0f);
-			
+
 			pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 603, XI_SKILL_RAG_BOW_ARROWRAIN ), vPos, m_idSrc, m_vPosDest, m_idDest, 0 );
 			m_nCount++;
 		}
@@ -1629,32 +1629,32 @@ void CSfxItemRangeAtk1_Stone::Process()
 	{
 		m_pSfxObj->m_nCurFrame = 0;
 	}
-	
+
 	D3DXVECTOR3 vPos = GetPos();
 	D3DXVECTOR3 vDelta = D3DXVECTOR3( 0.0f, -1.0f, 0.0f );
 	D3DXVec3Normalize( &vDelta, &vDelta );		// Get the unit vector toward the target, and
-	
+
 	vPos += vDelta * m_fSpeed;			// determine the speed from that vector and move the coordinates.
-	
+
 	CWorld* pWorld = g_WorldMng.Get();
 	FLOAT fHeight = pWorld->GetLandHeight_Fast( vPos.x, vPos.z );
-	
+
 	// Must not go below ground height
 	if( vPos.y < fHeight+2.5f )
 	{
 		m_nFrame++;
 		vPos.y = fHeight;
-		
-		CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1743, XI_SKILL_CIRCLE_DUST ), vPos );		
+
+		CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1743, XI_SKILL_CIRCLE_DUST ), vPos );
 		if( pSfx )
 		{
-			pSfx->SetScale( D3DXVECTOR3( 3.0f, 3.0f, 3.0f ) );					
-		}			
+			pSfx->SetScale( D3DXVECTOR3( 3.0f, 3.0f, 3.0f ) );
+		}
 		Delete();
 	}
-	
+
 	m_pSfxObj->m_vPos = vPos;
-	
+
 	SetPos( vPos );
 }
 void CSfxItemRangeAtk1_Stone::Render( LPDIRECT3DDEVICE9 pd3dDevice )
@@ -1679,15 +1679,15 @@ CSfxItemRangeAtk1_StoneRain::~CSfxItemRangeAtk1_StoneRain()
 void CSfxItemRangeAtk1_StoneRain::Process()
 {
 	D3DXVECTOR3 vPos = GetPos();
-	
+
 	CWorld* pWorld = g_WorldMng.Get();
 	FLOAT fHeight = pWorld->GetLandHeight_Fast( vPos.x, vPos.z );
-	
+
 	// Dropped from 10 meters above
 	vPos.y = fHeight + xRandomF(2.0f) + 40.0f;
-	
+
 	m_nFrame++;
-	
+
 	if( m_nCount < MAX_STONE )
 	{
 		if( m_nFrame >= SEC1 * 0.2f )
@@ -1695,11 +1695,11 @@ void CSfxItemRangeAtk1_StoneRain::Process()
 			m_nFrame = 0;
 			vPos.x += (xRandomF( 40.0f ) + -20.0f);
 			vPos.z += (xRandomF( 40.0f ) + -20.0f);
-			
+
 			CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1744, XI_SKILL_DROP_DUST ), vPos, m_idSrc, m_vPosDest, m_idDest, 0 );
 			if( pSfx )
 			{
-				pSfx->SetScale( D3DXVECTOR3( 8.0f, 8.0f, 8.0f ) );					
+				pSfx->SetScale( D3DXVECTOR3( 8.0f, 8.0f, 8.0f ) );
 			}
 			m_nCount++;
 		}
@@ -1735,30 +1735,30 @@ void CSfxAtkStraight::ShootSfx( float fAngXZ, float fAngH, float fSpeed, DWORD d
 	D3DXVECTOR3 vDestNor  = m_vDelta;//m_vPosDest - GetPos();
 	D3DXVECTOR3 vAxis;
 	D3DXQUATERNION   qRot;
-	
+
 	FLOAT       fTheta;
 	D3DXVec3Normalize( &vDestNor, &vDestNor );
 	D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
 	fTheta = D3DXVec3Dot( &vDir, &vDestNor );
 	D3DXQuaternionRotationAxis( &qRot, &vAxis, acosf( fTheta ) );
-	
+
 	D3DXVECTOR3 vYPW;
-	
+
 	QuaternionRotationToYPW( qRot, vYPW );
 	m_pSfxObj->m_vRotate.x = D3DXToDegree(vYPW.x);
 	m_pSfxObj->m_vRotate.y = D3DXToDegree(vYPW.y);
 	m_pSfxObj->m_vRotate.z = D3DXToDegree(vYPW.z);
-	
+
 }
-				  
+
 void CSfxAtkStraight::Process()
 {
 	if( m_pSfxObj->Process() )			// process the SFX animation, and
 		m_pSfxObj->m_nCurFrame = 0;		// reset to frame 0 to loop until it hits the target point.
-	
+
 	m_pSfxObj->m_vPos += m_vDelta;		// Move coordinates.
 	SetPos( m_pSfxObj->m_vPos );		// this also moves its coordinates along with it.
-	
+
 //sun: Fire Meteonyker!!!
 	#ifdef __CLIENT
 		D3DXVECTOR3 vTemp = D3DXVECTOR3( 0.0f, 0.0f, 0.0f );
@@ -1771,7 +1771,7 @@ void CSfxAtkStraight::Process()
 
 		for( int i = 0; i < 2; i ++ )
 		{
-			
+
 			//extern CPartsFireDragon	g_FireDragon;
 		}
 	#endif
@@ -1795,17 +1795,17 @@ void CSfxAtkStraight::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
-	
+
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
-	
+
 	m_pSfxObj->m_vPos = GetPos();
 	m_pSfxObj->m_vScale = GetScale();
 	m_pSfxObj->m_matScale = m_matScale;
 	m_pSfxObj->Render2( pd3dDevice, NULL );
-	
+
 }
 
 
@@ -1863,11 +1863,11 @@ void CSfxItemWandAtk2::Process()
 void CSfxItemWandAtk2::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pSfxObj->m_vScale = GetScale();
-	if(m_bHit==FALSE) 
+	if(m_bHit==FALSE)
 	{
 		m_pSfxObj->Render( pd3dDevice );
 	}
-	else 
+	else
 	{
 		if( !g_Option.m_bSFXRenderOff )
 			m_SfxObj2.Render( pd3dDevice );
@@ -1927,11 +1927,11 @@ void CSfxItemWandAtk3::Process()
 void CSfxItemWandAtk3::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pSfxObj->m_vScale = GetScale();
-	if(m_bHit==FALSE) 
+	if(m_bHit==FALSE)
 	{
 		m_pSfxObj->Render( pd3dDevice );
 	}
-	else 
+	else
 	{
 		if( !g_Option.m_bSFXRenderOff )
 			m_SfxObj2.Render( pd3dDevice );
@@ -1991,11 +1991,11 @@ void CSfxItemWandAtk4::Process()
 void CSfxItemWandAtk4::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pSfxObj->m_vScale = GetScale();
-	if(m_bHit==FALSE) 
+	if(m_bHit==FALSE)
 	{
 		m_pSfxObj->Render( pd3dDevice );
 	}
-	else 
+	else
 	{
 		if( !g_Option.m_bSFXRenderOff )
 			m_SfxObj2.Render( pd3dDevice );
@@ -2021,10 +2021,10 @@ CSfxSkillVagOverCutter::~CSfxSkillVagOverCutter()
 void CSfxSkillVagOverCutter::Process()
 {
 	m_nFrame++;
-	{		
+	{
 		CMover* pObjDst = (CMover*)prj.GetCtrl( m_idDest );
 		CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
-		if( pObjDst && pObjSrc ) 
+		if( pObjDst && pObjSrc )
 		{
 			SetPos( pObjDst->GetPos() + D3DXVECTOR3( .0f, 1.0f, .0f) );
 			SetAngle( 180.0f - pObjSrc->GetAngle() ); // Match the caster's direction.
@@ -2050,7 +2050,7 @@ CSfxSkillVagCleanHit::~CSfxSkillVagCleanHit()
 void CSfxSkillVagCleanHit::Process()
 {
 	CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
-	if( IsValidObj(pObjSrc) ) 
+	if( IsValidObj(pObjSrc) )
 	{
 		SetPos( m_vPosDest );		// Always spawned at the target point.
 		SetAngle( 180.0f - pObjSrc->GetAngle() ); // Match the caster's direction.
@@ -2059,7 +2059,7 @@ void CSfxSkillVagCleanHit::Process()
 		Delete();
 
 	m_nFrame++;
-	
+
 }
 void CSfxSkillVagCleanHit::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
@@ -2080,7 +2080,7 @@ CSfxFixed::~CSfxFixed()
 void CSfxFixed::Process()
 {
 	CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
-	if( IsValidObj(pObjSrc) ) 
+	if( IsValidObj(pObjSrc) )
 	{
 		SetPos( m_vPosDest );		// Always spawned at the target point.
 	}
@@ -2092,7 +2092,7 @@ void CSfxFixed::Process()
 	else
 	{
 		// Repeating animation
-		if( m_pSfxObj->Process() )		
+		if( m_pSfxObj->Process() )
 			m_pSfxObj->m_nCurFrame = 0;
 		if( m_nSec != -1 )		// If it is not infinite repeat (-1)
 		{
@@ -2100,7 +2100,7 @@ void CSfxFixed::Process()
 				Delete();
 		}
 	}
-	
+
 	m_nFrame++;
 }
 
@@ -2122,9 +2122,9 @@ CSfxSkillVagBrandish::~CSfxSkillVagBrandish()
 void CSfxSkillVagBrandish::Process()
 {
 	m_nFrame++;
-	{ 
+	{
 		CMover* pObjDst = (CMover*)prj.GetCtrl( m_idDest );
-		if( pObjDst ) 
+		if( pObjDst )
 		{
 			SetPos( pObjDst->GetPos() + D3DXVECTOR3( .0f, 1.0f, .0f)  );
 			SetAngle( 180.0f - pObjDst->GetAngle() );
@@ -2174,13 +2174,13 @@ CSfxSkillMerSplmash::~CSfxSkillMerSplmash()
 void CSfxSkillMerSplmash::Process()
 {
 	CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
-	if(m_nFrame==0 && pObjSrc) 
+	if(m_nFrame==0 && pObjSrc)
 	{
 		SetPos(pObjSrc->GetPos());
 		SetAngle(180.0f-pObjSrc->GetAngle());
 	}
 	m_pSfxObj->Process();
-	if( m_nFrame > 85 ) 
+	if( m_nFrame > 85 )
 	{
 		if( m_SfxObj2.Process() )
 		{
@@ -2198,7 +2198,7 @@ void CSfxSkillMerSplmash::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->m_vScale = GetScale();
 	m_SfxObj2.m_vScale = GetScale();
 	m_pSfxObj->Render( pd3dDevice );
-	if(m_nFrame>85) 
+	if(m_nFrame>85)
 	{
 		if( !g_Option.m_bSFXRenderOff )
 			m_SfxObj2.Render( pd3dDevice );
@@ -2273,21 +2273,21 @@ void CSfxSkillAssTampinghole::Process()
 	}
 
 	CMover* pObjSrc  = (CMover*)prj.GetCtrl( m_idSrc );
-	
+
 	if( IsValidObj( pObjSrc ) )
 	{
 		m_pSfxObj->m_vPos = GetPos();
 		m_pSfxObj->m_vPos.y += 1.0f;
-		
+
 		m_pSfxObj->m_vRotate.y = 180 - pObjSrc->GetAngle();
-		
+
 		D3DXMATRIX mRot;
 		D3DXVECTOR3 vDir = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 		D3DXMatrixRotationY( &mRot, D3DXToRadian( m_pSfxObj->m_vRotate.y ) );
 		D3DXVec3TransformCoord( &vDir, &vDir, &mRot );
-		
+
 		D3DXVec3Normalize( &vDir, &vDir );
-		
+
 		m_pSfxObj->m_vPos += vDir*1.0f;
 	}
 	else
@@ -2338,7 +2338,7 @@ void CSfxNpcDirSteam::Process()
 			case RANK_BOSS:
 				{
 					m_pSfxObj->m_vRotate.y = 180 - pObjSrc->GetAngle();
-					
+
 					CModelObject *pModel = (CModelObject *)pObjSrc->m_pModel;
 					D3DXVECTOR3 v;
 					pModel->GetEventPos( &v, 0 );
@@ -2354,33 +2354,33 @@ void CSfxNpcDirSteam::Process()
 	}
 	else
 		Delete();
-	
+
 	if( m_fInit )
 	{
  		vDir                  = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 		D3DXVECTOR3 vDestNor  = pObjDest->GetPos() - m_pSfxObj->m_vPos;
 		D3DXVECTOR3 vAxis;
 		D3DXQUATERNION   qRot;
-		
+
 		FLOAT       fTheta;
 		D3DXVec3Normalize( &vDestNor, &vDestNor );
 		D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
 		fTheta = D3DXVec3Dot( &vDir, &vDestNor );
 		D3DXQuaternionRotationAxis( &qRot, &vAxis, acosf( fTheta ) );
-		
+
 		D3DXVECTOR3 vYPW;
 		QuaternionRotationToYPW( qRot, vYPW );
-		
+
 		m_pSfxObj->m_vRotate.x = D3DXToDegree(vYPW.x);
 		m_pSfxObj->m_vRotate.y = D3DXToDegree(vYPW.y);
 		m_pSfxObj->m_vRotate.z = D3DXToDegree(vYPW.z);
-		
+
 		if( m_pSfxObj->m_vRotate.x >= 45.0f )
 			m_pSfxObj->m_vRotate.x = 45.0f;
-		
+
 		if( m_pSfxObj->m_vRotate.z >= 45.0f )
 			m_pSfxObj->m_vRotate.z = 45.0f;
-		
+
 		m_fInit = FALSE;
 	}
 }
@@ -2449,20 +2449,20 @@ CSfxSkillMagStrongWind::CSfxSkillMagStrongWind()
 CSfxSkillMagStrongWind::~CSfxSkillMagStrongWind()
 {
 }
-				  
+
 void CSfxSkillMagStrongWind::Process()
 {
-	if(m_nFrame==0) 
+	if(m_nFrame==0)
 	{
 		CMover* pObjSrc = prj.GetMover( m_idSrc );
-		if(IsValidObj(pObjSrc)) 
+		if(IsValidObj(pObjSrc))
 			m_pSfxObj->m_vPos = pObjSrc->GetPos();
 	}
 	CMover* pObjDest = prj.GetMover( m_idDest );
-	if(IsValidObj(pObjDest)) 
+	if(IsValidObj(pObjDest))
 		m_SfxObj2.m_vPos = pObjDest->GetPos();
 
-	if( m_bHit == FALSE ) 
+	if( m_bHit == FALSE )
 	{
 		m_pSfxObj->Process();
 		if( m_pSfxObj->m_nCurFrame == 60 )
@@ -2478,9 +2478,9 @@ void CSfxSkillMagStrongWind::Process()
 		fAngle = atan2( vDelta.x, -vDelta.z );
 		fAngle = D3DXToDegree( fAngle );
 		m_pSfxObj->m_vRotate.y = m_SfxObj2.m_vRotate.y = fAngle;
-		if( D3DXVec3Length(&vDelta) < 0.2f ) 
+		if( D3DXVec3Length(&vDelta) < 0.2f )
 		{
-			PLAYSND( SND_PC_SKILLM_STRONGWIND2, &GetPos() );     
+			PLAYSND( SND_PC_SKILLM_STRONGWIND2, &GetPos() );
 			m_bHit = TRUE;
 		} else
 			m_fAngle = fAngle;	// The reason for putting it in the else is that the angle may be inaccurate when too close..
@@ -2500,14 +2500,14 @@ void CSfxSkillMagStrongWind::Process()
 					fAngle = 0;		fDmgPower = 0;
 				}
 			}
-			
+
 			DamageToTarget( 0, (float)( fAngle ), fDmgPower );
 			// At the moment of hitting the target, apply an external force of 0.x at the angle of impact.
 			if( IsValidObj(pObjDest) )
 			{
 				// During damage fly
 					if( (pObjDest->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) == 0 )
-						AngleToVectorXZ( &pObjDest->m_pActMover->m_vDeltaE, m_fAngle, fDmgPower );	
+						AngleToVectorXZ( &pObjDest->m_pActMover->m_vDeltaE, m_fAngle, fDmgPower );
 			}
 		}
 		if(m_SfxObj2.Process()) {
@@ -2519,11 +2519,11 @@ void CSfxSkillMagStrongWind::Process()
 void CSfxSkillMagStrongWind::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pSfxObj->m_vScale = GetScale();
-	if(m_bHit==FALSE) 
+	if(m_bHit==FALSE)
 	{
 		m_pSfxObj->Render( pd3dDevice );
 	}
-	else 
+	else
 	{
 		if( !g_Option.m_bSFXRenderOff )
 			m_SfxObj2.Render( pd3dDevice );
@@ -2540,7 +2540,7 @@ CSfxSkillMagSwordWind::~CSfxSkillMagSwordWind()
 }
 void CSfxSkillMagSwordWind::Process()
 {
-	if(m_nFrame==0) 
+	if(m_nFrame==0)
 	{
 		CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
 		if(pObjSrc) m_pSfxObj->m_vPos=pObjSrc->GetPos()+D3DXVECTOR3(.0f,0.0f,.0f);
@@ -2548,7 +2548,7 @@ void CSfxSkillMagSwordWind::Process()
 	CMover* pObjDest = (CMover*)prj.GetCtrl( m_idDest );
 	if(pObjDest) m_SfxObj2.m_vPos=pObjDest->GetPos()+D3DXVECTOR3(.0f,0.0f,.0f);
 
-	if(m_bHit==FALSE) 
+	if(m_bHit==FALSE)
 	{
 		m_pSfxObj->Process();
 		if(m_pSfxObj->m_nCurFrame>=30)
@@ -2570,18 +2570,18 @@ void CSfxSkillMagSwordWind::Process()
 			fAngle=(float)(atan(vDelta.x/vDelta.z)*180/3.1415926f);
 		}
 		m_pSfxObj->m_vRotate.y=m_SfxObj2.m_vRotate.y=fAngle;
-		if(D3DXVec3Length(&vDelta)<.4f) 
+		if(D3DXVec3Length(&vDelta)<.4f)
 		{
-			PLAYSND( SND_PC_SKILLM_SWORDWIND2, &GetPos() );     
+			PLAYSND( SND_PC_SKILLM_SWORDWIND2, &GetPos() );
 			m_bHit=TRUE;
 		}
 	}
-	else 
+	else
 	{
 		if(m_SfxObj2.m_nCurFrame==0)
 			DamageToTarget();
-		
-		if(m_SfxObj2.Process()) 
+
+		if(m_SfxObj2.Process())
 			Delete();
 	}
 	m_nFrame++;
@@ -2589,11 +2589,11 @@ void CSfxSkillMagSwordWind::Process()
 void CSfxSkillMagSwordWind::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pSfxObj->m_vScale = GetScale();
-	if(m_bHit==FALSE) 
+	if(m_bHit==FALSE)
 	{
 		m_pSfxObj->Render( pd3dDevice );
 	}
-	else 
+	else
 	{
 		if( !g_Option.m_bSFXRenderOff )
 			m_SfxObj2.Render( pd3dDevice );
@@ -2610,7 +2610,7 @@ CSfxSkillMagFireBoomerang::~CSfxSkillMagFireBoomerang()
 }
 void CSfxSkillMagFireBoomerang::Process()
 {
-	if(m_nFrame==0) 
+	if(m_nFrame==0)
 	{
 		CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
 		if(pObjSrc) m_pSfxObj->m_vPos=pObjSrc->GetPos()+D3DXVECTOR3(.0f,1.0f,.0f);
@@ -2621,7 +2621,7 @@ void CSfxSkillMagFireBoomerang::Process()
 		m_SfxObj2.m_vPos = pObjDest->GetPos() + D3DXVECTOR3(.0f,0.3f,.0f);
 		m_SfxObj2.m_vScale = D3DXVECTOR3( 2.0f, 2.0f, 2.0f );
 	}
-	if(m_bHit==FALSE) 
+	if(m_bHit==FALSE)
 	{
 		m_pSfxObj->Process();
 		if( m_pSfxObj->m_nCurFrame == 20 )
@@ -2639,27 +2639,27 @@ void CSfxSkillMagFireBoomerang::Process()
 		D3DXVECTOR3 vDestNor  = m_SfxObj2.m_vPos-m_pSfxObj->m_vPos;
 		D3DXVECTOR3 vAxis;
 		D3DXQUATERNION   qRot;
-		
+
 		FLOAT       fTheta;
 		D3DXVec3Normalize( &vDestNor, &vDestNor );
 		D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
 		fTheta = D3DXVec3Dot( &vDir, &vDestNor );
 		D3DXQuaternionRotationAxis( &qRot, &vAxis, acosf( fTheta ) );
-		
+
 		D3DXVECTOR3 vYPW;
-		
+
 		QuaternionRotationToYPW( qRot, vYPW );
 		m_pSfxObj->m_vRotate.x=m_SfxObj2.m_vRotate.x=D3DXToDegree(vYPW.x);
 		m_pSfxObj->m_vRotate.y=m_SfxObj2.m_vRotate.y=D3DXToDegree(vYPW.y);
 		m_pSfxObj->m_vRotate.z=m_SfxObj2.m_vRotate.z=D3DXToDegree(vYPW.z);
 
-		if( D3DXVec3Length( &vDelta ) < .2f ) 
+		if( D3DXVec3Length( &vDelta ) < .2f )
 		{
 			PLAYSND( SND_PC_SKILLM_FIREBOOMERANG2, &GetPos() );
 			m_bHit=TRUE;
 		}
 	}
-	else 
+	else
 	{
 		if(m_SfxObj2.m_nCurFrame==0)
 			DamageToTarget();
@@ -2672,11 +2672,11 @@ void CSfxSkillMagFireBoomerang::Process()
 void CSfxSkillMagFireBoomerang::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pSfxObj->m_vScale = GetScale();
-	if(m_bHit==FALSE) 
+	if(m_bHit==FALSE)
 	{
 		m_pSfxObj->Render2( pd3dDevice );
 	}
-	else 
+	else
 	{
 		if( !g_Option.m_bSFXRenderOff )
 			m_SfxObj2.Render( pd3dDevice );
@@ -2761,7 +2761,7 @@ void CSfxSkillMagHotAir::Process()
 		Delete();
 		return;
 	}
-	
+
 	BOOL bHitFrame = FALSE;
 	int	nPainFrame = (int)((pAddSkillProp->dwPainTime / 1000.0f) * SEC1);
 	if( (m_nFrame % nPainFrame) == 0 )	// Deal damage once every nPainFrame.
@@ -2810,7 +2810,7 @@ void CSfxDuelParty::Process()
 	case ENEMY_PVP_PARTY:
 		{
 			// If the src mover's troupe duel ended during process, delete.
-			if( pMover->m_nDuel != 2 || ( pMover->m_nDuel == 2 && ( pMover->m_nDuelState == 300 || pMover->m_nDuelState == 0 ) ) )		
+			if( pMover->m_nDuel != 2 || ( pMover->m_nDuel == 2 && ( pMover->m_nDuelState == 300 || pMover->m_nDuelState == 0 ) ) )
 			{
 				DeleteSfx( pMover );
 			}
@@ -2824,7 +2824,7 @@ void CSfxDuelParty::Process()
 			}
 			break;
 		}
-	case ENEMY_PK:		
+	case ENEMY_PK:
 		{
 			if( !( g_Neuz.m_NeuzEnemy.IsPKing( pMover->GetId() ) ) )
 			{
@@ -2854,7 +2854,7 @@ void	CSfxDuelParty::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	CMover *pMover = prj.GetMover( m_idSrc );
 	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 		return;
-			
+
 	if( pMover->HasBuff( BUFF_SKILL, SKILL_INDEX( 193, SI_ACR_SUP_DARKILLUSION ) ) || pMover->IsMode( TRANSPARENT_MODE ) )
 		return;
 
@@ -2864,7 +2864,7 @@ void	CSfxDuelParty::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 
 ////////////////////////////////////////////////////////////////
-CSfxSetItem::~CSfxSetItem() 
+CSfxSetItem::~CSfxSetItem()
 {
 	CMover *pMover = prj.GetMover( m_idSrc );
 	if( IsValidObj( pMover ) )
@@ -2897,7 +2897,7 @@ void	CSfxSetItem::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	CMover *pMover = prj.GetMover( m_idSrc );
 	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 		return;
-	
+
 	if( ((pMover->IsMode( TRANSPARENT_MODE ) ) == 0) )
 		CSfx::Render(pd3dDevice);
 }
@@ -2913,10 +2913,10 @@ void CSfxCollect::Process()
 		Delete();
 		return;
 	}
-	
+
 	D3DXVECTOR3 vPos;
 	((CModelObject *)pMover->m_pModel)->GetForcePos( &vPos, 0, PARTS_RWEAPON, pMover->GetMatrixWorld() );
-	
+
 	SetPos( vPos );
 
 	if( m_pSfxObj->Process() )
@@ -2925,7 +2925,7 @@ void CSfxCollect::Process()
 
 	if( m_pSfxObj->m_nCurFrame >= 145 ) // Section repeat.
 		m_pSfxObj->m_nCurFrame = 30; // reset to frame 0 to loop until it hits the target point.
-	
+
 	// If the player's state is that gathering has ended
 	if( pMover->m_pActMover->GetActionState() != OBJSTA_COLLECT )
 	{
@@ -2940,12 +2940,12 @@ void CSfxCollect::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
-	
+
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
-	
+
 	m_pSfxObj->m_vPos = GetPos();
 	m_pSfxObj->m_vRotate.y = GetAngle();
 	m_pSfxObj->m_vScale = GetScale();
@@ -2958,7 +2958,7 @@ void CSfxCollect::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 void CSfxMushmootCharge::Process()
 {
 	m_nFrame++;
-	
+
 	CMover *pMover = prj.GetMover( m_idSrc );
 	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
@@ -2970,15 +2970,15 @@ void CSfxMushmootCharge::Process()
 		Delete();
 		return;
 	}
-	
+
 	D3DXVECTOR3 vPos;
-	
+
 	((CModelObject *)pMover->m_pModel)->GetEventPos( &vPos, m_nEventPos );			// Forehead coordinates.
 	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );	// Convert to world space.
-	
+
 	SetPos( vPos );
 	SetAngle( -pMover->GetAngle() );
-	
+
 	if( m_pSfxObj->Process() )
 		m_pSfxObj->m_nCurFrame = 0;
 }
@@ -2989,12 +2989,12 @@ void CSfxMushmootCharge::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
-	
+
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
-	
+
 	m_pSfxObj->m_vPos = GetPos();
 	m_pSfxObj->m_vRotate.y = GetAngle();
 	m_pSfxObj->m_vScale = GetScale();
@@ -3006,7 +3006,7 @@ void CSfxMushmootCharge::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 void CSfxClockWorksCharge::Process()
 {
 	m_nFrame++;
-	
+
 	CMover *pMover = prj.GetMover( m_idSrc );
 	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
@@ -3018,15 +3018,15 @@ void CSfxClockWorksCharge::Process()
 		Delete();
 		return;
 	}
-	
+
 	D3DXVECTOR3 vPos;
 
 	((CModelObject *)pMover->m_pModel)->GetEventPos( &vPos, 2 );			// Forehead coordinates.
 	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );	// Convert to world space.
-	
+
 	SetPos( vPos );
 	SetAngle( -pMover->GetAngle() );
-	
+
 	if( m_pSfxObj->Process() )
 		m_pSfxObj->m_nCurFrame = 0;
 }
@@ -3037,12 +3037,12 @@ void CSfxClockWorksCharge::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
-	
+
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
-	
+
 	m_pSfxObj->m_vPos = GetPos();
 	m_pSfxObj->m_vRotate.y = GetAngle();
 	m_pSfxObj->m_vScale = GetScale();
@@ -3055,25 +3055,25 @@ void CSfxClockWorksCharge::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 void CSfxClockWorksCannon::Process()
 {
 	m_nFrame++;
-	
+
 	CMover *pMover = prj.GetMover( m_idSrc );
 	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
 	}
-	
+
 	D3DXVECTOR3 vPos;
 	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
-	
+
 	pModel->GetEventPos( &vPos, 1 );			// Left hand coordinates.
 	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );	// Convert to world space.
-	
+
 	D3DXMATRIX mLArm = *(pModel->GetMatrixBone( 9 ));		// 9 is L ForeArm
 	D3DXMatrixMultiply( &mLArm, pMover->GetMatrixWorldPtr(), &mLArm );
 	D3DXQUATERNION qLArm;
 	D3DXVECTOR3 vYPW;
-	
+
 	D3DXQuaternionRotationMatrix( &qLArm, &mLArm );			// Convert the left arm matrix to a quaternion.
 	QuaternionRotationToYPW( qLArm, vYPW );
 	vYPW.y += D3DXToRadian( -90.0f );
@@ -3082,7 +3082,7 @@ void CSfxClockWorksCannon::Process()
 	m_pSfxObj->m_vRotate.z = D3DXToDegree(vYPW.z);
 
 	SetPos( vPos );
-	
+
 	if( m_pSfxObj->Process() )
 		Delete();
 }
@@ -3093,12 +3093,12 @@ void CSfxClockWorksCannon::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
-	
+
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
-	
+
 	m_pSfxObj->m_vPos = GetPos();
 	m_pSfxObj->m_vScale = GetScale();
 	m_pSfxObj->m_matScale = m_matScale;
@@ -3122,7 +3122,7 @@ CSfxSkillMagIceMissile::~CSfxSkillMagIceMissile()
 }
 void CSfxSkillMagIceMissile::Process()
 {
-	if(m_nFrame==0) 
+	if(m_nFrame==0)
 	{
 		CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
 		if(pObjSrc) m_pSfxObj->m_vPos=pObjSrc->GetPos()+D3DXVECTOR3(.0f,1.0f,.0f);
@@ -3133,7 +3133,7 @@ void CSfxSkillMagIceMissile::Process()
 		m_SfxObj2.m_vPos = pObjDest->GetPos() + D3DXVECTOR3(.0f,0.3f,.0f);
 		m_SfxObj2.m_vScale = D3DXVECTOR3( 2.0f, 2.0f, 2.0f );
 	}
-	if(m_bHit==FALSE) 
+	if(m_bHit==FALSE)
 	{
 		if( m_pSfxObj->Process() )
 		{
@@ -3144,33 +3144,33 @@ void CSfxSkillMagIceMissile::Process()
 		m_pSfxObj->m_vPos+=vDelta*.2f;
 		SetPos(m_pSfxObj->m_vPos);
 		vDelta=m_pSfxObj->m_vPos - m_SfxObj2.m_vPos;
-		
-	    // Rotate the model direction using the magic object's direction vector~~~
+
+		// Rotate the model direction using the magic object's direction vector~~~
 		D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 		D3DXVECTOR3 vDestNor  = m_SfxObj2.m_vPos-m_pSfxObj->m_vPos;
 		D3DXVECTOR3 vAxis;
 		D3DXQUATERNION   qRot;
-		
+
 		FLOAT       fTheta;
 		D3DXVec3Normalize( &vDestNor, &vDestNor );
 		D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
 		fTheta = D3DXVec3Dot( &vDir, &vDestNor );
 		D3DXQuaternionRotationAxis( &qRot, &vAxis, acosf( fTheta ) );
-		
+
 		D3DXVECTOR3 vYPW;
-		
+
 		QuaternionRotationToYPW( qRot, vYPW );
 		m_pSfxObj->m_vRotate.x=m_SfxObj2.m_vRotate.x=D3DXToDegree(vYPW.x);
 		m_pSfxObj->m_vRotate.y=m_SfxObj2.m_vRotate.y=D3DXToDegree(vYPW.y);
 		m_pSfxObj->m_vRotate.z=m_SfxObj2.m_vRotate.z=D3DXToDegree(vYPW.z);
 
-		if( D3DXVec3Length( &vDelta ) < .2f ) 
+		if( D3DXVec3Length( &vDelta ) < .2f )
 		{
 			PLAYSND( SND_PC_SKILLM_FIREBOOMERANG2, &GetPos() );
 			m_bHit=TRUE;
 		}
 	}
-	else 
+	else
 	{
 		if(m_SfxObj2.m_nCurFrame==0)
 			DamageToTarget();
@@ -3183,11 +3183,11 @@ void CSfxSkillMagIceMissile::Process()
 void CSfxSkillMagIceMissile::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pSfxObj->m_vScale = GetScale();
-	if(m_bHit==FALSE) 
+	if(m_bHit==FALSE)
 	{
 		m_pSfxObj->Render2( pd3dDevice );
 	}
-	else 
+	else
 	{
 		if( !g_Option.m_bSFXRenderOff )
 			m_SfxObj2.Render( pd3dDevice );
@@ -3206,7 +3206,7 @@ CSfxSkillMagLightningBall::~CSfxSkillMagLightningBall()
 }
 void CSfxSkillMagLightningBall::Process()
 {
-	if(m_nFrame==0) 
+	if(m_nFrame==0)
 	{
 		CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
 		if(pObjSrc) m_pSfxObj->m_vPos=pObjSrc->GetPos()+D3DXVECTOR3(.0f,1.0f,.0f);
@@ -3217,7 +3217,7 @@ void CSfxSkillMagLightningBall::Process()
 		m_SfxObj2.m_vPos = pObjDest->GetPos() + D3DXVECTOR3(.0f,0.3f,.0f);
 		m_SfxObj2.m_vScale = D3DXVECTOR3( 2.0f, 2.0f, 2.0f );
 	}
-	if(m_bHit==FALSE) 
+	if(m_bHit==FALSE)
 	{
 		if( m_pSfxObj->Process() )
 		{
@@ -3228,33 +3228,33 @@ void CSfxSkillMagLightningBall::Process()
 		m_pSfxObj->m_vPos+=vDelta*.2f;
 		SetPos(m_pSfxObj->m_vPos);
 		vDelta=m_pSfxObj->m_vPos - m_SfxObj2.m_vPos;
-		
+
 		// Rotate the model direction using the magic object's direction vector~~~
 		D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 		D3DXVECTOR3 vDestNor  = m_SfxObj2.m_vPos-m_pSfxObj->m_vPos;
 		D3DXVECTOR3 vAxis;
 		D3DXQUATERNION   qRot;
-		
+
 		FLOAT       fTheta;
 		D3DXVec3Normalize( &vDestNor, &vDestNor );
 		D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
 		fTheta = D3DXVec3Dot( &vDir, &vDestNor );
 		D3DXQuaternionRotationAxis( &qRot, &vAxis, acosf( fTheta ) );
-		
+
 		D3DXVECTOR3 vYPW;
-		
+
 		QuaternionRotationToYPW( qRot, vYPW );
 		m_pSfxObj->m_vRotate.x=m_SfxObj2.m_vRotate.x=D3DXToDegree(vYPW.x);
 		m_pSfxObj->m_vRotate.y=m_SfxObj2.m_vRotate.y=D3DXToDegree(vYPW.y);
 		m_pSfxObj->m_vRotate.z=m_SfxObj2.m_vRotate.z=D3DXToDegree(vYPW.z);
-		
-		if( D3DXVec3Length( &vDelta ) < .2f ) 
+
+		if( D3DXVec3Length( &vDelta ) < .2f )
 		{
 			PLAYSND( SND_PC_SKILLM_FIREBOOMERANG2, &GetPos() );
 			m_bHit=TRUE;
 		}
 	}
-	else 
+	else
 	{
 		if(m_SfxObj2.m_nCurFrame==0)
 			DamageToTarget();
@@ -3267,11 +3267,11 @@ void CSfxSkillMagLightningBall::Process()
 void CSfxSkillMagLightningBall::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pSfxObj->m_vScale = GetScale();
-	if(m_bHit==FALSE) 
+	if(m_bHit==FALSE)
 	{
 		m_pSfxObj->Render2( pd3dDevice );
 	}
-	else 
+	else
 	{
 		if( !g_Option.m_bSFXRenderOff )
 			m_SfxObj2.Render( pd3dDevice );
@@ -3289,7 +3289,7 @@ CSfxSkillMagSpikeStone::~CSfxSkillMagSpikeStone()
 }
 void CSfxSkillMagSpikeStone::Process()
 {
-	if(m_nFrame==0) 
+	if(m_nFrame==0)
 	{
 		CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
 		if(pObjSrc) m_pSfxObj->m_vPos=pObjSrc->GetPos()+D3DXVECTOR3(.0f,1.0f,.0f);
@@ -3300,7 +3300,7 @@ void CSfxSkillMagSpikeStone::Process()
 		m_SfxObj2.m_vPos = pObjDest->GetPos() + D3DXVECTOR3(.0f,0.3f,.0f);
 		m_SfxObj2.m_vScale = D3DXVECTOR3( 2.0f, 2.0f, 2.0f );
 	}
-	if(m_bHit==FALSE) 
+	if(m_bHit==FALSE)
 	{
 		if( m_pSfxObj->Process() )
 		{
@@ -3311,33 +3311,33 @@ void CSfxSkillMagSpikeStone::Process()
 		m_pSfxObj->m_vPos+=vDelta*.2f;
 		SetPos(m_pSfxObj->m_vPos);
 		vDelta=m_pSfxObj->m_vPos - m_SfxObj2.m_vPos;
-		
+
 		// Rotate the model direction using the magic object's direction vector~~~
 		D3DXVECTOR3 vDir      = D3DXVECTOR3( 0.0f, 0.0f, 1.0f );
 		D3DXVECTOR3 vDestNor  = m_SfxObj2.m_vPos-m_pSfxObj->m_vPos;
 		D3DXVECTOR3 vAxis;
 		D3DXQUATERNION   qRot;
-		
+
 		FLOAT       fTheta;
 		D3DXVec3Normalize( &vDestNor, &vDestNor );
 		D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
 		fTheta = D3DXVec3Dot( &vDir, &vDestNor );
 		D3DXQuaternionRotationAxis( &qRot, &vAxis, acosf( fTheta ) );
-		
+
 		D3DXVECTOR3 vYPW;
-		
+
 		QuaternionRotationToYPW( qRot, vYPW );
 		m_pSfxObj->m_vRotate.x=m_SfxObj2.m_vRotate.x=D3DXToDegree(vYPW.x);
 		m_pSfxObj->m_vRotate.y=m_SfxObj2.m_vRotate.y=D3DXToDegree(vYPW.y);
 		m_pSfxObj->m_vRotate.z=m_SfxObj2.m_vRotate.z=D3DXToDegree(vYPW.z);
-		
-		if( D3DXVec3Length( &vDelta ) < .2f ) 
+
+		if( D3DXVec3Length( &vDelta ) < .2f )
 		{
 			PLAYSND( SND_PC_SKILLM_FIREBOOMERANG2, &GetPos() );
 			m_bHit=TRUE;
 		}
 	}
-	else 
+	else
 	{
 		if(m_SfxObj2.m_nCurFrame==0)
 			DamageToTarget();
@@ -3350,11 +3350,11 @@ void CSfxSkillMagSpikeStone::Process()
 void CSfxSkillMagSpikeStone::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pSfxObj->m_vScale = GetScale();
-	if(m_bHit==FALSE) 
+	if(m_bHit==FALSE)
 	{
 		m_pSfxObj->Render2( pd3dDevice );
 	}
-	else 
+	else
 	{
 		if( !g_Option.m_bSFXRenderOff )
 			m_SfxObj2.Render( pd3dDevice );
@@ -3365,26 +3365,26 @@ void CSfxSkillMagSpikeStone::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 void CSfxRotate::Process()
 {
 	m_nFrame++;
-	
+
 	CMover *pMover = prj.GetMover( m_idSrc );
 	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
 	}
-	
+
 	D3DXVECTOR3 vPos;
 	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
 	pModel->GetEventPos( &vPos, 0 );	// Back coordinates
-	
+
 	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );
 
 	SetPos( vPos );
 	SetAngle( -pMover->GetAngle() );
-	
+
 	if( m_pSfxObj->Process() )
 		m_pSfxObj->m_nCurFrame = 0;
-	
+
 	if( m_nSec != -1 )		// If it is not infinite repeat (-1)
 	{
 		if( m_nFrame > ( m_nSec * 60 ) )
@@ -3398,12 +3398,12 @@ void CSfxRotate::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
-	
+
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
-	
+
 	CMover *pMover = prj.GetMover( m_idSrc );
 	if( IsInvalidObj( pMover ) )
 		return;
@@ -3411,11 +3411,11 @@ void CSfxRotate::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	D3DXVECTOR3 vPos;
 	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
 	pModel->GetEventPos( &vPos, 0 );	// Back coordinates
-	
+
 	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );
-	
+
 	SetPos( vPos );
-	
+
 	m_pSfxObj->m_vPos = GetPos();
 	m_pSfxObj->m_vRotate.y = GetAngle();
 	m_pSfxObj->m_vScale = GetScale();
@@ -3443,11 +3443,11 @@ CSfxShoot::~CSfxShoot()
 }
 
 // Register effect for when hit
-void CSfxShoot::SetHitSfx( LPCTSTR szFileName, OBJID idSrc, OBJID idDst, FLOAT fScale ) 
-{ 
+void CSfxShoot::SetHitSfx( LPCTSTR szFileName, OBJID idSrc, OBJID idDst, FLOAT fScale )
+{
 }
-void CSfxShoot::SetHitSfx( DWORD dwIndex, OBJID idSrc, OBJID idDst, FLOAT fScale ) 
-{ 
+void CSfxShoot::SetHitSfx( DWORD dwIndex, OBJID idSrc, OBJID idDst, FLOAT fScale )
+{
 }
 
 
@@ -3467,7 +3467,7 @@ void CSfxShoot::Process()
 		m_vPosDest = pObjDest->GetPos() + D3DXVECTOR3( 0, 1.0f, 0 );
 	}
 
-	if( m_bHit == FALSE ) 
+	if( m_bHit == FALSE )
 	{
 		if( m_pSfxObj->Process() )		// Animation loops.
 		{
@@ -3479,7 +3479,7 @@ void CSfxShoot::Process()
 		vPos += vDelta * 0.2f;			// determine the speed from that vector and move the coordinates.
 		m_pSfxObj->m_vPos = vPos;
 		SetPos( vPos );
-		
+
 		if( m_bDir )
 		{
 			// Rotate the model direction using the magic object's direction vector~~~
@@ -3487,21 +3487,21 @@ void CSfxShoot::Process()
 			D3DXVECTOR3 vDestNor  = m_vPosDest - m_pSfxObj->m_vPos;
 			D3DXVECTOR3 vAxis;
 			D3DXQUATERNION   qRot;
-			
+
 			FLOAT       fTheta;
 			D3DXVec3Normalize( &vDestNor, &vDestNor );
 			D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
 			fTheta = D3DXVec3Dot( &vDir, &vDestNor );
 			D3DXQuaternionRotationAxis( &qRot, &vAxis, acosf( fTheta ) );
-			
+
 			D3DXVECTOR3 vYPW;
-			
+
 			QuaternionRotationToYPW( qRot, vYPW );
 			m_pSfxObj->m_vRotate.x = /*m_SfxObj2.m_vRotate.x = */D3DXToDegree(vYPW.x);
 			m_pSfxObj->m_vRotate.y = /*m_SfxObj2.m_vRotate.y = */D3DXToDegree(vYPW.y);
 			m_pSfxObj->m_vRotate.z = /*m_SfxObj2.m_vRotate.z = */D3DXToDegree(vYPW.z);
 		}
-		
+
 		vDelta = m_pSfxObj->m_vPos - m_vPosDest;		// Distance to the target
 		if( D3DXVec3LengthSq( &vDelta ) < 0.2f * 0.2f )		// Collide when it gets within the explosion distance.
 		{
@@ -3550,16 +3550,16 @@ CSfxShootWave::~CSfxShootWave()
 }
 
 // Register effect for when hit
-void CSfxShootWave::SetHitSfx( LPCTSTR szFileName, OBJID idSrc, OBJID idDst, FLOAT fScale ) 
-{ 
+void CSfxShootWave::SetHitSfx( LPCTSTR szFileName, OBJID idSrc, OBJID idDst, FLOAT fScale )
+{
 	m_SfxObj2.SetSfx( szFileName );		// Load the effect for when it hits and explodes.
 
 	m_fHitScale = fScale;
 }
-void CSfxShootWave::SetHitSfx( DWORD dwIndex, OBJID idSrc, OBJID idDst, FLOAT fScale ) 
-{ 
+void CSfxShootWave::SetHitSfx( DWORD dwIndex, OBJID idSrc, OBJID idDst, FLOAT fScale )
+{
 	m_SfxObj2.SetSfx( dwIndex );		// Load the effect for when it hits and explodes.
-	
+
 	m_fHitScale = fScale;
 }
 
@@ -3604,15 +3604,15 @@ void CSfxShootWave::Process()
 	{
 		m_pSfxObj->m_nCurFrame = 0;
 	}
-	
-	if( m_bHit == FALSE ) 
+
+	if( m_bHit == FALSE )
 	{
 		D3DXVECTOR3 vDelta = m_SfxObj2.m_vPos - m_pSfxObj->m_vPos;
 		D3DXVec3Normalize( &vDelta, &vDelta );		// Get the unit vector toward the target, and
 		D3DXVECTOR3 vPos = GetPos(), vTemp;
 
 		CWorld *pWorld = GetWorld();
-		if( pWorld == NULL )	
+		if( pWorld == NULL )
 		{
 			Delete();
 			return;
@@ -3625,7 +3625,7 @@ void CSfxShootWave::Process()
 		vPos.y	= m_SfxObj2.m_vPos.y;		// ˬ
 		m_pSfxObj->m_vPos = vPos;
 		SetPos( vPos );
-		
+
 		if( m_bDir )
 		{
 			// Rotate the model direction using the magic object's direction vector~~~
@@ -3633,21 +3633,21 @@ void CSfxShootWave::Process()
 			D3DXVECTOR3 vDestNor  = m_pSfxObj->m_vPos - m_SfxObj2.m_vPos;
 			D3DXVECTOR3 vAxis;
 			D3DXQUATERNION   qRot;
-			
+
 			FLOAT       fTheta;
 			D3DXVec3Normalize( &vDestNor, &vDestNor );
 			D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
 			fTheta = D3DXVec3Dot( &vDir, &vDestNor );
 			D3DXQuaternionRotationAxis( &qRot, &vAxis, acosf( fTheta ) );
-			
+
 			D3DXVECTOR3 vYPW;
-			
+
 			QuaternionRotationToYPW( qRot, vYPW );
 			m_pSfxObj->m_vRotate.x = m_SfxObj2.m_vRotate.x = D3DXToDegree(vYPW.x);
 			m_pSfxObj->m_vRotate.y = m_SfxObj2.m_vRotate.y = D3DXToDegree(vYPW.y);
 			m_pSfxObj->m_vRotate.z = m_SfxObj2.m_vRotate.z = D3DXToDegree(vYPW.z);
 		}
-		
+
 		vDelta = m_pSfxObj->m_vPos - m_SfxObj2.m_vPos;		// Distance to the target
 		if( D3DXVec3LengthSq( &vDelta ) < 0.4f * 0.4f )		// Collide when it gets within the explosion distance.
 		{
@@ -3657,7 +3657,7 @@ void CSfxShootWave::Process()
 			DamageToTarget();
 		}
 	}
-	else 
+	else
 	{
 		if( m_SfxObj2.Process() )		// End when the animation is all finished.
 			Delete();
@@ -3677,13 +3677,13 @@ void CSfxShootWave::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			m_pSfxObj->Render2( pd3dDevice );
 		}
 	}
-	
-	if( m_bHit == FALSE ) 
+
+	if( m_bHit == FALSE )
 	{
 		m_pSfxObj->m_vPos = GetPos();
 		m_pSfxObj->Render2( pd3dDevice );
 	}
-	else 
+	else
 	{
 		if( !g_Option.m_bSFXRenderOff )
 			m_SfxObj2.Render( pd3dDevice );
@@ -3695,14 +3695,14 @@ void CSfxShootWave::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 void CSfxPartsLink::Process()
 {
 	m_nFrame++;
-	
+
 	CMover *pMover = prj.GetMover( m_idSrc );
 	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
 	}
-	
+
 	D3DXVECTOR3 vPos;
 
 	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
@@ -3713,9 +3713,9 @@ void CSfxPartsLink::Process()
 	{
 		pModel->GetHandPos( &vPos, PARTS_LWEAPON, pMover->GetMatrixWorld() );
 	}
-	
+
 	SetPos( vPos );
-	
+
 	if( m_pSfxObj->Process() )
 	{
 		m_bEndFrame = TRUE;
@@ -3728,12 +3728,12 @@ void CSfxPartsLink::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
-	
+
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
-	
+
 	m_pSfxObj->m_vPos = GetPos();
 	m_pSfxObj->m_vRotate.y = GetAngle();
 	m_pSfxObj->m_vScale = GetScale();
@@ -3748,7 +3748,7 @@ void CSfxPartsLinkBlade::Process() // Blade part effect disappears when the mele
 	CSfxPartsLink::Process();
 
 	CMover *pMover = prj.GetMover( m_idSrc );
-	
+
 	// Release when the melee skill motion ends.
 	if( pMover && (pMover->m_pActMover->GetState() & OBJSTA_ATK_ALL) != OBJSTA_ATK_MELEESKILL )
 	{
@@ -3759,7 +3759,7 @@ void CSfxPartsLinkBlade::Process() // Blade part effect disappears when the mele
 void CSfxPartsLinkJst::Process() // Jester part effect disappears at the end frame
 {
 	CSfxPartsLink::Process();
-	
+
 	if( m_bEndFrame )
 	{
 		Delete();		// Delete sfx.
@@ -3771,16 +3771,16 @@ void CSfxPartsLinkJst::Process() // Jester part effect disappears at the end fra
 void CSfxAllowPartsLink::Process()
 {
 	m_nFrame++;
-	
+
 	CMover *pMover = prj.GetMover( m_idSrc );
 	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
 	}
-	
+
 	D3DXVECTOR3 vPos;
-	
+
 	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
 	if( m_nPartsLink == 0 )		// Right hand
 	{
@@ -3789,9 +3789,9 @@ void CSfxAllowPartsLink::Process()
 	{
 		pModel->GetHandPos( &vPos, PARTS_LWEAPON, pMover->GetMatrixWorld() );
 	}
-	
+
 	SetPos( vPos );
-	
+
 	if( m_pSfxObj->Process() )
 		Delete();
 }
@@ -3802,7 +3802,7 @@ void CSfxAllowPartsLink::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
-	
+
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	// Do not render if there is no Model
 	if( lpModelElem == NULL )
@@ -3835,7 +3835,7 @@ CSfxPartsLinkShoulder::CSfxPartsLinkShoulder(): m_nOldEffectValue( NULL ), m_nOl
 	SetSkill(FALSE);
 #endif
 }
-CSfxPartsLinkShoulder::~CSfxPartsLinkShoulder() 
+CSfxPartsLinkShoulder::~CSfxPartsLinkShoulder()
 {
 	CMover *pMover = prj.GetMover( m_idSrc );
 	if( IsValidObj( pMover ) )
@@ -3854,7 +3854,7 @@ void CSfxPartsLinkShoulder::Process()
 		Delete();
 		return;
 	}
-	
+
 	int nAbilityOption	= pMover->GetSetItemClient();
 
 	if( nAbilityOption < 3 || nAbilityOption != m_nOldAbilityOption )
@@ -3884,17 +3884,17 @@ void	CSfxPartsLinkShoulder::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	if( pMover->GetWorld()->GetID() == WI_WORLD_QUIZ && pMover->IsPlayer() == TRUE && pMover->IsDisguise() == TRUE )
 		return;
-	
+
 	D3DXVECTOR3 vVel = D3DXVECTOR3( 0.0f, 0.04f, 0.0f );
 	D3DXVECTOR3 vPos;
 	D3DXMATRIX  mPartMatrix;
-	
+
 	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
 
 	if( m_nPartsLink == 0 )		// Right shoulder
 	{
 		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(15)), FLTempAddr( pMover->GetMatrixWorld() ) );
-	} 
+	}
 	else
 	if( m_nPartsLink == 1 )		// Left shoulder
 	{
@@ -3926,29 +3926,29 @@ void	CSfxPartsLinkShoulder::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		D3DXVec3Lerp( &vPos3, &vPos1, &vPos2, 0.6f );
 
 		mPartMatrix = mMatrix1;
-		mPartMatrix._41 = vPos3.x; 
-		mPartMatrix._42 = vPos3.y; 
-		mPartMatrix._43 = vPos3.z; 
+		mPartMatrix._41 = vPos3.x;
+		mPartMatrix._42 = vPos3.y;
+		mPartMatrix._43 = vPos3.z;
 	}
 	else
 	if( m_nPartsLink == 5 )   // Left shoulder + elbow interpolation
 	{
 		D3DXMATRIX  mMatrix1;
 		D3DXMATRIX  mMatrix2;
-		
+
 		D3DXMatrixMultiply( &mMatrix1, (pModel->GetMatrixBone(11)), FLTempAddr( pMover->GetMatrixWorld() ) );
 		D3DXMatrixMultiply( &mMatrix2, (pModel->GetMatrixBone(12)), FLTempAddr( pMover->GetMatrixWorld() ) );
-		
+
 		D3DXVECTOR3 vPos1 = D3DXVECTOR3( mMatrix1._41, mMatrix1._42, mMatrix1._43 );
 		D3DXVECTOR3 vPos2 = D3DXVECTOR3( mMatrix2._41, mMatrix2._42, mMatrix2._43 );
-		
+
 		D3DXVECTOR3 vPos3;
 		D3DXVec3Lerp( &vPos3, &vPos1, &vPos2, 0.6f );
-		
+
 		mPartMatrix = mMatrix1;
-		mPartMatrix._41 = vPos3.x; 
-		mPartMatrix._42 = vPos3.y; 
-		mPartMatrix._43 = vPos3.z; 
+		mPartMatrix._41 = vPos3.x;
+		mPartMatrix._42 = vPos3.y;
+		mPartMatrix._43 = vPos3.z;
 	}
 	else
 	if( m_nPartsLink == 6 )    // Middle of the body
@@ -3980,14 +3980,14 @@ void	CSfxPartsLinkShoulder::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	{
 		D3DXMatrixMultiply( &mPartMatrix, pModel->GetMatrixBone(m_nPartsLink), FLTempAddr( pMover->GetMatrixWorld() ) );
 	}
-		
-			
+
+
 	vPos.x = mPartMatrix._41;
 	vPos.y = mPartMatrix._42-0.05f;
 	vPos.z = mPartMatrix._43;
 
 	vPos -= m_v3Offset;
-	
+
 	SetPos( vPos );
 
 	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
@@ -4011,7 +4011,7 @@ void CSfxCursor::Process()
 	if( m_nSec != 0 )	// 0 means end after playing once.
 	{
 		// Repeating animation
-		if( m_pSfxObj->Process() )		
+		if( m_pSfxObj->Process() )
 			m_pSfxObj->m_nCurFrame = 0;
 	}
 
@@ -4031,18 +4031,18 @@ CSfxLinkMover::~CSfxLinkMover( )
 void CSfxLinkMover::Process( )
 {
 	m_nFrame++;
-	
+
 	CMover* pMover = prj.GetMover( m_idSrc );
 	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
 	}
-	
+
 	D3DXVECTOR3 vPos = pMover->GetPos( );
-	
+
 	SetPos( vPos );
-	
+
 	if( m_pSfxObj->Process() )
 	{
 		m_pSfxObj->m_nCurFrame = 0;
@@ -4055,7 +4055,7 @@ void CSfxLinkMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
-	
+
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	// Do not render if there is no Model
 	if( lpModelElem == NULL )
@@ -4066,9 +4066,9 @@ void CSfxLinkMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 
 	D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );
-	
+
 	D3DXVec3TransformCoord( &vPos, &vPos, pMover->GetMatrixWorldPtr() );
-	
+
 	SetPos( vPos );
 
 	m_pSfxObj->m_vPos = GetPos();
@@ -4078,7 +4078,7 @@ void CSfxLinkMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render( pd3dDevice, NULL );
 }
 
-CSfxHitParts::CSfxHitParts( const HIT_PARTS eParts, BOOL bBuff ) 
+CSfxHitParts::CSfxHitParts( const HIT_PARTS eParts, BOOL bBuff )
 {
 	m_eHitParts = eParts;
 	m_bBuff = bBuff;
@@ -4091,15 +4091,15 @@ CSfxHitParts::~CSfxHitParts( )
 void CSfxHitParts::Process( )
 {
 	m_nFrame++;
-	
+
 	CMover* pMover = prj.GetMover( m_idDest );
 	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
 	}
-	
-	
+
+
 	if( m_pSfxObj->Process() )
 	{
 		if( m_bBuff )
@@ -4114,7 +4114,7 @@ void CSfxHitParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
-	
+
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	// Do not render if there is no Model
 	if( lpModelElem == NULL )
@@ -4138,7 +4138,7 @@ void CSfxHitParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	switch( m_eHitParts )
 	{
-	case HIT_BODY : 
+	case HIT_BODY :
 		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(2)), FLTempAddr( pMover->GetMatrixWorld() ) );
 		break;
 	case HIT_OVERHEAD:
@@ -4155,14 +4155,14 @@ void CSfxHitParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	//Set Roatation
 	D3DXQUATERNION qRst;
 	D3DXVECTOR3 vYPW;
-	
+
 	D3DXQuaternionRotationMatrix( &qRst, &mPartMatrix );			// Convert the left arm matrix to a quaternion.
 	QuaternionRotationToYPW( qRst, vYPW );
 	vYPW.y += D3DXToRadian( -90.0f );
 	m_pSfxObj->m_vRotate.x = D3DXToDegree(vYPW.x);
 	m_pSfxObj->m_vRotate.y = D3DXToDegree(vYPW.y);
 	m_pSfxObj->m_vRotate.z = D3DXToDegree(vYPW.z);
-	
+
 
 	m_pSfxObj->m_vPos = GetPos();
 	m_pSfxObj->m_vScale = GetScale();
@@ -4170,7 +4170,7 @@ void CSfxHitParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->Render2( pd3dDevice, NULL );
 }
 
-CSfxAttackParts::CSfxAttackParts( const HIT_PARTS eParts ) 
+CSfxAttackParts::CSfxAttackParts( const HIT_PARTS eParts )
 {
 	m_eHitParts = eParts;
 }
@@ -4182,15 +4182,15 @@ CSfxAttackParts::~CSfxAttackParts( )
 void CSfxAttackParts::Process( )
 {
 	m_nFrame++;
-	
+
 	CMover* pMover = prj.GetMover( m_idSrc );
 	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
 	}
-	
-	
+
+
 	if( m_pSfxObj->Process() )
 	{
 		Delete();
@@ -4203,7 +4203,7 @@ void CSfxAttackParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
-	
+
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	// Do not render if there is no Model
 	if( lpModelElem == NULL )
@@ -4227,7 +4227,7 @@ void CSfxAttackParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	switch( m_eHitParts )
 	{
-	case HIT_BODY : 
+	case HIT_BODY :
 		D3DXMatrixMultiply( &mPartMatrix, (pModel->GetMatrixBone(2)), FLTempAddr( pMover->GetMatrixWorld() ) );
 		break;
 	case HIT_OVERHEAD:
@@ -4246,13 +4246,13 @@ void CSfxAttackParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	//Set Roatation
 	D3DXQUATERNION qRst;
 	D3DXVECTOR3 vYPW;
-	
+
 	D3DXQuaternionRotationMatrix( &qRst, &mPartMatrix );			// Convert the left arm matrix to a quaternion.
 	QuaternionRotationToYPW( qRst, vYPW );
 	m_pSfxObj->m_vRotate.x = D3DXToDegree(vYPW.x);
 	m_pSfxObj->m_vRotate.y = D3DXToDegree(vYPW.y);
 	m_pSfxObj->m_vRotate.z = D3DXToDegree(vYPW.z);
-	
+
 	m_pSfxObj->m_vPos = GetPos();
 	m_pSfxObj->m_vScale = GetScale();
 	m_pSfxObj->m_matScale = m_matScale;
@@ -4262,19 +4262,19 @@ void CSfxAttackParts::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 void CSfxRotate_New::Process()
 {
 	CSfx::Process();
-	
+
 	CMover *pMover = prj.GetMover( m_idSrc );
 	if( IsInvalidObj( pMover ) )	// If the src mover disappears during process, automatically delete
 	{
 		Delete();
 		return;
 	}
-	
+
 	D3DXVECTOR3 vPos = pMover->GetPos();
 	vPos.y += 0.5f;
 	SetPos( vPos );
 	SetAngle( -pMover->GetAngle() );
-	
+
 	if( m_pSfxObj->Process() )
 		m_pSfxObj->m_nCurFrame = 0;
 }
@@ -4285,16 +4285,16 @@ void CSfxRotate_New::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
-	
+
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	// Do not render if there is no Model
 	if( lpModelElem == NULL )
 		return;
-	
+
 	CMover *pMover = prj.GetMover( m_idSrc );
 	if( IsInvalidObj( pMover ) )
 		return;
-	
+
 	m_pSfxObj->m_vPos = GetPos();
 	m_pSfxObj->m_vRotate.y = GetAngle();
 	m_pSfxObj->m_vScale = GetScale();
@@ -4303,11 +4303,11 @@ void CSfxRotate_New::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 }
 
 //===============================================================================================================
-CSfxUnion::CSfxUnion( const OBJID _master, const char* _bone, const char* _sfx, N_PATTERN _pattern 
+CSfxUnion::CSfxUnion( const OBJID _master, const char* _bone, const char* _sfx, N_PATTERN _pattern
 					 /* = PATTERN_FIXED */, const float _scale /* = 1.0f */, int _sec /* = 0.0f */, float _angle /* = 0.0f */ )
 {
 	m_pSfxObj = NULL;
-	m_idMaster = _master;	
+	m_idMaster = _master;
 	m_strBone = CString( _bone );
 	m_strSfx = CString( _sfx );
 	m_fScale = _scale;
@@ -4317,7 +4317,7 @@ CSfxUnion::CSfxUnion( const OBJID _master, const char* _bone, const char* _sfx, 
 
 CSfxUnion::~CSfxUnion()
 {
-	
+
 }
 
 void CSfxUnion::Process( )
@@ -4332,7 +4332,7 @@ void CSfxUnion::Process( )
 	else
 	{
 		// Repeating animation
-		if( m_pSfxObj->Process() )		
+		if( m_pSfxObj->Process() )
 			m_pSfxObj->m_nCurFrame = 0;
 		if( m_nSec != -1 )		// If it is not infinite repeat (-1)
 		{
@@ -4347,10 +4347,10 @@ void CSfxUnion::Process( )
 		{
 			if( m_pSfxObj->m_pSfxBase->Part(j)->m_nType != SFXPARTTYPE_MESH )
 				continue;
-			
+
 			CModelObject* pMesh = NULL;
 			pMesh = g_SfxMeshMng.Mesh( m_pSfxObj->m_pSfxBase->Part(j)->m_strTex );
-			
+
 			if( pMesh )
 				pMesh->FrameMove();
 		}
@@ -4412,6 +4412,3 @@ BOOL CSfxUnion::UpdateByPattern_PROJECTILE( )
 void CSfxUnion::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 }
-
-
-

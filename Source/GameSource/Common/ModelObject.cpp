@@ -17,16 +17,16 @@ extern LPDIRECT3DVERTEXSHADER9	g_pSkiningVS;
 #endif
 
 BOOL	g_bUsableVS = TRUE;		// Can hardware vertex shader (1.1) be used?
-DWORD	g_dwUsablePS_Level = 0;		
+DWORD	g_dwUsablePS_Level = 0;
 
 extern float g_fHairLight;
 extern float s_fDiffuse[];
 extern float s_fAmbient[];
 extern D3DXVECTOR4 s_vLight;		// Light vector
 extern D3DXVECTOR4 s_vLightPos;		// Light position
-extern D3DXMATRIX s_mViewProj;		// 
-extern D3DXMATRIX s_mView;		// 
-extern D3DXMATRIX s_mProj;		// 
+extern D3DXMATRIX s_mViewProj;		//
+extern D3DXMATRIX s_mView;		//
+extern D3DXMATRIX s_mProj;		//
 
 extern BOOL s_bLight;
 
@@ -218,7 +218,7 @@ void CModelObject::RenderAttachModel(LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMAT
 			D3DXVECTOR3 vecAttachModel;
 			GetEventPos(&vecAttachModel, nEventIndex);
 			D3DXVec3TransformCoord(&vecAttachModel, &vecAttachModel, mWorld);
-			
+
 			D3DXMATRIX matRot, matAttachModel;
 			D3DXMatrixIdentity(&matRot);
 			D3DXMATRIX* matEventBone = GetMatrixBone(m_pBone->m_nEventParentIdx[nEventIndex]);
@@ -226,11 +226,11 @@ void CModelObject::RenderAttachModel(LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMAT
 
 			D3DXQUATERNION qEventBone;
 			D3DXVECTOR3 vYPW;
-	
+
 			D3DXQuaternionIdentity(&qEventBone);
 			D3DXQuaternionRotationMatrix(&qEventBone, &matAttachModel);
 			QuaternionRotationToYPW(qEventBone, vYPW);
-			
+
 			vYPW.x += D3DXToRadian(-90.0f);
 			vYPW.y += D3DXToRadian(90.0f);
 			D3DXMatrixRotationYawPitchRoll(&matRot,vYPW.y,vYPW.x,vYPW.z);
@@ -287,12 +287,12 @@ int CModelObject::RenderAttachModelElem(LPDIRECT3DDEVICE9 pd3dDevice, const D3DX
 		{
 			int		nMaxBone = m_pBone->m_nMaxBone;
 
-			if( nMaxBone > MAX_VS_BONE )	
+			if( nMaxBone > MAX_VS_BONE )
 				FLERROR_LOG( PROGRAM_NAME, _T( "overflow bone count - %d" ), nMaxBone );
 
 			for( i = 0; i < nMaxBone; i ++ )	// MAX_VS_BONE or fewer
 			{
-				mWorldTranspose = pmBonesInv[i] * pmBones[i];				
+				mWorldTranspose = pmBonesInv[i] * pmBones[i];
 				D3DXMatrixTranspose( &mWorldTranspose, &mWorldTranspose );		// After rotating the matrix.
 				m_pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&mWorldTranspose, 3 );		// Put it into the constant registers.
 			}
@@ -304,7 +304,7 @@ int CModelObject::RenderAttachModelElem(LPDIRECT3DDEVICE9 pd3dDevice, const D3DX
 		D3DXVECTOR4 vLightPos = s_vLightPos;
 
 		mViewProj = *mWorld * s_mView * s_mProj;
-		
+
 		D3DXMatrixTranspose( &mViewProjTranspose, &mViewProj );
 		D3DXMatrixTranspose( &mWorldTranspose, mWorld );
 
@@ -325,7 +325,7 @@ int CModelObject::RenderAttachModelElem(LPDIRECT3DDEVICE9 pd3dDevice, const D3DX
 
 	D3DXVECTOR3 vec3LightBackup = D3DXVECTOR3( s_vLight[0], s_vLight[1], s_vLight[2] );
 	D3DXVECTOR4 vec4Diffuse = D3DXVECTOR4( s_fDiffuse[0], s_fDiffuse[1], s_fDiffuse[2], s_fDiffuse[3] );;
-	
+
 	// An element can include skin, normal, morphing, even particles.
 	pElem = &m_Element[0];
 	pObject3D = pElem->m_pObject3D;
@@ -338,22 +338,22 @@ int CModelObject::RenderAttachModelElem(LPDIRECT3DDEVICE9 pd3dDevice, const D3DX
 
 		if( m_pBone )
 			pObject3D->SetExternBone( m_mUpdateBone, m_pBaseBoneInv );	// If there is an external bone, pass it on.
-		
+
 		if( m_SparkInfo.m_bUsed )
 		{
 			SetLightVec( m_SparkInfo.m_v3SparkDir );
-			
+
 			D3DXVECTOR3 vec3Diffuse;
 			D3DXVec3Lerp( &vec3Diffuse, &D3DXVECTOR3(0.0f,0.0f,0.0f), &m_SparkInfo.m_v3Color, m_SparkInfo.m_fLerp );
 			SetDiffuse( vec3Diffuse.x, vec3Diffuse.y, vec3Diffuse.z );
 		}
-		
+
 		DWORD dwBlendFactor = m_dwColor | ( m_dwBlendFactor << 24 );
 		pObject3D->Render( pd3dDevice, pElem->m_ppd3d_VBSel, m_fFrameCurrent, nNextFrame, &m1, pElem->m_nEffect, dwBlendFactor );
 
 		pObject3D->m_nNoEffect = 0;
 	}
-	
+
 	return 1;
 #endif // !__WORLDSERVER
 }
@@ -386,7 +386,7 @@ CString CModelObject::GetMotionFileName( const CString& rstrMotion ) const
 // Collision test of OBB and line
 // BOOL bNeedCollObject = TRUE
 BOOL CModelObject::TestIntersectionOBB_Line( const Segment3& segment, const CObj* pObj, BOOL bNeedCollObject )
-{ 
+{
 	CObject3D *pObject3D = m_Element[0].m_pObject3D;
 	if( pObject3D->m_CollObject.m_Type == GMT_ERROR && bNeedCollObject )	// No check if there is no collision mesh.
 		return FALSE;
@@ -423,7 +423,7 @@ BOOL CModelObject::Destroy( int nIdx )
 		if( pElem->m_ppd3d_VB )
 		{
 			pElem->m_pObject3D->SetLOD(0);
-			for( i = 0; i < pElem->m_pObject3D->GetMaxObject(); i ++ )		// 
+			for( i = 0; i < pElem->m_pObject3D->GetMaxObject(); i ++ )		//
 				SAFE_RELEASE( pElem->m_ppd3d_VB1[i] );
 			pElem->m_pObject3D->SetLOD(1);
 			for( i = 0; i < pElem->m_pObject3D->GetMaxObject(); i ++ )
@@ -432,7 +432,7 @@ BOOL CModelObject::Destroy( int nIdx )
 			for( i = 0; i < pElem->m_pObject3D->GetMaxObject(); i ++ )
 				SAFE_RELEASE( pElem->m_ppd3d_VB3[i] );
 			pElem->m_pObject3D->SetLOD(0);
-			
+
 			SAFE_DELETE_ARRAY( pElem->m_ppd3d_VB );		// Free the entire memory pool at once.
 		}
 		g_Object3DMng.DeleteObject3D( pElem->m_pObject3D );	// If pObject3D is not shared, free it here.
@@ -483,7 +483,7 @@ void	CModelObject::TakeOffParts( int nParts )
 	if( pElem && pElem->m_ppd3d_VB )
 	{
 		pElem->m_pObject3D->SetLOD(0);
-		for( int j = 0; j < pElem->m_pObject3D->GetMaxObject(); j ++ )		// 
+		for( int j = 0; j < pElem->m_pObject3D->GetMaxObject(); j ++ )		//
 			SAFE_RELEASE( pElem->m_ppd3d_VB1[j] );
 		pElem->m_pObject3D->SetLOD(1);
 		for( int j = 0; j < pElem->m_pObject3D->GetMaxObject(); j ++ )
@@ -507,7 +507,7 @@ void	CModelObject::TakeOffParts( int nParts )
 			SAFE_DELETE(m_pPartsEffect1_Detail);
 			SAFE_DELETE(m_pPartsEffect2_Detail);
 		}
-	
+
 		Init( nIdx );
 	}
 }
@@ -539,7 +539,7 @@ int		CModelObject::LoadBone( LPCTSTR szFileName )
 	// Matrix array transformed in real time as the object's hierarchy is animated
 	m_mUpdateBone = new D3DXMATRIX[ m_pBone->m_nMaxBone * 2 ];	// Allocated as * 2 to be used together with Inv.
 	m_pBaseBoneInv = m_mUpdateBone + m_pBone->m_nMaxBone;
-	
+
 	int		i;
 	for( i = 0; i < m_pBone->m_nMaxBone; i ++ )
 	{
@@ -553,12 +553,12 @@ int		CModelObject::LoadBone( LPCTSTR szFileName )
 //
 //	LoadMotion
 // Must work independently without loading the object.
-// 
+//
 int		CModelObject::LoadMotion( LPCTSTR szFileName )
 {
 	int		i;
 	// If the bone is not allocated yet, the animation cannot be read.
-	if( m_pBone == NULL )		
+	if( m_pBone == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s : motion read without loading bone" ), szFileName );
 		return FAIL;
@@ -613,7 +613,7 @@ int	CModelObject::MovePart( int nDstPart, int nSrcPart )
 
 	if( pDestPart->m_pObject3D )
 		FLERROR_LOG( PROGRAM_NAME, _T( "m_Element[%d].m_pObject3D == 0x%08x" ), nDstPart, (int)pDestPart->m_pObject3D );
-	
+
 	memcpy( pDestPart, pSrcPart, sizeof(O3D_ELEMENT) );	// Copy and
 	memset( pSrcPart, 0, sizeof(*pSrcPart) );		// Clear the source side.
 	return 1;
@@ -692,7 +692,7 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 
 
 	pElem->m_pObject3D = pObject3D;
-	
+
 	memset( g_szLastFile, 0, sizeof(g_szLastFile) );
 	FLStrcpy( g_szLastFile, _countof( g_szLastFile ), szFileName );
 
@@ -701,7 +701,7 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 		FLERROR_LOG( PROGRAM_NAME, _T( "Crashed : file name read %s" ), (LPCTSTR)( MakePath( DIR_MODEL, szFileName ) ) );
 		return FAIL;
 	}
-	
+
 	if( pObject3D->GetGMOBJECT()->m_bOpacity )
 		m_dwRenderEffect = REFF_ALPHA;
 	m_bCollObj = pObject3D->IsHaveCollObj();
@@ -751,7 +751,7 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 		pObject3D->SetLOD(1);	nTotal += pObject3D->GetMaxObject();
 		pObject3D->SetLOD(2);	nTotal += pObject3D->GetMaxObject();
 		pObject3D->SetLOD(0);
-		
+
 		if( nTotal <= 0 )
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s LoadElement : nTotal=%d" ), pObject3D->m_szFileName, nTotal );
 
@@ -760,11 +760,11 @@ int		CModelObject::LoadElement( LPCTSTR szFileName, int nParts )
 		LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB = pElem->m_ppd3d_VB;
 		pObject3D->SetLOD(0);		pElem->m_ppd3d_VB1 = ppd3d_VB;		ppd3d_VB += pObject3D->GetMaxObject();
 		pObject3D->SetLOD(1);		pElem->m_ppd3d_VB2 = ppd3d_VB;		ppd3d_VB += pObject3D->GetMaxObject();
-		pObject3D->SetLOD(2);		pElem->m_ppd3d_VB3 = ppd3d_VB;		
+		pObject3D->SetLOD(2);		pElem->m_ppd3d_VB3 = ppd3d_VB;
 		pObject3D->SetLOD(0);
 		pElem->m_ppd3d_VBSel = pElem->m_ppd3d_VB1;
 	}
-	
+
 	pObject3D->RestoreDeviceObjects( pElem->m_ppd3d_VB );		// There was a reason not to do this here, but I cannot remember the reason -_-;;;
 
 	return SUCCESS;
@@ -804,7 +804,7 @@ int CModelObject::LoadClonedElement( LPCTSTR szFileName )
 
 	memset( g_szLastFile, 0, sizeof(g_szLastFile) );
 	FLStrcpy( g_szLastFile, _countof( g_szLastFile ), szFileName );
-	if( pObject3D->m_nHavePhysique )	
+	if( pObject3D->m_nHavePhysique )
 		m_bSkin = TRUE;
 
 	if( m_nFrameMax == 0 )	// Set initially only when maxframe has never been set.
@@ -856,7 +856,7 @@ int CModelObject::LoadClonedElement( LPCTSTR szFileName )
 		pObject3D->SetLOD(1);	nTotal += pObject3D->GetMaxObject();
 		pObject3D->SetLOD(2);	nTotal += pObject3D->GetMaxObject();
 		pObject3D->SetLOD(0);
-		
+
 		if( nTotal <= 0 )
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s LoadElement : nTotal=%d" ), pObject3D->m_szFileName, nTotal );
 
@@ -865,11 +865,11 @@ int CModelObject::LoadClonedElement( LPCTSTR szFileName )
 		LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB = pElem->m_ppd3d_VB;
 		pObject3D->SetLOD(0);		pElem->m_ppd3d_VB1 = ppd3d_VB;		ppd3d_VB += pObject3D->GetMaxObject();
 		pObject3D->SetLOD(1);		pElem->m_ppd3d_VB2 = ppd3d_VB;		ppd3d_VB += pObject3D->GetMaxObject();
-		pObject3D->SetLOD(2);		pElem->m_ppd3d_VB3 = ppd3d_VB;		
+		pObject3D->SetLOD(2);		pElem->m_ppd3d_VB3 = ppd3d_VB;
 		pObject3D->SetLOD(0);
 		pElem->m_ppd3d_VBSel = pElem->m_ppd3d_VB1;
 	}
-	
+
 	pObject3D->RestoreDeviceObjects( pElem->m_ppd3d_VB );
 
 	return 1;
@@ -891,13 +891,13 @@ void	CModelObject::SetParent( int nParts, int nBoneIdx )
 
 	// If the bone count changed, the index of BONE_RHAND must change too. Humanoid models must have a unified bone count.
 	// An easy way to find the bone index is to enter 0~32 into CModelObject->m_pMotion->m_pBoneInfo[] and look for Bip01 R Hand,
-	if( nBoneIdx == GetRHandIdx() )	
+	if( nBoneIdx == GetRHandIdx() )
 		pElem->m_mLocalRH = m_pBone->m_mLocalRH;
 
-	if( nBoneIdx == GetLHandIdx() )	
+	if( nBoneIdx == GetLHandIdx() )
 		pElem->m_mLocalLH = m_pBone->m_mLocalLH;
-	
-	if( nBoneIdx == GetLArmIdx() )	
+
+	if( nBoneIdx == GetLArmIdx() )
 		pElem->m_mLocalShield = m_pBone->m_mLocalShield;
 
 	if( nBoneIdx == GetRArmIdx() )
@@ -934,7 +934,7 @@ void	CModelObject::SetTextureMulti( LPCTSTR /*szBitmap*/, int /*nParts*/ )
 void	CModelObject::ClearTextureEx( int nParts )
 {
 	O3D_ELEMENT* pParts = GetParts(nParts);
-	
+
 	if( pParts )
 		pParts->m_pTextureEx = NULL;
 }
@@ -1010,20 +1010,20 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 		{
 			int		nMaxBone = m_pBone->m_nMaxBone;
 
-			if( nMaxBone > MAX_VS_BONE )	
+			if( nMaxBone > MAX_VS_BONE )
 				FLERROR_LOG( PROGRAM_NAME, _T( "overflow bone count - %d" ), nMaxBone );
 
 			for( i = 0; i < nMaxBone; i ++ )	// MAX_VS_BONE or fewer
 			{
-				mWorldTranspose = pmBonesInv[i] * pmBones[i];				
-#ifdef	__YENV		
+				mWorldTranspose = pmBonesInv[i] * pmBones[i];
+#ifdef	__YENV
 				CString str;
 				str.Format( "mBoneMatrix[%d]", i );
 				HRESULT hr = g_Neuz.m_pEffect->SetMatrix( str, &mWorldTranspose );
 #else //__YENV
 				D3DXMatrixTranspose( &mWorldTranspose, &mWorldTranspose );		// After rotating the matrix.
 				m_pd3dDevice->SetVertexShaderConstantF( i * 3, (float*)&mWorldTranspose, 3 );		// Put it into the constant registers.
-#endif //__YENV		
+#endif //__YENV
 			}
 		}
 		D3DXMATRIX	mView, mProj;
@@ -1033,7 +1033,7 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 		D3DXVECTOR4 vLightPos = s_vLightPos;
 
 		mViewProj = *mWorld * s_mView * s_mProj;
-		
+
 		D3DXMatrixTranspose( &mViewProjTranspose, &mViewProj );
 		D3DXMatrixTranspose( &mWorldTranspose, mWorld );
 
@@ -1046,20 +1046,20 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 		/*
 		// Projection setup...
 		g_Neuz.m_pEffect->SetMatrix( g_Neuz.m_hmWVP, &mViewProjTranspose );
-		
+
 		// Light position setup
 		D3DXVECTOR4 v;
 		D3DXVECTOR4 vLight_Pos = s_vLight;
 		D3DXMATRIX mLocal;
-		D3DXMatrixInverse( &mLocal, NULL, &mViewProjTranspose );						
+		D3DXMatrixInverse( &mLocal, NULL, &mViewProjTranspose );
 		D3DXVec4Transform( &v, &vLight_Pos, &mLocal );						// Convert to local coordinates
 		D3DXVec3Normalize( (D3DXVECTOR3*)&v, (D3DXVECTOR3*)&v );			// Normalize
 		v.w = -0.6f;														// Ambient light brightness (Ambint) Def : -0.3f
-		
+
 		// Light direction setup
 		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvLightDir, &v );
-		
-		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );	
+
+		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );
 		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );
 		*/
 #else //__YENV
@@ -1078,10 +1078,10 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 		pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE );
 		pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
 		pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_DISABLE );
-		pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL   );		
+		pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL   );
 		pd3dDevice->SetRenderState( D3DRS_SRCBLEND, D3DBLEND_SRCALPHA  );
 		pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
-		
+
 	}
 	DWORD dwBlendFactor = m_dwColor | ( m_dwBlendFactor << 24 );
 	// Set the object's translucency effect
@@ -1100,17 +1100,17 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 
 	D3DXVECTOR3 vec3LightBackup = D3DXVECTOR3( s_vLight[0], s_vLight[1], s_vLight[2] );
 	D3DXVECTOR4 vec4Diffuse = D3DXVECTOR4( s_fDiffuse[0], s_fDiffuse[1], s_fDiffuse[2], s_fDiffuse[3] );;
-	
+
 	// An element can include skin, normal, morphing, even particles.
 	for( i = 0; i < MAX_ELEMENT; i ++ )
 	{
-		pElem = &m_Element[i];		
+		pElem = &m_Element[i];
 
 		pObject3D = pElem->m_pObject3D;
-		if( pObject3D == NULL )		
+		if( pObject3D == NULL )
 			continue;
 
-		if( pElem->m_nEffect & XE_HIDE )	
+		if( pElem->m_nEffect & XE_HIDE )
 			continue;
 
 		pObject3D->m_nNoTexture = 0; // m_nNoTexture;
@@ -1134,35 +1134,35 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 
 		if( pElem->m_nPartsIdx == PARTS_HAIR )
 		{
-			//gmpbigsun : 
+			//gmpbigsun :
 			memcpy( g_fDiffuse, s_fDiffuse, sizeof(FLOAT)*4 );
 			memcpy( g_fAmbient, s_fAmbient, sizeof(FLOAT)*4 );
 
 #ifndef __YENV
 			SetDiffuse( 0, 0, 0 );
 #endif //__YENV
-			
+
 			if( s_bLight )
 			{
 				float fblack = (CWorld::m_light.Diffuse.r*g_fHairLight) + (CWorld::m_light.Diffuse.g*g_fHairLight) + (CWorld::m_light.Diffuse.b*g_fHairLight);
 				fblack = fblack / 3.0f;
 				fblack *= 0.6f;
 
-				if( fblack < 0.3f )		
+				if( fblack < 0.3f )
 					fblack = 0.3f;
 
 				SetAmbient( min( pObject3D->m_fAmbient[0]*fblack, 1.0f ), min( pObject3D->m_fAmbient[1]*fblack, 1.0f ), min( pObject3D->m_fAmbient[2]*fblack, 1.0f ) );
 			}
 			else
 				SetAmbient( pObject3D->m_fAmbient[0], pObject3D->m_fAmbient[1], pObject3D->m_fAmbient[2] );
-			
+
 #ifdef __YENV
 			SetDiffuse( pObject3D->m_fAmbient[0], pObject3D->m_fAmbient[1], pObject3D->m_fAmbient[2] );
 #endif //__YENV
-				
+
 #ifdef __YENV
-			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );	
-			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );			
+			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );
+			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );
 #else //__YENV
 			pd3dDevice->SetVertexShaderConstantF( 93, (float*)&s_fDiffuse, 1 );
 			pd3dDevice->SetVertexShaderConstantF( 94, (float*)&s_fAmbient, 1 );
@@ -1175,16 +1175,16 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 
 		if( m_pBone )
 			pObject3D->SetExternBone( m_mUpdateBone, m_pBaseBoneInv );	// If there is an external bone, pass it on.
-		
+
 		if( m_SparkInfo.m_bUsed )
 		{
 			SetLightVec( m_SparkInfo.m_v3SparkDir );
-			
+
 			D3DXVECTOR3 vec3Diffuse;
 			D3DXVec3Lerp( &vec3Diffuse, FLTempAddr( D3DXVECTOR3(0.0f,0.0f,0.0f) ), &m_SparkInfo.m_v3Color, m_SparkInfo.m_fLerp );
 			SetDiffuse( vec3Diffuse.x, vec3Diffuse.y, vec3Diffuse.z );
 		}
-		
+
 		pObject3D->Render( pd3dDevice, pElem->m_ppd3d_VBSel, m_fFrameCurrent, nNextFrame, &m1, pElem->m_nEffect, dwBlendFactor );
 
 		pObject3D->m_nNoEffect = 0;
@@ -1193,11 +1193,11 @@ int		CModelObject::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 		{
 			memcpy( s_fDiffuse, g_fDiffuse, sizeof(FLOAT)*4 );
 			memcpy( s_fAmbient, g_fAmbient, sizeof(FLOAT)*4 );
-			
+
 #ifdef __YENV
-			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );	
-			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );			
-#else //__YENV		
+			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvDiffuse, (D3DXVECTOR4*)&s_fDiffuse[0] );
+			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvAmbient, (D3DXVECTOR4*)&s_fAmbient[0] );
+#else //__YENV
 			pd3dDevice->SetVertexShaderConstantF( 93, (float*)&s_fDiffuse, 1 );
 			pd3dDevice->SetVertexShaderConstantF( 94, (float*)&s_fAmbient, 1 );
 #endif //__YENV
@@ -1329,7 +1329,7 @@ void	CModelObject::RenderEffect( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX 
 			if( dwItemKind3 != IK3_YOYO )
 				pElem = GetParts( PARTS_LWEAPON );
 			else //For a yoyo, the right part's info is used by default, but set differently when attacking
-			{				
+			{
 				O3D_ELEMENT	*pRweaponElem = GetParts( PARTS_RWEAPON );
 				O3D_ELEMENT	*pLweaponElem = GetParts( PARTS_LWEAPON );
 				if( (pRweaponElem && (pRweaponElem->m_nEffect & XE_HIDE) == 0 ) && //When equipped on both sides
@@ -1353,11 +1353,11 @@ void	CModelObject::RenderEffect( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX 
 			{
 				nEffect = pElem->m_nEffect & 0x00FFFFFF;	// Lower 24 bits
 				nLevel = (pElem->m_nEffect >> 24);			// Upper 8 bits
-				
+
 			//sun: 10, __CSC_ENCHANT_EFFECT_2
 				if( dwItemKind3 != IK3_YOYO ) //Yoyo levels must match for the effect to look the same.
 					nLevel2 = nLevelL;
-		
+
 				if( nEffect & XE_ITEM_FIRE )
 				{
 					CreateParticleAndRender( PARTS_LWEAPON, mWorld, PE_FIRE, nLevel, nLevel2, dwItemKind3, nType );
@@ -1366,7 +1366,7 @@ void	CModelObject::RenderEffect( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX 
 				if( nEffect & XE_ITEM_ELEC )
 				{
 					CreateParticleAndRender( PARTS_LWEAPON, mWorld, PE_ELEC, nLevel, nLevel2, dwItemKind3, nType );
-					RenderItemElec_Adv( PARTS_LWEAPON, mWorld, nLevel2 );	//sun: 10, __CSC_ENCHANT_EFFECT_2			
+					RenderItemElec_Adv( PARTS_LWEAPON, mWorld, nLevel2 );	//sun: 10, __CSC_ENCHANT_EFFECT_2
 				}
 				else
 				if( nEffect & XE_ITEM_WATER )
@@ -1419,10 +1419,10 @@ void	CModelObject::RenderEffect( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX 
 				{
 					CreateParticleAndRender( PARTS_LWEAPON, mWorld, PE_EARTH_AL, nLevel, nLevel2, dwItemKind3, nType );
 				}
-			
+
 			}
 		}
-		
+
 		for( i = 0; i < MAX_ELEMENT; i ++ )
 		{
 			pElem = &m_Element[i];
@@ -1435,13 +1435,13 @@ void	CModelObject::RenderEffect( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX 
 
 //
 HRESULT CModelObject::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
-{ 
+{
 	m_pd3dDevice = pd3dDevice;
 
 #ifdef __ATTACH_MODEL
 	InitAttachModelDeviceObjects(pd3dDevice);
 #endif //__ATTACH_MODEL
-	return S_OK; 
+	return S_OK;
 }
 
 HRESULT CModelObject::RestoreDeviceObjects()
@@ -1461,7 +1461,7 @@ HRESULT CModelObject::RestoreDeviceObjects()
 			pObject3D->RestoreDeviceObjects( pElem->m_ppd3d_VB );
 		}
 	}
-	
+
 	if( m_pPartsEffect )
 		m_pPartsEffect->RestoreDeviceObjects( m_pd3dDevice );
 	if( m_pPartsEffect2 )
@@ -1478,7 +1478,7 @@ HRESULT CModelObject::RestoreDeviceObjects()
 #endif //__ATTACH_MODEL
 
 	return S_OK;
-}	
+}
 HRESULT CModelObject::InvalidateDeviceObjects()
 {
 	DeleteDeviceObjects();
@@ -1495,7 +1495,7 @@ HRESULT CModelObject::InvalidateDeviceObjects()
 		m_pPartsEffect2_Detail->InvalidateDeviceObjects( m_pd3dDevice );
 
 	return  S_OK;
-}	
+}
 HRESULT CModelObject::DeleteDeviceObjects()
 {
 	int		i, j;
@@ -1511,7 +1511,7 @@ HRESULT CModelObject::DeleteDeviceObjects()
 			if( pElem->m_ppd3d_VB )
 			{
 				pElem->m_pObject3D->SetLOD(0);
-				for( j = 0; j < pElem->m_pObject3D->GetMaxObject(); j ++ )		// 
+				for( j = 0; j < pElem->m_pObject3D->GetMaxObject(); j ++ )		//
 					SAFE_RELEASE( pElem->m_ppd3d_VB1[j] );
 				pElem->m_pObject3D->SetLOD(1);
 				for( j = 0; j < pElem->m_pObject3D->GetMaxObject(); j ++ )
@@ -1529,7 +1529,7 @@ HRESULT CModelObject::DeleteDeviceObjects()
 #endif //__ATTACH_MODEL
 
 	return  S_OK;
-}	
+}
 
 void	CModelObject::FrameMove( D3DXVECTOR3 *pvSndPos, float fSpeed )
 {
@@ -1570,7 +1570,7 @@ void	CModelObject::FrameMove( D3DXVECTOR3 *pvSndPos, float fSpeed )
 						PT_ITEM_SPEC pItemProp	= pMover->GetActiveHandItemProp();
 						if( pItemProp && pItemProp->dwItemKind3 != IK3_YOYO && !pMover->IsActiveMover() )
 						{
-							pMover->GetWorld()->m_pCamera->SetQuake( 15 );				
+							pMover->GetWorld()->m_pCamera->SetQuake( 15 );
 							bAttr	= TRUE;
 						}
 					}
@@ -1620,18 +1620,18 @@ void	CModelObject::FrameMove( D3DXVECTOR3 *pvSndPos, float fSpeed )
 				int nMaxFrame = GetMaxFrame( );
 				if( nMaxFrame > 0 )
 					i	= ( i + 1 ) % nMaxFrame;
-				else 
+				else
 					break;
 			}
 		}
 	}
 #endif
-	
+
 	CModel::FrameMove( NULL, fSpeed );
 
 #if defined(__CPU_UTILDOWN_060502) && defined(__WORLDSERVER)
 		return;
-#else	//defined(__CPU_UTILDOWN_060502) && defined(__WORLDSERVER)	
+#else	//defined(__CPU_UTILDOWN_060502) && defined(__WORLDSERVER)
 
 	if( m_pForce )
 	{
@@ -1645,7 +1645,7 @@ void	CModelObject::FrameMove( D3DXVECTOR3 *pvSndPos, float fSpeed )
 				else
 					m_pForce->m_nMaxDraw = m_pForce->m_nMaxSpline;
 			}
-				
+
 		}
 
 		m_pForce->Process();
@@ -1663,12 +1663,12 @@ void	CModelObject::FrameMove( D3DXVECTOR3 *pvSndPos, float fSpeed )
 				else
 					m_pForce2->m_nMaxDraw = m_pForce2->m_nMaxSpline;
 			}
-			
+
 		}
-		
+
 		m_pForce2->Process();
 	}
-	
+
 	if( m_bMotionBlending )
 	{
 		m_fBlendWeight += 0.05f;
@@ -1680,7 +1680,7 @@ void	CModelObject::FrameMove( D3DXVECTOR3 *pvSndPos, float fSpeed )
 	FrameMoveAttachModel();
 #endif //__ATTACH_MODEL
 
-#endif	//defined(__CPU_UTILDOWN_060502) && defined(__WORLDSERVER)	
+#endif	//defined(__CPU_UTILDOWN_060502) && defined(__WORLDSERVER)
 }
 
 //
@@ -1694,7 +1694,7 @@ void CModelObject::MakeSWDForce( int nParts, DWORD dwItemKind3, BOOL bSlow, DWOR
 					v2( 0.0f, 0.0f, 0.0f );
 
 	O3D_ELEMENT*	pElem = GetParts( nParts );		// Pointer to right-hand weapon
-	
+
 	if( NULL == pElem )
 		return ;
 
@@ -1703,10 +1703,10 @@ void CModelObject::MakeSWDForce( int nParts, DWORD dwItemKind3, BOOL bSlow, DWOR
 
 	FLERROR_ASSERT_LOG_RETURN_VOID( pElem->m_pObject3D, _T("[Model Object] 3D object pointer is invalid.") );
 
-	if( pElem->m_pObject3D->m_vForce1.x == 0 )	
+	if( pElem->m_pObject3D->m_vForce1.x == 0 )
 		return;
 
-	if( pElem->m_pObject3D->m_vForce2.x == 0 )	
+	if( pElem->m_pObject3D->m_vForce2.x == 0 )
 		return;
 
 	// Set FrameCurrent to 0
@@ -1715,7 +1715,7 @@ void CModelObject::MakeSWDForce( int nParts, DWORD dwItemKind3, BOOL bSlow, DWOR
 	m_bEndFrame =		FALSE;
 	int nLoop =			m_nLoop;
 	m_nLoop =			ANILOOP_1PLAY;
-	
+
 	CreateForce( nParts );	// Create sword-trail object
 	CSwordForce* pForce = NULL;
 
@@ -1749,7 +1749,7 @@ void CModelObject::MakeSWDForce( int nParts, DWORD dwItemKind3, BOOL bSlow, DWOR
 
 		// Weapon WorldTM = weapon LocalTM X weapon parent WorldTM
 		D3DXMatrixMultiply( &m1, pmLocal, &m_mUpdateBone[ pElem->m_nParentIdx ] );
-		
+
 		// Calculate world coordinates of the blade-tip vertex
 		D3DXVec3TransformCoord( &v1, &(pElem->m_pObject3D->m_vForce1), &m1 );
 		D3DXVec3TransformCoord( &v2, &(pElem->m_pObject3D->m_vForce2), &m1 );
@@ -1763,7 +1763,7 @@ void CModelObject::MakeSWDForce( int nParts, DWORD dwItemKind3, BOOL bSlow, DWOR
 	}
 
 	pForce->MakeSpline();		// Create spline
-	
+
 	// rewind
 	m_fFrameCurrent = 0.0f;
 	m_nPause = 0;
@@ -1792,19 +1792,19 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 	else if( nLevel2 == 8 )	nEffLevel_2 = 3;
 	else if( nLevel2 == 7 )	nEffLevel_2 = 2;
 	else if( nLevel2 >= 4 )	nEffLevel_2 = 1;	// 4 ~ 6
-	else 
+	else
 		nEffLevel_2 = 0;
 
 	if(nType == PE_GEN && (nEffLevel_2 == 0 && nLevel < 6)) return;
-	if(nType <= PE_EARTH && (nEffLevel_2 == 0 && nLevel < 6)) return; 
-	
+	if(nType <= PE_EARTH && (nEffLevel_2 == 0 && nLevel < 6)) return;
+
 	O3D_ELEMENT		*pElem = GetParts( nParts );		// Pointer to right-hand weapon
 
 	if( !pElem )
 		return;
-	
+
 	if( pElem->m_pObject3D == NULL )		return;
-	
+
 	if( pElem->m_pObject3D->m_vForce1.x == 0 )	return;
 	if( pElem->m_pObject3D->m_vForce2.x == 0 )	return;
 
@@ -1848,7 +1848,7 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 
 	v1 = pElem->m_pObject3D->m_vForce1;
 	v2 = pElem->m_pObject3D->m_vForce2;
-	
+
 //sun: refine effect enhanced version
 	D3DXVECTOR3 vScale( 0.0F, 0.0F, 0.0F );
 	int nEffCount = MAX_PARTS_FIRE;
@@ -1904,14 +1904,14 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 	}
 
 	CPartsFire *pFire = NULL;
-	
+
 	if( nParts == PARTS_LWEAPON )
 	{
 		if( m_pPartsEffect2 && m_pPartsEffect2->m_nType != nType )	// If an effect is already assigned and it is not the same
 			SAFE_DELETE( m_pPartsEffect2 );							// Delete the effect and reallocate.
 		if( m_pPartsEffect2 == NULL )
 			m_pPartsEffect2 = new CPartsFire( nType );
-		
+
 		pFire = (CPartsFire *)m_pPartsEffect2;
 	} else
 	{
@@ -1919,7 +1919,7 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 			SAFE_DELETE( m_pPartsEffect );							// Delete the effect and reallocate.
 		if( m_pPartsEffect == NULL )
 			m_pPartsEffect = new CPartsFire( nType );
-		
+
 		pFire = (CPartsFire *)m_pPartsEffect;
 	}
 	if( (g_nRenderCnt & 3) == 0 )
@@ -2008,7 +2008,7 @@ void	CModelObject::CreateParticle( int nParts, const D3DXMATRIX *pmWorld, int nT
 			|| nType == PE_FIRE_AL || nType == PE_WATER_AL || nType == PE_WIND_AL || nType == PE_EARTH_AL)
 			&& (fTemp > 0.1f && fTemp < 0.93f))
 			pFire->Create( m_pd3dDevice, v3, dwSfx_2 );	// Create a particle with the corresponding sfx.
-	
+
 //sun: 9th refine related (additional sword-trail feature)
 		if(IsSecondLine)
 		{
@@ -2044,14 +2044,14 @@ int	CModelObject::GetParticleIndex( int nParts, int nAttr )
 	{
 		if( PE_GEN == nAttr || PE_GEN_AL == nAttr || PE_GEN_BR == nAttr )
 			return PEF_NORMAL_L;
-		else 
+		else
 			return PEF_ATTR_L;
 	}
 	else if( PARTS_RWEAPON == nParts )
 	{
 		if( PE_GEN == nAttr || PE_GEN_AL == nAttr || PE_GEN_BR == nAttr )
 			return PEF_NORMAL_R;
-		else 
+		else
 			return PEF_ATTR_R;
 	}
 
@@ -2082,14 +2082,14 @@ DWORD	CModelObject::GetSfxIDByAttr( int nAttr, int nLevel, DWORD ik3_kind, int n
 	case IK3_YOBO:				return 0;
 	case IK3_CROSSBOW:			strTemp += "CROSSBOW";		break;
 
-	default: 
+	default:
 		return 0;
 	}
 
 	switch( nAttr )
 	{
 	case PE_GEN:
-	case PE_GEN_AL:				
+	case PE_GEN_AL:
 	case PE_GEN_BR:									break;
 
 	case PE_FIRE:
@@ -2107,7 +2107,7 @@ DWORD	CModelObject::GetSfxIDByAttr( int nAttr, int nLevel, DWORD ik3_kind, int n
 	case PE_EARTH:
 	case PE_EARTH_AL:			strTemp += "EARTH"; break;
 
-	default: 
+	default:
 		return 0;
 	}
 
@@ -2126,7 +2126,7 @@ DWORD	CModelObject::GetSfxIDByAttr( int nAttr, int nLevel, DWORD ik3_kind, int n
 	strTemp += strLevel;
 
 	BOOL bFind = CScript::LookupDefine( strTemp.GetString(), nSfx );
-	
+
 	//gmpbigsun( 20120227 ) : log removed.
 	//If not found! write a log
 
@@ -2154,14 +2154,14 @@ int	CModelObject::GetEffectLevelByOrgLevel( int nAttr, int nLevel )
 			nEffectLevel = 4;
 		else if( nLevel >= 10 )
 			nEffectLevel = 5;
-		else 
+		else
 		{
 			FLASSERT( 0 );
 			FLTRACE_LOG( PROGRAM_NAME, _T( "nAttr %d, nLevel %d"), nAttr, nLevel );
 		}
-		
+
 	}
-	else 
+	else
 	{
 		//For element and Baruna normal refine, max = 20 ( 3, 7, 11, 16, 20 )
 		if( nLevel < 3 )
@@ -2176,12 +2176,12 @@ int	CModelObject::GetEffectLevelByOrgLevel( int nAttr, int nLevel )
 			nEffectLevel = 4;
 		else if( nLevel == 20 )
 			nEffectLevel = 5;
-		else 
+		else
 		{
 			FLASSERT( 0 );
 			FLTRACE_LOG( PROGRAM_NAME, _T( "nAttr %d, nLevel %d"), nAttr, nLevel );
-		}	
-		
+		}
+
 	}
 
 	return nEffectLevel;
@@ -2194,7 +2194,7 @@ void CModelObject::CreateParticleAndRender( int nParts, const D3DXMATRIX *pmWorl
 	//The old function creates the effects for both nLevel and nLevel2 at the same time, so make the new function work the same way.
 	switch( _GetContentState( CT_NEW_ENCHANTEFFECT ) )
 	{
-	case CS_VER1 : 
+	case CS_VER1 :
 		CreateParticle( nParts, pmWorld, nAttr, nLevel, nLevel2 );
 		break;
 
@@ -2209,7 +2209,7 @@ void CModelObject::CreateParticleAndRender( int nParts, const D3DXMATRIX *pmWorl
 		{
 			if( nType & IET_BARUNA )
 				CreateParticle_New( nParts, pmWorld, PE_GEN_BR, nLevel, ik3_kind );
-			else 
+			else
 				CreateParticle_New( nParts, pmWorld, PE_GEN, nLevel, ik3_kind );
 		}
 
@@ -2225,7 +2225,7 @@ void CModelObject::CreateParticleAndRender( int nParts, const D3DXMATRIX *pmWorl
 		break;
 
 	}
-	
+
 }
 
 //--------------------------------------------------------------------------------------------------
@@ -2242,8 +2242,8 @@ void CModelObject::CreateParticle_New( int nParts, const D3DXMATRIX *pmWorld, in
 #if 0
 		pEffect = CreateParticle_Internal( nParts, nAttr, nLevel, ik3_kind, nType, "fly_wfx_elect_bow_level5" );		//test
 #else
-		pEffect = CreateParticle_Internal( nParts, nAttr, nLevel, ik3_kind, nType );	
-#endif 
+		pEffect = CreateParticle_Internal( nParts, nAttr, nLevel, ik3_kind, nType );
+#endif
 		if( pEffect )
 			RenderParticle_New( pEffect, nParts, ik3_kind, pmWorld );
 }
@@ -2263,14 +2263,14 @@ CPartsWeaponEffect*	CModelObject::CreateParticle_Internal( int nParts, int nAttr
 	{
 		//Skip identical ones
 		CPartsWeaponEffect* pEffect = m_pPartsEffectNew[ nIndex ];
-		if( pEffect->m_nLevel == nLevel && pEffect->m_nType == nAttr && pEffect->m_dwIK3 == ik3_kind && pEffect->m_nTypeEX == nType )	
+		if( pEffect->m_nLevel == nLevel && pEffect->m_nType == nAttr && pEffect->m_dwIK3 == ik3_kind && pEffect->m_nTypeEX == nType )
 			bOK = FALSE;
 	}
 
 	if( bOK )
 	{
 		SAFE_DELETE( m_pPartsEffectNew[ nIndex ] );
-	
+
 		BOOL bRst = FALSE;
 		if( filenameSFX != NULL )
 		{
@@ -2278,7 +2278,7 @@ CPartsWeaponEffect*	CModelObject::CreateParticle_Internal( int nParts, int nAttr
 			m_pPartsEffectNew[ nIndex ] = new CPartsWeaponEffect;
 			bRst = m_pPartsEffectNew[ nIndex ]->Create( D3DDEVICE, D3DXVECTOR3( .0f, .0f, .0f ), filenameSFX, D3DXVECTOR3( 1.0f, 1.0f, 1.0f ) );
 		}
-		else 
+		else
 		{
 			//Get the sfx id by attribute, level, and item kind and create it
 			DWORD dwSfx = GetSfxIDByAttr( nAttr, nLevel, ik3_kind, nType );
@@ -2288,7 +2288,7 @@ CPartsWeaponEffect*	CModelObject::CreateParticle_Internal( int nParts, int nAttr
 				bRst = m_pPartsEffectNew[ nIndex ]->Create( D3DDEVICE, D3DXVECTOR3( .0f, .0f, .0f ), dwSfx, D3DXVECTOR3( 1.0f, 1.0f, 1.0f ) );
 			}
 		}
-		
+
 		if( TRUE == bRst )
 		{
 			m_pPartsEffectNew[ nIndex ]->m_nLevel = nLevel;
@@ -2391,7 +2391,7 @@ void	CModelObject::RenderItemElec_Adv( int nParts, const D3DXMATRIX *pmWorld, in
 	else if( nLevel == 8 )	nLevel = 3;
 	else if( nLevel == 7 )	nLevel = 2;
 	else if( nLevel >= 4 )	nLevel = 1;	// 4 ~ 6
-	else 
+	else
 		nLevel = 0;
 
 	if(nLevel <= 0 || nLevel > 5)
@@ -2401,9 +2401,9 @@ void	CModelObject::RenderItemElec_Adv( int nParts, const D3DXMATRIX *pmWorld, in
 
 	if( !pElem )
 		return;
-	
+
 	if( pElem->m_pObject3D == NULL )		return;
-	
+
 	if( pElem->m_pObject3D->m_vForce1.x == 0 )	return;
 	if( pElem->m_pObject3D->m_vForce2.x == 0 )	return;
 
@@ -2418,10 +2418,10 @@ void	CModelObject::RenderItemElec_Adv( int nParts, const D3DXMATRIX *pmWorld, in
 		v2_1 = pElem->m_pObject3D->m_vForce3;
 		v2_2 = pElem->m_pObject3D->m_vForce4;
 	}
-	
+
 	D3DXMATRIX	m1, m2;
 	D3DXVECTOR3	v1, v2, v3;
-	
+
 	D3DXMATRIX *pmLocal;
 	if( pElem->m_nParentIdx == GetRHandIdx() )
 		pmLocal = &pElem->m_mLocalRH;
@@ -2431,7 +2431,7 @@ void	CModelObject::RenderItemElec_Adv( int nParts, const D3DXMATRIX *pmWorld, in
 		pmLocal = &pElem->m_mLocalShield;
 	else if( pElem->m_nParentIdx == GetRArmIdx() )
 		pmLocal = &pElem->m_mLocalKnuckle;
-	
+
 	D3DXMatrixMultiply( &m1, pmLocal, &m_mUpdateBone[ pElem->m_nParentIdx ] );
 	m2 = m1 * *pmWorld;
 
@@ -2456,13 +2456,13 @@ void	CModelObject::RenderItemElec_Adv( int nParts, const D3DXMATRIX *pmWorld, in
 		{
 			SAFE_DELETE( m_pPartsEffect1_Detail );
 		}
-		
+
 		if( m_pPartsEffect1_Detail == NULL )
 			m_pPartsEffect1_Detail = new CPartsBeam;
-		
+
 		pBeam = (CPartsBeam *)m_pPartsEffect1_Detail;
 	}
-	
+
 	pBeam->Render( m_pd3dDevice, &m2, g_ModelGlobal.m_vCameraPos, g_ModelGlobal.m_vCameraForward, v1, v2, nLevel );
 //sun: 9th refine related (additional sword-trail feature)
 	if(IsSecondLine)
@@ -2476,7 +2476,7 @@ void	CModelObject::RenderItemElec_Adv( int /*nParts*/, const D3DXMATRIX * /*pmWo
 #endif // CLIENT
 
 void	CModelObject::SetMotionBlending( BOOL bFlag )
-{ 
+{
 	if( bFlag == m_bMotionBlending )	return;
 	m_bMotionBlending = bFlag;
 	m_fBlendWeight = 0.0f;
@@ -2492,12 +2492,12 @@ void	CModelObject::GetForcePos( D3DXVECTOR3 *vOut, int nIdx, int nParts, const D
 
 	if( !pElem )
 		return;
-	
+
 	if( pElem->m_pObject3D == NULL )		return;
-	
+
 	if( pElem->m_pObject3D->m_vForce1.x == 0 )	return;
 	if( pElem->m_pObject3D->m_vForce2.x == 0 )	return;
-	
+
 	if( pElem->m_nParentIdx == GetRHandIdx() )
 		pmLocal = &pElem->m_mLocalRH;
 	else if( pElem->m_nParentIdx == GetLHandIdx() )
@@ -2507,18 +2507,18 @@ void	CModelObject::GetForcePos( D3DXVECTOR3 *vOut, int nIdx, int nParts, const D
 		D3DXMatrixIdentity( &m1 );
 		pmLocal = &m1;						// For now, do this so that no error occurs.
 	}
-		
-	
-	
+
+
+
 	D3DXMatrixMultiply( &m1, pmLocal, &m_mUpdateBone[ pElem->m_nParentIdx ] );
 	if( nIdx == 0 )
 		D3DXVec3TransformCoord( &v1, &(pElem->m_pObject3D->m_vForce1), &m1 );
 	else
 		D3DXVec3TransformCoord( &v1, &(pElem->m_pObject3D->m_vForce2), &m1 );
-	
+
 	D3DXVec3TransformCoord( &v1, &v1, &mWorld );
 	*vOut = v1;
-	
+
 }
 
 
@@ -2531,12 +2531,12 @@ void	CModelObject::GetForcePos( D3DXVECTOR3 *vOut, int nIdx, int nParts, const D
 
 	if( !pElem )
 		return;
-	
+
 	if( pElem->m_pObject3D == NULL )		return;
-	
+
 	if( pElem->m_pObject3D->m_vForce1.x == 0 )	return;
 	if( pElem->m_pObject3D->m_vForce2.x == 0 )	return;
-	
+
 	if( pElem->m_nParentIdx == GetRHandIdx() )
 	{
 		mLocal = pElem->m_mLocalRH;
@@ -2552,18 +2552,18 @@ void	CModelObject::GetForcePos( D3DXVECTOR3 *vOut, int nIdx, int nParts, const D
 		D3DXMatrixIdentity( &m1 );
 		mLocal = m1;						// For now, do this so that no error occurs.
 	}
-		
-	
-	
+
+
+
 	D3DXMatrixMultiply( &m1, &mLocal, &m_mUpdateBone[ pElem->m_nParentIdx ] );
 	if( nIdx == 0 )
 		D3DXVec3TransformCoord( &v1, &(pElem->m_pObject3D->m_vForce1), &m1 );
 	else
 		D3DXVec3TransformCoord( &v1, &(pElem->m_pObject3D->m_vForce2), &m1 );
-	
+
 	D3DXVec3TransformCoord( &v1, &v1, &mWorld );
 	*vOut = v1;
-	
+
 }
 
 
@@ -2591,16 +2591,16 @@ void	CModelObject::GetHandPos( D3DXVECTOR3 *vOut, int nParts, const D3DXMATRIX &
 		D3DXMatrixIdentity( &m1 );
 		pmLocal = &m1;						// For now, do this so that no error occurs.
 	}
-	
-	
-	
+
+
+
 	// Multiply the matrix of the animated bone by LocalR/LH to get the final matrix.
 	D3DXMatrixMultiply( &m1, pmLocal, &m_mUpdateBone[ nParentIdx ] );
 	v1.x = m1._41;		v1.y = m1._42;		v1.z = m1._43;		// Only the coordinates are needed.
-	
+
 	D3DXVec3TransformCoord( &v1, &v1, &mWorld );
 	*vOut = v1;
-	
+
 }
 
 #ifdef __BS_EFFECT_LUA
@@ -2621,7 +2621,7 @@ BOOL CModelObject::GetPosBone( D3DXVECTOR3* pOut, const char* bonename )
 			D3DXMATRIX matTemp;
 			if( pUnitBone->m_pParent )
 				D3DXMatrixMultiply( &matTemp, &pUnitBone->m_mLocalTM, &m_mUpdateBone[ pUnitBone->m_nParentIdx ] );
-			else 
+			else
 				D3DXMatrixMultiply( &matTemp, &pUnitBone->m_mLocalTM, &m_mUpdateBone[ i ] );
 
 			pOut->x = matTemp._41;
@@ -2633,7 +2633,7 @@ BOOL CModelObject::GetPosBone( D3DXVECTOR3* pOut, const char* bonename )
 	}
 
 	return FALSE;
-	
+
 }
 
 #endif //__BS_EFFECT_LUA
@@ -2655,13 +2655,13 @@ D3DXVECTOR3		SplineSlerp( D3DXVECTOR3 *v1, D3DXVECTOR3 *v2, D3DXVECTOR3 *v3, D3D
 	D3DXVECTOR3		m0, m1;
 	const float alpha = 0.0f;
 
-	m0 = ((1 - alpha) / 2.0f) * 
+	m0 = ((1 - alpha) / 2.0f) *
 		 ((*v2 - *v1) + *v3 - *v2);
 	m1 = ((1 - alpha) / 2.0f) *
 		 ((*v3 - *v2) + *v4 - *v3);
 
 	vResult = (((2 * t3) - (3 * t2) + 1) * *v2) +
-			   ((t3 - (2 * t2) + t) * m0) + 
+			   ((t3 - (2 * t2) + t) * m0) +
 			   ((t3 - t2) * m1) +
 			   (((-2 * t3) + (3 * t2)) *
 			   *v3 );
@@ -2743,10 +2743,10 @@ void	CSwordForce::Process( void )
 	for( i = m_nMaxDraw - 1; i >= 0; i -- )
 	{
 		if( i % 2 )
-			pList[i].color = D3DCOLOR_ARGB( 255, nRed1, nGreen1, nBlue1 ); 
+			pList[i].color = D3DCOLOR_ARGB( 255, nRed1, nGreen1, nBlue1 );
 		else
-			pList[i].color = D3DCOLOR_ARGB( 255, nRed2, nGreen2, nBlue2 ); 
-		
+			pList[i].color = D3DCOLOR_ARGB( 255, nRed2, nGreen2, nBlue2 );
+
 		nRed1   -= 3; if( nRed1   < 0 )	nRed1   = 0;
 		nGreen1 -= 3; if( nGreen1 < 0 ) nGreen1 = 0;
 		nBlue1  -= 3; if( nBlue1  < 0 )	nBlue1  = 0;
@@ -2767,7 +2767,7 @@ void	CSwordForce::Draw( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld )
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetFVF( D3DFVF_SWDFORCE );
 
-    pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
+	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_DIFFUSE );
 
@@ -2776,7 +2776,7 @@ void	CSwordForce::Draw( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld )
 	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ONE   );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE);
-    pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
+	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
 
 
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
@@ -2803,9 +2803,7 @@ void	CSwordForce::Draw( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld )
 
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE,   FALSE );
-    pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
-    pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );
+	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
+	pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );
 
 }
-
-

@@ -40,24 +40,24 @@ public:
 
 	BOOL 						Create( DWORD dwTextStyle, const RECT& rect, CWndBase* pParentWnd,UINT nID );
 	BOOL 						Create( DWORD dwTextStyle, const RECT& rect, CWndBase* pParentWnd,UINT nID,  int nFontColorR, int nFontColorG, int nFontColorB );
-								
-	void						LoadTreeScript( LPCTSTR lpFileName ); 
+
+	void						LoadTreeScript( LPCTSTR lpFileName );
 
 	BOOL						DeleteAllItems( void );
 	void						DeleteItemArray( void );
 
-	LPTREEELEM 					InsertItem( LPTREEELEM	lpParent, 
-											LPCTSTR		lpString, 
-											DWORD		dwData, 
-											BOOL		bForbidChecking = TRUE, 
-											BOOL		bCheck = FALSE ); 
+	LPTREEELEM 					InsertItem( LPTREEELEM	lpParent,
+											LPCTSTR		lpString,
+											DWORD		dwData,
+											BOOL		bForbidChecking = TRUE,
+											BOOL		bCheck = FALSE );
 
-	LPTREEELEM 					InsertItem( LPTREEELEM	lpParent, 
-											LPCTSTR		lpString, 
-											DWORD		dwData, 
-											BOOL		bForbidChecking, 
-											BOOL		bCheck, 
-											DWORD		dwColor, 
+	LPTREEELEM 					InsertItem( LPTREEELEM	lpParent,
+											LPCTSTR		lpString,
+											DWORD		dwData,
+											BOOL		bForbidChecking,
+											BOOL		bCheck,
+											DWORD		dwColor,
 											DWORD		dwSelectColor );
 
 
@@ -114,10 +114,10 @@ public:
 	virtual BOOL 				OnMouseWheel( UINT nFlags, short zDelta, CPoint pt );
 
 
-private:							
+private:
 
 
-	void						InterpriteScript( CScript& script, CPtrArray& ptrArray ); 
+	void						InterpriteScript( CScript& script, CPtrArray& ptrArray );
 
 	virtual void				PaintTree( C2DRender* p2DRender, CPoint& pt, CPtrArray& ptrArray );
 	void						FreeTree( CPtrArray& ptrArray );
@@ -127,7 +127,7 @@ private:
 	void 						CalculateTextColor( DWORD dwCategoryTextColor, DWORD dwNormalTextColor, DWORD dwSelectedCategoryTextColor, DWORD dwSelectedNormalTextColor, const CPtrArray& rPtrArray );
 
 
-public:							
+public:
 
 
 	enum						{	CHECK_BOX_SIZE_XY = 13	};
@@ -147,7 +147,7 @@ public:
 
 	} TREEITEM,* LPTREEITEM;
 
-	DWORD						m_nFontColor; 
+	DWORD						m_nFontColor;
 	DWORD						m_nSelectColor;
 
 	int							m_nLineSpace;

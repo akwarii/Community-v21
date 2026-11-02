@@ -9,7 +9,7 @@ CSnapshot::CSnapshot()
 
 CSnapshot::CSnapshot( DPID /*idCache*/, DPID /*idUser*/, OBJID objid, DWORD dwHdr )
 {
-	SetSnapshot( objid, dwHdr );	
+	SetSnapshot( objid, dwHdr );
 }
 
 CSnapshot::~CSnapshot()

@@ -10,16 +10,16 @@
 
 class CWndGHTeleporter;
 class CWndGHUpkeep;
-class CWndGHMainMenu : public CWndNeuz			//GH : Guild House 
+class CWndGHMainMenu : public CWndNeuz			//GH : Guild House
 {
 	// Guild house main menu window
 public:
 	CWndGHMainMenu( );
 	virtual ~CWndGHMainMenu( );
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
 	virtual	void OnInitialUpdate();
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 	virtual	BOOL Process();
 
@@ -40,14 +40,14 @@ protected:
 
 class CWndGHTeleporter : public CWndNeuz
 {
-	// Teleporter , 
-	// 2009_11_17 merged into the guild furniture window during development, currently unused 
+	// Teleporter ,
+	// 2009_11_17 merged into the guild furniture window during development, currently unused
 public:
 	CWndGHTeleporter( );
 	virtual ~CWndGHTeleporter( );
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual	void OnInitialUpdate(); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual	void OnInitialUpdate();
 
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 	virtual void OnMouseWndSurface( CPoint point );
@@ -60,16 +60,16 @@ public:
 	virtual HRESULT InvalidateDeviceObjects();
 	virtual HRESULT DeleteDeviceObjects();
 
-	
+
 	int GetSlotIndexByPoint( const CPoint& point );
-	void RefreshItems( );		// Extract only teleporter info from server info and rebuild it as client data 
-	void UpdateButtons( );		// Update button enable state based on the currently selected slot 
+	void RefreshItems( );		// Extract only teleporter info from server info and rebuild it as client data
+	void UpdateButtons( );		// Update button enable state based on the currently selected slot
 
 protected:
 	void DrawSlotItems( C2DRender* p2DRender );
-	GH_Fntr_Info* GetInstalledItem( OUT int& serverSlot );		//Absurd. Really. Get the installed teleporter found in the server data. out: server data index 
+	GH_Fntr_Info* GetInstalledItem( OUT int& serverSlot );		//Absurd. Really. Get the installed teleporter found in the server data. out: server data index
 
-	int GetCountListUp( );	//Get total count of listed-up items 
+	int GetCountListUp( );	//Get total count of listed-up items
 
 protected:
 	CWndButton* m_pOK;
@@ -85,28 +85,27 @@ protected:
 //CWndGHUpkeep
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 class CWndGHUpkeep : public CWndNeuz
-{ 
-public: 
-	CWndGHUpkeep(); 
-	virtual ~CWndGHUpkeep(); 
+{
+public:
+	CWndGHUpkeep();
+	virtual ~CWndGHUpkeep();
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 
 protected:
 	void		OnOK();
 	void		OnChangeBuyCount( DWORD dwBuy );
 
-public: 
+public:
 	CWndEdit*		m_pEdit;
 	CWndStatic*		m_pStatic;
 	CWndStatic*		m_pStaticGold;
 
 	int				m_nBuyType;		//sun: 11, use the shop with chips (guild battle related)
 };
-

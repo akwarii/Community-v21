@@ -14,7 +14,7 @@ protected:
 
 public:
 	CStack( int nSize = 1024, int nGrowSize = 1024 );
-	
+
 	virtual	~CStack() { SAFE_DELETE_ARRAY( m_pBlock );	}
 
 	void	SetSize( int nSize, int nGrowSize = 1024 );
@@ -80,15 +80,15 @@ template <class T> inline T CStack<T>::Peek( void )
 }
 
 
-typedef CStack<DWORD>  CDWordStack; 
-typedef CStack<WORD>   CWordStack; 
-typedef CStack<CHAR>   CCharStack; 
-typedef CStack<UINT>   CUIntStack; 
-typedef CStack<LONG>   CLongStack; 
-typedef CStack<short>  CShortStack; 
-typedef CStack<int>    CIntStack; 
+typedef CStack<DWORD>  CDWordStack;
+typedef CStack<WORD>   CWordStack;
+typedef CStack<CHAR>   CCharStack;
+typedef CStack<UINT>   CUIntStack;
+typedef CStack<LONG>   CLongStack;
+typedef CStack<short>  CShortStack;
+typedef CStack<int>    CIntStack;
 
-template <class T> class CQueue 
+template <class T> class CQueue
 {
 	int m_nSize;
 	int m_nHead;
@@ -101,13 +101,13 @@ public:
 	void SetSize(int nSize);
 	int  GetSize() { return m_nSize; }
 	int GetCount(void)
-	{ 
+	{
 		if (m_nHead >= m_nTail)
 			return (m_nHead - m_nTail);
 		else
 			return (m_nSize - 1 - m_nTail + m_nHead);
 	}
-	void Clear() { m_nHead = 0; m_nTail = 0; } 
+	void Clear() { m_nHead = 0; m_nTail = 0; }
 	void Push(T data);
 	T Pop();
 	T GetPop();
@@ -133,20 +133,20 @@ private:
 	}
 };
 
-template <class T> inline CQueue<T>::CQueue(int nSize) 
+template <class T> inline CQueue<T>::CQueue(int nSize)
 {
 	m_nHead = 0;
 	m_nTail = 0;
 	m_pData = new T[m_nSize = nSize];
 }
 
-template <class T> inline void CQueue<T>::SetSize(int nSize) 
+template <class T> inline void CQueue<T>::SetSize(int nSize)
 {
 	SAFE_DELETE_ARRAY( m_pData );
 	m_pData = new T[m_nSize = nSize];
 }
 
-template <class T> inline void CQueue<T>::Push(T data) 
+template <class T> inline void CQueue<T>::Push(T data)
 {
 	if (IsFull())
 	{
@@ -172,7 +172,7 @@ template <class T> inline void CQueue<T>::Push(T data)
 	IncreaseIndex(m_nHead);
 }
 
-template <class T> inline T CQueue<T>::Pop() 
+template <class T> inline T CQueue<T>::Pop()
 {
 	T *p;
 	if( IsEmpty() )
@@ -184,7 +184,7 @@ template <class T> inline T CQueue<T>::Pop()
 	return p;
 }
 
-template <class T> inline T CQueue<T>::GetPop() 
+template <class T> inline T CQueue<T>::GetPop()
 {
 	if( IsEmpty() )
 	{
@@ -349,7 +349,7 @@ struct NaviPoint //	Structure for the feature that marks a position on the navig
 {
 	D3DXVECTOR3 Pos;		//	Note that this position is a world position, not a position on the navigator.
 	short		Time;			//	Remaining time of the point
-	DWORD		objid;		
+	DWORD		objid;
 	std::string      Name;
 	NaviPoint()
 	{
@@ -357,7 +357,7 @@ struct NaviPoint //	Structure for the feature that marks a position on the navig
 		objid = 0xffffffff;
 		Time = 0;
 	}
-	
+
 	NaviPoint& operator=( const NaviPoint& src )
 	{
 		Pos   = src.Pos;
@@ -367,7 +367,7 @@ struct NaviPoint //	Structure for the feature that marks a position on the navig
 
 		return *this;
 	}
-}; 
+};
 
 typedef std::vector<NaviPoint> V_NaviPoint;
 
@@ -388,7 +388,7 @@ namespace SAI79
 
 	enum	eRelationType	{ RELATION_NONE = 0, RELATION_EQUAL, RELATION_ATK_DOMINANT, RELATION_DEF_DOMINANT, RELATION_MAX	};
 
-	const BYTE RelationTable[ END_PROP ][ END_PROP ] = 
+	const BYTE RelationTable[ END_PROP ][ END_PROP ] =
 	{
 		{ RELATION_NONE, RELATION_NONE, RELATION_NONE, RELATION_NONE, RELATION_NONE, RELATION_NONE },					// No attribute
 		{ RELATION_NONE, RELATION_EQUAL, RELATION_DEF_DOMINANT, RELATION_NONE, RELATION_ATK_DOMINANT, RELATION_NONE },	// Fire attribute
@@ -408,7 +408,7 @@ namespace SAI79
 		}
 
 		const BYTE byRelationType	= RelationTable[ byAtkPropType ][ byDefPropType ];
-		
+
 		return byRelationType;
 	}
 } // namespace SAI79

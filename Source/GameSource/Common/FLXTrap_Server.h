@@ -11,18 +11,18 @@ class CDPMng;
 class FLXTrap_Server
 {
 public:
-	enum 
+	enum
 	{
 		XTRAP_DEFAULT_TIMEOUT		= XTRAP_CS4_MAXTIMEOUT,
-		
+
 		BW_XTRAP_SYSTEM_ERROR		= 0x10000000,
 		BW_XTRAP_WISELOGIC_ERROR	= 0x20000000,
 		BW_XTRAP_NOTLOADED_DLL		= 0x40000000,
 		BW_XTRAP_WISELOGIC_SUPPORT	= 0x80000000,
 
-		XTRAP_CHECK_EVENT_INTERVAL_MS	= 20000 - 100,		
+		XTRAP_CHECK_EVENT_INTERVAL_MS	= 20000 - 100,
 		//START_TIME_OUT_LIMIT	= 600,
-		XTRAP_UPDATE_INTERVAL		= 800, 
+		XTRAP_UPDATE_INTERVAL		= 800,
 	};
 
 	struct FLSession
@@ -65,7 +65,7 @@ public:
 
 	size_t					m_nMapLoadedCount;
 
-#if CSFILE_NUM > 0 
+#if CSFILE_NUM > 0
 	unsigned char			m_Map[ CSFILE_NUM ][ XTRAP_CS4_BUFSIZE_MAP ];
 #endif
 };
@@ -75,6 +75,3 @@ public:
 
 
 #endif
-
-
-

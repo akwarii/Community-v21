@@ -198,7 +198,7 @@ typedef		std::vector< T_CARD_COMBINE_DATA >			CardCombineDataVec;
 //////////////////////////////////////////////////////////////////////////
 struct	T_ULTIMATETRANS_DATA : T_ITEM_KIND
 {
-	
+
 	T_ITEM_KIND			kMaterialKind1;
 	T_ITEM_KIND			kMaterialKind2;
 	int					nInitializePenya;

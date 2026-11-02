@@ -32,19 +32,19 @@ public:
 	void				FitTextureSize( void );
 	BOOL 				IsHighLight( void )						{	return m_bHighLight;					}
 
-	const CHAR			GetHotKeyChar( void	)					{	return m_cHotkey;						}				
+	const CHAR			GetHotKeyChar( void	)					{	return m_cHotkey;						}
 
-	int  				GetCheck( void ) const; 
+	int  				GetCheck( void ) const;
 	CWndBase*			GetWndExecute( void )					{	return m_pWndExecute;					}
 	const DWORD 		GetPushFontColor( void )				{	return m_nPushFontColor;				}
 	const DWORD			GetShadowFontColor( void )				{	return m_nShadowFontColor;				}
 	const DWORD 		GetDisableFontColor( void )				{	return m_nDisableFontColor;				}
 	const DWORD			GetHighLightFontColor( void )			{	return m_nHighlightFontColor;			}
 
-	void 				SetCheck( int nCheck ); 
-	void 				SetPushTime( int nTime );				
+	void 				SetCheck( int nCheck );
+	void 				SetPushTime( int nTime );
 	void				SetMenu( CWndMenu* pWndMenu );
-	void 				SetString( CString strSndEffect ); 
+	void 				SetString( CString strSndEffect );
 	void				SetWndExecute( CWndBase* pWndBase );
 	void 				SetPushColor( DWORD dwColor )			{	m_nPushFontColor = (DWORD)dwColor;		}
 	void				SetPushPoint(int x,int y)				{	m_ptPush = CPoint(x,y);					}
@@ -70,7 +70,7 @@ protected:
 protected:
 
 
-	CWndBase* 			m_pWndExecute;  
+	CWndBase* 			m_pWndExecute;
 	BOOL      			m_bCheck;
 	int       			m_nTimePush;
 	BOOL      			m_bHighLight;

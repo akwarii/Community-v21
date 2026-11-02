@@ -22,7 +22,7 @@ typedef	FLPacketPrefix_PlayerID< FLPacket_SearchAck >			FLPacketWDB_SearchAck;
 typedef	FLPacketPrefix_PlayerIDAndName< FLPacket_SaleGoldInfoListReq >	FLPacketWDB_SaleGoldInfoListReq;
 typedef	FLPacketPrefix_PlayerID< FLPacket_SaleGoldInfoListAck >	FLPacketWDB_SaleGoldInfoListAck;
 
-struct FLPacketWDB_CheckRegistedCountReq : public FLPacket 
+struct FLPacketWDB_CheckRegistedCountReq : public FLPacket
 {
 public:
 	FLPacketWDB_CheckRegistedCountReq( const int nPacketID = PACKETTYPE_CONSIGNMENT_SALE_CHECK_REGISTED_COUNT_REQ );
@@ -39,7 +39,7 @@ public:
 	int						m_nItemCount;
 };
 
-struct FLPacketWDB_CheckRegistedCountAck : public FLPacket 
+struct FLPacketWDB_CheckRegistedCountAck : public FLPacket
 {
 public:
 	FLPacketWDB_CheckRegistedCountAck( const int nPacketID = PACKETTYPE_CONSIGNMENT_SALE_CHECK_REGISTED_COUNT_ACK );
@@ -61,7 +61,7 @@ public:
 
 
 
-struct FLPacketWDB_GetRegistedCountReq : public FLPacket 
+struct FLPacketWDB_GetRegistedCountReq : public FLPacket
 {
 public:
 	FLPacketWDB_GetRegistedCountReq( const int nPacketID = PACKETTYPE_CONSIGNMENT_SALE_GET_REGISTED_COUNT_REQ );
@@ -74,7 +74,7 @@ public:
 	u_long					m_uPlayerID;
 };
 
-struct FLPacketWDB_GetRegistedCountAck : public FLPacket 
+struct FLPacketWDB_GetRegistedCountAck : public FLPacket
 {
 public:
 	FLPacketWDB_GetRegistedCountAck( const int nPacketID = PACKETTYPE_CONSIGNMENT_SALE_GET_REGISTED_COUNT_ACK );
@@ -117,7 +117,7 @@ public:
 	u_long					m_uPlayerID;
 	UINT64					m_u64SaleSRL;
 
-	TCHAR					m_szPlayerName[ MAX_NAME ];	
+	TCHAR					m_szPlayerName[ MAX_NAME ];
 	DWORD					m_dwWorldID;
 };
 
@@ -137,7 +137,7 @@ public:
 	u_long					m_uSalerID;
 	int						m_nPrice;
 
-	TCHAR					m_szPlayerName[ MAX_NAME ];	
+	TCHAR					m_szPlayerName[ MAX_NAME ];
 	DWORD					m_dwWorldID;
 };
 
@@ -149,7 +149,7 @@ public:
 		E_FAILURE			= 0,
 		E_SUCCESS,
 		E_ALREADY_DELETE,
-		E_CANNOT_BUY_SAME_OWNER_ITEM, 
+		E_CANNOT_BUY_SAME_OWNER_ITEM,
 		E_BUSY,
 	};
 
@@ -199,11 +199,11 @@ public:
 	int						m_nOnePrice;
 	int						m_nPay;
 	TCHAR					m_szItemName[ ITEM_NAME_BUFFER_LEN ];
-	TCHAR					m_szPlayerName[ MAX_NAME ];					
+	TCHAR					m_szPlayerName[ MAX_NAME ];
 	DWORD					m_dwItemType1;
 	DWORD					m_dwItemType2;
-	DWORD					m_dwGrade;	
-	int						m_nLimitLevel;	
+	DWORD					m_dwGrade;
+	int						m_nLimitLevel;
 	size_t					m_uRemainHour;
 	//sizt_t	,@strExpiredDate			char(20)
 	mutable FLItemElem		m_kItemElem;
@@ -220,7 +220,7 @@ public:
 	enum				E_RESULT
 	{
 		E_FAILURE				= 0,
-		E_SUCCESS		
+		E_SUCCESS
 	};
 
 public:
@@ -238,12 +238,3 @@ public:
 
 } /* nsConsignmentSale */
 #pragma pack(pop)
-
-
-
-
-
-
-
-
-

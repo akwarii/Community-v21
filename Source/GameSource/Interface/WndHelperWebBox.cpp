@@ -49,7 +49,7 @@ BOOL CWndHelperWebBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 			Destroy();
 			return TRUE;
 		}
-		
+
 	//case WIDC_BUTTON_GO_BACK:
 	//case WIDC_BUTTON_GO_FORWARD:
 	//case WIDC_BUTTON_GO_FIRST_PAGE:
@@ -119,7 +119,7 @@ void CWndHelperWebBox::SetMode( WEB_MODE mode )
 
 		//The page is re-set here, so re-set the page after Initialize().
 		CHelperWebBox::GetInstance()->Initialize();
-		CHelperWebBox::GetInstance()->m_strHelperWebAddress = strTemp; 
+		CHelperWebBox::GetInstance()->m_strHelperWebAddress = strTemp;
 		CHelperWebBox::GetInstance()->GoFirstPage();
 	}
 	else if( WMODE_HELPER == mode )
@@ -162,7 +162,7 @@ void CWndHelperWebBox::SetMode( WEB_MODE mode )
 		//The page is re-set here, so re-set the page after Initialize().
 		CHelperWebBox::GetInstance()->Initialize();
 		//
-		if ( g_xFlyffConfig->IsConnectedMainServer() ) 
+		if ( g_xFlyffConfig->IsConnectedMainServer() )
 			CHelperWebBox::GetInstance()->m_strHelperWebAddress = _T( "https://secure6.playpark.com/play/games/login.aspx?id=facebook&gsid=262" );
 		else
 			CHelperWebBox::GetInstance()->m_strHelperWebAddress = _T( "http://119.46.99.241/play/games/?id=facebook&gsid=262" );
@@ -177,8 +177,8 @@ void CWndHelperWebBox::SetMode( WEB_MODE mode )
 
 		//The page is re-set here, so re-set the page after Initialize().
 		CHelperWebBox::GetInstance()->Initialize();
-		
-		if ( g_xFlyffConfig->IsConnectedMainServer() ) 
+
+		if ( g_xFlyffConfig->IsConnectedMainServer() )
 			CHelperWebBox::GetInstance()->m_strHelperWebAddress = _T( "https://secure6.playpark.com/play/games/login.aspx?id=google&gsid=262" );
 		else
 			CHelperWebBox::GetInstance()->m_strHelperWebAddress = _T( "http://119.46.99.241/play/games/?id=google&gsid=262" );

@@ -22,7 +22,7 @@ bool FLShutdownRule::IsShutDownTime()
 bool FLShutdownRule::IsShutDownAge( const CTime & tmBirthDate )
 {
 
-	
+
 	struct tm tCurr;
 	if( tmBirthDate.GetLocalTm( &tCurr ) == NULL )
 	{
@@ -35,7 +35,7 @@ bool FLShutdownRule::IsShutDownAge( const CTime & tmBirthDate )
 
 	const __time64_t t		= ::_mktime64( &tCurr );
 	const CTime tmExpired( t );
-	
+
 	return ( tmExpired <= CTime::GetCurrentTime() ) ? false : true;
 }
 
@@ -49,4 +49,3 @@ bool FLShutdownRule::InShutDownRule( const CTime & tmBirthDate )
 	//If it is shutdown time
 	return IsShutDownTime();
 }
-

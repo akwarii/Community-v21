@@ -4,34 +4,34 @@
 
 /****************************************************
   WndId : APP_GUILDNAME - Guild name setting window
-  CtrlId : WIDC_EDIT1 - 
+  CtrlId : WIDC_EDIT1 -
   CtrlId : WIDC_STATIC1 - Please enter the guild name.
   CtrlId : WIDC_OK - Button
   CtrlId : WIDC_CANCEL - Button
 ****************************************************/
 
-CWndGuildName::CWndGuildName() 
-{ 
+CWndGuildName::CWndGuildName()
+{
 	m_nId	= 0xff;
-} 
-CWndGuildName::~CWndGuildName() 
-{ 
-} 
+}
+CWndGuildName::~CWndGuildName()
+{
+}
 
-void CWndGuildName::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndGuildName::OnDraw( C2DRender* p2DRender )
+{
 	if( g_WndMng.m_bAllAction == FALSE )
 	{
 		CRect rectRoot = m_pWndRoot->GetLayoutRect();
 		CRect rectWindow = GetWindowRect();
 		CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 		Move( point );
-		MoveParentCenter();		
+		MoveParentCenter();
 	}
-} 
-void CWndGuildName::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndGuildName::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	CGuild* pGuild = g_pPlayer->GetGuild();
 	if( pGuild )
@@ -50,30 +50,30 @@ void CWndGuildName::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndGuildName::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGuildName::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILDNAME, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndGuildName::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndGuildName::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndGuildName::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndGuildName::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndGuildName::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndGuildName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndGuildName::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndGuildName::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndGuildName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_OK )
 	{
 		CWndEdit *pWndEdit = (CWndEdit *)GetDlgItem( WIDC_EDIT1 );
@@ -84,7 +84,7 @@ BOOL CWndGuildName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		strGuild.TrimLeft();
 		strGuild.TrimRight();
 		CHAR c = strGuild.GetAt( 0 );
-		
+
 		int nLength = strGuild.GetLength();
 		if( nLength < 3 || nLength > 32 )
 		{
@@ -102,13 +102,13 @@ BOOL CWndGuildName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		{
 			c = strGuild.GetAt( i );
 			// Be suspicious if it is not a digit or alphabet.
-			if( IsDBCSLeadByte( c ) == TRUE ) 
+			if( IsDBCSLeadByte( c ) == TRUE )
 			{
 				CHAR c2 = strGuild.GetAt( ++i );
 				WORD word = ( ( c << 8 ) & 0xff00 ) | ( c2 & 0x00ff );
 				if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
 				{
-					if( IsHangul( word ) == FALSE ) 
+					if( IsHangul( word ) == FALSE )
 					{
 						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0014) ) );
 						return TRUE;
@@ -124,7 +124,7 @@ BOOL CWndGuildName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 		}
 
-		if( prj.IsInvalidName( szName ) 
+		if( prj.IsInvalidName( szName )
 			|| prj.IsAllowedLetter( szName ) == FALSE	//sun: 10, __RULE_0615
 			)
 		{
@@ -146,8 +146,8 @@ BOOL CWndGuildName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 		Destroy();
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 /****************************************************
@@ -155,24 +155,24 @@ BOOL CWndGuildName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
   CtrlId : WIDC_OK - OK
   CtrlId : WIDC_CANCEL - Cancel
   CtrlId : WIDC_STATIC1 - Please enter the nickname to assign.
-  CtrlId : WIDC_EDIT1 - 
+  CtrlId : WIDC_EDIT1 -
 ****************************************************/
 
-CWndGuildNickName::CWndGuildNickName() 
-{ 
+CWndGuildNickName::CWndGuildNickName()
+{
 	m_idPlayer = 0;
-} 
-CWndGuildNickName::~CWndGuildNickName() 
-{ 
-} 
-void CWndGuildNickName::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndGuildNickName::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+CWndGuildNickName::~CWndGuildNickName()
+{
+}
+void CWndGuildNickName::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndGuildNickName::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 
 	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -180,44 +180,44 @@ void CWndGuildNickName::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndGuildNickName::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGuildNickName::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_NICKNAME, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndGuildNickName::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndGuildNickName::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndGuildNickName::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndGuildNickName::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndGuildNickName::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndGuildNickName::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndGuildNickName::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if( nID == WIDC_OK )
 	{
 		CWndEdit *pEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 		CString strNickName = pEdit->GetString();
-		
+
 		strNickName.TrimLeft();
 		strNickName.TrimRight();
 		LPCTSTR lpszString = strNickName;
 		if( strNickName.IsEmpty() == FALSE )
 		{
 			CHAR c = strNickName[ 0 ];
-			
+
 			int nLength = strNickName.GetLength();
-		
+
 			int nMaxLen = 0;
 			int nMinLen = 0;
 
@@ -226,14 +226,14 @@ BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 				nMinLen = 2;
 				nMaxLen = 12;
 			}
-									
+
 			if( nLength < nMinLen || nLength > nMaxLen )
 			{
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0011_01) ) );
 				return TRUE;
 			}
 			else
-			if( IsDBCSLeadByte( c ) == FALSE && isdigit2( c ) ) 
+			if( IsDBCSLeadByte( c ) == FALSE && isdigit2( c ) )
 			{
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0012) ) );
 				return TRUE;
@@ -244,13 +244,13 @@ BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 				{
 					c = strNickName[ i ];
 					// Be suspicious if it is not a digit or alphabet.
-					if( IsDBCSLeadByte( c ) == TRUE ) 
+					if( IsDBCSLeadByte( c ) == TRUE )
 					{
 						CHAR c2 = strNickName[ ++i ];
 						WORD word = ( ( c << 8 ) & 0xff00 ) | ( c2 & 0x00ff );
 						if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
 						{
-							if( IsHangul( word ) == FALSE ) 
+							if( IsHangul( word ) == FALSE )
 							{
 								g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0014) ) );
 								return TRUE;
@@ -267,8 +267,8 @@ BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 				}
 
 			}
-			
-			if( prj.IsInvalidName( strNickName ) 
+
+			if( prj.IsInvalidName( strNickName )
 				|| prj.IsAllowedLetter( strNickName ) == FALSE	//sun: 10, __RULE_0615
 				)
 			{
@@ -284,7 +284,7 @@ BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 					if( strcmp( pGuildMember->m_szAlias, strNickName ) )
 					{
 						g_DPlay.SendGuildNickName( m_idPlayer, strNickName );
-						Destroy();	
+						Destroy();
 					}
 				}
 			}
@@ -298,5 +298,5 @@ BOOL CWndGuildNickName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 	{
 		Destroy();
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }

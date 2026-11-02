@@ -56,7 +56,7 @@ CCtrl::~CCtrl()
 	if( IsVirtual() )
 		return;
 
-	
+
 #endif	// __WORLDSERVER
 
 	RemoveItFromGlobalId();
@@ -108,7 +108,7 @@ void CCtrl::AddItToGlobalId()
 			FLERROR_LOG( PROGRAM_NAME, _T( "id:%d duplicated." ), ((CMover*)this)->m_idPlayer );
 	}
 
-#ifdef __WORLDSERVER	
+#ifdef __WORLDSERVER
 	if( GetType() == OT_CTRL )
 	{
 		CCommonCtrl* pCommonCtrl = (CCommonCtrl*)this;
@@ -123,7 +123,7 @@ void CCtrl::AddItToGlobalId()
 
 	if( GetWorld() != NULL )
 	{
-		
+
 	}
 
 #endif // __WORLDSERVER
@@ -131,7 +131,7 @@ void CCtrl::AddItToGlobalId()
 
 void CCtrl::RemoveItFromGlobalId()
 {
-	if( m_objid == NULL_ID )	
+	if( m_objid == NULL_ID )
 	{
 
 		return;
@@ -142,7 +142,7 @@ void CCtrl::RemoveItFromGlobalId()
 	if( OT_MOVER == GetType() && ( (CMover*)this )->IsPlayer() && ( (CMover*)this )->m_idPlayer != (u_long)0xffffffff )
 		prj.m_idPlayerToUserPtr.erase( ( (CMover*)this )->m_idPlayer );
 
-#ifdef __WORLDSERVER	
+#ifdef __WORLDSERVER
 	if( GetType() == OT_CTRL )
 	{
 		CCommonCtrl* pCommonCtrl = (CCommonCtrl*)this;
@@ -174,7 +174,7 @@ BOOL CCtrl::ProcessDeleteRespawn()
 //
 //	FLWSUser* pUser;
 //				//		pUser->AddRemoveObj( GetId() );
-//		
+//
 //
 //		//		pUser->AddRemoveObj( GetId() );
 //
@@ -187,8 +187,8 @@ BOOL CCtrl::IsNearPC( FLWSUser* pUser )
 	const D3DXVECTOR3 vDistant = GetPos() - pUser->GetPos();
 	D3DXVECTOR3 vDist = vDistant;
 	vDist.y	= 0.0f;
-	const float fDistSq = D3DXVec3LengthSq( &vDist );	
-	if( fDistSq > fRange * fRange )	
+	const float fDistSq = D3DXVec3LengthSq( &vDist );
+	if( fDistSq > fRange * fRange )
 		return FALSE;
 	return TRUE;
 }
@@ -211,8 +211,8 @@ BOOL	CCtrl::GetSkillProp( SkillProp **ppSkillProp, AddSkillProp **ppAddSkillProp
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s : %d. No property for skill (%d)." ), szErr, GetIndex(), nSkill );
 		return FALSE;
 	}
-	
-	
+
+
 	AddSkillProp *pAddSkillProp	= prj.GetAddSkillProp( pSkillProp->dwSubDefine, dwLevel );
 	if( pAddSkillProp == NULL )
 	{
@@ -224,7 +224,7 @@ BOOL	CCtrl::GetSkillProp( SkillProp **ppSkillProp, AddSkillProp **ppAddSkillProp
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s : %d. Add skill (%d) AddSkill->dwName differs from Skill->dwID." ), szErr, GetIndex(), nSkill );
 
 	*ppSkillProp = pSkillProp;
-	*ppAddSkillProp = pAddSkillProp;	
+	*ppAddSkillProp = pAddSkillProp;
 	return TRUE;
 }
 
@@ -257,6 +257,3 @@ int		CCtrl::TargetSelecter( CCtrl *pTarget )
 
 	return nApplyType;
 }
-
-
-

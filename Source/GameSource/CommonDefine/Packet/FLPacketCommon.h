@@ -1,4 +1,4 @@
-#pragma once 
+#pragma once
 
 #pragma pack(push, 1)
 
@@ -44,8 +44,8 @@ template < class _SuffixPacket >
 class FLPacketPrefix_PlayerIDAndName : public _SuffixPacket
 {
 public:
-	FLPacketPrefix_PlayerIDAndName() : m_uPlayerID( NULL_PLAYER_ID )		
-	{ 
+	FLPacketPrefix_PlayerIDAndName() : m_uPlayerID( NULL_PLAYER_ID )
+	{
 		m_szPlayerName[ 0 ]		= '\0';
 	}
 

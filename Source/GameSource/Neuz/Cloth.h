@@ -10,53 +10,53 @@
 
 #ifdef __YCLOTH
 
-class CCloth  
+class CCloth
 {
 public:
 	class CUSTOM_VERTEX
 	{
 	public:
 		D3DXVECTOR3				    m_v3Pos;
-		D3DXVECTOR3					m_v3Nor; 
+		D3DXVECTOR3					m_v3Nor;
 		D3DCOLOR				    m_dwColor;
 		D3DXVECTOR2				    m_v2uv;
-		
-		enum { 
+
+		enum {
 			FVF = (D3DFVF_XYZ|D3DFVF_NORMAL|D3DFVF_DIFFUSE|D3DFVF_TEX2 )
 		};
 	};
-	
+
 	class BALL
 	{
 	public:
 		D3DXVECTOR3 m_v3Pos;
 		D3DXVECTOR3 m_v3Velo;
 		D3DXVECTOR3 m_v3Normal;
-		
+
 		float m_fMass;
 
 		bool m_bFixed;
 	};
-	
+
 	class SPRING
 	{
 	public:
 		//Indices of the balls at either end of the spring
 		int m_nBall1;
 		int m_nBall2;
-		
+
 		//Tension in the spring
 		float m_fTension;
-		
+
 		float m_fSpringConstant;
 		float m_fNaturalLength;
-		
+
 		SPRING()	:	m_nBall1(-1), m_nBall2(-1)
 		{}
 		~SPRING()
 		{}
 	};
-	
+
 private:
 	double m_dStartTime;
 	LPDIRECT3DTEXTURE9 m_pTexture;
@@ -70,25 +70,25 @@ private:
 
 	BALL* m_pBalls1;
 	BALL* m_pBalls2;
-	
+
 	BALL* m_pCurrentBalls;
 	BALL* m_pNextBalls;
 
 	D3DXVECTOR3 m_v3Gravity;
-	
+
 	float m_fSpringConstant;
 	float m_fNaturalLength;
-	
+
 	//Values given to each ball
 	float m_fMass;
-	
+
 	//Damping factor. Velocities are multiplied by this
 	float m_fDampFactor;
-	
+
 	//How tesselated is the patch?
 	int m_nPatchTesselation;
 public:
-	void Init( int nGridSize, D3DXVECTOR3 v3Gravity, FLOAT fSpringConstant, 
+	void Init( int nGridSize, D3DXVECTOR3 v3Gravity, FLOAT fSpringConstant,
 		       FLOAT fNaturalLength, FLOAT fMass, FLOAT fDampFactor, int nPatchTesselation,
 			   LPDIRECT3DTEXTURE9 pTexture, D3DXMATRIX* pWorldM );
 

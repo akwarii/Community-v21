@@ -34,7 +34,7 @@ public:
 	int						CallIncomeFunc( const char * szFunc, const vector< int > & args );
 
 	//////////////////////////////////////////////////////////////////////////
-	// 
+	//
 	//////////////////////////////////////////////////////////////////////////
 	int						GetSrcId();
 	int						GetDstId();
@@ -47,35 +47,35 @@ public:
 
 	int						GetPlayerLvl();
 	int						GetPlayerJob();
-	int						GetQuestState(int nQuest);     
+	int						GetQuestState(int nQuest);
 	int						IsSetQuest(int nQuest);
-	void					CreateItem( DWORD dwID, int nCount);  
+	void					CreateItem( DWORD dwID, int nCount);
 	void					RemoveGold( int nGold );
-	int						GetPlayerGold(); 
-	int						IsGuildQuest( int nQuest );	
+	int						GetPlayerGold();
+	int						IsGuildQuest( int nQuest );
 	int						GetGuildQuestState( int nQuest );
-	int						IsWormonServer();                                              
-	int						MonHuntStart(int nQuest, int nState, int nState2, int n );      
-	int						MonHuntStartParty(int nQuest, int nState, int nState2, int n ); 
+	int						IsWormonServer();
+	int						MonHuntStart(int nQuest, int nState, int nState2, int n );
+	int						MonHuntStartParty(int nQuest, int nState, int nState2, int n );
 	void					RemoveItem(DWORD dwID, int nCount );
 	void					InitStat();
-	int 					GetItemNum( DWORD dwID );    
-	void					RemoveAllItem( DWORD dwID ); 
+	int 					GetItemNum( DWORD dwID );
+	void					RemoveAllItem( DWORD dwID );
 	void					ChangeJob(int nJob );
 	void					AddKey( DWORD szWord );					// Tab buttons shown in the dialog window ( ex. Introduction, Farewell, etc. )
-	void					RemoveKey(DWORD szKey ); 
+	void					RemoveKey(DWORD szKey );
 	int						IsParty();
 	int						IsPartyMaster();
-	int						GetPartyNum();	
-	int						IsPartyGuild(); 
+	int						GetPartyNum();
+	int						IsPartyGuild();
 	int						IsGuild();
 	int						IsGuildMaster();
 	void					CreateGuild();
-	void					PlaySound( DWORD szSound ); 
+	void					PlaySound( DWORD szSound );
 	void					SayQuest( int nQuest, int nDialog );
-	void					PrintSystemMessage( int nID ); 
+	void					PrintSystemMessage( int nID );
 	void					AddCondKey( DWORD szWord, DWORD szkey );		//????????????
-	int						GetEmptyInventoryNum( DWORD dwItemId );	
+	int						GetEmptyInventoryNum( DWORD dwItemId );
 	void					LaunchQuest();									// Whether to show quest marker??
 	void					Exit();										//??????????????????????
 	int						GetPlayerExpPercent();
@@ -2502,7 +2502,7 @@ public:
 	void mafl_harold_7();
 	void mafl_harold_8();
 	void mafl_harold_9();
-	void mafl_harold_10();	
+	void mafl_harold_10();
 	void mafl_dick_0();
 	void mafl_dick_1();
 	void mafl_dick_2();
@@ -2854,7 +2854,7 @@ public:
 	void mafl_meron_7();
 	void mafl_meron_8();
 	void mafl_meron_9();
-	void mafl_meron_10();	
+	void mafl_meron_10();
 	void mafl_august_0();
 	void mafl_august_1();
 	void mafl_august_2();
@@ -2865,7 +2865,7 @@ public:
 	void mafl_august_7();
 	void mafl_august_8();
 	void mafl_august_9();
-	void mafl_august_10();	
+	void mafl_august_10();
 	void mafl_picksirose_0();
 	void mafl_picksirose_1();
 	void mafl_picksirose_2();
@@ -2920,7 +2920,7 @@ public:
 	void mafl_tonge_7();
 	void mafl_tonge_8();
 	void mafl_tonge_9();
-	void mafl_tonge_10();	
+	void mafl_tonge_10();
 	void mafl_missvtn_0();
 	void mafl_missvtn_1();
 	void mafl_missvtn_2();
@@ -2997,7 +2997,7 @@ public:
 	void mafl_commoner03_7();
 	void mafl_commoner03_8();
 	void mafl_commoner03_9();
-	void mafl_commoner03_10();	
+	void mafl_commoner03_10();
 	void mafl_teleporter_03veteran_0();
 	void mafl_teleporter_03veteran_1();
 	void mafl_teleporter_03veteran_2();

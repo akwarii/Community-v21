@@ -17,7 +17,7 @@ public:
 	virtual void OnDestroyChildWnd( CWndBase* pWndChild );
 
 	//message
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 
 	virtual HRESULT RestoreDeviceObjects();
@@ -26,7 +26,7 @@ public:
 };
 
 // Awakening reroll
-class CWndReawakening : public CWndNeuz			
+class CWndReawakening : public CWndNeuz
 {
 public:
 	enum
@@ -43,7 +43,7 @@ public:
 	virtual void OnDestroyChildWnd( CWndBase* pWndChild );
 
 	//message
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 	virtual BOOL OnDropIcon( LPSHORTCUT pShortcut, CPoint point );
 	virtual void OnRButtonUp(UINT nFlags, CPoint point);
@@ -56,7 +56,7 @@ public:
 
 	void DropedIcon( DWORD dwItemId );
 	void Reset( );
-	void StartAnimation( );	
+	void StartAnimation( );
 	void SetItemId( DWORD dwItemId );
 
 	//received packet
@@ -73,7 +73,7 @@ protected:
 	void Finish( );
 
 	//send packet
-	void SendPacket_Start( );		
+	void SendPacket_Start( );
 	void SendPacket_Sync( );
 
 protected:
@@ -114,7 +114,7 @@ public:
 	virtual void OnDestroyChildWnd( CWndBase* pWndChild );
 
 	//message
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 
 	virtual HRESULT RestoreDeviceObjects();

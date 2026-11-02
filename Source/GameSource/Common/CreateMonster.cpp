@@ -75,7 +75,7 @@ void CCreateMonster::LoadScript()
 		lua.Pop( 2 );
 	}
 
-	lua.Pop( 0 );	
+	lua.Pop( 0 );
 }
 
 void CCreateMonster::SetState( OBJID objId, const char chState )
@@ -91,7 +91,7 @@ CREATE_MONSTER_PROP* CCreateMonster::GetCreateMonsterProp( FLItemElem* pItemElem
 {
 	MAPPROP::iterator it = m_mapCreateMonsterProp.find( pItemElem->m_dwItemId );
 	if( it == m_mapCreateMonsterProp.end() )
-        return NULL;
+		return NULL;
 
 	return it->second;
 }
@@ -125,7 +125,7 @@ BOOL CCreateMonster::IsAttackAble( FLWSUser* pUser, CMover* pTarget, BOOL bTextO
 {
 	if( !IsValidObj( pUser ) || !IsValidObj( pTarget ) )
 		return FALSE;
-	
+
 	// Can be attacked if it is not a monster summoned by an item
 	MAPINFO::iterator it = m_mapCreateMonsterInfo.find( pTarget->GetId() );
 	if( it == m_mapCreateMonsterInfo.end() )
@@ -151,7 +151,7 @@ void CCreateMonster::CreateMonster( FLWSUser* pUser, DWORD dwObjId, D3DXVECTOR3 
 		pUser->AddDefinedText( TID_GAME_CREATEMON_LIMIT );
 		return;
 	}
-	
+
 	FLItemElem* pItemElem = pUser->m_Inventory.GetAtId( dwObjId );
 	if( !IsUsableItem( pItemElem ) )
 		return;
@@ -201,7 +201,7 @@ void CCreateMonster::CreateMonster( FLWSUser* pUser, DWORD dwObjId, D3DXVECTOR3 
 		pObj->UpdateLocalMatrix();
 		((CMover*)pObj)->m_bActiveAttack = FALSE;
 		((CMover*)pObj)->AddItToGlobalId();
-		
+
 		if( pWorld->ADDOBJ( pObj, FALSE, pUser->GetLayer() ) == TRUE )
 		{
 			LogItemInfo aLogItem;
@@ -209,7 +209,7 @@ void CCreateMonster::CreateMonster( FLWSUser* pUser, DWORD dwObjId, D3DXVECTOR3 
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "i" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			char szTemp[128] = {0,};
-			FLSPrintf( szTemp, _countof( szTemp ), "M_C_%s", pMoverProp->szName ); 
+			FLSPrintf( szTemp, _countof( szTemp ), "M_C_%s", pMoverProp->szName );
 			memset( szTemp+31, 0, sizeof(szTemp)-31 );
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), szTemp );
 
@@ -240,7 +240,7 @@ void CCreateMonster::RemoveInfo( CMover* pMover )
 	MAPINFO::iterator it=m_mapCreateMonsterInfo.find( pMover->GetId() );
 	if( it == m_mapCreateMonsterInfo.end() )
 		return;
-	
+
 	CREATE_MONSTER_INFO createMonsterInfo = it->second;
 	if( pMover )
 	{
@@ -249,7 +249,7 @@ void CCreateMonster::RemoveInfo( CMover* pMover )
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "i" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), CPlayerDataCenter::GetInstance()->GetPlayerString( createMonsterInfo.dwOwnerId ) );
 		char szTemp[128] = {0,};
-		FLSPrintf( szTemp, _countof( szTemp ), "M_%c_%s", createMonsterInfo.chState, pMover->GetName() ); 
+		FLSPrintf( szTemp, _countof( szTemp ), "M_%c_%s", createMonsterInfo.chState, pMover->GetName() );
 		memset( szTemp+31, 0, sizeof(szTemp)-31 );
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), szTemp );
 
@@ -261,6 +261,3 @@ void CCreateMonster::RemoveInfo( CMover* pMover )
 
 	m_mapCreateMonsterInfo.erase( it );
 }
-
-
-

@@ -3,36 +3,36 @@
 /*
   WndId : APP_CHANGENAME
   CtrlId : WIDC_STATIC1
-  CtrlId : WIDC_OK 
-  CtrlId : WIDC_CANCEL 
-  CtrlId : WIDC_EDIT_CHANGENAME 
+  CtrlId : WIDC_OK
+  CtrlId : WIDC_CANCEL
+  CtrlId : WIDC_EDIT_CHANGENAME
 */
 
-CWndChangeName::CWndChangeName() 
-{ 
-	
-} 
+CWndChangeName::CWndChangeName()
+{
 
-CWndChangeName::~CWndChangeName() 
-{ 
+}
 
-} 
+CWndChangeName::~CWndChangeName()
+{
 
-void CWndChangeName::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+
+void CWndChangeName::OnDraw( C2DRender* p2DRender )
+{
 	if( g_WndMng.m_bAllAction == FALSE )
 	{
 		CRect rectRoot = m_pWndRoot->GetLayoutRect();
 		CRect rectWindow = GetWindowRect();
 		CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 		Move( point );
-		MoveParentCenter();		
+		MoveParentCenter();
 	}
-} 
+}
 
-void CWndChangeName::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndChangeName::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	m_dwData	= 0;
 
@@ -41,32 +41,32 @@ void CWndChangeName::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndChangeName::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndChangeName::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CHANGENAME, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndChangeName::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndChangeName::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
-void CWndChangeName::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+void CWndChangeName::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndChangeName::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+void CWndChangeName::OnLButtonUp( UINT nFlags, CPoint point )
+{
 
-} 
+}
 
-void CWndChangeName::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+void CWndChangeName::OnLButtonDown( UINT nFlags, CPoint point )
+{
 
-} 
+}
 
 void CWndChangeName::SetData( WORD wId, WORD wReset )
 {
@@ -75,8 +75,8 @@ void CWndChangeName::SetData( WORD wId, WORD wReset )
 
 extern DWORD IsValidPlayerName( CString& strName );
 
-BOOL CWndChangeName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndChangeName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_OK )
 	{
 		CWndEdit* pEdit	= (CWndEdit*)GetDlgItem( WIDC_EDIT_CHANGENAME );
@@ -108,36 +108,36 @@ BOOL CWndChangeName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		Destroy();
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 //sun: ?, __PET_1024
 
-CWndChangePetName::CWndChangePetName() 
-{ 
+CWndChangePetName::CWndChangePetName()
+{
 	m_dwId = 0;
-} 
+}
 
-CWndChangePetName::~CWndChangePetName() 
-{ 
+CWndChangePetName::~CWndChangePetName()
+{
 
-} 
+}
 
-void CWndChangePetName::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndChangePetName::OnDraw( C2DRender* p2DRender )
+{
 	if( g_WndMng.m_bAllAction == FALSE )
 	{
 		CRect rectRoot = m_pWndRoot->GetLayoutRect();
 		CRect rectWindow = GetWindowRect();
 		CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 		Move( point );
-		MoveParentCenter();		
+		MoveParentCenter();
 	}
-} 
+}
 
-void CWndChangePetName::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndChangePetName::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	m_dwData	= 0;
 
@@ -146,32 +146,32 @@ void CWndChangePetName::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndChangePetName::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndChangePetName::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CHANGENAME, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndChangePetName::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndChangePetName::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
-void CWndChangePetName::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+void CWndChangePetName::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndChangePetName::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+void CWndChangePetName::OnLButtonUp( UINT nFlags, CPoint point )
+{
 
-} 
+}
 
-void CWndChangePetName::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+void CWndChangePetName::OnLButtonDown( UINT nFlags, CPoint point )
+{
 
-} 
+}
 
 void CWndChangePetName::SetData( WORD wId, WORD wReset )
 {
@@ -179,8 +179,8 @@ void CWndChangePetName::SetData( WORD wId, WORD wReset )
 }
 
 
-BOOL CWndChangePetName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndChangePetName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_OK )
 	{
 		CWndEdit* pEdit	= (CWndEdit*)GetDlgItem( WIDC_EDIT_CHANGENAME );
@@ -213,6 +213,5 @@ BOOL CWndChangePetName::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 		Destroy();
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
-
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

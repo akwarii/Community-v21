@@ -50,7 +50,7 @@ BOOL CCoupleController::Restore()
 		bool bResult	= m_pHelper->AddPropose( idProposer, tPropose );
 		FLASSERT( bResult );
 	}
-	
+
 	SAFE_DELETE( pQuery );
 	return FALSE;
 }

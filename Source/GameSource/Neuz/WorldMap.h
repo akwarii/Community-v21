@@ -63,14 +63,14 @@ class CWorldMap
 	CBillboard m_billArrow[2];
 	CTexture   m_texArrow[2];
 	BILLBOARD  m_billboard[2];
-	
+
 	BOOL		m_bRender;
 	CTexture*	m_pTexWorldMap;
 
 	CString		m_strMapStringList[MAX_BUTTON - 1];
 
 	int			m_nMap;
-	
+
 	CPoint			m_cPos;
 	CTexturePack	m_texMapButton;
 //sun: 13, WorldMap monster display
@@ -124,7 +124,7 @@ public:
 	void SetDestinationMode( BOOL bDestinationMode );
 	void UpdateDestinationPosition( const D3DXVECTOR3& rPosition );
 	void RenderDestinationPosition( C2DRender* p2DRender );
-	
+
 	void Init();
 	void Process();
 	void RenderWorldMap( C2DRender *p2DRender );
@@ -133,7 +133,7 @@ public:
 	void DeleteWorldMap();
 
 	void DeleteDeviceObjects();
-	void RestoreDeviceObjects(); 
+	void RestoreDeviceObjects();
 	void InvalidateDeviceObjects();
 	BOOL IsRender() { return m_bRender; }
 	void OnLButtonDown();

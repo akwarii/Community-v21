@@ -58,11 +58,11 @@ BOOL CTerrainMng::LoadTexture( DWORD dwId )
 		else
 			strPath = MakePath( DIR_WORLDTEXLOW, lpTerrain->m_szTextureFileName );
 		D3DXIMAGE_INFO srcInfo;
-		HRESULT hr = LoadTextureFromRes( m_pd3dDevice, strPath, 
-			D3DX_DEFAULT, D3DX_DEFAULT, 4, 0, D3DFMT_UNKNOWN, 
-			D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 
+		HRESULT hr = LoadTextureFromRes( m_pd3dDevice, strPath,
+			D3DX_DEFAULT, D3DX_DEFAULT, 4, 0, D3DFMT_UNKNOWN,
+			D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR,
 			D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 0, &srcInfo, NULL, &lpTerrain->m_pTexture );
-		
+
 		if( FAILED( hr ) )
 		{
 			return FALSE;
@@ -81,7 +81,7 @@ BOOL CTerrainMng::LoadScript( LPCTSTR lpszFileName )
 	int nBrace = 1;
 	scanner.SetMark();
 	int i = scanner.GetNumber(); // folder or id
-	
+
 	//	Assuming that only water will use this type of frame for now,
 	//	there is only one, but when using several this part will have to be remade as a struct or
 	//	class.
@@ -104,7 +104,7 @@ BOOL CTerrainMng::LoadScript( LPCTSTR lpszFileName )
 				scanner.SetMark();
 				i = scanner.GetNumber();  // folder or id
 				if( i > m_nSize ) m_nSize = i;
-				
+
 				FrameCnt = scanner.GetNumber();
 				IdCnt = 0;
 				if ( nBrace == 1 && FrameCnt )
@@ -121,7 +121,7 @@ BOOL CTerrainMng::LoadScript( LPCTSTR lpszFileName )
 					m_pWaterIndexList[ImageCnt].pList = new int[ FrameCnt ];
 					ZeroMemory( m_pWaterIndexList[ImageCnt].pList, FrameCnt * sizeof(int) );
 					ImageCnt++;
-				}				
+				}
 				continue;
 			}
 			if( nBrace == 0 )
@@ -175,7 +175,7 @@ BOOL CTerrainMng::LoadScript( LPCTSTR lpszFileName )
 		if( i > m_nSize ) m_nSize = i;
 	}
 /*
-	
+
 	int i = scanner.GetNumber( TRUE );  // id
 	while( scanner.tok != FINISHED )
 	{
@@ -189,7 +189,7 @@ BOOL CTerrainMng::LoadScript( LPCTSTR lpszFileName )
 		i = scanner.GetNumber( TRUE );  // texture fileName
 		if( i > m_nSize ) m_nSize = i;
 	}
-*/	
+*/
 	m_nSize++;
 	return TRUE;
 }

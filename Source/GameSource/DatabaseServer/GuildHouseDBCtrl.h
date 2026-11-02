@@ -33,7 +33,7 @@ enum
 #endif // __GUILD_HOUSE_MIDDLE
 };
 
-class CGuildHouseDBCtrl : public CDbController  
+class CGuildHouseDBCtrl : public CDbController
 {
 public:
 	CGuildHouseDBCtrl();
@@ -53,7 +53,7 @@ private:
 #ifdef __GUILD_HOUSE_MIDDLE
 private:
 	void	SendGuildHouseTenderInfo( DPID dpId );
-	
+
 	void	JoinGuildHouseTender( CAr & ar, DPID dpId );
 	bool	InsertGuildHouseTender( CGuildHouseMng::T_GUILDHOUSE_TENDER & tGHTender );
 
@@ -83,7 +83,7 @@ public:
 	CGuildHouseDBMng();
 	~CGuildHouseDBMng();
 	static CGuildHouseDBMng* GetInstance();
-	
+
 	BOOL PostRequest( int nQuery, BYTE* lpBuf = NULL, u_long nBufSize = 0, ULONG_PTR dwCompletionKey = 0 )
 	{ return m_GHDBCtrl.PostRequest( nQuery, lpBuf, nBufSize, dwCompletionKey );	}
 

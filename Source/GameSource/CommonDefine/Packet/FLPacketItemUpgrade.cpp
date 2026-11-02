@@ -26,7 +26,7 @@ bool	FLPacketItemUpgradeGeneralEnchantReq::BodySerialize( CAr& kAr )	const
 	kAr << dwProtectionItemObjID;
 	kAr << dwProbIncreaseItemObjID;
 	kAr << bSafetyUpgrade;
-	
+
 	return true;
 }
 
@@ -38,7 +38,7 @@ bool	FLPacketItemUpgradeGeneralEnchantReq::BodyDeserialize( CAr& kAr )
 	kAr >> dwProtectionItemObjID;
 	kAr >> dwProbIncreaseItemObjID;
 	kAr >> bSafetyUpgrade;
-	
+
 	return true;
 }
 
@@ -481,7 +481,7 @@ bool	FLPacketItemUpgradeUltimateTransReq::BodySerialize( CAr& kAr )	const
 	kAr << dwMainItemObjID;
 	kAr << dwMaterialItemObjID1;
 	kAr << dwMaterialItemObjID2;
-	
+
 	return true;
 }
 
@@ -491,7 +491,7 @@ bool	FLPacketItemUpgradeUltimateTransReq::BodyDeserialize( CAr& kAr )
 	kAr >> dwMainItemObjID;
 	kAr >> dwMaterialItemObjID1;
 	kAr >> dwMaterialItemObjID2;
-	
+
 	return true;
 }
 #endif	// BARUNA_ULTIMATE_UPDATE
@@ -508,7 +508,7 @@ bool	FLPacketItemUpgradeCardReq::BodySerialize( CAr& kAr )	const
 {
 	kAr << dwMainItemObjID;
 	kAr << dwProtectionItemObjID;
-	
+
 	return true;
 }
 
@@ -532,7 +532,7 @@ bool	FLPacketItemUpgradeSetGemReq::BodySerialize( CAr& kAr )	const
 {
 	kAr << dwMainItemObjID;
 	kAr << dwGemItemObjID;
-	
+
 	return true;
 }
 
@@ -554,7 +554,7 @@ bool	FLPacketItemUpgradeRemoveGemReq::BodySerialize( CAr& kAr )	const
 {
 	kAr << dwMainItemObjID;
 	kAr << dwMaterialItemObjID;
-	
+
 	return true;
 }
 

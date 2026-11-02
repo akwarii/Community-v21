@@ -7,11 +7,11 @@
 
 #include "WndMessengerCtrl.h"		//sun: 11, Messenger window improvement
 
-class CWndMessenger : public CWndNeuz 
-{ 
-public: 
-	CWndMessenger(); 
-	~CWndMessenger(); 
+class CWndMessenger : public CWndNeuz
+{
+public:
+	CWndMessenger();
+	~CWndMessenger();
 
 	CWndMenu		m_menuState;
 	CWndFriendCtrl	m_wndFriend;
@@ -22,26 +22,26 @@ public:
 	int				m_nFlashCounter;
 	int				m_nSwitch;
 
-	virtual	BOOL Process();	
+	virtual	BOOL Process();
 	virtual void SetWndRect( CRect rectWnd, BOOL bOnSize );
 	virtual void SerializeRegInfo( CAr& ar, DWORD& dwVersion );
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual void OnMouseWndSurface( CPoint point );
 };
 
 //sun: 11, Messenger window improvement
-class CWndMessengerEx : public CWndNeuz 
-{ 
-public: 
-	CWndMessengerEx(); 
-	~CWndMessengerEx(); 
+class CWndMessengerEx : public CWndNeuz
+{
+public:
+	CWndMessengerEx();
+	~CWndMessengerEx();
 
 	CWndMenu			m_menuState;
 	CWndFriendCtrlEx	m_wndFriend;
@@ -53,12 +53,12 @@ public:
 
 	virtual	BOOL Process();
 	virtual void SerializeRegInfo( CAr& ar, DWORD& dwVersion );
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
 	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 
 	void UpdateFriendList();
@@ -67,91 +67,91 @@ public:
 };
 
 
-class CWndInstantMsg : public CWndNeuz 
-{ 
-public: 
+class CWndInstantMsg : public CWndNeuz
+{
+public:
 	CTimer m_timer;
 	CString m_strMessage;
-	CWndInstantMsg(); 
-	~CWndInstantMsg(); 
-	
+	CWndInstantMsg();
+	~CWndInstantMsg();
+
 	CString m_strPlayer;
-	
+
 	void AddMessageJoin( LPCTSTR lpszJoinName );
 	void AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage );
 	void AddPostMessage( LPCTSTR lpszSendName );
-	
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
-}; 
+
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
+};
 
 
 
-class CWndMessage : public CWndNeuz 
-{ 
-public: 
-	CWndMessage(); 
-	~CWndMessage(); 
-	
+class CWndMessage : public CWndNeuz
+{
+public:
+	CWndMessage();
+	~CWndMessage();
+
 	CString m_strPlayer;
-	
+
 	void InitSize( void );
 	void AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage );
 	void OnInputString();
 
 	virtual void SetWndRect( CRect rectWnd, BOOL bOnSize );
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
-}; 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
+};
 
-class CWndMessageNote : public CWndNeuz 
-{ 
+class CWndMessageNote : public CWndNeuz
+{
 public:
 	TCHAR m_szName[ 64 ];
 	DWORD m_dwUserId;
 
 	CWndText* m_pWndText;
 	CWndEdit* m_pEdit;
-public: 
-	CWndMessageNote(); 
-	~CWndMessageNote(); 
-	
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
-}; 
+public:
+	CWndMessageNote();
+	~CWndMessageNote();
 
-class CWndMessengerNote : public CWndNeuz 
-{ 
-public: 
-	CWndMessengerNote(); 
-	~CWndMessengerNote(); 
-	
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
-}; 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
+};
+
+class CWndMessengerNote : public CWndNeuz
+{
+public:
+	CWndMessengerNote();
+	~CWndMessengerNote();
+
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
+};
 
 #endif

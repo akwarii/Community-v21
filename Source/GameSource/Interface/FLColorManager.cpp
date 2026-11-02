@@ -5,7 +5,7 @@
 
 
 //---------------------------------------------------------------------------------------------
-// Constructor 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CFLColorManager::CFLColorManager()
 {
@@ -13,7 +13,7 @@ CFLColorManager::CFLColorManager()
 
 
 //---------------------------------------------------------------------------------------------
-// Destructor 
+// Destructor
 //---------------------------------------------------------------------------------------------
 CFLColorManager::~CFLColorManager()
 {
@@ -23,11 +23,10 @@ CFLColorManager::~CFLColorManager()
 //---------------------------------------------------------------------------------------------
 // Get Instance  ( get object )
 // param	: void
-// return	: CFLColorManager* 
+// return	: CFLColorManager*
 //---------------------------------------------------------------------------------------------
 CFLColorManager* CFLColorManager::GetInstance()
 {
 	static CFLColorManager FLColorManager;
 	return &FLColorManager;
 }
-

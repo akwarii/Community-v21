@@ -12,7 +12,7 @@ class CShip : public CCtrl
 private:
 	CMover *m_pMover;			// The owner of this ship. The person piloting it.
 	CActionShip m_Act;
-	
+
 protected:
 	int		m_nCount;
 	D3DXVECTOR3		m_vDelta;
@@ -20,15 +20,15 @@ protected:
 	FLOAT			m_fDeltaAng;
 	FLOAT	m_fAccAng;		// Rotational acceleration.
 	OBJID	m_LinkCtrl[ MAX_LINKCTRL ];
-	
+
 	virtual void Init( void );
 	virtual void Destroy( void );
 public:
 	friend CActionShip;
-	
+
 	CShip();
 	virtual ~CShip();
-	
+
 	CMover *GetMover( void ) { return m_pMover; }				// Returns the owner of this ship.
 	void SetMover( CMover *pMover ) { m_pMover = pMover; }		// Set the person piloting the ship.
 	int		SendActMsg( OBJMSG dwMsg, int nParam1 = 0, int nParam2 = 0, int nParam3 = 0 )
@@ -43,24 +43,24 @@ public:
 
 	void Control( void );
 	virtual void Process();
-		
+
 };
 
 // Ship circling around above Flaris
 class CShipLoop : public CShip
 {
 private:
-	
+
 protected:
 	void Init( void );
 	void Destroy( void );
 public:
-	
+
 	CShipLoop();
 	virtual ~CShipLoop();
-	
+
 	void Process();
-	
+
 };
 
 

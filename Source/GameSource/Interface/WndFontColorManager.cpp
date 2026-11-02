@@ -5,7 +5,7 @@
 
 
 //---------------------------------------------------------------------------------------------
-// Constructor 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndFontColorManager::CWndFontColorManager()
 {
@@ -13,7 +13,7 @@ CWndFontColorManager::CWndFontColorManager()
 
 
 //---------------------------------------------------------------------------------------------
-// Destructor 
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndFontColorManager::~CWndFontColorManager()
 {
@@ -23,11 +23,10 @@ CWndFontColorManager::~CWndFontColorManager()
 //---------------------------------------------------------------------------------------------
 // Get Instance  ( get object )
 // param	: void
-// return	: CWndFontColorManager* 
+// return	: CWndFontColorManager*
 //---------------------------------------------------------------------------------------------
 CWndFontColorManager* CWndFontColorManager::GetInstance()
 {
 	static CWndFontColorManager WndFontColorManager;
 	return &WndFontColorManager;
 }
-

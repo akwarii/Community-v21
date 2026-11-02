@@ -296,7 +296,7 @@ public:
 	BOOL	HasPet()	{	return GetBuffPet() != NULL;	}
 	void	RemoveBuffPet();
 	IBuff*	GetBuffPet();
-	
+
 	IBuff*	GetBuff( WORD wType, WORD wId );
 	IBuff*	GetExpiredBuff( WORD wType, WORD wId );
 	IBuff*	GetBuffByIk3( DWORD dwIk3 );

@@ -15,8 +15,8 @@ namespace WndMapEx
 		eState_PossibleStart,
 		eState_Progress,
 		eState_Complete,
-	
-		eState_Max,	
+
+		eState_Max,
 	};
 }
 
@@ -49,9 +49,9 @@ public:
 
 public:
 	void SetConstructionMode( ConstructionMode eConstructionMode );
-	void SetHyperlinkMarkPosition( 
-		const CString& strHyperlinkMarkTitle, 
-		FLOAT fHyperlinkMarkPositionX, 
+	void SetHyperlinkMarkPosition(
+		const CString& strHyperlinkMarkTitle,
+		FLOAT fHyperlinkMarkPositionX,
 		FLOAT fHyperlinkMarkPositionY );
 	void InitializeTeleportationInformation( CMover* const pFocusMover );
 
@@ -61,9 +61,9 @@ public:
 private:
 	void ResetMapInformation( void );
 	void ResetNPCPosition( void );
-	void RearrangeComboBoxData( 
-		DWORD dwParentSelectedListItemData, 
-		DWORD dwComboBoxWIDC, 
+	void RearrangeComboBoxData(
+		DWORD dwParentSelectedListItemData,
+		DWORD dwComboBoxWIDC,
 		MapComboBoxDataVector* pMapComboBoxDataVector );
 	void ProcessMapComboBoxInitialization( void );
 	void ProcessMapSizeInformation( void );
@@ -79,36 +79,36 @@ private:
 	void RenderUserMarkPosition( C2DRender* p2DRender );
 	void RenderHyperlinkMarkPosition( C2DRender* p2DRender );
 	void RenderPlayerAndPartyPlayerPosition( C2DRender* p2DRender );
-	void RenderPlayerPosition( 
-		C2DRender* p2DRender, 
-		CTexture* pArrowTexture, 
-		const D3DXVECTOR3& vPlayerPosition, 
-		const D3DXVECTOR3& vCameraPosition, 
+	void RenderPlayerPosition(
+		C2DRender* p2DRender,
+		CTexture* pArrowTexture,
+		const D3DXVECTOR3& vPlayerPosition,
+		const D3DXVECTOR3& vCameraPosition,
 		const CString& strName, DWORD dwNameColor );
 	void RenderMapMonsterInformation( C2DRender* p2DRender );
 	void RenderRainbowNPCInformation( C2DRender* p2DRender );
-	FLOAT CalculateMapIconRectFromPoint( 
-		CRect& rectDestinationIcon, 
-		FLOAT fIconPositionX, 
-		FLOAT fIconPositionY, 
-		const CTexture* const pIconTexture, 
+	FLOAT CalculateMapIconRectFromPoint(
+		CRect& rectDestinationIcon,
+		FLOAT fIconPositionX,
+		FLOAT fIconPositionY,
+		const CTexture* const pIconTexture,
 		FLOAT fIconSizeRatio );
-	FLOAT CalculateMapIconStartPosition( 
-		CPoint& pointDestinationPosition, 
-		FLOAT fIconPositionX, 
-		FLOAT fIconPositionY, 
-		const CTexture* const pIconTexture, 
+	FLOAT CalculateMapIconStartPosition(
+		CPoint& pointDestinationPosition,
+		FLOAT fIconPositionX,
+		FLOAT fIconPositionY,
+		const CTexture* const pIconTexture,
 		FLOAT fIconSizeRatio );
-	const D3DXVECTOR3& ConvertPosition( 
-		D3DXVECTOR3& vDestination, 
-		const D3DXVECTOR3& vSource, 
+	const D3DXVECTOR3& ConvertPosition(
+		D3DXVECTOR3& vDestination,
+		const D3DXVECTOR3& vSource,
 		BYTE byLocationID );
-	const D3DXVECTOR3& ReconvertPosition( 
-		D3DXVECTOR3& vDestination, 
-		const D3DXVECTOR3& vSource, 
+	const D3DXVECTOR3& ReconvertPosition(
+		D3DXVECTOR3& vDestination,
+		const D3DXVECTOR3& vSource,
 		BYTE byLocationID );
-	const CRect& ReviseScriptRectInformation( 
-		CRect& rectDestination, 
+	const CRect& ReviseScriptRectInformation(
+		CRect& rectDestination,
 		const CRect& rectSource );
 	BOOL IsPositionInSelectedMapArea( const D3DXVECTOR3& vPlayerPosition );
 	void CalculateMaximumWindowTileLength( void );
@@ -121,10 +121,10 @@ private:
 
 	static BYTE		GetMapLocationIDFromWorldID( const DWORD dwWorldID );
 
-	float			CalculateQuestIconStartPosition(OUT CPoint&				ptDestinationPosition, 
-													float					fIconPositionX, 
-													float					fIconPositionY, 
-													const CTexture* const	pIconTexture, 
+	float			CalculateQuestIconStartPosition(OUT CPoint&				ptDestinationPosition,
+													float					fIconPositionX,
+													float					fIconPositionY,
+													const CTexture* const	pIconTexture,
 													float					fIconSizeRatio );
 
 	bool			GetQuestEmoticonPosition( OUT D3DXVECTOR3& vPos, OUT DWORD& dwWorldID, const int nQuestState, const QuestProp* const pQuestProp );
@@ -135,10 +135,10 @@ private:
 	enum { NORMAL_STATE_ALPHA = 255, TRANSPARENT_STATE_ALPHA = 125 };
 	enum
 	{
-		ID_USER_MARK_MENU_DELETE = 0, 
-		ID_USER_MARK_MENU_DELETE_ALL = 1, 
-		ID_USER_MARK_MENU_INSERT_CHATTING_WINDOW = 2, 
-		ID_USER_MARK_MENU_CHANGE_NAME = 3, 
+		ID_USER_MARK_MENU_DELETE = 0,
+		ID_USER_MARK_MENU_DELETE_ALL = 1,
+		ID_USER_MARK_MENU_INSERT_CHATTING_WINDOW = 2,
+		ID_USER_MARK_MENU_CHANGE_NAME = 3,
 	};
 
 private:

@@ -66,7 +66,7 @@ public:
 	int		GetCompositon(char* text, int len);
 	int		GetAttribute(BYTE* attr, int len);
 	int		GetCursorPos();
-	
+
 	int		GetCandidate(DWORD index, char* text, int len);
 	bool	GetCandidateList(CANDIDATELIST* candidateList);
 
@@ -129,33 +129,33 @@ protected:
 };
 /////////////////////////////////////////////////////////////////////////////
 class CWndCandList : public CWndListBox
-{ 
-public: 
+{
+public:
 	int m_nPageStart;
 	int m_nScrollPos;
 	CPoint m_ptWindowPos;
 
-	CWndCandList(); 
-	~CWndCandList(); 
+	CWndCandList();
+	~CWndCandList();
 	void UpdateCandList(CPoint windowPos);
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
 	virtual void OnKillFocus(CWndBase* pNewWnd);
 	virtual void OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags);
-	
-}; 
+
+};
 /////////////////////////////////////////////////////////////////////////////
 class CWndHCandList : public CWndBase
 {
 public:
 	void UpdateCandList(CPoint windowPos);
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
 	virtual void PaintFrame(C2DRender* p2DRender);
-	virtual void OnDraw( C2DRender* p2DRender ); 
+	virtual void OnDraw( C2DRender* p2DRender );
 
 	int					m_maxWidth;
 	std::vector<std::string>		m_candidate;
@@ -166,9 +166,9 @@ class CReadingList : public CWndBase
 public:
 	void UpdateReading(CPoint windowPos);
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
 	virtual void PaintFrame(C2DRender* p2DRender);
-	virtual void OnDraw( C2DRender* p2DRender ); 
+	virtual void OnDraw( C2DRender* p2DRender );
 
 	CRect	GetReadingSize();
 
@@ -254,7 +254,7 @@ private:
 	bool	KeyLeft();
 	bool	KeyRight();
 	void	ClearAll();
-	void	OnKeyEnd();	
+	void	OnKeyEnd();
 
 	CPoint				m_ptInputPos;
 	BOOL				m_bImeNativeMode;

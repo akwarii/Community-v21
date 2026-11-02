@@ -26,15 +26,15 @@ extern BYTE  nFeMaleHairColor[10][3];
 #include "../Common/FLServerDescription.h"
 
 BOOL GetIePath( LPSTR lpPath, size_t cchPath )
-{	
+{
 	LONG result;
 	HKEY hKey;
-	DWORD dwType; 
+	DWORD dwType;
 	char data[MAX_PATH];
 	DWORD dataSize = MAX_PATH+1;
 
 	result	= ::RegOpenKeyEx ( HKEY_LOCAL_MACHINE, "SOFTWARE\\Microsoft\\Windows\\CurrentVersion\\App Paths\\IEXPLORE.EXE", 0, KEY_QUERY_VALUE, &hKey );
-	if (result == ERROR_SUCCESS) 
+	if (result == ERROR_SUCCESS)
 	{
 		result = ::RegQueryValueEx ( hKey, "Path", NULL, &dwType, (unsigned char *)data, &dataSize );
 		FLStrcpy( lpPath, cchPath, data );
@@ -47,7 +47,7 @@ BOOL GetIePath( LPSTR lpPath, size_t cchPath )
 	return TRUE;
 }
 
-BOOL CWndConnectingBox::Initialize( CWndBase* pWndParent, DWORD nType  ) 
+BOOL CWndConnectingBox::Initialize( CWndBase* pWndParent, DWORD nType  )
 {
 	CRect rect = m_pWndRoot->MakeCenterRect( 250, 130 );
 /*
@@ -56,16 +56,16 @@ BOOL CWndConnectingBox::Initialize( CWndBase* pWndParent, DWORD nType  )
 */
 	Create( _T( prj.GetText(TID_DIAG_0068) ), /*MB_CANCEL*/0xFFFFFFFF, rect, APP_MESSAGEBOX );
 	m_wndText.SetString( _T( prj.GetText(TID_DIAG_0064) ) );
-	
+
 	m_wndText.ResetString();
 	return CWndMessageBox::Initialize( pWndParent, 0 );
 }
-BOOL CWndConnectingBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndConnectingBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	return TRUE;
 }
 
-BOOL CWndCharBlockBox::Initialize( CWndBase* pWndParent, DWORD nType  ) 
+BOOL CWndCharBlockBox::Initialize( CWndBase* pWndParent, DWORD nType  )
 {
 	CRect rect = m_pWndRoot->MakeCenterRect( 250, 130 );
 /*
@@ -78,21 +78,21 @@ BOOL CWndCharBlockBox::Initialize( CWndBase* pWndParent, DWORD nType  )
 	m_wndText.ResetString();
 	return CWndMessageBox::Initialize( pWndParent, 0 );
 }
-BOOL CWndCharBlockBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndCharBlockBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if( message == WNM_CLICKED  )
 	{
 		switch(nID)
 		{
-		case IDCANCEL:   
+		case IDCANCEL:
 			break;
 		}
 	}
 	return CWndMessageBox::OnChildNotify( message, nID, pLResult );
 }
-BOOL CWndAllCharBlockBox::Initialize( CWndBase* pWndParent, DWORD nType  ) 
+BOOL CWndAllCharBlockBox::Initialize( CWndBase* pWndParent, DWORD nType  )
 {
-    CRect rect = m_pWndRoot->MakeCenterRect( 250, 130 );
+	CRect rect = m_pWndRoot->MakeCenterRect( 250, 130 );
 /*
 	Create( _T( "Message box" ), MB_CANCEL, rect, APP_MESSAGEBOX );
 	m_wndText.SetString( _T( "This account cannot connect" ) );
@@ -103,16 +103,16 @@ BOOL CWndAllCharBlockBox::Initialize( CWndBase* pWndParent, DWORD nType  )
 	m_wndText.ResetString();
 	return CWndMessageBox::Initialize( pWndParent, 0 );
 }
-BOOL CWndAllCharBlockBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndAllCharBlockBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if( message == WNM_CLICKED  )
 	{
 		switch(nID)
 		{
-		case IDCANCEL:   
+		case IDCANCEL:
 			{
 				g_dpLoginClient.DeleteDPObject();
-				CWndSelectChar* pWndSelectChar 
+				CWndSelectChar* pWndSelectChar
 					= (CWndSelectChar*)g_WndMng.GetWndBase( APP_SELECT_CHAR );
 				if( pWndSelectChar )
 				{
@@ -204,9 +204,9 @@ BOOL CWndLogin::Process()
 		g_dpCertified.DeleteDPObject();
 		g_dpLoginClient.DeleteDPObject();
 		g_DPlay.DeleteDPObject();
-		
+
 		g_WndMng.OpenMessageBoxUpper(  _T( prj.GetText(TID_DIAG_0043) ) );
-		
+
 		m_bDisconnect = TRUE;
 	}
 
@@ -218,7 +218,7 @@ BOOL CWndLogin::Process()
 		CWndButton* pButton	= (CWndButton*)GetDlgItem( WIDC_OK );
 		pButton->EnableWindow( TRUE );
 	}
-	
+
 	return 1;
 }
 
@@ -253,7 +253,7 @@ void CWndLogin::OnInitialUpdate()
 		rc2.left	+= 12;
 		pPassword->SetWndRect( rc2, TRUE );
 	}
-	
+
 	pAccount->EnableModeChange( FALSE );
 	pAccount->SetTabStop( TRUE );
 
@@ -280,7 +280,7 @@ void CWndLogin::OnInitialUpdate()
 	{
 		CWndButton* pCredit   = (CWndButton*)GetDlgItem( WIDC_CREDIT );
 		pCredit->EnableWindow(FALSE);
-		pCredit->SetVisible(FALSE);	
+		pCredit->SetVisible(FALSE);
 	}
 
 	if( g_Neuz.m_bThroughPortal )
@@ -319,10 +319,10 @@ void CWndLogin::OnInitialUpdate()
 
 		int nPosX( NULL );
 
-		
+
 		nPosX = 32;
 
-		
+
 		CWndButton* pButton = (CWndButton*) GetDlgItem( WIDC_ABOUT );
 		pButton->Move( nPosX, 192 );
 		pButton = (CWndButton*) GetDlgItem( WIDC_CREDIT );
@@ -350,10 +350,10 @@ void CWndLogin::OnInitialUpdate()
 
 		int nPosX( NULL );
 
-		
+
 		nPosX = 32;
 
-		
+
 		CWndButton* pButton = (CWndButton*) GetDlgItem( WIDC_ABOUT );
 		pButton->Move( nPosX, 192 );
 		pButton = (CWndButton*) GetDlgItem( WIDC_CREDIT );
@@ -496,13 +496,13 @@ BOOL CWndLogin::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 					PROCESS_INFORMATION pi;
 					ZeroMemory( &si, sizeof(si) );
 					si.cb	= sizeof(si);
-					// Start the child process. 
+					// Start the child process.
 					char lpPath[MAX_PATH]	= { 0, };
 					char lpCommandLine[MAX_PATH]	= { 0,};
 					if( !GetIePath( lpPath, _countof( lpPath ) ) )
 						break;
 					FLSPrintf( lpCommandLine, _countof( lpCommandLine ), "%s\\IEXPLORE.EXE http://flyff.gpotato.eu", lpPath );
-					
+
 					if( !CreateProcess( NULL,
 					lpCommandLine,
 					NULL,
@@ -513,7 +513,7 @@ BOOL CWndLogin::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 					NULL,
 					&si,
 					&pi )
-					) 
+					)
 					{
 					}
 					// Close process and thread handles.
@@ -574,7 +574,7 @@ BOOL CWndLogin::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 				CString strAccount, strPassword;
 				strAccount	= pAccount->GetString();
 				strPassword	= pPassword->GetString();
-				
+
 				if( IsAcValid( pAccount->GetString(), g_xFlyffConfig->GetMainLanguage() ) == FALSE )
 				{
 					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0005) ) );
@@ -596,7 +596,7 @@ BOOL CWndLogin::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 				g_dpCertified.SendCertify();
 #ifdef __Gameguard
 #ifdef _USE_XTRAP
-#else 
+#else
 				GetNProtect()->Send( (LPCSTR)g_Neuz.m_szAccount );
 #endif //_USE_XTRAP
 #endif
@@ -640,7 +640,7 @@ int CWndLogin::GetCurrentDomainChannel( void )
 			g_Neuz.m_certifySiteValue	=	pWndComboBox->GetCurSel() + 10;		// 10 : GPotato, 11 : Excite
 		}
 	}
-	
+
 	return g_Neuz.m_certifySiteValue;
 }
 
@@ -704,7 +704,7 @@ void CWndSelectServer::OnDraw( C2DRender* p2DRender )
 //---------------------------------------------------------------------------------------------
 // On Initialize Update ( initialization )
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndSelectServer::OnInitialUpdate()
 {
@@ -713,7 +713,7 @@ void CWndSelectServer::OnInitialUpdate()
 	CRect rect = GetClientRect();
 
 	CWndButton* pNext = (CWndButton*)GetDlgItem( WIDC_NEXT );
-	
+
 	if(pNext)
 		pNext->SetDefault( TRUE );
 
@@ -725,12 +725,12 @@ void CWndSelectServer::OnInitialUpdate()
 		CRect ReRect = pWndList->GetWindowRect(TRUE);
 		ReRect.bottom -= 5;
 		pWndList->SetWndRect(ReRect);
-		
+
 		pWndList->SetOnSelectColor( pFontColorWndSelectServer->m_stServerListSelect.GetFontColor() );
 		pWndList->SetInvalidColor( pFontColorWndSelectServer->m_stServerListInvalid.GetFontColor() );
 		pWndList->SetOnMouseColor( pFontColorWndSelectServer->m_stServerListMouseOver.GetFontColor() );
 	}
-	
+
 
 	CWndListBox* pWndListMulti( (CWndListBox*)GetDlgItem( WIDC_CONTROL1 ) );
 	if( pWndListMulti )
@@ -798,7 +798,7 @@ void CWndSelectServer::OnInitialUpdate()
 				{
 					pServerDesc	= (T_SERVER_DESC*)pWndList->GetItemData( 0 );
 				}
-				
+
 				if( kCItr->dwParentID == pServerDesc->dwMyID )
 				{
 					lCount	= kCItr->lConnectionCount;
@@ -814,7 +814,7 @@ void CWndSelectServer::OnInitialUpdate()
 					{
 						FLStrcpy( lpStrtmp, _countof( lpStrtmp ), prj.GetText(TID_GAME_BUSY));
 					}
-					else	
+					else
 					{
 						FLStrcpy( lpStrtmp, _countof( lpStrtmp ), prj.GetText(TID_GAME_FULL) );
 					}
@@ -826,7 +826,7 @@ void CWndSelectServer::OnInitialUpdate()
 			}
 		}
 	}
-	
+
 	if( pWndListMulti->GetCount() )
 		pWndListMulti->SetCurSel( 0 );
 
@@ -850,32 +850,32 @@ void CWndSelectServer::OnInitialUpdate()
 	if( pWndListMulti->GetCount() > 0 )
 		pWndListMulti->SetCurSel( g_Option.m_nMSer );
 
-	
+
 	MoveParentCenter();
 
-// 		
-// 		
+//
+//
 
 	pNext->SetFocus();
 
 /////////////////////////////////////////////////////////////////////////////////////////
 //  flyingjin : Banner removed
-// 
+//
 // 	CScript script;
-// 				
-// 				
-// 				
-// 				
-// 				
-// 			
-// 	
+//
+//
+//
+//
+//
+//
+//
 /////////////////////////////////////////////////////////////////////////////////////////
 }
 BOOL CWndSelectServer::Process()
 {
 //  flyingjin : Banner removed
-// 
-// 	
+//
+//
 	return TRUE;
 }
 BOOL CWndSelectServer::Initialize(CWndBase* pWndParent,DWORD dwStyle)
@@ -888,9 +888,9 @@ void CWndSelectServer::AfterSkinTexture( LPWORD pDest, CSize size, D3DFORMAT d3d
 //  flyingjin : Banner removed
 // 	CPoint pt;
 // 	LPWNDCTRL lpWndCtrl;
-// 	
-// 	
-// 	
+//
+//
+//
 }
 
 void CWndSelectServer::Connected()
@@ -916,7 +916,7 @@ void CWndSelectServer::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 	CWndListBox* pWndListServer		= (CWndListBox*)GetDlgItem( WIDC_CONTROL0 );
 	CWndListBox* pWndListMulti	= (CWndListBox*)GetDlgItem( WIDC_CONTROL1 );
 
-	if( nChar == VK_UP )	
+	if( nChar == VK_UP )
 	{
 		DWORD dwIndex = pWndListMulti->GetCurSel();
 
@@ -924,10 +924,10 @@ void CWndSelectServer::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 			pWndListMulti->SetCurSel(--dwIndex);
 	}
 	else
-	if( nChar == VK_DOWN )	
+	if( nChar == VK_DOWN )
 	{
 		DWORD dwIndex = pWndListMulti->GetCurSel();
-		
+
 		if( (int)( dwIndex ) < pWndListMulti->GetCount()-1 )
 			pWndListMulti->SetCurSel(++dwIndex);
 	}
@@ -969,11 +969,11 @@ BOOL CWndSelectServer::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 
 							long lBusy	= (long)( lMax * 0.8 );
 
-							if( lCount < lBusy )	
+							if( lCount < lBusy )
 								FLStrcpy( lpStrtmp, _countof( lpStrtmp ), prj.GetText(TID_GAME_NORMAL));	//"Normal"
-							else if( lCount < lMax )		
+							else if( lCount < lMax )
 								FLStrcpy( lpStrtmp, _countof( lpStrtmp ), prj.GetText(TID_GAME_BUSY));		//"Congested"
-							else	
+							else
 								FLStrcpy( lpStrtmp, _countof( lpStrtmp ), prj.GetText(TID_GAME_FULL) );
 
 							FLSPrintf( lpString, _countof( lpString ), "%s(%s)", kCItr->szName, lpStrtmp );
@@ -993,14 +993,14 @@ BOOL CWndSelectServer::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 	{
 		case 10000: // close msg
 		case WIDC_BACK: // Back
-			
+
 			//_SUN_JAPAN_HANGAME_UI
 			if( 0 && g_xFlyffConfig->GetMainLanguage() == LANG_JAP && g_Neuz.m_bThroughPortal == TRUE )
 			{
 				g_WndMng.OpenCustomBox( NULL, new CWndQuit );
 				break;
 			}
-			
+
 			g_WndMng.ObjectExecutor( SHORTCUT_APPLET, APP_LOGIN );
 			Destroy();
 			g_dpCertified.DeleteDPObject();
@@ -1045,8 +1045,8 @@ BOOL CWndSelectServer::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 
 			CWndListBox* pWndList	= (CWndListBox*)GetDlgItem( WIDC_CONTROL0 );
 			T_SERVER_DESC* pServerDesc	= (T_SERVER_DESC*)pWndList->GetItemData( pWndList->GetCurSel() );
-			
-			
+
+
 			g_Option.m_nSer = pWndList->GetCurSel();
 			g_Neuz.m_dwSys	= pServerDesc->dwMyID;
 			LPCSTR lpAddr	= pServerDesc->szAddress;
@@ -1055,7 +1055,7 @@ BOOL CWndSelectServer::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 			g_Option.m_nMSer = pWndList->GetCurSel();
 			g_Neuz.m_uIdofMulti		= pServerDesc->dwMyID;
 			g_Neuz.m_b18Server		= pServerDesc->bAdultOnly;
-			
+
 
 			if( pServerDesc->dwParentID != g_Neuz.m_dwSys )
 			{
@@ -1084,7 +1084,7 @@ BOOL CWndSelectServer::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 			CNetwork::GetInstance().OnEvent( LOGIN_CONNECTED );
 
 			g_dpLoginClient.QueryTickCount();
-	
+
 			g_Neuz.m_loginSI.dwID			= pServerDesc->dwMyID;
 			g_Neuz.m_loginSI.pszAccount		= g_Neuz.m_bGPotatoAuth? g_Neuz.m_szGPotatoNo: g_Neuz.m_szAccount;
 			g_Neuz.m_loginSI.pszPassword	= g_Neuz.m_szPassword;
@@ -1133,13 +1133,13 @@ void CWndSelectServer::OnSize(UINT nType, int cx, int cy)
 	/*
 	CRect rect = GetClientRect();
 	rect.bottom = rect.bottom - 40; //20;
-	rect.right -= 50; 
+	rect.right -= 50;
 	rect.DeflateRect( 1, 1 );
 	m_wndText.SetWndRect( rect );
 
 	rect = GetClientRect();
 	rect.top = rect.bottom - 37; //20;
-	rect.right -= 50; 
+	rect.right -= 50;
 	rect.DeflateRect( 1, 1 );
 	m_wndChat.SetWndRect( rect );
 
@@ -1171,18 +1171,18 @@ void CWndSelectServer::OnLButtonDown(UINT nFlags, CPoint point)
 // Delete Character
 /////////////////////////////////////////////////////////////////////////////////////
 
-CWndDeleteChar::CWndDeleteChar() 
-{ 
-} 
-CWndDeleteChar::~CWndDeleteChar() 
-{ 
-} 
-void CWndDeleteChar::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndDeleteChar::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndDeleteChar::CWndDeleteChar()
+{
+}
+CWndDeleteChar::~CWndDeleteChar()
+{
+}
+void CWndDeleteChar::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndDeleteChar::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 }
 
 void CWndDeleteChar::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat )
@@ -1197,14 +1197,14 @@ void CWndDeleteChar::AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3D
 		WndEdit->SetVisible( FALSE );
 		WndEdit->EnableWindow( FALSE );
 	}
-	
-	
+
+
 
 	CWndNeuz::AdditionalSkinTexture( pDest, sizeSurface, d3dFormat );
 }
 
-BOOL CWndDeleteChar::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndDeleteChar::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	InitDialog( g_Neuz.GetSafeHwnd(), APP_DELETE_CHAR, WBS_MODAL );
 	CWndEdit *WndEdit   = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	if( WndEdit )
@@ -1239,23 +1239,23 @@ BOOL CWndDeleteChar::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 	return TRUE;
 }
 
-BOOL CWndDeleteChar::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndDeleteChar::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
 void CWndDeleteChar::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndDeleteChar::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndDeleteChar::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 
-void CWndDeleteChar::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndDeleteChar::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
 void CWndDeleteChar::DeletePlayer( int nSelect, LPCTSTR szNo )
 {
@@ -1265,20 +1265,20 @@ void CWndDeleteChar::DeletePlayer( int nSelect, LPCTSTR szNo )
 	CWndButton* pWndButton = (CWndButton*)GetDlgItem( WIDC_OK );
 	pWndButton->EnableWindow( FALSE );
 	pWndButton	= (CWndButton*)GetDlgItem( WIDC_CANCEL );
-	pWndButton->EnableWindow( FALSE );								
+	pWndButton->EnableWindow( FALSE );
 }
 
-BOOL CWndDeleteChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndDeleteChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_OK )
 	{
 		CWndSelectChar* pWnd = (CWndSelectChar *)g_WndMng.GetWndBase( APP_SELECT_CHAR );
 		if( pWnd == NULL )
-			return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+			return CWndNeuz::OnChildNotify( message, nID, pLResult );
 
 		CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 		if( pWndEdit == NULL )
-			return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+			return CWndNeuz::OnChildNotify( message, nID, pLResult );
 
 		BOOL bOK = FALSE;
 		LPCTSTR szNo = pWndEdit->GetString();
@@ -1310,7 +1310,7 @@ BOOL CWndDeleteChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					if( (isdigit2( szNo[i] ) == FALSE) )
 					{
 						bisdigit = FALSE;
-						break;											
+						break;
 					}
 				}
 
@@ -1350,8 +1350,8 @@ BOOL CWndDeleteChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		Destroy();
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 /////////////////////////////////////////////////////////////////////////////////////
 // Select Character
@@ -1363,7 +1363,7 @@ CWndSelectChar::CWndSelectChar()
 {
 	m_pWndDeleteChar = NULL;
 	m_pWnd2ndPassword = NULL;
-	ZeroMemory( m_pBipedMesh, sizeof( m_pBipedMesh ) );	
+	ZeroMemory( m_pBipedMesh, sizeof( m_pBipedMesh ) );
 	m_dwMotion[ 0 ] = MTI_SITSTAND;
 	m_dwMotion[ 1 ] = MTI_SITSTAND;
 	m_dwMotion[ 2 ] = MTI_SITSTAND;
@@ -1460,7 +1460,7 @@ HRESULT CWndSelectChar::DeleteDeviceObjects()
 BOOL CWndSelectChar::Process()
 {
 	/*
-	 *	
+	 *
 
 	ANILOOP_1PLAY			(0x00000001)			// Ends after playing once.
 	ANILOOP_CONT			(0x00000002)			// After playing once, stays on the last motion
@@ -1480,7 +1480,7 @@ BOOL CWndSelectChar::Process()
 		CRect rect = m_aRect[ i ];
 		CModelObject* pModel = (CModelObject*)m_pBipedMesh[ i ];
 		CMover* pMover = g_Neuz.m_apPlayer[ i ];
-	
+
 		if( g_Neuz.m_apPlayer[i] != NULL && pModel )
 		{
 			int nMover = (pMover->GetSex() == SEX_MALE ? OBJECT_INDEX( 11, MI_MALE ) : OBJECT_INDEX( 12, MI_FEMALE ));
@@ -1520,14 +1520,14 @@ BOOL CWndSelectChar::Process()
 
 	}
 
-#ifndef _DEBUG			
+#ifndef _DEBUG
 	if( g_Neuz.m_dwTimeOutDis < GetTickCount() )
 	{
 		g_Neuz.m_dwTimeOutDis = 0xffffffff;
 		g_dpCertified.DeleteDPObject();
 		g_dpLoginClient.DeleteDPObject();
 		g_DPlay.DeleteDPObject();
-		
+
 		g_WndMng.OpenMessageBoxUpper(  _T( prj.GetText(TID_DIAG_0043) ) );
 
 		m_bDisconnect = TRUE;
@@ -1547,10 +1547,10 @@ BOOL CWndSelectChar::Process()
 #endif
 		g_WndMng.ObjectExecutor( SHORTCUT_APPLET, APP_LOGIN );
 		CWndBase* pWndBase	= g_WndMng.GetWndBase( APP_LOGIN );
-		return 0;	
+		return 0;
 	}
-#endif //_DEBUG			
-	
+#endif //_DEBUG
+
 	return CWndNeuz::Process();
 }
 
@@ -1564,7 +1564,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 	pWndCharName[0] = (CWndStatic*)GetDlgItem( WIDC_ST_CHARNAME01 );
 	pWndCharName[1] = (CWndStatic*)GetDlgItem( WIDC_ST_CHARNAME02 );
 	pWndCharName[2] = (CWndStatic*)GetDlgItem( WIDC_ST_CHARNAME03 );
-	
+
 	CRect rect;
 	DWORD dwColor;
 	if( m_dwHighAlpha < 128 )
@@ -1573,7 +1573,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 		dwColor = D3DCOLOR_ARGB( 128 - ( m_dwHighAlpha - 128 ),  198, 253, 198  );
 	CRect rectTemp_CharName_Effect;
 	CRect rectTemp_CharName;
-	for( int i = 0; i < MAX_CHARACTER_SLOT; i++ ) 
+	for( int i = 0; i < MAX_CHARACTER_SLOT; i++ )
 	{
 		rect = m_aRect[ i ];
 
@@ -1608,7 +1608,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 					p2DRender->RenderFillRect(rectTemp, D3DCOLOR_ARGB( 39, 0, 174, 239 ) );
 
 				p2DRender->RenderFillRect(rectTemp_CharName, dwColor );
-				
+
 				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 					m_dwNameColor[i] = 0xffCA6544;
 				if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
@@ -1618,7 +1618,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 			{
 
 				m_dwNameColor[i] = 0xff666666;/*0xffCA6544*/
-// 
+//
 			}
 
 			if(g_Neuz.m_byTotalCharSelectPage > 0) //When the page count is greater than 0 and
@@ -1638,7 +1638,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 					m_pWndPageRight->SetVisible( TRUE );
 					m_pWndPageLeft->SetVisible( TRUE );
 				}
-			}			
+			}
 			else
 			{
 				if( g_Neuz.m_byTotalCharNum  <= MAX_CHARACTER_SLOT )	// When there are 3 or fewer characters..
@@ -1669,8 +1669,8 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 			pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 			pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 
-			pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
-			pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
+			pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+			pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 
 			pd3dDevice->SetRenderState( D3DRS_AMBIENT,  D3DCOLOR_ARGB( 255, 255,255,255) );
 			pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
@@ -1719,7 +1719,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 			D3DXMatrixIdentity(&matRot);
 			D3DXMatrixIdentity(&matTrans);
 			D3DXMatrixIdentity(&matWorld);
-			
+
 			D3DXMatrixScaling(&matScale,1.6f,1.6f,1.6f);
 			D3DXMatrixTranslation(&matTrans,0.0f,-1.15f,0.0f);
 
@@ -1744,10 +1744,10 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 			}*/
 			// test end
 			O3D_ELEMENT *pElem = pModel->GetParts( PARTS_RIDE );
-			
+
 			if( pElem && pElem->m_pObject3D )
 				pModel->TakeOffParts( PARTS_RIDE );
-			
+
 			pElem = pModel->GetParts( PARTS_HAIR );
 
 			if( pElem && pElem->m_pObject3D )
@@ -1756,11 +1756,11 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 				pElem->m_pObject3D->m_fAmbient[1] = g_Neuz.m_apPlayer[i]->m_fHairColorG;
 				pElem->m_pObject3D->m_fAmbient[2] = g_Neuz.m_apPlayer[i]->m_fHairColorB;
 			}
-			
+
 			D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
 #ifdef __YENV
 			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-#else //__YENV						
+#else //__YENV
 			pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
 			::SetTransformView( matView );
@@ -1773,7 +1773,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 			{
 				nVisibleParts = PARTS_CAP;
 				nInVisibleParts = 0;
-			}			
+			}
 			// Should the helmet hide the hair?  // When there is no inventory
 			DWORD dwId	= g_Neuz.m_apPlayer[i]->m_aEquipInfo[nInVisibleParts].dwItemID;
 			PT_ITEM_SPEC pItemProp = NULL;
@@ -1783,7 +1783,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 				pElement->m_nEffect &= ~XE_HIDE;
 			if( dwId != 0 )
 			{
-				
+
 				pItemProp	= g_xSpecManager->GetSpecItem( dwId );
 
 				if( pItemProp && pItemProp->dwBasePartsIgnore != NULL_ID )
@@ -1796,7 +1796,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 				// When a cloak outfit is worn, the criterion for hiding hair is changed to the cloak hat
 				DWORD dwParts = nVisibleParts;
 				dwId	= g_Neuz.m_apPlayer[i]->m_aEquipInfo[dwParts].dwItemID;
-										
+
 				//If there is no PARTS_HAT, substitute CAP and, if the appearance was changed, extract the appearance-changed ItemID
 				if( 0 == dwId )
 				{
@@ -1823,7 +1823,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 						{
 							if( pItemProp->dwBasePartsIgnore == PARTS_HEAD )
 								pModel->SetEffect(PARTS_HAIR, XE_HIDE );
-							
+
 							pModel->SetEffect(pItemProp->dwBasePartsIgnore, XE_HIDE );
 						}
 						else
@@ -1841,7 +1841,7 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 				if( dwId != 0 )
 				{
 					if( !(g_Neuz.m_apPlayer[i]->m_aEquipInfo[nVisibleParts].byFlag & FLItemElem::expired) )
-					{						
+					{
 						//v19 appearance change handling
 						if( 0 != g_Neuz.m_apPlayer[i]->m_aEquipInfo[nVisibleParts].dwLooksChangeItemID )
 							dwId = g_Neuz.m_apPlayer[i]->m_aEquipInfo[nVisibleParts].dwLooksChangeItemID;
@@ -1861,13 +1861,13 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 #ifdef __YENV
 			SetLightVec( D3DXVECTOR3( 0.0f, 0.0f, 1.0f ) );
 #endif //__YENV
-			
+
 			pModel->Render( p2DRender->m_pd3dDevice, &matWorld );
 
 			p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 			p2DRender->m_pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
-		
-			
+
+
 			viewport.X      = p2DRender->m_ptOrigin.x;// + 5;
 			viewport.Y      = p2DRender->m_ptOrigin.y;// + 5;
 			viewport.Width  = p2DRender->m_clipRect.Width();
@@ -1880,11 +1880,11 @@ void CWndSelectChar::OnDraw( C2DRender* p2DRender )
 		else
 		{
 			pWndCharName[i]->SetTitle( "" );
-		}			
+		}
 
 		if( m_nSelectCharacter == i )
 		{
-			if( g_Neuz.m_apPlayer[i]  ) 
+			if( g_Neuz.m_apPlayer[i]  )
 			{
 				pWndAccept->EnableWindow( TRUE );
 				pWndDelete->EnableWindow( TRUE );
@@ -1949,12 +1949,12 @@ void CWndSelectChar::UpdateCharacter()
 				m_dwMotion[ i ] = MTI_SITSTAND;
 			}
 			CMover::UpdateParts( pMover->GetSex(),
-								 pMover->m_dwSkinSet, 
-								 pMover->m_dwFace, 
-								 pMover->m_dwHairMesh, 
-								 pMover->m_dwHeadMesh, 
-								 pMover->m_aEquipInfo, 
-								 m_pBipedMesh[ i ], 
+								 pMover->m_dwSkinSet,
+								 pMover->m_dwFace,
+								 pMover->m_dwHairMesh,
+								 pMover->m_dwHeadMesh,
+								 pMover->m_aEquipInfo,
+								 m_pBipedMesh[ i ],
 								 NULL/*&pMover->m_Inventory*/ );
 		}
 	}
@@ -1965,7 +1965,7 @@ void CWndSelectChar::UpdateCharacter()
 
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 		m_pStaticCharCnt->SetTileColor(0xff2d6bb4);
-	
+
 	CString strCharCnt;
 	strCharCnt.Format("%d",g_Neuz.m_byTotalCharNum);
 	m_pStaticCharCnt->SetTitle(strCharCnt);
@@ -1975,7 +1975,7 @@ void CWndSelectChar::UpdateCharacter()
 		m_pWndPageLeft->SetVisible(FALSE);
 		m_pWndPageRight->SetVisible(FALSE);
 	}
-	else 
+	else
 	{
 		m_pWndPageLeft->SetVisible(FALSE);
 		m_pWndPageRight->EnableWindow(TRUE);
@@ -2023,18 +2023,18 @@ void CWndSelectChar::OnInitialUpdate()
 	CWndText* pWndText1 = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CWndText* pWndText2 = (CWndText*)GetDlgItem( WIDC_TEXT2 );
 	CWndText* pWndText3 = (CWndText*)GetDlgItem( WIDC_TEXT3 );
-	
+
 	pWndText1->DelWndStyle( WBS_VSCROLL );
 	pWndText2->DelWndStyle( WBS_VSCROLL );
 	pWndText3->DelWndStyle( WBS_VSCROLL );
 	*/
-	
 
 
-	
 
 
-// 	
+
+
+//
 	//Character creation prohibited for a specific period related to server merge. Used only 2007/01/02 ~ 2007/01/11.
 #if defined( __MAINSERVER )
 /*	if(g_Option.m_nSer != 1)
@@ -2052,7 +2052,7 @@ void CWndSelectChar::OnInitialUpdate()
 	}
 */
 #endif //( __MAINSERVER )
-	
+
 	MoveParentCenter();
 }
 
@@ -2133,7 +2133,7 @@ BOOL CWndSelectChar::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 			if( m_nSelectCharacter != -1 && g_Neuz.m_apPlayer[ m_nSelectCharacter ] == NULL )
 			{
 				if(m_CreateApply) //Character creation prohibited for a specific period related to server merge.
-				{	
+				{
 					u_short uSlot	= (u_short)m_nSelectCharacter;
 					Destroy();
 					g_WndMng.ObjectExecutor( SHORTCUT_APPLET, APP_CREATE_CHAR );
@@ -2175,7 +2175,7 @@ BOOL CWndSelectChar::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 				CWndButton* pWndAccept = (CWndButton*)GetDlgItem( WIDC_ACCEPT );
 				pWndAccept->EnableWindow( FALSE );
 			}
-			
+
 			if( g_Neuz.m_nCharacterBlock[m_nSelectCharacter] == 0 )
 			{
 				g_WndMng.OpenCustomBox( NULL, new CWndCharBlockBox );
@@ -2206,7 +2206,7 @@ BOOL CWndSelectChar::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 					g_WndMng.OpenCustomBox( _T( prj.GetText(TID_DIAG_0064) ), new CWndConnectingBox );
 
 					if( g_DPlay.Connect( g_Neuz.m_lpCacheAddr, g_xFlyffConfig->GetCachePort() ) )
-					{						
+					{
 						CNetwork::GetInstance().OnEvent( CACHE_CONNECTED );
 						if( m_nSelectCharacter != -1 && g_Neuz.m_apPlayer[m_nSelectCharacter] )
 						{
@@ -2223,7 +2223,7 @@ BOOL CWndSelectChar::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 			}
 			break;
 		case WIDC_BT_LEFT:
-			{				
+			{
 				if( g_Neuz.m_byCurrentCharSelectPage <= 0)
 				{
 					return FALSE;
@@ -2287,13 +2287,13 @@ void CWndSelectChar::OnSize(UINT nType, int cx, int cy)
 	/*
 	CRect rect = GetClientRect();
 	rect.bottom = rect.bottom - 40; //20;
-	rect.right -= 50; 
+	rect.right -= 50;
 	rect.DeflateRect( 1, 1 );
 	m_wndText.SetWndRect( rect );
 
 	rect = GetClientRect();
 	rect.top = rect.bottom - 37; //20;
-	rect.right -= 50; 
+	rect.right -= 50;
 	rect.DeflateRect( 1, 1 );
 	m_wndChat.SetWndRect( rect );
 
@@ -2313,7 +2313,7 @@ static DWORD m_dwOrigMotion = MTI_STAND;
 	if( dwMotion == m_dwOrigMotion )	// Told to do the same motion, but...
 	{
 		if( nLoop == ANILOOP_LOOP )		return FALSE;	// If looping mode, just return
-		if( pModel->m_bEndFrame == FALSE )		// While the animation is still playing 
+		if( pModel->m_bEndFrame == FALSE )		// While the animation is still playing
 			return FALSE;						// Cancel.
 		if( pModel->m_bEndFrame && nLoop == ANILOOP_CONT )	// If the animation has ended and it is continue mode, stay on the last frame
 			return FALSE;
@@ -2325,7 +2325,7 @@ static DWORD m_dwOrigMotion = MTI_STAND;
 	pModel->SetLoop( nLoop );
 	if( dwOption & MOP_NO_TRANS ) pModel->SetMotionBlending( FALSE );
 	else pModel->SetMotionBlending( TRUE );
-	
+
 	return TRUE;
 }
 void CWndSelectChar::SelectCharacter( int i )
@@ -2348,7 +2348,7 @@ void CWndSelectChar::SelectCharacter( int i )
 
 				fVolume = g_Option.m_fEffectVolume;
 				g_SoundMng.m_nSoundVolume = 0;
-				
+
 				if( pMover->GetSex() == SEX_MALE )
 					PLAYSND( "VocM-CharaChoice.wav" );
 				else
@@ -2362,7 +2362,7 @@ void CWndSelectChar::OnLButtonUp(UINT nFlags, CPoint point)
 {
 	if( !g_Neuz.m_timerConnect.Over() )
 		return;
-		
+
 	for( int i = 0; i < MAX_CHARACTER_SLOT; i++ )
 	{
 		if( /*m_pBipedMesh[ i ] &&*/ m_aRect[ i ].PtInRect( point ) )
@@ -2370,7 +2370,7 @@ void CWndSelectChar::OnLButtonUp(UINT nFlags, CPoint point)
 			if( g_Neuz.m_nCharacterBlock[i] == 0 )
 			{
 				g_WndMng.OpenCustomBox( NULL, new CWndCharBlockBox );
-					
+
 			}
 			else
 			{
@@ -2459,11 +2459,11 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 	p2DRender->TextOut( rect.left, rect.top + y, _T( "Name" ) ); y += 50;
 	p2DRender->TextOut( rect.left, rect.top + y, _T( "Job" ) ); y += 30;
 	p2DRender->TextOut( rect.left, rect.top + y, _T( "Gender" ) ); y += 30;
-	p2DRender->TextOut( rect.left, rect.top + y, _T( "Hair Style" ) ); y += 30; // Hair shape 
-	p2DRender->TextOut( rect.left, rect.top + y, _T( "Hair Color" ) ); y += 30; // Skin color and face 
-	p2DRender->TextOut( rect.left, rect.top + y, _T( "Face" ) ); y += 30; // Skin color and face 
+	p2DRender->TextOut( rect.left, rect.top + y, _T( "Hair Style" ) ); y += 30; // Hair shape
+	p2DRender->TextOut( rect.left, rect.top + y, _T( "Hair Color" ) ); y += 30; // Skin color and face
+	p2DRender->TextOut( rect.left, rect.top + y, _T( "Face" ) ); y += 30; // Skin color and face
 	*/
-	
+
 /*
 	CRect rect = CRect( 4, 96 + 6 + 4, 128 * 2 + 6, 96 + 6 + 4 + 96 + 6 );
 	p2DRender->RenderRoundRect( rect, D3DCOLOR_TEMP( 255, 150, 150, 250 ) );
@@ -2534,7 +2534,7 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 
 	CRect rectViewport( 0, 0, viewport.Width, viewport.Height );
 /*
-	// Projection 
+	// Projection
 	D3DXMATRIX matProj;
 	D3DXMatrixIdentity( &matProj );
 	pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
@@ -2561,7 +2561,7 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 	{
 		// height : 100 = point.y = ?
 		int x = 100 * point.x / rectViewport.Width();
-		int y = 100 * point.y / rectViewport.Height(); 
+		int y = 100 * point.y / rectViewport.Height();
 
 		x -= 50;
 		y -= 50;
@@ -2586,7 +2586,7 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 	D3DXMatrixIdentity(&matRot);
 	D3DXMatrixIdentity(&matTrans);
 	D3DXMatrixIdentity(&matWorld);
-	
+
 	D3DXMatrixScaling(&matScale,1.4f,1.4f,1.4f);
 	D3DXMatrixTranslation(&matTrans,0.0f,-1.1f,0.0f);
 
@@ -2604,20 +2604,20 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 	::SetFog( FALSE );
 	SetDiffuse( 1.0f, 1.0f, 1.0f );
 	SetAmbient( 1.0f, 1.0f, 1.0f );
-	
+
 	m_pModel->FrameMove();
 	D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
 #ifdef __YENV
 	g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-#else //__YENV						
+#else //__YENV
 	pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
 	::SetTransformView( matView );
 	::SetTransformProj( matProj );
 
-	
+
 	O3D_ELEMENT* pElem = m_pModel->GetParts( PARTS_HAIR );
-	
+
 	if( pElem && pElem->m_pObject3D )
 	{
 		if( m_Player.m_bySex == SEX_MALE )
@@ -2633,7 +2633,7 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 			pElem->m_pObject3D->m_fAmbient[2] = (nFeMaleHairColor[m_Player.m_byHairMesh][2])/255.f;
 		}
 	}
-	
+
 	m_pModel->Render( p2DRender->m_pd3dDevice, &matWorld );
 
 	p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
@@ -2675,10 +2675,10 @@ void CWndCreateChar::OnInitialUpdate()
 	CWndButton* pWndOk = (CWndButton*)GetDlgItem( WIDC_OK );
 	pWndOk->SetDefault( TRUE );
 
-	
+
 	SetSex( m_Player.m_bySex );
 	MoveParentCenter();
-	
+
 	CWndEdit* pWndName = (CWndEdit*) GetDlgItem( WIDC_NAME );
 	pWndName->SetFocus();
 
@@ -2741,18 +2741,18 @@ DWORD IsValidPlayerNameTWN( CString& string )
 	const char* end		= begin + string.GetLength();
 	const char* iter	= begin;
 	char bytes[16];
-	
-	while( *iter && iter < end ) 
-	{ 
+
+	while( *iter && iter < end )
+	{
 		const char* next = CharNext(iter);
 
 		memcpy( bytes, iter, next-iter );
 		bytes[next-iter] = 0;
 
-		if( IsMultiByte( iter ) ) 
+		if( IsMultiByte( iter ) )
 		{
 			wchar_t ch = MAKEWORD( bytes[1], bytes[0] );
-			
+
 			if( ch >= 0xA259 && ch <= 0xA261 || ch == 0xA2CD || ch >= 0xA440 && ch <= 0xC67E || ch >= 0xC940 && ch <= 0xF9D5 )
 				;
 			else
@@ -2795,8 +2795,8 @@ DWORD IsValidPlayerName( CString& strName )
 		for( j = 0; j < strName.GetLength(); ++j )
 		{
 			c = strName[ j ];
-			if( IsNative( &lpszString[ j ] ) == FALSE && ( isalnum( c ) == FALSE || iscntrl( c ) ) )		
-				return TID_DIAG_0013;	// Control characters, spaces, and special characters cannot be used in the name.	
+			if( IsNative( &lpszString[ j ] ) == FALSE && ( isalnum( c ) == FALSE || iscntrl( c ) ) )
+				return TID_DIAG_0013;	// Control characters, spaces, and special characters cannot be used in the name.
 		}
 		break;
 	case LANG_TWN:
@@ -2807,21 +2807,21 @@ DWORD IsValidPlayerName( CString& strName )
 		for( j = 0; j < strName.GetLength(); ++j )
 		{
 			c = strName[ j ];
-			if( IsDBCSLeadByte(c) ) 
+			if( IsDBCSLeadByte(c) )
 			{
 				++j;
 				if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
 				{
 					char c2 = strName[ j ];
 					WORD word = ( ( c << 8 ) & 0xff00 ) | ( c2 & 0x00ff );
-					if( IsHangul( word ) == FALSE ) 
+					if( IsHangul( word ) == FALSE )
 						return TID_DIAG_0014;
-				}					
+				}
 			}
 			else if( isalnum( c ) == FALSE || iscntrl( c ) )
 			{
 				char szLetter[2]	= { c, '\0' };
-				if( (		g_xFlyffConfig->GetMainLanguage() == LANG_GER 
+				if( (		g_xFlyffConfig->GetMainLanguage() == LANG_GER
 						||	g_xFlyffConfig->GetMainLanguage() == LANG_RUS
 					) && prj.IsAllowedLetter( szLetter ) )
 					continue;
@@ -2874,11 +2874,11 @@ BOOL CWndCreateChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			CMover::UpdateParts( m_Player.m_bySex, m_Player.m_bySkinSet, m_Player.m_byFace, m_Player.m_byHairMesh, m_Player.m_byHeadMesh, m_Player.m_aEquipInfo, m_pModel, NULL );
 			break;
 
-		case WIDC_CANCEL: // Cancel 
+		case WIDC_CANCEL: // Cancel
 			{
 				Destroy();
 				g_WndMng.ObjectExecutor( SHORTCUT_APPLET, APP_SELECT_CHAR );
-				CWndSelectChar* pWndSelectChar 
+				CWndSelectChar* pWndSelectChar
 					= (CWndSelectChar*)g_WndMng.GetWndBase( APP_SELECT_CHAR );
 				if( pWndSelectChar )
 					pWndSelectChar->UpdateCharacter();
@@ -2888,7 +2888,7 @@ BOOL CWndCreateChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 				CWndEdit* pEdit = (CWndEdit*)GetDlgItem( WIDC_NAME );
 				CString string = pEdit->m_string;
-				
+
 				DWORD dwError = IsValidPlayerName( string );
 				if( dwError > 0 )
 				{
@@ -2937,13 +2937,13 @@ BOOL CWndCreateChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					return TRUE;
 				}
 
-				
+
 				CWndButton*	pButton	= (CWndButton*)GetDlgItem( WIDC_OK );
 				pButton->EnableWindow( FALSE );
 				pButton	= (CWndButton*)GetDlgItem( WIDC_CANCEL );
 				pButton->EnableWindow( FALSE );
 				DWORD dwHairColor = 0xffffffff;
-				
+
 				if( m_Player.m_bySex == SEX_MALE )
 				{
 					dwHairColor = D3DCOLOR_ARGB( 255, nMaleHairColor[m_Player.m_byHairMesh][0],

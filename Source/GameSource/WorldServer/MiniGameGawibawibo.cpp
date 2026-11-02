@@ -12,7 +12,7 @@ CMiniGameGawibawibo::CMiniGameGawibawibo( CMiniGameBase* pMiniGame )
 : m_nWinCount( 0 )
 {
 	CMiniGameGawibawibo* pMiniGameGawibawibo = static_cast<CMiniGameGawibawibo*>( pMiniGame );
-	
+
 	m_nWinProb = pMiniGameGawibawibo->m_nWinProb;
 	m_nDrawProb = pMiniGameGawibawibo->m_nDrawProb;
 	m_nLostProb = pMiniGameGawibawibo->m_nLostProb;
@@ -61,7 +61,6 @@ BOOL CMiniGameGawibawibo::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGameP
 		bReturn = TRUE;
 	}
 
-	SendPacket( pUser, MP );    
+	SendPacket( pUser, MP );
 	return bReturn;
 }
-

@@ -5,29 +5,29 @@
 
 /****************************************************
   WndId : APP_REPAIR - Repair window
-  CtrlId : WIDC_EDIT1 - 
+  CtrlId : WIDC_EDIT1 -
   CtrlId : WIDC_STATIC1 - Total repair price
-  CtrlId : WIDC_EDIT2 - 
+  CtrlId : WIDC_EDIT2 -
   CtrlId : WIDC_OK - Confirm repair
   CtrlId : WIDC_CANCEL - Cancel repair
   CtrlId : WIDC_STATIC2 - Repair list
 ****************************************************/
 
-CWndRepairItem::CWndRepairItem() 
+CWndRepairItem::CWndRepairItem()
 {
 	SetPutRegInfo( FALSE );
 }
 
-CWndRepairItem::~CWndRepairItem() 
+CWndRepairItem::~CWndRepairItem()
 {
 	for( int i = 0; i < MAX_REPAIRINGITEM; i++ )
 	{
 		if( m_adwIdRepair[i] != NULL_ID )
 		{
 			FLItemElem* pItemElem;
-			
+
 			pItemElem	= g_pPlayer->m_Inventory.GetAtId( m_adwIdRepair[i] );
-			
+
 			if( pItemElem )
 			{
 				pItemElem->m_bRepair	= FALSE;
@@ -36,13 +36,13 @@ CWndRepairItem::~CWndRepairItem()
 	}
 }
 
-void CWndRepairItem::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndRepairItem::OnDraw( C2DRender* p2DRender )
+{
 }
- 
-void CWndRepairItem::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+
+void CWndRepairItem::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
 	memset( m_adwIdRepair, 0xff, sizeof(m_adwIdRepair) );
@@ -63,7 +63,7 @@ void CWndRepairItem::OnInitialUpdate()
 	CRect rectInventory = pWndInventory->GetWindowRect( TRUE );
 	CPoint ptInventory = rectInventory.TopLeft();
 	CPoint ptMove;
-	
+
 	if( ptInventory.x > m_pWndRoot->GetWndRect().Width() / 2 )
 		ptMove = ptInventory - CPoint( rectInventory.Width(), 0 );
 	else
@@ -75,32 +75,32 @@ void CWndRepairItem::OnInitialUpdate()
 		Move( point );
 		MoveParentCenter();
 */
-} 
+}
 
-BOOL CWndRepairItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRepairItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_REPAIR, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndRepairItem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndRepairItem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndRepairItem::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
 }
 
-void CWndRepairItem::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-}
- 
-void CWndRepairItem::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+void CWndRepairItem::OnLButtonUp( UINT nFlags, CPoint point )
+{
 }
 
-BOOL CWndRepairItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+void CWndRepairItem::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+
+BOOL CWndRepairItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( message == WIN_ITEMDROP )
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT)pLResult;
@@ -144,7 +144,7 @@ BOOL CWndRepairItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 									{
 										// Cannot repair due to insufficient Penya.
 										g_WndMng.PutString( prj.GetText(TID_GAME_REPAIR_NOTENOUGHPENYA), NULL, prj.GetTextColor( TID_GAME_REPAIR_NOTENOUGHPENYA ) );
-									}									
+									}
 								}
 								else
 								{
@@ -172,7 +172,7 @@ BOOL CWndRepairItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				if( SelectCount != 1)
 				{
 					g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
-					
+
 				}
 				else
 				{
@@ -187,7 +187,7 @@ BOOL CWndRepairItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						pRepairItem.Add( itemElem->m_dwItemId, itemElem->m_nItemNum, itemElem->m_nAbilityOption, itemElem->m_dwSerialNumber );
 					}
 				}
-				int aaa = 0;				
+				int aaa = 0;
 				*/
 			}
 		}
@@ -205,8 +205,8 @@ BOOL CWndRepairItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			nID = WTBID_CLOSE;
 		}
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndRepairItem::OnDestroy( void )
 {
@@ -220,9 +220,9 @@ void CWndRepairItem::OnInit( void )
 		if( m_adwIdRepair[i] != NULL_ID )
 		{
 			FLItemElem* pItemElem;
-			
+
 			pItemElem	= g_pPlayer->m_Inventory.GetAtId( m_adwIdRepair[i] );
-				
+
 			if( pItemElem )
 			{
 				pItemElem->m_bRepair	= FALSE;
@@ -230,4 +230,3 @@ void CWndRepairItem::OnInit( void )
 		}
 	}
 }
-

@@ -22,4 +22,3 @@ private:
 	int m_nCorrectCount;
 	std::vector<int>	m_vecnPrimeNumber;		// List of primes used to combine operands when the operator is division
 };
-

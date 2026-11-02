@@ -150,7 +150,7 @@ BOOL	T_ITEM_SPEC::IsBarunaUltimate() const
 {
 	if( dwItemGrade == ITEM_GRADE_BARUNAULTIMATE )
 		return TRUE;
-	
+
 	if ( BARUNA_ULTIMATE == dwReferStat1 )
 		return TRUE;
 	return FALSE;
@@ -281,8 +281,8 @@ BOOL	T_ITEM_SPEC::IsUpgradeAble( int nUpgradeType ) const
 			}
 		}
 		break;
-#endif	
-		
+#endif
+
 	default:
 		break;
 	}

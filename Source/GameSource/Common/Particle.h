@@ -30,19 +30,19 @@ struct PARTICLE_HEADERS
 struct DataUnit
 {
     D3DXVECTOR3		m_v3Pos;
-    
+
     D3DXVECTOR3		m_v3Velocity;
     D3DXVECTOR3		m_v3Accel;
     D3DXVECTOR3		m_v3Gravity;
     D3DXVECTOR3     m_v3Scal;
     D3DXVECTOR3     m_v3Rot;
     D3DXVECTOR3     m_v3StartRot;
-    
+
     D3DXCOLOR       m_Color;
-    
+
     FLOAT			m_fLife;
     FLOAT			m_fCurrTime;
-    
+
     FLOAT           m_fAniTime;
     FLOAT           m_fCurrAniTime;
     BYTE            m_AniIndex;
@@ -54,8 +54,8 @@ public:
     D3DXVECTOR3				    m_v3Pos;
     D3DCOLOR				    m_dwColor;
     D3DXVECTOR2				    m_v2Tex;
-    
-    enum { 
+
+    enum {
         FVF = (D3DFVF_XYZ|D3DFVF_DIFFUSE|D3DFVF_TEX1)
     };
 };
@@ -68,35 +68,35 @@ public:
 };
 
 
-class CUnit  
+class CUnit
 {
 protected:
 public:
     friend class CEmitter;
     friend class CParticle;
-	
+
 	D3DXVECTOR3		m_v3Pos;
-	
+
 	D3DXVECTOR3		m_v3Velocity;
 	D3DXVECTOR3		m_v3Accel;
 	D3DXVECTOR3		m_v3Gravity;
 	D3DXVECTOR3     m_v3Scal;
     D3DXVECTOR3     m_v3Rot;
     D3DXVECTOR3     m_v3StartRot;
-	
+
     D3DXCOLOR       m_Color;
-	
+
 	FLOAT			m_fLife;
     FLOAT			m_fCurrTime;
-	
+
     FLOAT           m_fAniTime;
     FLOAT           m_fCurrAniTime;
     BYTE            m_AniIndex;
-    
+
 public:
 	CUnit           ();
 	virtual         ~CUnit          ();
-	
+
     HRESULT         FrameMove       ( FLOAT fElapsedTime, CEmitter* pEmitter  );
 };
 
@@ -107,16 +107,16 @@ class CEmitter
 {
 public:
     enum    KIND { RECTANGLE = 0, CYLINDER = 1 };
-    
+
     friend class CUnit;
     friend class CParticle;
 
     TCHAR                       m_pName[256];
-    
+
     FLOAT                       m_fCps;
     FLOAT                       m_ffCps;
     FLOAT                       m_fCurrCps;
-	
+
     FLOAT                       m_fTerm;
     FLOAT                       m_fCurrTerm;
 
@@ -128,22 +128,22 @@ public:
     D3DXVECTOR3                 m_v3AccelRot;
 
     D3DXMATRIX                  m_WorldM;
-    
+
     list< CUnit* >              m_plistUnit;
-    
+
     std::vector< CTextureParticle >			m_pvecTexture;
 
     PARTICLE_VERTEX             m_TriRect[4];
     PARTICLE_VERTEX             m_TriCylinder[MAX_CYLINDER];
-    
+
     DWORD                       m_dwBlend1;
     DWORD                       m_dwBlend2;
 
     BYTE                        m_Kind;
 
     std::vector< std::vector<PARTICLE_VERTEX> > m_vecvecVertex;
-    
-    
+
+
 public:
     CUnit*                      m_pUnit1;
     CUnit*                      m_pUnit2;
@@ -153,7 +153,7 @@ public:
     virtual          ~CEmitter       ();
 
     HRESULT			 SetVertex	     ( CUnit* pUnit );
-    
+
     HRESULT          Push_Unit       ();
     HRESULT          FrameMove       ( FLOAT fElapsedTime );
 	HRESULT			 SetTexture	     ( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR *pPath, TCHAR *pFilename );
@@ -172,13 +172,13 @@ public:
 	D3DXMATRIX						m_mWorld;
     CParticle       ();
     virtual         ~CParticle      ();
-    
+
 public:
 
 protected:
     list< CEmitter* >               m_listEmitter;
     LPDIRECT3DVERTEXBUFFER9         m_pVB;
-    
+
 public:
 	BOOL Load( char* FileName );
 	HRESULT				ResetAllActive	( BOOL bactive );
@@ -206,12 +206,12 @@ class CParticleExMng
 public:
     CParticleExMng       ();
     virtual         ~CParticleExMng      ();
-    
+
 public:
-	
+
 protected:
     list< CParticle* >              m_listParticle;
-    
+
 public:
 	CParticle*			AddParticle		( char* FileName );
     HRESULT				Delete			( );

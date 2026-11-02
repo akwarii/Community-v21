@@ -12,30 +12,30 @@
 // Secret Room participant composition
 //////////////////////////////////////////////////////////////////////////
 
-CWndSecretRoomSelection::CWndSecretRoomSelection() 
+CWndSecretRoomSelection::CWndSecretRoomSelection()
 {
 	m_vecGuildList.clear();
 	m_mapSelectPlayer.clear();
 	m_vecSelectPlayer.clear();
 }
 
-CWndSecretRoomSelection::~CWndSecretRoomSelection() 
+CWndSecretRoomSelection::~CWndSecretRoomSelection()
 {
 }
 
-void CWndSecretRoomSelection::AddCombatPlayer( u_long uiPlayer ) 
+void CWndSecretRoomSelection::AddCombatPlayer( u_long uiPlayer )
 {
 	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
 	m_vecSelectPlayer.push_back( uiPlayer );
-	
+
 	if(!g_pPlayer) return;
 
 	CGuild* pGuild = g_pPlayer->GetGuild();
-	
+
 	std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.find( uiPlayer );
 	CGuildMember* pMember = i->second;
 	if( !pMember )	return;
-				
+
 	CString str;
 
 	PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
@@ -64,40 +64,40 @@ void CWndSecretRoomSelection::AddCombatPlayer( u_long uiPlayer )
 
 	if(index > -1)
 		RemoveGuildPlayer(index);
-} 
+}
 
-void CWndSecretRoomSelection::AddGuildPlayer( u_long uiPlayer ) 
+void CWndSecretRoomSelection::AddGuildPlayer( u_long uiPlayer )
 {
 	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	m_vecGuildList.push_back( uiPlayer );
-	
+
 	CGuild* pGuild = g_pPlayer->GetGuild();
-	
+
 	std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.find( uiPlayer );
 	CGuildMember* pMember = i->second;
-				
+
 	CString str;
 	PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 	str.Format( "%s%.2d	%.16s %.10s",prj.GetText(TID_SKILL_BUFFICONLEVEL01), pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
-	pWndList->AddString( str );			
-} 
+	pWndList->AddString( str );
+}
 
-void CWndSecretRoomSelection::RemoveGuildPlayer( int nIndex ) 
+void CWndSecretRoomSelection::RemoveGuildPlayer( int nIndex )
 {
 	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
-	
+
 	pWndList->DeleteString( nIndex );
 
 	std::vector<u_long>::iterator erase_pos = m_vecGuildList.begin();
 	std::advance( erase_pos, nIndex );
 
-	m_vecGuildList.erase( erase_pos );	
-} 
+	m_vecGuildList.erase( erase_pos );
+}
 
-void CWndSecretRoomSelection::RemoveCombatPlayer( int nIndex ) 
+void CWndSecretRoomSelection::RemoveCombatPlayer( int nIndex )
 {
 	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
-	
+
 	pWndList->DeleteString( nIndex );
 
 	std::vector<u_long>::iterator erase_pos = m_vecSelectPlayer.begin();
@@ -125,14 +125,14 @@ void CWndSecretRoomSelection::RemoveCombatPlayer( int nIndex )
 	}
 }
 
-void CWndSecretRoomSelection::UpDateGuildListBox() 
+void CWndSecretRoomSelection::UpDateGuildListBox()
 {
 	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 
 	if( pWndList )
 	{
 		pWndList->ResetContent();
-		
+
 		m_vecGuildList.clear();
 		m_mapSelectPlayer.clear();
 
@@ -143,13 +143,13 @@ void CWndSecretRoomSelection::UpDateGuildListBox()
 			CGuildMember* pMember;
 			for( std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.begin(); i != pGuild->m_mapPMember.end(); ++i )
 			{
-				pMember		= i->second;				
+				pMember		= i->second;
 				PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 				if( pPlayerData->data.uLogin > 0 )
 					m_mapSelectPlayer.insert(std::make_pair( pPlayerData->data.nLevel, pMember ) );
 			}
 
-			// Add to list			
+			// Add to list
 			CString str;
 			for(std::multimap<int, CGuildMember*>::iterator j = m_mapSelectPlayer.begin(); j != m_mapSelectPlayer.end(); ++j )
 			{
@@ -158,7 +158,7 @@ void CWndSecretRoomSelection::UpDateGuildListBox()
 				if( pPlayerData->data.uLogin > 0 )
 				{
 					str.Format( "%s %.2d	%.16s %.10s",prj.GetText(TID_SKILL_BUFFICONLEVEL01), pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
-					pWndList->AddString( str );	
+					pWndList->AddString( str );
 					m_vecGuildList.push_back( pMember->m_idPlayer );
 				}
 			}
@@ -173,7 +173,7 @@ u_long CWndSecretRoomSelection::FindCombatPlayer(u_long uiPlayer)
 		if( m_vecSelectPlayer[i] == uiPlayer )
 			return m_vecSelectPlayer[i];
 	}
-	
+
 	return -1;
 }
 
@@ -184,11 +184,11 @@ u_long CWndSecretRoomSelection::FindGuildPlayer(u_long uiPlayer)
 		if( m_vecGuildList[i] == uiPlayer )
 			return m_vecGuildList[i];
 	}
-	
+
 	return -1;
 }
 
-void CWndSecretRoomSelection::OnDraw( C2DRender* p2DRender ) 
+void CWndSecretRoomSelection::OnDraw( C2DRender* p2DRender )
 {
 }
 
@@ -198,43 +198,43 @@ void CWndSecretRoomSelection::EnableFinish( BOOL bFlag )
 
 	if( pWndButton )
 	{
-		pWndButton->EnableWindow( bFlag );	
+		pWndButton->EnableWindow( bFlag );
 	}
 }
 
-void CWndSecretRoomSelection::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndSecretRoomSelection::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	// Determine whether the time has passed
-	
+
 	MoveParentCenter();
 
 	UpDateGuildListBox();
-} 
+}
 
-BOOL CWndSecretRoomSelection::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSecretRoomSelection::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SECRETROOM_SELECTION, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndSecretRoomSelection::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndSecretRoomSelection::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
 void CWndSecretRoomSelection::OnSize( UINT nType, int cx, int cy )
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndSecretRoomSelection::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndSecretRoomSelection::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 
-void CWndSecretRoomSelection::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndSecretRoomSelection::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
 void CWndSecretRoomSelection::Reset()
 {
@@ -245,8 +245,8 @@ void CWndSecretRoomSelection::Reset()
 
 }
 
-BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_BUTTON1 ) // Register participants
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
@@ -276,10 +276,10 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_LIMIT_LEVEL) ); //Participant registration requires level 30 or higher.
 					return FALSE;
 				}
-			}	
+			}
 			else
 			{
-				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_NOT_GUILD_MEMBER) );	//Not a member of a guild participating in the Secret Room.			
+				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_NOT_GUILD_MEMBER) );	//Not a member of a guild participating in the Secret Room.
 				return FALSE;
 			}
 		}
@@ -292,13 +292,13 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_SECRETROOM_ALREADY_ENTRY) ); //Already registered. Please register again.
 			return FALSE;
 		}
- 
-		AddCombatPlayer( m_vecGuildList[nCurSel] );		
+
+		AddCombatPlayer( m_vecGuildList[nCurSel] );
 	}
 	else if( nID == WIDC_BUTTON2 ) // Cancel participant
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
-		
+
 		int nCurSel = pWndListBox->GetCurSel();
 		if( nCurSel == -1 )
 			return FALSE;
@@ -315,13 +315,13 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 		{
 			if( uiPlayer == -1 )
 			{
-				// Add if not in the guild list 
-				AddGuildPlayer( m_vecSelectPlayer[nCurSel] );		
+				// Add if not in the guild list
+				AddGuildPlayer( m_vecSelectPlayer[nCurSel] );
 				RemoveCombatPlayer( nCurSel );
 			}
 			else
 			{
-				RemoveCombatPlayer( nCurSel );		
+				RemoveCombatPlayer( nCurSel );
 			}
 		}
 	}
@@ -333,7 +333,7 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 	else if( nID == WIDC_FINISH )
 	{
 		// Determine whether the time has passed
-		
+
 		if( CSecretRoomMng::GetInstance()->m_nMinGuildMemberNum > (int)( m_vecSelectPlayer.size() ) )
 		{
 			CString str;
@@ -394,19 +394,19 @@ BOOL CWndSecretRoomSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 // Apply for the Secret Room
 //////////////////////////////////////////////////////////////////////////
 
-CWndSecretRoomOffer::CWndSecretRoomOffer() 
+CWndSecretRoomOffer::CWndSecretRoomOffer()
 {
 	m_dwMinGold    = 0;
 	m_dwBackupGold = 0;
 	m_dwReqGold    = 0;
 }
 
-CWndSecretRoomOffer::~CWndSecretRoomOffer() 
+CWndSecretRoomOffer::~CWndSecretRoomOffer()
 {
 }
 
-void CWndSecretRoomOffer::OnDraw( C2DRender* p2DRender ) 
-{	
+void CWndSecretRoomOffer::OnDraw( C2DRender* p2DRender )
+{
 }
 
 void CWndSecretRoomOffer::EnableAccept( BOOL bFlag )
@@ -419,48 +419,48 @@ void CWndSecretRoomOffer::EnableAccept( BOOL bFlag )
 	}
 }
 
-void CWndSecretRoomOffer::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
+void CWndSecretRoomOffer::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
 	CWndText* pText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SecretRoomDesc.inc" ) ));
 	char* szChar = scanner.m_pProg;
-	
+
 	if(pText != NULL && checkflag)
 	{
 		pText->m_string.AddParsingString( szChar );
-		pText->ResetString();	
+		pText->ResetString();
 	}
-	
+
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndSecretRoomOffer::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSecretRoomOffer::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SECRETROOM_OFFER, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndSecretRoomOffer::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndSecretRoomOffer::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
 void CWndSecretRoomOffer::OnSize( UINT nType, int cx, int cy )
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndSecretRoomOffer::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndSecretRoomOffer::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 
-void CWndSecretRoomOffer::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndSecretRoomOffer::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
 void CWndSecretRoomOffer::SetGold( DWORD nCost )
 {
@@ -478,17 +478,17 @@ void CWndSecretRoomOffer::SetGold( DWORD nCost )
 		CString str;
 		str.Format( "%d", nCost );
 		pWndEdit->SetString(str);
-	}				
+	}
 }
 
-BOOL CWndSecretRoomOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndSecretRoomOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_ACCEPT )
 	{
 		if( g_pPlayer )
 		{
 			CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
-			
+
 			DWORD nCost;
 			CString str = pWndEdit->GetString();
 			nCost = atoi( str );
@@ -500,7 +500,7 @@ BOOL CWndSecretRoomOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_MORE_CURRENT_REQUEST) ); //Please apply with a larger amount than the existing Penya.
 					return FALSE;
 				}
-				
+
 			}
 			else
 			{
@@ -534,7 +534,7 @@ BOOL CWndSecretRoomOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 	{
 		Destroy();
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -556,14 +556,14 @@ CWndSecretRoomChangeTaxRate::~CWndSecretRoomChangeTaxRate()
 
 }
 
-void CWndSecretRoomChangeTaxRate::OnDraw( C2DRender* p2DRender ) 
-{	
+void CWndSecretRoomChangeTaxRate::OnDraw( C2DRender* p2DRender )
+{
 }
 
-void CWndSecretRoomChangeTaxRate::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
+void CWndSecretRoomChangeTaxRate::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
 	CWndStatic* pStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC4 );
 	CString strTex;
 	strTex.Format("%d%%", m_nDefaultSalesTax);
@@ -572,7 +572,7 @@ void CWndSecretRoomChangeTaxRate::OnInitialUpdate()
 	pStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC6 );
 	strTex.Format("%d%%", m_nDefaultPurchaseTax);
 	pStatic->SetTitle(strTex);
-	
+
 	pStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC5 );
 	strTex.Format("%d%%", m_nChangeSalesTax);
 	pStatic->SetTitle(strTex);
@@ -588,7 +588,7 @@ void CWndSecretRoomChangeTaxRate::OnInitialUpdate()
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SecretRoomChangeTaxRate.inc" ) ));
 	char* szChar = scanner.m_pProg;
-	
+
 	if(pText != NULL && checkflag)
 	{
 		pText->m_string.AddParsingString( szChar );
@@ -596,14 +596,14 @@ void CWndSecretRoomChangeTaxRate::OnInitialUpdate()
 	}
 
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndSecretRoomChangeTaxRate::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSecretRoomChangeTaxRate::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SECRETROOM_TAXRATE_CHANGE, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndSecretRoomChangeTaxRate::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndSecretRoomChangeTaxRate::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch(nID)
 	{
@@ -663,7 +663,7 @@ BOOL CWndSecretRoomChangeTaxRate::OnChildNotify( UINT message, UINT nID, LRESULT
 		strTex.Format("%d%%", m_nChangePurchaseTax);
 		pStatic->SetTitle(strTex);
 	}
-	
+
 	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
@@ -672,7 +672,7 @@ void CWndSecretRoomChangeTaxRate::SetDefaultTax(int nMinTax, int nMaxTax, BYTE n
 	m_nCont = nCont;
 	m_nDefaultSalesTax		= (int)( CTax::GetInstance()->GetSalesTaxRate( nCont ) * 100 );
 	m_nDefaultPurchaseTax	= (int)( CTax::GetInstance()->GetSalesTaxRate( nCont ) * 100 );
-	
+
 	if(m_nDefaultSalesTax < nMinTax)
 		m_nChangeSalesTax = nMinTax;
 	else
@@ -682,7 +682,7 @@ void CWndSecretRoomChangeTaxRate::SetDefaultTax(int nMinTax, int nMaxTax, BYTE n
 		m_nChangePurchaseTax = nMinTax;
 	else
 		m_nChangePurchaseTax = m_nDefaultPurchaseTax;
-	
+
 	m_nMinTax = nMinTax;
 	m_nMaxTax = nMaxTax;
 }
@@ -704,7 +704,7 @@ CWndSecretRoomCheckTaxRate::~CWndSecretRoomCheckTaxRate()
 
 }
 
-void CWndSecretRoomCheckTaxRate::OnDraw( C2DRender* p2DRender ) 
+void CWndSecretRoomCheckTaxRate::OnDraw( C2DRender* p2DRender )
 {
 	//If requested because guild master info was missing, recheck and update every 5 seconds.
 	if( 0 != m_idHaveToFindMaster )
@@ -727,10 +727,10 @@ void CWndSecretRoomCheckTaxRate::OnDraw( C2DRender* p2DRender )
 	}
 }
 
-void CWndSecretRoomCheckTaxRate::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
+void CWndSecretRoomCheckTaxRate::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
 	// Tax rate and occupying guild setting
 	BYTE nCont = CTax::GetInstance()->GetContinent( g_pPlayer );
 
@@ -752,7 +752,7 @@ void CWndSecretRoomCheckTaxRate::OnInitialUpdate()
 	pStatic->SetTitle(strTex);
 
 	CGuild *pGuild = g_GuildMng.GetGuild( m_dwGuildId );
-		
+
 	CString strFormat;
 	if(pGuild)
 	{
@@ -771,13 +771,13 @@ void CWndSecretRoomCheckTaxRate::OnInitialUpdate()
 			strFormat = strFormat.Left( nReduceCount );
 			strFormat += "...";
 		}
-		
+
 		pStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC8 );
 		pStatic->SetTitle(strFormat);
 
 		strFormat = CPlayerDataCenter::GetInstance()->GetPlayerString( pGuild->m_idMaster );
 
-		//gmpbigsun(20120117), #22221 : If master info is still missing, keep observing in real time (every 5 seconds). 
+		//gmpbigsun(20120117), #22221 : If master info is still missing, keep observing in real time (every 5 seconds).
 		if( strFormat == CString( "" ) )
 		{
 			m_idHaveToFindMaster = pGuild->m_idMaster;
@@ -818,7 +818,7 @@ void CWndSecretRoomCheckTaxRate::OnInitialUpdate()
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SecretRoomCheckTaxRate.inc" ) ));
 	char* szChar = scanner.m_pProg;
-	
+
 	if(pText != NULL && checkflag)
 	{
 		pText->m_string.AddParsingString( szChar );
@@ -826,14 +826,14 @@ void CWndSecretRoomCheckTaxRate::OnInitialUpdate()
 	}
 
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndSecretRoomCheckTaxRate::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSecretRoomCheckTaxRate::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SECRETROOM_TAXRATE_CHECK, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndSecretRoomCheckTaxRate::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndSecretRoomCheckTaxRate::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if(nID == WIDC_OK)
 		Destroy();
@@ -848,7 +848,7 @@ BOOL CWndSecretRoomCheckTaxRate::OnChildNotify( UINT message, UINT nID, LRESULT*
 BOOL CWndSecretRoomSelectionResetConfirm::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
 	return CWndMessageBox::Initialize( prj.GetText(TID_GAME_SECRETROOM_REMAKE_MAKEUP), //Do you want to redo the roster?
-		pWndParent, 
+		pWndParent,
 		MB_OKCANCEL );
 }
 
@@ -870,35 +870,35 @@ BOOL CWndSecretRoomSelectionResetConfirm::OnChildNotify( UINT message, UINT nID,
 			Destroy();
 			break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //////////////////////////////////////////////////////////////////////////
 // Secret Room participating guild status
 //////////////////////////////////////////////////////////////////////////
 CWndSecretRoomOfferState::CWndSecretRoomOfferState()
-{ 
+{
 	Init( 0 );
 
 	m_tEndTime = 0;
 	m_tCurrentTime = 0;
 }
 
-CWndSecretRoomOfferState::~CWndSecretRoomOfferState() 
-{ 
-} 
+CWndSecretRoomOfferState::~CWndSecretRoomOfferState()
+{
+}
 
 void CWndSecretRoomOfferState::Init( time_t lTime )
 {
 }
 
-void CWndSecretRoomOfferState::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndSecretRoomOfferState::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	// Part that moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 void CWndSecretRoomOfferState::InsertTitle( const char szTitle[] )
 {
@@ -907,24 +907,24 @@ void CWndSecretRoomOfferState::InsertTitle( const char szTitle[] )
 	SetTitle( strTitle );
 }
 
-BOOL CWndSecretRoomOfferState::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
+BOOL CWndSecretRoomOfferState::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 {
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SECRETROOM_OFFERSTATE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndSecretRoomOfferState::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndSecretRoomOfferState::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
 void CWndSecretRoomOfferState::OnSize( UINT nType, int cx, int cy )
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndSecretRoomOfferState::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndSecretRoomOfferState::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 
 // Get the selected index.
 int CWndSecretRoomOfferState::GetSelectIndex( const CPoint& point )
@@ -932,24 +932,24 @@ int CWndSecretRoomOfferState::GetSelectIndex( const CPoint& point )
 	return -1;
 }
 
-void CWndSecretRoomOfferState::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndSecretRoomOfferState::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
 void CWndSecretRoomOfferState::OnLButtonDblClk( UINT nFlags, CPoint point)
 {
 }
 
-void CWndSecretRoomOfferState::OnRButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndSecretRoomOfferState::OnRButtonDown( UINT nFlags, CPoint point )
+{
+}
 
-void CWndSecretRoomOfferState::OnRButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndSecretRoomOfferState::OnRButtonUp( UINT nFlags, CPoint point )
+{
+}
 
-BOOL CWndSecretRoomOfferState::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndSecretRoomOfferState::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_CLOSE )
 	{
 		Destroy();
@@ -965,21 +965,21 @@ BOOL CWndSecretRoomOfferState::OnChildNotify( UINT message, UINT nID, LRESULT* p
 	{
 		g_DPlay.SendSecretRoomTenderView();
 	}
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndSecretRoomOfferState::InsertGuild( const char szGuild[], const char szName[], int nNum )
 {
 	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
-	
+
 	CString str;
 	str.Format( "No.%.2d		%s", nNum, szGuild );
 	pWndList->AddString(str);
 }
 
-void CWndSecretRoomOfferState::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndSecretRoomOfferState::OnDraw( C2DRender* p2DRender )
+{
 	if( m_tCurrentTime > 0 )
 	{
 		CWndStatic* pStatic	= (CWndStatic *)GetDlgItem( WIDC_STATIC2 );
@@ -989,7 +989,7 @@ void CWndSecretRoomOfferState::OnDraw( C2DRender* p2DRender )
 		CString str3;
 		CString str4;
 		CString str;
-		
+
 		str1.Format(prj.GetText(TID_PK_LIMIT_DAY), static_cast<int>(m_ct.GetDays()) );
 		str2.Format(prj.GetText(TID_PK_LIMIT_HOUR), m_ct.GetHours() );
 		str3.Format(prj.GetText(TID_PK_LIMIT_MINUTE), m_ct.GetMinutes() );
@@ -998,32 +998,32 @@ void CWndSecretRoomOfferState::OnDraw( C2DRender* p2DRender )
 		str.Format( "%s %s %s %s", str1.GetString(), str2.GetString(), str3.GetString(), str4.GetString() );
 		pStatic->SetTitle(str);
 	}
-} 
+}
 
 void CWndSecretRoomOfferState::SetRate( int nRate )
 {
 	CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC5 );
-	
+
 	CString str;
 	str.Format( "%d", nRate );
-	
+
 	if( nRate == -1 )
 		str = " ";
 
 	pWndStatic->SetTitle( str );
 	if( 8 < nRate )
-		pWndStatic->m_dwColor = 0xFFFF0000;	
+		pWndStatic->m_dwColor = 0xFFFF0000;
 }
 
-BOOL CWndSecretRoomOfferState::Process() 
+BOOL CWndSecretRoomOfferState::Process()
 {
 	m_tCurrentTime = ( m_tEndTime - time_null() );
-	
+
 	if( m_tEndTime && m_tCurrentTime > 0 )
 	{
 		m_ct = m_tCurrentTime;//long)(m_dwCurrentTime / 1000.0f) );
 	}
-	
+
 	return TRUE;
 }
 
@@ -1038,11 +1038,11 @@ void CWndSecretRoomOfferState::SetGold( int nGold )
 	}
 
 	CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC6 );
-	pWndStatic->AddWndStyle(WSS_MONEY);	
+	pWndStatic->AddWndStyle(WSS_MONEY);
 
 	CString str;
 	str.Format( "%d", nGold );
-	pWndStatic->SetTitle( str );	
+	pWndStatic->SetTitle( str );
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -1051,13 +1051,13 @@ void CWndSecretRoomOfferState::SetGold( int nGold )
 
 BOOL CWndSecretRoomOfferMessageBox::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	return CWndMessageBox::Initialize( "", pWndParent, MB_OKCANCEL );	
+	return CWndMessageBox::Initialize( "", pWndParent, MB_OKCANCEL );
 }
 
 void CWndSecretRoomOfferMessageBox::SetValue( CString str, DWORD nCost )
 {
 	m_wndText.SetString( str );
-	m_nCost = nCost;	
+	m_nCost = nCost;
 }
 
 BOOL CWndSecretRoomOfferMessageBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
@@ -1073,7 +1073,7 @@ BOOL CWndSecretRoomOfferMessageBox::OnChildNotify( UINT message, UINT nID, LRESU
 			Destroy();
 			break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -1113,15 +1113,15 @@ BOOL CWndSecretRoomInfoMsgBox::OnChildNotify( UINT message, UINT nID, LRESULT* p
 		}
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndSecretRoomInfoMsgBox::SetString( CHAR* szChar )
 {
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 
 	pWndText->m_string.AddParsingString( szChar  );
-	pWndText->ResetString();	
+	pWndText->ResetString();
 }
 
 void CWndSecretRoomInfoMsgBox::SetString( CString strMsg )
@@ -1129,12 +1129,12 @@ void CWndSecretRoomInfoMsgBox::SetString( CString strMsg )
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 
 	pWndText->m_string.AddParsingString( strMsg  );
-	pWndText->ResetString();	
+	pWndText->ResetString();
 }
 
-void CWndSecretRoomInfoMsgBox::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndSecretRoomInfoMsgBox::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	MoveParentCenter();
 }
@@ -1145,7 +1145,7 @@ void CWndSecretRoomInfoMsgBox::OnInitialUpdate()
 
 BOOL CWndSecretRoomChangeTaxRateMsgBox::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	return CWndMessageBox::Initialize( "", pWndParent, MB_OKCANCEL );	
+	return CWndMessageBox::Initialize( "", pWndParent, MB_OKCANCEL );
 }
 
 void CWndSecretRoomChangeTaxRateMsgBox::SetValue( CString str, int nSalesTax, int nPurchaseTax, BYTE nCont )
@@ -1169,29 +1169,29 @@ BOOL CWndSecretRoomChangeTaxRateMsgBox::OnChildNotify( UINT message, UINT nID, L
 			Destroy();
 			break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //////////////////////////////////////////////////////////////////////////
 // Cancel Secret Room
 //////////////////////////////////////////////////////////////////////////
 
-CWndSecretRoomCancelConfirm::CWndSecretRoomCancelConfirm() 
+CWndSecretRoomCancelConfirm::CWndSecretRoomCancelConfirm()
 {
 }
 
-CWndSecretRoomCancelConfirm::~CWndSecretRoomCancelConfirm() 
+CWndSecretRoomCancelConfirm::~CWndSecretRoomCancelConfirm()
 {
 }
 
-void CWndSecretRoomCancelConfirm::OnDraw( C2DRender* p2DRender ) 
+void CWndSecretRoomCancelConfirm::OnDraw( C2DRender* p2DRender )
 {
 }
 
-void CWndSecretRoomCancelConfirm::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
+void CWndSecretRoomCancelConfirm::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
 	CWndText* pWndText = (CWndText*)GetDlgItem(WIDC_TEXT1);
 	if(pWndText)
 	{
@@ -1200,33 +1200,33 @@ void CWndSecretRoomCancelConfirm::OnInitialUpdate()
 	}
 
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndSecretRoomCancelConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSecretRoomCancelConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SECRETROOM_CANCEL_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndSecretRoomCancelConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndSecretRoomCancelConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
 void CWndSecretRoomCancelConfirm::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndSecretRoomCancelConfirm::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndSecretRoomCancelConfirm::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 
-void CWndSecretRoomCancelConfirm::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndSecretRoomCancelConfirm::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
-BOOL CWndSecretRoomCancelConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndSecretRoomCancelConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_YES )
 	{
 		if( g_pPlayer )
@@ -1236,28 +1236,28 @@ BOOL CWndSecretRoomCancelConfirm::OnChildNotify( UINT message, UINT nID, LRESULT
 	else if( nID == WIDC_NO )
 		Destroy( TRUE );
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //////////////////////////////////////////////////////////////////////////
 // Secret Room guide window
 //////////////////////////////////////////////////////////////////////////
-CWndSecretRoomBoard::CWndSecretRoomBoard() 
+CWndSecretRoomBoard::CWndSecretRoomBoard()
 {
 }
 
-CWndSecretRoomBoard::~CWndSecretRoomBoard() 
+CWndSecretRoomBoard::~CWndSecretRoomBoard()
 {
 }
 
-void CWndSecretRoomBoard::OnDraw( C2DRender* p2DRender ) 
+void CWndSecretRoomBoard::OnDraw( C2DRender* p2DRender )
 {
 }
 
-void CWndSecretRoomBoard::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
+void CWndSecretRoomBoard::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
 	CRect rect	= GetClientRect();
 	rect.left	+= 8;
 	rect.right	-= 4;
@@ -1265,50 +1265,50 @@ void CWndSecretRoomBoard::OnInitialUpdate()
 	rect.bottom	/= 2;
 
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndSecretRoomBoard::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSecretRoomBoard::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SECRETROOM_BOARD, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndSecretRoomBoard::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndSecretRoomBoard::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
 void CWndSecretRoomBoard::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndSecretRoomBoard::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndSecretRoomBoard::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 
-void CWndSecretRoomBoard::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndSecretRoomBoard::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
-BOOL CWndSecretRoomBoard::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndSecretRoomBoard::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_BUTTON1 )
 	{
 		Destroy();
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 void CWndSecretRoomBoard::SetString()
 {
 	CWndText* pText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
-	
+
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SecretRoomBoard.inc" ) ));
 	char* szChar = scanner.m_pProg;
-	
+
 	if(pText != NULL && checkflag)
 	{
 		pText->m_string.AddParsingString( szChar );
@@ -1344,16 +1344,16 @@ CWndSecretRoomGuildMemMng::~CWndSecretRoomGuildMemMng()
 	m_vecGuildMember.clear();
 }
 
-void CWndSecretRoomGuildMemMng::OnDraw( C2DRender* p2DRender ) 
+void CWndSecretRoomGuildMemMng::OnDraw( C2DRender* p2DRender )
 {
 }
 
-void CWndSecretRoomGuildMemMng::OnInitialUpdate() 
-{ 
+void CWndSecretRoomGuildMemMng::OnInitialUpdate()
+{
 	CWndNeuz::OnInitialUpdate();
 
 	m_pWndListBox = (CWndListBox*)GetDlgItem(WIDC_LISTBOX1);
-	
+
 	if(m_pWndListBox != NULL)
 	{
 		PlayerData* pPlayerData;
@@ -1368,7 +1368,7 @@ void CWndSecretRoomGuildMemMng::OnInitialUpdate()
 				{
 					CString strFormat;
 					strFormat.Format("%d %s", i+1, pPlayerData->szPlayer);
-					if( strFormat.GetLength() > 14 ) 
+					if( strFormat.GetLength() > 14 )
 					{
 						int	nReduceCount = 0;
 
@@ -1382,7 +1382,7 @@ void CWndSecretRoomGuildMemMng::OnInitialUpdate()
 						strFormat = strFormat.Left( nReduceCount );
 						strFormat += "...";
 					}
-					
+
 					m_pWndListBox->AddString(strFormat);
 				}
 			}
@@ -1393,14 +1393,14 @@ void CWndSecretRoomGuildMemMng::OnInitialUpdate()
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 112 + 48 );
 	Move( point );
-} 
+}
 
-BOOL CWndSecretRoomGuildMemMng::Initialize( CWndBase* pWndParent, DWORD ) 
+BOOL CWndSecretRoomGuildMemMng::Initialize( CWndBase* pWndParent, DWORD )
 {
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SECRETROOM_GUILDMEM_MNG, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndSecretRoomGuildMemMng::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndSecretRoomGuildMemMng::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if(nID == WIDC_LISTBOX1)
 	{
@@ -1424,7 +1424,7 @@ BOOL CWndSecretRoomGuildMemMng::OnChildNotify( UINT message, UINT nID, LRESULT* 
 						pWndSecretRoomGuildMember = new CWndSecretRoomGuildMember;
 						pWndSecretRoomGuildMember->Initialize();
 
-						if( szMemberName.GetLength() > 14 ) 
+						if( szMemberName.GetLength() > 14 )
 						{
 							int	nReduceCount = 0;
 
@@ -1459,9 +1459,9 @@ BOOL CWndSecretRoomGuildMemMng::OnChildNotify( UINT message, UINT nID, LRESULT* 
 									m_pWndLastMember = m_vecGuildMember[i].m_pWndGuildMember;
 							}
 						}
-						
+
 						m_vecGuildMember[nSelect].m_pWndGuildMember = NULL;
-						SAFE_DELETE(pWndSecretRoomGuildMember);					
+						SAFE_DELETE(pWndSecretRoomGuildMember);
 					}
 				}
 			}
@@ -1492,7 +1492,7 @@ BOOL CWndSecretRoomGuildMemMng::OnChildNotify( UINT message, UINT nID, LRESULT* 
 		}
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 void CWndSecretRoomGuildMemMng::SetGuildMember(u_long uGuildMemberId)
@@ -1608,7 +1608,7 @@ void CWndSecretRoomGuildMember::OnDestroy()
 HRESULT CWndSecretRoomGuildMember::RestoreDeviceObjects()
 {
 	CWndBase::RestoreDeviceObjects();
-	
+
 	if( m_pVBHPGauge == NULL )
 		m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, D3DFVF_TEXTUREVERTEX2, D3DPOOL_DEFAULT, &m_pVBHPGauge, NULL );
 
@@ -1644,13 +1644,13 @@ void CWndSecretRoomGuildMember::OnMouseWndSurface(CPoint point)
 
 		CGuildMember* pMember = g_pPlayer->GetGuild()->GetMember(m_uGuildMemberId);
 		PlayerData* pPlayerData = CPlayerDataCenter::GetInstance()->GetPlayerData(pMember->m_idPlayer);
-		
+
 		if(pMember && pPlayerData)
 			g_toolTip.PutToolTip( (DWORD)this, prj.m_aJob[pPlayerData->data.nJob].szName, rect, point );
 	}
 }
 
-void CWndSecretRoomGuildMember::OnDraw( C2DRender* p2DRender ) 
+void CWndSecretRoomGuildMember::OnDraw( C2DRender* p2DRender )
 {
 	LPWNDCTRL lpWndCtrl = GetWndCtrl(WIDC_STATIC1);
 	CRect rect = lpWndCtrl->rect;
@@ -1658,7 +1658,7 @@ void CWndSecretRoomGuildMember::OnDraw( C2DRender* p2DRender )
 
 	if(m_bSelect)
 		p2DRender->RenderFillRect( rect, 0x60ffff00 );
-	
+
 	CGuildMember* pMember = g_pPlayer->GetGuild()->GetMember(m_uGuildMemberId);
 	if(pMember)
 	{
@@ -1683,7 +1683,7 @@ void CWndSecretRoomGuildMember::OnDraw( C2DRender* p2DRender )
 			dwMyState = 2;
 		else
 			dwMyState = 8;
-		
+
 		pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( 105, nIconTopPos ), 7 + ( dwMyState - 2 ), &pVertices, 0xffffffff );
 
 		// Draw Job Icon
@@ -1692,8 +1692,8 @@ void CWndSecretRoomGuildMember::OnDraw( C2DRender* p2DRender )
 			dwColor = 0xffffffff;
 		else
 			dwColor = 0xffff6464;
-			
-		if( prj.m_aJob[ pPlayerData->data.nJob ].dwJobType == JTYPE_PRO )			
+
+		if( prj.m_aJob[ pPlayerData->data.nJob ].dwJobType == JTYPE_PRO )
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( 32, nIconTopPos ),  ( 19 + pPlayerData->data.nJob - 6 ), &pVertices, dwColor );
 		else if( prj.m_aJob[ pPlayerData->data.nJob ].dwJobType == JTYPE_MASTER )
 		{
@@ -1729,11 +1729,11 @@ void CWndSecretRoomGuildMember::OnDraw( C2DRender* p2DRender )
 		CString strFormat;
 		strFormat.Format("Lv.%d", pPlayerData->data.nLevel);
 
-		if(!bOff) 
+		if(!bOff)
 			p2DRender->TextOut( 60, nIconTopPos+4, strFormat, 0xff000000 );
 		else
 			p2DRender->TextOut( 60, nIconTopPos+4, strFormat, 0xff878787 );
-	
+
 		//Member - Gauge Draw
 		if(!bOff)
 		{
@@ -1741,7 +1741,7 @@ void CWndSecretRoomGuildMember::OnDraw( C2DRender* p2DRender )
 			rect.TopLeft().x += 2;
 			rect.BottomRight().x -= 2;
 			int nWidth	= pMover ? pMover->GetHitPointPercent( rect.Width() ) : 0;
-			CRect rectTemp = rect; 
+			CRect rectTemp = rect;
 			rectTemp.right = rectTemp.left + nWidth;
 			if( rect.right < rectTemp.right )
 				rectTemp.right = rect.right;
@@ -1758,8 +1758,8 @@ void CWndSecretRoomGuildMember::OnDraw( C2DRender* p2DRender )
 	}
 }
 
-void CWndSecretRoomGuildMember::OnInitialUpdate() 
-{ 
+void CWndSecretRoomGuildMember::OnInitialUpdate()
+{
 	CWndNeuz::OnInitialUpdate();
 
 	if( m_pVBHPGauge == NULL )
@@ -1806,7 +1806,7 @@ void CWndSecretRoomGuildMember::OnInitialUpdate()
 			Move( point );
 		}
 	}
-} 
+}
 
 void CWndSecretRoomGuildMember::OnLButtonUp( UINT nFlags, CPoint point )
 {
@@ -1821,15 +1821,15 @@ void CWndSecretRoomGuildMember::OnLButtonUp( UINT nFlags, CPoint point )
 				return;
 
 			g_WndMng.m_pWndSecretRoomGuildMemMng->SetSelect(this);
-			
+
 			((CWndWorld*)g_WndMng.m_pWndWorld)->m_pSelectRenderObj = NULL;
 			CGuildMember* pMember = g_pPlayer->GetGuild()->GetMember(m_uGuildMemberId);
 			if(pMember)
 			{
 				CMover* pMover = pMember->GetMover();
-				if( g_pPlayer != pMover ) 
+				if( g_pPlayer != pMover )
 				{
-					if( IsValidObj( pMover ) ) 
+					if( IsValidObj( pMover ) )
 					{
 						g_WorldMng()->SetObjFocus( pMover );
 						CWndWorld* pWndWorld = g_WndMng.m_pWndWorld;
@@ -1846,12 +1846,12 @@ void CWndSecretRoomGuildMember::OnLButtonUp( UINT nFlags, CPoint point )
 		Destroy();
 }
 
-BOOL CWndSecretRoomGuildMember::Initialize( CWndBase* pWndParent, DWORD ) 
-{ 
+BOOL CWndSecretRoomGuildMember::Initialize( CWndBase* pWndParent, DWORD )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SECRETROOM_GUILDMEMBER, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndSecretRoomGuildMember::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndSecretRoomGuildMember::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if(nID == 10000)
 	{
@@ -1862,7 +1862,7 @@ BOOL CWndSecretRoomGuildMember::OnChildNotify( UINT message, UINT nID, LRESULT* 
 		}
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 */
 
@@ -1875,7 +1875,7 @@ bool prMemberLevelDesc(u_long player1, u_long player2)
 
 	CGuildMember* pMember1 = g_pPlayer->GetGuild()->GetMember(player1);
 	CGuildMember* pMember2 = g_pPlayer->GetGuild()->GetMember(player2);
-	
+
 	if(pMember1 && pMember2)
 	{
 		PlayerData* pPlayerData1 = CPlayerDataCenter::GetInstance()->GetPlayerData(pMember1->m_idPlayer);
@@ -1896,8 +1896,8 @@ bool prMemberLevelDesc(u_long player1, u_long player2)
 	return rtn_val;
 }
 
-CWndSecretRoomQuick::CWndSecretRoomQuick() 
-{ 
+CWndSecretRoomQuick::CWndSecretRoomQuick()
+{
 	m_pVBGauge = NULL;
 	m_MemberCount = 0;
 	m_nWndHeight= 0;
@@ -1918,12 +1918,12 @@ CWndSecretRoomQuick::CWndSecretRoomQuick()
 	m_StaticID[8] = WIDC_STATIC_MEM9;
 	m_StaticID[9] = WIDC_STATIC_MEM10;
 	m_StaticID[10] = WIDC_STATIC_MEM11;
-} 
+}
 
-CWndSecretRoomQuick::~CWndSecretRoomQuick() 
-{ 
+CWndSecretRoomQuick::~CWndSecretRoomQuick()
+{
 	DeleteDeviceObjects();
-} 
+}
 
 HRESULT CWndSecretRoomQuick::RestoreDeviceObjects()
 {
@@ -1935,7 +1935,7 @@ HRESULT CWndSecretRoomQuick::RestoreDeviceObjects()
 HRESULT CWndSecretRoomQuick::InvalidateDeviceObjects()
 {
 	CWndBase::InvalidateDeviceObjects();
-    SAFE_RELEASE( m_pVBGauge );
+	SAFE_RELEASE( m_pVBGauge );
 	return S_OK;
 }
 HRESULT CWndSecretRoomQuick::DeleteDeviceObjects()
@@ -1950,8 +1950,8 @@ void CWndSecretRoomQuick::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 	CWndNeuz::SerializeRegInfo( ar, dwVersion );
 }
 
-void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
+{
 	// Output party info
 	if(m_MemberCount <= 0 || m_MemberCount != m_vecGuildMemberId.size() || g_pPlayer->GetGuild() == NULL)
 		return;
@@ -1974,7 +1974,7 @@ void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
 
 		CRect rect = lpWndCtrl->rect;
 		u_long uPlayerid = m_vecGuildMemberId[i];
-		
+
 		CGuildMember* pMember = g_pPlayer->GetGuild()->GetMember(uPlayerid);
 		if(pMember)
 		{
@@ -1990,7 +1990,7 @@ void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
 				return;
 
 			CString strMember;
-			
+
 			if(m_bMini && pFocusObjMember)
 				pObjMember = pFocusObjMember;
 
@@ -2002,9 +2002,9 @@ void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
 
 			if( IsValidObj(pObjMember) )
 			{
-				if( pObjMember->GetHitPoint() == 0 ) 
+				if( pObjMember->GetHitPoint() == 0 )
 					dwColor = 0xffff0000; // Dead one
-				else if( ((FLOAT)pObjMember->GetHitPoint()) / ((FLOAT)pObjMember->GetMaxHitPoint()) <.1f ) 
+				else if( ((FLOAT)pObjMember->GetHitPoint()) / ((FLOAT)pObjMember->GetMaxHitPoint()) <.1f )
 					dwColor = 0xffffff00; // One with HP at or below 10%
 
 				if(i==0) //GuildMaster Color Set
@@ -2015,7 +2015,7 @@ void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
 						strMember.Format( prj.GetText( TID_GAME_QUICK_MARK_MASTER ), pObjMember->GetLevel(), pObjMember->GetName() );
 					else if(pObjMember->IsHero())
 						strMember.Format( prj.GetText( TID_GAME_QUICK_MARK_HERO ), pObjMember->GetLevel(), pObjMember->GetName() );
-					else 
+					else
 						strMember.Format( "%d. %s", pObjMember->GetLevel(), pObjMember->GetName() );
 				}
 				else
@@ -2024,7 +2024,7 @@ void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
 						strMember.Format( prj.GetText( TID_GAME_QUICK_MARK_MASTER ), pObjMember->GetLevel(), pObjMember->GetName() );
 					else if(pObjMember->IsHero())
 						strMember.Format( prj.GetText( TID_GAME_QUICK_MARK_HERO ), pObjMember->GetLevel(), pObjMember->GetName() );
-					else 
+					else
 						strMember.Format( "%d. %s", pObjMember->GetLevel(), pObjMember->GetName() );
 				}
 			}
@@ -2042,7 +2042,7 @@ void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
 					strTemp2.Format( "%d%s", nLevel, prj.GetText( TID_GAME_TOOLTIP_MARK_MASTER ) );
 				else if( MAX_MASTER <= nJob )
 					strTemp2.Format( "%d%s", nLevel, prj.GetText( TID_GAME_TOOLTIP_MARK_HERO ) );
-				else 
+				else
 					strTemp2.Format( "%d", nLevel );
 
 				if(i==0) //GuildMaster Set must be bold...
@@ -2052,7 +2052,7 @@ void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
 			}
 			//Member - Level, Name Draw
 			//Long names become ...
-			if( strMember.GetLength() > 13 ) 
+			if( strMember.GetLength() > 13 )
 			{
 				int	nReduceCount = 0;
 
@@ -2075,7 +2075,7 @@ void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
 			rect.TopLeft().x += 2;
 			rect.BottomRight().x -= 2;
 			int nWidth	= pObjMember ? pObjMember->GetHitPointPercent( rect.Width() ) : 0;
-			CRect rectTemp = rect; 
+			CRect rectTemp = rect;
 			rectTemp.right = rectTemp.left + nWidth;
 			if( rect.right < rectTemp.right )
 				rectTemp.right = rect.right;
@@ -2083,51 +2083,51 @@ void CWndSecretRoomQuick::OnDraw( C2DRender* p2DRender )
 			m_pTheme->RenderGauge( p2DRender, &rectTemp, 0x64ff0000, m_pVBGauge, &m_texGauFillNormal );
 		}
 	}
-} 
+}
 
-void CWndSecretRoomQuick::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndSecretRoomQuick::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	for(int i=0; i<MAX_SECRETROOM_MEMBER; i++)
 		m_pWndMemberStatic[i] = (CWndStatic*)GetDlgItem( m_StaticID[i] );
 
 	m_texGauEmptyNormal.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "GauEmptySmall.bmp" ), 0xffff00ff, TRUE );
 	m_texGauFillNormal.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauFillSmall.bmp" ), 0xffff00ff, TRUE );
-	
+
 	SetActiveMember(m_MemberCount);
 	SortMemberList();
-	
+
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 112 + 48 );
 	Move( point );
-} 
+}
 
 // Calling this function the first time opens the window.
-BOOL CWndSecretRoomQuick::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSecretRoomQuick::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SECRETROOM_QUICK, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndSecretRoomQuick::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+void CWndSecretRoomQuick::OnLButtonUp( UINT nFlags, CPoint point )
+{
 	CRect rect;
 	LPWNDCTRL lpWndCtrl;
 
 	CWndTaskBar* pTaskBar = g_WndMng.m_pWndTaskBar;
 	if(((CWndWorld*)g_WndMng.m_pWndWorld)->m_bAutoAttack || pTaskBar->m_nExecute != 0)
 		return;
-	
-	for(int i=0; i<m_MemberCount; i++) 
+
+	for(int i=0; i<m_MemberCount; i++)
 	{
 		lpWndCtrl = GetWndCtrl( m_StaticID[i] );
 		rect = lpWndCtrl->rect;
 		if( rect.PtInRect( point ) )
 		{
 			((CWndWorld*)g_WndMng.m_pWndWorld)->m_pSelectRenderObj = NULL;
-			
+
 			CGuildMember* pMember = NULL;
 			if(g_pPlayer->GetGuild())
 				pMember = g_pPlayer->GetGuild()->GetMember(m_vecGuildMemberId[i]);
@@ -2135,9 +2135,9 @@ void CWndSecretRoomQuick::OnLButtonUp( UINT nFlags, CPoint point )
 			if(pMember)
 			{
 				CMover* pMover = pMember->GetMover();
-				if( g_pPlayer != pMover ) 
+				if( g_pPlayer != pMover )
 				{
-					if( IsValidObj( pMover ) ) 
+					if( IsValidObj( pMover ) )
 					{
 						g_WorldMng()->SetObjFocus( pMover );
 						CWndWorld* pWndWorld = g_WndMng.m_pWndWorld;
@@ -2157,9 +2157,9 @@ void CWndSecretRoomQuick::OnLButtonUp( UINT nFlags, CPoint point )
 			return;
 		}
 	}
-} 
+}
 
-BOOL CWndSecretRoomQuick::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndSecretRoomQuick::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if(nID == 10000)
 	{
@@ -2170,7 +2170,7 @@ BOOL CWndSecretRoomQuick::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 				m_bMini = FALSE;
 				return TRUE;
 			}
-			
+
 			CRect rect = GetWindowRect(TRUE);
 			if(m_nWndHeight != 0)
 			{
@@ -2208,14 +2208,14 @@ BOOL CWndSecretRoomQuick::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 		}
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 void CWndSecretRoomQuick::SetActiveMember(int MemberNum)
 {
 	int i, height;
 	CRect rect;
-	
+
 	rect = GetWindowRect(TRUE);
 	height = 40;
 

@@ -15,4 +15,3 @@ FLOAT	s_fPartyExpRate	= 1.0f;
 BOOL	s_bTest			= FALSE;
 
 DWORD	s_dwEvent		= 0;
-

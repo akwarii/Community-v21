@@ -9,7 +9,7 @@
 //---------------------------------------------------------------------------------------------
 // Flyff color manager class
 //---------------------------------------------------------------------------------------------
-class CFLColorManager 
+class CFLColorManager
 {
 
 public:
@@ -19,7 +19,7 @@ public:
 
 	static	CFLColorManager*			GetInstance( void );
 
-	// Control	
+	// Control
 	PFLCOLOR_WNDBUTTON					GetWndButton( void )				{	return &m_stWndButton;					}
 
 	// Content

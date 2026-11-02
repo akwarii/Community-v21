@@ -6,15 +6,15 @@
   WndId : APP_FRIEND_CONFIRM - Confirm
 ****************************************************/
 
-CWndFriendConFirm::CWndFriendConFirm() 
+CWndFriendConFirm::CWndFriendConFirm()
 {
 	m_uLeader = m_uMember = 0;
 	m_nLeaderSex= 0;
 	m_szLeaderName[ 0 ] = '\0';
-} 
-CWndFriendConFirm::~CWndFriendConFirm() 
-{ 
-} 
+}
+CWndFriendConFirm::~CWndFriendConFirm()
+{
+}
 
 void CWndFriendConFirm::SetMember( u_long uLeader, u_long uMember, LONG nLeaderJob, BYTE nLeaderSex, char * szLeadName )
 {
@@ -24,19 +24,19 @@ void CWndFriendConFirm::SetMember( u_long uLeader, u_long uMember, LONG nLeaderJ
 	m_nLeaderJob = nLeaderJob;
 	FLStrcpy( m_szLeaderName, _countof( m_szLeaderName ), szLeadName );
 }
-void CWndFriendConFirm::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndFriendConFirm::OnDraw( C2DRender* p2DRender )
+{
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
 	CString strTemp;
 	strTemp.Format(_T( prj.GetText(TID_DIAG_0071) ),m_szLeaderName); // Change this to change the message
 	pWndText->SetString( strTemp );
-} 
-void CWndFriendConFirm::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndFriendConFirm::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 
 	// Moves the window to the center.
 	/*
@@ -50,79 +50,79 @@ void CWndFriendConFirm::OnInitialUpdate()
 	CRect rectWindow = GetWindowRect();
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
 	Move( point );
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndFriendConFirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndFriendConFirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_FRIEND_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Use when opening the window directly 
-BOOL CWndFriendConFirm::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Use when opening the window directly
+BOOL CWndFriendConFirm::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndFriendConFirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndFriendConFirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndFriendConFirm::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndFriendConFirm::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndFriendConFirm::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndFriendConFirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	if( nID == WIDC_YES ) 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndFriendConFirm::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndFriendConFirm::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndFriendConFirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	if( nID == WIDC_YES )
 	{
 		// Add accept handling here
 		g_DPlay.SendAddFriend( m_uLeader, m_nLeaderJob, m_nLeaderSex );
 		Destroy();	// Changed to manual destruction. -xuzhu- 09/16
 	}
-	else 
+	else
 	if( nID == WIDC_NO )
 	{
 		// Add reject handling here
 		g_DPlay.SendFriendCancel( m_uLeader, m_uMember );
 		Destroy();	// Changed to manual destruction. -xuzhu- 09/16
 	}
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 /****************************************************
   WndId : APP_ADDFRIEND - Add friend
   CtrlId : WIDC_STATIC1 - Enter the name to add
-  CtrlId : WIDC_EDIT1 - 
+  CtrlId : WIDC_EDIT1 -
   CtrlId : WIDC_STATIC2 - Name:
   CtrlId : WIDC_OK - OK
   CtrlId : WIDC_CANCEL - Cancel
 ****************************************************/
 
-CWndAddFriend::CWndAddFriend() 
-{ 
-} 
-CWndAddFriend::~CWndAddFriend() 
-{ 
-} 
-void CWndAddFriend::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndAddFriend::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndAddFriend::CWndAddFriend()
+{
+}
+CWndAddFriend::~CWndAddFriend()
+{
+}
+void CWndAddFriend::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndAddFriend::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	pWndEdit->SetFocus();
 
@@ -132,40 +132,40 @@ void CWndAddFriend::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndAddFriend::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndAddFriend::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_ADDFRIEND, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Use when opening the window directly 
-BOOL CWndAddFriend::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Use when opening the window directly
+BOOL CWndAddFriend::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndAddFriend::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndAddFriend::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndAddFriend::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndAddFriend::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndAddFriend::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndAddFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	if( nID == WIDC_OK ) 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndAddFriend::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndAddFriend::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndAddFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	if( nID == WIDC_OK )
 	{
 		LPCTSTR szAddName;
 		CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
@@ -185,13 +185,13 @@ BOOL CWndAddFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					str.Format( prj.GetText(TID_GAME_MSGINVATE), szAddName );
 					g_WndMng.PutString( str, NULL, prj.GetTextColor(TID_GAME_MSGINVATE) );
 				}
-				Destroy( );	
+				Destroy( );
 			}
 			else
 			{
 				pWndEdit->SetString("");
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0056) ) );
-			}			
+			}
 		}
 		else
 		{
@@ -200,12 +200,12 @@ BOOL CWndAddFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		// Add accept handling here
 	}
-	else 
+	else
 	if( nID == WIDC_CANCEL )
 	{
 		// Add reject handling here
 		Destroy( );
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

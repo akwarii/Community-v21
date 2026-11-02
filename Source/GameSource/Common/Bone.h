@@ -11,7 +11,7 @@ struct BONE
 {
 	BONE() : m_pParent( NULL ), m_nParentIdx( -1 )
 	{
-		m_szName[ 0 ]	= '\0';		
+		m_szName[ 0 ]	= '\0';
 		::memset( &m_mTM, 0, sizeof( m_mTM ) );
 		::memset( &m_mInverseTM, 0, sizeof( m_mInverseTM ) );
 		::memset( &m_mLocalTM, 0, sizeof( m_mLocalTM ) );
@@ -48,10 +48,10 @@ public:
 	int		m_nLHandIdx;		// Left hand index
 	int		m_nRArmIdx;			// Right forearm
 	int		m_nLArmIdx;			// Left forearm index.
-	D3DXVECTOR3	m_vEvent[MAX_MDL_EVENT];	
+	D3DXVECTOR3	m_vEvent[MAX_MDL_EVENT];
 //\tBONE\t*m_pEventParent[MAX_MDL_EVENT];\t// Parents of the event coordinates
 	int		m_nEventParentIdx[MAX_MDL_EVENT];	// Parent indices of the event coordinates.
-	
+
 private:
 	void Init( void );
 	void Destroy( void );
@@ -147,21 +147,21 @@ public:
 	int		m_nMaxEvent;
 	D3DXVECTOR3	m_vEvent[4];
 	D3DXVECTOR3		*m_pPath;			// path
-	
+
 	CMotion();
 	~CMotion();
 
 	void Init( void );
 	void Destroy( void );
 
-	MOTION_ATTR *GetMotionAttr( int nNumFrm ) { return m_pAttr + nNumFrm; }	
-	DWORD	GetAttr( int nNumFrm ) 
-	{ 
-		return m_pAttr[ nNumFrm ].m_dwAttr; 
+	MOTION_ATTR *GetMotionAttr( int nNumFrm ) { return m_pAttr + nNumFrm; }
+	DWORD	GetAttr( int nNumFrm )
+	{
+		return m_pAttr[ nNumFrm ].m_dwAttr;
 	}
 
-	DWORD	IsAttrHit( float fOldFrm, float fNumFrm ) 
-	{ 
+	DWORD	IsAttrHit( float fOldFrm, float fNumFrm )
+	{
 		MOTION_ATTR		*pAttr = &m_pAttr[ (int)fNumFrm ];
 		if( pAttr->m_dwAttr & MA_HIT )
 			if( fOldFrm < pAttr->m_fFrame && pAttr->m_fFrame <= fNumFrm )	// Was there a hit point between the previous frame and the current frame?
@@ -169,22 +169,22 @@ public:
 			return 0;
 	}
 	MOTION_ATTR *IsAttrSound( float fOldFrm, float fNumFrm )
-	{ 
+	{
 		MOTION_ATTR		*pAttr = &m_pAttr[ (int)fNumFrm ];
 		if( pAttr->m_dwAttr & MA_SOUND )
 			if( fOldFrm < pAttr->m_fFrame && pAttr->m_fFrame <= fNumFrm )	// Was there a hit point between the previous frame and the current frame?
 				return pAttr;
 			return NULL;
 	}
-	DWORD	IsAttrQuake( float fOldFrm, float fNumFrm ) 
-	{ 
+	DWORD	IsAttrQuake( float fOldFrm, float fNumFrm )
+	{
 		MOTION_ATTR		*pAttr = &m_pAttr[ (int)fNumFrm ];
 		if( pAttr->m_dwAttr & MA_QUAKE )
 			if( fOldFrm < pAttr->m_fFrame && pAttr->m_fFrame <= fNumFrm )	// Was there a hit point between the previous frame and the current frame?
 				return pAttr->m_dwAttr;
 			return 0;
 	}
-	void	SetAttr( float fNumFrm, DWORD dwAttr ) 
+	void	SetAttr( float fNumFrm, DWORD dwAttr )
 	{
 		m_pAttr[ (int)fNumFrm ].m_dwAttr |= dwAttr;
 		m_pAttr[ (int)fNumFrm ].m_fFrame = fNumFrm;
@@ -197,7 +197,7 @@ public:
 	void	ReadTM( CResFile *file, int nNumBone, int nNumFrame );
 
 	void	AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, float fFrameCurrent, int nNextFrame, int nFrameOld, BOOL bMotionTrans, float fBlendWeight );
-	
+
 };
 
 // read only motion database
@@ -206,7 +206,7 @@ class CMotionMng
 public:
 //sun: 12, // __LEAK_0827
 	std::map<std::string, CMotion*>	m_mapMotions;
-	
+
 	CMotionMng();
 	~CMotionMng();
 

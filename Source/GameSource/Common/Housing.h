@@ -25,7 +25,7 @@ struct HOUSINGINFO
 #ifdef __DBSERVER
 	HOUSINGINFO( DWORD dwII ) : dwItemId(dwII), tKeepTime(0), vPos(0.0f,0.0f,0.0f), bSetup(FALSE), fAngle(0.0f)
 	{
-		PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( dwItemId );   
+		PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( dwItemId );
 		if( pItemProp )
 		{
 			CTime time	= CTime::GetCurrentTime() + CTimeSpan( 0, 0, pItemProp->dwAbilityMin, 0 );
@@ -58,7 +58,7 @@ public:
 	void	GetHousingList( std::vector<HOUSINGINFO> & vHousingList );	// Copy the furniture list info and pass it on.
 	void	GetVisitAllow( std::vector<DWORD> & vVisitAllow );		// Pass the list of allowed visitors
 #endif // __CLIENT
-		
+
 	void Serialize( CAr & ar );
 	void SetFurnitureList( HOUSINGINFO& housingInfo, BOOL bAdd );
 	void SetupFurniture( HOUSINGINFO housingInfo );
@@ -73,7 +73,7 @@ public:
 	void AddAllFurnitureControl();				// Create all installed furniture controls.
 	void SetBuff( DWORD dwItemId, BOOL bSet );	// Set buffs when installing or removing furniture..
 	std::vector<DWORD> GetAllPaperingInfo();			// Wallpaper and flooring info..
-	
+
 	void Setting( BOOL bSetting ) { m_bSetting = bSetting; }
 	BOOL m_bSetting;			// Is something being set right now? (due to timing issues with TransServer..)
 #endif // __WORLDSERVER
@@ -123,10 +123,10 @@ public:
 	void SetVisitRoom( FLWSUser* pUser, DWORD dwPlayerId ); // Visit...
 	void GoOut( FLWSUser* pUser );		// Leave the room.
 #endif // __WORLDSERVER
-	
+
 	CHousing*	CreateHousing( DWORD dwPlayerId );	// Create housing info on connect (Trans does so on first connect)
 	CHousing*	GetHousing( DWORD dwPlayerId );	// Get the housing info of that ID
-	
+
 	void		SetFurnitureList( DWORD dwPlayerId, HOUSINGINFO& housingInfo, BOOL bAdd );	// Add and remove furniture list entries
 	void		SetupFurniture( DWORD dwPlayerId, HOUSINGINFO housingInfo );	// Install and remove furniture
 	void		SetVisitAllow( DWORD dwPlayerId, DWORD dwTargetId, BOOL bAllow );	// Add to allow list
@@ -160,7 +160,7 @@ private:
 	BOOL				m_bIsMyRoom;				// Is the room being visited my room?
 	int					m_nBlendFactor;
 	int					m_nNumTex;
-	
+
 public:
 	CObj*				m_pTargetObj;
 	CObj*				m_pWallObj;
@@ -191,7 +191,7 @@ public:
 
 struct HOUSING_ITEM;
 
-class CGuildDeployManager 
+class CGuildDeployManager
 {
 	// Guild house furniture editor
 public:
@@ -208,7 +208,7 @@ public:
 	void	Init();
 	void	Process();
 	BOOL	CheckCollision();
-	BOOL	ChangeWallTex(TCHAR* pTexName = NULL); 
+	BOOL	ChangeWallTex(TCHAR* pTexName = NULL);
 	BOOL	ChangeTileTex(TCHAR* pTexName = NULL);
 	BOOL	IsManagementPower( )						{ return m_bIsManagement; }	// Do I have furniture control permission?
 	void	SetManagementPower( BOOL bMng )				{ m_bIsManagement = bMng; }
@@ -219,7 +219,7 @@ public:
 	std::string GetNameHouseObj( );
 	std::string GetNameHouseWallTex( );
 	std::string GetNameHouseTileTex( );
-	
+
 protected:
 	HOUSING_ITEM* m_pItem;
 

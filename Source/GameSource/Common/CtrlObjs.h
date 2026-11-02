@@ -9,10 +9,10 @@ class CContDamageCtrl : public CCtrl
 {
 private:
 	DWORD	m_tmStart, m_tmUpdate;
-	
+
 	void Init( void );
 	void Destroy( void );
-	
+
 public:
 	SkillProp *m_pSkillProp;
 	AddSkillProp *m_pAddSkillProp;
@@ -24,16 +24,16 @@ public:
 
 	void	ApplyDamage( void );
 	void	Process();
-	
-	CContDamageCtrl() 
-	{ 
+
+	CContDamageCtrl()
+	{
 	#ifdef __WORLDSERVER
-		SetVirtual( TRUE ); 
+		SetVirtual( TRUE );
 	#endif
-		Init(); 
+		Init();
 	}
 	virtual ~CContDamageCtrl() { Destroy(); }
-	
+
 };
 
 #endif // Worldserver

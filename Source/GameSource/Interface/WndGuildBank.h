@@ -4,25 +4,25 @@
 #include "WndGold.h"
 #include "WndGuildMerit.h"
 
-class CWndGuildBank : public CWndNeuz 
-{ 
+class CWndGuildBank : public CWndNeuz
+{
 	CWndGuildMerit* m_pwndGuildMerit;		// Guild contribution.
-public: 
+public:
 	CWndItemCtrl m_wndItemCtrl;
 	CWndGold     m_wndGold;
 
 public:
-	CWndGuildBank(); 
-	~CWndGuildBank(); 
+	CWndGuildBank();
+	~CWndGuildBank();
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 };
 
 //sun: 11, added guild bank log window
@@ -32,7 +32,7 @@ public:
 	int m_nCurSelect;
 	int m_nFontHeight;
 	int m_nDrawCount;
-	
+
 	CWndScrollBar m_wndScrollBar;
 	std::vector < CString > m_vLogList;
 
@@ -58,7 +58,7 @@ public:
 	int m_nCurSelect;
 	int m_nFontHeight;
 	int m_nDrawCount;
-	
+
 	CWndScrollBar m_wndScrollBar;
 	std::vector < CString > m_vLogList;
 
@@ -84,7 +84,7 @@ public:
 	int m_nCurSelect;
 	int m_nFontHeight;
 	int m_nDrawCount;
-	
+
 	CWndScrollBar m_wndScrollBar;
 	std::vector < CString > m_vLogList;
 
@@ -110,7 +110,7 @@ public:
 	int m_nCurSelect;
 	int m_nFontHeight;
 	int m_nDrawCount;
-	
+
 	CWndScrollBar m_wndScrollBar;
 	std::vector < CString > m_vLogList;
 
@@ -130,23 +130,23 @@ public:
 	int GetDrawCount( void );
 };
 
-class CWndGuildBankLog : public CWndNeuz 
-{ 
-public: 
-	CWndGuildBankLog(); 
-	~CWndGuildBankLog(); 
+class CWndGuildBankLog : public CWndNeuz
+{
+public:
+	CWndGuildBankLog();
+	~CWndGuildBankLog();
 
 	CWndAddItemLog		m_wndAddItemLog;
 	CWndRemoveItemLog	m_wndRemoveItemLog;
 	CWndReceivePenyaLog	m_wndReceivePenyaLog;
 	CWndInvestPenyaLog	m_wndInvestPenyaLog;
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
 	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 
 	void UpdateScroll();

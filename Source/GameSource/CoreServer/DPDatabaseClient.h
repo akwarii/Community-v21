@@ -34,7 +34,7 @@ public:
 
 	void	OnAddVoteResult( CAr & ar );
 
-	void	SendAddVote( u_long idGuild, const char* szTitle, 
+	void	SendAddVote( u_long idGuild, const char* szTitle,
 		                 const char* szQuestion, char szSelections[4][MAX_BYTE_VOTESELECT] );
 	void	SendRemoveVote( u_long idVote );
 	void	SendCloseVote( u_long idVote );

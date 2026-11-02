@@ -36,7 +36,7 @@ void CWndRepairItemCtrl::OnInitialUpdate( void )
 {
 
 }
-	
+
 void CWndRepairItemCtrl::OnDraw( C2DRender* p2DRender )
 {
 	if( NULL == m_pdwIdRepair )
@@ -59,9 +59,9 @@ void CWndRepairItemCtrl::OnDraw( C2DRender* p2DRender )
 		{
 
 			FLItemElem* pItemElem;
-			
+
 			pItemElem	= pMover->m_Inventory.GetAtId( m_pdwIdRepair[i] );
-			
+
 			if( pItemElem )
 			{
 				pItemElem->GetTexture()->Render( p2DRender, CPoint( x * 32 + 6, y * 32 + 10 ) );
@@ -133,9 +133,9 @@ void CWndRepairItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 		return;
 
 	FLItemElem*	pItemElem;
-	
+
 	pItemElem	= g_pPlayer->m_Inventory.GetAtId( m_pdwIdRepair[nItem] );
-	
+
 	if( pItemElem )
 	{
 		m_pFocusItem	= pItemElem;

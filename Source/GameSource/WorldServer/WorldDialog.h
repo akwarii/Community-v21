@@ -6,7 +6,7 @@
 class CNpcDialogInfo : public NPCDIALOG_INFO
 {
 public:
-	int			m_nValue;														
+	int			m_nValue;
 	int			m_nSrcId;
 	int			m_nDstId;
 	int			m_nQuestId;
@@ -38,7 +38,7 @@ class CWorldDialog
 private:
 	CWorldDialog();
 public:
-	~CWorldDialog();					
+	~CWorldDialog();
 
 private:
 	HMODULE			m_hDLL;
@@ -53,7 +53,7 @@ private:
 
 
 public:
-	BOOL			Init();						
+	BOOL			Init();
 	int				Run( LPCTSTR szName, LPCTSTR szKey, NPCDIALOG_INFO* pInfo );
 	BOOL			Find( LPCTSTR szName, LPCTSTR szKey );
 	BOOL			Reload();

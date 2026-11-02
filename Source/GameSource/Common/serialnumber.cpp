@@ -29,9 +29,9 @@ public:
 		static int record_count = 0;
 		static int static_count = t - 315360000;
 		int unique_number = 0;
-		
-		
-		
+
+
+
 		if   (cur_sec != last_record_sec)
 		{
 			last_record_sec = t;
@@ -40,7 +40,7 @@ public:
 		}   else
 		{
 			  record_count++;
-			  if (record_count>=8)    
+			  if (record_count>=8)
 			 {
 					 unique_number = static_count++;
 			 }   else
@@ -48,7 +48,7 @@ public:
 				   unique_number = (cur_sec <<3) + record_count;
 			}
 		}
-		
+
 		return unique_number;
 	}
 

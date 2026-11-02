@@ -42,4 +42,3 @@ class FLUseEffectItem
 
 
 #endif // __FLUSEEFFECTITEM_H__
-

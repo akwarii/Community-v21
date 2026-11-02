@@ -24,7 +24,7 @@ double CTimer::GetTime()
 {
 #ifdef __GLOBAL_COUNT_0705
 	return (double)g_tmCurrent; //((double) largeTime.LowPart + (double) largeTime.HighPart * (double) 0xffffffffffffffff);
-#else // __GLOBAL_COUNT_0705 
+#else // __GLOBAL_COUNT_0705
 	return (double)timeGetTime(); //((double) largeTime.LowPart + (double) largeTime.HighPart * (double) 0xffffffffffffffff);
 #endif // __GLOBAL_COUNT_0705
 }
@@ -85,15 +85,15 @@ void CTimer::operator()( double fInterval )
 	Set( (float)fInterval );	while( !Over() );
 }
 
-#define HOUR_SUNRISE     6 
+#define HOUR_SUNRISE     6
 #define HOUR_SUNSET      18
 #define HOUR_MOONRISE    18
-#define HOUR_MOONSET     6 
+#define HOUR_MOONSET     6
 #define SETRISE_VARIABLE 2
 
 // Sunrise progress as a percentage. Near 100 means full, near 0 means just starting to appear
 
-int CGameTimer::GetSunPercent() 
+int CGameTimer::GetSunPercent()
 {
 	int nMin, nHour, nResult = 0;
 	if( m_nHour >= HOUR_SUNRISE && m_nHour < HOUR_SUNSET )
@@ -105,7 +105,7 @@ int CGameTimer::GetSunPercent()
 	else
 	if( m_nHour >= HOUR_SUNSET )
 	{
-		nHour = m_nHour - HOUR_SUNSET; 
+		nHour = m_nHour - HOUR_SUNSET;
 		nMin =  nHour * 60 + m_nMin;	// 60 * 2 : nMin = 100 : x
 		nResult = 100 - ( nMin * 100 / ( 60 * SETRISE_VARIABLE ) );
 	}
@@ -117,7 +117,7 @@ int CGameTimer::GetSunPercent()
 
 // Moon or star rising progress as a percentage. Near 100 means full, near 0 means just starting to appear
 
-int CGameTimer::GetMoonPercent() 
+int CGameTimer::GetMoonPercent()
 {
 	int nResult = 100 - GetSunPercent();
 	/*
@@ -131,7 +131,7 @@ int CGameTimer::GetMoonPercent()
 	else
 	if( m_nHour >= HOUR_MOONRISE  )
 	{
-		nHour = m_nHour - HOUR_MOONRISE; 
+		nHour = m_nHour - HOUR_MOONRISE;
 		nMin = nHour * 60 + m_nMin; // 60 * 2 : nMin = 100 : x
 		nResult = ( nMin * 100 / ( 60 * SETRISE_VARIABLE ) );
 	}
@@ -154,8 +154,8 @@ int CGameTimer::GetMoonPercent()
 //CGameTimer::CGameTimer()
 //CGameTimer::CGameTimer( double dCurrentime )
 //CGameTimer::~CGameTimer()
-//void CGameTimer::SetCurrentTime( double dCurrentime ) 
-//double CGameTimer::GetCurrentTime() 
+//void CGameTimer::SetCurrentTime( double dCurrentime )
+//double CGameTimer::GetCurrentTime()
 //void CGameTimer::SetCurrentTime( int nDay, int nHour )
 //
 //	//const int nSec = ( ( nDay * 24 ) + nHour ) * 60 * 60;
@@ -163,8 +163,8 @@ int CGameTimer::GetMoonPercent()
 //
 //void CGameTimer::Compute()
 //
-//	
-//	//m_nHour = 19;	
+//
+//	//m_nHour = 19;
 //
 //	//if( m_bFixed )
 //	//	return;
@@ -184,7 +184,7 @@ int CGameTimer::GetMoonPercent()
 //
 //	//m_nHour++; // 1 based
 //	//m_nDay++; // 1 based
-//	////m_nHour = 19;	
+//	////m_nHour = 19;
 //
 //void CGameTimer::SetTime( int nDay, int nHour, int nMin, int nSec )
 //--------------------------------------------------------------------  Old code --------------------------------------------------------------------//
@@ -218,8 +218,8 @@ CGameTimer::~CGameTimer()
 {
 }
 
-void CGameTimer::SetCurrentTime( double dCurrentime ) 
-{ 
+void CGameTimer::SetCurrentTime( double dCurrentime )
+{
 	//Game time setting
 	FLGameTimerCommon::FLGameTime tm;
 	GAME_TIMER().GameSecondToGameDateTime( tm, ( __int64 )( dCurrentime / 1000 ) );
@@ -231,8 +231,8 @@ void CGameTimer::SetCurrentTime( double dCurrentime )
 
 }
 
-double CGameTimer::GetCurrentTime() 
-{ 
+double CGameTimer::GetCurrentTime()
+{
 	FLGameTimerCommon::FLGameTime tm = GAME_TIMER().GetCurrentGameTime();
 	const long nSecond		= GAME_TIMER().ToGameSecond( tm );
 	return nSecond * 1000;
@@ -255,7 +255,7 @@ void CGameTimer::Compute()
 	m_nHour++; // 1 based
 	m_nDay++; // 1 based
 	//////////////////////////////////////////////////////////////////////////
-	
+
 
 
 	//FLGameTimerCommon::FLGameTime tm;
@@ -289,7 +289,7 @@ BOOL CSkipTimer::Over( void )
 
 	DWORD dwCurr = (DWORD)GetTime();
 
-	if( dwCurr > ( m_curTime + m_fInterval ) )	
+	if( dwCurr > ( m_curTime + m_fInterval ) )
 	{
 		m_curTime	+= m_fInterval;
 		return TRUE;
@@ -321,7 +321,7 @@ BOOL CSkipTimer::IsMaxSkip( void )
 	double time = GetTime();
 
 	time	= ( time - m_curTime ) / m_fInterval;
-	
+
 	if( m_bMaxSkip == 0 )
 	{
 		m_bMaxSkip = (int)( time / SKIPPING_PARAM );
@@ -370,7 +370,7 @@ CDate::CDate(int nYear,int nMonth,int nDay,int nHour,int nMinute,int nSecond,int
 	m_nDelay  = nDelay ;
 	m_delay.Set((float)m_nDelay);
 }
-CDate::~CDate() 
+CDate::~CDate()
 {
 }
 BOOL CDate::IsNight()
@@ -400,7 +400,7 @@ int CDate::ComputeShade(int nMax)
 	{
 		nResult = (((6 - m_nHour) * 60) + (60-m_nMinute)) / 16;
 	}
-	if(nResult == nMax) 
+	if(nResult == nMax)
 		nResult--;
 	return nResult;
 }
@@ -413,7 +413,7 @@ void CDate::GetTimeColor(LPTIMECOLOR pTimeColor)
 		nTime = (m_nHour - 18) * 60 + m_nMinute; // Get the minute unit (maximum 360 + 59 = 419)
 		// 419 : 0x0f = nTime = x
 		pTimeColor->m_nDarkAlpha = nTime * 0x0f / 359;
-		if(pTimeColor->m_nDarkAlpha > 0x0f) 
+		if(pTimeColor->m_nDarkAlpha > 0x0f)
 			pTimeColor->m_nDarkAlpha = 0x0f;
 		pTimeColor->m_nR = -3;
 		pTimeColor->m_nG = -3;
@@ -426,7 +426,7 @@ void CDate::GetTimeColor(LPTIMECOLOR pTimeColor)
 		nTime = (8 - m_nHour) * 60 - m_nMinute; // 420 - 1 = 419) (matches the time the night ends)
 		// 419 : 0x0f = nTime = x
 		pTimeColor->m_nDarkAlpha = nTime * 0x0f / 359;
-		if(pTimeColor->m_nDarkAlpha > 0x0f) 
+		if(pTimeColor->m_nDarkAlpha > 0x0f)
 			pTimeColor->m_nDarkAlpha = 0x0f;
 		pTimeColor->m_nR = 0;
 		pTimeColor->m_nG = 0;
@@ -466,7 +466,7 @@ void CDate::Process()
 			m_nMonth++;
 		}
 		if(m_nMonth > 12)
-		{ 
+		{
 			m_nMonth = 1;
 			m_nYear++;
 		}
@@ -523,7 +523,7 @@ BOOL	IsDrawTiming( void )
 {
 	if( s_bFrameSkip == FALSE )		return TRUE;		// If frame skip is off, always draw.
 	UpdateTime();
-	if( m_lTime >= 1000 )	
+	if( m_lTime >= 1000 )
 	{
 		m_lTime = 0;
 		return TRUE;
@@ -540,13 +540,3 @@ void	SetFST( void )
 
 	m_lTime -= (1000 / FRAME_PER_SEC);
 }
-
-
-
-
-
-
-
-
-
-

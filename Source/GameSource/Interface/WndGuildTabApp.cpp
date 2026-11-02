@@ -6,28 +6,28 @@
 extern	CGuildMng	g_GuildMng;
 
 /****************************************************
-  WndId : APP_GUILD_TABAPP 
+  WndId : APP_GUILD_TABAPP
 ****************************************************/
-CWndGuildTabApp::CWndGuildTabApp() 
-{ 
+CWndGuildTabApp::CWndGuildTabApp()
+{
 	for( int i=0; i<MAX_GM_LEVEL; i++ )
 		m_adwPower[i] = 0xffffffff;
 
 	m_pWndGuildPayConfirm = NULL;
-} 
-CWndGuildTabApp::~CWndGuildTabApp() 
-{ 
+}
+CWndGuildTabApp::~CWndGuildTabApp()
+{
 	SAFE_DELETE(m_pWndGuildPayConfirm);
-} 
-void CWndGuildTabApp::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+void CWndGuildTabApp::OnDraw( C2DRender* p2DRender )
+{
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-		
+
 	TEXTUREVERTEX2* pVertex = new TEXTUREVERTEX2[ 6 * MAX_GM_LEVEL ];
 	TEXTUREVERTEX2* pVertices = pVertex;
-	
+
 	LPWNDCTRL pCustom = NULL;
-	
+
 	pCustom = GetWndCtrl( WIDC_CUSTOM1 );
 	pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, pCustom->rect.TopLeft(), 43 + 0 + ( 6 * 1 ), &pVertices, 0xffffffff );
 	pCustom = GetWndCtrl( WIDC_CUSTOM2 );
@@ -38,14 +38,14 @@ void CWndGuildTabApp::OnDraw( C2DRender* p2DRender )
 	pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, pCustom->rect.TopLeft(), 43 + 3 + ( 6 * 1 ), &pVertices, 0xffffffff );
 	pCustom = GetWndCtrl( WIDC_CUSTOM5 );
 	pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, pCustom->rect.TopLeft(), 43 + 4 + ( 6 * 1 ), &pVertices, 0xffffffff );
-	
+
 	pWndWorld->m_texMsgIcon.Render( m_pApp->m_pd3dDevice, pVertex, ( (int) pVertices - (int) pVertex ) / sizeof( TEXTUREVERTEX2 ) );
 
 	SAFE_DELETE_ARRAY( pVertex );
-} 
-void CWndGuildTabApp::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndGuildTabApp::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
 	UpdateData();
@@ -56,41 +56,41 @@ void CWndGuildTabApp::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
-BOOL CWndGuildTabApp::Initialize( CWndBase* pWndParent, DWORD ) 
-{ 
+}
+BOOL CWndGuildTabApp::Initialize( CWndBase* pWndParent, DWORD )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_TABAPPELLATION, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndGuildTabApp::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndGuildTabApp::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndGuildTabApp::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndGuildTabApp::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndGuildTabApp::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndGuildTabApp::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndGuildTabApp::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndGuildTabApp::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndGuildTabApp::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	CGuild* pGuild = g_pPlayer->GetGuild();
-	
+
 	if( pGuild == NULL )
 		return FALSE;
-	
+
 	CGuildMember* pGuildMember = pGuild->GetMember(g_pPlayer->m_idPlayer);
-	
+
 	if( pGuildMember == NULL )
 		return FALSE;
-	
+
 	if(	pGuildMember->m_nMemberLv != GUD_MASTER )
 		return FALSE;
-	
+
 	/*
 	// Master
 	if( nID == WIDC_CHECK1 )
@@ -119,7 +119,7 @@ BOOL CWndGuildTabApp::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		pWndCheck->GetCheck() ? m_adwPower[GUD_MASTER] |= PF_ITEM : m_adwPower[GUD_MASTER] &= (~PF_ITEM);
 	}
 	*/
-	
+
 	//Kingpin
 	if( nID == WIDC_CHECK2 )
 	{
@@ -146,7 +146,7 @@ BOOL CWndGuildTabApp::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		CWndButton* pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK22);
 		pWndCheck->GetCheck() ? m_adwPower[GUD_KINGPIN] |= PF_ITEM : m_adwPower[GUD_KINGPIN] &= (~PF_ITEM);
 	}
-	
+
 	//GA_LEADER
 	if( nID == WIDC_CHECK3 )
 	{
@@ -173,7 +173,7 @@ BOOL CWndGuildTabApp::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		CWndButton* pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK23);
 		pWndCheck->GetCheck() ? m_adwPower[GUD_CAPTAIN] |= PF_ITEM : m_adwPower[GUD_CAPTAIN] &= (~PF_ITEM);
 	}
-	
+
 	//GA_SUPPORTER
 	if( nID == WIDC_CHECK4 )
 	{
@@ -201,7 +201,7 @@ BOOL CWndGuildTabApp::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		pWndCheck->GetCheck() ? m_adwPower[GUD_SUPPORTER] |= PF_ITEM : m_adwPower[GUD_SUPPORTER] &= (~PF_ITEM);
 	}
 
-	
+
 	//GA_ROOKIE
 	if( nID == WIDC_CHECK5 )
 	{
@@ -269,9 +269,9 @@ BOOL CWndGuildTabApp::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		g_DPlay.SendGuildAuthority( pGuild->GetGuildId(), m_adwPower );
 	}
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 void CWndGuildTabApp::SetPenya( void )
@@ -325,8 +325,8 @@ void CWndGuildTabApp::SetData(DWORD dwPower[])
 		pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK21);
 		pWndCheck->SetCheck(1);
 	}
-	
-	
+
+
 	// GUD_KINGPIN
 	if( m_adwPower[GUD_KINGPIN] & PF_MEMBERLEVEL )
 	{
@@ -357,7 +357,7 @@ void CWndGuildTabApp::SetData(DWORD dwPower[])
 		pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK22);
 		pWndCheck->SetCheck(1);
 	}
-	
+
 
 	// GUD_CAPTAIN
 	if( m_adwPower[GUD_CAPTAIN] & PF_MEMBERLEVEL )
@@ -457,53 +457,53 @@ void CWndGuildTabApp::SetData(DWORD dwPower[])
 /****************************************************
   WndId : APP_GUILD_PAYCONFIRM
 ****************************************************/
-CWndGuildPayConfirm::CWndGuildPayConfirm() 
-{ 
+CWndGuildPayConfirm::CWndGuildPayConfirm()
+{
 	m_dwAppellation = -1;
-} 
-CWndGuildPayConfirm::~CWndGuildPayConfirm() 
-{ 
-} 
-void CWndGuildPayConfirm::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndGuildPayConfirm::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+CWndGuildPayConfirm::~CWndGuildPayConfirm()
+{
+}
+void CWndGuildPayConfirm::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndGuildPayConfirm::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndGuildPayConfirm::Initialize( CWndBase* pWndParent ) 
-{ 
+BOOL CWndGuildPayConfirm::Initialize( CWndBase* pWndParent )
+{
 	LPWNDAPPLET lpWndApplet = m_resMng.GetAt ( APP_GUILD_PAYCONFIRM );
 	CRect rect = CRect( 0, 0, lpWndApplet->size.cx, lpWndApplet->size.cy );
 
-	return CWndNeuz::Create( /*WBS_THICKFRAME |*/ WBS_MOVE | WBS_SOUND | WBS_CAPTION | WBS_MODAL, rect, pWndParent, APP_GUILD_PAYCONFIRM ); 
-} 
+	return CWndNeuz::Create( /*WBS_THICKFRAME |*/ WBS_MOVE | WBS_SOUND | WBS_CAPTION | WBS_MODAL, rect, pWndParent, APP_GUILD_PAYCONFIRM );
+}
 
-BOOL CWndGuildPayConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndGuildPayConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndGuildPayConfirm::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndGuildPayConfirm::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndGuildPayConfirm::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndGuildPayConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndGuildPayConfirm::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndGuildPayConfirm::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndGuildPayConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_YES )
 	{
 		CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
@@ -515,18 +515,18 @@ BOOL CWndGuildPayConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 		{
 			if( isdigit2( strcost.GetAt(i) ) == FALSE )
 			{
-				bisdigit = FALSE;	
+				bisdigit = FALSE;
 				break;
 			}
 		}
 
-		
+
 		if( bisdigit )
-		{ 
+		{
 			DWORD dwSendPenya = atoi( pWndEdit->GetString() );
 
 			if( 0 <= dwSendPenya && dwSendPenya <= 999999 )
-			{	
+			{
 				CGuild * pGuild = g_pPlayer->GetGuild();
 
 				if( pGuild )
@@ -554,8 +554,8 @@ BOOL CWndGuildPayConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 		Destroy();
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndGuildTabApp::EnableButton(BOOL bEnable)
 {
@@ -592,7 +592,7 @@ void CWndGuildTabApp::EnableButton(BOOL bEnable)
 	pWndCheck->EnableWindow(bEnable);
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK23);
 	pWndCheck->EnableWindow(bEnable);
-	
+
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK4);
 	if(pWndCheck) pWndCheck->EnableWindow(bEnable);
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK9);
@@ -614,7 +614,7 @@ void CWndGuildTabApp::EnableButton(BOOL bEnable)
 	pWndCheck->EnableWindow(bEnable);
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK25);
 	pWndCheck->EnableWindow(bEnable);
-	
+
 	// Button part
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 	pWndCheck->EnableWindow(bEnable);
@@ -628,7 +628,7 @@ void CWndGuildTabApp::EnableButton(BOOL bEnable)
 	pWndCheck->EnableWindow(bEnable);
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_OK);
 	pWndCheck->EnableWindow(bEnable);
-	
+
 }
 
 
@@ -639,26 +639,26 @@ void CWndGuildTabApp::UpdateData()
 	m_pWndPenya[GUD_CAPTAIN] = (CWndStatic*)GetDlgItem( WIDC_GUILD_PAY_CAPTAIN );
 	m_pWndPenya[GUD_SUPPORTER] = (CWndStatic*)GetDlgItem( WIDC_GUILD_PAY_SUPPORTER );
 	m_pWndPenya[GUD_ROOKIE] = (CWndStatic*)GetDlgItem( WIDC_GUILD_PAY_ROOKIE );
-	
+
 	CGuild* pGuild = g_pPlayer->GetGuild();
-	
+
 	if( pGuild  )
 	{
 		CString str;
 		CWndStatic* pStatic;
-		
+
 		pStatic = (CWndStatic*)GetDlgItem( WIDC_GUILD_NUM_MASTER );
 		str.Format( "%.2d/%.2d", pGuild->GetMemberLvSize(GUD_MASTER), pGuild->GetMaxMemberLvSize( GUD_MASTER ) );
 		pStatic->SetTitle( str );
-		
+
 		pStatic = (CWndStatic*)GetDlgItem( WIDC_GUILD_NUM_KINGPIN );
 		str.Format( "%.2d/%.2d", pGuild->GetMemberLvSize(GUD_KINGPIN), pGuild->GetMaxMemberLvSize( GUD_KINGPIN ) );
 		pStatic->SetTitle( str );
-		
+
 		pStatic = (CWndStatic*)GetDlgItem( WIDC_GUILD_NUM_CAPTAIN  );
 		str.Format( "%.2d/%.2d", pGuild->GetMemberLvSize(GUD_CAPTAIN), pGuild->GetMaxMemberLvSize( GUD_CAPTAIN ) );
 		pStatic->SetTitle( str );
-		
+
 		pStatic = (CWndStatic*)GetDlgItem( WIDC_GUILD_NUM_SUPPORTER );
 		str.Format( "%.2d/%.2d", pGuild->GetMemberLvSize(GUD_SUPPORTER), pGuild->GetMaxMemberLvSize( GUD_SUPPORTER ) );
 		pStatic->SetTitle( str );
@@ -666,10 +666,10 @@ void CWndGuildTabApp::UpdateData()
 		pStatic = (CWndStatic*)GetDlgItem( WIDC_GUILD_NUM_ROOKIE );
 		str.Format( "%.2d/%.2d", pGuild->GetMemberLvSize(GUD_ROOKIE), pGuild->GetMaxMemberSize() );
 		pStatic->SetTitle( str );
-		
+
 		SetData( pGuild->m_adwPower );
 		SetPenya();
-		
+
 		if(	pGuild->IsMaster( g_pPlayer->m_idPlayer ) )
 			EnableButton( TRUE );
 		else
@@ -681,13 +681,13 @@ void CWndGuildTabApp::UpdateData()
 		SetData( adwPower );
 
 		EnableButton( FALSE );
-		
+
 		for( int i = 0 ; i < MAX_GM_LEVEL ; ++i )
 		{
 			m_pWndPenya[i]->SetTitle( "0" );
 		}
 	}
-	
+
 	// The master's buttons cannot be pressed
 	CWndButton* pWndCheck = NULL;
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK1);
@@ -699,5 +699,5 @@ void CWndGuildTabApp::UpdateData()
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK16);
 	pWndCheck->EnableWindow(FALSE);
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK21);
-	pWndCheck->EnableWindow(FALSE);	
+	pWndCheck->EnableWindow(FALSE);
 }

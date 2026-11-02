@@ -33,7 +33,7 @@ void CWndEditChat::OnSetFocus(CWndBase* pOldWnd)
 {
 	if( m_string.IsEmpty() )
 	{
-		CWndChat* pWndChat = (CWndChat*) m_pParentWnd;	
+		CWndChat* pWndChat = (CWndChat*) m_pParentWnd;
 
 		if( pWndChat->m_pWndCommand == NULL )
 		{
@@ -84,7 +84,7 @@ void CWndEditChat::OnKillFocus(CWndBase* pNewWnd)
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 //
-// Chat window 
+// Chat window
 //
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -118,7 +118,7 @@ void CWndMacroChat::OnLButtonDown(UINT nFlags, CPoint point)
 		strFormat = pWndEdit->m_string;
 
 		pWndEdit->m_string.GetTextFormat(strFormat);
-		
+
 		if( pWndEdit->m_string.GetLength() >= MAX_SHORTCUT_STRING-1 )
 		{
 			memcpy( m_GlobalShortcut.m_szString, strFormat, MAX_SHORTCUT_STRING-1 );
@@ -151,15 +151,15 @@ BOOL CWndTextChat::IsPickupSpace( CPoint point )
 int CWndChat::m_nChatChannel = CHATSTY_GENERAL;
 
 #ifdef __IMPROVE_MAP_SYSTEM
-CWndChat::CWndChat( void ) : 
-m_bHyperlinked( FALSE ), 
-m_eHyperlinkMode( HL_None ), 
-m_dwHyperlinkTextStyle( ESSTY_UNDERLINE ), 
-m_nHyperlinkTextStartPosition( -1 ), 
-m_nHyperlinkTextLeftPosition( -1 ), 
-m_nHyperlinkTextRightPosition( -1 ), 
-m_strHyperlinkMarkTitle( _T( "" ) ), 
-m_fHyperlinkMarkPositionX( -1.0F ), 
+CWndChat::CWndChat( void ) :
+m_bHyperlinked( FALSE ),
+m_eHyperlinkMode( HL_None ),
+m_dwHyperlinkTextStyle( ESSTY_UNDERLINE ),
+m_nHyperlinkTextStartPosition( -1 ),
+m_nHyperlinkTextLeftPosition( -1 ),
+m_nHyperlinkTextRightPosition( -1 ),
+m_strHyperlinkMarkTitle( _T( "" ) ),
+m_fHyperlinkMarkPositionX( -1.0F ),
 m_fHyperlinkMarkPositionY( -1.0F ),
 m_nSelectedLineForHLITEM( 0 )
 #else // __IMPROVE_MAP_SYSTEM
@@ -215,7 +215,7 @@ void CWndChat::OnDraw(C2DRender* p2DRender)
 		if(g_eLocal.GetState( EVE_PK ))
 			g_WndMng.PutString( prj.GetText(TID_SYS_ALERTGGRADE_PK), NULL, 0xffffff00, CHATSTY_HELP );
 		else
-			g_WndMng.PutString( prj.GetText(TID_SYS_ALERTGGRADE_NONPK), NULL, 0xffffff00, CHATSTY_HELP );		
+			g_WndMng.PutString( prj.GetText(TID_SYS_ALERTGGRADE_NONPK), NULL, 0xffffff00, CHATSTY_HELP );
 	}
 
 	CWndButton* pWndRadio4 = (CWndButton*)GetDlgItem( WIDC_RADIO4 ); // party
@@ -240,12 +240,12 @@ void CWndChat::OnDraw(C2DRender* p2DRender)
 
 		if( wText )
 		{
-			CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 ); 
+			CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 
 			if( pWndStatic )
 			{
-				WideCharToMultiByteEx(g_imeMgr.m_codePage, 0, wText, wcslen(wText), text, 12, NULL, NULL);		
-				
+				WideCharToMultiByteEx(g_imeMgr.m_codePage, 0, wText, wcslen(wText), text, 12, NULL, NULL);
+
 				pWndStatic->m_dwColor = D3DCOLOR_ARGB( 255, 50, 50, 220 );
 
 				if( PRIMARYLANGID(g_imeMgr.m_hkl)==LANG_KOREAN )
@@ -258,34 +258,34 @@ void CWndChat::OnDraw(C2DRender* p2DRender)
 				else
 				if( PRIMARYLANGID(g_imeMgr.m_hkl)==LANG_CHINESE )
 				{
-					static wchar_t wTextCh[3][3] = 
-					{ 
-						L"\x6CE8", 
-						L"\x65B0", 
-						L"\x5176", 
+					static wchar_t wTextCh[3][3] =
+					{
+						L"\x6CE8",
+						L"\x65B0",
+						L"\x5176",
 					};
-					
+
 					if( g_imeMgr.IsNewPhonetic() )
 					{
 						if( g_imeMgr.GetImeState() == 2 )
 							FLStrcpy( text, _countof( text ), "En" );
 						else
-							WideCharToMultiByteEx(g_imeMgr.m_codePage, 0, wTextCh[1], wcslen(wTextCh[1]), text, 12, NULL, NULL);		
+							WideCharToMultiByteEx(g_imeMgr.m_codePage, 0, wTextCh[1], wcslen(wTextCh[1]), text, 12, NULL, NULL);
 					}
 					else
 					if( g_imeMgr.IsPhonetic() )
 					{
 						if( g_imeMgr.GetImeState() == 0 )
 							FLStrcpy( text, _countof( text ), "En" );
-						else	
-							WideCharToMultiByteEx(g_imeMgr.m_codePage, 0, wTextCh[0], wcslen(wTextCh[0]), text, 12, NULL, NULL);		
+						else
+							WideCharToMultiByteEx(g_imeMgr.m_codePage, 0, wTextCh[0], wcslen(wTextCh[0]), text, 12, NULL, NULL);
 					}
 					else
 					{
 						if( g_imeMgr.GetImeState() == 0 )
 							FLStrcpy( text, _countof( text ), "En" );
-						else	
-							WideCharToMultiByteEx(g_imeMgr.m_codePage, 0, wTextCh[2], wcslen(wTextCh[2]), text, 12, NULL, NULL);		
+						else
+							WideCharToMultiByteEx(g_imeMgr.m_codePage, 0, wTextCh[2], wcslen(wTextCh[2]), text, 12, NULL, NULL);
 					}
 				}
 				pWndStatic->SetTitle( text );
@@ -306,12 +306,12 @@ void CWndChat::OnInitialUpdate()
 	m_wndMacroChat.AddWndStyle( WBS_NODRAWFRAME );
 
 	lpWndCtrl = GetWndCtrl( WIDC_EDIT );
-	
+
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 		m_wndEdit.Create( g_Neuz.GetSafeHwnd(), WBS_NODRAWFRAME, lpWndCtrl->rect, this, WIDC_EDIT );
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		m_wndEdit.Create( g_Neuz.GetSafeHwnd(), WBS_NODRAWFRAME, lpWndCtrl->rect, this, WIDC_EDIT, 255, 255, 255 );
-	
+
 	m_wndText.Create( WBS_NOFRAME | WBS_NODRAWFRAME | WBS_VSCROLL, lpWndText->rect, this, WIDC_TEXT );
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
 	CWndEdit* pWndHead = (CWndEdit*)GetDlgItem( WIDC_HEAD );
@@ -391,7 +391,7 @@ void CWndChat::OnInitialUpdate()
 	m_wndText.AddWndStyle( WBS_VSCROLL );
 	m_wndText.AddWndStyle( WBS_NOFRAME );
 	m_wndText.AddWndStyle( WBS_NODRAWFRAME );
-	m_wndText.Create( 0, rect, this, 1003 ); 
+	m_wndText.Create( 0, rect, this, 1003 );
 	m_wndText.SetFont( g_Neuz.m_Theme.m_pFontChat );
 	m_wndText.m_string.Reset( m_pFont, &rect);
 */
@@ -421,14 +421,14 @@ void CWndChat::OnInitialUpdate()
 	if( m_nChatChannel == CHATSTY_SHOUT   ) pWndRadio3->SetCheck( TRUE );	else
 	if( m_nChatChannel == CHATSTY_PARTY   ) pWndRadio4->SetCheck( TRUE );	else
 	if( m_nChatChannel == CHATSTY_GUILD   ) pWndRadio5->SetCheck( TRUE );	else
-	if( m_nChatChannel == CHATSTY_ALL	  ) 
+	if( m_nChatChannel == CHATSTY_ALL	  )
 	{
 		if( pWndRadio6 )
-			pWndRadio6->SetCheck( TRUE );	
+			pWndRadio6->SetCheck( TRUE );
 	}
 	//pWndText->m_string.Init(
 	pWndText->m_nLineSpace = 2;
-	
+
 	//pWndText->
 	/*
 	CRect rect = GetClientRect();
@@ -464,10 +464,10 @@ void CWndChat::OnInitialUpdate()
 	pWndMoveLock->SetCheck( m_bMoveLock );
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rect = GetWindowRect();
-	int nWidth  = rect.Width(); 
-	int nHeight = rect.Height(); 
+	int nWidth  = rect.Width();
+	int nHeight = rect.Height();
 	int x = 0;//rectRoot.left + (rectRoot.Width()  / 2) - (nWidth  / 2);
-	int y = rectRoot.bottom - nHeight;	
+	int y = rectRoot.bottom - nHeight;
 	CPoint point( x, y );
 	Move( point );
 
@@ -477,23 +477,23 @@ void CWndChat::OnInitialUpdate()
 	if( g_WndMng.m_pWndChatLog == NULL )
 	{
 		g_WndMng.m_pWndChatLog = new CWndChatLog;
-		
+
 		if( g_WndMng.m_pWndChatLog )
 		{
 			g_WndMng.m_pWndChatLog->Initialize( NULL, APP_CHAT_LOG );
-			
+
 			CRect rectRoot = m_pWndRoot->GetLayoutRect();
 			CRect rect = GetWindowRect(TRUE);
 			CRect rect2 = g_WndMng.m_pWndChatLog->GetClientRect(TRUE);
-			
+
 			int x = 0;
 			int y = rect.top;
-			
+
 			if( (rect.right+rect2.Width()) < rectRoot.right )
 				x = rect.right;
 			else
 				x = (rect.left - rect2.Width() );
-			
+
 			CPoint point( x, y );
 			g_WndMng.m_pWndChatLog->Move( point );
 
@@ -519,7 +519,7 @@ void CWndChat::OnInitialUpdate()
 				g_WndMng.m_pWndChatNotice->Initialize( &g_WndMng, APP_SERVER_NOTICE );
 			}
 		}
-	}	
+	}
 }
 
 BOOL CWndChat::Process ()
@@ -530,7 +530,7 @@ BOOL CWndChat::Process ()
 
 		pWndText->m_string.SetAlpha( 0 );
 	}
-	
+
 	if( 0 < strlen( g_Neuz.m_szWhisperName ) )
 	{
 		LPCTSTR lpstr = m_wndEdit.GetString();
@@ -541,22 +541,22 @@ BOOL CWndChat::Process ()
 			strWhisper.Format( "/whisper %s ", g_Neuz.m_szWhisperName );
 			m_wndEdit.SetString( strWhisper );
 			m_wndEdit.SetFocus();
-		}		
+		}
 	}
 
 	//Transparent
 
 	//		//if( m_nAlphaCount < 255 )
 	//		//	++m_nAlphaCount;
-	//		//else 
+	//		//else
 	//		//	m_nAlphaCount = 255;
 
 	//		//if( m_nAlphaCount > 0 )
 	//		//	--m_nAlphaCount;
-	//		//else 
+	//		//else
 	//		//	m_nAlphaCount = 0;
 
-	
+
 	return CWndBase::Process();
 }
 
@@ -590,7 +590,7 @@ void CWndChat::SwitchMode( int nMode )
 		pWndRadio6->SetVisible( FALSE );
 
 		pWndCheck->SetVisible( FALSE );
-		pWndCheck2->SetVisible( FALSE ); 
+		pWndCheck2->SetVisible( FALSE );
 		pWndButton1->SetVisible( FALSE );
 		pWndButton2->SetVisible( FALSE );
 		pWndButton3->SetVisible( FALSE );
@@ -605,7 +605,7 @@ void CWndChat::SwitchMode( int nMode )
 		pWndRadio6->SetVisible( TRUE );
 
 		pWndCheck->SetVisible( TRUE );
-		pWndCheck2->SetVisible( TRUE ); 
+		pWndCheck2->SetVisible( TRUE );
 		pWndButton1->SetVisible( TRUE );
 		pWndButton2->SetVisible( TRUE );
 		pWndButton3->SetVisible( TRUE );
@@ -635,7 +635,7 @@ void CWndChat::SetChannel( BOOL bForced )
 
 	for( int i = 0; i < g_WndMng.m_aChatString.GetSize(); i++ )
 	{
-		if( g_WndMng.m_aChatStyle.GetAt( i ) & dwChatFilter ) 
+		if( g_WndMng.m_aChatStyle.GetAt( i ) & dwChatFilter )
 		{
 			CString string = g_WndMng.m_aChatString.GetAt( i );
 			m_wndText.m_string.AddParsingString( string, g_WndMng.m_aChatColor.GetAt( i ), 0x00000000, 0, PS_NOT_MACRO );
@@ -661,7 +661,7 @@ BOOL CWndChat::Initialize(CWndBase* pWndParent,DWORD dwWndId)
 
 /*
 	"applet" TY_CLIENT 0
-	"to"     TY_SERVER 0 
+	"to"     TY_SERVER 0
 	"to"     TY_SERVER 0
 	"to"     TY_SERVER 0
 */
@@ -685,7 +685,7 @@ void CWndChat::OnDestroyChildWnd( CWndBase* pWndChild )
 		SAFE_DELETE( m_pWndChatFilter );
 		//After the ChatFilter Wnd is destroyed, focus is not on World so movement keys do not work, so SetFocus is called.
 		CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetApplet( APP_WORLD );
-		if( pWndWorld ) 
+		if( pWndWorld )
 			pWndWorld->SetFocus();
 	}
 	if(g_WndMng.m_pWndChatNotice == pWndChild)
@@ -715,14 +715,14 @@ void CWndChat::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 	}
 }
 
-BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	m_timerInputTimeOut.Reset();
 
-	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );	
+	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
 	if( pWndText )
-		pWndText->m_string.SetAlpha( 255 );	
-	
+		pWndText->m_string.SetAlpha( 255 );
+
 	switch(nID)
 	{
 		case WIDC_CLOSE:
@@ -740,7 +740,7 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 			}
 			break;
-		case WIDC_CHECK1: // Lock chat input window 
+		case WIDC_CHECK1: // Lock chat input window
 			{
 				CWndButton* pWndCheck = (CWndButton*)GetDlgItem( WIDC_CHECK1 );
 				m_bChatLock = pWndCheck->GetCheck();
@@ -758,20 +758,20 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						CRect rectRoot = m_pWndRoot->GetLayoutRect();
 						CRect rect = GetWindowRect(TRUE);
 						CRect rect2 = g_WndMng.m_pWndChatLog->GetClientRect(TRUE);
-						
+
 						int x = 0;
 						int y = rect.top;
-						
+
 						if( (rect.right+rect2.Width()) < rectRoot.right )
 							x = rect.right;
 						else
 							x = (rect.left - rect2.Width() );
-						
+
 						CPoint point( x, y );
 						g_WndMng.m_pWndChatLog->Move( point );
 						g_WndMng.m_pWndChatLog->SetVisible( FALSE );
 					}
-					
+
 					g_WndMng.m_pWndChatLog->SetVisible( m_bChatLog );
 				}
 			}
@@ -846,7 +846,7 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			break;
 		case WIDC_EDIT: // Body
-			if( message == EN_UP )		
+			if( message == EN_UP )
 			{
 				if( m_strHistory.size() == 0 )
 					return FALSE;
@@ -862,8 +862,8 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				m_wndEdit.m_string = m_strHistory[n];
 
 				return TRUE;
-			}		
-			//flyingjin : Added backward search of chat window history 
+			}
+			//flyingjin : Added backward search of chat window history
 			if( message == EN_DOWN )
 			{
 				if( m_strHistory.size() == 0 )
@@ -896,7 +896,7 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					str = m_strHistory[nCnt];
 					m_wndEdit.m_string = str;
 				}
-				
+
 				return TRUE;
 			}
 			if( message == EN_RETURN )
@@ -916,7 +916,7 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					{
 						end = strOrg.Find( ">", start );
 					}
-					
+
 					CString token1, token2;
 					AfxExtractSubString( token1, strOrg, 0, '<' );
 					AfxExtractSubString( token2, strOrg, 1, '>' );
@@ -951,10 +951,10 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				{
 					CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
 					CWndEdit* pWndHead = (CWndEdit*)GetDlgItem( WIDC_HEAD );
-					CString string; 
-					if( pWndHead->m_string.IsEmpty() == FALSE && 
-						( pWndHead->m_string[ 0 ] == '/' || 
-						( m_wndEdit.m_string.IsEmpty() == FALSE && pWndHead->m_string[ 0 ] != '/' && m_wndEdit.m_string[ 0 ] != '/' ) ) 
+					CString string;
+					if( pWndHead->m_string.IsEmpty() == FALSE &&
+						( pWndHead->m_string[ 0 ] == '/' ||
+						( m_wndEdit.m_string.IsEmpty() == FALSE && pWndHead->m_string[ 0 ] != '/' && m_wndEdit.m_string[ 0 ] != '/' ) )
 					)
 						string = pWndHead->m_string + " ";
 
@@ -964,14 +964,14 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					const char* iter = begin;
 					while(*iter && iter < end)
 					{
-						if(*((BYTE*)iter) >= 0x80) 
+						if(*((BYTE*)iter) >= 0x80)
 						{
 							if(wCodePage != m_wndEdit.m_string.m_awCodePage[iter-begin])
 							{
 								wCodePage = m_wndEdit.m_string.m_awCodePage[iter-begin];
-								
+
 								char temp[16];
-								
+
 								if(wCodePage == g_xFlyffConfig->GetCodePage())
 								{
 									FLSPrintf(temp, _countof(temp), "#nl");
@@ -1002,11 +1002,11 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					int a = string.GetLength();
 					if( !m_wndEdit.m_string.IsEmpty() )
 						m_wndEdit.m_string.GetTextFormat(string);
-					
+
 					g_WndMng.ParsingChat( string );		//gmpbigsun: SendChat inside the ParsingChat function
 					CScanner scanner;
 					scanner.SetProg( m_wndEdit.m_string.LockBuffer() );
-					scanner.GetToken(); // 
+					scanner.GetToken(); //
 					if( scanner.Token == "/" )
 					{
 						scanner.GetToken();
@@ -1018,7 +1018,7 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					}
 					m_wndEdit.m_string.UnlockBuffer();
 					m_wndEdit.Empty();
-					if( m_bChatLock == FALSE ) 
+					if( m_bChatLock == FALSE )
 					{
 						if( IsWndStyle( WBS_MODAL ) == TRUE )
 						{
@@ -1073,14 +1073,14 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					else
 					if( m_pWndCommand )
 					{
-						CString string; 
+						CString string;
 						string = m_wndEdit.m_string.Right( m_wndEdit.m_string.GetLength() - 1 );
 						// If a space is in the middle, close it.
 						if( string.Find( ' ' ) == -1 )
 							m_pWndCommand->SelectString( 0, string );
 						else
 							m_pWndCommand->Destroy();
-						
+
 						if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
 						{
 							if( m_wndEdit.m_string == "/¤¾ " )
@@ -1109,24 +1109,24 @@ BOOL CWndChat::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 			}
 			break;
-		case 10000: // Minimize 
+		case 10000: // Minimize
 			break;
-		case 10001: // Maximize 
+		case 10001: // Maximize
 			break;
 		case 10002: // End
 			Destroy();
 			break;
 	}
-	
+
 	//When the specific buttons below are pressed, focus is not on World so movement keys do not work, so SetFocus is called.
 	if(nID == WIDC_CHECK1 || nID == WIDC_CHECK3 || nID == WIDC_MOVELOCK)
 	{
 		CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetApplet( APP_WORLD );
-		if( pWndWorld ) 
+		if( pWndWorld )
 			pWndWorld->SetFocus();
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CWndChat::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
@@ -1154,12 +1154,12 @@ void CWndChat::Parsing( CString string )
 void CWndChat::PutString( LPCTSTR lpszString )
 {
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
-	
+
 	BOOL bLineEnd = FALSE;
 	if( pWndText->m_wndScrollBar.GetScrollPos() == ( pWndText->m_wndScrollBar.GetMaxScrollPos() - pWndText->m_wndScrollBar.GetScrollPage() ) )
 		bLineEnd = TRUE;
 
-	DWORD dwPStyle( 0x00000001 ); 
+	DWORD dwPStyle( 0x00000001 );
 
 #ifdef __HYPERLINK_ITEM16
 	dwPStyle |= PS_REALADDING_CHATWND;
@@ -1185,20 +1185,20 @@ void CWndChat::PutString( LPCTSTR lpszString )
 void CWndChat::PutString( LPCTSTR lpszString, DWORD dwColor )
 {
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
-	
+
 	if( dwColor != 0xffffff00 )
 	{
 		m_timerInputTimeOut.Reset();
-		
-		CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );	
-		pWndText->m_string.SetAlpha( 255 );	
+
+		CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
+		pWndText->m_string.SetAlpha( 255 );
 	}
 
 	BOOL bLineEnd = FALSE;
 	if( pWndText->m_wndScrollBar.GetScrollPos() == ( pWndText->m_wndScrollBar.GetMaxScrollPos() - pWndText->m_wndScrollBar.GetScrollPage() ) )
 		bLineEnd = TRUE;
 
-	DWORD dwPStyle( 0x00000001 ); 
+	DWORD dwPStyle( 0x00000001 );
 
 #ifdef __HYPERLINK_ITEM16
 	dwPStyle |= PS_REALADDING_CHATWND;
@@ -1224,13 +1224,13 @@ void CWndChat::PutString( LPCTSTR lpszString, DWORD dwColor )
 void CWndChat::PutString( LPCTSTR lpszString, DWORD dwColor, DWORD dwPStyle )
 {
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
-	
+
 	if( dwColor != 0xffffff00 )
 	{
 		m_timerInputTimeOut.Reset();
-		
-		CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );	
-		pWndText->m_string.SetAlpha( 255 );	
+
+		CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
+		pWndText->m_string.SetAlpha( 255 );
 	}
 
 	BOOL bLineEnd = FALSE;
@@ -1347,16 +1347,16 @@ BOOL CWndChat::CalculateItemHyperlink( int nValidTextLine, const CPoint& pointMo
 
 		if( pointMouse.x > nLeftPointX && pointMouse.x < nRightPointX )
 		{
-			m_wndText.m_string.ClearStyle( 
-				m_nHyperlinkTextStartPosition + m_nHyperlinkTextLeftPosition, 
-				m_nHyperlinkTextRightPosition, 
+			m_wndText.m_string.ClearStyle(
+				m_nHyperlinkTextStartPosition + m_nHyperlinkTextLeftPosition,
+				m_nHyperlinkTextRightPosition,
 				m_dwHyperlinkTextStyle );
 			m_nHyperlinkTextStartPosition = nLineStartPosition;
 			m_nHyperlinkTextLeftPosition = nLeftStylePosition;
 			m_nHyperlinkTextRightPosition = nRightStylePosition;
-			m_wndText.m_string.SetStyle( 
-				m_nHyperlinkTextStartPosition + m_nHyperlinkTextLeftPosition, 
-				m_nHyperlinkTextRightPosition, 
+			m_wndText.m_string.SetStyle(
+				m_nHyperlinkTextStartPosition + m_nHyperlinkTextLeftPosition,
+				m_nHyperlinkTextRightPosition,
 				m_dwHyperlinkTextStyle );
 			int nCalculatedLeftPosition = m_nHyperlinkTextStartPosition + m_nHyperlinkTextLeftPosition;
 			int nCalculatedRightPosition = nCalculatedLeftPosition + m_nHyperlinkTextRightPosition;
@@ -1426,30 +1426,30 @@ BOOL CWndChat::CalculateUserMarkHyperlink( int nValidTextLine, const CPoint& poi
 			nParsingStartCharacterCounter = strParsingText.Find( _T( "[" ), nFindingPosition );
 			if( nParsingStartCharacterCounter == -1 )
 			{
-				if( IsUserMarkHyperlinkParsingValid( 
-					strParsingText, 
-					nParsing1stCharacterCounter, 
-					nParsing2ndCharacterCounter, 
-					nParsing3rdCharacterCounter, 
-					strParsingTitle, 
-					fParsingPositionX, 
+				if( IsUserMarkHyperlinkParsingValid(
+					strParsingText,
+					nParsing1stCharacterCounter,
+					nParsing2ndCharacterCounter,
+					nParsing3rdCharacterCounter,
+					strParsingTitle,
+					fParsingPositionX,
 					fParsingPositionY ) == FALSE )
 				{
 					bParsingTerminated = TRUE;
 				}
 				break;
 			}
-			else if( 
-				nParsingStartCharacterCounter > nParsing1stCharacterCounter && 
-				nParsingStartCharacterCounter > nParsing2ndCharacterCounter && 
-				nParsingStartCharacterCounter > nParsing3rdCharacterCounter && 
-				IsUserMarkHyperlinkParsingValid( 
-				strParsingText, 
-				nParsing1stCharacterCounter, 
-				nParsing2ndCharacterCounter, 
-				nParsing3rdCharacterCounter, 
-				strParsingTitle, 
-				fParsingPositionX, 
+			else if(
+				nParsingStartCharacterCounter > nParsing1stCharacterCounter &&
+				nParsingStartCharacterCounter > nParsing2ndCharacterCounter &&
+				nParsingStartCharacterCounter > nParsing3rdCharacterCounter &&
+				IsUserMarkHyperlinkParsingValid(
+				strParsingText,
+				nParsing1stCharacterCounter,
+				nParsing2ndCharacterCounter,
+				nParsing3rdCharacterCounter,
+				strParsingTitle,
+				fParsingPositionX,
 				fParsingPositionY ) == TRUE )
 			{
 				break;
@@ -1499,16 +1499,16 @@ BOOL CWndChat::CalculateUserMarkHyperlink( int nValidTextLine, const CPoint& poi
 
 		if( pointMouse.x > nLeftPointX && pointMouse.x < nRightPointX )
 		{
-			m_wndText.m_string.ClearStyle( 
-				m_nHyperlinkTextStartPosition + m_nHyperlinkTextLeftPosition, 
-				m_nHyperlinkTextRightPosition, 
+			m_wndText.m_string.ClearStyle(
+				m_nHyperlinkTextStartPosition + m_nHyperlinkTextLeftPosition,
+				m_nHyperlinkTextRightPosition,
 				m_dwHyperlinkTextStyle );
 			m_nHyperlinkTextStartPosition = nLineStartPosition;
 			m_nHyperlinkTextLeftPosition = nLeftStylePosition;
 			m_nHyperlinkTextRightPosition = nRightStylePosition;
-			m_wndText.m_string.SetStyle( 
-				m_nHyperlinkTextStartPosition + m_nHyperlinkTextLeftPosition, 
-				m_nHyperlinkTextRightPosition, 
+			m_wndText.m_string.SetStyle(
+				m_nHyperlinkTextStartPosition + m_nHyperlinkTextLeftPosition,
+				m_nHyperlinkTextRightPosition,
 				m_dwHyperlinkTextStyle );
 			m_strHyperlinkMarkTitle = strParsingTitle;
 			m_fHyperlinkMarkPositionX = fParsingPositionX;
@@ -1521,20 +1521,20 @@ BOOL CWndChat::CalculateUserMarkHyperlink( int nValidTextLine, const CPoint& poi
 	return FALSE;
 }
 
-BOOL CWndChat::IsUserMarkHyperlinkParsingValid( 
-	const CString& strParsing, 
-	int nParsing1stCharacterCounter, 
-	int nParsing2ndCharacterCounter, 
-	int nParsing3rdCharacterCounter, 
-	CString& strParsingTitle, 
-	FLOAT& fParsingPositionX, 
+BOOL CWndChat::IsUserMarkHyperlinkParsingValid(
+	const CString& strParsing,
+	int nParsing1stCharacterCounter,
+	int nParsing2ndCharacterCounter,
+	int nParsing3rdCharacterCounter,
+	CString& strParsingTitle,
+	FLOAT& fParsingPositionX,
 	FLOAT& fParsingPositionY )
 {
 	int nAdded1stCharacterCounter = nParsing1stCharacterCounter + 1;
 	int nAdded2ndCharacterCounter = nParsing2ndCharacterCounter + 1;
 
 	// No character may be missing, and each character must be separated by at least one space
-	if( ( nParsing1stCharacterCounter == -1 || nParsing2ndCharacterCounter == -1 || nParsing3rdCharacterCounter == -1 ) || 
+	if( ( nParsing1stCharacterCounter == -1 || nParsing2ndCharacterCounter == -1 || nParsing3rdCharacterCounter == -1 ) ||
 		!( nAdded1stCharacterCounter < nParsing2ndCharacterCounter && nAdded1stCharacterCounter < nParsing3rdCharacterCounter && nAdded2ndCharacterCounter < nParsing3rdCharacterCounter ) )
 	{
 		return FALSE;
@@ -1656,7 +1656,7 @@ void CWndChat::OnSize(UINT nType, int cx, int cy)
 		rect.bottom -= 39;
 		pWndText->SetWndRect( rect );
 		pWndText->m_wndScrollBar.SetMaxScrollPos();
-		
+
 		rect = GetClientRect();
 		rectEdit = pWndHead->GetWndRect();
 		rectEdit.top = rect.bottom - 18;
@@ -1682,43 +1682,43 @@ void CWndChat::OnSize(UINT nType, int cx, int cy)
 		rectEdit = pWndRadio1->GetWndRect();
 		rectEdit.top = rect.bottom - 38;
 		rectEdit.left = 0;
-		pWndRadio1->Move( rectEdit.TopLeft() ); 
+		pWndRadio1->Move( rectEdit.TopLeft() );
 		rectEdit.left = 50;
-		pWndRadio2->Move( rectEdit.TopLeft()  ); 
+		pWndRadio2->Move( rectEdit.TopLeft()  );
 		rectEdit.left = 100;
-		pWndRadio3->Move( rectEdit.TopLeft()  ); 
+		pWndRadio3->Move( rectEdit.TopLeft()  );
 		rectEdit.left = 150;
-		pWndRadio4->Move( rectEdit.TopLeft()  ); 
+		pWndRadio4->Move( rectEdit.TopLeft()  );
 		rectEdit.left = 200;
-		pWndRadio5->Move( rectEdit.TopLeft()  ); 
+		pWndRadio5->Move( rectEdit.TopLeft()  );
 		//sun: System message windowing... Neuz
 		rectEdit.left = rect.right - 200;
-		pWndCheck->Move( rectEdit.TopLeft()  ); 
+		pWndCheck->Move( rectEdit.TopLeft()  );
 		rectEdit.left = rect.right - 150;
-		pWndButton1->Move( rectEdit.TopLeft()  ); 
+		pWndButton1->Move( rectEdit.TopLeft()  );
 
 		rectEdit.left = rect.right - 100;
-		pWndCheck3->Move( rectEdit.TopLeft()  ); 	
+		pWndCheck3->Move( rectEdit.TopLeft()  );
 
 		rectEdit.left = rect.right - 49;
 
 		CRect rectEdit2 = rectEdit;
 
 		rectEdit2.top  += 1;
-		pWndCheck2->Move( rectEdit2.TopLeft()  ); 
+		pWndCheck2->Move( rectEdit2.TopLeft()  );
 		rectEdit.left = rect.right - 32;
 		rectEdit.top += 1;
-		pWndButton2->Move( rectEdit.TopLeft()  ); 
+		pWndButton2->Move( rectEdit.TopLeft()  );
 		rectEdit.left = rect.right - 15;
-		pWndButton3->Move( rectEdit.TopLeft()  ); 
+		pWndButton3->Move( rectEdit.TopLeft()  );
 
-		CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 ); 
+		CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 
 		if( pWndStatic )
 		{
 			rectEdit.top  += 20;
 			rectEdit.left -= 5;
-			pWndStatic->Move( rectEdit.TopLeft()  ); 
+			pWndStatic->Move( rectEdit.TopLeft()  );
 		}
 	}
 	else if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
@@ -1729,7 +1729,7 @@ void CWndChat::OnSize(UINT nType, int cx, int cy)
 		rect.bottom -= 42;
 		pWndText->SetWndRect( rect );
 		pWndText->m_wndScrollBar.SetMaxScrollPos();
-		
+
 		rect = GetClientRect();
 		rectEdit = pWndHead->GetWndRect();
 		rectEdit.top = rect.bottom - 22;
@@ -1761,49 +1761,49 @@ void CWndChat::OnSize(UINT nType, int cx, int cy)
 		rectEdit.left = 5;
 		pWndRadio6->Move( rectEdit.TopLeft() );
 		rectEdit.left += nGap;
-		pWndRadio1->Move( rectEdit.TopLeft() ); 
+		pWndRadio1->Move( rectEdit.TopLeft() );
 		rectEdit.left += nGap;
-		pWndRadio2->Move( rectEdit.TopLeft()  ); 
+		pWndRadio2->Move( rectEdit.TopLeft()  );
 		rectEdit.left += nGap;
-		pWndRadio3->Move( rectEdit.TopLeft()  ); 
+		pWndRadio3->Move( rectEdit.TopLeft()  );
 		rectEdit.left += nGap;
-		pWndRadio4->Move( rectEdit.TopLeft()  ); 
+		pWndRadio4->Move( rectEdit.TopLeft()  );
 		rectEdit.left += nGap;
-		pWndRadio5->Move( rectEdit.TopLeft()  ); 
-	
+		pWndRadio5->Move( rectEdit.TopLeft()  );
+
 		rectEdit.left = rect.right - 46;
-		pWndButton1->Move( rectEdit.TopLeft()  ); 
+		pWndButton1->Move( rectEdit.TopLeft()  );
 
 		rectEdit.left = rect.right - 68;
-		pWndCheck3->Move( rectEdit.TopLeft()  ); 	
+		pWndCheck3->Move( rectEdit.TopLeft()  );
 
 		//close
 		rectEdit.left = rect.right - 24;
-		pWndButton3->Move( rectEdit.TopLeft()  ); 
+		pWndButton3->Move( rectEdit.TopLeft()  );
 
-		CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 ); 
+		CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 
 		if( pWndStatic )
 		{
 			rectEdit.top  += 20;
 			rectEdit.left -= 5;
-			pWndStatic->Move( rectEdit.TopLeft()  ); 
+			pWndStatic->Move( rectEdit.TopLeft()  );
 		}
 
 		rectEdit.top = 1000;
 
-		pWndCheck->Move( rectEdit.TopLeft()  ); 
-		pWndCheck2->Move( rectEdit.TopLeft()  ); 
-		pWndButton2->Move( rectEdit.TopLeft()  ); 
-		
+		pWndCheck->Move( rectEdit.TopLeft()  );
+		pWndCheck2->Move( rectEdit.TopLeft()  );
+		pWndButton2->Move( rectEdit.TopLeft()  );
+
 	}
 
-	//flyingjin : To prevent the chat window's command box from being drawn separately,,, 
+	//flyingjin : To prevent the chat window's command box from being drawn separately,,,
 	if(m_pWndCommand)
 	{
 		m_pWndCommand->SetVisible(FALSE);
 	}
-	
+
 	CWndNeuz::OnSize(nType,cx,cy);
 }
 void CWndChat::OnLButtonUp(UINT nFlags, CPoint point)
@@ -1885,9 +1885,9 @@ void CWndChat::OnLButtonDown(UINT nFlags, CPoint point)
 					pWndMapEx = ( CWndMapEx* )g_WndMng.CreateApplet( APP_MAP_EX );
 				}
 
-				pWndMapEx->SetHyperlinkMarkPosition( 
-					m_strHyperlinkMarkTitle, 
-					m_fHyperlinkMarkPositionX, 
+				pWndMapEx->SetHyperlinkMarkPosition(
+					m_strHyperlinkMarkTitle,
+					m_fHyperlinkMarkPositionX,
 					m_fHyperlinkMarkPositionY );
 
 				break;
@@ -1933,9 +1933,9 @@ void CWndChat::OnRButtonDown(UINT nFlags, CPoint point)
 		{
 			CString str = m_wndText.m_string.GetLine( i );
 			char szFind[MAX_NAME] = {0,};
-			
+
 			BOOL bChat = FALSE;
-			
+
 			// Search normal chat
 			int nFindName = str.Find( " :" );
 			if( 0 < nFindName && nFindName < MAX_NAME )
@@ -1948,7 +1948,7 @@ void CWndChat::OnRButtonDown(UINT nFlags, CPoint point)
 						bChat = TRUE;
 				}
 			}
-			
+
 			// Search whispers
 			if( bChat == FALSE )
 			{
@@ -1957,13 +1957,13 @@ void CWndChat::OnRButtonDown(UINT nFlags, CPoint point)
 				if( 0 == nFindName1 )
 				{
 					str.Replace( "<- [", "" );
-				}					
+				}
 				else
 				{
 					nFindName1 = str.Find( "-> [" );
 					str.Replace( "-> [", "" );
 				}
-				
+
 				if( 0 == nFindName1 && 0 < nFindName2 && nFindName2 - nFindName1 < MAX_NAME + 4 )
 				{
 					nFindName2 = str.Find( "]" );
@@ -1973,7 +1973,7 @@ void CWndChat::OnRButtonDown(UINT nFlags, CPoint point)
 						bChat = TRUE;
 				}
 			}
-			
+
 			// Search shouts ( notices excluded )
 			if( bChat == FALSE )
 			{
@@ -1987,7 +1987,7 @@ void CWndChat::OnRButtonDown(UINT nFlags, CPoint point)
 					int nFindSpace = strspn( " ", szFind );
 					if(  nFindSpace < 1 && strcmp( szFind, g_pPlayer->GetName() ) != 0 )
 						bChat = TRUE;
-					
+
 					CString strSystem = prj.GetText(TID_ADMIN_ANNOUNCE);
 					strSystem.Replace( "[", "" );
 					int nFindSystem = strSystem.Find("]");
@@ -2000,7 +2000,7 @@ void CWndChat::OnRButtonDown(UINT nFlags, CPoint point)
 					}
 				}
 			}
-			
+
 			if( bChat )
 			{
 				CString strWhisper;
@@ -2011,7 +2011,7 @@ void CWndChat::OnRButtonDown(UINT nFlags, CPoint point)
 			break;
 		}
 	}
-}	
+}
 void CWndChat::OnRButtonUp(UINT nFlags, CPoint point)
 {
 	if( g_WndMng.m_pWndWorld )
@@ -2053,7 +2053,7 @@ void CWndChat::OnMouseWndSurface( CPoint point )
 				bHyperlinked = CalculateUserMarkHyperlink( i, point );
 				m_nSelectedLineForHLITEM = 0;
 			}
-			else 
+			else
 				m_nSelectedLineForHLITEM = i;
 		}
 	}
@@ -2067,9 +2067,9 @@ void CWndChat::OnMouseWndSurface( CPoint point )
 	{
 		if( m_nHyperlinkTextLeftPosition != -1 && m_nHyperlinkTextRightPosition != -1 )
 		{
-			m_wndText.m_string.ClearStyle( 
-				m_nHyperlinkTextStartPosition + m_nHyperlinkTextLeftPosition, 
-				m_nHyperlinkTextRightPosition, 
+			m_wndText.m_string.ClearStyle(
+				m_nHyperlinkTextStartPosition + m_nHyperlinkTextLeftPosition,
+				m_nHyperlinkTextRightPosition,
 				m_dwHyperlinkTextStyle );
 			m_nHyperlinkTextStartPosition = -1;
 			m_nHyperlinkTextLeftPosition = -1;
@@ -2167,7 +2167,7 @@ int CWndChat::GetLineCount( )
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
 	if( !pWndText )
 		FLERROR_LOG( PROGRAM_NAME, _T( "pWndText is NULL" ) );
-		
+
 	return pWndText->m_string.GetLineCount();
 }
 
@@ -2195,9 +2195,9 @@ BOOL CWndChat::UpdateLineForHLItems( const int nBegin, const int nCount )
 
 			m_cHyperLinkItems.insert( HyperLinkItemContainer::value_type( newKey, kData ) );
 		}
-		else 
+		else
 			++iter;
-				
+
 	}
 
 	return TRUE;
@@ -2222,7 +2222,7 @@ void CWndChatLog::OnInitialUpdate()
 
 	LPWNDCTRL lpWndText = GetWndCtrl( WIDC_CUSTOM1 );
 	m_wndText.Create( WBS_NOFRAME | WBS_NODRAWFRAME | WBS_VSCROLL, lpWndText->rect, this, WIDC_TEXT );
-	
+
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
 
 	if( g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) )
@@ -2234,19 +2234,19 @@ void CWndChatLog::OnInitialUpdate()
 
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rect = GetWindowRect();
-	int nWidth  = rect.Width(); 
-	int nHeight = rect.Height(); 
+	int nWidth  = rect.Width();
+	int nHeight = rect.Height();
 	int x = 0;//rectRoot.left + (rectRoot.Width()  / 2) - (nWidth  / 2);
-	int y = rectRoot.bottom - nHeight;	
+	int y = rectRoot.bottom - nHeight;
 	CPoint point( x, y );
 	Move( point );
-	
-	m_wndMenuPlace.CreateMenu( this );	
+
+	m_wndMenuPlace.CreateMenu( this );
 	m_wndMenuPlace.AppendMenu( 0, 0 , prj.GetText(TID_GAME_GUIDE_HIDE) );
 }
 
 BOOL CWndChatLog::Process ()
-{	
+{
 	return TRUE;
 }
 void CWndChatLog::OnSetFocus(CWndBase* pOldWnd)
@@ -2272,10 +2272,10 @@ void CWndChatLog::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 void CWndChatLog::OnDestroyChildWnd( CWndBase* pWndChild )
 {
 }
-BOOL CWndChatLog::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndChatLog::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	CWndBase* pWndBase = (CWndBase*) pLResult;
-	
+
 	if( pWndBase->m_pParentWnd == &m_wndMenuPlace )
 	{
 		SetFocus();
@@ -2299,8 +2299,8 @@ BOOL CWndChatLog::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CWndChatLog::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
@@ -2309,7 +2309,7 @@ BOOL CWndChatLog::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 void CWndChatLog::PutString( LPCTSTR lpszString )
 {
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
-	
+
 	BOOL bLineEnd = FALSE;
 	if( pWndText->m_wndScrollBar.GetScrollPos() == ( pWndText->m_wndScrollBar.GetMaxScrollPos() - pWndText->m_wndScrollBar.GetScrollPage() ) )
 		bLineEnd = TRUE;
@@ -2329,7 +2329,7 @@ void CWndChatLog::PutString( LPCTSTR lpszString )
 void CWndChatLog::PutString( LPCTSTR lpszString, DWORD dwColor )
 {
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
-	
+
 	BOOL bLineEnd = FALSE;
 	if( pWndText->m_wndScrollBar.GetScrollPos() == ( pWndText->m_wndScrollBar.GetMaxScrollPos() - pWndText->m_wndScrollBar.GetScrollPage() ) )
 		bLineEnd = TRUE;
@@ -2350,7 +2350,7 @@ void CWndChatLog::PutString( LPCTSTR lpszString, DWORD dwColor )
 void CWndChatLog::PutString( LPCTSTR lpszString, DWORD dwColor, DWORD dwPStyle )
 {
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
-	
+
 	BOOL bLineEnd = FALSE;
 	if( pWndText->m_wndScrollBar.GetScrollPos() == ( pWndText->m_wndScrollBar.GetMaxScrollPos() - pWndText->m_wndScrollBar.GetScrollPage() ) )
 		bLineEnd = TRUE;
@@ -2380,7 +2380,7 @@ void CWndChatLog::OnSize(UINT nType, int cx, int cy)
 
 	m_wndText.SetWndRect( rect );
 	m_wndText.m_wndScrollBar.SetMaxScrollPos();
-	
+
 	CWndNeuz::OnSize(nType,cx,cy);
 }
 void CWndChatLog::OnLButtonUp(UINT nFlags, CPoint point)
@@ -2406,12 +2406,12 @@ void CWndChatLog::OnRButtonDown(UINT nFlags, CPoint point)
 
 	rect.top  += point.y;
 	rect.left += point.x;
-	
+
 	m_wndMenuPlace.Move( CPoint( rect.left, rect.top ) );
-	
+
 	m_wndMenuPlace.SetVisible( !m_wndMenuPlace.IsVisible() );
-	m_wndMenuPlace.SetFocus();	
-}	
+	m_wndMenuPlace.SetFocus();
+}
 void CWndChatLog::OnRButtonUp(UINT nFlags, CPoint point)
 {
 }
@@ -2477,7 +2477,7 @@ void CFLWndChatNotice::OnInitialUpdate()
 	m_nIndex = 0;
 }
 
-void CFLWndChatNotice::SetNoticeText(CString strNotice) 
+void CFLWndChatNotice::SetNoticeText(CString strNotice)
 {
 	m_vecTempNotice.push_back(strNotice);
 }
@@ -2485,11 +2485,11 @@ void CFLWndChatNotice::SetNoticeText(CString strNotice)
 BOOL CFLWndChatNotice::Process()
 {
 	//========================================================================================================
-	//gmpbigsun(20120117 ) : #21485  
-	//Class that will disappear after v19 
+	//gmpbigsun(20120117 ) : #21485
+	//Class that will disappear after v19
 	//Behaves the same as the visible state of CWndChat.
 
-	CWndChat* pWndChat = (CWndChat*) g_WndMng.GetApplet( APP_COMMUNICATION_CHAT );	
+	CWndChat* pWndChat = (CWndChat*) g_WndMng.GetApplet( APP_COMMUNICATION_CHAT );
 	if( pWndChat )
 		SetVisible( pWndChat->IsVisible() );
 	//========================================================================================================
@@ -2513,21 +2513,21 @@ BOOL CFLWndChatNotice::Process()
 		{
 			m_vecNotice = m_vecTempNotice;
 			m_pNotice->SetOffset(400);
-		}	
+		}
 	}
 	else
 	{
-		//Notice currently being shown 
+		//Notice currently being shown
 		if(m_vecNotice.size() > 0)
 		{
 			if(m_vecNotice.size() > 0)
 			{
 				str.Format("%s",m_vecNotice[0].GetString());
 			}
-		}				
-	}	
+		}
+	}
 
-	m_pNotice->SetTitle(str);	
+	m_pNotice->SetTitle(str);
 
 	return TRUE;
 }
@@ -2544,11 +2544,3 @@ void CFLWndChatNotice::SetWndRect( CRect rectWnd, BOOL bOnSize )
 		OnSize( 0, m_rectClient.Width(), m_rectClient.Height() );
 	MakeVertexBuffer();
 }
-
-
-
-
-
-
-
-

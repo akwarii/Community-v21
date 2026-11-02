@@ -16,7 +16,7 @@ public:
 	FLNPCSummoner();
 	virtual ~FLNPCSummoner();
 
-	//run once to summon, run again to unsummon 
+	//run once to summon, run again to unsummon
 	E_OPERATION::E			ExcuteCallNPCByItem( FLWSUser & Owner, FLItemElem & ItemElem/*, const DWORD dwMoverIndex*//*, const TCHAR * szCharacterName*/ );
 	OBJID					GetNPCOBJID() const;
 	DWORD					GetNPCItemOBJID() const;
@@ -27,7 +27,7 @@ public:
 
 protected:
 	E_OPERATION::E			activateNPC( FLWSUser & Owner, FLItemElem & ItemElem/*, const DWORD dwMoverIndex*//*, const TCHAR * szCharacterName*/ );
-	
+
 private:
 	DWORD					m_dwNPCItemOBJID;					//@ to make it more generic, add a single-execution && ignore-existing-execution option to ItemSpec.
 	OBJID					m_CalledNPCOBJID;
@@ -35,7 +35,7 @@ private:
 
 
 
-// ItemObjID, 
+// ItemObjID,
 // NPCObjID -> ItemObjID
 // ItemID,	( item use count & cooltime manager )
 
@@ -49,7 +49,7 @@ private:
 //
 //
 //public:
-//	
+//
 //
 //
 //private:

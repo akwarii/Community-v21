@@ -72,13 +72,13 @@ inline static				FLAggroProp & AGGRO_PROP()		{		return FLAggroProp::GetInstance(
 
 class FLAggro
 {
-public: 
+public:
 	enum					{ AGGRO_UNIT_VALUE = 100 };
 
-	typedef					std::map< OBJID, int /* Not used, always 0 */ >				
-							MapAggroOwner;	
+	typedef					std::map< OBJID, int /* Not used, always 0 */ >
+							MapAggroOwner;
 
-public:	
+public:
 	FLAggro( const DWORD dwAggroID );
 	virtual ~FLAggro();
 
@@ -94,10 +94,10 @@ public:
 	size_t					Size() const;
 
 //----------------------------------------------------------------------------------------------------------------------------------//
-	static void			SumBuffAggro( CMover & Behavior, CMover & Target );		
-	static void			SumHealAggro( CMover & Healer, CMover & Target, const int nOverHeal, const DWORD dwExeTarget );	
+	static void			SumBuffAggro( CMover & Behavior, CMover & Target );
+	static void			SumHealAggro( CMover & Healer, CMover & Target, const int nOverHeal, const DWORD dwExeTarget );
 
-	void				SumDebuffAggro( CMover & Behavior, CMover & Target );		
+	void				SumDebuffAggro( CMover & Behavior, CMover & Target );
 	BOOL				SumAttackAggro( CMover & Monster, const OBJID AttackerObjid, const int nDamage );		//
 	BOOL				SumFirstAttackerAggro( CMover & Monster, const OBJID AttackerObjid );					//
 	BOOL				SumFirstTargetAggro( CMover & Monster, const OBJID TargetObjid );						//
@@ -110,7 +110,7 @@ public:
 	static BOOL			SumAggro( CMover & Monster, CMover & Player, const UINT64 u64Aggro );						//
 	static BOOL			SumAggro( CMover & Monster, const OBJID objid, const UINT64 u64Aggro );						//
 
-protected: 
+protected:
 	//Aggro-only function
 	static BOOL				sumAggro_autoLink( CMover & Monster, CMover & Player, const UINT64 u64Aggro );				//
 
@@ -123,10 +123,10 @@ protected:
 	BOOL					insertMover( const OBJID objid );
 	BOOL					removeMover(  const OBJID objid );
 	BOOL					findMover(  const OBJID objid );
-		
+
 	void					clear();
 
-private: 
+private:
 	typedef					std::map< OBJID, UINT64 >		MapOBJIDToAggroValue;
 
 	const DWORD				m_dwAggroID;
@@ -140,5 +140,3 @@ private:
 
 
 #endif //__AGGRO16
-
-

@@ -70,7 +70,7 @@ u_long	CWorldMng::Respawn()
 {
 	CWorld* pWorld;
 	u_long	uRespawned	= 0;
-	
+
 	pWorld	= GetFirstActive();
 	while( pWorld )
 	{
@@ -182,7 +182,7 @@ CWorld* CWorldMng::Open( LPDIRECT3DDEVICE9 pd3dDevice, OBJID idWorld )
 {
 	CWorld* pWorld	= NULL;
 	LPWORLD	lpWorld	= GetWorldStruct( idWorld );
-	if( lpWorld ) 
+	if( lpWorld )
 	{
 		pWorld	= Open( pd3dDevice, lpWorld->m_szFileName );
 		pWorld->m_dwWorldID	= idWorld;
@@ -228,7 +228,7 @@ BOOL CWorldMng::CheckWorldData( CWorld* pWorld )
 
 	if( !pWorld )
 		return FALSE;
-	
+
 	// Check the world size. It must always be at least 1, 1. If there is a problem the client will crash, so log it and terminate.
 	if( 1 > pWorld->m_nLandHeight || 1 > pWorld->m_nLandWidth )
 	{
@@ -237,7 +237,7 @@ BOOL CWorldMng::CheckWorldData( CWorld* pWorld )
 		::PostMessage( g_Neuz.GetSafeHwnd(), WM_CLOSE, 0, 0 );
 		return FALSE;
 	}
-	
+
 	return TRUE;
 }
 
@@ -270,7 +270,7 @@ CWorld* CWorldMng::Open( LPDIRECT3DDEVICE9 pd3dDevice, LPCSTR lpszWorld )
 
 #ifdef __CLIENT
 	CheckWorldData( pWorld );	//gmpbigsun(20100610) :  Data verification
-#endif 
+#endif
 
 	FLINFO_LOG( PROGRAM_NAME, _T( "END" ) );
 
@@ -289,7 +289,7 @@ BOOL CWorldMng::LoadScript( LPCTSTR lpszFileName )
 	}
 
 	LPWORLD lpWorld;
-	
+
 	m_nSize		= 0;
 	int nBrace	= 1;
 	scanner.SetMark();
@@ -317,7 +317,7 @@ BOOL CWorldMng::LoadScript( LPCTSTR lpszFileName )
 			if( pWorld != NULL )
 			{
 				scanner.GetToken(); // (
-				FLStrcpy( pWorld->m_szWorldName, _countof( pWorld->m_szWorldName ), prj.GetLangScript( scanner ) );				
+				FLStrcpy( pWorld->m_szWorldName, _countof( pWorld->m_szWorldName ), prj.GetLangScript( scanner ) );
 			}
 			else
 			{
@@ -389,10 +389,10 @@ void CWorldMng::LoadRevivalPos( DWORD dwWorldId, LPCTSTR lpszWorld )
 				vPos.x	= s.GetFloat();
 				vPos.y	= s.GetFloat();
 				vPos.z	= s.GetFloat();
-				
+
 				REGIONELEM rgnElem, *pRgnElem	= &rgnElem;
 				memset( &rgnElem, 0, sizeof(rgnElem) );
-				
+
 				rgnElem.m_uItemId		= 0xffffffff;
 				rgnElem.m_uiItemCount	= 0xffffffff;
 				rgnElem.m_uiMinLevel	= 0xffffffff;
@@ -515,7 +515,7 @@ void CWorldMng::LoadRevivalPos( DWORD dwWorldId, LPCTSTR lpszWorld )
 			}
 			else if( s.Token == _T( "region3" ) )
 			{
-				
+
 			}
 
 			s.GetToken();
@@ -557,9 +557,9 @@ PRegionElem CWorldMng::GetNearRevivalPosChao( DWORD dwWorldId, const D3DXVECTOR3
 {
 	RegionElem *pRgnElem, *ptr	= NULL;
 	CPoint point;
-	
+
 	int nSize;
-	
+
 	nSize	= m_aRevivalPos.GetSize();
 	long	d	= 2147483647L, tmp;	// 46340	// 21722
 	for( int i = 0; i < nSize; i++ )
@@ -752,7 +752,7 @@ void CWorldMng::CheckMapKey()
 #endif // __CLIENT
 #ifdef __WORLDSERVER
 void CWorldMng::CheckMapKey( FLWSUser* pUser, const char* szFileName, const char* szMapKey )
-{	
+{
 	std::map<string, string>::iterator it = m_mapMapKey.find( szFileName );
 	if( it != m_mapMapKey.end() )
 	{
@@ -760,7 +760,7 @@ void CWorldMng::CheckMapKey( FLWSUser* pUser, const char* szFileName, const char
 			return;
 	}
 
-	
+
 	// Map authentication failed; the connection must be dropped.
 	int x = int( pUser->GetPos().x ) / ( MAP_SIZE * pUser->GetWorld()->m_iMPU );
 	int z = int( pUser->GetPos().z ) / ( MAP_SIZE * pUser->GetWorld()->m_iMPU );

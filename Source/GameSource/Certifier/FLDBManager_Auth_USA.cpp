@@ -52,8 +52,8 @@ u_int __stdcall USAAuthWorker( LPVOID pParam )
 										(LPOVERLAPPED*)&pov,
 										INFINITE );
 
-		if( fOk == FALSE ) 
-		{	
+		if( fOk == FALSE )
+		{
 			FLASSERT( 0 );				// fatal error
 			continue;
 		}
@@ -167,7 +167,7 @@ void	GetUSAAuthResult( LPDB_OVERLAPPED_PLUS pov, T_USA_AUTH_RESLUT & result )
 
 	char	pszSendMsg[700]	= { 0,};
 	CString	strHeaders;
-	
+
 	int		nReadSize		= 0;
 
 	char sAddr[16]	= { 0,};
@@ -217,7 +217,7 @@ void	GetUSAAuthResult( LPDB_OVERLAPPED_PLUS pov, T_USA_AUTH_RESLUT & result )
 		}
 		if( !( pFile->SendRequest( strHeaders, (LPVOID)pszSendMsg, lstrlen( pszSendMsg ) ) ) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "SendRequest Failed! -> Msg : %s" ), pszSendMsg ); 	
+			FLERROR_LOG( PROGRAM_NAME, _T( "SendRequest Failed! -> Msg : %s" ), pszSendMsg );
 			goto DONE;
 		}
 	}

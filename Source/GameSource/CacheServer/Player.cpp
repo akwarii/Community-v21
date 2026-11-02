@@ -22,7 +22,7 @@ m_idWar( 0 ),
 m_nSlot( 0 ),
 m_dwCreation( GetTickCount() ),
 m_nPenalty ( 0 ),
-m_nReadCount ( 0 ) 
+m_nReadCount ( 0 )
 {
 	*m_szPlayer	= '\0';
 	*m_szAccount	= '\0';

@@ -36,7 +36,7 @@ public:
 	FLSnapshotCharacterServerTransformNoti();
 
 	DWORD	dwItemObjID;
-	
+
 
 
 private:

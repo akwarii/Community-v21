@@ -68,9 +68,9 @@ BOOL CWndMadrigalGift::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 // param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
-void CWndMadrigalGift::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndMadrigalGift::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	m_pWndButtonGiftBox = static_cast<CWndButton*>( GetDlgItem( WIDC_BUTTON1 ) );
 	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndButtonGiftBox, _T("[Madrigal's Gift] Gift box button pointer is invalid.") );
@@ -82,7 +82,7 @@ void CWndMadrigalGift::OnInitialUpdate()
 
 	m_pRoundGauge = GetWndCtrl( WIDC_CUSTOM1 );
 	FLERROR_ASSERT_LOG_RETURN_VOID( m_pRoundGauge, _T("[Madrigal's Gift] Circle gauge control pointer is invalid."))
-	
+
 	m_rtRoundGauge = m_pRoundGauge->rect;
 
 	m_pRoundArrow = GetWndCtrl( WIDC_CUSTOM2 );
@@ -107,16 +107,16 @@ void CWndMadrigalGift::OnInitialUpdate()
 	{
 		if( 0 == byCount )
 			continue;
-		
+
 		TCHAR szTextureName[32] = { NULL, };
 		_sntprintf_s( szTextureName, _countof( szTextureName ), _TRUNCATE, _T( "buttMadrigalgift%02d.tga" ), byCount );
-		
+
 		m_pTexGiftBox[byCount] = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), szTextureName ), 0, TRUE );
 	}
 
 	if( eStep_None == m_eStep )
 		m_pWndButtonGiftBox->EnableWindow( FALSE );
-}  
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -167,7 +167,7 @@ void CWndMadrigalGift::SetGiftBoxTexture()
 
 				m_pWndButtonGiftBox->EnableWindow( FALSE );
 
-				FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[Madrigal's Gift] Nonexistent gift stage. Replacing with the default texture.") );	
+				FLERROR_ASSERT_LOG_RETURN_VOID( NULL, _T("[Madrigal's Gift] Nonexistent gift stage. Replacing with the default texture.") );
 			}
 			break;
 	}
@@ -195,12 +195,12 @@ DWORD CWndMadrigalGift::GetRoundGaugeColor()
 			return pColorWndMadrigalGift->m_stRoundGuage_Step3.GetColor();
 		default:
 			{
-				FLERROR_ASSERT_LOG_RETURN( NULL, WNDCOLOR_BLACK, _T("[Madrigal's Gift] Nonexistent gift stage.") );	
+				FLERROR_ASSERT_LOG_RETURN( NULL, WNDCOLOR_BLACK, _T("[Madrigal's Gift] Nonexistent gift stage.") );
 			}
-			break;	
+			break;
 	}
 
-	FLERROR_ASSERT_LOG_RETURN( NULL, WNDCOLOR_BLACK, _T("[Madrigal's Gift] Logic error: unreachable statement.") );	
+	FLERROR_ASSERT_LOG_RETURN( NULL, WNDCOLOR_BLACK, _T("[Madrigal's Gift] Logic error: unreachable statement.") );
 }
 
 
@@ -236,7 +236,7 @@ void CWndMadrigalGift::OnDraw( C2DRender* p2DRender )
 {
 	if( NULL == p2DRender )
 		return ;
-	
+
 	const BYTE byMaxPoint = 100;
 
 	float fDegree = static_cast<float>( ( 360.0f * m_byPointPercent ) / byMaxPoint );
@@ -255,19 +255,19 @@ void CWndMadrigalGift::OnDraw( C2DRender* p2DRender )
 		D3DXMATRIX mRotZ;
 		D3DXMatrixIdentity( &mRotZ );
 		D3DXMatrixRotationZ( &mRotZ, fRadian );
-	
-		D3DXVec2TransformCoord( &vRot, &vStandardAxis, &mRotZ );  
-			
-		vRot = vCenterPos - vRot; 
 
-		p2DRender->RenderFillTriangle(	m_ptRoundGaugeCenter, 
-										CPoint( (int)vStandardPos.x, (int)vStandardPos.y ), 
-										CPoint( (int)vRot.x, (int)vRot.y ), 
-										m_dwRoundGaugeColor, 
-										m_dwRoundGaugeColor, 
+		D3DXVec2TransformCoord( &vRot, &vStandardAxis, &mRotZ );
+
+		vRot = vCenterPos - vRot;
+
+		p2DRender->RenderFillTriangle(	m_ptRoundGaugeCenter,
+										CPoint( (int)vStandardPos.x, (int)vStandardPos.y ),
+										CPoint( (int)vRot.x, (int)vRot.y ),
+										m_dwRoundGaugeColor,
+										m_dwRoundGaugeColor,
 										m_dwRoundGaugeColor
 									 );
-			
+
 		vStandardPos = vRot;
 	}
 
@@ -367,12 +367,12 @@ CEditString CWndMadrigalGift::GetToolTipText()
 			break;
 		default:
 			{
-				FLERROR_ASSERT_LOG_RETURN( NULL, strResult, _T("[Madrigal's Gift] Nonexistent gift stage. Tooltip string not found.") );	
+				FLERROR_ASSERT_LOG_RETURN( NULL, strResult, _T("[Madrigal's Gift] Nonexistent gift stage. Tooltip string not found.") );
 			}
-			break;	
+			break;
 	}
 
-	FLERROR_ASSERT_LOG_RETURN( NULL, strResult, _T("[Madrigal's Gift] Logic error: unreachable statement.") );	
+	FLERROR_ASSERT_LOG_RETURN( NULL, strResult, _T("[Madrigal's Gift] Logic error: unreachable statement.") );
 }
 
 
@@ -391,7 +391,7 @@ CString CWndMadrigalGift::GetCurrentLevelForCompensationToolTipText()
 			strToolTip.Format( prj.GetText( TID_MMI_MADRIGALGIFT_TEXT06 ), ( BYTE )m_eStep, prj.GetText( TID_MMI_JOBGRADE_MASTER_TEXT ), m_wLevelForCompensation );
 			break;
 		case LEGEND_CLASS_HERO:
-		case LEGEND_CLASS_LEGEND_HERO:		
+		case LEGEND_CLASS_LEGEND_HERO:
 			strToolTip.Format( prj.GetText( TID_MMI_MADRIGALGIFT_TEXT06 ), ( BYTE )m_eStep, prj.GetText( TID_MMI_JOBGRADE_HERO_TEXT ), m_wLevelForCompensation );
 			break;
 
@@ -419,7 +419,7 @@ CString CWndMadrigalGift::GetNextLevelForCompensationToolTipText()
 			strToolTip.Format( prj.GetText( TID_MMI_MADRIGALGIFT_TEXT07 ), ( BYTE )(m_eStep + 1), prj.GetText( TID_MMI_JOBGRADE_MASTER_TEXT ), m_wLevelForCompensation + NEXT_INCREASELEVEL );
 			break;
 		case LEGEND_CLASS_HERO:
-		case LEGEND_CLASS_LEGEND_HERO:		
+		case LEGEND_CLASS_LEGEND_HERO:
 			strToolTip.Format( prj.GetText( TID_MMI_MADRIGALGIFT_TEXT07 ), ( BYTE )(m_eStep + 1), prj.GetText( TID_MMI_JOBGRADE_HERO_TEXT ), m_wLevelForCompensation + NEXT_INCREASELEVEL );
 			break;
 		default:
@@ -446,7 +446,7 @@ bool CWndMadrigalGift::DrawTooltip( C2DRender* p2DRender  )
 		return false;
 
 	CPoint	ptPoint( GetMousePoint() );
-	CRect	rtClientRect( m_rtRoundArrow );		
+	CRect	rtClientRect( m_rtRoundArrow );
 
 	if( FALSE == rtClientRect.PtInRect( ptPoint ) )
 		return false;
@@ -459,8 +459,8 @@ bool CWndMadrigalGift::DrawTooltip( C2DRender* p2DRender  )
 
 	ClientToScreen( &ptTemp );
 	ClientToScreen( &rtTemp );
-		
-	CEditString strToolTip( GetToolTipText() ); 
+
+	CEditString strToolTip( GetToolTipText() );
 	g_toolTip.PutToolTip( (DWORD)this , strToolTip, rtTemp, ptTemp, 3 );
 
 	return true;
@@ -478,7 +478,7 @@ bool CWndMadrigalGift::DrawRoundArrow( C2DRender* p2DRender  )
 		return false;
 
 	CPoint	ptPoint( GetMousePoint() );
-	CRect	rtClientRect( GetClientRect() );		
+	CRect	rtClientRect( GetClientRect() );
 
 	if( rtClientRect.PtInRect( ptPoint ) && m_pTexRoundArrow )
 		p2DRender->RenderTexture( m_rtRoundArrow.TopLeft(), m_pTexRoundArrow );

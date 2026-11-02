@@ -22,7 +22,7 @@ class IGlobalRewardAlarm
 public:
 	virtual void			SerializeOut_Info( CAr & ar, DWORD & dwTextID, _Ty & t ) = 0;		// Packet info
 	virtual void			SerializeOut_Rewarded( CAr & ar ) = 0;
-	
+
 	virtual void			SetRewardValue( const _Ty t )	= 0;
 	virtual _Ty				GetRewardValue() const			= 0;
 	virtual _Ty				GetBaseRewardValue() const		= 0;
@@ -42,11 +42,11 @@ public:
 
 
 	virtual void			SerializeOut_Info( CAr & ar );
-	
+
 	virtual BOOL			TryReward();
 	virtual void			Clean_ExpiredReward();
-	
-	
+
+
 private:
 	/*const*/ _ValueType					m_fRewardConst;
 	/*const*/ DWORD							m_dwRewardTextID;
@@ -99,7 +99,7 @@ _Ty FLGlobalRewardAlarm<_Ty>::GetBaseRewardValue() const
 
 
 
-//enum 
+//enum
 #define	REWARD_PRECISION		100
 
 
@@ -213,14 +213,14 @@ inline static FLGlobalRewardAlarm_AttackPower &		GLOBAL_REWARD_ALARM_ATTACK_POWE
 class FLItemReward_User : public IUserReward
 {
 public:
-	FLItemReward_User( const DWORD dwItemID, const short shItemCount, const DWORD dwRewardTextID ); 
+	FLItemReward_User( const DWORD dwItemID, const short shItemCount, const DWORD dwRewardTextID );
 	virtual ~FLItemReward_User();
 
 	virtual void			SerializeOut_Info( CAr & ar );
 
 	virtual void			Query_TryWriteRewardInfo( const DWORD dwContributionID, const FLTm & tmStart, const FLTm & tmEnd );
 	virtual BOOL			TryReward( const DWORD dwContributionID, FLWSUser & User );
-	
+
 private:
 	/*const*/ DWORD				m_dwItemID;
 	/*const*/ short				m_shItemCount;
@@ -270,7 +270,7 @@ private:
 //----------------------------------------------------------------------------------------------------------//
 
 template < class _ValueType >
-FLReward_Global<_ValueType>::FLReward_Global( IGlobalRewardAlarm< _ValueType > & globalData, const _ValueType t, const DWORD dwRewardTextID ) 
+FLReward_Global<_ValueType>::FLReward_Global( IGlobalRewardAlarm< _ValueType > & globalData, const _ValueType t, const DWORD dwRewardTextID )
 : m_pGlobalRewardAlarm( &globalData ), m_fRewardConst( t ), m_dwRewardTextID( dwRewardTextID ), m_bRewarded( FALSE )
 {
 

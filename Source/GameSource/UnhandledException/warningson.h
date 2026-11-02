@@ -15,5 +15,3 @@ the MS headers to compile.
 #pragma warning ( pop )
 
 #endif  /* _WARNINGSON_H */
-
-

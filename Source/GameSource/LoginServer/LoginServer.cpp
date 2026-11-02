@@ -67,7 +67,7 @@ BOOL	Script(LPCSTR lpszFileName);
 
 int APIENTRY WinMain(HINSTANCE hInstance, [[maybe_unused]] HINSTANCE hPrevInstance, [[maybe_unused]] LPSTR lpCmdLine, int nCmdShow)
 {
-#ifdef _XTRAP	
+#ifdef _XTRAP
 	FLXTrap_Server::GetInstance();
 #endif
 

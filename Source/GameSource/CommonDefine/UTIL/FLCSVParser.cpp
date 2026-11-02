@@ -5,19 +5,19 @@
 //
 //
 //FLCSVParser::FLCSVParser( const TCHAR * szFileName ) : m_g( m_vecData ), m_nIndex( 0 ), m_pBuff( NULL ), m_nBuffSize( 0 ), m_nReadBuff( 0 )
-//	CResFile file; 
+//	CResFile file;
 //
 //
 //
 //
-////	std::vector< std::string > vec; 
+////	std::vector< std::string > vec;
 ////	using namespace boost;
 ////	typedef tokenizer< escaped_list_separator< char > > CSVToken;
-////	CSVToken tk( m_pBuff, escaped_list_separator< char >( '\\', ',', '\"' ) ); 
-//////	for( CSVToken::iterator i( tk.begin() ); i != tk.end(); ++i )  
-//////	{    
-//////		vec.push_back(*i); 
-//////	} 
+////	CSVToken tk( m_pBuff, escaped_list_separator< char >( '\\', ',', '\"' ) );
+//////	for( CSVToken::iterator i( tk.begin() ); i != tk.end(); ++i )
+//////	{
+//////		vec.push_back(*i);
+//////	}
 //
 //
 //
@@ -38,9 +38,9 @@
 //	//	parser<ParserT> const&  p,
 //	//	parser<SkipT> const&    skip);
 //
-//	//parse_info< char > pi = parse( m_pBuff + m_nReadBuff, m_g, space_p );		
+//	//parse_info< char > pi = parse( m_pBuff + m_nReadBuff, m_g, space_p );
 //
 //
-//	//parse_info<> pi = parse( m_pBuff + m_nReadBuff, m_g, space_p );		
+//	//parse_info<> pi = parse( m_pBuff + m_nReadBuff, m_g, space_p );
 ////#undef min
 //

@@ -146,7 +146,7 @@ class CD3DCamera
     FLOAT       m_fAspect;
     FLOAT       m_fNearPlane;
     FLOAT       m_fFarPlane;
-    
+
 
 public:
     // Access functions

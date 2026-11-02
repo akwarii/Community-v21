@@ -17,28 +17,28 @@ class CAIBear : public CAIInterface
 	OBJID	m_idTarget;				// Attack target
 	D3DXVECTOR3	m_vTarget;			// Attack position.
 	int		m_nAppearCnt;			// Appearance counter.
-	
+
 	OBJID	m_idLastAttacker;		// The one who last attacked me.
 
 	BOOL	m_bDefenseMode;			// Defense stance mode.
-	
+
 	BOOL	MoveProcessIdle();
 	BOOL	MoveProcessRage();
 	BOOL	MoveProcessRunaway();
-	
+
 	BOOL	StopProcessIdle();
 
 	BOOL	SelectTarget( void );		// Select a target when it is re-attack timing.
-		
+
 	void Init( void );
 	void Destroy( void );
 
 public:
-	
+
 	CAIBear();
 	CAIBear( CObj* pObj );
 	virtual ~CAIBear();
-	
+
 	virtual void			InitAI();
 	virtual BOOL			IsIdleMode();
 
@@ -54,9 +54,8 @@ public:
 
 public:
 	MEMPOOLER_DECLARE( CAIBear );
-	
+
 	DECLARE_AISTATE( CAIBear )
 };
 
 #endif
-

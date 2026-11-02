@@ -9,9 +9,9 @@ extern	CChatting g_Chatting;
 
 /*
 	WndId : APP_VENDOR - Personal shop
-	CtrlId : WIDC_EDIT1 - 
+	CtrlId : WIDC_EDIT1 -
 	CtrlId : WIDC_STATIC1 - Shop name
-	CtrlId : WIDC_EDIT2 - 
+	CtrlId : WIDC_EDIT2 -
 	CtrlId : WIDC_STATIC2 - Sale list
 	CtrlId : WIDC_OK - OK
 	CtrlId : WIDC_CANCEL - Cancel
@@ -27,7 +27,7 @@ CWndVendor::CWndVendor()
 	m_pWndVendorBuy		= NULL;
 
 	m_pwndVenderMessage = NULL;
-		
+
 }
 
 CWndVendor::~CWndVendor()
@@ -69,13 +69,13 @@ void CWndVendor::OnDraw( C2DRender* p2DRender )
 
 void CWndVendor::OnInitialUpdate()
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 
 //sun: 8, // __S8_VENDOR_REVISION
 	SetTitle( prj.GetText( TID_GAME_VENDOR_TITLE ) );
 	m_wndctrlVendor.Create( WLVS_ICON | WBS_NODRAWFRAME, CRect( 5, 60, 440, 460 ), this, 100 );
 //!	m_wndctrlVendor.Create( WLVS_ICON | WBS_NODRAWFRAME, CRect( 18, 80, 220, 250 ), this, 100 );
-	
+
 	SetVendor( g_pPlayer );
 	if( g_pPlayer )
 	{
@@ -85,7 +85,7 @@ void CWndVendor::OnInitialUpdate()
 		}
 	}
 //sun: 11, Pouch
-	if(GetWndBase( APP_BAG_EX )) 
+	if(GetWndBase( APP_BAG_EX ))
 		GetWndBase( APP_BAG_EX )->Destroy();
 
 	if( g_WndMng.m_pWndTrade || g_WndMng.m_pWndShop||g_WndMng.m_pWndShop_Cart || g_WndMng.m_pWndBank || g_WndMng.m_pWndGuildBank)
@@ -93,13 +93,13 @@ void CWndVendor::OnInitialUpdate()
 		Destroy();
 		return;
 	}
-	
+
 	if( g_WndMng.m_bAllAction == FALSE )
 	{
 		Destroy();
 		return;
 	}
-	
+
 //sun: 8, // __S8_PK
 	if( g_pPlayer->IsChaotic() )
 	{
@@ -131,13 +131,13 @@ void CWndVendor::OnInitialUpdate()
 		point	= ptInventory - CPoint( rcVendor.Width(), 0 );
 	else
 		point	= ptInventory + CPoint( rcInventory.Width(), 0 );
-	Move( point ); 
-} 
+	Move( point );
+}
 
 void CWndVendor::ReloadItemList()
 {
 //sun: 11, Personal shop improvements
-	// Load the backed-up list 	
+	// Load the backed-up list
 	if( !g_pPlayer->m_vtInfo.IsVendorOpen() )
 	{
 		for( int i = 0; i < MAX_VENDITEM; i++ )
@@ -149,10 +149,10 @@ void CWndVendor::ReloadItemList()
 				{
 					if( pItemElem->m_dwObjId == 0 ) continue;
 					// 100304_mirchang vendor item check
-					if( g_Neuz.m_aSavedInven[i].m_dwObjId == pItemElem->m_dwObjId 
+					if( g_Neuz.m_aSavedInven[i].m_dwObjId == pItemElem->m_dwObjId
 						&& g_Neuz.m_aSavedInven[i].m_dwItemId == pItemElem->m_dwItemId )
 					{
-						// If the counts differ, adjust the count 	
+						// If the counts differ, adjust the count
 						if(g_Neuz.m_aSavedInven[i].m_nExtra > pItemElem->m_nItemNum)
 						{
 							// 100304_mirchang vendor item check
@@ -175,7 +175,7 @@ void CWndVendor::ReloadItemList()
 BOOL CWndVendor::Process()
 {
 //sun: 11, Personal shop improvements
-	// Hide the reset button once trading starts 
+	// Hide the reset button once trading starts
 	CWndButton* pButton	= (CWndButton*)GetDlgItem( WIDC_RESET );
 	if(g_pPlayer->m_vtInfo.IsVendorOpen())
 		pButton->SetVisible( FALSE );
@@ -185,16 +185,16 @@ BOOL CWndVendor::Process()
 	return CWndBase::Process();
 }
 
-BOOL CWndVendor::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
+BOOL CWndVendor::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
 	if( g_eLocal.GetState( EVE_SCHOOL ) )
 		return FALSE;
 
-	if( g_WndMng.GetWndBase( APP_TRADE ) || 
-		g_WndMng.GetWndBase( APP_SHOP_ ) || 
-		g_WndMng.GetWndBase( APP_BANK ) || 
+	if( g_WndMng.GetWndBase( APP_TRADE ) ||
+		g_WndMng.GetWndBase( APP_SHOP_ ) ||
+		g_WndMng.GetWndBase( APP_BANK ) ||
 		g_WndMng.GetWndBase( APP_GUILD_BANK )||
-		g_WndMng.GetWndBase( APP_SHOP_CART_ ))// _JIN_SHOP_CART		
+		g_WndMng.GetWndBase( APP_SHOP_CART_ ))// _JIN_SHOP_CART
 	{
 		return FALSE;
 	}
@@ -209,7 +209,7 @@ BOOL CWndVendor::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 //!	return InitDialog( g_Neuz.GetSafeHwnd(), APP_VENDOREX, 0, 0, pWndParent );
 }
 
-BOOL CWndVendor::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
+BOOL CWndVendor::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
@@ -219,18 +219,18 @@ void CWndVendor::OnSize( UINT nType, int cx, int cy )
 	CWndNeuz::OnSize( nType, cx, cy );
 }
 
-void CWndVendor::OnLButtonUp( UINT nFlags, CPoint point ) 
+void CWndVendor::OnLButtonUp( UINT nFlags, CPoint point )
 {
 
 }
 
-void CWndVendor::OnLButtonDown( UINT nFlags, CPoint point ) 
+void CWndVendor::OnLButtonDown( UINT nFlags, CPoint point )
 {
 
 }
 
-BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( message == 100 && nID == 100 )
 	{
 		LPSHORTCUT pShortcut	= (LPSHORTCUT)pLResult;
@@ -270,11 +270,11 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					*/
 
 					int iIndex	= pShortcut->m_dwData - 100;
-					if( 0 <= iIndex && iIndex < MAX_VENDITEM )						
+					if( 0 <= iIndex && iIndex < MAX_VENDITEM )
 					{
 						if( m_pVendor->m_vtInfo.GetItem( iIndex ) != NULL )
 							return FALSE;
-						
+
 						if( IsUsingItem( pItemBase ) == FALSE && m_pVendor->IsActiveMover() && !m_pVendor->m_vtInfo.IsVendorOpen() )
 						{
 							SAFE_DELETE( m_pWndRegVend );
@@ -311,8 +311,8 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					continue;
 
 				nGold += ((FLItemElem*)pItemBase)->m_nCost * pItemBase->GetExtra();
-			}					
-			
+			}
+
 			if( nGold <= 0 || 2100000000 <= nGold )
 			{
 				g_WndMng.OpenMessageBox( _T(prj.GetText(TID_GAME_VENDOR_MAX_ALL_GOLD)), MB_OK, this );
@@ -331,7 +331,7 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				return TRUE;
 			}
 
-			if( prj.IsInvalidName( strVendor ) 
+			if( prj.IsInvalidName( strVendor )
 				|| prj.IsAllowedLetter( strVendor, TRUE ) == FALSE		//sun: 10, __RULE_0615
 				)
 			{
@@ -341,7 +341,7 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			//END------------------------
 
 			g_WndMng.WordChange( strVendor );
-			
+
 
 			CString strFormat = strVendor;
 
@@ -350,10 +350,10 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				pWndEdit->m_string	= strFormat;
 				pWndEdit->m_string.GetTextFormat(strFormat);
 			}
-			
+
 //sun: 8, // __S8_VENDOR_REVISION
 			CWndVendorConfirm* pBox = new CWndVendorConfirm;
-			g_WndMng.OpenCustomBox( "", pBox );			
+			g_WndMng.OpenCustomBox( "", pBox );
 			pBox->SetVendorName( strFormat );
 			pBox->SetValue( prj.GetText( TID_GAME_VENDOR_START ) );
 
@@ -367,7 +367,7 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			if( g_pPlayer->m_vtInfo.IsVendorOpen() )
 			{
 				CWndVendorConfirm* pBox = new CWndVendorConfirm;
-				g_WndMng.OpenCustomBox( "", pBox );			
+				g_WndMng.OpenCustomBox( "", pBox );
 				pBox->SetValue( prj.GetText( TID_GAME_VENDOR_STOP ) );
 				return FALSE;
 			}
@@ -390,7 +390,7 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			if( bChattingRoom )
 			{
 			//sun: 11, Personal shop improvements
-				if(!m_pwndVenderMessage) 
+				if(!m_pwndVenderMessage)
 				{
 					m_pwndVenderMessage = new CWndVendorMessage;
 
@@ -410,13 +410,13 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 //sun: 11, Personal shop improvements
 		else if(nID == WIDC_RESET)
 		{
-			
+
 			FLItemBase	apItem_VT[MAX_VENDITEM];		/// vendor and trader share pointer array
 			ZeroMemory( apItem_VT, sizeof( apItem_VT ) );
 
 				for( int i = 0; i < MAX_VENDITEM; i++ )
 				{
-					// Clear the list. 
+					// Clear the list.
 					FLItemBase* pItemBase = g_pPlayer->m_vtInfo.GetItem(i);
 					if( pItemBase != NULL )
 					{
@@ -430,7 +430,7 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 void CWndVendor::OnDestroyChildWnd( CWndBase* pWndChild )
@@ -474,13 +474,13 @@ void CWndVendor::OnDestroy( void )
 }
 
 
-CWndVendorMessage::CWndVendorMessage() 
+CWndVendorMessage::CWndVendorMessage()
 {
 	m_nIsOwner = FALSE;		//sun: 11, Personal shop improvements
-} 
+}
 
-CWndVendorMessage::~CWndVendorMessage() 
-{ 
+CWndVendorMessage::~CWndVendorMessage()
+{
 //sun: 11, Personal shop improvements
 	m_wndChat.Destroy();
 	if( m_nIsOwner )
@@ -488,24 +488,24 @@ CWndVendorMessage::~CWndVendorMessage()
 		m_wndInfo.Destroy();
 	}
 
-} 
-void CWndVendorMessage::OnDraw( C2DRender* p2DRender ) 
-{ 
-	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 ); 
-	
+}
+void CWndVendorMessage::OnDraw( C2DRender* p2DRender )
+{
+	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
+
 	pWndList->ResetContent();
 
 	for( int i = 0 ; i < g_Chatting.GetChattingMember(); ++i )
 	{
 		pWndList->AddString( g_Chatting.m_szName[i] );
 	}
-} 
-void CWndVendorMessage::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndVendorMessage::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
-	
+
 	pWndEdit->AddWndStyle( EBS_AUTOVSCROLL );
 	pWndEdit->SetNativeMode();
 
@@ -517,7 +517,7 @@ void CWndVendorMessage::OnInitialUpdate()
 
 	m_wndChat.Create(WBS_NODRAWFRAME, CRect( 0, 0, 300, 220 ), pWndTabCtrl, 10 );
 	m_wndChat.AddWndStyle(WBS_VSCROLL);
-	
+
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 	tabTabItem.pszText = prj.GetText(TID_APP_DIALOG); //"Talk"
 	tabTabItem.pWndBase = &m_wndChat;
@@ -532,13 +532,13 @@ void CWndVendorMessage::OnInitialUpdate()
 		tabTabItem.pWndBase = &m_wndInfo;
 		pWndTabCtrl->InsertItem( 1, &tabTabItem );
 	}
-		
+
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 void CWndVendorMessage::InitSize( void )
 {
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -548,36 +548,36 @@ void CWndVendorMessage::InitSize( void )
 	MoveParentCenter();
 }
 // Calling this function for the first time opens the window.
-BOOL CWndVendorMessage::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndVendorMessage::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_VENDOREX_CHAT, 0, CPoint( 0, 0 ), pWndParent );
-} 
-BOOL CWndVendorMessage::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+}
+BOOL CWndVendorMessage::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndVendorMessage::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
 	AdjustMinRect( &rectWnd, 16 * 10, 16 * 10 );
 	CWndNeuz::SetWndRect( rectWnd, bOnSize );
 }
 void CWndVendorMessage::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndVendorMessage::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndVendorMessage::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndVendorMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndVendorMessage::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndVendorMessage::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndVendorMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	CWndEdit* pWndText = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	switch(nID)
 	{
-		case WIDC_EDIT1: // Body 
+		case WIDC_EDIT1: // Body
 			if( message == EN_RETURN)
 			{
 				if( pWndText->m_string.IsEmpty() == FALSE )
@@ -597,7 +597,7 @@ BOOL CWndVendorMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 				}
 			}
 			break;
-		case WIDC_BUTTON1: // Body 
+		case WIDC_BUTTON1: // Body
 			{
 				if( pWndText->m_string.IsEmpty() == FALSE )
 				{
@@ -623,8 +623,8 @@ BOOL CWndVendorMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			}
 			break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 void CWndVendorMessage::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
 {
 //sun: 11, Personal shop improvements
@@ -634,7 +634,7 @@ void CWndVendorMessage::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
 		strMessage.Format( "#cffff0000%s%s :#nc\n  %s\n", lpszFrom, prj.GetText(TID_GAME_FROM3), lpszMessage );
 	else
 		strMessage.Format( "#cff0000ff%s%s :#nc\n  %s\n", lpszFrom, prj.GetText(TID_GAME_FROM3), lpszMessage );
-	
+
 	m_wndChat.AddString( strMessage );
 	m_wndChat.m_wndScrollBar.SetMaxScrollPos();
 
@@ -650,9 +650,9 @@ void CWndVendorMessage::AddChattingMemver(LPCTSTR lpszName)
 
 		CString strMessage;
 		strMessage.Format( "#cffff0000%s\n", str.GetString() );
-		
+
 		m_wndInfo.AddString( strMessage );
-		m_wndInfo.m_wndScrollBar.SetMaxScrollPos();	
+		m_wndInfo.m_wndScrollBar.SetMaxScrollPos();
 	}
 
 }
@@ -667,7 +667,7 @@ void CWndVendorMessage::WriteBuyInfo(char *pBuyerName, CString strItem, int nIte
 
 		CString strMessage;
 		strMessage.Format( "#cff0000ff%s\n", str.GetString() );
-		
+
 		m_wndInfo.AddString( strMessage );
 		m_wndInfo.m_wndScrollBar.SetMaxScrollPos();
 	}
@@ -683,7 +683,7 @@ void CWndVendorMessage::RemoveChattingMemver(LPCTSTR lpszName)
 
 		CString strMessage;
 		strMessage.Format( "#cffff0000%s\n", str.GetString() );
-		
+
 		m_wndInfo.AddString( strMessage );
 		m_wndInfo.m_wndScrollBar.SetMaxScrollPos();
 	}
@@ -698,12 +698,12 @@ void CWndVendorConfirm::SetValue( CString str )
 {
 	m_wndText.SetString( str );
 }
-BOOL CWndVendorConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
-	return  CWndMessageBox::Initialize( "", pWndParent, MB_OKCANCEL );	
-} 
-BOOL CWndVendorConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndVendorConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
+	return  CWndMessageBox::Initialize( "", pWndParent, MB_OKCANCEL );
+}
+BOOL CWndVendorConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case IDOK:
@@ -729,6 +729,6 @@ BOOL CWndVendorConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 		Destroy();
 		break;
 	}
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

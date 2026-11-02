@@ -20,15 +20,15 @@
    CSfxParticleMng      CSfxBill
          |                 |
 		 +-----------------+
-               
-			   CModel 
+
+			   CModel
                   |
               CModelSfx // sfx manager
 
  */
 // sfx obj base class
 #if 0
-class CSfxObj 
+class CSfxObj
 {
 public:
 	D3DXVECTOR3		m_vPos  ; // Object coordinates
@@ -46,7 +46,7 @@ virtual	CModel* LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwType, DWORD dwI
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 #endif	// __WORLDSERVER
 };
-enum PARTICLEACCELTYPE 
+enum PARTICLEACCELTYPE
 {
 	PARTICLEACCELTYPE_FACTOR,
 	PARTICLEACCELTYPE_VECTOR,

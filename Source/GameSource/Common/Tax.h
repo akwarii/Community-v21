@@ -10,10 +10,10 @@
 #ifdef __DBSERVER
 #include "../DatabaseServer/dbcontroller.h"
 
-enum {	QUERY_TAX_LOAD, 
+enum {	QUERY_TAX_LOAD,
 		QUERY_TAX_PAY,
 		QUERY_TAX_CHANGENEXT,
-		QUERY_TAX_SETNEXT_SECRETROOMWINGUILD, 
+		QUERY_TAX_SETNEXT_SECRETROOMWINGUILD,
 		QUERY_TAX_SETNEXT_LORD,
 		QUERY_TAX_SETNEXT_TAXRATE,
 		QUERY_TAX_ADDTAX,
@@ -69,7 +69,7 @@ struct __TAXINFO
 	BOOL			bSetTaxRate;
 	TAXDETAILMAP	mapTaxDetail;
 	DWORD			dwNextPlayerID;
-	
+
 	__TAXINFO()
 	{
 		dwCurrPlayerID	= NULL_ID;
@@ -90,7 +90,7 @@ public:
 
 	static CTax* GetInstance( void );
 	void Serialize( CAr & ar );
-	
+
 	int m_nMinTaxRate;					// Minimum tax rate
 	int m_nMaxTaxRate;					// Maximum tax rate
 
@@ -101,7 +101,7 @@ public:
 	void SetNextLord( DWORD dwIdPlayer );
 	void SetNextTaxRate( BYTE nCont, int nSalesTaxRate, int nPurchaseTaxRate );
 	void SetApplyTaxRateNow();	// Force the next tax rate to apply with a GM command.
-	
+
 	void	UpdateTaxRate( const int nTaxRate );
 
 	BOOL AddTax( BYTE nCont, int nTax, BYTE nTaxKind );
@@ -113,7 +113,7 @@ public:
 
 #ifdef __DBSERVER
 	void LoadScript();
-	BOOL CheckPayTime();		// Check tax income payout time		
+	BOOL CheckPayTime();		// Check tax income payout time
 	void CheckChangeTime( BOOL bPay, BOOL bGameMaster = FALSE );		// Check next tax rate change time
 	void SetChangeNextTax();	// Change to next tax rate
 	float GetEarningRate( BYTE nCont, BYTE nTaxKind ); // Profit rate
@@ -126,7 +126,7 @@ public:
 	int m_nAdmissionSecretRoomRate;	// Eastern occupying guild entrance fee profit rate
 	int m_nAdmissionLordRate;		// Lord entrance fee profit rate
 	int m_nDBSaveCount;				// Frequency of saving to DB (number of entries)
-	
+
 	CLuaBase m_Lua;
 	CTaxDBController m_taxDBController;
 	std::string	m_strChangedDate;		// Time the tax rate was last changed

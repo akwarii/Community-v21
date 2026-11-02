@@ -172,7 +172,7 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
 {
 	WNDCLASSEX wcex;
 
-	wcex.cbSize = sizeof(WNDCLASSEX); 
+	wcex.cbSize = sizeof(WNDCLASSEX);
 
 	wcex.style			= CS_HREDRAW | CS_VREDRAW;
 	wcex.lpfnWndProc	= (WNDPROC)WndProc;
@@ -220,7 +220,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	{
 		return FALSE;
 	}
-	
+
 	if( CQuery::EnableConnectionPooling() )
 		FLTRACE_LOG( PROGRAM_NAME, _T( "EnableConnectionPooling" ) );
 
@@ -266,7 +266,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	}
 	SetTimer( hWnd, TID_POSTPROC, MIN( 1 ), NULL );
 
-	
+
 
 	if( !CEventGeneric::GetInstance()->LoadScript( "propEvent.script" ) )
 	{
@@ -312,7 +312,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	{
 		return FALSE;
 	}
-	
+
 	if( !CDPTrans::GetInstance()->StartServer( g_szWorldBindIP, PN_DBSRVR_1, FLNormalProtocol::GetInstance() ) )
 	{
 		return FALSE;
@@ -362,7 +362,7 @@ void ExitInstance( void )
 
 	UninitializeNetLib();
 }
-  
+
 
 LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 {
@@ -370,10 +370,10 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	PAINTSTRUCT ps;
 	HDC hdc;
 
-	switch (message) 
+	switch (message)
 	{
 		case WM_COMMAND:
-			wmId    = LOWORD(wParam); 
+			wmId    = LOWORD(wParam);
 			// Parse the menu selections:
 			switch (wmId)
 			{
@@ -388,7 +388,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 						int nNum = 100;
 						ar << nNum;
 						u_long nBufSize;
-						LPBYTE lpBuf	= ar.GetBuffer( &nBufSize ); 
+						LPBYTE lpBuf	= ar.GetBuffer( &nBufSize );
 						CDPTrans::GetInstance()->OnSaveConcurrentUserNumber( ar, DPID_UNKNOWN, DPID_UNKNOWN, DPID_UNKNOWN, lpBuf, nBufSize );
 						break;
 					}
@@ -447,7 +447,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 					case TIMER_ID_EVENT_GENERIC:
 						{
 							if( CEventGeneric::GetInstance()->Run() )
-							CDPTrans::GetInstance()->SendEventFlag( CEventGeneric::GetInstance()->GetFlag() ); 
+							CDPTrans::GetInstance()->SendEventFlag( CEventGeneric::GetInstance()->GetFlag() );
 							prj.m_EventLua.m_Access.Enter();
 
 							if( prj.m_EventLua.IsNoticeTime() )
@@ -466,7 +466,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 							PostQueuedCompletionStatus( g_DbManager.m_hIOCPGuild, 1, NULL, &lpDbOverlappedPlus->Overlapped );
 						}
 						break;
-						
+
 					default:
 						break;
 				}
@@ -611,37 +611,37 @@ BOOL Script( LPCSTR lpszFileName )
 #else
 				FLStrcpy(db.DB_ADMIN_PASS_LOG, _countof(db.DB_ADMIN_PASS_LOG), s.Token);
 #endif
-				FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), db.DB_ADMIN_PASS_LOG ); 
+				FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), db.DB_ADMIN_PASS_LOG );
 			}
 			else if( s.Token == "DB_PWD_CHARACTER" )
 			{
 				s.GetToken();
 #ifdef __PWD_CRYPT_DB
-				::GetPWDFromToken( s.Token, db.DB_ADMIN_PASS_CHARACTER01 ); 
+				::GetPWDFromToken( s.Token, db.DB_ADMIN_PASS_CHARACTER01 );
 #else
 				FLStrcpy(db.DB_ADMIN_PASS_CHARACTER01, _countof(db.DB_ADMIN_PASS_CHARACTER01), s.Token);
 #endif
-				FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), db.DB_ADMIN_PASS_CHARACTER01 ); 
+				FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), db.DB_ADMIN_PASS_CHARACTER01 );
 			}
 			else if( s.Token == "DB_PWD_BACKEND" )
 			{
 				s.GetToken();
 #ifdef __PWD_CRYPT_DB
-				::GetPWDFromToken( s.Token, db.DB_ADMIN_PASS_BACKSYSTEM ); 
+				::GetPWDFromToken( s.Token, db.DB_ADMIN_PASS_BACKSYSTEM );
 #else
 				FLStrcpy(db.DB_ADMIN_PASS_BACKSYSTEM, _countof(db.DB_ADMIN_PASS_BACKSYSTEM), s.Token);
 #endif
-				FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), db.DB_ADMIN_PASS_BACKSYSTEM ); 
+				FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), db.DB_ADMIN_PASS_BACKSYSTEM );
 			}
 			else if( s.Token == "DB_PWD_ITEMUPDATE" )
 			{
 				s.GetToken();
 #ifdef __PWD_CRYPT_DB
-				::GetPWDFromToken( s.Token, db.DB_ADMIN_PASS_ITEMUPDATE ); 
+				::GetPWDFromToken( s.Token, db.DB_ADMIN_PASS_ITEMUPDATE );
 #else
 				FLStrcpy(db.DB_ADMIN_PASS_ITEMUPDATE, _countof(db.DB_ADMIN_PASS_ITEMUPDATE), s.Token);
 #endif
-				FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), db.DB_ADMIN_PASS_ITEMUPDATE ); 
+				FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), db.DB_ADMIN_PASS_ITEMUPDATE );
 			}
 			else if( s.Token == "SLOT_DONOT_CREATE" )
 			{

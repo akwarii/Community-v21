@@ -41,7 +41,6 @@ void CWndGold::OnLButtonDown(UINT nFlags, CPoint point)
 	m_GlobalShortcut.Empty();
 	m_GlobalShortcut.m_dwShortcut	= SHORTCUT_ITEM;
 	m_GlobalShortcut.m_pFromWnd		= this;
-	m_GlobalShortcut.m_pTexture		= m_pTexture; 
+	m_GlobalShortcut.m_pTexture		= m_pTexture;
 	m_GlobalShortcut.m_dwData		= NULL;
 }
-

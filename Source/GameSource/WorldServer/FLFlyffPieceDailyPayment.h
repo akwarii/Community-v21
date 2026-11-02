@@ -115,7 +115,7 @@ struct T_PLAYER_INDEX_KEY
 	}
 
 	bool	operator < ( const T_PLAYER_INDEX_KEY & rhs ) const
-	{	
+	{
 		return ( dwPlayerID == rhs.dwPlayerID ) ? ( dwIndex < rhs.dwIndex ) : ( dwPlayerID < rhs.dwPlayerID );
 	}
 };
@@ -153,7 +153,7 @@ class FLFlyffPieceDailyPayment
 		void	Load();
 
 		bool	IsActivate() const;
-		
+
 		bool	SetBurningMode( const T_BURNING_MODE & kMode );
 		bool	InitializeBurningMode();
 		bool	IsActivateBurningMode( const E_BURNING_MODE eBurningMode ) const;
@@ -197,7 +197,7 @@ class FLFlyffPieceDailyPayment
 
 		bool	CanDailyPayment( FLWSUser* pUser, const DWORD dwIndex, const DWORD dwCurrTick );
 		bool	DoDailyPayment( FLWSUser* pUser, const DWORD dwIndex ) const;
-		
+
 		bool	IsExistPlayerTick( const T_PLAYER_INDEX_KEY & kKey ) const;
 		bool	InsertPlayerTick( const T_PLAYER_INDEX_KEY & kKey, const DWORD dwCurrTick );
 		bool	UpdatePlayerTick( const T_PLAYER_INDEX_KEY & kKey, const DWORD dwCurrTick );

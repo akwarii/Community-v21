@@ -43,12 +43,12 @@
 
 #if	  defined(__INTERNALSERVER)			// Internal office test server
 
-	#define		__GUILDVOTE				// Guild vote 
+	#define		__GUILDVOTE				// Guild vote
 
-#elif defined(__MAINSERVER)				// External live server 
+#elif defined(__MAINSERVER)				// External live server
 
 	#define		__IDC
 
-#endif	// end - defines per server type 
+#endif	// end - defines per server type
 
 #endif

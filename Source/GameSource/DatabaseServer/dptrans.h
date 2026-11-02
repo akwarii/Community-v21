@@ -50,7 +50,7 @@ public:
 
 	void	OnQueryMailBox( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 
-	
+
 	//////////////////////////////////////////////////////////////////////////
 	void	OnQueryMailBoxCount( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnQueryMailBoxReq( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
@@ -79,9 +79,9 @@ public:
 
 	void	OnEveRecommend( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 
-	// Let's move this below USES_PFNENTRIES; later 
+	// Let's move this below USES_PFNENTRIES; later
 	void	OnSaveConcurrentUserNumber( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
-	
+
 	USES_PFNENTRIES( CDPTrans, ( CAr & ar, DPID, DPID, DPID, LPBYTE lpBuf, u_long uBufSize ) );
 //	Handlers
 	void	OnAddConnection( DPID dpid );
@@ -188,7 +188,7 @@ public:
 	// Send the cooldown of that lord skill
 	void	SendLordSkillTick( CLordSkill* pSkills );
 	// Send the remaining ticks of that lord event
-	void	SendLEventTick( ILordEvent* pEvent ); 
+	void	SendLEventTick( ILordEvent* pEvent );
 private:
 	// /lordbid
 	void	OnElectionAddDeposit( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
@@ -338,7 +338,7 @@ private:
 	//////////////////////////////////////////////////////////////////////////
 
 	// Cooperative donation
-private:		
+private:
 	void	OnCooperativeContributions_Contribute( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnCooperativeContributions_GetContributed( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnCooperativeContributions_GetRanking( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );

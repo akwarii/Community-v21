@@ -21,13 +21,13 @@ CSkyBox::CSkyBox()
 	{
 		m_nFall=300;
 	}
-	for( int i = 0; i < (int)( m_nFall ); i++ )  
+	for( int i = 0; i < (int)( m_nFall ); i++ )
 	{
 		m_vFall[ i ] = D3DXVECTOR3( 0, 0, 0 );
 		m_vVelocity[ i ] = D3DXVECTOR3( 0, 0.3f, 0 );
 	}
 	m_bOldSkyBox=FALSE;
-	m_nWeather = WEATHER_NONE; 
+	m_nWeather = WEATHER_NONE;
 
 	m_bLockWeather = FALSE;
 
@@ -85,7 +85,7 @@ void CSkyBox::InitFall()
 		FLERROR_LOG( PROGRAM_NAME, _T( "LoadTextureFromRes Default" ) );
 	}
 
-	for( int i = 0; i < (int)( m_nFall ); i++ ) 
+	for( int i = 0; i < (int)( m_nFall ); i++ )
 	{
 		m_vFall[i].x = g_pPlayer->GetPos().x + ( float( rand() - RAND_MAX / 2 ) / RAND_MAX * 25 );
 		m_vFall[i].z = g_pPlayer->GetPos().z + ( float( rand() - RAND_MAX / 2 ) / RAND_MAX * 25 );
@@ -111,7 +111,7 @@ void CSkyBox::Process()
 {
 	if(!g_Option.m_nWeatherEffect) return;
 
-	if( m_pWorld ) 
+	if( m_pWorld )
 	{
 		if( m_pWorld->GetID() == WI_WORLD_KEBARAS ) {
 			if( CWorld::m_skyBox.GetWeather() != WEATHER_SNOW ) {
@@ -123,13 +123,13 @@ void CSkyBox::Process()
 
 		if( m_nWeather == WEATHER_RAIN )
 		{
-			for( int i = 0; i < (int)( m_nFall ); i++ ) 
+			for( int i = 0; i < (int)( m_nFall ); i++ )
 			{
 				FLOAT fheight = m_pWorld->GetLandHeight_Fast( m_vFall[ i ].x, m_vFall[ i ].z ) - 1.0f;
 				if( fheight == 0 ) fheight = 100000.0f;
 				if( 1 ) //m_timerWeather.IsTimeOut() == FALSE )
 				{
-					if( fheight > m_vFall[ i ].y ) 
+					if( fheight > m_vFall[ i ].y )
 					{
 						if( xRandom(10) >= 7 )
 						{
@@ -137,13 +137,13 @@ void CSkyBox::Process()
 							D3DXVECTOR3 vec3Tri[3];
 							m_pWorld->GetLandTri( m_vFall[ i ].x, m_vFall[ i ].z, vec3Tri );
 							FLOAT ffHeight = m_pWorld->GetLandHeight( m_vFall[ i ].x, m_vFall[ i ].z );
-									
+
 							D3DXVECTOR3 vVector1 = vec3Tri[2] - vec3Tri[0];
 							D3DXVECTOR3 vVector2 = vec3Tri[1] - vec3Tri[0];
 							D3DXVECTOR3 vNormal;
-							D3DXVec3Cross( &vNormal, &vVector1, &vVector2);	
+							D3DXVec3Cross( &vNormal, &vVector1, &vVector2);
 							D3DXVec3Normalize( &vNormal, &vNormal );
-								
+
 							D3DXVECTOR3 v3Up = D3DXVECTOR3( 0.0f, -1.0f, 0.0f );
 							D3DXVECTOR3 v3Cross;
 							FLOAT fDot;
@@ -151,7 +151,7 @@ void CSkyBox::Process()
 							D3DXVec3Cross( &v3Cross, &v3Up, &vNormal );
 							fDot = D3DXVec3Dot( &v3Up, &vNormal );
 							fTheta = acos( fDot );
-							
+
 							D3DXQUATERNION qDirMap;
 							D3DXQuaternionRotationAxis( &qDirMap, &v3Cross, fTheta );
 
@@ -160,11 +160,11 @@ void CSkyBox::Process()
 
 							D3DXVECTOR3 vYPW;
 							QuaternionRotationToYPW( qDirMap, vYPW );
-							
+
 							// If there is water, apply the water effect
 							LPWATERHEIGHT pWaterHeight = m_pWorld->GetWaterHeight( m_vFall[ i ] );
 
-							if( pWaterHeight && 
+							if( pWaterHeight &&
 								( pWaterHeight->byWaterTexture & (byte)(~MASK_WATERFRAME) )	== WTYPE_WATER )
 							{
 								FLOAT fHeight = (FLOAT)pWaterHeight->byWaterHeight;
@@ -174,26 +174,26 @@ void CSkyBox::Process()
 
 								fscal *= 0.1f;
 
-								pObj->SetScale( D3DXVECTOR3( fscal, fscal, fscal ) ); 
+								pObj->SetScale( D3DXVECTOR3( fscal, fscal, fscal ) );
 							}
 							else
 							{
 								FLOAT fscal = xRandom(2)+0.05f;
 								CSfx *pObj = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 72, XI_GEN_RAINCIRCLE01 ), v3Pos );
 								fscal *= 0.1f;
-								pObj->SetScale( D3DXVECTOR3( fscal, fscal, fscal ) ); 
+								pObj->SetScale( D3DXVECTOR3( fscal, fscal, fscal ) );
 
 								pObj->m_pSfxObj->m_vRotate.x = D3DXToDegree(vYPW.x);
 								pObj->m_pSfxObj->m_vRotate.y = D3DXToDegree(vYPW.y);
 								pObj->m_pSfxObj->m_vRotate.z = D3DXToDegree(vYPW.z);
-								
+
 							}
 						}
 						m_vFall[i].x = g_pPlayer->GetPos().x+ (float(rand()-RAND_MAX/2)/RAND_MAX*25);
 						m_vFall[i].z = g_pPlayer->GetPos().z+ (float(rand()-RAND_MAX/2)/RAND_MAX*25);
 						m_vFall[i].y = g_pPlayer->GetPos().y+10+(float(rand())/RAND_MAX*10);
 					}
-					else 
+					else
 					{
 						m_vFall[ i ] += m_vVelocity[ i ] * 1.5;
 					}
@@ -201,7 +201,7 @@ void CSkyBox::Process()
 				}
 				else
 				// Timed out. Done.
-				if( fheight < m_vFall[ i ].y ) 
+				if( fheight < m_vFall[ i ].y )
 				{
 					bFall = TRUE;
 					m_vFall[ i ] += m_vVelocity[ i ] * 1.5; // Faster than snow
@@ -211,31 +211,31 @@ void CSkyBox::Process()
 		else
 		if( m_nWeather == WEATHER_SNOW || m_nWeather == WEATHER_SAKURA || m_nWeather == WEATHER_LEAF )
 		{
-			for( int i = 0; i < (int)( m_nFall ); i++) 
+			for( int i = 0; i < (int)( m_nFall ); i++)
 			{
 				FLOAT fheight = m_pWorld->GetLandHeight_Fast( m_vFall[ i ].x, m_vFall[ i ].z ) - 1.0f;
-				if( fheight == 0 ) 
+				if( fheight == 0 )
 					fheight = 100000.0f;
 				if( 1 ) //m_timerWeather.IsTimeOut() == FALSE )
 				{
-					if( fheight > m_vFall[ i ].y ) 
+					if( fheight > m_vFall[ i ].y )
 					{
 						m_vFall[i].x = g_pPlayer->GetPos().x+ (float(rand()-RAND_MAX/2)/RAND_MAX*70);
 						m_vFall[i].z = g_pPlayer->GetPos().z+ (float(rand()-RAND_MAX/2)/RAND_MAX*70);
 						m_vFall[i].y = g_pPlayer->GetPos().y+10+(float(rand())/RAND_MAX*20);
 					}
-					else 
+					else
 						m_vFall[ i ] += m_vVelocity[ i ];
 					bFall = TRUE;
 				}
 				else
 				// Timed out. Done.
-				if( fheight < m_vFall[ i ].y ) 
+				if( fheight < m_vFall[ i ].y )
 				{
 					bFall = TRUE;
 					m_vFall[ i ] += m_vVelocity[ i ];
 				}
-			}			
+			}
 		}
 	}
 }
@@ -249,7 +249,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 	vecLookAt -= pWorld->m_pCamera->GetPos();//m_vPos2;
 	float angle1=(float)(atan(vecLookAt.x/vecLookAt.z)*180/3.1415926f);
 	if(vecLookAt.z<0) angle1+=180;
-	
+
 	// Render sky
 	D3DXMATRIX mat, matWorld;
 	float fTemp=-angle1/360.0f;
@@ -258,7 +258,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
 	D3DXMATRIX  matView;
-	
+
 	vecLookAt.z=(float)(sqrt((vecLookAt.x*vecLookAt.x)+(vecLookAt.z*vecLookAt.z)));
 	vecLookAt.x=0;
 	D3DXMatrixRotationY( &mat,angle1*3.1415926f/180.0f);
@@ -275,8 +275,8 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_ALWAYS );
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
 	pd3dDevice->SetFVF( D3DFVF_D3DSKYBOXVERTEX );
 	pd3dDevice->SetVertexShader( NULL );
@@ -310,12 +310,12 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetRenderState( D3DRS_FOGCOLOR,  dwColor );//CWorld::m_dwBgColor ) ;//CWorld::m_dwBgColor );
 	pd3dDevice->SetRenderState( D3DRS_FOGSTART,   FtoDW(29.0f) );
 	pd3dDevice->SetRenderState( D3DRS_FOGEND,     FtoDW(100.0f) );
-*/	
+*/
 	pd3dDevice->SetStreamSource( 0, m_pSideSkyBoxVB, 0, sizeof( D3DSKYBOXVERTEX ) );
 	pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 255, 0, 0, 0 ) );
 	// Naturally swap the sky texture over time.
 
-	float fAlphaEX = 1.0f;			//added 
+	float fAlphaEX = 1.0f;			//added
 	int rstA = 255;				//added
 	//gmpbigsun: Hook takes or skips the existing routine depending on its return value
 	// If FALSE ( the routine must be run ), the alpha to be multiplied is computed and output.
@@ -339,7 +339,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			return;
 		}
 
-		if(g_GameTimer.m_nHour<6) 
+		if(g_GameTimer.m_nHour<6)
 		{
 			rstA = (int)( fAlphaEX * 255 );
 			pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( rstA, 0, 0, 0 ) );
@@ -347,7 +347,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLELIST, 0, 348 / 3 );
 		}
 		else
-		if(g_GameTimer.m_nHour == 6) 
+		if(g_GameTimer.m_nHour == 6)
 		{
 			rstA = (int)( (255-(g_GameTimer.m_nMin*255/59))*fAlphaEX );
 			pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( rstA, 0, 0, 0 ) );
@@ -359,16 +359,16 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			pd3dDevice->SetTexture( 0, pSky1);
 			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLELIST, 0, 348 / 3 );
 		}
-		else 
-		if(g_GameTimer.m_nHour < 17) 
+		else
+		if(g_GameTimer.m_nHour < 17)
 		{
 			rstA = (int)( fAlphaEX * 255 );
 			pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( rstA, 0, 0, 0 ) );
 			pd3dDevice->SetTexture( 0, pSky1);
 			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLELIST, 0, 348 / 3 );
 		}
-		else 
-		if(g_GameTimer.m_nHour == 17 || g_GameTimer.m_nHour == 18 ) 
+		else
+		if(g_GameTimer.m_nHour == 17 || g_GameTimer.m_nHour == 18 )
 		{
 			int nMin = g_GameTimer.m_nHour == 17 ? g_GameTimer.m_nMin : g_GameTimer.m_nMin + 60;
 			rstA	= (int)( (255-(nMin*255/119))*fAlphaEX );
@@ -381,8 +381,8 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			pd3dDevice->SetTexture( 0, pSky2);
 			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLELIST, 0, 348 / 3 );
 		}
-		else 
-		if(g_GameTimer.m_nHour == 19) 
+		else
+		if(g_GameTimer.m_nHour == 19)
 		{
 			rstA	= (int)( (255-(g_GameTimer.m_nMin*255/59))*fAlphaEX );
 			pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( rstA, 0, 0, 0 ) );
@@ -394,7 +394,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			pd3dDevice->SetTexture( 0, pSky3);
 			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLELIST, 0, 348 / 3 );
 		}
-		else 
+		else
 		{
 			rstA	= (int)( fAlphaEX * 255 );
 			pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( rstA, 0, 0, 0 ) );
@@ -425,7 +425,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 		IDirect3DTexture9* pCloud1 = m_pCloudTexture;
 		IDirect3DTexture9* pCloud2 = m_pCloudTexture2;
 		IDirect3DTexture9* pCloud3 = m_pCloudTexture3;
-	
+
 		WORLD_ENVIR_INFO& kWorldInfo = m_pWorld->m_kWorldEnvir;
 		if( kWorldInfo._kCloud[ 0 ]._bUse )
 		{
@@ -441,15 +441,15 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			return;
 		}
 
-		if( g_GameTimer.m_nHour < 6 ) 
+		if( g_GameTimer.m_nHour < 6 )
 		{
 			rstA	= (int)( fAlphaEX * 255 );
 			pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( rstA, 0, 0, 0 ) );
 			pd3dDevice->SetTexture( 0, pCloud3);
 			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 28);
 		}
-		else 
-		if( g_GameTimer.m_nHour == 6 ) 
+		else
+		if( g_GameTimer.m_nHour == 6 )
 		{
 			rstA	= (int)( ( 255-(g_GameTimer.m_nMin*255/59) ) * fAlphaEX );
 			pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( rstA, 0, 0, 0 ) );
@@ -461,16 +461,16 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			pd3dDevice->SetTexture( 0, pCloud1);
 			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 28);
 		}
-		else 
-		if( g_GameTimer.m_nHour < 17 ) 
+		else
+		if( g_GameTimer.m_nHour < 17 )
 		{
 			rstA	= (int)( 255 * fAlphaEX );
 			pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( rstA, 0, 0, 0 ) );
 			pd3dDevice->SetTexture( 0, pCloud1);
 			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 28);
 		}
-		else 
-		if( g_GameTimer.m_nHour == 17 || g_GameTimer.m_nHour == 18 ) 
+		else
+		if( g_GameTimer.m_nHour == 17 || g_GameTimer.m_nHour == 18 )
 		{
 			int nMin = g_GameTimer.m_nHour == 17 ? g_GameTimer.m_nMin : g_GameTimer.m_nMin + 60;
 			rstA	= (int)( ( 255-(nMin*255/119) ) * fAlphaEX );
@@ -483,8 +483,8 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			pd3dDevice->SetTexture( 0, pCloud2);
 			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 28);
 		}
-		else 
-		if( g_GameTimer.m_nHour == 19 ) 
+		else
+		if( g_GameTimer.m_nHour == 19 )
 		{
 	/*		else if(g_GameTimer.m_nHour==17) {
 			pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 255-(g_GameTimer.m_nMin*255/59), 0, 0, 0 ) );
@@ -507,7 +507,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			pd3dDevice->SetTexture( 0, pCloud3 );
 			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 28 );
 		}
-		else 
+		else
 		{
 			rstA	= (int)( 255 * fAlphaEX );
 			pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( rstA, 0, 0, 0 ) );
@@ -515,7 +515,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 28);
 		}
 	}
-	
+
 	//Sun & Moon
 	pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 255, 255, 255, 255 ) );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE );
@@ -546,7 +546,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 		{
 			D3DSUNVERTEX* pVB;
 			m_pSunVB->Lock( 0, 0, (void**)&pVB, 0 );
-			
+
 			pVB[0].p=D3DXVECTOR3( -2.0f, 2.0f,30.0f); pVB[0].tu1=0.0f; pVB[0].tv1=0.0f;
 			pVB[1].p=D3DXVECTOR3(  2.0f, 2.0f,30.0f); pVB[1].tu1=1.0f; pVB[1].tv1=0.0f;
 			pVB[2].p=D3DXVECTOR3(  2.0f,-2.0f,30.0f); pVB[2].tu1=1.0f; pVB[2].tv1=1.0f;
@@ -562,38 +562,38 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 
 			m_fSunAngle = (nSec*0.00015f)+-90;
 			D3DXMatrixRotationX( &mat,m_fSunAngle);
-			
+
 			D3DXVec3TransformCoord(&pVB[0].p,&pVB[0].p,&mat);
 			D3DXVec3TransformCoord(&pVB[1].p,&pVB[1].p,&mat);
 			D3DXVec3TransformCoord(&pVB[2].p,&pVB[2].p,&mat);
 			D3DXVec3TransformCoord(&pVB[3].p,&pVB[3].p,&mat);
 			pVB[0].c=pVB[1].c=pVB[2].c=pVB[3].c=D3DCOLOR_ARGB(255,255,255,255);
-			
+
 			m_pSunVB->Unlock();
-			
+
 			pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 			pd3dDevice->SetRenderState(D3DRS_SRCBLEND, D3DBLEND_SRCALPHA);
 			pd3dDevice->SetRenderState(D3DRS_DESTBLEND, D3DBLEND_ONE);
-			
+
 			pd3dDevice->SetTextureStageState(0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE);
 			pd3dDevice->SetTextureStageState(0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE);
 			pd3dDevice->SetTextureStageState(0, D3DTSS_ALPHAOP,   D3DTOP_MODULATE);
-			
+
 			pd3dDevice->SetTextureStageState(0, D3DTSS_COLORARG1, D3DTA_DIFFUSE);
 			pd3dDevice->SetTextureStageState(0, D3DTSS_COLORARG2, D3DTA_TEXTURE);
 			pd3dDevice->SetTextureStageState(0, D3DTSS_COLOROP,   D3DTOP_MODULATE);
 			pd3dDevice->SetFVF( D3DFVF_D3DSUNVERTEX );
-			
+
 			pd3dDevice->SetStreamSource( 0, m_pSunVB, 0, sizeof( D3DSUNVERTEX ) );
 			pd3dDevice->SetTexture( 0, pMoon);
-			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2);		
+			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2);
 		}
 		else
 		if( (g_GameTimer.m_nHour >= 7 ) && ( g_GameTimer.m_nHour <= 17 ) )
 		{
 			D3DSUNVERTEX* pVB;
 			m_pSunVB->Lock( 0, 0, (void**)&pVB, 0 );
-			
+
 			pVB[0].p=D3DXVECTOR3( -1.0f, 1.0f,30.0f); pVB[0].tu1=0.0f; pVB[0].tv1=0.0f;
 			pVB[1].p=D3DXVECTOR3(  1.0f, 1.0f,30.0f); pVB[1].tu1=1.0f; pVB[1].tv1=0.0f;
 			pVB[2].p=D3DXVECTOR3(  1.0f,-1.0f,30.0f); pVB[2].tu1=1.0f; pVB[2].tv1=1.0f;
@@ -617,10 +617,10 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			D3DXVec3TransformCoord(&pVB[2].p,&pVB[2].p,&mat);
 			D3DXVec3TransformCoord(&pVB[3].p,&pVB[3].p,&mat);
 			pVB[0].c=pVB[1].c=pVB[2].c=pVB[3].c=D3DCOLOR_ARGB(255,255,255,255);
-			
+
 			m_pSunVB->Unlock();
-			
-			
+
+
 			pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE,   TRUE );
 			pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE);
 			pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1,   D3DTA_TEXTURE);
@@ -631,7 +631,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_ONE );
 			pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ONE );
 			pd3dDevice->SetFVF( D3DFVF_D3DSUNVERTEX );
-		
+
 			/*
 			pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE,   TRUE );
 			pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE);
@@ -645,18 +645,18 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			*/
 			pd3dDevice->SetStreamSource( 0, m_pSunVB, 0, sizeof( D3DSUNVERTEX ) );
 			pd3dDevice->SetTexture( 0, pSun1);
-			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2);	
-			
+			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2);
+
 			//////////////////////////////////////////////////////////////////////////
 			// Render sun 2
 			//////////////////////////////////////////////////////////////////////////
-			
+
 			pd3dDevice->GetTransform( D3DTS_VIEW, &matView );
 			matView._41=0.0f;
 			matView._42=0.0f;
 			matView._43=0.0f;
 			pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
-			
+
 			pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE);
 			pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1,   D3DTA_TEXTURE);
 			pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2,   D3DTA_DIFFUSE);
@@ -666,9 +666,9 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_ONE );
 			pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ONE );
 			pd3dDevice->SetFVF( D3DFVF_D3DSUNVERTEX );
-			
+
 			pd3dDevice->SetStreamSource( 0, m_pStarVB, 0, sizeof( D3DSUNVERTEX ) );
-			
+
 			m_pLensFlareVB[0]->Lock( 0, 0, (void**)&pVB, 0 );
 			pVB[0].p=D3DXVECTOR3( -5.0f, 5.0f,0.0f); pVB[0].tu1=0.0f; pVB[0].tv1=0.0f;
 			pVB[1].p=D3DXVECTOR3(  5.0f, 5.0f,0.0f); pVB[1].tu1=1.0f; pVB[1].tv1=0.0f;
@@ -676,22 +676,22 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 			pVB[3].p=D3DXVECTOR3( -5.0f,-5.0f,0.0f); pVB[3].tu1=0.0f; pVB[3].tv1=1.0f;
 			pVB[0].c=pVB[1].c=pVB[2].c=pVB[3].c=D3DCOLOR_ARGB(255,255,255,255);
 			m_pLensFlareVB[0]->Unlock();
-			
+
 			D3DXMatrixRotationX( &mat,m_fSunAngle);
 			matWorld._43=30;
 			D3DXMatrixMultiply(&matWorld,&matWorld,&mat);
-			
+
 			D3DXMATRIX  matView2,matView3,matWorld2;
 			matView3=matWorld;
-			
+
 			pd3dDevice->GetTransform( D3DTS_VIEW, &matView2 );
 			pd3dDevice->GetTransform( D3DTS_WORLD, &matWorld2 );
 			D3DXMatrixInverse(&matView2,&fTemp,&matView2);
 			matWorld=matView2;
 			matWorld._41=matView3._41;matWorld._42=matView3._42;matWorld._43=matView3._43;
-			
+
 			pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
-			
+
 			pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE);
 			pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1,   D3DTA_TEXTURE);
 			pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2,   D3DTA_DIFFUSE);
@@ -712,7 +712,7 @@ void CSkyBox::Render( CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice )
 	//////////////////////////////////////////////////////////////////////////
 	// Reset state
 	//////////////////////////////////////////////////////////////////////////
-		
+
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE);
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1,   D3DTA_TEXTURE);
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2,   D3DTA_DIFFUSE);
@@ -767,17 +767,17 @@ void CSkyBox::DrawLensFlare(LPDIRECT3DDEVICE9 pd3dDevice)
 
 	if( g_GameTimer.m_nHour < 12 )
 	{
-		if(m_fSunAngle<-84.6f) 
+		if(m_fSunAngle<-84.6f)
 			return;
 	}
 	else
 	{
-		if(m_fSunAngle>-81.66f) 
+		if(m_fSunAngle>-81.66f)
 			return;
 	}
 
-	
-	
+
+
 	if(!CheckSun(pd3dDevice)) return;
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE,   TRUE );
@@ -862,7 +862,7 @@ void CSkyBox::DrawLensFlare(LPDIRECT3DDEVICE9 pd3dDevice)
 
 	float radius;
 	float afRadius[ 8 ] = { 25.0f, 2.0f, 2.0f, 1.0f, 1.0f, 1.0f, 3.0f, 4.0f };
-	DWORD adwColor[ 8 ] = 
+	DWORD adwColor[ 8 ] =
 	{
 		D3DCOLOR_ARGB(nAlpha,255,240,220),
 		D3DCOLOR_ARGB(nAlpha,255,235,200),
@@ -903,7 +903,7 @@ void CSkyBox::DrawLensFlare(LPDIRECT3DDEVICE9 pd3dDevice)
 */
 	D3DXMatrixIdentity( &matWorld );
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 }
@@ -939,8 +939,8 @@ void CSkyBox::DrawRain(LPDIRECT3DDEVICE9 pd3dDevice)
 	D3DXMATRIX matTemp,matWorld,matView;
 	pd3dDevice->GetTransform( D3DTS_WORLD, &matTemp );
 	D3DXMatrixIdentity(&matWorld);
-	
-	if( m_pWorld ) 
+
+	if( m_pWorld )
 	{
 		D3DXVECTOR3 vPos    = m_pWorld->m_pCamera->m_vPos;
 		D3DXVECTOR3 vLookAt = m_pWorld->m_pCamera->m_vLookAt;
@@ -949,10 +949,10 @@ void CSkyBox::DrawRain(LPDIRECT3DDEVICE9 pd3dDevice)
 		D3DXMatrixLookAtLH( &matWorld, &vPos, &vLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 		float fTemp;
 		D3DXMatrixInverse(&matWorld,&fTemp,&matWorld);
-		for(int i=0;i<(int)( m_nFall );i++) 
+		for(int i=0;i<(int)( m_nFall );i++)
 		{
-			matWorld._41 = m_vFall[i].x; 
-			matWorld._42 = m_vFall[i].y; 
+			matWorld._41 = m_vFall[i].x;
+			matWorld._42 = m_vFall[i].y;
 			matWorld._43 = m_vFall[i].z;
 			pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 			pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2);
@@ -999,7 +999,7 @@ void CSkyBox::DrawSnow(LPDIRECT3DDEVICE9 pd3dDevice, int nType )
 			matWorld *= matScal;
 		}
 
-		for(int i=0;i<(int)( m_nFall );i++) 
+		for(int i=0;i<(int)( m_nFall );i++)
 		{
 			matWorld._41=m_vFall[i].x; matWorld._42=m_vFall[i].y; matWorld._43=m_vFall[i].z;
 			pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
@@ -1021,7 +1021,7 @@ void CSkyBox::DrawSnow(LPDIRECT3DDEVICE9 pd3dDevice, int nType )
 		pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE,   FALSE );
 		pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );
 
-		for(int i=0;i<(int)( m_nFall );++i) 
+		for(int i=0;i<(int)( m_nFall );++i)
 		{
 			matWorld._41=m_vFall[i].x; matWorld._42=m_vFall[i].y; matWorld._43=m_vFall[i].z;
 			pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
@@ -1031,13 +1031,13 @@ void CSkyBox::DrawSnow(LPDIRECT3DDEVICE9 pd3dDevice, int nType )
 				nIndex = 1;
 			else nIndex = 3;
 
-		
+
 			int nRnd = sRnd[ i ];
 			if( nRnd == 0 )
 			{
 				pd3dDevice->SetTexture( 0, m_pSnowTexture[0] );
 			}
-			else 
+			else
 			{
 				if( nRnd < 6 )
 					pd3dDevice->SetTexture( 0, m_pSnowTexture[nIndex] );
@@ -1056,7 +1056,7 @@ void CSkyBox::SetVertices()
 	float tiled=1.0f;
 	float radius=110.0f;
 	float x,z;
-	if( m_pTopSkyBoxVB ) 
+	if( m_pTopSkyBoxVB )
 	{
 		D3DSKYBOXVERTEX* pVB;
 		m_pTopSkyBoxVB->Lock( 0, 0, (void**)&pVB, 0 );
@@ -1064,7 +1064,7 @@ void CSkyBox::SetVertices()
 		pVB[0].tu1=tiled+m_fCloudx;
 		pVB[0].tv1=tiled;
 		pVB[0].c=D3DCOLOR_ARGB(255,255,255,255);
-		for(int i = 1; i < 30; i++ ) 
+		for(int i = 1; i < 30; i++ )
 		{
 			x=(float)sin( 2 * D3DX_PI / 28 * i ) * radius;
 			z=(float)cos( 2 * D3DX_PI / 28 * i ) * radius;
@@ -1075,11 +1075,11 @@ void CSkyBox::SetVertices()
 		}
 		m_pTopSkyBoxVB->Unlock();
 	}
-	if( m_pSideSkyBoxVB ) 
+	if( m_pSideSkyBoxVB )
 	{
 		D3DSKYBOXVERTEX* pVB;
 		m_pSideSkyBoxVB->Lock( 0, 0, (void**)&pVB, 0 );
-		for( int i = 0; i < 28; i++ ) 
+		for( int i = 0; i < 28; i++ )
 		{
 			FLOAT x1 = (float)sin( 2 * D3DX_PI / 28 * i ) * radius;
 			FLOAT z1 = (float)cos( 2 * D3DX_PI / 28 * i ) * radius;
@@ -1099,7 +1099,7 @@ void CSkyBox::SetVertices()
 			pVB->tv1 = 0.9f;
 			pVB->c   = D3DCOLOR_ARGB( 255, 255, 255, 255 );
 			pVB++;
-			
+
 			pVB->p   = D3DXVECTOR3( x2, 150.0f, z2 );
 			pVB->tu1 = fu2;
 			pVB->tv1 = 0.0f;
@@ -1111,19 +1111,19 @@ void CSkyBox::SetVertices()
 			pVB->tv1 = 0.0f;
 			pVB->c   = D3DCOLOR_ARGB( 0, 255, 255, 255 );
 			pVB++;
-			
+
 			pVB->p   = D3DXVECTOR3( x1, 0.0f, z1 );
 			pVB->tu1 = fu1;
 			pVB->tv1 = 0.9f;
 			pVB->c   = D3DCOLOR_ARGB( 255, 255, 255, 255 );
 			pVB++;
-			
+
 			pVB->p   = D3DXVECTOR3( x2, 0.0f, z2 );
 			pVB->tu1 = fu2;
 			pVB->tv1 = 0.9f;
 			pVB->c   = D3DCOLOR_ARGB( 255, 255, 255, 255 );
 			pVB++;
-						
+
 			//////////////////
 
 			pVB->p   = D3DXVECTOR3( x1, 0.0f, z1 );
@@ -1131,38 +1131,38 @@ void CSkyBox::SetVertices()
 			pVB->tv1 = 0.9f;
 			pVB->c   = D3DCOLOR_ARGB( 255, 255, 255, 255 );
 			pVB++;
-			
+
 			pVB->p   = D3DXVECTOR3( x1, -20.0f, z1 );
 			pVB->tu1 = fu1;
 			pVB->tv1 = 1.0f;
 			pVB->c   = D3DCOLOR_ARGB( 0, 255, 255, 255 );
 			pVB++;
-			
+
 			pVB->p   = D3DXVECTOR3( x2, 0.0f, z2 );
 			pVB->tu1 = fu2;
 			pVB->tv1 = 0.9f;
 			pVB->c   = D3DCOLOR_ARGB( 255, 255, 255, 255 );
 			pVB++;
-			
+
 			pVB->p   = D3DXVECTOR3( x2, 0.0f, z2 );
 			pVB->tu1 = fu2;
 			pVB->tv1 = 0.9f;
 			pVB->c   = D3DCOLOR_ARGB( 255, 255, 255, 255 );
 			pVB++;
-			
+
 			pVB->p   = D3DXVECTOR3( x1, -20.0f, z1 );
 			pVB->tu1 = fu1;
 			pVB->tv1 = 1.0f;
 			pVB->c   = D3DCOLOR_ARGB( 0, 255, 255, 255 );
 			pVB++;
-			
+
 			pVB->p   = D3DXVECTOR3( x2, -20.0f, z2 );
 			pVB->tu1 = fu2;
 			pVB->tv1 = 1.0f;
 			pVB->c   = D3DCOLOR_ARGB( 0, 255, 255, 255 );
 			pVB++;
 
-			
+
 /*
 			pVB->p   = D3DXVECTOR3( x, 150.0f, z );
 			pVB->p   = D3DXVECTOR3( x,  50.0f, z );
@@ -1176,7 +1176,7 @@ void CSkyBox::SetVertices()
 			pVB->c   = D3DCOLOR_ARGB(0,255,255,255);
 			pVB->c   = D3DCOLOR_ARGB(255,255,255,255);
 			pVB->c   = D3DCOLOR_ARGB(0,255,255,255);
-			
+
 
 			pVB[ i * 3     ].p   = D3DXVECTOR3( x, 150.0f, z );
 			pVB[ i * 3 + 1 ].p   = D3DXVECTOR3( x,  50.0f, z );
@@ -1241,7 +1241,7 @@ HRESULT CSkyBox::InitDeviceObjects(LPDIRECT3DDEVICE9 pd3dDevice)
 		return	D3DAPPERR_MEDIANOTFOUND;
 	}
 
-/*	
+/*
 	if( CEnvironment::GetInstance()->GetSeason() == SEASON_SPRING )
 	{
 		if( FAILED( LoadTextureFromRes( pd3dDevice, MakePath( DIR_WEATHER, "sakura.bmp"), &m_pSunTexture ) ) )
@@ -1312,7 +1312,7 @@ HRESULT CSkyBox::InitDeviceObjects(LPDIRECT3DDEVICE9 pd3dDevice)
 	{
 		return D3DAPPERR_MEDIANOTFOUND;
 	}
-	
+
 	if( FAILED( LoadTextureFromRes( pd3dDevice, MakePath( DIR_WEATHER, "Flare_3.tga"), &m_pSnowTexture[0] ) ) )
 	{
 		return D3DAPPERR_MEDIANOTFOUND;
@@ -1338,7 +1338,7 @@ HRESULT CSkyBox::InitDeviceObjects(LPDIRECT3DDEVICE9 pd3dDevice)
 		return D3DAPPERR_MEDIANOTFOUND;
 	}
 
-	
+
 	if( g_Option.m_nTextureQuality == 2 )
 	{
 		if( FAILED( LoadTextureFromRes( pd3dDevice, MakePath( DIR_WEATHER, "skybox01_low.dds" ), &m_pSkyBoxTexture ) ) )
@@ -1486,21 +1486,21 @@ HRESULT CSkyBox::DeleteDeviceObjects()
 
 IDirect3DTexture9* CSkyBox::GetCurrSkyTexture( SKY_TYPE eType )
 {
-	if(g_GameTimer.m_nHour<=6 || g_GameTimer.m_nHour > 19 ) 
+	if(g_GameTimer.m_nHour<=6 || g_GameTimer.m_nHour > 19 )
 	{
 		if( SKY_SIDE == eType )
 			return m_pSkyBoxTexture3;
 		else return m_pCloudTexture3;
 	}
 	else
-	if(g_GameTimer.m_nHour < 17) 
+	if(g_GameTimer.m_nHour < 17)
 	{
 		if( SKY_SIDE == eType )
 			return m_pSkyBoxTexture;
 		else return m_pCloudTexture;
 	}
-	else 
-	if(g_GameTimer.m_nHour >= 17 && g_GameTimer.m_nHour <=  19 ) 
+	else
+	if(g_GameTimer.m_nHour >= 17 && g_GameTimer.m_nHour <=  19 )
 	{
 		if( SKY_SIDE == eType )
 			return m_pSkyBoxTexture2;

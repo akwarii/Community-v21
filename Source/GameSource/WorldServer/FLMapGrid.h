@@ -68,7 +68,7 @@ public:
 
 
 	int						GetTileSize() const;
-	int						GetViewRangeCount() const; 
+	int						GetViewRangeCount() const;
 
 private:
 	bool					enterCollision( CObj * pObj, const D3DXVECTOR3 & vPixelPos );
@@ -105,6 +105,3 @@ private:
 	int						m_nTileSize;
 	int						m_nViewRangeCount; //VIEW_RANGE_COUNT;
 };
-
-
-

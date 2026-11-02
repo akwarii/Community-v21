@@ -46,7 +46,7 @@ BOOL CClipboard::GetText (LPSTR lpszBuffer, int nBufSize, HWND hWnd)
 	hGlobal = GetClipboardData(CF_TEXT);
 
 	// If there was no text on the clipboard, we have
-	// been returned a NULL handle.	
+	// been returned a NULL handle.
 	if (hGlobal == NULL) return FALSE;
 
 	// Now we have a global memory handle to the text
@@ -109,8 +109,8 @@ BOOL CClipboard::GetTextLength (DWORD *pnSize, HWND hWnd)
 	hGlobal = GetClipboardData(CF_TEXT);
 
 	// If there was no text on the clipboard, we have
-	// been returned a NULL handle.	
-	if (hGlobal == NULL) 
+	// been returned a NULL handle.
+	if (hGlobal == NULL)
 	{
 		*pnSize = 0;
 		return FALSE;
@@ -169,7 +169,7 @@ int CClipboard::SetText (LPCTSTR lpszBuffer, HWND hWnd)
 
 	// Allocate the memory for the string.
 	hGlobal = GlobalAlloc(GMEM_ZEROINIT, nSize+1);
-	
+
 	// If we got any error during the memory allocation,
 	// we have been returned a NULL handle.
 	if (hGlobal == NULL) return FALSE;

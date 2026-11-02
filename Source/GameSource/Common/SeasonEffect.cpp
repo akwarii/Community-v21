@@ -20,7 +20,7 @@ namespace nsSeasonFile
 		variableSeasonFileTable[SEASON_SPRING].insert( SeasonFileTable::value_type( 198	/*"MaCoPrTr11"*/, "MaCoPrTr16" ) );
 		variableSeasonFileTable[SEASON_SPRING].insert( SeasonFileTable::value_type( 201	/*"MaCoPrTr14"*/, "MaCoPrTr16" ) );
 		variableSeasonFileTable[SEASON_SPRING].insert( SeasonFileTable::value_type( 234	/*"MaCoPrTr20"*/, "MaCoPrTr16" ) );
-																					
+
 		variableSeasonFileTable[SEASON_SPRING].insert( SeasonFileTable::value_type( 21	/*"MaCoPrTr02"*/, "MaCoPrTr17" ) );
 		variableSeasonFileTable[SEASON_SPRING].insert( SeasonFileTable::value_type( 75	/*"MaCoPrTr05"*/, "MaCoPrTr17" ) );
 		variableSeasonFileTable[SEASON_SPRING].insert( SeasonFileTable::value_type( 76	/*"MaCoPrTr04"*/, "MaCoPrTr17" ) );

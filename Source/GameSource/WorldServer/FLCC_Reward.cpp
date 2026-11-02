@@ -28,7 +28,7 @@ FLItemReward_User::~FLItemReward_User()
 
 void FLItemReward_User::SerializeOut_Info( CAr & ar )
 {
-    ar << REWARD_ITEM;// << m_dwItemID;// << m_nItemCount;
+	ar << REWARD_ITEM;// << m_dwItemID;// << m_nItemCount;
 	FLCooperativeContributions_Common::SerializeInfo_GlobalItemReward( ar, m_dwItemID, m_shItemCount );
 }
 
@@ -50,7 +50,7 @@ BOOL FLItemReward_User::TryReward( const DWORD /*dwContributionID*/, FLWSUser & 
 void FLItemReward_User::Query_TryWriteRewardInfo( const DWORD dwContributionID, const FLTm & tmStart, const FLTm & tmEnd )
 {
 	T_W2DB_PACKET_TRY_WRITE_ITEM_REWARD_INFO_REQ req;
-	
+
 	req.dwContributionID		= dwContributionID;
 	req.tmStart					= tmStart;
 	req.tmEnd					= tmEnd;
@@ -59,11 +59,11 @@ void FLItemReward_User::Query_TryWriteRewardInfo( const DWORD dwContributionID, 
 
 	BEFORESENDDUAL( ar, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_TRY_WRITE_ITEM_REWARD_INFO_REQ, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar.Write( &req, sizeof( req ) );
-	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );	
+	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );
 }
 //
 //FLItemRewards_User::FLItemRewards_User()
-//	
+//
 //FLItemRewards_User::~FLItemRewards_User()
 //
 //void FLItemRewards_User::PushRewardItem( const DWORD dwItemID, const DWORD dwItemCount, const DWORD dwTextID )
@@ -84,7 +84,7 @@ void FLItemReward_User::Query_TryWriteRewardInfo( const DWORD dwContributionID, 
 //		ar << dwItemID << dwItemCount;
 //
 //
-//	
+//
 
 
 
@@ -187,7 +187,7 @@ void FLGlobalRewardAlarm_ShopBuyFactor::onExpired()
 //	////////////////////////////////////////////////////////////////////////////////
 //\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_SHOP_BUY_FACTOR );
-//	////////////////////////////////////////////////////////////////////////////////	
+//	////////////////////////////////////////////////////////////////////////////////
 
 //void FLGlobalRewardAlarm_ShopBuyFactor::SerializeType( CAr & ar )
 //	ar << REWARD_SHOP_BUY_FACTOR;
@@ -229,7 +229,7 @@ void FLGlobalRewardAlarm_ShopSellFactor::onExpired()
 //	////////////////////////////////////////////////////////////////////////////////
 //\t////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 //	//User.AddCooperativeContributions_SetGlobalBuffReward( REWARD_SHOP_SELL_FACTOR );
-//	////////////////////////////////////////////////////////////////////////////////	
+//	////////////////////////////////////////////////////////////////////////////////
 
 //void FLGlobalRewardAlarm_ShopSellFactor::SerializeType( CAr & ar )
 //	ar << REWARD_SHOP_SELL_FACTOR;
@@ -264,7 +264,7 @@ void FLGlobalRewardAlarm_DefencePower::onExpired()
 	////////////////////////////////////////////////////////////////////////////////
 	////neodeath : Removed because the design team said buff icons are not needed (2011-02-17)
 
-	////////////////////////////////////////////////////////////////////////////////	
+	////////////////////////////////////////////////////////////////////////////////
 }
 
 //void FLGlobalRewardAlarm_DefencePower::onRewardNotify( FLWSUser & User )

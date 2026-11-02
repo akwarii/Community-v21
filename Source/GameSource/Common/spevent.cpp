@@ -45,10 +45,10 @@ BOOL CXMasEvent::LoadScript( LPCTSTR lpFilename )
 	CScript s;
 	if( s.Load( lpFilename ) == FALSE )
 		return FALSE;
-	
+
 	int an[24]	= { 0, };
 	int nTotal	= 0;
-	
+
 	int nMax	= s.GetNumber();	// drop num a day
 
 	for( int i = 0; i < 24; i++ )
@@ -187,7 +187,7 @@ BOOL CEventGeneric::LoadScript( LPCSTR lpFilename )
 	if( s.Load( lpFilename ) == FALSE )
 		return FALSE;
 	s.GetToken();	// subject or FINISHED
-	
+
 
 	while( s.tok != FINISHED )
 	{
@@ -437,7 +437,7 @@ int CEventGeneric::GetEventLimitLevel( int nEventId )
 	{
 		return it->second;
 	}
-	
+
 	return 0;
 }
 

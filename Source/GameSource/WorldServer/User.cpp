@@ -106,7 +106,7 @@ void FLWSUser::Init( DPID dpidCache, DPID dpidUser )
 
 	CMover::m_bPlayer	= TRUE;
 
-	
+
 	//////////////////////////////////////////////////////////////////////////
 	m_bCheckTransMailBox = FALSE;
 	m_nCountFromClient = 0;
@@ -115,7 +115,7 @@ void FLWSUser::Init( DPID dpidCache, DPID dpidUser )
 
 
 
-	m_dwSerial = 0;	
+	m_dwSerial = 0;
 	m_bValid = FALSE;
 	m_Snapshot.dpidCache = dpidCache;
 	m_Snapshot.dpidUser  = dpidUser;
@@ -156,7 +156,7 @@ void FLWSUser::Init( DPID dpidCache, DPID dpidUser )
 	m_bAllAction = TRUE;
 
 	m_tickScript	= GetTickCount();
-	
+
 	m_nKawibawiboWin	= 0;
 	m_nKawibawiboState  = 3;
 	for ( int i=0; i<6; ++i )
@@ -216,7 +216,7 @@ BOOL FLWSUser::TryRemoveNotUsingItem( const DWORD dwItemID, const int nItemCount
 		if( pItemElem->m_dwItemId == dwItemID )
 			nCount				+= pItemElem->m_nItemNum;
 	}
-	
+
 	if( nCount < nItemCount )
 		return FALSE;
 
@@ -249,7 +249,7 @@ BOOL FLWSUser::TryRemoveNotUsingItem( const DWORD dwItemID, const int nItemCount
 	}
 
 	FLASSERT( nRemain == 0 );
-	
+
 	return TRUE;
 }
 
@@ -267,7 +267,7 @@ void FLWSUser::ExpUpSetting( void )
 	// Leave a log at every 20%
 	if( GetLevel() > 5 ) // Level 5 or above
 	{
-		int nNextExpLog = (int)(m_nExpLog/20 + 1) * 20;	
+		int nNextExpLog = (int)(m_nExpLog/20 + 1) * 20;
 		int nExpPercent = (int)( GetExp1() * 100 / GetMaxExp1() );
 		if( nExpPercent >= nNextExpLog )
 		{
@@ -333,7 +333,7 @@ void FLWSUser::Process()
 	if( IsStateMode( STATE_BASEMOTION_MODE ) )
 	{
 		if( (int)( dwTick ) >= m_nReadyTime )
-		{	
+		{
 			m_nReadyTime	= 0;
 			if( m_bItemFind )
 			{
@@ -385,10 +385,10 @@ void FLWSUser::Process()
 	{
 		if( m_dwFlag & MVRF_MEDITATION_SIT )
 		{
-			if( m_pActMover->IsStateFlag( OBJSTAF_SIT ) ) 
+			if( m_pActMover->IsStateFlag( OBJSTAF_SIT ) )
 			{
 				m_dwFlag &= (~MVRF_MEDITATION_SIT);
-			} 
+			}
 			else
 			{
 				if( SendActMsg( OBJMSG_SITDOWN ) == 1 )
@@ -459,13 +459,13 @@ void FLWSUser::Process()
 
 			if( GuildHouseMng->IsGuildHouse( pWorld->GetID() ) && static_cast< u_long >( GetLayer() ) == m_idGuild )
 			{
-				if( m_tRestPointTick <= time_null() )	
+				if( m_tRestPointTick <= time_null() )
 				{
 					SetIncRestPoint( REST_POINT_INC );
 					SetRestPointTick();
 				}
 			}
-			
+
 			if( m_nRestPoint != m_nPrevRestPoint )
 			{
 				AddRestPoint();
@@ -643,7 +643,7 @@ void FLWSUser::AddText( LPCSTR lpsz )
 void FLWSUser::AddDiagText( LPCSTR lpsz )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_TEXT;
@@ -665,7 +665,7 @@ void FLWSUser::AddAllAction( BOOL bCharacter )
 void FLWSUser::AddReplace( DWORD dwWorldID, D3DXVECTOR3 & vPos )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_REPLACE;
@@ -676,7 +676,7 @@ void FLWSUser::AddReplace( DWORD dwWorldID, D3DXVECTOR3 & vPos )
 void FLWSUser::AddCreateItem( FLItemBase* pItemBase, DWORD dwItemObjID, int nQuantity )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_CREATEITEM;
@@ -688,7 +688,7 @@ void FLWSUser::AddCreateItem( FLItemBase* pItemBase, DWORD dwItemObjID, int nQua
 void FLWSUser::AddMoveItem( DWORD dwSrcObjIndex, DWORD dwDestObjIndex )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_MOVEITEM;
@@ -698,7 +698,7 @@ void FLWSUser::AddMoveItem( DWORD dwSrcObjIndex, DWORD dwDestObjIndex )
 void FLWSUser::AddAlignItem( DWORD dwIndex )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ALIGNITEM;
@@ -720,7 +720,7 @@ void FLWSUser::AddTrade( FLWSUser* pTrader, u_long uidPlayer )
 void FLWSUser::AddComfirmTrade( OBJID objid )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << objid;
 	m_Snapshot.ar << SNAPSHOTTYPE_CONFIRMTRADE;
@@ -729,7 +729,7 @@ void FLWSUser::AddComfirmTrade( OBJID objid )
 void FLWSUser::AddComfirmTradeCancel( OBJID objid )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << objid;
 	m_Snapshot.ar << SNAPSHOTTYPE_CONFIRMTRADECANCEL;
@@ -738,7 +738,7 @@ void FLWSUser::AddComfirmTradeCancel( OBJID objid )
 void FLWSUser::AddExpBoxCoolTime( OBJID objid, DWORD dwTime )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_EXPBOXCOLLTIME;
@@ -750,7 +750,7 @@ void FLWSUser::AddExpBoxCoolTime( OBJID objid, DWORD dwTime )
 void FLWSUser::AddCommonSkill( DWORD dwSkill, DWORD dwLevel )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_COMMONSKILL;
@@ -770,7 +770,7 @@ void FLWSUser::AddTradePut( OBJID objid, BYTE byNth, BYTE byType, DWORD dwItemOb
 void FLWSUser::AddTradePutError( void )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_TRADEPUTERROR;
@@ -956,7 +956,7 @@ void FLWSUser::AddPutGoldBank( BYTE nSlot, DWORD dwGold, DWORD dwGoldBank )
 void FLWSUser::AddMoveBankItem( BYTE nSrcIndex, BYTE nDestIndex )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_MOVEBANKITEM;
@@ -966,7 +966,7 @@ void FLWSUser::AddMoveBankItem( BYTE nSrcIndex, BYTE nDestIndex )
 void FLWSUser::AddBankIsFull( void )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_BANKISFULL;
@@ -975,19 +975,19 @@ void FLWSUser::AddBankIsFull( void )
 void FLWSUser::AddRemoveSkillInfluence( WORD wType, WORD wID )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_REMOVESKILLINFULENCE;
 	m_Snapshot.ar << wType;
 	m_Snapshot.ar << wID;
-	
+
 }
 
 void FLWSUser::AddBankWindow( int nMode, DWORD dwId, DWORD dwItemId )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_BANKWINDOW;
@@ -999,7 +999,7 @@ void FLWSUser::AddBankWindow( int nMode, DWORD dwId, DWORD dwItemId )
 void FLWSUser::AddGuildBankWindow( int nMode )
 {
 	if( IsDelete() )	return;
-	
+
 
 	CGuild* pGuild = GetGuild();
 	if (pGuild)
@@ -1017,7 +1017,7 @@ void FLWSUser::AddGuildBankWindow( int nMode )
 		m_Snapshot.ar << GetId();
 		m_Snapshot.ar << SNAPSHOTTYPE_GUILD_BANK_WND;
 		m_Snapshot.ar << nMode;
-		
+
 		m_Snapshot.ar << pGuild->m_nGoldGuild;
 		pGuild->m_GuildBank.Serialize(m_Snapshot.ar);
 	}
@@ -1026,7 +1026,7 @@ void FLWSUser::AddGuildBankWindow( int nMode )
 void FLWSUser::AddChangeBankPass( int nMode, DWORD dwId, DWORD dwItemId )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_CHANGEBANKPASS;
@@ -1037,7 +1037,7 @@ void FLWSUser::AddChangeBankPass( int nMode, DWORD dwId, DWORD dwItemId )
 void FLWSUser::AddconfirmBankPass( int nMode, DWORD dwId, DWORD dwItemId )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_CONFIRMBANKPASS;
@@ -1048,7 +1048,7 @@ void FLWSUser::AddconfirmBankPass( int nMode, DWORD dwId, DWORD dwItemId )
 void FLWSUser::AddUpdateItemEx( unsigned char id, char cParam, __int64 iValue )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_UPDATE_ITEM_EX;
@@ -1058,7 +1058,7 @@ void FLWSUser::AddUpdateItemEx( unsigned char id, char cParam, __int64 iValue )
 void FLWSUser::AddUpdateItem( CHAR cType, DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_UPDATE_ITEM;
@@ -1069,7 +1069,7 @@ void FLWSUser::AddUpdateItem( CHAR cType, DWORD dwId, CHAR cParam, DWORD dwValue
 void FLWSUser::AddUpdateBankItem( BYTE nSlot, DWORD dwItemObjID, CHAR cParam, DWORD dwValue )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_UPDATE_BANKITEM;
@@ -1091,7 +1091,7 @@ void FLWSUser::AddSetExperience( EXPINTEGER nExp1, WORD wLevel, int nSkillPoint,
 void FLWSUser::AddSetFxp( int nFxp, int nFlightLv )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_SETFXP;
@@ -1135,19 +1135,19 @@ void FLWSUser::AddSetChangeJob( int nJob )
 void FLWSUser::AddReturnSay( int ReturnFlag, const CHAR* lpszPlayer )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_RETURNSAY;
 	m_Snapshot.ar << ReturnFlag;
 	m_Snapshot.ar.WriteString( lpszPlayer );
-	
+
 }
 
 void FLWSUser::AddGameTimer( double dCurrentTime )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GAMETIMER;
@@ -1160,29 +1160,29 @@ void FLWSUser::AddGameTimer( double dCurrentTime )
 void FLWSUser::AddDoEquip( DWORD dwItemObjID, DWORD dwItemId, BYTE fEquip )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DOEQUIP;
 	m_Snapshot.ar << dwItemObjID << dwItemId << fEquip;
-	
+
 }
 
 void FLWSUser::AddTaskBar()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_TASKBAR;
 	m_playTaskBar.Serialize( m_Snapshot.ar );
-	
+
 }
 
 void FLWSUser::AddSendErrorParty( DWORD dw, DWORD dwSkill )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ERRORPARTY;
@@ -1191,24 +1191,24 @@ void FLWSUser::AddSendErrorParty( DWORD dw, DWORD dwSkill )
 	{
 		m_Snapshot.ar << dwSkill;
 	}
-	
+
 }
 
 void FLWSUser::AddSetPartyMemberParam( u_long idPlayer, BYTE nParam, int nVal )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_SET_PARTY_MEMBER_PARAM;
 	m_Snapshot.ar << idPlayer << nParam << nVal;
-	
+
 }
 
 void FLWSUser::AddPartyMember( CParty *pParty, u_long idPlayer, const char* pszLeader, const char* pszMember )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_PARTYMEMBER;
@@ -1225,26 +1225,26 @@ void FLWSUser::AddPartyMember( CParty *pParty, u_long idPlayer, const char* pszL
 	{
 		m_Snapshot.ar << (int)0;
 	}
-	
+
 }
 
 void FLWSUser::AddPartyExpLevel( int Exp, int Level, int nPoint )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_PARTYEXP;
 	m_Snapshot.ar << Exp;
 	m_Snapshot.ar << Level;
 	m_Snapshot.ar << nPoint;
-	
+
 }
 
-void FLWSUser::AddSetPartyMode( int nMode, BOOL bOnOff, LONG nPoint ,DWORD dwSkillTime )			
+void FLWSUser::AddSetPartyMode( int nMode, BOOL bOnOff, LONG nPoint ,DWORD dwSkillTime )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_SETPARTYMODE;
@@ -1255,58 +1255,58 @@ void FLWSUser::AddSetPartyMode( int nMode, BOOL bOnOff, LONG nPoint ,DWORD dwSki
 	{
 		m_Snapshot.ar << nPoint;
 	}
-	
+
 }
 
 void FLWSUser::AddPartyChangeItemMode( int nItemMode )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_PARTYCHANGEITEMMODE;
 	m_Snapshot.ar << nItemMode;
-	
+
 }
 
 void FLWSUser::AddPartyChangeExpMode( int nExpMode )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_PARTYCHANGEEXPMODE;
 	m_Snapshot.ar << nExpMode;
-	
+
 }
 
 
 void FLWSUser::AddPartyChangeName( const char * szPartyName )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_PARTYCHANGENAME;
 	m_Snapshot.ar.WriteString( szPartyName );
-	
+
 }
 
 void FLWSUser::AddPartyChangeTroup( const char * szPartyName )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_PARTYCHANGETROUP;
 	m_Snapshot.ar.WriteString( szPartyName );
-	
+
 }
 
 void FLWSUser::AddPartyRequest( FLWSUser * pLeader, FLWSUser * pMember, BOOL bTroup )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_PARTYREQEST;
@@ -1314,7 +1314,7 @@ void FLWSUser::AddPartyRequest( FLWSUser * pLeader, FLWSUser * pMember, BOOL bTr
 	m_Snapshot.ar << pMember->m_idPlayer << pMember->m_nLevel << pMember->m_nJob << pMember->GetSex();
 	m_Snapshot.ar.WriteString( pLeader->m_szName );
 	m_Snapshot.ar << bTroup;
-	
+
 }
 
 void FLWSUser::AddPartyRequestCancel( u_long uLeaderid, u_long uMemberid, int nMode )
@@ -1323,24 +1323,24 @@ void FLWSUser::AddPartyRequestCancel( u_long uLeaderid, u_long uMemberid, int nM
 	// 0 : actually cancel
 	// 1 : already included in the party
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_PARTYREQESTCANCEL;
 	m_Snapshot.ar << uLeaderid << uMemberid;
 	m_Snapshot.ar << nMode;
-	
+
 }
 
 void FLWSUser::AddPartyName()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ADDPARTYNAME;
 	m_Snapshot.ar.WriteString( m_szPartyName );
-	
+
 }
 
 // nSkill : party skill ID
@@ -1348,29 +1348,29 @@ void FLWSUser::AddPartyName()
 void FLWSUser::AddPartySkillCall( const D3DXVECTOR3 &vLeader )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_PARTYSKILL_CALL;
 	m_Snapshot.ar << vLeader;
-	
+
 }
 
 void	FLWSUser::AddPartySkillBlitz( OBJID idTarget )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_PARTYSKILL_BLITZ;
 	m_Snapshot.ar << idTarget;
-	
+
 }
 
 void FLWSUser::AddFriendGameJoin()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ADDFRIENDGAMEJOIN;
@@ -1380,72 +1380,72 @@ void FLWSUser::AddFriendGameJoin()
 void FLWSUser::AddPartyChangeLeader( u_long uidChangeLeader )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ADDPARTYCHANGELEADER;
 	m_Snapshot.ar << uidChangeLeader;
-	
+
 }
 
 void FLWSUser::AddCancelQuest( DWORD dwQuestCancelID )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_REMOVEQUEST;
 	m_Snapshot.ar << (int)-1 << dwQuestCancelID;
-	
+
 }
 
 void FLWSUser::AddRemoveQuest( DWORD dwQuestCancelID )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_REMOVEQUEST;
 	m_Snapshot.ar << (int)0 << dwQuestCancelID;
-	
+
 }
 
 void FLWSUser::AddRemoveAllQuest()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_REMOVEQUEST;
 	m_Snapshot.ar << (int)1 << (DWORD)0;
-	
+
 }
 void FLWSUser::AddRemoveCompleteQuest()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_REMOVEQUEST;
 	m_Snapshot.ar << (int)2 << (DWORD)0;
-	
+
 }
 
 void FLWSUser::ADDGameJoin( void )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ADDGAMEJOIN;
 	m_Snapshot.ar << m_dwSavePlayerTime;
-	
+
 }
 
 void FLWSUser::AddFriendReqest( u_long uLeader, LONG nJob, BYTE nSex, const char * szName )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ADDFRIENDREQEST;
@@ -1453,29 +1453,29 @@ void FLWSUser::AddFriendReqest( u_long uLeader, LONG nJob, BYTE nSex, const char
 	m_Snapshot.ar << nSex;
 	m_Snapshot.ar << nJob;
 	m_Snapshot.ar.WriteString( szName );
-	
+
 }
 
 void FLWSUser::AddFriendCancel()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ADDFRIENDCANCEL;
-	
+
 }
 
 void FLWSUser::AddFriendError( BYTE nError, const char * szName )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ADDFRIENDERROR;
 	m_Snapshot.ar << nError;
 	m_Snapshot.ar.WriteString( szName );
-	
+
 }
 
 void FLWSUser::AddSeasonInfo()
@@ -1492,7 +1492,7 @@ void FLWSUser::AddSeasonInfo()
 void FLWSUser::AddSeasonEffect()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_SEASON_EFFECT;
@@ -1505,7 +1505,7 @@ void FLWSUser::AddSeasonEffect()
 void FLWSUser::AddPartyChat( const CHAR* lpName, const CHAR* lpString, OBJID objid )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_PARTYCHAT;
@@ -1513,103 +1513,103 @@ void FLWSUser::AddPartyChat( const CHAR* lpName, const CHAR* lpString, OBJID obj
 
 	m_Snapshot.ar.WriteString( lpName );
 	m_Snapshot.ar.WriteString( lpString );
-	
+
 }
 
 void FLWSUser::AddAddFriend( u_long idPlayer, const char* lpszPlayer )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ADDFRIEND;
 	m_Snapshot.ar << idPlayer;
 	m_Snapshot.ar.WriteString( lpszPlayer );
-	
+
 }
 
 void FLWSUser::AddRemoveFriend( u_long uidSender )
 {
 	if( IsDelete() ) return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_REMOVEFRIEND;
 	m_Snapshot.ar << uidSender;
-	
+
 }
 
 void FLWSUser::AddDuelRequest( u_long uidSrc, u_long uidDst )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DUELREQUEST;
 	m_Snapshot.ar << uidSrc << uidDst;
-	
+
 }
 
 void FLWSUser::AddDuelStart( u_long uidTarget, int bStart )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DUELSTART;
 	m_Snapshot.ar << uidTarget;
 	m_Snapshot.ar << bStart;
-	
+
 }
 
 void FLWSUser::AddDuelCount( int nCount )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DUELCOUNT;
 	m_Snapshot.ar << nCount;
-	
+
 }
 
 void FLWSUser::AddDuelNo( OBJID idTarget )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DUELNO;
 	m_Snapshot.ar << idTarget;
-	
+
 }
 
 void FLWSUser::AddDuelCancel( OBJID idTarget )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DUELCANCEL;
 	m_Snapshot.ar << idTarget;
-	
+
 }
 // Party duel--------------------------------------------------------------------
 void FLWSUser::AddDuelPartyRequest( u_long uidSrc, u_long uidDst )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DUELPARTYREQUEST;
 	m_Snapshot.ar << uidSrc << uidDst;
-	
+
 }
 
 void FLWSUser::AddDuelPartyStart( LPCTSTR szPartyName, int nMax, OBJID *pMembers, u_long idParty, int bFlag )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DUELPARTYSTART;
@@ -1619,24 +1619,24 @@ void FLWSUser::AddDuelPartyStart( LPCTSTR szPartyName, int nMax, OBJID *pMembers
 	for( int  i = 0; i < nMax; i ++ )
 		m_Snapshot.ar << pMembers[i];
 	m_Snapshot.ar << bFlag;
-	
+
 }
 
 void FLWSUser::AddDuelPartyNo( OBJID idTarget )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DUELPARTYNO;
 	m_Snapshot.ar << idTarget;
-	
+
 }
 
 void FLWSUser::AddDuelPartyCancel( CParty *pDuelOther )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DUELPARTYCANCEL;
@@ -1645,7 +1645,7 @@ void FLWSUser::AddDuelPartyCancel( CParty *pDuelOther )
 	{
 		int		i, nSize = pDuelOther->GetSizeofMember();	// Number of opposing party members
 		m_Snapshot.ar << nSize;
-		for( i = 0; i < nSize; i ++ )	
+		for( i = 0; i < nSize; i ++ )
 		{
 			m_Snapshot.ar << pDuelOther->m_aMember[i].m_uPlayerId;		// User IDs of opposing party members.
 		}
@@ -1654,14 +1654,14 @@ void FLWSUser::AddDuelPartyCancel( CParty *pDuelOther )
 	{
 		m_Snapshot.ar << 0;
 	}
-	
+
 }
 
 void FLWSUser::AddDuelPartyResult( CParty *pDuelOther, BOOL bWin )
 {
 	if( IsDelete() )	return;
 
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DUELPARTYRESULT;
@@ -1669,12 +1669,12 @@ void FLWSUser::AddDuelPartyResult( CParty *pDuelOther, BOOL bWin )
 
 	int		i, nSize = pDuelOther->GetSizeofMember();	// Number of opposing party members
 	m_Snapshot.ar << nSize;
-	for( i = 0; i < nSize; i ++ )	
+	for( i = 0; i < nSize; i ++ )
 	{
 		m_Snapshot.ar << pDuelOther->m_aMember[i].m_uPlayerId;		// User IDs of opposing party members.
 	}
-	
-	
+
+
 }
 
 void FLWSUser::AddQueryPlayerData( u_long idPlayer, PlayerData* pPlayerData )
@@ -1711,24 +1711,24 @@ void FLWSUser::AddPlayerData( void )
 void FLWSUser::AddGuildInvite( u_long idGuild, u_long idMaster )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILD_INVITE;
 	m_Snapshot.ar << idGuild;
 	m_Snapshot.ar << idMaster;
-	
+
 }
 
 void FLWSUser::AddAllGuilds( void )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_ALL_GUILDS;
 	g_GuildMng.Serialize( m_Snapshot.ar, TRUE );
-	
+
 }
 
 void FLWSUser::AddMyGuild( void )
@@ -1738,7 +1738,7 @@ void FLWSUser::AddMyGuild( void )
 	CGuild* pGuild	= GetGuild();
 	if( !pGuild )
 		return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILD;
@@ -1754,119 +1754,119 @@ void FLWSUser::AddMyGuildWar( void )
 	if( !pWar )
 		return;
 
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_WAR;
 	m_Snapshot.ar << pWar->m_idWar;
 	pWar->Serialize( m_Snapshot.ar );
-	
+
 }
 
 void FLWSUser::AddContribution( CONTRIBUTION_CHANGED_INFO& info )
 {
 	if( IsDelete() )	return;
 
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILD_CONTRIBUTION;
 	m_Snapshot.ar << info;
-	
+
 }
 
 void FLWSUser::AddInsertedVote( VOTE_INSERTED_INFO& info )
 {
 	if( IsDelete() )	return;
 
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILD_ADDVOTE;
 	m_Snapshot.ar << info;
-	
+
 }
 
 void FLWSUser::AddModifyVote( u_long idVote, BYTE cbOperation, BYTE cbExtra )
 {
 	if( IsDelete() )	return;
 
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILD_MODIFYVOTE;
 	m_Snapshot.ar << idVote;
 	m_Snapshot.ar << cbOperation;
 	m_Snapshot.ar << cbExtra;
-	
+
 }
 
 void FLWSUser::AddSetNotice( u_long idGuild, const char* szNotice )
 {
 	if( IsDelete() )	return;
 
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILD_NOTICE;
 	m_Snapshot.ar << idGuild;
 	m_Snapshot.ar.WriteString( szNotice );
-	
+
 }
 
 void FLWSUser::AddSetGuildAuthority( DWORD dwAuthority[] )
 {
 	if( IsDelete() )	return;
-	
-	
+
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILD_AUTHORITY;
 	m_Snapshot.ar.Write( dwAuthority, sizeof(DWORD) * MAX_GM_LEVEL );
-	
+
 }
 
 void FLWSUser::AddSetGuildPenya( DWORD dwType, DWORD dwPenya )
 {
 	if( IsDelete() )	return;
-	
-	
+
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILD_PENYA;
-	m_Snapshot.ar << dwType << dwPenya;	
-	
+	m_Snapshot.ar << dwType << dwPenya;
+
 }
 
 void FLWSUser::AddGuildRealPenya( int nGoldGuild, int nType )
 {
 	if( IsDelete() )	return;
-	
-	
+
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILD_REAL_PENYA;
-	m_Snapshot.ar << nGoldGuild;	
-	m_Snapshot.ar << nType;	
-	
+	m_Snapshot.ar << nGoldGuild;
+	m_Snapshot.ar << nType;
+
 }
 
 void FLWSUser::SendGuildRank()
 {
 	if( IsDelete() )	return;
-	
-	
+
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_REQUEST_GUILDRANK;
 	CGuildRank::Instance()->Serialize( m_Snapshot.ar );
-	
+
 }
 
 void FLWSUser::AddSMMode( int nType, DWORD dwTime )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_SM_MODE;
@@ -1892,18 +1892,18 @@ void FLWSUser::AddSMMode( int nType, DWORD dwTime )
 
 	m_Snapshot.ar << nType;
 	m_Snapshot.ar << BufSMTime;
-	
+
 	if( nType < 0 || SM_MAX <= nType )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "SMMODE OVERFLOW nType : %d" ), nType );
 	}
-	
+
 }
 
 void FLWSUser::AddSMModeAll()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_SM_MODE_ALL;
@@ -1931,56 +1931,56 @@ void FLWSUser::AddSMModeAll()
 			++nReal;
 		}
 	}
-	
+
 	m_Snapshot.ar.WriteReservedSpace( nRealTag, &nReal, sizeof( nReal ) );
 }
 
 void FLWSUser::AddResistSMMode( BYTE nAttackResistLeft, BYTE nAttackResistRight, BYTE nDefenceResist )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_RESISTSMMODE;
 	m_Snapshot.ar << nAttackResistLeft;
 	m_Snapshot.ar << nAttackResistRight;
 	m_Snapshot.ar << nDefenceResist;
-	
+
 }
 
 void FLWSUser::AddCommercialElem( DWORD dwItemId, int nResistSMItemId )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_COMMERCIALELEM;
 	m_Snapshot.ar << dwItemId;
 	m_Snapshot.ar << nResistSMItemId;
-	
+
 }
 
 void FLWSUser::AddFlyffEvent( void )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_FLYFF_EVENT;
 	g_eLocal.Serialize( m_Snapshot.ar );
-	
+
 }
 
 void FLWSUser::AddEventLuaDesc( int nState, string strDesc )
 {
 	if( strDesc.length() == 0 ) return;
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_EVENTLUA_DESC;
 	m_Snapshot.ar << nState;
-	m_Snapshot.ar.WriteString( strDesc.c_str() );	
+	m_Snapshot.ar.WriteString( strDesc.c_str() );
 }
 
 void FLWSUser::AddGoldText( int nPlus )
@@ -2000,12 +2000,12 @@ void FLWSUser::AddGoldText( int nPlus )
 void FLWSUser::AddRemoveGuildBankItem( u_long idGuild, DWORD dwId, DWORD dwItemNum )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_REMOVE_GUILD_BANK_ITEM;
 	m_Snapshot.ar << idGuild << dwId << dwItemNum;
-	
+
 }
 
 void FLWSUser::AddDefinedText( int dwText, LPCSTR lpszFormat, ... )
@@ -2023,19 +2023,19 @@ void FLWSUser::AddDefinedText( int dwText, LPCSTR lpszFormat, ... )
 	if( nBuf < 0 )
 		return;
 
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DEFINEDTEXT;
 	m_Snapshot.ar << dwText;
 	m_Snapshot.ar.WriteString( szBuffer );
-	
+
 }
 
 void FLWSUser::AddChatText( int dwText, LPCSTR lpszFormat, ... )
 {
 	if( IsDelete() )	return;
-	
+
 	TCHAR szBuffer[1024];
 
 	// TODO Think more about whether it is OK to split this up when sending to the user
@@ -2043,36 +2043,36 @@ void FLWSUser::AddChatText( int dwText, LPCSTR lpszFormat, ... )
 	va_start( args, lpszFormat );
 	int nBuf = FLVSPrintf( szBuffer, _countof(szBuffer), lpszFormat, args );
 	va_end( args );
-	
+
 	if( nBuf < 0 )
 		return;
-	
-	
+
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_CHATTEXT;
 	m_Snapshot.ar << dwText;
 	m_Snapshot.ar.WriteString( szBuffer );
-	
+
 }
 
 void FLWSUser::AddDefinedText( int dwText )
 {
 	if( IsDelete() )	return;
-	
-	
+
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DEFINEDTEXT1;
 	m_Snapshot.ar << dwText;
-	
+
 }
 
 void FLWSUser::AddExpBoxInfo( OBJID objid, DWORD dwSet, DWORD dwTime, u_long idPlayer )
 {
 	if( IsDelete() )	return;
-	
-	
+
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_EXPBOXINFO;
@@ -2080,13 +2080,13 @@ void FLWSUser::AddExpBoxInfo( OBJID objid, DWORD dwSet, DWORD dwTime, u_long idP
 	m_Snapshot.ar << dwSet;
 	m_Snapshot.ar << dwTime;
 	m_Snapshot.ar << idPlayer;
-	
+
 }
 
 void FLWSUser::AddDefinedCaption( BOOL bSmall, int dwText, LPCSTR lpszFormat, ... )
 {
 	if( IsDelete() )	return;
-	
+
 	TCHAR szBuffer[1024];
 
 	// TODO Think more about whether it is OK to split this up when sending to the user
@@ -2094,149 +2094,149 @@ void FLWSUser::AddDefinedCaption( BOOL bSmall, int dwText, LPCSTR lpszFormat, ..
 	va_start( args, lpszFormat );
 	int nBuf = FLVSPrintf( szBuffer, _countof(szBuffer), lpszFormat, args );
 	va_end( args );
-	
+
 	if( nBuf < 0 )
 		return;
-	
-	
+
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DEFINEDCAPTION;
 	m_Snapshot.ar << bSmall;
 	m_Snapshot.ar << dwText;
 	m_Snapshot.ar.WriteString( szBuffer );
-	
+
 }
 
 void FLWSUser::AddSetGuildQuest( int nQuestId, int nState )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_SETGUILDQUEST;
 	m_Snapshot.ar << nQuestId << nState;
-	
+
 }
 
 void FLWSUser::AddRemoveGuildQuest( int nQuestId )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_REMOVEGUILDQUEST;
 	m_Snapshot.ar << nQuestId;
-	
+
 }
 
 void FLWSUser::AddSetQuest( LPQUEST lpQuest )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_SETQUEST;
 	m_Snapshot.ar.Write( lpQuest, sizeof( QUEST ) );//ar << nQuestIdx << nState;
-	
+
 }
 
 void FLWSUser::AddQueryGetDestObj( OBJID idFrom )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_QUERYGETDESTOBJ;
 	m_Snapshot.ar << idFrom;
-	
+
 }
 
 void FLWSUser::AddGetDestObj( OBJID objid, OBJID objidDest, FLOAT fRange )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << objid;
 	m_Snapshot.ar << SNAPSHOTTYPE_GETDESTOBJ;
 	m_Snapshot.ar << objidDest;
 	m_Snapshot.ar << fRange;
 
-	
+
 }
 
 //  void FLWSUser::AddQueryGetPos( OBJID idFrom )
-//  	
+//
 //  	m_Snapshot.ar << SNAPSHOTTYPE_QUERYGETPOS;
 //  	m_Snapshot.ar << idFrom;
-//  	
+//
 
 void FLWSUser::AddGetPos( OBJID objid, const D3DXVECTOR3 & vPos, float fAngle )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << objid;
 	m_Snapshot.ar << SNAPSHOTTYPE_GETPOS;
 	m_Snapshot.ar << vPos << fAngle;
-	
+
 }
 
 void FLWSUser::AddRevivalBySkillMessage()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_REVIVAL_BY_SKILL_MESSAGE;
-	
+
 }
 
 // Used for debugging.  Sends values such as the selected mover's coordinates to the client.
 void FLWSUser::AddCorrReq( CMover *pMover )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << pMover->GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_CORRREQ;
 	m_Snapshot.ar << pMover->GetPos();
 	m_Snapshot.ar << pMover->m_idAttacker;
-	
+
 }
 
 void FLWSUser::AddSetFuel( int nFuel, DWORD tmAccFuel )
 {
 	if( IsDelete() )	return;
-	
-	
+
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_SETFUEL;
 	m_Snapshot.ar << nFuel << tmAccFuel;
-	
+
 }
 
 void FLWSUser::AddSetSkill( DWORD dwSkill, DWORD dwSkillLevel )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_CMDSETSKILLLEVEL;
 	m_Snapshot.ar << dwSkill << dwSkillLevel;
-	
+
 }
 
 void FLWSUser::AddMotionError( void )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_MOTION;
 	m_Snapshot.ar << (DWORD)OBJMSG_NONE;
-	
+
 }
 
 
@@ -2246,7 +2246,7 @@ void FLWSUser::AddMotionError( void )
 void FLWSUser::AddTag( short nTagCount, const TAG_ENTRY* tags )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_TAG;
@@ -2276,7 +2276,7 @@ void FLWSUser::AddTag( short nTagCount, const TAG_ENTRY* tags )
 void FLWSUser::AddSetSkillState( CMover *pMover, DWORD dwSkill, DWORD dwLevel, DWORD dwTime )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << pMover->GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_SETSKILLSTATE;
@@ -2288,84 +2288,84 @@ void FLWSUser::AddSetSkillState( CMover *pMover, DWORD dwSkill, DWORD dwLevel, D
 void FLWSUser::AddPlayMusic( u_long idMusic )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_PLAYMUSIC;
 	m_Snapshot.ar << idMusic;
-	
+
 }
 
 void FLWSUser::AddPlaySound( u_long idSound )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_PLAYSOUND;
 	m_Snapshot.ar << (BYTE)0;
 	m_Snapshot.ar << idSound;
-	
+
 }
 
 void FLWSUser::AddPlaySound2( const char* szSound )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_PLAYSOUND;
 	m_Snapshot.ar << (BYTE)1;
 	m_Snapshot.ar.WriteString( szSound );
-	
+
 }
 
 void FLWSUser::AddMoverFocus( CMover *pMover )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_MOVERFOCUS;
 	m_Snapshot.ar << pMover->m_idPlayer;
 	m_Snapshot.ar << pMover->GetGold();
 	m_Snapshot.ar << pMover->GetExp1();
-	
+
 }
 
 void FLWSUser::AddPartyMapInfo( int nIndex, D3DXVECTOR3 vPos )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_PARTYMAPINFO;
 	m_Snapshot.ar << nIndex;
 	m_Snapshot.ar << vPos;
-	
+
 }
 
 void FLWSUser::AddSetNaviPoint( const NaviPoint & nv, OBJID objid, const char* Name )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << objid;
 	m_Snapshot.ar << SNAPSHOTTYPE_SETNAVIPOINT;
 	m_Snapshot.ar << nv.Pos;// << nv.On;
 	m_Snapshot.ar.WriteString( Name );
-	
+
 }
 
 void FLWSUser::AddSetDuel( CMover* pMover )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_SETDUEL;
 	m_Snapshot.ar << pMover->GetId() << pMover->m_nDuel << pMover->m_nDuelState << pMover->m_idDuelOther << pMover->m_idDuelParty;
-	
+
 }
 
 void FLWSUser::AddPKValue()
@@ -2388,37 +2388,37 @@ void FLWSUser::ScheduleDestory( DWORD dwDestoryTime  )
 void FLWSUser::AddSnoop( const char* lpString )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_SNOOP;
 	m_Snapshot.ar.WriteString( lpString );
-	
+
 }
 
 void FLWSUser::AddSetCheerParam( int nCheerPoint, DWORD dwRest, BOOL bAdd )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GETID( this );
 	m_Snapshot.ar << SNAPSHOTTYPE_SETCHEERPARAM;
 	m_Snapshot.ar << nCheerPoint << dwRest;
 	m_Snapshot.ar << bAdd; // chipi_080412
-	
+
 }
 
 void FLWSUser::AddQueryEquip( FLWSUser* pUser )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GETID( pUser );
 	m_Snapshot.ar << SNAPSHOTTYPE_QUERYEQUIP;
 
 	int cbEquip		= 0;
 	ptrdiff_t nEquipTag = m_Snapshot.ar.ReserveSpace( sizeof( cbEquip ) );
-	
+
 	for( int i = 0; i < MAX_HUMAN_PARTS; i++ )
 	{
 		FLItemElem* pItemElem	= pUser->GetEquipItem( i );
@@ -2429,7 +2429,7 @@ void FLWSUser::AddQueryEquip( FLWSUser* pUser )
 			pItemElem->Serialize( m_Snapshot.ar );
 
 // 			EQUIP_INFO_ADD kEquip;
-// 
+//
 
 // 			m_Snapshot.ar << pItemElem->m_byItemResist;
 // 			m_Snapshot.ar << pItemElem->m_nResistAbilityOption;
@@ -2444,19 +2444,19 @@ void FLWSUser::AddQueryEquip( FLWSUser* pUser )
 void FLWSUser::AddSummonFriendUse( FLItemElem* pItemElem )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GETID( this );
 	m_Snapshot.ar << SNAPSHOTTYPE_SUMMON;
 	m_Snapshot.ar << SOMMON_FRIEND;
 	m_Snapshot.ar << MAKELONG( ITYPE_ITEM, pItemElem->m_dwObjId );
 	m_Snapshot.ar << pItemElem->m_dwObjId;
-	
+
 }
 void FLWSUser::AddSummonFriendConfirm( OBJID objid, DWORD dwData, const char* szName, const char* szWorldName )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GETID( this );
 	m_Snapshot.ar << SNAPSHOTTYPE_SUMMON;
@@ -2464,19 +2464,19 @@ void FLWSUser::AddSummonFriendConfirm( OBJID objid, DWORD dwData, const char* sz
 	m_Snapshot.ar << objid << dwData;
 	m_Snapshot.ar.WriteString( szName );
 	m_Snapshot.ar.WriteString( szWorldName );
-	
+
 }
 void FLWSUser::AddSummonPartyConfirm( OBJID objid, DWORD dwData, const char * szWorldName )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GETID( this );
 	m_Snapshot.ar << SNAPSHOTTYPE_SUMMON;
 	m_Snapshot.ar << SOMMON_PARTY_CONFIRM;
 	m_Snapshot.ar << objid << dwData;
 	m_Snapshot.ar.WriteString( szWorldName );
-	
+
 }
 
 void FLWSUser::SetReturnPos( const D3DXVECTOR3& vPos )
@@ -2538,7 +2538,7 @@ BOOL FLWSUser::IsUsableState( DWORD dwId )
 void FLWSUser::AddPetState( DWORD dwPetId, WORD wLife, WORD wEnergy, DWORD dwExp )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GETID( this );
 	m_Snapshot.ar << SNAPSHOTTYPE_PET_STATE;
@@ -2548,7 +2548,7 @@ void FLWSUser::AddPetState( DWORD dwPetId, WORD wLife, WORD wEnergy, DWORD dwExp
 void	FLWSUser::AddPetSetExp( DWORD dwExp )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GETID( this );
 	m_Snapshot.ar << SNAPSHOTTYPE_PET_SET_EXP;
@@ -2558,7 +2558,7 @@ void	FLWSUser::AddPetSetExp( DWORD dwExp )
 void FLWSUser::AddPet( CPet* pPet, BYTE nPetLevelup )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GETID( this );
 	m_Snapshot.ar << SNAPSHOTTYPE_PET;
@@ -2569,7 +2569,7 @@ void FLWSUser::AddPet( CPet* pPet, BYTE nPetLevelup )
 void FLWSUser::AddPetFoodMill(int nResult, int nCount)
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GETID( this );
 	m_Snapshot.ar << SNAPSHOTTYPE_PET_MILL;
@@ -2580,13 +2580,13 @@ void FLWSUser::AddPetFoodMill(int nResult, int nCount)
 void	FLWSUser::ProcessCollecting( void )
 {
 	FLItemElem* pCol		= GetCollector();
-	if( pCol == NULL )	
+	if( pCol == NULL )
 	{
 		// 1. Normal state
 		if( m_pActMover->GetActionState() == OBJSTA_COLLECT )
 			StopCollecting();
 	}
-	else if( IsDisguise() )	
+	else if( IsDisguise() )
 	{
 		if( m_pActMover->GetActionState() == OBJSTA_COLLECT )
 			StopCollecting();
@@ -2596,13 +2596,13 @@ void	FLWSUser::ProcessCollecting( void )
 		// 3. Gathering state
 		// 3.1. Battery consumption
 		if( !HasBuff( BUFF_ITEM, ITEM_INDEX( 26454, II_GEN_TOO_COL_SILVERBATTERY ) )
-			&& !HasBuff( BUFF_ITEM, ITEM_INDEX( 26455, II_GEN_TOO_COL_GOLDBATTERY ) ) 
-			&& !HasBuff( BUFF_ITEM, ITEM_INDEX( 26560, II_GEN_TOO_COL_BATTERY001 ) ) 
+			&& !HasBuff( BUFF_ITEM, ITEM_INDEX( 26455, II_GEN_TOO_COL_GOLDBATTERY ) )
+			&& !HasBuff( BUFF_ITEM, ITEM_INDEX( 26560, II_GEN_TOO_COL_BATTERY001 ) )
 #ifdef BATTERY_PREMIUM
 			&& !HasBuff( BUFF_ITEM, ITEM_INDEX( 25455, II_GEN_TOO_COL_SILVERBATTERY_P ) )
-			&& !HasBuff( BUFF_ITEM, ITEM_INDEX( 25456, II_GEN_TOO_COL_GOLDBATTERY_P ) ) 
-			&& !HasBuff( BUFF_ITEM, ITEM_INDEX( 25457, II_GEN_TOO_COL_BATTERY001_P ) )  
-#endif			
+			&& !HasBuff( BUFF_ITEM, ITEM_INDEX( 25456, II_GEN_TOO_COL_GOLDBATTERY_P ) )
+			&& !HasBuff( BUFF_ITEM, ITEM_INDEX( 25457, II_GEN_TOO_COL_BATTERY001_P ) )
+#endif
 			)
 		{
 			if( --pCol->m_nHitPoint < 0 )
@@ -2628,11 +2628,11 @@ void	FLWSUser::ProcessCollecting( void )
 #ifdef BATTERY_PREMIUM
 			// Premium battery
 			if( HasBuff( BUFF_ITEM, ITEM_INDEX( 25455, II_GEN_TOO_COL_SILVERBATTERY_P ) )
-			|| HasBuff( BUFF_ITEM, ITEM_INDEX( 25456, II_GEN_TOO_COL_GOLDBATTERY_P ) ) 
+			|| HasBuff( BUFF_ITEM, ITEM_INDEX( 25456, II_GEN_TOO_COL_GOLDBATTERY_P ) )
 			|| HasBuff( BUFF_ITEM, ITEM_INDEX( 25457, II_GEN_TOO_COL_BATTERY001_P ) ) )
 				dwItemId = pProperty->GetPremiumItem();
 #endif
-			if( dwItemId == 0 )	
+			if( dwItemId == 0 )
 				return;
 			FLItemElem itemElem;
 			itemElem.m_dwItemId	= dwItemId;
@@ -2663,7 +2663,7 @@ void	FLWSUser::ProcessCollecting( void )
 void FLWSUser::AddRestartCollecting( DWORD dwItemId )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GETID( this );
 	m_Snapshot.ar << SNAPSHOTTYPE_RESTART_COLLECTING;
@@ -2679,7 +2679,7 @@ void FLWSUser::StartCollecting( void )
 
 	if( !IsRegionAttr( RA_COLLECTING ) )
 	{
-		AddDefinedText( TID_GAME_COLLECTING_REGION );		
+		AddDefinedText( TID_GAME_COLLECTING_REGION );
 		return;
 	}
 
@@ -2753,7 +2753,7 @@ void	FLWSUser::SummonPlayer( FLWSUser* pDestUser )
 	}
 
 	const int nLayer = GetLayer();
-	if( pWorld->m_linkMap.GetLinkMap( nLayer ) == NULL ) 
+	if( pWorld->m_linkMap.GetLinkMap( nLayer ) == NULL )
 	{
 		return;
 	}
@@ -3037,9 +3037,9 @@ void FLWSUser::AdjustPartyQuest( DWORD dwWorldId )
 // 	//	mulcom	BEGIN100305	Restrict Japan GM permissions to specific IPs
 // 			&& strIp.Find( "180.235.103." ) < 0 && strIp.Find( "192.168.160.212" ) < 0
 // 			&& strIp.Find( "192.168.160.175" ) < 0 && strIp.Find( "192.168.160.249" ) < 0
-// 			&& strIp.Find( "10.73.1.134" ) < 0 && strIp.Find( "10.73.1.68" ) < 0 
+// 			&& strIp.Find( "10.73.1.134" ) < 0 && strIp.Find( "10.73.1.68" ) < 0
 // 			&& strIp.Find( "122.211.251.254" ) < 0 && strIp.Find( "210.148.99.30" ) < 0
-// 			&& strIp.Find( "210.148.99.131" ) < 0 && strIp.Find( "122.211.251.100" ) < 0 
+// 			&& strIp.Find( "210.148.99.131" ) < 0 && strIp.Find( "122.211.251.100" ) < 0
 // 			&& strIp.Find( "122.211.251.101" ) < 0
 // 			&& strIp.Find( "172.16.100." ) < 0 )
 // 	//	mulcom	END100305	Restrict Japan GM permissions to specific IPs
@@ -3053,7 +3053,7 @@ void FLWSUser::AdjustPartyQuest( DWORD dwWorldId )
 // 			&& strIp.Find( "172.16.100." ) < 0 && strIp.Find( "58.10.124.160" ) < 0
 // 			&& strIp.Find( "61.91.25.66" ) < 0 )
 // 	//	mulcom	END100309	Restrict Thailand GM permissions to specific IPs
-// 
+//
 // #ifdef __INTERNALSERVER
 // #endif // __INTERNALSERVER
 
@@ -3193,7 +3193,7 @@ FLWSUser* FLWSUserManager::AddUser( DPID dpidCache, DPID dpidUser, DPID dpidSock
 	if( pUser == NULL )
 	{
 		++m_lCount;
-		
+
 		pUser = new FLWSUser( dpidCache, dpidSocket );
 		pUser->m_dwSerial = dpidUser;
 		m_users.insert( make_pair( dpidUser, pUser ) );
@@ -3218,7 +3218,7 @@ void FLWSUserManager::RemoveUser( DWORD dwSerial )
 
 	FLWSUser* pUser = it->second;
 
-	if( IsValidObj( pUser ) ) 
+	if( IsValidObj( pUser ) )
 	{
 		pUser->OnTradeRemoveUser();
 
@@ -3233,7 +3233,7 @@ void FLWSUserManager::RemoveUser( DWORD dwSerial )
 void FLWSUserManager::RemoveUserFromCacheMsg( FLWSUser *pUser )
 {
 	// If in a safe zone, terminate immediately
-	if( pUser->m_pWorld == NULL || pUser->IsRegionAttr(RA_SAFETY) || pUser->IsAuthHigher( AUTH_GAMEMASTER ) )   // Safe zone?		
+	if( pUser->m_pWorld == NULL || pUser->IsRegionAttr(RA_SAFETY) || pUser->IsAuthHigher( AUTH_GAMEMASTER ) )   // Safe zone?
 	{
 		DestroyPlayer( pUser );
 		return;
@@ -3295,9 +3295,9 @@ BOOL FLWSUserManager::AddPlayer( FLWSUser *pUser, DWORD dwWorldID )
 {
 	pUser->Open( dwWorldID );
 #ifdef __LAYER_1015
-	BOOL bResult = g_WorldMng.AddObj( pUser, dwWorldID, FALSE, nLayer ); 
+	BOOL bResult = g_WorldMng.AddObj( pUser, dwWorldID, FALSE, nLayer );
 #else	//__LAYER_1015
-	BOOL bResult = g_WorldMng.AddObj( pUser, dwWorldID, FALSE ); 
+	BOOL bResult = g_WorldMng.AddObj( pUser, dwWorldID, FALSE );
 #endif	// __LAYER_1015
 	pUser->SetValid( bResult );
 
@@ -3327,7 +3327,7 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 	//////////////////////////////////////////////////////////////////////////
 
 	CWorld* pWorld = pUser->GetWorld();
-	if( pWorld == NULL ) 	
+	if( pWorld == NULL )
 	{
 		SAFE_DELETE( pUser );
 		return;
@@ -3382,7 +3382,7 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 		if( pUser->IsDie() )
 		{
 			CWorld* pWorld = pUser->GetWorld();
-			
+
 			CCommonCtrl* pCtrl	= CreateExpBox( pUser );
 			if( pCtrl && pWorld )
 			{
@@ -3391,14 +3391,14 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 				g_dpDBClient.SendLogExpBox( pUser->m_idPlayer, pCtrl->GetId(), pCtrl->m_nExpBox );
 			}
 			pUser->Revival( false, false );
-			
+
 
 			PRegionElem pRgnElem	= NULL;
 			if( pUser->IsChaotic() )
 			{
 				if( pWorld->GetID() != pWorld->m_dwIdWorldRevival && pWorld->m_dwIdWorldRevival != 0 )
 					pRgnElem	= g_WorldMng.GetRevivalPosChao( pWorld->m_dwIdWorldRevival, pWorld->m_szKeyRevival );
-				
+
 				if( NULL == pRgnElem )
 					pRgnElem	= g_WorldMng.GetNearRevivalPosChao( pWorld->GetID(), pUser->GetPos() );
 			}
@@ -3406,7 +3406,7 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 			{
 				if( pWorld->GetID() != pWorld->m_dwIdWorldRevival && pWorld->m_dwIdWorldRevival != 0 )
 					pRgnElem	= g_WorldMng.GetRevivalPos( pWorld->m_dwIdWorldRevival, pWorld->m_szKeyRevival );
-				
+
 				if( NULL == pRgnElem )
 					pRgnElem	= g_WorldMng.GetNearRevivalPos( pWorld->GetID(), pUser->GetPos() );
 			}
@@ -3428,7 +3428,7 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 #endif	// __LAYER_1015
 			}
 		}
-		else 
+		else
 		{
 			dwWorldId	= pWorld->GetID();
 			vPos	= pUser->GetPos();
@@ -3457,19 +3457,19 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 		}
 		pChatting->RemoveChattingMember( pUser->m_idPlayer );
 		pUser->m_idChatting = 0;
-	}	
+	}
 
 	// Secret room - if guild master, treat as defeat; otherwise kick them out
 	if( CSecretRoomMng::GetInstance()->IsInTheSecretRoom( pUser ) )
 	{
-		
+
 		dwWorldId = WI_WORLD_MADRIGAL;
 		vPos = CSecretRoomMng::GetInstance()->GetRevivalPos( pUser );
 #ifdef __LAYER_1015
 		nLayer	= nRevivalLayer;
 #endif	// __LAYER_1015
 	}
-	
+
 	// If inside the secret room for hunting grounds...
 	if( pUser->GetWorld() && pUser->GetWorld()->GetID() == WI_DUNGEON_SECRET_0 )
 	{
@@ -3513,7 +3513,7 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 		//////////////////////////////////////////////////////////////////////////
 
 		CInstanceDungeonHelper::GetInstance()->LeaveDungeon( pUser, pUser->GetWorld()->GetID() );	//@@@@@@@@@@@@@@
-		
+
 		if( pUser->m_idMarkingWorld == WI_WORLD_MADRIGAL )
 		{
 			dwWorldId = pUser->m_idMarkingWorld;
@@ -3547,7 +3547,7 @@ void FLWSUserManager::DestroyPlayer( FLWSUser* pUser )
 
 	g_dpDBClient.CalluspXXXMultiServer( 0, pUser );
 
-	
+
 	//////////////////////////////////////////////////////////////////////////
 	pUser->ResetCheckClientReq();
 	//////////////////////////////////////////////////////////////////////////
@@ -3624,11 +3624,11 @@ void FLWSUserManager::ModifyMode( DWORD dwMode )
 
 // void FLWSUserManager::AddEventMessage( CCtrl* pCtrl, const TCHAR* szChat, int nFlag, DWORD dwItemId )
 // 	CAr ar;
-// 	
+//
 // 	ar << nFlag;
 // 	ar << dwItemId;
-// 	
-// 	
+//
+//
 // 	FOR_VISIBILITYRANGE( pCtrl )
 // 	NEXT_VISIBILITYRANGE( pCtrl )
 
@@ -3651,7 +3651,7 @@ void FLWSUserManager::AddStartCollecting( FLWSUser* pUser )
 	CAr ar;
 
 	ar << GETID( pUser ) << SNAPSHOTTYPE_START_COLLECTING;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
 
 	pUser->AddBlock( lpBuf, nBufSize );
@@ -3676,7 +3676,7 @@ void FLWSUserManager::AddStopCollecting( FLWSUser* pUser )
 	CAr ar;
 
 	ar << GETID( pUser ) << SNAPSHOTTYPE_STOP_COLLECTING;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
 
 	pUser->AddBlock( lpBuf, nBufSize );
@@ -3697,12 +3697,12 @@ void FLWSUserManager::AddChat( CCtrl* pCtrl, const TCHAR* szChat )
 
 	ar << GETID( pCtrl ) << SNAPSHOTTYPE_CHAT;
 	ar.WriteString( szChat );
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
 
 	BOOL bCheck = FALSE;
 	D3DXVECTOR3 vPos = D3DXVECTOR3( 0, 0, 0 );
-	if( pCtrl->GetType() == OT_MOVER && ( (CMover*)pCtrl )->IsPlayer() 
+	if( pCtrl->GetType() == OT_MOVER && ( (CMover*)pCtrl )->IsPlayer()
 		&& ( (FLWSUser*)pCtrl )->GetWorld() && ( (FLWSUser*)pCtrl )->GetWorld()->GetID() == WI_WORLD_QUIZ )
 	{
 		bCheck = TRUE;
@@ -3720,7 +3720,7 @@ void FLWSUserManager::AddChat( CCtrl* pCtrl, const TCHAR* szChat )
 		}
 		else
 			USERPTR->AddBlock( lpBuf, nBufSize );
-		
+
 		if( USERPTR->m_idSnoop > 0 && pCtrl->GetType() == OT_MOVER && ( (CMover*)pCtrl )->IsPlayer() )
 			g_DPCoreClient.SendChat( ( (CMover*)pCtrl )->m_idPlayer, USERPTR->m_idPlayer, szChat );
 	}
@@ -3741,23 +3741,23 @@ void FLWSUserManager::AddDefinedText( CMover* pMover, int dwText, LPCSTR lpszFor
 	va_start( args, lpszFormat );
 	int nBuf = FLVSPrintf( szBuffer, _countof(szBuffer), lpszFormat, args );
 	va_end( args );
-	
+
 	if( nBuf <= 0 )
 		return;
 
 	CAr ar;
-	
+
 	ar << GETID( pMover ) << SNAPSHOTTYPE_DEFINEDTEXT;
 	ar << dwText;
 	ar.WriteString( szBuffer );
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
 
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
 	}
-	
+
 	FOR_VISIBILITYRANGE( pMover )
 	{
 		if( pMover->m_idPlayer != USERPTR->m_idPlayer )
@@ -3765,7 +3765,7 @@ void FLWSUserManager::AddDefinedText( CMover* pMover, int dwText, LPCSTR lpszFor
 			USERPTR->AddBlock( lpBuf, nBufSize );
 		}
 	}
-	NEXT_VISIBILITYRANGE( pMover )		
+	NEXT_VISIBILITYRANGE( pMover )
 }
 void FLWSUserManager::AddShipActMsg( CMover* pMover, CShip *pShip, DWORD dwMsg, int nParam1, int nParam2 )
 {
@@ -3775,17 +3775,17 @@ void FLWSUserManager::AddShipActMsg( CMover* pMover, CShip *pShip, DWORD dwMsg, 
 	}
 
 	CAr ar;
-	
+
 	ar << GETID( pMover ) << SNAPSHOTTYPE_SHIP_ACTMSG;
 	ar << dwMsg << nParam1 << nParam2 << pShip->GetId();
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
 
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
 	}
-	
+
 	FOR_VISIBILITYRANGE( pMover )
 		if( USERPTR != pMover )
 			USERPTR->AddBlock( lpBuf, nBufSize );
@@ -3827,14 +3827,14 @@ void FLWSUserManager::AddRemoveAllSkillInfluence( CMover* pMover )
 
 	CAr ar;
 	ar << GETID( pMover ) << SNAPSHOTTYPE_REMOVEALLSKILLINFULENCE;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
 
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
 	}
-	
+
 	FOR_VISIBILITYRANGE( pMover )
 		if( pMover->m_idPlayer != USERPTR->m_idPlayer )
 		{
@@ -3854,9 +3854,9 @@ void FLWSUserManager::AddWorldShout( const TCHAR* szName, const TCHAR* szShout, 
 		arBlock.WriteString( szShout );
 		arBlock << (DWORD)0xffff99cc;
 		GETBLOCK( arBlock, lpBlock, uBlockSize );
-		
+
 		AddBlock( pWorld, vPos, 0xff, lpBlock, uBlockSize );
-	}		
+	}
 }
 
 void FLWSUserManager::AddDamage( CMover* pMover, OBJID objidAttacker, DWORD dwHit, DWORD dwAtkFlags, DWORD dwFakeDamage )
@@ -3952,7 +3952,7 @@ void FLWSUserManager::AddSetState( CMover* pMover, BYTE statDice )
 	CAr ar;
 	ar << GETID( pMover ) << SNAPSHOTTYPE_SETSTATE;
 	pMover->m_Stat.Serialize( ar );
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
 	FOR_VISIBILITYRANGE( pMover )
 		if( pMover->m_idPlayer != USERPTR->m_idPlayer )
@@ -3960,7 +3960,7 @@ void FLWSUserManager::AddSetState( CMover* pMover, BYTE statDice )
 			USERPTR->AddBlock( lpBuf, nBufSize );
 		}
 	NEXT_VISIBILITYRANGE( pMover )
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		ar << statDice;
@@ -3980,7 +3980,7 @@ void FLWSUserManager::AddSetStateLevel( CMover* pMover, CHAR chID, long nValue )
 	ar << GETID( pMover ) << SNAPSHOTTYPE_SET_STAT_LEVEL;
 	ar << chID << nValue << pMover->m_Stat.GetRemainStatPoint();
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -4306,12 +4306,12 @@ void FLWSUserManager::AddSetFlightLevel( CMover* pMover, int nFlightLv )
 	}
 
 	CAr ar;
-	
+
 	ar << GETID( pMover ) << SNAPSHOTTYPE_SETFLIGHTLEVEL;
 	ar << (WORD)nFlightLv;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	FOR_VISIBILITYRANGE( pMover )
 		if( USERPTR != pMover )
 			USERPTR->AddBlock( lpBuf, nBufSize );
@@ -4376,12 +4376,12 @@ void FLWSUserManager::AddSetMovePattern( CMover* pMover, int nPattern, const D3D
 	}
 
 	CAr ar;
-	
+
 	ar << GETID( pMover ) << SNAPSHOTTYPE_SETMOVEPATTERN;
 	ar << nPattern << vPos << fAngle << fAngleX;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	FOR_VISIBILITYRANGE( pMover )
 		if( USERPTR != pMover )
 			USERPTR->AddBlock( lpBuf, nBufSize );
@@ -4425,7 +4425,7 @@ void FLWSUserManager::AddMeleeAttack( CMover* pMover, OBJMSG dwAtkMsg, OBJID obj
 	CAr ar;
 	ar << GETID( pMover ) << SNAPSHOTTYPE_MELEE_ATTACK;
 	ar << dwAtkMsg << objid << nParam2 << nParam3;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
 
 	FOR_VISIBILITYRANGE( pMover )
@@ -4444,9 +4444,9 @@ void FLWSUserManager::AddMeleeAttack2( CMover* pMover, DWORD dwAtkMsg, OBJID obj
 	CAr ar;
 	ar << GETID( pMover ) << SNAPSHOTTYPE_MELEE_ATTACK2;
 	ar << dwAtkMsg << objid << nParam2 << nParam3;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	FOR_VISIBILITYRANGE( pMover )
 		if( USERPTR != pMover )
 			USERPTR->AddBlock( lpBuf, nBufSize );
@@ -4482,7 +4482,7 @@ void FLWSUserManager::AddRangeAttack( CMover* pMover, DWORD dwAtkMsg, OBJID obji
 	CAr ar;
 	ar << GETID( pMover ) << SNAPSHOTTYPE_RANGE_ATTACK;
 	ar << dwAtkMsg << objid << nParam2 << nParam3 << idSfxHit;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
 
 	FOR_VISIBILITYRANGE( pMover )
@@ -4501,9 +4501,9 @@ void FLWSUserManager::AddAttackSP( CMover* pMover, DWORD dwAtkMsg, OBJID objid, 
 	CAr ar;
 	ar << GETID( pMover ) << SNAPSHOTTYPE_SP_ATTACK;
 	ar << dwAtkMsg << objid << nParam2 << nParam3 ;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	FOR_VISIBILITYRANGE( pMover )
 		if( USERPTR != pMover )
 			USERPTR->AddBlock( lpBuf, nBufSize );
@@ -4571,7 +4571,7 @@ void FLWSUserManager::AddRemoveSfxObj( CCtrl* pCtrl, DWORD dwSfxObj, float x, fl
 	ar << bFlag;
 
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	FOR_VISIBILITYRANGE( pCtrl )
 		USERPTR->AddBlock( lpBuf, nBufSize );
 	NEXT_VISIBILITYRANGE( pCtrl )
@@ -4587,11 +4587,11 @@ void FLWSUserManager::AddMotionArrive( CMover* pMover, OBJMSG objmsg )
 
 	CAr ar;
 	ar << GETID( pMover ) << SNAPSHOTTYPE_MOTION_ARRIVE;
-	
+
 	ar << objmsg;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -4616,9 +4616,9 @@ void FLWSUserManager::AddPKPink( CMover* pMover, BYTE byPink )
 	ar << GETID( pMover ) << SNAPSHOTTYPE_PK_RELATION;
 	ar << PK_PINK;
 	ar << byPink;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -4644,7 +4644,7 @@ void FLWSUserManager::AddPKPropensity( CMover* pMover )
 	ar << pMover->GetPKPropensity();
 
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -4678,7 +4678,7 @@ void	FLWSUserManager::AddCreateSfxAllow( CMover *pMover, DWORD dwSfxObjArrow, DW
 	ar << GETID( pMover ) << SNAPSHOTTYPE_CREATESFXALLOW;
 	ar << dwSfxObjArrow << dwSfxObjHit << vPosDest.x << vPosDest.y << vPosDest.z << idTarget;
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	FOR_VISIBILITYRANGE( pMover )
 		if( USERPTR != pMover )
 			USERPTR->AddBlock( lpBuf, nBufSize );
@@ -4714,7 +4714,7 @@ void FLWSUserManager::AddNearSetChangeJob( CMover* pMover, int nJob, LPSKILL /*l
 	}
 
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	FOR_VISIBILITYRANGE( pMover )
 		if( USERPTR != pMover )
 			USERPTR->AddBlock( lpBuf, nBufSize );
@@ -4731,9 +4731,9 @@ void FLWSUserManager::AddModifyMode( FLWSUser* pUser )
 	CAr ar;
 	ar << GETID( pUser ) << SNAPSHOTTYPE_MODIFYMODE;
 	ar << pUser->m_dwMode;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	pUser->AddBlock( lpBuf, nBufSize );
 
 	FOR_VISIBILITYRANGE( pUser )
@@ -4781,9 +4781,9 @@ void FLWSUserManager::AddStateMode( FLWSUser* pUser, BYTE nFlag )
 			return;
 		}
 	}
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	pUser->AddBlock( lpBuf, nBufSize );
 
 	FOR_VISIBILITYRANGE( pUser )
@@ -4802,12 +4802,12 @@ void FLWSUserManager::AddSetFame( CMover* pMover, int nFame )
 	}
 
 	CAr ar;
-	
+
 	ar << GETID( pMover ) << SNAPSHOTTYPE_SETFAME;
 	ar << nFame;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -4838,7 +4838,7 @@ void FLWSUserManager::AddGameRate( FLOAT fRate, BYTE nFlag )
 	ar << fRate;
 	ar << nFlag;
 	GETBLOCK( ar, lpBuf, uBufSize );
-	
+
 	AddBlock( lpBuf, uBufSize );	// all
 }
 
@@ -4994,12 +4994,12 @@ void FLWSUserManager::AddPutItemElem( FLWSUser* pUser, FLItemElem* pItemElem )
 	}
 
 	CAr ar;
-	
+
 	ar << GETID( pUser ) << SNAPSHOTTYPE_PUTITEMGUILDBANK;
 	ar << (BYTE)3;
 	pItemElem->Serialize( ar );
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	FOR_VISIBILITYRANGE( pUser )
 		if (  USERPTR != pUser && USERPTR->m_bGuildBank == TRUE && USERPTR->m_idGuild == pUser->m_idGuild)
 			USERPTR->AddBlock( lpBuf, nBufSize );
@@ -5009,19 +5009,19 @@ void FLWSUserManager::AddPutItemElem( FLWSUser* pUser, FLItemElem* pItemElem )
 void FLWSUserManager::AddPutItemElem( u_long uidGuild, FLItemElem* pItemElem )
 {
 	CAr ar;
-	
+
 	ar << NULL_ID << SNAPSHOTTYPE_PUTITEMGUILDBANK;
 	ar << (BYTE)3;
 	pItemElem->Serialize( ar );
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	std::map<DWORD, FLWSUser*>::iterator it;
 	for( it = m_users.begin(); it != m_users.end(); ++it )
 	{
 		FLWSUser* pUsertmp = it->second;
 		if( pUsertmp->IsValid() == FALSE )
 			continue;
-		
+
 		if( pUsertmp->m_idGuild == uidGuild )
 			pUsertmp->AddBlock( lpBuf, nBufSize );
 	}
@@ -5221,7 +5221,7 @@ void FLWSUserManager::AddGameSetting( void )
 		FLWSUser* pUser = it->second;
 		if( pUser->IsValid() == FALSE )
 			continue;
-		
+
 		pUser->AddGameSetting();
 	}
 }
@@ -5230,7 +5230,7 @@ void FLWSUserManager::AddShout( FLWSUser* pUserSrc, int nRange, LPBYTE lpBlock, 
 {
 	float fRange = (float)( nRange * nRange );
 	D3DXVECTOR3 v;
-	
+
 	std::map<DWORD, FLWSUser*>::iterator it;
 	for( it = m_users.begin(); it != m_users.end(); ++it )
 	{
@@ -5262,7 +5262,7 @@ void FLWSUserManager::AddWorldMsg( const CRect* pRect, LPCTSTR lpszString )
 	GETBLOCK( arBlock, lpBlock, uBlockSize );
 
 	D3DXVECTOR3 vtmp;
-	
+
 	std::map<DWORD, FLWSUser*>::iterator it;
 	for( it = m_users.begin(); it != m_users.end(); ++it )
 	{
@@ -5294,13 +5294,13 @@ void FLWSUserManager::AddSetScale( CMover* pMover, float fScalePercent )
 	}
 
 	CAr ar;
-	
+
 	ar << GETID( pMover );
-	ar << SNAPSHOTTYPE_SETSCALE;	
+	ar << SNAPSHOTTYPE_SETSCALE;
 	ar << fScalePercent;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -5324,9 +5324,9 @@ void FLWSUserManager::AddSetSkillState( CMover* pCenter, CMover *pTarget, WORD w
 	}
 
 	CAr ar;
-	
+
 	ar << GETID( pCenter );
-	ar << SNAPSHOTTYPE_SETSKILLSTATE;	
+	ar << SNAPSHOTTYPE_SETSKILLSTATE;
 	ar << pTarget->GetId() << wType << wID;
 
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( wID );
@@ -5341,9 +5341,9 @@ void FLWSUserManager::AddSetSkillState( CMover* pCenter, CMover *pTarget, WORD w
 	}
 
 	ar << dwTime;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pCenter->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pCenter )->AddBlock( lpBuf, nBufSize );
@@ -5374,7 +5374,7 @@ void FLWSUserManager::AddMonsterProp()
 		ar << prj.m_aAddProp[ i ].nItemDrop;
 		ar << prj.m_aAddProp[ i ].nPenya;
 	}
-	
+
 	ar << prj.m_nRemoveMonsterPropSize;
 	for( int i = 0 ; i < prj.m_nRemoveMonsterPropSize ; ++i )
 	{
@@ -5412,7 +5412,7 @@ void FLWSUserManager::AddGuildCombatUserState( CMover* pMover )
 	ar << SNAPSHOTTYPE_GUILDCOMBAT;
 	ar << GC_USERSTATE;
 	ar << pMover->GetId() << pMover->m_nGuildCombatState;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
 
 	if( pMover->IsPlayer() == TRUE )
@@ -5433,7 +5433,7 @@ void FLWSUserManager::AddGCWinGuild( void )
 	CAr ar;
 	ar << NULL_ID << SNAPSHOTTYPE_GUILDCOMBAT << GC_WINGUILD;
 	ar << g_GuildCombatMng.m_nGuildCombatIndex << g_GuildCombatMng.m_uWinGuildId << g_GuildCombatMng.m_nWinGuildCount;
-	
+
 	GETBLOCK( ar, lpBuf, uBufSize );
 	AddBlockNoLock( lpBuf, uBufSize );	// all
 }
@@ -5442,7 +5442,7 @@ void FLWSUserManager::AddGCBestPlayer( void )
 	CAr ar;
 	ar << NULL_ID << SNAPSHOTTYPE_GUILDCOMBAT << GC_BESTPLAYER;
 	ar << g_GuildCombatMng.m_uBestPlayer;
-	
+
 	GETBLOCK( ar, lpBuf, uBufSize );
 	AddBlockNoLock( lpBuf, uBufSize );	// all
 }
@@ -5453,7 +5453,7 @@ void FLWSUserManager::AddGuildCombatState( void )
 	ar << NULL_ID << SNAPSHOTTYPE_GUILDCOMBAT;
 	ar << GC_GCSTATE;
 	ar << g_GuildCombatMng.m_nState << g_GuildCombatMng.m_nGCState;
-	
+
 	GETBLOCK( ar, lpBuf, uBufSize );
 	AddBlockNoLock( lpBuf, uBufSize );	// all
 }
@@ -5465,14 +5465,14 @@ void FLWSUserManager::AddGuildCombatNextTimeWorld( DWORD dwTime, DWORD dwState )
 	arBlock << GC_NEXTTIMESTATE;
 	arBlock << dwTime << dwState;
 	GETBLOCK( arBlock, lpBlock, uBlockSize );
-	
+
 	std::map<DWORD, FLWSUser*>::iterator it;
 	for( it = m_users.begin(); it != m_users.end(); ++it )
 	{
 		FLWSUser* pUser = it->second;
 		if( pUser->IsValid() == FALSE )
 			continue;
-		
+
 		pUser->AddBlock( lpBlock, uBlockSize );
 	}
 }
@@ -5483,7 +5483,7 @@ void FLWSUserManager::AddGuildCombatEnterTime( DWORD dwTime )
 	arBlock << GC_ENTERTIME;
 	arBlock << dwTime ;
 	GETBLOCK( arBlock, lpBlock, uBlockSize );
-	
+
 	std::map<DWORD, FLWSUser*>::iterator it;
 	for( it = m_users.begin(); it != m_users.end(); ++it )
 	{
@@ -5502,7 +5502,7 @@ void FLWSUserManager::AddGCWarPlayerlist( u_long uidGuild, FLWSUser* pSendUser )
 	arBlock << GC_WARPLAYERLIST;
 	g_GuildCombatMng.SerializeGCWarPlayerList( arBlock );
 	GETBLOCK( arBlock, lpBlock, uBlockSize );
-	
+
 	if( pSendUser == NULL )
 	{
 		std::map<DWORD, FLWSUser*>::iterator it;
@@ -5511,13 +5511,13 @@ void FLWSUserManager::AddGCWarPlayerlist( u_long uidGuild, FLWSUser* pSendUser )
 			FLWSUser* pUser = it->second;
 			if( pUser->IsValid() == FALSE )
 				continue;
-			
+
 			if( uidGuild )
 			{
 				if( uidGuild == pUser->m_idGuild )
 				{
 					pUser->AddBlock( lpBlock, uBlockSize );
-				}			
+				}
 			}
 			else if( pUser->GetWorld()->GetID() == WI_WORLD_GUILDWAR )
 			{
@@ -5557,7 +5557,7 @@ void FLWSUserManager::AddGCLogWorld( void )
 		FLWSUser* pUser = it->second;
 		if( pUser->IsValid() == FALSE )
 			continue;
-		
+
 		if( pUser->GetWorld()->GetID() == WI_WORLD_GUILDWAR )
 			pUser->AddBlock( lpBlock, uBlockSize );
 	}
@@ -5585,14 +5585,14 @@ void FLWSUserManager::AddGCLogRealTimeWorld( CGuildCombat::__GCGETPOINT GCGetPoi
 	arBlock << GCGetPoint.bDefender;
 	arBlock << GCGetPoint.bLastLife;
 	GETBLOCK( arBlock, lpBlock, uBlockSize );
-	
+
 	std::map<DWORD, FLWSUser*>::iterator it;
 	for( it = m_users.begin(); it != m_users.end(); ++it )
 	{
 		FLWSUser* pUser = it->second;
 		if( pUser->IsValid() == FALSE )
 			continue;
-		
+
 		if( pUser->GetWorld()->GetID() == WI_WORLD_GUILDWAR )
 			pUser->AddBlock( lpBlock, uBlockSize );
 	}
@@ -5613,14 +5613,14 @@ void FLWSUserManager::ReplaceWorld( DWORD dwWorldId, DWORD dwReplaceWorldId, flo
 			FLWSUser* pUser = it->second;
 			if( pUser->IsValid() == FALSE )
 				continue;
-			
+
 			if( pUser->GetWorld() == pWorld )
 			{
 				D3DXVECTOR3 v3Pos = pUser->GetPos();
 				AddCreateSfxObj( (CMover*)pUser, XI_INDEX( 1748, XI_GEN_WEARF ), v3Pos.x, v3Pos.y, v3Pos.z );
 				( (CMover*)pUser)->REPLACE( g_uIdofMulti, dwReplaceWorldId, D3DXVECTOR3( fReplaceX, 0.0f, fReplaceZ ), REPLACE_NORMAL, nLayer );
 				pUser->m_vtInfo.SetOther( NULL );
-				AddCreateSfxObj( (CMover*)pUser, XI_INDEX( 1748, XI_GEN_WEARF ), fReplaceX, v3Pos.y, fReplaceZ );				
+				AddCreateSfxObj( (CMover*)pUser, XI_INDEX( 1748, XI_GEN_WEARF ), fReplaceX, v3Pos.y, fReplaceZ );
 			}
 		}
 	}
@@ -5665,7 +5665,7 @@ void FLWSUserManager::AddWorldMsg( DWORD dwWorldId, LPCTSTR lpszString )
 	arBlock << NULL_ID << SNAPSHOTTYPE_WORLDMSG;
 	arBlock.WriteString( lpszString );
 	GETBLOCK( arBlock, lpBlock, uBlockSize );
-	
+
 	std::map<DWORD, FLWSUser*>::iterator it;
 	for( it = m_users.begin(); it != m_users.end(); ++it )
 	{
@@ -5688,7 +5688,7 @@ void FLWSUserManager::AddGuildMsg( CGuild* pGuild, LPCSTR lpsz )
 {
 	CGuildMember*	pMember;
 	FLWSUser*			pUsertmp;
-	
+
 	for( std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.begin();
 	i != pGuild->m_mapPMember.end(); ++i )
 	{
@@ -5713,7 +5713,7 @@ void FLWSUserManager::AddGCIsRequest( u_long uidGuild, BOOL bRequest )
 		FLWSUser* pUsertmp = it->second;
 		if( pUsertmp->IsValid() == FALSE )
 			continue;
-		
+
 		if( pUsertmp->m_idGuild == uidGuild )
 			pUsertmp->AddBlock( lpBlock, uBlockSize );
 	}
@@ -5726,7 +5726,7 @@ void FLWSUserManager::AddGCGuildStatus( u_long uidGuild, FLWSUser* pSendUser )
 	CAr arBlock;
 	arBlock << NULL_ID << SNAPSHOTTYPE_GUILDCOMBAT;
 	arBlock << GC_GUILDSTATUS;
-	
+
 	CGuildCombat::__GuildCombatMember* pGCMember = g_GuildCombatMng.FindGuildCombatMember( uidGuild );
 	if( pGCMember != NULL )
 	{
@@ -5756,7 +5756,7 @@ void FLWSUserManager::AddGCGuildStatus( u_long uidGuild, FLWSUser* pSendUser )
 						bFind	= TRUE;
 						break;
 					}
-				}				
+				}
 				if( bFind == FALSE )
 				{
 					lspPlyaerList.push_front( pJoinPlayer );
@@ -5773,14 +5773,14 @@ void FLWSUserManager::AddGCGuildStatus( u_long uidGuild, FLWSUser* pSendUser )
 			arBlock << g_GuildCombatMng.m_nMaxWarPlayer;
 		else
 			arBlock << (int)0;
-		
+
 		arBlock << (int)lspPlyaerList.size();
 		for( list<CGuildCombat::__JOINPLAYER*>::iterator i1 = lspPlyaerList.begin(); i1 != lspPlyaerList.end(); ++i1 )
 		{
 			pJoinPlayer = *i1;
 			arBlock << pJoinPlayer->uidPlayer;
 			arBlock << pJoinPlayer->nlife;
-		}	
+		}
 	}
 	else
 	{
@@ -5797,7 +5797,7 @@ void FLWSUserManager::AddGCGuildStatus( u_long uidGuild, FLWSUser* pSendUser )
 			FLWSUser* pUser = it->second;
 			if( pUser->IsValid() == FALSE )
 				continue;
-			
+
 			if( pUser->m_idGuild == uidGuild )
 			{
 				pUser->AddBlock( lpBlock, uBlockSize );
@@ -5823,7 +5823,7 @@ void FLWSUserManager::AddGCGuildPrecedence( FLWSUser* pSendUser )
 	{
 		CGuildCombat::__GuildCombatMember* pGCMember = g_GuildCombatMng.m_vecGuildCombatMem.at( gcmi );
 		if( 0 < pGCMember->vecGCSelectMember.size() )
-		{			
+		{
 			arBlock << (BOOL)TRUE; // bSend;
 			CGuild* pGuild = g_GuildMng.GetGuild( pGCMember->uGuildId );
 			if( pGuild )
@@ -5860,7 +5860,7 @@ void FLWSUserManager::AddGCPlayerPrecedence( FLWSUser* pSendUser )
 {
 	if( g_GuildCombatMng.m_nState == CGuildCombat::CLOSE_STATE )
 		return;
-	
+
 	CAr arBlock;
 	arBlock << NULL_ID << SNAPSHOTTYPE_GUILDCOMBAT;
 	arBlock << GC_PLAYERPRECEDENCE;
@@ -5879,7 +5879,7 @@ void FLWSUserManager::AddGCPlayerPrecedence( FLWSUser* pSendUser )
 	}
 
 	GETBLOCK( arBlock, lpBlock, uBlockSize );
-	
+
 	if( pSendUser == NULL )
 	{
 		std::map<DWORD, FLWSUser*>::iterator it;
@@ -5888,7 +5888,7 @@ void FLWSUserManager::AddGCPlayerPrecedence( FLWSUser* pSendUser )
 			FLWSUser* pUser = it->second;
 			if( pUser->IsValid() == FALSE )
 				continue;
-			
+
 			if( pUser->GetWorld()->GetID() == WI_WORLD_GUILDWAR )
 			{
 				pUser->AddBlock( lpBlock, uBlockSize );
@@ -5904,7 +5904,7 @@ void FLWSUserManager::AddGCPlayerPrecedence( FLWSUser* pSendUser )
 void FLWSUser::AddRunScriptFunc( const RunScriptFunc & runScriptFunc )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_RUNSCRIPTFUNC;
@@ -5934,7 +5934,7 @@ void FLWSUser::AddRunScriptFunc( const RunScriptFunc & runScriptFunc )
 			}
 		case FUNCTYPE_INITSTAT:
 		case FUNCTYPE_INITSTR:
-		case FUNCTYPE_INITSTA:			
+		case FUNCTYPE_INITSTA:
 		case FUNCTYPE_INITDEX:
 		case FUNCTYPE_INITINT:
 			{
@@ -5959,26 +5959,26 @@ void FLWSUser::AddRunScriptFunc( const RunScriptFunc & runScriptFunc )
 		default:
 			break;
 	}
-	
+
 }
 
 void FLWSUser::AddEnterChatting( FLWSUser* pUser )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_CHATTING;
 	m_Snapshot.ar << CHATTING_ENTERMEMBER;
 	m_Snapshot.ar << pUser->m_idPlayer;
 	m_Snapshot.ar.WriteString( pUser->GetName() );
-	
+
 }
 
 void FLWSUser::AddNewChatting( CChatting* pChatting )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_CHATTING;
@@ -6003,7 +6003,7 @@ void FLWSUser::AddNewChatting( CChatting* pChatting )
 void FLWSUser::AddCreateAngel(BOOL isSuccess, char* createAngel)
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ANGEL;
@@ -6016,7 +6016,7 @@ void FLWSUser::AddCreateAngel(BOOL isSuccess, char* createAngel)
 void FLWSUser::AddAngelInfo( BOOL bComplete )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ANGEL;
@@ -6029,61 +6029,61 @@ void FLWSUser::AddAngelInfo( BOOL bComplete )
 void FLWSUser::AddRemoveChatting( u_long uidPlayer )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_CHATTING;
 	m_Snapshot.ar << CHATTING_REMOVEMEMBER;
 	m_Snapshot.ar << uidPlayer;
-	
+
 }
 
 void FLWSUser::AddDeleteChatting()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_CHATTING;
 	m_Snapshot.ar << CHATTING_DELETECHATTING;
-	
+
 }
 
 void FLWSUser::AddChatting( u_long uidPlayer, char* pszChat )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_CHATTING;
 	m_Snapshot.ar << CHATTING_CHATTING;
 	m_Snapshot.ar << uidPlayer;
 	m_Snapshot.ar.WriteString( pszChat );
-	
+
 }
 
 void FLWSUser::AddChttingRoomState( BOOL bState )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_CHATTING;
 	m_Snapshot.ar << CHATTING_CHATTINGROOMSTATE;
 	m_Snapshot.ar << bState;
-	
+
 }
 
 void FLWSUser::AddGameRate( FLOAT fRate, BYTE nFlag )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GAMERATE;
 	m_Snapshot.ar << fRate;
 	m_Snapshot.ar << nFlag;
-	
+
 }
 
 void FLWSUser::AddGameSetting()
@@ -6102,20 +6102,20 @@ void FLWSUser::AddGameSetting()
 		AddGameRate( prj.m_fGoldDropRate, GAME_RATE_GOLDDROP );
 		AddGameRate( prj.m_fMonsterExpRate, GAME_RATE_MONSTEREXP );
 		AddGameRate( prj.m_fMonsterHitRate, GAME_RATE_MONSTERHIT );
-		
+
 #ifdef __S1108_BACK_END_SYSTEM
 		AddGameRate( prj.m_fMonsterRebirthRate, GAME_RATE_REBIRTH );
 		AddGameRate( prj.m_fMonsterHitpointRate, GAME_RATE_HITPOINT );
 		AddGameRate( prj.m_fMonsterAggressiveRate, GAME_RATE_AGGRESSIVE );
 #endif // __S1108_BACK_END_SYSTEM
-	}	
+	}
 }
 
 #ifdef __S1108_BACK_END_SYSTEM
 void FLWSUser::AddMonsterProp()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_MONSTERPROP;
@@ -6131,14 +6131,14 @@ void FLWSUser::AddMonsterProp()
 		m_Snapshot.ar << prj.m_aMonsterProp[ i ].nItemDrop;
 		m_Snapshot.ar << prj.m_aMonsterProp[ i ].nPenya;
 	}
-	
+
 	m_Snapshot.ar << prj.m_nRemoveMonsterPropSize;
 	for( int i = 0 ; i < prj.m_nRemoveMonsterPropSize ; ++i )
 	{
 		m_Snapshot.ar.WriteString( prj.m_aRemoveProp[i] );
 	}
 
-	
+
 }
 #endif // __S1108_BACK_END_SYSTEM
 
@@ -6146,7 +6146,7 @@ void FLWSUser::AddInitSkill()
 {
 
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_INITSKILLPOINT;
@@ -6157,16 +6157,16 @@ void FLWSUser::AddInitSkill()
 void FLWSUser::AddDoUseSkillPoint( SKILL aJobSkill[], int nSkillPoint )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_DOUSESKILLPOINT;
 
-	for( int i = 0; i < MAX_SKILL_JOB; i++ ) 
+	for( int i = 0; i < MAX_SKILL_JOB; i++ )
 	{
 		LPSKILL lpSkill;
 		lpSkill = &aJobSkill[ i ];
-		
+
 		m_Snapshot.ar << lpSkill->dwSkill << lpSkill->dwLevel;
 	}
 	m_Snapshot.ar << nSkillPoint;
@@ -6176,15 +6176,15 @@ void FLWSUser::AddWantedInfo( const D3DXVECTOR3& vPos, BYTE byOnline, DWORD dwWo
 {
 	if( IsDelete() )	return;
 
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_WANTED_INFO;
 	m_Snapshot.ar << vPos;
 	m_Snapshot.ar << byOnline;
-	m_Snapshot.ar << dwWorldID;		
+	m_Snapshot.ar << dwWorldID;
 	m_Snapshot.ar.WriteString( lpszWorld );
-	
+
 }
 
 void FLWSUserManager::AddCommonPlace( CCtrl* pCtrl, BYTE nType )
@@ -6195,12 +6195,12 @@ void FLWSUserManager::AddCommonPlace( CCtrl* pCtrl, BYTE nType )
 	}
 
 	CAr ar;
-	
+
 	ar << GETID( pCtrl ) << SNAPSHOTTYPE_COMMONPlACE;
 	ar << nType;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	FOR_VISIBILITYRANGE( pCtrl )
 		USERPTR->AddBlock( lpBuf, nBufSize );
 	NEXT_VISIBILITYRANGE( pCtrl )
@@ -6210,18 +6210,18 @@ void FLWSUser::AddReturnScroll()
 {
 	if( IsDelete() )	return;
 
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_RETURNSCORLL;
-	
+
 }
 
 void FLWSUserManager::OutputStatistics( void )
 {
 	static const TCHAR	LOG_STATISTICS[]	= _T( "statistices" );
-	
-	
+
+
 	int cb	= 0;
 	int nTotal	= 0;
 
@@ -6267,23 +6267,23 @@ void FLWSUserManager::OutputStatistics( void )
 void FLWSUser::AddRemoveMail( u_long nMail, int nType )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_REMOVEMAIL;
 	m_Snapshot.ar << nMail << nType;
-	
+
 }
 
 void FLWSUser::AddMailBox( CMailBox* pMailBox )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_QUERYMAILBOX;
 	pMailBox->Serialize( m_Snapshot.ar );
-	
+
 }
 
 void FLWSUser::SendCheckMailBoxReq( BOOL bCheckTransMailBox )
@@ -6334,20 +6334,20 @@ int FLWSUser::GetCountClientReq()
 void FLWSUser::AddGCWindow( __int64 nPrizePenya, DWORD dwRequstPenya, DWORD dwMinRequestPenya )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
 	m_Snapshot.ar << GC_IN_WINDOW;
 	m_Snapshot.ar << nPrizePenya << dwRequstPenya << dwMinRequestPenya;
-	
+
 }
 
 void FLWSUser::AddGCRequestStatus( __int64 nPrizePenya, std::vector<CGuildCombat::__REQUESTGUILD> vecRequestStatus )
 {
 	DWORD dwRequstPenya = 0;
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
@@ -6372,10 +6372,10 @@ void FLWSUser::AddGCRequestStatus( __int64 nPrizePenya, std::vector<CGuildCombat
 			{
 				m_Snapshot.ar << pGCMember->vecGCSelectMember.size();
 			}
-			else	
+			else
 //
 				m_Snapshot.ar << 0;
-			
+
 		}
 		else
 		{
@@ -6384,15 +6384,15 @@ void FLWSUser::AddGCRequestStatus( __int64 nPrizePenya, std::vector<CGuildCombat
 		}
 		if( m_idGuild == RequestGuild.uidGuild )
 			dwRequstPenya = RequestGuild.dwPenya;
-	}	
+	}
 	m_Snapshot.ar << dwRequstPenya;
-	
+
 }
 // Show the character selection window
 void FLWSUser::AddGCSelectPlayerWindow( std::vector<CGuildCombat::__JOINPLAYER> &vecSelectPlayer, u_long uidDefender, BOOL bWindow, BOOL bRequestWar )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
@@ -6413,163 +6413,163 @@ void FLWSUser::AddGCSelectPlayerWindow( std::vector<CGuildCombat::__JOINPLAYER> 
 			{
 				CGuildCombat::__JOINPLAYER JoinPlayer = vecSelectPlayer.at( i );
 				m_Snapshot.ar << JoinPlayer.uidPlayer;
-			}	
+			}
 		}
 	}
-	
+
 }
 // Show the battle position window
 void FLWSUser::AddGCJoinWarWindow( int nMap, int nTelTime )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
 	m_Snapshot.ar << GC_SELECTWARPOS;
 	m_Snapshot.ar << nMap;
 	m_Snapshot.ar << nTelTime;
-	
+
 }
 void FLWSUser::AddGCWinGuild( void )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
 	m_Snapshot.ar << GC_WINGUILD;
 	m_Snapshot.ar << g_GuildCombatMng.m_nGuildCombatIndex << g_GuildCombatMng.m_uWinGuildId << g_GuildCombatMng.m_nWinGuildCount;
-	
+
 }
 void FLWSUser::AddGCBestPlayer( void )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
 	m_Snapshot.ar << GC_BESTPLAYER;
 	m_Snapshot.ar << g_GuildCombatMng.m_uBestPlayer;
-	
+
 }
 void FLWSUser::AddGCIsRequest( BOOL bRequest )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
 	m_Snapshot.ar << GC_ISREQUEST;
 	m_Snapshot.ar << bRequest;
-	
+
 }
 void FLWSUser::AddGCGetPenyaGuild( int nGetResult, __int64 nGetPenya )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
 	m_Snapshot.ar << GC_GETPENYAGUILD;
 	m_Snapshot.ar << nGetResult;
 	m_Snapshot.ar << nGetPenya;
-	
+
 }
 void FLWSUser::AddGCGetPenyaPlayer( int nGetResult, __int64 nGetPenya )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
 	m_Snapshot.ar << GC_GETPENYAPLAYER;
 	m_Snapshot.ar << nGetResult;
 	m_Snapshot.ar << nGetPenya;
-	
+
 }
 void FLWSUser::AddGCDiagMessage( const char* str )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
 	m_Snapshot.ar << GC_DIAGMESSAGE;
 	m_Snapshot.ar.WriteString( str );
-	
+
 }
 void FLWSUser::AddGCTele( const char* str )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
 	m_Snapshot.ar << GC_TELE;
 	m_Snapshot.ar.WriteString( str );
-	
+
 }
 void FLWSUser::AddGuildCombatNextTime( DWORD dwTime, DWORD dwState )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
 	m_Snapshot.ar << GC_NEXTTIMESTATE;
 	m_Snapshot.ar << dwTime << dwState;
-	
+
 }
 void FLWSUser::AddGuildCombatEnterTime( DWORD dwTime )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
 	m_Snapshot.ar << GC_ENTERTIME;
 	m_Snapshot.ar << dwTime ;
-	
+
 }
 
 void FLWSUser::AddGCWarPlayerlist()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
 	m_Snapshot.ar << GC_WARPLAYERLIST;
 	g_GuildCombatMng.SerializeGCWarPlayerList( m_Snapshot.ar );
-	
+
 }
 
 void FLWSUser::AddCtrlCoolTimeCancel()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_EXPBOXCOLLTIMECANCEL;
-	
+
 }
 
 void FLWSUser::AddGuildCombatState( void )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
 	m_Snapshot.ar << GC_GCSTATE;
 	m_Snapshot.ar << g_GuildCombatMng.m_nState << g_GuildCombatMng.m_nGCState;
-	
+
 }
 void FLWSUser::AddGCLog( void )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
@@ -6588,12 +6588,12 @@ void FLWSUser::AddGCLog( void )
 		m_Snapshot.ar << GCGetPoint.bDefender;
 		m_Snapshot.ar << GCGetPoint.bLastLife;
 	}
-	
+
 }
 void FLWSUser::AddGCPlayerPoint( void )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDCOMBAT;
@@ -6605,30 +6605,30 @@ void FLWSUser::AddGCPlayerPoint( void )
 		m_Snapshot.ar << GCPlayerPoint.uidPlayer;
 		m_Snapshot.ar << GCPlayerPoint.nJob;
 		m_Snapshot.ar << GCPlayerPoint.nPoint;
-	}	
+	}
 }
 void FLWSUser::AddQuestTextTime( BOOL bFlag, int nState, DWORD dwTime )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_QUEST_TEXT_TIME;
 	m_Snapshot.ar << bFlag;
 	m_Snapshot.ar << nState;
 	m_Snapshot.ar << dwTime;
-	
+
 }
 
 void FLWSUser::AddFocusObj(OBJID objid)
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_FOCUSOBJ;
 	m_Snapshot.ar << objid;
-	
+
 }
 
 void FLWSUser::OnMsgArrival( DWORD dwParam )
@@ -6639,7 +6639,7 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 
 	if( pObj->GetType() != OT_MOVER )
 		ClearDestObj();
-	
+
 	if( pObj->GetType() == OT_ITEM )
 	{
 		if( IsFly() )
@@ -6691,18 +6691,18 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 				{
 					AddClearTarget(); //Send to release the focused Ctrl.
 					return;
-				}		
-				
+				}
+
 				if( pCommonCtrl->m_dwCtrlReadyTime != 0xffffffff )
 				{
 					AddClearTarget(); //Send to release the focused Ctrl.
 					return;
 				}
-				
+
 				pCommonCtrl->m_dwCtrlReadyTime = timeGetTime() + OPEN_COOLTIME;
 				m_dwCtrlReadyTime        = timeGetTime() + OPEN_COOLTIME;
-				m_dwCtrlReadyId  = pCommonCtrl->GetId();						
-				
+				m_dwCtrlReadyId  = pCommonCtrl->GetId();
+
 				AddExpBoxCoolTime( pCommonCtrl->GetId(), pCommonCtrl->m_dwCtrlReadyTime - timeGetTime() );
 			}
 
@@ -6713,8 +6713,8 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 				pKey = m_Inventory.GetAtByItemId( pCommonCtrl->m_CtrlElem.m_dwSetItem );
 				if( IsUsableItem( pKey ) )
 				{
-					int nItemCount = m_Inventory.GetItemNumByItemId( pCommonCtrl->m_CtrlElem.m_dwSetItem );	// Take out item count						
-					if( nItemCount < (int)( pCommonCtrl->m_CtrlElem.m_dwSetItemCount ) && pCommonCtrl->m_CtrlElem.m_dwSetEndu == 0 )	
+					int nItemCount = m_Inventory.GetItemNumByItemId( pCommonCtrl->m_CtrlElem.m_dwSetItem );	// Take out item count
+					if( nItemCount < (int)( pCommonCtrl->m_CtrlElem.m_dwSetItemCount ) && pCommonCtrl->m_CtrlElem.m_dwSetEndu == 0 )
 						bResult = TRUE;
 				}
 				else
@@ -6722,13 +6722,13 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 					if( pCommonCtrl->m_CtrlElem.m_dwSetEndu == 0 )
 						bResult = TRUE;
 				}
-				
+
 				if( bResult )
 				{
 					AddDefinedText( TID_ITEMBOX_MESSAGE1, "\"%s\"", g_xSpecManager->GetSpecItem(pCommonCtrl->m_CtrlElem.m_dwSetItem)->szName );
 					AddClearTarget(); //Send to release the focused Ctrl.
 					return;
-				}							
+				}
 			}
 			if( pCommonCtrl->m_CtrlElem.m_dwSet & UA_LEVEL )
 			{
@@ -6786,7 +6786,7 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 
 			if( this )	// ??
 				pCommonCtrl->m_nMoverID = GetId();
-		
+
 			if( pCommonCtrl->m_CtrlElem.m_dwSet & UA_TELEPORT )
 			{
 				if( IsFly() == FALSE )
@@ -6846,7 +6846,7 @@ void FLWSUser::OnMsgArrival( DWORD dwParam )
 						{
 							RemoveItem( pKey->m_dwObjId, pKey->m_nItemNum );
 							nItemCount -= pKey->m_nItemNum;
-						}							
+						}
 					}
 				}
 			}
@@ -7010,11 +7010,11 @@ void FLWSUser::DoSMItemUnEquip( FLItemElem* pItemElem, DWORD dwParts )
 void FLWSUserManager::AddAddRegion( DWORD dwWorldId, REGIONELEM & re )
 {
 	CAr ar;
-	
+
 	ar << NULL_ID << SNAPSHOTTYPE_ADDREGION;
 	ar << dwWorldId;
 	ar.Write( &re, sizeof(re) );
-	
+
 	std::map<DWORD, FLWSUser*>::iterator it;
 	list<FLWSUser*>	lspUser;
 	list<FLWSUser*>::iterator i;
@@ -7118,7 +7118,7 @@ void FLWSUserManager::CallTheRoll( int nBit )
 				bool bItem = CEventGeneric::GetInstance()->GetCallTheRollItem( 0, vecCallTheRollItem );		// Daily payout
 				if( bItem == true )
 				{
-					
+
 					for( DWORD i = 0; i < vecCallTheRollItem.size(); ++i )
 					{
 						FLItemElem itemElem;
@@ -7158,7 +7158,7 @@ void FLWSUserManager::CallTheRoll( int nBit )
 void FLWSUser::AddKawibawiboResult( int nResult, int nWinCount, DWORD dwItemId, int nItemCount, DWORD dwNextItemId, int nNextItemCount )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_MINIGAME;
@@ -7182,7 +7182,7 @@ void FLWSUser::AddKawibawiboResult( int nResult, int nWinCount, DWORD dwItemId, 
 void FLWSUser::AddReassembleOpenWnd( std::vector<DWORD> vecItemId )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_MINIGAME;
@@ -7191,17 +7191,17 @@ void FLWSUser::AddReassembleOpenWnd( std::vector<DWORD> vecItemId )
 	for( int i=0; i<(int)( vecItemId.size() ); ++i )
 		m_Snapshot.ar << vecItemId.at( i );
 }
-	
+
 
 void FLWSUser::AddReassembleResult( DWORD dwItemId, int nItemCount )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_MINIGAME;
 	m_Snapshot.ar << MINIGAME_REASSEMBLE_RESULT;
-	
+
 	m_Snapshot.ar << dwItemId;
 	m_Snapshot.ar << nItemCount;
 }
@@ -7209,7 +7209,7 @@ void FLWSUser::AddReassembleResult( DWORD dwItemId, int nItemCount )
 void FLWSUser::AddAlphabetOpenWnd( int nQuestionID, int nPublicAlphabet, char chPublicChar, CString strQuestion )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_MINIGAME;
@@ -7224,12 +7224,12 @@ void FLWSUser::AddAlphabetOpenWnd( int nQuestionID, int nPublicAlphabet, char ch
 void FLWSUser::AddAlphabetResult( int nResult, DWORD dwItemId, int nItemCount )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_MINIGAME;
 	m_Snapshot.ar << MINIGAME_ALPHABET_RESULT;
-	
+
 	m_Snapshot.ar << nResult;
 	if( nResult != CMiniGame::ALPHABET_FAILED && nResult != CMiniGame::ALPHABET_NOTENOUGH_MONEY )
 	{
@@ -7241,12 +7241,12 @@ void FLWSUser::AddAlphabetResult( int nResult, DWORD dwItemId, int nItemCount )
 void FLWSUser::AddFiveSystemOpenWnd( int nBetMinPenya, int nBetMaxPenya, int nMultiple )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_MINIGAME;
 	m_Snapshot.ar << MINIGAME_FIVESYSTEM_OPENWND;
-	
+
 	m_Snapshot.ar << nBetMinPenya;
 	m_Snapshot.ar << nBetMaxPenya;
 	m_Snapshot.ar << nMultiple;
@@ -7255,27 +7255,27 @@ void FLWSUser::AddFiveSystemOpenWnd( int nBetMinPenya, int nBetMaxPenya, int nMu
 void FLWSUser::AddFiveSystemResult( int nResult, int nGetPenya, int nBetNum )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_MINIGAME;
 	m_Snapshot.ar << MINIGAME_FIVESYSTEM_RESULT;
-	
+
 	m_Snapshot.ar << nResult;
 	if( ( nResult != CMiniGame::FIVESYSTEM_NOTENOUGH ) &&
 		( nResult != CMiniGame::FIVESYSTEM_OVERMAX ) &&
 		( nResult != CMiniGame::FIVESYSTEM_FAILED ) )
 		m_Snapshot.ar << nGetPenya;
-	
+
 	if( nResult == CMiniGame::FIVESYSTEM_BETOK )
 		m_Snapshot.ar << nBetNum;
-	
+
 }
 
 void FLWSUser::AddUltimateMakeItem( int nResult )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ULTIMATE;
@@ -7286,7 +7286,7 @@ void FLWSUser::AddUltimateMakeItem( int nResult )
 void FLWSUser::AddUltimateMakeGem( int nResult, int nNum)
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ULTIMATE;
@@ -7298,7 +7298,7 @@ void FLWSUser::AddUltimateMakeGem( int nResult, int nNum)
 void FLWSUser::AddUltimateWeapon( BYTE state, int nResult )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ULTIMATE;
@@ -7309,7 +7309,7 @@ void FLWSUser::AddUltimateWeapon( BYTE state, int nResult )
 void FLWSUser::AddExchangeResult( BYTE state, int nResult )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_EXCHANGE;
@@ -7320,7 +7320,7 @@ void FLWSUser::AddExchangeResult( BYTE state, int nResult )
 void FLWSUser::AddRemoveAttribute( BOOL bSuccess )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_REMOVE_ATTRIBUTE;
@@ -7335,12 +7335,12 @@ void FLWSUserManager::AddSetPetName( FLWSUser* pUser, const char* szPetName )
 	}
 
 	CAr ar;
-	
+
 	ar << GETID( pUser ) << SNAPSHOTTYPE_SET_PET_NAME;
 	ar.WriteString( szPetName );
 
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	pUser->AddBlock( lpBuf, nBufSize );
 
 	FOR_VISIBILITYRANGE( pUser )
@@ -7359,13 +7359,13 @@ void FLWSUserManager::AddPetCall( CMover* pMover, DWORD dwPetId, DWORD dwIndex, 
 	}
 
 	CAr ar;
-	
+
 	ar << GETID( pMover ) << SNAPSHOTTYPE_PET_CALL;
 	ar << dwPetId << dwIndex << nPetLevel;
 	ar.WriteString( szPetName );
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -7387,10 +7387,10 @@ void FLWSUserManager::AddPetRelease( CMover* pMover )
 	}
 
 	CAr ar;
-	
+
 	ar << GETID( pMover ) << SNAPSHOTTYPE_PET_RELEASE;
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -7415,12 +7415,12 @@ void FLWSUserManager::AddPetLevelup( CMover* pMover, DWORD dwPetId )
 	}
 
 	CAr ar;
-	
+
 	ar << GETID( pMover ) << SNAPSHOTTYPE_PET_LEVELUP;
 	ar << dwPetId;
 
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	FOR_VISIBILITYRANGE( pMover )
 		if( USERPTR != pMover )
 			USERPTR->AddBlock( lpBuf, nBufSize );
@@ -7436,12 +7436,12 @@ void FLWSUserManager::AddPetFeed( CMover* pMover, WORD wEnergy )
 
 	// å»
 	CAr ar;
-	
+
 	ar << GETID( pMover ) << SNAPSHOTTYPE_PET_FEED;
 	ar << wEnergy;
 
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -7464,12 +7464,12 @@ void FLWSUserManager::AddHonorTitleChange( CMover* pMover, int nChange )
 
 	// å»
 	CAr ar;
-	
+
 	ar << GETID( pMover ) << SNAPSHOTTYPE_HONOR_CHANGE_ACK;
 	ar << nChange;
 
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -7491,12 +7491,12 @@ void FLWSUserManager::AddSetSpeedFactor( CMover* pMover, FLOAT fSpeedFactor )
 	}
 
 	CAr ar;
-	
+
 	ar << GETID( pMover ) << SNAPSHOTTYPE_SET_SPEED_FACTOR;
 	ar << fSpeedFactor;
 
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -7519,19 +7519,19 @@ void FLWSUserManager::AddSetSpeedFactor( CMover* pMover, FLOAT fSpeedFactor )
 void FLWSUser::AddLegendSkillResult( int nResult )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_LEGENDSKILLUP_RESULT;
-//	m_Snapshot.ar << LEGENDSKILL_RESULT;	
-	m_Snapshot.ar << nResult;	
+//	m_Snapshot.ar << LEGENDSKILL_RESULT;
+	m_Snapshot.ar << nResult;
 }
 
 
 void FLWSUserManager::AddEventLua( BYTE nId, BOOL bState )
 {
 	string strDesc = prj.m_EventLua.GetDesc( nId );
-	
+
 	std::map<DWORD, FLWSUser*>::iterator it;
 	for( it = m_users.begin(); it != m_users.end(); ++it )
 	{
@@ -7546,13 +7546,13 @@ void FLWSUserManager::AddEventLua( BYTE nId, BOOL bState )
 void FLWSUser::AddGuildBankLogView( BYTE byListType, short nLogCount, const __GUILDBANKLOG_ENTRY* logs )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDLOG_VIEW;
 	m_Snapshot.ar << byListType;
 	m_Snapshot.ar << nLogCount;
-	
+
 	for( short i=0; i<nLogCount; ++i )
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "%s %d %d %d %d" ), logs[i].szPlayer, logs[i].nDate,logs[i].nItemID,logs[i].nItemAbilityOption,logs[i].nItemCount);
@@ -7562,7 +7562,7 @@ void FLWSUser::AddGuildBankLogView( BYTE byListType, short nLogCount, const __GU
 		if( byListType == GI_LOG_VIEW_ITEM_ADD || byListType == GI_LOG_VIEW_ITEM_REMOVE )
 		{
 			m_Snapshot.ar << logs[i].nItemAbilityOption;
-			m_Snapshot.ar << logs[i].nItemCount;					//  
+			m_Snapshot.ar << logs[i].nItemCount;					//
 		}
 	}
 }
@@ -7574,7 +7574,7 @@ void FLWSUser::AddHonorListAck()
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_HONOR_LIST_ACK;
-	
+
 	for( int i=0; i<MAX_HONOR_TITLE; ++i )
 	{
 		m_Snapshot.ar << m_aHonorTitle[i];
@@ -7584,17 +7584,17 @@ void FLWSUser::AddHonorListAck()
 void FLWSUser::AddSealChar( short nLogCount, const __SEALCHAR_ENTRY* seals )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_SEALCHAR_REQ;
 	m_Snapshot.ar << nLogCount;
-	
+
 	for( short i=0; i<nLogCount; ++i )
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "AddSealChar:%s %d %d" ), seals[i].szPlayer, seals[i].nPlayerSlot,seals[i].idPlayer);
-		m_Snapshot.ar << seals[i].nPlayerSlot;					// 
-		m_Snapshot.ar << seals[i].idPlayer;					//  
+		m_Snapshot.ar << seals[i].nPlayerSlot;					//
+		m_Snapshot.ar << seals[i].idPlayer;					//
 		m_Snapshot.ar.WriteString( seals[i].szPlayer );				// Who
 	}
 }
@@ -7602,7 +7602,7 @@ void FLWSUser::AddSealChar( short nLogCount, const __SEALCHAR_ENTRY* seals )
 void FLWSUser::AddSealCharSet()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_SEALCHARGET_REQ;
@@ -7641,7 +7641,7 @@ void FLWSUser::AddSecretRoomContInfo( BYTE nContinent, BYTE nType, std::vector<_
 		case SECRETROOM_GUILDLIST :
 			{
 				m_Snapshot.ar << vecSecreetRoomTender.size();
-	
+
 				for( int i=0; i<(int)( vecSecreetRoomTender.size() ); i++ )
 				{
 					m_Snapshot.ar << vecSecreetRoomTender.at( i ).dwGuildId;
@@ -7659,7 +7659,7 @@ void FLWSUser::AddSecretRoomContInfo( BYTE nContinent, BYTE nType, std::vector<_
 						}
 					}
 				}
-				
+
 				std::map<int, int> mapMonsterNum = CSecretRoomMng::GetInstance()->m_mapMonsterNum;
 				std::map<int, int>::iterator it = mapMonsterNum.begin();
 				m_Snapshot.ar << mapMonsterNum.size();
@@ -7749,10 +7749,10 @@ void FLWSUser::AddLordSkillTick( CLordSkill* pSkills )
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_LORD_SKILL_TICK;
-	pSkills->SerializeTick( m_Snapshot.ar );	
+	pSkills->SerializeTick( m_Snapshot.ar );
 }
 
-// 
+//
 BOOL FLWSUser::IsTeleportable( void )
 {
 	DWORD dwWorld	= GetWorld()->GetID();
@@ -8088,7 +8088,7 @@ void FLWSUser::AddPCBangInfo( CPCBangInfo* pPI )
 void FLWSUser::AddAccountPlayTime()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_ACCOUNT_PLAYTIME;
@@ -8111,7 +8111,7 @@ void FLWSUserManager::ResetAccountPlayTime()
 void FLWSUser::AddSmeltSafety( BYTE nResult )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_SMELT_SAFETY;
@@ -8121,7 +8121,7 @@ void FLWSUser::AddSmeltSafety( BYTE nResult )
 void FLWSUser::AddWorldReadInfo( DWORD dwWorldId, D3DXVECTOR3 vPos )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_WORLD_READINFO;
@@ -8131,7 +8131,7 @@ void FLWSUser::AddWorldReadInfo( DWORD dwWorldId, D3DXVECTOR3 vPos )
 void FLWSUser::AddQuizEventState( int nType, int nState )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_QUIZ_STATE;
@@ -8142,7 +8142,7 @@ void FLWSUser::AddQuizEventMessage( const char* lpszMessage, int nState )
 {
 	if( strlen( lpszMessage ) == 0 ) return;
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_QUIZ_MESSAGE;
@@ -8154,7 +8154,7 @@ void FLWSUser::AddQuizQuestion( int nType, const char* lpszQuestion, int nCount 
 {
 	if( strlen( lpszQuestion ) == 0 ) return;
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_QUIZ_QUESTION;
@@ -8166,13 +8166,13 @@ void FLWSUser::AddQuizQuestion( int nType, const char* lpszQuestion, int nCount 
 void FLWSUser::AddActivateVisPet( OBJID objIdVisPetItem, OBJID objIdVisPetId )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_VISPET_ACTIVATE;
 	m_Snapshot.ar << objIdVisPetItem << objIdVisPetId;
 }
-	
+
 void FLWSUserManager::AddChangeMoverSfxId( CMover* pMover )
 {
 	if( pMover == NULL )
@@ -8185,7 +8185,7 @@ void FLWSUserManager::AddChangeMoverSfxId( CMover* pMover )
 	ar << pMover->m_dwMoverSfxId;
 
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -8202,7 +8202,7 @@ void FLWSUserManager::AddChangeMoverSfxId( CMover* pMover )
 void FLWSUser::AddGuildHousePakcet( int nPacketType, GH_Fntr_Info & gfi, int nIndex )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDHOUSE_PACKET;
@@ -8213,7 +8213,7 @@ void FLWSUser::AddGuildHousePakcet( int nPacketType, GH_Fntr_Info & gfi, int nIn
 void FLWSUser::AddGuildHouseAllInfo( CGuildHouseBase* pGuildHouse )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_GUILDHOUSE_ALLINFO;
@@ -8289,7 +8289,7 @@ EXPINTEGER FLWSUser::GetAddExpAfterApplyRestPoint( EXPINTEGER nExp )
 int FLWSUser::SetAddRestPoint( int nRestPoint )
 {
 	if( nRestPoint == 0 ) return m_nRestPoint;
-	
+
 	m_nRestPoint	= (int)( m_nRestPoint + ( nRestPoint * GuildHouseMng->GetRestPointFactor( this ) ) );
 	int nRemainPoint = m_nRestPoint;
 	if( m_nRestPoint < 0 )	m_nRestPoint = 0;
@@ -8333,7 +8333,7 @@ void FLWSUser::AddCheckedQuest()
 	m_Snapshot.ar << SNAPSHOTTYPE_QUEST_CHECKED;
 	m_Snapshot.ar << this->m_nCheckedQuestSize;
 	if( this->m_nCheckedQuestSize )
-		m_Snapshot.ar.Write( this->m_aCheckedQuest, sizeof(WORD) * this->m_nCheckedQuestSize ); 
+		m_Snapshot.ar.Write( this->m_aCheckedQuest, sizeof(WORD) * this->m_nCheckedQuestSize );
 }
 
 void FLWSUser::AddInviteCampusMember( FLWSUser* pRequest )
@@ -8424,7 +8424,7 @@ int FLWSUser::GetPointByType( int nType )
 	default:
 		break;
 	}
-	
+
 	return nPoint;
 }
 
@@ -8641,13 +8641,13 @@ void	FLWSUser::UnregisterItemSerialNumber()
 }
 
 // DWORD	FLWSUser::CheckValidMove( const D3DXVECTOR3 & vPos )
-// 
-// 
-// 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
+//
+//
+//
 
 #ifdef __ENCHANT_BARUNA16
 
@@ -8656,8 +8656,8 @@ void FLWSUser::AddSummonBarunaNPC()
 	if( IsDelete() )	return;
 
 	DWORD dwExp = 0;
-	DWORD dwLevel = 0;			
-	DWORD dwExpRatio = 0;	
+	DWORD dwLevel = 0;
+	DWORD dwExpRatio = 0;
 
 	if( getBarunaNPCInfo( dwExp, dwLevel, dwExpRatio ) == TRUE )
 	{
@@ -8673,8 +8673,8 @@ void FLWSUser::AddBarunaNPCInfo(/* const DWORD dwOldLevel */)
 	if( IsDelete() )	return;
 
 	DWORD dwExp = 0;
-	DWORD dwLevel = 0;			
-	DWORD dwExpRatio = 0;	
+	DWORD dwLevel = 0;
+	DWORD dwExpRatio = 0;
 
 	if( getBarunaNPCInfo(/* dwOldLevel,*/ dwExp, dwLevel, dwExpRatio ) == TRUE )
 	{
@@ -8870,9 +8870,9 @@ void FLWSUser::AddCooperativeContributions_Info( nsCooperativeContributions::FLC
 	ack.dwEndCond_TextID	= contribution.m_dwEndCond_TextID;
 
 	FLTm tmCurr				= DATE_TIMER().GetCurrentTime();
-	if( tmCurr >= contribution.m_tmStartDate )		
+	if( tmCurr >= contribution.m_tmStartDate )
 	{
-		__time64_t tEndSecond	= 0;	
+		__time64_t tEndSecond	= 0;
 		__time64_t tCurSecond	= 0;
 		FLDateTimeToTimeT( tEndSecond, contribution.m_tmEndDate );
 		FLDateTimeToTimeT( tCurSecond, DATE_TIMER().GetCurrentTime() );
@@ -8930,7 +8930,7 @@ void	FLWSUser::AddCooperativeContributions_Contribute( const T_PACKET_COOPERATIV
 //	T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK ack;
 //
 //
-// 
+//
 //void	FLWSUser::AddCooperativeContributions_ContributeGold( const T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK::E_RESULT eResult, const DWORD dwContributionID, const DWORD dwGoldCount )
 //	m_Snapshot.ar << SNAPSHOTTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_GOLD_ACK;
 //
@@ -8972,32 +8972,32 @@ void	FLWSUser::AddCooperativeContributions_SetGlobalBuffReward( const E_REWARD_T
 
 	switch( eRewardType )
 	{
-	case REWARD_EXP_RATE:		
+	case REWARD_EXP_RATE:
 		{
 			GLOBAL_REWARD_ALARM_EXP_FACTOR().SerializeOut_Rewarded( m_Snapshot.ar );
 		}
 		break;
-	case REWARD_DROP_RATE:		
+	case REWARD_DROP_RATE:
 		{
 			GLOBAL_REWARD_ALARM_DROP_RATE().SerializeOut_Rewarded( m_Snapshot.ar );
 		}
 		break;
-	case REWARD_SHOP_BUY_FACTOR:		
+	case REWARD_SHOP_BUY_FACTOR:
 		{
 			GLOBAL_REWARD_ALARM_SHOP_BUY_FACTOR().SerializeOut_Rewarded( m_Snapshot.ar );
 		}
 		break;
-	case REWARD_SHOP_SELL_FACTOR:		
+	case REWARD_SHOP_SELL_FACTOR:
 		{
 			GLOBAL_REWARD_ALARM_SHOP_SELL_FACTOR().SerializeOut_Rewarded( m_Snapshot.ar );
 		}
 		break;
-	case REWARD_DEFENCE_POWER:		
+	case REWARD_DEFENCE_POWER:
 		{
 			GLOBAL_REWARD_ALARM_DEFENCE_POWER().SerializeOut_Rewarded( m_Snapshot.ar );
 		}
 		break;
-	case REWARD_ATTACK_POWER:		
+	case REWARD_ATTACK_POWER:
 		{
 			GLOBAL_REWARD_ALARM_ATTACK_POWER().SerializeOut_Rewarded( m_Snapshot.ar );
 		}
@@ -9020,7 +9020,7 @@ void	FLWSUser::AddColosseum_Enter( const T_PACKET_COLOSSEUM_ENTER_ACK::E_RESULT 
 
 	T_PACKET_COLOSSEUM_ENTER_ACK ack;
 	ack.eResult			= eResult;
-	
+
 	m_Snapshot.ar.Write( &ack, sizeof( ack ) );
 }
 
@@ -9117,10 +9117,10 @@ void	FLWSUser::AddColosseum_Retried( const int nStage, const DWORD dwRetryStageW
 
 // void	FLWSUser::AddColosseum_AllClear( const DWORD dwRemainTick, const DWORD dwCompleteTimeTick, CInstanceDungeonBase::DUNGEON_DATA::FLLevelProp::RewardVec & vecReward, const int nWeeklyRank )
 // 	m_Snapshot.ar << SNAPSHOTTYPE_COLOSSEUM_ALL_CLEAR;
-// 
+//
 // 	T_PACKET_COLOSSEUM_ALL_CLEAR_HEADER ack;
-// 
-// 
+//
+//
 // 	//Variable arguments
 
 void	FLWSUser::AddColosseum_AllClear( const T_PACKET_COLOSSEUM_ALL_CLEAR_HEADER & toClient )
@@ -9180,11 +9180,11 @@ void FLWSUser::TryRevival( const float fHPMPFPRate )
 
 	SetPointParam( DST_HP, ( int )( GetMaxHitPoint() * fHPMPFPRate ) );
 
-	int nVal		= ( int )( GetMaxManaPoint() * fHPMPFPRate );			
+	int nVal		= ( int )( GetMaxManaPoint() * fHPMPFPRate );
 	if( GetManaPoint() < nVal )
 		SetPointParam( DST_MP, nVal );
 
-	nVal			= ( int )( GetMaxFatiguePoint() * fHPMPFPRate );		
+	nVal			= ( int )( GetMaxFatiguePoint() * fHPMPFPRate );
 	if( GetFatiguePoint() < nVal )
 		SetPointParam( DST_FP, nVal );
 
@@ -9215,11 +9215,11 @@ void FLWSUser::OnRemoveGuildMember()
 		return;
 
 	INDUN_INFO * pInfo		= CInstanceDungeonParty::GetInstance()->GetDungeonInfo( pParty->m_uPartyId, GetWorld()->GetID() );
-	if( pInfo == NULL )	
+	if( pInfo == NULL )
 		return;
 
-	if( pInfo->dwGuildID == 0 )			
-		return; 
+	if( pInfo->dwGuildID == 0 )
+		return;
 
 	CInstanceDungeonHelper::GetInstance()->GoOut( this );			//Kick out
 	g_DPCoreClient.SendRemovePartyMember( pParty->GetLeader()->m_idPlayer, m_idPlayer );	//Party leave request
@@ -9256,7 +9256,7 @@ void	FLWSUser::Add_SellItemToNPC_Ack( const T_SELL_ITEM_TO_NPC_ACK & toClient )
 void	FLWSUser::AddPetLootOption()
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_PETLOOTOPTION;
@@ -9439,7 +9439,7 @@ bool	FLWSUser::DoDecreaseExperience( const nsRevival::DECREASE_EXP_DATA& decreas
 	}
 
 	const EXPINTEGER originalMaxExp	= prj.m_aExpCharacter[ originalLevel + 1 ].nExp1;
-	
+
 	const EXPINTEGER decreaseExp	= static_cast<EXPINTEGER>( originalMaxExp * decreaseExpData.decreaseExpRate );
 	if( decreaseExp <= 0 ) {
 		return false;
@@ -9498,14 +9498,14 @@ bool	FLWSUser::GetRevivalPos( T_WORLD_POSITION& pos )
 				pRgnElem	= g_WorldMng.GetRevivalPosChao( pWorld->m_dwIdWorldRevival, pWorld->m_szKeyRevival );
 
 			if( NULL == pRgnElem )	// Find near revival pos
-				pRgnElem	= g_WorldMng.GetNearRevivalPosChao( pWorld->GetID(), GetPos() );	
+				pRgnElem	= g_WorldMng.GetNearRevivalPosChao( pWorld->GetID(), GetPos() );
 		}
 		else {
 			if( pWorld->GetID() != pWorld->m_dwIdWorldRevival && pWorld->m_dwIdWorldRevival != 0 )
 				pRgnElem	= g_WorldMng.GetRevivalPos( pWorld->m_dwIdWorldRevival, pWorld->m_szKeyRevival );
 
 			if( NULL == pRgnElem )	// Find near revival pos
-				pRgnElem	= g_WorldMng.GetNearRevivalPos( pWorld->GetID(), GetPos() );	
+				pRgnElem	= g_WorldMng.GetNearRevivalPos( pWorld->GetID(), GetPos() );
 		}
 
 		if( pRgnElem != NULL ) {

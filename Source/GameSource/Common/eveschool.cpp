@@ -87,7 +87,7 @@ BOOL CEveSchool::Report( void )
 		i != m_pSchoolMng->m_mapPGuild.end(); ++i )
 	{
 		CGuild* pSchool	= i->second;
-		
+
 		school[iIndex].id	= pSchool->m_idGuild;
 		FLStrcpy( school[iIndex].lpName, _countof( school[iIndex].lpName ), pSchool->m_szGuild );
 		school[iIndex].nDead	= pSchool->m_nDead;
@@ -157,7 +157,7 @@ BOOL CEveSchool::End( void )
 		i != m_pSchoolMng->m_mapPGuild.end(); ++i )
 	{
 		CGuild* pSchool	= i->second;
-		
+
 		school[iIndex].id	= pSchool->m_idGuild;
 		FLStrcpy( school[iIndex].lpName, _countof( school[iIndex].lpName ), pSchool->m_szGuild );
 		school[iIndex].nDead	= pSchool->m_nDead;
@@ -217,7 +217,7 @@ BOOL CEveSchool::End( void )
 		g_xWSUserManager->AddSetLocalEvent( EVE_SCHOOL_BATTLE, SBS_END );
 
 	g_dpDBClient.SendSchoolReport( school );	// log
-	g_xWSUserManager->AddSchoolReport( school );	// neuz	
+	g_xWSUserManager->AddSchoolReport( school );	// neuz
 
 	return TRUE;
 }
@@ -228,7 +228,7 @@ BOOL CEveSchool::LoadPos( LPCSTR lpszFileName )
 
 	if( !s.Load( lpszFileName ) )
 		return FALSE;
-	
+
 	u_long id;
 	D3DXVECTOR3 vPos;
 
@@ -293,7 +293,7 @@ CGuildCombat::CGuildCombat()
 	m_bMutex     = FALSE;
 	m_bMutexMsg  = FALSE;
 
-	memset( __AutoOpen, 0, sizeof(__AutoOpen) );	
+	memset( __AutoOpen, 0, sizeof(__AutoOpen) );
 
 	m_nDay	= 0;
 
@@ -337,7 +337,7 @@ void CGuildCombat::GuildCombatClear( int nState )
 		m_uWinGuildId = 0;
 		m_nWinGuildCount = 0;
 		m_uBestPlayer = 0;
-	}	
+	}
 
 	m_vecGCGetPoint.clear();
 #ifdef __WORLDSERVER
@@ -351,7 +351,7 @@ void CGuildCombat::GuildCombatClear( int nState )
 	m_dwTime = 0;
 	m_nStopWar = 0;
 	if( g_eLocal.GetState( EVE_GUILDCOMBAT ) )
-		g_DPCoreClient.SendGuildCombatState( CLOSE_STATE );		
+		g_DPCoreClient.SendGuildCombatState( CLOSE_STATE );
 
 	if( nState == 99 || nState == 3 )
 	{
@@ -421,7 +421,7 @@ void CGuildCombat::JoinGuildCombat( u_long idGuild, DWORD dwPenya, BOOL bRequest
 	__GuildCombatMember* pGCMember = FindGuildCombatMember( idGuild );
 	if( pGCMember != NULL )
 	{
-		pGCMember->dwPenya = dwPenya;		
+		pGCMember->dwPenya = dwPenya;
 		pGCMember->bRequest = bRequest;
 	}
 	else
@@ -440,8 +440,8 @@ void CGuildCombat::JoinGuildCombat( u_long idGuild, DWORD dwPenya, BOOL bRequest
 void CGuildCombat::OutGuildCombat( u_long idGuild )
 {
 	if( !g_eLocal.GetState( EVE_GUILDCOMBAT ) )
-		return; 
-	
+		return;
+
 //sun: 10, __S_BUG_GC
 	__GuildCombatMember* pGCMember = FindGuildCombatMember( idGuild );
 	if( pGCMember != NULL ) // On cancel, pay directly to the mailbox
@@ -474,7 +474,7 @@ void CGuildCombat::AddSelectPlayer( u_long idGuild, u_long uidPlayer )
 	if( pGCMember != NULL )
 	{
 		__JOINPLAYER* pJoinPlayer = new __JOINPLAYER;
-		pJoinPlayer->nlife = m_nMaxPlayerLife;	
+		pJoinPlayer->nlife = m_nMaxPlayerLife;
 		pJoinPlayer->uidPlayer = uidPlayer;
 		pJoinPlayer->nMap = 99;
 		pJoinPlayer->nPoint = 0;
@@ -494,7 +494,7 @@ void CGuildCombat::GetSelectPlayer( u_long idGuild, std::vector<__JOINPLAYER> &v
 			__JOINPLAYER* pJoinPlayer =  pGCMember->vecGCSelectMember.at( veci );
 			vecSelectPlayer.push_back( *pJoinPlayer );
 		}
-	}	
+	}
 }
 
 void CGuildCombat::JoinWar( FLWSUser* pUser, int nMap , BOOL bWar)
@@ -521,7 +521,7 @@ void CGuildCombat::JoinWar( FLWSUser* pUser, int nMap , BOOL bWar)
 		if( m_nGCState == WAR_WAR_STATE || m_nGCState == MAINTENANCE_STATE )
 			g_xWSUserManager->AddGuildCombatUserState( pUser );
 	}
-	
+
 	((CMover*)pUser)->REPLACE( g_uIdofMulti, WI_WORLD_GUILDWAR, v3Pos[nMap], REPLACE_NORMAL, nDefaultLayer );
 	pUser->m_vtInfo.SetOther( NULL );
 
@@ -555,7 +555,7 @@ void CGuildCombat::OutWar( FLWSUser* pUser, FLWSUser* pLeader, BOOL bLogOut )
 						__JOINPLAYER* pJoinPlayer3 = pGCMember->vecGCSelectMember.at( vecii0 );
 						CMover* pMover = prj.GetUserByID( pJoinPlayer3->uidPlayer );
 						if( IsValidObj( pMover ) )
-						{						
+						{
 							if( pGuild->IsMaster( pMover->m_idPlayer ) == FALSE && pGCMember->m_uidDefender != pMover->m_idPlayer && 0 < pJoinPlayer3->nlife )
 							{
 								vecDefender.push_back( vecii0 );
@@ -587,7 +587,7 @@ void CGuildCombat::JoinObserver( FLWSUser* pUser )
 		pUser->AddDiagText( prj.GetText(TID_GAME_GUILDCOMBAT_WAR_ENTER) );
 		return;
 	}
-	
+
 	// Remove buffs
 	pUser->RemoveCommonBuffs();
 	g_xWSUserManager->AddRemoveAllSkillInfluence( pUser );
@@ -611,7 +611,7 @@ void CGuildCombat::JoinObserver( FLWSUser* pUser )
 	}
 	g_xWSUserManager->AddGCGuildStatus( pUser->m_idGuild, pUser );
 	g_xWSUserManager->AddGCGuildPrecedence( pUser );
-	g_xWSUserManager->AddGCPlayerPrecedence( pUser );	
+	g_xWSUserManager->AddGCPlayerPrecedence( pUser );
 }
 
 void CGuildCombat::GuildCombatRequest( FLWSUser* pUser, DWORD dwPenya )
@@ -635,7 +635,7 @@ void CGuildCombat::GuildCombatRequest( FLWSUser* pUser, DWORD dwPenya )
 			pUser->AddDiagText( strMsg );
 			return;
 		}
-		
+
 		int nWinnerJoinPenya = m_nJoinPanya;
 
 		if( m_uWinGuildId == pUser->m_idGuild && m_nWinGuildCount >= 1 )
@@ -664,10 +664,10 @@ void CGuildCombat::GuildCombatRequest( FLWSUser* pUser, DWORD dwPenya )
 			CString strMsg;
 			strMsg.Format( prj.GetText( TID_GAME_GUILDCOMBAT_REQUEST_BASEPENYA ), m_nJoinPanya );
 			pUser->AddDiagText( strMsg );
-			pUser->AddText( prj.GetText(TID_GAME_LACKMONEY) );	
+			pUser->AddText( prj.GetText(TID_GAME_LACKMONEY) );
 			return;
 		}
-		
+
 		// Must be more than the previously applied Penya.
 		if( dwPenya <= dwExistingPenya )
 		{
@@ -763,7 +763,7 @@ void CGuildCombat::UserOutGuildCombatResult( FLWSUser* pUser )
 		{
 			if( nVeci >= m_nMaxGuild )
 				break;
-			
+
 			__REQUESTGUILD RequestGuild = vecRequestRanking.at( nVeci );
 			__GuildCombatMember *pGCMember2 = FindGuildCombatMember( RequestGuild.uidGuild );
 			if( pGCMember2 != NULL )
@@ -796,7 +796,7 @@ void CGuildCombat::UserOutGuildCombatResult( FLWSUser* pUser )
 
 void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 {
-	std::vector<u_long> vecSameidGuildWin; 
+	std::vector<u_long> vecSameidGuildWin;
 	vecSameidGuildWin.clear();
 	int nMaxPoint = -1;
 
@@ -805,7 +805,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 	{
 		if( nVeci >= m_nMaxGuild )
 			break;
-		
+
 		__REQUESTGUILD RequestGuild = vecRequestRanking.at( nVeci );
 //sun: 10, __S_BUG_GC
 		__GuildCombatMember* pGCMember = FindGuildCombatMember( RequestGuild.uidGuild );
@@ -850,7 +850,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 					__JOINPLAYER* pJoinPlayer = pGCMember->vecGCSelectMember.at( veci2 );
 					nLife += pJoinPlayer->nlife;
 				}
-				
+
 				// Rank changed
 				if( nMaxLife < nLife )
 				{
@@ -895,12 +895,12 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 						}
 					}
 				}
-				
+
 				if( nValidObjCount )
 				{
 					fAvgLv = (float)( nSubLevel / nValidObjCount );
 				}
-				
+
 				// Rank changed
 				if( fMaxAvgLv < fAvgLv )
 				{
@@ -931,13 +931,13 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 				g_xWSUserManager->AddWorldCreateSfxObj( XI_INDEX( 1099, XI_NAT_ROCKET02 ), 1291.0f, 85.0f, 1279.0f, FALSE, WI_WORLD_GUILDWAR );
 				g_DPCoreClient.SendPlayMusic( WI_WORLD_GUILDWAR, BGM_IN_FITUP );
 			}
-			
+
 			// Calculate win streak
 			if( m_uWinGuildId == vecSameidGuildWin[0] )
 				++m_nWinGuildCount;
 			else
 				m_nWinGuildCount = 1;
-			
+
 			m_uWinGuildId = vecSameidGuildWin[0];
 			FLSPrintf( str, _countof( str ), prj.GetText(TID_GAME_GUILDCOMBAT_END) );
 			g_DPCoreClient.SendSystem( str );
@@ -968,12 +968,12 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 					FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "GUILDCOMBAT" );
 					FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDBANK" );
 					g_DPSrvr.OnLogItem( aLogItem, &itemElem, vecGCSendItem.at( si ).nItemNum );
-					
+
 					g_DPSrvr.UpdateGuildBank( pGuild, GUILD_PUT_ITEM, 0, 0, &itemElem, 0, vecGCSendItem.at( si ).nItemNum );
 					g_xWSUserManager->AddPutItemElem( vecSameidGuildWin[0], &itemElem );
 
 					CString strItemMsg;
-					strItemMsg.Format( prj.GetText(TID_UPGRADE_SUPPORTM), itemElem.m_nItemNum );					
+					strItemMsg.Format( prj.GetText(TID_UPGRADE_SUPPORTM), itemElem.m_nItemNum );
 					strGuildMsg.Format("  - %s %s", itemElem.GetProp()->szName, strItemMsg.GetString() );
 					m_vecstrGuildMsg.push_back( strGuildMsg );
 				}
@@ -990,7 +990,7 @@ void CGuildCombat::GuildCombatResult( BOOL /*nResult*/, u_long /*idGuildWin*/ )
 		u_long uBestPlayerGuild;
 		int nGetPoint;
 		m_uBestPlayer = GetBestPlayer( &uBestPlayerGuild, &nGetPoint );
-		
+
 		++m_nGuildCombatIndex;
 		g_xWSUserManager->AddGCWinGuild();
 		g_xWSUserManager->AddGCBestPlayer();
@@ -1004,7 +1004,7 @@ void CGuildCombat::GuildCombatResultRanking()
 {
 	std::vector<__REQUESTGUILD> vecGCRanking;
 	vecGCRanking = vecRequestRanking;
-	
+
 	for( int i=0; i<(int)( vecGCRanking.size()-1 ); i++ )
 	{
 		if( i >= m_nMaxGuild )
@@ -1016,7 +1016,7 @@ void CGuildCombat::GuildCombatResultRanking()
 			__GuildCombatMember* pGCMember1 = FindGuildCombatMember( RequestGuild1.uidGuild );
 			__REQUESTGUILD RequestGuild2 = vecGCRanking.at( j+1 );
 			__GuildCombatMember* pGCMember2 = FindGuildCombatMember( RequestGuild2.uidGuild );
-			
+
 			if( !pGCMember1 || !pGCMember2 )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "pGCMember1 or pGCMember2 is NULL" ) );
@@ -1046,7 +1046,7 @@ void CGuildCombat::GuildCombatResultRanking()
 					if( pJoinPlayer )
 						nLife2 += pJoinPlayer->nlife;
 				}
-	
+
 				if( nLife1 < nLife2 )
 				{
 					__REQUESTGUILD temp = vecGCRanking.at( j );
@@ -1118,7 +1118,7 @@ void CGuildCombat::GuildCombatResultRanking()
 //
 //		LogItemInfo aLogItem;
 //		//aLogItem.Action = "W";
-//					
+//
 //
 //				//aLogItem.SendName = pUsertmp->GetName();
 //				// Give item
@@ -1140,7 +1140,7 @@ void CGuildCombat::GuildCombatResultRanking()
 		}
 
 		FLItemElem itemElem;
-		
+
 		for( int k=0 ; k<(int)( m_vecRewardItem.size() ); k++ )
 		{
 			if ( i != m_vecRewardItem[k].m_dwRank -1 )
@@ -1155,7 +1155,7 @@ void CGuildCombat::GuildCombatResultRanking()
 			LogItemInfo aLogItem;
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "W" );
 			aLogItem.Gold_1 = i;
-						
+
 			for( int j=0 ; j<(int)( pGCMember->vecGCSelectMember.size() ); j++ )
 			{
 				__JOINPLAYER* pJoinPlayer = pGCMember->vecGCSelectMember.at( j );
@@ -1219,7 +1219,7 @@ void CGuildCombat::GuildCombatCloseTeleport()
 {
 	if( m_nStopWar != 200 )
 		g_dpDBClient.SendGuildCombatResult();
-	
+
 	PRegionElem pRgnElem = g_WorldMng.GetRevivalPos( WI_WORLD_MADRIGAL, "flaris" );
 	if( NULL == pRgnElem )
 		return;
@@ -1239,9 +1239,9 @@ void CGuildCombat::GuildCombatCloseTeleport()
 	m_dwTime = 0;
 	m_nStopWar = 0;
 	if( g_eLocal.GetState( EVE_GUILDCOMBAT ) )
-		g_DPCoreClient.SendGuildCombatState( CLOSE_STATE );	
+		g_DPCoreClient.SendGuildCombatState( CLOSE_STATE );
 
-	m_bMutex = FALSE;	
+	m_bMutex = FALSE;
 
 	SetNpc();
 }
@@ -1292,7 +1292,7 @@ void CGuildCombat::GuildCombatOpen( void )
 	m_vecstrGuildMsg.clear();		//sun: 8, // __GUILDCOMBAT_85
 
 	if( g_eLocal.GetState( EVE_GUILDCOMBAT ) )
-		g_DPCoreClient.SendGuildCombatState( OPEN_STATE );	
+		g_DPCoreClient.SendGuildCombatState( OPEN_STATE );
 
 	m_vecGCGetPoint.clear();
 	m_GCResultValueGuild.clear();
@@ -1341,7 +1341,7 @@ void CGuildCombat::SetRequestRanking( void )
 
 		if( pGCMember->bRequest == FALSE )
 			continue;
-		
+
 		__REQUESTGUILD RequstGuild;
 		RequstGuild.dwPenya = pGCMember->dwPenya;
 		RequstGuild.uidGuild = pGCMember->uGuildId;
@@ -1362,12 +1362,12 @@ void CGuildCombat::SetRequestRanking( void )
 						++itv;
 						if( itv == vecRequestRanking.end() )
 						{
-							bSamPenya = TRUE; 
+							bSamPenya = TRUE;
 							--itv;
 							break;
-						}							
+						}
 					}
-					
+
 					if( bSamPenya )
 					{
 						vecRequestRanking.push_back( RequstGuild );
@@ -1385,7 +1385,7 @@ void CGuildCombat::SetRequestRanking( void )
 					vecRequestRanking.insert( itv, RequstGuild );
 					bInsert = TRUE;
 					break;
-				}				
+				}
 			}
 			if( bInsert == FALSE )
 			{
@@ -1423,7 +1423,7 @@ u_long CGuildCombat::GetBestPlayer( u_long* dwGetGuildId, int* nGetPoint )
 	{
 		if( nVeci >= m_nMaxGuild )
 			break;
-		
+
 		__REQUESTGUILD RequestGuild = vecRequestRanking.at( nVeci );
 //sun: 10, __S_BUG_GC
 		__GuildCombatMember* pGCMember = FindGuildCombatMember( RequestGuild.uidGuild );
@@ -1474,7 +1474,7 @@ u_long CGuildCombat::GetBestPlayer( u_long* dwGetGuildId, int* nGetPoint )
 					// continue if not a tie for the top score
 					if( !pJoinPlayer || mapSame.find( pJoinPlayer->uidPlayer ) == mapSame.end() )
 						continue;
-					
+
 					CMover* pMover = prj.GetUserByID( pJoinPlayer->uidPlayer );
 					if( IsValidObj( pMover ) )
 					{
@@ -1514,7 +1514,7 @@ __int64 CGuildCombat::GetPrizePenya( int nFlag )
 	{
 		if( veci >= m_nMaxGuild )
 			break;
-		
+
 		nPrizePenya += vecRequestRanking.at( veci ).dwPenya;
 	}
 	__int64 nResult = 0;
@@ -1551,7 +1551,7 @@ CTime CGuildCombat::GetNextGuildCobmatTime()
 	CTime tNextCombat;
 	int nDayofWeek = m_nDay - tCurrentTime.GetDayOfWeek();
 	if( 0 < nDayofWeek )
-		tNextCombat = tCurrentTime + CTimeSpan( nDayofWeek, 0, 0, 0 ); 
+		tNextCombat = tCurrentTime + CTimeSpan( nDayofWeek, 0, 0, 0 );
 	else if( 0 == nDayofWeek )
 	{
 		CTimeSpan tCTime = CTimeSpan( 0, tCurrentTime.GetHour(), tCurrentTime.GetMinute(), tCurrentTime.GetSecond() );
@@ -1564,7 +1564,7 @@ CTime CGuildCombat::GetNextGuildCobmatTime()
 	else if( 0 > nDayofWeek )
 	{
 		nDayofWeek = 7 + nDayofWeek;
-		tNextCombat = tCurrentTime + CTimeSpan( nDayofWeek, 0, 0, 0 ); 
+		tNextCombat = tCurrentTime + CTimeSpan( nDayofWeek, 0, 0, 0 );
 	}
 	tNextCombat = CTime( tNextCombat.GetYear(), tNextCombat.GetMonth(), tNextCombat.GetDay(), __AutoOpen[m_nDay-1].nHour, __AutoOpen[m_nDay-1].nMinute, 0 );
 	return tNextCombat;
@@ -1614,7 +1614,7 @@ void CGuildCombat::SetSelectMap( FLWSUser* pUser, int nMap )
 //sun: 10, __S_BUG_GC
 	__GuildCombatMember* pGCMember = FindGuildCombatMember( pUser->m_idGuild );
 	if( pGCMember != NULL )
-	{	
+	{
 		for( int veci = 0 ; veci < (int)( pGCMember->vecGCSelectMember.size() ) ; ++veci )
 		{
 			__JOINPLAYER* pJoinPlayer = pGCMember->vecGCSelectMember.at( veci );
@@ -1657,7 +1657,7 @@ void CGuildCombat::GuildCombatEnter( FLWSUser* pUser )
 	if( bJoin )
 	{
 		if( 0 < m_dwTime )
-		{		
+		{
 			pUser->AddGuildCombatNextTime( m_dwTime - GetTickCount(), GuildCombatProcess[m_nProcessGo - 1].dwParam );
 		}
 	}
@@ -1668,7 +1668,7 @@ void CGuildCombat::SetMaintenance()
 	CString strMsgMaster = prj.GetText( TID_GAME_GUILDCOMBAT_JOIN_MSG_MASTER );
 	CString strMsgDefender = prj.GetText( TID_GAME_GUILDCOMBAT_JOIN_MSG_DEFENDER );
 	CString strMsgGeneral = prj.GetText( TID_GAME_GUILDCOMBAT_JOIN_MSG_GENERAL );
-	
+
 	BOOL bWinGuild_Continue = FALSE;		// Whether to extend the win streak if this game was canceled
 	int nCount = 0;
 	for( int nVeci = 0 ; nVeci < (int)( vecRequestRanking.size() ) ; ++nVeci )
@@ -1786,7 +1786,7 @@ void CGuildCombat::SetEnter()
 		// Only up to the maximum number of guilds that can enter may participate
 		if( nVeci >= m_nMaxGuild )
 			break;
-		
+
 		__REQUESTGUILD RequestGuild = vecRequestRanking.at( nVeci );
 		__GuildCombatMember* pGCMember = FindGuildCombatMember( RequestGuild.uidGuild );
 		if( pGCMember != NULL )
@@ -1815,7 +1815,7 @@ void CGuildCombat::SetGuildCombatStart()
 	{
 		if( nVeci >= m_nMaxGuild )
 			break;
-		
+
 		RequestGuild = vecRequestRanking.at( nVeci );
 
 		pGuildCombatMem = FindGuildCombatMember( RequestGuild.uidGuild );
@@ -1832,7 +1832,7 @@ void CGuildCombat::SetGuildCombatStart()
 						bFind	= TRUE;
 						break;
 					}
-				}				
+				}
 				if( pJoinPlayer->nlife > 0 && !bFind )
 				{
 					CMover* pMover = prj.GetUserByID( pJoinPlayer->uidPlayer );
@@ -1854,7 +1854,7 @@ void CGuildCombat::SetGuildCombatClose( BOOL bGM )
 
 	if( bGM )
 	{
-		m_nStopWar = 1;	
+		m_nStopWar = 1;
 		return;
 	}
 
@@ -1862,7 +1862,7 @@ void CGuildCombat::SetGuildCombatClose( BOOL bGM )
 	{
 		if( nVeci >= m_nMaxGuild )
 			break;
-		
+
 		__REQUESTGUILD RequestGuild = vecRequestRanking.at( nVeci );
 
 		__GuildCombatMember* pGCMember = FindGuildCombatMember( RequestGuild.uidGuild );
@@ -1886,7 +1886,7 @@ void CGuildCombat::SetGuildCombatClose( BOOL bGM )
 	{
 		if( nVeci >= m_nMaxGuild )
 			break;
-		
+
 		__REQUESTGUILD RequestGuild = vecRequestRanking.at( nVeci );
 
 		__GuildCombatMember* pGCMember = FindGuildCombatMember( RequestGuild.uidGuild );
@@ -1935,7 +1935,7 @@ void CGuildCombat::SetGuildCombatCloseWait( BOOL bGM )
 		GuildCombatResult();
 
 		GuildCombatResultRanking();		//sun: 11, Guild war chip rewards and shop use via chips
-	}	
+	}
 }
 // Whether it is a guild that can take the field among the applied guilds?
 BOOL CGuildCombat::IsRequestWarGuild( u_long uidGuild, BOOL bAll )
@@ -2011,18 +2011,18 @@ void CGuildCombat::Process()
 				__AutoOpen[ctime.GetDayOfWeek()-1].nMinute == ctime.GetMinute() && m_bMutex == FALSE )
 			{
 				if( (int)( m_vecGuildCombatMem.size() ) >= m_nMinGuild )	//sun: 10, __S_BUG_GC
-				{				
+				{
 					GuildCombatOpen();
 				}
 				else
 				{
 					m_ctrMutexOut.Set( SEC(60) );
 					m_bMutexMsg = TRUE;
-					g_DPCoreClient.SendSystem( prj.GetText( TID_GAME_GUILDCOMBAT_NEXT_COMBAT ) );	
-					g_DPCoreClient.SendSystem( prj.GetText( TID_GAME_GUILDCOMBAT_ENJOY ) );	
+					g_DPCoreClient.SendSystem( prj.GetText( TID_GAME_GUILDCOMBAT_NEXT_COMBAT ) );
+					g_DPCoreClient.SendSystem( prj.GetText( TID_GAME_GUILDCOMBAT_ENJOY ) );
 				}
 
-				m_bMutex = TRUE;				
+				m_bMutex = TRUE;
 			}
 
 			if( m_bMutexMsg && m_ctrMutexOut.IsTimeOut() )
@@ -2041,7 +2041,7 @@ void CGuildCombat::ProcessJoinWar()
 	{
 		if( nVeci >= m_nMaxGuild )
 			break;
-		
+
 		__REQUESTGUILD RequestGuild = vecRequestRanking.at( nVeci );
 //sun: 10, __S_BUG_GC
 		__GuildCombatMember* pGCMember = FindGuildCombatMember( RequestGuild.uidGuild );
@@ -2055,7 +2055,7 @@ void CGuildCombat::ProcessJoinWar()
 					if( pJoinPlayer->dwTelTime + m_nMaxMapTime * 1000 <= timeGetTime()  )
 					{
 						pJoinPlayer->dwTelTime = 0;
-						CMover* pMover = prj.GetUserByID( pJoinPlayer->uidPlayer );					
+						CMover* pMover = prj.GetUserByID( pJoinPlayer->uidPlayer );
 						if( IsValidObj( pMover ) )
 						{
 							JoinWar( (FLWSUser*)pMover, pJoinPlayer->nMap );
@@ -2180,7 +2180,7 @@ BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), lpszFileName );
-	
+
 	if( !s.Load( szFullPath ) )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
@@ -2201,7 +2201,7 @@ BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
 		{
 			s.GetToken();	// {
 			s.GetToken();	// {
-			
+
 			int nDay, nTime1, nTime2;
 			while( *s.token != '}' )
 			{
@@ -2227,7 +2227,7 @@ BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
 					return FALSE;
 				}
 				__AutoOpen[nDay-1].nHour = nTime1;
-				
+
 				nTime2 = s.GetNumber();
 				if( nTime2 < 0 || nTime2 > 59 )
 				{
@@ -2239,14 +2239,14 @@ BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
 				nAutoOpenCnt++;
 
 				s.GetToken();
-			}		
+			}
 		}
 #else
 		if( s.Token == _T( "AUTO_OPEN_TEST" ) )
 		{
 			s.GetToken();	// {
 			s.GetToken();	// {
-			
+
 			int nDay, nTime1, nTime2;
 			while( *s.token != '}' )
 			{
@@ -2255,7 +2255,7 @@ BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
 					FLERROR_LOG( PROGRAM_NAME, _T( "Auto start setting count exceeded!!" ) );
 					return FALSE;
 				}
-				
+
 				nDay = atoi( s.Token );
 				m_nDay = nDay;
 				if( nDay <= 0 || nDay > 7 )
@@ -2264,7 +2264,7 @@ BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
 					return FALSE;
 				}
 				__AutoOpen[nDay-1].bUseing = TRUE;
-				
+
 				nTime1 = s.GetNumber();
 				if( nTime1 < 0 || nTime1 > 24 )
 				{
@@ -2272,7 +2272,7 @@ BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
 					return FALSE;
 				}
 				__AutoOpen[nDay-1].nHour = static_cast< BYTE >( nTime1 );
-				
+
 				nTime2 = s.GetNumber();
 				if( nTime2 < 0 || nTime2 > 59 )
 				{
@@ -2280,11 +2280,11 @@ BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
 					return FALSE;
 				}
 				__AutoOpen[nDay-1].nMinute = static_cast< BYTE >( nTime2 );
-				
+
 				nAutoOpenCnt++;
-				
+
 				s.GetToken();
-			}		
+			}
 		}
 #endif
 		else if( s.Token == _T( "JOINPENYA" ) )
@@ -2436,7 +2436,7 @@ BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
 				GuildCombatProcess[25*nCount+nSoCount].dwParam		= s.GetNumber();
 				if( GuildCombatProcess[25*nCount+nSoCount].nState == STATE )
 					m_nProcessCount[GuildCombatProcess[25*nCount+nSoCount].dwCommand] = 25*nCount+nSoCount;
-				
+
 				++nSoCount;
 				s.GetToken();
 			}
@@ -2485,7 +2485,7 @@ void CGuildCombat::SendGCLog( void )
 	{
 		if( nVeci >= m_nMaxGuild )
 			break;
-		
+
 		__REQUESTGUILD RequestGuild = vecRequestRanking.at( nVeci );
 //sun: 10, __S_BUG_GC
 		__GuildCombatMember* pGCMember = FindGuildCombatMember( RequestGuild.uidGuild );
@@ -2646,7 +2646,7 @@ void CGuildCombat::GetPoint( FLWSUser* pAttacker, FLWSUser* pDefender )
 
 		if( pDefender->m_idPlayer == pGCMember->m_uidDefender )
 			bDefender = TRUE;
-	}	
+	}
 
 	// When killing a guild member different from before
 	if( bKillDiffernceGuild )
@@ -2663,7 +2663,7 @@ void CGuildCombat::GetPoint( FLWSUser* pAttacker, FLWSUser* pDefender )
 
 	pJoinPlayerAttacker->nPoint += nGetPoint;
 	pGCMemberAttacker->nGuildPoint += nGetPoint;
-	
+
 	CGuild* pGuildMsg;
 	CGuildMember*	pMember;
 	FLWSUser*			pUsertmp;
@@ -2680,7 +2680,7 @@ void CGuildCombat::GetPoint( FLWSUser* pAttacker, FLWSUser* pDefender )
 			{
 				if( bMaster )
 					pUsertmp->AddDefinedCaption( TRUE, TID_GAME_GUILDCOMBAT_POINT_MASTER, "%d", nGetPoint );
-				else 
+				else
 					pUsertmp->AddDefinedCaption( TRUE, TID_GAME_GUILDCOMBAT_POINT_GENERAL, "%d", nGetPoint );
 			}
 		}
@@ -2699,7 +2699,7 @@ void CGuildCombat::GetPoint( FLWSUser* pAttacker, FLWSUser* pDefender )
 				if( IsValidObj( pUsertmp ) && pUsertmp->GetWorld() && pUsertmp->GetWorld()->GetID() == WI_WORLD_GUILDWAR )
 				{
 					if( pGuild )
-						pUsertmp->AddDefinedCaption( TRUE, TID_GAME_GUILDCOMBAT_POINT_DEFENDER, "\"%s\"", pGuild->m_szGuild );	
+						pUsertmp->AddDefinedCaption( TRUE, TID_GAME_GUILDCOMBAT_POINT_DEFENDER, "\"%s\"", pGuild->m_szGuild );
 				}
 			}
 		}
@@ -2720,7 +2720,7 @@ void CGuildCombat::SerializeGCWarPlayerList( CAr & ar )
 	{
 		if( nVeci >= m_nMaxGuild )
 			break;
-		
+
 		__REQUESTGUILD RequestGuild = vecRequestRanking.at( nVeci );
 //sun: 10, __S_BUG_GC
 		__GuildCombatMember* pGCMember = FindGuildCombatMember( RequestGuild.uidGuild );
@@ -2746,7 +2746,7 @@ void CGuildCombat::SerializeGCWarPlayerList( CAr & ar )
 							break;
 						}
 					}
-				
+
 					if( bFind )	// Waiting
 					{
 						ar << (int)0;

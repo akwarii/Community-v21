@@ -20,9 +20,9 @@ extern	CGuildWarMng	g_GuildWarMng;
 
 #include "honor.h"
 
-extern const int MAX_TASKBAR; 
-extern const int MAX_APPLETTASKBAR; 
-extern const int MAX_ITEMTASKBAR;   
+extern const int MAX_TASKBAR;
+extern const int MAX_APPLETTASKBAR;
+extern const int MAX_ITEMTASKBAR;
 extern const char NullStr[2];
 
 
@@ -59,7 +59,7 @@ void CDbManager::GetStrTime( CTime *time, const char *strbuf )
 	char cDay[3] = {0,};
 	char cHour[3] = {0,};
 	char cMin[3] = {0,};
-	
+
 	FLStrncpy(cYear, _countof( cYear ), strbuf, 4);
 	FLStrncpy(cMonth, _countof( cMonth ), strbuf + 4, 2 );
 	FLStrncpy(cDay, _countof( cDay ), strbuf + 6, 2 );
@@ -160,15 +160,15 @@ void CDbManager::SetDBFormatStr( char* szDst, size_t cchDst, const char* szSrc )
 }
 
 
-// szSrc - string converted to hexadecimal, szDst - ascii string, n - current work index in szSrc 
+// szSrc - string converted to hexadecimal, szDst - ascii string, n - current work index in szSrc
 void CDbManager::GetStrFromDBFormat( char* szDst, const char* szSrc, int& n )
 {
 	char szDigit[3] = {0, };
 	char ch;
 	int ch2;
-	
+
 	const char* pCur = szSrc + n;
-	while( *pCur != '/' && *pCur )		// The string ends with '/'. Check for NULL as well to be safe 
+	while( *pCur != '/' && *pCur )		// The string ends with '/'. Check for NULL as well to be safe
 	{
 		szDigit[0] = pCur[0];
 		szDigit[1] = pCur[1];
@@ -183,7 +183,7 @@ void CDbManager::GetStrFromDBFormat( char* szDst, const char* szSrc, int& n )
 		*szDst++ = ch;
 	}
 	*szDst = '\0';
-	n = (pCur - szSrc) + 1;				// +1 is to skip the '/' 
+	n = (pCur - szSrc) + 1;				// +1 is to skip the '/'
 }
 
 BOOL CDbManager::GetBank( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus, int nSlot )
@@ -197,7 +197,7 @@ BOOL CDbManager::GetBank( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lpDb
 	char Bank[7500]				= { 0, };
 	char m_apIndexBank[512]		= { 0, };
 	char ObjIndexBank[512]		= { 0, };
-	char ExtBank[2000]			= {0,};	
+	char ExtBank[2000]			= {0,};
 	char PirecingBank[4000]		= {0,};
 	char szPet[4200]	= { 0,};
 
@@ -217,11 +217,11 @@ BOOL CDbManager::GetBank( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lpDb
 	VERIFYSTRING_RETURN( ExtBank, lpDbOverlappedPlus->AccountInfo.szPlayer );
 	VERIFYSTRING_RETURN( PirecingBank, lpDbOverlappedPlus->AccountInfo.szPlayer );
 	VERIFYSTRING_RETURN( szPet, lpDbOverlappedPlus->AccountInfo.szPlayer );
-	
+
 	pMover->m_idPlayerBank[nSlot] = uPlayerid;
 	pMover->m_dwGoldBank[nSlot]	= dwGold;
-	
-	CountStr	= 0;	IndexItem	= 0;			
+
+	CountStr	= 0;	IndexItem	= 0;
 	while( '$' != Bank[CountStr] )
 	{
 		FLItemElem BufItemElem;
@@ -242,14 +242,14 @@ BOOL CDbManager::GetBank( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lpDb
 	}
 
 	pMover->m_Bank[nSlot].SetAllocedSerialNumber( GetSerialNumberStatus( Bank, &CountStr ) );
-	
+
 	CountStr	= 0;	itemCount	= 0;
 	while( '$' != m_apIndexBank[CountStr] )
 	{
 		pMover->m_Bank[nSlot].m_apIndex[itemCount]						= (DWORD)GetIntFromStr( m_apIndexBank, &CountStr );
 		itemCount++;
 	}
-	
+
 	CountStr	= 0;	IndexObjIndex	= 0;
 	while( '$' != ObjIndexBank[CountStr] )
 	{
@@ -502,7 +502,7 @@ BOOL CDbManager::GetInventory( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS
 	}
 
 	pMover->m_Inventory.SetAllocedSerialNumber( GetSerialNumberStatus( Inven, &CountStr ) );
-	
+
 	CountStr	= 0;
 	int itemCount	= 0;
 	char m_apIndex[512]		= { 0, };
@@ -513,7 +513,7 @@ BOOL CDbManager::GetInventory( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS
 		pMover->m_Inventory.m_apIndex[itemCount]	= (DWORD)GetIntFromStr( m_apIndex, &CountStr );
 		itemCount++;
 	}
-	
+
 	CountStr	= 0;
 	int IndexObjIndex	= 0;
 	char ObjIndex[512]	= {0,};
@@ -619,10 +619,10 @@ BOOL CDbManager::GetInventory( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS
 void CDbManager::LoadPiercingInfo( FLItemElem & itemElem, char* szPirecingInven, int* pLocation )
 {
 	PT_ITEM_SPEC itemProp = itemElem.GetProp();
-	if( itemProp && ( itemProp->IsUltimate() 
+	if( itemProp && ( itemProp->IsUltimate()
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-				|| itemProp->IsCostumeEnhanceParts() 
-#endif			
+				|| itemProp->IsCostumeEnhanceParts()
+#endif
 #ifdef BARUNA_UPGRADE_ENHANCEMENT_GEM
 				|| itemProp->IsBarunaWeapon()
 #endif
@@ -651,11 +651,11 @@ void CDbManager::LoadPiercingInfo( FLItemElem & itemElem, char* szPirecingInven,
 void CDbManager::GetPiercingInfoFromMail( CQuery* pQuery, FLItemElem* pItemElem )
 {
 	int nAddCount = 1;
-	if( pItemElem->GetProp() && (pItemElem->GetProp()->IsUltimate() 
+	if( pItemElem->GetProp() && (pItemElem->GetProp()->IsUltimate()
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-				|| pItemElem->GetProp()->IsCostumeEnhanceParts() 
-#endif			
-				|| pItemElem->GetProp()->IsBaruna() 
+				|| pItemElem->GetProp()->IsCostumeEnhanceParts()
+#endif
+				|| pItemElem->GetProp()->IsBaruna()
 		))
 	{
 		if( pQuery->IsValidColumn( "nPiercedSize" ) == true )
@@ -737,14 +737,14 @@ BOOL CDbManager::GetTaskBar( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS l
 			pMover->m_UserTaskBar.m_aSlotApplet[nIndex].m_dwIndex		= static_cast<DWORD>( GetIntFromStr( AppletTaskBar, &CountStr ) );
 			pMover->m_UserTaskBar.m_aSlotApplet[nIndex].m_dwUserId		= static_cast<DWORD>( GetIntFromStr( AppletTaskBar, &CountStr ) );
 			pMover->m_UserTaskBar.m_aSlotApplet[nIndex].m_dwData		= static_cast<DWORD>( GetIntFromStr( AppletTaskBar, &CountStr ) );
-			
+
 			if( pMover->m_UserTaskBar.m_aSlotApplet[nIndex].m_dwShortcut == SHORTCUT_CHAT )
 			{
 				GetStrFromDBFormat( pMover->m_UserTaskBar.m_aSlotApplet[nIndex].m_szString, AppletTaskBar, CountStr );
 			}
 		}
 	}
-	
+
 	CountStr	= 0;
 	char ItemTaskBar[MAX_ITEMTASKBAR]	= { 0, };
 	qry->GetStr( "m_aSlotItem", ItemTaskBar, _countof( ItemTaskBar ) );
@@ -765,13 +765,13 @@ BOOL CDbManager::GetTaskBar( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS l
 		pMover->m_UserTaskBar.m_aSlotItem[nSlotIndex][nIndex].m_dwIndex		= static_cast<DWORD>( GetIntFromStr( ItemTaskBar, &CountStr ) );
 		pMover->m_UserTaskBar.m_aSlotItem[nSlotIndex][nIndex].m_dwUserId	= static_cast<DWORD>( GetIntFromStr( ItemTaskBar, &CountStr ) );
 		pMover->m_UserTaskBar.m_aSlotItem[nSlotIndex][nIndex].m_dwData		= static_cast<DWORD>( GetIntFromStr( ItemTaskBar, &CountStr ) );
-		
+
 		if( pMover->m_UserTaskBar.m_aSlotItem[nSlotIndex][nIndex].m_dwShortcut == SHORTCUT_CHAT )
 		{
 			GetStrFromDBFormat( pMover->m_UserTaskBar.m_aSlotItem[nSlotIndex][nIndex].m_szString, ItemTaskBar, CountStr );
 		}
 	}
-	
+
 	CountStr	= 0;
 	char SkillTaskBar[1024]		= { 0, };
 	qry->GetStr( "m_aSlotQueue", SkillTaskBar, _countof( SkillTaskBar ) );
@@ -792,12 +792,12 @@ BOOL CDbManager::GetTaskBar( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS l
 		pMover->m_UserTaskBar.m_aSlotQueue[nIndex].m_dwUserId		= static_cast<DWORD>( GetIntFromStr( SkillTaskBar, &CountStr ) );
 		pMover->m_UserTaskBar.m_aSlotQueue[nIndex].m_dwData			= static_cast<DWORD>( GetIntFromStr( SkillTaskBar, &CountStr ) );
 	}
-	
+
 	if( _GetContentState( CT_NEWUI_19 ) == CS_VER1 )
 	{
 		pMover->m_UserTaskBar.m_nActionPoint = qry->GetInt( "m_SkillBar" );
 	}
-	
+
 	return TRUE;
 }
 
@@ -829,16 +829,16 @@ void CDbManager::GetBaseCharacter( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_
 	pMover->m_dwPKExp			= qry->GetInt( "m_dwPKExp" );
 	pMover->m_nAngelExp		= qry->GetExpInteger( "m_nAngelExp" );
 	pMover->m_nAngelLevel	= qry->GetInt( "m_nAngelLevel" );
-	
+
 	pMover->m_idMurderer	= (u_long)qry->GetInt( "m_idMuerderer" );
 	pMover->m_nFame			= qry->GetInt( "m_nFame" );
-	
+
 	int CountStr	= 0;
 	char ActMover[50]	= {0,};
 	qry->GetStr( "m_pActMover", ActMover, _countof( ActMover ) );
 	pMover->m_pActMover->m_dwState	= (DWORD)GetIntFromStr( ActMover, &CountStr );
 	pMover->m_pActMover->m_dwStateFlag	= (DWORD)GetIntFromStr( ActMover, &CountStr );
-	
+
 	CountStr	= 0;
 	pMover->m_Stat.SetOriginStr( qry->GetInt( "m_nStr" ) );
 	pMover->m_Stat.SetOriginSta( qry->GetInt( "m_nSta" ) );
@@ -848,7 +848,7 @@ void CDbManager::GetBaseCharacter( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_
 	pMover->m_nExp1		= qry->GetExpInteger( "m_nExp1" );
 	pMover->m_nFuel		= qry->GetInt( "m_nFuel" );
 	pMover->m_tmAccFuel	= qry->GetInt( "m_tmAccFuel" );
-	
+
 	pMover->m_idMarkingWorld	= (DWORD)qry->GetInt( "m_idMarkingWorld");
 	pMover->m_vMarkingPos.x		= qry->GetFloat( "m_vMarkingPos_x" );
 	pMover->m_vMarkingPos.y		= qry->GetFloat( "m_vMarkingPos_y" );
@@ -887,7 +887,7 @@ void	CDbManager::GetHonor( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS /*l
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return;
 	}
-	
+
 	int aTempHonor[3][50]={0,};
 	while( qry->Fetch() )
 	{
@@ -987,7 +987,7 @@ BOOL CDbManager::GetSkill( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS /*l
 	is reset. Skill points are redistributed when entering the world server.
 	*/
 	/************************************************************************/
-	
+
 	if( pMover == NULL )
 	{
 		return FALSE;
@@ -1098,7 +1098,7 @@ BOOL CDbManager::GetQuest( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lpD
 	VERIFYSTRING_RETURN( CompleteQuest, pMover->m_szName );
 	while( '$' != CompleteQuest[CountStr] )
 	{
-		pMover->m_aCompleteQuest[IndexQuest] = (WORD)GetIntFromStr( CompleteQuest, &CountStr ); 
+		pMover->m_aCompleteQuest[IndexQuest] = (WORD)GetIntFromStr( CompleteQuest, &CountStr );
 		IndexQuest++;
 	}
 	pMover->m_nCompleteQuestSize = IndexQuest;
@@ -1188,7 +1188,7 @@ BOOL CDbManager::GetSMMode( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lp
 	int IndexSM	= 0;
 	char SMCnt[3072]		= {0,};
 	qry->GetStr( "m_dwSMTime", SMCnt, _countof( SMCnt ) );
-	if( 0 != strcmp( SMCnt, "NULL" ) ) 
+	if( 0 != strcmp( SMCnt, "NULL" ) )
 	{
 		VERIFYSTRING_RETURN( SMCnt, pMover->m_szName );
 		while( '$' != SMCnt[CountStr] )
@@ -1231,7 +1231,7 @@ BOOL CDbManager::GetSMMode( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED_PLUS lp
 				break;
 			}
 			++IndexSM;
-		}			
+		}
 	}
 	return TRUE;
 }
@@ -1251,7 +1251,7 @@ BOOL CDbManager::GetSKillInfluence( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED
 		{
 			FLSkillStringParsing::T_SKILL_DATA tSkillData = { 0 };
 			tSkillData = *it;
-			
+
 			IBuff* pBuff	= pMover->m_buffs.CreateBuff( tSkillData.wType );
 			pBuff->SetId( tSkillData.wId );
 			pBuff->SetLevel( tSkillData.dwLevel );
@@ -1266,9 +1266,9 @@ BOOL CDbManager::GetSKillInfluence( CMover* pMover, CQuery *qry, LPDB_OVERLAPPED
 		return FALSE;
 	}
 
-// 
-// 
-// 		
+//
+//
+//
 	return TRUE;
 }
 
@@ -1323,7 +1323,7 @@ void CDbManager::GetOneSkill( LPSKILL pSkill, char* pstrSkill, int *pLocation )
 	pSkill->dwLevel	= (DWORD)GetIntPaFromStr( pstrSkill, pLocation );
 	pSkill->dwSkill	= (DWORD)GetIntPaFromStr( pstrSkill, pLocation );
 	(BOOL)GetIntPaFromStr( pstrSkill, pLocation );
-	
+
 	++*pLocation;
 }
 
@@ -1411,13 +1411,13 @@ BOOL CDbManager::GetRemoveItem( CQuery *pQry, int &nNo, char* pOneItem, size_t n
 {
 	nNo = pQry->GetInt( "m_nNo" );									// Unique number
 	pQry->GetStr( "Item_Name", pOneItem, nOneItemCount );							// Name
-	
+
 	nItem_Count	= pQry->GetInt( "Item_count" );						// Count
 	nAbilityOption = pQry->GetInt( "m_nAbilityOption" );			// AbilityOption ( + ) Option
 	chState = pQry->GetChar( "State" );
-	nItemResist = pQry->GetInt( "m_bItemResist" );					// Attribute value	
+	nItemResist = pQry->GetInt( "m_bItemResist" );					// Attribute value
 	nResistAbilityOption = pQry->GetInt( "m_nResistAbilityOption" );// Option value for the attribute
-	
+
 	if( 0 == strcmp( pOneItem, "NULL") )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Remove NULL Item_Name : %s" ), pOneItem );
@@ -1432,20 +1432,20 @@ BOOL CDbManager::GetRemoveItem( CQuery *pQry, int &nNo, char* pOneItem, size_t n
 		return FALSE;
 	}
 
-	
+
 	if( nItem_Count == -100 || nItem_Count == 0 )
 		nItem_Count = 1;
-	
+
 	if( nAbilityOption == -100 )
 		nAbilityOption = 0;
-	
+
 	if( nItemResist == -100 )
 		nItemResist = 0;
-	
+
 	if( nResistAbilityOption == -100 )
 		nResistAbilityOption = 0;
 
-	
+
 	return TRUE;
 }
 
@@ -1482,9 +1482,9 @@ SERIALNUMBER CDbManager::RemoveItem( CQuery *pQry, int nNo, CMover* pMover, cons
 	int nIndex = atoi( szItemName );
 	PT_ITEM_SPEC pItemProp = NULL;
 	if( nIndex > 0 )
-		pItemProp = g_xSpecManager->GetSpecItem( nIndex );	
+		pItemProp = g_xSpecManager->GetSpecItem( nIndex );
 	else
-		pItemProp = g_xSpecManager->GetSpecItem( szItemName );	
+		pItemProp = g_xSpecManager->GetSpecItem( szItemName );
 
 	if( pItemProp )
 	{
@@ -1496,7 +1496,7 @@ SERIALNUMBER CDbManager::RemoveItem( CQuery *pQry, int nNo, CMover* pMover, cons
 			case 'I' :
 				iSerialNumber	= RemoveItemInventory( pItemProp, pMover, nAbilityOption, nItemResist, nResistAbilityOption, nItemCount );
 				break;
-			
+
 			case 'B' :
 				iSerialNumber	= RemoveItemBank( pItemProp, pMover, nAbilityOption, nItemResist, nResistAbilityOption, nItemCount );
 				break;
@@ -1505,7 +1505,7 @@ SERIALNUMBER CDbManager::RemoveItem( CQuery *pQry, int nNo, CMover* pMover, cons
 				iSerialNumber	= RemoveItemPocket( pItemProp, pMover, nAbilityOption, nItemResist, nResistAbilityOption, nItemCount );
 				break;
 		}
-		
+
 		return iSerialNumber;
 	}
 	return 0;
@@ -1518,7 +1518,7 @@ SERIALNUMBER CDbManager::RemoveItemInventory( PT_ITEM_SPEC pItemProp, CMover* pM
 {
 	SERIALNUMBER iSerialNumber = 0;
 	FLItemElem *pItemElem = pMover->m_Inventory.GetItem( pItemProp, nAbilityOption, nItemResist, nResistAbilityOption );
-	
+
 	if( pItemElem != NULL ) // Check that the item is in the inventory.
 	{
 		iSerialNumber = pItemElem->GetSerialNumber();
@@ -1537,7 +1537,7 @@ SERIALNUMBER CDbManager::RemoveItemInventory( PT_ITEM_SPEC pItemProp, CMover* pM
 			pMover->m_Inventory.RemoveAt( pItemElem->m_dwObjIndex );
 		else
 			pItemElem->m_nItemNum -= nItemCount;
-		
+
 		return iSerialNumber;
 	}
 

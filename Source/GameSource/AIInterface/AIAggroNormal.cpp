@@ -24,7 +24,7 @@ extern	CPartyMng		g_PartyMng;
 
 enum
 {
-	STATE_NONE = 0, 
+	STATE_NONE = 0,
 	STATE_INIT = 1,
 	STATE_IDLE,
 	STATE_WANDER,
@@ -33,8 +33,8 @@ enum
 	STATE_RUNAWAY,
 	STATE_RAGE
 	, STATE_STAND
-	, STATE_PATROL	
-	, STATE_RAGE_PATROL	
+	, STATE_PATROL
+	, STATE_RAGE_PATROL
 };
 
 BEGIN_AISTATE_MAP( CAIAggroNormal, CAIAggroInterface )
@@ -48,7 +48,7 @@ BEGIN_AISTATE_MAP( CAIAggroNormal, CAIAggroInterface )
 	ON_STATE( STATE_STAND  , StateStand   )
 	ON_STATE( STATE_PATROL , StatePatrol  )
 	ON_STATE( STATE_RAGE_PATROL , StateRagePatrol  )
-	
+
 END_AISTATE_MAP()
 
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -62,7 +62,7 @@ END_AISTATE_MAP()
 
 MEMPOOLER_IMPLEMENT( CAIAggroNormal, INITIAL_AI_MONSTER );
 
-static DWORD s_tmAttack = SEC(15);		//  m_tmAttack 20 sec 
+static DWORD s_tmAttack = SEC(15);		//  m_tmAttack 20 sec
 
 
 
@@ -102,7 +102,7 @@ void CAIAggroNormal::InitAI()
 {
 	m_vPosBegin = GetMover()->GetPos();
 	m_fAngleBegine = GetMover()->GetAngle();
-	PostAIMsg( AIMSG_SETSTATE, GetMover()->m_dwAIInterfaceState ); 	
+	PostAIMsg( AIMSG_SETSTATE, GetMover()->m_dwAIInterfaceState );
 }
 
 BOOL CAIAggroNormal::IsIdleMode()
@@ -114,15 +114,15 @@ BOOL CAIAggroNormal::IsIdleMode()
 	return FALSE;
 }
 
-void CAIAggroNormal::SetStop( DWORD dwTime ) 
-{ 
+void CAIAggroNormal::SetStop( DWORD dwTime )
+{
 	m_tmMove = TIMEGETTIME + dwTime;
-	GetMover()->SetStop(); 
-} 
+	GetMover()->SetStop();
+}
 
-BOOL CAIAggroNormal::IsEndStop() 
-{ 
-	return ( TIMEGETTIME > m_tmMove ) && ( IsMove() == FALSE ) ; 
+BOOL CAIAggroNormal::IsEndStop()
+{
+	return ( TIMEGETTIME > m_tmMove ) && ( IsMove() == FALSE ) ;
 }
 
 void CAIAggroNormal::MoveToDst(	const D3DXVECTOR3& vDst )
@@ -169,8 +169,8 @@ void CAIAggroNormal::MoveToRandom( UINT nState )
 		float fRange = RANGE_MOVE;
 		if( pMover->IsFlyingNPC() )			// 3x distance for flying mobs
 			fRange *= 3.0f;
-		
-		if( IsInRange( vDistant, fRange ) )	// Cannot leave the 15 meter radius 
+
+		if( IsInRange( vDistant, fRange ) )	// Cannot leave the 15 meter radius
 		{
 			MoveToDst( vPos );
 		}
@@ -198,8 +198,8 @@ BOOL CAIAggroNormal::IsInRange( const D3DXVECTOR3& vDistant, FLOAT fRange )
 {
 	D3DXVECTOR3 vDist = vDistant;
 	vDist.y	= 0.0f;
-	const float fDistSq = D3DXVec3LengthSq( &vDist );	
-	if( fDistSq > fRange * fRange )	
+	const float fDistSq = D3DXVec3LengthSq( &vDist );
+	if( fDistSq > fRange * fRange )
 		return FALSE;
 	return TRUE;
 }
@@ -233,7 +233,7 @@ BOOL CAIAggroNormal::SubItemLoot()
 				fDistSq = D3DXVec3LengthSq( &vDist );			// Get distance.
 				if( fDistSq < 10.0f * 10.0f )					// Within 10 meters... random
 				{
-					pMinObj = pObj;			
+					pMinObj = pObj;
 					goto NEXT;
 				}
 			}
@@ -268,7 +268,7 @@ void CAIAggroNormal::DoReturnToBegin( BOOL bReturn )
 		m_bReturnToBegin	= TRUE;
 		m_tmReturnToBegin	= TIMEGETTIME;		// Record the time the return command was received.
 		SetTarget( NULL_ID, 0 );
-		
+
 		CMover* pMover	= GetMover();
 		pMover->SetSpeedFactor( 2.66F );
 
@@ -290,7 +290,7 @@ BOOL CAIAggroNormal::MoveProcessIdle( const AIMSG & /*msg*/ )
 	CMover* pMover = GetMover();
 	MoverProp *pProp = pMover->GetProp();
 
-	// Skip movement processing when in damage state or dead 
+	// Skip movement processing when in damage state or dead
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) )
 		return FALSE;
 
@@ -302,7 +302,7 @@ BOOL CAIAggroNormal::MoveProcessIdle( const AIMSG & /*msg*/ )
 		}
 	}
 
-	// Return to spawn location 
+	// Return to spawn location
 	if( m_bReturnToBegin )
 	{
 		if( IsInRange( m_vPosBegin - pMover->GetPos(), 7.0f ) )		// Returned to the start point.
@@ -326,7 +326,7 @@ BOOL CAIAggroNormal::MoveProcessIdle( const AIMSG & /*msg*/ )
 			if( IsEndStop() )						// If the stand-still wait time is over
 				MoveToRandom( STATE_IDLE );			// Designate the next target.
 		}
-		else								// In figure-8 flight		
+		else								// In figure-8 flight
 		{
 			if( pMover->GetMoveEvent() == 99 )		// Pattern flight over.
 				pMover->SetMovePattern( 0 );		// Switch to normal movement.
@@ -336,7 +336,7 @@ BOOL CAIAggroNormal::MoveProcessIdle( const AIMSG & /*msg*/ )
 		if( pProp->m_nLoot )
 		{
 			if( (pMover->GetCount() & 63) == 0 )		// Occasionally scan the surroundings. (63 is about 4.2 sec)
-			{	
+			{
 				if(  pProp->m_nLootProb == 0 || xRandom(100) < (DWORD)( pProp->m_nLootProb )  )	// Default value (0) is 100% / or if within the loot probability, try looting
 					if( m_bLootMove == FALSE )		// Do not check again while on the way to loot
 						SubItemLoot();		// Loot the item.
@@ -370,8 +370,8 @@ BOOL CAIAggroNormal::MoveProcessIdle( const AIMSG & /*msg*/ )
 			{
 				if( (pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE) || pProp->dwClass == RANK_GUARD )	// Guards always attack.
 				{
-					// If a target exists, switch to chase mode 
-					if( pTarget )	
+					// If a target exists, switch to chase mode
+					if( pTarget )
 					{
 						g_xWSUserManager->AddDlgEmoticon( pMover, DLGEMOT_ATTACK );
 						SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, pTarget->GetId() );
@@ -391,7 +391,7 @@ BOOL CAIAggroNormal::StateIdle( const AIMSG & msg )
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 
 		int nRangeMove = (int)( RANGE_MOVE );
 		if( pMover->IsFlyingNPC() )
@@ -407,11 +407,11 @@ BOOL CAIAggroNormal::StateIdle( const AIMSG & msg )
 		SetTarget( NULL_ID, 0 );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessIdle( msg );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_DAMAGE )
 		//Switch to rage mode
 
 		if( m_bReturnToBegin == FALSE )
@@ -432,7 +432,7 @@ BOOL CAIAggroNormal::StateIdle( const AIMSG & msg )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_ARRIVAL )
-		if( pMover->IsFlyingNPC() )		
+		if( pMover->IsFlyingNPC() )
 		{
 			// Flying mobs do not stop after arriving. The movement pattern changes to figure-8 flight.
 			if( msg.dwParam2 == 1 )
@@ -442,13 +442,13 @@ BOOL CAIAggroNormal::StateIdle( const AIMSG & msg )
 				// Send to client
 				g_xWSUserManager->AddSetMovePattern( pMover, nPattern, pMover->GetPos(), pMover->GetAngle(), pMover->GetAngleX() );
 			}
-		} 
+		}
 		else
 		{
 			if( m_bReturnToBegin )
-				SetStop( xRandom( SEC( 1 ) ) ); // Stop for 1 second 
+				SetStop( xRandom( SEC( 1 ) ) ); // Stop for 1 second
 			else
-				SetStop( SEC( 5 ) + xRandom( SEC( 1 ) ) ); // Stop for 1 second 
+				SetStop( SEC( 5 ) + xRandom( SEC( 1 ) ) ); // Stop for 1 second
 
 			if( m_bLootMove )	// Was in item looting mode.
 			{
@@ -458,7 +458,7 @@ BOOL CAIAggroNormal::StateIdle( const AIMSG & msg )
 					CItem *pItem = (CItem *)pCtrl;
 					D3DXVECTOR3 vDist = pCtrl->GetPos() - pMover->GetPos();
 					FLOAT fDistSq = D3DXVec3LengthSq( &vDist );
-					if( fDistSq < 3.0f * 3.0f )		// After arriving, check the distance once more 
+					if( fDistSq < 3.0f * 3.0f )		// After arriving, check the distance once more
 					{
 						if( pItem->IsDelete() )
 							return TRUE;
@@ -469,7 +469,7 @@ BOOL CAIAggroNormal::StateIdle( const AIMSG & msg )
 						{
 							pMover->AddGold( pItemElem->GetGold() );	// Increase money.
 							bSuccess = TRUE;
-						} 
+						}
 						else
 						{
 							// not GOLD
@@ -486,9 +486,9 @@ BOOL CAIAggroNormal::StateIdle( const AIMSG & msg )
 				m_idLootItem = NULL_ID;
 			}
 		}
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
+	OnMessage( AIMSG_EXIT )
 
 	EndAIHandler( )
 	return TRUE;
@@ -507,26 +507,26 @@ BOOL CAIAggroNormal::StateStand( const AIMSG & msg )
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 		D3DXVECTOR3	vTargetTo = pMover->GetPos() - m_vPosBegin;
 		int nRangeMove = (int)( RANGE_MOVE );
 		if( pMover->IsFlyingNPC() )
 			nRangeMove *= 3;
 		if( IsInRange( vTargetTo, (float)( nRangeMove ) ) == FALSE )
 			DoReturnToBegin();
-		
+
 		SetStop( SEC( 0 ) );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT_TARGETCLEAR )
 		SetTarget( NULL_ID, 0 );
-			
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessStand( msg );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_DAMAGE )
 		//Switch to rage mode
 
 		if( m_bReturnToBegin == FALSE )
@@ -548,7 +548,7 @@ BOOL CAIAggroNormal::StateStand( const AIMSG & msg )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_ARRIVAL )
-		if( pMover->IsFlyingNPC() )		
+		if( pMover->IsFlyingNPC() )
 		{
 			// Flying mobs do not stop after arriving. The movement pattern changes to figure-8 flight.
 			if( msg.dwParam2 == 1 )
@@ -558,16 +558,16 @@ BOOL CAIAggroNormal::StateStand( const AIMSG & msg )
 				// Send to client
 				g_xWSUserManager->AddSetMovePattern( pMover, nPattern, pMover->GetPos(), pMover->GetAngle(), pMover->GetAngleX() );
 			}
-		} 
+		}
 		else
 		{
 			if( m_bReturnToBegin )
 			{
-				SetStop( xRandom( SEC( 1 ) ) ); // Stop for 1 second 
+				SetStop( xRandom( SEC( 1 ) ) ); // Stop for 1 second
 			}
 			else
 			{
-				SetStop( SEC( 5 ) + xRandom( SEC( 1 ) ) ); // Stop for 1 second 
+				SetStop( SEC( 5 ) + xRandom( SEC( 1 ) ) ); // Stop for 1 second
 			}
 
 			if( m_bLootMove )	// Was in item looting mode.
@@ -578,7 +578,7 @@ BOOL CAIAggroNormal::StateStand( const AIMSG & msg )
 					CItem *pItem = (CItem *)pCtrl;
 					D3DXVECTOR3 vDist = pCtrl->GetPos() - pMover->GetPos();
 					FLOAT fDistSq = D3DXVec3LengthSq( &vDist );
-					if( fDistSq < 3.0f * 3.0f )		// After arriving, check the distance once more 
+					if( fDistSq < 3.0f * 3.0f )		// After arriving, check the distance once more
 					{
 						if( pItem->IsDelete() )
 							return TRUE;
@@ -589,7 +589,7 @@ BOOL CAIAggroNormal::StateStand( const AIMSG & msg )
 						{
 							pMover->AddGold( pItemElem->GetGold() );	// Increase money.
 							bSuccess = TRUE;
-						} 
+						}
 						else
 						{
 							// not GOLD
@@ -606,9 +606,9 @@ BOOL CAIAggroNormal::StateStand( const AIMSG & msg )
 				m_idLootItem = NULL_ID;
 			}
 		}
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
+	OnMessage( AIMSG_EXIT )
 
 	EndAIHandler( )
 	return TRUE;
@@ -620,7 +620,7 @@ BOOL CAIAggroNormal::StatePatrol( const AIMSG & msg )
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 		D3DXVECTOR3	vTargetTo	= pMover->GetPos() - m_vPosBegin;
 		int nRangeMove	= (int)( RANGE_MOVE );
 		if( pMover->IsFlyingNPC() )
@@ -632,23 +632,23 @@ BOOL CAIAggroNormal::StatePatrol( const AIMSG & msg )
 		{
 			CPatrolPath::GetInstance()->GetNextPosInfo( (CObj*)pMover, pMover->GetPos(), m_vDestPos, m_vecPatrolInfo );
 			g_xWSUserManager->AddMotionArrive( pMover, (m_vecPatrolInfo.m_dwDelay == 0 ) ? OBJMSG_STOP_RUN: OBJMSG_STOP );
-			m_vPosBegin	= m_vDestPos;			
+			m_vPosBegin	= m_vDestPos;
 		}
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT_TARGETCLEAR )
 		SetTarget( NULL_ID, 0 );
-			
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessPatrol( msg );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_TIMEOUT )
-		
-		
-	///////////////////////////////////////////////////////////////////////////////////////////////////			
-	OnMessage( AIMSG_DAMAGE ) 
+
+
+	///////////////////////////////////////////////////////////////////////////////////////////////////
+	OnMessage( AIMSG_DAMAGE )
 		//Switch to rage mode
 
 		if( m_bReturnToBegin == FALSE )
@@ -675,11 +675,11 @@ BOOL CAIAggroNormal::StatePatrol( const AIMSG & msg )
 		SetStop( SEC(m_vecPatrolInfo.m_dwDelay) );
 		D3DXVECTOR3 v3Pos = m_vDestPos;
 		CPatrolPath::GetInstance()->GetNextPosInfo( (CObj*)pMover, v3Pos, m_vDestPos, m_vecPatrolInfo );
-		m_vPosBegin = m_vDestPos;			
+		m_vPosBegin = m_vDestPos;
 	}
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
+	OnMessage( AIMSG_EXIT )
 
 	EndAIHandler( )
 	return TRUE;
@@ -690,11 +690,11 @@ BOOL CAIAggroNormal::MoveProcessStand( const AIMSG & /*msg*/ )
 	CMover* pMover = GetMover();
 	MoverProp *pProp = pMover->GetProp();
 
-	// Skip movement processing when in damage state or dead 
+	// Skip movement processing when in damage state or dead
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) )
 		return FALSE;
 
-	// Return to spawn location 
+	// Return to spawn location
 	if( m_bReturnToBegin )
 	{
 		if( IsInRange( m_vPosBegin - pMover->GetPos(), 0.1f ) )		// Returned to the start point.
@@ -718,7 +718,7 @@ BOOL CAIAggroNormal::MoveProcessStand( const AIMSG & /*msg*/ )
 		if( pMover->GetMovePattern() == 0 )	// Only enters during normal pattern movement.
 		{
 		}
-		else								// In figure-8 flight		
+		else								// In figure-8 flight
 		{
 			if( pMover->GetMoveEvent() == 99 )		// Pattern flight over.
 				pMover->SetMovePattern( 0 );		// Switch to normal movement.
@@ -728,7 +728,7 @@ BOOL CAIAggroNormal::MoveProcessStand( const AIMSG & /*msg*/ )
 		if( pProp->m_nLoot )
 		{
 			if( (pMover->GetCount() & 63) == 0 )		// Occasionally scan the surroundings. (63 is about 4.2 sec)
-			{	
+			{
 				if( pProp->m_nLootProb == 0 || (int)( xRandom(100) ) < pProp->m_nLootProb  )	// Default value (0) is 100% / or if within the loot probability, try looting
 					if( m_bLootMove == FALSE )		// Do not check again while on the way to loot
 						SubItemLoot();		// Loot the item.
@@ -764,8 +764,8 @@ BOOL CAIAggroNormal::MoveProcessStand( const AIMSG & /*msg*/ )
 				{
 					if( (pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE) || pProp->dwClass == RANK_GUARD )	// Guards always attack.
 					{
-						// If a target exists, switch to chase mode 
-						if( pTarget )	
+						// If a target exists, switch to chase mode
+						if( pTarget )
 						{
 							g_xWSUserManager->AddDlgEmoticon( pMover, DLGEMOT_ATTACK );
 							SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, pTarget->GetId() );
@@ -782,11 +782,11 @@ BOOL CAIAggroNormal::MoveProcessPatrol( const AIMSG & /*msg*/ )
 	CMover* pMover = GetMover();
 	MoverProp *pProp = pMover->GetProp();
 
-	// Skip movement processing when in damage state or dead 
+	// Skip movement processing when in damage state or dead
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) )
 		return FALSE;
 
-	// Return to spawn location 
+	// Return to spawn location
 	if( m_bReturnToBegin )
 	{
 		if( IsInRange( m_vPosBegin - pMover->GetPos(), 3.0f ) )		// Returned to the start point.
@@ -814,7 +814,7 @@ BOOL CAIAggroNormal::MoveProcessPatrol( const AIMSG & /*msg*/ )
 				MoveToDst( m_vDestPos );
 			}
 		}
-		else								// In figure-8 flight		
+		else								// In figure-8 flight
 		{
 			if( pMover->GetMoveEvent() == 99 )		// Pattern flight over.
 				pMover->SetMovePattern( 0 );		// Switch to normal movement.
@@ -824,7 +824,7 @@ BOOL CAIAggroNormal::MoveProcessPatrol( const AIMSG & /*msg*/ )
 		if( pProp->m_nLoot )
 		{
 			if( (pMover->GetCount() & 63) == 0 )		// Occasionally scan the surroundings. (63 is about 4.2 sec)
-			{	
+			{
 				if( pProp->m_nLootProb == 0 || (int)( xRandom(100) ) < pProp->m_nLootProb  )	// Default value (0) is 100% / or if within the loot probability, try looting
 					if( m_bLootMove == FALSE )		// Do not check again while on the way to loot
 						SubItemLoot();		// Loot the item.
@@ -860,8 +860,8 @@ BOOL CAIAggroNormal::MoveProcessPatrol( const AIMSG & /*msg*/ )
 			{
 				if( (pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE) || pProp->dwClass == RANK_GUARD )	// Guards always attack.
 				{
-					// If a target exists, switch to chase mode 
-					if( pTarget )	
+					// If a target exists, switch to chase mode
+					if( pTarget )
 					{
 						g_xWSUserManager->AddDlgEmoticon( pMover, DLGEMOT_ATTACK );
 						SendAIMsg( AIMSG_SETSTATE, STATE_RAGE_PATROL, pTarget->GetId() );
@@ -884,7 +884,7 @@ BOOL CAIAggroNormal::MoveProcessPatrol( const AIMSG & /*msg*/ )
 
 #define MAX_ARRAY 40
 
-void CAIAggroNormal::CallHelper( const MoverProp* pMoverProp ) 
+void CAIAggroNormal::CallHelper( const MoverProp* pMoverProp )
 {
 	CMover* pMover = GetMover();
 	D3DXVECTOR3 vPos = pMover->GetPos();
@@ -926,11 +926,11 @@ void CAIAggroNormal::CallHelper( const MoverProp* pMoverProp )
 				// When calling anyone, or the option to call only the same race, is it the same index?
 				// And.............
 				if( (pMoverProp->m_bHelpWho == 1 || (pMoverProp->m_bHelpWho == 2 && pObj->GetIndex() == pMover->GetIndex())) &&
-					( anCountMonster[ i ] < nCallHelperNum || nCallHelperNum == 0 )	)	
+					( anCountMonster[ i ] < nCallHelperNum || nCallHelperNum == 0 )	)
 				{
 					apMonster[ anCountMonster[ i ] ][ i ] = (CMover*)pObj;
 					anCountMonster[ i ]++;
-					if( anCountMonster[ i ] >= MAX_ARRAY ) 
+					if( anCountMonster[ i ] >= MAX_ARRAY )
 						goto NEXT;
 				}
 			}
@@ -938,7 +938,7 @@ void CAIAggroNormal::CallHelper( const MoverProp* pMoverProp )
 	}
 	END_LINKMAP
 NEXT:
-	// Whether party is possible 
+	// Whether party is possible
 	pTarget = prj.GetMover( m_dwIdTarget );
 	for( int i = 0; i < pMoverProp->m_nCallHelperMax; i++ )
 		bParty |= pMoverProp->m_bCallHelperParty[ i ] ? TRUE : FALSE;
@@ -970,7 +970,7 @@ NEXT2:
 			{
 				for( int j = 0; j < anCountMonster[ i ]; j++ )
 				{
-					// Randomly assign a target to each monster. 
+					// Randomly assign a target to each monster.
 					CMover* pNewTarget = (CMover*)apPlayer[ rand() % nCountPlayer ];
 					if( pNewTarget )
 					{
@@ -980,7 +980,7 @@ NEXT2:
 			}
 		}
 		else
-		{ 
+		{
 			for( int j = 0; j < anCountMonster[ i ]; j++ )
 			{
 				apMonster[ j ][ i ]->PostAIMsg( AIMSG_SETSTATE, STATE_RAGE, m_dwIdTarget );
@@ -1073,7 +1073,7 @@ DWORD CAIAggroNormal::GetAtkItemId( DWORD dwAtkMethod )
 {
 	CMover* pMover = GetMover();
 	switch( dwAtkMethod )
-	{ 
+	{
 	case 1:
 		return pMover->GetProp()->dwAtk1;
 	case 2:
@@ -1087,7 +1087,7 @@ DWORD CAIAggroNormal::GetAtkItemId( DWORD dwAtkMethod )
 void CAIAggroNormal::DoAttack( DWORD dwAtkMethod, CMover* pTarget )
 {
 	CMover* pMover = GetMover();
-	if( IsInvalidObj( pMover ) || dwAtkMethod == 0 )	
+	if( IsInvalidObj( pMover ) || dwAtkMethod == 0 )
 		return;
 
 	DWORD dwAtkItem = GetAtkItemId( dwAtkMethod );
@@ -1097,7 +1097,7 @@ void CAIAggroNormal::DoAttack( DWORD dwAtkMethod, CMover* pTarget )
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s %d %d" ), pMover->GetName(), dwAtkMethod, dwAtkItem );
 		return;
 	}
-	
+
 	if( pItemProp->dwAttackRange == AR_RANGE || pItemProp->dwAttackRange == AR_WAND )
 	{
 		// Ranged attacks are determined by getting the property from the attack item property of the selected attack method (dwAtkMethod), and judging it a long-range attack.
@@ -1108,7 +1108,7 @@ void CAIAggroNormal::DoAttack( DWORD dwAtkMethod, CMover* pTarget )
 			FLERROR_LOG( PROGRAM_NAME, _T( "Warning: dwAtk2 of %s is not specified" ), pMover->GetName() );
 
 		if( pMover->DoAttackRange( pTarget, dwItemID, id ) != 1 )
-			pMover->m_sfxHitArray.RemoveSfxHit( id, FALSE );	// Removed again what was added with sfxHitArray.Add. 
+			pMover->m_sfxHitArray.RemoveSfxHit( id, FALSE );	// Removed again what was added with sfxHitArray.Add.
 	}
 	else
 	{
@@ -1138,10 +1138,10 @@ BOOL CAIAggroNormal::SubAttackChance( const AIMSG & /*msg*/, CMover *pTarget )
 	int		nTargetJob = 0;
 	if( pTarget->IsPlayer() )
 		nTargetJob = pTarget->GetJob();		// Target's job.
-	
+
 	BOOL bAttack = TRUE;
-	D3DXVECTOR3	vTargetTo = pTarget->GetPos() - pMover->GetPos();	
-	
+	D3DXVECTOR3	vTargetTo = pTarget->GetPos() - pMover->GetPos();
+
 
 	if( pProp->m_bRecvCond )	// Is there a recovery AI
 	{
@@ -1150,20 +1150,20 @@ BOOL CAIAggroNormal::SubAttackChance( const AIMSG & /*msg*/, CMover *pTarget )
 			if( pMover->GetManaPoint() > 0 )
 			{
 				// Recover HP by m_nHow%
-				int nHP = (int)(pMover->GetMaxHitPoint() * (pProp->m_nRecvCondHow / 100.0f));	
+				int nHP = (int)(pMover->GetMaxHitPoint() * (pProp->m_nRecvCondHow / 100.0f));
 				pMover->IncHitPoint( nHP );
-				
-				g_xWSUserManager->AddCreateSfxObj( pMover, XI_INDEX( 62, XI_GEN_CURE01 ), pMover->GetPos().x, pMover->GetPos().y, pMover->GetPos().z );	
-				if( pProp->m_nRecvCondMP > 0 )		
+
+				g_xWSUserManager->AddCreateSfxObj( pMover, XI_INDEX( 62, XI_GEN_CURE01 ), pMover->GetPos().x, pMover->GetPos().y, pMover->GetPos().z );
+				if( pProp->m_nRecvCondMP > 0 )
 				{
 					// Consume mana.
-					int nMP = pProp->m_nRecvCondMP;			
+					int nMP = pProp->m_nRecvCondMP;
 					pMover->IncManaPoint( -nMP );
-				} 
+				}
 				else
 				{
 					// If specified as 0, consume all.
-					int nMP = pMover->GetMaxManaPoint();	
+					int nMP = pMover->GetMaxManaPoint();
 					pMover->IncManaPoint( -nMP );
 				}
 				bAttack = FALSE;		// If recovered, attack on the next turn.
@@ -1177,9 +1177,9 @@ BOOL CAIAggroNormal::SubAttackChance( const AIMSG & /*msg*/, CMover *pTarget )
 		GetAggroMng()->SumFirstTargetAggro( *GetMover(), pTarget->GetId() );
 
 		if( m_bRangeAttack )
-			m_dwAtkMethod = GetAtkMethod_Far();		// Set attack method 
+			m_dwAtkMethod = GetAtkMethod_Far();		// Set attack method
 		else
-			m_dwAtkMethod = GetAtkMethod_Near();		// Set attack method 
+			m_dwAtkMethod = GetAtkMethod_Near();		// Set attack method
 
 		DWORD dwAtkRange = GetAtkRange( m_dwAtkMethod );
 		// If ranged attack is selected?
@@ -1193,14 +1193,14 @@ BOOL CAIAggroNormal::SubAttackChance( const AIMSG & /*msg*/, CMover *pTarget )
 				DoAttack( m_dwAtkMethod, (CMover*)pTarget );	// Attack
 				m_tmAttackDelay	= TIMEGETTIME + SEC( 3 );		// Long-range state. Set 3 second attack delay.
 			}
-		} 
+		}
 		else
 		{
 			FLOAT fRange = pMover->GetAttackRange( dwAtkRange );
 			if( pMover->IsRangeObj( pTarget, fRange ) )
 			{
 				DoAttack( m_dwAtkMethod, pTarget );		//  Attack
-				m_bGoTarget = TRUE;  // <- what is this doing? 
+				m_bGoTarget = TRUE;  // <- what is this doing?
 				// If attacked, reset the attack delay.
 				int nDelay = (int)pProp->dwReAttackDelay - SEC( 1 )  + xRandom( SEC( 2 ) );
 				m_tmAttackDelay		= TIMEGETTIME + nDelay;
@@ -1209,7 +1209,7 @@ BOOL CAIAggroNormal::SubAttackChance( const AIMSG & /*msg*/, CMover *pTarget )
 		}
 		// Melee attacks are handled in ARRIVAL. Wouldn't handling it here be fine too?
 	}
-	
+
 	return TRUE;
 }
 
@@ -1224,10 +1224,10 @@ int CAIAggroNormal::SelectAttackType( CMover *pTarget )
 
 	CMover* pMover = GetMover();
 	MoverProp *pProp = pMover->GetProp();
-	
+
 	int		nTargetJob = 0;
 	int		nRange = pProp->m_bRangeAttack[ nTargetJob ] & 0x7F;
-	
+
 	if( pTarget->IsPlayer() )		nTargetJob = pTarget->GetJob();		// Target's job.
 
 	BOOL bRange = ( pProp->m_bRangeAttack[ nTargetJob ] ) ? TRUE : FALSE;	// If the AI has a distance, a ranged AI exists.
@@ -1279,14 +1279,14 @@ void CAIAggroNormal::SubSummonProcess( CMover * /*pTarget*/ )
 			else
 				it = m_vecIdSummon.erase( it );
 		}
-		
+
 		if( pProp->m_nSummNum > (int)( m_vecIdSummon.size() ) )
 		{
 			if( (int)( xRandom(100) ) < pProp->m_nSummProb )	// Try summoning.
 			{
 				D3DXVECTOR3 vLocal, vPos;
 				CObj* pObj	= CreateObj( D3DDEVICE, OT_MOVER, (DWORD)pProp->m_nSummID );
-				if( NULL == pObj )	
+				if( NULL == pObj )
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "Summon failed %d" ), pProp->m_nSummID );
 					return;
@@ -1323,17 +1323,17 @@ BOOL CAIAggroNormal::MoveProcessRage( const AIMSG & msg )
 	CMover* pMover = GetMover();
 	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
-	
-	// Skip movement processing when in damage state or dead 
+
+	// Skip movement processing when in damage state or dead
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) )
 		return FALSE;
-	
-	CMover* pTarget = ScanTargetAndSetTarget( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pWorld->GetID() ) ? 160 : 15, 
-		pProp->m_nScanJob, pProp->m_dwScanQuestId, pProp->m_dwScanItemIdx, pProp->m_nScanChao ); 
+
+	CMover* pTarget = ScanTargetAndSetTarget( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pWorld->GetID() ) ? 160 : 15,
+		pProp->m_nScanJob, pProp->m_dwScanQuestId, pProp->m_dwScanItemIdx, pProp->m_nScanChao );
 
 	DWORD dwAIState = pMover->m_dwAIInterfaceState;
 
-	if( IsValidObj( pTarget ) == FALSE || ((CMover*)pTarget)->IsDie() || pTarget->GetWorld() != pMover->GetWorld() )	
+	if( IsValidObj( pTarget ) == FALSE || ((CMover*)pTarget)->IsDie() || pTarget->GetWorld() != pMover->GetWorld() )
 	{
 		GetAggroMng()->RemoveMover( /**GetMover(),*/ m_dwIdTarget );
 
@@ -1369,7 +1369,7 @@ BOOL CAIAggroNormal::MoveProcessRage( const AIMSG & msg )
 	{
 		if( dwAIState == STATE_STAND )
 			DoReturnToBegin();
-		
+
 		SendAIMsg( AIMSG_SETSTATE, dwAIState );
 		return TRUE;
 	}
@@ -1387,21 +1387,21 @@ BOOL CAIAggroNormal::MoveProcessRage( const AIMSG & msg )
 				D3DXVECTOR3 vTarget	= pTarget->GetPos();
 				pMover->SetPos( vTarget );	// If stuck, warp straight to the target.
 				g_xWSUserManager->AddSetPos( pMover, pMover->GetPos() );
-			} 
-		} 
+			}
+		}
 		m_vOldPos = pMover->GetPos();	// Save the current coordinates.
 	}
 
-	D3DXVECTOR3	vTargetTo = pTarget->GetPos() - pMover->GetPos();	
+	D3DXVECTOR3	vTargetTo = pTarget->GetPos() - pMover->GetPos();
 
 	// If 40 meters away from the last hit position, return to the spawn position.
 	// If 40 + 15 OR 45 meters away from the spawn position, return to the spawn position.
 	D3DXVECTOR3 v1	= pMover->GetPos() - m_vPosBegin;
-	
+
 	FLOAT fRange	= RANGE_MOVE;
 	if( pMover->IsFlyingNPC() )
 		fRange	*= 3.0F;
-	
+
 	if( IsInRange( v1, RANGE_RETURN_TO_BEGIN + fRange ) == FALSE && !CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pWorld->GetID() ) )
 	{
 		DoReturnToBegin();
@@ -1418,7 +1418,7 @@ BOOL CAIAggroNormal::MoveProcessRage( const AIMSG & msg )
 		SendAIMsg( AIMSG_SETSTATE, dwAIState );
 		return TRUE;
 	}
-	else if( pTarget->GetType() == OT_MOVER && ((CMover *)pTarget)->IsMode( TRANSPARENT_MODE ) )		// If the target being chased becomes invisible 
+	else if( pTarget->GetType() == OT_MOVER && ((CMover *)pTarget)->IsMode( TRANSPARENT_MODE ) )		// If the target being chased becomes invisible
 	{
 		if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pWorld->GetID() ) )
 		{
@@ -1461,7 +1461,7 @@ BOOL CAIAggroNormal::MoveProcessRage( const AIMSG & msg )
 				} else
 				{
 					// Keep the distance of fRange ...
-					if( fDist < fRange )	
+					if( fDist < fRange )
 					{
 						FLOAT fAngle = GetDegreeX( pMover->GetPos(), pTarget->GetPos() );	// Swapping the dest, src parameter positions gives the opposite direction.
 						D3DXVECTOR3 vDst = pMover->GetPos() + VelocityToVec( fAngle, 10 );
@@ -1487,7 +1487,7 @@ BOOL CAIAggroNormal::MoveProcessRage( const AIMSG & msg )
 
 		if( pProp->m_nSummProb )			// Is there a Summon AI?
 			SubSummonProcess( pTarget );	// Try summoning
-		
+
 		// Attack chance.
 		if( TIMEGETTIME > m_tmAttackDelay )
 		{
@@ -1503,13 +1503,13 @@ BOOL CAIAggroNormal::MoveProcessRagePatrol( const AIMSG & msg )
 	CMover* pMover = GetMover();
 	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
-	
-	// Skip movement processing when in damage state or dead 
+
+	// Skip movement processing when in damage state or dead
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) )
 		return FALSE;
-	
-	CMover* pTarget = ScanTargetAndSetTarget( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pWorld->GetID() ) ? 160 : 15, 
-		pProp->m_nScanJob, pProp->m_dwScanQuestId, pProp->m_dwScanItemIdx, pProp->m_nScanChao ); 
+
+	CMover* pTarget = ScanTargetAndSetTarget( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pWorld->GetID() ) ? 160 : 15,
+		pProp->m_nScanJob, pProp->m_dwScanQuestId, pProp->m_dwScanItemIdx, pProp->m_nScanChao );
 
 	DWORD dwAIState = pMover->m_dwAIInterfaceState;
 
@@ -1521,7 +1521,7 @@ BOOL CAIAggroNormal::MoveProcessRagePatrol( const AIMSG & msg )
 		SendAIMsg( AIMSG_SETSTATE, dwAIState );
 		return TRUE;
 	}
-	
+
 	if( ((CMover*)pTarget)->IsDie() )	// The opponent died.
 	{
 		DoReturnToBegin();	// SetTarget( NULL_ID, 0 );
@@ -1549,8 +1549,8 @@ BOOL CAIAggroNormal::MoveProcessRagePatrol( const AIMSG & msg )
 				D3DXVECTOR3 vTarget = pTarget->GetPos();
 				pMover->SetPos( vTarget );		// If stuck, warp straight to the target.
 				g_xWSUserManager->AddSetPos( pMover, pMover->GetPos() );
-			} 
-		} 
+			}
+		}
 		else
 		{
 			m_tmReturnToBegin = TIMEGETTIME;			// When returning again, start measuring time. For x seconds, keep going without counterattacking even when hit.
@@ -1561,7 +1561,7 @@ BOOL CAIAggroNormal::MoveProcessRagePatrol( const AIMSG & msg )
 		m_vOldPos = pMover->GetPos();	// Save the current coordinates.
 	}
 
-	D3DXVECTOR3	vTargetTo = pTarget->GetPos() - pMover->GetPos();	
+	D3DXVECTOR3	vTargetTo = pTarget->GetPos() - pMover->GetPos();
 	// If the opponent is somewhere unattackable, give up the attack and go back.
 	if( IsInRange( vTargetTo, RANGE_CANCEL ) == FALSE )
 	{
@@ -1569,7 +1569,7 @@ BOOL CAIAggroNormal::MoveProcessRagePatrol( const AIMSG & msg )
 		SendAIMsg( AIMSG_SETSTATE, dwAIState );
 		return TRUE;
 	}
-	else if( pTarget->GetType() == OT_MOVER && ((CMover *)pTarget)->IsMode( TRANSPARENT_MODE ) )		// If the target being chased becomes invisible 
+	else if( pTarget->GetType() == OT_MOVER && ((CMover *)pTarget)->IsMode( TRANSPARENT_MODE ) )		// If the target being chased becomes invisible
 	{
 		if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pWorld->GetID() ) )
 		{
@@ -1612,7 +1612,7 @@ BOOL CAIAggroNormal::MoveProcessRagePatrol( const AIMSG & msg )
 				} else
 				{
 					// Keep the distance of fRange ...
-					if( fDist < fRange )	
+					if( fDist < fRange )
 					{
 						FLOAT fAngle = GetDegreeX( pMover->GetPos(), pTarget->GetPos() );	// Swapping the dest, src parameter positions gives the opposite direction.
 						D3DXVECTOR3 vDst = pMover->GetPos() + VelocityToVec( fAngle, 10 );
@@ -1638,7 +1638,7 @@ BOOL CAIAggroNormal::MoveProcessRagePatrol( const AIMSG & msg )
 
 		if( pProp->m_nSummProb )			// Is there a Summon AI?
 			SubSummonProcess( pTarget );	// Try summoning
-		
+
 		// Attack chance.
 		if( TIMEGETTIME > m_tmAttackDelay )
 		{
@@ -1657,7 +1657,7 @@ BOOL CAIAggroNormal::StateRagePatrol( const AIMSG & msg )
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 		if( msg.dwParam2 != NULL_ID )
 		{
 			CMover* pTarget	= prj.GetMover( msg.dwParam2 );
@@ -1666,31 +1666,31 @@ BOOL CAIAggroNormal::StateRagePatrol( const AIMSG & msg )
 		}
 		m_tmAttack = TIMEGETTIME + s_tmAttack;
 		m_tmAttackDelay = TIMEGETTIME; // Initialize the attack delay. Otherwise the first attack is delayed.
-		SetStop( 0 ); // Setting to 0 ends the stopped state immediately so attacking becomes possible. 
+		SetStop( 0 ); // Setting to 0 ends the stopped state immediately so attacking becomes possible.
 		              // In the stopped state, it must be maintained for a certain time, which may prevent attacking.
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT_TARGETCLEAR )		// Clear the target and return to idle mode.
 		SetTarget( NULL_ID, 0 );
 		SendAIMsg( AIMSG_SETSTATE, STATE_PATROL );
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessRagePatrol( msg );
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_DAMAGE )
 		if( IsMove() && m_bGoTarget == FALSE )
 		{
 			if( xRandom( 2 ) == 0 )		// 50% chance to hit the attacker.
 			{
-				// Set the target to the attacker 
+				// Set the target to the attacker
 				MoveToDst( msg.dwParam1 );
 			}
 			m_bGoTarget = TRUE;
 		}
 		MoverProp* pMoverProp = pMover->GetProp();
-		
+
 		// If current HP percent is lower than the Call HP percent, call allies.
 		if( pMoverProp->m_bHelpWho )	// If there is Help AI.
 		{
@@ -1715,10 +1715,10 @@ BOOL CAIAggroNormal::StateRagePatrol( const AIMSG & msg )
 	OnMessage( AIMSG_COLLISION )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DIE ) 
+	OnMessage( AIMSG_DIE )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DSTDIE ) 
+	OnMessage( AIMSG_DSTDIE )
 		{
 			CMover * pNewTarget = ScanTargetAndSetTarget( 15/*, m_dwIdTarget, m_uParty*/ );	// Scan within a 50 meter range.
 			if( pNewTarget	)
@@ -1737,13 +1737,13 @@ BOOL CAIAggroNormal::StateRagePatrol( const AIMSG & msg )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_BEGINMOVE )
-		m_bGoTarget = FALSE; 
+		m_bGoTarget = FALSE;
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_ARRIVAL )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
+	OnMessage( AIMSG_EXIT )
 
 	EndAIHandler( )
 	return TRUE;
@@ -1759,7 +1759,7 @@ BOOL CAIAggroNormal::StateRage( const AIMSG & msg )
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 		if( msg.dwParam2 != NULL_ID )
 		{
 			CMover* pTarget	= prj.GetMover( msg.dwParam2 );
@@ -1768,7 +1768,7 @@ BOOL CAIAggroNormal::StateRage( const AIMSG & msg )
 		}
 		m_tmAttack = TIMEGETTIME + s_tmAttack;
 		m_tmAttackDelay = TIMEGETTIME; // Initialize the attack delay. Otherwise the first attack is delayed.
-		SetStop( 0 ); // Setting to 0 ends the stopped state immediately so attacking becomes possible. 
+		SetStop( 0 ); // Setting to 0 ends the stopped state immediately so attacking becomes possible.
 		              // In the stopped state, it must be maintained for a certain time, which may prevent attacking.
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -1785,18 +1785,18 @@ BOOL CAIAggroNormal::StateRage( const AIMSG & msg )
 			SetTarget( NULL_ID, 0 );
 			SendAIMsg( AIMSG_SETSTATE, dwAIState );
 		}
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessRage( msg );
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_DAMAGE )
 		if( IsMove() && m_bGoTarget == FALSE )
 		{
 			if( xRandom( 2 ) == 0 )		// 50% chance to hit the attacker.
 			{
-				// Set the target to the attacker 
+				// Set the target to the attacker
 				MoveToDst( msg.dwParam1 );
 			}
 			m_bGoTarget = TRUE;
@@ -1807,7 +1807,7 @@ BOOL CAIAggroNormal::StateRage( const AIMSG & msg )
 		// If current HP percent is lower than the flee HP percent, run away.
 		if( nHPPercent < pMoverProp->m_nRunawayHP )
 		{
-			// Set to flee mode 
+			// Set to flee mode
 			SendAIMsg( AIMSG_SETSTATE, STATE_RUNAWAY );
 			g_xWSUserManager->AddDlgEmoticon( pMover, DLGEMOT_EVADE );
 		}
@@ -1836,13 +1836,13 @@ BOOL CAIAggroNormal::StateRage( const AIMSG & msg )
 		MoveToRandom( STATE_RAGE );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DIE ) 
+	OnMessage( AIMSG_DIE )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-//	OnMessage( AIMSG_DSTDAMAGE ) 
-	
+//	OnMessage( AIMSG_DSTDAMAGE )
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DSTDIE ) 
+	OnMessage( AIMSG_DSTDIE )
 		{
 			CMover * pNewTarget = ScanTargetAndSetTarget( 15/*, m_dwIdTarget, m_uParty*/ );	// Scan within a 50 meter range.
 			if( pNewTarget )
@@ -1861,13 +1861,13 @@ BOOL CAIAggroNormal::StateRage( const AIMSG & msg )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_BEGINMOVE )
-		m_bGoTarget = FALSE; 
+		m_bGoTarget = FALSE;
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_ARRIVAL )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
+	OnMessage( AIMSG_EXIT )
 
 	EndAIHandler( )
 	return TRUE;
@@ -1885,15 +1885,15 @@ BOOL CAIAggroNormal::MoveProcessRunaway()
 	CMover* pMover = GetMover();
 	CWorld* pWorld = GetWorld();
 
-	// Skip movement processing when in damage state or dead 
+	// Skip movement processing when in damage state or dead
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL))
 		return FALSE;
 
 	DWORD dwAIState = pMover->m_dwAIInterfaceState;
 
 	MoverProp *pProp = pMover->GetProp();
-	CCtrl * pTarget = ScanTargetAndSetTarget( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pWorld->GetID() ) ? 160 : 15, 
-		pProp->m_nScanJob, pProp->m_dwScanQuestId, pProp->m_dwScanItemIdx, pProp->m_nScanChao ); 
+	CCtrl * pTarget = ScanTargetAndSetTarget( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( pWorld->GetID() ) ? 160 : 15,
+		pProp->m_nScanJob, pProp->m_dwScanQuestId, pProp->m_dwScanItemIdx, pProp->m_nScanChao );
 
 	// Is the target invalid?
 	if( IsValidObj( pTarget ) == FALSE )
@@ -1945,11 +1945,11 @@ BOOL CAIAggroNormal::StateRunaway( const AIMSG & msg )
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 		// In this case it is not fleeing due to a normal option, but fleeing because the opponent is at a location it cannot attack, with a geographic advantage
-		// so it flees. 
+		// so it flees.
 		m_bTargetNoMovePos	= msg.dwParam2;
-		// Start fleeing in the opposite direction of the current one 
+		// Start fleeing in the opposite direction of the current one
 		// Change the angle with a 5 degree width. The larger the width, the more zigzag the movement.
 		pMover->AddAngle( (float)( 180 + ( 20 - xRandom( 40 ) ) ) );
 		// After taking the angle, find the coordinates on its extension line.
@@ -1968,10 +1968,10 @@ BOOL CAIAggroNormal::StateRunaway( const AIMSG & msg )
 			SendAIMsg( AIMSG_SETSTATE, dwAIState );
 		}
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessRunaway();
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_DAMAGE )
 		if( m_bTargetNoMovePos == TRUE && m_bFirstRunaway == FALSE )
 			SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );
 
@@ -1979,20 +1979,20 @@ BOOL CAIAggroNormal::StateRunaway( const AIMSG & msg )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_COLLISION )
-		// Start fleeing in the opposite direction of the current one 
+		// Start fleeing in the opposite direction of the current one
 		// Change the angle with a 5 degree width. The larger the width, the more zigzag the movement.
 		pMover->AddAngle( (float)( 180 + ( 20 - xRandom( 40 ) ) ) );
 		// After taking the angle, find the coordinates on its extension line.
 		FLOAT fAngle = pMover->GetAngle();
 		D3DXVECTOR3 vDst = pMover->GetPos() + VelocityToVec( fAngle, 5 );
 		MoveToDst( vDst );
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DIE ) 
+	OnMessage( AIMSG_DIE )
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-//	OnMessage( AIMSG_DSTDAMAGE ) 
+//	OnMessage( AIMSG_DSTDAMAGE )
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DSTDIE ) 
+	OnMessage( AIMSG_DSTDIE )
 		{
 			CMover * pNewTarget = ScanTargetAndSetTarget( 15/*, m_dwIdTarget, m_uParty*/ );	// Scan within a 50 meter range.
 			if( pNewTarget )
@@ -2006,7 +2006,7 @@ BOOL CAIAggroNormal::StateRunaway( const AIMSG & msg )
 			}
 		}
 		SendAIMsg( AIMSG_SETSTATE, dwAIState );
-		
+
 	OnMessage( AIMSG_ARRIVAL )
 		m_bFirstRunaway = FALSE;
 		MoverProp* pMoverProp = pMover->GetProp();
@@ -2014,7 +2014,7 @@ BOOL CAIAggroNormal::StateRunaway( const AIMSG & msg )
 			SetStop( pMover->GetProp()->m_dwRunawayDelay + xRandom( SEC( 1 ) ) ); // + xRandom is to give a slight variable difference.
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
+	OnMessage( AIMSG_EXIT )
 
 	EndAIHandler( )
 
@@ -2033,9 +2033,9 @@ void	CAIAggroNormal::SetTarget( OBJID dwIdTarget, u_long uParty )
 CMover *	CAIAggroNormal::ScanTargetAndSetTarget( int nRangeMeter, int nJobCond, DWORD dwQuest, DWORD dwItem, int nChao )
 {
 	CMover * pTarget = CAIAggroInterface::ScanTargetByContidion( nRangeMeter, nJobCond, dwQuest, dwItem, nChao );
-	if( pTarget )			
+	if( pTarget )
 		SetTarget( pTarget->GetId(), pTarget->m_idparty );
-	else					
+	else
 		SetTarget( NULL_ID, 0 );
 
 	return pTarget;

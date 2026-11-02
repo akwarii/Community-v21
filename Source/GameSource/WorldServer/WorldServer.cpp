@@ -51,8 +51,8 @@ void				SetTitle();
 extern BOOL			LoadAIScript();
 
 const int			MAX_LOADSTRING = 100;
-static TCHAR		g_szTitle[MAX_LOADSTRING];			
-static TCHAR		g_szWindowClass[MAX_LOADSTRING];	
+static TCHAR		g_szTitle[MAX_LOADSTRING];
+static TCHAR		g_szWindowClass[MAX_LOADSTRING];
 static HWND			g_hMainWnd;
 static char			g_szBuffer[LOGTYPE_MAX][1024] = {0, };
 
@@ -61,8 +61,8 @@ char				g_szCoreAddr[16];
 
 //#ifdef __IDC
 static char  		g_szINI[] = "..\\script\\WorldServer.ini";
-//#else	
-//#endif	
+//#else
+//#endif
 
 extern	CGuildMng			g_GuildMng;
 extern	CGuildWarMng		g_GuildWarMng;
@@ -170,7 +170,7 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
 {
 	WNDCLASSEX wcex;
 
-	wcex.cbSize = sizeof(WNDCLASSEX); 
+	wcex.cbSize = sizeof(WNDCLASSEX);
 
 	wcex.style			= CS_HREDRAW | CS_VREDRAW;
 	wcex.lpfnWndProc	= (WNDPROC)WndProc;
@@ -209,7 +209,7 @@ void OnPaint( HDC& hDC )
 	int x, y;
 	x = 0;
 	y = 0;
-	
+
 	for( int i=0; i<LOGTYPE_MAX; ++i )
 	{
 		TextOut( hDC, x, y, g_szBuffer[i], strlen( g_szBuffer[i] ) );
@@ -223,7 +223,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	PAINTSTRUCT ps;
 	HDC hdc;
 
-	switch (message) 
+	switch (message)
 	{
 		case WM_TIMER:
 			{
@@ -290,8 +290,8 @@ void EnableFloatException()
 
 BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 {
-    // Set up the highest resolution timer we can manage 
-//	TIMECAPS tc; 
+	// Set up the highest resolution timer we can manage
+//	TIMECAPS tc;
 //	UINT nPeriod;
 
 	HWND hWnd;
@@ -343,7 +343,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 		}
 		//////////////////////////////////////////////////////////////////////////
 
-		if( !prj.OpenProject( "Masquerade.prj" ) ) 
+		if( !prj.OpenProject( "Masquerade.prj" ) )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "OpenProject ERROR check Masquerade.prj" ) );
 			TCHAR szMsg[256] = { 0, };
@@ -513,7 +513,7 @@ BOOL Script( LPCSTR lpszFileName )
 		}
 		else if( s.Token == "18" )
 		{
-			g_eLocal.SetState( EVE_18, 1 );		// 18+ server 
+			g_eLocal.SetState( EVE_18, 1 );		// 18+ server
 		}
 		else if( s.Token == "PK" )
 		{
@@ -525,7 +525,7 @@ BOOL Script( LPCSTR lpszFileName )
 		}
 		else if( s.Token == "STEAL" )
 		{
-			g_eLocal.SetState( EVE_STEAL, 1 );				
+			g_eLocal.SetState( EVE_STEAL, 1 );
 		}
 		else if (s.Token == "GUILDBANK")
 		{
@@ -538,7 +538,7 @@ BOOL Script( LPCSTR lpszFileName )
 		else if( s.Token == "DROPITEM_REMOVE" )
 		{
 			g_eLocal.SetState( EVE_DROPITEMREMOVE, 1 );
-		}			
+		}
 		else if( s.Token == "SCHOOL" )
 		{
 		}

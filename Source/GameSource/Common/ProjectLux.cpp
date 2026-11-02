@@ -24,11 +24,11 @@ extern	CWorldMng	g_WorldMng;
 
 #define SYNTAX_ERROR		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d syntax error %s" ), szFileName, script.GetLineNum(), nVal, script.token );
 #define UNIDENTIFY_ERROR	FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d undefined define error %s" ), szFileName, script.GetLineNum(), nVal, script.token );
-#define CUSTOM_ERROR(A)		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d %s %s" ), szFileName, script.GetLineNum(), nVal, A, script.token );		
+#define CUSTOM_ERROR(A)		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d %s %s" ), szFileName, script.GetLineNum(), nVal, A, script.token );
 
 enum AICMD {
 	AICMD_NONE = 0,
-	AICMD_SCAN, 
+	AICMD_SCAN,
 	AICMD_ATTACK, 		// Attack command.
 	AICMD_ATK_HPCOND,	// hp comparison
 	AICMD_ATK_LVCOND,	// lv comparison
@@ -56,7 +56,7 @@ BOOL CProject::LoadPropMoverEx_AI_SCAN( LPCTSTR szFileName, CScript &script, int
 	}
 
 	MoverProp* pProp = GetMoverProp( nVal );
-	
+
 	while(1)
 	{
 		script.GetToken();		// Read one token.
@@ -67,23 +67,23 @@ BOOL CProject::LoadPropMoverEx_AI_SCAN( LPCTSTR szFileName, CScript &script, int
 		{
 			if( nCommand == AICMD_SCAN )		// The scan command appeared.
 			{
-				if( _strcmpi( script.token, "job" ) == 0 )		// Scan job 
+				if( _strcmpi( script.token, "job" ) == 0 )		// Scan job
 					pProp->m_nScanJob = script.GetNumber();
-				else 
-				if( _strcmpi( script.token, "range" ) == 0 )		// Scan range 
+				else
+				if( _strcmpi( script.token, "range" ) == 0 )		// Scan range
 					pProp->m_nAttackFirstRange = static_cast< short >( script.GetNumber() );
-				else 
-				if( _strcmpi( script.token, "quest" ) == 0 )	// Scan players who have the quest 
+				else
+				if( _strcmpi( script.token, "quest" ) == 0 )	// Scan players who have the quest
 					pProp->m_dwScanQuestId = script.GetNumber();
-				else 
-				if( _strcmpi( script.token, "item" ) == 0 )	// Scan players who have the item 
+				else
+				if( _strcmpi( script.token, "item" ) == 0 )	// Scan players who have the item
 					pProp->m_dwScanItemIdx = script.GetNumber();
 				else
-				if( _strcmpi( script.token, "chao" ) == 0 )	// Scan players who have the item 
+				if( _strcmpi( script.token, "chao" ) == 0 )	// Scan players who have the item
 					pProp->m_nScanChao = script.GetNumber();
 				else
 				{
-					// If the string after scan is nothing valid, there is a problem 
+					// If the string after scan is nothing valid, there is a problem
 					SYNTAX_ERROR;
 					return FALSE;
 				}
@@ -116,7 +116,7 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 	}
 
 	MoverProp* pProp = GetMoverProp( nVal );
-	
+
 	while(1)
 	{
 		script.GetToken();		// Read one token.
@@ -165,8 +165,8 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 				pProp->m_nRecvCondMP = 0;
 			} else
 			//--- Target designation. u=others m=self only, a=others/self
-			if( _strcmpi( script.token, "u" ) == 0 || 
-				_strcmpi( script.token, "m" ) == 0 || 
+			if( _strcmpi( script.token, "u" ) == 0 ||
+				_strcmpi( script.token, "m" ) == 0 ||
 				_strcmpi( script.token, "a" ) == 0 )	// Set target
 			{
 				if( nCommand == 0 )		// Some command must come before the u,m,a commands.
@@ -221,7 +221,7 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 				if( nCommand == AICMD_HELPER )
 				{
 					if( _strcmpi( script.token, "all" ) == 0 )			// Anyone.
-						pProp->m_bHelpWho = 1;	
+						pProp->m_bHelpWho = 1;
 					else if( _strcmpi( script.token, "sam" ) == 0 )		// Same species only
 						pProp->m_bHelpWho = 2;
 				}
@@ -230,7 +230,7 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 			{
 				nCommand = AICMD_BERSERK;
 			} else
-			if( _strcmpi( script.token, "Randomtarget" ) == 0 )	
+			if( _strcmpi( script.token, "Randomtarget" ) == 0 )
 			{
 			} else
 //			} else
@@ -272,7 +272,7 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 			if( nCommand == AICMD_RANGEATTACK || nCommand == AICMD_KEEP_RANGEATTACK )	// Ranged attack command
 			{
 				int nJob = MAX_JOB;
-				int nRange	= atoi( script.token );			
+				int nRange	= atoi( script.token );
 
 				if( nCommand == AICMD_KEEP_RANGEATTACK )
 				{
@@ -342,9 +342,9 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 				}
 			}
 		}
-		
+
 	}
-	
+
 	return TRUE;
 }
 
@@ -352,16 +352,16 @@ BOOL CProject::LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, i
 BOOL CProject::LoadPropMoverEx_AI_MOVE( LPCTSTR szFileName, CScript &script, int nVal )
 {
 	AICMD nCommand = AICMD_NONE;
-	
+
 	script.GetToken();	// {
 	if( script.token[0] != '{' )	// Is the { missing after #MOVE.
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : MoverID=%d MOVE sector block { missing." ), szFileName, script.GetLineNum(), nVal );
 		return FALSE;
 	}
-	
+
 	MoverProp* pProp = GetMoverProp( nVal );
-	
+
 	while(1)
 	{
 		script.GetToken();		// Read one token.
@@ -400,7 +400,7 @@ BOOL CProject::LoadPropMoverEx_AI_MOVE( LPCTSTR szFileName, CScript &script, int
 			}
 		}
 	}
-	
+
 	return TRUE;
 }
 
@@ -426,17 +426,17 @@ BOOL CProject::LoadPropMoverEx_AI( LPCTSTR szFileName, CScript &script, int nVal
 		// Start of sector block.
 		if( script.token[0] == '#' )		// A #???? block must appear.  They are read all at once with #SCAN.
 		{
-			if( _strcmpi( script.Token, "#SCAN" ) == 0 )	// 
+			if( _strcmpi( script.Token, "#SCAN" ) == 0 )	//
 			{
 				if( LoadPropMoverEx_AI_SCAN( szFileName, script, nVal ) == FALSE )
 					return FALSE;
 			} else
-			if( _strcmpi( script.Token, "#BATTLE" ) == 0 )	
+			if( _strcmpi( script.Token, "#BATTLE" ) == 0 )
 			{
 				if( LoadPropMoverEx_AI_BATTLE( szFileName, script, nVal ) == FALSE )
 					return FALSE;
 			} else
-			if( _strcmpi( script.Token, "#MOVE" ) == 0 )	
+			if( _strcmpi( script.Token, "#MOVE" ) == 0 )
 			{
 				if( LoadPropMoverEx_AI_MOVE( szFileName, script, nVal ) == FALSE )
 					return FALSE;
@@ -455,4 +455,3 @@ BOOL CProject::LoadPropMoverEx_AI( LPCTSTR szFileName, CScript &script, int nVal
 
 	return TRUE;
 }
-

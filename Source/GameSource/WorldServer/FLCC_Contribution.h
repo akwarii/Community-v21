@@ -38,7 +38,7 @@ public:
 	typedef					FLVector_autoDelete< IUserBeginCondition * >	UserBeginConditionVec;
 	typedef					FLVector_autoDelete< IUserReward * >			UserRewardVec;
 	typedef					FLVector_autoDelete< IGlobalReward * >			GlobalRewardVec;
-	typedef					FLVector_autoDelete< IGlobalEndCondition * >	GlobalConditionVec;			
+	typedef					FLVector_autoDelete< IGlobalEndCondition * >	GlobalConditionVec;
 
 public:
 	// id

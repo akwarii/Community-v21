@@ -205,12 +205,12 @@ void CCoupleMgr::Serialize( CAr & ar )
 			pCouple->Serialize( ar );
 			Couple( pCouple );
 		}
-	}	
+	}
 }
 
 void CCoupleMgr::Couple( CCouple* pCouple )
 {
-	
+
 	bool bResult	= m_mapPlayers.insert( MPC::value_type( pCouple->GetFirst(), pCouple ) ).second;
 	if( bResult == false )
 	{
@@ -406,4 +406,3 @@ float	CCoupleProperty::GetExperienceRate( int nLevel, int nExperience )
 
 	return static_cast<float>( nExperience - GetTotalExperience( nLevel ) ) / static_cast<float>( nTotal );
 }
-

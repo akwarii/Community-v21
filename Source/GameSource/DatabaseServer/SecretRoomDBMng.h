@@ -34,9 +34,8 @@ public:
 	static CSecretRoomDBMng* GetInstance( void );
 
 	BOOL	PostRequest( int nQuery, BYTE* lpBuf = NULL, int nBufSize = 0, ULONG_PTR dwCompletionKey = 0 );
-	
+
 private:
 	CSecretRoomDbController m_SRDbController;
 
 };
-

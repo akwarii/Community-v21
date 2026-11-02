@@ -9,7 +9,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-class CBillboard; 
+class CBillboard;
 
 typedef struct tagBILLBOARD
 {
@@ -43,7 +43,7 @@ typedef struct tagBILLBOARD
 
 }* LPBILLBOARD, BILLBOARD;
 
-class CBillboard : public CModel 
+class CBillboard : public CModel
 {
 	LPBILLBOARD  m_pBillboard;
 	CTexture*    m_pTexture;
@@ -75,9 +75,3 @@ public:
 // Microsoft Visual C++ will insert additional declarations immediately before the previous line.
 
 #endif // !defined(AFX_BILLBOARD_H__25FE7788_56AD_4D50_8D9E_E69C969DE0F9__INCLUDED_)
-
-
-
-
-
-

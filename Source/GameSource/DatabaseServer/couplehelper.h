@@ -19,7 +19,7 @@ public:
 	BOOL	Decouple( u_long idPlayer );
 	BOOL	AddExperience( u_long idPlayer, int nExperience );
 	virtual	void	Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey );
-	virtual	void	OnTimer(); 
+	virtual	void	OnTimer();
 
 private:
 	CCoupleHelper*	m_pHelper;

@@ -41,7 +41,7 @@ void FLDropPenalty_ByLevelDist::Load()
 	{
 		//1. preread
 		kScript.GetToken( TRUE );
-		if( kScript.Token == "" ) 
+		if( kScript.Token == "" )
 			continue;
 
 		std::string strLevel	= kScript.Token.GetString();

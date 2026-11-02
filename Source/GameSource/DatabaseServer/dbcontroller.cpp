@@ -127,9 +127,9 @@ void CDbController::DbHandler( void )
 										&dwBytesTransferred,
 										&dwCompletionKey,
 										(LPOVERLAPPED*)&pov,
-										INFINITE 
+										INFINITE
 									);
-		
+
 		if( FALSE == bReturnValue )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "GetQueuedCompletionStatus return FALSE. Error:[%d]" ), ::GetLastError() );
@@ -146,7 +146,7 @@ void CDbController::DbHandler( void )
 		{
 			OnTimer();
 		}
-		
+
 		Handler( pov, dwCompletionKey );
 
 		//	mulcom	BEGIN100415	Use memory pool for DB_OVERLAPPED_PLUS.
@@ -221,28 +221,28 @@ CDbControllerTimer* CDbControllerTimer::GetInstance( void )
 // namespace	post	{
 // 	// implementation
 // 	void PostItem( CQuery* pQuery, const u_long idReceiver, const DWORD dwItemId, const int nItemNum, const char * szTitle, const char * szText )
-// 
-// 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
+//
+//
 // 	void Post( u_long idReceiver, CMail* pMail, CQuery* pQuery )
 // 			//////////////////////////////////////////////////////////////////////////
 // 			// BEGIN110119
-// 
+//
 // 			CDbManager::T_MAIL_STR_INFO tMail;
-// 
-// 
-// 
+//
+//
+//
 // 			// END110119
 // 			//////////////////////////////////////////////////////////////////////////
-// 
+//
 // 	void QueryCooperativeContributions_RewarItemByMail( const u_long idReceiver, const DWORD dwContributionID, const FLTm tExpire, CMail* pMail, CQuery* pQuery )
 // 		BOOL bOk	= pQuery->BindParameter( 1, SQL_PARAM_INPUT, SQL_C_CHAR, SQL_VARCHAR, 128, 0, (void*)pMail->m_szTitle, 0, &cbLen )
-// 
+//
 // 	void	ExecCooperativeContributions_RewarItemByMail( CQuery & Query, const u_long idReceiver, const DWORD dwContributionID, const FLTm tExpire
 // 		, const DWORD dwItemId, const int nItemNum, const char * szTitle, const char * szText )
-// 
-// 
-// 
+//
+//
+//

@@ -37,7 +37,7 @@ END_AISTATE_MAP()
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 MEMPOOLER_IMPLEMENT( CAIGuard, 16 );
 
-static DWORD s_tmAttack = SEC(10);		//  m_tmAttack 10 sec 
+static DWORD s_tmAttack = SEC(10);		//  m_tmAttack 10 sec
 
 CAIGuard::CAIGuard()
 {
@@ -73,7 +73,7 @@ BOOL CAIGuard::MoveProcessIdle( const AIMSG & /*msg*/ )
 {
 	CMover* pMover = GetMover();
 
-	// Skip movement processing when in damage state or dead 
+	// Skip movement processing when in damage state or dead
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) )
 		return FALSE;
 
@@ -90,7 +90,7 @@ BOOL CAIGuard::MoveProcessIdle( const AIMSG & /*msg*/ )
 /*		if( pProp->m_nLoot )
 		{
 			if( (pMover->GetCount() & 63) == 0 )		// Occasionally scan the surroundings. (63 is about 4.2 sec)
-			{	
+			{
 				if( pProp->m_nLootProb == 0 || xRandom(100) < pProp->m_nLootProb  )	// Default value (0) is 100% / or if within the loot probability, try looting
 					if( m_bLootMove == FALSE )		// Do not check again while on the way to loot
 						SubItemLoot();		// Loot the item.
@@ -122,11 +122,11 @@ BOOL CAIGuard::MoveProcessIdle( const AIMSG & /*msg*/ )
 			if( IsValidObj( (CObj*)pTarget ) )
 			{
 				// Attack only if this is a flying monster || the target is not flying.
-				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )	
+				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )
 				{
 					m_dwIdTarget = pTarget->GetId();
-					// If a target exists, switch to chase mode 
-					if( m_dwIdTarget != NULL_ID )	
+					// If a target exists, switch to chase mode
+					if( m_dwIdTarget != NULL_ID )
 					{
 						g_xWSUserManager->AddDlgEmoticon( pMover, DLGEMOT_ATTACK );
 						SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );
@@ -145,7 +145,7 @@ BOOL CAIGuard::StateIdle( const AIMSG & msg )
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 
 		float fRangeMove = RANGE_MOVE;
 		if( pMover->IsFlyingNPC() )
@@ -157,13 +157,13 @@ BOOL CAIGuard::StateIdle( const AIMSG & msg )
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT_TARGETCLEAR )
 		m_dwIdTarget = NULL_ID;
-			
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessIdle( msg );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_DAMAGE )
 		//Switch to rage mode!
 		if( m_bReturnToBegin == FALSE || (m_bReturnToBegin && (int)(g_tmCurrent - m_tmReturnToBegin) > SEC(5)) )
 		{
@@ -175,7 +175,7 @@ BOOL CAIGuard::StateIdle( const AIMSG & msg )
 
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DIE ) 
+	OnMessage( AIMSG_DIE )
 		SendAIMsg( AIMSG_EXIT );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -184,7 +184,7 @@ BOOL CAIGuard::StateIdle( const AIMSG & msg )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_ARRIVAL )
-		if( pMover->IsFlyingNPC() )		
+		if( pMover->IsFlyingNPC() )
 		{
 			// Flying mobs do not stop after arriving. The movement pattern changes to figure-8 flight.
 			if( msg.dwParam2 == 1 )
@@ -197,9 +197,9 @@ BOOL CAIGuard::StateIdle( const AIMSG & msg )
 		} else
 		{
 			if( m_bReturnToBegin )
-				SetStop( xRandom( SEC( 1 ) ) ); // Stop for 1 second 
+				SetStop( xRandom( SEC( 1 ) ) ); // Stop for 1 second
 			else
-				SetStop( SEC( 5 ) + xRandom( SEC( 1 ) ) ); // Stop for 1 second 
+				SetStop( SEC( 5 ) + xRandom( SEC( 1 ) ) ); // Stop for 1 second
 
 			// --------
 			// Let this part use the CAIMonster routine as is.
@@ -211,7 +211,7 @@ BOOL CAIGuard::StateIdle( const AIMSG & msg )
 					CItem *pItem = (CItem *)pCtrl;
 					D3DXVECTOR3 vDist = pCtrl->GetPos() - pMover->GetPos();
 					FLOAT fDistSq = D3DXVec3LengthSq( &vDist );
-					if( fDistSq < 3.0f * 3.0f )		// After arriving, check the distance once more 
+					if( fDistSq < 3.0f * 3.0f )		// After arriving, check the distance once more
 					{
 						pItem->Lock();	// lock
 						if( pItem->IsDelete() )
@@ -243,9 +243,9 @@ BOOL CAIGuard::StateIdle( const AIMSG & msg )
 				m_idLootItem = NULL_ID;
 			} */
 		}
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
+	OnMessage( AIMSG_EXIT )
 
 	EndAIHandler( )
 	return TRUE;
@@ -279,31 +279,31 @@ BOOL CAIGuard::StateRage( const AIMSG & msg )
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 		if( msg.dwParam2 != NULL_ID )
 			m_dwIdTarget = msg.dwParam2;
 		m_tmAttack = timeGetTime() + s_tmAttack;
 		m_tmAttackDelay = timeGetTime(); // Initialize the attack delay. Otherwise the first attack is delayed.
-		SetStop( 0 ); // Setting to 0 ends the stopped state immediately so attacking becomes possible. 
+		SetStop( 0 ); // Setting to 0 ends the stopped state immediately so attacking becomes possible.
 		              // In the stopped state, it must be maintained for a certain time, which may prevent attacking.
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT_TARGETCLEAR )		// Clear the target and return to idle mode.
 		m_dwIdTarget = NULL_ID;
 		SendAIMsg( AIMSG_SETSTATE, STATE_IDLE );
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessRage( msg );
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_DAMAGE )
 		if( IsMove() && m_bGoTarget == FALSE )
 		{
 			if( xRandom( 2 ) == 0 )		// 50% chance to hit the attacker.
 			{
 				m_dwIdTarget = msg.dwParam1;
-				// Set the target to the attacker 
+				// Set the target to the attacker
 				MoveToDst( m_dwIdTarget );
 			}
 			m_bGoTarget = TRUE;
@@ -313,7 +313,7 @@ BOOL CAIGuard::StateRage( const AIMSG & msg )
 		// If current HP percent is lower than the flee HP percent, run away.
 		if( nHPPercent < pMoverProp->m_nRunawayHP )
 		{
-			// Set to flee mode 
+			// Set to flee mode
 			SendAIMsg( AIMSG_SETSTATE, STATE_RUNAWAY );
 			g_xWSUserManager->AddDlgEmoticon( pMover, DLGEMOT_EVADE );
 		}
@@ -338,24 +338,24 @@ BOOL CAIGuard::StateRage( const AIMSG & msg )
 	OnMessage( AIMSG_COLLISION )
 		MoveToRandom( STATE_RAGE );
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DIE ) 
-	
+	OnMessage( AIMSG_DIE )
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DSTDIE ) 
+	OnMessage( AIMSG_DSTDIE )
 		if( m_dwIdTarget == msg.dwParam1 )
 			m_dwIdTarget = NULL_ID;
 		FLTRACE_LOG( PROGRAM_NAME, _T( "TARGET CLEARED" ) );
 		SendAIMsg( AIMSG_SETSTATE, STATE_IDLE );
 
 	OnMessage( AIMSG_BEGINMOVE )
-		m_bGoTarget = FALSE; 
+		m_bGoTarget = FALSE;
 
 	OnMessage( AIMSG_ARRIVAL )
 
-	OnMessage( AIMSG_EXIT )	
+	OnMessage( AIMSG_EXIT )
 
 	EndAIHandler( )
-	
+
 	return TRUE;
 }
 
@@ -370,7 +370,7 @@ BOOL CAIGuard::MoveProcessRunaway()
 {
 	CMover* pMover = GetMover();
 
-	// Skip movement processing when in damage state or dead 
+	// Skip movement processing when in damage state or dead
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL))
 		return FALSE;
 
@@ -393,11 +393,11 @@ BOOL CAIGuard::StateRunaway( const AIMSG & msg )
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 		// In this case it is not fleeing due to a normal option, but fleeing because the opponent is at a location it cannot attack, with a geographic advantage
-		// so it flees. 
+		// so it flees.
 		m_bTargetNoMovePos	= msg.dwParam2;
-		// Start fleeing in the opposite direction of the current one 
+		// Start fleeing in the opposite direction of the current one
 		// Change the angle with a 5 degree width. The larger the width, the more zigzag the movement.
 		pMover->AddAngle( (float)( 180 + ( 20 - xRandom( 40 ) ) ) );
 		// After taking the angle, find the coordinates on its extension line.
@@ -414,16 +414,16 @@ BOOL CAIGuard::StateRunaway( const AIMSG & msg )
 		else
 			SendAIMsg( AIMSG_SETSTATE, STATE_IDLE );
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessRunaway();
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_DAMAGE )
 		if( m_bTargetNoMovePos == TRUE && m_bFirstRunaway == FALSE )
 			SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_COLLISION )
-		// Start fleeing in the opposite direction of the current one 
+		// Start fleeing in the opposite direction of the current one
 		// Change the angle with a 5 degree width. The larger the width, the more zigzag the movement.
 		pMover->AddAngle( (float)( 180 + ( 20 - xRandom( 40 ) ) ) );
 		// After taking the angle, find the coordinates on its extension line.
@@ -431,11 +431,11 @@ BOOL CAIGuard::StateRunaway( const AIMSG & msg )
 		D3DXVECTOR3 vDst = pMover->GetPos() + VelocityToVec( fAngle, 5 );
 		MoveToDst( vDst );
 		// m_bFirstRunaway = FALSE; <-- 04.10.08 thought to cause deadlock.
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DIE ) 
+	OnMessage( AIMSG_DIE )
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DSTDIE ) 
+	OnMessage( AIMSG_DSTDIE )
 		if( m_dwIdTarget == msg.dwParam1 )
 			m_dwIdTarget = NULL_ID;
 		SendAIMsg( AIMSG_SETSTATE, STATE_IDLE );
@@ -447,10 +447,9 @@ BOOL CAIGuard::StateRunaway( const AIMSG & msg )
 			SetStop( pMover->GetProp()->m_dwRunawayDelay + xRandom( SEC( 1 ) ) ); // + xRandom is to give a slight variable difference.
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
+	OnMessage( AIMSG_EXIT )
 
 	EndAIHandler( )
 
 	return TRUE;
 }
-

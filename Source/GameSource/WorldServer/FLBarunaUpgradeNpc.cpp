@@ -54,7 +54,7 @@ bool	FLBarunaUpgradeNpc::LoadScript()
 		const DWORD dwLevel			= static_cast< DWORD >( kLua.ToNumber( -2 ) );
 		if( dwValidLevel != dwLevel )			//Check for missing level values
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ MISSING LEVEL : ItemKind(%s) Level(%d) ]" ), szBarunaNPCLevel, dwValidLevel );	
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ MISSING LEVEL : ItemKind(%s) Level(%d) ]" ), szBarunaNPCLevel, dwValidLevel );
 			RELEASE_BREAK;
 			return false;
 		}
@@ -62,9 +62,9 @@ bool	FLBarunaUpgradeNpc::LoadScript()
 		T_BARUNA_NPC_LEVEL LevelElem = { 0 };
 
 		LevelElem.dwExpRequired	= static_cast< DWORD >( kLua.GetFieldToNumber( -1, "dwExpRequired" ) );
-		if( LevelElem.dwExpRequired <= dwExpRequiredOld ) 
+		if( LevelElem.dwExpRequired <= dwExpRequiredOld )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID dwExpRequired : ItemKind(%s) Level(%u) dwExpRequired(%u) OldExpRequired(%u) ]" ), szBarunaNPCLevel, dwValidLevel, LevelElem.dwExpRequired, dwExpRequiredOld );	
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID dwExpRequired : ItemKind(%s) Level(%u) dwExpRequired(%u) OldExpRequired(%u) ]" ), szBarunaNPCLevel, dwValidLevel, LevelElem.dwExpRequired, dwExpRequiredOld );
 			RELEASE_BREAK;
 			return false;
 		}
@@ -144,7 +144,7 @@ DWORD	FLBarunaUpgradeNpc::GetExp( FLWSUser* pUser )
 	DWORD dwExp = 0;
 
 	const DWORD dwBarunaNpcItemObjid = pUser->GetBarunaNPCSummoner().GetNPCItemOBJID();
-	
+
 	FLItemElem* pBarunaNpcItem = pUser->m_Inventory.GetAtId( dwBarunaNpcItemObjid );
 	if( IsUsableItem( pBarunaNpcItem ) == TRUE && pBarunaNpcItem->m_pPet != NULL )
 	{
@@ -233,7 +233,7 @@ void	FLBarunaUpgradeNpc::AddExpToBarunaNPC( FLWSUser* pUser, DWORD dwUpgradeType
 	const DWORD dwBarunaNPCLevelOld		= pBarunaNpcItem->m_pPet->GetLevel();
 
 	DWORD dwAddExp = 0;
-	
+
 	if( dwUpgradeType == IUTYPE_ENCHANT_GENERAL )
 	{
 		dwAddExp = GetAcquisitionExpEnchantGeneral( dwUpgradeLevel, dwUpgradeResult );
@@ -407,4 +407,3 @@ DWORD	FLBarunaUpgradeNpc::GetAcquisitionExpRandomOption( DWORD dwUpgradeLevel, D
 
 	return dwAcquisitionExp;
 }
-

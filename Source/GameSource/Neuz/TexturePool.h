@@ -3,13 +3,13 @@
 // date : 2009_09_09
 // texture pooling
 
-#pragma  once 
+#pragma  once
 
 
 typedef std::map< std::string, IDirect3DTexture9* >		Texture_Container;
 typedef Texture_Container::iterator					Texture_Iter;
 
-class TexturePool 
+class TexturePool
 {
 	// Made to be used as a pool managing all IDirect3DTexture9*, but I do not want to touch the existing data -_-;
 public:
@@ -27,9 +27,3 @@ protected:
 	Texture_Container _cTextures;
 
 };
-
-
-
-
-
-

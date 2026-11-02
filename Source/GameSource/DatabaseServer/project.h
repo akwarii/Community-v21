@@ -28,7 +28,7 @@ typedef struct	_MONSTER_RESPAWN
 	int		nRange;
 	int		nTime;
 	_MONSTER_RESPAWN()
-	{	
+	{
 		szMonsterName[0] = '\0';
 		vPos = D3DXVECTOR3( 0.0f, 0.0f, 0.0f );
 		nQuantity = 0;
@@ -97,7 +97,7 @@ public:
 
 	DWORD	m_dwConvMode;
 
-	
+
 #ifdef __S1108_BACK_END_SYSTEM
 	FLOAT m_fMonsterRebirthRate;	// Monster respawn rate
 	FLOAT m_fMonsterHitpointRate;	// Monster HP rate
@@ -120,7 +120,7 @@ public:
 	char			m_chGMChat[10][256];
 #endif // __S1108_BACK_END_SYSTEM
 
-	BOOL			m_bItemUpdate;		// 
+	BOOL			m_bItemUpdate;		//
 	TCHAR	m_apszWorld[MAX_WORLD][64];
 	TCHAR	m_apszWorldName[MAX_WORLD][64];
 	std::vector<BEGINITEM>	m_aryBeginItem;
@@ -161,17 +161,17 @@ public:
 	DWORD	GetSkillPoint( const SkillProp* pSkillProp ) const;
 	//////////////////////////////////////////////////////////////////////////
 
-	LPCTSTR GetText( DWORD dwIndex ) 
-	{ 
+	LPCTSTR GetText( DWORD dwIndex )
+	{
 		if( m_colorText.GetAt( dwIndex ) == NULL )
 			return "";
-		return m_colorText.GetAt( dwIndex )->lpszData; 
+		return m_colorText.GetAt( dwIndex )->lpszData;
 	}
-	DWORD GetTextColor( DWORD dwIndex ) 
-	{ 
+	DWORD GetTextColor( DWORD dwIndex )
+	{
 		if( m_colorText.GetAt( dwIndex ) == NULL )
 			return 0;
-		return m_colorText.GetAt( dwIndex )->dwColor; 
+		return m_colorText.GetAt( dwIndex )->dwColor;
 	}
 
 	CString GetLangScript( CScript& script );
@@ -179,9 +179,9 @@ public:
 #if defined(__DBSERVER)
 	BOOL	LoadExpTable( LPCTSTR lpszFileName );
 #endif	// __DBSERVER
-	MoverProp*  GetMoverProp( int nIndex ) 
-	{ 
-		if( nIndex < 0 || nIndex >= m_nMoverPropSize )	
+	MoverProp*  GetMoverProp( int nIndex )
+	{
+		if( nIndex < 0 || nIndex >= m_nMoverPropSize )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "out of range. %d %d" ), nIndex, m_nMoverPropSize );
 			return NULL;
@@ -195,18 +195,18 @@ public:
 	{
 		if( nIndex < 0 && nIndex >= m_aPropSkill.GetSize() )
 			return NULL;
-		return m_aPropSkill.GetAt( nIndex ); 
+		return m_aPropSkill.GetAt( nIndex );
 	}
 };
 
 inline LPBEGINITEM CProject::GetBeginItem( int nIndex )
-{	
-	return (LPBEGINITEM)&m_aryBeginItem.at( nIndex );	
+{
+	return (LPBEGINITEM)&m_aryBeginItem.at( nIndex );
 }
 
 inline int CProject::GetBeginItemSize( void )
-{	
-	return m_aryBeginItem.size();	
+{
+	return m_aryBeginItem.size();
 }
 
 #endif	// __PROJECT_H__

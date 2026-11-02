@@ -27,7 +27,7 @@ struct T_GIFT_PLAYER_DATA
 	}
 
 	bool	operator < ( const T_GIFT_PLAYER_DATA & rhs ) const
-	{	
+	{
 		return ( dwGrade == rhs.dwGrade )
 			? ( nMinLevel < rhs.nMinLevel && nMaxLevel < rhs.nMaxLevel )
 			: ( dwGrade < rhs.dwGrade );
@@ -70,7 +70,7 @@ struct T_GIFT_POINT
 	}
 
 	bool	operator < ( const T_GIFT_POINT & rhs ) const
-	{	
+	{
 		return ( nMinPoint < rhs.nMinPoint && nMaxPoint < rhs.nMaxPoint );
 	}
 };
@@ -124,11 +124,11 @@ class FLMadrigalGift
 
 	private:
 		void	Init();
-		
+
 		bool	LoadRewardItemScript( const TCHAR* pszFileName );
 		bool	LoadStepPointScript( const TCHAR* pszFileName );
 		bool	LoadAddPointScript( const TCHAR* pszFileName );
-		
+
 		DWORD	PlayerGradeStringToDefine( std::string & strPlayerGrade ) const;
 
 		bool	CalcLoginPoint( FLWSUser* pUser, const time_t tLogOut ) const;

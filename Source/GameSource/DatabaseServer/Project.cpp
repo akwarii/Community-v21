@@ -37,8 +37,8 @@ CProject::CProject()
 	m_fMonsterHitRate = 1.0f;
 	m_fShopCost	= 1.0f;
 #ifdef __S1108_BACK_END_SYSTEM
-	m_fMonsterRebirthRate = 1.0f;	
-	m_fMonsterHitpointRate = 1.0f;	
+	m_fMonsterRebirthRate = 1.0f;
+	m_fMonsterHitpointRate = 1.0f;
 	m_fMonsterAggressiveRate = 0.2f;
 	m_fMonsterRespawnRate = 1.0f;
 	m_bBaseGameSetting = FALSE;
@@ -67,7 +67,7 @@ CProject::~CProject()
 	{
 		tagColorText* lpText = m_colorText.GetAt( j );
 		if( lpText && lpText->lpszData )
-			free( lpText->lpszData ); 
+			free( lpText->lpszData );
 	}
 
 	m_sInvalidNames.clear();
@@ -82,7 +82,7 @@ int SortJobSkill( const void *arg1, const void *arg2 )
 	SkillProp* pSkillProp1 = *(SkillProp**) arg1;
 	SkillProp* pSkillProp2 = *(SkillProp**) arg2;
 	if( pSkillProp1->dwReqDisLV < pSkillProp2->dwReqDisLV )
-		return -1; 
+		return -1;
 	if( pSkillProp1->dwReqDisLV >= pSkillProp2->dwReqDisLV )
 		return 1;
 	return 0;
@@ -201,13 +201,13 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 void CProject::LoadBeginPos( void )
 {
-	WIN32_FIND_DATA ffdFoundData; 
+	WIN32_FIND_DATA ffdFoundData;
 	HANDLE hFound;
 	CHAR lpFileName[MAX_PATH];
 
 	BOOL bDoneWithHandle	= FALSE;
 	hFound	= FindFirstFile( MakePath( DIR_WORLD, "*.*" ), (LPWIN32_FIND_DATA)&ffdFoundData );
-	
+
 	if( (HANDLE)( -1 ) == hFound )
 		bDoneWithHandle	= TRUE;
 
@@ -268,7 +268,7 @@ void CProject::LoadBeginPos( void )
 								CString string;
 								s.GetToken(); // {
 								do
-									s.GetToken(); 
+									s.GetToken();
 								while( *s.token != '}' );
 							}
 							s.GetToken(); // get "desc"
@@ -278,11 +278,11 @@ void CProject::LoadBeginPos( void )
 								CString string;
 								s.GetToken(); // {
 								do
-									s.GetToken(); 
+									s.GetToken();
 								while( *s.token != '}' );
 							}
 						}
-						if( REGION_INDEX( 12, RI_BEGIN ) == dwIndex ) 
+						if( REGION_INDEX( 12, RI_BEGIN ) == dwIndex )
 						{
 							FLStrLowercase( ffdFoundData.cFileName, _countof( ffdFoundData.cFileName ) );
 							AddBeginPos( ffdFoundData.cFileName, vPos );
@@ -379,7 +379,7 @@ BOOL CProject::LoadDefOfWorld( LPCTSTR lpszFileName )
 		{
 			s.GoMark();
 			i	= s.GetNumber(); // id
-			
+
 			s.GetToken();		// filename
 			FLStrcpy( m_apszWorld[i], _countof( m_apszWorld[i] ), s.token );
 			FLStrLowercase( m_apszWorld[i], _countof( m_apszWorld[i] ) );
@@ -398,7 +398,7 @@ BOOL CProject::LoadExpTable( LPCTSTR lpszFileName )
 	if( s.Load( lpszFileName ) == FALSE )
 		return FALSE;
 	int i	= 0;
-	
+
 	s.GetToken();	// subject or FINISHED
 	while( s.tok != FINISHED )
 	{

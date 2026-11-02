@@ -57,13 +57,13 @@ BOOL CWndHelp::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 	/*
 	switch(nID)
 	{
-		case 0: // wnd1 
+		case 0: // wnd1
 			g_WndMng.OpenWnd1();
 			break;
 		case 1: // wnd2
 			g_WndMng.OpenCharacter();
 			break;
-		case 2: // chat 
+		case 2: // chat
 			g_WndMng.OpenChat();
 			break;
 		case 3:
@@ -209,13 +209,13 @@ BOOL CWndHelpFAQ::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 	/*
 	switch(nID)
 	{
-		case 0: // wnd1 
+		case 0: // wnd1
 			g_WndMng.OpenWnd1();
 			break;
 		case 1: // wnd2
 			g_WndMng.OpenCharacter();
 			break;
-		case 2: // chat 
+		case 2: // chat
 			g_WndMng.OpenChat();
 			break;
 		case 3:
@@ -342,9 +342,9 @@ void CWndHelp::OnDraw(CMemDC* pMemDC)
 }
 BOOL CWndHelp::Initialize(CWndBase* pWndParent)
 {
-	static int tileTable[13*9] = 
-	{ 
-		0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2, 
+	static int tileTable[13*9] =
+	{
+		0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 2,
 		3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5,
 		3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5,
 		3, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 4, 5,
@@ -380,12 +380,12 @@ BOOL CWndHelp::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
 	switch(nID)
 	{
-		case 1000:       
+		case 1000:
 			break;
-		case 1002:   
+		case 1002:
 			Destroy();
 			break;
-		case 1005: // view ctrl 
+		case 1005: // view ctrl
 			break;
 	}
 	return CWndBase::OnCommand(nID,dwMessage,pWndBase);
@@ -421,18 +421,18 @@ BOOL CWndHelp::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 }
 */
 
-CWndHelpTip::CWndHelpTip() 
-{ 
-} 
-CWndHelpTip::~CWndHelpTip() 
-{ 
-} 
-void CWndHelpTip::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndHelpTip::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndHelpTip::CWndHelpTip()
+{
+}
+CWndHelpTip::~CWndHelpTip()
+{
+}
+void CWndHelpTip::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndHelpTip::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
 	pWndText->AddWndStyle( WBS_NOFRAME );
 	pWndText->AddWndStyle( WBS_NODRAWFRAME );
@@ -448,15 +448,15 @@ void CWndHelpTip::OnInitialUpdate()
 	}
 	m_nPosString = 0;
 	pWndText->SetString( m_aString.GetAt( 0 ), m_dwColor );
-} 
-BOOL CWndHelpTip::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+}
+BOOL CWndHelpTip::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	InitDialog( g_Neuz.GetSafeHwnd(), APP_HELPER_TIP );
 	MoveParentCenter();
 	return TRUE;
-} 
-BOOL CWndHelpTip::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
+}
+BOOL CWndHelpTip::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
 	switch( nID )
 	{
 	case WIDC_NEXT:
@@ -471,20 +471,20 @@ BOOL CWndHelpTip::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 	case WIDC_CLOSE:
 		Destroy();
 	}
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndHelpTip::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndHelpTip::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndHelpTip::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndHelpTip::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndHelpTip::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndHelpTip::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndHelpTip::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_CHECK1:
@@ -493,75 +493,74 @@ BOOL CWndHelpTip::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		break;
 	//case WIDC_CLOSE:
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 /****************************************************
   WndId : APP_HELP_INSTANT - Instant Help
-  CtrlId : WIDC_TEXT1 - 
+  CtrlId : WIDC_TEXT1 -
   CtrlId : WIDC_BUTTON1 - Button
 ****************************************************/
 
-CWndHelpInstant::CWndHelpInstant() 
-{ 
-} 
-CWndHelpInstant::~CWndHelpInstant() 
-{ 
-} 
-void CWndHelpInstant::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndHelpInstant::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndHelpInstant::CWndHelpInstant()
+{
+}
+CWndHelpInstant::~CWndHelpInstant()
+{
+}
+void CWndHelpInstant::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndHelpInstant::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
 
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	pWndText->SetString( prj.GetHelp( m_strHelpKey ) );
-	
+
 	// Moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndHelpInstant::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndHelpInstant::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_HELP_INSTANT, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Use when opening the window directly 
-BOOL CWndHelpInstant::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Use when opening the window directly
+BOOL CWndHelpInstant::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndHelpInstant::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndHelpInstant::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndHelpInstant::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndHelpInstant::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndHelpInstant::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndHelpInstant::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndHelpInstant::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndHelpInstant::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndHelpInstant::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_CLOSE )
 	{
 		Destroy();
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
-
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

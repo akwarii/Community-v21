@@ -30,7 +30,7 @@ void CCtrl::Serialize( CAr & ar, int nMethod )	// 33
 void CItem::Serialize( CAr & ar, int nMethod )	// 45
 {
 	CCtrl::Serialize( ar, nMethod );		// 33
-	
+
 	if( ar.IsStoring() )
 	{
 		static_cast<FLItemElem*>( m_pItemBase )->Serialize( ar );	// 11

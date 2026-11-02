@@ -15,7 +15,7 @@ public:
 //	Overrides
 	virtual	void SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID idFrom );
 	virtual void UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID idFrom );
-//	Operations	
+//	Operations
 	void	SendToServer( DPID idFrom, LPVOID lpMsg, DWORD dwMsgSize );
 	void	SendLeave( const char* lpszAccount, u_long idPlayer, DWORD dwPlayTime );
 	void	SendCloseError( const char* lpszAccount );

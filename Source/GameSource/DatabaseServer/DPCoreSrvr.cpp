@@ -94,7 +94,7 @@ void CDPCoreSrvr::OnAddConnection( DPID dpid )
 	ar.Write( (const void*)prj.m_aExpParty, sizeof(prj.m_aExpParty) );
 
 #if defined(__INTERNALSERVER )
-	g_DbManager.OpenWanted( ar );	
+	g_DbManager.OpenWanted( ar );
 #endif
 
 	SEND( ar, this, dpid );
@@ -374,7 +374,7 @@ void CDPCoreSrvr::SendBuyingInfo( PBUYING_INFO2 pbi2 )	// 3
 	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
-// Handle requests related to the bounty system 
+// Handle requests related to the bounty system
 void CDPCoreSrvr::OnWanted( CAr & /*ar*/, LPBYTE lpBuf, u_long uBufSize )
 {
 	FLTRACE_LOG( PROGRAM_NAME, _T( "recv PACKETTYPE_CD_CASTVOTE" ) );

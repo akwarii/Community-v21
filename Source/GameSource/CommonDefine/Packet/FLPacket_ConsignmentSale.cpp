@@ -25,7 +25,7 @@ bool FLPacket_UserInfoReq::BodyDeserialize( CAr & /*kAr*/ )
 
 //------------------------------------------------------------------------------------------------------------------//
 
-FLPacket_UserInfoAck::FLPacket_UserInfoAck( const int nPacketID ) 
+FLPacket_UserInfoAck::FLPacket_UserInfoAck( const int nPacketID )
 : FLPacket( nPacketID )
 //, m_dwRemainRegistCount( 0 )
 ,m_dwDefaultRegistCount( 0 )
@@ -48,7 +48,7 @@ bool FLPacket_UserInfoAck::BodyDeserialize( CAr & kAr )
 	//kAr >> m_dwRemainRegistCount;
 	kAr >> m_dwDefaultRegistCount >> m_dwExtendRegistCount >> m_dwDefaultRegistCountMax >> m_dwExtendRegistCountMax;
 	return true;
-}	
+}
 
 
 //------------------------------------------------------------------------------------------------------------------//
@@ -105,7 +105,7 @@ bool FLPacket_RegistAck::BodyDeserialize( CAr & kAr )
 
 //------------------------------------------------------------------------------------------------------------------//
 
-FLPacket_RegistedInfoListReq::FLPacket_RegistedInfoListReq() 
+FLPacket_RegistedInfoListReq::FLPacket_RegistedInfoListReq()
 : FLPacket( PACKETTYPE_CONSIGNMENT_SALE_REGISTED_INFO_LIST_REQ )
 {
 
@@ -127,7 +127,7 @@ bool FLPacket_RegistedInfoListReq::BodyDeserialize( CAr & /*kAr*/ )
 
 //------------------------------------------------------------------------------------------------------------------//
 
-FLPacket_RegistedInfoListAck::FLPacket_RegistedInfoListAck( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_REGISTED_INFO_LIST_ACK */ ) 
+FLPacket_RegistedInfoListAck::FLPacket_RegistedInfoListAck( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_REGISTED_INFO_LIST_ACK */ )
 : FLPacket( nPacketID ), m_dwCount( 0 )
 {
 
@@ -341,7 +341,7 @@ FLPacket_SearchReq::FLPacket_SearchReq()
 
 , m_nAbilityOptionMin( 0 )
 , m_nAbilityOptionMax( 0 )
-, m_dwItemType1( TYPE1_NONE ) 
+, m_dwItemType1( TYPE1_NONE )
 , m_dwItemType2( TYPE2_NONE )
 
 //, m_szSearchName[ _MAX_LOGSTR_ITEMNAME_LEN ];
@@ -368,7 +368,7 @@ bool FLPacket_SearchReq::BodySerialize( CAr & kAr ) const
 
 bool FLPacket_SearchReq::BodyDeserialize( CAr & kAr )
 {
-	kAr >> m_eOrderingOption >> m_bASC >> m_dwPage; 
+	kAr >> m_eOrderingOption >> m_bASC >> m_dwPage;
 		//>> m_dwGrade1 >> m_dwGrade2 >> m_dwGrade3 >> m_dwGrade4
 	for( size_t i = 0; i < GRADE_MULTI_CHECK_MAX; ++i )
 		kAr >> m_arrGrade[ i ];
@@ -400,7 +400,7 @@ FLPacket_SearchAck::FLPacket_SearchAck( const int nPacketID )
 , m_dwCountMax( 0 )
 , m_dwPage( 0 )
 {
-	
+
 }
 
 FLPacket_SearchAck::~FLPacket_SearchAck()
@@ -412,7 +412,7 @@ bool FLPacket_SearchAck::BodySerialize( CAr & kAr ) const
 {
 	m_dwCount				= m_vecSaleInfoList.size();
 	kAr << m_dwCount << m_dwCountMax << m_dwPage /*<< m_dwPageMax*/;
-	
+
 	for( SaleInfoVec::iterator it = m_vecSaleInfoList.begin(); it != m_vecSaleInfoList.end(); ++it )
 	{
 		FLOneSaleInfo & kOneSaleInfo	= *it;
@@ -466,7 +466,7 @@ FLPacket_SaleGoldInfoListAck::FLPacket_SaleGoldInfoListAck( const int nPacketID 
 }
 
 
-FLPacket_SaleGoldInfoListAck::FLSaleGoldInfo::FLSaleGoldInfo() 
+FLPacket_SaleGoldInfoListAck::FLSaleGoldInfo::FLSaleGoldInfo()
 : u64SaleGoldSRL( NULL_SALE_GOLD_SRL )//, dwItemID( NULL_ITEM_ID))
 , nGold( 0 )
 {
@@ -492,7 +492,7 @@ void FLPacket_SaleGoldInfoListAck::FLSaleGoldInfo::Serialize( CAr & kAr )
 	}
 }
 
-FLPacket_SaleGoldInfoListAck::FLSaleGoldInfo & 
+FLPacket_SaleGoldInfoListAck::FLSaleGoldInfo &
 FLPacket_SaleGoldInfoListAck::FLSaleGoldInfo::operator=( const FLSaleGoldInfo & r )
 {
 	FLStrcpy( szItemName, _countof( szItemName ), r.szItemName );
@@ -507,7 +507,7 @@ FLPacket_SaleGoldInfoListAck::FLSaleGoldInfo::operator=( const FLSaleGoldInfo & 
 
 bool FLPacket_SaleGoldInfoListAck::BodySerialize( CAr & kAr ) const
 {
-    m_dwCount				= m_vecSaleGoldInfo.size();
+	m_dwCount				= m_vecSaleGoldInfo.size();
 	kAr << m_dwCount;//m_vecSaleGoldInfo.size();
 
 	for( SaleGoldInfoVec::iterator it = m_vecSaleGoldInfo.begin()
@@ -536,7 +536,7 @@ bool FLPacket_SaleGoldInfoListAck::BodyDeserialize( CAr & kAr )
 }
 
 
-FLPacket_CalcTaxReq::FLPacket_CalcTaxReq( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_CALC_TAX_REQ */ ) 
+FLPacket_CalcTaxReq::FLPacket_CalcTaxReq( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_CALC_TAX_REQ */ )
 : FLPacket( nPacketID )
 , m_nPrice( 0 )
 {
@@ -554,7 +554,7 @@ bool FLPacket_CalcTaxReq::BodyDeserialize( CAr & kAr )
 	return true;
 }
 
-FLSnapshot_CalcTaxAck::FLSnapshot_CalcTaxAck( const int nPacketID /*= SNAPSHOTTYPE_CONSIGNMENT_SALE_CALC_TAX_ACK */ ) 
+FLSnapshot_CalcTaxAck::FLSnapshot_CalcTaxAck( const int nPacketID /*= SNAPSHOTTYPE_CONSIGNMENT_SALE_CALC_TAX_ACK */ )
 : FLPacket( nPacketID )
 , m_nTax( 0 )
 {
@@ -625,7 +625,7 @@ FLOneSaleInfo & FLOneSaleInfo::operator=( const FLOneSaleInfo & r )
 //		o_kAr >> dwRemainSec;
 //
 //FLOneSaleInfo & FLOneSaleInfo::operator=( const FLOneSaleInfo & r )
-//	
+//
 //
 //
 //

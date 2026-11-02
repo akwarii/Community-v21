@@ -9,20 +9,20 @@
 //---------------------------------------------------------------------------------------------
 // Constructor
 //---------------------------------------------------------------------------------------------
-CWndTotalOption::CWndTotalOption() 
+CWndTotalOption::CWndTotalOption()
 :	m_bRollBack( true )
-{ 
+{
 	SaveOriginalData();
-} 
+}
 
 
 //---------------------------------------------------------------------------------------------
 // Destructor
 //---------------------------------------------------------------------------------------------
-CWndTotalOption::~CWndTotalOption() 
-{ 
+CWndTotalOption::~CWndTotalOption()
+{
 	LoadOriginalData();
-} 
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -30,10 +30,10 @@ CWndTotalOption::~CWndTotalOption()
 // param	: parent window, ID of the window to create
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
-BOOL CWndTotalOption::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndTotalOption::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -62,7 +62,7 @@ void CWndTotalOption::LoadOriginalData()
 
 			// Terrain display
 			SetLODDetail( g_Option.m_nViewArea );
-			
+
 			// Gamma, brightness, contrast
 			g_Neuz.Drv_SetGamma( g_Neuz.GetSafeHwnd(), g_Option.m_fGamma, g_Option.m_nOverBright, g_Option.m_fContrast );
 
@@ -84,9 +84,9 @@ void CWndTotalOption::UpdateDataAll()
 	m_OptTabGame.UpdateData( );
 }
 
-void CWndTotalOption::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndTotalOption::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	//	Code here
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
@@ -97,7 +97,7 @@ void CWndTotalOption::OnInitialUpdate()
 	CRect rect = GetClientRect();
 	rect.left = 5;
 	rect.top = 0;
-	
+
 //sun: 12, Option window improvement
 	m_OptTabVideoSnd.Create( WBS_CHILD | WBS_NODRAWFRAME, rect, pWndTabCtrl, APP_OPTEX_AV12);
 	m_OptTabGame.Create( WBS_CHILD | WBS_NODRAWFRAME, rect, pWndTabCtrl, APP_OPTEX_GAME12);
@@ -114,9 +114,9 @@ void CWndTotalOption::OnInitialUpdate()
 	tabTabItem.pWndBase = &m_OptTabGame;
 	pWndTabCtrl->InsertItem( 1, &tabTabItem );
 
-	MoveParentCenter();	
-	 
-} 
+	MoveParentCenter();
+
+}
 
 void CWndTotalOption::ResetInfoPang( )
 {
@@ -125,7 +125,7 @@ void CWndTotalOption::ResetInfoPang( )
 	if( pWndGuide )
 	{
 		pWndGuide->m_dwGuideLevel = *(g_Option.m_pGuide);
-		
+
 		if( pWndGuide->m_dwGuideLevel == 0 )
 		{
 			if( g_pPlayer )
@@ -148,8 +148,8 @@ void CWndTotalOption::ResetInfoPang( )
 	}
 }
 
-BOOL CWndTotalOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndTotalOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 		case 10000:
@@ -171,9 +171,9 @@ BOOL CWndTotalOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			UpdateDataAll( );
 			break;
 	}
-		
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 
@@ -192,24 +192,24 @@ BOOL CWndTotalOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 
 
-CWndOption::CWndOption() 
-{ 
-} 
-CWndOption::~CWndOption() 
-{ 
-} 
-void CWndOption::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndOption::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndOption::CWndOption()
+{
+}
+CWndOption::~CWndOption()
+{
+}
+void CWndOption::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndOption::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndButton* pWndAlpha = (CWndButton*)GetDlgItem( WIDC_CHECK1 );
 	pWndAlpha->SetCheck( g_Option.m_nWindowAlpha == 255 ? FALSE : TRUE);
 	CWndButton* pWndHelp = (CWndButton*)GetDlgItem( WIDC_CHECK2 );
 	pWndHelp->SetCheck( g_Option.m_nInstantHelp );
-	
+
 	CWndButton* pWndButton[ 4 ];
 
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_RADIO1 );
@@ -244,51 +244,51 @@ void CWndOption::OnInitialUpdate()
 	pWndButton[ 0 ]->SetCheck( g_Option.m_bCameraLock );
 
 	// Rolling effect when flying.
-	CWndButton* pWndRoll = (CWndButton*)GetDlgItem( WIDC_CHECK3 );		
+	CWndButton* pWndRoll = (CWndButton*)GetDlgItem( WIDC_CHECK3 );
 	pWndRoll->SetCheck( g_Option.m_bRollEffect );
 
 	//sun: 11, Added zoom option
-	CWndButton* pWndZoom = (CWndButton*)GetDlgItem( WIDC_CHECK5 );		
+	CWndButton* pWndZoom = (CWndButton*)GetDlgItem( WIDC_CHECK5 );
 	pWndZoom->SetCheck(!g_Option.m_bZoomLimit);
-	
+
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is called for the first time.
-BOOL CWndOption::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndOption::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_OPTION_ETC, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndOption::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndOption::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndOption::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndOption::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndOption::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndOption::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndOption::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndOption::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndOption::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	CWndButton* pWndAlpha = (CWndButton*)GetDlgItem( WIDC_CHECK1 );
 	CWndButton* pWndHelp = (CWndButton*)GetDlgItem( WIDC_CHECK2 );
 	CWndButton* pWndRoll = (CWndButton*)GetDlgItem( WIDC_CHECK3 );
@@ -320,7 +320,7 @@ BOOL CWndOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			if( pWndCamearaLock->GetCheck() )
 				g_Option.m_bCameraLock = TRUE;
 			else
-				g_Option.m_bCameraLock = FALSE;			
+				g_Option.m_bCameraLock = FALSE;
 		}
 		break;
 //sun: 11, Added zoom option
@@ -329,8 +329,8 @@ BOOL CWndOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			if( pWndZoomLimit->GetCheck() )
 				g_Option.m_bZoomLimit = FALSE;
 			else
-				g_Option.m_bZoomLimit = TRUE;			
-		}	
+				g_Option.m_bZoomLimit = TRUE;
+		}
 		break;
 
 	case WIDC_RADIO1:
@@ -374,11 +374,11 @@ BOOL CWndOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case 10000:
 		{
 			CWndGuideSystem* pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
-			
+
 			if( pWndGuide )
 			{
 				pWndGuide->m_dwGuideLevel = *(g_Option.m_pGuide);
-				
+
 				if( pWndGuide->m_dwGuideLevel == 0 )
 				{
 					if( g_pPlayer )
@@ -399,8 +399,8 @@ BOOL CWndOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 ///////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////
@@ -408,30 +408,30 @@ BOOL CWndOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 ///////////////////////////////////////////////////////////////////////////
 ///////////////////////////////////////////////////////////////////////////
 
-CWndOptSound::CWndOptSound() 
-{ 
+CWndOptSound::CWndOptSound()
+{
 	m_bLButtonClick = FALSE;
 	m_bLButtonClick2 = FALSE;
-	
+
 	m_nStep[0] = 0;
 	m_nStep[1] = 0;
-} 
-CWndOptSound::~CWndOptSound() 
-{ 
-} 
-void CWndOptSound::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+CWndOptSound::~CWndOptSound()
+{
+}
+void CWndOptSound::OnDraw( C2DRender* p2DRender )
+{
 	CPoint pt;
 
 	LPWNDCTRL lpWndCtrl = GetWndCtrl( WIDC_CUSTOM1 );
 	CPoint pt1 = lpWndCtrl->rect.TopLeft();
 	CPoint pt2 = lpWndCtrl->rect.BottomRight() - lpWndCtrl->rect.TopLeft();
-	p2DRender->RenderFillRect( lpWndCtrl->rect, 0);	
+	p2DRender->RenderFillRect( lpWndCtrl->rect, 0);
 	m_Texture.Render( p2DRender, pt1, pt2 );
 	pt = pt1;
 	pt.x += GetStepPos( m_nStep[0], lpWndCtrl->rect.right - lpWndCtrl->rect.left, 10 ).x;
 	m_TexturePt.Render( p2DRender, pt, CPoint( 16, 16 ) );
-	
+
 	lpWndCtrl = GetWndCtrl( WIDC_CUSTOM2 );
 	pt1 = lpWndCtrl->rect.TopLeft();
 	pt2 = lpWndCtrl->rect.BottomRight() - lpWndCtrl->rect.TopLeft();
@@ -440,10 +440,10 @@ void CWndOptSound::OnDraw( C2DRender* p2DRender )
 	pt.x += GetStepPos( m_nStep[1], lpWndCtrl->rect.right - lpWndCtrl->rect.left, 10 ).x;
 	m_TexturePt.Render( p2DRender, pt, CPoint( 16, 16 ) );
 
-} 
-void CWndOptSound::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndOptSound::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -456,7 +456,7 @@ void CWndOptSound::OnInitialUpdate()
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_VOICEOFF );
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_JAP )
 	{
-		
+
 		pWndButton[ 1 ]->SetGroup( TRUE );
 		pWndButton[ g_Option.m_bVoice ]->SetCheck( TRUE );
 	}
@@ -468,48 +468,48 @@ void CWndOptSound::OnInitialUpdate()
 		pWndButton[ 0 ]->SetVisible(FALSE);
 	}
 	m_Texture.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "WndVolumeBar.tga" ), 0xffff00ff, TRUE );
-	m_TexturePt.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"ButtSpin.tga" ), 0xffffffff, TRUE );		
+	m_TexturePt.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"ButtSpin.tga" ), 0xffffffff, TRUE );
 	m_nStep[0] = (int)( g_Option.m_fEffectVolume * 10 );
 	m_nStep[1] = (int)( g_Option.m_fBGMVolume * 10 );
 
-} 
+}
 // The window opens when this function is called for the first time.
-BOOL CWndOptSound::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndOptSound::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_OPTEX_SOUND, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndOptSound::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndOptSound::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndOptSound::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndOptSound::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndOptSound::OnSize( UINT nType, int cx, int cy )
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndOptSound::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndOptSound::OnLButtonUp( UINT nFlags, CPoint point )
+{
 	PLAYSND(SND_NONE);
 	ReleaseCapture();
 	m_bLButtonClick = FALSE;
 	m_bLButtonClick2 = FALSE;
-} 
-void CWndOptSound::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+}
+void CWndOptSound::OnLButtonDown( UINT nFlags, CPoint point )
+{
 	SetCapture();
 
 	int nResult = 0;
-	nResult = GetSliderStep( WIDC_CUSTOM1, m_nStep[0], point );	
+	nResult = GetSliderStep( WIDC_CUSTOM1, m_nStep[0], point );
 	if( nResult == -1 )
 	{
 		m_bLButtonClick = TRUE;
@@ -522,7 +522,7 @@ void CWndOptSound::OnLButtonDown( UINT nFlags, CPoint point )
 		g_SoundMng.m_nSoundVolume	= (int)( -(1.0f-g_Option.m_fEffectVolume)*5000 );
 	}
 	/////////////////////////////////////////
-	nResult = GetSliderStep( WIDC_CUSTOM2, m_nStep[1], point );	
+	nResult = GetSliderStep( WIDC_CUSTOM2, m_nStep[1], point );
 	if( nResult == -1 )
 	{
 		m_bLButtonClick2 = TRUE;
@@ -532,10 +532,10 @@ void CWndOptSound::OnLButtonDown( UINT nFlags, CPoint point )
 	if( nResult == 1 )
 	{
 		g_Option.m_fBGMVolume = m_nStep[1]*0.1f;
-		SetVolume(g_Option.m_fBGMVolume);		
+		SetVolume(g_Option.m_fBGMVolume);
 	}
 
-} 
+}
 
 void CWndOptSound::OnMouseMove(UINT nFlags, CPoint point)
 {
@@ -555,8 +555,8 @@ void CWndOptSound::OnMouseMove(UINT nFlags, CPoint point)
 		SetVolume(g_Option.m_fBGMVolume);
 	}
 }
-BOOL CWndOptSound::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndOptSound::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch(nID)
 	{
 		case WIDC_VOICEON:
@@ -566,8 +566,8 @@ BOOL CWndOptSound::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			g_Option.m_bVoice = 0;
 			break;
 	};
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 CPoint CWndOptSound::GetStepPos(int nStep, int nWidth, int nDivision)
 {
@@ -576,22 +576,22 @@ CPoint CWndOptSound::GetStepPos(int nStep, int nWidth, int nDivision)
 
 int CWndOptSound::GetSliderStep(DWORD dwWndId, int &nStep, CPoint point )
 {
-	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );	
+	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );
 	CRect crect = lpWndCtrl->rect;
-	
+
 	crect.left += GetStepPos( nStep, lpWndCtrl->rect.right - lpWndCtrl->rect.left, MAX_SLIDER ).x;
 	crect.right = crect.left+16;
-	
+
 	if( PtInRect( crect, point ) )
 	{
 		return -1;
 	}
-	
+
 	crect = lpWndCtrl->rect;
 	if( PtInRect( crect, point ) )
 	{
 		int nWidth = lpWndCtrl->rect.right - lpWndCtrl->rect.left;
-		
+
 		if( point.x > lpWndCtrl->rect.left+GetStepPos( nStep, nWidth, MAX_SLIDER ).x )
 			nStep += 1;//nWidth / 10;
 		else
@@ -605,17 +605,17 @@ int CWndOptSound::GetSliderStep(DWORD dwWndId, int &nStep, CPoint point )
 
 void CWndOptSound::GetRangeSlider(DWORD dwWndId, int &nStep, CPoint point)
 {
-	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );	
+	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );
 	int nWidth = lpWndCtrl->rect.right - lpWndCtrl->rect.left;
-	
+
 	if( point.x > lpWndCtrl->rect.left+GetStepPos( nStep, nWidth, MAX_SLIDER ).x )
 		nStep += 1;//nWidth / 10;
 	if( point.x < lpWndCtrl->rect.left+GetStepPos( nStep, nWidth, MAX_SLIDER ).x )
 		nStep -= 1;//nWidth / 10;
-	
+
 	if( nStep < 0 )
 		nStep = 0;
-	
+
 	if( nStep > MAX_SLIDER )
 		nStep = MAX_SLIDER;
 }
@@ -630,11 +630,11 @@ HRESULT CWndOptSound::RestoreDeviceObjects()
 }
 
 
-CWndOptVideo::CWndOptVideo() 
-{ 
+CWndOptVideo::CWndOptVideo()
+{
 	m_bLButtonClick = FALSE;
 	m_bLButtonClick2 = FALSE;
-	
+
 	m_nStep[0] = 0;
 	m_nStep[1] = 0;
 
@@ -648,11 +648,11 @@ CWndOptVideo::CWndOptVideo()
 	m_bLButtonClick5 = FALSE;
 
 	memset( m_nBrightTable, 0, sizeof(m_nBrightTable) );
-} 
-CWndOptVideo::~CWndOptVideo() 
-{ 
-	g_Option.Save( "neuz.ini" );	
-} 
+}
+CWndOptVideo::~CWndOptVideo()
+{
+	g_Option.Save( "neuz.ini" );
+}
 HRESULT CWndOptVideo::InvalidateDeviceObjects()
 {
 	return CWndNeuz::InvalidateDeviceObjects();
@@ -670,19 +670,19 @@ CPoint CWndOptVideo::GetStepPos(int nStep, int nWidth, int nDivision)
 		return nStep * (nWidth / (nDivision+1));
 }
 
-void CWndOptVideo::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndOptVideo::OnDraw( C2DRender* p2DRender )
+{
 	CPoint pt;
 #ifdef __SFX_OPT
 	LPWNDCTRL lpWndCtrl = GetWndCtrl( WIDC_CUSTOM2 );
 	CPoint pt1 = lpWndCtrl->rect.TopLeft();
 	CPoint pt2 = lpWndCtrl->rect.BottomRight() - lpWndCtrl->rect.TopLeft();
-	p2DRender->RenderFillRect( lpWndCtrl->rect, 0);	
+	p2DRender->RenderFillRect( lpWndCtrl->rect, 0);
 	m_Texture.Render( p2DRender, pt1, pt2 );
 	pt = pt1;
 	pt.x += GetStepPos( m_nStep[0], lpWndCtrl->rect.right - lpWndCtrl->rect.left, 5 ).x;
 	m_TexturePt.Render( p2DRender, pt, CPoint( 16, 16 ) );
-	
+
 	lpWndCtrl = GetWndCtrl( WIDC_CUSTOM3 );
 	pt1 = lpWndCtrl->rect.TopLeft();
 	pt2 = lpWndCtrl->rect.BottomRight() - lpWndCtrl->rect.TopLeft();
@@ -694,12 +694,12 @@ void CWndOptVideo::OnDraw( C2DRender* p2DRender )
 	LPWNDCTRL lpWndCtrl = GetWndCtrl( WIDC_CUSTOM2 );
 	CPoint pt1 = lpWndCtrl->rect.TopLeft();
 	CPoint pt2 = lpWndCtrl->rect.BottomRight() - lpWndCtrl->rect.TopLeft();
-	p2DRender->RenderFillRect( lpWndCtrl->rect, 0);	
+	p2DRender->RenderFillRect( lpWndCtrl->rect, 0);
 	m_Texture.Render( p2DRender, pt1, pt2 );
 	pt = pt1;
 	pt.x += GetStepPos( m_nStep[0], lpWndCtrl->rect.right - lpWndCtrl->rect.left, 10 ).x;
 	m_TexturePt.Render( p2DRender, pt, CPoint( 16, 16 ) );
-	
+
 	lpWndCtrl = GetWndCtrl( WIDC_CUSTOM3 );
 	pt1 = lpWndCtrl->rect.TopLeft();
 	pt2 = lpWndCtrl->rect.BottomRight() - lpWndCtrl->rect.TopLeft();
@@ -708,13 +708,13 @@ void CWndOptVideo::OnDraw( C2DRender* p2DRender )
 	pt.x += GetStepPos( m_nStep[1], lpWndCtrl->rect.right - lpWndCtrl->rect.left, 10 ).x;
 	m_TexturePt.Render( p2DRender, pt, CPoint( 16, 16 ) );
 #endif
-	
+
 	//gmpbigsun( 20110322 ), #0009447 : No rendering of the gamma, brightness, contrast buttons in windowed mode
 	lpWndCtrl = GetWndCtrl( WIDC_CUSTOM1 );
 	pt1 = lpWndCtrl->rect.TopLeft();
 	pt2 = lpWndCtrl->rect.BottomRight() - lpWndCtrl->rect.TopLeft();
 	m_Texture.Render( p2DRender, pt1, pt2 );
-	
+
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
 	{
 		if( g_Option.IsStartFullScreenMode() )
@@ -735,7 +735,7 @@ void CWndOptVideo::OnDraw( C2DRender* p2DRender )
 	pt1 = lpWndCtrl->rect.TopLeft();
 	pt2 = lpWndCtrl->rect.BottomRight() - lpWndCtrl->rect.TopLeft();
 	m_Texture.Render( p2DRender, pt1, pt2 );
-	
+
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
 	{
 		if( g_Option.IsStartFullScreenMode() )
@@ -758,7 +758,7 @@ void CWndOptVideo::OnDraw( C2DRender* p2DRender )
 	m_Texture.Render( p2DRender, pt1, pt2 );
 	pt = pt1;
 	pt.x += GetStepPos( m_nStep[4], lpWndCtrl->rect.right - lpWndCtrl->rect.left, 10 ).x;
-	
+
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
 	{
 		if( g_Option.IsStartFullScreenMode() )
@@ -775,10 +775,10 @@ void CWndOptVideo::OnDraw( C2DRender* p2DRender )
 		m_TexturePt.Render( p2DRender, pt, CPoint( 16, 16 ) );
 	}
 
-} 
-void CWndOptVideo::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndOptVideo::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -810,7 +810,7 @@ void CWndOptVideo::OnInitialUpdate()
 	pWndButton[ 2 ] = (CWndButton*)GetDlgItem( WIDC_SHADOW_LOW );
 	pWndButton[ 0 ]->SetGroup( TRUE );
 	pWndButton[ g_Option.m_nShadow ]->SetCheck( TRUE );
-	if( g_Neuz.m_d3dCaps.MaxSimultaneousTextures <= 2 ) 
+	if( g_Neuz.m_d3dCaps.MaxSimultaneousTextures <= 2 )
 	{
 		pWndButton[ 0 ]->EnableWindow( FALSE );
 		pWndButton[ 1 ]->EnableWindow( FALSE );
@@ -865,14 +865,14 @@ void CWndOptVideo::OnInitialUpdate()
 	{
 		pWndButton[0]->SetCheck( FALSE );
 	}
-#endif //__YENV	
-	
+#endif //__YENV
+
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK6 );
 	pWndButton[ 0 ]->SetCheck(g_Option.m_nPlayerName);
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK7 );
 	pWndButton[ 0 ]->SetCheck(g_Option.m_nOtherPlayerName);
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK8 );
-	pWndButton[ 0 ]->SetCheck(g_Option.m_nMonName);	
+	pWndButton[ 0 ]->SetCheck(g_Option.m_nMonName);
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK2 );
 	pWndButton[ 0 ]->SetCheck(g_Option.m_bDamageRender);
 //sun: 12, Option window improvement
@@ -887,7 +887,7 @@ void CWndOptVideo::OnInitialUpdate()
 	pWndButton[ 0 ]->SetCheck( g_Option.m_bCameraLock );
 
 	m_Texture.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndVolumeBar.tga" ), 0xffff00ff, TRUE );
-	m_TexturePt.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"ButtSpin.tga" ), 0xffffffff, TRUE );		
+	m_TexturePt.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"ButtSpin.tga" ), 0xffffffff, TRUE );
 #ifdef __SFX_OPT
 	m_nStep[0] = g_Option.m_nSfxLevel;
 	m_nStep[1] = !g_Option.m_bSFXRenderOff;
@@ -930,33 +930,33 @@ void CWndOptVideo::OnInitialUpdate()
 	m_nStep[2] = (int)( g_Option.m_fGamma * 5 );
 	m_nStep[4] = (int)( g_Option.m_fContrast * 5 );
 
-} 
+}
 // The window opens when this function is called for the first time.
-BOOL CWndOptVideo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndOptVideo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_OPTION_VIDEO, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndOptVideo::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndOptVideo::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndOptVideo::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndOptVideo::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndOptVideo::OnSize( UINT nType, int cx, int cy )
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndOptVideo::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndOptVideo::OnLButtonUp( UINT nFlags, CPoint point )
+{
 	PLAYSND(SND_NONE);
 	ReleaseCapture();
 	m_bLButtonClick = FALSE;
@@ -966,15 +966,15 @@ void CWndOptVideo::OnLButtonUp( UINT nFlags, CPoint point )
 	m_bLButtonClick3 = FALSE;
 	m_bLButtonClick4 = FALSE;
 	m_bLButtonClick5 = FALSE;
-} 
-void CWndOptVideo::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+}
+void CWndOptVideo::OnLButtonDown( UINT nFlags, CPoint point )
+{
 
 	SetCapture();
 
 	int nResult = 0;
 #ifdef __SFX_OPT
-	nResult = GetSliderStep( WIDC_CUSTOM2, m_nStep[0], point, 5);	
+	nResult = GetSliderStep( WIDC_CUSTOM2, m_nStep[0], point, 5);
 	if( nResult == -1 )
 	{
 		m_bLButtonClick = TRUE;
@@ -986,7 +986,7 @@ void CWndOptVideo::OnLButtonDown( UINT nFlags, CPoint point )
 		g_Option.m_nSfxLevel = m_nStep[0];
 	}
 	/////////////////////////////////////////
-	nResult = GetSliderStep( WIDC_CUSTOM3, m_nStep[1], point, 1);	
+	nResult = GetSliderStep( WIDC_CUSTOM3, m_nStep[1], point, 1);
 	if( nResult == -1 )
 	{
 		m_bLButtonClick2 = TRUE;
@@ -998,7 +998,7 @@ void CWndOptVideo::OnLButtonDown( UINT nFlags, CPoint point )
 		g_Option.m_bSFXRenderOff = !m_nStep[1];
 	}
 #else
-	nResult = GetSliderStep( WIDC_CUSTOM2, m_nStep[0], point );	
+	nResult = GetSliderStep( WIDC_CUSTOM2, m_nStep[0], point );
 	if( nResult == -1 )
 	{
 		m_bLButtonClick = TRUE;
@@ -1008,10 +1008,10 @@ void CWndOptVideo::OnLButtonDown( UINT nFlags, CPoint point )
 	if( nResult == 1 )
 	{
 		g_Option.m_fEffectVolume = m_nStep[0]*0.1f;
-		g_SoundMng.m_nSoundVolume = -(1.0f-g_Option.m_fEffectVolume)*5000;		
+		g_SoundMng.m_nSoundVolume = -(1.0f-g_Option.m_fEffectVolume)*5000;
 	}
 	/////////////////////////////////////////
-	nResult = GetSliderStep( WIDC_CUSTOM3, m_nStep[1], point );	
+	nResult = GetSliderStep( WIDC_CUSTOM3, m_nStep[1], point );
 	if( nResult == -1 )
 	{
 		m_bLButtonClick2 = TRUE;
@@ -1021,17 +1021,17 @@ void CWndOptVideo::OnLButtonDown( UINT nFlags, CPoint point )
 	if( nResult == 1 )
 	{
 		g_Option.m_fBGMVolume = m_nStep[1]*0.1f;
-		SetVolume(g_Option.m_fBGMVolume);		
+		SetVolume(g_Option.m_fBGMVolume);
 	}
 #endif
 	//sun: Brightness, gamma, contrast adjustment Neuz
 	/////////////////////////////////////////
-	
+
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
 	{
 		if( g_Neuz.m_bStartFullscreen )
 		{
-			nResult = GetSliderStep( WIDC_CUSTOM1, m_nStep[2], point );	
+			nResult = GetSliderStep( WIDC_CUSTOM1, m_nStep[2], point );
 			if( nResult == -1 )
 			{
 				m_bLButtonClick3 = TRUE;
@@ -1043,7 +1043,7 @@ void CWndOptVideo::OnLButtonDown( UINT nFlags, CPoint point )
 				g_Neuz.Drv_SetGamma( g_Neuz.GetSafeHwnd(), g_Option.m_fGamma, g_Option.m_nOverBright, g_Option.m_fContrast );
 			}
 			/////////////////////////////////////////
-			nResult = GetSliderStep( WIDC_CUSTOM4, m_nStep[3], point );	
+			nResult = GetSliderStep( WIDC_CUSTOM4, m_nStep[3], point );
 			if( nResult == -1 )
 			{
 					m_bLButtonClick4 = TRUE;
@@ -1055,7 +1055,7 @@ void CWndOptVideo::OnLButtonDown( UINT nFlags, CPoint point )
 				g_Neuz.Drv_SetGamma( g_Neuz.GetSafeHwnd(), g_Option.m_fGamma, g_Option.m_nOverBright, g_Option.m_fContrast );
 			}
 			/////////////////////////////////////////
-			nResult = GetSliderStep( WIDC_CUSTOM5, m_nStep[4], point );	
+			nResult = GetSliderStep( WIDC_CUSTOM5, m_nStep[4], point );
 			if( nResult == -1 )
 			{
 				m_bLButtonClick5 = TRUE;
@@ -1070,7 +1070,7 @@ void CWndOptVideo::OnLButtonDown( UINT nFlags, CPoint point )
 	}
 	else
 	{
-		nResult = GetSliderStep( WIDC_CUSTOM1, m_nStep[2], point );	
+		nResult = GetSliderStep( WIDC_CUSTOM1, m_nStep[2], point );
 		if( nResult == -1 )
 		{
 			m_bLButtonClick3 = TRUE;
@@ -1082,7 +1082,7 @@ void CWndOptVideo::OnLButtonDown( UINT nFlags, CPoint point )
 			g_Neuz.Drv_SetGamma( g_Neuz.GetSafeHwnd(), g_Option.m_fGamma, g_Option.m_nOverBright, g_Option.m_fContrast );
 		}
 		/////////////////////////////////////////
-		nResult = GetSliderStep( WIDC_CUSTOM4, m_nStep[3], point );	
+		nResult = GetSliderStep( WIDC_CUSTOM4, m_nStep[3], point );
 		if( nResult == -1 )
 		{
 			m_bLButtonClick4 = TRUE;
@@ -1094,7 +1094,7 @@ void CWndOptVideo::OnLButtonDown( UINT nFlags, CPoint point )
 			g_Neuz.Drv_SetGamma( g_Neuz.GetSafeHwnd(), g_Option.m_fGamma, g_Option.m_nOverBright, g_Option.m_fContrast );
 		}
 		/////////////////////////////////////////
-		nResult = GetSliderStep( WIDC_CUSTOM5, m_nStep[4], point );	
+		nResult = GetSliderStep( WIDC_CUSTOM5, m_nStep[4], point );
 		if( nResult == -1 )
 		{
 			m_bLButtonClick5 = TRUE;
@@ -1106,7 +1106,7 @@ void CWndOptVideo::OnLButtonDown( UINT nFlags, CPoint point )
 			g_Neuz.Drv_SetGamma( g_Neuz.GetSafeHwnd(), g_Option.m_fGamma, g_Option.m_nOverBright, g_Option.m_fContrast );
 		}
 	}
-} 
+}
 
 void CWndOptVideo::OnMouseMove(UINT nFlags, CPoint point)
 {
@@ -1191,8 +1191,8 @@ void CWndOptVideo::OnMouseMove(UINT nFlags, CPoint point)
 void CWndOptVideo::OnMouseWndSurface( CPoint point )
 {
 }
-BOOL CWndOptVideo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndOptVideo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	CWndButton* pWndButton		= (CWndButton*)*pLResult;
 	CWndButton* pWndZoomLimit   = (CWndButton*)GetDlgItem( WIDC_CHECK1 );
 	CWndButton* pWndCamearaLock = (CWndButton*)GetDlgItem( WIDC_CHECK5 );	//sun: 12, Option window improvement
@@ -1247,7 +1247,7 @@ BOOL CWndOptVideo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_GLOWON:
 		if( g_Neuz.m_d3dCaps.PixelShaderVersion >= D3DPS_VERSION(1,1) )
 		{
-			g_Option.m_nBloom = 1; 
+			g_Option.m_nBloom = 1;
 			g_Glare.Create( D3DDEVICE, D3DFMT_R5G6B5, g_Option.m_nResWidth, g_Option.m_nResHeight - 48 );
 		}
 		break;
@@ -1311,8 +1311,8 @@ BOOL CWndOptVideo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		if( pWndZoomLimit->GetCheck() )
 			g_Option.m_bZoomLimit = FALSE;
 		else
-			g_Option.m_bZoomLimit = TRUE;			
-	}	
+			g_Option.m_bZoomLimit = TRUE;
+	}
 	break;
 	case WIDC_VIEWMASK:
 		pWndButton = (CWndButton*)GetDlgItem( WIDC_VIEWMASK );
@@ -1324,7 +1324,7 @@ BOOL CWndOptVideo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			if( pWndCamearaLock->GetCheck() )
 				g_Option.m_bCameraLock = TRUE;
 			else
-				g_Option.m_bCameraLock = FALSE;			
+				g_Option.m_bCameraLock = FALSE;
 		}
 		break;
 
@@ -1351,8 +1351,8 @@ BOOL CWndOptVideo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 	*/
-		
-/*		
+
+/*
 	case WIDC_SOUND_ON:
 		g_Option.m_nSoundEffect = g_SoundMng.m_nSoundVolume = 1;
 		break;
@@ -1373,8 +1373,8 @@ BOOL CWndOptVideo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		Destroy();
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndOptVideo::UpdateData( )
 {
@@ -1415,7 +1415,7 @@ void CWndOptVideo::UpdateData( )
 	pWndButton[ 1 ]->SetCheck( FALSE );
 	pWndButton[ 2 ]->SetCheck( FALSE );
 	pWndButton[ g_Option.m_nShadow ]->SetCheck( TRUE );
-	if( g_Neuz.m_d3dCaps.MaxSimultaneousTextures <= 2 ) 
+	if( g_Neuz.m_d3dCaps.MaxSimultaneousTextures <= 2 )
 	{
 		pWndButton[ 0 ]->EnableWindow( FALSE );
 		pWndButton[ 1 ]->EnableWindow( FALSE );
@@ -1440,13 +1440,13 @@ void CWndOptVideo::UpdateData( )
 	pWndButton[ 0 ]->SetCheck(!g_Option.m_bSFXRenderOff);
 
 #endif
-	
+
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK6 );
 	pWndButton[ 0 ]->SetCheck(g_Option.m_nPlayerName);
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK7 );
 	pWndButton[ 0 ]->SetCheck(g_Option.m_nOtherPlayerName);
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK8 );
-	pWndButton[ 0 ]->SetCheck(g_Option.m_nMonName);	
+	pWndButton[ 0 ]->SetCheck(g_Option.m_nMonName);
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_CHECK2 );
 	pWndButton[ 0 ]->SetCheck(g_Option.m_bDamageRender);
 //sun: 12, Option window improvement
@@ -1461,7 +1461,7 @@ void CWndOptVideo::UpdateData( )
 	pWndButton[ 0 ]->SetCheck( g_Option.m_bCameraLock );
 
 	m_Texture.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "WndVolumeBar.tga" ), 0xffff00ff, TRUE );
-	m_TexturePt.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(),"ButtSpin.tga" ), 0xffffffff, TRUE );		
+	m_TexturePt.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(),"ButtSpin.tga" ), 0xffffffff, TRUE );
 #ifdef __SFX_OPT
 	m_nStep[0] = g_Option.m_nSfxLevel;
 	m_nStep[1] = !g_Option.m_bSFXRenderOff;
@@ -1509,18 +1509,18 @@ void CWndOptVideo::UpdateData( )
 }
 
 
-CWndOptWindow::CWndOptWindow() 
-{ 
-} 
-CWndOptWindow::~CWndOptWindow() 
-{ 
-} 
-void CWndOptWindow::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndOptWindow::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndOptWindow::CWndOptWindow()
+{
+}
+CWndOptWindow::~CWndOptWindow()
+{
+}
+void CWndOptWindow::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndOptWindow::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndButton* pWndEffect = (CWndButton*)GetDlgItem( WIDC_CHECK );
 	pWndEffect->SetCheck( g_Option.m_nWindowAlpha == 255 ? FALSE : TRUE);
@@ -1544,39 +1544,39 @@ void CWndOptWindow::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is called for the first time.
-BOOL CWndOptWindow::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndOptWindow::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_OPTION_WINDOW, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndOptWindow::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndOptWindow::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndOptWindow::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndOptWindow::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndOptWindow::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndOptWindow::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndOptWindow::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndOptWindow::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndOptWindow::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndOptWindow::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndOptWindow::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	CWndButton* pWndAlpha = (CWndButton*)GetDlgItem( WIDC_CHECK );
 	CWndButton* pWndEffect = (CWndButton*)GetDlgItem( WIDC_RADIO1 );
 	switch( nID )
@@ -1589,61 +1589,61 @@ BOOL CWndOptWindow::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_RADIO1:
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-CWndOptMyInfo::CWndOptMyInfo() 
-{ 
-} 
-CWndOptMyInfo::~CWndOptMyInfo() 
-{ 
-} 
-void CWndOptMyInfo::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndOptMyInfo::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndOptMyInfo::CWndOptMyInfo()
+{
+}
+CWndOptMyInfo::~CWndOptMyInfo()
+{
+}
+void CWndOptMyInfo::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndOptMyInfo::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is called for the first time.
-BOOL CWndOptMyInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndOptMyInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_OPTION_MYINFO, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndOptMyInfo::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndOptMyInfo::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndOptMyInfo::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndOptMyInfo::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndOptMyInfo::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndOptMyInfo::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndOptMyInfo::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndOptMyInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndOptMyInfo::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndOptMyInfo::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndOptMyInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 
@@ -1691,22 +1691,22 @@ BOOL CWndOptMyInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 int CWndOptVideo::GetSliderStep(DWORD dwWndId, int &nStep, CPoint point )
 {
-	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );	
+	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );
 	CRect crect = lpWndCtrl->rect;
-	
+
 	crect.left += GetStepPos( nStep, lpWndCtrl->rect.right - lpWndCtrl->rect.left, MAX_SLIDER ).x;
 	crect.right = crect.left+16;
-	
+
 	if( PtInRect( crect, point ) )
 	{
 		return -1;
 	}
-	
+
 	crect = lpWndCtrl->rect;
 	if( PtInRect( crect, point ) )
 	{
 		int nWidth = lpWndCtrl->rect.right - lpWndCtrl->rect.left;
-		
+
 		if( point.x > lpWndCtrl->rect.left+GetStepPos( nStep, nWidth, MAX_SLIDER ).x )
 			nStep += 1;//nWidth / 10;
 		else
@@ -1720,22 +1720,22 @@ int CWndOptVideo::GetSliderStep(DWORD dwWndId, int &nStep, CPoint point )
 
 int CWndOptVideo::GetSliderStep(DWORD dwWndId, int &nStep, CPoint point, int nDivision)
 {
-	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );	
+	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );
 	CRect crect = lpWndCtrl->rect;
-	
+
 	crect.left += GetStepPos( nStep, lpWndCtrl->rect.right - lpWndCtrl->rect.left, nDivision ).x;
 	crect.right = crect.left+16;
-	
+
 	if( PtInRect( crect, point ) )
 	{
 		return -1;
 	}
-	
+
 	crect = lpWndCtrl->rect;
 	if( PtInRect( crect, point ) )
 	{
 		int nWidth = lpWndCtrl->rect.right - lpWndCtrl->rect.left;
-		
+
 		if( point.x > lpWndCtrl->rect.left+GetStepPos( nStep, nWidth, nDivision ).x )
 			nStep += 1;//nWidth / 10;
 		else
@@ -1749,34 +1749,34 @@ int CWndOptVideo::GetSliderStep(DWORD dwWndId, int &nStep, CPoint point, int nDi
 
 void CWndOptVideo::GetRangeSlider(DWORD dwWndId, int &nStep, CPoint point, int nDivision)
 {
-	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );	
+	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );
 	int nWidth = lpWndCtrl->rect.right - lpWndCtrl->rect.left;
-	
+
 	if( point.x > lpWndCtrl->rect.left+GetStepPos( nStep, nWidth, nDivision ).x )
 		nStep += 1;//nWidth / 10;
 	if( point.x < lpWndCtrl->rect.left+GetStepPos( nStep, nWidth, nDivision ).x )
 		nStep -= 1;//nWidth / 10;
-	
+
 	if( nStep < 0 )
 		nStep = 0;
-	
+
 	if( nStep > nDivision )
 		nStep = nDivision;
 }
 
 void CWndOptVideo::GetRangeSlider(DWORD dwWndId, int &nStep, CPoint point)
 {
-	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );	
+	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );
 	int nWidth = lpWndCtrl->rect.right - lpWndCtrl->rect.left;
-	
+
 	if( point.x > lpWndCtrl->rect.left+GetStepPos( nStep, nWidth, MAX_SLIDER ).x )
 		nStep += 1;//nWidth / 10;
 	if( point.x < lpWndCtrl->rect.left+GetStepPos( nStep, nWidth, MAX_SLIDER ).x )
 		nStep -= 1;//nWidth / 10;
-	
+
 	if( nStep < 0 )
 		nStep = 0;
-	
+
 	if( nStep > MAX_SLIDER )
 		nStep = MAX_SLIDER;
 }

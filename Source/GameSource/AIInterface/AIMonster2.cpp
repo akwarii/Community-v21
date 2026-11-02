@@ -64,7 +64,7 @@ READ_TYPE ReadAILine( FILE* fp, char szTokens[3][64] )
 
 	if( szTokens[0][0] == '/' && szTokens[0][1] == '/' )
 		return READ_COMMENT;
-	
+
 	return (READ_TYPE)n;
 }
 
@@ -82,7 +82,7 @@ BOOL ReadAIScriptHelper( FILE* fp )
 		const READ_TYPE type = ReadAILine( fp, szTokens );
 		switch( type )
 		{
-		case READ_TYPE_FILE_EOF: 
+		case READ_TYPE_FILE_EOF:
 			return TRUE;
 		case READ_TYPE_FILE_ERROR:
 			return FALSE;
@@ -107,7 +107,7 @@ BOOL ReadAIScriptHelper( FILE* fp )
 			{
 				const int nState = GetAIConst( szTokens[0] );
 				pState = new CFSMstate( nState );
-				
+
 				int nPolling = atoi( szTokens[1] );
 				pState->SetPolling( nPolling );
 				CFSM* pFSM = GetFSM( nAI ); // nAI = FSM_TYPE_0
@@ -122,12 +122,12 @@ BOOL ReadAIScriptHelper( FILE* fp )
 			if( nBlock == 2 )
 			{
 				// AIMSG_TIMEOUT 1000 AI2_SEARCH
-				pState->AddTransition( GetAIConst( szTokens[0] ), 
-					                   GetAIConst( szTokens[2] ), 
+				pState->AddTransition( GetAIConst( szTokens[0] ),
+					                   GetAIConst( szTokens[2] ),
 									   atoi( szTokens[1] ) );
 			}
 			break;
-		}		
+		}
 	}
 
 }
@@ -153,7 +153,7 @@ void InitAIConst()
 	g_stringTable["AIMSG_DAMAGE"] = 8;
 	g_stringTable["AIMSG_DIE"] = 9;
 	g_stringTable["AIMSG_COLLISION"] = 10;
-	g_stringTable["AIMSG_ARRIVAL"] = 11; 
+	g_stringTable["AIMSG_ARRIVAL"] = 11;
 	g_stringTable["AIMSG_NOMOVE"] = 12;
 	g_stringTable["AIMSG_BEGINMOVE"] = 13;
 	g_stringTable["AIMSG_ATTACK_MELEE"] = 14;
@@ -181,7 +181,7 @@ BOOL ReadAIScript()
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
 		return FALSE;
 	}
-	
+
 	BOOL bResult = ReadAIScriptHelper( fp );
 	if( bResult == FALSE )
 	{
@@ -243,10 +243,10 @@ void CAIMonster2::InitAI()
 	MoverProp* pProperty = pMover->GetProp();
 	FLASSERT( pProperty );
 	if( pProperty->dwAI >= AII_VER2_TYPE0 )
-		m_dwFsmType = pProperty->dwAI - AII_VER2_TYPE0;		
-	
+		m_dwFsmType = pProperty->dwAI - AII_VER2_TYPE0;
+
 	m_vPosBegin    = pMover->GetPos();
-	m_fAttackRange = pMover->GetRadiusXZ();		
+	m_fAttackRange = pMover->GetRadiusXZ();
 }
 
 BOOL CAIMonster2::IsIdleMode()
@@ -324,9 +324,9 @@ void CAIMonster2::OnBeginState( int /*nInput*/, DWORD /*dwParam1*/, DWORD /*dwPa
 	case AI2_IDLE:
 
 		m_dwReattack = GetTickCount() + 2000;
-		m_idTarget = NULL_ID;			
+		m_idTarget = NULL_ID;
 		m_vTarget.x = m_vTarget.y = m_vTarget.z = 0.0f;
-		pMover->SetStop(); 
+		pMover->SetStop();
 		MoveToDst( pMover->GetPos() );
 		break;
 
@@ -395,7 +395,7 @@ void CAIMonster2::SendAIMsg( DWORD dwMessage, DWORD dwParam1, DWORD dwParam2 )
 
 	BOOL bResult = GetFSM( m_dwFsmType )->GetTransition( m_nState, nInput, nOutput );
 	if( bResult == FALSE )		// Did no transition occur?
-		return;					
+		return;
 
 	ProcessAIMsg( nInput, nOutput, dwParam1, dwParam2 );
 }
@@ -418,20 +418,20 @@ BOOL CAIMonster2::SelectTarget()
 
 	FLOAT fRadius = pMover->GetRadiusXZ();		// Radius of this
 	FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
-	
+
 	CMover *pLastAttacker = prj.GetMover( m_idLastAttacker );
 	if( IsValidObj( pLastAttacker ) && pLastAttacker->IsDie() )
 	{
 		m_idLastAttacker = NULL_ID;
 		pLastAttacker = NULL;
 	}
-	
+
 	if( pLastAttacker == NULL )			// If the LastAttacker is gone, allow re-acquiring a target.
 	{
 		m_idLastAttacker = NULL_ID;
-	} 
+	}
 	else
-	{		
+	{
 		D3DXVECTOR3 vDist = pLastAttacker->GetPos() - pMover->GetPos();
 		FLOAT fDistSq = D3DXVec3LengthSq( &vDist );		// Distance to the destination.
 		if( fDistSq >= fRadiusSq * 10.0f )				// If the last attacker is more than 10 times my radius away
@@ -448,34 +448,34 @@ BOOL CAIMonster2::SelectTarget()
 	if( m_idLastAttacker == NULL_ID )		// No one has hit me yet.
 	{
 		CMover* pTarget = NULL;
-		pTarget = ScanTarget( pMover, nAttackFirstRange, JOB_ALL );		
+		pTarget = ScanTarget( pMover, nAttackFirstRange, JOB_ALL );
 		if( pTarget )
 		{
 			if( pMover->IsFlyingNPC() == pTarget->m_pActMover->IsFly() )	// OK if the layer is the same
 				m_idTarget = pTarget->GetId();
 			else
-				return FALSE;		
-		} 
+				return FALSE;
+		}
 		else
 			return FALSE;
-	} 
+	}
 	else
 	{
 		// There is someone who hit me.
 		DWORD dwNum = xRandom( 100 );		// Random number from 0 to 99.
 		DWORD dwAggroRate = 50;
-		
+
 		if( IsValidObj( pLastAttacker ) )
 		{
 			if( pLastAttacker->GetJob() == JOB_MERCENARY )		// If the one who last hit me is tough, give a bit more aggro.
 				dwAggroRate = 70;
 		}
 
-		if( dwNum < dwAggroRate )		
+		if( dwNum < dwAggroRate )
 		{
 			// Attack the one who last hit me with dwAggroRate% probability.
 			m_idTarget = m_idLastAttacker;		// Designate the one who attacked me as the target.
-		} 
+		}
 		else if( dwNum < 75 )
 		{
 			// Catch the strongest one within a 50 meter radius.
@@ -483,14 +483,14 @@ BOOL CAIMonster2::SelectTarget()
 			if( pTarget )
 			{
 				// Attack only if this is a flying monster || the target is not flying.
-				if( pMover->IsFlyingNPC() == pTarget->m_pActMover->IsFly() )	
+				if( pMover->IsFlyingNPC() == pTarget->m_pActMover->IsFly() )
 					m_idTarget = pTarget->GetId();
 				else
 					m_idTarget = m_idLastAttacker;		// If the target is inconvenient to attack, attack the one who last hit me.
-			} 
+			}
 			else
 				m_idTarget = m_idLastAttacker;		// If the target is inconvenient to attack, attack the one who last hit me.
-		} 
+		}
 		else if( dwNum < 100 )
 		{
 			// Kill the assist who is overhealing.
@@ -498,11 +498,11 @@ BOOL CAIMonster2::SelectTarget()
 			if( pTarget )
 			{
 				// Attack only if this is a flying monster || the target is not flying.
-				if( pMover->IsFlyingNPC() == pTarget->m_pActMover->IsFly() )	
+				if( pMover->IsFlyingNPC() == pTarget->m_pActMover->IsFly() )
 					m_idTarget = pTarget->GetId();
 				else
 					m_idTarget = m_idLastAttacker;		// If the target is inconvenient to attack, attack the one who last hit me.
-			} 
+			}
 			else
 				m_idTarget = m_idLastAttacker;		// If the target is inconvenient to attack, attack the one who last hit me.
 		}
@@ -518,7 +518,7 @@ BOOL CAIMonster2::Search()
 
 	FLOAT fRadius = pMover->GetRadiusXZ();		// Radius of this
 	FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
-	
+
 	if( m_idTarget == NULL_ID &&										// The attack target has not been decided and
 		(m_vTarget.x == 0 && m_vTarget.y == 0 && m_vTarget.z == 0) )	// the attack position has not been decided either.
 	{
@@ -541,11 +541,11 @@ BOOL CAIMonster2::Search()
 			m_idTarget = NULL_ID;
 			return FALSE;						// If something is wrong with the target, just return.
 		}
-	} 
+	}
 	else if( m_vTarget.x && m_vTarget.y && m_vTarget.z )		// When set to attack coordinates.
 	{
 		vTarget = m_vTarget;
-	} 
+	}
 	else
 	{
 		return FALSE;						// If something is wrong with the target, just return.
@@ -558,7 +558,7 @@ BOOL CAIMonster2::Search()
 	if( fDistSq < fRadiusSq * 4.0f )			// If melee.
 	{
 		DWORD dwNum = xRandom( 100 );			// Random number from 0 to 99.
-		
+
 		if( dwNum < 85 )
 		{
 			if( xRandom( 2 ) )
@@ -572,22 +572,22 @@ BOOL CAIMonster2::Search()
 		{
 			m_nAttackType = CAT_QUAKEDOUBLE;	// Strike down with both hands - stun
 		}
-	} 
+	}
 	else if( fDistSq < fRadiusSq * 6.0f )		// Fire at x times the radius or less.
-	{								
+	{
 		DWORD dwNum = xRandom( 100 );			// Random number from 0 to 99.
 		// If farther than 3 times the radius, ranged.
 		if( dwNum < 60 )
-		{						
+		{
 			m_nAttackType = CAT_QUAKE_ONE;		// Drop rocks from the sky
 			m_fAttackRange = 15.0f;				// Approach to xx meters.  ??
 		}
 		else
 		{
 			m_idTarget = NULL_ID;
-			return FALSE;						
+			return FALSE;
 		}
-	} 
+	}
 	else
 	{
 		m_nAttackType = CAT_NORMAL;		// Stomp with front foot.
@@ -628,7 +628,7 @@ BOOL CAIMonster2::BeginAttack()
 	int nResult = pMover->DoAttackMelee( m_idTarget, dwMsg, dwItemID );
 	if( nResult )
 	{
-		CMover *pTarget = prj.GetMover( m_idTarget );			
+		CMover *pTarget = prj.GetMover( m_idTarget );
 		// Event message
 		// Boss monster speaks to the user.
 		switch( m_nAttackType )
@@ -652,10 +652,10 @@ BOOL CAIMonster2::BeginAttack()
 				}
 			}
 			break;
-		}					
+		}
 
 		return TRUE;
-	} 
+	}
 
 	return FALSE;
 }
@@ -665,15 +665,15 @@ BOOL CAIMonster2::IsInValidTarget()
 {
 	if( m_idTarget == NULL_ID )
 		return TRUE;
-	
+
 	CMover* pTarget = prj.GetMover( m_idTarget );
 	if( IsValidObj( pTarget ) == FALSE )
 		return TRUE;
 
 	if( pTarget->IsDie() )
 		return TRUE;
-	
-	if( GetMover()->IsFlyingNPC() != pTarget->m_pActMover->IsFly() )	
+
+	if( GetMover()->IsFlyingNPC() != pTarget->m_pActMover->IsFly() )
 		return TRUE;
 
 	return FALSE;
@@ -681,6 +681,6 @@ BOOL CAIMonster2::IsInValidTarget()
 
 /*
 			int nError = pMover->SendActMsg( OBJMSG_ATK1, pTarget->GetId(), 0, 0 );
-			if( nError > 0 ) 
+			if( nError > 0 )
 				g_xWSUserManager->AddMeleeAttack( pMover, OBJMSG_ATK1, pTarget->GetId(), 0, MAKELONG( 0, (WORD)nError ) );
 */

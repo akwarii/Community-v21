@@ -31,7 +31,7 @@ void CWndRegVend::SetItem( int iIndex, FLItemBase* pItemBase )
 	FLSPrintf( str, _countof( str ), "%d", ( (FLItemElem*)pItemBase )->m_nItemNum );
 	pStatic->SetTitle( str );
 	m_dwFocus = 0;
-	
+
 	PT_ITEM_SPEC pItemProp	= pItemBase->GetProp();
 	if( pItemProp )
 	{
@@ -44,12 +44,12 @@ void CWndRegVend::SetItem( int iIndex, FLItemBase* pItemBase )
 		if(( (FLItemElem*)pItemBase )->m_nItemNum <= 1 )
 			m_dwFocus = 1;
 	}
-		
+
 	m_iIndex	= iIndex;
 	m_pItemBase		= pItemBase;
 }
 
-void CWndRegVend::OnDraw( C2DRender* p2DRender ) 
+void CWndRegVend::OnDraw( C2DRender* p2DRender )
 {
 	if( m_dwFocus != -1 )
 	{
@@ -60,7 +60,7 @@ void CWndRegVend::OnDraw( C2DRender* p2DRender )
 void CWndRegVend::OnInitialUpdate()
 {
 	CWndNeuz::OnInitialUpdate();
-	
+
 	CWndStatic* pStatic = (CWndStatic*)GetDlgItem(WIDC_SELLNUM);
 	CRect rect = pStatic->GetWindowRect(TRUE);
 	m_pt[0] = pStatic->GetWindowRect(TRUE).TopLeft();
@@ -74,7 +74,7 @@ void CWndRegVend::OnInitialUpdate()
 	m_pt[1].y -= 4;
 	m_pt[1].x -= 4;
 	pStatic->AddWndStyle(WSS_MONEY);
-	
+
 	m_bIsFirst      = TRUE;
 	m_Calc.m_nValue = 0;
 	m_Calc.m_ch     = 0;
@@ -87,10 +87,10 @@ void CWndRegVend::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndRegVend::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
-{ 
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_VENDOREX_SELL, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -110,7 +110,7 @@ void CWndRegVend::OnLButtonUp( UINT nFlags, CPoint point )
 		CPoint point2 = GetMousePoint();
 		LPWNDCTRL lpWndCtrl = GetWndCtrl( WIDC_SELLNUM );
 		CRect rectCtrl = lpWndCtrl->rect;
-		
+
 		if( rectCtrl.PtInRect( point2 ) )
 		{
 			m_dwFocus = 0;
@@ -136,7 +136,7 @@ BOOL CWndRegVend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	CString str;
 
 	SetFocus();
-	
+
 	CWndStatic* pWndStatic;
 	pWndStatic = (m_dwFocus == 0) ? (CWndStatic*)GetDlgItem( WIDC_SELLNUM ): (CWndStatic*)GetDlgItem( WIDC_SELLPRI );
 
@@ -247,17 +247,17 @@ BOOL CWndRegVend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				int nValue = 0;
 //sun: 8, // __S8_VENDOR_REVISION
 				nValue = ( m_dwFocus == 0 ) ? ( (FLItemElem*)m_pItemBase )->m_nItemNum: 2100000000;
-				
+
 				CString str;
 				str.Format( "%d", nValue );
-				
+
 				pWndStatic->SetTitle(str);
-				
+
 			}
 			break;
 		}
 	}
-	
+
 	if( nID == WIDC_OK || message ==  EN_RETURN )
 	{
 		pWndStatic	= (CWndStatic*)GetDlgItem( WIDC_SELLNUM );
@@ -279,12 +279,12 @@ BOOL CWndRegVend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		nCost = static_cast<int>( n64Cost );
 
 		if( nCost < 1 )	return TRUE;	// An abnormal value was entered.
-		
+
 		PT_ITEM_SPEC pItemProp	= m_pItemBase->GetProp();
 
-		
+
 //sun: 8, // __S8_VENDOR_REVISION
-		
+
 		int nGold = g_pPlayer->GetGold();
 		for( int iv = 0 ; iv < MAX_VENDITEM ; ++iv )
 		{
@@ -293,7 +293,7 @@ BOOL CWndRegVend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				continue;
 
 			nGold += ((FLItemElem*)pItemBase)->m_nCost * pItemBase->GetExtra();
-		}					
+		}
 		int nOldGold = nGold;
 
 		INT64 n64Sum(0);
@@ -317,7 +317,7 @@ BOOL CWndRegVend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		Destroy( FALSE );
 	}
-	
+
 
 	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
@@ -346,7 +346,7 @@ int CWndRegVend::ProcessCalc(CALC_DATA calc, int num)
 		i = m_Calc.m_nValue - num;
 		return i;
 	}
-	
+
 	return 0;
 }
 
@@ -358,13 +358,13 @@ void CWndRegVend::OnChar(UINT nChar)
 	BOOL    bKeychar = FALSE;
 	CWndStatic* pWndStatic;
 	pWndStatic = (m_dwFocus == 0) ? (CWndStatic*)GetDlgItem( WIDC_SELLNUM ): (CWndStatic*)GetDlgItem( WIDC_SELLPRI );
-	
+
 	str = pWndStatic->GetTitle();
 	nLen = str.GetLength();
 	char buffer[20] = { 0 };
 
 	SetFocus();
-	
+
 	switch( nChar )
 	{
 		case 27:
@@ -382,7 +382,7 @@ void CWndRegVend::OnChar(UINT nChar)
 				str = buffer;
 				pWndStatic->SetTitle(str);
 				m_Calc.m_nValue = 0;
-			}				
+			}
 			m_bIsFirst = FALSE;
 			m_Calc.m_nValue = atoi(str);
 			m_Calc.m_ch     = nChar;
@@ -395,7 +395,7 @@ void CWndRegVend::OnChar(UINT nChar)
 				str = buffer;
 				pWndStatic->SetTitle(str);
 				m_Calc.m_nValue = 0;
-			}				
+			}
 			m_bIsFirst = FALSE;
 			m_Calc.m_nValue = atoi(str);
 			m_Calc.m_ch     = nChar;
@@ -408,7 +408,7 @@ void CWndRegVend::OnChar(UINT nChar)
 				str = buffer;
 				pWndStatic->SetTitle(str);
 				m_Calc.m_nValue = 0;
-			}				
+			}
 			m_bIsFirst = FALSE;
 			m_Calc.m_nValue = atoi(str);
 			m_Calc.m_ch     = nChar;
@@ -446,7 +446,7 @@ void CWndRegVend::OnChar(UINT nChar)
 		case '9':
 			bKeychar = TRUE;
 			break;
-	}	
+	}
 
 	if( bKeychar )
 	{
@@ -455,8 +455,8 @@ void CWndRegVend::OnChar(UINT nChar)
 			str = "0";
 			m_bIsFirst = TRUE;
 		}
-		
-		if(str != "0") 
+
+		if(str != "0")
 		{
 			if(strlen(str) <= 9)
 				str.Format("%s%c", str.GetString(), nChar);
@@ -466,6 +466,5 @@ void CWndRegVend::OnChar(UINT nChar)
 
 		pWndStatic->SetTitle(str);
 	}
-	
-}
 
+}

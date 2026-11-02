@@ -47,8 +47,8 @@ u_int __stdcall GPotatoAuthWorker( LPVOID pParam )
 										(LPOVERLAPPED*)&pov,
 										INFINITE );
 
-		if( fOk == FALSE ) 
-		{	
+		if( fOk == FALSE )
+		{
 			FLASSERT( 0 );				// fatal error
 			continue;
 		}
@@ -197,7 +197,7 @@ void	GetGPAuthResult( const char* szUrl, int nMode, int nGameMode, const char* s
 		}
 		if( !( pFile->SendRequest( strHeaders, (LPVOID)pszSendMsg, lstrlen( pszSendMsg ) ) ) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "SendRequest Failed! -> Msg : %s" ), pszSendMsg ); 	
+			FLERROR_LOG( PROGRAM_NAME, _T( "SendRequest Failed! -> Msg : %s" ), pszSendMsg );
 			goto DONE;
 		}
 	}
@@ -343,4 +343,3 @@ DONE:
 
 	return;
 }
-

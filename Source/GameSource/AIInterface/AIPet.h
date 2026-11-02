@@ -12,7 +12,7 @@ private:
 	BOOL	m_bLootMove;				// On the way to loot.
 	DWORD	m_idLootItem;				// Item to loot.
 	int		m_nState;					// Current state.
-	
+
 	void MoveToDst(	OBJID idTarget );
 	void MoveToDst(	D3DXVECTOR3 vDst );
 
@@ -21,7 +21,7 @@ private:
 
 	void Init( void );
 	void Destroy( void );
-	
+
 public:
 	CAIPet();
 	CAIPet( CObj* pObj );
@@ -61,9 +61,8 @@ private:
 
 public:
 	MEMPOOLER_DECLARE( CAIPet );
-	
+
 	DECLARE_AISTATE( CAIPet )
 };
 
 #endif
-

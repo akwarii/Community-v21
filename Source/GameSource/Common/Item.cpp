@@ -74,7 +74,7 @@ void CItem::Process()
 		if( vPos.y > m_fGroundY )		// Is it floating in the air?
 		{
 			m_vDelta.y -= 0.0075f;		// Add the gravity vector to the movement vector.
-		} 
+		}
 		else
 		{
 			vPos.y = m_fGroundY;		// If touching the ground, match it to the ground coordinate.
@@ -86,7 +86,7 @@ void CItem::Process()
 		if( m_vDelta.x == 0 && m_vDelta.y == 0 && m_vDelta.z == 0 )
 		{
 			// The current coordinates do not need to change.
-		} 
+		}
 		else
 		{
 			m_vDelta.x = m_vDelta.z = 0;		// Do not put a value here.
@@ -112,7 +112,7 @@ void CItem::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	if( pItemProp && pItemProp->nReflect > 0 )
 	{
 		// Caution!!! : This assumes m_pModel is a CModelObject. Do not use it this way otherwise.
-		((CModelObject*)m_pModel)->SetEffect( 0, XE_REFLECT );	
+		((CModelObject*)m_pModel)->SetEffect( 0, XE_REFLECT );
 	}
 
 	CObj::Render( pd3dDevice );

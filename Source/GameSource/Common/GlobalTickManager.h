@@ -13,7 +13,7 @@ public:
 	virtual ~GlobalTickManager( );
 
 	static GlobalTickManager* GetThisPtr();
-	
+
 	void Update( );
 	DWORD GetDelta( ) { return _dwDelta; }
 	void GetHMSbySec( int sec, OUT int& h, OUT int& m, OUT int& s );
@@ -48,7 +48,7 @@ public:
 	EAPlayers( ) { }
 	virtual ~EAPlayers( ) { }
 
-    static EAPlayers* GetThisPtr( );
+	static EAPlayers* GetThisPtr( );
 
 	int GetTeam( const std::string& strName );
 	BOOL IsRedTeam( const std::string& strName );

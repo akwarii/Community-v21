@@ -32,7 +32,7 @@ void MakeMoneyStyle( OUT CString& str )
 			rst.Insert( 0, ',' );
 			nComma = 1;
 		}
-	
+
 		rst.Insert( 0, c );
 	}
 
@@ -51,20 +51,20 @@ CWndWidget::~CWndWidget( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndWidget::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndWidget::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndWidget::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndWidget::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
-		
+
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndWidget::Process( void )
 {
@@ -78,15 +78,15 @@ void CWndWidget::OnDestroyChildWnd( CWndBase* pWndChild )
 
 BOOL CWndWidget::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndWidget::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+BOOL CWndWidget::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndWidget::OnDraw( C2DRender* p2DRender ) 
+void CWndWidget::OnDraw( C2DRender* p2DRender )
 {
 }
 
@@ -104,15 +104,15 @@ CWndInputNumCommon::~CWndInputNumCommon( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndInputNumCommon::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndInputNumCommon::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_INPUTNUM_NORMAL, WBS_MODAL | WBS_KEY, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndInputNumCommon::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndInputNumCommon::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	CWndEdit* pEdit = (CWndEdit*) GetDlgItem( WIDC_EDIT1 );
@@ -120,18 +120,18 @@ void CWndInputNumCommon::OnInitialUpdate()
 
 	pEdit->AddWndStyle(EBS_NUMBER);		//Accepts numeric input only.
 	pEdit->SetFocus();
-		
+
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndInputNumCommon::Process( void )
 {
 	return TRUE;
 }
 
-BOOL CWndInputNumCommon::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndInputNumCommon::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	//Pressing ENTER performs the same function as OK
 	if( WIDC_EDIT1 == nID )
 	{
@@ -139,7 +139,7 @@ BOOL CWndInputNumCommon::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 			OnOK( );
 	}
 	else if( WIDC_BUTTON1 == nID )		//OK
-	{	
+	{
 		OnOK( );
 	}
 	else if( WIDC_BUTTON2 == nID )		//Cancel
@@ -147,11 +147,11 @@ BOOL CWndInputNumCommon::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 		m_pParentWnd->OnCommand( APP_INPUTNUM_NORMAL, MB_CANCEL, this );
 		Destroy();
 	}
-	
-return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
 
-void CWndInputNumCommon::OnDraw( C2DRender* p2DRender ) 
+return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
+
+void CWndInputNumCommon::OnDraw( C2DRender* p2DRender )
 {
 }
 
@@ -196,21 +196,21 @@ CWndDoanationItem::~CWndDoanationItem( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndDoanationItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndDoanationItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DONATION_ITEM, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndDoanationItem::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndDoanationItem::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndDoanationItem::Process( void )
 {
@@ -223,7 +223,7 @@ BOOL CWndDoanationItem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndDoanationItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndDoanationItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	//For close, donate, cancel, only notify; the parent handles deletion
 	switch( nID )
@@ -252,10 +252,10 @@ BOOL CWndDoanationItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndDoanationItem::OnDraw( C2DRender* p2DRender ) 
+void CWndDoanationItem::OnDraw( C2DRender* p2DRender )
 {
 	if( m_pTexture )
 	{
@@ -278,7 +278,7 @@ void CWndDoanationItem::OnDraw( C2DRender* p2DRender )
 //BOOL CWndDoanationItem::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 //
 //	//After updating the info, respond appropriately to the input device's behavior.
-//	
+//
 //
 
 void CWndDoanationItem::SetData( const DWORD dwItemIndex, const int nCount )
@@ -304,21 +304,21 @@ CWndDoanationPenya::~CWndDoanationPenya( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndDoanationPenya::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndDoanationPenya::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DONATION_MONEY, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndDoanationPenya::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndDoanationPenya::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndDoanationPenya::Process( void )
 {
@@ -330,7 +330,7 @@ BOOL CWndDoanationPenya::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBas
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndDoanationPenya::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndDoanationPenya::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	//For close, donate, cancel, only notify; the parent handles deletion
 	switch( nID )
@@ -348,7 +348,7 @@ BOOL CWndDoanationPenya::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 					g_DPlay.SendCooperativeContributions_Contribute( ((CMover*)pTarget)->GetId() );
 			}
 		}
-		
+
 		m_pParentWnd->OnCommand( APP_DONATION_MONEY, MB_OK, this );
 		break;
 
@@ -360,10 +360,10 @@ BOOL CWndDoanationPenya::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndDoanationPenya::OnDraw( C2DRender* p2DRender ) 
+void CWndDoanationPenya::OnDraw( C2DRender* p2DRender )
 {
 	CWndStatic* pWndCount = (CWndStatic*)GetDlgItem( WIDC_ET_MONEY );
 	CString str;
@@ -400,15 +400,15 @@ CWndDonation::~CWndDonation( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndDonation::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndDonation::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DONATION, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndDonation::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndDonation::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	m_pTexGuage = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T("WndBar02.tga") ), WNDCOLOR_DEFAULT_KEY );
@@ -437,7 +437,7 @@ void CWndDonation::OnInitialUpdate()
 
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 void CWndDonation::SetEnableButtonOK( BOOL bEnable )
 {
@@ -487,8 +487,8 @@ BOOL CWndDonation::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndDonation::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndDonation::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_BUTTON1:
@@ -508,8 +508,8 @@ BOOL CWndDonation::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	default: break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndDonation::OnMouseWndSurface( CPoint point )
 {
@@ -531,7 +531,7 @@ void CWndDonation::OnMouseWndSurface( CPoint point )
 		default : FLASSERT( 0 );
 		break;
 	}
-	
+
 }
 
 BOOL CWndDonation::PutTooltip_RewardItems( DWORD index, DWORD ui_index, const CPoint& point )
@@ -552,7 +552,7 @@ BOOL CWndDonation::PutTooltip_RewardItems( DWORD index, DWORD ui_index, const CP
 		ClientToScreen( &newRect );
 
 		g_WndMng.PutToolTip_Item( (FLItemBase*)&kItemElem, point2, &newRect );
-		
+
 		return TRUE;
 	}
 
@@ -579,20 +579,20 @@ void CWndDonation::SetData_MainInfo( DWORD subject, __time64_t tRemainSec, DWORD
 {
 	//Goal
 	CWndStatic* pStatic1 = (CWndStatic*)GetDlgItem( WIDC_STATIC16 );
-	if( pStatic1 ) 
+	if( pStatic1 )
 	{
 		pStatic1->SetTitle( prj.GetText( subject ) );
 	}
 
 	//Condition
 	CWndStatic* pStatic2 = (CWndStatic*)GetDlgItem( WIDC_STATIC15 );
-	if( pStatic2 ) 
+	if( pStatic2 )
 	{
 		pStatic2->SetTitle( prj.GetText( condition ) );
 	}
 
 	m_n64RemainSec = tRemainSec;
-	
+
 }
 
 void CWndDonation::SetData_Item( DWORD itemID, size_t unit, DWORD max,  DWORD curr )
@@ -642,13 +642,13 @@ void CWndDonation::SetData_Reward( std::vector< DWORD >& items, std::vector< DWO
 	pWndSlot->SetVisible( FALSE );
 
 
-	//case 4 : 
-	//case 3 : 
-	//case 2 : 
-	//case 1 : 
+	//case 4 :
+	//case 3 :
+	//case 2 :
+	//case 1 :
 
 	//default :
-		
+
 	CWndStatic* pStatic = NULL;
 	size_t size_strings = strings.size();
 	if( size_strings > 0 )
@@ -657,7 +657,7 @@ void CWndDonation::SetData_Reward( std::vector< DWORD >& items, std::vector< DWO
 		if( pStatic )
 			pStatic->SetTitle( prj.GetText( strings[0] ) );
 	}
-	
+
 	if( size_strings > 1 )
 	{
 		pStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC18 );
@@ -696,7 +696,7 @@ void CWndDonation::RenderRewardItems( C2DRender* p2DRender, DWORD index, DWORD w
 	}
 }
 
-void CWndDonation::OnDraw( C2DRender* p2DRender ) 
+void CWndDonation::OnDraw( C2DRender* p2DRender )
 {
 	CWndStatic* pWndGauage = (CWndStatic*)GetDlgItem( WIDC_STATIC4 );
 	if( pWndGauage )
@@ -704,7 +704,7 @@ void CWndDonation::OnDraw( C2DRender* p2DRender )
 		FLASSERT( m_nMaxGauage > 0 );
 
 		m_nCurrGauage = (int)(m_fRate * (float)m_nMaxGauage);
-		
+
 		CRect rect = pWndGauage->GetWndRect();
 		rect.right = rect.left + m_nCurrGauage;
 
@@ -739,7 +739,7 @@ void CWndDonation::OnDraw( C2DRender* p2DRender )
 
 	//Remaining time
 	CWndStatic* pStaticTime = (CWndStatic*)GetDlgItem( WIDC_ST_TIME );
-	if( pStaticTime ) 
+	if( pStaticTime )
 	{
 		__time64_t tRemainSec = m_n64RemainSec;
 		int nDay = (int)( tRemainSec / (60 * 60 * 24) );
@@ -758,26 +758,26 @@ void CWndDonation::OnDraw( C2DRender* p2DRender )
 		str.Format( prj.GetText( TID_TOOLTIP_DATE ), nDay, nHour, nMin, nSec );	// Duration :
 		pStaticTime->SetTitle( str );
 	}
-} 
+}
 
 HRESULT CWndDonation::RestoreDeviceObjects()
 {
 	CWndBase::RestoreDeviceObjects();
 	if( m_pVertexBufferGauge == NULL )
-		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6, 
-												 D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 
-												 D3DFVF_TEXTUREVERTEX2, 
-												 D3DPOOL_DEFAULT, 
-												 &m_pVertexBufferGauge, 
+		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6,
+												 D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC,
+												 D3DFVF_TEXTUREVERTEX2,
+												 D3DPOOL_DEFAULT,
+												 &m_pVertexBufferGauge,
 												 NULL);
 	FLASSERT(m_pVertexBufferGauge != NULL);
-	
+
 	return S_OK;
 }
 HRESULT CWndDonation::InvalidateDeviceObjects()
 {
 	CWndBase::InvalidateDeviceObjects();
-    SAFE_RELEASE( m_pVertexBufferGauge );
+	SAFE_RELEASE( m_pVertexBufferGauge );
 	return S_OK;
 }
 HRESULT CWndDonation::DeleteDeviceObjects()
@@ -799,21 +799,21 @@ CWndDonationRanking::~CWndDonationRanking( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndDonationRanking::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndDonationRanking::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_DONATIONRANK, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndDonationRanking::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndDonationRanking::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndDonationRanking::Process( void )
 {
@@ -825,7 +825,7 @@ BOOL CWndDonationRanking::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBa
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndDonationRanking::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndDonationRanking::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch( nID )
 	{
@@ -837,10 +837,10 @@ BOOL CWndDonationRanking::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndDonationRanking::OnDraw( C2DRender* p2DRender ) 
+void CWndDonationRanking::OnDraw( C2DRender* p2DRender )
 {
 }
 
@@ -852,7 +852,7 @@ void CWndDonationRanking::SetData( int arrCount, TCHAR szData[][MAX_NAME] )
 		FLERROR_LOG( PROGRAM_NAME, _T( "arrCount %d" ), arrCount );
 		return;
 	}
-	
+
 	CWndStatic* pStatic = NULL;
 	pStatic = (CWndStatic*)GetDlgItem(WIDC_STATIC5);
 	if( pStatic )
@@ -881,23 +881,23 @@ CWndColosseumJoin::~CWndColosseumJoin( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndColosseumJoin::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndColosseumJoin::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWCOLOENTER, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndColosseumJoin::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndColosseumJoin::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
-	
+
 	// Moves the window to the center.
 	MoveParentCenter();
 
 	SetEnableButton( WIDC_BUTTON3, FALSE );
 	SetEnableButton( WIDC_BUTTON4, FALSE );
-} 
+}
 
 BOOL CWndColosseumJoin::Process( void )
 {
@@ -909,7 +909,7 @@ BOOL CWndColosseumJoin::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndColosseumJoin::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndColosseumJoin::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch( nID )
 	{
@@ -924,7 +924,7 @@ BOOL CWndColosseumJoin::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 		SetEnableButton( WIDC_BUTTON3, TRUE );
 		SetEnableButton( WIDC_BUTTON4, TRUE );
 		break;
-		
+
 	case WIDC_BUTTON3:	//Normal application
 		SendPacket( 0 );
 		break;
@@ -938,8 +938,8 @@ BOOL CWndColosseumJoin::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 	default: break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndColosseumJoin::SendPacket( const int nKind )
 {
@@ -959,22 +959,22 @@ void CWndColosseumJoin::SendPacket( const int nKind )
 		kData.dwDungeonLevel = 1;
 	else
 		return;
-	
+
 	//Normal, guild
-	if( 0 == nKind ) 
+	if( 0 == nKind )
 		kData.bGuild = FALSE;
 	else if( 1 == nKind )
 		kData.bGuild = TRUE;
-	else 
+	else
 		return;
-	
+
 	g_DPlay.SendColosseumEnter( &kData );
 	SetEnableButtonAll( FALSE );
 }
 
 void CWndColosseumJoin::SetEnableButton( const DWORD id, const BOOL bEnable )
 {
-	CWndButton* pWndBtnOK = (CWndButton*)GetDlgItem( id );		
+	CWndButton* pWndBtnOK = (CWndButton*)GetDlgItem( id );
 	if( pWndBtnOK )
 		pWndBtnOK->EnableWindow( bEnable );
 }
@@ -982,13 +982,13 @@ void CWndColosseumJoin::SetEnableButton( const DWORD id, const BOOL bEnable )
 void CWndColosseumJoin::SetEnableButtonAll( const BOOL bEnable )
 {
 	CWndButton* pWndBtn = NULL;
-	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON1);		
+	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 	pWndBtn->EnableWindow( bEnable );
-	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON2);		
+	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON2);
 	pWndBtn->EnableWindow( bEnable );
-	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON3);		
+	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON3);
 	pWndBtn->EnableWindow( bEnable );
-	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON4);		
+	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON4);
 	pWndBtn->EnableWindow( bEnable );
 }
 
@@ -997,24 +997,24 @@ void CWndColosseumJoin::ResetButtonAll( )
 	m_nSelectedID = 0;
 
 	CWndButton* pWndBtn = NULL;
-	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON1);		
+	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 	pWndBtn->EnableWindow( TRUE );
 	pWndBtn->SetCheck( 0 );
-	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON2);		
+	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON2);
 	pWndBtn->EnableWindow( TRUE );
 	pWndBtn->SetCheck( 0 );
-	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON3);		
+	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON3);
 	pWndBtn->EnableWindow( FALSE );
 	pWndBtn->SetCheck( 0 );
-	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON4);		
+	pWndBtn = (CWndButton*)GetDlgItem(WIDC_BUTTON4);
 	pWndBtn->EnableWindow( FALSE );
 	pWndBtn->SetCheck( 0 );
 }
 
-void CWndColosseumJoin::OnDraw( C2DRender* p2DRender ) 
+void CWndColosseumJoin::OnDraw( C2DRender* p2DRender )
 {
 
-} 
+}
 
 void CWndColosseumJoin::SetSelectedButton( int nID )
 {
@@ -1024,7 +1024,7 @@ void CWndColosseumJoin::SetSelectedButton( int nID )
 	pWndBtn1->SetCheck( 0 );
 	pWndBtn2->SetCheck( 0 );
 
-	CWndButton* pWndBtnSelected = (CWndButton*)GetDlgItem(nID);		
+	CWndButton* pWndBtnSelected = (CWndButton*)GetDlgItem(nID);
 	if( pWndBtnSelected )
 	{
 		pWndBtnSelected->SetCheck( 2 );
@@ -1039,7 +1039,7 @@ void CWndColosseumJoin::SetSelectedButton( int nID )
 //----------------------------------------------------------------------------------------------------------
 //CWndColosseumReadyToStart
 //----------------------------------------------------------------------------------------------------------
-CWndColosseumReadyToStart::CWndColosseumReadyToStart( ) 
+CWndColosseumReadyToStart::CWndColosseumReadyToStart( )
 {
 	m_itemID = NULL_ID;
 	m_itemIndex = NULL_ID;
@@ -1055,24 +1055,24 @@ CWndColosseumReadyToStart::~CWndColosseumReadyToStart( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndColosseumReadyToStart::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndColosseumReadyToStart::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWCOLOSTART, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndColosseumReadyToStart::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndColosseumReadyToStart::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
-	
+
 	// Moves the window to the center.
 	MoveParentCenter();
 
 	CRect rect = GetWndRect( );
 	Move( rect.left, 30 );
 }
- 
+
 
 BOOL CWndColosseumReadyToStart::Process( void )
 {
@@ -1090,7 +1090,7 @@ BOOL CWndColosseumReadyToStart::Process( void )
 	BOOL bLeader = g_Party.IsLeader( g_pPlayer->m_idPlayer );
 	pBtnStart->EnableWindow( bLeader );
 
-    m_fSec -= _GetDeltaTimeSec( );
+	m_fSec -= _GetDeltaTimeSec( );
 
 	//Even on timeout the client only displays 0; the server side handles it.
 	if( m_fSec < 0.0f )
@@ -1137,7 +1137,7 @@ BOOL CWndColosseumReadyToStart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			if( FALSE == g_Party.IsLeader( g_pPlayer->m_idPlayer ) )
 				return FALSE;
 		}
-	
+
 		//gmpbigsun( 20110531 )
 		//The intermittent crash when using Merder's Seal was confirmed to be caused by a corrupted this pointer
 		//It would be better not to pass a parent pointer to OpenMessageBox... until the problem is completely eliminated
@@ -1162,7 +1162,7 @@ BOOL CWndColosseumReadyToStart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	}
 
 	return TRUE;
-	
+
 }
 
 void CWndColosseumReadyToStart::DropedIcon( const DWORD itemid )
@@ -1197,7 +1197,7 @@ void CWndColosseumReadyToStart::OnLButtonDown( UINT nFlags, CPoint point )
 		FLERROR_LOG( PROGRAM_NAME, _T( "cannot find item objid:%d" ), m_itemID );
 		return;
 	}
-	
+
 	m_GlobalShortcut.m_pFromWnd = this;
 	m_GlobalShortcut.m_dwShortcut = SHORTCUT_ITEM;
 	m_GlobalShortcut.m_dwType     = ITYPE_ITEM;
@@ -1221,7 +1221,7 @@ BOOL CWndColosseumReadyToStart::OnCommand( UINT nID, DWORD dwMessage, CWndBase* 
 		m_itemID = NULL_ID;
 	}
 
-	//hm.. 
+	//hm..
 	CWndButton* pButton = ( CWndButton* )GetDlgItem( WIDC_BUTTON1 );
 	if( pButton )
 		pButton->EnableWindow( TRUE );
@@ -1249,11 +1249,11 @@ void CWndColosseumReadyToStart::ReceivedPacketNoti( const DWORD itemindex )
 	}
 }
 
-BOOL CWndColosseumReadyToStart::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndColosseumReadyToStart::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch( nID )
 	{
-	case WIDC_BUTTON1 : 
+	case WIDC_BUTTON1 :
 		SendPacket( );
 		Destroy();
 		break;
@@ -1261,12 +1261,12 @@ BOOL CWndColosseumReadyToStart::OnChildNotify( UINT message, UINT nID, LRESULT* 
 	default: break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndColosseumReadyToStart::SetTimer( const float seconds )
 {
-	m_fSec = seconds;	
+	m_fSec = seconds;
 }
 
 void CWndColosseumReadyToStart::SendPacket( )
@@ -1274,7 +1274,7 @@ void CWndColosseumReadyToStart::SendPacket( )
 	g_DPlay.SendColosseumStart( );
 }
 
-void CWndColosseumReadyToStart::OnDraw( C2DRender* p2DRender ) 
+void CWndColosseumReadyToStart::OnDraw( C2DRender* p2DRender )
 {
 	if( m_itemIndex == NULL_ID )
 		return;
@@ -1290,12 +1290,12 @@ void CWndColosseumReadyToStart::OnDraw( C2DRender* p2DRender )
 
 	if( pTexture )
 		p2DRender->RenderTexture( rect.TopLeft(), pTexture );
-} 
+}
 
 //----------------------------------------------------------------------------------------------------------
 //CWndColosseumRetry
 //----------------------------------------------------------------------------------------------------------
-CWndColosseumRetry::CWndColosseumRetry( ) 
+CWndColosseumRetry::CWndColosseumRetry( )
 {
 	m_fSec = 0.0f;
 	m_bNoCloseButton = TRUE;
@@ -1306,20 +1306,20 @@ CWndColosseumRetry::~CWndColosseumRetry( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndColosseumRetry::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndColosseumRetry::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWCOLORETRY, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndColosseumRetry::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndColosseumRetry::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
-	
+
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndColosseumRetry::Process( void )
 {
@@ -1358,7 +1358,7 @@ BOOL CWndColosseumRetry::Process( void )
 	{
 		//Enabled if Merder's heirloom is present, disabled otherwise
 		FLItemElem* pItem = g_pPlayer->m_Inventory.GetAtByItemKind3( IK3_COLOSSEUM_RETRY );
-		pWndRetry->EnableWindow( pItem != NULL );	
+		pWndRetry->EnableWindow( pItem != NULL );
 	}
 	else
 	{
@@ -1373,7 +1373,7 @@ BOOL CWndColosseumRetry::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBas
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndColosseumRetry::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndColosseumRetry::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch( nID )
 	{
@@ -1392,30 +1392,30 @@ BOOL CWndColosseumRetry::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 			if( pItem )
 				g_DPlay.SendColosseumRetry( pItem->m_dwObjId );
 		}
-	
+
 		break;
 
 	default: break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndColosseumRetry::SetTimer( const float seconds )
 {
-	m_fSec = seconds;	
+	m_fSec = seconds;
 }
 
 
-void CWndColosseumRetry::OnDraw( C2DRender* p2DRender ) 
+void CWndColosseumRetry::OnDraw( C2DRender* p2DRender )
 {
 
-} 
+}
 
 //----------------------------------------------------------------------------------------------------------
 //CWndColosseumModelessBox
 //----------------------------------------------------------------------------------------------------------
-CWndColosseumModelessBox::CWndColosseumModelessBox( ) : 
+CWndColosseumModelessBox::CWndColosseumModelessBox( ) :
 m_bTimeOver( FALSE ),
 m_nStage( 0 ),
 m_nCountDown( 0 ),
@@ -1429,21 +1429,21 @@ CWndColosseumModelessBox::~CWndColosseumModelessBox( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndColosseumModelessBox::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndColosseumModelessBox::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndColosseumModelessBox::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
+void CWndColosseumModelessBox::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
 	MoveParentCenter();
 
 	m_kRect = GetWndRect();
 	Move( m_kRect.left, 72 );
-} 
+}
 
 BOOL CWndColosseumModelessBox::Process( void )
 {
@@ -1493,7 +1493,7 @@ BOOL CWndColosseumModelessBox::Process( void )
 			m_fEffectSound = 0.0f;
 		}
 	}
-	
+
 	return TRUE;
 }
 
@@ -1527,14 +1527,14 @@ BOOL CWndColosseumModelessBox::OnCommand( UINT nID, DWORD dwMessage, CWndBase* p
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndColosseumModelessBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndColosseumModelessBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndColosseumModelessBox::OnDraw( C2DRender* p2DRender ) 
+void CWndColosseumModelessBox::OnDraw( C2DRender* p2DRender )
 {
-} 
+}
 
 void CWndColosseumModelessBox::SetType( BOX_TYPE eType, int nStage )
 {
@@ -1555,7 +1555,7 @@ void CWndColosseumModelessBox::SetType( BOX_TYPE eType, int nStage )
 
 	case BT_STAGE_COUNTDOWN:
 		{
-			
+
 			CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 			if( pWndWorld )
 			{
@@ -1574,7 +1574,7 @@ void CWndColosseumModelessBox::SetType( BOX_TYPE eType, int nStage )
 		}
 		break;
 
-	default : 
+	default :
 		break;
 	}
 }
@@ -1598,35 +1598,35 @@ CWndColosseumModalBox::~CWndColosseumModalBox( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndColosseumModalBox::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndColosseumModalBox::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWCOLOMASSAGE, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndColosseumModalBox::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndColosseumModalBox::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
-	
+
 	CWndText * pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	pWndText->SetTitle( CString("") );
 
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndColosseumModalBox::Process( void )
 {
 	return TRUE;
-} 
+}
 
 BOOL CWndColosseumModalBox::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndColosseumModalBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndColosseumModalBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch( nID )
 	{
@@ -1640,8 +1640,8 @@ BOOL CWndColosseumModalBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLRe
 	default: break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndColosseumModalBox::DoAction_Type1()
 {
@@ -1691,23 +1691,23 @@ void CWndColosseumModalBox::DoAction_Type2()
 }
 
 
-void CWndColosseumModalBox::OnDraw( C2DRender* p2DRender ) 
+void CWndColosseumModalBox::OnDraw( C2DRender* p2DRender )
 {
-} 
+}
 
 void CWndColosseumModalBox::SetType( BOX_TYPE eType )
 {
 	m_eType = eType;
 
 	CWndText * pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
-	
+
 	switch( eType )
 	{
 	case BT_INVITE:
 		{
 			CString str;
 			//Party leader %s has entered the Colosseum endless battle and is inviting %s. Do you accept the invitation?
-			str.Format( prj.GetText( TID_COLOSSEUM_COLOISGUILDJOIN01 ), m_strInvitePlayerName.GetString(), g_pPlayer->GetName() ); 
+			str.Format( prj.GetText( TID_COLOSSEUM_COLOISGUILDJOIN01 ), m_strInvitePlayerName.GetString(), g_pPlayer->GetName() );
 			pWndText->SetString( str );
 		}
 		break;
@@ -1730,7 +1730,7 @@ void CWndColosseumModalBox::SetInvitePlayerName( const TCHAR* szName )
 //----------------------------------------------------------------------------------------------------------
 //CWndColosseumCleared
 //----------------------------------------------------------------------------------------------------------
-CWndColosseumCleared::CWndColosseumCleared( ) : 
+CWndColosseumCleared::CWndColosseumCleared( ) :
 m_fClearTime( 0.0f ),
 m_pGauge( NULL ),
 m_fSec( 300.0f ),
@@ -1742,28 +1742,28 @@ m_fMaxSec( 300.0f )
 CWndColosseumCleared::~CWndColosseumCleared( )
 {
 	m_texGauFillNormal.DeleteDeviceObjects( );
-}	
+}
 
 // The window opens when this function is first called.
-BOOL CWndColosseumCleared::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndColosseumCleared::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWCOLOCOMPLETE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndColosseumCleared::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndColosseumCleared::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	m_texGauFillNormal.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndColoGageBar01.tga" ), 0xffff00ff, TRUE );
-	
+
 	CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC6 );
 	pWndStatic->SetTitle( CString("Not supported yet") );
 
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndColosseumCleared::Process( void )
 {
@@ -1775,14 +1775,14 @@ BOOL CWndColosseumCleared::Process( void )
 			m_fSec = 0.0f;
 	}
 	return TRUE;
-} 
+}
 
 BOOL CWndColosseumCleared::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndColosseumCleared::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndColosseumCleared::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch( nID )
 	{
@@ -1793,15 +1793,15 @@ BOOL CWndColosseumCleared::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 	default: break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndColosseumCleared::OnDraw( C2DRender* p2DRender ) 
+void CWndColosseumCleared::OnDraw( C2DRender* p2DRender )
 {
 	//gauge
 	MakeGaugeRect( );
 	m_pTheme->RenderGauge( p2DRender, &m_rectGauge, 0xffffffff, m_pGauge, &m_texGauFillNormal );
-} 
+}
 
 void CWndColosseumCleared::MakeGaugeRect( )
 {
@@ -1887,16 +1887,16 @@ HRESULT CWndColosseumCleared::RestoreDeviceObjects()
 	CWndBase::RestoreDeviceObjects();
 	if( m_pGauge == NULL )
 	{
-		m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 
+		m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC,
 			D3DFVF_TEXTUREVERTEX2, D3DPOOL_DEFAULT, &m_pGauge, NULL );
 	}
-	
+
 	return S_OK;
 }
 HRESULT CWndColosseumCleared::InvalidateDeviceObjects()
 {
 	CWndBase::InvalidateDeviceObjects();
-    SAFE_RELEASE( m_pGauge );
+	SAFE_RELEASE( m_pGauge );
 
 	return S_OK;//return S_OK;
 }
@@ -1909,25 +1909,25 @@ HRESULT CWndColosseumCleared::DeleteDeviceObjects()
 //----------------------------------------------------------------------------------------------------------
 //CWndColosseumRankingTab
 //----------------------------------------------------------------------------------------------------------
-CWndColosseumRankingTab::CWndColosseumRankingTab( ) 
+CWndColosseumRankingTab::CWndColosseumRankingTab( )
 {
 	m_bNoCloseButton = TRUE;
 }
 
 CWndColosseumRankingTab::~CWndColosseumRankingTab( )
 {
-}	
+}
 
 // The window opens when this function is first called.
-BOOL CWndColosseumRankingTab::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndColosseumRankingTab::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COLO_RANKTAB, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndColosseumRankingTab::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndColosseumRankingTab::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
@@ -1940,14 +1940,14 @@ void CWndColosseumRankingTab::OnInitialUpdate()
 
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndColosseumRankingTab::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndColosseumRankingTab::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndColosseumRankingTab::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch( nID )
 	{
@@ -1958,12 +1958,12 @@ BOOL CWndColosseumRankingTab::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 	default: break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndColosseumRankingTab::OnDraw( C2DRender* p2DRender ) 
+void CWndColosseumRankingTab::OnDraw( C2DRender* p2DRender )
 {
-} 
+}
 
 void CWndColosseumRankingTab::AddListData( CWndListBox* pList, int index, DWORD dwTick, const char* szGuild, DWORD style )
 {
@@ -1978,7 +1978,7 @@ void CWndColosseumRankingTab::AddListData( CWndListBox* pList, int index, DWORD 
 	{
 		_GetHMS_bySec( dwTick / 1000, nH, nM, nS );
 		strTemp.Format( "%02d : %02d : %02d", nH, nM, nS );
-		
+
 		strRst.Format( "%-20s %-20s %-30s", buffer, strTemp.GetString(), szGuild );
 	}
 	else
@@ -2014,25 +2014,25 @@ void CWndColosseumRankingTab::SetData( const T_COLOSSEUM_RANKING& normal, const 
 //----------------------------------------------------------------------------------------------------------
 //CWndColosseumRanking
 //----------------------------------------------------------------------------------------------------------
-//CWndColosseumRanking::CWndColosseumRanking( ) 
+//CWndColosseumRanking::CWndColosseumRanking( )
 //
 //CWndColosseumRanking::~CWndColosseumRanking( )
 //
 // The window opens when this function is first called.
-//BOOL CWndColosseumRanking::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
+//BOOL CWndColosseumRanking::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 //	// Opens the window with the resource set up in Daisy.
 //
-//void CWndColosseumRanking::OnInitialUpdate() 
+//void CWndColosseumRanking::OnInitialUpdate()
 //	// Write your code here.
 //
 //	//pWndTabCtrl->Create( WBS_NOFRAME, rect, this, 12 );
-//	
+//
 //
 //	WTCITEM tabTabItem;
-//	
 //
-//	
-//	
+//
+//
+//
 //	////Test
 ////	T_COLOSSEUM_RANKING data;
 ////	for( int i = 0; i < T_COLOSSEUM_RANKING::RANKING_MAX; ++i )
@@ -2045,27 +2045,27 @@ void CWndColosseumRankingTab::SetData( const T_COLOSSEUM_RANKING& normal, const 
 ////	data.dwClearTick = 1;
 //
 ////	m_WndTab.SetData( data, data );
-//	
+//
 //	// Moves the window to the center.
 //
 //BOOL CWndColosseumRanking::Process( void )
 //
 //BOOL CWndColosseumRanking::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 //
-//BOOL CWndColosseumRanking::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+//BOOL CWndColosseumRanking::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 //	case WIDC_BUTTON1:	//Close
 //
 //	case WIDC_TABCTRL1:
-//	
 //
 //
 //
-//void CWndColosseumRanking::OnDraw( C2DRender* p2DRender ) 
+//
+//void CWndColosseumRanking::OnDraw( C2DRender* p2DRender )
 //
 //void CWndColosseumRanking::SetData( const T_COLOSSEUM_RANKING_PACK* pDatas )
 //
 //
-//	
+//
 
 
 //----------------------------------------------------------------------------------------------------------
@@ -2081,35 +2081,35 @@ m_dwSelectedID_level2( WIDC_BUTTON2 )
 
 CWndColosseumRanking::~CWndColosseumRanking( )
 {
-}	
+}
 
 // The window opens when this function is first called.
-BOOL CWndColosseumRanking::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndColosseumRanking::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_NEWCOLORANKNOMAL, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndColosseumRanking::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndColosseumRanking::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndColosseumRanking::Process( void )
 {
 	return TRUE;
-} 
+}
 
 BOOL CWndColosseumRanking::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndColosseumRanking::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndColosseumRanking::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch( nID )
 	{
@@ -2133,16 +2133,16 @@ BOOL CWndColosseumRanking::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 	default: break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndColosseumRanking::OnDraw( C2DRender* p2DRender ) 
+void CWndColosseumRanking::OnDraw( C2DRender* p2DRender )
 {
-} 
+}
 
 void CWndColosseumRanking::SetData( const T_COLOSSEUM_RANKING_PACK* pDatas )
 {
-	m_kData[0] = pDatas[0];	
+	m_kData[0] = pDatas[0];
 	m_kData[1] = pDatas[1];
 
 	SetCheckRadio_level1( WIDC_BUTTON5 ); //Low level
@@ -2166,7 +2166,7 @@ void CWndColosseumRanking::ResetItemAll( )
 	ResetItem( WIDC_STATIC4 );
 	ResetItem( WIDC_STATIC5 );
 	ResetItem( WIDC_STATIC6 );
-	
+
 	ResetItem( WIDC_STATIC7 );
 	ResetItem( WIDC_STATIC8 );
 	ResetItem( WIDC_STATIC9 );
@@ -2205,7 +2205,7 @@ void CWndColosseumRanking::UpdateData( )
 		FLERROR_LOG( PROGRAM_NAME, _T( "CWndColosseumRanking::UpdateData m_dwSelectedID_level1 %d" ), m_dwSelectedID_level1 );
 		return;
 	}
-	
+
 	if( WIDC_BUTTON2 == m_dwSelectedID_level2 )
 		kData = pUpdateData->WeekRanking;
 	if( WIDC_BUTTON3 == m_dwSelectedID_level2 )
@@ -2267,8 +2267,8 @@ void CWndColosseumRanking::UpdateData_Records( const DWORD wndID, const DWORD ti
 	int nH, nM, nS;
 	_GetHMS_bySec( tick / 1000, nH, nM, nS );
 	strTemp.Format( "%02d:%02d:%02d", nH, nM, nS );
-	
-	CWndStatic* pStatic = (CWndStatic*)GetDlgItem( wndID );	
+
+	CWndStatic* pStatic = (CWndStatic*)GetDlgItem( wndID );
 	if( pStatic )
 		pStatic->SetTitle( strTemp );
 }
@@ -2327,20 +2327,20 @@ CWndEArenaCharInfo::~CWndEArenaCharInfo( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndEArenaCharInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndEArenaCharInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENAMEMBER, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndEArenaCharInfo::OnInitialUpdate() 
-{ 
+void CWndEArenaCharInfo::OnInitialUpdate()
+{
 
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	m_texGauge.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndHPBar.tga" ), 0xffff00ff, TRUE );
-//	m_texGauge.LoadTexture( m_pApp->m_pd3dDevice, 
+//	m_texGauge.LoadTexture( m_pApp->m_pd3dDevice,
 
 	// Moves the window to the center.
 
@@ -2349,7 +2349,7 @@ void CWndEArenaCharInfo::OnInitialUpdate()
 	//init
 	m_kData.nCurrentHP = 60;
 	m_kData.nMaxHP = 100;
-} 
+}
 
 BOOL CWndEArenaCharInfo::Process( void )
 {
@@ -2361,10 +2361,10 @@ BOOL CWndEArenaCharInfo::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBas
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndEArenaCharInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+BOOL CWndEArenaCharInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndEArenaCharInfo::OnLButtonDown( UINT nFlags, CPoint point )
 {
@@ -2377,7 +2377,7 @@ void CWndEArenaCharInfo::OnLButtonUp( UINT nFlags, CPoint point )
 		g_WndMng.m_pWndEArenaTeam->SelectedUser( m_kData.dwObjID );
 }
 
-void CWndEArenaCharInfo::OnDraw( C2DRender* p2DRender ) 
+void CWndEArenaCharInfo::OnDraw( C2DRender* p2DRender )
 {
 	DWORD dwNameColor = 0xfffffe8b;	//Party member
 
@@ -2428,7 +2428,7 @@ void CWndEArenaCharInfo::MakeGaugeRect( )
 
 	float fRatio = (float)m_kData.nCurrentHP / (float)m_kData.nMaxHP;		//Percentage( 0 ~ 1 )
 	int nOffsetRight = (int)( nWidthClient * fRatio ) ;
-	
+
 	m_rectGauge.right = m_rectGauge.left + nOffsetRight;
 }
 
@@ -2447,18 +2447,18 @@ HRESULT CWndEArenaCharInfo::RestoreDeviceObjects()
 	CWndBase::RestoreDeviceObjects();
 	if( m_pGauge == NULL )
 	{
-		m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 
+		m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC,
 			D3DFVF_TEXTUREVERTEX2, D3DPOOL_DEFAULT, &m_pGauge, NULL );
 	}
 
 	FLASSERT( m_pGauge );
-	
+
 	return S_OK;
 }
 HRESULT CWndEArenaCharInfo::InvalidateDeviceObjects()
 {
 	CWndBase::InvalidateDeviceObjects();
-    SAFE_RELEASE( m_pGauge );
+	SAFE_RELEASE( m_pGauge );
 
 	return S_OK;//return S_OK;
 }
@@ -2483,15 +2483,15 @@ CWndEArenaGroup::~CWndEArenaGroup( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndEArenaGroup::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndEArenaGroup::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENAPARTY, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndEArenaGroup::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndEArenaGroup::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	// Moves the window to the center.
@@ -2501,7 +2501,7 @@ void CWndEArenaGroup::OnInitialUpdate()
 	CWndStatic* pWndStatic = ( CWndStatic* )GetDlgItem( WIDC_STATIC1 );
 	if( pWndStatic )
 		pWndStatic->AddWndStyle( WSS_NOPICKUP );
-} 
+}
 
 BOOL CWndEArenaGroup::Process( void )
 {
@@ -2528,7 +2528,7 @@ BOOL CWndEArenaGroup::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndEArenaGroup::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndEArenaGroup::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch( nID )
 	{
@@ -2545,14 +2545,14 @@ BOOL CWndEArenaGroup::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 
-	default: 
+	default:
 		break;
 	}
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
 
-void CWndEArenaGroup::OnDraw( C2DRender* p2DRender ) 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
+
+void CWndEArenaGroup::OnDraw( C2DRender* p2DRender )
 {
 
 }
@@ -2592,7 +2592,7 @@ BOOL CWndEArenaGroup::IsPickupSpace(CPoint point)
 					return TRUE;
 			}
 		}
-		
+
 		return FALSE;
 	}
 	return FALSE;
@@ -2662,9 +2662,9 @@ void CWndEArenaGroup::SetSelctedUser( const DWORD dwSelectedID )
 		CWndEArenaCharInfo* pMember = *iter;
 		if( pMember->m_kData.dwObjID != 0 && pMember->m_kData.dwObjID == dwSelectedID )
 			pMember->m_bSelected = TRUE;
-		else 
+		else
 			pMember->m_bSelected = FALSE;
-			
+
 	}
 }
 
@@ -2708,22 +2708,22 @@ CWndEArenaTeam::~CWndEArenaTeam( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndEArenaTeam::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndEArenaTeam::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndEArenaTeam::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndEArenaTeam::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	// Moves the window to the center.
 	MoveParentCenter();
 
 	m_rectForLock = m_rectWindow;
-} 
+}
 
 //BOOL CWndEArenaTeam::Process( void )
 
@@ -2732,12 +2732,12 @@ BOOL CWndEArenaTeam::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndEArenaTeam::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+BOOL CWndEArenaTeam::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndEArenaTeam::OnDraw( C2DRender* p2DRender ) 
+void CWndEArenaTeam::OnDraw( C2DRender* p2DRender )
 {
 }
 
@@ -2754,7 +2754,7 @@ void CWndEArenaTeam::SetMode( E_ARENA_MODE eMode )
 	switch( m_eMode )
 	{
 	case EAM_USER:
-		SetLock( FALSE ); 
+		SetLock( FALSE );
 		InitPosition( );
 		break;
 
@@ -2794,7 +2794,7 @@ void CWndEArenaTeam::SetLock( BOOL bLock )
 	{
 		//Hide Manager UI, unlock internal window movement
 		SetWndRect( CRect( 0, 0, 0, 0 ) );
-	
+
 		for( WndEAGroup_iter iter = m_vecGroups.begin(); iter != m_vecGroups.end(); ++iter )
 		{
 			CWndEArenaGroup* pWndGroup = *iter;
@@ -2827,7 +2827,7 @@ void CWndEArenaTeam::SetData( const FLEventArenaTeamStream& kData )
 {
 
 	m_kData = kData;
-	
+
 	typedef std::vector< T_EVENT_ARENA_TEAM_MEMBER_INFO >	EA_MemberInfo_Container;
 	typedef EA_MemberInfo_Container::iterator				EA_MemberInfo_Iter;
 
@@ -2843,7 +2843,7 @@ void CWndEArenaTeam::SetData( const FLEventArenaTeamStream& kData )
 			pNewGroup->SetData( m_kData.tTeamInfo );
 			pNewGroup->InsertMember( kMember );
 			pNewGroup->SetPartyID( kMember.byPartyNumber );
-	
+
 			m_vecGroups.push_back( pNewGroup );
 		}
 		else
@@ -2859,10 +2859,10 @@ void CWndEArenaTeam::AutoPosition( )
 {
 	if( m_vecGroups.empty() )
 		return;
-	
+
 	int nIndex = 0;
 	int nWidth = m_vecGroups[0]->m_rectWindow.Width();
-	
+
 	for( WndEAGroup_iter iter = m_vecGroups.begin(); iter != m_vecGroups.end(); ++iter )
 	{
 		CWndEArenaGroup* pWndGroup = *iter;
@@ -2897,10 +2897,10 @@ void CWndEArenaTeam::SelectedUser( const DWORD dwSelectedID )
 		if( pWorld )
 			pWorld->SetObjFocus( pSelectMover );			// Set this one as the target.
 	}
-	else 
+	else
 	{
 		// Stop selecting if invalid
-		return; 
+		return;
 	}
 
 	for( WndEAGroup_iter iter = m_vecGroups.begin(); iter != m_vecGroups.end(); ++iter )
@@ -2948,15 +2948,15 @@ CWndEArenaTeamMng::~CWndEArenaTeamMng( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndEArenaTeamMng::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndEArenaTeamMng::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_MEMBERADMIN, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndEArenaTeamMng::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndEArenaTeamMng::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	// Moves the window to the center.
@@ -2973,13 +2973,13 @@ void CWndEArenaTeamMng::OnInitialUpdate()
 		Move( nLeft, nTop );
 	}
 
-	m_kTeam[EAT_RED].Initialize( this, APP_EVENTARENA_REDMEMADMIN );	
+	m_kTeam[EAT_RED].Initialize( this, APP_EVENTARENA_REDMEMADMIN );
 	m_kTeam[EAT_RED].SetMode( CWndEArenaTeam::EAM_MANAGER );
 	m_kTeam[EAT_RED].SetTitle( prj.GetText( TID_MMI_EVENTARENA_REDTEAM ) );		//Red
 	m_kTeam[EAT_RED].Move( m_rectWindow.left,  m_rectWindow.bottom );
 	m_kTeam[EAT_RED].DelWndStyle( WBS_MOVE );
-	
-	m_kTeam[EAT_BLUE].Initialize( this, APP_EVENTARENA_BLUEMEMADMIN);	
+
+	m_kTeam[EAT_BLUE].Initialize( this, APP_EVENTARENA_BLUEMEMADMIN);
 	m_kTeam[EAT_BLUE].SetMode( CWndEArenaTeam::EAM_MANAGER );
 	m_kTeam[EAT_BLUE].SetTitle( prj.GetText( TID_MMI_EVENTARENA_BLUETEAM ) );	//Blue
 	m_kTeam[EAT_BLUE].Move( m_rectWindow.left + m_kTeam[EAT_RED].m_rectWindow.Width(), m_rectWindow.bottom );
@@ -2988,7 +2988,7 @@ void CWndEArenaTeamMng::OnInitialUpdate()
 	CWndStatic* pTitle = ( CWndStatic* )GetDlgItem( WIDC_STATIC1 );
 	if( pTitle )
 		pTitle->SetTitle( "ADMINISTRATOR" );
-} 
+}
 
 //BOOL CWndEArenaTeam::Process( void )
 
@@ -3006,16 +3006,16 @@ BOOL CWndEArenaTeamMng::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
 			//m_pointOld
 		}
 	}
-    
+
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndEArenaTeamMng::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+BOOL CWndEArenaTeamMng::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndEArenaTeamMng::OnDraw( C2DRender* p2DRender ) 
+void CWndEArenaTeamMng::OnDraw( C2DRender* p2DRender )
 {
 }
 
@@ -3044,15 +3044,15 @@ CWndEArenaReferee::~CWndEArenaReferee( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndEArenaReferee::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndEArenaReferee::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_ADMIN, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndEArenaReferee::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndEArenaReferee::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	// Moves the window to the center.
@@ -3099,7 +3099,7 @@ void CWndEArenaReferee::OnInitialUpdate()
 	pWndButton = ( CWndButton* )GetDlgItem( WIDC_CH_BLUECHECK );
 	if( pWndButton )
 		pWndButton->EnableWindow( FALSE );
-	
+
 
 	//Disable summon player button
 	pWndButton = ( CWndButton* )GetDlgItem( WIDC_BT_MEMBERCALL );
@@ -3125,7 +3125,7 @@ void CWndEArenaReferee::OnInitialUpdate()
 	pWndButton = ( CWndButton* )GetDlgItem( WIDC_BT_FIGHTEND );
 	if( pWndButton )
 		pWndButton->EnableWindow( FALSE );
-} 
+}
 
 BOOL CWndEArenaReferee::Process( void )
 {
@@ -3150,7 +3150,7 @@ BOOL CWndEArenaReferee::Process( void )
 
 	if( m_pWndMessageBox )
 		m_pWndMessageBox->Process( );
-	
+
 	return TRUE;
 }
 
@@ -3161,11 +3161,11 @@ BOOL CWndEArenaReferee::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
 		if( WM_CLOSE == dwMessage )
 		{
 			//Delete only the entering-in-progress window on the client, then enable battle start
-			if( m_pWndMessageBox->GetType() == CWndEArenaAdminMessage::MSG_DOING_ENTRANCE )	
+			if( m_pWndMessageBox->GetType() == CWndEArenaAdminMessage::MSG_DOING_ENTRANCE )
 			{
 				SAFE_DELETE( m_pWndMessageBox );
 			}
-			else if( m_pWndMessageBox->GetType() == CWndEArenaAdminMessage::MSG_DOING_SUMMONS )	
+			else if( m_pWndMessageBox->GetType() == CWndEArenaAdminMessage::MSG_DOING_SUMMONS )
 			{
 				CompletedSummonsPlayer();
 			}
@@ -3179,12 +3179,12 @@ BOOL CWndEArenaReferee::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
 			EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );
 		}
 	}
-   
+
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 
 	switch( nID )
 	{
@@ -3236,7 +3236,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 					}
 
 				}
-				
+
 			}
 			break;
 
@@ -3265,7 +3265,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 
 		case WIDC_CH_REDCHECK:	//Red team lock check
 			{
-				CWndButton* pWndButton = (CWndButton*)GetDlgItem( WIDC_CH_REDCHECK ); 
+				CWndButton* pWndButton = (CWndButton*)GetDlgItem( WIDC_CH_REDCHECK );
 				CWndComboBox* pCombo = (CWndComboBox*)GetDlgItem(WIDC_CO_REDLIST);
 				if( !pWndButton || !pCombo )
 					break;
@@ -3277,13 +3277,13 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 					pWndButton->SetCheck( 0 );
 					break;
 				}
-				
+
 				//When checked, disable the left combo box; when unchecked, enable it
 				BOOL bCheck = pWndButton->GetCheck();
 				pCombo->EnableWindow( !bCheck );
 
 				AutoButton_SummonsPlayer( );
-	
+
 				//Red team selection complete
 				DWORD dwTeamID = 0;
 				if( bCheck )
@@ -3292,7 +3292,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 					if( nSelected > -1 )
 						dwTeamID = pCombo->GetItemData( nSelected );
 				}
-				else 
+				else
 				{
 					pCombo->SetCurSel( -1 );
 					pWndButton->EnableWindow( FALSE );
@@ -3303,13 +3303,13 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 				FLPacketEventArenaManageSetRedTeamNoti kPacket;
 				kPacket.dwRedTeamID = dwTeamID;
 				g_DPlay.SendPacket( &kPacket );
-				
+
 			}
 			break;
 
 		case WIDC_CH_BLUECHECK:	//Blue team lock check
 			{
-				CWndButton* pWndButton = (CWndButton*)GetDlgItem( WIDC_CH_BLUECHECK ); 
+				CWndButton* pWndButton = (CWndButton*)GetDlgItem( WIDC_CH_BLUECHECK );
 				CWndComboBox* pCombo = (CWndComboBox*)GetDlgItem(WIDC_CO_BLUELIST);
 				if( !pWndButton || !pCombo )
 					break;
@@ -3336,7 +3336,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 					if( nSelected > -1 )
 						dwTeamID = pCombo->GetItemData( nSelected );
 				}
-				else 
+				else
 				{
 					pCombo->SetCurSel( -1 );
 					pWndButton->EnableWindow( FALSE );
@@ -3348,11 +3348,11 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 				g_DPlay.SendPacket( &kPacket );
 			}
 			break;
-			
+
 
 		case WIDC_BT_MEMBERCALL:		//Summon players
 			{
-				CWndButton* pWndBtnMemberCall = (CWndButton*)GetDlgItem( WIDC_BT_MEMBERCALL ); 
+				CWndButton* pWndBtnMemberCall = (CWndButton*)GetDlgItem( WIDC_BT_MEMBERCALL );
 				if( pWndBtnMemberCall )
 				{
 					pWndBtnMemberCall->EnableWindow( FALSE );
@@ -3369,7 +3369,7 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 					CWndButton* pWndCheckRed = (CWndButton*)GetDlgItem( WIDC_CH_REDCHECK );
 					if( pWndCheckRed )
 						pWndCheckRed->EnableWindow( FALSE );
-					
+
 					CWndButton* pWndCheckBlue = (CWndButton*)GetDlgItem( WIDC_CH_BLUECHECK );
 					if( pWndCheckBlue )
 						pWndCheckBlue->EnableWindow( FALSE );
@@ -3427,11 +3427,11 @@ BOOL CWndEArenaReferee::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 			}
 			break;
 
-		
+
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndEArenaReferee::OnDestroyChildWnd( CWndBase* pWndChild )
 {
@@ -3518,7 +3518,7 @@ void CWndEArenaReferee::UpdateState( const T_EVENT_ARENA_GAME_INFO& kData )
 				pTourType->SetTitle( CString(pTourData->szDesc) );
 		}
 	}
-	
+
 	switch( kData.nState )
 	{
 	case EVENT_ARENA_STATE_CONFIG:		// Setup stage
@@ -3533,7 +3533,7 @@ void CWndEArenaReferee::UpdateState( const T_EVENT_ARENA_GAME_INFO& kData )
 			//If teams are not decided, make them choose.
 			if( 0 == kData.dwRedTeamID )
 				EnableChildWnd( WIDC_CO_REDLIST, TRUE );
-			else 
+			else
 			{
 				//Teams decided.. check the confirm button
 				CWndButton* pWndCheckRed = (CWndButton*)GetDlgItem( WIDC_CH_REDCHECK );
@@ -3572,7 +3572,7 @@ void CWndEArenaReferee::UpdateState( const T_EVENT_ARENA_GAME_INFO& kData )
 		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// Enable match halt
 		//not to do
 		break;
-	
+
 	case EVENT_ARENA_STATE_CALLED:  					// Player summon finished
 		EnableChildWnd( WIDC_BT_FIGHTSTOP, TRUE );		// Enable match halt
 		EnableChildWnd( WIDC_BT_MEMBERENTER, TRUE );	// Enable player entry
@@ -3633,7 +3633,7 @@ void CWndEArenaReferee::SetData( const FLSnapshotEventArenaManageWindowNoti& kDa
 		int nIndex = pWndComboTournament->AddString( kTourData.szName );
 		pWndComboTournament->SetItemData( nIndex, kTourData.dwID );
 	}
-	
+
 	//Each team
 	CWndComboBox* pWndComboTeam_RED = ( CWndComboBox* )GetDlgItem( WIDC_CO_REDLIST );
 	CWndComboBox* pWndComboTeam_BLUE = ( CWndComboBox* )GetDlgItem( WIDC_CO_BLUELIST );
@@ -3660,7 +3660,7 @@ void CWndEArenaReferee::SetData( const FLSnapshotEventArenaManageWindowNoti& kDa
 	else
 	{
 		//Valid settings such as match format, so an update is needed
-		UpdateData( m_kData.tGameInfo );		
+		UpdateData( m_kData.tGameInfo );
 	}
 }
 
@@ -3683,17 +3683,17 @@ void CWndEArenaReferee::ResetAllChildWnd( )
 	if( pWndBlueTeam )
 		pWndBlueTeam->SetCurSel( -1 );
 
-	CWndButton* pWndCheckRed = (CWndButton*)GetDlgItem( WIDC_CH_REDCHECK ); 
+	CWndButton* pWndCheckRed = (CWndButton*)GetDlgItem( WIDC_CH_REDCHECK );
 	if( pWndCheckRed )
 		pWndCheckRed->SetCheck( FALSE );
 
-	CWndButton* pWndCheckBlue = (CWndButton*)GetDlgItem( WIDC_CH_BLUECHECK ); 
+	CWndButton* pWndCheckBlue = (CWndButton*)GetDlgItem( WIDC_CH_BLUECHECK );
 	if( pWndCheckBlue )
 		pWndCheckBlue->SetCheck( FALSE );
 }
 
 void CWndEArenaReferee::UpdateWinCount( const BYTE* pRedWin, const BYTE* pBlueWin )
-{	
+{
 	if( NULL == pRedWin || NULL == pBlueWin )
 		return;
 
@@ -3788,8 +3788,8 @@ void CWndEArenaReferee::AutoButton_SummonsPlayer( )
 	//Enable/disable the "Summon players" button according to each team's check button state
 	//Enable/disable the match type combo box
 
-	CWndButton* pWndCheckRed = (CWndButton*)GetDlgItem( WIDC_CH_REDCHECK ); 
-	CWndButton* pWndCheckBlue = (CWndButton*)GetDlgItem( WIDC_CH_BLUECHECK ); 
+	CWndButton* pWndCheckRed = (CWndButton*)GetDlgItem( WIDC_CH_REDCHECK );
+	CWndButton* pWndCheckBlue = (CWndButton*)GetDlgItem( WIDC_CH_BLUECHECK );
 
 	if( !pWndCheckBlue || !pWndCheckBlue )
 		return;
@@ -3832,7 +3832,7 @@ void CWndEArenaReferee::AutoButton_SummonsPlayer( )
 		pWndSummonsPlayer->EnableWindow( FALSE );
 		pWndCombo->EnableWindow( FALSE );
 	}
-	else 
+	else
 	{
 		//Neither team is checked
 		pWndSummonsPlayer->EnableWindow( FALSE );
@@ -3840,13 +3840,13 @@ void CWndEArenaReferee::AutoButton_SummonsPlayer( )
 	}
 }
 
-void CWndEArenaReferee::OnDraw( C2DRender* p2DRender ) 
+void CWndEArenaReferee::OnDraw( C2DRender* p2DRender )
 {
 }
 
 //----------------------------------------------------------------------------------------------------------------------------------
 //CWndEArenaWinner
-CWndEArenaWinner::CWndEArenaWinner( ) : 
+CWndEArenaWinner::CWndEArenaWinner( ) :
 m_nMode( MODE_WINNER ),
 m_fTime( 5.0f ),
 m_pTexture( NULL )
@@ -3861,29 +3861,29 @@ CWndEArenaWinner::~CWndEArenaWinner( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndEArenaWinner::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndEArenaWinner::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_WINNER, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndEArenaWinner::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndEArenaWinner::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	DelWndStyle( WBS_MOVE );
 
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndEArenaWinner::Process( void )
 {
 	//Countdown, removed when time is up
 	if( m_fTime > 0.0f )
 		m_fTime -= _GetDeltaTimeSec( );
-	else 
+	else
 		Destroy( );
 
 	return TRUE;
@@ -3891,14 +3891,14 @@ BOOL CWndEArenaWinner::Process( void )
 
 BOOL CWndEArenaWinner::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-   
+
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndEArenaWinner::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+BOOL CWndEArenaWinner::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndEArenaWinner::OnDestroyChildWnd( CWndBase* pWndChild )
 {
@@ -3908,9 +3908,9 @@ void CWndEArenaWinner::OnDestroyChildWnd( CWndBase* pWndChild )
 	}
 }
 
-void CWndEArenaWinner::OnDraw( C2DRender* p2DRender ) 
+void CWndEArenaWinner::OnDraw( C2DRender* p2DRender )
 {
-	WNDCTRL* wndCtrl = GetWndCtrl( WIDC_STATIC7 );		
+	WNDCTRL* wndCtrl = GetWndCtrl( WIDC_STATIC7 );
 
 	if( m_pTexture && wndCtrl )
 		m_pTexture->Render( p2DRender, CPoint( wndCtrl->rect.left, wndCtrl->rect.top ), CPoint( wndCtrl->rect.Width(), wndCtrl->rect.Height() ) );
@@ -3922,12 +3922,12 @@ void CWndEArenaWinner::SetMode( const int nMode )
 
 	if( MODE_WINNER == m_nMode )
 	{
-		m_pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, 
+		m_pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice,
 			MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndWinner.bmp" ), 0xffff00ff );
 	}
 	else if( MODE_FINAL_WINNER == m_nMode )
 	{
-		m_pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, 
+		m_pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice,
 			MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndFinalWinner.bmp" ), 0xffff00ff );
 	}
 }
@@ -4054,18 +4054,18 @@ CWndEArenaAdminMessage::~CWndEArenaAdminMessage( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndEArenaAdminMessage::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndEArenaAdminMessage::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_ENTER, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndEArenaAdminMessage::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndEArenaAdminMessage::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
-	m_texGauge.LoadTexture( m_pApp->m_pd3dDevice, 
+	m_texGauge.LoadTexture( m_pApp->m_pd3dDevice,
 		MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndColoGageBar01.tga" ), 0xffff00ff, TRUE );
 
 	// Moves the window to the center.
@@ -4075,7 +4075,7 @@ void CWndEArenaAdminMessage::OnInitialUpdate()
 
 	//TEST
 	SetTimer( 90.0f, 180.0f );
-} 
+}
 
 BOOL CWndEArenaAdminMessage::Process( void )
 {
@@ -4094,12 +4094,12 @@ BOOL CWndEArenaAdminMessage::Process( void )
 	return TRUE;
 }
 
-BOOL CWndEArenaAdminMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+BOOL CWndEArenaAdminMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndEArenaAdminMessage::OnDraw( C2DRender* p2DRender ) 
+void CWndEArenaAdminMessage::OnDraw( C2DRender* p2DRender )
 {
 	MakeGaugeRect( );
 	m_pTheme->RenderGauge( p2DRender, &m_rectGauge, 0xffffffff, m_pGauge, &m_texGauge );
@@ -4117,7 +4117,7 @@ void CWndEArenaAdminMessage::SetType( const int nType )
 	{
 	case MSG_DOING_SUMMONS:
 		SetTitle( prj.GetText( TID_MMI_EVENTARENA_CALLADMIN_TITLE ) );
-		
+
 		if( pStatic )
 			pStatic->SetTitle( prj.GetText( TID_MMI_EVENTARENA_CALLADMIN ) ); //Player summon is in progress.
 
@@ -4125,13 +4125,13 @@ void CWndEArenaAdminMessage::SetType( const int nType )
 
 	case MSG_DOING_ENTRANCE:
 		SetTitle( prj.GetText( TID_MMI_EVENTARENA_MEMBERENTER_TITLE ) );
-		
+
 		if( pStatic )
 			pStatic->SetTitle( prj.GetText( TID_MMI_EVENTARENA_MEMBERENTER ) ); //Player entry is in progress.
 
 		break;
 
-	default : 
+	default :
 		FLASSERT( 0 );
 		break;
 	}
@@ -4177,16 +4177,16 @@ HRESULT CWndEArenaAdminMessage::RestoreDeviceObjects()
 	CWndBase::RestoreDeviceObjects();
 	if( m_pGauge == NULL )
 	{
-		m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 
+		m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC,
 			D3DFVF_TEXTUREVERTEX2, D3DPOOL_DEFAULT, &m_pGauge, NULL );
 	}
-	
+
 	return S_OK;
 }
 HRESULT CWndEArenaAdminMessage::InvalidateDeviceObjects()
 {
 	CWndBase::InvalidateDeviceObjects();
-    SAFE_RELEASE( m_pGauge );
+	SAFE_RELEASE( m_pGauge );
 
 	return S_OK;//return S_OK;
 }
@@ -4213,18 +4213,18 @@ CWndEArenaUserMessage_Summons::~CWndEArenaUserMessage_Summons( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndEArenaUserMessage_Summons::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndEArenaUserMessage_Summons::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_MEMCALL, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndEArenaUserMessage_Summons::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndEArenaUserMessage_Summons::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
-	m_texGauge.LoadTexture( m_pApp->m_pd3dDevice, 
+	m_texGauge.LoadTexture( m_pApp->m_pd3dDevice,
 		MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndColoGageBar01.tga" ), 0xffff00ff, TRUE );
 
 	// Moves the window to the center.
@@ -4236,7 +4236,7 @@ void CWndEArenaUserMessage_Summons::OnInitialUpdate()
 	CWndStatic* pStatic = ( CWndStatic* )GetDlgItem( WIDC_STATIC1 );
 	if( pStatic )
 		pStatic->SetTitle( prj.GetText(	TID_MMI_EVENTARENA_CALLMEMBER ) );	//You will be summoned to the arena's waiting area.
-} 
+}
 
 BOOL CWndEArenaUserMessage_Summons::Process( void )
 {
@@ -4247,15 +4247,15 @@ BOOL CWndEArenaUserMessage_Summons::Process( void )
 	else
 	{
 		m_fRemainSec = 0.0f;
-		SendPacket( );			
+		SendPacket( );
 		Destroy();
 	}
-	
+
 	return TRUE;
 }
 
-BOOL CWndEArenaUserMessage_Summons::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndEArenaUserMessage_Summons::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_BT_OK:
@@ -4266,10 +4266,10 @@ BOOL CWndEArenaUserMessage_Summons::OnChildNotify( UINT message, UINT nID, LRESU
 		FLASSERT( 0 );
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndEArenaUserMessage_Summons::OnDraw( C2DRender* p2DRender ) 
+void CWndEArenaUserMessage_Summons::OnDraw( C2DRender* p2DRender )
 {
 	MakeGaugeRect();
 	m_pTheme->RenderGauge( p2DRender, &m_rectGauge, 0xffffffff, m_pGauge, &m_texGauge );
@@ -4315,16 +4315,16 @@ HRESULT CWndEArenaUserMessage_Summons::RestoreDeviceObjects()
 	CWndBase::RestoreDeviceObjects();
 	if( m_pGauge == NULL )
 	{
-		m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 
+		m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC,
 			D3DFVF_TEXTUREVERTEX2, D3DPOOL_DEFAULT, &m_pGauge, NULL );
 	}
-	
+
 	return S_OK;
 }
 HRESULT CWndEArenaUserMessage_Summons::InvalidateDeviceObjects()
 {
 	CWndBase::InvalidateDeviceObjects();
-    SAFE_RELEASE( m_pGauge );
+	SAFE_RELEASE( m_pGauge );
 
 	return S_OK;//return S_OK;
 }
@@ -4346,15 +4346,15 @@ CWndEArenaStopBattle::~CWndEArenaStopBattle( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndEArenaStopBattle::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndEArenaStopBattle::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_STOP, WBS_MODAL | WBS_KEY, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndEArenaStopBattle::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndEArenaStopBattle::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	// Moves the window to the center.
@@ -4366,17 +4366,17 @@ void CWndEArenaStopBattle::OnInitialUpdate()
 	{
 		CString strBuffer;
 		strBuffer.Format( prj.GetText(TID_MMI_EVENTARENA_MATCHSTOP ), prj.GetText(TID_MMI_EVENTARENA_MATCHSTOPWORD ) );	//Halt match? Please enter [Halt Match]
-		pText->SetString( strBuffer );		
+		pText->SetString( strBuffer );
 	}
 
 	AddWndStyle( EBS_WANTRETURN );
-} 
+}
 
 //BOOL CWndEArenaTeam::Process( void )
 
 
-BOOL CWndEArenaStopBattle::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndEArenaStopBattle::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( EN_RETURN == message || nID == WIDC_BT_OK )
 	{
 		if( TRUE == SendPacket( ) )
@@ -4394,10 +4394,10 @@ BOOL CWndEArenaStopBattle::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 		Destroy( );
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndEArenaStopBattle::OnDraw( C2DRender* p2DRender ) 
+void CWndEArenaStopBattle::OnDraw( C2DRender* p2DRender )
 {
 }
 
@@ -4420,7 +4420,7 @@ BOOL CWndEArenaStopBattle::SendPacket( )
 			g_DPlay.SendPacket( &kPacket );
 			return TRUE;
 		}
-		else 
+		else
 		{
 			g_WndMng.OpenMessageBox( "try again!" );
 			pEdit->SetString("");
@@ -4437,7 +4437,7 @@ static const float SCORE_TIME_MAX = 10.0f;
 
 //----------------------------------------------------------------------------------------------------------------------------------
 //CWndScoreTitle
-CWndScoreTitle::CWndScoreTitle( ) : 
+CWndScoreTitle::CWndScoreTitle( ) :
 m_bToggleContent( TRUE ),
 m_bToggleMatchInfo( FALSE ),
 m_fDt( 0.0f ),
@@ -4453,16 +4453,16 @@ CWndScoreTitle::~CWndScoreTitle( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndScoreTitle::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndScoreTitle::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_DISPLAYTITLE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndScoreTitle::OnInitialUpdate() 
-{ 
+void CWndScoreTitle::OnInitialUpdate()
+{
 
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	// Moves the window to the center.
@@ -4478,7 +4478,7 @@ void CWndScoreTitle::OnInitialUpdate()
 
 		SetWndRect( rcTarget, FALSE );
 	}
-		
+
 	CWndStatic* pStatic = (CWndStatic*)GetDlgItem( WIDC_ST_SITUATION );
 	if( pStatic )
 	{
@@ -4491,7 +4491,7 @@ void CWndScoreTitle::OnInitialUpdate()
 
 	m_rectMy = m_rectWindow;
 	m_rectContent = m_kContent.m_rectWindow;
-} 
+}
 
 BOOL CWndScoreTitle::Process( void )
 {
@@ -4532,8 +4532,8 @@ void CWndScoreTitle::OnDestroyChildWnd( CWndBase* pWndChild )
 }
 
 
-BOOL CWndScoreTitle::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndScoreTitle::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_BUTTON2:		//Scoreboard
@@ -4552,14 +4552,14 @@ BOOL CWndScoreTitle::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 
-	default: 
+	default:
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndScoreTitle::OnDraw( C2DRender* p2DRender ) 
+void CWndScoreTitle::OnDraw( C2DRender* p2DRender )
 {
 }
 
@@ -4580,7 +4580,7 @@ void CWndScoreTitle::SetData_Board( const FLSnapshotEventArenaGameScoreboardNoti
 #if 0
 	if( m_kData.byGameState != kData.byGameState )
 		BeginEff_ChangedState( );
-#endif 
+#endif
 
 	m_kData = kData;
 
@@ -4598,7 +4598,7 @@ void CWndScoreTitle::SetData_Board( const FLSnapshotEventArenaGameScoreboardNoti
 		default:
 			FLASSERT( 0 ); break;
 		}
-		
+
 		pStatic->SetTitle( prj.GetText( nTID ) );
 	}
 
@@ -4636,8 +4636,8 @@ void CWndScoreTitle::SetUpDownButton( BOOL bOn )
 	m_kContent.SetVisible( m_bToggleContent );
 
 	CWndButton* pWndToggleBtn = ( CWndButton* )GetDlgItem( WIDC_BUTTON2 );
-	if( pWndToggleBtn ) 
-		m_bToggleContent ? pWndToggleBtn->SetCheck( 0 ) : pWndToggleBtn->SetCheck( 2 );	
+	if( pWndToggleBtn )
+		m_bToggleContent ? pWndToggleBtn->SetCheck( 0 ) : pWndToggleBtn->SetCheck( 2 );
 
 	AutoPosition_MatchInfo( );
 }
@@ -4661,8 +4661,8 @@ void CWndScoreTitle::SetUpDownButton2( BOOL bOn )
 	}
 
 	CWndButton* pWndToggleBtn = ( CWndButton* )GetDlgItem( WIDC_BT_MINIMUM );
-	if( pWndToggleBtn ) 
-		m_bToggleMatchInfo ? pWndToggleBtn->SetCheck( 0 ) : pWndToggleBtn->SetCheck( 2 );	
+	if( pWndToggleBtn )
+		m_bToggleMatchInfo ? pWndToggleBtn->SetCheck( 0 ) : pWndToggleBtn->SetCheck( 2 );
 
 	AutoPosition_MatchInfo( );
 }
@@ -4676,7 +4676,7 @@ void CWndScoreTitle::AutoPosition_MatchInfo( )
 	{
 		m_pWndMatchInfo->Move( m_rectWindow.left, m_rectWindow.bottom + m_rectContent.Height() );
 	}
-	else 
+	else
 	{
 		m_pWndMatchInfo->Move( m_rectWindow.left, m_rectWindow.bottom );
 	}
@@ -4700,15 +4700,15 @@ CWndScoreContent::~CWndScoreContent( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndScoreContent::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndScoreContent::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_SCOREDISPLAY, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndScoreContent::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndScoreContent::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	// Moves the window to the center.
@@ -4719,18 +4719,18 @@ void CWndScoreContent::OnInitialUpdate()
 
 	m_kEffTex[0].LoadTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"ArenaDisplayEffect01.bmp" ), 0xffff00ff, TRUE );
 	m_kEffTex[1].LoadTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"ArenaDisplayEffect02.bmp" ), 0xffff00ff, TRUE );
-} 
+}
 
 //void CWndScoreContent::SetWndRect( CRect rectWnd, BOOL bOnSize )
 
 //BOOL CWndScoreContent::Process( void )
 
-BOOL CWndScoreContent::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+BOOL CWndScoreContent::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndScoreContent::OnDraw( C2DRender* p2DRender ) 
+void CWndScoreContent::OnDraw( C2DRender* p2DRender )
 {
 	if( m_nAni > 1 )
 		m_nAni = 0;
@@ -4758,7 +4758,7 @@ void CWndScoreContent::OnDraw( C2DRender* p2DRender )
 		if( sbSwitch )
 		{
 			p2DRender->RenderTexture( CPoint(0,0), &m_kEffTex[m_nAni] );
-			
+
 			CWndStatic* pStatic = ( CWndStatic* )GetDlgItem( WIDC_ST_SITUATION );
 			if( pStatic )
 				p2DRender->RenderRect( pStatic->m_rectWindow, 0xffff0000 );
@@ -4767,7 +4767,7 @@ void CWndScoreContent::OnDraw( C2DRender* p2DRender )
 	}
 	else
 		p2DRender->RenderTexture( CPoint(0,0), &m_kEffTex[m_nAni] );
-	
+
 
 	m_fDt += _GetDeltaTimeSec( );
 	if( m_fDt > m_fMaxDt )
@@ -4785,7 +4785,7 @@ void CWndScoreContent::UpdateData( const FLSnapshotEventArenaGameScoreboardNoti&
 
 	//Match state
 	//	default:
-	//	
+	//
 
 	//Set match type
 	pStatic = ( CWndStatic* )GetDlgItem( WIDC_ST_TONEMENT );
@@ -4810,7 +4810,7 @@ void CWndScoreContent::UpdateData( const FLSnapshotEventArenaGameScoreboardNoti&
 		pStatic->SetTitle( kData.szBlueTeamName );
 		pStatic->SetTileColor( 0xffffffff );
 	}
-	
+
 	//Set score
 	pStatic = ( CWndStatic* )GetDlgItem( WIDC_ST_REDSCORE );
 	if( pStatic )
@@ -4856,16 +4856,16 @@ CWndMatchInfo::~CWndMatchInfo( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndMatchInfo::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndMatchInfo::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EVENTARENA_MATCHINFO, WS_CHILD, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndMatchInfo::OnInitialUpdate() 
-{ 
+void CWndMatchInfo::OnInitialUpdate()
+{
 
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	CWndListBox* pListbox = ( CWndListBox* )GetDlgItem( WIDC_LISTBOX1 );
@@ -4895,22 +4895,22 @@ BOOL CWndMatchInfo::Process( void )
 }
 
 
-BOOL CWndMatchInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndMatchInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_BUTTON1:
 		Destroy( );
 		break;
 
-	default: 
+	default:
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndMatchInfo::OnDraw( C2DRender* p2DRender ) 
+void CWndMatchInfo::OnDraw( C2DRender* p2DRender )
 {
 	//Timeout function disabled
 
@@ -4919,15 +4919,15 @@ void CWndMatchInfo::OnDraw( C2DRender* p2DRender )
 	CWndListBox* pList = ( CWndListBox* )GetDlgItem( WIDC_LISTBOX1 );
 	if( NULL == pList )
 		return;
-   
+
 	CRect kRect = pList->m_rectWindow;
 
 	const int nHeightGap = 4;
 	int nIndex = 0;
 	CString strBuffer;
-	
+
 	CTexture* pTexture = NULL;
-	
+
 	const char redfilename[] = "WndRedTeam01.tga";
 	const char bluefilename[] = "WndBlueTeam01.tga";
 	const char* pszFileName = NULL;
@@ -4943,11 +4943,11 @@ void CWndMatchInfo::OnDraw( C2DRender* p2DRender )
 		kData.nWinTeam == EVENT_ARENA_BLUE ? pszFileName = bluefilename : 0 ;
 
 		pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), pszFileName ), 0xffff00ff );
-	
+
 		//Icon
 		if( pTexture )
 			p2DRender->RenderTexture( pt, pTexture );
-		
+
 		//Name
 		p2DRender->TextOut( kRect.left + 30, kRect.top + nHeightGap + (nIndex)*20, kData.szWinTeamName, 0xffffffff );
 
@@ -5009,7 +5009,7 @@ EArenaSfxShow::~EArenaSfxShow( )
 void EArenaSfxShow::Init( )
 {
 	//light
-	
+
 	for( int i = 0; i < 3; ++i )
 	{
 		D3DXVECTOR3 vPos;
@@ -5055,7 +5055,7 @@ BOOL EArenaSfxShow::Update( float fDt )
 
 		D3DXVECTOR3 vPos = *iter;
 		CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 1082, XI_NAT_FIRESHOWER01 ), vPos, NULL_ID );
-	
+
 		m_vTargetPoint.pop_back();
 	}
 
@@ -5079,15 +5079,15 @@ CWndConsignmentMarket::~CWndConsignmentMarket( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndConsignmentMarket::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndConsignmentMarket::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADEBG, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndConsignmentMarket::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndConsignmentMarket::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	CWndEdit* pWndEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT1 );
@@ -5095,9 +5095,9 @@ void CWndConsignmentMarket::OnInitialUpdate()
 	{
 		pWndEdit->AddWndStyle( EBS_READONLY );
 	}
-	
+
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndConsignmentMarket::Process( void )
 {
@@ -5111,11 +5111,11 @@ BOOL CWndConsignmentMarket::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWnd
  	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndConsignmentMarket::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndConsignmentMarket::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
-	case WIDC_BUTTON1: 
+	case WIDC_BUTTON1:
 		m_dwCurButton = nID;
 		m_dwCurPage = APP_TRADE_MAIN;
 		UpdateVisablePage( );
@@ -5142,11 +5142,11 @@ BOOL CWndConsignmentMarket::OnChildNotify( UINT message, UINT nID, LRESULT* pLRe
 	default: break;
 
 	}
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
 
-void CWndConsignmentMarket::OnDraw( C2DRender* p2DRender ) 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
+
+void CWndConsignmentMarket::OnDraw( C2DRender* p2DRender )
 {
 }
 
@@ -5236,7 +5236,7 @@ void CWndConsignmentMarket::InitCustom( )
 	CRect rect = GetClientRect();
 	rect.left += 0;
 	rect.top += 40;
-	
+
 	m_kWndPage1.Create( WBS_CHILD | WBS_CHILDFRAME, rect, this, APP_TRADE_MAIN );
 	m_kWndPage2.Create( WBS_CHILD | WBS_CHILDFRAME, rect, this, APP_TRADE_REGISTER );
 	m_kWndPage3.Create( WBS_CHILD | WBS_CHILDFRAME, rect, this, APP_TRADE_MASSAGE );
@@ -5289,15 +5289,15 @@ CWndCM_Sub1List::~CWndCM_Sub1List( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndCM_Sub1List::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndCM_Sub1List::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADE_MAIN, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndCM_Sub1List::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndCM_Sub1List::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	CWndComboBox* pCombo = ( CWndComboBox* )GetDlgItem( WIDC_COMBOBOX1 );
@@ -5376,9 +5376,9 @@ void CWndCM_Sub1List::OnInitialUpdate()
 
 	MakeTreeItem( );
 	UpdatePageButton( );
-	
+
 	DelWndStyle( WBS_CAPTION );
-} 
+}
 
 BOOL CWndCM_Sub1List::Process( void )
 {
@@ -5401,12 +5401,12 @@ BOOL CWndCM_Sub1List::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		}
 
 	}
-   
+
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndCM_Sub1List::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndCM_Sub1List::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_LISTBOX1:
@@ -5489,7 +5489,7 @@ BOOL CWndCM_Sub1List::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_BUTTON17:		//page -9
 		{
 			m_nCurPageButtonID = nID;
-	
+
 			int nIndex = PageIdToIndex( );
 			nIndex = m_nPageSet * MAX_PAGE + nIndex;	//Final index calculated with page set = 10
 
@@ -5506,7 +5506,7 @@ BOOL CWndCM_Sub1List::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_BUTTON20:	//Level( sorting )
 		m_bLevel = !m_bLevel;
 		SendPacket_Search( nID );
-		break;	
+		break;
 
 	case WIDC_BUTTON21:	//Sale price( sorting )
 		m_bPrice = !m_bPrice;
@@ -5538,8 +5538,8 @@ BOOL CWndCM_Sub1List::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndCM_Sub1List::OnDestroyChildWnd( CWndBase* pWndChild )
 {
@@ -5564,7 +5564,7 @@ void CWndCM_Sub1List::OnMouseMove(UINT nFlags, CPoint point)
 	}
 }
 
-void CWndCM_Sub1List::OnDraw( C2DRender* p2DRender ) 
+void CWndCM_Sub1List::OnDraw( C2DRender* p2DRender )
 {
 	//See void CWndGuildHousing::OnDraw( C2DRender* p2DRender )
 
@@ -5579,7 +5579,7 @@ void CWndCM_Sub1List::OnDraw( C2DRender* p2DRender )
 	FLOneSaleInfo* pSelectedData = NULL;
 	if( nSelected > -1 )
 		pSelectedData = ( FLOneSaleInfo*) pList->GetItemDataPtr( nSelected );
-   
+
 	const int nHeightGap = 20;
 	int nIndex = 0;
 	CString strBuffer;
@@ -5591,7 +5591,7 @@ void CWndCM_Sub1List::OnDraw( C2DRender* p2DRender )
 		CPoint pt( kRect.left + 16, kRect.top + (nHeightGap-12) + (nIndex)*CM_LIST_HEIGHT );
 		FLItemElem& kElem = pData->kItemElem;
 		PT_ITEM_SPEC pProp = kElem.GetProp();
-		
+
 		if( NULL == pProp )
 			pProp = g_xSpecManager->GetSpecItem( kElem.GetItemIndex( ) );
 
@@ -5608,25 +5608,25 @@ void CWndCM_Sub1List::OnDraw( C2DRender* p2DRender )
 		if( pTexture )
 			p2DRender->RenderTexture( pt, pTexture );
 
-	
+
 		//count
 		if( pProp->dwPackMax > 1 )
 		{
-			CD3DFont* pOldFont = p2DRender->GetFont(); 
-			p2DRender->SetFont( CWndBase::m_Theme.m_pFontWndTitle ); 
+			CD3DFont* pOldFont = p2DRender->GetFont();
+			p2DRender->SetFont( CWndBase::m_Theme.m_pFontWndTitle );
 
 			int nItemNum	= kElem.m_nItemNum;
 			if( kElem.GetExtra() > 0 )
-				nItemNum -= kElem.GetExtra();			
-							
+				nItemNum -= kElem.GetExtra();
+
 			TCHAR szTemp[ 32 ];
 			FLSPrintf( szTemp, _countof( szTemp ), "%d", nItemNum );
 			CSize size = m_p2DRender->m_pFont->GetTextExtent( szTemp );
 
 			m_p2DRender->TextOut( pt.x + 32 - size.cx, pt.y + 32 - size.cy, szTemp, CWndCM::COUNT_COLOR );
-			p2DRender->SetFont( pOldFont ); 
+			p2DRender->SetFont( pOldFont );
 		}
-		
+
 		//Name
 		strBuffer = CString( pData->szItemName );
 		int nReduceCount = 0;
@@ -5695,7 +5695,7 @@ void CWndCM_Sub1List::OnDraw( C2DRender* p2DRender )
 
 			renderBoxRect.top = renderBoxRect.top + 5 + (nIndex)*CM_LIST_HEIGHT,
 			renderBoxRect.bottom = renderBoxRect.top + 39;
-	
+
 			p2DRender->RenderFillRect( renderBoxRect, CWndCM::SELECT1_COLOR );
 			p2DRender->RenderRect( renderBoxRect, CWndCM::SELECT2_COLOR );
 
@@ -5703,7 +5703,7 @@ void CWndCM_Sub1List::OnDraw( C2DRender* p2DRender )
 
 		++nIndex;
 	}
-	
+
 }
 
 void CWndCM_Sub1List::OnPage( BOOL bOn  )
@@ -5733,7 +5733,7 @@ BOOL CWndCM_Sub1List::ReadTreeFile( const char* szFileName )
 
 	if( !m_mapTreeData.empty( ) )
 		AssDeleter< mapTreeDataContainer > ( ) ( m_mapTreeData );
-	
+
 	// The root is created by the program
 	TREEDATA* pRootData = new TREEDATA;
 	pRootData->_dwKey = NULL_ID;
@@ -5751,11 +5751,11 @@ BOOL CWndCM_Sub1List::ReadTreeFile( const char* szFileName )
 		TREEDATA* pData = new TREEDATA;
 		pData->_dwKey = dwKey; // ID;
 		FLASSERT( pData->_dwKey != 0 );
-	
+
 		script.GetToken();	// {
 
 		int nBlock = 1;
-	
+
 		while( nBlock > 0 && script.tok != FINISHED )
 		{
 			script.GetToken();
@@ -5768,7 +5768,7 @@ BOOL CWndCM_Sub1List::ReadTreeFile( const char* szFileName )
 				--nBlock;
 			}
 			else if( script.Token == _T( "parent" ) )
-			{	
+			{
 				script.GetToken(); // (
 				pData->_dwParentKey = script.GetNumber( );
 				script.GetToken(); // )
@@ -5840,7 +5840,7 @@ void CWndCM_Sub1List::MakeTreeItem( )
 		TREEDATA* pRootData = RootIter->second;
 		pRootTree = pWndTree->InsertItem( NULL, pRootData->_strTitle, pRootData->_dwKey );
 	}
-	else 
+	else
 	{
 		FLERROR_LOG( PROGRAM_NAME, "cannot find root" );
 		FLASSERT( 0 );
@@ -5947,8 +5947,8 @@ void CWndCM_Sub1List::MakeListItem( )
 
 }
 
-const int CWndCM_Sub1List::m_snButtonID[CWndCM_Sub1List::MAX_PAGE] = 
-	{ WIDC_BUTTON8, WIDC_BUTTON9, WIDC_BUTTON10, WIDC_BUTTON11, WIDC_BUTTON12, 
+const int CWndCM_Sub1List::m_snButtonID[CWndCM_Sub1List::MAX_PAGE] =
+	{ WIDC_BUTTON8, WIDC_BUTTON9, WIDC_BUTTON10, WIDC_BUTTON11, WIDC_BUTTON12,
 		WIDC_BUTTON13, WIDC_BUTTON14, WIDC_BUTTON15, WIDC_BUTTON16, WIDC_BUTTON17 };
 
 void CWndCM_Sub1List::UpdatePageButton( )
@@ -6015,7 +6015,7 @@ void CWndCM_Sub1List::UpdateCheckButton_Grade( )
 int CWndCM_Sub1List::GetLastPageSet( )
 {
 	int nSet = m_nPageMax / MAX_PAGE;
-	return nSet; 
+	return nSet;
 }
 
 int CWndCM_Sub1List::PageIdToIndex( )
@@ -6047,7 +6047,7 @@ BOOL CWndCM_Sub1List::InitSearch( )
 	UpdateCheckButton_Grade( );
 
 	CString strBuffer;
-	
+
 	//Level range
 	CWndEdit* pWndEdit = NULL;
 	pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
@@ -6085,7 +6085,7 @@ BOOL CWndCM_Sub1List::InitSearch( )
 	{
 		pWndEdit->SetString( "" );
 	}
-	
+
 	//combo
 	CWndComboBox* pCombo = ( CWndComboBox* )GetDlgItem( WIDC_COMBOBOX1 );
 	if( pCombo )
@@ -6164,7 +6164,7 @@ BOOL CWndCM_Sub1List::PutTooltip( const int nListIndex )
 
 	FLItemElem* pItemElem = &pData->kItemElem;
 	g_WndMng.PutToolTip_Item( pItemElem, point2, &kRectBox, -1 );
-		
+
 	return TRUE;
 }
 
@@ -6182,7 +6182,7 @@ void CWndCM_Sub1List::SetTotalItemNum( const int nNum )
 void CWndCM_Sub1List::SetListData( const FLPacket_SearchAck::SaleInfoVec& vecData )
 {
 	m_vecListData = vecData;
-	
+
 	//Refresh list
 	MakeListItem( );
 	m_bReceivedData = TRUE;
@@ -6213,7 +6213,7 @@ void CWndCM_Sub1List::MakePacketData( FLPacket_SearchReq& kPacket )
 	pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT1 );
 	if( pEdit )
 		pEdit->GetEditNum( nLevelMin );
-	
+
 	pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT5 );
 	if( pEdit )
 		pEdit->GetEditNum( nLevelMax );
@@ -6235,7 +6235,7 @@ void CWndCM_Sub1List::MakePacketData( FLPacket_SearchReq& kPacket )
 	pEdit = ( CWndEdit* )GetDlgItem( WIDC_EDIT3 );
 	if( pEdit )
 		pEdit->GetEditNum( nEnchantLevelMax );
-	
+
 	//Search term
 	CString strSearchString;
 	int nComboSelected = -1;
@@ -6268,7 +6268,7 @@ void CWndCM_Sub1List::MakePacketData( FLPacket_SearchReq& kPacket )
 				dwType1 = pData->_dwType[0];
 				dwType2 = pData->_dwType[1];
 			}
-			
+
 		}
 	}
 
@@ -6348,16 +6348,16 @@ BOOL CWndCM_Sub1List::SendPacket_Search( DWORD dwBtnId, int nPage )
 	{
 		//When the search button was used ( no sorting, no page )
 		MakePacketData( kPacket );
-	
+
 		//When a search is performed with the search button, the search options must be saved.
 		m_kOldPacket = kPacket;
 
 		//For showing a message if there are no items after pressing the search button
 		m_bPushedSearch = TRUE;
 	}
-	
+
 	g_DPlay.SendPacket( &kPacket );
-	
+
 	return TRUE;
 }
 
@@ -6371,7 +6371,7 @@ BOOL CWndCM_Sub1List::SendPacket_Buy( )
 		{
 			return FALSE;
 		}
-        
+
 		FLOneSaleInfo* pData = ( FLOneSaleInfo* )pList->GetItemDataPtr( nItem );
 		if( pData )
 		{
@@ -6404,9 +6404,9 @@ void CWndCM_Sub1List::SendPacket_MovePageSet( const int nType )
 	switch( nType )
 	{
 	case FIRST_PAGE_SET :	//First
-		m_nPageSet = 0;	
+		m_nPageSet = 0;
 		m_nCurPageButtonID = m_snButtonID[0];
-		break;	
+		break;
 
 	case PREVIOUS_PAGE_SET : //Back one page set
 		{
@@ -6430,7 +6430,7 @@ void CWndCM_Sub1List::SendPacket_MovePageSet( const int nType )
 				break;
 			}
 		}
-		break;	
+		break;
 
 	case NEXT_PAGE_SET :	//Forward one page set
 		{
@@ -6453,7 +6453,7 @@ void CWndCM_Sub1List::SendPacket_MovePageSet( const int nType )
 				break;
 			}
 		}
-		break;  
+		break;
 
 	case LAST_PAGE_SET :	//Last
 		{
@@ -6464,7 +6464,7 @@ void CWndCM_Sub1List::SendPacket_MovePageSet( const int nType )
 			int nMax = m_nPageMax - ( (int)(m_nPageMax / MAX_PAGE) * MAX_PAGE );
 			m_nCurPageButtonID = m_snButtonID[nMax];
 		}
-		break;  
+		break;
 
 	default:
 		FLASSERT( 0 );
@@ -6479,7 +6479,7 @@ void CWndCM_Sub1List::SendPacket_MovePageSet( const int nType )
 		m_nCurPageButtonID = nOldCurrPageButtonID;
 		return;
 	}
-	
+
 	//Page info request
 	int nIndex = PageIdToIndex( );
 	nIndex = m_nPageSet * MAX_PAGE + nIndex;	//Final index calculated with page set = 10
@@ -6514,15 +6514,15 @@ CWndCM_Sub2Registration::~CWndCM_Sub2Registration( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndCM_Sub2Registration::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndCM_Sub2Registration::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADE_REGISTER, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndCM_Sub2Registration::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndCM_Sub2Registration::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	//Height of items placed in the list box
@@ -6536,7 +6536,7 @@ void CWndCM_Sub2Registration::OnInitialUpdate()
 	CWndStatic* pWndTotal = ( CWndStatic* )GetDlgItem( WIDC_STATIC4 );
 	if( pWndTotal )
 		pWndTotal->AddWndStyle( WSS_MONEY );
-	
+
 	// Moves the window to the center.
 	MoveParentCenter();
 
@@ -6544,7 +6544,7 @@ void CWndCM_Sub2Registration::OnInitialUpdate()
 	if( pWnd )
 		pWnd->SetTitle( "" );
 
-} 
+}
 
 //BOOL CWndConsignmentMarket::Process( void )
 
@@ -6584,12 +6584,12 @@ BOOL CWndCM_Sub2Registration::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pW
 			m_pWndMsgBox_ConfirmReg->Destroy( );
 		}
 	}
-   
+
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndCM_Sub2Registration::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndCM_Sub2Registration::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	//2 : DBL CLICK
 	switch( nID )
 	{
@@ -6646,10 +6646,10 @@ BOOL CWndCM_Sub2Registration::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndCM_Sub2Registration::OnDraw( C2DRender* p2DRender ) 
+void CWndCM_Sub2Registration::OnDraw( C2DRender* p2DRender )
 {
 	CWndListBox* pList = ( CWndListBox* )GetDlgItem( WIDC_LISTBOX1 );
 	if( NULL == pList )
@@ -6711,21 +6711,21 @@ void CWndCM_Sub2Registration::OnDraw( C2DRender* p2DRender )
 		//count
 		if( pProp->dwPackMax > 1 )
 		{
-			CD3DFont* pOldFont = p2DRender->GetFont(); 
-			p2DRender->SetFont( CWndBase::m_Theme.m_pFontWndTitle ); 
+			CD3DFont* pOldFont = p2DRender->GetFont();
+			p2DRender->SetFont( CWndBase::m_Theme.m_pFontWndTitle );
 
 			int nItemNum	= kElem.m_nItemNum;
 			if( kElem.GetExtra() > 0 )
-				nItemNum -= kElem.GetExtra();			
-							
+				nItemNum -= kElem.GetExtra();
+
 			TCHAR szTemp[ 32 ];
 			FLSPrintf( szTemp, _countof( szTemp ), "%d", nItemNum );
 			CSize size = m_p2DRender->m_pFont->GetTextExtent( szTemp );
 
 			m_p2DRender->TextOut( pt.x + 32 - size.cx, pt.y + 32 - size.cy, szTemp, CWndCM::COUNT_COLOR );
-			p2DRender->SetFont( pOldFont ); 
+			p2DRender->SetFont( pOldFont );
 		}
-		
+
 		//Name
 		strBuffer = CString( pData->szItemName );
 		if( strBuffer.GetLength() > 20 )
@@ -6768,7 +6768,7 @@ void CWndCM_Sub2Registration::OnDraw( C2DRender* p2DRender )
 
 		if( pData->dwRemainSec > 0 )
 			p2DRender->TextOut( kRect.left + 620, kRect.top + nHeightGap + (nIndex)*CM_LIST_HEIGHT, strBuffer.GetString(), CWndCM::TEXT_COLOR );
-		else 
+		else
 			p2DRender->TextOut( kRect.left + 620, kRect.top + nHeightGap + (nIndex)*CM_LIST_HEIGHT, strBuffer.GetString(), CWndCM::TEXT_COLOR_WARNING );
 
 		//Line
@@ -6787,7 +6787,7 @@ void CWndCM_Sub2Registration::OnDraw( C2DRender* p2DRender )
 
 			renderBoxRect.top = renderBoxRect.top + 5 + (nIndex)*CM_LIST_HEIGHT,
 			renderBoxRect.bottom = renderBoxRect.top + 39;
-	
+
 			p2DRender->RenderFillRect( renderBoxRect, CWndCM::SELECT1_COLOR );
 			p2DRender->RenderRect( renderBoxRect, CWndCM::SELECT2_COLOR );
 		}
@@ -6819,10 +6819,10 @@ BOOL CWndCM_Sub2Registration::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 	if( pWndFrame->GetWndId() != APP_INVENTORY )
 	{
-		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TRADESYSTEM_ITEMREGIST02 ) ); //"Only inventory items can be registered ID needed" );		
+		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_TRADESYSTEM_ITEMREGIST02 ) ); //"Only inventory items can be registered ID needed" );
 		return FALSE;
 	}
-	
+
 	FLItemElem* pTempElem = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
 	if( !pTempElem )
 		return FALSE;
@@ -6956,7 +6956,7 @@ BOOL CWndCM_Sub2Registration::PutTooltip( const int nListIndex )
 
 	FLItemElem* pItemElem = &pData->kItemElem;
 	g_WndMng.PutToolTip_Item( pItemElem, point2, &kRectBox, -1 );
-		
+
 	return TRUE;
 }
 
@@ -7037,7 +7037,7 @@ void CWndCM_Sub2Registration::SendPacket_CancelReg( )
 void CWndCM_Sub2Registration::SendPacket_Tax( const int nPrice )
 {
 	FLPacket_CalcTaxReq kPacket;
-	kPacket.m_nPrice = nPrice; 
+	kPacket.m_nPrice = nPrice;
 	g_DPlay.SendPacket( &kPacket );
 }
 
@@ -7077,7 +7077,7 @@ void CWndCM_Sub2Registration::SendPakcet_Registration( )
 		g_WndMng.OpenMessageBox( "Check count!!" );
 		return;
 	}
-	
+
 	//sendpacket
 	FLPacket_RegistReq kPacket;
 	kPacket.m_dwItemObjID = m_dwRegItemId;
@@ -7101,15 +7101,15 @@ CWndCM_Sub3Calculation::~CWndCM_Sub3Calculation( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndCM_Sub3Calculation::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndCM_Sub3Calculation::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADE_MASSAGE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndCM_Sub3Calculation::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndCM_Sub3Calculation::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	//Height of items placed in the list box
@@ -7126,7 +7126,7 @@ void CWndCM_Sub3Calculation::OnInitialUpdate()
 	CWndStatic* pWnd = ( CWndStatic* )GetDlgItem( WIDC_STATIC3 );
 	if( pWnd )
 		pWnd->SetTitle( "" );
-} 
+}
 
 //BOOL CWndCM_Sub3Calculation::Process( void )
 
@@ -7154,12 +7154,12 @@ BOOL CWndCM_Sub3Calculation::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWn
 		}
 
 	}
-   
+
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndCM_Sub3Calculation::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndCM_Sub3Calculation::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_BUTTON1:	//Item( sorting )
@@ -7187,8 +7187,8 @@ BOOL CWndCM_Sub3Calculation::OnChildNotify( UINT message, UINT nID, LRESULT* pLR
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndCM_Sub3Calculation::OnMouseMove(UINT nFlags, CPoint point)
 {
@@ -7202,7 +7202,7 @@ void CWndCM_Sub3Calculation::OnMouseMove(UINT nFlags, CPoint point)
 }
 
 typedef FLPacket_SaleGoldInfoListAck::SaleGoldInfoVec::iterator SaleGoldIter;
-void CWndCM_Sub3Calculation::OnDraw( C2DRender* p2DRender ) 
+void CWndCM_Sub3Calculation::OnDraw( C2DRender* p2DRender )
 {
 	CWndListBox* pList = ( CWndListBox* )GetDlgItem( WIDC_LISTBOX1 );
 	if( NULL == pList )
@@ -7253,21 +7253,21 @@ void CWndCM_Sub3Calculation::OnDraw( C2DRender* p2DRender )
 		//count
 		if( pProp->dwPackMax > 1 )
 		{
-			CD3DFont* pOldFont = p2DRender->GetFont(); 
-			p2DRender->SetFont( CWndBase::m_Theme.m_pFontWndTitle ); 
+			CD3DFont* pOldFont = p2DRender->GetFont();
+			p2DRender->SetFont( CWndBase::m_Theme.m_pFontWndTitle );
 
 			int nItemNum	= kElem.m_nItemNum;
 			if( kElem.GetExtra() > 0 )
-				nItemNum -= kElem.GetExtra();			
-							
+				nItemNum -= kElem.GetExtra();
+
 			TCHAR szTemp[ 32 ];
 			FLSPrintf( szTemp, _countof( szTemp ), "%d", nItemNum );
 			CSize size = m_p2DRender->m_pFont->GetTextExtent( szTemp );
 
 			m_p2DRender->TextOut( pt.x + 32 - size.cx, pt.y + 32 - size.cy, szTemp, CWndCM::COUNT_COLOR );
-			p2DRender->SetFont( pOldFont ); 
+			p2DRender->SetFont( pOldFont );
 		}
-		
+
 		//Name
 		strBuffer = CString( pData->kItemElem.m_szItemText );
 		if( strBuffer.GetLength() > 20 )
@@ -7312,7 +7312,7 @@ void CWndCM_Sub3Calculation::OnDraw( C2DRender* p2DRender )
 
 			renderBoxRect.top = renderBoxRect.top + 5 + (nIndex)*CM_LIST_HEIGHT,
 			renderBoxRect.bottom = renderBoxRect.top + 39;
-	
+
 			p2DRender->RenderFillRect( renderBoxRect, CWndCM::SELECT1_COLOR );
 			p2DRender->RenderRect( renderBoxRect, CWndCM::SELECT2_COLOR );
 		}
@@ -7457,7 +7457,7 @@ BOOL CWndCM_Sub3Calculation::PutTooltip( const int nListIndex )
 
 	FLItemElem* pItemElem = &pData->kItemElem;
 	g_WndMng.PutToolTip_Item( pItemElem, point2, &kRectBox, -1 );
-		
+
 	return TRUE;
 }
 
@@ -7477,15 +7477,15 @@ CWndInputNumCommon2::~CWndInputNumCommon2( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndInputNumCommon2::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndInputNumCommon2::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TRADE_TRADE, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndInputNumCommon2::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndInputNumCommon2::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	SetTargetWnd( WIDC_EDIT1 );
@@ -7515,10 +7515,10 @@ void CWndInputNumCommon2::OnInitialUpdate()
 
 	//Disable confirm button
 	EnableChildWnd( WIDC_BUTTON13, FALSE );
-		
+
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndInputNumCommon2::Process( void )
 {
@@ -7527,12 +7527,12 @@ BOOL CWndInputNumCommon2::Process( void )
 
 BOOL CWndInputNumCommon2::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-   
+
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndInputNumCommon2::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndInputNumCommon2::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_BUTTON13:	//OK
@@ -7566,11 +7566,11 @@ BOOL CWndInputNumCommon2::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 		AddCount( 1 );
 		break;
 
-	case WIDC_EDIT1:				
-	case WIDC_EDIT2:				
+	case WIDC_EDIT1:
+	case WIDC_EDIT2:
 		SetTargetWnd( nID );
 		break;
-		
+
 	case WIDC_BUTTON1: AddString( "1" );		break;		//1
 	case WIDC_BUTTON2: AddString( "2" );		break;		//2
 	case WIDC_BUTTON3: AddString( "3" );		break;		//3
@@ -7600,8 +7600,8 @@ BOOL CWndInputNumCommon2::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 	}
 
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 int CWndInputNumCommon2::GetCount( )
 {
@@ -7633,7 +7633,7 @@ __int64 CWndInputNumCommon2::GetTotalPrice( )
 }
 
 
-void CWndInputNumCommon2::OnDraw( C2DRender* p2DRender ) 
+void CWndInputNumCommon2::OnDraw( C2DRender* p2DRender )
 {
 	UpdateTotalMoney( );
 
@@ -7804,7 +7804,7 @@ void CWndInputNumCommon2::AddString( const char* szString )
 		}
 	}
 	//Amount
-	else if( WIDC_EDIT2 == m_dwTargetWnd )	
+	else if( WIDC_EDIT2 == m_dwTargetWnd )
 	{
 		__int64 n64Price = 0;
 		pWndTargetEdit->GetEditNum64( n64Price );
@@ -7860,7 +7860,7 @@ void CWndInputNumCommon2::UpdateTotalMoney( )
 		EnableChildWnd( WIDC_BUTTON13, FALSE );
 		return;
 	}
-	
+
 	const __int64 n64BasePrice = 1000000;	//Million
 
 	CWndStatic* pWndTotalMoney = ( CWndStatic* )GetDlgItem( WIDC_STATIC5 );
@@ -7888,7 +7888,7 @@ void CWndInputNumCommon2::UpdateTotalMoney( )
 		{
 			dwColor = 0xff663300;  //Brown
 		}
-		
+
 
 		CString strBuffer;
 		strBuffer.Format( "%I64d", n64Total );
@@ -7957,20 +7957,20 @@ CWndComposeTwohandWeapon::~CWndComposeTwohandWeapon( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndComposeTwohandWeapon::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndComposeTwohandWeapon::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_WEAPONMERGE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndComposeTwohandWeapon::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndComposeTwohandWeapon::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
-	
+
 	ResetSlot( SLOT_MAX );	//Initialize all slots
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndComposeTwohandWeapon::Process( void )
 {
@@ -7997,7 +7997,7 @@ BOOL CWndComposeTwohandWeapon::Process( void )
 
 	//discern slot
 	CRect rectSlot;
-	FLItemElem* pItem = NULL; 
+	FLItemElem* pItem = NULL;
 	if( NULL_ID != m_dwSlotItem[SLOT_1] && PtInRect( pWndSlot1->rect, point ) )
 	{
 		//1st weapon slot
@@ -8048,16 +8048,16 @@ BOOL CWndComposeTwohandWeapon::OnCommand( UINT nID, DWORD dwMessage, CWndBase* p
 				Destroy( );
 		}
 	}
-		
+
 
  	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndComposeTwohandWeapon::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndComposeTwohandWeapon::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
-	case WIDC_BUTTON1: 
+	case WIDC_BUTTON1:
 		if( NULL_ID == m_dwSlotItem[ SLOT_3 ] )
 		{
 			//Show messagebox when no cash item is registered
@@ -8076,7 +8076,7 @@ BOOL CWndComposeTwohandWeapon::OnChildNotify( UINT message, UINT nID, LRESULT* p
 		}
 		break;
 
-	case WIDC_BUTTON2: 
+	case WIDC_BUTTON2:
 		if( NULL_ID != m_dwSlotItem[SLOT_1] || NULL_ID != m_dwSlotItem[SLOT_2] || NULL_ID != m_dwSlotItem[SLOT_3] )
 		{
 			//Show messagebox if even one is registered
@@ -8095,11 +8095,11 @@ BOOL CWndComposeTwohandWeapon::OnChildNotify( UINT message, UINT nID, LRESULT* p
 
 	default: break;
 	}
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
 
-void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender ) 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
+
+void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender )
 {
 	if( false == m_strEditString.IsEmpty() )
 		p2DRender->TextOut_EditString( 230, 16, m_strEditString );
@@ -8109,7 +8109,7 @@ void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender )
 	{
 		if( NULL_ID == m_dwSlotItem[ i ] )
 			continue;
-		
+
 		pItem = g_pPlayer->m_Inventory.GetAtId( m_dwSlotItem[ i ] );
 
 
@@ -8151,7 +8151,7 @@ void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender )
 	viewport.MinZ   = 0.0f;
 	viewport.MaxZ   = 1.0f;
 	pd3dDevice->SetViewport(&viewport);
-	
+
 	pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER, 0xffa08080, 1.0f, 0 ) ;
 
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
@@ -8162,8 +8162,8 @@ void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender )
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
 
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 
 
 
@@ -8179,7 +8179,7 @@ void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender )
 	FLOAT fov = D3DX_PI/4.0f; //4.0f;//796.0f;
 	FLOAT h = cos(fov/2) / sin(fov/2);
 	FLOAT w = h * fAspect;
-	
+
 	D3DXMatrixOrthoLH( &matProj, w, h, CWorld::m_fNearPlane - 0.01f, CWorld::m_fFarPlane );
 	pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
 
@@ -8213,16 +8213,16 @@ void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender )
 
 
 	D3DXMatrixRotationZ( &matRot1, DEGREETORADIAN(90) );
-	
+
 	static const float fCon = m_sfDirectTimeMAX / D3DX_PI * 2.0f;
 	m_fDTime += _GetDeltaTimeSec( );
-	
+
 	//If a cutscene is playing, gradually spin faster
 	if( m_bOnDirection )
 	{
 		m_fDTime += ( m_fDirectTime / fCon );
 		float fScaleXYZ = ( m_sfDirectTimeMAX - m_fDirectTime );
-		
+
 		float fScale = m_sfDirectTimeMAX - m_fDirectTime;
 		if( fScale < 2.0f )
 		{
@@ -8236,7 +8236,7 @@ void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender )
 
 	D3DXMatrixRotationY( &matRot2, m_fDTime );
 	D3DXMatrixMultiply( &matRot1, &matRot1,&matRot2);
-	
+
 	D3DXMatrixMultiply(&matWorld,&matWorld,&matScale);
 	D3DXMatrixMultiply(&matWorld, &matWorld,&matRot1);
 	D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
@@ -8247,17 +8247,17 @@ void CWndComposeTwohandWeapon::OnDraw( C2DRender* p2DRender )
 	::SetTransformView( matView );
 	::SetTransformProj( matProj );
 
-	
+
 	float fBlend = ( m_sfDirectTimeMAX - m_fDirectTime ) * ( 1.0f/m_sfDirectTimeMAX ) * 255.0f;
 
 	pItemModel->SetBlendFactor( (DWORD)fBlend );
 	pItemModel->Render(pd3dDevice, &matWorld);
-	
+
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
-	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE ); 
+	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 
 }
 
@@ -8277,9 +8277,9 @@ void CWndComposeTwohandWeapon::ReceivedPacket_Result( const DWORD dwResult )
 		{
 			//ok
 		}
-		else 
+		else
 		{
-			ResetSlot( SLOT_2 ); 
+			ResetSlot( SLOT_2 );
 		}
 	}
 // 		// Cannot merge at all.
@@ -8298,7 +8298,7 @@ CRect CWndComposeTwohandWeapon::GetSlotRect( int nSlot )
 	case SLOT_1: dwWndId = WIDC_PICTURE1; break;
 	case SLOT_2: dwWndId = WIDC_PICTURE2; break;
 	case SLOT_3: dwWndId = WIDC_PICTURE3; break;
-	default: 
+	default:
 		FLASSERT( 0 );
 		break;
 	}
@@ -8353,7 +8353,7 @@ void CWndComposeTwohandWeapon::ResetSlot( int nSlot )
 	case SLOT_3:	//Cash
 		if( pItemElem )
 			pItemElem->SetExtra( 0 );
-		
+
 		m_dwSlotItem[ nSlot ] = NULL_ID;
 		break;
 
@@ -8394,7 +8394,7 @@ void CWndComposeTwohandWeapon::UpdateSlot( )
 		pItemElem = g_pPlayer->m_Inventory.GetAtId( m_dwSlotItem[ i ] );
 		if( NULL == pItemElem )
 		{
-			ResetSlot( i );	
+			ResetSlot( i );
 		}
 	}
 }
@@ -8412,7 +8412,7 @@ void CWndComposeTwohandWeapon::UpdateOptionTip( FLItemElem* pItem )
 		rect.DeflateRect( 2, 2, 14, 2 );
 		m_strEditString.Adjust( GetFont(), &rect );
 	}
-	
+
 	if( NULL == pItem )
 	{
 		m_strEditString.AddString( prj.GetText( TID_MMI_TWOHANDEDWEAPONMERGE_INFOTEXT01 ) );		//Only some can be extracted.
@@ -8420,7 +8420,7 @@ void CWndComposeTwohandWeapon::UpdateOptionTip( FLItemElem* pItem )
 	}
 
 	MakeTipTex( pItem, &m_strEditString );
-		
+
 }
 
 BOOL IsDst_Rate( int nDstParam );
@@ -8439,7 +8439,7 @@ BOOL CWndComposeTwohandWeapon::MakeTipTex( FLItemElem* pItem, CEditString* pEdit
 	//1. Normal refinement damage ?
 	BOOL bAddedOption = FALSE;
 	const DWORD dwCombinedAddDamage = pItem->GetMinAddDamage();
-	
+
 	if( dwCombinedAddDamage > 0 )
 	{
 		pEdit->AddString( "\n" );
@@ -8457,7 +8457,7 @@ BOOL CWndComposeTwohandWeapon::MakeTipTex( FLItemElem* pItem, CEditString* pEdit
 		strTemp = *pEdit;
 
 	g_WndMng.PutPiercingOpt( pItem, pEdit, 0 );
-	
+
 	if( FALSE == bAddedOption && strTemp != *pEdit )
 		bAddedOption = TRUE;
 
@@ -8468,12 +8468,12 @@ BOOL CWndComposeTwohandWeapon::MakeTipTex( FLItemElem* pItem, CEditString* pEdit
 	g_WndMng.PutRandomOpt( pItem, pEdit, 0 );
 	if( FALSE == bAddedOption && strTemp != *pEdit )
 		bAddedOption = TRUE;
-	
+
 	//4. Awakening option
 	PT_ITEM_SPEC pItemProp = pItem->GetProp( );
 	if( NULL == pItemProp )
 		return FALSE;
-	
+
 	if( FALSE == bAddedOption )
 		strTemp = *pEdit;
 
@@ -8485,7 +8485,7 @@ BOOL CWndComposeTwohandWeapon::MakeTipTex( FLItemElem* pItem, CEditString* pEdit
 		//Pass if it is an awakening-protected option
 		if( pItem->IsSetSafeGuardRandomOptionExtensionFlag() == true )
 			continue;
-		
+
 		if( IsDst_Rate( wDstID ) == TRUE )
 		{
 			if( wDstID == DST_ATTACKSPEED )
@@ -8594,7 +8594,7 @@ BOOL CWndComposeTwohandWeapon::PutItem( int nSlot, DWORD dwItemId )
 	BOOL bOK = TRUE;
 	switch( nSlot )
 	{
-	case SLOT_1:		
+	case SLOT_1:
 		{
 			PT_ITEM_SPEC pSpec = pItem->GetProp( );
 			if( NULL == pSpec )
@@ -8754,7 +8754,7 @@ BOOL CWndComposeTwohandWeapon::PutItem( int nSlot, DWORD dwItemId )
 		}
 		break;
 
-	default: 
+	default:
 		break;
 	}
 
@@ -8796,7 +8796,7 @@ void CWndComposeTwohandWeapon::OnLButtonDown( UINT nFlags, CPoint point )
 		FLERROR_LOG( PROGRAM_NAME, _T( "cannot find item objid:%d" ), m_dwSlotItem[nSlot] );
 		return;
 	}
-	
+
 	m_GlobalShortcut.m_pFromWnd = this;
 	m_GlobalShortcut.m_dwShortcut = SHORTCUT_ITEM;
 	m_GlobalShortcut.m_dwType     = ITYPE_ITEM;
@@ -8872,7 +8872,7 @@ BOOL CWndComposeTwohandWeapon::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	}
 
 	return TRUE;
-	
+
 }
 
 //--------------------------------------------------------------------------------------------------------------------------------------
@@ -8897,25 +8897,25 @@ CWndCancel_ComposeWeapon::~CWndCancel_ComposeWeapon( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndCancel_ComposeWeapon::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndCancel_ComposeWeapon::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_WEAPONMERGE_CANCEL, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndCancel_ComposeWeapon::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndCancel_ComposeWeapon::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	m_texGauFillNormal.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndColoGageBar01.tga" ), 0xffff00ff, TRUE );
 
 	//test
 	Reset( );
-		
+
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndCancel_ComposeWeapon::Process( void )
 {
@@ -8940,7 +8940,7 @@ BOOL CWndCancel_ComposeWeapon::Process( void )
 
 	//discern slot
 	CRect rectSlot;
-	FLItemElem* pItem = NULL; 
+	FLItemElem* pItem = NULL;
 	if( NULL_ID != m_dwSlotItem && PtInRect( pWndSlot1->rect, point ) )
 	{
 		//1st weapon slot
@@ -8976,11 +8976,11 @@ BOOL CWndCancel_ComposeWeapon::OnCommand( UINT nID, DWORD dwMessage, CWndBase* p
 
 	}
 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndCancel_ComposeWeapon::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndCancel_ComposeWeapon::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_START:
@@ -8995,13 +8995,13 @@ BOOL CWndCancel_ComposeWeapon::OnChildNotify( UINT message, UINT nID, LRESULT* p
 	case WIDC_CANCEL:
 		Destroy( );
 		break;
-	
+
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndCancel_ComposeWeapon::OnDraw( C2DRender* p2DRender ) 
+void CWndCancel_ComposeWeapon::OnDraw( C2DRender* p2DRender )
 {
 	if( NULL_ID != m_dwSlotItem )
 	{
@@ -9034,7 +9034,7 @@ BOOL CWndCancel_ComposeWeapon::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( APP_INVENTORY == pWndFrame->GetWndId( ) || APP_BAG_EX == pWndFrame->GetWndId( ) )
 	{
 		WNDCTRL* pWndSlot1 = GetWndCtrl( WIDC_PICTURE1 );
-	
+
 		if( NULL == pWndSlot1 )
 			return FALSE;
 
@@ -9044,7 +9044,7 @@ BOOL CWndCancel_ComposeWeapon::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			//1st weapon slot
 			SetSlotItem( pShortcut->m_dwId );
 		}
-		
+
 	}
 
 	return TRUE;
@@ -9062,8 +9062,8 @@ void CWndCancel_ComposeWeapon::OnLButtonDown( UINT nFlags, CPoint point )
 		return;
 
 	int nSlot = -1;
-	
-    if( PtInRect( &pWndSlot1->rect, point ) )
+
+	if( PtInRect( &pWndSlot1->rect, point ) )
 	{
 		//ok
 		//Determine the slot and put the info into shortcut.
@@ -9073,7 +9073,7 @@ void CWndCancel_ComposeWeapon::OnLButtonDown( UINT nFlags, CPoint point )
 			FLERROR_LOG( PROGRAM_NAME, _T( "cannot find item objid:%d" ), m_dwSlotItem );
 			return;
 		}
-		
+
 		m_GlobalShortcut.m_pFromWnd = this;
 		m_GlobalShortcut.m_dwShortcut = SHORTCUT_ITEM;
 		m_GlobalShortcut.m_dwType     = ITYPE_ITEM;
@@ -9123,7 +9123,7 @@ void CWndCancel_ComposeWeapon::SetSlotItem( DWORD dwItemId )
 
 	////Required Penya
 
-	//case ITEM_GRADE_NORMAL: 
+	//case ITEM_GRADE_NORMAL:
 
 	//case ITEM_GRADE_UNIQUE:
 
@@ -9252,18 +9252,18 @@ HRESULT CWndCancel_ComposeWeapon::RestoreDeviceObjects()
 	CWndBase::RestoreDeviceObjects();
 	if( m_pGauge == NULL )
 	{
-		m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 
+		m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC,
 			D3DFVF_TEXTUREVERTEX2, D3DPOOL_DEFAULT, &m_pGauge, NULL );
 	}
 
 	FLASSERT( m_pGauge );
-	
+
 	return S_OK;
 }
 HRESULT CWndCancel_ComposeWeapon::InvalidateDeviceObjects()
 {
 	CWndBase::InvalidateDeviceObjects();
-    SAFE_RELEASE( m_pGauge );
+	SAFE_RELEASE( m_pGauge );
 
 	return S_OK;//return S_OK;
 }
@@ -9292,23 +9292,23 @@ CWndChangeLook::~CWndChangeLook( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndChangeLook::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndChangeLook::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_LOOKCHANGE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndChangeLook::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndChangeLook::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
 	ResetSlot( SLOT_MAX );
 	UpdateButton( );
-		
+
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndChangeLook::Process( void )
 {
@@ -9323,7 +9323,7 @@ BOOL CWndChangeLook::Process( void )
 
 	//discern slot
 	CRect rectSlot;
-	FLItemElem* pItem = NULL; 
+	FLItemElem* pItem = NULL;
 	if( NULL_ID != m_dwSlotItem[SLOT_1] && PtInRect( pWndSlot1->rect, point ) )
 	{
 		//1st weapon slot
@@ -9378,11 +9378,11 @@ BOOL CWndChangeLook::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		}
 	}
 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndChangeLook::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndChangeLook::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_BUTTON1:		//OK
@@ -9406,10 +9406,10 @@ BOOL CWndChangeLook::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	default: break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndChangeLook::OnDraw( C2DRender* p2DRender ) 
+void CWndChangeLook::OnDraw( C2DRender* p2DRender )
 {
 	CRect rect;
 	FLItemElem* pItem = NULL;
@@ -9417,7 +9417,7 @@ void CWndChangeLook::OnDraw( C2DRender* p2DRender )
 	{
 		if( NULL_ID == m_dwSlotItem[ i ] )
 			continue;
-		
+
 		pItem = g_pPlayer->m_Inventory.GetAtId( m_dwSlotItem[ i ] );
 
 		if( pItem )
@@ -9455,7 +9455,7 @@ CRect CWndChangeLook::GetSlotRect( int nSlot )
 	case SLOT_1: dwWndId = WIDC_STATIC1; break;
 	case SLOT_2: dwWndId = WIDC_STATIC2; break;
 	case SLOT_3: dwWndId = WIDC_STATIC3; break;
-	default: 
+	default:
 		FLASSERT( 0 );
 		break;
 	}
@@ -9485,7 +9485,7 @@ void CWndChangeLook::UpdateSlot3( )
 		Destroy( );
 		return;
 	}
-	
+
 	BOOL bNeedCreating = TRUE;
 	if( m_pVirtualRstItem )
 	{
@@ -9556,7 +9556,7 @@ BOOL CWndChangeLook::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	{
 		WNDCTRL* pWndSlot1 = GetWndCtrl( WIDC_STATIC1 );
 		WNDCTRL* pWndSlot2 = GetWndCtrl( WIDC_STATIC2 );
-	
+
 		if( NULL == pWndSlot1 || NULL == pWndSlot2 )
 			return FALSE;
 
@@ -9571,7 +9571,7 @@ BOOL CWndChangeLook::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			//Slot 2
 			RegItem( pShortcut->m_dwId, SLOT_2 );
 		}
-		
+
 	}
 
 	return TRUE;
@@ -9583,7 +9583,7 @@ void CWndChangeLook::OnLButtonDblClk( UINT nFlags, CPoint point )
 	WNDCTRL* pWndSlot2 = GetWndCtrl( WIDC_STATIC2 );
 
 	if( NULL == pWndSlot1 || NULL == pWndSlot2 )
-		return;	
+		return;
 
 	if( PtInRect( pWndSlot1->rect, point ) )
 	{
@@ -9602,7 +9602,7 @@ void CWndChangeLook::ResetSlot( int nSlot )
 
 	switch( nSlot )
 	{
-	case SLOT_1:	
+	case SLOT_1:
 		if( pItemElem )
 			pItemElem->SetExtra( 0 );
 
@@ -9613,7 +9613,7 @@ void CWndChangeLook::ResetSlot( int nSlot )
 		ResetSlot( SLOT_2 );
 		break;
 
-	case SLOT_2:	
+	case SLOT_2:
 		if( pItemElem )
 			pItemElem->SetExtra( 0 );
 
@@ -9706,7 +9706,7 @@ BOOL CWndChangeLook::PutItem( int nSlot, DWORD dwItemId )
 	BOOL bOK = TRUE;
 	switch( nSlot )
 	{
-	case SLOT_1:		
+	case SLOT_1:
 		{
 			PT_ITEM_SPEC pSpec = pItem->GetProp( );
 			if( NULL == pSpec )
@@ -9719,7 +9719,7 @@ BOOL CWndChangeLook::PutItem( int nSlot, DWORD dwItemId )
 				return TRUE;
 			}
 
-			//2. 
+			//2.
 			if( FALSE == pSpec->bCanLooksChange )
 			{
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_LOOKCHANGE08 ) );	// This item cannot have its appearance applied. Please check the item again.
@@ -9794,7 +9794,7 @@ BOOL CWndChangeLook::PutItem( int nSlot, DWORD dwItemId )
 		}
 		break;
 
-	default: 
+	default:
 		break;
 	}
 
@@ -9831,18 +9831,18 @@ CWndTargetInfo_HUD::~CWndTargetInfo_HUD( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndTargetInfo_HUD::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndTargetInfo_HUD::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TARGETINFORNATION, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndTargetInfo_HUD::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndTargetInfo_HUD::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
 
-	CWndStatic* pWndStaticName = (CWndStatic*)GetDlgItem( WIDC_STATIC1 ); 
+	CWndStatic* pWndStaticName = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	if( NULL == pWndStaticName )
 		return;
 
@@ -9902,12 +9902,12 @@ void CWndTargetInfo_HUD::OnInitialUpdate()
 	}
 
 	D3DXMatrixIdentity( &m_kMat );
-		
+
 	// Moves the window to the center.
 	MoveParentCenter();
 
 	Move( m_rectWindow.left, 0 );
-} 
+}
 
 BOOL CWndTargetInfo_HUD::Process( void )
 {
@@ -9922,7 +9922,7 @@ BOOL CWndTargetInfo_HUD::Process( void )
 		SetVisible( OT_MOVER == pFocusObj->GetType() );
 	else
 		SetVisible( FALSE );
-	
+
 	return TRUE;
 }
 
@@ -9933,13 +9933,13 @@ void CWndTargetInfo_HUD::OnDestroyChildWnd( CWndBase* pWndChild )
 
 BOOL CWndTargetInfo_HUD::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndTargetInfo_HUD::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+BOOL CWndTargetInfo_HUD::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndTargetInfo_HUD::PaintFrame( C2DRender* p2DRender )
 {
@@ -9959,7 +9959,7 @@ void CWndTargetInfo_HUD::PaintFrame( C2DRender* p2DRender )
 	CWndNeuz::PaintFrame( p2DRender );
 }
 
-void CWndTargetInfo_HUD::OnDraw( C2DRender* p2DRender ) 
+void CWndTargetInfo_HUD::OnDraw( C2DRender* p2DRender )
 {
 	if( NULL == g_WorldMng() || NULL == g_pPlayer )
 		return;
@@ -9983,7 +9983,7 @@ void CWndTargetInfo_HUD::OnDraw( C2DRender* p2DRender )
 	}
 	else if( pTarget->IsMonster( ) )
 	{
-		DrawMonsterMark( p2DRender, pTarget );		
+		DrawMonsterMark( p2DRender, pTarget );
 	}
 	else if( pTarget->IsCitizen() )
 	{
@@ -9995,9 +9995,9 @@ void CWndTargetInfo_HUD::OnDraw( C2DRender* p2DRender )
 	int nWidget = 0;
 	LPWNDCTRL lpCtrl = NULL;
 	CRect rectGauge;
-	
+
 	//HP
-	nRate = pTarget->GetHitPointPercent( ); 
+	nRate = pTarget->GetHitPointPercent( );
 	if( nRate > 100 )
 		nRate = 100;
 
@@ -10012,7 +10012,7 @@ void CWndTargetInfo_HUD::OnDraw( C2DRender* p2DRender )
 	m_pTheme->RenderGauge( p2DRender, &rectGauge, 0xffffffff, m_pGaugeHP, &m_texGau_HP );
 
 	//MP
-	nRate = pTarget->GetManaPointPercent(); 
+	nRate = pTarget->GetManaPointPercent();
 	if( nRate > 100 )
 		nRate = 100;
 
@@ -10036,8 +10036,8 @@ void CWndTargetInfo_HUD::DrawMonsterMark( C2DRender* p2DRender, CMover* pMover )
 	CString strBuffer( _T("") );
 	int nX = 0;
 	int nY = 0;
-	
-	CWndStatic* pWndStaticName = (CWndStatic*)GetDlgItem( WIDC_STATIC1 ); 
+
+	CWndStatic* pWndStaticName = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	if( NULL == pWndStaticName )
 		return;
 
@@ -10045,7 +10045,7 @@ void CWndTargetInfo_HUD::DrawMonsterMark( C2DRender* p2DRender, CMover* pMover )
 	if( g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) == TRUE )
 	{
 		p2DRender->SetViewport( 0, 0, g_Option.m_nResWidth, g_Option.m_nResHeight );
-		
+
 		CString string;
 		string.Format( prj.GetText( TID_GAME_SELECT_OBJECT_INFORMATION_MONSTER ), pMover->GetHitPoint(), pMover->GetMaxHitPoint() );
 		p2DRender->TextOut( GetClientRect().left+ 20, GetClientRect().bottom + 30, string.GetString() );
@@ -10093,7 +10093,7 @@ void CWndTargetInfo_HUD::DrawMonsterMark( C2DRender* p2DRender, CMover* pMover )
 
 
 
-	
+
 	int nLevel = pMover->GetLevel();
 
 	//Thought of this too carelessly... a bit awkward.. needs optimization
@@ -10127,7 +10127,7 @@ void CWndTargetInfo_HUD::DrawMonsterMark( C2DRender* p2DRender, CMover* pMover )
 		int nStartX = (nTotalSize / kSize.cx) - 1;
 		for( int i = 0; i < 3; ++i)
 		{
-			if( nNofN[i] >= 0 ) 
+			if( nNofN[i] >= 0 )
 			{
 				nX = lpWndCtrl4->rect.left + ( lpWndCtrl4->rect.Width() / 2 - nTotalSize / 2 + ( nStartX * kSize.cx ) );
 				nY = lpWndCtrl4->rect.top + ( lpWndCtrl4->rect.Height() / 2 - ( kSize.cy / 2 ) );
@@ -10172,7 +10172,7 @@ void CWndTargetInfo_HUD::DrawMonsterMark( C2DRender* p2DRender, CMover* pMover )
 		case AREA_DUNGEON:			nKind = 1;		break;
 		case AREA_CASH:				nKind = 2;		break;
 		case AREA_INSTANCE:			nKind = 3;		break;
-		default:	
+		default:
 			break;
 		}
 		m_texRank[nKind][i].Render( p2DRender, lpRankSlot->rect.TopLeft() );
@@ -10192,7 +10192,7 @@ void CWndTargetInfo_HUD::DrawObjectName( C2DRender* p2DRender, const CString str
 	if( NULL == pd3dDevice )
 		return;
 
-	CWndStatic* pWndStaticName = (CWndStatic*)GetDlgItem( WIDC_STATIC1 ); 
+	CWndStatic* pWndStaticName = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	if( NULL == pWndStaticName )
 		return;
 
@@ -10206,7 +10206,7 @@ void CWndTargetInfo_HUD::DrawObjectName( C2DRender* p2DRender, const CString str
 
 	pd3dDevice->SetViewport( &NewViewPort );
 
-	CD3DFont* pOldFont = p2DRender->GetFont(); 
+	CD3DFont* pOldFont = p2DRender->GetFont();
 	CD3DFont* pNewFont = m_Theme.GetFont( _T("FontWndTitle") );
 
 	if( pNewFont )
@@ -10248,7 +10248,7 @@ void CWndTargetInfo_HUD::DrawCitizenMark( C2DRender* p2DRender, CMover* pMover )
 		CString strFilename;
 		strFilename.Format( "%s.tga", pProp->szMarkFileName );
 		m_pTexMark = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), strFilename.GetString() ), 0xffff00ff, TRUE );
-	
+
 		if( m_pTexMark )
 			m_pTexMark->Render( p2DRender, lpWndCtrl4->rect.TopLeft() );
 	}
@@ -10285,14 +10285,14 @@ void CWndTargetInfo_HUD::DrawPlayerMark( C2DRender* p2DRender, CMover* pMover )
 			string.Format( prj.GetText( TID_GAME_SELECT_OBJECT_INFORMATION_PLAYER ), pMover->GetHitPoint(), pMover->GetMaxHitPoint(), pMover->GetGold(), (float)pMover->GetExpPercent()/100.0f, pMover->GetExp1(), pMover->GetMaxExp1() );
 		else
 			string.Format( prj.GetText( TID_GAME_SELECT_OBJECT_INFORMATION_MONSTER ), pMover->GetHitPoint(), pMover->GetMaxHitPoint() );
-		
+
 		p2DRender->TextOut( GetClientRect().left+ 4, GetClientRect().bottom + 48 + 18, string.GetString() );
 
 		p2DRender->SetViewport( m_rectWindow );
 	}
-	
+
 	strBuffer = pMover->GetName();
-	
+
 	DWORD dwColor = C_NORMAL;
 	if( pMover->IsDie( ) )
 		dwColor = C_DIE;
@@ -10302,7 +10302,7 @@ void CWndTargetInfo_HUD::DrawPlayerMark( C2DRender* p2DRender, CMover* pMover )
 	DrawObjectName( p2DRender, strBuffer, dwColor );
 
 	//Mark
-	JobProp* pProperty = prj.GetJobProp( pMover->GetJob() ); 
+	JobProp* pProperty = prj.GetJobProp( pMover->GetJob() );
 	if( pProperty )
 	{
 		CString strFileName;
@@ -10326,7 +10326,7 @@ void CWndTargetInfo_HUD::DrawNoMover( C2DRender* p2DRender, CObj* pObj )
 {
 	if( NULL == pObj )
 		return;
-	
+
 	if( pObj->GetType() != OT_CTRL )
 		return;
 
@@ -10334,7 +10334,7 @@ void CWndTargetInfo_HUD::DrawNoMover( C2DRender* p2DRender, CObj* pObj )
 		return;
 
 	// For the OT_CTRL type I carried over the old code as is but don't know what it does. No design spec.
-	BOOL& rCtrlInfo = g_WndMng.m_pWndWorld->m_bCtrlInfo;	
+	BOOL& rCtrlInfo = g_WndMng.m_pWndWorld->m_bCtrlInfo;
 
 	CCommonCtrl* pCtrl = (CCommonCtrl*)pObj;
 	if( pCtrl && rCtrlInfo == FALSE )
@@ -10343,25 +10343,25 @@ void CWndTargetInfo_HUD::DrawNoMover( C2DRender* p2DRender, CObj* pObj )
 		{
 			g_DPlay.SendExpBoxInfo( pCtrl->GetId() );
 		}
-		
+
 		rCtrlInfo = TRUE;
 	}
-	
+
 	if( pCtrl && rCtrlInfo )
 	{
 		if( pCtrl->m_dwDelete != 0xffffffff )
 		{
 			CString str,strTemp,strTime;
 			CTimeSpan ct( (pCtrl->m_dwDelete - GetTickCount()) / 1000 );
-			
+
 			if( pCtrl->m_CtrlElem.m_dwSet & UA_PLAYER_ID )
 			{
-				CString strName;					
+				CString strName;
 
 				strName		= CPlayerDataCenter::GetInstance()->GetPlayerString( pCtrl->m_idExpPlayer );	//sun: 11, Character info integration
 
 				str.Format( prj.GetText(TID_GAME_EXPBOX_INFO), strName.GetString() );
-	
+
 				DrawObjectName( p2DRender, strName, COLOR_MONSTER );
 			}
 		}
@@ -10376,29 +10376,29 @@ HRESULT CWndTargetInfo_HUD::RestoreDeviceObjects()
 {
 	CWndBase::RestoreDeviceObjects();
 	if( m_pGaugeHP == NULL )
-		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6, 
-												 D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 
-												 D3DFVF_TEXTUREVERTEX2, 
-												 D3DPOOL_DEFAULT, 
-												 &m_pGaugeHP, 
+		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6,
+												 D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC,
+												 D3DFVF_TEXTUREVERTEX2,
+												 D3DPOOL_DEFAULT,
+												 &m_pGaugeHP,
 												 NULL);
 	FLASSERT(m_pGaugeHP != NULL);
 
 	if( m_pGaugeMP == NULL )
-		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6, 
-												 D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 
-												 D3DFVF_TEXTUREVERTEX2, 
-												 D3DPOOL_DEFAULT, 
-												 &m_pGaugeMP, 
+		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6,
+												 D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC,
+												 D3DFVF_TEXTUREVERTEX2,
+												 D3DPOOL_DEFAULT,
+												 &m_pGaugeMP,
 												 NULL);
 	FLASSERT(m_pGaugeMP != NULL);
-	
+
 	return S_OK;
 }
 HRESULT CWndTargetInfo_HUD::InvalidateDeviceObjects()
 {
 	CWndBase::InvalidateDeviceObjects();
-    SAFE_RELEASE( m_pGaugeHP );
+	SAFE_RELEASE( m_pGaugeHP );
 	SAFE_RELEASE( m_pGaugeMP );
 	return S_OK;
 }
@@ -10409,8 +10409,3 @@ HRESULT CWndTargetInfo_HUD::DeleteDeviceObjects()
 	SAFE_RELEASE( m_pGaugeMP );
 	return S_OK;
 }
-
-
-
-
-

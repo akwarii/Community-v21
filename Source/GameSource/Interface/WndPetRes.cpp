@@ -6,25 +6,25 @@ extern CDPClient g_DPlay;
 
 /****************************************************
   WndId : APP_PET_RES - Exchange window
-  CtrlId : WIDC_OK - 
-  CtrlId : WIDC_CANCEL - 
-  CtrlId : WIDC_DESC - 
-  CtrlId : WIDC_CHANGE - 
+  CtrlId : WIDC_OK -
+  CtrlId : WIDC_CANCEL -
+  CtrlId : WIDC_DESC -
+  CtrlId : WIDC_CHANGE -
 ****************************************************/
 
-CWndPetRes::CWndPetRes() 
-{ 
+CWndPetRes::CWndPetRes()
+{
 	m_pItemElem  = NULL;
 	m_pEItemProp = NULL;
 	m_pTexture	 = NULL;
-} 
-CWndPetRes::~CWndPetRes() 
-{ 
-} 
-void CWndPetRes::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+CWndPetRes::~CWndPetRes()
+{
+}
+void CWndPetRes::OnDraw( C2DRender* p2DRender )
+{
 	PT_ITEM_SPEC pItemProp;
-	
+
 	if(m_pItemElem != NULL)
 	{
 		pItemProp = m_pItemElem->GetProp();
@@ -34,38 +34,38 @@ void CWndPetRes::OnDraw( C2DRender* p2DRender )
 			if(m_pTexture != NULL)
 			m_pTexture->Render( p2DRender, CPoint( wndCtrl->rect.left, wndCtrl->rect.top ) );
 		}
-	} 
-} 
-void CWndPetRes::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+	}
+}
+void CWndPetRes::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	CWndText* pDesc = (CWndText*)GetDlgItem( WIDC_DESC );
 	pDesc->m_string.AddParsingString(prj.GetText(TID_GAME_PETTRADE));
-	pDesc->ResetString();	
-	
+	pDesc->ResetString();
+
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function the first time opens the window.
-BOOL CWndPetRes::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndPetRes::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PET_RES, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndPetRes::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndPetRes::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
 
 void CWndPetRes::OnDestroy()
@@ -77,22 +77,22 @@ void CWndPetRes::OnDestroy()
 	}
 }
 
-BOOL CWndPetRes::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndPetRes::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndPetRes::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndPetRes::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndPetRes::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndPetRes::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndPetRes::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndPetRes::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndPetRes::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndPetRes::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 
 	if( nID == WIDC_OK )
 	{
@@ -115,8 +115,8 @@ BOOL CWndPetRes::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		Destroy();
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndPetRes::OnLButtonDblClk( UINT nFlags, CPoint point )
 {
@@ -143,7 +143,7 @@ BOOL CWndPetRes::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if(!pTempElem) return FALSE;
 	// Filter items that can be placed
 	CPet* pPet	= pTempElem->m_pPet;
-	
+
 	if(!pPet)
 	{
 		g_WndMng.PutString( prj.GetText(TID_GAME_PETTRADE_ERROR), NULL, 0xffff0000 );
@@ -163,19 +163,19 @@ BOOL CWndPetRes::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		g_WndMng.PutString( prj.GetText(TID_GAME_PETTRADE_ERROR), NULL, 0xffff0000 );
 		return FALSE;
 	}
-	
+
 	if(m_pItemElem) m_pItemElem->SetExtra(0);
 	m_pItemElem = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
 	m_pEItemProp = m_pItemElem->GetProp();
 	m_pItemElem->SetExtra(m_pItemElem->GetExtra()+1);
 	CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_OK);
 	pButton->EnableWindow(TRUE);
-	
+
 	LPWNDCTRL wndCtrl = GetWndCtrl( WIDC_CHANGE );
 	if(m_pEItemProp != NULL)
 	{
 		m_pTexture = m_pItemElem->m_pTexture;
-	}	
+	}
 
 	return TRUE;
 

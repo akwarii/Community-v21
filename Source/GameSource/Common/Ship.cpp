@@ -31,7 +31,7 @@ void CShip::Init( void )
 	m_nCount = 0;
 	m_fDeltaAng = 0;
 	memset( m_LinkCtrl, 0, sizeof(m_LinkCtrl) );
-	
+
 }
 
 void CShip::Destroy( void )
@@ -44,7 +44,7 @@ OBJID *CShip::FindCtrl( OBJID idCtrl )
 	int		i;
 	OBJID *pList = m_LinkCtrl;
 	OBJID *pNode;
-	
+
 	for( i = 0; i < MAX_LINKCTRL; i ++ )
 	{
 		pNode = pList++;
@@ -56,13 +56,13 @@ OBJID *CShip::FindCtrl( OBJID idCtrl )
 	return NULL;
 }
 
-void CShip::AddCtrl( OBJID idCtrl )	
-{	
+void CShip::AddCtrl( OBJID idCtrl )
+{
 	int		i;
 	OBJID *pList = m_LinkCtrl;
 	OBJID *pNode;
 	BOOL	bSuccess = FALSE;
-	
+
 	for( i = 0; i < MAX_LINKCTRL; i ++ )
 	{
 		pNode = pList++;
@@ -82,7 +82,7 @@ void CShip::RemoveCtrl( OBJID idCtrl )
 	int		i;
 	OBJID *pList = m_LinkCtrl;
 	OBJID *pNode;
-	
+
 	for( i = 0; i < MAX_LINKCTRL; i ++ )
 	{
 		pNode = pList++;
@@ -110,7 +110,7 @@ void CShip::Control( void )
 	BOOL bRight = g_bKeyTable[ pShortcutKey_Control->KeyRight	];
 	BOOL bUp	= g_bKeyTable[ pShortcutKey_Control->KeyDown	];
 	BOOL bBoard = g_bKeyTable[ 'B' ];
-	
+
 	if( bAcc && !s_bAcced )		// Accelerate/stop toggle.
 	{
 		if( m_Act.GetMoveState() == OBJSTA_FMOVE )		// If moving forward
@@ -151,14 +151,14 @@ void CShip::Control( void )
 	}
 	s_bBoarded = bBoard;
 
-	
+
 #endif // CLIENT
 }
 
 void CShip::Process()
 {
 	D3DXMatrixInverse( GetInvTM(), NULL, &m_matWorld );		// The inverse matrix must be obtained from the matrix before the coordinate transform takes place.
-	
+
 	D3DXVECTOR3	vPos = GetPos();
 	D3DXVECTOR3 vDeltaAccu;
 
@@ -167,10 +167,10 @@ void CShip::Process()
 #ifdef __X15
 	int		i;
 	for( i = 0; i < 4; i ++ )
-#endif	
+#endif
 	{
 		m_Act.Process();			// Perform the object's current movement state.
-		
+
 		m_vDeltaUnit += m_vAcc;			// Add the new force to the current speed.
 		m_vDeltaUnit *= (1.0f - FRIC_AIR);
 		vDeltaAccu += m_vDeltaUnit;		// Used only at server 15 frames; accumulates 4 times.
@@ -183,20 +183,20 @@ void CShip::Process()
 		g_nFlySpeed = (int)( (fLenSq * 60.0f) * 60.0f * 60.0f );
 		g_nFlySpeed	= (int)( g_nFlySpeed / 200.0f );
 	}
-	
-#endif	
+
+#endif
 
 	m_vDelta = vDeltaAccu;		// This becomes this frame's movement amount for this.  Always make the final movement amount go into m_vDelta.
 	vPos += m_vDelta;
 	SetPos( vPos );
 	m_fDeltaAng = m_fAccAng;
-	
+
 	// An IA object must carry other objects,
 	// so the matrix must be updated in real time.
-	UpdateLocalMatrix();		
+	UpdateLocalMatrix();
 
 
-	
+
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -225,27 +225,27 @@ void CShipLoop::Destroy( void )
 void CShipLoop::Process()
 {
 	D3DXMatrixInverse( GetInvTM(), NULL, &m_matWorld );		// The inverse matrix must be obtained from the matrix before the coordinate transform takes place.
-	
+
 	D3DXVECTOR3	vPos = GetPos();
 	D3DXVECTOR3 vDeltaAccu;
 	FLOAT fAng = GetAngle();
-	
+
 	vDeltaAccu = D3DXVECTOR3(0, 0, 0);		// The accumulated vector must always be reset.
 	m_fDeltaAng = 0.07f;
 #ifdef __X15
 	for( int i = 0; i < 4; i ++ )
-#endif	
+#endif
 	{
 		fAng += m_fDeltaAng;		// Keep rotating left
 		AngleToVectorXZ( &m_vAcc, fAng, 0.05f );		// Generate thrust in the fAng direction.
 		vDeltaAccu += m_vAcc;		// Used only at server 15 frames; accumulates 4 times.
 	}
-	
+
 	m_vDelta = vDeltaAccu;
 	vPos += m_vDelta;
 	SetPos( vPos );
 	SetAngle( fAng );
-	
+
 #ifdef __WORLDSERVER
 	if( (m_nCount & 127) == 0 )
 	{
@@ -253,7 +253,7 @@ void CShipLoop::Process()
 
 		g_xWSUserManager->AddSetPosAngle( this, GetPos(), GetAngle() );		// First sync the position of this (Ship).
 		// Re-sync the positions of all linked ctrls.
-		for( int i = 0; i < MAX_LINKCTRL; i ++ )		
+		for( int i = 0; i < MAX_LINKCTRL; i ++ )
 		{
 			if( m_LinkCtrl[i] == 0 )	continue;
 			idCtrl = m_LinkCtrl[i];
@@ -268,10 +268,10 @@ void CShipLoop::Process()
 		}
 	}
 #endif
-	
+
 	// An IA object must carry other objects,
 	// so the matrix must be updated in real time.
-	UpdateLocalMatrix();		
+	UpdateLocalMatrix();
 
 	m_nCount ++;
 }

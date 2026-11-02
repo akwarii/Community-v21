@@ -8,7 +8,7 @@ namespace WndCommonItemExchange
 	static const BYTE		HEIGHT_OF_ONE_EXCHANGE_ITEM( 36 );
 
 	static const BYTE		EXCHANGE_ITEM_ICON_DRAWOFFSET_X( 8 );
-	static const BYTE		DRAWITEMCOUNT_OFFSET_X( 2 ); 
+	static const BYTE		DRAWITEMCOUNT_OFFSET_X( 2 );
 
 	static const char		EXCHANGE_ITEM_VIEWPORT_OFFSET_TOP( 4 );
 	static const char		EXCHANGE_ITEM_VIEWPORT_OFFSET_LEFT( 1 );
@@ -66,16 +66,16 @@ BOOL CWndCommonItemExchange::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 // param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
-void CWndCommonItemExchange::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndCommonItemExchange::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	m_pWndDescription = ( static_cast<CWndText*>( GetDlgItem( WIDC_TEXT1 ) ) );
 	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndDescription, _T("[Generic Item Exchange Window] Text control pointer is invalid.") );
 
 	m_pWndExchangeList = ( static_cast<CWndListBox*>( GetDlgItem( WIDC_LISTBOX1 ) ) );
 	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndExchangeList, _T("[Generic Item Exchange Window] List pointer is invalid.") );
-	
+
 	if( m_pWndExchangeList )
 	{
 		m_pWndExchangeList->m_bOnItem = TRUE;
@@ -92,7 +92,7 @@ void CWndCommonItemExchange::OnInitialUpdate()
 	m_PaymentItemColorChangeTimer.Set( SEC( 2 ) );
 
 	MoveParentCenter();
-}  
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -104,12 +104,12 @@ bool CWndCommonItemExchange::SetItemExchangeInfo(const DWORD dwMMIDefineIndex)
 {
 	if( -1 == dwMMIDefineIndex )
 		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Item Exchange Window] MMI index info is incorrect.") );
-	
+
 	m_dwMMIDefineIndex = dwMMIDefineIndex;
 
 	if( false == SetDescriptionString() )
 		return false;
-	
+
 	if( false == CreateExchangeItemList() )
 		return false;
 
@@ -119,7 +119,7 @@ bool CWndCommonItemExchange::SetItemExchangeInfo(const DWORD dwMMIDefineIndex)
 
 //---------------------------------------------------------------------------------------------
 // Set the description string.
-// param	: void 
+// param	: void
 // return	: yes / no
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::SetDescriptionString()
@@ -132,7 +132,7 @@ bool CWndCommonItemExchange::SetDescriptionString()
 		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Item Exchange Window] Failed to get exchange description list.  MMI ID - [ %u ]"), m_dwMMIDefineIndex );
 
 	m_nTotalDescPageCount = vecDescTextID.size();
-	
+
 	// If the list count is 1, disable the next page button.
 	if( 1 == m_nTotalDescPageCount )
 	{
@@ -145,13 +145,13 @@ bool CWndCommonItemExchange::SetDescriptionString()
 		}
 		else
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T("[Generic Item Exchange Window] Next description page button control pointer is invalid.") );		
+			FLERROR_LOG( PROGRAM_NAME, _T("[Generic Item Exchange Window] Next description page button control pointer is invalid.") );
 			FLASSERT( NULL );
 		}
 	}
 
 	m_pWndDescription->m_string.AddParsingString( prj.GetText( vecDescTextID[m_dwCurrentDescPageIndex] ) );
-	m_pWndDescription->ResetString();	
+	m_pWndDescription->ResetString();
 
 	return true;
 }
@@ -161,7 +161,7 @@ bool CWndCommonItemExchange::SetDescriptionString()
 // Create item list
 // param	: item list
 // return	: void
-// Description		: The exchange item info will be drawn in OnDraw and held by this class, so because of the scroll bar 
+// Description		: The exchange item info will be drawn in OnDraw and held by this class, so because of the scroll bar
 //			: dummy data is inserted into the ListBox.
 //---------------------------------------------------------------------------------------------
 bool CWndCommonItemExchange::CreateExchangeItemList()
@@ -174,7 +174,7 @@ bool CWndCommonItemExchange::CreateExchangeItemList()
 		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Item Exchange Window] Cannot get exchange item list info.") );
 
 	m_pWndExchangeList->ResetContent();
-	
+
 	int nCount( NULL );
 	for( ExchangeItemListItr Iter = m_mapExchangeItem.begin(); Iter != m_mapExchangeItem.end(); ++Iter )
 	{
@@ -182,7 +182,7 @@ bool CWndCommonItemExchange::CreateExchangeItemList()
 
 		if( stData.mapConditionItem.empty() )
 			FLERROR_ASSERT_LOG_DO( NULL, continue, _T("[Generic Item Exchange Window] Required item list is empty!! ID - [%u]."), Iter->first );
-			
+
 		if( stData.mapPaymentItem.empty() )
 			FLERROR_ASSERT_LOG_DO( NULL, continue, _T("[Generic Item Exchange Window] Reward item list is empty!! ID - [%u]."), Iter->first );
 
@@ -191,7 +191,7 @@ bool CWndCommonItemExchange::CreateExchangeItemList()
 
 		if( stData.mapPaymentItem.size() > m_byPaymentItemMaxCount )
 			m_byPaymentItemMaxCount = stData.mapPaymentItem.size();
-		
+
 		m_pWndExchangeList->AddString( _T("") );
 		m_pWndExchangeList->SetItemData( nCount, NULL );
 
@@ -318,10 +318,10 @@ bool CWndCommonItemExchange::CheckExchangeConditionItemHaveCount( const T_EXCHAN
 			if( NULL == pItemElem )
 				continue;
 
-			if( stData.dwItemID == pItemElem->m_dwItemId )	
+			if( stData.dwItemID == pItemElem->m_dwItemId )
 			{
 				DWORD dwGeneralEnchantLevel( pItemElem->GetAbilityOption() );
-			
+
 				if( dwGeneralEnchantLevel >= stData.dwMinGeneralEnchant &&		// If the normal refine value exists within the script value
 					dwGeneralEnchantLevel <= stData.dwMaxGeneralEnchant )
 				{
@@ -383,11 +383,11 @@ bool CWndCommonItemExchange::DrawExchangeItem_ConditionItemIcon( C2DRender* cons
 				p2DRender->RenderTexture( ptIcon, pTexture );
 
 			// Save the drawing region info
-			CRect rtIcon( ptIcon.x, ptIcon.y, ptIcon.x + pTexture->m_size.cx, ptIcon.y + pTexture->m_size.cy ); 
-			
+			CRect rtIcon( ptIcon.x, ptIcon.y, ptIcon.x + pTexture->m_size.cx, ptIcon.y + pTexture->m_size.cy );
+
 			ICONDRAWINFO stIconDrawRect;
 			stIconDrawRect.m_dwItemID				= stData.dwItemID;
-			stIconDrawRect.m_rtItemIconDraw			= rtIcon; 
+			stIconDrawRect.m_rtItemIconDraw			= rtIcon;
 			stIconDrawRect.m_dwMinGeneralEnchant	= stData.dwMinGeneralEnchant;
 			stIconDrawRect.m_dwMaxGeneralEnchant	= stData.dwMaxGeneralEnchant;
 
@@ -408,13 +408,13 @@ bool CWndCommonItemExchange::DrawExchangeItem_ConditionItemIcon( C2DRender* cons
 			CSize StringSize( m_p2DRender->m_pFont->GetTextExtent( szCount ) );
 
 			m_p2DRender->TextOut(	ptItemCount.x - StringSize.cx - DRAWITEMCOUNT_OFFSET_X,
-									ptItemCount.y - StringSize.cy , 
-									szCount, 
+									ptItemCount.y - StringSize.cy ,
+									szCount,
 									pFontColorWndItemExchange->m_stItemCount.GetFontColor(),
 									pFontColorWndItemExchange->m_stItemCountShadow.GetFontColor() );
 		}
 	}
-	
+
 	return true;
 }
 
@@ -471,11 +471,11 @@ bool CWndCommonItemExchange::DrawExchangeItem_PaymentItemIcon( C2DRender* const 
 
 			ptIcon.x += ( ( nCount + m_byConditionItemMaxCount + EXCHANGE_ARROW_COUNT ) * EXCHANGE_ITEM_ICON_DRAWOFFSET_X ) +
 						( ( nCount + m_byConditionItemMaxCount + EXCHANGE_ARROW_COUNT ) * pTexture->m_size.cx );
-			
+
 			ptIcon.y += static_cast<long>( ( rtItem.Height() - pTexture->m_size.cy) * 0.5f );
 
 			// If there are multiple reward items, only one of them is exchanged, so show that
-			
+
 			if( nDrawItemCount > 1 )
 			{
 				BYTE byAlphaDrawIndex( NULL );
@@ -489,7 +489,7 @@ bool CWndCommonItemExchange::DrawExchangeItem_PaymentItemIcon( C2DRender* const 
 				}
 				else
 					byAlphaDrawIndex = m_byPaymentItemColorChangeCount;
-				
+
 				if( byAlphaDrawIndex == nCount )
 					p2DRender->RenderTexture( ptIcon, pTexture, 255 );
 				else
@@ -499,11 +499,11 @@ bool CWndCommonItemExchange::DrawExchangeItem_PaymentItemIcon( C2DRender* const 
 				p2DRender->RenderTexture( ptIcon, pTexture );
 
 			// Save icon drawing region info
-			CRect rtIcon( ptIcon.x, ptIcon.y, ptIcon.x + pTexture->m_size.cx, ptIcon.y + pTexture->m_size.cy ); 
-			
+			CRect rtIcon( ptIcon.x, ptIcon.y, ptIcon.x + pTexture->m_size.cx, ptIcon.y + pTexture->m_size.cy );
+
 			ICONDRAWINFO stIconDrawRect;
 			stIconDrawRect.m_dwItemID		= stData.dwItemID;
-			stIconDrawRect.m_rtItemIconDraw	= rtIcon; 
+			stIconDrawRect.m_rtItemIconDraw	= rtIcon;
 			stIconDrawRect.m_bind_flag		= stData.byItemFlag;
 
 			m_vecIconDrawRect.push_back( stIconDrawRect );
@@ -522,13 +522,13 @@ bool CWndCommonItemExchange::DrawExchangeItem_PaymentItemIcon( C2DRender* const 
 
 			CSize StringSize( m_p2DRender->m_pFont->GetTextExtent( szCount ) );
 			m_p2DRender->TextOut(	ptItemCount.x - StringSize.cx - DRAWITEMCOUNT_OFFSET_X,
-									ptItemCount.y - StringSize.cy , 
-									szCount, 
+									ptItemCount.y - StringSize.cy ,
+									szCount,
 									pFontColorWndItemExchange->m_stItemCount.GetFontColor(),
 									pFontColorWndItemExchange->m_stItemCountShadow.GetFontColor() );
 		}
 	}
-	
+
 	return true;
 }
 
@@ -544,10 +544,10 @@ bool CWndCommonItemExchange::DrawExchangeItem_WidthLine( C2DRender* p2DRender, c
 	PFLCOLOR_WNDCOMMONITEMEXCHANGE pFLColorWndCommonItemExchange = g_FLColorManager->GetWndCommonItemExchange();
 	DWORD dwLineColor = pFLColorWndCommonItemExchange->m_stListBoxLineColor.GetColor();
 
-	CPoint ptItemLeftTop = m_pWndExchangeList->m_rectWindow.TopLeft(); 
+	CPoint ptItemLeftTop = m_pWndExchangeList->m_rectWindow.TopLeft();
 	ptItemLeftTop.y += ( nCount * rtItem.Height() ) + WndListBox::TEXTOUT_OFFSET;
 
-	p2DRender->RenderLine(	CPoint( ptItemLeftTop.x, ptItemLeftTop.y + rtItem.Height() ), 
+	p2DRender->RenderLine(	CPoint( ptItemLeftTop.x, ptItemLeftTop.y + rtItem.Height() ),
 							CPoint( ptItemLeftTop.x + rtItem.Width(), ptItemLeftTop.y + rtItem.Height() ),
 							dwLineColor, dwLineColor );
 
@@ -621,7 +621,7 @@ bool CWndCommonItemExchange::DrawToolTip()
 
 	for( UINT nCount = 0; nCount < m_vecIconDrawRect.size(); nCount++ )
 	{
-		if( m_vecIconDrawRect[nCount].m_rtItemIconDraw.PtInRect( ptMouse ) ) 
+		if( m_vecIconDrawRect[nCount].m_rtItemIconDraw.PtInRect( ptMouse ) )
 		{
 			m_stCurrentOnMouseItemDrawInfo = m_vecIconDrawRect[nCount];
 			break;
@@ -631,7 +631,7 @@ bool CWndCommonItemExchange::DrawToolTip()
 	if( NULL == m_stCurrentOnMouseItemDrawInfo.m_dwItemID )
 		return false;
 
-	FLItemElem ItemElem;	
+	FLItemElem ItemElem;
 	ItemElem.m_dwItemId = m_stCurrentOnMouseItemDrawInfo.m_dwItemID;
 	ItemElem.m_byFlag	= m_stCurrentOnMouseItemDrawInfo.m_bind_flag;
 
@@ -662,7 +662,7 @@ void CWndCommonItemExchange::SetSendPacket()
 // Receive packet result from the server
 // param	: message, ID, result
 // return	: BOOL
-// Description		: Previously the result value was received and the client printed the result message, but now 
+// Description		: Previously the result value was received and the client printed the result message, but now
 //			  the server prints all messages.
 //---------------------------------------------------------------------------------------------
 void CWndCommonItemExchange::SetReceivedPacket()
@@ -676,8 +676,8 @@ void CWndCommonItemExchange::SetReceivedPacket()
 // param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
-BOOL CWndCommonItemExchange::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndCommonItemExchange::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( WIDC_OK == nID )		// OK
 	{
 		if( m_bSendPacket )
@@ -697,7 +697,7 @@ BOOL CWndCommonItemExchange::OnChildNotify( UINT message, UINT nID, LRESULT* pLR
 		if( m_dwCurrentDescPageIndex < m_nTotalDescPageCount - 1 )
 		{
 			m_dwCurrentDescPageIndex += 1;
-			
+
 			SetDescriptionString();
 
 			if( m_dwCurrentDescPageIndex == m_nTotalDescPageCount - 1 )
@@ -711,7 +711,7 @@ BOOL CWndCommonItemExchange::OnChildNotify( UINT message, UINT nID, LRESULT* pLR
 				}
 				else
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T("[Generic Item Exchange Window] Next description page button control pointer is invalid.") );		
+					FLERROR_LOG( PROGRAM_NAME, _T("[Generic Item Exchange Window] Next description page button control pointer is invalid.") );
 					FLASSERT( NULL );
 				}
 			}
@@ -722,7 +722,7 @@ BOOL CWndCommonItemExchange::OnChildNotify( UINT message, UINT nID, LRESULT* pLR
 	if( WIDC_CANCEL == nID )	// Cancel
 		Destroy();
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 
@@ -753,7 +753,7 @@ bool CWndCommonItemExchange::CheckPossibleMaxExchangeCount()
 
 	if( stDataList.mapConditionItem.empty() )
 		return false;
-	
+
 	for( ExchangeItemCItr pos = stDataList.mapConditionItem.begin(); pos != stDataList.mapConditionItem.end(); ++pos )
 	{
 		const T_EXCHANGE_ITEM stData( pos->second );
@@ -772,12 +772,12 @@ bool CWndCommonItemExchange::CheckPossibleMaxExchangeCount()
 				if( NULL == pItemElem )
 					continue;
 
-				if( stData.dwItemID == pItemElem->m_dwItemId )	
+				if( stData.dwItemID == pItemElem->m_dwItemId )
 				{
 					DWORD dwGeneralEnchantLevel( pItemElem->GetAbilityOption() );
-				
+
 					// If the normal refine value exists within the script value
-					if( dwGeneralEnchantLevel >= stData.dwMinGeneralEnchant &&		
+					if( dwGeneralEnchantLevel >= stData.dwMinGeneralEnchant &&
 						dwGeneralEnchantLevel <= stData.dwMaxGeneralEnchant )
 					{
 						nItemCount += pItemElem->m_nItemNum;
@@ -791,8 +791,8 @@ bool CWndCommonItemExchange::CheckPossibleMaxExchangeCount()
 			{
 				// To avoid floating point error, calculate so that it divides evenly from the start.
 				int nRemainCount( nItemCount % stData.nItemQuantity );
-				int nPossibleExchangeCount( ( nItemCount - nRemainCount ) / stData.nItemQuantity );	
-		
+				int nPossibleExchangeCount( ( nItemCount - nRemainCount ) / stData.nItemQuantity );
+
 				if( NULL == m_dwPossibleMaxExchangeCount )
 					m_dwPossibleMaxExchangeCount = nPossibleExchangeCount;
 				else
@@ -805,15 +805,15 @@ bool CWndCommonItemExchange::CheckPossibleMaxExchangeCount()
 		else	// When it is a normal exchange script
 		{
 			int nItemCountFromInventory( g_pPlayer->m_Inventory.GetItemNumByItemId( stData.dwItemID ) );
-			
+
 			if( stData.nItemQuantity > nItemCountFromInventory )
 				return false;
 			else
 			{
 				// To avoid floating point error, calculate so that it divides evenly from the start.
 				int nRemainCount( nItemCountFromInventory % stData.nItemQuantity );
-				int nPossibleExchangeCount( ( nItemCountFromInventory - nRemainCount ) / stData.nItemQuantity );	
-		
+				int nPossibleExchangeCount( ( nItemCountFromInventory - nRemainCount ) / stData.nItemQuantity );
+
 				if( NULL == m_dwPossibleMaxExchangeCount )
 					m_dwPossibleMaxExchangeCount = nPossibleExchangeCount;
 				else
@@ -840,7 +840,7 @@ bool CWndCommonItemExchange::CheckPossibleMaxExchangeCount()
 	else
 	{
 		SAFE_DELETE( m_pWndCommonItemExchangeConfirm );
-		
+
 		m_pWndCommonItemExchangeConfirm = new CWndCommonItemExchangeConfirm();
 		if( m_pWndCommonItemExchangeConfirm )
 		{
@@ -848,6 +848,6 @@ bool CWndCommonItemExchange::CheckPossibleMaxExchangeCount()
 			m_pWndCommonItemExchangeConfirm->SetItemExchangeInfo( m_dwMMIDefineIndex, nSelected, m_dwPossibleMaxExchangeCount );
 		}
 	}
-	
+
 	return true;
 }

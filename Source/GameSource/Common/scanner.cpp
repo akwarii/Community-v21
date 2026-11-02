@@ -1,11 +1,11 @@
 //*************************************************************
-//													        
+//
 //  Recursive descent parser that works with integers only\t\t
 //  Variables can be used and functions can be called,\t\t\t
 //  and it provides features that Little C does not, such as the goto command.
-//                            								
-//  by Travis nam			                       			
-//												               
+//
+//  by Travis nam
+//
 //*************************************************************
 
 #include "StdAfx.h"
@@ -32,7 +32,7 @@ inline int iswhite( wchar_t c )
 
 inline int isdelim( wchar_t c )
 {
-	if(strchr(" !:;,+-<>'/*%^=()&|\"{}",c) || c == 9 || c == '\r' || c == 0 || c == '\n' ) 
+	if(strchr(" !:;,+-<>'/*%^=()&|\"{}",c) || c == 9 || c == '\r' || c == 0 || c == '\n' )
 		return 1;
 	return 0;
 }
@@ -42,7 +42,7 @@ inline int isdelim( wchar_t c )
 //
 namespace THAI
 {
-	enum CLASS {	
+	enum CLASS {
 		CTRL= 0,
 			NON= 1,
 			CONS= 2,
@@ -61,30 +61,30 @@ namespace THAI
 			AV2=15,
 			AV3=16,
 	};
-	
+
 	CLASS	CLASS_TABLE[256] = {
-		CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, 
-			CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, 
-			NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON, 
-			NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON, 
-			NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON, 
-			NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON, 
-			NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON, 
-			NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON, CTRL, 
-			CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, 
-			CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, 
-			NON, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, 
-			CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, 
-			CONS, CONS, CONS, CONS,  FV3, CONS,  FV3, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS,  NON, 
-			FV1,  AV2,  FV1,  FV1,  AV1,  AV3,  AV2,  AV3,  BV1,  BV2,   BD,  NON,  NON,  NON,  NON,  NON, 
-			LV,   LV,   LV,   LV,   LV,  FV2,  NON,  AD2, TONE, TONE, TONE, TONE,  AD1,  AD1,  AD3,  NON, 
-			NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON, CTRL, 
+		CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL,
+			CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL,
+			NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,
+			NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,
+			NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,
+			NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,
+			NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,
+			NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON, CTRL,
+			CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL,
+			CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL, CTRL,
+			NON, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS,
+			CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS,
+			CONS, CONS, CONS, CONS,  FV3, CONS,  FV3, CONS, CONS, CONS, CONS, CONS, CONS, CONS, CONS,  NON,
+			FV1,  AV2,  FV1,  FV1,  AV1,  AV3,  AV2,  AV3,  BV1,  BV2,   BD,  NON,  NON,  NON,  NON,  NON,
+			LV,   LV,   LV,   LV,   LV,  FV2,  NON,  AD2, TONE, TONE, TONE, TONE,  AD1,  AD1,  AD3,  NON,
+			NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON,  NON, CTRL,
 	};
-	
+
 	namespace INPUT
 	{
 		enum TYPE { A, C, S, R, X };
-		
+
 		bool COMPOSIBLE[3][5] = {
 			{ true, true, true, true, true },
 			{ true, true, true,false, true },
@@ -92,52 +92,52 @@ namespace THAI
 		};
 
 		TYPE STATE_CHECK[17][17] = {
-		//    0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 
-			{ X,A,A,A,A,A,A,R,R,R,R,R,R,R,R,R,R }, // 0 
-			{ X,A,A,A,S,S,A,R,R,R,R,R,R,R,R,R,R }, // 1 
-			{ X,A,A,A,A,S,A,C,C,C,C,C,C,C,C,C,C }, // 2 
-			{ X,S,A,S,S,S,S,R,R,R,R,R,R,R,R,R,R }, // 3 
-			{ X,S,A,S,A,S,A,R,R,R,R,R,R,R,R,R,R }, // 4 
-			{ X,A,A,A,A,S,A,R,R,R,R,R,R,R,R,R,R }, // 5 
-			{ X,A,A,A,S,A,S,R,R,R,R,R,R,R,R,R,R }, // 6 
-			{ X,A,A,A,A,S,A,R,R,R,C,C,R,R,R,R,R }, // 7 
-			{ X,A,A,A,S,S,A,R,R,R,C,R,R,R,R,R,R }, // 8 
-			{ X,A,A,A,S,S,A,R,R,R,R,R,R,R,R,R,R }, // 9 
-			{ X,A,A,A,A,A,A,R,R,R,R,R,R,R,R,R,R }, // 0 
-			{ X,A,A,A,S,S,A,R,R,R,R,R,R,R,R,R,R }, // 1 
-			{ X,A,A,A,S,S,A,R,R,R,R,R,R,R,R,R,R }, // 2 
-			{ X,A,A,A,S,S,A,R,R,R,R,R,R,R,R,R,R }, // 3 
-			{ X,A,A,A,S,S,A,R,R,R,C,C,R,R,R,R,R }, // 4 
-			{ X,A,A,A,S,S,A,R,R,R,C,R,R,R,R,R,R }, // 5 
-			{ X,A,A,A,S,S,A,R,R,R,C,R,C,R,R,R,R }, // 6 
+		//    0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6
+			{ X,A,A,A,A,A,A,R,R,R,R,R,R,R,R,R,R }, // 0
+			{ X,A,A,A,S,S,A,R,R,R,R,R,R,R,R,R,R }, // 1
+			{ X,A,A,A,A,S,A,C,C,C,C,C,C,C,C,C,C }, // 2
+			{ X,S,A,S,S,S,S,R,R,R,R,R,R,R,R,R,R }, // 3
+			{ X,S,A,S,A,S,A,R,R,R,R,R,R,R,R,R,R }, // 4
+			{ X,A,A,A,A,S,A,R,R,R,R,R,R,R,R,R,R }, // 5
+			{ X,A,A,A,S,A,S,R,R,R,R,R,R,R,R,R,R }, // 6
+			{ X,A,A,A,A,S,A,R,R,R,C,C,R,R,R,R,R }, // 7
+			{ X,A,A,A,S,S,A,R,R,R,C,R,R,R,R,R,R }, // 8
+			{ X,A,A,A,S,S,A,R,R,R,R,R,R,R,R,R,R }, // 9
+			{ X,A,A,A,A,A,A,R,R,R,R,R,R,R,R,R,R }, // 0
+			{ X,A,A,A,S,S,A,R,R,R,R,R,R,R,R,R,R }, // 1
+			{ X,A,A,A,S,S,A,R,R,R,R,R,R,R,R,R,R }, // 2
+			{ X,A,A,A,S,S,A,R,R,R,R,R,R,R,R,R,R }, // 3
+			{ X,A,A,A,S,S,A,R,R,R,C,C,R,R,R,R,R }, // 4
+			{ X,A,A,A,S,S,A,R,R,R,C,R,R,R,R,R,R }, // 5
+			{ X,A,A,A,S,S,A,R,R,R,C,R,C,R,R,R,R }, // 6
 		};
 	}
-	
+
 	namespace OUTPUT
 	{
 		enum TYPE { N, C, X };
-		//    0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 
+		//    0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6
 		TYPE STATE_CHECK[17][17] = {
-			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 0 
-			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 1 
-			{ X,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C }, // 2 
-			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 3 
-			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 4 
-			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 5 
-			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 6 
-			{ X,N,N,N,N,N,N,N,N,N,C,C,N,N,N,N,N }, // 7 
-			{ X,N,N,N,N,N,N,N,N,N,C,N,N,N,N,N,N }, // 8 
-			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 9 
-			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 0 
-			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 1 
-			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 2 
-			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 3 
-			{ X,N,N,N,N,N,N,N,N,N,C,C,N,N,N,N,N }, // 4 
-			{ X,N,N,N,N,N,N,N,N,N,C,N,N,N,N,N,N }, // 5 
-			{ X,N,N,N,N,N,N,N,N,N,C,N,C,N,N,N,N }, // 6 
+			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 0
+			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 1
+			{ X,N,N,N,N,N,N,C,C,C,C,C,C,C,C,C,C }, // 2
+			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 3
+			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 4
+			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 5
+			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 6
+			{ X,N,N,N,N,N,N,N,N,N,C,C,N,N,N,N,N }, // 7
+			{ X,N,N,N,N,N,N,N,N,N,C,N,N,N,N,N,N }, // 8
+			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 9
+			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 0
+			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 1
+			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 2
+			{ X,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N,N }, // 3
+			{ X,N,N,N,N,N,N,N,N,N,C,C,N,N,N,N,N }, // 4
+			{ X,N,N,N,N,N,N,N,N,N,C,N,N,N,N,N,N }, // 5
+			{ X,N,N,N,N,N,N,N,N,N,C,N,C,N,N,N,N }, // 6
 		};
 	}
-	
+
 }
 
 bool	IsComposibleTh(BYTE prev, BYTE curr, int mode)
@@ -164,17 +164,17 @@ const char* CharNextTh(const char* lpsz)
 	const BYTE* stream = (const BYTE*)(lpsz);
 
 	while(STATE_CHECK
-		[ 
+		[
 			CLASS_TABLE
-			[ 
-				stream[ 0 ] 
-			] 
+			[
+				stream[ 0 ]
+			]
 		]
-		[ 
+		[
 			CLASS_TABLE
-			[ 
-				stream[ 1 ] 
-			] 
+			[
+				stream[ 1 ]
+			]
 		] == C) ++stream;
 
 	return (const char*)(stream+1);
@@ -366,7 +366,7 @@ BOOL IsCyrillic( const char chSrc )
 		return FALSE;
 
 	BYTE c = chSrc & 0x000000ff;
-	static BOOL bCyrill[256] = 
+	static BOOL bCyrill[256] =
 	{//	0x00	0x01	0x02	0x03	0x04	0x05	0x06	0x07	0x08	0x09	0x0a	0x0b	0x0c	0x0d	0x0e	0x0f
 		FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE,	// 0x00
 		FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE, 	FALSE,	// 0x10
@@ -390,14 +390,14 @@ BOOL IsCyrillic( const char chSrc )
 }
 
 int WideCharToMultiByteEx(
-    UINT     CodePage,
-    DWORD    dwFlags,
-    LPCWSTR  lpWideCharStr,
-    int      cchWideChar,
-    LPSTR    lpMultiByteStr,
-    int      cchMultiByte,
-    LPCSTR   lpDefaultChar,
-    LPBOOL   lpUsedDefaultChar)
+	UINT     CodePage,
+	DWORD    dwFlags,
+	LPCWSTR  lpWideCharStr,
+	int      cchWideChar,
+	LPSTR    lpMultiByteStr,
+	int      cchMultiByte,
+	LPCSTR   lpDefaultChar,
+	LPBOOL   lpUsedDefaultChar)
 {
 	int nLength;
 	if(g_xFlyffConfig->GetMainLanguage() == LANG_VTN && lpMultiByteStr != NULL && cchMultiByte > 0)
@@ -418,12 +418,12 @@ int WideCharToMultiByteEx(
 }
 
 int MultiByteToWideCharEx(
-    UINT     CodePage,
-    DWORD    dwFlags,
-    LPCSTR   lpMultiByteStr,
-    int      cchMultiByte,
-    LPWSTR   lpWideCharStr,
-    int      cchWideChar)
+	UINT     CodePage,
+	DWORD    dwFlags,
+	LPCSTR   lpMultiByteStr,
+	int      cchMultiByte,
+	LPWSTR   lpWideCharStr,
+	int      cchWideChar)
 {
 	int nLength;
 	if(g_xFlyffConfig->GetMainLanguage() == LANG_VTN && lpWideCharStr != NULL && cchWideChar > 0)
@@ -470,7 +470,7 @@ CScanner::~CScanner()
 
 void CScanner::Free()
 {
-	if(!m_bMemFlag && m_pBuf) 
+	if(!m_bMemFlag && m_pBuf)
 		SAFE_DELETE_ARRAY( m_pBuf );
 	m_pProg = m_pBuf = 0;
 }
@@ -491,9 +491,9 @@ BOOL CScanner::Read( CFileIO* pFile, BOOL )
 
 	WideToMultiByte( pProg, nSize );
 	//\t// If the text is Unicode, convert to multibyte
-	//	int nResult = WideCharToMultiByteEx( g_xFlyffConfig->GetCodePage(), 0, 
-	//		                               (LPCWSTR)(pProg + 2), -1, 
-	//		                               lpMultiByte, nSize, 
+	//	int nResult = WideCharToMultiByteEx( g_xFlyffConfig->GetCodePage(), 0,
+	//		                               (LPCWSTR)(pProg + 2), -1,
+	//		                               lpMultiByte, nSize,
 	//									   NULL, NULL );
 	return 1;
 }
@@ -522,9 +522,9 @@ void CScanner::WideToMultiByte( CHAR * o_pBuffer, const int nBufferSize )
 	{
 		// If the text is Unicode, convert to multibyte
 		char* lpMultiByte = new char[ nBufferSize ];
-		int nResult = WideCharToMultiByteEx( g_xFlyffConfig->GetCodePage(), 0, 
-			(LPCWSTR)(o_pBuffer + 2), -1, 
-			lpMultiByte, nBufferSize, 
+		int nResult = WideCharToMultiByteEx( g_xFlyffConfig->GetCodePage(), 0,
+			(LPCWSTR)(o_pBuffer + 2), -1,
+			lpMultiByte, nBufferSize,
 			NULL, NULL );
 		if( nResult > 0 )
 		{
@@ -571,10 +571,10 @@ BOOL CScanner::LoadMemory( const BYTE * pBuffer, const int nBufferSize )
 
 BOOL CScanner::Load( LPCTSTR lpszFileName, BOOL bMultiByte )
 {
-	CResFile file; 
+	CResFile file;
 	CString fileName = lpszFileName;
 	fileName.MakeLower();
-	if( !file.Open(lpszFileName, "rb" ) ) 
+	if( !file.Open(lpszFileName, "rb" ) )
 		return 0;
 	m_strFileName = lpszFileName;
 	tok			= NONE_;
@@ -587,7 +587,7 @@ BOOL CScanner::Load_FileIO( LPCTSTR lpszFileName, BOOL bMultiByte )
 	CFileIO file;
 	CString fileName = lpszFileName;
 	fileName.MakeLower();
-	if( !file.Open(lpszFileName, "rb" ) ) 
+	if( !file.Open(lpszFileName, "rb" ) )
 		return 0;
 	m_strFileName = lpszFileName;
 	return Read( &file, bMultiByte );
@@ -610,7 +610,7 @@ int CScanner::GetLineNum( LPVOID lpProg )
 	int nLine = 0;
 	if( lpProg == NULL )
 		lpProg = m_pProg;
-	
+
 	CHAR* pCur = m_pBuf;
 	while( lpProg != pCur )
 	{
@@ -623,10 +623,10 @@ int CScanner::GetLineNum( LPVOID lpProg )
 void CScanner::GetLastFull() // Read from the current position to the end at once.
 {
 	// Skip leading white space
-	while( iswhite( *m_pProg ) && *m_pProg && *m_pProg != '\r' ) 
+	while( iswhite( *m_pProg ) && *m_pProg && *m_pProg != '\r' )
 		++m_pProg;
-	
-	char* pCur = token; 
+
+	char* pCur = token;
 	while( *m_pProg && *m_pProg!='\r' )
 	{
 		int count = CopyChar( m_pProg, pCur );
@@ -637,7 +637,7 @@ void CScanner::GetLastFull() // Read from the current position to the end at onc
 	if( pCur != token )
 	{
 		--pCur;
-		while( iswhite( *pCur ) && *pCur ) 
+		while( iswhite( *pCur ) && *pCur )
 			--pCur;
 		++pCur;
 	}
@@ -647,9 +647,9 @@ void CScanner::GetLastFull() // Read from the current position to the end at onc
 
 int CScanner::GetToken( BOOL bComma )
 {
-	char* pszCur = m_mszToken; 
+	char* pszCur = m_mszToken;
 	*pszCur = '\0';
-	tokenType = TEMP; 
+	tokenType = TEMP;
 	tok = NONE_;
 	m_nDoubleOps = 0;
 
@@ -657,44 +657,44 @@ int CScanner::GetToken( BOOL bComma )
 	do
 	{
 		bLoop = FALSE;
-		
+
 		while( iswhite( *m_pProg ) && *m_pProg ) // Skip white space
 			++m_pProg;
 
 		while(*m_pProg == '/') // Handle comments
 		{
 			++m_pProg;
-			if(*m_pProg == '/') 
-			{ 
-				++m_pProg;
-				while(*m_pProg != '\r' && *m_pProg != '\0') 
-					++m_pProg;
-				if(*m_pProg == '\r') 
-					m_pProg+=2;
-			}
-			else if(*m_pProg == '*') 
+			if(*m_pProg == '/')
 			{
 				++m_pProg;
-				do 
+				while(*m_pProg != '\r' && *m_pProg != '\0')
+					++m_pProg;
+				if(*m_pProg == '\r')
+					m_pProg+=2;
+			}
+			else if(*m_pProg == '*')
+			{
+				++m_pProg;
+				do
 				{
-					while(*m_pProg != '*' && *m_pProg != '\0') 
+					while(*m_pProg != '*' && *m_pProg != '\0')
 						++m_pProg;
-					
-					if(*m_pProg == '\0') 
+
+					if(*m_pProg == '\0')
 					{
 						tok = FINISHED;
-						tokenType = DELIMITER; 
+						tokenType = DELIMITER;
 						return tokenType;
 					}
 					++m_pProg;
-				} 
+				}
 				while(*m_pProg != '/');
-				
+
 				++m_pProg;
-				while(iswhite(*m_pProg) && *m_pProg) 
+				while(iswhite(*m_pProg) && *m_pProg)
 					++m_pProg;
 			}
-			else 
+			else
 			{
 				--m_pProg;
 				break;
@@ -705,10 +705,10 @@ int CScanner::GetToken( BOOL bComma )
 	while( bLoop ) ;
 
 	// End of file
-	if(*m_pProg=='\0') 
+	if(*m_pProg=='\0')
 	{
 		tok = FINISHED;
-		tokenType = DELIMITER; 
+		tokenType = DELIMITER;
 		goto EXIT;
 	}
 
@@ -717,17 +717,17 @@ int CScanner::GetToken( BOOL bComma )
 	{
 		// Read until a comma, end of data, or an Enter code appears.
 		// In the comma-separated case, it only distinguishes pszCur and NUMBER.
-		if(*m_pProg=='"') 
+		if(*m_pProg=='"')
 		{
 			++m_pProg;
-			while(*m_pProg != '"' && *m_pProg != '\r' && *m_pProg != '\0') 
+			while(*m_pProg != '"' && *m_pProg != '\r' && *m_pProg != '\0')
 				*pszCur++ = *m_pProg++;
-			++m_pProg; 
-			tokenType = STRING; 
+			++m_pProg;
+			tokenType = STRING;
 		}
 		else
 		{
-			while(*m_pProg!=',' && *m_pProg != '\r' && *m_pProg != '\0') 
+			while(*m_pProg!=',' && *m_pProg != '\r' && *m_pProg != '\0')
 				*pszCur++ = *m_pProg++;
 		}
 		if( *m_pProg == ',' || *m_pProg == '\r')
@@ -736,22 +736,22 @@ int CScanner::GetToken( BOOL bComma )
 		if( pszCur != token )
 		{
 			--pszCur;
-			while( iswhite( *pszCur ) && *pszCur ) 
+			while( iswhite( *pszCur ) && *pszCur )
 				--pszCur;
 			++pszCur;
 			if( isdigit2( token[0] ) )
 				tokenType = NUMBER;
-			if(token[0]=='0' && token[1]=='x') 
+			if(token[0]=='0' && token[1]=='x')
 				tokenType = HEX;
 		}
 		goto EXIT;
 	}
 
 	//relation operator?
-	switch(*m_pProg) 
+	switch(*m_pProg)
 	{
 		case '=':
-			if(*(m_pProg+1)=='=') 
+			if(*(m_pProg+1)=='=')
 			{
 				*pszCur++ = *m_pProg++;
 				*pszCur++ = *m_pProg++;
@@ -761,43 +761,43 @@ int CScanner::GetToken( BOOL bComma )
 			if(*token) { tokenType = DELIMITER; goto EXIT; 	}
 			break;
 		case '!':
-			if(*(m_pProg+1)=='=') 
+			if(*(m_pProg+1)=='=')
 			{
 				*pszCur++ = *m_pProg++;
 				*pszCur++ = *m_pProg++;
 				m_nDoubleOps = NE;
 			}
-			else 
+			else
 			{
 				*pszCur++ = *m_pProg++;
 				m_nDoubleOps = NT;
 			}
-			
+
 			if(*token) { tokenType = DELIMITER; goto EXIT; }
 			break;
 		case '<':
-			if(*(m_pProg+1)=='=') 
+			if(*(m_pProg+1)=='=')
 			{
 				*pszCur++ = *m_pProg++;
 				*pszCur++ = *m_pProg++;
 				m_nDoubleOps = LE;
 			}
-			else 
+			else
 			{
 				*pszCur++ = *m_pProg++;
 				m_nDoubleOps = LT;
 			}
-			
+
 			if(*token) { tokenType = DELIMITER; goto EXIT; }
 			break;
 		case '>':
-			if(*(m_pProg+1)=='=') 
+			if(*(m_pProg+1)=='=')
 			{
 				*pszCur++ = *m_pProg++;
 				*pszCur++ = *m_pProg++;
 				m_nDoubleOps = GE;
 			}
-			else 
+			else
 			{
 				*pszCur++ = *m_pProg++;
 				m_nDoubleOps = GT;
@@ -806,49 +806,49 @@ int CScanner::GetToken( BOOL bComma )
 			if(*token) { tokenType = DELIMITER; goto EXIT; }
 			break;
 	}
-		
+
 	// delimiter
-	if(*m_pProg == '&' && *(m_pProg+1) == '&') 
+	if(*m_pProg == '&' && *(m_pProg+1) == '&')
 	{
 		*pszCur = *(pszCur+1) = '&';
-		pszCur+=2; 
-		m_pProg+=2; 
-		tokenType = DELIMITER; 
-		goto EXIT; 
+		pszCur+=2;
+		m_pProg+=2;
+		tokenType = DELIMITER;
+		goto EXIT;
 	}
-	if(*m_pProg == '|' && *(m_pProg+1) == '|') 
+	if(*m_pProg == '|' && *(m_pProg+1) == '|')
 	{
 		*pszCur = *(pszCur+1) = '|';
-		pszCur+=2; 
-		m_pProg+=2; 
-		tokenType = DELIMITER; 
-		goto EXIT; 
+		pszCur+=2;
+		m_pProg+=2;
+		tokenType = DELIMITER;
+		goto EXIT;
 	}
-	if( strchr( "+-*^/%=;(),':{}.", *m_pProg ) )  
+	if( strchr( "+-*^/%=;(),':{}.", *m_pProg ) )
 	{
-		*pszCur = *m_pProg; 
+		*pszCur = *m_pProg;
 		++m_pProg;
-		++pszCur;	
-		tokenType = DELIMITER; 
+		++pszCur;
+		tokenType = DELIMITER;
 		goto EXIT;
 	}
 
 	// String
-	if(*m_pProg=='"') 
+	if(*m_pProg=='"')
 	{
 		++m_pProg;
-		while( *m_pProg != '"' && *m_pProg != '\r' && *m_pProg != '\0' && ( pszCur - token ) < MAX_TOKENSTR ) 
+		while( *m_pProg != '"' && *m_pProg != '\r' && *m_pProg != '\0' && ( pszCur - token ) < MAX_TOKENSTR )
 		{
 			int count = CopyChar( m_pProg, pszCur );
 			m_pProg += count;
 			pszCur += count;
 		}
-		++m_pProg; 
-		tokenType = STRING; 
+		++m_pProg;
+		tokenType = STRING;
 		if( *(m_pProg-1) != '"' )
 		{
 			if( *(m_pProg-1) == '\0' )
-				--m_pProg; 
+				--m_pProg;
 			if( m_bErrorCheck )
 			{
 				CString string;
@@ -863,12 +863,12 @@ int CScanner::GetToken( BOOL bComma )
 		goto EXIT;
 	}
 	// hex
-	if( *m_pProg=='0' && *(m_pProg + 1)=='x' ) 
+	if( *m_pProg=='0' && *(m_pProg + 1)=='x' )
 	{
 		m_pProg+=2;
-		while(!isdelim(*m_pProg)) 
+		while(!isdelim(*m_pProg))
 			*pszCur++ = *m_pProg++;
-		tokenType = HEX; 
+		tokenType = HEX;
 		goto EXIT;
 	}
 	// Number
@@ -880,15 +880,15 @@ int CScanner::GetToken( BOOL bComma )
 			m_pProg	+= count;
 			pszCur	+= count;
 		}
-		tokenType = NUMBER; 
+		tokenType = NUMBER;
 		goto EXIT;
 	}
 
 	// Variables and commands
-	if( iswalpha( static_cast<unsigned char>( *m_pProg ) ) || IsMultiByte( m_pProg ) || IsCyrillic( *m_pProg ) 
-		|| *m_pProg == '#' || *m_pProg == '_' || *m_pProg == '@' || *m_pProg=='$' || *m_pProg == '?' ) 
+	if( iswalpha( static_cast<unsigned char>( *m_pProg ) ) || IsMultiByte( m_pProg ) || IsCyrillic( *m_pProg )
+		|| *m_pProg == '#' || *m_pProg == '_' || *m_pProg == '@' || *m_pProg=='$' || *m_pProg == '?' )
 	{
-		while( !isdelim( *m_pProg ) ) 
+		while( !isdelim( *m_pProg ) )
 		{
 			int count = CopyChar( m_pProg, pszCur );
 			m_pProg += count;
@@ -898,7 +898,7 @@ int CScanner::GetToken( BOOL bComma )
 	else
 	{
 		/*
-		while( !isdelim( *m_pProg ) ) 
+		while( !isdelim( *m_pProg ) )
 		{
 			int count	= CopyChar( m_pProg, pszCur );
 			m_pProg	+= count;
@@ -912,7 +912,7 @@ int CScanner::GetToken( BOOL bComma )
 
 EXIT:
 	*pszCur = '\0';
-	Token = token; 
+	Token = token;
 	return tokenType;
 }
 
@@ -944,13 +944,13 @@ int CScanner::GetNumber( BOOL bComma )
 	{
 		switch(Token[0])
 		{
-			case '=': 
+			case '=':
 				m_dwDef = 0;
 				return NULL_ID;
-			case '-': 
+			case '-':
 				if( bComma == FALSE )
 				{
-					GetToken();	
+					GetToken();
 					m_dwDef = 0;
 					return -atoi(Token);
 				}
@@ -959,9 +959,9 @@ int CScanner::GetNumber( BOOL bComma )
 					m_dwDef = 0;
 					return atoi(Token);
 				}
-			case '+':	
+			case '+':
 				if( bComma == FALSE )
-					GetToken();	
+					GetToken();
 		}
 		m_dwDef = 0;
 		return atoi(Token);
@@ -982,13 +982,13 @@ __int64 CScanner::GetInt64( BOOL bComma )
 	{
 		switch( Token[0] )
 		{
-			case '=': 
+			case '=':
 				m_dwDef = 0;
 				return NULL_ID;
-			case '-': 
+			case '-':
 				if( bComma == FALSE )
 				{
-					GetToken();	
+					GetToken();
 					m_dwDef = 0;
 					return -_atoi64( Token );
 				}
@@ -997,9 +997,9 @@ __int64 CScanner::GetInt64( BOOL bComma )
 					m_dwDef = 0;
 					return _atoi64( Token );
 				}
-			case '+':	
+			case '+':
 				if( bComma == FALSE )
-					GetToken();	
+					GetToken();
 		}
 		m_dwDef = 0;
 		return _atoi64( Token );
@@ -1018,19 +1018,19 @@ FLOAT CScanner::GetFloat( BOOL bComma )
 	{
 		switch( Token[0] )
 		{
-			case '=': 
+			case '=':
 				m_dwDef = 0;
 				return -1;
-			case '-': 
+			case '-':
 				if( bComma == FALSE )
 				{
-					GetToken(bComma);	
+					GetToken(bComma);
 					m_dwDef = 0;
 					return (FLOAT)-atof(Token);
 				}
 				m_dwDef = 0;
 				return (FLOAT)atof(Token);
-			case '+':	
+			case '+':
 				if( bComma == FALSE )
 					GetToken(bComma);
 		}
@@ -1067,8 +1067,8 @@ DWORD CScanner::GetHex( BOOL bComma )
 
 
 void CScanner::PutBack()
-{ 
-	for( CHAR *t = m_mszToken; *t; t++ ) 
+{
+	for( CHAR *t = m_mszToken; *t; t++ )
 		m_pProg--;
 	if( tokenType == STRING ) // Quote handling
 		m_pProg-=2;

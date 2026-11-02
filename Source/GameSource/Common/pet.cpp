@@ -391,19 +391,19 @@ DWORD CPet::GetIndex( void )
 }
 
 
-int CPet::GetMaxExp( void )	
-{	
+int CPet::GetMaxExp( void )
+{
 	int nMaxExp					= MAX_PET_EXP;
 	if( m_nLevel == PL_EGG )
 	{
 		nMaxExp					= MAX_PET_EGG_EXP;
 	}
-#if defined __WORLDSERVER && defined __ENCHANT_BARUNA16	
+#if defined __WORLDSERVER && defined __ENCHANT_BARUNA16
 	if( m_nKind == PK_NPC )
 	{
 		nMaxExp					= INT_MAX;
 	}
-#endif	//__ENCHANT_BARUNA16	
+#endif	//__ENCHANT_BARUNA16
 
 	return nMaxExp;
 }
@@ -430,7 +430,7 @@ CPet& CPet::operator=( CPet& pet )
 #ifdef __ENCHANT_BARUNA16
 void		CPet::InitNPC()
 {
-	m_nKind			= PK_NPC;	
+	m_nKind			= PK_NPC;
 	m_nLevel			= 1;
 	m_dwExp			= 0;
 	m_wEnergy		= 0;					//Not used
@@ -505,7 +505,7 @@ void CAIEgg::Destroy( void )
 
 void CAIEgg::InitAI()
 {
-	PostAIMsg( AIMSG_SETSTATE, STATE_IDLE ); 
+	PostAIMsg( AIMSG_SETSTATE, STATE_IDLE );
 }
 
 void CAIEgg::MoveToDst(	D3DXVECTOR3 vDst )
@@ -530,9 +530,9 @@ BOOL CAIEgg::StateInit( const AIMSG & msg )
 
 BOOL CAIEgg::MoveProcessIdle( const AIMSG & msg )
 {
-	
+
 	CMover *pMover = GetMover();
-	CMover *pOwner = prj.GetMover( m_idOwner ); 
+	CMover *pOwner = prj.GetMover( m_idOwner );
 	CWorld *pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
 
@@ -565,7 +565,7 @@ BOOL CAIEgg::MoveProcessIdle( const AIMSG & msg )
 			fAngXZ -= 360.0f;
 		AngleToVector( &vPos2, fAngXZ, -fAngH, 1.0f );
 		vPos2	+= vPos;
-		
+
 		D3DXVECTOR3 v1	= vPos1 - pMover->GetPos();
 		D3DXVECTOR3 v2	= vPos2 - pMover->GetPos();
 		double d1	= (double)D3DXVec3LengthSq( &v1 );
@@ -599,7 +599,7 @@ BOOL CAIEgg::StateIdle( const AIMSG & msg )
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 
 #ifdef __WORLDSERVER
 	if( pMover->m_bDelete_IntoIdleMode == TRUE )
@@ -611,16 +611,16 @@ BOOL CAIEgg::StateIdle( const AIMSG & msg )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT_TARGETCLEAR )
-			
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessIdle( msg );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_DAMAGE )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DIE ) 
+	OnMessage( AIMSG_DIE )
 		SendAIMsg( AIMSG_EXIT );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -630,7 +630,7 @@ BOOL CAIEgg::StateIdle( const AIMSG & msg )
 	OnMessage( AIMSG_ARRIVAL )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
+	OnMessage( AIMSG_EXIT )
 
 	EndAIHandler( )
 
@@ -642,7 +642,7 @@ BOOL CAIEgg::MoveProcessRage( const AIMSG & msg )
 	CMover* pMover = GetMover();
 	CWorld* pWorld = GetWorld();
 	MoverProp *pProp = pMover->GetProp();
-	
+
 	// Do not perform movement processing when in damage state or dead
 	if( pMover->IsDie() || ( pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL ) )
 		return FALSE;
@@ -660,25 +660,25 @@ BOOL CAIEgg::StateRage( const AIMSG & msg )
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT_TARGETCLEAR )		// Clear the target and return to idle mode.
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessRage( msg );
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_DAMAGE )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_COLLISION )
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DIE ) 
-	
+	OnMessage( AIMSG_DIE )
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DSTDIE ) 
+	OnMessage( AIMSG_DSTDIE )
 		SendAIMsg( AIMSG_SETSTATE, STATE_IDLE );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -688,10 +688,10 @@ BOOL CAIEgg::StateRage( const AIMSG & msg )
 	OnMessage( AIMSG_ARRIVAL )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
+	OnMessage( AIMSG_EXIT )
 
 	EndAIHandler( )
-	
+
 	return TRUE;
 }
 #endif	// __CLIENT
@@ -940,7 +940,7 @@ BOOL CTransformItemProperty::LoadScript( const char* szFile )
 	while( s.tok != FINISHED )
 	{
 		CTransformItemComponent* pComponent		= new CTransformItemComponent( nTransform );
-		
+
 		s.GetToken();	// {
 		s.GetToken();	// subject or '}'
 		while( *s.token != '}' )

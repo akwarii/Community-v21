@@ -70,21 +70,21 @@ typedef	SOCKET	DPID, FAR *LPDPID;
  * Use DPMSG_CREATEPLAYERORGROUP.  Check dwPlayerType to see if it
  * is a player or a group.
  */
-#define DPSYS_CREATEPLAYERORGROUP   0x0003  
+#define DPSYS_CREATEPLAYERORGROUP   0x0003
 
 /*
  * A player has been deleted from the session
  * Use DPMSG_DESTROYPLAYERORGROUP
  */
-#define DPSYS_DESTROYPLAYERORGROUP  0x0005  
+#define DPSYS_DESTROYPLAYERORGROUP  0x0005
 
- 
+
 /*
  * DPNAME
  * Used to hold the name of a DirectPlay entity
  * like a player or a group
  */
-typedef struct 
+typedef struct
 {
     DWORD   dwSize;             // Size of structure
     DWORD   dwFlags;            // Not used. Must be zero.
@@ -153,7 +153,7 @@ typedef struct
 	// the following fields are only available when using
 	// the IDirectPlay3 interface or greater
     DPNAME      dpnName;        // structure with name info
-    DPID	    dpIdParent;     // id of parent group	
+    DPID	    dpIdParent;     // id of parent group
 	DWORD		dwFlags;		// player or group flags
 } DPMSG_DESTROYPLAYERORGROUP, FAR *LPDPMSG_DESTROYPLAYERORGROUP;
 

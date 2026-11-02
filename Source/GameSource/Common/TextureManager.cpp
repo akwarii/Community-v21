@@ -28,7 +28,7 @@ CTextureMng::~CTextureMng()
 //---------------------------------------------------------------------------------------------
 // Invalidate
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CTextureMng::Invalidate()
 {
@@ -45,7 +45,7 @@ void CTextureMng::Invalidate()
 //---------------------------------------------------------------------------------------------
 // Delete device objects ( delete device-dependent textures )
 // param	: void
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CTextureMng::DeleteDeviceObjects()
 {
@@ -70,7 +70,7 @@ BOOL CTextureMng::DeleteDeviceObjects()
 //---------------------------------------------------------------------------------------------
 // Load default texture
 // param	: ...
-// return	: CTexture* 
+// return	: CTexture*
 //---------------------------------------------------------------------------------------------
 BOOL CTextureMng::LoadDefaultTexture()
 {
@@ -112,7 +112,7 @@ BOOL CTextureMng::LoadDefaultTexture()
 //---------------------------------------------------------------------------------------------
 // Is it a texture that has failed to load before ?
 // param	: ...
-// return	: CTexture* 
+// return	: CTexture*
 //---------------------------------------------------------------------------------------------
 BOOL CTextureMng::IsLoadFailedTexture( LPCTSTR pFileName )
 {
@@ -132,24 +132,24 @@ BOOL CTextureMng::IsLoadFailedTexture( LPCTSTR pFileName )
 //---------------------------------------------------------------------------------------------
 // Add texture
 // param	: ...
-// return	: CTexture* 
+// return	: CTexture*
 //---------------------------------------------------------------------------------------------
 CTexture* CTextureMng::AddTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileName, D3DCOLOR d3dKeyColor, BOOL bMyLoader )
 {
 	CTexture* pTexture( NULL );
 
 	LoadDefaultTexture();
-	
+
 	MapTexItor mapTexItor = m_mapTexture.find( pFileName );
-	
+
 	if( mapTexItor != m_mapTexture.end() )
 	{
 		pTexture = (*mapTexItor).second;
 		FLERROR_ASSERT_LOG_RETURN( pTexture, m_pDefaultTexture, _T("[Texture Manager] Texture found but pointer is invalid : [%s]"), pFileName );
-		
+
 		return pTexture;
 	}
-	 
+
 	if( IsLoadFailedTexture( pFileName ) )
 		return NULL;
 
@@ -182,7 +182,7 @@ CTexture* CTextureMng::AddTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileNa
 //---------------------------------------------------------------------------------------------
 // Add texture
 // param	: ...
-// return	: CTexture* 
+// return	: CTexture*
 //---------------------------------------------------------------------------------------------
 CTexture* CTextureMng::AddTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pKey, CTexture* pTexture )
 {
@@ -199,7 +199,7 @@ CTexture* CTextureMng::AddTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pKey, C
 //---------------------------------------------------------------------------------------------
 // Remove texture
 // param	: key string
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CTextureMng::RemoveTexture( LPCTSTR pKey )
 {
@@ -221,7 +221,7 @@ BOOL CTextureMng::RemoveTexture( LPCTSTR pKey )
 //---------------------------------------------------------------------------------------------
 // Set invalidation
 // param	: graphics device
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CTextureMng::SetInvalidate(LPDIRECT3DDEVICE9 pd3dDevice)
 {
@@ -256,4 +256,3 @@ CTexture* CTextureMng::GetAt( LPCTSTR pFileName )
 
 	return NULL;
 }
-

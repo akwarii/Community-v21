@@ -10,7 +10,7 @@ class CAIMonster : public CAIInterface
 protected:
 	DWORD 			m_tmMove;
 	DWORD			m_tmAttackDelay;
-	DWORD			m_tmAttack;		
+	DWORD			m_tmAttack;
 	DWORD			m_tmSummon;					// Summon timer.
 	DWORD			m_tmHelp;					// Help request timer.
 	DWORD			m_tmReturnToBegin;			// Measure time to return to the respawn point.
@@ -20,7 +20,7 @@ protected:
 	D3DXVECTOR3		m_vOldPos;					// Previous frame coordinates
 
 	D3DXVECTOR3		m_vPosDamage;
-	
+
 	_VECINFO		m_vecPatrolInfo;
 	FLOAT			m_fAngleBegine;
 
@@ -71,7 +71,7 @@ protected:
 	BOOL			StateRage( const AIMSG & msg );
 
 	BOOL			StateRagePatrol( const AIMSG & msg );
-	BOOL			MoveProcessRagePatrol( const AIMSG & msg );	
+	BOOL			MoveProcessRagePatrol( const AIMSG & msg );
 	BOOL			StateStand( const AIMSG & msg );
 	BOOL			StatePatrol( const AIMSG & msg );
 	BOOL			MoveProcessStand( const AIMSG & msg );
@@ -82,17 +82,17 @@ protected:
 public:
 	virtual	BOOL	IsReturnToBegin( void )		{	return m_bReturnToBegin;	}
 protected:
-	
+
 public:
 	CAIMonster();
 	CAIMonster( CObj* pObj );
 	virtual ~CAIMonster();
-	
+
 	virtual void	InitAI();
 	virtual BOOL	IsIdleMode();
 
 	MEMPOOLER_DECLARE( CAIMonster );
-	
+
 	DECLARE_AISTATE( CAIMonster )
 };
 
@@ -146,4 +146,3 @@ private:
 };
 
 #endif
-

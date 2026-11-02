@@ -7,13 +7,13 @@
 #include <list>
 
 
-//#define DISABLE_MEMPOOLER 
+//#define DISABLE_MEMPOOLER
 //
 //#ifdef DISABLE_MEMPOOLER
 //
 #define	MEMPOOLER_DECLARE( type )
 #define	MEMPOOLER_IMPLEMENT( type, size )
-#define	MEMPOOLER_DESTROY( type )	
+#define	MEMPOOLER_DESTROY( type )
 //
 //#else
 //#define	MEMPOOLER_DECLARE( type )	\
@@ -55,7 +55,7 @@ private:
 
 public:
 
-	explicit FLMemPooler( int /*nNumOfBlock*/ ) 
+	explicit FLMemPooler( int /*nNumOfBlock*/ )
 		//:
 		//m_nObjectBlockSize( sizeof( BlockNode ) + sizeof( T ) ),
 		//m_nNumOfBlock( nNumOfBlock )

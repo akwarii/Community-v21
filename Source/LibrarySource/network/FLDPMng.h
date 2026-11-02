@@ -99,13 +99,13 @@ public:
 };
 
 inline HANDLE CDPMng::GetRecvHandle( void )
-{	
-	return	m_pDPSock->GetRecvHandle();	
+{
+	return	m_pDPSock->GetRecvHandle();
 }
 
 inline HANDLE CDPMng::GetCloseHandle( void )
-{	
-	return m_hClose;	
+{
+	return m_hClose;
 }
 
 inline BOOL	CDPMng::ConnectToServer( LPCSTR lpConnection, WORD wPort, FLStreamProtocol* pProtocol, BOOL bSingleThreaded, u_long uWaitingTime )
@@ -137,7 +137,7 @@ inline BOOL CDPMng::StartServer( const char* szIP, WORD wPort, FLStreamProtocol*
 }
 
 inline BOOL CDPMng::Send( LPVOID lpData, DWORD dwDataSize, DPID dpidTo )
-{	
+{
 	if( !m_pDPSock )
 		return FALSE;
 	return m_pDPSock->Send( (char*)lpData, dwDataSize, dpidTo );

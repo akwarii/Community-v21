@@ -4,7 +4,7 @@
 #include "FLCommon.h"
 
 #pragma	warning( push )
-#pragma warning( disable : 4996 )	
+#pragma warning( disable : 4996 )
 #include <strsafe.h>
 #pragma	warning( pop )
 

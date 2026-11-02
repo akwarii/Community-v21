@@ -24,17 +24,17 @@ enum _CLIENT_ERRORS
 	CLERR_OVERNUMBER,						// When the count or quantity is wrong
 };
 
-const DWORD  MAX_PEYNA_PERSON = 0x7fffffff;		
+const DWORD  MAX_PEYNA_PERSON = 0x7fffffff;
 const short  MAX_0X7FFFF = 0x7fff;
 
 
-namespace std 
-{ 
+namespace std
+{
 	typedef					basic_istringstream<TCHAR, char_traits<TCHAR>, allocator<TCHAR> > itstringstream;
 	typedef					basic_ostringstream<TCHAR, char_traits<TCHAR>, allocator<TCHAR> > otstringstream;
 	typedef					basic_stringstream<TCHAR, char_traits<TCHAR>, allocator<TCHAR> > tstringstream;
-	
-}  
+
+}
 
 #ifdef _DEBUG			//Code that works only in debug mode
 #define DEBUG_EXCUTE( exc )			do{		exc;		}while(0)

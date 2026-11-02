@@ -24,9 +24,9 @@ CWndWebBox::~CWndWebBox()
 	rect.top = rect.bottom - TASKBAR_HEIGHT;
 	CWndTaskBar::m_pWndRoot->m_rectLayout = m_rectOldBackup;
 	SetWndRect( m_rectOldBackup );
-	
+
 	ShowWindow( CWebBox::GetInstance()->m_hDlg, SW_HIDE );
-	CWebBox::GetInstance()->Close();	
+	CWebBox::GetInstance()->Close();
 }
 BOOL CWndWebBox::Initialize( CWndBase* pWndParent, DWORD nType )
 {
@@ -39,7 +39,7 @@ BOOL CWndWebBox::Initialize( CWndBase* pWndParent, DWORD nType )
 		return FALSE;
 	}
 
-	if(g_WndMng.GetWndBase( APP_TRADE )) 
+	if(g_WndMng.GetWndBase( APP_TRADE ))
 	{
 		m_rectOldBackup = CWndTaskBar::m_pWndRoot->m_rectLayout;
 		Destroy();
@@ -86,7 +86,7 @@ BOOL CWndWebBox::Initialize( CWndBase* pWndParent, DWORD nType )
 		pWndHelperWebBox->Destroy();
 
 	CWebBox::GetInstance()->SetItemShop( TRUE );
-	
+
 	return InitDialog( g_Neuz.GetSafeHwnd(), APP_WEBBOX, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
 }
 BOOL CWndWebBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
@@ -100,7 +100,7 @@ BOOL CWndWebBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		CWndTaskBar::m_pWndRoot->m_rectLayout = m_rectOldBackup;
 		SetWndRect( m_rectOldBackup );
 
-		ShowWindow( CWebBox::GetInstance()->m_hDlg, SW_HIDE );		
+		ShowWindow( CWebBox::GetInstance()->m_hDlg, SW_HIDE );
 		CWebBox::GetInstance()->Close();
 		Destroy( );
 		return TRUE;
@@ -111,7 +111,7 @@ BOOL CWndWebBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 void CWndWebBox::OnDestroy( void )
 {
 }
-*/	
+*/
 void CWndWebBox::OnDraw( C2DRender* p2DRender )
 {
 }
@@ -121,7 +121,7 @@ void CWndWebBox::OnInitialUpdate()
 
 	DelWndStyle(WBS_MOVE);
 	AddWndStyle(WBS_TOPMOST);
-	
+
 	m_rectOldBackup = CWndTaskBar::m_pWndRoot->m_rectLayout;
 
 	CRect rect = g_Neuz.GetDeviceRect();
@@ -137,15 +137,15 @@ void CWndWebBox::OnInitialUpdate()
 		FrmW	= GetSystemMetrics( SM_CXSIZEFRAME );
 		FrmH	= GetSystemMetrics( SM_CYSIZEFRAME );
 		CapH	= GetSystemMetrics( SM_CYCAPTION );
-		
-		
+
+
 	}
 
 	pCustom->rect.left -= FrmW;
 	pCustom->rect.top  += CapH+FrmH;
-	
+
 	CWebBox::GetInstance()->Set_Rect(pCustom->rect);
-	
+
 
 	MoveParentCenter();
 }
@@ -172,7 +172,7 @@ void CWndWebBox::OnLButtonDown( UINT nFlags, CPoint point )
 HRESULT CWndWebBox::RestoreDeviceObjects()
 {
 	CWebBox* pWebBox	= CWebBox::GetInstance();
-	
+
 	if( pWebBox && pWebBox->m_hDlg )
 		::SendMessage( pWebBox->m_hDlg, WM_INITDIALOG, 0, 0 );
 
@@ -191,12 +191,12 @@ CWndWebBox2::~CWndWebBox2()
 	rect.top = rect.bottom - TASKBAR_HEIGHT;
 	CWndTaskBar::m_pWndRoot->m_rectLayout = m_rectOldBackup;
 	SetWndRect( m_rectOldBackup );
-	
+
 	ShowWindow( CWebBox::GetInstance()->m_hDlg, SW_HIDE );
-	CWebBox::GetInstance()->Close();	
+	CWebBox::GetInstance()->Close();
 }
 BOOL CWndWebBox2::Initialize( CWndBase* pWndParent, DWORD nType )
-{	
+{
 	CMover* pPlayer	= CMover::GetActiveMover();
 /*
 	if( pPlayer == NULL || pPlayer->GetLevel() < 16 )
@@ -212,7 +212,7 @@ BOOL CWndWebBox2::Initialize( CWndBase* pWndParent, DWORD nType )
 		pWndWebBox->Destroy();
 
 	CWebBox::GetInstance()->SetItemShop( FALSE );
-	
+
 	return InitDialog( g_Neuz.GetSafeHwnd(), APP_WEBBOX2, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
 }
 BOOL CWndWebBox2::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
@@ -226,7 +226,7 @@ BOOL CWndWebBox2::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		CWndTaskBar::m_pWndRoot->m_rectLayout = m_rectOldBackup;
 		SetWndRect( m_rectOldBackup );
 
-		ShowWindow( CWebBox::GetInstance()->m_hDlg, SW_HIDE );		
+		ShowWindow( CWebBox::GetInstance()->m_hDlg, SW_HIDE );
 		CWebBox::GetInstance()->Close();
 		Destroy( );
 		return TRUE;
@@ -237,17 +237,17 @@ BOOL CWndWebBox2::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 void CWndWebBox2::OnDestroy( void )
 {
 }
-*/	
+*/
 void CWndWebBox2::OnDraw( C2DRender* p2DRender )
 {
 }
 void CWndWebBox2::OnInitialUpdate()
 {
 	CWndNeuz::OnInitialUpdate();
-	
+
 	DelWndStyle(WBS_MOVE);
 	AddWndStyle(WBS_TOPMOST);
-	
+
 	m_rectOldBackup = CWndTaskBar::m_pWndRoot->m_rectLayout;
 
 	CRect rect = g_Neuz.GetDeviceRect();
@@ -263,15 +263,15 @@ void CWndWebBox2::OnInitialUpdate()
 		FrmW	= GetSystemMetrics( SM_CXSIZEFRAME );
 		FrmH	= GetSystemMetrics( SM_CYSIZEFRAME );
 		CapH	= GetSystemMetrics( SM_CYCAPTION );
-		
-		
+
+
 	}
 
 	pCustom->rect.left -= FrmW;
 	pCustom->rect.top  += CapH+FrmH;
-	
+
 	CWebBox::GetInstance()->Set_Rect(pCustom->rect);
-	
+
 
 	MoveParentCenter();
 }
@@ -292,7 +292,7 @@ void CWndWebBox2::OnLButtonDown( UINT nFlags, CPoint point )
 HRESULT CWndWebBox2::RestoreDeviceObjects()
 {
 	CWebBox* pWebBox	= CWebBox::GetInstance();
-	
+
 	if( pWebBox && pWebBox->m_hDlg )
 		::SendMessage( pWebBox->m_hDlg, WM_INITDIALOG, 0, 0 );
 

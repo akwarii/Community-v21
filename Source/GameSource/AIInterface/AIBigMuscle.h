@@ -16,7 +16,7 @@ class CAIBigMuscle : public CAIInterface
 	OBJID	m_idTarget;				// Attack target
 	D3DXVECTOR3	m_vTarget;			// Attack position.
 	int		m_nAppearCnt;			// Appearance counter.
-	
+
 	OBJID	m_idLastAttacker;		// The one who last attacked me.
 
 	BOOL	m_bDefenseMode;			// Defense stance mode.
@@ -24,20 +24,20 @@ class CAIBigMuscle : public CAIInterface
 	BOOL	MoveProcessIdle();
 	BOOL	MoveProcessRage();
 	BOOL	MoveProcessRunaway();
-	
+
 	BOOL	StopProcessIdle();
 
 	BOOL	SelectTarget( void );		// Select a target when it is re-attack timing.
-		
+
 	void Init( void );
 	void Destroy( void );
 
 public:
-	
+
 	CAIBigMuscle();
 	CAIBigMuscle( CObj* pObj );
 	virtual ~CAIBigMuscle();
-	
+
 	virtual void			InitAI();
 	virtual BOOL			IsIdleMode();
 
@@ -51,9 +51,8 @@ public:
 
 public:
 	MEMPOOLER_DECLARE( CAIBigMuscle );
-	
+
 	DECLARE_AISTATE( CAIBigMuscle )
 };
 
 #endif
-

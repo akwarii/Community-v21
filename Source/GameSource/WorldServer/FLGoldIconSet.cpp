@@ -26,7 +26,7 @@ void FLGoldIconSet::Load()
 	{
 		//1. preread
 		kScript.GetToken( TRUE );
-		if( kScript.Token == "" ) 
+		if( kScript.Token == "" )
 			continue;
 
 		std::string strGoldRange	= kScript.Token.GetString();

@@ -12,23 +12,23 @@ extern	CDPCertified	g_dpCertified;
   CtrlId : WIDC_YES - Button
   CtrlId : WIDC_NO - Button
 ****************************************************/
-CWndCloseExistingConnection::CWndCloseExistingConnection() 
+CWndCloseExistingConnection::CWndCloseExistingConnection()
 {
 
 }
- 
-CWndCloseExistingConnection::~CWndCloseExistingConnection() 
+
+CWndCloseExistingConnection::~CWndCloseExistingConnection()
 {
 
 }
- 
-void CWndCloseExistingConnection::OnDraw( C2DRender* p2DRender ) 
+
+void CWndCloseExistingConnection::OnDraw( C2DRender* p2DRender )
 {
 }
- 
-void CWndCloseExistingConnection::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+
+void CWndCloseExistingConnection::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CRect rect	= GetClientRect();
 	rect.left	+= 8;
@@ -45,33 +45,33 @@ void CWndCloseExistingConnection::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndCloseExistingConnection::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndCloseExistingConnection::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CLOSE_EXISTING_CONNECTION, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndCloseExistingConnection::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndCloseExistingConnection::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
 void CWndCloseExistingConnection::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndCloseExistingConnection::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndCloseExistingConnection::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 
-void CWndCloseExistingConnection::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndCloseExistingConnection::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
-BOOL CWndCloseExistingConnection::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndCloseExistingConnection::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_YES )
 	{
 		g_dpCertified.SendCloseExistingConnection();
@@ -88,6 +88,5 @@ BOOL CWndCloseExistingConnection::OnChildNotify( UINT message, UINT nID, LRESULT
 			pWndLogin->GetDlgItem( WIDC_OK )->EnableWindow( TRUE );
 		Destroy( TRUE );
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
-

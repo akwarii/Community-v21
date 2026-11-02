@@ -17,15 +17,15 @@ public:
 
 
 private:
-	CRect m_rectSlot_TreasureChest[2];	
+	CRect m_rectSlot_TreasureChest[2];
 	OBJID m_objID_TreasureChest[2];
 
-	//Gauge bar related 
+	//Gauge bar related
 	CTexture* m_pTexGauge;
 	CTexture* m_pTexGauge_Bg;
-	
+
 	LPDIRECT3DVERTEXBUFFER9 m_pVertexBufferGauge;
-	
+
 	DWORD m_dwItemId;
 
 	BOOL	m_bGaugeBarState;
@@ -61,7 +61,7 @@ private:
 	std::vector< T_TREASURE_ITEM >				m_vecTreasureItemInfo;
 	std::vector< T_TREASURE_ITEM >::iterator	m_itrItemInfo;
 
-	CRect m_rectSlot_TreasureChest_Result[3];	
+	CRect m_rectSlot_TreasureChest_Result[3];
 	OBJID m_objID_TreasureChest_Result[3];
 	CTexture*	   m_pTexItemEmptySLot;
 };

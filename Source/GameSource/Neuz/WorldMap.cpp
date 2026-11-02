@@ -90,7 +90,7 @@ void CWorldMap::Init()
 	m_strMapStringList[8] = "WORLD_bahara.dds";
 	m_strMapStringList[9] = "Dungeon_Ominous.dds";
 #endif // __IMPROVE_MAP_SYSTEM
-	m_texMapButton.LoadScript( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),_T( "texMapButton.inc" ) ) );	
+	m_texMapButton.LoadScript( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),_T( "texMapButton.inc" ) ) );
 
 //sun: 13, WorldMap monster display
 	m_strMonScript[0] = "texMapMonster_Darkon12.inc";
@@ -132,7 +132,7 @@ void CWorldMap::Init()
 			m_cpScreen.x = 960;
 			m_cpScreen.y = 720;
 			m_cOffset.x = (g_Option.m_nResWidth-m_cpScreen.x) / 2;
-			m_cOffset.y = (g_Option.m_nResHeight-m_cpScreen.y) / 2;			
+			m_cOffset.y = (g_Option.m_nResHeight-m_cpScreen.y) / 2;
 		}
 		else if(g_Option.m_nResHeight == 768) //Wide
 		{
@@ -140,7 +140,7 @@ void CWorldMap::Init()
 			m_cpScreen.x = 960;
 			m_cpScreen.y = 768;
 			m_cOffset.x = (g_Option.m_nResWidth-m_cpScreen.x) / 2;
-			m_cOffset.y = (g_Option.m_nResHeight-m_cpScreen.y) / 2;			
+			m_cOffset.y = (g_Option.m_nResHeight-m_cpScreen.y) / 2;
 		}
 		else if(g_Option.m_nResHeight == 800) //Wide
 		{
@@ -148,7 +148,7 @@ void CWorldMap::Init()
 			m_cpScreen.x = 960;
 			m_cpScreen.y = 800;
 			m_cOffset.x = (g_Option.m_nResWidth-m_cpScreen.x) / 2;
-			m_cOffset.y = (g_Option.m_nResHeight-m_cpScreen.y) / 2;			
+			m_cOffset.y = (g_Option.m_nResHeight-m_cpScreen.y) / 2;
 		}
 		else
 		{
@@ -156,7 +156,7 @@ void CWorldMap::Init()
 			m_cpScreen.x = 1280;
 			m_cpScreen.y = 1024;
 			m_cOffset.x = (g_Option.m_nResWidth-m_cpScreen.x) / 2;
-			m_cOffset.y = (g_Option.m_nResHeight-m_cpScreen.y) / 2;			
+			m_cOffset.y = (g_Option.m_nResHeight-m_cpScreen.y) / 2;
 		}
 
 		break;
@@ -201,34 +201,34 @@ void CWorldMap::Init()
 	m_fRate = (FLOAT)g_Option.m_nResHeight / (FLOAT)1024;
 
 	m_cPos.y = (LONG)( 80.0f * m_fRate );
-	
+
 	FLOAT fGap = 0;
 //sun: Add Wide and high resolution support
 	int wideOffsetX = 0;
-	if((g_Option.m_nResWidth == 1360 || g_Option.m_nResWidth == 1440 || g_Option.m_nResWidth == 1680) || 
+	if((g_Option.m_nResWidth == 1360 || g_Option.m_nResWidth == 1440 || g_Option.m_nResWidth == 1680) ||
 		(g_Option.m_nResWidth == 1280 && (g_Option.m_nResHeight == 720 || g_Option.m_nResHeight == 768 || g_Option.m_nResHeight == 800))) //Wide Offset
 		wideOffsetX = m_cOffset.x;
 
 	CTexture *pTexture = m_texMapButton.GetAt(0);
 	CPoint cp = CPoint( m_cPos.x, m_cPos.y );
 	m_cRect[0].SetRect( cp.x + wideOffsetX, cp.y, (int)( cp.x + ((FLOAT)pTexture->m_size.cx * m_fRate) + wideOffsetX ), (int)( cp.y+((FLOAT)pTexture->m_size.cy * m_fRate) ) );
-	
+
 	pTexture	= m_texMapButton.GetAt(3);
 	cp.y		= (LONG)( cp.y + ((FLOAT)pTexture->m_size.cy * m_fRate) + fGap );
 	m_cRect[1].SetRect( cp.x + wideOffsetX, cp.y, (int)( cp.x + ((FLOAT)pTexture->m_size.cx * m_fRate) + wideOffsetX ), (int)( cp.y+((FLOAT)pTexture->m_size.cy * m_fRate) ) );
-	
+
 	pTexture	= m_texMapButton.GetAt(6);
 	cp.y		= (LONG)( cp.y + ((FLOAT)pTexture->m_size.cy * m_fRate) + fGap );
 	m_cRect[2].SetRect( cp.x + wideOffsetX, cp.y, (int)( cp.x + ((FLOAT)pTexture->m_size.cx * m_fRate) + wideOffsetX ), (int)( cp.y+((FLOAT)pTexture->m_size.cy * m_fRate) ) );
-	
+
 	cp.y	= (LONG)( cp.y + ((FLOAT)pTexture->m_size.cy * m_fRate) + fGap );
 	pTexture = m_texMapButton.GetAt(9);
 	m_cRect[3].SetRect( cp.x + wideOffsetX, cp.y, (int)( cp.x + ((FLOAT)pTexture->m_size.cx * m_fRate) + wideOffsetX ), (int)( cp.y+((FLOAT)pTexture->m_size.cy * m_fRate) ) );
-	
+
 	cp.y	= (LONG)( cp.y + ((FLOAT)pTexture->m_size.cy * m_fRate) + fGap );
 	pTexture = m_texMapButton.GetAt(12);
 	m_cRect[4].SetRect( cp.x + wideOffsetX, cp.y, (int)( cp.x + ((FLOAT)pTexture->m_size.cx * m_fRate) + wideOffsetX ), (int)( cp.y+((FLOAT)pTexture->m_size.cy * m_fRate) ) );
-	
+
 	cp.y	= (LONG)( cp.y + ((FLOAT)pTexture->m_size.cy * m_fRate) + fGap );
 	pTexture = m_texMapButton.GetAt(15);
 	m_cRect[5].SetRect( cp.x + wideOffsetX, cp.y, (int)( cp.x + ((FLOAT)pTexture->m_size.cx * m_fRate) + wideOffsetX ), (int)( cp.y+((FLOAT)pTexture->m_size.cy * m_fRate) ) );
@@ -274,7 +274,7 @@ void CWorldMap::Process()
 	m_nDrawMenu[7] = 21;
 
 	m_nDrawMenu[8] = 24;
-	
+
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetApplet( APP_WORLD );
 	if( pWndWorld )
 	{
@@ -304,7 +304,7 @@ void CWorldMap::Process()
 					for(int j=0; j<stMonsterInfo.m_nMonCnt; j++)
 					{
 						MoverProp* pMoverProp = prj.GetMoverProp(stMonsterInfo.m_dwMonsterId[j]);
-					
+
 						if(pMoverProp)
 						{
 							strTemp.Format( prj.GetText( TID_GAME_MONSTER_INFORMATION_LEVEL ) );
@@ -339,7 +339,7 @@ void CWorldMap::Process()
 					}
 					else
 						strEdit.AddString(prj.GetText(TID_GAME_DROP_NONE));
-					
+
 					g_toolTip.PutToolTip(10000, strEdit, stMonsterInfo.m_rectPos, point, 0);
 #ifndef __IMPROVE_MAP_SYSTEM
 					g_toolTip.SetWorldMapMonsterInfo(stMonsterInfo.m_nMonCnt, stMonsterInfo.m_dwMonsterId);
@@ -358,14 +358,14 @@ void CWorldMap::Process()
 void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 vPos, const TCHAR* szName )
 {
 	int nMap = CContinent::GetInstance()->GetMapNo( vPos );
-					
+
 	if( m_nMap !=0 && m_nMap != nMap )
 		return;
 	// Draw the player arrow
 	// Specify a square viewport arbitrarily because of the screen ratio. Otherwise the arrow shape gets distorted.
 //sun: Add Wide and high resolution support
 	D3DVIEWPORT9 viewport;
-	if((g_Option.m_nResWidth == 1360 || g_Option.m_nResWidth == 1440 || g_Option.m_nResWidth == 1680) || 
+	if((g_Option.m_nResWidth == 1360 || g_Option.m_nResWidth == 1440 || g_Option.m_nResWidth == 1680) ||
 		(g_Option.m_nResWidth == 1280 && (g_Option.m_nResHeight == 720 || g_Option.m_nResHeight == 768 || g_Option.m_nResHeight == 800))) //Wide Offset
 	{
 		viewport.X      = m_cOffset.x;
@@ -387,11 +387,11 @@ void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 
 
 	D3DDEVICE->SetViewport( &viewport );
 
-	// Projection 
+	// Projection
 	D3DXMATRIX matProj;
 	D3DXMatrixIdentity( &matProj );
 	D3DDEVICE->SetTransform( D3DTS_PROJECTION, &matProj );
-	// Camera 
+	// Camera
 	D3DXMATRIX  matView;
 	D3DXMatrixIdentity( &matView );
 	D3DDEVICE->SetTransform( D3DTS_VIEW, &matView );
@@ -410,18 +410,18 @@ void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 
 		vDestNor  = vPos;
 	D3DXVECTOR3 vAxis;
 	D3DXQUATERNION   qRot;
-	
+
 	FLOAT       fTheta;
 	D3DXVec3Normalize( &vDestNor, &vDestNor );
 	D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
 	fTheta = D3DXVec3Dot( &vDir, &vDestNor );
 	D3DXQuaternionRotationAxis( &qRot, &vAxis, acosf( fTheta ) );
-	
+
 	D3DXVECTOR3 vYPW;
-	
+
 	QuaternionRotationToYPW( qRot, vYPW );
 	D3DXMatrixRotationZ( &mat, -(vYPW.y) );
-			
+
 	D3DXMatrixMultiply( &matWorld, &matWorld, &mat );
 
 	FLOAT fMap_X1 = _fMap_X1;
@@ -434,7 +434,7 @@ void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 
 		fMap_X1 = 0.0f;
 		fMap_Y1 = 1298.0f;//0.0f;
 		fMap_X2 = 11800.0f;
-		fMap_Y2 = 9757.0f; //9000.0f;		// Compute the gap lengths ( top 123, bottom 30 ) of the DDS total size 1280,960 relative to the actual size, then the one for the actual size 
+		fMap_Y2 = 9757.0f; //9000.0f;		// Compute the gap lengths ( top 123, bottom 30 ) of the DDS total size 1280,960 relative to the actual size, then the one for the actual size
 											// Get the actual world coordinates ( 8662, 1770 ), convert the gap length to actual size, then add to each coordinate ( top ) and subtract ( bottom )
 	}
 	else
@@ -452,7 +452,7 @@ void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 
 		fMap_Y1 = 1621.0f;
 		fMap_X2 = 5754.0f;
 		fMap_Y2 = 5149.0f;
-	}		
+	}
 	else
 	if( m_nMap == 3 )
 	{
@@ -485,7 +485,7 @@ void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 
 		fMap_X2 = 8391.0f;
 		fMap_Y2 = 7236.0f;
 	}
-	else 
+	else
 	if( m_nMap == 7 ) // Istia Canyon
 	{
 		fMap_X1 = 5150.0f;
@@ -493,41 +493,41 @@ void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 
 		fMap_X2 = 9890.0f;
 		fMap_Y2 = 9158.0f;
 	}
-	
+
 	FLOAT fX = fMap_X2 - fMap_X1;
 	FLOAT fY = fMap_Y1 - fMap_Y2;
 
 	D3DXVECTOR3 v1 = D3DXVECTOR3( -1, 1, -1 );
 	D3DXVECTOR3 v2 = D3DXVECTOR3( 1, -1, 1 );
-	D3DXVECTOR3 v3 = D3DXVECTOR3( 1, 1, 1 ); 
-	
+	D3DXVECTOR3 v3 = D3DXVECTOR3( 1, 1, 1 );
+
 	FLOAT fRate1 = (fMap_X2 - vPos.x) / fX ;
 	FLOAT fRate2 = (fMap_Y1 - vPos.z) / fY ;
 
 	D3DXVec3Lerp( &v3, &v1, &v2, fRate1 );
-	
+
 	matWorld._41 = -v3.x;
 
 	D3DXVec3Lerp( &v3, &v1, &v2, fRate2 );
-	
-	matWorld._42 = -v3.y;	
+
+	matWorld._42 = -v3.y;
 
 	D3DDEVICE->SetTransform( D3DTS_WORLD, &matWorld );
 
-	D3DDEVICE->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_POINT );		
-	D3DDEVICE->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_POINT );		
+	D3DDEVICE->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_POINT );
+	D3DDEVICE->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_POINT );
 
-	// Draw arrow 
+	// Draw arrow
 	if( bMyPlayer )
 		m_billArrow[0].Render( D3DDEVICE );
 	else
-		m_billArrow[1].Render( D3DDEVICE );	
+		m_billArrow[1].Render( D3DDEVICE );
 
 	{
 		int nX;
 		int nY;
 //sun: Add Wide and high resolution support
-	if((g_Option.m_nResWidth == 1360 || g_Option.m_nResWidth == 1440 || g_Option.m_nResWidth == 1680) || 
+	if((g_Option.m_nResWidth == 1360 || g_Option.m_nResWidth == 1440 || g_Option.m_nResWidth == 1680) ||
 		(g_Option.m_nResWidth == 1280 && (g_Option.m_nResHeight == 720 || g_Option.m_nResHeight == 768 || g_Option.m_nResHeight == 800))) //Wide Offset
 	{
 		v1 = D3DXVECTOR3( (FLOAT)( m_cOffset.x ), 0.0f, 0.0f );
@@ -554,25 +554,25 @@ void CWorldMap::RenderPlayer( C2DRender *p2DRender, BOOL bMyPlayer, D3DXVECTOR3 
 
 // sun!!
 
-		if( bMyPlayer )			
-			p2DRender->TextOut( nX, nY, szName, 0xff7fff7f );	
+		if( bMyPlayer )
+			p2DRender->TextOut( nX, nY, szName, 0xff7fff7f );
 		else
-			p2DRender->TextOut( nX, nY, szName, 0xffffff7f );	
-		
+			p2DRender->TextOut( nX, nY, szName, 0xffffff7f );
+
 		p2DRender->SetFont( pOldFont );
-	}	
+	}
 }
 void CWorldMap::RenderWorldMap( C2DRender *p2DRender )
 {
 	if( m_bRender )
-	{	
+	{
 //sun: Add Wide and high resolution support
-		if((g_Option.m_nResWidth == 1360 || g_Option.m_nResWidth == 1440 || g_Option.m_nResWidth == 1680) || 
+		if((g_Option.m_nResWidth == 1360 || g_Option.m_nResWidth == 1440 || g_Option.m_nResWidth == 1680) ||
 			(g_Option.m_nResWidth == 1280 && (g_Option.m_nResHeight == 720 || g_Option.m_nResHeight == 768 || g_Option.m_nResHeight == 800))) //Wide Background Black
 			p2DRender->RenderFillRect( CRect( 0, 0, g_Option.m_nResWidth, g_Option.m_nResHeight ), 0xff000000 );
 		else
 			p2DRender->RenderFillRect( CRect( 0, 0, g_Option.m_nResWidth, g_Option.m_nResHeight ), 0xff3B3D2F );
-				
+
  		p2DRender->RenderTextureEx( CPoint(m_cOffset.x, m_cOffset.y), m_cpScreen, m_pTexWorldMap, 255, 1.0f, 1.0f );
 
 		if( m_bTeleportMode )
@@ -582,20 +582,20 @@ void CWorldMap::RenderWorldMap( C2DRender *p2DRender )
 			RenderDestinationPosition( p2DRender );
 
 		RenderPlayer( p2DRender, TRUE, g_pPlayer->GetPos( ) , g_pPlayer->GetName() );
-		
+
 		for( int i = 0 ; i < g_Party.GetSizeofMember() ; ++i )
 		{
 			if( g_pPlayer->m_idPlayer != g_Party.GetPlayerId( i ) )
 			{
 				if( !g_Party.m_aMember[ i ].m_bRemove )
 //sun: 11, Character info integration
-					RenderPlayer( p2DRender, FALSE, g_Party.GetPos( i ), CPlayerDataCenter::GetInstance()->GetPlayerString( g_Party.m_aMember[ i ].m_uPlayerId ) );	
+					RenderPlayer( p2DRender, FALSE, g_Party.GetPos( i ), CPlayerDataCenter::GetInstance()->GetPlayerString( g_Party.m_aMember[ i ].m_uPlayerId ) );
 			}
 		}
 
 		FLOAT fGap = 0;
 		CPoint cp;
-		
+
 		m_nDrawMenu[m_nMap] = m_nDrawMenu[m_nMap] + 2;
 
 		CTexture *pTexture;
@@ -694,7 +694,7 @@ BOOL CWorldMap::LoadWorldMap()
 		if(nMap > 0 && nMap < MAX_BUTTON - 1 && m_MonsterInfo.m_nMap != nMap)
 		{
 			m_MonsterInfo.DeleteDeviceObjects();
-			m_MonsterInfo.LoadScript( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), _T( m_strMonScript[nMap-1] ) ), nMap );	
+			m_MonsterInfo.LoadScript( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), _T( m_strMonScript[nMap-1] ) ), nMap );
 		}
 
 //sun: 13, Rainbow Race
@@ -762,7 +762,7 @@ void CWorldMap::InvalidateDeviceObjects()
 void CWorldMap::OnLButtonDown( )
 {
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetApplet( APP_WORLD );
-	if( !pWndWorld )		
+	if( !pWndWorld )
 		return;
 
 	if( m_bTeleportMode )
@@ -788,10 +788,10 @@ void CWorldMap::OnLButtonDown( )
 		}
 	}
 
-	if( pWndWorld )		
+	if( pWndWorld )
 	{
 		CPoint point = pWndWorld->GetMousePoint();
-		
+
 //sun: 13, WorldMap monster display
 		for( int i = 0 ; i < MAX_BUTTON ; ++i )
 		{
@@ -825,10 +825,10 @@ void CWorldMap::OnLButtonDown( )
 
 void CWorldMap::UpdateTeleportWorld( )
 {
-	//Based on the world point data obtained from the teleporter, according to the map world id currently being viewed 
+	//Based on the world point data obtained from the teleporter, according to the map world id currently being viewed
 	//update the coordinates.
 
-	m_cTelPosRects.clear( ); //Just throw it away for now 
+	m_cTelPosRects.clear( ); //Just throw it away for now
 
 	CPoint pt;
 	CSize size( 16, 16 );
@@ -859,7 +859,7 @@ void CWorldMap::ProcessingTeleporter( CMover* pFocusMover )
 
 	if( m_idTeleporter != pFocusMover->GetId( ) )
 	{
-		//When called for the first time or for a different teleporter 
+		//When called for the first time or for a different teleporter
 		m_idTeleporter = pFocusMover->GetId( );
 		m_cWorldPos = pCharacter->m_vecTeleportPos;
 
@@ -925,7 +925,7 @@ void CWorldMap::RenderDestinationPosition( C2DRender* p2DRender )
 {
 	if( m_rectDestination == CRect( -1, -1, -1, -1 ) )
 		return;
-	
+
 	m_pDestinationPositionTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "ButtDestination.bmp"), 0xffff00ff );
 	if( m_pDestinationPositionTexture == NULL )
 		return;
@@ -968,10 +968,10 @@ BOOL CWorldMap::WorldPosToMapPos( const D3DXVECTOR3& vPos, OUT CPoint& cPos )
 {
 	if( 0 != m_nMap )		// If it is not the full map, only coordinates for that region will be displayed
 	{
-		
+
 		int nMap = CContinent::GetInstance()->GetMapNo( vPos );
 		if( m_nMap != nMap )
-			return FALSE;		
+			return FALSE;
 	}
 
 
@@ -1002,7 +1002,7 @@ BOOL CWorldMap::WorldPosToMapPos( const D3DXVECTOR3& vPos, OUT CPoint& cPos )
 		fMap_Y1 = 1621.0f;
 		fMap_X2 = 5754.0f;
 		fMap_Y2 = 5149.0f;
-	}		
+	}
 	else
 	if( m_nMap == 3 )
 	{
@@ -1043,20 +1043,20 @@ BOOL CWorldMap::WorldPosToMapPos( const D3DXVECTOR3& vPos, OUT CPoint& cPos )
 		fMap_X2 = 9890.0f;
 		fMap_Y2 = 9158.0f;
 	}
-	
+
 	FLOAT fX = fMap_X2 - fMap_X1;
 	FLOAT fY = fMap_Y1 - fMap_Y2;
 
 	D3DXVECTOR3 v1 = D3DXVECTOR3( -1, 1, -1 );
 	D3DXVECTOR3 v2 = D3DXVECTOR3( 1, -1, 1 );
-	D3DXVECTOR3 v3 = D3DXVECTOR3( 1, 1, 1 ); 
-	
+	D3DXVECTOR3 v3 = D3DXVECTOR3( 1, 1, 1 );
+
 	FLOAT fRate1 = (fMap_X2 - vPos.x) / fX ;
 	FLOAT fRate2 = (fMap_Y1 - vPos.z) / fY ;
 
 	int nX;
 	int nY;
-	if((g_Option.m_nResWidth == 1360 || g_Option.m_nResWidth == 1440 || g_Option.m_nResWidth == 1680) || 
+	if((g_Option.m_nResWidth == 1360 || g_Option.m_nResWidth == 1440 || g_Option.m_nResWidth == 1680) ||
 		(g_Option.m_nResWidth == 1280 && (g_Option.m_nResHeight == 720 || g_Option.m_nResHeight == 768 || g_Option.m_nResHeight == 800))) //Wide Offset
 	{
 		v1 = D3DXVECTOR3( (FLOAT)( m_cOffset.x ), 0.0f, 0.0f );
@@ -1111,7 +1111,7 @@ BOOL CMonsterInfoPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFile
 	do {
 		scanner.GetToken();
 		if(scanner.Token == "number")
-		{	
+		{
 			m_dwNumber = scanner.GetNumber();
 			m_ap2DTexture = new CTexture[ m_dwNumber ];
 		}
@@ -1120,27 +1120,27 @@ BOOL CMonsterInfoPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFile
 			bMultiLang = TRUE;
 		}
 		else if(scanner.Token == "texture")
-		{	
-			scanner.GetToken();	
+		{
+			scanner.GetToken();
 
-			TCHAR strFileName[MAX_PATH]; 
-			FLStrcpy(strFileName, _countof( strFileName ), scanner.token);	
+			TCHAR strFileName[MAX_PATH];
+			FLStrcpy(strFileName, _countof( strFileName ), scanner.token);
 			D3DCOLOR d3dKeyColor = scanner.GetHex();
 			// Create the texture here (Create the texture using D3DX)
 			D3DXIMAGE_INFO imageInfo;
 
 			if( bMultiLang )
 			{
-				LoadTextureFromRes( pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), strFileName ), 
-										D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, D3DFMT_UNKNOWN, //D3DFMT_A4R4G4B4, 
-										D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 
+				LoadTextureFromRes( pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), strFileName ),
+										D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, D3DFMT_UNKNOWN, //D3DFMT_A4R4G4B4,
+										D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR,
 										D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, d3dKeyColor, &imageInfo, NULL, &m_pTexture );
 			}
 			else
 			{
-				LoadTextureFromRes( pd3dDevice, strFileName , 
-					D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, D3DFMT_UNKNOWN, //D3DFMT_A4R4G4B4, 
-					D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 
+				LoadTextureFromRes( pd3dDevice, strFileName ,
+					D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, D3DFMT_UNKNOWN, //D3DFMT_A4R4G4B4,
+					D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR,
 					D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, d3dKeyColor, &imageInfo, NULL, &m_pTexture );
 			}
 
@@ -1165,7 +1165,7 @@ BOOL CMonsterInfoPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFile
 			POINT center;
 			center.x = scanner.GetNumber();
 			center.y = scanner.GetNumber();
-			
+
 			for( int i = start.y; i < m_size.cy; i += size.cy )
 			{
 				for( int j = start.x; j < m_size.cx; j += size.cx, nCnt++ )
@@ -1177,11 +1177,11 @@ BOOL CMonsterInfoPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFile
 							FLERROR_LOG( PROGRAM_NAME, _T( "%s error, allocated: %d, actual count: %d" ), pszFileName, m_dwNumber, dwCount );
 							return FALSE;
 						}
-						
+
 						pTexture = &m_ap2DTexture[ dwCount ];
 						dwCount++;
 
-						pTexture->m_size = size;	
+						pTexture->m_size = size;
 						pTexture->m_ptCenter = center;
 						int x = j;
 						int y = i;
@@ -1223,7 +1223,7 @@ BOOL CMonsterInfoPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFile
 				stMonInfo.m_rectPos.bottom = stMonInfo.m_rectPos.top + size.cy;
 
 				stMonInfo.m_dwDropItemId = scanner.GetNumber();
-				
+
 				m_vecMonsterInfo.push_back(stMonInfo);
 			}
 		}
@@ -1252,7 +1252,7 @@ BOOL CRainbowNPCPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileN
 	do {
 		scanner.GetToken();
 		if(scanner.Token == "number")
-		{	
+		{
 			m_dwNumber = scanner.GetNumber();
 			m_ap2DTexture = new CTexture[ m_dwNumber ];
 		}
@@ -1261,27 +1261,27 @@ BOOL CRainbowNPCPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileN
 			bMultiLang = TRUE;
 		}
 		else if(scanner.Token == "texture")
-		{	
-			scanner.GetToken();	
+		{
+			scanner.GetToken();
 
-			TCHAR strFileName[MAX_PATH]; 
-			FLStrcpy(strFileName, _countof( strFileName ), scanner.token);	
+			TCHAR strFileName[MAX_PATH];
+			FLStrcpy(strFileName, _countof( strFileName ), scanner.token);
 			D3DCOLOR d3dKeyColor = scanner.GetHex();
 			// Create the texture here (Create the texture using D3DX)
 			D3DXIMAGE_INFO imageInfo;
 
 			if( bMultiLang )
 			{
-				LoadTextureFromRes( pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), strFileName ), 
-										D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, D3DFMT_UNKNOWN, //D3DFMT_A4R4G4B4, 
-										D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 
+				LoadTextureFromRes( pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), strFileName ),
+										D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, D3DFMT_UNKNOWN, //D3DFMT_A4R4G4B4,
+										D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR,
 										D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, d3dKeyColor, &imageInfo, NULL, &m_pTexture );
 			}
 			else
 			{
-				LoadTextureFromRes( pd3dDevice, strFileName, 
-					D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, D3DFMT_UNKNOWN, //D3DFMT_A4R4G4B4, 
-					D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 
+				LoadTextureFromRes( pd3dDevice, strFileName,
+					D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, D3DFMT_UNKNOWN, //D3DFMT_A4R4G4B4,
+					D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR,
 					D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, d3dKeyColor, &imageInfo, NULL, &m_pTexture );
 			}
 
@@ -1306,7 +1306,7 @@ BOOL CRainbowNPCPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileN
 			POINT center;
 			center.x = scanner.GetNumber();
 			center.y = scanner.GetNumber();
-			
+
 			for( int i = start.y; i < m_size.cy; i += size.cy )
 			{
 				for( int j = start.x; j < m_size.cx; j += size.cx, nCnt++ )
@@ -1318,11 +1318,11 @@ BOOL CRainbowNPCPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileN
 							FLERROR_LOG( PROGRAM_NAME, _T( "%s error, allocated: %d, actual count: %d" ), pszFileName, m_dwNumber, dwCount );
 							return FALSE;
 						}
-						
+
 						pTexture = &m_ap2DTexture[ dwCount ];
 						dwCount++;
 
-						pTexture->m_size = size;	
+						pTexture->m_size = size;
 						pTexture->m_ptCenter = center;
 						int x = j;
 						int y = i;
@@ -1360,7 +1360,7 @@ BOOL CRainbowNPCPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileN
 				}
 				stRainbowNPC.m_rectTotalMapPos.right = stRainbowNPC.m_rectTotalMapPos.left + size.cx;
 				stRainbowNPC.m_rectTotalMapPos.bottom = stRainbowNPC.m_rectTotalMapPos.top + size.cy;
-				
+
 				if(g_Option.m_nResWidth == 1280 && g_Option.m_nResHeight == 960)
 				{
 					stRainbowNPC.m_rectPos.left = scanner.GetNumber();
@@ -1377,7 +1377,7 @@ BOOL CRainbowNPCPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileN
 				}
 				stRainbowNPC.m_rectPos.right = stRainbowNPC.m_rectPos.left + size.cx;
 				stRainbowNPC.m_rectPos.bottom = stRainbowNPC.m_rectPos.top + size.cy;
-				
+
 				m_vecRainbowNPC.push_back(stRainbowNPC);
 			}
 		}
@@ -1385,4 +1385,3 @@ BOOL CRainbowNPCPack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileN
 
 	return TRUE;
 }
-

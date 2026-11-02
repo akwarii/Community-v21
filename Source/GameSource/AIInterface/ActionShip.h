@@ -19,11 +19,11 @@ public:
 
 	CShip*	GetShip( void ) { return m_pShip; }
 	void	SetShip( CShip *pShip ) { m_pShip = pShip; }
-	
+
 	int		Process( void );
 	int		SendActMsg( OBJMSG dwMsg, int nParam1 = 0, int nParam2 = 0, int nParam3 = 0 );
 	void	ProcessState( DWORD dwState, float fSpeed = 0.0f );
-	
+
 };
 
 #endif // actionship.h

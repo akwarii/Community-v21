@@ -381,4 +381,3 @@ bool	FLPacketTeleportMapDelPointNoti::BodyDeserialize( CAr& kAr )
 	kAr >> tUserPoint;
 	return true;
 }
-

@@ -108,7 +108,7 @@ BOOL CEventLua::CheckEventState()
 			m_Lua.Pop(0);
 			return FALSE;
 		}
-		
+
 		m_mapState.clear();
 		m_Lua.PushNil();
 		while( m_Lua.TableLoop(-2) )
@@ -118,7 +118,7 @@ BOOL CEventLua::CheckEventState()
 			m_mapState.insert(std::make_pair( nId, bState ) );
 			m_Lua.Pop( 1 );
 		}
-		
+
 		if( m_mapState.empty() )
 		{
 			m_Lua.Pop(0);
@@ -126,7 +126,7 @@ BOOL CEventLua::CheckEventState()
 		}
 	}
 	m_Lua.Pop(0);
-	
+
 	return TRUE;
 }
 #endif // __DBSERVER
@@ -154,7 +154,7 @@ std::vector<BYTE> CEventLua::GetEventList( BOOL bProxy )
 			m_Lua.Pop(0);
 			return vecList;
 		}
-		
+
 		m_Lua.PushNil();
 		while( m_Lua.TableLoop(-2) )
 		{
@@ -163,7 +163,7 @@ std::vector<BYTE> CEventLua::GetEventList( BOOL bProxy )
 		}
 	}
 	m_Lua.Pop(0);
-	
+
 	return vecList;
 }
 
@@ -229,7 +229,7 @@ string CEventLua::GetDesc( BYTE nId )
 	{
 		m_Lua.PushNumber( nId );
 		m_Lua.CallLuaFunction( 1, 1 );
-		
+
 		strDesc = m_Lua.ToString( -1 );
 	}
 	m_Lua.Pop( 0 );
@@ -305,11 +305,11 @@ float CEventLua::GetItemDropRate( BOOL bProxy )
 	if( m_Lua.GetLuaFunction( "GetItemDropRate" ) )
 	{
 		m_Lua.CallLuaFunction( 0, 1 );
-		
+
 		fFactor = (float)m_Lua.ToNumber( -1 );
 	}
 	m_Lua.Pop(0);
-	
+
 	return fFactor;
 }
 
@@ -326,11 +326,11 @@ float CEventLua::GetPieceItemDropRate( BOOL bProxy )
 	if( m_Lua.GetLuaFunction( "GetPieceItemDropRate" ) )
 	{
 		m_Lua.CallLuaFunction( 0, 1 );
-		
+
 		fFactor = (float)m_Lua.ToNumber( -1 );
 	}
 	m_Lua.Pop(0);
-	
+
 	return fFactor;
 }
 
@@ -347,11 +347,11 @@ float CEventLua::GetGoldDropFactor( BOOL bProxy )
 	if( m_Lua.GetLuaFunction( "GetGoldDropFactor" ) )
 	{
 		m_Lua.CallLuaFunction( 0, 1 );
-		
+
 		fFactor = (float)m_Lua.ToNumber( -1 );
 	}
 	m_Lua.Pop(0);
-	
+
 	return fFactor;
 }
 
@@ -368,18 +368,18 @@ void CEventLua::GetAllEventList( FLWSUser* pUser )
 			m_Lua.Pop(0);
 			return;
 		}
-		
+
 		m_Lua.PushNil();
 		while( m_Lua.TableLoop(-2) )
 		{
 			int nId = (int)m_Lua.GetFieldToNumber( -1, "nId" );
 			string strTitle = m_Lua.GetFieldToString( -1, "strTitle" );
 			int nState = (int)m_Lua.GetFieldToNumber( -1, "nState" );
-			
+
 			CString strTemp;
 			strTemp.Format("ID : %d,  Title : %s,  State : %d", nId, strTitle.c_str(), nState );
 			pUser->AddText( strTemp );
-			
+
 			m_Lua.Pop(1);
 		}
 	}
@@ -434,7 +434,7 @@ int CEventLua::GetAttackPower( BOOL bProxy )
 int CEventLua::GetDefensePower( BOOL bProxy )
 {
 	int nDefensePower = 0;
-	
+
 	if( !IsPossible() )
 		return nDefensePower;
 
@@ -478,7 +478,7 @@ void CEventLua::SetCoupon( FLWSUser* pUser, DWORD dwTick )
 		return;
 
 	DWORD dwCouponEvent	= GetCouponEvent();
-	
+
 	if( dwCouponEvent )
 	{
 		if( dwTick > pUser->m_dwTickCoupon + dwCouponEvent )
@@ -534,14 +534,14 @@ void CEventLua::SetLevelUpGift( FLWSUser* pUser, int nLevel )
 			}
 			itemElem.SetFlag( byFlag );
 			itemElem.SetSerialNumber();
-			
+
 			LogItemInfo aLogItem;
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "E" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 			aLogItem.WorldId = pUser->GetWorld()->GetID();
 			aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
 
-			
+
 			if( pUser->CreateItem( &itemElem ) )
 			{	// Write log
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "EVENT_LEVELUP_GIFT" );
@@ -555,7 +555,7 @@ void CEventLua::SetLevelUpGift( FLWSUser* pUser, int nLevel )
 			}
 
 			pUser->AddDefinedText( TID_GAME_EVENT_LEVELUP_GIFT, "\"%s\"", (LPCTSTR)( itemElem.GetName() ) );
-			
+
 			m_Lua.Pop(1);
 		}
 	}
@@ -633,7 +633,7 @@ void CEventLua::SetSpawnEvent( BYTE nId, BOOL bState )
 
 				if( nType == OT_MOVER )
 					m_mapMonsterId.insert( make_pair( dwId, nId ) );
-				
+
 				m_Lua.Pop( 1 );
 			}
 
@@ -662,7 +662,7 @@ void CEventLua::SetSpawnEvent( BYTE nId, BOOL bState )
 			}
 		}
 	}
-	
+
 	m_Lua.Pop(0);
 }
 
@@ -682,7 +682,7 @@ void CEventLua::EventSpawnProcess()
 				CWorld* pWorld	= g_WorldMng.GetWorld( sp.dwWorldId );
 			if( !pWorld )
 				continue;
-			
+
 			__SPAWNINFO* pSI = &(*itVec);
 			if( !pSI->IsTimeOut() )
 				continue;
@@ -732,7 +732,7 @@ void CEventLua::EventSpawnProcess()
 					if( pMoverProp )
 					{
 						CMover* pMover	= static_cast<CMover*>( CreateObj( D3DDEVICE, OT_MOVER, pMoverProp->dwID ) );
-						if( pMover )	
+						if( pMover )
 						{
 							D3DXVECTOR3 v = sp.GetPos();
 							v.y = pWorld->GetLandHeight( v.x, v.z ) + 1.0f;
@@ -763,7 +763,7 @@ void CEventLua::EventSpawnProcess()
 			}	// switch
 		}	// for vector
 	}	// for map
-	
+
 	DeleteEndEventProcess();
 }
 
@@ -796,7 +796,7 @@ void CEventLua::DeleteEndEventProcess()
 			else
 				itMSM++;
 		}
-		
+
 		if( nDelCount == 0 )	// If there is nothing left to delete, remove the ID from the event completed list.
 		{
 			for( std::map<DWORD, BYTE>::iterator itMId=m_mapMonsterId.begin(); itMId!=m_mapMonsterId.end(); )
@@ -825,7 +825,7 @@ void CEventLua::SetKeepConnectEvent( FLWSUser* pUser, DWORD dwTick )
 		return;
 
 	DWORD dwKeepConnect	= GetKeepConnectTime();
-	
+
 	if( dwKeepConnect )
 	{
 		if( dwTick > pUser->m_dwTickKeepConnect + dwKeepConnect )
@@ -861,7 +861,7 @@ void CEventLua::GetKeepConnectItem()
 {
 	if( !IsPossible() )
 		return;
-	
+
 	if( m_Lua.GetLuaFunction( "GetKeepConnectItem" ) )
 	{
 		m_Lua.CallLuaFunction( 0, 1 );
@@ -898,7 +898,7 @@ void CEventLua::KeepConnectEventProcess()
 	int nVecSize = m_vecKeepConnectUser.size();
 	if( !nVecSize )
 		return;
-	
+
 	u_long idPlayer;
 	int nCount = 0;
 
@@ -906,10 +906,10 @@ void CEventLua::KeepConnectEventProcess()
 	{
 		if( nCount >= 10 )
 			break;
-		
+
 		idPlayer = m_vecKeepConnectUser.back();
 		m_vecKeepConnectUser.pop_back();
-		
+
 		for( std::vector<T_KEEP_CONNECT_ITEM>::iterator it = m_vecKeepConnectItem.begin(); it != m_vecKeepConnectItem.end(); ++it )
 		{
 			T_KEEP_CONNECT_ITEM tKeepConnectItem = { 0 };
@@ -919,7 +919,7 @@ void CEventLua::KeepConnectEventProcess()
 			itemElem.m_nItemNum	= tKeepConnectItem.nItemNum;
 			itemElem.SetFlag( tKeepConnectItem.byFlag );
 			itemElem.SetSerialNumber();
-			
+
 			g_dpDBClient.SendQueryPostMail( idPlayer, 0, itemElem, 0, "", "" );
 		}
 		++nCount;
@@ -1025,9 +1025,9 @@ void CEventLua::GetTroupeExpUpEvent()
 			m_Lua.Pop(0);
 			return;
 		}
-		
+
 		m_vecTroupeExpUpData.clear();
-		
+
 		m_Lua.PushNil();
 		while( m_Lua.TableLoop(-2) )
 		{
@@ -1038,15 +1038,15 @@ void CEventLua::GetTroupeExpUpEvent()
 			{
 				kTroupeExpUpData.dwTroupeMemberCount = MAX_PTMEMBER_SIZE;
 			}
-			
+
 			kTroupeExpUpData.fTroupeExpUpFactor		= static_cast<float>( m_Lua.GetFieldToNumber( -1, "fTroupeExpUpFactor" ) );
 			if( kTroupeExpUpData.fTroupeExpUpFactor < 1.0f )
 			{
 				kTroupeExpUpData.fTroupeExpUpFactor = 1.0f;
 			}
-			
+
 			m_vecTroupeExpUpData.push_back( kTroupeExpUpData );
-			
+
 			m_Lua.Pop(1);
 		}
 	}
@@ -1085,29 +1085,29 @@ float CEventLua::GetTroupeExpUpFactor( DWORD dwTroupeMemberCount )
 
 //////////////////////////////////////////////////////////////////////////
 // void	CEventLua::GetDailyKeepConnectEvent()
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
+//
+//
+//
+//
+//
 // void	CEventLua::OnDailyKeepConnection( FLWSUser* pUser, const DWORD dwTick ) const
-// 
+//
 // bool	CEventLua::StartBurningMode( const T_BURNING_MODE & kMode )
-// 
+//
 // bool	CEventLua::EndBurningMode()
-// 
+//
 // void	CEventLua::ProcessCheckBurningMode( const time_t time )
-// 
+//
 // // 		FLPacketBroadCastMessageNoti toCoreSrvr;
 // // 		toCoreSrvr.byBroadCastType	= BROADCAST_TYPE_PUTSTRING;
 // // 		FLStrcpy( toCoreSrvr.szMessage, _countof( toCoreSrvr.szMessage ), prj.GetText( TID_MMI_FLYFFPIECE_TEXT07 ) );
-// // 
+// //
 // // 		g_DPCoreClient.SendPacket( &toCoreSrvr );
-// 
+//
 //////////////////////////////////////////////////////////////////////////
 
 #endif // __WORLDSERVER
@@ -1169,4 +1169,3 @@ void CEventLuaProxy::Initialize( CEventLua* pEventLua )
 	//////////////////////////////////////////////////////////////////////////
 }
 #endif // __WORLDSERVER
-

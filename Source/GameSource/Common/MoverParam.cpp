@@ -21,7 +21,7 @@ extern	CPartyMng	g_PartyMng;
 #include "../Common/SeasonEffect.h"
 #endif	// __WORLDSERVER
 
-#ifdef __CLIENT			
+#ifdef __CLIENT
 #include "DialogMsg.h"
 #include "defineSound.h"
 #endif
@@ -31,7 +31,7 @@ extern	CPartyMng	g_PartyMng;
 LPSKILL CMover::GetSkill( int /*nType*/, int nIdx )
 {
 	// If nType == 0, job skill
-	// If nType == 1, license skill 
+	// If nType == 1, license skill
 	if( nIdx >= MAX_SKILL_JOB )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s nId = %d out of range" ), m_szName, nIdx );
@@ -41,7 +41,7 @@ LPSKILL CMover::GetSkill( int /*nType*/, int nIdx )
 }
 LPSKILL CMover::GetSkill( DWORD dwSkill )
 {
-	for( int i = 0; i < MAX_SKILL_JOB; i++ )	
+	for( int i = 0; i < MAX_SKILL_JOB; i++ )
 	{
 		if( m_aJobSkill[i].dwSkill == dwSkill )
 			return &m_aJobSkill[i];
@@ -51,7 +51,7 @@ LPSKILL CMover::GetSkill( DWORD dwSkill )
 
 int		CMover::GetSkillIdx( DWORD dwSkill )
 {
-	for( int i = 0; i < MAX_SKILL_JOB; i++ )	
+	for( int i = 0; i < MAX_SKILL_JOB; i++ )
 	{
 		if( m_aJobSkill[i].dwSkill == dwSkill )
 			return i;
@@ -63,7 +63,7 @@ int		CMover::GetSkillIdx( DWORD dwSkill )
 BOOL CMover::CheckSkill( DWORD dwSkill )
 {
 	SkillProp* pSkillProp = prj.GetSkillProp( dwSkill );
-	
+
 	if( pSkillProp == NULL )
 		return FALSE;
 //sun: 10th succession system	Neuz, World, Trans
@@ -84,7 +84,7 @@ BOOL CMover::CheckSkill( DWORD dwSkill )
 			}
 		}
 	}
-	
+
 	if( pSkillProp->dwReqSkill2 != NULL_ID )
 	{
 		LPSKILL pSkillBuf = GetSkill( pSkillProp->dwReqSkill2 );
@@ -93,10 +93,10 @@ BOOL CMover::CheckSkill( DWORD dwSkill )
 			if( pSkillBuf->dwLevel < pSkillProp->dwReqSkillLevel2 )
 			{
 				return FALSE;
-			}				
+			}
 		}
-	}	
-	
+	}
+
 	return TRUE;
 }
 
@@ -119,13 +119,13 @@ bool	CMover::isLearnSkill( const int job_skill_array_index ) const
 #ifdef __CLIENT
 void CMover::PutLvUpSkillName_1( DWORD dwLevel )
 {
-	for( int i = 0; i < MAX_SKILL_JOB; i++ )	
+	for( int i = 0; i < MAX_SKILL_JOB; i++ )
 	{
-		if( m_aJobSkill[i].dwSkill == NULL_ID ) 
+		if( m_aJobSkill[i].dwSkill == NULL_ID )
 			continue;
-		
+
 		SkillProp* pSkillProp = prj.GetSkillProp( m_aJobSkill[i].dwSkill );
-		
+
 		if( pSkillProp && dwLevel == pSkillProp->dwReqDisLV )
 		{
 			if( pSkillProp->dwReqSkill1 != NULL_ID )
@@ -138,7 +138,7 @@ void CMover::PutLvUpSkillName_1( DWORD dwLevel )
 			if( pSkillProp->dwReqSkill2 != NULL_ID )
 			{
 				LPSKILL pSkill = GetSkill(pSkillProp->dwReqSkill2);
-				
+
 				if( pSkillProp->dwReqSkillLevel2 > pSkill->dwLevel )
 					continue;
 			}
@@ -148,7 +148,7 @@ void CMover::PutLvUpSkillName_1( DWORD dwLevel )
 			g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_REAPSKILL ) );
 		}
 	}
-}		
+}
 #else
 void CMover::PutLvUpSkillName_1( DWORD /*dwLevel*/ )
 {
@@ -209,11 +209,11 @@ BOOL IsActive( CMover* pMover, DWORD dwSkill )
 	{
 		LPSKILL pSkill1;
 		SkillProp* pSkillProp1;
-		
+
 		pSkill1		= pMover->GetSkill( pSkillProp->dwReqSkill2 );
 		if( pSkill1 == NULL )
 			return FALSE;
-	
+
 		pSkillProp1 = prj.GetSkillProp( pSkill1->dwSkill );
 		if( pSkillProp1 == NULL )
 			return FALSE;
@@ -225,7 +225,7 @@ BOOL IsActive( CMover* pMover, DWORD dwSkill )
 		}
 
 		if( pSkillProp->dwReqSkillLevel2 != pSkill1->dwLevel )
-			return FALSE;		
+			return FALSE;
 	}
 
 //sun: 10th succession system	Neuz, World, Trans
@@ -244,12 +244,12 @@ void CMover::PutLvUpSkillName_2( DWORD dwSkill )
 {
 	LPSKILL pSkill = GetSkill( dwSkill );
 	SkillProp* pSkillProp = prj.GetSkillProp( dwSkill );
-	
+
 	//Is it currently active?
 	//Check the skills that have me as a prerequisite and activate that skill if the condition is met.
-	for( int i = 0; i < MAX_SKILL_JOB; i++ )	
+	for( int i = 0; i < MAX_SKILL_JOB; i++ )
 	{
-		if( m_aJobSkill[i].dwSkill == NULL_ID ) 
+		if( m_aJobSkill[i].dwSkill == NULL_ID )
 			continue;
 
 		if( IsSkillParent( this, m_aJobSkill[i].dwSkill, dwSkill ) )
@@ -261,7 +261,7 @@ void CMover::PutLvUpSkillName_2( DWORD dwSkill )
 
 				CString str;
 				str.Format( prj.GetText( TID_GAME_REAPSKILL ), pSkillProp1->szName );
-				g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_REAPSKILL ) );	
+				g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_REAPSKILL ) );
 			}
 		}
 	}
@@ -298,7 +298,7 @@ int CMover::GetSummonState()
 	// In combat
 	if( IsAttackMode() )
 		return 4;
-	
+
 	// Flying
 	if( ( IsFly() ) )
 		return 5;
@@ -322,11 +322,11 @@ LPCTSTR CMover::GetJobString()
 }
 #endif	// __CLIENT
 
-BOOL  CMover::IsJobType( DWORD dwJobType ) 
-{ 
+BOOL  CMover::IsJobType( DWORD dwJobType )
+{
 	if( IsExpert() )
 	{
-		if( dwJobType == JTYPE_EXPERT ) 
+		if( dwJobType == JTYPE_EXPERT )
 			return TRUE;
 		return FALSE;
 	}
@@ -401,7 +401,7 @@ BOOL CMover::IsInteriorityJob( int nJob )
 		}
 	}
 //sun: 10th succession system	Neuz, World, Trans
-	if( IsMaster()  )	// Cannot equip if the level is too low.				
+	if( IsMaster()  )	// Cannot equip if the level is too low.
 	{
 		if( nJob < MAX_EXPERT )
 		{
@@ -414,7 +414,7 @@ BOOL CMover::IsInteriorityJob( int nJob )
 				return TRUE;
 		}
 	}
-	if( IsHero()  )	// Cannot equip if the level is too low.				
+	if( IsHero()  )	// Cannot equip if the level is too low.
 	{
 		if( nJob < MAX_EXPERT )
 		{
@@ -433,7 +433,7 @@ BOOL CMover::IsInteriorityJob( int nJob )
 		}
 	}
 
-	if( IsLegendHero() == TRUE )	// Cannot equip if the level is too low.				
+	if( IsLegendHero() == TRUE )	// Cannot equip if the level is too low.
 	{
 		if( nJob < MAX_EXPERT )
 		{
@@ -476,7 +476,7 @@ BOOL  CMover::SetExpert( int nJob )
 		return FALSE;
 	m_nJob = nJob;
 
-	int nNum = 3; // 3 is the number of basic skills. Expert skills are added from 3 and up 
+	int nNum = 3; // 3 is the number of basic skills. Expert skills are added from 3 and up
 	LPSKILL lpSkill;
 	SkillProp** apSkillProp = prj.m_aJobSkill[ m_nJob ];
 	int nJobNum = prj.m_aJobSkillNum[ m_nJob ];
@@ -491,7 +491,7 @@ BOOL  CMover::SetExpert( int nJob )
 
 int   CMover::GetJob()
 {
-	return m_nJob; 
+	return m_nJob;
 }
 
 int   CMover::GetExpPercent()
@@ -500,7 +500,7 @@ int   CMover::GetExpPercent()
 
 	nExpPercent = (int)( GetExp1() * 10000 / GetMaxExp1() );
 
-	return nExpPercent; 
+	return nExpPercent;
 }
 
 
@@ -515,7 +515,7 @@ int	CMover::GetAdjHitRate( void )
 	return GetParam( DST_ADJ_HITRATE, m_nAdjHitRate );
 }
 
-// Evasion rate 
+// Evasion rate
 int CMover::GetParrying()
 {
 	if( IsPlayer() )
@@ -527,9 +527,9 @@ int CMover::GetParrying()
 
 void CMover::UpdateParam()
 {
-	if( IsPlayer() ) 
+	if( IsPlayer() )
 	{
-		SumEquipDefenseAbility( &m_nDefenseMin, &m_nDefenseMax ); 
+		SumEquipDefenseAbility( &m_nDefenseMin, &m_nDefenseMax );
 		SumEquipAdjValue( &m_nAdjHitRate, &m_nAdjParry );
 	}
 	else
@@ -539,7 +539,7 @@ void CMover::UpdateParam()
 		m_nAdjParry = 0;
 	}
 }
-// Get the item performance. 
+// Get the item performance.
 int CMover::GetItemAbility( int nItem )
 {
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( nItem );
@@ -565,22 +565,22 @@ int CMover::GetItemAbilityMax( int nItem )
 }
 
 // HP change
-void CMover::IncHitPoint(int nVal) 
-{ 
+void CMover::IncHitPoint(int nVal)
+{
 	SetPointParam( DST_HP, m_nHitPoint + nVal );
 }
 // MP change
-void CMover::IncManaPoint(int nVal) 
-{ 
-#ifdef __WORLDSERVER 			
+void CMover::IncManaPoint(int nVal)
+{
+#ifdef __WORLDSERVER
 	if( IsSMMode( SM_MAINTAIN_MP ) && nVal < 0 )
 		return;
 #endif // __WORLDSERVER
 	SetPointParam( DST_MP, m_nManaPoint + nVal );
 }
 
-void CMover::IncFatiguePoint(int nVal) 
-{ 
+void CMover::IncFatiguePoint(int nVal)
+{
 #ifdef __WORLDSERVER
 	if( IsSMMode( SM_MAINTAIN_FP ) && nVal < 0 )
 		return;
@@ -614,11 +614,11 @@ void CMover::ChangeFame( CMover *pLose )
 
 
 	if( nVal )		// Give fame to the winner
-	{	
+	{
 		if( this->IsFly() && pLose->IsFly() )	// For aerial duels, the fame points lost on defeat are the same, but the fame points gained on victory are doubled compared to ground combat
 			nVal *= 2;
-			
-		m_nFame += nVal;	
+
+		m_nFame += nVal;
 		g_xWSUserManager->AddSetFame( this, m_nFame );
 		((FLWSUser*)this)->AddDefinedText( TID_GAME_GETFAMEPOINT, "%d", nVal );	// Gained xxx fame points
 //sun: 13, master
@@ -626,7 +626,7 @@ void CMover::ChangeFame( CMover *pLose )
 		((FLWSUser*)this)->AddHonorListAck();
 		g_xWSUserManager->AddHonorTitleChange( this, m_nHonor);
 	}
-	
+
 	if( fVal )	// Reduce the loser fame (percent).
 	{
 		int		nDecVal;
@@ -662,7 +662,7 @@ int	CMover::DuelResult( CMover *pLose )
 	if( pLose->m_nDuel == 1 )	// Personal PvP
 	{
 		ChangeFame( pLose );
-		
+
 		pLose->m_nDead = PROCESS_COUNT * 2;		// Invincible for 2 seconds after ending
 		pLose->RemoveAttackerBuffs( pLose->m_idDuelOther );
 		m_nDead = PROCESS_COUNT * 2;		// Invincible for 2 seconds after ending
@@ -679,7 +679,7 @@ int	CMover::DuelResult( CMover *pLose )
 		CParty *pLoseParty = g_PartyMng.GetParty( pLose->m_idparty );
 		if( pLoseParty == NULL || pLoseParty->IsLeader( pLose->m_idPlayer ) == FALSE )		// Just return if there is no party or the one who died is not the leader.
 			return 0;
-		
+
 		CParty *pParty = g_PartyMng.GetParty( m_idparty );		// Winning side party.
 		if( pParty == NULL )
 			return 0;
@@ -689,7 +689,7 @@ int	CMover::DuelResult( CMover *pLose )
 			nGap	= pLose->GetLevel() - pLeader->GetLevel();
 		else
 			nGap	= pLose->GetLevel() - GetLevel();
-		
+
 		if( nGap >= 80 )	{ nVal = 100; fVal = 15.0f; }		// The loser was much higher level.
 		else if( nGap >= 50 )	{ nVal = 50; fVal = 10.0f; }
 		else if( nGap >= 20 )	{ nVal = 30; fVal = 8.0f; }
@@ -712,31 +712,31 @@ int	CMover::DuelResult( CMover *pLose )
 }
 
 // Set HP
-void CMover::SetHitPoint(int nVal) 
+void CMover::SetHitPoint(int nVal)
 {
 	m_nHitPoint = nVal;
 	if( m_nHitPoint < 0 )
 		m_nHitPoint = 0;
 	if( m_nHitPoint > GetMaxHitPoint() )
-		m_nHitPoint = GetMaxHitPoint(); 
+		m_nHitPoint = GetMaxHitPoint();
 }
-// Set MP 
-void CMover::SetManaPoint(int nVal) 
+// Set MP
+void CMover::SetManaPoint(int nVal)
 {
 	m_nManaPoint = nVal;
 	if( m_nManaPoint < 0 )
 		m_nManaPoint = 0;
 	if( m_nManaPoint > GetMaxManaPoint() )
-		m_nManaPoint = GetMaxManaPoint(); 
+		m_nManaPoint = GetMaxManaPoint();
 }
-// Set FP 
-void CMover::SetFatiguePoint(int nVal) 
+// Set FP
+void CMover::SetFatiguePoint(int nVal)
 {
 	m_nFatiguePoint = nVal;
 	if( m_nFatiguePoint < 0 )
 		m_nFatiguePoint = 0;
 	if( m_nFatiguePoint > GetMaxFatiguePoint() )
-		m_nFatiguePoint = GetMaxFatiguePoint(); 
+		m_nFatiguePoint = GetMaxFatiguePoint();
 }
 
 int CMover::GetPointParam(int nDestParameter )
@@ -888,12 +888,12 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 			// Angel-related log
 			int nAngelExpPercent = (int)( m_nAngelExp * 100 / nMaxAngelExp );
 			int nNextAngelExpLog = (int)(((FLWSUser*)this)->m_nAngelExpLog / 20 + 1) * 20;
-			
+
 			if( nAngelExpPercent >= nNextAngelExpLog )
 			{
 				((FLWSUser*)this)->m_nAngelExpLog = nAngelExpPercent;
 				PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( wId );
-				
+
 				if( pItemProp )
 				{
 					LogItemInfo aLogItem;
@@ -908,7 +908,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 					g_DPSrvr.OnLogItem( aLogItem );
 				}
 			}
-			
+
 			BOOL bAngelComplete = FALSE;
 			if( m_nAngelExp > nMaxAngelExp )
 			{
@@ -945,7 +945,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 			m_nLevel	= MAX_GENERAL_LEVEL;
 			m_nExp1		= ( prj.m_aExpCharacter[m_nLevel + 1].nExp1 - 1 );
 			return FALSE;
-		}		
+		}
 	}
 //sun: 10th succession system	Neuz, World, Trans
 	else if( IsMaster() == TRUE )
@@ -978,7 +978,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 // #else // __VER >= 17
 // #endif // __VER >= 17
 	}
-	
+
 	int nNextLevel = m_nLevel + 1;
 
 	m_nExp1 += nExp;									// exp increases regardless of pxp. Hooray!
@@ -987,7 +987,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 // 	const bool bChaoPlayer	= ( IsChaotic() == TRUE && static_cast<FLWSUser*>( this )->HasBuffByIk3( IK3_PKPENALTYSCROLL_C ) == FALSE ) ?
 // 							true : false;
 // #endif // __WORLDSERVER
-	
+
 	if( bFirstCall )
 	{
 //sun: 8, // __S8_PK
@@ -1006,7 +1006,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 					if( dwPropensity <= GetPKPropensity() )
 						SetPKPropensity( 0 );
 					m_dwPKExp %= nLevelPKExp;
-					
+
 					g_xWSUserManager->AddPKPropensity( this );
 					g_dpDBClient.SendLogPkPvp( this, NULL, 0, 'P' );
 				}
@@ -1062,7 +1062,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 
 
 			BOOL bLevelUp = TRUE;
-			if( IsBaseJob() && m_nLevel > MAX_JOB_LEVEL ) 
+			if( IsBaseJob() && m_nLevel > MAX_JOB_LEVEL )
 			{
 				m_nLevel = MAX_JOB_LEVEL;
 				bLevelUp = FALSE;
@@ -1160,10 +1160,10 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 						g_dpDBClient.SendLogSkillPoint( LOG_SKILLPOINT_GET_HUNT, nGetPoint, this, NULL );
 					}
 //sun: 10, __S_RECOMMEND_EVE
-				    if( g_eLocal.GetState( EVE_RECOMMEND ) && IsPlayer() )
+					if( g_eLocal.GetState( EVE_RECOMMEND ) && IsPlayer() )
 					{
 						g_dpDBClient.SendRecommend( (FLWSUser*)this );
-					}					
+					}
 
 					((FLWSUser*)this)->m_nExpLog = 0;
 #ifdef __EVENTLUA_GIFT
@@ -1191,7 +1191,7 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 			// The moment level 20 is reached, the flight level becomes 1.
 			if( m_nLevel == 20 )
 				SetFlightLv( 1 );
-			
+
 #ifdef __CLIENT
 			if( m_pActMover && ( m_pActMover->IsState( OBJSTA_STAND ) || m_pActMover->IsState( OBJSTA_STAND2 )) )
 				SetMotion( MTI_LEVELUP, ANILOOP_1PLAY, MOP_FIXED );
@@ -1212,26 +1212,26 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 // bExp2Clear : whether to set pxp to 0 or not.
 // bLvDown : whether to level down or not.
 // BOOL CMover::DecExperience( EXPINTEGER nExp, BOOL /*bExp2Clear*/, BOOL bLvDown )
-// 	
-// 
-// 
-// //sun: 8,  
-// 
+//
+//
+//
+// //sun: 8,
+//
 // #ifdef __WORLDSERVER
 // #endif // __WORLDSERVER
 
 // Exp decreases by a % of the current level max exp
 // BOOL CMover::DecExperiencePercent( float fPercent, BOOL bExp2Clear, BOOL bLvDown )
-// 
-// 
-// 
+//
+//
+//
 // 			FLERROR_LOG( PROGRAM_NAME, _T( "%s abnormal level down. %d -> %d  %I64d(%f)" )
 // 			, m_szName, nOldLv, m_nLevel, nDecExp, fPercent );
-// 
+//
 // 			FLERROR_LOG( PROGRAM_NAME, _T( "%s(Lv%d) exp reduced abnormally. %I64d %I64d(%f) %I64d %I64d" )
-// 
+//
 // 			FLERROR_LOG( PROGRAM_NAME, _T( "%s(Lv%d) exp reduced abnormally. %I64d %I64d(%f) %I64d(%f) %I64d(%f)" )
-// 
+//
 
 // Gain flight exp
 BOOL CMover::AddFxp( int nFxp )
@@ -1254,13 +1254,13 @@ BOOL CMover::AddFxp( int nFxp )
 		FxpBuf = m_nFxp - prj.m_aFxpCharacter[ nNextLevel ].dwFxp;		// How much is left over after leveling up?
 		m_nFxp = 0;
 		SetFlightLv( nNextLevel );	// Level increase.
-		
+
 #ifdef __CLIENT
 		// Effect on level up
 		CreateSfx(g_Neuz.m_pd3dDevice,XI_INDEX( 42, XI_GEN_LEVEL_UP01 ),GetPos(),GetId());
 		PlayMusic( BGM_IN_LEVELUP );
 #endif	// __CLIENT
-	
+
 		// Run the overflow exp through once more and add it.
 		if( FxpBuf > 0)
 		{
@@ -1294,7 +1294,7 @@ BOOL CMover::AddChangeJob( int nJob )
 	if( MAX_JOBBASE <= nJob && nJob < MAX_EXPERT ) // Up to 1st job change~~ ^^;;;;
 	{
 		m_nJob = nJob;
-		
+
 		SkillProp** apSkillProp = prj.m_aJobSkill[ m_nJob ];
 		int nJobNum = prj.m_aJobSkillNum[ m_nJob ];
 		for( int i = 0; i < nJobNum; i++ )
@@ -1308,7 +1308,7 @@ BOOL CMover::AddChangeJob( int nJob )
 	if( MAX_EXPERT <= nJob && nJob < MAX_PROFESSIONAL ) // Up to 2nd job change~~ ^^;;;;
 	{
 		m_nJob = nJob;
-		
+
 		SkillProp** apSkillProp = prj.m_aJobSkill[ m_nJob ];
 		int nJobNum = prj.m_aJobSkillNum[ m_nJob ];
 		for( int i = 0; i < nJobNum; i++ )
@@ -1323,7 +1323,7 @@ BOOL CMover::AddChangeJob( int nJob )
 	if( MAX_PROFESSIONAL <= nJob && nJob < MAX_MASTER ) // Up to succession~~ ^^;;;;
 	{
 		m_nJob = nJob;
-		
+
 		SkillProp** apSkillProp = prj.m_aJobSkill[ m_nJob ];
 		int nJobNum = prj.m_aJobSkillNum[ m_nJob ];
 		for( int i = 0; i < nJobNum; i++ )
@@ -1335,11 +1335,11 @@ BOOL CMover::AddChangeJob( int nJob )
 		}
 		bResult = TRUE;
 	}
-	
+
 	if( MAX_MASTER <= nJob && nJob < MAX_HERO ) // Up to hero~~ ^^;;;;
 	{
 		m_nJob = nJob;
-		
+
 		SkillProp** apSkillProp = prj.m_aJobSkill[ m_nJob ];
 		int nJobNum = prj.m_aJobSkillNum[ m_nJob ];
 		for( int i = 0; i < nJobNum; i++ )
@@ -1413,7 +1413,7 @@ BOOL CMover::SetExperience( EXPINTEGER nExp1, int nLevel )
  		// At level 15 one is no longer a beginner, so turn off the beginner help automatically.
 		if( nLevel == 15 )		// If there is a define for 1st job change level 15, replace it with that. -xuzhu-
 			g_Option.m_nInstantHelp = 0;
- 		
+
 		PutLvUpSkillName_1(nLevel);
 
 		if( m_pActMover && ( m_pActMover->IsState( OBJSTA_STAND ) || m_pActMover->IsState( OBJSTA_STAND2 ) ) )
@@ -1422,7 +1422,7 @@ BOOL CMover::SetExperience( EXPINTEGER nExp1, int nLevel )
 		PlayMusic( BGM_IN_LEVELUP );
 		if( m_nDeathLevel < nLevel )
 			g_WndMng.PutString( prj.GetText( TID_GAME_LEVELUP ), NULL, prj.GetTextColor( TID_GAME_LEVELUP ) );
-		
+
 		if( g_WndMng.m_pWndWorld )
 		{
 			if( g_xFlyffConfig->GetMainLanguage() != LANG_JAP )
@@ -1430,7 +1430,7 @@ BOOL CMover::SetExperience( EXPINTEGER nExp1, int nLevel )
 			else
 				g_Caption1.AddCaption(  prj.GetText( TID_GAME_LEVELUP_CAPTION ), NULL );// CWndBase::m_Theme.m_pFontCaption );
 		}
-		
+
 		// 2, 8, 12
 		static	int nPatLv[4]	= { 2, 8, 12, 0	};
 		for( int i = 0; i < 3; i++ ) {
@@ -1469,8 +1469,8 @@ BOOL CMover::SetExperience( EXPINTEGER nExp1, int nLevel )
 		if( IsPlayer() )
 		{
 			CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-			
-			if( pWndWorld ) 
+
+			if( pWndWorld )
 			{
 //sun: 13, character info window renewal
 				pWndWorld->GetAdvMgr()->AddAdvButton(APP_CHARACTER3);
@@ -1480,7 +1480,7 @@ BOOL CMover::SetExperience( EXPINTEGER nExp1, int nLevel )
 			//sun: 12, tutorial improvements
 				case 15:
 					pWndWorld->m_pWndGuideSystem->GuideStart(GUIDE_CHANGEJOB);
-					break;						
+					break;
 				case 20:
 					pWndWorld->m_pWndGuideSystem->GuideStart(GUIDE_FLIGHT_METHOD);
 					break;
@@ -1490,7 +1490,7 @@ BOOL CMover::SetExperience( EXPINTEGER nExp1, int nLevel )
 				}
 			}
 		}
-#endif //__CLIENT		
+#endif //__CLIENT
 
 		return TRUE;
 	}
@@ -1504,8 +1504,8 @@ BOOL CMover::SetExperience( EXPINTEGER nExp1, int nLevel )
 		if( IsPlayer() )
 		{
 			CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-			
-			if( pWndWorld ) 
+
+			if( pWndWorld )
 			{
 				switch(GetLevel())
 				{
@@ -1524,7 +1524,7 @@ BOOL CMover::SetExperience( EXPINTEGER nExp1, int nLevel )
 					break;
 				case 15:
 					pWndWorld->m_pWndGuideSystem->SendGuideMessage(GUIDE_CHANGEJOB);
-					break;					
+					break;
 				case 16:
 					pWndWorld->m_pWndGuideSystem->SendGuideMessage(GUIDE_FLIGHT);
 					break;
@@ -1547,7 +1547,7 @@ BOOL CMover::SetExperience( EXPINTEGER nExp1, int nLevel )
 
 void CMover::SetEquipDstParam()
 {
-	if( IsPlayer() ) 
+	if( IsPlayer() )
 	{
 		FLItemElem* pItemElem;
 		for( int i = 0; i < MAX_HUMAN_PARTS; i++ )
@@ -1589,9 +1589,9 @@ int CMover::SumEquipDefenseAbility( LONG* pnMin, LONG* pnMax )
 					{
 						int nOption = pItemElem->GetAbilityOption();
 						int nOptionVal = 0;
-						if( nOption > 0 ) 
+						if( nOption > 0 )
 							nOptionVal = (int)( pow( (float)( nOption ), 1.5f ) );
-							
+
 						float f		= GetItemMultiplier( pItemElem );
 
 						nMin	+= (int)( pItemProp->dwAbilityMin * f ) + nOptionVal;
@@ -1621,7 +1621,7 @@ int CMover::SumEquipDefenseAbility( LONG* pnMin, LONG* pnMax )
 	else
 	{
 	}
-	
+
 	return 0;
 }
 
@@ -1634,7 +1634,7 @@ void CMover::SumEquipAdjValue( int* pnAdjHitRate, int* pnAdjParray )
 	for( int i = 0; i < MAX_HUMAN_PARTS; i++ )
 	{
 		pItemElem = GetEquipItem( i );
-		if( pItemElem )  
+		if( pItemElem )
 		{
 			if( pItemElem->GetProp() )
 			{
@@ -1653,7 +1653,7 @@ BOOL CMover::SetDarkCover( BOOL bApply, DWORD tmMaxTime )
 	if( bApply )
 	{
 		if( GetAdjParam( DST_IMMUNITY ) & CHS_INVISIBILITY )	// Immune to invisibility....is there such a thing?
-			return FALSE;	
+			return FALSE;
 		SetDestParam( DST_CHRSTATE, CHS_INVISIBILITY, NULL_CHGPARAM );
 		m_wDarkCover =	(short)( (tmMaxTime / 1000.0f) * PROCESS_COUNT );
 	} else
@@ -1673,7 +1673,7 @@ BOOL CMover::SetStun( BOOL bApply, DWORD tmMaxTime )
 {
 	if( bApply )
 	{
-		if( GetAdjParam( DST_IMMUNITY ) & CHS_STUN ) 
+		if( GetAdjParam( DST_IMMUNITY ) & CHS_STUN )
 			return FALSE;		// Immune to poison.
 
 		SetDestParam( DST_CHRSTATE, CHS_STUN, NULL_CHGPARAM, FALSE );
@@ -1704,7 +1704,7 @@ BOOL CMover::SetPoison( BOOL bApply, OBJID idAttacker, DWORD tmMaxTime, DWORD tm
 {
 	if( bApply )
 	{
-		if( GetAdjParam( DST_IMMUNITY ) & CHS_POISON ) 
+		if( GetAdjParam( DST_IMMUNITY ) & CHS_POISON )
 			return FALSE;		// Immune to poison.
 		SetDestParam( DST_CHRSTATE, CHS_POISON, NULL_CHGPARAM );
 		if( tmMaxTime == -1 )
@@ -1713,7 +1713,7 @@ BOOL CMover::SetPoison( BOOL bApply, OBJID idAttacker, DWORD tmMaxTime, DWORD tm
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s poison effect tick time is not specified" ), GetName() );
 		if( wDamage == -1 )
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s poison effect damage per tick is not specified" ), GetName() );
-		
+
 		m_wPoisonCnt = (short)( (tmMaxTime / 1000.0f) * PROCESS_COUNT );			// 1/1000
 		m_wPoisonDamage = wDamage;
 		m_tmPoisonUnit = tmUnit;
@@ -1738,7 +1738,7 @@ BOOL CMover::SetDark( BOOL bApply, DWORD tmMaxTime, int nAdjHitRate )
 {
 	if( bApply )
 	{
-		if( GetAdjParam( DST_IMMUNITY ) & CHS_DARK ) 
+		if( GetAdjParam( DST_IMMUNITY ) & CHS_DARK )
 			return FALSE;		// Immune to darkness.
 		SetDestParam( DST_CHRSTATE, CHS_DARK, NULL_CHGPARAM );
 		SetDestParam( DST_ADJ_HITRATE, nAdjHitRate, NULL_CHGPARAM );
@@ -1768,7 +1768,7 @@ BOOL	CMover::SetBleeding( BOOL bApply, OBJID idAttacker, DWORD tmMaxTime, DWORD 
 	if( bApply )
 	{
 		if( GetAdjParam( DST_IMMUNITY ) & CHS_BLEEDING ) return FALSE;		// Immune to bleeding.
-		
+
 		SetDestParam( DST_CHRSTATE, CHS_BLEEDING, NULL_CHGPARAM );
 		if( tmMaxTime == -1 )
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s bleeding effect duration is not specified" ), GetName() );
@@ -1776,7 +1776,7 @@ BOOL	CMover::SetBleeding( BOOL bApply, OBJID idAttacker, DWORD tmMaxTime, DWORD 
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s bleeding effect tick time is not specified" ), GetName() );
 		if( wDamage == -1 )
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s bleeding effect damage per tick is not specified" ), GetName() );
-		
+
 		m_wBleedingCnt = (short)( (tmMaxTime / 1000.0f) * PROCESS_COUNT );			// 1/1000
 		m_wBleedingDamage = wDamage;
 		m_tmBleedingUnit = tmUnit;
@@ -1809,10 +1809,10 @@ void CMover::RemoveDebuff( DWORD dwState )
 	{
 		SetSleeping( false );
 	}
-//sun: 10, 
+//sun: 10,
 	if( dwState & CHS_BLEEDING )
 		SetBleeding( FALSE );
-	
+
 	// TODO : not used
 
 	// Reset is called inside this.
@@ -1823,7 +1823,7 @@ void CMover::RemoveDebuff( DWORD dwState )
 void CMover::RemoveBuffOne( DWORD /*dwSkill*/ )
 {
 	m_buffs.RemoveBuffs( RBF_ONCE | RBF_GOODSKILL, 0 );
-}	
+}
 
 void CMover::RemoveBuffAll( void )
 {
@@ -1834,7 +1834,7 @@ void CMover::RemoveBuffAll( void )
 
 
 ///////////////////////////////////////////////////////////////////////////////
-// 
+//
 // Use this to set additional stats such as poison and darkness.
 void CMover::SetDestParam( int nIdx, SkillProp *pProp, BOOL bSend )
 {
@@ -1879,7 +1879,7 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 //sun: 10th succession system	Neuz, World, Trans
 	if( (nDstParameter < 0 ) && ( nDstParameter != DST_ADJDEF_RATE && nDstParameter != DST_ADJDEF ) )
 		return;
-	
+
 	// HP, MP, etc. are handled by SetPointParam. But would it not be better to unify them into SetDestParam?
 	switch( nDstParameter )
 	{
@@ -1908,7 +1908,7 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 				SetPointParam( nDstParameter, GetMaxManaPoint() );
 			else
 				SetPointParam( nDstParameter, GetManaPoint() + nAdjParameterValue );
-			
+
 		}
 		return;
 	case DST_FP:
@@ -1924,13 +1924,13 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 	case DST_MP:	SetPointParam( nDstParameter, GetManaPoint() + nAdjParameterValue );	return;
 	case DST_FP:	SetPointParam( nDstParameter, GetFatiguePoint() + nAdjParameterValue );	return;
 #endif // __WORLDSERVER
-	case DST_GOLD:	
+	case DST_GOLD:
 #ifdef __PERIN_BUY_BUG	// chipi_091219 added
 		FLERROR_LOG( PROGRAM_NAME, _T( "SetDestParam( DST_GOLD ) - [User:%s(%07d)], [Value:%d]" ), static_cast<FLWSUser*>(this)->GetName(), static_cast<FLWSUser*>(this)->m_idPlayer, nAdjParameterValue );
 		return;
 #else
-		if( AddGold( nAdjParameterValue ) == FALSE )	
-			SetGold( 0 );		// If underflow, make it 0. Keeps it compatible with the previous code. Feels a bit off 
+		if( AddGold( nAdjParameterValue ) == FALSE )
+			SetGold( 0 );		// If underflow, make it 0. Keeps it compatible with the previous code. Feels a bit off
 		return;
 #endif // __PERIN_BUY_BUG
 
@@ -1947,7 +1947,7 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 		SetDestParam( DST_INT,	nAdjParameterValue, nChgParameterValue, bSend );
 		SetDestParam( DST_STA,	nAdjParameterValue, nChgParameterValue, bSend );
 		return;
-	case DST_HPDMG_UP:	// DST_HP_MAX + DST_CHR_DMG 
+	case DST_HPDMG_UP:	// DST_HP_MAX + DST_CHR_DMG
 		SetDestParam( DST_HP_MAX, nAdjParameterValue, nChgParameterValue, bSend );
 		SetDestParam( DST_CHR_DMG, nAdjParameterValue, nChgParameterValue, bSend );
 		return;
@@ -2009,7 +2009,7 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 			SetDestParam( DST_FP_RECOVERY, nRecv, NULL_CHGPARAM, bSend );
 		}
 		return;
-	case DST_KILL_ALL:	
+	case DST_KILL_ALL:
 		{
 			// HP
 			SetDestParam( DST_KILL_HP, nAdjParameterValue, NULL_CHGPARAM, bSend );
@@ -2046,12 +2046,12 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 			int nMax	= GetMaxOriginHitPoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			SetDestParam( DST_KILL_HP, nRecv, NULL_CHGPARAM, bSend );
-			
+
 			// MP
 			nMax	= GetMaxOriginManaPoint();		// Original amount unaffected by buffs
 			nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			SetDestParam( DST_KILL_MP, nRecv, NULL_CHGPARAM, bSend );
-			
+
 			// FP
 			nMax	= GetMaxOriginFatiguePoint();		// Original amount unaffected by buffs
 			nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
@@ -2067,12 +2067,12 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 	} // switch
 
 	// The reason this check is placed here instead of above is
-	// DST_GOLD, PXP and RESIST_ALL use values larger than MAX_ADJPARAMARY. 
+	// DST_GOLD, PXP and RESIST_ALL use values larger than MAX_ADJPARAMARY.
 	// So those are handled above and return immediately,
 	// only the ordinary ones come here.
 	if( nDstParameter >= MAX_ADJPARAMARY)
 		return;
-	
+
 	if( nAdjParameterValue != 0 )	// A 0 coming in is also wrong, so I think a warning should be issued.
 	{
 		fSuccess	= TRUE;
@@ -2111,7 +2111,7 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 //sun: 9, 9th-10th pet
 		case DST_HEAL:
 			m_nHealCnt	= (short)( PROCESS_COUNT * 2.0f );		// Cooldown 2 seconds
-			m_adjParamAry[nDstParameter]	= nAdjParameterValue;	
+			m_adjParamAry[nDstParameter]	= nAdjParameterValue;
 			break;
 		default:
 			m_adjParamAry[nDstParameter] += nAdjParameterValue;		// Accumulated
@@ -2119,7 +2119,7 @@ void CMover::SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgPa
 		}
 	}
 
-	else if( nChgParameterValue != 0x7FFFFFFF ) 
+	else if( nChgParameterValue != 0x7FFFFFFF )
 	{
 		fSuccess	= TRUE;
 
@@ -2162,7 +2162,7 @@ void CMover::ResetDestParam( int nDstParameter, int nAdjParameterValue, BOOL fSe
 		ResetDestParam( DST_INT,	nAdjParameterValue, TRUE );
 		ResetDestParam( DST_STA,	nAdjParameterValue, TRUE );
 		return;
-	case DST_HPDMG_UP:	// DST_HP_MAX + DST_CHR_DMG 
+	case DST_HPDMG_UP:	// DST_HP_MAX + DST_CHR_DMG
 		ResetDestParam( DST_HP_MAX, nAdjParameterValue, TRUE );
 		ResetDestParam( DST_CHR_DMG, nAdjParameterValue, TRUE );
 		return;
@@ -2212,19 +2212,19 @@ void CMover::ResetDestParam( int nDstParameter, int nAdjParameterValue, BOOL fSe
 			int nMax	= GetMaxOriginHitPoint();		// Original amount unaffected by buffs
 			int nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_HP_RECOVERY, nRecv, TRUE );
-			
+
 			// MP
 			nMax	= GetMaxOriginManaPoint();		// Original amount unaffected by buffs
 			nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_MP_RECOVERY, nRecv, TRUE );
-			
+
 			// FP
 			nMax	= GetMaxOriginFatiguePoint();		// Original amount unaffected by buffs
 			nRecv	= (int)( (nMax * (nAdjParameterValue / 100.0f)) );
 			ResetDestParam( DST_FP_RECOVERY, nRecv, TRUE );
 		}
 		return;
-	case DST_KILL_ALL:	
+	case DST_KILL_ALL:
 		{
 			// HP
 			ResetDestParam( DST_KILL_HP, nAdjParameterValue, TRUE );
@@ -2280,15 +2280,15 @@ void CMover::ResetDestParam( int nDstParameter, int nAdjParameterValue, BOOL fSe
 
 
 	// The reason this check is placed here instead of above is
-	// DST_GOLD, PXP and RESIST_ALL use values larger than MAX_ADJPARAMARY. 
+	// DST_GOLD, PXP and RESIST_ALL use values larger than MAX_ADJPARAMARY.
 	// So those are handled above and return immediately,
 	// only the ordinary ones come here.
-	
+
 	if( nDstParameter >= MAX_ADJPARAMARY || nDstParameter < 0 )
 	{
 		return;
 	}
-	if( nAdjParameterValue != 0 ) 
+	if( nAdjParameterValue != 0 )
 	{
 		if( nDstParameter == DST_CHRSTATE )
 		{
@@ -2317,7 +2317,7 @@ void CMover::ResetDestParam( int nDstParameter, int nAdjParameterValue, BOOL fSe
 		}
 	}
 #ifdef __WORLDSERVER
-	if( fSend == TRUE ) 
+	if( fSend == TRUE )
 	{
 		if( nDstParameter == DST_SPEED )
 			g_xWSUserManager->AddResetDestParamSync( this, nDstParameter, nAdjParameterValue, (int)m_adjParamAry[nDstParameter] );
@@ -2376,26 +2376,26 @@ int CMover::GetChgParam( int nDestParameter )
 int CMover::GetParam( int nDest, int nParam )
 {
 	int nChgParam = GetChgParam( nDest );
-	if( nChgParam != 0x7FFFFFFF ) 
+	if( nChgParam != 0x7FFFFFFF )
 		return nChgParam;
 
 	int nAdjParam = GetAdjParam( nDest );
-	if( nAdjParam )	
+	if( nAdjParam )
 		return nParam + nAdjParam;
 	else
 		return nParam;
 }
 
 /////////////////////////////////////////////////////////////////////////////
-// Parameter getter functions from here 
+// Parameter getter functions from here
 // Return the adjusted value using GetParam.
 //
-// Get HP 
+// Get HP
 int CMover::GetHitPoint()
 {
 	return min( GetParam( DST_HP, m_nHitPoint ), GetMaxHitPoint() );
 }
-// Get MP 
+// Get MP
 int CMover::GetManaPoint()
 {
 	return min( GetParam( DST_MP, m_nManaPoint ), GetMaxManaPoint() );
@@ -2406,10 +2406,10 @@ int CMover::GetFatiguePoint()
 	return min( GetParam( DST_FP, m_nFatiguePoint ), GetMaxFatiguePoint() );
 }
 
-// Get max HP 
+// Get max HP
 int CMover::GetMaxHitPoint()
 {
-	if( IsInvalidObj(this) )	
+	if( IsInvalidObj(this) )
 		return 0;
 
 	float factor = 1.0f;
@@ -2423,23 +2423,23 @@ int CMover::GetMaxHitPoint()
 	if( nResult < 1 )
 		nResult		= 1;
 
-	return (int)(nResult); 
+	return (int)(nResult);
 }
 
-// Get max MP 
+// Get max MP
 int CMover::GetMaxManaPoint()
 {
 	float factor = 1.0f;
 	int nResult = GetParam( DST_MP_MAX, GetMaxOriginManaPoint( FALSE ) );
 	int nFactor = GetParam( DST_MP_MAX_RATE, 0 );
-	
+
 	factor += (float)nFactor/(float)100;
 	nResult	= (int)( nResult * factor );
 
 	if( nResult < 1 )
 		nResult		= 1;
 
-	return nResult; 
+	return nResult;
 }
 
 // Get max FP
@@ -2448,14 +2448,14 @@ int CMover::GetMaxFatiguePoint()
 	float factor = 1.0f;
 	int nResult = GetParam( DST_FP_MAX, GetMaxOriginFatiguePoint( FALSE ) );
 	int nFactor = GetParam( DST_FP_MAX_RATE, 0 );
-	
+
 	factor += (float)nFactor/(float)100;
 	nResult	= (int)( nResult * factor );
 
 	if( nResult < 1 )
 		nResult		= 1;
 
-	return nResult; 
+	return nResult;
 }
 
 int CMover::GetMaxPoint(int nDest)
@@ -2469,13 +2469,13 @@ int CMover::GetMaxPoint(int nDest)
 		case DST_FP:
 			return GetMaxFatiguePoint();
 	}
-	
+
 	return 0;
 }
 
 int CMover::GetMaxOriginHitPoint( BOOL bOriginal )
 {
-	if( IsInvalidObj(this) )	
+	if( IsInvalidObj(this) )
 		return 0;
 
 	if( IsPlayer() )
@@ -2486,17 +2486,17 @@ int CMover::GetMaxOriginHitPoint( BOOL bOriginal )
 		else
 			nSta = GetSta();
 
-		JobProp* pProperty = prj.GetJobProp( GetJob() ); 
+		JobProp* pProperty = prj.GetJobProp( GetJob() );
 
 		float a = (pProperty->fFactorMaxHP*m_nLevel)/2.0f;
 		float b = a * ((m_nLevel+1.0f)/4.0f) * (1.0f + nSta/50.0f) + (nSta*10.0f) ;
-		float maxHP = b + 80.f; 
+		float maxHP = b + 80.f;
 		return (int)maxHP;
 	}
 
 	MoverProp *pMoverProp = GetProp();
 #ifdef __S1108_BACK_END_SYSTEM
-	//gmpbigsun( 20110106 ) : 
+	//gmpbigsun( 20110106 ) :
 	float fRstRate = prj.m_fMonsterHitpointRate * pMoverProp->m_fHitPoint_Rate;
 	int nRate = 0;
 	if( fRstRate > 0.0f )
@@ -2508,7 +2508,7 @@ int CMover::GetMaxOriginHitPoint( BOOL bOriginal )
 	return (int)n64Val;
 
 #else // __S1108_BACK_END_SYSTEM
-	return pMoverProp->dwAddHp; 
+	return pMoverProp->dwAddHp;
 #endif // __S1108_BACK_END_SYSTEM
 }
 
@@ -2522,9 +2522,9 @@ int CMover::GetMaxOriginManaPoint( BOOL bOriginal )
 
 	if( IsPlayer() )
 	{
-		// INT((((BaseLv*2) + (INT*8))*Job coefficient) + 22)+(INT*Job coefficient)) +  (1) 
+		// INT((((BaseLv*2) + (INT*8))*Job coefficient) + 22)+(INT*Job coefficient)) +  (1)
 		// (1): additional increase from items (in %) TDDO
-		JobProp* pProperty = prj.GetJobProp( GetJob() ); 
+		JobProp* pProperty = prj.GetJobProp( GetJob() );
 		float factor = pProperty->fFactorMaxMP;
 
 
@@ -2554,13 +2554,13 @@ int CMover::GetMaxOriginFatiguePoint( BOOL bOriginal )
 	if( IsPlayer() )
 	{
 		// (((BaseLv*2) + (STA*6))*Job coefficient) +(STA*Job coefficient) + (1) + (2)
-		JobProp* pProperty = prj.GetJobProp( GetJob() ); 
+		JobProp* pProperty = prj.GetJobProp( GetJob() );
 		float factor = pProperty->fFactorMaxFP;
 
 		int nMaxFP = (int)( (((m_nLevel*2.0f) + (nSta*6.0f))*factor) +(nSta*factor) );
 		return nMaxFP;
 	}
-	
+
 	return ( ( m_nLevel * 2 ) + ( nStr * 7 ) + ( nSta *2 ) + ( nDex * 4 ) );
 }
 
@@ -2568,7 +2568,7 @@ int CMover::GetHitPointPercent( int nPercent )
 {
 	int nMax = GetMaxHitPoint();
 
-	if( nMax == 0 ) 
+	if( nMax == 0 )
 		return 0;
 
 	int nCurrentHitPoint( GetHitPoint() );
@@ -2590,7 +2590,7 @@ int CMover::GetManaPointPercent( int nPercent )
 
 	if( nCurrentManaPoint > nMax )
 		nCurrentManaPoint = nMax;
-	
+
 	return MulDiv( nCurrentManaPoint, nPercent, nMax );
 }
 
@@ -2598,7 +2598,7 @@ int CMover::GetFatiguePointPercent( int nPercent )
 {
 	int nMax = GetMaxFatiguePoint();
 
-	if( nMax == 0 ) 
+	if( nMax == 0 )
 		return 0;
 
 	int nCurrentFatiguePoint( GetFatiguePoint() );
@@ -2626,7 +2626,7 @@ int CMover::GetHPRecovery()
 	float fFactor = 1.0f;
 	if( IsPlayer() )
 	{
-		JobProp* pProperty = prj.GetJobProp( GetJob() ); 
+		JobProp* pProperty = prj.GetJobProp( GetJob() );
 		fFactor = pProperty->fFactorHPRecovery;
 	}
 
@@ -2643,7 +2643,7 @@ int CMover::GetMPRecovery()
 	float fFactor = 1.0f;
 	if( IsPlayer() )
 	{
-		JobProp* pProperty = prj.GetJobProp( GetJob() ); 
+		JobProp* pProperty = prj.GetJobProp( GetJob() );
 		fFactor = pProperty->fFactorMPRecovery;
 	}
 
@@ -2654,13 +2654,13 @@ int CMover::GetMPRecovery()
 
 	return GetParam( DST_MP_RECOVERY, nValue );
 }
-// Get FP recovery value 
+// Get FP recovery value
 int CMover::GetFPRecovery()
 {
 	float fFactor = 1.0f;
 	if( IsPlayer() )
 	{
-		JobProp* pProperty = prj.GetJobProp( GetJob() ); 
+		JobProp* pProperty = prj.GetJobProp( GetJob() );
 		fFactor = pProperty->fFactorFPRecovery;
 	}
 	// ((level*2)+(MaxFP/(500*level))+(STA*Job coefficient))*0.2
@@ -2698,12 +2698,12 @@ LPCTSTR CMover::GetFameName( void )
 		break;
 
 	// When Mercenary
-	case JOB_MERCENARY:	
-	case JOB_KNIGHT:	
+	case JOB_MERCENARY:
+	case JOB_KNIGHT:
 	case JOB_BLADE:
 	case JOB_KNIGHT_MASTER:
 	case JOB_BLADE_MASTER:
-	case JOB_KNIGHT_HERO:	
+	case JOB_KNIGHT_HERO:
 	case JOB_BLADE_HERO:
 		if( m_nFame >= 100000000 )	return prj.GetText( TID_GAME_MER_FAME10 );
 		else if( m_nFame >= 5000000 )	return prj.GetText( TID_GAME_MER_FAME09 );
@@ -2718,11 +2718,11 @@ LPCTSTR CMover::GetFameName( void )
 		break;
 	// Magician
 	case JOB_MAGICIAN:
-	case JOB_PSYCHIKEEPER:	
+	case JOB_PSYCHIKEEPER:
 	case JOB_ELEMENTOR:
-	case JOB_PSYCHIKEEPER_MASTER:	
+	case JOB_PSYCHIKEEPER_MASTER:
 	case JOB_ELEMENTOR_MASTER:
-	case JOB_PSYCHIKEEPER_HERO:	
+	case JOB_PSYCHIKEEPER_HERO:
 	case JOB_ELEMENTOR_HERO:
 
 		if( m_nFame >= 100000000 )	return prj.GetText( TID_GAME_MAG_FAME10 );
@@ -2739,11 +2739,11 @@ LPCTSTR CMover::GetFameName( void )
 
 	// Assist
 	case JOB_ASSIST:
-	case JOB_BILLPOSTER:	
+	case JOB_BILLPOSTER:
 	case JOB_RINGMASTER:
-	case JOB_BILLPOSTER_MASTER:	
+	case JOB_BILLPOSTER_MASTER:
 	case JOB_RINGMASTER_MASTER:
-	case JOB_BILLPOSTER_HERO:	
+	case JOB_BILLPOSTER_HERO:
 	case JOB_RINGMASTER_HERO:
 		if( m_nFame >= 100000000 )	return prj.GetText( TID_GAME_ASS_FAME10 );
 		else if( m_nFame >= 5000000 )	return prj.GetText( TID_GAME_ASS_FAME09 );
@@ -2754,7 +2754,7 @@ LPCTSTR CMover::GetFameName( void )
 		else if( m_nFame >= 4000 )	return prj.GetText( TID_GAME_ASS_FAME04 );
 		else if( m_nFame >= 1000 )	return prj.GetText( TID_GAME_ASS_FAME03 );
 		else if( m_nFame >= 100 )	return prj.GetText( TID_GAME_ASS_FAME02 );
-		else if( m_nFame >= 10 )	return prj.GetText( TID_GAME_ASS_FAME01 );		
+		else if( m_nFame >= 10 )	return prj.GetText( TID_GAME_ASS_FAME01 );
 
 		break;
 	}
@@ -2764,7 +2764,7 @@ LPCTSTR CMover::GetFameName( void )
 #endif
 
 
-// Get magic resistance 
+// Get magic resistance
 int CMover::GetResistMagic()
 {
 	return GetParam( DST_RESIST_MAGIC, 0 );
@@ -2983,7 +2983,7 @@ BOOL CMover::SetQuest( int nQuestId, int nState, LPQUEST lpReturnQuest )
 	newQuest.m_nState = static_cast< BYTE >( nState );
 
 	LPQUEST lpQuest = FindQuest( nQuestId );
-	// Setting fails if the quest is already completed 
+	// Setting fails if the quest is already completed
 	if( lpQuest == NULL && IsCompleteQuest( newQuest.m_wId ) )
 		return FALSE;
 	if( lpReturnQuest )
@@ -2993,7 +2993,7 @@ BOOL CMover::SetQuest( int nQuestId, int nState, LPQUEST lpReturnQuest )
 BOOL CMover::SetQuest( LPQUEST lpNewQuest )
 {
 	LPQUEST lpQuest = FindQuest( lpNewQuest->m_wId );
-	// Setting fails if the quest is already completed 
+	// Setting fails if the quest is already completed
 	if( lpQuest == NULL && IsCompleteQuest( lpNewQuest->m_wId ) )
 		return FALSE;
 	return __SetQuest( lpQuest, lpNewQuest );
@@ -3010,7 +3010,7 @@ BOOL CMover::__SetQuest( LPQUEST lpQuest, LPQUEST lpNewQuest )
 #ifdef __CLIENT
 		PlayMusic( BGM_EV_START );
 #endif
-		if( m_nCompleteQuestSize < MAX_COMPLETE_QUEST ) 
+		if( m_nCompleteQuestSize < MAX_COMPLETE_QUEST )
 			lpQuest = &m_aQuest[ m_nQuestSize++ ];
 		else
 			return FALSE;
@@ -3019,16 +3019,16 @@ BOOL CMover::__SetQuest( LPQUEST lpQuest, LPQUEST lpNewQuest )
 		if( pQuestProp && pQuestProp->m_nEndCondLimitTime  )
 			lpNewQuest->m_wTime = static_cast< WORD >( pQuestProp->m_nEndCondLimitTime );
 #ifdef __WORLDSERVER
-		// Reset timer 
+		// Reset timer
 		m_timerQuestLimitTime.Reset();
 #endif
 	}
 	else
-	// The quest is complete. Then search the cache and remove it 
+	// The quest is complete. Then search the cache and remove it
 	if( lpNewQuest->m_nState == QS_END )
 	{
 		// Instead, store it in the completed quest array.
-		if( m_nCompleteQuestSize < MAX_COMPLETE_QUEST ) 
+		if( m_nCompleteQuestSize < MAX_COMPLETE_QUEST )
 		{
 			for( size_t i = 0; i < m_nQuestSize; i++ )
 			{
@@ -3055,9 +3055,9 @@ BOOL CMover::__SetQuest( LPQUEST lpQuest, LPQUEST lpNewQuest )
 			}
 
 			QuestProp* pProp = prj.m_aPropQuest.GetAt( lpNewQuest->m_wId );
-			// If the quest type is request office, it does not go into the completed array. 
+			// If the quest type is request office, it does not go into the completed array.
 			if( pProp && pProp->m_bRepeat == FALSE )
-				m_aCompleteQuest[ m_nCompleteQuestSize++ ] = lpNewQuest->m_wId; 
+				m_aCompleteQuest[ m_nCompleteQuestSize++ ] = lpNewQuest->m_wId;
 			lpQuest = NULL;
 #if defined( __CLIENT )
 			g_QuestTreeInfoManager.DeleteTreeInformation( lpNewQuest->m_wId );
@@ -3157,7 +3157,7 @@ int CMover::RemoveItemA( DWORD dwItemId, int nNum )
 }
 #endif	// __WORLDSERVER
 
-// Function used by scripts 
+// Function used by scripts
 int CMover::RemoveAllItem( DWORD dwItemId )
 {
 	int nNum = 0;
@@ -3181,7 +3181,7 @@ void CMover::OnTradeRemoveUser()
 	{
 		CMover* pOther = m_vtInfo.GetOther();
 		if( IsValidObj( pOther ) && pOther->IsPlayer() )
-		{	
+		{
 			if( pOther->m_vtInfo.GetOther() == this )
 			{
 				pOther->m_vtInfo.TradeClear();
@@ -3240,7 +3240,7 @@ int CMover::GetItemEnduranceWeight( int /*nEndurance*/ )
 
 // //sun: 11, awakening, blessing
 // void CMover::UpdateItemEx( unsigned char id, char cParam, __int64 iValue )
-// 
+//
 // 			case UI_RANDOMOPTITEMID:
 // 			default:
 // #ifdef __CLIENT
@@ -3268,7 +3268,7 @@ void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 	{
 #ifdef __CLIENT
 		//gmpbigsun( 20100706 ) : m_bControlForbidden seems to have been added to fix a crash caused by manipulating things before the packet is received when selling an item at a shop.
-        //When an item is updated upon receiving a packet, release the Lock here.
+		//When an item is updated upon receiving a packet, release the Lock here.
 		if( pItemBase->m_bControlForbidden )
 			pItemBase->m_bControlForbidden = FALSE;
 		//gmpbigsun end
@@ -3279,7 +3279,7 @@ void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 			case UI_COOLTIME:
 			case UI_NUM:
 				{
-					if( (int)dwValue <= 0 ) 
+					if( (int)dwValue <= 0 )
 					{
 						RemoveItemId( dwId );
 					}
@@ -3324,7 +3324,7 @@ void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 					UpdateParam();
 				}
 				break;
-				
+
 			case UI_AO: // Raising item +...
 				{
 					DWORD dwMax = 20;		//sun:13, refinement expansion (attribute, normal)
@@ -3397,12 +3397,12 @@ void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 				}
 				break;
 
-			case UI_PETVIS_SIZE:	
+			case UI_PETVIS_SIZE:
 				{
 					static_cast<FLItemElem*>(pItemBase)->SetGeneralPiercingSize( dwValue );
 					static_cast<FLItemElem*>(pItemBase)->SetVisPetPiercingSize( dwValue );
 
-#ifdef __CLIENT	//sun : play sound effect when actual vis equipping happens ( when processed on receiving a packet from the server ) 
+#ifdef __CLIENT	//sun : play sound effect when actual vis equipping happens ( when processed on receiving a packet from the server )
 					PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
 #endif // __CLIENT
 				}
@@ -3646,7 +3646,7 @@ bool	CMover::SetSleeping( bool bApply, DWORD dwDuration )
 
 		if( pMoverProp != NULL )
 		{
-			if( GetAdjParam( DST_IMMUNITY ) & CHS_SLEEPING ) 
+			if( GetAdjParam( DST_IMMUNITY ) & CHS_SLEEPING )
 			{
 				return false;
 			}

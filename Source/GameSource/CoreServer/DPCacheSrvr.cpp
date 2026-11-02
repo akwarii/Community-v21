@@ -93,7 +93,7 @@ void CDPCacheSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 	CAr ar( (LPBYTE)lpMsg + sizeof(DPID), dwMsgSize - sizeof(DPID) );
 	GETTYPE( ar );
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
-	
+
 	if( pfn ) {
 		( this->*( pfn ) )( ar, idFrom, *(UNALIGNED LPDPID)lpMsg, dwMsgSize - sizeof(DPID) - sizeof(DWORD) );
 	}
@@ -130,7 +130,7 @@ void CDPCacheSrvr::OnAddConnection( DPID dpid )
 		m_dwClientSocketId = dpid;
 
 		SendProcServerList( dpid );
-		
+
 		CServerDesc* pServer	= new CServerDesc;
 		GetPlayerAddr( dpid, pServer->m_szAddr, _countof( pServer->m_szAddr ) );
 		bool bResult	= m_apServer.insert( CServerDescArray::value_type( dpid, pServer ) ).second;
@@ -180,7 +180,7 @@ void CDPCacheSrvr::OnAddPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, u_long 
 		p = g_PlayerMng.GetPlayerBySocket( dpidSocket );	// m_players
 		if( p )
 			g_PlayerMng.UnregisterPlayerInfo( p, FALSE );
-		
+
 		pPlayer->m_dwSerial = dpidUser;
 		pPlayer->dpidCache	= dpidCache;
 		pPlayer->dpidUser	= dpidSocket;
@@ -206,7 +206,7 @@ void CDPCacheSrvr::OnAddPlayer( CAr & ar, DPID dpidCache, DPID dpidUser, u_long 
 
 		BEFORESENDSOLE( out, PACKETTYPE_JOIN, pPlayer->dpidUser );	// result
 		out << pPlayer->m_dwSerial ;	// Distinguish by serial key.
-		out << (BYTE)1;					// Always succeeds 
+		out << (BYTE)1;					// Always succeeds
 		SEND( out, this, dpidCache );
 	}
 	else
@@ -262,7 +262,7 @@ void CDPCacheSrvr::SendGMSay( const CHAR* sPlayerFrom, const CHAR* sPlayerTo, co
 {
 	if( !pTo )
 		return;
-	
+
 	BEFORESENDSOLE( ar, PACKETTYPE_GMSAY, pTo->dpidUser );
 	ar.WriteString( sPlayerFrom );
 	ar.WriteString( sPlayerTo );
@@ -278,7 +278,7 @@ void CDPCacheSrvr::SendFriendState( CPlayer* pTo )
 	DWORD dwState;
 	u_long uIdofMulti;
 	BEFORESENDSOLE( ar, PACKETTYPE_GETFRIENDSTATE, pTo->dpidUser );
-	
+
 	pTo->Lock();
 	for( std::map<u_long, Friend>::iterator i = pTo->m_RTMessenger.begin(); i != pTo->m_RTMessenger.end(); ++i )
 	{
@@ -345,7 +345,7 @@ void CDPCacheSrvr::SendFriendState( CPlayer* pTo )
 		uIdofMulti	= ( pPlayer? pPlayer->m_uIdofMulti : 100 );
 		ar << uIdofMulti;
 	}
-	
+
 	SEND( ar, this, pTo->dpidCache );
 }
 
@@ -369,7 +369,7 @@ void CDPCacheSrvr::SendSetFriendState( CPlayer* pTo )
 		ar << dwState;
 		SEND( ar, this, pTo->dpidCache );
 	}
-	
+
 	pTo->Unlock();
 
 	for( DWORD j = 0 ; j < vecIdFriend.size() ; j++ )
@@ -383,7 +383,7 @@ void CDPCacheSrvr::SendSetFriendState( CPlayer* pTo )
 			{
 				pFriend->dwState	= dwState;
 				BEFORESENDSOLE( arSend, PACKETTYPE_SETFRIENDSTATE, pPlayer->dpidUser );
-				arSend << idPlayer; 
+				arSend << idPlayer;
 				arSend << dwState;
 				SEND( arSend, this, pPlayer->dpidCache );
 			}
@@ -453,7 +453,7 @@ void CDPCacheSrvr::SendOneFriendState( CPlayer* pTo, u_long uidPlayer, DWORD dwS
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_ONEFRIEMDSTATE, pTo->dpidUser );
 	ar << uidPlayer << dwState;
-	SEND( ar, this, pTo->dpidCache );		
+	SEND( ar, this, pTo->dpidCache );
 }
 
 void CDPCacheSrvr::SendModifyMode( DWORD dwMode, BYTE f, u_long idFrom, CPlayer* pTo )
@@ -472,8 +472,8 @@ void CDPCacheSrvr::SendModifyMode( DWORD dwMode, BYTE f, u_long idFrom, CPlayer*
 // #else	// __LAYER_1015
 // void CDPCacheSrvr::SendSummonPlayer( u_long idOperator, u_long uIdofMulti, DWORD dwWorldID, const D3DXVECTOR3 & vPos, CPlayer* pPlayer )
 // #endif	// __LAYER_1015
-// 
-// 
+//
+//
 // 	ar << idOperator;
 // 	ar << dwWorldID;
 // 	ar << vPos;
@@ -559,12 +559,12 @@ void CDPCacheSrvr::OnSendTag( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lon
 	u_long idTo;
 	char szString[256];
 
-	ar >> idTo;						// Character receiving the note 
-	ar.ReadString( szString, _countof( szString ) );		// Note content 
+	ar >> idTo;						// Character receiving the note
+	ar.ReadString( szString, _countof( szString ) );		// Note content
 	szString[255] = '\0';
 
 	FLTRACE_LOG( PROGRAM_NAME, _T( "%d %s" ), idTo, szString );
-	
+
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
 
 	CPlayer* pFrom	=  g_PlayerMng.GetPlayerBySerial( dpidUser );
@@ -584,7 +584,7 @@ void CDPCacheSrvr::OnSendTag( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lon
 		if( g_PlayerMng.GetPlayer( idTo ) )
 		{
 			pFrom->Unlock();
-			return;					// Ignore if the recipient is online 
+			return;					// Ignore if the recipient is online
 		}
 
 		g_dpDatabaseClient.SendTag( pFrom->uKey, idTo, szString );
@@ -594,11 +594,11 @@ void CDPCacheSrvr::OnSendTag( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lon
 	pFrom->Unlock();
 }
 
-// cbResult -  result: 0 - failure (more than 20), 1 - success 
+// cbResult -  result: 0 - failure (more than 20), 1 - success
 void CDPCacheSrvr::SendTagResult( CPlayer* pPlayer, BYTE cbResult )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_INSERTTAG_RESULT, pPlayer->dpidUser );
-	ar << cbResult;		
+	ar << cbResult;
 	SEND( ar, this, pPlayer->dpidCache );
 }
 
@@ -606,22 +606,22 @@ void CDPCacheSrvr::OnPartyChangeLeader( CAr & ar, DPID /*dpidCache*/, DPID dpidU
 {
 	u_long _idLeader, idChangeLeader;
 	ar >> _idLeader >> idChangeLeader;
-	
+
 	//CPlayer* pChangeLeader;
-	
+
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	
+
 	CPlayer* pLeader = g_PlayerMng.GetPlayerBySerial( dpidUser );
-	
+
 	if( !pLeader )
 	{
 		//		player not found
 		return;
 	}
-	
+
 	CParty* pParty;
 	CMclAutoLock	Lock2( g_PartyMng.m_AddRemoveLock );
-	
+
 	pParty	= g_PartyMng.GetParty( pLeader->m_uPartyId );
 	if( !pParty || !pParty->IsMember( pLeader->uKey ) )
 	{
@@ -676,13 +676,13 @@ void CDPCacheSrvr::OnPartyChangeLeader( CAr & ar, DPID /*dpidCache*/, DPID dpidU
 // 	ar >> _idMember;	// >> nMemberLevel >> nMemberJob >> dwMSex;
 // 	CPlayer* pLeader;
 // 	CPlayer* pMember;
-// 
-// 	
-// 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
+//
+//
+//
 // 			// error
 // 		else	// ok
 // // 			// __PARSKILL1001 090917 mirchang - Party Skill item modification
@@ -706,9 +706,9 @@ void CDPCacheSrvr::OnRemovePartyMember( CAr & ar, DPID /*dpidCache*/, DPID /*dpi
 
 	if( !pLeader )
 		return;
-	
+
 	CMclAutoLock	Lock2( g_PartyMng.m_AddRemoveLock );
-	
+
 	CParty* pParty	= g_PartyMng.GetParty( pLeader->m_uPartyId );
 	if( !pParty || !pParty->IsMember( pLeader->uKey ) )
 	{
@@ -785,17 +785,17 @@ void CDPCacheSrvr::OnPartyChangeName( CAr & ar, DPID /*dpidCache*/, DPID dpidUse
 	ar >> _uidPlayer;	// 4
 	ar.ReadString( sParty, _countof( sParty ) );
 	CPlayer* pPlayer;
-		
+
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	
+
 	pPlayer	= g_PlayerMng.GetPlayerBySerial( dpidUser );
-	
+
 	if( !pPlayer )
 		return;
-	
+
 	CParty* pParty;
 	CMclAutoLock	Lock2( g_PartyMng.m_AddRemoveLock );
-	
+
 	pParty	= g_PartyMng.GetParty( pPlayer->m_uPartyId );
 	if( !pParty || FALSE == pParty->IsMember( pPlayer->uKey ) )
 	{
@@ -803,9 +803,9 @@ void CDPCacheSrvr::OnPartyChangeName( CAr & ar, DPID /*dpidCache*/, DPID dpidUse
 		SendErrorParty( ERROR_NOPARTY, pPlayer );
 		return;
 	}
-	
+
 	if( pParty->IsLeader( pPlayer->uKey ) )
-	{	
+	{
 		if( pParty->GetKind() == PARTY_KIND_EXTEND )
 		{
 			if( g_PartyMng.IsPartyName( sParty ) == FALSE )
@@ -820,7 +820,7 @@ void CDPCacheSrvr::OnPartyChangeName( CAr & ar, DPID /*dpidCache*/, DPID dpidUse
 				// That name already exists~ someone else is using it
 				SendErrorParty( ERROR_DIFFERNTUSERNAME, pPlayer );
 			}
-			
+
 		}
 		else
 		{
@@ -842,17 +842,17 @@ void CDPCacheSrvr::OnPartyChangeItemMode( CAr & ar, DPID /*dpidCache*/, DPID dpi
 	ar >> _uidPlayer >> nItemMode;
 
 	CPlayer* pPlayer;
-	
+
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	
+
 	pPlayer	= g_PlayerMng.GetPlayerBySerial( dpidUser );
-	
+
 	if( !pPlayer )
 		return;
-	
+
 	CParty* pParty;
 	CMclAutoLock	Lock2( g_PartyMng.m_AddRemoveLock );
-	
+
 	pParty	= g_PartyMng.GetParty( pPlayer->m_uPartyId );
 	if( NULL == pParty )
 	{
@@ -862,7 +862,7 @@ void CDPCacheSrvr::OnPartyChangeItemMode( CAr & ar, DPID /*dpidCache*/, DPID dpi
 	}
 
 	if( pParty->IsLeader( pPlayer->uKey ) )
-	{	
+	{
 		pParty->m_nTroupeShareItem = nItemMode;
 		g_dpCoreSrvr.SendPartyChangeItemMode( pPlayer->m_uPartyId, nItemMode );
 	}
@@ -879,17 +879,17 @@ void CDPCacheSrvr::OnPartyChangeExpMode( CAr & ar, DPID /*dpidCache*/, DPID dpid
 	ar >> _uidPlayer >> nExpMode;
 
 	CPlayer* pPlayer;
-	
+
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	
+
 	pPlayer	= g_PlayerMng.GetPlayerBySerial( dpidUser );
-	
+
 	if( !pPlayer )
 		return;
-	
+
 	CParty* pParty;
 	CMclAutoLock	Lock2( g_PartyMng.m_AddRemoveLock );
-	
+
 	pParty	= g_PartyMng.GetParty( pPlayer->m_uPartyId );
 	if( NULL == pParty )
 	{
@@ -899,7 +899,7 @@ void CDPCacheSrvr::OnPartyChangeExpMode( CAr & ar, DPID /*dpidCache*/, DPID dpid
 	}
 
 	if( pParty->IsLeader( pPlayer->uKey ) )
-	{	
+	{
 		if( pParty->GetKind() == PARTY_KIND_EXTEND )
 		{
 			pParty->m_nTroupsShareExp = nExpMode;
@@ -927,17 +927,17 @@ void CDPCacheSrvr::OnPartyChangeTroup( CAr & ar, DPID /*dpidCache*/, DPID dpidUs
 		ar.ReadString( szPartyName, _countof( szPartyName ) );
 
 	CPlayer* pPlayer;
-		
+
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	
+
 	pPlayer	= g_PlayerMng.GetPlayerBySerial( dpidUser );
-	
+
 	if( !pPlayer )
 		return;
-	
+
 	CParty* pParty;
 	CMclAutoLock	Lock2( g_PartyMng.m_AddRemoveLock );
-	
+
 	pParty	= g_PartyMng.GetParty( pPlayer->m_uPartyId );
 	if( NULL == pParty )
 	{
@@ -945,9 +945,9 @@ void CDPCacheSrvr::OnPartyChangeTroup( CAr & ar, DPID /*dpidCache*/, DPID dpidUs
 		SendErrorParty( ERROR_NOPARTY, pPlayer );
 		return;
 	}
-	
+
 	if( pParty->IsLeader( pPlayer->uKey ) )
-	{	
+	{
 		if( pParty->GetKind() == PARTY_KIND_BASE && pParty->GetLevel() >= MAX_PARTY_BASE_LEVEL )
 		{
 			LPCSTR lpszPlayer = g_PartyMng.GetPartyString( pPlayer->uKey );
@@ -959,11 +959,11 @@ void CDPCacheSrvr::OnPartyChangeTroup( CAr & ar, DPID /*dpidCache*/, DPID dpidUs
 			}
 			else
 			{
-				if( g_PartyMng.IsPartyName( szPartyName ) == FALSE )		
+				if( g_PartyMng.IsPartyName( szPartyName ) == FALSE )
 				{
 					pParty->SetKind( PARTY_KIND_EXTEND );
-					g_dpCoreSrvr.SendPartyChangeTroup( pParty->m_uPartyId, pParty->m_sParty );						
-					
+					g_dpCoreSrvr.SendPartyChangeTroup( pParty->m_uPartyId, pParty->m_sParty );
+
 					if( lpszPlayer != NULL )
 						g_PartyMng.RemovePartyName( pPlayer->uKey, lpszPlayer );
 
@@ -1042,7 +1042,7 @@ void CDPCacheSrvr::OnDestroyGuild( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, 
 			pPlayer->m_tGuildMember = CTime::GetCurrentTime();
 			pPlayer->m_tGuildMember += CTimeSpan( 7, 0, 0, 0 );
 		}
-		
+
 	}
 	u_long idGuild	= pGuild->m_idGuild;
 	g_GuildMng.RemoveGuild( idGuild );
@@ -1092,7 +1092,7 @@ void CDPCacheSrvr::OnAddGuildMember( CAr & ar, DPID /*dpidCache*/, DPID dpidUser
 		}
 		return;
 	}
-		
+
 
 	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
 //	1
@@ -1186,7 +1186,7 @@ void CDPCacheSrvr::OnRemoveGuildMember( CAr & ar, DPID /*dpidCache*/, DPID dpidU
 		SendDefinedText( TID_GAME_GUILDWARNOMEMBER, pMaster->dpidCache, pMaster->dpidUser, "" );
 		return;
 	}
-	
+
 	if( pMaster->uKey != idPlayer )
 	{
 //		2
@@ -1224,7 +1224,7 @@ void CDPCacheSrvr::OnRemoveGuildMember( CAr & ar, DPID /*dpidCache*/, DPID dpidU
 			pPlayer->m_idGuild	= 0;
 			SendRemoveGuildMember( idPlayer, pGuild->m_idGuild, pPlayer );
 		}
-//		
+//
 		CPlayer* pPlayertmp;
 		for( std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.begin();
 			i != pGuild->m_mapPMember.end(); ++i )
@@ -1253,7 +1253,7 @@ void CDPCacheSrvr::OnGuildMemberLv( CAr & ar, DPID /*dpidCache*/, DPID dpidUser,
 		return;
 
 	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
-	
+
 	CGuild* pGuild	= g_GuildMng.GetGuild( pMaster->m_idGuild );
 	if( !pGuild || FALSE == pGuild->IsMember( pMaster->uKey ) )
 	{
@@ -1328,15 +1328,15 @@ void CDPCacheSrvr::OnGuildAuthority( CAr & ar, DPID /*dpidCache*/, DPID dpidUser
 {
 	u_long _uidPlayer, _uGuildId;
 	DWORD dwAuthority[MAX_GM_LEVEL];
-	
-	ar >> _uidPlayer >> _uGuildId;
-	
-	ar.Read( dwAuthority, sizeof(dwAuthority) );
-	
-	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );	
 
-	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );	
+	ar >> _uidPlayer >> _uGuildId;
+
+	ar.Read( dwAuthority, sizeof(dwAuthority) );
+
+	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
+	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
+
+	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );
 	if( pPlayer == NULL )
 		return;
 
@@ -1360,14 +1360,14 @@ void CDPCacheSrvr::OnGuildSetName( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, 
 {
 	u_long _uidPlayer, _uGuildId;
 	char szName[MAX_G_NAME];
-	
+
 	ar >> _uidPlayer >> _uGuildId;
 	ar.ReadString( szName, _countof( szName ) );
 
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );	
+	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
 
-	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );	
+	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );
 	if( pPlayer == NULL )
 		return;
 
@@ -1412,9 +1412,9 @@ void CDPCacheSrvr::OnGuildPenya( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_
 	ar >> dwType >> dwPenya;
 
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );	
+	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
 
-	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );	
+	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );
 	if( pPlayer == NULL )
 		return;
 
@@ -1425,7 +1425,7 @@ void CDPCacheSrvr::OnGuildPenya( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_
 		{
 			pGuild->m_adwPenya[dwType] = dwPenya;
 			g_dpCoreSrvr.SendGuildPenya( pPlayer->m_idGuild, dwType, dwPenya );
-			
+
 			// GUILD DB AUTHORITY UPDATE
 			g_dpDatabaseClient.SendGuildPenya( pPlayer->m_idGuild, pGuild->m_adwPenya );
 		}
@@ -1443,14 +1443,14 @@ void CDPCacheSrvr::OnGuildClass( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_
 	ar >> nFlag >> _idMaster >> idPlayer;
 
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	
+
 	CPlayer* pMaster	= g_PlayerMng.GetPlayerBySerial( dpidUser );
-	
+
 	if( !pMaster )
 		return;
 
 	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
-	
+
 	CGuild* pGuild	= g_GuildMng.GetGuild( pMaster->m_idGuild );
 	if( !pGuild || FALSE == pGuild->IsMember( pMaster->uKey ) )
 	{
@@ -1460,24 +1460,24 @@ void CDPCacheSrvr::OnGuildClass( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_
 		pMaster->m_idGuild		= 0;
 		return;
 	}
-	
+
 	if( pGuild->GetWar() )
 	{
 		SendDefinedText( TID_GAME_GUILDWARNOMEMBER, pMaster->dpidCache, pMaster->dpidUser, "" );
 		return;
 	}
-	
+
 	if( FALSE == pGuild->IsMember( idPlayer ) )
 	{
 		// is not member
 		SendDefinedText( TID_GAME_GUILDNOTMEMBER, pMaster->dpidCache, pMaster->dpidUser, "%s", pGuild->m_szGuild );
 		return;
 	}
-	
+
 	CGuildMember* pMember1	= pGuild->GetMember( pMaster->uKey );
 	CGuildMember* pMember2	= pGuild->GetMember( idPlayer );
 
-	if( !pGuild->IsCmdCap( pMember1->m_nMemberLv, PF_LEVEL ) )	
+	if( !pGuild->IsCmdCap( pMember1->m_nMemberLv, PF_LEVEL ) )
 	{
 		SendDefinedText( TID_GAME_GUILDAPPNOTWARRANT, pMaster->dpidCache, pMaster->dpidUser, "" );
 		return;
@@ -1491,17 +1491,17 @@ void CDPCacheSrvr::OnGuildClass( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_
 	{
 		--nClass;
 	}
-	
+
 	if( nClass < 0 || nClass > 2 )
 	{
 		return;
 	}
-	
+
 	pMember2->m_nClass	= nClass;
-	
+
 	g_dpCoreSrvr.SendGuildClass( idPlayer, nClass, pGuild->m_idGuild );
 	g_dpDatabaseClient.SendGuildClass( idPlayer, nClass );
-	
+
 	CGuildMember* pMember;
 	CPlayer* pPlayertmp;
 	for( std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.begin();
@@ -1521,7 +1521,7 @@ void CDPCacheSrvr::OnChgMaster( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_l
 
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
 
-	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );	
+	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );
 	CPlayer* pPlayer2	= g_PlayerMng.GetPlayer( idPlayer2 );
 	if( !pPlayer || !pPlayer2 )
 		return;
@@ -1529,7 +1529,7 @@ void CDPCacheSrvr::OnChgMaster( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_l
 		return;
 
 	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
-	
+
 	CGuild* pGuild	= g_GuildMng.GetGuild( pPlayer->m_idGuild );
 	if( !pGuild || FALSE == pGuild->IsMember( pPlayer->uKey ) || FALSE == pGuild->IsMember( pPlayer2->uKey ) )
 	{
@@ -1586,14 +1586,14 @@ void CDPCacheSrvr::OnGuildNickName( CAr & ar, DPID /*dpidCache*/, DPID dpidUser,
 	ar.ReadString( strNickName, _countof( strNickName ) );
 
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	
-	CPlayer* pMaster = g_PlayerMng.GetPlayerBySerial( dpidUser );	
-	
+
+	CPlayer* pMaster = g_PlayerMng.GetPlayerBySerial( dpidUser );
+
 	if( !pMaster )
 		return;
-	
+
 	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
-	
+
 	CGuild* pGuild	= g_GuildMng.GetGuild( pMaster->m_idGuild );
 	if( !pGuild || FALSE == pGuild->IsMember( pMaster->uKey ) )
 	{
@@ -1603,13 +1603,13 @@ void CDPCacheSrvr::OnGuildNickName( CAr & ar, DPID /*dpidCache*/, DPID dpidUser,
 		pMaster->m_idGuild		= 0;
 		return;
 	}
-	
+
 	if( pGuild->m_nLevel < 10 )
 	{
 		SendDefinedText( TID_GAME_GUILDNOTLEVEL, pMaster->dpidCache, pMaster->dpidUser, "" );
 		return;
 	}
-	
+
 	if( pGuild->GetWar() )
 	{
 		SendDefinedText( TID_GAME_GUILDWARNOMEMBER, pMaster->dpidCache, pMaster->dpidUser, "" );
@@ -1625,16 +1625,16 @@ void CDPCacheSrvr::OnGuildNickName( CAr & ar, DPID /*dpidCache*/, DPID dpidUser,
 			SendDefinedText( TID_DIAG_0011_01, pMaster->dpidCache, pMaster->dpidUser, "" );
 			return;
 		}
-		
+
 		CGuildMember* pMember2	= pGuild->GetMember( idPlayer );
 		if( !pMember2 )		// Taiwan - Core server crash	// 2007/01/21
 			return;
 
 		FLStrcpy( pMember2->m_szAlias, _countof( pMember2->m_szAlias ), strNickName );
-		
+
 		g_dpCoreSrvr.SendGuildNickName( idPlayer, pMember2->m_szAlias, pGuild->m_idGuild );
 		g_dpDatabaseClient.SendGuildNickName( idPlayer, pMember2->m_szAlias );
-		
+
 		CGuildMember* pMember;
 		CPlayer* pPlayertmp;
 		for( std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.begin();
@@ -1773,9 +1773,9 @@ void CDPCacheSrvr::OnAddFriend( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_l
 
 	CPlayer* pSender;
 	CPlayer* pFriend;
-	
+
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	
+
 	pSender = g_PlayerMng.GetPlayer( uidSend );
 	pFriend	= g_PlayerMng.GetPlayerBySerial( dpidUser );
 
@@ -1833,7 +1833,7 @@ void CDPCacheSrvr::OnSetFrinedState( CAr & ar, DPID /*dpidCache*/, DPID dpidUser
 	CPlayer* pPlayer;
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
 	pPlayer	= g_PlayerMng.GetPlayerBySerial( dpidUser );
-	
+
 	if( pPlayer )
 	{
 		int state;
@@ -1876,7 +1876,7 @@ void CDPCacheSrvr::OnFriendInterceptState( CAr & ar, DPID /*dpidCache*/, DPID dp
 		{
 			pFriend->bBlock		= TRUE;
 			if( pFriendUser )
-				SendFriendIntercept( pPlayer, pFriendUser );	
+				SendFriendIntercept( pPlayer, pFriendUser );
 			else
 				SendFriendIntercept( pPlayer, uidFriend );
 			g_dpDatabaseClient.QueryUpdateMessenger( pPlayer->uKey, uidFriend, TRUE );
@@ -1896,7 +1896,7 @@ void CDPCacheSrvr::OnRemoveFriend( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, 
 
 	CPlayer* pPlayer, *pFriendUser;
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	
+
 	pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );
 
 	if( pPlayer )
@@ -1958,7 +1958,7 @@ void CDPCacheSrvr::OnSurrender( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_l
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
 	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
 
-	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );	
+	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );
 	if( !pPlayer )
 		return;
 
@@ -1969,7 +1969,7 @@ void CDPCacheSrvr::OnSurrender( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_l
 		SendDefinedText( TID_GAME_GUILDWARNOETC, pPlayer->dpidCache, pPlayer->dpidUser, "" );
 		return;
 	}
-	
+
 	CGuild* pDecl	= g_GuildMng.GetGuild( pWar->m_Decl.idGuild );
 	CGuild* pAcpt	= g_GuildMng.GetGuild( pWar->m_Acpt.idGuild );
 	if( !pDecl || !pAcpt )
@@ -2044,7 +2044,7 @@ void CDPCacheSrvr::OnQueryTruce( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
 	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
 
-	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );	
+	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );
 	if( !pPlayer )
 		return;
 
@@ -2110,11 +2110,11 @@ void CDPCacheSrvr::OnDeclWar( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lon
 	ar.ReadString( szGuild, _countof( szGuild ) );
 
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	
-	CPlayer* pMaster = g_PlayerMng.GetPlayerBySerial( dpidUser );	
+
+	CPlayer* pMaster = g_PlayerMng.GetPlayerBySerial( dpidUser );
 	if( !pMaster )
 		return;
-	
+
 	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
 	CGuild* pDecl	= g_GuildMng.GetGuild( pMaster->m_idGuild );
 	if( !pDecl )
@@ -2185,11 +2185,11 @@ void CDPCacheSrvr::OnAcptWar( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lon
 	ar >> _idMaster >> idDecl;
 
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	
-	CPlayer* pMaster = g_PlayerMng.GetPlayerBySerial( dpidUser );	
+
+	CPlayer* pMaster = g_PlayerMng.GetPlayerBySerial( dpidUser );
 	if( !pMaster )
 		return;
-	
+
 	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
 	CGuild* pAcpt	= g_GuildMng.GetGuild( pMaster->m_idGuild );
 	if( !pAcpt )
@@ -2232,7 +2232,7 @@ void CDPCacheSrvr::OnAcptWar( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lon
 		SendDefinedText( TID_GAME_GUILDWAROTHERWAR, pMaster->dpidCache, pMaster->dpidUser, "" );
 		return;
 	}
-	
+
 	CGuildWar* pWar		= new CGuildWar;
 	pWar->m_Decl.idGuild	= pDecl->m_idGuild;
 	pWar->m_Decl.nSize	= pDecl->GetSize();
@@ -2326,18 +2326,18 @@ void CDPCacheSrvr::OnAddVote( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lon
 	}
 
 	////////////////////////////////////////////////////////////////////
-	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );	
+	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );
 	if( !pPlayer )
 		return;
 
-	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );	
-	
+	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
+
 	CGuild* pGuild = g_GuildMng.GetGuild( pPlayer->m_idGuild );
 	if( pGuild && pGuild->IsMaster( pPlayer->uKey ) )
 	{
 		g_dpDatabaseClient.SendAddVote( pPlayer->m_idGuild, szTitle, szQuestion, szSelections );
 		// Receive and process the DB response. CDPDatabaseClient::OnAddVoteResult()
-	}	
+	}
 }
 
 void CDPCacheSrvr::OnRemoveVote( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_long /*uBufSize*/ )
@@ -2348,22 +2348,22 @@ void CDPCacheSrvr::OnRemoveVote( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_
 	ar >> _idGuild;
 	ar >> _idPlayer;
 	ar >> idVote;
-	
+
 	////////////////////////////////////////////////////////////////////
-	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );	
+	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );
 	if( !pPlayer )
 		return;
 
-	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );	
-	
+	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
+
 	CGuild* pGuild = g_GuildMng.GetGuild( pPlayer->m_idGuild );
 	if( pGuild && pGuild->IsMaster( pPlayer->uKey ) && pGuild->FindVote( idVote ) )
 	{
 		g_dpDatabaseClient.SendRemoveVote( idVote );
 		pGuild->ModifyVote( idVote, REMOVE_VOTE, 0 );
-		
+
 		g_dpCoreSrvr.SendAddRemoveVote( pPlayer->m_idGuild, idVote );		// Notify all world servers.
-	}	
+	}
 }
 
 void CDPCacheSrvr::OnCloseVote( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_long /*uBufSize*/ )
@@ -2376,12 +2376,12 @@ void CDPCacheSrvr::OnCloseVote( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_l
 	ar >> idVote;
 
 	////////////////////////////////////////////////////////////////////
-	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );	
+	CPlayer* pPlayer = g_PlayerMng.GetPlayerBySerial( dpidUser );
 	if( !pPlayer )
 		return;
 
-	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );	
-	
+	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
+
 	CGuild* pGuild = g_GuildMng.GetGuild( pPlayer->m_idGuild );
 	CGuildVote* pVote = pGuild->FindVote( idVote );
 	if( pGuild && pGuild->IsMaster( pPlayer->uKey ) && pVote )
@@ -2393,7 +2393,7 @@ void CDPCacheSrvr::OnCloseVote( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_l
 		pVote->SetComplete();
 
 		g_dpCoreSrvr.SendAddCloseVote( pPlayer->m_idGuild, idVote );		// Notify all world servers.
-	}	
+	}
 }
 
 void CDPCacheSrvr::OnCastVote( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_long /*uBufSize*/ )
@@ -2413,8 +2413,8 @@ void CDPCacheSrvr::OnCastVote( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lo
 	////////////////////////////////////////////////////////////////////
 
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );	
-	
+	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
+
 	CPlayer* pPlayer	= g_PlayerMng.GetPlayerBySerial( dpidUser );
 	if( !pPlayer )
 		return;
@@ -2432,15 +2432,15 @@ void CDPCacheSrvr::OnCastVote( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lo
 			return;
 
 		GUILD_VOTE_SELECT& select = pVote->GetVoteSelect( cbSelection );
-		if( select.szString == '\0' )				// Empty string cannot be voted 		
+		if( select.szString == '\0' )				// Empty string cannot be voted
 			return;
 
 		g_dpDatabaseClient.SendCastVote( idVote, cbSelection );
-		
+
 		pMember->m_idSelectedVote = idVote;
 
 		g_dpCoreSrvr.SendAddCastVote( pPlayer->m_idGuild, idVote, cbSelection );		// Notify all world servers.
-	}	
+	}
 }
 
 void CDPCacheSrvr::SendUpdateGuildRank()

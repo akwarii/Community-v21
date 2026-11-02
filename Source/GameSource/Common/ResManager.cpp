@@ -28,7 +28,7 @@ void CResManager::Free()
 	LPWNDAPPLET LPWNDAPPLET;
 	POSITION pos = m_mapWndApplet.GetStartPosition();
 	while(pos)
-	{ 
+	{
 		m_mapWndApplet.GetNextAssoc( pos, (void*&)dwAppletId, (void*&)LPWNDAPPLET );
 		for( int i = 0; i < LPWNDAPPLET->ptrCtrlArray.GetSize(); i++ )
 			SAFE_DELETE_CONST( (LPWNDCTRL)LPWNDAPPLET->ptrCtrlArray.GetAt( i ) );
@@ -100,16 +100,16 @@ BOOL CResManager::Load( LPCTSTR lpszName )
 		pWndApplet->dwWndStyle = scanner.GetNumber();
 		pWndApplet->d3dFormat = (D3DFORMAT)scanner.GetNumber();
 
-		// Title 
+		// Title
 		pWndApplet->strTitle = GetLangApplet( scanner, pWndApplet, FALSE );
-		// Help key 
+		// Help key
 		pWndApplet->strToolTip = GetLangApplet( scanner, pWndApplet, TRUE );
 
-		
+
 		// HelpKey
 		m_mapWndApplet.SetAt( (void*)pWndApplet->dwWndId, pWndApplet );
 		scanner.GetToken(); // skip {
-		dwWndType = scanner.GetNumber(); 
+		dwWndType = scanner.GetNumber();
 		while( *scanner.token != '}' )
 		{
 			LPWNDCTRL pWndCtrl = new WNDCTRL;
@@ -140,21 +140,21 @@ BOOL CResManager::Load( LPCTSTR lpszName )
 			pWndCtrl->m_bGroup = scanner.GetNumber();
 			pWndCtrl->m_bDisabled = scanner.GetNumber();
 			pWndCtrl->m_bTabStop = scanner.GetNumber();
-			
+
 			pWndCtrl->m_nFontColorR = scanner.GetNumber();
 			pWndCtrl->m_nFontColorG = scanner.GetNumber();
 			pWndCtrl->m_nFontColorB = scanner.GetNumber();
 
-			// Title 
+			// Title
 			pWndCtrl->strTitle = GetLangCtrl( scanner, pWndCtrl, FALSE );
-			// Help key 
+			// Help key
 			pWndCtrl->strToolTip = GetLangCtrl( scanner, pWndCtrl, TRUE );
-			
+
 			pWndApplet->ptrCtrlArray.Add( pWndCtrl );
-			dwWndType = scanner.GetNumber(); 
-		} 
+			dwWndType = scanner.GetNumber();
+		}
 		scanner.GetToken_NoDef();
-	} 
+	}
 
 	return TRUE;
 }

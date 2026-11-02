@@ -1,8 +1,8 @@
 #include "StdAfx.h"
 #include "NpcScript.h"
 
-BOOL APIENTRY DllMain( HANDLE /*hModule*/, 
-                       DWORD  /*ul_reason_for_call*/, 
+BOOL APIENTRY DllMain( HANDLE /*hModule*/,
+                       DWORD  /*ul_reason_for_call*/,
                        LPVOID /*lpReserved*/
 					 )
 {
@@ -16,11 +16,11 @@ BOOL APIENTRY DllMain( HANDLE /*hModule*/,
 			OutputDebugString( "InitDLL(WorldDialog.txt) return FALSE" );
 		#endif
 			return FALSE;
-		} 
+		}
 	}
 */
 
-    return TRUE;
+	return TRUE;
 }
 
 INT APIENTRY RunDialog( LPCTSTR szNpc, LPCTSTR szKey, NPCDIALOG_INFO* pInfo )
@@ -36,7 +36,7 @@ INT APIENTRY RunDialog( LPCTSTR szNpc, LPCTSTR szKey, NPCDIALOG_INFO* pInfo )
 	}
 
 	//CNpcScript obj;
-	
+
 
 	GetNPCScriptInstance().m_pInfo		= pInfo;
 	GetNPCScriptInstance().DoExec( szNpc, szKey );

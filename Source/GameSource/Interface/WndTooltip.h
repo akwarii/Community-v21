@@ -3,7 +3,7 @@
 //Author : gmpbigsun
 //Note : toolip with NeuzWnd
 
-#pragma  once 
+#pragma  once
 
 #ifdef __HYPERLINK_ITEM16
 class CWndTooltip : public CWndNeuz
@@ -12,9 +12,9 @@ public:
 	CWndTooltip( );
 	virtual ~CWndTooltip( );
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate();
 
 	virtual BOOL Process ();
@@ -32,7 +32,7 @@ protected:
 	CEditString m_strToolTip;
 	CRect       m_rectRender;
 	CRect		m_rectIcon;
-	
+
 	CTexture*	m_pIconTexture;
 	CTexture*	m_pUltimateTexture;
 	CTexture*	m_pJewelBgTexture;

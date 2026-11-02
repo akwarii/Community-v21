@@ -16,7 +16,7 @@ class FLItemElem;
 
 class CWndFriendCtrl : public CWndBase
 {
-	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray); 
+	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray);
 	int           m_nCurSelect  ;
 	int           m_nFontHeight ;
 	CWndScrollBar m_wndScrollBar;
@@ -32,7 +32,7 @@ class CWndFriendCtrl : public CWndBase
 
 	CTexture m_texGauEmptyNormal ;
 	CTexture m_texGauFillNormal  ;
-	
+
 	LPDIRECT3DVERTEXBUFFER9 m_pVBGauge;
 
 
@@ -49,7 +49,7 @@ public:
 	int		GetSelect( CPoint point, u_long & idPlayer, Friend** ppFriend );
 	void	GetSelectFriend( int SelectCount, u_long & idPlayer, Friend** ppFriend );
 	u_long GetSelectId( int SelectCount );
-	
+
 	void SetSearch( int nSelectServer, int nSex, LPCTSTR strId );
 
 	CWndFriendCtrl();
@@ -57,7 +57,7 @@ public:
 
 	void GetFriendName();
 	void Create( DWORD m_dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID );
-	void LoadListBoxScript(LPCTSTR lpFileName); 
+	void LoadListBoxScript(LPCTSTR lpFileName);
 // Attributes
 	COLORREF GetBkColor() const;
 	BOOL SetBkColor(COLORREF cr);
@@ -84,7 +84,7 @@ public:
 	virtual BOOL OnEraseBkgnd(C2DRender* p2DRender);
 	virtual	void PaintFrame(C2DRender* p2DRender);
 	virtual void OnMouseMove(UINT nFlags, CPoint point);
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 
 	virtual HRESULT RestoreDeviceObjects();
 	virtual HRESULT InvalidateDeviceObjects();
@@ -107,5 +107,3 @@ protected:
 };
 
 #endif // !defined(AFX_WNDSKILLCTRL_H__0B45596D_70D7_48A4_BCB2_3D0F32F58E57__INCLUDED_)
-
- 

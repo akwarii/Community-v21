@@ -359,7 +359,7 @@ BOOL CTElection::Restore( CQuery* pQuery )
 		SortVote();		// Sort by votes received
 	else	// If in any other state
 		SortDeposit();	// Sort by bid amount
-	
+
 	if( !GetBegin() || GetState() == eExpired )	// If it is the first run or an expired election
 	{
 		PrepareNext();
@@ -682,7 +682,7 @@ void CTElection::OnTimer( void )
 {	// Election tick
 	if( !IsRunable() )		// If the lord process is not running
 		return;
-	
+
 	// If the current election state
 	// differs from the election state based on the current time
 	// advance it to the next stage
@@ -731,7 +731,7 @@ void CLEvent::OnTimer( void )
 	BOOL bExpired	= DecrementAllComponentTick();
 	CDPTrans::GetInstance()->SendLEventTick( this );
 	// Remove time-expired events if any
-	if( bExpired )	
+	if( bExpired )
 		EraseExpiredComponents();
 }
 
@@ -769,9 +769,9 @@ BOOL CLEvent::DoTestInitialize( void )
 
 ////////////////////////////////////////////////////////////////////////////////
 // Serialize all lord-related processing on the trans server (creates the lord thread)
-CLController::CLController( CTLord* pLord ) 
+CLController::CLController( CTLord* pLord )
 :
-m_pLord( pLord ), 
+m_pLord( pLord ),
 CDbController()
 {
 }
@@ -798,14 +798,14 @@ BOOL CLController::Restore( void )
 	CTElection* pElection	= static_cast<CTElection*>( m_pLord->GetElection() );
 	CLEvent* pEvent		= static_cast<CLEvent*>( m_pLord->GetEvent() );
 	CTLordSkill* pSkills	= static_cast<CTLordSkill*>( m_pLord->GetSkills() );
-	
+
 	if( m_pLord->Restore( pQuery ) && pElection->Restore( pQuery )
 		&& pEvent->Restore( pQuery ) && pSkills->Restore( pQuery ) )
 	{
 		SAFE_DELETE( pQuery );
 		return TRUE;
 	}
-	SAFE_DELETE( pQuery );	
+	SAFE_DELETE( pQuery );
 	return FALSE;
 }
 
@@ -869,7 +869,7 @@ BOOL CLController::IncVote( u_long idPlayer, u_long idElector )
 
 BOOL CLController::AddLEComponent( CLEComponent* pComponent )
 {	// Save lord event creation
-	if( GetQueryObject()->Execute( "uspAddLEComponent %d, %d, %d, %3.2f, %3.2f", g_appInfo.dwSys, pComponent->GetIdPlayer(), pComponent->GetTick(), pComponent->GetEFactor(), pComponent->GetIFactor() ) 
+	if( GetQueryObject()->Execute( "uspAddLEComponent %d, %d, %d, %3.2f, %3.2f", g_appInfo.dwSys, pComponent->GetIdPlayer(), pComponent->GetTick(), pComponent->GetEFactor(), pComponent->GetIFactor() )
 		&& GetQueryObject()->Fetch() )
 		return static_cast<BOOL>( GetQueryObject()->GetInt( "bResult" ) );
 	return FALSE;

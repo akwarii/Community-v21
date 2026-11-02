@@ -14,6 +14,6 @@ public:
 private:
 	int		SetTargetTime();		// Up to 2 decimal places
 	int		GetTargetTime() { return m_nTargetTime; }
-	
+
 	int m_nTargetTime;
 };

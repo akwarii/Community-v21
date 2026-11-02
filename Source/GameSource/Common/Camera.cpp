@@ -27,14 +27,14 @@ void CCamera::Transform( LPDIRECT3DDEVICE9 pd3dDevice, CWorld* pWorld )
 		float x = (m_fQuakeSize / 2.0f) - xRandomF( m_fQuakeSize );
 		float y = (m_fQuakeSize / 2.0f) - xRandomF( m_fQuakeSize );
 		float z = (m_fQuakeSize / 2.0f) - xRandomF( m_fQuakeSize );
-		
+
 		vTempPos.x += x;
 		vTempPos.y += y;
 		vTempPos.z += z;
 		--m_nQuakeSec;
 	}
 	D3DXVECTOR3 vUp = D3DXVECTOR3(0, 1.0f, 0 );
-#ifdef __CLIENT	
+#ifdef __CLIENT
 	if( g_WndMng.m_pWndWorld )
 	{
 		if( g_pPlayer && g_Option.m_bRollEffect )
@@ -73,8 +73,8 @@ void CCamera::SetQuake( int nSec, float fSize )
 		m_fQuakeSize = fSize;
 	}
 }
-void CCamera::Reset() 
-{ 
+void CCamera::Reset()
+{
 }
 void CCamera::ControlCamera( DWORD dwStyle )
 {
@@ -93,7 +93,7 @@ void CBackCamera::Lock()
 	{
 		CMover* pMoverTarget = (CMover*)g_WorldMng.Get()->GetObjFocus() ;
 		if( !(pMoverTarget && CMover::GetActiveMover() && CMover::GetActiveMover()->m_pActMover->IsFly()) ) {
-			FLOAT fAngle = CMover::GetActiveMover()->GetAngle(); 
+			FLOAT fAngle = CMover::GetActiveMover()->GetAngle();
 			m_fRotx=-fAngle;
 		}
 	}
@@ -119,7 +119,7 @@ CBackCamera::CBackCamera()
 	m_bOld     = FALSE;
 	m_bStart   = FALSE;
 }
-D3DXVECTOR3 m_vPosVal; 
+D3DXVECTOR3 m_vPosVal;
 void CBackCamera::ControlCamera( DWORD dwStyle )
 {
 	return;
@@ -132,7 +132,7 @@ void CBackCamera::ControlCamera( DWORD dwStyle )
 	case CAMSTY_HIT:
 		m_vPosVal = vTemp;
 		break;
-		
+
 	case CAMSTY_DAMAGE:
 		m_vOffset += vTemp;
 		break;
@@ -147,17 +147,17 @@ int  CBackCamera::GetAnglePie( FLOAT fAngle )
 	{
 		return 4;
 	}
-	
+
 	if( fAngTemp > 90.0f && fAngTemp <= 180.0f )
 	{
 		return 3;
 	}
-	
+
 	if( fAngTemp > 180.0f && fAngTemp <= 270.0f )
 	{
 		return 2;
-	}	
-	
+	}
+
 	if( fAngTemp > 270.0f && fAngTemp <= 360.0f )
 	{
 		return 1;
@@ -188,7 +188,7 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 	FLOAT fAngle = 0, fAngleY = 0;
 
 	D3DXVECTOR3 vPos = pMover->GetPos();
-	
+
 	vPos.y += 0.9f;
 //sun: 13, Housing system
 	if(m_nCamMode == CM_MYROOM)
@@ -198,15 +198,15 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 
 	CMover* pMoverTarget = (CMover*)g_WorldMng.Get()->GetObjFocus() ;
 	D3DXVECTOR3 vTarget,vTemp;
-	if( pMoverTarget && pMover->m_pActMover->IsFly() && (pMover->m_dwFlag & MVRF_TRACKING) ) 
+	if( pMoverTarget && pMover->m_pActMover->IsFly() && (pMover->m_dwFlag & MVRF_TRACKING) )
 	{	// If flying and there is a target
 		// Adjust the camera direction toward the target.
 		vTemp = vPos - pMoverTarget->GetPos();
-		if( vTemp.z > 0 ) 
+		if( vTemp.z > 0 )
 		{
 			fAngle =- (float)( atan( vTemp.x / vTemp.z ) * 180 / 3.1415926f );
 		}
-		else 
+		else
 		{
 			fAngle =- (float)( atan( vTemp.x / vTemp.z ) * 180 / 3.1415926f ) + 180;
 		}
@@ -231,7 +231,7 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 			fAngle = 0;
 
 	}
-	else 
+	else
 	{
 		fAngle = pMover->GetAngle();
 		if( m_bLock )
@@ -243,20 +243,20 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 	m_vLookAt = vPos;
 
 	m_fCurRotx = m_fRotx;
-	
+
 	float fAdjAng = (1.0f - fAngleY / 90.0f) * 45.0f;
 	m_fCurRoty += fAdjAng;
 	m_fCurRoty += pMover->GetAngleX();
-	
+
 	if( pMover->m_pActMover->IsFly() )	// Raise it a little when flying
 		m_fCurRoty += 0.0f;
-	if( m_fCurRoty > 80.0f ) 
+	if( m_fCurRoty > 80.0f )
 		m_fCurRoty = 80.0f;
 
 //sun: 13, Housing system
 	if(m_nCamMode == CM_MYROOM)
 	{
-		if(m_fCurRoty <= 10.0f) 
+		if(m_fCurRoty <= 10.0f)
 		{
 			m_fCurRoty = 10.0f;
 			if(m_fRoty > 0.0f) m_fRoty = 0.0f;
@@ -269,7 +269,7 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 	D3DXMATRIX matTemp;
 	// Adjust the camera position according to the zoom state
 	extern float fDiv;
-	
+
 	if( fDiv == 2.0f )
 		vTemp = D3DXVECTOR3( 0.0f, 0.0f, -0.0f - 2.0f );
 	else
@@ -279,7 +279,7 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 		else
 			vTemp = D3DXVECTOR3( 0.0f, 0.0f, -4.0f - m_fZoom * 2.0f );
 	}
-	
+
 	D3DXVECTOR3 vecOut;
 	D3DXMatrixRotationX( &matTemp, D3DXToRadian( m_fCurRoty / 1.0f ) );
 	D3DXVec3TransformCoord( &vTemp, &vTemp, &matTemp );
@@ -338,7 +338,7 @@ void CBackCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice ,float fFactor )
 			D3DXVECTOR3 vCPos = vPos + m_vOffset;
 			D3DXVECTOR3 vDir  = vCPos  - m_vLookAt;
 			D3DXVec3Normalize(&vDir, &vDir);
-			
+
 			FLOAT fff = m_vOutPos.y;
 			m_vOutPos = m_vLookAt + (vDir * 5.0f);
 			m_vOutPos.y = fff;
@@ -357,7 +357,7 @@ CToolCamera::CToolCamera()
 {
 	m_vPos = D3DXVECTOR3( 0.0f, 110.0f, 0.0f);
 	m_vVelocity = D3DXVECTOR3( 0,0,0);
-	m_fYaw = 0;	
+	m_fYaw = 0;
 	m_fYawVelocity = 0;
 	m_fPitch = 0;
 	m_fPitchVelocity = 0;
@@ -367,16 +367,15 @@ void CToolCamera::Process( LPDIRECT3DDEVICE9 pd3dDevice, float fFactor )
 }
 void CToolCamera::Transform( LPDIRECT3DDEVICE9 pd3dDevice, CWorld* pWorld )
 {
-    D3DXQUATERNION qR;
-    D3DXQuaternionRotationYawPitchRoll( &qR, m_fYaw, m_fPitch, 0.0f );
+	D3DXQUATERNION qR;
+	D3DXQuaternionRotationYawPitchRoll( &qR, m_fYaw, m_fPitch, 0.0f );
 	D3DXMatrixAffineTransformation( &m_matOrientation, 1.0f, NULL, &qR, &m_vPos );
-    D3DXMatrixInverse( &m_matView, NULL, &m_matOrientation );
-    pd3dDevice->SetTransform( D3DTS_VIEW, &m_matView );
+	D3DXMatrixInverse( &m_matView, NULL, &m_matOrientation );
+	pd3dDevice->SetTransform( D3DTS_VIEW, &m_matView );
 	pWorld->UpdateCullInfo( &m_matView, &pWorld->m_matProj );
 	D3DXMatrixInverse( &m_matInvView, NULL, &m_matView );
 	m_matInvView._41 = 0.0f; m_matInvView._42 = 0.0f; m_matInvView._43 = 0.0f;
 	g_matInvView = m_matInvView;
 	g_matView = m_matView;
-	
+
 }
- 

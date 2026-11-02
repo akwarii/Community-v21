@@ -17,9 +17,9 @@ extern	CGuildWarMng	g_GuildWarMng;
 #include "../CommonDefine/Packet/FLPacket_Certify.h"
 extern	CDPAccountClient	g_dpAccountClient;
 
-extern const int MAX_TASKBAR; 
-extern const int MAX_APPLETTASKBAR; 
-extern const int MAX_ITEMTASKBAR;   
+extern const int MAX_TASKBAR;
+extern const int MAX_APPLETTASKBAR;
+extern const int MAX_ITEMTASKBAR;
 extern const char NullStr[2];
 
 extern  CDPCoreSrvr			g_dpCoreSrvr;
@@ -29,8 +29,8 @@ extern	APP_INFO			g_appInfo;
 extern	FLMyTrace			g_MyTrace;
 
 
-void CDbManager::SendJoin( CMover* pMover, LPDB_OVERLAPPED_PLUS lpDBOP, DWORD dwAuthKey, 
-						  DWORD /*dwBillingClass*/, LPCTSTR szPartyName, LPCTSTR szBankPass, 
+void CDbManager::SendJoin( CMover* pMover, LPDB_OVERLAPPED_PLUS lpDBOP, DWORD dwAuthKey,
+						  DWORD /*dwBillingClass*/, LPCTSTR szPartyName, LPCTSTR szBankPass,
 						  DWORD dwPlayTime, DWORD /*dwFlyTime*/, int nMaximumLevel, int nTags, TAG_ENTRY* tags,
 						  LPCTSTR szTimeGuild, const CTime & tmBirthDate )
 {
@@ -49,14 +49,14 @@ void CDbManager::SendJoin( CMover* pMover, LPDB_OVERLAPPED_PLUS lpDBOP, DWORD dw
 	ar << pMover->GetLayer();
 #endif	// __LAYER_1015
 	ar << pMover->m_dwIndex;
-	pMover->Serialize( ar, METHOD_NONE );			
+	pMover->Serialize( ar, METHOD_NONE );
 	pMover->m_UserTaskBar.Serialize( ar );
 	pMover->m_RTMessenger.Serialize( ar );
 	ar.WriteString( szPartyName );
 	ar.WriteString( szBankPass );
 	ar << dwPlayTime;
 	ar << nMaximumLevel;
-	WriteTag(ar, nTags, tags);	// Write note 
+	WriteTag(ar, nTags, tags);	// Write note
 	ar.WriteString( szTimeGuild );
 	ar << pMover->m_dwReturnWorldID;
 	ar << pMover->m_vReturnPos;
@@ -80,18 +80,18 @@ void CDbManager::SendJoin( CMover* pMover, LPDB_OVERLAPPED_PLUS lpDBOP, DWORD dw
 	//////////////////////////////////////////////////////////////////////////
 
 	SEND( ar, CDPTrans::GetInstance(), lpDBOP->dpid );
-	
+
 	FLTRACE_LOG( PROGRAM_NAME, _T( "DATABASESERVER.EXE\t// JOIN_1\t// %d" ), lpDBOP->dpid );
 }
 
 /*
-When restoring a character - problem of the bank disappearing 
+When restoring a character - problem of the bank disappearing
 
 Create character
 Put an item in that character's bank slot
 Delete character
 Restore character
-Log in 
+Log in
 S8
 The bank info of the result set is not read ( because of a cache hit )
 Even if the character is re-read, the bank is not re-read ( because it is in the cache )
@@ -199,20 +199,20 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 	mover.m_vReturnPos.x		= qry->GetFloat( "m_vReturnPos_x" );
 	mover.m_vReturnPos.y		= qry->GetFloat( "m_vReturnPos_y" );
 	mover.m_vReturnPos.z		= qry->GetFloat( "m_vReturnPos_z" );
-	
+
 	DWORD dwPlayTime			= qry->GetInt( "TotalPlayTime" );
 	mover.m_dwMute				= qry->GetInt( "m_dwFlyTime" );
 	DWORD dwFlyTime				= 0;	//
 	int nMaximumLevel			= qry->GetInt( "m_nMaximumLevel" );
 	qry->GetStr( "m_tGuildMember", szTimeGuild, _countof( szTimeGuild ) );
-	
+
 	char cAuth					= qry->GetChar( "m_chLoginAuthority" );
 	if( cAuth == 'F' )
 	{
 		cAuth					= qry->GetChar( "m_chAuthority" );
 	}
 	mover.m_dwAuthorization		= static_cast<DWORD>( cAuth );
-	
+
 	mover.m_dwMode				&= ~( EVENT_OLDBOY_MODE );
 	if( qry->GetInt( "last_connect" ) == 0 )
 	{
@@ -365,7 +365,7 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 	m_AddRemoveLock.Enter();
 	BOOL bCacheHit	= FALSE;
 	BOOL bExists	= FALSE;
-	ACCOUNT_CACHE* pCache	= m_AccountCacheMgr.GetAccount( lpDBOP->AccountInfo.szAccount, &bCacheHit ); 
+	ACCOUNT_CACHE* pCache	= m_AccountCacheMgr.GetAccount( lpDBOP->AccountInfo.szAccount, &bCacheHit );
 	if( bCacheHit  )
 	{
 		if( CanJoin( lpDBOP->AccountInfo.szAccount, pCache ) == FALSE )
@@ -387,7 +387,7 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
  			else
  			{
  				SAFE_DELETE( pCache->pMover[byProgramDataSlot] );
- 
+
  				pCache->pMover[byProgramDataSlot] = new CMover;
  			}
 		}
@@ -396,14 +396,14 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 	{
 		pCache->pMover[byProgramDataSlot] = new CMover;
 	}
-	
+
 	CMover* pMover	= pCache->pMover[byProgramDataSlot];
 
 	if( memcmp( pCache->m_idPlayerBank, mover.m_idPlayerBank, sizeof(u_long) * MAX_CHARACTER_SLOT ) )
 	{
 		bRefresh = TRUE;
 	}
-	if( dwPlayTime == 0 || pMover->m_idPlayer != mover.m_idPlayer )	
+	if( dwPlayTime == 0 || pMover->m_idPlayer != mover.m_idPlayer )
 	{
 		bRefresh = TRUE;
 	}
@@ -481,7 +481,7 @@ void CDbManager::Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPE
 		}
 		m_AddRemoveLock.Leave();
 	}
-	
+
 	PutExpLog( qrylog, &mover, 'I' );
 	CTime tmNullTime;
 	SendJoin( &mover, lpDBOP, dwAuthKey, dwBillingClass, szPartyName, szBankPass, dwPlayTime, dwFlyTime, nMaximumLevel, nTags, tags, szTimeGuild, tmNullTime );
@@ -512,7 +512,7 @@ void	CDbManager::SelectTeleportMapPointList( CQuery* pQuery, DWORD dwPlayerID, L
 
 	pQuery->BindParameterChar( SQL_PARAM_INPUT,		2,		 szServerIndex );
 	pQuery->BindParameterChar( SQL_PARAM_INPUT,		7,		 szPlayerId );
-	
+
 
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{

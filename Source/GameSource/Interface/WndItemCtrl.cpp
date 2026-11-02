@@ -13,7 +13,7 @@
 
 CTextureMng CWndItemCtrl::m_textureMng;
 
-CWndItemCtrl::CWndItemCtrl() 
+CWndItemCtrl::CWndItemCtrl()
 {
 	m_nWndColor    = D3DCOLOR_TEMP( 255,  0x5 << 3,  0x5 << 3,  0x5 << 3 );
 	m_nFontColor   = D3DCOLOR_TEMP( 255, 255, 255, 255 );
@@ -94,9 +94,9 @@ void CWndItemCtrl::UpdateTooltip( void )
 		{
 			nItemRender = MAX_HUMAN_PARTS;
 			dwItemSize = m_pInvenSlotPorc->m_pItemContainer->GetMax();
-// 
-// 
-// 
+//
+//
+//
 		}
 		break;
 	case CS_VER2:
@@ -120,18 +120,18 @@ void CWndItemCtrl::UpdateTooltip( void )
 			dwItemSize = m_pInvenSlotPorc->m_InvenSlot[m_nTabCurSel]->GetMax();
  		}
 		break;
-	}	
+	}
 
 	int nCnt = 0;
 	int x,y = 0;
-	for( DWORD i = nItemRender; i < (int)( dwItemSize ); i++,nCnt++) 
+	for( DWORD i = nItemRender; i < (int)( dwItemSize ); i++,nCnt++)
 	{
 		if( (int)nCnt < 0 )
 			continue;
 
 		x = ( nCnt - pt.y ) % nWidth;
 		y = ( nCnt - pt.y ) / nWidth;
-		
+
 		FLItemElem* pItemElem = GetItem( i );
 		if( pItemElem == NULL )
 			continue;
@@ -150,7 +150,7 @@ void CWndItemCtrl::UpdateTooltip( void )
 			{
 				if( g_WndMng.GetWndBase( APP_REPAIR ) )
 				{
-					g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_REPAIR );		
+					g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_REPAIR );
 				}
 				else
 				{
@@ -166,7 +166,7 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 {
 	if( !m_pInvenSlotPorc->m_pItemContainer )
 		return;
-	
+
 	int nItemRender = 0;
 	DWORD dwItemSize;
 	CRect rect = GetClientRect();
@@ -178,8 +178,8 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 	pt.y += m_wndScrollBar.GetScrollPos() * nWidth;
 	CWndBase* pWndBase = this->GetParentWnd();
 
-	
-	
+
+
 	int nParent;
 	if( pWndBase )
 	{
@@ -214,9 +214,9 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 			{
 				dwItemSize = m_pInvenSlotPorc->m_pItemContainer->GetMax();
 				nItemRender = MAX_HUMAN_PARTS;
-// 
-// 
-// 
+//
+//
+//
 			}
 			break;
 		case CS_VER2:
@@ -235,7 +235,7 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 				case 3:
 					nItemRender = MAX_INVENINDEX_COSTUME;
 					break;
-				}	
+				}
 				dwItemSize = m_pInvenSlotPorc->m_InvenSlot[m_nTabCurSel]->GetMax();
 			}
 			break;
@@ -246,7 +246,7 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 
 		int nCnt = 0;
 		int x,y = 0;
-		for( DWORD i = nItemRender; i < dwItemSize ; i++ ,nCnt++) 
+		for( DWORD i = nItemRender; i < dwItemSize ; i++ ,nCnt++)
 		{
 			if( nCnt  < 0 ) continue;
 			x = ( nCnt  - pt.y ) % nWidth;
@@ -264,12 +264,12 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 				if( m_dwFrame == APP_SHOP_ )		// Shop
 					g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_ );
 				else if( m_dwFrame == APP_SHOP_CART_ )// _JIN_SHOP_CART
-					g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_CART_ );			
+					g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_CART_ );
 				else if( m_dwFrame == APP_INVENTORY || m_dwFrame == APP_BANK )	// My inventory
 				{
 					if( g_WndMng.GetWndBase( APP_REPAIR ) )
 					{
-						g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_REPAIR );		
+						g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_REPAIR );
 					}
 					else
 					{
@@ -284,7 +284,7 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 //sun: 11, Pouch
 	if( nParent == APP_BAG_EX )
 	{
-		for( DWORD i = pt.y; i < m_pInvenSlotPorc->m_pItemContainer->GetMax(); i++ ) 
+		for( DWORD i = pt.y; i < m_pInvenSlotPorc->m_pItemContainer->GetMax(); i++ )
 		{
 			if( i < 0 ) continue;
 			int x = ( i - pt.y ) % nWidth;
@@ -298,15 +298,15 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 				CPoint point2 = point;
 				ClientToScreen( &point2 );
 				ClientToScreen( &rectHittest );
-					
-				g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_INVENTORY );		
+
+				g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_INVENTORY );
 				m_nOnSelect = i;
 			}
 		}
 	}
 	else
 	{
-		for( int i = 0; i < m_nArrayCount; i++ ) 
+		for( int i = 0; i < m_nArrayCount; i++ )
 		{
 			if( i < 0 ) continue;
 			int x = ( i - pt.y ) % nWidth;
@@ -320,11 +320,11 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 				CPoint point2 = point;
 				ClientToScreen( &point2 );
 				ClientToScreen( &rectHittest );
-				
+
 				if( m_dwFrame == APP_SHOP_ )		// Shop
 					g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_ );
 				if( m_dwFrame == APP_SHOP_CART_ )// _JIN_SHOP_CART
-					g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_CART_ );		
+					g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_SHOP_CART_ );
 				else if( m_dwFrame == APP_INVENTORY || m_dwFrame == APP_BANK
 				 || m_dwFrame == APP_GUILD_BANK
 				 || m_dwFrame == APP_COMMON_BANK
@@ -332,11 +332,11 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 				{
 					if( g_WndMng.GetWndBase( APP_REPAIR ) )
 					{
-						g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_REPAIR );		
+						g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_REPAIR );
 					}
 					else
 					{
-						g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_INVENTORY );		
+						g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest, APP_INVENTORY );
 					}
 				}
 
@@ -349,7 +349,7 @@ void CWndItemCtrl::OnMouseWndSurface( CPoint point )
 
 }
 
-void CWndItemCtrl::RanderIcon( C2DRender* p2DRender, FLItemElem* pItemElem, int x, int y, int nParent, int nalpha ) 
+void CWndItemCtrl::RanderIcon( C2DRender* p2DRender, FLItemElem* pItemElem, int x, int y, int nParent, int nalpha )
 {
 	int bRander = 0;
 
@@ -370,7 +370,7 @@ void CWndItemCtrl::RanderIcon( C2DRender* p2DRender, FLItemElem* pItemElem, int 
 			case IK2_CLOTH:
 			case IK2_CLOTHETC:
 			{
-					
+
 				// Weapon: class, stats, price
 				if( pItemProp->dwItemSex != 0xffffffff && pItemProp->dwItemSex != g_pPlayer->GetSex() )
 				{
@@ -406,7 +406,7 @@ void CWndItemCtrl::RanderIcon( C2DRender* p2DRender, FLItemElem* pItemElem, int 
 				break;
 			}
 		}
- 
+
 		// Compare prices of all items
 //sun: 11, Using the shop with chips (guild war related)
 		if( nParent == APP_SHOP_ )
@@ -537,12 +537,12 @@ void CWndItemCtrl::RanderIcon( C2DRender* p2DRender, FLItemElem* pItemElem, int 
 		pTexture->Render( p2DRender, CPoint( x, y ), nalpha );
 	}
 
-	
+
 #endif
 
 }
 
-void CWndItemCtrl::OnDraw(C2DRender* p2DRender) 
+void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 {
 	CMover* pPlayer		= g_pPlayer;
 	if( !pPlayer )
@@ -560,7 +560,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 	DWORD dwCur = GetTickCount();
 	CPoint pt( 3, 3 );
 
-	
+
 	CWndBase* pWndBase = this->GetParentWnd();
 
 	int nParent;
@@ -584,20 +584,20 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 		m_nFontHeight = GetFontHeight( );
 		pt.y -= ( m_nFontHeight + 3 ) * m_wndScrollBar.GetScrollPos();
 
-		for( DWORD i = 0; i < m_pInvenSlotPorc->m_pItemContainer->GetMax(); i++ ) 
+		for( DWORD i = 0; i < m_pInvenSlotPorc->m_pItemContainer->GetMax(); i++ )
 		{
 			DWORD dwColor = 0xffffffff;
 			if( i == m_nCurSelect )
-				dwColor = 0xff00ff00; 
+				dwColor = 0xff00ff00;
 			FLItemElem* pItemElem = m_pInvenSlotPorc->m_pItemContainer->GetAtId( i );
 			if( pItemElem != NULL && pItemElem->IsEmpty() == FALSE )
 			{
-				for( int i2 = 0, x = 0; i2 < m_aColumns.GetSize(); i2++ ) 
+				for( int i2 = 0, x = 0; i2 < m_aColumns.GetSize(); i2++ )
 				{
 					switch( i2 )
 					{
 					case 0:
-						p2DRender->TextOut( x + 2, pt.y, pItemElem->GetName(), dwColor ); 
+						p2DRender->TextOut( x + 2, pt.y, pItemElem->GetName(), dwColor );
 						break;
 					case 1:
 						break;
@@ -626,13 +626,13 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 		int nItemRender = 0;
 		DWORD dwItemSize = 0;
 		DWORD dwItemMaxSize = 0;
-	
-// 
+
+//
 		switch(_GetContentState(CT_NEW_INVENTORY))
 		{
 		case CS_VER1:
 			{
-				m_nTabCurSel = 0;		
+				m_nTabCurSel = 0;
 				nItemRender = MAX_HUMAN_PARTS;
 				dwItemSize = m_pInvenSlotPorc->m_pItemContainer->GetSize();
 				dwItemMaxSize = m_pInvenSlotPorc->m_pItemContainer->GetMax();
@@ -650,11 +650,11 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 		case CS_VER2:
 			{
 				CWndInventory* pWndInventory	= (CWndInventory*)g_WndMng.GetWndBase( APP_INVENTORY );
-				
+
 				if(pWndInventory)
 				{
 					dwItemMaxSize = m_pInvenSlotPorc->m_InvenSlot[m_nTabCurSel]->GetMax();
-					m_nTabCurSel = pWndInventory->GetTabCtrl()->GetCurSel();			
+					m_nTabCurSel = pWndInventory->GetTabCtrl()->GetCurSel();
 					switch( m_nTabCurSel )
 					{
 					case 0:
@@ -715,7 +715,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 						break;
 					}
 				}
-            }
+			}
 			break;
 		default:
 			FLASSERT(0);
@@ -726,23 +726,23 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 		{
 			int nCnt = 0;
 			int x,y;
-			for( DWORD i = nItemRender;i < dwItemMaxSize ; i++ ,nCnt++) 
+			for( DWORD i = nItemRender;i < dwItemMaxSize ; i++ ,nCnt++)
 			{
-				if( nCnt  < 0 ) 
+				if( nCnt  < 0 )
 					continue;
 
 				x = ( nCnt  - pt.y ) % nWidth;
 				y = ( nCnt  - pt.y ) / nWidth;
-				
+
 				FLItemElem* pItemElem = GetItem( i );
-				
+
 				if( pItemElem == NULL ) continue;
 
 				if( pItemElem->GetTexture() )
 				{
 					//sun: 8th Angel summon Neuz, World, Trans
-					if( ( pItemElem->m_nItemNum == pItemElem->GetExtra() || !m_useDieFlag ) 
-						&& ( IsUsingItem(pItemElem) || pItemElem->m_bRepair 
+					if( ( pItemElem->m_nItemNum == pItemElem->GetExtra() || !m_useDieFlag )
+						&& ( IsUsingItem(pItemElem) || pItemElem->m_bRepair
 						|| ( nParent == APP_INVENTORY && g_pPlayer->GetPetId() == pItemElem->m_dwObjId )	//sun: 9, 9th-10th pets
 						|| pItemElem->IsFlag( FLItemElem::is_using ) != FALSE ) )
 					{
@@ -774,7 +774,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 //sun: 9th Succession system related Clienet
 						if(pItemElem->m_dwItemId == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) && pItemElem->m_dwKeepTime <= 0) //Is the feed pouch item in an unused state?
 							RanderIcon( p2DRender, pItemElem, x * SLOTSIZE, y * SLOTSIZE_SY, nParent, 100 );
-						else						
+						else
 							RanderIcon( p2DRender, pItemElem, x * SLOTSIZE, y * SLOTSIZE_SY, nParent );
 					}
 
@@ -782,7 +782,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 					{
 						int m_nItemNum	= pItemElem->m_nItemNum;
 						if( pItemElem->GetExtra() > 0 )
-							m_nItemNum	-= pItemElem->GetExtra();			
+							m_nItemNum	-= pItemElem->GetExtra();
 						TCHAR szTemp[ 32 ];
 						FLSPrintf( szTemp, _countof( szTemp ), "%d", m_nItemNum );
 
@@ -833,7 +833,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 			pt_bag.y = 0;
 			pt_bag.y += m_wndScrollBar.GetScrollPos() * nWidth;
 
-			for( DWORD i = pt_bag.y;i < m_pInvenSlotPorc->m_pItemContainer->GetMax() ; i++ ) 
+			for( DWORD i = pt_bag.y;i < m_pInvenSlotPorc->m_pItemContainer->GetMax() ; i++ )
 			{
 				if( i  < 0 ) continue;
 				int x = ( i  - pt_bag.y ) % nWidth;
@@ -845,8 +845,8 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 				if( pItemElem->GetTexture() )
 				{
 					//sun: 8th Angel summon Neuz, World, Trans
-					if( ( pItemElem->m_nItemNum == pItemElem->GetExtra() || !m_useDieFlag ) 
-						&& ( IsUsingItem(pItemElem) || pItemElem->m_bRepair 
+					if( ( pItemElem->m_nItemNum == pItemElem->GetExtra() || !m_useDieFlag )
+						&& ( IsUsingItem(pItemElem) || pItemElem->m_bRepair
 						|| ( nParent == APP_INVENTORY && g_pPlayer->GetPetId() == pItemElem->m_dwObjId )	//sun: 9, 9th-10th pets
 						|| ( g_xSpecManager->IsChargeZoneTicket( pItemElem->m_dwItemId ) != false && pItemElem->IsFlag( FLItemElem::is_using ) != FALSE ) ))
 						RanderIcon( p2DRender, pItemElem, x * SLOTSIZE, y * SLOTSIZE_SY, nParent, 60 );
@@ -873,7 +873,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 						//sun: 9th Succession system related Clienet
 						if(pItemElem->m_dwItemId == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) && pItemElem->m_dwKeepTime <= 0) //Is the feed pouch item in an unused state?
 							RanderIcon( p2DRender, pItemElem, x * SLOTSIZE, y * SLOTSIZE_SY, nParent, 100 );
-						else						
+						else
 							RanderIcon( p2DRender, pItemElem, x * SLOTSIZE, y * SLOTSIZE_SY, nParent );
 					}
 
@@ -881,7 +881,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 					{
 						int m_nItemNum	= pItemElem->m_nItemNum;
 						if( pItemElem->GetExtra() > 0 )
-							m_nItemNum	-= pItemElem->GetExtra();			
+							m_nItemNum	-= pItemElem->GetExtra();
 						TCHAR szTemp[ 32 ];
 						FLSPrintf( szTemp, _countof( szTemp ), "%d", m_nItemNum );
 						CSize size = m_p2DRender->m_pFont->GetTextExtent( szTemp );
@@ -927,14 +927,14 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 			if( nParent == APP_SHOP_ )
 			{
 				CWndShop* pWndBase = (CWndShop*)g_WndMng.GetWndBase( APP_SHOP_ );
-				for( DWORD i = 0; i < m_pInvenSlotPorc->m_pItemContainer->GetMax(); i++ ) 
+				for( DWORD i = 0; i < m_pInvenSlotPorc->m_pItemContainer->GetMax(); i++ )
 				{
 					FLItemElem* pItemElem = GetItem( i );
-					if( pItemElem == NULL ) 
+					if( pItemElem == NULL )
 						continue;
 
 					PT_ITEM_SPEC pItemProp		= pItemElem->GetProp();
-					if( pItemProp == NULL ) 
+					if( pItemProp == NULL )
 						continue;
 
 					if( pWndBase )
@@ -987,15 +987,15 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 			else if(nParent == APP_SHOP_CART_) // _JIN_SHOP_CART
 			{
 				CFLWndShop_Cart* pWndBase = (CFLWndShop_Cart*)g_WndMng.GetWndBase( APP_SHOP_CART_ );
-				for( DWORD i = 0; i < m_pInvenSlotPorc->m_pItemContainer->GetMax(); i++ ) 
+				for( DWORD i = 0; i < m_pInvenSlotPorc->m_pItemContainer->GetMax(); i++ )
 				{
 					int n = m_pInvenSlotPorc->m_pItemContainer->GetSize();
 					FLItemElem* pItemElem = GetItem( i );
-					if( pItemElem == NULL ) 
+					if( pItemElem == NULL )
 						continue;
 
 					PT_ITEM_SPEC pItemProp		= pItemElem->GetProp();
-					if( pItemProp == NULL ) 
+					if( pItemProp == NULL )
 						continue;
 
 					if( pWndBase )
@@ -1050,25 +1050,25 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 			}
 			else
 			{
-				for( DWORD i = 0; i < m_pInvenSlotPorc->m_pItemContainer->GetMax(); i++ ) 
+				for( DWORD i = 0; i < m_pInvenSlotPorc->m_pItemContainer->GetMax(); i++ )
 				{
-					FLItemElem* pItemElem = GetItem( i );	
-					if( pItemElem == NULL ) 
+					FLItemElem* pItemElem = GetItem( i );
+					if( pItemElem == NULL )
 						continue;
-					
-					PT_ITEM_SPEC pItemProp		= pItemElem->GetProp();					
-					if( pItemProp == NULL ) 
+
+					PT_ITEM_SPEC pItemProp		= pItemElem->GetProp();
+					if( pItemProp == NULL )
 						continue;
-					
+
 					m_pArrayItemElem[m_nArrayCount++] = pItemElem;
 				}
-			}	
+			}
 			CPoint pt_cart;
 			int nWidth = rect.Width() / 32;
 			int nHeight = rect.Height() / 32;
 			int nPage_Cart = nHeight;
 			int nRange_Cart = 0;
-			
+
 			//gmpbigsun( 20110819 ) : The personal storage (bank) must be shown up to the maximum capacity even when empty.( #16112 )
 			//Previously MAX_SHOP_BASESLOT was used as the reference, but in some cases the max amount must be shown regardless of the current quantity,
 			//which was not handled.( looking at the code above, it is neither the inventory nor BAK_EX )
@@ -1081,33 +1081,33 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 				nRange_Cart = nMaxBaseSlot / nWidth; //calculate with the fixed value. Otherwise the page length grows
 				if( nMaxBaseSlot % nWidth )
 					nRange_Cart++;
-			}	
+			}
 			else
-			{ 
+			{
 				nRange_Cart = m_nArrayCount / nWidth;
 				if( m_nArrayCount % nWidth )
 					nRange_Cart++;
-			}			 
-		
+			}
+
 			m_wndScrollBar.SetScrollRange( 0, nRange_Cart );
 			m_wndScrollBar.SetScrollPage( nPage_Cart );
 			pt_cart.y = 0;
 			pt_cart.y += m_wndScrollBar.GetScrollPos() * nWidth;
 
-			for( int i = 0; i < m_nArrayCount; i++ ) 
+			for( int i = 0; i < m_nArrayCount; i++ )
 			{
 				// Scrollbar related
 				int x = ( i - pt_cart.y ) % nWidth;
 				int y = ( i - pt_cart.y ) / nWidth;
 				FLItemElem* pItemElem = m_pArrayItemElem[i];
-				if( pItemElem == NULL ) 
+				if( pItemElem == NULL )
 					continue;
 
 				if( pItemElem->m_pTexture )
 				{
 					if( IsUsingItem( pItemElem ) || pItemElem->m_bRepair )
 						RanderIcon( p2DRender, pItemElem, x * SLOTSIZE, y * SLOTSIZE_SY, nParent, 60 );
-					else 
+					else
 						if( m_nOnSelect == i )
 						{
 							pItemElem->GetTexture()->m_size.cx += 4;
@@ -1123,8 +1123,8 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 					{
 						int m_nItemNum	= pItemElem->m_nItemNum;
 						if( pItemElem->GetExtra() > 0 )
-							m_nItemNum	-= pItemElem->GetExtra();			
-						if( m_bVisibleCount )  
+							m_nItemNum	-= pItemElem->GetExtra();
+						if( m_bVisibleCount )
 						{
 							TCHAR szTemp[ 32 ];
 							FLSPrintf( szTemp, _countof( szTemp ), "%d", m_nItemNum );
@@ -1147,7 +1147,7 @@ void CWndItemCtrl::OnDraw(C2DRender* p2DRender)
 void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 {
 	FLERROR_ASSERT_LOG_RETURN_VOID( g_pPlayer, _T("[Window Item Control] Player pointer is invalid") );
-	
+
 	if(_GetContentState(CT_NEW_INVENTORY) == CS_VER2)
 	{
 		if( !m_pInvenSlotPorc->m_InvenSlot[m_nTabCurSel] )
@@ -1171,7 +1171,7 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 
 	CWndBase*	pWndBase( this->GetParentWnd() );
 	int			nParent( NULL );
-	
+
 	if( pWndBase )
 	{
 		CWndBase* pWndBaseTemp = pWndBase->GetParentWnd();
@@ -1190,10 +1190,10 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 //sun: 11, Pouch
 	if( nParent == APP_INVENTORY || nParent == APP_BAG_EX)
 	{
-		if(!(nParent == APP_BAG_EX)) 
+		if(!(nParent == APP_BAG_EX))
 			if( pWndInventory->m_dwEnchantWaitTime != 0xffffffff || GetWndBase(APP_SMELT_SAFETY_CONFIRM) != NULL )
 			{
-				g_WndMng.PutString( prj.GetText(TID_MMI_NOTUPGRADE), NULL, prj.GetTextColor(TID_MMI_NOTUPGRADE) );			
+				g_WndMng.PutString( prj.GetText(TID_MMI_NOTUPGRADE), NULL, prj.GetTextColor(TID_MMI_NOTUPGRADE) );
 				m_pFocusItem = NULL;
 				return;
 			}
@@ -1218,7 +1218,7 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 	{
 		pItemElem = m_pArrayItemElem[nItem];
 	}
-	
+
 	if( pItemElem )
 	{
 		if( pItemElem->m_bControlForbidden == TRUE )
@@ -1251,7 +1251,7 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 			/// As below, handle item links so that $a, $na do not filter them.
 			DWORD dwItemNameTextColor = g_WndMng.GetItemTitleTextColor( pItemElem );
 			strFullItemName.Format( _T( "$a$i%x%0.8d%0.4d<%s>$ni$na" ), dwItemNameTextColor, g_pPlayer->m_idPlayer, pItemElem->m_dwObjId, strItemName.GetString() );
-			
+
 			//Attempting an item link
 			//gmpbigsun(100719)_WKG BEGIN: The sender of a chat string posts the text to the chat window immediately on the client side when Enter is pressed
 			// Since the sender keeps only the original string ( parse as if chat was received ), AddString it as is.
@@ -1276,7 +1276,7 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 #endif // __HYPERLINK_ITEM16
 
 		//sun: 8th Angel summon Neuz, World, Trans
-		if( (pItemElem->m_nItemNum != pItemElem->GetExtra() && m_useDieFlag) || 
+		if( (pItemElem->m_nItemNum != pItemElem->GetExtra() && m_useDieFlag) ||
 			( IsUsingItem( pItemElem ) == FALSE && pItemElem->m_bRepair == FALSE) )
 		{
 			{
@@ -1316,7 +1316,7 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 				if( m_pInvenSlotPorc->m_pItemContainer->GetSize() % nWidth )
 					nRange++;
 			}
-			
+
 			m_wndScrollBar.SetScrollRange( 0, nRange );
 			m_wndScrollBar.SetScrollPage( nPage );
 
@@ -1328,8 +1328,8 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 
 			if(pWndInventory->m_bIsUpgradeMode && pWndInventory->m_pUpgradeMaterialItem != NULL && m_pFocusItem != NULL)
 			{
-				if(!g_pPlayer->HasBuff(BUFF_ITEM, ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT )) && 
-					( pWndInventory->m_pUpgradeMaterialItem->m_dwItemId == ITEM_INDEX( 2035, II_GEN_MAT_ORICHALCUM01 ) || pWndInventory->m_pUpgradeMaterialItem->m_dwItemId == ITEM_INDEX( 2082, II_GEN_MAT_ORICHALCUM01_1 ) ) && 
+				if(!g_pPlayer->HasBuff(BUFF_ITEM, ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT )) &&
+					( pWndInventory->m_pUpgradeMaterialItem->m_dwItemId == ITEM_INDEX( 2035, II_GEN_MAT_ORICHALCUM01 ) || pWndInventory->m_pUpgradeMaterialItem->m_dwItemId == ITEM_INDEX( 2082, II_GEN_MAT_ORICHALCUM01_1 ) ) &&
 					m_pFocusItem->GetAbilityOption() >= 3 && FLItemElem::IsDiceRefineryAble(m_pFocusItem->GetProp()))
 				{
 					if(g_WndMng.m_pWndSmeltSafetyConfirm)
@@ -1361,7 +1361,7 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 						g_WndMng.m_pWndSmeltSafetyConfirm->Initialize(NULL);
 					}
 				}
-				else if(!g_pPlayer->HasBuff(BUFF_ITEM, ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 )) && !g_pPlayer->HasBuff(BUFF_ITEM, ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 )) && m_pFocusItem->GetAbilityOption() >= 3 && 
+				else if(!g_pPlayer->HasBuff(BUFF_ITEM, ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 )) && !g_pPlayer->HasBuff(BUFF_ITEM, ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 )) && m_pFocusItem->GetAbilityOption() >= 3 &&
 						(pWndInventory->m_pUpgradeMaterialItem->m_dwItemId == ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) || pWndInventory->m_pUpgradeMaterialItem->m_dwItemId == ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 )) &&
 						m_pFocusItem->GetProp()->dwItemKind2 == IK2_JEWELRY)
 				{
@@ -1378,9 +1378,9 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 						g_WndMng.m_pWndSmeltSafetyConfirm->Initialize(NULL);
 					}
 				}
-				else if( g_pPlayer->HasBuff( BUFF_ITEM, ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) ) == FALSE && 
-						 m_pFocusItem->GetResistAbilityOption() >= 3 && 
-						 FLItemElem::IsElementalCard( pWndInventory->m_pUpgradeMaterialItem->m_dwItemId ) == TRUE && 
+				else if( g_pPlayer->HasBuff( BUFF_ITEM, ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) ) == FALSE &&
+						 m_pFocusItem->GetResistAbilityOption() >= 3 &&
+						 FLItemElem::IsElementalCard( pWndInventory->m_pUpgradeMaterialItem->m_dwItemId ) == TRUE &&
 						 FLItemElem::IsEleRefineryAble( m_pFocusItem->GetProp() ) == TRUE )
 				{
 					if( g_WndMng.m_pWndSmeltSafetyConfirm )
@@ -1396,9 +1396,9 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 					}
 				}
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-				else if( g_pPlayer->HasBuff( BUFF_ITEM, ITEM_INDEX( 25336, II_SYS_SYS_SCR_COSTUMEPROT ) ) == FALSE && 
-						 m_pFocusItem->GetAbilityOption() >= 3 && 
-						 pWndInventory->m_pUpgradeMaterialItem->m_dwItemId == ITEM_INDEX( 25334, II_GEN_MAT_LIGHTNINGSTONE ) && 
+				else if( g_pPlayer->HasBuff( BUFF_ITEM, ITEM_INDEX( 25336, II_SYS_SYS_SCR_COSTUMEPROT ) ) == FALSE &&
+						 m_pFocusItem->GetAbilityOption() >= 3 &&
+						 pWndInventory->m_pUpgradeMaterialItem->m_dwItemId == ITEM_INDEX( 25334, II_GEN_MAT_LIGHTNINGSTONE ) &&
 						 m_pFocusItem->GetProp()->IsCostumeEnhanceParts() )
 				{
 					if( g_WndMng.m_pWndSmeltSafetyConfirm )
@@ -1430,7 +1430,7 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 
 //---------------------------------------------------------------------------------------------
 // Left mouse button pressed event handling : unseal
-// param	: nParent, pWndInventory 
+// param	: nParent, pWndInventory
 // return	: bool
 //---------------------------------------------------------------------------------------------
 bool CWndItemCtrl::OnLButtonDownEventProcess_UnSeal( int nParent )
@@ -1447,7 +1447,7 @@ bool CWndItemCtrl::OnLButtonDownEventProcess_UnSeal( int nParent )
 
 	PT_ITEM_SPEC pItemSpec = m_pFocusItem->GetProp();
 	FLERROR_ASSERT_LOG_RETURN( pItemSpec, false, _T("[Window Item Control] Cannot get item spec.") );
-	
+
 	if( pItemSpec->dwItemKind2 == IK2_ELLDINPOTION &&
 		pItemSpec->dwItemKind3 == IK3_SAVEPOTION )
 	{
@@ -1516,13 +1516,13 @@ void CWndItemCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 		if( !m_pInvenSlotPorc->m_pItemContainer )
 			return;
 	}
-	
+
 	m_bDrag = FALSE;
 	int nItem = HitTest( point );
 	if( nItem == -1 ) return;
 
 	CWndBase* pWndBase = this->GetParentWnd();
-	
+
 	int nParent;
 	if( pWndBase )
 	{
@@ -1545,7 +1545,7 @@ void CWndItemCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 		pItemElem = GetItem( nItem );
 	else
 		pItemElem = m_pArrayItemElem[nItem];
-	
+
 	if( pItemElem )
 	{
 		if( (GetAsyncKeyState( VK_LCONTROL ) & 0x8000 ) )
@@ -1586,14 +1586,14 @@ void CWndItemCtrl::OnMouseMove(UINT nFlags, CPoint point)
 		if( !m_pInvenSlotPorc->m_pItemContainer )
 			return;
 	}
-	
+
 	if( m_bDrag == FALSE )
 		return;
 	m_bDrag = FALSE;
 	CPoint pt( 3, 3 );
 	CRect rect;
 	CWndBase* pWndBase = this->GetParentWnd();
-	
+
 	int nParent;
 	if( pWndBase )
 	{
@@ -1615,7 +1615,7 @@ void CWndItemCtrl::OnMouseMove(UINT nFlags, CPoint point)
 		pItemElem = GetItem( m_nCurSelect ); //
 	else
 		pItemElem = m_pArrayItemElem[m_nCurSelect];
-	
+
 //sun: 8th Angel summon Neuz, World, Trans
 //sun: 9th Succession system related Clienet
 	CWndInventory* pWndInventory = (CWndInventory*)GetWndBase( APP_INVENTORY );
@@ -1631,7 +1631,7 @@ void CWndItemCtrl::OnMouseMove(UINT nFlags, CPoint point)
 			m_GlobalShortcut.m_dwId       = pItemElem->m_dwObjId;//(DWORD)pItemElem;
 			m_GlobalShortcut.m_pTexture   = pItemElem->GetTexture();
 			m_GlobalShortcut.m_dwData     = (DWORD) pItemElem;
-			
+
 			if(pItemElem->GetProp() == NULL)
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "GetProp is NULL ItemType : %d, ItemId : %d" ), 0, pItemElem->m_dwItemId );
@@ -1650,7 +1650,7 @@ void CWndItemCtrl::OnMouseMove(UINT nFlags, CPoint point)
 		m_GlobalShortcut.m_dwId       = pItemElem->m_dwObjId;//(DWORD)pItemElem;
 		m_GlobalShortcut.m_pTexture   = pItemElem->GetTexture();
 		m_GlobalShortcut.m_dwData     = (DWORD) pItemElem;
-		
+
 		if(pItemElem->GetProp() == NULL)
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "GetProp is NULL\nItemType : %d, ItemId : %d" ), 0, pItemElem->m_dwItemId );
@@ -1682,7 +1682,7 @@ int CWndItemCtrl::HitTest( CPoint point )
 		if( !m_pInvenSlotPorc->m_pItemContainer )
 			return -1;
 	}
-	
+
 	int nDstId = -1;
 	CPoint pt( 3, 3 );
 	CRect rect;
@@ -1706,7 +1706,7 @@ int CWndItemCtrl::HitTest( CPoint point )
 			dwItemSize = m_pInvenSlotPorc->m_pItemContainer->GetSize();
 		}
 		pt.y -= (m_nFontHeight + 3) * m_wndScrollBar.GetScrollPos();
-		for( int i = 0; i < (int)( dwItemSize ); i++ ) 
+		for( int i = 0; i < (int)( dwItemSize ); i++ )
 		{
 			DWORD dwObjId = NULL_ID;
 			FLItemElem* pItemElem = NULL;
@@ -1729,7 +1729,7 @@ int CWndItemCtrl::HitTest( CPoint point )
 				pItemElem = m_pInvenSlotPorc->m_pItemContainer->GetAtId(i);
 			}
 
-			
+
 			rect.SetRect( pt.x, pt.y, pt.x + m_rectWindow.Width() - m_wndScrollBar.GetClientRect().Width(), pt.y + m_nFontHeight );
 			if( rect.PtInRect( point ) )
 			{
@@ -1753,7 +1753,7 @@ int CWndItemCtrl::HitTest( CPoint point )
 		pt.y += m_wndScrollBar.GetScrollPos() * nWidth;
 
 		CWndBase* pWndBase = this->GetParentWnd();
-		
+
 		int nParent;
 		if( pWndBase )
 		{
@@ -1767,7 +1767,7 @@ int CWndItemCtrl::HitTest( CPoint point )
 		{
 			return nDstId;
 		}
-		
+
 	//sun: 11, Pouch
 		if( nParent == APP_INVENTORY)
 		{
@@ -1802,11 +1802,11 @@ int CWndItemCtrl::HitTest( CPoint point )
 			}
 			int nCnt = 0;
 			int x,y = 0;
-			for( DWORD i = nItemRender; i < (int)( dwItemSize ); i++ ,nCnt++) 
+			for( DWORD i = nItemRender; i < (int)( dwItemSize ); i++ ,nCnt++)
 			{
 				x = ( nCnt  - pt.y ) % nWidth;
 				y = ( nCnt  - pt.y ) / nWidth;
-			
+
 				rect.SetRect( x * SLOTSIZE, y * SLOTSIZE_SY, x * SLOTSIZE + SLOTSIZE, y * SLOTSIZE_SY + SLOTSIZE );
 				if( rect.PtInRect( point ) )
 				{
@@ -1817,7 +1817,7 @@ int CWndItemCtrl::HitTest( CPoint point )
 		}
 		else if( nParent == APP_BAG_EX )
 		{
-			for( int i = pt.y; i < (int)( m_pInvenSlotPorc->m_pItemContainer->GetMax() ); i++ ) 
+			for( int i = pt.y; i < (int)( m_pInvenSlotPorc->m_pItemContainer->GetMax() ); i++ )
 			{
 				int x = ( i - pt.y ) % nWidth;
 				int y = ( i - pt.y ) / nWidth;
@@ -1831,7 +1831,7 @@ int CWndItemCtrl::HitTest( CPoint point )
 		}
 		else
 		{
-			for( int i = pt.y; i < m_nArrayCount; i++ ) 
+			for( int i = pt.y; i < m_nArrayCount; i++ )
 			{
 				int x = ( i - pt.y ) % nWidth;
 				int y = ( i - pt.y ) / nWidth;
@@ -1904,7 +1904,7 @@ BOOL CWndItemCtrl::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		else
 		{
 			CWndBase* pParent = (CWndBase*)GetParentWnd();
-			pParent->OnChildNotify( WIN_ITEMDROP, m_nIdWnd, (LRESULT*)pShortcut ); 
+			pParent->OnChildNotify( WIN_ITEMDROP, m_nIdWnd, (LRESULT*)pShortcut );
 		}
 		return TRUE;
 	}
@@ -1924,7 +1924,7 @@ void CWndItemCtrl::OnDropIcon( DWORD dwShorCutType, DWORD dwShortCutIndex, CPoin
 
 			pt.y = 0;
 			pt.y += m_wndScrollBar.GetScrollPos() * nWidth;
-			for( int i = pt.y; i < m_pItemContainer->m_dwIndexNum; i++ ) 
+			for( int i = pt.y; i < m_pItemContainer->m_dwIndexNum; i++ )
 			{
 				int x = ( i - pt.y ) % nWidth;
 				int y = ( i - pt.y ) / nWidth;
@@ -1945,8 +1945,8 @@ void CWndItemCtrl::OnDropIcon( DWORD dwShorCutType, DWORD dwShortCutIndex, CPoin
 
 
 
-		_pItemContainer->Swap( CWndBase::m_GlobalShortcut.m_dwData, 
-		
+		_pItemContainer->Swap( CWndBase::m_GlobalShortcut.m_dwData,
+
 		FLItemElem* pItemOld = &m_apItem[ CWndBase::m_GlobalShortcut.m_dwData ];
 		for( int i = 0; m_pItemContainer->m_dwIndexNum; i++ )
 		{
@@ -1957,7 +1957,7 @@ void CWndItemCtrl::OnDropIcon( DWORD dwShorCutType, DWORD dwShortCutIndex, CPoin
 				pItemOld->m_dwItemId = 0;
 			}
 		}
-		
+
 	}
 }*/
 BOOL CWndItemCtrl::IsSelectedItem( int iItem )
@@ -2022,7 +2022,7 @@ void CWndItemCtrl::OnRButtonUp( UINT nFlags, CPoint point )
 	{
 		pItemElem = m_pArrayItemElem[nItem];
 	}
-	else 
+	else
 	{
 		pItemElem = GetItem(nItem);
 	}
@@ -2049,7 +2049,7 @@ void CWndItemCtrl::OnRButtonUp( UINT nFlags, CPoint point )
 		}
 
 		CWndBase* pParent = (CWndBase*)GetParentWnd();
-		pParent->OnChildNotify( WIN_RCLK,m_nIdWnd,(LRESULT*)pItemElem); 
+		pParent->OnChildNotify( WIN_RCLK,m_nIdWnd,(LRESULT*)pItemElem);
 	}
 
 	////Brokered trade
@@ -2071,7 +2071,7 @@ void CWndItemCtrl::OnRButtonDown( UINT nFlags, CPoint point )
 		if(g_WndMng.m_pWndSmeltSafetyConfirm != NULL)
 			SAFE_DELETE(g_WndMng.m_pWndSmeltSafetyConfirm)
 	}
-	
+
 	if(_GetContentState(CT_NEW_INVENTORY) == CS_VER2)
 	{
 		if( !m_pInvenSlotPorc->m_InvenSlot[m_nTabCurSel] )
@@ -2099,7 +2099,7 @@ void CWndItemCtrl::OnRButtonDown( UINT nFlags, CPoint point )
 	case CS_VER1:
 		{
 			nItemRender = MAX_HUMAN_PARTS;
-			dwItemSize = m_pInvenSlotPorc->m_pItemContainer->GetMax(); 
+			dwItemSize = m_pInvenSlotPorc->m_pItemContainer->GetMax();
 		}
 		break;
 	case CS_VER2:
@@ -2119,7 +2119,7 @@ void CWndItemCtrl::OnRButtonDown( UINT nFlags, CPoint point )
 					if(_GetContentState(CT_COSTUME_MIX) == CS_VER1)
 					{
 						int nItem = HitTest( point );
-						if(nItem == -1 ) return;			
+						if(nItem == -1 ) return;
 						FLItemElem* pItem = GetItem(nItem);
 						if(pItem == NULL) return;
 						if(g_WndMng.m_pCostume_NPC == NULL) return;
@@ -2134,7 +2134,7 @@ void CWndItemCtrl::OnRButtonDown( UINT nFlags, CPoint point )
 				nItemRender = MAX_INVENINDEX_COSTUME;
 				break;
 			}
-			dwItemSize = m_pInvenSlotPorc->m_InvenSlot[m_nTabCurSel]->GetMax(); 
+			dwItemSize = m_pInvenSlotPorc->m_InvenSlot[m_nTabCurSel]->GetMax();
 		}
 		break;
 	}
@@ -2151,7 +2151,7 @@ void CWndItemCtrl::OnRButtonDown( UINT nFlags, CPoint point )
 		if( pItemElem == NULL ) continue;
 
 		PT_ITEM_SPEC pItemProp = pItemElem->GetProp();
-	
+
 		CRect rectHittest = CRect( x * SLOTSIZE, y * SLOTSIZE_SY, x * SLOTSIZE + SLOTSIZE - 2, y * SLOTSIZE_SY + SLOTSIZE - 2 );
 
 		if( rectHittest.PtInRect( point ) )
@@ -2163,7 +2163,7 @@ void CWndItemCtrl::OnRButtonDown( UINT nFlags, CPoint point )
 			ClientToScreen( &point2 );
 			ClientToScreen( &rectHittest );
 
-			if( pItemProp->dwItemKind2 == IK2_TEXT ) 
+			if( pItemProp->dwItemKind2 == IK2_TEXT )
 			{
 				CString strText = pItemProp->szTextFileName;
 				strText.MakeLower();
@@ -2206,10 +2206,10 @@ void CWndItemCtrl::OnRButtonDown( UINT nFlags, CPoint point )
 BOOL CWndItemCtrl::OnSetCursor ( CWndBase* pWndBase, UINT nHitTest, UINT message )
 {
 	// If the inventory is open and in enchant mode, change the cursor shape
-	CWndInventory* pWndInventory	= (CWndInventory*)GetWndBase( APP_INVENTORY );	
+	CWndInventory* pWndInventory	= (CWndInventory*)GetWndBase( APP_INVENTORY );
 	if( pWndInventory )
 		pWndInventory->ChangeMouseCursor();
-	
+
 	return TRUE;
 }
 
@@ -2259,7 +2259,7 @@ void CWndItemCtrl::OnLButtonDblClk( UINT nFlags, CPoint point )
 	{
 		pItemElem = m_pArrayItemElem[nItem];
 	}
-	else 
+	else
 	{
 		pItemElem = GetItem(nItem);
 	}
@@ -2286,7 +2286,7 @@ void CWndItemCtrl::OnLButtonDblClk( UINT nFlags, CPoint point )
 		}
 
 		CWndBase* pParent = (CWndBase*)GetParentWnd();
-		pParent->OnChildNotify( WIN_DBLCLK,m_nIdWnd,(LRESULT*)pItemElem); 
+		pParent->OnChildNotify( WIN_DBLCLK,m_nIdWnd,(LRESULT*)pItemElem);
 	}
 }
 void CWndItemCtrl::OnRButtonDblClk( UINT nFlags, CPoint point)
@@ -2312,7 +2312,7 @@ void CWndItemCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
 	{
 	case CS_VER1:
 		{
-			if( m_pInvenSlotPorc->m_pItemContainer ) 
+			if( m_pInvenSlotPorc->m_pItemContainer )
 			{
 				if( 0 ) //m_dwListCtrlStyle == WLVS_REPORT )
 				{
@@ -2337,7 +2337,7 @@ void CWndItemCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
 		break;
 	case CS_VER2:
 		{
-			if( m_pInvenSlotPorc->m_InvenSlot[m_nTabCurSel] ) 
+			if( m_pInvenSlotPorc->m_InvenSlot[m_nTabCurSel] )
 			{
 				if( 0 ) //m_dwListCtrlStyle == WLVS_REPORT )
 				{
@@ -2420,7 +2420,7 @@ void CWndItemCtrl::PaintFrame( C2DRender* p2DRender )
 			nRange = m_pInvenSlotPorc->m_pItemContainer->GetSize() / ( rect.Width() / 32 );// - nPage;
 		}
 	}
-	
+
 	m_wndScrollBar.SetScrollRange( 0, nRange );
 	m_wndScrollBar.SetScrollPage( nPage );
 
@@ -2431,14 +2431,14 @@ void CWndItemCtrl::PaintFrame( C2DRender* p2DRender )
 		for( int i = 0; i < m_aColumns.GetSize(); i++ )
 		{
 			LVCOLUMN* pColumn = (LVCOLUMN*)m_aColumns.GetAt( i );
-			p2DRender->TextOut( x + 4, 4, pColumn->pszText ); 
-			m_pTheme->GradationRect( p2DRender, FLTempAddr( CRect( x, 0, x + pColumn->cx + 5, 20 ) ), 
+			p2DRender->TextOut( x + 4, 4, pColumn->pszText );
+			m_pTheme->GradationRect( p2DRender, FLTempAddr( CRect( x, 0, x + pColumn->cx + 5, 20 ) ),
 				D3DCOLOR_ARGB( 50, 100, 100, 100 ),
 				D3DCOLOR_ARGB( 90, 255, 255, 255 ),
 				D3DCOLOR_ARGB( 50, 000, 000, 000 ), 20 );
 			x += pColumn->cx + 6;
 		}
-		m_pTheme->GradationRect( p2DRender, FLTempAddr( CRect( x, 0, rect.Width(), 20 ) ), 
+		m_pTheme->GradationRect( p2DRender, FLTempAddr( CRect( x, 0, rect.Width(), 20 ) ),
 			D3DCOLOR_ARGB( 50, 100, 100, 100 ),
 			D3DCOLOR_ARGB( 90, 255, 255, 255 ),
 			D3DCOLOR_ARGB( 50, 000, 000, 000 ), 20 );
@@ -2480,7 +2480,7 @@ BOOL CWndItemCtrl::OnEraseBkgnd( C2DRender* p2DRender )
 }
 BOOL CWndItemCtrl::SetItem( const LVITEM* pItem )
 {
-	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) == NULL ) 
+	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) == NULL )
 		return FALSE; // Does not exist.
 	LVITEM* pItems = (LVITEM*)m_aItems.GetAt( pItem->iItem );
 	memcpy( &pItems[ pItem->iSubItem ], pItem, sizeof( LVITEM ) );
@@ -2493,7 +2493,7 @@ BOOL CWndItemCtrl::SetItem( const LVITEM* pItem )
 /*
 int CWndItemCtrl::InsertItem( const LVITEM* pItem )
 {
-	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) ) 
+	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) )
 		return -1; // >Already exists.
 	LVITEM* pNewItems = new LVITEM[ 3 ]; // m_aColumns.GetSize()
 	memcpy( &pNewItems[ pItem->iSubItem ], pItem, sizeof( LVITEM ) );
@@ -2515,7 +2515,7 @@ int CWndItemCtrl::InsertColumn( int nCol, const LVCOLUMN* pColumn )
 	size_t nTextSize = _tcslen( pColumn->pszText ) + 1;
 	pNewColumn->pszText = new _TCHAR[ nTextSize ];
 	FLStrcpy( pNewColumn->pszText, nTextSize, pColumn->pszText );
-	if( nCol < m_aColumns.GetSize() && m_aColumns.GetAt( nCol ) ) 
+	if( nCol < m_aColumns.GetSize() && m_aColumns.GetAt( nCol ) )
 		return -1; // Already exists.
 	m_aColumns.SetAtGrow( nCol, (void*)pNewColumn );
 	// Create column buttons
@@ -2528,7 +2528,7 @@ int CWndItemCtrl::InsertColumn( int nCol, const LVCOLUMN* pColumn )
 	if( nCol )
 	{
 		LVCOLUMN* pNewColumn = (LVCOLUMN*)m_aColumns.GetAt( nCol - 1 );
-		if( 
+		if(
 		i
 	}
 	pWndButton->Create( pColumn->pszText, 0, rect , this, nCol );
@@ -2552,7 +2552,7 @@ BOOL CWndItemCtrl::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 		else
 			m_wndScrollBar.SetScrollPos( m_wndScrollBar.GetMinScrollPos() );
 	}
-	
+
 	return TRUE;
 }
 
@@ -2560,4 +2560,3 @@ void CWndItemCtrl::SetDieFlag2(BOOL flag)
 {
 	this->m_useDieFlag = flag;
 }
-

@@ -149,7 +149,7 @@ BOOL CHousing::RemoveFurnitureList( DWORD dwItemId )
 		m_vecHousingInfo.erase( it );
 		return TRUE;
 	}
-		
+
 	return FALSE;
 }
 
@@ -244,10 +244,10 @@ BOOL CHousing::IsSetupAble( FLWSUser* pUser, HOUSINGINFO housingInfo )
 
 	// Only possible if the player is in the room and inside their own layer...
 	CWorld* pWorld = pUser->GetWorld();
-	if( !pWorld || ( pWorld->GetID() != WI_WORLD_MINIROOM ) 
+	if( !pWorld || ( pWorld->GetID() != WI_WORLD_MINIROOM )
 		|| ( pUser->GetLayer() != static_cast<int>( pUser->m_idPlayer ) ) )
 		return FALSE;
-	
+
 	// Check whether that furniture is in the list and already installed...
 	int nIndex = GetIndexFromList( housingInfo.dwItemId );
 	if( nIndex == NULL_ID )
@@ -255,13 +255,13 @@ BOOL CHousing::IsSetupAble( FLWSUser* pUser, HOUSINGINFO housingInfo )
 	// The same item cannot be installed. (This case does not occur..)
 	if( m_vecHousingInfo.at( nIndex ).bSetup == housingInfo.bSetup )
 		return FALSE;
-	
+
 	PT_ITEM_SPEC pItemPropReq = g_xSpecManager->GetSpecItem( housingInfo.dwItemId );
 	if( !pItemPropReq )
 		return FALSE;
 
 	// Check how many furniture items of the same type are installed...
-	int nCount = 0;	
+	int nCount = 0;
 	for( DWORD i=0; i<m_vecHousingInfo.size(); i++ )
 	{
 		if( housingInfo.bSetup && m_vecHousingInfo.at( i ).bSetup )
@@ -271,7 +271,7 @@ BOOL CHousing::IsSetupAble( FLWSUser* pUser, HOUSINGINFO housingInfo )
 				nCount++;
 		}
 	}
-	
+
 	// What is the maximum number that can be installed?
 	switch( pItemPropReq->dwItemKind3 )
 	{
@@ -279,14 +279,14 @@ BOOL CHousing::IsSetupAble( FLWSUser* pUser, HOUSINGINFO housingInfo )
 			if( nCount >= 2 )
 			{
 				pUser->AddDefinedText( TID_GAME_HOUSING_INSTALL_FAIL02 );
-				return FALSE;	
+				return FALSE;
 			}
 
 		default :	// Only 1 of anything else can be installed
 			if( nCount >= 1 )
 			{
 				pUser->AddDefinedText( TID_GAME_HOUSING_INSTALL_FAIL02 );
-				return FALSE;	
+				return FALSE;
 			}
 	}
 
@@ -341,12 +341,12 @@ BOOL CHousing::AddFurnitureControl( int nIndex )
 		}
 		else
 			return FALSE;
-		
+
 		SetBuff( m_vecHousingInfo.at( nIndex ).dwItemId, TRUE );
 	}
 	else
 		return FALSE;
-	
+
 	return TRUE;
 }
 
@@ -373,7 +373,7 @@ void CHousing::RemoveFurnitureControl( int nIndex )
 				}
 			}
 		}
-		
+
 		SetBuff( m_vecHousingInfo.at( nIndex ).dwItemId, FALSE );
 	}
 
@@ -742,7 +742,7 @@ BOOL	CDeployManager::LoadToDeploy(int nItemId, HOUSINGINFO housingInfo)
 {
 	CWorld* pWorld	= g_WorldMng.Get();
 
-	if(m_pTargetObj) 
+	if(m_pTargetObj)
 	{
 		pWorld->DeleteObj(m_pTargetObj);
 		m_pTargetObj = NULL;
@@ -755,9 +755,9 @@ BOOL	CDeployManager::LoadToDeploy(int nItemId, HOUSINGINFO housingInfo)
 	m_ItemInfo.vPos      = housingInfo.vPos;
 
 	m_pTargetObj = CreateObj( g_Neuz.m_pd3dDevice,OT_CTRL, nItemId);
-	
+
 	if(m_pTargetObj)
-	{	
+	{
 		m_pWallObj = pWorld->GetObjByName("obj_miniwall01.o3d");
 		m_nBlendFactor = 80;
 		CWorld* pWorld	= g_WorldMng.Get();
@@ -785,7 +785,7 @@ BOOL	CDeployManager::LoadToDeploy(int nItemId, HOUSINGINFO housingInfo)
 
 HOUSINGINFO*	CDeployManager::EndDeploy()
 {
-	if(m_pTargetObj) 
+	if(m_pTargetObj)
 	{
 		m_ItemInfo.fAngle = m_pTargetObj->GetAngle();
 		m_ItemInfo.vPos = m_pTargetObj->GetPos();
@@ -929,14 +929,14 @@ BOOL	CDeployManager::ChangeWallTex(TCHAR* pTexName)
 	}
 
 	return FALSE;
-	
+
 }
 
 BOOL	CDeployManager::ChangeTileTex(TCHAR* pTexName)
 {
 	// Caution: all terrain textures in the map get replaced with this one, so call it only from My Room!
 	CWorld* pWorld	= g_WorldMng.Get();
-	
+
 	if(pWorld)
 	{
 		if(pTexName)
@@ -962,7 +962,7 @@ CGuildDeployManager::CGuildDeployManager(void)
 	m_pRed = NULL;
 	m_pOriginWall = NULL;
 	m_pOriginTile = NULL;
-	
+
 	m_fAngle		= 0.0f;
 	m_pTargetObj	= NULL;
 	m_pWallObj		= NULL;
@@ -984,7 +984,7 @@ CGuildDeployManager::~CGuildDeployManager(void)
 	}
 
 	m_pTargetObj = NULL;
-	
+
 	SAFE_DELETE( m_pItem );
 
 	m_pOriginTile = NULL;
@@ -1014,7 +1014,7 @@ BOOL	CGuildDeployManager::LoadToDeploy(int nItemId, const HOUSING_ITEM& housingI
 		return FALSE;
 	}
 
-	if(m_pTargetObj) 
+	if(m_pTargetObj)
 	{
 		pWorld->DeleteObj(m_pTargetObj);
 		m_pTargetObj = NULL;
@@ -1032,9 +1032,9 @@ BOOL	CGuildDeployManager::LoadToDeploy(int nItemId, const HOUSING_ITEM& housingI
 
 // gmpbigun:  clone model!!
  	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( OT_CTRL, nItemId );
- 
+
  	m_pClonedModel = new CModelObject;
- 	m_pClonedModel->SetModelType( OT_CTRL ); 
+ 	m_pClonedModel->SetModelType( OT_CTRL );
  	m_pClonedModel->m_pModelElem = lpModelElem;
  	HRESULT hr = m_pClonedModel->InitDeviceObjects( D3DDEVICE );
  	TCHAR szFileName[ MAX_PATH ];
@@ -1043,7 +1043,7 @@ BOOL	CGuildDeployManager::LoadToDeploy(int nItemId, const HOUSING_ITEM& housingI
 	m_pTargetObj->m_pModel = m_pClonedModel;
 
 	if(m_pTargetObj)
-	{	
+	{
 		m_nBlendFactor = 80;
 		CWorld* pWorld	= g_WorldMng.Get();
 		pWorld->AddObj(m_pTargetObj, FALSE);
@@ -1071,7 +1071,7 @@ BOOL	CGuildDeployManager::LoadToDeploy(int nItemId, const HOUSING_ITEM& housingI
 
 HOUSING_ITEM*	CGuildDeployManager::EndDeploy()
 {
-	if(m_pTargetObj) 
+	if(m_pTargetObj)
 	{
 		m_pItem->m_fAngle = m_pTargetObj->GetAngle();
 		m_pItem->m_vPos = m_pTargetObj->GetPos();
@@ -1160,16 +1160,16 @@ void	CGuildDeployManager::Process()
 		m_pTargetObj->m_wBlendFactor = m_nBlendFactor;
 		if(CheckCollision())
 		{
-			if(!m_bIsColl) 
+			if(!m_bIsColl)
 				ChangeObjMode(RED_MODE);
 
 			m_bIsColl = TRUE;
 		}
 		else
 		{
-			if(m_bIsColl) 
+			if(m_bIsColl)
 				ChangeObjMode(NORMAL_MODE);
-			
+
 			m_bIsColl = FALSE;
 		}
 	}
@@ -1188,7 +1188,7 @@ BOOL	CGuildDeployManager::CheckCollision()
 		//   Check the 8 corner points
 		D3DXVECTOR3 vPos = m_pTargetObj->GetPos( );
 		int nAttr = pWorld->GetHeightAttribute( vPos.x, vPos.z );
-		if( HATTR_NOWALK == nAttr || HATTR_NOMOVE == nAttr || HATTR_NOFLY == nAttr )		
+		if( HATTR_NOWALK == nAttr || HATTR_NOMOVE == nAttr || HATTR_NOFLY == nAttr )
 			return TRUE;
 
 		return pWorld->ProcessObjCollision(m_pTargetObj->GetPos(), m_pTargetObj, m_pWallObj);
@@ -1228,13 +1228,13 @@ BOOL	CGuildDeployManager::ChangeWallTex(TCHAR* pTexName)
 			return TRUE;
 		}
 	}
-	else 
+	else
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "if( pWorld && m_pOriginWall )" ) );
 	}
 
 	return FALSE;
-	
+
 }
 
 BOOL	CGuildDeployManager::ChangeTileTex(TCHAR* pTexName)
@@ -1249,7 +1249,7 @@ BOOL	CGuildDeployManager::ChangeTileTex(TCHAR* pTexName)
 	}
 
 	CWorld* pWorld	= g_WorldMng.Get();
-	
+
 	if(pWorld)
 	{
 		if(pTexName)
@@ -1326,7 +1326,7 @@ BOOL CGuildDeployManager::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lP
 		{
 			if( g_WndMng.m_pLogOutWaitting ) // No keyboard input while shutting down
 				break;
-		
+
 			int nVirtKey = (int) wParam;    // virtual-key code
 
 			if(nVirtKey == VK_ESCAPE)
@@ -1353,7 +1353,7 @@ BOOL CGuildDeployManager::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lP
 			if( g_bKeyTable[ pShortcutKey_Control->KeyCameraZoomOut ] )
 			{
 				m_fAngle += 45.0f;
-				if( m_fAngle > 359.0f) 
+				if( m_fAngle > 359.0f)
 					m_fAngle = 0.0f;
 
 				m_pTargetObj->SetAngle(m_fAngle);
@@ -1363,7 +1363,7 @@ BOOL CGuildDeployManager::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lP
 			else if( g_bKeyTable[ pShortcutKey_Control->KeyCameraZoomIn ] )
 			{
 				m_fAngle -= 45.0f;
-				if( m_fAngle < -359.0f ) 
+				if( m_fAngle < -359.0f )
 					m_fAngle = 0.0f;
 
 				m_pTargetObj->SetAngle( m_fAngle );
@@ -1403,12 +1403,10 @@ BOOL CGuildDeployManager::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lP
 		}
 
 		break;
-	
+
 	}	//end of switch
 
 	return bProcessed;
 }
 
 #endif	// __CLIENT
-
-

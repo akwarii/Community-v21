@@ -17,13 +17,13 @@ public:
 	FLItemEndCondition_Global( const DWORD dwTextID, const DWORD dwItemID, const DWORD dwItemCountMax, const int nContributionUnit );
 	virtual ~FLItemEndCondition_Global();
 
-	virtual void			SerializeOut_Info( CAr & ar );							
+	virtual void			SerializeOut_Info( CAr & ar );
 
-	virtual BOOL			Contribute( FLWSUser & User );						
-	virtual void			SetContributed( const DWORD dwContributedCount );	
-	
-	virtual BOOL			IsSameInfo( const E_CONTRIBUTION_KIND eContributionKind, const DWORD dwIndexOfKind );	
-	virtual BOOL			IsComplete( const DWORD dwContributionID );			
+	virtual BOOL			Contribute( FLWSUser & User );
+	virtual void			SetContributed( const DWORD dwContributedCount );
+
+	virtual BOOL			IsSameInfo( const E_CONTRIBUTION_KIND eContributionKind, const DWORD dwIndexOfKind );
+	virtual BOOL			IsComplete( const DWORD dwContributionID );
 
 	virtual BOOL			Query_Contribute( const DWORD dwContributionID, const FLTm & tmStartDate, const FLTm & tmEndDate, const u_long idPlayer, const TCHAR * szName );
 

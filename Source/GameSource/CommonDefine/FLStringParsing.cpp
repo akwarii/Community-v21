@@ -35,18 +35,18 @@ bool	FLSkillStringParsing::GetDataFromString( TCHAR* pszSkillString, std::vector
 		return false;
 	}
 
-	
+
 	int nCount = 0;
 	while( pszSkillString[nCount] != '$' )
 	{
 		T_SKILL_DATA tSkillData	= { 0 };
-		
+
 		tSkillData.wType		= (WORD)GetIntFromStr( pszSkillString, &nCount );
 
 		tSkillData.wId			= (WORD)GetIntFromStr( pszSkillString, &nCount );
 		//////////////////////////////////////////////////////////////////////////
 		//	BEGIN101109	Changed the ID that was created because of duplicate use of EXP increase
-		
+
 		if( tSkillData.wType == BUFF_ITEM )
 		{
 			if( tSkillData.wId == ITEM_INDEX( 26206, II_SYS_SYS_SCR_AMPESA1 ) || tSkillData.wId == ITEM_INDEX( 26207, II_SYS_SYS_SCR_AMPESA2 ) || tSkillData.wId == ITEM_INDEX( 20659, II_SYS_SYS_SCR_AMPESA3 ) || tSkillData.wId == ITEM_INDEX( 20660, II_SYS_SYS_SCR_AMPESA4 ) )
@@ -142,7 +142,7 @@ int		FLSkillStringParsing::GetIntFromStr( TCHAR* pBuf, int* pLocation )
 	{
 		(*pLocation)++;
 	}
-	
+
 	return _tstoi( szBuf );
 }
 
@@ -178,6 +178,3 @@ __int64		FLSkillStringParsing::GetInt64FromStr( TCHAR* pBuf, int* pLocation )
 
 	return _tstoi64( szBuf );
 }
-
-
-

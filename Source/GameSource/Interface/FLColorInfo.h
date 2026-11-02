@@ -2,12 +2,12 @@
 
 #pragma once
 
-#define WNDCOLOR_WHITE			0xFFFFFFFF 
-#define WNDCOLOR_BLACK			0xFF000000 
-#define WNDCOLOR_DEFAULT_KEY	0xFFFF00FF 
+#define WNDCOLOR_WHITE			0xFFFFFFFF
+#define WNDCOLOR_BLACK			0xFF000000
+#define WNDCOLOR_DEFAULT_KEY	0xFFFF00FF
 
 //---------------------------------------------------------------------------------------------
-// Flyff color info class 
+// Flyff color info class
 //---------------------------------------------------------------------------------------------
 class CFLColorInfo
 {
@@ -40,5 +40,3 @@ protected:
 	DWORD			m_dwColor;
 
 };
-
-

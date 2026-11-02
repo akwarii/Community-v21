@@ -23,7 +23,7 @@ BOOL FLLevelDropSet_Mng::CheckEvent( CMover & kMonster )
 		return FALSE;
 
 	const FLTm kCurrDate	= DATE_TIMER().GetCurrentTime();
-    if( ( kCurrDate	< m_kStartDate ) || ( m_kEndDate < kCurrDate ) )
+	if( ( kCurrDate	< m_kStartDate ) || ( m_kEndDate < kCurrDate ) )
 		return FALSE;
 
 	return TRUE;
@@ -261,7 +261,7 @@ void FLLevelDropItem_Mng::DropItem( CMover & kMonster, FLWSUser & kAttacker )
 					continue;
 			}
 		}
-						
+
 		if( kDropSetMng.CheckEvent( kMonster ) == FALSE )
 			continue;
 
@@ -293,7 +293,7 @@ void FLLevelDropItem_Mng::load_WeekFlagsSpec()
 	for( int line = 0; kScript.tok != FINISHED; ++line )
 	{
 		//1. preload
-		const DWORD dwEventID	= static_cast< DWORD >(	kScript.GetNumber( TRUE ) );	
+		const DWORD dwEventID	= static_cast< DWORD >(	kScript.GetNumber( TRUE ) );
 		if( kScript.Token == "" )
 			continue;
 
@@ -316,6 +316,3 @@ void FLLevelDropItem_Mng::load_WeekFlagsSpec()
 
 	FLINFO_LOG( PROGRAM_NAME, _T( "[ LOADED (%s) count(%u) ]" ), szFileName, m_mapWeekFlags.size() );
 }
-
-
-

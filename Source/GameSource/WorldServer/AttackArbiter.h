@@ -9,7 +9,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-class CAttackArbiter  
+class CAttackArbiter
 {
 public:
 	CAttackArbiter( DWORD dwMsg, CMover* pAttacker, CMover* pDefender, DWORD dwAtkFlags, int nParam, BOOL bTarget, int nReflect );
@@ -19,7 +19,7 @@ private:
 	DWORD			m_dwMsg;
 	CMover*			m_pAttacker;		// Attacker
 	CMover*			m_pDefender;		// Victim
-	DWORD			m_dwAtkFlags; 
+	DWORD			m_dwAtkFlags;
 	int				m_nParam;
 	BOOL			m_bTarget;			// Was it targeted? - For area attacks, if m_bTarget is FALSE it is a nearby unit
 	int				m_nReflect;			// Reflect damage: 0 normal, 1: the victim (attacker), 2: the giver (defender)

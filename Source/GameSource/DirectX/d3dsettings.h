@@ -1,7 +1,7 @@
 //-----------------------------------------------------------------------------
 // File: D3DSettings.h
 //
-// Desc: Settings class and change-settings dialog class for the Direct3D 
+// Desc: Settings class and change-settings dialog class for the Direct3D
 //       samples framework library.
 //
 // Copyright (c) Microsoft Corporation. All rights reserved.
@@ -14,7 +14,7 @@
 // Name: class CD3DSettings
 // Desc: Current D3D settings: adapter, device, mode, formats, etc.
 //-----------------------------------------------------------------------------
-class CD3DSettings 
+class CD3DSettings
 {
 public:
     bool IsWindowed;
@@ -116,6 +116,3 @@ public:
 };
 
 #endif
-
-
-

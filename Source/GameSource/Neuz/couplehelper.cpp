@@ -107,4 +107,3 @@ void CCoupleHelper::OnAddCoupleExperience( CAr & ar )
 		}
 	}
 }
-

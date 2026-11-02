@@ -1,5 +1,5 @@
 
-#include "StdAfx.h" 
+#include "StdAfx.h"
 #include "DialogMsg.h"
 
 extern CDialogMsg g_DialogMsg;
@@ -9,7 +9,7 @@ extern CDialogMsg g_DialogMsg;
 // Constructor
 //---------------------------------------------------------------------------------------------
 CToolTip::CToolTip()
-:	m_dwToolTipId( -1 )	
+:	m_dwToolTipId( -1 )
 ,	m_nAlpha( 255 )
 ,	m_nPosition( NULL )
 ,	m_nSubToolTipFlag( CWndMgr::TOOL_TIP_SWITCH_MAIN )
@@ -17,7 +17,7 @@ CToolTip::CToolTip()
 ,	m_bReadyToopTip( FALSE )
 ,	m_bPutToolTip( FALSE )
 ,	m_bToolTip( FALSE )
-,	m_bEnable( TRUE )	
+,	m_bEnable( TRUE )
 ,	m_strToolTip( _T("") )
 ,	m_ptToolTip( CPoint( 0, 0 ) )
 ,	m_ptOldToolTip( CPoint( 0, 0 ) )
@@ -39,8 +39,8 @@ CToolTip::CToolTip()
 	ZeroMemory( m_nAddedJewel, sizeof(int) * 5 );
 
 #ifndef __IMPROVE_MAP_SYSTEM
-	ZeroMemory( m_pDwMonId, sizeof(DWORD) * 5 );	
-#endif 
+	ZeroMemory( m_pDwMonId, sizeof(DWORD) * 5 );
+#endif
 
 }
 
@@ -57,7 +57,7 @@ CToolTip::~CToolTip()
 //---------------------------------------------------------------------------------------------
 // Delete
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CToolTip::Delete()
 {
@@ -78,7 +78,7 @@ void CToolTip::Delete()
 //---------------------------------------------------------------------------------------------
 // Initialize Texture
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CToolTip::InitTexture()
 {
@@ -105,7 +105,7 @@ void CToolTip::InitTexture()
 	//sun: 12, Weapon piercing
 	//Ultimate Icon & Bg Load
 	CString strPath( _T("") );
-	
+
 	if(g_xFlyffConfig->GetMainLanguage() == LANG_FRE)
 		strPath = MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), "Icon_Ultimate.dds");
 	else
@@ -121,14 +121,14 @@ void CToolTip::InitTexture()
 
 #ifdef __ENCHANT_BARUNA16
 	m_pBarunaTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, "Icon_Baruna01.dds" ), 0xffff00ff );
-#endif 
+#endif
 }
 
 
 //---------------------------------------------------------------------------------------------
 // Cancel ToolTip
 // param	: void
-// return	: void 
+// return	: void
 // Desc		: Cancels (makes disappear) the currently open tooltip.
 //---------------------------------------------------------------------------------------------
 void CToolTip::CancelToolTip()
@@ -138,14 +138,14 @@ void CToolTip::CancelToolTip()
 
 	m_bReadyToopTip = FALSE;
 	m_bToolTip		= FALSE;
-	m_dwToolTipId	= -1;		
+	m_dwToolTipId	= -1;
 }
 
 
 //---------------------------------------------------------------------------------------------
 // Reset Map Monster Info
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CToolTip::ResetMapMonsterInfo()
 {
@@ -153,13 +153,13 @@ void CToolTip::ResetMapMonsterInfo()
 #ifndef __IMPROVE_MAP_SYSTEM
 
 	m_nMonInfoCnt = 0;
-	ZeroMemory( m_pDwMonId, sizeof(DWORD) * 5 );	
+	ZeroMemory( m_pDwMonId, sizeof(DWORD) * 5 );
 
 #else
 
 	m_vecMapMonsterID.clear();
 
-#endif 
+#endif
 
 }
 
@@ -167,7 +167,7 @@ void CToolTip::ResetMapMonsterInfo()
 //---------------------------------------------------------------------------------------------
 // Put ToolTip
 // param	: ...
-// return	: void 
+// return	: void
 // Desc		: Displays automatically after 0.5 seconds.
 //---------------------------------------------------------------------------------------------
 void CToolTip::PutToolTip( DWORD dwToolTipId, CString& string, CRect rect, CPoint pt, int nToolTipPos )
@@ -182,7 +182,7 @@ void CToolTip::PutToolTip( DWORD dwToolTipId, CString& string, CRect rect, CPoin
 //---------------------------------------------------------------------------------------------
 // Put ToolTip
 // param	: ...
-// return	: void 
+// return	: void
 // Desc		: Displays automatically after 0.5 seconds.
 //---------------------------------------------------------------------------------------------
 void CToolTip::PutToolTip( DWORD dwToolTipId, LPCTSTR lpszString, CRect rect, CPoint pt, int nToolTipPos )
@@ -213,7 +213,7 @@ void CToolTip::PutToolTip( DWORD dwToolTipId, LPCTSTR lpszString, CRect rect, CP
 		m_strToolTip = lpszString;
 
 		PFONTCOLOR_WNDTOOLTIP pWndToolTip = g_WndFontColorManager->GetWndToolTip();
-		
+
 		if( pWndToolTip )
 			m_strToolTip.SetColor( pWndToolTip->m_stToolTip.GetFontColor() );
 	}
@@ -234,7 +234,7 @@ void CToolTip::PutToolTip( DWORD dwToolTipId, LPCTSTR lpszString, CRect rect, CP
 //---------------------------------------------------------------------------------------------
 // Put ToolTip
 // param	: ...
-// return	: void 
+// return	: void
 // Desc		: Displays automatically after 0.5 seconds.
 //---------------------------------------------------------------------------------------------
 void CToolTip::PutToolTip( DWORD dwToolTipId, CEditString& string, CRect rect, CPoint pt, int nToolTipPos )
@@ -279,7 +279,7 @@ void CToolTip::PutToolTip( DWORD dwToolTipId, CEditString& string, CRect rect, C
 //---------------------------------------------------------------------------------------------
 // Put ToolTip Ex ( Put a tooltip (extended) )
 // param	: ...
-// return	: void 
+// return	: void
 // Desc		: Displays automatically after 0.5 seconds.
 //---------------------------------------------------------------------------------------------
 void CToolTip::PutToolTipEx( DWORD dwToolTipId, CEditString& string, CRect rect, CPoint pt, int nToolTipPos, int nSubToolTipFlag )
@@ -341,7 +341,7 @@ void CToolTip::PutToolTipEx( DWORD dwToolTipId, CEditString& string, CRect rect,
 //---------------------------------------------------------------------------------------------
 // Process
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CToolTip::Process(CPoint pt,C2DRender* p2DRender)
 {
@@ -386,12 +386,12 @@ void CToolTip::Process(CPoint pt,C2DRender* p2DRender)
 //---------------------------------------------------------------------------------------------
 // Get the tooltip start position
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 CPoint CToolTip::GetStartPoint()
-{		
+{
 	CPoint ptStartPoint( m_ptToolTip );
-	
+
 	switch( m_nPosition )
 	{
 		case 0:
@@ -402,7 +402,7 @@ CPoint CToolTip::GetStartPoint()
 			break;
 		case 1:
 			{
-				ptStartPoint = CPoint(m_rect.left, m_rect.bottom + 20 );		
+				ptStartPoint = CPoint(m_rect.left, m_rect.bottom + 20 );
 			}
 			break;
 		case 2:
@@ -443,7 +443,7 @@ CPoint CToolTip::GetStartPoint()
 CRect CToolTip::AdjustRenderRect( C2DRender* p2DRender, CPoint& ptTooltip )
 {
 	// If there is a gem slot, force the size to grow.
-	static const int TOOL_TIP_WIDTH_FOR_SLOTS = 194; 
+	static const int TOOL_TIP_WIDTH_FOR_SLOTS = 194;
 
 	if( m_nSlot > 0 && m_rectRender.right < TOOL_TIP_WIDTH_FOR_SLOTS )
 		m_rectRender.right = TOOL_TIP_WIDTH_FOR_SLOTS;
@@ -502,7 +502,7 @@ CRect CToolTip::AdjustRenderRect( C2DRender* p2DRender, CPoint& ptTooltip )
 		{
 			if( rtToolTip.top < p2DRender->m_clipRect.top )
 				ptTooltip.y = p2DRender->m_clipRect.top + 8;
-			
+
 			m_nRevisedRect = CRect( ptTooltip.x, ptTooltip.y, ptTooltip.x + m_rectRender.Width(), ptTooltip.y + m_rectRender.Height() );
 		}
 		break;
@@ -531,7 +531,7 @@ CRect CToolTip::AdjustRenderRect( C2DRender* p2DRender, CPoint& ptTooltip )
 //---------------------------------------------------------------------------------------------
 // Paint ( draw the tooltip )
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CToolTip::Paint(C2DRender* p2DRender)
 {
@@ -556,7 +556,7 @@ void CToolTip::Paint(C2DRender* p2DRender)
 
 		fNa = float( rect.right - rect.left + nPlusColumn * 2 ) / 16.0f;
 		int nColumnDraw = (int)fNa;
-		
+
 		if( nColumnDraw == 0 && 0 < fNa )
 			nColumnDraw = 1;
 
@@ -580,12 +580,12 @@ void CToolTip::Paint(C2DRender* p2DRender)
 							m_apTextureToolTip[ nSetting + 3 ].Render( p2DRender, CPoint( PlusRect.left, PlusRect.top + ( i * 16 ) ), CPoint( 16, PlusRect.bottom - ( PlusRect.top + ( i * 16 ) ) ) );
 							m_apTextureToolTip[ nSetting + 5 ].Render( p2DRender, CPoint( PlusRect.right, PlusRect.top + ( i * 16 ) ), CPoint( 16, PlusRect.bottom - ( PlusRect.top + ( i * 16 ) ) ) );
 						}
-						else 
+						else
 						{
 							m_apTextureToolTip[ nSetting + 3 ].Render( p2DRender, CPoint( PlusRect.left, PlusRect.top + ( i * 16 ) ) );
 							m_apTextureToolTip[ nSetting + 5 ].Render( p2DRender, CPoint( PlusRect.right, PlusRect.top + ( i * 16 ) ) );
 						}
-						
+
 					}
 					else if( i == 0 && j != 0 )
 					{
@@ -599,10 +599,10 @@ void CToolTip::Paint(C2DRender* p2DRender)
 							m_apTextureToolTip[ nSetting + 1 ].Render( p2DRender, CPoint( PlusRect.left + ( j * 16 ), PlusRect.top ) );
 							m_apTextureToolTip[ nSetting + 7 ].Render( p2DRender, CPoint( PlusRect.left + ( j * 16 ), PlusRect.bottom ) );
 						}
-					}		
+					}
 					continue;
 				}
-					
+
 				// Center handling
 				if( i == nlowDraw - 1 || j == nColumnDraw - 1 )
 				{
@@ -611,7 +611,7 @@ void CToolTip::Paint(C2DRender* p2DRender)
 					{
 						m_apTextureToolTip[ nSetting + 4 ].Render( p2DRender, CPoint( PlusRect.left + ( j * 16 ), PlusRect.top + ( i * 16 ) ),
 							CPoint( PlusRect.right - ( PlusRect.left + ( j * 16 ) ), PlusRect.bottom - ( PlusRect.top + ( i * 16 ) ) ) );
-						
+
 					}
 					else if( i == nlowDraw - 1 )
 					{
@@ -651,7 +651,7 @@ void CToolTip::Paint(C2DRender* p2DRender)
 				if( (int)( m_strToolTip.GetLineCount() ) > i )
 				{
 					CString strTemp = m_strToolTip.GetLine(nStrLine);
-					
+
 					// Check Line.
 					CString strLv, strEnd;
 					strEnd = strTemp.GetAt( strTemp.GetLength() - 1 );
@@ -668,7 +668,7 @@ void CToolTip::Paint(C2DRender* p2DRender)
 						strTemp.TrimRight();
 						CSize size = CWndBase::m_Theme.m_pFontText->GetTextExtent(strTemp);
 						MoverProp* pMoverProp = prj.GetMoverProp(m_pDwMonId[i]);
-						
+
 						if(pMoverProp)
 						{
 							if( g_WndMng.m_pWndWorld && pMoverProp->eElementType )
@@ -737,7 +737,7 @@ void CToolTip::Paint(C2DRender* p2DRender)
 		{
 //sun: 12, Weapon piercing
 			CTexture* pTexture;
-			
+
 			if(m_pUltimateTexture != NULL)
 			{
 				if( m_nSubToolTipFlag == CWndMgr::TOOL_TIP_SWITCH_MAIN )
@@ -781,7 +781,7 @@ void CToolTip::Paint(C2DRender* p2DRender)
 					m_pBarunaTexture->Render( p2DRender, CPoint( PlusRect.left + 10, PlusRect.top + 8) );
 				else
 					m_pBarunaTexture->Render( p2DRender, CPoint( PlusRect.left + 10, PlusRect.top + 24) );
-	
+
 			}
 #ifdef BARUNA_UPGRADE_ENHANCEMENT_GEM
 			CTexture* pTexture;

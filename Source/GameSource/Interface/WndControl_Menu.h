@@ -21,7 +21,7 @@ public:
 	BOOL 					CreateMenu( CWndBase* pWndParent );
 	BOOL 					DeleteMenu(UINT nPosition, UINT nFlags );
 	void 					DeleteAllMenu( void );
-	
+
 	void 					SetVisibleSub( BOOL bVisible );
 	void 					SetVisibleAllMenu( BOOL bVisible );
 
@@ -35,7 +35,7 @@ public:
 
 	void					SetLargeWidth( int nLargeWidth )		{	m_nLargeWidth = nLargeWidth;	}
 
-	virtual	void 			OnInitialUpdate( void ); 
+	virtual	void 			OnInitialUpdate( void );
 	virtual void 			OnKillFocus( CWndBase* pNewWnd );
 	virtual BOOL 			OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase = NULL );
 	virtual BOOL 			OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);

@@ -150,7 +150,7 @@ static UINT StencilBits( D3DFORMAT fmt )
 
 //-----------------------------------------------------------------------------
 // Name: D3DAdapterInfo destructor
-// Desc: 
+// Desc:
 //-----------------------------------------------------------------------------
 D3DAdapterInfo::~D3DAdapterInfo( void )
 {
@@ -169,7 +169,7 @@ D3DAdapterInfo::~D3DAdapterInfo( void )
 
 //-----------------------------------------------------------------------------
 // Name: D3DDeviceInfo destructor
-// Desc: 
+// Desc:
 //-----------------------------------------------------------------------------
 D3DDeviceInfo::~D3DDeviceInfo( void )
 {
@@ -186,7 +186,7 @@ D3DDeviceInfo::~D3DDeviceInfo( void )
 
 //-----------------------------------------------------------------------------
 // Name: D3DDeviceCombo destructor
-// Desc: 
+// Desc:
 //-----------------------------------------------------------------------------
 D3DDeviceCombo::~D3DDeviceCombo( void )
 {
@@ -208,7 +208,7 @@ D3DDeviceCombo::~D3DDeviceCombo( void )
 
 //-----------------------------------------------------------------------------
 // Name: CD3DEnumeration constructor
-// Desc: 
+// Desc:
 //-----------------------------------------------------------------------------
 CD3DEnumeration::CD3DEnumeration()
 {
@@ -231,7 +231,7 @@ CD3DEnumeration::CD3DEnumeration()
 
 //-----------------------------------------------------------------------------
 // Name: CD3DEnumeration destructor
-// Desc: 
+// Desc:
 //-----------------------------------------------------------------------------
 CD3DEnumeration::~CD3DEnumeration()
 {
@@ -315,7 +315,7 @@ HRESULT CD3DEnumeration::Enumerate()
         pAdapterInfo = new D3DAdapterInfo;
         if( pAdapterInfo == NULL )
             return E_OUTOFMEMORY;
-        pAdapterInfo->pDisplayModeList = new CArrayList( AL_VALUE, sizeof(D3DDISPLAYMODE)); 
+        pAdapterInfo->pDisplayModeList = new CArrayList( AL_VALUE, sizeof(D3DDISPLAYMODE));
         pAdapterInfo->pDeviceInfoList = new CArrayList( AL_REFERENCE );
         if( pAdapterInfo->pDisplayModeList == NULL ||
             pAdapterInfo->pDeviceInfoList == NULL )
@@ -326,7 +326,7 @@ HRESULT CD3DEnumeration::Enumerate()
         pAdapterInfo->AdapterOrdinal = adapterOrdinal;
         m_pD3D->GetAdapterIdentifier(adapterOrdinal, 0, &pAdapterInfo->AdapterIdentifier);
 
-        // Get list of all display modes on this adapter.  
+        // Get list of all display modes on this adapter.
         // Also build a temporary list of all display adapter formats.
         adapterFormatList.Clear();
         for( UINT iaaf = 0; iaaf < m_pAllowedAdapterFormatList->Count(); iaaf++ )
@@ -350,7 +350,7 @@ HRESULT CD3DEnumeration::Enumerate()
         }
 
         // Sort displaymode list
-        qsort( pAdapterInfo->pDisplayModeList->GetPtr(0), 
+        qsort( pAdapterInfo->pDisplayModeList->GetPtr(0),
             pAdapterInfo->pDisplayModeList->Count(), sizeof( D3DDISPLAYMODE ),
             SortModesCallback );
 
@@ -380,7 +380,7 @@ HRESULT CD3DEnumeration::Enumerate()
 // Name: EnumerateDevices
 // Desc: Enumerates D3D devices for a particular adapter.
 //-----------------------------------------------------------------------------
-HRESULT CD3DEnumeration::EnumerateDevices( D3DAdapterInfo* pAdapterInfo, 
+HRESULT CD3DEnumeration::EnumerateDevices( D3DAdapterInfo* pAdapterInfo,
                                            CArrayList* pAdapterFormatList )
 {
     const D3DDEVTYPE devTypeArray[] = { D3DDEVTYPE_HAL, D3DDEVTYPE_SW, D3DDEVTYPE_REF };
@@ -393,7 +393,7 @@ HRESULT CD3DEnumeration::EnumerateDevices( D3DAdapterInfo* pAdapterInfo,
         pDeviceInfo = new D3DDeviceInfo;
         if( pDeviceInfo == NULL )
             return E_OUTOFMEMORY;
-        pDeviceInfo->pDeviceComboList = new CArrayList( AL_REFERENCE ); 
+        pDeviceInfo->pDeviceComboList = new CArrayList( AL_REFERENCE );
         if( pDeviceInfo->pDeviceComboList == NULL )
         {
             SAFE_DELETE( pDeviceInfo );
@@ -401,7 +401,7 @@ HRESULT CD3DEnumeration::EnumerateDevices( D3DAdapterInfo* pAdapterInfo,
         }
         pDeviceInfo->AdapterOrdinal = pAdapterInfo->AdapterOrdinal;
         pDeviceInfo->DevType = devTypeArray[idt];
-        if( FAILED( m_pD3D->GetDeviceCaps( pAdapterInfo->AdapterOrdinal, 
+        if( FAILED( m_pD3D->GetDeviceCaps( pAdapterInfo->AdapterOrdinal,
             pDeviceInfo->DevType, &pDeviceInfo->Caps ) ) )
         {
             SAFE_DELETE( pDeviceInfo );
@@ -415,7 +415,7 @@ HRESULT CD3DEnumeration::EnumerateDevices( D3DAdapterInfo* pAdapterInfo,
             return hr;
         }
 
-        // If at least one devicecombo for this device is found, 
+        // If at least one devicecombo for this device is found,
         // add the deviceInfo to the list
         if (pDeviceInfo->pDeviceComboList->Count() == 0)
         {
@@ -434,11 +434,11 @@ HRESULT CD3DEnumeration::EnumerateDevices( D3DAdapterInfo* pAdapterInfo,
 // Name: EnumerateDeviceCombos
 // Desc: Enumerates DeviceCombos for a particular device.
 //-----------------------------------------------------------------------------
-HRESULT CD3DEnumeration::EnumerateDeviceCombos( D3DDeviceInfo* pDeviceInfo, 
+HRESULT CD3DEnumeration::EnumerateDeviceCombos( D3DDeviceInfo* pDeviceInfo,
                                                CArrayList* pAdapterFormatList )
 {
-    const D3DFORMAT backBufferFormatArray[] = 
-        {   D3DFMT_A8R8G8B8, D3DFMT_X8R8G8B8, D3DFMT_A2R10G10B10, 
+    const D3DFORMAT backBufferFormatArray[] =
+        {   D3DFMT_A8R8G8B8, D3DFMT_X8R8G8B8, D3DFMT_A2R10G10B10,
             D3DFMT_R5G6B5, D3DFMT_A1R5G5B5, D3DFMT_X1R5G5B5 };
     const UINT backBufferFormatArrayCount = sizeof(backBufferFormatArray) / sizeof(backBufferFormatArray[0]);
     bool isWindowedArray[] = { false, true };
@@ -462,13 +462,13 @@ HRESULT CD3DEnumeration::EnumerateDeviceCombos( D3DDeviceInfo* pDeviceInfo,
                     continue;
                 if (isWindowed && AppRequiresFullscreen)
                     continue;
-                if (FAILED(m_pD3D->CheckDeviceType(pDeviceInfo->AdapterOrdinal, pDeviceInfo->DevType, 
+                if (FAILED(m_pD3D->CheckDeviceType(pDeviceInfo->AdapterOrdinal, pDeviceInfo->DevType,
                     adapterFormat, backBufferFormat, isWindowed)))
                 {
                     continue;
                 }
                 // At this point, we have an adapter/device/adapterformat/backbufferformat/iswindowed
-                // DeviceCombo that is supported by the system.  We still need to confirm that it's 
+                // DeviceCombo that is supported by the system.  We still need to confirm that it's
                 // compatible with the app, and find one or more suitable depth/stencil buffer format,
                 // multisample type, vertex processing type, and present interval.
                 D3DDeviceCombo* pDeviceCombo = NULL;
@@ -482,9 +482,9 @@ HRESULT CD3DEnumeration::EnumerateDeviceCombos( D3DDeviceInfo* pDeviceInfo,
                 pDeviceCombo->pVertexProcessingTypeList = new CArrayList( AL_VALUE, sizeof( VertexProcessingType ) );
                 pDeviceCombo->pPresentIntervalList = new CArrayList( AL_VALUE, sizeof( UINT ) );
                 if( pDeviceCombo->pDepthStencilFormatList == NULL ||
-                    pDeviceCombo->pMultiSampleTypeList == NULL || 
-                    pDeviceCombo->pMultiSampleQualityList == NULL || 
-                    pDeviceCombo->pDSMSConflictList == NULL || 
+                    pDeviceCombo->pMultiSampleTypeList == NULL ||
+                    pDeviceCombo->pMultiSampleQualityList == NULL ||
+                    pDeviceCombo->pDSMSConflictList == NULL ||
                     pDeviceCombo->pVertexProcessingTypeList == NULL ||
                     pDeviceCombo->pPresentIntervalList == NULL )
                 {
@@ -533,12 +533,12 @@ HRESULT CD3DEnumeration::EnumerateDeviceCombos( D3DDeviceInfo* pDeviceInfo,
 
 //-----------------------------------------------------------------------------
 // Name: BuildDepthStencilFormatList
-// Desc: Adds all depth/stencil formats that are compatible with the device 
+// Desc: Adds all depth/stencil formats that are compatible with the device
 //       and app to the given D3DDeviceCombo.
 //-----------------------------------------------------------------------------
 void CD3DEnumeration::BuildDepthStencilFormatList( D3DDeviceCombo* pDeviceCombo )
 {
-    const D3DFORMAT depthStencilFormatArray[] = 
+    const D3DFORMAT depthStencilFormatArray[] =
     {
         D3DFMT_D16,
         D3DFMT_D15S1,
@@ -547,7 +547,7 @@ void CD3DEnumeration::BuildDepthStencilFormatList( D3DDeviceCombo* pDeviceCombo 
         D3DFMT_D24X4S4,
         D3DFMT_D32,
     };
-    const UINT depthStencilFormatArrayCount = sizeof(depthStencilFormatArray) / 
+    const UINT depthStencilFormatArrayCount = sizeof(depthStencilFormatArray) /
                                               sizeof(depthStencilFormatArray[0]);
 
     D3DFORMAT depthStencilFmt;
@@ -558,12 +558,12 @@ void CD3DEnumeration::BuildDepthStencilFormatList( D3DDeviceCombo* pDeviceCombo 
             continue;
         if (StencilBits(depthStencilFmt) < AppMinStencilBits)
             continue;
-        if (SUCCEEDED(m_pD3D->CheckDeviceFormat(pDeviceCombo->AdapterOrdinal, 
-            pDeviceCombo->DevType, pDeviceCombo->AdapterFormat, 
+        if (SUCCEEDED(m_pD3D->CheckDeviceFormat(pDeviceCombo->AdapterOrdinal,
+            pDeviceCombo->DevType, pDeviceCombo->AdapterFormat,
             D3DUSAGE_DEPTHSTENCIL, D3DRTYPE_SURFACE, depthStencilFmt)))
         {
-            if (SUCCEEDED(m_pD3D->CheckDepthStencilMatch(pDeviceCombo->AdapterOrdinal, 
-                pDeviceCombo->DevType, pDeviceCombo->AdapterFormat, 
+            if (SUCCEEDED(m_pD3D->CheckDepthStencilMatch(pDeviceCombo->AdapterOrdinal,
+                pDeviceCombo->DevType, pDeviceCombo->AdapterFormat,
                 pDeviceCombo->BackBufferFormat, depthStencilFmt)))
             {
                 pDeviceCombo->pDepthStencilFormatList->Add(&depthStencilFmt);
@@ -582,7 +582,7 @@ void CD3DEnumeration::BuildDepthStencilFormatList( D3DDeviceCombo* pDeviceCombo 
 //-----------------------------------------------------------------------------
 void CD3DEnumeration::BuildMultiSampleTypeList( D3DDeviceCombo* pDeviceCombo )
 {
-    const D3DMULTISAMPLE_TYPE msTypeArray[] = { 
+    const D3DMULTISAMPLE_TYPE msTypeArray[] = {
         D3DMULTISAMPLE_NONE,
         D3DMULTISAMPLE_NONMASKABLE,
         D3DMULTISAMPLE_2_SAMPLES,
@@ -608,7 +608,7 @@ void CD3DEnumeration::BuildMultiSampleTypeList( D3DDeviceCombo* pDeviceCombo )
     for( UINT imst = 0; imst < msTypeArrayCount; imst++ )
     {
         msType = msTypeArray[imst];
-        if (SUCCEEDED(m_pD3D->CheckDeviceMultiSampleType(pDeviceCombo->AdapterOrdinal, pDeviceCombo->DevType, 
+        if (SUCCEEDED(m_pD3D->CheckDeviceMultiSampleType(pDeviceCombo->AdapterOrdinal, pDeviceCombo->DevType,
             pDeviceCombo->BackBufferFormat, pDeviceCombo->IsWindowed, msType, &msQuality)))
         {
             pDeviceCombo->pMultiSampleTypeList->Add(&msType);
@@ -651,10 +651,10 @@ void CD3DEnumeration::BuildDSMSConflictList( D3DDeviceCombo* pDeviceCombo )
 
 //-----------------------------------------------------------------------------
 // Name: BuildVertexProcessingTypeList
-// Desc: Adds all vertex processing types that are compatible with the device 
+// Desc: Adds all vertex processing types that are compatible with the device
 //       and app to the given D3DDeviceCombo.
 //-----------------------------------------------------------------------------
-void CD3DEnumeration::BuildVertexProcessingTypeList( D3DDeviceInfo* pDeviceInfo, 
+void CD3DEnumeration::BuildVertexProcessingTypeList( D3DDeviceInfo* pDeviceInfo,
                                                      D3DDeviceCombo* pDeviceCombo )
 {
     VertexProcessingType vpt;
@@ -663,7 +663,7 @@ void CD3DEnumeration::BuildVertexProcessingTypeList( D3DDeviceInfo* pDeviceInfo,
         if ((pDeviceInfo->Caps.DevCaps & D3DDEVCAPS_PUREDEVICE) != 0)
         {
             if (ConfirmDeviceCallback == NULL ||
-                ConfirmDeviceCallback(&pDeviceInfo->Caps, PURE_HARDWARE_VP, 
+                ConfirmDeviceCallback(&pDeviceInfo->Caps, PURE_HARDWARE_VP,
                 pDeviceCombo->AdapterFormat, pDeviceCombo->BackBufferFormat))
             {
                 vpt = PURE_HARDWARE_VP;
@@ -671,14 +671,14 @@ void CD3DEnumeration::BuildVertexProcessingTypeList( D3DDeviceInfo* pDeviceInfo,
             }
         }
         if (ConfirmDeviceCallback == NULL ||
-            ConfirmDeviceCallback(&pDeviceInfo->Caps, HARDWARE_VP, 
+            ConfirmDeviceCallback(&pDeviceInfo->Caps, HARDWARE_VP,
             pDeviceCombo->AdapterFormat, pDeviceCombo->BackBufferFormat))
         {
             vpt = HARDWARE_VP;
             pDeviceCombo->pVertexProcessingTypeList->Add(&vpt);
         }
         if (AppUsesMixedVP && (ConfirmDeviceCallback == NULL ||
-            ConfirmDeviceCallback(&pDeviceInfo->Caps, MIXED_VP, 
+            ConfirmDeviceCallback(&pDeviceInfo->Caps, MIXED_VP,
             pDeviceCombo->AdapterFormat, pDeviceCombo->BackBufferFormat)))
         {
             vpt = MIXED_VP;
@@ -686,7 +686,7 @@ void CD3DEnumeration::BuildVertexProcessingTypeList( D3DDeviceInfo* pDeviceInfo,
         }
     }
     if (ConfirmDeviceCallback == NULL ||
-        ConfirmDeviceCallback(&pDeviceInfo->Caps, SOFTWARE_VP, 
+        ConfirmDeviceCallback(&pDeviceInfo->Caps, SOFTWARE_VP,
         pDeviceCombo->AdapterFormat, pDeviceCombo->BackBufferFormat))
     {
         vpt = SOFTWARE_VP;
@@ -699,13 +699,13 @@ void CD3DEnumeration::BuildVertexProcessingTypeList( D3DDeviceInfo* pDeviceInfo,
 
 //-----------------------------------------------------------------------------
 // Name: BuildPresentIntervalList
-// Desc: Adds all present intervals that are compatible with the device and app 
+// Desc: Adds all present intervals that are compatible with the device and app
 //       to the given D3DDeviceCombo.
 //-----------------------------------------------------------------------------
-void CD3DEnumeration::BuildPresentIntervalList( D3DDeviceInfo* pDeviceInfo, 
+void CD3DEnumeration::BuildPresentIntervalList( D3DDeviceInfo* pDeviceInfo,
                                                 D3DDeviceCombo* pDeviceCombo )
 {
-    const UINT piArray[] = { 
+    const UINT piArray[] = {
         D3DPRESENT_INTERVAL_IMMEDIATE,
         D3DPRESENT_INTERVAL_DEFAULT,
         D3DPRESENT_INTERVAL_ONE,

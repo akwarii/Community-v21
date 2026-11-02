@@ -3,8 +3,8 @@
 
 #include "WndMailRequestingBox.h"
 //-----------------------------------------------------------------------------
-CWndMailRequestingBox::CWndMailRequestingBox( void ) : 
-m_timeWaitingRequest( g_tmCurrent + SEC( REQUEST_BUTTON_WAITING_TIME ) ), 
+CWndMailRequestingBox::CWndMailRequestingBox( void ) :
+m_timeWaitingRequest( g_tmCurrent + SEC( REQUEST_BUTTON_WAITING_TIME ) ),
 m_nDestroyCounter( 0 )
 {
 	m_bNoCloseButton = TRUE;

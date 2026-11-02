@@ -766,4 +766,3 @@ bool	FLItemExtract::GetOperOrOperPiece( FLItemElem* pMaterial, int nMaterialType
 	}
 	return false;
 }
-

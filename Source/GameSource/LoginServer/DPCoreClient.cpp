@@ -34,7 +34,7 @@ void CDPCoreClient::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, 
 	CAr ar( (LPBYTE)lpMsg, dwMsgSize );
 	GETTYPE( ar );
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
-	
+
 	if( pfn ) {
 		( this->*( pfn ) )( ar );
 	}

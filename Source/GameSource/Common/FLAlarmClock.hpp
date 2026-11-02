@@ -19,7 +19,7 @@ FLAlarmClock< _Key >::Regist( const _Key & key, IAlarm * pAlarm )
 	if( pAlarm == NULL )
 		return FALSE;
 
-	m_PriorityQ.Push( key, pAlarm ); 
+	m_PriorityQ.Push( key, pAlarm );
 	return TRUE;
 }
 
@@ -33,7 +33,7 @@ FLAlarmClock< _Key >::Unregist( IAlarm * pAlarm )
 }
 
 template < class _Key >
-void					
+void
 FLAlarmClock< _Key >::Update( const _Key & currTime )
 {
 	for( ;; )
@@ -50,11 +50,3 @@ FLAlarmClock< _Key >::Update( const _Key & currTime )
 		pAlarm->OnAlarm();
 	}
 }
-
-
-
-
-
-
-
-

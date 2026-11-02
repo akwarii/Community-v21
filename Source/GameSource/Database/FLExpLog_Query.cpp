@@ -5,7 +5,7 @@ extern	APP_INFO			g_appInfo;
 
 FLExpLog_Query::FLExpLog_Query( CMover & kMover, const char command )//, const BOOL bLogout, const char * szAccount )
 :// m_kMover( kMover )
-//, 
+//,
 m_command( command )
 {
 	m_kMover.Copy( &kMover, TRUE );
@@ -18,7 +18,7 @@ FLExpLog_Query::~FLExpLog_Query()
 
 bool FLExpLog_Query::Execute( CQuery & query )
 {
-	BOOL bPut	= ( m_command != 'P' );	
+	BOOL bPut	= ( m_command != 'P' );
 	const DWORD dwTick	= GetTickCount();
 	if( !bPut )
 	{
@@ -43,4 +43,3 @@ bool FLExpLog_Query::Execute( CQuery & query )
 
 	return true;
 }
-

@@ -20,7 +20,7 @@ CWndVendorBuy::CWndVendorBuy( FLItemBase* pItemBase, int iIndex )
 CWndVendorBuy::~CWndVendorBuy()
 {
 
-} 
+}
 
 void CWndVendorBuy::OnDraw( C2DRender* p2DRender )
 {
@@ -53,7 +53,7 @@ void CWndVendorBuy::OnInitialUpdate()
 	FLSPrintf( str, _countof( str ), "%d", m_pItemBase->m_nCost * m_pItemBase->GetExtra() );
 	pWndStatic->SetTitle( CString( str ) );
 	pWndStatic->AddWndStyle(WSS_MONEY);
-	
+
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -62,7 +62,7 @@ void CWndVendorBuy::OnInitialUpdate()
 }
 
 BOOL CWndVendorBuy::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
-{ 
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_VENDOREX_BUY, 0, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -91,7 +91,7 @@ BOOL CWndVendorBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	CString str;
 
 	SetFocus();
-	
+
 	CWndStatic* pWndStatic;
 	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_BUYNUM );
 
@@ -161,7 +161,7 @@ BOOL CWndVendorBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 				CString str;
 				str.Format( "%d", m_pItemBase->GetExtra() );
-				
+
 				pWndStatic->SetTitle(str);
 			}
 			break;
@@ -180,7 +180,7 @@ BOOL CWndVendorBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	pWndStatic	= (CWndStatic*)GetDlgItem( WIDC_STATIC5 );
 	FLSPrintf( strstr, _countof( strstr ), "%d", m_pItemBase->m_nCost * nNum );
 	pWndStatic->SetTitle( CString( strstr ) );
-	
+
 	if( (message == WNM_CLICKED && nID == WIDC_OK) || message == EN_RETURN )
 	{
 		pWndStatic	= (CWndStatic*)GetDlgItem( WIDC_BUYNUM );
@@ -194,7 +194,7 @@ BOOL CWndVendorBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		if( g_pPlayer->GetGold() < ((FLItemElem*)m_pItemBase)->m_nCost * nBufNum )
 		{
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_GAME_LACKMONEY)), MB_OK, this );
-			return TRUE;			
+			return TRUE;
 		}
 
 		g_DPlay.SendBuyPVendorItem( pWndVendor->m_pVendor->GetId(), m_iIndex, m_pItemBase->m_dwItemId, nNum );
@@ -204,9 +204,9 @@ BOOL CWndVendorBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		Destroy();
 	}
-	
 
-	
+
+
 	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
@@ -229,7 +229,7 @@ int CWndVendorBuy::ProcessCalc(CALC_DATA calc, int num)
 		i = m_Calc.m_nValue - num;
 		return i;
 	}
-	
+
 	return 0;
 }
 
@@ -240,13 +240,13 @@ void CWndVendorBuy::OnChar(UINT nChar)
 	BOOL    bKeychar = FALSE;
 	CWndStatic* pWndStatic;
 	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_BUYNUM );
-	
+
 	str = pWndStatic->GetTitle();
 	nLen = str.GetLength();
 	char buffer[20] = { 0 };
 
 	SetFocus();
-	
+
 	switch( nChar )
 	{
 		case 27:
@@ -277,7 +277,7 @@ void CWndVendorBuy::OnChar(UINT nChar)
 		case '9':
 			bKeychar = TRUE;
 			break;
-	}	
+	}
 
 	if( bKeychar )
 	{
@@ -290,7 +290,7 @@ void CWndVendorBuy::OnChar(UINT nChar)
 		(str != "0") ? str.Format("%s%c", str.GetString(), nChar) : str.Format("%c", nChar);
 		pWndStatic->SetTitle(str);
 	}
-	
+
 	char strstr[64]	= { 0, };
 	int nNum	= atoi( pWndStatic->GetTitle() );
 	if(m_pItemBase && m_pItemBase->GetExtra() < nNum )
@@ -300,9 +300,8 @@ void CWndVendorBuy::OnChar(UINT nChar)
 		pWndStatic->SetTitle(str);
 		nNum = m_pItemBase->GetExtra();
 	}
-	
+
 	pWndStatic	= (CWndStatic*)GetDlgItem( WIDC_STATIC5 );
 	FLSPrintf( strstr, _countof( strstr ), "%d", m_pItemBase->m_nCost * nNum );
 	pWndStatic->SetTitle( CString( strstr ) );
 }
-

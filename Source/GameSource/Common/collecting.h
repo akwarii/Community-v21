@@ -36,7 +36,7 @@ public:
 #ifdef BATTERY_PREMIUM
 	std::vector<COLLECTING_ITEM>*	GetPremiumItemPtr( void )	{	return &m_aPremiumItem;	}
 #endif
-	
+
 #endif	// __WORLDSERVER
 
 private:

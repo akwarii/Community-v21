@@ -5,38 +5,38 @@
 
 /****************************************************
   WndId : APP_AWAKENING - Item awakening window
-  CtrlId : WIDC_TEXT1 - 
-  CtrlId : WIDC_STATIC1 - 
+  CtrlId : WIDC_TEXT1 -
+  CtrlId : WIDC_STATIC1 -
   CtrlId : WIDC_BUTTON1 - Button
 ****************************************************/
 //sun: 11, Awakening, blessing
 
 // gmpbigsun ( 10_04_05 ) : CWndAwakening class is not currently used
-CWndAwakening::CWndAwakening() 
+CWndAwakening::CWndAwakening()
 {
 	m_pItemElem  = NULL;
 	m_pEItemProp = NULL;
 	m_pText		 = NULL;
 	m_pTexture	 = NULL;
-} 
-CWndAwakening::~CWndAwakening() 
-{ 
-} 
-void CWndAwakening::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+CWndAwakening::~CWndAwakening()
+{
+}
+void CWndAwakening::OnDraw( C2DRender* p2DRender )
+{
 
 	LPWNDCTRL wndCtrl = GetWndCtrl( WIDC_STATIC1 );
-			
+
 	if(m_pTexture)
 		m_pTexture->Render( p2DRender, CPoint( wndCtrl->rect.left, wndCtrl->rect.top ) );
-		
-} 
+
+}
 
 BOOL CWndAwakening::process()
 {
 /*
 	PT_ITEM_SPEC pItemProp;
-	
+
 	if(m_pItemElem != NULL)
 	{
 		pItemProp = m_pItemElem->GetProp();
@@ -45,16 +45,16 @@ BOOL CWndAwakening::process()
 		{
 			m_pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ITEM, pItemProp->szIcon), 0xffff00ff );
 		}
-	} 
+	}
 */
 	return CWndBase::Process();
 
 }
 
-void CWndAwakening::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
+void CWndAwakening::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
 	// Code here
 	CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 
@@ -75,22 +75,22 @@ void CWndAwakening::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function the first time opens the window.
-BOOL CWndAwakening::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndAwakening::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_AWAKENING, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWnd::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWnd::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
 
 void CWndAwakening::OnDestroy()
@@ -102,26 +102,26 @@ void CWndAwakening::OnDestroy()
 	}
 }
 
-BOOL CWndAwakening::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndAwakening::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
-void CWndAwakening::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+void CWndAwakening::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndAwakening::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndAwakening::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 
-void CWndAwakening::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndAwakening::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
-BOOL CWndAwakening::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndAwakening::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 
 	if( nID == WIDC_BUTTON1 )
 	{
@@ -141,8 +141,8 @@ BOOL CWndAwakening::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndAwakening::OnLButtonDblClk( UINT nFlags, CPoint point )
 {
@@ -180,7 +180,7 @@ BOOL CWndAwakening::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_AWAKE_OR_BLESSEDNESS01 ) );
 		return FALSE;
 	}
-	
+
 	if(pTempElem != NULL)
 	{
 		if(m_pItemElem) m_pItemElem->SetExtra(0);
@@ -189,7 +189,7 @@ BOOL CWndAwakening::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		m_pItemElem->SetExtra(m_pItemElem->GetExtra()+1);
 		CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 		pButton->EnableWindow(TRUE);
-		
+
 		LPWNDCTRL wndCtrl = GetWndCtrl( WIDC_STATIC1 );
 		if(m_pEItemProp != NULL)
 		{
@@ -210,11 +210,11 @@ void CWndAwakening::SetDescription()
 
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "ItemAwakening.inc" ) ));
 	szChar = scanner.m_pProg;
-	
+
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString( szChar );
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 }
 
@@ -222,7 +222,7 @@ CWndSelectAwakeCase::CWndSelectAwakeCase( )
 : m_dwDeltaTime( 0 ),
 m_dwItemIndex( 0 ),
 m_pTexture( NULL ),
-m_pVertexBufferGauge(NULL), 
+m_pVertexBufferGauge(NULL),
 m_pTexGuage( NULL )
 {
 	m_dwTargetObjId = 0;
@@ -237,16 +237,16 @@ CWndSelectAwakeCase::~CWndSelectAwakeCase( )
 	DeleteDeviceObjects();
 }
 // Calling this function the first time opens the window.
-BOOL CWndSelectAwakeCase::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSelectAwakeCase::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_AWAKE_SELECTCASE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndSelectAwakeCase::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
+void CWndSelectAwakeCase::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
 	// Code here
 
 	// Part that moves the window to the center.
@@ -259,7 +259,7 @@ void CWndSelectAwakeCase::OnInitialUpdate()
 	PT_ITEM_SPEC pProp = g_xSpecManager->GetSpecItem( m_dwItemIndex );
 	if( pProp )
 		m_pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ITEM, pProp->szIcon ), 0xffff00ff );
-	
+
 	m_pTexGuage = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "Wndguage.tga"   ), 0xffff00ff );
 
 	if( !m_pTexGuage )
@@ -268,11 +268,11 @@ void CWndSelectAwakeCase::OnInitialUpdate()
 	AddWndStyle( WBS_MODAL );
 
 	RestoreDeviceObjects( );
-} 
+}
 
 
-BOOL CWndSelectAwakeCase::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndSelectAwakeCase::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_BUTTON1 || nID == WIDC_BUTTON2 ) {
 		const BYTE selectFlag = nID == WIDC_BUTTON1 ? _AWAKE_OLD_VALUE : _AWAKE_NEW_VALUE;
 		g_DPlay.SendSelectedAwakeningValue( m_dwTargetObjId, m_iSerialNum, selectFlag );
@@ -281,8 +281,8 @@ BOOL CWndSelectAwakeCase::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 		Destroy();
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 const static DWORD AWAKE_KEEP_TIME = 60000;	//60 seconds
 
@@ -291,8 +291,8 @@ BOOL CWndSelectAwakeCase::process()
 	return TRUE;
 }
 
-void CWndSelectAwakeCase::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndSelectAwakeCase::OnDraw( C2DRender* p2DRender )
+{
 	if( !g_pPlayer )
 		return;
 
@@ -307,11 +307,11 @@ void CWndSelectAwakeCase::OnDraw( C2DRender* p2DRender )
 
 	if( m_dwDeltaTime > AWAKE_KEEP_TIME )
 	{
-		//When the time limit passes, request with the current option 
+		//When the time limit passes, request with the current option
 		g_DPlay.SendSelectedAwakeningValue( m_dwTargetObjId, m_iSerialNum, _AWAKE_OLD_VALUE );
 
 		g_WndMng.PutString( GETTEXT( TID_GAME_REGARDLESS_USE02 ) );	//Selection time exceeded
-		
+
 		m_dwDeltaTime = 0;
 		Destroy();
 	}
@@ -337,10 +337,10 @@ void CWndSelectAwakeCase::OnDraw( C2DRender* p2DRender )
 	// draw icon
 	LPWNDCTRL wndCtrl = GetWndCtrl( WIDC_STATIC1 );
 	FLASSERT( wndCtrl );
-			
+
 	if(m_pTexture)
 		m_pTexture->Render( p2DRender, CPoint( wndCtrl->rect.left, wndCtrl->rect.top ) );
-} 
+}
 
 extern BOOL IsDst_Rate( int nDstParam );
 extern char *FindDstString( int nDstParam );
@@ -417,7 +417,7 @@ void CWndSelectAwakeCase::OutputOptionString( C2DRender* p2DRender, FLItemElem* 
 }
 
 void CWndSelectAwakeCase::SetData( DWORD dwObjId, SERIALNUMBER iSerialNum )
-{ 
+{
 	//Keep the data to send to the server, and extract the item Index to prepare to draw the icon
 	m_dwTargetObjId = dwObjId;
 	m_iSerialNum = iSerialNum;
@@ -441,20 +441,20 @@ HRESULT CWndSelectAwakeCase::RestoreDeviceObjects()
 {
 	CWndBase::RestoreDeviceObjects();
 	if( m_pVertexBufferGauge == NULL )
-		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6, 
-												 D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 
-												 D3DFVF_TEXTUREVERTEX2, 
-												 D3DPOOL_DEFAULT, 
-												 &m_pVertexBufferGauge, 
+		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6,
+												 D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC,
+												 D3DFVF_TEXTUREVERTEX2,
+												 D3DPOOL_DEFAULT,
+												 &m_pVertexBufferGauge,
 												 NULL);
 	FLASSERT(m_pVertexBufferGauge != NULL);
-	
+
 	return S_OK;
 }
 HRESULT CWndSelectAwakeCase::InvalidateDeviceObjects()
 {
 	CWndBase::InvalidateDeviceObjects();
-    SAFE_RELEASE( m_pVertexBufferGauge );
+	SAFE_RELEASE( m_pVertexBufferGauge );
 	return S_OK;
 }
 HRESULT CWndSelectAwakeCase::DeleteDeviceObjects()

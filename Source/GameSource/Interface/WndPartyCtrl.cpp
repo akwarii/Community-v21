@@ -16,7 +16,7 @@ extern CParty g_Party;
 // CWndPartyCtrl
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-CWndPartyCtrl::CWndPartyCtrl() 
+CWndPartyCtrl::CWndPartyCtrl()
 {
 	m_nCurSelect = -1;
 	m_bDrag = FALSE;
@@ -32,10 +32,10 @@ void CWndPartyCtrl::Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase* p
 	CWndBase::Create( WBS_CHILD, rect, pParentWnd, nID );
 }
 
-void CWndPartyCtrl::LoadListBoxScript(LPCTSTR lpFileName) 
+void CWndPartyCtrl::LoadListBoxScript(LPCTSTR lpFileName)
 {
-}	
-void CWndPartyCtrl::InterpriteScript(CScanner& scanner,CPtrArray& ptrArray) 
+}
+void CWndPartyCtrl::InterpriteScript(CScanner& scanner,CPtrArray& ptrArray)
 {
 }
 HRESULT CWndPartyCtrl::RestoreDeviceObjects()
@@ -44,7 +44,7 @@ HRESULT CWndPartyCtrl::RestoreDeviceObjects()
 
 	if( m_pVBGauge == NULL )
 		return m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, D3DFVF_TEXTUREVERTEX2, D3DPOOL_DEFAULT, &m_pVBGauge, NULL );
-	
+
 	return S_OK;
 }
 HRESULT CWndPartyCtrl::InvalidateDeviceObjects()
@@ -53,8 +53,8 @@ HRESULT CWndPartyCtrl::InvalidateDeviceObjects()
 
 	m_texGauEmptyNormal.Invalidate();
 	m_texGauFillNormal.Invalidate();
-	
-    SAFE_RELEASE( m_pVBGauge );
+
+	SAFE_RELEASE( m_pVBGauge );
 	return S_OK;
 }
 HRESULT CWndPartyCtrl::DeleteDeviceObjects()
@@ -63,7 +63,7 @@ HRESULT CWndPartyCtrl::DeleteDeviceObjects()
 
 	m_texGauEmptyNormal.DeleteDeviceObjects();
 	m_texGauFillNormal.DeleteDeviceObjects();
-	
+
 	SAFE_RELEASE( m_pVBGauge );
 	return S_OK;
 }
@@ -78,7 +78,7 @@ void CWndPartyCtrl::OnInitialUpdate()
 	m_texGauEmptyNormal.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "GauEmptySmall.bmp" ), 0xffff00ff, TRUE );
 	m_texGauFillNormal.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauFillSmall.bmp" ), 0xffff00ff, TRUE );
 }
-void CWndPartyCtrl::OnDraw( C2DRender* p2DRender ) 
+void CWndPartyCtrl::OnDraw( C2DRender* p2DRender )
 {
 	if( NULL == g_pPlayer )
 		return;
@@ -90,18 +90,18 @@ void CWndPartyCtrl::OnDraw( C2DRender* p2DRender )
 	CWndMessenger* pWndMessenger = (CWndMessenger*)GetWndBase( APP_MESSENGER_ );
 
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-	
+
 	int nMax = g_Party.m_nSizeofMember;
-	// If the visible count exceeds the page line count, adjust the visible count to the page line count 
+	// If the visible count exceeds the page line count, adjust the visible count to the page line count
 	if( nMax - m_wndScrollBar.GetScrollPos() > m_wndScrollBar.GetScrollPage() )
 		nMax = m_wndScrollBar.GetScrollPage() + m_wndScrollBar.GetScrollPos();
 	if( nMax < m_wndScrollBar.GetScrollPos() )
 		nMax = 0;
-	
+
 	TEXTUREVERTEX2* pVertex = new TEXTUREVERTEX2[ 6 * 2 * nMax ];
 	TEXTUREVERTEX2* pVertices = pVertex;
-	
-	for( int i = m_wndScrollBar.GetScrollPos(); i < nMax; i++ ) 
+
+	for( int i = m_wndScrollBar.GetScrollPos(); i < nMax; i++ )
 	{
 		CMover* pObjMember = prj.GetUserByID( g_Party.m_aMember[i].m_uPlayerId );
 		CString strMember;
@@ -109,36 +109,36 @@ void CWndPartyCtrl::OnDraw( C2DRender* p2DRender )
 		PlayerData* pPlayerData	= CPlayerDataCenter::GetInstance()->GetPlayerData( g_Party.m_aMember[i].m_uPlayerId );
 		int nJob	= pPlayerData->data.nJob;
 		int nSex	= pPlayerData->data.nSex;
-		
+
 		// Change color depending on state
 		DWORD dwColor = 0xff000000;
 		if( IsValidObj(pObjMember) )
 		{
-			if( pObjMember->GetHitPoint() == 0 ) 
+			if( pObjMember->GetHitPoint() == 0 )
 				dwColor = 0xffff0000; // Dead one
-			else 
-				if( ((FLOAT)pObjMember->GetHitPoint()) / ((FLOAT)pObjMember->GetMaxHitPoint()) < 0.1f ) 
+			else
+				if( ((FLOAT)pObjMember->GetHitPoint()) / ((FLOAT)pObjMember->GetMaxHitPoint()) < 0.1f )
 					dwColor = 0xffffff00; // One with HP at or below 10%
 			strMember.Format( "%d %s", pObjMember->GetLevel(), pObjMember->GetName() );
 		}
 		else
 		{
 			dwColor = 0xff878787; // Default is one not nearby
-			if( g_Party.m_aMember[ i ].m_bRemove ) 
+			if( g_Party.m_aMember[ i ].m_bRemove )
 				dwColor = 0xff000000; // One not on the server
 
 			strMember.Format( "?? %s", pPlayerData->szPlayer );				//sun: 11, Character info integration
 		}
 		if( i == m_nCurSelect )
-			dwColor = 0xff6060ff; 
+			dwColor = 0xff6060ff;
 
 		int x = 0, nWidth = m_rectClient.Width() - 10;// - 1;
 
 		CRect rect( x, pt.y, x + nWidth, pt.y + m_nFontHeight );
 
-		rect.SetRect( x + 20, pt.y + 18, x + nWidth - 10, pt.y + 30 ); 
+		rect.SetRect( x + 20, pt.y + 18, x + nWidth - 10, pt.y + 30 );
 		nWidth	= pObjMember ? pObjMember->GetHitPointPercent( rect.Width() ) : 0;
-		CRect rectTemp = rect; 
+		CRect rectTemp = rect;
 		rectTemp.right = rectTemp.left + nWidth;
 		if( rect.right < rectTemp.right )
 			rectTemp.right = rect.right;
@@ -146,9 +146,9 @@ void CWndPartyCtrl::OnDraw( C2DRender* p2DRender )
 		m_pTheme->RenderGauge( p2DRender, &rect, 0xffffffff, m_pVBGauge, &m_texGauEmptyNormal );
 		m_pTheme->RenderGauge( p2DRender, &rectTemp, 0x64ff0000, m_pVBGauge, &m_texGauFillNormal );
 
-		rect.SetRect( x + 3, pt.y, x + 3 + 32, pt.y + 6 + 32 ); 
+		rect.SetRect( x + 3, pt.y, x + 3 + 32, pt.y + 6 + 32 );
 
-		p2DRender->TextOut( x + 20, pt.y + 3, strMember, dwColor ); 
+		p2DRender->TextOut( x + 20, pt.y + 3, strMember, dwColor );
 
 		if( MAX_EXPERT <= nJob )
 		{
@@ -178,7 +178,7 @@ void CWndPartyCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 	CRect rect;
 
 	pt.y -= (m_nFontHeight + 3) * m_wndScrollBar.GetScrollPos();
-	for( int i = 0; i < g_Party.m_nSizeofMember; i++ ) 
+	for( int i = 0; i < g_Party.m_nSizeofMember; i++ )
 	{
 		CMover* pObjMember = prj.GetUserByID( g_Party.m_aMember[i].m_uPlayerId );
 		rect.SetRect( pt.x, pt.y, pt.x + m_rectWindow.Width() - m_wndScrollBar.GetClientRect().Width(), pt.y + m_nFontHeight );
@@ -186,9 +186,9 @@ void CWndPartyCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 		{
 			CMover* pObjMember = prj.GetUserByID( g_Party.m_aMember[ i ].m_uPlayerId );
 			m_nCurSelect = i;
-			if( g_pPlayer != pObjMember ) 
+			if( g_pPlayer != pObjMember )
 			{
-				if( IsValidObj(pObjMember ) ) 
+				if( IsValidObj(pObjMember ) )
 				{ // Skip those not on screen...
 					g_WorldMng()->SetObjFocus( pObjMember );
 					return;
@@ -206,13 +206,13 @@ void CWndPartyCtrl::OnLButtonDblClk( UINT nFlags, CPoint point )
 {
 	CPoint pt( 3, 3 );
 	CRect rect;
-	
+
 	int nMax = g_Party.m_nSizeofMember;
-	// If the visible count exceeds the page line count, adjust the visible count to the page line count 
+	// If the visible count exceeds the page line count, adjust the visible count to the page line count
 	if( nMax - m_wndScrollBar.GetScrollPos() > m_wndScrollBar.GetScrollPage() )
 		nMax = m_wndScrollBar.GetScrollPage();
-	
-	for( int i = m_wndScrollBar.GetScrollPos(); i < nMax; i++ ) 
+
+	for( int i = m_wndScrollBar.GetScrollPos(); i < nMax; i++ )
 	{
 		CMover* pObjMember = prj.GetUserByID( g_Party.m_aMember[i].m_uPlayerId );
 		rect.SetRect( pt.x, pt.y, pt.x + m_rectWindow.Width() - m_wndScrollBar.GetClientRect().Width(), pt.y + m_nFontHeight );
@@ -220,7 +220,7 @@ void CWndPartyCtrl::OnLButtonDblClk( UINT nFlags, CPoint point )
 		{
 			CMover* pObjMember = prj.GetUserByID( g_Party.m_aMember[ i ].m_uPlayerId );
 			m_nCurSelect = i;
-			if( g_pPlayer != pObjMember ) 
+			if( g_pPlayer != pObjMember )
 			{
 //sun: 11, Character info integration
 				CWndMessage* pWndMessage	= g_WndMng.OpenMessage( CPlayerDataCenter::GetInstance()->GetPlayerString( g_Party.m_aMember[ i ].m_uPlayerId ) );
@@ -282,7 +282,7 @@ void CWndPartyCtrl::PaintFrame( C2DRender* p2DRender )
 	p2DRender->RenderRect( rect, dwColor3 );
 
 	int nPage, nRange;
-	if( 1 ) 
+	if( 1 )
 	{
 		m_nFontHeight = 20;
 		nPage = GetClientRect().Height() / m_nFontHeight;

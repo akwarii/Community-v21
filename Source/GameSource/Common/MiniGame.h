@@ -12,7 +12,7 @@
 //sun: 10, __EVE_MINIGAME
 
 class FLWSUser;
-class CMiniGame  
+class CMiniGame
 {
 public:
 	enum { KAWIBAWIBO_WIN, KAWIBAWIBO_LOST, KAWIBAWIBO_DRAW, KAWIBAWIBO_FAILED, KAWIBAWIBO_GETITEM	};
@@ -32,7 +32,7 @@ public:
 			dwPer = 0;
 		};
 	};
-	
+
 	struct __ALPHABET
 	{
 		int		nPublic;	// Revealed letter positions
@@ -41,7 +41,7 @@ public:
 		std::vector<__ITEMGAME>	vecItem;	// Reward item
 		__ALPHABET():nPublic(1),strWord(_T("")), strQuestion(_T("")) {}
 	};
-	
+
 	struct __KAWIBAWIBORESULT
 	{
 		int		nMy;
@@ -58,9 +58,9 @@ public:
 		int		nItemCount;	// Item count
 		__KAWIBAWIBO()
 		{
-			dwDraw = 0;		
-			dwLost = 0;	
-			dwWin = 0;	
+			dwDraw = 0;
+			dwLost = 0;
+			dwWin = 0;
 			dwItemId = 0;
 			nItemCount = 0;
 		};
@@ -93,34 +93,34 @@ public:
 	int Result_Kawibawibo( FLWSUser* pUser );
 	BOOL ResultItem_Kawibawibo( FLWSUser* pUser );
 	__KAWIBAWIBO FindKawibawibo( int nWinCount );
-	
+
 	BOOL Result_Reassemble( FLWSUser* pUser, OBJID* objItemId, int nCount );
 	BOOL ResultItem_Reassemble( FLWSUser* pUser );
 	__ITEMGAME GetReassembleRandomItem();
 	void OpenWnd_Reassemble( FLWSUser* pUser );
-	
+
 	void OpenWnd_Alphabet( FLWSUser* pUser );
 	int Result_Alphabet( FLWSUser* pUser, OBJID* objItemId, int nCount, int nQuestionID );
 	BOOL ResultItem_Alphabet( FLWSUser* pUser, int nNum );
 	__ITEMGAME GetAlphabetRandomItem( int nNum );
 	char GetPublicCharacter( int nQuestionNum, int nPublicAlphabet );
-		
+
 	void OpenWnd_FiveSystem( FLWSUser* pUser );
 	void DestroyWnd_FiveSystem( FLWSUser* pUser );
 	int Bet_FiveSystem( FLWSUser* pUser, int nBetNum, int nBetPenya );
 	int Result_FiveSystem( FLWSUser* pUser );
 	BOOL ResultPenya_FiveSystem( FLWSUser* pUser, int nResult );
 #endif // __WORLDSERVER
-	
+
 	int m_nBetMinPenya;				// Five Bet - minimum bid amount
 	int m_nBetMaxPenya;				// Five Bet - maximum bid amount
 	int m_nMultiple;				// Five Bet - prize payout multiplier
-	
+
 	int m_nPayPenya;				// Penya spent on alphabet
-	
+
 	int nKawiBawiBo_MaxWin;			// Rock-paper-scissors max win streak index
 
-	std::vector<__ALPHABET>		m_vecAlphabet;	
+	std::vector<__ALPHABET>		m_vecAlphabet;
 	std::map<int, __KAWIBAWIBO>  m_mapKawiBawiBo;
 	std::map<int, __FIVESYSTEM>	m_mapFiveSystem;
 	std::vector<__ITEMGAME>		m_vecReassembleItem;

@@ -26,13 +26,13 @@ void	FLSpecManager::ClearSpec()
 	m_mapChargeZoneWorldByPointID.clear();
 	m_mapChargeZoneWorldByWorldID.clear();
 	m_mapTreasureChest.clear();
-	
+
 	for( SpecChargeZoneTicketMapItr kItr = m_mapChargeZoneTicket.begin(); kItr != m_mapChargeZoneTicket.end(); ++kItr )
 	{
 		kItr->second.clear();
 	}
 	m_mapChargeZoneTicket.clear();
-	
+
 	for( SpecTreasureKeyMapItr kItr = m_mapTreasureKey.begin(); kItr != m_mapTreasureKey.end(); ++kItr )
 	{
 		kItr->second.clear();
@@ -234,7 +234,7 @@ PT_CHARGE_ZONE_WORLD	FLSpecManager::GetSpecChargeZoneWorldByWorldID( DWORD dwWor
 bool	FLSpecManager::GetSpecChargeZoneWorldByItemID( DWORD dwItemID, SpecChargeZoneWorldMap* mapChargeZoneWorld )
 {
 	mapChargeZoneWorld->clear();
-	
+
 	SpecChargeZoneTicketVec vecTicket;
 
 	if( GetSpecChargeZoneTicket( dwItemID, &vecTicket ) == false )

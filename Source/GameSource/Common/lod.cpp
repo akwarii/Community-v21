@@ -4,16 +4,16 @@
 
 //  width unit
 //	128  1   = 0  1 ~ 1.9
-//	64   2   = 1  2 ~ 3 
+//	64   2   = 1  2 ~ 3
 //	32   4   = 2  4 ~ 7
-//	16   8   = 3  8 ~ 15  
+//	16   8   = 3  8 ~ 15
 //	8    16  = 4
 //	4    32  = 5
 //	2    64  = 6
 //	1    128 = 7 128 ~ 255
 
 int CLandscape::m_nWidthLinkMap[ MAX_LINKLEVEL ];
- 
+
 /*
 	100 0 "water_riverAni0039.dds" 0 ""
     101 0 "water_riverAni0040.dds" 0 ""
@@ -45,7 +45,7 @@ DWORD LODLEVELRANGE3 = (128*MPU);
 
 void SetLODDetail( int nDetail )
 {
-	switch( nDetail ) 
+	switch( nDetail )
 	{
 	case 0:
 		LODLEVELRANGE1 = (64*MPU);
@@ -86,17 +86,17 @@ void CPatch::Init( int heightX, int heightY, int worldX, int worldY, FLOAT *hMap
 
 void CPatch::Render(LPDIRECT3DDEVICE9 pd3dDevice,int X,int Y)
 {
-	if( pd3dDevice ) 
+	if( pd3dDevice )
 	{
 		DWORD nBaseVertexIndex = ((PATCH_SIZE+1)*(PATCH_SIZE+1)) * (Y*NUM_PATCHES_PER_SIDE+X);
 		pd3dDevice->SetIndices( g_pIB );
-		if( CWorld::m_bViewLODTerrain ) 
+		if( CWorld::m_bViewLODTerrain )
 		{
-			if(m_nLevel==3) 
+			if(m_nLevel==3)
 			{
 				pd3dDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, nBaseVertexIndex, 0, (PATCH_SIZE+1)*(PATCH_SIZE+1),g_anStartIndex[m_nLevel], 2 );
 			}
-			else 
+			else
 			{
 				if(m_nLevel!=m_nTopLevel)
 					pd3dDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, nBaseVertexIndex, 0,(PATCH_SIZE+1)*(PATCH_SIZE+1),g_anStartIndex[m_nLevel]+(g_anPrimitive[m_nLevel]*4+g_anPrimitiveA[m_nLevel]*0)*3, g_anPrimitiveA[m_nLevel] );
@@ -116,7 +116,7 @@ void CPatch::Render(LPDIRECT3DDEVICE9 pd3dDevice,int X,int Y)
 					pd3dDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, nBaseVertexIndex, 0,(PATCH_SIZE+1)*(PATCH_SIZE+1),g_anStartIndex[m_nLevel]+(g_anPrimitive[m_nLevel]*3)*3, g_anPrimitive[m_nLevel] );
 			}
 		}
-		else 
+		else
 		{
 			pd3dDevice->DrawIndexedPrimitive( D3DPT_TRIANGLELIST, nBaseVertexIndex, 0, (PATCH_SIZE+1)*(PATCH_SIZE+1),0, 128 );
 		}
@@ -159,49 +159,49 @@ void CPatch::CalculateBound()
 
 	m_vCenter=(m_avBounds[0]+m_avBounds[1]+m_avBounds[2]+m_avBounds[3]+m_avBounds[4]+m_avBounds[5]+m_avBounds[6]+m_avBounds[7])/8;
 
-	D3DXPlaneFromPoints( &m_aplaneBounds[0], &m_avBounds[0], 
+	D3DXPlaneFromPoints( &m_aplaneBounds[0], &m_avBounds[0],
 		&m_avBounds[1], &m_avBounds[2] ); // Near
-	D3DXPlaneFromPoints( &m_aplaneBounds[1], &m_avBounds[6], 
+	D3DXPlaneFromPoints( &m_aplaneBounds[1], &m_avBounds[6],
 		&m_avBounds[7], &m_avBounds[5] ); // Far
-	D3DXPlaneFromPoints( &m_aplaneBounds[2], &m_avBounds[2], 
+	D3DXPlaneFromPoints( &m_aplaneBounds[2], &m_avBounds[2],
 		&m_avBounds[6], &m_avBounds[4] ); // Left
-	D3DXPlaneFromPoints( &m_aplaneBounds[3], &m_avBounds[7], 
+	D3DXPlaneFromPoints( &m_aplaneBounds[3], &m_avBounds[7],
 		&m_avBounds[3], &m_avBounds[5] ); // Right
-	D3DXPlaneFromPoints( &m_aplaneBounds[4], &m_avBounds[2], 
+	D3DXPlaneFromPoints( &m_aplaneBounds[4], &m_avBounds[2],
 		&m_avBounds[3], &m_avBounds[6] ); // Top
-	D3DXPlaneFromPoints( &m_aplaneBounds[5], &m_avBounds[1], 
+	D3DXPlaneFromPoints( &m_aplaneBounds[5], &m_avBounds[1],
 		&m_avBounds[0], &m_avBounds[4] ); // Bottom
 }
 
 void CPatch::Cull()
 {
-    BYTE bOutside[8];
-    ZeroMemory( &bOutside, sizeof(bOutside) );
-    for( int iPoint = 0; iPoint < 8; iPoint++ )
-    {
-        for( int iPlane = 0; iPlane < 6; iPlane++ )
-        {
-            if( g_cullinfo.planeFrustum[iPlane].a * m_avBounds[iPoint].x +
-                g_cullinfo.planeFrustum[iPlane].b * m_avBounds[iPoint].y +
-                g_cullinfo.planeFrustum[iPlane].c * m_avBounds[iPoint].z +
-                g_cullinfo.planeFrustum[iPlane].d < 0)
-            {
-                bOutside[iPoint] |= (1 << iPlane);
-            }
-        }
-        if( bOutside[iPoint] == 0 )
+	BYTE bOutside[8];
+	ZeroMemory( &bOutside, sizeof(bOutside) );
+	for( int iPoint = 0; iPoint < 8; iPoint++ )
+	{
+		for( int iPlane = 0; iPlane < 6; iPlane++ )
+		{
+			if( g_cullinfo.planeFrustum[iPlane].a * m_avBounds[iPoint].x +
+				g_cullinfo.planeFrustum[iPlane].b * m_avBounds[iPoint].y +
+				g_cullinfo.planeFrustum[iPlane].c * m_avBounds[iPoint].z +
+				g_cullinfo.planeFrustum[iPlane].d < 0)
+			{
+				bOutside[iPoint] |= (1 << iPlane);
+			}
+		}
+		if( bOutside[iPoint] == 0 )
 		{
 			m_bVisible=TRUE;
 			CalculateLevel();
-            return ;
+			return ;
 		}
-    }
-    if( (bOutside[0] & bOutside[1] & bOutside[2] & bOutside[3] & 
-        bOutside[4] & bOutside[5] & bOutside[6] & bOutside[7]) != 0 )
-    {
+	}
+	if( (bOutside[0] & bOutside[1] & bOutside[2] & bOutside[3] &
+		bOutside[4] & bOutside[5] & bOutside[6] & bOutside[7]) != 0 )
+	{
 		m_bVisible=FALSE;
-        return ;
-    }
+		return ;
+	}
 	m_bVisible=TRUE;
 	if(CWorld::m_bViewLODTerrain) CalculateLevel();
 }
@@ -238,7 +238,7 @@ CLandscape::CLandscape()
 	m_pWaterVB = new WATERVERTEXBUFFER[ prj.m_terrainMng.m_nWaterFrame ];
 	for ( int loop = 0 ; loop < prj.m_terrainMng.m_nWaterFrame ; loop++ )
 		ZeroMemory( &m_pWaterVB[ loop ], sizeof( WATERVERTEXBUFFER ) );
-	
+
 
 	// 128 -> 32
 	// 32  -> 16
@@ -282,9 +282,9 @@ CLandscape::~CLandscape()
 		}
 		SAFE_DELETE_ARRAY( apObject );
 	}
-	for( int j = 0; j < MAX_LINKTYPE; j++ ) 
+	for( int j = 0; j < MAX_LINKTYPE; j++ )
 	{
-		for( int i = 0; i < MAX_LINKLEVEL; i++ ) 
+		for( int i = 0; i < MAX_LINKLEVEL; i++ )
 			SAFE_DELETE_ARRAY( m_apObjLink[j][i] );
 	}
 
@@ -304,19 +304,19 @@ HRESULT CLandscape::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice, CWorld* pWo
 	FreeTerrain();
 	m_pHeightMap = (FLOAT *)malloc( (MAP_SIZE+1) * (MAP_SIZE+1) * sizeof(FLOAT) );
 	ZeroMemory( m_aWaterHeight, NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE * sizeof( WATERHEIGHT) );
-	
+
 	return S_OK;
 }
 
 HRESULT CLandscape::RestoreDeviceObjects(LPDIRECT3DDEVICE9 pd3dDevice)
 {
-	if( m_pVB ) 
+	if( m_pVB )
 		return S_OK;
 
-	if(pd3dDevice) 
+	if(pd3dDevice)
 		pd3dDevice->CreateVertexBuffer( (PATCH_SIZE+1) * (PATCH_SIZE+1) * (NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE) *sizeof(D3DLANDSCAPEVERTEX),
 										  D3DUSAGE_WRITEONLY, 0, D3DPOOL_MANAGED, &m_pVB , NULL);
-	
+
 	CPatch *patch;
 	m_bDirty=TRUE;
 	for ( int Y=0; Y < NUM_PATCHES_PER_SIDE; Y++)
@@ -328,8 +328,8 @@ HRESULT CLandscape::RestoreDeviceObjects(LPDIRECT3DDEVICE9 pd3dDevice)
 		}
 	}
 	CalculateBound();
-	pd3dDevice->SetSamplerState( 1, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
-	pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
+	pd3dDevice->SetSamplerState( 1, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+	pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 
 	for( int i = 0; i < MAX_OBJARRAY; i++)
 	{
@@ -355,7 +355,7 @@ HRESULT CLandscape::MakeWaterVertexBuffer()
 	WATERVERTEX* pVerticesCloud;
 	m_nWaterVertexNum = 0;
 	m_nCloudVertexNum = 0;
-	
+
 	for ( int loop = 0 ; loop < prj.m_terrainMng.m_nWaterFrame ; loop++ )
 	{
 		SAFE_RELEASE( m_pWaterVB[ loop ].pVB );
@@ -385,7 +385,7 @@ HRESULT CLandscape::MakeWaterVertexBuffer()
 		if ( !m_pWaterVB[ loop ].WaterVertexNum )
 			continue;
 		hr = m_pd3dDevice->CreateVertexBuffer( m_pWaterVB[ loop ].WaterVertexNum * sizeof( WATERVERTEX ),
-			D3DUSAGE_WRITEONLY, D3DFVF_WATERVERTEX, D3DPOOL_MANAGED, 
+			D3DUSAGE_WRITEONLY, D3DFVF_WATERVERTEX, D3DPOOL_MANAGED,
 			&m_pWaterVB[ loop ].pVB, NULL );
 		if ( SUCCEEDED( hr ) )
 		{
@@ -399,9 +399,9 @@ HRESULT CLandscape::MakeWaterVertexBuffer()
 	{
 		hr = m_pd3dDevice->CreateVertexBuffer( m_nCloudVertexNum * sizeof( WATERVERTEX ),
 			D3DUSAGE_WRITEONLY, D3DFVF_WATERVERTEX, D3DPOOL_MANAGED, &m_pCloudVertexBuffer, NULL );
-		if( SUCCEEDED( hr ) ) 
+		if( SUCCEEDED( hr ) )
 			hr = m_pCloudVertexBuffer->Lock( 0, m_nCloudVertexNum * sizeof( WATERVERTEX ) , (void**)&pVerticesCloud, 0 );
-		if( FAILED( hr ) ) 
+		if( FAILED( hr ) )
 			return hr;
 	}
 	int nWorldX = m_nWorldX * MPU;
@@ -438,7 +438,7 @@ HRESULT CLandscape::MakeWaterVertexBuffer()
 					pVAWater[ loop ]->v     = 3.0f;
 					pVAWater[ loop ]->color  = 0xaaaaaaaa;
 					pVAWater[ loop ]++;
-					
+
 					pVAWater[ loop ]->p.x   = (FLOAT)( nWorldX + ( j * PATCH_SIZE * MPU ) + ( PATCH_SIZE * MPU ) );
 					pVAWater[ loop ]->p.y   = (FLOAT)( lpWaterHeight->byWaterHeight );////96.0f;
 					pVAWater[ loop ]->p.z   = (FLOAT)( nWorldZ + ( i * PATCH_SIZE * MPU ) );
@@ -449,9 +449,9 @@ HRESULT CLandscape::MakeWaterVertexBuffer()
 					pVAWater[ loop ]->v     = 0.0f;
 					pVAWater[ loop ]->color  = 0xaaaaaaaa;
 					pVAWater[ loop ]++;
-					
+
 					///////////////////////////////////////////
-					
+
 					pVAWater[ loop ]->p.x   = (FLOAT)( nWorldX + ( j * PATCH_SIZE * MPU ) );
 					pVAWater[ loop ]->p.y   = (FLOAT)( lpWaterHeight->byWaterHeight );////96.0f;
 					pVAWater[ loop ]->p.z   = (FLOAT)( nWorldZ + ( i * PATCH_SIZE * MPU ) + ( PATCH_SIZE * MPU ) );
@@ -462,7 +462,7 @@ HRESULT CLandscape::MakeWaterVertexBuffer()
 					pVAWater[ loop ]->v     = 3.0f;
 					pVAWater[ loop ]->color  = 0xaaaaaaaa;
 					pVAWater[ loop ]++;
-					
+
 					pVAWater[ loop ]->p.x   = (FLOAT)( nWorldX + ( j * PATCH_SIZE * MPU ) + ( PATCH_SIZE * MPU ) );
 					pVAWater[ loop ]->p.y   = (FLOAT)( lpWaterHeight->byWaterHeight );////96.0f;
 					pVAWater[ loop ]->p.z   = (FLOAT)( nWorldZ + ( i * PATCH_SIZE * MPU ) );
@@ -473,7 +473,7 @@ HRESULT CLandscape::MakeWaterVertexBuffer()
 					pVAWater[ loop ]->v     = 0.0f;
 					pVAWater[ loop ]->color  = 0xaaaaaaaa;
 					pVAWater[ loop ]++;
-					
+
 					pVAWater[ loop ]->p.x   = (FLOAT)( nWorldX + ( j * PATCH_SIZE * MPU ) + ( PATCH_SIZE * MPU ) );
 					pVAWater[ loop ]->p.y   = (FLOAT)( lpWaterHeight->byWaterHeight );////96.0f;
 					pVAWater[ loop ]->p.z   = (FLOAT)( nWorldZ + ( i * PATCH_SIZE * MPU ) + ( PATCH_SIZE * MPU ) );
@@ -501,7 +501,7 @@ HRESULT CLandscape::MakeWaterVertexBuffer()
 				pVerticesCloud->v     = 0.0f;
 				pVerticesCloud->color  = 0xaaaaaaaa;
 				pVerticesCloud++;
-				
+
 				pVerticesCloud->p.x   = (FLOAT)( nWorldX + ( j * PATCH_SIZE * MPU ) );
 				pVerticesCloud->p.y   = 0.0f;
 				pVerticesCloud->p.z   = (FLOAT)( nWorldZ + ( i * PATCH_SIZE * MPU ) + ( PATCH_SIZE * MPU ) );
@@ -512,7 +512,7 @@ HRESULT CLandscape::MakeWaterVertexBuffer()
 				pVerticesCloud->v     = 1.0f;
 				pVerticesCloud->color  = 0xaaaaaaaa;
 				pVerticesCloud++;
-				
+
 				pVerticesCloud->p.x   = (FLOAT)( nWorldX + ( j * PATCH_SIZE * MPU ) + ( PATCH_SIZE * MPU ) );
 				pVerticesCloud->p.y   = 0.0f;
 				pVerticesCloud->p.z   = (FLOAT)( nWorldZ + ( i * PATCH_SIZE * MPU ) );
@@ -523,9 +523,9 @@ HRESULT CLandscape::MakeWaterVertexBuffer()
 				pVerticesCloud->v     = 0.0f;
 				pVerticesCloud->color  = 0xaaaaaaaa;
 				pVerticesCloud++;
-				
+
 				//////////////////////////////////
-				
+
 				pVerticesCloud->p.x   = (FLOAT)( nWorldX + ( j * PATCH_SIZE * MPU ) );
 				pVerticesCloud->p.y   = 0.0f;
 				pVerticesCloud->p.z   = (FLOAT)( nWorldZ + ( i * PATCH_SIZE * MPU ) + ( PATCH_SIZE * MPU ) );
@@ -536,7 +536,7 @@ HRESULT CLandscape::MakeWaterVertexBuffer()
 				pVerticesCloud->v     = 1.0f;
 				pVerticesCloud->color  = 0xaaaaaaaa;
 				pVerticesCloud++;
-				
+
 				pVerticesCloud->p.x   = (FLOAT)( nWorldX + ( j * PATCH_SIZE * MPU ) + ( PATCH_SIZE * MPU ) );
 				pVerticesCloud->p.y   = 0.0f;
 				pVerticesCloud->p.z   = (FLOAT)( nWorldZ + ( i * PATCH_SIZE * MPU ) );
@@ -547,7 +547,7 @@ HRESULT CLandscape::MakeWaterVertexBuffer()
 				pVerticesCloud->v     = 0.0f;
 				pVerticesCloud->color  = 0xaaaaaaaa;
 				pVerticesCloud++;
-				
+
 				pVerticesCloud->p.x   = (FLOAT)( nWorldX + ( j * PATCH_SIZE * MPU ) + ( PATCH_SIZE * MPU ) );
 				pVerticesCloud->p.y   = 0.0f;
 				pVerticesCloud->p.z   = (FLOAT)( nWorldZ + ( i * PATCH_SIZE * MPU ) + ( PATCH_SIZE * MPU ) );
@@ -561,14 +561,14 @@ HRESULT CLandscape::MakeWaterVertexBuffer()
 			}
 		}
 	}
-	
+
 	for ( int loop = 0 ; loop < prj.m_terrainMng.m_nWaterFrame ; loop++ )
 	{
 		if ( !m_pWaterVB[ loop ].WaterVertexNum )
 			continue;
 		m_pWaterVB[ loop ].pVB->Unlock();
 	}
-	
+
 	if( m_nCloudVertexNum )
 		m_pCloudVertexBuffer->Unlock();
 
@@ -593,7 +593,7 @@ HRESULT CLandscape::InvalidateDeviceObjects()
 	for ( int loop =0 ; loop < prj.m_terrainMng.m_nWaterFrame ; loop++ )
 		SAFE_RELEASE( m_pWaterVB[ loop ].pVB );
 
-	
+
 	// The memory pool is default, so it is allocated in video memory. Therefore it
 	// must be destroyed in InvalidateDeviceObjects.
 	for( int i = 0; i < MAX_OBJARRAY; i++)
@@ -619,7 +619,7 @@ HRESULT CLandscape::DeleteDeviceObjects()
 				apObject[ j ]->m_pModel->DeleteDeviceObjects();
 		}
 	}
-	for( int i = 0; i < m_aLayer.GetSize(); i++ ) 
+	for( int i = 0; i < m_aLayer.GetSize(); i++ )
 	{
 		CLandLayer* pLandLayer = (CLandLayer*)m_aLayer.GetAt( i );
 		SAFE_RELEASE( pLandLayer->m_pLightMap );
@@ -641,14 +641,14 @@ void CLandscape::FreeTerrain()
 void CLandscape::ResetTerrain(DWORD dwInitHeight, BYTE* pHeightMap)
 {
 	int i,j;
-	if(pHeightMap) 
+	if(pHeightMap)
 	{
 		for( i = 0; i < (MAP_SIZE+1) * (MAP_SIZE+1); i++ )
 		{
 			m_pHeightMap[ i ] = (FLOAT)(pHeightMap[i]);
 		}
 	}
-	else 
+	else
 	{
 		for( i = 0; i < (MAP_SIZE+1) * (MAP_SIZE+1); i++ )
 			m_pHeightMap[ i ] = (FLOAT)dwInitHeight;
@@ -671,7 +671,7 @@ void CLandscape::SetVertices()
 {
 	CPatch *patch;
 	D3DLANDSCAPEVERTEX* pVB;
-	if(m_pVB) 
+	if(m_pVB)
 	{
 		m_pVB->Lock( 0, 0, (void**)&pVB, 0 );
 		int nV=0;
@@ -716,7 +716,7 @@ void CLandscape::SetVertices()
 								}
 								if( (i-1+Y*PATCH_SIZE)>0 && (j-1+X*PATCH_SIZE)>0 ) {
 									D3DXVec3Cross(&vTemp,FLTempAddr( vTempPos-v4 ),FLTempAddr( v4-v1 ));
-									vTempNormal+=vTemp; 
+									vTempNormal+=vTemp;
 								}
 								D3DXVec3Normalize(&(vTempNormal),&(vTempNormal));
 								pVB[nV].n=vTempNormal;
@@ -769,7 +769,7 @@ BOOL CLandscape::ForceTexture(LPDIRECT3DTEXTURE9 pNewTex)
 	CLandLayer* pLayer;
 
 
-	for(int i = 0; i < m_aLayer.GetSize(); i++ ) 
+	for(int i = 0; i < m_aLayer.GetSize(); i++ )
 	{
 		pLayer = (CLandLayer*)(m_aLayer[i]);
 
@@ -777,7 +777,7 @@ BOOL CLandscape::ForceTexture(LPDIRECT3DTEXTURE9 pNewTex)
 			continue;
 
 		prj.m_terrainMng.GetTerrain( pLayer->m_nTex )->m_pTexture = pNewTex;
-	}	
+	}
 
 	return TRUE;
 }
@@ -788,11 +788,11 @@ void CLandscape::RenderPatches()
 	CPatch* patch;
 	CLandLayer* pLayer;
 	int nBlendStatus=0;
-	
+
 	for(int i = 0; i < NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE; i++ )
 		m_abPatchRendered[ i ] = FALSE;
 
-	for( int i = 0; i < m_aLayer.GetSize(); i++ ) 
+	for( int i = 0; i < m_aLayer.GetSize(); i++ )
 	{
 		pLayer = (CLandLayer*)(m_aLayer[i]);
 
@@ -815,22 +815,22 @@ void CLandscape::RenderPatches()
 			for ( X=0; X < NUM_PATCHES_PER_SIDE; X++ )
 			{
 				patch = &(m_aPatches[Y][X]);
-				if( patch->isVisibile() ) 
+				if( patch->isVisibile() )
 				{
-					if(pLayer->m_aPatchEnable[X+Y*NUM_PATCHES_PER_SIDE] ) 
+					if(pLayer->m_aPatchEnable[X+Y*NUM_PATCHES_PER_SIDE] )
 					{
-						if(m_abPatchRendered[X+Y*NUM_PATCHES_PER_SIDE]) 
+						if(m_abPatchRendered[X+Y*NUM_PATCHES_PER_SIDE])
 						{
-							if( nBlendStatus == 0 )  
+							if( nBlendStatus == 0 )
 							{
 								m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_SELECTARG1);
 								nBlendStatus=1;
 							}
 						}
-						else 
+						else
 						{
 							m_abPatchRendered[X+Y*NUM_PATCHES_PER_SIDE]=TRUE;
-							if( nBlendStatus == 1 ) 
+							if( nBlendStatus == 1 )
 							{
 								m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE);
 								nBlendStatus=0;
@@ -859,7 +859,7 @@ HRESULT CLandscape::Render(LPDIRECT3DDEVICE9 pd3dDevice,BOOL bLod)
 	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE);
 
 
-	
+
 
 	m_pd3dDevice->SetVertexDeclaration( NULL );
 	m_pd3dDevice->SetVertexShader( NULL );
@@ -868,19 +868,19 @@ HRESULT CLandscape::Render(LPDIRECT3DDEVICE9 pd3dDevice,BOOL bLod)
 
 
 
-	
+
 /*
 	m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE,   TRUE );
 	m_pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE,   TRUE );
 	m_pd3dDevice->SetRenderState( D3DRS_ALPHAREF,        0x08 );
-	m_pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL   );		
+	m_pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_GREATEREQUAL   );
 */
 
 	RenderPatches();
 
 
 	return S_OK;
-	
+
 }
 //////////////////////////////////////////////////////////////
 HRESULT CLandscape::RenderWater( LPDIRECT3DDEVICE9 pd3dDevice )
@@ -895,7 +895,7 @@ HRESULT CLandscape::RenderWater( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
 	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE );
-	
+
 	m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE);
 	m_pd3dDevice->SetRenderState( D3DRS_SRCBLEND, D3DBLEND_SRCALPHA );
 	m_pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
@@ -923,13 +923,13 @@ HRESULT CLandscape::RenderWater( LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE);
 	pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_SRCALPHA );
 	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
-	
+
 	m_pd3dDevice->SetVertexShader( NULL );
-	m_pd3dDevice->SetFVF ( D3DFVF_WATERVERTEX ); 
+	m_pd3dDevice->SetFVF ( D3DFVF_WATERVERTEX );
 	//\tMultiple of these vertex buffers must be created so they can be drawn.
 
 	for ( int i = 0 ; i < prj.m_terrainMng.m_nWaterFrame ; i++)
-    {
+	{
 		if ( !m_pWaterVB[ i ].WaterVertexNum )
 			continue;
 
@@ -950,9 +950,9 @@ HRESULT CLandscape::RenderWater( LPDIRECT3DDEVICE9 pd3dDevice )
 
 		}
 		m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLELIST, 0, m_pWaterVB[ i ].WaterVertexNum / 3);
-    }
+	}
 
-	
+
 /*
 	pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 255, 0, 0, 0 ) );
 	// Naturally swap the sky texture according to time.
@@ -983,7 +983,7 @@ HRESULT CLandscape::RenderWater( LPDIRECT3DDEVICE9 pd3dDevice )
 #else
 		m_pd3dDevice->SetTexture( 0, prj.m_terrainMng.GetTerrain( 10 )->m_pTexture );
 #endif // __BS_CHANGEABLE_WORLD_SEACLOUD
-		
+
 		m_pd3dDevice->SetVertexShader( NULL );
 		m_pd3dDevice->SetFVF ( D3DFVF_WATERVERTEX );
 		m_pd3dDevice->SetStreamSource( 0, m_pCloudVertexBuffer, 0, sizeof( WATERVERTEX ) );
@@ -1016,7 +1016,7 @@ HRESULT CLandscape::RenderWater( LPDIRECT3DDEVICE9 pd3dDevice )
 //
 void CLandscape::CalculateBound()
 {
-	if( m_bDirty ) 
+	if( m_bDirty )
 	{
 		int i,j;
 		SetVertices();
@@ -1039,17 +1039,17 @@ void CLandscape::CalculateBound()
 		m_avBounds[6] = D3DXVECTOR3( (float)(m_nWorldX) * MPU, maxy, (float)(m_nWorldY+MAP_SIZE) * MPU ); // xYZ
 		m_avBounds[7] = D3DXVECTOR3( (float)(m_nWorldX+MAP_SIZE) * MPU, maxy, (float)(m_nWorldY+MAP_SIZE) * MPU); // XYZ
 
-		D3DXPlaneFromPoints( &m_aplaneBounds[0], &m_avBounds[0], 
+		D3DXPlaneFromPoints( &m_aplaneBounds[0], &m_avBounds[0],
 			&m_avBounds[1], &m_avBounds[2] ); // Near
-		D3DXPlaneFromPoints( &m_aplaneBounds[1], &m_avBounds[6], 
+		D3DXPlaneFromPoints( &m_aplaneBounds[1], &m_avBounds[6],
 			&m_avBounds[7], &m_avBounds[5] ); // Far
-		D3DXPlaneFromPoints( &m_aplaneBounds[2], &m_avBounds[2], 
+		D3DXPlaneFromPoints( &m_aplaneBounds[2], &m_avBounds[2],
 			&m_avBounds[6], &m_avBounds[4] ); // Left
-		D3DXPlaneFromPoints( &m_aplaneBounds[3], &m_avBounds[7], 
+		D3DXPlaneFromPoints( &m_aplaneBounds[3], &m_avBounds[7],
 			&m_avBounds[3], &m_avBounds[5] ); // Right
-		D3DXPlaneFromPoints( &m_aplaneBounds[4], &m_avBounds[2], 
+		D3DXPlaneFromPoints( &m_aplaneBounds[4], &m_avBounds[2],
 			&m_avBounds[3], &m_avBounds[6] ); // Top
-		D3DXPlaneFromPoints( &m_aplaneBounds[5], &m_avBounds[1], 
+		D3DXPlaneFromPoints( &m_aplaneBounds[5], &m_avBounds[1],
 			&m_avBounds[0], &m_avBounds[4] ); // Bottom
 
 		for(i=0;i<NUM_PATCHES_PER_SIDE;i++)
@@ -1109,34 +1109,34 @@ void CLandscape::UpdateCull()
 
 void CLandscape::Cull()
 {
-    BYTE bOutside[8];
-    ZeroMemory( &bOutside, sizeof(bOutside) );
-    for( int iPoint = 0; iPoint < 8; iPoint++ )
-    {
-        for( int iPlane = 0; iPlane < 6; iPlane++ )
-        {
-            if( g_cullinfo.planeFrustum[iPlane].a * m_avBounds[iPoint].x +
-                g_cullinfo.planeFrustum[iPlane].b * m_avBounds[iPoint].y +
-                g_cullinfo.planeFrustum[iPlane].c * m_avBounds[iPoint].z +
-                g_cullinfo.planeFrustum[iPlane].d < 0)
-            {
-                bOutside[iPoint] |= (1 << iPlane);
-            }
-        }
-        // If any point is inside all 6 frustum planes, it is inside
-        // the frustum, so the object must be rendered.
-        if( bOutside[iPoint] == 0 )
+	BYTE bOutside[8];
+	ZeroMemory( &bOutside, sizeof(bOutside) );
+	for( int iPoint = 0; iPoint < 8; iPoint++ )
+	{
+		for( int iPlane = 0; iPlane < 6; iPlane++ )
+		{
+			if( g_cullinfo.planeFrustum[iPlane].a * m_avBounds[iPoint].x +
+				g_cullinfo.planeFrustum[iPlane].b * m_avBounds[iPoint].y +
+				g_cullinfo.planeFrustum[iPlane].c * m_avBounds[iPoint].z +
+				g_cullinfo.planeFrustum[iPlane].d < 0)
+			{
+				bOutside[iPoint] |= (1 << iPlane);
+			}
+		}
+		// If any point is inside all 6 frustum planes, it is inside
+		// the frustum, so the object must be rendered.
+		if( bOutside[iPoint] == 0 )
 		{
 			m_bVisible=TRUE;
-            return ;
+			return ;
 		}
-    }
-    if( (bOutside[0] & bOutside[1] & bOutside[2] & bOutside[3] & 
-        bOutside[4] & bOutside[5] & bOutside[6] & bOutside[7]) != 0 )
-    {
+	}
+	if( (bOutside[0] & bOutside[1] & bOutside[2] & bOutside[3] &
+		bOutside[4] & bOutside[5] & bOutside[6] & bOutside[7]) != 0 )
+	{
 		m_bVisible=FALSE;
-        return ;
-    }
+		return ;
+	}
 	m_bVisible=TRUE;
 }
 
@@ -1164,7 +1164,7 @@ FLOAT CLandscape::GetHeight(FLOAT x,FLOAT z)
 
 FLOAT CLandscape::GetHeight_Fast(FLOAT x,FLOAT z)
 {
-	if( x < 0 || x > MAP_SIZE || z < 0 || z > MAP_SIZE) 
+	if( x < 0 || x > MAP_SIZE || z < 0 || z > MAP_SIZE)
 		return .0f;
 	int px,pz;
 	FLOAT dx,dz;
@@ -1177,7 +1177,7 @@ FLOAT CLandscape::GetHeight_Fast(FLOAT x,FLOAT z)
 
 FLOAT CLandscape::GetHeight(DWORD x,DWORD z)
 {
-	if(x<0 || x>MAP_SIZE || z<0 || z>MAP_SIZE) 
+	if(x<0 || x>MAP_SIZE || z<0 || z>MAP_SIZE)
 		return .0f;
 
 	return GetHeightMap(x+z*(MAP_SIZE+1));
@@ -1234,7 +1234,7 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 	file.Read( &nLayer, sizeof(BYTE) , 1 );
 	CLandLayer* pLayer;
 	WORD nTex;
-	for(int j = 0; j < nLayer; j++ )  
+	for(int j = 0; j < nLayer; j++ )
 	{
 		file.Read( &( nTex ), sizeof(WORD), 1 );
 
@@ -1244,7 +1244,7 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 			FLERROR_LOG( PROGRAM_NAME, _T( "m_dwVersion >= 4 " ) );	//Not supported yet
 			pLayer = NewLayer( nTex, TRUE );
 		}
-		else 
+		else
 			pLayer = NewLayer( nTex );
 
 		file.Read( pLayer->m_aPatchEnable, sizeof( BOOL ), NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE );
@@ -1255,10 +1255,10 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 		file.Read( dwLightMap, sizeof( DWORD ), MAP_SIZE * MAP_SIZE );
 		for( int i = 0; i < MAP_SIZE * MAP_SIZE; i++ )
 		{
-			((WORD *)rectLock.pBits)[i] = 
+			((WORD *)rectLock.pBits)[i] =
 			D3DCOLOR_ARGB16
-			( 
-				( dwLightMap[ i ] & 0xff000000 ) >> ( 24 ), 
+			(
+				( dwLightMap[ i ] & 0xff000000 ) >> ( 24 ),
 				( dwLightMap[ i ] & 0x00ff0000 ) >> ( 16 ),
 				( dwLightMap[ i ] & 0x0000ff00 ) >> (  8 ),
 				( dwLightMap[ i ] & 0x000000ff )
@@ -1271,12 +1271,12 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 	}
 	// Delete if there is no texture in the layer
 	int nMaxLayer = m_aLayer.GetSize();
-	for( int j = 0; j < nMaxLayer; j++ )  
+	for( int j = 0; j < nMaxLayer; j++ )
 	{
 		CLandLayer* pLayer = (CLandLayer*)m_aLayer.GetAt( j );
 		if( prj.m_terrainMng.GetTerrain( pLayer->m_nTex )->m_pTexture == NULL )
 			prj.m_terrainMng.LoadTexture( pLayer->m_nTex );
-		
+
 		if( prj.m_terrainMng.GetTerrain( pLayer->m_nTex )->m_pTexture == NULL )
 		{
 			SAFE_DELETE( pLayer );
@@ -1290,7 +1290,7 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 	MakeWaterVertexBuffer();
 	MakeLandAttrVertexBuffer();
 
-	
+
 
 	// Read Objects
 	CObj** apObject = m_apObject[ OT_OBJ ];
@@ -1300,7 +1300,7 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 	for( int i = 0; i < (int)( dwObjNum ); i++ )
 	{
 		CObj* pObj = ::ReadObj( &file );
-		if( m_dwVersion >= 1 )	
+		if( m_dwVersion >= 1 )
 		{
 			pObj->m_vPos.x += xx * LANDREALSCALE;
 			pObj->m_vPos.z += yy * LANDREALSCALE;
@@ -1347,7 +1347,7 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 		for( int i = 0; i < (int)( dwObjNum ); i++ )
 		{
 			CSfx* pObj = (CSfx*)::ReadObj( &file );
-			if( m_dwVersion >= 1 )	
+			if( m_dwVersion >= 1 )
 			{
 				pObj->m_vPos.x += xx  * LANDREALSCALE;
 				pObj->m_vPos.z += yy * LANDREALSCALE;
@@ -1373,9 +1373,9 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 //
 /*
 	1 = 0  1 ~ 1.9
-	2 = 1  2 ~ 3 
+	2 = 1  2 ~ 3
 	4 = 2  4 ~ 7
-	8  = 3  8 ~ 15  
+	8  = 3  8 ~ 15
 	16 = 4
 	32 = 5
 	64  = 6
@@ -1397,7 +1397,7 @@ BOOL CLandscape::InsertObjLink( CObj* pObj )
 	int nPos = ((int)vPos.z / nUnit ) * nMaxWidth + ((int)vPos.x / nUnit );
 	if( nPos >= 0 && nPos < nMaxWidth * nMaxWidth )
 	{
-		CObj* pBegObj 
+		CObj* pBegObj
 			= aObjLinkMap[ nPos ];
 		if( pBegObj )
 		{
@@ -1408,7 +1408,7 @@ BOOL CLandscape::InsertObjLink( CObj* pObj )
 			}
 			pBegObj->InsNextNode(pObj);
 		}
-		else 
+		else
 		{
 			aObjLinkMap[nPos] = pObj;
 			if( pObj->m_pNext || pObj->m_pPrev )
@@ -1538,26 +1538,26 @@ int CLandscape::GetObjArraySize()
 CLandLayer* CLandscape::NewLayer( WORD nTex, BOOL bOverlap )
 {
 	CLandLayer* pLayer = NULL;
-	
+
 	//gmpbigsun( 20100913 ) : Search existing layers only when the layer is not a duplicate layer.
 	if( FALSE == bOverlap )
 	{
-		for(int i = 0; i < m_aLayer.GetSize(); ++i) 
+		for(int i = 0; i < m_aLayer.GetSize(); ++i)
 		{
 			pLayer = (CLandLayer*)(m_aLayer.GetAt(i));
-			if( pLayer->m_nTex == nTex ) 
+			if( pLayer->m_nTex == nTex )
 				return pLayer;
 		}
 	}
 
 	pLayer = new CLandLayer(m_pd3dDevice,nTex);
 	const int MAX_PATCHES = NUM_PATCHES_PER_SIDE*NUM_PATCHES_PER_SIDE;
-	if( m_aLayer.GetSize() == 0 ) 
+	if( m_aLayer.GetSize() == 0 )
 	{
-		for(int i=0;i<MAX_PATCHES;++i) 
+		for(int i=0;i<MAX_PATCHES;++i)
 			pLayer->m_aPatchEnable[i]=TRUE;
 	}
-	else 
+	else
 	{
 		DWORD color = 0;
 		CLandLayer* pTempLayer = (CLandLayer*)m_aLayer[0];
@@ -1565,12 +1565,12 @@ CLandLayer* CLandscape::NewLayer( WORD nTex, BOOL bOverlap )
 		D3DLOCKED_RECT rectLock;
 		pLayer->m_pLightMap->LockRect( 0 , &rectLock, 0, 0);
 		const int MAX_MAPSIZE = MAP_SIZE * MAP_SIZE;
-		for( int i = 0; i < MAX_MAPSIZE; ++i ) 
+		for( int i = 0; i < MAX_MAPSIZE; ++i )
 		{
 			((WORD *)rectLock.pBits)[i]=0;//color;
 		}
 		pLayer->m_pLightMap->UnlockRect(0);
-		for(int i=0;i<MAX_PATCHES;++i) 
+		for(int i=0;i<MAX_PATCHES;++i)
 			pLayer->m_aPatchEnable[i]=FALSE;
 	}
 	m_aLayer.Add(pLayer);
@@ -1580,7 +1580,7 @@ CLandLayer* CLandscape::NewLayer( WORD nTex, BOOL bOverlap )
 
 int CLandscape::GetHeightAttribute( int x, int z )
 {
-	if( x < 0 || x > MAP_SIZE || z < 0 || z > MAP_SIZE ) 
+	if( x < 0 || x > MAP_SIZE || z < 0 || z > MAP_SIZE )
 		return -1;
 	FLOAT fHeight = m_pHeightMap[ x + z * ( MAP_SIZE + 1 ) ];
 	if( fHeight >= HGT_NOWALK )
@@ -1599,32 +1599,32 @@ int CLandscape::GetHeightAttribute( int x, int z )
 
 LPWATERHEIGHT CLandscape::GetWaterHeight( int x, int z )
 {
-	return &m_aWaterHeight[ x + z * NUM_PATCHES_PER_SIDE ]; 
+	return &m_aWaterHeight[ x + z * NUM_PATCHES_PER_SIDE ];
 }
 
-FLOAT CLandscape::GetHeightMap( int nOffset ) 
-{ 
+FLOAT CLandscape::GetHeightMap( int nOffset )
+{
 	FLOAT fHeight = m_pHeightMap[ nOffset ];
 	if( fHeight >= HGT_NOWALK ) {
 		if( fHeight >= HGT_DIE )
-			return m_pHeightMap[ nOffset ] - HGT_DIE; 
+			return m_pHeightMap[ nOffset ] - HGT_DIE;
 		if( fHeight >= HGT_NOMOVE )
-			return m_pHeightMap[ nOffset ] - HGT_NOMOVE; 
+			return m_pHeightMap[ nOffset ] - HGT_NOMOVE;
 		if( fHeight >= HGT_NOFLY )
-			return m_pHeightMap[ nOffset ] - HGT_NOFLY; 
-		return m_pHeightMap[ nOffset ] - HGT_NOWALK; 
+			return m_pHeightMap[ nOffset ] - HGT_NOFLY;
+		return m_pHeightMap[ nOffset ] - HGT_NOWALK;
 	}
-	return fHeight;	
+	return fHeight;
 }
 
 
-CLandLayer::CLandLayer(LPDIRECT3DDEVICE9 pd3dDevice,WORD nTex) 
+CLandLayer::CLandLayer(LPDIRECT3DDEVICE9 pd3dDevice,WORD nTex)
 {
 	m_pLightMap = NULL;
 	m_bVisible = TRUE;
 	m_nTex = nTex;
 
-	if( pd3dDevice ) 
+	if( pd3dDevice )
 	{
 	#ifdef __16BITLIGHT
 		pd3dDevice->CreateTexture( MAP_SIZE, MAP_SIZE, 1, 0, D3DFMT_A4R4G4B4, D3DPOOL_MANAGED,
@@ -1644,55 +1644,12 @@ CLandLayer::CLandLayer(LPDIRECT3DDEVICE9 pd3dDevice,WORD nTex)
 	#endif
 		m_pLightMap->UnlockRect( 0 );
 
-		for( int i = 0; i < NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE; i++ ) 
+		for( int i = 0; i < NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE; i++ )
 			m_aPatchEnable[ i ]=FALSE;
 	}
 }
 
-CLandLayer::~CLandLayer() 
+CLandLayer::~CLandLayer()
 {
 	SAFE_RELEASE( m_pLightMap );
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

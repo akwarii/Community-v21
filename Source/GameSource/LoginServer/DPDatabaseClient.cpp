@@ -49,7 +49,7 @@ void CDPDatabaseClient::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSi
 	CAr ar( lpBuf, uBufSize );
 	GETTYPE( ar );
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
-	
+
 	if( pfn ) {
 		( this->*( pfn ) )( ar, dpidUser, lpBuf, uBufSize );
 	}
@@ -64,7 +64,7 @@ void CDPDatabaseClient::SendLeave( const char* lpszAccount, u_long idPlayer, DWO
 	FLERROR_LOG( PROGRAM_NAME, _T( "Login CDPDatabaseClient::SendLeave (%s)" ), lpszAccount );
 #endif
 
-			
+
 	BEFORESENDSOLE( ar, PACKETTYPE_LEAVE, DPID_UNKNOWN );
 	ar.WriteString( lpszAccount );
 	ar << idPlayer;
@@ -122,7 +122,7 @@ void CDPDatabaseClient::OnOneHourNotify( CAr & ar, DPID /*dpid*/, LPBYTE /*lpBuf
 {
 	char lpszAccount[MAX_ACCOUNT]	= { 0, };
 	ar.ReadString( lpszAccount, _countof( lpszAccount ) );
-	
+
 	CMclAutoLock	Lock( g_UserMng.m_AddRemoveLock );
 	CUser* pUser	= g_UserMng.GetUser( lpszAccount );
 	if( pUser )

@@ -3,8 +3,8 @@
 #ifdef __CLIENT
 #include "TeleportationIconInfo.h"
 //-----------------------------------------------------------------------------
-TeleportationIconInfo::TeleportationIconInfo( void ) : 
-m_nIndex( -1 ), 
+TeleportationIconInfo::TeleportationIconInfo( void ) :
+m_nIndex( -1 ),
 m_pointIcon( -1, -1 )
 {
 }

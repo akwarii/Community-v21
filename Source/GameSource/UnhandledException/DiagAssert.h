@@ -306,5 +306,3 @@ void BUGSUTIL_DLLINTERFACE __stdcall
 #endif  //__cplusplus
 
 #endif  // _DIAGASSERT_H
-
-

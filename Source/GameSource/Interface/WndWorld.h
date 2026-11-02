@@ -41,14 +41,14 @@ public:
 	void Render( CPoint ptBegin, C2DRender* p2DRender );
 	void AddCaption( LPCTSTR lpszCaption, CD3DFontAPI* pFont, BOOL bChatLog = TRUE, DWORD dwColor = D3DCOLOR_ARGB(  255, 255, 255, 255 ) );
 
-    // Initializing and destroying device-dependent objects
-    HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
-    HRESULT DeleteDeviceObjects();
-    HRESULT RestoreDeviceObjects();
-    HRESULT InvalidateDeviceObjects();
+	// Initializing and destroying device-dependent objects
+	HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
+	HRESULT DeleteDeviceObjects();
+	HRESULT RestoreDeviceObjects();
+	HRESULT InvalidateDeviceObjects();
 };
 
-class CCapTime 
+class CCapTime
 {
 public:
 	CD3DFontAPI* m_pFont;
@@ -68,16 +68,16 @@ public:
 	void Process();
 	void Render( CPoint ptBegin, C2DRender* p2DRender );
 	void SetTime( int nTime, CD3DFontAPI* pFont );
-    HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
-    HRESULT DeleteDeviceObjects();
-    HRESULT RestoreDeviceObjects();
-    HRESULT InvalidateDeviceObjects();
+	HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
+	HRESULT DeleteDeviceObjects();
+	HRESULT RestoreDeviceObjects();
+	HRESULT InvalidateDeviceObjects();
 };
 
 extern CCapTime g_CapTime;
 extern CCaption g_Caption1;
 //////////////////////////////////////////////////////////////////////////////////////
-// World 
+// World
 //
 #define NEXTSKILL_NONE				0xffffffff	// Do not use next skill
 #define NEXTSKILL_ACTIONSLOT		0x7fffffff	// Use next skill as action slot
@@ -104,9 +104,9 @@ SET_NAVIGATOR;
 
 struct BUFFICON_INFO
 {
-	CPoint	pt;			// render position 
-	int		nCount;		// Number drawn 
-	int		nDelta;		// Coordinates to move to 
+	CPoint	pt;			// render position
+	int		nCount;		// Number drawn
+	int		nDelta;		// Coordinates to move to
 };
 
 struct BUFFICONRECT_INFO
@@ -135,7 +135,7 @@ public:
 							~CAdvMgr( void );
 
 	void 					Init( CWndBase* pParentWnd );
-	void 					AddAdvButton( DWORD dwid, BOOL bForced = FALSE );	
+	void 					AddAdvButton( DWORD dwid, BOOL bForced = FALSE );
 	void					DeleteButton(DWORD dwID);
 	BOOL					RunButton( DWORD dwID );
 	void 					RemoveButton( void );
@@ -220,7 +220,7 @@ public:
 	CObj*		m_pSelectRenderObj;
 
 	CAdvMgr*	GetAdvMgr() { return &m_AdvMgr; }
-	
+
 	BOOL	m_IsMailTexRender;
 	BOOL	m_bCtrlInfo;
 	BOOL	m_bCtrlPushed;
@@ -252,7 +252,7 @@ public:
 	CTimer m_timerLButtonDown;
 	CTimer m_timerRButtonDown;
 	//CTimer m_timerSpell;
-	DWORD  m_dwPowerTick;				// Start time used for the pattern of holding the mouse button to charge an attack 
+	DWORD  m_dwPowerTick;				// Start time used for the pattern of holding the mouse button to charge an attack
 	CTimer m_timerAutoRun;
 	CTimer m_timerAutoRunPush;
 	CTimer m_timerAutoRunBlock;
@@ -279,27 +279,27 @@ public:
 
 	//CWndTradeGold* m_pWndTradeGold;
 	int		m_nMouseMode;		// While flying. 0: right button + drag rotates the broom   1: plain drag rotates the broom.
-	
+
 	int		ControlPlayer( DWORD dwMessage, CPoint point );
 	int		ControlGround( DWORD dwMessage, CPoint point );
 	int		ControlFlying( DWORD dwMessage, CPoint point );
 	int		ControlShip( DWORD dwMessage, CPoint point );
-	
+
 	//CTexture m_texTargetGauge;
 	CModelObject m_meshArrow; // Arrow object that indicates the direction of the target.
-	
+
 	CModelObject	m_meshArrowWanted; // Arrow object that indicates the direction of the target.
 	BOOL			m_bRenderArrowWanted;
 	DWORD			m_dwRenderArrowTime;
 	D3DXVECTOR3		m_v3Dest;
 	void			SetRenderArrowWanted( BOOL b, D3DXVECTOR3 vDest ) { m_v3Dest = vDest; m_bRenderArrowWanted = b; m_dwRenderArrowTime = g_tmCurrent; }
-	
+
 	void RenderArrow();
 	BOOL UseSkillToFocusObj( CCtrl* pFocusObj );
 	void GetBoundRect( CObj* pObj, CRect* pRect );
 
 	void RenderArrow_Text( LPDIRECT3DDEVICE9 pDevice, const D3DXVECTOR3& vDest, const D3DXMATRIX& mat );	//gmpbigsun : refactoring
-	
+
 	CDWordArray		m_aFlyTarget;
 
 	DWORD	m_dwNextSkill;		// Reserve a skill while attacking.
@@ -313,7 +313,7 @@ public:
 	std::multimap< int, CString >	m_mmapGuildCombat_GuildPrecedence;
 	std::multimap< int, u_long >		m_mmapGuildCombat_PlayerPrecedence;
 	std::vector  < __GUILDRATE >		m_vecGuildCombat_GuildStatus;
-	std::map< u_long, std::vector<__GCWARSTATE> >  m_mapGC_GuildStatus;	
+	std::map< u_long, std::vector<__GCWARSTATE> >  m_mapGC_GuildStatus;
 
 	CWndBase* m_pWndBuffStatus;		// sun 8th buff window related application
 
@@ -353,14 +353,14 @@ public:
 	CTexture*			m_dwSMResistItemTexture[10];
 	BOOL				m_bSMFlsh[SM_MAX];
 	int					m_nSMAlpha[SM_MAX];
-	CWndGuideSystem*    m_pWndGuideSystem;	
+	CWndGuideSystem*    m_pWndGuideSystem;
 
 	void UseSkill();
 	DWORD m_dwDropTime;
 	CTexturePack m_texFontDigital;	// Digital-style font (used for flight speed)
-	
+
 	static D3DXVECTOR3 m_vTerrainPoint;
-	
+
 	CRect m_rectSelectBegine;
 	BOOL m_bNewSelect;
 	//CObj* m_pSelectObj;
@@ -380,9 +380,9 @@ public:
 
 	int		n_nMoverSelectCount;
 	DWORD	m_dwGuildCombatTime;
-	
+
 	__PGUEST_TIME_TEXT m_QuestTime;
-	
+
 	char	m_szGuildCombatStr[64];
 	struct __GuildCombatJoin
 	{
@@ -398,7 +398,7 @@ public:
 
 	CWndButton m_wndMenu;
 	D3DXVECTOR3		m_vTelePos;
-	void SetMouseMode( int nMode ) 
+	void SetMouseMode( int nMode )
 	{
 		m_nMouseMode = nMode;
 		if( nMode == 0 )
@@ -422,7 +422,7 @@ public:
 	{
 		m_aFlyTarget.Add( idMover );
 	}
-	
+
 	OBJID	m_objidTracking;
 	void	ClearTracking();
 
@@ -480,7 +480,7 @@ public:
 	float m_fEffectTime_StateStart;
 	CTexture* m_pTextureStageStart;
 
-	void DrawSecretRoomGuildInfo(C2DRender *p2DRender, BOOL bIsMyGuild, int nRank, __SRGUILDINFO stGuildInfo, CPoint ptRank, CPoint ptLogo, 
+	void DrawSecretRoomGuildInfo(C2DRender *p2DRender, BOOL bIsMyGuild, int nRank, __SRGUILDINFO stGuildInfo, CPoint ptRank, CPoint ptLogo,
 		CPoint ptGName, CPoint ptHypoon, CPoint ptState, float fLogoScaleX, float fLogoScaleY, CRect rectBg);
 	void DrawSecretRoomInfo(C2DRender *p2DRender);
 	void DrawMyGuildKillCount(C2DRender *p2DRender, __SRGUILDINFO stGuildInfo, CPoint ptState, int nMax);
@@ -490,7 +490,7 @@ public:
 	void InviteParty( u_long uidPlayer );
 	void InviteCompany( OBJID objId );
 
-	virtual void OnDraw(C2DRender* p2DRender); 
+	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
 	virtual BOOL Initialize(CWndBase* pWndParent = NULL,DWORD dwWndId = 0);
 	// message
@@ -517,7 +517,7 @@ public:
 	virtual BOOL OnDropIcon( LPSHORTCUT pShortcut, CPoint point = 0 );
 	virtual	void SetWndRect( CRect rectWnd, BOOL bOnSize = TRUE);
 	virtual void OnMouseWndSurface( CPoint point );
-	
+
 	BOOL UseFocusObj( CCtrl* pFocusObj );
 
 	virtual HRESULT RestoreDeviceObjects();
@@ -532,7 +532,7 @@ private:
 	void	ShowMoverMenu( CMover* pTarget );
 	int		GetGaugePower( int* pnValue );
 
-	void	ShowCCtrlMenu( CCtrl* pCCtrl );		
+	void	ShowCCtrlMenu( CCtrl* pCCtrl );
 	BOOL MenuException( CPoint point );	// Exceptions that must be handled before showing the menu
 
 	bool	CheckOpenedUI( UINT nUIID );

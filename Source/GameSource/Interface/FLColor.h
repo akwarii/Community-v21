@@ -35,7 +35,7 @@ typedef struct stFLWndButton
 			m_stMainMenuCheckIcon.SetColorInfo( 0, 0, 0 );
 
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stHighLightFill.SetColorInfo( 200, 200, 200, 155 );
@@ -73,23 +73,23 @@ typedef struct stFLWndPartyInfo
 			m_stStatusBoxOutLine.SetColorInfo( 0, 0, 0 );
 
 			m_stStatusBoxFill_Normal.SetColorInfo( 0, 0, 255 );
-			m_stStatusBoxFill_Die.SetColorInfo( 255, 0, 0 );					
-			m_stStatusBoxFill_LowHP.SetColorInfo( 255, 255, 0 );				
-			m_stStatusBoxFill_NotFoundFromAround.SetColorInfo( 135, 135, 135 );	
-			m_stStatusBoxFill_Disconnect.SetColorInfo( 0, 0, 0 );	
+			m_stStatusBoxFill_Die.SetColorInfo( 255, 0, 0 );
+			m_stStatusBoxFill_LowHP.SetColorInfo( 255, 255, 0 );
+			m_stStatusBoxFill_NotFoundFromAround.SetColorInfo( 135, 135, 135 );
+			m_stStatusBoxFill_Disconnect.SetColorInfo( 0, 0, 0 );
 
 			m_stSelectMember.SetColorInfo( 255, 255, 0, 96 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stStatusBoxOutLine.SetColorInfo( 255, 255, 255 );
 
-			m_stStatusBoxFill_Normal.SetColorInfo( 0, 138, 255 );				
-			m_stStatusBoxFill_Die.SetColorInfo( 115, 0, 0 );					
-			m_stStatusBoxFill_LowHP.SetColorInfo( 192, 104, 1 );				
-			m_stStatusBoxFill_NotFoundFromAround.SetColorInfo( 135, 135, 135 );	
-			m_stStatusBoxFill_Disconnect.SetColorInfo( 15, 39, 39 );			
+			m_stStatusBoxFill_Normal.SetColorInfo( 0, 138, 255 );
+			m_stStatusBoxFill_Die.SetColorInfo( 115, 0, 0 );
+			m_stStatusBoxFill_LowHP.SetColorInfo( 192, 104, 1 );
+			m_stStatusBoxFill_NotFoundFromAround.SetColorInfo( 135, 135, 135 );
+			m_stStatusBoxFill_Disconnect.SetColorInfo( 15, 39, 39 );
 
 			m_stSelectMember.SetColorInfo( 255, 245, 140, 96 );
 		}
@@ -111,7 +111,7 @@ typedef struct stFLWndGuildHousing
 		{
 			m_stSelectBoxFill.SetColorInfo( 255, 0, 0, 85 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stSelectBoxFill.SetColorInfo( 255, 0, 0, 85 );
@@ -123,7 +123,7 @@ typedef struct stFLWndGuildHousing
 
 
 //---------------------------------------------------------------------------------------------
-// Placing furniture in window guild housing 
+// Placing furniture in window guild housing
 //---------------------------------------------------------------------------------------------
 typedef struct stFLWndGHousingShowOneUnit
 {
@@ -135,7 +135,7 @@ typedef struct stFLWndGHousingShowOneUnit
 		{
 			m_stBoxFill.SetColorInfo( 255, 0, 0, 85 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stBoxFill.SetColorInfo( 255, 0, 0, 85 );
@@ -164,7 +164,7 @@ typedef struct stFLWndGuildCombatRank_Class
 
 			m_stSelectBoxFill.SetColorInfo( 0, 0, 0, 64 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stLineUp.SetColorInfo( 246, 204, 77, 255 );

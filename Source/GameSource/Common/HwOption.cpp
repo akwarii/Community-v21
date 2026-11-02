@@ -39,7 +39,7 @@ void COption::Init()
 	m_bOperator = FALSE;
 	m_nResWidth = 1024;
 	m_nResHeight = 768;
-	
+
 	//_SUN_DEFAULT_WINDOW
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
 	{
@@ -55,7 +55,7 @@ void COption::Init()
 	m_nObjectDistant = 1;
 	m_nObjectDetail = 1;
 	m_nShadow = 2;
-	m_nWindowAlpha = 255; 
+	m_nWindowAlpha = 255;
 	m_nWindowEffect = 0;
 	m_nSlangWord    = 0;
 	m_nChatCommand  = 0;
@@ -63,7 +63,7 @@ void COption::Init()
 	m_nInterface	= 1;	// Make the new version the default.
 	m_bRollEffect = 0;
 	m_bTip = 1;
-	
+
 	m_bSaveAccount = 0;
 	m_szAccount[ 0 ] = 0;
 	m_bNotice = TRUE;
@@ -84,7 +84,7 @@ void COption::Init()
 	m_nMonName = 1;
 	m_nToolTipTexture = 0;
 	m_nToolTipText = 0;
-	
+
 	m_bVoice        = TRUE;
 	m_fEffectVolume = 1.0f;
 	m_fBGMVolume    = 0.5f;
@@ -109,7 +109,7 @@ void COption::Init()
 		m_dwChatFilter[2] = CHATSTY_SHOUT ;
 		m_dwChatFilter[3] = CHATSTY_PARTY ;
 		m_dwChatFilter[4] = CHATSTY_GUILD;
-		m_dwChatFilterEtc = CHATSTY_HELP_CHAT | CHATSTY_SYSTEM_CHAT | CHATSTY_GAME_CLIENT; 
+		m_dwChatFilterEtc = CHATSTY_HELP_CHAT | CHATSTY_SYSTEM_CHAT | CHATSTY_GAME_CLIENT;
 	}
 	else if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 	{
@@ -119,12 +119,12 @@ void COption::Init()
 		m_dwChatFilter[3] = CHATSTY_PARTY ;
 		m_dwChatFilter[4] = CHATSTY_GUILD;
 		m_dwChatFilter[5] = CHATSTY_GENERAL | CHATSTY_WHISPER | CHATSTY_SHOUT | CHATSTY_PARTY | CHATSTY_GUILD;
-		m_dwChatFilterEtc = CHATSTY_HELP_CHAT | CHATSTY_SYSTEM_CHAT | CHATSTY_GAME_CLIENT; 
+		m_dwChatFilterEtc = CHATSTY_HELP_CHAT | CHATSTY_SYSTEM_CHAT | CHATSTY_GAME_CLIENT;
 	}
 
 	m_IPAddress[0] = NULL;
 #ifdef __SFX_OPT
-	m_nSfxLevel = 5;	
+	m_nSfxLevel = 5;
 #endif
 
 #ifdef __YENV
@@ -133,11 +133,11 @@ void COption::Init()
 #endif //__YENV
 
 	m_bDamageRender = FALSE;
-	
+
 	m_bVisibleBuffTimeRender = TRUE;
-	
+
 	m_MouseSpeed = 1;
-	m_bSFXRenderOff = FALSE;	
+	m_bSFXRenderOff = FALSE;
 
 	m_bCameraLock = TRUE;			// I changed it to be on by default~ -xuzhu-
 	m_bAutoAttack = TRUE;
@@ -150,7 +150,7 @@ void COption::Init()
 	m_fContrast = 1.0f;
 
 	m_BuffStatusMode = 0;		// sun 8th: buff window related change
-	
+
 	m_bZoomLimit = TRUE;		//sun: 11, Added zoom option
 
 	m_bFullScreenOldData = FALSE;
@@ -164,7 +164,7 @@ int COption::LoadToolTip( LPCTSTR szFileName )
 	CScannerEx scan;
 	if(scan.Load_FileIO( szFileName ) == FALSE )
 		return 0;
-	
+
 	m_nToolTipText = 2;
 	int nR = 0;
 	int nG = 0;
@@ -178,217 +178,217 @@ int COption::LoadToolTip( LPCTSTR szFileName )
 		scan.GetToken();
 		if( scan.Token == _T( "아이템이름0" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwName0 = D3DCOLOR_ARGB( 255, nR, nG, nB );
 		}
 		else if( scan.Token == _T( "아이템이름1" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwName1 = D3DCOLOR_ARGB( 255, nR, nG, nB );
 		}
 		else if( scan.Token == _T( "아이템이름2" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwName2 = D3DCOLOR_ARGB( 255, nR, nG, nB );
 		}
 		else if( scan.Token == _T( "아이템이름3" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwName3 = D3DCOLOR_ARGB( 255, nR, nG, nB );
 		}
 		else if( scan.Token == _T( "아이템이름4" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwName4 = D3DCOLOR_ARGB( 255, nR, nG, nB );
 		}
 		else if( scan.Token == _T( "아이템이름5" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwName5 = D3DCOLOR_ARGB( 255, nR, nG, nB );
 		}
 		else if( scan.Token == _T( "일반" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwGeneral = D3DCOLOR_ARGB( 255, nR, nG, nB );		// Normal
 		}
 		else if( scan.Token == _T( "플러스옵션" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwPlusOption = D3DCOLOR_ARGB( 255, nR, nG, nB );	// Plus option
 		}
 		else if( scan.Token == _T( "피어싱" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwPiercing = D3DCOLOR_ARGB( 255, nR, nG, nB );	// Piercing
 		}
 		else if( scan.Token == _T( "속성일반" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwResist = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Element: normal
 		}
 		else if( scan.Token == _T( "속성불" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwResistFire = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Element: fire
 		}
 		else if( scan.Token == _T( "속성물" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwResistWater = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Element: water
 		}
 		else if( scan.Token == _T( "속성땅" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwResistEarth = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Element: earth
 		}
 		else if( scan.Token == _T( "속성전기" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwResistElectricity = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Element: electricity
 		}
 		else if( scan.Token == _T( "속성바람" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwResistWind = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Element: wind
 		}
 		else if( scan.Token == _T( "속성상용화무기" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwResistSM = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Element: commercial weapon
 		}
 		else if( scan.Token == _T( "속성상용화방어구" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwResistSM1 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Element: commercial armor
 		}
 		else if( scan.Token == _T( "시간" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwTime = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Time and effect
 		}
 		else if( scan.Token == _T( "효능0" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwEffective0 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Item effect
 		}
 		else if( scan.Token == _T( "효능1" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwEffective1 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Item effect 1
 		}
 		else if( scan.Token == _T( "효능2" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwEffective2 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Item effect 2
 		}
 		else if( scan.Token == _T( "효능3" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwEffective3 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Item effect 3
 		}
 		else if( scan.Token == _T( "랜덤옵션" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwRandomOption = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Random option
 		}
 		else if( scan.Token == _T( "인첸트옵션" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwEnchantOption = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Enchant option
 		}
 		else if( scan.Token == _T( "세트이름" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwSetName = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Set name
 		}
 		else if( scan.Token == _T( "세트목록비착용" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwSetItem0 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Set list (not equipped)
 		}
 		else if( scan.Token == _T( "세트목록착용" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwSetItem1 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Set list (equipped)
 		}
 		else if( scan.Token == _T( "세트효과" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwSetEffect = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Set effect
 		}
 		else if( scan.Token == _T( "가격" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwGold = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Price
 		}
 		else if( scan.Token == _T( "설명" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwCommand = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Description
 		}
 		else if( scan.Token == _T( "사용못함" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwNotUse = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Cannot use
@@ -396,63 +396,63 @@ int COption::LoadToolTip( LPCTSTR szFileName )
 //sun: 9th Transcendence (Second Class) related Client
 		else if( scan.Token == _T( "무기추가옵션1" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwAddedOpt1 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Weapon additional option 1
 		}
 		else if( scan.Token == _T( "무기추가옵션2" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwAddedOpt2 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Weapon additional option 2
 		}
 		else if( scan.Token == _T( "무기추가옵션3" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwAddedOpt3 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Weapon additional option 3
 		}
 		else if( scan.Token == _T( "무기추가옵션4" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwAddedOpt4 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Weapon additional option 4
 		}
 		else if( scan.Token == _T( "무기추가옵션5" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwAddedOpt5 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Weapon additional option 5
 		}
 		else if( scan.Token == _T( "무기추가옵션6" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwAddedOpt6 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Weapon additional option 6
 		}
 		else if( scan.Token == _T( "무기추가옵션7" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwAddedOpt7 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Weapon additional option 7
 		}
 		else if( scan.Token == _T( "무기추가옵션8" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwAddedOpt8 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Weapon additional option 8
 		}
 		else if( scan.Token == _T( "무기추가옵션9" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwAddedOpt9 = D3DCOLOR_ARGB( 255, nR, nG, nB );			// Weapon additional option 9
@@ -460,21 +460,21 @@ int COption::LoadToolTip( LPCTSTR szFileName )
 //sun: 11, Awakening, Blessing
 		else if( scan.Token == _T( "아이템각성" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwAwakening	= D3DCOLOR_ARGB( 255, nR, nG, nB );
 		}
 		else if( scan.Token == _T( "여신의 축복" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwBlessing	= D3DCOLOR_ARGB( 255, nR, nG, nB );
 		}
 		else if( scan.Token == _T( "여신의 축복 경고" ) )
 		{
-			nR = scan.GetNumber();			
+			nR = scan.GetNumber();
 			nG = scan.GetNumber();
 			nB = scan.GetNumber();
 			g_WndMng.dwItemColor[m_nToolTipText].dwBlessingWarning	= D3DCOLOR_ARGB( 255, nR, nG, nB );
@@ -490,9 +490,9 @@ void COption::CheckResolution()
 {
 	IDirect3D9* pD3D9;
 	BOOL bResolution = FALSE;
-	
+
 	pD3D9 = Direct3DCreate9( D3D_SDK_VERSION );
-	
+
 	D3DFORMAT allowedAdapterFormat = D3DFMT_X8R8G8B8;
 	UINT numAdapterModes = pD3D9->GetAdapterModeCount( 0, allowedAdapterFormat );
 	for (UINT mode = 0; mode < numAdapterModes; mode++)
@@ -502,7 +502,7 @@ void COption::CheckResolution()
 		if( displayMode.Width == m_nResWidth && displayMode.Height == m_nResHeight )
 			bResolution = TRUE;
 	}
-	
+
 	if(!bResolution && m_bStartFullScreen) //Fixed to 800x600 for unsupported resolutions
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "We Can't Support this Resolution!! - Width : %d, Height : %d" ), m_nResWidth, m_nResHeight );
@@ -532,7 +532,7 @@ void COption::CheckResolution()
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "We Can't Support this Resolution!! - Width : %d, Height : %d" ), m_nResWidth, m_nResHeight );
 				m_nResWidth = 800;
-				m_nResHeight = 600;				
+				m_nResHeight = 600;
 			}
 			break;
 		case 1600: //1600x1200
@@ -636,65 +636,65 @@ int COption::Load( LPCTSTR szFileName )
 		if( scan.Token == _T( "detail" ) )
 			m_nObjectDetail = scan.GetNumber();
 		else
-		if( scan.Token == _T( "hotkey" ) ) 
+		if( scan.Token == _T( "hotkey" ) )
 		{
 		}
 		else
-		if( scan.Token == _T( "WindowAlpha" ) ) 
+		if( scan.Token == _T( "WindowAlpha" ) )
 		{
 			m_nWindowAlpha = scan.GetNumber();
 		}
 		else
-		if( scan.Token == _T( "SlangWord" ) ) 
+		if( scan.Token == _T( "SlangWord" ) )
 		{
 			m_nSlangWord = scan.GetNumber();
 		}
 		else
-		if( scan.Token == _T( "ChatCommand" ) ) 
+		if( scan.Token == _T( "ChatCommand" ) )
 		{
 			m_nChatCommand = scan.GetNumber();
 		}
 		else
-		if( scan.Token == _T( "InstantHelp" ) ) 
+		if( scan.Token == _T( "InstantHelp" ) )
 		{
 			m_nInstantHelp = scan.GetNumber();
 		}
 		else
-		if( scan.Token == _T( "Interface" ) ) 
+		if( scan.Token == _T( "Interface" ) )
 		{
 			m_nInterface = scan.GetNumber();
 		}
 		else
-		if( scan.Token == _T( "RollEffect" ) ) 
+		if( scan.Token == _T( "RollEffect" ) )
 		{
 			m_bRollEffect = scan.GetNumber();
 		}
 		else
-		if( scan.Token == _T( "account" ) ) 
+		if( scan.Token == _T( "account" ) )
 		{
 			scan.GetTokenEx();
 			FLStrcpy( m_szAccount, _countof( m_szAccount ), scan.Token );
 		}
 		else
-		if( scan.Token == _T( "saveAccount" ) ) 
+		if( scan.Token == _T( "saveAccount" ) )
 		{
 			m_bSaveAccount = scan.GetNumber();
 		}
 		else
-		if( scan.Token == _T( "notice" ) ) 
+		if( scan.Token == _T( "notice" ) )
 		{
 			m_bNotice = scan.GetNumber();
 		}
 		else
-		if( scan.Token == _T( "noticeTime" ) ) 
+		if( scan.Token == _T( "noticeTime" ) )
 		{
 			m_tNoticeTime = scan.GetNumber();
 		}
 		else
-		if( scan.Token == _T( "tip" ) ) 
+		if( scan.Token == _T( "tip" ) )
 		{
 			m_bTip = scan.GetNumber();
-		}				
+		}
 		else
 		if( scan.Token == _T( "Trade") )
 		{
@@ -715,7 +715,7 @@ int COption::Load( LPCTSTR szFileName )
 		{
 			m_bOperator = TRUE;
 			m_nToggleScreen = scan.GetNumber();
-			
+
 			//gmpbigsun( 20120627 ) : (turn off alt+enter)
 			m_nToggleScreen = FALSE;
 		}
@@ -856,7 +856,7 @@ int COption::Load( LPCTSTR szFileName )
 		if( scan.Token == _T( "CameraLock" ) )
 		{
 			m_bCameraLock = scan.GetNumber();
-		}	
+		}
 		else
 		if( scan.Token == _T( "AutoAttack" ) )
 		{
@@ -866,7 +866,7 @@ int COption::Load( LPCTSTR szFileName )
 		if( scan.Token == _T( "PRenderName" ) )
 		{
 			m_nPlayerName = scan.GetNumber();
-		}	
+		}
 		else
 		if( scan.Token == _T( "OPRenderName" ) )
 		{
@@ -882,7 +882,7 @@ int COption::Load( LPCTSTR szFileName )
 		if( scan.Token == _T( "BRIGHT" ) )
 		{
 			m_nOverBright = scan.GetNumber();
-		}	
+		}
 		else
 		if( scan.Token == _T( "GAMMA" ) )
 		{
@@ -925,7 +925,7 @@ int COption::Load( LPCTSTR szFileName )
 		{
 			m_nLootType = scan.GetNumber();
 		}
-#endif		
+#endif
 	} while( scan.tok != FINISHED );
 
 //sun: Added Wide and high resolution
@@ -952,7 +952,7 @@ int COption::Load( LPCTSTR szFileName )
 int	COption::Save( LPCTSTR szFileName )
 {
 	FILE *fp = FLStdFileOpen( szFileName, _T( "wt" ) );
-	if(fp == NULL) 
+	if(fp == NULL)
 		return 0;
 
 	_ftprintf(fp, _T( "// neuz browser ini file\n\n" ) );
@@ -1011,7 +1011,7 @@ int	COption::Save( LPCTSTR szFileName )
 	if( m_bExitChange )
 		_ftprintf(fp, _T( "SpecBumpEffect %d\n" ), !m_bSpecBump );
 	else
-		_ftprintf(fp, _T( "SpecBumpEffect %d\n" ), m_bSpecBump );	
+		_ftprintf(fp, _T( "SpecBumpEffect %d\n" ), m_bSpecBump );
 #endif //__YENV
 
 	_ftprintf(fp, _T( "ip \"%s\"\n" ), m_IPAddress);
@@ -1030,7 +1030,7 @@ int	COption::Save( LPCTSTR szFileName )
 	_ftprintf(fp, _T( "GAMMA %f\n" ),    m_fGamma );
 	_ftprintf(fp, _T( "CONTRAST %f\n" ), m_fContrast );
 	//sun: Brightness, gamma, contrast adjustment Neuz E
-			
+
 	_ftprintf(fp, _T( "BUFFSTATUSMODE %d\n" ), m_BuffStatusMode );	// sun 8th: buff window related change
 
 	_ftprintf(fp, _T( "ZOOMLIMIT %d\n" ), m_bZoomLimit );			//sun: 11, Added zoom option
@@ -1042,9 +1042,8 @@ int	COption::Save( LPCTSTR szFileName )
 
 	_ftprintf(fp, _T( "VIEWMASK %d\n" ), m_bViewMask );				//sun: 12, Options window improvement
 #ifdef PAT_LOOTOPTION
-	_ftprintf(fp, _T( "LOOTTYPE %d\n" ), m_nLootType );				
+	_ftprintf(fp, _T( "LOOTTYPE %d\n" ), m_nLootType );
 #endif
 	fclose(fp);
 	return 1;
 }
-

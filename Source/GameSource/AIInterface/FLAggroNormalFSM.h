@@ -82,21 +82,21 @@ public:
 
 
 	OBJID					m_dwPartyOwnerOBJID;
-	// 
+	//
 	OBJID					m_OwnerObjid;
 	FLAggro *				m_pAggro;
 
 	// Party related.
 	FLPartyAggroLeaderBehavior	m_LeaderBehavior;
-	
+
 
 	//neodeath : Dumped into the FSM instead of states so everything needed is visible at a glance (init code is also in one place; too lazy to write variable setter functions. -_-)
 	//IDLE
 	FLPatrolBehavior			m_Patrol;
-	D3DXVECTOR3					m_vPosBegin;			
+	D3DXVECTOR3					m_vPosBegin;
 	float						m_fPatrolRange;
-	
-	//RAGE 
+
+	//RAGE
 	FLAttackBehavior			m_Attack;
 	D3DXVECTOR3					m_vOldPos;				//Position for checking whether the character is trapped
 
@@ -105,7 +105,7 @@ public:
 	DWORD						m_tmRageTimeOutInterval;
 
 	FLCallHelperBehavior		m_CallHelper;			//Call nearby monsters.
-	
+
 	//RUNAWAY
 	FLRunawayNSelfHealBehavior	m_RunawayNSelfHeal;
 };

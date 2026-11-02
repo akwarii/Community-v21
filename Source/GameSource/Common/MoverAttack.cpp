@@ -2,7 +2,7 @@
 #include "ResData.h"
 #include "party.h"
 
-#ifdef __CLIENT			
+#ifdef __CLIENT
 #include "defineSound.h"
 #include "DialogMsg.h"
 #endif
@@ -41,10 +41,10 @@ static const int MAX_HIT_RATE	= 96;
 		amx_ctof( input[0] ) = (float)GetStr();
 		amx_ctof( input[1] ) = (float)GetLevel();
 
-		Call_AMX( SCRIPT_GETDAMAGEBASE, &result, 2, input );		
+		Call_AMX( SCRIPT_GETDAMAGEBASE, &result, 2, input );
 		nDamage = (int)amx_ctof( result );
 */
-enum 
+enum
 {
 	SCRIPT_GETATTACKRESULT,
 	SCRIPT_GETCRITICALPROBABILITY,
@@ -91,9 +91,9 @@ float GetChargeMultiplier( int nLevel )
 // Get the wand attack power amplification value from the charge level ( nLevel ).
 float GetWandATKMultiplier( int nLevel )
 {
-	switch( nLevel )  
+	switch( nLevel )
 	{
-	case 0:	return 0.6f;	
+	case 0:	return 0.6f;
 	case 1:	return 0.8f;
 	case 2: return 1.05f;
 	case 3: return 1.1f;
@@ -118,12 +118,12 @@ int CMover::GetWeaponPlusDamage( int nDamage, BOOL bRandom )
 	FLItemElem* pWeapon = GetWeaponItem();
 	if( pWeapon )
 	{
-		int nOption = pWeapon->GetAbilityOption();	
+		int nOption = pWeapon->GetAbilityOption();
 		if( nOption > 10 )
 			return nPlus;
-		
+
 		PT_ITEM_SPEC pItemProp = GetActiveHandItemProp();
-		return ::GetWeaponPlusDamage( nDamage, bRandom, pItemProp, nOption ); 
+		return ::GetWeaponPlusDamage( nDamage, bRandom, pItemProp, nOption );
 	}
 	return nPlus;
 }
@@ -150,7 +150,7 @@ float CMover::GetAttackSpeed()
 
 	if( IsPlayer() == TRUE )
 	{
-		JobProp* pProperty = prj.GetJobProp( GetJob() ); 
+		JobProp* pProperty = prj.GetJobProp( GetJob() );
 		if( pProperty == NULL )
 		{
 			return fSpeed;
@@ -174,7 +174,7 @@ float CMover::GetAttackSpeed()
 
 	float fDstParam = GetParam( DST_ATTACKSPEED, 0 ) / 1000.0f;
 	fSpeed += fDstParam;
-	
+
 	if( 0 < GetParam( DST_ATTACKSPEED_RATE, 0 ) )
 	{
 		fSpeed = fSpeed + ( fSpeed * GetParam( DST_ATTACKSPEED_RATE, 0 ) / 100 );
@@ -303,7 +303,7 @@ int		CMover::calculateHitRate( CMover* pDefender )
 	}
 	else if( IsPlayer() && pDefender->IsNPC() )	// Player VS Monster
 	{
-		nHitRate = (int)(  ((nHR*1.6f) / (float)(nHR + pDefender->GetParrying())) * 1.5f * 
+		nHitRate = (int)(  ((nHR*1.6f) / (float)(nHR + pDefender->GetParrying())) * 1.5f *
 			(GetLevel()*1.2f / (float)(GetLevel() + pDefender->GetLevel())) * 100.0f );
 
 	}
@@ -328,7 +328,7 @@ BOOL CMover::GetAttackResult( CMover* pDefender )
 
 	return correctedHitRate > static_cast<int>( ::xRandom( 100 ) );
 
-// 
+//
 }
 
 // Get the weapon's additional attack power.
@@ -337,20 +337,20 @@ int CMover::GetPlusWeaponATK( DWORD dwWeaponType )
 	int nATK = 0;
 	switch( dwWeaponType )
 	{
-	case WT_MELEE_SWD:	
-		nATK = GetParam( DST_SWD_DMG, 0 );		
+	case WT_MELEE_SWD:
+		nATK = GetParam( DST_SWD_DMG, 0 );
 		break;
-	case WT_MELEE_AXE:	
-		nATK = GetParam( DST_AXE_DMG, 0 );		
+	case WT_MELEE_AXE:
+		nATK = GetParam( DST_AXE_DMG, 0 );
 		break;
 	case WT_MELEE_KNUCKLE:
-		nATK = GetParam( DST_KNUCKLE_DMG, 0 );		
+		nATK = GetParam( DST_KNUCKLE_DMG, 0 );
 		break;
 	case WT_MELEE_YOYO:				// Yo-yo
-		nATK = GetParam( DST_YOY_DMG, 0 );		
+		nATK = GetParam( DST_YOY_DMG, 0 );
 		break;
 	case WT_RANGE_BOW:				// Bow
-		nATK = GetParam( DST_BOW_DMG, 0 );		
+		nATK = GetParam( DST_BOW_DMG, 0 );
 		break;
 	}
 //sun: 10th succession system  Neuz, World, Trans
@@ -369,8 +369,8 @@ int CMover::GetPlusWeaponATK( DWORD dwWeaponType )
 		case WT_RANGE_BOW:				// Bow
 			nATK += GetParam( DST_BOWMASTER_DMG, 0 );
 			break;
-		case WT_MELEE_SWD:	
-		case WT_MELEE_AXE:	
+		case WT_MELEE_SWD:
+		case WT_MELEE_AXE:
 			nATK += GetParam( DST_TWOHANDMASTER_DMG, 0 );
 			break;
 		}
@@ -387,14 +387,14 @@ float CMover::GetJobPropFactor( JOB_PROP_TYPE type )
 	if( IsPlayer() == FALSE )
 		return 1.0f;
 
-	JobProp* pProperty = prj.GetJobProp( GetJob() ); 
+	JobProp* pProperty = prj.GetJobProp( GetJob() );
 	FLASSERT( pProperty );
 
 	switch( type )
 	{
 	case JOB_PROP_SWD:
 		return pProperty->fMeleeSWD;
-	case JOB_PROP_AXE:	
+	case JOB_PROP_AXE:
 		return pProperty->fMeleeAXE;
 	case JOB_PROP_STAFF:
 		return pProperty->fMeleeSTAFF;
@@ -409,7 +409,7 @@ float CMover::GetJobPropFactor( JOB_PROP_TYPE type )
 	case JOB_PROP_BLOCKING:
 		return pProperty->fBlocking;
 	case JOB_PROP_CRITICAL:
-		return pProperty->fCritical;	
+		return pProperty->fCritical;
 	// TODO the rest
 	default:
 		FLASSERT( 0 );
@@ -464,7 +464,7 @@ void CMover::GetHitMinMax( int* pnMin, int* pnMax, ATTACK_INFO *pInfo )
 	*pnMin = 0;
 	*pnMax = 0;
 
-	if( IsInvalidObj(this) )	
+	if( IsInvalidObj(this) )
 		return;
 
 	if( IsPlayer() )
@@ -502,7 +502,7 @@ void CMover::GetHitMinMax( int* pnMin, int* pnMax, ATTACK_INFO *pInfo )
 				*pnMax += nValue;
 			}
 		}
-	} 
+	}
 	else
 	{
 		MoverProp* pMoverProp = GetProp();
@@ -511,10 +511,10 @@ void CMover::GetHitMinMax( int* pnMin, int* pnMax, ATTACK_INFO *pInfo )
 
 		*pnMin = GetParam( DST_ABILITY_MIN, *pnMin );
 		*pnMax = GetParam( DST_ABILITY_MAX, *pnMax );
-		
+
 		*pnMin = GetParam( DST_CHR_DMG, *pnMin );
-		*pnMax = GetParam( DST_CHR_DMG, *pnMax );		
-		
+		*pnMax = GetParam( DST_CHR_DMG, *pnMax );
+
 		DWORD dwAtk = pMoverProp->dwAtk1;
 		if( pInfo )
 		{
@@ -522,7 +522,7 @@ void CMover::GetHitMinMax( int* pnMin, int* pnMax, ATTACK_INFO *pInfo )
 			if( dwValue != 0 && dwValue != NULL_ID )
 				dwAtk = dwValue;
 		}
-	
+
 		if( dwAtk != NULL_ID )		// When there is a weapon held, add that weapon's min, max values as well.
 		{
 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( dwAtk );
@@ -582,9 +582,9 @@ int CMover::CalcDefense( ATTACK_INFO* pInfo, BOOL bRandom )
 int CMover::CalcDefenseNPC( CMover* /*pAttacker*/, DWORD dwAtkFlags )
 {
 	float	fDefense = 0.0f;
-	
+
 	MoverProp* pProp = GetProp();
-	if( dwAtkFlags & AF_MAGIC ) 
+	if( dwAtkFlags & AF_MAGIC )
 	{
 		fDefense = pProp->dwResisMgic / 7.0f + 1;
 	}
@@ -599,11 +599,11 @@ int CMover::CalcDefenseNPC( CMover* /*pAttacker*/, DWORD dwAtkFlags )
 
 // Calculate player defense. ( generic and magicskill are calculated above )
 int CMover::CalcDefensePlayer( CMover* pAttacker, DWORD dwAtkFlags )
-{	
+{
 	int nDefense = 0;
 	if( pAttacker->IsPlayer() )		// Player attack
-	{			
-		if( dwAtkFlags & AF_MAGIC )  
+	{
+		if( dwAtkFlags & AF_MAGIC )
 		{
 			nDefense = (int)( float((GetInt() * 9.04f) + (GetLevel() * 35.98f) ) );
 		}
@@ -614,8 +614,8 @@ int CMover::CalcDefensePlayer( CMover* pAttacker, DWORD dwAtkFlags )
 		}
 	}
 	else							// Mob attack
-	{		
-		nDefense =(int)(  ((GetDefenseByItem() / 4 + GetParam( DST_ADJDEF, 0 )) + 
+	{
+		nDefense =(int)(  ((GetDefenseByItem() / 4 + GetParam( DST_ADJDEF, 0 )) +
 			(float(GetLevel()+(GetSta()/2)+GetDex()) / 2.8f ) - 4 + GetLevel() * 2 ) );
 	}
 	if( nDefense < 0 )
@@ -638,12 +638,12 @@ int CMover::CalcDefenseCore( CMover* pAttacker, DWORD dwAtkFlags, BOOL bRandom )
 	if( IsPlayer() && pAttacker && pAttacker->IsPlayer() )
 		bGeneric = TRUE;
 
-	if( bGeneric )		
+	if( bGeneric )
 	{
 		float fFactor = 1.0f;
 		if( IsPlayer() )
 		{
-			JobProp* pProperty = prj.GetJobProp( GetJob() ); 
+			JobProp* pProperty = prj.GetJobProp( GetJob() );
 			FLASSERT( pProperty );
 			fFactor = pProperty->fFactorDef;
 		}
@@ -703,10 +703,10 @@ int CMover::GetCriticalProb( void )
 
 	return nCriticalProb > 0 ? nCriticalProb : 0;
 
-// 	
+//
 // #ifdef __WORLDSERVER
 // #else // __WORLDSERVER
-// #endif // __WORLDSERVER			
+// #endif // __WORLDSERVER
 }
 
 #ifdef __WORLDSERVER
@@ -725,7 +725,7 @@ int CMover::CalcLinkAttackDamage( int nDamage )
 				int nJoinMember = 0; // Number of participating members
 				FLWSUser* pLeader = (FLWSUser*)this;
 				FLWSUser* pMemberUser;
-				
+
 				float fDist;
 				D3DXVECTOR3	vDist;
 //sun: 12, party skill item fix
@@ -776,7 +776,7 @@ int CMover::CalcLinkAttackDamage( int nDamage )
 				}
 				//////////////////////////////////////////////////////////////////////////
 
-				nAdd = ( nDamage * nJoinMember / 10 ); 
+				nAdd = ( nDamage * nJoinMember / 10 );
 			}
 		}
 	}
@@ -789,7 +789,7 @@ BOOL CMover::IsCriticalAttack( CMover* /*pDefender*/, DWORD dwAtkFlags )
 	if( IsSkillAttack( dwAtkFlags ) )	// No critical if it is a skill
 		return FALSE;
 
-	return ( (int)( xRandom(100) ) < GetCriticalProb() );		
+	return ( (int)( xRandom(100) ) < GetCriticalProb() );
 }
 
 float CMover::GetBlockFactor( CMover* pAttacker, ATTACK_INFO* pInfo )
@@ -809,15 +809,15 @@ float CMover::GetBlockFactor( CMover* pAttacker, ATTACK_INFO* pInfo )
 		float fAdd = fBlockA + fBlockB;
 		if( fAdd < 0.0f )
 			fAdd = 0.0f;
-		
+
 		if( pInfo->IsRangeAttack() )	// For a ranged basic attack
 			fAdd += GetParam( DST_BLOCK_RANGE, 0 );		// Use the ranged block rate adjustment value
 		else
 			fAdd += GetParam( DST_BLOCK_MELEE, 0 );		// When not ranged, use the melee block rate adjustment value
-		
+
 		int nBR = (int)( ( GetDex() / 8.0f ) * GetJobPropFactor( JOB_PROP_BLOCKING ) + fAdd );
 		if( nBR < 0 )
-			nBR = 0; 
+			nBR = 0;
 
 		if ( nBR > r )		// If R is a value between 6 ~ 74 ->  Blocking succeeds if BR > R
 			return 0.0f;
@@ -825,7 +825,7 @@ float CMover::GetBlockFactor( CMover* pAttacker, ATTACK_INFO* pInfo )
 	else
 	{
 		int r = xRandom( 100 );
-	
+
 		if( r <= 5 )			// If R is a value of 0 ~ 5, Blocking fails
 			return 1.0f;
 		if( r >= 95 )			// If R is a value of 95 ~ 100, Blocking succeeds
@@ -833,7 +833,7 @@ float CMover::GetBlockFactor( CMover* pAttacker, ATTACK_INFO* pInfo )
 
 		int	nBR = (int)( ( GetParrying() - GetLevel() ) * 0.5f );  // GetParrying == ER
 		if( nBR < 0 )
-			nBR = 0; 
+			nBR = 0;
 
 		if ( nBR > r )		// If R is a value between 6 ~ 94 ->  Blocking succeeds if BR > R
 			return 0.2f;	// Divide by 5.
@@ -844,7 +844,7 @@ float CMover::GetBlockFactor( CMover* pAttacker, ATTACK_INFO* pInfo )
 BOOL CMover::IsBlocking( CMover* /*pAttacker*/ )
 {
 	int r = xRandom( 100 );
-	
+
 	if( r <= 5 )			// If R is a value of 0 ~ 5, Blocking fails
 		return FALSE;
 	if( r >= 95 )			// If R is a value of 95 ~ 100, Blocking succeeds
@@ -858,7 +858,7 @@ BOOL CMover::IsBlocking( CMover* /*pAttacker*/ )
 	{
 		// (1): block value of the shield
 		// (2): sum of item and skill additions (integer; the blocking value on an item is added as an integer.)
-		FLItemElem* pShield = GetEquipItem( PARTS_SHIELD );	
+		FLItemElem* pShield = GetEquipItem( PARTS_SHIELD );
 		if( pShield )
 		{
 			nBR = ( GetDex() - 30 ) / ( 2 * GetLevel() );
@@ -878,7 +878,7 @@ BOOL CMover::IsBlocking( CMover* /*pAttacker*/ )
 	{
 		nBR = (int)( ( GetParrying() - GetLevel() ) * 0.5f );  // GetParrying == ER
 		if( nBR < 0 )
-			nBR = 0; 
+			nBR = 0;
 	}
 
 	return ( nBR > r );		// If R is a value between 6 ~ 94 -> Blocking succeeds if BR > R
@@ -892,7 +892,7 @@ BOOL CMover::IsBlocking( CMover* /*pAttacker*/ )
 float CMover::GetDamageMultiplier( ATTACK_INFO* pInfo )
 {
 	float factor = 1.0f;
-	int nSkill = pInfo->GetSkill(); 
+	int nSkill = pInfo->GetSkill();
 
 	SkillProp* pSkillProp = NULL;
 	AddSkillProp* pAddSkillProp = NULL;
@@ -924,7 +924,7 @@ float CMover::GetDamageMultiplier( ATTACK_INFO* pInfo )
 		{
 		case SKILL_INDEX( 211, SI_JST_YOYO_BACKSTAB ):   //Max 2x
 		case SKILL_INDEX( 214, SI_JST_YOYO_VATALSTAB ):  //Max 4x
-		case SKILL_INDEX( 198, SI_ACR_BOW_SILENTSHOT ):	
+		case SKILL_INDEX( 198, SI_ACR_BOW_SILENTSHOT ):
 			{
 				factor *= 1.4f;
 				break;
@@ -937,20 +937,20 @@ float CMover::GetDamageMultiplier( ATTACK_INFO* pInfo )
 	case SKILL_INDEX( 214, SI_JST_YOYO_VATALSTAB ):
 		if( xRandom( 100 ) < dwProbability )
 			factor *= 2.0f;
-		break;		
+		break;
 	case SKILL_INDEX( 196, SI_ACR_BOW_AIMEDSHOT ):
 		if( xRandom( 100 ) < dwProbability )
 			factor = 2.0f;
-		break;		
+		break;
 	case SKILL_INDEX( 194, SI_ACR_BOW_JUNKBOW ):		// Junk Arrow deals damage by probability.
 		if( xRandom( 100 ) > dwProbability )
 			factor = 0.0f;
-		break;		
+		break;
  	case SKILL_INDEX( 212, SI_JST_YOYO_HITOFPENYA ):
 		factor	*= ( pAddSkillProp->arrAddSkillDestNumData1[0] / 100.0f );
-		break;		
+		break;
 	}
-	
+
 
 	if( nSkill == SKILL_INDEX( 164, SI_PSY_PSY_SPRITBOMB ) )
 	{
@@ -980,7 +980,7 @@ float CMover::GetDamageMultiplier( ATTACK_INFO* pInfo )
 		if( pInfo->pDefender->GetAdjParam( DST_CHRSTATE ) & CHS_DOUBLE )		// Double damage state applied
 			factor *= 2.0f;
 
-	int nDelta = pInfo->pDefender->GetLevel() - pInfo->pAttacker->GetLevel(); 	
+	int nDelta = pInfo->pDefender->GetLevel() - pInfo->pAttacker->GetLevel();
 
 	// Exception handling: Clockworks and guards skip the level difference penalty
 	if( pInfo->pAttacker->IsNPC() )
@@ -998,12 +998,12 @@ float CMover::GetDamageMultiplier( ATTACK_INFO* pInfo )
 
 	if( nDelta > 0 )
 	{
-//sun: 9, //__PVPDEMAGE0608	//	9th PVP DEMAGE edit 
+//sun: 9, //__PVPDEMAGE0608	//	9th PVP DEMAGE edit
 		if( pInfo->pAttacker->IsNPC() || pInfo->pDefender->IsNPC() )
 		{
 			const int MAX_OVER_ATK = 16;
-			nDelta = min( nDelta, (MAX_OVER_ATK-1) ); 
-			
+			nDelta = min( nDelta, (MAX_OVER_ATK-1) );
+
 			const double pi = 3.1415926535;
 			double radian = ( pi * nDelta ) / (float)(MAX_OVER_ATK * 2);
 			factor *= (float)cos( radian );
@@ -1025,18 +1025,18 @@ int CMover::CalcPropDamage( CMover* pDefender, DWORD /*dwAtkFlags*/ )
 	int nATK = 0;
 
 	if( IsNPC() )	// When the attacker is an NPC
-	{			
+	{
 		type = GetProp()->eElementType;
-		nATK = GetProp()->wElementAtk; 
+		nATK = GetProp()->wElementAtk;
 	}
 	else		    // When the attacker is a player
-	{		
+	{
 		FLItemElem* pItemElem = GetWeaponItem();
 		if( pItemElem && pItemElem->m_byItemResist != SAI79::NO_PROP )
 		{
 			type = (SAI79::ePropType)pItemElem->m_byItemResist;
 			nATK = pItemElem->m_nResistAbilityOption;
-		
+
 			if( g_xFlyffConfig->GetMainLanguage() == LANG_THA )
 			{
 				float fResult = ((float)nATK+3.5f)*(0.5f+((float)nATK*0.01f));
@@ -1053,7 +1053,7 @@ int CMover::CalcPropDamage( CMover* pDefender, DWORD /*dwAtkFlags*/ )
 		{
 			PT_ITEM_SPEC pProp = GetActiveHandItemProp();
 			type = pProp->eItemType;
-			nATK = pProp->wItemEatk; 
+			nATK = pProp->wItemEatk;
 		}
 	}
 
@@ -1081,11 +1081,11 @@ int CMover::GetMagicSkillPower( ATTACK_INFO* pInfo )
 		return nATK;
 	}
 
-// 	case ST_FIRE:	
-// 	case ST_WATER:	
-// 	case ST_ELECTRICITY:	
-// 	case ST_WIND:	
-// 	case ST_EARTH:	
+// 	case ST_FIRE:
+// 	case ST_WATER:
+// 	case ST_ELECTRICITY:
+// 	case ST_WIND:
+// 	case ST_EARTH:
 
 	//////////////////////////////////////////////////////////////////////////
 	int nRate = 0;
@@ -1133,7 +1133,7 @@ float CMover::GetMagicSkillFactor( CMover* /*pDefender*/, SAI79::ePropType skill
 	else
 	{
 		PT_ITEM_SPEC pItemProp = GetActiveHandItemProp();
-		if( pItemProp ) 
+		if( pItemProp )
 			itemType = pItemProp->eItemType;					// Item element
 		else
 			return 1.0f;
@@ -1143,11 +1143,11 @@ float CMover::GetMagicSkillFactor( CMover* /*pDefender*/, SAI79::ePropType skill
 	{
 		return 1.1f;
 	}
-	else if( ( skillType == 1 && itemType == 2 ) || 
+	else if( ( skillType == 1 && itemType == 2 ) ||
 		     ( skillType == 2 && itemType == 3 ) ||
-			 ( skillType == 3 && itemType == 5 ) || 
+			 ( skillType == 3 && itemType == 5 ) ||
 			 ( skillType == 5 && itemType == 4 ) ||
-			 ( skillType == 4 && itemType == 1 ) )		
+			 ( skillType == 4 && itemType == 1 ) )
 	{
 		return 0.9f;
 	}
@@ -1166,9 +1166,9 @@ int CMover::PostCalcMagicSkill( int nATK, ATTACK_INFO* pInfo )
 		return 0;
 	else
 		skillType = pSkillProp->eSkillType;
-	
+
 	float a, b;
-//sun: 9,    // 	__PVPDEMAGE0608	//	9th PVP DEMAGE edit 
+//sun: 9,    // 	__PVPDEMAGE0608	//	9th PVP DEMAGE edit
 	if( IsNPC() || pDefender->IsNPC() )
 		b = 1.0f + (int)( nDelta / 0.05f );
 	else
@@ -1176,7 +1176,7 @@ int CMover::PostCalcMagicSkill( int nATK, ATTACK_INFO* pInfo )
 
 //!	b = 1.0f + (int)( nDelta / 0.05f );
 
-	if( b <= 0.0f )							
+	if( b <= 0.0f )
 		b = 0.0f;
 
 	int nDEF = pDefender->CalcDefense( pInfo );
@@ -1213,9 +1213,9 @@ float CMover::GetATKMultiplier( CMover* pDefender, DWORD /*dwAtkFlags*/ )
 	{
 	#ifdef __S1108_BACK_END_SYSTEM
 		fMultiplier *= ( prj.m_fMonsterHitRate * GetProp()->m_fAttackPower_Rate );
-	#else 
+	#else
 		fMultiplier *= prj.m_fMonsterHitRate;
-	#endif 
+	#endif
 	}
 
 //sun: 9,10th refining __ULTIMATE
@@ -1229,7 +1229,7 @@ float CMover::GetATKMultiplier( CMover* pDefender, DWORD /*dwAtkFlags*/ )
 int CMover::GetPropATKPlus( int nParts )
 {
 	int nPlusATK = 0;
-	
+
 	switch( nParts )
 	{
 	case PARTS_RWEAPON:
@@ -1257,57 +1257,57 @@ int CMover::GetPropDEFPlus()
 void CMover::GetDamagePropertyFactor( CMover* pDefender, int* pnATKFactor, int* pnDEFFactor, int nParts )
 {
 	/************************************************************************/
-	/* 
+	/*
 	2012.08.22 Modified.
 	Rolled back the modified code for the attack/defense adjustment values based on element relations.
 	The original code was correct.
 	*/
 	/************************************************************************/
 
-// 
+//
 // 		//////////////////////////////////////////////////////////////////////////
 // 		// Attacker weapon element
 // 		FLItemElem kAtkItemElem;
-// 
-// 
-// 				
+//
+//
+//
 // 		//////////////////////////////////////////////////////////////////////////
-// 
+//
 // 		//////////////////////////////////////////////////////////////////////////
 // 		// Defender armor element
 // 		FLItemElem kDefItemElem;
-// 
+//
 // 		//////////////////////////////////////////////////////////////////////////
-// 
-// 
-// 
-// 
+//
+//
+//
+//
 // 			// If neither attacker nor defender has an element, the adjustment is the default value..
-// 
-// 
+//
+//
 // 		case SAI79::RELATION_NONE:		// No affinity
 // 		case SAI79::RELATION_EQUAL:		// Equal
-// 
-// 
-// 
-// 
+//
+//
+//
+//
 // 		case SAI79::RELATION_ATK_DOMINANT:		// Attacker dominant
-// 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
+//
 // 		case SAI79::RELATION_DEF_DOMINANT:		// Defender dominant
-// 
-// 
-// 
-// 
+//
+//
+//
+//
 // 		default:
 	{
 		*pnATKFactor = 10000;	// Changed to n/10000 factor from the 14th onward
 		*pnDEFFactor = 10000;	// Changed to n/10000 factor from the 14th onward
 
-		SAI79::ePropType atkType, defType; 
+		SAI79::ePropType atkType, defType;
 		int atkLevel, defLevel, nPlusATK, nPlusDEF;
 		atkType = defType = SAI79::NO_PROP;
 		atkLevel = defLevel = 0;
@@ -1416,9 +1416,9 @@ int CMover::GetHitPower( ATTACK_INFO* pInfo  )
 
 		float fMin = 1.1f;
 		float fMax = 1.4f;
-		if( GetLevel() > pInfo->pDefender->GetLevel() )  
+		if( GetLevel() > pInfo->pDefender->GetLevel() )
 		{
-//sun: 9,    // 	__PVPDEMAGE0608	//	9th PVP DEMAGE edit 
+//sun: 9,    // 	__PVPDEMAGE0608	//	9th PVP DEMAGE edit
 			if( pInfo->pDefender->IsNPC() )
 			{
 				fMin = 1.2f;
@@ -1457,7 +1457,7 @@ int CMover::GetHitPower( ATTACK_INFO* pInfo  )
 
 		if( pInfo->pDefender->CanFlyByAttack() && bFlyByAttack )
 			pInfo->dwAtkFlags |= AF_FLYING;
-	}		
+	}
 
 	nATK = xRandom( nMin, nMax );						// Apply randomness to attack power
 	nATK = MulDiv( nATK, nATKFactor, 10000 );				// Changed to n/10000 value from the 14th onward
@@ -1469,7 +1469,7 @@ int CMover::GetHitPower( ATTACK_INFO* pInfo  )
 
 int CMover::PostCalcGeneric( int nATK, ATTACK_INFO* pInfo )
 {
-	int nDEF = pInfo->pDefender->CalcDefense( pInfo );  
+	int nDEF = pInfo->pDefender->CalcDefense( pInfo );
 	nDEF = MulDiv( nDEF, pInfo->nDEFFactor, 10000 );	// Changed to n/10000 from the 14th onward
 
 	int nDamage = nATK - nDEF;
@@ -1488,7 +1488,7 @@ int CMover::PostCalcGeneric( int nATK, ATTACK_INFO* pInfo )
 	}
 
 	// For NPCs, make the minimum damage go in.
-	if( pInfo->pAttacker->IsNPC() && pInfo->pDefender->IsPlayer() )	
+	if( pInfo->pAttacker->IsNPC() && pInfo->pDefender->IsPlayer() )
 	{
 		int nMin = (int)( max( 0, nATK * 0.1f ) );	// Guarantee that 10% of the monster's attack power is dealt as damage.
 		nDamage = max( nDamage, nMin );
@@ -1522,7 +1522,7 @@ int	CMover::GetMeleeSkillPower( ATTACK_INFO* pInfo )
 
 	FLItemElem *pWeapon = GetWeaponItem();		// Pointer to the item in hand.
 	int nMin, nMax;
-	GetItemATKPower( &nMin, &nMax, pItemProp, pWeapon ); 
+	GetItemATKPower( &nMin, &nMax, pItemProp, pWeapon );
 
 	int   nReferStat = 0, nReferStat1 = 0, nReferStat2 = 0;
 	switch(pSkillProp->dwReferStat1)
@@ -1539,7 +1539,7 @@ int	CMover::GetMeleeSkillPower( ATTACK_INFO* pInfo )
 	case DST_INT:		nReferStat2 = GetInt();		break;
 	case DST_STA:		nReferStat2 = GetSta();		break;
 	}
-	
+
 	if( pSkillProp->dwReferTarget1 == RT_ATTACK )
 		if( pSkillProp->dwReferValue1 != NULL_ID )
 			nReferStat1 = (int)( ((pSkillProp->dwReferValue1/10.0f)*nReferStat1) + (pAddSkillProp->dwSkillLvl * FLOAT(nReferStat1/50.0f)) );
@@ -1558,7 +1558,7 @@ int	CMover::GetMeleeSkillPower( ATTACK_INFO* pInfo )
 	{
 		dwSkillAbilityMin	= pAddSkillProp->dwAbilityMinPVP;
 		dwSkillAbilityMax	= pAddSkillProp->dwAbilityMaxPVP;
-	}	
+	}
 
 	if( pWeapon )
 	{
@@ -1593,7 +1593,7 @@ int CMover::GetMagicHitPower( int nChargeLevel )
 	FLItemElem *pWeapon = GetWeaponItem();		// Pointer to the item in hand.
 
 	int nMin, nMax;
-	GetItemATKPower( &nMin, &nMax, pItemProp, pWeapon ); 
+	GetItemATKPower( &nMin, &nMax, pItemProp, pWeapon );
 
 	int nATK = GetWeaponATK( WT_MAGIC_WAND );
 	nMin += nATK;
@@ -1613,7 +1613,7 @@ int CMover::GetMagicHitPower( int nChargeLevel )
 // nATK: attacker's attack power
 // nDamage: final damage = attack power - defense
 int CMover::ApplyDPC( int nATK, ATTACK_INFO* pInfo )
-{	
+{
 	int nDamage;
 	if( pInfo->CanIgnoreDEF() )
 		nDamage = nATK;
@@ -1623,16 +1623,16 @@ int CMover::ApplyDPC( int nATK, ATTACK_INFO* pInfo )
 		nDamage = nATK - nDefense;
 	}
 
-	if( nDamage < 0 )	
+	if( nDamage < 0 )
 		nDamage = 0;
 
 	// Critical handling.
-	if( pInfo->pAttacker->IsCriticalAttack( this, pInfo->dwAtkFlags ) )		
+	if( pInfo->pAttacker->IsCriticalAttack( this, pInfo->dwAtkFlags ) )
 	{
 		pInfo->dwAtkFlags |= AF_CRITICAL;
 
 		int nChargeLevel = pInfo->GetChargeLevel();		// Wand charge amount
-		if( (pInfo->pAttacker->m_pActMover->GetState() & OBJSTA_ATK4) || 
+		if( (pInfo->pAttacker->m_pActMover->GetState() & OBJSTA_ATK4) ||
 			nChargeLevel == MAX_CHARGE_LEVEL )	// Critical that occurred on the 4-pattern attack.
 		{
 			nDamage = (int)(nDamage * 2.6f);
@@ -1657,25 +1657,25 @@ int CMover::ApplyDPC( int nATK, ATTACK_INFO* pInfo )
 
 void CMover::ReSetDuelTime( CMover* pAttacker, CMover* pDefender )
 {
-	if( pDefender->m_nDuel == 1 && pAttacker->m_nDuel == 1 
+	if( pDefender->m_nDuel == 1 && pAttacker->m_nDuel == 1
 		&& pDefender->m_idDuelOther == pAttacker->GetId() && pAttacker->m_idDuelOther == pDefender->GetId() )
 	{
 		pDefender->m_dwTickEndDuel = ::timeGetTime() + NEXT_TICK_ENDDUEL;
 		pAttacker->m_dwTickEndDuel = ::timeGetTime() + NEXT_TICK_ENDDUEL;
 	}
-	else if( pDefender->m_nDuel == 2 && pAttacker->m_nDuel == 2 
+	else if( pDefender->m_nDuel == 2 && pAttacker->m_nDuel == 2
 		&& pDefender->m_idDuelParty == pAttacker->m_idparty && pAttacker->m_idDuelParty == pDefender->m_idparty )
 	{
 		CMover* pLeader;
 		CParty* pParty	= g_PartyMng.GetParty( pDefender->m_idparty );
-		
+
 		if( pParty )
 		{
 			pLeader = pParty->GetLeader();
 			if( IsValidObj( pLeader ) )
 				pLeader->m_dwTickEndDuel = ::timeGetTime() + NEXT_TICK_ENDDUEL;
 		}
-		
+
 		CParty* pParty2		= g_PartyMng.GetParty( pAttacker->m_idDuelParty );
 		if( pParty2 )
 		{
@@ -1700,7 +1700,7 @@ void CMover::ChangeExpRatio( CMover* pAttacker, CMover* pDefender )
 		} else
 			bDiffer = TRUE;			// If the one who last hit me has no party, change the reward rate.
 	}
-	
+
 	if( bDiffer )	// If a different opponent (different party too) hit, change the reward rate
 	{
 		if( pDefender->GetProp()->dwClass != RANK_SUPER )		// Boss mobs are not subject to this.
@@ -1736,7 +1736,7 @@ void CMover::OnAttacked( CMover* pAttacker, int nDamage, BOOL bTarget, int nRefl
 		{
 			if( nReflect )
 				break;
-			
+
 			if( pAttacker->IsChaotic() || pDefender->IsChaotic() )
 				break;
 
@@ -1758,12 +1758,12 @@ void CMover::OnAttacked( CMover* pAttacker, int nDamage, BOOL bTarget, int nRefl
 		break;
 	}
 
-	if( pAttacker->IsPlayer() && pDefender->IsNPC() )		
+	if( pAttacker->IsPlayer() && pDefender->IsNPC() )
 	{
 		if( pDefender->m_idAttacker != NULL_ID )			// Did someone hit it once?
 		{
 			if( nDamage > 0 )
-				ChangeExpRatio( pAttacker, pDefender );		 
+				ChangeExpRatio( pAttacker, pDefender );
 		}
 		else
 		{
@@ -1835,7 +1835,7 @@ HITTYPE	CMover::GetHitType( CMover* pMover, BOOL /*bTarget*/, int /*nReflect*/ )
 
 	// Not a case of attacking oneself
 	// If you log in again while debuffed, you yourself are set as the attacker instead of the original attacker.
-	if( this == pMover )	
+	if( this == pMover )
 		return HITTYPE_GENERIC;
 
 	if( IsPlayer() && pMover->IsPlayer() )
@@ -1858,7 +1858,7 @@ HITTYPE	CMover::GetHitType( CMover* pMover, BOOL /*bTarget*/, int /*nReflect*/ )
 		if( IsEventArenaTarget( pMover ) )
 			return HITTYPE_EVENTARENA;
 
-		DWORD dwAttr	= GetPKPVPRegionAttr();		
+		DWORD dwAttr	= GetPKPVPRegionAttr();
 		if( dwAttr == RA_SAFETY || dwAttr != pMover->GetPKPVPRegionAttr() )
 			return HITTYPE_FAIL;
 
@@ -1867,10 +1867,10 @@ HITTYPE	CMover::GetHitType( CMover* pMover, BOOL /*bTarget*/, int /*nReflect*/ )
 			return HITTYPE_FAIL;
 		if( g_eLocal.GetState( EVE_GUILDWAR ) )			// No PK during guild battle
 		{
-			if( m_idWar > 0 || pMover->m_idWar > 0 )	
+			if( m_idWar > 0 || pMover->m_idWar > 0 )
 				return HITTYPE_FAIL;
 		}
-		
+
 		if( g_eLocal.GetState( EVE_PK ) )
 		{
 			if( GetLevel() <= prj.m_PKSetting.nLimitLevel || pMover->GetLevel() <= prj.m_PKSetting.nLimitLevel )
@@ -1886,7 +1886,7 @@ HITTYPE	CMover::GetHitType( CMover* pMover, BOOL /*bTarget*/, int /*nReflect*/ )
 	{
 		if( IsNPC() && GetProp()->dwClass == RANK_GUARD )			// Exception handling: guards can also attack those in the air
 			return HITTYPE_GENERIC;
-	
+
 		if( pMover->IsNPC() && IsAttackAbleNPC( pMover ) == FALSE )	// Check bKillable, IsPeaceful, RANK_GUARD
 			return HITTYPE_FAIL;
 
@@ -1905,7 +1905,7 @@ HITTYPE	CMover::GetHitType( CMover* pMover, BOOL /*bTarget*/, int /*nReflect*/ )
 #endif // __WORLDSERVER
 
 BOOL CMover::IsPVPTarget( CMover* pMover )
-{	
+{
 	BOOL bResult = FALSE;
 	if( m_idDuelOther != NULL_ID && m_idDuelOther == pMover->GetId() )
 		bResult = TRUE;
@@ -1958,7 +1958,7 @@ BOOL	CMover::IsEventArenaTarget( CMover* pMover )
 		if( g_EAPlayersPTR()->IsEnemy( m_nEATeam, pMover ) )
 			return TRUE;
 	}
-#endif 
+#endif
 	return FALSE;
 }
 
@@ -1986,7 +1986,7 @@ BOOL CMover::IsGuildCombatTarget( CMover* pMover )
 		)
 		return FALSE;
 #endif // __WORLDSERVER
-	
+
 	if( m_nGuildCombatState != 1 || pMover->m_nGuildCombatState != 1 )
 		return FALSE;
 
@@ -2006,19 +2006,19 @@ void CMover::SetDamagedMotion( CMover* pAttacker, DWORD dwAtkFlags )
 	if( dwAtkFlags & AF_FLYING )									// Should it be knocked back when hit?
 	{
 		if( (m_pActMover->GetState() != OBJSTA_STUN) )
-		{			
+		{
 			m_pActMover->SetState( OBJSTA_DMG_ALL, OBJSTA_DMG_FLY );
 			SetMotion( MTI_DMGFLY, ANILOOP_CONT );
 			if( pAttacker )
-			{ 
+			{
 				pAttacker->SendActMsg( OBJMSG_STOP );					// When flying down occurs, let the attacker stand for now.
 				m_pActMover->DoDamageFly( pAttacker->GetAngle(), 145.0f, 0.18f );	// Knock back in the direction the attacker is facing.
 			}
 		}
-	} 
+	}
 	else
 		m_pActMover->SetState( OBJSTA_DMG_ALL, OBJSTA_DMG );
-	
+
 //sun: 10th succession system  Neuz, World, Trans
 	DWORD	dwTmpTick = GetTickCount();
 	int	nTmpSkillID = m_pActMover->GetCastingSKillID();
@@ -2069,7 +2069,7 @@ float CMover::GetItemMultiplier( FLItemElem* pItemElem )
 
 // Removed the item durability concept
 	float fValue = 1.0f;
-	
+
 	// ˬ - 2007-08-27
 	int nOption		= pItemElem->GetAbilityOption();
 	if( pItemProp->dwReferStat1 == WEAPON_ULTIMATE )
@@ -2079,7 +2079,7 @@ float CMover::GetItemMultiplier( FLItemElem* pItemElem )
 	{
 		int nValue = prj.GetExpUpItem( pItemElem, nOption );
 #ifdef ADD_CHARACTER_INFO_DISPLAY
-		if ( !pItemProp->IsCostumeParts() ) 
+		if ( !pItemProp->IsCostumeParts() )
 #endif
 			nValue += 100;
 		fValue = fValue * nValue / 100.0f;		// The refine value is multiplied.
@@ -2087,7 +2087,7 @@ float CMover::GetItemMultiplier( FLItemElem* pItemElem )
 	return fValue;
 }
 
-void CMover::GetItemATKPower( int *pnMin, int *pnMax, PT_ITEM_SPEC pItemProp, FLItemElem *pWeapon ) 
+void CMover::GetItemATKPower( int *pnMin, int *pnMax, PT_ITEM_SPEC pItemProp, FLItemElem *pWeapon )
 {
 	float f	= 1.0f;
 	int nOption, nAdd;
@@ -2124,8 +2124,8 @@ int CMover::GetReqFp( int nReqFp )
 	return nReqFp - nReqFp * GetParam( DST_FP_DEC_RATE, 0 ) / 100;
 }
 
-float CMover::GetResist( SAI79::ePropType type )	
-{ 
+float CMover::GetResist( SAI79::ePropType type )
+{
 	if( SAI79::NO_PROP == type )
 		return 0.0f;
 
@@ -2157,7 +2157,7 @@ void CMover::OnAttackSFX( OBJID	idTarget, int nMagicPower, DWORD dwSkill, int nD
 #ifdef __WORLDSERVER
 
 //sun: 8, // __S8_PK
-	SFXHIT_INFO si	= 
+	SFXHIT_INFO si	=
 		{ idTarget, nMagicPower, dwSkill, nDmgCnt, fDmgAngle, fDmgPower, dwAtkFlags, bControl };
 	AddSFXInfo( idTarget, si );
 #endif
@@ -2165,7 +2165,7 @@ void CMover::OnAttackSFX( OBJID	idTarget, int nMagicPower, DWORD dwSkill, int nD
 
 #ifdef __WORLDSERVER
 int CMover::GetSFXCount( OBJID idTarget )
-{ 
+{
 	std::map<OBJID, queue<SFXHIT_COUNT> >::iterator it = m_mapSFXCount.find( idTarget );
 	if( it != m_mapSFXCount.end() )
 		return it->second.size();
@@ -2196,7 +2196,7 @@ void CMover::AddSFXInfo( OBJID idTarget, SFXHIT_INFO& info )
 
 	std::map<OBJID, queue<SFXHIT_INFO> >::iterator it = m_mapSFXInfo.find( idTarget );
 	if( it != m_mapSFXInfo.end() )
-	{		
+	{
 		queue<SFXHIT_INFO> &q = it->second;
 		q.push( info );
 	}
@@ -2220,7 +2220,7 @@ void CMover::RemoveSFX( OBJID idTarget, int /*id*/, BOOL /*bForce*/, DWORD dwSki
 	{
 		CMover* pTarget	= prj.GetMover( idTarget );
 		if( IsValidObj( pTarget	) )
-			IncSFXCount( idTarget, dwSkill ); 
+			IncSFXCount( idTarget, dwSkill );
 		else
 			ClearSFX( idTarget );
 	}
@@ -2239,7 +2239,7 @@ BOOL AttackBySFX( CMover* pAttacker, SFXHIT_INFO & info )
 
 	//Also apply attack success rate in the calculation when a monster fires a ranged projectile.
 	if( info.dwAtkFlags & AF_GENERIC )
-	{						
+	{
 		if( pAttacker->GetAttackResult( pTarget ) == FALSE )
 			info.dwAtkFlags = AF_MISS;
 	}
@@ -2263,15 +2263,15 @@ BOOL AttackBySFX( CMover* pAttacker, SFXHIT_INFO & info )
 			if( bSuccess )
 				g_cSkillSystem->DoApplySkill( pAttacker, pTarget, pSkillProp, pAddSkillProp, false, nParam, FALSE, info.bControl );
 
-		} 
+		}
 		else
 			FLERROR_LOG( PROGRAM_NAME, _T( "OnSfxHit : does not have skill=%d" ), info.dwSkill );
-	} 
+	}
 	else
 		pTarget->m_pActMover->SendDamage( info.dwAtkFlags, pAttacker->GetId(), nParam );
 
 	if( info.fDmgPower )	// If it has a knockback property.
-		AngleToVectorXZ( &pTarget->m_pActMover->m_vDeltaE, info.fDmgAngle, info.fDmgPower );   
+		AngleToVectorXZ( &pTarget->m_pActMover->m_vDeltaE, info.fDmgAngle, info.fDmgPower );
 
 	if( pTarget->IsLive() == FALSE )	// The target died as a result of the above attack.
 		return FALSE;

@@ -8,11 +8,11 @@
 #include "Continent.h"
 #include "WndMapEx.h"
 #include "defineMapComboBoxData.h"
-#include <string.h> 
+#include <string.h>
 
 
 //-------------------------------------------------------------------------------------------------
-//				Teleport user-registered item 
+//				Teleport user-registered item
 //-------------------------------------------------------------------------------------------------
 CFLWndTeleporter_Use::CFLWndTeleporter_Use(CTexture* pTexMap, DWORD dwItemObjID,std::vector< T_TELEPORTMAP_POINT > vecUserPoint):
 m_nTelID(-1),
@@ -56,7 +56,7 @@ void CFLWndTeleporter_Use::PaintFrame( C2DRender* p2DRender )
 void CFLWndTeleporter_Use::OnInitialUpdate( )
 {
 	InitializeAddPointInformation( );
-	m_menuUsePosition.CreateMenu( g_WndMng.m_pWndTeleporterMng ); 
+	m_menuUsePosition.CreateMenu( g_WndMng.m_pWndTeleporterMng );
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -71,10 +71,10 @@ void CFLWndTeleporter_Use::InitializeAddPointInformation( )
 		TeleportationIconInfo* pTeleportationIconInfo = new TeleportationIconInfo;
 		pTeleportationIconInfo->SetIndex( tTelPoint.dwIndex );	// Index
 		pTeleportationIconInfo->SetIconPoint( CPoint( static_cast< LONG >( tTelPoint.tPosition.tPos.x ), static_cast< LONG >( tTelPoint.tPosition.tPos.z ) ) );//Position
-		pTeleportationIconInfo->SetMapName( tTelPoint.szName );//Description 
+		pTeleportationIconInfo->SetMapName( tTelPoint.szName );//Description
 		pTeleportationIconInfo->SetWorldID( tTelPoint.tPosition.dwWorldID );//World ID
 		m_vecTeleportationPositionRect_User.push_back( pTeleportationIconInfo );
-	}	
+	}
 }
 
 
@@ -102,7 +102,7 @@ void CFLWndTeleporter_Use::OnRButtonDown  ( UINT nFlags, CPoint point )
 		m_menuUsePosition.SetVisible(TRUE);
 		m_menuUsePosition.SetFocus();
 
-	}	
+	}
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -139,7 +139,7 @@ void CFLWndTeleporter_Use::OnMouseWndSurface( CPoint point )
 //-------------------------------------------------------------------------------------------------
 void CFLWndTeleporter_Use::SendPacket()
 {
-	//Teleport move request 
+	//Teleport move request
 	m_kTeleporter.dwItemObjID		= m_dwItemObjID;
 	m_kTeleporter.byType			= TELEPORT_MAP_TYPE_USER;
 	m_kTeleporter.dwTeleportID		= m_nTelID;
@@ -180,7 +180,7 @@ BOOL CFLWndTeleporter_Use::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndB
 			}
 			break;
 		case MMI_TELEPORTPOINTMENU04:
-            {
+			{
 				Destroy();
 			}
 			break;
@@ -223,7 +223,7 @@ void CFLWndTeleporter_Use::Req_ChangePointName(CString strChangeName)
 	{
 		g_WndMng.m_pWndTeleporterMng->SendPacket( &m_kChangePointName );
 	}
-	
+
 }
 //-------------------------------------------------------------------------------------------------
 void CFLWndTeleporter_Use::SetDelUserPoint(T_TELEPORTMAP_POINT tUsePoint)
@@ -231,7 +231,7 @@ void CFLWndTeleporter_Use::SetDelUserPoint(T_TELEPORTMAP_POINT tUsePoint)
 	for( std::vector< TeleportationIconInfo* >::iterator Iterator = m_vecTeleportationPositionRect_User.begin(); Iterator != m_vecTeleportationPositionRect_User.end(); Iterator++)
 	{
 
-		if(m_vecTeleportationPositionRect_User.empty()) 
+		if(m_vecTeleportationPositionRect_User.empty())
 		{
 			return;
 		}
@@ -250,7 +250,7 @@ void CFLWndTeleporter_Use::SetDelAllUserPoint()
 {
 	for( std::vector< TeleportationIconInfo* >::iterator Iterator = m_vecTeleportationPositionRect_User.begin(); Iterator != m_vecTeleportationPositionRect_User.end(); ++Iterator )
 	{
-		if(m_vecTeleportationPositionRect_User.empty()) 
+		if(m_vecTeleportationPositionRect_User.empty())
 		{
 			return;
 		}
@@ -271,7 +271,7 @@ void CFLWndTeleporter_Use::SetChangeUserPointName(T_TELEPORTMAP_POINT tUsePoint)
 	for( std::vector< TeleportationIconInfo* >::iterator Iterator = m_vecTeleportationPositionRect_User.begin(); Iterator != m_vecTeleportationPositionRect_User.end(); Iterator++)
 	{
 
-		if(m_vecTeleportationPositionRect_User.empty()) 
+		if(m_vecTeleportationPositionRect_User.empty())
 		{
 			return;
 		}
@@ -283,7 +283,7 @@ void CFLWndTeleporter_Use::SetChangeUserPointName(T_TELEPORTMAP_POINT tUsePoint)
 			m_vecTeleportationPositionRect_User.insert(Iterator,(*Iterator));
 			return;
 		}
-	}	
+	}
 }
 
 //-------------------------------------------------------------------------------------------------
@@ -298,13 +298,13 @@ void CFLWndTeleporter_Use::SendPacket_AddPoint()
 }
 
 //------------------------------------------------------------------------------------------------
-void CFLWndTeleporter_Use::RenderAddUserPoint( C2DRender* p2DRender, 
+void CFLWndTeleporter_Use::RenderAddUserPoint( C2DRender* p2DRender,
 												BYTE BySelMapLocationID,
 												CPoint pointMouse,
 												CRect rectRevisedMapPosition,
 												float fRevisedMapSizeRatio )
 {
-	//Draw teleport icon 
+	//Draw teleport icon
 	if( m_pTexTeleport_User == NULL )
 	{
 		return;
@@ -313,15 +313,15 @@ void CFLWndTeleporter_Use::RenderAddUserPoint( C2DRender* p2DRender,
 	for( std::vector< TeleportationIconInfo* >::iterator Iterator = m_vecTeleportationPositionRect_User.begin(); Iterator != m_vecTeleportationPositionRect_User.end(); ++Iterator )
 	{
 		TeleportationIconInfo* pTeleportationIconInfo = ( TeleportationIconInfo* )( *Iterator );
-        
+
 		if( pTeleportationIconInfo == NULL && pTeleportationIconInfo->GetIndex() == -1)
 		{
 			m_pTeleportIconInfo = NULL;
 			continue;
 		}
 
-		const D3DXVECTOR3 vTeleportationIconPosition( static_cast< FLOAT >( pTeleportationIconInfo->GetIconPoint().x ), 
-			0.0F, 
+		const D3DXVECTOR3 vTeleportationIconPosition( static_cast< FLOAT >( pTeleportationIconInfo->GetIconPoint().x ),
+			0.0F,
 			static_cast< FLOAT >( pTeleportationIconInfo->GetIconPoint().y) );
 
 		if( IsPositionInSelectedMapArea( vTeleportationIconPosition ) == FALSE )
@@ -333,30 +333,30 @@ void CFLWndTeleporter_Use::RenderAddUserPoint( C2DRender* p2DRender,
 		ConvertPosition( vConvertedPosition, vTeleportationIconPosition, BySelMapLocationID,rectRevisedMapPosition );
 
 		CRect rectTeleportationPositionIcon( 0, 0, 0, 0 );
-		FLOAT fRevisedTeleportationPositionTextureSizeRatio = CalculateMapIconRectFromPoint( 
-			rectTeleportationPositionIcon, 
-			vConvertedPosition.x, 
-			vConvertedPosition.z, 
-			m_pTexTeleport_User, 
-			TELEPORTATION_POSITION_TEXTURE_SIZE_RATIO, 
+		FLOAT fRevisedTeleportationPositionTextureSizeRatio = CalculateMapIconRectFromPoint(
+			rectTeleportationPositionIcon,
+			vConvertedPosition.x,
+			vConvertedPosition.z,
+			m_pTexTeleport_User,
+			TELEPORTATION_POSITION_TEXTURE_SIZE_RATIO,
 			fRevisedMapSizeRatio);
 		//When drawing the teleport icon, draw it larger on mouse-over.
 		if( rectTeleportationPositionIcon.PtInRect( pointMouse ) == TRUE )
 		{
 			m_rectIconPT = rectTeleportationPositionIcon;
 			CPoint pointExtendTeleportationPosition( 0, 0 );
-			FLOAT fExtendTeleportationPositionTextureSizeRatio = CalculateMapIconStartPosition( 
-				pointExtendTeleportationPosition, 
-				vConvertedPosition.x, 
-				vConvertedPosition.z, 
-				m_pTexTeleport_User, 
+			FLOAT fExtendTeleportationPositionTextureSizeRatio = CalculateMapIconStartPosition(
+				pointExtendTeleportationPosition,
+				vConvertedPosition.x,
+				vConvertedPosition.z,
+				m_pTexTeleport_User,
 				EXTEND_TELEPORTATION_POSITION_TEXTURE_SIZE_RATIO,
 				fRevisedMapSizeRatio);
-			m_pTexTeleport_User->RenderScal( 
-				p2DRender, 
-				pointExtendTeleportationPosition, 
-				255, 
-				fExtendTeleportationPositionTextureSizeRatio, 
+			m_pTexTeleport_User->RenderScal(
+				p2DRender,
+				pointExtendTeleportationPosition,
+				255,
+				fExtendTeleportationPositionTextureSizeRatio,
 				fExtendTeleportationPositionTextureSizeRatio );
 				m_nTelID = pTeleportationIconInfo->GetIndex();
 				m_pTeleportIconInfo = pTeleportationIconInfo;
@@ -364,11 +364,11 @@ void CFLWndTeleporter_Use::RenderAddUserPoint( C2DRender* p2DRender,
 		}
 		else
 		{
-			m_pTexTeleport_User->RenderScal( 
-				p2DRender, 
-				CPoint( rectTeleportationPositionIcon.left, rectTeleportationPositionIcon.top ), 
-				255, 
-				fRevisedTeleportationPositionTextureSizeRatio, 
+			m_pTexTeleport_User->RenderScal(
+				p2DRender,
+				CPoint( rectTeleportationPositionIcon.left, rectTeleportationPositionIcon.top ),
+				255,
+				fRevisedTeleportationPositionTextureSizeRatio,
 				fRevisedTeleportationPositionTextureSizeRatio );
 		}
 	}
@@ -377,12 +377,12 @@ void CFLWndTeleporter_Use::RenderAddUserPoint( C2DRender* p2DRender,
 //-------------------------------------------------------------------------------------------------
 void CFLWndTeleporter_Use::SetAddUserPoint(T_TELEPORTMAP_POINT tUsePoint)
 {
-	//Value received from registration 
+	//Value received from registration
 	m_tUserPoint = tUsePoint;
 	TeleportationIconInfo* pTeleportationIconInfo = new TeleportationIconInfo;
-	pTeleportationIconInfo->SetIndex( m_tUserPoint.dwIndex );	// Index	
+	pTeleportationIconInfo->SetIndex( m_tUserPoint.dwIndex );	// Index
 	pTeleportationIconInfo->SetIconPoint( CPoint( static_cast< LONG >( m_tUserPoint.tPosition.tPos.x ), static_cast< LONG >( m_tUserPoint.tPosition.tPos.z ) ) );//Position
-	pTeleportationIconInfo->SetMapName( m_tUserPoint.szName );//Description 
+	pTeleportationIconInfo->SetMapName( m_tUserPoint.szName );//Description
 	pTeleportationIconInfo->SetWorldID( m_tUserPoint.tPosition.dwWorldID );//World ID
 	m_vecTeleportationPositionRect_User.push_back( pTeleportationIconInfo );
 }
@@ -432,6 +432,5 @@ BOOL CFLWndChangeName::OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult
 		Destroy();
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
-

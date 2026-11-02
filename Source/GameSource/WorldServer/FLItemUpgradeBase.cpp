@@ -313,7 +313,7 @@ bool	FLItemUpgradeBase::LoadAttributeEnchantData( CLuaBase & kLua, EnchantDataVe
 			kAbilityProp.dwAddDamageRate	= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwAddDamageRate" ) );
 			kAbilityProp.dwAddDefenseRate	= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwAddDefenseRate" ) );
 			kAbilityProp.dwAddAtkDmgRate	= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwAddAtkDmgRate" ) );
-			
+
 			if( kEnchantData.mapAbilityPropData.insert( AbilityPropDataMap::value_type( dwLevel, kAbilityProp ) ).second == false )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED INSERT ATTRIBUTE ENCHANT PROB DATA. ENCHANT_LEVEL(%u) ]" ), dwLevel );
@@ -723,10 +723,10 @@ bool	FLItemUpgradeBase::LoadCombineData( CLuaBase & kLua, CombineDataVec & vecCo
 			return false;
 		}
 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
 
 		vecCombineData.push_back( kCombineData );
 
@@ -758,7 +758,7 @@ bool	FLItemUpgradeBase::LoadCardCombineData( CLuaBase & kLua, CardCombineDataVec
 	{
 		T_CARD_COMBINE_DATA kCardCombineData;
 
-		
+
 		kCardCombineData.dwItemIndex	= static_cast<DWORD>( kLua.GetFieldToNumber ( -1, "dwItemIndex" ) );
 		kCardCombineData.dwSuccessProb		= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwSuccessProb" ) );
 
@@ -1095,7 +1095,7 @@ bool	FLItemUpgradeBase::SetRetryRandomOptionExtension( FLItemElem & kItemElem, c
 		if( dwIndex == byIndex )
 		{
 			kRandomOption.wDstID		= DetermineRandomOptionDst( pRandomOptionData->vecRetryDstProb );
-			
+
 			const T_DST_PARAMETER_DATA* pDstParameterData = GetDstParameterData( kRandomOption.wDstID, mapDstParameterData );
 			if( pDstParameterData == NULL )
 			{
@@ -1143,7 +1143,7 @@ bool	FLItemUpgradeBase::SetDummyRandomOptionExtension( RandomOptionExtensionVec 
 
 		kRandomOption.byIndex		= static_cast<BYTE>( dwIndex );
 		kRandomOption.wDstID		= DetermineRandomOptionDst( pRandomOptionData->vecDummyDstProb );
-		
+
 		const T_DST_PARAMETER_DATA* pDstParameterData = GetDstParameterData( kRandomOption.wDstID, mapDstParameterData );
 		if( pDstParameterData == NULL )
 		{

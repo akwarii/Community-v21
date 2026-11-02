@@ -37,7 +37,7 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 			if( (GetMoveState() == OBJSTA_FMOVE) || (GetMoveState() == OBJSTA_BMOVE) )	// Stand in place when moving forward/backward.
 #endif //__Y_INTERFACE_VER3
 			{
-				ResetState( OBJSTA_MOVE_ALL );		
+				ResetState( OBJSTA_MOVE_ALL );
 			}
 			if( GetMoveState() == OBJSTA_STAND )	return 0;	// Cancel if already idle
 			if( IsActAttack() )		return -2;	// Cancel if in attack motion state
@@ -48,13 +48,13 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 			}
 
 			SetMoveState( OBJSTA_STAND );	// Set state
-		
+
 			BOOL ret = FALSE;
 			if( pItemProp != NULL )
 			{
 				ret = pMover->SetMotion( pItemProp->dwUseMotion + MTA_FSTAND1, ANILOOP_LOOP, MOP_FIXED );		// Set animation
 			}
-		
+
 			if( ret == TRUE )
 			{
 				if( pMover->m_pRide )
@@ -63,7 +63,7 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 		}
 		break;
 
-	case OBJMSG_STOP:		
+	case OBJMSG_STOP:
 	case OBJMSG_ASTOP:
 #ifdef __Y_INTERFACE_VER3
 		if( (GetMoveState() == OBJSTA_FMOVE) || (GetMoveState() == OBJSTA_BMOVE) || (GetMoveState() == OBJSTA_LMOVE) || (GetMoveState() == OBJSTA_RMOVE) )	// Stand in place when moving forward/backward.
@@ -77,16 +77,16 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 		{
 			pMover->ClearDest();				// Clear target coordinates.
 			SendActMsg( OBJMSG_ACC_STOP );		// Stop acceleration
-			ResetState( OBJSTA_MOVE_ALL );		
+			ResetState( OBJSTA_MOVE_ALL );
 		}
 		break;
 
 		// Move forward!
 	case OBJMSG_FORWARD:
 		if( GetMoveState() == OBJSTA_FMOVE )	return 0;// Do not process additionally if already in forward state
-		SetMoveState( OBJSTA_FMOVE );		// 
+		SetMoveState( OBJSTA_FMOVE );		//
 		if( IsActTurn() )	break;
-		if( GetState() & OBJSTA_ATK_ALL )	
+		if( GetState() & OBJSTA_ATK_ALL )
 			return 1;
 
 		if( pItemProp == NULL )
@@ -184,7 +184,7 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 			if( IsInvalidObj( pHitObj ) || pHitObj->IsDie() )	// Cancel if the target is invalid or dead
 				return -2;
 
-#ifdef __CLIENT				
+#ifdef __CLIENT
 			if( pMover->IsActiveMover() && pMover->IsRangeObj( pHitObj, 3.0f ) == FALSE )	return 0;	// Swing only when within x meters.
 #endif
 #ifdef __WORLDSERVER
@@ -194,7 +194,7 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 					return -2;
 			}
 #endif
-			
+
 			AddStateFlag( OBJSTAF_COMBAT );	// Switch to combat mode.
 			SetState( OBJSTA_ATK_ALL, OBJSTA_ATK1 );
 			if( pItemProp != NULL )
@@ -207,13 +207,13 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 			}
 			pHitObj->SetJJim( pMover );
 			pMover->RemoveInvisible();
-			
+
 #ifdef __CLIENT
 			if( pMover->IsActiveMover() )
 				g_DPlay.SendMeleeAttack2( OBJMSG_ATK1, m_objidHit, 0, 0 );
 #endif
 		}
-		
+
 		break;
 	case OBJMSG_ATK_MAGIC1:	// Attack 1
 		{
@@ -223,7 +223,7 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 				FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL in ProcessActMsgFly()" ) );
 			CMover* pHitObj		= prj.GetMover( nParam1 );
 			if( IsInvalidObj( pHitObj ) )	return -1;
-			
+
 #ifdef __WORLDSERVER
 			if( !g_eLocal.GetState( EVE_STEAL ) )
 			{
@@ -234,20 +234,20 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 			if( IsActDamage() )
 				ResetState( OBJSTA_DMG_ALL );
 			AddStateFlag( OBJSTAF_COMBAT );	// Switch to combat mode.
-			
+
 			SendActMsg( OBJMSG_STOP_TURN );
 			SendActMsg( OBJMSG_STAND );
 			SetState( OBJSTA_ATK_ALL, OBJSTA_ATK_MAGIC1 );
 			if( pItemProp != NULL )
 			{
-				pMover->SetMotion( pItemProp->dwUseMotion + MTA_FATK1, ANILOOP_1PLAY, MOP_NO_TRANS | MOP_SWDFORCE | MOP_FIXED );		// 
+				pMover->SetMotion( pItemProp->dwUseMotion + MTA_FATK1, ANILOOP_1PLAY, MOP_NO_TRANS | MOP_SWDFORCE | MOP_FIXED );		//
 			}
 			pHitObj->SetJJim( pMover );
 			pMover->RemoveInvisible();
-			
+
 		}
 		break;
-		
+
 
 	// Jump
 	case OBJMSG_JUMP:
@@ -271,10 +271,10 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 		SendActMsg( OBJMSG_STAND );	// Stand in place when dying
 		ResetState( OBJSTA_TURN_ALL );	// Remove turn when dying.
 		SetState( OBJSTA_DMG_ALL, OBJSTA_DEAD );
-		
+
 		m_vDelta.x = m_vDelta.z = 0;		// If dead, clear the delta value.
 		{
-			CMover *pAttacker = (CMover *)nParam2;	
+			CMover *pAttacker = (CMover *)nParam2;
 			if( pAttacker )
 			{
 				if( pMover->IsPlayer() && pAttacker->IsPlayer() )	// The one that died and the one that killed are players, and
@@ -292,9 +292,9 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 				}
 			}
 		}
-		
+
 		pMover->SetMotion( MTI_DIE1, ANILOOP_CONT );
-		if( !pMover->IsPlayer() ) 
+		if( !pMover->IsPlayer() )
 		{
 		#ifdef __WORLDSERVER
 			m_nDeadCnt	= 60*3;	// 5 sec
@@ -332,7 +332,7 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 				g_WndMng.m_pWndWorld->SetMouseMode( 0 );		// When flight mode is released, release FPS mode
 				g_WndMng.m_pWndWorld->m_fRollAng = 0;
 			}
-			g_Neuz.m_camera.Lock();	
+			g_Neuz.m_camera.Lock();
 			g_DPlay.SendPlayerBehavior();
 		}
 #endif
@@ -378,8 +378,7 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 		}
 #endif
 		break;
-		
+
 	}
 	return 1;
 }
-

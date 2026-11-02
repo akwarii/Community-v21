@@ -30,14 +30,14 @@ void CMover::SetRenderPartsEffect( int nParts )
 		pItemElem = GetEquipItem( nParts );	// On the right weapon
 		if( pItemElem )
 			pItemProp = pItemElem->GetProp();
-	} 
+	}
 	else
 	{
 		DWORD dwItemID	= m_aEquipInfo[nParts].dwItemID;
 		if( dwItemID != 0 )
 			pItemProp = g_xSpecManager->GetSpecItem( dwItemID );
 	}
-	
+
 	if( pItemProp )
 	{
 		if( pItemProp->nReflect > 0 )	// If reflect is applied
@@ -47,9 +47,9 @@ void CMover::SetRenderPartsEffect( int nParts )
 			if( nParts == PARTS_RWEAPON && pItemProp->dwItemKind3 == IK3_YOYO )
 				pModel->SetEffect( PARTS_LWEAPON, XE_REFLECT );	// Render with the reflect option.
 		}
-		
+
 		BOOL bExec = FALSE;
-		
+
 		switch( pItemProp->dwSfxElemental )
 		{
 		case ELEMENTAL_FIRE:	pModel->SetEffect( nParts, XE_ITEM_FIRE | (5 << 24) );	bExec = TRUE; break; // Burning fire option.
@@ -58,9 +58,9 @@ void CMover::SetRenderPartsEffect( int nParts )
 		case ELEMENTAL_WIND:	pModel->SetEffect( nParts, XE_ITEM_WIND  | (5 << 24));	bExec = TRUE; break; // Wind option
 		case ELEMENTAL_EARTH:	pModel->SetEffect( nParts, XE_ITEM_EARTH | (5 << 24));	bExec = TRUE; break;// Earth option
 		}
-		
+
 		if( pItemProp->dwSfxElemental == -1 )
-		{			
+		{
 			int nAttrLevel = 0;
 			int	nAttr = 0;
 			int nLevel = 0;
@@ -75,7 +75,7 @@ void CMover::SetRenderPartsEffect( int nParts )
 				nAttrLevel = (m_aEquipInfo[nParts].nOption & 0xFF000000) >> 24;
 				nLevel = m_aEquipInfo[nParts].nOption & 0xFF;
 			}
-			
+
 			int nEffLevel = 0;
 //sun:13, refinement expansion (attribute, normal)
 			if( nAttrLevel > 10 )
@@ -111,7 +111,7 @@ void CMover::SetRenderPartsEffect( int nParts )
 						{
 							if( prj.m_nEnchantLimitLevel[1] > nAttrLevel )
 								return;
-							
+
 							dwItemFire = XE_ITEM_FIRE_AL;
 							dwItemElec = XE_ITEM_ELEC_AL;
 							dwItemWater = XE_ITEM_WATER_AL;
@@ -126,11 +126,11 @@ void CMover::SetRenderPartsEffect( int nParts )
 			if( nEffLevel >= 0 )
 			{
 				nEffLevel <<= 24;
-				
+
 				switch( nAttr )
 				{
 				case 0:						pModel->SetEffect( nParts, dwItemNone  | nEffLevel );	break;	//sun: improved refinement effect version
-				case SAI79::FIRE:			pModel->SetEffect( nParts, dwItemFire | nEffLevel );	break;	
+				case SAI79::FIRE:			pModel->SetEffect( nParts, dwItemFire | nEffLevel );	break;
 				case SAI79::ELECTRICITY:	pModel->SetEffect( nParts, dwItemElec | nEffLevel );	break;
 				case SAI79::WATER:			pModel->SetEffect( nParts, dwItemWater | nEffLevel );	break;
 				case SAI79::WIND:			pModel->SetEffect( nParts, dwItemWind | nEffLevel );	break;
@@ -151,7 +151,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	if( !IsVisible() || IsCull() )
 		return;
 
-#ifdef __CLIENT		
+#ifdef __CLIENT
 	if( IsActiveMover() && m_pActMover->IsFly() )
 	{
 	}
@@ -164,12 +164,12 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	D3DXMATRIX  mWorld;
 
-/*	
-	mWorld = m_matWorld;		// From here on, use matWorld instead of m_matWorld 
+/*
+	mWorld = m_matWorld;		// From here on, use matWorld instead of m_matWorld
 
 	if( IsPlayer() )
 		mWorld._42 += 0.07f;		// Raise by the height of the shoe heel.
-	// Move coordinates 
+	// Move coordinates
 */
  #ifdef __CLIENT
 	if( IsPlayer() )
@@ -178,7 +178,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	{
 	}
  #endif
-	mWorld = m_matWorld;		// From here on, use matWorld instead of m_matWorld 
+	mWorld = m_matWorld;		// From here on, use matWorld instead of m_matWorld
 
 #ifdef __CLIENT
 	switch( GetIndex() )
@@ -192,7 +192,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		break;
 	}
 #endif
-	
+
 	// Tina scale adjustment...
 	if( GetIndex() == OBJECT_INDEX( 216, MI_MASA_TINA ) )
 	{
@@ -214,7 +214,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	D3DXVECTOR3 vPos2 = GetScrPos() - GetWorld()->m_pCamera->m_vPos;
 	int nLength = (int)( D3DXVec3Length( &vPos2 ) );
-	if( nLength > CWorld::m_fFarPlane ) 
+	if( nLength > CWorld::m_fFarPlane )
 		nLength = (int)( CWorld::m_fFarPlane );
 	if( nLength > CWorld::m_fFarPlane - ( CWorld::m_fFarPlane / 4 ) )
 		return;
@@ -224,7 +224,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	CModelObject* pModel = (CModelObject*)m_pModel;
 
-	OverCoatItemRenderCheck(pModel);	
+	OverCoatItemRenderCheck(pModel);
 
 	// Set the effect of the held weapon.
 	SetRenderPartsEffect( PARTS_RWEAPON );
@@ -263,11 +263,11 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			}
 		}
 	}
-	
-	if( GetActiveObj() == this ) 
+
+	if( GetActiveObj() == this )
 		m_pModel->SetGroup( 0 );
 	else
-	{	
+	{
 		if( m_pModel->m_nNoEffect == 0 )
 		{
 			float fDist = 50.0f;
@@ -279,7 +279,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			}
 			int nLevel = (int)( m_fDistCamera / fDist );
 			if( nLevel >= 2 )	nLevel = 2;
-			if( nLevel < 0 )	
+			if( nLevel < 0 )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "%s, lod lv=%d %f" ), m_szName, nLevel, m_fDistCamera );
 				nLevel = 0;
@@ -304,7 +304,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	}
 	if( IsActiveMover() )
 	{
-		// Should the helmet make the hair vanish?  // when there is an inventory 
+		// Should the helmet make the hair vanish?  // when there is an inventory
 		FLItemElem* pItemElem	= GetEquipItem( nInVisibleParts );
 		O3D_ELEMENT* pElement   = NULL;
 		pElement = ((CModelObject*)m_pModel)->GetParts(PARTS_HAIR);
@@ -322,28 +322,28 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 				if( 0 == pItemElem->GetLooksChangeItemID() && NULL == pItemElemOvercoat )		//gmpbigsun( 20120604 ), #24885 : face disappearing bug fix && NULL == pItemElemOvercoat
 					pElement = ((CModelObject*)m_pModel)->SetEffect(pItemProp->dwBasePartsIgnore, XE_HIDE);
 			}
-			
+
 			//gmpbigsun( 20111212 ) : design request CAP rule
 			if( NULL == pItemElemOvercoat )
 				pItemElemOvercoat = pItemElem;
-						
+
 			if( pItemElemOvercoat )
 			{
 				if( !pItemElemOvercoat->IsFlag( FLItemElem::expired ) )
 				{
 					PT_ITEM_SPEC pItemPropOC = NULL;
-					
+
 					//In case of appearance change, use that item!
 					if( 0 != pItemElemOvercoat->GetLooksChangeItemID() )
 						pItemPropOC = g_xSpecManager->GetSpecItem( pItemElemOvercoat->GetLooksChangeItemID() );
-					else 
+					else
 						pItemPropOC = pItemElemOvercoat->GetProp();
 
 					if( pItemPropOC && pItemPropOC->dwBasePartsIgnore != -1 )
 					{
 						if( pItemPropOC->dwBasePartsIgnore == PARTS_HEAD )
 							((CModelObject*)m_pModel)->SetEffect(PARTS_HAIR, XE_HIDE );
-						
+
 						((CModelObject*)m_pModel)->SetEffect(pItemPropOC->dwBasePartsIgnore, XE_HIDE );
 					}
 					else
@@ -353,13 +353,13 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 					}
 				}
 			}
-			
+
 		}
 		else
 		{
 			// When an overcoat costume is worn, the criterion for removing the hair is switched to the overcoat hat
 			FLItemElem* pItemElemOvercoat	= GetEquipItem( nVisibleParts );
-			
+
 			if( pItemElemOvercoat )
 			{
 				if( !pItemElemOvercoat->IsFlag( FLItemElem::expired ) )
@@ -369,7 +369,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 					//In case of appearance change, use that item!
 					if( 0 != pItemElemOvercoat->GetLooksChangeItemID() )
 						pItemPropOC = g_xSpecManager->GetSpecItem( pItemElemOvercoat->GetLooksChangeItemID() );
-					else 
+					else
 						pItemPropOC = pItemElemOvercoat->GetProp();
 
 					if( pItemPropOC && pItemPropOC->dwBasePartsIgnore != -1 )
@@ -380,29 +380,29 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 						((CModelObject*)m_pModel)->SetEffect(pItemPropOC->dwBasePartsIgnore, XE_HIDE );
 					}
 				}
-			}	
-		}		
+			}
+		}
 	}
 	else
 	{
 		// Should the helmet make the hair vanish?  // when there is no inventory
 		DWORD dwId	= m_aEquipInfo[nInVisibleParts].dwItemID;
 		O3D_ELEMENT*	pElement = NULL;
-		
+
 		if( dwId != 0 )
 		{
 			PT_ITEM_SPEC pItemProp	= g_xSpecManager->GetSpecItem( dwId );
-			
+
 			if( pItemProp && pItemProp->dwBasePartsIgnore != NULL_ID )
 			{
 				if( 0 == m_aEquipInfo[ nInVisibleParts ].dwLooksChangeItemID && 0 == m_aEquipInfo[nVisibleParts].dwItemID )		//gmpbigsun( 20120604 ), #24885 : face disappearing bug fix
 					pElement = pModel->SetEffect(pItemProp->dwBasePartsIgnore, XE_HIDE);
 			}
-			
+
 			// When an overcoat costume is worn, the criterion for removing the hair is switched to the overcoat hat
 			DWORD dwParts = nVisibleParts;
 			dwId	= m_aEquipInfo[dwParts].dwItemID;
-					
+
 			//gmpbigsun( 20111212 ) : design request CAP rule
 			//For other movers, appearance change handling
 			if( 0 == dwId )
@@ -438,7 +438,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 					}
 				}
 			}
-	
+
 		}
 		else
 		{
@@ -447,7 +447,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			if( dwId != 0 )
 			{
 				if( !(m_aEquipInfo[nVisibleParts].byFlag & FLItemElem::expired) )
-				{					
+				{
 					if( 0 != m_aEquipInfo[ nVisibleParts ].dwLooksChangeItemID )
 						dwId = m_aEquipInfo[ nVisibleParts ].dwLooksChangeItemID;
 
@@ -456,7 +456,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 					{
 						if( pItemProp->dwBasePartsIgnore == PARTS_HEAD )
 							((CModelObject*)m_pModel)->SetEffect(PARTS_HAIR, XE_HIDE );
-						
+
 						((CModelObject*)m_pModel)->SetEffect(pItemProp->dwBasePartsIgnore, XE_HIDE );
 					}
 					else
@@ -466,18 +466,18 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 					}
 				}
 			}
-													
+
 		}
 	}
 #endif //__CLIENT
-	
+
 		if( IsMode( TRANSPARENT_MODE ) )		// Render only when not transparent.
 		{
 			if( g_eLocal.GetState( EVE_SCHOOL ) == 1 &&		// Connected to the school competition server,
 				g_eLocal.GetState( EVE_SCHOOL_BATTLE ) < SBS_START &&	// Before the competition starts,
 				!IsAuthHigher( AUTH_GAMEMASTER ) )	// Regular user,
 			{
-				m_pModel->Render( pd3dDevice, &mWorld ); 
+				m_pModel->Render( pd3dDevice, &mWorld );
 			}
 			else
 			{
@@ -509,7 +509,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		{
 			if( m_pModel->m_nNoEffect == 0 )
 			{
-				m_pModel->Render( pd3dDevice, &mWorld ); 
+				m_pModel->Render( pd3dDevice, &mWorld );
 				pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
 				pd3dDevice->SetRenderState(D3DRS_SRCBLEND,D3DBLEND_SRCALPHA);
 				pd3dDevice->SetRenderState(D3DRS_DESTBLEND,D3DBLEND_INVSRCALPHA);
@@ -518,7 +518,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	}
 	if( m_pActMover )
-		m_pActMover->Render( pd3dDevice, &mWorld ); 
+		m_pActMover->Render( pd3dDevice, &mWorld );
 
 	// Code that tried attaching wings to the cloak		2016.07.11
 	//	//O3D_ELEMENT *pElem = pModel->GetParts( PARTS_CLOAK );;
@@ -527,13 +527,13 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	//			D3DXMATRIX matEvent;
 	//			D3DXMATRIX matRotation;
-	//			
+	//
 	//			// Temporary position correction for feather wings only (all wings must later be unified to the else-branch code)
 
 
-	//		
+	//
 
-	//	
+	//
 
 // 05 start
 	/*if( IsMode( TRANSPARENT_MODE ) == 0 )		// Render only when not transparent.
@@ -588,12 +588,12 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 				}
 			}
 		}
-		
+
 	}*/
 
 
 // 05 end
-	
+
 #ifdef __CLIENT
 	if( IsMode( TRANSPARENT_MODE ) == 0 )		// Render only when not transparent.
 	{
@@ -659,7 +659,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 				|| pRideProp->dwID == ITEM_INDEX( 30125, II_RID_RID_BOR_JLADOLF_S ) || pRideProp->dwID == ITEM_INDEX( 30124, II_RID_RID_BOR_LADOLF_S ) )	//sun: 9,
 			{
 				if( m_pLadolf == NULL )
-				{ 
+				{
 					m_pLadolf = new CModelObject;
 					m_pLadolf->InitDeviceObjects( pd3dDevice );
 					m_pLadolf->LoadBone( "mvr_Ladolf.chr" );
@@ -698,11 +698,11 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 						}
 					}
 				}
-			
+
 				mLadolf._41 += vLocal.x;
 				mLadolf._42 += vLocal.y;
 				mLadolf._43 += vLocal.z;
-				
+
 				m_pLadolf->m_nNoEffect = m_pModel->m_nNoEffect;
 				m_pLadolf->Render( pd3dDevice, &mLadolf );
 				m_pLadolf->m_nNoEffect = 0;
@@ -731,10 +731,10 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		m_pBalloon->Render( pd3dDevice, &m_BalloonWorldM );
 		m_pBalloon->m_nNoEffect = 0;
 	}
-	
+
 	if( /*IsPlayer() &&*/ IsActiveMover() == FALSE && g_pPlayer->m_pActMover->IsFly() )
 	{
-		if( GetProp()->bKillable == 1 && GetProp()->dwFlying == 1 )		// Only killable ones / flying mobs can be targeted. 
+		if( GetProp()->bKillable == 1 && GetProp()->dwFlying == 1 )		// Only killable ones / flying mobs can be targeted.
 		{
 			D3DXVECTOR3	vCamera = g_Neuz.m_camera.m_vLookAt - g_Neuz.m_camera.GetPos();			// Forward vector the camera is looking along
 			D3DXVECTOR3 vObj	= GetScrPos() - g_Neuz.m_camera.GetPos();	// Vector from the camera to this object.
@@ -751,7 +751,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			}
 		}
 	}
-	
+
 	// Effect attached to the mover by default. - This does not go away until death.
 	if( (m_dwFlag & MVRF_EFFECT1) == 0 )
 	{
@@ -777,14 +777,14 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	if( IsActiveMover() && m_pModel && IsDie() && HasBuffByIk3(IK3_TEXT_DISGUISE) == FALSE && IsDisguise( ) == FALSE )
 	{
 		CModelObject* pModelObj = (CModelObject*)m_pModel;
-		
+
 		O3D_ELEMENT* pElement = NULL;
 		pElement = pModelObj->GetParts(PARTS_HEAD);
-		
+
 		if( pElement && pElement->m_pObject3D )
 		{
 			GMOBJECT* pGmObj = pElement->m_pObject3D->GetGMOBJECT(0);
-			
+
 			if( pGmObj )
 			{
 				(*pGmObj->m_pMtrlBlkTexture) = CMover::m_pTextureEye[m_bySex][m_dwHeadMesh];
@@ -792,7 +792,7 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		}
 	}
 #endif
-	
+
 }
 
 // When this is called, CMover::Render() must have been called immediately before.
@@ -808,12 +808,12 @@ void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	D3DXVECTOR3 vPos = GetScrPos();
 	D3DXMATRIX  matWorld;
-	
+
 	matWorld = m_matWorld;
 
 	D3DXVECTOR3 vPos2 = GetScrPos() - GetWorld()->m_pCamera->m_vPos;
 	int nLength = (int)( D3DXVec3Length( &vPos2 ) );
-	if( nLength > CWorld::m_fFarPlane ) 
+	if( nLength > CWorld::m_fFarPlane )
 		nLength = (int)( CWorld::m_fFarPlane );
 	if( nLength > CWorld::m_fFarPlane - ( CWorld::m_fFarPlane / 4 ) )
 		return;
@@ -834,18 +834,18 @@ void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 	}
 
 //!!!!!!!!!!!!!!!!!!!!!!!!!!!!
-//gmpbigsun( 20110309 ) : Replace the pItemProp obtained above with the shield one if a shield is equipped 
+//gmpbigsun( 20110309 ) : Replace the pItemProp obtained above with the shield one if a shield is equipped
 //Intent unclear.. commented out
 
 //	} else
-	
+
 	m_pModel->SetGroup( 0 );
 	if( IsMode( TRANSPARENT_MODE ) == 0 )		// Render only when not transparent.
 	{
 		if( pItemProp )
 		{
 			int nLO = 0, nRO = 0;
-			
+
 			if( IsActiveMover() )
 			{
 				if( GetEquipItem( PARTS_LWEAPON ) )
@@ -858,7 +858,7 @@ void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 			{
 				nLO = (m_aEquipInfo[PARTS_LWEAPON].nOption & 0xFF000000) >> 24;
 			}
-			
+
 			if( IsActiveMover() )
 			{
 				if( GetEquipItem( PARTS_RWEAPON ) )
@@ -885,7 +885,7 @@ void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 			//Crossbow is also stored as IK3_BOW ( because of skills ), so for a crossbow change it to IK3_CROSSBOW.
 			if( dwIK3 == IK3_BOW && 100 == pItemProp->nDestData1[0] )
 				dwIK3 = IK3_CROSSBOW;
-			
+
 			int nType = IET_NONE;
 			if( pItemProp->IsBaruna( ) )
 				nType += IET_BARUNA;
@@ -896,16 +896,16 @@ void CMover::RenderPartsEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 				if( pItemElem->IsSetCombinedOption( ) )
 					nType += IET_COMPOSE_TWOHAND;
 			}
-			else 
+			else
 			{
 				if( m_aEquipInfo[PARTS_RWEAPON].bIsCombined )
 					nType += IET_COMPOSE_TWOHAND;
 			}
-		
-			m_pModel->RenderEffect( pd3dDevice, &matWorld, dwIK3, nLO, nRO, nType ); 
+
+			m_pModel->RenderEffect( pd3dDevice, &matWorld, dwIK3, nLO, nRO, nType );
 		}
 		else
-			m_pModel->RenderEffect( pd3dDevice, &matWorld, NULL_ID ); 		
+			m_pModel->RenderEffect( pd3dDevice, &matWorld, NULL_ID );
 	}
 
 	extern CPartsLaser g_Laser;
@@ -929,10 +929,10 @@ void CMover::RenderGauge( LPDIRECT3DDEVICE9 pd3dDevice, int nValue )
 {
 	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
-    D3DVIEWPORT9 vp;
+	D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
 
-    pd3dDevice->GetViewport( &vp );
+	pd3dDevice->GetViewport( &vp );
 	vp.X = 0;
 	vp.Y = 0;
 
@@ -944,11 +944,11 @@ void CMover::RenderGauge( LPDIRECT3DDEVICE9 pd3dDevice, int nValue )
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matScale );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matRotation );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &matTrans );
-	
+
 	vPosHeight = pBB->m_vPos[0];
 	vPosHeight.x = 0;
 	vPosHeight.z = 0;
-	
+
 	D3DXVec3Project( &vOut, &vPosHeight, &vp, &GetWorld()->m_matProj,
 		&GetWorld()->m_pCamera->m_matView, &matWorld);
 
@@ -992,16 +992,16 @@ void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int n
 		return;
 	if( !IsVisible() )
 		return;
-	
+
 	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
-    D3DVIEWPORT9 vp;
+	D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
-	
-    pd3dDevice->GetViewport( &vp );
+
+	pd3dDevice->GetViewport( &vp );
 	vp.X = 0;
 	vp.Y = 0;
-	
+
 	D3DXMATRIX matTrans;
 	D3DXMATRIX matWorld;
 	D3DXMatrixIdentity(&matWorld);
@@ -1010,27 +1010,27 @@ void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int n
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matScale );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matRotation );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &matTrans );
-	
+
 	vPosHeight = pBB->m_vPos[0];
 	vPosHeight.x = 0;
 	vPosHeight.z = 0;
-	
+
 	D3DXVec3Project( &vOut, &vPosHeight, &vp, &GetWorld()->m_matProj,
 		&GetWorld()->m_pCamera->m_matView, &matWorld);
-	
-	
+
+
 	CPoint point( (LONG)( vOut.x - 80 / 2 ), (LONG)( vOut.y - 40 - 3 ) );		// Gauge width 100
 	CPoint p = CPoint( point.x - 2, point.y - 2 );
 
 	MakeEven( p.x );
-	
+
 	g_Neuz.m_TextureTurboGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.8f, 0.55f);		// Gauge bar border (frame?)
-	
-	
+
+
 	int nWidth = g_Neuz.m_TextureTurboGauge[1].m_size.cx * nValue / nMaxValue;
-	
+
 	CPoint p2 = CPoint( nWidth, g_Neuz.m_TextureTurboGauge[1].m_size.cy );
-	
+
 	if( m_pActMover->GetStateFlag() & OBJSTAF_TURBO )
 	{
 		if( g_nRenderCnt & 1 )
@@ -1043,7 +1043,7 @@ void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int n
 			CRect rect( p.x + 1, p.y + 1, p.x + nWidthScale, p.y + 6 );
 			g_Neuz.m_2DRender.RenderFillRect( rect, 0xffffffff );
 		}
-		
+
 	} else
 		g_Neuz.m_TextureTurboGauge[1].Render( &g_Neuz.m_2DRender, p, p2, 200, 0.8f, 0.55f);
 
@@ -1058,10 +1058,10 @@ void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int n
 	vPosHeight.x = 0;
 	vPosHeight.z = 0;
 	vPosHeight.y = 0;
-	
+
 	D3DXVec3Project( &vOut, &vPosHeight, &vp, &GetWorld()->m_matProj,
 		&GetWorld()->m_pCamera->m_matView, &matWorld);
-	
+
 
 	// Draw number font.
 	p.x = (LONG)( vOut.x + 30 );
@@ -1074,12 +1074,12 @@ void CMover::RenderTurboGauge( LPDIRECT3DDEVICE9 pd3dDevice, DWORD nColor, int n
 		nIdx = szBuff[i] - '0';
 		g_WndMng.m_pWndWorld->m_texFontDigital.GetAt(nIdx)->Render( &g_Neuz.m_2DRender, p );		// Horizontal gauge.
 		p.x += 16;
-		
+
 	}
 
 	g_WndMng.m_pWndWorld->m_texFontDigital.GetAt(10)->Render( &g_Neuz.m_2DRender, p );		// Horizontal gauge.
-	
-	
+
+
 }
 
 void CMover::RenderQuestEmoticon( LPDIRECT3DDEVICE9 pd3dDevice )
@@ -1092,10 +1092,10 @@ void CMover::RenderQuestEmoticon( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
-    D3DVIEWPORT9 vp;
+	D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
 
-    pd3dDevice->GetViewport( &vp );
+	pd3dDevice->GetViewport( &vp );
 
 	D3DXMATRIX matTrans;
 	D3DXMATRIX matWorld;
@@ -1119,7 +1119,7 @@ void CMover::RenderQuestEmoticon( LPDIRECT3DDEVICE9 pd3dDevice )
 	point.y -= 50;
 
 	//_SUN_RENDER_QUESTEMOTICON
-	if( m_nQuestEmoticonIndex  > 0 )	
+	if( m_nQuestEmoticonIndex  > 0 )
 	{
 		int nQuestEmoState = m_nQuestEmoticonIndex & 0xff;	// 1 ~ 4
 		int nQuestIndex = m_nQuestEmoticonIndex >> 8;
@@ -1128,10 +1128,10 @@ void CMover::RenderQuestEmoticon( LPDIRECT3DDEVICE9 pd3dDevice )
 		int nOffset = _CalcQuestEmotionOffset( nHead, 5 );
 		nQuestEmoState += nOffset;
 
-        pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE,  TRUE );
-        pd3dDevice->SetRenderState( D3DRS_FOGENABLE,        FALSE );
-        pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
-        pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
+		pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE,  TRUE );
+		pd3dDevice->SetRenderState( D3DRS_FOGENABLE,        FALSE );
+		pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+		pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 
 		point.x	= (LONG)( point.x - (16 * m_fQuestEmoticonScale) );
 		point.y	= (LONG)( point.y - (16 * m_fQuestEmoticonScale) );
@@ -1173,35 +1173,35 @@ void CMover::RenderChrState(LPDIRECT3DDEVICE9 pd3dDevice)
 			D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
 			D3DVIEWPORT9 vp;
 			const BOUND_BOX* pBB;
-			
+
 			if( m_pModel )
 				pBB	= m_pModel->GetBBVector();
 			else
 				return;
-			
+
 			pd3dDevice->GetViewport( &vp );
 
 			D3DXMATRIX matTrans;
 			D3DXMATRIX matWorld;
 			D3DXMatrixIdentity(&matWorld);
 			D3DXMatrixTranslation( &matTrans, vPos.x, vPos.y , vPos.z);
-			
+
 			D3DXMatrixMultiply( &matWorld, &matWorld, FLTempAddr( GetMatrixScale() ) );
 			D3DXMatrixMultiply( &matWorld, &matWorld, FLTempAddr( GetMatrixRotation() ) );
 			D3DXMatrixMultiply( &matWorld, &matWorld, &matTrans );
-			
+
 			vPosHeight = pBB->m_vPos[0];
 			vPosHeight.x = 0;
 			vPosHeight.z = 0;
-			
+
 			D3DXVec3Project( &vOut, &vPosHeight, &vp, &GetWorld()->m_matProj,
 				&GetWorld()->m_pCamera->m_matView, &matWorld);
-			
+
 			CPoint point;
 			point.x = (LONG)( vOut.x - 32 / 2 );
 			point.y = (LONG)( vOut.y - 32 );
-			
-			MakeEven( point.x );			
+
+			MakeEven( point.x );
 
 			CTexture* pTexture = NULL;
 			if( GetAdjParam( DST_CHRSTATE ) & CHS_STUN )
@@ -1232,7 +1232,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 {
 	if( !IsVisible() )
 		return;
-	
+
 	if( g_Option.m_nPlayerName == FALSE && IsActiveMover() )
 		return;
 
@@ -1251,9 +1251,9 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		{
 			bOtherColor = TRUE;
 			if( g_pPlayer->GetGuild()->GetGuildId() == GetGuild()->GetGuildId() )
-				dwNewColor = COLOR_GUILDCOMBAT;		
+				dwNewColor = COLOR_GUILDCOMBAT;
 			else
-				dwNewColor = 0xffffffff;							
+				dwNewColor = 0xffffffff;
 		}
 		// Color display based on fame.
 //sun: 13, master
@@ -1263,7 +1263,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 			dwColor = prj.m_PKSetting.dwReadyColor;
 		else
 			dwColor = prj.m_PKSetting.dwGeneralColor;
-		
+
 		CString strFameName = GetTitle();
 		if( strFameName.IsEmpty() == FALSE )
 		{
@@ -1288,11 +1288,11 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		vPos = GetPos();
 	*/
 	vPos = GetScrPos();
-	
-    D3DVIEWPORT9 vp;
+
+	D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
 
-    pd3dDevice->GetViewport( &vp );
+	pd3dDevice->GetViewport( &vp );
 
 	D3DXMATRIX matTrans;
 	D3DXMATRIX matWorld;
@@ -1316,13 +1316,13 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 	point.x -= pFont->GetTextExtent( szName ).cx / 2;
 	point.y -= 20;
 	point.x -= 3;
-	
-	// Output special character name 
+
+	// Output special character name
 	if( m_dwAuthorization >= AUTH_GAMEMASTER )
 	{
 		if( ( GetIndex() == OBJECT_INDEX( 203, MI_CROWNIBLIS ) || GetIndex() == OBJECT_INDEX( 204, MI_CROWNSHADE ) || GetIndex() == OBJECT_INDEX( 205, MI_CROWNBUBBLE ) ) )
 		{
-			FLStrcpy( szName, _countof( szName ), GetProp()->szName ); 
+			FLStrcpy( szName, _countof( szName ), GetProp()->szName );
 			point.x = (LONG)( vOut.x );
 			point.y = (LONG)( vOut.y );
 			MakeEven( point.x );
@@ -1356,7 +1356,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		if( dwColor == prj.m_PKSetting.dwGeneralColor )		//sun: 8, // __S8_PK // Do not change it if it is pink or chao colored
 		if( g_Party.FindMember( m_idPlayer ) != -1 )		// Show a different color for party members.
 			dwColor = COLOR_PARTY;
-		
+
 		if( bOtherColor )
 			dwColor = dwNewColor;
 
@@ -1371,7 +1371,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		}
 
 		pFont->DrawText( (FLOAT)( point.x ), (FLOAT)( point.y ), dwColor, szName );
-		
+
 		if( IsMode( EVENT_OLDBOY_MODE ) )
 		{
 			int nWidth = pFont->GetTextExtent( szName ).cx;
@@ -1382,9 +1382,9 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 #endif
 	{
 		if( g_Option.m_nMonName )
-		{				
+		{
 			LPCHARACTER lpCharacter = GetCharacter();
-			if( lpCharacter && lpCharacter->m_nStructure != -1 ) 
+			if( lpCharacter && lpCharacter->m_nStructure != -1 )
 			{
 				LPSTRUCTURE lpStr = &prj.m_aStructure[ lpCharacter->m_nStructure ];
 				TCHAR szStr[ 64 ];
@@ -1409,7 +1409,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 			{
 				if( m_bActiveAttack )	// Aggressive monsters blink.
 				{
-					pFont->DrawText( (FLOAT)( point.x ), (FLOAT)( point.y ), 0xffff0000, szName );						
+					pFont->DrawText( (FLOAT)( point.x ), (FLOAT)( point.y ), 0xffff0000, szName );
 				} else
 				{
 					pFont->DrawText( (FLOAT)( point.x ), (FLOAT)( point.y ), COLOR_MONSTER, szName );
@@ -1427,11 +1427,11 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 			strName = pAttacker->m_szName;
 		FLSPrintf( szBuff, _countof( szBuff ), "0x%x %08x, %d %d, %d(%s)", m_pActMover->GetStateFlag(), m_pActMover->GetState(), GetId(), m_pActMover->m_bGround, (int)m_idAttacker, strName.GetString() );
 		pFont->DrawText( vOut.x, vOut.y - 50, dwColor, szBuff );
-		
+
 	}
-	
+
 // Render Guild Name & Logo
-	CGuild* pGuild = GetGuild();	
+	CGuild* pGuild = GetGuild();
 
 	BOOL bSkip = FALSE;
 	// If an admin and transformed, do not draw the guild name and logo.
@@ -1440,7 +1440,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		if( HasBuffByIk3(IK3_TEXT_DISGUISE) )
 			bSkip = TRUE;
 	}
-	
+
 //sun: 9th succession related Clienet
 	//Added succession and hero icon display.
 	point.x = (LONG)( vOut.x );
@@ -1450,7 +1450,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-	
+
 	if(!bSkip && IsPlayer())
 	{
 		BYTE checkhero = GetLegendChar();
@@ -1458,7 +1458,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		CString strPath;
 		CSize cs1 = pFont->GetTextExtent( szName );
 		CSize cs2;
-		
+
 		if(pGuild != NULL)
 		{
 			cs2 = pFont->GetTextExtent( pGuild->m_szGuild );
@@ -1470,7 +1470,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 		}
 		else
 			point.x += cs1.cx / 2;
-	
+
 		if(checkhero == LEGEND_CLASS_MASTER && m_nLevel >= 60 && m_nLevel <= 120) //When succession was done.
 		{
 			if(/*m_nLevel >= 60 && */m_nLevel < 70) //Commented out in consideration of Level Down.
@@ -1517,12 +1517,12 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 	{
 		point.x = (LONG)( vOut.x );
 		point.y = (LONG)( vOut.y );
-		MakeEven( point.x );	
+		MakeEven( point.x );
 		point.x -= pFont->GetTextExtent( pGuild->m_szGuild ).cx / 2;
 		point.y -= 32;
 		point.x -= 3;
 
-		CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );				
+		CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 		// If guild master, output the guild name in yellow
 		dwColor = 0xFFFFFFFF;
 		if( pGuild->IsMaster(m_idPlayer))
@@ -1537,12 +1537,12 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 			if( pWndWorld && pWndWorld->GetGCStatusDefender(m_idPlayer) != -1 )
 			{
 				dwColor = 0xFFFEA8FF;
-			}		
+			}
 		}
 
 		// Best player display - if winning guild and best player, show only the best player
 		// The winning guild is shown in front of the guild logo
-		BOOL bRenderCombatBestLogo = FALSE;		
+		BOOL bRenderCombatBestLogo = FALSE;
 		BOOL bRenderCombatWinLogo  = FALSE;
 
 		// Output only when guild war is not open
@@ -1555,22 +1555,22 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 				bRenderCombatWinLogo = TRUE;
 		}
 
-		pFont->DrawText( (FLOAT)( point.x ), (FLOAT)( point.y ), dwColor, pGuild->m_szGuild );	
-		
+		pFont->DrawText( (FLOAT)( point.x ), (FLOAT)( point.y ), dwColor, pGuild->m_szGuild );
+
 		if( pGuild->m_dwLogo != 0 )
 		{
 			pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ZERO );
 
 			int nLogoSizey = pWndWorld->m_pTextureLogo[pGuild->m_dwLogo-1].m_size.cy+5;
-		
+
 			point.x = (LONG)( vOut.x );
 			point.y = (LONG)( vOut.y );
-			
-			MakeEven( point.x );	
-			
+
+			MakeEven( point.x );
+
 			CSize cs1 = pFont->GetTextExtent( szName );
 			CSize cs2 = pFont->GetTextExtent( pGuild->m_szGuild );
-				
+
 			if( cs1.cx > cs2.cx )
 			{
 				point.x -= cs1.cx / 2;
@@ -1581,17 +1581,17 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 				point.x -= cs2.cx / 2;
 				point.y -= nLogoSizey;
 			}
-			
+
 			point.x -= pWndWorld->m_pTextureLogo[pGuild->m_dwLogo-1].m_size.cx+2;
 			pWndWorld->m_pTextureLogo[pGuild->m_dwLogo-1].Render( &g_Neuz.m_2DRender, point, 255 );
-			
-			D3DDEVICE->SetRenderState( D3DRS_DESTBLEND ,D3DBLEND_INVSRCALPHA );			
-			
+
+			D3DDEVICE->SetRenderState( D3DRS_DESTBLEND ,D3DBLEND_INVSRCALPHA );
+
 			if( bRenderCombatBestLogo )
 			{
 				point.x -= pWndWorld->m_pTextureLogo[pGuild->m_dwLogo-1].m_size.cx+2;
 				pWndWorld->m_TexGuildBest.Render( &g_Neuz.m_2DRender, point, 255 );
-			}	
+			}
 			else
 			if( bRenderCombatWinLogo )
 			{
@@ -1610,12 +1610,12 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 			{
 				D3DDEVICE->SetRenderState( D3DRS_DESTBLEND ,D3DBLEND_INVSRCALPHA );
 				int nLogoSizey = 30;
-				
+
 				point.x = (LONG)( vOut.x );
 				point.y = (LONG)( vOut.y );
-				
-				MakeEven( point.x );			
-				
+
+				MakeEven( point.x );
+
 				if( strlen(szName) > strlen(pGuild->m_szGuild) )
 				{
 					point.x -= pFont->GetTextExtent( szName ).cx / 2;
@@ -1626,9 +1626,9 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 					point.x -= pFont->GetTextExtent( pGuild->m_szGuild ).cx / 2;
 					point.y -= nLogoSizey;
 				}
-				
+
 				point.x -= nLogoSizey;
-				
+
 				if( bRenderCombatBestLogo )
 					pWndWorld->m_TexGuildBest.Render( &g_Neuz.m_2DRender, point, 255 );
 				else
@@ -1640,9 +1640,9 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 				point.y -= pointY;
 				pWndWorld->m_TexGuildHoner.Render( &g_Neuz.m_2DRender, point, 255 );
 #endif // NEW_GUILD_WINLOG
-			}				
+			}
 		}
-		
+
 
 		if( IsPlayer() && !IsActiveMover() && g_Neuz.m_NeuzEnemy.IsPKing( GetId() ) )
 		{
@@ -1664,7 +1664,7 @@ void CMover::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dw
 					{
 						RenderFlag( ENEMY_WAR );
 					}
-				} 
+				}
 			}
 		}
 #endif // CLIENT
@@ -1683,18 +1683,18 @@ void CMover::RenderFlag( int nType )
 		m_dwFlag |= MVRF_WARMARK;
 	}
 }
-	
+
 void CMover::RenderHP(LPDIRECT3DDEVICE9 pd3dDevice)
 {
 	if( !IsVisible() )
 		return;
-	
+
 	if( IsMode( TRANSPARENT_MODE ) )
 		return;
 
 	if( g_Option.m_nPlayerName == FALSE && IsActiveMover() )
 		return;
-	
+
 	if( g_Option.m_nOtherPlayerName == FALSE && !IsActiveMover() && IsPlayer() )
 		return;
 
@@ -1710,10 +1710,10 @@ void CMover::RenderHP(LPDIRECT3DDEVICE9 pd3dDevice)
 
 	if( !IsActiveObj() && ( m_dwMode & QUIZ_RENDER_SKIP_MODE ) )
 		return;
-	
+
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 	// Project world coordinates to screen coordinates.
-	D3DXVECTOR3		vOut( 0.0f, 0.0f, 0.0f ), 
+	D3DXVECTOR3		vOut( 0.0f, 0.0f, 0.0f ),
 					vPos( 0.0f, 0.0f, 0.0f ),
 					vPosHeight( 0.0f, 0.0f, 0.0f );
 
@@ -1747,18 +1747,18 @@ void CMover::RenderHP(LPDIRECT3DDEVICE9 pd3dDevice)
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matScale );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matRotation );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &matTrans );
-	
+
 	vPosHeight = pBB->m_vPos[0];
 	vPosHeight.x = 0;
 	vPosHeight.z = 0;
-	
+
 	D3DXVec3Project( &vOut, &vPosHeight, &vp, &GetWorld()->m_matProj, &GetWorld()->m_pCamera->m_matView, &matWorld );
-	
+
 	vOut.y -= 34;
 	int nGaugeWidth = 80;
 	CPoint point( (int)( vOut.x - nGaugeWidth / 2 ), (int)( vOut.y - 3 ) );
 	CRect rect( point.x - 2, point.y - 2, point.x + nGaugeWidth + 2, point.y + 5 + 2);
-	
+
 	CPoint p = CPoint( rect.left, rect.top );
 	MakeEven( p.x );
 
@@ -1767,8 +1767,8 @@ void CMover::RenderHP(LPDIRECT3DDEVICE9 pd3dDevice)
 	if( IsStateDbuff() )
 		bDbuff = TRUE;
 
-	g_Neuz.m_TextureHPGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.8f, 0.55f);		
-	
+	g_Neuz.m_TextureHPGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.8f, 0.55f);
+
 	int nCurrentHP( GetHitPoint() );
 	int nCurrentMaxHP( GetMaxHitPoint() );
 
@@ -1776,13 +1776,13 @@ void CMover::RenderHP(LPDIRECT3DDEVICE9 pd3dDevice)
 		nCurrentMaxHP = nCurrentHP;
 
 	int nWidth = g_Neuz.m_TextureHPGauge[1].m_size.cx * nCurrentHP / nCurrentMaxHP;
-	
+
 	CPoint p2 = CPoint( nWidth, g_Neuz.m_TextureHPGauge[1].m_size.cy );
-	
+
 	if( bDbuff )
-		g_Neuz.m_TextureHPGauge[2].Render(&(g_Neuz.m_2DRender), p, p2, 200, 0.8f, 0.55f);		
+		g_Neuz.m_TextureHPGauge[2].Render(&(g_Neuz.m_2DRender), p, p2, 200, 0.8f, 0.55f);
 	else
-		g_Neuz.m_TextureHPGauge[1].Render(&(g_Neuz.m_2DRender), p, p2, 200, 0.8f, 0.55f);				
+		g_Neuz.m_TextureHPGauge[1].Render(&(g_Neuz.m_2DRender), p, p2, 200, 0.8f, 0.55f);
 
 	if(m_pAngelFlag)		//sun: 8th angel summon Neuz, World, Trans
 		RenderAngelStatus( pd3dDevice );
@@ -1792,7 +1792,7 @@ void CMover::RenderCltGauge(LPDIRECT3DDEVICE9 pd3dDevice)
 {
 
 	if( !IsVisible())	return;
-	
+
 	if(!IsCollecting()) return;
 
 	if( g_Option.m_nOtherPlayerName == FALSE && !IsActiveMover() && IsPlayer() )
@@ -1806,11 +1806,11 @@ void CMover::RenderCltGauge(LPDIRECT3DDEVICE9 pd3dDevice)
 	vPos = GetScrPos();
 
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
-	
+
 	pd3dDevice->GetViewport( &vp );
 	vp.X = 0;
 	vp.Y = 0;
-	
+
 	D3DXMATRIX matTrans;
 	D3DXMATRIX matWorld;
 	D3DXMatrixIdentity(&matWorld);
@@ -1819,29 +1819,29 @@ void CMover::RenderCltGauge(LPDIRECT3DDEVICE9 pd3dDevice)
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matScale );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matRotation );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &matTrans );
-	
+
 	vPosHeight = pBB->m_vPos[0];
 	vPosHeight.x  = 0;
 	vPosHeight.z  = 0;
-	
+
 	D3DXVec3Project( &vOut, &vPosHeight, &vp, &GetWorld()->m_matProj,
 		&GetWorld()->m_pCamera->m_matView, &matWorld);
-	
+
 	vOut.y -= 48;
 	int nGaugeWidth = 80;
 	CPoint point( (int)( vOut.x - nGaugeWidth / 2 ), (int)( vOut.y - 3 ) );
 	CRect rect( point.x - 2, point.y - 2, point.x + nGaugeWidth + 2, point.y + 5 + 2);
-	
+
 	CPoint p = CPoint( rect.left, rect.top );
 	MakeEven( p.x );
 
-	g_Neuz.m_TexCltGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 255, 0.8f, 0.55f);		
-	
+	g_Neuz.m_TexCltGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 255, 0.8f, 0.55f);
+
 	int nWidth = g_Neuz.m_TexCltGauge[1].m_size.cx * m_nCltTime / m_nMaxCltTime;
-	
+
 	CPoint p2 = CPoint( nWidth, g_Neuz.m_TexCltGauge[1].m_size.cy );
-	
-	g_Neuz.m_TexCltGauge[1].Render(&(g_Neuz.m_2DRender), p, p2, 255, 0.8f, 0.55f);	
+
+	g_Neuz.m_TexCltGauge[1].Render(&(g_Neuz.m_2DRender), p, p2, 255, 0.8f, 0.55f);
 
 }
 
@@ -1850,17 +1850,17 @@ void CMover::RenderAngelStatus(LPDIRECT3DDEVICE9 pd3dDevice)
 {
 	if(m_pAngel == NULL)
 		return;
-	
+
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos, vPosHeight;
 	vPos = m_AngelPos;
 	D3DVIEWPORT9 vp;
-	
+
 	pd3dDevice->GetViewport( &vp );
 	vp.X = 0;
 	vp.Y = 0;
-	
+
 	D3DXMATRIX matTrans;
 	D3DXMATRIX matWorld;
 	D3DXMatrixIdentity(&matWorld);
@@ -1869,7 +1869,7 @@ void CMover::RenderAngelStatus(LPDIRECT3DDEVICE9 pd3dDevice)
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matScale );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matRotation );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &matTrans );
-	
+
 	matWorld._41 = m_AngelPos.x;
 	matWorld._42 = m_AngelPos.y;
 	matWorld._43 = m_AngelPos.z;
@@ -1877,19 +1877,19 @@ void CMover::RenderAngelStatus(LPDIRECT3DDEVICE9 pd3dDevice)
 	vPosHeight.y = 1.4f;
 	vPosHeight.x = 0;
 	vPosHeight.z = 0;
-	
+
 	D3DXVec3Project( &vOut, &vPosHeight, &vp, &GetWorld()->m_matProj,
 		&GetWorld()->m_pCamera->m_matView, &matWorld);
-	
+
 	int nGaugeWidth = 40;
 	CPoint point( (int)( vOut.x - nGaugeWidth / 2 ), (int)( vOut.y - 3 ) );
 	CRect rect( point.x - 2, point.y - 2, point.x + nGaugeWidth + 2, point.y + 5 + 2);
-	
+
 	CPoint p = CPoint( rect.left, rect.top );
 	MakeEven( p.x );
-	
+
 	g_Neuz.m_TextureAngelGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.4f, 0.55f);
-	
+
 	int nAngel = 100;
 	IBuff* pBuff	= m_buffs.GetBuffByIk3( IK3_ANGEL_BUFF );
 	if( pBuff )
@@ -1901,13 +1901,13 @@ void CMover::RenderAngelStatus(LPDIRECT3DDEVICE9 pd3dDevice)
 
 	if( nAngel <= 0 || 100 < nAngel  )
 		nAngel = 100;
-	
+
 	EXPINTEGER maxExp = prj.m_aExpCharacter[m_nAngelLevel].nExp1 / 100 * nAngel;
 	if( maxExp > 0)
 	{
 		int nWidth = (int)( g_Neuz.m_TextureAngelGauge[1].m_size.cx * m_nAngelExp / maxExp );
 		CPoint p2 = CPoint( nWidth, g_Neuz.m_TextureAngelGauge[1].m_size.cy );
-		g_Neuz.m_TextureAngelGauge[1].Render(&(g_Neuz.m_2DRender), p, p2, 200, 0.4f, 0.55f);		
+		g_Neuz.m_TextureAngelGauge[1].Render(&(g_Neuz.m_2DRender), p, p2, 200, 0.4f, 0.55f);
 	}
 }
 
@@ -1920,17 +1920,17 @@ void CMover::RenderCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 		return;
 	if( !IsVisible() )
 		return;
-	
+
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
 	D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
-	
+
 	pd3dDevice->GetViewport( &vp );
 	vp.X = 0;
 	vp.Y = 0;
-	
+
 	D3DXMATRIX matTrans;
 	D3DXMATRIX matWorld;
 	D3DXMatrixIdentity(&matWorld);
@@ -1939,26 +1939,26 @@ void CMover::RenderCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matScale );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matRotation );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &matTrans );
-	
+
 	vPosHeight = pBB->m_vPos[0];
 	vPosHeight.x = 0;
 	vPosHeight.z = 0;
-	
+
 	D3DXVec3Project( &vOut, &vPosHeight, &vp, &GetWorld()->m_matProj,
 		&GetWorld()->m_pCamera->m_matView, &matWorld);
-	
+
 	vOut.y -= 48;
 	int nGaugeWidth = 80;
 
 	CPoint point( (int)( vOut.x - nGaugeWidth / 2 ), (int)( vOut.y - 3 ) );
 	CRect rect( point.x - 2, point.y - 2, point.x + nGaugeWidth + 2, point.y + 5 + 2);
-	
+
 	CPoint p = CPoint( rect.left, rect.top );
-		
+
 	MakeEven( p.x );
-	
-	g_Neuz.m_TextureCastingGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.8f, 0.55f);		
-	
+
+	g_Neuz.m_TextureCastingGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.8f, 0.55f);
+
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( g_pPlayer->m_dwUseItemId );
 	if( pItemProp )
 	{
@@ -1970,8 +1970,8 @@ void CMover::RenderCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 			nWidth = 0;
 
 		CPoint p2 = CPoint( nWidth, g_Neuz.m_TextureHPGauge[1].m_size.cy );
-	
-		g_Neuz.m_TextureCastingGauge[1].Render(&(g_Neuz.m_2DRender), p, p2, 255, 0.8f, 0.55f);		
+
+		g_Neuz.m_TextureCastingGauge[1].Render(&(g_Neuz.m_2DRender), p, p2, 255, 0.8f, 0.55f);
 	}
 }
 
@@ -1981,17 +1981,17 @@ void CMover::RenderCtrlCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 		return;
 	if( !IsVisible() )
 		return;
-	
+
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
 	D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
-	
+
 	pd3dDevice->GetViewport( &vp );
 	vp.X = 0;
 	vp.Y = 0;
-	
+
 	D3DXMATRIX matTrans;
 	D3DXMATRIX matWorld;
 	D3DXMatrixIdentity(&matWorld);
@@ -2000,26 +2000,26 @@ void CMover::RenderCtrlCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matScale );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matRotation );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &matTrans );
-	
+
 	vPosHeight = pBB->m_vPos[0];
 	vPosHeight.x = 0;
 	vPosHeight.z = 0;
-	
+
 	D3DXVec3Project( &vOut, &vPosHeight, &vp, &GetWorld()->m_matProj,
 		&GetWorld()->m_pCamera->m_matView, &matWorld);
-	
+
 	vOut.y -= 48;
 	int nGaugeWidth = 80;
-	
+
 	CPoint point( (int)( vOut.x - nGaugeWidth / 2 ), (int)( vOut.y - 3 ) );
 	CRect rect( point.x - 2, point.y - 2, point.x + nGaugeWidth + 2, point.y + 5 + 2);
-	
+
 	CPoint p = CPoint( rect.left, rect.top );
-	
+
 	MakeEven( p.x );
-	
-	g_Neuz.m_TextureCastingGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.8f, 0.55f);		
-	
+
+	g_Neuz.m_TextureCastingGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.8f, 0.55f);
+
 	{
 		DWORD dwTime =  OPEN_COOLTIME - (g_pPlayer->m_dwCtrlReadyTime - timeGetTime()) ;
 		int nWidth = (int)( g_Neuz.m_TextureHPGauge[1].m_size.cx * ((float)dwTime / OPEN_COOLTIME ) );
@@ -2027,10 +2027,10 @@ void CMover::RenderCtrlCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 			nWidth = 112;
 		if( nWidth < 0 )
 			nWidth = 0;
-		
+
 		CPoint p2 = CPoint( nWidth, g_Neuz.m_TextureHPGauge[1].m_size.cy );
-		
-		g_Neuz.m_TextureCastingGauge[1].Render(&(g_Neuz.m_2DRender), p, p2, 255, 0.8f, 0.55f);		
+
+		g_Neuz.m_TextureCastingGauge[1].Render(&(g_Neuz.m_2DRender), p, p2, 255, 0.8f, 0.55f);
 	}
 }
 
@@ -2051,17 +2051,17 @@ void CMover::RenderSkillCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 
 	DWORD dwTmpCastingTick = (DWORD)g_pPlayer->m_pActMover->GetCastingTick();
 
-	
+
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetScrPos(), vPosHeight;
 	D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
-	
+
 	pd3dDevice->GetViewport( &vp );
 	vp.X = 0;
 	vp.Y = 0;
-	
+
 	D3DXMATRIX matTrans;
 	D3DXMATRIX matWorld;
 	D3DXMatrixIdentity(&matWorld);
@@ -2070,26 +2070,26 @@ void CMover::RenderSkillCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matScale );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matRotation );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &matTrans );
-	
+
 	vPosHeight = pBB->m_vPos[0];
 	vPosHeight.x = 0;
 	vPosHeight.z = 0;
-	
+
 	D3DXVec3Project( &vOut, &vPosHeight, &vp, &GetWorld()->m_matProj,
 		&GetWorld()->m_pCamera->m_matView, &matWorld);
-	
+
 	vOut.y -= 48;
 	int nGaugeWidth = 80;
-	
+
 	CPoint point( (int)( vOut.x - nGaugeWidth / 2 ), (int)( vOut.y - 3 ) );
 	CRect rect( point.x - 2, point.y - 2, point.x + nGaugeWidth + 2, point.y + 5 + 2);
-	
+
 	CPoint p = CPoint( rect.left, rect.top );
-	
+
 	MakeEven( p.x );
-	
-	g_Neuz.m_TextureCastingGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.8f, 0.55f);		
-	
+
+	g_Neuz.m_TextureCastingGauge[0].RenderScal(&(g_Neuz.m_2DRender), p, 200, 0.8f, 0.55f);
+
 	{
 		DWORD dwTime =  dwTmpCastingTick - (dwTmpCastingEndTick - dwtmpTick) ;
 		int nWidth = (int)( g_Neuz.m_TextureHPGauge[1].m_size.cx * ((float)dwTime / dwTmpCastingTick ) );
@@ -2097,10 +2097,10 @@ void CMover::RenderSkillCasting(LPDIRECT3DDEVICE9 pd3dDevice)
 			nWidth = 112;
 		if( nWidth < 0 )
 			nWidth = 0;
-		
+
 		CPoint p2 = CPoint( nWidth, g_Neuz.m_TextureHPGauge[1].m_size.cy );
-		
-		g_Neuz.m_TextureCastingGauge[1].Render(&(g_Neuz.m_2DRender), p, p2, 255, 0.8f, 0.55f);		
+
+		g_Neuz.m_TextureCastingGauge[1].Render(&(g_Neuz.m_2DRender), p, p2, 255, 0.8f, 0.55f);
 	}
 }
 
@@ -2110,12 +2110,12 @@ void CMover::RenderPVPCount(LPDIRECT3DDEVICE9 pd3dDevice)
 {
 	DWORD dwWidth = g_Neuz.m_d3dsdBackBuffer.Width / 2;
 	DWORD dwHeight = g_Neuz.m_d3dsdBackBuffer.Height / 2;
-	
+
 	if( g_Neuz.m_dwPVPTime <= GetTickCount() && GetTickCount() <= g_Neuz.m_dwPVPTime + 1500 )
 	{
 		if( g_Neuz.m_nPVPCount == 0 )
 			g_Neuz.m_nPVPCount = 10;
-		
+
 		float fScal = (float)( GetTickCount() - g_Neuz.m_dwPVPTime );
 		fScal = fScal / 10.0f;
 		int nAlpha = 180;
@@ -2141,16 +2141,16 @@ void CMover::RenderPVPCount(LPDIRECT3DDEVICE9 pd3dDevice)
 
 		FLTRACE_LOG( PROGRAM_NAME, _T( "fScal : %f" ), fScal );
 
-		CPoint p = CPoint( 
+		CPoint p = CPoint(
 					(int)( dwWidth - ( g_Neuz.m_TexturePackPVP.m_ap2DTexture[g_Neuz.m_nPVPCount].m_size.cx * fScal / 2 ) ),
 					(int)( dwHeight - ( g_Neuz.m_TexturePackPVP.m_ap2DTexture[g_Neuz.m_nPVPCount].m_size.cy * fScal / 2 ) - 50 )
 					);
-		 
+
 		MakeEven( p.x );
-		g_Neuz.m_TexturePackPVP.m_ap2DTexture[g_Neuz.m_nPVPCount].RenderScal(&(g_Neuz.m_2DRender), p, nAlpha, fScal, fScal);			
+		g_Neuz.m_TexturePackPVP.m_ap2DTexture[g_Neuz.m_nPVPCount].RenderScal(&(g_Neuz.m_2DRender), p, nAlpha, fScal, fScal);
 	}
-	
-	
+
+
 }
 
 #endif // not worldserver

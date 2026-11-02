@@ -51,7 +51,7 @@ DWORD CActionMover::OnDamageMsgC( DWORD dwMsg, CMover* pAttacker, DWORD dwAtkFla
 
 	if( IsSit() )										// If hit while sitting, release sitting.
 		ResetState( OBJSTA_MOVE_ALL );
-	
+
 	// If damaged while moving, keep moving without stopping.
 	if( IsMove() == FALSE )
 	{
@@ -62,14 +62,14 @@ DWORD CActionMover::OnDamageMsgC( DWORD dwMsg, CMover* pAttacker, DWORD dwAtkFla
 	if( pMover->IsNPC() && pAttacker->IsPlayer() )		// Applied only when the one hit is an NPC and the attacker is a player
 	{
 		pMover->m_idAttacker = pAttacker->GetId();		// Record who the one that hit me is.
-		pMover->m_idTargeter = pAttacker->GetId();	
+		pMover->m_idTargeter = pAttacker->GetId();
 	}
 	pAttacker->m_idLastHitMover = pMover->GetId();		// Record that the one the attacker last hit is me.
 
-	if( (dwAtkFlags & AF_GENERIC) )	
+	if( (dwAtkFlags & AF_GENERIC) )
 	{
 		PT_ITEM_SPEC pAttackerProp = pAttacker->GetActiveHandItemProp();
-		
+
 		D3DXVECTOR3 vLocal;
 		if( pAttackerProp && pAttackerProp->dwItemKind3 == IK3_YOYO )
 		{
@@ -86,13 +86,13 @@ DWORD CActionMover::OnDamageMsgC( DWORD dwMsg, CMover* pAttacker, DWORD dwAtkFla
 		if( pAttackerProp && pAttackerProp->dwSfxObj3 != NULL_ID )
 			CreateSfx( g_Neuz.m_pd3dDevice, pAttackerProp->dwSfxObj3, vLocal );
 
-		
+
 		if( pAttackerProp && pAttackerProp->dwSfxObj5 != NULL_ID ) //gmpbigsun: Attacker general effect 09_12_17
 		{
-			vLocal = pAttacker->GetPos( );		
+			vLocal = pAttacker->GetPos( );
 			CreateSfx( g_Neuz.m_pd3dDevice, pAttackerProp->dwSfxObj5, vLocal );
 		}
-		
+
 	}
 	else if ( (dwAtkFlags & AF_MONSTER_SP_CLIENT) )
 	{
@@ -115,5 +115,3 @@ DWORD CActionMover::OnDamageMsgC( DWORD dwMsg, CMover* pAttacker, DWORD dwAtkFla
 	return 1;
 }
 #endif	// __CLIENT
-
-

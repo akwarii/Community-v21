@@ -29,5 +29,3 @@ turned off, must be turned back in in WarningsOn.h
 #pragma warning ( push , 3 )
 
 #endif  /* _WARNINGSOFF_H */
-
-

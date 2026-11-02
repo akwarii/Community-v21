@@ -68,30 +68,30 @@ FLOAT	CProject::m_fGoldDropRate = 1.0f;		// monster Penya drop rate
 FLOAT	CProject::m_fMonsterExpRate = 1.0f;		// monster experience rate
 FLOAT	CProject::m_fMonsterHitRate = 1.0f;		// monster attack rate
 FLOAT	CProject::m_fShopCost = 1.0f;			// shop price
-FLOAT	CProject::m_fSkillExpRate = 1.0f;		
+FLOAT	CProject::m_fSkillExpRate = 1.0f;
 DWORD	CProject::m_dwVagSP = 1;				// SP points needed to level up Vagrant skills
 DWORD	CProject::m_dwExpertSP = 2;				// SP points needed to level up 1st-job skills
 DWORD	CProject::m_dwProSP = 3;				// SP points needed to level up 2nd-job skills
 DWORD	CProject::m_dwLegendSP = 4;				// SP points needed to level up 3rd-job skills
 
 
-QuestGoalData::QuestGoalData( void ) : 
+QuestGoalData::QuestGoalData( void ) :
 m_dwGoalIndex( 0 ),
 m_dwGoalWorldID( 0 ),
-m_fGoalPositionX( 0.0F ), 
-m_fGoalPositionZ( 0.0F ), 
+m_fGoalPositionX( 0.0F ),
+m_fGoalPositionZ( 0.0F ),
 m_nOwnMonster( NULL_ID ),
 m_dwGoalTextID( 0 )
 {
 }
 
 //---------------------------------------------------------------------------------------------
-// NPC  
+// NPC
 //---------------------------------------------------------------------------------------------
 
 
 //---------------------------------------------------------------------------------------------
-// constructor  
+// constructor
 //---------------------------------------------------------------------------------------------
 tagCHARACTER::tagCHARACTER()
 :	m_strName( _T("") )
@@ -124,7 +124,7 @@ tagCHARACTER::tagCHARACTER()
 
 
 //---------------------------------------------------------------------------------------------
-// initialization  
+// initialization
 //---------------------------------------------------------------------------------------------
 void CHARACTER::Clear()
 {
@@ -203,7 +203,7 @@ DROPITEM* CDropItemGenerator::GetAt( int nIndex, BOOL /*bUniqueMode*/, float fPr
 {
 	FLASSERT( nIndex < (int)GetSize() );
 
-	if( fProbability > 0.0f ) 
+	if( fProbability > 0.0f )
 	{
 		DROPITEM* lpDropItem	= &m_dropItems[ nIndex ];
 		DWORD dwProbability		= lpDropItem->dwProbability;
@@ -230,7 +230,7 @@ DROPITEM* CDropItemGenerator::GetAt( int nIndex, BOOL /*bUniqueMode*/, float fPr
 		*/
 		return( dwRand < dwProbability? lpDropItem: NULL );
 	}
-	else 
+	else
 	{
 		return &m_dropItems[ nIndex ];
 	}
@@ -283,8 +283,8 @@ m_nMaxSequence( 0 )
 
 
 #ifdef __S1108_BACK_END_SYSTEM
-	m_fMonsterRebirthRate = 1.0f;	
-	m_fMonsterHitpointRate = 1.0f;	
+	m_fMonsterRebirthRate = 1.0f;
+	m_fMonsterHitpointRate = 1.0f;
 	m_fMonsterAggressiveRate = 0.2f;
 	m_fMonsterRespawnRate = 1.0f;
 	m_nAddMonsterPropSize = 0;
@@ -355,14 +355,14 @@ CProject::~CProject()
 	{
 		tagColorText* lpText = m_colorText.GetAt(i);
 		if( lpText && lpText->lpszData )
-			free( lpText->lpszData ); 
+			free( lpText->lpszData );
 	}
 	for( i = 0; i < m_aPropQuest.GetSize(); i++ )
 	{
 		QuestProp* pQuestProp = (QuestProp*)m_aPropQuest.GetAt( i );
 		if( pQuestProp )
 		{
-#if defined( __WORLDSERVER ) 
+#if defined( __WORLDSERVER )
 			for( int nNth = 0; nNth < 32; ++nNth )
 			{
 				SAFE_DELETE_ARRAY( pQuestProp->m_apQuestDialog[ nNth ] );
@@ -395,7 +395,7 @@ int SortJobSkill( const void *arg1, const void *arg2 )
 	SkillProp* pSkillProp1 = *(SkillProp**) arg1;
 	SkillProp* pSkillProp2 = *(SkillProp**) arg2;
 	if( pSkillProp1->dwReqDisLV < pSkillProp2->dwReqDisLV )
-		return -1; 
+		return -1;
 	if( pSkillProp1->dwReqDisLV >= pSkillProp2->dwReqDisLV )
 		return 1;
 	return 0;
@@ -405,7 +405,7 @@ void CProject::LoadSkill()
 {
 	LoadPropSkill( "propSkill.txt", &m_aPropSkill );
 	ZeroMemory( m_aJobSkillNum, sizeof( m_aJobSkillNum ) );
-	// sort each skill and put them in the array 
+	// sort each skill and put them in the array
 	for( int i = 1; i < m_aPropSkill.GetSize(); i++ )
 	{
 		SkillProp* pSkillProp = m_aPropSkill.GetAt( i );
@@ -420,7 +420,7 @@ void CProject::LoadSkill()
 		}
 	}
 
-	// sorting 
+	// sorting
 	for( int i = 0; i < MAX_JOB; i++ )
 	{
 		SkillProp** apJobSkill = m_aJobSkill[ i ];
@@ -511,18 +511,18 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	g_pSeasonEffect->load();
 
 #ifdef __WORLDSERVER
-	
+
 	g_pItemUpgradeManager->Load();
 
 #endif // __WORLDSERVER
 
 
-	do 
+	do
 	{
 		scanner.GetToken();
 		if( scanner.Token == "propTroupeSkill" )
-		{	
-			scanner.GetToken();	
+		{
+			scanner.GetToken();
 			LoadPropSkill( "propTroupeSkill.txt", &m_aPartySkill );
 		}
 		else if( scanner.Token == "propSkillAdd" )
@@ -536,13 +536,13 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 			LoadPropQuest( scanner.token, FALSE );
 		}
 		else if( scanner.Token == "expTable" )
-		{	
-			scanner.GetToken();	
+		{
+			scanner.GetToken();
 			LoadExpTable( scanner.token );
 		}
 		else if( scanner.Token == "MotionProp" )
-		{	
-			scanner.GetToken();	
+		{
+			scanner.GetToken();
 			LoadMotionProp( scanner.token );
 		}
 		else if( scanner.Token == "propJob" )
@@ -551,18 +551,18 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 			LoadPropJob( "propJob.script" );
 		}
 		else if( scanner.Token == "propSkill" )
-		{	
-			scanner.GetToken();	
+		{
+			scanner.GetToken();
 			LoadSkill();
 		}
 		else if( scanner.Token == "model" )
-		{	
-			scanner.GetToken();	
+		{
+			scanner.GetToken();
 			m_modelMng.LoadScript( scanner.token );
 		}
 		else if( scanner.Token == "propMover" )
-		{	
-			scanner.GetToken();	
+		{
+			scanner.GetToken();
 			if( !LoadPropMover( "propMover.txt" ) )
 				return FALSE;
 		}
@@ -572,8 +572,8 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 			LoadPropCtrl( "propCtrl.txt", &m_aPropCtrl );
 		}
 		else if( scanner.Token == "propItem" )
-		{	
-			scanner.GetToken();	
+		{
+			scanner.GetToken();
 			OnAfterLoadPropItem();
 		}
 		else if( scanner.Token == "character" )
@@ -582,13 +582,13 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 			LoadCharacter( scanner.token );
 		}
 		else if( scanner.Token == "world" )
-		{	
-			scanner.GetToken();	
+		{
+			scanner.GetToken();
 			g_WorldMng.LoadScript( scanner.token );
 		}
 		else if( scanner.Token == "terrain" )
-		{	
-			scanner.GetToken();	
+		{
+			scanner.GetToken();
 #ifdef __CLIENT
 #ifdef __FLYFF_INITPAGE_EXT
 			if(!CWndBase::m_Theme.m_bLoadTerrainScript)
@@ -599,8 +599,8 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif
 		}
 		else if( scanner.Token == "help" )
-		{	
-			scanner.GetToken();	
+		{
+			scanner.GetToken();
 #ifdef __CLIENT
 			LoadHelp( scanner.token );
 #endif
@@ -835,26 +835,26 @@ void CProject::SetGlobal( UINT type, float fValue )
 
 void CProject::ReadConstant( CScript& script )
 {
-	do 
+	do
 	{
-		script.GetToken(); 
+		script.GetToken();
 		if( script.Token == "itemDropRate" )
-		{	
+		{
 			script.GetToken();// bypass '='
 			SetGlobal( GAME_RATE_ITEMDROP, script.GetFloat() );
 		}
 		else if( script.Token == "monsterExpRate" )
-		{	
+		{
 			script.GetToken();// bypass '='
 			SetGlobal( GAME_RATE_MONSTEREXP, script.GetFloat() );
 		}
 		else if( script.Token == "monsterHitRate" )
-		{	
+		{
 			script.GetToken();// bypass '='
 			SetGlobal( GAME_RATE_MONSTERHIT, script.GetFloat() );
 		}
 		else if( script.Token == "goldDropRate" )
-		{	
+		{
 			script.GetToken();// bypass '='
 			SetGlobal( GAME_RATE_GOLDDROP, script.GetFloat() );
 		}
@@ -873,7 +873,7 @@ void CProject::ReadConstant( CScript& script )
 			script.GetToken();// bypass '='
 			m_dwProSP = script.GetNumber();
 		}
-	} 
+	}
 	while( script.tok != FINISHED && *script.token != '}' );
 }
 
@@ -883,15 +883,15 @@ BOOL CProject::LoadConstant( LPCTSTR lpszFileName )
 	if( script.Load( lpszFileName ) == FALSE )
 		return FALSE;
 
-	do 
+	do
 	{
 		if( script.Token == "lang" )
 		{
 			int nLang = script.GetNumber();
-			if( g_xFlyffConfig->GetMainLanguage() == nLang ) 
+			if( g_xFlyffConfig->GetMainLanguage() == nLang )
 			{
 				script.GetToken(); // {
-				do 
+				do
 				{
 					if( script.Token == "formula" )
 					{
@@ -920,7 +920,7 @@ AddSkillProp* CProject::GetAddSkillProp( DWORD dwSubDefine, DWORD dwLevel )
 	if( nskillIndex < 5)
 		nskillIndex += 5;
 
-	if( nskillIndex < 0 || nskillIndex >= m_aPropAddSkill.GetSize() )	
+	if( nskillIndex < 0 || nskillIndex >= m_aPropAddSkill.GetSize() )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Out of range access. %d" ), nskillIndex );
 		return 0;
@@ -943,7 +943,7 @@ BOOL CProject::LoadEtc( LPCTSTR lpszFileName )
 	do {
 		script.GetToken();
 		if( script.Token == _T( "job" ) )
-		{	
+		{
 			script.GetToken(); // skip {
 			id = script.GetNumber();
 			while( *script.token != '}' )
@@ -956,7 +956,7 @@ BOOL CProject::LoadEtc( LPCTSTR lpszFileName )
 			}
 		}
 		else if( script.Token == _T( "structure" ) )
-			{	
+			{
 				script.GetToken(); // skip {
 				id = script.GetNumber();
 				while( *script.token != '}' )
@@ -983,7 +983,7 @@ BOOL CProject::LoadEtc( LPCTSTR lpszFileName )
 
 BOOL CProject::LoadMotionProp( LPCTSTR lpszFileName )
 {
-	// version  motion index  required Lv  required exp  display word  root name  linked word 
+	// version  motion index  required Lv  required exp  display word  root name  linked word
 	CScript script;
 	if( script.Load( lpszFileName, FALSE ) == FALSE )
 		return FALSE;
@@ -1004,13 +1004,13 @@ BOOL CProject::LoadMotionProp( LPCTSTR lpszFileName )
 
 		MotionProp.dwID = dwID;
 		MotionProp.dwMotion = script.GetNumber();
-		script.GetToken();  
-		script.GetToken();  
+		script.GetToken();
+		script.GetToken();
 		if( strlen(script.m_mszToken) >= sizeof(MotionProp.szIconName) )
 			FLERROR_LOG( PROGRAM_NAME, _T( "Memory overrun. %s buffer size (%d), string length (%d)" ), script.m_mszToken, sizeof(MotionProp.szIconName), strlen(script.m_mszToken) );
 
 		FLStrcpy( MotionProp.szIconName, _countof( MotionProp.szIconName ), script.m_mszToken );
-		script.GetToken();  
+		script.GetToken();
 		MotionProp.dwPlay = (DWORD)script.GetNumber();
 
 		script.GetToken();
@@ -1022,7 +1022,7 @@ BOOL CProject::LoadMotionProp( LPCTSTR lpszFileName )
 			m_aPropMotion.SetAt( MotionProp.dwID, &MotionProp);
 		}
 
-		nVer = script.GetNumber(); 
+		nVer = script.GetNumber();
 	}
 	m_aPropMotion.Optimize();
 	return TRUE;
@@ -1057,7 +1057,7 @@ BOOL CProject::LoadGuideMaxSeq()
 			script.GetToken(); // KEY
 			script.GetNumber();
 			script.GetToken();
-			
+
 			script.GetToken();
 			if( _strcmpi( script.token, "SEQUENCE" ) == 0 )
 			{
@@ -1138,7 +1138,7 @@ CString CProject::GetWordToolTip( LPCTSTR lpStr )
 	return string;
 }
 BOOL CProject::LoadFilter( LPCTSTR lpszFileName )
-{	
+{
 	CScanner scanner;
 	if( scanner.Load( lpszFileName, FALSE ) == FALSE )
 		return FALSE;
@@ -1174,7 +1174,7 @@ BOOL CProject::LoadFilter( LPCTSTR lpszFileName )
 		else
 			m_mapNonalphaFilter.insert( std::map<std::string, std::string>::value_type( filter.m_szSrc, filter.m_szDst ) );
 
-		scanner.GetToken(); 
+		scanner.GetToken();
 	}
 
 	return TRUE;
@@ -1192,7 +1192,7 @@ BOOL CProject::LoadWordToolTip( LPCTSTR lpszFileName )
 		strWord = scanner.Token;
 		scanner.GetToken();
 		m_mapWordToolTip.SetAt( strWord, scanner.token );
-		scanner.GetToken(); 
+		scanner.GetToken();
 	}
 	return TRUE;
 }
@@ -1342,7 +1342,7 @@ BOOL CProject::LoadPropPartyQuest( LPCTSTR lpszFilename )
 						FLERROR_LOG( PROGRAM_NAME, _T( "propPartyQuest.script = %s Error" ), prop.szTitle );
 						return FALSE;
 					}
-				}				
+				}
 			}
 			else if( s.Token == "World" )
 			{
@@ -1354,7 +1354,7 @@ BOOL CProject::LoadPropPartyQuest( LPCTSTR lpszFilename )
 				s.GetToken();	// =
 				s.GetToken();
 				FLStrcpy( prop.szWorldKey, _countof( prop.szWorldKey ), s.Token );
-			}	
+			}
 			else if( s.Token == "Region" )
 			{
 				s.GetToken();	// =
@@ -1419,24 +1419,24 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 		propQuest.m_nBeginCondSex = -1;
 		propQuest.m_wId = static_cast< WORD >( nQuest );
 
-		QuestPropItem aEndRewardItem[ MAX_QUESTCONDITEM ]; 
+		QuestPropItem aEndRewardItem[ MAX_QUESTCONDITEM ];
 		int nEndRewardItemNum = 0;
 		ZeroMemory( aEndRewardItem, sizeof( aEndRewardItem ) );
 
-		QuestPropItem aBeginCondItem[ MAX_QUESTCONDITEM ]; 
+		QuestPropItem aBeginCondItem[ MAX_QUESTCONDITEM ];
 		int nBeginCondItemNum = 0;
 		ZeroMemory( aBeginCondItem, sizeof( aBeginCondItem ) );
 
 		//sun: 8, // __S8_PK
-		QuestPropItem aBeginCondNotItem[ MAX_QUESTCONDITEM ]; 
+		QuestPropItem aBeginCondNotItem[ MAX_QUESTCONDITEM ];
 		int nBeginCondNotItemNum = 0;
-		ZeroMemory( aBeginCondNotItem, sizeof( aBeginCondNotItem ) );		
+		ZeroMemory( aBeginCondNotItem, sizeof( aBeginCondNotItem ) );
 
-		QuestPropItem aEndCondOneItem[ MAX_QUESTCONDITEM ]; 
+		QuestPropItem aEndCondOneItem[ MAX_QUESTCONDITEM ];
 		int nEndCondOneItemNum = 0;
-		ZeroMemory( aEndCondOneItem, sizeof( aEndCondOneItem ) );				
+		ZeroMemory( aEndCondOneItem, sizeof( aEndCondOneItem ) );
 
-		QuestPropItem aEndCondItem[ MAX_QUESTCONDITEM ]; 
+		QuestPropItem aEndCondItem[ MAX_QUESTCONDITEM ];
 		int nEndCondItemNum = 0;
 		ZeroMemory( aEndCondItem, sizeof( aEndCondItem ) );
 
@@ -1444,7 +1444,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 		szLinkCharNum = 0;
 		szEndCondCharNum = 0;
 
-#if defined( __WORLDSERVER ) 
+#if defined( __WORLDSERVER )
 		ZeroMemory( propQuest.m_apQuestDialog, sizeof( propQuest.m_apQuestDialog ) );
 #endif
 
@@ -1459,9 +1459,9 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 		while( nBlock && script.tok != FINISHED )
 		{
 			script.GetToken();
-			if( script.Token == "{" )			
+			if( script.Token == "{" )
 				nBlock++;
-			else if( script.Token == "}" )			
+			else if( script.Token == "}" )
 				nBlock--;
 			else if( script.Token == "SetTitle" )
 			{
@@ -1491,7 +1491,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				//sun: 13, // chipi_090702 : added country code
 				char szKey[512] = {0,};
 				FLStrcpy( szKey, _countof( szKey ), script.token );
-				FLStrcpy( propQuest.m_szCharacterKey, _countof( propQuest.m_szCharacterKey ), script.token );	
+				FLStrcpy( propQuest.m_szCharacterKey, _countof( propQuest.m_szCharacterKey ), script.token );
 
 				script.GetToken(); // , or )
 				if( script.Token ==  "," )
@@ -1505,10 +1505,10 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						continue;
 				}
 				szLinkCharNum = 0;
-				FLStrcpy( szLinkChar[ szLinkCharNum ], _countof( szLinkChar[ szLinkCharNum ] ), szKey ); 
+				FLStrcpy( szLinkChar[ szLinkCharNum ], _countof( szLinkChar[ szLinkCharNum ] ), szKey );
 
 				LPCHARACTER lpCharacter = GetCharacter( szLinkChar[ szLinkCharNum++ ] );
-				if( lpCharacter ) 
+				if( lpCharacter )
 				{
 					lpCharacter->m_awSrcQuest.Add( static_cast< WORD >( nQuest ) );
 					lpCharacter->m_anSrcQuestItem.Add( 0 );
@@ -1521,11 +1521,11 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				do
 				{
 					script.GetToken(); // key
-					FLStrcpy( szLinkChar[ szLinkCharNum ], _countof( szLinkChar[ szLinkCharNum ] ), script.token ); 
+					FLStrcpy( szLinkChar[ szLinkCharNum ], _countof( szLinkChar[ szLinkCharNum ] ), script.token );
 					script.GetToken(); // ,
 					int nItem = script.GetNumber();
 					LPCHARACTER lpCharacter = GetCharacter( szLinkChar[ szLinkCharNum ] );
-					if( lpCharacter ) 
+					if( lpCharacter )
 					{
 						lpCharacter->m_awSrcQuest.Add( static_cast< WORD >( nQuest ) );
 						lpCharacter->m_anSrcQuestItem.Add( nItem );
@@ -1539,7 +1539,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				} while( *script.token != ')' && szLinkCharNum < 10 );
 			}
 			else
-				// start - conditions 
+				// start - conditions
 				if( script.Token == "SetBeginCondSex" )
 				{
 					script.GetToken(); // (
@@ -1548,7 +1548,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				else if( script.Token == "SetBeginCondSkillLvl" )
 				{
 					script.GetToken(); // (
-					propQuest.m_nBeginCondSkillIdx = script.GetNumber(); 
+					propQuest.m_nBeginCondSkillIdx = script.GetNumber();
 					script.GetToken(); // ,
 					propQuest.m_nBeginCondSkillLvl = static_cast< char >( script.GetNumber() );
 				}
@@ -1569,7 +1569,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nType == 0 && nJobOrItem >= MAX_QUESTCONDITEM )
 					{
 						nJobOrItem = -1;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginCondNotItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginCondNotItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM );
 					}
 					script.GetToken(); // ,
 					aBeginCondNotItem[ nBeginCondNotItemNum ].m_nSex = static_cast< char >( nSex );
@@ -1578,7 +1578,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					aBeginCondNotItem[ nBeginCondNotItemNum ].m_nItemIdx = script.GetNumber();
 					script.GetToken(); // ,
 					aBeginCondNotItem[ nBeginCondNotItemNum ].m_nItemNum = script.GetNumber();
-					
+
 					if( ++nBeginCondNotItemNum >= MAX_QUESTCONDITEM )
 					{
 						FLERROR_LOG( PROGRAM_NAME, _T( "[ BEGIN COND NOT ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
@@ -1592,7 +1592,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					script.GetToken(); // ,
 					propQuest.m_nBeginCondLevelMax = static_cast< BYTE >( script.GetNumber() );
 				}
-				else if( script.Token == "SetBeginCondParty" ) 
+				else if( script.Token == "SetBeginCondParty" )
 				{
 					script.GetToken(); // (
 					propQuest.m_nBeginCondParty = static_cast< char >( script.GetNumber() );
@@ -1600,10 +1600,10 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					propQuest.m_nBeginCondPartyNumComp = static_cast< char >( script.GetNumber() );
 					script.GetToken(); // ,
 					propQuest.m_nBeginCondPartyNum = static_cast< char >( script.GetNumber() );
-					script.GetToken(); // , 
-					propQuest.m_nBeginCondPartyLeader = static_cast< char >( script.GetNumber() ); 
+					script.GetToken(); // ,
+					propQuest.m_nBeginCondPartyLeader = static_cast< char >( script.GetNumber() );
 				}
-				else if( script.Token == "SetBeginCondGuild" ) 
+				else if( script.Token == "SetBeginCondGuild" )
 				{
 					script.GetToken(); // (
 					propQuest.m_nBeginCondGuild = static_cast< char >( script.GetNumber() );
@@ -1611,8 +1611,8 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					propQuest.m_nBeginCondGuildNumComp = static_cast< char >( script.GetNumber() );
 					script.GetToken(); // ,
 					propQuest.m_nBeginCondGuildNum = static_cast< WORD >( script.GetNumber() );
-					script.GetToken(); // , 
-					propQuest.m_nBeginCondGuildLeader = static_cast< char >( script.GetNumber() ); 
+					script.GetToken(); // ,
+					propQuest.m_nBeginCondGuildLeader = static_cast< char >( script.GetNumber() );
 				}
 				else if( script.Token == "SetBeginCondJob" )
 				{
@@ -1656,7 +1656,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nType == 0 && nJobOrItem >= MAX_QUESTCONDITEM )
 					{
 						nJobOrItem = -1;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginCondItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginCondItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM );
 					}
 					script.GetToken(); // ,
 					aBeginCondItem[ nBeginCondItemNum ].m_nSex = static_cast< char >( nSex );
@@ -1679,7 +1679,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				}
 
 				//////////////////////////////////////////////////////////////////
-				// start - additions and changes 
+				// start - additions and changes
 				//////////////////////////////////////////////////////////////////
 				else if( script.Token == "SetBeginSetDisguise" )
 				{
@@ -1698,7 +1698,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nIdx < 0 || nIdx > 3 )
 					{
 						nIdx = 0;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginSetAddItem Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginSetAddItem Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() );
 					}
 					script.GetToken(); // ,
 					propQuest.m_nBeginSetAddItemIdx[nIdx] = script.GetNumber();
@@ -1738,8 +1738,8 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				}
 
 #endif // __GUILD_HOUSE_MIDDLE
-				////////////////////////// end - conditions 	
-				else if( script.Token == "SetEndCondParty" ) 
+				////////////////////////// end - conditions
+				else if( script.Token == "SetEndCondParty" )
 				{
 					script.GetToken(); // (
 					propQuest.m_nEndCondParty = static_cast< char >( script.GetNumber() );
@@ -1747,10 +1747,10 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					propQuest.m_nEndCondPartyNumComp = static_cast< char >( script.GetNumber() );
 					script.GetToken(); // ,
 					propQuest.m_nEndCondPartyNum = static_cast< WORD >( script.GetNumber() );
-					script.GetToken(); // , 
+					script.GetToken(); // ,
 					propQuest.m_nEndCondPartyLeader = static_cast< char >( script.GetNumber() );
 				}
-				else if( script.Token == "SetEndCondGuild" ) 
+				else if( script.Token == "SetEndCondGuild" )
 				{
 					script.GetToken(); // (
 					propQuest.m_nEndCondGuild = static_cast< char >( script.GetNumber() );
@@ -1758,15 +1758,15 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					propQuest.m_nEndCondGuildNumComp = static_cast< char >( script.GetNumber() );
 					script.GetToken(); // ,
 					propQuest.m_nEndCondGuildNum = static_cast< WORD >( script.GetNumber() );
-					script.GetToken(); // , 
+					script.GetToken(); // ,
 					propQuest.m_nEndCondGuildLeader = static_cast< char >( script.GetNumber() );
 				}
-				else if( script.Token == "SetEndCondState" ) 
+				else if( script.Token == "SetEndCondState" )
 				{
 					script.GetToken(); // (
 					propQuest.m_nEndCondState = static_cast< BYTE >( script.GetNumber() );
 				}
-				else if( script.Token == "SetEndCondCompleteQuest" ) 
+				else if( script.Token == "SetEndCondCompleteQuest" )
 				{
 					script.GetToken(); // (
 					propQuest.m_nEndCondCompleteQuestOper = static_cast< BYTE >( script.GetNumber() );
@@ -1817,7 +1817,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nType == 0 && nJobOrItem >= MAX_QUESTCONDITEM )
 					{
 						nJobOrItem = -1;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndCondOneItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndCondOneItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM );
 					}
 					script.GetToken(); // ,
 
@@ -1827,7 +1827,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					aEndCondOneItem[ nEndCondOneItemNum ].m_nItemIdx = script.GetNumber();
 					script.GetToken(); // ,
 					aEndCondOneItem[ nEndCondOneItemNum ].m_nItemNum = script.GetNumber();
-					
+
 					if( ++nEndCondOneItemNum >= MAX_QUESTCONDITEM )
 					{
 						FLERROR_LOG( PROGRAM_NAME, _T( "[ END COND ONE ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
@@ -1850,7 +1850,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nType == 0 && nJobOrItem >= MAX_QUESTCONDITEM )
 					{
 						nJobOrItem = -1;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndCondItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndCondItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM );
 					}
 					script.GetToken(); // ,
 
@@ -1889,7 +1889,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					{
 						nIdx = 0;
 						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) Idx value out of range in SetEndCondKillNPC:[%d], MAX:[%d]" )
-							, lpszFileName, script.GetLineNum(), nIdx, MAX_QUEST_KILL_NPC_COUNT ); 
+							, lpszFileName, script.GetLineNum(), nIdx, MAX_QUEST_KILL_NPC_COUNT );
 					}
 					script.GetToken(); // ,
 					propQuest.m_nEndCondKillNPCIdx[nIdx] = script.GetNumber();
@@ -1905,7 +1905,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						script.GetToken(); // ,
 						script.GetToken_NoDef(); // szGoalTextID
 						propQuest.m_KillNPCGoalData[ nIdx ].m_dwGoalTextID = atoi( script.Token.Right( 4 ) );
-						propQuest.m_KillNPCGoalData[ nIdx ].m_nOwnMonster = propQuest.m_nEndCondKillNPCIdx[nIdx];	
+						propQuest.m_KillNPCGoalData[ nIdx ].m_nOwnMonster = propQuest.m_nEndCondKillNPCIdx[nIdx];
 					}
 				}
 				else if( script.Token == "SetEndCondPatrolZone" )
@@ -1936,7 +1936,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						propQuest.m_PatrolWorldGoalData.m_dwGoalTextID = atoi( script.Token.Right( 4 ) );
 					}
 				}
-				else if( script.Token == "SetBeginCondCharacter" )		//gmpbigsun(20110413) : added 
+				else if( script.Token == "SetBeginCondCharacter" )		//gmpbigsun(20110413) : added
 				{
 					script.GetToken(); // (
 					script.GetToken(); // "key"	-> unused, already saved in SetCharacter above.
@@ -1946,7 +1946,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						propQuest.m_kBeginNpcData.m_dwGoalWorldID	= script.GetNumber();
 						if( propQuest.m_kBeginNpcData.m_dwGoalWorldID < WI_WORLD_NONE || propQuest.m_kBeginNpcData.m_dwGoalWorldID > WI_WORLD_GUILDWAR1TO1_L )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "%s QuestID: %d(%s) SetBeginCondCharacter WorldID Error" ), lpszFileName, propQuest.m_wId, propQuest.m_szTitle ); 
+							FLERROR_LOG( PROGRAM_NAME, _T( "%s QuestID: %d(%s) SetBeginCondCharacter WorldID Error" ), lpszFileName, propQuest.m_wId, propQuest.m_szTitle );
 						}
 						script.GetToken(); // ,
 						propQuest.m_kBeginNpcData.m_fGoalPositionX	= script.GetFloat();
@@ -1965,7 +1965,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					else
 						FLStrcpy( propQuest.m_szEndCondCharacter, _countof( propQuest.m_szEndCondCharacter ), script.token );
 					LPCHARACTER lpCharacter = GetCharacter( propQuest.m_szEndCondCharacter );
-					if( lpCharacter ) 
+					if( lpCharacter )
 					{
 						lpCharacter->m_awDstQuest.Add( static_cast< WORD >( nQuest ) );
 						lpCharacter->m_anDstQuestItem.Add( 0 );
@@ -1980,7 +1980,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 
 						if( propQuest.m_kBeginNpcData.m_dwGoalWorldID < WI_WORLD_NONE || propQuest.m_kBeginNpcData.m_dwGoalWorldID > WI_WORLD_GUILDWAR1TO1_L )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "%s QuestID: %d(%s) SetEndCondCharacter WorldID Error" ), lpszFileName, propQuest.m_wId, propQuest.m_szTitle ); 
+							FLERROR_LOG( PROGRAM_NAME, _T( "%s QuestID: %d(%s) SetEndCondCharacter WorldID Error" ), lpszFileName, propQuest.m_wId, propQuest.m_szTitle );
 						}
 						propQuest.m_MeetCharacterGoalData.m_fGoalPositionX = script.GetFloat();
 						script.GetToken(); // ,
@@ -2005,7 +2005,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						int nItem = script.GetNumber();
 
 						LPCHARACTER lpCharacter = GetCharacter( &propQuest.m_lpszEndCondMultiCharacter[ szEndCondCharNum * 64 ] );
-						if( lpCharacter ) 
+						if( lpCharacter )
 						{
 							lpCharacter->m_awDstQuest.Add( static_cast< WORD >( nQuest ) );
 							lpCharacter->m_anDstQuestItem.Add( nItem );
@@ -2022,10 +2022,10 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				else if( script.Token == "SetEndCondDialog" )
 				{
 					script.GetToken(); // (
-					script.GetToken(); 
+					script.GetToken();
 					FLStrcpy( propQuest.m_szEndCondDlgCharKey, _countof( propQuest.m_szEndCondDlgCharKey ), script.token );
 					script.GetToken(); // ,
-					script.GetToken(); 
+					script.GetToken();
 					FLStrcpy( propQuest.m_szEndCondDlgAddKey, _countof( propQuest.m_szEndCondDlgAddKey ), script.token );
 					script.GetToken(); // , or )
 					if( script.Token ==  "," )
@@ -2062,7 +2062,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nIdx < 0 || nIdx > 3 )
 					{
 						nIdx = 0;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetParam Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetParam Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() );
 					}
 					script.GetToken(); // ,
 					propQuest.m_nParam[ nIdx ] = script.GetNumber();
@@ -2083,7 +2083,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				}
 
 #endif // __GUILD_HOUSE_MIDDLE
-				////////////////////////// dialogue - reward 
+				////////////////////////// dialogue - reward
 				else if( script.Token == "SetDlgRewardItem" )
 				{
 					script.GetToken(); // (
@@ -2091,7 +2091,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nIdx < 0 || nIdx > 3 )
 					{
 						nIdx = 0;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetDlgRewardItem Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetDlgRewardItem Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() );
 					}
 					script.GetToken(); // ,
 					propQuest.m_nDlgRewardItemIdx[ nIdx ] = script.GetNumber();
@@ -2100,7 +2100,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				}
 				else if( script.Token == "SetEndRewardItem" )
 				{
-					script.GetToken(); // ( 
+					script.GetToken(); // (
 
 					int nSex = script.GetNumber();
 					script.GetToken(); // ,
@@ -2145,7 +2145,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				}
 				else if( script.Token == "SetEndRewardItemWithAbilityOption" )
 				{
-					script.GetToken();	// ( 
+					script.GetToken();	// (
 					int nSex	= script.GetNumber();
 					script.GetToken();	// ,
 					int nType	= script.GetNumber();
@@ -2281,7 +2281,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						return FALSE;
 					}
 				}
-				// remove end quest 
+				// remove end quest
 				else if( script.Token == "SetEndRemoveQuest" )
 				{
 					script.GetToken(); // (
@@ -2292,7 +2292,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						script.GetToken(); // , or )
 					} while( *script.token != ')' && nRemoveQuestIdx < MAX_QUESTREMOVE );
 				}
-				// remove end item 
+				// remove end item
 				else if( script.Token == "SetEndRemoveItem" )
 				{
 					script.GetToken(); // (
@@ -2300,7 +2300,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( nIdx < 0 || nIdx > 7 )
 					{
 						nIdx = 0;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndRemoveItem Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndRemoveItem Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() );
 					}
 					script.GetToken(); // ,
 					propQuest.m_dwEndRemoveItemIdx[ nIdx ] = static_cast< DWORD >( script.GetNumber() );
@@ -2365,7 +2365,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 							FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATE QUEST DIALOG NUMBER (%s)(%s)(%d) ]" ), propQuest.m_szTitle, propQuest.m_apQuestDialog[ nNum ], nNum );
 							SAFE_DELETE_ARRAY( propQuest.m_apQuestDialog[ nNum ] );
 						}
-						
+
 						propQuest.m_apQuestDialog[ nNum ] = new CHAR[ string.GetLength() + 1 ];
 						FLStrcpy( propQuest.m_apQuestDialog[ nNum ], string.GetLength() + 1, string );
 					}
@@ -2378,7 +2378,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					if( string.GetLength() < 64 )
 						FLStrcpy( propQuest.m_szPatrolZoneName, _countof( propQuest.m_szPatrolZoneName ), string );
 					else
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetPatrolZoneName string exceeds 64 bytes" ), lpszFileName, script.GetLineNum() ); 
+						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetPatrolZoneName string exceeds 64 bytes" ), lpszFileName, script.GetLineNum() );
 				}
 				else if( script.Token == "SetHeadQuest" )
 				{
@@ -2474,7 +2474,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 							if( string.GetLength() < 512 ) // 255 because of null
 								FLStrcpy( pQuestState->m_szDesc, _countof( pQuestState->m_szDesc ), string );
 							else
-								FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetDesc length exceeded in LoadPropQuest" ), lpszFileName, script.GetLineNum() ); 
+								FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetDesc length exceeded in LoadPropQuest" ), lpszFileName, script.GetLineNum() );
 
 						}
 						else if( script.Token == "SetCond" )
@@ -2498,7 +2498,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 			if( szLinkCharNum == 1 )
 			{
 				LPCHARACTER lpCharacter = GetCharacter( szLinkChar[ 0 ] );
-				if( lpCharacter ) 
+				if( lpCharacter )
 				{
 					lpCharacter->m_awDstQuest.Add( static_cast< WORD >( nQuest ) );
 					lpCharacter->m_anDstQuestItem.Add( lpCharacter->m_anSrcQuestItem.GetAt( 0 ) );
@@ -2540,7 +2540,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 			propQuest.m_paEndCondOneItem = new QuestPropItem[ nEndCondOneItemNum ];
 			memcpy( propQuest.m_paEndCondOneItem, aEndCondOneItem, sizeof( QuestPropItem ) * nEndCondOneItemNum );
 			propQuest.m_nEndCondOneItemNum = static_cast< char >( nEndCondOneItemNum );
-		}		
+		}
 
 		if( nEndCondItemNum )
 		{
@@ -2557,7 +2557,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 
 		BOOL bAdd	= TRUE;
 		// the rock-paper-scissors quest is for Taiwan only	// delete quest
-		if( //g_xFlyffConfig->GetMainLanguage() != LANG_TWN && 
+		if( //g_xFlyffConfig->GetMainLanguage() != LANG_TWN &&
 			nQuest == QUEST_INDEX( 5015, QUEST_KAWIBAWIBO01 ) )
 			bAdd	= FALSE;
 		if( bAdd )
@@ -2683,7 +2683,7 @@ BOOL CProject::LoadPropAddSkill( LPCTSTR lpszFileName )
 
 		m_aPropAddSkill.SetAt( i, &pAddSkillProp );
 
-		i = script.GetNumber( TRUE ); 
+		i = script.GetNumber( TRUE );
 	}
 
 	m_aPropAddSkill.Optimize();
@@ -2699,7 +2699,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 	CString string;
 	int nVal = script.GetNumber(); // Mover Id
 
-	do 
+	do
 	{
 		MoverProp* pProp = GetMoverProp( nVal );
 		if(pProp == NULL)
@@ -2725,16 +2725,16 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 		pProp->m_nAttackFirstRange = 10;
 
 		script.GetToken(); // {
-		script.GetToken(); 
+		script.GetToken();
 
 		DWORD dwSubMonsterSequence = 0;
 		while( *script.token != '}' )
 		{
-			if(script.Token == ";") 
-			{ 
-				script.GetToken(); 
-				continue; 
-			} 
+			if(script.Token == ";")
+			{
+				script.GetToken();
+				continue;
+			}
 			if( _strcmpi( script.Token, "AI" ) == 0 )		// AI block
 			{
 				BOOL bRet = LoadPropMoverEx_AI( szFileName, script, nVal );
@@ -2748,7 +2748,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 			if( script.Token == "AddSummonMonster" )
 			{
 				script.GetToken();			//"("
-				//@@@@@@@@@@@@@@@@@		after loading everything 
+				//@@@@@@@@@@@@@@@@@		after loading everything
 				const DWORD dwMoverIndex		= script.GetNumber();
 				const MoverProp * pSubProp		= GetMoverProp( dwMoverIndex );
 
@@ -2932,7 +2932,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 					di.dwNumber2 = script.GetNumber();	// number min
 					script.GetToken();	// )
 				}
-				
+
 #ifdef __WORLDSERVER
 				{
 					pProp->m_DropItemGenerator.AddTail( di, pProp->szName );	// copy
@@ -2952,7 +2952,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 				UNREFERENCED_PARAMETER( b );
 				dropKind.nMinUniq = (short)( pProp->dwLevel - 5 );		// so that items 2~5 levels lower than own level drop.
 				dropKind.nMaxUniq = (short)( pProp->dwLevel - 2 );
-				if( dropKind.nMinUniq < 1 )		
+				if( dropKind.nMinUniq < 1 )
 					dropKind.nMinUniq = 1;
 				if( dropKind.nMaxUniq < 1 )
 					dropKind.nMaxUniq = 1;
@@ -2964,7 +2964,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 				}
 #endif
 
-				
+
 			}
 			else if( script.Token == "DropGold" )
 			{
@@ -2981,7 +2981,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 				{
 					pProp->m_DropItemGenerator.AddTail( di, pProp->szName );	// copy
 				}
-#endif //__WORLDSERVER			
+#endif //__WORLDSERVER
 			}
 			else if( script.Token == "Transform" )
 			{
@@ -2991,9 +2991,9 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 				pProp->m_MonsterTransform.dwMonsterId = script.GetNumber();
 				script.GetToken(); // )
 			}
-#ifdef __WORLDSERVER			
+#ifdef __WORLDSERVER
 			else if( _GetContentState( CT_DROP_ITEM_REFORM ) == CS_VER1 )
-			{ 
+			{
 				if( script.Token == "SetDropOwnership_Off" )
 				{
 					pProp->m_kDropItemAttr.bDropOwnerShipOff	= TRUE;
@@ -3003,10 +3003,10 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 					pProp->m_kDropItemAttr.bLevelDropPanaltyOff = TRUE;
 				}
 			}
-#endif //__WORLDSERVER			
+#endif //__WORLDSERVER
 
 			script.GetToken();
-		} 
+		}
 
 		nVal = script.GetNumber(); // Mover Id
 	} while(script.tok != FINISHED);
@@ -3049,11 +3049,11 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 
 		int nBlock = 1;
 		while( nBlock && script.tok != FINISHED )
-		{ 
+		{
 			script.GetToken();
-			if( script.Token == "{" )			
+			if( script.Token == "{" )
 				nBlock++;
-			else if( script.Token == "}" )			
+			else if( script.Token == "}" )
 				nBlock--;
 			else if(script.Token == "randomItem")
 			{
@@ -3080,13 +3080,13 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 
 			}
 			else if(script.Token == "SetName")
-			{ 
+			{
 				script.GetToken(); // (
 				lpCharacter->m_strName = GetLangScript( script );
 				if( strlen( lpCharacter->m_strName ) == 0 )
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "Error SetName m_szName Not Data") );
-				}				
+				}
 			}
 			else if( script.Token == "SetFigure" )
 			{
@@ -3104,14 +3104,14 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 			{
 				script.GetToken(); // (
 				lpCharacter->m_dwMusicId = script.GetNumber();
-			}			
+			}
 			else if(script.Token == "m_nStructure")
 			{
 				script.GetToken();
 				lpCharacter->m_nStructure = script.GetNumber();
 			}
-			else if(script.Token == "m_szChar") // "SetImage"is the same; to be deleted later 
-			{ 
+			else if(script.Token == "m_szChar") // "SetImage"is the same; to be deleted later
+			{
 				script.GetToken();
 				CString filename = GetLangScript( script );
 				//	100805	CSTRING GETBUFFER
@@ -3130,7 +3130,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 				FLStrcpy( lpCharacter->m_szDlgQuest, _countof( lpCharacter->m_szDlgQuest ), script.Token );
 			}
 			else if(script.Token == "SetImage" )
-			{ 
+			{
 				script.GetToken();
 				CString filename = GetLangScript( script );
 				//	100805	CSTRING GETBUFFER
@@ -3141,26 +3141,26 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 				script.GetToken(); // (
 				int nLang	= script.GetNumber();
 				script.GetToken(); // ,
-				int nMMI = script.GetNumber(); 
+				int nMMI = script.GetNumber();
 				if( nMMI < 0 || nMMI >= MAX_MOVER_MENU )
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ MENU INDEX INVALID. Setting(%d), Max(%d) ]" ), nMMI, MAX_MOVER_MENU );
 					return FALSE;
 				}
-				script.GetToken(); // ) 
+				script.GetToken(); // )
 				if( g_xFlyffConfig->GetMainLanguage() == nLang )
 					lpCharacter->m_abMoverMenu[ nMMI ] = TRUE;
 			}
 			else if(script.Token == "AddMenu" )
 			{
 				script.GetToken(); // (
-				int nMMI = script.GetNumber(); 
+				int nMMI = script.GetNumber();
 				if( nMMI < 0 || nMMI >= MAX_MOVER_MENU )
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ MENU INDEX INVALID. Setting(%d), Max(%d) ]" ), nMMI, MAX_MOVER_MENU );
 					return FALSE;
 				}
-				script.GetToken(); // ) 
+				script.GetToken(); // )
 
 				// sun: 8th hair shop related fixes and added plastic surgery feature.
 				if( ( g_xFlyffConfig->GetMainLanguage() != LANG_TWN && g_xFlyffConfig->GetMainLanguage() != LANG_HK ) || ( nMMI != MMI_BEAUTYSHOP && nMMI != MMI_BEAUTYSHOP_SKIN ) )
@@ -3177,8 +3177,8 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 			else if( script.Token == "AddMenu_Teleport" )
 			{
 				script.GetToken(); // (
-				
-				const int nMMI = script.GetNumber(); 
+
+				const int nMMI = script.GetNumber();
 				if( nMMI < 0 || nMMI >= MAX_MOVER_MENU )
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ MENU INDEX INVALID. Setting(%d), Max(%d) ]" ), nMMI, MAX_MOVER_MENU );
@@ -3196,7 +3196,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 				kPos.tPos.z			= script.GetFloat();
 				//////////////////////////////////////////////////////////////////////////
 
-				script.GetToken(); // ) 
+				script.GetToken(); // )
 
 				if( ( g_xFlyffConfig->GetMainLanguage() != LANG_TWN && g_xFlyffConfig->GetMainLanguage() != LANG_HK ) || ( nMMI != MMI_BEAUTYSHOP && nMMI != MMI_BEAUTYSHOP_SKIN ) )
 				{
@@ -3209,13 +3209,13 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 					}
 				}
 			}
-			else if(script.Token == "AddVenderSlot" ) // "AddVendorSlot"is the same; to be deleted 
+			else if(script.Token == "AddVenderSlot" ) // "AddVendorSlot"is the same; to be deleted
 			{
 				script.GetToken(); // (
-				int nSlot = script.GetNumber(); script.GetToken(); // 
+				int nSlot = script.GetNumber(); script.GetToken(); //
 				script.GetToken();
 				lpCharacter->m_venderSlot[ nSlot ] = script.token;
-				script.GetToken(); // 
+				script.GetToken(); //
 			}
 			else if(script.Token == "AddVendorSlot" )
 			{
@@ -3242,12 +3242,12 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 				script.GetToken();	//(
 				int nLang	= script.GetNumber();
 				script.GetToken();	//,
-				int nSlot	= script.GetNumber(); script.GetToken(); // 
-				int nItemKind3	= script.GetNumber(); script.GetToken(); // 
+				int nSlot	= script.GetNumber(); script.GetToken(); //
+				int nItemKind3	= script.GetNumber(); script.GetToken(); //
 				int	nItemJob	= script.GetNumber(); script.GetToken();	//
-				int nUniqueMin	= script.GetNumber(); script.GetToken(); // 
-				int nUniqueMax	= script.GetNumber(); script.GetToken(); // 
-				int nTotalNum	= script.GetNumber(); script.GetToken(); // 
+				int nUniqueMin	= script.GetNumber(); script.GetToken(); //
+				int nUniqueMax	= script.GetNumber(); script.GetToken(); //
+				int nTotalNum	= script.GetNumber(); script.GetToken(); //
 				if( nLang == g_xFlyffConfig->GetMainLanguage() )
 				{
 					LPVENDOR_ITEM pVendorItem	= new VENDOR_ITEM;
@@ -3263,12 +3263,12 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 			else if( script.Token == "AddVenderItem" || script.Token == "AddVendorItem")
 			{
 				script.GetToken(); // (
-				int nSlot      = script.GetNumber(); script.GetToken(); // 
-				int nItemKind3  = script.GetNumber(); script.GetToken(); // 
+				int nSlot      = script.GetNumber(); script.GetToken(); //
+				int nItemKind3  = script.GetNumber(); script.GetToken(); //
 				int	nItemJob	= script.GetNumber(); script.GetToken();	//
-				int nUniqueMin = script.GetNumber(); script.GetToken(); // 
-				int nUniqueMax = script.GetNumber(); script.GetToken(); // 
-				int nTotalNum  = script.GetNumber(); script.GetToken(); // 
+				int nUniqueMin = script.GetNumber(); script.GetToken(); //
+				int nUniqueMax = script.GetNumber(); script.GetToken(); //
+				int nTotalNum  = script.GetNumber(); script.GetToken(); //
 
 				LPVENDOR_ITEM pVendorItem = new VENDOR_ITEM;
 				pVendorItem->m_nItemkind3  = nItemKind3;
@@ -3282,7 +3282,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 			else if( script.Token == "AddVenderItem2" || script.Token == "AddVendorItem2")
 			{
 				script.GetToken(); // (
-				int nSlot = script.GetNumber(); script.GetToken(); // 
+				int nSlot = script.GetNumber(); script.GetToken(); //
 				DWORD dwId = script.GetNumber(); script.GetToken(); //
 
 				LPVENDOR_ITEM pVendorItem = new VENDOR_ITEM;
@@ -3353,27 +3353,27 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 		}
 		script.GetToken(); // Mover name
 		strName = script.Token;
-	} 
+	}
 	return TRUE;
-}	
+}
 
 void CProject::InterpretRandomItem(LPRANDOM_ITEM /*pRandomItem*/,CScript& script)
 {
 	script.GetToken(); // {
-	script.GetToken(); 
+	script.GetToken();
 	while(*script.token != '}')
 	{
-		if(script.Token == ";") 
-		{ 
-			script.GetToken(); 
-			continue; 
-		} 
+		if(script.Token == ";")
+		{
+			script.GetToken();
+			continue;
+		}
 		script.GetToken();
 	}
 }
 
 BOOL CProject::LoadExpTable( LPCTSTR lpszFileName )
-{	
+{
 	CScript script;
 	if( script.Load(lpszFileName) == FALSE )
 		return FALSE;
@@ -3389,7 +3389,7 @@ BOOL CProject::LoadExpTable( LPCTSTR lpszFileName )
 		{
 			EXPINTEGER nVal;
 			ZeroMemory( m_aExpCharacter, sizeof( m_aExpCharacter ) );
-			script.GetToken(); // { 
+			script.GetToken(); // {
 			nVal	= script.GetExpInteger();
 			while( *script.token != '}' )
 			{
@@ -3403,7 +3403,7 @@ BOOL CProject::LoadExpTable( LPCTSTR lpszFileName )
 		else if( script.Token == _T( "expFlight" ) )
 		{
 			ZeroMemory( m_aFxpCharacter, sizeof( m_aFxpCharacter ) );
-			script.GetToken(); // { 
+			script.GetToken(); // {
 			dwVal = script.GetNumber();
 			while( *script.token != '}' )
 			{
@@ -3415,7 +3415,7 @@ BOOL CProject::LoadExpTable( LPCTSTR lpszFileName )
 		else if( script.Token == _T( "expLPPoint" ) )
 		{
 			ZeroMemory( m_aExpLPPoint, sizeof( m_aExpLPPoint ) );
-			script.GetToken(); // { 
+			script.GetToken(); // {
 			dwVal = script.GetNumber();
 			while( *script.token != '}' )
 			{
@@ -3425,7 +3425,7 @@ BOOL CProject::LoadExpTable( LPCTSTR lpszFileName )
 		}
 		else if( script.Token == _T( "expJobLevel" ) )
 		{
-			script.GetToken(); // { 
+			script.GetToken(); // {
 			dwVal = script.GetNumber();
 			while( *script.token != '}' )
 			{
@@ -3436,7 +3436,7 @@ BOOL CProject::LoadExpTable( LPCTSTR lpszFileName )
 		else if( script.Token == _T( "expSkill" ) )
 		{
 			ZeroMemory( m_aExpSkill, sizeof( m_aExpSkill ) );
-			script.GetToken(); // { 
+			script.GetToken(); // {
 			dwVal = script.GetNumber();
 			while( *script.token != '}' )
 			{
@@ -3446,7 +3446,7 @@ BOOL CProject::LoadExpTable( LPCTSTR lpszFileName )
 		}
 		else if( script.Token == _T( "attackStyle" ) )
 		{
-			script.GetToken(); // { 
+			script.GetToken(); // {
 			dwVal = script.GetNumber();
 			while( *script.token != '}' )
 			{
@@ -3458,7 +3458,7 @@ BOOL CProject::LoadExpTable( LPCTSTR lpszFileName )
 		else if( script.Token == _T( "expParty" ) )
 		{
 			ZeroMemory( m_aExpParty, sizeof( m_aExpParty ) );
-			script.GetToken(); // { 
+			script.GetToken(); // {
 			dwVal = script.GetNumber();
 			while( *script.token != '}' )
 			{
@@ -3470,7 +3470,7 @@ BOOL CProject::LoadExpTable( LPCTSTR lpszFileName )
 		else if( script.Token == _T( "expPartySkill" ) )
 		{
 			ZeroMemory( m_aAddExpParty, sizeof( m_aAddExpParty ) );
-			script.GetToken(); // { 
+			script.GetToken(); // {
 			dwVal = script.GetNumber();
 			while( *script.token != '}' )
 			{
@@ -3620,14 +3620,14 @@ FLWSUser* CProject::GetUser( OBJID objid )
 		return ( ( pCtrl->GetType() == OT_MOVER && ( (CMover*)pCtrl )->IsPlayer() ) ? (FLWSUser*)pCtrl : NULL );
 	return NULL;
 }
-#endif	
+#endif
 
 ObjProp* CProject::GetProp( int nType, int nIndex )
 {
 	switch( nType )
 	{
-	case OT_CTRL: return m_aPropCtrl.GetAt( nIndex ); 
-	case OT_MOVER: return GetMoverProp( nIndex ); 
+	case OT_CTRL: return m_aPropCtrl.GetAt( nIndex );
+	case OT_MOVER: return GetMoverProp( nIndex );
 	}
 	return NULL;
 }
@@ -3671,12 +3671,12 @@ void CProject::RemoveMonsterProp( char* lpszMonsterName )
 	{
 		for( int i = 0 ; i < m_nMonsterPropSize - 1; ++ i )
 		{
-			m_aMonsterProp[i] = m_aMonsterProp[i + 1];					
+			m_aMonsterProp[i] = m_aMonsterProp[i + 1];
 		}
 		FLStrcpy( m_aRemoveProp[m_nRemoveMonsterPropSize], _countof( m_aRemoveProp[m_nRemoveMonsterPropSize] ), lpszMonsterName );
 		++m_nRemoveMonsterPropSize;
 		--m_nMonsterPropSize;
-	}			
+	}
 }
 #endif // __S1108_BACK_END_SYSTEM
 
@@ -3731,13 +3731,13 @@ BOOL CProject::LoadDropEvent( LPCTSTR lpszFileName )
 
 BOOL CProject::SortDropItem( void )
 {
-	// Sort DROPITEM by dwProbability in descending order 
+	// Sort DROPITEM by dwProbability in descending order
 	for( int i = 0; i < m_nMoverPropSize; i++ )
 	{
 		MoverProp* pProp	= m_pPropMover + i;
 		int nDropItemCount = pProp->m_DropItemGenerator.GetSize();
 
-		DROPITEM *pDropItem0, *pDropItem1, *pDropItemTemp;		
+		DROPITEM *pDropItem0, *pDropItem1, *pDropItemTemp;
 		for( int i = 0 ; i < nDropItemCount - 1 ; ++i )
 		{
 			pDropItem0 = pProp->m_DropItemGenerator.GetAt( i, FALSE, 0.0f );
@@ -3888,7 +3888,7 @@ void CGiftboxMan::Verify( void )
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "GIFTBOX : %d, %d" ), m_vGiftBox[i].dwGiftbox, m_vGiftBox[i].nSum );
 		m_vGiftBox[i].adwProbability[m_vGiftBox[i].nSize-1]	+= ( 1000000 - m_vGiftBox[i].nSum );
-	}	
+	}
 }
 
 BOOL CProject::LoadGiftbox( LPCTSTR lpszFileName )
@@ -4041,7 +4041,7 @@ BOOL FLPackItemProp::AddItem( const DWORD dwPackItemID, const DWORD dwItemID, co
 	_T_ELEM * pElem			= NULL;
 
 	PackItemMap::iterator it= m_mapPackItem.find( dwPackItemID );
-	if( it == m_mapPackItem.end() )	
+	if( it == m_mapPackItem.end() )
 	{
 		pElem				= new _T_ELEM;
 		::ZeroMemory( pElem, sizeof( _T_ELEM ) );
@@ -4284,10 +4284,10 @@ PPIERCINGAVAIL CPiercingAvail::GetPiercingAvail( DWORD dwItemId  )
 BOOL CProject::Load_GemAbility()
 {
 	CScanner s;
-	
+
 	if( !s.Load( "Costume_GemAbility.txt" ) )
 		return FALSE;
-	
+
 	s.GetToken();
 	while( s.tok != FINISHED )
 	{
@@ -4296,7 +4296,7 @@ BOOL CProject::Load_GemAbility()
 			__GEMABILITYKIND GemAbilityKind;
 			s.GetToken();
 			GemAbilityKind.nAbility = CScript::GetDefineNum( s.Token );
-			
+
 			s.GetToken(); // {
 			while( *s.token != '}' )
 			{
@@ -4306,9 +4306,9 @@ BOOL CProject::Load_GemAbility()
 			}
 			CSetGem::GetInstance()->AddGemAvail(GemAbilityKind);
 		}
-		
+
 		s.GetToken();
-	}	
+	}
 	return TRUE;
 }
 
@@ -4486,7 +4486,7 @@ CSetItem* CSetItemFinder::GetSetItemByItemId( DWORD dwItemId )
 	if( i != m_mapItemId.end() )
 		return i->second;
 	return NULL;
-}	
+}
 
 CRandomOptItemGen::CRandomOptItemGen()
 {
@@ -4766,7 +4766,7 @@ BOOL CProject::LoadExcept( LPCTSTR lpszFilename )
 							s.GetToken();	// =
 							BOOL b	= (BOOL)s.GetNumber();
 							if( !b )
-								m_setExcept.insert( dwID );	
+								m_setExcept.insert( dwID );
 							s.GetToken();	// ;
 						}
 						s.GetToken();	// attribute
@@ -4867,29 +4867,29 @@ BOOL CProject::LoadPropJob( LPCTSTR lpszFileName )
 
 	while( 1 )
 	{
-		int nJob = scanner.GetNumber();	
+		int nJob = scanner.GetNumber();
 		if( scanner.tok == FINISHED )
 			break;
 
 		JobProp* pProperty = &m_aPropJob[nJob];
-		pProperty->fAttackSpeed      = scanner.GetFloat();		
-		pProperty->fFactorMaxHP      = scanner.GetFloat();		
-		pProperty->fFactorMaxMP      = scanner.GetFloat();		
-		pProperty->fFactorMaxFP      = scanner.GetFloat();		
-		pProperty->fFactorDef        = scanner.GetFloat();		
-		pProperty->fFactorHPRecovery = scanner.GetFloat();	
-		pProperty->fFactorMPRecovery = scanner.GetFloat();	
-		pProperty->fFactorFPRecovery = scanner.GetFloat();	
-		pProperty->fMeleeSWD		 = scanner.GetFloat();	
-		pProperty->fMeleeAXE		 = scanner.GetFloat();	
-		pProperty->fMeleeSTAFF		 = scanner.GetFloat();	
-		pProperty->fMeleeSTICK		 = scanner.GetFloat();	
-		pProperty->fMeleeKNUCKLE	 = scanner.GetFloat();	
-		pProperty->fMagicWAND		 = scanner.GetFloat();	
-		pProperty->fBlocking		 = scanner.GetFloat();	
-		pProperty->fMeleeYOYO        = scanner.GetFloat();	
-		pProperty->fCritical         = scanner.GetFloat();	
-		
+		pProperty->fAttackSpeed      = scanner.GetFloat();
+		pProperty->fFactorMaxHP      = scanner.GetFloat();
+		pProperty->fFactorMaxMP      = scanner.GetFloat();
+		pProperty->fFactorMaxFP      = scanner.GetFloat();
+		pProperty->fFactorDef        = scanner.GetFloat();
+		pProperty->fFactorHPRecovery = scanner.GetFloat();
+		pProperty->fFactorMPRecovery = scanner.GetFloat();
+		pProperty->fFactorFPRecovery = scanner.GetFloat();
+		pProperty->fMeleeSWD		 = scanner.GetFloat();
+		pProperty->fMeleeAXE		 = scanner.GetFloat();
+		pProperty->fMeleeSTAFF		 = scanner.GetFloat();
+		pProperty->fMeleeSTICK		 = scanner.GetFloat();
+		pProperty->fMeleeKNUCKLE	 = scanner.GetFloat();
+		pProperty->fMagicWAND		 = scanner.GetFloat();
+		pProperty->fBlocking		 = scanner.GetFloat();
+		pProperty->fMeleeYOYO        = scanner.GetFloat();
+		pProperty->fCritical         = scanner.GetFloat();
+
 		//gmpbigsun( 20111223 ) : class mark file name added.
 		scanner.GetToken();
 		FLStrcpy( pProperty->szMarkFileName, _countof( pProperty->szMarkFileName ), scanner.token );
@@ -4918,7 +4918,7 @@ BOOL CProject::LoadPropCtrl( LPCTSTR lpszFileName, CIndexArray<CtrlProp>*	apObjP
 
 	while( scanner.tok != FINISHED )
 	{
-		ctrlProp.dwID = i;    
+		ctrlProp.dwID = i;
 		if( i <= 0 )
 			FLERROR_LOG( PROGRAM_NAME, _T( "While reading %s, ID %d appeared. Last read: %s" ), lpszFileName, i, szTemp );
 		scanner.GetToken();
@@ -4932,13 +4932,13 @@ BOOL CProject::LoadPropCtrl( LPCTSTR lpszFileName, CIndexArray<CtrlProp>*	apObjP
 
 		scanner.GetToken();		// skip szCommand (not used.)
 		apObjProp->SetAt( i, &ctrlProp);
-		i = scanner.GetNumber(); 
+		i = scanner.GetNumber();
 	}
 	apObjProp->Optimize();
 	return TRUE;
 }
 
-//sun: 8,  
+//sun: 8,
 BOOL CProject::LoadScriptDiePenalty( LPCTSTR lpszFileName )
 {
 	CScript scanner;
@@ -4953,7 +4953,7 @@ BOOL CProject::LoadScriptDiePenalty( LPCTSTR lpszFileName )
 
 	scanner.GetToken();
 	while( scanner.tok != FINISHED )
-	{	
+	{
 		if( scanner.Token == _T( "REVIVAL_PENALTY" ) )
 		{
 			scanner.GetToken();	// {
@@ -5133,7 +5133,7 @@ PARTYQUESTPROP*	CProject::GetPartyQuestProp( int nQuestId )
 	if( i != m_propPartyQuest.end() )
 		return &i->second;
 	return NULL;
-}	
+}
 
 DWORD CProject::GetSkillPoint( const SkillProp* pSkillProp ) const
 {
@@ -5170,9 +5170,9 @@ LPCTSTR CProject::GetGuildAppell( int nAppell )
 }
 
 
-int CProject::GetExpUpItem( FLItemElem* pItemElem, int nOption ) 
-{ 
-	if( nOption <= 0 )	
+int CProject::GetExpUpItem( FLItemElem* pItemElem, int nOption )
+{
+	if( nOption <= 0 )
 	{
 		return 0;
 	}
@@ -5219,11 +5219,11 @@ int CProject::GetExpUpItem( FLItemElem* pItemElem, int nOption )
 	{
 	case IK3_SWD:
 	case IK3_CHEERSTICK:
-	case IK3_WAND:	
+	case IK3_WAND:
 	case IK3_AXE:
 	case IK3_KNUCKLEHAMMER:
 	case IK3_STAFF:
-	case IK3_YOYO: 
+	case IK3_YOYO:
 	case IK3_BOW:
 	case IK3_COLLECTER:	//sun: 11, collecting system
 
@@ -5449,7 +5449,7 @@ void CProject::OutputDropItem( void )
 			// dropitem
 			{
 				int cbDropItem	= pMoverProp->m_DropItemGenerator.GetSize();
-				
+
 				for( int i = 0; i < cbDropItem; i++ )
 				{
 					DROPITEM* lpDropItem = pMoverProp->m_DropItemGenerator.GetAt( i, FALSE, 0.0f );
@@ -5478,7 +5478,7 @@ void CProject::OutputDropItem( void )
 						else if( lpDropItem->dtType == DROPTYPE_SEED )
 						{
 							CString str;
-							str.Format(" \tPENYA %d-%d", lpDropItem->dwNumber, lpDropItem->dwNumber2 ); 
+							str.Format(" \tPENYA %d-%d", lpDropItem->dwNumber, lpDropItem->dwNumber2 );
 							s	+= str;
 						}
 					}

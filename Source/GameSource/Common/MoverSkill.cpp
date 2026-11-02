@@ -52,12 +52,12 @@ void	CMover::SetMasterSkillPointUp()
 	if( IsHero() )
 		return;
 
-	for( int i = 0; i < MAX_SKILL_JOB; i++ ) 
-	{				
+	for( int i = 0; i < MAX_SKILL_JOB; i++ )
+	{
 		LPSKILL lpSkill = &(m_aJobSkill[i]);
 		if( lpSkill && lpSkill->dwSkill != NULL_ID )
 		{
-			SkillProp* pSkillProp    = prj.GetSkillProp( lpSkill->dwSkill );			
+			SkillProp* pSkillProp    = prj.GetSkillProp( lpSkill->dwSkill );
 			if( pSkillProp == NULL )
 				continue;
 			if( pSkillProp->dwSkillKind1 != JTYPE_MASTER )
@@ -66,7 +66,7 @@ void	CMover::SetMasterSkillPointUp()
 			lpSkill->dwLevel++;
 			g_dpDBClient.SendLogSkillPoint( LOG_SKILLPOINT_USE, 1, this, &(m_aJobSkill[i]) );
 		}
-	}	
+	}
 	g_xWSUserManager->AddCreateSfxObj(this, XI_INDEX( 108, XI_SYS_EXCHAN01 ), GetPos().x, GetPos().y, GetPos().z);
 
 	FLWSUser *pUser = (FLWSUser *)this;
@@ -77,7 +77,7 @@ void	CMover::SetMasterSkillPointUp()
 // Calculate the total casting time of the spells in the skill queue.
 int		CMover::GetQueueCastingTime()
 {
-	if( IsNPC() )	
+	if( IsNPC() )
 		return 0;
 
 	FLWSUser *pUser = (FLWSUser *)this;
@@ -100,7 +100,7 @@ int		CMover::GetQueueCastingTime()
 				FLERROR_LOG( PROGRAM_NAME, _T( "%s. No property for skill (%d)." ), m_szName, pSkill->dwSkill );
 				return FALSE;	// property not found
 			}
-			
+
 			AddSkillProp* pAddSkillProp= prj.GetAddSkillProp( pSkillProp->dwSubDefine, pSkill->dwLevel );
 			if( !( pAddSkillProp ) )					// Get the property of the skill taken from the JobSkill list.
 			{
@@ -183,11 +183,11 @@ DWORD	CMover::DoUseSkill( const int nType, const int nIdx, const OBJID idFocusOb
 		if( sutType == SUT_QUEUESTART )		// Skill queue start skill
 		{
 			nCastingTime = GetQueueCastingTime();	// Do the casting of all skills in the queue at once.
-		} 
+		}
 		else if( sutType == SUT_QUEUEING )	// Skill queue in-progress skill
 		{
 			nCastingTime = 0;				// Cast without a casting motion.
-		} 
+		}
 		else
 		{									// Normal magic skill use
 			//sun: 9, added and applied AddSkillProp column for PvP
@@ -268,7 +268,7 @@ BOOL CMover::DoUseItemVirtual( DWORD dwItemId, BOOL bEffectSkip )
 
 		if( dwItemId == ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) )
 		{
-			// Go back 
+			// Go back
 			if( HasBuff( BUFF_ITEM, ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) ) )
 			{
 				RemoveBuff( BUFF_ITEM, ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) );
@@ -302,7 +302,7 @@ BOOL CMover::DoUseItemVirtual( DWORD dwItemId, BOOL bEffectSkip )
 		if( dwSfxID != NULL_ID && !bEffectSkip )		// Effect created when an item is used
 		{
 			g_xWSUserManager->AddCreateSfxObj( this, dwSfxID, sPos.x, sPos.y, sPos.z );	// Use absolute coordinates.
-		}	
+		}
 	}
 #endif //__WORLDSERVER
 
@@ -318,7 +318,7 @@ BOOL CMover::IsDoUseBuff( PT_ITEM_SPEC pItemProp )
 		|| pItemProp->dwItemKind3 == IK3_POTION_BUFF_DEX
 		|| pItemProp->dwItemKind3 == IK3_POTION_BUFF_INT
 		|| pItemProp->dwItemKind3 == IK3_POTION_BUFF_STA
-		|| pItemProp->dwItemKind3 == IK3_POTION_BUFF_DEFENSE		
+		|| pItemProp->dwItemKind3 == IK3_POTION_BUFF_DEFENSE
 		|| pItemProp->dwItemKind3 == IK3_ANGEL_BUFF				//sun: 8th angel summon Neuz, World, Trans
 		|| pItemProp->dwItemKind2 == IK2_BUFF_TOGIFT
 		)
@@ -330,16 +330,16 @@ BOOL CMover::IsDoUseBuff( PT_ITEM_SPEC pItemProp )
 //sun: 10, __PKSERVER_USE_ANGEL
 		if( pItemProp->dwItemKind3 == IK3_ANGEL_BUFF )
 		{
-			if(g_eLocal.GetState( EVE_PK ))	
+			if(g_eLocal.GetState( EVE_PK ))
 			{
 				if( 0 >= GetPKValue() )
 					nResult = 2;
 				if( GetQuest( QUEST_INDEX( 5004, QUEST_PKMINUS ) ) == NULL )
 					nResult = 3;
-				if( m_Inventory.GetAtByItemId( ITEM_INDEX( 30039, II_SYS_SYS_QUE_ANGEL_RED100 ) ) != NULL 
-					|| m_Inventory.GetAtByItemId( ITEM_INDEX( 30040, II_SYS_SYS_QUE_ANGEL_BLUE100 ) ) != NULL 
-					|| m_Inventory.GetAtByItemId( ITEM_INDEX( 30041, II_SYS_SYS_QUE_ANGEL_GREEN100 ) ) != NULL 
-					|| m_Inventory.GetAtByItemId( ITEM_INDEX( 30042, II_SYS_SYS_QUE_ANGEL_WHITE100 ) ) != NULL 
+				if( m_Inventory.GetAtByItemId( ITEM_INDEX( 30039, II_SYS_SYS_QUE_ANGEL_RED100 ) ) != NULL
+					|| m_Inventory.GetAtByItemId( ITEM_INDEX( 30040, II_SYS_SYS_QUE_ANGEL_BLUE100 ) ) != NULL
+					|| m_Inventory.GetAtByItemId( ITEM_INDEX( 30041, II_SYS_SYS_QUE_ANGEL_GREEN100 ) ) != NULL
+					|| m_Inventory.GetAtByItemId( ITEM_INDEX( 30042, II_SYS_SYS_QUE_ANGEL_WHITE100 ) ) != NULL
 					)
 					nResult = 4;
 			}
@@ -387,7 +387,7 @@ BOOL CMover::IsDoUseBuff( PT_ITEM_SPEC pItemProp )
 #ifdef DAILY_QUEST
 		if ( pItemProp->dwItemKind3 == IK3_DAILY_QUEST )
 			nResult = 6;
-#endif // DAILY_QUEST	
+#endif // DAILY_QUEST
 	}
 //sun: 11, gathering system
 	else if( pItemProp->dwID == ITEM_INDEX( 26454, II_GEN_TOO_COL_SILVERBATTERY )
@@ -443,7 +443,7 @@ BOOL CMover::IsDoUseBuff( PT_ITEM_SPEC pItemProp )
 			nResult = 1;
 	}
 
-	
+
 	switch( nResult )
 	{
 	case 1:
@@ -455,10 +455,10 @@ BOOL CMover::IsDoUseBuff( PT_ITEM_SPEC pItemProp )
 		break;
 	case 3:
 		((FLWSUser*)this)->AddDefinedText( TID_GAME_NOT_QUEST_ANGEL );
-		break;	
+		break;
 	case 4:
 		((FLWSUser*)this)->AddDefinedText( TID_GAME_NOT_COMPLETE_ANGEL );
-		break;	
+		break;
 #ifdef DAILY_QUEST
 	case 6:
 		((FLWSUser*)this)->AddDefinedText( TID_GAME_DAILYQUEST_COMPLETE );	// You have already completed the daily quest
@@ -469,7 +469,7 @@ BOOL CMover::IsDoUseBuff( PT_ITEM_SPEC pItemProp )
 }
 
 #ifdef __AGGRO16
-FLAggro *		
+FLAggro *
 CMover::GetAggroMng()
 {
 	if( m_pAIInterface != NULL )
@@ -552,7 +552,7 @@ int	 CMover::DoAttackMagic( CObj *pTargetObj, int nMagicPower, int idSfxHit )
 	int nError;
 	if( ( nError = m_pActMover->SendActMsg( OBJMSG_ATK_MAGIC1, idTarget ) ) == 1 )	// Start the wand attack motion.
 	{
-		if( m_pActMover->IsFly() == FALSE )		
+		if( m_pActMover->IsFly() == FALSE )
 		{
 			const float fAngle = GetDegree(pTargetObj->GetPos(), GetPos());
 			if( GetAngle() != fAngle )
@@ -567,7 +567,7 @@ int	 CMover::DoAttackMagic( CObj *pTargetObj, int nMagicPower, int idSfxHit )
 
 		SetActParam( OBJACT_MAGIC_ATTACK, idTarget, nMagicPower, 0, CheckAttackDistance( pTargetObj, pItemProp->dwAttackRange ) ? AF_MAGIC : AF_MISS );		// Register parameters to use during execution
 
-#ifdef __CLIENT	
+#ifdef __CLIENT
 		if( _GetContentState( CT_NEWUI_19 ) == CS_VER1 && nMagicPower >= 1 )	// Using level 2 or higher raises the action point by one.
 		{
 			if( g_WndMng.m_pWndTaskBar->m_nActionPoint < 100 )
@@ -582,7 +582,7 @@ int	 CMover::DoAttackMagic( CObj *pTargetObj, int nMagicPower, int idSfxHit )
 			g_DPlay.SendMagicAttack( OBJMSG_ATK_MAGIC1, ( (CCtrl*)pTargetObj )->GetId(), 0, 0, nMagicPower, m_idSfxHit );
 		}
 #endif
-		
+
 #ifdef __WORLDSERVER
 		if( _GetContentState( CT_NEWUI_19 ) == CS_VER1 && IsPlayer() == TRUE )
 		{
@@ -593,7 +593,7 @@ int	 CMover::DoAttackMagic( CObj *pTargetObj, int nMagicPower, int idSfxHit )
 		}
 
 		if( nMagicPower == 3 )		// Using the stage 4 one reduces MP by 5 points
-			IncManaPoint( -GetReqMp( pItemProp->dwReqMp ) );	
+			IncManaPoint( -GetReqMp( pItemProp->dwReqMp ) );
 
 		g_xWSUserManager->AddMagicAttack( this, OBJMSG_ATK_MAGIC1, idTarget, 0, 0, nMagicPower, idSfxHit );
 #endif	// __WORLDSERVER
@@ -619,7 +619,7 @@ int	 CMover::DoAttackRange( CObj *pTargetObj, DWORD dwItemID, int idSfxHit )
 
 	if( IsInvalidObj(pTargetObj) )
 		return -1;
-	
+
 
 #ifdef __CLIENT
 	if( IsActiveMover() )
@@ -632,16 +632,16 @@ int	 CMover::DoAttackRange( CObj *pTargetObj, DWORD dwItemID, int idSfxHit )
 		if( pWorld->IntersectObjLine( NULL, vStart, vEnd, FALSE, FALSE ) )
 		{
 			g_WndMng.PutString( prj.GetText( TID_GAME_BLOCKTARGETING ), NULL, prj.GetTextColor( TID_GAME_BLOCKTARGETING ) );
-			
+
 			return -1;
 		}
 	}
 #endif  // CLIENT
-	
+
 
 	if( IsPlayer() )
 	{
-		pItemProp = GetActiveHandItemProp();			
+		pItemProp = GetActiveHandItemProp();
 		nPower = dwItemID;
 
 	#ifdef __WORLDSERVER
@@ -656,12 +656,12 @@ int	 CMover::DoAttackRange( CObj *pTargetObj, DWORD dwItemID, int idSfxHit )
 	}
 	else
 	{
-		if( dwItemID == NULL_ID || dwItemID == 0 )	
+		if( dwItemID == NULL_ID || dwItemID == 0 )
 			pItemProp = GetActiveHandItemProp();		// In this case just the weapon in hand (or the default item)
 		else
 			pItemProp = g_xSpecManager->GetSpecItem( dwItemID );
 	}
-	
+
 	if( pItemProp == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s ActiveHandItemProp = NULL" ), m_szName );
@@ -674,8 +674,8 @@ int	 CMover::DoAttackRange( CObj *pTargetObj, DWORD dwItemID, int idSfxHit )
 	}
 
 	SendActMsg( OBJMSG_STOP );
-	
-	DWORD dwUseMotion = pItemProp->dwUseMotion;	
+
+	DWORD dwUseMotion = pItemProp->dwUseMotion;
 	if( dwUseMotion == NULL_ID )
 	{
 		if( IsPlayer() )
@@ -704,13 +704,13 @@ int	 CMover::DoAttackRange( CObj *pTargetObj, DWORD dwItemID, int idSfxHit )
 #endif //__WORDSERVER
 		}
 		SetActParam( OBJACT_RANGE_ATTACK, idTarget, dwItemID, idSfxHit, CheckAttackDistance( pTargetObj, pItemProp->dwAttackRange ) ? AF_GENERIC : AF_MISS );	// Register effect identifier
-		
+
 	#ifdef __WORLDSERVER
 		g_xWSUserManager->AddRangeAttack( this, OBJMSG_ATK_RANGE1, idTarget, dwItemID, 0, idSfxHit );
 		ArrowDown( 1 );		// Remove 1 arrow
 	#else	// __WORLDSERVER
 		if( IsActiveMover() )	// If the player used it on the client, send info to the server.
-			g_DPlay.SendRangeAttack( OBJMSG_ATK_RANGE1, ( (CCtrl*)pTargetObj )->GetId(), dwItemID, m_idSfxHit ); 
+			g_DPlay.SendRangeAttack( OBJMSG_ATK_RANGE1, ( (CCtrl*)pTargetObj )->GetId(), dwItemID, m_idSfxHit );
 	#endif	// __WORLDSERVER
 	}
 	return nError;
@@ -721,9 +721,9 @@ int		CMover::DoAttackSP( CObj *pTargetObj, DWORD dwItemID )
 {
 	if( IsInvalidObj(pTargetObj) )
 		return( -1 );
-	
+
 	PT_ITEM_SPEC pItemProp;
-	if( dwItemID == NULL_ID || dwItemID == 0 )	
+	if( dwItemID == NULL_ID || dwItemID == 0 )
 		pItemProp = GetActiveHandItemProp();	// In this case just the weapon in hand (or the default item)
 	else
 		pItemProp = g_xSpecManager->GetSpecItem( dwItemID );	// If an item is specified directly, attack with it (mainly used by monsters)
@@ -739,9 +739,9 @@ int		CMover::DoAttackSP( CObj *pTargetObj, DWORD dwItemID )
 		FLERROR_LOG( PROGRAM_NAME, _T( "dwUseMotion of %s attack %d is not specified" ), m_szName, pItemProp->dwID );
 		dwUseMotion = MTI_ATK1;		// If no long-range attack motion is specified in the property, use the default motion.
 	}
-	
+
 	OBJID	idTarget = ((CCtrl*)pTargetObj)->GetId();
-	
+
 	int nError;
 	if( ( nError = m_pActMover->SendActMsg( OBJMSG_SP_ATK1, idTarget, (int)dwItemID, (int)dwUseMotion ) ) == 1 )	// Long-range attack.
 	{
@@ -756,7 +756,7 @@ int		CMover::DoAttackSP( CObj *pTargetObj, DWORD dwItemID )
 		}
 
 		SetActParam( OBJACT_SP_ATTACK, idTarget, (int)dwItemID );	// Register effect identifier
-		
+
 #ifdef __WORLDSERVER
 		g_xWSUserManager->AddAttackSP( this, OBJMSG_SP_ATK1, idTarget, dwItemID, 0 );
 #else	// __WORLDSERVER
@@ -766,7 +766,7 @@ int		CMover::DoAttackSP( CObj *pTargetObj, DWORD dwItemID )
 	if( NULL_ID != dwSfxObj )
 		CreateSfx( D3DDEVICE, dwSfxObj, GetPos() );
 
-		
+
 #endif	// __WORLDSERVER
 	}
 
@@ -779,9 +779,9 @@ int		CMover::DoAttackMelee( CMover *pTarget, OBJMSG dwMsg, DWORD dwItemID )
 
 	if( IsInvalidObj(pTarget) )
 		return 0;
-	
+
 	PT_ITEM_SPEC pItemProp;
-	if( dwItemID == NULL_ID || dwItemID == 0 )	
+	if( dwItemID == NULL_ID || dwItemID == 0 )
 		pItemProp = GetActiveHandItemProp();	// In this case just the weapon in hand (or the default item)
 	else
 		pItemProp = g_xSpecManager->GetSpecItem( dwItemID );	// If an item is specified directly, attack with it (mainly used by monsters)
@@ -818,8 +818,8 @@ int		CMover::DoAttackMelee( CMover *pTarget, OBJMSG dwMsg, DWORD dwItemID )
 		g_xWSUserManager->AddMeleeAttack( this, dwMsg, pTarget->GetId(), MAKELONG( 0, 0 ), MAKELONG( 0, 0 ) );
 #endif // __WORLDSERVER
 
-	return TRUE;	
-}	
+	return TRUE;
+}
 
 
 
@@ -829,7 +829,7 @@ void	CMover::DoPickupItemAround()
 #ifdef __CLIENT
 	if( m_pActMover->IsActAttack() )	return;		// Cannot be used while attacking.
 	if( IsDie() )		return;						// Cannot be used when dead.
-	
+
 	int nRange	= 4;	// 4m
 	float fDistMin = 99999.0f, fDistSq;
 	CObj* pObj, *pMinObj = NULL;
@@ -890,7 +890,7 @@ void	CMover::SendDamageAround( int nDmgType, CMover *pAttacker, int nApplyType, 
 		nRange = 16;
 	else
 		nRange = 32;
-	
+
 	if( fRange <= 0 )	// The range cannot be 0 or negative.
 		FLERROR_LOG( PROGRAM_NAME, _T( "D:%s A:%s %d %f" ), GetName(), pAttacker->GetName(), nAttackID, fRange );
 
@@ -909,11 +909,11 @@ void	CMover::SendDamageAround( int nDmgType, CMover *pAttacker, int nApplyType, 
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s. No property for item (%d)." ), m_szName, nAttackID );
 		return;	// property not found
 	}
-	
+
 	BOOL	bDamage = FALSE;
 	BOOL	bTarget = FALSE;
 
-	if( nApplyType & OBJTYPE_PLAYER )	// Is the apply target a player 
+	if( nApplyType & OBJTYPE_PLAYER )	// Is the apply target a player
 	{
 		FOR_LINKMAP( GetWorld(), vPos, pObj, nRange, CObj::linkPlayer, GetLayer() )
 		{
@@ -945,7 +945,7 @@ void	CMover::SendDamageAround( int nDmgType, CMover *pAttacker, int nApplyType, 
 							}
 						}
 					}
-					
+
 					bDamage = FALSE;	// Reset for the next loop.
 				} // bDamage
 			}
@@ -985,11 +985,11 @@ void	CMover::SendDamageAround( int nDmgType, CMover *pAttacker, int nApplyType, 
 		}
 		END_LINKMAP
 	}
-		
-#endif // WORLDSERVER		
+
+#endif // WORLDSERVER
 }
 
-// Return the reuse delay of skill nIndex. 
+// Return the reuse delay of skill nIndex.
 // nIndex - skill index, ( m_tmReUseDelay and the m_aJobSkill index mean the same )
 DWORD CMover::GetReuseDelay( int nIndex )
 {
@@ -1001,10 +1001,10 @@ DWORD CMover::GetReuseDelay( int nIndex )
 	}
 
 	DWORD dwCur = ::timeGetTime();
-	if( dwCur > m_tmReUseDelay[nIndex] )	// If the current time is greater than the end time 
+	if( dwCur > m_tmReUseDelay[nIndex] )	// If the current time is greater than the end time
 		return 0;							// No delay.
-	else									// Otherwise 
-		return m_tmReUseDelay[nIndex] - dwCur;	// end time - current time 
+	else									// Otherwise
+		return m_tmReUseDelay[nIndex] - dwCur;	// end time - current time
 }
 
 
@@ -1019,7 +1019,7 @@ void CMover::ActivateSystemPet( FLItemElem* pItemElem )
 	if( IsFly() )
 	{
 		static_cast<FLWSUser*>( this )->AddDefinedText( TID_GAME_CANNOT_CALL_PET_ON_FLYING );
-		return;	
+		return;
 	}
 	BOOL bFirst		= FALSE;
 	if( pItemElem->m_pPet == NULL )
@@ -1034,7 +1034,7 @@ void CMover::ActivateSystemPet( FLItemElem* pItemElem )
 	// pet, log
 //sun: ?, __PET_1024
 	g_xWSUserManager->AddPetCall( this, pItemElem->m_dwObjId, pItemElem->m_pPet->GetIndex(), (BYTE)pItemElem->m_pPet->GetLevel(), pItemElem->m_pPet->GetName() );
-	
+
 	if( bFirst )
 		static_cast<FLWSUser*>(this )->AddPet( pItemElem->m_pPet, PF_PET );
 }
@@ -1136,7 +1136,7 @@ void CMover::InactivateEatPet( void )
 			static_cast<FLWSUser*>(this)->AddActivateVisPet( NULL_ID, NULL_ID );
 		}
 	}
-	
+
 	SetEatPetId( NULL_ID );
 }
 
@@ -1145,7 +1145,7 @@ void CMover::SetPetVisDST( FLItemElem* pItemElem )
 	if( pItemElem && pItemElem->IsVisPet() )
 	{
 		AddBuff( BUFF_EQUIP, static_cast<WORD>( pItemElem->m_dwItemId ), 1, 999999999, 0, BT_TICK );	// TODO
-		
+
 		std::vector<BYTE> vecValidTable = GetValidVisTable( pItemElem );
 		for( size_t i=0; i<pItemElem->GetGeneralPiercingSize(); i++ )
 		{
@@ -1252,7 +1252,7 @@ std::vector<BYTE> CMover::GetValidVisTable( FLItemElem* pItemElem )
 	for( size_t i=0; i<vecTemp.size(); i++ )
 		if( pItemElem->GetGeneralPiercingItemID( i ) == 0 )
 			vecTemp.at( i ) = FAILED_BOTH_NEEDVIS;
-	
+
 	for( size_t i=0; i<vecTemp.size(); i++ )
 		if( vecTemp.at( i ) == UNDEFINED_NEEDVIS )
 			SetValidNeedVis( pItemElem, i, vecTemp );
@@ -1294,8 +1294,8 @@ BOOL CMover::SetValidNeedVis( FLItemElem* pItemElem, int nPos, std::vector<BYTE>
 }
 
 //BYTE CMover::IsSatisfyNeedVis( FLItemElem* pItemElemVisPet, PT_ITEM_SPEC pItemPropVis )
-//		
-//			
+//
+//
 //
 
 
@@ -1340,7 +1340,7 @@ BYTE CMover::IsSatisfyNeedVis( FLItemElem* pItemElemVisPet, PT_ITEM_SPEC pItemPr
 				bCheck[0] = true;
 
 			if( pNeeds->dwGroupID[1] == dwGroupID || NULL_ID == pNeeds->dwGroupID[1] )
-				bCheck[1] = true;	
+				bCheck[1] = true;
 		}
 
 		// Decide the return value based on the result

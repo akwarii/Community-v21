@@ -4,7 +4,7 @@
 #include "../Neuz/WorldMap.h"
 #ifdef __IMPROVE_MAP_SYSTEM
 #include "WndMapEx.h"
-#endif 
+#endif
 
 CTreeInformationManager g_QuestTreeInfoManager;
 
@@ -28,15 +28,15 @@ BOOL CWndRemoveQuest::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		switch(nID)
 		{
-			case IDCANCEL:   
-				Destroy(); 
+			case IDCANCEL:
+				Destroy();
 				break;
-			case IDOK:       
+			case IDOK:
 			{
 				LPQUEST lpQuest = g_pPlayer->FindQuest( m_nRemoveQuestId );
 				if( lpQuest )
 					g_DPlay.SendRemoveQuest( m_nRemoveQuestId );
-				Destroy(); 
+				Destroy();
 			}
 			break;
 		}
@@ -45,18 +45,18 @@ BOOL CWndRemoveQuest::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 }
 
 
-CWndQuest::CWndQuest() 
-{ 
+CWndQuest::CWndQuest()
+{
 	m_idSelQuest = -1;
-}     
-CWndQuest::~CWndQuest() 
-{ 
+}
+CWndQuest::~CWndQuest()
+{
 	if( g_WndMng.m_pWndQuestDetail )
 		SAFE_DELETE( g_WndMng.m_pWndQuestDetail );
-} 
-void CWndQuest::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
+}
+void CWndQuest::OnDraw( C2DRender* p2DRender )
+{
+}
 
 void CWndQuest::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 {
@@ -90,7 +90,7 @@ void CWndQuest::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 			ar << m_aOpenTree.GetAt( i );
 	}
 }
-void CWndQuest::TreeOpen() 
+void CWndQuest::TreeOpen()
 {
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_QUEST_LIST_TABCTRL );
 	FLASSERT( pWndTabCtrl );
@@ -101,7 +101,7 @@ void CWndQuest::TreeOpen()
 
 	OpenTreeArray( pTreeCtrl->GetRootElem()->m_ptrArray );
 }
-void CWndQuest::Update( int nNewQuestId ) 
+void CWndQuest::Update( int nNewQuestId )
 {
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_QUEST_LIST_TABCTRL );
 	FLASSERT( pWndTabCtrl );
@@ -154,7 +154,7 @@ void CWndQuest::Update( int nNewQuestId )
 	RemoveQuest();
 }
 
-CString CWndQuest::MakeQuestString( CString& string, BOOL bCond ) 
+CString CWndQuest::MakeQuestString( CString& string, BOOL bCond )
 {
 	CString strResult;
 	if( bCond )
@@ -182,7 +182,7 @@ void CWndQuest::RemoveQuest( void )
 		nQuest = lpTreeElem->m_dwData ;
 		lpQuest = g_pPlayer->FindQuest( nQuest );
 	}
-	BOOL bComplete = nQuest != -1 && g_pPlayer->IsCompleteQuest( nQuest ); 
+	BOOL bComplete = nQuest != -1 && g_pPlayer->IsCompleteQuest( nQuest );
 	if( lpQuest || bComplete )
 	{
 		CWndDialog* pWndDialog = (CWndDialog*)g_WndMng.GetWndBase( APP_DIALOG_EX );
@@ -222,9 +222,9 @@ void CWndQuest::ControlOpenTree( const LPTREEELEM lpTreeElem )
 	}
 }
 
-void CWndQuest::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndQuest::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndTabCtrl* pWndTabCtrl = ( CWndTabCtrl* )GetDlgItem( WIDC_QUEST_LIST_TABCTRL );
 	FLASSERT( pWndTabCtrl );
@@ -293,18 +293,18 @@ void CWndQuest::OnInitialUpdate()
 	Move( point );
 	MoveParentCenter();
 
-} 
+}
 // Calling this function the first time opens the window.
-BOOL CWndQuest::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndQuest::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_QUEST_EX_LIST, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndQuest::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndQuest::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
 void CWndQuest::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
@@ -321,18 +321,18 @@ void CWndQuest::SetWndRect( CRect rectWnd, BOOL bOnSize )
 }
 
 void CWndQuest::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndQuest::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndQuest::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndQuest::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndQuest::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
-BOOL CWndQuest::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndQuest::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( message != WNM_SELCHANGE && message != WNM_DBLCLK && message != WNM_SELCANCEL && message != WNM_CLICKED )
 		return FALSE;
 
@@ -432,7 +432,7 @@ BOOL CWndQuest::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 	}
 	return CWndNeuz::OnChildNotify( message, nID, pLResult );
-} 
+}
 
 CWndQuestTreeCtrl* CWndQuest::GetQuestTreeSelf( const DWORD dwQuestID )
 {
@@ -523,9 +523,9 @@ void CWndQuest::InsertQuestItem( const DWORD dwQuestID, CDWordArray& raOldHeadQu
 				pQuestTreeCtrl = GetQuestTreeSelf( dwOldHeadQuestID );
 			FLASSERT( pQuestTreeCtrl );
 			LPTREEELEM lpTreeElem = NULL;
-			if( dwNowHeadQuestID != QUEST_KIND_SCENARIO && 
-				dwNowHeadQuestID != QUEST_KIND_NORMAL && 
-				dwNowHeadQuestID != QUEST_KIND_REQUEST && 
+			if( dwNowHeadQuestID != QUEST_KIND_SCENARIO &&
+				dwNowHeadQuestID != QUEST_KIND_NORMAL &&
+				dwNowHeadQuestID != QUEST_KIND_REQUEST &&
 				dwNowHeadQuestID != QUEST_KIND_EVENT )
 				lpTreeElem = pQuestTreeCtrl->FindTreeElem( dwNowHeadQuestID );
 
@@ -723,7 +723,7 @@ void CWndQConditionTreeCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 	}
 }
 //-----------------------------------------------------------------------------
-CWndQuestDetail::CWndQuestDetail( DWORD dwQuestID ) : 
+CWndQuestDetail::CWndQuestDetail( DWORD dwQuestID ) :
 m_dwQuestID( dwQuestID )
 {
 }
@@ -845,7 +845,7 @@ void CWndQuestDetail::UpdateQuestDetailText( DWORD dwQuestID, LPQUEST lpQuest, B
 	{
 		DWORD dwColor( pFontColorWndQuestDetail->m_stQuestConditionComplete.GetFontColor() );
 		DWORD dwSelectColor( pFontColorWndQuestDetail->m_stQuestConditionComplete.GetFontColor() );
-		
+
 		pWndQuestConditionTree->InsertItem( NULL, GETTEXT( TID_QUEST_COMPLETED ), NULL, TRUE, FALSE, dwColor, dwSelectColor );
 	}
 	else
@@ -886,7 +886,7 @@ void CWndQuestDetail::UpdateQuestDetailText( DWORD dwQuestID, LPQUEST lpQuest, B
 			}
 			else if( pEndRewardItem->m_nType == 1 )
 			{
-				if( pEndRewardItem->m_nJobOrItem == -1 || g_pPlayer->GetItemNum( pEndRewardItem->m_nJobOrItem ) ) 
+				if( pEndRewardItem->m_nJobOrItem == -1 || g_pPlayer->GetItemNum( pEndRewardItem->m_nJobOrItem ) )
 				{
 					if( pEndRewardItem->m_nItemIdx )
 					{
@@ -1127,7 +1127,7 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 
 					strTemp.Format( GETTEXT( nTextId ) );
 
-					if( pQuestProp->m_nEndCondPartyLeader == 0 ) // Whether in a party 
+					if( pQuestProp->m_nEndCondPartyLeader == 0 ) // Whether in a party
 						bResult = TRUE;
 					else if( ( pQuestProp->m_nEndCondPartyLeader - 1 ) == bLeader ) // Party, member or not
 						bResult = TRUE;
@@ -1141,7 +1141,7 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 					else if( pQuestProp->m_nEndCondPartyLeader == 2 ) // Party, leader or not (0 == 0 )
 						nTextId = TID_QUEST_PARTY_LEADER_NUM;
 
-					if( pQuestProp->m_nEndCondPartyNumComp == 0 ) 
+					if( pQuestProp->m_nEndCondPartyNumComp == 0 )
 					{
 						strTemp.Format( GETTEXT( nTextId ), nSize,"=",pQuestProp->m_nEndCondPartyNum );
 						if( nSize == pQuestProp->m_nEndCondPartyNum )
@@ -1169,7 +1169,7 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 			}
 		}
 		// Guild check
-		if( pQuestProp->m_nEndCondGuild != 0 ) 
+		if( pQuestProp->m_nEndCondGuild != 0 )
 		{
 			BOOL bLeader = FALSE;
 			BOOL bGuild = FALSE;
@@ -1200,7 +1200,7 @@ void MakeQuestConditionItems( DWORD dwQuestID, CWndTreeCtrl* pWndTreeCtrl, BOOL 
 				int nTextId = 0;
 				BOOL bResult = FALSE;
 
-				if( pQuestProp->m_nEndCondGuildNum == 0 ) 
+				if( pQuestProp->m_nEndCondGuildNum == 0 )
 				{
 					if( pQuestProp->m_nEndCondGuildLeader == 0 ) // Whether in a party (0 == 0 )
 						nTextId = TID_QUEST_GUILD;
@@ -1451,7 +1451,7 @@ DWORD MakeTextColor( DWORD dwStartColor, DWORD dwEndColor, int nCurrentNumber, i
 		dwCompleteGreen = nStartColorGreen - dwCompleteGreenRate;
 	else
 		dwCompleteGreen = nStartColorGreen;
-	
+
 	DWORD dwCompleteBlue = 0;
 	if( nEndColorBlue - nStartColorBlue > 0 )
 		dwCompleteBlue = nStartColorBlue + dwCompleteBlueRate;
@@ -1459,7 +1459,7 @@ DWORD MakeTextColor( DWORD dwStartColor, DWORD dwEndColor, int nCurrentNumber, i
 		dwCompleteBlue = nStartColorBlue - dwCompleteBlueRate;
 	else
 		dwCompleteBlue = nStartColorBlue;
-	
+
 	return D3DCOLOR_ARGB( 255, dwCompleteRed, dwCompleteGreen, dwCompleteBlue );
 }
 //-----------------------------------------------------------------------------
@@ -1486,7 +1486,7 @@ DWORD SetQuestDestinationInformation( DWORD dwQuestID, DWORD dwGoalIndex )
 
 	static const FLOAT CHARACTER_HEIGHT = 0.0F;
 	int i = 0;
-	
+
 	int nEndCondItemNum = pQuestProp->m_nEndCondItemNum;
 	for( i = 0; i < nEndCondItemNum; ++i )
 	{

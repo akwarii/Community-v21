@@ -27,7 +27,7 @@ public:
 	virtual void OnEnter( UINT nChar );
 	BOOL IsDisable();
 
-	
+
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
 	virtual void OnKeyUp(UINT nChar, UINT nRepCnt, UINT nFlags);
@@ -57,14 +57,14 @@ public:
 
 	CWndMessageBoxUpper();
 	~CWndMessageBoxUpper();
-	
+
 	BOOL Create(LPCTSTR lpszMessage,UINT nType,const RECT& rect,UINT nID, CWndBase* pWndParent = NULL );
-	
+
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
 	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD dwWndId = 0 );
 	virtual BOOL Initialize( LPCTSTR lpszMessage, CWndBase* pWndParent, DWORD nType = MB_OK, BOOL bPostLogoutMsg = FALSE );
-	
+
 	// message
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 };
@@ -74,6 +74,6 @@ public:
 		public: class_name() { } ~class_name() { } \
 		virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); \
 		BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult); \
-	}; 
+	};
 
 #endif // !defined(AFX_WNDMESSAGEBOX_H__A93F3186_63D6_43C1_956F_EC8691E0C7D9__INCLUDED_)

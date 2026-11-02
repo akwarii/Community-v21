@@ -19,7 +19,7 @@ void CDbManager::ItemUpdateThread( void )
 {
 	if( prj.m_bItemUpdate == FALSE )
 		return;
-	
+
 	CQuery* pQuery	= new CQuery;
 #ifdef __DbStuff
 	if (!pQuery->Connect(CQuery::SqlDatabase::ITEM))
@@ -42,10 +42,10 @@ void CDbManager::ItemUpdateThread( void )
 		if( nItemYes < m_nItemUpdate )
 		{
 			nItemYes = m_nItemUpdate;
-			ChangeItemUpdate( pQuery );	
+			ChangeItemUpdate( pQuery );
 			ChangeSkillUpdate( pQuery );
 			ChangeMonsterUpdate( pQuery );
-			ChangeQuestUpdate( pQuery );	
+			ChangeQuestUpdate( pQuery );
 			FLTRACE_LOG( PROGRAM_NAME, _T( "Item Update Complete GOOD !!!" ) );
 		}
 		FLTRACE_LOG( PROGRAM_NAME, _T( "Worker ITEM_UPDATE" ) );
@@ -56,13 +56,13 @@ void CDbManager::ItemUpdateThread( void )
 void CDbManager::ChangeItemUpdate( CQuery* pQuery )
 {
 	char szSQL[4096] = {0,};
-	
+
 	FLSPrintf( szSQL, _countof( szSQL ), "ITEM_STR 'D1'" );
-	
+
 	if( FALSE == pQuery->Exec( szSQL ) )
 	{
 		FLERROR_LOG( PROGRAM_NAME, szSQL );
-		return;		
+		return;
 	}
 
 	for( SpecItemIdItr it = g_xSpecManager->m_SpecItemIdMap.begin(); it != g_xSpecManager->m_SpecItemIdMap.end(); ++it )
@@ -102,7 +102,7 @@ void CDbManager::ChangeItemUpdate( CQuery* pQuery )
 				pItemProp->dwParts, pItemProp->dwItemLV, 0,		// 4
 				pItemProp->dwItemRare, pItemProp->nLog, 0, 0, pItemProp->dwAbilityMin, // 5
 				pItemProp->dwAbilityMax, pItemProp->nAddSkillMin, pItemProp->nAddSkillMax, pItemProp->dwWeaponType, pItemProp->tmContinuousPain, // 6
-				//pItemProp->dwShellQuantity, pItemProp->dwRecoil, pItemProp->dwCaliber, pItemProp->dwBarrageRate, pItemProp->dwLoadingTime, 
+				//pItemProp->dwShellQuantity, pItemProp->dwRecoil, pItemProp->dwCaliber, pItemProp->dwBarrageRate, pItemProp->dwLoadingTime,
 				pItemProp->dwRecoil, pItemProp->dwRecoil, 0, 0, pItemProp->dwLoadingTime, // 7
 				pItemProp->nAdjHitRate, 0, pItemProp->fAttackSpeed, pItemProp->dwDmgShift, pItemProp->dwAttackRange, // 8
 				0, pItemProp->nProbability, pItemProp->dwDestParam[0], pItemProp->dwDestParam[1], pItemProp->nAdjParamVal[0], // 9
@@ -114,10 +114,10 @@ void CDbManager::ChangeItemUpdate( CQuery* pQuery )
 				0, pItemProp->nItemResistFire, pItemProp->nItemResistWind, pItemProp->nItemResistWater, pItemProp->nItemResistEarth, // 15
 				0, 0, pItemProp->nEvildoing, 0, 0, // 16
 				pItemProp->dwExpertLV, pItemProp->dwExpertMax, pItemProp->dwSubDefine, pItemProp->dwExp, 0, // 17
-				0, 
-				pItemProp->fFlightSpeed, 
-				pItemProp->dwFlightLimit, 0, pItemProp->nMinLimitLevel, 0, 0, 
-				pItemProp->nReflect, 
+				0,
+				pItemProp->fFlightSpeed,
+				pItemProp->dwFlightLimit, 0, pItemProp->nMinLimitLevel, 0, 0,
+				pItemProp->nReflect,
 				""
 				);
 			if( FALSE == pQuery->Exec( szSQL ) )
@@ -133,15 +133,15 @@ void CDbManager::ChangeItemUpdate( CQuery* pQuery )
 void CDbManager::ChangeSkillUpdate( CQuery* pQuery )
 {
 	char szSQL[1024] = {0,};
-	
+
 	FLSPrintf( szSQL, _countof( szSQL ), "ITEM_STR 'D2'" );
-	
+
 	if( FALSE == pQuery->Exec( szSQL ) )
 	{
 		FLERROR_LOG( PROGRAM_NAME, szSQL );
-		return;		
+		return;
 	}
-	
+
 	for( int i = 0; i < prj.m_aPropSkill.GetSize(); i++ )
 	{
 		SkillProp* pSkillProp =  prj.GetSkillProp( i );
@@ -167,13 +167,13 @@ void CDbManager::ChangeSkillUpdate( CQuery* pQuery )
 void CDbManager::ChangeMonsterUpdate( CQuery* pQuery )
 {
 	char szSQL[1024]	= {0,};
-	
+
 	FLSPrintf( szSQL, _countof( szSQL ), "ITEM_STR 'D3'" );
-	
+
 	if( FALSE == pQuery->Exec( szSQL ) )
 	{
 		FLERROR_LOG( PROGRAM_NAME, szSQL );
-		return;		
+		return;
 	}
 
 	for( int i = 0; i < prj.m_nMoverPropSize; i++ )
@@ -190,7 +190,7 @@ void CDbManager::ChangeMonsterUpdate( CQuery* pQuery )
 				pMoverProp->dwID, szMoverName, pMoverProp->dwLevel );
 			//	mulcom	END100406	ITEM_STR I3 MoverName quotation mark removed
 
-			
+
 			if( FALSE == pQuery->Exec( szSQL ) )
 			{
 				FLERROR_LOG( PROGRAM_NAME, szSQL );
@@ -198,7 +198,7 @@ void CDbManager::ChangeMonsterUpdate( CQuery* pQuery )
 			}
 		}
 	}
-	
+
 	FLTRACE_LOG( PROGRAM_NAME, _T( "ChangeMonsterUpdate Complete" ) );
 }
 
@@ -206,13 +206,13 @@ void CDbManager::ChangeMonsterUpdate( CQuery* pQuery )
 void CDbManager::ChangeQuestUpdate( CQuery* pQuery )
 {
 	char szSQL[1024] = {0,};
-	
+
 	FLSPrintf( szSQL, _countof( szSQL ), "ITEM_STR 'D4'" );
-	
+
 	if( FALSE == pQuery->Exec( szSQL ) )
 	{
 		FLERROR_LOG( PROGRAM_NAME, szSQL );
-		return ;		
+		return ;
 	}
 
 	for( INT2STRING::iterator i = m_int2StrItemUpdate.begin(); i != m_int2StrItemUpdate.end(); ++i )
@@ -221,7 +221,7 @@ void CDbManager::ChangeQuestUpdate( CQuery* pQuery )
 		strQuest.Replace( "'", " " );
 		FLSPrintf( szSQL, _countof( szSQL ), "ITEM_STR 'I4', %d,'%s'",
 			(*i).first, strQuest.GetString() );
-		
+
 		if( FALSE == pQuery->Exec( szSQL ) )
 		{
 			FLERROR_LOG( PROGRAM_NAME, szSQL );
@@ -242,4 +242,3 @@ void CDbManager::ChangeSexUpdate( CQuery* /*pQuery*/ )
 //	SEX_MALE, SEX_FEMALE, SEX_SEXLESS
 	FLTRACE_LOG( PROGRAM_NAME, _T( "ChangeSexUpdate Complete" ) );
 }
-

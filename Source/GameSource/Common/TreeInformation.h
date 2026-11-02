@@ -27,7 +27,7 @@ class CTreeInformationManager // Manager class that organizes tree info into a l
 public:
 	CTreeInformationManager( void );
 	~CTreeInformationManager( void );
-	
+
 public:
 	enum QuestListGroup { ALL_QUEST_LIST, CURRENT_QUEST_LIST, COMPLETE_QUEST_LIST };
 

@@ -18,8 +18,8 @@
 
 #define		__S1108_BACK_END_SYSTEM		// Back-end system Trans, World, Neuz
 #define		__RES0807					// Respawn improvement
-#define		__CPU_UTILDOWN_060502		// CPU usage reduction work 
-#define		__SLIDE_060502				// Fix for sinking into the ground 
+#define		__CPU_UTILDOWN_060502		// CPU usage reduction work
+#define		__SLIDE_060502				// Fix for sinking into the ground
 
 
 #define		__VENDOR_1106				// Characters allowed in private shops
@@ -62,7 +62,7 @@
 #define	DAILY_QUEST			// Daily quest related
 #define	INVENTORY_GENERAL54		// Inventory 42->54
 #define	INVENTORY_ITEM_ALIGN		// Inventory item sorting
-#define CARD_UPGRADE_SYSTEM			// Card upgrade system 
+#define CARD_UPGRADE_SYSTEM			// Card upgrade system
 #define KEYBOARD_SET
 //#define PAT_LOOTOPTION			// Add pet option
 //#define	NEW_GUILD_WINLOG		// New guild war winner
@@ -96,19 +96,19 @@
 	#define		__SKILL0517
 
 	#define		__Y_HAIR_BUG_FIX
-	
+
 
 	#define		__PERF_0226
 
 #elif defined(__MAINSERVER)	// External live server
- 
+
 	// Common definitions for overseas and domestic
 	#define		__ON_ERROR
 	#define		__IDC
 
-#endif	// end - defines per server type 
+#endif	// end - defines per server type
 
-// Temporary - do not put anything here 
-#define		__REMOVE_SCIRPT_060712		 
+// Temporary - do not put anything here
+#define		__REMOVE_SCIRPT_060712
 
 #endif

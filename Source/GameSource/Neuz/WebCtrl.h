@@ -9,7 +9,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
- 
+
 
 #include <shlobj.h>
 #include <EXDISPID.H>
@@ -41,7 +41,7 @@
 #define WM_CHECKWEBFINISH  0xaa
 
 class CWebContainer;
-class CWebCtrl  
+class CWebCtrl
 {
 public:
 
@@ -49,7 +49,7 @@ public:
 
 private:
 
-	
+
 	friend LRESULT CALLBACK WebCtrlProc( HWND, UINT, WPARAM, LPARAM );
 
 	LRESULT WebCtrlProc( UINT, WPARAM, LPARAM );
@@ -60,7 +60,7 @@ private:
 	int  m_cxScroll;
 	int  m_cyScroll;
 
-	CWebContainer *m_pContainer ; 
+	CWebContainer *m_pContainer ;
 	VARIANT  m_Va;
 
 public:
@@ -69,16 +69,16 @@ public:
 	int m_cxHeight;
 
 public:
-	void Navigate( char* szURL, char* szPostData = NULL , char* szHeaders = NULL) ; 
+	void Navigate( char* szURL, char* szPostData = NULL , char* szHeaders = NULL) ;
 	void ShowScroll( BOOL bShow );
 };
 
 bool WINAPI InitWebCtrl();
 bool WINAPI UninitWebCtrl();
 
-static char g_address[WEB_STR_LEN] ; 
-static char g_postdata[WEB_STR_LEN] ; 
-static char g_header[WEB_STR_LEN] ; 
+static char g_address[WEB_STR_LEN] ;
+static char g_postdata[WEB_STR_LEN] ;
+static char g_header[WEB_STR_LEN] ;
 
 
 

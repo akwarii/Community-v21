@@ -148,10 +148,10 @@ void CDPSrvr::OnError( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/
 					FLERROR_LOG( PROGRAM_NAME, _T( "FE_INVALIDATTACKER Victim:%s(%f,%f,%f) Damn, pAttacker is Invalid on the server too. 0x%08x" ),
 					pUser->GetName(), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z,
 					nData );
-				
+
 #endif // not debug
 				//		case NEXT:
-				
+
 			}
 			break;
 		}
@@ -165,7 +165,7 @@ void CDPSrvr::OnShipActMsg( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 	OBJID idShip;
 	int nParam1, nParam2;
 	ar >> dwMsg >> nParam1 >> nParam2 >> idShip;
-	
+
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
 	{
@@ -175,7 +175,7 @@ void CDPSrvr::OnShipActMsg( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lp
 			FLERROR_LOG( PROGRAM_NAME, _T( "ID sent from client (%d) differs from ID on server (%d)" ), idShip, pUser->GetIAObjLink()->GetId() );
 			return;
 		}
-		
+
 		CShip *pShip = prj.GetShip( idShip );
 		if( IsValidObj( pShip ) )
 		{
@@ -190,7 +190,7 @@ void CDPSrvr::OnLocalPosFromIA( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 	D3DXVECTOR3 vLocal;
 	OBJID		idIA;
 	ar >> vLocal >> idIA;
-	
+
 	FLWSUser* pUser	= g_xWSUserManager->GetUser( dpidCache, dpidUser );
 	if( IsValidObj( pUser ) )
 	{
@@ -199,7 +199,7 @@ void CDPSrvr::OnLocalPosFromIA( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 		CShip *pIA = prj.GetShip( idIA );
 		if( IsInvalidObj( pIA ) )	return;
 
-		
+
 		D3DXVECTOR3 vPos = pIA->GetPos() + vLocal;		// Create new coordinates by combining the IA object on the server with the local coordinates received from the client
 		pUser->SetPos( vPos );
 		pUser->SetIAObjLink( pIA );

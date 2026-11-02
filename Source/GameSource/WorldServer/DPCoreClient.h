@@ -76,9 +76,9 @@ public:
 	void	SendGetCorePlayer( u_long idOperator );
 	void	SendSystem( const CHAR* lpString );
 	void	SendToServer( LPBYTE lpBuffer, u_long uBufSize, DPID dpidCache, DPID dpidUser );
-	
+
 	void	SendCaption( const CHAR* lpString, DWORD dwWorldId = 0, BOOL bSmall = FALSE, DWORD dwPartyId = 0 );
-		
+
 	void	SendEventRealItem( u_long uIdPlayer, int nRealItemIndex, int nRealItemCount );
 
 	void	SendPartyLevel( FLWSUser* pUser, DWORD dwLevel, DWORD dwPoint, DWORD dwExp );
@@ -94,7 +94,7 @@ public:
 
 	void	SendGuildCombatState( int nState );
 	void	SendGCRemoveParty( u_long uidPartyid, u_long uidPlayer );
-// 	void	SendGCAddParty( u_long idLeader, LONG nLeaderLevel, LONG nLeaderJob, DWORD dwLSex, 
+// 	void	SendGCAddParty( u_long idLeader, LONG nLeaderLevel, LONG nLeaderJob, DWORD dwLSex,
 // 							u_long idMember, LONG nMemberLevel, LONG nMemberJob, DWORD dwMSex );
 	void	OnCWWantedList( CAr & ar, DPID, DPID, OBJID );
 	void	OnCWWantedReward( CAr & ar, DPID, DPID, OBJID );
@@ -149,7 +149,7 @@ private:
 
 	void	OnSetPartyEffectModeNoti( CAr & ar, DPID, DPID, OBJID );
 	void	OnRefreshPartyEffectModeNoti( CAr & ar, DPID, DPID, OBJID );
-	
+
 	void	OnStartFlyffPieceBurningMode( CAr & ar, DPID, DPID, OBJID );
 	void	OnEndFlyffPieceBurningMode( CAr & ar, DPID, DPID, OBJID );
 

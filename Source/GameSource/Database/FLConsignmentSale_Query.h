@@ -18,7 +18,7 @@ enum E_QUERY_KEY
 class FLQuery_Regist : public FLQueryCommand_HasOverlappedPlus
 {
 public:
-	FLQuery_Regist( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize ) 
+	FLQuery_Regist( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 		: FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) {}
 
 	virtual bool 			Execute( CQuery & query );
@@ -28,7 +28,7 @@ public:
 class FLQuery_CancelRegisted : public FLQueryCommand_HasOverlappedPlus
 {
 public:
-	FLQuery_CancelRegisted( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize ) 
+	FLQuery_CancelRegisted( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 		: FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) {}
 
 	virtual bool 			Execute( CQuery & query );
@@ -37,7 +37,7 @@ public:
 class FLQuery_BuyItem : public FLQueryCommand_HasOverlappedPlus
 {
 public:
-	FLQuery_BuyItem( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize ) 
+	FLQuery_BuyItem( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 		: FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) {}
 
 	virtual bool 			Execute( CQuery & query );
@@ -46,7 +46,7 @@ public:
 class FLQuery_CollectSaleGold : public FLQueryCommand_HasOverlappedPlus
 {
 public:
-	FLQuery_CollectSaleGold( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize ) 
+	FLQuery_CollectSaleGold( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 		: FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) {}
 
 	virtual bool 			Execute( CQuery & query );
@@ -56,7 +56,7 @@ public:
 class FLQuery_SaleGoldInfoList : public FLQueryCommand_HasOverlappedPlus
 {
 public:
-	FLQuery_SaleGoldInfoList( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize ) 
+	FLQuery_SaleGoldInfoList( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 		: FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) {}
 
 	virtual bool 			Execute( CQuery & query );
@@ -75,7 +75,7 @@ public:
 class FLQuery_Search : public FLQueryCommand_HasOverlappedPlus
 {
 public:
-	FLQuery_Search( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize ) 
+	FLQuery_Search( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 		: FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) {}
 
 	virtual bool 			Execute( CQuery & query );

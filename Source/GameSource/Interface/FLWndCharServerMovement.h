@@ -17,7 +17,7 @@ public:
 
 private:
 	OBJID			m_dwObjId;
-	DWORD			m_dwItemId;	
+	DWORD			m_dwItemId;
 };
 
 

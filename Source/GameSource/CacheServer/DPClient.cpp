@@ -90,10 +90,10 @@ void CDPClient::OnQueryDestroyPlayer( CAr & ar, DPID dpid, LPVOID /*lpBuffer*/, 
 	CPlayer* pPlayer	= CPlayerMng::Instance()->GetPlayerBySerial( dwSerial );
 	if( pPlayer )
 	{
-		// Found successfully, so disconnect. 
+		// Found successfully, so disconnect.
 		g_DPCacheSrvr.DestroyPlayer( pPlayer->GetNetworkId() );	// The socket connection is closed, and PACKETTYPE_LEAVE goes to the world server.
 		g_DPCoreClient.SendDestroyPlayer( pPlayer );// Also notify loginsvr of the disconnect via coresvr
-		return;	
+		return;
 	}
 
 	FLERROR_LOG( PROGRAM_NAME, _T( "idPlayer:%d GetPlayer return NULL." ), idPlayer );
@@ -116,7 +116,7 @@ CDPClientArray::CDPClientArray()
 
 CDPClientArray::~CDPClientArray()
 {
-	Free();	
+	Free();
 }
 
 void CDPClientArray::Free( void )

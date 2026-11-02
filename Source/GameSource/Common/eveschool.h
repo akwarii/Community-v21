@@ -19,7 +19,7 @@ typedef	struct	_SCHOOL_ENTRY
 	int		nLevel;
 	int		nDead;
 	_SCHOOL_ENTRY()
-		{	
+		{
 			id	= 0;
 			lpName[0]	= '\0';
 			nSurvivor	= 0;
@@ -60,16 +60,16 @@ public:
 typedef struct __AUTO_OPEN
 {
 	BOOL bUseing;
-	BYTE nHour;	
-	BYTE nMinute;		
+	BYTE nHour;
+	BYTE nMinute;
 } __AUTO_OPEN;
 
 class CGuildCombat
 {
-#ifdef __WORLDSERVER 	
+#ifdef __WORLDSERVER
 	__AUTO_OPEN		__AutoOpen[7];
 #endif // __WORLDSERVER
-	
+
 public:
 	enum { OPEN_STATE, CLOSE_STATE, WAR_STATE, COMPLET_CLOSE_STATE, GM_COLSE_STATE };
 	enum { NOTENTER_STATE = 100, NOTENTER_COUNT_STATE, ENTER_STATE, MAINTENANCE_STATE, WAR_WAR_STATE, WAR_CLOSE_STATE, WAR_CLOSE_WAIT_STATE, WAR_TELEPORT_STATE };
@@ -204,7 +204,7 @@ public:
 	u_long	m_uBestPlayer;
 	std::vector<__GCGETPOINT> m_vecGCGetPoint;
 	std::vector<__GCPLAYERPOINT> m_vecGCPlayerPoint;
-#ifdef __WORLDSERVER 
+#ifdef __WORLDSERVER
 
 	std::vector<__GuildCombatMember*> m_vecGuildCombatMem;	//sun: 10, __S_BUG_GC
 
@@ -236,7 +236,7 @@ public:
 //sun: 8, // __GUILDCOMBAT_85
 	std::vector< CString > m_vecstrGuildMsg;
 	std::vector<__GCSENDITEM>	vecGCSendItem;
-	
+
 	std::vector<__REQUESTGUILD>	vecRequestRanking;	// Participation rank
 	std::vector<__GCRESULTVALUEGUILD>			m_GCResultValueGuild;		// Guild war result value
 	std::vector<__GCRESULTVALUEPLAYER>			m_GCResultValuePlayer;		// Guild war result value
@@ -281,7 +281,7 @@ public:
 	__int64	GetPrizePenya( int nFlag );
 	BOOL	IsRequestWarGuild( u_long uidGuild, BOOL bAll );
 	BOOL	IsSelectPlayer( FLWSUser* pUser );
-	
+
 	void	JoinWar( FLWSUser* pUser, int nMap = 99, BOOL bWar = TRUE );
 	void	OutWar( FLWSUser* pUser, FLWSUser* pLeader, BOOL bLogOut = FALSE );
 	void	JoinObserver( FLWSUser* pUser );

@@ -70,7 +70,7 @@ void CParty::InitParty()
 	m_nExp = m_nPoint = 0;
 	m_nTroupsShareExp = m_nTroupeShareItem = 0;
 	m_dwKind = PARTY_KIND_BASE;							// Normal Party
-	m_nReferens = 0;	
+	m_nReferens = 0;
 	for( int i = 0 ; i < MAX_PTMEMBER_SIZE ; i++ )
 	{
 		m_aMember[i].m_uPlayerId	= NULL_PLAYER_ID;
@@ -81,7 +81,7 @@ void CParty::InitParty()
 
 #ifndef __CORESERVER
 CMover* CParty::GetLeader( void )  const
-{ 
+{
 #ifdef __WORLDSERVER
 	CMover *pLeader = (CMover *)g_xWSUserManager->GetUserByPlayerID( m_aMember[0].m_uPlayerId );	// Leader pointer
 	return pLeader;
@@ -124,7 +124,7 @@ BOOL CParty::DeleteMember( u_long uPlayerId )
 		}
 		m_nSizeofMember--;
 #ifdef __WORLDSERVER
-		FLWSUser * pUser		= g_xWSUserManager->GetUserByPlayerID( uPlayerId );	
+		FLWSUser * pUser		= g_xWSUserManager->GetUserByPlayerID( uPlayerId );
 		if( IsValidObj( pUser ) == TRUE && CInstanceDungeonHelper::GetInstance()->GetDungeonKind( pUser ) == IDKIND_COLOSSEUM )
 		{
 			CInstanceDungeonHelper::GetInstance()->GoOut( pUser );
@@ -222,14 +222,14 @@ bool	CParty::SwapPartyMember( int first, int Second )
 //sun: 12, Party paid items
 DWORD CParty::GetPartyModeTime( int nMode )
 {
-	return m_dwModeTime[nMode];	
+	return m_dwModeTime[nMode];
 }
 void CParty::SetPartyMode( int nMode, DWORD dwSkillTime ,int nCachMode )
 {
 	if( nCachMode == 1)
-        m_dwModeTime[nMode] += dwSkillTime;	
+		m_dwModeTime[nMode] += dwSkillTime;
 	else
-		m_dwModeTime[nMode] = dwSkillTime;	
+		m_dwModeTime[nMode] = dwSkillTime;
 }
 
 #ifdef __WORLDSERVER
@@ -295,7 +295,7 @@ void CParty::DoUsePartySkill( u_long uPartyId, u_long uLeaderid, int nSkill )
 				//////////////////////////////////////////////////////////////////////////
 				// If a Parskill-full item was used????? Right? -> It is not Parskill-full but the Party Skill Amplification Scroll
 				int nHasCashSkill = 0;
-				if( pLeader->HasBuff( BUFF_ITEM, ITEM_INDEX( 26539, II_SYS_SYS_SCR_PARTYSKILLUP01 ) ) 
+				if( pLeader->HasBuff( BUFF_ITEM, ITEM_INDEX( 26539, II_SYS_SYS_SCR_PARTYSKILLUP01 ) )
 					|| pLeader->HasBuff( BUFF_ITEM, ITEM_INDEX( 26540, II_SYS_SYS_SCR_PARTYSKILLUP02 ) )
 					|| pLeader->HasBuff( BUFF_ITEM, ITEM_INDEX( 20297, II_SYS_SYS_SCR_PARTYSKILLUP01_01 ) ) )
 				{
@@ -515,7 +515,7 @@ void CParty::DoUsePartySkill( u_long uPartyId, u_long uLeaderid, int nSkill )
 
 }
 #else
-void CParty::DoUsePartySkill( u_long /*uPartyId*/, u_long /*uLeaderid*/, int /*nSkill*/ )	
+void CParty::DoUsePartySkill( u_long /*uPartyId*/, u_long /*uLeaderid*/, int /*nSkill*/ )
 {
 
 }
@@ -529,9 +529,9 @@ void CParty::DoDuelPartyStart( CParty *pDst )
 {
 	int		i, j;
 	OBJID	pDstMember[ MAX_PTMEMBER_SIZE ] = { NULL_ID };
-	
+
 	m_idDuelParty = pDst->m_uPartyId;		// Opponent of this party
-	
+
 	CMover *pMember, *pMember2;
 
 	LPCSTR pszLeader;
@@ -544,7 +544,7 @@ void CParty::DoDuelPartyStart( CParty *pDst )
 //sun: 11, Character info integration
 		pszLeader	= CPlayerDataCenter::GetInstance()->GetPlayerString( pDst->GetPlayerId( 0 ) );
 	}
-	
+
 	if( !pszLeader )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Party PVP 1" ) );
@@ -570,7 +570,7 @@ void CParty::DoDuelPartyStart( CParty *pDst )
 			((FLWSUser *)pMember)->AddDuelPartyStart( pszLeader , pDst->m_nSizeofMember, pDstMember, pDst->m_uPartyId );		// Send all IDs of the opposing members.
 		}
 	}
-}	
+}
 
 //
 // Notify party members of win/loss according to bWin and end the duel.
@@ -579,7 +579,7 @@ void CParty::DoDuelResult( CParty *pDuelOther, BOOL bWin, int nAddFame, float fS
 {
 	FLWSUser *pMember;
 	int		i;
-	
+
 	for( i = 0; i < m_nSizeofMember; i ++ )
 	{
 		pMember = g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
@@ -595,7 +595,7 @@ void CParty::DoDuelResult( CParty *pDuelOther, BOOL bWin, int nAddFame, float fS
 #ifdef __WORLDSERVER
 				g_dpDBClient.SendLogPkPvp( pMember, NULL, nAddFame, 'E' );
 #endif // __WORLDSERVER
-			} 
+			}
 			else
 			{
 				int nDecVal;
@@ -609,7 +609,7 @@ void CParty::DoDuelResult( CParty *pDuelOther, BOOL bWin, int nAddFame, float fS
 				g_dpDBClient.SendLogPkPvp( NULL, pMember, nAddFame, 'E' );
 #endif // __WORLDSERVER
 			}
-			
+
 			// Broadcast the changed fame value around pMember.
 			g_xWSUserManager->AddSetFame( pMember, pMember->m_nFame );
 		}
@@ -623,7 +623,7 @@ void CParty::DoUsePartyReCall( u_long /*uPartyId*/, u_long uLeaderid, int /*nSki
 	FLWSUser* pLeaderUser    = g_xWSUserManager->GetUserByPlayerID( uLeaderid );
 	if( !IsValidObj( (CObj*)pLeaderUser ) )
 		return;
-	
+
 	FLWSUser* pMember	= NULL;
 	for( int i = 0; i < m_nSizeofMember; ++i )		// No need to send to the leader (0).
 	{
@@ -643,16 +643,16 @@ void CParty::DoUsePartyReCall( u_long /*uPartyId*/, u_long uLeaderid, int /*nSki
 
 //
 // Release party duel
-// 
-void CParty::DoDuelPartyCancel( CParty* 
+//
+void CParty::DoDuelPartyCancel( CParty*
 #ifdef __WORLDSERVER
-							   pDuelParty 
-#endif 
+							   pDuelParty
+#endif
 							   )
 {
 #ifndef __CORESERVER
 	int		i;
-	
+
 	CMover *pMember;
 	for( i = 0; i < m_nSizeofMember; i ++ )		// Set duel release for all party members and notify the clients too.
 	{
@@ -678,7 +678,7 @@ void CParty::DoDuelPartyCancel( CParty*
 	}
 	m_idDuelParty = 0;		// Disband party
 #endif	// __CORESERVER
-}	
+}
 
 #ifdef __WORLDSERVER
 void CParty::ReplaceLodestar( const CRect &rect )
@@ -722,13 +722,13 @@ void CParty::Replace( DWORD dwWorldId, D3DXVECTOR3 & vPos, BOOL /*bMasterAround*
 			/*
 			if( GetQuest( QUEST_BOSS_LV1 ) != NULL )
 				pMember->UnequipRide();
-			
+
 			if( GetQuest( QUEST_BOSS_LV2 ) != NULL )
 				pMember->UnequipRide();
-			
+
 			if( GetQuest( QUEST_BOSS_LV3 ) != NULL )
 				pMember->UnequipRide();
-			*/			
+			*/
 			pMember->REPLACE( g_uIdofMulti, dwWorldId, vPos, REPLACE_NORMAL, nTempLayer );
 			pMember->m_buffs.RemoveBuffs( RBF_COMMON, 0 );
 		}
@@ -741,7 +741,7 @@ void CParty::Replace( DWORD dwWorldId, LPCTSTR sKey )
 	for( int i = 0; i < m_nSizeofMember; i ++ )		// Set duel release for all party members and notify the clients too.
 	{
 		pMember	= g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
-		
+
 		if( IsValidObj( pMember ) )
 		{
 			PRegionElem pRgnElem = g_WorldMng.GetRevivalPos( dwWorldId, sKey );
@@ -757,7 +757,7 @@ BOOL CParty::ReplaceChkLv( int Lv )
 	for( int i = 0; i < m_nSizeofMember; i ++ )		// Set duel release for all party members and notify the clients too.
 	{
 		pMember	= g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
-		
+
 		if( IsValidObj( pMember ) )
 		{
 			if( pMember->GetLevel() > Lv )
@@ -775,7 +775,7 @@ BOOL CParty::ReplaceChkLowLv( int Lv )
 	for( int i = 0; i < m_nSizeofMember; i ++ )		// Set duel release for all party members and notify the clients too.
 	{
 		pMember	= g_xWSUserManager->GetUserByPlayerID( m_aMember[i].m_uPlayerId );
-		
+
 		if( IsValidObj( pMember ) )
 		{
 			if( pMember->GetLevel() < Lv )
@@ -790,7 +790,7 @@ BOOL CParty::ReplaceChkLowLv( int Lv )
 
 BOOL CParty::IsGuildParty()
 {
-	CMover * pLeader		= static_cast< FLWSUser * >( GetLeader() );		
+	CMover * pLeader		= static_cast< FLWSUser * >( GetLeader() );
 	if( IsValidObj( pLeader ) == FALSE )
 		return FALSE;
 
@@ -1027,7 +1027,7 @@ void CPartyMng::Clear( void )
 		SAFE_DELETE( i->second );
 
 	m_2PartyPtr.clear();
-	
+
 #ifdef __CORESERVER
 	CloseWorkers();
 #endif // __CORESERVER
@@ -1042,10 +1042,10 @@ void CPartyMng::Clear( void )
 // A party is created with 2 members (a party cannot be created alone)
 // u_long	CPartyMng::NewParty( u_long uLeaderId, LONG /*nLeaderLevel*/, LONG /*nLeaderJob*/, BYTE /*nLeaderSex*/, LPSTR /*szLeaderName*/, u_long uMemberId, LONG /*nMemberLevel*/, LONG /*nMemberJob*/, BYTE /*nMemberSex*/, LPSTR /*szMembername*/, u_long uPartyId )
 // //	locked
-// 
-// 	
+//
+//
 // \tif( NULL == GetParty( m_id ) ) // If NULL there is no party, so one must be created
-// 		
+//
 // //		pParty->Lock();
 // //sun: 11, Character info integration
 // //			m_2Party.SetAt( m_id, pParty );
@@ -1056,7 +1056,7 @@ void CPartyMng::Clear( void )
 u_long	CPartyMng::NewParty( const u_long uLeaderId, const u_long uMemberId, const u_long uPartyId )
 {
 	CParty* pParty	= new CParty;
-	
+
 	if( TRUE == pParty->NewMember( uLeaderId ) && TRUE == pParty->NewMember( uMemberId ) )
 	{
 		m_id	= ( uPartyId == 0 ) ? m_id + 1 : uPartyId;
@@ -1110,7 +1110,7 @@ BOOL CPartyMng::DeleteParty( u_long uPartyId )
 			if( pDstParty )
 			{
 				pDstParty->DoDuelPartyCancel( pParty );
-			} 
+			}
 			else
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "Cannot find opposing party %d" ), pParty->m_idDuelParty );
@@ -1164,7 +1164,7 @@ void CPartyMng::Serialize( CAr & ar )
 	{
 		int nCount;
 		ar >> m_id;
-		ar >> nCount;		
+		ar >> nCount;
 		for( int i = 0 ; i < nCount ; i++ )
 		{
 			CParty* pParty	= new CParty;
@@ -1285,9 +1285,9 @@ void CPartyMng::Worker( void )
 							if( pParty->DeleteMember( idMember ) )
 							{
 								pParty->m_nReferens--;
-								
+
 								g_dpCoreSrvr.SendRemoveParty( pParty->m_uPartyId, pParty->m_aMember[0].m_uPlayerId, idMember );
-								
+
 								if( pParty->GetSizeofMember() < MIN_PTMEMBER_SIZE )
 								{
 									pMember		= g_PlayerMng.GetPlayer( pParty->GetPlayerId( 0 ) );
@@ -1338,7 +1338,7 @@ void CPartyMng::AddConnection( CPlayer* pPlayer )
 {
 	CParty* pParty;
 	CMclAutoLock	Lock( m_AddRemoveLock );
-	
+
 	pParty	= GetParty( pPlayer->m_uPartyId );
 	if( pParty )
 	{
@@ -1367,7 +1367,7 @@ void CPartyMng::RemoveConnection( CPlayer* pPlayer )
 
 	CParty* pParty;
 	CMclAutoLock	Lock( m_AddRemoveLock );
-	
+
 	pParty	= GetParty( pPlayer->m_uPartyId );
 	if( pParty )
 	{
@@ -1435,7 +1435,7 @@ void CPartyMng::PartyMapInfo( )
 	m_dwPartyMapInfoLastTick = ::GetTickCount();
 
 
-	//3. 
+	//3.
 	for( C2PartyPtr::iterator i	= m_2PartyPtr.begin(); i != m_2PartyPtr.end(); ++i )
 	{
 		D3DXVECTOR3 vPosBuf;
@@ -1457,10 +1457,10 @@ void CPartyMng::PartyMapInfo( )
 			if( MOVE_DIST_MIN > fDist )
 				continue;
 
-			
+
 			pParty->SetPos( j, pMover->GetPos() );
 
-			
+
 			for( int k = 0 ; k < pParty->GetSizeofMember() ; ++k )
 			{
 				if( k == j )
@@ -1482,7 +1482,7 @@ void CPartyMng::PartyMapInfo( )
 				const FLMapGrid & kMapGrid	= pMover->GetWorld()->m_linkMap.GetLinkMap( pMover->GetLayer() )->m_kMapGrid;
 				const int uViewRange		= kMapGrid.GetTileSize() * kMapGrid.GetViewRangeCount();
 				if( pMover->GetWorld() == pSendMover->GetWorld() && fDist > uViewRange )
-					((FLWSUser*)pSendMover)->AddPartyMapInfo( j, pMover->GetPos() );		
+					((FLWSUser*)pSendMover)->AddPartyMapInfo( j, pMover->GetPos() );
 			}
 		}
 	}
@@ -1493,15 +1493,15 @@ void CPartyMng::PartyMapInfo( )
 //
 //// 	if( ++m_nSecCount < PARTY_MAP_SEC )
 //// 		return;
-//// 
+////
 //// 	m_nSecCount = 0;
 //
 //
 //
 //
 //	D3DXVECTOR3 vPosBuf;
-//			
-//				
+//
+//
 //				CMover* pSendMover;
 //
 
@@ -1538,7 +1538,7 @@ bool	CPartyMng::SetPartyEffectMode( const u_long uPlayerID, const u_long uPartyI
 		{
 			return bRet;
 		}
-		
+
 		for( int nMode = PARTY_LINKATTACK_MODE; nMode < MAX_PARTYMODE; ++nMode )
 		{
 			const DWORD dwSkillTime = GetDefaultSkillTime( pLeader->m_idPlayer, nMode );
@@ -1550,7 +1550,7 @@ bool	CPartyMng::SetPartyEffectMode( const u_long uPlayerID, const u_long uPartyI
 		}
 	}
 #endif // __WORLDSERVER
-	
+
 	return bRet;
 }
 
@@ -1974,7 +1974,7 @@ DWORD	CPartyMng::GetPartySkillID_BySkillMode( const DWORD dwMode ) const
 DWORD	CPartyMng::GetDefaultSkillTime( const u_long uLeaderID, const DWORD dwMode ) const
 {
 	DWORD dwSkillTime	= 0;
-	
+
 	const DWORD dwSkillID	= GetPartySkillID_BySkillMode( dwMode );
 
 	const SkillProp* pSkillProp =  prj.GetPartySkill( dwSkillID );

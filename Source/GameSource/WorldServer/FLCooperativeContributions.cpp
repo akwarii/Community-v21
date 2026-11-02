@@ -33,10 +33,10 @@ void FLCooperativeContributions::Send_ContributionInfo( FLWSUser & User )
 
 		FLSPrintf( szMessage, _countof( szMessage ), "[ ID(%u), IsComplete(%s), start(%s), end(%s) ]"
 			, contribution.m_dwID
-			, ( contribution.IsExpired() == TRUE ) ? 
-				"UNKNOWN" : 
-				( contribution.IsComplete() ) ? 
-					"COMPLETE" : 
+			, ( contribution.IsExpired() == TRUE ) ?
+				"UNKNOWN" :
+				( contribution.IsComplete() ) ?
+					"COMPLETE" :
 					"NOT COMPLETE"
 			, FLTmToString( contribution.m_tmStartDate, FLTm::E_FORMAT::YYYYMMDD_HHMMSS ).c_str()
 			, FLTmToString( contribution.m_tmEndDate, FLTm::E_FORMAT::YYYYMMDD_HHMMSS ).c_str()
@@ -56,13 +56,13 @@ void FLCooperativeContributions::TryReward_LoginUser( FLWSUser & User )
 
 		if( contribution.IsComplete() == FALSE || contribution.IsEventPeriod() == FALSE )
 			continue;
-		
+
 		//Notify global reward info
 		typedef		FLContribution::GlobalRewardVec		GlobalVec;
 		for( GlobalVec::const_iterator itGlobal = contribution.m_vecReward_Global.begin(); itGlobal != contribution.m_vecReward_Global.end(); ++itGlobal )
 		{
 		}
-		
+
 		//Personal reward
 		for( FLContribution::UserRewardVec::iterator itUserReward = contribution.m_vecReward_User.begin(); itUserReward != contribution.m_vecReward_User.end(); ++itUserReward )
 		{
@@ -126,7 +126,7 @@ BOOL	FLCooperativeContributions::Query_GetContributedInfo(/* const FLContributio
 
 		BEFORESENDDUAL( ar, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_CONTRIBUTED_REQ, DPID_UNKNOWN, DPID_UNKNOWN );
 		ar.Write( &req, sizeof( req ) );
-		SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );	
+		SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );
 	}
 	return TRUE;
 }
@@ -142,7 +142,7 @@ BOOL	FLCooperativeContributions::Query_GetRanking( const u_long idPlayer, const 
 
 	BEFORESENDDUAL( ar, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_RANKING_REQ, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar.Write( &req, sizeof( req ) );
-	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );	
+	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );
 	return TRUE;
 }
 
@@ -200,7 +200,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 		if( it != m_mapContribution.end() )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATE CONTRIBUTION ID(%u) ]" ), dwContributionID );
-			RELEASE_BREAK;			
+			RELEASE_BREAK;
 		}
 
 		script.GetToken();		//skip next
@@ -212,7 +212,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 
 		// read data
 		FLContribution * pContribution  = new FLContribution( dwContributionID );
-        for( ;; )
+		for( ;; )
 		{
 			//Done }
 			script.GetToken();		//skip next
@@ -232,7 +232,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				RELEASE_ASSERT( script.Token == ";" );
 			}
 			else if( script.Token == "SetEndConditionTitle" )
-			{	
+			{
 				script.GetToken();											//"("
 				RELEASE_ASSERT( script.Token == "(" );
 
@@ -253,7 +253,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				FLStrcpy( szCharacterKey, _countof( szCharacterKey ), script.token );
 
 				LPCHARACTER pCharacter = prj.GetCharacter( szCharacterKey );
-				if( pCharacter == NULL )  
+				if( pCharacter == NULL )
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ NOT EXIST or CAN'T LOADED NPC(%s) -  character : szCharacterKey ]" ), szCharacterKey );
 					RELEASE_BREAK;
@@ -274,7 +274,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 			}
 
 			//\t\t//Period
-			else if( script.Token == "SetPeriod" )			//::GetLanguage() 
+			else if( script.Token == "SetPeriod" )			//::GetLanguage()
 			{
 				script.GetToken();											//"("
 				RELEASE_ASSERT( script.Token == "(" );
@@ -282,7 +282,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				const int iLang		= script.GetNumber();					//LANG_KOR
 
 				script.GetToken();	//","
-				script.GetToken();	
+				script.GetToken();
 				const std::string strStartDate = script.Token.GetString();
 
 				const FLTm sDate	= FLStringToFLTm( strStartDate.c_str(), ( strStartDate.size() == FLTm::DATETIME_STRING_MAX - 1 ) ? FLTm::E_FORMAT::YYYYMMDD_HHMMSS : FLTm::E_FORMAT::YYYYMMDD );		//start date
@@ -293,7 +293,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				}
 
 				script.GetToken();	//","
-				script.GetToken();	
+				script.GetToken();
 				const std::string strEndDate = script.Token.GetString();
 
 				FLTm eDate			= FLStringToFLTm( strEndDate.c_str(), ( strEndDate.size() == FLTm::DATETIME_STRING_MAX - 1 ) ? FLTm::E_FORMAT::YYYYMMDD_HHMMSS : FLTm::E_FORMAT::YYYYMMDD );	//end date
@@ -305,7 +305,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 
 				if( strEndDate.size() == ( FLTm::DATE_STRING_MAX - 1 ) )		// If only a date is entered, add one day //The event must last until that date, so add 1 DAY.
 				{
-					if( FLAddDateTime( eDate, FLTm::ONE_DAY_SECOND ) == FALSE )							
+					if( FLAddDateTime( eDate, FLTm::ONE_DAY_SECOND ) == FALSE )
 					{
 						FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endDate 2(%s) ]" ), script.Token.GetString() );
 						RELEASE_BREAK;
@@ -326,14 +326,14 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 				RELEASE_ASSERT( script.Token == ";" );
 
 				// set period
-				if( iLang == g_xFlyffConfig->GetMainLanguage() ) 
+				if( iLang == g_xFlyffConfig->GetMainLanguage() )
 				{
 					if( pContribution->m_tmStartDate != INVALID_DATETIME || pContribution->m_tmEndDate != INVALID_DATETIME )
 					{
 						FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATE PERIOD : ContributionID(%u) ]" ), dwContributionID );
 						RELEASE_BREAK;
 					}
-					
+
 					pContribution->m_tmStartDate	= sDate;
 					pContribution->m_tmEndDate		= eDate;
 
@@ -452,7 +452,7 @@ void FLCooperativeContributions::Load( const BYTE * pBuffer, const int nBufferSi
 
 				pContribution->m_vecReward_User.push_back( new FLItemReward_User( dwItemID, shRewardCount, dwRewardTextID ) );
 			}
-			else if( script.Token == "SetRewardExpRate" || script.Token == "SetRewardDropRate" 
+			else if( script.Token == "SetRewardExpRate" || script.Token == "SetRewardDropRate"
 				|| script.Token == "SetRewardShopBuyFactor" || script.Token == "SetRewardShopSellFactor" )
 			{
 				const CString strFunction	= script.Token;
@@ -538,10 +538,3 @@ FLCooperativeContributions & FLCooperativeContributions::GetInstance()
 }
 
 } //nsCooperativeContributions
-
-
-
-
-
-
-

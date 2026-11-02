@@ -16,7 +16,7 @@ class CFLWndInventorySlotProc;
 
 #if __VER < 19
 #define SLOTSIZE   32
-#define SLOTSIZE_SY 32			//offest 
+#define SLOTSIZE_SY 32			//offest
 #else
 #define SLOTSIZE   35
 #define SLOTSIZE_SY 35 + 3
@@ -156,7 +156,7 @@ protected:
 	int				m_nCurSelect;
 	int				m_nFontHeight;
 	DWORD			m_nWndColor;
-	DWORD			m_nFontColor; 
+	DWORD			m_nFontColor;
 	DWORD			m_nSelectColor;
 	CWndScrollBar	m_wndScrollBar;
 	CPtrArray		m_aItems;
@@ -169,7 +169,7 @@ protected:
 	CFLWndInventorySlotProc*		m_pInvenSlotPorc;
 
 	int		HitTest( CPoint point );
-	
+
 public:
 	void	UpdateTooltip( void );		//sun: 9th Succession system related Clienet
 
@@ -191,4 +191,3 @@ protected:
 };
 
 #endif // !defined(AFX_WNDITEMLIST_H__0B45596D_70D7_48A4_BCB2_3D0F32F58E57__INCLUDED_)
-

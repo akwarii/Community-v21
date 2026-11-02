@@ -8,7 +8,7 @@
 CTarga::CTarga()
 {
 	m_pBuf = NULL;
-	m_nTgaDataIdx = 0; 
+	m_nTgaDataIdx = 0;
 	m_nReadPixelCount = 0;
 	m_pData = NULL;
 }
@@ -19,7 +19,7 @@ CTarga::~CTarga()
 void CTarga::FreeBuffer()
 {
 	FLASSERT(m_pBuf);
-	SAFE_DELETE( m_pBuf ); 
+	SAFE_DELETE( m_pBuf );
 	m_pBuf = NULL;
 	m_pData = NULL;
 }
@@ -38,11 +38,11 @@ BOOL CTarga::Load( LPCSTR lpszFileName, LPBYTE* lppData, SIZE* pSize )
 
 	DWORD * ppPal;
 	int pDestBPP = 0;
-	m_nTgaDataIdx = 0; 
+	m_nTgaDataIdx = 0;
 	m_nReadPixelCount = 0;
 	DoDecode((DWORD**)&ppPal,&pDestBPP,(char*)m_pBuf);
 	/*
-	if(pPal != NULL && m_header.CmapType != 0) 
+	if(pPal != NULL && m_header.CmapType != 0)
 	{
 		RGBQUAD rgb[256];
 		for(int i = 0; i < 256; i++)
@@ -61,7 +61,7 @@ BOOL CTarga::Load( LPCSTR lpszFileName, LPBYTE* lppData, SIZE* pSize )
 	readImage (&m_header,(DWORD**)&ppPal, pDestBPP,(char*)m_pBuf);
 	*lppData = m_pData;
 	FreeBuffer();
-	
+
 	return TRUE;
 }
 /*
@@ -69,10 +69,10 @@ void CTarga::CreateTarga(CDC* pDc,CDibPalette* pPal)
 {
 	DWORD * ppPal;
 	int pDestBPP = 0;
-	m_nTgaDataIdx = 0; 
+	m_nTgaDataIdx = 0;
 	m_nReadPixelCount = 0;
 	DoDecode((DWORD**)&ppPal,&pDestBPP,(char*)m_pBuf);
-	if(pPal != NULL && m_header.CmapType != 0) 
+	if(pPal != NULL && m_header.CmapType != 0)
 	{
 		RGBQUAD rgb[256];
 		for(int i = 0; i < 256; i++)
@@ -84,7 +84,7 @@ void CTarga::CreateTarga(CDC* pDc,CDibPalette* pPal)
 		pPal->CreateIdPalette(rgb);
 	}
 	else pPal = NULL;
-	CreateDIBSection(pDc,pPal,m_header.ImageWidth,-m_header.ImageHeight,pDestBPP);	
+	CreateDIBSection(pDc,pPal,m_header.ImageWidth,-m_header.ImageHeight,pDestBPP);
 	readImage (&m_header,(DWORD**)&ppPal, pDestBPP,(char*)m_pBuf);
 	FreeBuffer();
 }
@@ -97,9 +97,9 @@ BOOL CTarga::DecodeBitmap(LPBYTE pDst,LPBYTE pSrc,int nAlign)
 
 	if(nAlign % 2) nAlign--;
 
-	for(nHeightCnt = GetHeight(); nHeightCnt; nHeightCnt--) 
+	for(nHeightCnt = GetHeight(); nHeightCnt; nHeightCnt--)
 	{
-		for(nWidthCnt = GetWidth() - nAlign; nWidthCnt > 0;) 
+		for(nWidthCnt = GetWidth() - nAlign; nWidthCnt > 0;)
 		{
 			arcCnt = *pSrc++;
  			if((arcCnt & 0xc0) != 0xc0)
@@ -123,7 +123,7 @@ BOOL CTarga::DecodeBitmap(LPBYTE pDst,LPBYTE pSrc,int nAlign)
 }
 BOOL CTarga::GetPalette(LPRGBQUAD prgbquad)
 {
-	LPBYTE buf 
+	LPBYTE buf
 		= &m_pBuf[m_nFileSize-768];
 	for(int i=0; i<256; i++)
 	{
@@ -344,7 +344,7 @@ void CTarga::expandCompressedLine( UCHAR * pDest,int Width,bool bReversed,int bp
       Count -= 127; // Calculate real repeat count.
       if (DestBPP == 32)
       {
-        *((DWORD *)pDest) = readPixel32 (bpp, pDataSrc, pPal); 
+        *((DWORD *)pDest) = readPixel32 (bpp, pDataSrc, pPal);
 				m_nReadPixelCount++;
 
         for (i=1; i<Count; i++) *((DWORD *)(pDest+i*4)) = *(DWORD *)pDest;
@@ -363,7 +363,7 @@ void CTarga::expandCompressedLine( UCHAR * pDest,int Width,bool bReversed,int bp
       {
         if (DestBPP == 32)
 				{
-          *((DWORD *)(pDest+i*4)) = readPixel32 (bpp, pDataSrc, pPal); 
+          *((DWORD *)(pDest+i*4)) = readPixel32 (bpp, pDataSrc, pPal);
 					m_nReadPixelCount++;
 				}
         else
@@ -447,24 +447,3 @@ UCHAR CTarga::readPixel8( int bpp,char * pDataSrc)
 
   return Dest;
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

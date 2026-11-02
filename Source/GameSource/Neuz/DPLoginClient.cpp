@@ -23,7 +23,7 @@ extern CNPGameLib* GetNProtect();
 
 extern	CDPClient		g_DPlay;
 extern	CDPLoginClient	g_dpLoginClient;
- 
+
 CDPLoginClient::CDPLoginClient()
 {
 	m_timer.Set( SEC( 10 ) );
@@ -39,7 +39,7 @@ CDPLoginClient::CDPLoginClient()
 	ON_MSG( PACKETTYPE_QUERYTICKCOUNT, OnQueryTickCount );
 	ON_MSG( PACKETTYPE_PRE_JOIN, OnPreJoin );
 	ON_MSG( PACKETTYPE_ONE_HOUR_NOTIFY, OnOneHourNotify );
-	
+
 	ON_MSG( PACKETTYPE_PING, OnPing );
 	ON_MSG( PACKETTYPE_AUTHQUERY, OnAuthQuery );
 #ifdef __gameguard
@@ -85,7 +85,7 @@ void CDPLoginClient::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize
 				g_DPlay.DeleteDPObject();
 
 				if( m_bShowDisconnectMsg )
-					g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//You have been disconnected from the server.		  
+					g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//You have been disconnected from the server.
 				m_bShowDisconnectMsg = TRUE;
 				break;
 			}
@@ -97,8 +97,8 @@ void CDPLoginClient::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize,
 	CAr ar( (LPBYTE)lpMsg, dwMsgSize );
 	GETTYPE( ar );
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
-	
-	if( pfn ) 
+
+	if( pfn )
 		( this->*( pfn ) )( ar );
 }
 
@@ -146,7 +146,7 @@ void CDPLoginClient::SendCreatePlayer(BYTE nSlot, LPCSTR lpszPlayer/*, LPDWORD a
 	ar.WriteString( lpszPlayer );
 	if( strlen( lpszPlayer ) > 16 )
 		FLERROR_LOG( PROGRAM_NAME, _T( "Abnormal character name F: %s" ), lpszPlayer );
-	
+
 
 	ar << nFace << nCostume << nSkinSet << nHairMesh;
 	ar << dwHairColor;
@@ -202,14 +202,14 @@ void CDPLoginClient::OnPreJoin( CAr & ar )
 
 	// ata2k - (1) release time
 	g_Neuz.m_dwTimeOutDis = 0xffffffff;
-	
-	// Open world here.	
-	g_DPlay.SendJoin( (BYTE)m_nSlot, g_Neuz.m_adwWorldID[m_nSlot], g_Neuz.m_apPlayer[m_nSlot], &g_Neuz.m_aRTMessenger[m_nSlot], g_Neuz.m_uIdofMulti );	
+
+	// Open world here.
+	g_DPlay.SendJoin( (BYTE)m_nSlot, g_Neuz.m_adwWorldID[m_nSlot], g_Neuz.m_apPlayer[m_nSlot], &g_Neuz.m_aRTMessenger[m_nSlot], g_Neuz.m_uIdofMulti );
 
 	// ata2k - (2) save time
 	// todo: lower timeout?
 	g_Neuz.m_dwTimeOutDis = GetTickCount() + MIN( 5 );
-	
+
 }
 
 void	CDPLoginClient::RemoteShowDisconnectMsg( BOOL bShow )
@@ -298,7 +298,7 @@ void CDPLoginClient::OnError( CAr & ar )
 				CWndButton* pWndButton = (CWndButton*)pWnd->GetDlgItem( WIDC_OK );
 				pWndButton->EnableWindow( TRUE );
 				pWndButton	= (CWndButton*)pWnd->GetDlgItem( WIDC_CANCEL );
-				pWndButton->EnableWindow( TRUE );	
+				pWndButton->EnableWindow( TRUE );
 			}
 			break;
 		}
@@ -313,13 +313,13 @@ void CDPLoginClient::OnError( CAr & ar )
 				CWndButton* pWndButton = (CWndButton*)pWnd->GetDlgItem( WIDC_OK );
 				pWndButton->EnableWindow( TRUE );
 				pWndButton	= (CWndButton*)pWnd->GetDlgItem( WIDC_CANCEL );
-				pWndButton->EnableWindow( TRUE );	
+				pWndButton->EnableWindow( TRUE );
 			}
 			break;
 		}
 	case ERROR_BILLING_TIME_OVER:			// Usage period expired during play
-		m_bShowDisconnectMsg = FALSE;       // Do not display 'You have been disconnected from the server' 
-		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_PLAYNOCHARGING), MB_OK, TRUE );  // TRUE - Show message then go to the login screen 
+		m_bShowDisconnectMsg = FALSE;       // Do not display 'You have been disconnected from the server'
+		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_PLAYNOCHARGING), MB_OK, TRUE );  // TRUE - Show message then go to the login screen
 		break;
 	case ERROR_15MIN_PREVENT:	// When the 2nd password is wrong 3 or more times
 		{
@@ -376,7 +376,7 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 	CWndBase* pWndBase = g_WndMng.GetWndBase( APP_SELECT_SERVER );
 	if( pWndBase )
 		((CWndSelectServer*)pWndBase)->Connected();
-	
+
 	if( ( pWndBase = g_WndMng.GetWndBase( APP_CREATE_CHAR ) ) )
 	{
 		( (CWndCreateChar*)pWndBase )->Destroy();
@@ -405,7 +405,7 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 		g_Neuz.m_nCharacterBlock[i] = 2; // Make all of them empty slots
 		SAFE_DELETE( g_Neuz.m_apPlayer[i] );
 	}
-	
+
 	int countPlayer = 0;
 	ar >> countPlayer;
 
@@ -413,13 +413,13 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 	{
 //		CMover* pMover;
 		BYTE bySex;
-		BYTE bySlot;	
+		BYTE bySlot;
 		DWORD dwJobLv;
 
 		ar >> bySlot;
 
 		ar >> g_Neuz.m_nCharacterBlock[bySlot];
-		
+
 		ar >> g_Neuz.m_adwWorldID[bySlot];
 		ar >> dwIndex;
 
@@ -456,7 +456,7 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 
 		int CountEquip = 0;
 		ar >> CountEquip;
-		
+
 		PT_ITEM_SPEC pItemProp;
 		DWORD dwItemId;
 		int nParts = 0;
@@ -468,7 +468,7 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 				FLERROR_LOG( PROGRAM_NAME, _T( "%d item has no property" ), dwItemId );
 
 			nParts = (int)pItemProp->dwParts;
-			// If it is time to equip the right-hand weapon but something is already equipped in the right hand 
+			// If it is time to equip the right-hand weapon but something is already equipped in the right hand
 			if( nParts == PARTS_RWEAPON && g_Neuz.m_apPlayer[bySlot]->m_aEquipInfo[nParts].dwItemID != 0 )
 			{
 				// Move the right-hand item to the left hand. - Done this way because the order was reversed.
@@ -482,7 +482,7 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 	ar >> CountMessenger;
 	BYTE nSlot = 0;
 	for( int i = 0 ; i < CountMessenger ; i++ )
-	{		
+	{
 		ar >> nSlot;
 		g_Neuz.m_aRTMessenger[nSlot].Serialize( ar );
 
@@ -506,7 +506,7 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 			{
 				g_Neuz.m_apPlayer[nSlot]->m_aEquipInfo[PARTS_LWEAPON].dwItemID = g_Neuz.m_apPlayer[nSlot]->m_aEquipInfo[PARTS_RWEAPON].dwItemID;
 			}
-			
+
 			g_Neuz.m_apPlayer[nSlot]->m_aEquipInfo[nParts].dwItemID	= kEquipInfo.dwItemID;
 
 			if( _GetContentState( CT_DB_ITEM_EXTEND ) == CS_VER1 )
@@ -559,7 +559,7 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 			}
 		}
 		pWndSelectChar->SelectCharacter( pWndSelectChar->m_nSelectCharacter );
-		// All characters are blocked.		
+		// All characters are blocked.
 	}
 }
 
@@ -568,14 +568,14 @@ void CDPLoginClient::OnAuthQuery( CAr & /*ar*/ )
 	return;
 
 // #ifdef _USE_XTRAP
-// #endif 
-// 
-// 
+// #endif
+//
+//
 // #ifdef NO_GAMEGUARD
-// 	// The client is NO_GAMEGUARD but the server is running with GameGuard 
+// 	// The client is NO_GAMEGUARD but the server is running with GameGuard
 // 	// If OK is pressed with the message that GameGuard is not installed, the client exits.
-// 
-// 
+//
+//
 // #endif //NO_GAMEGUARD
 }
 #ifdef __gameguard
@@ -586,7 +586,7 @@ void CDPLoginClient::OnAuthQueryVer30( CAr & ar )
 	::AfxMessageBox( "Conflict between NProtect and XTrap!!!" );
 	::PostMessage( g_Neuz.GetSafeHwnd(), WM_CLOSE, 0, 0 );
 	return;
-#endif 
+#endif
 
 	static CSAuth3Data s_CSAuth3Data;
 	memset( s_CSAuth3Data.bPacket, 0, sizeof( s_CSAuth3Data.bPacket ) * sizeof( BYTE ) );
@@ -601,7 +601,7 @@ void CDPLoginClient::OnAuthQueryVer30( CAr & ar )
 	}
 
 #ifdef NO_GAMEGUARD
-	// The client is NO_GAMEGUARD but the server is running with GameGuard 
+	// The client is NO_GAMEGUARD but the server is running with GameGuard
 	// If OK is pressed with the message that GameGuard is not installed, the client exits.
 
 	SAFE_DELETE( g_WndMng.m_pWndConfirmVis );
@@ -609,7 +609,7 @@ void CDPLoginClient::OnAuthQueryVer30( CAr & ar )
 	CWndConfirmVis* pWnd = g_WndMng.m_pWndConfirmVis;
 	if( pWnd )
 	{
-		pWnd->m_eSection = CWndConfirmVis::ETC_GAMEGUARD_ERR;		
+		pWnd->m_eSection = CWndConfirmVis::ETC_GAMEGUARD_ERR;
 		pWnd->Initialize( &g_WndMng );
 	}
 
@@ -619,9 +619,9 @@ void CDPLoginClient::OnAuthQueryVer30( CAr & ar )
 #endif
 
 void CDPLoginClient::OnCacheAddr( CAr & ar )
-{	
+{
 	ar.ReadString( g_Neuz.m_lpCacheAddr, _countof( g_Neuz.m_lpCacheAddr ) );
-	
+
 	// If it is a local connection to the German test server, replace with the private address
 	CString strAddr	= g_xFlyffConfig->GetCertifierAddr();
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_GER && strAddr.Find( "192.168", 0 ) == 0 )

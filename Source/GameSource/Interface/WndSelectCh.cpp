@@ -8,21 +8,21 @@
   CtrlId : WIDC_STATIC1 - GroupBox
 ****************************************************/
 
-CWndSelectCh::CWndSelectCh() 
-{ 
-} 
-
-CWndSelectCh::~CWndSelectCh() 
-{ 
+CWndSelectCh::CWndSelectCh()
+{
 }
 
-void CWndSelectCh::OnDraw( C2DRender* p2DRender ) 
-{ 
+CWndSelectCh::~CWndSelectCh()
+{
 }
 
-void CWndSelectCh::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndSelectCh::OnDraw( C2DRender* p2DRender )
+{
+}
+
+void CWndSelectCh::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	InitializeTicketInformation();
 
@@ -32,11 +32,11 @@ void CWndSelectCh::OnInitialUpdate()
 	// Write your code here
  	m_pWndListBox_Channel = (CWndListBox*)GetDlgItem( WIDC_LB_CHANNEL );
 	m_pWndListBox_World = (CWndListBox*)GetDlgItem( WIDC_LB_WORLD );
- 
+
 	//If even one is not set, log an error!
-	if( !( m_pWndListBox_World && 
+	if( !( m_pWndListBox_World &&
 		m_pWndListBox_Channel) )
-	{	
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "CWndSelectCh::OnInitialUpdate()" ) );
 	}
 
@@ -81,13 +81,13 @@ void CWndSelectCh::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens the first time this function is called.
-BOOL CWndSelectCh::Initialize( CWndBase* pWndParent, DWORD nType ) 
-{ 
+BOOL CWndSelectCh::Initialize( CWndBase* pWndParent, DWORD nType )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), nType, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 void CWndSelectCh::ReceivedPacket( FLSnapshotChargeZoneTicketEnteranceNoti* pkOpenTicketEnterance)
 {
 	if(pkOpenTicketEnterance->dwTicketObjID != NULL_ID)
@@ -108,22 +108,22 @@ void CWndSelectCh::InitializeTicketInformation()
 	}
 }
 
-BOOL CWndSelectCh::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndSelectCh::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndSelectCh::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndSelectCh::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndSelectCh::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndSelectCh::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndSelectCh::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndSelectCh::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndSelectCh::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndSelectCh::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	PT_CHARGE_ZONE_WORLD pSpec = NULL;
 
 	switch(nID)
@@ -145,10 +145,10 @@ BOOL CWndSelectCh::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_BT_CANCEL:
 		Destroy();
 		break;
-	case WIDC_LB_WORLD: // view ctrl 
+	case WIDC_LB_WORLD: // view ctrl
 		{
 			pSpec = g_xSpecManager->GetSpecChargeZoneWorldByWorldID(m_vecWorldID[m_pWndListBox_World->GetCurSel()]);
-			
+
 			if( pSpec == NULL ) return FALSE;
 
 			CString strTitle;
@@ -162,7 +162,7 @@ BOOL CWndSelectCh::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			m_pWndListBox_Channel->SetStyleState(TRUE);
 		}
 		break;
-	case WIDC_LB_CHANNEL: // view ctrl 
+	case WIDC_LB_CHANNEL: // view ctrl
 		{
 			pSpec = g_xSpecManager->GetSpecChargeZoneWorldByWorldID(m_vecWorldID[m_pWndListBox_World->GetCurSel()]);
 
@@ -185,9 +185,9 @@ BOOL CWndSelectCh::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					g_DPlay.SendPacket(&pPacket);
 					Destroy();
 				}
-			}		
+			}
 		}
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

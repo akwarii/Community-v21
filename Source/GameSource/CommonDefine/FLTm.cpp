@@ -15,7 +15,7 @@
 
 BOOL						FLAddDateTime( FLTm & o_fltm, const long nSecond )		//@@@@@ Only DateTime can be used
 {
-	__time64_t t;		//= ::_time64( NULL ) + nSecond;	
+	__time64_t t;		//= ::_time64( NULL ) + nSecond;
 	if( FLDateTimeToTimeT( t, o_fltm ) == FALSE )
 		return FALSE;
 
@@ -25,7 +25,7 @@ BOOL						FLAddDateTime( FLTm & o_fltm, const long nSecond )		//@@@@@ Only DateT
 
 //BOOL					FLGetDistance( __time64_t o_t, const FLTm & left, const FLTm & right )
 //	// In mktime, year, month and day cannot each be 0, so 1 year 1 month 1 day must be added for correct calculation
-//	
+//
 //
 //
 
@@ -39,7 +39,7 @@ BOOL						FLDateTimeToTimeT( __time64_t & o_timet, const FLTm fltm )
 	tm.tm_min			= ( int )fltm.minute;
 	tm.tm_sec			= ( int )fltm.second;
 	tm.tm_isdst = -1;
-	
+
 	const __time64_t t	= ::_mktime64( &tm );
 	if( t == -1 )
 		return FALSE;
@@ -86,7 +86,7 @@ FLTm						FLStringToFLTm( const TCHAR * szDateTime, const FLTm::E_FORMAT::E eStr
 	{
 	case FLTm::E_FORMAT::YYYYMMDD_HHMMSS:
 		{
-			if( ::_tcslen( szDateTime ) < ( FLTm::DATETIME_STRING_MAX - 1 ) ) 
+			if( ::_tcslen( szDateTime ) < ( FLTm::DATETIME_STRING_MAX - 1 ) )
 				return INVALID_DATETIME;
 
 			ret_tm.year			= ::atoi( &szDateTime[ 0 ] );
@@ -100,7 +100,7 @@ FLTm						FLStringToFLTm( const TCHAR * szDateTime, const FLTm::E_FORMAT::E eStr
 
 	case FLTm::E_FORMAT::YYYYMMDD_HHMM:
 		{
-			if( ::_tcslen( szDateTime ) < ( FLTm::DATEMIN_STRING_MAX - 1 ) ) 
+			if( ::_tcslen( szDateTime ) < ( FLTm::DATEMIN_STRING_MAX - 1 ) )
 				return INVALID_DATETIME;
 
 			ret_tm.year			= ::atoi( &szDateTime[ 0 ] );
@@ -113,7 +113,7 @@ FLTm						FLStringToFLTm( const TCHAR * szDateTime, const FLTm::E_FORMAT::E eStr
 
 	case FLTm::E_FORMAT::YYYYMMDD:
 		{
-			if( ::_tcslen( szDateTime ) < ( FLTm::DATE_STRING_MAX - 1 ) ) 
+			if( ::_tcslen( szDateTime ) < ( FLTm::DATE_STRING_MAX - 1 ) )
 				return INVALID_DATETIME;
 
 			ret_tm.year			= ::atoi( &szDateTime[ 0 ] );
@@ -124,7 +124,7 @@ FLTm						FLStringToFLTm( const TCHAR * szDateTime, const FLTm::E_FORMAT::E eStr
 
 	case FLTm::E_FORMAT::HHMMSS:
 		{
-			if( ::_tcslen( szDateTime ) < ( FLTm::TIME_STRING_MAX - 1 ) ) 
+			if( ::_tcslen( szDateTime ) < ( FLTm::TIME_STRING_MAX - 1 ) )
 				return INVALID_DATETIME;
 
 			ret_tm.hour			= ::atoi( &szDateTime[ 0 ] );
@@ -132,13 +132,13 @@ FLTm						FLStringToFLTm( const TCHAR * szDateTime, const FLTm::E_FORMAT::E eStr
 			ret_tm.second		= ::atoi( &szDateTime[ 6 ] );
 		}
 		break;
-	
+
 	default:
 		return INVALID_DATETIME;
 		break;
 	}
 
-	
+
 	if( ret_tm.year > 3000 || ret_tm.month > 12 || ret_tm.day > 31
 		|| ret_tm.hour >= 24 || ret_tm.minute >= 60 || ret_tm.second >= 60 )
 		return INVALID_DATETIME;
@@ -181,7 +181,7 @@ tstring				FLTmToString( const FLTm & tm, const FLTm::E_FORMAT::E eFormat ) /*"2
 		}
 		break;
 	}
-	
+
 	return tstring( _T( "" ) );
 }
 
@@ -252,11 +252,11 @@ WORD FLDateTimer::GetMultiple() const
 	return m_wMultiple;
 }
 
-FLTm			FLDateTimer::GetCurrentTime()	
+FLTm			FLDateTimer::GetCurrentTime()
 {
-	
+
 //#ifdef _DEBUG
-	__time64_t tCurr		= ::_time64( NULL );	
+	__time64_t tCurr		= ::_time64( NULL );
 	const __time64_t tDiff	= tCurr - m_tStart;
 
 	m_wMultiple				= std::max( ( WORD )1, m_wMultiple );
@@ -322,7 +322,7 @@ CTime FLStringToCTime( const char * szDateTime, const FLTm::E_FORMAT::E eFormat 
 	{
 	case FLTm::E_FORMAT::YYYYMMDD_HHMMSS:
 		{
-			if( ::_tcslen( szDateTime ) < ( FLTm::DATETIME_STRING_MAX - 1 ) ) 
+			if( ::_tcslen( szDateTime ) < ( FLTm::DATETIME_STRING_MAX - 1 ) )
 				return CTime();
 
 			nYear			= ::atoi( &szDateTime[ 0 ] );
@@ -336,7 +336,7 @@ CTime FLStringToCTime( const char * szDateTime, const FLTm::E_FORMAT::E eFormat 
 
 	case FLTm::E_FORMAT::YYYYMMDD:
 		{
-			if( ::_tcslen( szDateTime ) < ( FLTm::DATE_STRING_MAX - 1 ) ) 
+			if( ::_tcslen( szDateTime ) < ( FLTm::DATE_STRING_MAX - 1 ) )
 				return CTime();
 
 			nYear			= ::atoi( &szDateTime[ 0 ] );
@@ -347,7 +347,7 @@ CTime FLStringToCTime( const char * szDateTime, const FLTm::E_FORMAT::E eFormat 
 
 	case FLTm::E_FORMAT::HHMMSS:
 		{
-			if( ::_tcslen( szDateTime ) < ( FLTm::TIME_STRING_MAX - 1 ) ) 
+			if( ::_tcslen( szDateTime ) < ( FLTm::TIME_STRING_MAX - 1 ) )
 				return CTime();
 
 			nHour			= ::atoi( &szDateTime[ 0 ] );

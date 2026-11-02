@@ -55,7 +55,7 @@ CMover::~CMover()
 {
 	SAFE_DELETE( m_pActMover );
 
-	SAFE_DELETE_ARRAY( m_aQuest ); 
+	SAFE_DELETE_ARRAY( m_aQuest );
 	SAFE_DELETE_ARRAY( m_aCompleteQuest );
 	SAFE_DELETE_ARRAY( m_aCheckedQuest );
 }
@@ -119,7 +119,7 @@ void	CMover::Init()
 	m_dwStateMode = 0;
 	m_dwUseItemId = 0;
 
-	m_aQuest = new QUEST[ MAX_QUEST ]; 
+	m_aQuest = new QUEST[ MAX_QUEST ];
 	m_aCompleteQuest = new WORD[ MAX_COMPLETE_QUEST ];
 	m_nQuestSize = 0;
 	m_nCompleteQuestSize = 0;
@@ -223,8 +223,8 @@ void CMover::InitProp( void )
 		{
 			m_aJobSkill[ i ].dwSkill = NULL_ID;
 		}
-		
-		if( m_nJob != -1 ) 
+
+		if( m_nJob != -1 )
 		{
 			SkillProp** apSkillProp = prj.m_aJobSkill[ m_nJob ];
 			int nJobNum = prj.m_aJobSkillNum[ m_nJob ];
@@ -326,7 +326,7 @@ void CMover::Copy( CMover * pMover, BOOL bAll )
 		m_tmAccFuel						= pMover->m_tmAccFuel;
 		m_nSkillLevel					= pMover->m_nSkillLevel;
 		m_nSkillPoint					= pMover->m_nSkillPoint;
-		
+
 		m_idMarkingWorld				= pMover->m_idMarkingWorld;
 		m_vMarkingPos					= pMover->m_vMarkingPos;
 
@@ -356,7 +356,7 @@ void CMover::Copy( CMover * pMover, BOOL bAll )
 
 		m_dwReturnWorldID				= pMover->m_dwReturnWorldID;
 		m_vReturnPos					= pMover->m_vReturnPos;
-		
+
 		for( int i = 0; i < MAX_CHARACTER_SLOT; i++ )
 		{
 			m_Bank[i].Copy( pMover->m_Bank[i] );
@@ -386,7 +386,7 @@ void CMover::Copy( CMover * pMover, BOOL bAll )
 		m_nRestPoint					= pMover->m_nRestPoint;
 		m_tLogOut						= pMover->m_tLogOut;
 
-		m_kMadrigalGiftPoint.nPoint	= pMover->m_kMadrigalGiftPoint.nPoint;		
+		m_kMadrigalGiftPoint.nPoint	= pMover->m_kMadrigalGiftPoint.nPoint;
 	}
 }
 
@@ -461,7 +461,7 @@ BOOL CMover::RemoveItemIK3()
 		containers.push_back( &m_Bank[loop] );
 	for( int loop = 0; loop<MAX_CHARACTER_POCKET; ++loop )
 		containers.push_back( &m_Pocket.m_kPocket[loop] );
-	
+
 	for( Containers::iterator it = containers.begin(); it != containers.end(); ++it )
 	{
 		for( DWORD i = 0 ; i < (*it)->GetMax(); i++ )
@@ -470,7 +470,7 @@ BOOL CMover::RemoveItemIK3()
 			pItemElem	= (*it)->GetAtId( i );
 			if( pItemElem )
 			{
-				PT_ITEM_SPEC pItemProp		= g_xSpecManager->GetSpecItem( pItemElem->m_dwItemId );	
+				PT_ITEM_SPEC pItemProp		= g_xSpecManager->GetSpecItem( pItemElem->m_dwItemId );
 				if( pItemProp )
 				{
 					if( pItemProp->dwItemKind3 == IK3_CLOAK )
@@ -491,7 +491,7 @@ BOOL CMover::RemoveItemIK3()
 
 						if( bRemove )
 						{
-							if( (*it) == &m_Inventory && (*it)->IsEquip( pItemElem->m_dwObjId ) )		
+							if( (*it) == &m_Inventory && (*it)->IsEquip( pItemElem->m_dwObjId ) )
 							{
 								if( (*it)->UnEquip( pItemProp->dwParts ) ) // Unequip
 								{
@@ -632,7 +632,7 @@ bool	CMover::InitializeJobSkill( const DWORD dwJob, const DWORD dwLevel )
 	}
 
 	DWORD dwMasterSkillLevel			= 0;
-	
+
 	if( bMaster == true )
 	{
 		if( dwLevel <= 71 )
@@ -693,7 +693,7 @@ bool	CMover::InitializePlayerSkill()
 	DWORD dwSubLineJob	= m_nJob;
 	const DWORD dwLevel	= ( m_nLevel >= m_nDeathLevel ) ? m_nLevel : m_nDeathLevel;
 
-	do 
+	do
 	{
 		const bool bRet	= InitializeJobSkill( dwSubLineJob, dwLevel );
 		if( bRet == false )
@@ -833,7 +833,7 @@ void	CMover::CorrectErrorsSkillPoint()
 	If points are short, they are corrected; if there is a surplus, no correction is made. Existing data is kept.
 	*/
 	/************************************************************************/
-	
+
 	// Correct when the skill level (total skill points) is insufficient.
 	if( m_nSkillLevel < nCurrentSkillLevel )
 	{
@@ -860,7 +860,7 @@ int		CMover::GetUseSkillPoint() const
 			{
 				if( pSkill->dwLevel > 0 && pSkillProp->dwSkillKind1 != JTYPE_MASTER && pSkillProp->dwSkillKind1 != JTYPE_HERO )
 				{
-					nUseSkillPoint += ( pSkill->dwLevel * prj.GetSkillPoint( pSkillProp ) ); 
+					nUseSkillPoint += ( pSkill->dwLevel * prj.GetSkillPoint( pSkillProp ) );
 				}
 			}
 		}
@@ -882,8 +882,8 @@ bool	CMover::CheckPlayerOriginStat()
 	const int OriginDex		= m_Stat.GetOriginDex();
 	const int OriginInt		= m_Stat.GetOriginInt();
 
-// 
-// 
+//
+//
 
 	const int MaxStatPoint		= 1000;		//TotalStatPoint + ( DEFAULT_ORIGIN_STAT_VALUE * 4 );
 

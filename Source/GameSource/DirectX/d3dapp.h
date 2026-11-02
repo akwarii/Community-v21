@@ -38,7 +38,7 @@ enum APPMSGTYPE { MSG_NONE, MSGERR_APPMUSTEXIT, MSGWARN_SWITCHEDTOREF };
 // Name: class CD3DApplication
 // Desc: A base class for creating sample D3D9 applications. To create a simple
 //       Direct3D application, simply derive this class into a class (such as
-//       class CMyD3DApplication) and override the following functions, as 
+//       class CMyD3DApplication) and override the following functions, as
 //       needed:
 //          OneTimeSceneInit()    - To initialize app data (alloc mem, etc.)
 //          InitDeviceObjects()   - To initialize the 3D scene objects
@@ -75,7 +75,7 @@ protected:
     HRESULT DisplayErrorMsg( HRESULT hr, DWORD dwType );
 
     // Internal functions to manage and render the 3D scene
-    static bool ConfirmDeviceHelper( D3DCAPS9* pCaps, VertexProcessingType vertexProcessingType, 
+    static bool ConfirmDeviceHelper( D3DCAPS9* pCaps, VertexProcessingType vertexProcessingType,
 		D3DFORMAT adapterFormat, D3DFORMAT backBufferFormat );
     void    BuildPresentParamsFromSettings();
     bool    FindBestWindowedMode( bool bRequireHAL, bool bRequireREF );
@@ -103,7 +103,7 @@ protected:
 
     // Variables for timing
     FLOAT             m_fTime;             // Current time in seconds
-	
+
     // Overridable variables for the app
     TCHAR*            m_strWindowTitle;    // Title for the app's window
     DWORD             m_dwCreationWidth;   // Width used to create window
@@ -130,7 +130,7 @@ public:
 	DWORD	GetCreationHeight( void ) { return m_dwCreationHeight; }
 	void	ChangeWindows(bool bFlag) { m_bWindowed = bFlag; AdjustWindowForChange(); }
 	bool	IsWindow( void ) { return m_bWindowed; }
-	
+
     virtual HRESULT ConfirmDevice(D3DCAPS9*,DWORD,D3DFORMAT,D3DFORMAT) { return S_OK; }
 
     D3DPRESENT_PARAMETERS m_d3dpp;         // Parameters for CreateDevice/Reset
@@ -157,7 +157,7 @@ public:
     // Internal constructor
     CD3DApplication();
 
-	HWND GetSafeHwnd() { return m_hWnd; } 
+	HWND GetSafeHwnd() { return m_hWnd; }
 	LPDIRECT3DDEVICE9 GetDevice() { return m_pd3dDevice; }
 
 	HWND			  m_hWndLogo;			// The logo window
@@ -167,6 +167,3 @@ public:
 
 
 #endif
-
-
-

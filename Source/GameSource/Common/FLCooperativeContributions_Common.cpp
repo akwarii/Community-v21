@@ -34,7 +34,7 @@ void FLCooperativeContributions_Common::SerializeInfo_GlobalItemReward( CAr & ar
 	}
 	else
 	{
-		ar >> dwItemID >> shItemCount; 
+		ar >> dwItemID >> shItemCount;
 	}
 }
 

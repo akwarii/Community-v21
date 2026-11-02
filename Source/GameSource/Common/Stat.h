@@ -14,7 +14,7 @@ public:
 
 	void	InitializeOriginStat();
 	void	InitializeDiceStat();
-	
+
 	int		GetStr()					{	return GetOriginStr() + GetDiceStr();	}
 	int		GetSta()					{	return GetOriginSta() + GetDiceSta();	}
 	int		GetDex()					{	return GetOriginDex() + GetDiceDex();	}
@@ -35,7 +35,7 @@ public:
 	void	SetDiceDex( int _dex )		{	SetDiceStat( Dex, _dex );	}
 	void	SetDiceInt( int _int )		{	SetDiceStat( Int, _int );	}
 #endif // __DBSERVER
-	
+
 	int		GetDiceStr()				{	return GetDiceStat( Str );	}
 	int		GetDiceSta()				{	return GetDiceStat( Sta );	}
 	int		GetDiceDex()				{	return GetDiceStat( Dex );	}
@@ -47,11 +47,11 @@ public:
 
 private:
 	enum	StatType	{	LoopBaseStatType = 0, Str = 0, Sta, Dex, Int, MaxStatType };
-	
+
 	int*	GetOriginStatPtr( StatType st );
 	int		GetOriginStat( StatType st );
 	void	SetOriginStat( StatType st, int value );
-	
+
 	int*	GetDiceStatPtr( StatType st );
 	int		GetDiceStat( StatType st );
 	void	SetDiceStat( StatType st, int value );
@@ -73,7 +73,7 @@ private:
 	int		m_OriginSta;
 	int		m_OriginDex;
 	int		m_OriginInt;
-	
+
 	// Dice Stat
 	int 	m_DiceStr = 0;
 	int		m_DiceSta = 0;

@@ -19,7 +19,7 @@ class FLItemUpgradeCostume : public FLItemUpgradeBase
 			int						nAbility;
 			std::vector<int>	vecAbility;
 		};
-		
+
 		struct __GEMABILITYPROB
 		{
 			int	nAbility;
@@ -87,7 +87,7 @@ class FLItemUpgradeCostume : public FLItemUpgradeBase
 		DWORD			DoUpgradeItemRandomOptionGenerate( FLWSUser* pUser, const FLPacketItemUpgradeRandomOptionGenerateReq* pMsg ) const;
 		DWORD			DoUpgradeItemRandomOptionInitialize( FLWSUser* pUser, const FLPacketItemUpgradeRandomOptionInitializeReq* pMsg ) const;
 
-#ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM	
+#ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 		DWORD			GetGemAbilityKindRandom( int nPart ) const;
 #endif
 	private:

@@ -44,21 +44,21 @@ struct DRAWVERTEX
 {
 	D3DXVECTOR3 vec;//AT x, y, z;
 	FLOAT rhw;
-	DWORD color; 
+	DWORD color;
 //	FLOAT u, v;
 };
 struct TEXTUREVERTEX
 {
 	D3DXVECTOR3 vec;//
-	//FLOAT x, y, z, 
+	//FLOAT x, y, z,
 	FLOAT rhw, u, v;
 };
 struct TEXTUREVERTEX2
 {
 	D3DXVECTOR3 vec;//
-	//FLOAT x, y, z, 
+	//FLOAT x, y, z,
 	FLOAT rhw;
-	DWORD color; 
+	DWORD color;
 	FLOAT u, v;
 };
 
@@ -102,7 +102,7 @@ class C2DRender
 	LPDIRECT3DVERTEXBUFFER9 m_pVBLine;
 	LPDIRECT3DVERTEXBUFFER9 m_pVBPixel;
 	//LPDIRECT3DVERTEXBUFFER9 m_pVBTexture;
-	
+
 public:
 	LPDIRECT3DDEVICE9 m_pd3dDevice; // The D3D rendering device
 	DWORD      m_dwTextColor;
@@ -110,7 +110,7 @@ public:
  	CPoint     m_ptOrigin ; // Viewport start point
 	CRectClip  m_clipRect;
 
-	C2DRender(); 
+	C2DRender();
 	~C2DRender();
 
 	CD3DFont* GetFont() { return m_pFont; }
@@ -151,20 +151,20 @@ public:
 
 	//_SUN_CIRCLE_MINIMAP
 	//Blend with Alpha Texture ( 0 stage color, 1stage alpha )
-	BOOL RenderTextureWithAlpha( const CPoint& rPt, CTexture* pSrcTex, CTexture* pAlphaTex, const CSize& kSize, DWORD dwColor = 0xffffffff ); 
-	BOOL RenderTextureForMinimap( const CRect& kRect, CTexture* pSrcTex, CTexture* pAlphaTex, const CSize& kSize  ); 
-	BOOL RenderTextureUV( CPoint pt, CPoint size, CTexture* pSrcTex, float l, float t, float r, float b ); 
-	BOOL RenderTextureUVEx( CPoint ptStart, CPoint ptOffset, CTexture* pTexture, float l, float t, float r, float b ); 
+	BOOL RenderTextureWithAlpha( const CPoint& rPt, CTexture* pSrcTex, CTexture* pAlphaTex, const CSize& kSize, DWORD dwColor = 0xffffffff );
+	BOOL RenderTextureForMinimap( const CRect& kRect, CTexture* pSrcTex, CTexture* pAlphaTex, const CSize& kSize  );
+	BOOL RenderTextureUV( CPoint pt, CPoint size, CTexture* pSrcTex, float l, float t, float r, float b );
+	BOOL RenderTextureUVEx( CPoint ptStart, CPoint ptOffset, CTexture* pTexture, float l, float t, float r, float b );
 	BOOL RenderTextureWithEffect1( CPoint pt, CTexture* pSrc, DWORD dwBlendFactorAlhpa = 255, float fScaleX = 1.0f, float fScaleY = 1.0f );
 	BOOL RenderTextureWithEffect2( CPoint pt, CTexture* pSrc, CTexture* pEff, D3DXMATRIX* pMat, DWORD dwBlendFactorAlhpa = 255 );
-	
+
 	//added by gmpbigsun: change rotation axis
 	BOOL RenderTextureRotate( CPoint pt, CTexture* pTexture, DWORD dwBlendFactorAlhpa, FLOAT fRadian, BOOL bCenter, FLOAT fScaleX, FLOAT fScaleY );
-	
+
 	BOOL RenderTexture2( CPoint pt, CTexture* pTexture, FLOAT fScaleX = 1.0, FLOAT fScaleY = 1.0, D3DCOLOR coolor = 0xffffffff );
 	BOOL RenderTextureEx2( CPoint pt, CPoint pt2, CTexture* pTexture, DWORD dwBlendFactorAlhpa, FLOAT fScaleX , FLOAT fScaleY, D3DCOLOR color );
 	BOOL RenderTextureColor( CPoint pt, CTexture* pTexture, FLOAT fScaleX , FLOAT fScaleY, D3DCOLOR color );
-		
+
 	void SetTextColor( DWORD dwColor ) { m_dwTextColor = dwColor; }
 	DWORD GetTextColor() { return m_dwTextColor; }
 #ifdef __CLIENT
@@ -206,39 +206,39 @@ public:
 
 
 	LPDIRECT3DTEXTURE9 GetTexture() { return m_pTexture; }
-	BOOL CreateTexture( LPDIRECT3DDEVICE9 pd3dDevice, int nWidth, int nHeight, 
+	BOOL CreateTexture( LPDIRECT3DDEVICE9 pd3dDevice, int nWidth, int nHeight,
 						   UINT Levels, DWORD Usage, D3DFORMAT Format, D3DPOOL Pool = D3DPOOL_DEFAULT );
 	BOOL LoadTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pFileName, D3DCOLOR d3dKeyColor, BOOL bMyLoader = FALSE );
 	void Render( C2DRender* p2DRender, CPoint pt, DWORD dwBlendFactorAlhpa = 255 ) {
-		p2DRender->RenderTexture( pt, this, dwBlendFactorAlhpa ); 
+		p2DRender->RenderTexture( pt, this, dwBlendFactorAlhpa );
 	}
 	void Render( C2DRender* p2DRender, CPoint pt, CPoint pt2, DWORD dwBlendFactorAlhpa = 255, FLOAT fscalX = 1.0, FLOAT fscalY = 1.0 ) {
-		p2DRender->RenderTextureEx( pt, pt2, this, dwBlendFactorAlhpa, fscalX, fscalY ); 
+		p2DRender->RenderTextureEx( pt, pt2, this, dwBlendFactorAlhpa, fscalX, fscalY );
 	}
 	void RenderEx2( C2DRender* p2DRender, CPoint pt, CPoint pt2, DWORD dwBlendFactorAlhpa = 255, FLOAT fscalX = 1.0, FLOAT fscalY = 1.0, D3DCOLOR color = 0 ) {
-		p2DRender->RenderTextureEx2( pt, pt2, this, dwBlendFactorAlhpa, fscalX, fscalY, color ); 
+		p2DRender->RenderTextureEx2( pt, pt2, this, dwBlendFactorAlhpa, fscalX, fscalY, color );
 	}
 	void RenderScal( C2DRender* p2DRender, CPoint pt, DWORD dwBlendFactorAlhpa = 255, FLOAT fscalX = 1.0, FLOAT fscalY = 1.0 ) {
-		p2DRender->RenderTexture( pt, this, dwBlendFactorAlhpa , fscalX, fscalY ); 
+		p2DRender->RenderTexture( pt, this, dwBlendFactorAlhpa , fscalX, fscalY );
 	}
 	void RenderRotate( C2DRender* p2DRender, CPoint pt, FLOAT fRadian, DWORD dwBlendFactorAlhpa = 255, FLOAT fscalX = 1.0, FLOAT fscalY = 1.0 ) {
-		p2DRender->RenderTextureRotate( pt, this, dwBlendFactorAlhpa , fscalX, fscalY, fRadian ); 
+		p2DRender->RenderTextureRotate( pt, this, dwBlendFactorAlhpa , fscalX, fscalY, fRadian );
 	}
 
 	//added by gmpbigsun : rotation axis changeable ( center or start point )
 	void RenderRotate( C2DRender* p2DRender, CPoint pt, FLOAT fRadian, BOOL bCenter, DWORD dwBlendFactorAlhpa = 255, FLOAT fscalX = 1.0, FLOAT fscalY = 1.0 ) {
-		p2DRender->RenderTextureRotate( pt, this, dwBlendFactorAlhpa, fRadian, bCenter, fscalX, fscalY ); 
+		p2DRender->RenderTextureRotate( pt, this, dwBlendFactorAlhpa, fRadian, bCenter, fscalX, fscalY );
 	}
-	
+
 	void Render2( C2DRender* p2DRender, CPoint pt, D3DCOLOR color, float fscalX = 1.0f, float fscalY = 1.0f ) {
-		p2DRender->RenderTexture2( pt, this, fscalX, fscalY, color ); 
+		p2DRender->RenderTexture2( pt, this, fscalX, fscalY, color );
 	}
 	void RenderScal2( C2DRender* p2DRender, CPoint pt, DWORD dwBlendFactorAlhpa = 255, FLOAT fscalX = 1.0, FLOAT fscalY = 1.0, D3DCOLOR color = 0 ) {
 		UNREFERENCED_PARAMETER( dwBlendFactorAlhpa );
-		p2DRender->RenderTextureColor( pt, this, fscalX, fscalY, color ); 
+		p2DRender->RenderTextureColor( pt, this, fscalX, fscalY, color );
 	}
 
-	
+
 };
 class CTexturePack
 {
@@ -247,7 +247,7 @@ public:
 	CSize m_size;
 	LPDIRECT3DTEXTURE9 m_pTexture;
 	CTexture* m_ap2DTexture;
- 
+
 	CTexturePack();
 	~CTexturePack();
 
@@ -269,7 +269,7 @@ public:
 		return &m_ap2DTexture[ dwIndex ];
 	}
 
-	void Render( C2DRender* p2DRender, CPoint pt, DWORD dwIndex, DWORD dwBlendFactorAlhpa = 255, FLOAT fScaleX=1.0f , FLOAT fScaleY=1.0f ) 
+	void Render( C2DRender* p2DRender, CPoint pt, DWORD dwIndex, DWORD dwBlendFactorAlhpa = 255, FLOAT fScaleX=1.0f , FLOAT fScaleY=1.0f )
 	{
 		if( ((int)dwIndex >= (int)m_dwNumber) || (int)dwIndex < 0 )
 		{
@@ -277,7 +277,7 @@ public:
 			return;
 		}
 
-		p2DRender->RenderTexture( pt, &m_ap2DTexture[ dwIndex ], dwBlendFactorAlhpa, fScaleX , fScaleY ); 
+		p2DRender->RenderTexture( pt, &m_ap2DTexture[ dwIndex ], dwBlendFactorAlhpa, fScaleX , fScaleY );
 	}
 };
 typedef std::map< std::string, CTexture* > CMapTexture;
@@ -298,7 +298,7 @@ public:
 	int		m_nState;
 	int		m_nCnt;
 
-	CDamageNum(D3DXVECTOR3 vPos,DWORD nNumber,DWORD nAttribute) 
+	CDamageNum(D3DXVECTOR3 vPos,DWORD nNumber,DWORD nAttribute)
 	{ m_nFrame=0; m_nNumber=nNumber; m_vPos=vPos; m_nAttribute=nAttribute; m_fY = 0.0f; m_fDy = 0.0f; m_nState = 0; m_nCnt = 0; }
 	~CDamageNum() {};
 
@@ -332,4 +332,3 @@ public:
 };
 #endif
 #endif
-

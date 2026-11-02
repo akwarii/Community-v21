@@ -3,17 +3,17 @@
 #include "SeasonEffect.h"
 
 
-TCHAR*	MODELELEM::GetMotion( int i ) 
-{ 
+TCHAR*	MODELELEM::GetMotion( int i )
+{
 	if( i < 0 || i >= m_nMax )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "out of range %d" ), i );
 		i = 0;
 	}
 
-	if( m_apszMotion ) 
-		return &m_apszMotion[ i * 32 ]; 
-	return NULL; 
+	if( m_apszMotion )
+		return &m_apszMotion[ i * 32 ];
+	return NULL;
 }
 
 TCHAR*	MODELELEM::getName()
@@ -40,13 +40,13 @@ void	MODELELEM::setName( const TCHAR* fileName )
 }
 
 
-static TCHAR g_szRoot[ MAX_OBJTYPE ][32] = { 
-	"obj", 
-	"ani", 
-	"ctrl", 
-	"sfx", 
-	"item", 
-	"mvr", 
+static TCHAR g_szRoot[ MAX_OBJTYPE ][32] = {
+	"obj",
+	"ani",
+	"ctrl",
+	"sfx",
+	"item",
+	"mvr",
 	"region",
 	"obj",		// ship
 	"path"
@@ -85,7 +85,7 @@ LPMODELELEM CModelMng::GetModelElem( DWORD dwType, DWORD dwIndex )
 			FLERROR_LOG( PROGRAM_NAME, _T( "out of range: type=%d, size=%d, index=%d" ), (int)dwType, m_aaModelElem[ dwType ].GetSize(), (int)dwIndex );
 		}
 	}
-	
+
 	return pElem;
 }
 void CModelMng::MakeBoneName( TCHAR* pszModelName, size_t cchModelName, DWORD dwType, DWORD dwIndex )
@@ -172,7 +172,7 @@ void CModelMng::MakeMotionName( TCHAR* pszMotionName, size_t cchMotionName, DWOR
 	FLStrcpy( pszMotionName, cchMotionName, g_szRoot[ dwType ] );
 	FLStrcat( pszMotionName, cchMotionName, "_" );
 
-	LPCTSTR lpszMotion = lpModelElem->GetMotion( dwMotion ); 
+	LPCTSTR lpszMotion = lpModelElem->GetMotion( dwMotion );
 	if( _tcschr( lpszMotion, '_' ) == NULL )
 	{
 		FLStrcat( pszMotionName, cchMotionName, lpModelElem->getName() );
@@ -183,7 +183,7 @@ void CModelMng::MakeMotionName( TCHAR* pszMotionName, size_t cchMotionName, DWOR
 	if( lpszMotion[0] == 0 )
 	{
 		dwMotion = MTI_STAND;
-		lpszMotion = lpModelElem->GetMotion( dwMotion ); 
+		lpszMotion = lpModelElem->GetMotion( dwMotion );
 	}
 
 	FLStrcat( pszMotionName, cchMotionName, lpszMotion );
@@ -202,7 +202,7 @@ BOOL CModelMng::LoadMotion( CModel* pModel, DWORD dwType, DWORD dwIndex, DWORD d
 CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, int nType, int nIndex, BOOL bParts )
 {
 	LPMODELELEM lpModelElem = GetModelElem( nType, nIndex );
-	if( lpModelElem == NULL ) 
+	if( lpModelElem == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "No info in mdlObj/mdlDyna for objtype=%d index=%d bpart=%d." ), nType, nIndex, bParts );
 		return NULL;
@@ -210,9 +210,9 @@ CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, int nType, int nInde
 
 	TCHAR szFileName[ MAX_PATH ];
 	MakeModelName( szFileName, _countof( szFileName ), nType, nIndex );
-	return LoadModel( pd3dDevice, szFileName, lpModelElem, nType, bParts ); 
+	return LoadModel( pd3dDevice, szFileName, lpModelElem, nType, bParts );
 }
-CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* lpszFileName, LPMODELELEM lpModelElem, int nType, BOOL bParts ) 
+CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* lpszFileName, LPMODELELEM lpModelElem, int nType, BOOL bParts )
 {
 	//safety
 	if( NULL == lpModelElem )
@@ -224,14 +224,14 @@ CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* lpszFileName,
 	HRESULT hr;
 	CModel* pModel = NULL;
 	int nModelType = lpModelElem->m_dwModelType;
-	
+
 	MapStrToPtrItor mapItor;
 
 	switch( nModelType )
 	{
-		case MODELTYPE_SFX: 
+		case MODELTYPE_SFX:
 		#ifndef __WORLDSERVER		// In the new version, sfx is not newed in the world.
-			pModel = new CSfxModel;		
+			pModel = new CSfxModel;
 			pModel->SetModelType( nModelType );
 			((CSfxModel*)pModel)->SetSfx( lpszFileName );
 			pModel->m_pModelElem = lpModelElem;
@@ -239,7 +239,7 @@ CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* lpszFileName,
 		#endif // not World
 			break;
 
-		case MODELTYPE_MESH: 
+		case MODELTYPE_MESH:
 			mapItor = m_mapFileToMesh.find( lpszFileName );
 			if( mapItor != m_mapFileToMesh.end() )
 			{
@@ -248,14 +248,14 @@ CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* lpszFileName,
 				{
 					if( pModel->m_pModelElem )
 						pModel->m_pModelElem->m_bUsed = TRUE;
-					else 
+					else
 					{
 						FLASSERT( 0 && "m_pModelElem is NULL" );
 						FLERROR_LOG( PROGRAM_NAME, _T( "pModel->m_pModelElem is NULL" ) );
 					}
 				}
 
-				return pModel; 
+				return pModel;
 			}
 			pModel = new CModelObject;
 			pModel->SetModelType( nModelType );
@@ -268,7 +268,7 @@ CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* lpszFileName,
 			#ifdef _DEBUG
 				if( ((CModelObject*)pModel)->GetObject3D()->m_nHavePhysique )
 					FLERROR_LOG( PROGRAM_NAME, _T( "%s is a dynamic object but is set as a static object." ), lpszFileName );
-			#endif			
+			#endif
 				bool bResult = m_mapFileToMesh.insert( MapStrToPtrType( lpszFileName, pModel ) ).second;
 				if( bResult == true )
 				{
@@ -361,7 +361,7 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 	if( script.Load( lpszFileName, FALSE ) == FALSE )
 		return FALSE;
 
-	CIndexArray< tagMODELELEM >* apModelElem; 
+	CIndexArray< tagMODELELEM >* apModelElem;
 	TCHAR szObject[48];
 	TCHAR szMotion[48];
 	UINT iType, iObject, iMotion;
@@ -379,7 +379,7 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 		while( nBrace )
 		{
 			ZeroMemory( &modelElem, sizeof( modelElem ) );
-			if( *script.token == '}' ) 
+			if( *script.token == '}' )
 			{
 				nBrace--;
 				if( nBrace > 0 )
@@ -440,7 +440,7 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 			modelElem.m_bPick = script.GetNumber();
 			modelElem.m_fScale = script.GetFloat();
 			modelElem.m_bTrans = script.GetNumber();
-			modelElem.m_bShadow = script.GetNumber();			
+			modelElem.m_bShadow = script.GetNumber();
 			modelElem.m_bReserved = 0;
 			modelElem.m_nTextureEx = script.GetNumber();
 			modelElem.m_bRenderFlag = script.GetNumber();
@@ -498,7 +498,7 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 //////////////////////////////////////////////////////////
 
 //////////////////////////////////////////////////////////
-			
+
 #ifdef __WORLDSERVER
 			if( iType != OT_SFX )	// sfx is skipped on the server
 				apModelElem->SetAt( iObject, &modelElem );
@@ -514,4 +514,3 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
 
 	return TRUE;
 }
-

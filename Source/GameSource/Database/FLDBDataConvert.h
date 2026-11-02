@@ -33,4 +33,3 @@ class FLDBDataConvert
 #define		g_kFLDBDataConvert		FLDBDataConvert::GetInstance()
 
 #endif // __FLDABADATACONVERT_H__
-

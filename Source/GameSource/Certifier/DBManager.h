@@ -21,7 +21,7 @@
 const DWORD			DEFAULT_DB_WORKER_THREAD_NUM = 8;
 
 enum QUERYMODE
-{	
+{
 	CERTIFY	= 1,
 	CLOSE_EXISTING_CONNECTION,
 	CERTIFY_ACK,				// Authentication result
@@ -130,7 +130,7 @@ private:
 	TCHAR							m_szLogin_DSN_Name[256];
 	TCHAR							m_szLogin_DB_AdminId[256];
 	TCHAR							m_szLogin_PWD[256];
-	
+
 
 public:
 	CDbManager();
@@ -168,7 +168,7 @@ public:
 	//////////////////////////////////////////////////////////////////////////
 	// BEGIN110119
 
-	bool	DBQryAccount( CQuery* pQuery, LPDB_OVERLAPPED_PLUS pData );		
+	bool	DBQryAccount( CQuery* pQuery, LPDB_OVERLAPPED_PLUS pData );
 	bool	Query_Account( CQuery & query, const LPDB_OVERLAPPED_PLUS pData );
 
 	// END110119

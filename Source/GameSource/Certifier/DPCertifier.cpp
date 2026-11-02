@@ -76,7 +76,7 @@ void CDPCertifier::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/
 void CDPCertifier::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID dpid )
 {
 	CAr ar( (LPBYTE)lpMsg, dwMsgSize );
-	
+
 	if( dwMsgSize < 4 )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "PACKET//0" ) );
@@ -93,12 +93,12 @@ void CDPCertifier::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 // For Thailand, send the remaining time until the coming 22:00 in seconds.
 long GetPlayLeftTime( BYTE cbAccountFlag )
 {
-	if( cbAccountFlag & ACCOUNT_FLAG_18 )	// Adults are not cut off at 22:00, so do not notify the time 
-		return 0;		
+	if( cbAccountFlag & ACCOUNT_FLAG_18 )	// Adults are not cut off at 22:00, so do not notify the time
+		return 0;
 
 	CTime cur = CTime::GetCurrentTime();
-	
-	CTimeSpan span; 
+
+	CTimeSpan span;
 	if( cur.GetHour() < 22 )
 	{
 		CTime target( cur.GetYear(), cur.GetMonth(), cur.GetDay(), 22, 0, 0 );
@@ -109,7 +109,7 @@ long GetPlayLeftTime( BYTE cbAccountFlag )
 		CTime target( cur.GetYear(), cur.GetMonth(), cur.GetDay(), 24, 0, 0 );
 		span = target - cur;
 
-		CTimeSpan ts( 0, 22, 0, 0 ); 
+		CTimeSpan ts( 0, 22, 0, 0 );
 		span += ts;
 	}
 
@@ -124,9 +124,9 @@ void CDPCertifier::SendCertifyAck( DPID dpId, DWORD dwAuthKey, BYTE cbAccountFla
 
 	char	temp[MAX_ACCOUNT];
 	FLSPrintf( temp, _countof( temp ), "%s %d", szGPotatoNo, nGPotatoNo );
-	
+
 	if ( nGPotatoNo )	ar.WriteString( temp );
-	else				ar.WriteString( szGPotatoNo );	
+	else				ar.WriteString( szGPotatoNo );
 
 	ar.WriteString( szCheck );
 
@@ -149,7 +149,7 @@ void CDPCertifier::SendError( LONG lError, DPID dpId )
 	BEFORESEND( ar, PACKETTYPE_ERROR );
 	ar << lError;
 	SEND( ar, this, dpId );
-//	DestroyPlayer( dpId ); the pain of being unable to call shutdown 
+//	DestroyPlayer( dpId ); the pain of being unable to call shutdown
 }
 
 void CDPCertifier::SendErrorString( const char* szError, DPID dpid )
@@ -259,7 +259,7 @@ void CDPCertifier::OnCertify( CAr & ar, DPID dpid, LPBYTE /*lpBuf*/, u_long /*uB
 	FLStrLowercase( pData->AuthInfo.AccountInfo.szAccount, _countof( pData->AuthInfo.AccountInfo.szAccount ) );
 	FLStrcpy( pData->AuthInfo.AccountInfo.szPassword, _countof( pData->AuthInfo.AccountInfo.szPassword ), pszPwd );
 	FLStrcpy( pData->AuthInfo.AccountInfo.szSessionPwd, _countof( pData->AuthInfo.AccountInfo.szSessionPwd ), pszSessionPwd );
-	
+
 	pData->AuthInfo.AccountInfo.nSiteValue	= nSiteValue;
 	pData->AuthInfo.dwIP					= GetPlayerAddr( dpid );
 	pData->AuthInfo.dpId					= dpid;
@@ -287,7 +287,7 @@ void CDPCertifier::OnCloseExistingConnection( CAr & ar, DPID dpid, LPBYTE /*lpBu
 	int nSiteValue	= 0;
 	char pszAccount[MAX_ACCOUNT] = { 0, };
 	char pszPwd[MAX_ENCRYPT_PWD] = { 0, };
-	
+
 	ar >> nSiteValue;
 	ar.ReadString( pszAccount, _countof( pszAccount ) );
 	ar.ReadString( pszPwd, _countof( pszPwd ) );
@@ -311,7 +311,7 @@ void CDPCertifier::OnError( CAr & ar, DPID dpid, LPBYTE /*lpBuf*/, u_long /*uBuf
 {
 	int nError = 0;
 	ar >> nError;
-	
+
 	////	FLSnapshot_LoginAck ack;
 	////	ack.m_eResult		= E_LOGIN_SHUTDOWN_RULE;
 	////	SendPacket( dpid, &ack );

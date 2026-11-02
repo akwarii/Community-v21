@@ -45,8 +45,8 @@ DWORD CNeuzEnemy::Find( OBJID objid )
 	{
 		return it->second;
 	}
-	
-	return 0;	
+
+	return 0;
 }
 
 BOOL CNeuzEnemy::IsPKing( OBJID objid )

@@ -25,7 +25,7 @@ using namespace WndButton;
 
 //---------------------------------------------------------------------------------------------
 // Constructor
-// ##	A menu is put into m_wndAray on creation, but its screen coordinates are global. 
+// ##	A menu is put into m_wndAray on creation, but its screen coordinates are global.
 //		So m_rectWindow and m_rectClient are coordinates on the screen and can be used directly.
 //---------------------------------------------------------------------------------------------
 CWndMenu::CWndMenu()
@@ -50,7 +50,7 @@ CWndMenu::~CWndMenu()
 //---------------------------------------------------------------------------------------------
 // Create menu
 // param	: parent window
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndMenu::CreateMenu( CWndBase* pWndParent )
 {
@@ -64,10 +64,10 @@ BOOL CWndMenu::CreateMenu( CWndBase* pWndParent )
 //---------------------------------------------------------------------------------------------
 // Delete menu
 // param	: nPosition, nFlags
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndMenu::DeleteMenu(UINT nPosition, UINT nFlags)
-{	
+{
 	SAFE_DELETE_CONST( GetMenuItem( nPosition ) );
 
 	m_awndMenuItem.RemoveAt( nPosition );
@@ -79,13 +79,13 @@ BOOL CWndMenu::DeleteMenu(UINT nPosition, UINT nFlags)
 
 		CRect rtRect = pWndMenuItem->GetWindowRect( TRUE );
 		rtRect.OffsetRect( 0, -ICONIMAGE_SIZE);
-		pWndMenuItem->SetWndRect( rtRect );  
+		pWndMenuItem->SetWndRect( rtRect );
 	}
 
 	CRect rtRect( GetWindowRect(TRUE) );
 	rtRect.OffsetRect( 0, ICONIMAGE_SIZE);
 	rtRect.bottom -= ICONIMAGE_SIZE;
-	SetWndRect( rtRect );  
+	SetWndRect( rtRect );
 
 	return TRUE;
 }
@@ -94,10 +94,10 @@ BOOL CWndMenu::DeleteMenu(UINT nPosition, UINT nFlags)
 //---------------------------------------------------------------------------------------------
 // Delete all menus
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMenu::DeleteAllMenu()
-{	
+{
 	for( int i = 0; i < m_awndMenuItem.GetSize(); i++)
 		SAFE_DELETE_CONST( GetMenuItem( i ) );
 
@@ -110,7 +110,7 @@ void CWndMenu::DeleteAllMenu()
 //---------------------------------------------------------------------------------------------
 // Set submenu visibility
 // param	: visibility
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMenu::SetVisibleSub( BOOL bVisible )
 {
@@ -126,7 +126,7 @@ void CWndMenu::SetVisibleSub( BOOL bVisible )
 //---------------------------------------------------------------------------------------------
 // Set all submenu visibility
 // param	: visibility
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMenu::SetVisibleAllMenu( BOOL bVisible )
 {
@@ -152,7 +152,7 @@ void CWndMenu::SetVisibleAllMenu( BOOL bVisible )
 //---------------------------------------------------------------------------------------------
 // Add menu
 // param	: visibility
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 CWndButton* CWndMenu::AppendMenu(UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewItem )
 {
@@ -165,7 +165,7 @@ CWndButton* CWndMenu::AppendMenu(UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewIt
 	{
 		int nCount = m_awndMenuItem.GetSize();
 		CSize size = m_pFont->GetTextExtent( lpszNewItem );
-	
+
 		if( size.cx + 60 > m_nLargeWidth )
 			m_nLargeWidth = size.cx + 60;
 
@@ -177,13 +177,13 @@ CWndButton* CWndMenu::AppendMenu(UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewIt
 		{
 			pWndButton = (CWndButton*)m_awndMenuItem.GetAt( i );
 			CRect rect = pWndButton->GetWindowRect( TRUE );
-			rect.right = rect.left + m_nLargeWidth; 
+			rect.right = rect.left + m_nLargeWidth;
 			pWndButton->SetWndRect( rect );
 		}
 
 		SetWndRect( CRect( 0, 0, m_nLargeWidth, 5 + 5 + ( ( nCount + 1 ) * 22 ) ) );
 	}
-	
+
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 	{
 		CSize	StringSize( m_pFont->GetTextExtent( lpszNewItem ) );
@@ -191,7 +191,7 @@ CWndButton* CWndMenu::AppendMenu(UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewIt
 		WORD	wButtonWidth( static_cast<WORD>( ICONIMAGE_SIZE + StringSize.cx + HOTKEY_OFFSET + BUTTONWIDTH_ADDSIZE ) );
 
 		// Check button width
-		if( wButtonWidth > m_wButtonWidth )	
+		if( wButtonWidth > m_wButtonWidth )
 			m_wButtonWidth = wButtonWidth;
 
 		// Apply the changed width to other buttons
@@ -201,7 +201,7 @@ CWndButton* CWndMenu::AppendMenu(UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewIt
 			FLERROR_ASSERT_LOG_DO( pWndButton, continue, _T("[Window Menu] Menu button item pointer is invalid.") );
 
 			CRect rtRect = pWndButton->GetWindowRect( TRUE );
-			rtRect.right = rtRect.left + m_wButtonWidth; 
+			rtRect.right = rtRect.left + m_wButtonWidth;
 			pWndButton->SetWndRect( rtRect );
 		}
 
@@ -209,7 +209,7 @@ CWndButton* CWndMenu::AppendMenu(UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewIt
 		WORD	wTotalButtonBetweenSize( ((wCurrentMenuItemCount * 2) + 1) * BUTTON_BETWEEN_SIZE );
 
 		WORD	wTop( BUTTON_TOP_OFFSET + wTotalButtonBetweenSize + wTotalButtonHeightSize);
-		WORD	wLeft( BUTTON_LEFT_OFFSET ); 
+		WORD	wLeft( BUTTON_LEFT_OFFSET );
 		WORD	wRight( BUTTON_LEFT_OFFSET + m_wButtonWidth );
 		WORD	wBottton( wTop + BUTTON_HEIGHT_SIZE );
 
@@ -235,7 +235,7 @@ CWndButton* CWndMenu::AppendMenu(UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewIt
 		}
 
 		WORD	nWndRight( wWndWidth + wWndAddSize );
-		WORD	nWndBottom( BUTTON_TOP_OFFSET + BUTTON_BOTTOM_OFFSET + wTotalButtonBetweenSize + wTotalButtonHeightSize + BUTTON_HEIGHT_SIZE ); 
+		WORD	nWndBottom( BUTTON_TOP_OFFSET + BUTTON_BOTTOM_OFFSET + wTotalButtonBetweenSize + wTotalButtonHeightSize + BUTTON_HEIGHT_SIZE );
 
 		SetWndRect( CRect( 0, 0, nWndRight, nWndBottom ) );
 	}
@@ -247,7 +247,7 @@ CWndButton* CWndMenu::AppendMenu(UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewIt
 //---------------------------------------------------------------------------------------------
 // Insert menu
 // param	: visibility
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 BOOL CWndMenu::InsertMenu(UINT nPosition, UINT nFlags, UINT nIDNewItem,	LPCTSTR lpszNewItem )
 {
@@ -256,22 +256,22 @@ BOOL CWndMenu::InsertMenu(UINT nPosition, UINT nFlags, UINT nIDNewItem,	LPCTSTR 
 		CWndButton* pWndButton = new CWndButton;
 		pWndButton->Create(lpszNewItem, WBS_MENUITEM | WBS_HIGHLIGHT, CRect( 5, 50 + 5 + ( nPosition * 22 ), 175, 50 + 5 + ( nPosition * 22 ) + 20 ), this, nIDNewItem );
 		pWndButton->DelWndStyle( WBS_NODRAWFRAME );
-		
+
 		m_awndMenuItem.InsertAt( nPosition, pWndButton );
-		
+
 		for( int i = nPosition + 1; i < m_awndMenuItem.GetSize(); i++)
 		{
 			CWndButton* pWndMenuItem = GetMenuItem( i );
 			CRect rect = pWndMenuItem->GetWindowRect(TRUE);
 			rect.OffsetRect( 0, 22);
-			pWndMenuItem->SetWndRect( rect );  
+			pWndMenuItem->SetWndRect( rect );
 		}
 		CRect rect = GetWindowRect(TRUE);
 		rect.OffsetRect( 0, -22);
 		rect.bottom += 22;
-		SetWndRect( rect );  
+		SetWndRect( rect );
 	}
-		
+
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 	{
 		CSize	StringSize( m_pFont->GetTextExtent( lpszNewItem ) );
@@ -286,13 +286,13 @@ BOOL CWndMenu::InsertMenu(UINT nPosition, UINT nFlags, UINT nIDNewItem,	LPCTSTR 
 			FLERROR_ASSERT_LOG_DO( pWndButton, continue, _T("[Window Menu] Menu button item pointer is invalid.") );
 
 			CRect rtRect = pWndButton->GetWindowRect( TRUE );
-			rtRect.right = rtRect.left + m_wButtonWidth; 
+			rtRect.right = rtRect.left + m_wButtonWidth;
 			pWndButton->SetWndRect( rtRect );
 		}
 
 		CWndButton* pWndButton = new CWndButton;
 		FLERROR_ASSERT_LOG_RETURN( pWndButton, FALSE, _T("[Window Menu] Window button pointer is invalid.") );
-		
+
 		CWndButton* pWndMenuItem = GetMenuItem( nPosition );
 		FLERROR_ASSERT_LOG_RETURN( pWndMenuItem, FALSE, _T("[Window Menu] Menu item not found - position [ %u ]"), nPosition );
 
@@ -305,10 +305,10 @@ BOOL CWndMenu::InsertMenu(UINT nPosition, UINT nFlags, UINT nIDNewItem,	LPCTSTR 
 		{
 			CWndButton* pWndMenuItem = GetMenuItem( nIndex );
 			FLERROR_ASSERT_LOG_DO( pWndButton, continue, _T("[Window Menu] Menu button item pointer is invalid.") );
-		
+
 			CRect rtRect = pWndMenuItem->GetWindowRect( TRUE );
 			rtRect.OffsetRect( 0, BUTTON_HEIGHT_SIZE + ( BUTTON_BETWEEN_SIZE * 2 ) );
-			pWndMenuItem->SetWndRect( rtRect );  
+			pWndMenuItem->SetWndRect( rtRect );
 		}
 
 		// Create window
@@ -331,7 +331,7 @@ BOOL CWndMenu::InsertMenu(UINT nPosition, UINT nFlags, UINT nIDNewItem,	LPCTSTR 
 
 
 		WORD	nWndRight( wWndWidth + wWndAddSize );
-		WORD	nWndBottom( BUTTON_TOP_OFFSET + BUTTON_BOTTOM_OFFSET + wTotalButtonBetweenSize + wTotalButtonHeightSize + BUTTON_HEIGHT_SIZE ); 
+		WORD	nWndBottom( BUTTON_TOP_OFFSET + BUTTON_BOTTOM_OFFSET + wTotalButtonBetweenSize + wTotalButtonHeightSize + BUTTON_HEIGHT_SIZE );
 
 		SetWndRect( CRect( 0, 0, nWndRight, nWndBottom ) );
 	}
@@ -343,7 +343,7 @@ BOOL CWndMenu::InsertMenu(UINT nPosition, UINT nFlags, UINT nIDNewItem,	LPCTSTR 
 //---------------------------------------------------------------------------------------------
 // Initialization
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMenu::OnInitialUpdate()
 {
@@ -355,7 +355,7 @@ void CWndMenu::OnInitialUpdate()
 //---------------------------------------------------------------------------------------------
 // Load background texture
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMenu::LoadBackgroundTexture()
 {
@@ -365,17 +365,17 @@ void CWndMenu::LoadBackgroundTexture()
 	{
 		strTexture.Format( _T("WndTile%02d.tga"), nIndex );
 		m_pTextureBackground[nIndex] = m_textureMng.AddTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexture ), WNDCOLOR_DEFAULT_KEY, TRUE );
-		FLERROR_ASSERT_LOG_DO( m_pTextureBackground[nIndex],	continue, _T("[Window Combo Box] Failed to create background texture - [ %s ]."), strTexture.GetString() );	
+		FLERROR_ASSERT_LOG_DO( m_pTextureBackground[nIndex],	continue, _T("[Window Combo Box] Failed to create background texture - [ %s ]."), strTexture.GetString() );
 
 		strTexture = _T("");
-	}	
+	}
 }
 
 
 //---------------------------------------------------------------------------------------------
 // Draw
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMenu::PaintFrame( C2DRender* p2DRender )
 {
@@ -390,7 +390,7 @@ void CWndMenu::PaintFrame( C2DRender* p2DRender )
 //---------------------------------------------------------------------------------------------
 // When erasing the background
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 BOOL CWndMenu::OnEraseBkgnd( C2DRender* p2DRender )
 {
@@ -402,9 +402,9 @@ BOOL CWndMenu::OnEraseBkgnd( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// Draw background 
+// Draw background
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMenu::DrawBackground( C2DRender* p2DRender )
 {
@@ -412,10 +412,10 @@ void CWndMenu::DrawBackground( C2DRender* p2DRender )
 		return ;
 
 	CTexture* pTexture = m_pTextureBackground[0];
-	FLERROR_ASSERT_LOG_RETURN_VOID( pTexture, _T("[Window Combo Box] Background texture pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pTexture, _T("[Window Combo Box] Background texture pointer is invalid.") );
 
 	CRect rtRect = GetWindowRect();
-	
+
 	int nWidthCount( rtRect.Width() / pTexture->m_size.cx );
 	int nHeightCount( (rtRect.Height() / pTexture->m_size.cy) + 1);
 	int nRemainHeight( pTexture->m_size.cy - ( rtRect.Height() % pTexture->m_size.cy ) );
@@ -433,26 +433,26 @@ void CWndMenu::DrawBackground( C2DRender* p2DRender )
 					m_pTextureBackground[ 2 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 				else
 					m_pTextureBackground[ 1 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
-			
+
 			}
 			else if( nHeight == (nHeightCount - 1) )	// Draw last line
 			{
 				if( nWidth == 0 )
 					m_pTextureBackground[ 9 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
-				
+
 				else if( nWidth == (nWidthCount - 1) )
 					m_pTextureBackground[ 11 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 				else
 					m_pTextureBackground[ 10 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 			}
-			else if( nHeight == (nHeightCount - 2) )	// Draw line just above the last	
+			else if( nHeight == (nHeightCount - 2) )	// Draw line just above the last
 			{
-				// When the window size is not evenly divisible by the background texture size 
+				// When the window size is not evenly divisible by the background texture size
 				// Move the bottom line and the line just above it up to match the background texture size
 				if( nWidth == 0 )
 				{
 					p2DRender->RenderTextureUVEx(	ptLeftTop,
-													CPoint( m_pTextureBackground[ 6 ]->m_size.cx, m_pTextureBackground[ 6 ]->m_size.cy - nRemainHeight ), 
+													CPoint( m_pTextureBackground[ 6 ]->m_size.cx, m_pTextureBackground[ 6 ]->m_size.cy - nRemainHeight ),
 													m_pTextureBackground[ 6 ],
 													0.0f,
 													0.0f,
@@ -463,7 +463,7 @@ void CWndMenu::DrawBackground( C2DRender* p2DRender )
 				else if( nWidth == (nWidthCount - 1) )
 				{
 					p2DRender->RenderTextureUVEx(	ptLeftTop,
-													CPoint( m_pTextureBackground[ 8 ]->m_size.cx, m_pTextureBackground[ 8 ]->m_size.cy - nRemainHeight ), 
+													CPoint( m_pTextureBackground[ 8 ]->m_size.cx, m_pTextureBackground[ 8 ]->m_size.cy - nRemainHeight ),
 													m_pTextureBackground[ 8 ],
 													0.0f,
 													0.0f,
@@ -474,7 +474,7 @@ void CWndMenu::DrawBackground( C2DRender* p2DRender )
 				else
 				{
 					p2DRender->RenderTextureUVEx(	ptLeftTop,
-													CPoint( m_pTextureBackground[ 7 ]->m_size.cx, m_pTextureBackground[ 7 ]->m_size.cy - nRemainHeight ), 
+													CPoint( m_pTextureBackground[ 7 ]->m_size.cx, m_pTextureBackground[ 7 ]->m_size.cy - nRemainHeight ),
 													m_pTextureBackground[ 7 ],
 													0.0f,
 													0.0f,
@@ -492,7 +492,7 @@ void CWndMenu::DrawBackground( C2DRender* p2DRender )
 				else
 					m_pTextureBackground[ 7 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 			}
-			ptLeftTop.x += pTexture->m_size.cx;	
+			ptLeftTop.x += pTexture->m_size.cx;
 		}
 		ptLeftTop.x = rtRect.left;
 		ptLeftTop.y += pTexture->m_size.cy;
@@ -543,7 +543,7 @@ BOOL CWndMenu::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 	return bResult;
 }
 BOOL CWndMenu::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
-{	
+{
 	//gmpbigsun: Block message propagation for guild housing control objects, because they must work in a new way...
 	if( MMI_GHOUSE_INFO == nID )
 	{
@@ -551,7 +551,7 @@ BOOL CWndMenu::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		CWndGuildHousing* pWnd = (CWndGuildHousing*)g_WndMng.GetApplet( APP_GH_FURNITURE_STORAGE );
 		if( !pWnd )
 		{
-			g_WndMng.CreateApplet( APP_GH_FURNITURE_STORAGE ); 
+			g_WndMng.CreateApplet( APP_GH_FURNITURE_STORAGE );
 			pWnd = (CWndGuildHousing*)g_WndMng.GetApplet( APP_GH_FURNITURE_STORAGE );
 			FLASSERT( pWnd );
 
@@ -564,7 +564,7 @@ BOOL CWndMenu::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		GuildHouse->Reset( );
 		return TRUE;
 	}
-	else if( MMI_GHOUSE_RECALL == nID )		//Retrieve 
+	else if( MMI_GHOUSE_RECALL == nID )		//Retrieve
 	{
 		GuildHouse->Remove( );
 		return TRUE;
@@ -581,7 +581,7 @@ BOOL CWndMenu::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 }
 
 void CWndMenu::SetWndRect( CRect rectWnd, BOOL bOnSize )
-{	
+{
 	//gmpbigsun( 20110322 ) --BEGIN
 	//#0012525: [Domestic_Test server_17th] The UI (trade, party invite, etc.) shown when right-clicking another player (PC) appears cut off.
 	CWndBase* pWndWorld = g_WndMng.GetWndBase( APP_WORLD );
@@ -615,8 +615,6 @@ void CWndMenu::SetWndRect( CRect rectWnd, BOOL bOnSize )
 	m_rectLayout = m_rectClient;
 	if( bOnSize && ( rectOld.Width() != m_rectClient.Width() || rectOld.Height() != m_rectClient.Height() ) )
 		OnSize( 0, m_rectClient.Width(), m_rectClient.Height() );
-	
+
 	MakeVertexBuffer();
 }
-
-

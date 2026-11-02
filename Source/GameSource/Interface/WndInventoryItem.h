@@ -1,5 +1,5 @@
 
-#pragma once 
+#pragma once
 
 namespace WndInventoryItem
 {
@@ -57,8 +57,8 @@ public:
 	virtual BOOL								Process( void );
 	virtual	void 								OnInitialUpdate( void );
 	virtual void 								OnDraw( C2DRender* p2DRender );
-	virtual BOOL								OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual BOOL								OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL								OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual BOOL								OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL								OnDropIcon( LPSHORTCUT pShortcut, CPoint point );
 	virtual void								OnMouseMove( UINT nFlags, CPoint point );
 	virtual void								OnLButtonDown( UINT nFlags, CPoint point );
@@ -101,7 +101,7 @@ private:
 	eItemType									m_eCurrentItemType;
 	eItemSlot									m_eCurrentItemSlot;
 
-	CWndButton*									m_pButtonItemArrange;									
+	CWndButton*									m_pButtonItemArrange;
 	CWndButton*									m_pButtonItemType[ eItemType_Max ];
 	CWndButton*									m_pButtonItemSlot[ eItemSlot_Max ];
 

@@ -64,7 +64,7 @@ private:
 
 ////////////////////////////////////////////////////////////////////////////////
 // namespace	post	{
-// 
+//
 // 	//neodeath : The Mail part is annoying, so this is a stopgap code
 // 	void	ExecCooperativeContributions_RewarItemByMail( CQuery & Query, const u_long idReceiver, const DWORD dwContributionID, const FLTm tExpire
 // 					, const DWORD dwItemId, const int nItemNum, const char * szTitle, const char * szText );

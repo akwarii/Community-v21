@@ -2,7 +2,7 @@
 #include "StdAfx.h"
 
 #include <stdio.h>
-#include <tchar.h> 
+#include <tchar.h>
 #include <d3dx9.h>
 
 #include "d3dfont.h"
@@ -39,12 +39,12 @@ CD3DFontAPI::CD3DFontAPI( const TCHAR* strFontName, DWORD dwHeight, DWORD dwFlag
 
     m_pFont       = NULL;
     m_pD3DXSprite = NULL;
-	
+
 	m_nOutLine = 0;
 
 	m_dwColor = 0xffffffff;
 	m_dwBgColor = 0xff000000;
-	
+
 }
 
 
@@ -72,8 +72,8 @@ HRESULT CD3DFontAPI::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 	DWORD dwGreen = ( m_dwBgColor & 0x0000ff00 ) >> ( 8 + 4 );
 	DWORD dwBlue  = ( m_dwBgColor & 0x000000ff ) >> 4;
 	m_dwBgColor = ( dwRed << 8 ) | ( dwGreen << 4 ) | dwBlue;
-	
-	// Convert DWORD color to WORD color 
+
+	// Convert DWORD color to WORD color
 	dwRed   = ( m_dwColor & 0x00ff0000 ) >> ( 16 + 4 );
 	dwGreen = ( m_dwColor & 0x0000ff00 ) >> ( 8 + 4 );
 	dwBlue  = ( m_dwColor & 0x000000ff ) >> 4;
@@ -82,11 +82,11 @@ HRESULT CD3DFontAPI::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	HRESULT hr;
     int nHeight;
-	
+
     HDC hDC = GetDC( NULL );
     int nLogPixelsY = GetDeviceCaps(hDC, LOGPIXELSY);
     ReleaseDC( NULL, hDC );
-	
+
 	int nH = m_dwFontHeight;
 
 
@@ -107,14 +107,14 @@ HRESULT CD3DFontAPI::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	/*
     nHeight = -nH * nLogPixelsY / 72;
-    if( FAILED( hr = D3DXCreateFont( m_pd3dDevice, nHeight, 0, FW_MEDIUM, 0, FALSE, DEFAULT_CHARSET, 
-		OUT_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE, 
+    if( FAILED( hr = D3DXCreateFont( m_pd3dDevice, nHeight, 0, FW_MEDIUM, 0, FALSE, DEFAULT_CHARSET,
+		OUT_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE,
 		TEXT("MS Sans Serif"), &m_pFont2 ) ) )
         return hr;
-	
+
     nHeight = -nH * nLogPixelsY / 72;
-    if( FAILED( hr = D3DXCreateFont( m_pd3dDevice, nHeight, 0, FW_MEDIUM, 0, FALSE, DEFAULT_CHARSET, 
-		OUT_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE, 
+    if( FAILED( hr = D3DXCreateFont( m_pd3dDevice, nHeight, 0, FW_MEDIUM, 0, FALSE, DEFAULT_CHARSET,
+		OUT_DEFAULT_PRECIS, DEFAULT_QUALITY, DEFAULT_PITCH | FF_DONTCARE,
 		TEXT("MS Sans Serif"), &m_pStatsFont ) ) )
         return hr;
 	*/
@@ -125,7 +125,7 @@ HRESULT CD3DFontAPI::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 	GetTextExtentPoint32(  m_pFont->GetDC(), "Ȱ", 2, &m_sizeBitmap );
 	m_dwMaxHeight = m_sizeBitmap.cy;//+ ( m_nOutLine * 2 );
 
-	
+
 	return S_OK;
 }
 //-----------------------------------------------------------------------------
@@ -134,7 +134,7 @@ HRESULT CD3DFontAPI::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 //-----------------------------------------------------------------------------
 HRESULT CD3DFontAPI::RestoreDeviceObjects()
 {
-	
+
     // Restore the fonts
 	if( m_pFont )
 		m_pFont->OnResetDevice();
@@ -144,20 +144,20 @@ HRESULT CD3DFontAPI::RestoreDeviceObjects()
 		m_pD3DXSprite->OnResetDevice();
 
 
-	
+
     // Restore the textures
 /*    m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
     m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
     m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE );
     m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
     m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
-	
+
     m_pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
     m_pd3dDevice->SetRenderState( D3DRS_DITHERENABLE, TRUE );
     m_pd3dDevice->SetRenderState( D3DRS_SPECULARENABLE, TRUE );
     m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );
     m_pd3dDevice->SetRenderState( D3DRS_AMBIENT, 0x80808080);
-*/	
+*/
     return S_OK;
 }
 
@@ -176,10 +176,10 @@ HRESULT CD3DFontAPI::InvalidateDeviceObjects()
 		m_pFont->OnLostDevice();
 
 
-	
+
 	if( m_pD3DXSprite )
 		m_pD3DXSprite->OnLostDevice();
-	
+
     return S_OK;
 }
 
@@ -194,23 +194,23 @@ HRESULT CD3DFontAPI::DeleteDeviceObjects()
 {
 	SAFE_RELEASE( m_pFont );
     SAFE_RELEASE( m_pD3DXSprite );
-	
-	
+
+
     return S_OK;
 }
 
 HRESULT CD3DFontAPI::GetTextExtent( const TCHAR* strText, SIZE* pSize )
 {
-	SIZE size; 
-	
+	SIZE size;
+
 	int nOffset  = 0;
 	int nOffNext = 0;
 	CString str = strText;
 	std::vector<CString> OffsetIndex;
 	OffsetIndex.clear();
-	
+
 	nOffNext = str.Find( '\n', nOffset );
-	
+
 	if( nOffNext == -1 )
 		OffsetIndex.push_back( str );
 	else
@@ -218,16 +218,16 @@ HRESULT CD3DFontAPI::GetTextExtent( const TCHAR* strText, SIZE* pSize )
 		while( nOffNext != -1 )
 		{
 			nOffNext = str.Find( '\n', nOffset );
-			
+
 			if( nOffNext == -1 )
 				OffsetIndex.push_back( str.Mid( nOffset, str.GetLength() -nOffset ) );
 			else
 				OffsetIndex.push_back( str.Mid( nOffset, nOffNext-nOffset ) );
-			
+
 			nOffset = nOffNext+1;
 		}
 	}
-	
+
 	int nIndex  = 0;
 	int nMaxLen = 0;
 	for( int i=0; i<(int)( OffsetIndex.size() ); i++ )
@@ -240,7 +240,7 @@ HRESULT CD3DFontAPI::GetTextExtent( const TCHAR* strText, SIZE* pSize )
 	}
 	//	100805	CSTRING GETBUFFER
 	::GetTextExtentPoint32( m_pFont->GetDC(), (LPCTSTR)OffsetIndex[ nIndex ].GetString(), strlen( OffsetIndex[ nIndex ].GetString() ), &size );
-	
+
 	size.cy = OffsetIndex.size() * m_dwMaxHeight;
 
 	*pSize = size;
@@ -267,7 +267,7 @@ HRESULT CD3DFontAPI::DrawText( FLOAT sx, FLOAT sy, FLOAT fXScale, FLOAT fYScale,
 	RECT rc;
 	FLOAT a, r, g, b;
 
-/*	
+/*
 	a = ((dwColor>>12) & 0x0f) / 16.f;
 	r = ((dwColor>>8) & 0x0f) / 16.f;
 	g = ((dwColor>>4) & 0x0f)  / 16.f;
@@ -288,7 +288,7 @@ HRESULT CD3DFontAPI::DrawText( FLOAT sx, FLOAT sy, FLOAT fXScale, FLOAT fYScale,
 
 	sx /= fXScale;
 	sy /= fYScale;
-	SetRect( &rc, (int)( sx ), (int)( sy ), 0, 0 );        
+	SetRect( &rc, (int)( sx ), (int)( sy ), 0, 0 );
 
 	if( m_nOutLine )
 	{
@@ -299,29 +299,29 @@ HRESULT CD3DFontAPI::DrawText( FLOAT sx, FLOAT sy, FLOAT fXScale, FLOAT fYScale,
 		g_b = ((m_dwBgColor>>4) & 0xf)  / 16.f;
 		b_b = ((m_dwBgColor) & 0xf)     / 16.f;
 
-		SetRect( &rc, (int)( sx+m_nOutLine ), (int)( sy+m_nOutLine ), 0, 0 );        
-		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) ); 
-		SetRect( &rc, (int)( sx-m_nOutLine ), (int)( sy-m_nOutLine ), 0, 0 );        
-		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) ); 
-		SetRect( &rc, (int)( sx-m_nOutLine ), (int)( sy+m_nOutLine ), 0, 0 );        
-		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) ); 
-		SetRect( &rc, (int)( sx+m_nOutLine ), (int)( sy-m_nOutLine ), 0, 0 );        
-		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) ); 
-		SetRect( &rc, (int)( sx+m_nOutLine ), (int)( sy+0 ), 0, 0 );        
-		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) ); 
-		SetRect( &rc, (int)( sx-m_nOutLine ), (int)( sy+0 ), 0, 0 );        
-		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) ); 
-		SetRect( &rc, (int)( sx+0 ), (int)( sy-m_nOutLine ), 0, 0 );        
-		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) ); 
-		SetRect( &rc, (int)( sx-0 ), (int)( sy+m_nOutLine ), 0, 0 );        
-		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) ); 
+		SetRect( &rc, (int)( sx+m_nOutLine ), (int)( sy+m_nOutLine ), 0, 0 );
+		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) );
+		SetRect( &rc, (int)( sx-m_nOutLine ), (int)( sy-m_nOutLine ), 0, 0 );
+		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) );
+		SetRect( &rc, (int)( sx-m_nOutLine ), (int)( sy+m_nOutLine ), 0, 0 );
+		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) );
+		SetRect( &rc, (int)( sx+m_nOutLine ), (int)( sy-m_nOutLine ), 0, 0 );
+		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) );
+		SetRect( &rc, (int)( sx+m_nOutLine ), (int)( sy+0 ), 0, 0 );
+		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) );
+		SetRect( &rc, (int)( sx-m_nOutLine ), (int)( sy+0 ), 0, 0 );
+		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) );
+		SetRect( &rc, (int)( sx+0 ), (int)( sy-m_nOutLine ), 0, 0 );
+		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) );
+		SetRect( &rc, (int)( sx-0 ), (int)( sy+m_nOutLine ), 0, 0 );
+		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r_b,g_b,b_b,a ) );
 
-		SetRect( &rc, (int)( sx ), (int)( sy ), 0, 0 );        
-		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r,g,b,a ) ); 
+		SetRect( &rc, (int)( sx ), (int)( sy ), 0, 0 );
+		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, D3DXCOLOR( r,g,b,a ) );
 	}
 	else
 	{
-		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, dwColor ); 
+		m_pFont->DrawText( m_pD3DXSprite, strText, -1, &rc, DT_NOCLIP, dwColor );
 	}
 	m_pD3DXSprite->End();
 	m_pD3DXSprite->SetTransform(&m_World );
@@ -329,7 +329,7 @@ HRESULT CD3DFontAPI::DrawText( FLOAT sx, FLOAT sy, FLOAT fXScale, FLOAT fYScale,
 	return S_OK;
 }
 
-#if defined( __CLIENT) 
+#if defined( __CLIENT)
 HRESULT CD3DFontAPI::DrawText( FLOAT sx, FLOAT sy, DWORD dwColor,
 						   CEditString& strEditString, int nPos, int nLine, int nLineSpace, DWORD dwFlags )
 {
@@ -344,19 +344,19 @@ HRESULT CD3DFontAPI::DrawText( FLOAT sx, FLOAT sy, FLOAT fXScale, FLOAT fYScale,
         m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
         m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
     }
-	
+
 	RECT rc;
 	FLOAT _fsx = sx;
 	FLOAT _fsy = sy;
-	
+
 
 	FLOAT a, r, g, b;
 	a = ((dwColor>>24) & 0xff) / 255.f;
 	r = ((dwColor>>16) & 0xff) / 255.f;
 	g = ((dwColor>>8) & 0xff)  / 255.f;
 	b = ((dwColor) & 0xff)     / 255.f;
-	
-	
+
+
 	if( nLines == 0 )
 		nLines = strEditString.GetLineCount();
 	int nMax = nPos + nLines;
@@ -367,21 +367,21 @@ HRESULT CD3DFontAPI::DrawText( FLOAT sx, FLOAT sy, FLOAT fXScale, FLOAT fYScale,
 	FLOAT fStartX = sx;
 	sx = _fsx;
 	sy = _fsy;
-	
-	
+
+
 	for( int i = nPos; i < nMax; i++ )
 	{
 		CString string = strEditString.GetLine( i );
 		DWORD dwOffset = strEditString.GetLineOffset( i );
 		DWORD dwColor = strEditString.m_adwColor[ dwOffset ];
-		
-		SetRect( &rc, (int)( sx ), (int)( sy ), 0, 0 );  
+
+		SetRect( &rc, (int)( sx ), (int)( sy ), 0, 0 );
 		//	100805	CSTRING GETBUFFER
-		m_pFont->DrawText( NULL, string.GetString(), -1, &rc, DT_NOCLIP, dwColor );//D3DXCOLOR( r, g, b, 1.0f ) ); 
-		
+		m_pFont->DrawText( NULL, string.GetString(), -1, &rc, DT_NOCLIP, dwColor );//D3DXCOLOR( r, g, b, 1.0f ) );
+
 		sx = fStartX;
 		sy += m_dwMaxHeight + nLineSpace;
-		
+
 	}
 
 	return S_OK;
@@ -439,7 +439,7 @@ int GetCharsetFromCodePage(WORD codePage)
 #define		D3DFVF_FONT2DVERTEX		(D3DFVF_XYZRHW|D3DFVF_DIFFUSE|D3DFVF_TEX1)
 
 struct FONT2DVERTEX
-{ 
+{
 	D3DXVECTOR4		p;
 	DWORD			color;
 	FLOAT			tu;
@@ -468,7 +468,7 @@ inline FONT2DVERTEX InitFont2DVertex( const D3DXVECTOR4& p, D3DCOLOR color, FLOA
 
 
 //---------------------------------------------------------------------------------------------
-// Constructor 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CD3DFont::CD3DFont( const char* strFontName, DWORD dwHeight, DWORD dwFlags )
 :	m_dwColor( 0xFFFFFFFF )
@@ -478,18 +478,18 @@ CD3DFont::CD3DFont( const char* strFontName, DWORD dwHeight, DWORD dwFlags )
 ,	m_wCodePage( g_xFlyffConfig->GetCodePage() )
 ,	m_dwNumTriangles( NULL )
 ,	m_dwMaxHeight( NULL )
-,	m_pd3dDevice( NULL )			
-,	m_pVB( NULL )					
+,	m_pd3dDevice( NULL )
+,	m_pVB( NULL )
 ,	m_pStateBlockSaved( NULL )
 ,	m_pStateBlockDrawText( NULL )
 ,	m_pCurTexture( NULL )
 ,	m_dwFontHeight( dwHeight )
 ,	m_dwFontFlags( dwFlags )
 ,	m_bCaption( FALSE )
-,	m_dwTexWidth( NULL )          
+,	m_dwTexWidth( NULL )
 ,	m_dwTexHeight( NULL )
 ,	m_fTextScale( 0.0f )
-,	m_dwSpacing( NULL )           
+,	m_dwSpacing( NULL )
 ,	m_hFont( NULL )
 ,	m_hFontOld( NULL )
 ,	m_hDC( NULL )
@@ -524,8 +524,8 @@ HRESULT CD3DFont::CreateGDIFont( HDC hDC, HFONT* pFont )
 {
     // Create a font.  By specifying ANTIALIASED_QUALITY, we might get an
     // antialiased font, but this is not guaranteed.
-    INT nHeight    = -MulDiv( m_dwFontHeight, 
-                              (INT)(GetDeviceCaps(hDC, LOGPIXELSY) * m_fTextScale), 
+    INT nHeight    = -MulDiv( m_dwFontHeight,
+                              (INT)(GetDeviceCaps(hDC, LOGPIXELSY) * m_fTextScale),
                               72 );
     DWORD dwBold   = (m_dwFontFlags & D3DFONT_BOLD)   ? FW_BOLD : FW_NORMAL;
     DWORD dwItalic = (m_dwFontFlags & D3DFONT_ITALIC) ? TRUE    : FALSE;
@@ -555,7 +555,7 @@ HRESULT CD3DFont::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 
     // Assume we will draw fonts into texture without scaling unless the
     // required texture size is found to be larger than the device max
-    m_fTextScale  = 1.0f; 
+    m_fTextScale  = 1.0f;
 
     m_hDC = CreateCompatibleDC( NULL );
     SetMapMode( m_hDC, MM_TEXT );
@@ -572,7 +572,7 @@ HRESULT CD3DFont::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 
     if( FAILED(hr) )
         return hr;
-    
+
     // If requested texture is too big, use a smaller texture and smaller font,
     // and scale up when rendering.
     D3DCAPS9 d3dCaps;
@@ -607,25 +607,25 @@ HRESULT CD3DFont::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
                                   (void**)&m_pBitmapBits, NULL, 0 );
 
     m_hbmOld = SelectObject( m_hDC, m_hbmBitmap );
-    
+
     // Set text properties
     SetTextColor( m_hDC, RGB(255,000,000) );
     SetBkColor(   m_hDC, 0x00000000 );
     SetTextAlign( m_hDC, TA_TOP );
 
-	// Convert DWORD color to WORD color 
+	// Convert DWORD color to WORD color
 	DWORD dwRed   = ( m_dwBgColor & 0x00ff0000 ) >> ( 16 + 4 );
 	DWORD dwGreen = ( m_dwBgColor & 0x0000ff00 ) >> ( 8 + 4 );
 	DWORD dwBlue  = ( m_dwBgColor & 0x000000ff ) >> 4;
 	m_dwBgColor = ( dwRed << 8 ) | ( dwGreen << 4 ) | dwBlue;
-	
-	// Convert DWORD color to WORD color 
+
+	// Convert DWORD color to WORD color
 	dwRed   = ( m_dwColor & 0x00ff0000 ) >> ( 16 + 4 );
 	dwGreen = ( m_dwColor & 0x0000ff00 ) >> ( 8 + 4 );
 	dwBlue  = ( m_dwColor & 0x000000ff ) >> 4;
 	m_dwColor = ( dwRed << 8 ) | ( dwGreen << 4 ) | dwBlue;
-	
-	// Create one texture in advance 
+
+	// Create one texture in advance
 	m_pCurTexture = CreateTexture();
 
 	m_apTexture.Add( m_pCurTexture  );
@@ -680,7 +680,7 @@ HRESULT CD3DFont::RestoreDeviceObjects()
         {
             pSurf->GetDesc( &Desc );
             if( FAILED( pd3d9->CheckDeviceFormat( Caps.AdapterOrdinal, Caps.DeviceType, Mode.Format,
-                D3DUSAGE_RENDERTARGET | D3DUSAGE_QUERY_POSTPIXELSHADER_BLENDING, D3DRTYPE_SURFACE, 
+                D3DUSAGE_RENDERTARGET | D3DUSAGE_QUERY_POSTPIXELSHADER_BLENDING, D3DRTYPE_SURFACE,
                 Desc.Format ) ) )
             {
                 bSupportsAlphaBlend = false;
@@ -785,9 +785,9 @@ HRESULT CD3DFont::DeleteDeviceObjects()
 	for(font_map_iter iter = m_fontMap.begin(); iter != m_fontMap.end(); ++iter)
 		DeleteObject(iter->second);
 	m_fontMap.clear();
-	
+
 	LPDIRECT3DTEXTURE9 pTex;
-	for( int i = 0 ; i < m_apTexture.GetSize(); i++ ) 
+	for( int i = 0 ; i < m_apTexture.GetSize(); i++ )
 	{
 		pTex = (LPDIRECT3DTEXTURE9)m_apTexture.GetAt( i );
 		SAFE_RELEASE( pTex );
@@ -799,13 +799,13 @@ HRESULT CD3DFont::DeleteDeviceObjects()
 }
 // Do not put 0xf in the table. f is a value outside the check range.
 // f can only be used by the default font!!
-static DWORD g_adwOutLine1[ 9 ] = 
+static DWORD g_adwOutLine1[ 9 ] =
 {
 	0x0, 0xe, 0x0,
 	0xe, 0xe, 0xe,
 	0x0, 0xe, 0x0
 };
-static DWORD g_adwOutLine2[ 25 ] = 
+static DWORD g_adwOutLine2[ 25 ] =
 {
 	0x3, 0x7, 0x7, 0x7, 0x3,
 	0x7, 0xa, 0xe, 0xa, 0x7,
@@ -813,7 +813,7 @@ static DWORD g_adwOutLine2[ 25 ] =
 	0x7, 0xa, 0xe, 0xa, 0x7,
 	0x3, 0x7, 0x7, 0x7, 0x3
 };
-static DWORD g_adwOutLine3[ 49 ] = 
+static DWORD g_adwOutLine3[ 49 ] =
 {
 	0x0, 0x4, 0x4, 0x4, 0x4, 0x4, 0x0,
 	0x4, 0x7, 0xe, 0xe, 0xe, 0x7, 0x4,
@@ -823,7 +823,7 @@ static DWORD g_adwOutLine3[ 49 ] =
 	0x4, 0x7, 0xe, 0xe, 0xe, 0x7, 0x4,
 	0x0, 0x4, 0x4, 0x4, 0x4, 0x4, 0x0
 };
-static DWORD g_adwOutLine4[ 82 ] = 
+static DWORD g_adwOutLine4[ 82 ] =
 {
 	0x0, 0x4, 0x4, 0x4, 0x4, 0x4, 0x4, 0x4, 0x0,
 	0x4, 0x7, 0xe, 0xe, 0xe, 0xe, 0xe, 0x7, 0x4,
@@ -847,7 +847,7 @@ void CD3DFont::MakeOutLine( int nWidth, WORD* pDst16 )
 	pDst16_ = &pDst16[ nDstOffset ] ;//d3dlr.Pitch;
 
 	DWORD* apdwOutLine;
-	
+
 	switch( m_nOutLine )
 	{
 	case 1: apdwOutLine = g_adwOutLine1; break;
@@ -870,7 +870,7 @@ void CD3DFont::MakeOutLine( int nWidth, WORD* pDst16 )
 					{
 						if( x2 >= 0 && x2 < nWidth && y2 >= 0 && y2 < nWidth )
 						{
-							
+
 							nOffset = ( y2 * nWidth + x2 );
 							if( ( pDst16[ nOffset] & 0xf000 ) != 0xf000 )
 							{
@@ -910,7 +910,7 @@ void CD3DFont::CopyToTexture( LPDIRECT3DTEXTURE9 pTex, CSize size, DWORD dwBgCol
 	nDstOffset = ( ( m_nCurY + m_nOutLine ) * d3dlr.Pitch + ( ( m_nCurX + m_nOutLine ) * 2 ) );
 	pDstRow = &pDstRow[ nDstOffset ] ;//d3dlr.Pitch;
 
-	// Convert DWORD color to WORD color 
+	// Convert DWORD color to WORD color
 	DWORD dwRed   = ( dwBgColor & 0x00ff0000 ) >> ( 16 + 4 );
 	DWORD dwGreen = ( dwBgColor & 0x0000ff00 ) >> ( 8 + 4 );
 	DWORD dwBlue  = ( dwBgColor & 0x000000ff ) >> 4;
@@ -949,7 +949,7 @@ void CD3DFont::CopyToTexture( LPDIRECT3DTEXTURE9 pTex, CSize size, DWORD dwBgCol
 
 	pTex->UnlockRect(0);
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 FONTTEX* CD3DFont::GetFontTex(const char* begin, const char* end, WORD wCodePage )
 {
 	int len = end-begin;
@@ -984,8 +984,8 @@ FONTTEX* CD3DFont::GetFontTex(const char* begin, const char* end, WORD wCodePage
 	{
 		m_nCurX = 0;
 		m_nCurY += m_dwMaxHeight;
-		// Font exceeded the texture. Prepare the next texture 
-		if( m_nCurY + m_dwMaxHeight > m_dwTexWidth ) 
+		// Font exceeded the texture. Prepare the next texture
+		if( m_nCurY + m_dwMaxHeight > m_dwTexWidth )
 		{
 			m_nCurY = 0;
 			m_pCurTexture = CreateTexture();
@@ -997,9 +997,9 @@ FONTTEX* CD3DFont::GetFontTex(const char* begin, const char* end, WORD wCodePage
 			m_apTexture.Add( m_pCurTexture );
 		}
 	}
-	
+
 	// Clear Font Buffer
-	ZeroMemory( m_pBitmapBits, m_sizeBitmap.cy * m_sizeBitmap.cx * sizeof( DWORD ) ); 
+	ZeroMemory( m_pBitmapBits, m_sizeBitmap.cy * m_sizeBitmap.cx * sizeof( DWORD ) );
 
 	// Select the Font
 	SelectObject(m_hDC, GetFont(wCodePage));
@@ -1010,7 +1010,7 @@ FONTTEX* CD3DFont::GetFontTex(const char* begin, const char* end, WORD wCodePage
 	size.cy = min( size.cy,  (int)( m_dwMaxHeight ) );
 	CopyToTexture( m_pCurTexture, size,0x008080ff );
 
-	
+
 	// Record it.
 	lpFontTex->pTexture = m_pCurTexture;
 	lpFontTex->tx1 = ( ( FLOAT )( m_nCurX ) ) / m_dwTexWidth ;
@@ -1039,17 +1039,17 @@ HFONT CD3DFont::GetFont(WORD wCodePage)
 			LOGFONT logFont = { 0 };
 			logFont.lfCharSet = pLangData->stFont.fdLang.charset;
 
-			if(EnumFontFamiliesEx(GetDC(NULL), &logFont, (FONTENUMPROC)EnumFontFamExProc, (LONG)pLangData->stFont.fdLang.faceNT, 0) == 0) 
+			if(EnumFontFamiliesEx(GetDC(NULL), &logFont, (FONTENUMPROC)EnumFontFamExProc, (LONG)pLangData->stFont.fdLang.faceNT, 0) == 0)
 			{
 				fontFace = pLangData->stFont.fdLang.faceNT;
-			} 
-			else if(EnumFontFamiliesEx(GetDC(NULL), &logFont, (FONTENUMPROC)EnumFontFamExProc, (LONG)pLangData->stFont.fdLang.face9x, 0) == 0) 
+			}
+			else if(EnumFontFamiliesEx(GetDC(NULL), &logFont, (FONTENUMPROC)EnumFontFamExProc, (LONG)pLangData->stFont.fdLang.face9x, 0) == 0)
 			{
 				fontFace = pLangData->stFont.fdLang.face9x;
 			}
 
-			INT nHeight    = -MulDiv( m_dwFontHeight, 
-									  (INT)(GetDeviceCaps(m_hDC, LOGPIXELSY) * m_fTextScale), 
+			INT nHeight    = -MulDiv( m_dwFontHeight,
+									  (INT)(GetDeviceCaps(m_hDC, LOGPIXELSY) * m_fTextScale),
 									  72 );
 			DWORD dwBold   = (m_dwFontFlags & D3DFONT_BOLD)   ? FW_BOLD : FW_NORMAL;
 			DWORD dwItalic = (m_dwFontFlags & D3DFONT_ITALIC) ? TRUE    : FALSE;
@@ -1130,15 +1130,15 @@ HRESULT CD3DFont::DrawText( FLOAT sx, FLOAT sy, FLOAT fXScale, FLOAT fYScale, DW
 
 			lpFontTex = GetFontTex( iter, next, wCodePage );
 
-			FLOAT tx1 = lpFontTex->tx1; 
-			FLOAT ty1 = lpFontTex->ty1; 
-			FLOAT tx2 = lpFontTex->tx2; 
-			FLOAT ty2 = lpFontTex->ty2; 
+			FLOAT tx1 = lpFontTex->tx1;
+			FLOAT ty1 = lpFontTex->ty1;
+			FLOAT tx2 = lpFontTex->tx2;
+			FLOAT ty2 = lpFontTex->ty2;
 
 			FLOAT w = (tx2-tx1) * m_dwTexWidth  * fXScale;
 			FLOAT h = (ty2-ty1) * m_dwTexHeight * fYScale;
-			
-			if( *(BYTE*)iter > ' ' ) 
+
+			if( *(BYTE*)iter > ' ' )
 			{
 				if( pTexture == lpFontTex->pTexture )
 				{
@@ -1177,7 +1177,7 @@ HRESULT CD3DFont::DrawText( FLOAT sx, FLOAT sy, FLOAT fXScale, FLOAT fYScale, DW
 }
 
 #if defined( __CLIENT)
-						
+
 HRESULT CD3DFont::DrawText( FLOAT sx, FLOAT sy, DWORD dwColor,
 						   CEditString& strEditString, int nPos, int nLine, int nLineSpace, DWORD dwFlags )
 {
@@ -1212,7 +1212,7 @@ HRESULT CD3DFont::DrawText( FLOAT sx, FLOAT sy, FLOAT fXScale, FLOAT fYScale, DW
     // Fill vertex buffer
     FONT2DVERTEX* pVertices = NULL;
 	LPFONTTEX lpFontTex = NULL;
-	
+
 	if( nLines == 0 )
 		nLines = strEditString.GetLineCount();
 	int nMax = nPos + nLines;
@@ -1252,11 +1252,11 @@ HRESULT CD3DFont::DrawText( FLOAT sx, FLOAT sy, FLOAT fXScale, FLOAT fYScale, DW
 
 				lpFontTex = GetFontTex(iter, next, wCodePage);
 
-				FLOAT tx1 = lpFontTex->tx1; 
-				FLOAT ty1 = lpFontTex->ty1; 
-				FLOAT tx2 = lpFontTex->tx2; 
-				FLOAT ty2 = lpFontTex->ty2; 
-				
+				FLOAT tx1 = lpFontTex->tx1;
+				FLOAT ty1 = lpFontTex->ty1;
+				FLOAT tx2 = lpFontTex->tx2;
+				FLOAT ty2 = lpFontTex->ty2;
+
 				FLOAT w = (tx2-tx1) * m_dwTexWidth  * fXScale;
 				FLOAT h = (ty2-ty1) * m_dwTexHeight * fYScale;
 
@@ -1271,7 +1271,7 @@ HRESULT CD3DFont::DrawText( FLOAT sx, FLOAT sy, FLOAT fXScale, FLOAT fYScale, DW
 						*pVertices++ = InitFont2DVertex( D3DXVECTOR4(sx+w-0.5f,sy+h-0.5f,0.9f,1.0f), dwColor, tx2, ty2 );
 						*pVertices++ = InitFont2DVertex( D3DXVECTOR4(sx+0-0.5f,sy+0-0.5f,0.9f,1.0f), dwColor, tx1, ty1 );
 						m_dwNumTriangles += 2;
-						
+
 						if( m_dwNumTriangles * 3 > ( MAX_NUM_VERTICES - 6 ) )
 						{
 							// Unlock, render, and relock the vertex buffer
@@ -1282,7 +1282,7 @@ HRESULT CD3DFont::DrawText( FLOAT sx, FLOAT sy, FLOAT fXScale, FLOAT fYScale, DW
 							m_dwNumTriangles = 0L;
 						}
 					}
-				}				
+				}
 				sx += w - ( m_nOutLine * 2 );
 				iter = next;
 			}
@@ -1355,7 +1355,7 @@ HRESULT CD3DFont::GetTextExtent_EditString( CEditString& editString, SIZE* pSize
 				fWidth = fRowWidth;
 
 			iter = next;
-		}		
+		}
 		fHeight += fRowHeight;
 	}
 /*
@@ -1444,11 +1444,11 @@ HRESULT CD3DFont::GetTextExtent( const char* strText, SIZE* pSize, WORD wCodePag
     pSize->cy = (int)fHeight;
     return S_OK;
 }
-/*----------------------------------------------------------------------------*/ 
-/*----------------------------------------------------------------------------*/ 
-/*----------------------------------------------------------------------------*/ 
-/*----------------------------------------------------------------------------*/ 
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------*/
+/*----------------------------------------------------------------------------*/
 
 CD3DFontAPIVTN::CD3DFontAPIVTN(const TCHAR* strFontName, DWORD dwHeight, DWORD dwFlags)
 {
@@ -1461,7 +1461,7 @@ CD3DFontAPIVTN::~CD3DFontAPIVTN()
 		SAFE_DELETE(m_pD3DFont);
 }
 
-#if defined( __CLIENT) 
+#if defined( __CLIENT)
 HRESULT CD3DFontAPIVTN::DrawText( FLOAT x, FLOAT y, DWORD dwColor, CEditString& editString, int nPos, int nLine, int nLineSpace, DWORD dwFlags )
 {
 	if(m_pD3DFont != NULL)
@@ -1546,8 +1546,8 @@ HRESULT CD3DFontAPIVTN::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 		DWORD dwGreen = ( m_dwBgColor & 0x0000ff00 ) >> ( 8 + 4 );
 		DWORD dwBlue  = ( m_dwBgColor & 0x000000ff ) >> 4;
 		m_dwBgColor = ( dwRed << 8 ) | ( dwGreen << 4 ) | dwBlue;
-		
-		// Convert DWORD color to WORD color 
+
+		// Convert DWORD color to WORD color
 		dwRed   = ( m_dwColor & 0x00ff0000 ) >> ( 16 + 4 );
 		dwGreen = ( m_dwColor & 0x0000ff00 ) >> ( 8 + 4 );
 		dwBlue  = ( m_dwColor & 0x000000ff ) >> 4;
@@ -1588,6 +1588,5 @@ DWORD CD3DFontAPIVTN::GetMaxHeight()
 	if(m_pD3DFont != NULL)
 		return m_pD3DFont->GetMaxHeight();
 
-	return S_FALSE;	
+	return S_FALSE;
 }
-

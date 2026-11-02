@@ -1,4 +1,4 @@
-#pragma  once 
+#pragma  once
 
 #define N_MAX 4
 
@@ -7,7 +7,7 @@ class CFLWndCostume_Mix: public CWndNeuz
 {
 public:
 	enum
-	{ 
+	{
 		ERROR_SLOT = -1,
 		A_SLOT = 0,
 		B_SLOT = 1,
@@ -17,13 +17,13 @@ public:
 	CFLWndCostume_Mix();
 	~CFLWndCostume_Mix();
 
-	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw			( C2DRender* p2DRender ); 
+	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw			( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate( );
 	virtual BOOL OnDropIcon		( LPSHORTCUT pShortcut, CPoint point );
 	virtual void OnRButtonDown  ( UINT nFlags, CPoint point );
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual void OnMouseWndSurface( CPoint point );
 	virtual	void OnDestroy( void );
 
@@ -46,7 +46,7 @@ private:
 	OBJID		m_objID_Slot_A[N_MAX];
 	OBJID		m_objID_Slot_B[N_MAX];
 	OBJID		m_objID_Slot_Result[N_MAX];
-	int			m_nSlotInput[N_MAX];	
+	int			m_nSlotInput[N_MAX];
 
 	BOOL			SendPacket();
 
@@ -61,15 +61,15 @@ public:
 	CFLWndCostume_NPC();
 	~CFLWndCostume_NPC();
 	enum COSTUME_WND
-	{	
+	{
 		COSTUME_BUY,		//Buy materials
 		COSTUME_SELL,		//Sell materials
-		COSTUME_MIX,		//Synthesis 
+		COSTUME_MIX,		//Synthesis
 	};
 	virtual void OnRButtonDown  ( UINT nFlags, CPoint point );
 	CWndNeuz* CreateWnd		( COSTUME_WND  eWnd );
-    CFLWndCostume_Mix*	GetCostumeMix(){ return m_pCostume_Mix; }
+	CFLWndCostume_Mix*	GetCostumeMix(){ return m_pCostume_Mix; }
 	void ReceivedPacket( COSTUME_WND  eWnd , BOOL bResult );
 protected:
-    CFLWndCostume_Mix* m_pCostume_Mix;
+	CFLWndCostume_Mix* m_pCostume_Mix;
 };

@@ -78,8 +78,8 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 	// Skills cannot be used while attacks are prohibited.
 	if( pUseMover->m_dwFlag & MVRF_NOATTACK )
 	{
-#ifdef __WORLDSERVER	
-		((FLWSUser*) pUseMover)->AddText( prj.GetText( TID_GAME_STILLNOTUSE ) );	
+#ifdef __WORLDSERVER
+		((FLWSUser*) pUseMover)->AddText( prj.GetText( TID_GAME_STILLNOTUSE ) );
 #endif
 		return false;
 	}
@@ -145,7 +145,7 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 			}
 		}
 	}
-#ifdef __WORLDSERVER	
+#ifdef __WORLDSERVER
 	// Used only by players in the guild battle map
 	if( dwWorldID == WI_WORLD_GUILDWAR )
 	{
@@ -172,7 +172,7 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 #else
 			g_WndMng.PutString( prj.GetText( TID_GAME_NEVERKILLSTOP ), NULL, prj.GetTextColor( TID_GAME_NEVERKILLSTOP ) );
 #endif // __WORLDSERVER
-			
+
 			return false;
 		}
 	}
@@ -228,7 +228,7 @@ bool	FLSkillSystem::CanUseSkill( CMover* pUseMover, const DWORD dwSkillID, const
 			if( (nAttackerPK == 1 || nDefenderPK == 1) &&
 				!(	pUseMover->IsPVPTarget( pTarget )
 				|| pUseMover->IsWarTarget( pTarget )
-				|| pUseMover->IsGuildCombatTarget( pTarget ) 
+				|| pUseMover->IsGuildCombatTarget( pTarget )
 				|| pUseMover->IsArenaTarget( pTarget )
 				|| pUseMover->IsEventArenaTarget( pTarget )
 				) )
@@ -410,7 +410,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 				}
 			}
 		}
-		
+
 #endif
 		pUseMover->SetAngle( GetDegree( pTarget->GetPos(), pUseMover->GetPos() ) );		// Turn the body toward the target.
 	}
@@ -455,7 +455,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		pItemProp = pUseMover->GetActiveHandItemProp();
 		dwItemKind3 = pItemProp->dwItemKind3;
 	}
-	
+
 	switch( pSkillProp->dwNeedItemKind3 )	// Weapon required by the skill.
 	{
 	case IK3_ENCHANTWEAPON:
@@ -473,12 +473,12 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 					if( (pItemElemR && pItemElemR->m_byItemResist == SAI79::NO_PROP) &&
 						(pItemElemL && pItemElemL->m_byItemResist == SAI79::NO_PROP) )
 						bSuccess = false;		// Use prohibited
-				} 
+				}
 				else if( pItemElemR && pItemElemL == NULL )	// When holding only in the right hand.
 				{
 					if( pItemElemR && pItemElemR->m_byItemResist == SAI79::NO_PROP )		// When the right hand has no element
 						bSuccess = false;		// Use prohibited
-				} 
+				}
 				else if( pItemElemR == NULL && pItemElemL == NULL )	// When neither hand has one
 				{
 					bSuccess = false;		// In this case use is always prohibited
@@ -506,7 +506,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		break;
 	case IK3_YOBO:
 		{
-			if( dwItemKind3 != IK3_YOYO && dwItemKind3 != IK3_BOW )	
+			if( dwItemKind3 != IK3_YOYO && dwItemKind3 != IK3_BOW )
 			{
 				if( pUseMover->IsPlayer() )
 				{
@@ -608,7 +608,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		}
 	}
 
-	
+
 #endif // __WORLDSERVER
 	//////////////////////////////////////////////////////////////////////////
 
@@ -667,13 +667,13 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 
 #endif
 		dwMsg = OBJMSG_MELEESKILL;	// Must also be executed on the client
-	} 
+	}
 	else if( pSkillProp->dwSkillType == KT_MAGIC )
 	{
 #ifdef __WORLDSERVER
 		if( pUseMover->GetAdjParam( DST_CHRSTATE ) & CHS_SILENT )		// Magic skills cannot be used while silenced.
 		{
-			((FLWSUser*) pUseMover)->AddText( prj.GetText( TID_GAME_NEVERKILLSTOP ) );	
+			((FLWSUser*) pUseMover)->AddText( prj.GetText( TID_GAME_NEVERKILLSTOP ) );
 			return FSC_SKILLUSE_FAIL;
 		}
 
@@ -716,12 +716,12 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 			{
 				dwMsg = OBJMSG_MAGICCASTING;
 			}
-		} 
+		}
 		else if( sutType == SUT_QUEUEING )	// Skill queue in-progress skill. - Cast without a casting motion.
 		{
 			nMotion += 2;
 			dwMsg = OBJMSG_MAGICSKILL;
-		} 
+		}
 		else
 		{									// Normal magic skill use - has a casting motion.
 			dwMsg = OBJMSG_MAGICCASTING;
@@ -796,12 +796,12 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		// Skills to which a DST param applies are applied here.
 		g_xWSUserManager->AddUseSkill( pUseMover, dwSkill, nLevel, idFocusObj, sutType, nCastingTime );
 #endif	// __WORLDSERVER
-	} 
+	}
 	else if( nRet == -2 )	// 0: stack in the queue -1: unknown  -2: completely failed, cancel  -3: unknown
 	{
 		return FSC_SKILLUSE_FAIL;
 	}
-	
+
 	pUseMover->m_dwFlag |= MVRF_SKILL;		// A skill use command has started.
 
 
@@ -826,7 +826,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 		if( !pUseMover->IsChaotic() && ( pTarget->IsPKPink() || ( pTarget->IsChaotic() && pSkillProp->IsDebuff() == FALSE ) ) )
 		{
 			pUseMover->SetPKPink( GetTickCount() + SEC(prj.m_PKSetting.nReadyAttack) );
-			g_xWSUserManager->AddPKPink( pUseMover, 1 );	
+			g_xWSUserManager->AddPKPink( pUseMover, 1 );
 		}
 	}
 #endif // __WORLDSERVER
@@ -884,17 +884,17 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 	case SKILL_INDEX( 198, SI_ACR_BOW_SILENTSHOT ):	dwLinkSfxLeft = XI_INDEX( 511, XI_SKILL_ACR_BOW_SILENTSHOT01 );	break;
 	case SKILL_INDEX( 200, SI_ACR_BOW_ARROWRAIN ):	dwLinkSfxLeft = XI_INDEX( 513, XI_SKILL_ACR_BOW_ARROWRAIN01 );      break;
 	case SKILL_INDEX( 202, SI_ACR_BOW_AUTOSHOT ):	dwLinkSfxLeft = XI_INDEX( 515, XI_SKILL_ACR_BOW_AUTOSHOT01 );      break;
-		
+
 	case SKILL_INDEX( 215, SI_RAG_SUP_FASTATTACK ):	  dwLinkSfxLeft = XI_INDEX( 528, XI_SKILL_RAG_SUP_FASTATTACK01 );break;
 	case SKILL_INDEX( 217, SI_RAG_BOW_FLAMEARROW ):	  dwLinkSfxLeft = XI_INDEX( 530, XI_SKILL_RAG_BOW_FLAMEARROW01 );break;
 	case SKILL_INDEX( 218, SI_RAG_BOW_PIRCINGARROW ): dwLinkSfxLeft = XI_INDEX( 531, XI_SKILL_RAG_BOW_PIRCINGARROW01 );break;
 	case SKILL_INDEX( 219, SI_RAG_BOW_POISONARROW ):  dwLinkSfxLeft = XI_INDEX( 532, XI_SKILL_RAG_BOW_POISONARROW01 );break;
 	case SKILL_INDEX( 220, SI_RAG_BOW_SILENTARROW ):  dwLinkSfxLeft = XI_INDEX( 533, XI_SKILL_RAG_BOW_SILENTARROW01 );break;
 	case SKILL_INDEX( 222, SI_RAG_BOW_TRIPLESHOT ):   dwLinkSfxLeft = XI_INDEX( 535, XI_SKILL_RAG_BOW_TRIPLESHOT01 );break;
-		
+
 		break;
 	}
-	
+
 	if( dwLinkSfxLeft != NULL_ID )
 	{
 		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, dwLinkSfxLeft, pUseMover->GetPos(), pUseMover->GetId() );  // Since this is a cast motion, it always appears on the caster.
@@ -916,7 +916,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 	case SKILL_INDEX( 223, SI_GEN_ATK_COUNTER ):	dwLinkSfxRight = XI_INDEX( 524, XI_SKILL_JST_YOYO_BACKSTAB01 );	break;
 		break;
 	}
-	
+
 	if( dwLinkSfxRight != NULL_ID )
 	{
 		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, dwLinkSfxRight, pUseMover->GetPos(), pUseMover->GetId() );  // Since this is a cast motion, it always appears on the caster.
@@ -930,24 +930,24 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 	if( pSkillProp->dwSfxObj != NULL_ID )
 	{
 		CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, pUseMover->GetPos(), pUseMover->GetId() );  // Since this is a cast motion, it always appears on the caster.
-	}	
+	}
 	// Do not show on screen if it is an attack skill and the target is a monster
-	if( pSkillProp->dwExeTarget != EXT_MELEEATK && 
-		pSkillProp->dwExeTarget != EXT_MAGICATK && 
-		pSkillProp->dwExeTarget != EXT_AROUNDATK &&  
-		pSkillProp->dwExeTarget != EXT_MAGICATKSHOT && 
+	if( pSkillProp->dwExeTarget != EXT_MELEEATK &&
+		pSkillProp->dwExeTarget != EXT_MAGICATK &&
+		pSkillProp->dwExeTarget != EXT_AROUNDATK &&
+		pSkillProp->dwExeTarget != EXT_MAGICATKSHOT &&
 		pTarget->IsPlayer() )
 	{
 		CString str;
 		if( pUseMover == g_pPlayer ) // Used by me
 		{
 			str.Format( prj.GetText( TID_GAME_SKILL_SELF ), pSkillProp->szName );
-			g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_SKILL_SELF ) );	
+			g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_SKILL_SELF ) );
 		}
 		else if( pTarget == g_pPlayer && ( pUseMover != pTarget || pSkillProp->dwID == SKILL_INDEX( 51, SI_ASS_CHEER_CIRCLEHEALING ) ) ) // If not used by me
 		{
 			str.Format( prj.GetText( TID_GAME_SKILL_MATE ), pUseMover->GetName(), pSkillProp->szName );
-			g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_SKILL_MATE ) );	
+			g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_SKILL_MATE ) );
 		}
 	}
 
@@ -960,7 +960,7 @@ DWORD	FLSkillSystem::DoUseSkill( CMover* pUseMover, const DWORD dwSkill, const i
 				if( pUseMover->IsActiveMover() )
 				{
 					int nindex = 0;
-					
+
 					if( NULL == pSkillProp )
 						return TRUE;
 
@@ -1017,7 +1017,7 @@ void	FLSkillSystem::DoActiveSkill( CCtrl* pUseCtrl, DWORD dwSkill, int nLevel, C
 	{
 		DoApplySkill( pUseCtrl, pTarget, pSkillProp, pAddSkillProp, bIgnoreProp, 0, FALSE, bControl );
 
-#ifdef __WORLDSERVER		
+#ifdef __WORLDSERVER
 		g_xWSUserManager->AddDoApplySkill( pUseCtrl, pTarget->GetId(), dwSkill, nLevel );
 #endif
 	}
@@ -1029,7 +1029,7 @@ void	FLSkillSystem::DoActiveSkill( CCtrl* pUseCtrl, DWORD dwSkill, int nLevel, C
 //
 BOOL	FLSkillSystem::OnMeleeSkill( CMover* pUseMover, int /*nType*/, int nCount )
 {
-	if( pUseMover->GetAct() != OBJACT_USESKILL )	
+	if( pUseMover->GetAct() != OBJACT_USESKILL )
 		return FALSE;	// If it changed to another command after skill use before the hit point. This situation must not happen.
 
 	int		nSkill = pUseMover->GetActParam( 0 );
@@ -1047,7 +1047,7 @@ BOOL	FLSkillSystem::OnMeleeSkill( CMover* pUseMover, int /*nType*/, int nCount )
 
 	// . Apply the skill effect (such as damage) to the target.
 	CMover* pFocusObj = prj.GetMover( idTarget );		// Get the target mover pointer.
-	if( IsInvalidObj( pFocusObj ) )	
+	if( IsInvalidObj( pFocusObj ) )
 		return FALSE;
 
 #if defined(__CLIENT)
@@ -1069,7 +1069,7 @@ BOOL	FLSkillSystem::OnMeleeSkill( CMover* pUseMover, int /*nType*/, int nCount )
 
 		D3DXVec3Normalize( &pModel->m_SparkInfo.m_v3SparkDir, &vDir );
 	}
-#endif //defined(__CLIENT) 
+#endif //defined(__CLIENT)
 
 	int nDamage = 1;
 
@@ -1136,7 +1136,7 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 #endif	//__WORLDSERVER
 
 
-	if( pUseMover->GetAct() != OBJACT_USESKILL )	
+	if( pUseMover->GetAct() != OBJACT_USESKILL )
 		return FALSE;	// If it changed to another command after skill use before the hit point. This situation must not happen.
 
 	int		nSkill = pUseMover->GetActParam( 0 );
@@ -1155,7 +1155,7 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 	}
 
 	CMover* pFocusObj = prj.GetMover( idTarget );		// Get the target mover pointer.
-	if( IsInvalidObj( pFocusObj ) )		
+	if( IsInvalidObj( pFocusObj ) )
 		return FALSE;
 
 	if( pSkillProp->dwID == SKILL_INDEX( 44, SI_ASS_HEAL_HEALING ) )	// Cancel if the heal target is dead
@@ -1196,7 +1196,7 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 		if( nDamage == 0 )
 			return FALSE;
 
-#ifdef __CLIENT	
+#ifdef __CLIENT
 		if( pSkillProp->dwID == SKILL_INDEX( 107, SI_MAG_MAG_BLINKPOOL ) )
 		{
 			CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
@@ -1221,7 +1221,7 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 				g_DPlay.SendTeleSkill( pUseMover->GetId(), pWndWorld->m_vTelePos );
 			}
 		}
-#endif // Client		
+#endif // Client
 	}
 
 	if( bSuccess )	// If skill use fails, mana is not deducted. / experience does not go up.
@@ -1259,7 +1259,7 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 				}
 				if( NULL == pRgnElem )	// Find near revival pos
 				{
-					pRgnElem	= g_WorldMng.GetNearRevivalPosChao( pWorld->GetID(), pUseMover->GetPos() );		
+					pRgnElem	= g_WorldMng.GetNearRevivalPosChao( pWorld->GetID(), pUseMover->GetPos() );
 				}
 			}
 			else
@@ -1298,7 +1298,7 @@ BOOL	FLSkillSystem::OnMagicSkill( CMover* pUseMover, int /*nType*/, int nCount )
 
 			if( pFocusObjWorld->GetID() != pUseMoverWorld->GetID() || pFocusObj->GetLayer() != pUseMover->GetLayer() )
 			{
-				FLWARNING_LOG( PROGRAM_NAME, _T("SI_KNT_HERO_DRAWING Focus[%d][%d] UseMover[%d][%d]"), 
+				FLWARNING_LOG( PROGRAM_NAME, _T("SI_KNT_HERO_DRAWING Focus[%d][%d] UseMover[%d][%d]"),
 					pFocusObjWorld->GetID(), pFocusObj->GetLayer(), pUseMoverWorld->GetID(), pUseMover->GetLayer() );
 				return FALSE;
 			}
@@ -1367,7 +1367,7 @@ void	FLSkillSystem::OnEndSkillState( CMover* pTarget, DWORD dwSkill, DWORD dwLev
 	//
 	//\t\t\t//gmpbigsun( 20100823 ) Hmm .. this should be changed to be removed automatically. For now do it and...
 	//		default:
-	//  #endif	// 
+	//  #endif	//
 
 #ifdef __WORLDSERVER
 	// If server, send to the users.
@@ -1412,7 +1412,7 @@ void	FLSkillSystem::ShootSkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp* pSki
 
 		CSfxShoot *pShootSfx = CreateShootSfx( D3DDEVICE, dwShootObj, vPos, pUseCtrl->GetId(), D3DXVECTOR3(0,0,0), pTarget->GetId() );
 		if( pShootSfx )
-		{		
+		{
 			D3DXVECTOR3 vPos = pUseCtrl->GetPos();
 			PLAYSND( pSkillProp->dwSndAttack1, &vPos );		// Firing sound effect.
 
@@ -1462,13 +1462,13 @@ int		FLSkillSystem::DoApplySkill( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *pS
 				((CMover*)pTarget)->OnAttacked( (CMover*)pUseCtrl, 0, TRUE, 0 );	// TRUE is the target.
 			}
 		}
-#endif 
+#endif
 	}
 
 	return nResult;
 }
 
-// 
+//
 // Applies the effect of the specified skill to pTarget.
 // Depending on the specified range, it is also applied to other targets centered on pTarget.
 // The subject using this may not be a person
@@ -1538,9 +1538,9 @@ int		FLSkillSystem::DoApplySkillEx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 			ApplySkill( pUseCtrl, pTarget, pSkillProp, pAddSkillProp, bIgnoreProp, nParam );
 		}
 		break;
-	} 
+	}
 
-#ifdef __WORLDSERVER		
+#ifdef __WORLDSERVER
 	// Creates the wall of the Psychic Wall.
 	if( pSkillProp->dwID == SKILL_INDEX( 163, SI_PSY_PSY_PSYCHICWALL ) )
 	{
@@ -1616,7 +1616,7 @@ int		FLSkillSystem::DoApplySkillEx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 			((CMover *)pUseCtrl)->RemoveBuff( BUFF_SKILL, SKILL_INDEX( 208, SI_JST_SUP_POISON ) );
 		}
 
-	}	
+	}
 #endif // WorldServer
 
 #ifdef __CLIENT
@@ -1681,7 +1681,7 @@ void	FLSkillSystem::ApplySkillAround( CCtrl* pUseCtrl, CCtrl* pTarget, int nAppl
 	BOOL	bTarget = FALSE;
 
 	//------------ Is the application target a player
-	if( nApplyType & OBJTYPE_PLAYER )	
+	if( nApplyType & OBJTYPE_PLAYER )
 	{
 		FOR_LINKMAP( pTarget->GetWorld(), vPos, pObj, nRange, CObj::linkPlayer, pTarget->GetLayer() )
 		{
@@ -1713,7 +1713,7 @@ void	FLSkillSystem::ApplySkillAround( CCtrl* pUseCtrl, CCtrl* pTarget, int nAppl
 				}
 				else
 				{	// If the attacker is a monster
-					bApply = TRUE;		// 
+					bApply = TRUE;		//
 				}
 			}
 			else
@@ -1770,7 +1770,7 @@ void	FLSkillSystem::ApplySkillAround( CCtrl* pUseCtrl, CCtrl* pTarget, int nAppl
 				if( pObj->GetType() == OT_CTRL )
 				{
 					if( pUseCtrl->GetType() == OT_MOVER )			// Applied only when the attacker is a mover. A control cannot affect a control.
-						bApply = TRUE;							
+						bApply = TRUE;
 				}
 			}
 
@@ -1803,7 +1803,7 @@ void	FLSkillSystem::ApplySkillAround( CCtrl* pUseCtrl, CCtrl* pTarget, int nAppl
 		END_LINKMAP
 	}
 
-#endif // WORLDSERVER		
+#endif // WORLDSERVER
 }
 
 //
@@ -1856,13 +1856,13 @@ void	FLSkillSystem::ApplySkillAroundTroupe( CCtrl* pUseCtrl, u_long idParty, Ski
 	{
 		if( pSkillProp->dwExeTarget == EXT_TROUPEWITH )
 		{
-			ApplySkill( pUseCtrl, pUseCtrl, pSkillProp, pAddSkillProp, bIgnoreProp );	
+			ApplySkill( pUseCtrl, pUseCtrl, pSkillProp, pAddSkillProp, bIgnoreProp );
 		}
 	}
 #endif // WorldServer
 } // ApplySkillAroundTroupe
 
-// 
+//
 // Creates a box-shaped damage area by setting width, height, and length.
 // nDmgType : AF_???
 // nApplyType : OBJTYPE_PLAYER , MONSTER
@@ -1938,7 +1938,7 @@ void	FLSkillSystem::ApplySkillLine( CCtrl* pUseCtrl, int nApplyType, SkillProp *
 				else
 				{
 					// If the attacker is a monster
-					bApply = TRUE;		// 
+					bApply = TRUE;		//
 				}
 			}
 			else
@@ -1991,7 +1991,7 @@ void	FLSkillSystem::ApplySkillLine( CCtrl* pUseCtrl, int nApplyType, SkillProp *
 				if( pObj->GetType() == OT_CTRL )
 				{
 					if( pUseCtrl->GetType() == OT_MOVER )			// Applied only when the attacker is a mover. A control cannot affect a control.
-						bApply = TRUE;							
+						bApply = TRUE;
 				}
 			}
 
@@ -2024,7 +2024,7 @@ void	FLSkillSystem::ApplySkillLine( CCtrl* pUseCtrl, int nApplyType, SkillProp *
 		END_LINKMAP
 	}
 
-#endif // WORLDSERVER		
+#endif // WORLDSERVER
 }
 
 // Applies the effect to the surroundings centered on vPos.
@@ -2071,7 +2071,7 @@ void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, 
 	BOOL	bTarget = TRUE;
 
 	//------------ Is the application target a player
-	if( nApplyType & OBJTYPE_PLAYER )	
+	if( nApplyType & OBJTYPE_PLAYER )
 	{
 		FOR_LINKMAP( pUseCtrl->GetWorld(), vPos, pObj, nRange, CObj::linkPlayer, pUseCtrl->GetLayer() )
 		{
@@ -2104,7 +2104,7 @@ void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, 
 				}
 				else
 				{	// If the attacker is a monster
-					bApply = TRUE;		// 
+					bApply = TRUE;		//
 				}
 			}
 			else
@@ -2161,7 +2161,7 @@ void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, 
 				if( pObj->GetType() == OT_CTRL )
 				{
 					if( pSrc->GetType() == OT_MOVER )			// Applied only when the attacker is a mover. A control cannot affect a control.
-						bApply = TRUE;							
+						bApply = TRUE;
 				}
 			}
 
@@ -2188,7 +2188,7 @@ void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, 
 		END_LINKMAP
 	}
 
-#endif // WORLDSERVER		
+#endif // WORLDSERVER
 } // ApplySkillRegion()
 
 
@@ -2224,7 +2224,7 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 
 	// If there is a damage attribute, process it.
 	int nDamage = ApplyDamage( pUseCtrl, pTarget, pSkillProp, pAddSkillProp, nParam, bTarget );
-	if( bOnlyDmg == TRUE )		
+	if( bOnlyDmg == TRUE )
 	{
 		return;
 	}
@@ -2311,17 +2311,17 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 				}
 
 				WORD wType;
-				if( pSkillProp->dwSkillType == NULL_ID )	
+				if( pSkillProp->dwSkillType == NULL_ID )
 					wType = BUFF_ITEM;
-				else										
+				else
 					wType = BUFF_SKILL;
 
 				// pTarget can be this or another person.
 #if defined(__WORLDSERVER)
 				int nLevel = 0;
-				if( pAddSkillProp )		
+				if( pAddSkillProp )
 					nLevel = pAddSkillProp->dwSkillLvl;
-				else					
+				else
 					nLevel = 0;
 
 				// dwSkillTime is used both as the skill's own duration and as the duration of the additional effect, so this structure is not right
@@ -2412,7 +2412,7 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 						if( pAddSkillProp && pAddSkillProp->arrAddSkillDestNumData1[2] != NULL_ID )
 						{
 							// Distance to be pulled
-							FLOAT fPullingLen = (FLOAT)pAddSkillProp->arrAddSkillDestNumData1[2] * 0.001f; 
+							FLOAT fPullingLen = (FLOAT)pAddSkillProp->arrAddSkillDestNumData1[2] * 0.001f;
 
 							// Distance to the target
 							D3DXVECTOR3 v3Len = pTargetMover->GetPos() - pUseCtrl->GetPos();
@@ -2496,21 +2496,21 @@ void	FLSkillSystem::ApplySkill( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 			}
 
 			if( nPlus > 0 )
-			{				
+			{
 				nPlus = min( nPlus, pDest->GetGold() );		// Not more than the defender's money
 				pUser->AddGold( nPlus );
 				pDest->AddGold( -nPlus );
 
 				pUser->AddGoldText( nPlus );
 			}
-		}		
+		}
 	}
 #endif	//__WORLDSERVER
 }
 
 
 // Only the damage-dealing part is excluded inside ApplySkill.
-int		FLSkillSystem::ApplyDamage( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSkillProp, AddSkillProp *pAddSkillProp, int nParam, BOOL bTarget ) 
+int		FLSkillSystem::ApplyDamage( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSkillProp, AddSkillProp *pAddSkillProp, int nParam, BOOL bTarget )
 {
 	int nDamage = 0;
 	// Damage delivery of damage-type skills.
@@ -2621,7 +2621,7 @@ BOOL	FLSkillSystem::ApplyParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 			nDestData[2] = pAddSkillProp->arrAddSkillDestNumData1[2];
 		}
 		else
-		{	
+		{
 			dwDestParam = pSkillProp->dwDestParam[i];
 			dwSkillTime = pSkillProp->dwSkillTime;
 			dwPainTime  = pSkillProp->tmContinuousPain;
@@ -2641,7 +2641,7 @@ BOOL	FLSkillSystem::ApplyParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 			{
 				if( pTargetMover->SetDarkCover( TRUE, dwSkillTime ) == FALSE )
 					return FALSE;
-				pTargetMover->m_wDarkCover = 0;		
+				pTargetMover->m_wDarkCover = 0;
 			}
 			else if( nAdjParam & CHS_STUN )	// To the stun state...
 			{
@@ -2658,7 +2658,7 @@ BOOL	FLSkillSystem::ApplyParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *pSki
 				// A stun applied by an item is not handled in SkillInflu, so m_wStunCnt is needed.
 				// Because this is the entry point for those coming in via skills.
 				// The structure was badly designed.  It should have been handled around states, not around skills.
-				pTargetMover->m_wStunCnt = 0;		
+				pTargetMover->m_wStunCnt = 0;
 			}
 			else if( nAdjParam & CHS_POISON )	// To the poison state..
 			{
@@ -2766,7 +2766,7 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 		nDestData[2] = pAddSkillProp->arrAddSkillDestNumData1[2];
 	}
 	else
-	{	
+	{
 		dwDestParam = pSkillProp->dwDestParam[nIndex];
 		dwSkillTime = pSkillProp->dwSkillTime;
 		dwPainTime  = pSkillProp->tmContinuousPain;
@@ -2800,11 +2800,11 @@ BOOL	FLSkillSystem::DoActiveParam( CCtrl* pUseCtrl, CCtrl* pTarget, SkillProp *p
 				if( pUseCtrl->GetType() == OT_MOVER )
 				{
 					//   \t\t\t\t\t\t((CMover*)this)->m_pActMover->SendDamage( AF_FORCE,\t\t// The target takes damage
-					//   													      GetId(), 
+					//   													      GetId(),
 					//  														  nStealHP );
 					// chipi_080303 Bug fix - issue of a monster setting itself as its own target
 					pTargetMover->m_pActMover->SendDamage( AF_FORCE,		// The target takes damage
-						((CMover*)pUseCtrl)->GetId(), 
+						((CMover*)pUseCtrl)->GetId(),
 						nStealHP );
 
 
@@ -3125,7 +3125,7 @@ void	FLSkillSystem::CreateSkillSfx( CCtrl* pUseCtrl, CCtrl *pTarget, SkillProp *
 		{	// Skill without duration
 			if( pSkillProp->dwExeTarget == EXT_MELEEATK )	// Hit effect of a melee attack skill.
 			{
-				if( pSkillProp->dwSfxObj3 != NULL_ID )	
+				if( pSkillProp->dwSfxObj3 != NULL_ID )
 				{
 					D3DXVECTOR3 vLocal;
 
@@ -3199,7 +3199,7 @@ void	FLSkillSystem::CreateYoyoSkill( CCtrl* pUseCtrl, CSfx* pSfx, CCtrl *pTarget
 		case SKILL_INDEX( 214, SI_JST_YOYO_VATALSTAB ):
 			{
 				pModel->GetHandPos( &vPos, PARTS_RWEAPON, pUseCtrl->GetMatrixWorld() );
-				pSfx = CreateSfxYoYo( D3DDEVICE, pItemProp->dwSfxObj2, vPos, pUseCtrl->GetId(), vPosDest );	
+				pSfx = CreateSfxYoYo( D3DDEVICE, pItemProp->dwSfxObj2, vPos, pUseCtrl->GetId(), vPosDest );
 				((CSfxItemYoyoAtk*)pSfx)->MakePath(PARTS_RWEAPON);
 			}
 			break;
@@ -3207,14 +3207,14 @@ void	FLSkillSystem::CreateYoyoSkill( CCtrl* pUseCtrl, CSfx* pSfx, CCtrl *pTarget
 		case SKILL_INDEX( 201, SI_ACR_YOYO_CROSSLINE ):
 			{
 				pModel->GetHandPos( &vPos, PARTS_RWEAPON, pUseCtrl->GetMatrixWorld() );
-				pSfx = CreateSfxYoYo( D3DDEVICE, pItemProp->dwSfxObj2, vPos, pUseCtrl->GetId(), vPosDest );	
+				pSfx = CreateSfxYoYo( D3DDEVICE, pItemProp->dwSfxObj2, vPos, pUseCtrl->GetId(), vPosDest );
 				((CSfxItemYoyoAtk*)pSfx)->MakePath(PARTS_RWEAPON);
 
 				pModel->GetHandPos( &vPos, PARTS_LWEAPON, pUseCtrl->GetMatrixWorld() );
-				pSfx = CreateSfxYoYo( D3DDEVICE, pItemProp->dwSfxObj2, vPos, pUseCtrl->GetId(), vPosDest );	
+				pSfx = CreateSfxYoYo( D3DDEVICE, pItemProp->dwSfxObj2, vPos, pUseCtrl->GetId(), vPosDest );
 				((CSfxItemYoyoAtk*)pSfx)->MakePath(PARTS_LWEAPON);
 			}
-			break;							
+			break;
 		}
 	}
 

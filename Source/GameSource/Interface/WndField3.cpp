@@ -14,20 +14,20 @@ CWndWidget3::~CWndWidget3( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndWidget3::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndWidget3::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndWidget3::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndWidget3::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
-		
+
 	// Moves the window to the center.
 	MoveParentCenter();
-} 
+}
 
 BOOL CWndWidget3::Process( void )
 {
@@ -40,15 +40,15 @@ void CWndWidget3::OnDestroyChildWnd( CWndBase* pWndChild )
 
 BOOL CWndWidget3::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndWidget3::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+BOOL CWndWidget3::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndWidget3::OnDraw( C2DRender* p2DRender ) 
+void CWndWidget3::OnDraw( C2DRender* p2DRender )
 {
 }
 
@@ -100,23 +100,23 @@ CWndReawakening::~CWndReawakening( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndReawakening::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndReawakening::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RANDOMOPTIONRETRY, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndReawakening::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndReawakening::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
-		
+
 	// Moves the window to the center.
 	MoveParentCenter();
 
 	Reset( );
 	UpdateRadioButton( );
-} 
+}
 
 BOOL CWndReawakening::Process( void )
 {
@@ -130,14 +130,14 @@ BOOL CWndReawakening::Process( void )
 	else fFrameUP = 60.0f / g_Neuz.m_fFPS;
 
 	if( m_fKeepingTime >= 0.0f )
-		m_fKeepingTime -= ( _GetDeltaTimeSec( ) ); 
+		m_fKeepingTime -= ( _GetDeltaTimeSec( ) );
 
 	// Minimum speed correction
 	if( m_bAnimationEnd )
 		m_fKeepingTime = 0.0f;
 	else if( m_fKeepingTime < 0.4f )
 		m_fKeepingTime = 0.4f;
-	
+
 	// When the roulette speed approaches 0 and it must stop, stop if the center slot is the goal
 	if( TRUE == m_bStopForGoal )
 	{
@@ -152,8 +152,8 @@ BOOL CWndReawakening::Process( void )
 
 
 	//Roulette speed
-	m_fOffset += ( fFrameUP * m_fKeepingTime * 1.0f ); 
-	
+	m_fOffset += ( fFrameUP * m_fKeepingTime * 1.0f );
+
 	BOOL bFinishColor = FALSE;
 
 	//After stopping, show for a few seconds for the user to confirm.
@@ -168,7 +168,7 @@ BOOL CWndReawakening::Process( void )
 			m_fKeepingTime2 = 0.0f;
 		}
 	}
-	
+
 	//If one row has passed.
 	if( m_fOffset > 20.0f )
 	{
@@ -179,7 +179,7 @@ BOOL CWndReawakening::Process( void )
 			m_queVirtualSlotData.push_front( kData );
 			m_bStopForGoal = TRUE;
 		}
-		else 
+		else
 		{
 			// Randomly pick from the data received from the server and insert it at the top
 			size_t nSize = m_kSavedPacket.vecDummyRandomOption.size();
@@ -201,11 +201,11 @@ void CWndReawakening::OnDestroyChildWnd( CWndBase* pWndChild )
 
 BOOL CWndReawakening::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndReawakening::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndReawakening::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_START:
@@ -248,8 +248,8 @@ BOOL CWndReawakening::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult );	
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CWndReawakening::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
@@ -304,7 +304,7 @@ void CWndReawakening::OnLButtonDown( UINT nFlags, CPoint point )
 	WNDCTRL* pWndSlot1 = GetWndCtrl( WIDC_PICTURE1 );
 	if( NULL == pWndSlot1 )
 		return;
-	
+
 	if( PtInRect( &pWndSlot1->rect, point ) )
 	{
 		FLItemBase* pItem = g_pPlayer->GetItemId( m_dwSlotItem );
@@ -321,7 +321,7 @@ void CWndReawakening::OnLButtonDown( UINT nFlags, CPoint point )
 	}
 }
 
-void CWndReawakening::OnDraw( C2DRender* p2DRender ) 
+void CWndReawakening::OnDraw( C2DRender* p2DRender )
 {
 	if( NULL_ID != m_dwSlotItem )
 	{
@@ -393,7 +393,7 @@ BOOL CWndReawakening::CheckItem( DWORD dwItemId )
 
 	//Not possible if it is a costume
 	if( CFLWndCostume_Mix::ERROR_SLOT != CFLWndCostume_Mix::IsCostume( pSpec ) )
-	{	
+	{
 		g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_RANDOMOPTIONRETRY_ERRORTEXT02 ) );	// Item that cannot be awakened
 		return FALSE;
 	}
@@ -542,7 +542,7 @@ void CWndReawakening::SetSlotItem( DWORD dwItemId )
 		//Insert slot item
 		UpdateRadioButton( );
 
-		//TODO: send packet 
+		//TODO: send packet
 		//Request virtual option data
 	}
 }
@@ -596,7 +596,7 @@ void CWndReawakening::UpdateRadioButton( )
 		short shAdjValue = pItem->GetRandomOptionExtensionAdjValue( Nth );
 
 	//Pass if it is an awakening-protected option
-		
+
 		if( IsDst_Rate( wDstID ) == TRUE )
 		{
 			if( wDstID == DST_ATTACKSPEED )
@@ -612,7 +612,7 @@ void CWndReawakening::UpdateRadioButton( )
 		{
 			str.Format( "%s %c%d", FindDstString( wDstID ), ( shAdjValue > 0? '+': '-' ), ::abs( shAdjValue ) );
 		}
-		
+
 		DWORD dwColor = 0xffffffff;
 		pWndRadio[Nth]->SetTileColor( dwColor );
 		pWndRadio[Nth]->SetTitle( str );
@@ -641,7 +641,7 @@ void CWndReawakening::SetItemId( DWORD dwItemId )
 
 void CWndReawakening::Finish( )
 {
-	// send packet 
+	// send packet
 	// lock
 
 	SendPacket_Sync( );
@@ -671,7 +671,7 @@ void CWndReawakening::Reset( )
 		pWndClose->EnableWindow( TRUE );
 
 	m_queVirtualSlotData.clear();
-	
+
 }
 
 void CWndReawakening::DrawSlotAnimation( C2DRender* p2DRender )
@@ -692,12 +692,12 @@ void CWndReawakening::DrawSlotAnimation( C2DRender* p2DRender )
 	kViewRect.right = kViewRect.left + kRect.Width() - 10;
 	kViewRect.bottom = kViewRect.top + kRect.Height() - 20;
 	p2DRender->SetViewport( kViewRect );
-	
+
 	//Roulette render
 	DWORD dwColor = 0xff000000;
 	if( CS_VER2 == _GetContentState( CT_REAWAKENING ) )
 		dwColor = 0xffffffff;
-	
+
 	for( int i = 0; i < MAX_SLOTITEM_NUM; ++i )
 	{
 		p2DRender->TextOut( kRect.left + 20, kRect.top - 8 + ( i * 20 ) + (int)m_fOffset, m_queVirtualSlotData[ i ]._strOption, dwColor );
@@ -714,7 +714,7 @@ CWndReawakening::DATA::DATA( const T_RANDOMOPTION_EXT& kData)
 
 	WORD wDstID = _kData.wDstID;
 	short shAdjValue = _kData.shAdjValue;
-	
+
 	if( IsDst_Rate( wDstID ) == TRUE )
 	{
 		if( wDstID == DST_ATTACKSPEED )
@@ -744,17 +744,17 @@ CWndPartyUpgradeScroll::~CWndPartyUpgradeScroll( )
 }
 
 // The window opens when this function is first called.
-BOOL CWndPartyUpgradeScroll::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndPartyUpgradeScroll::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PARTYCHANGENAME, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndPartyUpgradeScroll::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndPartyUpgradeScroll::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here.
-		
+
 	// Moves the window to the center.
 	MoveParentCenter();
 
@@ -763,7 +763,7 @@ void CWndPartyUpgradeScroll::OnInitialUpdate()
 	{
 		pWndEdit->SetFocus();
 	}
-} 
+}
 
 BOOL CWndPartyUpgradeScroll::Process( void )
 {
@@ -776,11 +776,11 @@ void CWndPartyUpgradeScroll::OnDestroyChildWnd( CWndBase* pWndChild )
 
 BOOL CWndPartyUpgradeScroll::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-BOOL CWndPartyUpgradeScroll::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndPartyUpgradeScroll::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_OK:
@@ -800,10 +800,10 @@ BOOL CWndPartyUpgradeScroll::OnChildNotify( UINT message, UINT nID, LRESULT* pLR
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
-void CWndPartyUpgradeScroll::OnDraw( C2DRender* p2DRender ) 
+void CWndPartyUpgradeScroll::OnDraw( C2DRender* p2DRender )
 {
 }
 
@@ -827,5 +827,5 @@ HRESULT CWndPartyUpgradeScroll::DeleteDeviceObjects()
 
 void CWndPartyUpgradeScroll::SendPacket( const CString& strNewName )
 {
-	
+
 }

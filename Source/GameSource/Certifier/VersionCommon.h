@@ -22,6 +22,6 @@
 
 #elif defined(__MAINSERVER)			// External live server
 
-#endif	// end - define per server type 
+#endif	// end - define per server type
 
 #endif	// __VERSION_COMMON_H__

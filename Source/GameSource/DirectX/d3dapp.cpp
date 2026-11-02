@@ -91,7 +91,7 @@ CD3DApplication::CD3DApplication()
     m_bDeviceObjectsRestored = false;
     m_dwCreateFlags     = 0;
 
-    m_bFrameMoving      = true;	
+    m_bFrameMoving      = true;
     m_bSingleStep       = false;
     m_fTime             = 0.0f;
     m_fElapsedTime      = 0.0f;
@@ -110,7 +110,7 @@ CD3DApplication::CD3DApplication()
     // When m_bClipCursorWhenFullscreen is true, the cursor is limited to
     // the device window when the app goes fullscreen.  This prevents users
     // from accidentally clicking outside the app window on a multimon system.
-    // This flag is turned off by default for debug builds, since it makes 
+    // This flag is turned off by default for debug builds, since it makes
     // multimon debugging difficult.
 #if defined(_DEBUG) || defined(DEBUG)
     m_bClipCursorWhenFullscreen = false;
@@ -153,7 +153,7 @@ LRESULT CALLBACK WndProc( HWND hWnd, UINT uMsg, WPARAM wParam, LPARAM lParam )
 // Name: ConfirmDeviceHelper()
 // Desc: Static function used by D3DEnumeration
 //-----------------------------------------------------------------------------
-bool CD3DApplication::ConfirmDeviceHelper( D3DCAPS9* pCaps, VertexProcessingType vertexProcessingType, 
+bool CD3DApplication::ConfirmDeviceHelper( D3DCAPS9* pCaps, VertexProcessingType vertexProcessingType,
                          D3DFORMAT adapterFormat, D3DFORMAT backBufferFormat )
 {
     DWORD dwBehavior;
@@ -168,7 +168,7 @@ bool CD3DApplication::ConfirmDeviceHelper( D3DCAPS9* pCaps, VertexProcessingType
         dwBehavior = D3DCREATE_HARDWARE_VERTEXPROCESSING | D3DCREATE_PUREDEVICE;
     else
         dwBehavior = 0; // TODO: throw exception
-    
+
     return SUCCEEDED( g_pD3DApp->ConfirmDevice( pCaps, dwBehavior, adapterFormat, backBufferFormat ) );
 }
 
@@ -226,7 +226,7 @@ HRESULT CD3DApplication::Create( HINSTANCE hInstance )
 	m_dwWindowStyle = WS_OVERLAPPED | WS_CAPTION;
 
 #else //__CLIENT
-	m_dwWindowStyle = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME | 
+	m_dwWindowStyle = WS_OVERLAPPED | WS_CAPTION | WS_SYSMENU | WS_THICKFRAME |
                           WS_MINIMIZEBOX | WS_MAXIMIZEBOX | WS_VISIBLE;
 #endif //__CLIENT
 
@@ -246,7 +246,7 @@ HRESULT CD3DApplication::Create( HINSTANCE hInstance )
     // The focus window can be a specified to be a different window than the
     // device window.  If not, use the device window as the focus window.
     if( m_hWndFocus == NULL )
-        m_hWndFocus = m_hWnd;	
+        m_hWndFocus = m_hWnd;
 
     // Save window properties
     m_dwWindowStyle = GetWindowLong( m_hWnd, GWL_STYLE );
@@ -294,7 +294,7 @@ HRESULT CD3DApplication::Create( HINSTANCE hInstance )
 	::SetFocus( m_hWnd );
 
 	if( g_Option.m_bFullScreenOldData )
-	{	
+	{
 		g_Option.m_nToggleScreen = TRUE;
 		g_Neuz.ToggleFullscreen();
 		g_Option.m_nToggleScreen = FALSE;
@@ -303,7 +303,7 @@ HRESULT CD3DApplication::Create( HINSTANCE hInstance )
 #ifdef __BS_CONSOLE
 	gConsole()->Init( m_hWnd );
 #endif
-	
+
 	FLERROR_LOG( PROGRAM_NAME, _T( "CD3DApplication::Creat END" ) );
     return S_OK;
 }
@@ -313,13 +313,13 @@ HRESULT CD3DApplication::Create( HINSTANCE hInstance )
 
 //-----------------------------------------------------------------------------
 // Name: FindBestWindowedMode()
-// Desc: Sets up m_d3dSettings with best available windowed mode, subject to 
+// Desc: Sets up m_d3dSettings with best available windowed mode, subject to
 //       the bRequireHAL and bRequireREF constraints.  Returns false if no such
 //       mode can be found.
 //-----------------------------------------------------------------------------
 bool CD3DApplication::FindBestWindowedMode( bool bRequireHAL, bool bRequireREF )
 {
-    // Get display mode of primary adapter (which is assumed to be where the window 
+    // Get display mode of primary adapter (which is assumed to be where the window
     // will appear)
     D3DDISPLAYMODE primaryDesktopDisplayMode;
     m_pD3D->GetAdapterDisplayMode(0, &primaryDesktopDisplayMode);
@@ -349,7 +349,7 @@ bool CD3DApplication::FindBestWindowedMode( bool bRequireHAL, bool bRequireREF )
                 // If we haven't found a compatible DeviceCombo yet, or if this set
                 // is better (because it's a HAL, and/or because formats match better),
                 // save it
-                if( pBestDeviceCombo == NULL || 
+                if( pBestDeviceCombo == NULL ||
                     pBestDeviceCombo->DevType != D3DDEVTYPE_HAL && pDeviceCombo->DevType == D3DDEVTYPE_HAL ||
                     pDeviceCombo->DevType == D3DDEVTYPE_HAL && bAdapterMatchesBB )
                 {
@@ -391,14 +391,14 @@ EndWindowedDeviceComboSearch:
 
 //-----------------------------------------------------------------------------
 // Name: FindBestFullscreenMode()
-// Desc: Sets up m_d3dSettings with best available fullscreen mode, subject to 
+// Desc: Sets up m_d3dSettings with best available fullscreen mode, subject to
 //       the bRequireHAL and bRequireREF constraints.  Returns false if no such
 //       mode can be found.
 //-----------------------------------------------------------------------------
 bool CD3DApplication::FindBestFullscreenMode( bool bRequireHAL, bool bRequireREF )
 {
-    // For fullscreen, default to first HAL DeviceCombo that supports the current desktop 
-    // display mode, or any display mode if HAL is not compatible with the desktop mode, or 
+    // For fullscreen, default to first HAL DeviceCombo that supports the current desktop
+    // display mode, or any display mode if HAL is not compatible with the desktop mode, or
     // non-HAL if no HAL is available
     D3DDISPLAYMODE adapterDesktopDisplayMode;
     D3DDISPLAYMODE bestAdapterDesktopDisplayMode;
@@ -468,7 +468,7 @@ EndFullscreenDeviceComboSearch:
         if( pdm->Format != pBestDeviceCombo->AdapterFormat )
             continue;
         if( pdm->Width == bestAdapterDesktopDisplayMode.Width &&
-            pdm->Height == bestAdapterDesktopDisplayMode.Height && 
+            pdm->Height == bestAdapterDesktopDisplayMode.Height &&
             pdm->RefreshRate == bestAdapterDesktopDisplayMode.RefreshRate )
         {
             // found a perfect match, so stop
@@ -476,7 +476,7 @@ EndFullscreenDeviceComboSearch:
             break;
         }
         else if( pdm->Width == bestAdapterDesktopDisplayMode.Width &&
-                 pdm->Height == bestAdapterDesktopDisplayMode.Height && 
+                 pdm->Height == bestAdapterDesktopDisplayMode.Height &&
                  pdm->RefreshRate > bestDisplayMode.RefreshRate )
         {
             // refresh rate doesn't match, but width/height match, so keep this
@@ -516,7 +516,7 @@ EndFullscreenDeviceComboSearch:
 
 //-----------------------------------------------------------------------------
 // Name: ChooseInitialD3DSettings()
-// Desc: 
+// Desc:
 //-----------------------------------------------------------------------------
 HRESULT CD3DApplication::ChooseInitialD3DSettings()
 {
@@ -600,9 +600,9 @@ LRESULT CD3DApplication::MsgProc( HWND hWnd, UINT uMsg, WPARAM wParam,
                 }
                 else
                 {
-                    // If we're neither maximized nor minimized, the window size 
-                    // is changing by the user dragging the window edges.  In this 
-                    // case, we don't reset the device yet -- we wait until the 
+                    // If we're neither maximized nor minimized, the window size
+                    // is changing by the user dragging the window edges.  In this
+                    // case, we don't reset the device yet -- we wait until the
                     // user stops dragging, and a WM_EXITSIZEMOVE message comes.
                 }
             }
@@ -726,7 +726,7 @@ LRESULT CD3DApplication::MsgProc( HWND hWnd, UINT uMsg, WPARAM wParam,
                     Pause( true );
                     if( FAILED( ToggleFullscreen() ) )
                         DisplayErrorMsg( D3DAPPERR_RESETFAILED, MSGERR_APPMUSTEXIT );
-                    Pause( false );                        
+                    Pause( false );
                     return 0;
 
                 case IDM_EXIT:
@@ -784,7 +784,7 @@ HRESULT CD3DApplication::HandlePossibleSizeChange()
 
         m_d3dpp.BackBufferWidth  = m_rcWindowClient.right - m_rcWindowClient.left;
         m_d3dpp.BackBufferHeight = m_rcWindowClient.bottom - m_rcWindowClient.top;
-    
+
         if( m_pd3dDevice != NULL )
         {
             // Reset the 3D environment
@@ -843,7 +843,7 @@ HRESULT CD3DApplication::Initialize3DEnvironment()
 
 	hr = m_pD3D->CreateDevice( m_d3dSettings.AdapterOrdinal(), pDeviceInfo->DevType,
 								m_hWndFocus, behaviorFlags, &m_d3dpp,
-								&m_pd3dDevice );	
+								&m_pd3dDevice );
     if( SUCCEEDED(hr) )
     {
         // When moving from fullscreen to windowed mode, it is important to
@@ -860,7 +860,7 @@ HRESULT CD3DApplication::Initialize3DEnvironment()
 				  m_rcWindowBounds.left, m_rcWindowBounds.top,
 				  ( m_rcWindowBounds.right - m_rcWindowBounds.left ),
 				  ( m_rcWindowBounds.bottom - m_rcWindowBounds.top ),
-				  SWP_HIDEWINDOW | SWP_DRAWFRAME );		
+				  SWP_HIDEWINDOW | SWP_DRAWFRAME );
         }
 
         // Store device Caps
@@ -904,13 +904,13 @@ HRESULT CD3DApplication::Initialize3DEnvironment()
 
         if( pDeviceInfo->DevType == D3DDEVTYPE_HAL )
         {
-            // Be sure not to overflow m_strDeviceStats when appending the adapter 
+            // Be sure not to overflow m_strDeviceStats when appending the adapter
             // description, since it can be long.  Note that the adapter description
             // is initially CHAR and must be converted to TCHAR.
             FLStrcat( m_strDeviceStats, _countof( m_strDeviceStats ), TEXT(": ") );
             const int cchDesc = sizeof(pAdapterInfo->AdapterIdentifier.Description);
             TCHAR szDescription[cchDesc];
-            DXUtil_ConvertAnsiStringToGenericCch( szDescription, 
+            DXUtil_ConvertAnsiStringToGenericCch( szDescription,
                 pAdapterInfo->AdapterIdentifier.Description, cchDesc );
             int maxAppend = sizeof(m_strDeviceStats) / sizeof(TCHAR) -
                 lstrlen( m_strDeviceStats ) - 1;
@@ -922,8 +922,8 @@ HRESULT CD3DApplication::Initialize3DEnvironment()
         m_pd3dDevice->GetBackBuffer( 0, 0, D3DBACKBUFFER_TYPE_MONO, &pBackBuffer );
         pBackBuffer->GetDesc( &m_d3dsdBackBuffer );
         pBackBuffer->Release();
-		
-		//gmpbigsun(20110524) : win64 cursor 
+
+		//gmpbigsun(20110524) : win64 cursor
         if( m_bShowCursorWhenFullscreen && !m_bWindowed )
         {
             HCURSOR hCursor;
@@ -975,8 +975,8 @@ HRESULT CD3DApplication::Initialize3DEnvironment()
     }
 
     // If that failed, fall back to the reference rasterizer
-    if( hr != D3DAPPERR_MEDIANOTFOUND && 
-        hr != HRESULT_FROM_WIN32( ERROR_FILE_NOT_FOUND ) && 
+    if( hr != D3DAPPERR_MEDIANOTFOUND &&
+        hr != HRESULT_FROM_WIN32( ERROR_FILE_NOT_FOUND ) &&
         pDeviceInfo->DevType == D3DDEVTYPE_HAL )
     {
         if (FindBestWindowedMode(false, true))
@@ -1000,7 +1000,7 @@ HRESULT CD3DApplication::Initialize3DEnvironment()
 	FLERROR_LOG( PROGRAM_NAME, "Initialize3DEnvironment all failed and fall back to ther referrence rasterizer %d", hr );
 
     return hr;
-	
+
 }
 
 
@@ -1058,7 +1058,7 @@ void CD3DApplication::BuildPresentParamsFromSettings()
         m_d3dpp.PresentationInterval = m_d3dSettings.PresentInterval();
 		m_d3dpp.PresentationInterval = D3DPRESENT_INTERVAL_IMMEDIATE;
     }
-	
+
 }
 
 void CD3DApplication::ClipCursor()
@@ -1099,7 +1099,7 @@ HRESULT CD3DApplication::Reset3DEnvironment()
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "Reset return value : D3DERR_DEVICELOST occurred." ) );
 		}
-		
+
         return hr;
 	}
 
@@ -1394,11 +1394,11 @@ INT CD3DApplication::Run()
         if( bGotMsg )
         {
             // Translate and dispatch the message
-            if( hAccel == NULL || m_hWnd == NULL || 
+            if( hAccel == NULL || m_hWnd == NULL ||
                 0 == TranslateAccelerator( m_hWnd, hAccel, &msg ) )
             {
                 TranslateMessage( &msg );
-				
+
 
                 DispatchMessage( &msg );
             }
@@ -1474,7 +1474,7 @@ HRESULT CD3DApplication::Render3DEnvironment()
 			{
                 return S_OK;
 			}
-			
+
             // Check if the device needs to be reset.
             if( D3DERR_DEVICENOTRESET == hr )
             {
@@ -1486,7 +1486,7 @@ HRESULT CD3DApplication::Render3DEnvironment()
                     m_pD3D->GetAdapterDisplayMode( pAdapterInfo->AdapterOrdinal, &m_d3dSettings.Windowed_DisplayMode );
                     m_d3dpp.BackBufferFormat = m_d3dSettings.Windowed_DisplayMode.Format;
                 }
-				
+
                 if( FAILED( hr = Reset3DEnvironment() ) )
                     return hr;
             }
@@ -1494,29 +1494,29 @@ HRESULT CD3DApplication::Render3DEnvironment()
         }
         m_bDeviceLost = false;
     }
-	
+
     // Get the app's time, in seconds. Skip rendering if no time elapsed
     FLOAT fAppTime        = DXUtil_Timer( TIMER_GETAPPTIME );
     FLOAT fElapsedAppTime = DXUtil_Timer( TIMER_GETELAPSEDTIME );
     if( ( 0.0f == fElapsedAppTime ) && m_bFrameMoving )
         return S_OK;
 
-	
+
     // FrameMove (animate) the scene
     if( m_bFrameMoving || m_bSingleStep )
     {
         // Store the time for the app
         m_fTime        = fAppTime;
         m_fElapsedTime = fElapsedAppTime;
-		
+
         // Frame move the scene
         if( FAILED( hr = FrameMove() ) )
             return hr;
-		
+
         m_bSingleStep = false;
-    } 
-	
-#if defined(__CLIENT) 
+    }
+
+#if defined(__CLIENT)
 	if( IsDrawTiming() )
 #endif
 	{
@@ -1545,7 +1545,7 @@ HRESULT CD3DApplication::Render3DEnvironment()
 
 //-----------------------------------------------------------------------------
 // Name: UpdateStats()
-// Desc: 
+// Desc:
 //-----------------------------------------------------------------------------
 void CD3DApplication::UpdateStats()
 {
@@ -1570,8 +1570,8 @@ void CD3DApplication::UpdateStats()
         }
         else
         {
-            FLSPrintf( strFmt, _countof( strFmt ), TEXT("backbuf %s, adapter %s"), 
-                D3DUtil_D3DFormatToString( m_d3dsdBackBuffer.Format, false ), 
+            FLSPrintf( strFmt, _countof( strFmt ), TEXT("backbuf %s, adapter %s"),
+                D3DUtil_D3DFormatToString( m_d3dsdBackBuffer.Format, false ),
                 D3DUtil_D3DFormatToString( fmtAdapter, false ) );
         }
         strFmt[99] = TEXT('\0');
@@ -1579,7 +1579,7 @@ void CD3DApplication::UpdateStats()
         TCHAR strDepthFmt[100];
         if( m_d3dEnumeration.AppUsesDepthBuffer )
         {
-            FLSPrintf( strDepthFmt, _countof( strDepthFmt ), TEXT(" (%s)"), 
+            FLSPrintf( strDepthFmt, _countof( strDepthFmt ), TEXT(" (%s)"),
                 D3DUtil_D3DFormatToString( m_d3dSettings.DepthStencilBufferFormat(), false ) );
             strDepthFmt[99] = TEXT('\0');
         }
@@ -1721,12 +1721,12 @@ HRESULT CD3DApplication::DisplayErrorMsg( HRESULT hr, DWORD dwType )
 			{
 				FLStrcpy( strMsg, _countof( strMsg ),
 								 _T("Could not find any compatible Direct3D\n")
-								 _T("devices.\n") 
+								 _T("devices.\n")
 								 _T("Your graphics driver is outdated or your graphics card does not support Direct3D.\n")
 								 _T("Please download and install a display driver from www.flyff.com or\n")
 								 _T("download and install one from the manufacturer's website.")
 								 );
-			} 
+			}
 			else
 			{
 				FLStrcpy( strMsg, _countof( strMsg ),
@@ -1836,7 +1836,7 @@ HRESULT CD3DApplication::DisplayErrorMsg( HRESULT hr, DWORD dwType )
     {
         s_bFatalErrorReported = true;
         FLStrcat( strMsg, _countof( strMsg ), _T("\n\nThis sample will now exit.") );
-#ifdef __CLIENT		
+#ifdef __CLIENT
         MessageBox( GetSafeHwnd(), strMsg, m_strWindowTitle, MB_ICONERROR|MB_OK );
 #else
         MessageBox( NULL, strMsg, m_strWindowTitle, MB_ICONERROR|MB_OK );

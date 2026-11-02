@@ -14,7 +14,7 @@ class FLPriorityQueue
 
 public:
 	struct FLNode : public FLRing< FLNode >::FLNode
-	{	
+	{
 		friend FLPriorityQueue;
 	public:
 	//	FLNode() {}
@@ -26,7 +26,7 @@ public:
 
 public:
 	FLPriorityQueue();
-	virtual ~FLPriorityQueue(); 
+	virtual ~FLPriorityQueue();
 
 	void					Push( const _Key key, const _Ptr & t );
 	BOOL					PopFront( _Key & o_key, _Ptr & o_t );

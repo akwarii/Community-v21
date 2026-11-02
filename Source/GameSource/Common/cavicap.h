@@ -8,19 +8,19 @@
 //#define	ON_CONNECT_TEST_BIBITSCOUNT		// Testing for available bits resolution
 #define	ON_CONNECT_CHECK_DRIVERLIST		// Create full list of installed drivers
 //#define	ON_CONNECT_CHECK_VALIDFORMATS	// Create full list of available formats
-#define	CAPTURE_PRIORITY_CONTROL	
+#define	CAPTURE_PRIORITY_CONTROL
 //#define DEFAULT_FORCE_SINGLE_FRAME		// Skip cached frames for GrabOne
 
 #define	AVICAP_WINDOW_ID	0xffff
 
 #if !defined(_INC_VFW)
-    #define	NODRAWDIB
-    #define	NOAVIFMT
-    #define	NOMMREG
-    #define	NOAVIFILE
-    #define	NOMCIWND
-    #define	NOMSACM
-    #include "vfw.h"
+	#define	NODRAWDIB
+	#define	NOAVIFMT
+	#define	NOMMREG
+	#define	NOAVIFILE
+	#define	NOMCIWND
+	#define	NOMSACM
+	#include "vfw.h"
 #endif
 
 typedef VOID (CALLBACK *PROGRESSCALLBACK)(LPSTR , DWORD);
@@ -57,7 +57,7 @@ typedef struct
 	DWORD	dwInternalBufCnt;			 //driver cache size
 	DWORD	dwCurBiBitCount;			//current resolution
 	DWORD	dwBiBitsCountSupported; //see abow for flags
-    BOOL	fNTSC;			//this is NTSC videostandard
+	BOOL	fNTSC;			//this is NTSC videostandard
 	DWORD	dwCompressed;		//is compressed
 	SIZE	szFrameSize;		//Current frame size
 	BOOL	fFormatDlgSup;	//"Format"  dialog supported
@@ -77,7 +77,7 @@ public:
 	public:
 	virtual BOOL	Create(DWORD dwStyle, const RECT& rect, CWnd* pParentWnd, BOOL fAutoSize=TRUE);
 	//}}AFX_VIRTUAL
-	
+
 	//connection & disconnection
 	BOOL	ConnectWithDriver(LPCSTR Name=NULL);
 	BOOL	ConnectWithDriver(int indx);
@@ -118,12 +118,12 @@ inline	LPBITMAPINFO	GetCurrentFormat()	{return _bmpInfo;}
 		BOOL			IsSupportedBitsResolution(UINT bitsCount);
 inline	DWORD			GetCurrentBitsResolution()	{_getFormat(); return  _bmpInfo ? ((LPBITMAPINFOHEADER)_bmpInfo)->biBitCount:0;}
 		BOOL			EnumValidFrameSize(CSize &sz, int indx);
-	
+
 	//status & setup information
 	BOOL		GetDriverCaps(CAPDRIVERCAPS *caps);
 	BOOL		GetCapStatus(CAPSTATUS *status);
 	BOOL		GetCapSetup(CAPTUREPARMS *parms);
-  	
+
 
 	//driver misc information
 		int		GetDriversList(CStringArray *Names, CStringArray *Vers);
@@ -133,7 +133,7 @@ inline	int		GetDriverIndex() {return _curDriver;}
 
 	//std Dialogs
 	BOOL	CompressDlg()	{return (_curDriver==-1) ? FALSE : (BOOL)capDlgVideoCompression(GetSafeHwnd());}
-	BOOL	DisplayDlg()	{BOOL r = (_curDriver==-1) ? FALSE : (BOOL)capDlgVideoDisplay(GetSafeHwnd());_autoSize();return r;}	
+	BOOL	DisplayDlg()	{BOOL r = (_curDriver==-1) ? FALSE : (BOOL)capDlgVideoDisplay(GetSafeHwnd());_autoSize();return r;}
 	BOOL	FormatDlg()		{BOOL r = (_curDriver==-1) ? FALSE : (BOOL)capDlgVideoFormat(GetSafeHwnd());_autoSize();return r;}
 	BOOL	VSourceDlg()	{BOOL r = (_curDriver==-1) ? FALSE : (BOOL)capDlgVideoSource(GetSafeHwnd());_autoSize();return r;}
 
@@ -142,7 +142,7 @@ inline	int		GetDriverIndex() {return _curDriver;}
 	BOOL		SetStreamCallBack(LPVOID cb);
 	BOOL		SetYiedCallBack(LPVOID cb);
 	BOOL		SetErrorCallBack(LPVOID cb);
-	
+
 	//Setup specific callbacks for drawing and progress notification
 inline	VOID	SetDrawCallBack(DRAWCALLBACK cb) {_drwcb = cb;}
 inline 	VOID	SetProgressCallback(LPVOID cb) {_progressCB=(PROGRESSCALLBACK) cb;}
@@ -150,10 +150,10 @@ inline 	VOID	SetProgressCallback(LPVOID cb) {_progressCB=(PROGRESSCALLBACK) cb;}
 	//other
 	void	AdjustPlacement(BOOL fStretch=FALSE)	{_autosize=!fStretch; _autoSize(); }
 inline	BOOL	IsReady()	{return (_curDriver!=-1)&&GetSafeHwnd();}
-inline	int		GetLastError()		{int ret=iLastError;iLastError=0; return ret;}	
-	
+inline	int		GetLastError()		{int ret=iLastError;iLastError=0; return ret;}
+
 	//optional attribute for quick connection(without testing)
-	BOOL		m_DoQuickConnection; 
+	BOOL		m_DoQuickConnection;
 
 protected:
 	CAPDRIVERCAPS	_capDriverCaps;
@@ -185,7 +185,7 @@ protected:
 
 virtual	void	_notify(LPSTR lp=NULL) {if(_progressCB) (*_progressCB)(lp,100);}
 virtual	void	_notify(LPSTR lp, DWORD pc) {if(_progressCB) (*_progressCB)(lp,pc);}
-	
+
 	void		_selfInit();
 	void		_getDrvList();
 	BOOL		_getCaps();
@@ -205,7 +205,7 @@ inline	BOOL	_setSetup()		{return capCaptureSetSetup (GetSafeHwnd(), &_capturePar
 	int			_getBMIsize(UINT bitsReq, UINT bmiColors);
 	int			_getBMIsize(LPBITMAPINFO);
 	DWORD		_calcBufferSize(LPBITMAPINFOHEADER bih);
-	
+
 	void		_pushResolution();
 	void		_popResolution();
 	void		_autoSize();
@@ -234,5 +234,3 @@ protected:
 #define	CAP_TEST_FAILED				-8	/*can't test device*/
 #define	CAP_CALLNOWINDOW			-9	/*window not created*/
 #define	CAP_CALLNOCONNECTION		-10	/*no connection with capture driver*/
-
-

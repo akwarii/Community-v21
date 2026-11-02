@@ -10,8 +10,8 @@
 //extern	CDPClient	g_DPlay;
 
 
-// separation of pc and npc 
-// m_nCost removed 
+// separation of pc and npc
+// m_nCost removed
 
 CVTInfo::CVTInfo()
 {
@@ -79,7 +79,7 @@ void CVTInfo::Init( CMover* pOwner )
 {
 	m_pOwner = pOwner;
 	ZeroMemory( m_apItem_VT, sizeof( m_apItem_VT ) );
-	TradeSetGold( 0 );							// raiders.2006.11.28 
+	TradeSetGold( 0 );							// raiders.2006.11.28
 	TradeClear();
 	m_strTitle = "";
 }
@@ -98,7 +98,7 @@ void CVTInfo::TradeClear()
 			m_apItem_VT[i] = NULL;
 		}
 	}
-#ifdef __WORLDSERVER	
+#ifdef __WORLDSERVER
 	// raiders.2006.11.28	inventory gold = inventory gold + my trade window gold
 	int nGold = TradeGetGold();
 	if( nGold > 0 && m_pOwner )
@@ -112,7 +112,7 @@ void CVTInfo::TradeClear()
 
 void CVTInfo::TradeSetGold( DWORD dwGold )
 {
-#ifdef __CLIENT		
+#ifdef __CLIENT
 	//_SUN_CHECKDATA_
 	if( dwGold > MAX_PEYNA_PERSON )
 	{
@@ -143,7 +143,7 @@ BOOL CVTInfo::TradeClearItem( BYTE byNth )
 	FLItemBase* pItemBase = m_apItem_VT[byNth];
 	if( IsUsingItem( pItemBase ) )
 	{
-		pItemBase->SetExtra( 0 );		// clear - using flag 
+		pItemBase->SetExtra( 0 );		// clear - using flag
 		m_apItem_VT[byNth] = NULL;
 
 		return TRUE;
@@ -191,12 +191,12 @@ BOOL CVTInfo::TradeConsent( CAr & ar )
 	CMover* pTrader	= GetOther();
 	if( pTrader != NULL )
 	{
-		pTrader->m_vtInfo.TradeSetGold( 0 );	// so it is not restored 
+		pTrader->m_vtInfo.TradeSetGold( 0 );	// so it is not restored
 		pTrader->m_vtInfo.TradeClear();
 	}
 
 	// step2. clear m_dwTradeGold
-	TradeSetGold( 0 );						// so it is not restored 
+	TradeSetGold( 0 );						// so it is not restored
 	TradeClear();
 
 	return TRUE;
@@ -205,12 +205,12 @@ BOOL CVTInfo::TradeConsent( CAr & ar )
 DWORD CVTInfo::TradeSetItem2( DWORD dwItemObjID, BYTE byNth, int & nItemNum )
 {
 	FLItemBase* pItemBase = m_pOwner->GetItemId( dwItemObjID );
-	if( IsUsableItem( pItemBase ) == FALSE || m_apItem_VT[byNth] != NULL )  
+	if( IsUsableItem( pItemBase ) == FALSE || m_apItem_VT[byNth] != NULL )
 		return (DWORD)TID_GAME_CANNOTTRADE_ITEM;
 
-	if( m_pOwner->m_Inventory.IsEquip( pItemBase->m_dwObjId ) ) 
+	if( m_pOwner->m_Inventory.IsEquip( pItemBase->m_dwObjId ) )
 		return (DWORD)TID_GAME_CANNOTTRADE_ITEM;
-	
+
 	if( ( (FLItemElem*)pItemBase )->IsQuest() )
 		return (DWORD)TID_GAME_CANNOTTRADE_ITEM;
 
@@ -222,10 +222,10 @@ DWORD CVTInfo::TradeSetItem2( DWORD dwItemObjID, BYTE byNth, int & nItemNum )
 
 	if( pItemBase->GetProp()->dwItemKind3 == IK3_CLOAK && ( (FLItemElem*)pItemBase )->m_idGuild != 0 )
 		return (DWORD)TID_GAME_CANNOTTRADE_ITEM;
-	
+
 	if( pItemBase->GetProp()->dwParts == PARTS_RIDE && pItemBase->GetProp()->dwItemJob == JOB_VAGRANT )
 		return (DWORD)TID_GAME_CANNOTTRADE_ITEM;
-	
+
 	if( nItemNum < 1)
 	{
 		nItemNum = 1;
@@ -235,14 +235,14 @@ DWORD CVTInfo::TradeSetItem2( DWORD dwItemObjID, BYTE byNth, int & nItemNum )
 	{
 		nItemNum = ( (FLItemElem*)pItemBase )->m_nItemNum;
 	}
-	
+
 	TradeSetItem( dwItemObjID, byNth, nItemNum );
 
 	return 0;
 }
 
-// nMinus - gold going out 
-// nPlus  - gold coming in 
+// nMinus - gold going out
+// nPlus  - gold coming in
 BOOL CheckTradeGold( CMover* pMover, int nMinus, int nPlus )
 {
 	if( nMinus >= 0 )
@@ -268,7 +268,7 @@ BOOL CheckTradeGold( CMover* pMover, int nMinus, int nPlus )
 	return FALSE;
 }
 
-//raiders.2006.11.28  calculation changed 
+//raiders.2006.11.28  calculation changed
 //Without the log and checks this is the same as the client. Let us merge and refactor.
 TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr & logar )
 {
@@ -280,12 +280,12 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 	// gold_step1. Store, then clear, so that GetGold() and AddGold() work as intended.
 	int nTraderGold        = pTrader->m_vtInfo.TradeGetGold();
 	int nUserGold          = TradeGetGold();
-	
+
 	// gold_step2. Work out the gold to give and the gold to take.
 	int nThisAdd   = nTraderGold;
 	int nTraderAdd = nUserGold;
 
-	// gold_step3. Check for overflow 
+	// gold_step3. Check for overflow
 	if( CheckTradeGold( m_pOwner, 0, nTraderGold ) == FALSE ||
 		CheckTradeGold( pTrader, 0, nUserGold ) == FALSE )
 	{
@@ -350,7 +350,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 		// gold_step4. Add the gold.
 		m_pOwner->AddGold( nThisAdd, FALSE );
 		pTrader->AddGold( nTraderAdd, FALSE );
-		// So that TradeClear does not restore it 
+		// So that TradeClear does not restore it
 		pTrader->m_vtInfo.TradeSetGold( 0 );
 		TradeSetGold( 0 );
 
@@ -359,24 +359,24 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 		ownerar << m_pOwner->GetGold();
 		traderar << pTrader->GetGold();
 
-// 
+//
 // 		//////////////////////////////////////////////////////////////////////////
 // 		// mirchang_101011 LOG_ITEM_STR Send, Recv PlayerID added
 // #ifdef __WORLDSERVER
 // 		u_long idSendPlayer, idRecvPlayer;
-// 
-// 
-// 
-// 
+//
+//
+//
+//
 // 		logar << idSendPlayer;
 // 		logar << idRecvPlayer;
 // #endif // __WORLDSERVER
 // 		//////////////////////////////////////////////////////////////////////////
-// 
+//
 // 		logar << nTraderGold << nUserGold;
 // #ifdef __WORLDSERVER
 // #endif	// __WORLDSERVER
-// 
+//
 
 		//////////////////////////////////////////////////////////////////////////
 		// Number of items to delete
@@ -387,7 +387,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 		ptrdiff_t nTraderTag = traderar.ReserveSpace( sizeof( nTraderCount ) );
 
 		//////////////////////////////////////////////////////////////////////////
-		// item_step1. m_pOwner->temp 
+		// item_step1. m_pOwner->temp
 		FLItemBase* pItemBase;
 		for( int i = 0; i < MAX_TRADE; i++ )
 		{
@@ -396,7 +396,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 				continue;
 
 			FLItemElem* pItemElem = ( FLItemElem* )pItemBase;
-	
+
 			if ( pItemElem->GetProp() == NULL )
 				continue;
 
@@ -404,7 +404,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 			++nUserCount;
 
 			m_apItem_VT[i] = NULL;
-			
+
 
 			if( pItemElem->GetProp()->dwPackMax > 1 )
 			{
@@ -426,7 +426,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 			itemElem	= *pItemElem;
 			itemElem.m_nItemNum		= pItemBase->GetExtra();
 
-			// If only taking part of it 
+			// If only taking part of it
 
 			pItemElem->m_nItemNum	= pItemElem->m_nItemNum - itemElem.m_nItemNum;
 			pItemElem->SetExtra( 0 );
@@ -474,7 +474,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 
 		nUserCount = 0;
 		nUserTag = ownerar.ReserveSpace( sizeof( nUserCount ) );
-		
+
 		// item_step2. pTrader -> m_pOwner
 		for( BYTE i = 0; i < MAX_TRADE; i++ )
 		{
@@ -500,7 +500,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 			++nUserCount;
 			++nTraderCount;
 
-			
+
 
 
 			if( pItemElem->GetProp() && pItemElem->GetProp()->dwPackMax > 1 )
@@ -529,7 +529,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 			itemElem	= *pItemElem;
 			itemElem.m_nItemNum		= pItemBase->GetExtra();
 
-			// If only taking part of it 
+			// If only taking part of it
 
 			pItemElem->m_nItemNum	= pItemElem->m_nItemNum - itemElem.m_nItemNum;
 			pItemElem->SetExtra( 0 );
@@ -602,7 +602,7 @@ TRADE_CONFIRM_TYPE CVTInfo::TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr &
 
 // 				logar << pItemElem->m_dwItemId;
 // 				//ar.WriteString( pItemBase->GetProp()->szName );
-// 
+//
 				pTrader->m_Inventory.Add( pItemElem );
 
 				// Create Trader item
@@ -678,7 +678,7 @@ void CVTInfo::TradeSetState( TRADE_STATE state )
 }
 
 ///////////////////////////////////////////////////////////////////////////////
-// Personal shop 
+// Personal shop
 ///////////////////////////////////////////////////////////////////////////////
 
 //void CDPClient::OnUnregisterPVendorItem( OBJID objid, CAr & ar )
@@ -711,7 +711,7 @@ void CVTInfo::VendorSetItem( DWORD dwItemObjID, BYTE byNth, int nNum, int nCost 
 }
 
 //void CDPClient::OnPVendorItemNum( OBJID objid, CAr & ar )
-// nNum - remaining count 
+// nNum - remaining count
 void CVTInfo::VendorItemNum( BYTE byNth, int nNum )
 {
 	FLItemBase* pItemBase = m_apItem_VT[byNth];
@@ -756,12 +756,12 @@ void CVTInfo::VendorClose( BOOL bClearTitle )
 	if( bClearTitle )
 		m_strTitle = "";
 
-	SetOther( NULL );	
+	SetOther( NULL );
 }
 
 
-// Am I the seller? 
-BOOL CVTInfo::VendorIsVendor() 
+// Am I the seller?
+BOOL CVTInfo::VendorIsVendor()
 {
 	for( int i=0; i<MAX_VENDITEM; ++i )
 	{
@@ -821,7 +821,7 @@ BOOL CVTInfo::VendorSellItem( CMover* pBuyer, BYTE byNth, DWORD dwItemId, int nN
 //!		nNum = (short)( pBuyer->GetGold() / pItemBase->m_nCost );
 
 	}
-	
+
 	if( nNum == 0 )
 	{
 		result.nErrorCode = TID_GAME_LACKMONEY;

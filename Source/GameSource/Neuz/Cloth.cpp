@@ -14,24 +14,24 @@
 CCloth::CCloth()
 {
 	m_nGridSize = 0;
-	
+
 	m_nNumBalls = 0;
 	m_pBalls1   = NULL;
 	m_pBalls2   = NULL;
-	
+
 	m_pCurrentBalls = NULL;
 	m_pNextBalls    = NULL;
 
 	m_v3Gravity = D3DXVECTOR3( 0.0f, 0.0f, 0.0f );
-	
+
 	m_fSpringConstant = 0;
 	m_fNaturalLength  = 0;
 	m_fMass = 0;
 	m_fDampFactor = 0;
-	
+
 	m_nNumSprings = 0;
 	m_pSprings    = NULL;
-	
+
 	m_nPatchTesselation = 0;
 
 	m_pTexture = NULL;
@@ -51,7 +51,7 @@ void CCloth::ResetCloth(D3DXMATRIX *pWorldM)
 	{
 		for(int j=0; j<m_nGridSize; ++j)
 		{
-			D3DXVec3TransformCoord( &m_pBalls1[i*m_nGridSize+j].m_v3Pos, 
+			D3DXVec3TransformCoord( &m_pBalls1[i*m_nGridSize+j].m_v3Pos,
 									&D3DXVECTOR3( float(j*0.005f)-float((m_nGridSize-1)*0.005f)/2, 0.0f, float(i*0.005f)-float((m_nGridSize-1)*0.005f)/2), pWorldM );
 			m_pBalls1[i*m_nGridSize+j].m_v3Velo = D3DXVECTOR3(0.0f,0.0f,0.0f);
 			m_pBalls1[i*m_nGridSize+j].m_fMass  = m_fMass;
@@ -62,12 +62,12 @@ void CCloth::ResetCloth(D3DXMATRIX *pWorldM)
 	//Fix the top left & top right balls in place
 /*	balls1[0].fixed=true;
 	balls1[gridSize-1].fixed=true;
-	
+
 	//Fix the bottom left & bottom right balls
 	balls1[gridSize*(gridSize-1)].fixed=true;
 	balls1[gridSize*gridSize-1].fixed=true;
 */
-	
+
 	//Copy the balls into the other array
 	for(i=0; i<m_nNumBalls; ++i)
 		m_pBalls2[i] = m_pBalls1[i];
@@ -90,7 +90,7 @@ void CCloth::ResetCloth(D3DXMATRIX *pWorldM)
 
 			currentSpring->m_fSpringConstant = m_fSpringConstant;
 			currentSpring->m_fNaturalLength  = m_fNaturalLength;
-			
+
 			++currentSpring;
 		}
 	}
@@ -106,7 +106,7 @@ void CCloth::ResetCloth(D3DXMATRIX *pWorldM)
 
 			currentSpring->m_fSpringConstant = m_fSpringConstant;
 			currentSpring->m_fNaturalLength  = m_fNaturalLength;
-			
+
 			++currentSpring;
 		}
 	}
@@ -138,7 +138,7 @@ void CCloth::ResetCloth(D3DXMATRIX *pWorldM)
 
 			currentSpring->m_fSpringConstant = m_fSpringConstant;
 			currentSpring->m_fNaturalLength  = m_fNaturalLength*float(sqrt(2));
-			
+
 			++currentSpring;
 		}
 	}
@@ -154,7 +154,7 @@ void CCloth::ResetCloth(D3DXMATRIX *pWorldM)
 
 			currentSpring->m_fSpringConstant = m_fSpringConstant;
 			currentSpring->m_fNaturalLength  = m_fNaturalLength*2;
-			
+
 			++currentSpring;
 		}
 	}
@@ -170,7 +170,7 @@ void CCloth::ResetCloth(D3DXMATRIX *pWorldM)
 
 			currentSpring->m_fSpringConstant = m_fSpringConstant;
 			currentSpring->m_fNaturalLength  = m_fNaturalLength*2;
-			
+
 			++currentSpring;
 		}
 	}
@@ -188,14 +188,14 @@ void CCloth::Process(float f, D3DXVECTOR3 v3Pos1, D3DXVECTOR3 v3Pos2 )
 	m_pCurrentBalls[m_nGridSize*(m_nGridSize-1)].m_v3Pos = v3Pos1;
 	m_pCurrentBalls[m_nGridSize*m_nGridSize-1].m_bFixed = true;
 	m_pCurrentBalls[m_nGridSize*m_nGridSize-1].m_v3Pos = v3Pos2;
-	
+
 /*
 	if ( GetAsyncKeyState('1') )
 		m_pCurrentBalls[0].m_bFixed=false;
 
 	if ( GetAsyncKeyState('2') )
 		m_pCurrentBalls[m_nGridSize-1].m_bFixed=false;
-	
+
 	if ( GetAsyncKeyState('3') )
 		m_pCurrentBalls[m_nGridSize*(m_nGridSize-1)].m_bFixed=false;
 
@@ -206,7 +206,7 @@ void CCloth::Process(float f, D3DXVECTOR3 v3Pos1, D3DXVECTOR3 v3Pos2 )
 	static float fmovey = 8.0f;
 	static float fmovex1 = m_pCurrentBalls[0].m_v3Pos.x;
 	static float fmovex2 = m_pCurrentBalls[m_nGridSize-1].m_v3Pos.x;
-	
+
 	m_pCurrentBalls[m_nGridSize*(m_nGridSize-1)].m_bFixed = true;
 	m_pCurrentBalls[m_nGridSize*(m_nGridSize-1)].m_v3Pos.x = fmovex1;
 	m_pCurrentBalls[m_nGridSize*(m_nGridSize-1)].m_v3Pos.y = fmovey;
@@ -217,7 +217,7 @@ void CCloth::Process(float f, D3DXVECTOR3 v3Pos1, D3DXVECTOR3 v3Pos2 )
 
 	m_pCurrentBalls[m_nGridSize*(m_nGridSize-1)].m_v3Pos.z = fmovez;
 	m_pCurrentBalls[m_nGridSize*m_nGridSize-1].m_v3Pos.z = fmovez;
-	
+
 	if( GetAsyncKeyState('W') )
 	{
 		fmovey += 0.05f;
@@ -248,7 +248,7 @@ void CCloth::Process(float f, D3DXVECTOR3 v3Pos1, D3DXVECTOR3 v3Pos2 )
 	BOOL bUpdateMade = false;
 	static double timeSinceLastUpdate=0.0;
 	timeSinceLastUpdate+=timePassed;
-	
+
 	while(timeSinceLastUpdate>10.0)
 	{
 		timeSinceLastUpdate-=10.0;
@@ -295,7 +295,7 @@ void CCloth::Process(float f, D3DXVECTOR3 v3Pos1, D3DXVECTOR3 v3Pos2 )
 					if(m_pSprings[j].m_nBall1==i)
 					{
 						D3DXVECTOR3 tensionDirection = m_pCurrentBalls[m_pSprings[j].m_nBall2].m_v3Pos - m_pCurrentBalls[i].m_v3Pos;
-						
+
 						D3DXVec3Normalize( &tensionDirection, &tensionDirection );
 
 						force+=m_pSprings[j].m_fTension*tensionDirection;
@@ -307,21 +307,21 @@ void CCloth::Process(float f, D3DXVECTOR3 v3Pos1, D3DXVECTOR3 v3Pos2 )
 						D3DXVECTOR3 tensionDirection = m_pCurrentBalls[m_pSprings[j].m_nBall1].m_v3Pos - m_pCurrentBalls[i].m_v3Pos;
 
 						D3DXVec3Normalize( &tensionDirection, &tensionDirection );
-						
+
 						force+=m_pSprings[j].m_fTension*tensionDirection;
 					}
 				}
 
 				//Calculate the acceleration
 				D3DXVECTOR3 acceleration=force/m_pCurrentBalls[i].m_fMass;
-			
+
 				//Update velocity
 				m_pNextBalls[i].m_v3Velo=m_pCurrentBalls[i].m_v3Velo+acceleration*
 																	(float)timePassedInSeconds;
 
 				//Damp the velocity
 				m_pNextBalls[i].m_v3Velo*=m_fDampFactor;
-			
+
 				//Calculate new position
 				m_pNextBalls[i].m_v3Pos=m_pCurrentBalls[i].m_v3Pos+
 					(m_pNextBalls[i].m_v3Velo+m_pCurrentBalls[i].m_v3Velo)*(float)timePassedInSeconds/2;
@@ -377,7 +377,7 @@ void CCloth::Process(float f, D3DXVECTOR3 v3Pos1, D3DXVECTOR3 v3Pos2 )
 				normal=(p1-p2);
 				normal2=(p3-p2);
 				D3DXVec3Cross( &normal, &normal, &normal2 );
-				
+
 				n1+=normal;
 				n2+=normal;
 				n3+=normal;
@@ -398,26 +398,26 @@ void CCloth::Render(LPDIRECT3DDEVICE9 pd3dDevice, D3DXMATRIX* pWorldM )
 		pd3dDevice->SetTexture(0, NULL );
 
 	pd3dDevice->SetFVF( CUSTOM_VERTEX::FVF );
-	
+
 	int square = m_nGridSize;
 
 	D3DXMATRIX matWorld;
 	D3DXMatrixIdentity( &matWorld );
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
-	
+
 	for(int i=0; i<m_nGridSize-1; ++i)
 	{
 		for(int j=0; j<m_nGridSize-1; ++j)
 		{
 			CUSTOM_VERTEX v3Pos[6];
-			
+
 			v3Pos[0].m_v3Pos = (m_pCurrentBalls[i*m_nGridSize+j].m_v3Pos);
 			v3Pos[1].m_v3Pos = (m_pCurrentBalls[i*m_nGridSize+j+1].m_v3Pos);
 			v3Pos[2].m_v3Pos = (m_pCurrentBalls[(i+1)*m_nGridSize+j].m_v3Pos);
 			v3Pos[3].m_v3Pos = (m_pCurrentBalls[(i+1)*m_nGridSize+j].m_v3Pos);
 			v3Pos[4].m_v3Pos  = ( m_pCurrentBalls[i*m_nGridSize+j+1].m_v3Pos );
 			v3Pos[5].m_v3Pos  = ( m_pCurrentBalls[(i+1)*m_nGridSize+j+1].m_v3Pos );
-			
+
 			v3Pos[0].m_v3Nor = (m_pCurrentBalls[i*m_nGridSize+j].m_v3Normal);
 			v3Pos[1].m_v3Nor = (m_pCurrentBalls[i*m_nGridSize+j+1].m_v3Normal);
 			v3Pos[2].m_v3Nor = (m_pCurrentBalls[(i+1)*m_nGridSize+j].m_v3Normal);
@@ -446,15 +446,15 @@ void CCloth::Render(LPDIRECT3DDEVICE9 pd3dDevice, D3DXMATRIX* pWorldM )
 			v3Pos[3].m_dwColor = D3DCOLOR_XRGB( 0, 255, 255 );
 			v3Pos[4].m_dwColor = D3DCOLOR_XRGB( 0, 255, 255 );
 			v3Pos[5].m_dwColor = D3DCOLOR_XRGB( 0, 255, 255 );
-			
-			
+
+
 			v3Pos[0].m_v2uv  = D3DXVECTOR2( float(j)/(square-1),  float(i)/(square-1) );
 			v3Pos[1].m_v2uv  = D3DXVECTOR2( float(j+1)/(square-1),float(i)/(square-1) );
 			v3Pos[2].m_v2uv  = D3DXVECTOR2( float(j)/(square-1),  float(i+1)/(square-1) );
 			v3Pos[3].m_v2uv  = D3DXVECTOR2( float(j)/(square-1),  float(i+1)/(square-1) );
 			v3Pos[4].m_v2uv  = D3DXVECTOR2( float(j+1)/(square-1),  float(i)/(square-1) );
 			v3Pos[5].m_v2uv  = D3DXVECTOR2( float(j+1)/(square-1),  float(i+1)/(square-1) );
-			
+
 			pd3dDevice->DrawPrimitiveUP( D3DPT_TRIANGLELIST, 2, v3Pos, sizeof(CUSTOM_VERTEX) );
 		}
 	}
@@ -466,7 +466,7 @@ void CCloth::Render(LPDIRECT3DDEVICE9 pd3dDevice, D3DXMATRIX* pWorldM )
 			m_pSprings[i].m_nBall1<m_nNumSprings && m_pSprings[i].m_nBall2<m_nNumSprings)
 		{
 			CUSTOM_VERTEX v3Pos[2];
-			
+
 			v3Pos[0].m_v3Pos = (m_pCurrentBalls[m_pSprings[i].m_nBall1].m_v3Pos);
 			v3Pos[1].m_v3Pos = (m_pCurrentBalls[m_pSprings[i].m_nBall2].m_v3Pos);
 			pd3dDevice->DrawPrimitiveUP( D3DPT_LINELIST, 1, v3Pos, sizeof(CUSTOM_VERTEX) );
@@ -481,41 +481,41 @@ void CCloth::DeleteDeviceObjects()
 	SAFE_DELETE_ARRAY( m_pSprings );
 }
 
-void CCloth::Init( int nGridSize, D3DXVECTOR3 v3Gravity, FLOAT fSpringConstant, 
+void CCloth::Init( int nGridSize, D3DXVECTOR3 v3Gravity, FLOAT fSpringConstant,
 				   FLOAT fNaturalLength, FLOAT fMass, FLOAT fDampFactor, int nPatchTesselation,
 				   LPDIRECT3DTEXTURE9 pTexture, D3DXMATRIX* pWorldM )
 {
 	m_nGridSize = nGridSize;
-	
+
 	m_v3Gravity = v3Gravity;
-	
+
 	m_fSpringConstant = fSpringConstant;
 	m_fNaturalLength  = fNaturalLength;
-	
+
 	m_fMass = fMass;
-	
+
 	m_fDampFactor = fDampFactor;
-	
+
 	m_nPatchTesselation = nPatchTesselation;
-	
+
 	////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 	//Calculate number of balls
 	m_nNumBalls = m_nGridSize * m_nGridSize;
-	
+
 	//Calculate number of springs
-	//There is a spring pointing right for each ball which is not on the right edge, 
+	//There is a spring pointing right for each ball which is not on the right edge,
 	//and one pointing down for each ball not on the bottom edge
 	m_nNumSprings=(m_nGridSize-1)*m_nGridSize*2;
-	
+
 	//There is a spring pointing down & right for each ball not on bottom or right,
 	//and one pointing down & left for each ball not on bottom or left
 	m_nNumSprings+=(m_nGridSize-1)*(m_nGridSize-1)*2;
-	
+
 	//There is a spring pointing right (to the next but one ball)
-	//for each ball which is not on or next to the right edge, 
+	//for each ball which is not on or next to the right edge,
 	//and one pointing down for each ball not on or next to the bottom edge
 	m_nNumSprings+=(m_nGridSize-2)*m_nGridSize*2;
-	
+
 	//Create space for balls & springs
 	m_pBalls1=new BALL[m_nNumBalls];
 	m_pBalls2=new BALL[m_nNumBalls];
@@ -525,7 +525,7 @@ void CCloth::Init( int nGridSize, D3DXVECTOR3 v3Gravity, FLOAT fSpringConstant,
 	{
 		return;
 	}
-	
+
 	m_dStartTime = (double)timeGetTime();
 	m_pTexture = pTexture;
 
@@ -542,7 +542,7 @@ void CCloth::Init( int nGridSize, D3DXVECTOR3 v3Gravity, FLOAT fSpringConstant,
 			D3DXVec3TransformCoord( &m_pCurrentBalls[(i+1)*m_nGridSize+j].m_v3Pos, &m_pCurrentBalls[(i+1)*m_nGridSize+j].m_v3Pos, pWorldM );
 			D3DXVec3TransformCoord( &m_pCurrentBalls[i*m_nGridSize+j+1].m_v3Pos, &m_pCurrentBalls[i*m_nGridSize+j+1].m_v3Pos, pWorldM );
 			D3DXVec3TransformCoord( &m_pCurrentBalls[(i+1)*m_nGridSize+j+1].m_v3Pos, &m_pCurrentBalls[(i+1)*m_nGridSize+j+1].m_v3Pos, pWorldM );
-			
+
 			D3DXVec3TransformCoord( &m_pCurrentBalls[i*m_nGridSize+j].m_v3Normal, &m_pCurrentBalls[i*m_nGridSize+j].m_v3Normal, pWorldM );
 			D3DXVec3TransformCoord( &m_pCurrentBalls[i*m_nGridSize+j+1].m_v3Normal, &m_pCurrentBalls[i*m_nGridSize+j+1].m_v3Normal, pWorldM );
 			D3DXVec3TransformCoord( &m_pCurrentBalls[(i+1)*m_nGridSize+j].m_v3Normal, &m_pCurrentBalls[(i+1)*m_nGridSize+j].m_v3Normal, pWorldM );
@@ -551,7 +551,7 @@ void CCloth::Init( int nGridSize, D3DXVECTOR3 v3Gravity, FLOAT fSpringConstant,
 			D3DXVec3TransformCoord( &m_pCurrentBalls[(i+1)*m_nGridSize+j+1].m_v3Normal, &m_pCurrentBalls[(i+1)*m_nGridSize+j+1].m_v3Normal, pWorldM );
 		}
 	}
-		
+
 /**/
 }
 

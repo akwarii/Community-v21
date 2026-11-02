@@ -498,7 +498,7 @@ void	FLDumpLog::PrintModuleInfo( FLTextFile* pFile, const TCHAR* szModulePath )
 		FLDumpPrint( pFile, _T( "   FileDesc:   %s\r\n" ), cModuleInfo.FileDescription() );
 
 		const WORD* pFileVerion = cModuleInfo.FileVersion();
-		FLDumpPrint( pFile, _T( "   FileVer:    %d.%d.%d.%d\r\n" ), 
+		FLDumpPrint( pFile, _T( "   FileVer:    %d.%d.%d.%d\r\n" ),
 			pFileVerion[0], pFileVerion[1], pFileVerion[2], pFileVerion[3] );
 
 		const WORD* pProdVerion = cModuleInfo.ProductVersion();

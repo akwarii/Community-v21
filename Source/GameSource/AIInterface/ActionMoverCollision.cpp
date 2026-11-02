@@ -29,7 +29,7 @@ BOOL CActionMover::ProcessCollisionFly( D3DXVECTOR3 *pPos )
 
 	pMover->SetIAObjLink( NULL );
 	vStart.y += 0.5f;				// vStart ground coordinate + 0.5 = broom height
-	
+
 	BOOL fResult = FALSE;
 	if( CanCollisionFly( pMover) )
 	{
@@ -47,7 +47,7 @@ BOOL CActionMover::ProcessCollisionFly( D3DXVECTOR3 *pPos )
 				vDir *= fR;								// and stretch the vector by that much.
 			}
 			fResult	= pWorld->ProcessCollisionReflection( &vDelta, vStart, vDir, 0 );
-			if( fResult )	
+			if( fResult )
 			{
 				vDelta /= fR;
 				vDelta *= 0.7f;
@@ -74,7 +74,7 @@ BOOL CActionMover::ProcessCollisionFly( D3DXVECTOR3 *pPos )
 	pPos->z += vDelta.z;
 	pWorld->ClipZ( pPos->z );
 	if( pWorld->m_bFly )
-		nAttr = pWorld->GetHeightAttribute( pPos->x, pPos->z );		
+		nAttr = pWorld->GetHeightAttribute( pPos->x, pPos->z );
 	else
 		nAttr = HATTR_NOFLY;
 
@@ -101,14 +101,14 @@ BOOL CActionMover::ProcessCollisionFly( D3DXVECTOR3 *pPos )
 	else
 	{
 		LPWATERHEIGHT pWaterHeight = pWorld->GetWaterHeight( *pPos );
-		if( pWaterHeight && pWaterHeight->byWaterTexture == WTYPE_CLOUD && m_fCurrentHeight == 0.0f )	
+		if( pWaterHeight && pWaterHeight->byWaterTexture == WTYPE_CLOUD && m_fCurrentHeight == 0.0f )
 		{
-			if( pPos->y < pWorld->m_fMinHeight )		
+			if( pPos->y < pWorld->m_fMinHeight )
 				pPos->y = pWorld->m_fMinHeight;
 		}
 		else
 		{
-			if( pPos->y < m_fCurrentHeight )		
+			if( pPos->y < m_fCurrentHeight )
 			{
 				pPos->y = m_fCurrentHeight;
 				fResult = TRUE;
@@ -130,13 +130,13 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 	BOOL			fResult = FALSE;
 	CWorld*			pWorld = GetWorld();
 
-	if( m_bMove )	
+	if( m_bMove )
 	{
 		D3DXVECTOR3	vKneePos, vDeltaXZ ;
-		
-		vKneePos = *pPos;	
+
+		vKneePos = *pPos;
 		vKneePos.y += 0.4f;		// Knee height
-		vDeltaXZ = vDelta;	
+		vDeltaXZ = vDelta;
 		vDeltaXZ.y = 0;			// Take only the horizontal component from the movement vector
 
 
@@ -151,35 +151,35 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 
 			DWORD dwMoveState = GetMoveState( );
 
-#ifdef KEYBOARD_SET	
+#ifdef KEYBOARD_SET
 				if ( pMover->IsMode( OLD_KEYBOARD_MODE ) )
 				{
-					if( OBJSTA_FMOVE == dwMoveState )	
+					if( OBJSTA_FMOVE == dwMoveState )
 					{
-						if( !IsStateFlag( OBJSTAF_WALK ) ) 
+						if( !IsStateFlag( OBJSTAF_WALK ) )
 							COLL_TEST_DIR = 8.0f;
 					}
 				}
 				else
 				{
 					if ( (dwMoveState == OBJSTA_FMOVE)
-					|| (dwMoveState == OBJSTA_BMOVE) 
+					|| (dwMoveState == OBJSTA_BMOVE)
 					|| (dwMoveState == OBJSTA_LEFT)
 					|| (dwMoveState == OBJSTA_RIGHT)
 					|| (dwMoveState == OBJSTA_LMOVE)
-					|| (dwMoveState == OBJSTA_RMOVE) ) 
+					|| (dwMoveState == OBJSTA_RMOVE) )
 					{
-						if( !IsStateFlag( OBJSTAF_WALK ) ) 
+						if( !IsStateFlag( OBJSTAF_WALK ) )
 							COLL_TEST_DIR = 8.0f;
 					}
 				}
 #else
-			if( OBJSTA_FMOVE == dwMoveState )	
+			if( OBJSTA_FMOVE == dwMoveState )
 			{
-				if( !IsStateFlag( OBJSTAF_WALK ) ) 
+				if( !IsStateFlag( OBJSTAF_WALK ) )
 					COLL_TEST_DIR = 8.0f;
 			}
-#endif	// KEYBOARD_SET	
+#endif	// KEYBOARD_SET
 		}
 #endif
 
@@ -187,7 +187,7 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 	#ifdef __X15
 		vDeltaXZ /= 4.0f;		// When the server runs at 15 frames, vDeltaXZ also becomes 4 times larger. So it must be reduced.
 	#endif
-	
+
 		// Given the current position and movement vector,
 		// check for collision with the background and calculate the changed movement vector.
 		BOOL bColl	= TRUE;
@@ -211,7 +211,7 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 
 		bColl = TRUE;
 
-		if( CObj::m_bCollision && bColl ) 
+		if( CObj::m_bCollision && bColl )
 		{
 			float fLen = D3DXVec3Length( &vDeltaXZ );		// First get the length of the movement direction vector.
 			if( fLen != 0.0f )
@@ -231,7 +231,7 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 		}
 
 	#ifdef __X15
-		vDeltaXZ *= 4.0f;	
+		vDeltaXZ *= 4.0f;
 	#endif
 		vDeltaXZ /= COLL_TEST_DIR;
 
@@ -247,7 +247,7 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 			m_vDelta.x = vDeltaXZ.x;
 			m_vDelta.z = vDeltaXZ.z;
 		}
-	
+
 		BOOL bCollision = FALSE;
 
 		// Add x axis
@@ -268,9 +268,9 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 
 		// Add z axis
 		pPos->z += vDeltaXZ.z;
-		pWorld->ClipZ( pPos->z );	
+		pWorld->ClipZ( pPos->z );
 		nAttr = pWorld->GetHeightAttribute( pPos->x, pPos->z );		// Read the attributes of the position to move to.
-		switch( nAttr )	
+		switch( nAttr )
 		{
 		case HATTR_NOWALK:	// Walking prohibited
 		case HATTR_NOMOVE:	// Movement prohibited.
@@ -284,7 +284,7 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 			pMover->DoDie( NULL );
 			break;
 		}
-		
+
 	#ifdef __WORLDSERVER
 		if( bCollision )
 			pMover->PostAIMsg( AIMSG_COLLISION );
@@ -311,14 +311,14 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 		m_fCurrentHeight = h;
 
 		pPos->y += vDelta.y;
-		
+
 		BOOL bLanding = FALSE;
 		if( GetJumpState() == OBJSTA_SJUMP3 )	// When in descending motion state
 		{
  			if( pPos->y < h )	// When it touches the ground
 				bLanding = TRUE;
-		} 
-		else	
+		}
+		else
 		{
 			// State where only the coordinate was going down ( going down a slope, or fell while walking )
 			if( pPos->y - 0.25f > h )		// If it is still higher than the ground even after checking xx points further below the soles of the feet
@@ -332,11 +332,11 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 
 					pMover->OnActDrop();				// Event call
 				}
-			} 
+			}
 			else				// If there is ground within 0.25 below the feet, just attach the soles.
 				bLanding = TRUE;
-		} 
-		
+		}
+
 		if( bLanding )			// Landing?
 		{
 			BOOL bReturn	= pMover->IsNPC() && pMover->GetSpeedFactor() > 1.9F;
@@ -349,7 +349,7 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 			#ifdef __WORLDSERVER
 				pMover->PostAIMsg( AIMSG_COLLISION );
 			#endif
-			} 
+			}
 			else
 			{
 				pPos->y = h;
@@ -362,13 +362,13 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 					pMover->OnActIALanding( pObjColl, *pPos );
 				else
 					pMover->SetIAObjLink( NULL );
-			} 
+			}
 			else
 				pMover->SetIAObjLink( NULL );	// If landed but not on an object, it is considered to have gotten off the IA.
-			
+
 			m_vDelta.y = 0;
 		}
-	} 
+	}
 	else if( vDelta.y > 0 )			// Coordinate went up
 	{
 		FLOAT h = 65535.0f;			// Ceiling height at the pPos position
@@ -383,7 +383,7 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 		{
 			h = pWorld->GetOverHeight( vTmp, pMover );
 		}
-			
+
 		pPos->y += vDelta.y;		// Add momentum
 		if( pPos->y + 1.5f > h )	// If the head touches the ceiling
 		{
@@ -392,7 +392,6 @@ BOOL CActionMover::ProcessCollisionGround( D3DXVECTOR3 *pPos )
 			fResult = TRUE;			// Collision
 		}
 	}
-	
+
 	return fResult;
 }
-

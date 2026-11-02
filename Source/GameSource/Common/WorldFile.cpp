@@ -14,7 +14,7 @@
 #endif	// __WORLDSERVER
 
 extern	CWorldMng	g_WorldMng;
-#ifdef	__YENV	
+#ifdef	__YENV
 extern float s_fFogStart;
 extern float s_fFogEnd;
 #endif //__YENV
@@ -52,13 +52,13 @@ BOOL CWorld::OpenWorld( LPCTSTR lpszFileName, BOOL bDir )
 		FLStrcat( szPathName, _countof( szPathName ), ".wld" );
 	}
 
-	CScript script;	
+	CScript script;
 	if( script.Load( szPathName ) == FALSE )
 		return FALSE;
 
 	bool bLoaded_MPU = false;
 
-	do 
+	do
 	{
 		script.GetToken();
 		if( script.Token == _T( "size" ) )
@@ -95,7 +95,7 @@ BOOL CWorld::OpenWorld( LPCTSTR lpszFileName, BOOL bDir )
 		if( script.Token == _T( "indoor" ) )
 		{
 			m_bIsIndoor = script.GetNumber();
-		#if defined( __CLIENT ) 
+		#if defined( __CLIENT )
 			m_bViewSkybox = m_bViewWeather = !m_bIsIndoor;
 		#endif //__CLIENT
 		}
@@ -133,14 +133,14 @@ BOOL CWorld::OpenWorld( LPCTSTR lpszFileName, BOOL bDir )
 			m_fFogStartValue = script.GetFloat();
 			m_fFogEndValue   = script.GetFloat();
 			m_fFogDensity    = script.GetFloat();
-			
-			#ifdef __YENV			
+
+			#ifdef __YENV
 			s_fFogStart      = m_fFogStartValue;	// For passing to the shader
 			s_fFogEnd        = m_fFogEndValue;		// For passing to the shader
 			#endif //__YENV
 		#endif //__CLIENT
-		}			
-		else 
+		}
+		else
 		if( script.Token == __T("MPU") )
 		{
 			bLoaded_MPU = true;
@@ -158,7 +158,7 @@ BOOL CWorld::OpenWorld( LPCTSTR lpszFileName, BOOL bDir )
 					m_kWorldEnvir._kSky[i]._strFileName = script.token;
 				}
 			}
-			
+
 		}
 		else
 		if( script.Token == __T( "cloud" ) )
@@ -243,7 +243,7 @@ BOOL CWorld::OpenWorld( LPCTSTR lpszFileName, BOOL bDir )
 	m_apWaterHeight = new WATERHEIGHT[ NUM_PATCHES_PER_SIDE * m_nLandWidth * NUM_PATCHES_PER_SIDE * m_nLandHeight ];
 	memset( m_apWaterHeight, 0, sizeof( WATERHEIGHT) * NUM_PATCHES_PER_SIDE * m_nLandWidth * NUM_PATCHES_PER_SIDE * m_nLandHeight );
 
-	
+
 #else	// __WORLDSERVER
 	m_apLand = new CLandscape * [ m_nLandWidth * m_nLandHeight ];
 	memset( m_apLand, 0, sizeof( CLandscape*) * m_nLandWidth * m_nLandHeight );
@@ -252,7 +252,7 @@ BOOL CWorld::OpenWorld( LPCTSTR lpszFileName, BOOL bDir )
 	InitWorldEnvir( szPathName );
 	InitContinent( szPathName );
 
-	
+
 
 #endif	// __WORLDSERVER
 
@@ -316,7 +316,7 @@ BOOL CWorld::LoadObject()
 			pObj->InitMotion( ((CMover *)pObj)->m_dwMotion );
 		}
 		pObj->UpdateLocalMatrix();
-		
+
 		if( IsUsableDYO( pObj ) )
 		{
 			ADDOBJ( pObj, TRUE, nLayer );
@@ -339,10 +339,10 @@ BOOL CWorld::LoadObject()
 			SAFE_DELETE( pObj );
 			continue;
 		}
-	} 
-	
+	}
+
 	// __XSHIPBUS
-#ifdef __IAOBJ0622	
+#ifdef __IAOBJ0622
 	if( GetID() == WI_WORLD_MADRIGAL )	// Spawn a test airship when loading Madrigal
 	{
 		CObj *pObj	= CreateObj( D3DDEVICE, OT_SHIP, 4 );
@@ -423,7 +423,7 @@ void RegionDesc_StringToSaveFormat( wchar_t* pwszDesc )
 			*(pwszSrc + 1) = 'n';
 		}
 		pwszSrc++;
-	}	
+	}
 }
 
 BOOL CWorld::ReadRegion( CScript& s )
@@ -504,7 +504,7 @@ BOOL CWorld::ReadRegion( CScript& s )
 			s.GetToken();
 
 			s.Token.Replace( "\\n", "\r\n" );
-			FLStrcpy( pRe->m_szDesc, _countof( pRe->m_szDesc ), s.Token );	
+			FLStrcpy( pRe->m_szDesc, _countof( pRe->m_szDesc ), s.Token );
 
 			s.GetToken();	// }
 
@@ -540,7 +540,7 @@ BOOL CWorld::ReadRegion( CScript& s )
 		}
 	}
 
-	
+
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )	//__JAPAN_PVP
 		pRe->m_dwAttribute &= ~RA_FIGHT;
 
@@ -554,7 +554,7 @@ BOOL CWorld::ReadRegion( CScript& s )
 		break;
 	default:
 		{
-			m_aRegion.AddTail( pRe );	
+			m_aRegion.AddTail( pRe );
 			break;
 		}
 	}
@@ -569,16 +569,16 @@ BOOL CWorld::ReadRespawn( CScript& s )
 	if( s.Token == _T( "respawn3" ) )
 		nVersion = 3;
 	if( s.Token == _T( "respawn4" ) )
-		nVersion = 4;	
+		nVersion = 4;
 	if( s.Token == _T( "respawn5" ) )
-		nVersion = 5;	
+		nVersion = 5;
 	if( s.Token == _T( "respawn6" ) )
 		nVersion = 6;
 	if( s.Token == _T( "respawn7" ) )		//sun: 10th Succession (Transcendence) system	Neuz, World, Trans
 		nVersion = 7;
 	if( s.Token == _T( "respawn8" ) )
 		nVersion = 8;
-	
+
 	CRespawnInfo ri,* pInfo = &ri;
 	DWORD dwType;
 	DWORD dwIndex;
@@ -589,7 +589,7 @@ BOOL CWorld::ReadRespawn( CScript& s )
 	vPos.x = s.GetFloat();
 	vPos.y = s.GetFloat();
 	vPos.z = s.GetFloat();
-	
+
 	pInfo->m_dwIndex     = dwIndex;
 	pInfo->m_dwType	= dwType;
 
@@ -620,9 +620,9 @@ BOOL CWorld::ReadRespawn( CScript& s )
 		{
 			// Skip guards if not a PK server.
 			if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )	// Not skipped in Korea.
-				if( pMoverProp->dwClass == RANK_GUARD && g_eLocal.GetState( EVE_PK ) == FALSE ) 
+				if( pMoverProp->dwClass == RANK_GUARD && g_eLocal.GetState( EVE_PK ) == FALSE )
 					return TRUE;
-			
+
 			if( pMoverProp->dwClass == RANK_MATERIAL )
 				return TRUE;
 
@@ -644,7 +644,7 @@ BOOL CWorld::ReadRespawn( CScript& s )
 					default:
 						pInfo->m_uTime	= (u_short)( pInfo->m_uTime * 0.7 );
 						break;
-				}						
+				}
 			}
 		if( pMoverProp->dwFlying )
 			pInfo->m_vPos	= vPos;
@@ -666,10 +666,10 @@ BOOL CWorld::ReadRespawn( CScript& s )
 	}
 
 	if( nVersion >= 4 )
-	{		
+	{
 		pInfo->m_dwAiState = s.GetNumber();
-		pInfo->m_fAngle    = s.GetFloat();	
-		
+		pInfo->m_fAngle    = s.GetFloat();
+
 		if( pInfo->m_nMaxcb == 1 )
 		{
 			if( pInfo->m_dwAiState == 8 || pInfo->m_dwAiState == 9 )
@@ -680,43 +680,43 @@ BOOL CWorld::ReadRespawn( CScript& s )
 	}
 
 	if( nVersion >= 5 )
-	{		
+	{
 		pInfo->m_dwPatrolIndex = s.GetNumber();
 	}
-	
+
 	if( nVersion >= 6 )
-	{		
+	{
 		pInfo->m_bPatrolCycle  = s.GetNumber();
 	}
 
 	//_SUN_RESPWANINFO_VER8
 	if( nVersion >= 8 )
 		pInfo->m_dwAI = s.GetNumber();
-	
+
 	if( nVersion >= 3 )
-	{	
+	{
 		int nContrl = s.GetNumber();
 		if( nContrl )
 		{
-			pInfo->m_CtrlElem.m_dwSet = s.GetNumber(); 
-			pInfo->m_CtrlElem.m_dwSetItem = s.GetNumber();  
+			pInfo->m_CtrlElem.m_dwSet = s.GetNumber();
+			pInfo->m_CtrlElem.m_dwSetItem = s.GetNumber();
 			if( nContrl == 2 )
 			{
-				pInfo->m_CtrlElem.m_dwSetItemCount = s.GetNumber();  
+				pInfo->m_CtrlElem.m_dwSetItemCount = s.GetNumber();
 			}
 			else
 			{
 				pInfo->m_CtrlElem.m_dwSetItemCount = 1;
 			}
-			pInfo->m_CtrlElem.m_dwSetLevel = s.GetNumber();  
-			pInfo->m_CtrlElem.m_dwSetQuestNum = s.GetNumber();  
-			pInfo->m_CtrlElem.m_dwSetFlagNum = s.GetNumber();  
+			pInfo->m_CtrlElem.m_dwSetLevel = s.GetNumber();
+			pInfo->m_CtrlElem.m_dwSetQuestNum = s.GetNumber();
+			pInfo->m_CtrlElem.m_dwSetFlagNum = s.GetNumber();
 			if( nContrl == 2 )
 			{
-				pInfo->m_CtrlElem.m_dwSetQuestNum1 = s.GetNumber();  
-				pInfo->m_CtrlElem.m_dwSetFlagNum1 = s.GetNumber();  
-				pInfo->m_CtrlElem.m_dwSetQuestNum2 = s.GetNumber();  
-				pInfo->m_CtrlElem.m_dwSetFlagNum2 = s.GetNumber();  
+				pInfo->m_CtrlElem.m_dwSetQuestNum1 = s.GetNumber();
+				pInfo->m_CtrlElem.m_dwSetFlagNum1 = s.GetNumber();
+				pInfo->m_CtrlElem.m_dwSetQuestNum2 = s.GetNumber();
+				pInfo->m_CtrlElem.m_dwSetFlagNum2 = s.GetNumber();
 			}
 			pInfo->m_CtrlElem.m_dwSetGender = s.GetNumber();
 
@@ -730,33 +730,33 @@ BOOL CWorld::ReadRespawn( CScript& s )
 			for( int i = 0; i < maxjob; i++ )
 				pInfo->m_CtrlElem.m_bSetJob[ i ] = s.GetNumber();
 
-			pInfo->m_CtrlElem.m_dwSetEndu = s.GetNumber();  
-			pInfo->m_CtrlElem.m_dwMinItemNum = s.GetNumber();  
-			pInfo->m_CtrlElem.m_dwMaxiItemNum = s.GetNumber();  
+			pInfo->m_CtrlElem.m_dwSetEndu = s.GetNumber();
+			pInfo->m_CtrlElem.m_dwMinItemNum = s.GetNumber();
+			pInfo->m_CtrlElem.m_dwMaxiItemNum = s.GetNumber();
 			for( int i = 0; i < MAX_CTRLDROPITEM; i++ )
-				pInfo->m_CtrlElem.m_dwInsideItemKind[ i ] = s.GetNumber();  
+				pInfo->m_CtrlElem.m_dwInsideItemKind[ i ] = s.GetNumber();
 			for( int i = 0; i < MAX_CTRLDROPITEM; i++ )
-				pInfo->m_CtrlElem.m_dwInsideItemPer[ i ] = s.GetNumber(); 
+				pInfo->m_CtrlElem.m_dwInsideItemPer[ i ] = s.GetNumber();
 			for( int i = 0; i < MAX_CTRLDROPMOB; i++ )
-				pInfo->m_CtrlElem.m_dwMonResKind[ i ] = s.GetNumber(); 
+				pInfo->m_CtrlElem.m_dwMonResKind[ i ] = s.GetNumber();
 			for( int i = 0; i < MAX_CTRLDROPMOB; i++ )
-				pInfo->m_CtrlElem.m_dwMonResNum[ i ] = s.GetNumber(); 
+				pInfo->m_CtrlElem.m_dwMonResNum[ i ] = s.GetNumber();
 			for( int i = 0; i < MAX_CTRLDROPMOB; i++ )
-				pInfo->m_CtrlElem.m_dwMonActAttack[ i ] = s.GetNumber();  
-			pInfo->m_CtrlElem.m_dwTrapOperType = s.GetNumber();  
-			pInfo->m_CtrlElem.m_dwTrapRandomPer = s.GetNumber();  
-			pInfo->m_CtrlElem.m_dwTrapDelay = s.GetNumber();  
+				pInfo->m_CtrlElem.m_dwMonActAttack[ i ] = s.GetNumber();
+			pInfo->m_CtrlElem.m_dwTrapOperType = s.GetNumber();
+			pInfo->m_CtrlElem.m_dwTrapRandomPer = s.GetNumber();
+			pInfo->m_CtrlElem.m_dwTrapDelay = s.GetNumber();
 			for( int i = 0; i < MAX_TRAP; i++ )
-				pInfo->m_CtrlElem.m_dwTrapKind[ i ] = s.GetNumber();  
+				pInfo->m_CtrlElem.m_dwTrapKind[ i ] = s.GetNumber();
 			for( int i = 0; i < MAX_TRAP; i++ )
-				pInfo->m_CtrlElem.m_dwTrapLevel[ i ] = s.GetNumber(); 
-			
+				pInfo->m_CtrlElem.m_dwTrapLevel[ i ] = s.GetNumber();
+
 			if( nContrl == 2 )
 			{
-				pInfo->m_CtrlElem.m_dwTeleWorldId = s.GetNumber();  
-				pInfo->m_CtrlElem.m_dwTeleX = s.GetNumber();  
-				pInfo->m_CtrlElem.m_dwTeleY = s.GetNumber();  
-				pInfo->m_CtrlElem.m_dwTeleZ = s.GetNumber();  
+				pInfo->m_CtrlElem.m_dwTeleWorldId = s.GetNumber();
+				pInfo->m_CtrlElem.m_dwTeleX = s.GetNumber();
+				pInfo->m_CtrlElem.m_dwTeleY = s.GetNumber();
+				pInfo->m_CtrlElem.m_dwTeleZ = s.GetNumber();
 			}
 		}
 	}
@@ -828,7 +828,7 @@ BOOL CWorld::ReadWorld( const CRect & /*rcLandscape*/ )
 
 	CObj* pBkgnd;
 	DWORD dwObjNum;
-	
+
 	for( int y = 0; y < m_nLandHeight; y++ )
 	{
 		for( int x = 0; x < m_nLandWidth; x++ )
@@ -855,7 +855,7 @@ BOOL CWorld::ReadWorld( const CRect & /*rcLandscape*/ )
 							= aHeightMap[ ( y2 * ( MAP_SIZE + 1 ) ) + x2 ];
 					}
 				}
-				
+
 				f.Read( (void*)aWaterHeight, sizeof( WATERHEIGHT ), NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE );
 				for( int y2 = 0; y2 < NUM_PATCHES_PER_SIDE; y2++ )
 				{
@@ -901,7 +901,7 @@ BOOL CWorld::ReadWorld( const CRect & /*rcLandscape*/ )
 						SAFE_DELETE( pBkgnd );
 						continue;
 					}
-					
+
 					if( g_xFlyffConfig->GetMainLanguage() == LANG_JAP && pBkgnd->m_dwIndex == 360 )
 					{
 						SAFE_DELETE( pBkgnd );
@@ -931,7 +931,7 @@ BOOL CWorld::ReadWorld( const CRect & /*rcLandscape*/ )
 }
 #endif	// __WORLDSERVER
 
-#if defined( __CLIENT ) 
+#if defined( __CLIENT )
 
 BOOL CWorld::ReadWorld( D3DXVECTOR3 vPos, BOOL bEraseOldLand  )
 {
@@ -955,7 +955,7 @@ BOOL CWorld::ReadWorld( D3DXVECTOR3 vPos, BOOL bEraseOldLand  )
 
 	m_nCharLandPosX = x;
 	m_nCharLandPosZ = z;
-		
+
 	for(int i = z - m_nVisibilityLand; i <= z + m_nVisibilityLand; i++)
 	{
 		for(int j = x - m_nVisibilityLand; j <= ( x + m_nVisibilityLand ); j++)
@@ -1013,8 +1013,8 @@ BOOL CWorld::ReadWorld( D3DXVECTOR3 vPos, BOOL bEraseOldLand  )
 					else
 						pLand->SetUsedAllObjects();
 				}
-				
-			}			
+
+			}
 		}
 		// Destroy unused models.
 		// Only static ones should come in here. Dynamic ones (using skinning) must not be destroyed here.
@@ -1068,7 +1068,7 @@ void	CWorld::DeleteObjects()
 		if( pObj->m_ppViewPtr )					//sun : (Sometimes) pObj->m_ppViewPtr is already deleted. Lots of problems
 		{										//There is a problem in the object deletion process. Something is tangled somewhere; I have no time or motivation to trace it.
 			// If so, delete itself from the screen output array
-			*pObj->m_ppViewPtr = NULL;	
+			*pObj->m_ppViewPtr = NULL;
 			pObj->m_ppViewPtr = NULL;
 		}
 
@@ -1107,7 +1107,7 @@ void	CWorld::DeleteObjects()
 						aHeightMap[ i ] += HGT_NOMOVE;
 					}
 				}
-				if( x == 12 && y == 7 ) // diagonal 
+				if( x == 12 && y == 7 ) // diagonal
 				{
 					int x2max = 0;
 					for( int y2  = 0; y2 < ( MAP_SIZE + 1 ); y2++ )
@@ -1130,7 +1130,7 @@ void	CWorld::DeleteObjects()
 							aHeightMap[ i ] += HGT_NOMOVE;
 						}
 						x2max++;
-						if( x2max >= ( MAP_SIZE + 1 ) ) 
+						if( x2max >= ( MAP_SIZE + 1 ) )
 							x2max = ( MAP_SIZE + 1 );
 					}
 				}
@@ -1202,7 +1202,7 @@ BOOL CWorld::IsUsableDYO2( LPCHARACTER pCharacter )
 {
 	if( pCharacter->m_vecdwLanguage.empty() )
 		return pCharacter->bOutput;
-	
+
 	for( DWORD i=0; i<pCharacter->m_vecdwLanguage.size(); i++ )
 	{
 		if( HIWORD(pCharacter->m_vecdwLanguage[i]) == g_xFlyffConfig->GetMainLanguage() )

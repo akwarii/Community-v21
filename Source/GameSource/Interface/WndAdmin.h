@@ -43,7 +43,7 @@ class CWndAdmin : public CWndNeuz
 	CWndCapture* m_pWndCapture;
 
 public:
-	CWndAdmin(); 
+	CWndAdmin();
 	virtual ~CWndAdmin();
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();

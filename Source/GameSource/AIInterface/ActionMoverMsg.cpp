@@ -10,7 +10,7 @@
 	#include "../WorldServer/User.h"
 	#include "..\AIInterface\AIInterface.h"
 	#include "../AIInterface/FLFSM.h"
-#endif	
+#endif
 
 #include "CreateMonster.h"		//sun: 12, // __NEW_ITEMCREATEMON_SERVER
 
@@ -18,7 +18,7 @@ extern	CPartyMng	g_PartyMng;
 
 #ifdef __CLIENT
 	extern	CDPClient	g_DPlay;
-#endif 
+#endif
 
 //
 //	Action Message Process
@@ -58,19 +58,19 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			}
 		}
 
-		if( GetMoveState() == OBJSTA_STAND )	
+		if( GetMoveState() == OBJSTA_STAND )
 			return 0;
-		if( GetMoveState() == OBJSTA_PICKUP )	
+		if( GetMoveState() == OBJSTA_PICKUP )
 			return 0;
-		if( IsActJump() )		
+		if( IsActJump() )
 			return -1;
-		if( IsActAttack() )		
+		if( IsActAttack() )
 			return -2;
-		if( IsActDamage() )		
+		if( IsActDamage() )
 			return -3;
-		if( IsDie() )			
+		if( IsDie() )
 			return -4;
-		if( IsAction() )		
+		if( IsAction() )
 			return 0;
 //#ifdef __CLIENT
 		// Code that attempted to attach wings to the cape		2016.07.11
@@ -92,7 +92,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 #endif	// KEYBOARD_SET
 #endif //__Y_INTERFACE_VER3
 		{
-			ResetState( OBJSTA_MOVE_ALL );		
+			ResetState( OBJSTA_MOVE_ALL );
 			m_vDelta.x = m_vDelta.z = 0;
 			if( pMover->IsFlyingNPC() )
 			{
@@ -125,7 +125,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		break;
 
 	case OBJMSG_STANDUP:
-		if( (GetStateFlag() & OBJSTAF_SIT) == 0 )	return 0;	
+		if( (GetStateFlag() & OBJSTAF_SIT) == 0 )	return 0;
 
 		if( nParam3 == 0 )
 		{
@@ -163,7 +163,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		break;
 
 	case OBJMSG_COLLECT:
-		
+
 		// (Gathering)
 		ClearState();
 		ResetState( OBJSTA_ACTION_ALL );
@@ -188,9 +188,9 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		if( IsActJump() )	return 0;
 
 		// If invincible, return here.
-		if( pMover->m_dwMode & MATCHLESS_MODE )		
+		if( pMover->m_dwMode & MATCHLESS_MODE )
 			return 0;
-		
+
 		pMover->m_dwFlag |= MVRF_NOACTION;				// Switch to action-prohibited state.
 		if( GetState() != OBJSTA_DMG_FLY )
 		{
@@ -201,7 +201,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 
 	// Move forward!
 	case OBJMSG_TURNMOVE:
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			return 0;		// If in movement-prohibited state, just return.
 
 		//sun: 10th Succession System	Neuz, World, Trans
@@ -209,7 +209,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 
 		if( GetState() & OBJSTA_DMG_FLY_ALL )	// Cancel if in flying motion
 			return 0;
-		
+
 		if( IsActAttack() )		return -2;
 		if( GetDmgState() == OBJSTA_DMG )	// If it is a command during being hit, clear the hit state.
 			ResetState( OBJSTA_DMG_ALL );
@@ -226,7 +226,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 
 	case OBJMSG_TURNMOVE2:
 		if( GetMoveState() == OBJSTA_FMOVE && (int)pMover->GetAngle() == nParam1 )	return 0;	// If in forward state and the angle is the same, invalidate the message
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			return 0;		// If in movement-prohibited state, just return.
 //sun: 10th Succession System	Neuz, World, Trans
 		if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)			return 0;
@@ -263,7 +263,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		else if( GetState() & OBJSTA_DMG_ALL )	// Cancel all other hit motions
 			return -3;
 		if( IsSit() )		return 0;		// Is it OK to return 0?.
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			return 0;		// If in movement-prohibited state, just return.
 //sun: 10th Succession System	Neuz, World, Trans
 		if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)			return 0;
@@ -282,7 +282,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		if( IsStateFlag( OBJSTAF_WALK ) )	// Walking mode
 		{
 			pMover->SetMotion( MTI_WALK );		// Walk in combat mode
-		} 
+		}
 		else
 		{
 			if( pMover->SetMotion( MTI_RUN ) )
@@ -299,7 +299,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		else if( GetState() & OBJSTA_DMG_ALL )	// Cancel all other hit motions
 			return -3;
 		if( IsSit() )		return 0;		// Is it OK to return 0?.
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			return 0;		// If in movement-prohibited state, just return.
 #ifdef __CLIENT
 		{	// Keyboard movement change
@@ -317,7 +317,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		if( IsStateFlag( OBJSTAF_WALK ) )	// Walking mode
 		{
 			pMover->SetMotion( MTI_WALK );		// Walk in combat mode
-		} 
+		}
 		else
 		{
 			if( pMover->SetMotion( MTI_RUN ) )
@@ -335,9 +335,9 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		else if( GetState() & OBJSTA_DMG_ALL )	// Cancel all other hit motions
 			return -3;
 		if( dwMsg == OBJMSG_FORWARD && GetMoveState() == OBJSTA_FMOVE )				return 0;	// Do not process additionally if already in forward state
-		
+
 		if( IsSit() )		return 0;		// Is it OK to return 0?.
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			return 0;		// If in movement-prohibited state, just return.
 //sun: 10th Succession System	Neuz, World, Trans
 		if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)			return 0;
@@ -347,15 +347,15 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		if ( !g_pPlayer->IsMode( OLD_KEYBOARD_MODE ) )
 		{
 			FLOAT fT = -g_Neuz.m_camera.m_fRotx;
-			pMover->SetAngle(fT); 
+			pMover->SetAngle(fT);
 		}
 #endif
 #endif
 		SetMoveState( OBJSTA_FMOVE );
 		if( IsStateFlag( OBJSTAF_WALK ) )	// Walking mode
 		{
-			pMover->SetMotion( MTI_WALK );	
-		} 
+			pMover->SetMotion( MTI_WALK );
+		}
 		else
 		{
 			if( pMover->SetMotion( MTI_RUN ) )
@@ -375,7 +375,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			return -3;
 		if( GetMoveState() == OBJSTA_STOP_RUN )	return 0;	// Do not process additionally if already in forward state
 		if( IsSit() )		return 0;						// Is it OK to return 0?.
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			return 0;	// If in movement-prohibited state, just return.
 //sun: 10th Succession System	Neuz, World, Trans
 		if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)			return 0;
@@ -383,7 +383,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		SetMoveState( OBJSTA_STOP_RUN );
 #endif
 		break;
-	
+
 	// Move backward!
 	case OBJMSG_BACKWARD:
 		if( IsActJump() )	return -1;	// if jump, x
@@ -406,7 +406,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		if( GetMoveState() == OBJSTA_BMOVE )	return 0;
 		if( IsSit() )		return 0;		// Is it OK to return 0?.
 		if( IsAction() )	return 0;
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			return 0;		// If in movement-prohibited state, just return.
 //sun: 10th Succession System	Neuz, World, Trans
 		if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)			return 0;
@@ -417,12 +417,12 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		{
 			pMover->SetMotion( MTI_WALK );
 		}
-		else	
+		else
 		{
 			if( IsStateFlag( OBJSTAF_WALK ) )	// Walking mode
 			{
-				pMover->SetMotion( MTI_WALK );	
-			} 
+				pMover->SetMotion( MTI_WALK );
+			}
 			else
 			{
 				if( pMover->SetMotion( MTI_RUN ) )
@@ -447,7 +447,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		if( GetTurnState() == OBJSTA_LTURN )	return 0;
 		if( IsSit() )		return 0;		// Is it OK to return 0?.
 		if( IsAction() )	return 0;
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			return 0;		// If in movement-prohibited state, just return.
 //sun: 10th Succession System	Neuz, World, Trans
 		if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)			return 0;
@@ -465,7 +465,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		if( GetTurnState() == OBJSTA_RTURN )	return 0;
 		if( IsSit() )		return 0;		// Is it OK to return 0?.
 		if( IsAction() )	return 0;
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			return 0;		// If in movement-prohibited state, just return.
 //sun: 10th Succession System	Neuz, World, Trans
 		if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT )	return 0;
@@ -489,7 +489,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		if( GetTurnState() == OBJSTA_LOOKUP )	return 0;
 		if( IsSit() )		return 0;		// Is it OK to return 0?.
 		if( IsAction() )	return 0;
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			return 0;		// If in movement-prohibited state, just return.
 //sun: 10th Succession System	Neuz, World, Trans
 		if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT )	return 0;
@@ -507,7 +507,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		if( GetTurnState() == OBJSTA_LOOKDOWN )	return 0;
 		if( IsSit() )		return 0;		// Is it OK to return 0?.
 		if( IsAction() )	return 0;
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			return 0;		// If in movement-prohibited state, just return.
 //sun: 10th Succession System	Neuz, World, Trans
 		if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT )	return 0;
@@ -527,7 +527,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		if( IsActDamage() )		return -3;
 		if( IsSit() )			return 0;		// Is it OK to return 0?.
 		if( IsAction() )		return 0;
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			return 0;		// If in movement-prohibited state, just return.
 //sun: 10th Succession System	Neuz, World, Trans
 		if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)			return 0;
@@ -570,7 +570,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 				ResetState( OBJSTA_DMG_ALL );
 			if( IsStateFlag( OBJSTAF_COMBAT ) == FALSE )
 				SendActMsg( OBJMSG_MODE_COMBAT );
-		
+
 			SendActMsg( OBJMSG_STOP_TURN );
 			SendActMsg( OBJMSG_STAND );
 			SetState( OBJSTA_ATK_ALL, OBJSTA_ATK_MAGIC1 );
@@ -661,9 +661,9 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 					return -2;
 			}
 #endif
-			if( pHitObj->m_pActMover->IsDie() )	
+			if( pHitObj->m_pActMover->IsDie() )
 				return( -1 );
-			if( GetState() & OBJSTA_ATK_ALL )	
+			if( GetState() & OBJSTA_ATK_ALL )
 				return( 0 );	// Return if already attacking
 			if( IsSit() )		// Release if it was in sitting state
 				ResetState( OBJSTA_MOVE_ALL );
@@ -679,30 +679,30 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			SendActMsg( OBJMSG_STAND );
 
 			DWORD dwOption = MOP_SWDFORCE | MOP_NO_TRANS;
-			
+
 			{
 				pMover->m_fAniSpeed = pMover->GetAttackSpeed();
 			}
-			
+
 			switch( dwMsg )
 			{
 				case OBJMSG_ATK1:
 					SetState( OBJSTA_ATK_ALL, OBJSTA_ATK1 );
 					pMover->SetMotion( MTI_ATK1, ANILOOP_1PLAY, dwOption );		// Set motion on first message input
 					break;
-				case OBJMSG_ATK2:	
+				case OBJMSG_ATK2:
 					SetState( OBJSTA_ATK_ALL, OBJSTA_ATK2 );
 					pMover->SetMotion( MTI_ATK2, ANILOOP_1PLAY, dwOption );		// Set motion on first message input
 					break;
-				case OBJMSG_ATK3:	
+				case OBJMSG_ATK3:
 					SetState( OBJSTA_ATK_ALL, OBJSTA_ATK3 );
 					pMover->SetMotion( MTI_ATK3, ANILOOP_1PLAY, dwOption );		// Set motion on first message input
 					break;
-				case OBJMSG_ATK4:	
+				case OBJMSG_ATK4:
 					SetState( OBJSTA_ATK_ALL, OBJSTA_ATK4 );
 					pMover->SetMotion( MTI_ATK4, ANILOOP_1PLAY, dwOption );		// Set motion on first message input
 					break;
-				case OBJMSG_ATK5:	
+				case OBJMSG_ATK5:
 					SetState( OBJSTA_ATK_ALL, OBJSTA_ATK5 );
 					pMover->SetMotion( MTI_ATK5, ANILOOP_1PLAY, dwOption );		// Set motion on first message input
 					break;
@@ -753,7 +753,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		{
 			if( IsAction() )
 			{
-				return -2;	
+				return -2;
 			}
 			if( pMover->m_dwFlag & MVRF_NOATTACK )
 			{
@@ -784,7 +784,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			if( nSkill == SKILL_INDEX( 138, SI_BLD_DOUBLESW_SILENTSTRIKE ) || nSkill == SKILL_INDEX( 204, SI_ACR_YOYO_COUNTER ) )
 				nLoop = ANILOOP_CONT;
 
-#ifdef __CLIENT			
+#ifdef __CLIENT
 			if( pMover->HasBuffByIk3( IK3_TEXT_DISGUISE ) )
 				dwMotion = MTI_ATK1;
 #endif
@@ -815,9 +815,9 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			if( IsValidObj( pHitObj ) == FALSE )	return -2;
 #ifdef __WORLDSERVER
 			if( GetState() & OBJSTA_ATK_ALL )	return -2;	// Return if already attacking
-#endif  
+#endif
 
-			pMover->m_dwMotion = static_cast< DWORD >( -1 );	
+			pMover->m_dwMotion = static_cast< DWORD >( -1 );
 			ClearState();				// Clear the state and set it again.
 
 			m_nCastingTime	= nParam3 * 4;	// ProcessAction is called the same number of times on server/client, so using SEC1 is not appropriate.
@@ -881,7 +881,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 	{
 		if( IsSit() )						// Release if it was in sitting state
 			ResetState( OBJSTA_MOVE_ALL );
-		
+
 		ClearState();						// When dying, let's clear everything else that was being done.
 		m_vDelta.x = m_vDelta.z = 0;		// If dead, clear the delta value.
 
@@ -889,7 +889,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 #ifdef __WORLDSERVER
 		pMover->PostAIMsg( AIMSG_DIE, nParam2 );
 #endif
-		CMover *pAttacker = (CMover *)nParam2;	
+		CMover *pAttacker = (CMover *)nParam2;
 		if( pAttacker )
 		{
 			if( pMover->IsPlayer() && pAttacker->IsPlayer() )	// The one that died and the one that killed are players, and
@@ -904,7 +904,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 				}
 				else if( pMover->m_nDuel == 2 && pMover->m_idDuelParty == pAttacker->m_idparty )
 				{
-					pMover->m_nDuelState	= 300;		
+					pMover->m_nDuelState	= 300;
 					CMover *pMember;
 					CParty* pParty	= g_PartyMng.GetParty( pMover->m_idparty );
 
@@ -941,7 +941,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 				}
 			}
 		}
-		
+
 		switch( nParam1 )
 		{
 #ifdef __BS_DEATH_ACTION
@@ -971,10 +971,10 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 				rAngle = rand() % 30;
 				rPower = rand() % 200;
 			}
-			
+
 			if( OBJMSG_DAMAGE_FORCE == nParam1 )
 				rPower += 50;
-		
+
 			CMover *pAttacker = (CMover *)nParam2;
 			SetState( OBJSTA_DMG_ALL, OBJSTA_DMG_FLY );
 			pMover->SetMotion( MTI_DMGFLY, ANILOOP_CONT );
@@ -999,7 +999,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			break;
 		case OBJMSG_DAMAGE:		// If it died from normal damage, just collapse and die
 #endif
-		default:	
+		default:
 			SetState( OBJSTA_DMG_ALL, OBJSTA_DEAD );
 			pMover->SetMotion( MTI_DIE1, ANILOOP_CONT );
 			break;
@@ -1008,7 +1008,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 
 		if( !pMover->IsPlayer() )	// If it is a monster.
 		{
-#ifdef __WORLDSERVER			
+#ifdef __WORLDSERVER
 			m_nDeadCnt	= 60*3;	// Default - disappears after 3 seconds.
 			MoverProp *pProp = pMover->GetProp();
 			if( pProp )
@@ -1022,10 +1022,10 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 					if( pProp->dwHoldingTime < 10000 )		// When 10 seconds or less
 						FLERROR_LOG( PROGRAM_NAME, _T( "dwHoldingTime : %d %s" ), pProp->dwHoldingTime, pMover->GetName() );
 					pMover->m_nCollectOwnCnt = PROCESS_COUNT * 40;
-					CMover *pAttacker = (CMover *)nParam2;	
+					CMover *pAttacker = (CMover *)nParam2;
 					if( pAttacker )
 						pMover->m_idCollecter = pAttacker->GetId();		// The attacker becomes the owner.
-					
+
 				}
 				{
 					if( pProp->dwSourceMaterial == NULL_ID && pProp->dwClass == RANK_MATERIAL )	// Resource mob but no resource value
@@ -1039,7 +1039,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 		}
 		break;
 	}
-		
+
 	case OBJMSG_APPEAR:
 		SetState( OBJSTA_ACTION_ALL, OBJSTA_APPEAR );
 		pMover->SetMotion( MTI_APPEAR2, ANILOOP_1PLAY, MOP_FIXED | MOP_NO_TRANS );
@@ -1083,7 +1083,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 	case OBJMSG_MODE_RUN:
 		if( IsSit() )		return 0;
 		if( IsAction() )	return 0;
-		if( (GetStateFlag() & OBJSTAF_WALK) == 0 )	return 0;		// 
+		if( (GetStateFlag() & OBJSTAF_WALK) == 0 )	return 0;		//
 
 		RemoveStateFlag( OBJSTAF_WALK );
 		break;
@@ -1092,21 +1092,21 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 	{
 		if( nParam3 == 0 )
 		{
-			if( IsSit() )		
+			if( IsSit() )
 				return 0;
-			
-			if( IsAction() )	
+
+			if( IsAction() )
 				return 0;
-			
-			if( IsActAttack() )	
+
+			if( IsActAttack() )
 				return 0;
-			
-			if( pMover->m_dwFlag & MVRF_NOMOVE )	
+
+			if( pMover->m_dwFlag & MVRF_NOMOVE )
 				return 0;		// If in movement-prohibited state, just return.
-			
-			if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)	
+
+			if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)
 				return 0;
-			
+
 			CWorld* pWorld	= pMover->GetWorld();
 			if( pWorld )
 			{
@@ -1165,7 +1165,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			if( IsActJump() )	return 0;
 			if( IsActAttack() )	return 0;
 			if( IsActDamage() )	return 0;
-			if( pMover->m_dwFlag & MVRF_NOMOVE )	
+			if( pMover->m_dwFlag & MVRF_NOMOVE )
 				return 0;		// If in movement-prohibited state, just return.
 //sun: 10th Succession System	Neuz, World, Trans
 			if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)			return 0;
@@ -1216,7 +1216,7 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			}
 		}
 		break;
-		
+
 	case OBJMSG_TEMP2:	// When only viewing attack motions for debugging.
 		if( CMover::GetActiveMover()->IsAuthHigher( AUTH_GAMEMASTER ) )	// When it is a GM account
 		{
@@ -1225,13 +1225,13 @@ int		CActionMover::ProcessActMsg( CMover* pMover,  OBJMSG dwMsg, int nParam1, in
 			g_DPlay.SendError( FE_GENERAL, 0 );
 		}
 		break;
-	
+
 	case OBJMSG_TEMP3:
 		{
 		}
 		break;
 #endif // defined(_DEBUG) && defined(__CLIENT)
-		
+
 	}
 	return 1;
 }
@@ -1247,8 +1247,8 @@ void	Test( RECT r, Point p, Point.d )
 {
 	Point t;	// Intersection point
 
-	tx = (p0 + 
-	
+	tx = (p0 +
+
 }
 
 */
@@ -1266,14 +1266,14 @@ CMover* CActionMover::PreProcessDamage( CMover* pMover, OBJID idAttacker, BOOL b
 
 	CMover* pAttacker = NULL;
 	if( pCtrl->GetType() == OT_MOVER )
-		pAttacker = (CMover*)pCtrl; 
+		pAttacker = (CMover*)pCtrl;
 	else
 		return NULL;
 
 	// Invincibility check
 #ifdef __WORLDSERVER
-	if( ( pAttacker->m_pFSM == NULL )		
-		|| ( ( pAttacker->m_pFSM != NULL && pAttacker->m_pFSM->GetOptionalFlags().bIgnoreMatchless == FALSE ) ) 
+	if( ( pAttacker->m_pFSM == NULL )
+		|| ( ( pAttacker->m_pFSM != NULL && pAttacker->m_pFSM->GetOptionalFlags().bIgnoreMatchless == FALSE ) )
 		)
 #endif //__WORLDSERVER
 	{

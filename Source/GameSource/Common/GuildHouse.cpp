@@ -60,7 +60,7 @@ void CGuildHouseBase::GuildHouse_Furniture_Info::Serialize( CAr & ar )
 		else
 			ar << static_cast<time_t>( 0 );
 	}
-	else	
+	else
 	{
 		ar >> dwItemId >> bSetup >> vPos >> fAngle >> objId >> nSeqNum;
 		ar >> tKeepTime;
@@ -126,9 +126,9 @@ void CGuildHouseBase::SendClientToWorld( int nPacketType, GH_Fntr_Info& gfi, int
 	SEND( ar, &g_DPlay, DPID_SERVERPLAYER );
 }
 /*
-struct IsSameID : public binary_function< GH_Fntr_Info, OBJID, bool > 
+struct IsSameID : public binary_function< GH_Fntr_Info, OBJID, bool >
 {
-	bool operator( ) ( const GH_Fntr_Info& kInfo, OBJID id_ ) const 
+	bool operator( ) ( const GH_Fntr_Info& kInfo, OBJID id_ ) const
 	{
 		return ( kInfo.objId == id_ );
 	}
@@ -159,7 +159,7 @@ int CGuildHouseBase::FindIndex( OBJID objID_ )
 			return i;
 		}
 	}
-	
+
 	return -1;
 }
 
@@ -167,12 +167,12 @@ void CGuildHouseBase::Setup( const HOUSING_ITEM& kInfo )
 {
 	GH_Fntr_Info kSendInfo;
 	kSendInfo.dwItemId = kInfo.m_nIndex;
-	kSendInfo.bSetup = kInfo.m_bDeploy;	
+	kSendInfo.bSetup = kInfo.m_bDeploy;
 	kSendInfo.vPos = kInfo.m_vPos;
 	kSendInfo.fAngle = kInfo.m_fAngle;
 	kSendInfo.objId = kInfo.dwItemId;
 	kSendInfo.tKeepTime = kInfo.m_dwTime;
-	
+
 	SendClientToWorld( GUILDHOUSE_PCKTTYPE_SETUP, kSendInfo, kInfo.m_nSlotIndex );
 	m_dwSelectedObjID = NULL_ID;
 	m_iMode = 0;
@@ -210,7 +210,7 @@ void CGuildHouseBase::Reset( const HOUSING_ITEM& kInfo )
 	// Function that actually sends the reinstall packet
 	GH_Fntr_Info kSendInfo;
 	kSendInfo.dwItemId = kInfo.m_nIndex;
-	kSendInfo.bSetup = kInfo.m_bDeploy;	
+	kSendInfo.bSetup = kInfo.m_bDeploy;
 	kSendInfo.vPos = kInfo.m_vPos;
 	kSendInfo.fAngle = kInfo.m_fAngle;
 	kSendInfo.objId = kInfo.dwItemId;
@@ -224,10 +224,10 @@ void CGuildHouseBase::Reset( const HOUSING_ITEM& kInfo )
 void CGuildHouseBase::Remove( )
 {
 	int slotIndex = FindIndex( m_dwSelectedObjID );
-	
+
 	if( slotIndex < 0 )
 		return;
-	
+
 	GH_Fntr_Info* pInfo = Find( m_dwSelectedObjID );
 	if( !pInfo )
 		return;
@@ -257,7 +257,7 @@ void CGuildHouseBase::ApplyEFTexture( )
 		GH_Fntr_Info* pInfo = GetFurnitureInfoPtr( i );
 		if( !pInfo )
 			continue;
-		
+
 		PT_ITEM_SPEC pProp = g_xSpecManager->GetSpecItem( pInfo->dwItemId );
 		if( !pProp )
 		{
@@ -265,7 +265,7 @@ void CGuildHouseBase::ApplyEFTexture( )
 			continue;
 		}
 
-		if( IK2_GUILDHOUSE_FURNITURE != pProp->dwItemKind2 && IK2_GUILDHOUSE_PAPERING != pProp->dwItemKind2 )  
+		if( IK2_GUILDHOUSE_FURNITURE != pProp->dwItemKind2 && IK2_GUILDHOUSE_PAPERING != pProp->dwItemKind2 )
 			continue;
 
 		if( pInfo->bSetup )
@@ -275,7 +275,7 @@ void CGuildHouseBase::ApplyEFTexture( )
 				GuildDeploy()->ChangeWallTex( pProp->szTextFileName );
 				bWallTex = TRUE;
 			}
-					
+
 
 			if( IK3_CARPET == pProp->dwItemKind3 )
 			{
@@ -313,7 +313,7 @@ BOOL CGuildHouseBase::CreateGuildHouseRoom()
 {
 	CWorld* pWorld = g_WorldMng.GetWorld( m_dwWorldId );
 	if( !pWorld ) return FALSE;
-		
+
 	if( pWorld->m_linkMap.GetLinkMap( static_cast<int>( m_dwGuildId ) ) )
 		return TRUE;
 
@@ -365,7 +365,7 @@ BOOL CGuildHouseBase::IsEnteranceAble( FLWSUser* pUser )
 		pUser->AddDefinedText( TID_GAME_GUILDHOUSE_EXPIRATION );
 		return FALSE;
 	}
-	
+
 	if( !IsValidObj( pUser ) || pUser->m_idGuild != m_dwGuildId )
 		return FALSE;
 
@@ -377,7 +377,7 @@ BOOL CGuildHouseBase::IsEnteranceAble( FLWSUser* pUser )
 
 BOOL CGuildHouseBase::EnteranceGuildHouseRoom( FLWSUser* pUser )
 {
-	if( IsEnteranceAble( pUser ) )	
+	if( IsEnteranceAble( pUser ) )
 	{
 		pUser->SetRestPointTick();
 		return pUser->REPLACE( g_uIdofMulti, m_dwWorldId, GetEnterPos(), REPLACE_NORMAL, static_cast<int>( m_dwGuildId ) );
@@ -431,7 +431,7 @@ BOOL CGuildHouseBase::IsAuthority( FLWSUser* pUser, int nPacketType )
 			return FALSE;
 		}
 	}
-	else 
+	else
 	{
 		if( !pGuild->IsAuthority( pUser->m_idPlayer, PF_GUILDHOUSE_FURNITURE ) )	// Check furniture control permission (including teleporter)
 		{
@@ -441,7 +441,7 @@ BOOL CGuildHouseBase::IsAuthority( FLWSUser* pUser, int nPacketType )
 		else if( pUser->GetWorld()->GetID() != m_dwWorldId || static_cast< DWORD >( pUser->GetLayer() ) != m_dwGuildId )	// Is the current user inside the guild house?
 			return FALSE;
 	}
-	
+
 	return TRUE;
 }
 
@@ -450,7 +450,7 @@ BOOL CGuildHouseBase::PreCheckPacket( FLWSUser* pUser, int nPacketType, GH_Fntr_
 	// Check guild house related permissions
 	if( !IsAuthority( pUser, nPacketType ) )
 		return FALSE;
-					
+
 	switch( nPacketType )
 	{
 		case GUILDHOUSE_PCKTTYPE_LISTUP:
@@ -483,7 +483,7 @@ BOOL CGuildHouseBase::PreCheckPacket( FLWSUser* pUser, int nPacketType, GH_Fntr_
 				}
 
 				gfi.tKeepTime = m_vecFntInfo.at( nIndex ).tKeepTime == 0 ? time_null() + ( pItemProp->dwAbilityMin * 60 ) : m_vecFntInfo.at( nIndex ).tKeepTime;
-				
+
 				return IsSetupAble( pUser, nIndex );
 			}
 
@@ -496,7 +496,7 @@ BOOL CGuildHouseBase::PreCheckPacket( FLWSUser* pUser, int nPacketType, GH_Fntr_
 				gfi.objId = NULL_ID;
 				gfi.bSetup = FALSE;
 				break;
-		
+
 		case GUILDHOUSE_PCKTTYPE_RESET:
 				if( !g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) )
 					return FALSE;
@@ -506,7 +506,7 @@ BOOL CGuildHouseBase::PreCheckPacket( FLWSUser* pUser, int nPacketType, GH_Fntr_
 				gfi.bSetup = TRUE;
 				gfi.tKeepTime = m_vecFntInfo.at( nIndex ).tKeepTime;
 				break;
-	
+
 		case GUILDHOUSE_PCKTTYPE_UPKEEP:
 			{
 				gfi.tKeepTime = gfi.dwItemId * UPKEEP_DAY_TIME + ( GetUpkeepTime() ? GetUpkeepTime() : time_null() );	// Final upkeep period to be set (seconds): expiry time
@@ -517,7 +517,7 @@ BOOL CGuildHouseBase::PreCheckPacket( FLWSUser* pUser, int nPacketType, GH_Fntr_
 					return FALSE;
 				}
 
-				
+
 				//-->
 				const __int64 n64PayPenya	= gfi.dwItemId * GetUpkeepPenya();
 				if( n64PayPenya < 0 || n64PayPenya > INT_MAX )
@@ -583,7 +583,7 @@ BOOL CGuildHouseBase::SendWorldToDatabase( FLWSUser* pUser, int nPacketType, GH_
 {
 	if( !IsValidObj( pUser ) )
 		return FALSE;
-	
+
 	if( IsWaitDBAck() )
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDHOUSE_LATER );
@@ -592,7 +592,7 @@ BOOL CGuildHouseBase::SendWorldToDatabase( FLWSUser* pUser, int nPacketType, GH_
 
 	if( !PreCheckPacket( pUser, nPacketType, gfi, nIndex ) )
 		return FALSE;
-	
+
 	SetWaitDBAckPlayerId( pUser->m_idPlayer );
 	{
 		BEFORESENDDUAL( ar, PACKETTYPE_GUILDHOUSE_PACKET, DPID_UNKNOWN, DPID_UNKNOWN );
@@ -665,7 +665,7 @@ void CGuildHouseBase::SetDSTFunriture( PT_ITEM_SPEC pItemProp )
 {
 	if( !pItemProp )
 		return;
-	
+
 	CGuild* pGuild = g_GuildMng.GetGuild( m_dwGuildId );
 	if( pGuild )
 	{
@@ -847,7 +847,7 @@ BOOL CGuildHouseBase::OnGuildHousePacket( int nPacketType, GuildHouse_Furniture_
 		case GUILDHOUSE_PCKTTYPE_REFRESH:
 			return SetupFurnitureCtrl( nIndex, gfi );
 #endif // __CLIENT
-		
+
 		case GUILDHOUSE_PCKTTYPE_UPKEEP:
 			SetUpkeeptime( gfi.tKeepTime );
 #ifdef __CLIENT
@@ -959,7 +959,7 @@ BOOL CGuildHouseBase::RemoveFurnitureCtrl( int nIndex, GuildHouse_Furniture_Info
 		if( pCtrl )
 			pCtrl->Delete();
 	}
-	
+
 	if( m_vecFntInfo.at( nIndex ).bSetup )	// Remove stats only for items that were previously installed
 		ResetDSTFunriture( pItemProp );	// Remove furniture stats
 #endif // __WORLDSERVER
@@ -1000,7 +1000,7 @@ BOOL CGuildHouseBase::ResetFurnitureCtrl( int nIndex, GuildHouse_Furniture_Info 
 	}
 #endif // __WORLDSERVER
 	m_vecFntInfo.at( nIndex ) = gfi;
-	return TRUE;	
+	return TRUE;
 }
 
 BOOL CGuildHouseBase::ExpiredGuildHouse()
@@ -1067,7 +1067,7 @@ int	CGuildHouseSmall::GetMaxListUpNum( PT_ITEM_SPEC pItemProp )
 
 // Small guild houses only have a per-type count limit.
 BOOL CGuildHouseSmall::IsSetupAble( FLWSUser* pUser, int nIndex )
-{	
+{
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( m_vecFntInfo.at( nIndex ).dwItemId );
 	if( !pItemProp )
 		return FALSE;
@@ -1090,14 +1090,14 @@ BOOL CGuildHouseSmall::IsSetupAble( FLWSUser* pUser, int nIndex )
 	{
 		if( !m_vecFntInfo.at( i ).bSetup )
 			continue;
-		
+
 		PT_ITEM_SPEC pSetup = g_xSpecManager->GetSpecItem( m_vecFntInfo.at( i ).dwItemId );
 		if( pItemProp->dwItemKind3 == pSetup->dwItemKind3 )
 			nSetupNum++;
 
 		if( nSetupNum >= nMaxSetupNum )
 		{
-			pUser->AddDefinedText( TID_GAME_GUILDHOUSE_INSIDE_INSTALL_KIND, "%d", nMaxSetupNum );	
+			pUser->AddDefinedText( TID_GAME_GUILDHOUSE_INSIDE_INSTALL_KIND, "%d", nMaxSetupNum );
 			return FALSE;
 		}
 	}
@@ -1123,7 +1123,7 @@ CGuildHouseMiddle::~CGuildHouseMiddle()
 #ifdef __WORLDSERVER
 
 BOOL CGuildHouseMiddle::IsSetupAble( FLWSUser* pUser, int nIndex )
-{	
+{
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( m_vecFntInfo.at( nIndex ).dwItemId );
 	if( !pItemProp )
 		return FALSE;
@@ -1159,7 +1159,7 @@ BOOL CGuildHouseMiddle::IsSetupAble( FLWSUser* pUser, int nIndex )
 
 		if( nSetupNum >= nMaxSetupNum )
 		{
-			pUser->AddDefinedText( TID_GAME_GUILDHOUSE_INSIDE_INSTALL_KIND, "%d", nMaxSetupNum );	
+			pUser->AddDefinedText( TID_GAME_GUILDHOUSE_INSIDE_INSTALL_KIND, "%d", nMaxSetupNum );
 			return FALSE;
 		}
 	}
@@ -1250,7 +1250,7 @@ BOOL CGuildHouseMng::RemoveGuildHouse( DWORD dwGuildId )
 	MapGuildHouse::iterator it = m_mapGuildHouse.find( dwGuildId );
 	if( it == m_mapGuildHouse.end() )
 		return FALSE;
-	
+
 	SAFE_DELETE( it->second );
 	m_mapGuildHouse.erase( it );
 	return TRUE;
@@ -1280,7 +1280,7 @@ void CGuildHouseMng::Serialize( CAr & ar )
 		for( MAP_T_GUILDHOUSE_TENDER::iterator it = m_mapGuildHouseTender.begin(); it != m_mapGuildHouseTender.end(); ++it )
 		{
 			ar << it->first << it->second.size();
-			
+
 			for( int i = 0; i < (int)it->second.size(); ++i )
 			{
 				T_GUILDHOUSE_TENDER tGHTender;// = { 0 };
@@ -1305,7 +1305,7 @@ void CGuildHouseMng::Serialize( CAr & ar )
 		{
 			ar >> dwGuildId >> dwType;
 			CGuildHouseBase* pGuildHouse = MakeGuildHouse( dwGuildId, dwType );
-			
+
 			if( pGuildHouse && AddGuildHouse( dwGuildId, pGuildHouse ) )
 			{
 				pGuildHouse->SerializeAllInfo( ar );
@@ -1325,7 +1325,7 @@ void CGuildHouseMng::Serialize( CAr & ar )
 		ar >> nTenderIndexSize;
 		for( int i = 0; i < nTenderIndexSize; ++i )
 		{
-			
+
 			ar >> dwTenderIndex >> nTenderGuildSize;
 
 			for( int j = 0; j < nTenderGuildSize; ++j )
@@ -1370,7 +1370,7 @@ BOOL CGuildHouseMng::IsBuyAble( FLWSUser* pUser )
 			pUser->AddDefinedText( TID_GAME_GUILDHOUSE_BUY_MASTER );
 			return FALSE;
 		}
-		
+
 		if( pGuild->m_nLevel < BUY_MIN_LEVEL )
 		{
 			pUser->AddDefinedText( TID_GAME_GUILDHOUSE_BUY_LEVEL, "%d", BUY_MIN_LEVEL );
@@ -1421,7 +1421,7 @@ void CGuildHouseMng::OnBuyGuildHouse( CAr & ar )
 {
 	BOOL bResult;
 	DWORD dwPlayerId, dwGuildId;
-	
+
 	ar >> dwPlayerId >> dwGuildId >> bResult;
 	if( bResult )
 	{
@@ -1449,7 +1449,7 @@ void CGuildHouseMng::OnBuyGuildHouse( CAr & ar )
 		else
 		{
 			SAFE_DELETE( pGuildHouse );
-			FLERROR_LOG( PROGRAM_NAME, _T( "CreateGuildHouse Failed!!! [User:%07d, Guild:%06d]" ), dwPlayerId, dwGuildId ); 
+			FLERROR_LOG( PROGRAM_NAME, _T( "CreateGuildHouse Failed!!! [User:%07d, Guild:%06d]" ), dwPlayerId, dwGuildId );
 			CGuildHouseSmall temp( NULL_ID );
 			temp.SerializeAllInfo( ar );
 		}
@@ -1472,7 +1472,7 @@ void CGuildHouseMng::OnRemoveGuildHouse( CAr & ar )
 	ar >> dwGuildId;
 
 	RemoveGuildHouse( dwGuildId );
-	
+
 	CGuild* pGuild = g_GuildMng.GetGuild( dwGuildId );
 	if( pGuild )
 	{
@@ -1520,11 +1520,11 @@ BOOL CGuildHouseMng::IsLoginAble( FLWSUser* pUser, DWORD dwWorldId, int nLayer )
 
 	if( pUser->m_idGuild != static_cast< DWORD >( nLayer ) )	// If it is a guild house, the last-connected layer must match the character's guild ID.
 		return FALSE;
-	
+
 	CGuildHouseBase* pGuildHouse = GetGuildHouse( pUser->m_idGuild );
 	if( pGuildHouse )	// If the character may enter, request rest points.
 		return pGuildHouse->IsEnteranceAble( pUser );
-	
+
 	return FALSE;
 }
 
@@ -1639,7 +1639,7 @@ float CGuildHouseMng::GetRestPointFactor( FLWSUser* pUser )
 	CGuildHouseBase* pGuildHouse = GetGuildHouse( pUser->m_idGuild );
 	if( pGuildHouse )
 		return pGuildHouse->GetRestPointFactor();
-	
+
 	return 0.0f;
 }
 
@@ -1713,7 +1713,7 @@ BOOL CGuildHouseMng::DBLoadGuildHouse( CQuery* pQuery )
 	}
 	else
 		return FALSE;
-	
+
 	if( pQuery->Execute( "usp_GuildHouse_Load '%02d'", g_appInfo.dwSys ) )
 	{
 		while( pQuery->Fetch() )
@@ -1728,7 +1728,7 @@ BOOL CGuildHouseMng::DBLoadGuildHouse( CQuery* pQuery )
 			TCHAR szGHComment[MAX_GH_COMMENT] = {0, };
 			pQuery->GetStr( "szGuildHouseName", szGHComment, _countof( szGHComment ) );
 #endif // __GUILD_HOUSE_MIDDLE
-			
+
 			CGuildHouseBase* pGuildHouse = MakeGuildHouse( dwGuildId, dwWorldId );
 			if( pGuildHouse && AddGuildHouse( dwGuildId, pGuildHouse ) )
 			{
@@ -2567,7 +2567,7 @@ bool CGuildHouseMng::IsTenderAble( FLWSUser* pUser, DWORD dwGHIndex, int nTender
 	{
 		return FALSE;
 	}
-	
+
 	PT_GUILDHOUSE_DATA ptGHData = GetGuildHouseData( dwGHIndex );
 	if( ptGHData == NULL )
 	{
@@ -2735,7 +2735,7 @@ void CGuildHouseMng::OnGuildHouseTenderInfo( CAr & ar )
 		FLERROR_LOG( PROGRAM_NAME, _T( "TenderData Not Found. GHType : %d" ), dwGHType );
 	}
 
-	
+
 	BOOL bTender;
 	ar >> bTender;
 	if( bTender == TRUE )
@@ -2778,7 +2778,7 @@ void CGuildHouseMng::OnGuildHouseTenderJoin( CAr & ar )
 		}
 		else
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "AddGuildHouseTender Failed. [User : %07d, Guild : %06d, GHId : %d]" ), dwPlayerId, tGHTender.dwGuildId, dwGHIndex ); 
+			FLERROR_LOG( PROGRAM_NAME, _T( "AddGuildHouseTender Failed. [User : %07d, Guild : %06d, GHId : %d]" ), dwPlayerId, tGHTender.dwGuildId, dwGHIndex );
 		}
 	}
 	else
@@ -2795,7 +2795,7 @@ void CGuildHouseMng::OnGuildHouseTenderJoin( CAr & ar )
 void CGuildHouseMng::OnGuildHouseTenderState( CAr & ar )
 {
 	DWORD dwGHType;
-    int nState;
+	int nState;
 	ar >> dwGHType >> nState;
 
 	PT_TENDER_DATA ptTenderData = GetTenderData( dwGHType );
@@ -2839,7 +2839,7 @@ void CGuildHouseMng::OnGuildHouseGradeUpdate( CAr & ar )
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "ReMakeGuildHouse Failed. Guild : [%06d], World : [%d]" ), dwGuildId, dwWorldId ); 
+		FLERROR_LOG( PROGRAM_NAME, _T( "ReMakeGuildHouse Failed. Guild : [%06d], World : [%d]" ), dwGuildId, dwWorldId );
 		CGuildHouseSmall temp( NULL_ID );
 		temp.SerializeAllInfo( ar );
 	}
@@ -2997,7 +2997,7 @@ CGuildHouseBase* CGuildHouseMng::ReMakeGuildHouse( DWORD dwGuildId, DWORD dwWorl
 			if( pMember != NULL )
 			{
 				pUser = g_xWSUserManager->GetUserByPlayerID( pMember->m_idPlayer );
-                pGuildHouse->GoOutGuildHouseRoom( pUser );
+				pGuildHouse->GoOutGuildHouseRoom( pUser );
 			}
 
 			pMember = NULL;

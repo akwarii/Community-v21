@@ -24,7 +24,7 @@ void CRainbowRaceDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompleti
 				break;
 			}
 
-		case QUERY_RR_APPLICATION : 
+		case QUERY_RR_APPLICATION :
 			{
 				CAr ar( pov->lpBuf, pov->uBufSize );
 				DWORD dwPlayerId;
@@ -33,7 +33,7 @@ void CRainbowRaceDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompleti
 				break;
 			}
 
-		case QUERY_RR_FAILEDUSER : 
+		case QUERY_RR_FAILEDUSER :
 			{
 				CAr ar( pov->lpBuf, pov->uBufSize );
 				DWORD dwPlayerId;
@@ -86,7 +86,7 @@ void CRainbowRaceDBCtrl::LoadRainbowRace( DPID dpId )
 
 	while( pQuery->Fetch() )
 		vec_dwNowPlayerId.push_back( static_cast<DWORD>( pQuery->GetInt( "m_idPlayer" ) ) );
-	
+
 	if( vec_dwNowPlayerId.empty() == true ) 		// If there are currently no applicants, proceed to the next round...
 		m_nTimes++;
 

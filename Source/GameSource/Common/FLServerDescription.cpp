@@ -83,7 +83,7 @@ long	FLServerDescription::IncreaseConnectionCount( DWORD dwParentID, DWORD dwMyI
 long	FLServerDescription::DecreaseConnectionCount( DWORD dwParentID, DWORD dwMyID )
 {
 	long lConnectionCount		= 0;
-	
+
 	T_SERVER_DESC* pServerDesc	= Find( dwParentID, dwMyID );
 	if( pServerDesc != NULL )
 	{

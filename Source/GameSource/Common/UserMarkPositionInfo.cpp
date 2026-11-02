@@ -3,10 +3,10 @@
 #ifdef __CLIENT
 #include "UserMarkPositionInfo.h"
 //-----------------------------------------------------------------------------
-CUserMarkPositionInfo::CUserMarkPositionInfo( void ) : 
-m_strName( _T( "" ) ), 
-m_fPositionX( -1.0F ), 
-m_fPositionY( -1.0F ), 
+CUserMarkPositionInfo::CUserMarkPositionInfo( void ) :
+m_strName( _T( "" ) ),
+m_fPositionX( -1.0F ),
+m_fPositionY( -1.0F ),
 m_dwID( 0 )
 {
 }

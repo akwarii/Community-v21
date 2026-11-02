@@ -182,7 +182,7 @@ DWORD	FLItemUpgradeEatPet::DoUpgradeItemRandomOptionGenerate( FLWSUser* pUser, c
 		pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
 
 		pUser->AddDefinedText( TID_GAME_AWAKENING_SUCCESS );
-		
+
 		dwResult = FSC_ITEMUPGRADE_UPGRADE_SUCCESS;
 	}
 	else
@@ -213,6 +213,6 @@ DWORD	FLItemUpgradeEatPet::DoUpgradeItemRandomOptionInitialize( FLWSUser* pUser,
 	g_DPSrvr.PutItemLog( pUser, "r", "::AwakeCancel", pMainItem, pMainItem->m_nItemNum );
 
 	pUser->AddDefinedText( TID_GAME_PETAWAKECANCEL_S00 );
-	
+
 	return FSC_ITEMUPGRADE_UPGRADE_SUCCESS;
 }

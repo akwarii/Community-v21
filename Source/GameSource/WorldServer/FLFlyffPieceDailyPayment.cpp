@@ -81,14 +81,14 @@ bool	FLFlyffPieceDailyPayment::SetBurningMode( const T_BURNING_MODE & kMode )
 	UNREFERENCED_PARAMETER( kMode );
 	return false;
 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
+//
+//
+//
+//
 }
 
 bool	FLFlyffPieceDailyPayment::InitializeBurningMode()
@@ -111,7 +111,7 @@ bool	FLFlyffPieceDailyPayment::IsActivateBurningMode( const E_BURNING_MODE eBurn
 		return false;
 	}
 
-// 	
+//
 
 	return true;
 }
@@ -164,7 +164,7 @@ void	FLFlyffPieceDailyPayment::Process( const time_t time )
 	if( dwEndMode != E_BURNING_MODE_NONE && g_eLocal.GetState( ENABLE_GUILD_INVENTORY ) )
 	{
 // 		FLPacketBroadCastMessageNoti toCoreSrvr;
-// 
+//
 
 		g_DPCoreClient.SendSystem( prj.GetText( TID_MMI_FLYFFPIECE_TEXT07 ) );
 	}
@@ -382,7 +382,7 @@ bool	FLFlyffPieceDailyPayment::InsertDailyIndex( const int nDay, const DWORD dwI
 	}
 
 	//
-	// 
+	//
 }
 
 bool	FLFlyffPieceDailyPayment::InsertDailyPeriodData( const DWORD dwIndex, const T_PERIOD_DATA & kData )
@@ -969,10 +969,10 @@ DWORD	FLFlyffPieceDailyPayment::CheckBurningMode( const time_t time )
 
 	return E_BURNING_MODE_NONE;
 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
 }
 
 }	// namespace nsFlyffPieceDailyPayment

@@ -6,7 +6,7 @@
 	file base:	dbmanager
 	file ext:	h
 	author:		Kim, pan-young
-	
+
 	purpose:	Database processing class
 *********************************************************************/
 
@@ -28,7 +28,7 @@
 #include "../CommonDefine/Packet/FLPacket_ConsignmentSale.h"
 
 	//	mulcom	BEGIN100415
-	const int	MAX_GETTHREAD_SIZE		= 7;		
+	const int	MAX_GETTHREAD_SIZE		= 7;
 	const int	MAX_PUTTHREAD_SIZE		= 14;
 	//	mulcom	END100415
 
@@ -37,11 +37,11 @@
 #else
 	const int	MAX_UPDATETHREAD_SIZE	= 8;
 #endif
-	
+
 
 const int	MAX_JOIN_SIZE			= 16;
-const int	MAX_TASKBAR				= MAX_SHORTCUT_STRING * 2 + 44; 
-const int	MAX_APPLETTASKBAR		= MAX_TASKBAR * MAX_SLOT_APPLET; 
+const int	MAX_TASKBAR				= MAX_SHORTCUT_STRING * 2 + 44;
+const int	MAX_APPLETTASKBAR		= MAX_TASKBAR * MAX_SLOT_APPLET;
 const int	MAX_ITEMTASKBAR			= MAX_TASKBAR * 8 * 9;
 const char	NullStr[2]				= "$";
 
@@ -50,7 +50,7 @@ const char	NullStr[2]				= "$";
 
 
 enum QUERYMODE
-{ 
+{
 	DB_CONNECT
 	, DB_THREAD_END
 	, CREATEACCOUNT
@@ -244,7 +244,7 @@ typedef struct tagDB_OVERLAPPED_PLUS
 		//	mulcom	BEGIN100415	Use memory pool for DB_OVERLAPPED_PLUS.
 		lpBuf	= NULL;
 		//	mulcom	END100415	Use memory pool for DB_OVERLAPPED_PLUS.
-		
+
 		uBufSize = 0;
 	}
 }	DB_OVERLAPPED_PLUS,	*LPDB_OVERLAPPED_PLUS;
@@ -312,7 +312,7 @@ struct VOTE_QUERYINFO
 
 		cbSelection = 0;
 	};
-}; 
+};
 
 // Build the guild log query statement.
 struct GUILDLOG_QUERYINFO
@@ -332,17 +332,17 @@ struct GUILDLOG_QUERYINFO
 	LPCTSTR		pszTime;			// Time
 	LPCTSTR		pszGuildBank;		// Guild bank
 	LPCTSTR		pszState;
-	
+
 	GUILDLOG_QUERYINFO(LPCTSTR pszQueryType)
 	{
 		pszType = pszQueryType;
-		idGuild = 0;	
-		idPlayer = 0;	
-		idDoPlayer = 0;	
-		nGuildGold = 0;	
-		nGuildPxp = 0;	
-		nGuildLv = 0;	
-		nLevel = 0;		
+		idGuild = 0;
+		idPlayer = 0;
+		idDoPlayer = 0;
+		nGuildGold = 0;
+		nGuildPxp = 0;
+		nGuildLv = 0;
+		nLevel = 0;
 		nItem = 0;
 		nAbilityOption = 0;
 		nItem_count = 0 ;
@@ -351,7 +351,7 @@ struct GUILDLOG_QUERYINFO
 		pszGuildBank = "";
 		pszState = "";
 	};
-}; 
+};
 
 struct ADDBANK_QUERYINFO
 {
@@ -452,7 +452,7 @@ struct WANTED_QUERYINFO
 		nEnd = 0;
 		szMsg[0] = '\0';
 	};
-}; 
+};
 
 
 
@@ -552,7 +552,7 @@ typedef	struct	_ItemStruct
 }	ItemStruct, *PItemStruct;
 
 // typedef	struct	_ItemContainerStruct
-// 
+//
 // 	_ItemContainerStruct()
 // }	ItemContainerStruct, *PItemContainerStruct;
 
@@ -831,8 +831,8 @@ public:
 			// 71
 			FLStrcpy( szObjIndex_Inventory, _countof( szObjIndex_Inventory ), "$" );
 
-			TCHAR AppletTaskBar[MAX_APPLETTASKBAR] = { 0, }; 
-			TCHAR ItemTaskBar[MAX_ITEMTASKBAR] = { 0, };  
+			TCHAR AppletTaskBar[MAX_APPLETTASKBAR] = { 0, };
+			TCHAR ItemTaskBar[MAX_ITEMTASKBAR] = { 0, };
 			TCHAR SkillTaskBar[1024] = { 0, };
 			CDbManager::SaveTaskBar( &_Mover, AppletTaskBar, _countof( AppletTaskBar ), ItemTaskBar, _countof( ItemTaskBar ), SkillTaskBar, _countof( SkillTaskBar ) );
 			FLStrcpy( szSlotApplet, _countof( szSlotApplet ), AppletTaskBar );
@@ -1038,7 +1038,7 @@ public:
 			nRepairNumber					= kItemElem.m_nRepairNumber;
 			nRepair							= kItemElem.m_nRepair;
 			bIsTransformVisPet				= kItemElem.IsTransformVisPet();
-			
+
 			if( kItemElem.IsSetUltimatePiercingOption() == true )
 			{
 				nUltimatePiercingSize			= kItemElem.GetUltimatePiercingSize();
@@ -1066,7 +1066,7 @@ public:
 				dwPetExp					= kItemElem.m_pPet->GetExp();
 				dwPetEnergy					= kItemElem.m_pPet->GetEnergy();
 				dwPetLife					= kItemElem.m_pPet->GetLife();
-				
+
 				for( BYTE byLevel = PL_D; byLevel < PL_MAX; ++byLevel )
 				{
 					arrPetAvailLevel[ byLevel ]	= kItemElem.m_pPet->GetAvailLevel( byLevel );
@@ -1074,7 +1074,7 @@ public:
 
 				FLStrcpy( szPetName, _countof( szPetName ), kItemElem.m_pPet->GetName() );
 			}
-			
+
 			dwCoupleID						= kItemElem.GetCoupleId();
 			nLevelDown						= kItemElem.GetLevelDown();
 			dwRandomOptionOriginID			= kItemElem.GetRandomOptionOriginID();
@@ -1095,7 +1095,7 @@ public:
 			nGuildID						= kItemElem.m_idGuild;
 			nResistSMItemID					= kItemElem.m_nResistSMItemId;
 
-			
+
 			dwLooksChangeItemID				= kItemElem.GetLooksChangeItemID();
 			bIsCombined						= kItemElem.IsSetCombinedOption();
 			dwCombinedAddDamage				= kItemElem.GetCombinedAddDamage();
@@ -1323,10 +1323,10 @@ public:
 						FLStrcpy( szPetName, _countof( szPetName ), pMail->m_pItemElem->m_pPet->GetName() );
 					}
 
-					if( pMail->m_pItemElem->GetProp()->IsUltimate() == TRUE 
+					if( pMail->m_pItemElem->GetProp()->IsUltimate() == TRUE
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-						|| pMail->m_pItemElem->GetProp()->IsCostumeEnhanceParts() == TRUE 
-#endif						
+						|| pMail->m_pItemElem->GetProp()->IsCostumeEnhanceParts() == TRUE
+#endif
 #ifdef BARUNA_UPGRADE_ENHANCEMENT_GEM
 						|| pMail->m_pItemElem->GetProp()->IsBarunaWeapon() == TRUE
 #endif
@@ -1452,13 +1452,13 @@ private:
 		u_long	uidPlayer;
 		int		nJob;
 		int		nPoint;
-		
+
 		__GCPLAYERPOINT()
 		{
 			uidPlayer = nJob = nPoint = 0;
 		}
 	};
-	
+
 	struct __MAIL_REALTIME
 	{
 		int nMail_Before;
@@ -1492,7 +1492,7 @@ public:
 	HANDLE			m_hIOCPUpdate;
 #endif
 
-	HANDLE			m_hIOCPGuild;			// For guild update 
+	HANDLE			m_hIOCPGuild;			// For guild update
 #ifdef __S1108_BACK_END_SYSTEM
 	HANDLE			m_hWorker;
 	HANDLE			m_hCloseWorker;
@@ -1511,7 +1511,7 @@ public:
 	std::vector<__GCRESULTVALUEPLAYER>			m_GCResultValuePlayer;		// Guild war result value
 	std::vector<__GCPLAYERPOINT> m_vecGCPlayerPoint;
 
-	std::vector<__GUILDCOMBATJOIN>	m_vecGuildCombat;	
+	std::vector<__GUILDCOMBATJOIN>	m_vecGuildCombat;
 	int		m_nGuildCombatIndex;
 	u_long	m_uWinGuildId;
 	u_long	m_uBestPlayer;
@@ -1521,7 +1521,7 @@ public:
 	char DB_ADMIN_PASS_LOG[256];
 	char DB_ADMIN_PASS_CHARACTER01[256];
 	char DB_ADMIN_PASS_BACKSYSTEM[256];
-	char DB_ADMIN_PASS_ITEMUPDATE[256]; 
+	char DB_ADMIN_PASS_ITEMUPDATE[256];
 
 public:
 	static CDbManager & GetInstance();
@@ -1540,7 +1540,7 @@ public:
 	// END110119
 	//////////////////////////////////////////////////////////////////////////
 
-	void	SavePlayTime( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );	
+	void	SavePlayTime( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 
 	static void	SaveHonor( CQuery *qry, u_long uidPlayer, int * aHonor, char* szQuery, size_t cchQuery );
 
@@ -1563,8 +1563,8 @@ public:
 
 	static void	DBQryAddBankSave( char* szSql, size_t cchSql, const ADDBANK_QUERYINFO & info );
 	void	SendPlayerList( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
-	static void	SendJoin( CMover* pMover, LPDB_OVERLAPPED_PLUS lpDBOP, DWORD dwAuthKey, 
-						  DWORD dwBillingClass, LPCTSTR szPartyName, LPCTSTR szBankPass, 
+	static void	SendJoin( CMover* pMover, LPDB_OVERLAPPED_PLUS lpDBOP, DWORD dwAuthKey,
+						  DWORD dwBillingClass, LPCTSTR szPartyName, LPCTSTR szBankPass,
 						  DWORD dwPlayTime, DWORD dwFlyTime, int nMaximumLevel, int nTags, TAG_ENTRY* tags,
 						  LPCTSTR szTimeGuild, const CTime & tmBirthDate );
 	void	Join( CQuery* qry, CQuery* qry1, CQuery* qrylog, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );		//@@@@@@@@@ Won't be used
@@ -1633,7 +1633,7 @@ public:
 	void	UpdateGuildBankUpdate( CQuery* pQuery, CQuery* pQueryLog, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	void	OpenQueryGuildBank( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	void	OpenQueryGuildVote( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
-	
+
 	void	AddGuildVote( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	void	RemoveGuildVote( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	void	CloseGuildVote( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
@@ -1716,7 +1716,7 @@ public:
 						  int WorldID = 0, char* szkilled_szName = NULL, float vPos_x = 0.0f, float vPos_y = 0.0f, float vPos_z = 0.0f,
 						  int nAttackPower = 0, int nMax_HP = 0, char *uGetidPlayer = NULL, DWORD dwGold = 0, int nRemainGold = 0,
 						  int nItem_UniqueNo = 0, char *szItem_Name = NULL, int Item_durability = 0, int Item_count = 0, int ItemAddLv = 0,
-						  char* szStart_Time = NULL, int TotalPlayerTime = 0, char *szRemoteIP = NULL, int nQuest_Index = 0, u_long uKill_idPlayer = 0 );	
+						  char* szStart_Time = NULL, int TotalPlayerTime = 0, char *szRemoteIP = NULL, int nQuest_Index = 0, u_long uKill_idPlayer = 0 );
 
 	void	DBQryGuild( char* szSql, size_t cchSql, const char* szType, u_long idPlayer = 0, u_long idGuild = 0, const char* szGuild = "" );
 	void	DBQryGuild( char* szSql, size_t cchSql, const GUILD_QUERYINFO & info);
@@ -1755,7 +1755,7 @@ public:
 	BOOL	DeleteGuildBankView( char* pszSQL, size_t cchSQL, CQuery* pQueryChar, CQuery* pQuerySave );
 	BOOL	GetInventoryBankView( char* pszSQL, size_t cchSQL, CQuery* pQueryChar, CQuery* pQuerySave );
 	BOOL	GetGuildBankView( char* pszSQL, size_t cchSQL, CQuery* pQueryChar, CQuery* pQuerySave );
-	BOOL	GetUserInventoryBank( CMover* pMover, CQuery* pQueryChar );	
+	BOOL	GetUserInventoryBank( CMover* pMover, CQuery* pQueryChar );
 	BOOL	InventoryBankConv( char* pszSQL, size_t cchSQL, CMover* pMover, CQuery* pQueryChar, CQuery* pQuerySave );
 	BOOL	GuildBankConv( char* pszSQL, size_t cchSQL, int nGuildId, CItemContainer< FLItemElem >* GuildBank, CQuery* pQueryChar, CQuery* pQuerySave );
 	BOOL	RemoveGuildBankList( char* pszSQL, int nGuildId, CItemContainer< FLItemElem  >*  GuildBank, int* nCountItem0, int* nCountItem1 );
@@ -1768,7 +1768,7 @@ public:
 	//////////////////////////////////////////////////////////////////////////
 	// BEGIN110119
 
-	
+
 	// END110119
 	//////////////////////////////////////////////////////////////////////////
 
@@ -1776,7 +1776,7 @@ public:
 
 	bool		GetMover_FromAccountCacheMgrA( CMover & io_mover, const BOOL brefresh, const char * szAccount, const BYTE byProgramDataSlot, const DWORD dwPlayTime );
 	void		GetMover_FromAccountCacheMgrB( CMover & o_mover, const char * szAccount, const BYTE byProgramDataSlot );
-	
+
 
 private:
 	CDbManager();
@@ -1787,7 +1787,7 @@ private:
 	static BOOL				Exec_ItemLogQuery( CQuery & kLogQuery, const LogItemInfo & info );
 
 	static BOOL	RemovePenya( CQuery *pQry, CMover* pMover, int nItem_nCount, int nNo, char chState );
-	
+
 	static SERIALNUMBER	RemoveItem( CQuery *pQry, int nNo, CMover* pMover, const char* szItemName
 		, int nItemCount, int nAbilityOption, int nItemResist, int nResistAbilityOption, char chState );
 
@@ -1849,7 +1849,7 @@ private:
 
 	void	PutExpLog( CQuery* pQueryLog, CMover* pMover, char ch );
 	void	QueryGuildQuest( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
-	void	InsertGuildQuest( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus ); 
+	void	InsertGuildQuest( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 	void	UpdateGuildQuest( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 
 public:
@@ -1865,7 +1865,7 @@ private:
 	static BOOL	GetSendItem( CQuery *pQry, __SendItemContents * pSendItemContents );
 
 	static SERIALNUMBER	RemoveItemInventory( PT_ITEM_SPEC pItemProp, CMover* pMover, int nAbilityOption, int nItemResist, int nResistAbilityOption, int nItemCount );
-	static BOOL	GetRemoveItem( CQuery *pQry, int &nNo, char* pOneItem, size_t nOneItemCount, int &nItem_nCount, int &nAbilityOption, int &nItemResist, int &nResistAbilityOption, char &chState );	
+	static BOOL	GetRemoveItem( CQuery *pQry, int &nNo, char* pOneItem, size_t nOneItemCount, int &nItem_nCount, int &nAbilityOption, int &nItemResist, int &nResistAbilityOption, char &chState );
 
 	static BOOL	ItemLogQuery( CQuery *pQryLog, char *szQueryState, const LogItemInfo& info, u_long uIdPlayer, int nNo, char *szItemName );
 
@@ -2035,7 +2035,7 @@ public:
 
 public:
 	DWORD			m_dwGuildBankUseWorldKey;
-	
+
 	u_long			m_idPlayer;
 	HANDLE			m_hThreadGet[MAX_GETTHREAD_SIZE];
 	HANDLE			m_hThreadPut[MAX_PUTTHREAD_SIZE];

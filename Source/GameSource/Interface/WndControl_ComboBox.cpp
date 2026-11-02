@@ -8,7 +8,7 @@
 
 
 //---------------------------------------------------------------------------------------------
-// Constructor 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndComboBox::CWndComboBox()
 :	m_nComboListBoxMaxLine( 10 )
@@ -21,7 +21,7 @@ CWndComboBox::CWndComboBox()
 
 
 //---------------------------------------------------------------------------------------------
-// Destructor 
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndComboBox::~CWndComboBox()
 {
@@ -31,7 +31,7 @@ CWndComboBox::~CWndComboBox()
 //---------------------------------------------------------------------------------------------
 // Create button for combo box
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndComboBox::CreateButton()
 {
@@ -51,7 +51,7 @@ void CWndComboBox::CreateButton()
 //---------------------------------------------------------------------------------------------
 // Create list box for combo box
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndComboBox::CreateListBox()
 {
@@ -66,14 +66,14 @@ void CWndComboBox::CreateListBox()
 	m_wndListBox.m_bTile		= m_bTile;
 	m_wndListBox.AdjustWndBase();
 	m_wndListBox.RestoreDeviceObjects();
-	m_wndListBox.SetVisible( FALSE );	
+	m_wndListBox.SetVisible( FALSE );
 }
 
 
 //---------------------------------------------------------------------------------------------
 // Load background texture
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndComboBox::LoadBackgroundTexture()
 {
@@ -82,31 +82,31 @@ void CWndComboBox::LoadBackgroundTexture()
 	for( UINT nIndex = 0; nIndex < WndComboBox::nBackgroundTextureCount; nIndex++ )
 	{
 		strTexture.Format( _T("WndEditTile%02d.tga"), nIndex );
-		
+
 		m_pTextureBackground[nIndex] = m_textureMng.AddTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexture ), WNDCOLOR_DEFAULT_KEY, TRUE );
-		FLERROR_ASSERT_LOG_DO( m_pTextureBackground[nIndex], continue, _T("[Window Combo Box] Failed to create background texture - [ %s ]."), strTexture.GetString() );	
+		FLERROR_ASSERT_LOG_DO( m_pTextureBackground[nIndex], continue, _T("[Window Combo Box] Failed to create background texture - [ %s ]."), strTexture.GetString() );
 		strTexture = _T("");
-	}	
+	}
 }
 
 
 //---------------------------------------------------------------------------------------------
 // Initialization before update
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndComboBox::OnInitialUpdate()
 {
 	CreateButton();
 	CreateListBox();
 	LoadBackgroundTexture();
-}	
+}
 
 
 //---------------------------------------------------------------------------------------------
 // Create
 // param	: ...
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndComboBox::Create( DWORD dwComboBoxStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID, int nFontColorR, int nFontColorG, int nFontColorB )
 {
@@ -117,7 +117,7 @@ BOOL CWndComboBox::Create( DWORD dwComboBoxStyle, const RECT& rect, CWndBase* pP
 //---------------------------------------------------------------------------------------------
 // Draw
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndComboBox::PaintFrame( C2DRender* p2DRender )
 {
@@ -125,7 +125,7 @@ void CWndComboBox::PaintFrame( C2DRender* p2DRender )
 	{
 #ifdef __IMPROVE_MAP_SYSTEM
 		m_pTheme->RenderWndEditFrame( p2DRender, FLTempAddr( GetWindowRect() ) );
-#else 
+#else
 		CWndEdit::PaintFrame( p2DRender);
 #endif
 		return;
@@ -139,7 +139,7 @@ void CWndComboBox::PaintFrame( C2DRender* p2DRender )
 //---------------------------------------------------------------------------------------------
 // Draw
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndComboBox::OnDraw( C2DRender* p2DRender )
 {
@@ -162,7 +162,7 @@ int CWndComboBox::AddString( LPCTSTR lpszString )
 	}
 	FLASSERT( nListItemsNumber > 0 );
 
-	
+
 	CRect rect = m_wndListBox.GetWindowRect( );
 	rect.bottom = rect.top + ( WndListBox::TEXTOUT_OFFSET * 2 ) + ( nListItemsNumber * ( m_wndListBox.GetFontHeight() + m_wndListBox.m_nLineSpace ) );
 	m_wndListBox.SetWndRect( rect );
@@ -185,7 +185,7 @@ int CWndComboBox::DeleteString( UINT nIndex )
 //---------------------------------------------------------------------------------------------
 // Set window region
 // param	: window region, whether to call OnSize
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 void CWndComboBox::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
@@ -196,7 +196,7 @@ void CWndComboBox::SetWndRect( CRect rectWnd, BOOL bOnSize )
 //---------------------------------------------------------------------------------------------
 // Draw background ( because sometimes it must be forcibly drawn continuously... )
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndComboBox::DrawBackground( C2DRender* p2DRender )
 {
@@ -204,10 +204,10 @@ void CWndComboBox::DrawBackground( C2DRender* p2DRender )
 		return ;
 
 	CTexture* pTexture = m_pTextureBackground[0];
-	FLERROR_ASSERT_LOG_RETURN_VOID( pTexture, _T("[Window Combo Box] Background texture pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pTexture, _T("[Window Combo Box] Background texture pointer is invalid.") );
 
 	CRect rtRect = GetWindowRect( TRUE );
-	
+
 	int nWidthCount( rtRect.Width() / pTexture->m_size.cx );
 	int nHeightCount( (rtRect.Height() / pTexture->m_size.cy) + 1);
 	int nRemainHeight( pTexture->m_size.cy - ( rtRect.Height() % pTexture->m_size.cy ) );
@@ -225,26 +225,26 @@ void CWndComboBox::DrawBackground( C2DRender* p2DRender )
 					m_pTextureBackground[ 2 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 				else
 					m_pTextureBackground[ 1 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
-			
+
 			}
 			else if( nHeight == (nHeightCount - 1) )	// Draw last line
 			{
 				if( nWidth == 0 )
 					m_pTextureBackground[ 6 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
-				
+
 				else if( nWidth == (nWidthCount - 1) )
 					m_pTextureBackground[ 8 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 				else
 					m_pTextureBackground[ 7 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 			}
-			else if( nHeight == (nHeightCount - 2) )	// Draw line just above the last	
+			else if( nHeight == (nHeightCount - 2) )	// Draw line just above the last
 			{
-				// When the window size is not evenly divisible by the background texture size 
+				// When the window size is not evenly divisible by the background texture size
 				// Move the bottom line and the line just above it up to match the background texture size
 				if( nWidth == 0 )
 				{
 					p2DRender->RenderTextureUVEx(	ptLeftTop,
-													CPoint( m_pTextureBackground[ 6 ]->m_size.cx, m_pTextureBackground[ 6 ]->m_size.cy - nRemainHeight ), 
+													CPoint( m_pTextureBackground[ 6 ]->m_size.cx, m_pTextureBackground[ 6 ]->m_size.cy - nRemainHeight ),
 													m_pTextureBackground[ 6 ],
 													0.0f,
 													0.0f,
@@ -255,7 +255,7 @@ void CWndComboBox::DrawBackground( C2DRender* p2DRender )
 				else if( nWidth == (nWidthCount - 1) )
 				{
 					p2DRender->RenderTextureUVEx(	ptLeftTop,
-													CPoint( m_pTextureBackground[ 8 ]->m_size.cx, m_pTextureBackground[ 8 ]->m_size.cy - nRemainHeight ), 
+													CPoint( m_pTextureBackground[ 8 ]->m_size.cx, m_pTextureBackground[ 8 ]->m_size.cy - nRemainHeight ),
 													m_pTextureBackground[ 8 ],
 													0.0f,
 													0.0f,
@@ -266,7 +266,7 @@ void CWndComboBox::DrawBackground( C2DRender* p2DRender )
 				else
 				{
 					p2DRender->RenderTextureUVEx(	ptLeftTop,
-													CPoint( m_pTextureBackground[ 7 ]->m_size.cx, m_pTextureBackground[ 7 ]->m_size.cy - nRemainHeight ), 
+													CPoint( m_pTextureBackground[ 7 ]->m_size.cx, m_pTextureBackground[ 7 ]->m_size.cy - nRemainHeight ),
 													m_pTextureBackground[ 7 ],
 													0.0f,
 													0.0f,
@@ -284,7 +284,7 @@ void CWndComboBox::DrawBackground( C2DRender* p2DRender )
 				else
 					m_pTextureBackground[ 4 ]->Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 			}
-			ptLeftTop.x += pTexture->m_size.cx;	
+			ptLeftTop.x += pTexture->m_size.cx;
 		}
 		ptLeftTop.x = rtRect.left;
 		ptLeftTop.y += pTexture->m_size.cy;

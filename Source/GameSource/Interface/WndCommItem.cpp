@@ -4,21 +4,21 @@
 
 /****************************************************
   WndId : APP_COMM_ITEM - Commercial ITEM duration (days)
-  CtrlId : WIDC_TABCTRL1 - 
+  CtrlId : WIDC_TABCTRL1 -
 ****************************************************/
 
-CWndCommItem::CWndCommItem() 
-{ 
-} 
-CWndCommItem::~CWndCommItem() 
-{ 
-} 
-void CWndCommItem::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndCommItem::OnInitialUpdate() 
+CWndCommItem::CWndCommItem()
 {
-	CWndNeuz::OnInitialUpdate(); 
+}
+CWndCommItem::~CWndCommItem()
+{
+}
+void CWndCommItem::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndCommItem::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
@@ -29,7 +29,7 @@ void CWndCommItem::OnInitialUpdate()
 
 
 	WTCITEM tabTabItem;
-	
+
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 	tabTabItem.pszText = prj.GetText( TID_TOOLTIP_ITEMTIME );
 	tabTabItem.pWndBase = &m_wndCommItemCtrl;
@@ -41,32 +41,32 @@ void CWndCommItem::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is first called.
-BOOL CWndCommItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndCommItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COMM_ITEM, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndCommItem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndCommItem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndCommItem::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndCommItem::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndCommItem::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndCommItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndCommItem::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndCommItem::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndCommItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 
@@ -77,7 +77,7 @@ BOOL CWndCommItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 // CWndPartyCtrl
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-CWndCommItemCtrl::CWndCommItemCtrl() 
+CWndCommItemCtrl::CWndCommItemCtrl()
 {
 	m_pVBGauge = NULL;
 	pWndWorld = NULL;
@@ -95,10 +95,10 @@ void CWndCommItemCtrl::Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase
 	CWndBase::Create( WBS_CHILD, rect, pParentWnd, nID );
 }
 
-void CWndCommItemCtrl::LoadListBoxScript(LPCTSTR lpFileName) 
+void CWndCommItemCtrl::LoadListBoxScript(LPCTSTR lpFileName)
 {
-}	
-void CWndCommItemCtrl::InterpriteScript(CScanner& scanner,CPtrArray& ptrArray) 
+}
+void CWndCommItemCtrl::InterpriteScript(CScanner& scanner,CPtrArray& ptrArray)
 {
 }
 HRESULT CWndCommItemCtrl::RestoreDeviceObjects()
@@ -111,7 +111,7 @@ HRESULT CWndCommItemCtrl::RestoreDeviceObjects()
 HRESULT CWndCommItemCtrl::InvalidateDeviceObjects()
 {
 	CWndBase::InvalidateDeviceObjects();
-    SAFE_RELEASE( m_pVBGauge );
+	SAFE_RELEASE( m_pVBGauge );
 	return S_OK;
 }
 HRESULT CWndCommItemCtrl::DeleteDeviceObjects()
@@ -138,9 +138,9 @@ void CWndCommItemCtrl::OnMouseWndSurface( CPoint point )
 	PFONTCOLOR_WNDCOMMITEMCTRL pFontColorWndCommItemCtrl( g_WndFontColorManager->GetWndCommItemCtrl() );
 
 	CPoint pt( 3, 3 );
-	
+
 	int nCountinueCount = 0;
-	for( int i = 0; i < m_nMaxDraw; i++ ) 
+	for( int i = 0; i < m_nMaxDraw; i++ )
 	{
 		int x = 0, nWidth = m_rectClient.Width();// - 1;
 		CRect rectHittest = CRect( x + 3, pt.y, x + 3 + nWidth, pt.y + 32 );// pt.x, pt.y+ 12, pt.x + m_rectWindow.Width() - m_wndScrollBar.GetClientRect().Width(), pt.y + m_nFontHeight+ 12 );
@@ -175,7 +175,7 @@ void CWndCommItemCtrl::OnMouseWndSurface( CPoint point )
 //						&& pTicket->IsFlag( FLItemElem::expired ) == FALSE
 //						&& pTicket->m_dwKeepTime > 0
 //						)
-//				
+//
 ////sun: 11, Rental item duration shown in seconds
 //
 //					//str		= "";
@@ -187,20 +187,20 @@ void CWndCommItemCtrl::OnMouseWndSurface( CPoint point )
 //					//Usage time limit
 ////					if( pItemElem->m_dwKeepTime && !pItemElem->IsFlag( FLItemElem::expired ) )
 //
-//							
+//
 ////sun: 11, Gathering system
 //
-//				
 //
-//				
+//
+//
 //				//TODO_Misong
 //
 //
 //
 //				//gmpbigsun : If the duration is 999999999 or more and there is no other retention time, treat as unlimited
-//					pItemProp->dwCircleTime == NULL_ID && 
-//					pItemProp->dwAbilityMin == NULL_ID )		
-//				
+//					pItemProp->dwCircleTime == NULL_ID &&
+//					pItemProp->dwAbilityMin == NULL_ID )
+//
 			strTemp.Format( prj.GetText( TID_TOOLTIP_USE ), pItemProp->szCommand );	// Purpose :
 			str += strTemp;
 			g_toolTip.PutToolTip( m_dwDraw[i], str, rectHittest, point, 0 );
@@ -217,13 +217,13 @@ void CWndCommItemCtrl::DrawSM( C2DRender* p2DRender, CPoint* pPoint, int x, int 
 	{
 		if( g_pPlayer->m_dwSMTime[i] <= 0 )
 			continue;
-		
+
 		++nScroll;
 		if( ( m_wndScrollBar.GetScrollPos() >= nScroll ) )
 			continue;
-		
+
 		PT_ITEM_SPEC pItem = g_xSpecManager->GetSpecItem( g_AddSMMode.dwSMItemID[i] );
-		
+
 		int nResistTexture = 1000;
 		if( i == SM_RESIST_ATTACK_LEFT )
 			nResistTexture = g_pPlayer->m_nAttackResistLeft - 1;
@@ -232,9 +232,9 @@ void CWndCommItemCtrl::DrawSM( C2DRender* p2DRender, CPoint* pPoint, int x, int 
 		else if( i == SM_RESIST_DEFENSE )
 			nResistTexture = g_pPlayer->m_nDefenseResist + 5 - 1;
 
-		if( pItem != NULL && 
-			( pWndWorld->m_dwSMItemTexture[i] != NULL || 
-			( ( i == SM_RESIST_ATTACK_LEFT || i == SM_RESIST_ATTACK_RIGHT || i == SM_RESIST_DEFENSE ) && pWndWorld->m_dwSMResistItemTexture[nResistTexture] != NULL && SAI79::END_PROP > nResistTexture ) 
+		if( pItem != NULL &&
+			( pWndWorld->m_dwSMItemTexture[i] != NULL ||
+			( ( i == SM_RESIST_ATTACK_LEFT || i == SM_RESIST_ATTACK_RIGHT || i == SM_RESIST_DEFENSE ) && pWndWorld->m_dwSMResistItemTexture[nResistTexture] != NULL && SAI79::END_PROP > nResistTexture )
 			) )
 		{
 			if( i == SM_RESIST_ATTACK_LEFT || i == SM_RESIST_ATTACK_RIGHT || i == SM_RESIST_DEFENSE )
@@ -244,11 +244,11 @@ void CWndCommItemCtrl::DrawSM( C2DRender* p2DRender, CPoint* pPoint, int x, int 
 			m_dwDraw[m_nMaxDraw] = g_AddSMMode.dwSMItemID[i];
 			++m_nMaxDraw;
 		}
-			
+
 		CEditString strEdit( _T("") );
 		strEdit.SetString( pItem->szName, pFontColorWndCommItemCtrl->m_stItemName.GetFontColor(), ESSTY_BOLD );
-	
-		p2DRender->TextOut_EditString( x + 40, pPoint->y + 3, strEdit );	
+
+		p2DRender->TextOut_EditString( x + 40, pPoint->y + 3, strEdit );
 
 		CString string( _T("") );
 		CTimeSpan ct( g_pPlayer->m_dwSMTime[i] );
@@ -284,11 +284,11 @@ void	CWndCommItemCtrl::DrawTicket( C2DRender* p2DRender, CPoint* pPoint, int x, 
 		pProp = pItem->GetProp();
 		if( NULL == pProp )
 			return;
-	
+
 		if(pProp->dwItemKind3 == IK3_TICKET)
 		{
-			if( pItem != NULL && 
-				pItem->m_dwKeepTime > 0 && 
+			if( pItem != NULL &&
+				pItem->m_dwKeepTime > 0 &&
 				pItem->IsFlag( FLItemElem::expired ) == FALSE)
 			{
 				if( pItem )
@@ -312,8 +312,8 @@ void	CWndCommItemCtrl::DrawTicket( C2DRender* p2DRender, CPoint* pPoint, int x, 
 
 					CEditString strEdit( _T("") );
 					strEdit.SetString( pProp->szName, pFontColorWndCommItemCtrl->m_stItemName.GetFontColor(), ESSTY_BOLD );
-				
-					p2DRender->TextOut_EditString( x + 40, pPoint->y + 3, strEdit );	
+
+					p2DRender->TextOut_EditString( x + 40, pPoint->y + 3, strEdit );
 
 					time_t t	= pItem->m_dwKeepTime - time_null();
 					if( t > 0 )
@@ -339,13 +339,13 @@ void	CWndCommItemCtrl::DrawTicket( C2DRender* p2DRender, CPoint* pPoint, int x, 
 			}
 		}
 	}
-	
-	
+
+
 }
 
 //---------------------------------------------------------------------------------------------
 // Draw the duration of Eldin's jar
-// param	: renderer, position... 
+// param	: renderer, position...
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndCommItemCtrl::DrawElldinsJar( C2DRender* p2DRender, CPoint* pPoint, int x, int &nScroll )
@@ -365,12 +365,12 @@ void CWndCommItemCtrl::DrawElldinsJar( C2DRender* p2DRender, CPoint* pPoint, int
 		PT_ITEM_SPEC pProp( pItem->GetProp() );
 		if( NULL == pProp )
 			continue;
-	
+
 		if( pProp->dwItemKind2 != IK2_ELLDINPOTION ||
 			pProp->dwItemKind3 != IK3_SAVEPOTION )
 			continue;
 
-		if( pItem->m_dwKeepTime > 0 && 
+		if( pItem->m_dwKeepTime > 0 &&
 			pItem->IsFlag( FLItemElem::expired ) == FALSE )
 		{
 			if( pItem->m_pTexture == NULL )
@@ -384,8 +384,8 @@ void CWndCommItemCtrl::DrawElldinsJar( C2DRender* p2DRender, CPoint* pPoint, int
 
 			CEditString strEdit( _T("") );
 			strEdit.SetString( pProp->szName, pFontColorWndCommItemCtrl->m_stItemName.GetFontColor(), ESSTY_BOLD );
-		
-			p2DRender->TextOut_EditString( x + 40, pPoint->y + 3, strEdit );	
+
+			p2DRender->TextOut_EditString( x + 40, pPoint->y + 3, strEdit );
 
 			time_t t = pItem->m_dwKeepTime - time_null();
 			if( t > 0 )
@@ -479,8 +479,8 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 
 		CEditString strEdit( _T("") );
 		strEdit.SetString( pMainProp->szName, pFontColorWndCommItemCtrl->m_stItemName.GetFontColor(), ESSTY_BOLD );
-				
-		p2DRender->TextOut_EditString( x + 40, pPoint->y + 3, strEdit );	
+
+		p2DRender->TextOut_EditString( x + 40, pPoint->y + 3, strEdit );
 
 		CString string( _T("") );
 
@@ -521,26 +521,26 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 			}
 
 			CTimeSpan ct( (long)(dwTimeThis) );		// Convert the remaining time to seconds and pass it on
-				
+
 			CString strTemp, str;
 
 			if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 			{
-				strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration : 
+				strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration :
 				str += strTemp;
 				strTemp.Format( " : " );
 				str += strTemp;
 			}
 
-			strTemp.Format( prj.GetText( TID_MMI_BUFF_TIME ), ct.GetDays(), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// Duration : 
+			strTemp.Format( prj.GetText( TID_MMI_BUFF_TIME ), ct.GetDays(), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// Duration :
 			str += strTemp;
-			string	= str;	
+			string	= str;
 		}
 		else
 		{
 			if( pMainProp->dwItemKind3 == IK3_ANGEL_BUFF )
 			{
-				string.Format( prj.GetText( TID_GAME_TIP_ANGEL_PLAIN ) );	
+				string.Format( prj.GetText( TID_GAME_TIP_ANGEL_PLAIN ) );
 			}
 			else if( pMainProp->IsAbsoluteTime() == TRUE )
 			{
@@ -550,18 +550,18 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 				CTimeSpan ts( t );
 
 				CString strTemp, str;
-				
-				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )				
+
+				if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 				{
-					strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration : 
+					strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration :
 					str += strTemp;
 					strTemp.Format( " : " );
 					str += strTemp;
 				}
-				
-				strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ts.GetDays()), ts.GetHours(), ts.GetMinutes(), ts.GetSeconds() );	// Duration : 
+
+				strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ts.GetDays()), ts.GetHours(), ts.GetMinutes(), ts.GetSeconds() );	// Duration :
 				str += strTemp;
-				string	= str;	
+				string	= str;
 			}
 			else if( g_xSpecManager->IsChargeZoneTicket( pMainProp->dwID ) != false )
 			{
@@ -584,9 +584,9 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 						pTicket	= NULL;
 					}
 				}
-				
+
 				CString str;
-				
+
 				if( pTicket )
 				{
 					time_t t	= pTicket->m_dwKeepTime - time_null();
@@ -614,7 +614,7 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 					ptr	= g_pPlayer->m_Inventory.GetAtId( i );
 					if( IsUsableItem( ptr ) && ptr->m_dwItemId == ITEM_INDEX( 21035, II_SYS_SYS_SCR_PET_FEED_POCKET ) &&
 						ptr->m_dwKeepTime > 0 && !ptr->IsFlag( FLItemElem::expired ) )	// Case of an activated feed pouch
-					{						
+					{
 						pItemElem = ptr;
 						i = nMax;
 					}
@@ -636,7 +636,7 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 			else
 			{
 
- 				if( pMainProp->dwSkillTime >= 0x3b9ac9ff )		//gmpbigsun : (999999999) No time limit 
+ 				if( pMainProp->dwSkillTime >= 0x3b9ac9ff )		//gmpbigsun : (999999999) No time limit
  				{
  					string = prj.GetText( TID_GAME_TOOLTIP_PERMANENTTIME_1 ); // Unlimited time
  				}
@@ -649,30 +649,30 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 
 					if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 					{
-						strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration : 
+						strTemp.Format( prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration :
 						str += strTemp;
 						strTemp.Format( " : " );
 						str += strTemp;
 					}
-					
-					strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>( ct.GetDays() ), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// Duration : 
-					str += strTemp;
-					string	= str;	
 
-// 
+					strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>( ct.GetDays() ), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// Duration :
+					str += strTemp;
+					string	= str;
+
+//
 				}
 			}
 		}
 
 		p2DRender->TextOut( x + 40, pPoint->y + 18, string, m_dwColor );
-		
+
 		pPoint->y += m_nFontHeight;// + 3;
 		m_dwDraw[m_nMaxDraw] = pMainProp->dwID;
 		++m_nMaxDraw;
 	}
 }
 
-void CWndCommItemCtrl::OnDraw( C2DRender* p2DRender ) 
+void CWndCommItemCtrl::OnDraw( C2DRender* p2DRender )
 {
 	if( NULL == g_pPlayer ||
 		NULL == p2DRender )
@@ -684,15 +684,15 @@ void CWndCommItemCtrl::OnDraw( C2DRender* p2DRender )
 	int		x( NULL );
 	int		nWidth( m_rectClient.Width() );
 
-		// If the visible count is greater than the page line count, adjust the visible count to the page line count 
-	
+		// If the visible count is greater than the page line count, adjust the visible count to the page line count
+
 
 	CRect rect( x, pt.y, x + nWidth, pt.y + m_nFontHeight );
-	rect.SetRect( x + 3, pt.y + 6, x + 3 + 32, pt.y + 6 + 32 ); 
+	rect.SetRect( x + 3, pt.y + 6, x + 3 + 32, pt.y + 6 + 32 );
 
 	memset( m_dwDraw, 0, sizeof( m_dwDraw ) );
 	m_nMaxDraw = 0;
-	
+
 	int nScroll( 0 );
 
 	DrawSM( p2DRender, &pt, x, nScroll );
@@ -726,7 +726,7 @@ void CWndCommItemCtrl::OnSize( UINT nType, int cx, int cy )
 	nRange = nCount;//m_pItemContainer->m_dwIndexNum;// - nPage;
 	m_wndScrollBar.SetScrollRange( 0, nRange );
 	m_wndScrollBar.SetScrollPage( nPage );
-	
+
 	CWndBase::OnSize( nType, cx, cy);
 }
 void CWndCommItemCtrl::SetWndRect( CRect rectWnd, BOOL bOnSize )
@@ -800,27 +800,27 @@ bool	CWndCommItemCtrl::IsRenderBuff( WORD wRendBuffID )
   CtrlId : WIDC_STATIC1 - Attribute ability
   CtrlId : WIDC_STATIC3 - Item
   CtrlId : WIDC_STATIC4 - Attribute item
-  CtrlId : WIDC_EDIT1 - 
-  CtrlId : WIDC_EDIT2 - 
+  CtrlId : WIDC_EDIT1 -
+  CtrlId : WIDC_EDIT2 -
   CtrlId : WIDC_CUSTOM1 - Custom
   CtrlId : WIDC_CUSTOM2 - Custom
   CtrlId : WIDC_ELEM_OK - Button
   CtrlId : WIDC_ELEM_CANCEL - Button
 ****************************************************/
 
-CWndCommercialElem::CWndCommercialElem() 
-{ 
+CWndCommercialElem::CWndCommercialElem()
+{
 	SetPutRegInfo( FALSE );
 	m_pItemElem[0] = NULL;
 	m_pItemElem[1] = NULL;
 	memset( m_Rect, 0, sizeof(m_Rect) );
-} 
-CWndCommercialElem::~CWndCommercialElem() 
-{ 
+}
+CWndCommercialElem::~CWndCommercialElem()
+{
 	InitSetting();
-} 
-void CWndCommercialElem::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+void CWndCommercialElem::OnDraw( C2DRender* p2DRender )
+{
 	for( int i=0; i<2; i++ )
 	{
 		if( m_pItemElem[i] && m_pItemElem[i]->GetTexture() )
@@ -840,26 +840,26 @@ void CWndCommercialElem::OnDraw( C2DRender* p2DRender )
 				CPoint point2 = point;
 				ClientToScreen( &point2 );
 				ClientToScreen( &hitrect );
-				
+
 				g_WndMng.PutToolTip_Item( (FLItemBase*)m_pItemElem[i], point2, &hitrect );
 			}
 		}
 	}
-} 
-void CWndCommercialElem::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndCommercialElem::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	InitSetting();
 	LPWNDCTRL pCustom = NULL;
 	pCustom = GetWndCtrl( WIDC_CUSTOM1 );
 	m_Rect[0] = pCustom->rect;
 	pCustom = GetWndCtrl( WIDC_CUSTOM2 );
-	m_Rect[1] = pCustom->rect;	
+	m_Rect[1] = pCustom->rect;
 
 	// Part that moves the window to the center.
 	CWndInventory* pWndInventory = (CWndInventory*)g_WndMng.CreateApplet( APP_INVENTORY );
-	
+
 	CRect rcInventory	= pWndInventory->GetWindowRect( TRUE );
 	CRect rcVendor = GetWindowRect( TRUE );
 	CPoint ptInventory	= rcInventory.TopLeft();
@@ -868,39 +868,39 @@ void CWndCommercialElem::OnInitialUpdate()
 		point	= ptInventory - CPoint( rcVendor.Width(), 0 );
 	else
 		point	= ptInventory + CPoint( rcInventory.Width(), 0 );
-	
+
 	Move( point );
-} 
+}
 // The window opens when this function is first called.
-BOOL CWndCommercialElem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndCommercialElem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COMMERCIAL_ELEM, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndCommercialElem::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndCommercialElem::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndCommercialElem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndCommercialElem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndCommercialElem::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndCommercialElem::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndCommercialElem::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndCommercialElem::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndCommercialElem::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
 void CWndCommercialElem::OnRButtonUp( UINT nFlags, CPoint point )
 {
@@ -913,11 +913,11 @@ void CWndCommercialElem::OnRButtonUp( UINT nFlags, CPoint point )
 	{
 		m_pItemElem[1]->SetExtra( 0 );
 		m_pItemElem[1] = NULL;
-	}	
+	}
 }
 
-BOOL CWndCommercialElem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndCommercialElem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_ELEM_OK:
@@ -943,8 +943,8 @@ BOOL CWndCommercialElem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 		}
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndCommercialElem::InitSetting( void )
 {
@@ -965,7 +965,7 @@ void CWndCommercialElem::InitSetting( void )
 BOOL CWndCommercialElem::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
 	CWndBase* pWndFrame =  pShortcut->m_pFromWnd->GetFrameWnd();
-	
+
 	// Did the item come from the inventory?
 	if( pShortcut->m_dwShortcut == SHORTCUT_ITEM && pWndFrame->GetWndId() == APP_INVENTORY )
 	{
@@ -1032,7 +1032,7 @@ BOOL CWndCommercialElem::IsUpgradeItem( FLItemElem* pItemElem, BOOL bMessage )
 	// Armor (suits only) and non-weapons cannot be refined
 	if( !( ( pItemElem->GetProp()->dwItemKind2 == IK2_WEAPON_MAGIC ||
 		pItemElem->GetProp()->dwItemKind2 == IK2_WEAPON_DIRECT ) ||
-		( ( pItemElem->GetProp()->dwItemKind2 == IK2_ARMOR || pItemElem->GetProp()->dwItemKind2 == IK2_ARMORETC ) 
+		( ( pItemElem->GetProp()->dwItemKind2 == IK2_ARMOR || pItemElem->GetProp()->dwItemKind2 == IK2_ARMORETC )
 		&& pItemElem->GetProp()->dwItemKind3 == IK3_SUIT )
 		) )
 	{
@@ -1044,7 +1044,7 @@ BOOL CWndCommercialElem::IsUpgradeItem( FLItemElem* pItemElem, BOOL bMessage )
 
 	if( pItemElem->m_byItemResist <= SAI79::NO_PROP || SAI79::END_PROP <= pItemElem->m_byItemResist )
 	{
-		g_WndMng.PutString( prj.GetText(TID_GAME_NOTELEMENT), NULL, prj.GetTextColor(TID_GAME_NOTELEMENT) );		
+		g_WndMng.PutString( prj.GetText(TID_GAME_NOTELEMENT), NULL, prj.GetTextColor(TID_GAME_NOTELEMENT) );
 		return FALSE;
 	}
 
@@ -1095,13 +1095,13 @@ BOOL CWndCommercialElem::IsSMItem( FLItemElem* pItemElem, BOOL bMessage )
 			nResist = SAI79::EARTH;
 			break;
 		}
-		
+
 		// Add attribute attack power
 		if( pItemElem->m_dwItemId == ITEM_INDEX( 10277, II_CHR_SYS_SCR_FIREASTONE ) ||
 			pItemElem->m_dwItemId == ITEM_INDEX( 10278, II_CHR_SYS_SCR_WATEILSTONE ) ||
 			pItemElem->m_dwItemId == ITEM_INDEX( 10279, II_CHR_SYS_SCR_WINDYOSTONE ) ||
 			pItemElem->m_dwItemId == ITEM_INDEX( 10280, II_CHR_SYS_SCR_LIGHTINESTONE ) ||
-			pItemElem->m_dwItemId == ITEM_INDEX( 10281, II_CHR_SYS_SCR_EARTHYSTONE ) ) 
+			pItemElem->m_dwItemId == ITEM_INDEX( 10281, II_CHR_SYS_SCR_EARTHYSTONE ) )
 
 		{
 			if( m_pItemElem[0]->m_byItemResist == SAI79::NO_PROP )
@@ -1109,7 +1109,7 @@ BOOL CWndCommercialElem::IsSMItem( FLItemElem* pItemElem, BOOL bMessage )
 				g_WndMng.PutString( prj.GetText(TID_GAME_NOTELEMENT), NULL, prj.GetTextColor(TID_GAME_NOTELEMENT) );
 				return FALSE;
 			}
-			
+
 			if( m_pItemElem[0]->GetProp()->dwItemKind2 == IK2_ARMOR ||
 				m_pItemElem[0]->GetProp()->dwItemKind2 == IK2_ARMORETC )
 			{
@@ -1137,7 +1137,7 @@ BOOL CWndCommercialElem::IsSMItem( FLItemElem* pItemElem, BOOL bMessage )
 				g_WndMng.PutString( prj.GetText(TID_GAME_NOTELEMENT), NULL, prj.GetTextColor(TID_GAME_NOTELEMENT) );
 				return FALSE;
 			}
-			
+
 			if( m_pItemElem[0]->GetProp()->dwItemKind2 == IK2_WEAPON_MAGIC ||
 				m_pItemElem[0]->GetProp()->dwItemKind2 == IK2_WEAPON_DIRECT )
 			{
@@ -1162,7 +1162,7 @@ BOOL CWndCommercialElem::IsSMItem( FLItemElem* pItemElem, BOOL bMessage )
 		else
 			return FALSE;
 	}
-	else 
+	else
 		return FALSE;
 
 	return TRUE;
@@ -1170,23 +1170,23 @@ BOOL CWndCommercialElem::IsSMItem( FLItemElem* pItemElem, BOOL bMessage )
 
 /****************************************************
   WndId : APP_REMOVE_ELEM - Attribute application
-  CtrlId : WIDC_STATIC_MESSAGE - 
-  CtrlId : WIDC_BTN_ELEMOK - 
+  CtrlId : WIDC_STATIC_MESSAGE -
+  CtrlId : WIDC_BTN_ELEMOK -
   CtrlId : WIDC_BTN_ELEMCANCEL - Button
 ****************************************************/
 
-CWndRemoveElem::CWndRemoveElem() 
-{ 
+CWndRemoveElem::CWndRemoveElem()
+{
 	m_nType		= 0;
 	m_nParts	= 0;
 	m_dwItemId	= 0;
 	m_objid		= 0;
 	m_pItemElem = NULL;
 	m_bSetting	= FALSE;
-} 
-CWndRemoveElem::~CWndRemoveElem() 
-{ 
-} 
+}
+CWndRemoveElem::~CWndRemoveElem()
+{
+}
 
 void CWndRemoveElem::OnSetItem( BYTE nType, DWORD dwItemId, OBJID objid, int nParts, FLItemElem* pItemElem )
 {
@@ -1197,11 +1197,11 @@ void CWndRemoveElem::OnSetItem( BYTE nType, DWORD dwItemId, OBJID objid, int nPa
 	m_pItemElem = pItemElem;
 	m_bSetting = TRUE;
 }
-void CWndRemoveElem::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndRemoveElem::OnInitialUpdate() 
-{ 
+void CWndRemoveElem::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndRemoveElem::OnInitialUpdate()
+{
 	CWndNeuz::OnInitialUpdate();
 	m_bSetting = FALSE;
 	// Code here
@@ -1219,39 +1219,39 @@ void CWndRemoveElem::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is first called.
-BOOL CWndRemoveElem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRemoveElem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_REMOVE_ELEM, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndRemoveElem::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndRemoveElem::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndRemoveElem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndRemoveElem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndRemoveElem::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndRemoveElem::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndRemoveElem::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndRemoveElem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndRemoveElem::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndRemoveElem::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndRemoveElem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_BTN_ELEMOK:
@@ -1283,5 +1283,5 @@ BOOL CWndRemoveElem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

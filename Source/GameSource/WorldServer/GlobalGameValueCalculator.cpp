@@ -12,7 +12,7 @@ BOOL 						FLGetGlobalBuyFactor( __int64 & io_n64Gold )
 	using namespace nsCooperativeContributions;
 
 	// 100% - ( discount rate 1 + discount rate 2 )
-	const int nTotRate	= REWARD_PRECISION 
+	const int nTotRate	= REWARD_PRECISION
 		- ( ( REWARD_PRECISION - ( int )( prj.m_EventLua.GetShopBuyFactor() * REWARD_PRECISION ) )
 		+ ( REWARD_PRECISION - GLOBAL_REWARD_ALARM_SHOP_BUY_FACTOR().GetRewardValue() ) );
 
@@ -30,7 +30,7 @@ BOOL 						FLGetGlobalSellFactor( int & io_nGold )
 	using namespace nsCooperativeContributions;
 
 	// 100% - ( discount rate 1 + discount rate 2 )
-	const int nTotRate	= REWARD_PRECISION 
+	const int nTotRate	= REWARD_PRECISION
 		- ( ( REWARD_PRECISION - ( int )( prj.m_EventLua.GetShopSellFactor() * REWARD_PRECISION ) )
 		+ ( REWARD_PRECISION - GLOBAL_REWARD_ALARM_SHOP_SELL_FACTOR().GetRewardValue() ) );
 
@@ -41,4 +41,3 @@ BOOL 						FLGetGlobalSellFactor( int & io_nGold )
 	io_nGold			= static_cast< int >( n64Gold );
 	return TRUE;
 }
-

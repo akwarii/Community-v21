@@ -20,7 +20,7 @@ struct __BARUNA_NPC_LEVEL
 {
 	DWORD dwExpRequired;
 	DWORD dwAdditionalSuccessProp;
-	
+
 	__BARUNA_NPC_LEVEL()
 	{
 		dwExpRequired = 0;
@@ -36,7 +36,7 @@ struct __BARUNA_ENCHANT
 	DWORD dwSuccessProb;
 	DWORD dwFailProb;
 	DWORD dwMinusProb;
-	
+
 	__BARUNA_ENCHANT()
 	{
 		dwSuccessAdditionalExp = 0;
@@ -99,7 +99,7 @@ private:
 	std::map<int, int>	m_mapBarunaSuitProb;
 #endif
 	std::map<int, int>	m_mapWeaponProb;
-	
+
 private:
 	void	RefineAccessory( FLWSUser* pUser, FLItemElem* pItemMain, FLItemElem* pItemMaterial );
 	void	RefineCollector( FLWSUser* pUser, FLItemElem* pItemMain, FLItemElem* pItemMaterial );
@@ -121,7 +121,7 @@ public:
 	int		GetGeneralEnchantProb( int nAbilityOption );
 	void	EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLItemElem* pItemMaterial );
 	int		GetAttributeEnchantProb( int nAbilityOption );
-	
+
 	DWORD	WhatEleCard( DWORD dwItemType );	// To be deleted soon
 
 	std::map<int, int>	m_mapGeneralEnchant;

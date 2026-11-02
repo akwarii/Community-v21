@@ -41,4 +41,3 @@ class	FLIniFile
 };
 
 #endif	//__FLINIFILE_H__
-

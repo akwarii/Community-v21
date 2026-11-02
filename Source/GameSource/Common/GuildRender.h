@@ -19,9 +19,9 @@ class CGuildTexture
 public:
 	CGuildTexture();
 	~CGuildTexture();
-	
+
 	// Takes a guild number and loads the CT+guildnumber.JPG file. Returns the loaded texture pointer.
-	LPDIRECT3DTEXTURE9	LoadGuildTexture( DWORD idGuild );		
+	LPDIRECT3DTEXTURE9	LoadGuildTexture( DWORD idGuild );
 };
 
 extern CGuildTexture	g_GuildTexture;

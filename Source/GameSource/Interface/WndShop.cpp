@@ -11,26 +11,26 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-CWndWarning::CWndWarning() 
-{ 
+CWndWarning::CWndWarning()
+{
 	m_pMover = NULL;
 	m_pItemElem = NULL;
-} 
-CWndWarning::~CWndWarning() 
-{ 
+}
+CWndWarning::~CWndWarning()
+{
 
-} 
+}
 
-BOOL CWndWarning::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndWarning::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, WBS_KEY, 0, pWndParent );
 	MoveParentCenter();
 
 	return TRUE;
 }
 
-BOOL CWndWarning::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndWarning::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 
 	switch(nID)
 	{
@@ -69,21 +69,21 @@ BOOL CWndWarning::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-CWndConfirmSell::CWndConfirmSell() 
-{ 
+CWndConfirmSell::CWndConfirmSell()
+{
 	m_pMover = NULL;
 	m_pItemElem = NULL;
 	m_pEdit = NULL;
 	m_pStatic = NULL;
-} 
-CWndConfirmSell::~CWndConfirmSell() 
-{ 
-} 
+}
+CWndConfirmSell::~CWndConfirmSell()
+{
+}
 
 BOOL CWndConfirmSell::Process( void )
 {
@@ -94,8 +94,8 @@ BOOL CWndConfirmSell::Process( void )
 	return TRUE;
 }
 
-void CWndConfirmSell::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndConfirmSell::OnDraw( C2DRender* p2DRender )
+{
 	if( m_pItemElem->IsEmpty() )
 	{
 		m_pStaticGold->SetTitle( CString( "0" ) );
@@ -122,7 +122,7 @@ void CWndConfirmSell::OnDraw( C2DRender* p2DRender )
 		{
 			char szNumberbuf[8] = {0, };
 			FLStrncpy( szNumberbuf, _countof( szNumberbuf ), szNumber, 8 );
-			
+
 			// 0 : blank, 48 : digit 0, 57 : digit 9
 			if( 47 >= szNumberbuf[i] || szNumberbuf[i] >= 58 )
 			{
@@ -131,7 +131,7 @@ void CWndConfirmSell::OnDraw( C2DRender* p2DRender )
 					nNumber = m_pItemElem->m_nItemNum;
 					FLIntToString( m_pItemElem->m_nItemNum, szNumberbuf, _countof( szNumberbuf ), 10 );
 					m_pEdit->SetString( szNumberbuf );
-					break;												
+					break;
 				}
 			}
 		}
@@ -152,10 +152,10 @@ void CWndConfirmSell::OnDraw( C2DRender* p2DRender )
 	BuyGold *= nNumber;
 	szNumberGold.Format("%u", BuyGold);
 	m_pStaticGold->SetTitle( szNumberGold );
-} 
-void CWndConfirmSell::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndConfirmSell::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndButton* pOk   = (CWndButton*)GetDlgItem( WIDC_OK );
 	CWndBase* pEdit   = (CWndButton*)GetDlgItem( WIDC_EDITSELL );
@@ -163,20 +163,20 @@ void CWndConfirmSell::OnInitialUpdate()
 	pStatic->AddWndStyle(WSS_MONEY);
 	pOk->SetDefault( TRUE );
 	pEdit->SetFocus();
-	
-	
-} 
-BOOL CWndConfirmSell::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+
+
+}
+BOOL CWndConfirmSell::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	InitDialog( g_Neuz.GetSafeHwnd(), APP_CONFIRM_SELL, WBS_KEY, 0, pWndParent );
 	MoveParentCenter();
 
 	CWndStatic* pLabel  = (CWndStatic  *)GetDlgItem( WIDC_STATIC );
-	
+
 	m_pEdit   = (CWndEdit  *)GetDlgItem( WIDC_EDITSELL );
 	m_pStatic	= (CWndStatic *)GetDlgItem( WIDC_CONTROL1 );
 	m_pStaticGold = (CWndStatic *)GetDlgItem( WIDC_STATIC2 );
-	
+
 	if( m_pItemElem->m_nItemNum == 1 )
 	{
 		m_pEdit->SetString( "1" );
@@ -200,25 +200,25 @@ BOOL CWndConfirmSell::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 //	TCHAR szNumberGold[ 64 ];
 	CString szNumberGold;
 	szNumberGold.Format("%u", BuyGold);
-	m_pStaticGold->SetTitle( szNumberGold );	
+	m_pStaticGold->SetTitle( szNumberGold );
 	return TRUE;
 }
-BOOL CWndConfirmSell::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndConfirmSell::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndConfirmSell::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndConfirmSell::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndConfirmSell::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndConfirmSell::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndConfirmSell::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndConfirmSell::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndConfirmSell::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_OK )
 	{
 		int SellNum = 0;
@@ -240,13 +240,13 @@ BOOL CWndConfirmSell::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		Destroy();
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
-CWndConfirmBuy::CWndConfirmBuy() 
-{ 
+CWndConfirmBuy::CWndConfirmBuy()
+{
 	m_pMover = NULL;
 	m_pItemElem = NULL;
 	m_dwItemId	= 0;
@@ -254,33 +254,33 @@ CWndConfirmBuy::CWndConfirmBuy()
 	m_pStatic = NULL;
 
 	m_nBuyType = 0;		//sun: 11, Using shops with chips (guild war related)
-} 
-CWndConfirmBuy::~CWndConfirmBuy() 
-{ 
-} 
+}
+CWndConfirmBuy::~CWndConfirmBuy()
+{
+}
 
-void CWndConfirmBuy::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-} 
+void CWndConfirmBuy::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+}
 
-BOOL CWndConfirmBuy::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndConfirmBuy::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
 void CWndConfirmBuy::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndConfirmBuy::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndConfirmBuy::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 
-void CWndConfirmBuy::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndConfirmBuy::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
 // When the quantity to buy changes, the displayed price is changed too.
 void CWndConfirmBuy::OnChangeBuyCount( DWORD dwBuy )
@@ -324,14 +324,14 @@ void CWndConfirmBuy::OnChangeBuyCount( DWORD dwBuy )
 		m_pEdit->SetString( szString );
 		dwTotalBuy = (DWORD)( dwBuy * dwCost * prj.m_fShopCost );
 	}
-	
+
 	szString.Format("%u", dwTotalBuy);
 
 	m_pStaticGold->SetTitle( szString );
 }
 
-BOOL CWndConfirmBuy::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndConfirmBuy::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	InitDialog( g_Neuz.GetSafeHwnd(), APP_CONFIRM_BUY_, 0, 0, pWndParent );
 	MoveParentCenter();
 
@@ -343,7 +343,7 @@ BOOL CWndConfirmBuy::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 	m_pStatic	= (CWndStatic *)GetDlgItem( WIDC_CONTROL1 );
 	m_pStaticGold = (CWndStatic *)GetDlgItem( WIDC_STATIC2 );
 	m_pStaticGold->AddWndStyle(WSS_MONEY);
-	
+
 //sun: 11, Using shops with chips (guild war related)
 	DWORD dwCost;
 	if(m_nBuyType == 0)
@@ -368,8 +368,8 @@ BOOL CWndConfirmBuy::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 	return TRUE;
 }
 
-void CWndConfirmBuy::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndConfirmBuy::OnDraw( C2DRender* p2DRender )
+{
 	DWORD dwCost = m_pItemElem->GetCost();
 	dwCost = static_cast< int >( static_cast< float >( dwCost ) * prj.m_fShopBuyRate );
 //sun: 12, Tax
@@ -383,12 +383,12 @@ void CWndConfirmBuy::OnDraw( C2DRender* p2DRender )
 	}
 
 	return;
-} 
+}
 
 const int MAX_BUY_ITEMCOUNT = 99;
 
-BOOL CWndConfirmBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndConfirmBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	int nBuyNum = 0;
 
 	switch( nID )
@@ -440,7 +440,7 @@ BOOL CWndConfirmBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				OnChangeBuyCount( 21 );
 			else
 				OnChangeBuyCount( MAX_BUY_ITEMCOUNT );
-		}		
+		}
 		break;
 
 	case WIDC_CONTROL2:
@@ -486,8 +486,8 @@ BOOL CWndConfirmBuy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndConfirmBuy::OnOK()
 {
@@ -508,10 +508,10 @@ void CWndConfirmBuy::OnOK()
 		nBuy = atoi( m_pEdit->GetString() );
 		if( (int)( (nBuy * dwCost) ) > g_pPlayer->m_Inventory.GetItemNumByItemId( ITEM_INDEX( 26460, II_CHP_RED ) ) )
 		{
-			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_GAME_CANNTBUY_REDCHIP) ) );	// Not enough chips.	
+			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_GAME_CANNTBUY_REDCHIP) ) );	// Not enough chips.
 			return;
 		}
-		
+
 	}
 	else if(m_nBuyType == 0)
 	{
@@ -531,7 +531,7 @@ void CWndConfirmBuy::OnOK()
 		nBuy = atoi( m_pEdit->GetString() );
 		if( (int)( (nBuy * dwCost) ) > g_pPlayer->GetGold() )
 		{
-			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0009) ) );	// Not enough money.	
+			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0009) ) );	// Not enough money.
 			return;
 		}
 	}
@@ -548,12 +548,12 @@ void CWndConfirmBuy::OnOK()
 
 	if( nBuy < 1 || nBuy > (int)( dwMAXCount ) )
 	{
-		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0086) ) );	// During shop trade, a purchase / sale quantity outside the range 1 ~ 99 was entered	
+		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0086) ) );	// During shop trade, a purchase / sale quantity outside the range 1 ~ 99 was entered
 		return;
 	}
 	if( nBuy > m_pItemElem->m_nItemNum )
 	{
-		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0087) ) );	// During private shop trade, the quantity to buy is greater than the quantity the shop is selling, or it is already sold out	
+		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0087) ) );	// During private shop trade, the quantity to buy is greater than the quantity the shop is selling, or it is already sold out
 		return;
 	}
 
@@ -602,29 +602,29 @@ CWndItemCtrlVendor::~CWndItemCtrlVendor()
 BOOL CWndItemCtrlVendor::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
 	if( pShortcut->m_dwShortcut == SHORTCUT_ITEM  )
-		GetParentWnd()->OnChildNotify( WIN_ITEMDROP, m_nIdWnd, (LRESULT*)pShortcut ); 
+		GetParentWnd()->OnChildNotify( WIN_ITEMDROP, m_nIdWnd, (LRESULT*)pShortcut );
 	return TRUE;
 }
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-CWndShop::CWndShop() 
-{ 
+CWndShop::CWndShop()
+{
 	m_pMover			= NULL;
 	m_pWndConfirmSell	= NULL;
 	m_pWndWarning		= NULL;
 	m_bSexSort			= FALSE;
 	m_bLevelSort		= FALSE;
-} 
-CWndShop::~CWndShop() 
-{ 
+}
+CWndShop::~CWndShop()
+{
 	SAFE_DELETE( m_pWndConfirmSell );
 	SAFE_DELETE( m_pWndWarning );
 	SAFE_DELETE( g_WndMng.m_pWndTradeGold );
-} 
-void CWndShop::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+void CWndShop::OnDraw( C2DRender* p2DRender )
+{
 	LPCHARACTER lpCharacter = m_pMover->GetCharacter();
 	if( lpCharacter == NULL)
 		return;
@@ -679,12 +679,12 @@ void CWndShop::OnDraw( C2DRender* p2DRender )
 	string.Format( _T( "%d" ), dwCost );
 
 	pCost->SetTitle( string );
-} 
-void CWndShop::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndShop::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 //sun: 11, Pouch
-	if(GetWndBase( APP_BAG_EX )) 
+	if(GetWndBase( APP_BAG_EX ))
 		GetWndBase( APP_BAG_EX )->Destroy();
 
 	if( g_WndMng.m_pWndTrade || g_WndMng.m_pWndBank || g_WndMng.m_pWndGuildBank || g_WndMng.GetWndVendorBase() )
@@ -720,47 +720,47 @@ void CWndShop::OnInitialUpdate()
 			pTabCtrl->InsertItem( i, &tabTabItem );
 		}
 	}
-	
+
 	CWndInventory* pWndInventory = (CWndInventory*)GetWndBase( APP_INVENTORY );
 	CRect rectInventory = pWndInventory->GetWindowRect( TRUE );
 	CPoint ptInventory = rectInventory.TopLeft();
 	CPoint ptMove;
-	
+
 	CRect rect = GetWindowRect( TRUE );
-	
+
 	if( ptInventory.x > rect.Width() / 2 )
 		ptMove = ptInventory - CPoint( rect.Width(), 0 );
 	else
 		ptMove = ptInventory + CPoint( rectInventory.Width(), 0 );
-	
+
 	Move( ptMove );
-} 
+}
 
-BOOL CWndShop::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndShop::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	return InitDialog( g_Neuz.GetSafeHwnd(), APP_SHOP_, 0, 0, pWndParent );
-} 
+}
 
-BOOL CWndShop::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndShop::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
 void CWndShop::OnSize( UINT nType, int cx, int cy )
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndShop::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndShop::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 
-void CWndShop::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndShop::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
-BOOL CWndShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	BOOL	bWarning	= FALSE;
 
 	switch(message)
@@ -858,8 +858,8 @@ BOOL CWndShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndShop::OnDestroyChildWnd( CWndBase* pWndChild )
 {
@@ -887,8 +887,8 @@ void CWndShop::OnDestroy( void )
 CFLWndShop_Cart *CFLWndShop_Cart::m_pShop_Cart = NULL;
 
 //------------------------------------------------------------------------------------------------------------------
-CFLWndShop_Cart::CFLWndShop_Cart() 
-{ 
+CFLWndShop_Cart::CFLWndShop_Cart()
+{
 	m_pMover			= NULL;
 	m_pWndConfirmSell	= NULL;
 	m_pWndCart			= NULL;
@@ -904,19 +904,19 @@ CFLWndShop_Cart::CFLWndShop_Cart()
 	m_nDropItem			= -1;
 	m_bNoCloseButton = TRUE;
 	m_pShop_Cart = this;
-} 
+}
 //------------------------------------------------------------------------------------------------------------------
-CFLWndShop_Cart::~CFLWndShop_Cart() 
-{ 
+CFLWndShop_Cart::~CFLWndShop_Cart()
+{
 	SAFE_DELETE( m_pWndConfirmSell );
 	SAFE_DELETE( m_pWndWarning );
 	SAFE_DELETE( g_WndMng.m_pWndTradeGold );
 	g_WndMng.CloseMessageBox();
-} 
+}
 
 //------------------------------------------------------------------------------------------------------------------
-void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender )
+{
 	LPCHARACTER lpCharacter = m_pMover->GetCharacter();
 	if( lpCharacter == NULL)
 		return;
@@ -1005,10 +1005,10 @@ void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender )
 	{
 		if( m_vecCart.empty() )
 			pWndBuy->EnableWindow( FALSE );
-		else 
+		else
 			pWndBuy->EnableWindow( TRUE );
 	}
-	
+
  	CPoint Mp = GetMousePoint();
 	CString strItemCnt;
 	CString	strSlotCnt;
@@ -1018,8 +1018,8 @@ void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender )
 		for(unsigned int nItem = 0 ; nItem <= m_vecCart.size()-1; nItem++)
 		{
 			FLItemElem* pItemElem = m_vecCart[nItem]->m_pItemElem;
-			
-			if( pItemElem == NULL )	
+
+			if( pItemElem == NULL )
 				continue;
 
 			int nX = nItem % 6;
@@ -1032,11 +1032,11 @@ void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender )
 				{
 					nYValue = (m_nCartIcon_PosY*nY)+30;
 				}
-				else 
+				else
 				{
 					nYValue = (m_nCartIcon_PosY*(nY+1));
 				}
-				m_pItemCtrl->RanderIcon( p2DRender, pItemElem, (m_nCartIcon_PosX*(nX+1))-20, nYValue,APP_SHOP_CART_);				
+				m_pItemCtrl->RanderIcon( p2DRender, pItemElem, (m_nCartIcon_PosX*(nX+1))-20, nYValue,APP_SHOP_CART_);
 				//Show the count!!!
 				PT_T_SHOPCART pCart = m_vecCart[nItem];
 				int nItemCnt = pCart->m_nItemCnt;
@@ -1053,29 +1053,29 @@ void CFLWndShop_Cart::OnDraw( C2DRender* p2DRender )
 						nTextX = (m_nCartIcon_PosX*(nX+1));
 					}
 				}
-				p2DRender->TextOut(nTextX, nYValue+20, strItemCnt, pFontColorWndShop_Cart->m_stShoppingBagItemCountShadow.GetFontColor());			
-				p2DRender->TextOut(nTextX-1, nYValue+19, strItemCnt, pFontColorWndShop_Cart->m_stShoppingBagItemCount.GetFontColor());			
+				p2DRender->TextOut(nTextX, nYValue+20, strItemCnt, pFontColorWndShop_Cart->m_stShoppingBagItemCountShadow.GetFontColor());
+				p2DRender->TextOut(nTextX-1, nYValue+19, strItemCnt, pFontColorWndShop_Cart->m_stShoppingBagItemCount.GetFontColor());
 			}
 		}
-		
+
 		strSlotCnt.Format("( %d / %d )",m_vecCart.size(),MAX_CART_SLOT);
 
 		//TestCode---------------------------------------
 		//-----------------------------------------------
-	}		
+	}
 	else
 	{
 		strSlotCnt.Format("( %d / %d )",0,MAX_CART_SLOT);
 	}
 	pSlotCnt->SetTileColor( pFontColorWndShop_Cart->m_stTotalShoppingBagItemCount.GetFontColor() );
 	pSlotCnt->SetTitle( strSlotCnt );
-} 
+}
 
 
 //---------------------------------------------------------------------------------------------
 // Calculate the position where the window will be created.
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CFLWndShop_Cart::CalculationWindowPosition()
 {
@@ -1099,11 +1099,11 @@ void CFLWndShop_Cart::CalculationWindowPosition()
 
 
 //------------------------------------------------------------------------------------------------------------------
-void CFLWndShop_Cart::OnInitialUpdate() 
- { 
- 	CWndNeuz::OnInitialUpdate(); 
+void CFLWndShop_Cart::OnInitialUpdate()
+ {
+ 	CWndNeuz::OnInitialUpdate();
 	//sun: 11, Pouch
-	if(GetWndBase( APP_BAG_EX )) 
+	if(GetWndBase( APP_BAG_EX ))
 		GetWndBase( APP_BAG_EX )->Destroy();
 
 
@@ -1116,7 +1116,7 @@ void CFLWndShop_Cart::OnInitialUpdate()
 	CWndTabCtrl* pTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_INVENTORY );
 	m_pWndShopList = pTabCtrl;
 	m_pWndStatic_Cart = ( CWndStatic* )GetDlgItem(WIDC_STATIC3);
-	
+
 	WTCITEM tabTabItem;
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 
@@ -1133,7 +1133,7 @@ void CFLWndShop_Cart::OnInitialUpdate()
 				tabTabItem.pszText = lpCharacter->m_venderSlot[ i ].LockBuffer();
 				tabTabItem.pWndBase = &m_wndItemCtrl[ i ];
 				lpCharacter->m_venderSlot[ i ].UnlockBuffer();
-				pTabCtrl->InsertItem( i, &tabTabItem );		
+				pTabCtrl->InsertItem( i, &tabTabItem );
 			}
 		}
 		for( int i = pTabCtrl->GetSize(); i < 3; i++ )
@@ -1141,7 +1141,7 @@ void CFLWndShop_Cart::OnInitialUpdate()
 			tabTabItem.pszText = "";
 			tabTabItem.pWndBase = NULL;
 			pTabCtrl->InsertItem( i, &tabTabItem );
-		}		
+		}
 	}
 
 	CalculationWindowPosition();
@@ -1163,16 +1163,16 @@ void CFLWndShop_Cart::OnInitialUpdate()
 	{
 		pStUserGold->SetTitle( prj.GetText( TID_MMI_POSSESSIONMONEY ) );
 	}
-} 
+}
 
 //------------------------------------------------------------------------------------------------------------------
-BOOL CFLWndShop_Cart::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CFLWndShop_Cart::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	return InitDialog( g_Neuz.GetSafeHwnd(), APP_SHOP_CART_, 0, 0, pWndParent );
-} 
+}
 
 //------------------------------------------------------------------------------------------------------------------
-BOOL CFLWndShop_Cart::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
+BOOL CFLWndShop_Cart::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
 	switch(nID)
 	{
@@ -1183,29 +1183,29 @@ BOOL CFLWndShop_Cart::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		break;
 	}
 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
 //------------------------------------------------------------------------------------------------------------------
 void CFLWndShop_Cart::OnSize( UINT nType, int cx, int cy )
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
 //------------------------------------------------------------------------------------------------------------------
-void CFLWndShop_Cart::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+void CFLWndShop_Cart::OnLButtonUp( UINT nFlags, CPoint point )
+{
 
-} 
+}
 
 //------------------------------------------------------------------------------------------------------------------
 void CFLWndShop_Cart::OnMouseMove(UINT nFlags, CPoint point)
 {
-	
+
 }
 
 //------------------------------------------------------------------------------------------------------------------
-void CFLWndShop_Cart::OnLButtonDown( UINT nFlags, CPoint point ) 
+void CFLWndShop_Cart::OnLButtonDown( UINT nFlags, CPoint point )
 {
 	if( !g_pPlayer )
 		return;
@@ -1244,7 +1244,7 @@ void CFLWndShop_Cart::OnLButtonDown( UINT nFlags, CPoint point )
 		m_GlobalShortcut.m_dwData     = (DWORD) m_pFocusItem;
 	}
 	m_nDropItem = nItem;
-} 
+}
 
 //------------------------------------------------------------------------------------------------------------------
 int CFLWndShop_Cart::HitTest(CPoint point)
@@ -1270,7 +1270,7 @@ int CFLWndShop_Cart::HitTest(CPoint point)
 		return nDstId;
 	}
 
-	for( unsigned int i = 0; i < m_vecCart.size(); i++ ) 
+	for( unsigned int i = 0; i < m_vecCart.size(); i++ )
 	{
 		int nX = i % 6;
 		int nY = i / 6;
@@ -1279,7 +1279,7 @@ int CFLWndShop_Cart::HitTest(CPoint point)
 		{
 			nYValue = (m_nCartIcon_PosY*nY)+30;
 		}
-		else 
+		else
 		{
 			nYValue = (m_nCartIcon_PosY*(nY+1));
 		}
@@ -1352,9 +1352,9 @@ void CFLWndShop_Cart::Item_DBLCLK(LRESULT* pLResult)
 	PT_ITEM_SPEC pItemProp		= pItemElem->GetProp();
 	if(m_vecCart.size() == MAX_CART_SLOT)
 	{
-		if(!IsFull(pItemElem, pItemProp, pItemElem->m_nItemNum )) 
+		if(!IsFull(pItemElem, pItemProp, pItemElem->m_nItemNum ))
 		{
-			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_1) ) );	
+			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_1) ) );
 			return;
 		}
 	}
@@ -1372,19 +1372,19 @@ void CFLWndShop_Cart::Item_DBLCLK(LRESULT* pLResult)
 			ULONGLONG ulTestCost = ulTempCost + GetCostofOneItem( pItemElem );
 			if( ulTestCost > INT_MAX || ulTempCost < 0 )
 			{
-				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_6) ) );	
+				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_6) ) );
 				return;
 			}
 			else
 			{
 				if(pItemElem->GetProp()->dwPackMax > 1)			//Check quantity: single item or bundle
-				{	
+				{
 					if(m_pWndCart != NULL) return;
 					m_pWndCart	= new FLWndCart;
 					m_pWndCart->m_pItemElem	= pItemElem;
 					m_pWndCart->m_pMover = m_pMover;
 					m_pWndCart->m_pItemCtrl = m_pItemCtrl;
-					m_pWndCart->Initialize( this, APP_CONFIRM_ITEM );		
+					m_pWndCart->Initialize( this, APP_CONFIRM_ITEM );
 				}
 				else//If single item
 				{
@@ -1395,7 +1395,7 @@ void CFLWndShop_Cart::Item_DBLCLK(LRESULT* pLResult)
 						ulCost = pItemElem->GetChipCost();
 					}
 					if(ulTempCost != 0)
-					{	
+					{
 						ulTempCost += ulCost;
 						string.Format( _T( "%I64u" ), ulTempCost );
 					}
@@ -1421,7 +1421,7 @@ void CFLWndShop_Cart::Item_DBLCLK(LRESULT* pLResult)
 	else
 	{
 		//There is not enough room in the cart because the purchase quantity is large.
-		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_2) ) );	
+		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_2) ) );
 	}
 	//Set the default cart position
 	m_nCart_Width = m_rectHittest.Width()/8;
@@ -1477,7 +1477,7 @@ void CFLWndShop_Cart::Item_DROP(UINT nID, LRESULT* pLResult, BOOL bWarning)
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "pItemElem==NULL %d" ), pItemElem->m_dwItemId );
 				}
-	
+
 				if( FALSE == g_pPlayer->m_Inventory.IsEquip( ( (FLItemElem*)lpShortcut->m_dwData)->m_dwObjId ) )
 				{
 					if( bWarning )
@@ -1504,7 +1504,7 @@ void CFLWndShop_Cart::Item_DROP(UINT nID, LRESULT* pLResult, BOOL bWarning)
 				else
 				{
 					g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPTRADE), NULL, prj.GetTextColor(TID_GAME_EQUIPTRADE) );
-				}					
+				}
 			}
 		}
 	}
@@ -1516,11 +1516,11 @@ void	CFLWndShop_Cart::Item_CLICKED()
 }
 
 //------------------------------------------------------------------------------------------------------------------
-BOOL CFLWndShop_Cart::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CFLWndShop_Cart::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	BOOL	bWarning	= FALSE;
 	switch (message)
-    {
+	{
 	case WIN_DBLCLK:
 		Item_DBLCLK(pLResult);
 		break;
@@ -1557,12 +1557,12 @@ BOOL CFLWndShop_Cart::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		else
 		{
-			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_NOTICE_CLOSE) ) ,MB_OKCANCEL, this);	
+			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_NOTICE_CLOSE) ) ,MB_OKCANCEL, this);
 		}
-        break;
+		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 //------------------------------------------------------------------------------------------------------------------
 BOOL		CFLWndShop_Cart::OnOK()
@@ -1571,7 +1571,7 @@ BOOL		CFLWndShop_Cart::OnOK()
 	{
 		return FALSE;
 	}
-	
+
 	CString  strUserGold;
 	int 	 nUserGold;
 
@@ -1587,14 +1587,14 @@ BOOL		CFLWndShop_Cart::OnOK()
 	//Not enough money, so drop it
 	if( ulCartGold > nUserGold )
 	{
-		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_3) ) );	
+		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_3) ) );
 		return FALSE;
 	}
 	T_PACKET_SHOPPING_BASKET ptShopCart = { 0 };
 
 	ptShopCart.nVendorKind = VENDOR_KIND_NPC;
 	ptShopCart.nVendorNPCType = m_pMover->GetCharacter()->m_nVenderType;
-	
+
 	for(unsigned int nCnt = 0; nCnt < m_vecCart.size(); nCnt++)
 	{
 		ptShopCart.tBuyItemInfo[nCnt].nShopTabId = m_vecCart[nCnt]->m_nShoptab;
@@ -1617,7 +1617,7 @@ void CFLWndShop_Cart::OnDestroyChildWnd( CWndBase* pWndChild )
 //------------------------------------------------------------------------------------------------------------------
 void CFLWndShop_Cart::SetDropItem(int nDropItemIdx)
 {
-	if(nDropItemIdx == -1) 
+	if(nDropItemIdx == -1)
 	{
 		SetForbid(TRUE);
 		return;
@@ -1637,7 +1637,7 @@ void CFLWndShop_Cart::SetDropItem(int nDropItemIdx)
 	}
 
 	if(ulTempCost != 0)
-	{	
+	{
 		ulTempCost -= ulCost * nItemCnt;
 		string.Format( _T( "%I64u" ), ulTempCost );
 	}
@@ -1667,11 +1667,11 @@ void CFLWndShop_Cart::OnDestroy( void )
 
 BOOL CFLWndShop_Cart::IsFull(FLItemElem* pElem, PT_ITEM_SPEC pItemProp, int nNum)
 {
-	std::vector<PT_T_SHOPCART>::iterator itr; 
+	std::vector<PT_T_SHOPCART>::iterator itr;
 	for(itr = m_vecCart.begin(); itr != m_vecCart.end(); itr++)
 	{
 		if((*itr)->m_pItemElem == pElem)
-		{			
+		{
 			if((*itr)->m_nItemCnt < nNum)
 			{
 				return TRUE;
@@ -1685,16 +1685,16 @@ BOOL CFLWndShop_Cart::IsFull(FLItemElem* pElem, PT_ITEM_SPEC pItemProp, int nNum
 
 //------------------------------------------------------------------------------------------------------------------
 BOOL CFLWndShop_Cart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
-{	
-	if( APP_SHOP_CART_ != pShortcut->m_pFromWnd->GetFocusWnd()->GetWndId())			
+{
+	if( APP_SHOP_CART_ != pShortcut->m_pFromWnd->GetFocusWnd()->GetWndId())
 	{
 		return FALSE;
 	}
-	if( APP_INVENTORY == pShortcut->m_pFromWnd->GetFocusWnd()->GetWndId())			
+	if( APP_INVENTORY == pShortcut->m_pFromWnd->GetFocusWnd()->GetWndId())
 	{
 		return FALSE;
 	}
-    // If the dropped item was moved within the cart
+	// If the dropped item was moved within the cart
 	if(pShortcut->m_pFromWnd->GetWndId() == m_pWndStatic_Cart->GetWndId())
 	{
 	}
@@ -1704,14 +1704,14 @@ BOOL CFLWndShop_Cart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		PT_ITEM_SPEC pItemProp		= pItemElem->GetProp();
 		if(m_vecCart.size() == MAX_CART_SLOT)
 		{
-			if(!IsFull(pItemElem, pItemProp, pItemElem->m_nItemNum )) 
+			if(!IsFull(pItemElem, pItemProp, pItemElem->m_nItemNum ))
 			{
-				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_1) ) );	
+				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_1) ) );
 				return FALSE;
 			}
 		}
 		CWndBase* pWndFrame = pShortcut->m_pFromWnd->GetFrameWnd();
-		
+
 		if( m_lpWndCtrl->rect.PtInRect( point ) )
 		{
 			int nCartCnt = GetCartCnt();
@@ -1727,13 +1727,13 @@ BOOL CFLWndShop_Cart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					ULONGLONG ulTestCost = ulTempCost + GetCostofOneItem( pItemElem );
 					if( ulTestCost > INT_MAX || ulTempCost < 0 )
 					{
-						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_6) ) );	
+						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_6) ) );
 						return FALSE;
 					}
 					else
 					{
 						if(pItemElem->GetProp()->dwPackMax > 1)			//Check quantity: single item or bundle
-						{	
+						{
 							if(m_pWndCart != NULL) return FALSE;
 							m_pWndCart	= new FLWndCart;
 							m_pWndCart->m_Shortcut.m_dwId = pShortcut->m_dwId;
@@ -1741,19 +1741,19 @@ BOOL CFLWndShop_Cart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 							m_pWndCart->m_pItemElem	= (FLItemElem*)pShortcut->m_dwData;
 							m_pWndCart->m_pMover = m_pMover;
 							m_pWndCart->m_pItemCtrl = m_pItemCtrl;
-							m_pWndCart->Initialize( this, APP_CONFIRM_ITEM );		
+							m_pWndCart->Initialize( this, APP_CONFIRM_ITEM );
 						}
 						else//If single item
 						{
 							std::vector<PT_T_SHOPCART> vecTemp;
 							CString string;
 							string = m_pCost->GetTitle();
-							
+
 							ULONGLONG ulCost = GetCostofOneItem( pItemElem );
 							ULONGLONG ulTempCost = _ttoi(string);
-							
+
 							if(ulTempCost != 0)
-							{	
+							{
 								ulTempCost += ulCost;
 								string.Format( _T( "%I64u" ), ulTempCost );
 							}
@@ -1780,10 +1780,10 @@ BOOL CFLWndShop_Cart::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			else
 			{
 				//There is not enough room in the cart because the purchase quantity is large.
-				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_2) ) );	
+				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_2) ) );
 			}
 		}
-		else 
+		else
 		{
 			SetForbid(TRUE);
 		}
@@ -1817,7 +1817,7 @@ void CFLWndShop_Cart::OnMouseWndSurface( CPoint point )
 		{
 			nYValue = (m_nCartIcon_PosY*nY)+30;
 		}
-		else 
+		else
 		{
 			nYValue = (m_nCartIcon_PosY*(nY+1));
 		}
@@ -1829,7 +1829,7 @@ void CFLWndShop_Cart::OnMouseWndSurface( CPoint point )
 			CPoint point2 = point;
 			ClientToScreen( &point2 );
 			ClientToScreen( &rectHittest1 );
-			g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest1, APP_SHOP_CART_ );		
+			g_WndMng.PutToolTip_Item( pItemElem, point2, &rectHittest1, APP_SHOP_CART_ );
 		}
 	}
 }
@@ -1840,7 +1840,7 @@ void CFLWndShop_Cart::ReceivedPacket(PT_PACKET_SHOPPING_BASKET  ptShop)
 		m_vecCart.clear();
 		SetCartCnt(m_vecCart.size());
 		m_pCost->SetTitle( "0" );
-		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_NOTICE_BUY) ) );	
+		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_NOTICE_BUY) ) );
 
 		EnableWindow( TRUE );
 	}
@@ -1878,8 +1878,8 @@ UINT CFLWndShop_Cart::GetCostofOneItem( FLItemElem* pItemElem )
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-CWndBeautyShop::CWndBeautyShop() 
-{ 
+CWndBeautyShop::CWndBeautyShop()
+{
 	m_pWndConfirmSell = NULL;
 	m_pModel          = NULL;
 	m_dwHairMesh      = 1;
@@ -1893,7 +1893,7 @@ CWndBeautyShop::CWndBeautyShop()
 	m_nHairColorCost  = 0;
 
 	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
-	
+
 // sun: 8th hair shop related changes and added plastic surgery feature.
 	for(int i=0; i<4; i++)
 	{
@@ -1903,13 +1903,13 @@ CWndBeautyShop::CWndBeautyShop()
 	m_dwSelectHairMesh = 1;
 	m_ChoiceBar = -1;
 	m_pWndBeautyShopConfirm = NULL;
-	
+
 	m_bUseCoupon = FALSE;
 	m_pWndUseCouponConfirm = NULL;
-} 
+}
 
-CWndBeautyShop::~CWndBeautyShop() 
-{ 
+CWndBeautyShop::~CWndBeautyShop()
+{
 	SAFE_DELETE( m_pModel );
 	SAFE_DELETE( m_pWndConfirmSell );
 
@@ -1919,7 +1919,7 @@ CWndBeautyShop::~CWndBeautyShop()
 	SAFE_DELETE(m_pWndBeautyShopConfirm);
 
 	SAFE_DELETE(m_pWndUseCouponConfirm);
-} 
+}
 
 void CWndBeautyShop::UseHairCoupon(BOOL isUse)
 {
@@ -1930,7 +1930,7 @@ void CWndBeautyShop::UseHairCoupon(BOOL isUse)
 		CString addText;
 		addText.Format("  %s", prj.GetText( TID_GAME_NOWUSING_COUPON ));
 		title = title + addText;
-		SetTitle(title);	
+		SetTitle(title);
 	}
 }
 
@@ -1951,8 +1951,8 @@ HRESULT CWndBeautyShop::RestoreDeviceObjects()
 	return S_OK;
 }
 
-void CWndBeautyShop::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
+{
 // sun: 8th hair shop related changes and added plastic surgery feature.
 	if( g_pPlayer == NULL || m_pModel == NULL || m_pApplyModel == NULL )
 		return;
@@ -1974,7 +1974,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 
 	pd3dDevice->SetRenderState( D3DRS_AMBIENT,  D3DCOLOR_ARGB( 255, 255,255,255) );
-	
+
 	CRect rect = GetClientRect();
 
 	// Viewport setting
@@ -1990,16 +1990,16 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 	D3DXMATRIX  matView;
 	D3DXVECTOR3 vecLookAt( 0.0f, 0.0f, 3.0f );
 	D3DXVECTOR3 vecPos(  0.0f, 0.7f, -3.5f );
-	
+
 	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
-	
+
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
-	
+
 #ifdef __YENV
 	D3DXVECTOR3 vDir( 0.0f, 0.0f, 1.0f );
 	SetLightVec( vDir );
 #endif //__YENV
-	
+
 	// Render the original model on the left
 	{
 		LPWNDCTRL lpFace = GetWndCtrl( WIDC_CUSTOM5 );
@@ -2017,22 +2017,22 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		D3DXMATRIX matProj;
 		D3DXMatrixIdentity( &matProj );
 		FLOAT fAspect = ((FLOAT)viewport.Width) / (FLOAT)viewport.Height;
-/*		
+/*
 		D3DXMatrixPerspectiveFovLH( &matProj, D3DX_PI/4.0f, fAspect, CWorld::m_fNearPlane - 0.01f, CWorld::m_fFarPlane );
 		pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
-*/		
+*/
 		FLOAT fov = D3DX_PI/4.0f;//796.0f;
 		FLOAT h = cos(fov/2) / sin(fov/2);
 		FLOAT w = h * fAspect;
 		D3DXMatrixOrthoLH( &matProj, w, h, CWorld::m_fNearPlane - 0.01f, CWorld::m_fFarPlane );
 		pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
-		
-	    D3DXMatrixIdentity(&matScale);
+
+		D3DXMatrixIdentity(&matScale);
 		D3DXMatrixIdentity(&matTrans);
 		D3DXMatrixIdentity(&matWorld);
-		
+
 		D3DXMatrixScaling(&matScale, 4.5f, 4.5f, 4.5f);
-		
+
 		if( g_pPlayer->GetSex() == SEX_MALE )
 			D3DXMatrixTranslation(&matTrans,0.0f,-5.6f,0.0f);
 		else
@@ -2045,7 +2045,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		// Rendering
 		pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 		pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );//m_bViewLight );
-		
+
 		::SetLight( FALSE );
 		::SetFog( FALSE );
 		SetDiffuse( 1.0f, 1.0f, 1.0f );
@@ -2058,12 +2058,12 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
 #ifdef __YENV
 		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-#else //__YENV						
+#else //__YENV
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
 		::SetTransformView( matView );
 		::SetTransformProj( matProj );
-	
+
 		if( g_pPlayer )
 			g_pPlayer->OverCoatItemRenderCheck(m_pModel);
 		int nVisibleParts = PARTS_HAT;
@@ -2072,7 +2072,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		{
 			nVisibleParts = PARTS_CAP;
 			nInVisibleParts = 0;
-		}	
+		}
 // sun: 8th hair shop related changes and added plastic surgery feature.
 		// Should the helmet hide the hair?  // When there is an inventory
 		FLItemElem* pItemElem	= g_pPlayer->GetEquipItem( nInVisibleParts );
@@ -2082,43 +2082,17 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 			pElement->m_nEffect &= ~XE_HIDE;
 		if( pItemElem )
 		{
-			
+
 			PT_ITEM_SPEC pItemProp = pItemElem->GetProp();
 			if( pItemProp && pItemProp->dwBasePartsIgnore != -1 )
 			{
 				pElement = m_pModel->GetParts(pItemProp->dwBasePartsIgnore);
-				
+
 			}
 
 			// When a cloak outfit is worn, the criterion for hiding hair is changed to the cloak hat
 			FLItemElem* pItemElemOvercoat	= g_pPlayer->GetEquipItem( nVisibleParts );
-			
-			if( pItemElemOvercoat )
-			{
-				if( !pItemElemOvercoat->IsFlag( FLItemElem::expired ) )
-				{					
-					PT_ITEM_SPEC pItemPropOC = pItemElemOvercoat->GetProp();
-					if( pItemPropOC && pItemPropOC->dwBasePartsIgnore != -1 )
-					{
-						if( pItemPropOC->dwBasePartsIgnore == PARTS_HEAD )
-							m_pModel->SetEffect(PARTS_HAIR, XE_HIDE);
-						
-						m_pModel->SetEffect(pItemPropOC->dwBasePartsIgnore, XE_HIDE);
-					}
-					else
-					{
-						if( pElement )
-							pElement->m_nEffect &= ~XE_HIDE;
-					}
-				}
-			}
-										
-		}
-		else
-		{
-			// When a cloak outfit is worn, the criterion for hiding hair is changed to the cloak hat
-			FLItemElem* pItemElemOvercoat	= g_pPlayer->GetEquipItem( nVisibleParts );
-			
+
 			if( pItemElemOvercoat )
 			{
 				if( !pItemElemOvercoat->IsFlag( FLItemElem::expired ) )
@@ -2128,7 +2102,33 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 					{
 						if( pItemPropOC->dwBasePartsIgnore == PARTS_HEAD )
 							m_pModel->SetEffect(PARTS_HAIR, XE_HIDE);
-						
+
+						m_pModel->SetEffect(pItemPropOC->dwBasePartsIgnore, XE_HIDE);
+					}
+					else
+					{
+						if( pElement )
+							pElement->m_nEffect &= ~XE_HIDE;
+					}
+				}
+			}
+
+		}
+		else
+		{
+			// When a cloak outfit is worn, the criterion for hiding hair is changed to the cloak hat
+			FLItemElem* pItemElemOvercoat	= g_pPlayer->GetEquipItem( nVisibleParts );
+
+			if( pItemElemOvercoat )
+			{
+				if( !pItemElemOvercoat->IsFlag( FLItemElem::expired ) )
+				{
+					PT_ITEM_SPEC pItemPropOC = pItemElemOvercoat->GetProp();
+					if( pItemPropOC && pItemPropOC->dwBasePartsIgnore != -1 )
+					{
+						if( pItemPropOC->dwBasePartsIgnore == PARTS_HEAD )
+							m_pModel->SetEffect(PARTS_HAIR, XE_HIDE);
+
 						m_pModel->SetEffect(pItemPropOC->dwBasePartsIgnore, XE_HIDE);
 					}
 				}
@@ -2156,13 +2156,13 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 /*
 		D3DXMatrixPerspectiveFovLH( &matProj, D3DX_PI/4.0f, fAspect, CWorld::m_fNearPlane - 0.01f, CWorld::m_fFarPlane );
 		pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
-*/		
+*/
 		FLOAT fov = D3DX_PI/4.0f;//796.0f;
 		FLOAT h = cos(fov/2) / sin(fov/2);
 		FLOAT w = h * fAspect;
 		D3DXMatrixOrthoLH( &matProj, w, h, CWorld::m_fNearPlane - 0.01f, CWorld::m_fFarPlane );
 		pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
-	
+
 		D3DXMatrixIdentity(&matScale);
 		D3DXMatrixIdentity(&matTrans);
 		D3DXMatrixIdentity(&matRot);
@@ -2170,17 +2170,17 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 
 		D3DXMatrixRotationY(&matRot,g_tmCurrent/1000.0f);
 		D3DXMatrixScaling(&matScale, 4.5f, 4.5f, 4.5f);
-		
+
 		if( g_pPlayer->GetSex() == SEX_MALE )
 			D3DXMatrixTranslation(&matTrans,0.0f,-5.6f,0.0f);
 		else
 			D3DXMatrixTranslation(&matTrans,0.0f,-5.2f,0.0f);
-		
+
 		D3DXMatrixMultiply(&matWorld,&matWorld,&matScale);
 		D3DXMatrixMultiply(&matWorld, &matWorld, &matRot );
 		D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 		pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
-		
+
 		::SetLight( FALSE );
 		::SetFog( FALSE );
 // sun: 8th hair shop related changes and added plastic surgery feature.
@@ -2193,7 +2193,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
 #ifdef __YENV
 		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-#else //__YENV						
+#else //__YENV
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
 
@@ -2224,7 +2224,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 			{
 				if( pItemProp->dwBasePartsIgnore == PARTS_HEAD )
 					m_pModel->SetEffect(PARTS_HAIR, XE_HIDE );
-				
+
 				m_pModel->SetEffect(pItemProp->dwBasePartsIgnore, XE_HIDE );
 			}
 		}
@@ -2234,7 +2234,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 			if( pItemElem )
 			{
 				if( !pItemElem->IsFlag( FLItemElem::expired ) )
-				{		
+				{
 					PT_ITEM_SPEC pItemProp = pItemElem->GetProp();
 					if( pItemProp && pItemProp->dwBasePartsIgnore != -1 )
 					{
@@ -2244,13 +2244,13 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 						m_pModel->SetEffect(pItemProp->dwBasePartsIgnore, XE_HIDE );
 					}
 				}
-			}				
+			}
 		}
 
-		
+
 // sun: 8th hair shop related changes and added plastic surgery feature.
 		m_pApplyModel->Render( p2DRender->m_pd3dDevice, &matWorld );
-		
+
 		m_pApplyModel->GetObject3D(PARTS_HAIR)->m_fAmbient[0] = 1.0f;
 		m_pApplyModel->GetObject3D(PARTS_HAIR)->m_fAmbient[1] = 1.0f;
 		m_pApplyModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = 1.0f;
@@ -2268,7 +2268,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 	viewport.MinZ   = 0.0f;
 	viewport.MaxZ   = 1.0f;
 	pd3dDevice->SetViewport(&viewport);
-	
+
 	for( int i=0; i<3; i++ )
 	{
 		CPoint pt = CPoint( m_ColorScrollBar[i].x - ( m_Texture.m_size.cx / 2 ), m_ColorScrollBar[i].y );
@@ -2281,7 +2281,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 		if( m_ColorScrollBar[j].x != m_OriginalColorScrollBar[j].x )
 			m_Texture.Render( p2DRender, CPoint( m_OriginalColorScrollBar[j].x - ( m_Texture.m_size.cx / 2 ), m_OriginalColorScrollBar[j].y ), 160 );
 	}
-	
+
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 
@@ -2330,7 +2330,7 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 	{
 		string.Format( _T( "%d" ), m_nHairCost );
 	}
-	
+
 	pCost->SetTitle( string );
 
 	pCost = (CWndStatic*) GetDlgItem( WIDC_STATIC2 );
@@ -2344,27 +2344,27 @@ void CWndBeautyShop::OnDraw( C2DRender* p2DRender )
 // sun: 8th hair shop related changes and added plastic surgery feature.
 		string.Format( _T( "%d" ), m_nHairColorCost );
 	}
-	
+
 	pCost->SetTitle( string );
-	
-} 
+
+}
 
 // sun: 8th hair shop related changes and added plastic surgery feature.
 void CWndBeautyShop::DrawHairKind(C2DRender* p2DRender, D3DXMATRIX matView)
 {
 	// Viewport setting
 	D3DVIEWPORT9 viewport;
-	
+
 	// World
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matTrans;
-	
+
 	//Hair Kind
 	DWORD HairNum = m_dwHairMesh;
 
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
-	
+
 	int custom[4] = {WIDC_CUSTOM1, WIDC_CUSTOM2, WIDC_CUSTOM3, WIDC_CUSTOM4};
 
 	if(m_pHairModel == NULL)
@@ -2375,7 +2375,7 @@ void CWndBeautyShop::DrawHairKind(C2DRender* p2DRender, D3DXMATRIX matView)
 	viewport.Height = lpHair->rect.Height() - 2;
 	viewport.MinZ   = 0.0f;
 	viewport.MaxZ   = 1.0f;
-	
+
 	D3DXMATRIX matProj;
 	D3DXMatrixIdentity( &matProj );
 	FLOAT fAspect = ((FLOAT)viewport.Width) / (FLOAT)viewport.Height;
@@ -2393,48 +2393,48 @@ void CWndBeautyShop::DrawHairKind(C2DRender* p2DRender, D3DXMATRIX matView)
 
 		//Model Draw
 		CMover::UpdateParts( g_pPlayer->GetSex(), g_pPlayer->m_dwSkinSet, g_pPlayer->m_dwFace, HairNum-1, g_pPlayer->m_dwHeadMesh, g_pPlayer->m_aEquipInfo, m_pHairModel, NULL );
-		
+
 		viewport.X      = p2DRender->m_ptOrigin.x + lpHair->rect.left;
 		viewport.Y      = p2DRender->m_ptOrigin.y + lpHair->rect.top;
 
 		pd3dDevice->SetViewport(&viewport);
 		pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER, 0xffa08080, 1.0f, 0 ) ;
-		
+
 		pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
-		
+
 		D3DXMatrixIdentity(&matScale);
 		D3DXMatrixIdentity(&matTrans);
 		D3DXMatrixIdentity(&matWorld);
 
 		D3DXMatrixScaling(&matScale, 6.0f, 6.0f, 6.0f);
-		
+
 		if( g_pPlayer->GetSex() == SEX_MALE )
 			D3DXMatrixTranslation(&matTrans,0.05f,-8.0f,-1.0f);
 		else
 			D3DXMatrixTranslation(&matTrans,0.0f,-7.5f,-1.0f);
-		
+
 		D3DXMatrixMultiply(&matWorld,&matWorld,&matScale);
 		D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 		pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
-		
+
 		::SetLight( FALSE );
 		::SetFog( FALSE );
 		SetDiffuse( 1.0f, 1.0f, 1.0f );
 		SetAmbient( 1.0f, 1.0f, 1.0f );
-		
+
 		m_pHairModel->GetObject3D(PARTS_HAIR)->m_fAmbient[0] = g_pPlayer->m_fHairColorR;
 		m_pHairModel->GetObject3D(PARTS_HAIR)->m_fAmbient[1] = g_pPlayer->m_fHairColorG;
 		m_pHairModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = g_pPlayer->m_fHairColorB;
-		
+
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
 	#ifdef __YENV
 		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-	#else //__YENV						
+	#else //__YENV
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 	#endif //__YENV
 		::SetTransformView( matView );
 		::SetTransformProj( matProj );
-		
+
 		m_pHairModel->Render( p2DRender->m_pd3dDevice, &matWorld );
 
 		//Select Draw
@@ -2452,33 +2452,33 @@ void CWndBeautyShop::UpdateModels()
 {
 	if(m_pModel != NULL)
 	{
-		CMover::UpdateParts( g_pPlayer->GetSex(), 
-			g_pPlayer->m_dwSkinSet, 
-			g_pPlayer->m_dwFace, 
-			g_pPlayer->m_dwHairMesh, 
+		CMover::UpdateParts( g_pPlayer->GetSex(),
+			g_pPlayer->m_dwSkinSet,
+			g_pPlayer->m_dwFace,
+			g_pPlayer->m_dwHairMesh,
 			g_pPlayer->m_dwHeadMesh,
-			g_pPlayer->m_aEquipInfo, 
-			m_pModel, 
+			g_pPlayer->m_aEquipInfo,
+			m_pModel,
 			&g_pPlayer->m_Inventory );
 	}
-	if(m_pApplyModel != NULL)	
+	if(m_pApplyModel != NULL)
 	{
-		CMover::UpdateParts( g_pPlayer->GetSex(), 
-			g_pPlayer->m_dwSkinSet, 
-			g_pPlayer->m_dwFace, 
-			m_dwSelectHairMesh-1, 
+		CMover::UpdateParts( g_pPlayer->GetSex(),
+			g_pPlayer->m_dwSkinSet,
+			g_pPlayer->m_dwFace,
+			m_dwSelectHairMesh-1,
 			g_pPlayer->m_dwHeadMesh,
-			g_pPlayer->m_aEquipInfo, 
-			m_pApplyModel, 
+			g_pPlayer->m_aEquipInfo,
+			m_pApplyModel,
 			&g_pPlayer->m_Inventory );
 	}
 }
 
 
-void CWndBeautyShop::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
+void CWndBeautyShop::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
 	CWndInventory* pWndInventory = (CWndInventory*)GetWndBase( APP_INVENTORY );
 	CRect rectInventory = pWndInventory->GetWindowRect( TRUE );
 	CPoint ptInventory = rectInventory.TopLeft();
@@ -2492,7 +2492,7 @@ void CWndBeautyShop::OnInitialUpdate()
 		ptMove = ptInventory + CPoint( rectInventory.Width(), 0 );
 
 	Move( ptMove );
-	
+
 // sun: 8th hair shop related changes and added plastic surgery feature.
 	LPWNDCTRL lpWndCtrl;
 	lpWndCtrl = GetWndCtrl( WIDC_CUSTOM_R );
@@ -2510,7 +2510,7 @@ void CWndBeautyShop::OnInitialUpdate()
 	m_ColorRect[1].right  = rect.right;
 	m_ColorRect[1].bottom = rect.bottom + 25;
 	m_ColorRect[1] = rect;
-	
+
 	lpWndCtrl = GetWndCtrl( WIDC_CUSTOM_B );
 	rect = lpWndCtrl->rect;
 	m_ColorRect[2].left   = rect.left;
@@ -2518,9 +2518,9 @@ void CWndBeautyShop::OnInitialUpdate()
 	m_ColorRect[2].right  = rect.right;
 	m_ColorRect[2].bottom = rect.bottom + 25;
 	m_ColorRect[2] = rect;
-	
+
 	ReSetBar( m_fColor[0], m_fColor[1], m_fColor[2] );
-	
+
 	m_OriginalColorScrollBar[0] = m_ColorScrollBar[0];
 	m_OriginalColorScrollBar[1] = m_ColorScrollBar[1];
 	m_OriginalColorScrollBar[2] = m_ColorScrollBar[2];
@@ -2539,10 +2539,10 @@ void CWndBeautyShop::OnInitialUpdate()
 	kindcost->AddWndStyle(WSS_MONEY);
 	colorcost->AddWndStyle(WSS_MONEY);
 	totalcost->AddWndStyle(WSS_MONEY);
-} 
+}
 
-BOOL CWndBeautyShop::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndBeautyShop::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	if( g_pPlayer == NULL )
 		return FALSE;
 
@@ -2550,18 +2550,18 @@ BOOL CWndBeautyShop::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 	m_dwHairMesh = g_pPlayer->m_dwHairMesh+1;
 
 	SAFE_DELETE( m_pModel );
-	
+
 	int nMover = (g_pPlayer->GetSex() == SEX_MALE ? OBJECT_INDEX( 11, MI_MALE ) : OBJECT_INDEX( 12, MI_FEMALE ));
 	m_pModel = (CModelObject*)prj.m_modelMng.LoadModel( g_Neuz.m_pd3dDevice, OT_MOVER, nMover, TRUE );
 	prj.m_modelMng.LoadMotion( m_pModel,  OT_MOVER, nMover, MTI_STAND2 );
 
-	CMover::UpdateParts( g_pPlayer->GetSex(), 
-		g_pPlayer->m_dwSkinSet, 
-		g_pPlayer->m_dwFace, 
-		g_pPlayer->m_dwHairMesh, 
+	CMover::UpdateParts( g_pPlayer->GetSex(),
+		g_pPlayer->m_dwSkinSet,
+		g_pPlayer->m_dwFace,
+		g_pPlayer->m_dwHairMesh,
 		g_pPlayer->m_dwHeadMesh,
-		g_pPlayer->m_aEquipInfo, 
-		m_pModel, 
+		g_pPlayer->m_aEquipInfo,
+		m_pModel,
 		&g_pPlayer->m_Inventory );
 
 	m_pModel->InitDeviceObjects( g_Neuz.GetDevice() );
@@ -2569,13 +2569,13 @@ BOOL CWndBeautyShop::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 	SAFE_DELETE( m_pApplyModel );
 	m_pApplyModel = (CModelObject*)prj.m_modelMng.LoadModel( g_Neuz.m_pd3dDevice, OT_MOVER, nMover, TRUE );
 	prj.m_modelMng.LoadMotion( m_pApplyModel,  OT_MOVER, nMover, MTI_STAND2 );
-	CMover::UpdateParts( g_pPlayer->GetSex(), 
-		g_pPlayer->m_dwSkinSet, 
-		g_pPlayer->m_dwFace, 
-		g_pPlayer->m_dwHairMesh, 
+	CMover::UpdateParts( g_pPlayer->GetSex(),
+		g_pPlayer->m_dwSkinSet,
+		g_pPlayer->m_dwFace,
+		g_pPlayer->m_dwHairMesh,
 		g_pPlayer->m_dwHeadMesh,
-		g_pPlayer->m_aEquipInfo, 
-		m_pApplyModel, 
+		g_pPlayer->m_aEquipInfo,
+		m_pApplyModel,
 		&g_pPlayer->m_Inventory );
 	m_pApplyModel->InitDeviceObjects( g_Neuz.GetDevice() );
 
@@ -2594,7 +2594,7 @@ BOOL CWndBeautyShop::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 	///
 	m_nHairCost = 0;
-	m_nHairColorCost = 0;	
+	m_nHairColorCost = 0;
 
 	// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
 	///
@@ -2628,7 +2628,7 @@ void CWndBeautyShop::SetRGBToBar(int editnum)
 	float RGBNum;
 	int ColorNum;
 	CWndEdit* pWndEdit;
-	
+
 	if(editnum == WIDC_EDIT1)
 	{
 		ColorNum = 0;
@@ -2657,13 +2657,13 @@ void CWndBeautyShop::SetRGBToBar(int editnum)
 	{
 		RGBNum = 255;
 		pWndEdit->SetString("255");
-	}	
+	}
 #else //__Y_HAIR_BUG_FIX
 	else if(RGBNum > 254)
 	{
 		RGBNum = 254;
 		pWndEdit->SetString("254");
-	}	
+	}
 #endif //__Y_HAIR_BUG_FIX
 
 #ifdef __Y_HAIR_BUG_FIX
@@ -2712,12 +2712,12 @@ void CWndBeautyShop::OnMouseWndSurface( CPoint point )
 	{
 		CRect DrawRect = m_ColorRect[m_ChoiceBar];
 		point.x = (point.x > DrawRect.right) ? DrawRect.right : point.x;
-		
+
 		LONG Width = DrawRect.right - DrawRect.left;
 		LONG Pos   = point.x - DrawRect.left;
-		
+
 		FLOAT p = ((FLOAT)((FLOAT)Pos / (FLOAT)Width));
-			
+
 #ifdef __Y_HAIR_BUG_FIX
 		D3DXVECTOR2 vec1= D3DXVECTOR2( 0.0f, 1.0f );
 		D3DXVECTOR2 vec2= D3DXVECTOR2( 1.0f, 1.0f );
@@ -2726,35 +2726,35 @@ void CWndBeautyShop::OnMouseWndSurface( CPoint point )
 		D3DXVECTOR2 vec2= D3DXVECTOR2( 0.998f, 0.998f );
 #endif //__Y_HAIR_BUG_FIX
 		D3DXVECTOR2 vec3;
-			
+
 		D3DXVec2Lerp( &vec3, &vec1, &vec2, p );
-		
+
 		m_fColor[m_ChoiceBar] = vec3.x;
-			
+
 		m_ColorScrollBar[m_ChoiceBar].x = point.x;
-			
+
 		SetRGBToEdit(m_fColor[m_ChoiceBar], m_ChoiceBar);
 	}
 }
-	
-BOOL CWndBeautyShop::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+
+BOOL CWndBeautyShop::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
 void CWndBeautyShop::OnSize( UINT nType, int cx, int cy )
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndBeautyShop::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+void CWndBeautyShop::OnLButtonUp( UINT nFlags, CPoint point )
+{
 	m_ChoiceBar = -1;		// sun: 8th hair shop related changes and added plastic surgery feature.
 	m_bLButtonClick = FALSE;
-} 
+}
 
-void CWndBeautyShop::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+void CWndBeautyShop::OnLButtonDown( UINT nFlags, CPoint point )
+{
 // sun: 8th hair shop related changes and added plastic surgery feature.
 	int i;
 	int custom[4] = {WIDC_CUSTOM1, WIDC_CUSTOM2, WIDC_CUSTOM3, WIDC_CUSTOM4};
@@ -2774,16 +2774,16 @@ void CWndBeautyShop::OnLButtonDown( UINT nFlags, CPoint point )
 		{
 			//Hair selection..
 			m_dwSelectHairMesh = m_nHairNum[i];
-	
-			CMover::UpdateParts( g_pPlayer->GetSex(), 
-									g_pPlayer->m_dwSkinSet, 
-									g_pPlayer->m_dwFace, 
-									m_dwSelectHairMesh-1, 
+
+			CMover::UpdateParts( g_pPlayer->GetSex(),
+									g_pPlayer->m_dwSkinSet,
+									g_pPlayer->m_dwFace,
+									m_dwSelectHairMesh-1,
 									g_pPlayer->m_dwHeadMesh,
-									g_pPlayer->m_aEquipInfo, 
-									m_pApplyModel, 
+									g_pPlayer->m_aEquipInfo,
+									m_pApplyModel,
 									&g_pPlayer->m_Inventory );
-				
+
 			//Fee calculation..
 			if( g_pPlayer->m_dwHairMesh != m_dwSelectHairMesh-1 && !m_bUseCoupon)
 			{
@@ -2795,10 +2795,10 @@ void CWndBeautyShop::OnLButtonDown( UINT nFlags, CPoint point )
 	}
 
 	m_bLButtonClick = TRUE;
-} 
+}
 
-BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( g_pPlayer == NULL )
 		return FALSE;
 
@@ -2806,31 +2806,31 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		switch(nID)
 		{
-			case WIDC_BUTTON1: 
+			case WIDC_BUTTON1:
 				{
 					//This is ResetButton
 
 					m_dwHairMesh = g_pPlayer->m_dwHairMesh+1;
 
 					// sun: 8th hair shop related changes and added plastic surgery feature.
-					CMover::UpdateParts( g_pPlayer->GetSex(), 
-											g_pPlayer->m_dwSkinSet, 
-											g_pPlayer->m_dwFace, 
-											m_dwHairMesh-1, 
+					CMover::UpdateParts( g_pPlayer->GetSex(),
+											g_pPlayer->m_dwSkinSet,
+											g_pPlayer->m_dwFace,
+											m_dwHairMesh-1,
 											g_pPlayer->m_dwHeadMesh,
-											g_pPlayer->m_aEquipInfo, 
-											m_pApplyModel, 
+											g_pPlayer->m_aEquipInfo,
+											m_pApplyModel,
 											&g_pPlayer->m_Inventory );
-		
+
 
 					// sun: 8th hair shop related changes and added plastic surgery feature.( < 8 )
-					
+
 					m_fColor[0] = g_pPlayer->m_fHairColorR;
 					m_fColor[1] = g_pPlayer->m_fHairColorG;
 					m_fColor[2] = g_pPlayer->m_fHairColorB;
 
 					m_nHairCost = 0;
-					
+
 					ReSetBar( m_fColor[0], m_fColor[1], m_fColor[2] );
 // sun: 8th hair shop related changes and added plastic surgery feature.
 					m_nHairColorCost = 0;
@@ -2845,16 +2845,16 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					m_dwHairMesh--;
 					( m_dwHairMesh < 1 ) ? m_dwHairMesh = MAX_HAIR: m_dwHairMesh;
 // sun: 8th hair shop related changes and added plastic surgery feature.
-	
-					CMover::UpdateParts( g_pPlayer->GetSex(), 
-										g_pPlayer->m_dwSkinSet, 
-										g_pPlayer->m_dwFace, 
-										m_dwHairMesh-1, 
+
+					CMover::UpdateParts( g_pPlayer->GetSex(),
+										g_pPlayer->m_dwSkinSet,
+										g_pPlayer->m_dwFace,
+										m_dwHairMesh-1,
 										g_pPlayer->m_dwHeadMesh,
-										g_pPlayer->m_aEquipInfo, 
-										m_pModel, 
+										g_pPlayer->m_aEquipInfo,
+										m_pModel,
 										&g_pPlayer->m_Inventory );
-			
+
 					if( g_pPlayer->m_dwHairMesh != m_dwHairMesh-1 )
 					{
 						//gmpbigsun( 20100913, #0010464 ) : Commented out the problem where a strange amount was shown when clicking the page button
@@ -2875,15 +2875,15 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					( m_dwHairMesh > MAX_HAIR ) ? m_dwHairMesh = 1: m_dwHairMesh;
 // sun: 8th hair shop related changes and added plastic surgery feature.
 
-					CMover::UpdateParts( g_pPlayer->GetSex(), 
-											g_pPlayer->m_dwSkinSet, 
-											g_pPlayer->m_dwFace, 
-											m_dwHairMesh-1, 
+					CMover::UpdateParts( g_pPlayer->GetSex(),
+											g_pPlayer->m_dwSkinSet,
+											g_pPlayer->m_dwFace,
+											m_dwHairMesh-1,
 											g_pPlayer->m_dwHeadMesh,
-											g_pPlayer->m_aEquipInfo, 
-											m_pModel, 
+											g_pPlayer->m_aEquipInfo,
+											m_pModel,
 											&g_pPlayer->m_Inventory );
-					
+
 					if( g_pPlayer->m_dwHairMesh != m_dwHairMesh-1 )
 					{
 						//gmpbigsun( 20100913, #0010464 ) : Commented out the problem where a strange amount was shown when clicking the page button
@@ -2904,11 +2904,11 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					BYTE nColorR = (BYTE)( (m_fColor[0] * 255) );
 					BYTE nColorG = (BYTE)( (m_fColor[1] * 255) );
 					BYTE nColorB = (BYTE)( (m_fColor[2] * 255) );
-					
+
 					BYTE nOrignalR = (BYTE)( g_pPlayer->m_fHairColorR * 255 );
 					BYTE nOrignalG = (BYTE)( g_pPlayer->m_fHairColorG * 255 );
 					BYTE nOrignalB = (BYTE)( g_pPlayer->m_fHairColorB * 255 );
-					
+
 					if((g_pPlayer->m_dwHairMesh == m_dwSelectHairMesh-1 ) && (nColorR == nOrignalR && nColorG == nOrignalG && nColorB == nOrignalB))
 					{
 						noChange = TRUE;
@@ -2917,19 +2917,19 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					if( g_pPlayer )
 					{
 // sun: 8th hair shop related changes and added plastic surgery feature.
-						int nCost = m_nHairCost + m_nHairColorCost;							
+						int nCost = m_nHairCost + m_nHairColorCost;
 						if( nCost < 0 )
 							nCost = 0;
 // sun: 8th hair shop related changes and added plastic surgery feature.
 						if(m_bUseCoupon && !noChange)
 						{
 							if(m_pWndUseCouponConfirm == NULL)
-							{									
+							{
 								m_pWndUseCouponConfirm = new CWndUseCouponConfirm;
 								m_pWndUseCouponConfirm->SetInfo(APP_BEAUTY_SHOP_EX, 1);
-								m_pWndUseCouponConfirm->Initialize(this);							
+								m_pWndUseCouponConfirm->Initialize(this);
 							}
-						}			
+						}
 						if(nCost >= 0)
 						{
 							if(m_pWndBeautyShopConfirm == NULL)
@@ -2956,8 +2956,8 @@ BOOL CWndBeautyShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	if(nID == WIDC_EDIT1 || nID == WIDC_EDIT2 || nID == WIDC_EDIT3)
 		SetRGBToBar(nID);
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndBeautyShop::OnDestroyChildWnd( CWndBase* pWndChild )
 {
@@ -2979,16 +2979,16 @@ void CWndBeautyShop::OnDestroy( void )
 	SAFE_DELETE(m_pWndBeautyShopConfirm);
 }
 
-CWndUseCouponConfirm::CWndUseCouponConfirm() 
+CWndUseCouponConfirm::CWndUseCouponConfirm()
 {
 	m_bUseCoupon = FALSE;
 	m_checkClose = TRUE;
 	m_TargetWndId = -1;
 }
- 
-CWndUseCouponConfirm::~CWndUseCouponConfirm() 
-{ 
-} 
+
+CWndUseCouponConfirm::~CWndUseCouponConfirm()
+{
+}
 
 void CWndUseCouponConfirm::OnDestroy()
 {
@@ -3001,36 +3001,36 @@ void CWndUseCouponConfirm::OnDestroy()
 		{
 			if(m_TargetWndId == APP_BEAUTY_SHOP_EX)
 			{
-				g_WndMng.CreateApplet( APP_INVENTORY );			
+				g_WndMng.CreateApplet( APP_INVENTORY );
 				SAFE_DELETE( g_WndMng.m_pWndBeautyShop );
-				g_WndMng.m_pWndBeautyShop = new CWndBeautyShop;					
+				g_WndMng.m_pWndBeautyShop = new CWndBeautyShop;
 				g_WndMng.m_pWndBeautyShop->Initialize( NULL, APP_BEAUTY_SHOP_EX );
 				g_WndMng.m_pWndBeautyShop->UseHairCoupon(m_bUseCoupon);
 			}
 			else if(m_TargetWndId == APP_BEAUTY_SHOP_SKIN)
 			{
-				g_WndMng.CreateApplet( APP_INVENTORY );			
+				g_WndMng.CreateApplet( APP_INVENTORY );
 				SAFE_DELETE( g_WndMng.m_pWndFaceShop );
-				g_WndMng.m_pWndFaceShop = new CWndFaceShop;										
+				g_WndMng.m_pWndFaceShop = new CWndFaceShop;
 				g_WndMng.m_pWndFaceShop->Initialize( NULL, APP_BEAUTY_SHOP_EX );
 				g_WndMng.m_pWndFaceShop->UseFaceCoupon(m_bUseCoupon);
-			}	
+			}
 		}
 	}
 	if(this->GetParentWnd() == g_WndMng.GetWndBase( APP_WORLD ))
-		g_WndMng.m_pWndUseCouponConfirm = NULL;	
+		g_WndMng.m_pWndUseCouponConfirm = NULL;
 	else if(this->GetParentWnd() == g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX ))
 		g_WndMng.m_pWndBeautyShop->m_pWndUseCouponConfirm = NULL;
 	else if(this->GetParentWnd() == g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN ))
 		g_WndMng.m_pWndFaceShop->m_pWndUseCouponConfirm = NULL;
 }
 
-void CWndUseCouponConfirm::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndUseCouponConfirm::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndUseCouponConfirm::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndUseCouponConfirm::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here
 /*	CWndStatic* pStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	pStatic->SetVisible(FALSE);
@@ -3044,7 +3044,7 @@ void CWndUseCouponConfirm::OnInitialUpdate()
 	pStatic->SetVisible(FALSE);
 	pStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC6 );
 	pStatic->SetVisible(FALSE);
-*/	
+*/
 	CWndText* pText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	SetTitle(prj.GetText(TID_GAME_USE_CHANGE_COUPON));
 
@@ -3059,31 +3059,31 @@ void CWndUseCouponConfirm::OnInitialUpdate()
 			pText->AddString(prj.GetText( TID_GAME_WARNNING_USE_COUPON ), 0xffff0000);
 		}
 	}
-	
+
 	MoveParentCenter();
-} 
+}
 // The window opens the first time this function is called.
-BOOL CWndUseCouponConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndUseCouponConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BEAUTY_SHOP_EX_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
-} 
-BOOL CWndUseCouponConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+}
+BOOL CWndUseCouponConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndUseCouponConfirm::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndUseCouponConfirm::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndUseCouponConfirm::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndUseCouponConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndUseCouponConfirm::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndUseCouponConfirm::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndUseCouponConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_YES )
 	{
 		if(m_MainFlag == 0)
@@ -3102,7 +3102,7 @@ BOOL CWndUseCouponConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 				g_DPlay.SendChangeFace( g_pPlayer->m_idPlayer, pWndFaceShop->m_nSelectedFace-1, pWndFaceShop->m_nCost );
 				pWndFaceShop->Destroy();
 			}
-		}	
+		}
 		m_checkClose = FALSE;
 	}
 	else if( nID == WIDC_NO )
@@ -3112,8 +3112,8 @@ BOOL CWndUseCouponConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 
 	Destroy();
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndUseCouponConfirm::SetInfo(DWORD targetWndId, int flag)
 {
@@ -3124,14 +3124,14 @@ void CWndUseCouponConfirm::SetInfo(DWORD targetWndId, int flag)
 /*************************
 CWndBeautyShopConfirm Class
 *************************/
-CWndBeautyShopConfirm::CWndBeautyShopConfirm() 
-{ 
+CWndBeautyShopConfirm::CWndBeautyShopConfirm()
+{
 	m_ParentId = 0;
 }
- 
-CWndBeautyShopConfirm::~CWndBeautyShopConfirm() 
-{ 
-} 
+
+CWndBeautyShopConfirm::~CWndBeautyShopConfirm()
+{
+}
 
 void CWndBeautyShopConfirm::OnDestroy()
 {
@@ -3148,12 +3148,12 @@ void CWndBeautyShopConfirm::OnDestroy()
 	}
 }
 
-void CWndBeautyShopConfirm::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndBeautyShopConfirm::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndBeautyShopConfirm::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndBeautyShopConfirm::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here
 /*	char szNumberbuf[16] = {0, };
 	int TotalCost;
@@ -3206,29 +3206,29 @@ void CWndBeautyShopConfirm::OnInitialUpdate()
 	pText->SetString(strText);
 
 	MoveParentCenter();
-} 
+}
 // The window opens the first time this function is called.
-BOOL CWndBeautyShopConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndBeautyShopConfirm::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BEAUTY_SHOP_EX_CONFIRM, 0, CPoint( 0, 0 ), pWndParent );
-} 
-BOOL CWndBeautyShopConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+}
+BOOL CWndBeautyShopConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndBeautyShopConfirm::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndBeautyShopConfirm::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndBeautyShopConfirm::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndBeautyShopConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndBeautyShopConfirm::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndBeautyShopConfirm::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndBeautyShopConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_YES )
 	{
 		if(m_ParentId == APP_BEAUTY_SHOP_EX)
@@ -3253,14 +3253,14 @@ BOOL CWndBeautyShopConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLRe
 	}
 	else if( nID == WIDC_NO || nID == WTBID_CLOSE )
 		Destroy();
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 /*************************
 	CWndFaceShop Class
 *************************/
 CWndFaceShop::CWndFaceShop()
-{ 
+{
 	m_pMainModel = NULL;
 	m_pApplyModel = NULL;
 	m_pFriendshipFace = NULL;
@@ -3273,17 +3273,17 @@ CWndFaceShop::CWndFaceShop()
 	m_ChoiceBar = -1;
 	m_bUseCoupon = FALSE;
 	m_pWndUseCouponConfirm = NULL;
-} 
+}
 
-CWndFaceShop::~CWndFaceShop() 
-{ 
+CWndFaceShop::~CWndFaceShop()
+{
 	SAFE_DELETE(m_pMainModel);
 	SAFE_DELETE(m_pApplyModel);
 	SAFE_DELETE(m_pFriendshipFace);
 	SAFE_DELETE(m_pNewFace);
 	SAFE_DELETE(m_pWndBeautyShopConfirm);
 	SAFE_DELETE(m_pWndUseCouponConfirm);
-} 
+}
 
 void CWndFaceShop::OnDestroy()
 {
@@ -3307,12 +3307,12 @@ void CWndFaceShop::UseFaceCoupon(BOOL isUse)
 		CString addText;
 		addText.Format("  %s", prj.GetText( TID_GAME_NOWUSING_COUPON ));
 		title = title + addText;
-		SetTitle(title);	
-	}		
+		SetTitle(title);
+	}
 }
 
-void CWndFaceShop::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndFaceShop::OnDraw( C2DRender* p2DRender )
+{
 	if( g_pPlayer == NULL || m_pMainModel == NULL || m_pApplyModel == NULL )
 		return;
 
@@ -3333,7 +3333,7 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 
 	pd3dDevice->SetRenderState( D3DRS_AMBIENT,  D3DCOLOR_ARGB( 255, 255,255,255) );
-	
+
 	CRect rect = GetClientRect();
 
 	// Viewport setting
@@ -3349,16 +3349,16 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 	D3DXMATRIX  matView;
 	D3DXVECTOR3 vecLookAt( 0.0f, 0.0f, 3.0f );
 	D3DXVECTOR3 vecPos(  0.0f, 0.7f, -3.5f );
-	
+
 	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
-	
+
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
-	
+
 #ifdef __YENV
 	D3DXVECTOR3 vDir( 0.0f, 0.0f, 1.0f );
 	SetLightVec( vDir );
 #endif //__YENV
-	
+
 	// Render the original model on the left
 	{
 		LPWNDCTRL lpFace = GetWndCtrl( WIDC_CUSTOM5 );
@@ -3382,13 +3382,13 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 		FLOAT w = h * fAspect;
 		D3DXMatrixOrthoLH( &matProj, w, h, CWorld::m_fNearPlane - 0.01f, CWorld::m_fFarPlane );
 		pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
-		
-	    D3DXMatrixIdentity(&matScale);
+
+		D3DXMatrixIdentity(&matScale);
 		D3DXMatrixIdentity(&matTrans);
 		D3DXMatrixIdentity(&matWorld);
-		
+
 		D3DXMatrixScaling(&matScale, 4.5f, 4.5f, 4.5f);
-		
+
 		if( g_pPlayer->GetSex() == SEX_MALE )
 			D3DXMatrixTranslation(&matTrans,0.0f,-5.6f,0.0f);
 		else
@@ -3401,7 +3401,7 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 		// Rendering
 		pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 		pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
-		
+
 		::SetLight( FALSE );
 		::SetFog( FALSE );
 		SetDiffuse( 1.0f, 1.0f, 1.0f );
@@ -3410,15 +3410,15 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
 #ifdef __YENV
 		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-#else //__YENV						
+#else //__YENV
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
 		::SetTransformView( matView );
 		::SetTransformProj( matProj );
-	
+
 		if( g_pPlayer )
 			g_pPlayer->OverCoatItemRenderCheck(m_pMainModel);
-		
+
 		m_pMainModel->Render( p2DRender->m_pd3dDevice, &matWorld );
 	}
 	// Render the face-changed model on the right
@@ -3443,7 +3443,7 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 		FLOAT w = h * fAspect;
 		D3DXMatrixOrthoLH( &matProj, w, h, CWorld::m_fNearPlane - 0.01f, CWorld::m_fFarPlane );
 		pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
-	
+
 		D3DXMatrixIdentity(&matScale);
 		D3DXMatrixIdentity(&matTrans);
 		D3DXMatrixIdentity(&matRot);
@@ -3451,24 +3451,24 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 
 		D3DXMatrixRotationY(&matRot,g_tmCurrent/1000.0f);
 		D3DXMatrixScaling(&matScale, 4.5f, 4.5f, 4.5f);
-		
+
 		if( g_pPlayer->GetSex() == SEX_MALE )
 			D3DXMatrixTranslation(&matTrans,0.0f,-5.6f,0.0f);
 		else
 			D3DXMatrixTranslation(&matTrans,0.0f,-5.2f,0.0f);
-		
+
 		D3DXMatrixMultiply(&matWorld,&matWorld,&matScale);
 		D3DXMatrixMultiply(&matWorld, &matWorld, &matRot );
 		D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 		pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
-		
+
 		::SetLight( FALSE );
 		::SetFog( FALSE );
 
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
 #ifdef __YENV
 		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-#else //__YENV						
+#else //__YENV
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
 		::SetTransformView( matView );
@@ -3489,21 +3489,21 @@ void CWndFaceShop::OnDraw( C2DRender* p2DRender )
 
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
-	
+
 	DrawFaces(0, p2DRender, matView);
 	DrawFaces(1, p2DRender, matView);
-} 
+}
 
 void CWndFaceShop::DrawFaces(int ChoiceFlag, C2DRender* p2DRender, D3DXMATRIX matView)
 {
 	// Viewport setting
 	D3DVIEWPORT9 viewport;
-	
+
 	// World
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matTrans;
-	
+
 	//Face Kind
 	DWORD FaceNum;
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
@@ -3531,7 +3531,7 @@ void CWndFaceShop::DrawFaces(int ChoiceFlag, C2DRender* p2DRender, D3DXMATRIX ma
 	viewport.Height = lpFace->rect.Height() - 2;
 	viewport.MinZ   = 0.0f;
 	viewport.MaxZ   = 1.0f;
-	
+
 	D3DXMATRIX matProj;
 	D3DXMatrixIdentity( &matProj );
 	FLOAT fAspect = ((FLOAT)viewport.Width) / (FLOAT)viewport.Height;
@@ -3557,44 +3557,44 @@ void CWndFaceShop::DrawFaces(int ChoiceFlag, C2DRender* p2DRender, D3DXMATRIX ma
 
 		//Model Draw
 		CMover::UpdateParts( g_pPlayer->GetSex(), g_pPlayer->m_dwSkinSet, g_pPlayer->m_dwFace, g_pPlayer->m_dwHairMesh, FaceNum-1,g_pPlayer->m_aEquipInfo, m_pFaceModel, NULL );
-		
+
 		viewport.X      = p2DRender->m_ptOrigin.x + lpFace->rect.left;
 		viewport.Y      = p2DRender->m_ptOrigin.y + lpFace->rect.top;
 
 		pd3dDevice->SetViewport(&viewport);
 		pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER, 0xffa08080, 1.0f, 0 ) ;
-		
+
 		pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
-		
+
 		D3DXMatrixIdentity(&matScale);
 		D3DXMatrixIdentity(&matTrans);
 		D3DXMatrixIdentity(&matWorld);
-		
+
 		D3DXMatrixScaling(&matScale, 7.5f, 7.5f, 7.5f);
-		
+
 		if( g_pPlayer->GetSex() == SEX_MALE )
 			D3DXMatrixTranslation(&matTrans,0.05f,-10.0f,-1.0f);
 		else
 			D3DXMatrixTranslation(&matTrans,0.0f,-9.5f,-1.0f);
-		
+
 		D3DXMatrixMultiply(&matWorld,&matWorld,&matScale);
 		D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 		pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
-		
+
 		::SetLight( FALSE );
 		::SetFog( FALSE );
 		SetDiffuse( 1.0f, 1.0f, 1.0f );
 		SetAmbient( 1.0f, 1.0f, 1.0f );
-		
+
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
 	#ifdef __YENV
 		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-	#else //__YENV						
+	#else //__YENV
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 	#endif //__YENV
 		::SetTransformView( matView );
 		::SetTransformProj( matProj );
-		
+
 		m_pFaceModel->Render( p2DRender->m_pd3dDevice, &matWorld );
 
 		//Select Draw
@@ -3624,19 +3624,19 @@ void CWndFaceShop::UpdateModels()
 {
 	if(m_pMainModel != NULL)
 		CMover::UpdateParts( g_pPlayer->GetSex(), g_pPlayer->m_dwSkinSet, g_pPlayer->m_dwFace, g_pPlayer->m_dwHairMesh, g_pPlayer->m_dwHeadMesh,g_pPlayer->m_aEquipInfo, m_pMainModel, &g_pPlayer->m_Inventory );
-	if(m_pApplyModel != NULL)	
-		CMover::UpdateParts( g_pPlayer->GetSex(), g_pPlayer->m_dwSkinSet, g_pPlayer->m_dwFace, g_pPlayer->m_dwHairMesh, m_nSelectedFace-1, g_pPlayer->m_aEquipInfo, m_pApplyModel, &g_pPlayer->m_Inventory );	
+	if(m_pApplyModel != NULL)
+		CMover::UpdateParts( g_pPlayer->GetSex(), g_pPlayer->m_dwSkinSet, g_pPlayer->m_dwFace, g_pPlayer->m_dwHairMesh, m_nSelectedFace-1, g_pPlayer->m_aEquipInfo, m_pApplyModel, &g_pPlayer->m_Inventory );
 }
 
-void CWndFaceShop::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
+void CWndFaceShop::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
 	CWndInventory* pWndInventory = (CWndInventory*)GetWndBase( APP_INVENTORY );
 	CRect rectInventory = pWndInventory->GetWindowRect( TRUE );
 	CPoint ptInventory = rectInventory.TopLeft();
 	CPoint ptMove;
-	
+
 	CRect rect = GetWindowRect( TRUE );
 
 	if( ptInventory.x > rect.Width() / 2 )
@@ -3645,10 +3645,10 @@ void CWndFaceShop::OnInitialUpdate()
 		ptMove = ptInventory + CPoint( rectInventory.Width(), 0 );
 
 	Move( ptMove );
-} 
+}
 // The window opens the first time this function is called.
-BOOL CWndFaceShop::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndFaceShop::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	if( g_pPlayer == NULL )
 		return FALSE;
 
@@ -3657,8 +3657,8 @@ BOOL CWndFaceShop::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 	else if(g_pPlayer->m_dwHeadMesh >= 6 && g_pPlayer->m_dwHeadMesh < 15)
 		m_dwNewFace = g_pPlayer->m_dwHeadMesh + 1;
 
-	m_nSelectedFace = g_pPlayer->m_dwHeadMesh + 1;	
-	
+	m_nSelectedFace = g_pPlayer->m_dwHeadMesh + 1;
+
 	int nMover = (g_pPlayer->GetSex() == SEX_MALE ? OBJECT_INDEX( 11, MI_MALE ) : OBJECT_INDEX( 12, MI_FEMALE ));
 
 	SAFE_DELETE( m_pMainModel );
@@ -3671,7 +3671,7 @@ BOOL CWndFaceShop::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 	m_pApplyModel = (CModelObject*)prj.m_modelMng.LoadModel( g_Neuz.m_pd3dDevice, OT_MOVER, nMover, TRUE );
 	prj.m_modelMng.LoadMotion( m_pApplyModel,  OT_MOVER, nMover, MTI_STAND2 );
 	CMover::UpdateParts( g_pPlayer->GetSex(), g_pPlayer->m_dwSkinSet, g_pPlayer->m_dwFace, g_pPlayer->m_dwHairMesh, g_pPlayer->m_dwHeadMesh,g_pPlayer->m_aEquipInfo, m_pApplyModel, &g_pPlayer->m_Inventory );
-	m_pApplyModel->InitDeviceObjects( g_Neuz.GetDevice() );	
+	m_pApplyModel->InitDeviceObjects( g_Neuz.GetDevice() );
 
 	SAFE_DELETE(m_pFriendshipFace);
 	m_pFriendshipFace = (CModelObject*)prj.m_modelMng.LoadModel( g_Neuz.m_pd3dDevice, OT_MOVER, nMover, TRUE );
@@ -3684,32 +3684,32 @@ BOOL CWndFaceShop::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 	prj.m_modelMng.LoadMotion( m_pNewFace,  OT_MOVER, nMover, MTI_STAND2 );
 	CMover::UpdateParts( g_pPlayer->GetSex(), g_pPlayer->m_dwSkinSet, g_pPlayer->m_dwFace, g_pPlayer->m_dwHairMesh, g_pPlayer->m_dwHeadMesh,g_pPlayer->m_aEquipInfo, m_pNewFace, &g_pPlayer->m_Inventory );
 	m_pNewFace->InitDeviceObjects( g_Neuz.GetDevice() );
-	
+
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BEAUTY_SHOP_SKIN, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndFaceShop::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+BOOL CWndFaceShop::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
- 
+
 void CWndFaceShop::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
 }
- 
-void CWndFaceShop::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+
+void CWndFaceShop::OnLButtonUp( UINT nFlags, CPoint point )
+{
 }
- 
-void CWndFaceShop::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+
+void CWndFaceShop::OnLButtonDown( UINT nFlags, CPoint point )
+{
 	int i;
 	int custom[8] = {WIDC_CUSTOM1, WIDC_CUSTOM2, WIDC_CUSTOM3, WIDC_CUSTOM4,
 					WIDC_CUSTOM7, WIDC_CUSTOM8, WIDC_CUSTOM9, WIDC_CUSTOM10};
 	LPWNDCTRL lpWndCtrl;
-	
+
 	for( i=0; i<8; i++ )
 	{
 		lpWndCtrl = GetWndCtrl( custom[i] );
@@ -3721,9 +3721,9 @@ void CWndFaceShop::OnLButtonDown( UINT nFlags, CPoint point )
 				m_nSelectedFace = m_nFriendshipFaceNum[i];
 			else if(i>=4 && i<8)
 				m_nSelectedFace = m_nNewFaceNum[i-4];
-			
+
 			CMover::UpdateParts( g_pPlayer->GetSex(), g_pPlayer->m_dwSkinSet, g_pPlayer->m_dwFace, g_pPlayer->m_dwHairMesh, m_nSelectedFace-1, g_pPlayer->m_aEquipInfo, m_pApplyModel, &g_pPlayer->m_Inventory );
-			
+
 			//Fee calculation..
 			if( g_pPlayer->m_dwHeadMesh != m_nSelectedFace-1 && !m_bUseCoupon)
 				m_nCost = CHANGE_FACE_COST;
@@ -3731,10 +3731,10 @@ void CWndFaceShop::OnLButtonDown( UINT nFlags, CPoint point )
 				m_nCost = 0;
 		}
 	}
-} 
+}
 
-BOOL CWndFaceShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndFaceShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( g_pPlayer == NULL )
 		return FALSE;
 
@@ -3742,7 +3742,7 @@ BOOL CWndFaceShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	{
 		switch(nID)
 		{
-			case WIDC_BTN_RESET: 
+			case WIDC_BTN_RESET:
 				{
 					if(g_pPlayer->m_dwHeadMesh >= 0 && g_pPlayer->m_dwHeadMesh < 6)
 					{
@@ -3756,7 +3756,7 @@ BOOL CWndFaceShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					}
 					m_nSelectedFace = g_pPlayer->m_dwHeadMesh + 1;
 					CMover::UpdateParts( g_pPlayer->GetSex(), g_pPlayer->m_dwSkinSet, g_pPlayer->m_dwFace, g_pPlayer->m_dwHairMesh, m_nSelectedFace-1,g_pPlayer->m_aEquipInfo, m_pApplyModel, &g_pPlayer->m_Inventory );
-					
+
 					m_nCost = 0;
 				}
 				break;
@@ -3799,10 +3799,10 @@ BOOL CWndFaceShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						if(m_bUseCoupon && !noChange)
 						{
 							if(m_pWndUseCouponConfirm == NULL)
-							{	
+							{
 								m_pWndUseCouponConfirm = new CWndUseCouponConfirm;
 								m_pWndUseCouponConfirm->SetInfo(APP_BEAUTY_SHOP_SKIN, 1);
-								m_pWndUseCouponConfirm->Initialize(this);							
+								m_pWndUseCouponConfirm->Initialize(this);
 							}
 						}
 						if(m_nCost >= 0)
@@ -3824,8 +3824,8 @@ BOOL CWndFaceShop::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 //------------------------------------------------------------------------------
 //				17th : CartProcess
@@ -3875,8 +3875,8 @@ UINT FLWndCart::GetCostofOneItem()
 
 
 //------------------------------------------------------------------------------
-BOOL FLWndCart::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL FLWndCart::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, WBS_KEY| WBS_MODAL, 0, pWndParent );
 	MoveParentCenter();
 	m_pWndEdit = (CWndEdit*)GetDlgItem( WIDC_ET_AMOUNT );
@@ -3885,7 +3885,7 @@ BOOL FLWndCart::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 	m_pWndEdit->SetString("1");
 	m_bBlockState = TRUE;
 	m_pWndEdit->SetTextSelectBlock(0,m_pWndEdit->GetOffset());
-	
+
 	m_lpCharacter = m_pMover->GetCharacter();
 	m_pWndCostText = (CWndStatic*)GetDlgItem( WIDC_STATIC3 );
 	if(m_lpCharacter->m_nVenderType == VENDOR_TYPE_CHIP)
@@ -3905,7 +3905,7 @@ BOOL FLWndCart::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 //------------------------------------------------------------------------------
 void FLWndCart::InsertNumber( int nNumber )
 {
-	if( m_pWndEdit == NULL ) 
+	if( m_pWndEdit == NULL )
 		return;
 
 	//Up to 4 digits, max 9999 can be entered
@@ -3946,12 +3946,12 @@ void FLWndCart::DeleteNumber_Init( void )
 void FLWndCart::DeleteNumber_Back( void )
 {
 	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndEdit, _T("[Window Cart] Edit window pointer is invalid") );
-	
+
 	//Delete one character at a time from the end
 	CString strBack = m_pWndEdit->GetString();
-	
+
 	int nStrlen = strlen( m_pWndEdit->GetString() );
-	
+
 	if( nStrlen == 0 )
 		return;
 	strBack.Delete(nStrlen-1);
@@ -3982,7 +3982,7 @@ void FLWndCart::ViewItemCount( const char* strString,int nItemCost)
 	ULONGLONG	ulSum = ulSaveCost + lCost_Sum;
 	if( ulSum > INT_MAX || ulSum < 0 )
 	{
-		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_5) ) );	
+		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_5) ) );
 		strGetCost.Format(_T("%d"),nItemCost);
 		m_pWndItemCnt->AddWndStyle( WSS_MONEY );
 		m_pWndEdit->SetString("1");
@@ -3991,13 +3991,13 @@ void FLWndCart::ViewItemCount( const char* strString,int nItemCost)
 	}
 	if( lCost_Sum > INT_MAX || lCost_Sum  < 0 )
 	{
-		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_5) ) );	
+		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_5) ) );
 		strGetCost.Format(_T("%d"),nItemCost);
 		m_pWndItemCnt->AddWndStyle( WSS_MONEY );
 		m_pWndEdit->SetString("1");
 		m_pWndItemCnt->SetTitle(strGetCost);
 		return;
-	}	
+	}
 	strGetCost.Format(_T("%I64u"),lCost_Sum);
 	m_pWndItemCnt->AddWndStyle( WSS_MONEY );
 	m_pWndItemCnt->SetTitle(strGetCost);
@@ -4009,7 +4009,7 @@ void  FLWndCart::OnBTOK()
 	CWorld* pWorld	= g_WorldMng.Get();
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_ET_AMOUNT );
 
-	CString string = ""; 
+	CString string = "";
 	string = pWndEdit->GetString();
 	//Number of entered items
 	int nItemCnt = _ttoi( string );
@@ -4023,7 +4023,7 @@ void  FLWndCart::OnBTOK()
 	std::vector<PT_T_SHOPCART> vecTem = CFLWndShop_Cart::WndShop_Cart()->GetVecCart();
 	std::vector<PT_T_SHOPCART> vecInsert;
 	int nSlot = nItemCnt/ m_pItemElem->m_nItemNum;	//Number of slots needed
-	int nTotalItemCount = nItemCnt;	
+	int nTotalItemCount = nItemCnt;
 	int nSpITemCnt = nItemCnt;
 	std::vector<PT_T_SHOPCART>::iterator itr;
 	int nSlot_Temp = 0;
@@ -4034,16 +4034,16 @@ void  FLWndCart::OnBTOK()
 	{
 		if(nItemCnt > m_pItemElem->m_nItemNum)
 		{
-			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_4) ) );	
+			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_4) ) );
 			return;
 		}
 	}
 	//Duplicate item check
-    if( (nCartCnt + nSlot) <= MAX_CART_SLOT )
+	if( (nCartCnt + nSlot) <= MAX_CART_SLOT )
 	{
 		if(vecTem.size() != 0)
 		{
-			//There is at least one item in the Slot!					
+			//There is at least one item in the Slot!
 			for(nSameID = 0; nSameID <= nCartCnt; nSameID++)
 			{
 				if ((int)( vecTem.size() ) > nSameID)
@@ -4072,18 +4072,18 @@ void  FLWndCart::OnBTOK()
 									if(nSlot_Temp > 0)
 									{
 										//There is not enough room in the cart because the purchase quantity is large.
-										g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_2) ) );	
+										g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_2) ) );
 										return;
 									}
-								}							
+								}
 							}
 							// If the current count and the entered count are less than the max stack count, just put it in
 							if( nResult <= m_pItemElem->m_nItemNum )
 							{
-								vecTem[nSameID]->m_nItemCnt = nResult;	
+								vecTem[nSameID]->m_nItemCnt = nResult;
 							}
 							else//If it exceeds 99!!
-							{								
+							{
 								//Current count - max stack value = nResult_2
 								int nResult_2 = m_pItemElem->m_nItemNum - vecTem[nSameID]->m_nItemCnt;
 								vecTem[nSameID]->m_nItemCnt = m_pItemElem->m_nItemNum;// Put the max stack value into the current count,
@@ -4098,7 +4098,7 @@ void  FLWndCart::OnBTOK()
 									{
 										ptCart->m_nItemCnt = m_pItemElem->m_nItemNum;
 									}
-									else 
+									else
 									{
 										ptCart->m_nItemCnt = nResult_3;
 									}
@@ -4107,7 +4107,7 @@ void  FLWndCart::OnBTOK()
 									vecInsert.push_back(ptCart);
 									CFLWndShop_Cart::WndShop_Cart()->SetVecCart(vecInsert);
 									int nsize = CFLWndShop_Cart::WndShop_Cart()->GetVecCart().size();
-									CFLWndShop_Cart::WndShop_Cart()->SetCartCnt(vecInsert.size());	
+									CFLWndShop_Cart::WndShop_Cart()->SetCartCnt(vecInsert.size());
 									nResult_3 = nResult_3 - m_pItemElem->m_nItemNum;
 								}
 							}
@@ -4125,7 +4125,7 @@ void  FLWndCart::OnBTOK()
 							vecInsert.push_back(ptCart);
 							CFLWndShop_Cart::WndShop_Cart()->SetVecCart(vecInsert);
 							int nsize = CFLWndShop_Cart::WndShop_Cart()->GetVecCart().size();
-							CFLWndShop_Cart::WndShop_Cart()->SetCartCnt(vecInsert.size());	
+							CFLWndShop_Cart::WndShop_Cart()->SetCartCnt(vecInsert.size());
 							nItemCnt = -1;
 							continue;
 						}
@@ -4155,17 +4155,17 @@ void  FLWndCart::OnBTOK()
 					{
 						//From Slot0 up to the needed slot
 						for(int nSlotCnt = nCartCnt; nSlotCnt <= nSlot+nCartCnt; nSlotCnt++)
-						{	
+						{
 							PT_T_SHOPCART ptCart = new _T_SHOPCART;
 							if(nTotalItemCount > 0)
 							{
 								if( nTotalItemCount >= m_pItemElem->m_nItemNum )
 								{
-									m_nSlotTemp[nSlotCnt] = m_pItemElem->m_nItemNum; 
+									m_nSlotTemp[nSlotCnt] = m_pItemElem->m_nItemNum;
 								}
 								else
 								{
-									m_nSlotTemp[nSlotCnt] = nTotalItemCount; 
+									m_nSlotTemp[nSlotCnt] = nTotalItemCount;
 								}
 								nTotalItemCount = nTotalItemCount - m_pItemElem->m_nItemNum;
 								ptCart->m_nCartCnt = nSlotCnt;
@@ -4180,9 +4180,9 @@ void  FLWndCart::OnBTOK()
 								std::vector<PT_T_SHOPCART> vec = CFLWndShop_Cart::WndShop_Cart()->GetVecCart();
 
 								PT_T_SHOPCART p = vec[nSlotCnt];
-							}						
+							}
 						}
-					}				
+					}
 				}
 			}
 		}
@@ -4205,17 +4205,17 @@ void  FLWndCart::OnBTOK()
 			{
 				//From Slot0 up to the needed slot
 				for(int nSlotCnt = 0; nSlotCnt <= nSlot; nSlotCnt++)
-				{	
+				{
 					PT_T_SHOPCART ptCart = new _T_SHOPCART;
 					if(nTotalItemCount > 0)
 					{
 						if( nTotalItemCount >= m_pItemElem->m_nItemNum )
 						{
-							m_nSlotTemp[nSlotCnt] = m_pItemElem->m_nItemNum; 
+							m_nSlotTemp[nSlotCnt] = m_pItemElem->m_nItemNum;
 						}
 						else
 						{
-							m_nSlotTemp[nSlotCnt] = nTotalItemCount; 
+							m_nSlotTemp[nSlotCnt] = nTotalItemCount;
 						}
 						nTotalItemCount = nTotalItemCount - m_pItemElem->m_nItemNum;
 						ptCart->m_nCartCnt = nSlotCnt;
@@ -4230,16 +4230,16 @@ void  FLWndCart::OnBTOK()
 						std::vector<PT_T_SHOPCART> vec = CFLWndShop_Cart::WndShop_Cart()->GetVecCart();
 
 						PT_T_SHOPCART p = vec[nSlotCnt];
-					}						
+					}
 				}
-			}				
-		}	
+			}
+		}
 		ULONGLONG ulCost = 0;
 		if(m_lpCharacter->m_nVenderType == VENDOR_TYPE_CHIP)
 		{
 			ulCost = m_pItemElem->GetChipCost();
 		}
-		else 
+		else
 		{
 			ulCost = GetCostofOneItem();
 		}
@@ -4258,15 +4258,15 @@ void  FLWndCart::OnBTOK()
 	else
 	{
 		//There is not enough room in the cart because the purchase quantity is large.
-		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_2) ) );	
-	} 		
+		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_CART_ERROR_MSG_2) ) );
+	}
 	CFLWndShop_Cart::WndShop_Cart()->m_pWndCart = NULL;
 	Destroy();
 }
 
 //------------------------------------------------------------------------------
-BOOL FLWndCart::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL FLWndCart::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	//Control handled in APP_SHOPBASKET
 	switch(nID)
 	{
@@ -4292,8 +4292,8 @@ BOOL FLWndCart::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			break;
 		case EN_RETURN:
-            OnBTOK();
-			break;	
+			OnBTOK();
+			break;
 		}
 		break;
 	case WIDC_BT_1:
@@ -4332,7 +4332,7 @@ BOOL FLWndCart::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_BT_BACK:
 		DeleteNumber_Back();
 		break;
-	case WIDC_OK: 
+	case WIDC_OK:
 		{
 			OnBTOK();
 		}
@@ -4346,5 +4346,5 @@ BOOL FLWndCart::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		Destroy();
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

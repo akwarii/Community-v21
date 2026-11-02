@@ -1,7 +1,7 @@
 //-----------------------------------------------------------------------------
 // File: DSUtil.h
 //
-// Desc: 
+// Desc:
 //
 // Copyright (c) 1999-2001 Microsoft Corp. All rights reserved.
 //-----------------------------------------------------------------------------
@@ -30,7 +30,7 @@ class CWaveFile;
 
 
 //-----------------------------------------------------------------------------
-// Typing macros 
+// Typing macros
 //-----------------------------------------------------------------------------
 #define WAVEFILE_READ   1
 #define WAVEFILE_WRITE  2
@@ -42,13 +42,13 @@ class CWaveFile;
 
 //-----------------------------------------------------------------------------
 // Name: class CSoundManager
-// Desc: 
+// Desc:
 //-----------------------------------------------------------------------------
 class CSoundManager
 {
 protected:
     LPDIRECTSOUND8 m_pDS;
-	D3DVECTOR m_vOrientFront; 
+	D3DVECTOR m_vOrientFront;
 	D3DVECTOR m_vOrientTop;
 	D3DVECTOR m_vPosListener;
 	FLOAT m_fTheta;
@@ -87,18 +87,18 @@ public:
 public:
 		BOOL Play( LPTSTR pszFileName, const D3DXVECTOR3* pvPosition = NULL, D3DXVECTOR3* pvVelocity = NULL, BOOL bIsAutoplay = TRUE, BOOL bIsVoice = FALSE );
 		BOOL Play( LPCTSTR pszFileName, const D3DXVECTOR3* pvPosition = NULL, D3DXVECTOR3* pvVelocity = NULL, BOOL bIsAutoplay = TRUE,  BOOL bIsVoice = FALSE ) { return Play((LPTSTR)pszFileName,pvPosition,pvVelocity, bIsAutoplay, bIsVoice ); }
-		BOOL Play( int nId, const D3DXVECTOR3* pvPosition = NULL, D3DXVECTOR3* pvVelocity = NULL, BOOL bIsAutoplay = TRUE,  BOOL bIsVoice = FALSE ); 
+		BOOL Play( int nId, const D3DXVECTOR3* pvPosition = NULL, D3DXVECTOR3* pvVelocity = NULL, BOOL bIsAutoplay = TRUE,  BOOL bIsVoice = FALSE );
 		CSound* GetSound( LPTSTR pszFileName );
 		void Stop();
 		void SetListener( D3DXVECTOR3 vecPos, FLOAT fAngle );
 
 		HRESULT PlayMusic( LPCTSTR pszFileName );
 
-		// From here on, handling for sound properties 
+		// From here on, handling for sound properties
 		struct MUSIC
 		{
 			TCHAR szMusicFileName[ 128 ];
-		}; 
+		};
 		CIndexArray< MUSIC > m_aMusic;
 		BOOL LoadScript( LPCTSTR lpszFileName );
 		LPTSTR GetFileName( int nId );
@@ -148,9 +148,9 @@ public:
 
 //-----------------------------------------------------------------------------
 // Name: class CStreamingSound
-// Desc: Encapsulates functionality to play a wave file with DirectSound.  
-//       The Create() method loads a chunk of wave file into the buffer, 
-//       and as sound plays more is written to the buffer by calling 
+// Desc: Encapsulates functionality to play a wave file with DirectSound.
+//       The Create() method loads a chunk of wave file into the buffer,
+//       and as sound plays more is written to the buffer by calling
 //       HandleWaveStreamNotification() whenever hNotifyEvent is signaled.
 //-----------------------------------------------------------------------------
 class CStreamingSound : public CSound
@@ -216,13 +216,13 @@ public:
 #if	defined(__CLIENT)
 extern CSoundManager g_SoundMng;
 #include "..\Common\path.h"
-inline BOOL PLAYSND( LPCTSTR pszFileName, const D3DXVECTOR3* pvPosition = NULL, BOOL bIsVoice = FALSE ) 
-{ 
-	return g_SoundMng.Play( MakePath( DIR_SOUND, pszFileName ), pvPosition, NULL, TRUE, bIsVoice ); 
+inline BOOL PLAYSND( LPCTSTR pszFileName, const D3DXVECTOR3* pvPosition = NULL, BOOL bIsVoice = FALSE )
+{
+	return g_SoundMng.Play( MakePath( DIR_SOUND, pszFileName ), pvPosition, NULL, TRUE, bIsVoice );
 }
-inline BOOL PLAYSND( int nId, const D3DXVECTOR3* pvPosition = NULL, BOOL bIsVoice = FALSE ) 
-{ 
-	return g_SoundMng.Play( nId, pvPosition, NULL, TRUE, bIsVoice ); 
+inline BOOL PLAYSND( int nId, const D3DXVECTOR3* pvPosition = NULL, BOOL bIsVoice = FALSE )
+{
+	return g_SoundMng.Play( nId, pvPosition, NULL, TRUE, bIsVoice );
 }
 #else
 inline BOOL PLAYSND( LPCTSTR /*pszFileName*/, const D3DXVECTOR3* /*pvPosition*/ = NULL )	{	return TRUE;	}

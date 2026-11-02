@@ -12,21 +12,19 @@
 #define		__SERVER				// define to avoid building client-only code
 
 
-#define		__MAP_SIZE						
+#define		__MAP_SIZE
 #define		__LAYER_1015			// Dynamic object layer TODO not used by client
 
 
 
 #if	  defined(__INTERNALSERVER)		// Internal office test server
 
-	#define		__GUILDVOTE			// Guild vote 
+	#define		__GUILDVOTE			// Guild vote
 
 
 #elif defined(__MAINSERVER)			// External live server
 
-#endif	// end - defines per server type 
+#endif	// end - defines per server type
 
 
 #endif
-
-

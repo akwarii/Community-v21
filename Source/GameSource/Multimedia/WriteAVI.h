@@ -12,7 +12,7 @@
 /////////////////////////////////////////////////////////////////////////////
 // Class Name : CDibBitmap
 // Maker      : Vampyre
-// Date       : 
+// Date       :
 // Remarks    :
 //   Device-independent bitmap class
 //

@@ -148,4 +148,3 @@ void*	FLIDNAuthProtocol::GetNextStream( void* pStream )
 	char* pStart = reinterpret_cast< char* >( pHeader );
 	return pStart + pHeader->GetSize();
 }
-

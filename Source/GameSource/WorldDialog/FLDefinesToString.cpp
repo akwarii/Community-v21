@@ -40,7 +40,7 @@ void FLDefinedsToString::load()
 		"defineText.h",
 		"defineSound.h",
 		"resdata.h",
-		"WndStyle.h", 
+		"WndStyle.h",
 		"definelordskill.h"	//sun: 12, ¡¾¨¬??
 		, "defineHonor.h"	//sun: 13, ¢¥¨­??
 #ifdef __IMPROVE_MAP_SYSTEM
@@ -58,7 +58,7 @@ void FLDefinedsToString::load()
 		FLCStyleReader reader( pszCDefines[ i ] );
 		RELEASE_ASSERT( reader.Load( v ) == true );
 
-		vector< FLCStyleReader::FLToken >::const_iterator it		= v.begin(); 
+		vector< FLCStyleReader::FLToken >::const_iterator it		= v.begin();
 		vector< FLCStyleReader::FLToken >::const_iterator it_end	= v.end();
 		while( it != it_end )
 		{
@@ -78,7 +78,7 @@ void FLDefinedsToString::load()
 				continue;
 
 			FLCStyleReader::PopToken( it, it_end );
-			
+
 			if (!m_mapDefineds.insert(make_pair(str.s, std::stoul(value.s))).second)
 				FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATE DEFINE : (%s) (%s) ]" ), str.s.c_str(), value.s.c_str() );
 		}
@@ -94,5 +94,3 @@ bool FLDefinedsToString::GetInt( int & o_int, const char * pszStr )
 	o_int				= it->second;
 	return true;
 }
-
-

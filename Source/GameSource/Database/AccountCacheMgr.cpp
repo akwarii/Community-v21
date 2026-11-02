@@ -82,15 +82,15 @@ ACCOUNT_CACHE* CAccountCacheMgr::GetAccount( LPCTSTR szAccount, BOOL *pbCacheHit
 		std::list< ACCOUNT_CACHE* >::iterator wherr = std::find( m_list.begin(), m_list.end(), pCache );
 		FLASSERT( wherr != m_list.end() );
 		m_list.erase( wherr );
-		m_list.push_front( pCache );					// Set as most recently used 
+		m_list.push_front( pCache );					// Set as most recently used
 		pCache->m_tmLastAccess	= ::time( NULL );
 	}
 	else
 	{
-		if( m_nAlloc++ < MAX_CACHE_ALLOC ) 
+		if( m_nAlloc++ < MAX_CACHE_ALLOC )
 			pCache = new ACCOUNT_CACHE;
 		else
-		{	
+		{
 			int cbList	= m_list.size();
 			while( cbList > 0 )
 			{
@@ -98,7 +98,7 @@ ACCOUNT_CACHE* CAccountCacheMgr::GetAccount( LPCTSTR szAccount, BOOL *pbCacheHit
 				m_list.pop_back();
 				if( pCache->IsReleaseable() )
 				{
-					m_2Account.erase( pCache->m_strAccount.c_str() );	
+					m_2Account.erase( pCache->m_strAccount.c_str() );
 					pCache->Clear();
 					break;
 				}
@@ -108,10 +108,10 @@ ACCOUNT_CACHE* CAccountCacheMgr::GetAccount( LPCTSTR szAccount, BOOL *pbCacheHit
 			if( cbList == 0 )
 				pCache	= new ACCOUNT_CACHE;
 		}
-		m_list.push_front( pCache );					// Set as most recently used 
+		m_list.push_front( pCache );					// Set as most recently used
 
-		pCache->m_strAccount = szAccount; 
-		pCache->Init();									// Free bank memory 
+		pCache->m_strAccount = szAccount;
+		pCache->Init();									// Free bank memory
 	}
 
 	return pCache;

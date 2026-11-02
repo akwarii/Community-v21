@@ -54,7 +54,7 @@ bool FLFlyffConfig::LoadFlyffConfig(const TCHAR* pFileName)
 	}
 
 	TCHAR szBuffer[512] = { 0 };
-	if (!_fgetts(szBuffer, _countof(szBuffer), pFile)) 
+	if (!_fgetts(szBuffer, _countof(szBuffer), pFile))
 	{
 		FLERROR_LOG(PROGRAM_NAME, _T("[ EMPTY CONFIG FILE ]"));
 		FLASSERT(0);

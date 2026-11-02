@@ -13,9 +13,9 @@ extern	CGuildMng	g_GuildMng;
 #include "guildwar.h"
 extern	CGuildWarMng	g_GuildWarMng;
 
-extern const int MAX_TASKBAR; 
-extern const int MAX_APPLETTASKBAR; 
-extern const int MAX_ITEMTASKBAR;   
+extern const int MAX_TASKBAR;
+extern const int MAX_APPLETTASKBAR;
+extern const int MAX_ITEMTASKBAR;
 extern const char NullStr[2];
 
 #include "honor.h"
@@ -30,37 +30,37 @@ extern	FLMyTrace			g_MyTrace;
 
 
 // void CDbManager::SavePlayer( CQuery *qry, CQuery* pQueryLog, CMover* pMover, char* szQuery, size_t cchQuery )
-// 
+//
 // 	///////// actMover
-// 
+//
 // 	///////// Skill
-// 	
+//
 // 	///////// JobLv
-// 	
+//
 // 	///////// Quest
-// 
+//
 // 	///////// Inventory
 // //  	ItemContainerStruct	icsBank[3];
 // //  	for( int k = 0 ; k < 3 ; ++k )
 // //  		SaveBank( pMover, &pMover->m_Bank[k], &icsBank[k] );
-// 
+//
 // 	///////// Equipment
-// 
-// 	///////// CardCube	
-// 	
+//
+// 	///////// CardCube
+//
 // 	///////// TaskBar
-// 
+//
 // 	///////// SM commercial items
-// 
-// 
-// 
+//
+//
+//
 // 	// BEGIN110520
 // 	// END110520
-// 
+//
 // 	//////////////////////////////////////////////////////////////////////////
 // 	// BEGIN110119
-// 
-// 
+//
+//
 // // 	// 1
 // // 	FLStrcpy( tCharacter.szGu, _countof( tCharacter.szGu ), "C1" );
 // // 	tCharacter.dwPlayerId		=	pMover->m_idPlayer;
@@ -71,7 +71,7 @@ extern	FLMyTrace			g_MyTrace;
 // // 	tCharacter.dwIndex			=	pMover->m_dwIndex;
 // // 	tCharacter.fPos_x			=	pMover->m_vPos.x;
 // // 	tCharacter.fPos_y			=	pMover->m_vPos.y;
-// // 
+// //
 // // 	// 11
 // // 	tCharacter.fPos_z			=	pMover->m_vPos.z;
 // // 	FLStrcpy( tCharacter.szCharacterKey, _countof( tCharacter.szCharacterKey ), pMover->m_szCharacterKey );
@@ -83,7 +83,7 @@ extern	FLMyTrace			g_MyTrace;
 // // 	tCharacter.fScale_x			=	pMover->m_vScale.x;
 // // 	tCharacter.dwMotion			=	pMover->m_dwMotion;
 // // 	tCharacter.fAngle			=	pMover->m_fAngle;
-// // 												
+// //
 // // 	// 21
 // // 	tCharacter.nHitPoint		=	pMover->m_nHitPoint;
 // // 	tCharacter.nManaPoint		=	pMover->m_nManaPoint;
@@ -95,7 +95,7 @@ extern	FLMyTrace			g_MyTrace;
 // // 	tCharacter.nStr				=	pMover->m_Stat.GetOriginStr();
 // // 	tCharacter.nSta				=	pMover->m_Stat.GetOriginSta();
 // // 	tCharacter.nDex				=	pMover->m_Stat.GetOriginDex();
-// // 												
+// //
 // // 	// 31
 // // 	tCharacter.nInt				=	pMover->m_Stat.GetOriginInt();
 // // 	tCharacter.nLevel			=	pMover->m_nLevel;
@@ -107,7 +107,7 @@ extern	FLMyTrace			g_MyTrace;
 // // 	tCharacter.dwExpertLv		=	0;
 // // 	tCharacter.dwMarkingWorldId	=	pMover->m_idMarkingWorld;
 // // 	tCharacter.fMarkingPos_x	=	pMover->m_vMarkingPos.x;
-// // 												
+// //
 // // 	// 41
 // // 	tCharacter.fMarkingPos_y	=	pMover->m_vMarkingPos.y;
 // // 	tCharacter.fMarkingPos_z	=	pMover->m_vMarkingPos.z;
@@ -119,7 +119,7 @@ extern	FLMyTrace			g_MyTrace;
 // // 	FLStrcpy( tCharacter.szQuestCntArray, _countof( tCharacter.szQuestCntArray ), QuestCnt );
 // // 	FLStrcpy( tCharacter.szAuthority, _countof( tCharacter.szAuthority ), "F" );
 // // 	tCharacter.dwMode			=	pMover->m_dwMode;
-// // 												
+// //
 // // 	// 51
 // // 	tCharacter.nPartyId			=	pMover->m_idparty;
 // // 	tCharacter.dwMuerdererId	=	pMover->m_idMurderer;
@@ -131,7 +131,7 @@ extern	FLMyTrace			g_MyTrace;
 // // 	tCharacter.nTotalPlayTime	=	0;
 // // 	tCharacter.nPKValue			=	pMover->m_nPKValue;
 // // 	tCharacter.dwPKPropensity	=	pMover->m_dwPKPropensity;
-// // 												
+// //
 // // 	// 61
 // // 	tCharacter.dwPKExp			=	pMover->m_dwPKExp;
 // // 	FLStrcpy( tCharacter.szCard, _countof( tCharacter.szCard ), Card );
@@ -143,24 +143,24 @@ extern	FLMyTrace			g_MyTrace;
 // // 	FLStrcpy( tCharacter.szInventory, _countof( tCharacter.szInventory ), "$" );
 // // 	FLStrcpy( tCharacter.szIndex_Inventory, _countof( tCharacter.szIndex_Inventory ), "$" );
 // // 	FLStrcpy( tCharacter.szEquipment, _countof( tCharacter.szEquipment ), Equipment );
-// // 												
+// //
 // // 	// 71
 // // 	FLStrcpy( tCharacter.szObjIndex_Inventory, _countof( tCharacter.szObjIndex_Inventory ), "$" );
 // // 	FLStrcpy( tCharacter.szSlotApplet, _countof( tCharacter.szSlotApplet ), AppletTaskBar );
 // // 	FLStrcpy( tCharacter.szSlotItem, _countof( tCharacter.szSlotItem ), ItemTaskBar );
 // // 	FLStrcpy( tCharacter.szSlotQueue, _countof( tCharacter.szSlotQueue ), SkillTaskBar );
-// // 
+// //
 // // 	if( _GetContentState( CT_NEWUI_19 ) == CS_VER1 )
 // // 	{
 // // 		tCharacter.nActionPoint		=	pMover->m_UserTaskBar.m_nActionPoint;	// @im_SkillBar
 // // 	}
-// // 
+// //
 // // 	FLStrcpy( tCharacter.szBank, _countof( tCharacter.szBank ), "$" );
 // // 	FLStrcpy( tCharacter.szIndex_Bank, _countof( tCharacter.szIndex_Bank ), "$" );
 // // 	FLStrcpy( tCharacter.szObjIndex_Bank, _countof( tCharacter.szObjIndex_Bank ), "$" );
 // // 	tCharacter.dwGoldBank		=	pMover->m_dwGoldBank[byProgramDataSlot];
 // // 	tCharacter.nFuel			=	pMover->m_nFuel;
-// // 												
+// //
 // // 	// 81
 // // 	tCharacter.tmAccFuel		=	pMover->m_tmAccFuel;
 // // 	FLStrcpy( tCharacter.szSMTime, _countof( tCharacter.szSMTime ), szSMTime );
@@ -172,7 +172,7 @@ extern	FLMyTrace			g_MyTrace;
 // // 	FLStrcpy( tCharacter.szPirecingInven, _countof( tCharacter.szPirecingInven ), "$" );
 // // 	FLStrcpy( tCharacter.szPirecingBank, _countof( tCharacter.szPirecingBank ), "$" );
 // // 	tCharacter.dwReturnWorldId	=	pMover->m_dwReturnWorldID;
-// // 												
+// //
 // // 	// 91
 // // 	tCharacter.fReturnPos_x		=	pMover->m_vReturnPos.x;
 // // 	tCharacter.fReturnPos_y		=	pMover->m_vReturnPos.y;
@@ -184,7 +184,7 @@ extern	FLMyTrace			g_MyTrace;
 // // 	tCharacter.dwEventTime		=	pMover->m_dwEventTime;
 // // 	tCharacter.dwEventElapsed	=	pMover->m_dwEventElapsed;
 // // 	tCharacter.n64AngelExp		=	pMover->m_nAngelExp;
-// // 												
+// //
 // // 	// 101
 // // 	tCharacter.nAngelLevel		=	pMover->m_nAngelLevel;
 // // 	FLStrcpy( tCharacter.szInventoryPet, _countof( tCharacter.szInventoryPet ), "$" );
@@ -196,33 +196,33 @@ extern	FLMyTrace			g_MyTrace;
 // // 	tCharacter.nHonor			=	pMover->m_nHonor;
 // // 	tCharacter.nLayer			=	pMover->GetLayer();
 // // 	FLStrcpy( tCharacter.szCheckedQuest, _countof( tCharacter.szCheckedQuest ), CheckedQuest );
-// // 												
+// //
 // // 	// 111
 // // 	tCharacter.nCampusPoint		=	pMover->GetCampusPoint();
 // // 	tCharacter.dwCampusId		=	pMover->GetCampusId();
-// 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
+//
 // #ifdef __SKILL_0205
 // #else	// __SKILL_0205
 // #endif	// __SKILL_0205
-// 
-// 
+//
+//
 // 			// BEGIN110520
-// 			
+//
 // 			// END110520
-// 
-// 
+//
+//
 // 	// Save another character's bank
-// 
-// 
-// 
+//
+//
+//
 // 		PocketParam	p;
-// 
-// 
-// 
+//
+//
+//
 
 void	CDbManager::SaveHonor( CQuery *qry, u_long uidPlayer, int * aHonor, char* szQuery, size_t cchQuery )
 {
@@ -230,7 +230,7 @@ void	CDbManager::SaveHonor( CQuery *qry, u_long uidPlayer, int * aHonor, char* s
 	int	aHonorItem[50] = {0,};
 	int	aHonorMonster[50] = {0,};
 
-    int nEtc = 0,nItem = 0,nMonster = 0;
+	int nEtc = 0,nItem = 0,nMonster = 0;
 	int nType = 0;
 	int nCurrentTitleCount =  CTitleManager::Instance()->m_nCurrentTitleCount;
 	for(int i=0;i<nCurrentTitleCount;i++)
@@ -260,7 +260,7 @@ void	CDbManager::SaveHonor( CQuery *qry, u_long uidPlayer, int * aHonor, char* s
 		aHonorEtc[10],aHonorEtc[11],aHonorEtc[12],aHonorEtc[13],aHonorEtc[14],aHonorEtc[15],aHonorEtc[16],aHonorEtc[17],aHonorEtc[18],aHonorEtc[19],
 		aHonorEtc[20],aHonorEtc[21],aHonorEtc[22],aHonorEtc[23],aHonorEtc[24],aHonorEtc[25],aHonorEtc[26],aHonorEtc[27],aHonorEtc[28],aHonorEtc[29],
 		aHonorEtc[30],aHonorEtc[31],aHonorEtc[32],aHonorEtc[33],aHonorEtc[34],aHonorEtc[35],aHonorEtc[36],aHonorEtc[37],aHonorEtc[38],aHonorEtc[39],
-		aHonorEtc[40],aHonorEtc[41],aHonorEtc[42],aHonorEtc[43],aHonorEtc[44],aHonorEtc[45],aHonorEtc[46],aHonorEtc[47],aHonorEtc[48],aHonorEtc[49]	); 
+		aHonorEtc[40],aHonorEtc[41],aHonorEtc[42],aHonorEtc[43],aHonorEtc[44],aHonorEtc[45],aHonorEtc[46],aHonorEtc[47],aHonorEtc[48],aHonorEtc[49]	);
 
 	if( FALSE == qry->Exec( szQuery ) )
 	{
@@ -275,7 +275,7 @@ void	CDbManager::SaveHonor( CQuery *qry, u_long uidPlayer, int * aHonor, char* s
 		aHonorItem[10],aHonorItem[11],aHonorItem[12],aHonorItem[13],aHonorItem[14],aHonorItem[15],aHonorItem[16],aHonorItem[17],aHonorItem[18],aHonorItem[19],
 		aHonorItem[20],aHonorItem[21],aHonorItem[22],aHonorItem[23],aHonorItem[24],aHonorItem[25],aHonorItem[26],aHonorItem[27],aHonorItem[28],aHonorItem[29],
 		aHonorItem[30],aHonorItem[31],aHonorItem[32],aHonorItem[33],aHonorItem[34],aHonorItem[35],aHonorItem[36],aHonorItem[37],aHonorItem[38],aHonorItem[39],
-		aHonorItem[40],aHonorItem[41],aHonorItem[42],aHonorItem[43],aHonorItem[44],aHonorItem[45],aHonorItem[46],aHonorItem[47],aHonorItem[48],aHonorItem[49]	); 
+		aHonorItem[40],aHonorItem[41],aHonorItem[42],aHonorItem[43],aHonorItem[44],aHonorItem[45],aHonorItem[46],aHonorItem[47],aHonorItem[48],aHonorItem[49]	);
 
 	if( FALSE == qry->Exec( szQuery ) )
 	{
@@ -290,7 +290,7 @@ void	CDbManager::SaveHonor( CQuery *qry, u_long uidPlayer, int * aHonor, char* s
 		aHonorMonster[10],aHonorMonster[11],aHonorMonster[12],aHonorMonster[13],aHonorMonster[14],aHonorMonster[15],aHonorMonster[16],aHonorMonster[17],aHonorMonster[18],aHonorMonster[19],
 		aHonorMonster[20],aHonorMonster[21],aHonorMonster[22],aHonorMonster[23],aHonorMonster[24],aHonorMonster[25],aHonorMonster[26],aHonorMonster[27],aHonorMonster[28],aHonorMonster[29],
 		aHonorMonster[30],aHonorMonster[31],aHonorMonster[32],aHonorMonster[33],aHonorMonster[34],aHonorMonster[35],aHonorMonster[36],aHonorMonster[37],aHonorMonster[38],aHonorMonster[39],
-		aHonorMonster[40],aHonorMonster[41],aHonorMonster[42],aHonorMonster[43],aHonorMonster[44],aHonorMonster[45],aHonorMonster[46],aHonorMonster[47],aHonorMonster[48],aHonorMonster[49]	); 
+		aHonorMonster[40],aHonorMonster[41],aHonorMonster[42],aHonorMonster[43],aHonorMonster[44],aHonorMonster[45],aHonorMonster[46],aHonorMonster[47],aHonorMonster[48],aHonorMonster[49]	);
 
 	if( FALSE == qry->Exec( szQuery ) )
 	{
@@ -315,8 +315,8 @@ void CDbManager::SaveSkill( CQuery *qry, u_long uidPlayer, LPSKILL aJobSkill, ch
 #endif	// __SKILL_0205
 		FLSPrintf( szQuery, cchQuery,
 			"uspLearnSkill @serverindex='%02d',@pPlayerID='%07d',@pSkillID=%d,@pSkillLv=%d,@pSkillPosition=%d",
-			g_appInfo.dwSys, uidPlayer, aJobSkill[i].dwSkill, aJobSkill[i].dwLevel, i ); 
-	
+			g_appInfo.dwSys, uidPlayer, aJobSkill[i].dwSkill, aJobSkill[i].dwLevel, i );
+
 		if( FALSE == qry->Exec( szQuery ) )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
@@ -325,7 +325,7 @@ void CDbManager::SaveSkill( CQuery *qry, u_long uidPlayer, LPSKILL aJobSkill, ch
 	}
 }
 
-// raiders_todo meaningless 
+// raiders_todo meaningless
 void CDbManager::SaveJobLv( CMover* /*pMover*/, char* szJobLv, size_t cchJobLv )
 {
 	char OneJobLv[16] = {0,};
@@ -355,7 +355,7 @@ void CDbManager::SaveQuest( CMover* pMover, char* szQuestCnt, size_t cchQuestCnt
 			);
 		FLStrncat( szQuestCnt, cchQuestCnt, sPerQuest, _countof(sPerQuest) );
 	}
-	
+
 	for( size_t i = 0; i < pMover->m_nCompleteQuestSize; i++ )
 	{
 		FLSPrintf(OneCompleteQuest, _countof( OneCompleteQuest ), "%d/", pMover->m_aCompleteQuest[i]);
@@ -375,7 +375,7 @@ void CDbManager::SaveQuest( CMover* pMover, char* szQuestCnt, size_t cchQuestCnt
 
 // void	CDbManager::SavePocket( CMover* pMover, PPocketStruct pPocketStruct )
 // 		ItemStruct is;
-// 
+//
 // 			//////////////////////////////////////////////////////////////////////////
 // 			//////////////////////////////////////////////////////////////////////////
 
@@ -392,17 +392,17 @@ void CDbManager::SaveEquipment( CMover* pMover, char* szEquipment, size_t cchEqu
 
 // void CDbManager::SaveBank( CMover* pMover, CItemContainer<FLItemElem  >* pPlayerBank, ItemContainerStruct * pItemContainerStruct )
 // 	ItemStruct	is;
-// 
-// 
-// 
+//
+//
+//
 // 	//////////////////////////////////////////////////////////////////////////
 // 	//////////////////////////////////////////////////////////////////////////
 
 // void CDbManager::SaveGuildBank( CItemContainer<FLItemElem>*  pGuildBank, PItemContainerStruct pItemContainerStruct )
 // 	ItemStruct is;
-// 
-// 
-// 
+//
+//
+//
 // 	//////////////////////////////////////////////////////////////////////////
 // 	//////////////////////////////////////////////////////////////////////////
 
@@ -445,7 +445,7 @@ void CDbManager::SaveTaskBar( CMover* pMover, char* szAppletTaskBar, size_t cchA
 		}
 	}
 	FLStrcat( szAppletTaskBar, cchAppletTaskBar, NullStr );
-	
+
 	for( int ch = 0; ch < MAX_SLOT_ITEM_COUNT; ch++ )
 	{
 		for( int j = 0; j < MAX_SLOT_ITEM; j++ )
@@ -470,17 +470,17 @@ void CDbManager::SaveTaskBar( CMover* pMover, char* szAppletTaskBar, size_t cchA
 					, pMover->m_UserTaskBar.m_aSlotItem[ch][j].m_dwIndex
 					, pMover->m_UserTaskBar.m_aSlotItem[ch][j].m_dwUserId
 					, pMover->m_UserTaskBar.m_aSlotItem[ch][j].m_dwData );
-				
+
 				if( pMover->m_UserTaskBar.m_aSlotItem[ch][j].m_dwShortcut == SHORTCUT_CHAT )
 					SetStrDBFormat( OneItemTaskBar, _countof( OneItemTaskBar ), pMover->m_UserTaskBar.m_aSlotItem[ch][j].m_szString );
-				
+
 				FLStrncat( szItemTaskBar, cchItemTaskBar, OneItemTaskBar, _countof(OneItemTaskBar) );
 				FLStrcat( szItemTaskBar, cchItemTaskBar, "/" );
 			}
 		}
 	}
 	FLStrcat( szItemTaskBar, cchItemTaskBar, NullStr );
-	
+
 	for( int ch = 0; ch < MAX_SLOT_QUEUE; ch++ )
 	{
 		if( pMover->m_UserTaskBar.m_aSlotQueue[ch].m_dwShortcut != SHORTCUT_NONE )		// Check whether a value is present
@@ -494,7 +494,7 @@ void CDbManager::SaveTaskBar( CMover* pMover, char* szAppletTaskBar, size_t cchA
 				, pMover->m_UserTaskBar.m_aSlotQueue[ch].m_dwUserId
 				, pMover->m_UserTaskBar.m_aSlotQueue[ch].m_dwData );
 			FLStrncat( szSkillTaskBar, cchSkillTaskBar, OneSkillTaskBar, _countof( OneSkillTaskBar ) );
-		}			
+		}
 	}
 	FLStrcat( szSkillTaskBar, cchSkillTaskBar, NullStr );
 }
@@ -535,7 +535,7 @@ void CDbManager::SaveSMCode( CMover* pMover, char* szSMTime, size_t cchSMTime )
 		FLStrcat( szSMTime, cchSMTime, OneSMTime );
 	}
 	FLStrcat( szSMTime, cchSMTime, NullStr );
-	
+
 	if( bSMSave == FALSE )
 	{
 		memset( szSMTime, 0, sizeof( szSMTime ) );
@@ -550,7 +550,7 @@ void CDbManager::SaveSkillInfluence( CMover* pMover, char* szSkillInfluence, siz
 void CDbManager::SavePlayTime( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
 	CAr arRead( lpDbOverlappedPlus->lpBuf, lpDbOverlappedPlus->uBufSize );
-	
+
 	DWORD dwTime;
 	arRead.ReadString( lpDbOverlappedPlus->AccountInfo.szAccount, _countof( lpDbOverlappedPlus->AccountInfo.szAccount ) );
 	u_long idPlayer;
@@ -572,7 +572,7 @@ void CDbManager::SavePlayTime( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 	{
 		return;
 	}
-	
+
 
 	// END110119
 	//////////////////////////////////////////////////////////////////////////
@@ -580,7 +580,7 @@ void CDbManager::SavePlayTime( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedP
 
 void CDbManager::DBQryAddBankSave( char* szSql, size_t cchSql, const ADDBANK_QUERYINFO & info )
 {
-	FLSPrintf( szSql, cchSql, "{call ADD_BANK_STR('U1','%07d','%02d', ?, ?, ?, ?, ?, ?, ?)}", info.idPlayer, g_appInfo.dwSys ); 
+	FLSPrintf( szSql, cchSql, "{call ADD_BANK_STR('U1','%07d','%02d', ?, ?, ?, ?, ?, ?, ?)}", info.idPlayer, g_appInfo.dwSys );
 }
 
 void CDbManager::MakeQueryPocket( char* szQuery, size_t cchQuery, const PocketParam & p )
@@ -589,14 +589,14 @@ void CDbManager::MakeQueryPocket( char* szQuery, size_t cchQuery, const PocketPa
 }
 
 // void CDbManager::SaveOneItem( FLItemElem* pItemElem, PItemStruct pItemStruct )
-// 
+//
 // 			FLSPrintf( pItemStruct->szItem, _countof( pItemStruct->szItem ), "%d,%d,%d,%d,,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d,%d/",	//17
 // 					pItemElem->m_dwObjId, pItemElem->m_dwItemId,
-// 					0, 0, 
+// 					0, 0,
 // 					pItemElem->m_nItemNum, pItemElem->m_nRepairNumber,
 // 					pItemElem->m_nHitPoint, pItemElem->m_nRepair,
 // 					0, pItemElem->m_byFlag,
-// 					pItemElem->GetSerialNumber(), pItemElem->GetOption(), 
+// 					pItemElem->GetSerialNumber(), pItemElem->GetOption(),
 //   					pItemElem->m_bItemResist, pItemElem->m_nResistAbilityOption,
 //   					pItemElem->m_idGuild,
 // 					pItemElem->m_nResistSMItemId
@@ -607,29 +607,29 @@ void CDbManager::MakeQueryPocket( char* szQuery, size_t cchQuery, const PocketPa
 // 					pItemElem->m_nItemNum, pItemElem->m_nRepairNumber,
 // 					pItemElem->m_nHitPoint, pItemElem->m_nRepair,
 // 					0, pItemElem->m_byFlag,
-// 					pItemElem->GetSerialNumber(), pItemElem->GetOption(), 
+// 					pItemElem->GetSerialNumber(), pItemElem->GetOption(),
 //   					pItemElem->m_bItemResist, pItemElem->m_nResistAbilityOption,
 //   					pItemElem->m_idGuild,
 // 					pItemElem->m_nResistSMItemId
 // 				);
-// 
+//
 // 		// ext
 // 		FLSPrintf( pItemStruct->szExt, _countof( pItemStruct->szExt ), "%d,%d,%I64d"
 // 			",%d"
 // 			"/", pItemElem->m_bCharged, pItemElem->m_dwKeepTime, pItemElem->GetRandomOptItemId()
 // 			, static_cast<int>( pItemElem->m_bTranformVisPet )
 // 			);
-// 
+//
 // 		// piercing
-// 
-// 
-// 
-// 
+//
+//
+//
+//
 // 		// pet
-// 			FLSPrintf( pItemStruct->szPet, _countof( pItemStruct->szPet ), "1,%d,%d,%d,%d,%d", 
+// 			FLSPrintf( pItemStruct->szPet, _countof( pItemStruct->szPet ), "1,%d,%d,%d,%d,%d",
 // 				pItemElem->m_pPet->GetKind(), pItemElem->m_pPet->GetLevel(),
 // 				pItemElem->m_pPet->GetExp(), pItemElem->m_pPet->GetEnergy(),
-// 
+//
 // 		// item
 // 		// ext
 // 		// piercing

@@ -34,7 +34,7 @@ public:
 #else	// __LAYER_1015
 	void	SavePlayer( FLWSUser* pUser, DWORD dwWorldId, const D3DXVECTOR3 & vPos, BOOL bLogout = FALSE );
 #endif	// __LAYER_1015
-	
+
 	void	SendRecommend( FLWSUser* pUser, int nValue = 0 );
 
 	void	SendLogConnect( FLWSUser* pUser );
@@ -79,7 +79,7 @@ public:
 	//////////////////////////////////////////////////////////////////////////
 
 
-	void	OnMailBox( CAr & ar, DPID, DPID ); 
+	void	OnMailBox( CAr & ar, DPID, DPID );
 	void	SendQueryPostMail( u_long idReceiver, u_long idSender, FLItemElem& itemElem, int nGold, char* lpszTitle, char* lpszText );
 	void	SendQueryRemoveMail( u_long idReceiver, u_long nMail );
 	void	SendQueryGetMailItem( u_long idReceiver, u_long nMail );
@@ -95,7 +95,7 @@ public:
 	void	SendPreventLogin( LPCTSTR szAccount, DWORD dwPreventTime );
 	void	SendSchoolReport( PSCHOOL_ENTRY pSchool );
 	void	SendBuyingInfo( PBUYING_INFO2 pbi2, SERIALNUMBER iSerialNumber );
-	
+
 	void	SendQueryGetGuildBankLogList( u_long idReceiver, DWORD	idGuild,BYTE byListType );
 
 	void	SendQueryGetSealChar( u_long idReceiver ,const char* szAccount);
@@ -104,7 +104,7 @@ public:
 	void	SendQueryGetSealCharSet( u_long idReceiver ,const char* szAccount,LONG lSetPlayerSlot,DWORD dwSetPlayerId);
 
 	void	CalluspPetLog( u_long idPlayer, SERIALNUMBER iSerial, DWORD dwData, int nType, CPet* pPet );
-	
+
 	void	SendEventLuaChanged( void );
 
 	void	SendGC1to1StateToDBSrvr( void );
@@ -117,7 +117,7 @@ public:
 
 	void	SendPacket( const FLPacket* pPacket );
 	void	SendPacket( const DPID dpidCache, const DPID dpidUser, const FLPacket* pPacket );
-	
+
 private:
 	USES_PFNENTRIES( CDPDatabaseClient, ( CAr & ar, DPID, DPID ) );
 

@@ -52,7 +52,7 @@ void	CGraphic3D :: Render3DLine( D3DXVECTOR3 &vOrig, D3DXVECTOR3 &vTar, DWORD dw
 
 }
 
-// 
+//
 // vList: start pointer of the 3 triangle points. vList[0], [1], [2]
 void	CGraphic3D :: Render3DTri( D3DXVECTOR3 *vList, DWORD dwColor, BOOL bShowNormal )
 {
@@ -64,7 +64,7 @@ void	CGraphic3D :: Render3DTri( D3DXVECTOR3 *vList, DWORD dwColor, BOOL bShowNor
 
 	m_pd3dDevice->SetFVF( D3DFVF_3DVERTEX );
 	m_pd3dDevice->DrawPrimitiveUP( D3DPT_TRIANGLELIST, 1, aList, sizeof(FVF_3DVERTEX) );
-	
+
 	if( bShowNormal )
 	{
 		D3DXVECTOR3 vPos, v1, v2;

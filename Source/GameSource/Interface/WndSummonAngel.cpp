@@ -7,7 +7,7 @@
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // CWndSummonAngel
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
-CWndSummonAngel::CWndSummonAngel() 
+CWndSummonAngel::CWndSummonAngel()
 {
 	m_nSelecCtrl = -1;
 	m_nOrichalcum = 0;
@@ -24,10 +24,10 @@ CWndSummonAngel::CWndSummonAngel()
 	m_nowStarting = FALSE;
 }
 
-CWndSummonAngel::~CWndSummonAngel() 
-{ 
+CWndSummonAngel::~CWndSummonAngel()
+{
 	DeleteDeviceObjects();
-} 
+}
 
 void CWndSummonAngel::OnDestroy()
 {
@@ -42,7 +42,7 @@ void CWndSummonAngel::OnDestroy()
 
 	if(m_pWndInventory != NULL)
 		m_pWndInventory->CISetDieFlag_ItemCtrl( FALSE );		//Why TRUE?
-	
+
 }
 
 void CWndSummonAngel::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
@@ -50,12 +50,12 @@ void CWndSummonAngel::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 	CWndNeuz::SerializeRegInfo( ar, dwVersion );
 }
 
-void CWndSummonAngel::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndSummonAngel::OnDraw( C2DRender* p2DRender )
+{
 	//Render Icon
 	PT_ITEM_SPEC pItemProp;
 	CTexture* pTexture;
-	
+
 	pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 2035, II_GEN_MAT_ORICHALCUM01 ) );
 	if(pItemProp != NULL)
 	{
@@ -71,7 +71,7 @@ void CWndSummonAngel::OnDraw( C2DRender* p2DRender )
 		if(pTexture != NULL)
 			pTexture->Render( p2DRender, CPoint( 30, 306 ) );
 	}
-	
+
 	CPoint point = GetMousePoint();
 	int testnum = HitTest( point );
 	if( testnum != -1)
@@ -86,7 +86,7 @@ void CWndSummonAngel::OnDraw( C2DRender* p2DRender )
 	}
 	else
 		m_nSelecCtrl = -1;
-	
+
 	for(int i=0; i<MAX_MATDIE; i++)
 	{
 		if(m_MatDie[i].isUse)
@@ -114,11 +114,11 @@ void CWndSummonAngel::OnDraw( C2DRender* p2DRender )
 	p2DRender->TextOut( 415, y, "%", dwColor); y += nNext;
 	p2DRender->TextOut( 415, y, "%", dwColor); y += nNext;
 	p2DRender->SetFont( pOldFont );
-} 
+}
 
-void CWndSummonAngel::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndSummonAngel::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here
 	//Ctrl Initialize.
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
@@ -127,7 +127,7 @@ void CWndSummonAngel::OnInitialUpdate()
 	m_pStatic[1] = (CWndStatic *)GetDlgItem( WIDC_STATIC_BLUE );
 	m_pStatic[2] = (CWndStatic *)GetDlgItem( WIDC_STATIC_GREEN );
 	SummonRateRefresh();
-	
+
 	int StaticID[20] = {WIDC_STATIC11, WIDC_STATIC12, WIDC_STATIC13, WIDC_STATIC14, WIDC_STATIC15, WIDC_STATIC16,
 						WIDC_STATIC17, WIDC_STATIC18, WIDC_STATIC19, WIDC_STATIC20, WIDC_STATIC21, WIDC_STATIC22,
 						WIDC_STATIC23, WIDC_STATIC24, WIDC_STATIC25, WIDC_STATIC26, WIDC_STATIC27, WIDC_STATIC28,
@@ -142,7 +142,7 @@ void CWndSummonAngel::OnInitialUpdate()
 		m_ItemInfo[i].extracount = 0;
 		m_ItemInfo[i].itemid = -1;
 	}
-	
+
 	//Text Setting
 	CWndStatic* pStatic = (CWndStatic *)GetDlgItem( WIDC_STATIC3 );
 	pStatic->SetTitle(prj.GetText(TID_GAME_REDANGEL_RATE));
@@ -175,17 +175,17 @@ void CWndSummonAngel::OnInitialUpdate()
 		m_pWndInventory->CISetDieFlag_ItemCtrl( TRUE );
 		rectInventory = m_pWndInventory->GetWindowRect( TRUE );
 	}
-	
+
 	CPoint ptInventory = rectInventory.TopLeft();
 	CPoint ptMove;
-	
+
 	CRect rect = GetWindowRect( TRUE );
-	
+
 	if( ptInventory.x > rect.Width() / 2 )
 		ptMove = ptInventory - CPoint( rect.Width(), 0 );
 	else
 		ptMove = ptInventory + CPoint( rectInventory.Width(), 0 );
-	
+
 	Move( ptMove );
 }
 
@@ -194,36 +194,36 @@ void CWndSummonAngel::SetQuestText( CHAR* szChar )
 	if(m_pText != NULL)
 	{
 		m_pText->m_string.AddParsingString( szChar );
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 }
 
 // The window opens the first time this function is called.
-BOOL CWndSummonAngel::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSummonAngel::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SUMMON_ANGEL, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndSummonAngel::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndSummonAngel::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndSummonAngel::OnSize( UINT nType, int cx, int cy )
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
 void CWndSummonAngel::OnMouseMove( UINT nFlags, CPoint point )
 {
 }
 
-void CWndSummonAngel::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndSummonAngel::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 
-void CWndSummonAngel::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+void CWndSummonAngel::OnLButtonDown( UINT nFlags, CPoint point )
+{
 }
 
 void CWndSummonAngel::OnLButtonDblClk( UINT nFlags, CPoint point )
@@ -268,13 +268,13 @@ BOOL CWndSummonAngel::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				isValid = ITEM_MAX_OVERFLOW;
 		}
 
-	}	
+	}
 	switch (isValid)
 	{
 		case ITEM_VALID:
 			{
 				SetDie(pItemElem);
-				break;					
+				break;
 			}
 		case ITEM_MAX_OVERFLOW:
 			{
@@ -321,7 +321,7 @@ void CWndSummonAngel::SetDie(FLItemElem* pItemElem)
 					}
 				}
 				usableitemnum = pItemElem->m_nItemNum - pItemElem->GetExtra();
-				
+
 				if(extslotcount > 0 && usableitemnum > 0)
 				{
 					if(extslotcount > usableitemnum) //Determines the number to insert at once based on the remaining Slots and the number of usable Items.
@@ -342,7 +342,7 @@ void CWndSummonAngel::SetDie(FLItemElem* pItemElem)
 				insertnum++;
 				m_MatDie[m_nSelecCtrl].isUse = TRUE;
 				m_MatDie[m_nSelecCtrl].pItemElem = pItemElem;
-				pItemElem->SetExtra(pItemElem->GetExtra()+insertnum);	
+				pItemElem->SetExtra(pItemElem->GetExtra()+insertnum);
 			}
 
 			switch(ptcount)
@@ -373,9 +373,9 @@ void CWndSummonAngel::SetDie(FLItemElem* pItemElem)
 					stopcheck = TRUE;
 					nSelect = count;
 				}
-				count++;					
+				count++;
 			}
-			
+
 			if(nSelect > -1)
 			{
 				m_MatDie[nSelect].isUse = TRUE;
@@ -387,8 +387,8 @@ void CWndSummonAngel::SetDie(FLItemElem* pItemElem)
 					m_nMoonstone++;
 			}
 		} //Inventory Dbl Clk...
-		
-		SummonRateRefresh();		
+
+		SummonRateRefresh();
 	}
 }
 
@@ -421,8 +421,8 @@ void CWndSummonAngel::ReFreshAll(BOOL extracheck)
 	SummonRateRefresh();
 }
 
-BOOL CWndSummonAngel::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndSummonAngel::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_RESET )
 		ReFreshAll(TRUE);
 	else if( nID == WIDC_START )
@@ -432,7 +432,7 @@ BOOL CWndSummonAngel::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_SUMMONANGEL_ERROR2 ) );
 		}
 		else
-		{	
+		{
 			if(!m_nowStarting)
 			{
 				m_nowStarting = TRUE;
@@ -461,10 +461,10 @@ BOOL CWndSummonAngel::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 								m_nitemcount++;
 							}
 						}
-					}		
+					}
 				}
 				CString sendstr;
-				
+
 				for(int i=0; i<m_nitemcount; i++)
 				{
 					CString tempstr;
@@ -479,8 +479,8 @@ BOOL CWndSummonAngel::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	}
 	else if( nID == WIDC_CANCEL )
 		Destroy();
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 int CWndSummonAngel::HitTest( CPoint point )
@@ -556,4 +556,3 @@ void CWndSummonAngel::SummonAngel()
 	}
 }
 */
-

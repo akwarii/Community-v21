@@ -32,7 +32,7 @@ FLXTrap_Server::FLXTrap_Server() : m_bActive( FALSE ), m_nMapLoadedCount( 0 ), m
 	memset( m_Map, 0, sizeof( m_Map ) );
 #else
 #endif
-	
+
 
 }
 
@@ -81,7 +81,7 @@ BOOL FLXTrap_Server::IsActive() const
 
 BOOL FLXTrap_Server::IsUpdateTime( const DWORD dwCurrTick )
 {
-	if( m_dwLastUpdate + XTRAP_UPDATE_INTERVAL > dwCurrTick ) 
+	if( m_dwLastUpdate + XTRAP_UPDATE_INTERVAL > dwCurrTick )
 		return FALSE;
 
 	m_dwLastUpdate			= dwCurrTick;
@@ -91,7 +91,7 @@ BOOL FLXTrap_Server::IsUpdateTime( const DWORD dwCurrTick )
 
 BOOL FLXTrap_Server::AllocSessionBuffer( /*CDPMng & DPMng, const DPID dpid,*/ FLSession & o_Session )			//Socket close: should we take a User?
 {
-#if CSFILE_NUM > 0 
+#if CSFILE_NUM > 0
 	unsigned int uRet		= XTrap_S_SessionInit( XTRAP_DEFAULT_TIMEOUT, CSFILE_NUM, m_Map, o_Session.buffer );
 #else
 	unsigned int uRet		= XTrap_S_SessionInit( XTRAP_DEFAULT_TIMEOUT, CSFILE_NUM, NULL, o_Session.buffer );
@@ -199,7 +199,7 @@ BOOL FLXTrap_Server::start()
 {
 
 	unsigned int uRet		= XTrap_S_LoadDll();
-	if( uRet & BW_XTRAP_SYSTEM_ERROR ) 
+	if( uRet & BW_XTRAP_SYSTEM_ERROR )
 	{
 		FLERROR_LOG( PROGRAM_NAME, "[ SYSTEM ERROR (%u) : send supportteam@wiselogic.co.kr or search error code ]", uRet );
 		return FALSE;
@@ -211,12 +211,12 @@ BOOL FLXTrap_Server::start()
 		return FALSE;
 	}
 
-#if CSFILE_NUM > 0 
+#if CSFILE_NUM > 0
 	uRet					= XTrap_S_Start( XTRAP_DEFAULT_TIMEOUT, CSFILE_NUM, m_Map, 0 );
 #else
 	uRet					= XTrap_S_Start( XTRAP_DEFAULT_TIMEOUT, CSFILE_NUM, NULL, 0 );
 #endif
-	if( uRet != XTRAP_API_RETURN_INVALID_FILEVERSION && uRet != XTRAP_API_RETURN_OK ) 
+	if( uRet != XTRAP_API_RETURN_INVALID_FILEVERSION && uRet != XTRAP_API_RETURN_OK )
 	{
 		FLERROR_LOG( PROGRAM_NAME, "[ ERROR (%u) : send supportteam@wiselogic.co.kr ]", uRet );
 		return FALSE;

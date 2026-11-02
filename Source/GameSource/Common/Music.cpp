@@ -20,15 +20,15 @@
 
 #include "StdAfx.h"
 
-#if __VER < 15 // __MUSIC2		//only when it is not music2 
+#if __VER < 15 // __MUSIC2		//only when it is not music2
 
 #define _MUSIC_LIB_MILES	0		//use Miles lib
 #define _MUSiC_LIB_FMOD		1		//use FMod Lib
 
 #ifdef  __USE_SOUND_LIB_FMOD
-#define __MUSIC_LIB  ( _MUSiC_LIB_FMOD ) 
+#define __MUSIC_LIB  ( _MUSiC_LIB_FMOD )
 #else
-#define __MUSIC_LIB  ( _MUSIC_LIB_MILES ) 
+#define __MUSIC_LIB  ( _MUSIC_LIB_MILES )
 #endif
 
 #if ( __MUSIC_LIB == _MUSIC_LIB_MILES )
@@ -37,16 +37,16 @@
 /*
 #include <windows.h>
 
-#include <afxwin.h>      
-#include <AFXTEMPL.H>        // MFC Automation classes  
-#include <winuser.h>    
-#include <basetsd.h>  
-#include <memory.h>  
-#include <mmsystem.h>   
-#include <string.h>   
-#include <stdio.h>  
-#include <tchar.h>  
-#include <time.h> 
+#include <afxwin.h>
+#include <AFXTEMPL.H>        // MFC Automation classes
+#include <winuser.h>
+#include <basetsd.h>
+#include <memory.h>
+#include <mmsystem.h>
+#include <string.h>
+#include <stdio.h>
+#include <tchar.h>
+#include <time.h>
 #include <stdlib.h>
 */
 #undef WAVE_ENTRY
@@ -64,8 +64,8 @@
 
 CMusicMng g_MusicMng;
 
-/* @cdep pre 
-  $DefaultsEXE 
+/* @cdep pre
+  $DefaultsEXE
   $requires(milesply.rc)
   $requiresbinary(mss32.lib)
   $requiresbinary(comdlg32.lib comctl32.lib)
@@ -1083,7 +1083,7 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 {
 	if( g_bEnableMusic == FALSE )		// when there is no sound card or it is turned off
 		return FALSE;
-	// if music is playing and a request comes to play the same file as the one playing, cancel 
+	// if music is playing and a request comes to play the same file as the one playing, cancel
 	if( _tcscmp( lpszFileName, filename ) == 0 && IsPlayingMusic() )
 		return FALSE;
 	filtered=1;
@@ -1092,7 +1092,7 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 	bits=16;//GetProfileInt(SECTION,"Bits",(UINT)bits);
 	chans=2;//GetProfileInt(SECTION,"Channels",(UINT)chans);
 	forceDLS=0;//GetProfileInt(SECTION,"ForceDLS",(UINT)forceDLS);
-	
+
 	// if music is still playing, set it up to fade the volume down gradually.
 	if( IsPlayingMusic() )
 	{
@@ -1101,7 +1101,7 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 		g_bFadeOutMusic = TRUE;
 	}
 	else
-	if( open_file( lpszFileName, 0, nLoopCount ) ) 
+	if( open_file( lpszFileName, 0, nLoopCount ) )
 	{
 		g_fCurrentVolume = g_fMusicVolume;
 		AIL_set_digital_master_volume_level( dig, g_fMusicVolume );
@@ -1116,7 +1116,7 @@ BOOL PlayMusic( LPCTSTR lpszFileName, int nLoopCount )
 	if( g_bLockMusic )
 		return FALSE;
 	return PlayMusic_( lpszFileName, nLoopCount );
-}	
+}
 // mainly to cut off a track smoothly when it is interrupted midway.
 void ProcessFadeMusic()
 {
@@ -1137,7 +1137,7 @@ void ProcessFadeMusic()
 	else
 	{
 		S32 status = AIL_quick_status( audio );
-		if( status != QSTAT_PLAYING ) 
+		if( status != QSTAT_PLAYING )
 			g_bLockMusic = FALSE;
 	}
 }
@@ -1153,7 +1153,7 @@ BOOL PlayMusic( DWORD dwIdMusic, int nLoopCount )
 		return FALSE;
 	LPTSTR lpFileName = g_MusicMng.GetFileName( dwIdMusic );
 	if( lpFileName[ 0 ] )
-	{	
+	{
 		g_bLockMusic = FALSE;
 		if( PlayMusic( lpFileName, nLoopCount ) )
 		{
@@ -1189,7 +1189,7 @@ void SetVolume( FLOAT fVolume )
 FLOAT GetVolume()
 {
 	float fVolume = 0.0f;
-	
+
 	if( dig )
 		fVolume = AIL_digital_master_volume_level( dig );
 
@@ -1201,7 +1201,7 @@ BOOL IsPlayingMusic()
 	S32 status = AIL_quick_status( audio );
 	if( g_bLockMusic )
 		return TRUE;
-	if( status == QSTAT_PLAYING ) 
+	if( status == QSTAT_PLAYING )
 		return TRUE;
 	return FALSE;
 }
@@ -1210,7 +1210,7 @@ BOOL IsStopMusic()
 	S32 status = AIL_quick_status( audio );
 	if( g_bLockMusic )
 		return FALSE;
-	if( status != QSTAT_PLAYING ) 
+	if( status != QSTAT_PLAYING )
 		return TRUE;
 	return FALSE;
 }
@@ -1232,8 +1232,8 @@ void AIL_set_digital_master_volume_level(
 #elif ( __MUSIC_LIB == _MUSiC_LIB_FMOD )
 
 //------------------------------------------------------------------------------------------------------------------------------
-// FMOD here 
-// gmpbigsun : FMOD , keep the existing Sound Interface as is 
+// FMOD here
+// gmpbigsun : FMOD , keep the existing Sound Interface as is
 //------------------------------------------------------------------------------------------------------------------------------
 
 #include <fmod/fmod.h>
@@ -1322,7 +1322,7 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 
 	// volume back to original
 	SetVolume( g_fMusicVolume );
-	
+
 	return FALSE;
 }
 
@@ -1339,7 +1339,7 @@ BOOL PlayMusic( DWORD dwIdMusic, int nLoopCount )
 		return FALSE;
 	LPTSTR lpFileName = g_MusicMng.GetFileName( dwIdMusic );
 	if( lpFileName[ 0 ] )
-	{	
+	{
 		g_bLockMusic = FALSE;
 		if( PlayMusic( lpFileName, nLoopCount ) )
 		{
@@ -1357,7 +1357,7 @@ BOOL PlayBGM( DWORD dwIdMusic )
 	LPTSTR lpFileName = g_MusicMng.GetFileName( dwIdMusic );
 	if( lpFileName[ 0 ] )
 		return PlayMusic( lpFileName, 1 );
-	
+
 	return FALSE;
 }
 
@@ -1399,7 +1399,7 @@ BOOL IsStopMusic()
 void InitCustomSound( BOOL bEnable )
 {
 	g_bEnableMusic = bEnable;
-	
+
 	if (FSOUND_GetVersion() < FMOD_VERSION)
 	{
 		FLASSERT( 0 );
@@ -1424,7 +1424,7 @@ void UnInitCustomSound()
 	FSOUND_Close();
 }
 
-#endif 
+#endif
 
 
 BOOL CMusicMng::LoadScript( LPCTSTR lpszFileName )

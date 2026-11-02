@@ -157,4 +157,3 @@ unsigned __int64	FLFile::Size()	const
 
 	return tLarge.QuadPart;
 }
-

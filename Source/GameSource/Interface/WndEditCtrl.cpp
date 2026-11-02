@@ -9,7 +9,7 @@
 // class CIMEMgr
 // Remark:
 //	Manages the IME state.
-//   
+//
 ///////////////////////////////////////////////////////////////////
 CIMEMgr	g_imeMgr;
 
@@ -28,7 +28,7 @@ CIMEMgr	g_imeMgr;
 
 #define _CHS_HKL            ( (HKL)(INT_PTR)0xE00E0804 ) // MSPY
 #define MAKEIMEVERSION( major, minor ) \
-    ( (DWORD)( ( (BYTE)( major ) << 24 ) | ( (BYTE)( minor ) << 16 ) ) )
+	( (DWORD)( ( (BYTE)( major ) << 24 ) | ( (BYTE)( minor ) << 16 ) ) )
 
 #define IMEID_CHT_VER42 ( LANG_CHT | MAKEIMEVERSION( 4, 2 ) )	// New(Phonetic/ChanJie)IME98  : 4.2.x.x // Win98
 #define IMEID_CHT_VER43 ( LANG_CHT | MAKEIMEVERSION( 4, 3 ) )	// New(Phonetic/ChanJie)IME98a : 4.3.x.x // Win2k
@@ -46,7 +46,7 @@ enum { IMEUI_STATE_OFF, IMEUI_STATE_ON, IMEUI_STATE_ENGLISH };
 
 #define LCID_INVARIANT MAKELCID(MAKELANGID(LANG_ENGLISH, SUBLANG_ENGLISH_US), SORT_DEFAULT)
 
-wchar_t s_aszIndicator[5][3] =  
+wchar_t s_aszIndicator[5][3] =
 {
 	L"En",
 	L"\x7B80",
@@ -149,16 +149,16 @@ int	GetCodePageFromLang( LANGID langid )
 // class CIMEMgr
 CIMEMgr::CIMEMgr()
 {
-	/* Class Member Variables */ 
+	/* Class Member Variables */
 	m_dwId[0] = m_dwId[1] = 0;
 	m_ImeState = IMEUI_STATE_OFF;
 
-	/* IME.DLL */ 
+	/* IME.DLL */
 	m_hDllIme = NULL;
 
-	/* IMM32.DLL */ 
+	/* IMM32.DLL */
 	CHAR szPath[MAX_PATH+1] = { NULL, };
-    
+
 	if( GetSystemDirectoryA( szPath, MAX_PATH+1 ) ) {
 
 		FLStrcat( szPath, _countof( szPath ), "\\imm32.dll" );
@@ -176,14 +176,14 @@ CIMEMgr::CIMEMgr()
 		}
 	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 CIMEMgr::~CIMEMgr()
 {
 	if( m_hDllIme ) FreeLibrary( m_hDllIme );
 
 	if(m_hDllImm32) FreeLibrary(m_hDllImm32);
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 void	CIMEMgr::InputLangChange(HWND hWnd, HKL hkl)
 {
 	if(m_hkl != hkl) {
@@ -192,30 +192,30 @@ void	CIMEMgr::InputLangChange(HWND hWnd, HKL hkl)
 		m_langId = LOWORD(m_hkl);
 		m_codePage = GetCodePageFromLang(m_langId);
 
-		/* Check Property */ 
+		/* Check Property */
 		m_property = ImmGetProperty(m_hkl, IGP_PROPERTY);
 
 		m_bUnicodeIME = (m_property & IME_PROP_UNICODE) ? true : false;
 
-		/* Update Indicator */ 
+		/* Update Indicator */
 		CheckToggleState(hWnd);
 
-		/* Update m_dwId[] */ 
+		/* Update m_dwId[] */
 		GetImeId();
 
-		/* Bind Proc */ 
+		/* Bind Proc */
 		SetupImeApi(hWnd);
 
-		/* Setup IME */ 
+		/* Setup IME */
 		HIMC hIMC = ImmGetContext(hWnd);
 		if(hIMC) {
-			ImmSetOpenStatus(hIMC,TRUE);	
+			ImmSetOpenStatus(hIMC,TRUE);
 			ImmReleaseContext(hWnd, hIMC);
 		}
 
 	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 void CIMEMgr::Composition(HWND hWnd, WPARAM wParam, LPARAM lParam)
 {
 	HIMC hIMC = ImmGetContext(hWnd);
@@ -258,7 +258,7 @@ void CIMEMgr::Composition(HWND hWnd, WPARAM wParam, LPARAM lParam)
 		ImmReleaseContext(hWnd, hIMC);
 	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 void	CIMEMgr::Candidate(HWND hWnd)
 {
 	HIMC hIMC = ImmGetContext(hWnd);
@@ -267,7 +267,7 @@ void	CIMEMgr::Candidate(HWND hWnd)
 
 		int candidateSize = ImmGetCandidateListW(hIMC, 0, NULL, 0);
 
-		if(candidateSize > 0) { 
+		if(candidateSize > 0) {
 
 			m_candidate.resize(candidateSize);
 
@@ -277,12 +277,12 @@ void	CIMEMgr::Candidate(HWND hWnd)
 		ImmReleaseContext(hWnd, hIMC);
 	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 void	CIMEMgr::Reading(HWND hWnd)
 {
-    m_reading.clear();
+	m_reading.clear();
 
-    if( !m_dwId[0] ) return;
+	if( !m_dwId[0] ) return;
 
 	HIMC hIMC = ImmGetContext(hWnd);
 	if( hIMC ) {
@@ -312,7 +312,7 @@ void	CIMEMgr::Reading(HWND hWnd)
 			wchar_t* temp;
 			DWORD tempLen;
 			bool bUnicodeIme = false;
-			INPUTCONTEXT *lpIC = _ImmLockIMC(hIMC);		
+			INPUTCONTEXT *lpIC = _ImmLockIMC(hIMC);
 
 			if(lpIC == NULL) {
 				temp = NULL;
@@ -395,7 +395,7 @@ void	CIMEMgr::Reading(HWND hWnd)
 				}
 			}
 
-			
+
 
 			if(tempLen == 0) {
 				m_reading.clear();
@@ -420,7 +420,7 @@ void	CIMEMgr::Reading(HWND hWnd)
 
 	return;
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 bool CIMEMgr::Private(HWND hWnd, LPARAM dwData)
 {
 	// Trap some messages to hide reading window
@@ -431,7 +431,7 @@ bool CIMEMgr::Private(HWND hWnd, LPARAM dwData)
 	case IMEID_CHT_VER44:
 	case IMEID_CHS_VER41:
 	case IMEID_CHS_VER42:
-		if((dwData==1)||(dwData==2)) 
+		if((dwData==1)||(dwData==2))
 			return true;
 		else
 			return false;
@@ -450,7 +450,7 @@ bool CIMEMgr::Private(HWND hWnd, LPARAM dwData)
 		return false;
 	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 void	CIMEMgr::CompleteComposition(HWND hWnd)
 {
 	HIMC hIMC = ImmGetContext(hWnd);
@@ -459,7 +459,7 @@ void	CIMEMgr::CompleteComposition(HWND hWnd)
 		ImmReleaseContext(hWnd, hIMC);
 	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 void	CIMEMgr::CancelComposition(HWND hWnd)
 {
 	HIMC hIMC = ImmGetContext(hWnd);
@@ -469,12 +469,12 @@ void	CIMEMgr::CancelComposition(HWND hWnd)
 	}
 }
 
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 HIMC	CIMEMgr::AssociateContext(HWND hWnd, HIMC hIMC)
 {
 	return ImmAssociateContext( hWnd, hIMC );
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 void	CIMEMgr::SetOpenStatus(HWND hWnd, BOOL openState)
 {
 	HIMC hIMC = ImmGetContext(hWnd);
@@ -483,7 +483,7 @@ void	CIMEMgr::SetOpenStatus(HWND hWnd, BOOL openState)
 		ImmReleaseContext(hWnd, hIMC);
 	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 BOOL	CIMEMgr::GetOpenStatus(HWND hWnd)
 {
 	BOOL result = FALSE;
@@ -496,7 +496,7 @@ BOOL	CIMEMgr::GetOpenStatus(HWND hWnd)
 
 	return result;
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 void	CIMEMgr::NotifyIME(HWND hWnd, DWORD dwAction, DWORD dwIndex, DWORD dwValue)
 {
 	HIMC hIMC = ImmGetContext(hWnd);
@@ -505,12 +505,12 @@ void	CIMEMgr::NotifyIME(HWND hWnd, DWORD dwAction, DWORD dwIndex, DWORD dwValue)
 		ImmReleaseContext(hWnd, hIMC);
 	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 int		CIMEMgr::GetResult(char* text, int len)
 {
 	return ConvertString(m_codePage, m_result.c_str(), m_result.size(), text, len);
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 int		CIMEMgr::GetCompositon(char* text, int len)
 {
 	int n = m_composition.size();
@@ -519,7 +519,7 @@ int		CIMEMgr::GetCompositon(char* text, int len)
 	else
 		return 0;
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 int		CIMEMgr::GetAttribute(BYTE* attr, int len)
 {
 	int attrSize = WideCharToMultiByteEx(m_codePage, 0, m_composition.c_str(), m_composition.size(), NULL, 0, NULL, NULL);
@@ -539,15 +539,15 @@ int		CIMEMgr::GetAttribute(BYTE* attr, int len)
 			}
 
 			return attrSize;
-		}			
+		}
 	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 int		CIMEMgr::GetCursorPos()
 {
 	return	ConvertString(m_codePage, m_composition.c_str(), min(m_cursorPos, (int)( m_composition.size() )), NULL, 0);
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 int		CIMEMgr::GetCandidate(DWORD index, char* text, int len)
 {
 	if(m_candidate.empty()) {
@@ -560,7 +560,7 @@ int		CIMEMgr::GetCandidate(DWORD index, char* text, int len)
 		} else {
 
 			if(m_bUnicodeIME) {
-				
+
 				wchar_t* wText = (wchar_t*)(&m_candidate[0] + candidateList->dwOffset[index]);
 
 				return ConvertString(m_codePage, wText, wcslen(wText), text, len);
@@ -585,7 +585,7 @@ int		CIMEMgr::GetCandidate(DWORD index, char* text, int len)
 		}
 	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 bool	CIMEMgr::GetCandidateList(CANDIDATELIST* candidateList)
 {
 	if(m_candidate.empty()) {
@@ -595,12 +595,12 @@ bool	CIMEMgr::GetCandidateList(CANDIDATELIST* candidateList)
 		return true;
 	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 int		CIMEMgr::GetReading(char* text, int len)
 {
 	return ConvertString(m_codePage, m_reading.c_str(), m_reading.size(), text, len);
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 int		CIMEMgr::ConvertString(UINT codePage, const wchar_t* wText, int wLen, char* text, int len)
 {
 	if(text == 0) {
@@ -615,163 +615,163 @@ int		CIMEMgr::ConvertString(UINT codePage, const wchar_t* wText, int wLen, char*
 		}
 	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 void CIMEMgr::CheckToggleState(HWND hWnd)
 {
-	/* Update Indicator */ 
-    switch (PRIMARYLANGID(m_langId)) 
+	/* Update Indicator */
+	switch (PRIMARYLANGID(m_langId))
 	{
-    case LANG_KOREAN:
-        m_bVerticalCandidate = false;
-        m_wszCurrIndicator = s_aszIndicator[INDICATOR_KOREAN];
-        break;
-
-    case LANG_JAPANESE:
-        m_bVerticalCandidate = true;
-        m_wszCurrIndicator = s_aszIndicator[INDICATOR_JAPANESE];
-        break;
-
-    case LANG_CHINESE:
-
-	    m_bVerticalCandidate = true;
-		switch(SUBLANGID(m_langId)) 
-		{
-        case SUBLANG_CHINESE_SIMPLIFIED:
-            m_bVerticalCandidate = m_dwId[0] == 0;
-            m_wszCurrIndicator = s_aszIndicator[INDICATOR_CHS];
-            break;
-
-        case SUBLANG_CHINESE_TRADITIONAL:
-            m_wszCurrIndicator = s_aszIndicator[INDICATOR_CHT];
-            break;
-
-        default:
-            m_wszCurrIndicator = s_aszIndicator[INDICATOR_NON_IME];
-            break;
-        }
-        break;
-
-    default:
-        m_wszCurrIndicator = s_aszIndicator[INDICATOR_NON_IME];
+	case LANG_KOREAN:
+		m_bVerticalCandidate = false;
+		m_wszCurrIndicator = s_aszIndicator[INDICATOR_KOREAN];
 		break;
-    }
 
-    if( m_wszCurrIndicator == s_aszIndicator[INDICATOR_NON_IME] )
-    {
-        char szLang[10];
-        GetLocaleInfoA( MAKELCID( m_langId, SORT_DEFAULT ), LOCALE_SABBREVLANGNAME, szLang, sizeof(szLang) );
-        m_wszCurrIndicator[0] = szLang[0];
-        m_wszCurrIndicator[1] = towlower( szLang[1] );
-    }
-	
-	/* Check Toggle State */ 
+	case LANG_JAPANESE:
+		m_bVerticalCandidate = true;
+		m_wszCurrIndicator = s_aszIndicator[INDICATOR_JAPANESE];
+		break;
+
+	case LANG_CHINESE:
+
+		m_bVerticalCandidate = true;
+		switch(SUBLANGID(m_langId))
+		{
+		case SUBLANG_CHINESE_SIMPLIFIED:
+			m_bVerticalCandidate = m_dwId[0] == 0;
+			m_wszCurrIndicator = s_aszIndicator[INDICATOR_CHS];
+			break;
+
+		case SUBLANG_CHINESE_TRADITIONAL:
+			m_wszCurrIndicator = s_aszIndicator[INDICATOR_CHT];
+			break;
+
+		default:
+			m_wszCurrIndicator = s_aszIndicator[INDICATOR_NON_IME];
+			break;
+		}
+		break;
+
+	default:
+		m_wszCurrIndicator = s_aszIndicator[INDICATOR_NON_IME];
+		break;
+	}
+
+	if( m_wszCurrIndicator == s_aszIndicator[INDICATOR_NON_IME] )
+	{
+		char szLang[10];
+		GetLocaleInfoA( MAKELCID( m_langId, SORT_DEFAULT ), LOCALE_SABBREVLANGNAME, szLang, sizeof(szLang) );
+		m_wszCurrIndicator[0] = szLang[0];
+		m_wszCurrIndicator[1] = towlower( szLang[1] );
+	}
+
+	/* Check Toggle State */
 	HIMC hIMC = ImmGetContext(hWnd);
 
-    if( hIMC ) {
+	if( hIMC ) {
 
 		bool bIme = ImmIsIME( m_hkl ) != 0;
 
-        if( ( PRIMARYLANGID(m_langId) == LANG_CHINESE ) && bIme ) 
+		if( ( PRIMARYLANGID(m_langId) == LANG_CHINESE ) && bIme )
 		{
-            DWORD dwConvMode, dwSentMode;
-			ImmGetConversionStatus(hIMC, &dwConvMode, &dwSentMode);
-            m_ImeState = ( dwConvMode & IME_CMODE_NATIVE ) ? IMEUI_STATE_ON : IMEUI_STATE_ENGLISH;
-
-        } else
-		if( ( PRIMARYLANGID(m_langId) == LANG_JAPANESE ) && bIme ) 
-		{			
 			DWORD dwConvMode, dwSentMode;
 			ImmGetConversionStatus(hIMC, &dwConvMode, &dwSentMode);
 			m_ImeState = ( dwConvMode & IME_CMODE_NATIVE ) ? IMEUI_STATE_ON : IMEUI_STATE_ENGLISH;
-				
-		} else 
+
+		} else
+		if( ( PRIMARYLANGID(m_langId) == LANG_JAPANESE ) && bIme )
 		{
-            m_ImeState = ( bIme && ImmGetOpenStatus(hIMC) != 0 ) ? IMEUI_STATE_ON : IMEUI_STATE_OFF;
-        }
+			DWORD dwConvMode, dwSentMode;
+			ImmGetConversionStatus(hIMC, &dwConvMode, &dwSentMode);
+			m_ImeState = ( dwConvMode & IME_CMODE_NATIVE ) ? IMEUI_STATE_ON : IMEUI_STATE_ENGLISH;
+
+		} else
+		{
+			m_ImeState = ( bIme && ImmGetOpenStatus(hIMC) != 0 ) ? IMEUI_STATE_ON : IMEUI_STATE_OFF;
+		}
 
 		ImmReleaseContext(hWnd, hIMC);
-        
+
 	} else {
 
-        m_ImeState = IMEUI_STATE_OFF;
+		m_ImeState = IMEUI_STATE_OFF;
 	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 void CIMEMgr::GetImeId()
 {
-    char    szTmp[1024];
+	char    szTmp[1024];
 
 	m_dwId[0] = m_dwId[1] = 0;
 
-    if(!((m_hkl==_CHT_HKL) || (m_hkl==_CHT_HKL2) || (m_hkl==_CHS_HKL)))
+	if(!((m_hkl==_CHT_HKL) || (m_hkl==_CHT_HKL2) || (m_hkl==_CHS_HKL)))
 		return;
-        
+
 	if ( !ImmGetIMEFileNameA( m_hkl, szTmp, ( sizeof(szTmp) / sizeof(szTmp[0]) ) - 1 ) )
-        return;
+		return;
 
-    if ( !_GetReadingString ) {
+	if ( !_GetReadingString ) {
 
-        if( ( CompareStringA( LCID_INVARIANT, NORM_IGNORECASE, szTmp, -1, CHT_IMEFILENAME1, -1 ) != CSTR_EQUAL ) &&
-            ( CompareStringA( LCID_INVARIANT, NORM_IGNORECASE, szTmp, -1, CHT_IMEFILENAME2, -1 ) != CSTR_EQUAL ) &&
-            ( CompareStringA( LCID_INVARIANT, NORM_IGNORECASE, szTmp, -1, CHT_IMEFILENAME3, -1 ) != CSTR_EQUAL ) &&
-            ( CompareStringA( LCID_INVARIANT, NORM_IGNORECASE, szTmp, -1, CHS_IMEFILENAME1, -1 ) != CSTR_EQUAL ) &&
-            ( CompareStringA( LCID_INVARIANT, NORM_IGNORECASE, szTmp, -1, CHS_IMEFILENAME2, -1 ) != CSTR_EQUAL ) ) {
+		if( ( CompareStringA( LCID_INVARIANT, NORM_IGNORECASE, szTmp, -1, CHT_IMEFILENAME1, -1 ) != CSTR_EQUAL ) &&
+			( CompareStringA( LCID_INVARIANT, NORM_IGNORECASE, szTmp, -1, CHT_IMEFILENAME2, -1 ) != CSTR_EQUAL ) &&
+			( CompareStringA( LCID_INVARIANT, NORM_IGNORECASE, szTmp, -1, CHT_IMEFILENAME3, -1 ) != CSTR_EQUAL ) &&
+			( CompareStringA( LCID_INVARIANT, NORM_IGNORECASE, szTmp, -1, CHS_IMEFILENAME1, -1 ) != CSTR_EQUAL ) &&
+			( CompareStringA( LCID_INVARIANT, NORM_IGNORECASE, szTmp, -1, CHS_IMEFILENAME2, -1 ) != CSTR_EQUAL ) ) {
 
-	        return;
-        }
-    }
+			return;
+		}
+	}
 
-    DWORD   dwVerHandle;
-    DWORD   dwVerSize = GetFileVersionInfoSize( szTmp, &dwVerHandle );
+	DWORD   dwVerHandle;
+	DWORD   dwVerSize = GetFileVersionInfoSize( szTmp, &dwVerHandle );
 
-    if( dwVerSize ) {
+	if( dwVerSize ) {
 
-        LPVOID  lpVerBuffer = alloca( dwVerSize );
+		LPVOID  lpVerBuffer = alloca( dwVerSize );
 
-        if( GetFileVersionInfo( szTmp, dwVerHandle, dwVerSize, lpVerBuffer ) ) {
+		if( GetFileVersionInfo( szTmp, dwVerHandle, dwVerSize, lpVerBuffer ) ) {
 
 			LPVOID  lpVerData;
 			UINT    cbVerData;
 
-            if( VerQueryValue( lpVerBuffer, "\\", &lpVerData, &cbVerData ) ) {
+			if( VerQueryValue( lpVerBuffer, "\\", &lpVerData, &cbVerData ) ) {
 
-                DWORD dwVer = ( (VS_FIXEDFILEINFO*)lpVerData )->dwFileVersionMS;
-                dwVer = ( dwVer & 0x00ff0000 ) << 8 | ( dwVer & 0x000000ff ) << 16;
-                if( _GetReadingString
-                    ||
-                    ( m_langId == LANG_CHT &&
-                        ( dwVer == MAKEIMEVERSION(4, 2) || 
-                        dwVer == MAKEIMEVERSION(4, 3) || 
-                        dwVer == MAKEIMEVERSION(4, 4) || 
-                        dwVer == MAKEIMEVERSION(5, 0) ||
-                        dwVer == MAKEIMEVERSION(5, 1) ||
-                        dwVer == MAKEIMEVERSION(5, 2) ||
-                        dwVer == MAKEIMEVERSION(6, 0) ) )
-                    ||
-                    ( m_langId == LANG_CHS &&
-                        ( dwVer == MAKEIMEVERSION(4, 1) ||
-                        dwVer == MAKEIMEVERSION(4, 2) ||
-                        dwVer == MAKEIMEVERSION(5, 3) ) ) ) {
+				DWORD dwVer = ( (VS_FIXEDFILEINFO*)lpVerData )->dwFileVersionMS;
+				dwVer = ( dwVer & 0x00ff0000 ) << 8 | ( dwVer & 0x000000ff ) << 16;
+				if( _GetReadingString
+					||
+					( m_langId == LANG_CHT &&
+						( dwVer == MAKEIMEVERSION(4, 2) ||
+						dwVer == MAKEIMEVERSION(4, 3) ||
+						dwVer == MAKEIMEVERSION(4, 4) ||
+						dwVer == MAKEIMEVERSION(5, 0) ||
+						dwVer == MAKEIMEVERSION(5, 1) ||
+						dwVer == MAKEIMEVERSION(5, 2) ||
+						dwVer == MAKEIMEVERSION(6, 0) ) )
+					||
+					( m_langId == LANG_CHS &&
+						( dwVer == MAKEIMEVERSION(4, 1) ||
+						dwVer == MAKEIMEVERSION(4, 2) ||
+						dwVer == MAKEIMEVERSION(5, 3) ) ) ) {
 
-                    m_dwId[0] = dwVer | m_langId;
-                    m_dwId[1] = ( (VS_FIXEDFILEINFO*)lpVerData )->dwFileVersionLS;
-                }
-            }
-        }
-    }
+					m_dwId[0] = dwVer | m_langId;
+					m_dwId[1] = ( (VS_FIXEDFILEINFO*)lpVerData )->dwFileVersionLS;
+				}
+			}
+		}
+	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 void CIMEMgr::SetupImeApi(HWND hWnd)
 {
-    char szImeFile[MAX_PATH + 1];
+	char szImeFile[MAX_PATH + 1];
 
-    _GetReadingString = NULL;
-    _ShowReadingWindow = NULL;
+	_GetReadingString = NULL;
+	_ShowReadingWindow = NULL;
 
 	if( ImmGetIMEFileNameA( m_hkl, szImeFile, sizeof(szImeFile)/sizeof(szImeFile[0]) - 1 ) != 0 ) {
 
 		if( m_hDllIme ) FreeLibrary( m_hDllIme );
-	    
+
 		m_hDllIme = LoadLibraryA( szImeFile );
 
 		if ( m_hDllIme ) {
@@ -790,37 +790,37 @@ void CIMEMgr::SetupImeApi(HWND hWnd)
 		}
 	}
 }
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/
 bool CIMEMgr::GetReadingWindowOrientation()
 {
-    bool bHorizontalReading = ( m_hkl == _CHS_HKL ) || ( m_hkl == _CHT_HKL2 ) || ( m_dwId[0] == 0 );
-    if( !bHorizontalReading && ( m_dwId[0] & 0x0000FFFF ) == LANG_CHT )
-    {
+	bool bHorizontalReading = ( m_hkl == _CHS_HKL ) || ( m_hkl == _CHT_HKL2 ) || ( m_dwId[0] == 0 );
+	if( !bHorizontalReading && ( m_dwId[0] & 0x0000FFFF ) == LANG_CHT )
+	{
 		char szRegPath[MAX_PATH] = { NULL, };
-        HKEY hKey;
-        DWORD dwVer = m_dwId[0] & 0xFFFF0000;
-        FLStrcpy( szRegPath, _countof( szRegPath ), "software\\microsoft\\windows\\currentversion\\" );
-        FLStrcat( szRegPath, _countof( szRegPath ), ( dwVer >= MAKEIMEVERSION( 5, 1 ) ) ? "MSTCIPH" : "TINTLGNT" );
-        LONG lRc = RegOpenKeyExA( HKEY_CURRENT_USER, szRegPath, 0, KEY_READ, &hKey );
-        if (lRc == ERROR_SUCCESS)
-        {
-            DWORD dwSize = sizeof(DWORD), dwMapping, dwType;
-            lRc = RegQueryValueExA( hKey, "Keyboard Mapping", NULL, &dwType, (PBYTE)&dwMapping, &dwSize );
-            if (lRc == ERROR_SUCCESS)
-            {
-                if ( ( dwVer <= MAKEIMEVERSION( 5, 0 ) && 
+		HKEY hKey;
+		DWORD dwVer = m_dwId[0] & 0xFFFF0000;
+		FLStrcpy( szRegPath, _countof( szRegPath ), "software\\microsoft\\windows\\currentversion\\" );
+		FLStrcat( szRegPath, _countof( szRegPath ), ( dwVer >= MAKEIMEVERSION( 5, 1 ) ) ? "MSTCIPH" : "TINTLGNT" );
+		LONG lRc = RegOpenKeyExA( HKEY_CURRENT_USER, szRegPath, 0, KEY_READ, &hKey );
+		if (lRc == ERROR_SUCCESS)
+		{
+			DWORD dwSize = sizeof(DWORD), dwMapping, dwType;
+			lRc = RegQueryValueExA( hKey, "Keyboard Mapping", NULL, &dwType, (PBYTE)&dwMapping, &dwSize );
+			if (lRc == ERROR_SUCCESS)
+			{
+				if ( ( dwVer <= MAKEIMEVERSION( 5, 0 ) &&
                        ( (BYTE)dwMapping == 0x22 || (BYTE)dwMapping == 0x23 ) )
                      ||
                      ( ( dwVer == MAKEIMEVERSION( 5, 1 ) || dwVer == MAKEIMEVERSION( 5, 2 ) ) &&
                        (BYTE)dwMapping >= 0x22 && (BYTE)dwMapping <= 0x24 )
                    )
-                {
-                    bHorizontalReading = true;
-                }
-            }
-            RegCloseKey( hKey );
-        }
-    }
+				{
+					bHorizontalReading = true;
+				}
+			}
+			RegCloseKey( hKey );
+		}
+	}
 
 	return bHorizontalReading;
 }
@@ -843,7 +843,7 @@ bool CIMEMgr::IsPhonetic()
 		if( m_hkl == _CHT_HKL3 )
 			return TRUE;
 	}
-	
+
 	return FALSE;
 }
 
@@ -854,7 +854,7 @@ bool CIMEMgr::IsUs()
 		if( m_hkl == _CHT_HKL4 )
 			return TRUE;
 	}
-	
+
 	return FALSE;
 }
 
@@ -867,18 +867,18 @@ bool CIMEMgr::IsUs()
 //   CWndCandList is a popup window that lets you select from those similar words.
 //
 ///////////////////////////////////////////////////////////////////
-CWndCandList::CWndCandList() 
-{ 
+CWndCandList::CWndCandList()
+{
 	m_nPageStart = 0;
 	m_nScrollPos = 0;
 	m_nLineSpace = 0;
 	m_ptWindowPos = 0;
-} 
-CWndCandList::~CWndCandList() 
-{ 
-} 
+}
+CWndCandList::~CWndCandList()
+{
+}
 void CWndCandList::UpdateCandList( CPoint windowPos )
-{ 
+{
 	CANDIDATELIST candidateList;
 
 	g_imeMgr.GetCandidateList(&candidateList);
@@ -893,7 +893,7 @@ void CWndCandList::UpdateCandList( CPoint windowPos )
 
 	if( m_nPageStart != nPageStart )
 	{
-		m_nPageStart = nPageStart; 
+		m_nPageStart = nPageStart;
 		g_imeMgr.NotifyIME( m_hWnd, NI_SETCANDIDATE_PAGESTART, 0, nPageStart );
 		// Calling ImmNotifeIME calls this function again. Then ResetContent above gets executed,
 		// so the scroll position is reset again. Since this part is executed last, the scroll position must be set here.
@@ -909,10 +909,10 @@ void CWndCandList::UpdateCandList( CPoint windowPos )
 
 	// get the longest string length
 	DWORD dwPreferNumPerPage = max(candidateList.dwPageSize, DEFAULT_CAND_NUM_PER_PAGE);
-	
+
 	int max_width = 0;
 
-	for( int i = 0; i < (int)( candidateList.dwCount ); i++ ) 
+	for( int i = 0; i < (int)( candidateList.dwCount ); i++ )
 	{
 		char buf[255];
 		int len = g_imeMgr.GetCandidate(i, buf+2, sizeof(buf)-3);
@@ -926,14 +926,14 @@ void CWndCandList::UpdateCandList( CPoint windowPos )
 		m_pFont->GetTextExtent( buf, &size, g_imeMgr.m_codePage );
 
 		max_width = max(max_width, size.cx);
-    }
+	}
 	m_ptWindowPos = windowPos;
 	CRect rect( 0, 0, max_width + 24, dwPreferNumPerPage * ( GetFontHeight() + m_nLineSpace ) + 10  );
 	rect.OffsetRect( windowPos.x, windowPos.y - rect.Height() );
 	SetWndRect( rect );
 	AdjustWndBase();
 	RestoreDeviceObjects();
-	
+
 	// Fill the count up to a multiple of 9.
 	int nDiv2 = 9 - ( candidateList.dwCount % 9 );
 	if( nDiv2 < 9 )
@@ -950,32 +950,32 @@ void CWndCandList::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
 	if( nChar == VK_ESCAPE )
 		Destroy();
 }
-void CWndCandList::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndCandList::OnDraw( C2DRender* p2DRender )
+{
 	p2DRender->SetFont(m_pFont);
 
 	WORD wOldCodePage = m_pFont->m_wCodePage;
 	m_pFont->m_wCodePage = g_imeMgr.m_codePage;
-	
+
 	CWndListBox::OnDraw( p2DRender );
 	int nMaxHeight = m_pFont->GetMaxHeight() + m_nLineSpace;
 
-    for ( int y = 0 ; y < 9; y++ ) 
+	for ( int y = 0 ; y < 9; y++ )
 	{
 		char buf[255];
 		FLSPrintf(buf, _countof( buf ), "%d:", y + 1);
 		p2DRender->TextOut( 2, 2 + y * nMaxHeight, buf, m_dwColor );//, lstrlen( buf ) );
-    }
+	}
 	if( m_nScrollPos != m_wndScrollBar.GetScrollPos() )
 	{
 		m_nScrollPos = m_wndScrollBar.GetScrollPos();
 		g_imeMgr.NotifyIME( m_hWnd, NI_SETCANDIDATE_PAGESTART, 0, m_nScrollPos );
 	}
 	m_pFont->m_wCodePage = wOldCodePage;
-} 
-void CWndCandList::OnInitialUpdate() 
-{ 
-	CWndListBox::OnInitialUpdate(); 
+}
+void CWndCandList::OnInitialUpdate()
+{
+	CWndListBox::OnInitialUpdate();
 
 	int nCount = 0, nNum = 0;
 
@@ -984,10 +984,10 @@ void CWndCandList::OnInitialUpdate()
 	if( nNum > 20 ) nNum = 20;
 	if( nNum < 5 ) nNum = 5;
 	SetWndRect( CRect( 0, 0, 150, nNum * ( GetFontHeight() + 3 ) + 8 ) );
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndCandList::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndCandList::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	SetTitle( _T( "World" ) );
 	CRect rect( 0, 0, 150, 200 );
 	CWndBase::Create( WBS_TOPMOST, rect, pWndParent, APP_COMMAND );
@@ -995,15 +995,15 @@ BOOL CWndCandList::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 	RestoreDeviceObjects();
 	// Open the window with the resource set up in Daisy.
 	return TRUE;
-} 
-void CWndCandList::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+}
+void CWndCandList::OnLButtonUp( UINT nFlags, CPoint point )
+{
 	CWndListBox::OnLButtonUp( nFlags, point );
 	// On click, notify the Ime that the currently selected item of the list box was chosen.
 	g_imeMgr.NotifyIME( m_hWnd, NI_SELECTCANDIDATESTR,0,GetCurSel());
 	// After selection, tell the Ime to close the similar-word list.
 	m_pParentWnd->PostMessage( WM_CLOSECANDIDATE );
-} 
+}
 void CWndCandList::OnKillFocus(CWndBase* pNewWnd)
 {
 	// Complete word composition when another window is clicked with the mouse cursor or the focus is changed.
@@ -1020,7 +1020,7 @@ void CWndCandList::OnKillFocus(CWndBase* pNewWnd)
 
 ///////////////////////////////////////////////////////////////////////////////
 // class CWndHCandList
-// 
+//
 ///////////////////////////////////////////////////////////////////////////////
 void CWndHCandList::UpdateCandList(CPoint windowPos)
 {
@@ -1031,14 +1031,14 @@ void CWndHCandList::UpdateCandList(CPoint windowPos)
 	int nPageStart = candidateList.dwSelection - (candidateList.dwSelection%9);
 
 	DWORD dwPreferNumPerPage = max(candidateList.dwPageSize, DEFAULT_CAND_NUM_PER_PAGE);
-	
+
 	m_maxWidth = 0;
 
 	DWORD dwPageEnd = min(candidateList.dwPageStart+candidateList.dwPageSize, candidateList.dwCount);
 
 	m_candidate.clear();
 
-	for( int i = candidateList.dwPageStart; i < (int)( dwPageEnd ); i++ ) 
+	for( int i = candidateList.dwPageStart; i < (int)( dwPageEnd ); i++ )
 	{
 		int len = 0;
 		char buf[255];
@@ -1049,11 +1049,11 @@ void CWndHCandList::UpdateCandList(CPoint windowPos)
 		m_candidate.push_back(std::string(buf, buf+len) );
 
 		SIZE size;
-		
+
 		m_pFont->GetTextExtent( buf, &size, g_imeMgr.m_codePage );
 
 		m_maxWidth = max(m_maxWidth, size.cx + 2);
-    }
+	}
 
 	CRect rect( 0, 0, m_maxWidth * (dwPageEnd-candidateList.dwPageStart) + 4, 16 );
 	rect.OffsetRect( windowPos.x, windowPos.y - rect.Height() );
@@ -1068,7 +1068,7 @@ BOOL CWndHCandList::Initialize( CWndBase* pWndParent, DWORD nType )
 void CWndHCandList::PaintFrame(C2DRender* p2DRender)
 {
 	CRect rect = GetWindowRect();
-	
+
 	m_pTheme->RenderWndTextFrame( p2DRender, &rect );
 }
 void CWndHCandList::OnDraw( C2DRender* p2DRender )
@@ -1096,7 +1096,7 @@ void CWndHCandList::OnDraw( C2DRender* p2DRender )
 }
 ///////////////////////////////////////////////////////////////////////////////
 // class CReadingList
-// 
+//
 // A ReadingList similar to CandidateList.
 ///////////////////////////////////////////////////////////////////////////////
 void CReadingList::UpdateReading(CPoint windowPos)
@@ -1145,7 +1145,7 @@ void CReadingList::OnDraw( C2DRender* p2DRender )
 
 	WORD wOldCodePage = m_pFont->m_wCodePage;
 	m_pFont->m_wCodePage = g_imeMgr.m_codePage;
-	
+
 	if(g_imeMgr.IsVerticalReading())
 	{
 		int x = 1;
@@ -1159,7 +1159,7 @@ void CReadingList::OnDraw( C2DRender* p2DRender )
 			text[next-begin] = 0;
 
 			SIZE size;
-			
+
 			m_pFont->GetTextExtent(text, &size, g_imeMgr.m_codePage);
 
 			p2DRender->TextOut(x + (16-size.cx)/2, y + (16-size.cy)/2, text, m_dwColor );
@@ -1167,8 +1167,8 @@ void CReadingList::OnDraw( C2DRender* p2DRender )
 			y += 16;
 			begin = next;
 		}
-	} 
-	else 
+	}
+	else
 	{
 		p2DRender->TextOut( 2, 1, m_reading.c_str(), m_dwColor );
 	}
@@ -1195,7 +1195,7 @@ CWndEdit::CWndEdit()
 	// override
 	m_bCaretVisible = TRUE;
 	m_byWndType = WTYPE_EDITCTRL;
-	
+
 	m_bEnableClipboard = TRUE;//FALSE;
 	m_pWndCandList = NULL;
 	m_pWndHCandList = NULL;
@@ -1290,7 +1290,7 @@ void CWndEdit::OnSetFocus(CWndBase* pOldWnd)
 	const PFLSHORTCUTKEY_CONTROL pShortcutKey = g_xKeyManager->GetShortcutKey_Control();
 
 	g_bKeyTable[ pShortcutKey->KeyUp 	] = FALSE;
-	g_bKeyTable[ pShortcutKey->KeyDown	] = FALSE;	
+	g_bKeyTable[ pShortcutKey->KeyDown	] = FALSE;
 	g_bKeyTable[ pShortcutKey->KeyLeft	] = FALSE;
 	g_bKeyTable[ pShortcutKey->KeyRight	] = FALSE;
 	g_bKeyTable[ pShortcutKey->KeyJump	] = FALSE;
@@ -1300,7 +1300,7 @@ void CWndEdit::OnSetFocus(CWndBase* pOldWnd)
 	if( m_bEnableModeChange )
 		EnableModeChange( TRUE );
 	else
-		EnableModeChange( FALSE ); 
+		EnableModeChange( FALSE );
 
 	if( m_bImeNativeMode )
 		SetNativeMode();
@@ -1342,7 +1342,7 @@ void CWndEdit::SetWndRect(CRect rectWnd, BOOL bOnSize )
 	m_rectClient = m_rectWindow;
  	m_rectClient.DeflateRect( 3, 3, 3, 0 );
 	if( m_wndScrollBar.IsVisible() )
-		m_rectClient.right -= 16; 
+		m_rectClient.right -= 16;
 	if( bOnSize )
 		OnSize( 0, m_rectClient.Width(), m_rectClient.Height() );
 }
@@ -1400,7 +1400,7 @@ void CWndEdit::DrawCaret(C2DRender* p2DRender)
 		pt1.y -= nPos;
 		if( m_timerCaret.GetLeftTime() < 500 )
 		{
-			if( PRIMARYLANGID( g_imeMgr.m_hkl ) == LANG_KOREAN && g_imeMgr.GetCompositon(NULL, 0) ) 
+			if( PRIMARYLANGID( g_imeMgr.m_hkl ) == LANG_KOREAN && g_imeMgr.GetCompositon(NULL, 0) )
 			{
 				char comp[64] = { NULL, };
 				int len = g_imeMgr.GetCompositon(comp, sizeof(comp));
@@ -1426,7 +1426,7 @@ void CWndEdit::DrawCaret(C2DRender* p2DRender)
 void CWndEdit::Empty()
 {
 	ClearAll();
-	m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this ); 
+	m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this );
 }
 
 void CWndEdit::OnKeyEnd()
@@ -1461,7 +1461,7 @@ LRESULT CWndEdit::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 	CWndBase::WindowProc( message, wParam, lParam );
 	switch( message )
 	{
-	case WM_CLOSECANDIDATE: 
+	case WM_CLOSECANDIDATE:
 		g_imeMgr.NotifyIME( m_hWnd, NI_CLOSECANDIDATE,0,0);
 		break;
 	}
@@ -1470,10 +1470,10 @@ LRESULT CWndEdit::WindowProc( UINT message, WPARAM wParam, LPARAM lParam )
 
 BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 {
-	if( !m_hWnd )//|| !m_bAct ) 
+	if( !m_hWnd )//|| !m_bAct )
 		return FALSE;
 	if( m_pWndCandList == NULL && m_pWndHCandList == NULL && m_pWndReadingList == NULL )
-	{		
+	{
 		if(GetFocusWnd() != GetFrameWnd())
 			return FALSE;
 		if(GetParentWnd()->GetFocusChild() != this)
@@ -1506,12 +1506,12 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 						if(!IsEmptyBlock())
 						{
 							DeleteBlock();
-						} 
+						}
 						else
 						{
 							m_dwBlockBegin = m_dwOffset;
 							m_dwBlockEnd = m_dwOffset;
-							if(KeyLeft()) 
+							if(KeyLeft())
 							{
 								m_dwBlockBegin = m_dwOffset;
 								DeleteBlock();
@@ -1534,16 +1534,16 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 						if(!IsEmptyBlock())
 						{
 							DeleteBlock();
-						} 
+						}
 						else
 						{
 							m_dwBlockBegin = m_dwOffset;
 							m_dwBlockEnd = m_dwOffset;
-							if(KeyRight()) 
+							if(KeyRight())
 							{
 								m_dwBlockEnd = m_dwOffset;
 								DeleteBlock();
-							}						
+							}
 						}
 						break;
 					}
@@ -1574,7 +1574,7 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 						}
 						CloseCandidate();
 						g_imeMgr.CancelComposition( m_hWnd );
-						m_pParentWnd->OnChildNotify( EN_RETURN, m_nIdWnd, (LRESULT*)this ); 
+						m_pParentWnd->OnChildNotify( EN_RETURN, m_nIdWnd, (LRESULT*)this );
 						return FALSE;
 					}
 				case VK_ESCAPE:
@@ -1600,19 +1600,19 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 	}
 
 	switch( msg )
-	{ 
+	{
 /*
-	case WM_INPUTLANGCHANGE:       // Reset the IME when the keyboard layout changes      
+	case WM_INPUTLANGCHANGE:       // Reset the IME when the keyboard layout changes
 		OnInputLangChange(wparam, lparam);
 		return TRUE;
 */
-    case WM_INPUTLANGCHANGE:       // Reset the IME when the keyboard layout changes
+	case WM_INPUTLANGCHANGE:       // Reset the IME when the keyboard layout changes
 		{
-			if( PRIMARYLANGID((WORD)lparam) != LANG_ENGLISH) 
+			if( PRIMARYLANGID((WORD)lparam) != LANG_ENGLISH)
 				OnInputLangChange(wparam,lparam);
 			else
 				::DefWindowProc(m_hWnd, WM_INPUTLANGCHANGE, wparam, lparam);
-			
+
 			return TRUE;
 		}
 	case WM_IME_STARTCOMPOSITION:     // Start of character composition. Get ready to receive the WM_IME_COMPOSITION message.
@@ -1622,7 +1622,7 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 
 			OnIMEStartComposition(wparam,lparam);
 		}
-		return TRUE;    
+		return TRUE;
 	case WM_IME_COMPOSITION:          // Get the string being composed or the completed string and display it on screen
 		{
 			if(!IsEmptyBlock())
@@ -1630,7 +1630,7 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 
 			OnIMEComposition(wparam,lparam);
 		}
-		return TRUE;    
+		return TRUE;
 	case WM_IME_ENDCOMPOSITION:          // End of character composition. Finish handling the composed string          break;
 		{
 			if(!IsEmptyBlock())
@@ -1640,19 +1640,19 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 			OnIMEEndComposition(wparam,lparam);
 			FLTRACE_LOG( PROGRAM_NAME, _T( "WM_IME_ENDCOMPOSITION" ) );
 		}
-		return TRUE;    
+		return TRUE;
 	case WM_IME_SETCONTEXT:						// Changed so that the composition window and the Chinese character conversion window are not displayed
 		OnIMESetContext(wparam,lparam);
-		return TRUE;     
-	case WM_IME_NOTIFY:        
+		return TRUE;
+	case WM_IME_NOTIFY:
 		OnIMENotify(wparam,lparam);
-		return TRUE;             
+		return TRUE;
 	case WM_IME_CONTROL:
 		OnIMEControl(wparam,lparam);
-		return TRUE;    
+		return TRUE;
 	case WM_IME_COMPOSITIONFULL:
 		OnIMECompositionFull(wparam,lparam);
-		return TRUE;    
+		return TRUE;
 	case WM_CHAR:
 #ifdef __IMPROVE_MAP_SYSTEM
 		{
@@ -1687,12 +1687,12 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 					if(!IsEmptyBlock())
 					{
 						DeleteBlock();
-					} 
+					}
 					else
 					{
 						m_dwBlockBegin = m_dwOffset;
 						m_dwBlockEnd = m_dwOffset;
-						if(KeyLeft()) 
+						if(KeyLeft())
 						{
 							m_dwBlockBegin = m_dwOffset;
 							DeleteBlock();
@@ -1712,16 +1712,16 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 					if(!IsEmptyBlock())
 					{
 						DeleteBlock();
-					} 
+					}
 					else
 					{
 						m_dwBlockBegin = m_dwOffset;
 						m_dwBlockEnd = m_dwOffset;
-						if(KeyRight()) 
+						if(KeyRight())
 						{
 							m_dwBlockEnd = m_dwOffset;
 							DeleteBlock();
-						}						
+						}
 					}
 					break;
 
@@ -1774,7 +1774,7 @@ BOOL CWndEdit::IsYouMessage(UINT msg,WPARAM wparam, LPARAM lparam)
 					}
 					CloseCandidate();
 					g_imeMgr.CancelComposition( m_hWnd );
-					m_pParentWnd->OnChildNotify( EN_RETURN, m_nIdWnd, (LRESULT*)this ); 
+					m_pParentWnd->OnChildNotify( EN_RETURN, m_nIdWnd, (LRESULT*)this );
 					return FALSE;
 				case VK_ESCAPE:
 					break;
@@ -1846,14 +1846,14 @@ void CWndEdit::SetNative()
 	g_imeMgr.SetOpenStatus(m_hWnd, TRUE);
 }
 ///////////////////////////////////////////////////////////////
-// private 
+// private
 void CWndEdit::DeleteBlock( )
 {
 	if( !IsEmptyBlock() )
 	{
 		CRect rect = GetClientRect();
 		m_string.Init( m_pFont, &rect );
-		
+
 		DWORD dwBlockBegin = min(m_dwBlockBegin, m_dwBlockEnd);
 		DWORD dwBlockEnd = max(m_dwBlockBegin, m_dwBlockEnd);
 
@@ -1862,7 +1862,7 @@ void CWndEdit::DeleteBlock( )
 		m_dwOffset = dwBlockBegin;
 		m_dwBlockBegin = m_dwBlockEnd = 0;
 
-		m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this ); 
+		m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this );
 	}
 }
 ///////////////////////////////////////////////////////////////
@@ -1872,8 +1872,8 @@ LONG CWndEdit::OnInputLangChange(WPARAM dwCommand, LPARAM dwData)
 	g_imeMgr.InputLangChange(m_hWnd, (HKL)dwData);
 
 	g_imeMgr.ClearComposition();
-	
-	m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this ); 
+
+	m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this );
 
 	return ::DefWindowProc(m_hWnd, WM_INPUTLANGCHANGE, dwCommand, dwData);
 }
@@ -1899,7 +1899,7 @@ LONG CWndEdit::OnIMEComposition(WPARAM dwCommand, LPARAM dwData)
 
 	if (dwData & GCS_RESULTSTR)
 		GetResultString();
-	
+
 	if (dwData & GCS_COMPSTR)
 		GetCompString(dwData);
 
@@ -1932,25 +1932,25 @@ LONG CWndEdit::OnIMECompositionFull(WPARAM dwCommand, LPARAM dwData)
 // WM_IME_NOTIFY
 LONG CWndEdit::OnIMENotify(WPARAM dwCommand, LPARAM dwData)
 {
-    switch (dwCommand) {
-        case IMN_OPENCANDIDATE:
+	switch (dwCommand) {
+		case IMN_OPENCANDIDATE:
  			return OpenCandidate();
 
-        case IMN_CLOSECANDIDATE:
+		case IMN_CLOSECANDIDATE:
 			return CloseCandidate();
 
-        case IMN_CHANGECANDIDATE:
+		case IMN_CHANGECANDIDATE:
 			return ChangeCandidate();
 
 		case IMN_SETCONVERSIONMODE:
-        case IMN_SETOPENSTATUS:
+		case IMN_SETOPENSTATUS:
 			{
 /*
-				if( PRIMARYLANGID((WORD)dwData) != LANG_ENGLISH) 
+				if( PRIMARYLANGID((WORD)dwData) != LANG_ENGLISH)
 					OnInputLangChange(dwCommand,dwData);
 				else
 					::DefWindowProc(m_hWnd, WM_INPUTLANGCHANGE, dwCommand, dwData);
-*/				
+*/
 				g_imeMgr.CheckToggleState(m_hWnd);
 
 				return SetOpenStatus();
@@ -1968,7 +1968,7 @@ LONG CWndEdit::OnIMENotify(WPARAM dwCommand, LPARAM dwData)
 			break;
 
 	}
-    return ::DefWindowProc(m_hWnd,WM_IME_NOTIFY, dwCommand, dwData);
+	return ::DefWindowProc(m_hWnd,WM_IME_NOTIFY, dwCommand, dwData);
 }
 // WM_IME_CONTROL
 LONG CWndEdit::OnIMEControl(WPARAM dwCommand, LPARAM dwData)
@@ -1984,10 +1984,10 @@ void CWndEdit::OnChar_(UINT nChar)
 	{
 		if(PRIMARYLANGID(g_imeMgr.m_hkl) == LANG_CHINESE && SUBLANGID(g_imeMgr.m_langId) == SUBLANG_CHINESE_TRADITIONAL) //Hong Kong Quick IME related m_stringBack update
 			m_stringBack = m_string;
-		
+
 		return;
 	}
-	
+
 	if( nChar == 3 ) // CTRL-C : copy
 	{
 		if( m_dwBlockBegin != m_dwBlockEnd  && m_bEnableClipboard)
@@ -2012,17 +2012,17 @@ void CWndEdit::OnChar_(UINT nChar)
 		{
 			buf = new CHAR[ dwSize + 1 ];
 			CClipboard::GetText( buf, dwSize + 1 );
-			buf[ dwSize ] = 0; 
+			buf[ dwSize ] = 0;
 			CRect rect = GetClientRect();
 			m_string.Init( m_pFont, &rect );//, IsWndStyle( EBS_AUTOHSCROLL ), IsWndStyle( EBS_AUTOVSCROLL ) );
-			
+
 			if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 				m_string.Insert( m_dwOffset, buf, EDIT_COLOR, 0, g_imeMgr.m_codePage );
 			if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 				m_string.Insert( m_dwOffset, buf, m_dwColor, 0, g_imeMgr.m_codePage );
 
 			m_dwOffset += dwSize - 1;
-			m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this ); 
+			m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this );
 			SAFE_DELETE( buf );
 		}
 		return;
@@ -2045,7 +2045,7 @@ void CWndEdit::OnChar_(UINT nChar)
 
 			if(m_dwOffset)
 				prevChar = (BYTE)m_string.GetAt(m_dwOffset-1);
-			else 
+			else
 				prevChar = 0;
 
 			if(!IsComposibleTh(prevChar, nChar, 1) )
@@ -2059,13 +2059,13 @@ void CWndEdit::OnChar_(UINT nChar)
 			m_string.Insert( m_dwOffset, nChar, EDIT_COLOR, 0, g_imeMgr.m_codePage );
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 			m_string.Insert( m_dwOffset, nChar, m_dwColor, 0, g_imeMgr.m_codePage );
-		
+
 		m_dwOffset++;
 
 		if(PRIMARYLANGID(g_imeMgr.m_hkl) == LANG_CHINESE && SUBLANGID(g_imeMgr.m_langId) == SUBLANG_CHINESE_TRADITIONAL && isgraph(nChar)) //Hong Kong Quick IME related m_stringBack update
 			m_stringBack = m_string;
-		
-		m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this ); 
+
+		m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this );
 	}
 	CPoint ptCaret = OffsetToPoint( m_dwOffset, m_szCaret, _countof( m_szCaret ) );
 	SetCaretPos( ptCaret );
@@ -2079,8 +2079,8 @@ BOOL CWndEdit::GetResultString()
 		return TRUE;
 	}
 #endif // __IMPROVE_MAP_SYSTEM
-    DWORD	len = g_imeMgr.GetResult(NULL, 0);
-    LPSTR	str = (LPSTR)_alloca(len + 1);
+	DWORD	len = g_imeMgr.GetResult(NULL, 0);
+	LPSTR	str = (LPSTR)_alloca(len + 1);
 
 	g_imeMgr.GetResult(str, len);
 	str[len] = 0;
@@ -2089,7 +2089,7 @@ BOOL CWndEdit::GetResultString()
 	m_string = m_stringBack;
 	CRect rect = GetClientRect();
 	m_string.Init( m_pFont, &rect );
-	
+
 	for( int i = 0 ; i < (int)( len ); i++)
 	{
 		if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
@@ -2099,7 +2099,7 @@ BOOL CWndEdit::GetResultString()
 	}
 	m_dwOffset+=len;
 
-	m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this ); 
+	m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this );
 	CPoint ptCaret = OffsetToPoint( m_dwOffset, m_szCaret, _countof( m_szCaret ) );
 	SetCaretPos( ptCaret );
 	m_stringBack = m_string;
@@ -2109,11 +2109,11 @@ BOOL CWndEdit::GetResultString()
 // GCS_COMPSTR
 BOOL CWndEdit::GetCompString(LONG flag)
 {
-    int len = g_imeMgr.GetCompositon(NULL, 0);
-    LPSTR str = (LPSTR)_alloca(len);
-    BYTE* attr = (BYTE*)_alloca(len);
+	int len = g_imeMgr.GetCompositon(NULL, 0);
+	LPSTR str = (LPSTR)_alloca(len);
+	BYTE* attr = (BYTE*)_alloca(len);
 
-    g_imeMgr.GetCompositon(str, len);
+	g_imeMgr.GetCompositon(str, len);
 
 	if (flag & GCS_COMPATTR) {
 		g_imeMgr.GetAttribute(attr, len);
@@ -2123,7 +2123,7 @@ BOOL CWndEdit::GetCompString(LONG flag)
 
 	int curPos = (flag & GCS_CURSORPOS) ? g_imeMgr.GetCursorPos() : 0;
 
-	/* Update m_string */ 
+	/* Update m_string */
 	m_string = m_stringBack;
 
 	CRect rect = GetClientRect();
@@ -2163,8 +2163,8 @@ BOOL CWndEdit::GetCompString(LONG flag)
 	}
 
 	m_ptInputPos = OffsetToPoint( m_dwOffset + inputPos, m_szCaret, _countof( m_szCaret ) );
-	
-	m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this ); 
+
+	m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this );
 	CPoint ptCaret = OffsetToPoint( m_dwOffset + curPos, m_szCaret, _countof( m_szCaret ) );
 
 	SetCaretPos( ptCaret );
@@ -2176,7 +2176,7 @@ BOOL CWndEdit::OpenCandidate()
 {
   	if(g_imeMgr.IsVerticalCandidate())
 	{
-		if(m_pWndCandList == NULL) 
+		if(m_pWndCandList == NULL)
 		{
  			m_bKeepComposition = TRUE;
 			m_pWndCandList = new CWndCandList;
@@ -2186,7 +2186,7 @@ BOOL CWndEdit::OpenCandidate()
 	}
 	else
 	{
-		if(m_pWndHCandList == NULL) 
+		if(m_pWndHCandList == NULL)
 		{
 			m_bKeepComposition = TRUE;
 			m_pWndHCandList = new CWndHCandList;
@@ -2237,7 +2237,7 @@ BOOL CWndEdit::CloseCandidate()
 		m_pWndHCandList->Destroy();
 
 	g_imeMgr.ClearCandidate();
-	
+
 	return TRUE;
 }
 
@@ -2295,7 +2295,7 @@ bool CWndEdit::KeyLeft()
 	}
 
 	m_dwOffset = iter - begin;
-	return false;		
+	return false;
 }
 bool CWndEdit::KeyRight()
 {
@@ -2316,7 +2316,7 @@ bool CWndEdit::KeyRight()
 	}
 
 	m_dwOffset = iter - begin;
-	return false;		
+	return false;
 }
 void CWndEdit::ClearAll()
 {
@@ -2368,4 +2368,4 @@ void		CWndEdit::SetTextSelectBlock(DWORD dwBegin,DWORD dwEnd)
 	m_dwBlockEnd = dwEnd;
 }
 
-/*----------------------------------------------------------------------------*/ 
+/*----------------------------------------------------------------------------*/

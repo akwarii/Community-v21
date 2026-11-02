@@ -166,5 +166,3 @@ unsigned __int64	FLTextFile::Size()	const
 {
 	return m_cFile.Size();
 }
-
-

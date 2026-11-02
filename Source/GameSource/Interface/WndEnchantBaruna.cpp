@@ -6,7 +6,7 @@
 
 //--------------------------------------------------------------------------------------------------------------
 //CWndEnchantBaruna
-CWndEnchantBaruna::CWndEnchantBaruna( ) : 
+CWndEnchantBaruna::CWndEnchantBaruna( ) :
 m_dwDeltaTime( 0 ),
 m_bSendPacket(FALSE)
 {
@@ -30,7 +30,7 @@ void CWndEnchantBaruna::OnDestroy()
 				m_pItem[i]->SetExtra(0);
 		}
 	}
-	
+
 }
 
 
@@ -58,25 +58,25 @@ void CWndEnchantBaruna::OnLButtonDblClk( UINT nFlags, CPoint point)
 		if( m_pItem[N_OFFERSEED] != NULL &&
 			m_pItem[N_ITEM] != NULL )
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( TRUE );
 		}
-		else 
+		else
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( FALSE );
 		}
 	}
 }
 
-void CWndEnchantBaruna::OnDraw( C2DRender* p2DRender ) 
-{ 
-	
+void CWndEnchantBaruna::OnDraw( C2DRender* p2DRender )
+{
+
 //#ifdef BARUNA_ULTIMATE_UPDATE
-//		
-//		
-//	
-//	
+//
+//
+//
+//
 //#endif
 
 	for( int i = 0; i <= N_ITEM; ++i )
@@ -86,7 +86,7 @@ void CWndEnchantBaruna::OnDraw( C2DRender* p2DRender )
 				p2DRender->RenderTexture( m_rectSlot_EnchantBaruna[i].TopLeft(), m_pItem[i]->GetTexture() );
 		}
 	}
-} 
+}
 
 //---------------------------------------------------------------------------------------------------------
 void CWndEnchantBaruna::InitCtrl()
@@ -98,9 +98,9 @@ void CWndEnchantBaruna::InitCtrl()
 	pBtnOK->EnableWindow( FALSE );
 }
 
-void CWndEnchantBaruna::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndEnchantBaruna::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndStatic* pWndSlot1 = (CWndStatic*)GetDlgItem( WIDC_STATIC2 );
 	CWndStatic* pWndSlot2 = (CWndStatic*)GetDlgItem( WIDC_STATIC3 );
@@ -113,8 +113,8 @@ void CWndEnchantBaruna::OnInitialUpdate()
 	m_rectSlot_EnchantBaruna[N_ITEM]= pWndSlot2->GetWndRect( );
 	m_rectSlot_EnchantBaruna[N_OFFERSEED] = pWndSlot3->GetWndRect( );
 //#ifdef BARUNA_ULTIMATE_UPDATE
-//#endif	
-	
+//#endif
+
 	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -122,21 +122,21 @@ void CWndEnchantBaruna::OnInitialUpdate()
 	Move( point );
 	MoveParentCenter();
 	InitCtrl();
-} 
+}
 
 // Calling this function for the first time opens the window.
-BOOL CWndEnchantBaruna::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndEnchantBaruna::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BARUNA_ENCHANT, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndEnchantBaruna::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndEnchantBaruna::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( EN_RETURN == message )
 	{
 		DoModalConfirm( );
-		return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+		return CWndNeuz::OnChildNotify( message, nID, pLResult );
 	}
 
 	switch( nID )
@@ -150,11 +150,11 @@ BOOL CWndEnchantBaruna::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndEnchantBaruna::DoModalConfirm( )
-{	
+{
 	if( m_pItem[N_ITEM] == NULL)
 		return;
 
@@ -170,7 +170,7 @@ void CWndEnchantBaruna::DoModalConfirm( )
 		CWndConfirmVis* pWnd = g_WndMng.m_pWndConfirmVis;
 		if( pWnd )
 		{
-			pWnd->m_eSection = CWndConfirmVis::ETC_BARUNASMELT_NOTICE;	
+			pWnd->m_eSection = CWndConfirmVis::ETC_BARUNASMELT_NOTICE;
 			pWnd->m_dwItemIndex = 	m_pItem[N_ITEM]->m_dwItemId;
 			pWnd->Initialize( this );
 
@@ -192,7 +192,7 @@ BOOL CWndEnchantBaruna::SendPacket( )
 	m_bSendPacket = TRUE;
 
 	FLPacketItemUpgradeGeneralEnchantReq kPacket;
-	
+
 	kPacket.dwMainItemObjID			= m_pItem[N_ITEM]->m_dwObjId;			//Item
 	kPacket.dwMaterialItemObjID		= m_pItem[N_OFFERSEED]->m_dwObjId;		//Material
 	kPacket.dwProtectionItemObjID	= m_pItem[N_CHASHITEM] == NULL ? NULL_ID : m_pItem[N_CHASHITEM]->m_dwObjId;	//Cash
@@ -207,18 +207,18 @@ BOOL CWndEnchantBaruna::SendPacket( )
 	CWndButton* pBtn = ( CWndButton* )GetDlgItem( WIDC_BUTTON1 );
 	if( pBtn )
 		pBtn->EnableWindow( FALSE );
-	
+
 	return	TRUE;
 }
 //#ifdef BARUNA_ULTIMATE_UPDATE
 //BOOL CWndEnchantBaruna::SendUltimatePacket()
 //
 //	FLPacketItemUpgradeUltimateTransReq kPacket;
-//	
 //
 //
 //
-//	
+//
+//
 //#endif
 
 void CWndEnchantBaruna::ReceivedPacket( )
@@ -250,7 +250,7 @@ BOOL CWndEnchantBaruna::SetItem(FLItemElem* pItemElem)
 		return FALSE;
 
 
-	if( pProp->IsBaruna() && pItemElem->GetAbilityOption() < MAX_BARUNA_ENCHANT_LEVEL)	
+	if( pProp->IsBaruna() && pItemElem->GetAbilityOption() < MAX_BARUNA_ENCHANT_LEVEL)
 	{
 		if( m_pItem[N_ITEM] )
 			m_pItem[N_ITEM]->SetExtra ( 0 );
@@ -264,7 +264,7 @@ BOOL CWndEnchantBaruna::SetItem(FLItemElem* pItemElem)
 		pItemElem->SetExtra(pItemElem->GetExtra() + 1);
 		m_pItem[N_CHASHITEM] = pItemElem;
 	}
-	else if( IK3_OPERCID == pProp->dwItemKind3 )	
+	else if( IK3_OPERCID == pProp->dwItemKind3 )
 	{
 		if( m_pItem[N_OFFERSEED] )
 			m_pItem[N_OFFERSEED]->SetExtra ( 0 );
@@ -274,17 +274,17 @@ BOOL CWndEnchantBaruna::SetItem(FLItemElem* pItemElem)
 	else
 		return FALSE;
 
-	
-	
 
-	if( m_pItem[N_OFFERSEED] != NULL && 
+
+
+	if( m_pItem[N_OFFERSEED] != NULL &&
 		m_pItem[N_ITEM] != NULL )
 	{
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BUTTON1 );
 		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
-	
+
 	return TRUE;
 }
 
@@ -299,11 +299,11 @@ BOOL CWndEnchantBaruna::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 	// Allow only items from the inventory
 	//gmpbigsun( 20101116 ) : Added portable bag check
-	if( APP_INVENTORY != pWndFrame->GetWndId( ) && APP_BAG_EX != pWndFrame->GetWndId( ) )			
+	if( APP_INVENTORY != pWndFrame->GetWndId( ) && APP_BAG_EX != pWndFrame->GetWndId( ) )
 	{
 		return FALSE;
 	}
-	
+
 	//check valid item
 	FLItemElem* pItem;
 	pItem = g_pPlayer->m_Inventory.GetAtId( pShortcut->m_dwId );
@@ -316,7 +316,7 @@ BOOL CWndEnchantBaruna::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 //#ifdef BARUNA_ULTIMATE_UPDATE
 //	FLItemElem* pMainItem;
-//	
+//
 //#endif
 	//check slot
 	if( PtInRect( &m_rectSlot_EnchantBaruna[N_CHASHITEM], point ) )		// cash item
@@ -335,56 +335,56 @@ BOOL CWndEnchantBaruna::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			return FALSE;
 		}
 	}
-	else 
+	else
 	if( PtInRect( &m_rectSlot_EnchantBaruna[N_ITEM], point ) )		//item( weapon )
 	{
 		if( pItem->GetAbilityOption() >= MAX_BARUNA_ENCHANT_LEVEL )
 			return FALSE;
 
-		if( pProp->IsBaruna() )	
+		if( pProp->IsBaruna() )
 		{
 			pItem->SetExtra(pItem->GetExtra() + 1);
 			m_pItem[N_ITEM] = pItem;
 		}
-		else						
+		else
 		{
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"You must register a Baruna item
-			return FALSE; 
+			return FALSE;
 		}
 	}
-	else 
+	else
 	if( PtInRect( &m_rectSlot_EnchantBaruna[N_OFFERSEED], point ) )		//offerseed
 	{
 //#ifdef BARUNA_ULTIMATE_UPDATE
 //#endif
-		if( IK3_OPERCID == pProp->dwItemKind3 )	
+		if( IK3_OPERCID == pProp->dwItemKind3 )
 		{
 			pItem->SetExtra(pItem->GetExtra() + 1);
 			m_pItem[N_OFFERSEED] = pItem;
 		}
-		else								
-		{ 
+		else
+		{
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT02) ); //Register the Offer Seed item!
 			return FALSE;
 		}
 	}
 
-	
+
 
 	//check enable button OK
 //#ifdef BARUNA_ULTIMATE_UPDATE
 //
-//	
+//
 //#endif
-	
-	if( m_pItem[N_OFFERSEED] != NULL && 
+
+	if( m_pItem[N_OFFERSEED] != NULL &&
 		m_pItem[N_ITEM] != NULL )
 	{
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BUTTON1 );
 		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
-	else 
+	else
 		return TRUE;
 
 	return TRUE;
@@ -393,7 +393,7 @@ BOOL CWndEnchantBaruna::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 #ifdef BARUNA_ULTIMATE_UPDATE
 //--------------------------------------------------------------------------------------------------------------
 //CWndBarunaUltimateTrans
-CWndBarunaUltimateTrans::CWndBarunaUltimateTrans( ) : 
+CWndBarunaUltimateTrans::CWndBarunaUltimateTrans( ) :
 m_dwDeltaTime( 0 ),
 m_bSendPacket(FALSE)
 {
@@ -426,34 +426,34 @@ void CWndBarunaUltimateTrans::OnLButtonDblClk( UINT nFlags, CPoint point)
 			m_objID_Baruna[N_ITEM] != NULL_ID &&
 			m_objID_Baruna[N_JEWELRY] != NULL_ID)
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( TRUE );
 		}
-		else 
+		else
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( FALSE );
 		}
 	}
 }
 
-void CWndBarunaUltimateTrans::OnDraw( C2DRender* p2DRender ) 
-{ 
-	
-	
+void CWndBarunaUltimateTrans::OnDraw( C2DRender* p2DRender )
+{
+
+
 	for( int i = 0; i <= N_JEWELRY; ++i )
 	{
 		if( m_objID_Baruna[ i ] != NULL_ID )
 		{
 			FLItemElem* pItem;
-		
+
 			pItem = g_pPlayer->m_Inventory.GetAtId( m_objID_Baruna[ i ] );
-		
+
 			if( IsUsableItem( pItem ) )
 				p2DRender->RenderTexture( m_rectSlot_Baruna[i].TopLeft(), pItem->GetTexture() );
 		}
 	}
-} 
+}
 
 //---------------------------------------------------------------------------------------------------------
 void CWndBarunaUltimateTrans::InitCtrl()
@@ -466,9 +466,9 @@ void CWndBarunaUltimateTrans::InitCtrl()
 
 	pBtnOK->EnableWindow( FALSE );
 }
-void CWndBarunaUltimateTrans::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndBarunaUltimateTrans::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndStatic* pWndSlot1 = (CWndStatic*)GetDlgItem( WIDC_STATIC2 );
 	CWndStatic* pWndSlot2 = (CWndStatic*)GetDlgItem( WIDC_STATIC3 );
@@ -481,7 +481,7 @@ void CWndBarunaUltimateTrans::OnInitialUpdate()
 	m_rectSlot_Baruna[N_ITEM]= pWndSlot2->GetWndRect( );
 	m_rectSlot_Baruna[N_JEWELRY] = pWndSlot3->GetWndRect( );
 
-	
+
 	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -489,21 +489,21 @@ void CWndBarunaUltimateTrans::OnInitialUpdate()
 	Move( point );
 	MoveParentCenter();
 	InitCtrl();
-} 
+}
 
 // Calling this function for the first time opens the window.
-BOOL CWndBarunaUltimateTrans::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndBarunaUltimateTrans::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BARUNA_ULTIMATETRANS, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndBarunaUltimateTrans::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndBarunaUltimateTrans::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( EN_RETURN == message )
 	{
 		DoModalConfirm( );
-		return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+		return CWndNeuz::OnChildNotify( message, nID, pLResult );
 	}
 
 	switch( nID )
@@ -517,15 +517,15 @@ BOOL CWndBarunaUltimateTrans::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndBarunaUltimateTrans::DoModalConfirm( )
 {
 	FLItemElem* pItem;
-	
+
 	pItem = g_pPlayer->m_Inventory.GetAtId( m_objID_Baruna[N_ITEM] );
-	
+
 	if( !pItem )
 		return;
 
@@ -545,7 +545,7 @@ BOOL CWndBarunaUltimateTrans::SendPacket()
 	m_bSendPacket = TRUE;
 
 	FLPacketItemUpgradeUltimateTransReq kPacket;
-	
+
 	kPacket.dwMainItemObjID			= m_objID_Baruna[N_ITEM];			//Item
 	kPacket.dwMaterialItemObjID1	= m_objID_Baruna[N_OFFERSEED];		//Material1
 	kPacket.dwMaterialItemObjID2	= m_objID_Baruna[N_JEWELRY];		//Material2
@@ -560,7 +560,7 @@ BOOL CWndBarunaUltimateTrans::SendPacket()
 	CWndButton* pBtn = ( CWndButton* )GetDlgItem( WIDC_BUTTON1 );
 	if( pBtn )
 		pBtn->EnableWindow( FALSE );
-	
+
 	return	TRUE;
 }
 
@@ -587,11 +587,11 @@ BOOL CWndBarunaUltimateTrans::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 	// Allow only items from the inventory
 	//gmpbigsun( 20101116 ) : Added portable bag check
-	if( APP_INVENTORY != pWndFrame->GetWndId( ) && APP_BAG_EX != pWndFrame->GetWndId( ) )			
+	if( APP_INVENTORY != pWndFrame->GetWndId( ) && APP_BAG_EX != pWndFrame->GetWndId( ) )
 	{
 		return FALSE;
 	}
-	
+
 	//check valid item
 	FLItemElem* pItem;
 	pItem = g_pPlayer->m_Inventory.GetAtId( pShortcut->m_dwId );
@@ -615,39 +615,39 @@ BOOL CWndBarunaUltimateTrans::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			return FALSE;
 		}*/
 	}
-	else 
+	else
 	if( PtInRect( &m_rectSlot_Baruna[N_ITEM], point ) )		//item( weapon )
 	{
-		if( pProp->IsBaruna( ) )	
+		if( pProp->IsBaruna( ) )
 			m_objID_Baruna[N_ITEM] = pShortcut->m_dwId;
-		else						
+		else
 		{
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT01) ); //"You must register a Baruna item
-			return FALSE; 
+			return FALSE;
 		}
 	}
-	else 
+	else
 	if( PtInRect( &m_rectSlot_Baruna[N_OFFERSEED], point ) )		//offerseed
 	{
 
-		if( IK3_OPERCID == pProp->dwItemKind3 )	
-			m_objID_Baruna[N_OFFERSEED] = pShortcut->m_dwId; 
-		else								
-		{ 
+		if( IK3_OPERCID == pProp->dwItemKind3 )
+			m_objID_Baruna[N_OFFERSEED] = pShortcut->m_dwId;
+		else
+		{
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_NEWSMELT02) ); //Register the Offer Seed item!
 			return FALSE;
 		}
 	}
 
-	
-	if( m_objID_Baruna[N_OFFERSEED] != NULL_ID && 
+
+	if( m_objID_Baruna[N_OFFERSEED] != NULL_ID &&
 		m_objID_Baruna[N_ITEM] != NULL_ID )
 	{
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BUTTON1 );
 		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
-	else 
+	else
 		return TRUE;
 
 	return TRUE;
@@ -692,42 +692,42 @@ void CWndProduceOfferSeed::OnLButtonDblClk( UINT nFlags, CPoint point)
 		{
 			m_pItem[N_CID]->SetExtra ( 0 );
 			m_pItem[N_CID] = NULL;
-		} 
+		}
 		else if( PtInRect( &m_rectSlot[N_MEAL], point ) && m_pItem[N_MEAL])
 		{
 			m_pItem[N_MEAL]->SetExtra ( 0 );
 			m_pItem[N_MEAL] = NULL;
-		} 
+		}
 
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
 		if( m_pItem[N_OFFER] && m_pItem[N_CID] && m_pItem[N_MEAL])
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( TRUE );
 		}
-		else 
+		else
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( FALSE );
 		}
 	}
 }
 
 
-void CWndProduceOfferSeed::OnDraw( C2DRender* p2DRender ) 
+void CWndProduceOfferSeed::OnDraw( C2DRender* p2DRender )
 {
 	for( int i = 0; i <= N_MEAL; ++i )
 	{
 		if( m_pItem[ i ] )
-		{	
+		{
 			p2DRender->RenderTexture( m_rectSlot[i].TopLeft(), m_pItem[ i ]->GetTexture() );
 		}
 	}
-} 
+}
 
-void CWndProduceOfferSeed::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndProduceOfferSeed::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndStatic* pWndSlot1 = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	CWndStatic* pWndSlot2 = (CWndStatic*)GetDlgItem( WIDC_STATIC2 );
@@ -756,21 +756,21 @@ void CWndProduceOfferSeed::OnInitialUpdate()
 	}
 
 	pBtnOK->EnableWindow( FALSE );
-} 
+}
 
 // Calling this function for the first time opens the window.
-BOOL CWndProduceOfferSeed::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndProduceOfferSeed::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BARUNA_OFFERSEED, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndProduceOfferSeed::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndProduceOfferSeed::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( EN_RETURN == message )
 	{
 		SendPacket();
-		return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+		return CWndNeuz::OnChildNotify( message, nID, pLResult );
 	}
 
 	switch( nID )
@@ -784,8 +784,8 @@ BOOL CWndProduceOfferSeed::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CWndProduceOfferSeed::SendPacket( )
 {
@@ -834,26 +834,26 @@ BOOL CWndProduceOfferSeed::SetItem(FLItemElem* pItem)
 		if( m_pItem[N_OFFER] )
 			m_pItem[N_OFFER]->SetExtra ( 0 );
 		pItem->SetExtra(pItem->GetExtra() + 1);
-		m_pItem[N_OFFER] = pItem; 
+		m_pItem[N_OFFER] = pItem;
 	}
 	else if( IK3_CID == pProp->dwItemKind3 )
 	{
 		if( m_pItem[N_CID] )
 			m_pItem[N_CID]->SetExtra ( 0 );
 		pItem->SetExtra(pItem->GetExtra() + 1);
-		m_pItem[N_CID] = pItem; 
+		m_pItem[N_CID] = pItem;
 	}
 	else if( IK3_MEAL == pProp->dwItemKind3 )
 	{
 		if( m_pItem[N_MEAL] )
 			m_pItem[N_MEAL]->SetExtra ( 0 );
 		pItem->SetExtra(pItem->GetExtra() + 1);
-		m_pItem[N_MEAL] = pItem; 
+		m_pItem[N_MEAL] = pItem;
 	}
 	else
 		return FALSE;
 
-	
+
 	if( m_pItem[N_OFFER] && m_pItem[N_CID] && m_pItem[N_MEAL] )
 	{
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BUTTON1 );
@@ -878,7 +878,7 @@ BOOL CWndProduceOfferSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	{
 		FLItemElem* pItem;
 		pItem = g_pPlayer->m_Inventory.GetAtId( pShortcut->m_dwId );
-		
+
 		if( !IsUsableItem( pItem ) )
 			return FALSE;
 
@@ -888,35 +888,35 @@ BOOL CWndProduceOfferSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
        	//check slot
 		if( PtInRect( &m_rectSlot[N_OFFER], point ) )		// offer
-		{	
+		{
 			if( IK3_OPER == pProp->dwItemKind3 )
 			{
 				if( m_pItem[N_OFFER] )
 					m_pItem[N_OFFER]->SetExtra ( 0 );
 				pItem->SetExtra(pItem->GetExtra() + 1);
 
-				m_pItem[N_OFFER] = pItem; 
+				m_pItem[N_OFFER] = pItem;
 			}
-			else									
+			else
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_OPERCID01) );		//Offer must be registered
-				return FALSE; 
+				return FALSE;
 			}
 		}
 		else if( PtInRect( &m_rectSlot[N_CID], point ) )	//seed
 		{
-			if( IK3_CID == pProp->dwItemKind3 )	
+			if( IK3_CID == pProp->dwItemKind3 )
 			{
 				if( m_pItem[N_CID] )
 					m_pItem[N_CID]->SetExtra ( 0 );
 				pItem->SetExtra(pItem->GetExtra() + 1);
 
-				m_pItem[N_CID] = pItem; 
+				m_pItem[N_CID] = pItem;
 			}
-			else									
-			{ 
+			else
+			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_OPERCID02) );		//Seed must be registered
-				return FALSE; 
+				return FALSE;
 			}
 		}
 		else if( PtInRect( &m_rectSlot[N_MEAL], point ) )	//Barium Powder
@@ -927,12 +927,12 @@ BOOL CWndProduceOfferSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					m_pItem[N_CID]->SetExtra ( 0 );
 				pItem->SetExtra(pItem->GetExtra() + 1);
 
-				m_pItem[N_MEAL] = pItem; 
+				m_pItem[N_MEAL] = pItem;
 			}
-			else									
-			{ 
+			else
+			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_OPERCID03) );		//Barium Powder must be registered
-				return FALSE; 
+				return FALSE;
 			}
 		}
 
@@ -950,9 +950,9 @@ BOOL CWndProduceOfferSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
-	else 
+	else
 		return FALSE;
-	
+
 	return TRUE;
 }
 
@@ -994,25 +994,25 @@ void CWndProduceOffer::OnLButtonDblClk( UINT nFlags, CPoint point)
 		{
 			m_pItem[N_OFFERMIX]->SetExtra ( 0 );
 			m_pItem[N_OFFERMIX] = NULL;
-		} 
-		
+		}
+
 
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
 		if( m_pItem[N_OFFER] && m_pItem[N_OFFERMIX] )
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( TRUE );
 		}
-		else 
+		else
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( FALSE );
 		}
 	}
 }
 
 
-void CWndProduceOffer::OnDraw( C2DRender* p2DRender ) 
+void CWndProduceOffer::OnDraw( C2DRender* p2DRender )
 {
 	for( int i = 0; i <= N_OFFERMIX; ++i )
 	{
@@ -1021,11 +1021,11 @@ void CWndProduceOffer::OnDraw( C2DRender* p2DRender )
 				p2DRender->RenderTexture( m_rectSlot[i].TopLeft(), m_pItem[i]->GetTexture() );
 		}
 	}
-} 
+}
 
-void CWndProduceOffer::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndProduceOffer::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	CWndStatic* pWndSlot1 = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	CWndStatic* pWndSlot2 = (CWndStatic*)GetDlgItem( WIDC_STATIC2 );
 
@@ -1051,21 +1051,21 @@ void CWndProduceOffer::OnInitialUpdate()
 	}
 
 	pBtnOK->EnableWindow( FALSE );
-} 
+}
 
 // Calling this function for the first time opens the window.
-BOOL CWndProduceOffer::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndProduceOffer::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BARUNA_OFFER, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndProduceOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndProduceOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( EN_RETURN == message )
 	{
 		SendPacket();
-		return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+		return CWndNeuz::OnChildNotify( message, nID, pLResult );
 	}
 
 	switch( nID )
@@ -1079,8 +1079,8 @@ BOOL CWndProduceOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CWndProduceOffer::SendPacket( )
 {
@@ -1118,19 +1118,19 @@ BOOL CWndProduceOffer::SetItem(FLItemElem* pItem)
 		if( m_pItem[N_OFFER] )
 			m_pItem[N_OFFER]->SetExtra ( 0 );
 		pItem->SetExtra(pItem->GetExtra() + 1);
-		m_pItem[N_OFFER] = pItem; 
+		m_pItem[N_OFFER] = pItem;
 	}
 	else if( IK3_OPERMIX == pProp->dwItemKind3 )
 	{
 		if( m_pItem[N_OFFERMIX] )
 			m_pItem[N_OFFERMIX]->SetExtra ( 0 );
 		pItem->SetExtra(pItem->GetExtra() + 1);
-		m_pItem[N_OFFERMIX] = pItem; 
+		m_pItem[N_OFFERMIX] = pItem;
 	}
 	else
 		return FALSE;
 
-	
+
 	if( m_pItem[N_OFFER] && m_pItem[N_OFFERMIX] )
 	{
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BUTTON1 );
@@ -1154,9 +1154,9 @@ BOOL CWndProduceOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( APP_INVENTORY == pWndFrame->GetWndId( ) || APP_BAG_EX == pWndFrame->GetWndId() )			// Check conditions for items from the inventory
 	{
 		FLItemElem* pItem;
-	
+
 		pItem = g_pPlayer->m_Inventory.GetAtId( pShortcut->m_dwId );
-			
+
 		if( !IsUsableItem( pItem ) )
 			return FALSE;
 
@@ -1166,18 +1166,18 @@ BOOL CWndProduceOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
        	//check slot
 		if( PtInRect( &m_rectSlot[N_OFFER], point ) )		// offer crystal
-		{	
+		{
 			if( IK3_OPERCRYSTAL == pProp->dwItemKind3 )
 			{
 				if( m_pItem[N_OFFER] )
 					m_pItem[N_OFFER]->SetExtra ( 0 );
 				pItem->SetExtra(pItem->GetExtra() + 1);
-				m_pItem[N_OFFER] = pItem; 
+				m_pItem[N_OFFER] = pItem;
 			}
-			else										
+			else
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_OPERPIECE) );	//This item cannot be registered.
-				return FALSE; 
+				return FALSE;
 			}
 		}
 		else if( PtInRect( &m_rectSlot[N_OFFERMIX], point ) )	//Offer fusion agent
@@ -1187,15 +1187,15 @@ BOOL CWndProduceOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				if( m_pItem[N_OFFERMIX] )
 					m_pItem[N_OFFERMIX]->SetExtra ( 0 );
 				pItem->SetExtra(pItem->GetExtra() + 1);
-				m_pItem[N_OFFERMIX] = pItem; 
+				m_pItem[N_OFFERMIX] = pItem;
 			}
-			else									
+			else
 			{
 				g_WndMng.OpenMessageBox( prj.GetText( TID_MMI_GHOUSE_OPERMIX) );	//This item cannot be registered.
-				return FALSE; 
+				return FALSE;
 			}
 		}
-	
+
 	}
 	else
 	{
@@ -1210,9 +1210,9 @@ BOOL CWndProduceOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
-	else 
+	else
 		return TRUE;
-	
+
 	return TRUE;
 }
 
@@ -1267,25 +1267,25 @@ void CWndProduceSeed::OnLButtonDblClk( UINT nFlags, CPoint point)
 		{
 			m_pItem[N_CIDMIX]->SetExtra ( 0 );
 			m_pItem[N_CIDMIX] = NULL;
-		} 
-		
+		}
+
 
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
 		if( m_pItem[N_CID] && m_pItem[N_CIDMIX] )
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( TRUE );
 		}
-		else 
+		else
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( FALSE );
 		}
 	}
 }
 
-void CWndProduceSeed::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndProduceSeed::OnDraw( C2DRender* p2DRender )
+{
 	for( int i = 0; i <= N_CIDMIX; ++i )
 	{
 		if( m_pItem[ i ] )
@@ -1293,11 +1293,11 @@ void CWndProduceSeed::OnDraw( C2DRender* p2DRender )
 				p2DRender->RenderTexture( m_rectSlot[i].TopLeft(), m_pItem[ i ]->GetTexture() );
 		}
 	}
-} 
+}
 
-void CWndProduceSeed::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndProduceSeed::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	CWndStatic* pWndSlot1 = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 	CWndStatic* pWndSlot2 = (CWndStatic*)GetDlgItem( WIDC_STATIC2 );
 
@@ -1323,21 +1323,21 @@ void CWndProduceSeed::OnInitialUpdate()
 	}
 
 	pBtnOK->EnableWindow( FALSE );
-} 
+}
 
 // Calling this function for the first time opens the window.
-BOOL CWndProduceSeed::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndProduceSeed::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BARUNA_SEED, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndProduceSeed::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndProduceSeed::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( EN_RETURN == message )
 	{
 		SendPacket();
-		return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+		return CWndNeuz::OnChildNotify( message, nID, pLResult );
 	}
 
 	switch( nID )
@@ -1351,8 +1351,8 @@ BOOL CWndProduceSeed::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CWndProduceSeed::SendPacket( )
 {
@@ -1366,7 +1366,7 @@ BOOL CWndProduceSeed::SendPacket( )
 		FLERROR_LOG( PROGRAM_NAME, _T( "CWndProduceSeed::SendPacket" ) );
 
 	//If the item level is greater than 1, request an upgrade to the next tier
-	if( pProp->dwItemLV > 1 )	
+	if( pProp->dwItemLV > 1 )
 	{
 		T_PACKET_CIDPIECE_UPGRADE kPacket = { 0 };
 		kPacket.dwCidPieceObjid = m_pItem[N_CID]->m_dwObjId;
@@ -1383,7 +1383,7 @@ BOOL CWndProduceSeed::SendPacket( )
 		g_DPlay.SendReqCidCreate( &kPacket );
 	}
 	//If it comes in here, it is a data error
-	else 
+	else
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "CWndProduceSeed::SendPacket" ) );
 		return FALSE;
@@ -1410,8 +1410,8 @@ BOOL CWndProduceSeed::SetItem(FLItemElem* pItem)
 	if( NULL == pProp )
 		return FALSE;
 
-	if( IK3_CIDCRYSTAL == pProp->dwItemKind3 )	
-	{		
+	if( IK3_CIDCRYSTAL == pProp->dwItemKind3 )
+	{
 		if( !pItem )
 		{
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID05) );	//Insufficient quantity ( must be 10 )
@@ -1427,9 +1427,9 @@ BOOL CWndProduceSeed::SetItem(FLItemElem* pItem)
 		if( m_pItem[N_CID] )
 			m_pItem[N_CID]->SetExtra ( 0 );
 		pItem->SetExtra(pItem->GetExtra() + 10);
-		m_pItem[N_CID] = pItem; 
+		m_pItem[N_CID] = pItem;
 	}
-	else if( IK3_CIDMIX == pProp->dwItemKind3 )	
+	else if( IK3_CIDMIX == pProp->dwItemKind3 )
 	{
 		// If a crystal is registered, check the grade
 		if( m_pItem[N_CID] )
@@ -1449,13 +1449,13 @@ BOOL CWndProduceSeed::SetItem(FLItemElem* pItem)
 			if( m_pItem[N_CIDMIX] )
 				m_pItem[N_CIDMIX]->SetExtra ( 0 );
 			pItem->SetExtra(pItem->GetExtra() + 1);
-			m_pItem[N_CIDMIX] = pItem; 
+			m_pItem[N_CIDMIX] = pItem;
 		}
 	}
 	else
 		return FALSE;
 
-	
+
 	if( m_pItem[N_CID] && m_pItem[N_CIDMIX] )
 	{
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BUTTON1 );
@@ -1480,7 +1480,7 @@ BOOL CWndProduceSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	{
 		FLItemElem* pItem;
 		pItem = g_pPlayer->m_Inventory.GetAtId( pShortcut->m_dwId );
-		
+
 		if( !IsUsableItem( pItem ) )
 			return FALSE;
 
@@ -1490,13 +1490,13 @@ BOOL CWndProduceSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
        	//check slot
 		if( PtInRect( &m_rectSlot[N_CID], point ) )		// cid crystal
-		{	
-			if( IK3_CIDCRYSTAL == pProp->dwItemKind3 )	
+		{
+			if( IK3_CIDCRYSTAL == pProp->dwItemKind3 )
 			{
 				FLItemElem* pItem;
-				
+
 				pItem = g_pPlayer->m_Inventory.GetAtId( pShortcut->m_dwId );
-				
+
 				if( !pItem )
 				{
 					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID05) );	//Insufficient quantity ( must be 10 )
@@ -1512,20 +1512,20 @@ BOOL CWndProduceSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				if( m_pItem[N_CID] )
 					m_pItem[N_CID]->SetExtra ( 0 );
 				pItem->SetExtra(pItem->GetExtra() + 10);
-				m_pItem[N_CID] = pItem; 
+				m_pItem[N_CID] = pItem;
 			}
-			else								
-			{ 
+			else
+			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID01) );	//Item that cannot be registered
-				return FALSE; 
+				return FALSE;
 			}
 		}
 		else if( PtInRect( &m_rectSlot[N_CIDMIX], point ) )	//cid fusion agent
 		{
-			if( IK3_CIDMIX == pProp->dwItemKind3 )	
+			if( IK3_CIDMIX == pProp->dwItemKind3 )
 			{
-                // If a crystal is registered, check the grade
-			
+				// If a crystal is registered, check the grade
+
 				if( m_pItem[N_CID] )
 				{
 					PT_ITEM_SPEC pPropCry = m_pItem[N_CID]->GetProp();
@@ -1543,18 +1543,18 @@ BOOL CWndProduceSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					if( m_pItem[N_CIDMIX] )
 						m_pItem[N_CIDMIX]->SetExtra ( 0 );
 					pItem->SetExtra(pItem->GetExtra() + 1);
-					m_pItem[N_CIDMIX] = pItem; 
+					m_pItem[N_CIDMIX] = pItem;
 				}
 
 			}
-			
-			else							
-			{ 
+
+			else
+			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_NEWSMELT_CID01) );	//Item that cannot be registered
-				return FALSE; 
+				return FALSE;
 			}
 		}
-	
+
 	}
 	else
 	{
@@ -1569,12 +1569,12 @@ BOOL CWndProduceSeed::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
-	else 
+	else
 	{
 		return TRUE;
 	}
-	
-	
+
+
 	return TRUE;
 }
 
@@ -1624,36 +1624,36 @@ void CWndExtractOffer::OnLButtonDblClk( UINT nFlags, CPoint point)
 			m_pItem[N_EXTOFFER]->SetExtra ( 0 );
 			m_pItem[N_EXTOFFER] = NULL;
 		}
-		
+
 
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
 		if( m_pItem[N_EXTOFFER] )
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( TRUE );
 		}
-		else 
+		else
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( FALSE );
 		}
 	}
 }
 
-void CWndExtractOffer::OnDraw( C2DRender* p2DRender ) 
+void CWndExtractOffer::OnDraw( C2DRender* p2DRender )
 {
 	for( int i = 0; i <= N_EXTOFFER; ++i )
 	{
 		if( m_pItem[i] )
-		{		
+		{
 				p2DRender->RenderTexture( m_rectSlot[i].TopLeft(), m_pItem[i]->GetTexture() );
 		}
 	}
-} 
+}
 
-void CWndExtractOffer::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndExtractOffer::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndStatic* pWndSlot1 = (CWndStatic*)GetDlgItem( WIDC_STATIC1 );
 
@@ -1678,21 +1678,21 @@ void CWndExtractOffer::OnInitialUpdate()
 	}
 
 	pBtnOK->EnableWindow( FALSE );
-} 
+}
 
 // Calling this function for the first time opens the window.
-BOOL CWndExtractOffer::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndExtractOffer::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BARUNA_EXTRACT_OFFER, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndExtractOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndExtractOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( EN_RETURN == message )
 	{
 		SendPacket();
-		return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+		return CWndNeuz::OnChildNotify( message, nID, pLResult );
 	}
 
 	switch( nID )
@@ -1706,8 +1706,8 @@ BOOL CWndExtractOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CWndExtractOffer::SendPacket( )
 {
@@ -1747,10 +1747,10 @@ BOOL CWndExtractOffer::SetItem(FLItemElem* pItemElem)
 			if( m_pItem[N_EXTOFFER] )
 				m_pItem[N_EXTOFFER]->SetExtra ( 0 );
 			pItemElem->SetExtra(pItemElem->GetExtra() + 1);
-			m_pItem[N_EXTOFFER] = pItemElem; 
+			m_pItem[N_EXTOFFER] = pItemElem;
 		}
 	}
-	
+
 	if(m_pItem[N_EXTOFFER])
 	{
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BUTTON1 );
@@ -1776,7 +1776,7 @@ BOOL CWndExtractOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		FLItemElem* pItem;
 
 		pItem = g_pPlayer->m_Inventory.GetAtId( pShortcut->m_dwId );
-		
+
 		if( !IsUsableItem( pItem ) )
 			return FALSE;
 
@@ -1786,7 +1786,7 @@ BOOL CWndExtractOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
        	//check slot
 		if( PtInRect( &m_rectSlot[N_EXTOFFER], point ) )		// Normal item
-		{	
+		{
 			if( pProp->dwItemKind1 == IK1_ARMOR || pProp->dwReferStat1 == WEAPON_GENERAL)
 			{
 				if( pItem->IsAccessory( ) == TRUE || pProp->IsAccessory() == TRUE )
@@ -1796,7 +1796,7 @@ BOOL CWndExtractOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					if( m_pItem[N_EXTOFFER] )
 						m_pItem[N_EXTOFFER]->SetExtra ( 0 );
 					pItem->SetExtra(pItem->GetExtra() + 1);
-					m_pItem[N_EXTOFFER] = pItem; 
+					m_pItem[N_EXTOFFER] = pItem;
 				}
 			}
 			else
@@ -1804,15 +1804,15 @@ BOOL CWndExtractOffer::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_GHOUSE_OPERENCHANT) );	//Only weapons and armor of Unique grade or below can be extracted
 			}
 		}
-	
+
 	}
 	else
 	{
 		return FALSE;
 	}
-// 
+//
 // 	//check enable button OK
-	
+
 	if(m_pItem[N_EXTOFFER])
 	{
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BUTTON1 );
@@ -1875,28 +1875,28 @@ CWndBarunaNPC::~CWndBarunaNPC( )
 	DeleteDeviceObjects();
 }
 
-void CWndBarunaNPC::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
-	if(GetWndBase( APP_BAG_EX )) 
+void CWndBarunaNPC::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
+	if(GetWndBase( APP_BAG_EX ))
 		GetWndBase( APP_BAG_EX )->Destroy();
-	if(GetWndBase( APP_DROP_CONFIRM )) 
+	if(GetWndBase( APP_DROP_CONFIRM ))
 		GetWndBase( APP_DROP_CONFIRM )->Destroy();
-	if(GetWndBase( APP_DROP_ITEM )) 
+	if(GetWndBase( APP_DROP_ITEM ))
 		GetWndBase( APP_DROP_ITEM )->Destroy();
-	if(GetWndBase( APP_BANK)) 
+	if(GetWndBase( APP_BANK))
 		GetWndBase( APP_BANK )->Destroy();
-	if(GetWndBase( APP_BANK_PASSWORD )) 
+	if(GetWndBase( APP_BANK_PASSWORD ))
 		GetWndBase( APP_BANK_PASSWORD )->Destroy();
-	if(GetWndBase( APP_TRADE )) 
+	if(GetWndBase( APP_TRADE ))
 		GetWndBase( APP_TRADE )->Destroy();
-	if(GetWndBase( APP_GUILD_BANK )) 
+	if(GetWndBase( APP_GUILD_BANK ))
 		GetWndBase( APP_GUILD_BANK )->Destroy();
 
 	m_texGauFillNormal.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauEmptyNormal.bmp" ), 0xffff00ff, TRUE );
-	
-    
+
+
 	CWndStatic* pWndLevel = (CWndStatic*)GetDlgItem( WIDC_STATIC3 );
 	if( pWndLevel )
 	{
@@ -1906,19 +1906,19 @@ void CWndBarunaNPC::OnInitialUpdate()
 	// Move the window to the center.
 	CPoint point( 0, 110 );
 	Move( point );
-} 
+}
 
 // Calling this function for the first time opens the window.
-BOOL CWndBarunaNPC::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndBarunaNPC::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BARUNA_NPC, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndBarunaNPC::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+BOOL CWndBarunaNPC::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CWndBarunaNPC::Process()
 {
@@ -1943,8 +1943,8 @@ BOOL CWndBarunaNPC::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	return FALSE;
 }
 
-void CWndBarunaNPC::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
+{
 	//gauge
 	m_pTheme->RenderGauge( p2DRender, &m_rectEXP, 0xff22ae11, m_pGaugeEXP, &m_texGauFillNormal );
 
@@ -1967,7 +1967,7 @@ void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
 
 	CPoint point;
 	point = CPoint( lpFace->rect.left-12, lpFace->rect.top-22 );
-	
+
 
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
 	pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER, 0xffa08080, 1.0f, 0 ) ;
@@ -1982,8 +1982,8 @@ void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 
@@ -2051,7 +2051,7 @@ void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
 
 	D3DXMatrixLookAtLH( &matView, &vecEye, &vecLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
-	
+
 	D3DXMatrixMultiply(&matWorld, &matWorld,&matRot1);
 	D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
@@ -2072,19 +2072,19 @@ void CWndBarunaNPC::OnDraw( C2DRender* p2DRender )
 
 	pModelNPC->SetTextureEx( pModelNPC->m_pModelElem->m_nTextureEx );
 	pModelNPC->Render(pd3dDevice, &matWorld);
-	
+
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-} 
+}
 
 void CWndBarunaNPC::SetNPCInfo( const OBJID id, DWORD level, DWORD expratio )
 {
 	m_idNPC = id;
 	m_dwLevel = level;
-	m_dwExpRatio = expratio;	// 0 ~ 100 
+	m_dwExpRatio = expratio;	// 0 ~ 100
 
 	CMover* pBaruna = prj.GetMover( id );
 	if( !pBaruna )
@@ -2128,11 +2128,11 @@ CWndNeuz* CWndBarunaNPC::CreateWnd( BARUNA_WNDS eWnd )
 	CMover* pFocusNpc = (CMover*)pObj;
 	if( pFocusNpc->GetId() != m_idNPC )
 		return NULL;
-	
+
 	//Remove the existing window and create a new one.
 	switch( eWnd )
 	{
-	case BW_BARUNA:		
+	case BW_BARUNA:
 		SAFE_DELETE( m_pEnchantBaruna );
 		m_pEnchantBaruna = new CWndEnchantBaruna;
 		m_pEnchantBaruna->Initialize( this );
@@ -2198,50 +2198,50 @@ CWndNeuz* CWndBarunaNPC::CreateWnd( BARUNA_WNDS eWnd )
 void CWndBarunaNPC::ReceivedPacket( BARUNA_WNDS eWnd, const DWORD dwResult )
 {
 	//Play a sound effect depending on success or failure
-	//rst ? 
+	//rst ?
 
 	PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
 
 	switch( eWnd )
 	{
-	case BW_BARUNA:												
+	case BW_BARUNA:
 		if( m_pEnchantBaruna )
 			m_pEnchantBaruna->ReceivedPacket( );
-		break; 
-	case BW_OPERCID:		
+		break;
+	case BW_OPERCID:
 		if( m_pOperCid )
-			m_pOperCid->ReceivedPacket();		
+			m_pOperCid->ReceivedPacket();
 		break;
 
 	case BW_OPER:
 		if( m_pOper )
-			m_pOper->ReceivedPacket();			
+			m_pOper->ReceivedPacket();
 		break;
 
-	case BW_CID:			
+	case BW_CID:
 		if( m_pCid )
-			m_pCid->ReceivedPacket( );			
+			m_pCid->ReceivedPacket( );
 		break;
 
-	case BW_EXTRACT_OPER:	
+	case BW_EXTRACT_OPER:
 		if( m_pExtractOper )
-			m_pExtractOper->ReceivedPacket( );	
+			m_pExtractOper->ReceivedPacket( );
 		break;
 	case BW_BARUNA_PEARCING://_JIN_NEW_BARUNA_PEARCING
 		if( m_pPearcing )
-			m_pPearcing->ReceivedPacket( dwResult );	
+			m_pPearcing->ReceivedPacket( dwResult );
 		break;
 	case BW_BARUNA_WAKEUP:
 		if( m_pWakeup )
-			m_pWakeup->ReceivedPacket();	
+			m_pWakeup->ReceivedPacket();
 		break;
 	case BW_BARUNA_WAKEUP_CANCEL:
 		if( m_pWakeup_Cancel )
-			m_pWakeup_Cancel->ReceivedPacket();	
+			m_pWakeup_Cancel->ReceivedPacket();
 		break;
 	case BW_BARUNA_ELEMENT_SMELT:
 		if( m_pElement_Smelt )
-			m_pElement_Smelt->ReceivedPacket();	
+			m_pElement_Smelt->ReceivedPacket();
 		break;
 #ifdef BARUNA_ULTIMATE_UPDATE
 	case BW_BARUNA_ULTIMATE_UPDATETRANS:
@@ -2276,10 +2276,10 @@ HRESULT CWndBarunaNPC::RestoreDeviceObjects()
 	CWndBase::RestoreDeviceObjects();
 	if( m_pGaugeEXP == NULL )
 	{
-		m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 
+		m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC,
 			D3DFVF_TEXTUREVERTEX2, D3DPOOL_DEFAULT, &m_pGaugeEXP, NULL );
 	}
-	
+
 	return S_OK;
 }
 HRESULT CWndBarunaNPC::InvalidateDeviceObjects()
@@ -2297,7 +2297,7 @@ HRESULT CWndBarunaNPC::DeleteDeviceObjects()
 //---------------------------------------------------------------------------------------------------------
 //
 //					Baruna piercing
-//			  _JIN_NEW_BARUNA_PEARCING			
+//			  _JIN_NEW_BARUNA_PEARCING
 //
 //---------------------------------------------------------------------------------------------------------
 FLWndBarunaPearcing::FLWndBarunaPearcing() : m_bSendPacket(FALSE)
@@ -2341,28 +2341,28 @@ void FLWndBarunaPearcing::OnLButtonDblClk( UINT nFlags, CPoint point)
 		{
 			m_pItem[N_RUNE]->SetExtra ( 0 );
 			m_pItem[N_RUNE] = NULL;
-		} 
+		}
 		else if( PtInRect( &m_rectSlot_Pearcing[N_PROTECT], point ) && m_pItem[N_PROTECT])
 		{
 			m_pItem[N_PROTECT]->SetExtra ( 0 );
 			m_pItem[N_PROTECT] = NULL;
-		} 
+		}
 		else if( PtInRect( &m_rectSlot_Pearcing[N_ITEM], point ) && m_pItem[N_ITEM])
 		{
 			m_pItem[N_ITEM]->SetExtra ( 0 );
 			m_pItem[N_ITEM] = NULL;
-		} 
-	
+		}
+
 
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
 		if( m_pItem[N_PEARCINGITEM] && m_pItem[N_RUNE] )
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( TRUE );
 		}
-		else 
+		else
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( FALSE );
 		}
 	}
@@ -2383,7 +2383,7 @@ BOOL FLWndBarunaPearcing::SendPacket( )
 	kPacket.dwMainItemObjID			= m_pItem[N_PEARCINGITEM]->m_dwObjId;		//Item to pierce
 	kPacket.dwMaterialItemObjID		= m_pItem[N_RUNE]->m_dwObjId;				//Ancient rune stone
 	kPacket.dwProtectionItemObjID	= m_pItem[N_PROTECT] == NULL ? NULL_ID : m_pItem[N_PROTECT]->m_dwObjId;			//Rune stone protection item
-	
+
 	if(m_pItem[N_ITEM])
 	{
 		kPacket.dwProbIncreaseItemObjID = m_pItem[N_ITEM]->m_dwObjId;	//Success rate increase item
@@ -2428,7 +2428,7 @@ BOOL FLWndBarunaPearcing::OnCommand	( UINT nID ,DWORD dwMessage, CWndBase* pWndB
 	case IDCANCEL:
 		break;
 	}
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
 //---------------------------------------------------------------------------------------------------------
@@ -2438,7 +2438,7 @@ BOOL FLWndBarunaPearcing::OnChildNotify(UINT message, UINT nID, LRESULT* pLResul
 	{
 		StartPearcing();
 		Destroy();
-		return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+		return CWndNeuz::OnChildNotify( message, nID, pLResult );
 	}
 
 	switch( nID )
@@ -2451,7 +2451,7 @@ BOOL FLWndBarunaPearcing::OnChildNotify(UINT message, UINT nID, LRESULT* pLResul
 		Destroy();
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //---------------------------------------------------------------------------------------------------------
@@ -2460,7 +2460,7 @@ void FLWndBarunaPearcing::StartPearcing()
 	if(m_pItem[N_PROTECT] == NULL)
 	{
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_QUESTION_MSG_1) ,MB_OKCANCEL,this);
-	}	
+	}
 	else
 	{
 		SendPacket();
@@ -2482,14 +2482,14 @@ void FLWndBarunaPearcing::OnDraw( C2DRender* p2DRender )
 //---------------------------------------------------------------------------------------------------------
 void FLWndBarunaPearcing::OnInitialUpdate()
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 	CWndStatic* pWndBarunaPierce_01 = (CWndStatic*)GetDlgItem( WIDC_PC_BARUNAPIERCE01);
 	CWndStatic* pWndBarunaPierce_02 = (CWndStatic*)GetDlgItem( WIDC_PC_BARUNAPIERCE02);
 	CWndStatic* pWndBarunaPierce_03 = (CWndStatic*)GetDlgItem( WIDC_PC_BARUNAPIERCE03);
 	CWndStatic* pWndBarunaPierce_04 = (CWndStatic*)GetDlgItem( WIDC_PC_BARUNAPIERCE04);
 
 	if( !( pWndBarunaPierce_01 && pWndBarunaPierce_02 && pWndBarunaPierce_03 && pWndBarunaPierce_04) )
-	{	
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "FLWndBarunaPearcing::OnInitialUpdate()" ) );
 	}
 
@@ -2533,7 +2533,7 @@ BOOL FLWndBarunaPearcing::SetItem(FLItemElem* pItem)
 	if( NULL == pProp )
 		return FALSE;
 
-	if( pProp->IsBaruna( ) )	
+	if( pProp->IsBaruna( ) )
 	{
 		//Check the remaining piercing count to see whether piercing is possible
 		int nPRSize = pItem->GetGeneralPiercingSize();
@@ -2550,7 +2550,7 @@ BOOL FLWndBarunaPearcing::SetItem(FLItemElem* pItem)
 				g_WndMng.OpenMessageBox(prj.GetText(TID_BW_PEARCING_ERROR_MSG_3));
 				return FALSE;
 			}
-		}			
+		}
 		else//The item to pierce was placed in the slot, and
 		{
 			if(m_pItem[N_RUNE])//If an ancient rune stone is in the slot
@@ -2571,7 +2571,7 @@ BOOL FLWndBarunaPearcing::SetItem(FLItemElem* pItem)
 						else
 						{
 							g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_4) );
-							return FALSE; 
+							return FALSE;
 						}
 					}
 					break;
@@ -2588,8 +2588,8 @@ BOOL FLWndBarunaPearcing::SetItem(FLItemElem* pItem)
 						else
 						{
 							g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_4) );
-							return FALSE; 
-						}						
+							return FALSE;
+						}
 					}
 					break;
 				}
@@ -2599,7 +2599,7 @@ BOOL FLWndBarunaPearcing::SetItem(FLItemElem* pItem)
 				m_pItem[N_PEARCINGITEM] = pItem;
 				PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
 			}
-		}				
+		}
 	}
 	else if(pProp->dwItemKind3 == IK3_BARUNAAMO_PIERCE_RUNE || pProp->dwItemKind3 == IK3_BARUNAWEA_PIERCE_RUNE )
 	{
@@ -2621,7 +2621,7 @@ BOOL FLWndBarunaPearcing::SetItem(FLItemElem* pItem)
 					else
 					{
 						g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_6) );
-						return FALSE; 
+						return FALSE;
 					}
 				}
 				break;
@@ -2638,7 +2638,7 @@ BOOL FLWndBarunaPearcing::SetItem(FLItemElem* pItem)
 					else
 					{
 						g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_6) );
-						return FALSE; 
+						return FALSE;
 					}
 				}
 				break;
@@ -2649,7 +2649,7 @@ BOOL FLWndBarunaPearcing::SetItem(FLItemElem* pItem)
 			if( m_pItem[N_RUNE] )
 				m_pItem[N_RUNE]->SetExtra ( 0 );
 			pItem->SetExtra(pItem->GetExtra() + 1);
-			m_pItem[N_RUNE] = pItem; 
+			m_pItem[N_RUNE] = pItem;
 			PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
 		}
 	}
@@ -2658,7 +2658,7 @@ BOOL FLWndBarunaPearcing::SetItem(FLItemElem* pItem)
 		if( m_pItem[N_PROTECT] )
 			m_pItem[N_PROTECT]->SetExtra ( 0 );
 		pItem->SetExtra(pItem->GetExtra() + 1);
-		m_pItem[N_PROTECT] = pItem; 
+		m_pItem[N_PROTECT] = pItem;
 		PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
 	}
 	else if(pItem->GetProp()->dwItemKind3 == IK3_BARUNA_PIERCE_RATE)
@@ -2666,13 +2666,13 @@ BOOL FLWndBarunaPearcing::SetItem(FLItemElem* pItem)
 		if( m_pItem[N_ITEM] )
 			m_pItem[N_ITEM]->SetExtra ( 0 );
 		pItem->SetExtra(pItem->GetExtra() + 1);
-		m_pItem[N_ITEM] = pItem; 
+		m_pItem[N_ITEM] = pItem;
 		PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
 	}
 	else
 		return FALSE;
 
-	
+
 	if( m_pItem[N_PEARCINGITEM] && m_pItem[N_RUNE] )
 	{
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BUTTON1 );
@@ -2695,7 +2695,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 
 	// Allow only items from the inventory
-	if( APP_INVENTORY != pWndFrame->GetWndId( ) )			
+	if( APP_INVENTORY != pWndFrame->GetWndId( ) )
 	{
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BARUNAPEARCING_ERRORMSG) );
 		return FALSE;
@@ -2704,7 +2704,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	//check valid item
 	FLItemElem* pItem;
 	pItem = g_pPlayer->m_Inventory.GetAtId( pShortcut->m_dwId );
-		
+
 	if( !IsUsableItem( pItem ) )
 		return FALSE;
 
@@ -2715,7 +2715,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	//check slot
 	if( PtInRect( &m_rectSlot_Pearcing[N_PEARCINGITEM], point ) )		// Item to pierce
 	{
-		if( pProp->IsBaruna( ) )	
+		if( pProp->IsBaruna( ) )
 		{
 			//Check the remaining piercing count to see whether piercing is possible
 			int nPRSize = pItem->GetGeneralPiercingSize();
@@ -2732,7 +2732,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					g_WndMng.OpenMessageBox(prj.GetText(TID_BW_PEARCING_ERROR_MSG_3));
 					return FALSE;
 				}
-			}			
+			}
 			else//The item to pierce was placed in the slot, and
 			{
 				if(m_pItem[N_RUNE])//If an ancient rune stone is in the slot
@@ -2753,7 +2753,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 							else
 							{
 								g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_4) );
-								return FALSE; 
+								return FALSE;
 							}
 						}
 						break;
@@ -2770,8 +2770,8 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 							else
 							{
 								g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_4) );
-								return FALSE; 
-							}						
+								return FALSE;
+							}
 						}
 						break;
 					}
@@ -2781,18 +2781,18 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					m_pItem[N_PEARCINGITEM] = pItem;
 					PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
 				}
-			}				
+			}
 		}
-		else						
+		else
 		{
 			g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_2) ); //"You must register a Baruna item
-			return FALSE; 
-		}		
-		
+			return FALSE;
+		}
+
 	}
 	else if( PtInRect( &m_rectSlot_Pearcing[N_RUNE], point ) )		//Ancient rune stone
 	{
-		if(pProp->dwItemKind3 == IK3_BARUNAAMO_PIERCE_RUNE ||  
+		if(pProp->dwItemKind3 == IK3_BARUNAAMO_PIERCE_RUNE ||
 			pProp->dwItemKind3 == IK3_BARUNAWEA_PIERCE_RUNE )
 		{
 			if(m_pItem[N_PEARCINGITEM])
@@ -2813,7 +2813,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 						else
 						{
 							g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_6) );
-							return FALSE; 
+							return FALSE;
 						}
 					}
 					break;
@@ -2830,7 +2830,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 						else
 						{
 							g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_6) );
-							return FALSE; 
+							return FALSE;
 						}
 					}
 					break;
@@ -2841,14 +2841,14 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				if( m_pItem[N_RUNE] )
 					m_pItem[N_RUNE]->SetExtra ( 0 );
 				pItem->SetExtra(pItem->GetExtra() + 1);
-				m_pItem[N_RUNE] = pItem; 
+				m_pItem[N_RUNE] = pItem;
 				PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
 			}
-		}			
+		}
 		else
 		{
 			g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_5) );
-			return FALSE; 
+			return FALSE;
 		}
 	}
 	else if( PtInRect( &m_rectSlot_Pearcing[N_PROTECT], point ) )		//Rune stone protection item
@@ -2858,7 +2858,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			if( m_pItem[N_PROTECT] )
 				m_pItem[N_PROTECT]->SetExtra ( 0 );
 			pItem->SetExtra(pItem->GetExtra() + 1);
-			m_pItem[N_PROTECT] = pItem; 
+			m_pItem[N_PROTECT] = pItem;
 			PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
 		}
 	}
@@ -2869,7 +2869,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			if( m_pItem[N_ITEM] )
 				m_pItem[N_ITEM]->SetExtra ( 0 );
 			pItem->SetExtra(pItem->GetExtra() + 1);
-			m_pItem[N_ITEM] = pItem; 
+			m_pItem[N_ITEM] = pItem;
 			PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
 		}
 	}
@@ -2880,7 +2880,7 @@ BOOL FLWndBarunaPearcing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
-	else 
+	else
 		return TRUE;
 
 	return TRUE;
@@ -2944,7 +2944,7 @@ BOOL CFLWndBaruna_Wakeup::OnChildNotify	( UINT message, UINT nID, LRESULT* pLRes
 		Destroy();
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 
 }
 //---------------------------------------------------------------------------------------------------------
@@ -2969,7 +2969,7 @@ void CFLWndBaruna_Wakeup::SetWakeup(BOOL bSend)
 			}
 
 			g_DPlay.SendPacket( &kPacket );
-		}		
+		}
 	}
 }
 //---------------------------------------------------------------------------------------------------------
@@ -3043,8 +3043,8 @@ void CFLWndBaruna_Wakeup::OnDraw			( C2DRender* p2DRender )
 				SetWakeup(TRUE);
 				m_bGauageBarState = FALSE;
 			}
-			
-			rect.right = m_nCurrGauage;	
+
+			rect.right = m_nCurrGauage;
 			m_pTheme->RenderGauge(p2DRender, &rect, 0xffffffff, m_pVertexBufferGauge, m_pTexGuage);
 		}
 	}
@@ -3054,11 +3054,11 @@ HRESULT CFLWndBaruna_Wakeup::RestoreDeviceObjects()
 {
 	CWndBase::RestoreDeviceObjects();
 	if( m_pVertexBufferGauge == NULL )
-		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6, 
-		D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 
-		D3DFVF_TEXTUREVERTEX2, 
-		D3DPOOL_DEFAULT, 
-		&m_pVertexBufferGauge, 
+		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6,
+		D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC,
+		D3DFVF_TEXTUREVERTEX2,
+		D3DPOOL_DEFAULT,
+		&m_pVertexBufferGauge,
 		NULL);
 	FLASSERT(m_pVertexBufferGauge != NULL);
 
@@ -3081,7 +3081,7 @@ HRESULT CFLWndBaruna_Wakeup::DeleteDeviceObjects()
 //---------------------------------------------------------------------------------------------------------
 void CFLWndBaruna_Wakeup::OnInitialUpdate( )
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 
 
 	//------------- Delay gauge setup ----------------
@@ -3103,10 +3103,10 @@ void CFLWndBaruna_Wakeup::OnInitialUpdate( )
     // ------------ UI control setup ----------------------
 	CWndStatic* pWndBarunaItem = (CWndStatic*)GetDlgItem( WIDC_PC_BARUNA02 );	// Item slot
 	m_pWndBarunaPenya = (CWndStatic*)GetDlgItem( WIDC_ST_PENYA );				// Required Penya
-	
+
 	//If even one is not set, error log!
 	if( !( pWndBarunaItem && m_pWndBarunaPenya ) )
-	{	
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndBaruna_Wakeup::OnInitialUpdate()" ) );
 	}
 
@@ -3178,7 +3178,7 @@ BOOL CFLWndBaruna_Wakeup::SetItem(FLItemElem* pItem)
 				break;
 			}
 		}
-		else 
+		else
 		{
 			//	This item is already awakened. Please cancel the awakening and then use it.
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT04) );
@@ -3189,7 +3189,7 @@ BOOL CFLWndBaruna_Wakeup::SetItem(FLItemElem* pItem)
 		//Only Baruna items can be registered. Please check the item and try again.
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BW_PEARCING_ERROR_MSG_2) );
 	}
-	
+
 	if( m_pItem )
 	{
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
@@ -3211,7 +3211,7 @@ BOOL CFLWndBaruna_Wakeup::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 	}
 
 	// Allow only items from the inventory
-	if( APP_INVENTORY != pWndFrame->GetWndId( ) )			
+	if( APP_INVENTORY != pWndFrame->GetWndId( ) )
 	{
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BARUNAPEARCING_ERRORMSG) );
 		return FALSE;
@@ -3256,7 +3256,7 @@ BOOL CFLWndBaruna_Wakeup::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 						break;
 					}
 				}
-				else 
+				else
 				{
 					//	This item is already awakened. Please cancel the awakening and then use it.
 					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT04) );
@@ -3282,14 +3282,14 @@ BOOL CFLWndBaruna_Wakeup::OnDropIcon		( LPSHORTCUT pShortcut, CPoint point )
 		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
-	else 
+	else
 		return TRUE;
 	return TRUE;
 }
 //---------------------------------------------------------------------------------------------------------
 BOOL CFLWndBaruna_Wakeup::OnCommand		( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
-{	
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
 void CFLWndBaruna_Wakeup::ReceivedPacket()
@@ -3371,7 +3371,7 @@ BOOL CFLWndBaruna_Wakeup_Cancel::OnChildNotify	( UINT message, UINT nID, LRESULT
 		Destroy();
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 
 }
 //---------------------------------------------------------------------------------------------------------
@@ -3417,11 +3417,11 @@ void CFLWndBaruna_Wakeup_Cancel::OnDraw			( C2DRender* p2DRender )
 			if(m_nCurrGauage > rect.Width()+18)
 			{
 				m_nCurrGauage = rect.Width()+18;
-				SendWakeupCancel(TRUE);				
+				SendWakeupCancel(TRUE);
 				m_bGauageBarState = FALSE;
 			}
 
-			rect.right = m_nCurrGauage;	
+			rect.right = m_nCurrGauage;
 			m_pTheme->RenderGauge(p2DRender, &rect, 0xffffffff, m_pVertexBufferGauge, m_pTexGuage);
 		}
 	}
@@ -3443,7 +3443,7 @@ void CFLWndBaruna_Wakeup_Cancel::SendWakeupCancel(BOOL bSend)
 
 		g_DPlay.SendPacket( &kPacket );
 		InitCtrl();
-	}		
+	}
 }
 
 //---------------------------------------------------------------------------------------------------------
@@ -3470,11 +3470,11 @@ HRESULT CFLWndBaruna_Wakeup_Cancel::RestoreDeviceObjects()
 {
 	CWndBase::RestoreDeviceObjects();
 	if( m_pVertexBufferGauge == NULL )
-		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6, 
-		D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 
-		D3DFVF_TEXTUREVERTEX2, 
-		D3DPOOL_DEFAULT, 
-		&m_pVertexBufferGauge, 
+		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6,
+		D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC,
+		D3DFVF_TEXTUREVERTEX2,
+		D3DPOOL_DEFAULT,
+		&m_pVertexBufferGauge,
 		NULL);
 	FLASSERT(m_pVertexBufferGauge != NULL);
 
@@ -3497,7 +3497,7 @@ HRESULT CFLWndBaruna_Wakeup_Cancel::DeleteDeviceObjects()
 //---------------------------------------------------------------------------------------------------------
 void CFLWndBaruna_Wakeup_Cancel::OnInitialUpdate( )
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 
 	//------------- Delay gauge setup ----------------
 	m_pTexGuage = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndBar02.tga"   ), 0xffff00ff );
@@ -3521,7 +3521,7 @@ void CFLWndBaruna_Wakeup_Cancel::OnInitialUpdate( )
 
 	//If even one is not set, error log!
 	if( !( pWndBarunaItem && pWndBarunaItem_Oblivion ) )
-	{	
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndBaruna_Wakeup_Cancel::OnInitialUpdate()" ) );
 	}
 
@@ -3603,7 +3603,7 @@ BOOL CFLWndBaruna_Wakeup_Cancel::SetItem(FLItemElem* pItem)
 				break;
 			}
 		}
-		else 
+		else
 		{
 			//	Only awakened equipment can be registered. Please check the item.
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUPCANCEL_E_TEXT01) );
@@ -3617,7 +3617,7 @@ BOOL CFLWndBaruna_Wakeup_Cancel::SetItem(FLItemElem* pItem)
 	else
 		return FALSE;
 
-	
+
 	if( m_pItem[N_WAKEUP_CANCEL] && m_pItem[N_OBLIVION] )
 	{
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
@@ -3639,7 +3639,7 @@ BOOL CFLWndBaruna_Wakeup_Cancel::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 	}
 
 	// Allow only items from the inventory
-	if( APP_INVENTORY != pWndFrame->GetWndId( ) )			
+	if( APP_INVENTORY != pWndFrame->GetWndId( ) )
 	{
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BARUNAPEARCING_ERRORMSG) );
 		return FALSE;
@@ -3654,7 +3654,7 @@ BOOL CFLWndBaruna_Wakeup_Cancel::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 	PT_ITEM_SPEC pProp = pItem->GetProp();
 	if( NULL == pProp )
 		return FALSE;
-	
+
 	if( PtInRect( &m_rectSlot_BrunaITem_Cancel[N_WAKEUP_CANCEL], point ) )// Item to awaken
 	{
 		if(m_pItem[N_WAKEUP_CANCEL] == NULL)
@@ -3683,7 +3683,7 @@ BOOL CFLWndBaruna_Wakeup_Cancel::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 						break;
 					}
 				}
-				else 
+				else
 				{
 					//	Only awakened equipment can be registered. Please check the item.
 					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUPCANCEL_E_TEXT01) );
@@ -3710,7 +3710,7 @@ BOOL CFLWndBaruna_Wakeup_Cancel::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 				m_pItem[N_OBLIVION] = pItem;
 				PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
 			}
-			else 
+			else
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUPCANCEL_E_TEXT02) );
 			}
@@ -3723,7 +3723,7 @@ BOOL CFLWndBaruna_Wakeup_Cancel::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
-	else 
+	else
 		return TRUE;
 
 	return FALSE;
@@ -3754,7 +3754,7 @@ m_bGauageBarState(FALSE)
 //---------------------------------------------------------------------------------------------------------
 CFLWndBaruna_Element_Smelt::~CFLWndBaruna_Element_Smelt()
 {
-	
+
 }
 
 //---------------------------------------------------------------------------------------------------------
@@ -3775,11 +3775,11 @@ HRESULT CFLWndBaruna_Element_Smelt::RestoreDeviceObjects()
 {
 	CWndBase::RestoreDeviceObjects();
 	if( m_pVertexBufferGauge == NULL )
-		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6, 
-		D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 
-		D3DFVF_TEXTUREVERTEX2, 
-		D3DPOOL_DEFAULT, 
-		&m_pVertexBufferGauge, 
+		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6,
+		D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC,
+		D3DFVF_TEXTUREVERTEX2,
+		D3DPOOL_DEFAULT,
+		&m_pVertexBufferGauge,
 		NULL);
 	FLASSERT(m_pVertexBufferGauge != NULL);
 
@@ -3822,7 +3822,7 @@ void	CFLWndBaruna_Element_Smelt::StartSmelt()
 		CWndConfirmVis* pWnd = g_WndMng.m_pWndConfirmVis;
 		if( pWnd )
 		{
-			pWnd->m_eSection = CWndConfirmVis::ETC_BARUNAELEMENT_SMELT_NOTICE;	
+			pWnd->m_eSection = CWndConfirmVis::ETC_BARUNAELEMENT_SMELT_NOTICE;
 			pWnd->m_dwItemIndex = 	m_pItem[N_BARUNA_ITEM]->m_dwItemId;
 			pWnd->Initialize( this );
 
@@ -3833,7 +3833,7 @@ void	CFLWndBaruna_Element_Smelt::StartSmelt()
 			pWnd->Move( x, y );
 		}
 	}
-	else 
+	else
 	{
 		SetGauageBarState(TRUE);
 	}
@@ -3857,7 +3857,7 @@ void	CFLWndBaruna_Element_Smelt::SendPacket(BOOL bSend)
 
 		g_DPlay.SendPacket( &kPacket );
 		InitCtrl();
-	}	
+	}
 }
 //---------------------------------------------------------------------------------------------------------
 void CFLWndBaruna_Element_Smelt::InitCtrl()
@@ -3884,7 +3884,7 @@ BOOL CFLWndBaruna_Element_Smelt::OnChildNotify	( UINT message, UINT nID, LRESULT
 	if( EN_RETURN == message )
 	{
 		Destroy();
-		return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+		return CWndNeuz::OnChildNotify( message, nID, pLResult );
 	}
 
 	switch( nID )
@@ -3897,7 +3897,7 @@ BOOL CFLWndBaruna_Element_Smelt::OnChildNotify	( UINT message, UINT nID, LRESULT
 		Destroy();
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 //---------------------------------------------------------------------------------------------------------
 void CFLWndBaruna_Element_Smelt::OnDraw			( C2DRender* p2DRender )
@@ -3951,13 +3951,13 @@ void CFLWndBaruna_Element_Smelt::OnDraw			( C2DRender* p2DRender )
 		{
 			m_nCurrGauage += 3;
 			if(m_nCurrGauage > rect.Width()+18)
-			{	
+			{
 				m_nCurrGauage = rect.Width()+18;
 				SendPacket(TRUE);
 				SetGauageBarState(FALSE);
 			}
 
-			rect.right = m_nCurrGauage;	
+			rect.right = m_nCurrGauage;
 			m_pTheme->RenderGauge(p2DRender, &rect, 0xffffffff, m_pVertexBufferGauge, m_pTexGuage);
 		}
 	}
@@ -4012,12 +4012,12 @@ void CFLWndBaruna_Element_Smelt::OnLButtonDblClk( UINT nFlags, CPoint point)
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
 		if( m_pItem[N_BARUNA_ITEM] && m_pItem[N_ORB] )
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( TRUE );
 		}
-		else 
+		else
 		{
-			if( pBtnOK ) 
+			if( pBtnOK )
 				pBtnOK->EnableWindow( FALSE );
 		}
 	}
@@ -4026,7 +4026,7 @@ void CFLWndBaruna_Element_Smelt::OnLButtonDblClk( UINT nFlags, CPoint point)
 //---------------------------------------------------------------------------------------------------------
 void CFLWndBaruna_Element_Smelt::OnInitialUpdate( )
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 	//------------- Delay gauge setup ----------------
 	m_pTexGuage = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndBar02.tga"   ), 0xffff00ff );
 
@@ -4050,11 +4050,11 @@ void CFLWndBaruna_Element_Smelt::OnInitialUpdate( )
 	CWndStatic* pWndBarunaItem_Reju		= (CWndStatic*)GetDlgItem( WIDC_PC_REJU );		// Elemental Vitalizer
 
 	//If even one is not set, error log!
-	if( !( pWndBarunaItem && 
+	if( !( pWndBarunaItem &&
 		   pWndBarunaItem_Orb &&
 	       pWndBarunaItem_Grace &&
 		   pWndBarunaItem_Reju ) )
-	{	
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndBaruna_Element_Smelt::OnInitialUpdate( )" ) );
 	}
 
@@ -4130,14 +4130,14 @@ void	CFLWndBaruna_Element_Smelt::Element_Smelt_Check_Orb(FLItemElem* pItemBaruna
 					}
 				}
 				break;
-			default: 
+			default:
 				//Only weapons and armor can be registered
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT01) );
 				break;
 			}
 		}
 		else if(pPropOrb->eItemType == pItemBaruna->m_byItemResist)
-		{									
+		{
 			//If the element of the element orb item and the Baruna item is the same
 			switch(pPropBaruna->dwItemKind1)
 			{
@@ -4159,19 +4159,19 @@ void	CFLWndBaruna_Element_Smelt::Element_Smelt_Check_Orb(FLItemElem* pItemBaruna
 					}
 				}
 				break;
-			default: 
+			default:
 				//Only weapons and armor can be registered
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT01) );
 				break;
 			}
 		}
-		else 
+		else
 		{
 			//	The element of this item differs from the already registered element orb. Please check and try again
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT05) );
 			return;
 		}
-		
+
 	}
 	else// If there is no item in the element orb slot
 	{
@@ -4196,7 +4196,7 @@ void	CFLWndBaruna_Element_Smelt::Element_Smelt_Check_Orb(FLItemElem* pItemBaruna
 				}
 			}
 			break;
-		default: 
+		default:
 			//Only weapons and armor can be registered
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT01) );
 			break;
@@ -4226,7 +4226,7 @@ BOOL CFLWndBaruna_Element_Smelt::SetItem(FLItemElem* pItem)
 				{
 					if( m_pItem[N_GRACE] )//If there is a Grace
 					{
-						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_MMI_BARUNA_ELESMELT_Q_TEXT01) ) ,MB_OKCANCEL, this);	
+						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_MMI_BARUNA_ELESMELT_Q_TEXT01) ) ,MB_OKCANCEL, this);
 					}
 					else
 					{
@@ -4242,7 +4242,7 @@ BOOL CFLWndBaruna_Element_Smelt::SetItem(FLItemElem* pItem)
 							g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT11) );
 							return FALSE;
 						}
-						else 
+						else
 						{
 							Element_Smelt_Check_Orb( pItem );
 						}
@@ -4254,14 +4254,14 @@ BOOL CFLWndBaruna_Element_Smelt::SetItem(FLItemElem* pItem)
 					}
 				}
 			}
-			else 
+			else
 			{
 				//	This item has already been element-refined up to 20 and cannot be refined any further.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT04) );
 				return FALSE;
 			}
 		}
-		else 
+		else
 		{
 			//	This item cannot be refined. Please check the item info.
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT03) );
@@ -4285,7 +4285,7 @@ BOOL CFLWndBaruna_Element_Smelt::SetItem(FLItemElem* pItem)
 				//	The element of this item differs from the registered equipment item. Please check and try again
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT08) );
 				return FALSE;
-			}			
+			}
 		}
 		else // If the Baruna item slot is empty, just register it
 		{
@@ -4298,17 +4298,17 @@ BOOL CFLWndBaruna_Element_Smelt::SetItem(FLItemElem* pItem)
 		{
 			if(m_pItem[N_BARUNA_ITEM]->GetResistAbilityOption() < _EBARUNA_SAFE_LEVEL )
 			{
-				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_MMI_BARUNA_ELESMELT_Q_TEXT01) ) ,MB_OKCANCEL, this);	
+				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_MMI_BARUNA_ELESMELT_Q_TEXT01) ) ,MB_OKCANCEL, this);
 			}
 			else
 			{
 				ItemRegister(N_GRACE, pItem);
-			}	
+			}
 		}
-		else 
+		else
 		{
 			ItemRegister(N_GRACE, pItem);
-		}				
+		}
 	}
 	else if( pProp->dwItemKind3 == IK3_BARUNA_ELE_PROP_INCREASE)//Is it an Elemental Vitalizer item?
 	{
@@ -4337,11 +4337,11 @@ BOOL CFLWndBaruna_Element_Smelt::SetItem(FLItemElem* pItem)
 	else
 		return FALSE;
 
-	
+
 	if( m_pItem[N_BARUNA_ITEM] && m_pItem[N_ORB] )
 	{
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
-		if( pBtnOK ) 
+		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
 
@@ -4359,7 +4359,7 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 	}
 
 	// Allow only items from the inventory
-	if( APP_INVENTORY != pWndFrame->GetWndId( ) )			
+	if( APP_INVENTORY != pWndFrame->GetWndId( ) )
 	{
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BARUNAPEARCING_ERRORMSG) );
 		return FALSE;
@@ -4376,11 +4376,11 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 		return FALSE;
 
 	m_objID_Confirm = pShortcut->m_dwId;
-	
+
 	if( PtInRect( &m_rect_Element_Smelt[N_BARUNA_ITEM], point ) )//Baruna equipment
 	{
 		if(m_pItem[N_BARUNA_ITEM] == NULL)// Whether the slot is empty
-		{	
+		{
 			if(pProp->IsBaruna())//Is it a Baruna item?
 			{
 				if(pProp->IsUpgradeAble( IUTYPE_ENCHANT_ATTRIBUTE ) == TRUE)//Can element refinement be done?
@@ -4391,7 +4391,7 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 						{
 							if( m_pItem[N_GRACE] )//If there is a Grace
 							{
-								g_WndMng.OpenMessageBox( _T( prj.GetText(TID_MMI_BARUNA_ELESMELT_Q_TEXT01) ) ,MB_OKCANCEL, this);	
+								g_WndMng.OpenMessageBox( _T( prj.GetText(TID_MMI_BARUNA_ELESMELT_Q_TEXT01) ) ,MB_OKCANCEL, this);
 							}
 							else
 							{
@@ -4407,7 +4407,7 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 									g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT11) );
 									return FALSE;
 								}
-								else 
+								else
 								{
 									Element_Smelt_Check_Orb( pItem );
 								}
@@ -4419,28 +4419,28 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 							}
 						}
 					}
-					else 
+					else
 					{
 						//	This item has already been element-refined up to 20 and cannot be refined any further.
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT04) );
 						return FALSE;
 					}
 				}
-				else 
+				else
 				{
 					//	This item cannot be refined. Please check the item info.
 					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT03) );
 					return FALSE;
 				}
 			}
-			else 
+			else
 			{
 				//	Only Baruna items can be registered in this slot.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT01) );
 				return FALSE;
 			}
 		}
-		else 
+		else
 		{
 			//	There is already a registered item.
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT02) );
@@ -4468,7 +4468,7 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 						//	The element of this item differs from the registered equipment item. Please check and try again
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT08) );
 						return FALSE;
-					}			
+					}
 				}
 				else // If the Baruna item slot is empty, just register it
 				{
@@ -4499,26 +4499,26 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 				{
 					if(m_pItem[N_BARUNA_ITEM]->GetResistAbilityOption() < _EBARUNA_SAFE_LEVEL )
 					{
-						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_MMI_BARUNA_ELESMELT_Q_TEXT01) ) ,MB_OKCANCEL, this);	
+						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_MMI_BARUNA_ELESMELT_Q_TEXT01) ) ,MB_OKCANCEL, this);
 					}
 					else
 					{
 						ItemRegister(N_GRACE, pItem);
-					}	
+					}
 				}
-				else 
+				else
 				{
 					ItemRegister(N_GRACE, pItem);
-				}				
+				}
 			}
-			else 
+			else
 			{
 				//	Only Baruna's Grace or Blessed Baruna's Grace can be registered for this item.
 				g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT09) );
 				return FALSE;
 			}
 		}
-		else 
+		else
 		{
 			//	There is already a registered item.
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT02) );
@@ -4536,7 +4536,7 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT06) );
 					return FALSE;
 				}
-				else 
+				else
 				{
 					if( pProp->dwItemKind3 == IK3_BARUNA_ELE_PROP_INCREASE )//Is it an Elemental Vitalizer item?
 					{
@@ -4547,15 +4547,15 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 						}
 						ItemRegister(N_REJU, pItem);
 					}
-					else 
+					else
 					{
 						//	Only Elemental Vitalizer types can be registered for this item.
 						g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT10) );
 						return FALSE;
 					}
-				}				
+				}
 			}
-			else 
+			else
 			{
 				if( pProp->dwItemKind3 == IK3_BARUNA_ELE_PROP_INCREASE )//Is it an Elemental Vitalizer item?
 				{
@@ -4563,7 +4563,7 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 				}
 			}
 		}
-		else 
+		else
 		{
 			//	There is already a registered item.
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_ELESMELT_E_TEXT02) );
@@ -4575,10 +4575,10 @@ BOOL CFLWndBaruna_Element_Smelt::OnDropIcon		( LPSHORTCUT pShortcut, CPoint poin
 	if( m_pItem[N_BARUNA_ITEM] && m_pItem[N_ORB] )
 	{
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
-		if( pBtnOK ) 
+		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
-	else 
+	else
 		return TRUE;
 
 	return FALSE;
@@ -4591,7 +4591,7 @@ void CFLWndBaruna_Element_Smelt::ItemRegister(int nSlotID, FLItemElem* pItem)
 	if( m_pItem[nSlotID] )
 		m_pItem[nSlotID]->SetExtra ( 0 );
 	pItem->SetExtra(pItem->GetExtra() + 1);
-	m_pItem[nSlotID] = pItem; 
+	m_pItem[nSlotID] = pItem;
 
 	PLAYSND(SND_INF_EQUIPACCESSORY, &g_pPlayer->GetPos());
 }
@@ -4609,7 +4609,7 @@ void	CFLWndBaruna_Element_Smelt::ItemConfirmRegister(DWORD dwItemID)
 	PT_ITEM_SPEC pProp = pItem->GetProp();
 	if( NULL == pProp )
 		return;
-	
+
 	if(pProp->IsBaruna())
 	{
 		switch(pProp->dwItemKind1)
@@ -4633,13 +4633,13 @@ void	CFLWndBaruna_Element_Smelt::ItemConfirmRegister(DWORD dwItemID)
 				}
 			}
 			break;
-		default: 
+		default:
 			//Only weapons and armor can be registered
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT01) );
 			break;
 		}
 	}
-	else 
+	else
 	{
 		ItemRegister(N_GRACE, pItem);
 	}
@@ -4650,7 +4650,7 @@ void	CFLWndBaruna_Element_Smelt::ItemConfirmRegister(DWORD dwItemID)
 		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
-	else 
+	else
 		return;
 }
 //---------------------------------------------------------------------------------------------------------
@@ -4665,7 +4665,7 @@ BOOL CFLWndBaruna_Element_Smelt::OnCommand		( UINT nID, DWORD dwMessage, CWndBas
 		break;
 	}
 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
 #endif //__ENCHANT_BARUNA16

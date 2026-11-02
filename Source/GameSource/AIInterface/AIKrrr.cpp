@@ -21,7 +21,7 @@ static const TCHAR LOG_BOSS_AI_CAIKRRR[] = _T( "Boss(CAIKrrr)" );
 // ClockWorks Attack Pattern
 #define		CAT_NONE					0
 #define		CAT_NORMAL					1		// Basic attack
-#define		CAT_DOUBLE_CRASH			2		// Smash down with an axe using both hands 
+#define		CAT_DOUBLE_CRASH			2		// Smash down with an axe using both hands
 #define		CAT_SUMMONS					3		// Gather the party members in one place and rain down fireballs!!
 
 enum
@@ -123,35 +123,35 @@ BOOL CAIKrrr::MoveProcessIdle()
 
 BOOL CAIKrrr::StateIdle( const AIMSG & msg )
 {
-	
+
 	BeginAIHandler( )
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 
 ////		SendAIMsg( AIMSG_SETPROCESS, TRUE );
 		SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );	// The boss has no IDLE pattern. It goes straight into attacking.
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessIdle();
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_DAMAGE )
 		SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DIE ) 
+	OnMessage( AIMSG_DIE )
 		SendAIMsg( AIMSG_EXIT );
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_COLLISION )
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_ARRIVAL )
-		
+
 		///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
-		
+	OnMessage( AIMSG_EXIT )
+
 	EndAIHandler( )
 			return TRUE;
 }
@@ -162,14 +162,14 @@ BOOL	CAIKrrr::SelectTarget( void )
 
 	FLOAT fRadius = pMover->GetRadiusXZ();		// this's radius
 	FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
-	
+
 	CMover *pLastAttacker = prj.GetMover( m_idLastAttacker );
 	if( IsInvalidObj(pLastAttacker) || (pLastAttacker && pLastAttacker->IsDie()) )			// If LastAttacker is gone, let it be able to pick a target again.
 	{
 		m_idLastAttacker = NULL_ID;
 		pLastAttacker = NULL;
 	} else
-	{		
+	{
 		D3DXVECTOR3 vDist = pLastAttacker->GetPos() - pMover->GetPos();
 		FLOAT fDistSq = D3DXVec3LengthSq( &vDist );		// Distance to the destination.
 		if( fDistSq >= fRadiusSq * 10.0f )				// If LastAttacker is more than 10 times my radius away
@@ -178,7 +178,7 @@ BOOL	CAIKrrr::SelectTarget( void )
 #ifdef __INTERNALSERVER
 			FLERROR_LOG( LOG_BOSS_AI_CAIKRRR, _T( "LastAtker(%s) is too far away (%5.2f), target given up" ), pLastAttacker->GetName(), sqrt(fDistSq) );
 #endif
-			
+
 			m_idLastAttacker = NULL_ID;
 			pLastAttacker = NULL;
 		}
@@ -195,13 +195,13 @@ BOOL	CAIKrrr::SelectTarget( void )
 		if( pTarget )
 		{
 			// Attack only if this is a flying monster || the target is not flying.
-			if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )	
+			if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )
 			{
 				m_idTarget = pTarget->GetId();
 #ifdef __INTERNALSERVER
 				FLERROR_LOG( LOG_BOSS_AI_CAIKRRR, _T( "scanTarget:%s" ), pTarget->GetName() );
 #endif
-				
+
 			}
 			else
 				return FALSE;		// If not found, just return. - Originally it should find another target.
@@ -218,20 +218,20 @@ BOOL	CAIKrrr::SelectTarget( void )
 			if( pLastAttacker->GetJob() == JOB_MERCENARY )		// If the last one who hit me is strong, give a bit more aggro.
 				dwAggroRate = 70;
 		}
-		if( dwNum < dwAggroRate )		
+		if( dwNum < dwAggroRate )
 		{
 			// With dwAggroRate% probability, attack the last one who hit me.
 			m_idTarget = m_idLastAttacker;		// Designate the one who attacked me as the target.
-			
+
 		} else
 		if( dwNum < 75 )
 		{
 			// Grab the strongest within a 50 meter radius.
-			CMover *pTarget = ScanTargetStrong( pMover, 50 );		
+			CMover *pTarget = ScanTargetStrong( pMover, 50 );
 			if( pTarget )
 			{
 				// Attack only if this is a flying monster || the target is not flying.
-				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )	
+				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )
 				{
 					m_idTarget = pTarget->GetId();
 #ifdef __INTERNALSERVER
@@ -246,11 +246,11 @@ BOOL	CAIKrrr::SelectTarget( void )
 		if( dwNum < 100 )
 		{
 			// Kill the assist who is overhealing.
-			CMover *pTarget = ScanTargetOverHealer( pMover, 50 );		
+			CMover *pTarget = ScanTargetOverHealer( pMover, 50 );
 			if( pTarget )
 			{
 				// Attack only if this is a flying monster || the target is not flying.
-				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )	
+				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )
 				{
 					m_idTarget = pTarget->GetId();
 #ifdef __INTERNALSERVER
@@ -311,11 +311,11 @@ BOOL CAIKrrr::MoveProcessRage()
 #endif
 	}
 */
-	
+
 	// Event message
 	// The boss monster speaks to the user.
 	CMover * pTarget = NULL;
-	
+
 	if( m_bEventFlag[0] == FALSE )
 	{
 		pTarget	= ScanTarget( pMover, 60, JOB_ALL );		// Pick anyone within an 80 meter radius.
@@ -325,7 +325,7 @@ BOOL CAIKrrr::MoveProcessRage()
 			m_bEventFlag[1] = TRUE;
 			m_bEventFlag[0] = TRUE;
 
-			g_DPCoreClient.SendCaption( prj.GetText(TID_GAME_BOSS_KRR_MSG_01), pTarget->GetWorld()->GetID(), FALSE, pTarget->m_idparty );	
+			g_DPCoreClient.SendCaption( prj.GetText(TID_GAME_BOSS_KRR_MSG_01), pTarget->GetWorld()->GetID(), FALSE, pTarget->m_idparty );
 
 			m_idEventTarget	= pTarget->GetId();
 		}
@@ -341,10 +341,10 @@ BOOL CAIKrrr::MoveProcessRage()
 			if( IsValidObj( pEventTarget ) )
 			{
 				D3DXVECTOR3 vPos	= pEventTarget->GetPos();
-				
+
 				vPos.x += ( xRandomF( 20.0f ) + -10.0f );
 				vPos.z += ( xRandomF( 20.0f ) + -10.0f );
-				
+
 				g_xWSUserManager->AddCreateSfxObj( pEventTarget, XI_INDEX( 434, XI_SKILL_ELE_MULTI_METEOSHOWER02 ), vPos.x, vPos.y, vPos.z );
 				g_xApplyItemEffect->SendDamageAroundPos( &(vPos), AF_GENERIC, pMover, OBJTYPE_PLAYER, ITEM_INDEX( 9262, II_WEA_MOB_MONSTER4_ATK2 )
 					, 2.0f );
@@ -358,7 +358,7 @@ BOOL CAIKrrr::MoveProcessRage()
 	{
 		if( pMover->m_pActMover->m_bGround == 1 && pMover->m_pActMover->GetActionState() != OBJSTA_APPEAR )		// When it falls to the ground..
 			pMover->SendActMsg( OBJMSG_APPEAR );		// Roar. The appearance motion probably won't show on the client...
-		if( ++m_nAppearCnt >= PROCESS_COUNT * 5 )		// 
+		if( ++m_nAppearCnt >= PROCESS_COUNT * 5 )		//
 		{
 			PostAIMsg( AIMSG_END_APPEAR );		// Notify that the appearance scene animation has ended.
 			pMover->m_pActMover->ResetState( OBJSTA_ACTION_ALL );
@@ -383,7 +383,7 @@ BOOL CAIKrrr::MoveProcessRage()
 			m_tmReattack = timeGetTime();		// Reset re-attack time;
 			m_tmAddReattack = 2000; // xRandom( 2000 );	// The re-attack can be shortened within a range of x seconds.
 			m_idTarget = NULL_ID;				// Clear the target.
-		} 
+		}
 
 	} else
 	if( m_nEvent == EPT_ATTACK_END )
@@ -402,7 +402,7 @@ BOOL CAIKrrr::MoveProcessRage()
 			m_idTarget = NULL;			// This must be cleared here so SelectTarget() is called again below .
 			m_vTarget.x = m_vTarget.y = m_vTarget.z = 0;
 		}
-	} else	
+	} else
 	//------------- Not attacking. --------------------
 	{
 
@@ -410,7 +410,7 @@ BOOL CAIKrrr::MoveProcessRage()
 		{
 			FLOAT fRadius = pMover->GetRadiusXZ();		// this's radius
 			FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
-			
+
 			if( m_idTarget == NULL_ID &&										// Attack target has not been decided and
 				(m_vTarget.x == 0 && m_vTarget.y == 0 && m_vTarget.z == 0) )	// The attack position has not been decided either.
 			{
@@ -448,7 +448,7 @@ BOOL CAIKrrr::MoveProcessRage()
 			if( fDistSq < fRadiusSq * 32.0f )		// If melee.
 			{
 				DWORD dwNum = xRandom( 100 );		// Random number from 0 to 99.
-				
+
 				if( dwNum <= 9 )
 				{
 					m_nAttackType = CAT_SUMMONS;	// Smash down with both hands - stun
@@ -466,14 +466,14 @@ BOOL CAIKrrr::MoveProcessRage()
 					m_nAttackType = CAT_NORMAL;		// Stomp with the front foot.
 					fArrivalRange = 7.0f;				// Must stick close and stomp.
 				}
-			} 
+			}
 			else
 			{
 				m_nAttackType = CAT_SUMMONS;		// Summon those that are very far away.
 				fArrivalRange = 0.0f;
 				// Give up on ones that are very far away.
 			}
-						
+
 			m_tmTrace = timeGetTime();		// Time the chase started.
 			m_nEvent = EPT_TRACKING;		// Switch to attack-chase state.
 			pMover->CMD_SetMeleeAttack( m_idTarget, fArrivalRange );		// About this's radius is appropriate for the attack radius.
@@ -490,8 +490,8 @@ BOOL CAIKrrr::MoveProcessRage()
 				FLERROR_LOG( LOG_BOSS_AI_CAIKRRR, _T( "AtkType:%s Dist:%5.2f" ), strType, sqrt(fDistSq) );
 			}
 #endif
-			
-				
+
+
 		} else	// Attack at re-attack timing.
 		{
 			// Move to an appropriate position to attack.
@@ -502,33 +502,33 @@ BOOL CAIKrrr::MoveProcessRage()
 }
 
 //
-// 
+//
 //
 BOOL CAIKrrr::StateRage( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-	
+
 	BeginAIHandler( )
-		
-	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
-		MoveProcessRage();
-		
+	OnMessage( AIMSG_INIT )
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_PROCESS )
+		MoveProcessRage();
+
+	///////////////////////////////////////////////////////////////////////////////////////////////////
+	OnMessage( AIMSG_DAMAGE )
 		// Remember those who dealt a lot of damage to me. Punish them later.
 		m_idLastAttacker = msg.dwParam1;
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DIE ) 
+	OnMessage( AIMSG_DIE )
 		SendAIMsg( AIMSG_EXIT );
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_COLLISION )
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_ARRIVAL )
 	{
@@ -544,7 +544,7 @@ BOOL CAIKrrr::StateRage( const AIMSG & msg )
 					dwMsg = OBJMSG_ATK1;
 				else
 					dwMsg = OBJMSG_ATK2;
-				
+
 				dwItemID = pProp->dwAtk1;
 			}
 			break;
@@ -565,12 +565,12 @@ BOOL CAIKrrr::StateRage( const AIMSG & msg )
 
 					CMover *pTarget = NULL;
 					pTarget = prj.GetMover( m_idTarget );
-					
+
 					// Event message
 					// The boss monster speaks to the user.
 					switch( m_nAttackType )
 					{
-					case CAT_NORMAL:	
+					case CAT_NORMAL:
 						{
 						}
 						break;
@@ -589,7 +589,7 @@ BOOL CAIKrrr::StateRage( const AIMSG & msg )
 						}
 						break;
 					}
-					
+
 				} else
 					m_nEvent = EPT_MOVING;			// The attack failed, returning to idle state.
 			}
@@ -597,7 +597,7 @@ BOOL CAIKrrr::StateRage( const AIMSG & msg )
 			m_nEvent = EPT_MOVING;		// Abnormal state. Restore to original.
 	}
 
-	
+
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_ATTACK_MELEE )
@@ -618,24 +618,22 @@ BOOL CAIKrrr::StateRage( const AIMSG & msg )
 			FLERROR_LOG( PROGRAM_NAME, _T( "AIMSG_ATTACK_MELEE %d" ), m_nAttackType );
 			break;
 		}
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_END_APPEAR )	
+	OnMessage( AIMSG_END_APPEAR )
 		m_nEvent = EPT_MOVING;		// When the appearance state ends, switch to watch/move state.
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_END_MELEEATTACK )	
+	OnMessage( AIMSG_END_MELEEATTACK )
 		m_nEvent = EPT_MOVING;				// Switch to move state.
 		m_tmReattack = timeGetTime();		// Reset re-attack time;
 		m_tmAddReattack = xRandom( 2000 );	// The re-attack can be shortened within a range of x seconds.
 		m_idTarget = NULL_ID;				// Clear the target.
-				
-		
+
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
-	
+	OnMessage( AIMSG_EXIT )
+
 	EndAIHandler( )
 	return TRUE;
 }
-
-

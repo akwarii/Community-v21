@@ -11,7 +11,7 @@ class CObj;
 extern D3DXMATRIX g_matView;
 extern D3DXMATRIX g_matInvView;
 
-class CCamera 
+class CCamera
 {
 //protected:
 public:
@@ -32,7 +32,7 @@ public:
 	DWORD          m_dwCamStyle  ;
 	FLOAT m_fRotx,m_fRoty; // Target point of the x,y axis rotation values from mouse control
 	FLOAT m_fCurRotx,m_fCurRoty; // Current x,y axis rotation values from mouse control. Gradually approaches the target value.
-	
+
 	int		m_nQuakeSec;
 	float	m_fQuakeSize;		// Vibration magnitude. Enter the vibration amplitude. 1.0f shakes with a 1 meter width.
 
@@ -68,13 +68,13 @@ public:
 	BOOL SetCamMode(int nType);
 
 	CBackCamera();
-	
+
 	BOOL IsLock() { return m_bLock; }
 	void Lock();
 	void Unlock();
 
 	int  GetAnglePie( FLOAT fAngle );
-	
+
 	virtual	void Process( LPDIRECT3DDEVICE9 pd3dDevice, float fFactor=15.0f );
 	virtual void ControlCamera( DWORD dwStyle );
 };
@@ -87,17 +87,17 @@ class CFlyCamera : public CCamera
 	BOOL m_bLock;
 	FLOAT	m_fAngle;		// Left/right direction the camera is looking.
 	FLOAT	m_fAngleY;		// Up/down direction the camera is looking
-	
+
 public:
 	CObj* pObjTarget;
 	FLOAT m_fZoom;
-	
+
 	CFlyCamera();
-	
+
 	BOOL IsLock() { return m_bLock; }
 	void Lock();
 	void Unlock();
-	
+
 	virtual	void Process( LPDIRECT3DDEVICE9 pd3dDevice, float fFactor=15.0f );
 	virtual void ControlCamera( DWORD dwStyle );
 };
@@ -116,7 +116,7 @@ public:
 	CToolCamera();
 	virtual	void Process( LPDIRECT3DDEVICE9 pd3dDevice, float fFactor=15.0f );
 	virtual	void Transform( LPDIRECT3DDEVICE9 pd3dDevice, CWorld* pWorld );
-	
+
 };
 
 

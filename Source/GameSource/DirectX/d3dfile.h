@@ -23,7 +23,7 @@ public:
 
     LPD3DXMESH          m_pSysMemMesh;    // SysMem mesh, lives through resize
     LPD3DXMESH          m_pLocalMesh;     // Local mesh, rebuilt on resize
-    
+
     DWORD               m_dwNumMaterials; // Materials for the mesh
     D3DMATERIAL9*       m_pMaterials;
     LPDIRECT3DTEXTURE9* m_pTextures;
@@ -81,17 +81,17 @@ public:
 
     CD3DMesh*   FindMesh( TCHAR* strMeshName );
     CD3DFrame*  FindFrame( TCHAR* strFrameName );
-    BOOL        EnumMeshes( BOOL (*EnumMeshCB)(CD3DMesh*,VOID*), 
+    BOOL        EnumMeshes( BOOL (*EnumMeshCB)(CD3DMesh*,VOID*),
                             VOID* pContext );
 
     HRESULT Destroy();
     HRESULT RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
     HRESULT InvalidateDeviceObjects();
-    HRESULT Render( LPDIRECT3DDEVICE9 pd3dDevice, 
+    HRESULT Render( LPDIRECT3DDEVICE9 pd3dDevice,
                     BOOL bDrawOpaqueSubsets = TRUE,
                     BOOL bDrawAlphaSubsets = TRUE,
                     D3DXMATRIX* pmatWorldMartix = NULL);
-    
+
     CD3DFrame( TCHAR* strName = _T("CD3DFile_Frame") );
     virtual ~CD3DFrame();
 };
@@ -105,9 +105,9 @@ public:
 //-----------------------------------------------------------------------------
 class CD3DFile : public CD3DFrame
 {
-    HRESULT LoadMesh( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECTXFILEDATA pFileData, 
+    HRESULT LoadMesh( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECTXFILEDATA pFileData,
                       CD3DFrame* pParentFrame );
-    HRESULT LoadFrame( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECTXFILEDATA pFileData, 
+    HRESULT LoadFrame( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECTXFILEDATA pFileData,
                        CD3DFrame* pParentFrame );
 public:
     HRESULT Create( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* strFilename );
@@ -122,6 +122,3 @@ public:
 
 
 #endif
-
-
-

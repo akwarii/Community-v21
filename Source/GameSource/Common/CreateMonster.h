@@ -6,9 +6,9 @@ struct CREATE_MONSTER_PROP
 {
 	DWORD dwKeepTime;
 	std::map<DWORD, int> mapMonster;
-	
+
 	CREATE_MONSTER_PROP() :	dwKeepTime(0) {}
-		
+
 	DWORD GetRandomMonsterId()
 	{
 		int nRandom = xRandom( 100 );
@@ -29,7 +29,7 @@ struct CREATE_MONSTER_INFO
 	DWORD dwOwnerId;
 	DWORD dwEndTick;
 	char  chState;
-	
+
 	CREATE_MONSTER_INFO(): dwOwnerId(NULL_ID), dwEndTick(0), chState( 'N' ) {}
 };
 
@@ -50,7 +50,7 @@ public:
 	BOOL IsAttackAble( FLWSUser* pUser, CMover* pTarget, BOOL bTextOut = FALSE );
 	void CreateMonster( FLWSUser* pUser, DWORD dwObjId, D3DXVECTOR3 vPos );
 	void RemoveInfo( CMover* pMover );
-	
+
 
 private:
 	CREATE_MONSTER_PROP* GetCreateMonsterProp( FLItemElem* pItemElem );

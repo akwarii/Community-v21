@@ -2,58 +2,58 @@
 #include "WndExtra.h"
 
 #if 0
-CWndExtraCapture::CWndExtraCapture() 
-{ 
-} 
-CWndExtraCapture::~CWndExtraCapture() 
-{ 
-} 
-void CWndExtraCapture::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndExtraCapture::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndExtraCapture::CWndExtraCapture()
+{
+}
+CWndExtraCapture::~CWndExtraCapture()
+{
+}
+void CWndExtraCapture::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndExtraCapture::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndExtraCapture::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndExtraCapture::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_EXTRA_CAPTURE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndExtraCapture::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndExtraCapture::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndExtraCapture::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndExtraCapture::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndExtraCapture::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndExtraCapture::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndExtraCapture::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndExtraCapture::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndExtraCapture::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndExtraCapture::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndExtraCapture::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 #endif // if 0
 
@@ -70,12 +70,12 @@ CWndCoupon100722::~CWndCoupon100722( )
 {
 }
 
-void CWndCoupon100722::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndCoupon100722::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndCoupon100722::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndCoupon100722::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
@@ -101,12 +101,12 @@ void CWndCoupon100722::OnInitialUpdate()
 	pWnd2->SetMaxStringNumber( 4 );
 	pWnd2->SetTabStop( TRUE );
 	pWnd2->AddWndStyle( WSS_ALIGNHCENTER );
-    pWnd3->SetMaxStringNumber( 4 );
+	pWnd3->SetMaxStringNumber( 4 );
 	pWnd3->SetTabStop( TRUE );
 	pWnd3->AddWndStyle( WSS_ALIGNHCENTER );
 
 	pWnd1->SetFocus();
-	
+
 	CD3DFont* pFont = m_Theme.GetFont( _T("gulim13" ) );
 	if( pFont )
 	{
@@ -114,19 +114,19 @@ void CWndCoupon100722::OnInitialUpdate()
 		pWnd2->SetFont( pFont );
 		pWnd3->SetFont( pFont );
 	}
-	
+
 	pWndText->SetString( prj.GetText( TID_MMI_EVENT_AROTTO_KOR_TEXT ) ); //"You came looking for me [string ID needed]" );
-} 
+}
 
 // Calling this function for the first time opens the window.
-BOOL CWndCoupon100722::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndCoupon100722::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COUPON_100722, WBS_KEY, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndCoupon100722::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndCoupon100722::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( EN_CHANGE == message )
 	{
 		AutoFocus( );
@@ -152,15 +152,15 @@ BOOL CWndCoupon100722::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		{
 			Destroy();
 		}
-		else 
-        {
-			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_MMI_EVENT_AROTTO_KOR_COND_CLOSE) ) ,MB_OKCANCEL, this);	
+		else
+		{
+			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_MMI_EVENT_AROTTO_KOR_COND_CLOSE) ) ,MB_OKCANCEL, this);
 		}
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CWndCoupon100722::Process()
 {
@@ -236,7 +236,7 @@ BOOL CWndCoupon100722::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase 
 		break;
 	}
 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 BOOL CWndCoupon100722::SendPacket( )
 {
@@ -262,7 +262,7 @@ BOOL CWndCoupon100722::SendPacket( )
 			return FALSE;
 		}
 	}
-	
+
 	//Add '-'
 	strCoupon = CString( pWnd1->GetString( ) ) + CString("-") + CString( pWnd2->GetString( ) ) + CString("-") + CString( pWnd3->GetString( ) );
 
@@ -273,7 +273,7 @@ BOOL CWndCoupon100722::SendPacket( )
 		FLERROR_LOG( PROGRAM_NAME, _T( "strlen( szCoupon ) != _MAX_COUPON_NUMBER_LEN" ) );
 		return FALSE;
 	}
-    	
+
 	//ok... let's send packet
 	T_PACKET_COUPON_NUMBER kData = { 0 };
 	kData.dwPlayerId = g_pPlayer->m_idPlayer;
@@ -281,6 +281,3 @@ BOOL CWndCoupon100722::SendPacket( )
 	g_DPlay.SendCouponNumber( &kData );
 	return TRUE;
 }
-
-
-

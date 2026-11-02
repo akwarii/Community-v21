@@ -29,26 +29,26 @@
 
 //sun: 12, Secret Room
 
-class CContinent  
+class CContinent
 {
 public:
 	CContinent();
 	virtual ~CContinent();
 
 	static CContinent*	GetInstance( void );
-#ifndef __DBSERVER	
+#ifndef __DBSERVER
 	BYTE GetContinent( CMover* pMover );	// Continent where the current character is located
 	BYTE GetArea( CMover* pMover );			// Region of the continent where the current character is located (east, west...)
 	static BOOL	IsValidObj( CMover* pMover );
 #endif // !__DBSERVER
-	CString GetContinentName( BYTE nCont ); 
+	CString GetContinentName( BYTE nCont );
 #ifdef __WORLDSERVER
 	D3DXVECTOR3 GetRevivalPos( BYTE nContinent );
 #endif // __WORLDSERVER
 
 #ifdef __CLIENT
 	int	GetMapNo( CMover* pMover );
-	int	GetMapNo( const D3DXVECTOR3& vPos );		//gmpbigsun : const 
+	int	GetMapNo( const D3DXVECTOR3& vPos );		//gmpbigsun : const
 #endif // __CLIENT
 
 	int GetContinentIndex( const char* continentName );

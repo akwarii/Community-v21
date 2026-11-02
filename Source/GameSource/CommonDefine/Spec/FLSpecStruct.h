@@ -8,137 +8,137 @@
 typedef struct _T_ITEM_SPEC
 {
 	int		nVer;							// Version
-	DWORD	dwID;							// Variable name	
+	DWORD	dwID;							// Variable name
 	TCHAR	szName[ ITEM_NAME_BUFFER_LEN ];	// Korean name
-	DWORD	dwNum;							// Default creation count	
-	DWORD	dwPackMax;						// Maximum stack count	
-	
+	DWORD	dwNum;							// Default creation count
+	DWORD	dwPackMax;						// Maximum stack count
+
 	DWORD	dwItemKind1;					// 1st item kind, Skill: job skill kind? (Vagrant, 1st/2nd/3rd job skills)
-	DWORD	dwItemKind2;					// 2nd item kind	
-	DWORD	dwItemKind3;					// 3rd item kind	
+	DWORD	dwItemKind2;					// 2nd item kind
+	DWORD	dwItemKind3;					// 3rd item kind
 	DWORD	dwItemJob;						// Item job affiliation
-	BOOL	bPermanence;					// Not consumable	
-	
-	DWORD	dwUseable;						// Time of use	
-	DWORD	dwItemSex;						// Gender for use	
-	DWORD	dwCost;							// Price	
-	DWORD	dwEndurance;					// Durability	
+	BOOL	bPermanence;					// Not consumable
+
+	DWORD	dwUseable;						// Time of use
+	DWORD	dwItemSex;						// Gender for use
+	DWORD	dwCost;							// Price
+	DWORD	dwEndurance;					// Durability
 	int		nLog;							// Log
-	
+
 	int		nAbrasion;						// Wear rate
 	int		nMaxRepair;						// Repair count
-	DWORD	dwHanded;						// Grip type	
-	DWORD	dwFlag;							// Multipurpose flag	
-	DWORD	dwParts;						// Equip position	
-	
-	DWORD	dwPartsub;						// Equip position	
+	DWORD	dwHanded;						// Grip type
+	DWORD	dwFlag;							// Multipurpose flag
+	DWORD	dwParts;						// Equip position
+
+	DWORD	dwPartsub;						// Equip position
 	BOOL	bPartsFile;						// Whether to use parts file
-	DWORD	dwExclusive;					// Position to be removed	
+	DWORD	dwExclusive;					// Position to be removed
 	DWORD	dwBasePartsIgnore;
-	DWORD	dwItemLV;						// Item level	
-	
-	DWORD	dwItemRare;						// Rarity	
+	DWORD	dwItemLV;						// Item level
+
+	DWORD	dwItemRare;						// Rarity
 	DWORD   dwShopAble;
 	int		nShellQuantity;					// Maximum loaded count	- When IK is a gathering tool, it becomes the maximum gather amount. (to be deleted)
 	DWORD	dwActiveSkillLv;				// Triggered magic level
 	DWORD   dwFuelRe;						// Fuel charge per pack
-	
+
 	DWORD	dwAFuelReMax;					// Accelerator fuel charge
-	DWORD	dwSpellType;					// Magic attribute	
-	DWORD	dwLinkKindBullet;				// Required consumable equipment item	
+	DWORD	dwSpellType;					// Magic attribute
+	DWORD	dwLinkKindBullet;				// Required consumable equipment item
 	DWORD	dwLinkKind;						// Required item kind
 	DWORD	dwAbilityMin;					// Minimum stats - attack power, defense, performance, etc.
-	
+
 	DWORD	dwAbilityMax;					// Maximum stats - attack power, defense, performance, etc.
-	BOOL	bCharged;		
+	BOOL	bCharged;
 	SAI79::ePropType	eItemType;
 	short	wItemEatk;						// Attribute damage ( attack power is set using the attribute type above. )
 	DWORD   dwParry;						// Evasion rate
-	
+
 	DWORD   dwblockRating;					// Block value
 	int		nAddSkillMin;					// Minimum additional skill
 	int		nAddSkillMax;					// Maximum additional skill.
 	DWORD	dwAtkStyle;						// Attack style
 	DWORD	dwWeaponType;					// Weapon kind
-	
+
 	DWORD	dwItemAtkOrder1;				// Item 1st attack order
 	DWORD	dwItemAtkOrder2;				// Item 2nd attack order
 	DWORD	dwItemAtkOrder3;				// Item 3rd attack order
 	DWORD	dwItemAtkOrder4;				// Item 4th attack order
 	DWORD	tmContinuousPain;				// Continuous damage
-	
-	DWORD	dwRecoil;						// Recoil	
+
+	DWORD	dwRecoil;						// Recoil
 	DWORD	dwLoadingTime;					// Reload time	- When IK is a gathering tool, it becomes the gathering speed (ability).
-	LONG	nAdjHitRate;					// Additional attack success rate	
-	FLOAT	fAttackSpeed;					// Attack speed	
-	DWORD	dwDmgShift;						// Recoil on hit	
-	
-	DWORD	dwAttackRange;					// Attack range	
+	LONG	nAdjHitRate;					// Additional attack success rate
+	FLOAT	fAttackSpeed;					// Attack speed
+	DWORD	dwDmgShift;						// Recoil on hit
+
+	DWORD	dwAttackRange;					// Attack range
 	int		nProbability;					// Application probability
 
 	DWORD	dwDestParam[ MAX_ITEM_PARAM ];					// Application target 1		// TODO :
-	LONG	nAdjParamVal[ MAX_ITEM_PARAM ];				// Application value 1	
-	DWORD	dwChgParamVal[ MAX_ITEM_PARAM ];				// Application change value 1	
+	LONG	nAdjParamVal[ MAX_ITEM_PARAM ];				// Application value 1
+	DWORD	dwChgParamVal[ MAX_ITEM_PARAM ];				// Application change value 1
 	int		nDestData1[ MAX_ITEM_PARAM ];					// 3 application data values, apply only to destParam1.
-	
+
 	DWORD	dwActiveSkill;					// Triggered magic
 	DWORD	dwActiveSkillRate;				// Triggered magic probability.
-	DWORD	dwReqMp;						// Required MP	
+	DWORD	dwReqMp;						// Required MP
 	DWORD	dwReqFp;						// Required FP
-	
+
 	DWORD	dwReqDisLV;						// Required level
 	DWORD   dwReSkill1;						// Prerequisite skill 1
 	DWORD   dwReSkillLevel1;				// Prerequisite skill 1 required level
 	DWORD   dwReSkill2;						// Prerequisite skill 2
 	DWORD   dwReSkillLevel2;				// Prerequisite skill 2 required level
-	
+
 	DWORD	dwSkillReadyType;
-	DWORD	dwSkillReady;					// Skill preparation time	
-	DWORD	_dwSkillRange;					// Skill cast range	
+	DWORD	dwSkillReady;					// Skill preparation time
+	DWORD	_dwSkillRange;					// Skill cast range
 	DWORD	dwSfxElemental;
 	DWORD	dwSfxObj;						// Effect object to create
-	
+
 	DWORD	dwSfxObj2;						// Effect object to create
 	DWORD	dwSfxObj3;						// Trigger effect, target
 	DWORD	dwSfxObj4;						// Persistent effect.
 	DWORD	dwSfxObj5;						// Trigger effect, caster
 	DWORD	dwUseMotion;					// Use motion
-	
+
 	DWORD	dwCircleTime;					// Hold time
-	DWORD	dwSkillTime;					// Duration	
+	DWORD	dwSkillTime;					// Duration
 	DWORD	dwExeTarget;					// Trigger target
 	DWORD	dwUseChance;					// Time of use?
 	DWORD	dwSpellRegion;					// Magic range
-	
+
 	DWORD   dwReferStat1;
 	DWORD   dwReferStat2;
 	DWORD   dwReferTarget1;					// Weapon setting to convert to
 	DWORD   dwReferTarget2;					// Conversion probability setting		// Penya consumed on conversion
 	DWORD   dwReferValue1;					// Red chip
-	
+
 	DWORD   dwReferValue2;					// Reference value
-	DWORD	dwSkillType;					// Skill attribute	
+	DWORD	dwSkillType;					// Skill attribute
 	int		nItemResistElecricity;
 	int		nItemResistFire;
-	
+
 	int		nItemResistWind;
 	int		nItemResistWater;
 	int		nItemResistEarth;
-	LONG	nEvildoing;						// Evil deed	
-	DWORD	dwExpertLV;	
-	
+	LONG	nEvildoing;						// Evil deed
+	DWORD	dwExpertLV;
+
 	DWORD	dwExpertMax;					// Maximum mastery level
 	DWORD	dwSubDefine;
-	DWORD	dwExp;							// Current EXP	
+	DWORD	dwExp;							// Current EXP
 	DWORD	dwComboStyle;
 	FLOAT	fFlightSpeed;					// Flight thrust (speed)
-	
+
 	FLOAT	fFlightLRAngle;					// Left/right turn angle.
 	FLOAT	fFlightTBAngle;					// Up/down turn angle.
 	DWORD	dwFlightLimit;					// Flight limit level
 	DWORD	dwFFuelReMax;					// Flight fuel charge
 	DWORD	dwLimitLevel1;					// Limit level 1		<< not used
-	
+
 	int		nReflect;						// Reflection option.
 	DWORD	dwSndAttack1;					// Sound effect: attack 1
 	DWORD	dwSndAttack2;					// Sound effect: attack 2
@@ -294,7 +294,7 @@ typedef struct _T_CHARGE_ZONE_WORLD
 	DWORD			dwIndex;			// Index
 	DWORD			dwWorldID;			// World index
 	BYTE			byChannelCount;		// Number of channels
-#if !defined (__CLIENT) && !defined(__WORLDSERVER) 
+#if !defined (__CLIENT) && !defined(__WORLDSERVER)
 	vector3		kStartingPos;		// Entry position
 #else
 	D3DXVECTOR3		kStartingPos;		// Entry position
@@ -372,4 +372,3 @@ typedef struct	_T_VIS_CHECK_LIST
 
 
 #endif // __FLSPECSTRUCT_H__
-

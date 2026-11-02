@@ -15,29 +15,29 @@
   CtrlId : WIDC_STATIC4 - Guild war losses:
   CtrlId : WIDC_STATIC5 - Guild war surrenders:
   CtrlId : WIDC_CUSTOM1 - Custom
-  CtrlId : WIDC_GUILDWARGUILDNAME - 
-  CtrlId : WIDC_GUILDWARWIN - 
-  CtrlId : WIDC_GUILDWARLOSE - 
-  CtrlId : WIDC_GUILDWARGIVEUP - 
+  CtrlId : WIDC_GUILDWARGUILDNAME -
+  CtrlId : WIDC_GUILDWARWIN -
+  CtrlId : WIDC_GUILDWARLOSE -
+  CtrlId : WIDC_GUILDWARGIVEUP -
   CtrlId : WIDC_BUTTON1 - Declare guild war
   CtrlId : WIDC_BUTTON2 - Request truce
   CtrlId : WIDC_BUTTON3 - Surrender guild war
 ****************************************************/
 
-CWndGuildTabWar::CWndGuildTabWar() 
-{ 
+CWndGuildTabWar::CWndGuildTabWar()
+{
 	m_pWndGuildWarDecl = NULL;
 	m_pWndGuildWarGiveUp = NULL;
 	m_pWndGuildWarPeace = NULL;
-} 
-CWndGuildTabWar::~CWndGuildTabWar() 
-{ 
+}
+CWndGuildTabWar::~CWndGuildTabWar()
+{
 	SAFE_DELETE( m_pWndGuildWarDecl );
 	SAFE_DELETE( m_pWndGuildWarGiveUp );
 	SAFE_DELETE( m_pWndGuildWarPeace );
-} 
-void CWndGuildTabWar::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+void CWndGuildTabWar::OnDraw( C2DRender* p2DRender )
+{
 	if( !g_pPlayer )
 		return;
 
@@ -50,7 +50,7 @@ void CWndGuildTabWar::OnDraw( C2DRender* p2DRender )
 		CTimeSpan tsLeft	= pWar->GetEndTime() - CTime::GetCurrentTime();
 		pWndBase->SetTitle( tsLeft.Format( "%H:%M:%S" ) );
 	}
-	
+
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 	CGuild* pGuild = g_pPlayer->GetGuild();
 	DWORD dwEnemyLogo = 0;
@@ -77,27 +77,27 @@ void CWndGuildTabWar::OnDraw( C2DRender* p2DRender )
 		FLERROR_LOG( PROGRAM_NAME, _T( "Enemy guild not found." ) );
 		return;
 	}
-	
+
 
 	if( pWndWorld && dwEnemyLogo )
 	{
 		LPWNDCTRL lpWndCtrl = GetWndCtrl( WIDC_CUSTOM1 );
-		
+
 		CPoint point = lpWndCtrl->rect.TopLeft();
-		
+
 		p2DRender->m_pd3dDevice->SetRenderState( D3DRS_SRCBLEND, D3DBLEND_ONE );
 		p2DRender->m_pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ZERO );
-		
+
 		pWndWorld->m_pTextureLogo[dwEnemyLogo-1].Render( &g_Neuz.m_2DRender, point, 255 );
-		
+
 		p2DRender->m_pd3dDevice->SetRenderState( D3DRS_SRCBLEND, D3DBLEND_SRCALPHA );
 		p2DRender->m_pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
 	}
-} 
+}
 
-void CWndGuildTabWar::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndGuildTabWar::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	UpdateData();
 
@@ -115,39 +115,39 @@ void CWndGuildTabWar::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndGuildTabWar::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGuildTabWar::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_TABGUILDWAR, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Use when opening the window directly 
-BOOL CWndGuildTabWar::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Use when opening the window directly
+BOOL CWndGuildTabWar::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndGuildTabWar::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndGuildTabWar::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndGuildTabWar::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndGuildTabWar::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndGuildTabWar::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndGuildTabWar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndGuildTabWar::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndGuildTabWar::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndGuildTabWar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	CGuild* pGuild = g_pPlayer->GetGuild();
 	if( pGuild == NULL )
 		return FALSE;
@@ -175,8 +175,8 @@ BOOL CWndGuildTabWar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndGuildTabWar::UpdateData( void )
 {
@@ -187,7 +187,7 @@ void CWndGuildTabWar::UpdateData( void )
 		CWndBase *pWndText;
 
 		CGuild *pEnemyGuild = g_GuildMng.GetGuild( pGuild->m_idEnemyGuild );
-		
+
 		pWndText = GetDlgItem( WIDC_GUILDWARGUILDNAME );
 		if( pEnemyGuild )
 			pWndText->SetTitle( pEnemyGuild->m_szGuild );		// Guild name
@@ -208,4 +208,3 @@ void CWndGuildTabWar::UpdateData( void )
 		pWndText->SetTitle( strText );		// x times
 	}
 }
-

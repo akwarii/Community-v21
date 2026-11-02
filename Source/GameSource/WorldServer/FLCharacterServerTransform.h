@@ -17,12 +17,12 @@ class FLCharacterServerTransform
 
 		void	OnDoTransformCharacterServer( FLWSUser* pUser, const FLPacketCharacterServerTransformReq* pMsg );
 
-	
+
 	private:
 		bool	CanUseCharacterServerTransform( FLWSUser* pUser, DWORD dwItemObjID );
-		
+
 		bool	CanTransformCharacterServer( FLWSUser* pUser, const FLPacketCharacterServerTransformReq* pMsg );
-		
+
 		void	DoTransformCharacterServer( FLWSUser* pUser, const FLPacketCharacterServerTransformReq* pMsg );
 
 };

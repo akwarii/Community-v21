@@ -4,11 +4,11 @@
 struct TextCmdFunc
 {
 	BOOL (*m_pFunc)( CScanner& scanner );
-	TCHAR* m_pCommand;  
-	TCHAR* m_pAbbreviation;  
-	TCHAR* m_pKrCommand;  
-	TCHAR* m_pKrAbbreviation;  
-	DWORD  m_nServer; // 0 = client, 1 = server, 2 = both 
+	TCHAR* m_pCommand;
+	TCHAR* m_pAbbreviation;
+	TCHAR* m_pKrCommand;
+	TCHAR* m_pKrAbbreviation;
+	DWORD  m_nServer; // 0 = client, 1 = server, 2 = both
 	DWORD m_dwAuthorization;
 	TCHAR* m_pszDesc;
 };

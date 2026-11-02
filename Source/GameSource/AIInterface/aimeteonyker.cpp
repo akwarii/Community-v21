@@ -18,15 +18,15 @@ enum
 	STATE_RUNAWAY,
 	STATE_RAGE
 	, STATE_STAND
-	, STATE_PATROL	
-	, STATE_RAGE_PATROL	
+	, STATE_PATROL
+	, STATE_RAGE_PATROL
 };
 
 #define RANGE_CANCEL	120.0f
 #define RANGE_MOVE	30.0f
 #define	RANGE_RETURN_TO_BEGIN	120.0F
 
-static DWORD s_tmAttack = SEC(20);	//  m_tmAttack 20 seconds 
+static DWORD s_tmAttack = SEC(20);	//  m_tmAttack 20 seconds
 
 BEGIN_AISTATE_MAP( CAIMeteonyker, CAIInterface )
 	ON_STATE( STATE_INIT, StateInit )
@@ -79,7 +79,7 @@ void CAIMeteonyker::Init( void )
 void CAIMeteonyker::InitAI( void )
 {
 	m_vPosBegin	= GetMover()->GetPos();
-	PostAIMsg( AIMSG_SETSTATE, GetMover()->m_dwAIInterfaceState ); 	
+	PostAIMsg( AIMSG_SETSTATE, GetMover()->m_dwAIInterfaceState );
 }
 
 BOOL CAIMeteonyker::IsIdleMode()
@@ -91,15 +91,15 @@ BOOL CAIMeteonyker::IsIdleMode()
 	return FALSE;
 }
 
-void CAIMeteonyker::SetStop( DWORD dwTime ) 
-{ 
+void CAIMeteonyker::SetStop( DWORD dwTime )
+{
 	m_tmMove	= g_tmCurrent + dwTime;
-	GetMover()->SetStop(); 
-} 
+	GetMover()->SetStop();
+}
 
-BOOL CAIMeteonyker::IsEndStop() 
-{ 
-	return ( g_tmCurrent > (DWORD)( m_tmMove ) ) && ( IsMove() == FALSE ); 
+BOOL CAIMeteonyker::IsEndStop()
+{
+	return ( g_tmCurrent > (DWORD)( m_tmMove ) ) && ( IsMove() == FALSE );
 }
 
 void CAIMeteonyker::MoveToDst(	const D3DXVECTOR3& vDst )
@@ -151,8 +151,8 @@ void CAIMeteonyker::MoveToRandom( UINT nState )
 
 BOOL CAIMeteonyker::IsInRange( const D3DXVECTOR3& vDistant, FLOAT fRange )
 {
-	float fDistSq	= D3DXVec3LengthSq( &vDistant );	
-	if( fDistSq > fRange * fRange )	
+	float fDistSq	= D3DXVec3LengthSq( &vDistant );
+	if( fDistSq > fRange * fRange )
 		return FALSE;
 	return TRUE;
 }
@@ -219,7 +219,7 @@ BOOL CAIMeteonyker::MoveProcessIdle( void )
 			if( IsEndStop() )
 				MoveToRandom( STATE_IDLE );
 		}
-		else		
+		else
 		{
 			if( pMover->GetMoveEvent() == 99 )
 				pMover->SetMovePattern( 0 );
@@ -234,7 +234,7 @@ BOOL CAIMeteonyker::MoveProcessIdle( void )
 			{
 				if( pMover->IsFlyingNPC() == FALSE || pMover->IsFlyingNPC() == pTarget->m_pActMover->IsFly() || pProp->dwClass == RANK_GUARD )	// Guards always attack.
 				{
-					if( pTarget )	
+					if( pTarget )
 					{
 						g_xWSUserManager->AddDlgEmoticon( pMover, DLGEMOT_ATTACK );
 						SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, pTarget->GetId() );
@@ -289,7 +289,7 @@ BOOL CAIMeteonyker::StateIdle( const AIMSG & msg )
 			SetStop( SEC( 5 ) + xRandom( SEC( 1 ) ) );
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_EXIT )
-	
+
 	EndAIHandler()
 	return TRUE;
 }
@@ -345,7 +345,7 @@ BOOL CAIMeteonyker::StateRage( const AIMSG & msg )
 				case 50:
 				case 30:
 				case 10:
-					m_bCritical		= TRUE;					
+					m_bCritical		= TRUE;
 					break;
 			}
 			m_dwHPOld	= dwHPCur;
@@ -394,10 +394,10 @@ BOOL CAIMeteonyker::MoveProcessRage( void )
 	CMover* pMover	= GetMover();
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) )
 		return FALSE;
-	CMover* pTarget	= GetTarget( m_dwIdTarget ); 
+	CMover* pTarget	= GetTarget( m_dwIdTarget );
 	DWORD dwAIState	= pMover->m_dwAIInterfaceState;
 
-	if( IsValidObj( pTarget ) == FALSE || ((CMover*)pTarget)->IsDie() )	
+	if( IsValidObj( pTarget ) == FALSE || ((CMover*)pTarget)->IsDie() )
 	{
 		CMover* pTarget	= ScanTargetNext( pMover, 15/*nAttackFirstRange*/, m_dwIdTarget, m_uParty );
 		if( pTarget	== NULL )
@@ -419,7 +419,7 @@ BOOL CAIMeteonyker::MoveProcessRage( void )
 		return TRUE;
 	}
 
-	if( pMover->IsFlyingNPC() != ((CMover*)pTarget)->m_pActMover->IsFly() && pMover->IsFlyingNPC() )	
+	if( pMover->IsFlyingNPC() != ((CMover*)pTarget)->m_pActMover->IsFly() && pMover->IsFlyingNPC() )
 	{
 		if( dwAIState == STATE_STAND )
 			DoReturnToBegin();
@@ -438,8 +438,8 @@ BOOL CAIMeteonyker::MoveProcessRage( void )
 				D3DXVECTOR3 vTarget	= pTarget->GetPos();
 				pMover->SetPos( vTarget );
 				g_xWSUserManager->AddSetPos( pMover, pMover->GetPos() );
-			} 
-		} 
+			}
+		}
 		else
 		{
 			m_tmReturnToBegin	= g_tmCurrent;
@@ -450,8 +450,8 @@ BOOL CAIMeteonyker::MoveProcessRage( void )
 		}
 		m_vOldPos	= pMover->GetPos();
 	}
-	D3DXVECTOR3	vTargetTo = pTarget->GetPos() - pMover->GetPos();	
-	
+	D3DXVECTOR3	vTargetTo = pTarget->GetPos() - pMover->GetPos();
+
 	D3DXVECTOR3 v1	= pMover->GetPos() - m_vPosBegin;
 	/*
 	if( IsInRange( v1, RANGE_RETURN_TO_BEGIN + fRange ) == FALSE )
@@ -472,7 +472,7 @@ BOOL CAIMeteonyker::MoveProcessRage( void )
 		SendAIMsg( AIMSG_SETSTATE, dwAIState );
 		return TRUE;
 	}
-	else 
+	else
 	*/
 	if( pTarget->GetType() == OT_MOVER && ((CMover *)pTarget)->IsMode( TRANSPARENT_MODE ) )
 	{
@@ -510,7 +510,7 @@ BOOL CAIMeteonyker::MoveProcessRage( void )
 				SendAIMsg( AIMSG_SETSTATE, dwAIState );
 				return TRUE;
 			}
-			
+
 		}
 #ifdef METEONYKER_SUBSUMMON
 		MoverProp *pProp = pMover->GetProp();
@@ -523,7 +523,7 @@ BOOL CAIMeteonyker::MoveProcessRage( void )
 			{
 				m_nSummonHPPercent = ((nHpPercent+4)/5)*5;
 				SubSummonProcess( pTarget );
-				
+
 			}
 		}
 #endif // METEONYKER_SUBSUMMON
@@ -565,7 +565,7 @@ OBJID CAIMeteonyker::GetDealer( void )
 	}
 	return objid;
 }
-	
+
 BOOL	CAIMeteonyker::ProcessRetaliation( void )
 {
 	if( --m_cbRetaliation <= 0 )
@@ -583,12 +583,12 @@ BOOL	CAIMeteonyker::ProcessRetaliation( void )
 			// 30-second top dealer attack signal
 			char szText[256]	= { 0,};
 			FLSPrintf( szText, _countof( szText ), prj.GetText( TID_GAME_BOSS_METEONYKER_MSG_03 ), pDealer->GetName() );
-			g_DPCoreClient.SendCaption( szText, pMover->GetWorld()->GetID(), FALSE, pDealer->m_idparty );	
+			g_DPCoreClient.SendCaption( szText, pMover->GetWorld()->GetID(), FALSE, pDealer->m_idparty );
 			SetTarget( objid, pDealer->m_idparty );
 
 			m_dwAtk		= OBJMSG_ATK3;
 			pMover->CMD_SetMeleeAttack( m_dwIdTarget, 0.0F );
-			
+
 			//   'Normal Attack 2' addition: Fire Meteonyker 'one-kill' at every HP 80%, 50%, 30%, 10%
 			if( m_bCritical )
 			{
@@ -602,7 +602,7 @@ BOOL	CAIMeteonyker::ProcessRetaliation( void )
 	return FALSE;
 }
 
-BOOL	CAIMeteonyker::ProcessSummon( BOOL bUnconditional ) 
+BOOL	CAIMeteonyker::ProcessSummon( BOOL bUnconditional )
 {
 	CMover* pTarget	= GetTarget( m_dwIdTarget );
 	if( IsValidObj( pTarget ) == FALSE || pTarget->IsDie() )
@@ -667,7 +667,7 @@ BOOL	CAIMeteonyker::ProcessBurn( BOOL bUnconditional )
 	if( IsValidObj( pTarget ) == FALSE || pTarget->IsDie() )
 		return FALSE;
 
-	// Damages all characters in the WdVolcaneRed map and inflicts 'burn'. Meteonyker R 
+	// Damages all characters in the WdVolcaneRed map and inflicts 'burn'. Meteonyker R
 	// Once own HP drops to 20% or below, triggers with a 2% chance on every attack.
 	CMover* pMover	= GetMover();
 	if( bUnconditional || pMover->GetHitPointPercent( 100 ) <= 20 )
@@ -676,7 +676,7 @@ BOOL	CAIMeteonyker::ProcessBurn( BOOL bUnconditional )
 		if( bUnconditional || dwRand <= 2 )
 		{
 			// Area attack X 130%
-			// Mvr_Meteonyker_dmg4.ani 
+			// Mvr_Meteonyker_dmg4.ani
 			m_dwAtk	= OBJMSG_ATK4;
 			MoveToDst( pTarget->GetId() );
 			return TRUE;
@@ -719,15 +719,15 @@ BOOL CAIMeteonyker::SelectTarget( void )
 
 	FLOAT fRadius	= pMover->GetRadiusXZ();
 	FLOAT fRadiusSq	= fRadius * fRadius;
-	
+
 	CMover *pLastAttacker	= GetTarget( m_idLastAttacker );
 	if( IsValidObj( pLastAttacker ) == FALSE || pLastAttacker->IsDie()  )
 	{
 		m_idLastAttacker	= NULL_ID;
 		pLastAttacker	= NULL;
-	} 
+	}
 	else
-	{		
+	{
 		D3DXVECTOR3 vDist	= pLastAttacker->GetPos() - pMover->GetPos();
 		FLOAT fDistSq	= D3DXVec3LengthSq( &vDist );
 		if( fDistSq >= fRadiusSq * 10.0f )
@@ -748,7 +748,7 @@ BOOL CAIMeteonyker::SelectTarget( void )
 				SetTarget( pTarget->GetId(), pTarget->m_idparty );
 			else
 				return FALSE;
-		} 
+		}
 		else
 			return FALSE;
 	}
@@ -761,16 +761,16 @@ BOOL CAIMeteonyker::SelectTarget( void )
 			if( pLastAttacker->GetJob() == JOB_MERCENARY )
 				dwAggroRate = 70;
 		}
-		if( dwNum < dwAggroRate )		
+		if( dwNum < dwAggroRate )
 		{
 			SetTarget( pLastAttacker->GetId(), pLastAttacker->m_idparty );
 		}
 		else if( dwNum < 75 )
 		{
-			CMover *pTarget	= ScanTargetStrong( pMover, 50 );		
+			CMover *pTarget	= ScanTargetStrong( pMover, 50 );
 			if( pTarget )
 			{
-				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )	
+				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )
 					SetTarget( pTarget->GetId(), pTarget->GetPartyId() );
 				else
 					SetTarget( pLastAttacker->GetId(), pLastAttacker->GetPartyId() );
@@ -780,10 +780,10 @@ BOOL CAIMeteonyker::SelectTarget( void )
 		}
 		else if( dwNum < 100 )
 		{
-			CMover *pTarget = ScanTargetOverHealer( pMover, 50 );		
+			CMover *pTarget = ScanTargetOverHealer( pMover, 50 );
 			if( pTarget )
 			{
-				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )	
+				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )
 					SetTarget( pTarget->GetId(), pTarget->GetPartyId() );
 				else
 					SetTarget( pLastAttacker->GetId(), pLastAttacker->GetPartyId() );
@@ -825,7 +825,7 @@ BOOL CAIMeteonyker::ProcessSPAttack( void )
 		CMover* pMover	= GetMover();
 
 		m_nSPAttackType	= xRand() % 2;
-		
+
 		CMover * pTarget = ScanTarget( pMover, 60, JOB_ALL );		// Pick anyone within an 80 meter radius.
 
 		if( IsValidObj(pTarget) )
@@ -833,12 +833,12 @@ BOOL CAIMeteonyker::ProcessSPAttack( void )
 			if( m_nSPAttackType == 0 )
 			{
 				// Summon attack notice
-				g_DPCoreClient.SendCaption( prj.GetText( TID_GAME_BOSS_METEONYKER_MSG_01 ), pMover->GetWorld()->GetID(), FALSE, pTarget->m_idparty );	
+				g_DPCoreClient.SendCaption( prj.GetText( TID_GAME_BOSS_METEONYKER_MSG_01 ), pMover->GetWorld()->GetID(), FALSE, pTarget->m_idparty );
 			}
 			else
 			{
 				// Area buff notice
-				g_DPCoreClient.SendCaption( prj.GetText( TID_GAME_BOSS_METEONYKER_MSG_02 ), pMover->GetWorld()->GetID(), FALSE, pTarget->m_idparty );	
+				g_DPCoreClient.SendCaption( prj.GetText( TID_GAME_BOSS_METEONYKER_MSG_02 ), pMover->GetWorld()->GetID(), FALSE, pTarget->m_idparty );
 			}
 		}
 	}
@@ -880,7 +880,7 @@ void CAIMeteonyker::SubSummonProcess( CMover * /*pTarget*/ )
 	// Summon AI
 	if( pProp && pProp->m_nSummProb )	// If there is a value, it has a summon AI.
 	{
-		
+
 		{
 			if( (int)( xRandom(100) ) < pProp->m_nSummProb )	// Try to summon.
 			{
@@ -892,7 +892,7 @@ void CAIMeteonyker::SubSummonProcess( CMover * /*pTarget*/ )
 				for ( int i = 0; i < pProp->m_nSummNum+nSummonPlus; i++ )
 				{
 					CObj* pObj	= CreateObj( D3DDEVICE, OT_MOVER, (DWORD)pProp->m_nSummID );
-					if( NULL == pObj )	
+					if( NULL == pObj )
 					{
 						FLERROR_LOG( PROGRAM_NAME, _T( "Summon failed %d" ), pProp->m_nSummID );
 						return;

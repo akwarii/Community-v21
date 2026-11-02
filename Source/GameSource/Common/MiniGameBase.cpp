@@ -24,4 +24,3 @@ void CMiniGameBase::SendExtPacket( FLWSUser* pUser, __MINIGAME_EXT_PACKET MiniGa
 	pUser->AddMiniGameExtState( MiniGameExtPacket );
 }
 #endif // __WORLDSERVER
-

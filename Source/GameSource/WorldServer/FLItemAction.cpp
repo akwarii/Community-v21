@@ -52,7 +52,7 @@ FLItemAction::FLItemAction()
 
 FLItemAction & FLItemAction::GetInstance()
 {
-	static FLItemAction inst; 
+	static FLItemAction inst;
 	return inst;
 }
 
@@ -169,7 +169,7 @@ bool FLItemAction::isItemValid_Common( FLWSUser & kUser, const DWORD dwInvenInde
 	if( pItemElem->m_nItemNum <= 0 )
 		return false;
 
-	// 3. 
+	// 3.
 	PT_ITEM_SPEC pItemSpec	= pItemElem->GetProp();
 	if( pItemSpec == NULL )
 		return false;

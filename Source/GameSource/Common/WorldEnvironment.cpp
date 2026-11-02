@@ -61,7 +61,7 @@ void CWorld::InProcessing( )
 			g_WndMng.m_pWndGHMain = new CWndGHMainMenu;
 			g_WndMng.m_pWndGHMain->Initialize( );
 		}
-		
+
 		GuildDeploy()->Init();		//Initialize on entry
 		GuildHouse->ApplyEFTexture( );
 
@@ -77,7 +77,7 @@ void CWorld::InProcessing( )
 void CWorld::OutProcessing( )
 {
 	//Called once on exit
-	if( IsWorldGuildHouse() )		
+	if( IsWorldGuildHouse() )
 	{
 		//Close the main menu window, etc
 		if( g_WndMng.m_pWndGHMain )
@@ -87,7 +87,7 @@ void CWorld::OutProcessing( )
 			GuildDeploy()->EndDeploy( );
 
 		ForceTexture( NULL );
-	
+
 	}
 
 	SAFE_DELETE( g_WndMng.m_pWndBuffPetStatus );
@@ -117,7 +117,7 @@ void CWorld::OutProcessing( )
 enum ChangingTo
 {
 	NO_CHANGING = 0,
-	CHANGING_TO_WORLD = 1,			
+	CHANGING_TO_WORLD = 1,
 	CHANGING_TO_CONTINENT = 2,
 };
 
@@ -143,7 +143,7 @@ BOOL LoadTextureSet( TextureSet* pSet )
 
 void CWorld::InitWorldEnvir( const char* filename )
 {
-	// Initialize world sky 
+	// Initialize world sky
 
 	//todo:
 	TextureSet* pSet = NULL;
@@ -235,7 +235,7 @@ void CWorld::InitAfterCreatedPlayer( )
 	m_kCurContinent._fAmbient[ 0 ] = ( (dwAmbient>>16) & 0xff ) / 255.0f;
 	m_kCurContinent._fAmbient[ 1 ] = ( (dwAmbient>>8) & 0xff ) / 255.0f;
 	m_kCurContinent._fAmbient[ 2 ] = ( (dwAmbient) & 0xff ) / 255.0f;
-	
+
 	m_kCurContinent._fDiffuse[ 0 ] = ( (dwDiffuse>>16) & 0xff ) / 255.0f;
 	m_kCurContinent._fDiffuse[ 1 ] = ( (dwDiffuse>>8) & 0xff ) / 255.0f;
 	m_kCurContinent._fDiffuse[ 2 ] = ( (dwDiffuse) & 0xff ) / 255.0f;
@@ -245,7 +245,7 @@ void CWorld::InitAfterCreatedPlayer( )
 	{
 		// Starting point is a world
 		m_strCurContName = m_szFileName;
-		
+
 	}else
 	{
 		// Starting point is a continent; the environment must be rebuilt from continent info, so call the MoveIn.... function.
@@ -255,7 +255,7 @@ void CWorld::InitAfterCreatedPlayer( )
 
 BOOL CWorld::CheckInOutContinent( )
 {
-	//called every frame 
+	//called every frame
 
 	if( m_strCurContName.empty() )		//When the world was first created and g_pPlayer was created
 		InitAfterCreatedPlayer( );		// Initialize based on the g_pPlayer position
@@ -265,7 +265,7 @@ BOOL CWorld::CheckInOutContinent( )
 	{
 		if(std::string::npos == m_strCurContName.find( ".wld" ) )// Cannot find it! Previously a continent
 			MoveOutContinent( m_szFileName );	// Left the continent!
-	
+
 		return TRUE;
 	}
 
@@ -280,9 +280,9 @@ BOOL CWorld::CheckInOutContinent( )
 
 
 void CWorld::MoveInContinent( const ENVIR_INFO& kInfo )
-{	
+{
 	// World -> continent entry
-	m_strCurContName = kInfo._strName;		
+	m_strCurContName = kInfo._strName;
 
 	//use
 	m_kCurContinent._bUseEnvir = kInfo._bUseEnvir;
@@ -319,7 +319,7 @@ void CWorld::MoveInContinent( const ENVIR_INFO& kInfo )
 	pSet = const_cast< TextureSet* > ( &kInfo._kCloud );
 	if( pSet->_bUse && !pSet->_pTexture )
 		LoadTextureSet( pSet );
-	
+
 	m_bProcessingEnvir = CHANGING_TO_CONTINENT;
 	StartEV( m_kCurContinent  );
 }
@@ -333,9 +333,9 @@ void CWorld::MoveOutContinent( const std::string& worldname )
 		FLASSERT( pOldContInfo );
 		return;
 	}
-	
-	m_strCurContName = worldname;	
-	
+
+	m_strCurContName = worldname;
+
 	// use
 	m_kCurContinent._bUseEnvir = pOldContInfo->_bUseEnvir;
 
@@ -357,11 +357,11 @@ void CWorld::MoveOutContinent( const std::string& worldname )
 	m_skyBox.SetWeather( m_iOldWorldWeather, g_pSeasonEffect->getEffect() );
 
 	// Keep continent sky info ( used for sky change )
-	m_kCurContinent._kCloud = pOldContInfo->_kCloud;			
+	m_kCurContinent._kCloud = pOldContInfo->_kCloud;
 	m_kCurContinent._kSky = pOldContInfo->_kSky;
 
 	m_bProcessingEnvir = CHANGING_TO_WORLD;
-	
+
 	StartEV( m_kCurContinent );
 
 	//A convention with triggers is required
@@ -369,7 +369,7 @@ void CWorld::MoveOutContinent( const std::string& worldname )
 
 inline float LerpValueToValue( const float oldVal_, const float newVal_, const float dt_ )
 {
-	return oldVal_ -  (oldVal_ - newVal_) * dt_;			// oldVal * ( 1.0f - dt_ ) + newVal * dt_ 
+	return oldVal_ -  (oldVal_ - newVal_) * dt_;			// oldVal * ( 1.0f - dt_ ) + newVal * dt_
 }
 
 const float fCON_DUR = 2.0f;	//Total time to change.
@@ -382,17 +382,17 @@ void CWorld::HookUpdateLight( CLight* pLight )
 	// diffuse
 	// fog light
 
-	if( !m_kCurContinent._bUseEnvir )		
+	if( !m_kCurContinent._bUseEnvir )
 		return;
 
 	if( !m_bProcessingEnvir )
 		return;
 
 	m_dwAddedTime += _GetDeltaTime(); //dwDeltaTime;
-	
+
 	if( m_dwAddedTime > ( 1000 * fCON_DUR ) )
 		m_dwAddedTime = (DWORD)( 1000 * fCON_DUR );
-	
+
 	float fTime = m_dwAddedTime * 0.001f * ( fINV_CON_DUR );
 
 	// Target value is the current light value!
@@ -408,7 +408,7 @@ void CWorld::HookUpdateLight( CLight* pLight )
 
 	m_fFogStartValue = LerpValueToValue( m_fOldFogStart[ 0 ], m_fOldFogStart[ 1 ], fTime );
 	m_fFogEndValue = LerpValueToValue( m_fOldFogEnd[ 0 ], m_fOldFogEnd[ 1 ], fTime );
-	
+
 	if( m_dwAddedTime >= 1000 * fCON_DUR )
 	{
 		//ok finished the working
@@ -447,7 +447,7 @@ ENVIR_INFO* CWorld::GetInContinent( const D3DXVECTOR3& test_point )
 			}
 			p1 = p2;
 		}
-	
+
 		if (counter % 2 == 0)
 			continue;
 		else
@@ -528,7 +528,7 @@ BOOL CWorld::HookRenderSky_Side( int numRender, ENVIR_INFO* pInfo, float& fAlpha
 			fAlpha = (float)grow / 255.0f;		//Gradually appearing
 			return FALSE;
 
-		}else 
+		}else
 		if( CHANGING_TO_CONTINENT == m_bProcessingEnvir )
 		{
 			fAlpha = (float)degrow / 255.0f;	//Gradually disappearing
@@ -540,7 +540,7 @@ BOOL CWorld::HookRenderSky_Side( int numRender, ENVIR_INFO* pInfo, float& fAlpha
 				m_pd3dDevice->SetTexture( 0, pSet->_pTexture );
 				m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLELIST, 0, numRender );
 			}
-			
+
 			return FALSE;
 		}
 
@@ -587,7 +587,7 @@ BOOL CWorld::HookRenderSky_Cloud( int numRender, ENVIR_INFO* pInfo, float& fAlph
 			fAlpha = (float)grow / 255.0f;
 			return FALSE;
 
-		}else 
+		}else
 		if( CHANGING_TO_CONTINENT == m_bProcessingEnvir )
 		{
 			// Continent sky gradually appears
@@ -600,7 +600,7 @@ BOOL CWorld::HookRenderSky_Cloud( int numRender, ENVIR_INFO* pInfo, float& fAlph
 			}
 
 			// World sky gradually disappears
-			fAlpha = (float)degrow / 255.0f;	
+			fAlpha = (float)degrow / 255.0f;
 			return FALSE;
 		}
 
@@ -614,7 +614,7 @@ BOOL CWorld::HookRenderSky_Cloud( int numRender, ENVIR_INFO* pInfo, float& fAlph
 
 		if( pSet->_bUse && !pSet->_pTexture )		//Said it would use it but there is no texture, so draw nothing.
 			return TRUE;
-	
+
 		m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 255, 0, 0, 0 ) );
 		m_pd3dDevice->SetTexture( 0, pSet->_pTexture );
 		m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, numRender );
@@ -685,7 +685,7 @@ void CWorld::ReadFileContinent( const char* filename )
 		{
 			kInfo._bUseRealData = script.GetNumber( );
 		}
-		else 
+		else
 		if( script.Token == _T( "C_name" ) )
 		{
 			//Continent name
@@ -722,7 +722,7 @@ void CWorld::ReadFileContinent( const char* filename )
 		{
 			kInfo._iWeather = script.GetNumber( );
 		}
-		else 
+		else
 		if( script.Token == _T( "C_bgm" ) )
 		{
 			kInfo._iBGM = script.GetNumber();
@@ -735,8 +735,8 @@ void CWorld::ReadFileContinent( const char* filename )
 			script.GetToken( );
 			kInfo._kSky._strFileName = script.Token;
 		}
-		else 
-		if( script.Token == _T( "C_cloud" ) )	
+		else
+		if( script.Token == _T( "C_cloud" ) )
 		{
 			kInfo._kCloud._bUse = script.GetNumber( );
 
@@ -750,7 +750,7 @@ void CWorld::ReadFileContinent( const char* filename )
 			float y = script.GetFloat();
 			float z = script.GetFloat();
 			kInfo._cVertices.push_back( D3DXVECTOR3( x, y, z ) );
-		}	
+		}
 
 	}while( script.tok != FINISHED );
 }
@@ -781,7 +781,7 @@ void CWorld::UpdateContinentLines( )
 			SAFE_RELEASE( kInfo._VBforLine );
 
 		m_pd3dDevice->CreateVertexBuffer( (size) * sizeof( ColorVertex ), D3DUSAGE_WRITEONLY, ColorVertex::FVF, D3DPOOL_MANAGED, &kInfo._VBforLine, 0 );
-		
+
 		ColorVertex* pOtVertices = 0;
 		kInfo._VBforLine->Lock( 0, 0, (void**)&pOtVertices, 0 );
 
@@ -801,7 +801,7 @@ void CWorld::RenderContinentLines( )
 	for( ENVIR_INFO_Iter iter = m_cContinents.begin(); iter != m_cContinents.end(); ++iter )
 	{
 		ENVIR_INFO& kInfo = *iter;
-	
+
 		size_t size = kInfo._cVertices.size();
 		m_pd3dDevice->SetStreamSource(0, kInfo._VBforLine, 0, sizeof(ColorVertex));
 		m_pd3dDevice->SetFVF(ColorVertex::FVF);
@@ -809,4 +809,3 @@ void CWorld::RenderContinentLines( )
 	}
 }
 #endif
-

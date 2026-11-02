@@ -29,13 +29,13 @@ void CAccountTimeLimitDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCom
 	{
 		case QUERY_TIMELIMIT_LOAD:
 		{
-			DWORD	dwPlayerId; 
+			DWORD	dwPlayerId;
 			int		nPlayTime = -1;
 			char	szAccount[MAX_ACCOUNT];
 
 			ar >> dwPlayerId;
 			ar.ReadString( szAccount, _countof( szAccount ) );
-			
+
 			CQuery* pQuery = GetQueryObject();
 			if( pQuery->Execute( "USP_AccountPlay_Select '%s'", szAccount ) )
 			{
@@ -49,7 +49,7 @@ void CAccountTimeLimitDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCom
 					CTime time( nYear, nMonth, nDay+1, 0, 0, 0 );	// If the value with one day added is smaller, reset..
 					if( time < CTime::GetCurrentTime() )
 						nPlayTime = 0;
-					
+
 					if( !prj.m_EventLua.IsTimeLimit() )		// Set the Vietnam restriction flag in the Lua event script
 						nPlayTime = 0;
 				}
@@ -72,7 +72,7 @@ void CAccountTimeLimitDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCom
 
 			CTime time = CTime::GetCurrentTime();
 			DWORD dwLastDate = (time.GetYear()*10000) + (time.GetMonth()*100) + time.GetDay();
-			
+
 			GetQueryObject()->Execute( "USP_AccountPlay_Update '%s', %d, %d", szAccount, dwLastDate, nPlayTime );
 		}
 		break;

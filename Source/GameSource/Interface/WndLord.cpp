@@ -19,18 +19,18 @@
   CtrlId : WIDC_STATIC6 - Static
 ****************************************************/
 
-CWndLordState::CWndLordState() 
-{ 
+CWndLordState::CWndLordState()
+{
 	m_tmRefresh =  g_tmCurrent;
 	m_pWndPledge = NULL;
 	m_nSelect = 0;
-} 
-CWndLordState::~CWndLordState() 
-{ 
+}
+CWndLordState::~CWndLordState()
+{
 	SAFE_DELETE(m_pWndPledge);
-} 
-void CWndLordState::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+void CWndLordState::OnDraw( C2DRender* p2DRender )
+{
 	CCElection* pElection	= static_cast<CCElection*>( CCLord::Instance()->GetElection() );
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	LPWNDCTRL	pCustom = NULL;
@@ -45,7 +45,7 @@ void CWndLordState::OnDraw( C2DRender* p2DRender )
 		if(pRanker)
 		{
 			if(pRanker->GetIdPlayer() > 0)
-			{	
+			{
 				if(!strName[i-1].IsEmpty())  p2DRender->TextOut( pCustom->rect.left + 15, pCustom->rect.top + 8 + (i-1)*16, strName[i-1], dwColor);
 				if(!strClass[i-1].IsEmpty()) p2DRender->TextOut( pCustom->rect.left + 220, pCustom->rect.top + 8 + (i-1)*16, strClass[i-1], dwColor);
 				p2DRender->TextOut( pCustom->rect.left + 313, pCustom->rect.top + 8 + (i-1)*16, "open", dwColor);
@@ -58,7 +58,7 @@ void CWndLordState::OnDraw( C2DRender* p2DRender )
 					rect.top = pCustom->rect.top + 6 + (i-1)*16;
 					rect.bottom = rect.top + 16;
 					D3DXCOLOR color =  D3DCOLOR_ARGB( 60, 240, 0, 0 );
-					p2DRender->RenderFillRect( rect, color );		
+					p2DRender->RenderFillRect( rect, color );
 				}
 			}
 		}
@@ -78,8 +78,8 @@ BOOL CWndLordState::Process()
 	pWndListBox->ResetContent();
 	if(pElection->IsValid())	((CWndStatic*)GetDlgItem( WIDC_LIVE ))->SetTitle(prj.GetText(TID_GAME_LORD_MINREQ_OK));
 	else						((CWndStatic*)GetDlgItem( WIDC_LIVE ))->SetTitle(prj.GetText(TID_GAME_LORD_MINREQ_NO));
-	
-	
+
+
 	for(int i = 1; i < 11; ++i)
 	{
 		SPC pRanker = pElection->GetRanker(i);
@@ -105,9 +105,9 @@ BOOL CWndLordState::Process()
 	return TRUE;
 }
 
-void CWndLordState::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndLordState::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write code here
 
 	// Part that moves the window to the center.
@@ -116,39 +116,39 @@ void CWndLordState::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function the first time opens the window.
-BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_LORD_STATE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  >Used when opening the window directly 
-BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  >Used when opening the window directly
+BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndLordState::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndLordState::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndLordState::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndLordState::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndLordState::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndLordState::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndLordState::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndLordState::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndLordState::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndLordState::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch(nID)
 	{
 		case WIDC_LISTBOX1: // view ctrl
@@ -166,33 +166,33 @@ BOOL CWndLordState::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 
 
 // CWndLordPledge
-CWndLordPledge::CWndLordPledge() 
-{ 
+CWndLordPledge::CWndLordPledge()
+{
 	m_bIsFirst		= true;
-	m_pWndConfirm	= NULL; 
-} 
+	m_pWndConfirm	= NULL;
+}
 CWndLordPledge::CWndLordPledge(int nRank)
 {
 	m_bIsFirst		= true;
-	m_pWndConfirm	= NULL; 
+	m_pWndConfirm	= NULL;
 	SetRanker(nRank);
 }
-CWndLordPledge::~CWndLordPledge() 
-{ 
-} 
-void CWndLordPledge::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndLordPledge::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndLordPledge::~CWndLordPledge()
+{
+}
+void CWndLordPledge::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndLordPledge::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write code here
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
@@ -210,13 +210,13 @@ void CWndLordPledge::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function the first time opens the window.
-BOOL CWndLordPledge::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndLordPledge::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_LORD_PLEDGE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
 void CWndLordPledge::SetPledge(LPCTSTR strPledge)
 {
@@ -224,17 +224,17 @@ void CWndLordPledge::SetPledge(LPCTSTR strPledge)
 	pWndText->SetString(strPledge);
 }
 /*
-  >Used when opening the window directly 
-BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  >Used when opening the window directly
+BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndLordPledge::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
+BOOL CWndLordPledge::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
 	// Only oneself can edit the pledge by double-click
 	if(dwMessage == WM_LBUTTONDBLCLK && nID == WIDC_TEXT1 && g_pPlayer->m_idPlayer == m_pRanker->GetIdPlayer())
 	{
@@ -247,21 +247,21 @@ BOOL CWndLordPledge::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 		pWndEdit->SetFocus();
 		pWndText->SetVisible(FALSE);
 	}
-	
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndLordPledge::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndLordPledge::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndLordPledge::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndLordPledge::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndLordPledge::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndLordPledge::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndLordPledge::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndLordPledge::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch(nID)
 	{
 		// Send the pledge
@@ -269,12 +269,12 @@ BOOL CWndLordPledge::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 			CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 			CString	  strTemp  = pWndEdit->GetString();
-			if(strTemp.GetLength() > 255) 
+			if(strTemp.GetLength() > 255)
 			{
 				g_WndMng.OpenMessageBox(prj.GetText(TID_GUILD_NOTICE_ERROR));
 				return FALSE;
 			}
-			if(!m_bIsFirst) 
+			if(!m_bIsFirst)
 			{
 				SAFE_DELETE(m_pWndConfirm);
 				m_pWndConfirm = new CWndLordConfirm(pWndEdit->GetString());
@@ -290,8 +290,8 @@ BOOL CWndLordPledge::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			break;
 	};
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CWndLordPledge::SetRanker(int nRank)
 {
@@ -305,20 +305,20 @@ BOOL CWndLordPledge::SetRanker(int nRank)
 
 
 
-CWndLordTender::CWndLordTender() 
-{ 
-} 
-CWndLordTender::~CWndLordTender() 
-{ 
-} 
-void CWndLordTender::OnDraw( C2DRender* p2DRender ) 
-{ 
+CWndLordTender::CWndLordTender()
+{
+}
+CWndLordTender::~CWndLordTender()
+{
+}
+void CWndLordTender::OnDraw( C2DRender* p2DRender )
+{
 	CCElection* pElection	= static_cast<CCElection*>( CCLord::Instance()->GetElection() );
 	CWndText*	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT2 );
 	CString		strTemp, strResult;
 
 	pWndText->ResetString();
-	
+
 	for(int i = 1; i < (int)( pElection->GetCandidatesSize() + 1 ); ++i)
 	{
 		SPC pRanker = pElection->GetRanker(i);
@@ -339,7 +339,7 @@ void CWndLordTender::OnDraw( C2DRender* p2DRender )
 		}
 	}
 	pWndText->SetString(strResult);
-} 
+}
 
 void CWndLordTender::RefreshDeposit()
 {
@@ -363,11 +363,11 @@ void CWndLordTender::RefreshDeposit()
 
 }
 
-void CWndLordTender::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndLordTender::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write code here
-	CWndText*	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );		
+	CWndText*	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CScript		scanner;
 
 	if(scanner.Load( MakePath( DIR_CLIENT,  _T( "lordcandidate.inc" ) )))
@@ -382,49 +382,49 @@ void CWndLordTender::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function the first time opens the window.
-BOOL CWndLordTender::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndLordTender::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_LORD_TENDER, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  >Used when opening the window directly 
-BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  >Used when opening the window directly
+BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndLordTender::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndLordTender::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndLordTender::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndLordTender::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndLordTender::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndLordTender::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndLordTender::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndLordTender::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndLordTender::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndLordTender::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_BUTTON1 )
 	{
 		if( g_pPlayer )
 		{
 			CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
-			
+
 			DWORD nCost;
 			CString str = pWndEdit->GetString();
 			nCost = atol( str );
-			
+
 			if( nCost >= 100000000)
 			{
 				g_DPlay.SendElectionAddDeposit(nCost);
@@ -440,20 +440,20 @@ BOOL CWndLordTender::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		Destroy();
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
-CWndLordVote::CWndLordVote() 
-{ 
+CWndLordVote::CWndLordVote()
+{
 	m_tmRefresh = g_tmCurrent;
-} 
-CWndLordVote::~CWndLordVote() 
-{ 
-} 
+}
+CWndLordVote::~CWndLordVote()
+{
+}
 
-void CWndLordVote::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndLordVote::OnDraw( C2DRender* p2DRender )
+{
 	CCElection* pElection	= static_cast<CCElection*>( CCLord::Instance()->GetElection() );
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	CString		strLevel, strName, strClass;
@@ -469,7 +469,7 @@ void CWndLordVote::OnDraw( C2DRender* p2DRender )
 		if(pRanker)
 		{
 			if(pRanker->GetIdPlayer() > 0)
-			{	
+			{
 				PlayerData* pPlayerData	= CPlayerDataCenter::GetInstance()->GetPlayerData(pRanker->GetIdPlayer());
 				// Level
 				strLevel.Format("%d", pPlayerData->data.nLevel);
@@ -483,7 +483,7 @@ void CWndLordVote::OnDraw( C2DRender* p2DRender )
 			}
 		}
 	}
-} 
+}
 
 BOOL CWndLordVote::Process()
 {/*
@@ -495,11 +495,11 @@ BOOL CWndLordVote::Process()
 	return TRUE;
 }
 
-void CWndLordVote::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndLordVote::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write code here
-	
+
 
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -507,49 +507,49 @@ void CWndLordVote::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function the first time opens the window.
-BOOL CWndLordVote::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndLordVote::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_LORD_VOTE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  >Used when opening the window directly 
-BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  >Used when opening the window directly
+BOOL CWndLordState::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndLordVote::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndLordVote::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndLordVote::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndLordVote::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndLordVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndLordVote::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndLordVote::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndLordVote::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndLordVote::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndLordVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	CCElection*		pElection	= static_cast<CCElection*>( CCLord::Instance()->GetElection() );
 	CWndListBox*	pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	CWndEdit*		pWndEdit	= (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	SPC				pRanker		= pElection->GetRanker(pWndListBox->GetCurSel() + 1);
-	
+
 	switch(nID)
 	{
 		case WIDC_LISTBOX1:
 			/*// When the list is clicked, the name is put into the edit box
-			
+
 			if(pRanker)
 			{
 				if(pRanker->GetIdPlayer() > 0)
@@ -581,8 +581,8 @@ BOOL CWndLordVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			// No candidate matches the name
 			break;
 	};
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 // Event window
 CWndLordEvent::CWndLordEvent()
@@ -612,7 +612,7 @@ BOOL CWndLordEvent::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	switch(nID)
 	{
 		case WIDC_BUTTON1:
-			
+
 			if( --m_nEEvent < 0)
 				m_nEEvent += CCLord::Instance()->GetEvent()->GetEFactorSize();
 			break;
@@ -635,7 +635,7 @@ BOOL CWndLordEvent::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				g_DPlay.SendLEventCreate(m_nEEvent, m_nDEvent);
 			break;
 	};
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 void CWndLordEvent::OnDraw( C2DRender* p2DRender )
@@ -645,18 +645,18 @@ void CWndLordEvent::OnDraw( C2DRender* p2DRender )
 	int nTemp = (int)(100 *  CCLord::Instance()->GetEvent()->GetEFactor( m_nEEvent ));
 	if((nTemp % 5) != 0) nTemp += 1;
 	strTemp.Format("  %d %c", nTemp, '%');
-	CWndText*	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );	
+	CWndText*	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	pWndText->SetString(strTemp);
 
 	nTemp = (int)(100 *  CCLord::Instance()->GetEvent()->GetIFactor( m_nDEvent ));
 	if((nTemp % 5) != 0) nTemp += 1;
 	strTemp.Format("  %d %c", nTemp, '%');
-	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT2 );	
+	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT2 );
 	pWndText->SetString(strTemp);
-	
+
 	__int64 iCost = CCLord::Instance()->GetEvent()->GetCost( m_nEEvent, m_nDEvent );
 	strTemp.Format("%I64d", iCost);
-	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT3 );	
+	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT3 );
 	int nLength = strTemp.GetLength();
 	while(nLength - 3 > 0)
 	{
@@ -669,9 +669,9 @@ void CWndLordEvent::OnDraw( C2DRender* p2DRender )
 
 void CWndLordEvent::OnInitialUpdate()
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 	// Write code here
-	
+
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -683,13 +683,13 @@ void CWndLordEvent::OnInitialUpdate()
 BOOL CWndLordEvent::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
 void CWndLordEvent::OnSize( UINT nType, int cx, int cy )
 {
 
-	CWndNeuz::OnSize( nType, cx, cy ); 
+	CWndNeuz::OnSize( nType, cx, cy );
 
 }
 
@@ -710,7 +710,7 @@ CWndLordSkill::CWndLordSkill()
 {
 	m_bDrag			= FALSE;
 	m_nCurSelect	= 0;
-	for(int i = 0; i < 8; ++i) 
+	for(int i = 0; i < 8; ++i)
 	{
 		m_aTexSkill[i] = NULL;
 		m_aWndCtrl[i]  = NULL;
@@ -736,8 +736,8 @@ BOOL CWndLordSkill::Initialize( CWndBase* pWndParent, DWORD nType)
 
 BOOL CWndLordSkill::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 void CWndLordSkill::OnDraw( C2DRender* p2DRender )
@@ -751,11 +751,11 @@ void CWndLordSkill::OnDraw( C2DRender* p2DRender )
 
 void CWndLordSkill::OnInitialUpdate()
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	pWndText->SetString(prj.GetText(TID_GAME_LORD_SKILL_INFO));
-	
+
 	m_aWndCtrl[0] = GetWndCtrl( WIDC_CUSTOM1 );
 	m_aWndCtrl[1] = GetWndCtrl( WIDC_CUSTOM2 );
 	m_aWndCtrl[2] = GetWndCtrl( WIDC_CUSTOM3 );
@@ -772,7 +772,7 @@ void CWndLordSkill::OnInitialUpdate()
 	if( pLord )
 	{
 		CLordSkill* pLordSkill = pLord->GetSkills();
-		
+
 		if( pLordSkill )
 		{
 			for(int i = 0; i < 8; ++i)
@@ -801,13 +801,13 @@ void CWndLordSkill::OnInitialUpdate()
 BOOL CWndLordSkill::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
 void CWndLordSkill::OnSize( UINT nType, int cx, int cy )
 {
 
-	CWndNeuz::OnSize( nType, cx, cy ); 
+	CWndNeuz::OnSize( nType, cx, cy );
 
 }
 
@@ -834,7 +834,7 @@ void CWndLordSkill::OnMouseMove(UINT nFlags, CPoint point)
 
 	if( m_bDrag == FALSE )
 		return;
-	
+
 	if(m_nCurSelect)
 	{
 		CCLord* pLord = CCLord::Instance();
@@ -853,7 +853,7 @@ void CWndLordSkill::OnMouseMove(UINT nFlags, CPoint point)
 		m_GlobalShortcut.m_dwIndex	   = 0;//dwSkill;
 		m_GlobalShortcut.m_dwData	   = 0;
 		m_GlobalShortcut.m_dwId        = m_nCurSelect; // The current select is effectively the ID.
-		m_GlobalShortcut.m_pTexture	   = pComponent->GetTexture(); 
+		m_GlobalShortcut.m_pTexture	   = pComponent->GetTexture();
 		FLStrcpy( m_GlobalShortcut.m_szString, _countof( m_GlobalShortcut.m_szString ), pComponent->GetName());
 	}
 
@@ -861,7 +861,7 @@ void CWndLordSkill::OnMouseMove(UINT nFlags, CPoint point)
 
 void CWndLordSkill::OnMouseWndSurface( CPoint point )
 {
-	
+
 	for(int i = 0; i < 8; ++i)
 	{
 		if(m_aWndCtrl[i]->rect.PtInRect( point ) )
@@ -916,7 +916,7 @@ BOOL CWndLordConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			SetVisible(FALSE);
 			break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 void CWndLordConfirm::OnDraw( C2DRender* p2DRender )
@@ -939,12 +939,12 @@ void CWndLordConfirm::OnInitialUpdate()
 
 BOOL CWndLordConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
 void CWndLordConfirm::OnSize( UINT nType, int cx, int cy )
 {
-	CWndNeuz::OnSize( nType, cx, cy ); 
+	CWndNeuz::OnSize( nType, cx, cy );
 }
 
 void CWndLordConfirm::OnLButtonUp( UINT nFlags, CPoint point )
@@ -971,7 +971,7 @@ BOOL CWndLordSkillConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 
 	switch(nID)
 	{
-		
+
 		case WIDC_BUTTON1:
 				if(pWndEdit->GetString() && m_nType != 0)
 				{
@@ -980,7 +980,7 @@ BOOL CWndLordSkillConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 				}
 			break;
 	};
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 void CWndLordSkillConfirm::OnDraw( C2DRender* p2DRender )
@@ -991,10 +991,10 @@ void CWndLordSkillConfirm::OnDraw( C2DRender* p2DRender )
 void CWndLordSkillConfirm::OnInitialUpdate()
 {
 	CWndNeuz::OnInitialUpdate();
-	
+
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
-	
+
 	switch(m_nType)
 	{
 		case SKILL_INDEX( 5, LI_SUMMON ):
@@ -1017,12 +1017,12 @@ void CWndLordSkillConfirm::OnInitialUpdate()
 
 BOOL CWndLordSkillConfirm::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
 void CWndLordSkillConfirm::OnSize( UINT nType, int cx, int cy )
 {
-	CWndNeuz::OnSize( nType, cx, cy ); 
+	CWndNeuz::OnSize( nType, cx, cy );
 }
 
 
@@ -1037,12 +1037,12 @@ BOOL CWndLordInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	switch(nID)
 	{
-		
+
 		case WIDC_BUTTON1:
 			Destroy();
 			break;
 	};
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 void CWndLordInfo::OnDraw( C2DRender* p2DRender )
@@ -1050,10 +1050,10 @@ void CWndLordInfo::OnDraw( C2DRender* p2DRender )
 	CCElection* pElection		= static_cast<CCElection*>( CCLord::Instance()->GetElection() );
 	CCLord* pLord				= CCLord::Instance();
 	int nLordId					= pLord->Get();
-	CWndStatic* pWndStatus		= (CWndStatic*)GetDlgItem( WIDC_STATIC4 ); 
-	CWndStatic* pWndName		= (CWndStatic*)GetDlgItem( WIDC_STATIC5 ); 
-	CWndStatic* pWndremainTime	= (CWndStatic*)GetDlgItem( WIDC_STATIC6 ); 
-	
+	CWndStatic* pWndStatus		= (CWndStatic*)GetDlgItem( WIDC_STATIC4 );
+	CWndStatic* pWndName		= (CWndStatic*)GetDlgItem( WIDC_STATIC5 );
+	CWndStatic* pWndremainTime	= (CWndStatic*)GetDlgItem( WIDC_STATIC6 );
+
 	if(nLordId != NULL_ID)
 	{
 		// When there is a lord
@@ -1074,7 +1074,7 @@ void CWndLordInfo::OnDraw( C2DRender* p2DRender )
 		pWndremainTime->SetTitle("");
 	}
 	// Shows the current state.
-	if(pElection->GetState() == CCElection::eReady) 
+	if(pElection->GetState() == CCElection::eReady)
 	{
 		if(nLordId != NULL_ID)
 		{
@@ -1090,7 +1090,7 @@ void CWndLordInfo::OnDraw( C2DRender* p2DRender )
 	{
 		// Candidacy period
 		pWndStatus->SetTitle(prj.GetText(TID_GAME_LORD_STATUS_L1));
-		
+
 	}
 	else if(pElection->GetState() == CCElection::eVote)
 	{
@@ -1111,7 +1111,7 @@ void CWndLordInfo::OnDraw( C2DRender* p2DRender )
 void CWndLordInfo::OnInitialUpdate()
 {
 	CWndNeuz::OnInitialUpdate();
-	CWndText*	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );		
+	CWndText*	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CScript		scanner;
 
 	if(scanner.Load( MakePath( DIR_CLIENT,  _T( "lordInfo.inc" ) )))
@@ -1127,12 +1127,12 @@ void CWndLordInfo::OnInitialUpdate()
 
 BOOL CWndLordInfo::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
 void CWndLordInfo::OnSize( UINT nType, int cx, int cy )
 {
-	CWndNeuz::OnSize( nType, cx, cy ); 
+	CWndNeuz::OnSize( nType, cx, cy );
 }
 
 // CWndLordRPInfo
@@ -1150,7 +1150,7 @@ BOOL CWndLordRPInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			Destroy();
 			break;
 	};
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 void CWndLordRPInfo::OnDraw( C2DRender* p2DRender )
@@ -1161,7 +1161,7 @@ void CWndLordRPInfo::OnDraw( C2DRender* p2DRender )
 void CWndLordRPInfo::OnInitialUpdate()
 {
 	CWndNeuz::OnInitialUpdate();
-	CWndText*	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );		
+	CWndText*	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CScript		scanner;
 
 	if(scanner.Load( MakePath( DIR_CLIENT,  _T( "lordrpInfo.inc" ) )))
@@ -1177,10 +1177,10 @@ void CWndLordRPInfo::OnInitialUpdate()
 
 BOOL CWndLordRPInfo::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
 void CWndLordRPInfo::OnSize( UINT nType, int cx, int cy )
 {
-	CWndNeuz::OnSize( nType, cx, cy ); 
+	CWndNeuz::OnSize( nType, cx, cy );
 }

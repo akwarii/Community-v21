@@ -14,9 +14,9 @@
 extern	CDPCoreSrvr g_dpCoreSrvr;
 
 FLQuery_SavePlayer::FLQuery_SavePlayer( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize
-									   , CMover * pMover ) 
- : FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize )/*, &m_kMover( pMover )*/ 
-{ 
+									   , CMover * pMover )
+ : FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize )/*, &m_kMover( pMover )*/
+{
 	m_kMover.Copy( pMover, TRUE );
 }
 
@@ -37,26 +37,26 @@ bool FLQuery_SavePlayer::Execute( CQuery & query )
 bool FLQuery_SavePlayer::execQuery( CQuery & query )
 {
 // 	///////// actMover
-// 
+//
 // 	///////// Skill
-// 
+//
 // 	///////// JobLv
-// 
+//
 // 	///////// Quest
-// 
+//
 // 	///////// Inventory
 // 	//  	ItemContainerStruct	icsBank[3];
 // 	//  	for( int k = 0 ; k < 3 ; ++k )
 // 	//  		SaveBank( &m_kMover, &m_kMover.m_Bank[k], &icsBank[k] );
-// 
+//
 // 	///////// Equipment
-// 
-// 	///////// CardCube	
-// 
+//
+// 	///////// CardCube
+//
 // 	///////// TaskBar
-// 
+//
 // 	///////// SM commercial items
-// 
+//
 
 	LOG_DB().PostQueryCommand( m_kMover.m_szAccount[ 0 ], new FLExpLog_Query( m_kMover, m_kMover.m_dwPeriodicTick == 0 ? 'O': 'P' ) );
 
@@ -75,30 +75,30 @@ bool FLQuery_SavePlayer::execQuery( CQuery & query )
 	CDbManager::T_CHARACTER_STR_INFO tCharacter( m_kMover, "C1" );
 
 // 	// 1
-// 
+//
 // 	// 11
-// 
+//
 // 	// 21
-// 
+//
 // 	// 31
-// 
+//
 // 	// 41
 // //	tCharacter.nRemainLP		=	0;
-// 
+//
 // 	// 51
-// 
+//
 // 	// 61
-// 
+//
 // 	// 71
-// 
-// 
-// 
+//
+//
+//
 // 	// 81
-// 
+//
 // 	// 91
-// 
+//
 // 	// 101
-// 
+//
 // 	// 111
 
 
@@ -336,7 +336,7 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 	}
 	mover.m_dwAuthorization		= static_cast<DWORD>( cAuth );
 
-	if( mover.m_dwAuthorization < AUTH_OBSERVER 
+	if( mover.m_dwAuthorization < AUTH_OBSERVER
 #ifndef __INTERNALSERVER
 		|| !fromA.m_permitedIP
 #endif // __INTERNALSERVER
@@ -510,7 +510,7 @@ bool FLQuery_LoadPlayer::Execute( CQuery & query )
 	//////////////////////////////////////////////////////////////////////////
 
 //----------------------------------------------------------------------------------------------------------------------------//
-	//AddToAccountCacheMgr, szAccount, &mover 
+	//AddToAccountCacheMgr, szAccount, &mover
 	if( g_DbManager.GetMover_FromAccountCacheMgrA( mover, bRefresh, m_kDBOverlappedPlus.AccountInfo.szAccount, byProgramDataSlot, dwPlayTime ) == true )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ GetMover_FromAccountCacheMgrA - Can Join Failed. Account(%s), PlayerID(%07d) ]" ), fromA.m_kAccount.szAccount, fromA.m_kAccount.uPlayerID );

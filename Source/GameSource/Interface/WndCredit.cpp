@@ -16,8 +16,8 @@ extern char	g_szVersion[];
 /****************************************************
   WndId : APP_CREDIT - Credit
 ****************************************************/
-CWndCredit::CWndCredit() 
-{ 
+CWndCredit::CWndCredit()
+{
 	m_nLine = 300;
 	m_strWord = "Hello";
 	m_nStyle = 0;
@@ -29,12 +29,12 @@ CWndCredit::CWndCredit()
 	m_pFont = NULL;
 	m_bPlayVoice = FALSE;
 	m_pSound = NULL;
-} 
-CWndCredit::~CWndCredit() 
-{ 
+}
+CWndCredit::~CWndCredit()
+{
 	InvalidateDeviceObjects();
 	DeleteDeviceObjects();
-} 
+}
 BOOL CWndCredit::Process()
 {
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_JAP )
@@ -55,7 +55,7 @@ BOOL CWndCredit::Process()
 			m_timerScreenShot.Set( SEC( 22 ) );
 		else
 			m_timerScreenShot.Set( SEC( 5 ) );
-		
+
 		m_nTexCount++;
 		if( m_nTexCount >= MAX_SCREENSHOT )
 			m_nTexCount = 0;
@@ -63,7 +63,7 @@ BOOL CWndCredit::Process()
 
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_JAP )
 	{
-		if( m_nLine > -1860 ) 
+		if( m_nLine > -1860 )
 		{
 			if( m_timer.TimeOut() )
 			{
@@ -77,7 +77,7 @@ BOOL CWndCredit::Process()
 	else if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
 	{
 		int maxCount=0;
-		switch(g_xFlyffConfig->GetMainLanguage()) 
+		switch(g_xFlyffConfig->GetMainLanguage())
 		{
 			case LANG_USA:
 			case LANG_ID:
@@ -106,7 +106,7 @@ BOOL CWndCredit::Process()
 				maxCount = 1180;
 					break;
 		}
-		if( m_nLine > -maxCount ) 
+		if( m_nLine > -maxCount )
 		{
 			if( m_timer.TimeOut() )
 			{
@@ -119,7 +119,7 @@ BOOL CWndCredit::Process()
 	}
 	else
 	{
-		if( m_nLine > -3400 ) 
+		if( m_nLine > -3400 )
 		{
 			if( m_timer.TimeOut() )
 			{
@@ -242,15 +242,15 @@ HRESULT CWndCredit::DeleteDeviceObjects()
 		for( int i = 0; i < MAX_SCREENSHOT; i++ )
 			m_aTexScreenShot[ i ].DeleteDeviceObjects();
 	}
-	
+
 	m_texScreenShot.DeleteDeviceObjects();
-	
+
 	return CWndNeuz::DeleteDeviceObjects();
 }
-void CWndCredit::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndCredit::OnDraw( C2DRender* p2DRender )
+{
 
-	
+
 	CRect rect = GetClientRect();
 	p2DRender->RenderTextureEx( rect.TopLeft() + CPoint( 10, 12 ), rect.BottomRight() - CPoint( 17, 14 ), &m_aTexScreenShot[ m_nTexCount ], 255, 1.0f, 1.0f );
 
@@ -258,7 +258,7 @@ void CWndCredit::OnDraw( C2DRender* p2DRender )
 	rect2.top += 12;
 	ClientToScreen( &rect2 );
 	p2DRender->SetViewport( rect2 );
-	
+
 	CD3DFont* pOldFold = p2DRender->GetFont();
 	p2DRender->SetFont( m_pFont );
 	for( int i = 0; i < m_strArray.GetSize(); i++ )
@@ -268,9 +268,9 @@ void CWndCredit::OnDraw( C2DRender* p2DRender )
 		int nCenter = ( rect.Width() / 2 ) - ( size.cx / 2 );
 		p2DRender->TextOut( nCenter + 0, m_nLine + i * 20, string, 0xffffffff );
 	}
-	
+
 	p2DRender->SetFont( pOldFold );
-} 
+}
 void CWndCredit::OnDestroy( void )
 {
 	if(m_pSound)
@@ -281,15 +281,15 @@ void CWndCredit::OnDestroy( void )
 		SetVolume(m_fOldMusicVolume);
 	}
 }
-void CWndCredit::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
+void CWndCredit::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
 	// Change cursor to hourglass
 	SetMouseCursor( CUR_DELAY );
 	// Code here
 	{
-		CResFile file; 
+		CResFile file;
 
 		CString strfile;
 		if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
@@ -310,9 +310,9 @@ void CWndCredit::OnInitialUpdate()
 			{
 				TCHAR szString[ 256 ];
 				TCHAR* temp = szString;
-				while( *prog && ( *prog > 0 && *prog <= 0x20 ) && *prog != '\r' && *prog != '\0' ) 
+				while( *prog && ( *prog > 0 && *prog <= 0x20 ) && *prog != '\r' && *prog != '\0' )
 					prog++;
-				while( *prog!='\r' && *prog!='\0' ) 
+				while( *prog!='\r' && *prog!='\0' )
 					*temp++ = *prog++;
 				if( *prog == '\r')
 					prog++; // skim comma
@@ -320,7 +320,7 @@ void CWndCredit::OnInitialUpdate()
 				if( temp != szString )
 				{
 					temp--;
-					while( ( *temp > 0 && *temp <= 0x20 ) && *temp ) 
+					while( ( *temp > 0 && *temp <= 0x20 ) && *temp )
 						temp--;
 					temp++;
 				}
@@ -340,9 +340,9 @@ void CWndCredit::OnInitialUpdate()
  		{
  			CString string;
  			string.Format( "shotCredit%02d.dds", i );
- 			
+
  			m_aTexScreenShot[ i ].LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), string ), 0xffff00ff );
- 			
+
 			m_aTexScreenShot[ i ].m_size = CSize( 598 + 76, 337 );
 		}
 	}
@@ -352,13 +352,13 @@ void CWndCredit::OnInitialUpdate()
 		{
 			CString string;
 			string.Format( "shotCredit%02d.dds", i );
-			
+
 			m_aTexScreenShot[ i ].LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), string ), 0xffff00ff );
-			
+
 			m_aTexScreenShot[ i ].m_size = CSize( 598 + 76, 337 );
 		}
 	}
-		
+
 
 	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -375,53 +375,53 @@ void CWndCredit::OnInitialUpdate()
 		g_SoundMng.Play( filename.GetString(), NULL, NULL, FALSE );
 		m_pSound = g_SoundMng.GetSound( (LPTSTR)filename.GetString() );
 		m_fOldMusicVolume = GetVolume();
-		
+
 		if(m_fOldMusicVolume && m_fOldMusicVolume >= 0.04f)
 			SetVolume(0.04f);
 
 		m_Starttimer.Set( SEC( 9 ) );
 		m_bPlayVoice = FALSE;
 	}
-} 
+}
 void CWndCredit::LoadScreenShot()
 {
 }
 // Calling this function for the first time opens the window.
-BOOL CWndCredit::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndCredit::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CREDIT, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndCredit::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndCredit::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndCredit::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndCredit::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndCredit::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndCredit::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndCredit::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndCredit::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndCredit::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndCredit::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndCredit::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WTBID_CLOSE )
 		Destroy( TRUE );
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndCredit::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
@@ -435,7 +435,7 @@ void CWndCredit::SetWndRect( CRect rectWnd, BOOL bOnSize )
 			m_rectClient.top += 17;
 		m_rectClient.DeflateRect( 2, 2, 6, 8 );
 		m_rectLayout = m_rectClient;
-		m_rectLayout.DeflateRect( 8, 8 );	
+		m_rectLayout.DeflateRect( 8, 8 );
 	}
 	if( bOnSize && ( rectOld.Width() != m_rectClient.Width() || rectOld.Height() != m_rectClient.Height() ) )
 		OnSize( 0, m_rectClient.Width(), m_rectClient.Height() );
@@ -446,35 +446,35 @@ void CWndCredit::SetWndRect( CRect rectWnd, BOOL bOnSize )
   WndId : APP_ABOUT - About Flyff
 ****************************************************/
 
-CWndAbout::CWndAbout() 
-{ 
+CWndAbout::CWndAbout()
+{
 	m_pFont = NULL;
-} 
-CWndAbout::~CWndAbout() 
-{ 
-} 
-void CWndAbout::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+CWndAbout::~CWndAbout()
+{
+}
+void CWndAbout::OnDraw( C2DRender* p2DRender )
+{
 	CD3DFont* pOldFold = p2DRender->GetFont();
 	p2DRender->SetFont( m_pFont );
 	p2DRender->TextOut( 165, 143, g_szVersion );
-	p2DRender->SetFont( pOldFold );	
-} 
+	p2DRender->SetFont( pOldFold );
+}
 
-void CWndAbout::OnInitialUpdate() 
-{ 
+void CWndAbout::OnInitialUpdate()
+{
 	LPWNDAPPLET lpWndApplet = m_resMng.GetAt ( GetWndId() );
 
 	CString strName = "WndAboutFlyff.tga";//lpWndApplet->strTexture;
 
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 	if( lpWndApplet )
 	{
 		SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), strName ), TRUE );
 	}
-	
+
 
 	// Move the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -482,36 +482,36 @@ void CWndAbout::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndAbout::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndAbout::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_ABOUT, 0, CPoint( 0, 0 ), pWndParent );
-} 
-BOOL CWndAbout::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+}
+BOOL CWndAbout::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndAbout::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndAbout::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndAbout::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndAbout::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndAbout::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndAbout::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndAbout::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 void CWndAbout::OnDestroy()
 {
 	InvalidateDeviceObjects();
 	DeleteDeviceObjects();
-	
+
 	SAFE_DELETE(m_pFont);
 }
 

@@ -11,7 +11,7 @@
 
 #include "Campus.h"
 
-class CCampusHelper  
+class CCampusHelper
 {
 public:
 	CCampusHelper();

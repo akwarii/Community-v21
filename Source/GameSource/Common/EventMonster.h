@@ -11,9 +11,9 @@
 
 #ifdef __EVENT_MONSTER
 
-class CEventMonster  
+class CEventMonster
 {
-public:	
+public:
 	struct __EVENTMONSTER
 	{
 		int nLevel;
@@ -25,7 +25,7 @@ public:
 
 	CEventMonster();
 	virtual ~CEventMonster();
-	
+
 	static CEventMonster*	GetInstance( void );
 
 	void	LoadScript();
@@ -38,7 +38,7 @@ public:
 	int		GetLevelGap();
 	float	GetItemDropRange();
 
-	
+
 	std::map< DWORD, __EVENTMONSTER > m_mapEventMonster;
 	std::map< DWORD, __EVENTMONSTER >::iterator m_it;
 };

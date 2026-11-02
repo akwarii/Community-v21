@@ -11,7 +11,7 @@ CModel::~CModel()
 // fSpeed: when you want to adjust animation speed. 1.0 is default, 2.0 is twice as fast.
 void CModel::FrameMove( D3DXVECTOR3 * /*pvSndPos*/, float fSpeed )
 {
-	if( m_nPause != 0 || m_nFrameMax <= 0 )		
+	if( m_nPause != 0 || m_nFrameMax <= 0 )
 	{
 		return;
 	}
@@ -70,7 +70,7 @@ BOOL CModel::Render( LPDIRECT3DDEVICE9 /*pd3dDevice*/, const D3DXMATRIX* /*pmWor
 }
 BOOL CModel::IsAniable()
 {
-	if( m_nModelType == MODELTYPE_MESH || m_nModelType == MODELTYPE_BILLBOARD ) 
+	if( m_nModelType == MODELTYPE_MESH || m_nModelType == MODELTYPE_BILLBOARD )
 		return FALSE;
 	return TRUE;
 }
@@ -84,11 +84,11 @@ int	CModel::GetNextFrame( void )
 	int		nNextFrm;
 
 	nNextFrm = nCurrFrm + 1;
-	if( nNextFrm >= m_nFrameMax )		
+	if( nNextFrm >= m_nFrameMax )
 	{
-		if( m_nLoop & ANILOOP_LOOP )	
+		if( m_nLoop & ANILOOP_LOOP )
 			nNextFrm = 0;			// For a looping animation, make it connect to the first frame.
-		else													
+		else
 			nNextFrm = m_nFrameMax - 1;		// Otherwise stop at the last frame
 	}
 
@@ -112,10 +112,10 @@ BOOL CModel::IntersectBB( const D3DXVECTOR3 &vRayOrig, const D3DXVECTOR3 &vRayDi
 	D3DXVECTOR4 vOut;
 	D3DXVECTOR3 vPos;
 
-	//  3|2  
+	//  3|2
 	//  -+-
 	//	0|1
-	//  
+	//
 	//  7|6
 	//  -+-
 	//	4|5
@@ -135,13 +135,13 @@ BOOL CModel::IntersectBB( const D3DXVECTOR3 &vRayOrig, const D3DXVECTOR3 &vRayDi
 	{
 		v1 = pBB->m_vPos[ anIntexTable[ i + 0 ] ];
 		v2 = pBB->m_vPos[ anIntexTable[ i + 1 ] ];
-		v3 = pBB->m_vPos[ anIntexTable[ i + 2 ] ];					
+		v3 = pBB->m_vPos[ anIntexTable[ i + 2 ] ];
 
-		D3DXVec3TransformCoord( &v1, &v1, &mWorld ); 
-		D3DXVec3TransformCoord( &v2, &v2, &mWorld ); 
-		D3DXVec3TransformCoord( &v3, &v3, &mWorld ); 
-		
-		if( IntersectTriangle( v1, v2, v3, vRayOrig, vRayDir, pvIntersect, pfDist ) ) 
+		D3DXVec3TransformCoord( &v1, &v1, &mWorld );
+		D3DXVec3TransformCoord( &v2, &v2, &mWorld );
+		D3DXVec3TransformCoord( &v3, &v3, &mWorld );
+
+		if( IntersectTriangle( v1, v2, v3, vRayOrig, vRayDir, pvIntersect, pfDist ) )
 			return TRUE;
 	}
 	return FALSE;

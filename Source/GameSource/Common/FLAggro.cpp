@@ -55,7 +55,7 @@ BOOL FLAggroProp::Load()
 
 		++s_dwAggroID;
 		const std::string strAggroName	= script.Token.GetString();
-			
+
 		script.GetToken();		//skip next
 		if( script.Token != "{" )
 		{
@@ -63,7 +63,7 @@ BOOL FLAggroProp::Load()
 			return FALSE;
 		}
 
-        FLAggroProp::FLData * pData		= new FLAggroProp::FLData( s_dwAggroID, strAggroName.c_str() );
+		FLAggroProp::FLData * pData		= new FLAggroProp::FLData( s_dwAggroID, strAggroName.c_str() );
 		for( ;; )
 		{
 			//Done }
@@ -102,7 +102,7 @@ BOOL FLAggroProp::Load()
 				pData->nHealRate				= script.GetNumber();
 			}
 
-			// dice 
+			// dice
 			else if( script.Token == "SINGLE_HEAL_DICE" )
 			{
 				script.GetToken();												//"="
@@ -168,8 +168,8 @@ BOOL FLAggroProp::Load()
 	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "SI_LOD_SUP_ANGER" ), m_Data.nLodSupAnger ) == FALSE ||
 	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "SI_LOD_SUP_PULLING" ), m_Data.nLodSupPulling ) == FALSE )
 
-	
-	
+
+
 
 
 }
@@ -242,8 +242,8 @@ void  FLAggro::SumBuffAggro( CMover & Behavior, CMover & Target )
 	//buff
 	for( FLAggro::MapAggroOwner::iterator it = Target.m_AggroOwnerList.begin(); it != Target.m_AggroOwnerList.end(); ++it )
 	{
-		CMover * pMonster	= prj.GetMover( it->first );		
-		if( IsValidObj( pMonster ) == FALSE )					
+		CMover * pMonster	= prj.GetMover( it->first );
+		if( IsValidObj( pMonster ) == FALSE )
 			continue;
 
 		if( pMonster->GetAggroMng() == NULL )
@@ -265,8 +265,8 @@ void  FLAggro::SumDebuffAggro( CMover & Behavior, CMover & Target )
 	if( pPropData == NULL )
 		return;
 
-	// debuff : 
-	const UINT64 u64Aggro		= ( UINT64 )( Target.GetMaxOriginHitPoint() * ( pPropData->nDebuffAggroRate / 100.0f ) * AGGRO_UNIT_VALUE );	
+	// debuff :
+	const UINT64 u64Aggro		= ( UINT64 )( Target.GetMaxOriginHitPoint() * ( pPropData->nDebuffAggroRate / 100.0f ) * AGGRO_UNIT_VALUE );
 	SumAggro( Target, Behavior, u64Aggro );
 	return;
 }
@@ -282,8 +282,8 @@ void  FLAggro::SumHealAggro( CMover & Healer, CMover & Target, const int nOverHe
 	for( FLAggro::MapAggroOwner::iterator it = Target.m_AggroOwnerList.begin(); it != Target.m_AggroOwnerList.end(); ++it )
 	{
 		// Monster check
-		CMover * pMonster	= prj.GetMover( it->first );		
-		if( IsValidObj( pMonster ) == FALSE )									
+		CMover * pMonster	= prj.GetMover( it->first );
+		if( IsValidObj( pMonster ) == FALSE )
 			continue;
 
 		// Find AggroMng
@@ -337,7 +337,7 @@ BOOL FLAggro::SumAttackAggro( CMover & Monster, const OBJID nAttackerObjid, cons
 BOOL FLAggro::SumFirstAttackerAggro( CMover & Monster, const OBJID nAttackerObjid )
 {
 	//// Monster check
-	if( IsValidObj( & Monster ) == FALSE || nAttackerObjid == NULL_ID )		
+	if( IsValidObj( & Monster ) == FALSE || nAttackerObjid == NULL_ID )
 	{
 		return FALSE;
 	}
@@ -378,7 +378,7 @@ BOOL FLAggro::SumFirstAttackerAggro( CMover & Monster, const OBJID nAttackerObji
 BOOL FLAggro::SumFirstTargetAggro( CMover & Monster, const OBJID nTargetObjid )
 {
 	// Monster check
-	if( IsValidObj( & Monster ) == FALSE || nTargetObjid == NULL_ID )		
+	if( IsValidObj( & Monster ) == FALSE || nTargetObjid == NULL_ID )
 		return FALSE;
 
 	if( Monster.IsDie() )//|| Monster.IsMonster() != TRUE )// || Monster.m_pAIInterface == NULL )
@@ -404,7 +404,7 @@ BOOL FLAggro::SumFirstTargetAggro( CMover & Monster, const OBJID nTargetObjid )
 	const UINT64 u64Aggro			= ( UINT64 )( Monster.GetMaxOriginHitPoint() * ( pPropData->nFirstTargetAggroRate / 100.0f ) * AGGRO_UNIT_VALUE );
 	if( SumAggro( Monster, nTargetObjid, u64Aggro ) == FALSE )
 		return FALSE;
-	
+
 	pAggro->m_nFirstTargetObjID		= nTargetObjid;
 	return TRUE;
 }
@@ -416,7 +416,7 @@ BOOL FLAggro::SumLodSupAnger( CMover & Monster, CMover & Player )
 		return FALSE;
 
 	const UINT64 u64Aggro		= ( UINT64 )( Monster.GetMaxHitPoint() * ( pPropData->nLodSupAnger / 100.0f ) * AGGRO_UNIT_VALUE );
-	SumAggro( Monster, Player, u64Aggro );	
+	SumAggro( Monster, Player, u64Aggro );
 	return TRUE;
 }
 
@@ -438,7 +438,7 @@ BOOL FLAggro::SumNextTagerAggro( CMover & Monster, CMover & ValidTarget )
 		return FALSE;
 
 	const UINT64 u64Aggro		= ( int )( Monster.GetMaxHitPoint() * ( pPropData->nNextTargetAggroRate / 100.0f ) ) * AGGRO_UNIT_VALUE;
-	return SumAggro( Monster, ValidTarget, u64Aggro );	
+	return SumAggro( Monster, ValidTarget, u64Aggro );
 }
 
 
@@ -446,7 +446,7 @@ BOOL FLAggro::SumNextTagerAggro( CMover & Monster, CMover & ValidTarget )
 BOOL FLAggro::SumAggro( CMover & Monster, CMover & Player, const UINT64 u64Aggro )
 {
 	// Monster check
-	if( IsValidObj( & Monster ) == FALSE || IsValidObj( & Player ) == FALSE )		
+	if( IsValidObj( & Monster ) == FALSE || IsValidObj( & Player ) == FALSE )
 		return FALSE;
 
 	if( Monster.IsDie() )//|| Monster.IsMonster() != TRUE )//|| Monster.m_pAIInterface == NULL )
@@ -466,7 +466,7 @@ BOOL FLAggro::SumAggro( CMover & Monster, CMover & Player, const UINT64 u64Aggro
 
 BOOL FLAggro::SumAggro( CMover & Monster, const OBJID objid, const UINT64 u64Aggro )
 {
-	if( objid == NULL_ID )			
+	if( objid == NULL_ID )
 		return FALSE;
 
 	CMover * pTarget			= prj.GetMover( objid );
@@ -537,7 +537,7 @@ void FLAggro::Clear()
 		}
 	}
 
-	m_nFirstTargetObjID		= NULL_ID;	
+	m_nFirstTargetObjID		= NULL_ID;
 	m_nFirstAttackerObjID	= NULL_ID;
 
 	aggroList.clear();
@@ -549,7 +549,7 @@ BOOL FLAggro::GetMaxAggro( OBJID & o_objid )
 	MapOBJIDToAggroValue::const_iterator max_it = m_OBJIDToAggroValueMap.begin();
 	if( max_it == m_OBJIDToAggroValueMap.end() )
 	{
-		o_objid						= NULL_ID;		
+		o_objid						= NULL_ID;
 		return FALSE;
 	}
 
@@ -567,7 +567,7 @@ BOOL FLAggro::GetMaxAggro( OBJID & o_objid )
 }
 
 
-size_t					
+size_t
 FLAggro::Size() const
 {
 	return m_OBJIDToAggroValueMap.size();
@@ -612,7 +612,7 @@ BOOL FLAggro::getAggro( const OBJID objid, UINT64 & o_u64Aggro )
 BOOL FLAggro::initAggro( const OBJID objid )
 {
 	MapOBJIDToAggroValue::iterator it = m_OBJIDToAggroValueMap.find( objid );
-	if( it == m_OBJIDToAggroValueMap.end() )	
+	if( it == m_OBJIDToAggroValueMap.end() )
 	{
 		return FALSE;
 	}
@@ -623,8 +623,8 @@ BOOL FLAggro::initAggro( const OBJID objid )
 
 
 BOOL FLAggro::sumAggro_autoInsert( const OBJID objid, const UINT64 u64Aggro )
-{	
-	if( objid == NULL_ID )			
+{
+	if( objid == NULL_ID )
 	{
 		return FALSE;
 	}
@@ -710,5 +710,3 @@ void FLAggro::clear()
 
 
 #endif //__AGGRO16
-
-

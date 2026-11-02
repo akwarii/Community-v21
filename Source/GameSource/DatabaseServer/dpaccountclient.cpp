@@ -115,7 +115,7 @@ void CDPAccountClient::OnJoin( CAr & ar, LPBYTE lpBuf, u_long uBufSize )
 #ifdef MODIFY_INVEN_ITEM_DISSOLUTION_BUG
 	FLPacketAtoDB_ChannelJoinAck fromA;
 	fromA.Deserialize( ar );
-	
+
 //	ar >> dwAuthKey;	// o
 	if( fromA.m_eResult == E_LOGIN_SHUTDOWN_RULE )
 	{

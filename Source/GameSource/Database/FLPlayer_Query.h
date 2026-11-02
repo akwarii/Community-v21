@@ -23,7 +23,7 @@ public:
 class FLQuery_LoadPlayer : public FLQueryCommand_HasOverlappedPlus
 {
 public:
-	FLQuery_LoadPlayer::FLQuery_LoadPlayer( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize ) 
+	FLQuery_LoadPlayer::FLQuery_LoadPlayer( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 		: FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) {}
 
 	virtual bool			Execute( CQuery & query );
@@ -38,20 +38,20 @@ public:
 //
 //class FLQuery_DisableItems : public FLQueryCommand_HasOverlappedPlus
 //public:
-//	FLQuery_DisableItems::FLQuery_DisableItems( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize ) 
+//	FLQuery_DisableItems::FLQuery_DisableItems( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 //		: FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) {}
 //
 //
 //
 //class FLQuery_DeleteDisableItems : public FLQueryCommand_HasOverlappedPlus
 //public:
-//	FLQuery_DeleteDisableItems::FLQuery_DeleteDisableItems( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize ) 
+//	FLQuery_DeleteDisableItems::FLQuery_DeleteDisableItems( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 //		: FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) {}
 //
 //
 //
 //class FLQuery_InsertItems : public FLQueryCommand_HasOverlappedPlus
 //public:
-//	FLQuery_InsertItems::FLQuery_InsertItems( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize ) 
+//	FLQuery_InsertItems::FLQuery_InsertItems( const DPID dpid, const DPID dpidCache, const DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 //		: FLQueryCommand_HasOverlappedPlus( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) {}
 //

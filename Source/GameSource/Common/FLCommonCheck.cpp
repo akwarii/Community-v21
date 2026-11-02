@@ -14,7 +14,7 @@ FLCommonCheck::~FLCommonCheck()
 FLCommonCheck*	FLCommonCheck::GetInstance()
 {
 	static FLCommonCheck	kCommonCheck;
-	
+
 	return & kCommonCheck;
 }
 

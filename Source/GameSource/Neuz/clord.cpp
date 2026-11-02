@@ -99,7 +99,7 @@ BOOL CCElection::DoTestEndVote( u_long idPlayer )
 	DWORD dwColor	= 0xffffffff;
 	if( idPlayer != NULL_ID )
 	{
-		// OOO has been elected as lord. 
+		// OOO has been elected as lord.
 		FLSPrintf( lpString, _countof( lpString ), prj.GetText( TID_GAME_ELECTION_CAPTION_END_VOTE_02 ), CPlayerDataCenter::GetInstance()->GetPlayerString( idPlayer ) );
 		PrintCaption( lpString );
 		// OOO has been elected and will rule as lord for the next 2 weeks.
@@ -108,7 +108,7 @@ BOOL CCElection::DoTestEndVote( u_long idPlayer )
 	}
 	else
 	{
-		// This lord election is void, so there will be no lord for 2 weeks. 
+		// This lord election is void, so there will be no lord for 2 weeks.
 		FLSPrintf( lpString, _countof( lpString ), prj.GetText( TID_GAME_ELECTION_END_VOTE_S001 ) );
 		dwColor		= prj.GetTextColor( TID_GAME_ELECTION_END_VOTE_S001 );
 	}
@@ -193,7 +193,7 @@ void CCElection::DoEndVoteComplete( void )
 				g_DPlay.SendRemoveAppletTaskBar(nSlot);
 				pTaskBar->m_aSlotApplet[nSlot].Empty();
 			}
-			
+
 		}
 		// Remove lord skill window
 		CWndLordSkill* pWndLordSkill = (CWndLordSkill*)g_WndMng.GetWndBase( APP_LORD_SKILL );
@@ -237,7 +237,7 @@ SPC CCElection::GetRanker(int nRanking)
 	{
 		ptr	= m_vCandidates[nRanking - 1];
 	}
-	
+
 	return ptr;
 }
 
@@ -262,7 +262,7 @@ BOOL CLEvent::DoTestAddComponent( CLEComponent* pComponent )
 {	// Show event start screen
 	char lpString[255]	= { 0,};
 	char lpCaption[255]		= { 0,};
-	
+
 	if( pComponent->GetEFactor() > 0.0F && pComponent->GetIFactor() > 0.0F )
 	{
 		FLStrcpy( lpCaption, _countof( lpCaption ), prj.GetText( TID_GAME_L_EVENT_CREATE_S001 ) );
@@ -278,7 +278,7 @@ BOOL CLEvent::DoTestAddComponent( CLEComponent* pComponent )
 		FLStrcpy( lpCaption, _countof( lpCaption ), prj.GetText( TID_GAME_L_EVENT_CREATE_S003 ) );
 		FLSPrintf( lpString, _countof( lpString ), prj.GetText( TID_GAME_L_EVENT_CREATE_S006 ), CPlayerDataCenter::GetInstance()->GetPlayerString( m_pLord->Get() ), pComponent->GetIFactor() * 100 );
 	}
-	
+
 	{
 		CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 		if( pWndWorld )

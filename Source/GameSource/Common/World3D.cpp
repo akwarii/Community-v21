@@ -17,14 +17,14 @@
 // so object filter definitions were made as an alternative. ( OF_OBJ | OBJ_CTRL | OF_MOVER )
 //
 inline DWORD ObjTypeToObjFilter( DWORD dwType )
-{  
+{
 	static DWORD m_dwFilter[] = { OF_OBJ, OF_ANI, OF_CTRL, OF_SFX, OF_ITEM, OF_MOVER, OF_REGION, OF_SHIP };
 	return m_dwFilter[ dwType ] ;
 }
 
 
 LPDIRECT3DINDEXBUFFER9 g_pIB;
-LPDIRECT3DINDEXBUFFER9 g_pExIB; 
+LPDIRECT3DINDEXBUFFER9 g_pExIB;
 LPDIRECT3DINDEXBUFFER9 g_pGridIB;
 WORD g_anPrimitive[3]={32,8,2};
 WORD g_anPrimitiveA[3]={12,4,1};
@@ -42,7 +42,7 @@ CMover*	   CWorld::m_amvrSelect[ MAX_MOVERSELECT ];
 
 //CWeather   CWorld::m_weather;
 D3DCOLOR   CWorld::m_dwBgColor = D3DCOLOR_XRGB(0xe0,0xe0,0xff);
-D3DXMATRIX CWorld::m_matProj;   
+D3DXMATRIX CWorld::m_matProj;
 D3DLIGHT9  CWorld::m_light;
 D3DLIGHT9  CWorld::m_lightFogSky;
 FLOAT CWorld::m_fFarPlane  = 512.0f;//768.0f; 512 is the minimum
@@ -56,7 +56,7 @@ BOOL EdgeIntersectsFace( D3DXVECTOR3* pEdges, D3DXVECTOR3* pFacePoints, D3DXPLAN
 float fDiv = 4.0f;
 
 void CWorld::Projection( LPDIRECT3DDEVICE9 pd3dDevice, int nWidth, int nHeight )
-{ 
+{
 	// Projection related to Frame Window
 	FLOAT fAspect = (FLOAT)nWidth / (FLOAT)nHeight;
 	float fFov = D3DX_PI / fDiv;
@@ -83,16 +83,16 @@ void CWorld::Projection( LPDIRECT3DDEVICE9 pd3dDevice, int nWidth, int nHeight )
 			{
 				case 0:
 					fDiv = 4.0f;
-					break;					
+					break;
 				case 1:
 					fDiv = 10.0f;
-					break;					
+					break;
 				case 2:
 					fDiv = 25.0f;
-					break;					
+					break;
 				case 3:
 					fDiv = 50.0f;
-					break;					
+					break;
 			}
 		}
 	} else
@@ -111,23 +111,23 @@ void CWorld::RenderBase( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 {
 #ifdef __CLIENT
 	// Default render settings
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSU, 1 );
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSV, 1 );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_FILLMODE, D3DFILL_SOLID );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
-	
+
 	// Default matrix
 	D3DXMATRIX matWorld;
 	D3DXMatrixIdentity( &matWorld );
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
-	
+
 	// Output as wireframe.
 	if( m_bViewWireframe)
 	{
@@ -155,18 +155,18 @@ void CWorld::RenderBase( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 	SetLight( TRUE ); // Terrain must always be lit.
 
 	SetFogEnable( m_pd3dDevice, m_bViewFog );
-	
+
 	// Render terrain
 	if( g_Option.m_nShadow < 2 ) SetStateShadowMap( m_pd3dDevice, 2, m_pCamera->m_matView );
 	RenderTerrain();
 	if( g_Option.m_nShadow < 2 ) ResetStateShadowMap( m_pd3dDevice, 2 );
-	
+
 	if( m_bViewLight != TRUE )
 		SetLight( m_bViewLight );		//Do not do anything that eats CPU
-	
+
 	// Render objects
 	RenderObject( pFont );
-#endif //	
+#endif //
 }
 
 
@@ -177,30 +177,30 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 	if( g_Option.m_nBloom && !pWorldMap->IsRender() )
 	{
 		//	Uses RenderBase to render the texture rendered on another render target onto this.
-		
+
 			g_Glare.m_Src.RenderNormal( pd3dDevice );	// Paste the original game screen onto the screen
 			g_Glare.RenderGlareEffect( pd3dDevice );	// Overlay the blurred screen on top of it.
-	} 
+	}
 	else
 	{
 		// Default render settings
-		pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
-		pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
+		pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+		pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 		pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSU, 1 );
 		pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSV, 1 );
-		
+
 		pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 		pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 		pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
 		pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
 		pd3dDevice->SetRenderState( D3DRS_FILLMODE, D3DFILL_SOLID );
 		pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
-		
+
 		// Default matrix
 		D3DXMATRIX matWorld;
 		D3DXMatrixIdentity( &matWorld );
 		pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
-		
+
 		// Output as wireframe.
 		if( m_bViewWireframe)
 		{
@@ -223,21 +223,21 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 		pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPFILTER, D3DTEXF_POINT );
 		float fBias=-0.0f;
 		m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPMAPLODBIAS , FtoDW(fBias));
-		
+
 		SetLight( TRUE ); // Terrain must always be lit.
 		SetFogEnable( m_pd3dDevice, m_bViewFog );
-		
+
 		// Render terrain
 		if( g_Option.m_nShadow < 2 ) SetStateShadowMap( m_pd3dDevice, 2, m_pCamera->m_matView );
 		RenderTerrain();
 		if( g_Option.m_nShadow < 2 ) ResetStateShadowMap( m_pd3dDevice, 2 );
 
 		if( TRUE != m_bViewLight )
-			SetLight( m_bViewLight );	
-		
+			SetLight( m_bViewLight );
+
 		// Render grid
 		RenderGrid();
-		
+
 		// Render objects
 		RenderObject( pFont );
 
@@ -249,9 +249,9 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 
 #ifdef __CLIENT
 	m_pd3dDevice->SetRenderState( D3DRS_AMBIENT, D3DCOLOR_ARGB( 255,255,255,255) ); //m_dwAmbient );//D3DCOLOR_ARGB( 255,128,128,128) );//D3DCOLOR_ARGB( 255,50,50,70) );
-	
+
 	g_GameTimer.GetMoonPercent();
-	
+
 	// Render sky box
 	int nType = ( IsEventArena( ) ? 1 : 0 );
 	m_skyBox.RenderFall( pd3dDevice, nType );
@@ -259,7 +259,7 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 	{
 		m_skyBox.DrawLensFlare(pd3dDevice);
 	}
-	
+
 #else
 
 	// Render bound box
@@ -268,7 +268,7 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 	// Render gizmo
 	RenderAxis();
 #endif
-	
+
 	// Restore render state
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_MIPFILTER, D3DTEXF_NONE );
@@ -282,27 +282,27 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 // Sort from near to far (reportedly this is faster)
 int ObjSortNearToFar( const VOID* arg1, const VOID* arg2 )
 {
-    D3DXVECTOR3 vPos1 = (*(CObj**)arg1)->GetPos();
-    D3DXVECTOR3 vPos2 = (*(CObj**)arg2)->GetPos();
+	D3DXVECTOR3 vPos1 = (*(CObj**)arg1)->GetPos();
+	D3DXVECTOR3 vPos2 = (*(CObj**)arg2)->GetPos();
 	D3DXVECTOR3 vDir = (*(CObj**)arg1)->GetWorld()->m_pCamera->GetPos();//m_vPos2;
-    
+
 
 	FLOAT d1 =  (vPos1.x - vDir.x ) * ( vPos1.x - vDir.x ) + ( vPos1.z - vDir.z ) * ( vPos1.z - vDir.z );
 	FLOAT d2 =  (vPos2.x - vDir.x ) * ( vPos2.x - vDir.x ) + ( vPos2.z - vDir.z ) * ( vPos2.z - vDir.z );
 
-    if (d1 > d2)
-        return +1;
+	if (d1 > d2)
+		return +1;
 
-    return -1;
+	return -1;
 }
 // Sort from far to near
 int ObjSortFarToNear( const VOID* arg1, const VOID* arg2 )
 {
 #ifndef __CSC_UPDATE_WORLD3D
-    D3DXVECTOR3 vPos1 = (*(CObj**)arg1)->GetPos();
-    D3DXVECTOR3 vPos2 = (*(CObj**)arg2)->GetPos();
+	D3DXVECTOR3 vPos1 = (*(CObj**)arg1)->GetPos();
+	D3DXVECTOR3 vPos2 = (*(CObj**)arg2)->GetPos();
 	D3DXVECTOR3 vDir = (*(CObj**)arg1)->GetWorld()->m_pCamera->GetPos();//m_vPos2;
-    
+
 
 	// The actual distance is not needed, so there seems to be no need to apply sqrt.
 	// sqrt is a very slow function.
@@ -310,20 +310,20 @@ int ObjSortFarToNear( const VOID* arg1, const VOID* arg2 )
 	FLOAT d1 =  (vPos1.x - vDir.x ) * ( vPos1.x - vDir.x ) + ( vPos1.z - vDir.z ) * ( vPos1.z - vDir.z );
 	FLOAT d2 =  (vPos2.x - vDir.x ) * ( vPos2.x - vDir.x ) + ( vPos2.z - vDir.z ) * ( vPos2.z - vDir.z );
 
-    if (d1 < d2)
-        return +1;
+	if (d1 < d2)
+		return +1;
 
-    return -1;
+	return -1;
 #endif //__CSC_UPDATE_WORLD3D
 
 #ifdef __CSC_UPDATE_WORLD3D
 	float	fDist1 = (*(CObj**)arg1)->m_fDistCamera;
 	float	fDist2 = (*(CObj**)arg2)->m_fDistCamera;
-	
-    if (fDist1 < fDist2)
-        return 1; 
+
+	if (fDist1 < fDist2)
+		return 1;
 	else if( fDist1 > fDist2 )
-		return -1; 
+		return -1;
 	else
 		return 0;
 #endif //__CSC_UPDATE_WORLD3D
@@ -337,16 +337,16 @@ int ObjSortFarToNear2( const VOID* arg1, const VOID* arg2 )
 
 #ifdef __CSC_UPDATE_WORLD3D
 	if (fDist1 < fDist2)
-        return -1;
+		return -1;
 	else if(fDist1 > fDist2)
 		return 1;
 	else
 		return 0;
 #else //__CSC_UPDATE_WORLD3D
-    if (fDist1 < fDist2)
+	if (fDist1 < fDist2)
        return 1;
-	
-    return -1;
+
+	return -1;
 #endif //__CSC_UPDATE_WORLD3D
 }
 
@@ -355,7 +355,7 @@ void CWorld::RenderTerrain()
 	int x, z, i, j;
 	int px,pz;
 	WorldPosToLand( m_pCamera->m_vPos, x, z );
-	
+
 	for( i = z - m_nVisibilityLand; i <= z + m_nVisibilityLand; i++)
 	{
 		for( j = x - m_nVisibilityLand; j <= x + m_nVisibilityLand; j++)
@@ -367,10 +367,10 @@ void CWorld::RenderTerrain()
 			}
 		}
 	}
-	
+
 	if( m_bViewTerrain )
 	{
-		if( CWorld::m_bViewLODTerrain ) 
+		if( CWorld::m_bViewLODTerrain )
 		{
 			for( i = z - m_nVisibilityLand; i <= z + m_nVisibilityLand; i++)
 			{
@@ -408,7 +408,7 @@ void CWorld::RenderTerrain()
 		}
 
 		m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE,   TRUE );
-		
+
 		m_pd3dDevice->SetRenderState( D3DRS_CULLMODE,   D3DCULL_CCW );
 
 		m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE);
@@ -434,7 +434,7 @@ void CWorld::RenderTerrain()
 		m_pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE);
 		m_pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 
-		
+
 		float fBias=-.7f;
 
 		for( i = z - m_nVisibilityLand; i <= z + m_nVisibilityLand; i++)
@@ -483,12 +483,12 @@ void CWorld::RenderWater()
 				LPWATERHEIGHT pWH = pLS->GetWaterHeight( x, z );
 				D3DXVECTOR3 kPos = g_pPlayer->GetPos();
 				int nHeightDiff = (int)kPos.y - (int)pWH->byWaterHeight;
-				
+
 				if( (int)LODLEVELRANGE3 > nHeightDiff )
 				{
 					m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, m_bViewLight );
 					m_apLand[ nOffset ]->RenderWater( m_pd3dDevice);
-				}						
+				}
 			}
 		}
 	}
@@ -510,19 +510,19 @@ void CWorld::RenderObj(CObj* pObj)
 #ifdef __YENV
 			g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
 			SetAmbient( m_light.Ambient.r+0.7f, m_light.Ambient.g+0.7f, m_light.Ambient.b+0.7f );
-#else //__YENV						
+#else //__YENV
 			m_pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
 			// Skinned background
 			SetLightVec( m_light.Direction );
 		}
-		else 			
-		{     
+		else
+		{
 			// Non-skinned ones
 			SetAmbient( m_light.Ambient.r+0.3f, m_light.Ambient.g+0.3f, m_light.Ambient.b+0.3f );
-		}		
+		}
 	}
-	
+
 	pObj->Render( m_pd3dDevice );
 	if( m_bViewBoundBox )
 	{
@@ -545,19 +545,19 @@ void CWorld::RenderObject( CD3DFont* pFont )
 {
 	int i = 0, nObjRegion = 0;
 	static D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 100.0f );
-	
+
 	// Delete points used for screen output
 	for( i = 0; i < m_nObjCullSize; i++ )
 		if( m_aobjCull[ i ] )
 			m_aobjCull[ i ]->m_ppViewPtr = NULL;
 	for( i = 0; i < m_nSfxCullSize; i++ )
 		if( m_asfxCull[ i ] )
-			m_asfxCull[ i ]->m_ppViewPtr = NULL;	
+			m_asfxCull[ i ]->m_ppViewPtr = NULL;
 
 	m_nObjCullSize = 0;
 	m_nSfxCullSize = 0;
 
-	
+
 #ifdef __CLIENT
 	// Put characters within the radius into an array.
 	// Auto-targeting, TAB key
@@ -577,9 +577,9 @@ void CWorld::RenderObject( CD3DFont* pFont )
 	if( GuildDeploy()->IsReady( ) )
 		GuildDeploy()->Process( );
 
-#endif //__CLIENT	
-	
-	
+#endif //__CLIENT
+
+
 
 	if( m_bViewAllObjects )
 	{
@@ -616,7 +616,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 							continue;
 					}
 				}
-				
+
 		#if defined(__CLIENT)
 				// Guild combat render options...
 				if( pObj->GetType() == OT_MOVER )
@@ -631,15 +631,15 @@ void CWorld::RenderObject( CD3DFont* pFont )
 						continue;
 				}
 		#endif //defined(__CLIENT)
-				
+
 				pObj->m_fDistCamera = sqrt( xDist * xDist + yDist * yDist + zDist * zDist );
-				static FLOAT fDistant[3][4] = { 
+				static FLOAT fDistant[3][4] = {
 					{ 400, 200, 70, 400 },
 					{ 250, 150, 60, 400 },
 					{ 150, 100, 40, 400 } };
 				if( m_bViewLODObj )
 				{
-					if( m_bMiniMapRender == FALSE && pObj->m_fDistCamera > fDistant[ g_Option.m_nObjectDistant ][ pObj->GetModel()->m_pModelElem->m_dwDistant ] ) 
+					if( m_bMiniMapRender == FALSE && pObj->m_fDistCamera > fDistant[ g_Option.m_nObjectDistant ][ pObj->GetModel()->m_pModelElem->m_dwDistant ] )
 					{
 						continue;
 					}
@@ -647,12 +647,12 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				else
 					pObj->m_fDistCamera = 0;
 
-				
+
 				////gmpbigsun( 20100916 ) : Because this is not a spatial partitioning method, for objects with a large y-axis size
 				//per-landscape culling is somewhat lacking. However, it is quite fast.
 				//Even if the landscape was culled due to camera direction, culling is decided by a size-based criterion.
 				BOOL bInside = FALSE;
-				
+
 #ifdef __CLIENT
 				//gmpbigsun( 20111114 ) : Always show the main character #20426
 				if( pObj == g_pPlayer )
@@ -667,7 +667,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					D3DXVec3Normalize( &vLookDir, &vLookDir );
 
 					float fDot = D3DXVec3Dot( &vDir, &vLookDir );
-				
+
 					if( fDot >= -0.2f )
 						bInside = TRUE;
 				}
@@ -689,7 +689,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 								if( m_bCullObj )
 								{
 									++_nCount;
-									pObj->m_cullstate 
+									pObj->m_cullstate
 										= CullObject( &g_cullinfo, pObj->m_vecBoundsWorld, pObj->m_planeBoundsWorld );
 
 									if( pObj->IsCull() == FALSE )
@@ -703,7 +703,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 								if( m_bCullObj )
 								{
 									++_nCount;
-									pObj->m_cullstate 
+									pObj->m_cullstate
 										= CullObject( &g_cullinfo, pObj->m_vecBoundsWorld, pObj->m_planeBoundsWorld );
 
 									if( pObj->IsCull() == FALSE )
@@ -724,7 +724,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 		//END_LINKMAP
 
 		// Once everything is picked out, sort the picked ones.
-	    qsort( m_aobjCull, m_nObjCullSize, sizeof(CObj*), ObjSortFarToNear2 ); 
+		qsort( m_aobjCull, m_nObjCullSize, sizeof(CObj*), ObjSortFarToNear2 );
 
 		for( i = 0; i < m_nObjCullSize; i++ )
 			m_aobjCull[ i ]->m_ppViewPtr = &m_aobjCull[ i ];			//sun! What irresponsible coding.. This one seems to be the problem when deleting objects.
@@ -749,7 +749,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				m_pd3dDevice->SetRenderState( D3DRS_FOGTABLEMODE,   D3DFOG_NONE );
 				m_pd3dDevice->SetRenderState( D3DRS_FOGVERTEXMODE,  D3DFOG_LINEAR );
 				m_pd3dDevice->SetRenderState( D3DRS_RANGEFOGENABLE, TRUE );
-			}				
+			}
 			g_nMaxTri = 0;
 			// Draw OT_OBJ ones and non-OT_OBJ ones separately.
 			// Those that are not OT_OBJ.
@@ -757,10 +757,10 @@ void CWorld::RenderObject( CD3DFont* pFont )
 			{
 				pObj = m_aobjCull[ i ];
 
-				if( g_Option.m_nShadow < 2 )	
+				if( g_Option.m_nShadow < 2 )
 					if( pObj->GetType() == OT_OBJ )	continue;		// Just skip those that are OT_OBJ. - In Beast, everything is drawn in this loop.
 				// Skip semi-transparent objects (output last)
-				if( pObj->m_wBlendFactor < 255 )	
+				if( pObj->m_wBlendFactor < 255 )
 					continue;
 				if( pObj->IsActiveObj() && m_nZoomLevel != 0 )
 					continue;
@@ -772,11 +772,11 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					if( bScan )
 					{
 						if( nCount < MAX_MOVERSELECT )
-						{	
+						{
 							if( pObj->GetType() == OT_MOVER )
 							{
 								CMover* pMover = (CMover*)pObj;
-								
+
 								if( pMover->IsPlayer() && !pMover->IsDie() && !pMover->IsMode( TRANSPARENT_MODE ) )
 								{
 									CGuild* pGuild1 = g_pPlayer->GetGuild();
@@ -798,12 +798,12 @@ void CWorld::RenderObject( CD3DFont* pFont )
 						}
 					}
 				}
-				
+
 				// Tab Test
 				if( !pObj->IsActiveObj() )
 				{
 					if( nCount < MAX_MOVERSELECT )
-					{	
+					{
 						if( pObj->GetType() == OT_MOVER )
 						{
 							CMover* pMover = (CMover*)pObj;
@@ -829,8 +829,8 @@ void CWorld::RenderObject( CD3DFont* pFont )
 						vConst.w = (m_fFogEndValue - pObj->m_fDistCamera) / (m_fFogEndValue - m_fFogStartValue);
 		#ifdef __YENV
 						g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-						SetAmbient( m_light.Ambient.r+0.7f, m_light.Ambient.g+0.7f, m_light.Ambient.b+0.7f );						
-		#else //__YENV						
+						SetAmbient( m_light.Ambient.r+0.7f, m_light.Ambient.g+0.7f, m_light.Ambient.b+0.7f );
+		#else //__YENV
 						m_pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 		#endif //__YENV
 						if( 0 )//pObj->GetType() == OT_MOVER )	// skinned character
@@ -843,10 +843,10 @@ void CWorld::RenderObject( CD3DFont* pFont )
 						}
 					} else
 					{	// Non-skinned ones
-						SetAmbient( m_light.Ambient.r+0.3f, m_light.Ambient.g+0.3f, m_light.Ambient.b+0.3f );						
+						SetAmbient( m_light.Ambient.r+0.3f, m_light.Ambient.g+0.3f, m_light.Ambient.b+0.3f );
 					}
 				}
-				
+
 				{
 					pObj->Render( m_pd3dDevice );
 				}
@@ -859,7 +859,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				}
 			}
 			// OT_OBJ ones
-			if( g_Option.m_nShadow < 2 )	
+			if( g_Option.m_nShadow < 2 )
 			{
 
 				bool bRenderedShadow = false;
@@ -872,7 +872,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					if( pObj->GetType() != OT_OBJ )	continue;		// Just skip those that are not OT_OBJ.
 						// Skip semi-transparent objects (output last)
 
-					if( pObj->m_wBlendFactor < 255 )	
+					if( pObj->m_wBlendFactor < 255 )
 						continue;
 
 					if( pObj->IsRangeObj( kMyPos, 1.0f ) )
@@ -886,7 +886,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 							}
 						}
 					}
-					
+
 					if( m_bViewFog )
 					{
 						if( pObj->m_pModel->m_bSkin )	// Skinned ones
@@ -895,8 +895,8 @@ void CWorld::RenderObject( CD3DFont* pFont )
 							vConst.w = (m_fFogEndValue - pObj->m_fDistCamera) / (m_fFogEndValue - m_fFogStartValue);
 #ifdef __YENV
 							g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-							SetAmbient( m_light.Ambient.r+0.7f, m_light.Ambient.g+0.7f, m_light.Ambient.b+0.7f );													
-#else //__YENV						
+							SetAmbient( m_light.Ambient.r+0.7f, m_light.Ambient.g+0.7f, m_light.Ambient.b+0.7f );
+#else //__YENV
 							m_pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
 							{	// Skinned background
@@ -905,8 +905,8 @@ void CWorld::RenderObject( CD3DFont* pFont )
 						} else
 						{	// Non-skinned ones
 #ifdef __YENV
-							SetAmbient( m_light.Ambient.r+0.3f, m_light.Ambient.g+0.3f, m_light.Ambient.b+0.3f );						
-#endif //__YENV						
+							SetAmbient( m_light.Ambient.r+0.3f, m_light.Ambient.g+0.3f, m_light.Ambient.b+0.3f );
+#endif //__YENV
 						}
 					}
 					if( pObj->m_pModel->m_bSkin )
@@ -914,7 +914,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					pObj->Render( m_pd3dDevice );
 					if( pObj->m_pModel->m_bSkin )
 						SetStateShadowMap( m_pd3dDevice, 2, m_pCamera->m_matView );
-					
+
 					if( m_bViewBoundBox )
 					{
 						SetBoundBoxVertex( pObj );
@@ -935,20 +935,20 @@ void CWorld::RenderObject( CD3DFont* pFont )
 			for( i = 0; i < m_nObjCullSize; i++)
 			{
 				pObj = m_aobjCull[ i ];
-				if( pObj == NULL )	
+				if( pObj == NULL )
 					continue;
 
-				if( pObj->GetType() != OT_MOVER )	
+				if( pObj->GetType() != OT_MOVER )
 					continue;		// Just skip those that are not OT_MOVER.
 
 				CMover* pMover = (CMover*) pObj;
 				pMover->RenderPartsEffect( m_pd3dDevice );
 			}
 
-#ifdef __CLIENT			
+#ifdef __CLIENT
 			g_ParticleMng.Render( m_pd3dDevice );
 #endif
-			
+
 			// Simple shadow
 			if( g_Option.m_nShadow == 2 )
 			{
@@ -965,16 +965,16 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1 );
 				pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_DISABLE );
 				pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE );
-				pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_ALWAYS );		
+				pd3dDevice->SetRenderState( D3DRS_ALPHAFUNC, D3DCMP_ALWAYS );
 				pd3dDevice->SetRenderState( D3DRS_SRCBLEND, D3DBLEND_SRCALPHA  );
 				pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
 				pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-				
+
 				g_Shadow.m_nNoEffect = 1;
 				CMover *pMoverShadow = NULL;
 
 				pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
-				
+
 				for( i = 0; i < m_nObjCullSize; i++)
 				{
 					pObj = m_aobjCull[ i ];
@@ -984,7 +984,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 						if( !pMoverShadow->IsVisible() )
 							continue;
 						if( pMoverShadow->IsMode( TRANSPARENT_MODE ) )
-							continue;						
+							continue;
 						if( pMoverShadow->m_pActMover->m_fCurrentHeight < GetWaterHeight( pMoverShadow->GetPos() )->byWaterHeight )	// Do not draw if lower than the water surface height.
 							continue;
 						if( pMoverShadow->GetPos().y - pMoverShadow->m_pActMover->m_fCurrentHeight > 10.0f )	// Do not draw if the height difference between the real body and the shadow is above a certain amount
@@ -999,27 +999,27 @@ void CWorld::RenderObject( CD3DFont* pFont )
 						D3DXMATRIX mRot;
 
 						D3DXMatrixIdentity( &mRot );
-						
+
 						D3DXVECTOR3 vPos;
-						
+
 						//Only use GetScrPos for summoned creatures.
 						MoverProp* pMoverProp = pMoverShadow->GetProp();
 						if( pMoverProp && ( pMoverProp->dwAI == AII_PET || pMoverProp->dwAI == AII_EGG ) )
 							vPos = pMoverShadow->GetScrPos();
 						else
 							vPos = pMoverShadow->GetPos();
-						
+
 						if( pMoverShadow->GetWorld() )
 						{
 							pMoverShadow->GetWorld()->GetLandTri( vPos.x, vPos.z, vec3Tri );
 							FLOAT ffHeight = pMoverShadow->GetWorld()->GetLandHeight( vPos.x, vPos.z );
-							
+
 							D3DXVECTOR3 vVector1 = vec3Tri[2] - vec3Tri[0];
 							D3DXVECTOR3 vVector2 = vec3Tri[1] - vec3Tri[0];
 							D3DXVECTOR3 vNormal;
-							D3DXVec3Cross( &vNormal, &vVector1, &vVector2);	
+							D3DXVec3Cross( &vNormal, &vVector1, &vVector2);
 							D3DXVec3Normalize( &vNormal, &vNormal );
-							
+
 							D3DXVECTOR3 v3Up = D3DXVECTOR3( 0.0f, -1.0f, 0.0f );
 							D3DXVECTOR3 v3Cross;
 							FLOAT fDot;
@@ -1027,25 +1027,25 @@ void CWorld::RenderObject( CD3DFont* pFont )
 							D3DXVec3Cross( &v3Cross, &v3Up, &vNormal );
 							fDot = D3DXVec3Dot( &v3Up, &vNormal );
 							fTheta = acos( fDot );
-							
+
 							D3DXQUATERNION qDirMap;
 							D3DXQuaternionRotationAxis( &qDirMap, &v3Cross, fTheta );
-							
+
 							v3Pos = vPos;
 							v3Pos.y = ffHeight+0.1f;
-							
+
 							D3DXMatrixRotationQuaternion( &mRot, &qDirMap);
 						}
 
 						D3DXMatrixTranslation( &mWorldShadow, vPos.x, pMoverShadow->m_pActMover->m_fCurrentHeight, vPos.z );
 						D3DXMatrixMultiply( &mWorldShadow, &mRot, &mWorldShadow );
 						//////////////////////////////////////////
-						
+
 						g_Shadow.Render( pd3dDevice, &mWorldShadow );
 					}
 				}
 
-				
+
 				bias = 0;
 				if( g_ModelGlobal.m_bDepthBias )
 					pd3dDevice->SetRenderState(D3DRS_DEPTHBIAS, *((DWORD*) (&bias)));
@@ -1058,15 +1058,15 @@ void CWorld::RenderObject( CD3DFont* pFont )
 #ifdef __CLIENT
 	g_TailEffectMng.Render( m_pd3dDevice );
 #endif
-	
+
 	// Water surface curtain processing (when the camera goes under water, draw the water texture across the whole screen so it looks like being submerged)
 	D3DXMATRIX matWorld;
 	D3DXMATRIX mat, matView;
 	m_pd3dDevice->GetTransform( D3DTS_VIEW, &matView );
 	D3DXMatrixIdentity( &matWorld );
 	m_pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
-	
-	if( m_pCamera ) 
+
+	if( m_pCamera )
 	{
 		//Underwater effect test
 		static LPDIRECT3DTEXTURE9 pWaterTexture = NULL;
@@ -1077,7 +1077,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 		}
 
 		LPWATERHEIGHT lpWaterHeight = GetWaterHeight( (int)( m_pCamera->m_vPos.x ), (int)( m_pCamera->m_vPos.z ) );
-		if( lpWaterHeight && m_pCamera->m_vPos.y < lpWaterHeight->byWaterHeight && 
+		if( lpWaterHeight && m_pCamera->m_vPos.y < lpWaterHeight->byWaterHeight &&
 			( lpWaterHeight->byWaterTexture & (byte)(~MASK_WATERFRAME)) == WTYPE_WATER )
 		{
 
@@ -1106,13 +1106,13 @@ void CWorld::RenderObject( CD3DFont* pFont )
 			pVertices[ 0 ].tu1 = .0f;
 			pVertices[ 0 ].tv1 = .0f;
 			pVertices[ 1 ].p = D3DXVECTOR3(-2.0f,2.0f,1.0f);
-			pVertices[ 1 ].tu1 = .0f; 
+			pVertices[ 1 ].tu1 = .0f;
 			pVertices[ 1 ].tv1 = .0f;
 			pVertices[ 2 ].p = D3DXVECTOR3(2.0f,2.0f,1.0f);
-			pVertices[ 2 ].tu1 = .0f; 
+			pVertices[ 2 ].tu1 = .0f;
 			pVertices[ 2 ].tv1 = .0f;
 			pVertices[ 3 ].p = D3DXVECTOR3(2.0f,-2.0f,1.0f);
-			pVertices[ 3 ].tu1 = .0f; 
+			pVertices[ 3 ].tu1 = .0f;
 			pVertices[ 3 ].tv1 = .0f;
 			m_pd3dDevice->DrawPrimitiveUP( D3DPT_TRIANGLEFAN, 2, pVertices, sizeof( D3DSFXVERTEX ) );
 			m_pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
@@ -1124,17 +1124,17 @@ void CWorld::RenderObject( CD3DFont* pFont )
 	qsort( m_asfxCull, m_nSfxCullSize, sizeof(CObj*), ObjSortFarToNear );
 
 	for( i = 0; i < m_nSfxCullSize; i++ )
-		m_asfxCull[ i ]->m_ppViewPtr = &m_asfxCull[ i ];	
+		m_asfxCull[ i ]->m_ppViewPtr = &m_asfxCull[ i ];
 
 	m_pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 	m_pd3dDevice->SetRenderState( D3DRS_LIGHTING, TRUE );////_bViewLight );
 	CObj* pObj;
 	//
 	// 3. Output effects
-	// 
+	//
 	for( i = 0; i < m_nSfxCullSize; i++)
 	{
-		pObj = m_asfxCull[ i ]; 
+		pObj = m_asfxCull[ i ];
 
 //sun: 10, Meteonyker AI fix
 	#ifdef __SFX_OPT
@@ -1181,7 +1181,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 					vConst.w = (m_fFogEndValue - pObj->m_fDistCamera) / (m_fFogEndValue - m_fFogStartValue);
 #ifdef __YENV
 					g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-#else //__YENV						
+#else //__YENV
 					m_pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
 					{	// Skinned background
@@ -1197,10 +1197,10 @@ void CWorld::RenderObject( CD3DFont* pFont )
 			}
 		}
 #endif //__CSC_UPDATE_WORLD3D
-	}					
+	}
 	//
 	// 5. Names are drawn last
-	// 
+	//
 	for( i = 0; i < m_nObjCullSize; i++)
 	{
 		pObj = m_aobjCull[ i ];
@@ -1216,7 +1216,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 				float fDistLimit = 40.0f;
 				if( pMover->IsPlayer() || (pMover->IsNPC() && pMover->IsPeaceful()) )		// If it is a peaceful NPC
 					fDistLimit = 100.0f;								// The name becomes visible from farther away.
-				if( pObj->m_fDistCamera < fDistLimit ) 
+				if( pObj->m_fDistCamera < fDistLimit )
 				{
 					CMover* pMover = (CMover*) pObj;
 					if( pMover->IsMode( TRANSPARENT_MODE ) == 0 )		// Render only when not in transparent state.
@@ -1229,7 +1229,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 							{
 								if( pMover->IsAuthorization( AUTH_GAMEMASTER    ) ) dwColor = 0xffffff90; else
 									if( pMover->IsAuthorization( AUTH_OPERATOR      ) ) dwColor = 0xff90ff90; else
-										if( pMover->IsAuthHigher( AUTH_ADMINISTRATOR ) ) dwColor = 0xff9090ff;						
+										if( pMover->IsAuthHigher( AUTH_ADMINISTRATOR ) ) dwColor = 0xff9090ff;
 							}
 						}
 						else
@@ -1237,7 +1237,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 							if( pMover->IsAuthorization( AUTH_GAMEMASTER ) ) //> IsAuthHigher( AUTH_GAMEMASTER ) )
 								dwColor = 0xffffff00; // Yellow
 						pMover->RenderName( m_pd3dDevice, pFont, dwColor );
-							
+
 					}
 				}
 				// Display abnormal-status emoticons such as stun (previously handled in g_DialogMsg, but even if the status wears off midway
@@ -1252,7 +1252,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 	{
 		D3DXMatrixLookAtLH( &mat, &D3DXVECTOR3(0.0f,0.0f,-1.0f), &D3DXVECTOR3(0.0f,0.0f,1.0f), &D3DXVECTOR3(0.0f,1.0f,0.0f) );
 		m_pd3dDevice->SetTransform( D3DTS_VIEW, &mat );
-		
+
 		m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP, D3DTOP_SELECTARG1 );
 		m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_CURRENT );
 		m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
@@ -1260,7 +1260,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 		m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_DIFFUSE );
 		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP, D3DTOP_DISABLE );
 		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
-		
+
 		m_pd3dDevice->SetRenderState( D3DRS_SRCBLEND, D3DBLEND_SRCALPHA );
 		m_pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
 		m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
@@ -1268,7 +1268,7 @@ void CWorld::RenderObject( CD3DFont* pFont )
 		m_pd3dDevice->SetRenderState( D3DRS_ZENABLE, FALSE );
 		m_pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 		m_pd3dDevice->SetFVF ( D3DFVF_3DVERTEX );
-		
+
 		FVF_3DVERTEX* pVertices = new FVF_3DVERTEX[ 4 ];
 		pVertices[ 0 ].vPos = D3DXVECTOR3(-2.0f,-2.0f,1.0f);
 		pVertices[ 0 ].dwColor = D3DCOLOR_ARGB( 255, 255, 0, 0 );
@@ -1284,13 +1284,13 @@ void CWorld::RenderObject( CD3DFont* pFont )
 		m_pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 		delete pVertices;
 	}
-*/	
-	
+*/
+
 }
 void	_DrawRect( LPDIRECT3DDEVICE9 pd3dDevice, int x, int y, int w, int h, DWORD dwColor )
 {
 	#define D3DFVF_2DVERTEX (D3DFVF_XYZRHW | D3DFVF_DIFFUSE)
-	
+
 	struct FVF_2DVERTEX
 	{
 		D3DXVECTOR4 vPos;	// The 3D position for the vertex
@@ -1303,7 +1303,7 @@ void	_DrawRect( LPDIRECT3DDEVICE9 pd3dDevice, int x, int y, int w, int h, DWORD 
 		m_aVertex[i].vPos    = D3DXVECTOR4( 0.0f, 0.0f, 0.0f, 1.0f );
 		m_aVertex[i].dwColor = 0xffffffff;
 	}
-	
+
 
 	FVF_2DVERTEX	*aVertex = m_aVertex;
 	aVertex[0].vPos.x = (float)x;
@@ -1311,37 +1311,37 @@ void	_DrawRect( LPDIRECT3DDEVICE9 pd3dDevice, int x, int y, int w, int h, DWORD 
 	aVertex[0].vPos.z = 0.0f;
 	aVertex[0].vPos.w = 1.0f;
 	aVertex[0].dwColor = dwColor;
-	
+
 	aVertex[1].vPos.x = (float)(x + (w - 1));
 	aVertex[1].vPos.y = (float)y;
 	aVertex[1].vPos.z = 0.0f;
 	aVertex[1].vPos.w = 1.0f;
 	aVertex[1].dwColor = dwColor;
-	
+
 	aVertex[2].vPos.x = (float)(x + (w - 1));
 	aVertex[2].vPos.y = (float)(y + (h - 1));
 	aVertex[2].vPos.z = 0.0f;
 	aVertex[2].vPos.w = 1.0f;
 	aVertex[2].dwColor = dwColor;
-	
+
 	aVertex[3].vPos.x = (float)x;
 	aVertex[3].vPos.y = (float)(y + (h - 1));
 	aVertex[3].vPos.z = 0.0f;
 	aVertex[3].vPos.w = 1.0f;
 	aVertex[3].dwColor = dwColor;
-	
+
 	aVertex[4].vPos.x = (float)x;
 	aVertex[4].vPos.y = (float)y;
 	aVertex[4].vPos.z = 0.0f;
 	aVertex[4].vPos.w = 1.0f;
 	aVertex[4].dwColor = dwColor;
-	
+
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetVertexDeclaration( NULL );
 	pd3dDevice->SetFVF( D3DFVF_2DVERTEX );
 	pd3dDevice->DrawPrimitiveUP( D3DPT_LINESTRIP, 4, aVertex, sizeof(FVF_2DVERTEX) );
-	
-	
+
+
 }
 
 // Render objects to the shadow map.
@@ -1357,10 +1357,10 @@ void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax )
 	static D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 100.0f );
 #ifdef __YENV
 	g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-#else //__YENV						
+#else //__YENV
 	pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
-#endif //__YENV	
-	
+#endif //__YENV
+
 	g_pRenderToSurface->BeginScene( g_pShadowSurface, NULL );
 	pd3dDevice->Clear( 0, NULL, D3DCLEAR_TARGET , D3DCOLOR_ARGB(0,255,255,255), 0, 0 );
 	// Running up to here does not freeze
@@ -1368,7 +1368,7 @@ void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax )
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, D3DZB_FALSE );
-	
+
 	// Does not freeze up to here
 	// Solid color rendering.
 	pd3dDevice->SetTexture( 0, NULL );
@@ -1425,12 +1425,12 @@ void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax )
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, D3DZB_FALSE );
-	
+
 
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_DIFFUSE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP, D3DTOP_SELECTARG1);
-	
+
 	_DrawRect( pd3dDevice, 0, 0, 2048, 2048, D3DCOLOR_ARGB( 255, 255, 255, 255 ) );		// Put a white border around the outline.
 
 	extern BOOL s_bLight;
@@ -1438,7 +1438,7 @@ void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax )
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 	g_pRenderToSurface->EndScene( D3DX_FILTER_POINT );
-	
+
 }
 
 void CWorld::RenderBoundBoxVertex( CObj* pObj )
@@ -1481,11 +1481,11 @@ void CWorld::SetBoundBoxVertex( CObj* pObj )
 	{
 		case MODELTYPE_BILLBOARD:
 			return;
-		case MODELTYPE_STATIC_MESH: 
-			pBB = ((CModelObject*)pModel)->GetBBVector(); 
+		case MODELTYPE_STATIC_MESH:
+			pBB = ((CModelObject*)pModel)->GetBBVector();
 			break;
-		case MODELTYPE_BIPED_MESH: 
-			pBB = ((CModelObject*)pModel)->GetBBVector(); 
+		case MODELTYPE_BIPED_MESH:
+			pBB = ((CModelObject*)pModel)->GetBBVector();
 			break;
 	}
 	*/
@@ -1580,16 +1580,16 @@ BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, 
 	BOOL	b1, b2;
 	b1 = FALSE;	b2 = FALSE;
 	tempVec2 += (tempVec * 10);		// The camera kept getting stuck in the terrain, so I removed some.
-	
+
 	BOOL  bWaterChkDn = FALSE;
 	BOOL  bWaterChkUp = FALSE;
 	FLOAT fWaterHeight = 0.0f;
 	LPWATERHEIGHT pWaterHeight = GetWaterHeight( *vDest );
-	if( pWaterHeight && 
+	if( pWaterHeight &&
 		( pWaterHeight->byWaterTexture & (byte)(~MASK_WATERFRAME)) == WTYPE_WATER )
 	{
 		fWaterHeight = (FLOAT)pWaterHeight->byWaterHeight;
-		
+
 		if( fWaterHeight < vDest->y )
 		{
 			bWaterChkDn = TRUE;
@@ -1598,13 +1598,13 @@ BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, 
 		{
 			bWaterChkUp = TRUE;
 		}
-	}					
+	}
 
-	for( int i = 0; i < int( length * 10 ); i++ ) 
+	for( int i = 0; i < int( length * 10 ); i++ )
 	{
 		tempVec2+=tempVec;
 		tempheight=GetLandHeight( tempVec2.x, tempVec2.z );
-		
+
 		// Modified to raise the camera slightly more - 07.10.24 - micky
 		if(tempVec2.y<tempheight+0.6f)		//sun: 11, Picking issue fix
 		{
@@ -1620,7 +1620,7 @@ BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, 
 			if(vWaterVec.y<fWaterHeight+0.3f)
 			{
 				b1 = TRUE;
-				vDist1 = vWaterVec - *vDest;	
+				vDist1 = vWaterVec - *vDest;
 				break;
 			}
 		}
@@ -1633,8 +1633,8 @@ BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, 
 
 		//gmpbigsun( 20100817 ) : Forcibly raised the collision point with objects, somewhat mitigating the camera clipping through objects; fix properly later.
 		if( vIntersect.y < vPos->y )
-			vIntersect.y -= .6f;			
-		else vIntersect.y += .6f;			
+			vIntersect.y -= .6f;
+		else vIntersect.y += .6f;
 
 		vDist2 = vIntersect - *vDest;		// Direction vector from the person to the intersection point
 	}
@@ -1657,13 +1657,13 @@ BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, 
 	} else
 	if( b1 )	// Hit only terrain.
 	{
-		*fLength = D3DXVec3Length( &vDist1 );		
+		*fLength = D3DXVec3Length( &vDist1 );
 		*vOut = tempVec2;
 		return TRUE;
 	} else
 	if( b2 )	// Hit only objects
 	{
-		*fLength = D3DXVec3Length( &vDist2 );		
+		*fLength = D3DXVec3Length( &vDist2 );
 		*vOut = vIntersect;
 		return TRUE;
 	}
@@ -1674,8 +1674,8 @@ BOOL CWorld::CheckBound(D3DXVECTOR3* vPos,D3DXVECTOR3* vDest,D3DXVECTOR3* vOut, 
 }
 void CWorld::SetLight( BOOL bLight )
 {
-	
-#ifndef  __WORLDSERVER 
+
+#ifndef  __WORLDSERVER
 	DWORD dwAmbient = D3DCOLOR_ARGB( 0,0,0,0);
 	CLight* pLight = NULL;
 
@@ -1700,10 +1700,10 @@ void CWorld::SetLight( BOOL bLight )
 			pLight->Diffuse.g = pInfo->_fDiffuse[ 1 ];
 			pLight->Diffuse.b = pInfo->_fDiffuse[ 2 ];
 
-			HookUpdateLight( pLight ); 
+			HookUpdateLight( pLight );
 
 			memcpy( &m_lightFogSky, pLight, sizeof( m_lightFogSky ) );
-		
+
 			pLight->Diffuse.r *= 1.2f;
 			pLight->Diffuse.g *= 1.2f;
 			pLight->Diffuse.b *= 1.2f;
@@ -1711,14 +1711,14 @@ void CWorld::SetLight( BOOL bLight )
 			pLight->Ambient.r *= 0.8f;
 			pLight->Ambient.g *= 0.8f;
 			pLight->Ambient.b *= 0.8f;
-	
+
 			memcpy( &m_light, pLight, sizeof( m_light ) );
 
  			D3DXVECTOR3 vecSun = D3DXVECTOR3( 0.0f, 0.5f,0.5f);
  			D3DXVec3Normalize(&(vecSun),&(vecSun));
- 			pLight->SetDir( -vecSun.x, -vecSun.y, -vecSun.z ); 
+ 			pLight->SetDir( -vecSun.x, -vecSun.y, -vecSun.z );
  			pLight->Appear( m_pd3dDevice, TRUE );
-	
+
 			DWORD dwR, dwG, dwB;
 			dwR = (DWORD)( pLight->Ambient.r * 255 );
 			dwG = (DWORD)( pLight->Ambient.g * 255 );
@@ -1730,7 +1730,7 @@ void CWorld::SetLight( BOOL bLight )
 	if( m_bIsIndoor )
 	{
 		if( pLight )
-		{		
+		{
 			// Shade change
 			pLight->Diffuse.r = ((m_dwDiffuse>>16) & 0xff) / 255.f;
 			pLight->Diffuse.g = ((m_dwDiffuse>>8) & 0xff)  / 255.f;
@@ -1771,10 +1771,10 @@ void CWorld::SetLight( BOOL bLight )
 			pLight->Ambient.b  *= 0.6f;
 
 			memcpy( &m_light, pLight, sizeof( m_light ) );
-			
+
 			pLight->SetDir( m_v3LightDir.x, m_v3LightDir.y, m_v3LightDir.z );
 			pLight->Appear( m_pd3dDevice, TRUE );
-	
+
 			DWORD dwR, dwG, dwB;
 			dwR = (DWORD)( pLight->Ambient.r * 255 );
 			dwG = (DWORD)( pLight->Ambient.g * 255 );
@@ -1786,7 +1786,7 @@ void CWorld::SetLight( BOOL bLight )
 	{
 		if( pLight )
 		{
-		
+
 			int nHour = 8, nMin = 0;
 	#ifdef __CLIENT
 			// The client gets the time from g_GameTimer.
@@ -1834,8 +1834,8 @@ void CWorld::SetLight( BOOL bLight )
 				pLight->Ambient.g *= 0.7f;
 				pLight->Ambient.b *= 0.7f;
 			}
-			
-			HookUpdateLight( pLight ); 
+
+			HookUpdateLight( pLight );
 			memcpy( &m_lightFogSky, pLight, sizeof( m_lightFogSky ) );
 
 #ifdef __YENV
@@ -1862,17 +1862,17 @@ void CWorld::SetLight( BOOL bLight )
 			pLight->Ambient.r  *= 0.7f;
 			pLight->Ambient.g  *= 0.7f;
 			pLight->Ambient.b  *= 0.7f;
-#endif //__YENV 
-			
+#endif //__YENV
+
 			memcpy( &m_light, pLight, sizeof( m_light ) );
-			
+
 			D3DXVECTOR3 vecSun=D3DXVECTOR3( 0.0f, 0.0f,1.0f);
 			D3DXMATRIX  matTemp;
 			static const float CONS_VAL = 3.1415926f / 180.f;
 
 			D3DXMatrixRotationX( &matTemp,(m_skyBox.m_fSunAngle +180)*CONS_VAL);
 			D3DXVec3TransformCoord(&vecSun,&vecSun,&matTemp);
-			pLight->SetDir( vecSun.x, vecSun.y, vecSun.z ); 
+			pLight->SetDir( vecSun.x, vecSun.y, vecSun.z );
 			pLight->Appear( m_pd3dDevice, TRUE );
 
 
@@ -1880,7 +1880,7 @@ void CWorld::SetLight( BOOL bLight )
 			dwR = (DWORD)( pLight->Ambient.r * 255 );
 			dwG = (DWORD)( pLight->Ambient.g * 255 );
 			dwB = (DWORD)( pLight->Ambient.b * 255 );
-			dwAmbient = D3DCOLOR_ARGB( 255, dwR, dwG, dwB );			
+			dwAmbient = D3DCOLOR_ARGB( 255, dwR, dwG, dwB );
 		}
 	}
 
@@ -1890,7 +1890,7 @@ void CWorld::SetLight( BOOL bLight )
 
 	// Define default material
 	m_pd3dDevice->SetMaterial( &m_baseMaterial );
-	
+
 #endif // not WORLDSERVER
 }
 #ifdef __CLIENT
@@ -1901,13 +1901,13 @@ HRESULT CWorld::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	if( prj.m_terrainMng.GetTerrain( 10 )->m_pTexture == NULL )
 		prj.m_terrainMng.LoadTexture( 10 );
- 
+
 	for( int i = 0; i < prj.m_terrainMng.m_nWaterFrame ; i++ )
 	{
 		for ( int j = 0 ; j < prj.m_terrainMng.m_pWaterIndexList[ i ].ListCnt ; j++ )
 			prj.m_terrainMng.LoadTexture( prj.m_terrainMng.m_pWaterIndexList[ i ].pList[ j ] );
 	}
-		
+
 
 	CLight* pLight;
 	pLight = new CLight;
@@ -1930,7 +1930,7 @@ HRESULT CWorld::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 	pLight->Direction    = D3DXVECTOR3( 0.0f, 0.5f, 0.5f);
 
 	AddLight( pLight );
-	
+
 
 	ZeroMemory( &m_baseMaterial, sizeof(m_baseMaterial) );
 	m_baseMaterial.Diffuse.r = 1.0f;
@@ -1945,7 +1945,7 @@ HRESULT CWorld::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_baseMaterial.Specular.g  = 1.0f;
 	m_baseMaterial.Specular.b  = 1.0f;
 	m_baseMaterial.Specular.a  = 1.0f;
-	m_baseMaterial.Power = 50.0f;   
+	m_baseMaterial.Power = 50.0f;
 
 	return hr;
 }
@@ -1953,18 +1953,18 @@ HRESULT CWorld::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 
 HRESULT CWorld::RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 {
-	if( m_pBoundBoxVertexBuffer ) 
+	if( m_pBoundBoxVertexBuffer )
 		return S_OK;
 	HRESULT hr;
 	SetFogEnable( pd3dDevice, m_bViewFog );
-	for( int i = 0; i < m_nLandWidth * m_nLandHeight; i++ ) 
+	for( int i = 0; i < m_nLandWidth * m_nLandHeight; i++ )
 	{
 		if( m_apLand[ i ] )
 			m_apLand[ i ]->RestoreDeviceObjects( pd3dDevice );
 	}
 	// Create bound box vertex buffer
 	m_nBoundBoxVertexNum = 12 * 2; // number of lines * points ( one line is a pair of points )
-	hr = m_pd3dDevice->CreateVertexBuffer( 
+	hr = m_pd3dDevice->CreateVertexBuffer(
 		m_nBoundBoxVertexNum * sizeof( BOUNDBOXVERTEX ),
 		D3DUSAGE_WRITEONLY, D3DFVF_BOUNDBOXVERTEX,
 		D3DPOOL_MANAGED, &m_pBoundBoxVertexBuffer, NULL );
@@ -1975,7 +1975,7 @@ HRESULT CWorld::RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 HRESULT CWorld::InvalidateDeviceObjects()
 {
 	HRESULT hr = S_OK;
-	for(int i = 0; i < m_nLandWidth * m_nLandHeight; i++) 
+	for(int i = 0; i < m_nLandWidth * m_nLandHeight; i++)
 	{
 		if( m_apLand[ i ] )
 			m_apLand[ i ]->InvalidateDeviceObjects();
@@ -1987,7 +1987,7 @@ HRESULT CWorld::InvalidateDeviceObjects()
 HRESULT CWorld::DeleteDeviceObjects()
 {
 	HRESULT hr = S_OK;
-	for(int i = 0; i < m_nLandWidth * m_nLandHeight; i++) 
+	for(int i = 0; i < m_nLandWidth * m_nLandHeight; i++)
 	{
 		if( m_apLand[ i ] )
 		{
@@ -2016,7 +2016,7 @@ HRESULT CWorld::StaticRestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 #ifdef __CLIENT
 	m_skyBox.RestoreDeviceObjects( pd3dDevice );
 #endif
-	if( g_pExIB == NULL ) 
+	if( g_pExIB == NULL )
 	{
 		pd3dDevice->CreateIndexBuffer( (PATCH_SIZE*PATCH_SIZE)* 6 * sizeof( WORD ),
 										  D3DUSAGE_WRITEONLY, D3DFMT_INDEX16, D3DPOOL_MANAGED , &g_pExIB, NULL);
@@ -2046,12 +2046,12 @@ HRESULT CWorld::StaticRestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 			}
 		}
 	}
-	if( g_pGridIB == NULL ) 
+	if( g_pGridIB == NULL )
 	{
 		pd3dDevice->CreateIndexBuffer( NUM_PATCHES_PER_SIDE*NUM_PATCHES_PER_SIDE*(PATCH_SIZE+1)*(PATCH_SIZE+1)*2*2 * sizeof( WORD ),
 										  D3DUSAGE_WRITEONLY, D3DFMT_INDEX16, D3DPOOL_MANAGED , &g_pGridIB, NULL);
 	}
-	if( g_pIB == NULL ) 
+	if( g_pIB == NULL )
 	{
 		pd3dDevice->CreateIndexBuffer( (128+48+32+16+8+4+2)*3 * sizeof( WORD ),
 										  D3DUSAGE_WRITEONLY, D3DFMT_INDEX16, D3DPOOL_MANAGED , &g_pIB, NULL );
@@ -2212,7 +2212,7 @@ BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3D
 	BOOL bTriangle1 = FALSE;
 	D3DXVECTOR3 vecIntersect;
 	FLOAT fDist;               // Ray-Intersection Parameter Distance
-	FLOAT fNearDist = m_fFarPlane;                    
+	FLOAT fNearDist = m_fFarPlane;
 	CObj* pObj = NULL;
 	D3DXVECTOR3 vPickObj = D3DXVECTOR3( 0, 0, 0 );	// Coordinates picked on the object.
 
@@ -2222,12 +2222,12 @@ BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3D
 	if( bObject )
 	{
 		pObj = CWorld::PickObject( rect, point, pmatProj, pmatView, 0xffffffff, CMover::GetActiveObj(), pVector, TRUE );
-		if( pObj ) 
+		if( pObj )
 		{
 			vPickObj = *pVector;		// If picked on an object, save it.
 		}
 	}
-	
+
 
 	vPickRayDir.x *= (FLOAT)m_iMPU * 2;
 	vPickRayDir.z *= (FLOAT)m_iMPU * 2;
@@ -2236,10 +2236,10 @@ BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3D
 	vPickRayAdd = vPickRayDir;// * MPU;
 
 	FLOAT fFarPlane = m_fFarPlane;
-#ifdef __CLIENT	
+#ifdef __CLIENT
 	fFarPlane /= 2;
 #endif
-	do 
+	do
 	{
 		vPickRayCur += vPickRayAdd;
 		if(D3DXVec3Length(&vPickRayAdd) <= 0.000001f) return FALSE;
@@ -2258,10 +2258,10 @@ BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3D
 						v2=D3DXVECTOR3( (FLOAT)( tempx + m_iMPU ), GetLandHeight( ( FLOAT ) tempx + m_iMPU, ( FLOAT ) tempy          ), (FLOAT)( tempy          ) );
 						v3=D3DXVECTOR3( (FLOAT)( tempx		    ), GetLandHeight( ( FLOAT ) tempx         , ( FLOAT ) tempy + m_iMPU ), (FLOAT)( tempy + m_iMPU ) );
 						v4=D3DXVECTOR3( (FLOAT)( tempx + m_iMPU ), GetLandHeight( ( FLOAT ) tempx + m_iMPU, ( FLOAT ) tempy + m_iMPU ), (FLOAT)( tempy + m_iMPU ) );
-						if( IntersectTriangle( v1, v2, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) ) 
+						if( IntersectTriangle( v1, v2, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) )
 						{
-							if( fDist < fNearDist ) 
-							{ 
+							if( fDist < fNearDist )
+							{
 								//sun: 11, Picking issue fix ( 071025 )
 								D3DXVECTOR3 vNormal;
 								D3DXVECTOR3	vRay;
@@ -2271,14 +2271,14 @@ BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3D
 								D3DXVec3Normalize(&vNormal, &vNormal);
 								D3DXVec3Normalize(&vRay, &vPickRayDir);
 								if(D3DXVec3Dot(&vNormal, &vRay) < 0.0f) break;
-						
-								fNearDist = fDist; *pVector = vecIntersect; bTriangle1 = TRUE; 
+
+								fNearDist = fDist; *pVector = vecIntersect; bTriangle1 = TRUE;
 							}
 						}
 						else
-						if( IntersectTriangle( v2, v4, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) ) 
+						if( IntersectTriangle( v2, v4, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) )
 						{
-							if( fDist < fNearDist ) 
+							if( fDist < fNearDist )
 							{
 								//sun: 11, Picking issue fix
 								D3DXVECTOR3 vNormal;
@@ -2289,8 +2289,8 @@ BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3D
 								D3DXVec3Normalize(&vNormal, &vNormal);
 								D3DXVec3Normalize(&vRay, &vPickRayDir);
 								if(D3DXVec3Dot(&vNormal, &vRay) < 0.0f) break;
-							
-								fNearDist = fDist; *pVector = vecIntersect;	bTriangle1 = TRUE; 
+
+								fNearDist = fDist; *pVector = vecIntersect;	bTriangle1 = TRUE;
 							}
 						}
 					}
@@ -2299,7 +2299,7 @@ BOOL CWorld::ClientPointToVector( D3DXVECTOR3 *pOut, RECT rect, POINT point, D3D
 		}
 		vLength = vPickRayOrig - vPickRayCur;
 	} while(/*PickRayCur.y >= 0.0f && vPickRayCur.y < 100.0f &&*/ D3DXVec3Length( &vLength ) < ( fFarPlane ) );
-	
+
 	if( bTriangle1 || pObj )
 	{
 		// It may have been picked on an object or on the ground. Use the closer one.
@@ -2356,7 +2356,7 @@ BOOL CWorld::IsPickTerrain( RECT rect, POINT point, D3DXMATRIX* pmatProj, D3DXMA
 	BOOL bTriangle1 = FALSE;
 	D3DXVECTOR3 vecIntersect;
 	FLOAT fDist;               // Ray-Intersection Parameter Distance
-	FLOAT fNearDist = m_fFarPlane;                    
+	FLOAT fNearDist = m_fFarPlane;
 	FLOAT fFarPlaneSq = m_fFarPlane * m_fFarPlane;
 
 	GetPickRay( rect, point, pmatProj, pmatView, &vPickRayOrig, &vPickRayDir );
@@ -2365,7 +2365,7 @@ BOOL CWorld::IsPickTerrain( RECT rect, POINT point, D3DXMATRIX* pmatProj, D3DXMA
 	vPickRayDir.y *= (FLOAT)MPU * 2;
 	vPickRayCur = vPickRayOrig;
 	vPickRayAdd = vPickRayDir;// * MPU;
-	do 
+	do
 	{
 		vPickRayCur += vPickRayAdd;
 		if( VecInWorld( vPickRayCur ) )
@@ -2381,12 +2381,12 @@ BOOL CWorld::IsPickTerrain( RECT rect, POINT point, D3DXMATRIX* pmatProj, D3DXMA
 				v2=D3DXVECTOR3( (FLOAT)( tempx + m_iMPU ), GetLandHeight( ( FLOAT ) tempx + m_iMPU, ( FLOAT ) tempy )		  , (FLOAT)( tempy ) );
 				v3=D3DXVECTOR3( (FLOAT)( tempx			), GetLandHeight( ( FLOAT ) tempx		  , ( FLOAT ) tempy + m_iMPU ), (FLOAT)( tempy + m_iMPU ) );
 				v4=D3DXVECTOR3( (FLOAT)( tempx + m_iMPU ), GetLandHeight( ( FLOAT ) tempx + m_iMPU, ( FLOAT ) tempy + m_iMPU ), (FLOAT)( tempy + m_iMPU ) );
-				if( IntersectTriangle( v1, v2, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) ) 
+				if( IntersectTriangle( v1, v2, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) )
 				{
 					if( fDist < fNearDist ) { fNearDist = fDist; bTriangle1 = TRUE; }
 				}
 				else
-				if( IntersectTriangle( v2, v4, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) ) 
+				if( IntersectTriangle( v2, v4, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) )
 				{
 					if( fDist < fNearDist ) {	fNearDist = fDist; bTriangle1 = TRUE; }
 				}
@@ -2413,7 +2413,7 @@ FLOAT CWorld::IntersectRayTerrain( const D3DXVECTOR3 &vPickRayOrig, const D3DXVE
 	BOOL bTriangle1 = FALSE;
 	D3DXVECTOR3 vecIntersect;
 	FLOAT fDist;               // Ray-Intersection Parameter Distance
-	FLOAT fNearDist = m_fFarPlane;                    
+	FLOAT fNearDist = m_fFarPlane;
 	FLOAT fFarPlaneSq = m_fFarPlane * m_fFarPlane;
 
 	vPickRayAdd = vPickRayDir;
@@ -2421,7 +2421,7 @@ FLOAT CWorld::IntersectRayTerrain( const D3DXVECTOR3 &vPickRayOrig, const D3DXVE
 	vPickRayAdd.z *= (FLOAT)MPU * 2;
 	vPickRayAdd.y *= (FLOAT)MPU * 2;
 	vPickRayCur = vPickRayOrig;
-	do 
+	do
 	{
 		vPickRayCur += vPickRayAdd;
 		if( VecInWorld( vPickRayCur ) )
@@ -2435,12 +2435,12 @@ FLOAT CWorld::IntersectRayTerrain( const D3DXVECTOR3 &vPickRayOrig, const D3DXVE
 				v2=D3DXVECTOR3( (FLOAT)( tempx + m_iMPU ), GetLandHeight( ( FLOAT ) tempx + m_iMPU, ( FLOAT ) tempy		     ), (FLOAT)( tempy       ) );
 				v3=D3DXVECTOR3( (FLOAT)( tempx			), GetLandHeight( ( FLOAT ) tempx         , ( FLOAT ) tempy + m_iMPU ), (FLOAT)( tempy + m_iMPU ) );
 				v4=D3DXVECTOR3( (FLOAT)( tempx + m_iMPU ), GetLandHeight( ( FLOAT ) tempx + m_iMPU, ( FLOAT ) tempy + m_iMPU ), (FLOAT)( tempy + m_iMPU ) );
-				if( IntersectTriangle( v1, v2, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) ) 
+				if( IntersectTriangle( v1, v2, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) )
 				{
 					if( fDist < fNearDist ) { fNearDist = fDist; bTriangle1 = TRUE; }
 				}
 				else
-					if( IntersectTriangle( v2, v4, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) ) 
+					if( IntersectTriangle( v2, v4, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) )
 					{
 						if( fDist < fNearDist ) {	fNearDist = fDist; bTriangle1 = TRUE; }
 					}
@@ -2476,7 +2476,7 @@ CObj* CWorld::PickObject( RECT rectClient, POINT ptClient, D3DXMATRIX* pmatProj,
 	BOOL bTriangle1 = FALSE;
 	D3DXVECTOR3 vecIntersect;
 	FLOAT fDist;               // Ray-Intersection Parameter Distance
-	FLOAT fNearDist = m_fFarPlane;      
+	FLOAT fNearDist = m_fFarPlane;
 	CObj* pSelectObj = NULL;
 
 	GetPickRay( rectClient, ptClient, pmatProj, pmatView, &vPickRayOrig, &vPickRayDir );
@@ -2484,7 +2484,7 @@ CObj* CWorld::PickObject( RECT rectClient, POINT ptClient, D3DXMATRIX* pmatProj,
 	vPickRayDir2.y = 0.0f;
 	D3DXVec3Normalize( &vPickRayDir2, &vPickRayDir2 );
 	int nCount = 0;
-	
+
 	CObj* pObj;
 	CObj* pNonCullObjs[ 10000 ];
 	int nNonCullNum = 0;
@@ -2495,9 +2495,9 @@ CObj* CWorld::PickObject( RECT rectClient, POINT ptClient, D3DXMATRIX* pmatProj,
 		{
 			if( bOnlyTopPick && pObj->GetModel()->m_pModelElem->m_bPick == FALSE )
 				continue;
-			if( pObj->IsCull() == FALSE ) 
+			if( pObj->IsCull() == FALSE )
 			{
-				if( pObj != pExceptionObj && ( ObjTypeToObjFilter( pObj->GetType() ) & dwObjectFilter ) ) 
+				if( pObj != pExceptionObj && ( ObjTypeToObjFilter( pObj->GetType() ) & dwObjectFilter ) )
 				{
 					if( bOnlyNPC && pObj->GetType() == OT_MOVER )	// When the bOnlyNPC option is on
 						if( ((CMover*)pObj)->IsPlayer() )	continue;	// Skip players.
@@ -2522,7 +2522,7 @@ CObj* CWorld::PickObject( RECT rectClient, POINT ptClient, D3DXMATRIX* pmatProj,
 			if( fDist < fNearDist )
 			{
 				fNearDist = fDist;
-				if( pVector ) 
+				if( pVector )
 					*pVector = vIntersect;
 				return pObj;
 			}
@@ -2534,7 +2534,7 @@ CObj* CWorld::PickObject_Fast( RECT rectClient, POINT ptClient, D3DXMATRIX* pmat
 {
 	if( m_pCamera == NULL )
 		return NULL;
-	
+
 	D3DXVECTOR3 vPickRayOrig;
 	D3DXVECTOR3 vPickRayDir ;
 	D3DXVECTOR3 vPickRayDir2;
@@ -2546,15 +2546,15 @@ CObj* CWorld::PickObject_Fast( RECT rectClient, POINT ptClient, D3DXMATRIX* pmat
 	BOOL bTriangle1 = FALSE;
 	D3DXVECTOR3 vecIntersect;
 	FLOAT fDist;               // Ray-Intersection Parameter Distance
-	FLOAT fNearDist = m_fFarPlane;      
+	FLOAT fNearDist = m_fFarPlane;
 	CObj* pSelectObj = NULL;
-	
+
 	GetPickRay( rectClient, ptClient, pmatProj, pmatView, &vPickRayOrig, &vPickRayDir );
 	vPickRayDir2 = vPickRayDir;
 	vPickRayDir2.y = 0.0f;
 	D3DXVec3Normalize( &vPickRayDir2, &vPickRayDir2 );
 	int nCount = 0;
-	
+
 	CObj* pObj;
 	CObj* pNonCullObjs[ 10000 ];
 	int nNonCullNum = 0;
@@ -2563,7 +2563,7 @@ CObj* CWorld::PickObject_Fast( RECT rectClient, POINT ptClient, D3DXMATRIX* pmat
 		pObj = m_aobjCull[ i ];
 		if( pObj )
 		{
-			if( pObj->IsCull() == FALSE ) 
+			if( pObj->IsCull() == FALSE )
 			{
 				if( pObj != pExceptionObj && ( ObjTypeToObjFilter( pObj->GetType() ) & dwObjectFilter ) )
 				{
@@ -2614,7 +2614,7 @@ CObj* CWorld::FindObject( DWORD dwObjectFilter, CObj* pExceptionObj,  BOOL bOnly
 {
 	if( m_pCamera == NULL )
 		return NULL;
-	
+
 	//D3DXVECTOR3 vPickRayOrig;
 	//D3DXVECTOR3 vPickRayDir ;
 	//D3DXVECTOR3 vPickRayDir2;
@@ -2627,7 +2627,7 @@ CObj* CWorld::FindObject( DWORD dwObjectFilter, CObj* pExceptionObj,  BOOL bOnly
 	//FLOAT fDist;               // Ray-Intersection Parameter Distance
 	//
 	int nCount = 0;
-	
+
 	CObj* pObj;
 	CObj* pNonCullObjs[ 10000 ];
 	int nNonCullNum = 0;
@@ -2638,7 +2638,7 @@ CObj* CWorld::FindObject( DWORD dwObjectFilter, CObj* pExceptionObj,  BOOL bOnly
 		{
 			if( pObj->GetModel()->m_pModelElem->m_bPick == FALSE )
 				continue;
-			if( pObj->IsCull() == FALSE ) 
+			if( pObj->IsCull() == FALSE )
 			{
 				if( pObj != pExceptionObj && ( ObjTypeToObjFilter( pObj->GetType() ) & dwObjectFilter ) )
 				{
@@ -2666,319 +2666,319 @@ CObj* CWorld::FindObject( DWORD dwObjectFilter, CObj* pExceptionObj,  BOOL bOnly
 		}
 	}
 
-	
+
 	return NULL;
 }
 
 
 void CWorld::UpdateCullInfo(D3DXMATRIX* pMatView, D3DXMATRIX* pMatProj )
 {
-    D3DXMATRIX mat; 
+	D3DXMATRIX mat;
 
-    D3DXMatrixMultiply( &mat, pMatView, pMatProj );
-    D3DXMatrixInverse( &mat, NULL, &mat );
+	D3DXMatrixMultiply( &mat, pMatView, pMatProj );
+	D3DXMatrixInverse( &mat, NULL, &mat );
 
-    g_cullinfo.vecFrustum[0] = D3DXVECTOR3(-1.0f, -1.0f,  0.0f); // xyz
-    g_cullinfo.vecFrustum[1] = D3DXVECTOR3( 1.0f, -1.0f,  0.0f); // Xyz
-    g_cullinfo.vecFrustum[2] = D3DXVECTOR3(-1.0f,  1.0f,  0.0f); // xYz
-    g_cullinfo.vecFrustum[3] = D3DXVECTOR3( 1.0f,  1.0f,  0.0f); // XYz
-    g_cullinfo.vecFrustum[4] = D3DXVECTOR3(-1.0f, -1.0f,  1.0f); // xyZ
-    g_cullinfo.vecFrustum[5] = D3DXVECTOR3( 1.0f, -1.0f,  1.0f); // XyZ
-    g_cullinfo.vecFrustum[6] = D3DXVECTOR3(-1.0f,  1.0f,  1.0f); // xYZ
-    g_cullinfo.vecFrustum[7] = D3DXVECTOR3( 1.0f,  1.0f,  1.0f); // XYZ
+	g_cullinfo.vecFrustum[0] = D3DXVECTOR3(-1.0f, -1.0f,  0.0f); // xyz
+	g_cullinfo.vecFrustum[1] = D3DXVECTOR3( 1.0f, -1.0f,  0.0f); // Xyz
+	g_cullinfo.vecFrustum[2] = D3DXVECTOR3(-1.0f,  1.0f,  0.0f); // xYz
+	g_cullinfo.vecFrustum[3] = D3DXVECTOR3( 1.0f,  1.0f,  0.0f); // XYz
+	g_cullinfo.vecFrustum[4] = D3DXVECTOR3(-1.0f, -1.0f,  1.0f); // xyZ
+	g_cullinfo.vecFrustum[5] = D3DXVECTOR3( 1.0f, -1.0f,  1.0f); // XyZ
+	g_cullinfo.vecFrustum[6] = D3DXVECTOR3(-1.0f,  1.0f,  1.0f); // xYZ
+	g_cullinfo.vecFrustum[7] = D3DXVECTOR3( 1.0f,  1.0f,  1.0f); // XYZ
 
-    for( INT i = 0; i < 8; i++ )
-        D3DXVec3TransformCoord( &g_cullinfo.vecFrustum[i], &g_cullinfo.vecFrustum[i], &mat );
+	for( INT i = 0; i < 8; i++ )
+		D3DXVec3TransformCoord( &g_cullinfo.vecFrustum[i], &g_cullinfo.vecFrustum[i], &mat );
 
-    D3DXPlaneFromPoints( &g_cullinfo.planeFrustum[0], &g_cullinfo.vecFrustum[0], 
-        &g_cullinfo.vecFrustum[1], &g_cullinfo.vecFrustum[2] ); // Near
-    D3DXPlaneFromPoints( &g_cullinfo.planeFrustum[1], &g_cullinfo.vecFrustum[6], 
-        &g_cullinfo.vecFrustum[7], &g_cullinfo.vecFrustum[5] ); // Far
-    D3DXPlaneFromPoints( &g_cullinfo.planeFrustum[2], &g_cullinfo.vecFrustum[2], 
-        &g_cullinfo.vecFrustum[6], &g_cullinfo.vecFrustum[4] ); // Left
-    D3DXPlaneFromPoints( &g_cullinfo.planeFrustum[3], &g_cullinfo.vecFrustum[7], 
-        &g_cullinfo.vecFrustum[3], &g_cullinfo.vecFrustum[5] ); // Right
-    D3DXPlaneFromPoints( &g_cullinfo.planeFrustum[4], &g_cullinfo.vecFrustum[2], 
-        &g_cullinfo.vecFrustum[3], &g_cullinfo.vecFrustum[6] ); // Top
-    D3DXPlaneFromPoints( &g_cullinfo.planeFrustum[5], &g_cullinfo.vecFrustum[1], 
-        &g_cullinfo.vecFrustum[0], &g_cullinfo.vecFrustum[4] ); // Bottom
+	D3DXPlaneFromPoints( &g_cullinfo.planeFrustum[0], &g_cullinfo.vecFrustum[0],
+		&g_cullinfo.vecFrustum[1], &g_cullinfo.vecFrustum[2] ); // Near
+	D3DXPlaneFromPoints( &g_cullinfo.planeFrustum[1], &g_cullinfo.vecFrustum[6],
+		&g_cullinfo.vecFrustum[7], &g_cullinfo.vecFrustum[5] ); // Far
+	D3DXPlaneFromPoints( &g_cullinfo.planeFrustum[2], &g_cullinfo.vecFrustum[2],
+		&g_cullinfo.vecFrustum[6], &g_cullinfo.vecFrustum[4] ); // Left
+	D3DXPlaneFromPoints( &g_cullinfo.planeFrustum[3], &g_cullinfo.vecFrustum[7],
+		&g_cullinfo.vecFrustum[3], &g_cullinfo.vecFrustum[5] ); // Right
+	D3DXPlaneFromPoints( &g_cullinfo.planeFrustum[4], &g_cullinfo.vecFrustum[2],
+		&g_cullinfo.vecFrustum[3], &g_cullinfo.vecFrustum[6] ); // Top
+	D3DXPlaneFromPoints( &g_cullinfo.planeFrustum[5], &g_cullinfo.vecFrustum[1],
+		&g_cullinfo.vecFrustum[0], &g_cullinfo.vecFrustum[4] ); // Bottom
 }
 
 
 //-----------------------------------------------------------------------------
 // Name: CullObject()
-// Desc: Determine the cullstate for an object bounding box (OBB).  
+// Desc: Determine the cullstate for an object bounding box (OBB).
 //       The algorithm is:
 //       1) If any OBB corner pt is inside the frustum, return CS_INSIDE
-//       2) Else if all OBB corner pts are outside a single frustum plane, 
+//       2) Else if all OBB corner pts are outside a single frustum plane,
 //          return CS_OUTSIDE
-//       3) Else if any frustum edge penetrates a face of the OBB, return 
+//       3) Else if any frustum edge penetrates a face of the OBB, return
 //          CS_INSIDE_SLOW
 //       4) Else if any OBB edge penetrates a face of the frustum, return
 //          CS_INSIDE_SLOW
-//       5) Else if any point in the frustum is outside any plane of the 
+//       5) Else if any point in the frustum is outside any plane of the
 //          OBB, return CS_OUTSIDE_SLOW
 //       6) Else return CS_INSIDE_SLOW
 //-----------------------------------------------------------------------------
 CULLSTATE CullObject( CULLINFO* pCullInfo, D3DXVECTOR3* pVecBounds, D3DXPLANE* pPlaneBounds )
 {
-    BYTE bOutside[8];
-    ZeroMemory( &bOutside, sizeof(bOutside) );
-    // Check boundary vertices against all 6 frustum planes, 
-    // and store result (1 if outside) in a bitfield
-    for( int iPoint = 0; iPoint < 8; iPoint++ )
-    {
-        for( int iPlane = 0; iPlane < 6; iPlane++ )
-        {
-            if( pCullInfo->planeFrustum[iPlane].a * pVecBounds[iPoint].x +
-                pCullInfo->planeFrustum[iPlane].b * pVecBounds[iPoint].y +
-                pCullInfo->planeFrustum[iPlane].c * pVecBounds[iPoint].z +
-                pCullInfo->planeFrustum[iPlane].d < 0)
-            {
-                bOutside[iPoint] |= (1 << iPlane);
-            }
-        }
-        // If any point is inside all 6 frustum planes, it is inside
-        // the frustum, so the object must be rendered.
-        if( bOutside[iPoint] == 0 )
-            return CS_INSIDE;
-    }
+	BYTE bOutside[8];
+	ZeroMemory( &bOutside, sizeof(bOutside) );
+	// Check boundary vertices against all 6 frustum planes,
+	// and store result (1 if outside) in a bitfield
+	for( int iPoint = 0; iPoint < 8; iPoint++ )
+	{
+		for( int iPlane = 0; iPlane < 6; iPlane++ )
+		{
+			if( pCullInfo->planeFrustum[iPlane].a * pVecBounds[iPoint].x +
+				pCullInfo->planeFrustum[iPlane].b * pVecBounds[iPoint].y +
+				pCullInfo->planeFrustum[iPlane].c * pVecBounds[iPoint].z +
+				pCullInfo->planeFrustum[iPlane].d < 0)
+			{
+				bOutside[iPoint] |= (1 << iPlane);
+			}
+		}
+		// If any point is inside all 6 frustum planes, it is inside
+		// the frustum, so the object must be rendered.
+		if( bOutside[iPoint] == 0 )
+			return CS_INSIDE;
+	}
 
-    // If all points are outside any single frustum plane, the object is
-    // outside the frustum
-    if( (bOutside[0] & bOutside[1] & bOutside[2] & bOutside[3] & 
-        bOutside[4] & bOutside[5] & bOutside[6] & bOutside[7]) != 0 )
-    {
-        return CS_OUTSIDE;
-    }
+	// If all points are outside any single frustum plane, the object is
+	// outside the frustum
+	if( (bOutside[0] & bOutside[1] & bOutside[2] & bOutside[3] &
+		bOutside[4] & bOutside[5] & bOutside[6] & bOutside[7]) != 0 )
+	{
+		return CS_OUTSIDE;
+	}
 #ifdef __CSC_UPDATE_WORLD3D
 	return CS_INSIDE;
 #else
 
-    // Now see if any of the frustum edges penetrate any of the faces of
-    // the bounding box
-    D3DXVECTOR3 edge[12][2] = 
-    {
-        pCullInfo->vecFrustum[0], pCullInfo->vecFrustum[1], // front bottom
-        pCullInfo->vecFrustum[2], pCullInfo->vecFrustum[3], // front top
-        pCullInfo->vecFrustum[0], pCullInfo->vecFrustum[2], // front left
-        pCullInfo->vecFrustum[1], pCullInfo->vecFrustum[3], // front right
-        pCullInfo->vecFrustum[4], pCullInfo->vecFrustum[5], // back bottom
-        pCullInfo->vecFrustum[6], pCullInfo->vecFrustum[7], // back top
-        pCullInfo->vecFrustum[4], pCullInfo->vecFrustum[6], // back left
-        pCullInfo->vecFrustum[5], pCullInfo->vecFrustum[7], // back right
-        pCullInfo->vecFrustum[0], pCullInfo->vecFrustum[4], // left bottom
-        pCullInfo->vecFrustum[2], pCullInfo->vecFrustum[6], // left top
-        pCullInfo->vecFrustum[1], pCullInfo->vecFrustum[5], // right bottom
-        pCullInfo->vecFrustum[3], pCullInfo->vecFrustum[7], // right top
-    };
-    D3DXVECTOR3 face[6][4] =
-    {
-        pVecBounds[0], pVecBounds[2], pVecBounds[3], pVecBounds[1], // front
-        pVecBounds[4], pVecBounds[5], pVecBounds[7], pVecBounds[6], // back
-        pVecBounds[0], pVecBounds[4], pVecBounds[6], pVecBounds[2], // left
-        pVecBounds[1], pVecBounds[3], pVecBounds[7], pVecBounds[5], // right
-        pVecBounds[2], pVecBounds[6], pVecBounds[7], pVecBounds[3], // top
-        pVecBounds[0], pVecBounds[4], pVecBounds[5], pVecBounds[1], // bottom
-    };
-    D3DXVECTOR3* pEdge;
-    D3DXVECTOR3* pFace;
-    pEdge = &edge[0][0];
-    for( INT iEdge = 0; iEdge < 12; iEdge++ )
-    {
-        pFace = &face[0][0];
-        for( INT iFace = 0; iFace < 6; iFace++ )
-        {
-            if( EdgeIntersectsFace( pEdge, pFace, &pPlaneBounds[iFace] ) )
-            {
-                return CS_INSIDE_SLOW;
-            }
-            pFace += 4;
-        }
-        pEdge += 2;
-    }
+	// Now see if any of the frustum edges penetrate any of the faces of
+	// the bounding box
+	D3DXVECTOR3 edge[12][2] =
+	{
+		pCullInfo->vecFrustum[0], pCullInfo->vecFrustum[1], // front bottom
+		pCullInfo->vecFrustum[2], pCullInfo->vecFrustum[3], // front top
+		pCullInfo->vecFrustum[0], pCullInfo->vecFrustum[2], // front left
+		pCullInfo->vecFrustum[1], pCullInfo->vecFrustum[3], // front right
+		pCullInfo->vecFrustum[4], pCullInfo->vecFrustum[5], // back bottom
+		pCullInfo->vecFrustum[6], pCullInfo->vecFrustum[7], // back top
+		pCullInfo->vecFrustum[4], pCullInfo->vecFrustum[6], // back left
+		pCullInfo->vecFrustum[5], pCullInfo->vecFrustum[7], // back right
+		pCullInfo->vecFrustum[0], pCullInfo->vecFrustum[4], // left bottom
+		pCullInfo->vecFrustum[2], pCullInfo->vecFrustum[6], // left top
+		pCullInfo->vecFrustum[1], pCullInfo->vecFrustum[5], // right bottom
+		pCullInfo->vecFrustum[3], pCullInfo->vecFrustum[7], // right top
+	};
+	D3DXVECTOR3 face[6][4] =
+	{
+		pVecBounds[0], pVecBounds[2], pVecBounds[3], pVecBounds[1], // front
+		pVecBounds[4], pVecBounds[5], pVecBounds[7], pVecBounds[6], // back
+		pVecBounds[0], pVecBounds[4], pVecBounds[6], pVecBounds[2], // left
+		pVecBounds[1], pVecBounds[3], pVecBounds[7], pVecBounds[5], // right
+		pVecBounds[2], pVecBounds[6], pVecBounds[7], pVecBounds[3], // top
+		pVecBounds[0], pVecBounds[4], pVecBounds[5], pVecBounds[1], // bottom
+	};
+	D3DXVECTOR3* pEdge;
+	D3DXVECTOR3* pFace;
+	pEdge = &edge[0][0];
+	for( INT iEdge = 0; iEdge < 12; iEdge++ )
+	{
+		pFace = &face[0][0];
+		for( INT iFace = 0; iFace < 6; iFace++ )
+		{
+			if( EdgeIntersectsFace( pEdge, pFace, &pPlaneBounds[iFace] ) )
+			{
+				return CS_INSIDE_SLOW;
+			}
+			pFace += 4;
+		}
+		pEdge += 2;
+	}
 
-    // Now see if any of the bounding box edges penetrate any of the faces of
-    // the frustum
-    D3DXVECTOR3 edge2[12][2] = 
-    {
-        pVecBounds[0], pVecBounds[1], // front bottom
-        pVecBounds[2], pVecBounds[3], // front top
-        pVecBounds[0], pVecBounds[2], // front left
-        pVecBounds[1], pVecBounds[3], // front right
-        pVecBounds[4], pVecBounds[5], // back bottom
-        pVecBounds[6], pVecBounds[7], // back top
-        pVecBounds[4], pVecBounds[6], // back left
-        pVecBounds[5], pVecBounds[7], // back right
-        pVecBounds[0], pVecBounds[4], // left bottom
-        pVecBounds[2], pVecBounds[6], // left top
-        pVecBounds[1], pVecBounds[5], // right bottom
-        pVecBounds[3], pVecBounds[7], // right top
-    };
-    D3DXVECTOR3 face2[6][4] =
-    {
-        pCullInfo->vecFrustum[0], pCullInfo->vecFrustum[2], pCullInfo->vecFrustum[3], pCullInfo->vecFrustum[1], // front
-        pCullInfo->vecFrustum[4], pCullInfo->vecFrustum[5], pCullInfo->vecFrustum[7], pCullInfo->vecFrustum[6], // back
-        pCullInfo->vecFrustum[0], pCullInfo->vecFrustum[4], pCullInfo->vecFrustum[6], pCullInfo->vecFrustum[2], // left
-        pCullInfo->vecFrustum[1], pCullInfo->vecFrustum[3], pCullInfo->vecFrustum[7], pCullInfo->vecFrustum[5], // right
-        pCullInfo->vecFrustum[2], pCullInfo->vecFrustum[6], pCullInfo->vecFrustum[7], pCullInfo->vecFrustum[3], // top
-        pCullInfo->vecFrustum[0], pCullInfo->vecFrustum[4], pCullInfo->vecFrustum[5], pCullInfo->vecFrustum[1], // bottom
-    };
-    pEdge = &edge2[0][0];
-    for( INT iEdge = 0; iEdge < 12; iEdge++ )
-    {
-        pFace = &face2[0][0];
-        for( INT iFace = 0; iFace < 6; iFace++ )
-        {
-            if( EdgeIntersectsFace( pEdge, pFace, &pCullInfo->planeFrustum[iFace] ) )
-            {
-                return CS_INSIDE_SLOW;
-            }
-            pFace += 4;
-        }
-        pEdge += 2;
-    }
+	// Now see if any of the bounding box edges penetrate any of the faces of
+	// the frustum
+	D3DXVECTOR3 edge2[12][2] =
+	{
+		pVecBounds[0], pVecBounds[1], // front bottom
+		pVecBounds[2], pVecBounds[3], // front top
+		pVecBounds[0], pVecBounds[2], // front left
+		pVecBounds[1], pVecBounds[3], // front right
+		pVecBounds[4], pVecBounds[5], // back bottom
+		pVecBounds[6], pVecBounds[7], // back top
+		pVecBounds[4], pVecBounds[6], // back left
+		pVecBounds[5], pVecBounds[7], // back right
+		pVecBounds[0], pVecBounds[4], // left bottom
+		pVecBounds[2], pVecBounds[6], // left top
+		pVecBounds[1], pVecBounds[5], // right bottom
+		pVecBounds[3], pVecBounds[7], // right top
+	};
+	D3DXVECTOR3 face2[6][4] =
+	{
+		pCullInfo->vecFrustum[0], pCullInfo->vecFrustum[2], pCullInfo->vecFrustum[3], pCullInfo->vecFrustum[1], // front
+		pCullInfo->vecFrustum[4], pCullInfo->vecFrustum[5], pCullInfo->vecFrustum[7], pCullInfo->vecFrustum[6], // back
+		pCullInfo->vecFrustum[0], pCullInfo->vecFrustum[4], pCullInfo->vecFrustum[6], pCullInfo->vecFrustum[2], // left
+		pCullInfo->vecFrustum[1], pCullInfo->vecFrustum[3], pCullInfo->vecFrustum[7], pCullInfo->vecFrustum[5], // right
+		pCullInfo->vecFrustum[2], pCullInfo->vecFrustum[6], pCullInfo->vecFrustum[7], pCullInfo->vecFrustum[3], // top
+		pCullInfo->vecFrustum[0], pCullInfo->vecFrustum[4], pCullInfo->vecFrustum[5], pCullInfo->vecFrustum[1], // bottom
+	};
+	pEdge = &edge2[0][0];
+	for( INT iEdge = 0; iEdge < 12; iEdge++ )
+	{
+		pFace = &face2[0][0];
+		for( INT iFace = 0; iFace < 6; iFace++ )
+		{
+			if( EdgeIntersectsFace( pEdge, pFace, &pCullInfo->planeFrustum[iFace] ) )
+			{
+				return CS_INSIDE_SLOW;
+			}
+			pFace += 4;
+		}
+		pEdge += 2;
+	}
 
-    // Now see if frustum is contained in bounding box
-    // If any frustum corner point is outside any plane of the bounding box,
-    // the frustum is not contained in the bounding box, so the object
-    // is outside the frustum
-    for( INT iPlane = 0; iPlane < 6; iPlane++ )
-    {
-        if( pPlaneBounds[iPlane].a * pCullInfo->vecFrustum[0].x +
-            pPlaneBounds[iPlane].b * pCullInfo->vecFrustum[0].y +
-            pPlaneBounds[iPlane].c * pCullInfo->vecFrustum[0].z +
-            pPlaneBounds[iPlane].d  < 0 )
-        {
-            return CS_OUTSIDE_SLOW;
-        }
-    }
+	// Now see if frustum is contained in bounding box
+	// If any frustum corner point is outside any plane of the bounding box,
+	// the frustum is not contained in the bounding box, so the object
+	// is outside the frustum
+	for( INT iPlane = 0; iPlane < 6; iPlane++ )
+	{
+		if( pPlaneBounds[iPlane].a * pCullInfo->vecFrustum[0].x +
+			pPlaneBounds[iPlane].b * pCullInfo->vecFrustum[0].y +
+			pPlaneBounds[iPlane].c * pCullInfo->vecFrustum[0].z +
+			pPlaneBounds[iPlane].d  < 0 )
+		{
+			return CS_OUTSIDE_SLOW;
+		}
+	}
 
-    // Bounding box must contain the frustum, so render the object
-    return CS_INSIDE_SLOW;
+	// Bounding box must contain the frustum, so render the object
+	return CS_INSIDE_SLOW;
 #endif //__CSC_UPDATE_WORLD3D
 }
 //-----------------------------------------------------------------------------
 // Name: EdgeIntersectsFace()
 // Desc: Determine if the edge bounded by the two vectors in pEdges intersects
-//       the quadrilateral described by the four vectors in pFacePoints.  
-//       Note: pPlane could be derived from pFacePoints using 
+//       the quadrilateral described by the four vectors in pFacePoints.
+//       Note: pPlane could be derived from pFacePoints using
 //       D3DXPlaneFromPoints, but it is precomputed in advance for greater
 //       speed.
 //-----------------------------------------------------------------------------
 #ifndef __CSC_UPDATE_WORLD3D
 BOOL EdgeIntersectsFace( D3DXVECTOR3* pEdges, D3DXVECTOR3* pFacePoints, D3DXPLANE* pPlane )
 {
-    // If both edge points are on the same side of the plane, the edge does
-    // not intersect the face
-    FLOAT fDist1;
-    FLOAT fDist2;
-    fDist1 = pPlane->a * pEdges[0].x + pPlane->b * pEdges[0].y +
+	// If both edge points are on the same side of the plane, the edge does
+	// not intersect the face
+	FLOAT fDist1;
+	FLOAT fDist2;
+	fDist1 = pPlane->a * pEdges[0].x + pPlane->b * pEdges[0].y +
              pPlane->c * pEdges[0].z + pPlane->d;
-    fDist2 = pPlane->a * pEdges[1].x + pPlane->b * pEdges[1].y +
+	fDist2 = pPlane->a * pEdges[1].x + pPlane->b * pEdges[1].y +
              pPlane->c * pEdges[1].z + pPlane->d;
-    if( fDist1 > 0 && fDist2 > 0 ||
-        fDist1 < 0 && fDist2 < 0 )
-    {
-        return FALSE;
-    }
+	if( fDist1 > 0 && fDist2 > 0 ||
+		fDist1 < 0 && fDist2 < 0 )
+	{
+		return FALSE;
+	}
 
-    // Find point of intersection between edge and face plane (if they're
-    // parallel, edge does not intersect face and D3DXPlaneIntersectLine 
-    // returns NULL)
-    D3DXVECTOR3 ptIntersection;
-    if( NULL == D3DXPlaneIntersectLine( &ptIntersection, pPlane, &pEdges[0], &pEdges[1] ) )
-        return FALSE;
+	// Find point of intersection between edge and face plane (if they're
+	// parallel, edge does not intersect face and D3DXPlaneIntersectLine
+	// returns NULL)
+	D3DXVECTOR3 ptIntersection;
+	if( NULL == D3DXPlaneIntersectLine( &ptIntersection, pPlane, &pEdges[0], &pEdges[1] ) )
+		return FALSE;
 
-    // Project onto a 2D plane to make the pt-in-poly test easier
-    FLOAT fAbsA = (pPlane->a > 0 ? pPlane->a : -pPlane->a);
-    FLOAT fAbsB = (pPlane->b > 0 ? pPlane->b : -pPlane->b);
-    FLOAT fAbsC = (pPlane->c > 0 ? pPlane->c : -pPlane->c);
-    D3DXVECTOR2 facePoints[4];
-    D3DXVECTOR2 point;
-    if( fAbsA > fAbsB && fAbsA > fAbsC )
-    {
-        // Plane is mainly pointing along X axis, so use Y and Z
-        for( INT i = 0; i < 4; i++)
-        {
-            facePoints[i].x = pFacePoints[i].y;
-            facePoints[i].y = pFacePoints[i].z;
-        }
-        point.x = ptIntersection.y;
-        point.y = ptIntersection.z;
-    }
-    else if( fAbsB > fAbsA && fAbsB > fAbsC )
-    {
-        // Plane is mainly pointing along Y axis, so use X and Z
-        for( INT i = 0; i < 4; i++)
-        {
-            facePoints[i].x = pFacePoints[i].x;
-            facePoints[i].y = pFacePoints[i].z;
-        }
-        point.x = ptIntersection.x;
-        point.y = ptIntersection.z;
-    }
-    else
-    {
-        // Plane is mainly pointing along Z axis, so use X and Y
-        for( INT i = 0; i < 4; i++)
-        {
-            facePoints[i].x = pFacePoints[i].x;
-            facePoints[i].y = pFacePoints[i].y;
-        }
-        point.x = ptIntersection.x;
-        point.y = ptIntersection.y;
-    }
+	// Project onto a 2D plane to make the pt-in-poly test easier
+	FLOAT fAbsA = (pPlane->a > 0 ? pPlane->a : -pPlane->a);
+	FLOAT fAbsB = (pPlane->b > 0 ? pPlane->b : -pPlane->b);
+	FLOAT fAbsC = (pPlane->c > 0 ? pPlane->c : -pPlane->c);
+	D3DXVECTOR2 facePoints[4];
+	D3DXVECTOR2 point;
+	if( fAbsA > fAbsB && fAbsA > fAbsC )
+	{
+		// Plane is mainly pointing along X axis, so use Y and Z
+		for( INT i = 0; i < 4; i++)
+		{
+			facePoints[i].x = pFacePoints[i].y;
+			facePoints[i].y = pFacePoints[i].z;
+		}
+		point.x = ptIntersection.y;
+		point.y = ptIntersection.z;
+	}
+	else if( fAbsB > fAbsA && fAbsB > fAbsC )
+	{
+		// Plane is mainly pointing along Y axis, so use X and Z
+		for( INT i = 0; i < 4; i++)
+		{
+			facePoints[i].x = pFacePoints[i].x;
+			facePoints[i].y = pFacePoints[i].z;
+		}
+		point.x = ptIntersection.x;
+		point.y = ptIntersection.z;
+	}
+	else
+	{
+		// Plane is mainly pointing along Z axis, so use X and Y
+		for( INT i = 0; i < 4; i++)
+		{
+			facePoints[i].x = pFacePoints[i].x;
+			facePoints[i].y = pFacePoints[i].y;
+		}
+		point.x = ptIntersection.x;
+		point.y = ptIntersection.y;
+	}
 
-    // If point is on the outside of any of the face edges, it is
-    // outside the face.  
-    // We can do this by taking the determinant of the following matrix:
-    // | x0 y0 1 |
-    // | x1 y1 1 |
-    // | x2 y2 1 |
-    // where (x0,y0) and (x1,y1) are points on the face edge and (x2,y2) 
-    // is our test point.  If this value is positive, the test point is
-    // "to the left" of the line.  To determine whether a point needs to
-    // be "to the right" or "to the left" of the four lines to qualify as
-    // inside the face, we need to see if the faces are specified in 
-    // clockwise or counter-clockwise order (it could be either, since the
-    // edge could be penetrating from either side).  To determine this, we
-    // do the same test to see if the third point is "to the right" or 
-    // "to the left" of the line formed by the first two points.
-    // See http://forum.swarthmore.edu/dr.math/problems/scott5.31.96.html
-    FLOAT x0, x1, x2, y0, y1, y2;
-    x0 = facePoints[0].x;
-    y0 = facePoints[0].y;
-    x1 = facePoints[1].x;
-    y1 = facePoints[1].y;
-    x2 = facePoints[2].x;
-    y2 = facePoints[2].y;
-    BOOL bClockwise = FALSE;
-    if( x1*y2 - y1*x2 - x0*y2 + y0*x2 + x0*y1 - y0*x1 < 0 )
-        bClockwise = TRUE;
-    x2 = point.x;
-    y2 = point.y;
-    for( INT i = 0; i < 4; i++ )
-    {
-        x0 = facePoints[i].x;
-        y0 = facePoints[i].y;
-        if( i < 3 )
-        {
-            x1 = facePoints[i+1].x;
-            y1 = facePoints[i+1].y;
-        }
-        else
-        {
-            x1 = facePoints[0].x;
-            y1 = facePoints[0].y;
-        }
-        if( ( x1*y2 - y1*x2 - x0*y2 + y0*x2 + x0*y1 - y0*x1 > 0 ) == bClockwise )
-            return FALSE;
-    }
+	// If point is on the outside of any of the face edges, it is
+	// outside the face.
+	// We can do this by taking the determinant of the following matrix:
+	// | x0 y0 1 |
+	// | x1 y1 1 |
+	// | x2 y2 1 |
+	// where (x0,y0) and (x1,y1) are points on the face edge and (x2,y2)
+	// is our test point.  If this value is positive, the test point is
+	// "to the left" of the line.  To determine whether a point needs to
+	// be "to the right" or "to the left" of the four lines to qualify as
+	// inside the face, we need to see if the faces are specified in
+	// clockwise or counter-clockwise order (it could be either, since the
+	// edge could be penetrating from either side).  To determine this, we
+	// do the same test to see if the third point is "to the right" or
+	// "to the left" of the line formed by the first two points.
+	// See http://forum.swarthmore.edu/dr.math/problems/scott5.31.96.html
+	FLOAT x0, x1, x2, y0, y1, y2;
+	x0 = facePoints[0].x;
+	y0 = facePoints[0].y;
+	x1 = facePoints[1].x;
+	y1 = facePoints[1].y;
+	x2 = facePoints[2].x;
+	y2 = facePoints[2].y;
+	BOOL bClockwise = FALSE;
+	if( x1*y2 - y1*x2 - x0*y2 + y0*x2 + x0*y1 - y0*x1 < 0 )
+		bClockwise = TRUE;
+	x2 = point.x;
+	y2 = point.y;
+	for( INT i = 0; i < 4; i++ )
+	{
+		x0 = facePoints[i].x;
+		y0 = facePoints[i].y;
+		if( i < 3 )
+		{
+			x1 = facePoints[i+1].x;
+			y1 = facePoints[i+1].y;
+		}
+		else
+		{
+			x1 = facePoints[0].x;
+			y1 = facePoints[0].y;
+		}
+		if( ( x1*y2 - y1*x2 - x0*y2 + y0*x2 + x0*y1 - y0*x1 > 0 ) == bClockwise )
+			return FALSE;
+	}
 
-    // If we get here, the point is inside all four face edges, 
-    // so it's inside the face.
-    return TRUE;
+	// If we get here, the point is inside all four face edges,
+	// so it's inside the face.
+	return TRUE;
 }
 #endif //__CSC_UPDATE_WORLD3D
 
@@ -2997,7 +2997,7 @@ void CWorld::CalculateBound()
 
 void CWorld::RenderGrid()
 {
-	{ 
+	{
 		if( m_bViewGrid )
 	 		RenderGrids( CRect( 0, 0, WORLD_WIDTH * MPU, WORLD_HEIGHT * MPU) , 1, 0xff808080 );
 		if( m_bViewGridPatch )
@@ -3056,9 +3056,9 @@ void CWorld::RenderGrids( CRect rect,WORD dx,DWORD color)
 	m_pd3dDevice->SetVertexShader( NULL );
 	m_pd3dDevice->SetFVF( D3DFVF_D3DLANDSCAPEVERTEX );
 
-	for(int wy=startworldy;wy<endworldy+1;wy++) 
+	for(int wy=startworldy;wy<endworldy+1;wy++)
 	{
-		for(int wx=startworldx;wx<endworldx+1;wx++) 
+		for(int wx=startworldx;wx<endworldx+1;wx++)
 		{
 			RenderWorldGrids(wx,wy,CPoint(startx,starty),CPoint(endx,endy),dx,color);
 		}
@@ -3158,4 +3158,3 @@ void CWorld::RenderWorldGrids(int wx,int wy,CPoint ptLT,CPoint ptRB,WORD dx,DWOR
 	if(nCount>0)
 		m_pd3dDevice->DrawIndexedPrimitive( D3DPT_LINELIST, 0, 0, (PATCH_SIZE+1)*(PATCH_SIZE+1) * ( NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE ), 0, nCount / 2 );
 }
-

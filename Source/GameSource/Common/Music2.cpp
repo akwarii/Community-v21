@@ -9,9 +9,9 @@
 #define _MUSiC_LIB_FMOD		1		//use FMod Lib
 
 #ifdef  __USE_SOUND_LIB_FMOD
-#define __MUSIC_LIB  ( _MUSiC_LIB_FMOD ) 
+#define __MUSIC_LIB  ( _MUSiC_LIB_FMOD )
 #else
-#define __MUSIC_LIB  ( _MUSIC_LIB_MILES ) 
+#define __MUSIC_LIB  ( _MUSIC_LIB_MILES )
 #endif
 
 //-------------------------------------------------------------------------------------------
@@ -38,14 +38,14 @@ static float g_fCurrVolume = 1.0f;
 
 //BEGIN=================================================================================================
 //The 4 CALLBACK functions below are for reading packed audio sources.
-#if 0 
-CResFile g_kResfile_music; 
+#if 0
+CResFile g_kResfile_music;
 
 U32 AILCALLBACK Miles_File_Open( const char* pFileName, U32* pFileHandle )
 {
 	g_kResfile_music.Close( );
 
-	if( TRUE == g_kResfile_music.Open(pFileName, "rb" ) ) 
+	if( TRUE == g_kResfile_music.Open(pFileName, "rb" ) )
 	{
 		if( g_kResfile_music.fp )
 			pFileHandle = (U32*)&g_kResfile_music;
@@ -138,14 +138,14 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 		return FALSE;
 
 	// if music is still playing, set it up to fade the volume down gradually.
-// 
+//
 
 	// remove!
 	if( g_Stream )
 		AIL_close_stream( g_Stream );
 
 	FLStrcpy( g_filename, _countof( g_filename ), lpszFileName );
-	
+
 	// switch to the new stream!
 	g_Stream = AIL_open_stream( g_Dig, g_filename, 0 );
 
@@ -158,21 +158,21 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 
 		g_Stream = AIL_open_stream( g_Dig, g_filename, 0 );
 	}
-#endif 
-		
+#endif
+
 	if( !g_Stream )
 	{
 		sFORCELOCK = TRUE;
 		return FALSE;
 	}
-	
+
 	if( nLoopCount < 0 )
 		nLoopCount = 0;
 
 	AIL_set_stream_loop_count( g_Stream, nLoopCount );
 	AIL_start_stream( g_Stream );
 	AIL_service_stream( g_Stream, 0 );
-	
+
 	// volume back to original
 	SetVolume( g_fMusicVolume );
 
@@ -210,7 +210,7 @@ BOOL PlayMusic( DWORD dwIdMusic, int nLoopCount )
 		return FALSE;
 	LPTSTR lpFileName = g_MusicMng.GetFileName( dwIdMusic );
 	if( lpFileName[ 0 ] )
-	{	
+	{
 		if( PlayMusic( lpFileName, nLoopCount ) )
 			return TRUE;
 	}
@@ -224,7 +224,7 @@ BOOL PlayBGM( DWORD dwIdMusic )
 	LPTSTR lpFileName = g_MusicMng.GetFileName( dwIdMusic );
 	if( lpFileName[ 0 ] )
 		return PlayMusic( lpFileName, 1 );
-	
+
 	return FALSE;
 }
 
@@ -242,7 +242,7 @@ void StopMusic()
 
 void SetVolume( FLOAT fVolume )
 {
-	g_fMusicVolume = fVolume;	
+	g_fMusicVolume = fVolume;
 
 	AIL_set_digital_master_volume_level( g_Dig, g_fMusicVolume );
 }
@@ -283,8 +283,8 @@ void InitCustomSound( BOOL bEnable )
 	{
 #ifdef __BUILD_FOR_MSGBOX
 #else
-		MessageBox(0,AIL_last_error(),"Music initialize error",MB_OK);		
-#endif 
+		MessageBox(0,AIL_last_error(),"Music initialize error",MB_OK);
+#endif
 		FLERROR_LOG( PROGRAM_NAME, _T( "AIL_open_digital_driver error, Music init error" ) );
 	}
 
@@ -300,8 +300,8 @@ void UnInitCustomSound()
 #elif ( __MUSIC_LIB == _MUSiC_LIB_FMOD )
 
 //------------------------------------------------------------------------------------------------------------------------------
-// FMOD here 
-// gmpbigsun : FMOD , keep the existing Sound Interface as is 
+// FMOD here
+// gmpbigsun : FMOD , keep the existing Sound Interface as is
 //------------------------------------------------------------------------------------------------------------------------------
 
 #include <fmod/fmod.h>
@@ -390,7 +390,7 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 
 	// volume back to original
 	SetVolume( g_fMusicVolume );
-	
+
 	return FALSE;
 }
 
@@ -407,7 +407,7 @@ BOOL PlayMusic( DWORD dwIdMusic, int nLoopCount )
 		return FALSE;
 	LPTSTR lpFileName = g_MusicMng.GetFileName( dwIdMusic );
 	if( lpFileName[ 0 ] )
-	{	
+	{
 		g_bLockMusic = FALSE;
 		if( PlayMusic( lpFileName, nLoopCount ) )
 		{
@@ -425,7 +425,7 @@ BOOL PlayBGM( DWORD dwIdMusic )
 	LPTSTR lpFileName = g_MusicMng.GetFileName( dwIdMusic );
 	if( lpFileName[ 0 ] )
 		return PlayMusic( lpFileName, 1 );
-	
+
 	return FALSE;
 }
 
@@ -467,7 +467,7 @@ BOOL IsStopMusic()
 void InitCustomSound( BOOL bEnable )
 {
 	g_bEnableMusic = bEnable;
-	
+
 	if (FSOUND_GetVersion() < FMOD_VERSION)
 	{
 		FLASSERT( 0 );
@@ -476,11 +476,11 @@ void InitCustomSound( BOOL bEnable )
 	}
 
 	if (!FSOUND_Init(44100, 32, FSOUND_NONBLOCKING ))
-    {
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "FSOUND_Init failed" ) );
 		UnInitCustomSound( );
 		return;
-    }
+	}
 
 	FSOUND_Stream_SetBufferSize(1000);
 }
@@ -492,7 +492,7 @@ void UnInitCustomSound()
 	FSOUND_Close();
 }
 
-#endif 
+#endif
 
 BOOL CMusicMng::LoadScript( LPCTSTR lpszFileName )
 {

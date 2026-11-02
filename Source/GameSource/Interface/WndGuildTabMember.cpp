@@ -13,7 +13,7 @@ extern CGuildCombat g_GuildCombatMng;
 
 
 /****************************************************
-  WndId : APP_GUILD_TABMEMBER 
+  WndId : APP_GUILD_TABMEMBER
 ****************************************************/
 #define		MAX_MEMBER_LIST_DRAW	14		// Number of list rows visible on one screen.
 #define		MEMBER_LIST_HEIGHT		18		// Width of one list line; use as y += MEMBER_LIST_HEIGHT.
@@ -33,7 +33,7 @@ bool prMemberLevelAsce(MEMBERLIST player1, MEMBERLIST player2)
 		if(player1.nClass < player2.nClass)
 			rtn_val = true;
 	}
-	
+
 	return rtn_val;
 }
 
@@ -48,7 +48,7 @@ bool prMemberLevelDesc(MEMBERLIST player1, MEMBERLIST player2)
 		if(player1.nClass > player2.nClass)
 			rtn_val = true;
 	}
-	
+
 	return rtn_val;
 }
 
@@ -68,7 +68,7 @@ bool prJobAsce(MEMBERLIST player1, MEMBERLIST player2)
 		if(player1.nJob > player2.nJob)
 			rtn_val = true;
 	}
-	
+
 	return rtn_val;
 }
 
@@ -87,7 +87,7 @@ bool prJobDesc(MEMBERLIST player1, MEMBERLIST player2)
 		if(player1.nJob < player2.nJob)
 			rtn_val = true;
 	}
-	
+
 	return rtn_val;
 }
 
@@ -106,7 +106,7 @@ bool prLevelAsce(MEMBERLIST player1, MEMBERLIST player2)
 		if(player1.nLevel > player2.nLevel)
 			rtn_val = true;
 	}
-	
+
 	return rtn_val;
 }
 
@@ -125,7 +125,7 @@ bool prLevelDesc(MEMBERLIST player1, MEMBERLIST player2)
 		if(player1.nLevel < player2.nLevel)
 			rtn_val = true;
 	}
-	
+
 	return rtn_val;
 }
 
@@ -139,7 +139,7 @@ bool prNameAsce(MEMBERLIST player1, MEMBERLIST player2)
 
 	if(strplayer1Name > strplayer2Name)
 		rtn_val = true;
-	
+
 	return rtn_val;
 }
 
@@ -153,7 +153,7 @@ bool prNameDesc(MEMBERLIST player1, MEMBERLIST player2)
 
 	if(strplayer1Name < strplayer2Name)
 		rtn_val = true;
-	
+
 	return rtn_val;
 }
 
@@ -167,7 +167,7 @@ bool prAliasAsce(MEMBERLIST player1, MEMBERLIST player2)
 
 	if(strplayer1Name > strplayer2Name)
 		rtn_val = true;
-	
+
 	return rtn_val;
 }
 
@@ -181,12 +181,12 @@ bool prAliasDesc(MEMBERLIST player1, MEMBERLIST player2)
 
 	if(strplayer1Name < strplayer2Name)
 		rtn_val = true;
-	
+
 	return rtn_val;
 }
 
-CWndGuildTabMember::CWndGuildTabMember() 
-{ 
+CWndGuildTabMember::CWndGuildTabMember()
+{
 	m_nMax = 0;
 	m_nCurrentList = 0;
 	m_nSelect = 0;
@@ -200,31 +200,31 @@ CWndGuildTabMember::CWndGuildTabMember()
 	m_bSortbyName = TRUE;
 	m_bSortbyAlias = TRUE;
 
-} 
+}
 
-CWndGuildTabMember::~CWndGuildTabMember() 
-{ 
-} 
+CWndGuildTabMember::~CWndGuildTabMember()
+{
+}
 
-void CWndGuildTabMember::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
+{
 	int nPage, nRange;
 	nPage = MAX_MEMBER_LIST_DRAW;
 	nRange = m_nMax;
 	m_wndScrollBar.SetScrollRange( 0, nRange );
 	m_wndScrollBar.SetScrollPage( nPage );
 	if( m_nMax - m_wndScrollBar.GetScrollPos() + 1 > m_wndScrollBar.GetScrollPage() )
-		m_nCurrentList = m_wndScrollBar.GetScrollPos(); 
+		m_nCurrentList = m_wndScrollBar.GetScrollPos();
 	if( m_nMax < m_wndScrollBar.GetScrollPos() )
 		m_nCurrentList = 0;
 	int		i, sx, sy;
 	int		nData;
 	MEMBERLIST *pMember;
 	DWORD	dwColor( m_dwColor );
-	
+
 	sx = 8;
-	sy = 32;	
-	
+	sy = 32;
+
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 
 //sun: 11, messenger window improvements
@@ -238,10 +238,10 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 	for( i = m_nCurrentList; i < m_nCurrentList + MAX_MEMBER_LIST_DRAW; i ++ )
 	{
 		dwColor = m_dwColor;
-		
+
 		if( i >= m_nMax )	break;
 		pMember = &(m_aList[i]);
-		nData = pMember->nMemberLv;			
+		nData = pMember->nMemberLv;
 		if( i == m_nSelect )
 		{
 			dwColor = pFontColorWndGuildTabMember->m_stSelect.GetFontColor();
@@ -335,7 +335,7 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 				nMasterIndex = 31;
 			else if(pMember->nLevel>= 110 && pMember->nLevel <= 120)
 				nMasterIndex = 32;
-		
+
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( sx + 64, sy-3 ),  nMasterIndex, &pVertices, Color );
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( sx + 84, sy-3 ),  ( 19 + pMember->nJob- 16 ), &pVertices, Color );
 		}
@@ -380,11 +380,11 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 		{
 			p2DRender->TextOut( sx + 126, sy, pMember->nLevel, dwColor );
 		}
-		
+
 		CString strFormat;
 		strFormat.Format("%s", pMember->szName);
 
-		if( strFormat.GetLength() > 10 ) 
+		if( strFormat.GetLength() > 10 )
 		{
 			int	nReduceCount = 0;
 
@@ -409,15 +409,15 @@ void CWndGuildTabMember::OnDraw( C2DRender* p2DRender )
 
 //sun: 11, messenger window improvements
 	pWndWorld->m_texPlayerDataIcon.Render( m_pApp->m_pd3dDevice, pVertex, ( (int) pVertices - (int) pVertex ) / sizeof( TEXTUREVERTEX2 ) );
-	
-	SAFE_DELETE_ARRAY( pVertex );
-} 
-void CWndGuildTabMember::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
 
-	m_wndMenu.CreateMenu( this );	
-	
+	SAFE_DELETE_ARRAY( pVertex );
+}
+void CWndGuildTabMember::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
+	m_wndMenu.CreateMenu( this );
+
 	CRect rect = GetWindowRect();
 	rect.top += 40;
 	rect.bottom	-= 10 ;
@@ -464,21 +464,21 @@ void CWndGuildTabMember::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndGuildTabMember::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGuildTabMember::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 //sun: 12, sort by column in the member tab of the guild window
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_TABMEMBER_EX, 0, CPoint( 0, 0 ), pWndParent );
-} 
-BOOL CWndGuildTabMember::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
+}
+BOOL CWndGuildTabMember::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
 	if( nID == 1000 && dwMessage == 514 )	// Scroll Bar
 	{
 		int adf = m_wndScrollBar.GetScrollPos();
 		int bbf = m_wndScrollBar.GetScrollRange();
-		return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
+		return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 	}
 	int a = 0;
 
@@ -514,7 +514,7 @@ BOOL CWndGuildTabMember::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBas
 			g_DPlay.SendGuildClass( pMover->m_idPlayer,
 				m_aList[m_nSelect].idPlayer, 1 );
 			break;
-		case MGI_CLASS_DOWN:	
+		case MGI_CLASS_DOWN:
 			g_DPlay.SendGuildClass( pMover->m_idPlayer,
 				m_aList[m_nSelect].idPlayer, 0 );
 			break;
@@ -536,7 +536,7 @@ BOOL CWndGuildTabMember::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBas
 				{
 					if( 10 > pGuild->m_nLevel )
 					{
-						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_GAME_GUILDNOTLEVEL) ) );	
+						g_WndMng.OpenMessageBox( _T( prj.GetText(TID_GAME_GUILDNOTLEVEL) ) );
 					}
 					else
 					{
@@ -550,7 +550,7 @@ BOOL CWndGuildTabMember::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBas
 				{
 					g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_GUILDONLYMASTER ), MB_OK, this );
 				}
-				
+
 			}
 			break;
 
@@ -581,30 +581,30 @@ BOOL CWndGuildTabMember::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBas
 			break;
 		} // switch nID
 	}
-		
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndGuildTabMember::OnSize( UINT nType, int cx, int cy ) \
-{ 
+{
 	CRect rect = GetWindowRect();
 	rect.top = rect.top + 40;
 	rect.bottom	= rect.bottom - 10 ;
 	rect.left = rect.right - 40;
 	rect.right = rect.right - 25;
 	m_wndScrollBar.SetWndRect( rect );
-	
+
 	int nPage, nRange;
 	nPage = MAX_MEMBER_LIST_DRAW;
 	nRange = m_nMax;//m_pItemContainer->m_dwIndexNum;// - nPage;
 	m_wndScrollBar.SetScrollRange( 0, nRange );
 	m_wndScrollBar.SetScrollPage( nPage );
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndGuildTabMember::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndGuildTabMember::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndGuildTabMember::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndGuildTabMember::OnLButtonDown( UINT nFlags, CPoint point )
+{
 	int mx = point.x - 8;
 	int my = point.y - 32;
 	m_nSelect = m_nCurrentList + my / MEMBER_LIST_HEIGHT;
@@ -612,15 +612,15 @@ void CWndGuildTabMember::OnLButtonDown( UINT nFlags, CPoint point )
 		m_nSelect = 0;
 	if( m_nSelect >= m_nMax )
 		m_nSelect = m_nMax - 1;
-} 
+}
 
-void CWndGuildTabMember::OnRButtonDown( UINT nFlags, CPoint point ) 
-{ 
+void CWndGuildTabMember::OnRButtonDown( UINT nFlags, CPoint point )
+{
 	OnLButtonDown( nFlags, point );
-} 
+}
 
-void CWndGuildTabMember::OnRButtonUp( UINT nFlags, CPoint point ) 
-{ 
+void CWndGuildTabMember::OnRButtonUp( UINT nFlags, CPoint point )
+{
 	m_wndMenu.DeleteAllMenu();
 	m_wndMenu.AppendMenu( 0, MGI_APPELL_UP,		prj.GetText( TID_GAME_GUILD_APPELLATIONUP ) );
 	m_wndMenu.AppendMenu( 0, MGI_APPELL_DOWN,	prj.GetText( TID_GAME_GUILD_APPELLATIONDOWN ) );
@@ -639,11 +639,11 @@ void CWndGuildTabMember::OnRButtonUp( UINT nFlags, CPoint point )
 	m_wndMenu.Move( CPoint( m_rectCurrentWindow.left, m_rectCurrentWindow.top ) + point );
 	m_wndMenu.SetVisible( TRUE );//!m_wndMenuMover.IsVisible() );
 	m_wndMenu.SetFocus();
-	
-} 
 
-BOOL CWndGuildTabMember::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+}
+
+BOOL CWndGuildTabMember::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	m_wndMenu.SetVisible( FALSE );
 
 //sun: 12, sort by column in the member tab of the guild window
@@ -666,8 +666,8 @@ BOOL CWndGuildTabMember::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 			break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndGuildTabMember::OnMouseMove(UINT nFlags, CPoint point )
 {
@@ -684,7 +684,7 @@ void CWndGuildTabMember::OnMouseMove(UINT nFlags, CPoint point )
 			if( m_nCurrentList < 0 )
 				m_nCurrentList = 0;
 		}
-	
+
 	}
 
 	m_nMxOld = point.x;
@@ -700,7 +700,7 @@ void CWndGuildTabMember::OnMouseWndSurface( CPoint point )
 		nSelect = 0;
 	if( nSelect >= m_nMax )
 		nSelect = m_nMax - 1;
-	
+
 	int nMax = (m_nMax > MAX_MEMBER_LIST_DRAW) ? MAX_MEMBER_LIST_DRAW : m_nMax;
 
 	int offset_y = 30;
@@ -728,12 +728,12 @@ void CWndGuildTabMember::OnMouseWndSurface( CPoint point )
 			break;
 		}
 	}
-}	
+}
 
 BOOL CWndGuildTabMember::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 {
 	int		nZoom = 64;
-	
+
 	if( zDelta > 0 )
 		m_nCurrentList -= 3;
 	else
@@ -777,7 +777,7 @@ void CWndGuildTabMember::UpdateData()
 			m_aList[ m_nMax ].dwGivePxpCount = pMember->m_dwGivePxpCount;				// Number of PXP donations to the guild ( skill experience )
 			m_aList[ m_nMax ].nWin           = pMember->m_nWin;							// What did we win?
 			m_aList[ m_nMax ].nLose          = pMember->m_nLose;						// What did we lose?
-		
+
 //sun: 11, character info integration
 			LPCSTR pszPlayer	= pPlayerData->szPlayer;
 			FLStrcpy( m_aList[m_nMax].szName, _countof( m_aList[m_nMax].szName ), pszPlayer );
@@ -795,7 +795,7 @@ void CWndGuildTabMember::UpdateData()
 		m_nSelect = 0;
 		memset( m_aList, 0, sizeof(m_aList) );
 		m_nMxOld = m_nMyOld = 0;
-	}		
+	}
 }
 
 //sun: 12, sort by column in the member tab of the guild window

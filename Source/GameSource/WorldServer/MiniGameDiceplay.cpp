@@ -31,7 +31,7 @@ BOOL CMiniGameDiceplay::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePac
 		SendPacket( pUser, MP );
 		return bReturn;
 	}
-	
+
 	MP.nParam1 = xRandom( 6 ) + 1;
 	MP.nParam2 = xRandom( 6 ) + 1;
 

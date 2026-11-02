@@ -47,7 +47,7 @@ void CDPClient::OnSurrender( CAr & ar )
 	u_long idWar, idPlayer;
 	char sPlayer[MAX_PLAYER]	= { 0, };
 	BOOL bDecl;
-	
+
 	ar >> idWar >> idPlayer;
 	ar.ReadString( sPlayer, _countof( sPlayer ) );
 	ar >> bDecl;
@@ -103,13 +103,13 @@ void CDPClient::OnQueryTruce( CAr & ar )
 
 	g_WndMng.m_pWndGuildWarPeaceConfirm = new CWndGuildWarPeaceConfirm;
 	g_WndMng.m_pWndGuildWarPeaceConfirm->Initialize();
-	
+
 }
-	
+
 void CDPClient::OnDeclWar( CAr & ar )
 {
 	FLTRACE_LOG( PROGRAM_NAME, _T( "OnDeclWar" ) );
-	
+
 	u_long idDecl;
 	char szMaster[MAX_PLAYER];
 	ar >> idDecl;
@@ -123,16 +123,16 @@ void CDPClient::OnDeclWar( CAr & ar )
 void CDPClient::OnAcptWar( CAr & ar )
 {
 	FLTRACE_LOG( PROGRAM_NAME, _T( "OnAcpWar" ) );
-	
+
 	u_long idWar, idDecl, idAcpt;
 	ar >> idWar >> idDecl >> idAcpt;
-	
+
 	CGuild* pDecl	= g_GuildMng.GetGuild( idDecl );
 	CGuild* pAcpt	= g_GuildMng.GetGuild( idAcpt );
-	
+
 	if( !pDecl || !pAcpt )
 		return;
-	
+
 	CGuildWar* pWar		= new CGuildWar;
 	pWar->m_idWar	= idWar;
 	pWar->m_Decl.idGuild	= pDecl->m_idGuild;
@@ -141,7 +141,7 @@ void CDPClient::OnAcptWar( CAr & ar )
 	pWar->m_Acpt.nSize	= pAcpt->GetSize();
 	pWar->m_nFlag	= WF_WARTIME;
 	pWar->m_time	= CTime::GetCurrentTime();
-	
+
 	idWar	= g_GuildWarMng.AddWar( pWar );
 	if( idWar > 0 )
 	{
@@ -171,12 +171,12 @@ void CDPClient::OnAcptWar( CAr & ar )
 void CDPClient::OnSetWar( OBJID objid, CAr & ar )
 {
 	FLTRACE_LOG( PROGRAM_NAME, _T( "OnSetWar" ) );
-	
+
 	u_long idWar;
 	ar >> idWar;
-	
+
 	CMover* pMover	= prj.GetMover( objid );
-	if( IsValidObj( pMover ) ) 
+	if( IsValidObj( pMover ) )
 	{
 		pMover->m_idWar	= idWar;
 	}
@@ -188,7 +188,7 @@ void CDPClient::OnWar( CAr & ar )
 
 	u_long idWar;
 	ar >> idWar;
-	
+
 	CGuildWar* pWar	= g_GuildWarMng.GetWar( idWar );
 	if( !pWar )
 	{
@@ -204,7 +204,7 @@ void CDPClient::OnWar( CAr & ar )
 	char lpString[128]	= { 0, };
 	CGuild* pDecl	= g_GuildMng.GetGuild( pWar->m_Decl.idGuild );
 	CGuild* pAcpt	= g_GuildMng.GetGuild( pWar->m_Acpt.idGuild );
-	
+
 	if( pDecl && pAcpt )
 	{
 		FLSPrintf( lpString, _countof( lpString ), prj.GetText( TID_GAME_GUILDWARSTILL ), pDecl->m_szGuild, pAcpt->m_szGuild );

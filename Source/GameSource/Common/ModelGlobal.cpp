@@ -28,7 +28,7 @@ void	CalcUPS( void )
 	g_lnPrev = g_lnCurr;
 	QueryPerformanceCounter( &g_lnCurr );
 	// Time taken from the previous screen to the current one
-	g_dUps = (double)(g_lnCurr.QuadPart - g_lnPrev.QuadPart) / g_lnFreq.QuadPart;		
+	g_dUps = (double)(g_lnCurr.QuadPart - g_lnPrev.QuadPart) / g_lnFreq.QuadPart;
 }
 
 float g_fHairLight  = 1.5f;
@@ -36,9 +36,9 @@ float s_fDiffuse[4] = { 0.0f, 0.0f, 0.0f, 1.0f };
 float s_fAmbient[4] = { 1.0f, 1.0f, 1.0f, 1.0f };
 D3DXVECTOR4 s_vLight( 0.0f, 0.0f, 1.0f, 0.0f );		// Light vector
 D3DXVECTOR4 s_vLightPos( 0.0f, 5000.0f, 0.0f, 0.0f );		// Light position
-D3DXMATRIX s_mViewProj;		// 
-D3DXMATRIX s_mView;		// 
-D3DXMATRIX s_mProj;		// 
+D3DXMATRIX s_mViewProj;		//
+D3DXMATRIX s_mView;		//
+D3DXMATRIX s_mProj;		//
 BOOL	s_bLight;
 BOOL	s_bNight;
 BOOL	s_bFog;
@@ -123,13 +123,13 @@ HRESULT CModelGlobal::InvalidateDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 	for( int i=0; i<MAX_ELETEXTURE; i++ )
 	{
 		SAFE_RELEASE(m_pElecTexture[i]);
-	}	
+	}
 
 	g_Laser.InvalidateDeviceObjects( pd3dDevice );
 	g_FireDragon.InvalidateDeviceObjects( pd3dDevice );		//sun: Meteoniker fire launch!!!
 
 #endif //__CLIENT
-	
+
 	return S_OK;
 }
 
@@ -164,7 +164,7 @@ HRESULT CModelGlobal::RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 //----------------------------------------------------------------------
 LPD3DXRENDERTOSURFACE   g_pRenderToSurface = NULL;
 LPDIRECT3DSURFACE9      g_pShadowSurface   = NULL;
-LPDIRECT3DTEXTURE9      g_pShadowTexture   = NULL; 
+LPDIRECT3DTEXTURE9      g_pShadowTexture   = NULL;
 
 D3DXMATRIX g_mViewLight;		// View matrix looking from the light toward the player.
 D3DXMATRIX g_mShadowProj;		// Shadow projection
@@ -172,7 +172,7 @@ BOOL	g_bShadow = TRUE;
 
 // Create the shadow map texture.
 BOOL CreateShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferFormat )
-{  
+{
 #ifndef __WORLDSERVER
 	if ( g_pRenderToSurface )	return TRUE;	// Do not create if it already exists.
 
@@ -233,7 +233,7 @@ void RenderShadowMapInfo( LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, D3DZB_FALSE );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
-	float vertex2D[4][4+2] = 
+	float vertex2D[4][4+2] =
 	{
 		{   0,  0,0,1, 0,0 },
 		{ 128,  0,0,1, 1,0 },
@@ -246,7 +246,7 @@ void RenderShadowMapInfo( LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
-	
+
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetVertexDeclaration( NULL );
 	pd3dDevice->SetFVF( D3DFVF_XYZRHW | D3DFVF_TEX1 );
@@ -263,7 +263,7 @@ void RenderShadowMapInfo( LPDIRECT3DDEVICE9 pd3dDevice )
 void SetStateShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, int nShadowStage, const D3DXMATRIX &mView )
 {
 	if( g_bShadow == FALSE )	return;
-	D3DXMATRIX mShadowUV; 
+	D3DXMATRIX mShadowUV;
 
 	D3DXMATRIX mCameraToWorld;
 	D3DXMatrixInverse( &mCameraToWorld, NULL, &mView );
@@ -287,7 +287,7 @@ void SetStateShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, int nShadowStage, const D3
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
 	HRESULT hr;
 	hr = pd3dDevice->SetTexture( nShadowStage, g_pShadowTexture );
-	
+
 	hr = pd3dDevice->SetTextureStageState( nShadowStage, D3DTSS_TEXCOORDINDEX, D3DTSS_TCI_CAMERASPACEPOSITION );
 	hr = pd3dDevice->SetTextureStageState( nShadowStage, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT4 | D3DTTFF_PROJECTED );	//gmpbigsun D3DTTFF_COUNT3->D3DTTFF_COUNT4
 	hr = pd3dDevice->SetTransform( (D3DTRANSFORMSTATETYPE)(D3DTS_TEXTURE0 + nShadowStage), &mShadowUV );
@@ -299,8 +299,8 @@ void SetStateShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, int nShadowStage, const D3
 	hr = pd3dDevice->SetSamplerState( nShadowStage, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
 	hr = pd3dDevice->SetSamplerState( nShadowStage, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
 	hr = pd3dDevice->SetSamplerState( nShadowStage, D3DSAMP_ADDRESSW, D3DTADDRESS_CLAMP);
-	pd3dDevice->SetSamplerState( nShadowStage, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
-	pd3dDevice->SetSamplerState( nShadowStage, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
+	pd3dDevice->SetSamplerState( nShadowStage, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+	pd3dDevice->SetSamplerState( nShadowStage, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 	pd3dDevice->SetSamplerState( nShadowStage, D3DSAMP_MIPFILTER, D3DTEXF_POINT );
 }
 
@@ -323,9 +323,9 @@ void	CPartsFire::Create( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3 vPos, D
 {
 	int		i;
 	D3DXMATRIX	m_mScale;
-	
+
 	D3DXMatrixIdentity( &m_mScale );
-	
+
 	for( i = 0; i < MAX_PARTS_FIRE; i ++ )
 	{
 		if( m_pList[i] )	continue;
@@ -351,9 +351,9 @@ void	CPartsFire::Create( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3 vPos, D
 {
 	int		i;
 	D3DXMATRIX	m_mScale;
-	
+
 	D3DXMatrixIdentity( &m_mScale );
-	
+
 	for( i = 0; i < MAX_PARTS_FIRE_2; i ++ )
 	{
 		if( m_pList_2[i] )	continue;
@@ -390,24 +390,24 @@ void	CPartsFire::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld 
 			break;
 	};
 	for( i = 0; i < nEffCount; i ++ )
-#else	
+#else
 	for( i = 0; i < MAX_PARTS_FIRE; i ++ )
 #endif
 	{
 		pSfxModel = m_pList[i];
 		if( pSfxModel == NULL )		continue;
-		
+
 		if( pSfxModel->Process() )	// 1 play finished.
 		{
 			SAFE_DELETE(m_pList[i]);
 			continue;
 		}
 		D3DXVec3TransformCoord( &pSfxModel->m_vPos, &m_vList[i], mWorld );
-		
+
 //sun: Upgraded refine effect version
 		pSfxModel->m_vScale.x = pSfxModel->m_vScale.y = pSfxModel->m_vScale.z = pSfxModel->m_pModelElem->m_fScale;
 
-		pSfxModel->Render( pd3dDevice, NULL );	
+		pSfxModel->Render( pd3dDevice, NULL );
 	}
 
 //sun: 10, __CSC_ENCHANT_EFFECT_2
@@ -434,28 +434,28 @@ void	CPartsFire::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld 
 			break;
 	};
 	for( i = 0; i < nEffCount; i ++ )
-#else	
+#else
 	for( i = 0; i < MAX_PARTS_FIRE_2; i ++ )
 #endif
 	{
 		pSfxModel = m_pList_2[i];
 		if( pSfxModel == NULL )		continue;
-		
+
 		if( pSfxModel->Process() )	// 1 play finished.
 		{
 			SAFE_DELETE(m_pList_2[i]);
 			continue;
 		}
 		D3DXVec3TransformCoord( &pSfxModel->m_vPos, &m_vList_2[i], mWorld );
-		
+
 		if(pSfxModel->m_pModelElem)
 		{
 			pSfxModel->m_vScale.x = pSfxModel->m_pModelElem->m_fScale;
 			pSfxModel->m_vScale.y = pSfxModel->m_pModelElem->m_fScale;
 			pSfxModel->m_vScale.z = pSfxModel->m_pModelElem->m_fScale;
 		}
-		
-		pSfxModel->Render( pd3dDevice, NULL );	
+
+		pSfxModel->Render( pd3dDevice, NULL );
 	}
 }
 
@@ -477,7 +477,7 @@ CPartsWeaponEffect::~CPartsWeaponEffect()
 
 //void	CPartsWeaponEffect::Create( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3 vPos, DWORD dwSfx, const D3DXVECTOR3 &vScale )
 //	D3DXMATRIX	m_mScale;
-//	
+//
 //
 
 
@@ -492,7 +492,7 @@ BOOL CPartsWeaponEffect::Create( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3
 	if( !m_pSfx )
 		return FALSE;
 
-	m_pSfx->m_vScale = vScale;	
+	m_pSfx->m_vScale = vScale;
 
 	return TRUE;
 }
@@ -503,7 +503,7 @@ BOOL	CPartsWeaponEffect::Create( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3
 	{
 		SAFE_DELETE( m_pSfx );
 	}
-    
+
 	m_pSfx = (CSfxModel *)prj.m_modelMng.LoadModel( pd3dDevice, OT_SFX, dwSfx );
 	if( !m_pSfx )
 		return FALSE;
@@ -520,9 +520,9 @@ BOOL CPartsWeaponEffect::IsEqual( const int nType, const int nLevel )
 
 void	CPartsWeaponEffect::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3& kPos, const D3DXMATRIX *mWorld )
 {
-	if( m_pSfx == NULL )		
+	if( m_pSfx == NULL )
 		return;
-		
+
 	if( m_pSfx->Process() )	// 1 play finished.
 		m_pSfx->m_nCurFrame = 0;
 
@@ -551,7 +551,7 @@ void	CPartsWeaponEffect::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3
 	m_pSfx->m_vRotate.z = D3DXToDegree(vYPW.z);
 
 
-	m_pSfx->Render2( pd3dDevice, NULL );	
+	m_pSfx->Render2( pd3dDevice, NULL );
 }
 
 
@@ -561,9 +561,9 @@ void	CPartsFireDragon::Create( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3 &
 {
 	int		i;
 	D3DXMATRIX	m_mScale;
-	
+
 	D3DXMatrixIdentity( &m_mScale );
-	
+
 	for( i = 0; i < MAX_PARTS_FIRE_DRAGON; i ++ )
 	{
 		if( m_pList[i] )	continue;
@@ -576,7 +576,7 @@ void	CPartsFireDragon::Create( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3 &
 	}
 }
 
-CPartsFireDragon::CPartsFireDragon() 
+CPartsFireDragon::CPartsFireDragon()
 {
 	m_pTexture = NULL;
 	m_pParticleVB = NULL;
@@ -597,7 +597,7 @@ void CPartsFireDragon::Process( LPDIRECT3DDEVICE9 pd3dDevice )
 	HRESULT hr;
 
 	PARTICLE_DRAGON *pParticle = NULL;
-	
+
 	hr = pd3dDevice->CreateVertexBuffer( MAX_PARTS_FIRE_DRAGON * 6 * sizeof(FIREVERTEX),
 										D3DUSAGE_WRITEONLY, FIREVERTEX::FVF,
 										 D3DPOOL_MANAGED, &m_pParticleVB, NULL );
@@ -614,14 +614,14 @@ void CPartsFireDragon::Process( LPDIRECT3DDEVICE9 pd3dDevice )
 	D3DXVECTOR3 vPos;
 	D3DXMATRIX mScal;
 	memset( pVertex, 0x00, MAX_PARTS_FIRE_DRAGON * 6 * sizeof(FIREVERTEX) );
-    D3DXMATRIX  WorldM, ScalM, AniRotM, Trans, RotM;
+	D3DXMATRIX  WorldM, ScalM, AniRotM, Trans, RotM;
 
 	for( i = 0; i < MAX_PARTS_FIRE_DRAGON; i ++ )
 	{
 		pParticle = m_pList[i];
 
 		if( pParticle == NULL )		continue;
-		
+
 		pParticle->m_vPos   += pParticle->m_vVel;
 		pParticle->m_fScale += 0.05f;
 		pParticle->m_fFade  -= (0.004f + xRandomF( 0.010f ));
@@ -693,42 +693,42 @@ void	CPartsFireDragon::Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *m
 
 	Process( pd3dDevice );
 
-	pd3dDevice->SetTransform( D3DTS_WORLD, mWorld );		// Set World Transform 
+	pd3dDevice->SetTransform( D3DTS_WORLD, mWorld );		// Set World Transform
 
  	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE );
-    pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
-    pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
-    pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_MODULATE );
-    pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
-    pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE );
-    pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
-    pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
+	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
+	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
+	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_MODULATE );
+	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
+	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 
-    // Set miscellaneous render states
+	// Set miscellaneous render states
  	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE);
-    pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
+	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 
 	pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_SRCALPHA );
-	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ONE );	
+	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ONE );
 
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetVertexDeclaration( NULL );
 
-    hr = pd3dDevice->SetTexture(0, m_pTexture );
+	hr = pd3dDevice->SetTexture(0, m_pTexture );
 
-    pd3dDevice->SetFVF( FIREVERTEX::FVF );
+	pd3dDevice->SetFVF( FIREVERTEX::FVF );
 	pd3dDevice->SetStreamSource( 0, m_pParticleVB, 0, sizeof(FIREVERTEX) );
 
-    if(FAILED(hr = pd3dDevice->DrawPrimitive( 
-            D3DPT_TRIANGLELIST, 0, MAX_PARTS_FIRE_DRAGON*2 )))//(4 * MAX_PARTS_FIRE_DRAGON) / 2 ) ) )
-            return;
+	if(FAILED(hr = pd3dDevice->DrawPrimitive(
+			D3DPT_TRIANGLELIST, 0, MAX_PARTS_FIRE_DRAGON*2 )))//(4 * MAX_PARTS_FIRE_DRAGON) / 2 ) ) )
+			return;
 
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE,  D3DCULL_CCW );
-	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE ); 
+	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
-	
+
 	SAFE_RELEASE( m_pParticleVB );
 
 }
@@ -777,7 +777,7 @@ void CPartsBeam :: Create( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, float f
 	m_fSize[ m_nMax ] = fSize;
 	m_nLevel[ m_nMax ] = nLevel;
 	m_vLast = v2;
-	
+
 	m_bActive = TRUE;
 	m_nMax ++;
 }
@@ -807,7 +807,7 @@ void CPartsBeam :: Create( const D3DXVECTOR3 &v )
 	m_fSize[ m_nMax ] = 0.05f;
 
 	m_vLast = v;
-	
+
 	m_nMax ++;
 }
 
@@ -818,11 +818,11 @@ void	CPartsBeam :: Generate( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, int n
 	D3DXVECTOR3 v;
 	FLOAT		fSlp = xRandomF(1);
 	D3DXVec3Lerp( &v, &g_vForce1, &g_vForce2, fSlp );		// Pick a random point between the sword trails
-	
+
 	v.x += ((2.0f - xRandomF(4)) / 20.0f);
 	v.y += ((2.0f - xRandomF(4)) / 20.0f);
 	v.z += ((2.0f - xRandomF(4)) / 20.0f);
-	
+
 	Create( v );
 */
 
@@ -842,7 +842,7 @@ void	CPartsBeam :: Generate( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, int n
 	v.z += ((2.0f - xRandomF(4)) / 20.0f);
 	Create( vv, v, fSize, nLevel );
 	vv = v;
-	
+
 	D3DXVec3Lerp( &v, &v1, &v2, 0.75f );		// Pick a random point between the sword trails
 	v.x += ((2.0f - xRandomF(4)) / 20.0f);
 	v.y += ((2.0f - xRandomF(4)) / 20.0f);
@@ -863,16 +863,16 @@ void CPartsBeam :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetFVF( D3DFVF_BEAM );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE,   FALSE );
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE,   FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE,   TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE,   FALSE );
 	pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_ONE );
 	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ONE );
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
-	
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
+
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 128, 0, 0, 0 ) );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE );
@@ -882,10 +882,10 @@ void CPartsBeam :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TFACTOR  );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
-	pd3dDevice->SetTransform( D3DTS_WORLD, mWorld );		// Set World Transform 
-	
+	pd3dDevice->SetTransform( D3DTS_WORLD, mWorld );		// Set World Transform
+
 
 	for( i = 0; i < MAX_BEAM; i ++ )
 	{
@@ -915,8 +915,8 @@ void CPartsBeam :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 		m2._44 = 1;
 
 		float fSize = m_fSize[i];
-		
-		
+
+
 		D3DXVec3TransformCoord( &m_vList[i * 4 + 0].pos, FLTempAddr( D3DXVECTOR3( -fSize, 0, 0 ) ), &m1 );
 		D3DXVec3TransformCoord( &m_vList[i * 4 + 1].pos, FLTempAddr( D3DXVECTOR3(  fSize, 0, 0 ) ), &m1 );
 		D3DXVec3TransformCoord( &m_vList[i * 4 + 2].pos, FLTempAddr( D3DXVECTOR3( -fSize, 0, 0 ) ), &m2 );
@@ -926,8 +926,8 @@ void CPartsBeam :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 //		D3DXMATRIX /*mScale,*/ mTrans;
 
 
-		
-		
+
+
 		m_vList[i * 4 + 0].tu = 0.0f;
 		m_vList[i * 4 + 0].tv = 0.0f;
 		m_vList[i * 4 + 1].tu = 1.0f;
@@ -941,13 +941,13 @@ void CPartsBeam :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 
 		pd3dDevice->DrawPrimitiveUP( D3DPT_TRIANGLESTRIP, 2, &m_vList[i * 4], sizeof(FVF_BEAM) );
 	}
-	
+
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE,   TRUE );
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE,   s_bFog );
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, s_bLight );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE,   FALSE );
-	
+
 }
 
 ////////////////////////////////////////////////////////////////////////////
@@ -956,7 +956,7 @@ void CPartsBeam :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorl
 HRESULT CPartsLaser::InvalidateDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	SAFE_RELEASE( m_pTexture );
-	
+
 	return S_OK;
 }
 
@@ -974,7 +974,7 @@ void CPartsLaser::Create( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, float fS
 	m_vBeam[0] = v1;	// Laser start and end points.
 	m_vBeam[1] = v2;
 	m_fSize = fSize;
-	
+
 	m_bActive = TRUE;
 }
 
@@ -995,20 +995,20 @@ void CPartsLaser :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWor
 
 	if( m_bActive == FALSE )	return;
 	m_fRadian += 0.2f;
-	
+
 
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetFVF( D3DFVF_BEAM );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE,   FALSE );
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE,   FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE,   TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE,   FALSE );
 	pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_ONE );
 	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ONE );
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
-	
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
+
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 128, 0, 0, 0 ) );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE );
@@ -1018,10 +1018,10 @@ void CPartsLaser :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWor
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TFACTOR  );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
-	pd3dDevice->SetTransform( D3DTS_WORLD, mWorld );		// Set World Transform 
-	
+	pd3dDevice->SetTransform( D3DTS_WORLD, mWorld );		// Set World Transform
+
 
 	{
 		D3DXVECTOR3 vB = m_vBeam[0] - m_vBeam[1];		// Beam direction vector.
@@ -1049,14 +1049,14 @@ void CPartsLaser :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWor
 		m2._44 = 1;
 
 		FLOAT fSize = m_fSize;
-		
+
 		D3DXVec3TransformCoord( &m_vList[0].pos, FLTempAddr( D3DXVECTOR3( -fSize, 0, 0 ) ), &m1 );
 		D3DXVec3TransformCoord( &m_vList[1].pos, FLTempAddr( D3DXVECTOR3(  fSize, 0, 0 ) ), &m1 );
 		D3DXVec3TransformCoord( &m_vList[2].pos, FLTempAddr( D3DXVECTOR3( -fSize, 0, 0 ) ), &m2 );
 		D3DXVec3TransformCoord( &m_vList[3].pos, FLTempAddr( D3DXVECTOR3(  fSize, 0, 0 ) ), &m2 );
 
 		float f2 = 1.0f;
-		
+
 		m_vList[0].tu = 0.0f;		m_vList[0].tv = 0.0f;
 		m_vList[1].tu = 1.0f;		m_vList[1].tv = 0.0f;
 		m_vList[2].tu = 0.0f;		m_vList[2].tv = 1.0f;
@@ -1066,7 +1066,7 @@ void CPartsLaser :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWor
 
 		pd3dDevice->DrawPrimitiveUP( D3DPT_TRIANGLESTRIP, 2, m_vList, sizeof(FVF_BEAM) );
 	}
-	
+
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE,   TRUE );
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE,   s_bFog );
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
@@ -1084,11 +1084,11 @@ void CPartsLaser :: Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWor
 class CVertexShader
 {
 	DWORD dwFVF;
-	
+
 public:
 	LPDIRECT3DVERTEXDECLARATION9	m_pDecl;
 	LPDIRECT3DVERTEXSHADER9 m_pVS;
-	
+
 	CVertexShader();
 	~CVertexShader();
 
@@ -1111,32 +1111,32 @@ CVertexShader::~CVertexShader()
 HRESULT CVertexShader::Create( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName, DWORD dwFVF )
 {
 	HRESULT hr;
-    LPD3DXBUFFER pCode;
+	LPD3DXBUFFER pCode;
 //	D3DVERTEXELEMENT9	decl[MAX_FVF_DECL_SIZE];
-	
 
-    D3DVERTEXELEMENT9 decl[] =
-    {
-        { 0,   0, D3DDECLTYPE_FLOAT4, D3DDECLMETHOD_DEFAULT,  D3DDECLUSAGE_POSITION     , 0}, 
-        { 0,  16, D3DDECLTYPE_FLOAT2, D3DDECLMETHOD_DEFAULT,  D3DDECLUSAGE_TEXCOORD     , 0}, 
-        D3DDECL_END()
-    };
-	
+
+	D3DVERTEXELEMENT9 decl[] =
+	{
+		{ 0,   0, D3DDECLTYPE_FLOAT4, D3DDECLMETHOD_DEFAULT,  D3DDECLUSAGE_POSITION     , 0},
+		{ 0,  16, D3DDECLTYPE_FLOAT2, D3DDECLMETHOD_DEFAULT,  D3DDECLUSAGE_TEXCOORD     , 0},
+		D3DDECL_END()
+	};
+
 	hr = pd3dDevice->CreateVertexDeclaration( decl, &m_pDecl );
 #ifdef _DEBUG
-    if( FAILED( hr = D3DXAssembleShaderFromFile( szFileName, NULL, NULL, D3DXSHADER_DEBUG, &pCode, NULL ) ) )
-        return hr;
+	if( FAILED( hr = D3DXAssembleShaderFromFile( szFileName, NULL, NULL, D3DXSHADER_DEBUG, &pCode, NULL ) ) )
+		return hr;
 #else
-    if( FAILED( hr = D3DXAssembleShaderFromFile( szFileName, NULL, NULL, 0, &pCode, NULL ) ) )
+	if( FAILED( hr = D3DXAssembleShaderFromFile( szFileName, NULL, NULL, 0, &pCode, NULL ) ) )
 #endif
 
-	if( FAILED( hr = pd3dDevice->CreateVertexShader( (DWORD*)pCode->GetBufferPointer(), &m_pVS ) ) ) 
+	if( FAILED( hr = pd3dDevice->CreateVertexShader( (DWORD*)pCode->GetBufferPointer(), &m_pVS ) ) )
 	{
 		SAFE_RELEASE( pCode );
 		return hr;
 	}
 	SAFE_RELEASE( pCode );
-	
+
 
 	return S_OK;
 }
@@ -1158,7 +1158,7 @@ public:
 
 	CPixelShader();
 	~CPixelShader();
-	
+
 	HRESULT Create( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName );
 	HRESULT DeleteDeviceObjects( void );
 };
@@ -1176,12 +1176,12 @@ CPixelShader::~CPixelShader()
 HRESULT CPixelShader::Create( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName )
 {
 	LPD3DXBUFFER pCode;
-	
+
 	if( FAILED( D3DXAssembleShaderFromFile( szFileName, NULL, NULL, 0, &pCode, NULL ) ) )
 		return E_FAIL;
-	
+
 	pd3dDevice->CreatePixelShader( (DWORD*)pCode->GetBufferPointer(), &m_pPS );
-	
+
 	SAFE_RELEASE( pCode );
 
 	return S_OK;
@@ -1243,7 +1243,7 @@ void CTextureSurface::Destroy( void )
 HRESULT CTextureSurface::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferFormat, int nWidth, int nHeight, BOOL bDepth )
 {
 	if ( m_pRenderToSurface )	return E_FAIL;	// Do not create if it already exists.
-	
+
 	HRESULT hr;
 	if( bDepth )
 		hr = D3DXCreateRenderToSurface( pd3dDevice, nWidth, nHeight, backBufferFormat, TRUE, D3DFMT_D16, &m_pRenderToSurface);
@@ -1254,7 +1254,7 @@ HRESULT CTextureSurface::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBuf
 	{
 		return E_FAIL;
 	}
-	
+
 	hr = D3DXCreateTexture( pd3dDevice, nWidth, nHeight, 1, D3DUSAGE_RENDERTARGET, backBufferFormat,  D3DPOOL_DEFAULT, &m_pTexture );
 	if( hr == E_OUTOFMEMORY )
 	{
@@ -1286,24 +1286,24 @@ HRESULT CTextureSurface::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBuf
 
 	{
 		SURFACE_VERTEX	vTris[4];
-		
+
 		vTris[0].x = 0;					vTris[0].y = 0;							vTris[0].z = 0;		vTris[0].w = 1.0f;
 		vTris[0].tu = 0;				vTris[0].tv = 0;		// Top-left corner
-		
-		vTris[1].x = (float)( nWidth );	vTris[1].y = 0;							vTris[1].z = 0;		vTris[1].w = 1.0f;		
+
+		vTris[1].x = (float)( nWidth );	vTris[1].y = 0;							vTris[1].z = 0;		vTris[1].w = 1.0f;
 		vTris[1].tu = 1.0f;				vTris[1].tv = 0;		// Top-right corner
-		
+
 		vTris[2].x = (float)( nWidth );	vTris[2].y = (float)( nHeight );		vTris[2].z = 0;		vTris[2].w =  1.0f;
 		vTris[2].tu = 1.0f;				vTris[2].tv = 1.0f;		// Bottom-right corner
-		
+
 		vTris[3].x = 0;					vTris[3].y = (float)( nHeight );		vTris[3].z = 0;		vTris[3].w = 1.0f;
 		vTris[3].tu = 0;				vTris[3].tv = 1.0f;		// Bottom-left corner
 
-		
+
 //		LPDIRECT3DVERTEXBUFFER9		m_pd3dVB;
-		
+
 		HRESULT	hr;
-		
+
 		hr = pd3dDevice->CreateVertexBuffer( 4 * sizeof(SURFACE_VERTEX),
 											D3DUSAGE_WRITEONLY, D3DFVF_SURFACEVERTEX,
 											D3DPOOL_MANAGED, &m_pd3dVB, NULL );
@@ -1312,7 +1312,7 @@ HRESULT CTextureSurface::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBuf
 			FLERROR_LOG( PROGRAM_NAME, _T( "Failed to create vertex buffer" ) );
 			return E_FAIL;
 		}
-		
+
 		SURFACE_VERTEX *pVertex;
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
@@ -1321,12 +1321,12 @@ HRESULT CTextureSurface::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBuf
 			return E_FAIL;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );
-		
+
 		m_pd3dVB->Unlock();
-		
+
 	}
 
-	
+
 	m_pd3dDevice = pd3dDevice;
 	m_nWidth = nWidth;
 	m_nHeight = nHeight;
@@ -1363,44 +1363,44 @@ void CTextureSurface::DownSampling( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurfac
 {
 	float ooWidth = 1.0f / (float)m_nWidth;
 	float ooHeight = 1.0f / (float)m_nHeight;
-	
-	typedef struct 
+
+	typedef struct
 	{
 		float x, y, z, w;
 		float tu, tv;
 	} VERTEX;
-	
+
 	VERTEX	vTris[4];
-	
+
 	vTris[0].x = -0.5f;
 	vTris[0].y = -0.5f;
 	vTris[0].z =  0.5f;
 	vTris[0].w =  1.0f;
 	vTris[0].tu = fOffsetU * ooWidth;
 	vTris[0].tv = fOffsetV * ooHeight;
-	
+
 	vTris[1].x = pDst->m_nWidth -0.5f;
 	vTris[1].y = -0.5f;
 	vTris[1].z =  0.5f;
 	vTris[1].w =  1.0f;
 	vTris[1].tu = 1.0f + fOffsetU * ooWidth;
 	vTris[1].tv = fOffsetV * ooHeight;
-	
+
 	vTris[2].x = pDst->m_nWidth - 0.5f;
 	vTris[2].y = pDst->m_nHeight - 0.5f;
 	vTris[2].z =  0.5f;
 	vTris[2].w =  1.0f;
 	vTris[2].tu = 1.0f + fOffsetU * ooWidth;
 	vTris[2].tv = 1.0f + fOffsetV * ooHeight;
-	
+
 	vTris[3].x = -0.5f;
 	vTris[3].y = pDst->m_nHeight - 0.5f;
 	vTris[3].z =  0.5f;
 	vTris[3].w =  1.0f;
 	vTris[3].tu = fOffsetU * ooWidth;
 	vTris[3].tv = 1.0f + fOffsetV * ooHeight;
-	
-	
+
+
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_FILLMODE, D3DFILL_SOLID );
@@ -1424,7 +1424,7 @@ void CTextureSurface::DownSampling( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurfac
 			pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCCOLOR );
 		}
 	}
-	
+
 	pd3dDevice->SetTexture( 0, m_pTexture );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_CURRENT );
@@ -1432,12 +1432,12 @@ void CTextureSurface::DownSampling( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurfac
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
-	
+
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetVertexDeclaration( NULL );
 	pd3dDevice->SetFVF( D3DFVF_XYZRHW | D3DFVF_TEX1 );
 	pd3dDevice->DrawPrimitiveUP( D3DPT_TRIANGLEFAN, 2, vTris, sizeof( VERTEX ) );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, s_bLight );
@@ -1456,21 +1456,21 @@ void CTextureSurface::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurfac
 		nHeight = pDst->m_nHeight;
 	}
 	HRESULT	hr;
-	
+
 	if( 1 )
 	{
 		SURFACE_VERTEX	vTris[4] = { 0 };
-		
+
 
 		vTris[0].x = -0.0;					vTris[0].y = -0.0;						vTris[0].z = 0;		vTris[0].w = 1.0f;
 		vTris[0].tu = 0;					vTris[0].tv = 0;		// Top-left corner
-		
-		vTris[1].x = (float)( nWidth-0.0 );	vTris[1].y = -0.0;						vTris[1].z = 0;		vTris[1].w = 1.0f;		
+
+		vTris[1].x = (float)( nWidth-0.0 );	vTris[1].y = -0.0;						vTris[1].z = 0;		vTris[1].w = 1.0f;
 		vTris[1].tu = 1.0f;					vTris[1].tv = 0.0;		// Top-right corner
-		
+
 		vTris[2].x = (float)( nWidth-0.0 );	vTris[2].y = (float)( nHeight-0.0 );	vTris[2].z = 0;		vTris[2].w =  1.0f;
 		vTris[2].tu = 1.0f;					vTris[2].tv = 1.0f;		// Bottom-right corner
-		
+
 		vTris[3].x = -0.0;					vTris[3].y = (float)( nHeight-0.0 );	vTris[3].z = 0;		vTris[3].w = 1.0f;
 		vTris[3].tu = 0.0f;					vTris[3].tv = 1.0f;		// Bottom-left corner
 
@@ -1485,11 +1485,11 @@ void CTextureSurface::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurfac
 			return;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );
-		
+
 		m_pd3dVB->Unlock();
 	}
-	
-	
+
+
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, bBlend );
 	pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_FILLMODE, D3DFILL_SOLID );
@@ -1498,10 +1498,10 @@ void CTextureSurface::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurfac
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-	
+
 	if( bTest )
 	{
-		pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_NONE );		
+		pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_NONE );
 		pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_NONE );
 		pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_ZERO );
 		pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_SRCCOLOR );
@@ -1509,8 +1509,8 @@ void CTextureSurface::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurfac
 	{
 //		} else
 		{
-			pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_POINT );		
-			pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_POINT );		
+			pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_POINT );
+			pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_POINT );
 			pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_ONE );
 			pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ZERO );
 		}
@@ -1524,15 +1524,15 @@ void CTextureSurface::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurfac
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 2, D3DTSS_COLOROP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 2, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
-	
+
 
 	D3DXMATRIX matWorld;
 	D3DXMatrixIdentity( &matWorld );
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
-	
-    if( FAILED(hr = pd3dDevice->SetStreamSource(0, m_pd3dVB, 0, sizeof(SURFACE_VERTEX) )) )
-        return;
-	
+
+	if( FAILED(hr = pd3dDevice->SetStreamSource(0, m_pd3dVB, 0, sizeof(SURFACE_VERTEX) )) )
+		return;
+
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetVertexDeclaration( NULL );
 	pd3dDevice->SetPixelShader( NULL );
@@ -1553,29 +1553,29 @@ void CTextureSurface::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurfac
 void CTextureSurface::RenderTargetBlur( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pDst)
 {
 	HRESULT	hr;
-	
+
 	if( 0 )
 	{
 		SURFACE_VERTEX	vTris[4] = { 0 };
-		
+
 
 		vTris[0].x = -0.0;							vTris[0].y = -0.0;								vTris[0].z = 0;		vTris[0].w = 1.0f;
 		vTris[0].tu = 0;							vTris[0].tv = 0;		// Top-left corner
-		
-		vTris[1].x = (float)( pDst->m_nWidth-0.0 );	vTris[1].y = -0.0;								vTris[1].z = 0;		vTris[1].w = 1.0f;		
+
+		vTris[1].x = (float)( pDst->m_nWidth-0.0 );	vTris[1].y = -0.0;								vTris[1].z = 0;		vTris[1].w = 1.0f;
 		vTris[1].tu = 1.0f;							vTris[1].tv = 0.0;		// Top-right corner
-		
+
 		vTris[2].x = (float)( pDst->m_nWidth-0.0 );	vTris[2].y = (float)( pDst->m_nHeight-0.0 );	vTris[2].z = 0;		vTris[2].w =  1.0f;
 		vTris[2].tu = 1.0f;							vTris[2].tv = 1.0f;		// Bottom-right corner
-		
+
 		vTris[3].x = -0.0;							vTris[3].y = (float)( pDst->m_nHeight-0.0 );		vTris[3].z = 0;		vTris[3].w = 1.0f;
 		vTris[3].tu = 0.0f;							vTris[3].tv = 1.0f;		// Bottom-left corner
-		
+
 		//		LPDIRECT3DVERTEXBUFFER9		m_pd3dVB;
-		
+
 		HRESULT	hr;
-		
-		
+
+
 		SURFACE_VERTEX *pVertex;
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
@@ -1584,10 +1584,10 @@ void CTextureSurface::RenderTargetBlur( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSu
 			return;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );
-		
+
 		m_pd3dVB->Unlock();
 	}
-	
+
 
 
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
@@ -1597,21 +1597,21 @@ void CTextureSurface::RenderTargetBlur( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSu
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, D3DZB_FALSE );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ZERO );
 	pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_ONE );
-	
+
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_CURRENT );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP, D3DTOP_MODULATE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
-	
+
 	pd3dDevice->SetVertexDeclaration( g_ShaderBlur.m_pDecl );
-    if( FAILED(hr = pd3dDevice->SetStreamSource(0, m_pd3dVB, 0, sizeof(SURFACE_VERTEX) )) )
-        return;
-	
+	if( FAILED(hr = pd3dDevice->SetStreamSource(0, m_pd3dVB, 0, sizeof(SURFACE_VERTEX) )) )
+		return;
+
 
 	hr = g_ShaderBlur.m_pEffect->SetTechnique( "BlurTech" );
 
@@ -1624,7 +1624,7 @@ void CTextureSurface::RenderTargetBlur( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSu
 
 		pd3dDevice->SetTexture( 0, m_pTexture );
 
-		
+
 		pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2 );
 	g_ShaderBlur.EndPass();
 	g_ShaderBlur.End();
@@ -1632,12 +1632,12 @@ void CTextureSurface::RenderTargetBlur( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSu
 	pd3dDevice->SetTexture( 0, NULL );
 	pd3dDevice->SetTexture( 1, NULL );
 	pd3dDevice->SetTexture( 2, NULL );
-	
+
 
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, s_bLight );
-	
+
 }
 
 // VS, PS version.
@@ -1648,40 +1648,40 @@ void CTextureSurface::RenderTargetBlurH( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 	if( 1 )
 	{
 		SURFACE_VERTEX	vTris[4] = { 0 };
-		
+
 		int nWidth = pDst->m_nWidth;
 		int nHeight = pDst->m_nHeight;
-/*		
+/*
 		vTris[0].x = -0.0;		vTris[0].y = -0.0;		vTris[0].z = 0;		vTris[0].w = 1.0f;
 		vTris[0].tu = 0.0f;		vTris[0].tv = 0.0f;		// Top-left corner
-		
-		vTris[1].x = nWidth-0.0;	vTris[1].y = -0.0;		vTris[1].z = 0;		vTris[1].w = 1.0f;		
+
+		vTris[1].x = nWidth-0.0;	vTris[1].y = -0.0;		vTris[1].z = 0;		vTris[1].w = 1.0f;
 		vTris[1].tu = 1.0f;		vTris[1].tv = 0.0f;		// Top-right corner
-		
+
 		vTris[2].x = nWidth-0.0;	vTris[2].y = nHeight-0.0;		vTris[2].z = 0;		vTris[2].w =  1.0f;
 		vTris[2].tu = 1.0f;		vTris[2].tv = 1.0f;		// Bottom-right corner
-		
+
 		vTris[3].x = -0.0;			vTris[3].y = nHeight-0.0;		vTris[3].z = 0;		vTris[3].w = 1.0f;
 		vTris[3].tu = 0.0f;		vTris[3].tv = 1.0f;		// Bottom-left corner
 */
 		vTris[0].x = -1.0f;		vTris[0].y = +1.0f;		vTris[0].z = 0.1f;		vTris[0].w = 1.0f;
 		vTris[0].tu = 0.0f;		vTris[0].tv = 0.0f;		// Top-left corner
-		
-		vTris[1].x = +1.0f;		vTris[1].y = +1.0f;		vTris[1].z = 0.1f;		vTris[1].w = 1.0f;		
+
+		vTris[1].x = +1.0f;		vTris[1].y = +1.0f;		vTris[1].z = 0.1f;		vTris[1].w = 1.0f;
 		vTris[1].tu = 1.0f;		vTris[1].tv = 0.0f;		// Top-right corner
-		
+
 		vTris[2].x = +1.0f;		vTris[2].y = -1.0f;		vTris[2].z = 0.1f;		vTris[2].w =  1.0f;
 		vTris[2].tu = 1.0f;		vTris[2].tv = 1.0f;		// Bottom-right corner
-		
+
 		vTris[3].x = -1.0f;		vTris[3].y = -1.0f;		vTris[3].z = 0.1f;		vTris[3].w = 1.0f;
 		vTris[3].tu = 0.0f;		vTris[3].tv = 1.0f;		// Bottom-left corner
-		
-		
+
+
 		//		LPDIRECT3DVERTEXBUFFER9		m_pd3dVB;
-		
+
 		HRESULT	hr;
-		
-		
+
+
 		SURFACE_VERTEX *pVertex;
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
@@ -1690,10 +1690,10 @@ void CTextureSurface::RenderTargetBlurH( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 			return;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );
-		
+
 		m_pd3dVB->Unlock();
 	}
-	
+
 
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, FALSE );
@@ -1702,23 +1702,23 @@ void CTextureSurface::RenderTargetBlurH( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, D3DZB_FALSE );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ZERO );
 	pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_ONE );
-	
+
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_CURRENT );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP, D3DTOP_MODULATE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
-	
+
 	pd3dDevice->SetVertexDeclaration( g_BlurVS.m_pDecl );
 	pd3dDevice->SetVertexShader( g_BlurVS.m_pVS );
 	pd3dDevice->SetPixelShader( g_BlurPS.m_pPS );
-    if( FAILED(hr = pd3dDevice->SetStreamSource(0, m_pd3dVB, 0, sizeof(SURFACE_VERTEX) )) )
-        return;
-	
+	if( FAILED(hr = pd3dDevice->SetStreamSource(0, m_pd3dVB, 0, sizeof(SURFACE_VERTEX) )) )
+		return;
+
 	// Horizontal only
 	D3DXVECTOR4 vC0 = D3DXVECTOR4( -0.0009765625f, 0, 0, 0 );
 	D3DXVECTOR4 vC1 = D3DXVECTOR4(			   0, 0, 0, 0 );
@@ -1733,20 +1733,20 @@ void CTextureSurface::RenderTargetBlurH( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 	pd3dDevice->SetPixelShaderConstantF( 0, (float*)&vC0, 1 );
 	pd3dDevice->SetPixelShaderConstantF( 1, (float*)&vC1, 1 );
 	pd3dDevice->SetPixelShaderConstantF( 2, (float*)&vC2, 1 );
-	
+
 	// Vertical separately
 
 	pd3dDevice->SetTexture( 0, m_pTexture );
 	pd3dDevice->SetTexture( 1, m_pTexture );
 	pd3dDevice->SetTexture( 2, m_pTexture );
 
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_POINT );		
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_POINT );		
-	pd3dDevice->SetSamplerState( 1, D3DSAMP_MINFILTER, D3DTEXF_POINT );		
-	pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_POINT );		
-	pd3dDevice->SetSamplerState( 2, D3DSAMP_MINFILTER, D3DTEXF_POINT );		
-	pd3dDevice->SetSamplerState( 2, D3DSAMP_MAGFILTER, D3DTEXF_POINT );		
-	
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_POINT );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_POINT );
+	pd3dDevice->SetSamplerState( 1, D3DSAMP_MINFILTER, D3DTEXF_POINT );
+	pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_POINT );
+	pd3dDevice->SetSamplerState( 2, D3DSAMP_MINFILTER, D3DTEXF_POINT );
+	pd3dDevice->SetSamplerState( 2, D3DSAMP_MAGFILTER, D3DTEXF_POINT );
+
 	pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2 );
 
 	pd3dDevice->SetTexture( 0, NULL );
@@ -1756,11 +1756,11 @@ void CTextureSurface::RenderTargetBlurH( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 	pd3dDevice->SetVertexDeclaration( NULL );
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetPixelShader( NULL );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, s_bLight );
-	
+
 }
 
 // VS, PS version.
@@ -1771,40 +1771,40 @@ void CTextureSurface::RenderTargetBlurV( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 	if( 1 )
 	{
 		SURFACE_VERTEX	vTris[4] = { 0 };
-		
+
 		int nWidth = pDst->m_nWidth;
 		int nHeight = pDst->m_nHeight;
-/*		
+/*
 		vTris[0].x = -0.0;		vTris[0].y = -0.0;		vTris[0].z = 0;		vTris[0].w = 1.0f;
 		vTris[0].tu = 0.0f;		vTris[0].tv = 0.0f;		// Top-left corner
-		
-		vTris[1].x = nWidth-0.0;	vTris[1].y = -0.0;		vTris[1].z = 0;		vTris[1].w = 1.0f;		
+
+		vTris[1].x = nWidth-0.0;	vTris[1].y = -0.0;		vTris[1].z = 0;		vTris[1].w = 1.0f;
 		vTris[1].tu = 1.0f;		vTris[1].tv = 0.0f;		// Top-right corner
-		
+
 		vTris[2].x = nWidth-0.0;	vTris[2].y = nHeight-0.0;		vTris[2].z = 0;		vTris[2].w =  1.0f;
 		vTris[2].tu = 1.0f;		vTris[2].tv = 1.0f;		// Bottom-right corner
-		
+
 		vTris[3].x = -0.0;			vTris[3].y = nHeight-0.0;		vTris[3].z = 0;		vTris[3].w = 1.0f;
 		vTris[3].tu = 0.0f;		vTris[3].tv = 1.0f;		// Bottom-left corner
 */
 		vTris[0].x = -1.0f;		vTris[0].y = +1.0f;		vTris[0].z = 0.1f;		vTris[0].w = 1.0f;
 		vTris[0].tu = 0.0f;		vTris[0].tv = 0.0f;		// Top-left corner
-		
-		vTris[1].x = +1.0f;		vTris[1].y = +1.0f;		vTris[1].z = 0.1f;		vTris[1].w = 1.0f;		
+
+		vTris[1].x = +1.0f;		vTris[1].y = +1.0f;		vTris[1].z = 0.1f;		vTris[1].w = 1.0f;
 		vTris[1].tu = 1.0f;		vTris[1].tv = 0.0f;		// Top-right corner
-		
+
 		vTris[2].x = +1.0f;		vTris[2].y = -1.0f;		vTris[2].z = 0.1f;		vTris[2].w =  1.0f;
 		vTris[2].tu = 1.0f;		vTris[2].tv = 1.0f;		// Bottom-right corner
-		
+
 		vTris[3].x = -1.0f;		vTris[3].y = -1.0f;		vTris[3].z = 0.1f;		vTris[3].w = 1.0f;
 		vTris[3].tu = 0.0f;		vTris[3].tv = 1.0f;		// Bottom-left corner
-		
-		
+
+
 		//		LPDIRECT3DVERTEXBUFFER9		m_pd3dVB;
-		
+
 		HRESULT	hr;
-		
-		
+
+
 		SURFACE_VERTEX *pVertex;
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
@@ -1813,10 +1813,10 @@ void CTextureSurface::RenderTargetBlurV( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 			return;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );
-		
+
 		m_pd3dVB->Unlock();
 	}
-	
+
 
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, FALSE );
@@ -1825,23 +1825,23 @@ void CTextureSurface::RenderTargetBlurV( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, D3DZB_FALSE );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ZERO );
 	pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_ONE );
-	
+
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_CURRENT );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP, D3DTOP_MODULATE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
-	
+
 	pd3dDevice->SetVertexDeclaration( g_BlurVS.m_pDecl );
 	pd3dDevice->SetVertexShader( g_BlurVS.m_pVS );
 	pd3dDevice->SetPixelShader( g_BlurPS.m_pPS );
-    if( FAILED(hr = pd3dDevice->SetStreamSource(0, m_pd3dVB, 0, sizeof(SURFACE_VERTEX) )) )
-        return;
-	
+	if( FAILED(hr = pd3dDevice->SetStreamSource(0, m_pd3dVB, 0, sizeof(SURFACE_VERTEX) )) )
+		return;
+
 	// Horizontal only
 	D3DXVECTOR4 vC0 = D3DXVECTOR4( 0, -0.0009765625f, 0, 0 );
 	D3DXVECTOR4 vC1 = D3DXVECTOR4( 0,			  0, 0, 0 );
@@ -1857,18 +1857,18 @@ void CTextureSurface::RenderTargetBlurV( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 	pd3dDevice->SetPixelShaderConstantF( 0, (float*)&vC0, 1 );
 	pd3dDevice->SetPixelShaderConstantF( 1, (float*)&vC1, 1 );
 	pd3dDevice->SetPixelShaderConstantF( 2, (float*)&vC2, 1 );
-	
+
 	pd3dDevice->SetTexture( 0, m_pTexture );
 	pd3dDevice->SetTexture( 1, m_pTexture );
 	pd3dDevice->SetTexture( 2, m_pTexture );
 
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_POINT );		
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_POINT );		
-	pd3dDevice->SetSamplerState( 1, D3DSAMP_MINFILTER, D3DTEXF_POINT );		
-	pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_POINT );		
-	pd3dDevice->SetSamplerState( 2, D3DSAMP_MINFILTER, D3DTEXF_POINT );		
-	pd3dDevice->SetSamplerState( 2, D3DSAMP_MAGFILTER, D3DTEXF_POINT );		
-	
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_POINT );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_POINT );
+	pd3dDevice->SetSamplerState( 1, D3DSAMP_MINFILTER, D3DTEXF_POINT );
+	pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_POINT );
+	pd3dDevice->SetSamplerState( 2, D3DSAMP_MINFILTER, D3DTEXF_POINT );
+	pd3dDevice->SetSamplerState( 2, D3DSAMP_MAGFILTER, D3DTEXF_POINT );
+
 	pd3dDevice->DrawPrimitive( D3DPT_TRIANGLEFAN, 0, 2 );
 
 	pd3dDevice->SetTexture( 0, NULL );
@@ -1878,11 +1878,11 @@ void CTextureSurface::RenderTargetBlurV( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 	pd3dDevice->SetVertexDeclaration( NULL );
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetPixelShader( NULL );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING, s_bLight );
-	
+
 }
 
 
@@ -1921,7 +1921,7 @@ void CGlareLevel::DeleteDeviceObjects( void )
 {
 	g_BlurVS.DeleteDeviceObjects();
 	g_BlurPS.DeleteDeviceObjects();
-	
+
 	g_ShaderBlur.DeleteDeviceObjects();
 
 	m_Src.DeleteDeviceObjects();
@@ -1940,14 +1940,14 @@ void CGlareLevel::DeleteDeviceObjects( void )
 //
 void CGlareLevel::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferFormat, int nWidth, int nHeight )
 {
-	if( m_bActive )		return;	
+	if( m_bActive )		return;
 	HRESULT hr;
 
 	int noWidth = nWidth, noHeight = nHeight;	// Original size.
 
 	hr = m_Src.Create( pd3dDevice, backBufferFormat, nWidth, nHeight, TRUE );		// Copy of the rendered game screen
 	if( FAILED(hr) )	return;
-		
+
 	hr = m_Surface[0].Create( pd3dDevice, backBufferFormat, nWidth, nHeight );		// Memory that blurs m_Src. The final result goes into [0].
 	if( FAILED(hr) )	return;
 	hr = m_Surface[1].Create( pd3dDevice, backBufferFormat, nWidth, nHeight );
@@ -1957,7 +1957,7 @@ void CGlareLevel::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferForm
 
 	m_bActive = TRUE;
 	m_pd3dDevice = pd3dDevice;
-	
+
 }
 
 // Call this and apply it when overlaying at full screen.
@@ -1973,7 +1973,7 @@ void CGlareLevel::SetState( LPDIRECT3DDEVICE9 pd3dDevice )
 	hr = pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2, D3DTA_DIFFUSE );
 	hr = pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP, D3DTOP_MODULATE );
 		 pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
-	
+
 }
 
 void CGlareLevel::ResetState( LPDIRECT3DDEVICE9 pd3dDevice )
@@ -1997,11 +1997,11 @@ void CGlareLevel::Blur( LPDIRECT3DDEVICE9 pd3dDevice )
 	if( g_Option.m_nBloom == 0 )		return;
 
 
-	
+
 	m_Surface[0].BeginScene();
 	m_Src.RenderTargetBlur( pd3dDevice, &m_Surface[0] );		// Blur the game screen and put it in [0]
 	m_Surface[0].EndScene();
-	
+
 	int i;
 	// Repeat to increase blur strength.
 
@@ -2010,9 +2010,9 @@ void CGlareLevel::Blur( LPDIRECT3DDEVICE9 pd3dDevice )
 	for( i = 0; i < nMax; i ++ )
 	{
 		m_Surface[1].BeginScene();
-		m_Surface[0].RenderTargetBlur( pd3dDevice, &m_Surface[1] );		// 
+		m_Surface[0].RenderTargetBlur( pd3dDevice, &m_Surface[1] );		//
 		m_Surface[1].EndScene();
-		
+
 		m_Surface[0].BeginScene();
 		m_Surface[1].RenderTargetBlur( pd3dDevice, &m_Surface[0] );
 		m_Surface[0].EndScene();
@@ -2020,9 +2020,9 @@ void CGlareLevel::Blur( LPDIRECT3DDEVICE9 pd3dDevice )
 
 
 
-		
 
-	
+
+
 #endif // Client
 }
 
@@ -2045,7 +2045,7 @@ void CGlareLevel::RenderGlareEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ONE );
 	int nWidth = g_Option.m_nResWidth;
 	int nHeight = g_Option.m_nResHeight - 48;
-	float vertex2D[4][4+2] = 
+	float vertex2D[4][4+2] =
 	{
 //		{   -0.0f,  -0.0f,0,1, 0,0 },
 //		{ nWidth-0.0f,  -0.0f,0,1, 1,0 },
@@ -2067,7 +2067,7 @@ void CGlareLevel::RenderGlareEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 2, D3DTSS_COLOROP, D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 2, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
-	
+
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetVertexDeclaration( NULL );
 	pd3dDevice->SetPixelShader( NULL );
@@ -2080,13 +2080,5 @@ void CGlareLevel::RenderGlareEffect( LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetTexture( 0, NULL );
 	pd3dDevice->SetTexture( 1, NULL );
 	pd3dDevice->SetTexture( 2, NULL );
-	
+
 }
-
-
-
-
-
-
-
-

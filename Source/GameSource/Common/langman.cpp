@@ -19,8 +19,8 @@ CLangMan::~CLangMan()
 	for( ItorLanguageData Itor = m_mapLanguageData.begin(); Itor != m_mapLanguageData.end(); ++Itor )
 	{
 		PLANG_DATA pLangData = Itor->second;
-		FLERROR_ASSERT_LOG_DO( pLangData, continue, _T("[Language Manager] Language info pointer is invalid. Delete ignored") );	
-		
+		FLERROR_ASSERT_LOG_DO( pLangData, continue, _T("[Language Manager] Language info pointer is invalid. Delete ignored") );
+
 		SAFE_DELETE( pLangData );
 	}
 
@@ -31,23 +31,23 @@ CLangMan::~CLangMan()
 //---------------------------------------------------------------------------------------------
 // Load
 // param\t: lpszFileName ( currently : proplang.txt )
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CLangMan::Load( LPCTSTR lpszFileName )
 {
-	FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[Language Manager] Cannot load file.") );	
+	FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[Language Manager] Cannot load file.") );
 
 	CScanner s;
-	if( FALSE == s.Load( lpszFileName, TRUE ) ) 
-		FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[Language Manager] Failed to read with scanner.") );	
+	if( FALSE == s.Load( lpszFileName, TRUE ) )
+		FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[Language Manager] Failed to read with scanner.") );
 
 	DWORD dwLang( s.GetNumber() );	// dwLang
 
 	while( s.tok != FINISHED )
 	{
-		PLANG_DATA	pData = new LANG_DATA(); 
-		FLERROR_ASSERT_LOG_DO( pData, continue, _T("[Language Manager] Failed to create language data - language number : [%u]."), dwLang );	
-		
+		PLANG_DATA	pData = new LANG_DATA();
+		FLERROR_ASSERT_LOG_DO( pData, continue, _T("[Language Manager] Failed to create language data - language number : [%u]."), dwLang );
+
 		s.GetToken();
 		s.GetToken();	// szPath
 		FLStrcpy( pData->szPath, _countof( pData->szPath ), s.token );
@@ -133,18 +133,18 @@ BOOL CLangMan::Load( LPCTSTR lpszFileName )
 //---------------------------------------------------------------------------------------------
 // Get Lang Data
 // param	: dwLang
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 LANG_DATA const * CLangMan::GetLangData( DWORD dwLang )
 {
 	ItorLanguageData Itor = m_mapLanguageData.find( dwLang );
 
 	if( Itor == m_mapLanguageData.end() )
-		FLERROR_ASSERT_LOG_RETURN( NULL, NULL, _T("[Language Manager] Cannot find language info - [ %u ]."),  dwLang );	
-		
+		FLERROR_ASSERT_LOG_RETURN( NULL, NULL, _T("[Language Manager] Cannot find language info - [ %u ]."),  dwLang );
+
 
 	PLANG_DATA pLangData = Itor->second;
-	FLERROR_ASSERT_LOG_RETURN( pLangData, NULL, _T("[Language Manager] Language info pointer is invalid - [ %u ]."),  dwLang );	
+	FLERROR_ASSERT_LOG_RETURN( pLangData, NULL, _T("[Language Manager] Language info pointer is invalid - [ %u ]."),  dwLang );
 
 	return pLangData;
 }
@@ -153,7 +153,7 @@ LANG_DATA const * CLangMan::GetLangData( DWORD dwLang )
 //---------------------------------------------------------------------------------------------
 // Get Instance
 // param	: void
-// return	: CLangMan* 
+// return	: CLangMan*
 //---------------------------------------------------------------------------------------------
 CLangMan* CLangMan::GetInstance( void )
 {

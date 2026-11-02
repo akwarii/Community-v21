@@ -11,7 +11,7 @@
 #define		OBJSTA_FMOVE				0x00000004	// Walk forward
 #define		OBJSTA_BMOVE				0x00000005	// Walk backward
 #define		OBJSTA_LEFT					0x00000006	// Walk sideways (horizontal movement)
-#define		OBJSTA_RIGHT				0x00000007	// 
+#define		OBJSTA_RIGHT				0x00000007	//
 #define		OBJSTA_PICKUP				0x00000008	// Pick up (items, etc.).
 
 #define		OBJSTA_LMOVE				0x00000009	// Walk horizontally left
@@ -52,8 +52,8 @@
 // wand attack
 #define		OBJSTA_ATK_MAGIC1    		0x00050000	// In wand attack motion
 #define		OBJSTA_ATK_RANGE1    		0x00060000	// In ranged attack motion
-#define		OBJSTA_RANGE3				0x00070000	// 
-#define		OBJSTA_RANGE4				0x00080000	// 
+#define		OBJSTA_RANGE3				0x00070000	//
+#define		OBJSTA_RANGE4				0x00080000	//
 // melee skill
 #define		OBJSTA_ATK_MELEESKILL		0x00090000	// In melee combat skill motion
 #define		OBJSTA_ATK_RANGESKILL		0x000a0000	// In long-range combat skill motion
@@ -69,8 +69,8 @@
 //#define		OBJSTA_RANGE_ALL			0x0f000000
 // damage
 #define		OBJSTA_DMG					0x01000000	// Hit
-#define		OBJSTA_DMG_RESERVED1		0x04000000	
-#define		OBJSTA_DMG_RESERVED2		0x05000000	
+#define		OBJSTA_DMG_RESERVED1		0x04000000
+#define		OBJSTA_DMG_RESERVED2		0x05000000
 
 #define		OBJSTA_DMG_FLY				0x02000000	// Big hit - flying away
 #define		OBJSTA_DMG_DIE				0x03000000	// After big hit, flop onto the ground!
@@ -80,7 +80,7 @@
 #define		OBJSTA_DEAD					0x08000000	// Dead and sprawled state (dead state)
 #define		OBJSTA_DISAPPEAR			0x09000000	// Dying and vanishing state
 #define		OBJSTA_RESURRECTION			0x0C000000	// Resurrection 0xd = 1101
-#define		OBJSTA_DEAD_RESERVED1		0x0D000000	
+#define		OBJSTA_DEAD_RESERVED1		0x0D000000
 #define		OBJSTA_DIE_ALL				0x08000000	// Death - dead if bit 0x00800000 is on.
 #define		OBJSTA_DMG_ALL				0x0F000000	// Both hit & death
 
@@ -96,7 +96,7 @@
 
 
 
-#define		OBJSTA_ACTION_ALL			0xF0000000	// 
+#define		OBJSTA_ACTION_ALL			0xF0000000	//
 
 #define		OBJSTA_ALL	(OBJSTA_MOVE_ALL | OBJSTA_TURN_ALL | OBJSTA_LOOK_ALL | OBJSTA_JUMP_ALL | OBJSTA_ATK_ALL | OBJSTA_DMG_ALL | OBJSTA_ACTION_ALL )
 
@@ -188,7 +188,7 @@ enum OBJMSG
 enum OBJACT
 {
 	OBJACT_NONE,
-//	OBJACT_MOVETO_OBJ,	
+//	OBJACT_MOVETO_OBJ,
 //	OBJACT_MOVETO_POS,
 	OBJACT_MELEE_ATTACK,
 	OBJACT_MAGIC_ATTACK,
@@ -211,7 +211,7 @@ enum OBJACT
 #define		MVRF_EFFECT1		0x00000080		// Effect that lets each mover carry one (like Rizem..)
 #define		MVRF_NOMOVE			0x00000100		// Movement prohibited. Cannot move from the spot.
 #define		MVRF_NOATTACK		0x00000200		// Attack prohibited. Cannot use melee/wand/skill attacks or skills AttackSpeed Hack
-#define		MVRF_NOUSERITEM		0x00000400		// Item use prohibited. 
+#define		MVRF_NOUSERITEM		0x00000400		// Item use prohibited.
 #define		MVRF_NOANI			0x00000800		// Animation prohibited.
 #define		MVRF_NOACTION		(MVRF_NOMOVE | MVRF_NOATTACK | MVRF_NOUSERITEM)		// Action prohibited ( movement/attack/skill/item combined )
 #define		MVRF_FREEZE			(MVRF_NOANI | MVRF_NOACTION)	// Both animation and all actions stop.

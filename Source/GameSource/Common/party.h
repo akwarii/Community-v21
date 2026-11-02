@@ -19,7 +19,7 @@
 // #define PARTY_FORTUNECIRCLE_MODE\t1\t// Fortune Circle state\t: unique drop chance
 // #define PARTY_STRETCHING_MODE\t\t2\t// Stretching state\t: rest x2 : leader assist x3
 // #define PARTY_GIFTBOX_MODE\t\t\t3\t// Gift Box state  : item amount x2
-// 
+//
 // //sun: 12, Parskill item modification
 // #define PARTY_PARSKILL_MODE\t\t\t4\t// parskill state  : usable even when far from the leader
 // #define MAX_PARTYMODE				5
@@ -96,7 +96,7 @@ public:
 	int		m_nSizeofMember;						// Number of party members\t( 2 ~ 8 )
 	LONG	m_nLevel, m_nExp, m_nPoint;				// Party level, experience, points
 	int		m_nTroupsShareExp, m_nTroupeShareItem;	// Experience distribution method, item distribution method
-	
+
 	int		m_nReferens;							// Party to search for withdrawal 10 minutes after leaving the game while still in a party
 	DWORD	m_dwModeTime[MAX_PARTYMODE];				// Mode time
 	u_long	m_nGetItemPlayerId;						// Character who obtained the item
@@ -135,8 +135,8 @@ public:
 #ifndef __CORESERVER
 	CMover* GetLeader( void ) const;
 #endif // __CORESERVER
-//	FLWSUser	*GetMember( int nIdx ) 
-		
+//	FLWSUser	*GetMember( int nIdx )
+
 	void	SetPartyId( u_long uPartyId )		{	 m_uPartyId = uPartyId ;	}
 //sun: 11, Character info integration
 	BOOL	NewMember( u_long uPlayerId );

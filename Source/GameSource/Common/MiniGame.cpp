@@ -42,7 +42,7 @@ CMiniGame::CMiniGame()
 	KawibawiboResult.nYou	= BAWI;
 	KawibawiboResult.nResult = KAWIBAWIBO_WIN;
 	m_vecKawibawiboResult.push_back( KawibawiboResult );
-	
+
 	m_nBetMinPenya = 1000000;
 	m_nBetMaxPenya = 100000000;
 	m_nMultiple = 5;
@@ -104,7 +104,7 @@ int CMiniGame::Result_Kawibawibo( FLWSUser* pUser )
 
 			aLogItem.WorldId = pUser->GetWorld()->GetID();
 			aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-			
+
 			g_DPSrvr.OnLogItem( aLogItem );
 			return KAWIBAWIBO_LOST;
 		}
@@ -120,7 +120,7 @@ int CMiniGame::Result_Kawibawibo( FLWSUser* pUser )
 
 			aLogItem.WorldId = pUser->GetWorld()->GetID();
 			aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-			
+
 			g_DPSrvr.OnLogItem( aLogItem );
 			return KAWIBAWIBO_DRAW;
 		}
@@ -135,7 +135,7 @@ int CMiniGame::Result_Kawibawibo( FLWSUser* pUser )
 
 			aLogItem.WorldId = pUser->GetWorld()->GetID();
 			aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-			
+
 			g_DPSrvr.OnLogItem( aLogItem );
 			return KAWIBAWIBO_LOST;
 		}
@@ -159,7 +159,7 @@ BOOL CMiniGame::ResultItem_Kawibawibo( FLWSUser* pUser )
 {
 	if( 0 >= pUser->m_nKawibawiboWin )
 		return FALSE;
-	
+
 	__KAWIBAWIBO Kawibawibo = FindKawibawibo( pUser->m_nKawibawiboWin );
 	if( Kawibawibo.nItemCount != 0 )	// Item count cannot be 0
 	{
@@ -183,7 +183,7 @@ BOOL CMiniGame::ResultItem_Kawibawibo( FLWSUser* pUser )
 		if( pUser->CreateItem( &itemElem ) )
 		{
 			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "KAWIBAWIBO_PRIZE" );
-			pUser->AddKawibawiboResult( KAWIBAWIBO_GETITEM, aLogItem.Gold_1, Kawibawibo.dwItemId, Kawibawibo.nItemCount );		
+			pUser->AddKawibawiboResult( KAWIBAWIBO_GETITEM, aLogItem.Gold_1, Kawibawibo.dwItemId, Kawibawibo.nItemCount );
 		}
 		else
 		{
@@ -237,7 +237,7 @@ BOOL CMiniGame::ResultItem_Reassemble( FLWSUser* pUser )
 {
 	// Get an item according to the item payout probability.
 	__ITEMGAME ItemGame = GetReassembleRandomItem();
-	
+
 	FLItemElem itemElem;
 	itemElem.m_dwItemId = ItemGame.dwItemId;
 	itemElem.m_nItemNum	= ItemGame.nItemCount;
@@ -297,7 +297,7 @@ int CMiniGame::Result_Alphabet( FLWSUser* pUser, OBJID* objItemId, int nCount, i
 	// Check for a match (checked in the inventory)
 	if( nQuestionID < 0 || nQuestionID >= (int)( m_vecAlphabet.size() ) )
 		return ALPHABET_FAILED;
-	
+
 	CString strWord;
 	FLItemElem* pItemElem;
 	std::map<OBJID, int> map_Item;
@@ -306,7 +306,7 @@ int CMiniGame::Result_Alphabet( FLWSUser* pUser, OBJID* objItemId, int nCount, i
 		pItemElem	= (FLItemElem*)pUser->m_Inventory.GetAtId( objItemId[i] );
 		if( !IsUsableItem( pItemElem ) )
 			return ALPHABET_FAILED;
-		
+
 		std::map<OBJID, int>::iterator it = map_Item.find( objItemId[i] );
 		if( it == map_Item.end() )
 			it = map_Item.insert( make_pair( objItemId[i], 1 ) ).first;
@@ -318,7 +318,7 @@ int CMiniGame::Result_Alphabet( FLWSUser* pUser, OBJID* objItemId, int nCount, i
 			FLERROR_LOG( PROGRAM_NAME, _T( "ItemNum - %d, %d" ), pItemElem->m_nItemNum, it->second );
 			return ALPHABET_FAILED;
 		}
-	
+
 		char chAlphabet = GetCharacter( pItemElem->GetProp()->dwID );
 		strWord += chAlphabet;
 	}
@@ -337,7 +337,7 @@ int CMiniGame::Result_Alphabet( FLWSUser* pUser, OBJID* objItemId, int nCount, i
 	aLogItem.Gold2 = pUser->GetGold();
 	aLogItem.Gold_1 = -m_nPayPenya;
 	g_DPSrvr.OnLogItem( aLogItem );
-	
+
 	for( int i=0; i<nCount; ++i )
 	{
 		/*
@@ -351,15 +351,15 @@ int CMiniGame::Result_Alphabet( FLWSUser* pUser, OBJID* objItemId, int nCount, i
 		aLogItem.Gold_1 = -m_nPayPenya;
 		g_DPSrvr.OnLogItem( aLogItem, pItemElem[i], 1 );
 		*/
-		
+
 		pUser->RemoveItem( objItemId[i], 1 );
 	}
-	
+
 	// Check whether the word is the correct answer
 	__ALPHABET temp = m_vecAlphabet.at( nQuestionID );
 	if( strWord == temp.strWord )
 		return nQuestionID;
-	
+
 	return ALPHABET_FAILED;
 }
 
@@ -385,7 +385,7 @@ CMiniGame::__ITEMGAME CMiniGame::GetAlphabetRandomItem( int nNum )
 			if( nRandom < nSum )
 				return temp;
 		}
-	}		
+	}
 	return alphabet.vecItem.at( 0 );
 }
 
@@ -393,7 +393,7 @@ void CMiniGame::OpenWnd_Alphabet( FLWSUser* pUser )
 {
 	int nRandom = xRandom( m_vecAlphabet.size() );
 	int nPublicAlphabet = m_vecAlphabet.at( nRandom ).nPublic;
-	pUser->AddAlphabetOpenWnd( nRandom, nPublicAlphabet-1, GetPublicCharacter( nRandom, nPublicAlphabet ), 
+	pUser->AddAlphabetOpenWnd( nRandom, nPublicAlphabet-1, GetPublicCharacter( nRandom, nPublicAlphabet ),
 								m_vecAlphabet.at( nRandom ).strQuestion );
 }
 
@@ -401,7 +401,7 @@ BOOL CMiniGame::ResultItem_Alphabet( FLWSUser* pUser, int nNum )
 {
 	// Get an item according to the item payout probability.
 	__ITEMGAME ItemGame = GetAlphabetRandomItem( nNum );
-	
+
 	FLItemElem itemElem;
 	itemElem.m_dwItemId = ItemGame.dwItemId;
 	itemElem.m_nItemNum	= ItemGame.nItemCount;
@@ -412,7 +412,7 @@ BOOL CMiniGame::ResultItem_Alphabet( FLWSUser* pUser, int nNum )
 	else
 		itemElem.m_nHitPoint	= 0;
 	itemElem.m_bCharged = pItemProp->bCharged;
-	
+
 	LogItemInfo aLogItem;
 	if( pUser->CreateItem( &itemElem ) )
 	{
@@ -430,7 +430,7 @@ BOOL CMiniGame::ResultItem_Alphabet( FLWSUser* pUser, int nNum )
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
 	g_DPSrvr.OnLogItem( aLogItem, &itemElem, ItemGame.nItemCount );
-	
+
 	return TRUE;
 }
 
@@ -439,7 +439,7 @@ void CMiniGame::OpenWnd_FiveSystem( FLWSUser* pUser )
 	// Need to reset pUser->m_nBetFiveSystem[]
 	for(int i=0; i<6; ++i )
 		pUser->m_nBetFiveSystem[i] = 0;
-	
+
 	pUser->AddFiveSystemOpenWnd( m_nBetMinPenya, m_nBetMaxPenya, m_nMultiple );
 }
 
@@ -453,11 +453,11 @@ void CMiniGame::DestroyWnd_FiveSystem( FLWSUser* pUser )
 		nPenya += pUser->m_nBetFiveSystem[i];
 		pUser->m_nBetFiveSystem[i] = 0;
 	}
-	
+
 	// When ending without any bid amount (no log)
 	if( nPenya <= 0 )
 		return;
-	
+
 	if( pUser->CheckUserGold( nPenya, true ) == false )
 	{
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "FIVESYSTEM_CANCEL_POST" );
@@ -478,7 +478,7 @@ void CMiniGame::DestroyWnd_FiveSystem( FLWSUser* pUser )
 	aLogItem.Gold2 = pUser->GetGold();
 	FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 	aLogItem.kLogItem.nQuantity = nPenya;
-	g_DPSrvr.OnLogItem( aLogItem );	
+	g_DPSrvr.OnLogItem( aLogItem );
 }
 
 int CMiniGame::Bet_FiveSystem( FLWSUser* pUser, int nBetNum, int nBetPenya )
@@ -496,7 +496,7 @@ int CMiniGame::Bet_FiveSystem( FLWSUser* pUser, int nBetNum, int nBetPenya )
 	// When outside the range of minimum and maximum bid (already checked on the Client..)
 	if( ( nBetPenya < m_nBetMinPenya || nBetPenya > m_nBetMaxPenya ) && nBetPenya != 0 )
 		return FIVESYSTEM_NOTENOUGH;
-	
+
 	// Check whether the bid or re-bid amount is insufficient
 	DWORD nGold = pUser->GetGold() + pUser->m_nBetFiveSystem[nBetNum];
 	if( (int)( nGold ) < nBetPenya )
@@ -516,7 +516,7 @@ int CMiniGame::Bet_FiveSystem( FLWSUser* pUser, int nBetNum, int nBetPenya )
 			bAddGold = FALSE;
 		}
 	}
-	
+
 	if( bAddGold )
 		pUser->AddGold( pUser->m_nBetFiveSystem[nBetNum] - nBetPenya );
 
@@ -551,12 +551,12 @@ int CMiniGame::Result_FiveSystem( FLWSUser* pUser )
 		else if( pUser->m_nBetFiveSystem[i] == nMaxBet )
 			++nMaxCount;
 	}
-		
+
 	if( nMaxCount == 6 )	nMaxCount = 0;
 
 	std::map<int, __FIVESYSTEM>::iterator it = m_mapFiveSystem.find( nMaxCount );
 	if( it == m_mapFiveSystem.end() )	return 0;
-	
+
 	__FIVESYSTEM prob = it->second;
 
 	int nRandom = xRandom( 1000000 );
@@ -579,7 +579,7 @@ int CMiniGame::Result_FiveSystem( FLWSUser* pUser )
 BOOL CMiniGame::ResultPenya_FiveSystem( FLWSUser* pUser, int nResult )
 {
 	int SetPenya = pUser->m_nBetFiveSystem[nResult] * m_nMultiple;
-	
+
 	// Reset bid amount
 	for( int i=0; i<6; ++i )
 		pUser->m_nBetFiveSystem[i] = 0;
@@ -605,13 +605,13 @@ BOOL CMiniGame::ResultPenya_FiveSystem( FLWSUser* pUser, int nResult )
 	FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 	aLogItem.kLogItem.nQuantity = SetPenya;
 	g_DPSrvr.OnLogItem( aLogItem );
-	
+
 	pUser->AddFiveSystemResult( nResult, SetPenya );
-	
+
 	return TRUE;
 }
 
-				
+
 CMiniGame::__KAWIBAWIBO CMiniGame::FindKawibawibo( int nWinCount )
 {
 	__KAWIBAWIBO Kawibawibo;
@@ -620,13 +620,13 @@ CMiniGame::__KAWIBAWIBO CMiniGame::FindKawibawibo( int nWinCount )
 	{
 		if( nKawiBawiBo_MaxWin < nUserWin )
 			nUserWin = nKawiBawiBo_MaxWin;
-		
+
 		std::map<int, __KAWIBAWIBO>::iterator it = m_mapKawiBawiBo.find( nUserWin );
 		if( it != m_mapKawiBawiBo.end() )
 			Kawibawibo = it->second;
 	}
-	
-	return Kawibawibo;	
+
+	return Kawibawibo;
 }
 #endif // __WORLDSERVER
 
@@ -661,7 +661,7 @@ BOOL CMiniGame::Load_Alphabet()
 	}
 
 	s.Free();
-	
+
 	if( !s.Load( "MiniGame_Alphabet.txt", 0 ) )
 		return FALSE;
 
@@ -687,7 +687,7 @@ BOOL CMiniGame::Load_Alphabet()
 				Alpabet.strQuestion = it->second;
 			else
 				FLERROR_LOG( PROGRAM_NAME, _T( "Non-existent question ID -> %s" ), s.Token.GetString() );
-			
+
 			s.GetToken();	// {
 			s.GetToken();
 			while( *s.token != '}' )
@@ -707,7 +707,7 @@ BOOL CMiniGame::Load_Alphabet()
 			m_vecAlphabet.push_back( Alpabet );
 		}
 		s.GetToken();
-	}	
+	}
 	return TRUE;
 }
 
@@ -715,19 +715,19 @@ BOOL CMiniGame::Load_Alphabet()
 BOOL CMiniGame::Load_KawiBawiBo()
 {
 	CScanner s;
-	
+
 	if( !s.Load( "MiniGame_KawiBawiBo.txt", 0 ) )
 		return FALSE;
-	
+
 	s.GetToken();
-	
+
 	int nMaxWin = 0;
 	while( s.tok != FINISHED )
 	{
 		if( s.Token == _T( "SENDITEM" ))
 		{
 			__KAWIBAWIBO	KawiBawiBo;
-		
+
 			int nWinCount = s.GetNumber();
 			KawiBawiBo.dwDraw	= s.GetNumber();
 			KawiBawiBo.dwLost	= s.GetNumber();
@@ -748,7 +748,7 @@ BOOL CMiniGame::Load_KawiBawiBo()
 				nMaxWin = nWinCount;
 		}
 		s.GetToken();
-	}	
+	}
 
 	nKawiBawiBo_MaxWin = nMaxWin;
 	return TRUE;
@@ -757,12 +757,12 @@ BOOL CMiniGame::Load_KawiBawiBo()
 BOOL CMiniGame::Load_FiveSystem()
 {
 	CScanner s;
-	
+
 	if( !s.Load( "MiniGame_FiveSystem.txt", 0 ) )
 		return FALSE;
 
 	s.GetToken();
-	
+
 	while( s.tok != FINISHED )
 	{
 		if( s.Token == _T( "MINPENYA" ) )
@@ -790,7 +790,7 @@ BOOL CMiniGame::Load_FiveSystem()
 		}
 
 		s.GetToken();
-	}	
+	}
 	return TRUE;
 
 }
@@ -799,13 +799,13 @@ BOOL CMiniGame::Load_FiveSystem()
 BOOL CMiniGame::Load_Reassemble()
 {
 	CScanner s;
-	
+
 	if( !s.Load( "MiniGame_Reassemble.txt", 0 ) )
 		return FALSE;
 
 	s.GetToken();
-	
-	
+
+
 	while( s.tok != FINISHED )
 	{
 		if( s.Token == _T( "CARD" ) )
@@ -823,7 +823,7 @@ BOOL CMiniGame::Load_Reassemble()
 				// Make sure no more than 9 go in..
 				if( m_vecReassembleCard.size() <= 9 )
 					m_vecReassembleCard.push_back( dwCard );
-		
+
 				s.GetToken();
 			}
 		}
@@ -847,6 +847,6 @@ BOOL CMiniGame::Load_Reassemble()
 			}
 		}
 		s.GetToken();
-	}	
+	}
 	return TRUE;
 }

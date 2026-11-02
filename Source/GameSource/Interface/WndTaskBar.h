@@ -37,7 +37,7 @@ public:
 	void SetState(BOOL bHighlight); // Sets the highlighting state of a button control
 	int  GetCheck() const; // Retrieves the check state of a button control.
 	void SetCheck(int nCheck); // Sets the check state of a button control.
-	void SetString(CString strSndEffect); 
+	void SetString(CString strSndEffect);
 	BOOL IsHighLight() { return m_bHighLight; }
 	void SetFontColor     (DWORD dwColor) { m_nFontColor      = (DWORD)dwColor; }
 	void SetPushColor     (DWORD dwColor) { m_nPushColor      = (DWORD)dwColor; }
@@ -52,20 +52,20 @@ public:
 	void SetPushPoint(int x,int y) { m_ptPush = CPoint(x,y); }
 	*/
 };
-class CWndQuickList : public CWndNeuz 
-{ 
-public: 
-	CWndQuickList(); 
-	~CWndQuickList(); 
+class CWndQuickList : public CWndNeuz
+{
+public:
+	CWndQuickList();
+	~CWndQuickList();
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 };
 
 //////////////////////////////////////////////////////////////////////////////////////
@@ -88,7 +88,7 @@ public:
 	CWndButton     m_wndQuickListDn;
 	SHORTCUT       m_aSlotApplet[ MAX_SLOT_APPLET ]; // 1 ~ 20
 	SHORTCUT       m_aSlotItem  [ MAX_SLOT_ITEM_COUNT ][ MAX_SLOT_ITEM ]; // 1 ~ 0(10)
-	
+
 	SHORTCUT       m_aSlotQueue [ MAX_SLOT_QUEUE  ];
 	LPSHORTCUT     m_paSlotItem;
 	LPSHORTCUT     m_pSelectShortcut;
@@ -119,7 +119,7 @@ public:
 	BOOL SetShortcut( int nIndex, DWORD dwShortcut, DWORD dwType, DWORD dwId, CTexture* pTexture = NULL, int nWhere = 0 );
 	void OnEndSkill( void );
 	BOOL RemoveDeleteObj();
-	
+
 	virtual BOOL SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CTexture* pTexture = NULL );
 	virtual void RemoveSkillQueue( int nIndex, BOOL bSend = TRUE );
 	virtual LPSHORTCUT Select( CPoint point );
@@ -130,7 +130,7 @@ public:
 	virtual void TurnPage( BOOL bRight = TRUE )	{ }
 	virtual void SyncActionSlotReady( )		{ }
 	virtual void AllVisible( BOOL bVisible ) { }
-	
+
 	BOOL IsLockedActionSlot( )				{ return m_bLockActionSlot; }
 	void LockActionSlot( BOOL bLock )		{ m_bLockActionSlot = bLock; }
 
@@ -158,14 +158,14 @@ public:
 	virtual void Serialize( CAr & ar );
 
 	void	SetTaskBarTexture( LPSHORTCUT pShortcut );
-	
+
 	HRESULT	RestoreDeviceObjects();
 	HRESULT InvalidateDeviceObjects();
 	HRESULT DeleteDeviceObjects();
 
 protected:
 	void RenderOutLineLamp(int x, int y, int num, DWORD size);
-	
+
 };
 //////////////////////////////////////////////////////////////////////////////////////
 // Task bar menu
@@ -253,20 +253,20 @@ public:
 	virtual HRESULT DeleteDeviceObjects();
 
 	//message
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 
 	int GetSlotIndex( CPoint kPt );
 	void CustomInit( );
-	void Start( BOOL bPassed = FALSE );	
-	void Rotate( int nDegree = 60 ); //360 
+	void Start( BOOL bPassed = FALSE );
+	void Rotate( int nDegree = 60 ); //360
 	void Rewind( );
 
 	void RemoveSkillQueue( int nIndex, BOOL bSend = TRUE );
 	BOOL SetSkillQueue( int nIndex, DWORD dwType, DWORD dwId, CTexture* pTexture = NULL );
 	void SyncActionSlotReady( );
 	void OnDraw_Effect( C2DRender* p2DRender, float fFrameUp );
-	
+
 protected:
 	void End( );
 	void ReadyToUse( );			// Make it usable!
@@ -283,7 +283,7 @@ protected:
 	int m_nTargetDegree;		//Target Degree
 	int m_nOnSlot;				//Slot number the mouse is over
 	float m_fCoolTime;
-	int m_nCurrIndex;			
+	int m_nCurrIndex;
 
 	BOOL m_bRunning;			// Own activation effect in progress
 	BOOL m_bReadyToActive;		//If a packet arrives during activation, prepare it so it can be used right away..
@@ -297,15 +297,15 @@ protected:
 	CTexture m_kTexCircleSlot;
 	CTexture m_kTexDecoration1;
 	CTexture m_kTexSlotEff1;
-	
+
 	//Equip and unequip effect
 	CTexture m_kTexSlotEff2;
 	int m_nEff2;
 	int m_nEff2_Slot;
-	
+
 	//Activation effect
 	int m_nEff3;
-	CTexture m_kTexSlotEff3; 
+	CTexture m_kTexSlotEff3;
 	CTexture m_kTexSlotEff4;
 	BOOL m_bReadyFireEffect;			//Effect at the point when a single skill is activated during activation
 	BOOL m_bUpdateSlot;
@@ -317,15 +317,15 @@ protected:
 	int m_nEff6;
 	int m_nEff7;
 	BOOL m_bRadySlotEffect;		//Reactivation effect after cooltime completes
-	
-	CTexture m_kTexRTarget_Skill;				//6 kinds of skill icons		
+
+	CTexture m_kTexRTarget_Skill;				//6 kinds of skill icons
 	CTexture m_kTexRTarget_Final;				//Combine the final slot picture with the last result
 
 	BOOL m_bInitialized;	// for device reset
 };
 
 // CWndTaskBar_HUD expansion ( left )
-class CWndTaskBar_HUD_EX1 : public CWndNeuz		
+class CWndTaskBar_HUD_EX1 : public CWndNeuz
 {
 public:
 	CWndTaskBar_HUD_EX1();
@@ -344,10 +344,10 @@ public:
 	virtual void OnMouseWndSurface( CPoint point );
 	virtual void SetFocus();
 	virtual void OnSize( UINT nType, int cx, int cy );
-	virtual BOOL IsPickupSpace( CPoint point ); 
+	virtual BOOL IsPickupSpace( CPoint point );
 
 	//message
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 
 	BOOL		SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point );			//OnDropIcon sub
@@ -372,7 +372,7 @@ protected:
 	CRect m_kOrgRect;
 	BOOL m_bReady;
 	BOOL m_bPullMinMax;		//-_-for click
-	
+
 	CTexture m_kTexSlot;
 	int m_nMaxViewSlot;			//Maximum slot index currently shown
 	LPSHORTCUT     m_paSlotItem;
@@ -395,10 +395,10 @@ public:
 	virtual void OnLButtonUp(UINT nFlags, CPoint point);
 	virtual void OnMouseMove(UINT nFlags, CPoint point);
 	virtual void OnRButtonUp(UINT nFlags, CPoint point);
-	virtual BOOL IsPickupSpace( CPoint point ); 
+	virtual BOOL IsPickupSpace( CPoint point );
 
 	//message
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 
 	BOOL		SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point );			//OnDropIcon sub
@@ -437,10 +437,10 @@ public:
 	virtual void OnLButtonDown(UINT nFlags, CPoint point);
 	virtual void OnLButtonUp(UINT nFlags, CPoint point);
 	virtual void OnMouseMove(UINT nFlags, CPoint point);
-	virtual BOOL IsPickupSpace( CPoint point ); 
+	virtual BOOL IsPickupSpace( CPoint point );
 
 	//message
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 
 	BOOL		SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point );			//OnDropIcon sub
@@ -477,7 +477,7 @@ public:
 	};
 	CWndTaskBar_HUD();
 	virtual ~CWndTaskBar_HUD();
-	
+
 	virtual	void OnInitialUpdate();
 	virtual BOOL Initialize(CWndBase* pWndParent = NULL, DWORD dwWndId = 0);
 
@@ -485,7 +485,7 @@ public:
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual void OnDestroyChildWnd( CWndBase* pWndChild );
 	virtual BOOL OnDropIcon( LPSHORTCUT pShortcut, CPoint point = 0 );
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 	virtual void OnMouseWndSurface( CPoint point );
 	virtual void OnRButtonUp(UINT nFlags, CPoint point);
@@ -521,9 +521,9 @@ public:
 	//Automatically sets the pages of the children too
 	virtual void SetItemSlot( int nSlot );
 	virtual void TurnPage( BOOL bRight = TRUE );
-	
+
 	void SetLock( BOOL bLock );
-	
+
 	//order to child
 	void Rotate( int nAngle = 60 );
 	void Rewind( );
@@ -542,7 +542,7 @@ protected:
 	CWndTaskBar_HUD_EX2* m_pWndEX2[2];
 	CWndTaskBar_HUD_EX3* m_pWndEX3;
 
-	DWORD m_dwSlotIDs[ HUD_ITEMSLOT_MAX ]; 
+	DWORD m_dwSlotIDs[ HUD_ITEMSLOT_MAX ];
 
 	int m_nExtendPage;
 	BOOL m_bLock;
@@ -553,12 +553,12 @@ protected:
 		CPoint _kPt;
 		BOOL _bVisible;
 	};
-	INFOCHILD m_kSavedInfo[ 4 ];		//using client 
+	INFOCHILD m_kSavedInfo[ 4 ];		//using client
 
 	//Solt effects
 	CTexture m_texOnSlot;
 	CTexture m_texUsingSlot;
-	
+
 	//gauge
 	CTexture m_texGau_HP;
 	CTexture m_texGau_MP;
@@ -572,4 +572,3 @@ protected:
 };
 
 #endif // !defined(AFX_WNDTASKBAR_H__A93F3186_63D6_43C1_956F_EC8691E0C7D9__INCLUDED_)
-

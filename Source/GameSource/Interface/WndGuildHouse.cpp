@@ -16,24 +16,24 @@ CWndGHMainMenu::~CWndGHMainMenu( )
 	// Leave the guild house.
 	CWndBase* pWnd = NULL;
 	pWnd = (CWndGuildHousing*)g_WndMng.GetApplet( APP_GH_FURNITURE_STORAGE );
-	if( pWnd )	
-		pWnd->Destroy( ); 
+	if( pWnd )
+		pWnd->Destroy( );
 
 	pWnd = (CWndGuild*)g_WndMng.GetApplet( APP_GUILD );
-	if( pWnd )	
-		pWnd->Destroy( ); 
+	if( pWnd )
+		pWnd->Destroy( );
 
-	if( g_WndMng.m_pWndGuildBank )	
-		SAFE_DELETE( g_WndMng.m_pWndGuildBank ); 
+	if( g_WndMng.m_pWndGuildBank )
+		SAFE_DELETE( g_WndMng.m_pWndGuildBank );
 
 	if( GuildDeploy()->IsReady( ) )
 		GuildDeploy()->EndDeploy( );
 }
 
-BOOL CWndGHMainMenu::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
+BOOL CWndGHMainMenu::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 {
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GH_MAIN, 0, CPoint( 0, 0 ), NULL );
-} 
+}
 
 void CWndGHMainMenu::OnInitialUpdate()
 {
@@ -54,35 +54,35 @@ BOOL CWndGHMainMenu::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_BTN_SETUPPOWER:	//Permission
 		{
 			CWndGuild* pWnd = (CWndGuild*)g_WndMng.GetApplet( APP_GUILD );
-			if( pWnd )	
-				pWnd->Destroy( ); 
-			else		
+			if( pWnd )
+				pWnd->Destroy( );
+			else
 			{
-				g_WndMng.CreateApplet( APP_GUILD ); 
+				g_WndMng.CreateApplet( APP_GUILD );
 				pWnd = (CWndGuild*)g_WndMng.GetApplet( APP_GUILD );
 				FLASSERT( pWnd );
 
 				pWnd->SetCurTab( 4 ); //To the permission tab!
 			}
 		}
-		
-		break;	
 
-	case WIDC_BTN_FURNITURE:	//Furniture window 		
+		break;
+
+	case WIDC_BTN_FURNITURE:	//Furniture window
 		{
 			CWndGuildHousing* pWnd = (CWndGuildHousing*)g_WndMng.GetApplet( APP_GH_FURNITURE_STORAGE );
-			if( pWnd )	
+			if( pWnd )
 			{
 				if( pWnd->IsSection( CWndGuildHousing::GS_FURNITURE ) )
-					pWnd->Destroy( ); 
-				else 
+					pWnd->Destroy( );
+				else
 				if( pWnd->IsSection( CWndGuildHousing::GS_TELEPORTER ) )			//Since it uses the same window as the teleporter, kill the teleporter window and open the furniture window.
 					pWnd->InitBySection( CWndGuildHousing::GS_FURNITURE );
-				
+
 			}
-			else		
-			{ 
-				g_WndMng.CreateApplet( APP_GH_FURNITURE_STORAGE ); 
+			else
+			{
+				g_WndMng.CreateApplet( APP_GH_FURNITURE_STORAGE );
 				CWndGuildHousing* pWnd = (CWndGuildHousing*)g_WndMng.GetApplet( APP_GH_FURNITURE_STORAGE );
 				FLASSERT( pWnd );
 
@@ -92,11 +92,11 @@ BOOL CWndGHMainMenu::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 
-	case WIDC_BTN_STORAGE:		//Storage		
+	case WIDC_BTN_STORAGE:		//Storage
 		{
- 			if( g_WndMng.m_pWndGuildBank )	
+ 			if( g_WndMng.m_pWndGuildBank )
 			{
-				g_DPlay.SendCloseGuildBankWnd(); 
+				g_DPlay.SendCloseGuildBankWnd();
 				g_WndMng.m_pWndGuildBank->Destroy( );
 				g_WndMng.m_pWndGuildBank = NULL;
 			}
@@ -106,22 +106,22 @@ BOOL CWndGHMainMenu::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			break;
 		}
 
-		break;	
+		break;
 
-	case WIDC_BTN_TELEPORTER:	//Teleporter 
+	case WIDC_BTN_TELEPORTER:	//Teleporter
 		{
 			CWndGuildHousing* pWnd = (CWndGuildHousing*)g_WndMng.GetApplet( APP_GH_FURNITURE_STORAGE );
-			if( pWnd ) 
+			if( pWnd )
 			{
 				if( pWnd->IsSection( CWndGuildHousing::GS_TELEPORTER ) )
-					pWnd->Destroy( ); 
+					pWnd->Destroy( );
 				else
 				if( pWnd->IsSection( CWndGuildHousing::GS_FURNITURE ) )
 					pWnd->InitBySection( CWndGuildHousing::GS_TELEPORTER );
 			}
-			else				
+			else
 			{
-				g_WndMng.CreateApplet( APP_GH_FURNITURE_STORAGE ); 
+				g_WndMng.CreateApplet( APP_GH_FURNITURE_STORAGE );
 				pWnd = (CWndGuildHousing*)g_WndMng.GetApplet( APP_GH_FURNITURE_STORAGE );
 				FLASSERT( pWnd );
 
@@ -130,31 +130,31 @@ BOOL CWndGHMainMenu::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 
-	case WIDC_BTN_UPKEEP:		//Upkeep 
+	case WIDC_BTN_UPKEEP:		//Upkeep
 		{
 			BOOL bAuthority = FALSE;
 			CGuild* pGuild = g_pPlayer->GetGuild( );
 			if( pGuild )
 				bAuthority = pGuild->IsAuthority( g_pPlayer->m_idPlayer, PF_GUILDHOUSE_UPKEEP );
 
-			if( !bAuthority )		//If there is no upkeep permission 
+			if( !bAuthority )		//If there is no upkeep permission
 			{
 				g_WndMng.PutString( GETTEXT( TID_GAME_GUILDHOUSE_TAX_LEVEL ) );
 				break;
 			}
-	
+
 
 			if( !g_WndMng.m_pWndUpkeep )
 			{
 				g_WndMng.m_pWndUpkeep = new CWndGHUpkeep;
 				g_WndMng.m_pWndUpkeep->Initialize(&g_WndMng, APP_CONFIRM_BUY_);
-				
+
 			}else
 			{
 				g_WndMng.m_pWndUpkeep->Destroy( );
 				g_WndMng.m_pWndUpkeep = NULL;
 			}
-		
+
 		}
 		break;
 
@@ -175,12 +175,12 @@ BOOL CWndGHMainMenu::Process()
 		return FALSE;
 
 	time_t	t = (time_t)GuildHouse->GetUpkeepTime() - time_null();
-	if(t < 0)	
+	if(t < 0)
 	{
 		pEndTime->SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_EXPIRATION ) );
 		return TRUE;
 	}
-		
+
 	CTimeSpan	ts( t );
 	static CString	strDays, strHours, strMins, strSecs;
 	CString strBind;
@@ -249,17 +249,17 @@ HRESULT CWndGHTeleporter::DeleteDeviceObjects()
 }
 
 
-BOOL CWndGHTeleporter::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGHTeleporter::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GH_TELEPORTER, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-void CWndGHTeleporter::OnInitialUpdate()	
+void CWndGHTeleporter::OnInitialUpdate()
 {
 	CWndNeuz::OnInitialUpdate();
 
 	RestoreDeviceObjects();
-	
+
 	m_pOK = (CWndButton*)GetDlgItem( WIDC_BUTTON_OK );
 	m_pFire = (CWndButton*)GetDlgItem( WIDC_BUTTON_FIRE );
 
@@ -287,7 +287,7 @@ BOOL CWndGHTeleporter::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 {
 	switch( nID )
 	{
-	case WIDC_BUTTON_OK:			
+	case WIDC_BUTTON_OK:
 		{
 			HOUSING_ITEM& kItem = m_cWndItems[ m_nSelectedSlot ];
 			if( EMPTY_SLOT == kItem.m_nType )
@@ -295,14 +295,14 @@ BOOL CWndGHTeleporter::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 
 			GH_Fntr_Info* pItem = GuildHouse->GetFurnitureInfoPtr( kItem.m_nSlotIndex );
 			FLASSERT( pItem );
-			
+
 			GuildHouse->SendClientToWorld( GUILDHOUSE_PCKTTYPE_SETUP, *pItem, kItem.m_nSlotIndex );
 
 			m_nSelectedSlot = -1;
 		}
 		break;
 
-	case WIDC_BUTTON_FIRE:			
+	case WIDC_BUTTON_FIRE:
 		{
 			HOUSING_ITEM& kItem = m_cWndItems[ m_nSelectedSlot ];
 			if( EMPTY_SLOT == kItem.m_nType )
@@ -317,7 +317,7 @@ BOOL CWndGHTeleporter::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		}
 
 		break;
-	case WTBID_CLOSE:				
+	case WTBID_CLOSE:
 		Destroy( );
 		break;
 	}
@@ -333,11 +333,11 @@ void CWndGHTeleporter::OnLButtonDown( UINT nFlags, CPoint point )
  		return;
 
 	m_nSelectedSlot = selectedSlot;
-// 
-// 
-// 
-// 
-// 	
+//
+//
+//
+//
+//
 }
 
 void CWndGHTeleporter::OnDraw(C2DRender* p2DRender)
@@ -360,11 +360,11 @@ int CWndGHTeleporter::GetSlotIndexByPoint( const CPoint& point )
 	CRect rect;
 	for( int i = 0; i < MAX_TELEPORTER_SLOT; ++i )
 	{
-		wndCtrl = GetWndCtrl( m_nCtrlId[i] );		// For windows made of slots 
+		wndCtrl = GetWndCtrl( m_nCtrlId[i] );		// For windows made of slots
 		rect  = wndCtrl->rect;
 
 		if( rect.PtInRect( point ) )
-			return i;		
+			return i;
 	}
 
 	return -1;
@@ -393,16 +393,16 @@ BOOL CWndGHTeleporter::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		return FALSE;
 	}
 
-	if( APP_INVENTORY == pWndFrame->GetWndId( ) )			// Check conditions for items coming from the inventory 
+	if( APP_INVENTORY == pWndFrame->GetWndId( ) )			// Check conditions for items coming from the inventory
 	{
 		FLItemElem* pItem;
-		
+
 		pItem = g_pPlayer->m_Inventory.GetAtId( pShortcut->m_dwId );
-		
+
 		if( !IsUsableItem( pItem ) )
 			return FALSE;
 
-		// Only for teleporter items 
+		// Only for teleporter items
 		if( IK3_TELEPORTER != pItem->GetProp( )->dwItemKind3  )
 			return FALSE;
 
@@ -414,7 +414,7 @@ BOOL CWndGHTeleporter::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 void CWndGHTeleporter::OnLButtonDblClk( UINT nFlags, CPoint point)
 {
-	//Destroy 
+	//Destroy
 	int selectedSlot = GetSlotIndexByPoint( point );
 	if( selectedSlot < 0 || selectedSlot >= MAX_TELEPORTER_SLOT )
 		return;
@@ -424,7 +424,7 @@ void CWndGHTeleporter::OnLButtonDblClk( UINT nFlags, CPoint point)
 		return;
 	GH_Fntr_Info* pItem = GuildHouse->GetFurnitureInfoPtr( kWndItem.m_nSlotIndex );
 	FLASSERT( pItem );
-	
+
 	GuildHouse->SendClientToWorld( GUILDHOUSE_PCKTTYPE_LISTDROP, *pItem, kWndItem.m_nSlotIndex );
 }
 
@@ -434,15 +434,15 @@ void CWndGHTeleporter::OnMouseWndSurface( CPoint point )
 	LPWNDCTRL wndCtrl = NULL;
 	if( m_cWndItems.empty( ) )
 		return;
-	
-// 
-// 			
-// 
+
+//
+//
+//
 // 				//DWORD remainTime = endTime - timeGetTime( );
-// 			
+//
 // 			}else
-// 
-// 
+//
+//
 }
 
 GH_Fntr_Info* CWndGHTeleporter::GetInstalledItem( int& serverSlot )
@@ -484,9 +484,9 @@ void CWndGHTeleporter::RefreshItems( )
 	for( int set = 0; set < MAX_TELEPORTER_SLOT; ++set )
 		m_cWndItems[ set ].m_nType = EMPTY_SLOT;
 
-	
+
 	PT_ITEM_SPEC pProp = NULL;
-	
+
 	// Fill slot 0 ( teleporter and installed )
 	int serverSlot = -1;
 	GH_Fntr_Info* pItem = GetInstalledItem( serverSlot );
@@ -496,13 +496,13 @@ void CWndGHTeleporter::RefreshItems( )
 		CopySGHtoCGH( pItem, kItem );
 		kItem.m_nSlotIndex = serverSlot;
 		kItem.m_nTeleIndex = 0;
-	
+
 		pProp = g_xSpecManager->GetSpecItem( pItem->dwItemId );
 		FLASSERT( pProp );
 		kItem.m_strName = pProp->szName;
 	}
-	
-	// Fill slots 1~4 
+
+	// Fill slots 1~4
 	int telSlot = 1;
 	for( int i = 0; i < GuildHouse->GetFurnitureListSize( ); ++i )
 	{
@@ -515,9 +515,9 @@ void CWndGHTeleporter::RefreshItems( )
 		 if( IK3_TELEPORTER != pProp->dwItemKind3 )
 			 continue;
 
-		 if( pItem->bSetup )		// Teleporter item that is installed: data was already inserted before, so skip 
-			 continue;	
-		 
+		 if( pItem->bSetup )		// Teleporter item that is installed: data was already inserted before, so skip
+			 continue;
+
 		 HOUSING_ITEM& kItem = m_cWndItems[ telSlot ];
 
 		 if( telSlot > 4 )
@@ -544,15 +544,15 @@ void CWndGHTeleporter::DrawSlotItems( C2DRender* p2DRender )
 	{
 		HOUSING_ITEM& kItem = m_cWndItems[ i ];
 
-		if( EMPTY_SLOT == kItem.m_nType )			//Empty slot 
+		if( EMPTY_SLOT == kItem.m_nType )			//Empty slot
 			continue;
-	
+
 		PT_ITEM_SPEC pProp = g_xSpecManager->GetSpecItem( kItem.m_nIndex );
 		if( !pProp )
 			continue;
 
 		m_pTexture[ i ] = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ITEM, pProp->szIcon), 0xffff00ff );
-			
+
 		if(m_pTexture[ i ] != NULL)
 		{
 			wndCtrl = GetWndCtrl( m_nCtrlId[i] );
@@ -566,7 +566,7 @@ void CWndGHTeleporter::DrawSlotItems( C2DRender* p2DRender )
 			}
 		}
 
-	}	
+	}
 }
 
 void CWndGHTeleporter::UpdateButtons( )
@@ -576,7 +576,7 @@ void CWndGHTeleporter::UpdateButtons( )
 		if( 0 == m_nSelectedSlot )	//If an installed slot was selected
 			m_pOK->EnableWindow( FALSE );
 		else m_pOK->EnableWindow( TRUE );
-	
+
 	}
 }
 
@@ -587,37 +587,37 @@ void CWndGHTeleporter::UpdateButtons( )
 static const int MAX_UPKEEP_DAY_CLIENT = MAX_UPKEEP_DAY - 1;
 
 
-CWndGHUpkeep::CWndGHUpkeep() 
-{ 
+CWndGHUpkeep::CWndGHUpkeep()
+{
 	m_pEdit = NULL;
 	m_pStatic = NULL;
 
 	FLASSERT( MAX_UPKEEP_DAY_CLIENT > 0 );
-} 
+}
 
-CWndGHUpkeep::~CWndGHUpkeep() 
-{ 
+CWndGHUpkeep::~CWndGHUpkeep()
+{
 
-} 
+}
 
-void CWndGHUpkeep::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-} 
+void CWndGHUpkeep::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+}
 
 
 void CWndGHUpkeep::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndGHUpkeep::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndGHUpkeep::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 
-void CWndGHUpkeep::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndGHUpkeep::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
 // When the quantity to buy changes, the price display is updated too.
 void CWndGHUpkeep::OnChangeBuyCount( DWORD dwBuy )
@@ -654,19 +654,19 @@ void CWndGHUpkeep::OnChangeBuyCount( DWORD dwBuy )
 		FLASSERT( 0 );
 		break;
 	}
-		 
+
 	DWORD dwTotalBuy = dwBuy * dwCost;
-	
+
 	szString.Format("%u", dwTotalBuy);
 	m_pStaticGold->SetTitle( szString );
 }
 
-BOOL CWndGHUpkeep::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
+BOOL CWndGHUpkeep::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
 	InitDialog( g_Neuz.GetSafeHwnd(), APP_CONFIRM_BUY_, 0, 0, pWndParent );
 	MoveParentCenter();
 
-	SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_TAXUI01 ) );					//Upkeep 
+	SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_TAXUI01 ) );					//Upkeep
 
 	CWndStatic* pLabel  = (CWndStatic  *)GetDlgItem( WIDC_STATIC );
 	pLabel->SetTitle( "" );
@@ -676,23 +676,23 @@ BOOL CWndGHUpkeep::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 	m_pEdit   = (CWndEdit  *)GetDlgItem( WIDC_CONTROL2 );
 	m_pStatic	= (CWndStatic *)GetDlgItem( WIDC_CONTROL1 );
-	m_pStatic->SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_TAXUI02 ) );		//Upkeep period 
+	m_pStatic->SetTitle( GETTEXT( TID_GAME_GUILDHOUSE_TAXUI02 ) );		//Upkeep period
 	m_pStaticGold = (CWndStatic *)GetDlgItem( WIDC_STATIC2 );
 	m_pStaticGold->AddWndStyle(WSS_MONEY);
-	
+
 	OnChangeBuyCount( 1 );
 	return TRUE;
 }
 
-void CWndGHUpkeep::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndGHUpkeep::OnDraw( C2DRender* p2DRender )
+{
 	return;
-} 
+}
 
 const int MAX_BUY_UPKEEP = 200;
 
-BOOL CWndGHUpkeep::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndGHUpkeep::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	int nBuyNum = 0;
 
 	switch( nID )
@@ -703,7 +703,7 @@ BOOL CWndGHUpkeep::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 		if ( nBuyNum > MAX_UPKEEP_DAY_CLIENT )
 			nBuyNum = MAX_UPKEEP_DAY_CLIENT;
-			
+
 		OnChangeBuyCount(nBuyNum);
 		break;
 
@@ -751,8 +751,8 @@ BOOL CWndGHUpkeep::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndGHUpkeep::OnOK()
 {

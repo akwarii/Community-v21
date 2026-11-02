@@ -1,4 +1,4 @@
-// AIPet.cpp : 
+// AIPet.cpp :
 //
 
 #include "StdAfx.h"
@@ -50,10 +50,10 @@ CAIPet::~CAIPet()
 void CAIPet::Init( void )
 {
 	m_idOwner	= NULL_ID;
-	m_bLootMove		= FALSE;				
-	m_idLootItem	= NULL_ID;				
+	m_bLootMove		= FALSE;
+	m_idLootItem	= NULL_ID;
 	m_nState	= PETSTATE_IDLE;
-	m_dwSkillId		= NULL_ID;	// 
+	m_dwSkillId		= NULL_ID;	//
 	m_idPetItem		= NULL_ID;	// Eat pet item
 }
 
@@ -67,7 +67,7 @@ void CAIPet::Destroy( void )
 
 void CAIPet::InitAI()
 {
-	PostAIMsg( AIMSG_SETSTATE, STATE_IDLE ); 
+	PostAIMsg( AIMSG_SETSTATE, STATE_IDLE );
 }
 
 BOOL CAIPet::IsIdleMode()
@@ -85,7 +85,7 @@ void CAIPet::MoveToDst(	D3DXVECTOR3 vDst )
 	CMover* pMover = GetMover();
 	pMover->SetDestPos( vDst );
 	g_xWSUserManager->AddSetDestPos( pMover, vDst, 1 );
-	
+
 }
 
 // Move toward idTarget.
@@ -118,7 +118,7 @@ BOOL CAIPet::SubItemLoot( void )
 
 	if( pOwner && pOwner->IsFly() )
 		return FALSE;
-		
+
 	// Search for nearby items. - seems like it should only search the master's...
 	FOR_LINKMAP( pWorld, vPos, pObj, nRange, CObj::linkDynamic, pMover->GetLayer() )
 	{
@@ -157,9 +157,9 @@ BOOL CAIPet::SubItemLoot( void )
 		MoveToDst( pMinObj->GetPos() );		// Move toward the target.
 		m_idLootItem = ((CItem *)pMinObj)->GetId();
 		m_bLootMove = TRUE;
-		
+
 	}
-		
+
 	return m_bLootMove;
 }
 #ifdef PAT_LOOTOPTION
@@ -223,7 +223,7 @@ BOOL CAIPet::StateInit( const AIMSG & /*msg*/ )
 BOOL CAIPet::MoveProcessIdle( const AIMSG & /*msg*/ )
 {
 	CMover *pMover = GetMover();
-	CMover *pOwner = prj.GetMover( m_idOwner ); 
+	CMover *pOwner = prj.GetMover( m_idOwner );
 
 
 	// Do not process movement when in damage state or dead
@@ -232,7 +232,7 @@ BOOL CAIPet::MoveProcessIdle( const AIMSG & /*msg*/ )
 
 	if( NotOwnedPetInactivated() )
 		return FALSE;
-	
+
 	if( m_bLootMove == FALSE )	// Shouldn't do the processing below when going to loot...
 	{
 		// If the distance from the master grows, run toward the master.
@@ -260,7 +260,7 @@ BOOL CAIPet::MoveProcessIdle( const AIMSG & /*msg*/ )
 				m_idLootItem = NULL_ID;
 				m_nState = PETSTATE_IDLE;
 			}
-			
+
 		}
 	}
 
@@ -268,7 +268,7 @@ BOOL CAIPet::MoveProcessIdle( const AIMSG & /*msg*/ )
 	{
 		{
 			if( (pMover->GetCount() & 15) == 0 )		// Scan the surroundings occasionally... it's the server, so 15 is 1 second
-			{	
+			{
 				if( m_bLootMove == FALSE )		// Must not check again while already going to loot
 					if( SubItemLoot() )		// Loot the item.
 						m_nState = PETSTATE_IDLE;	// If looting has started, must switch to idle state.
@@ -306,19 +306,19 @@ BOOL CAIPet::StateIdle( const AIMSG & msg )
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT_TARGETCLEAR )
-			
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessIdle( msg );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_DAMAGE )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DIE ) 
+	OnMessage( AIMSG_DIE )
 		SendAIMsg( AIMSG_EXIT );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -363,9 +363,9 @@ BOOL CAIPet::StateIdle( const AIMSG & msg )
 				}
 			}
 		}
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
+	OnMessage( AIMSG_EXIT )
 
 	EndAIHandler( )
 
@@ -384,7 +384,7 @@ BOOL CAIPet::StateIdle( const AIMSG & msg )
 BOOL CAIPet::MoveProcessRage( const AIMSG & /*msg*/ )
 {
 	CMover* pMover = GetMover();
-	
+
 	// Do not process movement when in damage state or dead
 	if( pMover->IsDie() || (pMover->m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL) )
 		return FALSE;
@@ -400,25 +400,25 @@ BOOL CAIPet::StateRage( const AIMSG & msg )
 	BeginAIHandler( )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_INIT_TARGETCLEAR )		// Clear the target and return to idle mode.
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessRage( msg );
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_DAMAGE )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_COLLISION )
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DIE ) 
-	
+	OnMessage( AIMSG_DIE )
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DSTDIE ) 
+	OnMessage( AIMSG_DSTDIE )
 		SendAIMsg( AIMSG_SETSTATE, STATE_IDLE );
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
@@ -428,17 +428,17 @@ BOOL CAIPet::StateRage( const AIMSG & msg )
 	OnMessage( AIMSG_ARRIVAL )
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
+	OnMessage( AIMSG_EXIT )
 
 	EndAIHandler( )
-	
+
 	return TRUE;
 }
 
 BOOL CAIPet::NotOwnedPetInactivated( void )
 {
 	CMover *pEatPet		= GetMover();
-	CMover *pOwner	= prj.GetMover( m_idOwner ); 
+	CMover *pOwner	= prj.GetMover( m_idOwner );
 
 	if( IsInvalidObj( pOwner ) )
 	{

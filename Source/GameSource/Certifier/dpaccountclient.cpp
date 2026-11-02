@@ -61,7 +61,7 @@ void CDPAccountClient::SendAddAccount( char* lpAddr, LPCTSTR lpszAccount, BYTE c
 	ar.WriteString( szBak );
 
 	ar << dwPCBangClass;
-	
+
 	{
 		ar << tmBirthDate;
 	}
@@ -164,18 +164,18 @@ void CDPAccountClient::OnAddAccount( CAr & ar, DPID dpid )
 				g_pServerDescription->GetAllServerDescription( &kPacket.vecServerDesc );
 
 				for( ServerDescItr kCItr = kPacket.vecServerDesc.begin(); kCItr != kPacket.vecServerDesc.end();  )
-				{	
+				{
 					if( !nPermitip && kCItr->lCanConnection == 2)
 					{
 						kCItr = kPacket.vecServerDesc.erase(kCItr);
 					}
 					else	kCItr++;
 				}
-						
+
 				g_dpCertifier.SendPacket( dpid, &kPacket );
 				break;
 			}
-		case ACCOUNT_EXTERNAL_ADDR:				// Disallowed address 
+		case ACCOUNT_EXTERNAL_ADDR:				// Disallowed address
 			g_dpCertifier.SendError( ERROR_EXTERNAL_ADDR, dpid );
 			break;
 		case ACCOUNT_OVERFLOW:					// Over capacity
@@ -184,13 +184,13 @@ void CDPAccountClient::OnAddAccount( CAr & ar, DPID dpid )
 		case ACCOUNT_BILLING_INFO_FAILED:		// No billing info
 			g_dpCertifier.SendError( ERROR_BILLING_INFO_FAILED, dpid );
 			break;
-		case ACCOUNT_BILLING_DATABASE_ERROR:	// Billing DB error 
+		case ACCOUNT_BILLING_DATABASE_ERROR:	// Billing DB error
 			g_dpCertifier.SendError( ERROR_BILLING_DATABASE_ERROR, dpid );
 			break;
-		case ACCOUNT_BILLING_TIME_OVER:			// Billing usage time expired 
+		case ACCOUNT_BILLING_TIME_OVER:			// Billing usage time expired
 			g_dpCertifier.SendError( ERROR_BILLING_TIME_OVER, dpid );
 			break;
-		case ACCOUNT_BILLING_OTHER_ERROR:		// Other billing error 
+		case ACCOUNT_BILLING_OTHER_ERROR:		// Other billing error
 			g_dpCertifier.SendError( ERROR_BILLING_OTHER_ERROR, dpid );
 			break;
 		case ACCOUNT_BILLING_DISCONNECTED:

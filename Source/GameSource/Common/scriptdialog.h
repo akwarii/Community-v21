@@ -32,7 +32,7 @@ public:
 	void			Free();
 	BOOL			IsEmpty();
 	BOOL			InterpretScript(CScript& smc);
-	BOOL			LoadScript(LPCTSTR lpszFileName); 
+	BOOL			LoadScript(LPCTSTR lpszFileName);
 	LPSCRIPT		Lookup(LPCTSTR pKey);
 
 	static	char	s_pszName[64];
@@ -40,19 +40,19 @@ public:
 	static	char	s_pszBeforeRun[260];
 	static	char	s_pszAfterRun[260];
 	static	void	SetLatestDialog( const char* pszName, const char* pszKey )
-	{	
-		FLStrcpy( s_pszName, _countof( s_pszName ), pszName );	FLStrcpy( s_pszKey, _countof( s_pszKey ), pszKey );	
+	{
+		FLStrcpy( s_pszName, _countof( s_pszName ), pszName );	FLStrcpy( s_pszKey, _countof( s_pszKey ), pszKey );
 	}
 	static	void	SetBeforeRun( const char* pszBeforeRun )
-	{	
-		FLStrcpy( s_pszBeforeRun, _countof( s_pszBeforeRun ), pszBeforeRun );	
+	{
+		FLStrcpy( s_pszBeforeRun, _countof( s_pszBeforeRun ), pszBeforeRun );
 	}
 	static	void	SetAfterRun( const char* pszAfterRun )
-	{	
-		FLStrcpy( s_pszAfterRun, _countof( s_pszAfterRun ), pszAfterRun );	
+	{
+		FLStrcpy( s_pszAfterRun, _countof( s_pszAfterRun ), pszAfterRun );
 	}
 
 	// Initial start
 	BOOL Run( LPCTSTR pKey, int* nResult, int nValue = 0, int nDstId = 0, int nSrcId = 0, int nQuestId = 0, int nCaller = WES_DIALOG );
 };
-#endif 
+#endif

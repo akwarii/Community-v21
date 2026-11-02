@@ -42,9 +42,9 @@ extern	CDPClient	g_DPlay;
 #ifdef __WORLDSERVER
 /*
 1	= 0  1 ~ 1.9
-2	= 1  2 ~ 3 
+2	= 1  2 ~ 3
 4	= 2  4 ~ 7
-8	= 3  8 ~ 15  
+8	= 3  8 ~ 15
 16	= 4
 32	= 5
 64	= 6
@@ -73,8 +73,8 @@ m_cbRunnableObject( 0 )
 	WORLD_WIDTH = 0;
 	WORLD_HEIGHT = 0;
 	m_dwWorldID	= NULL_ID;
-	m_dwIdWorldRevival = WI_WORLD_NONE; 
-	ZeroMemory( m_szKeyRevival, sizeof( m_szKeyRevival ) );	
+	m_dwIdWorldRevival = WI_WORLD_NONE;
+	ZeroMemory( m_szKeyRevival, sizeof( m_szKeyRevival ) );
 	m_nDeleteObjs	= 0;
 	m_szFileName[0]	= '\0';
 	m_fMaxHeight = 200.0f;		//091209 200 at the planning team's request
@@ -122,7 +122,7 @@ m_cbRunnableObject( 0 )
 	m_bViewFog = TRUE;
 	m_bViewWater = TRUE;
 	m_bViewName	= TRUE;
-	m_bViewHP	= TRUE;	
+	m_bViewHP	= TRUE;
 	m_bViewLight = TRUE;
 	m_bViewWeather = TRUE;
 	m_bViewBoundBox	= FALSE;
@@ -203,12 +203,12 @@ void CWorld::Free()
 		pObjtmp		= m_apObject[i];
 		SAFE_DELETE( pObjtmp );
 	}
-	
+
 	int nBk = m_vecBackground.size();
 	for( int i = 0; i < nBk; ++i )
 		SAFE_DELETE( m_vecBackground[i] );
 	m_vecBackground.clear();
-	
+
 	m_linkMap.Release();
 	SAFE_DELETE_ARRAY( m_apHeightMap );
 	SAFE_DELETE_ARRAY( m_apWaterHeight );
@@ -216,7 +216,7 @@ void CWorld::Free()
 //	CCtrlRegion* pCtrlRegion;
 #else	// __WORLDSERVER
 	// Destroy Light
-	POSITION pos 
+	POSITION pos
 		= m_mapLight.GetStartPosition();
 	CLight* pLight;
 	CString string;
@@ -273,7 +273,7 @@ void CWorld::LoadAllMoverDialog()
 
 #ifdef __CLIENT
 // CItem also comes in as pObj.
-void CWorld::SetObjFocus( CObj* pObj, BOOL bSend ) 
+void CWorld::SetObjFocus( CObj* pObj, BOOL bSend )
 {
 //sun: 13, Housing system
 	CtrlProp* pProp = NULL;
@@ -332,7 +332,7 @@ void CWorld::SetObjFocus( CObj* pObj, BOOL bSend )
 	}
 
 	CObj *pOldFocus = m_pObjFocus;
-	
+
 	if( m_pObjFocus && m_pObjFocus->GetType() == OT_MOVER )
 		m_idObjFocusOld = ((CMover *)m_pObjFocus)->GetId();		// Remember the ID of the object once targeted. When this object is Added again, it is targeted again automatically.
 	if( pOldFocus )	// Was something already targeted before.
@@ -376,8 +376,8 @@ void CWorld::SetObjFocus( CObj* pObj, BOOL bSend )
 		}
 	}
 
-	m_pObjFocus = pObj; 
-	
+	m_pObjFocus = pObj;
+
 	if( pObj && pObj->GetType() == OT_MOVER )
 	{
 		if( ((CMover*)pObj)->IsPlayer() )
@@ -441,7 +441,7 @@ BOOL CWorld::AddObj( CObj* pObj, BOOL bAddItToGlobalId )
 	if( VecInWorld( v ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "world id:%d x:%f y:%f z:%f world size w:%d,h:%d" ), GetID(), v.x, v.y, v.z, m_nLandWidth, m_nLandHeight );
-	
+
 		return FALSE;
 	}
 
@@ -449,12 +449,12 @@ BOOL CWorld::AddObj( CObj* pObj, BOOL bAddItToGlobalId )
 	{
 #ifndef __WORLDSERVER
 		// This code causes a deadlock (internal prj lock), so run it in _add.
-		if( bAddItToGlobalId ) 
+		if( bAddItToGlobalId )
 			( (CCtrl*)pObj )->AddItToGlobalId();
 #endif	// __WORLDSERVER
 		FLOAT fHeight	= GetLandHeight( v );
 		v.y		= ( v.y < fHeight ? fHeight : v.y );
-		
+
 		// Exception handling...Door controls may be buried in the ground
 		if( pObj->m_dwType == OT_CTRL )
 		{
@@ -475,7 +475,7 @@ BOOL CWorld::AddObj( CObj* pObj, BOOL bAddItToGlobalId )
 #endif	// __LAYER_1015
 	pObj->SetWorld( this );
 
-	if( pObj->m_pAIInterface ) 
+	if( pObj->m_pAIInterface )
 		pObj->m_pAIInterface->InitAI();
 #ifdef __WORLDSERVER
 	if( pObj->m_pFSM )
@@ -513,12 +513,12 @@ BOOL CWorld::AddObj( CObj* pObj, BOOL bAddItToGlobalId )
 	}
 
 #ifdef __BS_EFFECT_LUA
-	
+
 	// At creation time, handle creation-related Effect ( NPC only!! )
 	if( OT_MOVER == pObj->GetType() )
 	{
 		CMover* pMover = static_cast< CMover* > ( pObj );
-		
+
 		if( pMover->IsNPC() )
 			run_lua_sfx( OBJSTA_NONE, pMover->GetId(), pMover->GetNameO3D() );
 	}
@@ -532,7 +532,7 @@ BOOL CWorld::AddObj( CObj* pObj, BOOL bAddItToGlobalId )
 
 void CWorld::RemoveObj( CObj* pObj )
 {
-	if( pObj->GetWorld() == NULL ) 
+	if( pObj->GetWorld() == NULL )
 		return;
 	pObj->SetWorld( NULL );
 	RemoveObjLink( pObj );
@@ -605,12 +605,12 @@ BOOL CWorld::AddObjArray( CObj* pObj )
 	m_cbRunnableObject++;
 #else	// __WORLDSERVER
 	CLandscape* pLandscape	= GetLandscape( pObj );
-	if( NULL != pLandscape ) 
+	if( NULL != pLandscape )
 	{
 		pLandscape->AddObjArray( pObj );
 	}
 	/*
-	else 
+	else
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "AOA error with landscape unloaded - g_pPlayer = %f, %f\t//pObj = %f, %f" ),
 			g_pPlayer->GetPos().x, g_pPlayer->GetPos().z, pObj->GetPos().x, pObj->GetPos().z );
@@ -642,12 +642,12 @@ void CWorld::RemoveObjArray( CObj* pObj )
 #else	// __WORLDSERVER
 	CLandscape* pLandscape	= GetLandscape( pObj );
 
-	if( NULL != pLandscape ) 
+	if( NULL != pLandscape )
 	{
 		pLandscape->RemoveObjArray( pObj );
 	}
 	/*
-	else 
+	else
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "ROA error with landscape unloaded - g_pPlayer = %f, %f\t//pObj = %f, %f" ),
 			g_pPlayer->GetPos().x, g_pPlayer->GetPos().z, pObj->GetPos().x, pObj->GetPos().z );
@@ -671,12 +671,12 @@ BOOL CWorld::InsertObjLink( CObj* pObj )
 	int mZ	= int( rZ / MAP_SIZE );
 
 	CLandscape* pLandscape	= m_apLand[mX + mZ * m_nLandWidth];
-	if( NULL != pLandscape ) 
+	if( NULL != pLandscape )
 	{
 		return pLandscape->InsertObjLink( pObj );
 	}
 	/*
-	else 
+	else
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "IOL error with landscape unloaded - g_pPlayer = %f, %f\t//pObj = %f, %f" ),
 			g_pPlayer->GetPos().x, g_pPlayer->GetPos().z, pObj->GetPos().x, pObj->GetPos().z );
@@ -707,8 +707,8 @@ BOOL CWorld::RemoveObjLink( CObj* pObj )
 #ifdef __WORLDSERVER
 	return m_linkMap.RemoveObjLink( pObj );
 #else	// __WORLDSERVER
-	FLOAT rX = vPos.x / MPU;	
-	FLOAT rZ = vPos.z / MPU;	
+	FLOAT rX = vPos.x / MPU;
+	FLOAT rZ = vPos.z / MPU;
 	int   mX = int( rX / MAP_SIZE );
 	int   mZ = int( rZ / MAP_SIZE );
 
@@ -791,7 +791,7 @@ BOOL CWorld::SetObjInLinkMap( const D3DXVECTOR3 & vPos, DWORD dwLinkType, int nL
 	return TRUE;
 #endif	// __WORLDSERVER
 
-} 
+}
 
 #endif //_CLIENT
 
@@ -817,7 +817,7 @@ void CWorld::Process()
 
 #else	// __WORLDSERVER
 void CWorld::Process()
-{	
+{
 	// Processing
 	int i, j, k, l, x, y;
 	WorldPosToLand( m_pCamera->m_vPos, x, y );
@@ -832,7 +832,7 @@ void CWorld::Process()
 
 	int		nNumObj;
 	CObj* pObj = NULL;
-	
+
 #ifdef _DEBUG
 	int _nCnt = 0;
 #endif
@@ -849,7 +849,7 @@ void CWorld::Process()
 	}
 
 	// OT_SHIP must be processed before OT_ITEM or OT_MOVER, so this method is unavoidably used.
-	static int idx[ MAX_OBJARRAY ] = { 0, 1, 2, 7, 3, 4, 5, 6 };	
+	static int idx[ MAX_OBJARRAY ] = { 0, 1, 2, 7, 3, 4, 5, 6 };
 	for( i = y - m_nVisibilityLand; i <= y + m_nVisibilityLand; i++ )
 	{
 		for( j = x - m_nVisibilityLand; j <= x + m_nVisibilityLand; j++ )
@@ -867,11 +867,11 @@ void CWorld::Process()
 						{
 							vPos = (*apObject)->GetPos() - *pvCameraPos;
 							fLengthSq = D3DXVec3LengthSq( &vPos );
-							if( fLengthSq < fFarSq ) 
+							if( fLengthSq < fFarSq )
 							{
 							#ifdef _DEBUG
 								_nCnt ++;
-							#endif								
+							#endif
 								(*apObject)->Process();
 							}
 						}
@@ -881,7 +881,7 @@ void CWorld::Process()
 			}
 		}
 	}
-	
+
 	// Note that here, rather than processing directly from the array belonging to the land, they are added to the apObjTemp array and then
 	// processed. During Process, objects can be deleted or added, and
 	// if objects are added or deleted in the same array while looping over the array belonging to the land, the possibility of bugs
@@ -920,7 +920,7 @@ void CWorld::Process()
 
 	// Water animation
 	for(i=0; i<prj.m_terrainMng.m_nWaterFrame; i++)
-    {
+	{
 		if(i<MAX_WATER)
 		{
 			prj.m_terrainMng.m_fWaterFrame[i] += prj.m_terrainMng.m_pWaterIndexList[i].fWaterFrame;
@@ -937,7 +937,7 @@ void CWorld::Process()
 }
 #endif	// not __WORLDSERVER
 
-// 
+//
 // GetHeight(D3DXVECTOR vecPos)
 // Precisely calculates and returns the height of the field corresponding to vecPos.
 // The return value corresponds to the y coordinate.
@@ -948,7 +948,7 @@ FLOAT CWorld::GetLandHeight( float x, float z )
 
 	if( VecInWorld( x, z ) == FALSE )
 		return 0;
-	
+
 	x /= m_iMPU;
 	z /= m_iMPU;
 #ifdef __WORLDSERVER
@@ -992,14 +992,14 @@ FLOAT CWorld::GetLandHeight( float x, float z )
 	dy2 = y2 * dx * ( 1 - dz );
 	dy3 = y3 * ( 1 - dx ) * dz;
 	dy4 = y4 * dx * dz;
-	return dy1 + dy2 + dy3 + dy4;	
+	return dy1 + dy2 + dy3 + dy4;
 #else
 	float rX = x;
 	float rZ = z;
 	int mX = int( rX / MAP_SIZE );
 	int mZ = int( rZ / MAP_SIZE );
 	CLandscape* pLand = m_apLand[ mX + mZ * m_nLandWidth ];
-	if( pLand == NULL ) 
+	if( pLand == NULL )
 		return 0;
 
 	return pLand->GetHeight( x - ( mX * MAP_SIZE ), z - ( mZ * MAP_SIZE ) );
@@ -1012,7 +1012,7 @@ FLOAT CWorld::GetLandHeight( const D3DXVECTOR3& vPos )
 }
 
 #ifdef __CLIENT
-// 
+//
 // GetHeight(D3DXVECTOR vecPos)
 // Precisely calculates and returns the height of the field corresponding to vecPos.
 // The return value corresponds to the y coordinate.
@@ -1033,7 +1033,7 @@ FLOAT CWorld::GetLandHeight_Fast( float x, float z )
 		return 0;
 	}
 	CLandscape* pLand = m_apLand[ mX + mZ * m_nLandWidth ];
-	if( pLand == NULL ) 
+	if( pLand == NULL )
 		return 0;
 	return pLand->GetHeight_Fast( x - ( mX * MAP_SIZE ), z - ( mZ * MAP_SIZE ) );
 }
@@ -1057,7 +1057,7 @@ BOOL CWorld::GetLandTri2( float x, float z, D3DXVECTOR3* pTri )
 {
 	if( VecInWorld( x, z ) == FALSE ) return FALSE;
 
-	x /= m_iMPU; 
+	x /= m_iMPU;
 	z /= m_iMPU;
 
 #ifdef __WORLDSERVER
@@ -1066,9 +1066,9 @@ BOOL CWorld::GetLandTri2( float x, float z, D3DXVECTOR3* pTri )
 	float glx = x - gx;
 	float glz = z - gz;
 
-	if( (gx + gz) % 2 == 0 ) 
+	if( (gx + gz) % 2 == 0 )
 	{
-		if( glx > glz ) 
+		if( glx > glz )
 		{
 			//0,3,1
 			pTri[0] = D3DXVECTOR3( (float)( (gx  ) * m_iMPU ), (float)( m_apHeightMap[(gx  )+(gz  )*WORLD_WIDTH] ), (float)( (gz  )*m_iMPU ) );
@@ -1090,7 +1090,7 @@ BOOL CWorld::GetLandTri2( float x, float z, D3DXVECTOR3* pTri )
 			pTri[5] = D3DXVECTOR3( (float)( (gx+1)*m_iMPU ), (float)( m_apHeightMap[(gx+1)+(gz  )*WORLD_WIDTH] ), (float)( (gz  )*m_iMPU ) );
 		}
 	}
-	else 
+	else
 	{
 		if( glx + glz < 1.0f )
 		{
@@ -1103,7 +1103,7 @@ BOOL CWorld::GetLandTri2( float x, float z, D3DXVECTOR3* pTri )
 			pTri[4] = D3DXVECTOR3( (float)( (gx  )*m_iMPU ), (float)( m_apHeightMap[(gx  )+(gz+1)*WORLD_WIDTH] ), (float)( (gz+1)*m_iMPU ) );
 			pTri[5] = D3DXVECTOR3( (float)( (gx+1)*m_iMPU ), (float)( m_apHeightMap[(gx+1)+(gz+1)*WORLD_WIDTH] ), (float)( (gz+1)*m_iMPU ) );
 		}
-		else 
+		else
 		{
 			//1,2,3
 			pTri[0] = D3DXVECTOR3( (float)( (gx+1)*m_iMPU ), (float)( m_apHeightMap[(gx+1)+(gz  )*WORLD_WIDTH] ), (float)( (gz  )*m_iMPU ) );
@@ -1151,7 +1151,7 @@ BOOL CWorld::GetLandTri2( float x, float z, D3DXVECTOR3* pTri )
 		int n = (int)(y / HGT_NOWALK);
 		pTri[5].y -= (float)(HGT_NOWALK * n);
 	}
-	
+
 #else
 	int lx=(int)(x/MAP_SIZE);
 	int lz=(int)(z/MAP_SIZE);
@@ -1271,7 +1271,7 @@ void CWorld::GetLandTri( float x, float z, D3DXVECTOR3* pTri )
 		int n = (int)(y / HGT_NOWALK);
 		pTri[2].y -= (float)(HGT_NOWALK * n);
 	}
-	
+
 #else
 	int lx=(int)(x/MAP_SIZE);
 	int lz=(int)(z/MAP_SIZE);
@@ -1389,7 +1389,7 @@ void CWorld::_add( void )
 		if( !pObj->IsVirtual() )
 //#endif	// __WORLDSERVER
 		{
-			if( pObj->IsDynamicObj() ) 
+			if( pObj->IsDynamicObj() )
 			{
 				CCtrl* pCtrl = static_cast< CCtrl* >( pObj );
 				if( pCtrl != NULL )
@@ -1436,7 +1436,7 @@ void CWorld::_modifylink( void )
 	for( int i = 0; i < m_cbModifyLink; i++ )
 	{
 		pObj	= m_apModifyLink[i];
-		if( IsInvalidObj( pObj ) )	
+		if( IsInvalidObj( pObj ) )
 			continue;
 
 		if( pObj->GetWorld() != this )
@@ -1491,7 +1491,7 @@ void CWorld::_delete( void )
 			if( m_aReplaceObj[j].pObj == pObj )
 				m_aReplaceObj[j].pObj	= NULL;
 		}
-		
+
 		for( int j = 0; j < m_cbModifyLink; j++ )
 		{
 			if( m_apModifyLink[j] == pObj )
@@ -1525,7 +1525,7 @@ void CWorld::_replace( void )
 	DWORD		dwWorldID;
 	D3DXVECTOR3 vPos;
 	u_long		uIdofMulti;
-	
+
 	for( int i = 0; i < m_cbReplaceObj; ++i )
 	{
 		pMover	= m_aReplaceObj[i].pObj;
@@ -1556,10 +1556,10 @@ void CWorld::_replace( void )
 			g_xWSUserManager->AddSetPos( pMover, vPos );
 			pMover->SetPos( vPos );
 			if( pMover->IsPlayer() )
-				( (FLWSUser*)pMover )->Notify();	
+				( (FLWSUser*)pMover )->Notify();
 		}
 		else
-		{	
+		{
 			if( pMover->IsPlayer() == FALSE )
 				continue;
 
@@ -1569,7 +1569,7 @@ void CWorld::_replace( void )
 				GuildHouseMng->CheckDestroyGuildHouse( pUser );
 
 			CWorld* pWorld = g_WorldMng.GetWorld( dwWorldID );
-			if( pWorld && pWorld->VecInWorld( vPos ) )	
+			if( pWorld && pWorld->VecInWorld( vPos ) )
 			{
 				CLinkMap* pLinkMap = pWorld->m_linkMap.GetLinkMap( nLayer );
 				if( pLinkMap == NULL || pLinkMap->IsInvalid() == TRUE )
@@ -1606,7 +1606,7 @@ void CWorld::_replace( void )
 					// END110502
 					//////////////////////////////////////////////////////////////////////////
 
-					CInstanceDungeonHelper::GetInstance()->LeaveDungeon( pUser, pUser->GetWorld()->GetID( ) );	
+					CInstanceDungeonHelper::GetInstance()->LeaveDungeon( pUser, pUser->GetWorld()->GetID( ) );
 				}
 				else if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( dwWorldID ) == TRUE )
 				{
@@ -1628,11 +1628,11 @@ void CWorld::_replace( void )
 				pUser->ClearDest();
 
 				pUser->AddReplace( dwWorldID, vPos );
-				pUser->Notify();	
+				pUser->Notify();
 				RemoveObj( pUser );						// pWorld = NULL, RemoveObjLink, RemoveObjArray
 				pUser->SetPos( vPos );
 				pUser->AddAddObj( pUser );
-				pWorld->ADDOBJ( pUser, FALSE, nLayer );			// set pWorld 
+				pWorld->ADDOBJ( pUser, FALSE, nLayer );			// set pWorld
 
 
 				pUser->AddSMModeAll();
@@ -1691,13 +1691,13 @@ LPWATERHEIGHT CWorld::GetWaterHeight(int x, int z )
 	float rZ = (float)( z );// - m_nWorldY;
 	int mX=int(rX/MAP_SIZE);
 	int mZ=int(rZ/MAP_SIZE);
-	
+
 	if( m_apLand[ mX + mZ * m_nLandWidth ] == NULL )
 		return 0;
-	
+
 	int tx = ( x % MAP_SIZE ) / PATCH_SIZE;
 	int tz = ( z % MAP_SIZE ) / PATCH_SIZE;
-	
+
 	return m_apLand[ mX + mZ * m_nLandWidth ]->GetWaterHeight( tx, tz );
 }
 int CWorld::GetHeightAttribute( float x, float z )
@@ -1715,7 +1715,7 @@ int CWorld::GetHeightAttribute( float x, float z )
 	int mX=int( rX / MAP_SIZE);
 	int mZ=int( rZ / MAP_SIZE);
 
-	if( m_apLand[mX + mZ * m_nLandWidth] == NULL ) 
+	if( m_apLand[mX + mZ * m_nLandWidth] == NULL )
 		return -1;
 	return	( m_apLand[ mX + mZ * m_nLandWidth ]->GetHeightAttribute( (int)( x-(mX*MAP_SIZE) ), (int)( z-(mZ*MAP_SIZE) ) ) );
 }
@@ -1809,7 +1809,7 @@ void	CWorld::SendDamageAround( const D3DXVECTOR3 *pvPos, int nDmgType, CMover *p
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s. Item (%d) has no property." ), pAttacker->GetName(), nAttackID );
 		return;	// property not found
 	}
-	
+
 	BOOL	bDamage = FALSE;
 
 	if( nApplyType & OBJTYPE_PLAYER )	// Is the application target a player
@@ -1845,7 +1845,7 @@ void	CWorld::SendDamageAround( const D3DXVECTOR3 *pvPos, int nDmgType, CMover *p
 							}
 						}
 					}
-					
+
 					bDamage = FALSE;	// Reset for the next loop.
 				} // bDamage
 			}
@@ -1880,8 +1880,8 @@ void	CWorld::SendDamageAround( const D3DXVECTOR3 *pvPos, int nDmgType, CMover *p
 		}
 		END_LINKMAP
 	}
-		
-#endif // WORLDSERVER		
+
+#endif // WORLDSERVER
 } // SendDamageAround()
 
 #ifdef __CLIENT
@@ -1973,4 +1973,3 @@ void CWorld::Expand()
 	}
 }
 #endif	// __LAYER_1021
-

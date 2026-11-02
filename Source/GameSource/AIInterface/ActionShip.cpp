@@ -36,7 +36,7 @@ void CActionShip::Destroy( void )
 int	CActionShip::Process( void )
 {
 	CShip *pShip = m_pShip;
-	
+
 	if( GetState() == 0 )
 	{
 		SendActMsg( OBJMSG_STAND );
@@ -47,7 +47,7 @@ int	CActionShip::Process( void )
 
 	if( GetState() & OBJSTA_TURN_ALL )	// Left/right turn
 		ProcessState( GetState() & OBJSTA_TURN_ALL );
-	
+
 	if( GetState() & OBJSTA_LOOK_ALL )	// Altitude up/down
 		ProcessState( GetState() & OBJSTA_LOOK_ALL );
 
@@ -107,7 +107,7 @@ int	CActionShip::SendActMsg( OBJMSG dwMsg, int nParam1, int nParam2, int /*nPara
 		if( GetMoveState() == OBJSTA_FMOVE )	return AE_ALREADY;	// Return if already moving forward.
 		SetMoveState( OBJSTA_FMOVE );	// Switch to forward state.
 		break;
-	
+
 	case OBJMSG_LTURN:	// Start turning left.
 		if( GetTurnState() == OBJSTA_LTURN )	return AE_ALREADY;	// Already turning left.
 		SetTurnState( OBJSTA_LTURN );
@@ -137,7 +137,7 @@ int	CActionShip::SendActMsg( OBJMSG dwMsg, int nParam1, int nParam2, int /*nPara
 #ifdef __CLIENT
 	if( m_pShip->GetMover()->IsActiveMover() )
 		g_DPlay.SendShipActMsg( m_pShip, dwMsg, nParam1, nParam2 );
-#endif // CLIENT	
+#endif // CLIENT
 	return 1;
 }
 
@@ -148,7 +148,7 @@ void CActionShip::ProcessState( DWORD dwState, float /*fSpeed*/ )
 {
 	CShip *pShip = m_pShip;
 	FLOAT fAng = pShip->GetAngle();
-	
+
 	switch( dwState )
 	{
 	case OBJSTA_STAND:	// Idle
@@ -180,4 +180,3 @@ void CActionShip::ProcessState( DWORD dwState, float /*fSpeed*/ )
 
 	}
 }
-

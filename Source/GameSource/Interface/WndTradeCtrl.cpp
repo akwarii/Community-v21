@@ -12,7 +12,7 @@
 #define MAX_TRADE 25
 CTextureMng CWndTradeCtrl::m_textureMng;
 
-CWndTradeCtrl::CWndTradeCtrl() 
+CWndTradeCtrl::CWndTradeCtrl()
 {
 	m_nWndColor    = D3DCOLOR_TEMP( 255,  0x5 << 3,  0x5 << 3,  0x5 << 3 );
 	m_nFontColor   = D3DCOLOR_TEMP( 255, 255, 255, 255 );
@@ -35,13 +35,13 @@ void CWndTradeCtrl::InitItem( CMover* pMover )
 	m_pMover = pMover;
 	m_pFocusItem	= NULL;
 }
-void CWndTradeCtrl::LoadListBoxScript(LPCTSTR lpFileName) 
+void CWndTradeCtrl::LoadListBoxScript(LPCTSTR lpFileName)
 {
-}	
+}
 void CWndTradeCtrl::OnInitialUpdate()
 {
 }
-void CWndTradeCtrl::OnDraw(C2DRender* p2DRender) 
+void CWndTradeCtrl::OnDraw(C2DRender* p2DRender)
 {
 	CPoint pt( 3, 3 );
 	CRect rect = GetClientRect();
@@ -60,7 +60,7 @@ void CWndTradeCtrl::OnDraw(C2DRender* p2DRender)
 				pItemBase->GetTexture()->Render2( p2DRender, CPoint( x * 32, y * 32 ), D3DCOLOR_ARGB( 255, 255, 100, 100 ) );
 			else
 				pItemBase->GetTexture()->Render( p2DRender, CPoint( x * 32, y * 32 ) );
-			
+
 			CRect rectHittest = CRect( x * 32, y * 32 + 3, x * 32 + 32, y * 32 + 32 + 3);
 			CPoint point = GetMousePoint();
 			if( rectHittest.PtInRect( point ) )
@@ -79,7 +79,7 @@ void CWndTradeCtrl::OnDraw(C2DRender* p2DRender)
 			{
 				int n	= pItemElem->m_nItemNum;
 				if( IsUsingItem( pItemBase ) )
-					n = pItemBase->GetExtra();																		
+					n = pItemBase->GetExtra();
 
 				TCHAR szTemp[ 32 ];
 				FLSPrintf( szTemp, _countof( szTemp ), "%d", n );
@@ -116,13 +116,13 @@ BOOL CWndTradeCtrl::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( pShortcut->m_dwType == ITYPE_ITEM && pShortcut->m_dwData == 0 )
 	{
 		CWndBase* pParent = (CWndBase*)GetParentWnd();
-		pParent->OnChildNotify( WIN_ITEMDROP, m_nIdWnd, (LRESULT*)pShortcut ); 
+		pParent->OnChildNotify( WIN_ITEMDROP, m_nIdWnd, (LRESULT*)pShortcut );
 		return TRUE;
 	}
 	else
 	{
 		FLItemBase* pItemBase = g_pPlayer->GetItemId( pShortcut->m_dwId );
-		if( pItemBase ) 
+		if( pItemBase )
 		{
 //sun: 9th Succession system related Client
 			FLItemElem* pItemElem = (FLItemElem*)pItemBase;
@@ -147,7 +147,7 @@ BOOL CWndTradeCtrl::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					{
 						pShortcut->m_dwData = i + 100;
 						CWndBase* pParent = (CWndBase*)GetParentWnd();
-						pParent->OnChildNotify( WIN_ITEMDROP, m_nIdWnd, (LRESULT*)pShortcut ); 
+						pParent->OnChildNotify( WIN_ITEMDROP, m_nIdWnd, (LRESULT*)pShortcut );
 					}
 				}
 				return TRUE;
@@ -223,7 +223,7 @@ BOOL CWndTradeCtrl::OnEraseBkgnd( C2DRender* p2DRender )
 
 BOOL CWndTradeCtrl::SetItem( const LVITEM* pItem )
 {
-	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) == NULL ) 
+	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) == NULL )
 		return FALSE; // Does not exist.
 	LVITEM* pItems = (LVITEM*)m_aItems.GetAt( pItem->iItem );
 	memcpy( &pItems[ pItem->iSubItem ], pItem, sizeof( LVITEM ) );
@@ -235,7 +235,7 @@ BOOL CWndTradeCtrl::SetItem( const LVITEM* pItem )
 }
 int CWndTradeCtrl::InsertItem( const LVITEM* pItem )
 {
-	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) ) 
+	if( pItem->iItem < m_aItems.GetSize() && m_aItems.GetAt( pItem->iItem ) )
 		return -1; // Already exists.
 	LVITEM* pNewItems = new LVITEM[ 3 ]; // m_aColumns.GetSize()
 	memcpy( &pNewItems[ pItem->iSubItem ], pItem, sizeof( LVITEM ) );
@@ -258,9 +258,8 @@ int CWndTradeCtrl::InsertColumn( int nCol, const LVCOLUMN* pColumn )
 	size_t nTextSize = _tcslen( pColumn->pszText ) + 1;
 	pNewColumn->pszText = new _TCHAR[ nTextSize ];
 	FLStrcpy( pNewColumn->pszText, nTextSize, pColumn->pszText );
-	if( nCol < m_aColumns.GetSize() && m_aColumns.GetAt( nCol ) ) 
+	if( nCol < m_aColumns.GetSize() && m_aColumns.GetAt( nCol ) )
 		return -1; // Already exists.
 	m_aColumns.SetAtGrow( nCol, (void*)pNewColumn );
 	return nCol;
 }
-

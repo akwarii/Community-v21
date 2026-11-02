@@ -12,7 +12,7 @@ class CWndRegVend : public CWndNeuz
 {
 private:
 	CWndEdit*	m_pWndEdit;
-	
+
 	DWORD		m_dwOldFocus;
 
 	FLItemBase*	m_pItemBase;

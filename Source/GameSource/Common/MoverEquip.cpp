@@ -32,7 +32,7 @@ extern	CGuildWarMng	g_GuildWarMng;
 static const TCHAR	LOG_PARTY_ERROR[]	= _T( "PartyError" );
 
 
-BYTE  nMaleHairColor[10][3] = { 
+BYTE  nMaleHairColor[10][3] = {
 	{ 144,  99,  101 },
 	{ 100, 107, 125 },
 	{ 158,119,109 },
@@ -42,10 +42,10 @@ BYTE  nMaleHairColor[10][3] = {
 	{ 100,100,100 },
 	{ 100,100,100 },
 	{ 100,100,100 },
-	{ 100,100,100 } 
+	{ 100,100,100 }
 };
 
-BYTE  nFeMaleHairColor[10][3] = { 
+BYTE  nFeMaleHairColor[10][3] = {
 	{ 250,250,90 },
 	{ 250,250,90 },
 	{ 147,118,103 },
@@ -55,7 +55,7 @@ BYTE  nFeMaleHairColor[10][3] = {
 	{ 100,100,100 },
 	{ 100,100,100 },
 	{ 100,100,100 },
-	{ 100,100,100 } 
+	{ 100,100,100 }
 };
 
 #define TEX_PART_HAIR( nSex )  ( nSex == SEX_MALE ? _T( "Part_maleHair01.dds"  ) : _T( "Part_femaleHair01.dds"  ) )
@@ -84,7 +84,7 @@ int GetSelfDST( BYTE type )
 		case SAI79::WATER:
 			return DST_RESIST_WATER;
 		case SAI79::WIND:
-			return DST_RESIST_WIND; 
+			return DST_RESIST_WIND;
 		case SAI79::ELECTRICITY:
 			return DST_RESIST_ELECTRICITY;
 		case SAI79::EARTH:
@@ -146,9 +146,9 @@ void CMover::SetHair( int nHair )
 }
 
 void  CMover::SetHairColor( FLOAT r, FLOAT g, FLOAT b )
-{ 
-#ifndef __Y_HAIR_BUG_FIX	
-	if( ( r == 1.0f && g == 1.0f && b == 1.0f ) || 
+{
+#ifndef __Y_HAIR_BUG_FIX
+	if( ( r == 1.0f && g == 1.0f && b == 1.0f ) ||
 		( fabs( r - 1.0f ) < 0.001f && fabs( g - 1.0f ) < 0.001f && fabs( b - 1.0f ) < 0.001f ) )
 	{
 		if( GetSex() == SEX_MALE )
@@ -177,7 +177,7 @@ void  CMover::SetHairColor( FLOAT r, FLOAT g, FLOAT b )
 		m_fHairColorB = ( b < 0.3f ) ? 0.3f : b;
 #endif //__Y_HAIR_BUG_FIX
 	}
-	
+
 	m_dwHairColor = D3DCOLOR_COLORVALUE( m_fHairColorR, m_fHairColorG, m_fHairColorB, 1.0f );
 }
 
@@ -190,7 +190,7 @@ void CMover::SetHairColor( DWORD dwHairColor )
 	m_fHairColorB = ((dwHairColor) & 0xff)     / 255.f;
 
 #ifndef __Y_HAIR_BUG_FIX
-	if( ( m_fHairColorR == 1.0f && m_fHairColorG == 1.0f && m_fHairColorB == 1.0f ) || 
+	if( ( m_fHairColorR == 1.0f && m_fHairColorG == 1.0f && m_fHairColorB == 1.0f ) ||
 		( fabs( m_fHairColorR - 1.0f ) < 0.001f && fabs( m_fHairColorG - 1.0f ) < 0.001f && fabs( m_fHairColorB - 1.0f ) < 0.001f ) )
 	{
 		if( GetSex() == SEX_MALE )
@@ -241,7 +241,7 @@ void CMover::SetSkinSet( int nSkinSet )
 // Normally this function is called once when creating the character.
 void CMover::UpdateParts( BOOL bFakeParts )
 {
-	UpdateParts( GetSex(), m_dwSkinSet, m_dwFace, m_dwHairMesh, m_dwHeadMesh, 
+	UpdateParts( GetSex(), m_dwSkinSet, m_dwFace, m_dwHairMesh, m_dwHeadMesh,
 		m_aEquipInfo, (CModelObject*)m_pModel, bFakeParts ? NULL : &m_Inventory, GetProp()->bIfParts, this );
 	((CModelObject*)m_pModel)->RestoreDeviceObjects();
 	UpdateBoundBox();
@@ -255,7 +255,7 @@ PT_ITEM_SPEC GetInventoryProp( PEQUIP_INFO pEquipInfo, CItemContainer< FLItemEle
 
 	if( pInventory == NULL ) // fake only
 	{
-		if( pEquipInfo[nParts].dwItemID != 0 ) 
+		if( pEquipInfo[nParts].dwItemID != 0 )
 			pItemProp = g_xSpecManager->GetSpecItem( pEquipInfo[nParts].dwItemID );
 	}
 	else
@@ -317,7 +317,7 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 
 		if( pItemProp && pItemProp->dwExclusive != NULL_ID )
 		{
-			
+
 #ifdef __CLIENT
 		// When there is an exclusive
 		if( i == PARTS_CLOTH && pMover)
@@ -336,13 +336,13 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 		PT_ITEM_SPEC pItemProp = NULL;
 		if( pInventory == NULL ) // fake only
 		{
-			if( pEquipInfo[i].dwItemID != 0 ) 
+			if( pEquipInfo[i].dwItemID != 0 )
 			{
 				if( ( pEquipInfo[i].byFlag & FLItemElem::expired ) != FLItemElem::expired )
 				{
 					//Appearance change handling
 					DWORD dwIndex = pEquipInfo[i].dwItemID;
-				
+
 					if( 0 != pEquipInfo[i].dwLooksChangeItemID )
 						dwIndex = pEquipInfo[i].dwLooksChangeItemID;
 
@@ -386,7 +386,7 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 		{
 			switch( i )
 			{
-			case PARTS_RWEAPON: 
+			case PARTS_RWEAPON:
 				// Make transformed characters unable to see the equipped weapon (only parts equipping is disabled; stat calculation still applies)
 				if( pItemProp && ( pMover == NULL || ( pMover && pMover->IsDisguise() == FALSE ) ) )
 				{
@@ -423,49 +423,49 @@ void CMover::UpdateParts( int nSex, int /*nSkinSet*/, int /*nFace*/, int nHairMe
 						((CModelObject*)pModel)->SetParent( PARTS_RWEAPON, ((CModelObject*)pModel)->GetRHandIdx() );
 					}
 				}
-				else 
+				else
 					pModel->TakeOffParts( i );
 				break;
-			case PARTS_LWEAPON: 
+			case PARTS_LWEAPON:
 				// Make transformed characters unable to see the equipped weapon (only parts equipping is disabled; stat calculation still applies)
 				if( pItemProp && ( pMover == NULL || ( pMover && pMover->IsDisguise() == FALSE ) ) )
 				{
 					((CModelObject*)pModel)->SetParent( PARTS_LWEAPON, ((CModelObject*)pModel)->GetLHandIdx() );
 				}
-				else 
+				else
 					pModel->TakeOffParts( i );
 				break;
-			case PARTS_SHIELD: 
+			case PARTS_SHIELD:
 				// Make transformed characters unable to see the equipped weapon (only parts equipping is disabled; stat calculation still applies)
 				if( pItemProp && ( pMover == NULL || ( pMover && pMover->IsDisguise() == FALSE ) ) )
 					((CModelObject*)pModel)->SetParent( PARTS_SHIELD, ((CModelObject*)pModel)->GetLArmIdx() );
-				else 
+				else
 					pModel->TakeOffParts( i );
 				break;
 			case PARTS_UPPER_BODY:
 				if( bIfParts )
-					if( pItemProp == NULL )	
+					if( pItemProp == NULL )
 						pModel->LoadElement( PARTSMESH_UPPER( nSex ), PARTS_UPPER_BODY );
 				break;
 			case PARTS_LOWER_BODY:
 				if( bIfParts )
-					if( pItemProp == NULL ) 
+					if( pItemProp == NULL )
 						pModel->LoadElement( PARTSMESH_LOWER( nSex ), PARTS_LOWER_BODY );
 				break;
 			case PARTS_HAND:
 				if( bIfParts )
-					if( pItemProp == NULL ) 
+					if( pItemProp == NULL )
 						pModel->LoadElement( PARTSMESH_HAND( nSex ), PARTS_HAND );
 				break;
 			case PARTS_FOOT:
 				if( bIfParts )
-					if( pItemProp == NULL ) 
+					if( pItemProp == NULL )
 						pModel->LoadElement( PARTSMESH_FOOT( nSex ), PARTS_FOOT );
 				break;
 			default:
 				if( bIfParts )
 				{
-					if( pItemProp == NULL ) 
+					if( pItemProp == NULL )
 						pModel->TakeOffParts( i );
 				}
 
@@ -481,9 +481,9 @@ void CMover::SetDefaultLowerBody(CModelObject* pModel)
 }
 // Equip equipment. The outfit change work is done here.
 // nOption is only used when equipping Fake items. - xuzhu -
-BOOL CMover::DoEquip( int nSex, int nSkinSet, 
-					  FLItemElem* pItemElem, int nPart, const EQUIP_INFO & rEquipInfo, CItemContainer< FLItemElem  >* pInventory, 
-					  PEQUIP_INFO pEquipInfo, CModelObject* pModel, BOOL bEquip, CMover *pMover ) 
+BOOL CMover::DoEquip( int nSex, int nSkinSet,
+					  FLItemElem* pItemElem, int nPart, const EQUIP_INFO & rEquipInfo, CItemContainer< FLItemElem  >* pInventory,
+					  PEQUIP_INFO pEquipInfo, CModelObject* pModel, BOOL bEquip, CMover *pMover )
 {
 	PT_ITEM_SPEC pItemProp = pItemElem ? pItemElem->GetProp() : g_xSpecManager->GetSpecItem( rEquipInfo.dwItemID );
 
@@ -500,7 +500,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 		if( dwParts == PARTS_RING1 || dwParts == PARTS_EARRING1 )
 		{
 			FLItemElem *pItemElemTemp;
-			
+
 			if( pInventory )
 			{
 				pItemElemTemp = (FLItemElem*)pInventory->GetEquip( dwParts );
@@ -528,14 +528,14 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 					{
 						if( pMover->GetEquipItemProp( pInventory, pEquipInfo, PARTS_SHIELD ) == NULL )	//No shield in the left hand?
 							dwParts = PARTS_LWEAPON;		// Change the equip position to the left hand
-					} 
+					}
 				}
 			}
 
 			if( pProp && pProp->dwItemKind3 == IK3_YOYO )		// If the right hand weapon was a yo-yo
 				pModel->TakeOffParts( PARTS_LWEAPON );			// Also delete the yo-yo model in the left hand. The right hand model is handled automatically below
-			
-		} 
+
+		}
 		else
 		{
 			//////////////////////////////////////////////////////////////////////////
@@ -554,9 +554,9 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 			// Try to unequip.
 		}
 	} // Dual wield handling.
-	
+
 #ifndef __WORLDSERVER	// <<<< Wouldn't there be a memory leak if the world doesn't handle it? -xuzhu-
-	((CModelObject*)pModel)->TakeOffParts( dwParts );	
+	((CModelObject*)pModel)->TakeOffParts( dwParts );
 #endif
 
 	if( pItemProp && pItemProp->dwItemKind3 == IK3_YOYO )	// If the weapon being taken off was a yo-yo
@@ -570,7 +570,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 		// Fetch the held weapon property.
 		pHandItemProp = pMover->GetEquipItemProp( pInventory, pEquipInfo, PARTS_RWEAPON );		// Right hand weapon property.
 		pLHandItemProp = pMover->GetEquipItemProp( pInventory, pEquipInfo, PARTS_LWEAPON );		// Left hand weapon property.
-		
+
 		// Condition check.
 		if( pItemProp->dwItemKind3 == IK3_SHIELD || pItemProp->dwItemKind3 == IK3_ZEMBARUNA
 			|| pItemProp->dwItemKind3 == IK3_MAGICBARUNA || pItemProp->dwItemKind3 == IK3_SHILDBARUNA )	// When trying to wear a shield type
@@ -580,7 +580,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 				if( pInventory )
 				{
 					FLItemElem *pItemElemOld = pInventory->GetEquip( PARTS_RWEAPON );
-					if( pInventory->UnEquip( PARTS_RWEAPON ) == FALSE )	
+					if( pInventory->UnEquip( PARTS_RWEAPON ) == FALSE )
 						return FALSE;
 #ifdef __WORLDSERVER
 					// Take off the two-hand weapon
@@ -614,7 +614,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 				if( pInventory )
 				{
 					FLItemElem *pItemElemOld = pInventory->GetEquip( PARTS_LWEAPON );
-					if( pInventory->UnEquip( PARTS_LWEAPON ) == FALSE )	
+					if( pInventory->UnEquip( PARTS_LWEAPON ) == FALSE )
 						return FALSE;
 #ifdef __WORLDSERVER
 					// Take off the left hand weapon
@@ -670,7 +670,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 					{
 						PT_ITEM_SPEC pOldItemProp = pItemElemOld->GetProp();
 						pMover->ResetDestParamEquip( pOldItemProp, pItemElemOld );
-						
+
 						g_xApplyItemEffect->RemoveEquipActiveSkill( pMover, pItemElemOld );
 
 						g_xWSUserManager->AddDoEquip( pMover, -1, pItemElemOld, FALSE );
@@ -680,7 +680,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 					if( pEquipInfo )
 						pEquipInfo[PARTS_SHIELD].dwItemID	= 0;
 				}
-				
+
 				pItemElemOld = pInventory->GetEquip( PARTS_RWEAPON );
 				if( pInventory->GetEquip( PARTS_RWEAPON ) )
 				{
@@ -775,9 +775,9 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 				prj.m_UltimateWeapon.SetDestParamUltimate( pMover, pItemElemOld, FALSE, dwParts );
 
 #endif // worldserver
-				
+
 			}
-			
+
 			// Equip new equipment
 			if( TRUE == pInventory->DoEquip( dwIndex, /*MAX_INVENTORY +*/ dwParts ) )
 			{
@@ -813,7 +813,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 			prj.m_modelMng.MakeModelName( szPartsName, _countof( szPartsName ), OT_ITEM, pItemProp->dwID );
 		switch( dwParts )
 		{
-		case PARTS_RWEAPON: 
+		case PARTS_RWEAPON:
 			// Make transformed characters unable to see the equipped weapon (only parts equipping is disabled; stat calculation still applies)
 			if( pMover == NULL || ( pMover && pMover->IsDisguise() == FALSE ) )
 			{
@@ -849,7 +849,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 				}
 			}
 			break;
-		case PARTS_LWEAPON: 
+		case PARTS_LWEAPON:
 			// Make transformed characters unable to see the equipped weapon (only parts equipping is disabled; stat calculation still applies)
 			if( pMover == NULL || ( pMover && pMover->IsDisguise() == FALSE ) )
 			{
@@ -857,7 +857,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 				((CModelObject*)pModel)->SetParent( PARTS_LWEAPON, ((CModelObject*)pModel)->GetLHandIdx() );
 			}
 			break;
-		case PARTS_SHIELD: 
+		case PARTS_SHIELD:
 			// Make transformed characters unable to see the equipped weapon (only parts equipping is disabled; stat calculation still applies)
 			if( pMover == NULL || ( pMover && pMover->IsDisguise() == FALSE ) )
 			{
@@ -898,7 +898,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 			pMover->SetMotion( MTI_STAND, ANILOOP_1PLAY , MOP_NO_TRANS );
 
 #endif //__CLIENT
-		
+
 #endif // not WorldServer
 	} // Equip.
 	else
@@ -933,8 +933,8 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 							pModel->LoadElement( PARTSMESH_LOWER( nSex ), PARTS_LOWER_BODY );
 							FLSPrintf( lpszTemp, _countof( lpszTemp ), PARTSTEX_LOWER( nSex ), nSkinSet + 1 );
 							pModel->ChangeTexture( PARTS_LOWER_BODY, TEX_PART_LOWER( nSex ), lpszTemp );
-						}					
-					}					
+						}
+					}
 					break;
 				case PARTS_HAND:
 					pModel->LoadElement( PARTSMESH_HAND( nSex ), PARTS_HAND );
@@ -952,7 +952,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 #ifdef __WORLDSERVER
 				if( TRUE == pMover->IsPlayer() )
 					( (FLWSUser*)pMover )->AddDefinedText(TID_GAME_LACKSPACE, "" );
-#endif	// __WORLDSERVER				
+#endif	// __WORLDSERVER
 				return FALSE;
 			}
 
@@ -1033,9 +1033,9 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 						((FLWSUser*)pMover)->AddResistSMMode( pMover->m_nAttackResistLeft, pMover->m_nAttackResistRight, pMover->m_nDefenseResist );
 					}
 					#endif // __WORLDSERVER
-					
-					pInventory->Swap( PARTS_LWEAPON, PARTS_RWEAPON );	
-#ifdef __WORLDSERVER			
+
+					pInventory->Swap( PARTS_LWEAPON, PARTS_RWEAPON );
+#ifdef __WORLDSERVER
 //sun: 9,10th refining __ULTIMATE
 					prj.m_UltimateWeapon.SetDestParamUltimate( pMover, pItemLeft, TRUE, PARTS_RWEAPON );
 #endif // __WORLDSERVER
@@ -1068,7 +1068,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 
 #ifdef __CLIENT
 	D3DXVECTOR3 vPos = pMover->GetPos();
-				
+
 	if( bEquip )
 	{
 		if( pItemProp )
@@ -1088,16 +1088,16 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 				PLAYSND( SND_INF_EQUIPCLOTH, &vPos );
 			}
 			else
-			if( pItemProp->dwItemKind1 == IK1_ARMOR && pItemProp->dwItemKind2 == IK2_ARMOR 
+			if( pItemProp->dwItemKind1 == IK1_ARMOR && pItemProp->dwItemKind2 == IK2_ARMOR
 				|| pItemProp->dwItemKind2 == IK2_ARMORETC )
 			{
 				PLAYSND( SND_INF_EQUIPARMOR, &vPos );
-			}	
+			}
 		}
 	}
 	else
 	{
-		PLAYSND( SND_INF_INVENTORYDROP, &vPos );		
+		PLAYSND( SND_INF_INVENTORYDROP, &vPos );
 	}
 #endif //__CLIENT
 
@@ -1122,12 +1122,12 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 //sun: all, __NOLIMIT_RIDE_ITEM
 		if( pItemProp->dwID == ITEM_INDEX( 26514, II_RID_RID_STI_MAGIC01 ) )
 			nLimitLv = 0;
-		
+
 		CWorld* pWorld = GetWorld();
 		if( pWorld )
 		{
 			int nAttr	= pWorld->GetHeightAttribute( GetPos().x, GetPos().z );
-			
+
 			if( GetFlightLv() < nLimitLv )		// Cannot ride if the flight level is not met.
 			{
 #ifdef __WORLDSERVER
@@ -1138,7 +1138,7 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 #endif // __WORLDSERVER
 				return FALSE;
 			}
-			
+
 			if( !pWorld->m_bFly )
 			{
 #ifdef __WORLDSERVER
@@ -1158,15 +1158,15 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 #endif // __WORLDSERVER
 				return FALSE;
 			}
-			
+
 			// Must be checked before equipping.
 			if( nAttr == HATTR_NOFLY )		// Cannot ride in a no-fly zone.
 				return FALSE;
-			
+
 		#ifdef __WORLDSERVER
 			if( m_pActMover->IsState( OBJSTA_STAND ) == FALSE )
 				return FALSE;
-		#endif 
+		#endif
 		}
 
 //sun: 8, // __S8_PK
@@ -1204,7 +1204,7 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 			return FALSE;
 		} // Gender
 	}// Weapon
-	
+
 	// Check job when wearing armor.
 	if( pItemProp->dwItemKind1 != IK1_WEAPON )
 	{
@@ -1278,9 +1278,9 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 	}
 
 	PT_ITEM_SPEC pHandItemProp	= NULL;
-	
+
 	// Fetch the held weapon property.
-	FLItemElem *pItemElem = m_Inventory.GetEquip( PARTS_RWEAPON );		
+	FLItemElem *pItemElem = m_Inventory.GetEquip( PARTS_RWEAPON );
 	if( pItemElem )
 	{
 		pHandItemProp = pItemElem->GetProp();
@@ -1288,7 +1288,7 @@ BOOL CMover::IsEquipAble( FLItemElem* pItem,BOOL bIgnoreLevel )
 
 	// When trying to wear arrows, they must be worn only with a bow
 	if( pItemProp->dwItemKind3 == IK3_ARROW && ( pHandItemProp == NULL || pHandItemProp->dwItemKind3 != IK3_BOW ) )
-		return FALSE;			
+		return FALSE;
 
 #ifdef __ADDWEAPON_CROSSBOW16
 	if( pItemProp->dwItemKind3 == IK3_CROSSARROW && ( pHandItemProp == NULL || pHandItemProp->dwItemKind3 != IK3_CROSSBOW ) )
@@ -1312,14 +1312,14 @@ BOOL CMover::IsUnEquipAble( PT_ITEM_SPEC pItemProp )
 		{
 			int nAttr = GetWorld()->GetHeightAttribute( GetPos().x, GetPos().z );		// Read the attribute of the destination position.
 			// Cannot dismount in a no-fly or no-walk or no-move area.
-			if( (nAttr == HATTR_NOFLY || nAttr == HATTR_NOWALK || nAttr == HATTR_NOMOVE ) )		
+			if( (nAttr == HATTR_NOFLY || nAttr == HATTR_NOWALK || nAttr == HATTR_NOMOVE ) )
 				return FALSE;
 		}
 	}
 
 	if( g_eLocal.GetState( EVE_SCHOOL ) && pItemProp->dwItemKind3 == IK3_CLOAK )
 		return FALSE;
-	
+
 	return TRUE;
 }
 
@@ -1329,7 +1329,7 @@ BOOL CMover::IsUnEquipAble( PT_ITEM_SPEC pItemProp )
 BOOL CMover::DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart )
 {
 	PT_ITEM_SPEC pItemProp = pItemElem->GetProp();
-	
+
 	if( IsDie() )	// Equipping/unequipping is forbidden while dead
 	{
 		return FALSE;
@@ -1356,7 +1356,7 @@ BOOL CMover::DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart )
 	equipInfo.nOption	= pItemElem->GetAttrOption();
 	equipInfo.byFlag	= pItemElem->m_byFlag;
 	BOOL bResult = DoEquip( GetSex(), m_dwSkinSet, pItemElem, nPart, equipInfo, &m_Inventory, m_aEquipInfo, (CModelObject*)m_pModel, bEquip, this );
-		
+
 	if( !bResult )	// 2004/04/27
 		return FALSE;
 
@@ -1385,8 +1385,8 @@ BOOL CMover::DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart )
 	if( bEquip == FALSE )
 	{
 		ResetDestParamEquip( pItemProp, pItemElem );	// Reset the DestParam of the gear being removed
-		
-		if( pItemProp->dwItemKind1 == IK1_WEAPON ) 
+
+		if( pItemProp->dwItemKind1 == IK1_WEAPON )
 		{
 			if( m_pActMover->IsStateFlag( OBJSTAF_COMBAT ) )
 				SendActMsg( OBJMSG_MODE_PEACE );
@@ -1399,7 +1399,7 @@ BOOL CMover::DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart )
 	{
 		if( bEquip )
 		{
-#ifdef __CLIENT	
+#ifdef __CLIENT
 			if( IsPlayer() )
 			{
 				if( g_WndMng.m_pWndWorld->m_bFirstFlying == FALSE )
@@ -1413,7 +1413,7 @@ BOOL CMover::DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart )
 				}
 				g_WndMng.m_bAutoRun = FALSE;
 			}
-#endif//__CLIENT				
+#endif//__CLIENT
 			SendActMsg( OBJMSG_MODE_FLY, pItemProp->dwID, 0, 1 );
 		}
 		else
@@ -1432,7 +1432,7 @@ BOOL CMover::DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart )
 #ifdef __XCLOAK
 			m_pCloakTexture = g_GuildTexture.LoadGuildTexture( pItemElem->m_idGuild );
 #endif
-		} 
+		}
 		else
 		{
 #ifdef __XCLOAK
@@ -1483,8 +1483,8 @@ BOOL CMover::DoFakeEquip( const EQUIP_INFO & rEquipInfo, BOOL bEquip, int nPart,
 		}
 	}
 #endif	// __CLIENT
-	
-	
+
+
 	if( pProp->dwParts == PARTS_RIDE )
 	{
 		if( bEquip )
@@ -1531,7 +1531,7 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 		if( bEquip )
 		{
 			pItemElem = NULL;			pItemProp = NULL;
-			
+
 			// Fetch the property of the equipped item.
 			if( !fFakeParts )	// Is it real equipment.
 			{
@@ -1544,10 +1544,10 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 				pItemProp	= g_xSpecManager->GetSpecItem( m_aEquipInfo[i].dwItemID );
 			}
 
-			
-				
-			if( ( pItemProp != NULL && pItemProp->dwID > 0 && 
-				( pItemProp->dwParts == i || pItemProp->dwPartsub == i || 
+
+
+			if( ( pItemProp != NULL && pItemProp->dwID > 0 &&
+				( pItemProp->dwParts == i || pItemProp->dwPartsub == i ||
 				  (pItemProp->dwParts == PARTS_RWEAPON && i == PARTS_LWEAPON) )		// RWEAPON is treated as the same as LWEAPON.
 				) &&
 				( fFakeParts || m_Inventory.IsEquip( pItemElem->m_dwObjId ) ) )
@@ -1563,7 +1563,7 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 					{
 						m_dwRideItemIdx	= pItemProp->dwID;	// Value correction.
 					}
-				} 
+				}
 				if( pItemProp->dwID == ITEM_INDEX( 4601, II_ARM_S_CLO_CLO_BLANK ) )		// Plain guild-only cloak.
 				{
 					if( pItemElem )		// Server / client (active mover)
@@ -1589,7 +1589,7 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 				m_aEquipInfo[i].dwItemID	= 0;
 			}
 		}
-		else 
+		else
 		{	// Nothing to equip.
 			if( i == PARTS_RIDE )	// A broom is not equipped, but
 			{
@@ -1634,7 +1634,7 @@ void CMover::RedoEquip( BOOL fFakeParts, BOOL bDestParam )
 		if( nAbilityOption > 0 )
 			SetSetItemAvail( nAbilityOption );
 
-		
+
 		SetDestParamSetItem( NULL );
 	}
 }
@@ -1648,7 +1648,7 @@ int	CMover::InvalidEquipOff( BOOL bFakeParts )
 
 	for( i = 0; i < MAX_HUMAN_PARTS; i ++ )
 	{
-		pItemElem = NULL;		
+		pItemElem = NULL;
 		pItemProp = NULL;
 
 		// Fetch the property of the equipped item.
@@ -1661,10 +1661,10 @@ int	CMover::InvalidEquipOff( BOOL bFakeParts )
 		{
 			pItemElem = m_Inventory.GetEquip( i );
 			if( pItemElem )
-				pItemProp  = pItemElem->GetProp();	
+				pItemProp  = pItemElem->GetProp();
 		}
 
-		if( pItemProp == NULL )	
+		if( pItemProp == NULL )
 			continue;	// Fail if there is no property.
 
 //sun: 8, // __S8_PK
@@ -1684,10 +1684,10 @@ int	CMover::InvalidEquipOff( BOOL bFakeParts )
 					#endif
 				#endif
 				}
-			} 
+			}
 		}
 	} // for
-	
+
 	return FALSE;
 }
 
@@ -1710,9 +1710,9 @@ void CMover::SetDestParamEquip( PT_ITEM_SPEC pItemProp, FLItemElem* pItemElem, B
 			SetDestParam( pItemProp->dwDestParam[ Nth ], pItemProp->nAdjParamVal[ Nth ], pItemProp->dwChgParamVal[ Nth ] );
 		}
 	}
-	
+
 	// Set when the item has an elemental attribute attached.
-	
+
 	// If it is armor and has an element option value...
 	if( pItemElem && pItemElem->m_nResistAbilityOption && pItemElem->GetProp()->dwItemKind1 == IK1_ARMOR )
 	{
@@ -1809,7 +1809,7 @@ void CMover::ResetDestParamEquip( PT_ITEM_SPEC pItemProp, FLItemElem* pItemElem 
 	}
 
 // //sun: 10, __PROP_0827
-	
+
 	if( pItemElem->m_nResistAbilityOption && pItemElem->GetProp()->dwItemKind1 == IK1_ARMOR )
 	{
 		if( pItemElem->m_byItemResist != SAI79::NO_PROP )
@@ -1818,7 +1818,7 @@ void CMover::ResetDestParamEquip( PT_ITEM_SPEC pItemProp, FLItemElem* pItemElem 
 			int nStrong = GetStrongDST( pItemElem->m_byItemResist );
 			int nWeak   = GetWeakDST( pItemElem->m_byItemResist );
 
-			if( g_xFlyffConfig->GetMainLanguage() == LANG_THA )			
+			if( g_xFlyffConfig->GetMainLanguage() == LANG_THA )
 			{
 				float fResult = ((float)pItemElem->m_nResistAbilityOption+1.2f) * (0.7f+(float)(pItemElem->m_nResistAbilityOption*0.01f));
 				int nResult = (int)( fResult * fResult );
@@ -1833,9 +1833,9 @@ void CMover::ResetDestParamEquip( PT_ITEM_SPEC pItemProp, FLItemElem* pItemElem 
 				ResetDestParam( nStrong, pItemElem->m_nResistAbilityOption*2 );
 			}
 		}
-	} 
+	}
 	else
-	{	
+	{
 		if( pItemProp->nItemResistElecricity )
 			ResetDestParam( DST_RESIST_ELECTRICITY, pItemProp->nItemResistElecricity);
 		if( pItemProp->nItemResistFire )
@@ -1901,7 +1901,7 @@ void CMover::PickupGold( int nGold, BOOL bDropMob )
 	{
 		// When picking up money with a party, the money is distributed.
 		// Only money dropped by monsters should be distributed.
-		
+
 		int	nMaxListMember = 0;
 		FLWSUser* pMember	= NULL;
 		int i;
@@ -1943,7 +1943,7 @@ void CMover::PickupGold( int nGold, BOOL bDropMob )
 			// The remainder goes to one person at random.
 			if( nRest )
 			{
-				pMember = pListMember[ random(nMaxListMember) ];	
+				pMember = pListMember[ random(nMaxListMember) ];
 				pMember->PickupGoldCore( nRest );
 			}
 		}
@@ -1959,9 +1959,9 @@ void CMover::PickupGold( int nGold, BOOL bDropMob )
 				}
 			}
 		}
-	} 
+	}
 	else
-#endif // WORLDSERVER	
+#endif // WORLDSERVER
 	{
 		// When there is no party
 		PickupGoldCore( nGold );
@@ -1991,7 +1991,7 @@ void CMover::PickupGoldCore( int nGold )
 			FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
 			aLogItem.kLogItem.nQuantity = nGold;
 			g_DPSrvr.OnLogItem( aLogItem );
-		}										
+		}
 	}
 #endif	// __WORLDSERVER
 }
@@ -2028,7 +2028,7 @@ CItem* CMover::DropGold( DWORD dwGold, const D3DXVECTOR3& vPos, BOOL bPK )
 		AddGold( -nGold );
 
 		FLItemElem* pItemElem	= new FLItemElem;
-		
+
 		if( nGold <= (int)g_xSpecManager->GetSpecItem( ITEM_INDEX( 12, II_GOLD_SEED1 ) )->dwAbilityMax )
 			pItemElem->m_dwItemId	= ITEM_INDEX( 12, II_GOLD_SEED1 );
 		else if( nGold <= (int)g_xSpecManager->GetSpecItem( ITEM_INDEX( 13, II_GOLD_SEED2 ) )->dwAbilityMax )
@@ -2046,7 +2046,7 @@ CItem* CMover::DropGold( DWORD dwGold, const D3DXVECTOR3& vPos, BOOL bPK )
 		pItem->SetIndex( D3DDEVICE, pItemElem->m_dwItemId );
 		pItem->SetPos( vPos );
 		pItem->SetAngle( (float)xRandom( 360 ) );
-		pItem->m_dwDropTime		= timeGetTime();	
+		pItem->m_dwDropTime		= timeGetTime();
 		if( pWorld->ADDOBJ( pItem, TRUE, GetLayer() ) == TRUE )
 		{
 			return pItem;
@@ -2056,7 +2056,7 @@ CItem* CMover::DropGold( DWORD dwGold, const D3DXVECTOR3& vPos, BOOL bPK )
 			SAFE_DELETE( pItem );
 		}
 	}
-	
+
 	return NULL;
 }
 #endif // __WORLDSERVER
@@ -2104,7 +2104,7 @@ void CMover::EquipItem( FLItemElem *pItemElem, BOOL bEquip, int nPart )
 	if( DoEquip( pItemElem, bEquip, nPart ) )
 	{
 	#ifdef __WORLDSERVER
-		
+
 		g_xApplyItemEffect->RefreshAllEquipActiveSkill( this );
 
 		g_xWSUserManager->AddDoEquip( this, nPart, pItemElem, static_cast< BYTE >( bEquip ) );

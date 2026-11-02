@@ -15,7 +15,7 @@ public:
 	CLinkMap();
 
 private:
-	//LINKMAP_INFO	m_infos[MAX_LINKTYPE];	
+	//LINKMAP_INFO	m_infos[MAX_LINKTYPE];
 	int			m_nLandWidth, m_nLandHeight;
 #ifdef __LAYER_1015
 private:
@@ -45,8 +45,8 @@ public:
 //inline int CLinkMap::GetMaxLinkLevel( DWORD dwLinkType )
 //	//FLASSERT( 0 < m_infos[dwLinkType].nMaxLevel );
 //
-//inline int	CLinkMap::GetLinkWidth( DWORD dwLinkType, int dwLinkLevel ) 
+//inline int	CLinkMap::GetLinkWidth( DWORD dwLinkType, int dwLinkLevel )
 //
-//inline CObj** CLinkMap::GetObj( DWORD dwLinkType, DWORD dwLinkLevel ) 
+//inline CObj** CLinkMap::GetObj( DWORD dwLinkType, DWORD dwLinkLevel )
 
-#endif  //__LINKMAP_H__20041210 
+#endif  //__LINKMAP_H__20041210

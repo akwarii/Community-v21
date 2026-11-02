@@ -34,28 +34,9 @@ private:
 #ifdef PASSWORD_RESET_2ND
 	BYTE m_byPassTable[TABLE_NUMBER_X];
 #endif // PASSWORD_RESET_2ND
-#endif 
+#endif
 
 };
 
 
 #endif // __WND_2ND_PASSWORD__
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

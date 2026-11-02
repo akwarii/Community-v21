@@ -7,7 +7,7 @@ class CModel;
 
 class CSfxTexture;
 class CSfxMeshMng;
-class CSfxMng; 
+class CSfxMng;
 class CSfxObjMng;
 extern CSfxMng g_SfxMng; // SFX prototype manager
 extern CSfxObjMng g_SfxObjMng; // Manager of actually created SFX objects (not needed since the game uses CModelMng)
@@ -33,7 +33,7 @@ enum SFXPARTALPHATYPE {
 
 //
 // Each SFX has one SFX prototype.
-// 
+//
 //
 //
 //
@@ -42,7 +42,7 @@ enum SFXPARTALPHATYPE {
 #define D3DFVF_D3DSFXVERTEX (D3DFVF_XYZ|D3DFVF_TEX1)
 #ifndef DIR_SFX
 	#define DIR_SFX     _T( "SFX\\"  )
-#endif 
+#endif
 
 struct D3DSFXVERTEX // Vertex format used by SFX
 {
@@ -117,9 +117,9 @@ public:
 	SfxKeyFrame* GetNextKey(WORD nFrame, BOOL bSkip=TRUE); // Get the next keyframe from the given frame
 	virtual void Load(CResFile& file); // Load
 	virtual void OldLoad(CResFile& file); // Load previous version
-	virtual void Load2(CResFile& file); 
+	virtual void Load2(CResFile& file);
 	virtual void Load3(CResFile& file) {}; // Latest version
-	
+
 	void GetKey(WORD nFrame,SfxKeyFrame* pKey); // Get the interpolated key value at a specific frame
 
 	void AdjustKeyFrame(WORD nFrame, SfxKeyFrame& key); // Update the contents of the keyframe at a specific frame
@@ -162,9 +162,9 @@ public:
 
 	D3DXVECTOR3 m_vScale; // Initial size
 	D3DXVECTOR3 m_vScaleSpeed; // Value added to the size every frame
-	D3DXVECTOR3 m_vRotation; 
-	D3DXVECTOR3 m_vRotationLow; 
-	D3DXVECTOR3 m_vRotationHigh; 
+	D3DXVECTOR3 m_vRotation;
+	D3DXVECTOR3 m_vRotationLow;
+	D3DXVECTOR3 m_vRotationHigh;
 
 	BOOL		m_bRepeatScal;
 	FLOAT		m_fScalSpeedXLow;
@@ -175,11 +175,11 @@ public:
 	FLOAT		m_fScalSpeedZHigh;
 	D3DXVECTOR3 m_vScaleSpeed2;
 	D3DXVECTOR3 m_vScaleEnd;
-	
-	
+
+
 	BOOL        m_bRepeat;
-	
-	
+
+
 	CSfxPartParticle();
 	~CSfxPartParticle();
 
@@ -289,9 +289,9 @@ public:
 	void DeleteAll(void);
 	void RemovePart( int nIndex );
 	void SetSfx(CSfxBase* pSfxBase);
-	void SetSfx(DWORD dwIndex);	
+	void SetSfx(DWORD dwIndex);
 	void SetSfx(LPCTSTR strSfxName);
-#ifndef __WORLDSERVER	
+#ifndef __WORLDSERVER
 	virtual BOOL Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmWorld = NULL );
 	BOOL RenderZ( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmWorld = NULL );
 	void RenderParticles( D3DXVECTOR3 vPos,WORD nFrame,FLOAT fAngle,CSfxPartParticle* pPartParticle,CPtrArray* pParticles, D3DXVECTOR3 vScale = D3DXVECTOR3( 1.0f, 1.0f, 1.0f ) );
@@ -313,7 +313,7 @@ public:
 
 	CSfxObjMng();
 	~CSfxObjMng();
-	void AddObj(CSfxBase *pSfxBase,D3DXVECTOR3 vPos=D3DXVECTOR3(0,0,0),D3DXVECTOR3 vRotate=D3DXVECTOR3(0,0,0)); // 
+	void AddObj(CSfxBase *pSfxBase,D3DXVECTOR3 vPos=D3DXVECTOR3(0,0,0),D3DXVECTOR3 vRotate=D3DXVECTOR3(0,0,0)); //
 	void Process(void);
 #ifndef __WORLDSERVER
 	void Render(void);
@@ -373,12 +373,12 @@ struct SfxModelSet
 {
 	SfxModelSet( ) : _idMaster(0), _pModel(NULL), _bLoop(FALSE), _nMaxFrame(0), _nState(0) { }
 	SfxModelSet( const OBJID idMaster, const char* szSfxName, const char* szBoneName, BOOL bLoop, int _nState );
-	
+
 	~SfxModelSet( );
 
 	BOOL Update( );
 	BOOL Render( LPDIRECT3DDEVICE9 pd3dDevice );
-	
+
 	OBJID _idMaster;
 	char _szBone[ 64 ];
 	char _szFileName[ 64 ];
@@ -396,21 +396,21 @@ typedef SfxModelSetContainer::iterator			SfxModelSetIter;
 
 //gmpbigsun(100128 ) : Manager of sfx called from Lua (all attributes exist as data)
 // Only effects linked to a bone and looping are supported.
-class CSfxModelMng 
+class CSfxModelMng
 {
 public:
 	CSfxModelMng( );
 	~CSfxModelMng( );
 
-	BOOL AddData( SfxModelSet* pData, BOOL bChecked );				
+	BOOL AddData( SfxModelSet* pData, BOOL bChecked );
 	BOOL SubData( OBJID objID );						//Delete all lua-related sfx of the given object
 	BOOL SubData( OBJID objID, const int nState );		//Delete the sfx corresponding to all states of the given object
 	BOOL SubData( OBJID objID, const char* szBone );	//Delete all sfx linked to the given bone of the given object
-	
+
 	void Update( );
 	void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 
-	BOOL IsFull( OBJID objID, const char* szSfx, const char* szBone );	//optimized 
+	BOOL IsFull( OBJID objID, const char* szSfx, const char* szBone );	//optimized
 
 	static CSfxModelMng* GetThis();
 	static void Free();

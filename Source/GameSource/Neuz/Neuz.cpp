@@ -1,8 +1,8 @@
 #include "StdAfx.h"
-#include "Material.h" 
+#include "Material.h"
 #include "DialogMsg.h"
 #include "party.h"
-#include "../Common/ModelObject.h" 
+#include "../Common/ModelObject.h"
 #include "../Common/HwOption.h"
 #include "../Common/ParticleMng.h"
 #include "TailEffectMng.h"
@@ -32,7 +32,7 @@ unsigned int __stdcall LoadProperty( void*  );
 
 extern CGuildWarMng	g_GuildWarMng;
 extern CGuildMng		g_GuildMng;
-extern CDPClient		g_DPlay;	 
+extern CDPClient		g_DPlay;
 extern CDPLoginClient	g_dpLoginClient;
 extern CDPCertified	g_dpCertified;
 extern CSfxTexture      g_SfxTex;
@@ -48,7 +48,7 @@ CModelObject			g_Shadow;
 // global enum
 //////////////////////////////////////////////////////////////////////////////
 
-enum 
+enum
 {
 	NOTIFY_STATUS_NONE,
 	NOTIFY_STATUS_45MIN,
@@ -71,17 +71,17 @@ void SetMouseCursor( DWORD dwCursor )
 }
 
 //////////////////////////////////////////////////////////////////////////////
-// CNeuzApp 
+// CNeuzApp
 //////////////////////////////////////////////////////////////////////////////
 CNeuzApp::CNeuzApp()
 {
 	m_dwTimeOutDis = 0xffffffff;
 	m_dwTimeReSkillPoint = 0xffffffff;
 	m_bStartFullscreen = false;
-	
-    m_d3dEnumeration.AppUsesDepthBuffer = true;
-    m_d3dEnumeration.AppMinDepthBits = 16;
-    m_d3dEnumeration.AppUsesMixedVP = true;
+
+	m_d3dEnumeration.AppUsesDepthBuffer = true;
+	m_d3dEnumeration.AppMinDepthBits = 16;
+	m_d3dEnumeration.AppUsesMixedVP = true;
 
 	m_szSessionPwd[0]	= '\0';
 
@@ -117,15 +117,15 @@ CNeuzApp::CNeuzApp()
 	m_cbAccountFlag	= 0X00;
 
 	m_dwTimeLeft = 0;
-	m_dwCurTick	 = 0;		
+	m_dwCurTick	 = 0;
 	m_nLeftTimeNotifyStatus = NOTIFY_STATUS_NONE;
-	
+
 	m_bActiveNeuz = TRUE;
-	
+
 	m_dwSummonPartyData = 0;
 	m_dwSummonPartyObjid = 0;
 	ZeroMemory( m_szSummonPartyWorldName, sizeof( m_szSummonPartyWorldName ) );
-	
+
 //sun: 12, Monster spawn Neuz, World
 	m_vCursorPos = D3DXVECTOR3( 0.0f, 0.0f, 0.0f );
 	m_pCreateMonItem = NULL;
@@ -162,17 +162,17 @@ CNeuzApp::CNeuzApp()
 BOOL CNeuzApp::LoadOption()
 {
 	g_Option.Load( "neuz.ini" );
-	
+
 #ifdef _DEBUG
 	g_Option.LoadToolTip( "ToolTip.ini" );
 #endif // _DEBUG
 
-	// Screen size setting 
+	// Screen size setting
 	FULLSCREEN_WIDTH	= g_Option.m_nResWidth;
 	FULLSCREEN_HEIGHT	= g_Option.m_nResHeight;
 
 	SetLODDetail( g_Option.m_nViewArea );
-	
+
 	m_dwCreationWidth  = FULLSCREEN_WIDTH;
 	m_dwCreationHeight = FULLSCREEN_HEIGHT - GetSystemMetrics( SM_CYMENU );
 
@@ -183,9 +183,9 @@ BOOL CNeuzApp::LoadOption()
 HRESULT CNeuzApp::ConfirmDevice( D3DCAPS9* pCaps, DWORD dwBehavior,
                                           D3DFORMAT adapterFormat, D3DFORMAT backBufferFormat )
 {
-	// Skinning code 
-    if( dwBehavior & D3DCREATE_PUREDEVICE )
-        return E_FAIL; // GetTransform doesn't work on PUREDEVICE
+	// Skinning code
+	if( dwBehavior & D3DCREATE_PUREDEVICE )
+		return E_FAIL; // GetTransform doesn't work on PUREDEVICE
 
 	if( pCaps->VertexShaderVersion < D3DVS_VERSION(1,1) )	// Does it not support vertex shader 1.1?
 	{
@@ -193,24 +193,24 @@ HRESULT CNeuzApp::ConfirmDevice( D3DCAPS9* pCaps, DWORD dwBehavior,
 		if( dwBehavior & D3DCREATE_HARDWARE_VERTEXPROCESSING )	// hw vp cannot be used
 			return E_FAIL;
 	}
-    // Check that the device can blend vertices with at least two matrices
-    // (Software can always do up to 4 blend matrices)
+	// Check that the device can blend vertices with at least two matrices
+	// (Software can always do up to 4 blend matrices)
 	if( (dwBehavior & D3DCREATE_HARDWARE_VERTEXPROCESSING ) ||
 		(dwBehavior & D3DCREATE_MIXED_VERTEXPROCESSING ) )
 	{
-        if( pCaps->MaxPointSize <= 1.0f )
-            return E_FAIL;
+		if( pCaps->MaxPointSize <= 1.0f )
+			return E_FAIL;
 		if( pCaps->MaxVertexBlendMatrices < 2 )
 			return E_FAIL;
 	}
 
-    // If this is a TnL device, make sure it supports directional lights
-    if( (dwBehavior & D3DCREATE_HARDWARE_VERTEXPROCESSING ) ||
-        (dwBehavior & D3DCREATE_MIXED_VERTEXPROCESSING ) )
-    {
-        if( !(pCaps->VertexProcessingCaps & D3DVTXPCAPS_DIRECTIONALLIGHTS ) )
-            return E_FAIL;
-    }
+	// If this is a TnL device, make sure it supports directional lights
+	if( (dwBehavior & D3DCREATE_HARDWARE_VERTEXPROCESSING ) ||
+		(dwBehavior & D3DCREATE_MIXED_VERTEXPROCESSING ) )
+	{
+		if( !(pCaps->VertexProcessingCaps & D3DVTXPCAPS_DIRECTIONALLIGHTS ) )
+			return E_FAIL;
+	}
 
 	if( pCaps->RasterCaps & D3DPRASTERCAPS_FOGVERTEX )
 		return S_OK;
@@ -255,7 +255,7 @@ HRESULT CNeuzApp::OneTimeSceneInit()
 
 	CWndBase::m_hDefaultCursor = m_ahCursor[ CUR_BASE ];
 	CWndEdit::m_hEditCursor = m_ahCursor[ CUR_EDIT ];
-	
+
 	return S_OK;
 }
 
@@ -276,7 +276,7 @@ void CNeuzApp::InitNProtect()
 	CScript s1;
 	if( s1.Load(MakePath( DIR_CLIENT, "GameGuard.strings" ) ) )
 		s1.LoadString();
-	
+
 	CScript s2;
 	if( s2.Load(MakePath( DIR_CLIENT, "GameGuard.inc" ) ) )
 	{
@@ -290,10 +290,10 @@ void CNeuzApp::InitNProtect()
 
 	DWORD dwResult = GetNProtect()->Init();
 	if( dwResult != NPGAMEMON_SUCCESS )
-    {
+	{
 		TCHAR msg[256];
 		LPCSTR lpszMsg;
-		
+
 		switch (dwResult)
 		{
 		case NPGAMEMON_ERROR_EXIST:
@@ -356,7 +356,7 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 	if( m_pEffect != NULL )
 		m_pEffect->OnResetDevice();
 
-	
+
 	if( FAILED( LoadTextureFromRes( m_pd3dDevice, MakePath( DIR_MODELTEX, "Env.dds" ), &m_pEnvTex ) ) )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read Env.dds texture" ) );
@@ -364,15 +364,15 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 #endif //__YENV
 
 	FLERROR_LOG( PROGRAM_NAME, _T( "RestoreDeviceObjects BEGIN" ) );
-	
-	
-    if( ( m_dwCreateFlags & D3DCREATE_SOFTWARE_VERTEXPROCESSING ) || ( m_dwCreateFlags & D3DCREATE_MIXED_VERTEXPROCESSING ) ||
-        m_d3dCaps.VertexShaderVersion >= D3DVS_VERSION(1,1) )
-    {
+
+
+	if( ( m_dwCreateFlags & D3DCREATE_SOFTWARE_VERTEXPROCESSING ) || ( m_dwCreateFlags & D3DCREATE_MIXED_VERTEXPROCESSING ) ||
+		m_d3dCaps.VertexShaderVersion >= D3DVS_VERSION(1,1) )
+	{
 		CreateSkinningVS( m_pd3dDevice, _T("skining2.vsh") );
 		FLERROR_LOG( PROGRAM_NAME, _T( "CreateSkinningVS OK" ) );
-    }
-	
+	}
+
 	if( m_d3dCaps.RasterCaps & D3DPRASTERCAPS_DEPTHBIAS )	// A new feature in d3d9.0 that some cards do not support. So check it like this.
 		g_ModelGlobal.m_bDepthBias = TRUE;
 	if( g_Option.m_nShadow < 2 && m_d3dCaps.MaxSimultaneousTextures <= 2 )		// If real-time shadows are set and the hardware is lacking
@@ -380,9 +380,9 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 		g_Option.m_nShadow = 2;		// Turn off the real-time shadow feature.
 		FLERROR_LOG( PROGRAM_NAME, _T( "g_Option.m_nShadow = 2" ) );
 		MessageBox( GetSafeHwnd(), m_strArray.GetAt(13), m_strArray.GetAt(11), MB_OK );
-		
+
 	}
-	
+
 	UINT nMem = m_pd3dDevice->GetAvailableTextureMem();
 	if( g_Option.m_nTextureQuality == 0 && nMem <= (1024 * 1024 * 64) )
 	{
@@ -401,7 +401,7 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 		{
 			BOOL bSuccess = CreateShadowMap( m_pd3dDevice, D3DFMT_R5G6B5 );
 			if( bSuccess == FALSE )
-			{	
+			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "CreateShadowMap FAILED" ) );
 
 				// If it fails, judge it as insufficient video memory and forcibly lower the options.
@@ -427,7 +427,7 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 	g_ParticleMng.RestoreDeviceObjects( m_pd3dDevice );
 	g_TailEffectMng.RestoreDeviceObjects( m_pd3dDevice );
 
-    // Initialize the particle system
+	// Initialize the particle system
 //	HRESULT hr;
 
 	extern LPDIRECT3DTEXTURE9 g_pReflectMap;
@@ -438,7 +438,7 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 
 	g_ModelGlobal.RestoreDeviceObjects( m_pd3dDevice );
 
-	m_pd3dDevice->SetRenderState( D3DRS_SHADEMODE,   D3DSHADE_GOURAUD ); 
+	m_pd3dDevice->SetRenderState( D3DRS_SHADEMODE,   D3DSHADE_GOURAUD );
 	CWndBase::m_Theme.RestoreDeviceObjects();
 
 	g_WndMng.RestoreDeviceObjects();
@@ -452,16 +452,16 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 		prj.m_terrainMng.RestoreDeviceObjects();
 	}
 	if( g_pBipedMesh )
-		g_pBipedMesh->RestoreDeviceObjects();	
+		g_pBipedMesh->RestoreDeviceObjects();
 
 	g_SfxMng.RestoreDeviceObjects();
 	g_SfxMeshMng.RestoreDeviceObjects();
-	
+
 	g_DamageNumMng.RestoreDeviceObjects();
 	g_DialogMsg.RestoreDeviceObjects();
-	
+
 	CWorldMap* pWorldMap = CWorldMap::GetInstance();
-	pWorldMap->RestoreDeviceObjects(); 
+	pWorldMap->RestoreDeviceObjects();
 
 	FLERROR_LOG( PROGRAM_NAME, _T( "RestoreDeviceObjects END" ) );
 
@@ -475,12 +475,12 @@ HRESULT CNeuzApp::InvalidateDeviceObjects()
 	if( m_pEffect != NULL )
 		m_pEffect->OnLostDevice();
 
-	SAFE_RELEASE(m_pEnvTex);	
+	SAFE_RELEASE(m_pEnvTex);
 
-#endif //__YENV	
+#endif //__YENV
 
 	CWorldMap* pWorldMap = CWorldMap::GetInstance();
-	pWorldMap->InvalidateDeviceObjects(); 
+	pWorldMap->InvalidateDeviceObjects();
 
 	g_Glare.DeleteDeviceObjects();
 	DeleteShadowMap( m_pd3dDevice );
@@ -498,7 +498,7 @@ HRESULT CNeuzApp::InvalidateDeviceObjects()
 
 	g_SfxMng.InvalidateDeviceObjects();
 	g_SfxMeshMng.InvalidateDeviceObjects();
-	
+
 	extern LPDIRECT3DTEXTURE9 g_pReflectMap;
 	SAFE_RELEASE( g_pReflectMap	);
 
@@ -509,7 +509,7 @@ HRESULT CNeuzApp::InvalidateDeviceObjects()
 
 	g_DamageNumMng.InvalidateDeviceObjects();
 	g_DialogMsg.InvalidateDeviceObjects();
-	
+
 	return S_OK;
 }
 
@@ -522,7 +522,7 @@ HRESULT CNeuzApp::DeleteDeviceObjects()
 #endif //__YENV
 
 	CWorldMap* pWorldMap = CWorldMap::GetInstance();
-	pWorldMap->DeleteDeviceObjects(); 
+	pWorldMap->DeleteDeviceObjects();
 	g_toolTip.Delete();
 	g_toolTipSub1.Delete();
 	g_toolTipSub2.Delete();
@@ -546,11 +546,11 @@ HRESULT CNeuzApp::DeleteDeviceObjects()
 		g_pBipedMesh->DeleteDeviceObjects();
 
 	g_TextureMng.DeleteDeviceObjects();
- 
+
 	SAFE_DELETE( g_pBipedMesh );		// Call before g_Object3DMng is destroyed
 	g_Shadow.DeleteDeviceObjects();
- 
-	// The reason this is called separately here is that when counting unreleased objects at game exit, 
+
+	// The reason this is called separately here is that when counting unreleased objects at game exit,
 	// the destructor of g_Object3DMng fires late and they get missed.  So destroy it here first.  The result is the same.
 	// Do not call Destroy from anywhere else!
 	g_Object3DMng.DeleteDeviceObjects();
@@ -560,13 +560,13 @@ HRESULT CNeuzApp::DeleteDeviceObjects()
 	g_SfxObjMng.RemoveAll();
 	g_SfxMeshMng.DeleteAll();
 
-	g_Object3DMng.Destroy();	
+	g_Object3DMng.Destroy();
 	CWndNeuz::FreeTileTexture();
 
 	//sun: 11, Gathering system
 	m_TexCltGauge[0].DeleteDeviceObjects();
 	m_TexCltGauge[1].DeleteDeviceObjects();
-	
+
 	m_TextureGauge[0].DeleteDeviceObjects();
 	m_TextureGauge[1].DeleteDeviceObjects();
 	m_TextureGauge[2].DeleteDeviceObjects();
@@ -580,7 +580,7 @@ HRESULT CNeuzApp::DeleteDeviceObjects()
 	m_TextureTurboGauge[0].DeleteDeviceObjects();
 	m_TextureTurboGauge[1].DeleteDeviceObjects();
 	m_TextureCastingGauge[0].DeleteDeviceObjects();
-	m_TextureCastingGauge[1].DeleteDeviceObjects();	
+	m_TextureCastingGauge[1].DeleteDeviceObjects();
 
 	//sun: 8th Angel summon Neuz, World, Trans
 	m_TextureAngelGauge[0].DeleteDeviceObjects();
@@ -591,7 +591,7 @@ HRESULT CNeuzApp::DeleteDeviceObjects()
 	m_texQuestEmoticon.DeleteDeviceObjects();
 	return S_OK;
 }
-// 
+//
 // Where objects are destroyed before exit
 //
 HRESULT CNeuzApp::FinalCleanup()
@@ -602,17 +602,17 @@ HRESULT CNeuzApp::FinalCleanup()
 
 	if( g_hMutex )
 		::CloseHandle( g_hMutex );
-	
+
 	// Enable Alt-Tab again
 	::SystemParametersInfo (SPI_SCREENSAVERRUNNING, FALSE, NULL, 0);		// On 95, 98, Me, use the API.
 
 	//sun: Brightness, gamma, contrast adjustment Neuz
 	Drv_SetGamma(GetSafeHwnd(), 1.0f, 10, 1.0f);
-	
+
 	for( int i = 0; i < MAX_CHARACTER_SLOT; i++ )
 	{
 		if( m_apPlayer[i] )
-			m_apPlayer[i]->m_pModel = NULL; 
+			m_apPlayer[i]->m_pModel = NULL;
 		SAFE_DELETE( m_apPlayer[i] );
 	}
 	g_dpCertified.DeleteDPObject();
@@ -651,7 +651,7 @@ HRESULT CNeuzApp::FinalCleanup()
 #ifdef __WRITEAVI
 
 #include "..\Multimedia\writeAvi.h"
-#pragma comment( lib, "vfw32.lib" ) 
+#pragma comment( lib, "vfw32.lib" )
 CAVIFile avi( _T( "Capture\\test.avi" ) );
 
 HRESULT CNeuzApp::CaptureBitmap()
@@ -665,17 +665,17 @@ HRESULT CNeuzApp::CaptureBitmap()
 	CRect rectIn ( 0, 0, m_d3dsdBackBuffer.Width, m_d3dsdBackBuffer.Height );//cb.bih.biWidth, abs(cb.bih.biHeight) );
 	D3DVIEWPORT9 viewport;
 	m_pd3dDevice->GetViewport( &viewport );
-	//LPBYTE lpData = new BYTE[ viewport.Width * viewport.Height * 3 ];D3DLOCK_DISCARD 
+	//LPBYTE lpData = new BYTE[ viewport.Width * viewport.Height * 3 ];D3DLOCK_DISCARD
 
 	if( pDestSurface->LockRect( &lockedRect, rectIn, D3DLOCK_READONLY  ) == D3D_OK )// Lock
 	{
 
 		//
 
-		///		WORD wData = pWord[ y * viewport.Width + x ]; 
+		///		WORD wData = pWord[ y * viewport.Width + x ];
 		//		// 16 bit color
 		//
-		
+
 
 
 			LPDWORD pWord = (LPDWORD)lockedRect.pBits;
@@ -701,13 +701,13 @@ HRESULT CNeuzApp::CaptureBitmap()
 	ZeroMemory( lpData, viewport.Width * viewport.Height * 3 );
 	if( pDestSurface->LockRect( &lockedRect, rectIn, 0 ) == D3D_OK )// Lock
 	{
-		
+
 		LPWORD pWord = (LPWORD)lockedRect.pBits;
 		for(int y = 0; y < viewport.Height; y++ )
 		{
 			for(int x = 0; x < viewport.Width; x++)
 			{
-				WORD wData = pWord[ y * viewport.Width + x ]; 
+				WORD wData = pWord[ y * viewport.Width + x ];
 				// 16 bit color
 				BYTE byData1 = ( wData & 0xf800 ) >> 8;
 				BYTE byData2 = ( wData & 0x07e0 ) >> 3;
@@ -732,7 +732,7 @@ HRESULT CNeuzApp::CaptureBitmap()
 }
 */
 
-// 
+//
 // Render the screen. (output)
 //
 HRESULT CNeuzApp::Render()
@@ -741,14 +741,14 @@ HRESULT CNeuzApp::Render()
 		return S_FALSE;
 	// Clear the viewport
 	m_pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, CWndBase::m_Theme.m_d3dcBackground, 1.0f, 0 ) ;
-	
+
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-	
+
 	if( pWndWorld )
-		pWndWorld ->ClearFlyTarget();		// Clear the list of attackable targets during flight.	
+		pWndWorld ->ClearFlyTarget();		// Clear the list of attackable targets during flight.
 
 	// Begin the scene
-	
+
 	if( g_Option.m_nShadow < 2 )		// Create shadow maps for High/Medium only.
 	{
 		void RenderShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax );
@@ -779,7 +779,7 @@ HRESULT CNeuzApp::Render()
 			pWorld->RenderBase( m_pd3dDevice, g_WndMng.m_Theme.m_pFontWorld );		// Pre-render the terrain and objects.
 			g_Glare.m_Src.EndScene();
 
-			g_Glare.Blur( m_pd3dDevice );		// Blur m_Src into m_Surface[0].		
+			g_Glare.Blur( m_pd3dDevice );		// Blur m_Src into m_Surface[0].
 		}
 	}
 
@@ -788,12 +788,12 @@ HRESULT CNeuzApp::Render()
 		g_nRenderCnt ++;
 
 		CWorldMap* pWorldMap = CWorldMap::GetInstance();
-		g_WndMng.PaintRoot(&m_2DRender);		
-		
+		g_WndMng.PaintRoot(&m_2DRender);
+
 		if( g_WndMng.m_pWndWorld )
 			g_WndMng.m_pWndWorld->RenderFocusArrow( CPoint(0,0) );
 
-		// Dragged item 
+		// Dragged item
 		if(	CWndBase::m_GlobalShortcut.IsEmpty() == FALSE )
 		{
 			GET_CLIENT_POINT( GetSafeHwnd(), point );
@@ -825,15 +825,15 @@ HRESULT CNeuzApp::Render()
 				m_nTexAlpha	   = 0;
 				m_bTexLoad     = FALSE;
 				m_bTexLoadAlpha  = FALSE;
-				
-				m_TexLoading.DeleteDeviceObjects();	
-				
+
+				m_TexLoading.DeleteDeviceObjects();
+
 			}
 			else
 			{
 //sun: Add Wide and high resolution support
 				int wideOffsetX = 0;
-				
+
 				if(g_Option.m_nResWidth == 1280 && (g_Option.m_nResHeight == 720 || g_Option.m_nResHeight == 768 || g_Option.m_nResHeight == 800)) //Wide Offset
 				{
 					m_TexLoading.m_size = CSize(960, FULLSCREEN_HEIGHT);
@@ -860,10 +860,10 @@ HRESULT CNeuzApp::Render()
 				}
 				else
 					m_TexLoading.m_size = CSize(FULLSCREEN_WIDTH, FULLSCREEN_HEIGHT);
-				
-				m_2DRender.RenderTexture( CPoint(0 + wideOffsetX, 0), &m_TexLoading, m_nTexAlpha );		
 
-			}			
+				m_2DRender.RenderTexture( CPoint(0 + wideOffsetX, 0), &m_TexLoading, m_nTexAlpha );
+
+			}
 		}
 
 		pWorldMap->RenderWorldMap( &m_2DRender );
@@ -872,14 +872,14 @@ HRESULT CNeuzApp::Render()
 		{
 			g_WndMng.m_pTheme->RenderGameGradeMark( &m_2DRender, static_cast< DWORD >( m_nGameGradeMarkAlpha ) );
 		}
-		
+
 		m_pd3dDevice->EndScene();
 	}
-	
+
 	return S_OK;
 }
 
-// Set playable time 
+// Set playable time
 void CNeuzApp::SetLeftTime( long lTimeLeft )
 {
 	m_dwTimeLeft = lTimeLeft * 1000;
@@ -905,13 +905,13 @@ void CNeuzApp::NotifyLeftMinute( UINT type, int nMin )
 void CNeuzApp::NotifyLeftTime()
 {
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_THA )
-		return; 
+		return;
 
 	if( m_dwTimeLeft == 0 )
 		return;
 
 	DWORD dw = timeGetTime() - m_dwCurTick;
-	if( dw > 1000 ) 
+	if( dw > 1000 )
 	{
 		m_dwCurTick = timeGetTime();
 
@@ -923,14 +923,14 @@ void CNeuzApp::NotifyLeftTime()
 			return;
 		}
 
-		long lLeftTime = ( m_dwTimeLeft + 500 ) / 1000;		// + 500 rounding 
-		if( lLeftTime <= 10 )			// 10 seconds or less 
+		long lLeftTime = ( m_dwTimeLeft + 500 ) / 1000;		// + 500 rounding
+		if( lLeftTime <= 10 )			// 10 seconds or less
 		{
 			char szBuffer[256];
-			FLSPrintf( szBuffer, _countof( szBuffer ), prj.GetText(TID_GAME_REMAINPLAYTIMESEC), lLeftTime );			
+			FLSPrintf( szBuffer, _countof( szBuffer ), prj.GetText(TID_GAME_REMAINPLAYTIMESEC), lLeftTime );
 			g_WndMng.PutString( szBuffer );
 		}
-		else if( lLeftTime <= 60 * 15 )	// 15 minutes or less 
+		else if( lLeftTime <= 60 * 15 )	// 15 minutes or less
 		{
 			switch( lLeftTime )
 			{
@@ -963,7 +963,7 @@ void CNeuzApp::NotifyLeftTime()
 extern int g_nOldVirtKey;
 
 //
-// Moves the frame. Same role as the existing Process 
+// Moves the frame. Same role as the existing Process
 //
 
 //for window mode dragging
@@ -1019,7 +1019,7 @@ HRESULT CNeuzApp::FrameMove()
 	if( sdwTimeForXTrap > 5000 )
 	{
 		sdwTimeForXTrap = 0;
-		XTrap_C_CallbackAlive( 5000 ); 
+		XTrap_C_CallbackAlive( 5000 );
 	}
 #endif //_USE_XTRAP
 
@@ -1049,12 +1049,12 @@ HRESULT CNeuzApp::FrameMove()
 	if( g_pBipedMesh )
 		g_pBipedMesh->FrameMove();
 
-	g_WndMng.Process(); // The actual world and character control interface is handled by CWndWorld::Process 
-	
+	g_WndMng.Process(); // The actual world and character control interface is handled by CWndWorld::Process
+
 	// Do not change the position!! ata3k
 	// Clear so that it responds when the keyboard key is released....
 	if( g_nOldVirtKey != 0 )
-		g_bKeyTable[ g_nOldVirtKey ] = FALSE;	
+		g_bKeyTable[ g_nOldVirtKey ] = FALSE;
 
 NEXT:
 	if( g_WndMng.IsTitle() == TRUE )
@@ -1105,7 +1105,7 @@ NEXT:
 			, CMover::GetActiveMover()? CMover::GetActiveMover()->GetName(): ""
 			);
 	}
-	
+
 	CWorldMap* pWorldMap = CWorldMap::GetInstance();
 	pWorldMap->Process();
 
@@ -1113,7 +1113,7 @@ NEXT:
 	{
 		CalculateGameGradeMarkAlpha();
 	}
-	
+
 	if( m_bQuit )
 	{
 		if( g_pPlayer == NULL || m_timerQuit.IsTimeOut() )
@@ -1132,7 +1132,7 @@ BOOL CALLBACK NPGameMonCallback( DWORD dwMsg, DWORD dwArg )
 	TCHAR msg[128];
 	LPCTSTR lpszMsg	= NULL;
 
-	switch (dwMsg) 
+	switch (dwMsg)
 	{
 		case NPGAMEMON_CHECK_CSAUTH3:	// Send authentication packet to the server
 			{
@@ -1144,7 +1144,7 @@ BOOL CALLBACK NPGameMonCallback( DWORD dwMsg, DWORD dwArg )
 					SEND( ar, &g_dpLoginClient, DPID_SERVERPLAYER );
 
 // 					GG_AUTH_DATA AuthData;
-// 					
+//
 
 					if( g_Neuz.m_loginSI.nCount == 1 )
 					{
@@ -1175,7 +1175,7 @@ BOOL CALLBACK NPGameMonCallback( DWORD dwMsg, DWORD dwArg )
 			bAppExit = true;
 			lpszMsg	= g_Neuz.m_strArray.GetAt(19);
 			break;
-		case NPGAMEMON_GAMEHACK_DOUBT:	//"The game or GameGuard has been tampered with.";	
+		case NPGAMEMON_GAMEHACK_DOUBT:	//"The game or GameGuard has been tampered with.";
 			bAppExit = true;
 			lpszMsg = g_Neuz.m_strArray.GetAt(20);
 			break;
@@ -1196,7 +1196,7 @@ BOOL CALLBACK NPGameMonCallback( DWORD dwMsg, DWORD dwArg )
 		return false;
 	}
 
-    return true;
+	return true;
 }
 
 
@@ -1210,8 +1210,8 @@ void CNeuzApp::HashMD5( char* szResult, size_t cchResult, LPCTSTR szPWD )
 
 // Get the character deletion key. ( szNo is the user input value )
 //     Japan - password -> 2nd password
-//     USA - password 
-//     Others - input value 
+//     USA - password
+//     Others - input value
 void CNeuzApp::GetDeleteKey( LPCTSTR szNo, TCHAR* deleteKey, const size_t lenDeleteKey )
 {
 	if( g_xFlyffConfig->IsEncryptPWDMode() == true )
@@ -1246,13 +1246,13 @@ void CNeuzApp::GetDeleteKey( LPCTSTR szNo, TCHAR* deleteKey, const size_t lenDel
 void CNeuzApp::SetAccountInfo( LPCTSTR lpszAccount, LPCTSTR lpszpw, LPCTSTR lpszSessionPwd, bool bEncrypt )
 {
 	CString strAccount	= lpszAccount;
-	strAccount.TrimLeft();	
+	strAccount.TrimLeft();
 	strAccount.TrimRight();		// TRIM
 	FLStrcpy( g_Neuz.m_szAccount, _countof( g_Neuz.m_szAccount ), (LPCTSTR)strAccount );
 	FLStrLowercase( g_Neuz.m_szAccount, _countof( g_Neuz.m_szAccount ) );
 
 	CString strSessionPwd	= lpszSessionPwd;
-	strSessionPwd.TrimLeft();	
+	strSessionPwd.TrimLeft();
 	strSessionPwd.TrimRight();
 	FLStrcpy( g_Neuz.m_szSessionPwd, _countof( g_Neuz.m_szSessionPwd ), (LPCTSTR)strSessionPwd );
 
@@ -1312,7 +1312,7 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 		if( !( ( msg == WM_KEYDOWN || msg == WM_KEYUP ) && (wParam == VK_ESCAPE || wParam == VK_F1 || wParam == VK_F2 || wParam == VK_F3 ||
 			wParam == VK_F4 || wParam == VK_F5 || wParam == VK_F6 || wParam == VK_F7 || wParam == VK_F8 || wParam == VK_F9) ) )
 		{
-			if( pWndEdit->IsYouMessage( msg, wParam, lParam ) )	
+			if( pWndEdit->IsYouMessage( msg, wParam, lParam ) )
 				return 0;
 			if( ( msg == WM_KEYDOWN || msg == WM_KEYUP ) && wParam != VK_RETURN )
 				return 0;
@@ -1320,7 +1320,7 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 	}
 	else
 	{
-		if( msg >= WM_IME_SETCONTEXT && msg <= WM_IME_KEYUP ) // Skip all IME messages 
+		if( msg >= WM_IME_SETCONTEXT && msg <= WM_IME_KEYUP ) // Skip all IME messages
 			return 0;
 
 		if( CWndEdit::m_hIMCBackup == NULL )
@@ -1351,7 +1351,7 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 					case	VK_RETURN:
 						{
 							if( g_WndMng.m_pWndCommItemDlg ) {
-								g_WndMng.m_pWndCommItemDlg->OnChildNotify( EN_RETURN, g_WndMng.m_pWndCommItemDlg->m_nIdWnd, (LRESULT*)this ); 
+								g_WndMng.m_pWndCommItemDlg->OnChildNotify( EN_RETURN, g_WndMng.m_pWndCommItemDlg->m_nIdWnd, (LRESULT*)this );
 								break;
 							}
 
@@ -1399,7 +1399,7 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 
 		case WM_MOVE:
 
-			//gmpbigsun : Correction when the client window moves 
+			//gmpbigsun : Correction when the client window moves
 			//Shop web box
 			CWebBox* pWebBox = CWebBox::GetInstance();
 			if( pWebBox )
@@ -1418,16 +1418,16 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 	switch( msg )
 	{
 	case WM_KEYDOWN:
-	case WM_SYSKEYDOWN:		//gmpbigsun (20120105 ) : Added system key 
+	case WM_SYSKEYDOWN:		//gmpbigsun (20120105 ) : Added system key
 		{
 		//sun: 12, Tutorial improvement
 			CWndGuideSystem* pWndGuide = NULL;
 			pWndGuide = (CWndGuideSystem*)g_WndMng.GetWndBase( APP_GUIDE );
 			if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.nInputKey = (UINT)wParam;
-		
+
 			if( g_WndMng.m_pLogOutWaitting ) // Keyboard input is not possible while exiting
 				break;
-			
+
 			if( KillWindow( wParam ) )
 				break;
 
@@ -1437,7 +1437,7 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 			case	VK_RETURN:
 				{
 					if( g_WndMng.m_pWndCommItemDlg ) {
-						g_WndMng.m_pWndCommItemDlg->OnChildNotify( EN_RETURN, g_WndMng.m_pWndCommItemDlg->m_nIdWnd, (LRESULT*)this ); 
+						g_WndMng.m_pWndCommItemDlg->OnChildNotify( EN_RETURN, g_WndMng.m_pWndCommItemDlg->m_nIdWnd, (LRESULT*)this );
 						break;
 					}
 
@@ -1445,7 +1445,7 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 						if( !g_WndMng.m_pWndStatDice->IsFinish() )
 							g_WndMng.m_pWndStatDice->SetFinish();
 						else
-							g_WndMng.m_pWndStatDice->OnChildNotify( 0, WIDC_OK, (LRESULT*)this ); 
+							g_WndMng.m_pWndStatDice->OnChildNotify( 0, WIDC_OK, (LRESULT*)this );
 						break;
 					}
 
@@ -1477,21 +1477,21 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 			CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetApplet( APP_WORLD );
 			if( pWndWorld && pWndWorld->IsFocusWnd() == FALSE )
 				pWndWorld->OnKeyDown( nVirtKey, 0, 0 );
-			
+
 			g_bKeyTable[ nVirtKey ] = TRUE;
 			g_WndMng.SetMessengerAutoState();
 
 #ifdef __BS_CONSOLE
 			if( nVirtKey == VK_INSERT )
 			{
-				gConsole()->Show( );			
+				gConsole()->Show( );
 			}
-#endif 
+#endif
 
 		}
 		break;
 	case WM_KEYUP:
-	case WM_SYSKEYUP: //gmpbigsun (20120105 ) : Added system key 
+	case WM_SYSKEYUP: //gmpbigsun (20120105 ) : Added system key
 		{
 			int nVirtKey = (int) wParam;    // virtual-key code
 			int lKeyData = lParam;
@@ -1528,14 +1528,14 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 				}
 			}
 
-			if( g_bKeyTable[ pShortcutKey_UI->KeyAllUIOnOff ] ) 
+			if( g_bKeyTable[ pShortcutKey_UI->KeyAllUIOnOff ] )
 			{
 				if(!g_WndMng.m_clearFlag)
 					g_WndMng.ClearAllWnd();
 				else
 					g_WndMng.RestoreWnd();
 			}
-			
+
 			g_bKeyTable[ nVirtKey ] = FALSE;
 			g_WndMng.SetMessengerAutoState();
 		}
@@ -1563,9 +1563,9 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 				CDeployManager::GetInstance()->m_pTargetObj->UpdateLocalMatrix();
 			}
 		}
-			
-		g_WndMng.SetMessengerAutoState();		
-		
+
+		g_WndMng.SetMessengerAutoState();
+
 		break;
 
 	case WM_CLOSE:
@@ -1593,7 +1593,7 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 			return 1;
 		}
 		break;
-		
+
 	case WM_MOVE:
 		{
 			CWebBox* pWebBox	= CWebBox::GetInstance();
@@ -1607,7 +1607,7 @@ LRESULT CNeuzApp::MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam )
 	case WM_ACTIVATE:
 		//gmpbigsun( 20120328 ) : Reset the key buffer on activation/deactivation.
 		memset( &g_bKeyTable, 0, sizeof( g_bKeyTable ) );
-		
+
 		m_bActiveNeuz = TRUE;
 		if( LOWORD(wParam) == WA_INACTIVE )
 		{
@@ -1671,7 +1671,7 @@ BOOL CNeuzApp::KillWindow( int wParam )
 }
 
 unsigned int __stdcall LoadProperty( void* p )
-{ 
+{
 	BOOL bOK = prj.OpenProject( "Masquerade.prj" );
 	if( FALSE == bOK )
 	{
@@ -1679,7 +1679,7 @@ unsigned int __stdcall LoadProperty( void* p )
 		::AfxMessageBox( "Error Open Project" );
 		::PostMessage( g_Neuz.GetSafeHwnd(), WM_CLOSE, TRUE, 0 );
 	}
-	
+
 	return 0;
 }
 
@@ -1698,10 +1698,10 @@ void CNeuzApp::WaitLoading()
 
 void CNeuzApp::FinalLoaing( )
 {
-#ifdef __CLIENT 
-	//Proceed with the final loading without creating a thread.	
+#ifdef __CLIENT
+	//Proceed with the final loading without creating a thread.
 	prj.m_MapInformationManager.LoadMapInformationData( );
-#endif 
+#endif
 }
 
 //---------------------------------------------------------------------------------------------
@@ -1721,7 +1721,7 @@ void CNeuzApp::BeginLoadThread()
 
 
 //
-// Where device-independent meshes, polygons, etc. are first initialized 
+// Where device-independent meshes, polygons, etc. are first initialized
 //
 
 //gmpbigsun( 20120717 ) : Logo Window
@@ -1746,23 +1746,23 @@ void UpdateLogoWnd( HWND hWnd )
 	RECT rcWindow;
 	::GetWindowRect( hWnd, &rcWindow );
 
-	BITMAPINFOHEADER stBmpInfoHeader = { 0 };   
+	BITMAPINFOHEADER stBmpInfoHeader = { 0 };
 	int nBytesPerLine = ((sizeWindow.cx * 32 + 31) & (~31)) >> 3;
-	stBmpInfoHeader.biSize = sizeof(BITMAPINFOHEADER);   
-	stBmpInfoHeader.biWidth = sizeWindow.cx;   
-	stBmpInfoHeader.biHeight = sizeWindow.cy;   
-	stBmpInfoHeader.biPlanes = 1;   
-	stBmpInfoHeader.biBitCount = 32;   
-	stBmpInfoHeader.biCompression = BI_RGB;   
-	stBmpInfoHeader.biClrUsed = 0;   
-	stBmpInfoHeader.biSizeImage = nBytesPerLine * sizeWindow.cy;   
+	stBmpInfoHeader.biSize = sizeof(BITMAPINFOHEADER);
+	stBmpInfoHeader.biWidth = sizeWindow.cx;
+	stBmpInfoHeader.biHeight = sizeWindow.cy;
+	stBmpInfoHeader.biPlanes = 1;
+	stBmpInfoHeader.biBitCount = 32;
+	stBmpInfoHeader.biCompression = BI_RGB;
+	stBmpInfoHeader.biClrUsed = 0;
+	stBmpInfoHeader.biSizeImage = nBytesPerLine * sizeWindow.cy;
 
-	PVOID pvBits = NULL;   
+	PVOID pvBits = NULL;
 	HBITMAP hbmpMem = ::CreateDIBSection(NULL, (PBITMAPINFO)&stBmpInfoHeader, DIB_RGB_COLORS, &pvBits, NULL, 0);
 	ASSERT(hbmpMem != NULL);
 	memset( pvBits, 0, sizeWindow.cx * 4 * sizeWindow.cy);
-	if(hbmpMem)   
-	{   
+	if(hbmpMem)
+	{
 		HGDIOBJ hbmpOld = ::SelectObject( hdcMemory, hbmpMem);
 
 		POINT ptWinPos = { rcWindow.left-107, rcWindow.top-139 };
@@ -1772,7 +1772,7 @@ void UpdateLogoWnd( HWND hWnd )
 		graph.DrawImage(g_pImage, 0, 0, sizeWindow.cx, sizeWindow.cy);
 
 		HMODULE hFuncInst = LoadLibrary(_T("User32.DLL"));
-		typedef BOOL (WINAPI *MYFUNC)(HWND, HDC, POINT*, SIZE*, HDC, POINT*, COLORREF, BLENDFUNCTION*, DWORD);          
+		typedef BOOL (WINAPI *MYFUNC)(HWND, HDC, POINT*, SIZE*, HDC, POINT*, COLORREF, BLENDFUNCTION*, DWORD);
 		MYFUNC UpdateLayeredWindow;
 		UpdateLayeredWindow = (MYFUNC)::GetProcAddress(hFuncInst, "UpdateLayeredWindow");
 		POINT ptSrc = { 0, 0};
@@ -1780,8 +1780,8 @@ void UpdateLogoWnd( HWND hWnd )
 		UpdateLayeredWindow(hWnd, hDC, &ptWinPos, &sizeWindow, hdcMemory, &ptSrc, 0, &g_blend, 2);
 
 		graph.ReleaseHDC(hdcMemory);
-		::SelectObject( hdcMemory, hbmpOld);   
-		::DeleteObject(hbmpMem); 
+		::SelectObject( hdcMemory, hbmpOld);
+		::DeleteObject(hbmpMem);
 	}
 
 	::DeleteDC(hdcMemory);
@@ -1843,7 +1843,7 @@ BOOL CALLBACK LogoDlgProc( HWND hDlg, UINT iMsg, WPARAM wParam, LPARAM lParam )
 			//Remove GDI
 			SAFE_DELETE( g_pImage );
 			Gdiplus::GdiplusShutdown( g_pGdiplusToken );
-			
+
 		}
 		break;
 	}
@@ -1860,7 +1860,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 
 	BeginLoadThread();
 
-	SetMouseCursor( CUR_DELAY ); 
+	SetMouseCursor( CUR_DELAY );
 
 	g_MusicMng.LoadScript( MakePath( DIR_MUSIC, _T( "default.bgm" ) ) );
 	g_SoundMng.LoadScript( MakePath( DIR_CLIENT, _T( "sound.inc" ) ) );
@@ -1871,14 +1871,14 @@ HRESULT CNeuzApp::InitDeviceObjects()
 		int nVersion = LOWORD(m_d3dSettings.pWindowed_AdapterInfo->AdapterIdentifier.DriverVersion.u.LowPart);
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s, %d(%d)" ), m_d3dSettings.pWindowed_AdapterInfo->AdapterIdentifier.Description, nMem, nVersion );
 	}
-#endif 
+#endif
 
 #ifdef __YENV
 	if( m_d3dCaps.PixelShaderVersion < D3DPS_VERSION(1,1) )
 		g_dwUsablePS_Level = 0;
 	else if( m_d3dCaps.PixelShaderVersion < D3DPS_VERSION(2,0) )
 		g_dwUsablePS_Level = 1;
-	else 
+	else
 		g_dwUsablePS_Level = 2;
 #endif //__YENV
 
@@ -1896,8 +1896,8 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	prj.m_terrainMng.InitDeviceObjects( m_pd3dDevice );
 
 	CWorld::StaticInitDeviceObjects( m_pd3dDevice );
-	
-	g_DamageNumMng.LoadTexture( m_pd3dDevice );		// Damage effect 
+
+	g_DamageNumMng.LoadTexture( m_pd3dDevice );		// Damage effect
 
 	g_SfxMng.InitDeviceObjects(m_pd3dDevice);
 	g_SfxMeshMng.InitDeviceObjects(m_pd3dDevice);
@@ -1914,7 +1914,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	m_TextureGauge[2].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauMagChargeBody.TGA" ), 0xffff00ff, TRUE );
 	m_TextureGauge[3].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "GauMagChargeBody2.tga" ), 0xffff00ff, TRUE );
 	m_TextureGauge[4].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauMagChargeTail.TGA" ), 0xffff00ff, TRUE );
-	
+
 	m_TextureHPGauge[0].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauPartyHpBG.TGA" ), 0xffff00ff, TRUE );
 	m_TextureHPGauge[1].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauPartyHp.TGA" ), 0xffff00ff, TRUE );
 	m_TextureHPGauge[2].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauPartyHp_Dbf.TGA" ), 0xffff00ff, TRUE );
@@ -1934,7 +1934,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 //sun: 11, Gathering system
 	m_TexCltGauge[0].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "GauAccelBG.TGA" ), 0xffff00ff, TRUE );
 	m_TexCltGauge[1].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauAccelInner.TGA" ), 0xffff00ff, TRUE );
-	
+
 	//sun: 8th Angel summon Neuz, World, Trans
 	m_TextureAngelGauge[0].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauAngelExpBG.TGA" ), 0xffff00ff, TRUE );
 	m_TextureAngelGauge[1].LoadTexture( m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GauAngelExp.TGA" ), 0xffff00ff, TRUE );
@@ -1947,7 +1947,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	g_toolTip.InitTexture();
 	g_toolTipSub1.InitTexture();
 	g_toolTipSub2.InitTexture();
-	
+
 #ifdef __YENV
 	HRESULT	hr;
 	LPD3DXBUFFER	pErr = NULL;
@@ -1968,11 +1968,11 @@ HRESULT CNeuzApp::InitDeviceObjects()
 		m_hTexBump      = m_pEffect->GetParameterByName( NULL, "Tex_Bump" );
 		m_hTexSpecular  = m_pEffect->GetParameterByName( NULL, "Tex_Specular" );
 		m_hvLightDir	= m_pEffect->GetParameterByName( NULL, "vLightDir" );
-		m_hvEyePos		= m_pEffect->GetParameterByName( NULL, "vEyePos" );	
-		m_hvFog			= m_pEffect->GetParameterByName( NULL, "vFog" );	
-		m_hvDiffuse		= m_pEffect->GetParameterByName( NULL, "I_d" );	
-		m_hvAmbient		= m_pEffect->GetParameterByName( NULL, "I_a" );			
-		m_hvSpecual		= m_pEffect->GetParameterByName( NULL, "I_s" );			
+		m_hvEyePos		= m_pEffect->GetParameterByName( NULL, "vEyePos" );
+		m_hvFog			= m_pEffect->GetParameterByName( NULL, "vFog" );
+		m_hvDiffuse		= m_pEffect->GetParameterByName( NULL, "I_d" );
+		m_hvAmbient		= m_pEffect->GetParameterByName( NULL, "I_a" );
+		m_hvSpecual		= m_pEffect->GetParameterByName( NULL, "I_s" );
 	}
 	SAFE_RELEASE( pErr );
 
@@ -1980,7 +1980,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 		g_Option.m_bSpecBump = FALSE;
 
 	m_pEnvTex = NULL;
-#endif //__YENV	
+#endif //__YENV
 /*
 
 	{
@@ -2000,13 +2000,13 @@ HRESULT CNeuzApp::InitDeviceObjects()
 
 */
 
-	// Theme setting 
+	// Theme setting
 	CWndBase::m_Theme.LoadTheme( m_pd3dDevice, "Default.thm" );
 	CWndBase::m_Theme.InitDeviceObjects( m_pd3dDevice );
 
 	FLERROR_LOG( PROGRAM_NAME, "m_Theme.InitDeviceObjects() OK" );
 
-	// CWndBase setting 
+	// CWndBase setting
 	g_WndMng.m_pApp = this;
 	g_WndMng.m_pTheme = &CWndBase::m_Theme;
 	g_WndMng.m_pFont = CWndBase::m_Theme.m_pFontText;
@@ -2016,12 +2016,12 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	CWndBase::m_hWnd = GetSafeHwnd();
 	CWndBase::SetForbidTexture( m_pd3dDevice, MakePath( DIR_ICON, "icon_forbid.dds" ) );
 
-	// Dialog message setting 
+	// Dialog message setting
 	g_DialogMsg.InitDeviceObjects( m_pd3dDevice );
 	FLERROR_LOG( PROGRAM_NAME, "g_DialogMsg.InitDeviceObjects OK" );
-	
 
-	// 2DRender setting 
+
+	// 2DRender setting
 	m_2DRender.InitDeviceObjects( m_pd3dDevice );
 	m_2DRender.m_pFont = CWndBase::m_Theme.m_pFontText;
 
@@ -2050,40 +2050,40 @@ void CNeuzApp::ResetStaticValues( )
 //sun: Brightness, gamma, contrast adjustment Neuz
 void CNeuzApp::Drv_SetGamma(HWND hWnd, float gamma, int overbright, float fContrast)
 {
-    unsigned short ramp[3*256];
-    float f;
-	   
-    GetDeviceGammaRamp( GetDC(hWnd), ramp );
-	   
-    for ( int i = 0; i < 256; i++ )
+	unsigned short ramp[3*256];
+	float f;
+
+	GetDeviceGammaRamp( GetDC(hWnd), ramp );
+
+	for ( int i = 0; i < 256; i++ )
 	   {
-        f = (float)(255 * pow((float)i/256, 1/gamma));
-        f = f * fContrast + overbright;
-        if (f < 0)
-            f = 0;
-        if (f > 255)
-            f = 255;
-        ramp[i+0] = ramp[i+256] = ramp[i+512] = ((unsigned short)f<<8) ;
-    }
-	   
-    SetDeviceGammaRamp( GetDC(hWnd), ramp );
+		f = (float)(255 * pow((float)i/256, 1/gamma));
+		f = f * fContrast + overbright;
+		if (f < 0)
+			f = 0;
+		if (f > 255)
+			f = 255;
+		ramp[i+0] = ramp[i+256] = ramp[i+512] = ((unsigned short)f<<8) ;
+	}
+
+	SetDeviceGammaRamp( GetDC(hWnd), ramp );
 }
 /*
 void CNeuzApp::Loop()
 {
-	   if (GetAsyncKeyState(VK_F5)) 
+	   if (GetAsyncKeyState(VK_F5))
 		   g_fGamma -= 0.1f;
-	   if (GetAsyncKeyState(VK_F6)) 
+	   if (GetAsyncKeyState(VK_F6))
 		   g_fGamma += 0.1f;
-	   if (GetAsyncKeyState(VK_F7)) 
+	   if (GetAsyncKeyState(VK_F7))
 		   g_nOverBright -= 1;
-	   if (GetAsyncKeyState(VK_F8)) 
+	   if (GetAsyncKeyState(VK_F8))
 		   g_nOverBright += 1;
-	   if (GetAsyncKeyState(VK_F9)) 
+	   if (GetAsyncKeyState(VK_F9))
 		   g_fContrast -= 0.1f;
-	   if (GetAsyncKeyState(VK_F10)) 
+	   if (GetAsyncKeyState(VK_F10))
 		   g_fContrast += 0.1f;
-	   
+
 	   Drv_SetGamma(GetSafeHwnd(), g_fGamma, g_nOverBright, g_fContrast);
 }
 */
@@ -2096,7 +2096,7 @@ void CNeuzApp::CalculateGameGradeMarkAlpha( void )
 		return;
 	}
 
-	//gmpbigsun( 20110909 ) : 
+	//gmpbigsun( 20110909 ) :
 	//Game rating mark display ON->always shown, OFF->every 1 hour
 	if( g_Option.m_bGameGradeRendering == TRUE )
 	{
@@ -2192,11 +2192,11 @@ BOOL CNeuzApp::LoadAllModel( )
 				{
 				}
 			}
-			else 
+			else
 			{
 			}
 
-			//MODELTYPE_MESH type stores a pointer internally. 
+			//MODELTYPE_MESH type stores a pointer internally.
 			if( pModel && pModelElem->m_dwModelType != MODELTYPE_MESH )
 				setTest.insert( pModel );
 
@@ -2208,7 +2208,7 @@ BOOL CNeuzApp::LoadAllModel( )
  			CModel* pDelModel = *iter;
  			SAFE_DELETE( pDelModel );
  		}
- 
+
  		setTest.clear();
 
 	}

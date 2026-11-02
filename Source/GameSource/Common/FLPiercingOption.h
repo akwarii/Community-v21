@@ -40,7 +40,7 @@ class FLPiercingOption
 		void			SetUltimatePiercingItemID( const size_t Nth, const DWORD dwItemID );
 		void			SetVisPetPiercingItemKeepTime( const size_t Nth, const time_t tKeepTime );
 		void			SetCombinedGeneralPiercingItemID( const size_t Nth, const DWORD dwItemID );
-		
+
 		void			SwapVisItem( const size_t nSrc, const size_t nDest );
 
 		void			SerializePiercingOption( CAr & ar ) const;

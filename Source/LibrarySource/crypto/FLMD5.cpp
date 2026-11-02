@@ -12,7 +12,7 @@ void md5( char* out, size_t cchQut, const BYTE* pbContent, DWORD cbContent )
 	DWORD dwHashLen	= 16;	// The MD5 algorithm always returns 16 bytes.
 	out[0]	= '\0';
 
-	if( CryptAcquireContext( &hCryptProv, 
+	if( CryptAcquireContext( &hCryptProv,
 		NULL, NULL, PROV_RSA_FULL, CRYPT_VERIFYCONTEXT | CRYPT_MACHINE_KEYSET ) )
 	{
 		if( CryptCreateHash( hCryptProv,

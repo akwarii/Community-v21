@@ -1,20 +1,20 @@
 #ifndef __WNDOPTIONGAME__H
 #define __WNDOPTIONGAME__H
 
-class CWndOptionGame : public CWndNeuz 
-{ 
-public: 
-	CWndOptionGame(); 
-	~CWndOptionGame(); 
+class CWndOptionGame : public CWndNeuz
+{
+public:
+	CWndOptionGame();
+	~CWndOptionGame();
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 //sun: 12, Option window improvement
 	CTexture         m_Texture;
 	CTexture         m_TexturePt;
@@ -34,5 +34,5 @@ public:
 	//gmpbigsun(20101208) : Added default feature
 	void UpdateData( );
 
-}; 
+};
 #endif

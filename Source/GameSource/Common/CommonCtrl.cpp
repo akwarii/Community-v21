@@ -14,7 +14,7 @@ typedef std::map< std::string, DWORD >			CMapStrToObjId;
 typedef CMapStrToObjId :: value_type	MapStrToObjIdType;
 
 CMapStrToObjId	g_MapStrToObjId;
- 
+
 CCommonCtrl::CCommonCtrl()
 {
 	m_dwType = OT_CTRL;
@@ -27,8 +27,8 @@ CCommonCtrl::CCommonCtrl()
 	ZeroMemory( &m_CtrlElem, sizeof( m_CtrlElem ) );
 	/////////////////////////////////////////////////////////////////////////////////////////
 /*
-	m_CtrlElem.m_dwMinItemNum			= 1;			//-Min number of items generated 
-	m_CtrlElem.m_dwMaxiItemNum			= 3;			//-Max number of items generated 
+	m_CtrlElem.m_dwMinItemNum			= 1;			//-Min number of items generated
+	m_CtrlElem.m_dwMaxiItemNum			= 3;			//-Max number of items generated
 
 	m_CtrlElem.m_dwInsideItemKind[0] = II_WEA_SWO_FLOWER;
 	m_CtrlElem.m_dwInsideItemPer [0] = 1500000000;
@@ -38,7 +38,7 @@ CCommonCtrl::CCommonCtrl()
 	m_CtrlElem.m_dwInsideItemPer [2] = 1500000000;
 	m_CtrlElem.m_dwInsideItemKind[3] = II_ARM_ARM_SHI_FURY;
 	m_CtrlElem.m_dwInsideItemPer [3] = 1500000000;
-	
+
 	m_CtrlElem.m_dwMonResKind  [0]      = MI_DEMIAN2;
 	m_CtrlElem.m_dwMonResNum   [0]		= 0;
 	m_CtrlElem.m_dwMonActAttack[0]		= 0;
@@ -52,18 +52,18 @@ CCommonCtrl::CCommonCtrl()
 	m_CtrlElem.m_dwTrapOperType         = xRandom(2);
 	m_CtrlElem.m_dwTrapRandomPer        = 2000000000;
 	m_CtrlElem.m_dwTrapDelay            = 1000;
-	
-	m_CtrlElem.m_dwTrapKind [0] = SI_GEN_STUNSINGLE;    
+
+	m_CtrlElem.m_dwTrapKind [0] = SI_GEN_STUNSINGLE;
 	m_CtrlElem.m_dwTrapLevel[0] = 3;
 
 	m_CtrlElem.m_dwTrapKind [1] = SI_GEN_FLASH;
 	m_CtrlElem.m_dwTrapLevel[1] = 3;
-	
-*/		
+
+*/
 	/////////////////////////////////////////////////////////////////////////////////////////
 	SetAngle( (float)( xRandom(360) ) );
-	
-	Init();	
+
+	Init();
 }
 CCommonCtrl::~CCommonCtrl()
 {
@@ -107,7 +107,7 @@ BOOL CCommonCtrl::Read( CFileIO* pFile )
 	else
 	{
 		pCtrlElem->m_dwSet = dwVersion;
-		pFile->Read( &pCtrlElem->m_dwSetItem, sizeof( CCtrlElem ) - (( sizeof( DWORD ) * 10 )) );		
+		pFile->Read( &pCtrlElem->m_dwSetItem, sizeof( CCtrlElem ) - (( sizeof( DWORD ) * 10 )) );
 		// m_dwSet, m_dwSetItemCount, m_dwSetQuestNum1, m_dwSetFlagNum1
 	}
 	return TRUE;
@@ -123,12 +123,12 @@ void CCommonCtrl::DestroyWall( void )
 		{
 			for( int i = 0; i < 2; i ++ )
 			{
-				if( ((FLWSUser *)pAttacker)->m_pWall[i] == this )		
+				if( ((FLWSUser *)pAttacker)->m_pWall[i] == this )
 					((FLWSUser *)pAttacker)->m_pWall[i] = NULL;
 			}
 		}
 	}
-	
+
 	Delete();
 #endif // WorldServer
 }
@@ -138,7 +138,7 @@ void CCommonCtrl::_ProcessWall( void )
 {
 	if( m_nCount == 0 )
 	{
-	#ifdef __CLIENT		
+	#ifdef __CLIENT
 		m_pSfxModel = new CSfxModel;
 		m_pSfxModel2 = new CSfxModel;
 		m_pSfxModel->SetSfx( "sfx_sklpsypsychicwall02" );
@@ -156,7 +156,7 @@ void CCommonCtrl::_ProcessWall( void )
 	int nRange = 4;
 	// Since fDepth is generally the longest, the check area uses fDepth.
 	float fDepth = 3;
-	
+
 	if( fDepth <= 4.0f )		nRange = 4;
 	else if( fDepth <= 8.0f )	nRange = 8;
 	else if( fDepth <= 16.0f )	nRange = 16;
@@ -164,7 +164,7 @@ void CCommonCtrl::_ProcessWall( void )
 
 #ifdef __WORLDSERVER
 	CMover *pAttacker = prj.GetMover( m_idAttacker );
-	
+
 	if( IsInvalidObj( pAttacker ) )		// For now, let the control disappear when the attacker disappears.
 	{
 		DestroyWall();
@@ -180,7 +180,7 @@ void CCommonCtrl::_ProcessWall( void )
 
 	int nHitPoint = 0;
 	int nTargetHP = 0;
-	
+
 	FOR_LINKMAP( GetWorld(), vPos, pObj, nRange, CObj::linkDynamic, GetLayer() )
 	{
 		bApply = FALSE;
@@ -228,7 +228,7 @@ void CCommonCtrl::_ProcessWall( void )
 									break;
 								}
 
-								
+
 								pAttacker->m_nAtkCnt = 0;					// If the target was killed, clear the attacker's attack count
 								pTarget->DoDie( pAttacker );				// pTarget, die.
 								pTarget->m_nHitPoint = 0;
@@ -237,7 +237,7 @@ void CCommonCtrl::_ProcessWall( void )
 						m_nLife ++;		// Count increases on every collision
 						if( m_nLife >= (int)(m_pAddSkillProp->dwSkillLvl / 2) )
 							DestroyWall();
-						
+
 						// Knockback processing.
 //sun: 10, Meteonyker AI fix
 						if( pTarget->IsRank( RANK_MIDBOSS ) == FALSE )
@@ -268,12 +268,12 @@ void CCommonCtrl::_ProcessWall( void )
 //sun: 9, Added and applied the AddSkillProp column for PvP
 					int n = 0;
 					if( bPVP && pAttacker->IsPVPTarget( pTarget ) )
-						n	= pTarget->m_pActMover->SendDamage( AF_FORCE, pAttacker->GetId(), nDamagePVP, FALSE );	
+						n	= pTarget->m_pActMover->SendDamage( AF_FORCE, pAttacker->GetId(), nDamagePVP, FALSE );
 					else if( bPVP && (m_bControl || pAttacker->IsGuildCombatTarget( pTarget )
 								/*Arena added*/ || pAttacker->IsArenaTarget( pTarget )
 												 || pAttacker->IsEventArenaTarget( pTarget )
 						) )
-						n	= pTarget->m_pActMover->SendDamage( AF_FORCE, pAttacker->GetId(), nDamage, FALSE );	
+						n	= pTarget->m_pActMover->SendDamage( AF_FORCE, pAttacker->GetId(), nDamage, FALSE );
 
 					if( n > 0 )
 					{
@@ -291,7 +291,7 @@ void CCommonCtrl::_ProcessWall( void )
 	END_LINKMAP
 #endif // WorldSErver
 
-#ifdef __CLIENT				
+#ifdef __CLIENT
 	if( m_pSfxModel )
 	{
 		if( m_pSfxModel->Process() )		// When the start effect has played to the end
@@ -329,7 +329,7 @@ void CCommonCtrl::Process()
 
 	if( m_pModel == NULL )
 		return;
-	
+
 	CtrlProp* pProp = GetProp();
 	if( pProp == NULL )
 		return;
@@ -355,7 +355,7 @@ void CCommonCtrl::Process()
 				FLWSUser* pUser = (FLWSUser*)pMover;
 
 				EXPINTEGER nGapGap = m_nExpBox;
-				
+
 				if( pUser->AddExperience( nGapGap, TRUE, FALSE ) )
 					pUser->LevelUpSetting();
 				else
@@ -364,15 +364,15 @@ void CCommonCtrl::Process()
 				g_dpDBClient.SendLogExpBox( pUser->m_idPlayer, GetId(), m_nExpBox, TRUE );
 
 				pUser->AddSetExperience( pUser->GetExp1(), (WORD)pUser->m_nLevel, pUser->m_nSkillPoint, pUser->m_nSkillLevel );
-				g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 108, XI_SYS_EXCHAN01 ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);						
-				  
-				pUser->AddDefinedText( TID_GAME_EXPBOX_EAT, "" );						
+				g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 108, XI_SYS_EXCHAN01 ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
+
+				pUser->AddDefinedText( TID_GAME_EXPBOX_EAT, "" );
 
 				m_dwCtrlReadyTime = 0xffffffff;
 				pMover->m_dwCtrlReadyTime = 0xffffffff;
 				pMover->m_dwCtrlReadyId   = NULL_ID;
 				pUser->AddCtrlCoolTimeCancel();
-					
+
 				m_bAction = TRUE;
 				m_bAlpha = TRUE;
 			}
@@ -388,12 +388,12 @@ void CCommonCtrl::Process()
 		if( m_pModel->IsEndFrame() && m_bTrap )
 			m_bAlpha = TRUE;
 #endif// __WORLDSERVER
-		
+
 	#ifdef __CLIENT
 		m_wBlendFactor = m_nBlendFactorLocal;
-	#endif 	//__CLIENT	
-		
-		m_pModel->FrameMove();	
+	#endif 	//__CLIENT
+
+		m_pModel->FrameMove();
 
 #ifdef __WORLDSERVER
 		if( IsDynamicBoundBoxCtrl_HardCording() == true && m_pModel->m_bEndFrame == TRUE )
@@ -401,7 +401,7 @@ void CCommonCtrl::Process()
 			ForceRestoreBoundBoxHeight_HardCording();
 		}
 #endif // __WORLDSERVER
-		
+
 		if( m_bAniPlay == FALSE )
 			m_pModel->m_fFrameCurrent = m_fFrameCount;
 		else
@@ -409,11 +409,11 @@ void CCommonCtrl::Process()
 
 		// Control that disappears
 		if( pProp->dwCtrlKind2 == CK2_FADE )
-		{			
+		{
 			if( m_bAlpha )
 			{
 				m_nBlendFactorLocal-=5;
-				
+
 				if( m_nBlendFactorLocal < 0 )
 				{
 					m_nBlendFactorLocal = 0;
@@ -445,23 +445,23 @@ void CCommonCtrl::Process()
 				m_pModel->m_fFrameCurrent = 0.0f;
 			}
 		}
-		
+
 		if( pProp->dwCtrlKind3 == CK3_HALF )
 		{
 			// If it is not a full animation... stop when the current frame is at 50% of the total.
-			if( m_bAniPlay && m_pModel->m_fFrameCurrent == m_pModel->GetMaxFrame()/2 ) 
+			if( m_bAniPlay && m_pModel->m_fFrameCurrent == m_pModel->GetMaxFrame()/2 )
 			{
 				m_bAniPlay = FALSE;
 				m_dwAniDelay = g_tmCurrent+SEC(20);  //After a certain time the rest of the animation plays
 			}
-			
+
 			// Once a certain time has passed, the rest of the animation plays
 			if( !m_bAniPlay && m_dwAniDelay < g_tmCurrent )
-			{	
+			{
 				m_dwAniDelay = 0xffffffff;
 				m_bAniPlay = TRUE;
 			}
-			
+
 		}
 #ifdef __WORLDSERVER
 		_ProcessTrap();
@@ -479,15 +479,15 @@ void CCommonCtrl::_ProcessAction()
 
 	m_dwTrapProcessTime = g_tmCurrent + m_CtrlElem.m_dwTrapDelay;
 
-	
+
 	// Item, monster drop
 	if( m_CtrlElem.m_dwMinItemNum > 0 && m_CtrlElem.m_dwMaxiItemNum >= m_CtrlElem.m_dwMinItemNum )
 	{
 		DropItem();
 	}
 
-	DropNPC();	
-#endif //__WORLDSERVER	
+	DropNPC();
+#endif //__WORLDSERVER
 }
 
 void CCommonCtrl::_ProcessTrap()
@@ -500,7 +500,7 @@ void CCommonCtrl::_ProcessTrap()
 		CtrlProp* pProp = GetProp();
 		if( pProp == NULL )
 			return;
-		
+
 		// Send only disappearing controls to the client
 		if( pProp->dwCtrlKind2 == CK2_FADE )
 			g_xWSUserManager->AddCommonPlace( this, COMMONPLACE_ALPHA );
@@ -508,7 +508,7 @@ void CCommonCtrl::_ProcessTrap()
 		m_bTrap = TRUE;
 		m_dwTrapProcessTime = 0xffffffff;
 
-		
+
 		// Depending on the spawn method...
 		if( m_CtrlElem.m_dwTrapOperType == TOT_RANDOM )    // Random spawn method
 		{
@@ -537,15 +537,15 @@ void CCommonCtrl::_ProcessTrap()
 				if( IsValidObj( pCtrl ) )
 				{
 					if( ((CCommonCtrl*)pCtrl)->m_pModel && ((CCommonCtrl*)pCtrl)->m_pModel->m_fFrameCurrent != 0.0f )
-						return;		
-					
+						return;
+
 					((CCommonCtrl*)pCtrl)->SetActionPlay();
 				}
 			}
 		}
 	}
-	
-#endif //__WORLDSERVER	
+
+#endif //__WORLDSERVER
 }
 
 
@@ -558,7 +558,7 @@ void CCommonCtrl::_CreateTrapSkill()
 			continue;
 
 		SkillProp* pSkill = prj.GetSkillProp(m_CtrlElem.m_dwTrapKind[i]);
-		
+
 		if( pSkill == NULL  )
 			continue;
 
@@ -567,9 +567,9 @@ void CCommonCtrl::_CreateTrapSkill()
 			FLERROR_LOG( PROGRAM_NAME, _T( "Greater than max proficiency level : %s, %d" ), pSkill->szName, m_CtrlElem.m_dwTrapLevel[i] );
 			continue;
 		}
-		
+
 		AddSkillProp* pAddSkill = prj.GetAddSkillProp( pSkill->dwSubDefine, m_CtrlElem.m_dwTrapLevel[i] );
-		
+
 		if( pAddSkill == NULL )
 			continue;
 
@@ -585,11 +585,11 @@ void CCommonCtrl::_CreateTrapSkill()
 
 			g_cSkillSystem->DoApplySkill( this, pCtrl, pSkill, pAddSkill );
 		}
-		
+
 		g_xWSUserManager->AddDoApplySkill( this, m_nMoverID, m_CtrlElem.m_dwTrapKind[i] , m_CtrlElem.m_dwTrapLevel[i] );
-		
+
 	}
-#endif //__WORLDSERVER		
+#endif //__WORLDSERVER
 }
 
 #ifdef __CLIENT
@@ -604,14 +604,14 @@ void CCommonCtrl::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		m_pSfxModel->RenderZ( pd3dDevice, NULL );
 		return;
 	}
-		
+
 	CtrlProp *pCtrlProp = GetProp();
 
 	if( GetIndex() == CTRL_INDEX( 46, CI_EXPBOX ) )		// Handle separately for Psychic Wall - quick hack for now.
 	{
 		AddAngle( 1.0f );
 	}
-	
+
 	CObj::Render( pd3dDevice );
 }
 #else
@@ -626,9 +626,9 @@ void CCommonCtrl::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWO
 {
 	// Project world coordinates to screen coordinates.
 	D3DXVECTOR3 vOut, vPos = GetPos(), vPosHeight;
-    D3DVIEWPORT9 vp;
+	D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
-    pd3dDevice->GetViewport( &vp );
+	pd3dDevice->GetViewport( &vp );
 	D3DXMATRIX matTrans;
 	D3DXMATRIX matWorld;
 	D3DXMatrixIdentity(&matWorld);
@@ -636,11 +636,11 @@ void CCommonCtrl::RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWO
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matScale );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &m_matRotation );
 	D3DXMatrixMultiply( &matWorld, &matWorld, &matTrans );
-	
+
 	vPosHeight = pBB->m_vPos[0];
 	vPosHeight.x = 0;
 	vPosHeight.z = 0;
-	
+
 	D3DXVec3Project( &vOut, &vPosHeight, &vp, &GetWorld()->m_matProj,
 		&GetWorld()->m_pCamera->m_matView, &matWorld);
 	vOut.x -= pFont->GetTextExtent( GetProp()->szName ).cx / 2;
@@ -675,12 +675,12 @@ void CCommonCtrl::SetActionPlay()
 		ForceSetBoundBoxHeight_HardCording();
 	}
 #endif //__WORLDSERVER
-	
+
 #ifdef __CLIENT
 	if( !m_bAniPlay )
 	{
-		CtrlProp* pCtrlProp = GetProp();		
-		
+		CtrlProp* pCtrlProp = GetProp();
+
 		if( pCtrlProp )
 		{
 			if( pCtrlProp && pCtrlProp->dwSfxCtrl != -1 )
@@ -690,7 +690,7 @@ void CCommonCtrl::SetActionPlay()
 		}
 	}
 #endif //__CLIENT
-	
+
 	m_pModel->SetLoop( ANILOOP_CONT );
 	m_bAniPlay = TRUE;
 }
@@ -703,7 +703,7 @@ void CCommonCtrl::DropItem()
 	for( int i=0; i<MAX_CTRLDROPITEM; i++ )
 	{
 		PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( m_CtrlElem.m_dwInsideItemKind[i] );
-		
+
 		if( pItemProp == NULL )
 		{
 			return;
@@ -739,7 +739,7 @@ void CCommonCtrl::DropItem()
 			pItem->m_bDropMob	= FALSE;
 			if( pItem->m_pItemBase->m_dwItemId == 0 ) FLERROR_LOG( PROGRAM_NAME, _T( "SetIndex" ) );
 			pItem->SetIndex( D3DDEVICE, pItem->m_pItemBase->m_dwItemId );
-			
+
 			D3DXVECTOR3	v3Pos = GetPos();
 
 			FLOAT fRange = (float)xRandom(30)-15;
@@ -764,11 +764,11 @@ void CCommonCtrl::DropNPC()
 {
 	int	i = 0;
 	int	j = 0;
-	
+
 	for( i=0; i<MAX_CTRLDROPMOB; i++ )
 	{
 		MoverProp* pMoverProp = prj.GetMoverProp( m_CtrlElem.m_dwMonResKind[i] );
-		
+
 		if( pMoverProp == NULL )
 		{
 			return;
@@ -780,24 +780,24 @@ void CCommonCtrl::DropNPC()
 		for( j=0; j<(int)( dwBaseMob ); j++ )
 		{
 			CObj* pObj	= CreateObj( D3DDEVICE, OT_MOVER, pMoverProp->dwID );
-			if( NULL == pObj )	
+			if( NULL == pObj )
 				return;
 
 			D3DXVECTOR3	v3Pos = GetPos();
 			v3Pos.y = GetWorld()->GetLandHeight( v3Pos );
 			v3Pos.y+= 0.01f;
-			
+
 			FLOAT fRange = (float)xRandom(30)-15;
-			
+
 			fRange*=0.1f;
-			
+
 			v3Pos.x += fRange;
 			v3Pos.z += fRange;
-			
+
 			pObj->SetPos( v3Pos );
 			pObj->InitMotion( MTI_STAND );
 			pObj->UpdateLocalMatrix();
-			
+
 			((CMover*)pObj)->m_bActiveAttack = FALSE;
 
 			if( GetWorld()->ADDOBJ( pObj, TRUE, GetLayer() ) == FALSE )
@@ -810,24 +810,24 @@ void CCommonCtrl::DropNPC()
 		for( j=0; j<(int)( m_CtrlElem.m_dwMonActAttack[i] ); j++ )
 		{
 			CObj* pObj	= CreateObj( D3DDEVICE, OT_MOVER, pMoverProp->dwID );
-			if( NULL == pObj )	
+			if( NULL == pObj )
 				return;
-			
+
 			D3DXVECTOR3	v3Pos = GetPos();
 			v3Pos.y = GetWorld()->GetLandHeight( v3Pos );
 			v3Pos.y+= 0.01f;
-			
+
 			FLOAT fRange = (float)xRandom(30)-15;
-			
+
 			fRange*=0.1f;
-			
+
 			v3Pos.x += fRange;
 			v3Pos.z += fRange;
-			
+
 			pObj->SetPos( v3Pos );
 			pObj->InitMotion( MTI_STAND );
 			pObj->UpdateLocalMatrix();
-			
+
 			((CMover*)pObj)->m_bActiveAttack = TRUE;
 			if( GetWorld()->ADDOBJ( pObj, TRUE, GetLayer() ) == FALSE )
 			{
@@ -842,7 +842,7 @@ void CCommonCtrl::Init()
 	m_bTrap    = FALSE;
 	m_bAniPlay = FALSE;
 	m_dwTrapProcessTime = 0xffffffff;
-	
+
 	m_bAlpha = FALSE;
 	m_nBlendFactorLocal = 255;
 	m_nMoverID = NULL_ID;
@@ -851,14 +851,14 @@ void CCommonCtrl::Init()
 	m_pAddSkillProp = NULL;
 #ifdef __CLIENT
 	m_pSfxModel = m_pSfxModel2 = NULL;
-#endif 
+#endif
 	m_nCount = 0;
 	m_nEvent = 0;
 	m_idAttacker = NULL_ID;
 	m_tmStart = timeGetTime();
 	m_nLife = 0;
 	m_fFrameCount = 0.0f;
-	m_dwAniDelay = 0xffffffff;	
+	m_dwAniDelay = 0xffffffff;
 	m_bAniDelay  = FALSE;
 	m_dwDelete = 0xffffffff;
 	m_nExpBox  = 0;

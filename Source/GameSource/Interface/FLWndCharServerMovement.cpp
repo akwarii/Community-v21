@@ -29,13 +29,13 @@ void CFLWndCharServerMovement_Warning::SetItemID(OBJID dwObjId,DWORD dwItemId)
 //---------------------------------------------------------------------------------------------------------
 void CFLWndCharServerMovement_Warning::OnInitialUpdate()
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 	CWndText* pWndText = NULL;
 
 	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
-	
+
 	if(	!pWndText )
-	{	
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndCharServerMovement_Warning::OnInitialUpdate()" ) );
 		return;
 	}
@@ -46,9 +46,9 @@ void CFLWndCharServerMovement_Warning::OnInitialUpdate()
 		FLERROR_LOG( PROGRAM_NAME, _T( "NoFile : [servermoveinfo.script]" ) );
 		return;
 	}
-	
+
 	pWndText->m_string.AddParsingString( scanner.m_pProg );
-	pWndText->ResetString();	
+	pWndText->ResetString();
 
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -76,7 +76,7 @@ BOOL CFLWndCharServerMovement_Warning::OnChildNotify( UINT message,UINT nID,LRES
 		Destroy();
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 //---------------------------------------------------------------------------------------------------------
 void CFLWndCharServerMovement_Warning::OnDraw( C2DRender* p2DRender )
@@ -103,15 +103,15 @@ CFLWndCharServerMovement_Select::~CFLWndCharServerMovement_Select()
 //---------------------------------------------------------------------------------------------------------
 void CFLWndCharServerMovement_Select::OnInitialUpdate()
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 
 	m_pWndListServer		= (CWndListBox*)GetDlgItem( WIDC_LB_WORLD );//World name
 	m_pWndListMove			= (CWndText*)GetDlgItem( WIDC_TEXT1 );//Whether movable
 
-	
-	if( !( m_pWndListServer&& 
+
+	if( !( m_pWndListServer&&
 			m_pWndListMove) )
-	{	
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndCharServerMovement_Select::OnInitialUpdate()" ) );
 		return;
 	}
@@ -126,7 +126,7 @@ void CFLWndCharServerMovement_Select::OnInitialUpdate()
 		char lpStrtmp[32]	= { 0, };
 		long lCount	= 0;
 		long lMax	= 0;
-		
+
 		szWorldName.Format("%s",kCItr->szName);
 
 		if( kCItr->dwMyID != g_Neuz.m_dwSys )
@@ -137,28 +137,28 @@ void CFLWndCharServerMovement_Select::OnInitialUpdate()
 				{
 					szMoveCharacter.Format("  %s\n",prj.GetText( TID_MMI_SMELTING01_TEXT ) );
 				}
-				else 
+				else
 				{
 					szMoveCharacter.Format("  %s\n",prj.GetText( TID_MMI_SMELTING02_TEXT ) );
 				}
 			}
-			
+
 		}
-		else 
+		else
 		{
 			szMoveCharacter.Format("  -\n");
 		}
-	
+
 		int nIndex	= m_pWndListServer->AddString( szWorldName );
 		m_pWndListServer->SetItemData( nIndex, (DWORD)&( *kCItr ) );
 		m_pWndListMove->AddString( szMoveCharacter );
-	
+
 		m_pWndListServer->SetOnSelectColor(D3DCOLOR_ARGB( 255, 45, 107, 180 ));
 		m_pWndListServer->SetOnMouseColor(D3DCOLOR_ARGB( 255, 45, 107, 180 ));
 		m_pWndListServer->SetCurSel(0);
 		m_pWndListServer->SetStyleState(TRUE);
 	}
-	
+
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -177,13 +177,13 @@ BOOL CFLWndCharServerMovement_Select::OnChildNotify( UINT message,UINT nID,LRESU
 	switch( nID )
 	{
 	case WIDC_BT_OK:
-        SelectWorld();        
-		break;	
+		SelectWorld();
+		break;
 	case WIDC_BT_CANCEL:
 		Destroy();
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 //---------------------------------------------------------------------------------------------------------
 void CFLWndCharServerMovement_Select::OnLButtonUp(UINT nFlags, CPoint point)
@@ -205,14 +205,14 @@ void CFLWndCharServerMovement_Select::SelectWorld()
 		g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_WORLDCHANGEERROR_TEXT06) );
 		return;
 	}
-	else 
+	else
 	{
 		DWORD dwWorldID = m_vecServerDesc.at( m_pWndListServer->GetCurSel() ).dwMyID;
 		FLPacketCharacterServerTransformReq pkPacket;
 		pkPacket.dwItemObjID = m_dwItemObjID;
 		pkPacket.dwTransformServerIndex = dwWorldID;
 		g_DPlay.SendPacket(&pkPacket);
-		
+
 		//Send change packet and disable all buttons
 		CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
 		if( pBtnOK )
@@ -238,8 +238,7 @@ void CFLWndCharServerMovement_Select::ReceivedPacket( FLSnapshotCharacterServerT
 void CFLWndCharServerMovement_Select::ReceivedPacket_LogOut( FLPacketCharacterServerTransformAck *pkPacketLogOut )
 {
 	g_dpLoginClient.RemoteShowDisconnectMsg( FALSE );
-	//Go to the login screen with a confirmation message 
+	//Go to the login screen with a confirmation message
 	g_WndMng.OpenCustomBox( NULL, new CWndLogOut(pkPacketLogOut->szMessage,CWndLogOut::LOGOUT_TYPE2) );
 
 }
-

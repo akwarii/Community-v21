@@ -11,11 +11,11 @@ void QuaternionRotationToYPW( const D3DXQUATERNION& qRot, D3DXVECTOR3& vYPW )
 	FLOAT sqx = qRot.x*qRot.x;
 	FLOAT sqy = qRot.y*qRot.y;
 	FLOAT sqz = qRot.z*qRot.z;
-	
-	pitch = asinf(2.0f * (qRot.w*qRot.x - qRot.y*qRot.z)); 
-	yaw   = atan2f(2.0f * (qRot.x*qRot.z + qRot.w*qRot.y),(-sqx - sqy + sqz + sqw)); 
+
+	pitch = asinf(2.0f * (qRot.w*qRot.x - qRot.y*qRot.z));
+	yaw   = atan2f(2.0f * (qRot.x*qRot.z + qRot.w*qRot.y),(-sqx - sqy + sqz + sqw));
 	roll  = atan2f(2.0f * (qRot.x*qRot.y + qRot.w*qRot.z),(-sqx + sqy - sqz + sqw));
-	
+
 	vYPW.x = pitch;
 	vYPW.y = yaw;
 	vYPW.z = roll;
@@ -62,7 +62,7 @@ void	SetBB( D3DXVECTOR3 *pBBVList, const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &v
 //
 //
 // Axis Aligned Bounding Boxes(AABB) collision detection
-int		IsTouchAABB( const D3DXVECTOR3 &vMin1, const D3DXVECTOR3 &vMax1,  
+int		IsTouchAABB( const D3DXVECTOR3 &vMin1, const D3DXVECTOR3 &vMax1,
 					 const D3DXVECTOR3 &vMin2, const D3DXVECTOR3 &vMax2 )
 {
 	if( vMin2.x > vMax1.x )		return 0;		// v2 is out of range to the right on the x axis.
@@ -124,8 +124,8 @@ static int CalcOutCode( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax, const 
 // v2:		Line end point
 // pvIntercept(OUT):	Actual intersection point
 //
-BOOL	IsTouchAABB_Line( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax, 
-						  const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, 
+BOOL	IsTouchAABB_Line( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax,
+						  const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2,
 						  D3DXVECTOR3 *pvIntersect )
 {
 	int nOutCode1, nOutCode2;
@@ -208,7 +208,7 @@ BOOL	IsTouchAABB_Line( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax,
 //	m : World matrix
 //	v1, v2 : World coordinates
 //
-BOOL	IsTouchOBB_Line( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax, const D3DXMATRIX &m, 
+BOOL	IsTouchOBB_Line( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax, const D3DXMATRIX &m,
 						 const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, D3DXVECTOR3 *pvIntersect )
 {
 
@@ -220,7 +220,7 @@ BOOL	IsTouchOBB_Line( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax, const D3
 	D3DXVec3TransformCoord( &rv2, &v2, &mInv );
 
 	BOOL bResult = IsTouchAABB_Line( vMin, vMax, rv1, rv2, pvIntersect );	// Test AABB - Line intersection
-	if( bResult) 
+	if( bResult)
 		D3DXVec3TransformCoord( pvIntersect, pvIntersect, &m );
 
 	return bResult;
@@ -228,51 +228,51 @@ BOOL	IsTouchOBB_Line( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax, const D3
 
 
 BOOL	IsTouchRayTri( const D3DXVECTOR3 *v0, const D3DXVECTOR3 *v1, const D3DXVECTOR3 *v2,
-					   const D3DXVECTOR3 *vOrig, const D3DXVECTOR3 *vDir, 
+					   const D3DXVECTOR3 *vOrig, const D3DXVECTOR3 *vDir,
 					   FLOAT* pfDist )
 {
-    // Find vectors for two edges sharing vert0
+	// Find vectors for two edges sharing vert0
 	FLOAT t,u,v;
-    D3DXVECTOR3 edge1 = *v1 - *v0;
-    D3DXVECTOR3 edge2 = *v2 - *v0;
+	D3DXVECTOR3 edge1 = *v1 - *v0;
+	D3DXVECTOR3 edge2 = *v2 - *v0;
 
-    // Begin calculating determinant - also used to calculate U parameter
-    D3DXVECTOR3 pvec;
-    D3DXVec3Cross( &pvec, vDir, &edge2 );
+	// Begin calculating determinant - also used to calculate U parameter
+	D3DXVECTOR3 pvec;
+	D3DXVec3Cross( &pvec, vDir, &edge2 );
 
-    // If determinant is near zero, ray lies in plane of triangle
-    FLOAT det = D3DXVec3Dot( &edge1, &pvec );
+	// If determinant is near zero, ray lies in plane of triangle
+	FLOAT det = D3DXVec3Dot( &edge1, &pvec );
 
-    D3DXVECTOR3 tvec;
-    if( det > 0 )
-        tvec = *vOrig - *v0;
-    else
+	D3DXVECTOR3 tvec;
+	if( det > 0 )
+		tvec = *vOrig - *v0;
+	else
 		return FALSE;	// The face is opposite.
 
-    if( det < 0.0001f )
-        return FALSE;
+	if( det < 0.0001f )
+		return FALSE;
 
-    // Calculate U parameter and test bounds
-    u = D3DXVec3Dot( &tvec, &pvec );
-    if( u < 0.0f || u > det )
-        return FALSE;
+	// Calculate U parameter and test bounds
+	u = D3DXVec3Dot( &tvec, &pvec );
+	if( u < 0.0f || u > det )
+		return FALSE;
 
-    // Prepare to test V parameter
-    D3DXVECTOR3 qvec;
-    D3DXVec3Cross( &qvec, &tvec, &edge1 );
+	// Prepare to test V parameter
+	D3DXVECTOR3 qvec;
+	D3DXVec3Cross( &qvec, &tvec, &edge1 );
 
-    // Calculate V parameter and test bounds
-    v = D3DXVec3Dot( vDir, &qvec );
-    if( v < 0.0f || u + v > det )
-        return FALSE;
+	// Calculate V parameter and test bounds
+	v = D3DXVec3Dot( vDir, &qvec );
+	if( v < 0.0f || u + v > det )
+		return FALSE;
 
-    // Calculate t, scale parameters, ray intersects triangle
+	// Calculate t, scale parameters, ray intersects triangle
 	t = D3DXVec3Dot( &edge2, &qvec );
 	FLOAT fInvDet = 1.0f / det;
 	t *= fInvDet;
 	*pfDist = t;
 
-    return TRUE;
+	return TRUE;
 }
 
 //
@@ -296,10 +296,10 @@ Segment3::Segment3( const D3DXVECTOR3& v1, const D3DXVECTOR3& v2 )
 	Direction = v2-v1;
 	Extent = D3DXVec3Length( &Direction ) * 0.5f;
 	D3DXVec3Normalize( &Direction, &Direction );
-} 
+}
 
 // vMin, vMax - AABB local coordinates
-void BBOX::UpdateMartix( const D3DXVECTOR3& vMin, const D3DXVECTOR3& vMax, 
+void BBOX::UpdateMartix( const D3DXVECTOR3& vMin, const D3DXVECTOR3& vMax,
 						 const D3DXMATRIX& matScale, const D3DXMATRIX& matRotation, const D3DXMATRIX& matWorld )
 {
 	//center
@@ -312,7 +312,7 @@ void BBOX::UpdateMartix( const D3DXVECTOR3& vMin, const D3DXVECTOR3& vMax,
 	Extent[0] = vExtent.x * matScale._11;
 	Extent[1] = vExtent.y * matScale._22;
 	Extent[2] = vExtent.z * matScale._33;
-	
+
 	//axis
 	Axis[0].x = matRotation._11;
 	Axis[0].y = matRotation._12;
@@ -329,9 +329,9 @@ void BBOX::UpdateMartix( const D3DXVECTOR3& vMin, const D3DXVECTOR3& vMax,
 
 bool IntrSegment3Box3_Test( const Segment3& rkSegment, const BBOX& rkBox )
 {
-    float afAWdU[3], afADdU[3], afAWxDdU[3], fRhs;
+	float afAWdU[3], afADdU[3], afAWxDdU[3], fRhs;
 
-    D3DXVECTOR3 kDiff = rkSegment.Origin - rkBox.Center;
+	D3DXVECTOR3 kDiff = rkSegment.Origin - rkBox.Center;
 
 	for( int i=0; i<3; ++i )
 	{
@@ -339,7 +339,7 @@ bool IntrSegment3Box3_Test( const Segment3& rkSegment, const BBOX& rkBox )
 		afADdU[i] = fabs( D3DXVec3Dot(&kDiff, &rkBox.Axis[i]) );
 
 		fRhs = fabs(rkBox.Extent[i]) + rkSegment.Extent*afAWdU[i];
-		
+
 		if (afADdU[i] > fRhs)
 		{
 			return false;
@@ -347,39 +347,34 @@ bool IntrSegment3Box3_Test( const Segment3& rkSegment, const BBOX& rkBox )
 	}
 
 	D3DXVECTOR3 kWxD;
-    D3DXVec3Cross( &kWxD, &rkSegment.Direction, &kDiff );
-	
-    afAWxDdU[0] = fabs( D3DXVec3Dot(&kWxD, &rkBox.Axis[0]) );
-  
+	D3DXVec3Cross( &kWxD, &rkSegment.Direction, &kDiff );
+
+	afAWxDdU[0] = fabs( D3DXVec3Dot(&kWxD, &rkBox.Axis[0]) );
+
 	fRhs = fabs(rkBox.Extent[1])*afAWdU[2] + fabs(rkBox.Extent[2])*afAWdU[1];
 
-    if (afAWxDdU[0] > fRhs)
-    {
-        return false;
-    }
+	if (afAWxDdU[0] > fRhs)
+	{
+		return false;
+	}
 
-    afAWxDdU[1] = fabs( D3DXVec3Dot(&kWxD, &rkBox.Axis[1]) );
-   
+	afAWxDdU[1] = fabs( D3DXVec3Dot(&kWxD, &rkBox.Axis[1]) );
+
 	fRhs = fabs(rkBox.Extent[0])*afAWdU[2] + fabs(rkBox.Extent[2])*afAWdU[0];
 
-    if (afAWxDdU[1] > fRhs)
-    {
-        return false;
-    }
+	if (afAWxDdU[1] > fRhs)
+	{
+		return false;
+	}
 
-    afAWxDdU[2] = fabs( D3DXVec3Dot(&kWxD, &rkBox.Axis[2]) );
-   
+	afAWxDdU[2] = fabs( D3DXVec3Dot(&kWxD, &rkBox.Axis[2]) );
+
 	fRhs = fabs(rkBox.Extent[0])*afAWdU[1] + fabs(rkBox.Extent[1])*afAWdU[0];
 
-    if (afAWxDdU[2] > fRhs)
-    {
-        return false;
-    }
+	if (afAWxDdU[2] > fRhs)
+	{
+		return false;
+	}
 
-    return true;
+	return true;
 }
-
-
-
-
-

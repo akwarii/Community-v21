@@ -303,7 +303,7 @@ bool FLMapGrid::tryMoveCollision(CObj* pObj, const D3DXVECTOR3& vOldPixelPos, co
 bool FLMapGrid::enterSight(CCtrl* pCtrl, const D3DXVECTOR3& vPixelPos)
 {
 #ifdef _DEBUG
-#endif 
+#endif
 
 	if (IsValidObj(pCtrl) == FALSE)
 		return false;
@@ -341,7 +341,7 @@ bool FLMapGrid::enterSight(CCtrl* pCtrl, const D3DXVECTOR3& vPixelPos)
 bool FLMapGrid::leaveSight(CCtrl* pCtrl, const D3DXVECTOR3& vPixelPos)
 {
 #ifdef _DEBUG
-#endif 
+#endif
 
 	if (pCtrl == NULL)
 		return false;
@@ -381,7 +381,7 @@ bool FLMapGrid::leaveSight(CCtrl* pCtrl, const D3DXVECTOR3& vPixelPos)
 bool FLMapGrid::tryMoveSight(CCtrl* pCtrl, const D3DXVECTOR3& vOldPixelPos, const D3DXVECTOR3& vPixelPos)
 {
 #ifdef _DEBUG
-#endif 
+#endif
 
 	if (IsValidObj(pCtrl) == FALSE)
 		return false;
@@ -524,7 +524,7 @@ int FLMapGrid::GetViewRangeCount() const
 void FLMapGrid::addTile(const size_t index, CCtrl* pCtrl)
 {
 #ifdef _DEBUG
-#endif 
+#endif
 
 	if (m_dwIndexMax <= index || index < 0)
 	{
@@ -550,7 +550,7 @@ void FLMapGrid::addTile(const size_t index, CCtrl* pCtrl)
 void FLMapGrid::tryPopTile(const size_t index, CCtrl* pCtrl)
 {
 #ifdef _DEBUG
-#endif 
+#endif
 
 	if (m_dwIndexMax <= index || index < 0)
 	{
@@ -627,7 +627,7 @@ void FLMapGrid::onEnter(CCtrl* pSrcCtrl, FLTile& kTile)
 {
 //#ifdef _DEBUG
 	const bool bSrcPlayer = (pSrcCtrl->GetType() == OT_MOVER && static_cast<CMover*>(pSrcCtrl)->IsPlayer() == TRUE);
-//#endif 
+//#endif
 
 	for (size_t i = 0; i < MAX_LINKTYPE; ++i)
 	{
@@ -673,7 +673,7 @@ void FLMapGrid::onLeave(CCtrl* pSrcCtrl, FLTile& kTile)
 {
 //#ifdef _DEBUG
 	const bool bSrcPlayer = (pSrcCtrl->GetType() == OT_MOVER && static_cast<CMover*>(pSrcCtrl)->IsPlayer() == TRUE);
-//#endif 
+//#endif
 
 	for (size_t i = 0; i < MAX_LINKTYPE; ++i)
 	{
@@ -741,7 +741,7 @@ FLMapGrid::FLSyncIterator::FLSyncIterator(const FLMapGrid& mapGrid, const D3DXVE
 	const int y_range_min = pos.y - (mapGrid.GetViewRangeCount() >> 1);
 	const int y_range_max = pos.y + (mapGrid.GetViewRangeCount() >> 1);
 
-// 
+//
 
 	x_start = std::max(x_range_min, 0);
 	y_start = std::max(y_range_min, 0);
@@ -768,7 +768,7 @@ FLMapGrid::FLSyncIterator::FLSyncIterator(const FLMapGrid& mapGrid, const int nT
 	const int y_range_min = pos.y - (nTileRangeCount >> 1);
 	const int y_range_max = pos.y + (nTileRangeCount >> 1);
 
-// 
+//
 
 	x_start = std::max(x_range_min, 0);
 	y_start = std::max(y_range_min, 0);

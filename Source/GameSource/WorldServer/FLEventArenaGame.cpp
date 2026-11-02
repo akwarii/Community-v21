@@ -235,7 +235,7 @@ void	FLEventArenaGame::Run()
 	case EVENT_ARENA_STATE_RESULT:
 		{
 			if( m_kAlarm.IsOver() )
-			{			
+			{
 				if( IsGameOver() )
 				{
 					// If the game is over, move to GAME_STATE_END state

@@ -6,7 +6,7 @@ extern	CGuildMng	g_GuildMng;
 
 
 /****************************************************
-  WndId : APP_UPGRADE_BASE - 
+  WndId : APP_UPGRADE_BASE -
   CtrlId : WIDC_TABCTRL1 - TabCtrl
 ****************************************************/
 CWndUpgradeBase::CWndUpgradeBase()
@@ -53,7 +53,7 @@ void CWndUpgradeBase::OnDraw( C2DRender* p2DRender )
 				CPoint point2 = point;
 				ClientToScreen( &point2 );
 				ClientToScreen( &hitrect );
-				
+
 				g_WndMng.PutToolTip_Item( (FLItemBase*)m_pItemElem[i], point2, &hitrect );
 			}
 			/**/
@@ -63,10 +63,10 @@ void CWndUpgradeBase::OnDraw( C2DRender* p2DRender )
 
 void CWndUpgradeBase::OnInitialUpdate()
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 
 	CWndInventory* pWndInventory = (CWndInventory*)g_WndMng.CreateApplet( APP_INVENTORY );
-	
+
 	CRect rcInventory	= pWndInventory->GetWindowRect( TRUE );
 	CRect rcVendor = GetWindowRect( TRUE );
 	CPoint ptInventory	= rcInventory.TopLeft();
@@ -98,14 +98,14 @@ void CWndUpgradeBase::OnInitialUpdate()
 	m_nCount[1] = 0;
 
 	m_nMaxCount = 0;
-} 
+}
 
-BOOL CWndUpgradeBase::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
+BOOL CWndUpgradeBase::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TEST, 0, 0, pWndParent );
 }
 
-BOOL CWndUpgradeBase::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
+BOOL CWndUpgradeBase::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
@@ -115,12 +115,12 @@ void CWndUpgradeBase::OnSize( UINT nType, int cx, int cy )
 	CWndNeuz::OnSize( nType, cx, cy );
 }
 
-void CWndUpgradeBase::OnLButtonUp( UINT nFlags, CPoint point ) 
+void CWndUpgradeBase::OnLButtonUp( UINT nFlags, CPoint point )
 {
 
 }
 
-void CWndUpgradeBase::OnLButtonDown( UINT nFlags, CPoint point ) 
+void CWndUpgradeBase::OnLButtonDown( UINT nFlags, CPoint point )
 {
 
 }
@@ -162,25 +162,25 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 		if(pItemElem == NULL)
 			return FALSE;
-		
+
 		// Item (armor, weapon)
 		if( PtInRect(&m_Rect[0], point) )
 		{
 			if( m_pItemElem[0] )
 				return FALSE;
 
-			
+
 			if( pItemElem->m_nResistSMItemId != 0 ) // Not possible while a commercial (cash) item is applied
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_NOTUPGRADE), MB_OK, this );
 				return FALSE;
 			}
-		
+
 			// Only armor or weapons can be refined
 			if( pItemElem->GetProp()->dwItemKind2 == IK2_ARMOR ||
 				pItemElem->GetProp()->dwItemKind2 == IK2_WEAPON_MAGIC ||
 				pItemElem->GetProp()->dwItemKind2 == IK2_WEAPON_DIRECT ||
-				pItemElem->GetProp()->dwItemKind2 == IK2_ARMORETC 
+				pItemElem->GetProp()->dwItemKind2 == IK2_ARMORETC
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 				|| pItemElem->GetProp()->IsCostumeEnhanceParts()
 #endif
@@ -203,7 +203,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				g_WndMng.OpenMessageBox( prj.GetText(TID_UPGRADE_ERROR_ITEMFIRST), MB_OK, this );
 				return FALSE;
 			}
-			
+
 			// Return if not a card or dice item
 		//sun: 8th refine item change
 			if( pItemElem->GetProp()->dwItemKind3 != IK3_ELECARD
@@ -214,7 +214,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 			if( pItemElem->GetProp()->dwItemKind3 == IK3_ELECARD  )
 			{
-				if( ( m_pItemElem[0]->GetProp()->dwItemKind3 != IK3_SUIT && 
+				if( ( m_pItemElem[0]->GetProp()->dwItemKind3 != IK3_SUIT &&
 					m_pItemElem[0]->GetProp()->dwItemKind2 != IK2_WEAPON_MAGIC &&
 					m_pItemElem[0]->GetProp()->dwItemKind2 != IK2_WEAPON_DIRECT )
 					)
@@ -223,8 +223,8 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					return FALSE;
 				}
 			}
-				
-	
+
+
 			// Return if it is a card and the attribute of the item to refine differs from the card's attribute
 			if( pItemElem->GetProp()->dwItemKind3 == IK3_ELECARD && m_pItemElem[0]->m_byItemResist != SAI79::NO_PROP && m_pItemElem[0]->m_byItemResist != pItemElem->GetProp()->eItemType )
 			{
@@ -250,12 +250,12 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					return FALSE;
 				}
 				/**/
-				
+
 
 				pAbilityOption = m_pItemElem[0]->GetAbilityOptionPtr();
 			}
-			
-			
+
+
 			if( fSucessPersent[pItemElem->GetProp()->dwItemLV-1][*pAbilityOption] <= 0.0f )
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_UPGRADE_ERROR_WRONGUPLEVEL), MB_OK, this );
@@ -265,7 +265,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			// Set the supporting stones required for refining (for card and for dice)
 			m_dwReqItem[0] = 0;
 			m_dwReqItem[1] = 0;
-			
+
 			if( pItemElem->GetProp()->dwItemKind3 == IK3_ELECARD )
 			{
 				switch( pItemElem->GetProp()->eItemType )
@@ -298,17 +298,17 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				m_dwReqItem[0]  = ITEM_INDEX( 3200, II_GEN_MAT_SUP_MINERAL );
 				m_dwReqItem[1]  = ITEM_INDEX( 3201, II_GEN_MAT_SUP_ERONS );
 			}
-			
+
 			pItemElem->SetExtra( 1 );
 			m_pItemElem[1]	= pItemElem;
-			
+
 			//Display the number of supporting stones needed
 			CString str;
 			CWndStatic* pWndStatic;
 			pWndStatic = (CWndStatic*)GetDlgItem(WIDC_STATIC6);
 			str.Format( prj.GetText(TID_UPGRADE_SUPPORTM), nNeedRes[0][*pAbilityOption] );
 			pWndStatic->SetTitle(str);
-			
+
 			pWndStatic = (CWndStatic*)GetDlgItem(WIDC_STATIC4);
 			str.Format( prj.GetText(TID_UPGRADE_SUPPORTM), nNeedRes[0][*pAbilityOption] );
 			pWndStatic->SetTitle(str);
@@ -321,7 +321,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			pWndStatic = (CWndStatic*)GetDlgItem(WIDC_STATIC11);
 			str.Format( "%s", g_xSpecManager->GetSpecItem(m_dwReqItem[1])->szName );
 			pWndStatic->SetTitle(str);
-			
+
 
 
 			// Set the required amount of money
@@ -333,7 +333,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			m_nCount[1] = nNeedRes[0][*pAbilityOption];
 
 			m_nMaxCount = nNeedRes[0][*pAbilityOption];
-			
+
 			// Display the success rate
 			/*
 			float fResult = fSucessPersent[m_pItemElem[1]->GetProp()->dwItemLV-1][m_pItemElem[0]->m_nAbilityOption];
@@ -368,15 +368,15 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 						return FALSE;
 					}
 				}
-				
+
 				if( pItemElem->m_nItemNum < m_nCount[0] )
 				{
-					pItemElem->SetExtra( pItemElem->m_nItemNum );	
+					pItemElem->SetExtra( pItemElem->m_nItemNum );
 					m_nCount[0] -= pItemElem->m_nItemNum;
 				}
 				else
 				{
-					pItemElem->SetExtra( m_nCount[0] );	
+					pItemElem->SetExtra( m_nCount[0] );
 					m_nCount[0] = 0;
 				}
 
@@ -391,7 +391,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 			if( m_pItemElem[4] || !pAbilityOption )
 				return FALSE;
-			
+
 			if( pItemElem->GetProp()->dwItemKind3 == IK3_SUPSTONE )
 			{
 				if( m_dwReqItem[0] != pItemElem->m_dwItemId )
@@ -411,15 +411,15 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 				if( pItemElem->m_nItemNum < m_nCount[0] )
 				{
-					pItemElem->SetExtra( pItemElem->m_nItemNum );	
+					pItemElem->SetExtra( pItemElem->m_nItemNum );
 					m_nCount[0] -= pItemElem->m_nItemNum;
 				}
 				else
 				{
-					pItemElem->SetExtra( m_nCount[0] );	
+					pItemElem->SetExtra( m_nCount[0] );
 					m_nCount[0] = 0;
 				}
-				
+
 				m_pItemElem[4]	= pItemElem;
 			}
 		}
@@ -451,15 +451,15 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 				if( pItemElem->m_nItemNum < m_nCount[1] )
 				{
-					pItemElem->SetExtra( pItemElem->m_nItemNum );	
+					pItemElem->SetExtra( pItemElem->m_nItemNum );
 					m_nCount[1] -= pItemElem->m_nItemNum;
 				}
 				else
 				{
-					pItemElem->SetExtra( m_nCount[1] );	
+					pItemElem->SetExtra( m_nCount[1] );
 					m_nCount[1] = 0;
 				}
-				
+
 				m_pItemElem[3]	= pItemElem;
 			}
 		}
@@ -471,7 +471,7 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 			if( m_pItemElem[5] || !pAbilityOption  )
 				return FALSE;
-			
+
 			if( pItemElem->GetProp()->dwItemKind3 == IK3_SUPSTONE )
 			{
 				if( m_dwReqItem[1] != pItemElem->m_dwItemId )
@@ -491,27 +491,27 @@ BOOL CWndUpgradeBase::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 				if( pItemElem->m_nItemNum < m_nCount[1] )
 				{
-					pItemElem->SetExtra( pItemElem->m_nItemNum );	
+					pItemElem->SetExtra( pItemElem->m_nItemNum );
 					m_nCount[1] -= pItemElem->m_nItemNum;
 				}
 				else
 				{
-					pItemElem->SetExtra( m_nCount[1] );	
+					pItemElem->SetExtra( m_nCount[1] );
 					m_nCount[1] = 0;
 				}
-				
+
 				m_pItemElem[5]	= pItemElem;
 			}
 		}
-	}			
+	}
 	else
 		SetForbid( FALSE );
 
 	return FALSE;
 }
 
-BOOL CWndUpgradeBase::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndUpgradeBase::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 		case WIDC_OK:
@@ -528,48 +528,48 @@ BOOL CWndUpgradeBase::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 				dwobjId[0] = m_pItemElem[0]->m_dwObjId;
 				dwobjId[1] = m_pItemElem[1]->m_dwObjId;
-				
-				if( m_pItemElem[2] == NULL ) 
+
+				if( m_pItemElem[2] == NULL )
 				{
 					ItemCount[2] = 0;
 					dwobjId  [2] = NULL_ID;
 				}
 				else
 				{
-					ItemCount[2] = m_pItemElem[2]->GetExtra();	
+					ItemCount[2] = m_pItemElem[2]->GetExtra();
 					dwobjId  [2] = m_pItemElem[2]->m_dwObjId;
 					dwCount  [0]+= m_pItemElem[2]->GetExtra();
 				}
-				if( m_pItemElem[4] == NULL ) 
+				if( m_pItemElem[4] == NULL )
 				{
 					ItemCount[4] = 0;
 					dwobjId  [4] = NULL_ID;
 				}
 				else
 				{
-					ItemCount[4] = m_pItemElem[4]->GetExtra();	
+					ItemCount[4] = m_pItemElem[4]->GetExtra();
 					dwobjId  [4] = m_pItemElem[4]->m_dwObjId;
 					dwCount  [0]+= m_pItemElem[4]->GetExtra();
 				}
-				if( m_pItemElem[3] == NULL ) 
+				if( m_pItemElem[3] == NULL )
 				{
 					ItemCount[3] = 0;
 					dwobjId  [3] = NULL_ID;
 				}
 				else
 				{
-					ItemCount[3] = m_pItemElem[3]->GetExtra();	
+					ItemCount[3] = m_pItemElem[3]->GetExtra();
 					dwobjId  [3] = m_pItemElem[3]->m_dwObjId;
-					dwCount  [1]+= m_pItemElem[3]->GetExtra();	
+					dwCount  [1]+= m_pItemElem[3]->GetExtra();
 				}
-				if( m_pItemElem[5] == NULL ) 
+				if( m_pItemElem[5] == NULL )
 				{
 					ItemCount[5] = 0;
 					dwobjId  [5] = NULL_ID;
 				}
 				else
 				{
-					ItemCount[5] = m_pItemElem[5]->GetExtra();	
+					ItemCount[5] = m_pItemElem[5]->GetExtra();
 					dwobjId  [5] = m_pItemElem[5]->m_dwObjId;
 					dwCount  [1]+= m_pItemElem[5]->GetExtra();
 				}
@@ -580,8 +580,8 @@ BOOL CWndUpgradeBase::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					return FALSE;
 				}
 
-				g_DPlay.SendUpgradeBase( dwobjId[0], 
-									 	dwobjId[1], 
+				g_DPlay.SendUpgradeBase( dwobjId[0],
+									 	dwobjId[1],
 										dwobjId[2], ItemCount[2],
 										dwobjId[3], ItemCount[3],
 										dwobjId[4], ItemCount[4],
@@ -596,7 +596,7 @@ BOOL CWndUpgradeBase::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			break;
 	};
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 void CWndUpgradeBase::OnDestroyChildWnd( CWndBase* pWndChild )
@@ -655,7 +655,7 @@ void CWndUpgradeBase::OnRButtonUp( UINT nFlags, CPoint point )
 		m_nCount[0] = m_nCount[1] = 0;
 		m_dwReqItem[0] = 0;
 		m_dwReqItem[1] = 0;
-		
+
 		CWndStatic* pWndStatic;
 		pWndStatic = (CWndStatic*)GetDlgItem(WIDC_STATIC6);
 		pWndStatic->SetTitle("");
@@ -696,9 +696,6 @@ void CWndUpgradeBase::OnRButtonUp( UINT nFlags, CPoint point )
 		m_pItemElem[5]->SetExtra( 0 );
 		m_pItemElem[5] = NULL;
 	}
-		
-		
+
+
 }
-
-
-

@@ -2,7 +2,7 @@
 //	Neuz.pch will be the pre-compiled header
 //	stdafx.obj will contain the pre-compiled type information
 
-#include "StdAfx.h"  
+#include "StdAfx.h"
 
 #include "Ship.h"
 
@@ -21,7 +21,7 @@ CShip*			 g_pShip;				// Airship controlled by the player.
 BYTE             g_bKeyTable[256];		// Key input table
 BOOL             g_bSlotSwitchAboutEquipItem[ MAX_SLOT_ITEM ];		// Key press switches for equipped items
 CModelObject*    g_pBipedMesh;
-CD3DApplication* g_pD3dApp; 
+CD3DApplication* g_pD3dApp;
 CGameTimer       g_GameTimer;
 FLTickCount       g_TickCount;
 CFlyffEvent      g_eLocal;

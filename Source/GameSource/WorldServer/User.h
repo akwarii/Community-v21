@@ -43,7 +43,7 @@ class CMailBox;
 
 
 
-namespace nsCooperativeContributions		{	
+namespace nsCooperativeContributions		{
 	class FLContribution;
 };
 
@@ -55,9 +55,9 @@ class CLordSkill;
 /// Class representing the player
 
 // typedef	struct	_T_HACK_CHECK_DATA
-// 
+//
 // } T_HACK_CHECK_DATA, *PT_HACK_CHECK_DATA;
-// 
+//
 
 struct T_MENU_INPUT_CHECK_DATA
 {
@@ -101,34 +101,34 @@ public:
 	BOOL			m_bValid;							/// TRUE after the join packet is received from the db server and added to the map
 	CSnapshot		m_Snapshot;							/// Accumulated send buffer for SNAPSHOTTYPE_* ( sent in Notify() )
 	std::map<DWORD, CCtrl*>	m_2npc;							/// Container holding nearby NPCs
-	DWORD			m_dwTickSFS;						/// Timer for SubSMMode, Finite, SavePlyer() 
-	DWORD			m_dwTickNotify;						/// Timer for Notify() 
-	DWORD			m_dwTimeout4Save;					/// Timer for db saving 
-	DWORD			m_dwLeavePenatyTime;				/// Termination request time 	
-	DWORD			m_dwDestroyTime;					/// Destory reservation time 
+	DWORD			m_dwTickSFS;						/// Timer for SubSMMode, Finite, SavePlyer()
+	DWORD			m_dwTickNotify;						/// Timer for Notify()
+	DWORD			m_dwTimeout4Save;					/// Timer for db saving
+	DWORD			m_dwLeavePenatyTime;				/// Termination request time
+	DWORD			m_dwDestroyTime;					/// Destory reservation time
 
 	DWORD			m_dwAuthKey;						/// Authentication key
-	PLAY_ACCOUNT	m_playAccount;						/// Account info 
+	PLAY_ACCOUNT	m_playAccount;						/// Account info
 	CUserTaskBar	m_playTaskBar;						/// player's taskbar class (quick slots)
 	OBJID			m_idSetTarget;						/// Target this user is holding
 	CRTMessenger	m_RTMessenger;
-	char			m_szPartyName[32];					/// Party name 
-	char			m_szBankPass[5];					/// Bank password 
+	char			m_szPartyName[32];					/// Party name
+	char			m_szBankPass[5];					/// Bank password
 
-	int				m_nOverHeal;						/// This count is attached to an assist who overhealed.	
+	int				m_nOverHeal;						/// This count is attached to an assist who overhealed.
 	CObj			*m_pWall[2];						/// Stored here when a psychic wall is created
 
 	u_long			m_idChatting;						/// Chat room id when entering a chat room
-	u_long			m_idSnoop;							/// id of the one wiretapping me 
-	BOOL			m_bInstantBank;						/// Is the instant-use bank in use? 
-	CCooltimeMgr	m_cooltimeMgr;						/// Item cooldown manager 
+	u_long			m_idSnoop;							/// id of the one wiretapping me
+	BOOL			m_bInstantBank;						/// Is the instant-use bank in use?
+	CCooltimeMgr	m_cooltimeMgr;						/// Item cooldown manager
 	DWORD			m_tmEscape;							/// Escape interface start time
-	D3DXVECTOR3		m_vReturnPos;						/// 'Return Scroll' - destination point  
+	D3DXVECTOR3		m_vReturnPos;						/// 'Return Scroll' - destination point
 	DWORD			m_dwReturnWorldID;					/// 'Return Scroll' - world id
-	LPCTSTR			m_lpszVillage;						/// 'Return Scroll' - town name 
+	LPCTSTR			m_lpszVillage;						/// 'Return Scroll' - town name
 
-	DWORD			m_dwPlayerTime;						/// Total play time for DB saving 
-	DWORD			m_dwSavePlayerTime;					/// Sum of the last saved play time 
+	DWORD			m_dwPlayerTime;						/// Total play time for DB saving
+	DWORD			m_dwSavePlayerTime;					/// Sum of the last saved play time
 
 //	OBJID			m_idTargetCollect;					/// Resource monster gathering target - because the target can change during gathering
 
@@ -144,11 +144,11 @@ public:
 	DWORD	m_tickScript;		// Script packet processing limit
 
 	BOOL	m_bAllAction;
-	
+
 	int		m_nKawibawiboWin;
 	int		m_nKawibawiboState;
 	int		m_nBetFiveSystem[6];
-	
+
 	int		m_nExpLog;
 	int		m_nAngelExpLog;
 
@@ -209,7 +209,7 @@ public:
 	void			AddMailBox( CMailBox* pMailBox );
 
 	//////////////////////////////////////////////////////////////////////////
-    void			SendCheckMailBoxReq( BOOL bCheckTransMailBox );
+	void			SendCheckMailBoxReq( BOOL bCheckTransMailBox );
 	void			CheckTransMailBox( BOOL bCheckTransMailBox );
 	BOOL			GetCheckTransMailBox();
 	bool			CheckClientReq();
@@ -280,7 +280,7 @@ public:
 	void			AddRemoveQuest( DWORD dwQuestCancelID );
 	void			AddRemoveAllQuest();
 	void			AddRemoveCompleteQuest();
-	void			AddGetItemBank( FLItemElem* pItemElem );	
+	void			AddGetItemBank( FLItemElem* pItemElem );
 	void			AddMoveBankItem( BYTE nSrcIndex, BYTE nDestIndex );
 	void			AddBankIsFull();
 	void			AddRemoveGuildBankItem( u_long idGuild, DWORD dwId, DWORD dwItemNum );
@@ -411,10 +411,10 @@ public:
 	void			AddChttingRoomState( BOOL bState );
 	void			AddGameRate( FLOAT fRate, BYTE nFlag );
 	void			AddGameSetting();
-	void			AddInitSkill();	
+	void			AddInitSkill();
 	void			AddSetNaviPoint( const NaviPoint & nv, OBJID objid, const char* Name );
 	void			AddEscape( DWORD tmMaxEscape );
-	void			AddSetActionPoint( int nAP );	
+	void			AddSetActionPoint( int nAP );
 	void			AddSetTarget( OBJID idTarget );
 	void			AddSetDuel( CMover* pMover );
 
@@ -441,7 +441,7 @@ public:
 #endif // __S1108_BACK_END_SYSTEM
 
 	void			AddAngelInfo( BOOL bComplete = FALSE );
-	
+
 	void			AddKawibawiboResult( int nResult, int nWinCount, DWORD dwItemId = 0, int nItemCount = 0, DWORD dwNextItemId = 0, int nNextItemCount = 0 );
 	void			AddReassembleResult( DWORD dwItemId, int nItemCount );
 	void			AddReassembleOpenWnd( std::vector<DWORD> vecItemId );
@@ -462,7 +462,7 @@ public:
 	void	AddPetFoodMill( int nResult, int nCount );
 
 	void			AddLegendSkillResult( int nResult );
-	
+
 	void			AddRemoveAttribute( BOOL bSuccess );
 
 	virtual	void	ProcessCollecting( void );
@@ -597,7 +597,7 @@ public:
 private:
 	int		SetAddRestPoint( int nRestPoint );
 	void	AddRestPoint();
-	
+
 	int		m_nRestPoint;
 	int		m_nPrevRestPoint;
 	time_t	m_tRestPointTick;
@@ -611,7 +611,7 @@ public:
 	void	ActiveCampusBuff( int nLevel );
 	DWORD	GetCampusTick()	{	return m_dwCampusTick;	}
 	void	SetCampusTick( DWORD dwTick )		{	m_dwCampusTick = dwTick;	}
-	
+
 	int		GetPointByType( int nType );	// 100122 Returns the user's points according to the point type defined in define.h
 
 private:
@@ -672,7 +672,7 @@ public:
 
 	//Cooperative donation
 	void	AddCooperativeContributions_Info( nsCooperativeContributions::FLContribution & contribution );
-    void	AddCooperativeContributions_Contribute( const T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK::E_RESULT eResult );
+	void	AddCooperativeContributions_Contribute( const T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK::E_RESULT eResult );
 	void	AddCooperativeContributions_GetRanking( const T_PACKET_COOPERATIVE_CONTRIBUTIONS_GET_RANKING_ACK::E_RESULT eResult, const T_W2DB_PACKET_CONTRIBUTION_GET_RANKING_ACK * pRanking );
 
 	void	AddCooperativeContributions_SetGlobalBuffReward( const E_REWARD_TYPE eRewardType );
@@ -743,7 +743,7 @@ public:
 		virtual bool	GetDecreaseExperienceRevival( nsRevival::DECREASE_EXP_DATA& decreaseExpData ) const;
 		virtual void	DoRecoveryRevival( const float recoveryRate );
 		virtual bool	DoDecreaseExperience( const nsRevival::DECREASE_EXP_DATA& decreaseExpData, bool& downLevel );
-	
+
 	public:
 		bool			GetRevivalPos( T_WORLD_POSITION& pos );
 #endif // __WORLDSERVER
@@ -755,7 +755,7 @@ public:
 class CDPSrvr;
 class CLEComponent;
 class ILordEvent;
-	
+
 class FLWSUserManager
 {
 	public:
@@ -815,16 +815,16 @@ class FLWSUserManager
 		void			AddSetScale( CMover* pMover, float fScalePercent );
 		void			AddWorldShout( const TCHAR* szName, const TCHAR* szShout, D3DXVECTOR3 vPos, CWorld* pWorld );
 		void			AddSetSkillState( CMover* pCenter, CMover *pTarget, WORD wType, WORD wID, DWORD dwLevel, DWORD dwTime  );
-		void			AddShipActMsg( CMover* pMover, CShip *pShip, DWORD dwMsg, int nParam1, int nParam2 );		
+		void			AddShipActMsg( CMover* pMover, CShip *pShip, DWORD dwMsg, int nParam1, int nParam2 );
 		void			AddMeleeAttack( CMover* pMover, OBJMSG dwAtkMsg, OBJID objid, int nParam2, int nParam3 );
 		void			AddMeleeAttack2( CMover* pMover, DWORD dwAtkMsg, OBJID objid, int nParam2, int nParam3 );
 		void			AddMagicAttack( CMover* pMover, DWORD dwAtkMsg, OBJID objid, int nParam2, int nParam3, int nMagicPower, int idSfxHit );
 		void			AddRangeAttack( CMover* pMover, DWORD dwAtkMsg, OBJID objid, int nParam2, int nParam3, int idSfxHit );
-		void			AddAttackSP( CMover* pMover, DWORD dwAtkMsg, OBJID objid, int nParam2, int nParam3 );		
+		void			AddAttackSP( CMover* pMover, DWORD dwAtkMsg, OBJID objid, int nParam2, int nParam3 );
 		void			AddMoverSetDestObj( CMover* pMover, OBJID objid, float fRange = 0.0f, BOOL fTransferToMe = FALSE );
 		void			AddMoverDeath( CMover* pMover, CMover* pAttacker, DWORD dwMsg );
 		void			AddSetMovePattern( CMover* pMover, int nPattern, const D3DXVECTOR3 &vPos, FLOAT fAngle, FLOAT fAngleX );
-		
+
 		void			AddCreateSfxAllow( CMover *pMover, DWORD dwSfxObjArrow, DWORD dwSfxObjHit, D3DXVECTOR3 vPosDest, int idTarget );
 		void			AddCreateSfxObj( CCtrl* pCtrl, DWORD dwSfxObj, float x = 0, float y = 0, float z = 0, BOOL bFlag = FALSE );
 
@@ -915,7 +915,7 @@ class FLWSUserManager
 
 		void			AddPKPink( CMover* pMover, BYTE byPink );
 		void			AddPKPropensity( CMover* pMover );
-		
+
 	#ifdef __IAOBJ0622
 		void			AddSetDestPos( CMover* pMover, CONST D3DXVECTOR3 & vPos, BYTE fForward, OBJID objidIAObj = NULL_ID );
 	#else	// __IAOBJ0622
@@ -934,7 +934,7 @@ class FLWSUserManager
 		void	AddHonorTitleChange( CMover* pMover, int nChange );
 
 		void	AddSetSpeedFactor( CMover* pMover, FLOAT fSpeedFactor );
-		
+
 		void	AddEventLua( BYTE nId, BOOL bState );
 
 		void	AddElectionBeginCandidacy( void );

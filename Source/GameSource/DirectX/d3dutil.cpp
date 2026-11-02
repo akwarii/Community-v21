@@ -67,7 +67,7 @@ VOID D3DUtil_InitLight( D3DLIGHT9& light, D3DLIGHTTYPE ltType,
 HRESULT D3DUtil_CreateTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR strTexture,
                                LPDIRECT3DTEXTURE9* ppTexture, D3DFORMAT d3dFormat )
 {
-#ifdef __WORLDSERVER	
+#ifdef __WORLDSERVER
 	UNREFERENCED_PARAMETER( pd3dDevice );	UNREFERENCED_PARAMETER( strTexture );	UNREFERENCED_PARAMETER( ppTexture ); UNREFERENCED_PARAMETER( d3dFormat );
 
 	return S_OK;
@@ -80,9 +80,9 @@ HRESULT D3DUtil_CreateTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR strTexture,
         return hr;
 
     // Create the texture using D3DX
-    return D3DXCreateTextureFromFileEx( pd3dDevice, strPath, 
-                D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, d3dFormat, 
-                D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 
+    return D3DXCreateTextureFromFileEx( pd3dDevice, strPath,
+                D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, d3dFormat,
+                D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR,
                 D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 0, NULL, NULL, ppTexture );
 #endif // not WORLDSERVER
 }
@@ -230,14 +230,14 @@ HRESULT D3DUtil_SetDeviceCursor( LPDIRECT3DDEVICE9 pd3dDevice, HCURSOR hCursor,
         bBWCursor = TRUE;
         dwHeightDest = dwHeightSrc / 2;
     }
-    else 
+    else
     {
         bBWCursor = FALSE;
         dwHeightDest = dwHeightSrc;
     }
 
     // Create a surface for the fullscreen cursor
-    if( FAILED( hr = pd3dDevice->CreateOffscreenPlainSurface( dwWidth, dwHeightDest, 
+    if( FAILED( hr = pd3dDevice->CreateOffscreenPlainSurface( dwWidth, dwHeightDest,
         D3DFMT_A8R8G8B8, D3DPOOL_SCRATCH, &pCursorSurface, NULL ) ) )
     {
         goto End;
@@ -261,7 +261,7 @@ HRESULT D3DUtil_SetDeviceCursor( LPDIRECT3DDEVICE9 pd3dDevice, HCURSOR hCursor,
         goto End;
     }
     hgdiobjOld = SelectObject(hdcMask, iconinfo.hbmMask);
-    GetDIBits(hdcMask, iconinfo.hbmMask, 0, dwHeightSrc, 
+    GetDIBits(hdcMask, iconinfo.hbmMask, 0, dwHeightSrc,
         pcrArrayMask, &bmi, DIB_RGB_COLORS);
     SelectObject(hdcMask, hgdiobjOld);
 
@@ -275,7 +275,7 @@ HRESULT D3DUtil_SetDeviceCursor( LPDIRECT3DDEVICE9 pd3dDevice, HCURSOR hCursor,
             goto End;
         }
         SelectObject(hdcColor, iconinfo.hbmColor);
-        GetDIBits(hdcColor, iconinfo.hbmColor, 0, dwHeightDest, 
+        GetDIBits(hdcColor, iconinfo.hbmColor, 0, dwHeightDest,
             pcrArrayColor, &bmi, DIB_RGB_COLORS);
     }
 
@@ -302,8 +302,8 @@ HRESULT D3DUtil_SetDeviceCursor( LPDIRECT3DDEVICE9 pd3dDevice, HCURSOR hCursor,
             else
                 pBitmap[dwWidth*y + x] = 0x00000000;
 
-            // It may be helpful to make the D3D cursor look slightly 
-            // different from the Windows cursor so you can distinguish 
+            // It may be helpful to make the D3D cursor look slightly
+            // different from the Windows cursor so you can distinguish
             // between the two when developing/testing code.  When
             // bAddWatermark is TRUE, the following code adds some
             // small grey "D3D" characters to the upper-left corner of
@@ -327,7 +327,7 @@ HRESULT D3DUtil_SetDeviceCursor( LPDIRECT3DDEVICE9 pd3dDevice, HCURSOR hCursor,
     pCursorSurface->UnlockRect();
 
     // Set the device cursor
-    if( FAILED( hr = pd3dDevice->SetCursorProperties( iconinfo.xHotspot, 
+    if( FAILED( hr = pd3dDevice->SetCursorProperties( iconinfo.xHotspot,
         iconinfo.yHotspot, pCursorSurface ) ) )
     {
         goto End;
@@ -451,7 +451,7 @@ inline D3DXQUATERNION* WINAPI D3DXQuaternionUnitAxisToUnitAxis2
 
 //-----------------------------------------------------------------------------
 // Name: D3DXQuaternionAxisToAxis
-// Desc: Axis to axis quaternion 
+// Desc: Axis to axis quaternion
 //       Takes two points on unit sphere an angle THETA apart, returns
 //       quaternion that represents a rotation around cross product by theta.
 //-----------------------------------------------------------------------------

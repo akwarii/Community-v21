@@ -15,11 +15,11 @@ public:
 
 public:
 	typedef					std::vector< FLDropSet > DropSetVec;
-	
+
 	DropSetVec				m_vecDropSet;
 
 	DWORD					m_dwIndex;
-	
+
 	int						m_nLevelMin;
 	int						m_nLevelMax;
 	FLTm					m_kStartDate;

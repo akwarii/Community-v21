@@ -4,26 +4,26 @@
 
 /****************************************************
   WndId : APP_INFO_NOTICE - Notice
-  CtrlId : WIDC_TEXT1 - 
+  CtrlId : WIDC_TEXT1 -
   CtrlId : WIDC_CHECK1 - Do not open again
 ****************************************************/
 
-CWndInfoNotice::CWndInfoNotice() 
-{ 
+CWndInfoNotice::CWndInfoNotice()
+{
 	m_vecStrBanner.clear();
 	m_dwChangeBannerTime = g_tmCurrent+SEC(10);
 	m_atexPannel = NULL;
-} 
-CWndInfoNotice::~CWndInfoNotice() 
-{ 
-	SAFE_DELETE( m_atexPannel );	
-} 
-void CWndInfoNotice::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndInfoNotice::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+CWndInfoNotice::~CWndInfoNotice()
+{
+	SAFE_DELETE( m_atexPannel );
+}
+void CWndInfoNotice::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndInfoNotice::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
 	CWndButton* pWndCheck = NULL;
@@ -40,23 +40,23 @@ void CWndInfoNotice::OnInitialUpdate()
 		pWndCheck->SetCheck( !g_Option.m_bNotice );
 		pWndText = (CWndText*)GetDlgItem( WIDC_TEXT_NOTICE );
 	}
-	
+
 	#ifdef __YNOTICE_UNI1026
 	CString strnotice;
  	strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_NOTICE );
-		
+
 	CScript scanner;
 	if( scanner.Load( "Client\\"+strnotice ) == FALSE )
 		return;
-	
+
 	pWndText->m_string.AddParsingString( scanner.m_pProg, pWndText->GetFontColor() );
 	pWndText->ResetString();
 #else //__YNOTICE_UNI1026
 	CFileStatus fileStatus;
-	
+
 	CString strnotice;
 	strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_NOTICE );
-	
+
 	if( CFile::GetStatus( "Client\\"+strnotice, fileStatus ) == TRUE )
 	{
 		if( g_Option.m_tNoticeTime != fileStatus.m_mtime.GetTime() )
@@ -65,7 +65,7 @@ void CWndInfoNotice::OnInitialUpdate()
 		CFileIO file;
 
 		strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_NOTICE );
-	
+
 		if(g_xFlyffConfig->GetMainLanguage() == LANG_VTN)
 		{
 			if( file.Open( "Client\\"+strnotice, "rb" ) )
@@ -78,9 +78,9 @@ void CWndInfoNotice::OnInitialUpdate()
 
 				char* lpMultiByte = new char[ nLength + 2 ];
 
-				int nResult = WideCharToMultiByteEx( g_xFlyffConfig->GetCodePage(), 0, 
-					                               (LPWSTR)(pChar+2), -1, 
-						                           lpMultiByte, nLength, 
+				int nResult = WideCharToMultiByteEx( g_xFlyffConfig->GetCodePage(), 0,
+					                               (LPWSTR)(pChar+2), -1,
+						                           lpMultiByte, nLength,
 												   NULL, NULL );
 
 				if( nResult > 0 )
@@ -119,39 +119,39 @@ void CWndInfoNotice::OnInitialUpdate()
 /////////////////////////////////////////////////////////////////////////////////////////
 //  flyingjin :Banner removed
 // 	CScript script;
-// 				
-// 				
-// 				
-// 				
-// 				
-// 
-// 	
-/////////////////////////////////////////////////////////////////////////////////////////	
-} 
+//
+//
+//
+//
+//
+//
+//
+/////////////////////////////////////////////////////////////////////////////////////////
+}
 
 void CWndInfoNotice::AfterSkinTexture( LPWORD pDest, CSize size, D3DFORMAT d3dFormat )
 {
 //  flyingjin : Banner removed
 // 	CPoint pt;
 // 	LPWNDCTRL lpWndCtrl;
-// 	
-// 	
-// 	
+//
+//
+//
 }
 
 BOOL CWndInfoNotice::Process()
 {
 //  flyingjin : Banner removed
-// 	
+//
 	return TRUE;
 }
 
 // The window opens when this function is called for the first time.
-BOOL CWndInfoNotice::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndInfoNotice::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	DWORD	dwWndID;
 	// Open the window with the resource set in Daisy.
-	switch(_GetContentState(CT_INFO_NOTICE))	
+	switch(_GetContentState(CT_INFO_NOTICE))
 	{
 	case CS_VER1:
 		dwWndID = APP_INFO_NOTICE;
@@ -161,31 +161,31 @@ BOOL CWndInfoNotice::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 		break;
 	}
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndID, 0, CPoint( 0, 0 ), pWndParent );
-} 
-BOOL CWndInfoNotice::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+}
+BOOL CWndInfoNotice::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndInfoNotice::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndInfoNotice::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndInfoNotice::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 BOOL CWndInfoNotice::OnSetCursor( CWndBase* pWndBase, UINT nHitTest, UINT message )
 {
 //  flyingjin : Banner removed
-// 
-// 		
+//
+//
 	return TRUE;
 }
-void CWndInfoNotice::OnLButtonDown( UINT nFlags, CPoint point ) 
+void CWndInfoNotice::OnLButtonDown( UINT nFlags, CPoint point )
 {
 //  flyingjin : Banner removed
-} 
-BOOL CWndInfoNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+}
+BOOL CWndInfoNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch(_GetContentState(CT_INFO_NOTICE))
 	{
 	case CS_VER1:
@@ -194,7 +194,7 @@ BOOL CWndInfoNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 			case WIDC_CHECK1:
 				g_Option.m_bNotice = !g_Option.m_bNotice;
-				Destroy();		
+				Destroy();
 				break;
 			case WIDC_CLOSE:
 				Destroy();
@@ -208,7 +208,7 @@ BOOL CWndInfoNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 			case WIDC_CB_OPEN:
 				g_Option.m_bNotice = !g_Option.m_bNotice;
-				Destroy();		
+				Destroy();
 				break;
 			case WIDC_BT_CANCEL:
 				Destroy();
@@ -218,7 +218,6 @@ BOOL CWndInfoNotice::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		break;
 
 	}
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

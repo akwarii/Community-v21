@@ -15,7 +15,7 @@ class CWndGuildMeritCtrl : public CWndBase
 	DWORD	m_nFontColor;
 	DWORD	m_nSelectColor;
 	CWndScrollBar	m_wndScrollBar;
-	
+
 public:
 //	Constructions
 	static	CTextureMng		m_textureMng;
@@ -26,7 +26,7 @@ public:
 	BOOL	m_bDrag;
 	DWORD	m_dwListCtrlStyle;
 	std::vector<FLItemBase*>		m_pItemContainer;
-	
+
 	void	Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID );
 
 	int		HitTest( CPoint point );
@@ -57,25 +57,25 @@ protected:
 protected:
 };
 
-class CWndGuildMerit : public CWndNeuz 
-{ 
+class CWndGuildMerit : public CWndNeuz
+{
 	CWndGuildMeritCtrl	m_wndctrlMerit;
 
 	int		m_nItem;
 	int		m_nPenya;	// Penya contribution amount.
-public: 
-	CWndGuildMerit(); 
-	~CWndGuildMerit(); 
-	
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
-}; 
+public:
+	CWndGuildMerit();
+	~CWndGuildMerit();
+
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
+};
 
 
 

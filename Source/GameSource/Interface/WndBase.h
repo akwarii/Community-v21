@@ -4,7 +4,7 @@
 
 #if _MSC_VER > 1000
 	#pragma once
-#endif 
+#endif
 
 #include "ResManager.h"
 
@@ -14,9 +14,9 @@
 
 #define	EDIT_HEIGHT				8
 
-#define D3DCOLOR_TEMP(a,b,g,r)	((D3DCOLOR)((((a)&0xff)<<24)|(((r)&0xff)<<16)|(((g)&0xff)<<8)|((b)&0xff))) 
+#define D3DCOLOR_TEMP(a,b,g,r)	((D3DCOLOR)((((a)&0xff)<<24)|(((r)&0xff)<<16)|(((g)&0xff)<<8)|((b)&0xff)))
 
-// Get client coordinates 
+// Get client coordinates
 #define GET_CLIENT_POINT( hwnd, pt ) CPoint pt; ::GetCursorPos( &pt ); ::ScreenToClient( hwnd, &pt );
 
 class CWndBase;
@@ -46,7 +46,7 @@ typedef struct tagWNDMESSAGE
 //---------------------------------------------------------------------------------------------
 // Window base class
 //---------------------------------------------------------------------------------------------
-class CWndBase  
+class CWndBase
 {
 
 friend class CWndButton;
@@ -65,8 +65,8 @@ public:
 
 
 	BOOL						Create( DWORD dwStyle,const RECT& rect,CWndBase* pParentWnd,UINT nID );
-	void						Destroy( BOOL bAutoFree = FALSE ); 
-	void						DestroyAllWnd( CWndBase* pWndRoot ); 
+	void						Destroy( BOOL bAutoFree = FALSE );
+	void						DestroyAllWnd( CWndBase* pWndRoot );
 
 
 	virtual BOOL				Initialize( CWndBase* pWndParent = NULL, DWORD dwWndId = 0);
@@ -102,11 +102,11 @@ public:
 	void						EnableWindow( BOOL bEnable = TRUE )				{	m_bEnable = (bEnable != FALSE );	}
 
 
-	void 						AddWnd( CWndBase* pWnd ); 
+	void 						AddWnd( CWndBase* pWnd );
 	void 						RemoveWnd( CWndBase* pWnd );
 	void 						RemoveDestroyWnd( void );
-	void 						Move( CPoint pt ); 
-	void 						Move( int x, int y )							{	Move( CPoint(x, y) );				}  
+	void 						Move( CPoint pt );
+	void 						Move( int x, int y )							{	Move( CPoint(x, y) );				}
 	void 						SetWndStyle( DWORD dwStyle ) 					{ 	m_dwStyle = dwStyle;				}
 	void 						AddWndStyle( DWORD dwStyle ) 					{ 	m_dwStyle |= dwStyle;				}
 	void 						DelWndStyle( DWORD dwStyle ) 					{ 	m_dwStyle &= ~dwStyle;				}
@@ -134,7 +134,7 @@ public:
 	BOOL 						IsParentWnd(CWndBase* pParentWnd);
 	BOOL 						IsOpenWnd( CWndBase* pWnd );
 	BOOL 						IsOpenWnd( UINT nId );
-	BOOL 						IsOnWndBase( CPoint pt );  
+	BOOL 						IsOnWndBase( CPoint pt );
 	CWndBase*					IsOnWndBase2( CPoint pt );				//by gmpbigsun( 20120104 ) : The last-drawn Wnd on top of pt
 	BOOL 						IsOpenModalWnd( void );
 	BOOL 						IsOpenWnd( void )								{	return m_nIdWnd ? TRUE : FALSE;											}
@@ -143,14 +143,14 @@ public:
 	BOOL 						IsDefault( void )								{	return m_bDefault; 														}
 	BOOL 						IsFullWnd( void )								{	return m_bFullWnd; 														}
 	BOOL 						IsWndRoot( void )								{	return this == m_pWndRoot;												}
-	BOOL 						IsVisible( void )								{	return m_bVisible;														} 
+	BOOL 						IsVisible( void )								{	return m_bVisible;														}
 	BOOL 						IsAutoFree( void )								{	return m_bAutoFree;														}
 	BOOL 						IsFocusWnd( void )								{	return m_pWndFocus == this;												}
 	BOOL 						IsFocusChild( void )							{	return m_pParentWnd ? m_pParentWnd->m_pWndFocusChild == this : FALSE;	}
 	BOOL 						IsWindowEnabled() const							{	return m_bEnable;														}
 	BOOL 						IsWndStyle( DWORD dwStyle )						{	return (m_dwStyle & dwStyle) ? TRUE : FALSE;							}
 	static BOOL					IsForbid( void )								{	return m_pTexForbid && m_bForbid;										}
-	virtual BOOL				IsPickupSpace( CPoint point ); 
+	virtual BOOL				IsPickupSpace( CPoint point );
 
 
 	void 						SetGroup( BOOL bGroup )							{ 	m_bGroup = bGroup;														}
@@ -158,11 +158,11 @@ public:
 	void 						SetAutoFree( BOOL bFree )						{ 	m_bAutoFree = (bFree != FALSE );										}
 	void						SetWndType( int nWndType )						{	m_byWndType = (BYTE)nWndType;											}
 	void 						SetFont( CD3DFont* pFont )						{ 	m_pFont = pFont;														}
-	void 						SetVisible( BOOL bVisible )						{ 	m_bVisible = ( bVisible != FALSE );										} 
+	void 						SetVisible( BOOL bVisible )						{ 	m_bVisible = ( bVisible != FALSE );										}
 	void 						SetTabStop( BOOL bTabStop )						{ 	m_bTabStop = (bTabStop != FALSE);										}
 	void 						SetDefault( BOOL bDefault )						{ 	m_bDefault = (bDefault != FALSE);										}
 	void 						SetTitle( CString strTitle )					{ 	m_strTitle = strTitle;													}
-	void						SetTileColor( DWORD dwColor )					{	m_dwColor = dwColor;													} 
+	void						SetTileColor( DWORD dwColor )					{	m_dwColor = dwColor;													}
 	void 						SetToolTip( LPCTSTR lpszToolTip, int nPos = 0 ) { 	m_strToolTip = lpszToolTip; m_nToolTipPos = nPos;						}
 	virtual void				SetFocus( void );
 	void						SetWndSize( int cx, int cy );
@@ -173,7 +173,7 @@ public:
 
 	CD3DFont*					GetFont( void )									{ 	return m_pFont;															}
 	int							GetWndId( void )								{ 	return m_nIdWnd;														}
-	CString						GetTitle( void )								{ 	return m_strTitle;														} 
+	CString						GetTitle( void )								{ 	return m_strTitle;														}
 	DWORD						GetStyle( void )								{ 	return m_dwStyle;														}
 	DWORD						GetWndType( void )								{ 	return (DWORD)m_byWndType;												}
 	CRect						GetWndRect( void )								{ 	return m_rectWindow;													}
@@ -189,14 +189,14 @@ public:
 	DWORD						GetFontColorG( void )							{ 	return m_nFontColorG;													}
 	DWORD						GetFontColorB( void )							{ 	return m_nFontColorB;													}
 	CWndBase*					GetFocusChild( void )							{ 	return m_pWndFocusChild;												}
-	CPoint						GetMousePoint( void )							{ 	return m_ptMouse;														} 
+	CPoint						GetMousePoint( void )							{ 	return m_ptMouse;														}
 	LPWNDCTRL					GetWndCtrl( DWORD dwWndId ) 					{ 	return m_resMng.GetAtControl( m_nIdWnd, dwWndId );						}
 	CWndBase*					GetWndBase( void );
 	CWndBase*					GetFrameWnd( void );
 	int							GetFontHeight( void );
 	CRect						GetScreenRect( void );
-	CWndBase*					GetDlgItem( UINT nID ); 
-	CPoint						GetClientCenter( void ); 
+	CWndBase*					GetDlgItem( UINT nID );
+	CPoint						GetClientCenter( void );
 	CWndBase*					GetChildWnd( UINT nID );
 	CWndBase*					GetWndBase( UINT idWnd );
 	virtual int					GetResizeDir( CPoint ptClient );
@@ -212,7 +212,7 @@ public:
 	CWndBase*					FindWnd(UINT idWnd)								{	return GetWndBase( idWnd );												}
 	CWndBase*					FindFullWnd( void );
 
-	// Window messages 
+	// Window messages
 	LRESULT						SendMessage(UINT message,WPARAM wParam = 0, LPARAM lParam = 0);
 	BOOL						PostMessage(UINT message,WPARAM wParam = 0, LPARAM lParam = 0);
 
@@ -279,7 +279,7 @@ private:
 
 protected:
 
-	
+
 	static CPoint				m_pointOld;
 	static CRect				m_rectOld;
 
@@ -290,8 +290,8 @@ public:
 	static HWND           		m_hWnd;
 
 	static CWndBase*      		m_pWndRoot;
-	static CWndBase*      		m_pWndFocus;		// Dialog window focus 
-	static CWndBase*      		m_pCurFocus;		// Final current focus among dialog and children 
+	static CWndBase*      		m_pWndFocus;		// Dialog window focus
+	static CWndBase*      		m_pCurFocus;		// Final current focus among dialog and children
 	static CWndBase*			m_pWndCapture;
 	static CWndBase*      		m_pWndOnMouseMove;
 	static CWndBase*      		m_pWndOnSetCursor;
@@ -331,7 +331,7 @@ public:
 	DWORD						m_dwColor;
 
 	bool					    m_bTile;
-	bool						m_bPush; 
+	bool						m_bPush;
 	bool      					m_bEnable;
 	bool      					m_bActive;
 	bool      					m_bVisible;
@@ -349,7 +349,7 @@ public:
 	BOOL						m_bKeyButton;
 	BOOL						m_bNoCloseButton;
 	BOOL						m_bNoHelpButton;
-	BOOL						m_bLocalizeNoTileIMG;		
+	BOOL						m_bLocalizeNoTileIMG;
 
 	int							m_nWinSize;				// 0 = nomal, 1 - minimaize, 2 = maximize
 	int							m_nResizeDir;
@@ -359,7 +359,7 @@ public:
 	int							m_nFontColorG;
 	int							m_nFontColorB;
 
-	CRect    					m_rectWindow;			// Window ; coordinates relative to the parent 
+	CRect    					m_rectWindow;			// Window ; coordinates relative to the parent
 	CRect    					m_rectClient;			// Client ; coordinates relative to the parent ( usually slightly inside m_rectWindow because of the edge. )
 	CRect    					m_rectLayout;			// Client ; coordinates relative to the parent ( usually slightly inside m_rectWindow because of the edge. )
 	CRect    					m_rectCurrentWindow;
@@ -377,4 +377,4 @@ public:
 
 };
 
-#endif 
+#endif

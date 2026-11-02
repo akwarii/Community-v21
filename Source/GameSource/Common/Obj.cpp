@@ -13,26 +13,26 @@
 	#include "..\AIInterface\AIBear.h"
 	#include "..\AIInterface\aimeteonyker.h"	//sun: __METEONYKER_0608
 
-	
+
 #ifdef __AGGRO16
-	#include "..\AIInterface\AIAggroNormal.h"	
+	#include "..\AIInterface\AIAggroNormal.h"
 	#include "../AIInterface/FLAggroNormalFSM.h"
 	#include "../AIInterface/FLPartyAggroFSM.h"
 #endif
-	
+
 	#include "../AIInterface/FLArenaReaper.h"
 
 #endif // __WORLDSERVER
 
 
 //////////////////////////////////////////////////////////////////////
-// class static member 
+// class static member
 //////////////////////////////////////////////////////////////////////
 
 BOOL		CObj::m_bCollision		= TRUE;
 BOOL		CObj::m_bAnimate		= TRUE;
 CObj*		CObj::m_pObjActive		= NULL;
-CObj*		CObj::m_pObjHighlight	= NULL; 
+CObj*		CObj::m_pObjHighlight	= NULL;
 //CMclCritSec	CObj::m_csMethod;
 
 #ifdef __CLIENT
@@ -60,15 +60,15 @@ m_nLayer( nDefaultLayer )
 	m_fAngle		= 0.0f;
 	m_fAngX			= 0.0f;
 	m_fAngZ			= 0.0f;				// Z-axis angle
-	
+
 	m_vPos			= D3DXVECTOR3(0.0f,0.0f,0.0f);
 	m_vScale		= D3DXVECTOR3(1.0f,1.0f,1.0f);
 #ifndef __WORLDSERVER
-	m_pPrev			= NULL; // previous node 
-	m_pNext			= NULL; // next node 
+	m_pPrev			= NULL; // previous node
+	m_pNext			= NULL; // next node
 #endif //__WORLDSERVER
 	m_pWorld		= NULL;
-	
+
 	m_dwAIInterface     = 0;
 	m_pAIInterface	    = NULL;
 
@@ -80,8 +80,8 @@ m_nLayer( nDefaultLayer )
 	m_dwPatrolIndex      = NULL_ID;
 	m_nPatrolIndexCount	 = 0;
 	m_bPatrolCycle		 = 0;			// full loop? or end->start->end direction?
-	m_bPatrolReverse	 = 0;		// current direction of travel	
-#endif	
+	m_bPatrolReverse	 = 0;		// current direction of travel
+#endif
 
 	SetUpdateMatrix( TRUE );
 	SetPosChanged( TRUE );
@@ -102,7 +102,7 @@ m_nLayer( nDefaultLayer )
 
 #else	// !__WORLDSERVER
 	m_ppViewPtr		= NULL;
-    m_cullstate		= CS_UNKNOWN;
+	m_cullstate		= CS_UNKNOWN;
 	m_wBlendFactor	= 255;
 	m_pCamera		= NULL;
 	m_fDistCamera	= 0.0f;
@@ -133,9 +133,9 @@ void CObj::InitProp( BOOL /*bInitAI*/ )
 {
 }
 
-ObjProp* CObj::GetProp() 
-{ 
-	return prj.GetProp( m_dwType, m_dwIndex ); 
+ObjProp* CObj::GetProp()
+{
+	return prj.GetProp( m_dwType, m_dwIndex );
 }
 
 void CObj::UpdateLocalMatrix(void)
@@ -143,15 +143,15 @@ void CObj::UpdateLocalMatrix(void)
 	D3DXMatrixScaling( &m_matScale, m_vScale.x, m_vScale.y, m_vScale.z );
 //sun: 11, fix for a bug found in Beast
 	D3DXMatrixRotationYawPitchRoll( &m_matRotation, D3DXToRadian( -m_fAngle ), D3DXToRadian( -m_fAngX ), D3DXToRadian( m_fAngZ ) );
-	
+
 	D3DXMatrixTranslation( &m_matTrans, m_vPos.x, m_vPos.y, m_vPos.z );
 	UpdateMatrix();
 }
 
 void CObj::UpdateMatrix()
 {
-    // Recompute m_mat, m_vecBoundsWorld, and m_planeBoundsWorld 
-    // when the thing's position, orientation, or bounding box has changed
+	// Recompute m_mat, m_vecBoundsWorld, and m_planeBoundsWorld
+	// when the thing's position, orientation, or bounding box has changed
 
 	D3DXMatrixIdentity( &m_matWorld );
 	D3DXMatrixMultiply( &m_matWorld, &m_matWorld, &m_matScale );
@@ -170,17 +170,17 @@ void CObj::UpdateMatrix()
 		D3DXVec3TransformCoord( &m_vecBoundsWorld[i], &m_vecBoundsLocal[i], &m_matWorld );
 
 	// Determine planes of the bounding box
-	D3DXPlaneFromPoints( &m_planeBoundsWorld[0], &m_vecBoundsWorld[0], 
+	D3DXPlaneFromPoints( &m_planeBoundsWorld[0], &m_vecBoundsWorld[0],
 		&m_vecBoundsWorld[1], &m_vecBoundsWorld[2] ); // Near
-	D3DXPlaneFromPoints( &m_planeBoundsWorld[1], &m_vecBoundsWorld[6], 
+	D3DXPlaneFromPoints( &m_planeBoundsWorld[1], &m_vecBoundsWorld[6],
 		&m_vecBoundsWorld[7], &m_vecBoundsWorld[5] ); // Far
-	D3DXPlaneFromPoints( &m_planeBoundsWorld[2], &m_vecBoundsWorld[2], 
+	D3DXPlaneFromPoints( &m_planeBoundsWorld[2], &m_vecBoundsWorld[2],
 		&m_vecBoundsWorld[6], &m_vecBoundsWorld[4] ); // Left
-	D3DXPlaneFromPoints( &m_planeBoundsWorld[3], &m_vecBoundsWorld[7], 
+	D3DXPlaneFromPoints( &m_planeBoundsWorld[3], &m_vecBoundsWorld[7],
 		&m_vecBoundsWorld[3], &m_vecBoundsWorld[5] ); // Right
-	D3DXPlaneFromPoints( &m_planeBoundsWorld[4], &m_vecBoundsWorld[2], 
+	D3DXPlaneFromPoints( &m_planeBoundsWorld[4], &m_vecBoundsWorld[2],
 		&m_vecBoundsWorld[3], &m_vecBoundsWorld[6] ); // Top
-	D3DXPlaneFromPoints( &m_planeBoundsWorld[5], &m_vecBoundsWorld[1], 
+	D3DXPlaneFromPoints( &m_planeBoundsWorld[5], &m_vecBoundsWorld[1],
 		&m_vecBoundsWorld[0], &m_vecBoundsWorld[4] ); // Bottom
 #endif // __CLIENT
 
@@ -189,10 +189,10 @@ void CObj::UpdateMatrix()
 
 
 #ifndef __WORLDSERVER
-// Parameters 
+// Parameters
 //   pObj : pointer to the object to add
-//  
-// Remarks  
+//
+// Remarks
 //   add the object before the current this.
 //
 void CObj::InsPrevNode(CObj* pObj)
@@ -206,10 +206,10 @@ void CObj::InsPrevNode(CObj* pObj)
 	++ms_uLinkedObjCount;
 }
 //
-// Parameters 
+// Parameters
 //   pObj : pointer to the object to add
-//  
-// Remarks  
+//
+// Remarks
 //   add the object after the current this.
 //
 void CObj::InsNextNode(CObj* pObj)
@@ -223,13 +223,13 @@ void CObj::InsNextNode(CObj* pObj)
 	++ms_uLinkedObjCount;
 }
 //
-// Remarks   
-//   remove the object from the node chain. 
+// Remarks
+//   remove the object from the node chain.
 //
 void CObj::DelNode()
 {
 	if(m_pPrev)
-	{	
+	{
 		m_pPrev->m_pNext = m_pNext;
 		if(m_pPrev->m_pNext == this)
 			m_pPrev->m_pNext = NULL;
@@ -252,7 +252,7 @@ void CObj::Process()
 #ifdef __CLIENT
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	if( lpModelElem == NULL )
-		return;					// do not render if there is no Model 
+		return;					// do not render if there is no Model
 
 	if( lpModelElem->m_dwModelType == MODELTYPE_SFX )
 	{
@@ -276,8 +276,8 @@ void CObj::Process()
 			vPosAct = GetActiveObj()->GetPos() - vPosCam;
 			fLengthObj = D3DXVec3LengthSq( &vPosObj );	// changed Length to LengthSq. xuzhu
 			fLengthAct = D3DXVec3LengthSq( &vPosAct );
-		}		
-		// when extremely close to the camera  
+		}
+		// when extremely close to the camera
 		if( fLengthObj < fLengthAct )
 		{
 			// ray-check the objects between me and the camera and make them disappear if hit.
@@ -301,7 +301,7 @@ void CObj::Process()
 			m_wBlendFactor+=5;
 			if( m_wBlendFactor > 255 ) m_wBlendFactor = 255;
 		}
-	} 
+	}
 #endif // __CLIENT
 }
 
@@ -318,7 +318,7 @@ void CObj::ProcessAI()
 #endif //__WORLDSERVER
 		m_pAIInterface->RouteMessage();
 	}
-	
+
 #ifdef __WORLDSERVER
 	else if( m_pFSM != NULL )
 	{
@@ -328,7 +328,7 @@ void CObj::ProcessAI()
 }
 
 void CObj::SetOnLand()
-{  
+{
 	if( GetModel()->m_pModelElem->m_bFly == FALSE )
 	{
 		D3DXVECTOR3 vPos = GetPos();
@@ -351,7 +351,7 @@ void CObj::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
 
-	// do not render if there is no Model 
+	// do not render if there is no Model
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	if( lpModelElem == NULL )
 		return;
@@ -368,7 +368,7 @@ void CObj::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	CModel* pModel = m_pModel;
 	DWORD dwModelType = pModel->GetModelType();
-	
+
 	pd3dDevice->SetTransform( D3DTS_WORLD, &m_matWorld );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, FALSE );
@@ -381,7 +381,7 @@ void CObj::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		wBlendFactor = 255;
 
 	m_pModel->SetBlendFactor( wBlendFactor );
-	
+
 	if( pModel->m_nNoEffect == 0 )
 	{
 		if( m_pWorld->m_bIsIndoor == 1 )
@@ -397,17 +397,17 @@ void CObj::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			}
 			int nLevel = (int)( m_fDistCamera / fDist );
 			if( nLevel >= 2 )	nLevel = 2;
-			if( nLevel < 0 )	
+			if( nLevel < 0 )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "%d, lod lv=%d %f" ), m_dwIndex, nLevel, m_fDistCamera );
 				nLevel = 0;
 			}
-			
+
 			pModel->SetGroup( nLevel );
 		}
-	} 
+	}
 	else
-	{	
+	{
 		pModel->SetGroup( 2 );		// when rendering shadows, use the lowest level.
 	}
 
@@ -418,13 +418,13 @@ void CObj::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		else
 			((CModelObject*)pModel)->SetTextureEx( 0 );
 	}
-	
-	pModel->Render( pd3dDevice, &m_matWorld ); 
+
+	pModel->Render( pd3dDevice, &m_matWorld );
 #endif
 }
 
 
-CModel* CObj::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwType, DWORD dwIndex ) 
+CModel* CObj::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwType, DWORD dwIndex )
 {
 	return prj.m_modelMng.LoadModel( pd3dDevice, dwType, dwIndex );
 }
@@ -440,8 +440,8 @@ BOOL CObj::SetTypeIndex( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwType, DWORD dwInd
 {
 	m_dwIndex = dwIndex;
 	m_pModel = LoadModel( pd3dDevice, dwType, dwIndex );
-	if( m_pModel ) 
-	{ 
+	if( m_pModel )
+	{
 		if( bInitProp )
 		{
 			ResetScale();
@@ -458,15 +458,15 @@ BOOL CObj::SetTypeIndex( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwType, DWORD dwInd
 			UpdateBoundBox();
 		}
 
-		return TRUE; 
-	} 
+		return TRUE;
+	}
 
 	return FALSE;
 }
 
 BOOL CObj::UpdateBoundBox()
 {
-	if( m_pModel == NULL ) 
+	if( m_pModel == NULL )
 		return FALSE;
 
 	const BOUND_BOX* pBB = m_pModel->GetBBVector();
@@ -512,7 +512,7 @@ enum FD_OBJ_ATTR	 // attributes involved in saving/loading data
 BOOL CObj::Read( CFileIO* pFile )
 {
 	D3DXVECTOR3		vAxis;  // not used.
-	DWORD			dwMotion;			
+	DWORD			dwMotion;
 	DWORD			dwAIIntreface;
 	DWORD			dwAI2;
 
@@ -520,9 +520,9 @@ BOOL CObj::Read( CFileIO* pFile )
 	pFile->Read( &vAxis,         sizeof( vAxis ) );
 	pFile->Read( &m_vPos,        sizeof( m_vPos ) );
 	pFile->Read( &m_vScale,      sizeof( m_vScale ) );
-	pFile->Read( &m_dwType,      sizeof( m_dwType ) ); 
+	pFile->Read( &m_dwType,      sizeof( m_dwType ) );
 
-	//gmpbigsun: an Invisible collision attribute was added to m_dwType ( since 2009_08_13 ), compatible with existing data 
+	//gmpbigsun: an Invisible collision attribute was added to m_dwType ( since 2009_08_13 ), compatible with existing data
 
 #ifdef __BS_ADDOBJATTR_INVISIBLE
 	if( m_dwType & FOA_Invisible_Collision )		// only when the attribute has been added!!
@@ -545,14 +545,14 @@ BOOL CObj::Read( CFileIO* pFile )
 
 	m_fAngX = vAxis.x;
 	m_fAngZ = vAxis.z;
-	
+
 	InitProp( FALSE );		// FALSE - do not set AI  SetAIInterface( pProp->dwAI );
 	if( m_dwType == OT_MOVER )
 	{
 		((CMover* )this)->m_dwMotion = dwMotion;
 	#ifdef __WORLDSERVER
 		SetAIInterface( dwAIIntreface, dwAI2 );
-	#endif 
+	#endif
 	}
 
 	// Restored on load for applying the ratio. This is so that when the MPU is changed, the objects'
@@ -570,12 +570,12 @@ BOOL CObj::Read( CFileIO* pFile )
 	return TRUE;
 }
 
-void CObj::SetPos( const D3DXVECTOR3& vPos )      
-{ 
+void CObj::SetPos( const D3DXVECTOR3& vPos )
+{
 	if( m_vPos == vPos )
 		return;
 
-	SetPosChanged( TRUE );		// set that the coordinates have changed 
+	SetPosChanged( TRUE );		// set that the coordinates have changed
 
 	CWorld* pWorld = GetWorld();
 #ifdef __WORLDSERVER
@@ -594,14 +594,14 @@ void CObj::SetPos( const D3DXVECTOR3& vPos )
 			{
 				pWorld->m_apModifyLink[pWorld->m_cbModifyLink++]	= this;
 				if( pWorld->m_cbModifyLink >= MAX_MODIFYLINK )
-					FLERROR_LOG( PROGRAM_NAME, _T( "MODIFYLINK//MAX//%d" ), pWorld->m_cbModifyLink ); 
+					FLERROR_LOG( PROGRAM_NAME, _T( "MODIFYLINK//MAX//%d" ), pWorld->m_cbModifyLink );
 			}
 
 			vOldPos = m_vPos;
 			m_vRemoval = vPos;
 			m_vPos	= vPos;
 		}
-		else 
+		else
 		{
 			vOldPos = m_vPos;
 			m_vPos  = vPos;
@@ -628,7 +628,7 @@ void CObj::SetPos( const D3DXVECTOR3& vPos )
 		}
 
 	}
-	else 
+	else
 	{
 		m_vPos	= vPos;
 		m_vLink	= m_vPos;
@@ -646,7 +646,7 @@ void CObj::SetPos( const D3DXVECTOR3& vPos )
 			int nOldX = int( vOld.x / MAP_SIZE );
 			int nOldZ = int( vOld.z / MAP_SIZE );
 			int nCurX = int( vCur.x / MAP_SIZE );
-			int nCurZ = int( vCur.z / MAP_SIZE );   
+			int nCurZ = int( vCur.z / MAP_SIZE );
 			if( nOldX != nCurX || nOldZ != nCurZ )
 			{
 				CLandscape* pOldLandscape	= pWorld->m_apLand[ nOldX + nOldZ * pWorld->m_nLandWidth ];
@@ -665,9 +665,9 @@ void CObj::SetPos( const D3DXVECTOR3& vPos )
 			}
 			else
 			{
-				// movement within the same Landscape 
+				// movement within the same Landscape
 				int nWidth = 0;
-				if(m_pModel) 
+				if(m_pModel)
 					nWidth	= (int)( m_pModel->GetMaxWidth() );
 				DWORD dwLinkType	= GetLinkType();
 				if( pWorld->GetObjInLinkMap( m_vPos, dwLinkType, m_dwLinkLevel ) == this )
@@ -678,15 +678,15 @@ void CObj::SetPos( const D3DXVECTOR3& vPos )
 					pObj->InsNextNode( this );
 				else
 					pWorld->SetObjInLinkMap( vPos, dwLinkType, m_dwLinkLevel, this );
-				m_vPos	= vPos; 
+				m_vPos	= vPos;
 			}
 		}
-		else 
+		else
 		{
 			m_vPos	= vPos;
 		}
 	}
-	else 
+	else
 	{
 		m_vPos	= vPos;
 	}
@@ -712,7 +712,7 @@ void CObj::AddAngle( FLOAT fAngle )
 }
 
 void CObj::SetAngle( FLOAT fAngle )
-{ 
+{
 	m_fAngle = (float)( (360.0/65536) * ((int)(fAngle*(65536/360.0)) & 65535) );
 
 	FLOAT fAngZ = 0.0f;
@@ -722,8 +722,8 @@ void CObj::SetAngle( FLOAT fAngle )
 	D3DXMatrixRotationYawPitchRoll( &m_matRotation, D3DXToRadian( -m_fAngle ), D3DXToRadian( -m_fAngX ), D3DXToRadian( fAngZ ) );
 	SetUpdateMatrix( TRUE );
 #else	// not __CLIENT
-	
-	// OT_MOVER is handled in interpolate 
+
+	// OT_MOVER is handled in interpolate
 	if( GetType() != OT_MOVER )
 	{
 		D3DXMatrixRotationYawPitchRoll( &m_matRotation, D3DXToRadian( -m_fAngle ), D3DXToRadian( -m_fAngX ), D3DXToRadian( fAngZ ) );
@@ -736,16 +736,16 @@ void CObj::SetAngle( FLOAT fAngle )
 void CObj::AddAngleX( FLOAT fAngle )
 {
 	m_fAngX += fAngle;
-	SetAngleX( m_fAngX ); 
+	SetAngleX( m_fAngX );
 }
 
 void CObj::SetAngleX( FLOAT fAngX )
-{ 
+{
 	m_fAngX	= fAngX;
-	
+
 	FLOAT fAngZ = 0.0f;
 	fAngZ = -m_fAngZ;
-		
+
 #if !defined(__CLIENT)
 	D3DXMatrixRotationYawPitchRoll( &m_matRotation, D3DXToRadian( -m_fAngle ), D3DXToRadian( -m_fAngX ), D3DXToRadian( fAngZ ) );
 	SetUpdateMatrix( TRUE );
@@ -758,20 +758,20 @@ void CObj::SetAngleX( FLOAT fAngX )
 #endif	// __CLIENT
 }
 
-void CObj::SetScale( const D3DXVECTOR3& vScale )      
-{ 
+void CObj::SetScale( const D3DXVECTOR3& vScale )
+{
 	m_vScale = vScale;
 	D3DXMatrixScaling( &m_matScale, m_vScale.x, m_vScale.y, m_vScale.z );
 	SetUpdateMatrix( TRUE );
 }
 
 #ifdef __WORLDSERVER
-// TODO_raiders: remove dwState, move the function to mover 
+// TODO_raiders: remove dwState, move the function to mover
 void CObj::SetAIInterface( DWORD dwAIInterface, DWORD dwState )
 {
 	if( m_dwAIInterface == dwAIInterface && m_dwAIInterfaceState == dwState )
 		return;
-	
+
 	SAFE_DELETE( m_pAIInterface );
 	m_pAIInterface			= NULL;
 	SAFE_DELETE( m_pFSM );
@@ -779,8 +779,8 @@ void CObj::SetAIInterface( DWORD dwAIInterface, DWORD dwState )
 
 	switch( dwAIInterface )
 	{
-		case AII_MONSTER:		
-			m_pAIInterface		= new CAIMonster( this );	
+		case AII_MONSTER:
+			m_pAIInterface		= new CAIMonster( this );
 			break;
 		case AII_CLOCKWORKS:	m_pAIInterface = new CAIClockWorks( this );			break;
 		case AII_PET:			m_pAIInterface = new CAIPet( this );				break;
@@ -790,28 +790,28 @@ void CObj::SetAIInterface( DWORD dwAIInterface, DWORD dwState )
 		case AII_VER2_TYPE0:	m_pAIInterface = new CAIMonster2( this );			break;
 		case AII_METEONYKER:	m_pAIInterface	= new CAIMeteonyker( this );		break;		//sun: __METEONYKER_0608
 #ifdef __AGGRO16
-		case AII_AGGRO_NORMAL: 	
+		case AII_AGGRO_NORMAL:
 			{
 				const DWORD	dwAggroID		= AGGRO_PROP().StringToAggroID( "NORMAL_AGGRO" );
 				if( dwAggroID != INVALID_AGGRO_ID )
-					m_pAIInterface			= new CAIAggroNormal( this, dwAggroID ); 	
+					m_pAIInterface			= new CAIAggroNormal( this, dwAggroID );
 			}
 			break;
 		case AII_PARTY_AGGRO_LEADER:
 			{
 				const DWORD	dwAggroID		= AGGRO_PROP().StringToAggroID( "SINGLE_AGGRO" );
 				if( dwAggroID != INVALID_AGGRO_ID )
-					m_pFSM		= new FLAggroNormalFSM( *static_cast< CMover * >( this ), dwAggroID ); 	
+					m_pFSM		= new FLAggroNormalFSM( *static_cast< CMover * >( this ), dwAggroID );
 			}
 			break;
 		case AII_PARTY_AGGRO_SUB:
 			{
 				const DWORD	dwAggroID		= AGGRO_PROP().StringToAggroID( "SINGLE_AGGRO" );
 				if( dwAggroID != INVALID_AGGRO_ID )
-					m_pFSM		= new FLPartyAggroSubMonsterFSM( *static_cast< CMover * >( this ), dwAggroID ); 	
+					m_pFSM		= new FLPartyAggroSubMonsterFSM( *static_cast< CMover * >( this ), dwAggroID );
 			}
 			break;
-#endif 
+#endif
 		case AII_ARENA_REAPER:
 			{
 				m_pFSM			= new FLArenaReaper( *static_cast< CMover * >( this ) );
@@ -834,7 +834,7 @@ void CObj::Delete()
 #ifdef __CLIENT
 BOOL CObj::Pick( D3DXVECTOR3* pvPickRayOrig, D3DXVECTOR3* pvPickRayDir, D3DXVECTOR3* pvIntersect, FLOAT* pfDist, BOOL bOnlyBoundBox, BOOL bColl )
 {
-	if( m_pModel->IntersectBB( *pvPickRayOrig, *pvPickRayDir, GetMatrixWorld(), pvIntersect, pfDist ) == TRUE )	
+	if( m_pModel->IntersectBB( *pvPickRayOrig, *pvPickRayDir, GetMatrixWorld(), pvIntersect, pfDist ) == TRUE )
 	{
 		if( bOnlyBoundBox == TRUE )
 			return TRUE;
@@ -851,23 +851,23 @@ FLOAT	CObj::GetRadiusXZ( void )
 {
 	float	fLenX = fabs(m_pModel->m_vMax.x - m_pModel->m_vMin.x);
 	float	fLenZ = fabs(m_pModel->m_vMax.z - m_pModel->m_vMin.z);
-	
+
 	float	fRadius = ((fLenX + fLenZ) / 2.0f) / 2.0f;		// average(!) radius of the this(Dest) model.
 	fRadius *= m_vScale.x;		// scale adjustment.
-	
+
 	return fRadius;
 }
 
 const float INV_6 = 1.0f / 6.0f;
 
-// calculate the radius of this. = use the three-axis average as the radius 
+// calculate the radius of this. = use the three-axis average as the radius
 FLOAT	CObj::GetRadius( void )
 {
 	float fRadius = fabs(m_pModel->m_vMax.x - m_pModel->m_vMin.x);
 	fRadius      += fabs(m_pModel->m_vMax.y - m_pModel->m_vMin.y);
 	fRadius      += fabs(m_pModel->m_vMax.z - m_pModel->m_vMin.z);
-	
-	fRadius *= INV_6;			// half of the three-axis average is the radius = ((x + y + z) / 3.0f) / 2.0f 
+
+	fRadius *= INV_6;			// half of the three-axis average is the radius = ((x + y + z) / 3.0f) / 2.0f
 	fRadius *= m_vScale.x;		// scale adjustment.
 
 	return fRadius;
@@ -876,11 +876,11 @@ FLOAT	CObj::GetRadius( void )
 // is the center point of pObj within the radius of this + m_nArrivalRange?
 BOOL	CObj::IsRangeObj( CObj *pOther, float fRange )
 {
-	if( m_pModel == NULL )	
+	if( m_pModel == NULL )
 		return FALSE;
 
 	if( fRange == 0.0f )
-		fRange = 1.0f;		
+		fRange = 1.0f;
 
 	float fRadius = GetRadius();
 	fRadius *= 0.8f;							// using only the three-axis average was too large, so it was reduced a bit.
@@ -892,10 +892,10 @@ BOOL	CObj::IsRangeObj( CObj *pOther, float fRange )
 
 	D3DXVECTOR3 vDist = GetPos() - pOther->GetPos();	// vector between the two coordinates
 	float fDistSq = D3DXVec3LengthSq( &vDist );			// squared distance between the two objects
-	
+
 	if( fDistSq < (fRadius * fRadius) )					// if the distance between the two points is less than the range, collision
 		return TRUE;
-	
+
 	return FALSE;
 }
 
@@ -910,17 +910,17 @@ BOOL	CObj::IsRangeObj( const D3DXVECTOR3 &vDest, float fRange )
 	fRadius *= 0.8f;							// using only the three-axis average was too large, so it was reduced a bit.
 
 	float fRadiusSrc = GetRadius();
-	fRadiusSrc *= 0.8f;	
+	fRadiusSrc *= 0.8f;
 
 	fRadiusSrc += fRange;						// add m_nArrivalRange to the pSrc-side radius.
 	fRadius += fRadiusSrc;
-	
+
 	D3DXVECTOR3 vDist = vDest - GetPos();				// vector between the two coordinates
 	float fDistSq = D3DXVec3LengthSq( &vDist );			// squared distance between the two objects
-	
+
 	if( fDistSq < fRadius * fRadius )					// if the distance between the two points is less than the range, collision
 		return TRUE;
-	
+
 	return FALSE;
 }
 
@@ -1042,15 +1042,15 @@ void CObj::RenderName( LPDIRECT3DDEVICE9 /*pd3dDevice*/, CD3DFont* /*pFont*/, DW
 	return;
 }
 
-void CObj::SetWorld( CWorld* pWorld )	
-{ 
-	m_pWorld = pWorld; 
+void CObj::SetWorld( CWorld* pWorld )
+{
+	m_pWorld = pWorld;
 #ifdef __WORLDSERVER
 	if( m_pWorld == NULL )
 		return;
 
-	CalcLinkLevel();	
-#endif //  __WORLDSERVER	
+	CalcLinkLevel();
+#endif //  __WORLDSERVER
 }
 
 // set the link level.
@@ -1067,9 +1067,9 @@ void CObj::CalcLinkLevel()
 	{
 		D3DXMATRIX mWorld = GetMatrixWorld();
 		D3DXVECTOR4 vMin, vMax;
-		D3DXVec3Transform( &vMin, &m_pModel->m_vMin, &mWorld );	
-		D3DXVec3Transform( &vMax, &m_pModel->m_vMax, &mWorld );	
-		fThisWidth =( fabs(vMax.x - vMin.x) > fabs(vMax.z - vMin.z) ) ? vMax.x - vMin.x : vMax.z - vMin.z; 
+		D3DXVec3Transform( &vMin, &m_pModel->m_vMin, &mWorld );
+		D3DXVec3Transform( &vMax, &m_pModel->m_vMax, &mWorld );
+		fThisWidth =( fabs(vMax.x - vMin.x) > fabs(vMax.z - vMin.z) ) ? vMax.x - vMin.x : vMax.z - vMin.z;
 		fThisWidth = fabs( fThisWidth );
 	}
 
@@ -1087,7 +1087,7 @@ void CObj::CalcLinkLevel()
 		// 16	// 8	// 4	// 2	// 1	// 1	-	// 32	// 64	// 128	// 256	// 512	// 1024
 		// 128	// 64	// 32	// 16	-	// 4	// 8	// 16	// 32
 		nWidthLink	/= 2;
-		if( nWidthLink == 0 )	
+		if( nWidthLink == 0 )
 			nWidthLink	= 1;
 
 		nWidthPerGrid	= MAP_SIZE * MPU / nWidthLink;
@@ -1114,9 +1114,9 @@ float CObj::GetModelMaxSize() const
 
 	const D3DXMATRIX mWorld = GetMatrixWorld();
 	D3DXVECTOR4 vMin, vMax;
-	D3DXVec3Transform( &vMin, &m_pModel->m_vMin, &mWorld );	
-	D3DXVec3Transform( &vMax, &m_pModel->m_vMax, &mWorld );	
-	const float fMaxSize	= ( fabs(vMax.x - vMin.x) > fabs(vMax.z - vMin.z) ) ? vMax.x - vMin.x : vMax.z - vMin.z; 
+	D3DXVec3Transform( &vMin, &m_pModel->m_vMin, &mWorld );
+	D3DXVec3Transform( &vMax, &m_pModel->m_vMax, &mWorld );
+	const float fMaxSize	= ( fabs(vMax.x - vMin.x) > fabs(vMax.z - vMin.z) ) ? vMax.x - vMin.x : vMax.z - vMin.z;
 	const float fRealMaxSize= fabs( fMaxSize );
 	return fRealMaxSize;
 }
@@ -1128,5 +1128,3 @@ bool CObj::IsCollitionObj() const
 
 	return false;
 }
-
-

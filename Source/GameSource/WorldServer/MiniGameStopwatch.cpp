@@ -30,7 +30,7 @@ BOOL CMiniGameStopwatch::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePa
 
 	BOOL bReturn = FALSE;
 
-	__MINIGAME_PACKET MP( pMiniGamePacket->wNowGame );	
+	__MINIGAME_PACKET MP( pMiniGamePacket->wNowGame );
 	if( pMiniGamePacket->nState == MP_OPENWND )
 	{
 		MP.nState = MP_OPENWND;

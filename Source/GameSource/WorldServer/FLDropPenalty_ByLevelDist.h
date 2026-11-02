@@ -6,7 +6,7 @@ class FLDropPenalty_ByLevelDist
 public:
 	struct FLPenaltyRate_Data
 	{
-		FLPenaltyRate_Data( const int levelDist, const float itemRate, const float goldRate ) 
+		FLPenaltyRate_Data( const int levelDist, const float itemRate, const float goldRate )
 			: nLevelDist( levelDist ), fItemRate( itemRate ), fGoldRate( goldRate )
 		{}
 

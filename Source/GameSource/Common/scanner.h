@@ -17,14 +17,14 @@ enum Toke
 /*
  *  Add additional double operatoes here (such as->)
  */
-enum DoubleOps 
-{ 
-	LT = 1, LE,GT,GE,EQ,NE,NT 
+enum DoubleOps
+{
+	LT = 1, LE,GT,GE,EQ,NE,NT
 };
 
-enum TokenType 
-{ 
-	TEMP,DELIMITER,IDENTIFIER,NUMBER,HEX,KEYWORD,STRING,BLOCK 
+enum TokenType
+{
+	TEMP,DELIMITER,IDENTIFIER,NUMBER,HEX,KEYWORD,STRING,BLOCK
 };
 
 
@@ -32,7 +32,7 @@ enum TokenType
 //
 // Token : reads while separating tokens.
 //
-class CScanner 
+class CScanner
 {
 public:
 
@@ -55,17 +55,17 @@ private:
 	void		WideToMultiByte( CHAR * o_pBuffer, const int nBufferSize );
 
 public:
-	CHAR*		m_lpMark;						
-	CHAR*		m_pProg;						
-	CHAR*		m_pBuf;	
+	CHAR*		m_lpMark;
+	CHAR*		m_pProg;
+	CHAR*		m_pBuf;
 
 	CString		m_strStore;			//gmpbigsun : Storage for SetProg
-	
+
 	CString		Token;
-	char*		token;							
-	char		m_mszToken[ MAX_TOKENSTR ];	
-	int			tokenType;					
-	int			tok;					
+	char*		token;
+	char		m_mszToken[ MAX_TOKENSTR ];
+	int			tokenType;
+	int			tok;
 	int			m_nDoubleOps;
 	DWORD_PTR	dwValue;
 	CString 	m_strFileName;
@@ -76,8 +76,8 @@ public:
 	virtual int		GetLineNum( LPVOID lpProg = NULL );
 	virtual void	PutBack();
 	virtual	int		GetToken( BOOL bComma = FALSE );
-	
-	void			SetErrorCheck( BOOL bErrorCheck ) { m_bErrorCheck = bErrorCheck; } 
+
+	void			SetErrorCheck( BOOL bErrorCheck ) { m_bErrorCheck = bErrorCheck; }
 	BOOL			GetErrorCheck() { return m_bErrorCheck; }
 	void			GetLastFull(); // Read from the current position to the end at once.
 	void			Free();
@@ -102,22 +102,22 @@ const char*	CharNextEx( const char* strText, WORD codePage = g_xFlyffConfig->Get
 
 /////////////////////////////////////////////////////////////////////////////
 int WideCharToMultiByteEx(
-    UINT     CodePage,
-    DWORD    dwFlags,
-    LPCWSTR  lpWideCharStr,
-    int      cchWideChar,
-    LPSTR    lpMultiByteStr,
-    int      cchMultiByte,
-    LPCSTR   lpDefaultChar,
-    LPBOOL   lpUsedDefaultChar);
+	UINT     CodePage,
+	DWORD    dwFlags,
+	LPCWSTR  lpWideCharStr,
+	int      cchWideChar,
+	LPSTR    lpMultiByteStr,
+	int      cchMultiByte,
+	LPCSTR   lpDefaultChar,
+	LPBOOL   lpUsedDefaultChar);
 
 int MultiByteToWideCharEx(
-    UINT     CodePage,
-    DWORD    dwFlags,
-    LPCSTR   lpMultiByteStr,
-    int      cchMultiByte,
-    LPWSTR   lpWideCharStr,
-    int      cchWideChar);
+	UINT     CodePage,
+	DWORD    dwFlags,
+	LPCSTR   lpMultiByteStr,
+	int      cchMultiByte,
+	LPWSTR   lpWideCharStr,
+	int      cchWideChar);
 
 
 BOOL IsCyrillic( const char chSrc );

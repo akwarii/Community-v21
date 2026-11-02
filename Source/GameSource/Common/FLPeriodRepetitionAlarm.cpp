@@ -44,10 +44,10 @@ FLPeriodRepetitionAlarm_RealDateTime::FLPeriodRepetitionAlarm_RealDateTime()
 	m_checkTime = INVALID_DATETIME;
 	m_tTimeDistSecond	= 0;
 
-	m_startDate			= INVALID_DATETIME;					
+	m_startDate			= INVALID_DATETIME;
 	m_endDate			= INVALID_DATETIME;
 
-	m_startTime			= INVALID_DATETIME;			
+	m_startTime			= INVALID_DATETIME;
 	m_endTime			= INVALID_DATETIME;
 }
 
@@ -92,10 +92,10 @@ BOOL FLPeriodRepetitionAlarm_RealDateTime::Initialize( const FLTm startDate, con
 
 	// assign
 	m_tTimeDistSecond	= tTimeDistSecond;
-	m_startDate			= startDate;					
+	m_startDate			= startDate;
 	m_endDate			= endDate;
 
-	m_startTime			= startTime;			
+	m_startTime			= startTime;
 	m_endTime			= endTime;
 	return TRUE;
 }
@@ -103,7 +103,7 @@ BOOL FLPeriodRepetitionAlarm_RealDateTime::Initialize( const FLTm startDate, con
 BOOL FLPeriodRepetitionAlarm_RealDateTime::Start()
 {
 	// check not initialize and prevent infinite loop
-	if( m_tTimeDistSecond == 0 )		
+	if( m_tTimeDistSecond == 0 )
 	{
 		OnError();
 		return FALSE;
@@ -254,10 +254,10 @@ FLPeriodRepetitionAlarm_RealDateGameTime::FLPeriodRepetitionAlarm_RealDateGameTi
 	m_bStartProcess			= FALSE;
 	m_tTimeDistGameSecond	= 0;
 
-	m_startDate				= INVALID_DATETIME;					
+	m_startDate				= INVALID_DATETIME;
 	m_endDate				= INVALID_DATETIME;
 
-	m_startTime				= INVALID_DATETIME;			
+	m_startTime				= INVALID_DATETIME;
 	m_endTime				= INVALID_DATETIME;
 }
 
@@ -302,10 +302,10 @@ BOOL FLPeriodRepetitionAlarm_RealDateGameTime::Initialize( const FLTm startDate,
 
 	// assign
 	m_tTimeDistGameSecond	= tTimeDistGameSecond;
-	m_startDate				= startDate;					
+	m_startDate				= startDate;
 	m_endDate				= endDate;
 
-	m_startTime				= startGameTime;			
+	m_startTime				= startGameTime;
 	m_endTime				= endGameTime;
 	return TRUE;
 }
@@ -313,7 +313,7 @@ BOOL FLPeriodRepetitionAlarm_RealDateGameTime::Initialize( const FLTm startDate,
 BOOL FLPeriodRepetitionAlarm_RealDateGameTime::Start()
 {
 	// check not initialize and prevent infinite loop
-	if( m_tTimeDistGameSecond == 0 )		
+	if( m_tTimeDistGameSecond == 0 )
 	{
 		OnError();
 		return FALSE;
@@ -540,7 +540,7 @@ FLPeriodRepetitionAlarm_Mng::FLPeriodRepetitionAlarm_Mng()
 	this->LoadRandomRespawn();
 }
 
-namespace 
+namespace
 {
 	// Data types needed to read the NPC file
 	struct MonsterData
@@ -593,7 +593,7 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 			return;
 		}
 
-		// 
+		//
 		FLTm startDate			= INVALID_DATETIME;
 		FLTm endDate			= INVALID_DATETIME;
 
@@ -614,7 +614,7 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				break;
 
 			//Period
-			if( script.Token == "Period" )			//g_xFlyffConfig->GetMainLanguage() 
+			if( script.Token == "Period" )			//g_xFlyffConfig->GetMainLanguage()
 			{
 				script.GetToken();											//"("
 				RELEASE_ASSERT( script.Token == "(" );
@@ -622,13 +622,13 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				const int iLang		= script.GetNumber();					//LANG_KOR
 
 				script.GetToken();	//","
-				script.GetToken();	
+				script.GetToken();
 				const FLTm sDate	= FLStringToFLTm( script.Token, FLTm::E_FORMAT::YYYYMMDD );		//start date
 				if( sDate == INVALID_DATETIME )
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startDate(%s) ]" ), script.Token.GetString() );
 
 				script.GetToken();	//","
-				script.GetToken();	
+				script.GetToken();
 				const FLTm eDate	= FLStringToFLTm( script.Token, FLTm::E_FORMAT::YYYYMMDD  );	//end date
 				if( eDate == INVALID_DATETIME )
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endDate(%s) ]" ), script.Token.GetString() );
@@ -664,13 +664,13 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				data.bActiveAttack	= ( script.GetNumber() != 0 );			//Aggressive or not
 
 				script.GetToken();	//","
-				script.GetToken();	
+				script.GetToken();
 				data.startTime		= FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//start time
 				if( data.startTime == INVALID_DATETIME )
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startTime(%s) ]" ), script.Token.GetString() );
 
 				script.GetToken();	//","
-				script.GetToken();	
+				script.GetToken();
 				data.endTime		= FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//end time
 				if( data.endTime == INVALID_DATETIME )
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endTime(%s) ]" ), script.Token.GetString() );
@@ -680,7 +680,7 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				script.GetToken();												//";"
 				RELEASE_ASSERT( script.Token == ";" );
 
-				//add 	
+				//add
 				if( iLang == g_xFlyffConfig->GetMainLanguage() || iLang == LANG_MAX )
 				{
 					vecMonsterData.push_back( data );
@@ -700,17 +700,17 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				data.dwMoverIndex	= script.GetNumber();					// MI
 
 				script.GetToken();	//","
-				script.GetToken();	
+				script.GetToken();
 				data.strCharacterKey = script.Token;							//CharacterKey
 
 				script.GetToken();	//","
-				script.GetToken();	
+				script.GetToken();
 				data.startTime		 = FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//start time
 				if( data.startTime == INVALID_DATETIME )
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startTime(%s) ]" ), script.Token.GetString() );
 
 				script.GetToken();	//","
-				script.GetToken();	
+				script.GetToken();
 				data.endTime		= FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//end time
 				if( data.endTime == INVALID_DATETIME )
 					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endTime(%s) ]" ), script.Token.GetString() );
@@ -720,7 +720,7 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 				script.GetToken();												//";"
 				RELEASE_ASSERT( script.Token == ";" );
 
-				//add 	
+				//add
 				if( iLang == g_xFlyffConfig->GetMainLanguage() || iLang == LANG_MAX )
 				{
 					// Dialogue NPC DATA
@@ -770,7 +770,7 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 		for( VecMonsterData::iterator it = vecMonsterData.begin(); it != vecMonsterData.end(); ++it )
 		{
 			MonsterData & data	= *it;
-			
+
 			if( data.bGameTime == TRUE )
 			{
 				GameTimeAlarm * p = new GameTimeAlarm;
@@ -1003,7 +1003,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //
 //FLPeriodRepetitionAlarm_Mng::FLPeriodRepetitionAlarm_Mng()
 //
-//namespace 
+//namespace
 //\t// Data types needed to read the NPC file
 //	struct MonsterData
 //		FLTm				startTime;
@@ -1023,7 +1023,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //
 //		// {
 //
-//		// 
+//		//
 //
 //
 //		VecMonsterData vecMonsterData;
@@ -1052,7 +1052,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //
 //
 //
-//				//add 	
+//				//add
 //				DialogNPCData data;
 //
 //				//read
@@ -1062,7 +1062,7 @@ void FLPeriodRepetitionAlarm_Mng::Update()
 //
 //
 //
-//				//add 	
+//				//add
 //\t\t\t\t\t// Dialogue NPC DATA
 //\t\t\t//Position
 //				//read

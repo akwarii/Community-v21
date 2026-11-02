@@ -1,5 +1,5 @@
 
-#pragma once 
+#pragma once
 
 namespace WndInventoryWear
 {
@@ -24,7 +24,7 @@ class CWndInventoryWear		:	public CWndNeuz
 private:
 
 	eWearType									m_eCurrentWearType;
-		
+
 	CWndButton*									m_pButtonWearType[ eWearType_Max ];
 	CTexture*									m_pTexWearTypeBackground[ eWearType_Max ];
 
@@ -43,8 +43,8 @@ public:
 	virtual BOOL								Process( void );
 	virtual	void 								OnInitialUpdate( void );
 	virtual void 								OnDraw( C2DRender* p2DRender );
-	virtual BOOL								OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual BOOL								OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL								OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual BOOL								OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual void								OnLButtonDblClk( UINT nFlags, CPoint point );
 	virtual BOOL								OnDropIcon( LPSHORTCUT pShortcut, CPoint point );
 

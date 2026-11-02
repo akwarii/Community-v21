@@ -9,7 +9,7 @@
 
 CRespawnInfo::CRespawnInfo()
 {
-	m_dwIndex	= 0; 
+	m_dwIndex	= 0;
 	m_dwType	= 0;
 	m_cb		= 0; // 10
 	m_uTime	= m_cbTime = 0; // 60
@@ -33,10 +33,10 @@ CRespawnInfo::CRespawnInfo()
 	m_nGMIndex = 0;
 #endif // __S1108_BACK_END_SYSTEM
 	m_bRemove = FALSE;
-	
+
 	m_dwAiState = 2;
 	m_fAngle    = 0.0f;
-	
+
 	m_dwPatrolIndex = NULL_ID;
 	m_bPatrolCycle  = 0;
 
@@ -51,11 +51,11 @@ CRespawnInfo::CRespawnInfo()
 
 CRespawnInfo::CRespawnInfo( const CRespawnInfo & ri )
 {
-	m_dwIndex	= ri.m_dwIndex;	
-	m_dwType	= ri.m_dwType;	
-	m_uTime	    = ri.m_uTime;		
-	m_cb		= ri.m_cb; 	
-	m_cbTime	= ri.m_cbTime;	
+	m_dwIndex	= ri.m_dwIndex;
+	m_dwType	= ri.m_dwType;
+	m_uTime	    = ri.m_uTime;
+	m_cb		= ri.m_cb;
+	m_cbTime	= ri.m_cbTime;
 	m_rect	    = ri.m_rect;
 	m_vPos	    = ri.m_vPos;
 	m_fY  	   = ri.m_fY;
@@ -76,7 +76,7 @@ CRespawnInfo::CRespawnInfo( const CRespawnInfo & ri )
 #endif // __S1108_BACK_END_SYSTEM
 	m_bRemove = ri.m_bRemove;
 	m_dwAiState = ri.m_dwAiState;
-	m_fAngle    = ri.m_fAngle;	
+	m_fAngle    = ri.m_fAngle;
 	m_dwPatrolIndex = ri.m_dwPatrolIndex;
 	m_bPatrolCycle  = ri.m_bPatrolCycle;
 #ifdef __RES0807
@@ -103,7 +103,7 @@ BOOL CRespawnInfo::GenResPoint( CWorld* pWorld )
 	{
 		GetPos( v, FALSE );
 		int nAttr	= pWorld->GetHeightAttribute( v.x, v.z );
-		if( nAttr == -1 || nAttr == HATTR_NOMOVE || nAttr == nCheckAttr ) 
+		if( nAttr == -1 || nAttr == HATTR_NOMOVE || nAttr == nCheckAttr )
 		{
 			if( ++nFail > MAX_FAIL_TO_RESPAWN )
 				return FALSE;
@@ -159,26 +159,26 @@ void CRespawnInfo::GetPos( D3DXVECTOR3 & v, BOOL bRespawn )
 #endif	// __RES0807
 }
 
-void CRespawnInfo::Increment( BOOL bActiveAttack )	
-{ 
+void CRespawnInfo::Increment( BOOL bActiveAttack )
+{
 #ifdef __S1108_BACK_END_SYSTEM
-	InterlockedDecrement( &m_cb ); 
-	if( bActiveAttack ) 
-		InterlockedDecrement( &m_nActiveAttackNum );	
+	InterlockedDecrement( &m_cb );
+	if( bActiveAttack )
+		InterlockedDecrement( &m_nActiveAttackNum );
 #else // __S1108_BACK_END_SYSTEM
-	InterlockedIncrement( &m_cb ); 
-	if( bActiveAttack ) 
-		InterlockedIncrement( &m_nActiveAttackNum );	
+	InterlockedIncrement( &m_cb );
+	if( bActiveAttack )
+		InterlockedIncrement( &m_nActiveAttackNum );
 #endif // __S1108_BACK_END_SYSTEM
 }
 
 CRespawnInfo& CRespawnInfo::operator=( const CRespawnInfo & ri )
 {
-	m_dwIndex	= ri.m_dwIndex;	
-	m_dwType	= ri.m_dwType;	
-	m_uTime	    = ri.m_uTime;		
-	m_cb		= ri.m_cb; 	
-	m_cbTime	= ri.m_cbTime;	
+	m_dwIndex	= ri.m_dwIndex;
+	m_dwType	= ri.m_dwType;
+	m_uTime	    = ri.m_uTime;
+	m_cb		= ri.m_cb;
+	m_cbTime	= ri.m_cbTime;
 	m_rect	    = ri.m_rect;
 	m_vPos	    = ri.m_vPos;
 	m_fY  	   = ri.m_fY;
@@ -202,7 +202,7 @@ CRespawnInfo& CRespawnInfo::operator=( const CRespawnInfo & ri )
 	m_bRemove = ri.m_bRemove;
 
 	m_dwAiState = ri.m_dwAiState;
-	m_fAngle    = ri.m_fAngle;	
+	m_fAngle    = ri.m_fAngle;
 
 	m_dwPatrolIndex = ri.m_dwPatrolIndex;
 	m_bPatrolCycle  = ri.m_bPatrolCycle;
@@ -210,8 +210,8 @@ CRespawnInfo& CRespawnInfo::operator=( const CRespawnInfo & ri )
 #ifdef __RES0807
 	memcpy_s( m_aResPoint, sizeof( m_aResPoint ), ri.m_aResPoint, sizeof(POINT) * MAX_RESPOINT_PER_REGION );
 #endif	// __RES0807
-	
-	m_dwAI = ri.m_dwAI;	
+
+	m_dwAI = ri.m_dwAI;
 	return *this;
 }
 
@@ -235,7 +235,7 @@ CRespawner::~CRespawner()
 }
 
 int CRespawner::Add( CRespawnInfo & ri, int nType )
-{	
+{
 	if( nType == RESPAWNTYPE_REGION )
 	{
 		ri.m_uTime	/= 2;
@@ -258,10 +258,10 @@ int CRespawner::Add( CRespawnInfo & ri, int nType )
 	return m_vRespawnInfo[nType].size() - 1;
 }
 
-// Actual deletion 
+// Actual deletion
 BOOL CRespawner::DoRemove( int nRespawnNo, int nType )
 {
-	if( nRespawnNo < 0 )	
+	if( nRespawnNo < 0 )
 		return NULL;
 	BOOL bResult = FALSE;
 	if( nType == RESPAWNTYPE_REGION )
@@ -289,10 +289,10 @@ BOOL CRespawner::DoRemove( int nRespawnNo, int nType )
 	}
 	return bResult;
 }
-// Here only the Remove state is set 
+// Here only the Remove state is set
 BOOL CRespawner::Remove( int nRespawnNo, int nType )
 {
-	if( nRespawnNo < 0 )	
+	if( nRespawnNo < 0 )
 		return NULL;
 	if( nType == RESPAWNTYPE_REGION )
 	{
@@ -320,7 +320,7 @@ BOOL CRespawner::Remove( int nRespawnNo, int nType )
 }
 CRespawnInfo* CRespawner::GetRespawnInfo( int nRespawnNo, int nType )
 {
-	if( nRespawnNo < 0 )	
+	if( nRespawnNo < 0 )
 		return NULL;
 	if( nType == RESPAWNTYPE_REGION )
 	{
@@ -342,9 +342,9 @@ CRespawnInfo* CRespawner::GetRespawnInfo( int nRespawnNo, int nType )
 	}
 	return NULL;
 }
-void CRespawner::Increment( int nRespawnNo, int nType, BOOL bActiveAttack )	
+void CRespawner::Increment( int nRespawnNo, int nType, BOOL bActiveAttack )
 {
-	if( nRespawnNo < 0 )	
+	if( nRespawnNo < 0 )
 		return;
 	if( nType == RESPAWNTYPE_REGION )
 	{
@@ -412,7 +412,7 @@ u_long CRespawner::Spawn( CWorld* pWorld )
 				{
 					if( DoRemove( pi->m_nGMIndex, nType ) )
 					{
-						i--; 
+						i--;
 						nSize--;
 						continue;
 					}
@@ -443,7 +443,7 @@ u_long CRespawner::Spawn( CWorld* pWorld )
 					continue;
 			}
 
-			pi->m_cbTime--;									// Decrease respawn timer 
+			pi->m_cbTime--;									// Decrease respawn timer
 			if( pi->m_cbTime < 0 )							// Start respawn if 0
 			{
 				short nTime = (short)( ( pi->m_uTime * xRandom( 50, 150 ) ) / 100 );
@@ -451,7 +451,7 @@ u_long CRespawner::Spawn( CWorld* pWorld )
 				cb = 0;
 				if( pi->m_nGMIndex != 0 )
 				{
-					pi->m_cbTime = nTime;					// Reset timer	
+					pi->m_cbTime = nTime;					// Reset timer
 					if( pi->m_nMaxcb - pi->m_cb > 0 )
 						cb	= (short)( pi->m_nMaxcb - pi->m_cb );		// cb = dead count
 				}
@@ -474,7 +474,7 @@ u_long CRespawner::Spawn( CWorld* pWorld )
 				pi->m_cbTime = nTime;				// Reset timer
 				cb = pi->m_cb;						// cb = dead count
 			#endif // __S1108_BACK_END_SYSTEM
-				
+
 				if( pi->m_bHalf )
 				{
 				#ifdef __S1108_BACK_END_SYSTEM
@@ -507,15 +507,15 @@ u_long CRespawner::Spawn( CWorld* pWorld )
 						FLERROR_LOG( PROGRAM_NAME, _T( "0 index" ) );
 						continue;
 					}
-					
+
 					pObj	= CreateObj( D3DDEVICE, pi->m_dwType, pi->m_dwIndex );
-					
+
 					if( pObj == NULL )
 					{
 						FLERROR_LOG( PROGRAM_NAME, _T( "CRespawner::Spawn. CreateObj Failed - SPAWN: %d, %d" ), pi->m_dwType, pi->m_dwIndex );
 						continue;
 					}
-					
+
 					if( pi->m_dwType == OT_ITEM )
 					{
 						FLItemElem* pItemElem	= new FLItemElem;
@@ -556,10 +556,10 @@ u_long CRespawner::Spawn( CWorld* pWorld )
 
 					//_SUN_RESPWANINFO_VER8
 					if( pi->m_dwIndex != 0 ) // If area info is used
-						pObj->m_dwAIInterface = pi->m_dwAI;  //Set as area AI 
-						
+						pObj->m_dwAIInterface = pi->m_dwAI;  //Set as area AI
+
 					if( ( pObj->m_dwAIInterfaceState == 9 || pObj->m_dwAIInterfaceState == 8 ) && pi->m_nMaxcb == 1 )
-						pObj->SetAngle( pi->m_fAngle );					
+						pObj->SetAngle( pi->m_fAngle );
 
 #ifdef __RES0807
 					pi->GetPos( v );
@@ -569,7 +569,7 @@ lbl_retry:
 					pi->GetPos( v ); // Get a random coordinate into v.
 					nAttr	= pWorld->GetHeightAttribute( v.x, v.z );
 
-					if( nAttr == -1 || nAttr == HATTR_NOMOVE || nAttr == nCheckAttr ) 
+					if( nAttr == -1 || nAttr == HATTR_NOMOVE || nAttr == nCheckAttr )
 					{
 						v = pi->m_vPos;
 						if( v == D3DXVECTOR3( 0.0f, 0.0f, 0.0f ) )
@@ -599,14 +599,14 @@ lbl_retry:
 
 					if( dwFlying )
 					{
-						v.y	+= xRandom( 21 );	
+						v.y	+= xRandom( 21 );
 						float y	= pWorld->GetLandHeight( v.x, v.z );
-						if( v.y < y )	
+						if( v.y < y )
 							v.y	= y	+ 10.0f;
 					}
 					else
 					{
-						v.y = pi->m_fY + 1.0f;	// Add a little. Otherwise it may clip through 
+						v.y = pi->m_fY + 1.0f;	// Add a little. Otherwise it may clip through
 						v.y	= pWorld->GetUnderHeight( v );
 					}
 
@@ -635,8 +635,8 @@ lbl_retry:
 									nMaxAttckNum = pi->m_nMaxAttackNum;
 								}
 							}
-						}		
-						
+						}
+
 						if( pObj->GetType() == OT_MOVER && ( pi->m_nActiveAttackNum < nMaxAttckNum ) )
 						{
 							InterlockedIncrement( &pi->m_nActiveAttackNum );
@@ -668,7 +668,7 @@ lbl_retry:
 						InterlockedDecrement( &pi->m_cb );
 #endif // __S1108_BACK_END_SYSTEM
 					}
-				}	// while( cb-- > 0 )					
+				}	// while( cb-- > 0 )
 			} // if( pi->m_cbTime < 0 )
 		} // for( int i = 0; i < nSize; i++ )
 	} // for( int nType = 0; nType < 3; nType++ )

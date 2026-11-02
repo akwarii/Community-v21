@@ -14,8 +14,8 @@
   CtrlId : WIDC_STATIC6 - / 1600
 ****************************************************/
 
-CCollectingWnd::CCollectingWnd() 
-{ 
+CCollectingWnd::CCollectingWnd()
+{
 
 	m_bIsCollecting = false;
 	D3DXMatrixIdentity(&m_matModel);
@@ -27,18 +27,18 @@ CCollectingWnd::CCollectingWnd()
 	m_pTexGauFillNormal = NULL;
 	m_pTexBatt = m_pTexLevel = NULL;
 
-} 
+}
 
 
-CCollectingWnd::~CCollectingWnd() 
-{ 
-} 
+CCollectingWnd::~CCollectingWnd()
+{
+}
 
 
-void CCollectingWnd::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CCollectingWnd::OnDraw( C2DRender* p2DRender )
+{
 //sun: 11, Gathering system
-    if(!g_pPlayer) return;
+	if(!g_pPlayer) return;
 	LPWNDCTRL wndCtrlPic1 = GetWndCtrl( WIDC_PIC1 );
 	LPWNDCTRL wndCtrlPic2 = GetWndCtrl( WIDC_PIC2 );
 
@@ -61,7 +61,7 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 		int 		nWidthClient = lpGauge->rect.Width();
 		int 		nWidth;
 		int			nMax = CCollectingProperty::GetInstance()->GetMaxBattery();
-		float		fRatio = (float)pCollector->m_nHitPoint / (float)nMax; 
+		float		fRatio = (float)pCollector->m_nHitPoint / (float)nMax;
 		int			nBtryRemain = pCollector->m_nHitPoint;
 
 		if(nBtryRemain < 0)  nBtryRemain = 0;
@@ -73,19 +73,19 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 		if(m_nGWidth >= 2)
 		{
 			rect = lpGauge->rect;
-			rectTemp = rect; 
+			rectTemp = rect;
 			rectTemp.right = rectTemp.left + nWidth;
 			ClientToScreen( rectTemp );
 			m_pTheme->MakeGaugeVertex( m_pApp->m_pd3dDevice, &rectTemp, D3DCOLOR_ARGB( 128, 0, 0, 255 ), m_pVBGauge, m_pTexGauFillNormal );
-			m_pTheme->RenderGauge( p2DRender->m_pd3dDevice, m_pVBGauge, m_pTexGauEmptyNormal );	
+			m_pTheme->RenderGauge( p2DRender->m_pd3dDevice, m_pVBGauge, m_pTexGauEmptyNormal );
 		}
 	}
-	
-	
+
+
 
 	LPWNDCTRL lpGauge   = GetWndCtrl( WIDC_GAUGE );
 	DWORD dwColor = D3DCOLOR_ARGB(255, 0, 0, 255 );
-	
+
 	p2DRender->TextOut( lpGauge->rect.left + 5, lpGauge->rect.top, m_pbufText, dwColor, 0x00000000 );
 /*
 	D3DXMATRIX  matView;
@@ -97,7 +97,7 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 	D3DXVECTOR3 vecLookAt;
 	float		fScale	= 1.5f;
 	D3DXVECTOR3 vSrc, vLocal	= D3DXVECTOR3( 0, 0, 0 );
-				
+
 
 	CPoint point	= CPoint( GetWndCtrl( WIDC_CUSTOM1 )->rect.left-12, GetWndCtrl( WIDC_CUSTOM1 )->rect.top-6 );
 	CRect rect		= GetClientRect();
@@ -105,7 +105,7 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 	CRect rectTemp;
 	LPWNDCTRL lpFace = GetWndCtrl( WIDC_CUSTOM1 );
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
-	// Viewport setup 
+	// Viewport setup
 	D3DVIEWPORT9 viewport;
 
 	pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER, 0xffa08080, 1.0f, 0 ) ;
@@ -120,12 +120,12 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 
-	
+
 
 	viewport.X      = p2DRender->m_ptOrigin.x + lpFace->rect.left;
 	viewport.Y      = p2DRender->m_ptOrigin.y + lpFace->rect.top;
@@ -136,7 +136,7 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 
 	pd3dDevice->SetViewport(&viewport);
 
-	// Projection 
+	// Projection
 	D3DXMATRIX matProj;
 	D3DXMatrixIdentity( &matProj );
 	FLOAT fAspect = ((FLOAT)viewport.Width) / (FLOAT)viewport.Height;
@@ -150,7 +150,7 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 	D3DXMatrixIdentity(&matWorld);
 	D3DXMatrixIdentity(&matRot);
 	D3DXMatrixIdentity(&matTrans);
-	
+
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 	vecPos.x = 0.0f;
 	vecPos.y = 1.5f;
@@ -159,20 +159,20 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 	vecLookAt.x = 0.0f;
 	vecLookAt.y = 0.0f;
 	vecLookAt.z = 1.0f;
-	
+
 	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, &D3DXVECTOR3(0.0f,1.0f,0.0f) );
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
-	
+
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-	// Rendering 
+	// Rendering
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 	// CWorld::m_dwBgColor
 	pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER, D3DCOLOR_COLORVALUE(50,50,50,0), 1.0f, 0 ) ;
 	pd3dDevice->Clear(0, NULL, D3DCLEAR_TARGET, D3DCOLOR_COLORVALUE(30,30,30,0), 1.0f, 0 ) ;
-		
+
 	::SetTransformView( matView );
 	::SetTransformProj( matProj );
 	SetDiffuse( 0.0f, 0.0f, 0.0f );
@@ -186,7 +186,7 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 	D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 */
 /* Effect.. there are some problems, so on hold until requested
-	if(m_pSfx) 
+	if(m_pSfx)
 	{
 		CMover* pPlayer	= CMover::GetActiveMover();
 		D3DXVECTOR3 vAdd, vLeft;
@@ -200,7 +200,7 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 		m_pSfx->m_vScale  = D3DXVECTOR3(fScale, fScale, fScale);
 		m_pSfx->m_vRotate = D3DXVECTOR3(D3DXToDegree(m_fAngle), D3DXToDegree(m_fAngle), D3DXToDegree(m_fAngle));
 		if( m_pSfx->Process() )				m_pSfx->m_nCurFrame = 0;
-		if( m_pSfx->m_nCurFrame >= 145 )	m_pSfx->m_nCurFrame = 30; 
+		if( m_pSfx->m_nCurFrame >= 145 )	m_pSfx->m_nCurFrame = 30;
 
 		m_pSfx->Render(pd3dDevice, &matWorld);
 	}
@@ -209,20 +209,20 @@ void CCollectingWnd::OnDraw( C2DRender* p2DRender )
 	if(m_pModel) m_pModel->Render(pd3dDevice, &matWorld);
 	matWorld._42 = 0.0f;
 
-	
+
 
 	pd3dDevice->SetRenderState( D3DRS_ZENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
-	
+
 	m_fAngle += 0.01f;
 	if(m_fAngle > 360.0f)
 	m_fAngle -= 360.0f;
 */
 }
- 
+
 void CCollectingWnd::OnDestroy()
 {
 	int a = 0;
@@ -268,7 +268,7 @@ HRESULT CCollectingWnd::RestoreDeviceObjects()
 	CWndBase::RestoreDeviceObjects();
 	if(!m_pVBGauge)
 	m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, D3DFVF_TEXTUREVERTEX2, D3DPOOL_DEFAULT, &m_pVBGauge, NULL );
-	
+
 	return S_OK;
 }
 
@@ -285,9 +285,9 @@ HRESULT CCollectingWnd::DeleteDeviceObjects()
 	return InvalidateDeviceObjects();
 }
 
-void CCollectingWnd::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CCollectingWnd::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 //sun: 11, Gathering system
 	// Code here
 	if(!g_pPlayer) return;
@@ -295,7 +295,7 @@ void CCollectingWnd::OnInitialUpdate()
 
 	if(pCollector)
 	{
-		
+
 		CWndStatic* pLevel   = (CWndStatic*)GetDlgItem( WIDC_STATIC3 );
 		CWndStatic* pPic1    = (CWndStatic*)GetDlgItem( WIDC_PIC1 );
 		CWndStatic* pPic2    = (CWndStatic*)GetDlgItem( WIDC_PIC2 );
@@ -306,14 +306,14 @@ void CCollectingWnd::OnInitialUpdate()
 		CRect 		rectTemp;
 		int 		nWidthClient= lpGauge->rect.Width();
 		int			nMax		= CCollectingProperty::GetInstance()->GetMaxBattery();
-		int			nRatio		= pCollector->m_nHitPoint / nMax; 
+		int			nRatio		= pCollector->m_nHitPoint / nMax;
 		int			nWidth		= nWidthClient * nRatio;
 		int			nBtryRemain = pCollector->m_nHitPoint;
 
 		if(nBtryRemain < 0)  nBtryRemain = 0;
 		m_BetteryRect	= lpWndCtrl1->rect;
 		m_LevelRect		= lpWndCtrl2->rect;
-		
+
 		if(!m_pVBGauge)
 			m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, D3DFVF_TEXTUREVERTEX2, D3DPOOL_DEFAULT, &m_pVBGauge, NULL );
 
@@ -325,10 +325,10 @@ void CCollectingWnd::OnInitialUpdate()
 		m_texGauFillSmall.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, "GauEmptySmall.bmp" ), 0xffff00ff, TRUE );
 		*/
 		FLSPrintf(m_pbufText, _countof( m_pbufText ), "%d / %d (%d%%)", nBtryRemain, nMax, nRatio * 100);
-		
+
 		m_nGWidth = nWidth;
 		rect = lpGauge->rect;
-		rectTemp = rect; 
+		rectTemp = rect;
 		rectTemp.right = rectTemp.left + nWidth;
 		ClientToScreen( rectTemp );
 
@@ -337,7 +337,7 @@ void CCollectingWnd::OnInitialUpdate()
 		pLevel->SetTitle(szTemp);
 		m_pTexBatt  = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "Icon_ColBattery.tga" )), 0xffff00ff );
 		m_pTexLevel = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, _T( "Icon_ColLevel.tga" )), 0xffff00ff );
-		
+
 		/*
 		if(!m_pModel) m_pModel = new CModelObject;
 		m_pModel = (CModelObject*)prj.m_modelMng.LoadModel( g_Neuz.m_pd3dDevice, OT_ITEM, pCollector->m_dwItemId );
@@ -350,12 +350,12 @@ void CCollectingWnd::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 
-} 
+}
 
-BOOL CCollectingWnd::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CCollectingWnd::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COLLECTING, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
 
 void  CCollectingWnd::Update()
@@ -366,7 +366,7 @@ void  CCollectingWnd::Update()
 
 	if(pCollector)
 	{
-		
+
 		CWndStatic* pLevel   = (CWndStatic*)GetDlgItem( WIDC_STATIC3 );
 
 		char		szTemp[64] = { 0 };
@@ -384,12 +384,12 @@ BOOL CCollectingWnd::Process()
 //---------------------------------------------------------------------------------------------
 // Button setup
 // param	: Has it started?
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CCollectingWnd::SetButtonCaption(bool bIsStart)
 {
 	CWndButton* pWndButton = (CWndButton*)GetDlgItem( WIDC_BUTTON1 );
-	FLERROR_ASSERT_LOG_RETURN( pWndButton, FALSE, _T("[Window Gathering] Button window pointer is invalid.") );		
+	FLERROR_ASSERT_LOG_RETURN( pWndButton, FALSE, _T("[Window Gathering] Button window pointer is invalid.") );
 
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 	{
@@ -416,22 +416,22 @@ BOOL CCollectingWnd::SetButtonCaption(bool bIsStart)
 
 }
 
-BOOL CCollectingWnd::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CCollectingWnd::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CCollectingWnd::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CCollectingWnd::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CCollectingWnd::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CCollectingWnd::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CCollectingWnd::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CCollectingWnd::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CCollectingWnd::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CCollectingWnd::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	//sun: 11, Gathering system
 	if(!g_pPlayer) return FALSE;
 	switch(nID)
@@ -444,24 +444,24 @@ BOOL CCollectingWnd::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				{
 					break;
 				}
-				if(!g_pPlayer->m_pActMover->IsFly())	
+				if(!g_pPlayer->m_pActMover->IsFly())
 					g_DPlay.SendQueryStartCollecting();
 				else
 					g_WndMng.PutString( prj.GetText(TID_GAME_COLLECT_FLY), NULL, 0xffff0000 );
 			}
-			else				
+			else
 				g_DPlay.SendQueryStopCollecting();
 			break;
 	};
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CCollectingWnd::OnEraseBkgnd(C2DRender* p2DRender)
 {
 
 	return CWndBase::OnEraseBkgnd( p2DRender );
-	
+
 }
 
 

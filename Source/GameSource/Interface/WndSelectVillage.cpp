@@ -10,8 +10,8 @@ BOOL CReturnScrollMsgBox::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
 	// If you do not return to the saved location within 4 hours of using the item, the effect of the item
 	//disappears. Do you want to use the item?
-	return CWndMessageBox::Initialize( prj.GetText(TID_GAME_RETURN_USEITEM), 
-	                                   pWndParent, 
+	return CWndMessageBox::Initialize( prj.GetText(TID_GAME_RETURN_USEITEM),
+	                                   pWndParent,
 									   MB_OKCANCEL );
 
 }
@@ -34,38 +34,38 @@ BOOL CReturnScrollMsgBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 		break;
 	}
 	return CWndNeuz::OnChildNotify( message, nID, pLResult );  //??
-} 
+}
 
 
 /*
   WndId : APP_COMM_SELECTVIL
   CtrlId : WIDC_STATIC1
-  CtrlId : WIDC_OK 
-  CtrlId : WIDC_CANCEL 
-  CtrlId : WIDC_EDIT_CHANGENAME 
+  CtrlId : WIDC_OK
+  CtrlId : WIDC_CANCEL
+  CtrlId : WIDC_EDIT_CHANGENAME
 */
 
-CWndSelectVillage::CWndSelectVillage() 
-{ 
+CWndSelectVillage::CWndSelectVillage()
+{
 	m_dwItemId = 0;
-} 
+}
 
-CWndSelectVillage::~CWndSelectVillage() 
-{ 
+CWndSelectVillage::~CWndSelectVillage()
+{
 
-} 
+}
 
-void CWndSelectVillage::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndSelectVillage::OnDraw( C2DRender* p2DRender )
+{
 
-} 
+}
 
-void CWndSelectVillage::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndSelectVillage::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndButton* pWndButton[ 3 ];
-	
+
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_RADIO_FLARIS );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_RADIO_SAINTM );
 	pWndButton[ 2 ] = (CWndButton*)GetDlgItem( WIDC_RADIO_DARKON );
@@ -73,36 +73,36 @@ void CWndSelectVillage::OnInitialUpdate()
 	pWndButton[ 0 ]->SetCheck( TRUE );
 
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndSelectVillage::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSelectVillage::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_COMM_SELECTVIL, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndSelectVillage::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndSelectVillage::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
-void CWndSelectVillage::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+void CWndSelectVillage::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndSelectVillage::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+void CWndSelectVillage::OnLButtonUp( UINT nFlags, CPoint point )
+{
 
-} 
+}
 
-void CWndSelectVillage::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+void CWndSelectVillage::OnLButtonDown( UINT nFlags, CPoint point )
+{
 
-} 
+}
 
 
-BOOL CWndSelectVillage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndSelectVillage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_BUTTON_OK )
 	{
 		UINT nRadios[3] = { WIDC_RADIO_FLARIS, WIDC_RADIO_SAINTM, WIDC_RADIO_DARKON };
@@ -120,6 +120,5 @@ BOOL CWndSelectVillage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 	{
 		Destroy();
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
-
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

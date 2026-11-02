@@ -6,8 +6,8 @@ template < class _Type >
 FLRing< _Type >::
 FLNode::FLNode()
 {
-	m_pRNext			= NULL; 
-	m_pRPrev			= NULL; 
+	m_pRNext			= NULL;
+	m_pRPrev			= NULL;
 }
 
 template < class _Type >
@@ -18,7 +18,7 @@ FLNode::~FLNode()
 }
 
 template < class _Type >
-bool				
+bool
 FLRing< _Type >::
 FLNode::Unlink()
 {
@@ -37,12 +37,12 @@ FLNode::Unlink()
 
 template < class _Type >
 FLRing< _Type >::FLRing()
-{	
-	m_stHeadNode.m_pRPrev	= m_stHeadNode.m_pRNext = &m_stHeadNode; 			
+{
+	m_stHeadNode.m_pRPrev	= m_stHeadNode.m_pRNext = &m_stHeadNode;
 }
 
 template < class _Type >
-FLRing< _Type >::~FLRing() 
+FLRing< _Type >::~FLRing()
 {
 	this->Clear();
 }
@@ -61,18 +61,18 @@ FLRing< _Type >::UnlinkNode( _Type * pObj )
 	if( pObj->m_pRNext == NULL || pObj->m_pRPrev == NULL )
 		return false;
 
-	pObj->m_pRNext->m_pRPrev	= pObj->m_pRPrev; 
-	pObj->m_pRPrev->m_pRNext	= pObj->m_pRNext; 
+	pObj->m_pRNext->m_pRPrev	= pObj->m_pRPrev;
+	pObj->m_pRPrev->m_pRNext	= pObj->m_pRNext;
 
-	pObj->m_pRNext			= NULL; 
-	pObj->m_pRPrev			= NULL; 
+	pObj->m_pRNext			= NULL;
+	pObj->m_pRPrev			= NULL;
 
 	return true;
 }
 
 template < class _Type >
-bool 
-FLRing< _Type >::insertForward( FLNode * pSrc, FLNode * pDest )  	
+bool
+FLRing< _Type >::insertForward( FLNode * pSrc, FLNode * pDest )
 {
 	if( pSrc == NULL || pDest == NULL )
 		return false;
@@ -93,14 +93,14 @@ FLRing< _Type >::insertForward( FLNode * pSrc, FLNode * pDest )
 }
 
 template < class _Type >
-bool 
+bool
 FLRing< _Type >::insertBack( FLNode * pSrc, FLNode * pDest )
 {
 	if( pSrc == NULL || pDest == NULL )
 		return false;
 
 	if( pSrc->m_pRNext == NULL || pSrc->m_pRPrev == NULL )
-		return false;	
+		return false;
 
 	if( pDest->m_pRNext != NULL || pDest->m_pRPrev != NULL )
 		return false;
@@ -116,7 +116,7 @@ FLRing< _Type >::insertBack( FLNode * pSrc, FLNode * pDest )
 
 
 template < class _Type >
-bool					
+bool
 FLRing< _Type >::InsertBack( iterator it, _Type * pDest )
 {
 	if( it._MyNode() == NULL )
@@ -126,7 +126,7 @@ FLRing< _Type >::InsertBack( iterator it, _Type * pDest )
 }
 
 template < class _Type >
-bool					
+bool
 FLRing< _Type >::InsertForward( iterator it, _Type * pDest )
 {
 	if( it._MyNode() == NULL )
@@ -181,14 +181,14 @@ FLRing< _Type >::Tail()
 
 template < class _Type >
 typename FLRing< _Type >::iterator
-FLRing< _Type >::End()	
+FLRing< _Type >::End()
 {
 	return iterator( &m_stHeadNode );
 }
 
 
 template < class _Type >
-typename FLRing< _Type >::iterator				
+typename FLRing< _Type >::iterator
 FLRing< _Type >::Erase( iterator it )
 {
 	FLNode * pNode		= it._MyNode();
@@ -214,4 +214,3 @@ FLRing< _Type >::Clear()
 		UnlinkNode( static_cast< _Type * >( pNode ) );
 	}
 }
-

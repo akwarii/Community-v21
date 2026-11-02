@@ -22,5 +22,3 @@ public:
 	static void				SerializeValue_GlobalDefencePowerBuffReward( CAr & ar, int & nValue );
 	static void				SerializeValue_GlobalAttackPowerBuffReward( CAr & ar, int & nValue );
 };
-
-

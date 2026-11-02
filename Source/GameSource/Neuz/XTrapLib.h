@@ -14,9 +14,9 @@
 #include "xtrap/20110309_B5000012_Xtrap_L_Interface.h"		//Launcher
 #include "xtrap/20110503_522_Xtrap_C_Interface.h"			//Client
 
-//runtime library : multi thread 
+//runtime library : multi thread
 #if ( defined _MT )
-	#if ( defined _DLL ) 
+	#if ( defined _DLL )
 		#pragma comment( lib, "20110503_522_XTrap4Client_mtDll.lib" )				//Must be loaded first because of function duplication with the launcher library.
 		#pragma comment( lib, "20110503_522_XTrap4Client_ClientPart_mtDll.lib" )
 		#pragma comment( lib, "20110503_522_XTrap4Client_ServerPart_mtDll.lib" )
@@ -28,10 +28,10 @@
 		#pragma comment( lib, "20110503_522_XTrap4Client_ServerPart_mt.lib" )
 		#pragma comment( lib, "20110503_522_XTrap_Unipher_mt.lib" )
 		#pragma comment( lib, "20110309_B5000012_XTrap4Launcher_mt.lib" )
-	#endif 
-#else 
+	#endif
+#else
 	#error to do coding
-#endif 
+#endif
 
 void InitXTrap( )
 {
@@ -49,7 +49,7 @@ void InitXTrap( )
 	}
 
 	FLERROR_LOG( PROGRAM_NAME, _T( "XTRAP PATCH ..." ) );
-	XTrap_L_Patch( szArgv, NULL, 60 ); 
+	XTrap_L_Patch( szArgv, NULL, 60 );
 	FLERROR_LOG( PROGRAM_NAME, _T( "XTRAP PATCH OK" ) );
 
 	FLERROR_LOG( PROGRAM_NAME, _T( "XTRAP START" ) );

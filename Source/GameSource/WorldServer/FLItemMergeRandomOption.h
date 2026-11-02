@@ -34,7 +34,7 @@ class FLItemMergeRandomOption : public FLItemMergeBase
 			, ERR_SUCCESS
 			, ERR_FAIL_DESTROY
 			, ERR_FAIL_PROTECT
-			, ERR_VALID_STATE				// 
+			, ERR_VALID_STATE				//
 			, ERR_USER_INVALID				// Strange user
 			, ERR_ITEM_INVALID				// Strange item
 			, ERR_DATA_INVALID				// Packet data error
@@ -56,4 +56,3 @@ class FLItemMergeRandomOption : public FLItemMergeBase
 
 
 #endif // __FLITEMMERGERANDOMOPTION_H__
-

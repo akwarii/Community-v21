@@ -137,13 +137,13 @@ int	Stat::GetVirtualJob( int job )
 	int virtualJobBase = 0;
 	if( job < MAX_PROFESSIONAL )
 		virtualJobBase = MAX_PROFESSIONAL;
-	else if( job < MAX_MASTER )							
+	else if( job < MAX_MASTER )
 		virtualJobBase = MAX_MASTER;
 	else if( job < MAX_HERO )
 		virtualJobBase = MAX_HERO;
 	else if( job < MAX_LEGEND_HERO )
 		virtualJobBase = MAX_LEGEND_HERO;
-	
+
 	return job - ( virtualJobBase - MAX_PROFESSIONAL );
 }
 

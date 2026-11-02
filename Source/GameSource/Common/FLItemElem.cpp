@@ -39,7 +39,7 @@ void	FLItemElem::constructor()
 #endif	// __CLIENT
 
 	m_byItemResist = SAI79::NO_PROP;
-	m_nResistAbilityOption = 0;	
+	m_nResistAbilityOption = 0;
 	m_nResistSMItemId = 0;
 
 #ifdef __WORLDSERVER
@@ -67,7 +67,7 @@ void	FLItemElem::constructor()
 void	FLItemElem::Serialize( CAr & ar ) const
 {
 	FLItemBase::Serialize( ar );
-	
+
 	ar << m_nItemNum;
 	ar << m_nRepairNumber << m_nHitPoint;
 	ar << m_nRepair;
@@ -105,7 +105,7 @@ void	FLItemElem::Serialize( CAr & ar ) const
 	ar << m_bCombined;
 	ar << m_dwCombinedAddDamage;
 	ar << m_wCombinedRandomOptionOriginID;
-	
+
 	m_kPiercingOption.SerializeAllPiercingOption( ar );
 	m_kRandomOption.SerializeAllRandomOptionExtension( ar );
 }
@@ -113,22 +113,22 @@ void	FLItemElem::Serialize( CAr & ar ) const
 void	FLItemElem::Deserialize( CAr & ar )
 {
 	FLItemBase::Deserialize( ar );
-	
+
 	ar >> m_nItemNum;
 	ar >> m_nRepairNumber ;
 	ar >> m_nHitPoint;
 	ar >> m_nRepair;
 	ar >> m_byFlag;
 	ar >> m_nAbilityOption;
-	ar >> m_idGuild;		
-	ar >> m_byItemResist;	
-	ar >> m_nResistAbilityOption ;	
+	ar >> m_idGuild;
+	ar >> m_byItemResist;
+	ar >> m_nResistAbilityOption ;
 	ar >> m_nResistSMItemId;
 	ar >> m_bCharged;
 
 	ar >> m_dwKeepTime;
 
-	if( m_dwKeepTime ) 
+	if( m_dwKeepTime )
 	{
 		time_t t;
 		ar >> t;
@@ -154,7 +154,7 @@ void	FLItemElem::Deserialize( CAr & ar )
 	ar >> m_bCombined;
 	ar >> m_dwCombinedAddDamage;
 	ar >> m_wCombinedRandomOptionOriginID;
-	
+
 	m_kPiercingOption.DeserializeAllPiercingOption( ar );
 	m_kRandomOption.DeserializeAllRandomOptionExtension( ar );
 
@@ -223,7 +223,7 @@ FLItemElem& FLItemElem::operator =( const FLItemElem & ie )
 	m_bCombined							= ie.m_bCombined;
 	m_dwCombinedAddDamage				= ie.m_dwCombinedAddDamage;
 	m_wCombinedRandomOptionOriginID		= ie.m_wCombinedRandomOptionOriginID;
-	
+
 	m_kPiercingOption					= ie.m_kPiercingOption;
 	m_kRandomOption						= ie.m_kRandomOption;
 
@@ -241,7 +241,7 @@ BOOL FLItemElem::IsCharged()
 
 #if defined( __WORLDSERVER ) || defined (__CLIENT )
 BOOL	FLItemElem::IsAccessory( void )
-{	
+{
 	return CAccessoryProperty::GetInstance()->IsAccessory( m_dwItemId );
 }
 
@@ -351,13 +351,13 @@ int FLItemElem::GetGemAvail( int nAblity )
 DWORD	FLItemElem::GetMinAddDamage()
 {
 	DWORD dwMinAddDamage = 0;
-	
+
 	const int nAbilityOption = GetAbilityOption();
 	if( nAbilityOption > 0 )
 	{
 		float fFactor = 1.0f;
 		const int nValue = prj.GetExpUpItem( this, nAbilityOption ) + 100;
-		
+
 		fFactor = fFactor * ( static_cast<float>( nValue ) / 100.0f );
 
 		const DWORD dwMinDamage		= static_cast<DWORD>( static_cast<float>( GetProp()->dwAbilityMin * 2 ) * fFactor );
@@ -371,7 +371,7 @@ DWORD	FLItemElem::GetMinAddDamage()
 #endif // defined( __WORLDSERVER ) || defined (__CLIENT )
 
 BOOL	FLItemElem::IsExpiring( void )
-{	
+{
 	if( m_dwKeepTime )
 	{
 		if( time_null() > (time_t)m_dwKeepTime )
@@ -427,7 +427,7 @@ BOOL FLItemElem::IsDiceRefineryAble( PT_ITEM_SPEC pProp )
 		pProp->dwItemKind2 == IK2_WEAPON_DIRECT ||
 		pProp->dwItemKind2 == IK2_ARMORETC )
 		return TRUE;
-					
+
 	return FALSE;
 }
 
@@ -444,7 +444,7 @@ BOOL FLItemElem::IsEleRefineryAble( PT_ITEM_SPEC pProp )
 		pProp->dwItemKind2 == IK2_WEAPON_MAGIC ||
 		pProp->dwItemKind2 == IK2_WEAPON_DIRECT )
 		return TRUE;
-	
+
 	return FALSE;
 }
 
@@ -479,7 +479,7 @@ BOOL FLItemElem::IsOwnState( void )
 		return TRUE;
 	}
 
-// 
+//
 
 	if( IsSetRandomOptionExtension() == true && ( pItemProp->IsCostumeParts() == TRUE || pItemProp->IsEatPet() == TRUE ) )
 	{
@@ -651,7 +651,7 @@ BOOL FLItemElem::IsPierceAble( DWORD dwTargetItemKind3, BOOL bSize )
 	size_t nPiercedSize = GetGeneralPiercingSize();
 	if( bSize ) // When increasing the piercing size
 		nPiercedSize++;
-	
+
 	if( GetProp()->dwItemKind3 == IK3_SUIT )
 	{
 		if( nPiercedSize <= MAX_PIERCING_SUIT )
@@ -679,7 +679,7 @@ BOOL FLItemElem::IsPierceAble( DWORD dwTargetItemKind3, BOOL bSize )
 			}*/
 		}
 	}
-	
+
 	else if( GetProp()->dwItemKind3 == IK3_SHIELD
 		|| GetProp()->dwItemKind2 == IK2_WEAPON_DIRECT
 		|| GetProp()->dwItemKind2 == IK2_WEAPON_MAGIC
@@ -1343,13 +1343,13 @@ void	FLItemElem::LogItemElem( TCHAR* pszLog, size_t nSize ) const
 	FLSPrintf( pszLog, nSize, "%s, m_nRepairNumber(%d)", pszLog, m_nRepairNumber );
 	FLSPrintf( pszLog, nSize, "%s, m_nRepair(%d)", pszLog, m_nRepair );
 	FLSPrintf( pszLog, nSize, "%s, m_bTranformVisPet(%d)", pszLog, m_bTranformVisPet );
-	
+
 	FLSPrintf( pszLog, nSize, "%s, UltimatePiercingSize(%d)", pszLog, GetUltimatePiercingSize() );
 	for( size_t Nth = 0; Nth < MAX_PIERCING_ULTIMATE; ++Nth )
 	{
 		FLSPrintf( pszLog, nSize, "%s, UltimatePiercingItemID_%d(%d)", pszLog, Nth, GetUltimatePiercingItemID( Nth ) );
 	}
-	
+
 	FLSPrintf( pszLog, nSize, "%s, GeneralPiercingSize(%d)", pszLog, GetGeneralPiercingSize() );
 	for( size_t Nth = 0; Nth < MAX_PIERCING; ++Nth )
 	{
@@ -1371,12 +1371,12 @@ void	FLItemElem::LogItemElem( TCHAR* pszLog, size_t nSize ) const
 		FLSPrintf( pszLog, nSize, "%s, PetExp(%d)", pszLog, m_pPet->GetExp() );
 		FLSPrintf( pszLog, nSize, "%s, PetEnergy(%d)", pszLog, m_pPet->GetEnergy() );
 		FLSPrintf( pszLog, nSize, "%s, PetLife(%d)", pszLog, m_pPet->GetLife() );
-		
+
 		for( BYTE byLevel = PL_D; byLevel < m_pPet->GetLevel(); ++byLevel )
 		{
 			FLSPrintf( pszLog, nSize, "%s, PetAvailLevel_%d(%d)", pszLog, byLevel, m_pPet->GetAvailLevel( byLevel ) );
 		}
-		
+
 		FLSPrintf( pszLog, nSize, "%s, PetName = %s", pszLog, m_pPet->GetName() );
 	}
 
@@ -1384,14 +1384,14 @@ void	FLItemElem::LogItemElem( TCHAR* pszLog, size_t nSize ) const
 	FLSPrintf( pszLog, nSize, "%s, m_nLevelDown(%d)", pszLog, m_nLevelDown );
 	FLSPrintf( pszLog, nSize, "%s, m_wRandomOptionOriginID(%d)", pszLog, m_wRandomOptionOriginID );
 	FLSPrintf( pszLog, nSize, "%s, RandomOptionExtensionFlag(%d)", pszLog, GetRandomOptionExtensionFlag() );
-	
+
 	FLSPrintf( pszLog, nSize, "%s, RandomOptionExtensionSize(%d)", pszLog, GetRandomOptionExtensionSize() );
 	for( size_t Nth = 0; Nth < MAX_RANDOMOPTION_DB_COLUMN; ++Nth )
 	{
 		FLSPrintf( pszLog, nSize, "%s, RandomOptionExtensionDstID_%d(%d)", pszLog, Nth, GetRandomOptionExtensionDstID( Nth*2, Nth*2+1 ) );
 		FLSPrintf( pszLog, nSize, "%s, RandomOptionExtensionAdjValue_%d(%d)", pszLog, Nth, GetRandomOptionExtensionAdjValue( Nth*2, Nth*2+1 ) );
 	}
-	
+
 	if( _GetContentState( CT_DB_ITEM_EXTEND ) == CS_VER1 )
 	{
 		FLSPrintf( pszLog, nSize, "%s, m_idGuild(%d)", pszLog, m_idGuild );
@@ -1404,7 +1404,7 @@ void	FLItemElem::LogItemElem( TCHAR* pszLog, size_t nSize ) const
 		{
 			FLSPrintf( pszLog, nSize, "%s, m_dwCombinedAddDamage(%d)", pszLog, m_dwCombinedAddDamage );
 			FLSPrintf( pszLog, nSize, "%s, m_wCombinedRandomOptionOriginID(%d)", pszLog, m_wCombinedRandomOptionOriginID );
-			
+
 			FLSPrintf( pszLog, nSize, "%s, CombinedGeneralPiercingSize(%d)", pszLog, GetCombinedGeneralPiercingSize() );
 			for( size_t Nth = 0; Nth < MAX_PIERCING; ++Nth )
 			{

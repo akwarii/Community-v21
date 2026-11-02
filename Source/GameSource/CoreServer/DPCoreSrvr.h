@@ -24,7 +24,7 @@ public:
 	// Constructions
 	CDPCoreSrvr();
 	virtual	~CDPCoreSrvr();
-	
+
 	// Operations
 	virtual void	SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID idFrom );
 	virtual void	UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID idFrom );
@@ -127,7 +127,7 @@ public:
 	void	SendAddGuildMember( const GUILD_MEMBER_INFO & info, u_long idGuild );
 	void	SendRemoveGuildMember( u_long idMember, u_long idGuild );
 	void	SendGuildMemberLv( u_long idPlayer, int nMemberLv, u_long idGuild );
-	
+
 	void	SendGuildClass( u_long idPlayer, int nClass, u_long idGuild );
 	void	SendGuildNickName( u_long idPlayer, LPCTSTR strNickName, u_long idGuild );
 	void	SendGuildMemberLogOut( u_long idGuild, u_long idPlayer );
@@ -137,7 +137,7 @@ public:
 	void	SendGuildSetName( u_long idGuild, const char * lpszGuild , u_long idPlayer = 0, BYTE nId = 0xff, BYTE nError = 0 );
 
 	void	SendAddVoteResult( VOTE_INSERTED_INFO& info );
-	void	SendAddRemoveVote( u_long idGuild, u_long idVote );		
+	void	SendAddRemoveVote( u_long idGuild, u_long idVote );
 	void	SendAddCloseVote( u_long idGuild, u_long idVote );
 	void	SendAddCastVote( u_long idGuild, u_long idVote, BYTE cbSelection );
 
@@ -154,7 +154,7 @@ public:
 	void	SendSetFriendState( u_long uidPlayer, DWORD dwState );
 	void	SendChangeLeader( u_long uPartyId, u_long uidChangeLeader );
 	void	SendFriendInterceptState( u_long uIdPlayer, u_long uIdFriend );
-		
+
 	void	OnAddFriendNameReqest( CAr & ar, DPID, DPID, DPID, u_long );
 	void	OnBlock( CAr & ar, DPID, DPID, DPID, u_long );
 
@@ -215,7 +215,7 @@ inline DPID CDPCoreSrvr::GetWorldSrvrDPID( u_long uIdofMulti, DWORD dwWorldID, c
 		if( pServer->GetIdofMulti() == uIdofMulti && pServer->IsUnderJurisdiction( dwWorldID, vPos ) )
 			return (DPID)i->first;
 	}
-	return DPID_UNKNOWN;	
+	return DPID_UNKNOWN;
 }
 
 inline u_long CDPCoreSrvr::GetIdofMulti( DPID dpid )

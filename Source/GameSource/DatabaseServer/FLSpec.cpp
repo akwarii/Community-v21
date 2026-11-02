@@ -36,8 +36,8 @@ BOOL FLSpec::Load_CooperativeContributions()
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );
 
 	CFileIO kFile;
-	if( kFile.Open( szFullPath, "rb" ) == FALSE 
-		|| kFile.GetLength() == 0 ) 
+	if( kFile.Open( szFullPath, "rb" ) == FALSE
+		|| kFile.GetLength() == 0 )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
 		return FALSE;
@@ -71,4 +71,3 @@ void FLSpec::TrySend_CooperativeContributions( const DPID dpid )
 	out.Write( m_pCooperativeContributions_Buffer, m_nCooperativeContributions_BufferSize );
 	SEND( out, CDPTrans::GetInstance(), dpid );
 }
-

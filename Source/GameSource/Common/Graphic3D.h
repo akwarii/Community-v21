@@ -6,8 +6,8 @@
 
 struct FVF_3DVERTEX
 {
-    D3DXVECTOR3 vPos;	// The 3D position for the vertex
-    DWORD		dwColor;		// The vertex color
+	D3DXVECTOR3 vPos;	// The 3D position for the vertex
+	DWORD		dwColor;		// The vertex color
 };
 
 #define		MAX_3DVERTEX		1024
@@ -39,4 +39,3 @@ extern CGraphic3D	g_Grp3D;
 
 
 #endif
-

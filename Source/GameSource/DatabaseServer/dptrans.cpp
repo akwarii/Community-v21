@@ -41,7 +41,7 @@ CDPTrans::CDPTrans()
 :m_bPCBangApply( TRUE )
 {
 	ON_MSG( PACKETTYPE_JOIN, OnJoin );
-	ON_MSG( PACKETTYPE_SAVE_PLAYER, OnSavePlayer ); 
+	ON_MSG( PACKETTYPE_SAVE_PLAYER, OnSavePlayer );
 	ON_MSG( PACKETTYPE_SAVE_CONCURRENT_USER_NUMBER, OnSaveConcurrentUserNumber );
 
 	ON_MSG( PACKETTYPE_LOG_PLAY_CONNECT, OnLogPlayConnect );
@@ -82,7 +82,7 @@ CDPTrans::CDPTrans()
 	ON_MSG( PACKETTYPE_QUERYMAILBOX_COUNT, OnQueryMailBoxCount );
 	ON_MSG( PACKETTYPE_QUERYMAILBOX_REQ, OnQueryMailBoxReq );
 	//////////////////////////////////////////////////////////////////////////
-	
+
 
 	ON_MSG( PACKETTYPE_QUERYPOSTMAIL, OnQueryPostMail );
 	ON_MSG( PACKETTYPE_QUERYREMOVEMAIL, OnQueryRemoveMail );
@@ -104,7 +104,7 @@ CDPTrans::CDPTrans()
 	ON_MSG( PACKETTYPE_LOG_EXPBOX, OnLogExpBox );
 
 	ON_MSG( PACKETTYPE_CALL_USP_PET_LOG, OnCalluspPetLog );
-	
+
 	ON_MSG( PACKETTYPE_EVENTLUA_CHANGED, OnEventLuaChanged);
 
 	ON_MSG( PACKETTYPE_EVE_RECOMMEND, OnEveRecommend );
@@ -235,7 +235,7 @@ CDPTrans::CDPTrans()
 
 	ON_MSG( PACKETTYPE_CONSIGNMENT_SALE_GET_REGISTED_COUNT_REQ, OnConsignmentSale_GetRegistedCount );
 	ON_MSG( PACKETTYPE_CONSIGNMENT_SALE_CHECK_REGISTED_COUNT_REQ, OnConsignmentSale_CheckRegistedCount );
-	
+
 	ON_MSG( PACKETTYPE_CONSIGNMENT_SALE_REGIST_REQ, OnConsignmentSale_RegistReq );
 	ON_MSG( PACKETTYPE_CONSIGNMENT_SALE_CANCEL_REGISTED_REQ, OnConsignmentSale_CancelRegistedReq );
 	ON_MSG( PACKETTYPE_CONSIGNMENT_SALE_REGISTED_INFO_LIST_REQ, OnConsignmentSale_RegistedInfoListReq );
@@ -292,12 +292,12 @@ void CDPTrans::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID 
 	CAr ar( (LPBYTE)lpMsg + ( nSize + nSize ), dwMsgSize - ( nSize + nSize ) );
 	GETTYPE( ar );
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
-	
+
 	if( pfn ) {
 		( this->*( pfn ) )( ar, idFrom, *(UNALIGNED LPDPID)lpMsg, *(UNALIGNED LPDPID)( (LPBYTE)lpMsg + nSize ), (LPBYTE)lpMsg + nSize + nSize + nSize, dwMsgSize - ( nSize + nSize + nSize ) );
 	}
 	else {
-	
+
 	}
 }
 
@@ -555,7 +555,7 @@ void CDPTrans::SendMonsterPropSetting( BOOL bFirst, DPID dpid )
 			ar << prj.m_aAddProp[ i ].nPenya;
 		}
 	}
-	
+
 	ar << prj.m_nRemoveMonsterPropSize;
 	for( int i = 0 ; i < prj.m_nRemoveMonsterPropSize ; ++i )
 	{
@@ -598,8 +598,8 @@ void CDPTrans::OnJoin( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYT
 	toA.m_kAccount				= fromW.m_kAccount;
 	toA.m_kDpids.dpid			= dpid;
 	toA.m_kDpids.dpidCache		= dpidCache;
-	toA.m_kDpids.dpidUser		= dpidUser;	
-	
+	toA.m_kDpids.dpidUser		= dpidUser;
+
 	g_dpAccountClient.SendPacket( &toA );
 }
 
@@ -810,7 +810,7 @@ void CDPTrans::OnLogQuest( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID dpidUse
 	lpDbOverlappedPlus->dpidCache	= dpidCache;
 	lpDbOverlappedPlus->dpidUser	= dpidUser;
 	lpDbOverlappedPlus->nQueryMode	= LOG_QUEST;
-	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );	
+	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );
 }
 
 void CDPTrans::OnChangeBankPass( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
@@ -821,7 +821,7 @@ void CDPTrans::OnChangeBankPass( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID d
 	lpDbOverlappedPlus->dpidCache	= dpidCache;
 	lpDbOverlappedPlus->dpidUser	= dpidUser;
 	lpDbOverlappedPlus->nQueryMode	= CHANGE_BANKPASS;
-	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );	
+	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );
 }
 
 void CDPTrans::OnGammaChat( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
@@ -832,7 +832,7 @@ void CDPTrans::OnGammaChat( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID dpidUs
 	lpDbOverlappedPlus->dpidCache	= dpidCache;
 	lpDbOverlappedPlus->dpidUser	= dpidUser;
 	lpDbOverlappedPlus->nQueryMode	= GAMEMA_CHAT;
-	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );		
+	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );
 }
 
 void CDPTrans::OnLogPkPvp( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
@@ -1044,7 +1044,7 @@ void CDPTrans::OnQueryMailBoxCount( CAr & ar, DPID dpid, DPID /*dpidCache*/, DPI
 
 	CMailBox* pMailBox	= NULL;
 	pMailBox = pPost->GetMailBox( idReceiver );
-	
+
 	if( pMailBox != NULL )
 	{
 		SendMailBox( pMailBox, dpid );
@@ -1264,13 +1264,13 @@ void CDPTrans::SendInGuildCombat( u_long idGuild, DWORD dwPenya, DWORD dwExistin
 	ar << idGuild;
 	ar << dwPenya;
 	ar << dwExistingPenya;
-	SEND( ar, this, DPID_ALLPLAYERS );	
+	SEND( ar, this, DPID_ALLPLAYERS );
 }
 void CDPTrans::SendOutGuildCombat( u_long idGuild )
 {
 	BEFORESENDDUAL( ar, PACKETTYPE_OUT_GUILDCOMBAT, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << idGuild;
-	SEND( ar, this, DPID_ALLPLAYERS );	
+	SEND( ar, this, DPID_ALLPLAYERS );
 }
 void CDPTrans::SendResultGuildCombat( void )
 {
@@ -1280,13 +1280,13 @@ void CDPTrans::SendResultGuildCombat( void )
 	ar << g_DbManager.m_nWinGuildCount;
 	ar << g_DbManager.m_uBestPlayer;
 	g_DbManager.SerializeResultValue( ar );
-	SEND( ar, this, DPID_ALLPLAYERS );	
+	SEND( ar, this, DPID_ALLPLAYERS );
 }
 void CDPTrans::SendPlayerPointGuildCombat( void )
 {
 	BEFORESENDDUAL( ar, PACKETTYPE_PLAYERPOINT_GUILDCOMBAT, DPID_UNKNOWN, DPID_UNKNOWN );
 	g_DbManager.SerializePlayerPoint( ar );
-	SEND( ar, this, DPID_ALLPLAYERS );	
+	SEND( ar, this, DPID_ALLPLAYERS );
 }
 void CDPTrans::SendGetPenyaGuildGC( u_long uidPlayer, int nGuildCombatID, u_long uidGuild )
 {
@@ -1294,7 +1294,7 @@ void CDPTrans::SendGetPenyaGuildGC( u_long uidPlayer, int nGuildCombatID, u_long
 	ar << uidPlayer;
 	ar << nGuildCombatID;
 	ar << uidGuild;
-	SEND( ar, this, DPID_ALLPLAYERS );	
+	SEND( ar, this, DPID_ALLPLAYERS );
 }
 void CDPTrans::SendGetPenyaPlayerGC( u_long uidPlayer, int nGuildCombatID, u_long uidGuild )
 {
@@ -1302,20 +1302,20 @@ void CDPTrans::SendGetPenyaPlayerGC( u_long uidPlayer, int nGuildCombatID, u_lon
 	ar << uidPlayer;
 	ar << nGuildCombatID;
 	ar << uidGuild;
-	SEND( ar, this, DPID_ALLPLAYERS );	
+	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
 void CDPTrans::SendContinueGC()
 {
 	BEFORESENDDUAL( ar, PACKETTYPE_CONTINUE_GUILDCOMBAT, DPID_UNKNOWN, DPID_UNKNOWN );
-	SEND( ar, this, DPID_ALLPLAYERS );	
+	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
 void CDPTrans::SendQueryRemoveGuildBankTbl( int nNo, u_long idGuild, DWORD dwItemId, SERIALNUMBER iSerialNumber, DWORD dwItemNum )
 {
 	BEFORESENDDUAL( ar, PACKETTYPE_QUERY_REMOVE_GUILD_BANK_TBL, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << nNo << idGuild << dwItemId << iSerialNumber << dwItemNum;
-	SEND( ar, this, DPID_ALLPLAYERS );	
+	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
 void CDPTrans::OnQueryRemoveGuildBankTbl( CAr & /*ar*/, DPID, DPID, DPID, LPBYTE lpBuf, u_long uBufSize )
@@ -1372,7 +1372,7 @@ void CDPTrans::OnEveRecommend( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, 
 	LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus = g_DbManager.AllocRequest();
 	g_DbManager.MakeRequest( lpDbOverlappedPlus, lpBuf, uBufSize );
 	lpDbOverlappedPlus->nQueryMode	= RECOMMEND_EVE;
-	PostQueuedCompletionStatus( g_DbManager.m_hIOCPGuild, 1, NULL, &lpDbOverlappedPlus->Overlapped );	
+	PostQueuedCompletionStatus( g_DbManager.m_hIOCPGuild, 1, NULL, &lpDbOverlappedPlus->Overlapped );
 }
 
 void CDPTrans::OnCalluspLoggingQuest( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE lpBuf, u_long uBufSize )
@@ -1466,7 +1466,7 @@ void CDPTrans::OnGC1to1StateToDBSrvr( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCa
 }
 
 void CDPTrans::OnGC1to1Tender( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE lpBuf, u_long uBufSize )
-{	
+{
 	LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus		= g_DbManager.AllocRequest();
 	g_DbManager.MakeRequest( lpDbOverlappedPlus, lpBuf, uBufSize );
 	lpDbOverlappedPlus->nQueryMode	= GC1TO1_TENDER;
@@ -1512,7 +1512,7 @@ void CDPTrans::OnUpdatePlayerData( CAr & ar, DPID /*dpid*/, DPID /*dpidCache*/, 
 		pPlayerDataCenter->m_Access.Leave();
 		return;
 	}
-	
+
 	pPlayerData->data.nJob	= data.nJob;
 	pPlayerData->data.nLevel	= data.nLevel;
 	pPlayerData->data.nSex	= data.nSex;
@@ -1637,7 +1637,7 @@ void CDPTrans::OnLEventInitialize( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache
 {	// Request the lord thread to reset the lord event
 	FLTRACE_LOG( PROGRAM_NAME, _T( "CDPTrans::OnLEventInitialize()" ) );
 	CTLord::Instance()->PostRequest( CTLord::eLEventInitialize, lpBuf, uBufSize );
-}								 
+}
 
 // operator commands
 void CDPTrans::OnElectionProcess( CAr & ar, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
@@ -1777,7 +1777,7 @@ void CDPTrans::OnSecretRoomClosed( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache
 }
 
 void CDPTrans::SendSecretRoomInfoClear( DPID dpId )
-{	
+{
 	BEFORESENDDUAL( ar, PACKETTYPE_SECRETROOM_INFO_CLEAR, DPID_UNKNOWN, DPID_UNKNOWN );
 	SEND( ar, this, dpId );
 }
@@ -2007,7 +2007,7 @@ void CDPTrans::OnLogInstanceDungeon( CAr & /*ar*/, DPID dpid, DPID dpidCache, DP
 	lpDbOverlappedPlus->dpidCache	= dpidCache;
 	lpDbOverlappedPlus->dpidUser	= dpidUser;
 	lpDbOverlappedPlus->nQueryMode	= LOG_INSTANCEDUNGEON;
-	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );	
+	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );
 }
 
 void CDPTrans::OnQuizEventOpen( CAr & /*ar*/, DPID dpid, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE lpBuf, u_long uBufSize )
@@ -2069,7 +2069,7 @@ void CDPTrans::OnErrorLog( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID dpidUse
 	lpDbOverlappedPlus->dpidCache	= dpidCache;
 	lpDbOverlappedPlus->dpidUser	= dpidUser;
 	lpDbOverlappedPlus->nQueryMode	= LOG_ERROR;
-	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );	
+	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );
 }
 
 void CDPTrans::OnBuyGuildHouse( CAr & /*ar*/, DPID dpid, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE lpBuf, u_long uBufSize )
@@ -2090,7 +2090,7 @@ void CDPTrans::OnLogGuildFurniture( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPI
 	lpDbOverlappedPlus->dpidCache	= dpidCache;
 	lpDbOverlappedPlus->dpidUser	= dpidUser;
 	lpDbOverlappedPlus->nQueryMode	= LOG_GUILDFURNITURE;
-	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );	
+	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );
 }
 
 #ifdef __GUILD_HOUSE_MIDDLE
@@ -2176,7 +2176,7 @@ void	CDPTrans::OnCouponNumber( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID dpi
 	lpDbOverlappedPlus->dpidCache	= dpidCache;
 	lpDbOverlappedPlus->dpidUser	= dpidUser;
 	lpDbOverlappedPlus->nQueryMode	= QM_QUERY_COUPON_NUMBER;
-	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );	
+	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );
 }
 
 void	CDPTrans::SendCouponNumber( const PT_PACKET_COUPON_NUMBER ptCouponNumber, DPID dpid )
@@ -2198,7 +2198,7 @@ void	CDPTrans::OnSerialNumberReq( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID 
 	lpDbOverlappedPlus->dpidCache	= dpidCache;
 	lpDbOverlappedPlus->dpidUser	= dpidUser;
 	lpDbOverlappedPlus->nQueryMode	= QM_QUERY_SERIALNUMBER;
-	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );	
+	PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );
 }
 
 void	CDPTrans::SendSerialNumberAck( const PT_PACKET_SERIALNUMBER_ACK ptSerialNumber, DPID dpid )
@@ -2296,7 +2296,7 @@ void CDPTrans::OnConsignmentSale_GetRegistedCount( CAr & /*ar*/, DPID dpid, DPID
 void CDPTrans::OnConsignmentSale_CheckRegistedCount( CAr & /*ar*/, DPID dpid, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE lpBuf, u_long uBufSize )
 {
 	using namespace nsConsignmentSale;
-	
+
 	CAr recv( lpBuf, uBufSize );
 	FLPacketWDB_CheckRegistedCountReq req;
 	req.Deserialize( recv );
@@ -2304,7 +2304,7 @@ void CDPTrans::OnConsignmentSale_CheckRegistedCount( CAr & /*ar*/, DPID dpid, DP
 	FLDBConsignmentSale::FLRegistCount kRegistCount = DB_CONSIGNMENT_SALE()._SendGetRegistedCount( dpid, req.m_uPlayerID, req );
 
 	//FLPacketWDB_CheckRegistedCountAck ack;
-	//	
+	//
 
 }
 
@@ -2349,7 +2349,7 @@ void CDPTrans::OnConsignmentSale_GetPriceReq( CAr & /*ar*/, DPID dpid, DPID /*dp
 {
 	using namespace nsConsignmentSale;
 
-    CAr recv( lpBuf, uBufSize );
+	CAr recv( lpBuf, uBufSize );
 	FLPacketWDB_GetPriceReq req;
 	req.Deserialize( recv );
 
@@ -2357,11 +2357,11 @@ void CDPTrans::OnConsignmentSale_GetPriceReq( CAr & /*ar*/, DPID dpid, DPID /*dp
 	ack.m_eResult			= FLPacketWDB_GetPriceAck::E_SUCCESS;
 	ack.m_uPlayerID			= req.m_uPlayerID;
 	ack.m_u64SaleSRL		= req.m_u64SaleSRL;
-	
+
 
 	//If someone is using it
 	if( DB_CONSIGNMENT_SALE()._AddReserve( req.m_u64SaleSRL ) == false )
-	{	
+	{
 		ack.m_eResult			= FLPacketWDB_GetPriceAck::E_BUSY;		//@@@@@@@@@@@@@@Already purchasing.
 		CDPTrans::GetInstance()->SendPacket( dpid, &ack );
 		return;
@@ -2381,7 +2381,7 @@ void CDPTrans::OnConsignmentSale_GetPriceReq( CAr & /*ar*/, DPID dpid, DPID /*dp
 	{
 		DB_CONSIGNMENT_SALE()._RemoveReserve( req.m_u64SaleSRL );
 
-		ack.m_eResult			= FLPacketWDB_GetPriceAck::E_CANNOT_BUY_SAME_OWNER_ITEM;	
+		ack.m_eResult			= FLPacketWDB_GetPriceAck::E_CANNOT_BUY_SAME_OWNER_ITEM;
 		CDPTrans::GetInstance()->SendPacket( dpid, &ack );
 		return;
 	}
@@ -2419,14 +2419,14 @@ void CDPTrans::OnConsignmentSale_CollectSaleGoldReq( CAr & ar, DPID dpid, DPID d
 
 	FLPacketWDB_CollectSaleGoldReq req;
 	req.Deserialize( ar );
-	
+
 	DEBUG_ASSERT( req.m_szPlayerName[ 0 ] != '\0' );
 	CHARACTER_DB().PostQueryCommand( req.m_szPlayerName[ 0 ], new FLQuery_CollectSaleGold( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) );
 }
 
 void CDPTrans::OnConsignmentSale_SearchReq( CAr & /*ar*/, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize )
 {
-	using namespace nsConsignmentSale;		
+	using namespace nsConsignmentSale;
 	CHARACTER_DB().PostQueryCommand( dpidUser/*Synchronization is not needed*/, new FLQuery_Search( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) );
 }
 
@@ -2436,7 +2436,7 @@ void CDPTrans::OnConsignmentSale_SaleGoldInfoListReq( CAr & ar, DPID dpid, DPID 
 
 	FLPacketWDB_SaleGoldInfoListReq req;
 	req.Deserialize( ar );
-	
+
 	DEBUG_ASSERT( req.m_szPlayerName[ 0 ] != '\0' );
 	CHARACTER_DB().PostQueryCommand( req.m_szPlayerName[ 0 ], new FLQuery_SaleGoldInfoList( dpid, dpidCache, dpidUser, lpBuf, uBufSize ) );
 }

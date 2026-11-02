@@ -20,10 +20,10 @@ public:
 	static BOOL GetText (LPSTR lpszBuffer,
 						 int nBufSize,
 						 HWND hWnd = NULL);
-	
+
 	static BOOL GetTextLength (DWORD *pnSize,
 							   HWND hWnd = NULL);
-	
+
 	static BOOL SetText (LPCTSTR lpszBuffer,
 						 HWND hWND = NULL);
 };

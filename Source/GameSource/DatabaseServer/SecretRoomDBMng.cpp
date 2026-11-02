@@ -55,7 +55,7 @@ void CSecretRoomDbController::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCom
 				CAr ar( pov->lpBuf, pov->uBufSize );
 				BYTE nContinent; DWORD dwGuildId; int nPenya;
 				ar >> nContinent >> dwGuildId >> nPenya;
-				
+
 				InsertTenderToDB( nContinent, dwGuildId, nPenya );
 			}
 			break;
@@ -76,7 +76,7 @@ void CSecretRoomDbController::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCom
 		case QUERY_SECRETROOM_LINEUP_INSERT:
 			{
 				CAr ar( pov->lpBuf, pov->uBufSize );
-				BYTE nContinent; DWORD dwGuildId, dwPlayerId; int nSize; 
+				BYTE nContinent; DWORD dwGuildId, dwPlayerId; int nSize;
 				std::vector<DWORD> vecMemberId;
 				ar >> nContinent >> dwGuildId;
 				ar >> nSize;
@@ -85,7 +85,7 @@ void CSecretRoomDbController::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCom
 					ar >> dwPlayerId;
 					vecMemberId.push_back( dwPlayerId );
 				}
-				
+
 				InsertLineUpMemberToDB( nContinent, dwGuildId, vecMemberId );
 			}
 			break;
@@ -101,7 +101,7 @@ void CSecretRoomDbController::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCom
 void CSecretRoomDbController::LoadSecretRoom( DPID dpId )
 {
 	CDPTrans::GetInstance()->SendSecretRoomInfoClear( dpId );
-	
+
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0,};
 
@@ -117,11 +117,11 @@ void CSecretRoomDbController::LoadSecretRoom( DPID dpId )
 	if( pQuery->Fetch() )
 		m_nTimes = pQuery->GetInt( "nTimes" );
 	if( m_nTimes == 0 )
-	{	
+	{
 		m_nTimes = 1;
 		return;
 	}
-		
+
 	// Get bid info ('T')
 	FLSPrintf( szQuery, _countof( szQuery ), "SECRET_ROOM_STR 'S2', '%02d', %d, 0, '0', 0, 'T', 0, 0, 0", g_appInfo.dwSys, m_nTimes );
 	if( pQuery->Exec( szQuery ) == FALSE )
@@ -149,7 +149,7 @@ void CSecretRoomDbController::LoadSecretRoom( DPID dpId )
 		{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
 		while( pQuery->Fetch() )
 			vec_dwMemberId.push_back( pQuery->GetInt( "m_idPlayer" ) );
-		
+
 		CDPTrans::GetInstance()->SendSecretRoomTenderInfo( vec_nContinent[i], vec_dwGuildId[i], vec_nPenya[i], vec_dwMemberId, dpId );
 	}
 }
@@ -178,7 +178,7 @@ void CSecretRoomDbController::UpdateTenderToDB( BYTE nContinent, DWORD dwGuildId
 	else	// General Update ( adding to and canceling the application fee )
 		FLSPrintf( szQuery, _countof( szQuery ), "SECRET_ROOM_STR 'U1', '%02d', %d, %d, '%06d', %d, '%c', 0, 0, 0",
 				g_appInfo.dwSys, m_nTimes, nContinent, dwGuildId, nPenya, chState );
-	
+
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
 }

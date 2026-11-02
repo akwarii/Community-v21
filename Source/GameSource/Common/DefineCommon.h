@@ -27,7 +27,7 @@ const int MAX_CHARGE_LEVEL = 4;
 extern const int OLD_MPU;
 extern int g_MPU;
 
-enum ATK_TYPE 
+enum ATK_TYPE
 {
 	ATK_FORCE,					// When forcibly applying pre-calculated damage
 	ATK_MELEESKILL,				// Melee skill
@@ -38,7 +38,7 @@ enum ATK_TYPE
 
 class CMover;
 
-struct ATTACK_INFO 
+struct ATTACK_INFO
 {
 	CMover*		pAttacker;			// Attacker
 	CMover*		pDefender;			// Defender
@@ -53,7 +53,7 @@ struct ATTACK_INFO
 	int			GetAttackCount() const;
 	int			GetSkill() const;
 	BOOL		IsRangeAttack() const;
-	int			GetSkillLevel() const; 
+	int			GetSkillLevel() const;
 };
 
 #ifdef __CLIENT
@@ -78,7 +78,7 @@ struct ANI_FRAME_NORMALATTACK
 		TYPE2_USERTYPE1 = 100,	//Dual wield
 	};
 
-	int GetMaxFrame( int nWeaponType ) 
+	int GetMaxFrame( int nWeaponType )
 	{
 		_mapIter = _mapDatas.find( nWeaponType );
 

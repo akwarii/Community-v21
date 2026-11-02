@@ -8,7 +8,7 @@
 namespace WndListBox
 {
 	static const BYTE		MAX_BACKGROUND_TEXTRUE_COUNT( 9 );
-	static const BYTE		TEXTOUT_OFFSET( 4 ); 
+	static const BYTE		TEXTOUT_OFFSET( 4 );
 }
 
 //---------------------------------------------------------------------------------------------
@@ -17,7 +17,7 @@ namespace WndListBox
 
 class CWndListBox : public CWndBase
 {
-	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray); 
+	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray);
 	void PaintListBox(C2DRender* p2DRender,CPoint& pt,CPtrArray& ptrArray);
 
 public:
@@ -85,7 +85,7 @@ public:
 	int   GetText(int nIndex,LPSTR lpszBuffer) const;
 	void  GetText(int nIndex,CString& rString) const;
 	int   GetTextLen(int nIndex) const;
-	
+
 	int   GetCurSel() const;
 	int   SetCurSel(int nSelect);
 	int   SetSel(int nIndex,BOOL bSelect = TRUE);
@@ -101,7 +101,7 @@ public:
 	int   InsertString(int nIndex,LPCTSTR lpszItem);
 	void	SetString( int nIndex, LPCTSTR lpszItem );
 
-	void  SetStyleState(BOOL bState,DWORD dwStyle = ESSTY_BOLD); //When you want to change the font style 
+	void  SetStyleState(BOOL bState,DWORD dwStyle = ESSTY_BOLD); //When you want to change the font style
 
 	const CString& GetString( int nIndex ) const;
 	void SetListStringAlpha( int nIndex, BYTE byAlpha );
@@ -126,7 +126,7 @@ public:
 	void  SortListBox();
 	BOOL IsInValidArea( CPoint point );		//Is there an item where the mouse pointer is?
 
-	void LoadListBoxScript(LPCTSTR lpFileName); 
+	void LoadListBoxScript(LPCTSTR lpFileName);
 
 	virtual	void SetWndRect(CRect rectWnd, BOOL bOnSize = TRUE);
 	virtual void OnInitialUpdate();
@@ -144,7 +144,7 @@ public:
 	virtual BOOL OnMouseWheel( UINT nFlags, short zDelta, CPoint pt );
 	virtual void OnMouseWndSurface( CPoint point );
 	virtual void OnMouseMove(UINT nFlags, CPoint point);
-	
+
 	friend int QSortListBox( const VOID* arg1, const VOID* arg2 );
 };
 
@@ -165,7 +165,7 @@ public:
 
 #ifdef __IMPROVE_MAP_SYSTEM
 	virtual	void			PaintFrame( C2DRender* p2DRender );
-#endif 
+#endif
 	virtual void			OnKillFocus( CWndBase* pNewWnd );
 	virtual void			AdditionalSkinTexture( LPWORD pDest, CSize size, D3DFORMAT d3dFormat = D3DFMT_A4R4G4B4 );
 

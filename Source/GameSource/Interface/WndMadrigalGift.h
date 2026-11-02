@@ -1,5 +1,5 @@
 
-#pragma once 
+#pragma once
 
 
 namespace WndMadrigalGift
@@ -36,19 +36,19 @@ public:
 	virtual	void 			OnInitialUpdate( void );
 	virtual void 			OnDraw( C2DRender* p2DRender );
 	virtual BOOL			IsPickupSpace( CPoint point );
-	virtual BOOL			OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL			OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 
 	bool					IsGiftBoxEnable( void );
 	void					SetGiftBoxButtonEnable( bool bEnable );
 
 	void					SetStep( eGiftStep eStep )					{	m_eStep = eStep;						}
-	void					SetPointPercent( BYTE byPointPercent )		{	m_byPointPercent = byPointPercent;		}					
+	void					SetPointPercent( BYTE byPointPercent )		{	m_byPointPercent = byPointPercent;		}
 	void					SetLevelForCompensation( WORD wlevel )		{	m_wLevelForCompensation = wlevel;		}
-	void					SetSendPacket( bool bSend )					{	m_bSendPacket = bSend;					}			
+	void					SetSendPacket( bool bSend )					{	m_bSendPacket = bSend;					}
 
 private:
 
-	
+
 	void					SetGiftBoxTexture( void );
 	DWORD					GetRoundGaugeColor( void );
 
@@ -79,7 +79,7 @@ private:
 	eGiftStep				m_eStep;					// Current stage
 	BYTE					m_byPointPercent;			// Current point percent
 	WORD					m_wLevelForCompensation;	// Level measured for the reward
-	
+
 	CTexture*				m_pTexRoundArrow;
 	CTexture*				m_pTexGiftBox[eStep_Max];	// Texture 0 is not used.
 

@@ -2,7 +2,7 @@
 #define __FLSTDCONTAINER_H__
 
 
-#include "../CommonDefine/FLDeleter.h"	
+#include "../CommonDefine/FLDeleter.h"
 
 //neodeath TTP does not work in VC2003.. what does work?
 
@@ -10,8 +10,8 @@
 //class FLVector : public std::vector< _Ty, _Ax >
 //public:
 //	FLVector() {}
-//	virtual ~FLVector() 
-//		_Deleter< std::vector< _Ty, _Ax > >() ( *this ); 
+//	virtual ~FLVector()
+//		_Deleter< std::vector< _Ty, _Ax > >() ( *this );
 
 
 #include <boost/static_assert.hpp>
@@ -23,8 +23,8 @@ class FLVector: public std::vector< _Ty, _Ax >
 {
 public:
 	FLVector() {}
-	virtual ~FLVector() 	{ 
-		_Deleter()( *this ); 
+	virtual ~FLVector() 	{
+		_Deleter()( *this );
 	}
 };
 
@@ -40,8 +40,8 @@ class FLMap : public std::map< _Kty, _Ty, _Pr, _Ax >
 {
 public:
 	FLMap() {}
-	virtual ~FLMap() 	{ 
-		_Deleter()( *this ); 
+	virtual ~FLMap() 	{
+		_Deleter()( *this );
 	}
 };
 
@@ -61,7 +61,7 @@ class FLMap_DeleteSecond : public FLMap< _Kty, _Ty, AssDeleter< std::map< _Kty, 
 //	bool Greater_##_member( const _class_type & a, const _class_type & b )			\
 //	{																				\
 //		return ( a._member_name > b._member_name );										\
-//	}																		
+//	}
 //
 //#define		Define_StringMemberValCompare(_class_type, _member_name)	bool Less_##_member_name( const _class_type & a, const _class_type & b )			\
 //	{																				\
@@ -70,7 +70,7 @@ class FLMap_DeleteSecond : public FLMap< _Kty, _Ty, AssDeleter< std::map< _Kty, 
 //	bool Greater_##_member_name( const _class_type & a, const _class_type & b )		\
 //	{																				\
 //		return ( 0 < ::strcmp( a._member_name, b._member_name ) );						\
-//	}		
+//	}
 
 // Generate function by the Less_(member variable) rule   ex)  Less_nGold
 //#define		Define_ScalarMemberValCompare(ret, _parrent_type, _member_name)\
@@ -81,7 +81,7 @@ class FLMap_DeleteSecond : public FLMap< _Kty, _Ty, AssDeleter< std::map< _Kty, 
 //ret Greater_##_member_name( const _parrent_type & a, const _parrent_type & b )			\
 //{																				\
 //	return ( a._member_name > b._member_name );										\
-//}																		
+//}
 //
 //
 //#define		Define_StringMemberValCompare(ret, _parrent_type, _member_name)\
@@ -92,7 +92,7 @@ class FLMap_DeleteSecond : public FLMap< _Kty, _Ty, AssDeleter< std::map< _Kty, 
 //ret Greater_##_member_name( const _parrent_type & a, const _parrent_type & b )		\
 //{																				\
 //	return ( 0 < ::strcmp( a._member_name, b._member_name ) );						\
-//}		
+//}
 
 
 //template <typename T>      // template paramter (data type parameter)

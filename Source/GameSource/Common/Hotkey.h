@@ -23,14 +23,14 @@
 #define FUNC_SOUND       16
 #define FUNC_MAP         17
 #define FUNC_FILTER      18
-#define FUNC_WISPER      19 
-#define FUNC_CHATLOG     20 
+#define FUNC_WISPER      19
+#define FUNC_CHATLOG     20
 #define FUNC_VIEWOBJECT  21
-#define FUNC_CLEARMSG	  22 
-#define FUNC_LOOKHIDDEN  23 
+#define FUNC_CLEARMSG	  22
+#define FUNC_LOOKHIDDEN  23
 
 #define FUNC_STOP        50
-#define FUNC_CHAT        51 
+#define FUNC_CHAT        51
 #define FUNC_KNOWLEFT    52
 #define FUNC_KNOWRIGHT   53
 #define FUNC_KNOWTOP     54
@@ -42,7 +42,7 @@
 #define FUNC_SLOT3       60
 #define FUNC_HELP        61
 #define FUNC_VIEWPARTY   62
- 
+
 typedef struct
 {
 	BOOL m_bPressed;
@@ -51,11 +51,11 @@ typedef struct
 	int  m_nHotkey ;
 } HOTKEY,* LPHOTKEY;
 
-typedef CQueue<HOTKEY>  CQueueHotkey; 
+typedef CQueue<HOTKEY>  CQueueHotkey;
 
 class CHotkey
 {
-	CQueueHotkey CQueueHotkey; 
+	CQueueHotkey CQueueHotkey;
 	HOTKEY m_HotkeyTable[100];
 
 public:
@@ -74,4 +74,3 @@ public:
 	void OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags);
 };
 #endif
-

@@ -36,10 +36,10 @@ int GetStrCut( const CHAR* pSrc, CHAR* pDest, int nCount );
 int GetStrLen( const CHAR* pSrc );
 
 
-#define IMGBIT_8   0  
-#define IMGBIT_16  1 
+#define IMGBIT_8   0
+#define IMGBIT_16  1
 #define IMGBIT_24  2
-#define IMGBIT_32  3 
+#define IMGBIT_32  3
 
 struct IMAGE
 {
@@ -48,12 +48,12 @@ struct IMAGE
 	int    nImgBit;
 	DWORD  dwSize;
 	DWORD	dwSizeBak;
-	IMAGE() 
+	IMAGE()
 	{
 		Init( );
 	}
 
-	~IMAGE() 
+	~IMAGE()
 	{
 		if (lpData)
 		{
@@ -72,21 +72,21 @@ struct IMAGE
 		dwSizeBak = 0;
 	}
 
-	
-}; 
+
+};
 
 typedef IMAGE* LPIMAGE;
 
 #if !defined(__ACCOUNTSERVER) && !defined(__CACHESERVER) && !defined(__CERTIFIER) && !defined(__CORESERVER) && !defined(__DBSERVER) && !defined(__LOGINSERVER)
-HRESULT LoadTextureFromRes( 
-	LPDIRECT3DDEVICE9 pd3dDevice, 
+HRESULT LoadTextureFromRes(
+	LPDIRECT3DDEVICE9 pd3dDevice,
 	LPCTSTR strTexture,
 	LPDIRECT3DTEXTURE9* ppTexture,
 	DWORD MipFilter = 1,
-	D3DFORMAT d3dFormat = D3DFMT_UNKNOWN 
+	D3DFORMAT d3dFormat = D3DFMT_UNKNOWN
 	);
 
-HRESULT LoadTextureFromRes( 
+HRESULT LoadTextureFromRes(
 	LPDIRECT3DDEVICE9 pDevice,
 	LPCTSTR pFileName,
 	UINT Width,

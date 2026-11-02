@@ -68,17 +68,17 @@ class CSecretRoom;
 
 class CSecretRoomMng
 {
-public:	
+public:
 	CSecretRoomMng();
 	virtual ~CSecretRoomMng();
 
 	static CSecretRoomMng*	GetInstance( void );
-	
+
 	BYTE GetContinent( CMover* pMover );
 	BOOL IsInTheSecretRoom( CMover* pMover );
 
 	std::map<BYTE, CSecretRoomContinent*>	m_mapSecretRoomContinent;
-	
+
 	int	m_nMinGuildLevel;			// Min guild level to participate
 	int m_nMinGuildMemberLevel;		// Min level of participating guild members
 	int m_nMinPenya;				// Min bid Penya
@@ -98,7 +98,7 @@ public:
 #ifdef __CLIENT
 	CSecretRoomContinent* m_pSRCont;
 #endif // __CLIENT
-#ifdef __WORLDSERVER	
+#ifdef __WORLDSERVER
 	BOOL LoadScript();
 	void Process();			//  The progress order is defined here, so if modifying the code is hard, check from here!!!
 	BOOL CheckOpenTime();	// Check whether it is Secret Room open time
@@ -113,7 +113,7 @@ public:
 	void SetTenderCancelReturn( FLWSUser* pUser );		// On bid cancellation, refund the application fee minus the commission.
 	void SetLineUpOpenWnd( FLWSUser* pUser );			// Send info needed when opening the participant composition window
 	void SetLineUp( FLWSUser* pUser, std::vector<DWORD> vecLineUpMember );	// Participant composition
-	void GetTenderView( FLWSUser* pUser );				// When opening the bid status window 
+	void GetTenderView( FLWSUser* pUser );				// When opening the bid status window
 	void SecretRoomOpen();							// Open this week's Secret Room.
 	void SetTeleportSecretRoom( FLWSUser* pUser );		// Teleport to the Secret Room...
 	void SetSecretRoomKill( DWORD dwWorldId, DWORD dwMonsterId );	// Handling when a monster is killed in the Secret Room
@@ -129,7 +129,7 @@ public:
 };
 
 
-class CSecretRoomContinent  
+class CSecretRoomContinent
 {
 public:
 	CSecretRoomContinent( BYTE nCont );
@@ -144,7 +144,7 @@ public:
 
 	int		GetTenderGuild( DWORD dwGuildId );			// If it is a guild that applied, return its index in m_vecSecretRoomTender.
 #ifdef __WORLDSERVER
-	void	Process( DWORD dwTick );	
+	void	Process( DWORD dwTick );
 	BOOL	IsLineUpMember( FLWSUser* pUser );				// Is it a composed participant?
 	void	SetContTender( FLWSUser* pUser, int nPenya );	// Actually bid on that continent
 	void	SortTenderGuild();							// Sort by bid amount
@@ -174,5 +174,3 @@ public:
 /////////////////////////////////////////////////////////////////////
 
 #endif // !defined(AFX_SECRETROOM_H__E848C037_E4D5_44ED_BC88_2CDBE643B64F__INCLUDED_)
-
-

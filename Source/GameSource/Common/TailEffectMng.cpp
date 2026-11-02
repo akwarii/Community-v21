@@ -39,10 +39,10 @@ void CTailEffectBelt::Init( void )
 	m_pVB		= NULL;
 	m_pTails	= NULL;
 	m_pTailsFree = NULL;
-    m_dwBase		= 0;
-    m_dwFlush		= 0;
+	m_dwBase		= 0;
+	m_dwFlush		= 0;
 	m_dwDiscard		= 0;
-	m_nMaxTail		= 0;	
+	m_nMaxTail		= 0;
 	m_nType			= 0;
 	m_fFadeSpeed    = 0.0f;
 }
@@ -77,8 +77,8 @@ void CTailEffectBelt::Create( int nType, FLOAT fFadeSpeed )
 		Init();
 
 	m_bActive = TRUE;
-    m_dwBase         = MAX_TAIL;
-    m_dwFlush        = 512;
+	m_dwBase         = MAX_TAIL;
+	m_dwFlush        = 512;
 	m_dwDiscard      = MAX_TAIL;
 	m_nType			= nType;
 	m_fFadeSpeed     = fFadeSpeed;
@@ -86,7 +86,7 @@ void CTailEffectBelt::Create( int nType, FLOAT fFadeSpeed )
 	if( m_pPool == NULL )
 		m_pPool = new TAIL[ MAX_TAIL ];		// MAX_TAIL / 60fps = ??;  A strip of up to about ?? seconds in length can be made.
 	memset( m_pPool, 0, sizeof(TAIL) * MAX_TAIL );
-	
+
 }
 
 //
@@ -97,34 +97,34 @@ int	CTailEffectBelt::CreateTail( const D3DXVECTOR3 &vPos1, const D3DXVECTOR3 &vP
 	if( m_bActive == FALSE )	return 1;
 	if( m_pTexture == NULL )	return 1;
 	TAIL *pTail;
-	
+
 	// Make sure the number of tails does not exceed the max.
 	if( m_nMaxTail >= MAX_TAIL )		return 0;
-    
-    if( m_pTailsFree )		// Is there an empty particle pointer.
-    {
-        pTail = m_pTailsFree;		// Set the particle to be created to the empty pointer.
-        m_pTailsFree = pTail->m_pNext;	// Add to the particle list.
-    }
-    else
-    {
+
+	if( m_pTailsFree )		// Is there an empty particle pointer.
+	{
+		pTail = m_pTailsFree;		// Set the particle to be created to the empty pointer.
+		m_pTailsFree = pTail->m_pNext;	// Add to the particle list.
+	}
+	else
+	{
 		pTail = &m_pPool[ m_nPoolPtr++ ];
 		if( m_nPoolPtr >= MAX_TAIL )
 			m_nPoolPtr = 0;
-    }
-	
-    pTail->m_pNext = m_pTails;	// Set the current tail as the next node of the newly created tail.
-    m_pTails = pTail;			// Set the newly created tail as the current node.
-    m_nMaxTail++;				// Increase tail count.
-	
-	
-    pTail->m_vPos1 = vPos1;		// Tail coordinate 1
-    pTail->m_vPos2 = vPos2;		// 2
-	
+	}
+
+	pTail->m_pNext = m_pTails;	// Set the current tail as the next node of the newly created tail.
+	m_pTails = pTail;			// Set the newly created tail as the current node.
+	m_nMaxTail++;				// Increase tail count.
+
+
+	pTail->m_vPos1 = vPos1;		// Tail coordinate 1
+	pTail->m_vPos2 = vPos2;		// 2
+
 	pTail->m_clrDiffuse = D3DXCOLOR( 1.0f,   1.0f,   1.0f,   1.0f );
 	pTail->m_clrFade    = D3DXCOLOR( 1.0f,   1.0f,  1.0f,  0.0f );
-    pTail->m_fFade      = 0.0f;
-	
+	pTail->m_fFade      = 0.0f;
+
 	return 1;
 }
 
@@ -135,40 +135,40 @@ HRESULT CTailEffectBelt::FrameMove( void )
 {
 	if( m_bActive == FALSE )	return S_OK;
 	if( m_pTexture == NULL )	return S_OK;
-	
-    TAIL *pTail, **ppTail;
-	
-    ppTail = &m_pTails;
-	
-    while( *ppTail )
-    {
-        pTail = *ppTail;
-		
-        // Calculate new position
+
+	TAIL *pTail, **ppTail;
+
+	ppTail = &m_pTails;
+
+	while( *ppTail )
+	{
+		pTail = *ppTail;
+
+		// Calculate new position
 		pTail->m_fFade += m_fFadeSpeed;
-		
-		
-        if( pTail->m_fFade > 2.0f )
-            pTail->m_fFade = 2.0F;
-		
-        // Kill old Tails
+
+
+		if( pTail->m_fFade > 2.0f )
+			pTail->m_fFade = 2.0F;
+
+		// Kill old Tails
 		// Deleted when it fades away.
-        if( pTail->m_fFade >= 2.0f )
-        {
-            // Kill Tail
-            *ppTail = pTail->m_pNext;
-            pTail->m_pNext = m_pTailsFree;
-            m_pTailsFree = pTail;
+		if( pTail->m_fFade >= 2.0f )
+		{
+			// Kill Tail
+			*ppTail = pTail->m_pNext;
+			pTail->m_pNext = m_pTailsFree;
+			m_pTailsFree = pTail;
 			m_nMaxTail--;
-        }
-        else
-        {
-            ppTail = &pTail->m_pNext;
-        }
-    }
-	
-	
-    return S_OK;
+		}
+		else
+		{
+			ppTail = &pTail->m_pNext;
+		}
+	}
+
+
+	return S_OK;
 }
 
 
@@ -179,21 +179,21 @@ HRESULT CTailEffectBelt::FrameMove( void )
 HRESULT CTailEffectBelt::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName )
 {
 	HRESULT hr;
-	
+
 	if( m_bActive == FALSE )	return S_OK;
 	if( m_pTexture )			return S_OK;
-	
+
 	// Create the texture using D3DX
-	hr = LoadTextureFromRes( pd3dDevice, MakePath( DIR_MODELTEX, szFileName ), 
-								D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, D3DFMT_UNKNOWN, 
-								D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 
+	hr = LoadTextureFromRes( pd3dDevice, MakePath( DIR_MODELTEX, szFileName ),
+								D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, D3DFMT_UNKNOWN,
+								D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR,
 								D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 0, NULL, NULL, &m_pTexture );
 	if( hr == E_FAIL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read %s" ), (LPCTSTR)( MakePath( DIR_MODELTEX, szFileName ) ) );
 		m_bActive = FALSE;
 	}
-	 
+
 	return hr;
 }
 
@@ -201,18 +201,18 @@ HRESULT CTailEffectBelt::RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	if( m_bActive == FALSE )	return S_OK;
 	if( m_pTexture == NULL )	return S_OK;
-	if( m_pVB )					
+	if( m_pVB )
 		return S_OK;		// If already allocated, do not allocate again.
-    HRESULT hr;
-	
-    if(FAILED(hr = pd3dDevice->CreateVertexBuffer( (MAX_TAIL * 2) *		// Each tail list entry has 2 vertices, so * 2
-													sizeof(TAILVERTEX), D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY, 
+	HRESULT hr;
+
+	if(FAILED(hr = pd3dDevice->CreateVertexBuffer( (MAX_TAIL * 2) *		// Each tail list entry has 2 vertices, so * 2
+													sizeof(TAILVERTEX), D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY,
 													TAILVERTEX::FVF, D3DPOOL_DEFAULT, &m_pVB, NULL )))
 	{
-        return E_FAIL;
+		return E_FAIL;
 	}
-	
-    return S_OK;
+
+	return S_OK;
 }
 
 HRESULT CTailEffectBelt::ChangeTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName, int nType )
@@ -224,9 +224,9 @@ HRESULT CTailEffectBelt::ChangeTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR sz
 
 HRESULT CTailEffectBelt::InvalidateDeviceObjects()
 {
-    SAFE_RELEASE( m_pVB );
-	
-    return S_OK;
+	SAFE_RELEASE( m_pVB );
+
+	return S_OK;
 }
 
 
@@ -238,8 +238,8 @@ HRESULT CTailEffectBelt::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	D3DXMATRIX mWorld;
 	D3DXMatrixIdentity( &mWorld );
-	pd3dDevice->SetTransform( D3DTS_WORLD, &mWorld );		// Set World Transform 
-	
+	pd3dDevice->SetTransform( D3DTS_WORLD, &mWorld );		// Set World Transform
+
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1,   D3DTA_TEXTURE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2,   D3DTA_DIFFUSE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_MODULATE );
@@ -248,7 +248,7 @@ HRESULT CTailEffectBelt::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG2,   D3DTA_DIFFUSE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_SRCALPHA );
 	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_INVSRCALPHA );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING,  FALSE );
@@ -257,28 +257,28 @@ HRESULT CTailEffectBelt::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, FALSE );
-	
+
 	pd3dDevice->SetTexture(0, m_pTexture );
-	
-    pd3dDevice->SetStreamSource( 0, m_pVB, 0, sizeof(TAILVERTEX) );
+
+	pd3dDevice->SetStreamSource( 0, m_pVB, 0, sizeof(TAILVERTEX) );
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetVertexDeclaration( NULL );
-    pd3dDevice->SetFVF( TAILVERTEX::FVF );
-	
-    HRESULT hr;
-	
-    TAIL*    pTail = m_pTails;
-    TAILVERTEX* pVertices;
-    DWORD        dwNumTailsToRender = 0;
-	
+	pd3dDevice->SetFVF( TAILVERTEX::FVF );
+
+	HRESULT hr;
+
+	TAIL*    pTail = m_pTails;
+	TAILVERTEX* pVertices;
+	DWORD        dwNumTailsToRender = 0;
+
 	m_dwBase += m_dwFlush;
-	
+
 	if(m_dwBase >= m_dwDiscard)
 		m_dwBase = 0;
-	
+
 	if( FAILED( hr = m_pVB->Lock( m_dwBase * sizeof(TAILVERTEX), m_dwFlush * sizeof(TAILVERTEX),
 		(void**) &pVertices, m_dwBase ? D3DLOCK_NOOVERWRITE : D3DLOCK_DISCARD ) ) )
-    {
+	{
 		return hr;
 	}
 
@@ -287,19 +287,19 @@ HRESULT CTailEffectBelt::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	int		nCount = 0;
 	float	fTy;
 	float	fFade;
-	
-    while( pTail )
+
+	while( pTail )
 	{
-        vPos1 = pTail->m_vPos1;		// Tail coordinate 1
+		vPos1 = pTail->m_vPos1;		// Tail coordinate 1
 		vPos2 = pTail->m_vPos2;		// Tail coordinate 2
 
 		if( pTail->m_fFade > 1.0f )
 			fFade = 2.0f - pTail->m_fFade;
 		else
 			fFade = pTail->m_fFade;
-        D3DXColorLerp( &clrDiffuse, &pTail->m_clrFade, &pTail->m_clrDiffuse, fFade );
-        DWORD dwDiffuse = (DWORD) clrDiffuse;
-		
+		D3DXColorLerp( &clrDiffuse, &pTail->m_clrFade, &pTail->m_clrDiffuse, fFade );
+		DWORD dwDiffuse = (DWORD) clrDiffuse;
+
 		if( nCount & 1 )	fTy = 1.0f;
 		else				fTy = 0.0f;
 
@@ -315,57 +315,57 @@ HRESULT CTailEffectBelt::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		pVertices->tx	= 1.0f;
 		pVertices->ty	= fTy;
 		pVertices++;
-		
+
 		if( ++dwNumTailsToRender == m_dwFlush )
 		{
 			m_pVB->Unlock();
-			
+
 			if(FAILED(hr = pd3dDevice->DrawPrimitive( D3DPT_TRIANGLESTRIP, m_dwBase, (dwNumTailsToRender * 2) - 2 )))
 				return hr;
-			
+
 			m_dwBase += m_dwFlush;
-			
+
 			if(m_dwBase >= m_dwDiscard)
 				m_dwBase = 0;
-			
+
 			if( FAILED( hr = m_pVB->Lock( m_dwBase * sizeof(TAILVERTEX), m_dwFlush * sizeof(TAILVERTEX),
 				(void**) &pVertices, m_dwBase ? D3DLOCK_NOOVERWRITE : D3DLOCK_DISCARD ) ) )
 			{
 				return hr;
 			}
-			
+
 			dwNumTailsToRender = 0;
 		}
 
-        pTail = pTail->m_pNext;
+		pTail = pTail->m_pNext;
 		nCount ++;
 	}
 
-    m_pVB->Unlock();
+	m_pVB->Unlock();
 
 #ifdef _DEBUG
 	if( dwNumTailsToRender == 1 )
 		FLERROR_LOG( PROGRAM_NAME, _T( "Occurs when the number of tails to render is too small. %d" ), dwNumTailsToRender );
 #endif
 
-    // Render any remaining particles
-    if( dwNumTailsToRender )		// 512 are output at a time above; draw the remaining vertices here.
-    {
+	// Render any remaining particles
+	if( dwNumTailsToRender )		// 512 are output at a time above; draw the remaining vertices here.
+	{
 		if(FAILED(hr = pd3dDevice->DrawPrimitive( D3DPT_TRIANGLESTRIP, m_dwBase, (dwNumTailsToRender * 2) - 2 )))	// For a triangle strip, the primitive count is vertex count - 2.
 			return hr;
-    }
-	
-	
+	}
+
+
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE,  D3DCULL_CCW );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING,  TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
 	pd3dDevice->SetTexture(0, NULL );
-	
 
-    return S_OK;
+
+	return S_OK;
 }
-	
+
 CTailEffectModel::CTailEffectModel()
 {
 	Init();
@@ -398,7 +398,7 @@ void CTailEffectModel::Destroy( void )
 {
 	InvalidateDeviceObjects();
 	m_pModel->DeleteDeviceObjects();
-	SAFE_DELETE(m_pModel);	
+	SAFE_DELETE(m_pModel);
 	m_vecTail.clear();
 	Init();
 }
@@ -418,7 +418,7 @@ void CTailEffectModel::Create( int nType, FLOAT fFadeSpeed )
 int	CTailEffectModel::CreateTail( D3DXMATRIX* mWorld )
 {
 	if( m_bActive == FALSE )	return 1;
-	
+
 	// Make sure the number of tails does not exceed the max.
 	if( m_vecTail.size() > MAX_TAIL )		return 0;
 
@@ -428,8 +428,8 @@ int	CTailEffectModel::CreateTail( D3DXMATRIX* mWorld )
 	Tail.m_nFactor = 255;
 
 	m_vecTail.push_back( Tail );
-	
-    m_nMaxTail++;				// Increase tail count.
+
+	m_nMaxTail++;				// Increase tail count.
 
 	return 1;
 }
@@ -445,11 +445,11 @@ HRESULT CTailEffectModel::FrameMove( void )
 	{
 		if( m_vecTail[i].m_nFactor < 10 )
 			continue;
-			
+
 		m_vecTail[i].m_nFactor	= (int)( m_vecTail[i].m_nFactor - m_fFadeSpeed );
 	}
-	
-    return S_OK;
+
+	return S_OK;
 }
 
 
@@ -472,13 +472,13 @@ HRESULT CTailEffectModel::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice, LPCTS
 HRESULT CTailEffectModel::RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	if( m_bActive == FALSE )	return S_OK;
-	
-    return S_OK;
+
+	return S_OK;
 }
 
 HRESULT CTailEffectModel::InvalidateDeviceObjects()
 {
-    return S_OK;
+	return S_OK;
 }
 
 
@@ -488,23 +488,23 @@ HRESULT CTailEffectModel::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	D3DXMATRIX mWorld;
 	D3DXMatrixIdentity( &mWorld );
-				
+
 
 	for( int i=0; i< (int)( m_vecTail.size() ); i++ )
 	{
 		if( m_vecTail[i].m_nFactor < 10 )
 			continue;
-			
+
 		m_pModel->SetEffect( 0, XE_NOBUMP );
 		pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 		m_pModel->SetBlendFactor(m_vecTail[i].m_nFactor);
 		m_pModel->Render( pd3dDevice, &(m_vecTail[i].m_mWorld) );
 		pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_CCW );
 	}
-	
-    return S_OK;
+
+	return S_OK;
 }
-	
+
 //////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////
 
@@ -532,13 +532,13 @@ void CTailEffectMng::Init( void )
 	for( int i = 0; i < MAX_TAILEFFECT; i ++ )
 	{
 		SAFE_DELETE( m_TailEffects[i] );
-	}	
+	}
 }
 
 void CTailEffectMng::Destroy( void )
 {
 	// Put the destruction code here.
-	
+
 	Init();
 }
 
@@ -550,7 +550,7 @@ HRESULT CTailEffectMng::RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 		if( m_TailEffects[ i ] == NULL ) continue;
 		m_TailEffects[i]->RestoreDeviceObjects( pd3dDevice );
 	}
-	
+
 	return S_OK;
 }
 
@@ -562,7 +562,7 @@ HRESULT CTailEffectMng::InvalidateDeviceObjects( void )
 		if( m_TailEffects[ i ] == NULL ) continue;
 		m_TailEffects[i]->InvalidateDeviceObjects();
 	}
-	
+
 	return S_OK;
 }
 
@@ -580,7 +580,7 @@ CTailEffect *CTailEffectMng::AddEffect( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR sz
 			m_TailEffects[ i ] = new CTailEffectBelt;
 		else
 			m_TailEffects[ i ] = new CTailEffectModel;
-		
+
 
 		m_TailEffects[ i ]->Create( nType, fFadeSpeed );		// Allocate tail memory, and
 		m_TailEffects[ i ]->InitDeviceObjects( pd3dDevice, szFileName );	// read the texture, and
@@ -588,7 +588,7 @@ CTailEffect *CTailEffectMng::AddEffect( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR sz
 		m_nMaxType ++;
 		return m_TailEffects[ i ];
 	}
-	
+
 	return NULL;
 }
 

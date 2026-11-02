@@ -12,14 +12,14 @@ public:
 	FILE* fp;
 
 	CFileIO( LPCTSTR lpszFileName, TCHAR* mode ) { Open( lpszFileName, mode ); }
-	CFileIO() { fp = NULL; } 
-	
+	CFileIO() { fp = NULL; }
+
 	virtual ~CFileIO() { Close(); }
 	virtual BOOL  Open( LPCTSTR lpszFileName, TCHAR* mode );
 	virtual BOOL Close();
 	virtual int	 Flush()  { return fflush( fp ); }
 	virtual char  GetC()  { return (char)getc( fp ); }
-	virtual WORD  GetW()  { return getwc( fp ); } 
+	virtual WORD  GetW()  { return getwc( fp ); }
 	virtual DWORD GetDW() { DWORD dw; fread( &dw, sizeof( dw ), 1, fp ); return dw; }
 	virtual long Tell()   { return ftell(fp); }
 	virtual int  Seek( long offset, int whence ) { return fseek( fp, offset, whence ); }
@@ -45,7 +45,7 @@ public:
 		DWORD dwFileSize;
 		BYTE  byEncryptionKey;
 		bool  bEncryption;
-	}; 
+	};
 	class CResFile : public CFileIO
 	{
 	public:
@@ -83,19 +83,19 @@ public:
 		virtual ~CResFile() { Close(); }
 		virtual BOOL Open( LPCTSTR lpszFileName, TCHAR *mode );
 		virtual BOOL Close( void );
-		
+
 		virtual LPVOID Read();
 		virtual size_t Read( void *ptr, size_t size, size_t n = 1 );
 		virtual long GetLength();
 		virtual int  Seek( long offset, int whence );
 		virtual long Tell();
-		
+
 		virtual char  GetC();
 		virtual WORD  GetW();
 		virtual DWORD GetDW();
-		
+
 		virtual int	 Flush();
-		
+
 
 		static void ScanResource( LPCTSTR lpszRootPath );
 		static void FreeResource();

@@ -173,11 +173,11 @@ void CWndQITreeCtrl::PaintTree( C2DRender* p2DRender, CPoint& pt, CPtrArray& ptr
 	}
 }
 //-----------------------------------------------------------------------------
-CWndQuestQuickInfo::CWndQuestQuickInfo( void ) : 
-m_nTreeInformationListSize( 0 ), 
-m_bOnSurface( FALSE ), 
-m_bActiveGroundClick( FALSE ), 
-m_tmOld( g_tmCurrent ), 
+CWndQuestQuickInfo::CWndQuestQuickInfo( void ) :
+m_nTreeInformationListSize( 0 ),
+m_bOnSurface( FALSE ),
+m_bActiveGroundClick( FALSE ),
+m_tmOld( g_tmCurrent ),
 m_bUpdateText( FALSE )
 {
 	m_nAlphaCount = 0;
@@ -259,10 +259,10 @@ BOOL CWndQuestQuickInfo::Process( void )
 
 	CWndTreeCtrl* pWndTreeCtrl = ( CWndTreeCtrl* )GetDlgItem( WIDC_TREECTRL_QUICK_INFO );
 	FLASSERT( pWndTreeCtrl );
-	pWndTreeCtrl->SetTextColor( 
-		MakeTextColor( NO_SURFACE_CATEGORY_TEXT_COLOR, SURFACE_CATEGORY_TEXT_COLOR, m_nAlphaCount, m_nAlpha ), 
-		MakeTextColor( NO_SURFACE_NORMAL_TEXT_COLOR, SURFACE_NORMAL_TEXT_COLOR, m_nAlphaCount, m_nAlpha ), 
-		MakeTextColor( NO_SURFACE_SELECTED_CATEGORY_TEXT_COLOR, SURFACE_SELECTED_CATEGORY_TEXT_COLOR, m_nAlphaCount, m_nAlpha ), 
+	pWndTreeCtrl->SetTextColor(
+		MakeTextColor( NO_SURFACE_CATEGORY_TEXT_COLOR, SURFACE_CATEGORY_TEXT_COLOR, m_nAlphaCount, m_nAlpha ),
+		MakeTextColor( NO_SURFACE_NORMAL_TEXT_COLOR, SURFACE_NORMAL_TEXT_COLOR, m_nAlphaCount, m_nAlpha ),
+		MakeTextColor( NO_SURFACE_SELECTED_CATEGORY_TEXT_COLOR, SURFACE_SELECTED_CATEGORY_TEXT_COLOR, m_nAlphaCount, m_nAlpha ),
 		MakeTextColor( NO_SURFACE_SELECTED_TEXT_COLOR, SURFACE_SELECTED_TEXT_COLOR, m_nAlphaCount, m_nAlpha ) );
 
 	const int nCheckedQuestSize = g_pPlayer->m_nCheckedQuestSize;
@@ -282,19 +282,19 @@ BOOL CWndQuestQuickInfo::Process( void )
 				QuestProp* pQuestProp = prj.m_aPropQuest.GetAt( dwQuestID );
 				if( pQuestProp == NULL )
 					continue;
-				LPTREEELEM lpTreeElem = pWndTreeCtrl->InsertItem( NULL, 
-																  pQuestProp->m_szTitle, 
-																  dwQuestID, 
-																  TRUE, 
-																  FALSE, 
-																  MakeTextColor( NO_SURFACE_CATEGORY_TEXT_COLOR, SURFACE_CATEGORY_TEXT_COLOR, m_nAlphaCount, m_nAlpha ), 
+				LPTREEELEM lpTreeElem = pWndTreeCtrl->InsertItem( NULL,
+																  pQuestProp->m_szTitle,
+																  dwQuestID,
+																  TRUE,
+																  FALSE,
+																  MakeTextColor( NO_SURFACE_CATEGORY_TEXT_COLOR, SURFACE_CATEGORY_TEXT_COLOR, m_nAlphaCount, m_nAlpha ),
 																  MakeTextColor( NO_SURFACE_SELECTED_CATEGORY_TEXT_COLOR, SURFACE_SELECTED_CATEGORY_TEXT_COLOR, m_nAlphaCount, m_nAlpha ) );
-				MakeQuestConditionItems( dwQuestID, 
-										 pWndTreeCtrl, 
-										 FALSE, 
-										 lpTreeElem, 
-										 MakeTextColor( NO_SURFACE_NORMAL_TEXT_COLOR, SURFACE_NORMAL_TEXT_COLOR, m_nAlphaCount, m_nAlpha ), 
-										 MakeTextColor( NO_SURFACE_NORMAL_TEXT_COLOR, SURFACE_NORMAL_TEXT_COLOR, m_nAlphaCount, m_nAlpha ), 
+				MakeQuestConditionItems( dwQuestID,
+										 pWndTreeCtrl,
+										 FALSE,
+										 lpTreeElem,
+										 MakeTextColor( NO_SURFACE_NORMAL_TEXT_COLOR, SURFACE_NORMAL_TEXT_COLOR, m_nAlphaCount, m_nAlpha ),
+										 MakeTextColor( NO_SURFACE_NORMAL_TEXT_COLOR, SURFACE_NORMAL_TEXT_COLOR, m_nAlphaCount, m_nAlpha ),
 										 MakeTextColor( NO_SURFACE_SELECTED_TEXT_COLOR, SURFACE_SELECTED_TEXT_COLOR, m_nAlphaCount, m_nAlpha ) );
 
 				CTreeInformation* pTreeInformation = g_QuestTreeInfoManager.GetTreeInformation( dwQuestID );

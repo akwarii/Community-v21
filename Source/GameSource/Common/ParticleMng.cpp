@@ -17,7 +17,7 @@ DWORD g_clrColorFade2 = D3DXCOLOR( 0.0f,   0.0f,  0.0f,  1.0f );
 // Desc:
 //-----------------------------------------------------------------------------
 
-CParticles::CParticles() 
+CParticles::CParticles()
 {
 	Init();
 }
@@ -40,17 +40,17 @@ CParticles::~CParticles()
 
 void CParticles::Init( void )
 {
-	m_bActive = 0;	
+	m_bActive = 0;
 	m_bGravity = 0;
     m_dwBase		= 0;
     m_dwFlush		= 0;
 	m_dwDiscard		= 0;
 	m_fSize			= 0.3f;
-	
+
     m_dwParticles    = 0;
     m_dwParticlesLim = 0;
 	m_nType = 0;
-	
+
     m_pParticles     = NULL;
     m_pParticlesFree = NULL;
 	m_pVB            = NULL;
@@ -71,14 +71,14 @@ void CParticles::Create( DWORD dwFlush, DWORD dwDiscard, int nType )
 
 	Init();
 
-	m_bActive = TRUE;	
+	m_bActive = TRUE;
     m_dwBase         = dwDiscard;
     m_dwFlush        = dwFlush;
 	m_dwDiscard      = dwDiscard;
-	
+
     m_dwParticlesLim = dwDiscard;
 	m_nType = nType;
-	
+
 	m_pPool = new PARTICLE[ m_dwParticlesLim ];
 	memset( m_pPool, 0, sizeof(PARTICLE) * m_dwParticlesLim );
 }
@@ -92,11 +92,11 @@ HRESULT CParticles::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szF
 	if( m_bActive == FALSE )	return S_OK;
 
 #ifdef __CLIENT
-			
+
 	// Create the texture using D3DX
-	hr = LoadTextureFromRes( pd3dDevice, MakePath( DIR_MODELTEX, szFileName ), 
-									   D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, D3DFMT_UNKNOWN, 
-									   D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 
+	hr = LoadTextureFromRes( pd3dDevice, MakePath( DIR_MODELTEX, szFileName ),
+									   D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, D3DFMT_UNKNOWN,
+									   D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR,
 									   D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 0, NULL, NULL, &m_pParticleTexture );
 	if( hr == E_FAIL )
 	{
@@ -124,14 +124,14 @@ HRESULT CParticles::RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 
     // Create a vertex buffer for the particle system.  The size of this buffer
     // does not relate to the number of particles that exist.  Rather, the
-    // buffer is used as a communication channel with the device.. we fill in 
+    // buffer is used as a communication channel with the device.. we fill in
     // a bit, and tell the device to draw.  While the device is drawing, we
-    // fill in the next bit using NOOVERWRITE.  We continue doing this until 
+    // fill in the next bit using NOOVERWRITE.  We continue doing this until
     // we run out of vertex buffer space, and are forced to DISCARD the buffer
     // and start over at the beginning.
 
-    if(FAILED(hr = pd3dDevice->CreateVertexBuffer( m_dwDiscard * 
-		sizeof(POINTVERTEX), D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY | D3DUSAGE_POINTS, 
+    if(FAILED(hr = pd3dDevice->CreateVertexBuffer( m_dwDiscard *
+		sizeof(POINTVERTEX), D3DUSAGE_DYNAMIC | D3DUSAGE_WRITEONLY | D3DUSAGE_POINTS,
         POINTVERTEX::FVF, D3DPOOL_DEFAULT, &m_pVB, NULL )))
 	{
         return E_FAIL;
@@ -265,11 +265,11 @@ HRESULT CParticles::CreateParticle( int nType, const D3DXVECTOR3 &vPos, const D3
 #endif
 	if( m_pParticleTexture == NULL )	return S_OK;
 	PARTICLE *pParticle;
-	
+
     // Emit new particles - emit new particles.
 	// make sure the particle count does not exceed the max.
 	if( m_dwParticles >= m_dwParticlesLim )		return E_FAIL;
-    
+
     if( m_pParticlesFree )		// is there an empty particle pointer.
     {
         pParticle = m_pParticlesFree;		// set the particle to be created to the empty pointer.
@@ -281,18 +281,18 @@ HRESULT CParticles::CreateParticle( int nType, const D3DXVECTOR3 &vPos, const D3
 		if( m_nPoolPtr >= (int)m_dwParticlesLim )
 			m_nPoolPtr = 0;
     }
-	
+
     pParticle->m_pNext = m_pParticles;	// set the current particle as the next node of the newly created particle.
     m_pParticles = pParticle;			// set the newly created particle as the current node.
     m_dwParticles++;					// increase particle count.
-	
+
     // Emit new particle
-	
+
 	// initial position setup
     pParticle->m_vPos = vPos;
 	// generate velocity vector.
 	pParticle->m_vVel = vVel;
-	
+
 	if( m_nType == 0 )
 	{
 		pParticle->m_clrDiffuse = g_clrColor;
@@ -309,7 +309,7 @@ HRESULT CParticles::CreateParticle( int nType, const D3DXVECTOR3 &vPos, const D3
 	}
     pParticle->m_fFade      = 1.0f;
 	pParticle->m_fGroundY	= fGroundY;
-	
+
 	return S_OK;
 }
 
@@ -327,8 +327,8 @@ HRESULT CParticles::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	D3DXMATRIX mWorld;
 	D3DXMatrixIdentity( &mWorld );
-	pd3dDevice->SetTransform( D3DTS_WORLD, &mWorld );		// Set World Transform 
-	
+	pd3dDevice->SetTransform( D3DTS_WORLD, &mWorld );		// Set World Transform
+
 	// Draw particles
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1,   D3DTA_TEXTURE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG2,   D3DTA_CURRENT );
@@ -336,27 +336,27 @@ HRESULT CParticles::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_MODULATE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE );
-	
+
 	pd3dDevice->SetRenderState( D3DRS_SRCBLEND,  D3DBLEND_ONE );
 	pd3dDevice->SetRenderState( D3DRS_DESTBLEND, D3DBLEND_ONE );
 	pd3dDevice->SetRenderState( D3DRS_LIGHTING,  FALSE );
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE,  D3DCULL_CCW );
     pd3dDevice->SetRenderState( D3DRS_AMBIENT, 0xffffffff );
-	
+
 	//
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, FALSE );
-	
+
 	pd3dDevice->SetTexture(0, m_pParticleTexture );
-	
+
     HRESULT hr;
 
     // Set the render states for using point sprites
     pd3dDevice->SetRenderState( D3DRS_POINTSPRITEENABLE, TRUE );
     pd3dDevice->SetRenderState( D3DRS_POINTSCALEENABLE,  TRUE );
 	pd3dDevice->SetRenderState( D3DRS_POINTSIZE, FtoDW(m_fSize) );
-		
+
     pd3dDevice->SetRenderState( D3DRS_POINTSIZE_MIN, FtoDW(1.00f) );
     pd3dDevice->SetRenderState( D3DRS_POINTSCALE_A,  FtoDW(0.00f) );
     pd3dDevice->SetRenderState( D3DRS_POINTSCALE_B,  FtoDW(0.00f) );
@@ -391,11 +391,11 @@ HRESULT CParticles::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return hr;
 	}
 
-		
+
 	D3DXCOLOR clrDiffuse;
 	D3DXVECTOR3 vPos;
 	D3DXVECTOR3 vVel;
-	
+
     // render particles following the particle list.
     while( pParticle )
     {
@@ -435,7 +435,7 @@ HRESULT CParticles::Render( LPDIRECT3DDEVICE9 pd3dDevice )
                 if(FAILED(hr = pd3dDevice->DrawPrimitive( D3DPT_POINTLIST, m_dwBase, dwNumParticlesToRender)))
 					return hr;
 
-                // Lock the next chunk of the vertex buffer.  If we are at the 
+                // Lock the next chunk of the vertex buffer.  If we are at the
                 // end of the vertex buffer, DISCARD the vertex buffer and start
                 // at the beginning.  Otherwise, specify NOOVERWRITE, so we can
                 // continue filling the VB while the previous chunk is drawing.
@@ -474,8 +474,8 @@ HRESULT CParticles::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 
 	pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, FALSE );
-	
-	
+
+
     return S_OK;
 }
 
@@ -525,7 +525,7 @@ HRESULT CParticleMng::InvalidateDeviceObjects( void )
 	int		i;
 	for( i = 0; i < MAX_PARTICLE_TYPE; i ++ )
 		m_Particles[i].InvalidateDeviceObjects();
-	
+
 	return S_OK;
 }
 

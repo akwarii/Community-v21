@@ -8,17 +8,17 @@ class FLItemElem;
 
 class CWndCommItemCtrl : public CWndBase
 {
-	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray); 
+	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray);
 	int           m_nFontHeight ;
 	CWndScrollBar m_wndScrollBar;
-	
+
 	CWndWorld* pWndWorld;
 	int			m_dwDraw[SM_MAX+MAX_SKILLINFLUENCE + ELLDINSJAR_COUNT];
 	int			m_nMaxDraw;
 
 	CTexture m_texGauEmptyNormal ;
 	CTexture m_texGauFillNormal  ;
-	
+
 	LPDIRECT3DVERTEXBUFFER9 m_pVBGauge;
 
 
@@ -38,7 +38,7 @@ public:
 
 	void GetFriendName();
 	void Create( DWORD m_dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID );
-	void LoadListBoxScript(LPCTSTR lpFileName); 
+	void LoadListBoxScript(LPCTSTR lpFileName);
 	LPSKILL GetSkill( int i );
 
 	// Attributes
@@ -76,27 +76,27 @@ private:
 	//////////////////////////////////////////////////////////////////////////
 };
 
-class CWndCommItem : public CWndNeuz 
-{ 
+class CWndCommItem : public CWndNeuz
+{
 public:
 	CWndCommItemCtrl	m_wndCommItemCtrl;
-public: 
-	CWndCommItem(); 
-	~CWndCommItem(); 
-	
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
-}; 
+public:
+	CWndCommItem();
+	~CWndCommItem();
 
-class CWndCommercialElem : public CWndNeuz 
-{ 
-public: 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
+};
+
+class CWndCommercialElem : public CWndNeuz
+{
+public:
 	FLItemElem* m_pItemElem[2];
 	CRect      m_Rect[2];
 
@@ -104,26 +104,26 @@ public:
 	BOOL IsRestrictionItem( FLItemElem* pItemElem, BOOL bMessage = FALSE );
 	BOOL IsUpgradeItem( FLItemElem* pItemElem, BOOL bMessage = FALSE );
 	BOOL IsSMItem( FLItemElem* pItemElem, BOOL bMessage = FALSE );
-	
-	
-	CWndCommercialElem(); 
-	~CWndCommercialElem(); 
-	
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+
+
+	CWndCommercialElem();
+	~CWndCommercialElem();
+
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual void OnRButtonUp( UINT nFlags, CPoint point );
 	virtual BOOL OnDropIcon( LPSHORTCUT pShortcut, CPoint point );
-}; 
+};
 
-class CWndRemoveElem : public CWndNeuz 
-{ 
-public: 
+class CWndRemoveElem : public CWndNeuz
+{
+public:
 	BYTE		m_nType;
 	int			m_nParts;
 	DWORD		m_dwItemId;
@@ -131,19 +131,19 @@ public:
 	FLItemElem*	m_pItemElem;
 	BOOL		m_bSetting;
 
-	CWndRemoveElem(); 
-	~CWndRemoveElem(); 
+	CWndRemoveElem();
+	~CWndRemoveElem();
 
 	void OnSetItem( BYTE nType, DWORD dwItemId, OBJID objid, int nParts, FLItemElem* pItemElem );
-	
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
-}; 
+
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
+};
 
 #endif

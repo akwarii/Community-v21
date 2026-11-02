@@ -42,7 +42,7 @@ public:
 	void	SetTonement( FLWSUser* pManager, const T_EVENT_ARENA_TONEMENT* pTonement );
 	void	SetRedTeam( FLWSUser* pManager, FLEventArenaTeam* pRedTeam );
 	void	SetBlueTeam( FLWSUser* pManager, FLEventArenaTeam* pBlueTeam );
- 
+
 	void	CallPlayers( FLWSUser* pManager );
 	void	AcceptCallPlayer( FLWSUser* pPlayer );
 

@@ -118,34 +118,34 @@ BOOL CAIClockWorks::MoveProcessIdle()
 
 BOOL CAIClockWorks::StateIdle( const AIMSG & msg )
 {
-	
+
 	BeginAIHandler( )
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
+	OnMessage( AIMSG_INIT )
 
 		SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );	// The boss has no IDLE pattern. It goes straight into attacking.
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
+	OnMessage( AIMSG_PROCESS )
 		MoveProcessIdle();
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_DAMAGE )
 		SendAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DIE ) 
+	OnMessage( AIMSG_DIE )
 		SendAIMsg( AIMSG_EXIT );
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_COLLISION )
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_ARRIVAL )
-		
+
 		///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
-		
+	OnMessage( AIMSG_EXIT )
+
 	EndAIHandler( )
 			return TRUE;
 }
@@ -156,13 +156,13 @@ BOOL	CAIClockWorks::SelectTarget( void )
 
 	FLOAT fRadius = pMover->GetRadiusXZ();		// this's radius
 	FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
-	
+
 	CMover *pLastAttacker = prj.GetMover( m_idLastAttacker );
 	if( pLastAttacker == NULL )			// If LastAttacker is gone, let it be able to pick a target again.
 	{
 		m_idLastAttacker = NULL_ID;
 	} else
-	{		
+	{
 		D3DXVECTOR3 vDist = pLastAttacker->GetPos() - pMover->GetPos();
 		FLOAT fDistSq = D3DXVec3LengthSq( &vDist );		// Distance to the destination.
 		if( fDistSq >= fRadiusSq * 10.0f )				// If LastAttacker is more than 10 times my radius away
@@ -171,7 +171,7 @@ BOOL	CAIClockWorks::SelectTarget( void )
 #ifdef __INTERNALSERVER
 			FLERROR_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "LastAtker(%s) is too far (%5.2f), giving up target" ), pLastAttacker->GetName(), sqrt(fDistSq) );
 #endif
-			
+
 			m_idLastAttacker = NULL_ID;
 			pLastAttacker = NULL;
 		}
@@ -188,13 +188,13 @@ BOOL	CAIClockWorks::SelectTarget( void )
 		if( pTarget )
 		{
 			// Attack only if this is a flying monster || the target is not flying.
-			if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )	
+			if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )
 			{
 				m_idTarget = pTarget->GetId();
 #ifdef __INTERNALSERVER
 				FLERROR_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "scanTarget:%s" ), pTarget->GetName() );
 #endif
-				
+
 			}
 			else
 				return FALSE;		// If not found, just return. - Originally it should find another target.
@@ -204,7 +204,7 @@ BOOL	CAIClockWorks::SelectTarget( void )
 	// There is someone who hit me.
 	{
 		DWORD dwNum = xRandom( 100 );		// Random number from 0 to 99.
-		if( dwNum < 50 )		
+		if( dwNum < 50 )
 		{
 			// Attack the last one who hit me with 50% probability.
 			m_idTarget = m_idLastAttacker;		// Designate the one who attacked me as the target.
@@ -212,11 +212,11 @@ BOOL	CAIClockWorks::SelectTarget( void )
 		if( dwNum < 75 )
 		{
 			// Grab the strongest within a 50 meter radius.
-			CMover *pTarget = ScanTargetStrong( pMover, 50 );		
+			CMover *pTarget = ScanTargetStrong( pMover, 50 );
 			if( pTarget )
 			{
 				// Attack only if this is a flying monster || the target is not flying.
-				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )	
+				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )
 				{
 					m_idTarget = pTarget->GetId();
 #ifdef __INTERNALSERVER
@@ -231,11 +231,11 @@ BOOL	CAIClockWorks::SelectTarget( void )
 		if( dwNum < 100 )
 		{
 			// Kill the assist who is overhealing.
-			CMover *pTarget = ScanTargetOverHealer( pMover, 50 );		
+			CMover *pTarget = ScanTargetOverHealer( pMover, 50 );
 			if( pTarget )
 			{
 				// Attack only if this is a flying monster || the target is not flying.
-				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )	
+				if( pMover->IsFlyingNPC() || pTarget->m_pActMover->IsFly() == FALSE )
 				{
 					m_idTarget = pTarget->GetId();
 #ifdef __INTERNALSERVER
@@ -299,7 +299,7 @@ BOOL CAIClockWorks::MoveProcessRage()
 	{
 		if( pMover->m_pActMover->m_bGround == 1 && pMover->m_pActMover->GetActionState() != OBJSTA_APPEAR )		// When it falls to the ground..
 			pMover->SendActMsg( OBJMSG_APPEAR );		// Roar. The appearance motion probably won't show on the client...
-		if( ++m_nAppearCnt >= PROCESS_COUNT * 5 )		// 
+		if( ++m_nAppearCnt >= PROCESS_COUNT * 5 )		//
 		{
 			PostAIMsg( AIMSG_END_APPEAR );		// Notify that the appearance scene animation has ended.
 			pMover->m_pActMover->ResetState( OBJSTA_ACTION_ALL );
@@ -322,7 +322,7 @@ BOOL CAIClockWorks::MoveProcessRage()
 			m_tmReattack = timeGetTime();		// Reset re-attack time;
 			m_tmAddReattack = 2000; // xRandom( 2000 );	// The re-attack can be shortened within a range of x seconds.
 			m_idTarget = NULL_ID;				// Clear the target.
-		} 
+		}
 	} else
 	// Chasing in order to attack.
 	if( m_nEvent == EPT_TRACKING )
@@ -331,7 +331,7 @@ BOOL CAIClockWorks::MoveProcessRage()
 		{
 			m_nEvent = EPT_MOVING;
 			m_idTarget = NULL;			// This must be cleared here so SelectTarget() is called again below .
-			m_vTarget.x = m_vTarget.y = m_vTarget.z = 0;			
+			m_vTarget.x = m_vTarget.y = m_vTarget.z = 0;
 		}
 	} else
 	//------------- Not attacking. --------------------
@@ -341,7 +341,7 @@ BOOL CAIClockWorks::MoveProcessRage()
 		{
 			FLOAT fRadius = pMover->GetRadiusXZ();		// this's radius
 			FLOAT fRadiusSq = fRadius * fRadius;		// Radius Sq version.
-			
+
 			if( m_idTarget == NULL_ID &&										// Attack target has not been decided and
 				(m_vTarget.x == 0 && m_vTarget.y == 0 && m_vTarget.z == 0) )	// The attack position has not been decided either.
 			{
@@ -388,10 +388,10 @@ BOOL CAIClockWorks::MoveProcessRage()
 				else
 					m_nAttackType = CAT_LASER;	// Laser
 				fArrivalRange = fRadius;		// Approach by the radius length.
-			
+
 			} else
 			if( fDistSq < fRadiusSq * 6.0f )		// Fire if within x times the radius.
-			{								
+			{
 				// Ranged if 3 times the radius distance or more.
 				m_nAttackType = CAT_SHOOT;		// Fire the cannon.
 				fArrivalRange = 30.0f;			// Approach up to xx meters.
@@ -402,7 +402,7 @@ BOOL CAIClockWorks::MoveProcessRage()
 				return FALSE;
 			}
 
-			
+
 			m_tmTrace = timeGetTime();		// Time the chase started.
 			m_nEvent = EPT_TRACKING;		// Switch to attack-chase state.
 			pMover->CMD_SetMeleeAttack( m_idTarget, fArrivalRange );		// About this's radius is appropriate for the attack radius.
@@ -420,8 +420,8 @@ BOOL CAIClockWorks::MoveProcessRage()
 				FLERROR_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "AtkType:%s Dist:%5.2f" ), strType, sqrt(fDistSq) );
 			}
 #endif
-			
-				
+
+
 		} else	// Attack at re-attack timing.
 		{
 			// Move to an appropriate position to attack.
@@ -432,33 +432,33 @@ BOOL CAIClockWorks::MoveProcessRage()
 }
 
 //
-// 
+//
 //
 BOOL CAIClockWorks::StateRage( const AIMSG & msg )
 {
 	CMover* pMover = GetMover();
-	
+
 	BeginAIHandler( )
-		
-	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_INIT ) 
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_PROCESS ) 
-		MoveProcessRage();
-		
+	OnMessage( AIMSG_INIT )
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DAMAGE ) 
+	OnMessage( AIMSG_PROCESS )
+		MoveProcessRage();
+
+	///////////////////////////////////////////////////////////////////////////////////////////////////
+	OnMessage( AIMSG_DAMAGE )
 		// Remember those who dealt a lot of damage to me. Punish them later.
 		m_idLastAttacker = msg.dwParam1;
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_DIE ) 
+	OnMessage( AIMSG_DIE )
 		SendAIMsg( AIMSG_EXIT );
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_COLLISION )
-		
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_ARRIVAL )
 	{
@@ -486,13 +486,13 @@ BOOL CAIClockWorks::StateRage( const AIMSG & msg )
 					m_tmTimeOver = timeGetTime();	// For time-over calculation after attack start
 				} else
 					m_nEvent = EPT_MOVING;			// The attack failed, returning to idle state.
-				
+
 
 /*				CMover *pTarget = prj.GetMover( m_idTarget );
 				if( IsValidObj(pTarget) )
 				{
 					int nError = pMover->SendActMsg( dwMsg, pTarget->GetId(), MAKELONG( 0, 0 ), MAKELONG( 0, 0 ) );
-					if( nError > 0 ) 
+					if( nError > 0 )
 					{
 						g_xWSUserManager->AddMeleeAttack( pMover, dwMsg, pTarget->GetId(), MAKELONG( 0, 0 ), MAKELONG( 0, (WORD)nError ) );
 					}
@@ -505,7 +505,7 @@ BOOL CAIClockWorks::StateRage( const AIMSG & msg )
 			m_nEvent = EPT_MOVING;		// Abnormal state. Restore to original.
 	}
 
-	
+
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
 	OnMessage( AIMSG_ATTACK_MELEE )
@@ -532,27 +532,22 @@ BOOL CAIClockWorks::StateRage( const AIMSG & msg )
 			FLERROR_LOG( PROGRAM_NAME, _T( "AIMSG_ATTACK_MELEE %d" ), m_nAttackType );
 			break;
 		}
-	
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_END_APPEAR )	
+	OnMessage( AIMSG_END_APPEAR )
 		m_nEvent = EPT_MOVING;		// When the appearance state ends, switch to watch/move state.
 
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_END_MELEEATTACK )	
+	OnMessage( AIMSG_END_MELEEATTACK )
 		m_nEvent = EPT_MOVING;				// Switch to move state.
 		m_tmReattack = timeGetTime();		// Reset re-attack time;
 		m_tmAddReattack = xRandom( 2000 );	// The re-attack can be shortened within a range of x seconds.
 		m_idTarget = NULL_ID;				// Clear the target.
-				
-		
+
+
 	///////////////////////////////////////////////////////////////////////////////////////////////////
-	OnMessage( AIMSG_EXIT )	
-	
+	OnMessage( AIMSG_EXIT )
+
 	EndAIHandler( )
 	return TRUE;
 }
-
-
-
-
-

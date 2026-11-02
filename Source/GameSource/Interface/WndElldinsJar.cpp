@@ -23,12 +23,12 @@ CWndElldinsJar::CWndElldinsJar()
 ,	m_pWndCurrentSavedHP( NULL )
 ,	m_pWndCanBeMaximumSaveHP( NULL )
 {
-	ZeroMemory( m_Rect, sizeof( CRect ) * _countof( m_Rect ) ); 
+	ZeroMemory( m_Rect, sizeof( CRect ) * _countof( m_Rect ) );
 
 	OBJID dwID = g_pPlayer->GetRegisterElldinsJarID();
 	if( NULL != dwID )
 		FindRegisterUnSealElldinsJar( dwID );
-	
+
 }
 
 
@@ -59,9 +59,9 @@ BOOL CWndElldinsJar::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 // param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
-void CWndElldinsJar::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndElldinsJar::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	m_pFillTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T("ElldinImage01.tga") ), 0, TRUE );
 	FLERROR_ASSERT_LOG_RETURN_VOID( m_pFillTexture, _T("[Eldin's Jar] Failed to load jar filling texture!!."))
@@ -95,7 +95,7 @@ void CWndElldinsJar::OnInitialUpdate()
 	m_pWndButtonOK->EnableWindow( FALSE );
 
 	MoveParentCenter();
-} 
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -106,17 +106,17 @@ bool CWndElldinsJar::IsUnSealElldinsJar( DWORD dwItemID )
 {
 	CItemContainer<FLItemElem>* pItemContainer = &g_pPlayer->m_Inventory;
 
-	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );	
+	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );
 	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[Eldin's Jar] Item pointer is invalid.") );
-	
+
 	PT_ITEM_SPEC pItemSpec = pItemElem->GetProp();
 	FLERROR_ASSERT_LOG_RETURN( pItemSpec, false, _T("[Eldin's Jar] Item spec pointer is invalid.") );
-	
+
 	if( pItemSpec->dwItemKind2 != IK2_ELLDINPOTION ||
 		pItemSpec->dwItemKind3 != IK3_SAVEPOTION )
 		return false;
 
-	if( pItemElem->m_dwKeepTime == NULL )			// Sealed	
+	if( pItemElem->m_dwKeepTime == NULL )			// Sealed
 		return false;
 
 	if( pItemElem->IsFlag( FLItemElem::expired ) )	// Period expired
@@ -127,7 +127,7 @@ bool CWndElldinsJar::IsUnSealElldinsJar( DWORD dwItemID )
 
 	g_pPlayer->SetRegisterElldinsJarID( m_dwUnSealElldinsJarID );
 
-#ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG	
+#ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG
 	FLINFO_LOG( PROGRAM_NAME, _T("[Eldin's Jar] Sealed jar registered : OBJECTID - [ %u ], name - [ %s ]"), pItemElem->m_dwObjId, pItemSpec->szName );
 #endif
 
@@ -149,15 +149,15 @@ bool CWndElldinsJar::IsPossibleRegisterElldinsJarPotion( DWORD dwItemID, eSlot e
 
 	CItemContainer<FLItemElem>* pItemContainer = &g_pPlayer->m_Inventory;
 
-	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );	
+	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );
 	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[Eldin's Jar] Item pointer is invalid.") );
-	
+
 	PT_ITEM_SPEC pItemSpec = pItemElem->GetProp();
 	FLERROR_ASSERT_LOG_RETURN( pItemSpec, false, _T("[Eldin's Jar] Item spec pointer is invalid.") );
-	
+
 	if( FALSE == pItemSpec->bCanSavePotion )
 		return false;
-	
+
 	if( eSlotIndex == eSlot::eSlot_1stPotion )
 	{
 		if( m_p2ndPotion )
@@ -168,7 +168,7 @@ bool CWndElldinsJar::IsPossibleRegisterElldinsJarPotion( DWORD dwItemID, eSlot e
 				return true;
 			}
 		}
-		
+
 		m_p1stPotion = pItemElem;
 		m_dw1stPostionID = pItemElem->m_dwObjId;
 	}
@@ -188,7 +188,7 @@ bool CWndElldinsJar::IsPossibleRegisterElldinsJarPotion( DWORD dwItemID, eSlot e
 		m_dw2ndPostionID = pItemElem->m_dwObjId;
 	}
 
-#ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG	
+#ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG
 	FLINFO_LOG( PROGRAM_NAME, _T("[Eldin's Jar] Potion : OBJECTID - [ %u ], name - [ %s ]"), pItemElem->m_dwObjId, pItemSpec->szName );
 #endif
 
@@ -209,41 +209,41 @@ void CWndElldinsJar::CheckItemFromInventory( eSlot eSlotIndex )
 	{
 		if( NULL == m_dwUnSealElldinsJarID )
 			return ;
-		
-		FLItemElem* pItemElem = pItemContainer->GetAtId( m_dwUnSealElldinsJarID );	
+
+		FLItemElem* pItemElem = pItemContainer->GetAtId( m_dwUnSealElldinsJarID );
 		if( NULL == pItemElem )
 		{
 			m_pUnSealedElldinsJar	= NULL;
 			m_dwUnSealElldinsJarID	= NULL;
 
 			g_pPlayer->SetRegisterElldinsJarID( NULL );
-		}		
+		}
 	}
 
 	if( eSlot::eSlot_1stPotion == eSlotIndex )
 	{
 		if( NULL == m_dw1stPostionID )
 			return ;
-		
-		FLItemElem* pItemElem = pItemContainer->GetAtId( m_dw1stPostionID );	
+
+		FLItemElem* pItemElem = pItemContainer->GetAtId( m_dw1stPostionID );
 		if( NULL == pItemElem )
 		{
 			m_p1stPotion		= NULL;
 			m_dw1stPostionID	= NULL;
-		}		
+		}
 	}
 
 	if( eSlot::eSlot_2ndPotion == eSlotIndex )
 	{
 		if( NULL == m_dw2ndPostionID )
 			return ;
-		
-		FLItemElem* pItemElem = pItemContainer->GetAtId( m_dw2ndPostionID );	
+
+		FLItemElem* pItemElem = pItemContainer->GetAtId( m_dw2ndPostionID );
 		if( NULL == pItemElem )
 		{
 			m_p2ndPotion		= NULL;
 			m_dw2ndPostionID	= NULL;
-		}		
+		}
 	}
 }
 
@@ -256,14 +256,14 @@ void CWndElldinsJar::CheckItemFromInventory( eSlot eSlotIndex )
 bool CWndElldinsJar::FindRegisterUnSealElldinsJar( OBJID dwItemID )
 {
 	CItemContainer<FLItemElem>* pItemContainer = &g_pPlayer->m_Inventory;
-	
-	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );	
+
+	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );
 	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[Eldin's Jar] Cannot find a registered, unsealed Eldin's Jar.") );
 
 	m_pUnSealedElldinsJar	= pItemElem;
 	m_dwUnSealElldinsJarID	= pItemElem->m_dwObjId;
 
-#ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG	
+#ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG
 	FLINFO_LOG( PROGRAM_NAME, _T("[Eldin's Jar] Found registered unsealed jar : OBJECTID - [ %u ]"), pItemElem->m_dwObjId );
 #endif
 	return true;
@@ -277,14 +277,14 @@ bool CWndElldinsJar::FindRegisterUnSealElldinsJar( OBJID dwItemID )
 bool CWndElldinsJar::FindRegister1stPostion( OBJID dwItemID )
 {
 	CItemContainer<FLItemElem>* pItemContainer = &g_pPlayer->m_Inventory;
-	
-	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );	
+
+	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );
 	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[Eldin's Jar] Cannot find the registered first potion.") );
 
 	m_p1stPotion	= pItemElem;
 	m_dw1stPostionID	= pItemElem->m_dwObjId;
 
-#ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG	
+#ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG
 	FLINFO_LOG( PROGRAM_NAME, _T("[Eldin's Jar] Found registered first potion : OBJECTID - [ %u ]"), pItemElem->m_dwObjId );
 #endif
 	return true;
@@ -298,14 +298,14 @@ bool CWndElldinsJar::FindRegister1stPostion( OBJID dwItemID )
 bool CWndElldinsJar::FindRegister2ndPostion( OBJID dwItemID )
 {
 	CItemContainer<FLItemElem>* pItemContainer = &g_pPlayer->m_Inventory;
-	
-	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );	
+
+	FLItemElem* pItemElem = pItemContainer->GetAtId( dwItemID );
 	FLERROR_ASSERT_LOG_RETURN( pItemElem, false, _T("[Eldin's Jar] Cannot find the registered second potion.") );
 
 	m_p2ndPotion	= pItemElem;
 	m_dw2ndPostionID	= pItemElem->m_dwObjId;
 
-#ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG	
+#ifdef WNDELLDINSJAR_SHOW_DETAIL_LOG
 	FLINFO_LOG( PROGRAM_NAME, _T("[Eldin's Jar] Found registered second potion : OBJECTID - [ %u ]"), pItemElem->m_dwObjId );
 #endif
 	return true;
@@ -334,10 +334,10 @@ bool CWndElldinsJar::DrawIconInSlot( C2DRender* p2DRender, FLItemElem* pItem, eS
 		CString strNumber( _T("") );
 		strNumber.Format( _T("%d"), pItem->m_nItemNum );
 
-		
+
 		CD3DFont* pFont = p2DRender->GetFont();
 		FLERROR_ASSERT_LOG_RETURN( pFont, false, _T("[Eldin's Jar] Cannot get font.") );
-		
+
 		SIZE StringSize;
 
 		StringSize.cx = 0;
@@ -346,8 +346,8 @@ bool CWndElldinsJar::DrawIconInSlot( C2DRender* p2DRender, FLItemElem* pItem, eS
 		PFONTCOLOR_WNDELLDINSJAR pFontColorWndElldinsJar = g_WndFontColorManager->GetWndElldinsJar();
 
 		pFont->GetTextExtent( strNumber, &StringSize, g_xFlyffConfig->GetCodePage() );
-		p2DRender->TextOut( (m_Rect[eSlotIndex].right - StringSize.cx) ,  m_Rect[eSlotIndex].bottom - StringSize.cy , strNumber, pFontColorWndElldinsJar->m_stItemCountShadow.GetFontColor() );	
-		p2DRender->TextOut( (m_Rect[eSlotIndex].right - StringSize.cx) - 1,  ( m_Rect[eSlotIndex].bottom - StringSize.cy ) - 1 , strNumber, pFontColorWndElldinsJar->m_stItemCount.GetFontColor() );	
+		p2DRender->TextOut( (m_Rect[eSlotIndex].right - StringSize.cx) ,  m_Rect[eSlotIndex].bottom - StringSize.cy , strNumber, pFontColorWndElldinsJar->m_stItemCountShadow.GetFontColor() );
+		p2DRender->TextOut( (m_Rect[eSlotIndex].right - StringSize.cx) - 1,  ( m_Rect[eSlotIndex].bottom - StringSize.cy ) - 1 , strNumber, pFontColorWndElldinsJar->m_stItemCount.GetFontColor() );
 	}
 
 	return true;
@@ -372,7 +372,7 @@ bool CWndElldinsJar::DrawTooltip( C2DRender* p2DRender, FLItemElem* pItem, eSlot
 
 		ClientToScreen( &ptTemp );
 		ClientToScreen( &rtTemp );
-		
+
 		g_WndMng.PutToolTip_Item( static_cast<FLItemBase*>( pItem ), ptTemp, &rtTemp );
 	}
 
@@ -395,7 +395,7 @@ bool CWndElldinsJar::DrawTextHP( C2DRender* p2DRender )
 
 	CString strCurrentHP( _T("") );
 	strCurrentHP.Format( _T("%d"), m_pUnSealedElldinsJar->m_nHitPoint );
-	
+
 	m_pWndCurrentSavedHP->SetTitle( strCurrentHP );
 
 	PT_ITEM_SPEC pItemSpec = m_pUnSealedElldinsJar->GetProp();
@@ -418,7 +418,7 @@ bool CWndElldinsJar::DrawTextHP( C2DRender* p2DRender )
 bool CWndElldinsJar::DrawFillTexture( C2DRender* p2DRender )
 {
 	FLERROR_ASSERT_LOG_RETURN( m_pFillTexture, false, _T("[Eldin's Jar] Currently stored HP window pointer is invalid.") );
-	
+
 	//-------------------------------------------------------------------------------
 	// UV calculation formula
 	// Calculate the pure space of the jar water texture excluding the empty space at the top and bottom ( calculated value : 63 Pixel )
@@ -444,13 +444,13 @@ bool CWndElldinsJar::DrawFillTexture( C2DRender* p2DRender )
 
  	float fCurrentSavedHPPercent = static_cast<float>( ( m_pUnSealedElldinsJar->m_nHitPoint * 100.0f ) / pItemSpec->nAdjParamVal[0] );
 
-	float fCalcFureJarImageHeightPixel = static_cast<float>( ( ( FURE_JARIMAGE_HEIGHT_PIXEL * fCurrentSavedHPPercent ) * 0.01f ) + JARIMAGE_BOTTOM_EMPTYSPACE_HEIGHT_PIXEL ); 
+	float fCalcFureJarImageHeightPixel = static_cast<float>( ( ( FURE_JARIMAGE_HEIGHT_PIXEL * fCurrentSavedHPPercent ) * 0.01f ) + JARIMAGE_BOTTOM_EMPTYSPACE_HEIGHT_PIXEL );
 
 	float fTopUVCoord	= ( 1.0f - (fCalcFureJarImageHeightPixel / m_pFillTexture->m_size.cy) );
 	float fTopCoord		= m_pFillTexture->m_size.cy - fCalcFureJarImageHeightPixel;
 
 	p2DRender->RenderTextureUVEx(	CPoint( m_Rect[eSlot::eSlot_JarImage].left,	static_cast<int>( m_Rect[eSlot::eSlot_JarImage].top + fTopCoord ) ),
-									CPoint( m_pFillTexture->m_size.cx,			static_cast<int>( fCalcFureJarImageHeightPixel ) ), 
+									CPoint( m_pFillTexture->m_size.cx,			static_cast<int>( fCalcFureJarImageHeightPixel ) ),
 									m_pFillTexture,
 									0.0f,
 									fTopUVCoord,
@@ -483,7 +483,7 @@ void CWndElldinsJar::CheckEnableOKButton()
 		m_pWndButtonOK->EnableWindow( FALSE );
 		return ;
 	}
- 
+
 	m_pWndButtonOK->EnableWindow( TRUE );
 }
 
@@ -502,10 +502,10 @@ bool CWndElldinsJar::ButtonOK_Process()
 		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Eldin's Jar] Abnormal situation ( neither potion present ).") );
 
 	if( m_p1stPotion )
-		g_DPlay.SendFillElldinsJarWithPotion( m_p1stPotion->m_dwObjId, m_pUnSealedElldinsJar->m_dwObjId );	
+		g_DPlay.SendFillElldinsJarWithPotion( m_p1stPotion->m_dwObjId, m_pUnSealedElldinsJar->m_dwObjId );
 
 	if( m_p2ndPotion )
-		g_DPlay.SendFillElldinsJarWithPotion( m_p2ndPotion->m_dwObjId, m_pUnSealedElldinsJar->m_dwObjId );	
+		g_DPlay.SendFillElldinsJarWithPotion( m_p2ndPotion->m_dwObjId, m_pUnSealedElldinsJar->m_dwObjId );
 
 	return true;
 }
@@ -521,7 +521,7 @@ void CWndElldinsJar::OnDraw(C2DRender* p2DRender)
 	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender, _T("[Eldin's Jar] Renderer pointer is invalid.") );
 
 	CheckEnableOKButton();
-	
+
 	if( NULL != m_dwUnSealElldinsJarID )
 	{
 		FindRegisterUnSealElldinsJar( m_dwUnSealElldinsJarID );
@@ -537,7 +537,7 @@ void CWndElldinsJar::OnDraw(C2DRender* p2DRender)
 	CheckItemFromInventory( eSlot::eSlot_2ndPotion );
 
 	DrawFillTexture( p2DRender );
-	DrawTextHP( p2DRender ); 
+	DrawTextHP( p2DRender );
 
 	DrawIconInSlot( p2DRender, m_pUnSealedElldinsJar, eSlot::eSlot_Jar );
 	DrawIconInSlot( p2DRender, m_p1stPotion,eSlot::eSlot_1stPotion );
@@ -578,7 +578,7 @@ BOOL CWndElldinsJar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( pShortcut->m_dwShortcut != SHORTCUT_ITEM &&
 		pWndFrame->GetWndId() != APP_INVENTORY )
 		return FALSE;
-		
+
 	FLItemElem* pItemElem = static_cast<FLItemElem*>( g_pPlayer->GetItemId( pShortcut->m_dwId ) );
 	FLERROR_ASSERT_LOG_RETURN( pItemElem, FALSE, _T("[Eldin's Jar] Shortcut icon item pointer is invalid."))
 
@@ -611,4 +611,3 @@ BOOL CWndElldinsJar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 
 #pragma warning( default : 4482 )
-

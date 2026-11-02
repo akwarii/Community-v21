@@ -9,7 +9,7 @@ static	CTimer	g_timer( SEC( 10 ) );
 
 CNPGameLib* GetNProtect()
 {
-//gmpbigsun: Last safety switch 
+//gmpbigsun: Last safety switch
 #ifdef _USE_XTRAP
 	::AfxMessageBox( "Using the x-trap, turn off the nprotect" );
 	FLERROR_LOG( PROGRAM_NAME, _T( "Using the x-trap, turn off the nprotect" ) );

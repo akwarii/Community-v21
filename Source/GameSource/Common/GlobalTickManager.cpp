@@ -11,7 +11,7 @@ _dwDelta( 0 )
 {
 }
 
-GlobalTickManager::~GlobalTickManager( ) 
+GlobalTickManager::~GlobalTickManager( )
 {
 }
 
@@ -111,7 +111,7 @@ void EAPlayers::Update( )
 			const std::string& strName = iter->first;
 			if( bReset )
 				pMover->m_nEATeam = EA_NOTEAM;
-			else 
+			else
 				pMover->m_nEATeam = GetTeam( strName );
 		}
 		else
@@ -125,7 +125,7 @@ void EAPlayers::UpdatePlayer( CMover* pMover )
 	//Update only for newly created movers, etc.
 	if( NULL == pMover )
 		return;
-	
+
 	std::string strName = pMover->GetName();
 	int nTeam = EAPlayers::GetTeam( strName );
 	pMover->m_nEATeam = nTeam;

@@ -32,19 +32,19 @@ void	CShader::DeleteDeviceObjects( void )
 
 HRESULT CShader::LoadEffect( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName )
 {
-    HRESULT hr;
-    LPD3DXEFFECT pEffect;
+	HRESULT hr;
+	LPD3DXEFFECT pEffect;
 
 	D3DVERTEXELEMENT9	decl[MAX_FVF_DECL_SIZE];
 
 	D3DXDeclaratorFromFVF( D3DFVF_XYZRHW | D3DFVF_TEX1, decl );
 	pd3dDevice->CreateVertexDeclaration( decl, &m_pDecl );
-	
+
 #ifdef _DEBUG
-    if(FAILED(hr = D3DXCreateEffectFromFile( D3DDEVICE, szFileName, NULL, NULL, 0, NULL, &pEffect, NULL )))
+	if(FAILED(hr = D3DXCreateEffectFromFile( D3DDEVICE, szFileName, NULL, NULL, 0, NULL, &pEffect, NULL )))
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to create %s" ), szFileName );
-        return hr;
+		return hr;
 	}
 #else
 
@@ -56,14 +56,14 @@ HRESULT CShader::LoadEffect( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName )
 #endif
 
 	m_pEffect = pEffect;
-	
-    D3DXHANDLE hTechnique;
-    if( FAILED(hr = m_pEffect->FindNextValidTechnique(NULL, &hTechnique)) )
+
+	D3DXHANDLE hTechnique;
+	if( FAILED(hr = m_pEffect->FindNextValidTechnique(NULL, &hTechnique)) )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s Not Valid" ), szFileName );
-        return hr;
+		return hr;
 	}
-	
+
 	m_pEffect->SetTechnique( hTechnique );
 
 	return S_OK;
@@ -72,12 +72,12 @@ HRESULT CShader::LoadEffect( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName )
 HRESULT CShader::Begin( UINT *uPasses, DWORD dwFlag )
 {
 	HRESULT hr = m_pEffect->Begin( uPasses, dwFlag );
-    return hr;
+	return hr;
 }
 
 HRESULT CShader::End( void )
 {
-    return m_pEffect->End();
+	return m_pEffect->End();
 }
 
 HRESULT CShader::BeginPass( UINT nPass )
@@ -88,4 +88,3 @@ HRESULT CShader::EndPass()
 {
 	return m_pEffect->EndPass();
 }
-

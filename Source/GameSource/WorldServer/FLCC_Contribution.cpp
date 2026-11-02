@@ -9,7 +9,7 @@ namespace nsCooperativeContributions
 
 //---------------------------------------------------------------------------------------------------------------------------------------//
 
-FLContribution::FLContribution( const DWORD dwContributionID ) 
+FLContribution::FLContribution( const DWORD dwContributionID )
 : m_dwID( dwContributionID )
 , m_tmStartDate( INVALID_DATETIME )
 , m_tmEndDate( INVALID_DATETIME )
@@ -75,7 +75,7 @@ void FLContribution::TryRewardAllUser()
 {
 	if( m_bRewarded == TRUE )
 		return;
-		
+
 	typedef		FLContribution::GlobalRewardVec		GlobalVec;
 	for( GlobalVec::const_iterator it = m_vecReward_Global.begin(); it != m_vecReward_Global.end(); ++it )
 	{
@@ -117,7 +117,7 @@ BOOL FLContribution::IsBeginCondition( FLWSUser & User ) const
 }
 
 
-BOOL FLContribution::IsComplete() 
+BOOL FLContribution::IsComplete()
 {
 	if( m_vecGlobalCondition.size() == 0 )
 		return FALSE;

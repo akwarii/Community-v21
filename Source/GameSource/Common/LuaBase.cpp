@@ -50,7 +50,7 @@ int CLuaBase::RunScript( const char* szFileName )
 		const char * szError = ToString( -1 );
 		FLERROR_LOG( PROGRAM_NAME, szError );
 	}
-	
+
 	return nReturn;
 }
 
@@ -108,7 +108,7 @@ BOOL CLuaBase::GetGlobalBool( char* szName )
 }
 
 void CLuaBase::Pop( int nPop )
-{  
+{
 	if( nPop == 0 )
 		lua_settop( m_pLuaState, 0 );
 	else
@@ -133,7 +133,7 @@ const char* CLuaBase::GetFieldToString( int nStackPos, char* szName )
 	if( lua_isstring( m_pLuaState, -1 ) )
 		szValue = (char*)ToString( -1 );
 	Pop( 1 );
-	
+
 	return szValue;
 }
 
@@ -144,7 +144,6 @@ BOOL CLuaBase::GetFieldToBool( int nStackPos, char* szName )
 	if( lua_isboolean( m_pLuaState, -1 ) )
 		bValue = ToBool( -1 );
 	Pop( 1 );
-	
+
 	return (bValue == 0 ? FALSE : TRUE );
 }
-

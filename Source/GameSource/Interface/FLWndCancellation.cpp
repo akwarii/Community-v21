@@ -16,11 +16,11 @@ CFLWndCancellation::~CFLWndCancellation()
 
 void CFLWndCancellation::OnInitialUpdate()
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 	CWndStatic* pWndSlotItem = (CWndStatic*)GetDlgItem(WIDC_STATIC_SLOTITEM);
 	if( !( pWndSlotItem ) )
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndCancellation::OnInitialUpdate()" ) );
-	
+
 	m_rcSlot = pWndSlotItem->GetWndRect();
 
 	// Part that moves the window to the center.
@@ -38,11 +38,11 @@ void CFLWndCancellation::OnInitialUpdate()
 
 }
 
-BOOL CFLWndCancellation::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CFLWndCancellation::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CANCELLATION, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 void CFLWndCancellation::ItemClear()
 {
 	_T_PACKET_RESET_BIND	tResetBind;
@@ -62,17 +62,17 @@ void CFLWndCancellation::ReceivedPacket(PT_PACKET_RESET_BIND  ptBind)
 		if(pItem->GetProp()->dwParts == NULL_ID)
 		{
 			//Bound on use
-			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_ITEM_CANCEL_CLEAR_USE) ) );		
+			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_ITEM_CANCEL_CLEAR_USE) ) );
 		}
 		else
 		{
 			//Bound on equip
-			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_ITEM_CANCEL_CLEAR_EQUIP) ) );		
+			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_ITEM_CANCEL_CLEAR_EQUIP) ) );
 		}
 		CWndButton* pBtn = ( CWndButton* )GetDlgItem( WIDC_BT_CLEAR );
 		if( pBtn )
-			pBtn->EnableWindow( FALSE );		
-		
+			pBtn->EnableWindow( FALSE );
+
 	}
 	memset( &m_objID, NULL_ID, sizeof( m_objID ) );
 	Destroy();
@@ -101,12 +101,12 @@ void CFLWndCancellation::OnDraw( C2DRender* p2DRender )
 	{
 		FLItemElem* pItem = g_pPlayer->m_Inventory.GetAtId( m_objID );
 		if( IsUsableItem( pItem ) )
-			p2DRender->RenderTexture( m_rcSlot.TopLeft(), pItem->GetTexture() );		
+			p2DRender->RenderTexture( m_rcSlot.TopLeft(), pItem->GetTexture() );
 	}
 }
 
 BOOL CFLWndCancellation::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
-{	
+{
 	CWndBase* pWndFrame	= pShortcut->m_pFromWnd->GetFrameWnd();
 	if(!pWndFrame)
 	{
@@ -115,7 +115,7 @@ BOOL CFLWndCancellation::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	}
 
 	// Allow only items from the inventory
-	if( APP_INVENTORY != pWndFrame->GetWndId( ) )			
+	if( APP_INVENTORY != pWndFrame->GetWndId( ) )
 	{
 		AfxMessageBox( "No inventory item" );
 		return FALSE;
@@ -124,7 +124,7 @@ BOOL CFLWndCancellation::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	//check valid item
 	m_pSlotItem = new FLItemElem;
 	m_pSlotItem = g_pPlayer->m_Inventory.GetAtId( pShortcut->m_dwId );
-		
+
 	if( !IsUsableItem( m_pSlotItem ) )
 		return FALSE;
 
@@ -145,18 +145,18 @@ BOOL CFLWndCancellation::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					pBtn->EnableWindow( TRUE );
 				m_objID = pShortcut->m_dwId;
 				m_pScrItem = g_pPlayer->m_Inventory.GetAtByItemId(ITEM_INDEX( 20793, II_SYS_SYS_SCR_CANCELLATION ));
-			}	
+			}
 			else
 			{
 				//Currently not in bound state
-				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_ITEM_CANCEL_ERROR1) ) );	
+				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_ITEM_CANCEL_ERROR1) ) );
 			}
 		}
 	}
 	else
 	{
 		//An item is already in the slot
-		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_ITEM_CANCEL_ERROR3) ) );	
+		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_ITEM_CANCEL_ERROR3) ) );
 	}
 
 	return TRUE;

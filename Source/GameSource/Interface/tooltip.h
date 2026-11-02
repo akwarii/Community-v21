@@ -3,7 +3,7 @@
 #pragma once
 
 
-enum 
+enum
 {
 	FIRST_TT,
 	SECOND_TT,
@@ -31,7 +31,7 @@ public:
 	void 				CancelToolTip( void );
 
 	void 				PutToolTip(		DWORD dwToolTipId, CString&		string,		CRect rect,	CPoint pt, int nToolTipPos = 0 );
-	void 				PutToolTip(		DWORD dwToolTipId, LPCTSTR		lpszString,	CRect rect,	CPoint pt, int nToolTipPos = 0 );	
+	void 				PutToolTip(		DWORD dwToolTipId, LPCTSTR		lpszString,	CRect rect,	CPoint pt, int nToolTipPos = 0 );
 	void 				PutToolTip(		DWORD dwToolTipId, CEditString& string,		CRect rect,	CPoint pt, int nToolTipPos = 0 );
 	void 				PutToolTipEx(	DWORD dwToolTipId, CEditString& string,		CRect rect,	CPoint pt, int nToolTipPos = 0, int nSubToolTipFlag = 0 );
 
@@ -60,7 +60,7 @@ public:
 	void				InsertMonsterID( DWORD dwMonsterID );
 	void				ResizeMapMonsterToolTip( void );
 
-#endif 
+#endif
 
 
 private:
@@ -111,7 +111,7 @@ private:
 
 	CTexture*			m_pBarunaTexture;
 
-#endif 
+#endif
 
 #ifndef __IMPROVE_MAP_SYSTEM
 
@@ -123,6 +123,6 @@ private:
 
 	std::vector< DWORD >		m_vecMapMonsterID;
 
-#endif 
+#endif
 
 };

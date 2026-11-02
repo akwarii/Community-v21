@@ -7,10 +7,10 @@ public:
 	LPVOID m_pWordButton;
 };
 
-class CWndDialog : public CWndNeuz 
-{ 
+class CWndDialog : public CWndNeuz
+{
 	CWndAnswer* m_apWndAnswer[ 6 ];
-public: 
+public:
 	CTimer m_timer;
 	CTexture m_texChar;
 	BOOL m_bWordButtonEnable;
@@ -21,10 +21,10 @@ public:
 	int m_nCurrentQuestListNumber;
 	int m_nSelectKeyButton;
 	CUIntArray m_aContextMark[ 32 ];
-	struct WORDBUTTON 
+	struct WORDBUTTON
 	{
 		BOOL bStatus;
-		CRect rect; 
+		CRect rect;
 		TCHAR szWord[ 64 ];
 		TCHAR szKey[ 64 ];
 		DWORD dwParam;
@@ -51,8 +51,8 @@ private:
 	CTexture* m_pCompleteQuestListIconTexture;
 public:
 
-	CWndDialog(); 
-	~CWndDialog(); 
+	CWndDialog();
+	~CWndDialog();
 
 	void RemoveAllKeyButton();
 	void RemoveKeyButton( LPCTSTR lpszKey );
@@ -82,13 +82,13 @@ public:
 
 	virtual BOOL Process();
 	virtual BOOL OnSetCursor( CWndBase* pWndBase, UINT nHitTest, UINT message );
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual void OnMouseWndSurface( CPoint point);
-}; 
+};
 #endif

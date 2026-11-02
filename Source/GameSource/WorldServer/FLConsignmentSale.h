@@ -1,4 +1,4 @@
-#pragma once 
+#pragma once
 
 class FLConsignmentSale
 {
@@ -21,7 +21,7 @@ public:
 
 class FLConsignmentSale_Spec
 {
-public: 
+public:
 	enum						{		TAX_RATE_MAX = 10000,				};
 
 	struct T_STOCK
@@ -75,7 +75,7 @@ public:
 	~FLAutoAssigner()
 	{
 		if( m_bActive == true )
-			m_variable			= m_value;	
+			m_variable			= m_value;
 	}
 
 	void					Disable() { m_bActive	= false; }
@@ -89,7 +89,7 @@ private:
 
 //struct FLAutoFalse
 //	FLAutoFalse( BOOL & bFlag ) : m_bActive( true )	{}
-//	~FLAutoFalse()	
+//	~FLAutoFalse()
 //
 //	void					Disable() { m_bActive	= false; }
 //

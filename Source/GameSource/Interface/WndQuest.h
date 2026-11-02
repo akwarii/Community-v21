@@ -24,13 +24,13 @@ public:
 	virtual ~CWndRemoveQuest() { }
 	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD dwWndId = 0 );
 	// message
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 };
 
-class CWndQuest : public CWndNeuz 
-{ 
-public: 
-	CWndQuest(); 
+class CWndQuest : public CWndNeuz
+{
+public:
+	CWndQuest();
 	~CWndQuest();
 
 	enum { MAX_CHECK_NUMBER = 5 };
@@ -43,16 +43,16 @@ public:
 
 	void TreeOpen();
 	virtual void SerializeRegInfo( CAr& ar, DWORD& dwVersion );
-	CString MakeQuestString( CString& string, BOOL bCond ); 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	CString MakeQuestString( CString& string, BOOL bCond );
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual	void SetWndRect( CRect rectWnd, BOOL bOnSize = TRUE );
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 
 private:
 	CWndQuestTreeCtrl* GetQuestTreeSelf( const DWORD dwQuestID );
@@ -67,7 +67,7 @@ private:
 	CWndQuestTreeCtrl m_WndNormal;
 	CWndQuestTreeCtrl m_WndRequest;
 	CWndQuestTreeCtrl m_WndEvent;
-}; 
+};
 
 class CWndQConditionTreeCtrl : public CWndTreeCtrl
 {
@@ -103,12 +103,12 @@ private:
 	CWndQConditionTreeCtrl m_WndQConditionTreeCtrl;
 };
 
-void MakeQuestConditionItems( DWORD dwQuestID, 
-						      CWndTreeCtrl* pWndTreeCtrl, 
-							  BOOL bClick = FALSE, 
-							  LPTREEELEM lpTreeElem = NULL, 
-							  DWORD dwStartColor = D3DCOLOR_ARGB( 255, 0, 0, 0 ), 
-							  DWORD dwEndColor = D3DCOLOR_ARGB( 255, 0, 0, 0 ), 
+void MakeQuestConditionItems( DWORD dwQuestID,
+						      CWndTreeCtrl* pWndTreeCtrl,
+							  BOOL bClick = FALSE,
+							  LPTREEELEM lpTreeElem = NULL,
+							  DWORD dwStartColor = D3DCOLOR_ARGB( 255, 0, 0, 0 ),
+							  DWORD dwEndColor = D3DCOLOR_ARGB( 255, 0, 0, 0 ),
 							  DWORD dwSelectColor = D3DCOLOR_ARGB( 255, 0, 0, 255 ) );
 const CString MakeString( const CString& string, BOOL bCond );
 DWORD MakeTextColor( DWORD dwStartColor = D3DCOLOR_ARGB( 255, 0, 0, 0 ), DWORD dwEndColor = D3DCOLOR_ARGB( 255, 0, 0, 0 ), int nCurrentNumber = 0, int nCompleteNumber = 0 );

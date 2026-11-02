@@ -12,7 +12,7 @@ public:
 
 	void					DropItem( CMover & kMonster, FLWSUser & kAttacker );
 	void					DropGold( CMover & kMonster, FLWSUser & kAttacker );
-	
+
 public:
 	typedef					std::vector< FLDropSet > DropSetVec;
 

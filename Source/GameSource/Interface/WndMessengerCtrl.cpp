@@ -32,7 +32,7 @@ bool prLevelAsce(__MESSENGER_PLAYER player1, __MESSENGER_PLAYER player2)
 		if(player1.m_nLevel > player2.m_nLevel)
 			rtn_val = true;
 	}
-	
+
 	return rtn_val;
 }
 
@@ -51,7 +51,7 @@ bool prLevelDesc(__MESSENGER_PLAYER player1, __MESSENGER_PLAYER player2)
 		if(player1.m_nLevel < player2.m_nLevel)
 			rtn_val = true;
 	}
-	
+
 	return rtn_val;
 }
 
@@ -71,7 +71,7 @@ bool prJobAsce(__MESSENGER_PLAYER player1, __MESSENGER_PLAYER player2)
 		if(player1.m_nJob > player2.m_nJob)
 			rtn_val = true;
 	}
-	
+
 	return rtn_val;
 }
 
@@ -90,7 +90,7 @@ bool prJobDesc(__MESSENGER_PLAYER player1, __MESSENGER_PLAYER player2)
 		if(player1.m_nJob < player2.m_nJob)
 			rtn_val = true;
 	}
-	
+
 	return rtn_val;
 }
 
@@ -110,7 +110,7 @@ bool prStatusAsce(__MESSENGER_PLAYER player1, __MESSENGER_PLAYER player2)
 
 	if(nPlayer1Status < nPlayer2Status)
 		rtn_val = true;
-	
+
 	return rtn_val;
 }
 
@@ -130,9 +130,9 @@ bool prStatusDesc(__MESSENGER_PLAYER player1, __MESSENGER_PLAYER player2)
 
 	if(nPlayer1Status > nPlayer2Status)
 		rtn_val = true;
-	
+
 	return rtn_val;
-	
+
 	return rtn_val;
 }
 
@@ -142,7 +142,7 @@ bool prChannelAsce(__MESSENGER_PLAYER player1, __MESSENGER_PLAYER player2)
 
 	if(player1.m_nChannel > player2.m_nChannel)
 		rtn_val = true;
-	
+
 	return rtn_val;
 }
 
@@ -152,7 +152,7 @@ bool prChannelDesc(__MESSENGER_PLAYER player1, __MESSENGER_PLAYER player2)
 
 	if(player1.m_nChannel < player2.m_nChannel)
 		rtn_val = true;
-	
+
 	return rtn_val;
 }
 
@@ -166,7 +166,7 @@ bool prNameAsce(__MESSENGER_PLAYER player1, __MESSENGER_PLAYER player2)
 
 	if(strplayer1Name > strplayer2Name)
 		rtn_val = true;
-	
+
 	return rtn_val;
 }
 
@@ -180,18 +180,18 @@ bool prNameDesc(__MESSENGER_PLAYER player1, __MESSENGER_PLAYER player2)
 
 	if(strplayer1Name < strplayer2Name)
 		rtn_val = true;
-	
+
 	return rtn_val;
 }
 
 //-----------------------------------------------------------------------------
-__MESSENGER_PLAYER::__MESSENGER_PLAYER( void ) : 
+__MESSENGER_PLAYER::__MESSENGER_PLAYER( void ) :
 m_nChannel( 0 ),
 m_dwStatus( 0 ),
-m_nLevel( 0 ), 
-m_nJob( 0 ), 
-m_dwPlayerId( 0 ), 
-m_bBlock( FALSE ), 
+m_nLevel( 0 ),
+m_nJob( 0 ),
+m_dwPlayerId( 0 ),
+m_bBlock( FALSE ),
 m_bVisitAllowed( FALSE )
 {
 	ZeroMemory( m_szName, sizeof( m_szName ) );
@@ -214,7 +214,7 @@ void __MESSENGER_PLAYER::Initialize( void )
 // Messenger Friend Tab Ctrl
 //////////////////////////////////////////////////////////////////////////
 
-CWndFriendCtrlEx::CWndFriendCtrlEx() 
+CWndFriendCtrlEx::CWndFriendCtrlEx()
 {
 	m_nCurSelect = -1;
 	m_nFontHeight = 20;
@@ -327,10 +327,10 @@ void CWndFriendCtrlEx::PaintFrame( C2DRender* p2DRender )
 	p2DRender->RenderRect( rect, dwColor3 );
 }
 
-void CWndFriendCtrlEx::OnDraw( C2DRender* p2DRender ) 
+void CWndFriendCtrlEx::OnDraw( C2DRender* p2DRender )
 {
 	PFONTCOLOR_WNDFRIENDCTRLEX pFontColorWndFriendCtrlEx = g_WndFontColorManager->GetWndFriendCtrlEx();
-	
+
 	CPoint pt( 3, 3 );
 	m_nDrawCount = 0;
 
@@ -343,7 +343,7 @@ void CWndFriendCtrlEx::OnDraw( C2DRender* p2DRender )
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 	TEXTUREVERTEX2* pVertex = new TEXTUREVERTEX2[ 6 * 4 * nMax ];
 	TEXTUREVERTEX2* pVertices = pVertex;
-	
+
 	CString strFormat;
 	std::vector < __MESSENGER_PLAYER >::iterator iter = m_vPlayerList.begin();
 	for(int i=0; iter != m_vPlayerList.end(); i++, iter++)
@@ -353,9 +353,9 @@ void CWndFriendCtrlEx::OnDraw( C2DRender* p2DRender )
 
 		if( i >= nMax )
 			break;
-		
+
 		__MESSENGER_PLAYER stPlayer = *(iter);
-		
+
 		// Draw Channel Icon
 		if( stPlayer.m_nChannel != 100 && stPlayer.m_nChannel > 0 && stPlayer.m_nChannel < 11)
 		{
@@ -375,7 +375,7 @@ void CWndFriendCtrlEx::OnDraw( C2DRender* p2DRender )
 			dwMyState = 8;
 		else
 			dwMyState = stPlayer.m_dwStatus;
-		
+
 		if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( 76, pt.y ), 7 + ( dwMyState - 2 ), &pVertices, WNDCOLOR_WHITE );
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
@@ -440,13 +440,13 @@ void CWndFriendCtrlEx::OnDraw( C2DRender* p2DRender )
 		DWORD dwColor = m_dwColor;
 		if( i == m_nCurSelect )
 			dwColor = pFontColorWndFriendCtrlEx->m_stSelect.GetFontColor();
-		
+
 		if( stPlayer.m_bBlock )
 			dwColor = pFontColorWndFriendCtrlEx->m_stBlock.GetFontColor();
-		
+
 		strFormat.Format("%s", stPlayer.m_szName);
-	
-		if( strFormat.GetLength() > 10 ) 
+
+		if( strFormat.GetLength() > 10 )
 		{
 			int	nReduceCount = 0;
 
@@ -473,7 +473,7 @@ void CWndFriendCtrlEx::OnDraw( C2DRender* p2DRender )
 			p2DRender->TextOut( NAME_TEXT_X, NAME_TEXT_Y, strFormat, pFontColorWndFriendCtrlEx->m_stVisitAllow.GetFontColor() );
 		else
 			p2DRender->TextOut( NAME_TEXT_X, NAME_TEXT_Y, strFormat, dwColor );
-		
+
 		pt.y += m_nFontHeight;
 	}
 
@@ -524,7 +524,7 @@ void CWndFriendCtrlEx::OnLButtonUp( UINT nFlags, CPoint point )
 		}
 		pt.y += m_nFontHeight;
 	}
-	
+
 	g_WorldMng()->SetObjFocus(NULL);
 }
 
@@ -551,9 +551,9 @@ void CWndFriendCtrlEx::OnLButtonDblClk( UINT nFlags, CPoint point )
 //sun: 11, Character info integration
 				szMessage.Format( prj.GetText(TID_GAME_MSGBLOCKCHR), CPlayerDataCenter::GetInstance()->GetPlayerString( idPlayer ) );  //"??? is blocked, so a message cannot be sent";
 
-			g_WndMng.PutString( szMessage, NULL, prj.GetTextColor( TID_GAME_NOTLOGIN ) );		
+			g_WndMng.PutString( szMessage, NULL, prj.GetTextColor( TID_GAME_NOTLOGIN ) );
 		}
-	}	
+	}
 }
 
 void	CWndFriendCtrlEx::GetSelectFriend( int SelectCount, u_long & idPlayer, Friend** ppFriend )
@@ -571,7 +571,7 @@ u_long CWndFriendCtrlEx::GetSelectId( int SelectCount )
 	std::vector < __MESSENGER_PLAYER >::iterator iter = m_vPlayerList.begin();
 	iter += SelectCount;
 	__MESSENGER_PLAYER stPlayer = *(iter);
-	
+
 	return stPlayer.m_dwPlayerId;
 }
 
@@ -580,7 +580,7 @@ int	CWndFriendCtrlEx::GetSelect( CPoint point, u_long &idPlayer, Friend** ppFrie
 	CPoint pt( 3, 3 );
 	CRect rect;
 	int rtn_val = -1;
-	
+
 	for( int j=0; j<(int)( m_vPlayerList.size() ); j++)
 	{
 		rtn_val++;
@@ -602,8 +602,8 @@ int	CWndFriendCtrlEx::GetSelect( CPoint point, u_long &idPlayer, Friend** ppFrie
 	return rtn_val;
 }
 
-BOOL CWndFriendCtrlEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
+BOOL CWndFriendCtrlEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
 	m_menu.SetVisible(FALSE);
 
 	u_long idPlayer;
@@ -622,7 +622,7 @@ BOOL CWndFriendCtrlEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase 
 		{
 			u_long uidPlayer = GetSelectId( m_nCurSelect );
 			if( uidPlayer != -1 )
-				g_DPlay.SendFriendInterceptState( uidPlayer );		
+				g_DPlay.SendFriendInterceptState( uidPlayer );
 		}
 		break;
 	case 2:		// Delete
@@ -687,8 +687,8 @@ BOOL CWndFriendCtrlEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase 
 			break;
 
 	}
-	return -1; 
-} 
+	return -1;
+}
 
 void CWndFriendCtrlEx::OnRButtonUp( UINT nFlags, CPoint point )
 {
@@ -711,7 +711,7 @@ void CWndFriendCtrlEx::OnRButtonUp( UINT nFlags, CPoint point )
 		m_menu.AppendMenu( 0, 2 ,_T( prj.GetText( TID_FRS_DELETE ) ) );
 
 		if( dwState != FRS_OFFLINE && !pFriend->bBlock )
-		{					
+		{
 			if( g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) )
 				m_menu.AppendMenu( 0, 3 ,_T( prj.GetText( TID_FRS_MOVE2 ) ) );
 
@@ -733,7 +733,7 @@ void CWndFriendCtrlEx::OnRButtonUp( UINT nFlags, CPoint point )
 		{
 			if(idPlayer == iter->m_dwPlayerId)
 			{
-				if(iter->m_bVisitAllowed)	
+				if(iter->m_bVisitAllowed)
 					bIsAllowed = TRUE;
 			}
 		}
@@ -784,7 +784,7 @@ void CWndFriendCtrlEx::OnSize( UINT nType, int cx, int cy )
 	nRange	= g_WndMng.m_RTMessenger.size();
 	m_wndScrollBar.SetScrollRange( 0, nRange );
 	m_wndScrollBar.SetScrollPage( nPage );
-	
+
 	CWndBase::OnSize( nType, cx, cy);
 }
 void CWndFriendCtrlEx::SetWndRect( CRect rectWnd, BOOL bOnSize )
@@ -891,7 +891,7 @@ void CWndFriendCtrlEx::SortbyName(BOOL bCheckbefore)
 // Messenger Guild Tab Ctrl
 //////////////////////////////////////////////////////////////////////////
 
-CWndGuildCtrlEx::CWndGuildCtrlEx() 
+CWndGuildCtrlEx::CWndGuildCtrlEx()
 {
 	m_nCurSelect = -1;
 	m_nFontHeight = 20;
@@ -990,7 +990,7 @@ void CWndGuildCtrlEx::PaintFrame( C2DRender* p2DRender )
 	p2DRender->RenderRect( rect, dwColor3 );
 }
 
-void CWndGuildCtrlEx::OnDraw( C2DRender* p2DRender ) 
+void CWndGuildCtrlEx::OnDraw( C2DRender* p2DRender )
 {
 	FLERROR_ASSERT_LOG_RETURN_VOID( g_pPlayer, _T("[Window Guild Control (Messenger)] Player pointer is invalid") );
 
@@ -1018,9 +1018,9 @@ void CWndGuildCtrlEx::OnDraw( C2DRender* p2DRender )
 			continue;
 		if( i >= nMax )
 			break;
-				
+
 		__MESSENGER_PLAYER stPlayer = *(iter);
-		
+
 		// Draw Channel Icon
 
 		if( stPlayer.m_nChannel != 100 && stPlayer.m_nChannel > 0 && stPlayer.m_nChannel < 11)
@@ -1042,12 +1042,12 @@ void CWndGuildCtrlEx::OnDraw( C2DRender* p2DRender )
 			dwMyState = 8;
 		else
 			dwMyState = stPlayer.m_dwStatus;
-		
+
 		if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( 76, pt.y ), 7 + ( dwMyState - 2 ), &pVertices, WNDCOLOR_WHITE );
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 			pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( 72, pt.y ), 7 + ( dwMyState - 2 ), &pVertices, WNDCOLOR_WHITE );
-	
+
 		// Draw Level
 		strFormat.Format("%d", stPlayer.m_nLevel);
 
@@ -1103,10 +1103,10 @@ void CWndGuildCtrlEx::OnDraw( C2DRender* p2DRender )
 		DWORD dwColor = m_dwColor;
 		if( i == m_nCurSelect )
 			dwColor = pFontColorWndGuildCtrlEx->m_stSelect.GetFontColor();
-		
+
 		strFormat.Format("%s", stPlayer.m_szName);
-	
-		if( strFormat.GetLength() > 10 ) 
+
+		if( strFormat.GetLength() > 10 )
 		{
 			int	nReduceCount = 0;
 
@@ -1126,7 +1126,7 @@ void CWndGuildCtrlEx::OnDraw( C2DRender* p2DRender )
 			p2DRender->TextOut( 226, pt.y + 3, strFormat, dwColor );
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 			p2DRender->TextOut( 236, pt.y + 3, strFormat, dwColor );
-		
+
 		pt.y += m_nFontHeight;
 	}
 
@@ -1177,7 +1177,7 @@ void CWndGuildCtrlEx::OnLButtonUp( UINT nFlags, CPoint point )
 		}
 		pt.y += m_nFontHeight;
 	}
-	
+
 	g_WorldMng()->SetObjFocus(NULL);
 }
 
@@ -1200,9 +1200,9 @@ void CWndGuildCtrlEx::OnLButtonDblClk( UINT nFlags, CPoint point )
 			CString szMessage;
 				szMessage = prj.GetText( TID_GAME_NOTLOGIN );                               //"??? is not connected";
 
-			g_WndMng.PutString( szMessage, NULL, prj.GetTextColor(TID_GAME_NOTLOGIN) );		
+			g_WndMng.PutString( szMessage, NULL, prj.GetTextColor(TID_GAME_NOTLOGIN) );
 		}
-	}	
+	}
 }
 
 u_long CWndGuildCtrlEx::GetSelectId( int SelectCount )
@@ -1210,7 +1210,7 @@ u_long CWndGuildCtrlEx::GetSelectId( int SelectCount )
 	std::vector < __MESSENGER_PLAYER >::iterator iter = m_vPlayerList.begin();
 	iter += SelectCount;
 	__MESSENGER_PLAYER stPlayer = *(iter);
-	
+
 	return stPlayer.m_dwPlayerId;
 }
 
@@ -1219,7 +1219,7 @@ int	CWndGuildCtrlEx::GetSelect( CPoint point, u_long & idPlayer, CGuildMember** 
 	CPoint pt( 3, 3 );
 	CRect rect;
 	int rtn_val = -1;
-	
+
 	CGuild* pGuild = g_pPlayer->GetGuild();
 
 	if(pGuild)
@@ -1293,7 +1293,7 @@ void CWndGuildCtrlEx::OnSize( UINT nType, int cx, int cy )
 		m_wndScrollBar.SetScrollRange( 0, nRange );
 		m_wndScrollBar.SetScrollPage( nPage );
 	}
-	
+
 	CWndBase::OnSize( nType, cx, cy);
 }
 void CWndGuildCtrlEx::SetWndRect( CRect rectWnd, BOOL bOnSize )
@@ -1397,16 +1397,16 @@ void CWndGuildCtrlEx::SortbyName(BOOL bCheckbefore)
 }
 
 //-----------------------------------------------------------------------------
-CWndCampus::CWndCampus( void ) : 
-m_bSortbyChannel( TRUE ), 
-m_bSortbyStatus( FALSE ), 
-m_bSortbyLevel( TRUE ), 
-m_bSortbyJob( TRUE ), 
-m_bSortbyName( TRUE ), 
-m_nCurSort( SORT_BY_STATUS ), 
-m_bCurSelectedMaster( FALSE ), 
-m_nCurSelectedDisciple( -1 ), 
-m_nFontHeight( 20 ), 
+CWndCampus::CWndCampus( void ) :
+m_bSortbyChannel( TRUE ),
+m_bSortbyStatus( FALSE ),
+m_bSortbyLevel( TRUE ),
+m_bSortbyJob( TRUE ),
+m_bSortbyName( TRUE ),
+m_nCurSort( SORT_BY_STATUS ),
+m_bCurSelectedMaster( FALSE ),
+m_nCurSelectedDisciple( -1 ),
+m_nFontHeight( 20 ),
 m_MasterPlayer()
 {
 	m_vDisciplePlayer.clear();
@@ -1461,7 +1461,7 @@ BOOL CWndCampus::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				{
 					if( g_WndMng.m_pWndCampusSeveranceConfirm )
 						SAFE_DELETE( g_WndMng.m_pWndCampusSeveranceConfirm );
-					g_WndMng.m_pWndCampusSeveranceConfirm = new CWndCampusSeveranceConfirm( static_cast< u_long >( pstDisciplePlayer->m_dwPlayerId ), 
+					g_WndMng.m_pWndCampusSeveranceConfirm = new CWndCampusSeveranceConfirm( static_cast< u_long >( pstDisciplePlayer->m_dwPlayerId ),
 																							pstDisciplePlayer->m_szName );
 					g_WndMng.m_pWndCampusSeveranceConfirm->Initialize( NULL );
 				}
@@ -1472,7 +1472,7 @@ BOOL CWndCampus::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				{
 					if( g_WndMng.m_pWndCampusSeveranceConfirm )
 						SAFE_DELETE( g_WndMng.m_pWndCampusSeveranceConfirm );
-					g_WndMng.m_pWndCampusSeveranceConfirm = new CWndCampusSeveranceConfirm( static_cast< u_long >( m_MasterPlayer.m_dwPlayerId ), 
+					g_WndMng.m_pWndCampusSeveranceConfirm = new CWndCampusSeveranceConfirm( static_cast< u_long >( m_MasterPlayer.m_dwPlayerId ),
 																							m_MasterPlayer.m_szName );
 					g_WndMng.m_pWndCampusSeveranceConfirm->Initialize( NULL );
 				}
@@ -1740,7 +1740,7 @@ void CWndCampus::OnLButtonUp( UINT nFlags, CPoint point )
 		GetSelectedDiscipleID( point );
 	else if( pCampus->IsPupil( g_pPlayer->m_idPlayer ) == TRUE )
 		GetSelectedMasterID( point );
-		
+
 }
 //-----------------------------------------------------------------------------
 void CWndCampus::OnRButtonUp( UINT nFlags, CPoint point )

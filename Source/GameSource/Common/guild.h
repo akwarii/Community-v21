@@ -62,7 +62,7 @@ typedef struct _SGuildMsgHeader
 	union
 	{
 		DWORD		HeadA;			//
-		struct 
+		struct
 		{
 			WORD	HeadASub;		//\tGuild ID
 			WORD	HeadAMain;		//\tTotal number of types to be updated
@@ -72,7 +72,7 @@ typedef struct _SGuildMsgHeader
 	union
 	{
 		DWORD		HeadB;			//\tUpdate type
-		struct 
+		struct
 		{
 			WORD	HeadBSub;		//\tSplit and use as appropriate.
 			WORD	HeadBMain;
@@ -167,10 +167,10 @@ public:
 	WORD	GetMaxMemeber(int nLevel) const;
 	void	Serialize( CAr & ar );
 	BOOL	ReadBlock( CScript & script );
-	int		GetMaxLevel() const { return m_nCount; } 
+	int		GetMaxLevel() const { return m_nCount; }
 
 	static CGuildTable& GetInstance();
-	
+
 private:
 	CGuildTable();
 	GUILD_TABLE_ENTRY	m_table[MAX_GUILD_LEVEL];
@@ -190,7 +190,7 @@ public:
 	DWORD	m_dwGivePxpCount;				// Number of PXP contributions donated to the guild (skill experience)
 	short	m_nWin;							// What did we win?
 	short	m_nLose;						// What did we lose?
-	char	m_szAlias[MAX_GM_ALIAS];	
+	char	m_szAlias[MAX_GM_ALIAS];
 	BYTE	m_nMemberLv;					// My rank
 	u_long  m_idSelectedVote;				// Selected vote ID
 	int		m_nSurrender;	// Surrender count
@@ -204,7 +204,7 @@ public:
 	void	Serialize( CAr & ar );
 
 	CGuildMember &	operator = ( CGuildMember & source );
-	
+
 #ifdef __CLIENT
 	CMover *GetMover( void ) { return prj.GetUserByID( m_idPlayer ); }
 #endif // client
@@ -217,7 +217,7 @@ public:
 ////////////////////////////////////////////////////////////////////////////////
 
 // Contribution check result
-enum CONTRIBUTION_RESULT						
+enum CONTRIBUTION_RESULT
 {
 	CONTRIBUTION_OK,							// Can contribute
 	CONTRIBUTION_FAIL_MAXLEVEL,					// Cannot contribute - max level
@@ -234,7 +234,7 @@ typedef	struct	_GUILD_MEMBER_INFO
 {
 	u_long	idPlayer;
 	BYTE	nMultiNo;
-	_GUILD_MEMBER_INFO() 
+	_GUILD_MEMBER_INFO()
 	{	idPlayer	= 0;
 		nMultiNo	= 100;
 	}
@@ -259,7 +259,7 @@ public:
 	char	m_szNotice[MAX_BYTE_NOTICE];		// Notice
 	DWORD	m_dwFlag;							// Guild remarks
 	BOOL	m_bSendPay;							// Check whether the guild salary was paid
-	
+
 #if !defined( __CORESERVER)
 	CItemContainer<FLItemElem>	m_GuildBank;	// Guild bank
 #endif
@@ -302,12 +302,12 @@ public:
 	void	AddVote( const VOTE_INSERTED_INFO& info, bool bCompleted = false, BYTE* cbCounts = NULL );
 	CGuildVote* FindVote( u_long idVote );
 	bool	ModifyVote( u_long idVote, BYTE cbOperation, BYTE cbExtra );
-		
+
 	//\tCheck whether penya can be taken from the guild bank
 	BOOL	IsGetPenya( u_long idPlayer )	{	return m_adwPower[GetMember(idPlayer)->m_nMemberLv] & PF_PENYA; }
 	//\tCheck whether items can be taken from the guild bank
 	BOOL	IsGetItem( u_long idPlayer )	{	return m_adwPower[GetMember(idPlayer)->m_nMemberLv] & PF_ITEM; }
-	
+
 	// Permission check
 	BOOL	IsCmdCap( int nMemberLv, DWORD dwPower )	{	return( ( m_adwPower[nMemberLv] & dwPower )? TRUE: FALSE );	}
 
@@ -380,7 +380,7 @@ public:
 	BOOL	m_bSendPay;
 	void	Process( void );
 #endif // __WORLDSERVER
-#ifdef __CORESERVER	
+#ifdef __CORESERVER
 	void	AddConnection( CPlayer* pPlayer );
 	void	RemoveConnection( CPlayer* pPlayer );
 #endif	// __CORESERVER
@@ -401,7 +401,7 @@ extern	APP_INFO	g_appInfo;
 #endif
 
 ////////////////////////////////////////////////////////////////////////////////
-//	CGuildRank 
+//	CGuildRank
 ////////////////////////////////////////////////////////////////////////////////
 class CGuildRank
 {
@@ -433,7 +433,7 @@ public:
 		float		m_AvgLevel;
 		int			m_nWinPoint;
 	}GUILD_RANKING, *LPGUILD_RANKING;
-	
+
 	GUILD_RANKING	m_Ranking[RANK_END][MAX_RANK_LIST];
 	int				m_Total[RANK_END];
 	DWORD			m_Version;
@@ -452,7 +452,7 @@ public:
 
 	static CGuildRank* Instance();
 #ifdef __DBSERVER
-	/*	
+	/*
 	 *	TRANS server is the only case where Rank functions can be called.
 	 */
 	BOOL GetRanking(CQuery* pQuery, LPTSTR p_strQuery, size_t cchQuery)
@@ -481,17 +481,17 @@ public:
 			for ( ; pQuery->Fetch() == TRUE ; ++j )
 			{
 				m_Ranking[i][j].m_dwLogo		= pQuery->GetInt("m_dwLogo");
-				
+
 				pQuery->GetStr( "m_szGuild"		, m_Ranking[i][j].m_szGuild, _countof( m_Ranking[i][j].m_szGuild ) );
 				pQuery->GetStr( "m_szName"		, m_Ranking[i][j].m_szName, _countof( m_Ranking[i][j].m_szName ) );
 
 				m_Ranking[i][j].m_nWin			= pQuery->GetInt("m_nWin");
 				m_Ranking[i][j].m_nLose			= pQuery->GetInt("m_nLose");
-				m_Ranking[i][j].m_nSurrender	= pQuery->GetInt("m_nSurrender");			
-				m_Ranking[i][j].m_AvgLevel		= pQuery->GetFloat("m_AvgLevel");				
+				m_Ranking[i][j].m_nSurrender	= pQuery->GetInt("m_nSurrender");
+				m_Ranking[i][j].m_AvgLevel		= pQuery->GetFloat("m_AvgLevel");
 				m_Ranking[i][j].m_nWinPoint		= pQuery->GetInt("m_nWinPoint");
 			}
-			
+
 			pQuery->Clear();
 		}
 
@@ -500,7 +500,7 @@ public:
 		return TRUE;
 	}
 
-	
+
 	BOOL RankingDBUpdate(CQuery* pQuery, LPTSTR p_strQuery, size_t cchQuery)
 	{
 		m_Lock.Enter();

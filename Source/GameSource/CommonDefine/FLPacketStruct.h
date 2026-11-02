@@ -278,9 +278,9 @@ struct T_W2DB_PACKET_TRY_WRITE_ITEM_REWARD_INFO_ACK
 {
 	enum E_RESULT
 	{
-		RST_FAIL			= 0,	
+		RST_FAIL			= 0,
 		RST_SUCCESS,
-		RST_ALREADY_WRITE, 
+		RST_ALREADY_WRITE,
 	};
 
 
@@ -337,7 +337,7 @@ struct T_PACKET_COLOSSEUM_ENTER_ACK				//Enter dungeon
 {
 	enum E_RESULT
 	{
-		RST_SUCESS		= 0,	
+		RST_SUCESS		= 0,
 		RST_FAIL,
 	};
 
@@ -421,10 +421,10 @@ struct T_COLOSSEUM_RANKING
 {
 	enum		{ RANKING_MAX = 5 };
 
-	char		szMyGuild[ MAX_G_NAME ];	
+	char		szMyGuild[ MAX_G_NAME ];
 	DWORD		dwClearTick;
 
-	char		szArrGuild[ RANKING_MAX ][ MAX_G_NAME ];		
+	char		szArrGuild[ RANKING_MAX ][ MAX_G_NAME ];
 	DWORD		dwArrClearTick[ RANKING_MAX ];
 };
 

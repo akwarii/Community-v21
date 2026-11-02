@@ -18,13 +18,13 @@ using namespace WndTabCtrl;
 //---------------------------------------------------------------------------------------------
 typedef struct tagWTCITEM
 {
-    UINT		mask;
-    DWORD		dwState;
-    DWORD		dwStateMask;
+	UINT		mask;
+	DWORD		dwState;
+	DWORD		dwStateMask;
 	LPCTSTR		pszText;
-    int			cchTextMax;
-    int			iImage;
-    LPARAM		lParam;
+	int			cchTextMax;
+	int			iImage;
+	LPARAM		lParam;
 	CWndBase*	pWndBase;
 
 	tagWTCITEM()
@@ -51,7 +51,7 @@ public:
 
 
 	enum TabTitleAlign
-	{ 
+	{
 		ALIGN_LEFT,
 		ALIGN_RIGHT,
 		ALIGN_CENTER
@@ -101,7 +101,7 @@ protected:
 	void					DrawTab( C2DRender* p2DRender );
 	void					DrawTabSelect( C2DRender* p2DRender );
 	void					DrawTabInventory( C2DRender* p2DRender );
-	
+
 
 protected:
 

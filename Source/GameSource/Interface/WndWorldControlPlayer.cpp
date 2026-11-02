@@ -11,7 +11,7 @@
 
 int CWndWorld::ControlPlayer( DWORD dwMessage, CPoint point )
 {
-	if( g_pPlayer == NULL || g_pPlayer->IsDie() ) 
+	if( g_pPlayer == NULL || g_pPlayer->IsDie() )
 		return 0;
 	if( g_pPlayer->m_dwMode & DONMOVE_MODE )
 		return 0;
@@ -43,8 +43,8 @@ int CWndWorld::ControlPlayer( DWORD dwMessage, CPoint point )
 		return 0;
 
 	if( g_pPlayer->m_dwReqFlag & REQ_USESKILL )	return 0;		// No action allowed until the useskill response arrives from the server.
-	
-	if( g_WndMng.GetWndBase(APP_MAP_TELEPORT) )//Cannot control while using a teleport map item 
+
+	if( g_WndMng.GetWndBase(APP_MAP_TELEPORT) )//Cannot control while using a teleport map item
 		return 0;
 
 /*	if( pWndChat && bWhisper )
@@ -71,7 +71,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 {
 	bool	fCastCancel	= false;
 	int		nMsg = 0;
-	BOOL	bTempKey; 
+	BOOL	bTempKey;
 
 	BOOL	bUp, bDown, bLeft= FALSE, bRight= FALSE, bSpace = FALSE, bBoard, bLForward = FALSE, bRForward = FALSE;
 	BOOL	bWalk;
@@ -105,21 +105,21 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	{
 
 		g_bKeyTable[ pShortcutKey_Control->KeyUp 		] = FALSE;
-		g_bKeyTable[ pShortcutKey_Control->KeyDown		] = FALSE;	
+		g_bKeyTable[ pShortcutKey_Control->KeyDown		] = FALSE;
 		g_bKeyTable[ pShortcutKey_Control->KeyLeft		] = FALSE;
 		g_bKeyTable[ pShortcutKey_Control->KeyRight		] = FALSE;
 		g_bKeyTable[ pShortcutKey_UI->KeyQuest			] = FALSE;
 		g_bKeyTable[ pShortcutKey_UI->KeyMessanger		] = FALSE;
 	}
 
-	bUp	  = g_bKeyTable[ pShortcutKey_Control->KeyUp	];	
+	bUp	  = g_bKeyTable[ pShortcutKey_Control->KeyUp	];
 	bDown = g_bKeyTable[ pShortcutKey_Control->KeyDown	];
 
  	if( pMover->m_pActMover->GetState() & OBJSTA_ATK_ALL ) {
  		m_bLButtonDown = FALSE;
  	}
 
-	//gmpbigsun : Mouse movement is not possible during keyboard control 
+	//gmpbigsun : Mouse movement is not possible during keyboard control
 	if( bUp || bDown )
 		m_bLButtonDown = FALSE;
 
@@ -167,7 +167,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	{
 		bLeft  = g_bKeyTable[ pShortcutKey_Control->KeyLeft		];
 		bRight = g_bKeyTable[ pShortcutKey_Control->KeyRight	];
-		
+
 	}
 	else
 	{
@@ -177,8 +177,8 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 #else
 	bLeft  = g_bKeyTable[ pShortcutKey_Control->KeyLeft		];
 	bRight = g_bKeyTable[ pShortcutKey_Control->KeyRight	];
-	
-#endif // KEYBOARD_SET	
+
+#endif // KEYBOARD_SET
 
 	bSpace	= g_bKeyTable[ pShortcutKey_Control->KeyJump	];
 
@@ -191,7 +191,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 
 	CActionMover *pAct = pMover->m_pActMover;
 	pAct->m_dwCtrlMsg = 0;
-		
+
 	if( m_bLButtonDown )
 		pAct->m_dwCtrlMsg |= CTRLMSG_LDOWN;
 
@@ -217,7 +217,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 				if( bSendCM )
 				{
 					int nAttr = g_pPlayer->GetWorld()->GetHeightAttribute( g_Neuz.m_vCursorPos.x, g_Neuz.m_vCursorPos.z );		// Read the attribute of the position to move to.
-					if( nAttr == HATTR_NOWALK || nAttr == HATTR_NOMOVE 
+					if( nAttr == HATTR_NOWALK || nAttr == HATTR_NOMOVE
 						|| g_pPlayer->IsRegionAttr( RA_SAFETY ) || g_pPlayer->GetWorld()->GetID() == WI_WORLD_GUILDWAR )		// Pass if it is a place that cannot be moved to or a safe zone
 					{
 						g_WndMng.PutString( prj.GetText( TID_GAME_CREATEMON_F_AREA ), NULL, prj.GetTextColor( TID_GAME_CREATEMON_F_AREA ) );
@@ -229,17 +229,17 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 						g_WndMng.PutString( prj.GetText( TID_GAME_CREATEMON_F_AREA ), NULL, prj.GetTextColor( TID_GAME_CREATEMON_F_AREA ) );
 						bSendCM = FALSE;
 					}
-					
+
 					if( bSendCM )
 					{
 						g_DPlay.SendCreateMonster( MAKELONG( ITYPE_ITEM, g_Neuz.m_pCreateMonItem->m_dwObjId ), g_Neuz.m_vCursorPos );
 					}
-				}			
+				}
 				m_bLButtonDown = FALSE;
 			}
 			if( bSendCM )
 				g_Neuz.m_pCreateMonItem = NULL;
-		}		
+		}
 	}
 
 	//TODO:ata3k please fix this. Nobody knows why!
@@ -251,26 +251,26 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 		bpButton = &m_bLButtonUp;
 	else
 		bpButton = &m_bLButtonDown;
-	
-	if( *bpButton )	
+
+	if( *bpButton )
 #else //__Y_INTERFACE_VER3
-	if( m_bLButtonDown )				
+	if( m_bLButtonDown )
 #endif //__Y_INTERFACE_VER3
 	{
-	#ifdef __Y_INTERFACE_VER3	
+	#ifdef __Y_INTERFACE_VER3
 		if( g_Option.m_nInterface == 2 )
 		{
 			*bpButton = FALSE;
 
 			if( m_timerLButtonDown.GetLeftTime() > 200 )
-				return nMsg;		
+				return nMsg;
 		}
 	#endif //__Y_INTERFACE_VER3
 
 		D3DXVECTOR3 vec3Tri[3];
-		if( pWorld->ClientPointToVector( vec3Tri, rect, point, &pWorld->m_matProj, &g_Neuz.m_camera.m_matView, &vRayEnd, TRUE ) ) 
+		if( pWorld->ClientPointToVector( vec3Tri, rect, point, &pWorld->m_matProj, &g_Neuz.m_camera.m_matView, &vRayEnd, TRUE ) )
 		{
-			// Get the move point and set the target 
+			// Get the move point and set the target
 			if( m_bFreeMove )
 			{
 				{
@@ -279,7 +279,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 							//sun: 12, Tutorial improvements
 							m_pWndGuideSystem->m_Condition.bIsClickOnLand = true;
 
-	#ifdef __IAOBJ0622					
+	#ifdef __IAOBJ0622
 						if( GetLastPickObj() && GetLastPickObj()->GetType() == OT_SHIP )
 							pMover->SetDestPos( (CShip *)GetLastPickObj(), vRayEnd );
 						else
@@ -293,17 +293,17 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 						g_DPlay.SendSnapshot( TRUE );
 						fCastCancel	= true;
 
-					
+
 
 						CSfx *pObj = CreateSfx(g_Neuz.m_pd3dDevice, XI_INDEX( 63, XI_GEN_MOVEMARK01 ),vRayEnd);
-						
-						
+
+
 						D3DXVECTOR3 vVector1 = vec3Tri[2] - vec3Tri[0];
 						D3DXVECTOR3 vVector2 = vec3Tri[1] - vec3Tri[0];
 						D3DXVECTOR3 vNormal;
-						D3DXVec3Cross( &vNormal, &vVector1, &vVector2);	
+						D3DXVec3Cross( &vNormal, &vVector1, &vVector2);
 						D3DXVec3Normalize( &vNormal, &vNormal );
-						
+
 						D3DXVECTOR3 v3Up = D3DXVECTOR3( 0.0f, -1.0f, 0.0f );
 						D3DXVECTOR3 v3Cross;
 						FLOAT fDot;
@@ -311,26 +311,26 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 						D3DXVec3Cross( &v3Cross, &v3Up, &vNormal );
 						fDot = D3DXVec3Dot( &v3Up, &vNormal );
 						fTheta = acos( fDot );
-						
+
 						D3DXQUATERNION qDirMap;
 						D3DXQuaternionRotationAxis( &qDirMap, &v3Cross, fTheta );
-						
+
 						D3DXVECTOR3 vYPW;
 						QuaternionRotationToYPW( qDirMap, vYPW );
-						
+
 						pObj->m_pSfxObj->m_vRotate.x = D3DXToDegree(vYPW.x);
 						pObj->m_pSfxObj->m_vRotate.y = D3DXToDegree(vYPW.y);
 						pObj->m_pSfxObj->m_vRotate.z = D3DXToDegree(vYPW.z);
-						
+
 						ClearTracking();
 						g_pMoveMark = (CSfxGenMoveMark*) pObj;
-						
+
 					}
 				}
 			}
 		}
 	}
-	
+
 #ifdef __Y_INTERFACE_VER3
 	if( bUp || bDown || bLeft || bRight || bSpace || bLForward || bRForward )	// Auto attack stops when movement key input occurs.
 #else //__Y_INTERFACE_VER3
@@ -349,7 +349,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 			pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
 			if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.bIsKeyMove = true;
 		}
-	
+
 		m_bAutoAttack = FALSE;
 		g_pPlayer->ClearCmd();
 		if( !bSpace )
@@ -443,7 +443,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	}
 	else if( bDown ) {
 		if( pMover->SendActMsg( OBJMSG_BACKWARD ) == 1 ) {
-			
+
 			fMoved	= true;
 			fCastCancel	= true;
 		}
@@ -461,12 +461,12 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 			fMoved	= true;
 			fCastCancel	= true;
 		}
-	}	
+	}
 #endif //__Y_INTERFACE_VER3
-	else 
+	else
 	if( bUp == FALSE || bDown == FALSE )
 	{
-		if( pMover->IsEmptyDest() ) 
+		if( pMover->IsEmptyDest() )
 		{
 			if( pMover->m_pActMover->IsActJump() == FALSE && (pMover->m_pActMover->IsStateFlag( OBJSTAF_SIT ) ) == FALSE )	// Must not execute while sitting.
 			{
@@ -497,13 +497,13 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 
 
 //	jump
-	if( bSpace ) 
+	if( bSpace )
 	{
 	//sun: 12, Tutorial improvements
 		if( m_pWndGuideSystem )
 			m_pWndGuideSystem->SendGuideMessage(GUIDE_EVENT_KEY_JUMP);
-	
-		if( pMover->SendActMsg( OBJMSG_JUMP ) == 1 ) 
+
+		if( pMover->SendActMsg( OBJMSG_JUMP ) == 1 )
 		{
 			fBehavior	= true;
 			fCastCancel	= true;
@@ -517,25 +517,25 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 			}
 		}
 	}
-#ifdef __Y_INTERFACE_VER3	
+#ifdef __Y_INTERFACE_VER3
 	if( g_Option.m_nInterface == 2 )
 	{
 		if( g_bKeyTable[VK_DIVIDE] || g_bKeyTable[191] )
 		{
-			bWalk = TRUE;		
+			bWalk = TRUE;
 		}
 		else
 		{
-			bWalk = FALSE;			
-		}	
+			bWalk = FALSE;
+		}
 	}
 	else
 	{
-		bWalk = g_bKeyTable[ pShortcutKey_Control->KeyWalk ];	
+		bWalk = g_bKeyTable[ pShortcutKey_Control->KeyWalk ];
 	}
-#else //__Y_INTERFACE_VER3	
-	bWalk = g_bKeyTable[ pShortcutKey_Control->KeyWalk ];	
-#endif //__Y_INTERFACE_VER3	
+#else //__Y_INTERFACE_VER3
+	bWalk = g_bKeyTable[ pShortcutKey_Control->KeyWalk ];
+#endif //__Y_INTERFACE_VER3
 	if( bWalk && !s_bWalk2 )		// Toggle walk mode.
 	{
 		if( pMover->m_pActMover->IsStateFlag( OBJSTAF_WALK ) )
@@ -549,16 +549,16 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 		//sun: 12, Tutorial improvements
 			if(m_pWndGuideSystem)
 				m_pWndGuideSystem->SendGuideMessage(GUIDE_EVENT_KEY_RUN);
-		
+
 			if( pMover->SendActMsg( OBJMSG_MODE_WALK ) == 1 ) {
-				g_WndMng.PutString( prj.GetText( TID_GAME_WALK ), NULL, prj.GetTextColor( TID_GAME_WALK ) , CHATSTY_SYSTEM_CLIENT );		
+				g_WndMng.PutString( prj.GetText( TID_GAME_WALK ), NULL, prj.GetTextColor( TID_GAME_WALK ) , CHATSTY_SYSTEM_CLIENT );
 				fBehavior	= true;
 			}
 		}
 	}
 	s_bWalk2 = bWalk;
 
-	if( fMoved || fBehavior ) 
+	if( fMoved || fBehavior )
 	{
 		g_pPlayer->ClearDest();
 		g_DPlay.SendPlayerBehavior();
@@ -594,7 +594,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 					{
 						pShip->SetMover( g_pPlayer );	// Set the owner to g_pPlayer.
 						g_pShip = pShip;
-							
+
 					}
 				}
 			} else
@@ -607,7 +607,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	}
 	s_bBoarded = bBoard;
 
-	
+
 #ifdef _DEBUG
 	// Debug key
 	if( bTempKey = g_bKeyTable[ pShortcutKey_System->KeyF2 ] )
@@ -626,7 +626,7 @@ int		CWndWorld::ControlGround( DWORD dwMessage, CPoint point )
 	}
 	m_bTemp2ed = bTempKey;
 #endif
-	
+
 	return nMsg;
 }
 DWORD m_dwIdTarget = NULL_ID;
@@ -646,7 +646,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 	BOOL		bAcc( FALSE );
 	BYTE		nFrame(	MAX_CORR_SIZE_150 );
 	CMover*		pMover( CMover::GetActiveMover() );
-	
+
 	const PFLSHORTCUTKEY_CONTROL	pShortcutKey_Control( g_xKeyManager->GetShortcutKey_Control() );
 	const PFLSHORTCUTKEY_SYSTEM		pShortcutKey_System( g_xKeyManager->GetShortcutKey_System() );
 
@@ -656,12 +656,12 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 	// Turn left/right
 	bLeft  = g_bKeyTable[ pShortcutKey_Control->KeyLeft		];
 	bRight = g_bKeyTable[ pShortcutKey_Control->KeyRight	];
-	
+
 
 	// If accelerating, keep sending the forward command
 	bool fMoved	= false;
 	bool fBehavior	= false;
-	
+
 	if( pMover->m_pActMover->IsStateFlag( OBJSTAF_ACC ) ) {
 		if( pMover->SendActMsg( OBJMSG_FORWARD ) == 1 ) {
 			fMoved	= true;
@@ -677,7 +677,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 	bAcc	= g_bKeyTable[ pShortcutKey_Control->KeyJump ];
 	if( bAcc && !s_bAccKeyed ) 		// Toggle only at the moment the key is pressed.
 	{
-		if( pMover->m_pActMover->IsStateFlag( OBJSTAF_ACC ) ) 		// If was accelerating 
+		if( pMover->m_pActMover->IsStateFlag( OBJSTAF_ACC ) ) 		// If was accelerating
 		{
 			pMover->SendActMsg( OBJMSG_ACC_STOP );		// Stop acceleration
 			if( pMover->m_pActMover->IsActTurn() )
@@ -685,14 +685,14 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 				fMoved	= true;
 			}
 		}
-		else 
+		else
 		{
 			// If not accelerating, accelerate.
-			if( pMover->SendActMsg( OBJMSG_ACC_START ) == 0 )		
+			if( pMover->SendActMsg( OBJMSG_ACC_START ) == 0 )
 				g_WndMng.PutString( prj.GetText( TID_GAME_AIRFUELEMPTY ) );
 			else
 			{
-				if( pMover->SendActMsg( OBJMSG_FORWARD ) == 1 ) 
+				if( pMover->SendActMsg( OBJMSG_FORWARD ) == 1 )
 					fMoved	= true;
 			}
 		}
@@ -713,7 +713,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 		}
 	}
 	s_bTurbo2 = bTurbo;
-	
+
 	if( pMover->m_pActMover->IsFly() )
 	{
 		if( g_bKeyTable[ pShortcutKey_Control->KeyTrace ] && !s_bTraceKeyed )
@@ -833,7 +833,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 
 	if( bLeft ) {
 		m_fRollAng -= 1.0f;
-		if( m_fRollAng < -45.0f )	
+		if( m_fRollAng < -45.0f )
 			m_fRollAng = -45.0f;
 		if( pMover->SendActMsg( OBJMSG_LTURN, (int)( fTurnAngle * 100.0f ) ) == 1 ) {
 			fMoved	= true;
@@ -841,7 +841,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 	}
 	else if( bRight ) {
 		m_fRollAng += 1.0f;
-		if( m_fRollAng > 45.0f )	
+		if( m_fRollAng > 45.0f )
 			m_fRollAng = 45.0f;
 		if( pMover->SendActMsg( OBJMSG_RTURN, (int)( fTurnAngle * 100.0f ) ) == 1 ) {
 			fMoved	= true;
@@ -870,7 +870,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 		float fAdd = (point.x - m_ptMouseOld.x) / 2.0f;
 		fAng -= fAdd;
 		pMover->SetAngle( fAng );
-		
+
 		float fAngX = pMover->GetAngleX();
 		float fAddX = (point.y - m_ptMouseOld.y) / 4.0f;
 		fAngX += fAddX;
@@ -879,13 +879,13 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 		else
 		if( fAddX < 0 && fAngX < -45.0f )
 			fAngX = -45.0f;
-			
+
 		pMover->SetAngleX( fAngX );
 
 		if( fAdd || fAddX )
 			g_DPlay.PostPlayerAngle( TRUE );
 	}
-	
+
 
 
 	BOOL bTempKey;
@@ -897,7 +897,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 		}
 	}
 	m_bTemp3ed	= bTempKey;
-	
+
 
 
 	if( fBehavior )
@@ -909,7 +909,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 	{
 		g_DPlay.SendPlayerBehavior();
 	}
-		
+
 	return nMsg;
 }
 
@@ -919,7 +919,7 @@ int		CWndWorld::ControlFlying( DWORD dwMessage, CPoint point )
 int		CWndWorld::ControlShip( DWORD dwMessage, CPoint point )
 {
 	if( g_pShip == NULL )	return 0;
-	
+
 	g_pShip->Control();
 
 	return 0;

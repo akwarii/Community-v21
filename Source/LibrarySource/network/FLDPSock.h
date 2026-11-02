@@ -66,7 +66,7 @@ public:
 	BOOL	CreateEventWorker( CSock* pSock );
 	void	RemoveThread( HANDLE hThread );
 	CClientSock*	Get( SOCKET hSocket );
-	
+
 	void	SetConnectionInfo( const char* szIP, WORD wPort );
 
 	BOOL	JoinToServer( FLStreamProtocol* pProtocol, u_long uWaitingTime = 10000 );

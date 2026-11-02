@@ -35,13 +35,13 @@ struct FLDwordKey
 struct FLOnePriceKey
 {
 	FLOnePriceKey( const UINT64 u64srl, const DWORD price, const int num ) : u64SRL( u64srl ), dwTotPrice( price ), nNum( num ) {}
-	bool operator < ( const FLOnePriceKey & r ) const		
-	{	
+	bool operator < ( const FLOnePriceKey & r ) const
+	{
 		const DWORD PRECISION		= 10000;
 		const UINT64 u64OnePrice	= ( ( UINT64 )dwTotPrice * PRECISION ) / nNum;
 		const UINT64 u64rOnePrice	= ( ( UINT64 )r.dwTotPrice * PRECISION ) / r.nNum;
 
-		return ( u64OnePrice == u64rOnePrice ) ? u64SRL < r.u64SRL : ( u64OnePrice < u64rOnePrice );				
+		return ( u64OnePrice == u64rOnePrice ) ? u64SRL < r.u64SRL : ( u64OnePrice < u64rOnePrice );
 	}
 
 	const UINT64			u64SRL;
@@ -51,12 +51,12 @@ struct FLOnePriceKey
 
 struct FLLimitLevelKey
 {
-	FLLimitLevelKey( const UINT64 u64srl, const int limitLevel, const TCHAR * szItem ) : u64SRL( u64srl ), nLimitLevel( limitLevel ) 
+	FLLimitLevelKey( const UINT64 u64srl, const int limitLevel, const TCHAR * szItem ) : u64SRL( u64srl ), nLimitLevel( limitLevel )
 	{
 		FLStrcpy( szItemName, _countof( szItemName ), szItem );
 	}
-	bool operator < ( const FLLimitLevelKey & r ) const		
-	{	
+	bool operator < ( const FLLimitLevelKey & r ) const
+	{
 		const int ret		= ::strcmp( szItemName, r.szItemName );
 		return ( nLimitLevel == r.nLimitLevel )
 			? ( ( ret == 0 ) ?		u64SRL < r.u64SRL	:	ret < 0 )
@@ -83,7 +83,7 @@ public:
 	struct FLSaleInfo
 	{
 		FLSaleInfo();
-		FLSaleInfo( const FLSaleInfo & r ); 
+		FLSaleInfo( const FLSaleInfo & r );
 		~FLSaleInfo();
 
 		virtual FLSaleInfo & operator = ( const FLSaleInfo & r );
@@ -130,7 +130,7 @@ public:
 	//Using SRL
 	bool					_AddReserve( const UINT64 u64SaleInfoSRL );
 	void					_RemoveReserve( const UINT64 u64SaleInfoSRL );
-	
+
 	//expired data
 	bool					_AddExpiredData( const FLSaleInfo & kSaleInfo );
 
@@ -149,7 +149,7 @@ public:
 private:
 	// ConsignmentSale Data Manager
 	CMclCritSec												m_kGlobalCS;
-	std::map< UINT64/*SaleSRL*/, FLSaleInfo >					m_mapSaleInfo;	
+	std::map< UINT64/*SaleSRL*/, FLSaleInfo >					m_mapSaleInfo;
 
 	// logic lock
 	std::map< UINT64/*SaleSRL*/, UINT64/*SaleSRL*/ >				m_mapUsginID;
@@ -162,7 +162,7 @@ private:
 	std::map< FLIntKey/*nAbilityOption*/ , UINT64/*SaleSRL*/ >	m_mapSorted_AbilityOption;
 
 	// Expired registered items
-	std::map< UINT64/*SaleSRL*/, FLSaleInfo >					m_mapExpiredSaleInfo;	
+	std::map< UINT64/*SaleSRL*/, FLSaleInfo >					m_mapExpiredSaleInfo;
 
 	// User registration count
 	std::map< u_long/*PlayerID*/, FLRegistCount >				m_mapUserRegistCount;
@@ -189,7 +189,7 @@ void FLDBConsignmentSale::getList_FromMap( std::vector< UINT64 > & o_vec
 	const FLTm tmCurr	= DATE_TIMER().GetCurrentTime();
 
 	std::vector< UINT64 > vecExpired;
-	
+
 	if( req.m_bASC == TRUE )
 	{
 		for( _Map::const_iterator it = Map.begin(); it != Map.end(); ++it )
@@ -213,7 +213,7 @@ void FLDBConsignmentSale::getList_FromMap( std::vector< UINT64 > & o_vec
 			//3. check condition
 			if( FLDBConsignmentSale::checkCondition( req, kSaleInfo ) == false )
 				continue;
-			
+
 			++c;
 			if( c >= countMax )
 				break;
@@ -265,8 +265,3 @@ void FLDBConsignmentSale::getList_FromMap( std::vector< UINT64 > & o_vec
 	}
 
 }
-
-
-
-
-

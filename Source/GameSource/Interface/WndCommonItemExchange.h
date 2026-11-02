@@ -1,5 +1,5 @@
 
-#pragma once 
+#pragma once
 
 #include "WndCommonItemExchangeConfirm.h"
 
@@ -8,11 +8,11 @@ namespace WndCommonItemExchange
 	typedef struct stIconDrawInfo
 	{
 		DWORD	m_dwItemID;
-		CRect	m_rtItemIconDraw;		
+		CRect	m_rtItemIconDraw;
 		DWORD	m_dwMinGeneralEnchant;
 		DWORD	m_dwMaxGeneralEnchant;
 		BYTE	m_bind_flag;
-	
+
 		stIconDrawInfo()
 		:	m_dwItemID( NULL_ID )
 		,	m_rtItemIconDraw( 0, 0 ,0 ,0 )
@@ -45,13 +45,13 @@ private:
 
 	ExchangeItemListMap							m_mapExchangeItem;
 
-	typedef std::vector< ICONDRAWINFO >				vecIconDrawRect;	
+	typedef std::vector< ICONDRAWINFO >				vecIconDrawRect;
 	vecIconDrawRect								m_vecIconDrawRect;					// Icon drawing region list
 
 	BYTE										m_byConditionItemMaxCount;			// Stores the largest count among required items. ( to draw aligned in rows )
 	BYTE										m_byPaymentItemMaxCount;			// Stores the largest count among reward items. ( to draw aligned in rows )
 
-	bool										m_bSendPacket;		
+	bool										m_bSendPacket;
 
 	BYTE										m_byPaymentItemColorChangeCount;	// Count for changing the reward item color
 	CTimer										m_PaymentItemColorChangeTimer;		// Timer for changing the reward item color
@@ -71,7 +71,7 @@ public:
 
 	virtual	void 								OnInitialUpdate( void );
 	virtual void 								OnDraw( C2DRender* p2DRender );
-	virtual BOOL								OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
+	virtual BOOL								OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 
 	bool										SetItemExchangeInfo( const DWORD dwMMIDefineIndex );
 	void										SetSendPacket( void );
@@ -88,7 +88,7 @@ private:
 
 	void										UpdatePaymentItemColorChange( void );
 
-	void										SetViewPort( C2DRender* const p2DRender );	
+	void										SetViewPort( C2DRender* const p2DRender );
 	bool										CheckExchangeConditionItemHaveCount( const T_EXCHANGE_ITEM& stData );
 
 	bool										DrawExchangeItemList( C2DRender* const p2DRender );

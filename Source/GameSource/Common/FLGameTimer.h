@@ -37,11 +37,11 @@
 //
 //		bool operator == ( const FLGameTime & r	) const		{	return ( wAccumulatedDay == r.wAccumulatedDay && time < r.time );  }
 //		bool operator != ( const FLGameTime & r	) const		{	return ( wAccumulatedDay != r.wAccumulatedDay || time != r.time );  }
-//		bool operator > ( const FLGameTime & r ) const		{	return ( wAccumulatedDay > r.wAccumulatedDay ) || ( wAccumulatedDay == r.wAccumulatedDay && time > r.time );  }	
-//		bool operator >= ( const FLGameTime & r ) const		{	return ( wAccumulatedDay > r.wAccumulatedDay ) || ( wAccumulatedDay == r.wAccumulatedDay && time >= r.time );  }	
+//		bool operator > ( const FLGameTime & r ) const		{	return ( wAccumulatedDay > r.wAccumulatedDay ) || ( wAccumulatedDay == r.wAccumulatedDay && time > r.time );  }
+//		bool operator >= ( const FLGameTime & r ) const		{	return ( wAccumulatedDay > r.wAccumulatedDay ) || ( wAccumulatedDay == r.wAccumulatedDay && time >= r.time );  }
 //		bool operator < ( const FLGameTime & r ) const		{	return ( wAccumulatedDay < r.wAccumulatedDay ) || ( wAccumulatedDay == r.wAccumulatedDay && time < r.time );  }
 //		bool operator <= ( const FLGameTime & r ) const 	{	return ( wAccumulatedDay < r.wAccumulatedDay ) || ( wAccumulatedDay == r.wAccumulatedDay && time <= r.time );  }
-//		
+//
 //		FLTm					time;
 //
 //public:
@@ -50,11 +50,11 @@
 //
 //
 //
-//protected: 
+//protected:
 //
 //protected:
-//	
-//	FLGameTime				m_StartGameTime;	// game time	
+//
+//	FLGameTime				m_StartGameTime;	// game time
 //
 //
 //class FLGameTimer_Server : public FLGameTimerCommon, public FLSingleton< FLGameTimer_Server >
@@ -88,12 +88,12 @@ public:
 
 		bool operator == ( const FLGameTime & r	) const		{	return ( wAccumulatedDay == r.wAccumulatedDay && time < r.time );  }
 		bool operator != ( const FLGameTime & r	) const		{	return ( wAccumulatedDay != r.wAccumulatedDay || time != r.time );  }
-		bool operator > ( const FLGameTime & r ) const		{	return ( wAccumulatedDay > r.wAccumulatedDay ) || ( wAccumulatedDay == r.wAccumulatedDay && time > r.time );  }	
-		bool operator >= ( const FLGameTime & r ) const		{	return ( wAccumulatedDay > r.wAccumulatedDay ) || ( wAccumulatedDay == r.wAccumulatedDay && time >= r.time );  }	
+		bool operator > ( const FLGameTime & r ) const		{	return ( wAccumulatedDay > r.wAccumulatedDay ) || ( wAccumulatedDay == r.wAccumulatedDay && time > r.time );  }
+		bool operator >= ( const FLGameTime & r ) const		{	return ( wAccumulatedDay > r.wAccumulatedDay ) || ( wAccumulatedDay == r.wAccumulatedDay && time >= r.time );  }
 		bool operator < ( const FLGameTime & r ) const		{	return ( wAccumulatedDay < r.wAccumulatedDay ) || ( wAccumulatedDay == r.wAccumulatedDay && time < r.time );  }
 		bool operator <= ( const FLGameTime & r ) const 	{	return ( wAccumulatedDay < r.wAccumulatedDay ) || ( wAccumulatedDay == r.wAccumulatedDay && time <= r.time );  }
 
-		WORD					wAccumulatedDay;	
+		WORD					wAccumulatedDay;
 		FLTm					time;
 	};
 
@@ -101,7 +101,7 @@ public:
 	FLGameTimerCommon();
 	virtual ~FLGameTimerCommon();
 
-	static FLGameTimerCommon &		GetInstance()	
+	static FLGameTimerCommon &		GetInstance()
 	{
 		static FLGameTimerCommon inst;
 		return inst;
@@ -119,7 +119,7 @@ public:
 
 	FLTm					ToRealTime( const FLGameTime & gameTime );
 
-protected: 
+protected:
 	void					gameSecondToGameTime( FLGameTime & o_GameTime, const __int64 nnGameTick );
 
 protected:
@@ -141,13 +141,13 @@ inline static	FLGameTimerCommon &		GAME_TIMER()		{		return FLGameTimerCommon::Ge
 //class FLGameTimer_Client : public FLGameTimerCommon, public FLSingleton< FLGameTimer_Client >
 //public:
 //
-//	
+//
 //
 //#ifdef __CLIENT
 //	inline static	FLGameTimer_Client &		GAME_TIMER()		{		return FLGameTimer_Client::GetInstance(); }
-//#else 
+//#else
 //	inline static	FLGameTimer_Server &		GAME_TIMER()		{		return FLGameTimer_Server::GetInstance();	}
-//#endif 
+//#endif
 
 
 //#include "../CommonDefine/FLTm.h"
@@ -159,8 +159,8 @@ inline static	FLGameTimerCommon &		GAME_TIMER()		{		return FLGameTimerCommon::Ge
 //
 //	bool operator == ( const FLDateTimeWithGameTime & r	) const		{	return ( m_tm == r.m_tm && m_GameTime < r.m_GameTime );  }
 //	bool operator != ( const FLDateTimeWithGameTime & r	) const		{	return ( m_tm != r.m_tm || m_GameTime != r.m_GameTime );  }
-//	bool operator > ( const FLDateTimeWithGameTime & r ) const		{	return ( m_tm > r.m_tm ) || ( m_tm == r.m_tm && m_GameTime > r.m_GameTime );  }	
-//	bool operator >= ( const FLDateTimeWithGameTime & r ) const		{	return ( m_tm > r.m_tm ) || ( m_tm == r.m_tm && m_GameTime >= r.m_GameTime );  }	
+//	bool operator > ( const FLDateTimeWithGameTime & r ) const		{	return ( m_tm > r.m_tm ) || ( m_tm == r.m_tm && m_GameTime > r.m_GameTime );  }
+//	bool operator >= ( const FLDateTimeWithGameTime & r ) const		{	return ( m_tm > r.m_tm ) || ( m_tm == r.m_tm && m_GameTime >= r.m_GameTime );  }
 //	bool operator < ( const FLDateTimeWithGameTime & r ) const		{	return ( m_tm < r.m_tm ) || ( m_tm == r.m_tm && m_GameTime < r.m_GameTime );  }
 //	bool operator <= ( const FLDateTimeWithGameTime & r ) const 	{	return ( m_tm < r.m_tm ) || ( m_tm == r.m_tm && m_GameTime <= r.m_GameTime );  }
 //

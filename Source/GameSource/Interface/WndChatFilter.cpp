@@ -11,28 +11,28 @@
   CtrlId : WIDC_CHECK4 - Party
   CtrlId : WIDC_CHECK5 - Guild
   CtrlId : WIDC_CHECK6 - Help, screen
-  CtrlId : WIDC_CHECK7 - Help, chat 
+  CtrlId : WIDC_CHECK7 - Help, chat
 
-  CtrlId : WIDC_RADIO1 - Game, screen 
-  CtrlId : WIDC_RADIO2 - Game, chat 
-  CtrlId : WIDC_RADIO3 - Notice, screen 
-  CtrlId : WIDC_RADIO4 - Notice, chat 
+  CtrlId : WIDC_RADIO1 - Game, screen
+  CtrlId : WIDC_RADIO2 - Game, chat
+  CtrlId : WIDC_RADIO3 - Notice, screen
+  CtrlId : WIDC_RADIO4 - Notice, chat
 
   CtrlId : WIDC_STATIC1 - Chat channel
   CtrlId : WIDC_STATIC2 - Message filter
 ****************************************************/
-CWndChatFilter::CWndChatFilter() 
-{ 
-} 
-CWndChatFilter::~CWndChatFilter() 
-{ 
-} 
-void CWndChatFilter::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndChatFilter::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndChatFilter::CWndChatFilter()
+{
+}
+CWndChatFilter::~CWndChatFilter()
+{
+}
+void CWndChatFilter::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndChatFilter::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	SetButtonStatus();
 
@@ -42,7 +42,7 @@ void CWndChatFilter::OnInitialUpdate()
 
 	CWndGroupBox* pWndGroup = (CWndGroupBox*)GetDlgItem( WIDC_GROUPBOX2 );
 	if( pWndGroup )
-		pWndGroup->SetVisible(FALSE);	
+		pWndGroup->SetVisible(FALSE);
 
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -50,7 +50,7 @@ void CWndChatFilter::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 void CWndChatFilter::SetButtonStatus()
 {
 	CWndButton* pWndCheck1 = (CWndButton*)GetDlgItem( WIDC_CHECK1 );
@@ -87,37 +87,37 @@ void CWndChatFilter::SetButtonStatus()
 
 }
 // The window opens when this function is first called.
-BOOL CWndChatFilter::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndChatFilter::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CHAT_FILTER, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndChatFilter::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndChatFilter::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndChatFilter::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndChatFilter::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndChatFilter::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndChatFilter::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndChatFilter::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndChatFilter::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndChatFilter::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndChatFilter::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndChatFilter::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	CWndButton* pWndCheck1 = (CWndButton*)GetDlgItem( WIDC_CHECK1 );
 	CWndButton* pWndCheck2 = (CWndButton*)GetDlgItem( WIDC_CHECK2 );
 	CWndButton* pWndCheck3 = (CWndButton*)GetDlgItem( WIDC_CHECK3 );
@@ -176,7 +176,5 @@ BOOL CWndChatFilter::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	}
 	pWndChat->SetChannel();
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
-
-
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

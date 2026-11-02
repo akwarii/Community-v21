@@ -32,7 +32,7 @@
 //		{																											\
 //			for( std::map<OBJID, OBJID>::const_iterator __it = pTile->arrCtrlSightMap[ CObj::linkPlayer ].begin(); __it != pTile->arrCtrlSightMap[ CObj::linkPlayer ].end(); ++__it )	\
 //			{																										\
-//				FLWSUser * pUser		= static_cast< FLWSUser * >( prj.GetMover( __it->first ) );	
+//				FLWSUser * pUser		= static_cast< FLWSUser * >( prj.GetMover( __it->first ) );
 
 #define FOR_VISIBILITYRANGE( pCtrl )																				\
 	if( pCtrl->GetWorld() != NULL && pCtrl->GetWorld()->m_linkMap.GetLinkMap( pCtrl->GetLayer() ) != NULL )			\

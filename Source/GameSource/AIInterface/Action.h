@@ -145,7 +145,7 @@ protected:
 	DWORD			m_dwState;			// Motion state - do not touch directly from outside.
 	DWORD			m_dwStateFlag;		// Motion state flag
 	CMover*			m_pMover;
-	
+
 public:
 
 	CMeleeAtkMsgq	m_qMeleeAtkMsg;
@@ -185,7 +185,7 @@ public:
 	DWORD			GetJumpState() { return m_dwState & OBJSTA_JUMP_ALL; }
 	DWORD			GetDmgState() { return m_dwState & OBJSTA_DMG_ALL; }
 	DWORD			GetActionState() { return m_dwState & OBJSTA_ACTION_ALL; }
-	
+
 	BOOL			IsState( DWORD dwState ) { return ( m_dwState & dwState ) ? TRUE : FALSE; }
 	BOOL			IsStateFlag( DWORD dwStateFlag ) { return ( m_dwStateFlag & dwStateFlag ) ? TRUE : FALSE; }
 	BOOL			IsFly() { return (m_dwStateFlag & OBJSTAF_FLY) ? TRUE : FALSE; }
@@ -195,15 +195,15 @@ public:
 	BOOL			IsWalk() { return (m_dwStateFlag & OBJSTAF_WALK) ? TRUE : FALSE; }
 	BOOL			IsAction() { return (m_dwState & OBJSTA_ACTION_ALL) ? TRUE : FALSE; }
 #ifdef __Y_INTERFACE_VER3
-	BOOL			IsMove() { return ( GetMoveState() == OBJSTA_FMOVE || GetMoveState() == OBJSTA_BMOVE || GetMoveState() == OBJSTA_LEFT || GetMoveState() == OBJSTA_RIGHT || GetMoveState() == OBJSTA_LMOVE || GetMoveState() == OBJSTA_RMOVE ) ? TRUE : FALSE; }  
+	BOOL			IsMove() { return ( GetMoveState() == OBJSTA_FMOVE || GetMoveState() == OBJSTA_BMOVE || GetMoveState() == OBJSTA_LEFT || GetMoveState() == OBJSTA_RIGHT || GetMoveState() == OBJSTA_LMOVE || GetMoveState() == OBJSTA_RMOVE ) ? TRUE : FALSE; }
 #else //__Y_INTERFACE_VER3
 #ifdef KEYBOARD_SET
-	BOOL			IsMove() { return ( GetMoveState() == OBJSTA_FMOVE || GetMoveState() == OBJSTA_BMOVE || GetMoveState() == OBJSTA_LEFT || GetMoveState() == OBJSTA_RIGHT || GetMoveState() == OBJSTA_LMOVE || GetMoveState() == OBJSTA_RMOVE ) ? TRUE : FALSE; }  
+	BOOL			IsMove() { return ( GetMoveState() == OBJSTA_FMOVE || GetMoveState() == OBJSTA_BMOVE || GetMoveState() == OBJSTA_LEFT || GetMoveState() == OBJSTA_RIGHT || GetMoveState() == OBJSTA_LMOVE || GetMoveState() == OBJSTA_RMOVE ) ? TRUE : FALSE; }
 #else
-	BOOL			IsMove() { return ( GetMoveState() == OBJSTA_FMOVE || GetMoveState() == OBJSTA_BMOVE || GetMoveState() == OBJSTA_LEFT || GetMoveState() == OBJSTA_RIGHT ) ? TRUE : FALSE; }  	
+	BOOL			IsMove() { return ( GetMoveState() == OBJSTA_FMOVE || GetMoveState() == OBJSTA_BMOVE || GetMoveState() == OBJSTA_LEFT || GetMoveState() == OBJSTA_RIGHT ) ? TRUE : FALSE; }
 #endif	// KEYBOARD_SET
 #endif //__Y_INTERFACE_VER3
-	
+
 	BOOL			IsActJump()		{ return m_dwState & OBJSTA_JUMP_ALL; }
 	BOOL			IsActAttack()		{ return m_dwState & OBJSTA_ATK_ALL; }
 	BOOL			IsActDamage()		{ return m_dwState & OBJSTA_DMG_ALL; }
@@ -220,11 +220,11 @@ public:
 	void			OnEndAttackState( DWORD dwState );
 	void			OnEndDamageState();
 	void			OnEndActionState();
-		
-	virtual	int		SendActMsg( OBJMSG /*dwMsg*/, int nParam1 = 0, int nParam2 = 0, int nParam3 = 0, int nParam4 = 0, int nParam5 = 0 )	
-	{	
+
+	virtual	int		SendActMsg( OBJMSG /*dwMsg*/, int nParam1 = 0, int nParam2 = 0, int nParam3 = 0, int nParam4 = 0, int nParam5 = 0 )
+	{
 		UNREFERENCED_PARAMETER( nParam1 );  UNREFERENCED_PARAMETER( nParam2 ); UNREFERENCED_PARAMETER( nParam3 ); UNREFERENCED_PARAMETER( nParam4 ); UNREFERENCED_PARAMETER( nParam5 );
-		return( 1 );	
+		return( 1 );
 	}
 	virtual	void	ProcessState( DWORD /*dwState*/, float /*fSpeed*/ ) { }
 	virtual	BOOL	Render( LPDIRECT3DDEVICE9 /*pd3dDevice*/, D3DXMATRIX* pmatWorld = NULL ) {	UNREFERENCED_PARAMETER( pmatWorld );			return TRUE; }
@@ -237,4 +237,3 @@ private:
 };
 
 #endif
-

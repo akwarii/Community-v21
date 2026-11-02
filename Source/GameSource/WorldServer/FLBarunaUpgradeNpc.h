@@ -64,4 +64,3 @@ private:
 #define		g_xBarunaUpgradeNpc		FLBarunaUpgradeNpc::GetInstance()
 
 #endif // __FLBARUNAUPGRADENPC_H__
-

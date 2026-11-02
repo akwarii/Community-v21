@@ -48,6 +48,6 @@ void	CDBSerialNumberRequest::Request()
 	LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus = MakeRequest();
 	if( lpDbOverlappedPlus != NULL )
 	{
-		PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );	
+		PostQueuedCompletionStatus( g_DbManager.m_hIOCPPut, 1, NULL, &lpDbOverlappedPlus->Overlapped );
 	}
 }

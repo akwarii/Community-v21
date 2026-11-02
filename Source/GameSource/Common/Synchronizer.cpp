@@ -49,7 +49,7 @@ AutoSynchronizer::Check_Result AutoSynchronizer::CheckValidSynchronize()
 {
 	if( ( m_pMover->IsFly() == TRUE ) != ( ( dwStateFlag & OBJSTAF_FLY ) == OBJSTAF_FLY ) )
 		return invalid;
-	
+
 	const D3DXVECTOR3 vDistance = m_pMover->GetPos() - vSyncPos;
 	const float fDistance = ::D3DXVec3LengthSq( &vDistance );
 	const float fAllowedFrame = 60.0f;	// 1 sec
@@ -106,7 +106,7 @@ void AutoSynchronizer::Synchronize()
 			m_pMover->SetAngle( fAngle );
 			m_pMover->SetAngleX( fAngleX );
 			m_pMover->m_pActMover->m_vDelta = vDelta;
-			
+
 			m_pMover->m_pActMover->__ForceSetState( dwState );	// Do not use this function anywhere other than here.
 			m_pMover->m_pActMover->ClearStateFlag();
 			m_pMover->m_pActMover->AddStateFlag( dwStateFlag );
@@ -115,7 +115,7 @@ void AutoSynchronizer::Synchronize()
 			if( bEmptyDest )	{
 #ifdef __WORLDSERVER
 				if( m_pMover->GetCmd() == OBJACT_USESKILL )
-					m_pMover->ProcessMoveArrivalBySynchronizer();									
+					m_pMover->ProcessMoveArrivalBySynchronizer();
 #endif // __WORLDSERVER
 				m_pMover->ClearDest();
 			}
@@ -143,18 +143,18 @@ void AutoSynchronizer::UpdateGhostPos()
 		if( m_pMover->GetProp() && m_pMover->GetProp()->dwAI == AII_PET && !m_pMover->m_pActMover->IsMove() )	// Pets sync only when moving
 			return;
 	}
-				
+
 	D3DXVECTOR3 vPos = m_pMover->GetPos();
 	vPos.y += 0.07f;	// Raise by the height of the shoe heel.
-	
+
 	const float criteria = 0.2f * 0.2f;	// If the difference is 0.2 meters or less, teleport.
 	const float distance = ::D3DXVec3LengthSq( FLTempAddr( D3DXVECTOR3( vPos - m_vSyncPos ) ) );
-	const bool bGhostUpdate =	(	!m_pMover->IsActiveMover() 
+	const bool bGhostUpdate =	(	!m_pMover->IsActiveMover()
 								&&	( m_pMover->m_pActMover->IsMove() || distance > criteria )
 								&&	m_vSyncPos != null_vec3
 								);
-								
-	
+
+
 	if( bGhostUpdate )	{
 		const float rate = m_pMover->IsFly() ? 0.05f : 0.2f;		// Sync weight - make it slower while flying.
 		::D3DXVec3Lerp( &m_vSyncPos, &m_vSyncPos, &vPos, rate );	// Sync using the weight set above.

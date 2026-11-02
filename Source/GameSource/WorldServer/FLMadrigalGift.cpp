@@ -37,7 +37,7 @@ void	FLMadrigalGift::Init()
 		pos->second.clear();
 	}
 	m_mapRewardItemData.clear();
-	
+
 	m_mapGiftStepData.clear();
 	m_mapGiftPointData.clear();
 
@@ -145,7 +145,7 @@ bool	FLMadrigalGift::LoadRewardItemScript( const TCHAR* pszFileName )
 		{
 			nsMadrigalGift::T_GIFT_ITEM_DATA kDummy		= itr->second.back();
 			kItemData.dwRewardProb	+= kDummy.dwRewardProb;
-			
+
 			itr->second.push_back( kItemData );
 		}
 		else
@@ -218,7 +218,7 @@ bool	FLMadrigalGift::LoadStepPointScript( const TCHAR* pszFileName )
 		}
 
 		nsMadrigalGift::T_GIFT_STEP		kStep;
-		
+
 		kStep.byStep		= byStep;
 		kStep.nAddLevel		= kScanner.GetNumber();
 
@@ -540,7 +540,7 @@ float	FLMadrigalGift::GetGiftPointRate( FLWSUser* pUser ) const
 int		FLMadrigalGift::GetAddRewardLevel( FLWSUser* pUser ) const
 {
 	int nAddLevel	= 0;
-	
+
 	if( IsValidObj( pUser ) == FALSE )
 	{
 		return nAddLevel;
@@ -640,7 +640,7 @@ void	FLMadrigalGift::OnLogin( FLWSUser* pUser, const time_t tLogOut ) const
 	SendSystemActiveNoti( pUser );
 
 	if( CalcLoginPoint( pUser, tLogOut ) == true )
-	{	
+	{
 		SendGiftPointNoti( pUser );
 	}
 }

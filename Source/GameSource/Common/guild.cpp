@@ -30,7 +30,7 @@ CAr&  operator<<(CAr& ar, VOTE_INSERTED_INFO& info)
 	for( int i=0; i<MAX_VOTE_SELECT; ++i )
 	{
 		ar.WriteString( info.szSelections[i]);
-	}			
+	}
 	return ar;
 }
 
@@ -42,7 +42,7 @@ CAr&  operator>>(CAr& ar, VOTE_INSERTED_INFO& info)
 	for( int i=0; i<MAX_VOTE_SELECT; ++i )
 	{
 		ar.ReadString( info.szSelections[i], _countof( info.szSelections[i] ) );
-	}			
+	}
 	return ar;
 }
 
@@ -65,11 +65,11 @@ CAr&  operator>>(CAr& ar, CONTRIBUTION_CHANGED_INFO& info)
 
 CGuildVote::CGuildVote()
 {
-	m_idVote = 0;				
-	m_bCompleted = false;		
-	m_szTitle[0] = '\0';		
-	m_szQuestion[0] = '\0';		
-	
+	m_idVote = 0;
+	m_bCompleted = false;
+	m_szTitle[0] = '\0';
+	m_szQuestion[0] = '\0';
+
 	for( int i=0; i<MAX_VOTE_SELECT; ++i )
 	{
 		m_selects[i].szString[0] = '\0';
@@ -84,9 +84,9 @@ CGuildVote::~CGuildVote()
 // Initialize using the VOTE_INSERTED_INFO struct
 void CGuildVote::Init( const VOTE_INSERTED_INFO& info, bool bCompleted, BYTE* cbCounts )
 {
-	m_idVote = info.idVote;						
-	m_bCompleted = bCompleted;							
-	memcpy( m_szTitle, info.szTitle, MAX_BYTE_VOTETITLE );			
+	m_idVote = info.idVote;
+	m_bCompleted = bCompleted;
+	memcpy( m_szTitle, info.szTitle, MAX_BYTE_VOTETITLE );
 	memcpy( m_szQuestion, info.szQuestion, MAX_BYTE_VOTEQUESTION );
 	for( int i=0; i<MAX_VOTE_SELECT; i++ )
 	{
@@ -120,7 +120,7 @@ void CGuildVote::Serialize( CAr & ar )
 		{
 			ar.WriteString( m_selects[i].szString );
 			ar << m_selects[i].cbCount;
-		}	
+		}
 	}
 	else
 	{
@@ -133,7 +133,7 @@ void CGuildVote::Serialize( CAr & ar )
 		{
 			ar.ReadString( m_selects[i].szString, _countof( m_selects[i].szString ) );
 			ar >> m_selects[i].cbCount;
-		}	
+		}
 
 		m_bCompleted = (complete == 1);
 	}
@@ -183,7 +183,7 @@ void CGuildTable::Serialize( CAr & ar )
 // Read from script file
 BOOL CGuildTable::ReadBlock( CScript & script )
 {
-	script.GetToken(); // { 
+	script.GetToken(); // {
 	DWORD dwVal = script.GetNumber();
 
 	int i=0;
@@ -214,7 +214,7 @@ DWORD CGuildTable::GetPxpCount(int nLevel) const
 }
 
 // Penya needed to level up
-DWORD CGuildTable::GetPenya(int nLevel) const 
+DWORD CGuildTable::GetPenya(int nLevel) const
 {
 	FLASSERT( 1 <= nLevel && nLevel <= m_nCount );
 	if( 1 <= nLevel && nLevel <= m_nCount )
@@ -253,7 +253,7 @@ CGuildMember::CGuildMember()
 	m_nLose			= 0;
 	m_szAlias[0]	= '\0';
 	m_nMemberLv		= 0;
-	m_idSelectedVote = 0; 
+	m_idSelectedVote = 0;
 	m_nSurrender	= 0;
 	m_nClass = 0;
 }
@@ -310,13 +310,13 @@ CGuild::CGuild()
 	m_dwContributionPxp		= 0;
 	m_szNotice[0]			= '\0';
 
-#if !defined( __CORESERVER)	
+#if !defined( __CORESERVER)
 	m_GuildBank.SetItemContainer( ITYPE_ITEM, CONTAINER_TYPE_GUILD_BANK, MAX_GUILDBANK );
 #endif
-	
+
 	ZeroMemory( m_adwPower, sizeof(m_adwPower) );
 	ZeroMemory( m_adwPenya, sizeof(m_adwPenya) );
-	
+
 	m_nGoldGuild = 0;
 
 	m_bSendPay = FALSE;
@@ -330,7 +330,7 @@ CGuild::CGuild()
 
 	ZeroMemory( m_aQuest, sizeof(m_aQuest) );
 	m_nQuestSize	= 0;
-	m_pQuest	= NULL;	
+	m_pQuest	= NULL;
 
 #ifdef __CORESERVER
 	m_bLog	= FALSE;
@@ -528,12 +528,12 @@ CONTRIBUTION_RESULT CGuild::CanContribute( DWORD dwPxp, DWORD dwPenya, u_long id
 	if( dwPxp > 0 && m_nLevel >= CGuildTable::GetInstance().GetMaxLevel() )  // Check pxp only at max level
 		return CONTRIBUTION_FAIL_MAXLEVEL;
 
-	if( m_dwContributionPxp + dwPxp < m_dwContributionPxp )  
+	if( m_dwContributionPxp + dwPxp < m_dwContributionPxp )
 		return CONTRIBUTION_FAIL_GUILD_OVERFLOW_PXP;
 
-	if( m_nGoldGuild + dwPenya < m_nGoldGuild )  
+	if( m_nGoldGuild + dwPenya < m_nGoldGuild )
 		return CONTRIBUTION_FAIL_GUILD_OVERFLOW_PENYA;
-	
+
 	CGuildMember* pMember = GetMember( idPlayer );
 	if( pMember == NULL )
 	{
@@ -541,10 +541,10 @@ CONTRIBUTION_RESULT CGuild::CanContribute( DWORD dwPxp, DWORD dwPenya, u_long id
 		return CONTRIBUTION_FAIL_INVALID_CONDITION;
 	}
 
-	if( pMember->m_dwGivePxpCount + dwPxp < pMember->m_dwGivePxpCount )  
+	if( pMember->m_dwGivePxpCount + dwPxp < pMember->m_dwGivePxpCount )
 		return CONTRIBUTION_FAIL_OVERFLOW_PXP;
 
-	if( pMember->m_nGiveGold + (int)dwPenya < pMember->m_nGiveGold )  
+	if( pMember->m_nGiveGold + (int)dwPenya < pMember->m_nGiveGold )
 		return CONTRIBUTION_FAIL_OVERFLOW_PENYA;
 
 	return CONTRIBUTION_OK;
@@ -565,7 +565,7 @@ BOOL CGuild::AddContribution( DWORD dwPxp, DWORD dwPenya, u_long idPlayer )
 
 	if( m_nLevel >= CGuildTable::GetInstance().GetMaxLevel() )
 		return TRUE;
-	
+
 	DWORD dwMaxPxp = CGuildTable::GetInstance().GetPxpCount( m_nLevel + 1 );
 	DWORD dwMaxPenya = CGuildTable::GetInstance().GetPenya( m_nLevel + 1);
 	if( m_dwContributionPxp >= dwMaxPxp && m_nGoldGuild >= dwMaxPenya )
@@ -771,7 +771,7 @@ void CGuildMng::Serialize( CAr & ar, BOOL bDesc )
 		ar << GetSize();
 		for( std::map<u_long, CGuild*>::iterator i = m_mapPGuild.begin(); i != m_mapPGuild.end(); ++i )
 			( i->second )->Serialize( ar, bDesc );
-		
+
 		// Load guild rank info
 		CGuildRank::Instance()->Serialize( ar );
 	}
@@ -851,7 +851,7 @@ void CGuildMng::AddConnection( CPlayer* pPlayer )
 void CGuildMng::RemoveConnection( CPlayer* pPlayer )
 {
 	CMclAutoLock	Lock( m_AddRemoveLock );
-	
+
 	CGuild* pGuild	= GetGuild( pPlayer->m_idGuild );
 	if( pGuild )
 	{
@@ -896,7 +896,7 @@ void CGuild::SetQuest( int nQuestId, int nState )
 		if( !pQuest )
 			pQuest	= m_pQuest	= &m_aQuest[m_nQuestSize++];
 	}
-	
+
 	pQuest->nState	= nState;
 	pQuest->nId		= nQuestId;
 #ifdef __WORLDSERVER
@@ -1064,18 +1064,18 @@ void CGuildMng::Process( void )
 			pGuild = i->second;
 			if( pGuild->m_bSendPay == FALSE )
 			{
-				dwPay = 0;		
+				dwPay = 0;
 				CGuildMember* pMember;
 				for( std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.begin(); i != pGuild->m_mapPMember.end(); ++i )
 				{
 					pMember		= i->second;
 					dwPay += pGuild->m_adwPenya[ pMember->m_nMemberLv ];
 				}
-				
+
 				if( 0 < dwPay && dwPay <= pGuild->m_nGoldGuild )
 				{
 					pGuild->m_bSendPay = TRUE;
-					pGuild->m_nGoldGuild -= dwPay;					
+					pGuild->m_nGoldGuild -= dwPay;
 					g_dpDBClient.SendGuildGetPay( pGuild->GetGuildId(), pGuild->m_nGoldGuild, dwPay );
 					g_DPCoreClient.SendGuildGetPay( pGuild->GetGuildId(), pGuild->m_nGoldGuild );
 				}
@@ -1097,4 +1097,3 @@ void CGuildMng::Process( void )
 #endif	// __WORLDSERVER
 
 CGuildMng	g_GuildMng;
-

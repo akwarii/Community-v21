@@ -4,7 +4,7 @@
 class CWndCommand;
 class CWndChatFilter;
 //////////////////////////////////////////////////////////////////////////////////////
-// Chat window 
+// Chat window
 //
 class CWndEditChat : public CWndEdit
 {
@@ -32,7 +32,7 @@ class CWndTextChat : public CWndText
 public:
 	CWndTextChat();
 	~CWndTextChat();
-	virtual BOOL IsPickupSpace(CPoint point); 
+	virtual BOOL IsPickupSpace(CPoint point);
 };
 
 //sun: System message windowing... Neuz
@@ -42,15 +42,15 @@ class CWndChatLog : public CWndNeuz
 	CWndTextChat m_wndText;
 
 public:
-	CWndChatLog();   
-	virtual ~CWndChatLog(); 
-	void  PutString( LPCTSTR lpszString ); 
-	void  PutString( LPCTSTR lpszString, DWORD dwColor ); 
-	void  PutString( LPCTSTR lpszString, DWORD dwColor, DWORD dwPStyle ); 
+	CWndChatLog();
+	virtual ~CWndChatLog();
+	void  PutString( LPCTSTR lpszString );
+	void  PutString( LPCTSTR lpszString, DWORD dwColor );
+	void  PutString( LPCTSTR lpszString, DWORD dwColor, DWORD dwPStyle );
 	virtual	void OnInitialUpdate();
 	virtual BOOL Initialize(CWndBase* pWndParent = NULL,DWORD dwWndId = 0);
 	// message
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase = NULL );
 	virtual void OnSize(UINT nType, int cx, int cy);
 	virtual void OnLButtonUp(UINT nFlags, CPoint point);
@@ -66,7 +66,7 @@ public:
 	virtual void OnRButtonDown(UINT nFlags, CPoint point);
 	virtual void OnMouseMove(UINT nFlags, CPoint point);
 	virtual void SetWndRect( CRect rectWnd, BOOL bOnSize = TRUE);
-	virtual BOOL Process ();	
+	virtual BOOL Process ();
 };
 
 #ifdef __HYPERLINK_ITEM16
@@ -75,7 +75,7 @@ struct HLITEM_DATA
 {
 	HLITEM_DATA() { reset(); }
 	~HLITEM_DATA( ) { SAFE_DELETE( pItem ); }
-	
+
 	void reset() { _masterID = _itemID = _index = _level = 0, _wLine = _wSeq = 0, pItem = NULL; }
 
 	CString _szOrg;		//original string ( $i........$ni )
@@ -85,10 +85,10 @@ struct HLITEM_DATA
 	int _level;			//item level
 
 	WORD _wLine;		//line
-	WORD _wSeq;			//sequence of line 
-    
+	WORD _wSeq;			//sequence of line
+
 	// Item for tool-tip created after requesting item info from the server; request only when this pointer is NULL.
-	FLItemElem* pItem;	
+	FLItemElem* pItem;
 };
 
 typedef std::map< DWORD, HLITEM_DATA >			HyperLinkItemContainer;		//key = _wLine | _wSeq
@@ -127,7 +127,7 @@ public:
 #ifdef __HYPERLINK_ITEM16
 	HLITEM_DATA				m_kTempHLData_Send;		//Temporary storage for sending
 	HLITEM_DATA				m_kTempHLData_Receive;	//Temporary storage kept for putting into the container
-	HyperLinkItemContainer	m_cHyperLinkItems;		//About received items... 
+	HyperLinkItemContainer	m_cHyperLinkItems;		//About received items...
 
 	int GetLineCount( );
 	BOOL UpdateLineForHLItems( const int nBegin, const int nCount );	// If a line is deleted for any reason, rebuild the data.
@@ -169,29 +169,29 @@ public:
 	FLOAT m_fHyperlinkMarkPositionY;
 
 	//If the mouse point is over a link item string, save that line. When the left button is pressed, use this variable directly without additional checking
-	int m_nSelectedLineForHLITEM;		
+	int m_nSelectedLineForHLITEM;
 #endif // __IMPROVE_MAP_SYSTEM
 
-	CWndChat();   
-	virtual ~CWndChat(); 
+	CWndChat();
+	virtual ~CWndChat();
 	void SerializeRegInfo( CAr& ar, DWORD& dwVersion );
 	void  Parsing( CString string );
 
 	void  PutString( LPCTSTR lpszString );
-	void  PutString( LPCTSTR lpszString, DWORD dwColor ); 
-	void  PutString( LPCTSTR lpszString, DWORD dwColor, DWORD dwPStyle ); 
+	void  PutString( LPCTSTR lpszString, DWORD dwColor );
+	void  PutString( LPCTSTR lpszString, DWORD dwColor, DWORD dwPStyle );
 
 #ifdef __IMPROVE_MAP_SYSTEM
 private:
 	BOOL CalculateItemHyperlink( int nValidTextLine, const CPoint& pointMouse );
 	BOOL CalculateUserMarkHyperlink( int nValidTextLine, const CPoint& pointMouse );
-	BOOL IsUserMarkHyperlinkParsingValid( 
-		const CString& strParsing, 
-		int nParsing1stCharacterCounter, 
-		int nParsing2ndCharacterCounter, 
-		int nParsing3rdCharacterCounter, 
-		CString& strParsingTitle, 
-		FLOAT& fParsingPositionX, 
+	BOOL IsUserMarkHyperlinkParsingValid(
+		const CString& strParsing,
+		int nParsing1stCharacterCounter,
+		int nParsing2ndCharacterCounter,
+		int nParsing3rdCharacterCounter,
+		CString& strParsingTitle,
+		FLOAT& fParsingPositionX,
 		FLOAT& fParsingPositionY );
 public:
 #endif // __IMPROVE_MAP_SYSTEM
@@ -202,7 +202,7 @@ public:
 	// message
 	void SetChannel( BOOL bForced = FALSE );
 	virtual	void SetWndRect( CRect rectWnd, BOOL bOnSize = TRUE);
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase = NULL );
 	virtual void OnSize(UINT nType, int cx, int cy);
 	virtual void OnLButtonUp(UINT nFlags, CPoint point);
@@ -218,7 +218,7 @@ public:
 	virtual void OnRButtonUp(UINT nFlags, CPoint point);
 	virtual void OnRButtonDown(UINT nFlags, CPoint point);
 	virtual void OnMouseMove(UINT nFlags, CPoint point);
-	virtual BOOL Process ();	
+	virtual BOOL Process ();
 #ifdef __IMPROVE_MAP_SYSTEM
 	virtual void OnMouseWndSurface( CPoint point );
 	virtual BOOL OnSetCursor( CWndBase* pWndBase, UINT nHitTest, UINT message );
@@ -240,10 +240,10 @@ class CFLWndChatNotice : public CWndNeuz
 public:
 	CFLWndChatNotice();
 	~CFLWndChatNotice();
-	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
+	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
 	virtual	void OnInitialUpdate( );
 	virtual	BOOL Process( );
-	virtual BOOL IsPickupSpace(CPoint point); 
+	virtual BOOL IsPickupSpace(CPoint point);
 	virtual void SetWndRect( CRect rectWnd, BOOL bOnSize = TRUE);
 	void SetNoticeText(CString strNotice);
 

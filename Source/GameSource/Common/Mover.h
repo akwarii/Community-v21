@@ -34,7 +34,7 @@
 
 
 #define	COLOR_PLAYER			0xffffffff
-#define	COLOR_NPC				0xffa0a0ff  
+#define	COLOR_NPC				0xffa0a0ff
 #define	COLOR_MONSTER			0xffffffa0
 #define	COLOR_PARTY				0xff70f070
 #define COLOR_GUILDCOMBAT		0xff00ff00
@@ -49,9 +49,9 @@
 #define	REQ_USESKILL			0x00000001		/// Response request flag - skill use response
 #define	REQ_MOTION				0x00000002		/// Response request flag - motion response
 
-#define	OBJTYPE_PLAYER			0x00000001		
-#define	OBJTYPE_MONSTER			0x00000002		
-#define OBJTYPE_CTRL			0x00000004		
+#define	OBJTYPE_PLAYER			0x00000001
+#define	OBJTYPE_MONSTER			0x00000002
+#define OBJTYPE_CTRL			0x00000004
 #define	OBJTYPE_FLYING			0x00010000		/// Used in m_dwTypeFlag.
 
 #define	CRITICAL_PROBABILITY	3
@@ -201,45 +201,45 @@ typedef	struct	_EQUIP_INFO
 
 /// Additional equipment info struct
 // typedef	struct	_EQUIP_INFO_ADD
-// 
-// 
+//
+//
 // 	FLPiercingOption	kPiercingOption;
 // 	FLRandomOption		kRandomOption;
-// 
+//
 // #ifdef __CLIENT
 // 	CTexture*			pTexture;
 // #endif	// __CLIENT
 // 	_EQUIP_INFO_ADD()
-// 
-// 
-// 
+//
+//
+//
 // #ifdef __CLIENT
 // #endif	// __CLIENT
-// 
+//
 // 	void	CopyItemOption( FLItemElem & kItemElem )
-// 
-// 
-// 
+//
+//
+//
 // 	void	Serialize( CAr & ar )
 // 		ar << byItemResist;
 // 		ar << nResistAbilityOption;
 // 		ar << wRandomOptionOriginId;
 // 		ar << nLevelDown;
-// 
+//
 // 		ar << dwCombinedAddDamage;
 // 		ar << wCombinedRandomOptionOriginID;
-// 
-// 
+//
+//
 // 	void	Deserialize( CAr & ar )
 // 		ar >> byItemResist;
 // 		ar >> nResistAbilityOption;
 // 		ar >> wRandomOptionOriginId;
 // 		ar >> nLevelDown;
-// 
+//
 // 		ar >> dwCombinedAddDamage;
 // 		ar >> wCombinedRandomOptionOriginID;
-// 
-// 
+//
+//
 // }	EQUIP_INFO_ADD, *PEQUIP_INFO_ADD;
 
 /// Player appearance struct
@@ -284,7 +284,7 @@ struct HIT_INFO
 	DWORD	dwTick;		/// Time attacked
 };
 
-typedef std::map<OBJID, HIT_INFO> SET_OBJID;		
+typedef std::map<OBJID, HIT_INFO> SET_OBJID;
 
 /// Attack type
 enum HITTYPE
@@ -353,7 +353,7 @@ public:
 	void					TradeSetGold( DWORD dwGold );
 	int						TradeGetGold();
 	BOOL					TradeConsent( CAr & ar );
-	DWORD					TradeSetItem2( DWORD dwItemObjID, BYTE byNth, int & nItemNum );	// Return: dwText 
+	DWORD					TradeSetItem2( DWORD dwItemObjID, BYTE byNth, int & nItemNum );	// Return: dwText
 	TRADE_CONFIRM_TYPE		TradeLastConfirm( CAr& ownerar, CAr& traderar, CAr & logar );
 	TRADE_STATE				TradeGetState();
 	void					TradeSetState( TRADE_STATE state );
@@ -364,7 +364,7 @@ public:
 	void					VendorSetItem( DWORD dwItemObjID, BYTE byNth, int nNum, int nCost );
 	BOOL					VendorClearItem( BYTE byNth );
 	BOOL					VendorSellItem( CMover* pBuyer, BYTE byNth, DWORD dwItemId, int nNum, VENDOR_SELL_RESULT& result );
-	BOOL					VendorIsVendor(); 
+	BOOL					VendorIsVendor();
 	BOOL				IsTrading( FLItemElem* pItemElem );
 };
 
@@ -423,7 +423,7 @@ public:
 private:
 	CMover*	m_pObj;
 	BYTE	m_nLevelup;		// If PLU_LEVEL_UP, create the pet level-up effect on pet creation and reset to 0
-	
+
 //sun: ?, __PET_1024
 	char	m_szName[MAX_PET_NAME];
 
@@ -450,8 +450,8 @@ namespace nsRevival
 
 /// Player and NPC
 class CMover : public CCtrl
-{	
-public:	
+{
+public:
 	CMover();
 	virtual ~CMover();
 
@@ -466,7 +466,7 @@ public:
 
 #ifdef __WORLDSERVER
 	int					m_nNearPCCount;
-#endif 
+#endif
 
 	BOOL			m_bPlayer;					/// Is it a Player; if not, an NPC
 	u_long			m_idPlayer;					/// Player's db number; 0xffffffff for NPC
@@ -503,7 +503,7 @@ public:
 	BOOL			TryDelete_IntoIdleMode();
 	void			SetDelete_IntoIdleMode( const BOOL bDelete );
 private:
-    BOOL			m_bDelete_IntoIdleMode;		///Delete the object when returning to IDLE mode in AI ( when it must be deleted after combat ends )
+	BOOL			m_bDelete_IntoIdleMode;		///Delete the object when returning to IDLE mode in AI ( when it must be deleted after combat ends )
 #endif // __WORLDSERVER
 
 public:
@@ -556,7 +556,7 @@ public:
 
 	SKILL			m_aJobSkill[ MAX_SKILL_JOB ];		/// Skill array
 	DWORD			m_tmReUseDelay[ MAX_SKILL_JOB ];	/// Skill reuse time
-	
+
 	Stat			m_Stat;
 	LONG			m_nLevel;					/// Level
 	LONG			m_nDeathLevel;				/// Level at death
@@ -635,7 +635,7 @@ public:
 #endif	// __WORLDSERVER
 
 //sun: 10, Meteonyker AI fix
-	BOOL	IsRank( DWORD dwClass )	
+	BOOL	IsRank( DWORD dwClass )
 		{
 			MoverProp* pProp	= GetProp();
 			return( pProp && pProp->dwClass == dwClass );
@@ -644,7 +644,7 @@ public:
 	BYTE			m_nAttackResistLeft;		/// Code exists but is not used in game ( adds left-hand element attack power )
 	BYTE			m_nAttackResistRight;		/// Code exists but is not used in game ( adds right-hand element attack power )
 	BYTE			m_nDefenseResist;			/// Code exists but is not used in game ( element defense )
-	
+
 	u_long			m_idparty;					/// Party number ( the client must not use this except in special cases; use g_Party.m_uPartyId )
 	u_long			m_idGuild;					/// Guild number
 	BOOL			m_bGuildBank;				/// Check whether the guild bank is in use
@@ -661,7 +661,7 @@ public:
 	int				m_nDuel;					/// In-duel state ( 0:none 1:personal duel 2:party duel )
 	OBJID			m_idDuelOther;				/// Duel opponent's id
 	u_long			m_idDuelParty;				/// If in a party duel, the opposing party's id
-	
+
 	int				m_nFame;					/// Fame value
 	u_long			m_idMurderer;				/// Player id of the one who last killed me
 //sun: 8, // __S8_PK
@@ -669,7 +669,7 @@ public:
 	int				m_nPKValue;					/// PK value
 	DWORD			m_dwPKPropensity;			/// PK disposition
 	DWORD			m_dwPKExp;					/// PK disposition acquisition experience
-	
+
 	EXPINTEGER		m_nAngelExp;				/// Angel experience
 	LONG			m_nAngelLevel;				/// Angel Level
 
@@ -746,7 +746,7 @@ public:
 	char			m_szPartyName[32];
 	float			m_fDestScale;				/// To make shrinking smooth..
 	float			m_fDestScaleSlerp;			/// Changes from 1.0f to 0.0.
-	CCooltimeMgr	m_cooltimeMgr;	
+	CCooltimeMgr	m_cooltimeMgr;
 	LPDIRECT3DTEXTURE9		m_pCloakTexture;	/// Cloak texture.
 
 	//sun: eye blinking... Neuz
@@ -781,7 +781,7 @@ public:
 	void	ResetPetVisDST( FLItemElem* pItemElem );
 	void	ProcessVisPet();
 
-#if defined __WORLDSERVER && defined __ENCHANT_BARUNA16		
+#if defined __WORLDSERVER && defined __ENCHANT_BARUNA16
 public:
 	void					SetNPCOwner( const OBJID OwnerOBJID );
 	OBJID					GetNPCOwner() const;
@@ -789,11 +789,11 @@ public:
 	void					DoUseSummonNPC( FLItemElem & ItemElem );
 	FLNPCSummoner &			GetBarunaNPCSummoner();
 
-protected:	
+protected:
 	FLNPCSummoner			m_BarunaNPCSummoner;			//NPC summon object ( for User objects )
 
 	OBJID					m_NPCOwnerOBJID;					//Owner of this object (NPC). (for NPC objects)
-#endif //__ENCHANT_BARUNA16		
+#endif //__ENCHANT_BARUNA16
 
 #endif	// __WORLDSERVER
 
@@ -815,7 +815,7 @@ private:
 	BOOL	SetValidNeedVis( FLItemElem* pItemElem, int nPos, std::vector<BYTE> & vecValid );
 public:
 	std::vector<BYTE>	GetValidVisTable( FLItemElem* pItemElem );
-	BYTE		IsSatisfyNeedVis( FLItemElem* pItemElemVisPet, PT_ITEM_SPEC ptItemSpecVis );			
+	BYTE		IsSatisfyNeedVis( FLItemElem* pItemElemVisPet, PT_ITEM_SPEC ptItemSpecVis );
 	FLItemElem*	GetVisPetItem( void )	{ return m_Inventory.GetAtId( m_objIdVisPet ); }
 	void		SetVisPetItem( OBJID objId )	{ m_objIdVisPet = objId; }
 	BOOL		HasActivatedVisPet()	{ return m_objIdVisPet != NULL_ID; }
@@ -864,14 +864,14 @@ public:
 
 	CTimer			m_SkillTimer;
 	BOOL			m_SkillTimerStop;
-	
+
 	//sun: 8th Angel summon Neuz, World, Trans
 	BOOL			m_pAngelFlag;				/// Angel Buff Exist?
 	CModelObject*	m_pAngel;					/// Angel Model Object.
 	D3DXVECTOR3		m_AngelPos;					/// Angel Position.
 	D3DXMATRIX		m_AngelWorldM;				/// Angel Matrix.
 	DWORD			m_dwAngelKind;				/// Angel Kind.
-	
+
 //sun:10, __EVE_BALLOON
 	BOOL			m_pBalloonFlag;				/// Balloon Buff Exist?
 	CModelObject*	m_pBalloon;					/// Balloon Model Object.
@@ -912,7 +912,7 @@ private:
 	CTimer			m_tmEye[2];				//sun: eye blinking... Neuz
 public:
 	BOOL			m_bExclusiveLowBody;
-	
+
 	// Code that tried to attach wings to the cloak		2016.07.11
 	//CModelObject*   m_pCloakWing;					/// Wear wings at the cloak position
 #endif // __CLIENT
@@ -932,14 +932,14 @@ public:
 	DWORD			m_dwRideItemIdx;			/// Item index of the flying object
 	CModelObject*	m_pRide;					/// Flying object pointer
 	TCHAR			m_szName[MAX_NAME];			/// Name
-	
+
 public:
 	static CMover*  GetActiveMover() { return (CMover*)m_pObjActive; }	// Get the main character object
 	static	int		GetHairCost( CMover* pMover, BYTE nR, BYTE nG, BYTE nB, BYTE nHair );
 	static void		UpdateParts( int nSex, int nSkinSet, int nFace, int nHairMesh, int nHeadMesh, PEQUIP_INFO pEquipInfo, CModelObject* pModel, CItemContainer< FLItemElem  >* pInventory, BOOL bIfParts = TRUE, CMover* pMover = NULL );
 	static BOOL		DoEquip( int nSex, int nSkinSet, FLItemElem* pItemElem, int nPart, const EQUIP_INFO & rEquipInfo, CItemContainer< FLItemElem  >* pInventory, PEQUIP_INFO pEquipeInfo, CModelObject* pModel, BOOL bEquip, CMover *pMover );
-	static	float	GetItemEnduranceInfluence( int nEndurance );	
-	static	int		GetItemEnduranceWeight( int nEndurance );	
+	static	float	GetItemEnduranceInfluence( int nEndurance );
+	static	int		GetItemEnduranceWeight( int nEndurance );
 
 	virtual	BOOL	SetIndex( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwIndex, BOOL bInitProp = FALSE, BOOL bDestParam = TRUE );
 	virtual BOOL	Read( CFileIO* pFile );
@@ -971,7 +971,7 @@ public:
 	DWORD			GetReuseDelay( int nIndex );
 	BOOL			InitSkillExp();
 	void			InitCharacter( LPCHARACTER lpCharacter );	// Initialize name; calls LoadDialog
-	LPCHARACTER		GetCharacter();								// 
+	LPCHARACTER		GetCharacter();								//
 	void			InitNPCProperty();							// Initialize NPC related scripts
 	BOOL			LoadDialog();								// Load dialog script
 	void			ProcessRecovery();							// Handles HP, MP, FP recovery.
@@ -979,7 +979,7 @@ public:
 	int				IsSteal( CMover *pTarget );		// Is it trying to steal pTarget?
 	int				IsSteal( OBJID idTaget );		// Version that checks by id.
 	u_long			GetPartyId() { return m_idparty; }
-	BOOL			IsMode( DWORD dwMode ); 
+	BOOL			IsMode( DWORD dwMode );
 	void			SetMode( DWORD dwMode )		{ m_dwMode |= dwMode; }	// Set user state
 	void			SetNotMode( DWORD dwMode )	{ m_dwMode &= (~dwMode); } // Reset user state
 	BOOL			SetDarkCover( BOOL bApply, DWORD tmMaxTime = 0 );
@@ -990,7 +990,7 @@ public:
 	void			RemoveDebuff( DWORD dwState );		// Remove debuff
 	void			RemoveBuffOne( DWORD dwSkill = 0 );		// Remove one buff
 	void			RemoveBuffAll();				// Remove all buffs.
-	BOOL			IsStateMode( DWORD dwMode ); 
+	BOOL			IsStateMode( DWORD dwMode );
 	void			SetStateMode( DWORD dwMode, BYTE nFlag );		// Set user state
 	void			SetStateNotMode( DWORD dwMode, BYTE nFlag );	// Reset user state
 	BOOL			IsUseItemReadyTime( PT_ITEM_SPEC pItemProp, OBJID dwObjItemId );
@@ -1010,9 +1010,9 @@ public:
 	D3DXVECTOR3		GetDestPos()		{ return m_vDestPos; }
 	void			SetDestPos( CONST D3DXVECTOR3& vDestPos, bool bForward = true, BOOL fTransfer = TRUE );
 	void			SetDestPos( CShip *pIAObj, const D3DXVECTOR3 &vDestPos );
-	
+
 	void			ClearDestObj();
-	void			ClearDestPos()		{ m_vDestPos = D3DXVECTOR3( 0.0f, 0.0f, 0.0f ); }		
+	void			ClearDestPos()		{ m_vDestPos = D3DXVECTOR3( 0.0f, 0.0f, 0.0f ); }
 	void			ClearDest();
 	void			SetStop()			{ SendActMsg( OBJMSG_STAND ); ClearDestObj(); } // Stop
 
@@ -1021,14 +1021,14 @@ public:
 	BOOL			IsEmptyDest()		{ return IsEmptyDestPos() && IsEmptyDestObj(); }
 	BOOL			IsRegionAttr( DWORD dwAttribite ) { return ( m_dwRegionAttr & dwAttribite ) == dwAttribite ? TRUE : FALSE; }
 	REGIONELEM*		UpdateRegionAttr();
-	
+
 
 
 	DWORD			GetRideItemIdx()	{ return m_dwRideItemIdx; }
 	void			SetRide( CModel *pModel, int nRideItemIdx = 0 ) { m_dwRideItemIdx = nRideItemIdx; m_pRide = (CModelObject*)pModel; 	};
 	void			ClearDuel();
-	void			ClearDuelParty();		
-	int				SendActMsg( OBJMSG dwMsg, int nParam1 = 0, int nParam2 = 0, int nParam3 = 0, int nParam4 = 0 ); 		
+	void			ClearDuelParty();
+	int				SendActMsg( OBJMSG dwMsg, int nParam1 = 0, int nParam2 = 0, int nParam3 = 0, int nParam4 = 0 );
 	void			SendAIMsg( DWORD dwMsg, DWORD dwParam1 = 0, DWORD dwParam2 = 0 );
 	void			PostAIMsg( DWORD dwMsg, DWORD dwParam1 = 0, DWORD dwParam2 = 0 );
 	BOOL			SetMotion(DWORD dwMotion, int nLoop = ANILOOP_LOOP, DWORD dwOption = 0 );	// MOP_SWDFORCE, MOP_FIXED, MOP_NO_TRANS, MOP_HITSLOW
@@ -1039,7 +1039,7 @@ public:
 	FLItemElem*		GetEquipItem( int nParts );			// Get the equipped item
 	PT_ITEM_SPEC	GetEquipItemProp( CItemContainer<FLItemElem>* pInventory, PEQUIP_INFO pEquipInfo, int nParts );
 	BOOL			IsDualWeapon();
-	void			RedoEquip( BOOL fFakeParts, BOOL bDestParam = TRUE );	
+	void			RedoEquip( BOOL fFakeParts, BOOL bDestParam = TRUE );
 	void			UpdateParts( BOOL bFakeParts  = FALSE ); // normal or fake
 	int				InvalidEquipOff( BOOL fFakeparts );		// Take off the specified equipment.
 	BOOL			DoEquip( FLItemElem* pItemElem, BOOL bEquip, int nPart = -1 ); // for normal
@@ -1070,18 +1070,18 @@ public:
 	BOOL			Disguise( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwMoverIndex );
 	BOOL			IsAuthorization( DWORD dwAuthorization ) { return dwAuthorization == m_dwAuthorization; }
 	BOOL			IsAuthHigher( DWORD dwAuthorization ) { return dwAuthorization <= m_dwAuthorization; }
-	void			UpdateParam();		
+	void			UpdateParam();
 	int				GetParam( int nDestParameter, int nParam = 0 );
 	void			SetDestParam( int nDstParameter, int nAdjParameterValue, int nChgParameterValue, BOOL fSend = TRUE );
 	void			SetDestParam( int nItemIdx2, BOOL fSend = TRUE );
 	void			SetDestParam( int nIdx, SkillProp* pProp, BOOL bSend = TRUE );
-	
+
 	void			ResetDestParam( int nDstParameter, int nAdjParameterValue, BOOL fSend = TRUE );
 
 	void			ResetDestParamSync( int nDstParameter,int nAdjParameterValue, int nParameterValue, BOOL fSend = TRUE );
 
 	void			ResetDestParam( int nIdx, SkillProp* pProp, BOOL bSend = TRUE );
-	
+
 	int				GetAdjParam( int nDestParameter );
 	int				GetChgParam( int nDestParameter );
 	int				GetPointParam( int nDstParameter );
@@ -1113,7 +1113,7 @@ public:
 	int				SetLevel( int nSetLevel );
 	int				AddGPPoint( int nAddGPPoint );
 	void			SetJobLevel( int nLevel, int nJob );
-	BOOL			IsJobType( DWORD dwJobType ); 
+	BOOL			IsJobType( DWORD dwJobType );
 	int				GetLevel() const { return m_nLevel; }
 	int				GetDeathLevel() const { return m_nDeathLevel; }
 	int				GetFxp() { return m_nFxp; }
@@ -1154,7 +1154,7 @@ public:
 	int				GetDex();
 	int				GetInt();
 	int				GetSta();
-	FLOAT			GetSpeed(FLOAT fSrcSpeed);    
+	FLOAT			GetSpeed(FLOAT fSrcSpeed);
 	int				GetGold();
 
 	bool			HasZeroSpeedStateParam_hardcoding();
@@ -1269,13 +1269,13 @@ public:
 	void			GetEquipedSetItem( CSetItem* pSetItem, int* pbEquipedCount,  int* pnTotal, int* pnEquip );
 	void			SetDestParamRandomOpt( FLItemElem* pItemElem );
 	void			ResetDestParamRandomOpt( FLItemElem* pItemElem );
-	
+
 	void	SetDestParamRandomOptOrigin( FLItemElem* pItemElem );
 	void	SetDestParamRandomOptExtension( FLItemElem* pItemElem );
 	void	ResetDestParamRandomOptOrigin( FLItemElem* pItemElem );
 	void	ResetDestParamRandomOptExtension( FLItemElem* pItemElem );
 
-	void			GetItemATKPower( int *pnMin, int *pnMax, PT_ITEM_SPEC pItemProp, FLItemElem *pWeapon ); 
+	void			GetItemATKPower( int *pnMin, int *pnMax, PT_ITEM_SPEC pItemProp, FLItemElem *pWeapon );
 	float			GetItemMultiplier( FLItemElem* pItemElem );
 	BOOL			SubLootDropNotMob( CItem *pItem );
 	BOOL			SubLootDropMobSingle( CItem *pItem );
@@ -1314,11 +1314,11 @@ public:
 	BOOL			OnDie( CMover & kAttacker );
 
 	void			SetPKTargetLimit( int nSec );
-	void			ClearCmd(); 
+	void			ClearCmd();
 	OBJACT			GetCmd() { return m_oaCmd; }
 	OBJACT			GetAct() { return m_oaAct; }
-	int				GetCmdParam( int nIdx ) { return m_nCParam[nIdx]; }	
-	void			ClearActParam(); 
+	int				GetCmdParam( int nIdx ) { return m_nCParam[nIdx]; }
+	void			ClearActParam();
 	int				GetEnemyCount();
 	OBJID			GetMaxEnemyHitID();
 	DWORD			AddEnemy( OBJID objid, int nHit );
@@ -1343,7 +1343,7 @@ public:
 	void			CMD_SetMoveToObj( OBJID idObj );
 	void			CMD_SetUseItem( CCtrl *pCtrl );
 	void			OnAfterUseItem( const PT_ITEM_SPEC pItemProp );
-	void			UnequipRide();		
+	void			UnequipRide();
 	void			EquipItem( FLItemElem *pItemElem, BOOL bEquip, int nPart );
 	BOOL			DoUseItemVirtual( DWORD dwItemId, BOOL bEffectSkip );
 
@@ -1382,9 +1382,9 @@ public:
 	BOOL			OnAttackMelee( DWORD dwState, CMover *pHitObj );		// Event that occurs at the hit point during a melee attack.
 	BOOL			OnAttackMeleeContinue( DWORD dwState );		// Continues from the first hit point until the animation ends.
 	void			OnAttackMelee_ClockWorks( DWORD dwState, CMover *pHitObj );
-	void			OnAttackMelee_BigMuscle( DWORD dwState, CMover *pHitObj );	
-	void			OnAttackMelee_Krrr( DWORD dwState, CMover *pHitObj );	
-	void			OnAttackMelee_Bear( DWORD dwState, CMover *pHitObj );	
+	void			OnAttackMelee_BigMuscle( DWORD dwState, CMover *pHitObj );
+	void			OnAttackMelee_Krrr( DWORD dwState, CMover *pHitObj );
+	void			OnAttackMelee_Bear( DWORD dwState, CMover *pHitObj );
 	void			OnAttackMelee_Meteonyker( DWORD dwState, CMover *pHitObj );	//sun: Meteonyker fire shot!!!
 	BOOL			OnAttackMagic();		// Event that occurs when a wand attack is fired.
 	BOOL			OnAttackSP();			// Special attack.
@@ -1416,7 +1416,7 @@ public:
 	float			GetJobPropFactor( JOB_PROP_TYPE type );
 #ifdef ADD_CHARACTER_INFO_DISPLAY
 	int				CalcDefense( ATTACK_INFO* pInfo, BOOL bRandom = TRUE, BOOL bItemDivision = TRUE );
-	int				CalcDefenseCore( CMover* pAttacker, DWORD dwAtkFlags, BOOL bRandom = TRUE, BOOL bItemDivision = TRUE);	
+	int				CalcDefenseCore( CMover* pAttacker, DWORD dwAtkFlags, BOOL bRandom = TRUE, BOOL bItemDivision = TRUE);
 #else
 	int				CalcDefense( ATTACK_INFO* pInfo, BOOL bRandom = TRUE );
 	int				CalcDefenseCore( CMover* pAttacker, DWORD dwAtkFlags, BOOL bRandom = TRUE );
@@ -1427,10 +1427,10 @@ public:
 	void			PutLvUpSkillName_2( DWORD dwSkill );
 	BOOL			IsRegionMove( DWORD dwOlgRegionAttr, DWORD dwRegionAttr );
 	DWORD			GetPKPVPRegionAttr();
-	FLItemBase*		GetVendorItem();		
+	FLItemBase*		GetVendorItem();
 	BOOL			IsAttackMode();
 	void			AddSkillPoint( int nPoint);
-	
+
 //sun: 8,     // 8th: allow PVP regardless of the duel zone   Neuz, World
 	void			DoPVPEnd( CCtrl *pAttackCtrl, bool bWinner , DWORD dwMsg = 0 );	// Handling after the duel ends
 	void			EndPVP(int	nPVPHP);	// Handling after the duel ends
@@ -1531,7 +1531,7 @@ public:
 
 	void			ClearAbnormalState();
 
-	
+
 #endif // __WORLDSERVER
 
 #ifdef __CLIENT
@@ -1654,12 +1654,12 @@ public:
 
 #endif //__CLIENT
 
-private:	
+private:
 
-	OBJID			m_dwRegisterElldinsJarID;	
+	OBJID			m_dwRegisterElldinsJarID;
 
 
-public:		
+public:
 
 	void			SetRegisterElldinsJarID( OBJID dwID )	{	m_dwRegisterElldinsJarID = dwID;	}
 	OBJID			GetRegisterElldinsJarID( void )			{	return m_dwRegisterElldinsJarID;	}
@@ -1724,7 +1724,7 @@ public:
 	public:
 		void			Revival( const bool bTransfer = true, const bool bResurrection = false );
 		bool			CanRevival() const;
-		
+
 		void			SetDecreaseExperienceRevival( const bool decreaseExperience )	{	m_decreaseExperience = decreaseExperience;	}
 		bool			CanDecreaseExperienceRevival() const {	return m_decreaseExperience;	}
 
@@ -1742,8 +1742,8 @@ public:
 };
 
 // Check user state
-inline	BOOL CMover::IsMode( DWORD dwMode ) 
-{ 
+inline	BOOL CMover::IsMode( DWORD dwMode )
+{
 	switch( dwMode )
 	{
 		case MATCHLESS_MODE:		// Invincible state
@@ -1756,16 +1756,16 @@ inline	BOOL CMover::IsMode( DWORD dwMode )
 	if( (dwMode & TRANSPARENT_MODE) )	// When coming in to check invisibility
 		if( GetAdjParam(DST_CHRSTATE) & CHS_INVISIBILITY )	// Is magic invisibility applied?
 			return TRUE;
-	return ( ( m_dwMode & dwMode ) == dwMode ) ? TRUE : FALSE; 
-}	
+	return ( ( m_dwMode & dwMode ) == dwMode ) ? TRUE : FALSE;
+}
 
-inline	BOOL CMover::IsStateMode( DWORD dwMode ) 
-{ 
-	return ( ( m_dwStateMode & dwMode ) == dwMode ) ? TRUE : FALSE; 
-}	
+inline	BOOL CMover::IsStateMode( DWORD dwMode )
+{
+	return ( ( m_dwStateMode & dwMode ) == dwMode ) ? TRUE : FALSE;
+}
 
-inline BOOL CMover::IsFly() 
-{ 
+inline BOOL CMover::IsFly()
+{
 	if( IsPlayer() )
 	{
 		return m_pActMover->IsFly();
@@ -1789,7 +1789,7 @@ inline int	CMover::DoAttackMelee( OBJID idTarget, OBJMSG dwMsg, DWORD dwItemID )
 inline int CMover::IsSteal( OBJID idTaget )		// Version that checks by id.
 {
 	CMover *pTarget = prj.GetMover( idTaget );
-	if( IsInvalidObj(pTarget) )		
+	if( IsInvalidObj(pTarget) )
 		return 0;
 	else
 		return 	IsSteal( pTarget );
@@ -1797,10 +1797,10 @@ inline int CMover::IsSteal( OBJID idTaget )		// Version that checks by id.
 #endif	// __WORLDSERVER
 
 // Send an action message; control the object's movement via messages
-inline int CMover::SendActMsg( OBJMSG dwMsg, int nParam1, int nParam2, int nParam3, int nParam4 ) 	
-{	
-	if( m_pActMover )	
-		return m_pActMover->SendActMsg( dwMsg, nParam1, nParam2, nParam3, nParam4 );	
+inline int CMover::SendActMsg( OBJMSG dwMsg, int nParam1, int nParam2, int nParam3, int nParam4 )
+{
+	if( m_pActMover )
+		return m_pActMover->SendActMsg( dwMsg, nParam1, nParam2, nParam3, nParam4 );
 	else
 		return 0;
 }
@@ -1826,17 +1826,17 @@ inline void CMover::SetGold( int nGold )
 	}
 	m_dwGold = (DWORD)nGold;
 }
-#endif 
+#endif
 
-inline void CMover::ClearCmd() 
-{ 
-	m_oaCmd = OBJACT_NONE; 
+inline void CMover::ClearCmd()
+{
+	m_oaCmd = OBJACT_NONE;
 	memset( m_nCParam, 0, sizeof(m_nCParam) );
 }
 
-inline void CMover::ClearActParam() 
-{ 
-	m_oaAct = OBJACT_NONE; 
+inline void CMover::ClearActParam()
+{
+	m_oaAct = OBJACT_NONE;
 	memset( m_nAParam, 0, sizeof(m_nAParam) );
 }
 

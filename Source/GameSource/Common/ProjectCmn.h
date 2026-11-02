@@ -8,7 +8,7 @@
 #define	MAX_INVENTORY_OLD		42
 #ifdef INVENTORY_GENERAL54
 #define MAX_INVENTORY_GENERAL	54
-#else 
+#else
 #define MAX_INVENTORY_GENERAL	42
 #endif	// INVENTORY_GENERAL54
 #ifdef INVENTORY_PET_COSTUME42
@@ -62,7 +62,7 @@ const	BYTE MAX_TRADE			=	25;
 #define	MAX_VENDOR_INVENTORY_TAB 4
 
 //#define	MAX_QUEST				100
-//#define	MAX_COMPLETE_QUEST		300 
+//#define	MAX_COMPLETE_QUEST		300
 //#define 	MAX_CHECKED_QUEST		5
 
 const size_t	MAX_QUEST				= 100;
@@ -85,7 +85,7 @@ const size_t	MAX_QUEST_INDEX			= 9999;
 //#define	MAX_SKILL_PARAM			2
 //#define	MAX_ITEM_PARAM			3
 
-const int	MAX_PROPMOVER =		2000;		// Maximum count of the MoverProp array 
+const int	MAX_PROPMOVER =		2000;		// Maximum count of the MoverProp array
 
 #define	MAX_HONOR_TITLE		150	// Master title limit
 
@@ -98,7 +98,7 @@ const int	MAX_PROPMOVER =		2000;		// Maximum count of the MoverProp array
 // #define nAdjParamVal2	nAdjParamVal[1]
 // #define dwChgParamVal1	dwChgParamVal[0]
 // #define dwChgParamVal2	dwChgParamVal[1]
-// 
+//
 // //sun: 10, __PROP_0827
 // #define dwDestParam3	dwDestParam[2]
 // #define nAdjParamVal3	nAdjParamVal[2]
@@ -110,10 +110,10 @@ const int	MAX_PROPMOVER =		2000;		// Maximum count of the MoverProp array
 #endif
 
 
-struct vector3 
+struct vector3
 {
 	float x;
-	float y; 
+	float y;
 	float z;
 
 	vector3() {
@@ -121,11 +121,11 @@ struct vector3
 		y = .0f;
 		z = .0f;
 	}
-	vector3(const float&& xx, const float&& yy, const float&&zz) 
+	vector3(const float&& xx, const float&& yy, const float&&zz)
 	{
-		x = xx; 
-		y = yy; 
-		z = zz; 
+		x = xx;
+		y = yy;
+		z = zz;
 	}
 };
 
@@ -134,13 +134,13 @@ struct tagColorText
 {
 	DWORD dwColor;
 	TCHAR * lpszData;
-}; 
+};
 
 struct ObjProp
 {
-	DWORD	dwID;			// Variable name	
-	TCHAR	szName[64];	// Korean name 
-	DWORD	dwType; 
+	DWORD	dwID;			// Variable name
+	TCHAR	szName[64];	// Korean name
+	DWORD	dwType;
 	DWORD	dwAI;			// AIInterface
 	DWORD	dwHP;
 	ObjProp()
@@ -163,7 +163,7 @@ struct CtrlProp : ObjProp
 	}
 
 	BOOL IsGuildHousingObj( )	{ return CK1_GUILD_HOUSE == dwCtrlKind1; } //Is this a guild-housing-only object?
-	BOOL IsHousingObj( )		{ return CK1_HOUSING == dwCtrlKind1; }		//Personal-housing-only object 
+	BOOL IsHousingObj( )		{ return CK1_HOUSING == dwCtrlKind1; }		//Personal-housing-only object
 
 };
 
@@ -198,7 +198,7 @@ struct AddSkillProp
 
 	DWORD	dwCooldown;						// Cooldown
 	DWORD	dwCastingTime;					// Skill preparation time
-	DWORD	dwSkillRange;					// Skill cast range	
+	DWORD	dwSkillRange;					// Skill cast range
 
 	DWORD	dwCircleTime;					// Duration (cannot understand this.)
 	DWORD   dwPainTime;						// Damage-over-time duration
@@ -219,7 +219,7 @@ struct AddSkillProp
 
 	AddSkillProp()
 	{
-		dwID = 0;				// Variable name	
+		dwID = 0;				// Variable name
 		dwSkillPropID = 0;		// Skill Prop ID
 		dwSkillLvl = 0;			// Skill level
 		dwAbilityMin = 0;		// Min ability
@@ -241,7 +241,7 @@ struct AddSkillProp
 		dwCooldown = 0;			// Cooldown
 		dwCastingTime = 0;		//Skill preparation time
 
-		dwSkillRange = 0;		// Skill cast range	
+		dwSkillRange = 0;		// Skill cast range
 		dwCircleTime = 0;		//Duration
 		dwPainTime = 0;         // Damage-over-time duration
 		dwSkillTime = 0;		//Duration
@@ -260,15 +260,15 @@ struct AddSkillProp
 	}
 };
 
-enum 
-{	
-	FILE_FILTER	= 0, 
-	FILE_INVALID = 1, 
-	FILE_NOTICE = 2,	
-	FILE_GUILDCOMBAT_TEXT_1 = 3, 
-	FILE_GUILDCOMBAT_TEXT_2 = 4, 
-	FILE_GUILDCOMBAT_TEXT_3 = 5, 
-	FILE_GUILDCOMBAT_TEXT_4 = 6, 
+enum
+{
+	FILE_FILTER	= 0,
+	FILE_INVALID = 1,
+	FILE_NOTICE = 2,
+	FILE_GUILDCOMBAT_TEXT_1 = 3,
+	FILE_GUILDCOMBAT_TEXT_2 = 4,
+	FILE_GUILDCOMBAT_TEXT_3 = 5,
+	FILE_GUILDCOMBAT_TEXT_4 = 6,
 	FILE_GUILDCOMBAT_TEXT_5 = 7,
 	FILE_GUILDCOMBAT_TEXT_6 = 8,
 	FILE_ALLOWED_LETTER		= 9		//sun: 10, __RULE_0615
@@ -288,9 +288,9 @@ enum
 };
 
 // Item Property Type
-enum IP_TYPE 
+enum IP_TYPE
 {
-	IP_FLAG_NONE	= 0x00,				// No flag 
+	IP_FLAG_NONE	= 0x00,				// No flag
 //	IP_FLAG_BINDS	= 0x01,				// 1 - bound item			// Binding is determined by the bind column value of the item property. This value is not used.
 	IP_FLAG_UNDESTRUCTABLE	= 0x02	//	2 - undeletable item
 //	,IP_FLAG_EQUIP_BIND	= 0x04			// Bound on equip				// Binding is determined by the bind column value of the item property. This value is not used.
@@ -307,19 +307,19 @@ struct SkillProp : CtrlProp
 	BOOL	bPermanence_;		// Non-consumable
 	DWORD	dwUseable_;			// Time of use
 	DWORD	dwItemSex_;			// Usable gender
-	DWORD	dwCost_;				// Price	
+	DWORD	dwCost_;				// Price
 	DWORD	dwEndurance_;		// Durability
 
 	int		nAbrasion_;			// Wear rate
 	int		nMaxRepair_;			// Repair count	// nHardness
 
 	DWORD	dwFlag_;				// Multipurpose flag	// dwHeelH
-	DWORD	dwParts_;			// Equip position	
-	DWORD	dwPartsub_;			// Equip position	
-	DWORD	bPartsFile_;			// Whether to use parts file 
-	DWORD	dwExclusive_;		// Position to be removed	
+	DWORD	dwParts_;			// Equip position
+	DWORD	dwPartsub_;			// Equip position
+	DWORD	bPartsFile_;			// Whether to use parts file
+	DWORD	dwExclusive_;		// Position to be removed
 	DWORD	dwBasePartsIgnore_;
-	DWORD	dwItemLV_;			// Item level	
+	DWORD	dwItemLV_;			// Item level
 
 	DWORD   dwShopAble_;
 	int		nShellQuantity_;		// Max load count - when IK is a gathering tool, it becomes the max gather amount. (to be deleted)
@@ -329,27 +329,27 @@ struct SkillProp : CtrlProp
 	BOOL	bCharged_;			//
 
 	short	wItemEatk_;			// Attribute damage (attack power is set using the attribute type above)
-	DWORD   dwParry_;			// Evasion rate 
-	DWORD   dwblockRating_;		// Block value 
+	DWORD   dwParry_;			// Evasion rate
+	DWORD   dwblockRating_;		// Block value
 	int		nAddSkillMin_;		// Min additional skill
 	int		nAddSkillMax_;		// Max additional skill.
 
-	DWORD	dwWeaponType_;		// Weapon type 
+	DWORD	dwWeaponType_;		// Weapon type
 	DWORD	dwItemAtkOrder1_;	// Item 1st attack order
 	DWORD	dwItemAtkOrder2_;	// Item 2nd attack order
 	DWORD	dwItemAtkOrder3_;	// Item 3rd attack order
 	DWORD	dwItemAtkOrder4_;	// Item 4th attack order
 
-	DWORD	dwRecoil_;			// Recoil	
+	DWORD	dwRecoil_;			// Recoil
 	DWORD	dwLoadingTime_;		// Load time - when IK is a gathering tool, it becomes the gather speed (ability).
-	LONG	nAdjHitRate_;		// Additional attack success rate	
-	FLOAT	fAttackSpeed_;		// Attack speed	
+	LONG	nAdjHitRate_;		// Additional attack success rate
+	FLOAT	fAttackSpeed_;		// Attack speed
 
 	DWORD	dwSkillReadyType_;
 
 	DWORD	dwSfxElemental_;
 
-	DWORD	dwCircleTime_;		// Duration 
+	DWORD	dwCircleTime_;		// Duration
 
 	int		nItemResistElecricity_;
 	int		nItemResistDark_;	// declared only
@@ -383,7 +383,7 @@ struct SkillProp : CtrlProp
 	// To be deleted?
 	DWORD	dwReqMp_;			// Required MP - only used for displaying the Troupe skill tooltip. No data in this script column.
 	DWORD	dwReqFp_;			// Required FP - only used for displaying the Troupe skill tooltip. No data in this script column.
-	
+
 
 
 	// Shared trait?
@@ -397,7 +397,7 @@ struct SkillProp : CtrlProp
 	DWORD	dwSubDefine;		// AddSkillProp index?
 	DWORD	dwComboStyle;
 
-	
+
 	DWORD	dwExpertMax;		// Max mastery level
 
 	// Learning conditions
@@ -421,7 +421,7 @@ struct SkillProp : CtrlProp
 	DWORD	dwSkillReady;		// Skill preparation time (cooltime)
 	DWORD	dwSkillRange;		// Skill cast range
 
-	
+
 
 	DWORD	dwReqPartyPoint;	// Current EXP (points to delete for party skills)
 
@@ -445,9 +445,9 @@ struct SkillProp : CtrlProp
 	DWORD	dwAbilityMin;		// Min ability - attack, defense, performance, etc.; default for skills without AddSkillProp?
 	DWORD	dwAbilityMax;		// Max ability - attack, defense, performance, etc.; default for skills without AddSkillProp?
 
-    DWORD	tmContinuousPain;	// Damage over time 
+	DWORD	tmContinuousPain;	// Damage over time
 
-	DWORD	dwDmgShift;			// Recoil on hit	
+	DWORD	dwDmgShift;			// Recoil on hit
 	DWORD	dwAttackRange;		// Attack range (used in only one place)
 	int		nProbability;		// Apply chance
 
@@ -463,18 +463,18 @@ struct SkillProp : CtrlProp
 	DWORD	dwActiveSkillLv;	// Triggered spell level (unused, but seems like it should be used.)
 	DWORD	dwActiveSkillRate;	// Triggered spell chance.
 
-	DWORD	dwSfxObj;			// Effect object to create 
-	DWORD	dwSfxObj2;			// Effect object to create 
+	DWORD	dwSfxObj;			// Effect object to create
+	DWORD	dwSfxObj2;			// Effect object to create
 	DWORD	dwSfxObj3;			// Triggered effect, target
 	DWORD	dwSfxObj4;			// Persistent effect.
-	DWORD	dwSfxObj5;			// Triggered effect, caster 
+	DWORD	dwSfxObj5;			// Triggered effect, caster
 	DWORD	dwUseMotion;		// Use motion
 
 	DWORD	dwSndAttack1;		// Sound effect: attack 1 //client only
 
 #ifdef __CLIENT
-    TCHAR	szIcon[64];			// dds file name 
-	TCHAR	szCommand[256];		// Description text 
+	TCHAR	szIcon[64];			// dds file name
+	TCHAR	szCommand[256];		// Description text
 #endif
 	int		nVer;
 
@@ -487,7 +487,7 @@ struct SkillProp : CtrlProp
 
 
 //////////////////////////////////////////////////////////////////////////
-	
+
 	BOOL	IsDebuff()
 	{
 		if( nEvildoing < 0 )
@@ -504,7 +504,7 @@ struct SkillProp : CtrlProp
 enum JOB_PROP_TYPE
 {
 	JOB_PROP_SWD,
-	JOB_PROP_AXE,	
+	JOB_PROP_AXE,
 	JOB_PROP_STAFF,
 	JOB_PROP_STICK,
 	JOB_PROP_KNUCKLE,
@@ -517,7 +517,7 @@ enum JOB_PROP_TYPE
 // Per-job properties (read from propJob.script)
 struct JobProp
 {
-	float	fAttackSpeed;			//Attack speed 
+	float	fAttackSpeed;			//Attack speed
 	float	fFactorMaxHP;			//Factor used in max HP calculation
 	float	fFactorMaxMP;			//Factor used in max MP calculation
 	float	fFactorMaxFP;			//Factor used in max FP calculation
@@ -530,9 +530,9 @@ struct JobProp
 	float   fMeleeSTAFF; 			//WT_MELEE_STAFF ATK factor
 	float   fMeleeSTICK;			//WT_MELEE_STICK ATK factor
 	float   fMeleeKNUCKLE;			//WT_MELEE_KNUCKLE ATK factor
-	float   fMagicWAND;				//WT_MAGIC_WAND ATK factor 
+	float   fMagicWAND;				//WT_MAGIC_WAND ATK factor
 	float   fBlocking;				//Blocking factor
-	float	fMeleeYOYO;				//Yoyo ATK factor 
+	float	fMeleeYOYO;				//Yoyo ATK factor
 	float   fCritical;				//Critical handling
 	TCHAR	szMarkFileName[ 32 ];		//Mark file name
 };
@@ -544,15 +544,15 @@ typedef	struct	tagRANDOM_ITEM
 	void	SetItemKind( int nItemKind,BOOL bBool );
 	BOOL	IsItemKind( int nItemKind );
 
-	BYTE	m_nTotalNum;	// Generated item count 
-	BYTE	m_nUniqueMax;	// Unique item max 
-	BYTE	m_nUniqueMin;	// Unique item min  
-	WORD	m_nGoldMax;		// Gold max 
-	WORD	m_nAmmoMax;		// Bullet max 
-	WORD	m_nDartMax;		// Shuriken max 
-	WORD	m_nGoldMin;		// Gold max 
-	WORD	m_nAmmoMin;	// Bullet max 
-	WORD	m_nDartMin;	// Shuriken max 
+	BYTE	m_nTotalNum;	// Generated item count
+	BYTE	m_nUniqueMax;	// Unique item max
+	BYTE	m_nUniqueMin;	// Unique item min
+	WORD	m_nGoldMax;		// Gold max
+	WORD	m_nAmmoMax;		// Bullet max
+	WORD	m_nDartMax;		// Shuriken max
+	WORD	m_nGoldMin;		// Gold max
+	WORD	m_nAmmoMin;	// Bullet max
+	WORD	m_nDartMin;	// Shuriken max
 	tagRANDOM_ITEM()
 	{
 		::memset( m_lpQuestFlagArray, 0, sizeof( m_lpQuestFlagArray ) );
@@ -602,7 +602,7 @@ typedef	struct	tagQUESTITEM
 	DWORD   dwState;
 	DWORD	dwIndex;
 	DWORD	dwProbability;
-	DWORD	dwNumber; 
+	DWORD	dwNumber;
 }
 QUESTITEM,	*PQUESTITEM;
 
@@ -644,8 +644,8 @@ private:
 public:
 //	Contructions
 	CDropKindGenerator()
-		{	
-			m_nSize	= 0;	
+		{
+			m_nSize	= 0;
 			memset( m_aDropKind, 0, sizeof( m_aDropKind ) );
 		}
 	virtual	~CDropKindGenerator()	{}
@@ -690,7 +690,7 @@ struct MoverProp : CtrlProp
 	FLDropItemAttr		m_kDropItemAttr;
 #endif //__WORLDSERVER
 
-	DWORD	dwStr;	// Str,                  
+	DWORD	dwStr;	// Str,
 	DWORD	dwSta;	// Sta,
 	DWORD	dwDex;	// Dex,
 	DWORD	dwInt;	// Int,
@@ -724,7 +724,7 @@ struct MoverProp : CtrlProp
 	DWORD	dwThrustRate;	// Thrust ratio,
 
 	DWORD	dwChestRate;
-	DWORD	dwHeadRate;  
+	DWORD	dwHeadRate;
 	DWORD	dwArmRate;
 	DWORD	dwLegRate;
 
@@ -732,7 +732,7 @@ struct MoverProp : CtrlProp
 	DWORD	dwReAttackDelay;
 	DWORD	dwAddHp;		// ,
 	DWORD	dwAddMp;		// ,
-	DWORD	dwNaturalArmor;	// Natural defense 
+	DWORD	dwNaturalArmor;	// Natural defense
 	int		nAbrasion;	// Wear degree
 	int		nHardness;	// Hardness
 	DWORD	dwAdjAtkDelay;	// Additional attack speed reduction,
@@ -744,10 +744,10 @@ struct MoverProp : CtrlProp
 	FLOAT	fSpeed;	// Move speed,
 	DWORD	dwShelter;	// Habitat,
 	DWORD	dwFlying;	// Flying or not,
-	DWORD	dwJumpIng;	// High jump 
+	DWORD	dwJumpIng;	// High jump
 	DWORD	dwAirJump;	// Long jump
-	DWORD	bTaming;	// Tameable or not 
-	DWORD	dwResisMgic;	//Magic resistance 
+	DWORD	bTaming;	// Tameable or not
+	DWORD	dwResisMgic;	//Magic resistance
 
 	int		nResistElecricity;
 	int		nResistDark;
@@ -755,7 +755,7 @@ struct MoverProp : CtrlProp
 	int		nResistWind;
 	int		nResistWater;
 	int		nResistEarth;
-	
+
 	DWORD	dwCash;		// Provided amount
 	DWORD	dwSourceMaterial;	// Provided material
 	DWORD	dwMaterialAmount;	// Material amount
@@ -769,7 +769,7 @@ struct MoverProp : CtrlProp
 	DWORD	bKillable;	// Dead or not,
 
 	DWORD	dwVirtItem[3];
-	DWORD	bVirtType[3]; 
+	DWORD	bVirtType[3];
 
 	DWORD   dwSndAtk1  ;
 	DWORD   dwSndAtk2  ;
@@ -789,8 +789,8 @@ struct MoverProp : CtrlProp
 
 	short   m_nEvasionHP;
 	short	m_nEvasionSec;
-	short   m_nRunawayHP          ; // Flee if HP is 10 or below 
-	short   m_nCallHelperMax       ; // Total count 
+	short   m_nRunawayHP          ; // Flee if HP is 10 or below
+	short   m_nCallHelperMax       ; // Total count
 	short   m_nCallHP              ; // HP threshold for calling for help
 	short   m_nCallHelperIdx  [ 5 ]; // Call-for-help Id
 	short   m_nCallHelperNum  [ 5 ]; // Call-for-help Id
@@ -801,7 +801,7 @@ struct MoverProp : CtrlProp
 	short   m_bPartyAttack;
 	short   m_nHelperNum;
 
-#if !defined(__CORESERVER) 
+#if !defined(__CORESERVER)
 	int		m_nScanJob;		// Whether to search targets by a specific job. 0 means ALL
 	// These attack conditions apply when set as aggressive in the beast.
 	int		m_nHPCond;		// Attack when the target is at or below hp%.
@@ -823,11 +823,11 @@ struct MoverProp : CtrlProp
 	float	m_fBerserkDmgMul;	// Damage multiplier when berserk.
 	int		m_nLoot;			// Is it a looting mob.
 	int		m_nLootProb;		// Looting chance
-	DWORD   m_dwScanQuestId; 
-	DWORD   m_dwScanItemIdx; 
+	DWORD   m_dwScanQuestId;
+	DWORD   m_dwScanItemIdx;
 	int		m_nScanChao;		// Chaos / non-chaos search
 #endif // !__CORESERVER
-	
+
 #ifdef __S1108_BACK_END_SYSTEM
 	float	m_fHitPoint_Rate;		// Monster max HP rate // dwAddHp * m_nHitPoint_Rate
 	float	m_fAttackPower_Rate;	// Monster max attack rate // dwAtkMin * m_nAttackPower_Rate
@@ -838,7 +838,7 @@ struct MoverProp : CtrlProp
 	BOOL	m_bRate;
 #endif // __S1108_BACK_END_SYSTEM
 
-	
+
 	short	m_nAttackItemNear;
 	short	m_nAttackItemFar;
 	short	m_nAttackItem1;
@@ -870,7 +870,7 @@ struct MoverProp : CtrlProp
 	typedef					std::map< FLMonsterKey, DWORD /* MoverIndex */ >	SummonMonstersMap;
 	SummonMonstersMap		m_mapSummonMonsters;
 // Party monster
-	
+
 	MoverProp()
 	{
 		dwStr	= dwSta	= dwDex	= dwInt	= dwHR	= dwER	= dwRace	= dwBelligerence	=dwGender
@@ -884,9 +884,9 @@ struct MoverProp : CtrlProp
 		//sun: 9,	//__AI_0509
 			fFrame	= 1.0F;
 			dwOrthograde	= 0;
-		
+
 		//!	dwVerticalRate	= dwDiagonalRate	= 0;
-		
+
 		dwThrustRate		= 0;
 		dwChestRate			= 0;
 		dwHeadRate			= 0;
@@ -927,7 +927,7 @@ struct MoverProp : CtrlProp
 		nBodyState			= 0;
 		dwAddAbility		= 0;
 		bKillable			= 0;
-		
+
 		memset( dwVirtItem, 0, sizeof(dwVirtItem) );
 		memset( bVirtType, 0, sizeof(bVirtType) );
 
@@ -945,17 +945,17 @@ struct MoverProp : CtrlProp
 		m_nRunawayHP		= 0;
 		m_nCallHelperMax	= 0;
 		m_nCallHP			= 0;
-		
+
 		memset( m_nCallHelperIdx, 0, sizeof(m_nCallHelperIdx) );
 		memset( m_nCallHelperNum, 0, sizeof(m_nCallHelperNum) );
 		memset( m_bCallHelperParty, 0, sizeof(m_bCallHelperParty) );
-		
+
 		m_dwAttackMoveDelay	= 0;
 		m_dwRunawayDelay	= 0;
 		m_bPartyAttack		= 0;
 		m_nHelperNum		= 0;
 
-#if !defined(__CORESERVER) 
+#if !defined(__CORESERVER)
 		m_nScanJob			= 0;
 		m_nHPCond			= 0;
 		m_nLvCond			= 0;
@@ -983,10 +983,10 @@ struct MoverProp : CtrlProp
 
 #ifdef __S1108_BACK_END_SYSTEM
 		m_fHitPoint_Rate	=
-		m_fAttackPower_Rate	= 
+		m_fAttackPower_Rate	=
 		m_fDefence_Rate	=
-		m_fExp_Rate	= 
-		m_fItemDrop_Rate	= 
+		m_fExp_Rate	=
+		m_fItemDrop_Rate	=
 		m_fPenya_Rate	= 0.0F;
 		m_bRate	=		FALSE;
 #endif // __S1108_BACK_END_SYSTEM
@@ -1011,11 +1011,11 @@ typedef	struct	tagBeginItem
 	DWORD	dwItemId;
 	DWORD	dwNum;
 }
-BEGINITEM, *LPBEGINITEM; 
+BEGINITEM, *LPBEGINITEM;
 
 #define MAX_BEGINEQUIP  10
-#define MAX_BEGINITEM   42 //20 
-#define MAX_JOBITEM     10 
+#define MAX_BEGINITEM   42 //20
+#define MAX_JOBITEM     10
 
 typedef struct tagJOBITEM
 {
@@ -1086,7 +1086,7 @@ class CWndBase;
 //---------------------------------------------------------------------------------------------
 typedef struct tagSHORTCUT
 {
-// Original code 
+// Original code
 //	CWndBase* m_pFromWnd   ;
 //	CTexture* m_pTexture   ;
 //
@@ -1103,76 +1103,76 @@ typedef struct tagSHORTCUT
 	CTexture*		m_pTexture;
 	DWORD			m_dwItemId;							//sun: 8th work
 	int				m_nExtraFrame;						//v19 quick slot bar
-	DWORD			m_dwShortcut; 
-	DWORD     		m_dwId; 
-	DWORD     		m_dwType; 
-	DWORD     		m_dwIndex; 
-	DWORD     		m_dwUserId; 
-	DWORD     		m_dwData; 
+	DWORD			m_dwShortcut;
+	DWORD     		m_dwId;
+	DWORD     		m_dwType;
+	DWORD     		m_dwIndex;
+	DWORD     		m_dwUserId;
+	DWORD     		m_dwData;
 	TCHAR     		m_szString[MAX_SHORTCUT_STRING];	// SHORTCUT_CHAT case: stored.
 
 	tagSHORTCUT::tagSHORTCUT( void )
-	:	m_pFromWnd( NULL ) 
+	:	m_pFromWnd( NULL )
 	,	m_pTexture( NULL )
 	,	m_dwItemId( NULL )
 	,	m_nExtraFrame( NULL )
 	,	m_dwShortcut( SHORTCUT_NONE )
-	,	m_dwId( NULL ) 
+	,	m_dwId( NULL )
 	,	m_dwType( NULL )
 	,	m_dwIndex( NULL )
 	,	m_dwUserId( NULL )
-	,	m_dwData( NULL ) 
+	,	m_dwData( NULL )
 	{
-		ZeroMemory( m_szString, sizeof(TCHAR) * MAX_SHORTCUT_STRING );	
+		ZeroMemory( m_szString, sizeof(TCHAR) * MAX_SHORTCUT_STRING );
 	}
 
 	void	Empty( void )
 	{
-		m_pFromWnd		= NULL; 
+		m_pFromWnd		= NULL;
 		m_pTexture		= NULL;
 		m_dwItemId		= NULL;
 		m_nExtraFrame	= NULL;
 		m_dwShortcut	= SHORTCUT_NONE;
-		m_dwId			= NULL; 
+		m_dwId			= NULL;
 		m_dwType		= NULL;
 		m_dwIndex		= NULL;
 		m_dwUserId		= NULL;
-		m_dwData		= NULL; 
+		m_dwData		= NULL;
 
-		ZeroMemory( m_szString, sizeof(TCHAR) * MAX_SHORTCUT_STRING );	
+		ZeroMemory( m_szString, sizeof(TCHAR) * MAX_SHORTCUT_STRING );
 	}
 
 #else
 
-	DWORD			m_dwShortcut; 
-	DWORD     		m_dwId; 
-	DWORD     		m_dwType; 
-	DWORD     		m_dwIndex; 
-	DWORD     		m_dwUserId; 
-	DWORD     		m_dwData; 
+	DWORD			m_dwShortcut;
+	DWORD     		m_dwId;
+	DWORD     		m_dwType;
+	DWORD     		m_dwIndex;
+	DWORD     		m_dwUserId;
+	DWORD     		m_dwData;
 	TCHAR     		m_szString[MAX_SHORTCUT_STRING];	// SHORTCUT_CHAT case: stored.
 
 	tagSHORTCUT::tagSHORTCUT( void )
 	:	m_dwShortcut( SHORTCUT_NONE )
-	,	m_dwId( NULL ) 
+	,	m_dwId( NULL )
 	,	m_dwType( NULL )
 	,	m_dwIndex( NULL )
 	,	m_dwUserId( NULL )
-	,	m_dwData( NULL ) 
+	,	m_dwData( NULL )
 	{
-		ZeroMemory( m_szString, sizeof(TCHAR) * MAX_SHORTCUT_STRING );	
+		ZeroMemory( m_szString, sizeof(TCHAR) * MAX_SHORTCUT_STRING );
 	}
 
 	void	Empty( void )
 	{
 		m_dwShortcut	= SHORTCUT_NONE;
-		m_dwId			= NULL; 
+		m_dwId			= NULL;
 		m_dwType		= NULL;
 		m_dwIndex		= NULL;
 		m_dwUserId		= NULL;
-		m_dwData		= NULL; 
+		m_dwData		= NULL;
 
-		ZeroMemory( m_szString, sizeof(TCHAR) * MAX_SHORTCUT_STRING );	
+		ZeroMemory( m_szString, sizeof(TCHAR) * MAX_SHORTCUT_STRING );
 	}
 
 #endif

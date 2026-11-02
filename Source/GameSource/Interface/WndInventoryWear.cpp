@@ -56,7 +56,7 @@ CRect CWndInventoryWear::GetWndCtrlRect( DWORD dwWndId )
 	CRect rtWndCtrl( 0, 0, 0 ,0 );
 
 	LPWNDCTRL pWndCtrl( GetWndCtrl( dwWndId ) );
-	FLERROR_ASSERT_LOG_RETURN( pWndCtrl, rtWndCtrl, _T("[Window Inventory (Clothing)] Window control pointer is invalid. ID - [ %u ]"), dwWndId ); 
+	FLERROR_ASSERT_LOG_RETURN( pWndCtrl, rtWndCtrl, _T("[Window Inventory (Clothing)] Window control pointer is invalid. ID - [ %u ]"), dwWndId );
 
 	return pWndCtrl->rect;
 }
@@ -115,8 +115,8 @@ void CWndInventoryWear::SetSelectedButtonFromWearType()
 	FLERROR_ASSERT_LOG_RETURN_VOID( m_pButtonWearType[eWearType_Normal],	_T("[Window Inventory (Clothing)] Button pointer is invalid (normal).") );
 	FLERROR_ASSERT_LOG_RETURN_VOID( m_pButtonWearType[eWearType_Costume],	_T("[Window Inventory (Clothing)] Button pointer is invalid (costume).") );
 
-	m_pButtonWearType[eWearType_Normal]->SetCheck( NULL );	
-	m_pButtonWearType[eWearType_Costume]->SetCheck( NULL );	
+	m_pButtonWearType[eWearType_Normal]->SetCheck( NULL );
+	m_pButtonWearType[eWearType_Costume]->SetCheck( NULL );
 
 	if( eWearType_Normal == m_eCurrentWearType )
 		m_pButtonWearType[eWearType_Normal]->SetCheck( 2 );
@@ -157,7 +157,7 @@ void CWndInventoryWear::SetInventorySlotRectInfo()
 	CRect rtCostumeChestInvSlot				= GetWndCtrlRect( WIDC_COSTUME_CHEST_INV );
 	CRect rtCostumeHandInvSlot				= GetWndCtrlRect( WIDC_COSTUME_HAND_INV );
 	CRect rtCostumeFootInvSlot				= GetWndCtrlRect( WIDC_COSTUME_FOOT_INV );
-	
+
 	///--------------------------------------------------------------------------------------
 	/// Several inventory parts are linked to a single window control area...
 	/// It's really terrible... even the designers don't know what is linked...
@@ -199,9 +199,9 @@ void CWndInventoryWear::SetInventorySlotRectInfo()
 // param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
-void CWndInventoryWear::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndInventoryWear::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	SetInventorySlotRectInfo();
 
@@ -212,7 +212,7 @@ void CWndInventoryWear::OnInitialUpdate()
 	m_pButtonWearType[eWearType_Costume]	= static_cast<CWndButton*>( GetDlgItem(WIDC_BUTT_COSTUME_WEAR) );
 
 	SetSelectedButtonFromWearType();
-}  
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -235,22 +235,22 @@ BOOL CWndInventoryWear::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
 {
 	return CWndBase::OnCommand( nID, dwMessage, pWndBase );
 }
- 
+
 
 //---------------------------------------------------------------------------------------------
 // Message passed from a child
 // param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
-BOOL CWndInventoryWear::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndInventoryWear::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
-		case WIDC_BUTT_NORMAL_WEAR:	
+		case WIDC_BUTT_NORMAL_WEAR:
 			m_eCurrentWearType = eWearType_Normal;
 			break;
 
-		case WIDC_BUTT_COSTUME_WEAR:	
+		case WIDC_BUTT_COSTUME_WEAR:
 			m_eCurrentWearType = eWearType_Costume;
 			break;
 
@@ -261,8 +261,8 @@ BOOL CWndInventoryWear::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 	SetBackgroundTextureFromWearType();
 	SetSelectedButtonFromWearType();
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -275,13 +275,13 @@ void CWndInventoryWear::CheckTwoHandsWeapon( const UINT& nIndex, FLItemBase*& pI
 	if( PARTS_LWEAPON != nIndex )
 		return ;
 
-	FLItemBase* pRWeapon = g_pPlayer->GetEquipItem( PARTS_RWEAPON );	 
+	FLItemBase* pRWeapon = g_pPlayer->GetEquipItem( PARTS_RWEAPON );
 	if( NULL == pRWeapon )
 		return ;
-		
-	if( HD_TWO == pRWeapon->GetProp()->dwHanded )				
+
+	if( HD_TWO == pRWeapon->GetProp()->dwHanded )
 	{
-		pItemWear		= pRWeapon;									
+		pItemWear		= pRWeapon;
 		dwRenderAlpha   = LWEAPON_OF_TWO_HAND_WEAPON_RENDER_ALPHA;
 	}
 }
@@ -306,7 +306,7 @@ void CWndInventoryWear::DrawItemCount( const C2DRender* p2DRender, const UINT& n
 
 	CSize Size( m_p2DRender->m_pFont->GetTextExtent( szCount ) );
 
-	int nX( m_rtWearRect[nIndex].left ); 	
+	int nX( m_rtWearRect[nIndex].left );
 	int nY( m_rtWearRect[nIndex].top );
 
 	PFONTCOLOR_WNDINVENTORY pFontColorWndInventory = g_WndFontColorManager->GetWndInventory();
@@ -350,7 +350,7 @@ bool CWndInventoryWear::IsDrawParts( UINT nPartsIndex )
 			PARTS_CLOTH == nPartsIndex		||
 			PARTS_GLOVE == nPartsIndex		||
 			PARTS_BOOTS == nPartsIndex		)
-			return true;	
+			return true;
 	}
 	else
 		return false;
@@ -381,7 +381,7 @@ void CWndInventoryWear::OnDraw( C2DRender* p2DRender )
 
 		if( NULL == pItemWear )
 			continue;
-	
+
 		CTexture* pTexItem( pItemWear->GetTexture() );
 		if( NULL == pTexItem )
 			continue;
@@ -454,19 +454,19 @@ void CWndInventoryWear::DrawEmptySlotToolTip( UINT nPartsIndex, CPoint ptConvert
 			break;
 		case PARTS_BULLET:
 			strText = prj.GetText( TID_TOOLTIP_INVENTORY_BULLET );
-			break;							
+			break;
 		case PARTS_HAT:
 			strText = prj.GetText( TID_TOOLTIP_INVENTORY_CLOTHES_01 );
-			break;	
+			break;
 		case PARTS_CLOTH:
 			strText = prj.GetText( TID_TOOLTIP_INVENTORY_CLOTHES_02 );
-			break;	
+			break;
 		case PARTS_GLOVE:
 			strText = prj.GetText( TID_TOOLTIP_INVENTORY_CLOTHES_03 );
-			break;	
+			break;
 		case PARTS_BOOTS:
 			strText = prj.GetText( TID_TOOLTIP_INVENTORY_CLOTHES_04 );
-			break;							
+			break;
 	}
 
 	g_toolTip.PutToolTip( 100000, strText, rtConvert, ptConvert );
@@ -489,7 +489,7 @@ void CWndInventoryWear::DrawItemToolTip()
 	{
 		if( false == IsDrawParts( nIndex ) )
 			continue;
-		
+
 		if( m_rtWearRect[nIndex].PtInRect( point ) )
 		{
 			FLItemBase* pItemBase( g_pPlayer->GetEquipItem( nIndex ) );
@@ -502,7 +502,7 @@ void CWndInventoryWear::DrawItemToolTip()
 
 			ClientToScreen( &ptConvert );
 			ClientToScreen( &rtConvert );
-		
+
 			if( pItemBase )
 			{
 				g_toolTip.SetSubToolTipNumber( 0 );
@@ -537,7 +537,7 @@ void CWndInventoryWear::OnLButtonDblClk( UINT nFlags, CPoint point )
 			if( NULL == pItemElem )
 				continue;
 
-			g_DPlay.SendDoEquip( pItemElem, nIndex );	
+			g_DPlay.SendDoEquip( pItemElem, nIndex );
 		}
 	}
 }
@@ -575,7 +575,7 @@ bool CWndInventoryWear::IsOpenRepairWindows()
 	{
 		SetForbid( TRUE );
 		g_WndMng.PutString( prj.GetText(TID_GAME_REPAIR_NOTUSE), NULL, prj.GetTextColor(TID_GAME_TRADELIMITUSING) );
-			
+
 		return true;
 	}
 
@@ -594,7 +594,7 @@ bool CWndInventoryWear::IsValidShortCutInfo( LPSHORTCUT pShortcut )
 
 	if( SHORTCUT_ITEM != pShortcut->m_dwShortcut )
 		return false;
-	
+
 	if( ITYPE_ITEM != pShortcut->m_dwType )
 		return false;
 

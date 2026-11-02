@@ -21,9 +21,9 @@ class C2DRender;
 #define WNM_SELCHANGE           1
 #define WNM_DBLCLK              2
 #define WNM_SELCANCEL           3
-#define WNM_SETFOCUS            4 
+#define WNM_SETFOCUS            4
 #define WNM_KILLFOCUS           5
-#define WNM_CLICKED             6   
+#define WNM_CLICKED             6
 #define WNM_ONITEM				7		//added by gmpbigsun( 20110907 ) : Cursor is positioned over an item.
 ///////
 #define WNM_ITEMCHANGING        10
@@ -40,7 +40,7 @@ class C2DRender;
 #define WNM_BEGINRDRAG          21
 ///////
 //#define WNM_ITEMCHANGING        30
-//#define WNM_ITEMCHANGED         31 
+//#define WNM_ITEMCHANGED         31
 #define WNM_ITEMCLICK           32
 #define WNM_ITEMDBLCLICK        33
 #define WNM_DIVIDERDBLCLICK     34
@@ -50,7 +50,7 @@ class C2DRender;
 
 //  WndItemCtrl Norification Message
 #define WIN_DBLCLK              40
-#define WIN_ITEMDROP            41   
+#define WIN_ITEMDROP            41
 #define WIN_RCLK				42
 
 
@@ -59,19 +59,19 @@ class C2DRender;
 //HDN_TRACK
 
 /**
- Button types used in the window message box 
- MB_OK                 
- MB_OKCANCEL           
- MB_ABORTRETRYIGNORE   
- MB_YESNOCANCEL        
- MB_YESNO              
- MB_RETRYCANCEL        
+ Button types used in the window message box
+ MB_OK
+ MB_OKCANCEL
+ MB_ABORTRETRYIGNORE
+ MB_YESNOCANCEL
+ MB_YESNO
+ MB_RETRYCANCEL
 **/
 // This was added
 #define MB_CANCEL           0x00000006L
 
 //////////////////////////////////////////////////////////////////////////////
-// CWndButton 
+// CWndButton
 //////////////////////////////////////////////////////////////////////////////
 
 class CWndStatic : public CWndBase
@@ -79,10 +79,10 @@ class CWndStatic : public CWndBase
 public:
 	CWndStatic();// { m_byWndType = WTYPE_STATIC; m_dwColor = 0xff646464; }
 	~CWndStatic() { }
-	virtual BOOL IsPickupSpace(CPoint point); 
+	virtual BOOL IsPickupSpace(CPoint point);
 	void OnDraw( C2DRender* p2DRender );
 	void SetWndRect( CRect rectWnd, BOOL bOnSize );
-	BOOL Create( LPCTSTR lpszCaption, DWORD dwStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID ,int nR,int nG,int nB);	
+	BOOL Create( LPCTSTR lpszCaption, DWORD dwStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID ,int nR,int nG,int nB);
 	virtual void OnLButtonUp(UINT nFlags, CPoint point);
 	virtual void OnLButtonDown(UINT nFlags, CPoint point);
 	virtual	void PaintFrame( C2DRender* p2DRender );
@@ -217,7 +217,7 @@ class CWndEdit;
 
 class CWndListCtrl : public CWndBase
 {
-	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray); 
+	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray);
 	LVITEM*       m_pFocusItem;
 	int           m_nCurSelect  ;
 	int           m_nFontHeight ;
@@ -229,14 +229,14 @@ class CWndListCtrl : public CWndBase
 // Constructors
 public:
 	int           m_nLineSpace  ;
-	DWORD         m_nFontColor  ; 
+	DWORD         m_nFontColor  ;
 	DWORD         m_nSelectColor;
 
 	CWndListCtrl();
 	~CWndListCtrl();
 
 	void Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID );
-	void LoadListBoxScript(LPCTSTR lpFileName); 
+	void LoadListBoxScript(LPCTSTR lpFileName);
 	int GetFontHeight() { return m_pFont->GetMaxHeight() + m_nLineSpace; }
 // Attributes
 	int   GetCurSel() const;
@@ -370,4 +370,3 @@ public:
 };
 
 #endif // !defined(AFX_WNDCONTROL_H__0B45596D_70D7_48A4_BCB2_3D0F32F58E57__INCLUDED_)
-

@@ -4,17 +4,17 @@
 
 /****************************************************
   WndId : APP_PVP - PVP
-  CtrlId : WIDC_TABCTRL1 - 
+  CtrlId : WIDC_TABCTRL1 -
 ****************************************************/
 
-CWndPvp::CWndPvp() 
-{ 
-} 
-CWndPvp::~CWndPvp() 
-{ 
-} 
-void CWndPvp::OnDraw( C2DRender* p2DRender ) 
-{ 
+CWndPvp::CWndPvp()
+{
+}
+CWndPvp::~CWndPvp()
+{
+}
+void CWndPvp::OnDraw( C2DRender* p2DRender )
+{
 	CRect rect = GetClientRect();
 	rect.bottom -= 30;
 	int y = 0, nNext = 16;
@@ -30,43 +30,43 @@ void CWndPvp::OnDraw( C2DRender* p2DRender )
 
 	y = 58;
 	p2DRender->TextOut( 100, y, g_pPlayer->m_nFame	, dwColor ); y += nNext;
-	
-} 
-void CWndPvp::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+
+}
+void CWndPvp::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CPoint point( rectRoot.left, rectRoot.top + 96 + 16 );
 	Move( point );
-	
-} 
+
+}
 // Calling this function the first time opens the window.
-BOOL CWndPvp::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndPvp::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PVP, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndPvp::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndPvp::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndPvp::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndPvp::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndPvp::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndPvp::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndPvp::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndPvp::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndPvp::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -117,7 +117,7 @@ void CWndPvpBase::OnDraw(C2DRender* p2DRender)
 	gap1 -= 10;
 	gap2 -= 10;
 	y = 15;
-	
+
 	FLStrcpy( szBuff, _countof( szBuff ), g_pPlayer->GetFameName() );
 	if( IsEmpty(szBuff) ) {	szBuff[0] = '-'; szBuff[1] = NULL; }
 	p2DRender->TextOut( 100+gap1, y, szBuff  , dwColor ); y += nNext;
@@ -128,7 +128,7 @@ void CWndPvpBase::OnDraw(C2DRender* p2DRender)
 	p2DRender->TextOut( 100+gap2, y, g_pPlayer->GetPKValue()	, dwColor ); y += nNext;
 	y += 4;
 	p2DRender->TextOut( 100+gap2, y, g_pPlayer->GetPKPropensity()	, dwColor ); y += nNext;
-	
+
 	y = 13;
 	nNext = 19;
 	dwColor = D3DCOLOR_ARGB(255, 0, 0, 180);
@@ -138,16 +138,16 @@ void CWndPvpBase::OnDraw(C2DRender* p2DRender)
 	y += 20;
 	p2DRender->TextOut( 15, y, prj.GetText(TID_GAME_CHARACTTER_PVP3), dwColor ); y += nNext;
 	p2DRender->TextOut( 15, y, prj.GetText(TID_GAME_CHARACTTER_PVP4), dwColor ); y += nNext;
-	
+
 }
 
 void CWndPvpBase::OnInitialUpdate()
 {
 	CWndBase::OnInitialUpdate();
-	
+
 	int y = 105;
 	if( g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) )
-		m_wndChangeJob.Create( ">", 0, CRect( 135, y, 135+40, y + 13 ), this, 10  ); 
+		m_wndChangeJob.Create( ">", 0, CRect( 135, y, 135+40, y + 13 ), this, 10  );
 
 //sun: 9th status window change related Neuz
 	SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T( "WndPvP2.tga" ) ), TRUE );
@@ -158,19 +158,19 @@ void CWndPvpBase::OnInitialUpdate()
 BOOL CWndPvpBase::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
 	CRect rectWindow = m_pWndRoot->GetWindowRect();
-	CRect rect( 240, 0, 240 + 330, 255 - 135 ); 
+	CRect rect( 240, 0, 240 + 330, 255 - 135 );
 	return CWndBase::Create(WBS_THICKFRAME|WBS_MOVE|WBS_SOUND|WBS_CAPTION|WBS_EXTENSION,rect,pWndParent,dwWndId);
 }
 BOOL CWndPvpBase::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
-{ 
+{
 	if( message == WNM_CLICKED )
 	{
 		switch( nID )
 		{
-		case JOB_MERCENARY: 
-		case JOB_ACROBAT: 
-		case JOB_ASSIST: 
-		case JOB_MAGICIAN: 
+		case JOB_MERCENARY:
+		case JOB_ACROBAT:
+		case JOB_ASSIST:
+		case JOB_MAGICIAN:
 		case JOB_PUPPETEER:
 			{
 				if( nID != g_pPlayer->GetJob() )
@@ -178,19 +178,19 @@ BOOL CWndPvpBase::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 					//"You can only raise your own job"
 					g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0037) ) );
 				}
-				if( m_fWaitingConfirm == FALSE ) 
+				if( m_fWaitingConfirm == FALSE )
 				{
 					g_DPlay.SendIncJobLevel( nID );
 					m_fWaitingConfirm = TRUE;
 				}
 				break;
 			}
-		case 10: // Job change 
+		case 10: // Job change
 			// Find a Vagrant whose level is 15 or higher
 			if( g_pPlayer->GetLevel() >= MAX_JOB_LEVEL )
 			{
 				SAFE_DELETE(m_pWndChangeJob);
-				m_pWndChangeJob = new CWndChangeJob( g_pPlayer->GetJob() ); 
+				m_pWndChangeJob = new CWndChangeJob( g_pPlayer->GetJob() );
 				m_pWndChangeJob->Initialize( this, 1106 );
 			}
 			break;
@@ -226,4 +226,3 @@ void CWndPvpBase::OnLButtonUp(UINT nFlags, CPoint point)
 void CWndPvpBase::OnLButtonDown(UINT nFlags, CPoint point)
 {
 }
-

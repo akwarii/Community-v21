@@ -8,85 +8,85 @@
 // 1:1 guild combat participant setup
 //////////////////////////////////////////////////////////////////////////
 
-CWndGuildCombat1to1Selection::CWndGuildCombat1to1Selection() 
+CWndGuildCombat1to1Selection::CWndGuildCombat1to1Selection()
 {
 	m_vecGuildList.clear();
 	m_mapSelectPlayer.clear();
 	m_vecSelectPlayer.clear();
 }
 
-CWndGuildCombat1to1Selection::~CWndGuildCombat1to1Selection() 
+CWndGuildCombat1to1Selection::~CWndGuildCombat1to1Selection()
 {
 }
 
-//void CWndGuildCombat1to1Selection::SetDefender( u_long uiPlayer ) 
+//void CWndGuildCombat1to1Selection::SetDefender( u_long uiPlayer )
 
-void CWndGuildCombat1to1Selection::AddCombatPlayer( u_long uiPlayer ) 
+void CWndGuildCombat1to1Selection::AddCombatPlayer( u_long uiPlayer )
 {
 	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
 	m_vecSelectPlayer.push_back( uiPlayer );
 
 	CGuild* pGuild = g_pPlayer->GetGuild();
-	
+
 	std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.find( uiPlayer );
 	CGuildMember* pMember = i->second;
-				
+
 	CString str;
 //sun: 11, character info integration
 	PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 	str.Format( "No.%d  %s%.2d	%.16s %.10s", pWndList->GetCount()+1, prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
-	pWndList->AddString( str );			
-} 
+	pWndList->AddString( str );
+}
 
 /*
-void CWndGuildCombat1to1Selection::SetMemberSize( int nMaxJoin,  int nMaxWar ) 
-{ 
-	nMaxJoinMember = nMaxJoin; 
-	nMaxWarMember  = nMaxWar; 
+void CWndGuildCombat1to1Selection::SetMemberSize( int nMaxJoin,  int nMaxWar )
+{
+	nMaxJoinMember = nMaxJoin;
+	nMaxWarMember  = nMaxWar;
 
 	CWndStatic* pWndStatic = (CWndStatic*)GetDlgItem( WIDC_STATIC3 );
-	
+
 	CString str;
 	str.Format( prj.GetText(TID_GAME_GUILDCOMBAT_OFFER_INFO), nMaxWarMember, nMaxJoinMember );
-	pWndStatic->SetTitle( str );	
+	pWndStatic->SetTitle( str );
 }
 */
 
-void CWndGuildCombat1to1Selection::AddGuildPlayer( u_long uiPlayer ) 
+void CWndGuildCombat1to1Selection::AddGuildPlayer( u_long uiPlayer )
 {
 	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 	m_vecGuildList.push_back( uiPlayer );
-	
+
 	CGuild* pGuild = g_pPlayer->GetGuild();
-	
+
 	std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.find( uiPlayer );
 	CGuildMember* pMember = i->second;
-				
+
 	CString str;
 //sun: 11, character info integration
 	PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 	str.Format( "%s%.2d	%.16s %.10s", prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
-	pWndList->AddString( str );			
-} 
+	pWndList->AddString( str );
+}
 
-void CWndGuildCombat1to1Selection::RemoveGuildPlayer( int nIndex ) 
+void CWndGuildCombat1to1Selection::RemoveGuildPlayer( int nIndex )
 {
 	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
-	
+
 	pWndList->DeleteString( nIndex );
 
 	std::vector<u_long>::iterator erase_pos = m_vecGuildList.begin();
 	std::advance( erase_pos, nIndex );
 
-	m_vecGuildList.erase( erase_pos );	
-} 
+	m_vecGuildList.erase( erase_pos );
+}
 
-void CWndGuildCombat1to1Selection::RemoveCombatPlayer( int nIndex ) 
+void CWndGuildCombat1to1Selection::RemoveCombatPlayer( int nIndex )
 {
 	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
-	
+
 	pWndList->DeleteString( nIndex );
 
 	std::vector<u_long>::iterator erase_pos = m_vecSelectPlayer.begin();
@@ -112,14 +112,14 @@ void CWndGuildCombat1to1Selection::RemoveCombatPlayer( int nIndex )
 	}
 }
 
-void CWndGuildCombat1to1Selection::UpDateGuildListBox() 
+void CWndGuildCombat1to1Selection::UpDateGuildListBox()
 {
 	CWndListBox* pWndList = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
 
 	if( pWndList )
 	{
 		pWndList->ResetContent();
-		
+
 		m_vecGuildList.clear();
 		m_mapSelectPlayer.clear();
 
@@ -130,7 +130,7 @@ void CWndGuildCombat1to1Selection::UpDateGuildListBox()
 			CGuildMember* pMember;
 			for( std::map<u_long, CGuildMember*>::iterator i = pGuild->m_mapPMember.begin(); i != pGuild->m_mapPMember.end(); ++i )
 			{
-				pMember		= i->second;				
+				pMember		= i->second;
 //sun: 11, character info integration
 				PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( pMember->m_idPlayer );
 				if( pPlayerData->data.uLogin > 0 )
@@ -138,7 +138,7 @@ void CWndGuildCombat1to1Selection::UpDateGuildListBox()
 
 			}
 
-			// Add to list			
+			// Add to list
 			CString str;
 			for(std::multimap<int, CGuildMember*>::iterator j = m_mapSelectPlayer.begin(); j != m_mapSelectPlayer.end(); ++j )
 			{
@@ -150,7 +150,7 @@ void CWndGuildCombat1to1Selection::UpDateGuildListBox()
 					//sun: 11, character info integration
 					str.Format( "%s%.2d	%.16s %.10s", prj.GetText(TID_SKILL_BUFFICONLEVEL01),pPlayerData->data.nLevel, pPlayerData->szPlayer, prj.m_aJob[ pPlayerData->data.nJob ].szName );
 
-					pWndList->AddString( str );	
+					pWndList->AddString( str );
 					m_vecGuildList.push_back( pMember->m_idPlayer );
 				}
 			}
@@ -165,7 +165,7 @@ u_long CWndGuildCombat1to1Selection::FindCombatPlayer(u_long uiPlayer)
 		if( m_vecSelectPlayer[i] == uiPlayer )
 			return m_vecSelectPlayer[i];
 	}
-	
+
 	return -1;
 }
 
@@ -176,11 +176,11 @@ u_long CWndGuildCombat1to1Selection::FindGuildPlayer(u_long uiPlayer)
 		if( m_vecGuildList[i] == uiPlayer )
 			return m_vecGuildList[i];
 	}
-	
+
 	return -1;
 }
 
-void CWndGuildCombat1to1Selection::OnDraw( C2DRender* p2DRender ) 
+void CWndGuildCombat1to1Selection::OnDraw( C2DRender* p2DRender )
 {
 /*	CWndButton* pWndStatic = (CWndButton*)GetDlgItem( WIDC_BUTTON8 );
 
@@ -194,7 +194,7 @@ void CWndGuildCombat1to1Selection::OnDraw( C2DRender* p2DRender )
 			{
 			}
 
-			pWndStatic->Move( 330, ( i * 17 ) + 75 );			
+			pWndStatic->Move( 330, ( i * 17 ) + 75 );
 	}
 
 	CRect crect;
@@ -218,13 +218,13 @@ void CWndGuildCombat1to1Selection::EnableFinish( BOOL bFlag )
 
 	if( pWndButton )
 	{
-		pWndButton->EnableWindow( bFlag );	
+		pWndButton->EnableWindow( bFlag );
 	}
 }
 
-void CWndGuildCombat1to1Selection::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndGuildCombat1to1Selection::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	// Check whether the time has passed
 	if( g_GuildCombat1to1Mng.m_nState != CGuildCombat1to1Mng::GC1TO1_OPEN )
@@ -233,45 +233,45 @@ void CWndGuildCombat1to1Selection::OnInitialUpdate()
 		Destroy();
 		return;
 	}
-	
+
 	MoveParentCenter();
 
 	UpDateGuildListBox();
-} 
+}
 
-BOOL CWndGuildCombat1to1Selection::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGuildCombat1to1Selection::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILDCOMBAT_1TO1_SELECTION, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndGuildCombat1to1Selection::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndGuildCombat1to1Selection::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
 void CWndGuildCombat1to1Selection::OnSize( UINT nType, int cx, int cy )
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndGuildCombat1to1Selection::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndGuildCombat1to1Selection::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 
-void CWndGuildCombat1to1Selection::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndGuildCombat1to1Selection::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
 void CWndGuildCombat1to1Selection::Reset()
 {
 	UpDateGuildListBox();
 	CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
 	pWndListBox->ResetContent();
-	m_vecSelectPlayer.clear();	
+	m_vecSelectPlayer.clear();
 }
 
-BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_BUTTON1 ) // Register participant
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX1 );
@@ -302,10 +302,10 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_LIMIT_LEVEL_NOTICE) ); //Participant registration requires level 30 or above.
 					return FALSE;
 				}
-			}	
+			}
 			else
 			{
-				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_NOT_GUILD_MEMBER) );	//Not a member of a guild participating in the guild battle.			
+				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_NOT_GUILD_MEMBER) );	//Not a member of a guild participating in the guild battle.
 				return FALSE;
 			}
 		}
@@ -318,53 +318,53 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_ALREADY_ENTRY) ); //Already registered. Please register again.
 			return FALSE;
 		}
- 
-		AddCombatPlayer( m_vecGuildList[nCurSel] );		
-		RemoveGuildPlayer( nCurSel );		
+
+		AddCombatPlayer( m_vecGuildList[nCurSel] );
+		RemoveGuildPlayer( nCurSel );
 	}
 	else if( nID == WIDC_BUTTON2 ) // Cancel participant
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
-		
+
 		int nCurSel = pWndListBox->GetCurSel();
 		if( nCurSel == -1 )
 			return FALSE;
 
 		u_long uiPlayer;
 		uiPlayer = FindGuildPlayer( m_vecSelectPlayer[nCurSel] );
-		
+
 		if( uiPlayer == -1 )
 		{
-			// Add if not in the guild list 
-			AddGuildPlayer( m_vecSelectPlayer[nCurSel] );		
-			RemoveCombatPlayer( nCurSel );		
+			// Add if not in the guild list
+			AddGuildPlayer( m_vecSelectPlayer[nCurSel] );
+			RemoveCombatPlayer( nCurSel );
 		}
 		else
 		{
-			RemoveCombatPlayer( nCurSel );		
-		}		
+			RemoveCombatPlayer( nCurSel );
+		}
 	}
 	else if( nID == WIDC_BUTTON3 ) // Move participant order up
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
-		
+
 		int nCurSel = pWndListBox->GetCurSel();
 		if( nCurSel == -1 || nCurSel == 0 )
 			return FALSE;
-/*		
+/*
 		CString temp1, temp2;
 		pWndListBox->GetText( nCurSel-1, temp1 );
 		pWndListBox->GetText( nCurSel,   temp2 );
 
 		pWndListBox->SetString( nCurSel-1, temp2 );
 		pWndListBox->SetString( nCurSel, temp1 );
-*/		
+*/
 		u_long uiTemp = 0;
 
 		uiTemp						 = m_vecSelectPlayer[nCurSel];
 		m_vecSelectPlayer[nCurSel]   = m_vecSelectPlayer[nCurSel-1];
 		m_vecSelectPlayer[nCurSel-1] = uiTemp;
-		
+
 		CString temp1, temp2;
 
 		CGuild* pGuild = g_pPlayer->GetGuild();
@@ -388,20 +388,20 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 	else if( nID == WIDC_BUTTON4 ) // Move participant order down
 	{
 		CWndListBox* pWndListBox = (CWndListBox*)GetDlgItem( WIDC_LISTBOX2 );
-		
+
 		int nCurSel = pWndListBox->GetCurSel();
 		if( nCurSel == -1 || nCurSel == pWndListBox->GetCount()-1 )
 			return FALSE;
-/*		
+/*
 		CString temp1, temp2;
 		pWndListBox->GetText( nCurSel, temp1 );
 		pWndListBox->GetText( nCurSel+1,   temp2 );
-		
+
 		pWndListBox->SetString( nCurSel, temp2 );
 		pWndListBox->SetString( nCurSel+1, temp1 );
-*/		
+*/
 		u_long uiTemp = 0;
-		
+
 		uiTemp						 = m_vecSelectPlayer[nCurSel];
 		m_vecSelectPlayer[nCurSel]   = m_vecSelectPlayer[nCurSel+1];
 		m_vecSelectPlayer[nCurSel+1] = uiTemp;
@@ -440,7 +440,7 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 			Destroy();
 			return FALSE;
 		}
-		
+
 		if( g_GuildCombat1to1Mng.m_nMinJoinPlayer > (int)( m_vecSelectPlayer.size() ) )
 		{
 			CString str;
@@ -502,7 +502,7 @@ BOOL CWndGuildCombat1to1Selection::OnChildNotify( UINT message, UINT nID, LRESUL
 // Apply for 1:1 guild combat
 //////////////////////////////////////////////////////////////////////////
 
-CWndGuildCombat1to1Offer::CWndGuildCombat1to1Offer(int nCombatType) 
+CWndGuildCombat1to1Offer::CWndGuildCombat1to1Offer(int nCombatType)
 {
 	m_dwMinGold    = 0;
 	m_dwBackupGold = 0;
@@ -510,7 +510,7 @@ CWndGuildCombat1to1Offer::CWndGuildCombat1to1Offer(int nCombatType)
 	m_nCombatType = nCombatType;
 }
 
-CWndGuildCombat1to1Offer::~CWndGuildCombat1to1Offer() 
+CWndGuildCombat1to1Offer::~CWndGuildCombat1to1Offer()
 {
 }
 
@@ -518,8 +518,8 @@ void CWndGuildCombat1to1Offer::PaintFrame( C2DRender* p2DRender )
 {
 	CRect rect = GetWindowRect();
 	RenderWnd();
-	// This is where the title bar text is drawn 
-	if( IsWndStyle( WBS_CAPTION ) )	
+	// This is where the title bar text is drawn
+	if( IsWndStyle( WBS_CAPTION ) )
 	{
 		int y = 4;
 		CD3DFont* pOldFont = p2DRender->GetFont();
@@ -534,13 +534,13 @@ void CWndGuildCombat1to1Offer::PaintFrame( C2DRender* p2DRender )
 			FLSPrintf( szNameLevel, _countof( szNameLevel ), "%s", prj.GetText(TID_GAME_GUILDCOMBAT_1TO1_OFFER) );
 
 		SetTitle( szNameLevel );
-		
+
 		p2DRender->SetFont( pOldFont );
 	}
 }
-		
-void CWndGuildCombat1to1Offer::OnDraw( C2DRender* p2DRender ) 
-{	
+
+void CWndGuildCombat1to1Offer::OnDraw( C2DRender* p2DRender )
+{
 }
 
 void CWndGuildCombat1to1Offer::EnableAccept( BOOL bFlag )
@@ -549,52 +549,52 @@ void CWndGuildCombat1to1Offer::EnableAccept( BOOL bFlag )
 
 	if( pWndButton )
 	{
-		pWndButton->EnableWindow( bFlag );	
+		pWndButton->EnableWindow( bFlag );
 	}
 }
 
-void CWndGuildCombat1to1Offer::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
+void CWndGuildCombat1to1Offer::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
 	CWndText* m_pText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "GuildCombatRedChipGuild.inc" ) ));
 	char* szChar = scanner.m_pProg;
-	
+
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString( szChar );
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
-	
+
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndGuildCombat1to1Offer::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGuildCombat1to1Offer::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILDCOMBAT_1TO1_OFFER, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndGuildCombat1to1Offer::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndGuildCombat1to1Offer::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
 void CWndGuildCombat1to1Offer::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
-void CWndGuildCombat1to1Offer::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndGuildCombat1to1Offer::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
 
-void CWndGuildCombat1to1Offer::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+void CWndGuildCombat1to1Offer::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
 void CWndGuildCombat1to1Offer::SetGold( DWORD nCost )
 {
@@ -612,14 +612,14 @@ void CWndGuildCombat1to1Offer::SetGold( DWORD nCost )
 		CString str;
 		str.Format( "%d", nCost );
 		pWndEdit->SetString(str);
-	}				
+	}
 }
 /*
 void CWndGuildCombat1to1Offer::SetTotalGold( __int64 nCost )
 {
 	CWndStatic* pStatic	= (CWndStatic *)GetDlgItem( WIDC_STATIC6 );
 	pStatic->AddWndStyle(WSS_MONEY);
-	
+
 	if( pStatic )
 	{
 		CString str;
@@ -628,14 +628,14 @@ void CWndGuildCombat1to1Offer::SetTotalGold( __int64 nCost )
 	}
 }
 */
-BOOL CWndGuildCombat1to1Offer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndGuildCombat1to1Offer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_ACCEPT )
 	{
 		if( g_pPlayer )
 		{
 			CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
-			
+
 			DWORD nCost;
 			CString str = pWndEdit->GetString();
 			nCost = atoi( str );
@@ -647,7 +647,7 @@ BOOL CWndGuildCombat1to1Offer::OnChildNotify( UINT message, UINT nID, LRESULT* p
 					g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_MORE_CURRENT_REQUEST) ); //Please apply with more Penya than the existing amount.
 					return FALSE;
 				}
-				
+
 			}
 			else
 			{
@@ -681,7 +681,7 @@ BOOL CWndGuildCombat1to1Offer::OnChildNotify( UINT message, UINT nID, LRESULT* p
 	{
 		Destroy();
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -691,7 +691,7 @@ BOOL CWndGuildCombat1to1Offer::OnChildNotify( UINT message, UINT nID, LRESULT* p
 BOOL CGuildCombat1to1SelectionResetConfirm::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
 	return CWndMessageBox::Initialize( prj.GetText(TID_GAME_GUILDCOMBAT1TO1_REMAKE_MAKEUP), //Do you want to create the roster again?
-		pWndParent, 
+		pWndParent,
 		MB_OKCANCEL );
 }
 
@@ -713,7 +713,7 @@ BOOL CGuildCombat1to1SelectionResetConfirm::OnChildNotify( UINT message, UINT nI
 			Destroy();
 			break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -722,15 +722,15 @@ BOOL CGuildCombat1to1SelectionResetConfirm::OnChildNotify( UINT message, UINT nI
 
 BOOL CWndGuildCombat1to1OfferMessageBox::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	return CWndMessageBox::Initialize( "", 
-		pWndParent, 
-		MB_OKCANCEL );	
+	return CWndMessageBox::Initialize( "",
+		pWndParent,
+		MB_OKCANCEL );
 }
 
 void CWndGuildCombat1to1OfferMessageBox::SetValue( CString str, DWORD nCost )
 {
 	m_wndText.SetString( str );
-	m_nCost = nCost;	
+	m_nCost = nCost;
 }
 
 BOOL CWndGuildCombat1to1OfferMessageBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
@@ -760,5 +760,5 @@ BOOL CWndGuildCombat1to1OfferMessageBox::OnChildNotify( UINT message, UINT nID, 
 			Destroy();
 			break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

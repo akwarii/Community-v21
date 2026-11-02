@@ -5,7 +5,7 @@
 using namespace WndButton;
 
 //---------------------------------------------------------------------------------------------
-// Constructor 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndButton::CWndButton()
 :	m_pWndExecute( NULL )
@@ -38,7 +38,7 @@ CWndButton::CWndButton()
 
 
 //---------------------------------------------------------------------------------------------
-// Destructor 
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndButton::~CWndButton()
 {
@@ -48,11 +48,11 @@ CWndButton::~CWndButton()
 //---------------------------------------------------------------------------------------------
 // Create
 // param	: ...
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndButton::Create( LPCTSTR lpszCaption, DWORD dwStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID, int nFontColorR, int nFontColorG, int nFontColorB )
 {
-	FLERROR_ASSERT_LOG_RETURN( pParentWnd,	NULL, _T("[Window Button] Parent window pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN( pParentWnd,	NULL, _T("[Window Button] Parent window pointer is invalid.") );
 
 	dwStyle |= WBS_HIGHLIGHT;
 
@@ -60,13 +60,13 @@ BOOL CWndButton::Create( LPCTSTR lpszCaption, DWORD dwStyle, const RECT& rect, C
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T("[Window Button] No Caption string") );
 		FLASSERT( lpszCaption );
-	}	
-	
+	}
+
 	if( _tcslen(lpszCaption) )
 		m_strTitle = lpszCaption;
-	
+
 	BOOL bResult = CWndBase::Create( dwStyle | WBS_CHILD | WBS_NOFRAME, rect, pParentWnd, nID);
-	FLERROR_ASSERT_LOG_RETURN( bResult, FALSE, _T("[Window Button] Failed to create window button.") );			
+	FLERROR_ASSERT_LOG_RETURN( bResult, FALSE, _T("[Window Button] Failed to create window button.") );
 
 	SetFontColor( nFontColorR, nFontColorG, nFontColorB );
 
@@ -93,7 +93,7 @@ BOOL CWndButton::Create( LPCTSTR lpszCaption, DWORD dwStyle, const RECT& rect, C
 //---------------------------------------------------------------------------------------------
 // Paint Frame ( frame to draw )
 // param	: ...
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 void CWndButton::PaintFrame( C2DRender* p2DRender )
 {
@@ -104,7 +104,7 @@ void CWndButton::PaintFrame( C2DRender* p2DRender )
 	}
 
 	GET_CLIENT_POINT( m_pApp->GetSafeHwnd(),  point );
-	
+
 	PFLCOLOR_WNDBUTTON		pColorWndButton = g_FLColorManager->GetWndButton();
 
 	CString					string( _T("") );
@@ -142,13 +142,13 @@ void CWndButton::PaintFrame( C2DRender* p2DRender )
 				p2DRender->RenderFillRect( rect, dwColor3, dwColor3, dwColor3, dwColor3 );
 				p2DRender->RenderRoundRect( rect, dwColor );
 
-				p2DRender->RenderLine(	CPoint( rect.right - 14, rect.top + 6 ), 
-										CPoint( rect.right - 4 , rect.top + 6 ), 
+				p2DRender->RenderLine(	CPoint( rect.right - 14, rect.top + 6 ),
+										CPoint( rect.right - 4 , rect.top + 6 ),
 										dwColor );
-				
-				p2DRender->RenderFillTriangle(	CPoint( rect.right - 14, rect.top + 8 ), 
-												CPoint( rect.right - 4 , rect.top + 8 ), 
-												CPoint( rect.right - 9 , rect.top + 14 ), 
+
+				p2DRender->RenderFillTriangle(	CPoint( rect.right - 14, rect.top + 8 ),
+												CPoint( rect.right - 4 , rect.top + 8 ),
+												CPoint( rect.right - 9 , rect.top + 14 ),
 												pColorWndButton->m_stTopDownMenuTriangleFill.GetColor() );
 			}
 			else
@@ -160,9 +160,9 @@ void CWndButton::PaintFrame( C2DRender* p2DRender )
 					dwColor = m_nPushFontColor;
 				}
 
-				p2DRender->RenderFillTriangle(	CPoint( rect.right - 10, rect.top    + 4 ), 
-												CPoint( rect.right - 10, rect.bottom - 4 ), 
-												CPoint( rect.right - 5, rect.top + rect.Height() / 2 ), 
+				p2DRender->RenderFillTriangle(	CPoint( rect.right - 10, rect.top    + 4 ),
+												CPoint( rect.right - 10, rect.bottom - 4 ),
+												CPoint( rect.right - 5, rect.top + rect.Height() / 2 ),
 												pColorWndButton->m_stMenuTriangleFill.GetColor() );
 
 				DrawIcon( p2DRender, pt );
@@ -184,9 +184,9 @@ void CWndButton::PaintFrame( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// On Mouse Left Button Down ( when the left mouse button is pressed ) 
-// param	: nFlags, point 
-// return	: void 
+// On Mouse Left Button Down ( when the left mouse button is pressed )
+// param	: nFlags, point
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndButton::OnLButtonDown(UINT nFlags, CPoint point)
 {
@@ -195,9 +195,9 @@ void CWndButton::OnLButtonDown(UINT nFlags, CPoint point)
 
 
 //---------------------------------------------------------------------------------------------
-// Draw Text ( drawing text ) 
-// param	: p2DRender, point 
-// return	: void 
+// Draw Text ( drawing text )
+// param	: p2DRender, point
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndButton::DrawText( C2DRender* p2DRender, CPoint ptStart )
 {
@@ -234,9 +234,9 @@ void CWndButton::DrawText( C2DRender* p2DRender, CPoint ptStart )
 
 
 //---------------------------------------------------------------------------------------------
-// Draw Menu Text ( drawing menu text ) 
-// param	: p2DRender, point 
-// return	: void 
+// Draw Menu Text ( drawing menu text )
+// param	: p2DRender, point
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndButton::DrawMenuText( C2DRender* p2DRender, CPoint ptStart )
 {
@@ -258,9 +258,9 @@ void CWndButton::DrawMenuText( C2DRender* p2DRender, CPoint ptStart )
 
 
 //---------------------------------------------------------------------------------------------
-// Draw Icon ( drawing an icon ) 
-// param	: p2DRender, point 
-// return	: void 
+// Draw Icon ( drawing an icon )
+// param	: p2DRender, point
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndButton::DrawIcon( C2DRender* p2DRender, CPoint ptStart )
 {
@@ -276,15 +276,15 @@ void CWndButton::DrawIcon( C2DRender* p2DRender, CPoint ptStart )
 
 
 //---------------------------------------------------------------------------------------------
-// Draw Check Icon ( drawing a check icon ) 
-// param	: p2DRender 
-// return	: void 
+// Draw Check Icon ( drawing a check icon )
+// param	: p2DRender
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndButton::DrawCheckIcon( C2DRender* p2DRender )
 {
 	PFLCOLOR_WNDBUTTON pColorWndButton = g_FLColorManager->GetWndButton();
 
-	if( GetCheck() ) 
+	if( GetCheck() )
 	{
 		p2DRender->RenderLine( CPoint( 2,  2), CPoint( 5, 8), pColorWndButton->m_stMainMenuCheckIcon.GetColor() );
 		p2DRender->RenderLine( CPoint( 2,  2), CPoint( 6, 8), pColorWndButton->m_stMainMenuCheckIcon.GetColor() );
@@ -294,17 +294,17 @@ void CWndButton::DrawCheckIcon( C2DRender* p2DRender )
 
 
 //---------------------------------------------------------------------------------------------
-// Draw High Light ( drawing a highlight ) 
-// param	: p2DRender 
-// return	: void 
+// Draw High Light ( drawing a highlight )
+// param	: p2DRender
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndButton::DrawHighLight( C2DRender* p2DRender, CRect rtRect )
 {
 	PFLCOLOR_WNDBUTTON pColorWndButton = g_FLColorManager->GetWndButton();
-		
+
 	DWORD dwFillColor( pColorWndButton->m_stHighLightFill.GetColor() );
 	DWORD dwRoundColor( pColorWndButton->m_stHighLightRound.GetColor() );
-	
+
 	if( m_bHighLight )
 	{
 		p2DRender->RenderFillRect(	rtRect,	dwFillColor, dwFillColor, dwFillColor, dwFillColor );
@@ -314,8 +314,8 @@ void CWndButton::DrawHighLight( C2DRender* p2DRender, CRect rtRect )
 
 
 //---------------------------------------------------------------------------------------------
-// On Mouse Move ( when the mouse moves ) 
-// param	: nFlags, point 
+// On Mouse Move ( when the mouse moves )
+// param	: nFlags, point
 // return	: void
 //---------------------------------------------------------------------------------------------
 void CWndButton::OnMouseMove(UINT nFlags, CPoint point)
@@ -331,7 +331,7 @@ void CWndButton::OnMouseMove(UINT nFlags, CPoint point)
 }
 
 
-void CWndButton::FitTextureSize() 
+void CWndButton::FitTextureSize()
 {
 	if( m_pTexture )
 	{
@@ -351,9 +351,9 @@ void CWndButton::SetMenu(CWndMenu* pWndMenu)
 }
 
 
-void CWndButton::SetWndExecute(CWndBase* pWndBase) 
-{ 
-	m_pWndExecute = pWndBase; 
+void CWndButton::SetWndExecute(CWndBase* pWndBase)
+{
+	m_pWndExecute = pWndBase;
 	m_pWndExecute->Initialize(this);
 	m_pWndExecute->SetVisible(FALSE);
 }
@@ -362,7 +362,7 @@ void CWndButton::SetWndExecute(CWndBase* pWndBase)
 BOOL CWndButton::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
 	CWndBase* pParent = (CWndBase*)GetParentWnd();
-	return pParent->OnChildNotify( WIN_ITEMDROP, m_nIdWnd, (LRESULT*)pShortcut ); 
+	return pParent->OnChildNotify( WIN_ITEMDROP, m_nIdWnd, (LRESULT*)pShortcut );
 }
 
 
@@ -378,19 +378,19 @@ BOOL CWndButton::Process()
 }
 
 
-void CWndButton::SetPushTime(int nTime) 
-{ 
-	m_nTimePush = nTime; 
+void CWndButton::SetPushTime(int nTime)
+{
+	m_nTimePush = nTime;
 }
 
 
-int CWndButton::GetCheck() const 
+int CWndButton::GetCheck() const
 {
 	return m_bCheck;
 }
 
 
-void CWndButton::SetCheck(int nCheck) 
+void CWndButton::SetCheck(int nCheck)
 {
 	m_bCheck = nCheck;
 }
@@ -405,7 +405,7 @@ void CWndButton::OnLButtonUp(UINT nFlags, CPoint point)
 		if( m_pWndMenu && m_bTopDown )
 		{
 			CWndMenu* pWndMenu = (CWndMenu*)m_pParentWnd;
-			// Widen space 
+			// Widen space
 			for( int i = 0; i < pWndMenu->m_awndMenuItem.GetSize(); i++ )
 			{
 				if( pWndMenu->GetMenuItem( i ) == this )
@@ -438,7 +438,7 @@ void CWndButton::OnLButtonUp(UINT nFlags, CPoint point)
 			m_bCheck = !m_bCheck;
 
 		CWndBase* pWnd = m_pParentWnd;
-			pWnd->OnChildNotify( WNM_CLICKED, m_nIdWnd, (LRESULT*)this); 
+			pWnd->OnChildNotify( WNM_CLICKED, m_nIdWnd, (LRESULT*)this);
 
 		if( (m_dwStyle & WBS_RADIO) && m_pParentWnd)
 		{
@@ -455,7 +455,7 @@ void CWndButton::OnLButtonUp(UINT nFlags, CPoint point)
 						pWndBase = (CWndButton*)pWndArray->GetAt(i2);
 						if(pWndBase->IsGroup() && pWndBase->IsWndStyle(WBS_RADIO))
 						{
-							// Search until a non-radio button or a new group appears 
+							// Search until a non-radio button or a new group appears
 							for(int i3 = i2; i3 < pWndArray->GetSize(); i3++)
 							{
 								pWndBase = (CWndButton*)pWndArray->GetAt(i3);

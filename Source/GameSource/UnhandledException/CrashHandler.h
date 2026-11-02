@@ -235,5 +235,3 @@ BOOL BUGSUTIL_DLLINTERFACE __stdcall
 #endif  //__cplusplus
 
 #endif  // _CRASHHANDLER_H
-
-

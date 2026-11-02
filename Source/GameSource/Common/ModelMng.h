@@ -16,7 +16,7 @@ typedef struct tagMODELELEM
 	int		m_nMax;
 	TCHAR* m_apszMotion;
 	DWORD m_dwModelType;
-	TCHAR m_szPart[maxFileNameLength]; 
+	TCHAR m_szPart[maxFileNameLength];
 	FLOAT m_fScale;
 	LPDIRECT3DTEXTURE9 m_pTexture;	// Moved for 4-byte alignment.-xuzhu-
 	int m_nTextureEx;			// Texture set number 0 ~ 7
@@ -37,7 +37,7 @@ private:
 
 	bool	isVariableSeasonFile() const;
 	void	changeVariableSeasonFile( const int season );
-	
+
 public:
 	TCHAR*	GetMotion( int i );
 	TCHAR*	getName();
@@ -49,19 +49,19 @@ typedef std::map< std::string, void* > CMapStrToPtr;
 typedef CMapStrToPtr::value_type MapStrToPtrType;
 typedef CMapStrToPtr::iterator MapStrToPtrItor;
 
-class CModel; 
+class CModel;
 
-class CModelMng 
+class CModelMng
 {
 public:
 	CMapStrToPtr m_mapFileToMesh;
-	CIndexArray< tagMODELELEM > m_aaModelElem[ MAX_OBJTYPE ]; 
+	CIndexArray< tagMODELELEM > m_aaModelElem[ MAX_OBJTYPE ];
 
 public:
 	CModelMng();
 	~CModelMng();
 
-	void Free();	
+	void Free();
 	LPMODELELEM GetModelElem( DWORD dwType, DWORD dwIndex );
 	void MakeBoneName( TCHAR* pszModelName, size_t cchModelName, DWORD dwType, DWORD dwIndex );
 	void MakeModelName( TCHAR* pszModelName, size_t cchModelName, DWORD dwType, DWORD dwIndex );
@@ -86,9 +86,3 @@ public:
 // Microsoft Visual C++ will insert additional declarations immediately before the previous line.
 
 #endif // !defined(AFX_MODELMNG_H__25FE7788_56AD_4D50_8D9E_E69C969DE0F9__INCLUDED_)
-
-
-
-
-
-

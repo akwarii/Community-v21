@@ -63,7 +63,7 @@ void InitWebGlobalVar()
 		break;
 	case LANG_USA:
 		{
-			main_server_connection ? 
+			main_server_connection ?
 				WEB_ADDRESS_DEFAULT	= "http://us-billing.webzen.com/Flyff/ItemShopGame/login.asp"
 				: WEB_ADDRESS_DEFAULT	= "https://one-alpha-us-billing.webzen.com/Flyff/ItemShopGame/main.asp";
 			WEB_POSTDATA = "user_id=%s&m_idPlayer=%d&server_index=%d&gamelevel=%d&md5=%s&check=%s";
@@ -152,7 +152,7 @@ CWebBox::~CWebBox()
 static HBITMAP	CreateDibBMP(HDC hdc, int Width,int Height, int bitCount)
 {
 	LPVOID					lpBits;
-	struct			
+	struct
 	{
 		BITMAPINFOHEADER	bi;
 		DWORD				ct[256];
@@ -219,9 +219,9 @@ HWND CWebBox::Begin(BOOL StaticContent)
 		m_hParentDC	= GetDC( m_hParent );
 		m_hBackDC	= CreateCompatibleDC( m_hParentDC );
 		m_Bitmap	= CreateCompatibleBitmap( m_hParentDC, g_nGameWidth, g_nGameHeight );
-	
+
 		m_Oldbmp	= SelectObject( m_hBackDC, m_Bitmap );
-		BitBlt( m_hBackDC, 0, 0, g_nGameWidth, g_nGameHeight, m_hParentDC, 0, 0, SRCCOPY );			
+		BitBlt( m_hBackDC, 0, 0, g_nGameWidth, g_nGameHeight, m_hParentDC, 0, 0, SRCCOPY );
 
 		WNDCLASS wc;
 	    HINSTANCE hinst	= GetModuleHandle( NULL );
@@ -232,11 +232,11 @@ HWND CWebBox::Begin(BOOL StaticContent)
 		wc.hCursor	= NULL;
 		wc.lpszClassName	= "SubWindow";
 		RegisterClass( &wc );
-   
+
 		m_hSubWindow	= CreateWindowEx( 0, "SubWindow", "SubWindow", WS_CHILDWINDOW,
 		0, 0, g_nGameWidth, g_nGameHeight, m_hParent, NULL, m_hInst, NULL);
 		ShowWindow( m_hSubWindow, SW_SHOW );
-		
+
 		HDC subdc	= GetDC( m_hSubWindow );
 		UpDate( subdc );
 		*/
@@ -277,9 +277,9 @@ void CWebBox::Show( BOOL type )
 }
 
 void CWebBox::Destroy()
-{	
+{
 	if(m_hDlgBox)
-	{	
+	{
 		DestroyWindow( m_hDlgBox );
 		m_hDlgBox	= NULL;
 	}
@@ -319,7 +319,7 @@ void CWebBox::Encrypt(char* original, int seed, char* encrypt)
 	unsigned long origin;
 	static unsigned char nts[256];
 	int length;
-	
+
 	mem_set(m_id, '\0', sizeof(m_id));
 	strcpy(m_id, original);
 	m_id[strlen(m_id)] = '\0';
@@ -374,7 +374,7 @@ unsigned long CWebBox::shifter(unsigned long i, bool bForward)
 			if (bForward)
 			{	result += value << shiftTable[pos];
 			}
-			else 
+			else
 			{	result += value << reverseTable[pos];
 			}
 		}
@@ -408,7 +408,7 @@ void CWebBox::NtsToLong(unsigned char* szValue,unsigned long& nValue)
 		posV=1;
 		for (int i=0;i<pos;i++)
 			posV=posV*36;
-		
+
 		if (szValue[pos]>='0' && szValue[pos]<='9')
 			charV=szValue[pos]-'0';
 		else
@@ -416,7 +416,7 @@ void CWebBox::NtsToLong(unsigned char* szValue,unsigned long& nValue)
 		nValue =nValue+charV*posV;
 		pos++;
 	}
-}		
+}
 */
 
 void CWebBox::Set_Rect( RECT rc )
@@ -427,7 +427,7 @@ void CWebBox::Set_Rect( RECT rc )
 /*
 BOOL CWebBox::InitInstance(HINSTANCE hInstance, int nCmdShow)
 {
-   HWND hWnd;   
+   HWND hWnd;
 
    hWnd = CreateWindow("", "", WS_OVERLAPPEDWINDOW,
       CW_USEDEFAULT, 0, CW_USEDEFAULT, 0, NULL, NULL, hInstance, NULL);
@@ -446,13 +446,13 @@ BOOL CWebBox::InitInstance(HINSTANCE hInstance, int nCmdShow)
 
 bool CWebBox::Start_WebBox( HWND hwnd, HINSTANCE hinstance, float x, float y, char *address )
 {
-//	D3DXVECTOR2 stsize , stinc , vi; 
-	
+//	D3DXVECTOR2 stsize , stinc , vi;
+
 /*
 	if(m_Status == WEB_STATUS_BLUG)
 	{
-		xsize = (x - WEBPAGE_DEFAULT_X)/2 + WEB_PAGE_INC_X; 
-		ysize = (y - WEBPAGE_DEFAULT_Y)/2 + WEB_PAGE_INC_Y; 
+		xsize = (x - WEBPAGE_DEFAULT_X)/2 + WEB_PAGE_INC_X;
+		ysize = (y - WEBPAGE_DEFAULT_Y)/2 + WEB_PAGE_INC_Y;
 	}
 	{
 */
@@ -461,50 +461,50 @@ bool CWebBox::Start_WebBox( HWND hwnd, HINSTANCE hinstance, float x, float y, ch
 /*
 	if(m_Status == WEB_STATUS_BLUG)
 	{
-		rc.right = WEBPAGE_DEFAULT_X ; 
-		rc.bottom = WEBPAGE_DEFAULT_Y ; 
+		rc.right = WEBPAGE_DEFAULT_X ;
+		rc.bottom = WEBPAGE_DEFAULT_Y ;
 	}
 	else
 	{
 		if(!m_bSmallSize)
 		{
-			rc.right = STORE_DEFAULT_X ; 
+			rc.right = STORE_DEFAULT_X ;
 			rc.bottom = STORE_DEFAULT_Y ;
 		}
 		else
 		{
-			rc.right = 800 ; 
+			rc.right = 800 ;
 			rc.bottom = 600-STORE_PAGE_INC_Y;
 		}
 	}
 */
 
-	Init(hinstance,hwnd, NULL, rc);	
+	Init(hinstance,hwnd, NULL, rc);
 	Destroy();
 	m_AddressName = address;
-	Begin() ;		
-	Show(FALSE) ; 
+	Begin() ;
+	Show(FALSE) ;
 
-	return true; 
+	return true;
 }
-bool CWebBox::End_WebBox() 
+bool CWebBox::End_WebBox()
 {
 	Show( FALSE );
 	Close();
 	UninitWebCtrl();
 	SetFocus( m_hParent );
-	return true; 
+	return true;
 }
 
 /*
 void CWebBox::Create(float x, float y)
 {
 
-	DWORD color = D3DCOLOR_ARGB(m_BackColor,255,255,255) ; 	
+	DWORD color = D3DCOLOR_ARGB(m_BackColor,255,255,255) ;
 
 
 	if(g_nGameWidth == 800)
-		m_bSmallSize = true ; 
+		m_bSmallSize = true ;
 
 	if(!m_bSmallSize)
 	{
@@ -520,34 +520,34 @@ void CWebBox::Render_BackImage()
 {
 	if(m_bStart)
 	{
-		m_BackColor += BACK_IMAGE_INC_COLOR ; 
+		m_BackColor += BACK_IMAGE_INC_COLOR ;
 		if(m_BackColor >= 255)
-			m_BackColor = 255 ; 
+			m_BackColor = 255 ;
 
-		DWORD color = D3DCOLOR_ARGB(m_BackColor,255,255,255) ; 
+		DWORD color = D3DCOLOR_ARGB(m_BackColor,255,255,255) ;
 
 		if(m_Status == WEB_STATUS_BLUG)
 		{
-			
+
 		}
 		else
 		{
 			if(m_bSmallSize)
 			{
-				D3DXVECTOR2 vi ; 
-				vi.x = 800.f / 1024.f ; vi.y = 600.f / 768.f ; 
+				D3DXVECTOR2 vi ;
+				vi.x = 800.f / 1024.f ; vi.y = 600.f / 768.f ;
 			}
 		}
 
 		if(m_nStartWebCount > BACK_IMAGE_COUNT)
 		{
-			m_nStartWebCount = 0 ; 
-			m_BackColor      = BACK_IMAGE_INIT_COLOR ; 
-			m_bStartWeb = true  ; 	
+			m_nStartWebCount = 0 ;
+			m_BackColor      = BACK_IMAGE_INIT_COLOR ;
+			m_bStartWeb = true  ;
 		}
 		else
-			m_nStartWebCount ++ ; 
-		
+			m_nStartWebCount ++ ;
+
 	}
 }
 */
@@ -759,7 +759,7 @@ bool CWebBox::Process(HWND hWnd,HINSTANCE hInstance, char* szUser, u_long nPlaye
 			{
 				FLSPrintf( in, _countof( in ), "%s%d%drlaansrms", m_szUser, m_nPlayer, m_nServer );
 			}
-			
+
 			::md5( out, _countof( out ), in );
 
 			if( g_xFlyffConfig->GetMainLanguage() == LANG_PHP )
@@ -867,12 +867,12 @@ void CWebBox::Set_End()
 }
 
 void CWebBox::UpDate( HDC hdc )
-{	
+{
 }
 
 /*
 LRESULT CALLBACK SubWindowProc( HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam )
-{	
+{
 	CWebBox* pwb	= CWebBox::GetInstance();
 	switch ( Msg )
 	{
@@ -884,15 +884,15 @@ LRESULT CALLBACK SubWindowProc( HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lPara
 				pwb->UpDate( hdc );
 				EndPaint( hWnd, &ps );
 			}
-			break;  
+			break;
 		case WM_LBUTTONDOWN:
 			pwb->m_bLClick	= true;
 			break;
 	}
-	
+
 	return DefWindowProc( hWnd, Msg, wParam, lParam );
 }
-*/	
+*/
 
 BOOL	CALLBACK	WebDlgProc( HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam )
 {
@@ -904,12 +904,12 @@ BOOL	CALLBACK	WebDlgProc( HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam )
 			{
 				CRect rcCenter;
 				GetWindowRect( pWebBox->GetParent(), &rcCenter );
-				
+
 				int xLeft = (rcCenter.left + rcCenter.right) / 2 - WEB_DEFAULT_X / 2;
 				int yTop = (rcCenter.top + rcCenter.bottom) / 2 - WEB_DEFAULT_Y / 2;
 
 				DWORD CapH = 0;
-				
+
 				if(  g_Neuz.IsWindow() )
 					CapH = GetSystemMetrics( SM_CYCAPTION );
 				else
@@ -943,7 +943,7 @@ BOOL	CALLBACK	WebDlgProc( HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam )
 				break;
 			}
 */
-			
+
 	}
 	return FALSE;
 }
@@ -980,7 +980,7 @@ void CWebBox::AutoPosition( void )
 	//Parent window
 	if( pWndWebBox )
 	{
-		CRect rect = pWndWebBox->GetWndRect();	
+		CRect rect = pWndWebBox->GetWndRect();
 		xLeft = rcCenter.left + rect.left + 8;
 		yTop = rcCenter.top + rect.top + 34;
 	}
@@ -992,12 +992,12 @@ void CWebBox::AutoPosition( void )
 	else
 		CapH = 9;
 
-	SetWindowPos( 
-		m_hDlg, 
-		NULL, 
-		xLeft, 
-		yTop+CapH, 
-		WEB_DEFAULT_X, 
-		WEB_DEFAULT_Y, 
+	SetWindowPos(
+		m_hDlg,
+		NULL,
+		xLeft,
+		yTop+CapH,
+		WEB_DEFAULT_X,
+		WEB_DEFAULT_Y,
 		SWP_NOZORDER | SWP_NOACTIVATE );
 }

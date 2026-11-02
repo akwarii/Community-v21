@@ -21,7 +21,7 @@ FLApplyItemEffect::~FLApplyItemEffect()
 FLApplyItemEffect*	FLApplyItemEffect::GetInstance()
 {
 	static FLApplyItemEffect xApplyItemEffect;
-	
+
 	return & xApplyItemEffect;
 }
 
@@ -300,7 +300,7 @@ void	FLApplyItemEffect::RemoveEquipActiveSkillPiercing( CMover* pSrc, FLItemElem
 			if( pItemProp->dwEquipActiveSkillId != NULL_ID && pItemProp->dwEquipActiveSkillLv != NULL_ID )
 			{
 				pSrc->RemoveBuff( BUFF_SKILL, (WORD)pItemProp->dwEquipActiveSkillId );
-				
+
 			}
 		}
 	}
@@ -324,9 +324,9 @@ int		FLApplyItemEffect::GetAdjValueDuplicationBuff( FLWSUser* pUser, DWORD dwIte
 }
 
 // int		FLApplyItemEffect::GetAdjValueSingularBuff( FLWSUser* pUser, FLItemElem* pTargetItem, DWORD dwItemKind3 )
-// 
+//
 // 					&& pTargetItem->GetAbilityOption() <= pBuffProp->nTargetMaxEnchant )
-// 
+//
 
 int		FLApplyItemEffect::GetAdjValueGeneralEnchantRateBuff( FLWSUser* pUser, FLItemElem* pTargetItem, DWORD dwItemKind3, bool bRemove )
 {
@@ -344,7 +344,7 @@ int		FLApplyItemEffect::GetAdjValueGeneralEnchantRateBuff( FLWSUser* pUser, FLIt
 					&& pTargetItem->GetAbilityOption() <= pBuffProp->nTargetMaxEnchant )
 				{
 					nValue = pBuffProp->nEffectValue;
-					
+
 					if( bRemove == true )
 					{
 						pUser->RemoveBuff( pBuff->GetType(), pBuff->GetId() );
@@ -484,7 +484,7 @@ void	FLApplyItemEffect::ApplyEffect( CMover* pSrc, CMover* pDest, PT_ITEM_SPEC p
 		//sun: Pet and transformation item toggle buff applied... Neuz, World
 		if( dwSkillTime != NULL_ID )	// Skill with a duration (Protection, etc.)
 		{
-			if( pItemProp->dwSkillType == BUFF_SKILL )	
+			if( pItemProp->dwSkillType == BUFF_SKILL )
 			{
 				// Why is the skill coming in here..
 				FLERROR_LOG( PROGRAM_NAME, _T( "FLApplyItemEffect::ApplyEffect." ) );
@@ -496,7 +496,7 @@ void	FLApplyItemEffect::ApplyEffect( CMover* pSrc, CMover* pDest, PT_ITEM_SPEC p
 			{
 				CTime tm	= CTime::GetCurrentTime() + CTimeSpan( 0, 0, dwSkillTime, 0 );
 				time_t t	= (time_t)( tm.GetTime() );
-				
+
 				bNew = pDest->AddBuff( BUFF_ITEM, (WORD)( pItemProp->dwID ), t, 0, 0, BT_TICK, pSrc->GetId() );	// TODO
 			}
 			else
@@ -569,7 +569,7 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 				{
 					return FALSE;
 				}
-				pDest->m_wDarkCover = 0;		
+				pDest->m_wDarkCover = 0;
 			}
 			else if( nAdjParam & CHS_STUN )	// To stun state...
 			{
@@ -577,7 +577,7 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 				{
 					return FALSE;
 				}
-				pDest->m_wStunCnt = 0;		
+				pDest->m_wStunCnt = 0;
 			}
 			else if( nAdjParam & CHS_POISON )	// To poison state..
 			{
@@ -690,7 +690,7 @@ void	FLApplyItemEffect::SetDestParameter( CMover* pMover, int nIdx, PT_ITEM_SPEC
 	if( pMover == NULL || pItemProp == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA. pMover is NULL or pItemProp is NULL ]" ) );
-		
+
 		return;
 	}
 	// TODO : range check nIdx
@@ -698,7 +698,7 @@ void	FLApplyItemEffect::SetDestParameter( CMover* pMover, int nIdx, PT_ITEM_SPEC
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ ITEM PARAM RANGE INVALID. PLAYER(%07d), ITEM_ID(%d), nIdx(%d) ]" )
 			, pMover->m_idPlayer, pItemProp->dwID, nIdx );
-		
+
 		return;
 	}
 
@@ -958,4 +958,3 @@ void	FLApplyItemEffect::SendDamageAroundTarget( int nDmgType, CMover* pAttacker,
 
 //////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////
-

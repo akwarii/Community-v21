@@ -15,13 +15,13 @@ extern	CDPCertified	g_dpCertified;
 ****************************************************/
 
 
-CWndMessenger::CWndMessenger() 
-{ 
-} 
-CWndMessenger::~CWndMessenger() 
-{ 
+CWndMessenger::CWndMessenger()
+{
+}
+CWndMessenger::~CWndMessenger()
+{
 	m_TexMail.DeleteDeviceObjects();
-} 	
+}
 void CWndMessenger::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 {
 	CWndNeuz::SerializeRegInfo( ar, dwVersion );
@@ -41,7 +41,7 @@ void CWndMessenger::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 void CWndMessenger::OnMouseWndSurface( CPoint point )
 {
 	// Hovering the cursor over the job icon shows the connected server info (server name and multi-server number).
-	CRect rectHittest( 2, 2, 35, 27 );	
+	CRect rectHittest( 2, 2, 35, 27 );
 	if( rectHittest.PtInRect( point ) )
 	{
 		CPoint point2 = point;
@@ -51,8 +51,8 @@ void CWndMessenger::OnMouseWndSurface( CPoint point )
 	}
 }
 
-void CWndMessenger::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndMessenger::OnDraw( C2DRender* p2DRender )
+{
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 
 	DWORD dwMyState;
@@ -60,10 +60,10 @@ void CWndMessenger::OnDraw( C2DRender* p2DRender )
 		dwMyState	= FRS_ABSENT;
 	else
 		dwMyState	=  g_WndMng.m_RTMessenger.GetState();
-	
+
 	TEXTUREVERTEX2 vertex[ 6 * 2 ];
 	TEXTUREVERTEX2* pVertices = vertex;
-	
+
 	if( dwMyState == FRS_OFFLINE )
 	{
 		if( g_pPlayer->IsPro() )
@@ -106,13 +106,13 @@ void CWndMessenger::OnDraw( C2DRender* p2DRender )
 
 		if( dwMyState != FRS_ONLINE )
 			pWndWorld->m_texMsgIcon.MakeVertex( p2DRender, CPoint( 5 + 18, 0 + 16 ), 27 + ( dwMyState - 2 ), &pVertices, 0xffffffff );
-	}	
-	
+	}
+
 	pWndWorld->m_texMsgIcon.Render( m_pApp->m_pd3dDevice, vertex, ( (int) pVertices - (int) vertex ) / sizeof( TEXTUREVERTEX2 ) );
-	
+
 	CString strState;
 	strState.Format( "(%s)", prj.GetText( dwMyState + TID_FRS_ONLINE ) );
-	
+
 	LPCTSTR pszName = g_pPlayer->GetName( TRUE );
 	p2DRender->TextOut( 70,  2, 1, 1, pszName, 0xff606060 );
 	p2DRender->TextOut( 71,  2, 1, 1, pszName, 0xff606060 );
@@ -123,7 +123,7 @@ void CWndMessenger::OnDraw( C2DRender* p2DRender )
 		LPWNDCTRL lpMail = GetWndCtrl( WIDC_CUSTOM1 );
 		p2DRender->RenderTexture( lpMail->rect.TopLeft(), &m_TexMail, m_nFlashCounter );
 	}
-} 
+}
 
 BOOL CWndMessenger::Process()
 {
@@ -134,13 +134,13 @@ BOOL CWndMessenger::Process()
 		lpMail->m_bDisabled = FALSE;
 
 		m_nFlashCounter += (m_nSwitch*8);
-		
+
 		if( m_nFlashCounter >= 255 )
 		{
 			m_nFlashCounter = 255;
 			m_nSwitch = -1;
 		}
-		
+
 		if( m_nFlashCounter <= 50 )
 		{
 			m_nFlashCounter = 50;
@@ -154,14 +154,14 @@ BOOL CWndMessenger::Process()
 			ClientToScreen( &point );
 			ClientToScreen( &rect );
 			g_toolTip.PutToolTip( (DWORD)this, prj.GetText(TID_MAIL_RECEIVE), rect, point );
-		}		
+		}
 	}
 	return CWndBase::Process();
 }
 
-void CWndMessenger::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndMessenger::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
 	LPCTSTR lpszFormat = prj.GetText(TID_GAME_TOOLTIP_MESS); //Connected server -  %s / Multi %d server -
@@ -173,7 +173,7 @@ void CWndMessenger::OnInitialUpdate()
 	}
 
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
-	
+
 	WTCITEM tabTabItem;
 
 	m_wndFriend.Create( WLVS_ICON, CRect( 0, 0, 250, 250 ), pWndTabCtrl, 11 );
@@ -187,12 +187,12 @@ void CWndMessenger::OnInitialUpdate()
 
 	m_wndGuild.Create( WLVS_ICON, CRect( 0, 0, 250, 250 ), pWndTabCtrl, 13 );
 	m_wndGuild.AddWndStyle( WBS_NODRAWFRAME );
-	
+
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 	tabTabItem.pszText = prj.GetText(TID_APP_COMMUNITY_FRIEND);//"Friend";
 	tabTabItem.pWndBase = &m_wndFriend;
 	pWndTabCtrl->InsertItem( 0, &tabTabItem );
-	
+
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 	tabTabItem.pszText = prj.GetText(TID_APP_PARTY);//"Party";
 	tabTabItem.pWndBase = &m_wndParty;
@@ -203,7 +203,7 @@ void CWndMessenger::OnInitialUpdate()
 	tabTabItem.pWndBase = &m_wndGuild;
 	pWndTabCtrl->InsertItem( 2, &tabTabItem );
 
-	m_menuState.CreateMenu( this );	
+	m_menuState.CreateMenu( this );
 	m_menuState.AppendMenu( 0, FRS_ONLINE   , prj.GetText( TID_FRS_ONLINE   ) );
 	m_menuState.AppendMenu( 0, FRS_OFFLINE  , prj.GetText( TID_FRS_OFFLINE  ) );
 	m_menuState.AppendMenu( 0, FRS_ABSENT   , prj.GetText( TID_FRS_ABSENT   ) );
@@ -211,7 +211,7 @@ void CWndMessenger::OnInitialUpdate()
 	m_menuState.AppendMenu( 0, FRS_EAT      , prj.GetText( TID_FRS_EAT      ) );
 	m_menuState.AppendMenu( 0, FRS_REST     , prj.GetText( TID_FRS_REST     ) );
 	m_menuState.AppendMenu( 0, FRS_MOVE     , prj.GetText( TID_FRS_MOVE     ) );
-	
+
 	//flyingjin : Remove the Default folder and put into per-country folders
 	m_TexMail.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage() , "WndMail.dds" ), 0xffff00ff );
 	m_nFlashCounter = 0;
@@ -222,44 +222,44 @@ void CWndMessenger::OnInitialUpdate()
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), rectRoot.bottom - rectWindow.Height() );
 	Move( point );
-} 
+}
 // The window opens when this function is called for the first time.
-BOOL CWndMessenger::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndMessenger::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	if( g_eLocal.GetState( EVE_SCHOOL ) )
 		return FALSE;
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSENGER_, WBS_THICKFRAME, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndMessenger::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndMessenger::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndMessenger::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndMessenger::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndMessenger::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndMessenger::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndMessenger::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndMessenger::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndMessenger::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndMessenger::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_ADD )
 	{
 		if( !g_WndMng.m_pWndAddFriend )
 		{
 			g_WndMng.m_pWndAddFriend = new CWndAddFriend;
 			g_WndMng.m_pWndAddFriend->Initialize();
-			
+
 /*			g_DPlay.SendAddFriendReqest( pFocusMover->m_idPlayer );
 			char szMessage[256];
 			sprintf( szMessage, "Sent a messenger request to %s", pFocusMover->GetName());
@@ -289,7 +289,7 @@ BOOL CWndMessenger::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		if( !g_WndMng.m_pWndMessengerNote )
 		{
 			g_WndMng.m_pWndMessengerNote = new CWndMessengerNote;
-			g_WndMng.m_pWndMessengerNote->Initialize();  
+			g_WndMng.m_pWndMessengerNote->Initialize();
 		}
 	}
 	else
@@ -300,8 +300,8 @@ BOOL CWndMessenger::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			g_DPlay.SendSetState( nID );
 		}
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 void CWndMessenger::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
 	AdjustMinRect( &rectWnd, 16 * 11, 16 * 10 );
@@ -313,7 +313,7 @@ void CWndNavigator::OnSize(UINT nType, int cx, int cy)
 	m_wndPlace.Move( CPoint( 0, 0 ) );
 	m_wndZoomIn.Move( CPoint(0, cy - 32 ) );
 	m_wndZoomOut.Move( CPoint(0, cy - 16 ) );
-	
+
 	CWndNeuz::OnSize(nType,cx,cy);
 }
 */
@@ -345,12 +345,12 @@ void CWndMessenger::OnSize(UINT nType, int cx, int cy)
 // New Messenger Window
 //////////////////////////////////////////////////////////////////////////
 
-CWndMessengerEx::CWndMessengerEx() 
-{ 
+CWndMessengerEx::CWndMessengerEx()
+{
 }
 
-CWndMessengerEx::~CWndMessengerEx() 
-{ 
+CWndMessengerEx::~CWndMessengerEx()
+{
 	m_TexMail.DeleteDeviceObjects();
 }
 
@@ -370,8 +370,8 @@ void CWndMessengerEx::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 	}
 }
 
-void CWndMessengerEx::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndMessengerEx::OnDraw( C2DRender* p2DRender )
+{
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 
 	PFONTCOLOR_WNDMESSENGEREX pFontColorWndMessengerEx = g_WndFontColorManager->GetWndMessengerEx();
@@ -386,13 +386,13 @@ void CWndMessengerEx::OnDraw( C2DRender* p2DRender )
 		dwMyState	= 8;
 	else
 		dwMyState	= g_WndMng.m_RTMessenger.GetState();
-	
+
 	TEXTUREVERTEX2 vertex[ 6 ];
 	TEXTUREVERTEX2* pVertices = vertex;
-	
-	pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( 8, 8 ), dwMyState - 2, &pVertices, 0xffffffff );	
+
+	pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( 8, 8 ), dwMyState - 2, &pVertices, 0xffffffff );
 	pWndWorld->m_texPlayerDataIcon.Render( m_pApp->m_pd3dDevice, vertex, ( (int) pVertices - (int) vertex ) / sizeof( TEXTUREVERTEX2 ) );
-	
+
 	// Draw Name & Status
 	CString strState;
 	switch( g_WndMng.m_RTMessenger.GetState() )
@@ -419,7 +419,7 @@ void CWndMessengerEx::OnDraw( C2DRender* p2DRender )
 			strState.Format( "(%s)", prj.GetText( TID_FRS_MOVE ) );
 			break;
 	}
-	
+
 	LPCTSTR pszName = g_pPlayer->GetName( TRUE );
 
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
@@ -461,7 +461,7 @@ void CWndMessengerEx::OnDraw( C2DRender* p2DRender )
 		if( pServerDesc != NULL )
 		{
 			strServerName.Format( "%s", pServerDesc->szName );
-			if( strServerName.GetLength() > 18 ) 
+			if( strServerName.GetLength() > 18 )
 			{
 				int	nReduceCount = 0;
 
@@ -475,7 +475,7 @@ void CWndMessengerEx::OnDraw( C2DRender* p2DRender )
 				strServerName = strServerName.Left( nReduceCount );
 				strServerName += "...";
 			}
-			
+
 			if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 				p2DRender->TextOut( 170, 12, 1, 1, strServerName, pFontColorWndMessengerEx->m_stServer.GetFontColor() );
 			if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
@@ -486,7 +486,7 @@ void CWndMessengerEx::OnDraw( C2DRender* p2DRender )
 			if( pChannelDesc != NULL )
 			{
 				strServerName.Format( "%s", pChannelDesc->szName );
-				if( strServerName.GetLength() > 18 ) 
+				if( strServerName.GetLength() > 18 )
 				{
 					int	nReduceCount = 0;
 
@@ -508,20 +508,20 @@ void CWndMessengerEx::OnDraw( C2DRender* p2DRender )
 			}
 		}
 	}
-} 
+}
 
 BOOL CWndMessengerEx::Process()
 {
 	if( (g_pPlayer && g_pPlayer->IsMode(MODE_MAILBOX)) || (g_Neuz.m_nTagCount > 0 && g_Neuz.m_bCheckTag == FALSE) )
 	{
 		m_nFlashCounter += (m_nSwitch*8);
-		
+
 		if( m_nFlashCounter >= 255 )
 		{
 			m_nFlashCounter = 255;
 			m_nSwitch = -1;
 		}
-		
+
 		if( m_nFlashCounter <= 50 )
 		{
 			m_nFlashCounter = 50;
@@ -541,17 +541,17 @@ BOOL CWndMessengerEx::Process()
 			ClientToScreen( &point );
 			ClientToScreen( &rect );
 			g_toolTip.PutToolTip( (DWORD)this, prj.GetText(TID_MAIL_RECEIVE), rect, point );
-		}		
+		}
 	}
 	return CWndBase::Process();
 }
 
-void CWndMessengerEx::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndMessengerEx::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
-	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );	
+	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
 
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		pWndTabCtrl->SetTabTitleAlign( CWndTabCtrl::ALIGN_CENTER );
@@ -568,12 +568,12 @@ void CWndMessengerEx::OnInitialUpdate()
 	m_wndGuild.AddWndStyle( WBS_NODRAWFRAME );
 
 	m_WndCampus.Create( WBS_CHILD | WBS_NODRAWFRAME, GetClientRect(), pWndTabCtrl, APP_MESSENGER_TAB_CAMPUS );
-	
+
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 	tabTabItem.pszText = prj.GetText(TID_APP_COMMUNITY_FRIEND); //"Friend"
 	tabTabItem.pWndBase = &m_wndFriend;
 	pWndTabCtrl->InsertItem( 0, &tabTabItem );
-	
+
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 	tabTabItem.pszText = prj.GetText(TID_APP_COMPANY); //"Party"
 	tabTabItem.pWndBase = &m_wndGuild;
@@ -587,7 +587,7 @@ void CWndMessengerEx::OnInitialUpdate()
 	m_wndFriend.ScrollBarPos( 0 );
 	m_wndGuild.ScrollBarPos( 0 );
 
-	m_menuState.CreateMenu( this );	
+	m_menuState.CreateMenu( this );
 	m_menuState.AppendMenu( 0, FRS_ONLINE   , prj.GetText( TID_FRS_ONLINE_STATUS   ) );
 	m_menuState.AppendMenu( 0, FRS_ABSENT   , prj.GetText( TID_FRS_ABSENT   ) );
 	m_menuState.AppendMenu( 0, FRS_HARDPLAY , prj.GetText( TID_FRS_HARDPLAY ) );
@@ -595,7 +595,7 @@ void CWndMessengerEx::OnInitialUpdate()
 	m_menuState.AppendMenu( 0, FRS_REST     , prj.GetText( TID_FRS_REST     ) );
 	m_menuState.AppendMenu( 0, FRS_MOVE     , prj.GetText( TID_FRS_MOVE     ) );
 	m_menuState.AppendMenu( 0, FRS_OFFLINE  , prj.GetText( TID_FRS_OFFLINE_STATUS  ) );
-	
+
 	//flyingjin : Remove the Default folder and put into per-country folders
 
 	m_TexMail.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "WndMail.dds" ), 0xffff00ff );
@@ -623,7 +623,7 @@ void CWndMessengerEx::OnInitialUpdate()
 			pWndButton->SetTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "ButtMessengerChar.bmp" ), 0xffff00ff );
 
 	}
-	
+
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
@@ -632,29 +632,29 @@ void CWndMessengerEx::OnInitialUpdate()
 }
 
 // The window opens when this function is called for the first time.
-BOOL CWndMessengerEx::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndMessengerEx::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	if( g_eLocal.GetState( EVE_SCHOOL ) )
 		return FALSE;
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSENGER_EX, 0, CPoint( 0, 0 ), pWndParent );
-} 
-
-BOOL CWndMessengerEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
 }
 
-void CWndMessengerEx::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+BOOL CWndMessengerEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-void CWndMessengerEx::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+void CWndMessengerEx::OnLButtonUp( UINT nFlags, CPoint point )
+{
 }
 
-BOOL CWndMessengerEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+void CWndMessengerEx::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+
+BOOL CWndMessengerEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_ADD )
 	{
 		if( !g_WndMng.m_pWndAddFriend )
@@ -765,8 +765,8 @@ BOOL CWndMessengerEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			break;
 	}
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 /*
 void CWndMessengerEx::SetWndRect( CRect rectWnd, BOOL bOnSize )
@@ -787,7 +787,7 @@ void CWndMessengerEx::OnSize(UINT nType, int cx, int cy)
 	rect.left += 8;
 	rect.bottom -= 22;
 	rect.right -= 8;
-	
+
 	pTabCtrl->SetWndRect( rect );
 	pAdd->Move( rect.left, rect.bottom + 3 );
 	pTag->Move( rect.left + 22, rect.bottom + 3 );
@@ -826,68 +826,68 @@ void CWndMessengerEx::UpdateCampusMemberList()
 		m_WndCampus.UpdatePlayerList();
 }
 
-CWndInstantMsg::CWndInstantMsg() 
-{ 
-} 
-CWndInstantMsg::~CWndInstantMsg() 
-{ 
-} 
-void CWndInstantMsg::OnDraw( C2DRender* p2DRender ) 
-{ 
+CWndInstantMsg::CWndInstantMsg()
+{
+}
+CWndInstantMsg::~CWndInstantMsg()
+{
+}
+void CWndInstantMsg::OnDraw( C2DRender* p2DRender )
+{
 	if( m_timer.IsTimeOut() )
 	{
 		Destroy();
 	}
-} 
-void CWndInstantMsg::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
+}
+void CWndInstantMsg::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
 	m_timer.Set( SEC( 10 ) ); // Disappears 10 seconds after being opened or receiving a message.
 
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), rectRoot.bottom  - rectWindow.Height() );
 	Move( point );
-} 
+}
 // The window opens when this function is called for the first time.
-BOOL CWndInstantMsg::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndInstantMsg::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_INSTANTMSG, WBS_NOFOCUS, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndInstantMsg::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndInstantMsg::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndInstantMsg::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndInstantMsg::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndInstantMsg::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndInstantMsg::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndInstantMsg::OnLButtonUp( UINT nFlags, CPoint point )
+{
 	if( m_strPlayer == "Mail" || m_strPlayer == "Event" )
 		return;
 
 	CWndMessage* pWndMessage = g_WndMng.OpenMessage( m_strPlayer );
 	pWndMessage->AddMessage( m_strPlayer, m_strMessage );
 	Destroy();
-} 
-void CWndInstantMsg::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndInstantMsg::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+}
+void CWndInstantMsg::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndInstantMsg::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID != WTBID_CLOSE )
 	{
 		if( m_strPlayer == _T("Event") )
@@ -903,8 +903,8 @@ BOOL CWndInstantMsg::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -917,7 +917,7 @@ void CWndInstantMsg::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
 	PFONTCOLOR_WNDINSTANTMSG pFontColorWndInstatnMsg = g_WndFontColorManager->GetWndInstantMsg();
 
 	PLAYSND( SND_INF_MESSENGERRING );
-	
+
 	CWndText* pWndText( (CWndText*)GetDlgItem( WIDC_TEXT ) );
 	FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[Instance Message] Text control pointer is invalid.") );
 
@@ -944,7 +944,7 @@ void CWndInstantMsg::AddMessageJoin( LPCTSTR lpszJoinName )
 
 	CWndText* pWndText( (CWndText*)GetDlgItem( WIDC_TEXT ) );
 	FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[Instance Message] Text control pointer is invalid.") );
-	
+
 	CString strMessage( _T("") );
 	strMessage.Format( _T("%s%s\n"), lpszJoinName, prj.GetText(TID_GAME_LOGIN) );
 
@@ -963,7 +963,7 @@ void CWndInstantMsg::AddPostMessage( LPCTSTR lpszSendName )
 	PFONTCOLOR_WNDINSTANTMSG pFontColorWndInstatnMsg = g_WndFontColorManager->GetWndInstantMsg();
 
 	PLAYSND( SND_INF_MESSENGERRING );
-	
+
 	CWndText* pWndText( (CWndText*)GetDlgItem( WIDC_TEXT ) );
 	FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[Instance Message] Text control pointer is invalid.") );
 
@@ -972,18 +972,18 @@ void CWndInstantMsg::AddPostMessage( LPCTSTR lpszSendName )
 }
 
 
-CWndMessage::CWndMessage() 
-{ 
-} 
-CWndMessage::~CWndMessage() 
-{ 
-} 
-void CWndMessage::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndMessage::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndMessage::CWndMessage()
+{
+}
+CWndMessage::~CWndMessage()
+{
+}
+void CWndMessage::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndMessage::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT );
 	pWndEdit->AddWndStyle( EBS_AUTOVSCROLL );
@@ -996,7 +996,7 @@ void CWndMessage::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 void CWndMessage::InitSize( void )
 {
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -1006,34 +1006,34 @@ void CWndMessage::InitSize( void )
 	MoveParentCenter();
 }
 // The window opens when this function is called for the first time.
-BOOL CWndMessage::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndMessage::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSAGE, WBS_THICKFRAME, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndMessage::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndMessage::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndMessage::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndMessage::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndMessage::SetWndRect( CRect rectWnd, BOOL bOnSize )
 {
 	AdjustMinRect( &rectWnd, 16 * 10, 16 * 10 );
 	CWndNeuz::SetWndRect( rectWnd, bOnSize );
 }
 void CWndMessage::OnSize( UINT nType, int cx, int cy ) \
-{ 
+{
 	CRect rect = GetClientRect();//GetWndRect();
-	
+
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT );
 	CWndButton* pWndSend = (CWndButton*)GetDlgItem( WIDC_SEND );
@@ -1050,7 +1050,7 @@ void CWndMessage::OnSize( UINT nType, int cx, int cy ) \
 	rect.right -= 80;
 	rect.bottom -= 4;
 	pWndEdit->SetWndRect( rect );
-	
+
 	rect = GetClientRect();//GetWndRect();
 	rect.top = rect.bottom - 45;
 	rect.left = rect.right - 74;
@@ -1058,18 +1058,18 @@ void CWndMessage::OnSize( UINT nType, int cx, int cy ) \
 	rect.bottom -= 4;
 	pWndSend->Move( rect.TopLeft() );//rect.right + 4, rect.top );
 
-	
-	
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndMessage::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndMessage::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+
+
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndMessage::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndMessage::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	CWndEdit* pWndText = (CWndEdit*)GetDlgItem( WIDC_EDIT );
 	switch(nID)
 	{
@@ -1078,11 +1078,11 @@ BOOL CWndMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 				if( pWndText->m_string.IsEmpty() == FALSE )
 				{
-					CString strFormat = pWndText->m_string;					
+					CString strFormat = pWndText->m_string;
 					pWndText->m_string.GetTextFormat(strFormat);
 					CString string;
 					string.Format( "/say \"%s\" %s", m_strPlayer.GetString(), strFormat.GetString() );
-					
+
 					g_DPlay.SendChat( string );
 					pWndText->Empty();
 				}
@@ -1098,8 +1098,8 @@ BOOL CWndMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					pWndText->m_string.GetTextFormat(strFormat);
 
 					CString string;
-					string.Format( "/say \"%s\" %s", m_strPlayer.GetString(), strFormat.GetString() );					
-					
+					string.Format( "/say \"%s\" %s", m_strPlayer.GetString(), strFormat.GetString() );
+
 					g_DPlay.SendChat( string );
 					pWndText->Empty();
 				}
@@ -1107,8 +1107,8 @@ BOOL CWndMessage::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			break;
 
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 void CWndMessage::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
 {
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
@@ -1118,7 +1118,7 @@ void CWndMessage::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
 		strMessage.Format( "#cffff0000%s%s :#nc\n  %s\n", lpszFrom, prj.GetText(TID_GAME_FROM3), lpszMessage );
 	else
 		strMessage.Format( "#cff0000ff%s%s :#nc\n  %s\n", lpszFrom, prj.GetText(TID_GAME_FROM3), lpszMessage );
-	
+
 	pWndText->AddString( strMessage );
 	pWndText->m_wndScrollBar.SetMaxScrollPos();
 }
@@ -1130,23 +1130,23 @@ void CWndMessage::AddMessage( LPCTSTR lpszFrom, LPCTSTR lpszMessage )
 /////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 /****************************************************
 WndId : APP_MESSAGE_NOTE - Send note window
-CtrlId : WIDC_EDIT1 - 
+CtrlId : WIDC_EDIT1 -
 CtrlId : WIDC_BUTTON1 - Button
-CtrlId : WIDC_TEXT1 - 
+CtrlId : WIDC_TEXT1 -
 ****************************************************/
 
-CWndMessageNote::CWndMessageNote() 
-{ 
-} 
-CWndMessageNote::~CWndMessageNote() 
-{ 
-} 
-void CWndMessageNote::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndMessageNote::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndMessageNote::CWndMessageNote()
+{
+}
+CWndMessageNote::~CWndMessageNote()
+{
+}
+void CWndMessageNote::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndMessageNote::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	m_pEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
 	m_pEdit->AddWndStyle( EBS_WANTRETURN );//| WBS_VSCROLL  );
@@ -1161,39 +1161,39 @@ void CWndMessageNote::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is called for the first time.
-BOOL CWndMessageNote::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndMessageNote::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSAGE_NOTE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-Used when opening the window directly 
-BOOL CWndMessageNote::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-CRect rect( 50 ,50, 300, 300 ); 
-SetTitle( _T( "title" ) ); 
-return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+Used when opening the window directly
+BOOL CWndMessageNote::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+CRect rectWindow = m_pWndRoot->GetWindowRect();
+CRect rect( 50 ,50, 300, 300 );
+SetTitle( _T( "title" ) );
+return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndMessageNote::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndMessageNote::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndMessageNote::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndMessageNote::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndMessageNote::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndMessageNote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndMessageNote::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndMessageNote::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndMessageNote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_BUTTON1 )
 	{
 		LPSTR lpSendMessage = (LPSTR)m_pEdit->GetString();
@@ -1209,28 +1209,28 @@ BOOL CWndMessageNote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		Destroy();
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 /****************************************************
 WndId : APP_MESSENGER_NOTE - Note window
-CtrlId : WIDC_TEXT1 - 
+CtrlId : WIDC_TEXT1 -
 ****************************************************/
 
-CWndMessengerNote::CWndMessengerNote() 
-{ 
-} 
-CWndMessengerNote::~CWndMessengerNote() 
-{ 
-} 
-void CWndMessengerNote::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndMessengerNote::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndMessengerNote::CWndMessengerNote()
+{
+}
+CWndMessengerNote::~CWndMessengerNote()
+{
+}
+void CWndMessengerNote::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndMessengerNote::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 	for( int i = 0 ; i < g_Neuz.m_nTagCount ; i++ )
 	{
 		CWndText * pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
@@ -1241,51 +1241,49 @@ void CWndMessengerNote::OnInitialUpdate()
 		pWndText->AddString( "\n  " );
 		pWndText->AddString( g_Neuz.m_strTagMessage[ i ] );
 		pWndText->AddString( "\n\n" );
-		
+
 //		g_Neuz.m_dwtegDate[ i ]
 //		g_Neuz.m_strTagMessage[ i ]
 	}
-	
+
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is called for the first time.
-BOOL CWndMessengerNote::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndMessengerNote::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSENGER_NOTE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-Used when opening the window directly 
-BOOL CWndMessengerNote::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-CRect rect( 50 ,50, 300, 300 ); 
-SetTitle( _T( "title" ) ); 
-return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+Used when opening the window directly
+BOOL CWndMessengerNote::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+CRect rectWindow = m_pWndRoot->GetWindowRect();
+CRect rect( 50 ,50, 300, 300 );
+SetTitle( _T( "title" ) );
+return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndMessengerNote::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndMessengerNote::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndMessengerNote::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndMessengerNote::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndMessengerNote::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndMessengerNote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
-
-
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndMessengerNote::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndMessengerNote::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndMessengerNote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

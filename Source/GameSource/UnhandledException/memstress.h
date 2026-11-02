@@ -77,5 +77,3 @@ int BUGSUTIL_DLLINTERFACE __stdcall MemStressTerminate ( void ) ;
 #endif      // __cplusplus
 
 #endif      // _MEMSTRESS_H
-
-

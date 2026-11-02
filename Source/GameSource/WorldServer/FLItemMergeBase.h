@@ -44,4 +44,3 @@ class FLItemMergeBase
 
 
 #endif // __FLITEMMERGEBASE_H__
-

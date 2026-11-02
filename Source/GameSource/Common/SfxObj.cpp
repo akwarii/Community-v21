@@ -42,7 +42,7 @@ CSfx::~CSfx()
 		if( m_idSrc == NULL_ID )	// This situation should never occur.
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "%d %d %d" ), m_dwIndex, m_idSfxHit, m_idSrc );
-		} 
+		}
 	#ifdef __CLIENT
 		else
 			g_DPlay.SendSfxClear( m_idSfxHit, m_idSrc );	// If it had an m_idSfxHit, send to the server to delete this one
@@ -58,7 +58,7 @@ BOOL CSfx::SetIndex( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwIndex, BOOL bInitProp
 	m_idDest = NULL_ID;
 	m_vPosDest = D3DXVECTOR3( 0, 0, 0);
 
-	if( dwIndex >= 0 ) 
+	if( dwIndex >= 0 )
 	{
 #ifndef __WORLDSERVER
 		bResult = SetTypeIndex( pd3dDevice, OT_SFX, dwIndex, bInitProp );
@@ -69,7 +69,7 @@ BOOL CSfx::SetIndex( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwIndex, BOOL bInitProp
 	return bResult;
 }
 
-int	CSfx::SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex, 
+int	CSfx::SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex,
 				   const D3DXVECTOR3& vPosSrc, OBJID idSrc, const D3DXVECTOR3& vPosDest, OBJID idDest, int nSec )
 {
 	m_idSrc = idSrc;
@@ -80,8 +80,8 @@ int	CSfx::SetSfx( LPDIRECT3DDEVICE9 pd3dDevice, int nIndex,
 	D3DXVECTOR3 vNewPos = vPosSrc;
 	vNewPos.y += 0.01f; // Raise it slightly off the ground. Otherwise it sinks below and flickers.
 	SetPos( vNewPos );
-	
-	if( nIndex >= 0 ) 
+
+	if( nIndex >= 0 )
 	{
 #ifndef __WORLDSERVER
 		SetTypeIndex( pd3dDevice, OT_SFX, nIndex,TRUE);
@@ -104,7 +104,7 @@ void CSfx::DamageToTarget( int nDmgCnt, float fDmgAngle, float fDmgPower, int nM
 {
 	CMover* pObjSrc = (CMover*)prj.GetCtrl( m_idSrc );
 	CCtrl* pObjDest = prj.GetCtrl( m_idDest );
-	
+
 	if( IsInvalidObj(pObjSrc) )		return;		// For now it just returns, but in such a failure case m_idSfxHit needs to be cleared.
 	if(	IsInvalidObj(pObjDest) )	return;
 
@@ -112,8 +112,8 @@ void CSfx::DamageToTarget( int nDmgCnt, float fDmgAngle, float fDmgPower, int nM
 	{
 		CMover* pMover = (CMover*) pObjDest;
 #ifdef __CLIENT
-		PLAYSND( pMover->GetProp()->dwSndDmg2, &pMover->GetPos() );	// Hit sound for magic.	
-#endif 
+		PLAYSND( pMover->GetProp()->dwSndDmg2, &pMover->GetPos() );	// Hit sound for magic.
+#endif
 
 #ifdef __CLIENT
 		// Send if the shooter is a player / or the shooter is not a player but the one hit is a player
@@ -144,7 +144,7 @@ void CSfx::Process()
 	else
 	{
 		// Repeating animation
-		if( m_pSfxObj->Process() )		
+		if( m_pSfxObj->Process() )
 			m_pSfxObj->m_nCurFrame = 0;
 		if( m_nSec != -1 )		// If it is not infinite repeat (-1)
 		{
@@ -160,11 +160,11 @@ void CSfx::Process()
 		{
 			if( m_pSfxObj->m_pSfxBase->Part(j)->m_nType != SFXPARTTYPE_MESH )
 				continue;
-			
+
 			CModelObject* pMesh = NULL;
-			
+
 			pMesh = g_SfxMeshMng.Mesh( m_pSfxObj->m_pSfxBase->Part(j)->m_strTex );
-			
+
 			if( pMesh )
 				pMesh->FrameMove();
 		}
@@ -185,9 +185,9 @@ void CSfx::Process()
 			Delete();
 			return;
 		}
-		
+
 		SetPos( m_vPosDest );	// Activate the object on the target.
-	} 
+	}
 	else
 	{
 		// When Dest is not specified. To Src...
@@ -209,7 +209,7 @@ void CSfx::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 		return;
 	if( IsUpdateMatrix() )
 		UpdateMatrix();
-	
+
 	LPMODELELEM lpModelElem = prj.m_modelMng.GetModelElem( m_dwType, m_dwIndex );
 	// Do not render if there is no Model
 	if( lpModelElem == NULL )
@@ -221,6 +221,6 @@ void CSfx::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pSfxObj->m_vScale = GetScale();
 	m_pSfxObj->m_matScale = m_matScale;
 	m_pSfxObj->Render( pd3dDevice, NULL );
-	
+
 }
 #endif // not worldserver

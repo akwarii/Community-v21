@@ -4,18 +4,18 @@
 // forward reference
 class CFSMstate;
 
-class CFSM  
+class CFSM
 {
 private:
-	std::map< int, CFSMstate* >	m_map;					
+	std::map< int, CFSMstate* >	m_map;
 
 public:
-	CFSM();										
-	~CFSM();									
+	CFSM();
+	~CFSM();
 
-	CFSMstate *GetState( int nStateID );			
-	BOOL AddState( CFSMstate* pState );				
-	BOOL GetTransition( int nStateID, int nInput, int& nOutput );	
+	CFSMstate *GetState( int nStateID );
+	BOOL AddState( CFSMstate* pState );
+	BOOL GetTransition( int nStateID, int nInput, int& nOutput );
 };
 
 enum FSM_TYPE

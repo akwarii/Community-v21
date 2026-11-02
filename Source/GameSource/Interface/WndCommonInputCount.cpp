@@ -40,9 +40,9 @@ BOOL CWndCommonInputCount::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 // param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
-void CWndCommonInputCount::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndCommonInputCount::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndButton* pWndButtonOk( static_cast<CWndButton*>( GetDlgItem( WIDC_OK ) ) );
 	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButtonOk, _T("[Generic Quantity Input Window] Edit control pointer is invalid.") );
@@ -52,11 +52,11 @@ void CWndCommonInputCount::OnInitialUpdate()
 	m_pWndEditCount = ( static_cast<CWndEdit*>( GetDlgItem( WIDC_EDIT ) ) );
 	FLERROR_ASSERT_LOG_RETURN_VOID( m_pWndEditCount, _T("[Generic Quantity Input Window] Edit control pointer is invalid.") );
 
-	m_pWndEditCount->SetString( _T("0") );	
+	m_pWndEditCount->SetString( _T("0") );
 	m_pWndEditCount->SetFocus();
-	
+
 	MoveParentCenter();
-}  
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -101,9 +101,9 @@ BOOL CWndCommonInputCount::ProcessPrivateBank()
 
 	if( m_stShortcut.m_dwData == 0 ) // Money
 	{
-		if( m_nCount > static_cast<int>( g_pPlayer->m_dwGoldBank[m_bySlot] ) ) 
+		if( m_nCount > static_cast<int>( g_pPlayer->m_dwGoldBank[m_bySlot] ) )
 			m_nCount = g_pPlayer->m_dwGoldBank[m_bySlot];
-	
+
 		strCount.Format( _T("%d"), m_nCount );
 		m_pWndEditCount->SetString( strCount );
 	}
@@ -112,7 +112,7 @@ BOOL CWndCommonInputCount::ProcessPrivateBank()
 		FLItemBase* pItemBase( g_pPlayer->GetItemBankId( m_bySlot, m_stShortcut.m_dwId ) );
 		if( NULL == pItemBase )
 			return FALSE;
-		
+
 		if( m_nCount > ( (FLItemElem*)pItemBase )->m_nItemNum )
 			m_nCount = ( (FLItemElem*)pItemBase )->m_nItemNum;
 
@@ -147,7 +147,7 @@ BOOL CWndCommonInputCount::ProcessGuildBank()
 	{
 		if( m_nCount > static_cast<int>( g_pPlayer->GetGuild()->m_nGoldGuild ) )
 			m_nCount = g_pPlayer->GetGuild()->m_nGoldGuild;
-	
+
 		strCount.Format( _T("%d"), m_nCount );
 		m_pWndEditCount->SetString( strCount );
 	}
@@ -156,7 +156,7 @@ BOOL CWndCommonInputCount::ProcessGuildBank()
 		FLItemBase* pItemBase( g_pPlayer->GetGuild()->m_GuildBank.GetAtId( m_stShortcut.m_dwId ) );
 		if( NULL == pItemBase )
 			return FALSE;
-		
+
 		if( m_nCount > ( (FLItemElem*)pItemBase )->m_nItemNum )
 			m_nCount = ( (FLItemElem*)pItemBase )->m_nItemNum;
 
@@ -193,7 +193,7 @@ BOOL CWndCommonInputCount::ProcessMobileBag()
 	FLItemBase* pItemBase( g_pPlayer->GetGuild()->m_GuildBank.GetAtId( m_stShortcut.m_dwId ) );
 	if( NULL == pItemBase )
 		return FALSE;
-	
+
 	if( m_nCount > ( (FLItemElem*)pItemBase )->m_nItemNum )
 		m_nCount = ( (FLItemElem*)pItemBase )->m_nItemNum;
 
@@ -266,7 +266,7 @@ bool CWndCommonInputCount::ProcessChildNotifyFromGuildBank()
 		if( ITYPE_ITEM != m_stShortcut.m_dwType )
 			FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Quantity Input Window] Item type info in shortcut item info is invalid.") );
 
-		g_DPlay.SendGetItemGuildBank( static_cast<BYTE>( m_stShortcut.m_dwId ), m_nCount, 1 ); 
+		g_DPlay.SendGetItemGuildBank( static_cast<BYTE>( m_stShortcut.m_dwId ), m_nCount, 1 );
 	}
 
 	return true;
@@ -306,11 +306,11 @@ bool CWndCommonInputCount::ProcessChildNotifyFromMobileBag()
 // param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
-BOOL CWndCommonInputCount::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndCommonInputCount::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( NULL == m_pWndEditCount )
 		return CWndNeuz::OnChildNotify( message, nID, pLResult );
-	
+
 	if( false == IsValidShortCutInfo() )
 		return CWndNeuz::OnChildNotify( message, nID, pLResult );
 
@@ -318,7 +318,7 @@ BOOL CWndCommonInputCount::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 	{
 		FLERROR_ASSERT_LOG_RETURN( m_stShortcut.m_pFromWnd, FALSE, _T("[Generic Quantity Input Window] From window pointer in shortcut item info is invalid.") );
 		FLERROR_ASSERT_LOG_RETURN( m_stShortcut.m_pFromWnd->GetFrameWnd(), FALSE, _T("[Generic Quantity Input Window] From window pointer in shortcut item info is invalid.") );
-	
+
 		ProcessChildNotifyFromPrivateBank();
 		ProcessChildNotifyFromGuildBank();
 		ProcessChildNotifyFromMobileBag();
@@ -337,8 +337,8 @@ BOOL CWndCommonInputCount::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 	if( WIDC_CANCEL == nID )
 		Destroy();
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 //---------------------------------------------------------------------------------------------

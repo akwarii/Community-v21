@@ -16,17 +16,17 @@
 #define __S1108_BACK_END_SYSTEM
 #define __VENDOR_1106
 
-#define __SFX_OPT		
+#define __SFX_OPT
 #define __CPU_UTILDOWN_060502
 
 // 16th
 #if __VER >= 16
 #define		__IMPROVE_MAP_SYSTEM			// Improved map system
 #define		__GUILD_HOUSE_MIDDLE			// Guild house medium
-#define		__BS_ADDOBJATTR_INVISIBLE		// Added attribute for CObj Invisible   --> planned for 16th 
+#define		__BS_ADDOBJATTR_INVISIBLE		// Added attribute for CObj Invisible   --> planned for 16th
 #define		__BS_EFFECT_LUA					// Per-object-state effect presentation ( Lua base ) : CLIENT ONLY!!!!! EVER!!! ABSOLUTE!!!
 #define		__BS_ADD_CONTINENT_WEATHER		// Added continent weather ( sunny weather due to global warming, does not change for any other reason )
-#define		__BS_CHANGEABLE_WORLD_SEACLOUD	// Changeable world sea clouds 
+#define		__BS_CHANGEABLE_WORLD_SEACLOUD	// Changeable world sea clouds
 #define		__ADDWEAPON_CROSSBOW16			// 16th additional weapon: crossbow
 #define		__SKILL_UI16					// 16th SKILL UI
 #define		__HYPERLINK_ITEM16				// Item link..
@@ -44,7 +44,7 @@
 #define	DAILY_QUEST			// Daily quest related
 #define	INVENTORY_GENERAL54		// Inventory 42->54
 #define	INVENTORY_ITEM_ALIGN		// Inventory item sorting
-#define CARD_UPGRADE_SYSTEM			// Card upgrade system 
+#define CARD_UPGRADE_SYSTEM			// Card upgrade system
 #define KEYBOARD_SET
 //#define PAT_LOOTOPTION			// Add pet options
 //#define	NEW_GUILD_WINLOG		// New guild war winner
@@ -79,7 +79,7 @@
 //	#define		__Y_INTERFACE_VER3			// Interface version 3.0 - Neuz
 //	#define		__CSC_UPDATE_WORLD3D		// World3D Object Culling update
 //	#define		__FLYFF_INITPAGE_EXT
-//	#define		__BS_DEATH_ACTION				// Presentation effect on entering the die state 
+//	#define		__BS_DEATH_ACTION				// Presentation effect on entering the die state
 //	#define		__BS_CONSOLE
 // END =========================================================================================
 
@@ -90,7 +90,7 @@
 //	#define		__CPU_UTILDOWN_060502		// CPU usage reduction work TODO why only internal?
 	#define		__SLIDE_060502				// Fix for sinking into the ground TODO why only internal?
 
-	#define		__GUILDVOTE					// Guild vote 
+	#define		__GUILDVOTE					// Guild vote
 
 	#define		__IAOBJ0622					// Send opponent target coordinates	// World, Neuz
 	#define		__YNOTICE_UNI1026			// Notice Unicode support
@@ -112,11 +112,11 @@
 
 #elif defined(__MAINSERVER)  // External live server
 
-#endif	// end - defines per server type 
+#endif	// end - defines per server type
 
-#ifndef NO_GAMEGUARD 
-	#define	__NPROTECT_VER	4	
-#endif	
+#ifndef NO_GAMEGUARD
+	#define	__NPROTECT_VER	4
+#endif
 
 #endif // VERSION_COMMON_H
 
@@ -124,7 +124,7 @@
 //Note BEGIN
 // The following symbols indicate that the code is meant as a comment. ( #define is not used for code brevity )
 // Used regardless of version for work convenience and for other users.
-//	_SUN_CHECKDATA_	,				gmpbigsun( 20100705 ) : Data verification and error fixes  
+//	_SUN_CHECKDATA_	,				gmpbigsun( 20100705 ) : Data verification and error fixes
 //  _SUN_LOCALIZE_WNDSTATUS ,		gmpbigsun( 20100727 ) : Localizing as a single whole image for windows that do not use Tile
 //  _SUN_DEFAULT_WINDOW,			gmpbigsun( 20100830 ) : Windowed mode on first launch
 //  _SUN_SKILLSFX_TO_LUA,			gmpbigsun( 20100928 ) : // skill sfx -> lua ( routine improvement, XI_SKILL_ removed ), PropSkill->sfxfields deleted
@@ -150,4 +150,3 @@
 
 //Note END
 //================================================================================================================================================================
-

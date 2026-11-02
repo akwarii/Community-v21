@@ -64,7 +64,7 @@ bool	FLItemMergeRandomOption::LoadScript()
 					tItemData.dwItemKind3	= s.GetNumber();	// load itemkind3
 
 					tItemMergeData.vectorItemData.push_back( tItemData );
-					
+
 					s.GetToken();	// }
 
 					dwParts = s.GetNumber();		// load parts
@@ -264,7 +264,7 @@ int		FLItemMergeRandomOption::IsItemMergeAbleState( FLWSUser* pUser, const PT_PA
 		}
 
 		if( pItemElemSrc->IsSetSafeGuardRandomOptionExtensionFlag() == true
-			|| pItemElemDest->IsSetSafeGuardRandomOptionExtensionFlag() == true 
+			|| pItemElemDest->IsSetSafeGuardRandomOptionExtensionFlag() == true
 			|| pItemElemSrc->GetRandomOptionExtensionFlag() != pItemElemDest->GetRandomOptionExtensionFlag() )
 		{
 			return ERR_ITEM_MISMATCH;
@@ -309,7 +309,7 @@ DWORD	FLItemMergeRandomOption::GetItemMergeProb( FLWSUser* pUser, const PT_PACKE
 				{
 					return dwSuccessProb;
 				}
-				
+
 				if( pItemPropSrc->dwParts == tMergeData.vectorItemData[ i ].dwParts
 					&& pItemPropSrc->dwItemKind1 == tMergeData.vectorItemData[ i ].dwItemKind1
 					&& ( pItemPropSrc->dwItemKind2 == tMergeData.vectorItemData[ i ].dwItemKind2 || tMergeData.vectorItemData[ i ].dwItemKind2 == NULL_ID )
@@ -351,7 +351,7 @@ int		FLItemMergeRandomOption::DoItemMerge( FLWSUser* pUser, PT_PACKET_ITEM_MERGE
 	{
 		return ERR_NOT_EXIST_MERGE_DATA;
 	}
-	
+
 	bool bSuccess = false;
 	bool bProtect = false;
 
@@ -399,7 +399,7 @@ int		FLItemMergeRandomOption::DoItemMerge( FLWSUser* pUser, PT_PACKET_ITEM_MERGE
 			pItemElemSrc->GetRandomOption( toClient.kRandomOption );
 			pUser->AddPacket( &toClient );
 
-// 
+//
 
 
 			// log
@@ -410,11 +410,11 @@ int		FLItemMergeRandomOption::DoItemMerge( FLWSUser* pUser, PT_PACKET_ITEM_MERGE
 
 			aLogItem.WorldId = pUser->GetWorld()->GetID();
 			aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-					
-			
+
+
 			g_DPSrvr.OnLogItem( aLogItem, pItemElemSrc, pItemElemSrc->m_nItemNum );
 			g_DPSrvr.OnLogItem( aLogItem, pItemElemDest, pItemElemDest->m_nItemNum );
-			
+
 			pUser->RemoveItem( pItemElemDest->m_dwObjId, pItemElemDest->m_nItemNum );
 
 			ptItemMerge->bResult = true;
@@ -433,7 +433,7 @@ int		FLItemMergeRandomOption::DoItemMerge( FLWSUser* pUser, PT_PACKET_ITEM_MERGE
 
 				aLogItem.WorldId = pUser->GetWorld()->GetID();
 				aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-								
+
 				g_DPSrvr.OnLogItem( aLogItem, pItemElemSrc, pItemElemSrc->m_nItemNum );
 				g_DPSrvr.OnLogItem( aLogItem, pItemElemDest, pItemElemDest->m_nItemNum );
 
@@ -465,4 +465,3 @@ int		FLItemMergeRandomOption::DoItemMerge( FLWSUser* pUser, PT_PACKET_ITEM_MERGE
 
 	return nResult;
 }
-

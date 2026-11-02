@@ -13,15 +13,15 @@ extern CDPClient	g_DPlay;
   CtrlId : WIDC_CANCEL - Button
 ****************************************************/
 
-CWndChangeFace::CWndChangeFace() 
-{ 
+CWndChangeFace::CWndChangeFace()
+{
 	m_nSelectFace = 0;
-} 
-CWndChangeFace::~CWndChangeFace() 
-{ 
-} 
-void CWndChangeFace::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+CWndChangeFace::~CWndChangeFace()
+{
+}
+void CWndChangeFace::OnDraw( C2DRender* p2DRender )
+{
 	if( m_nSelectFace >=0 && m_nSelectFace < 5 )
 	{
 		CRect rect( 0, 0, 86, 170 );
@@ -30,17 +30,17 @@ void CWndChangeFace::OnDraw( C2DRender* p2DRender )
 		rect.OffsetRect( m_nSelectFace * 86, 0 );
 
 
-		p2DRender->RenderRect( rect, 0xff0000ff );	
+		p2DRender->RenderRect( rect, 0xff0000ff );
 
 		rect.InflateRect( 1, 1 );
 		p2DRender->RenderRect( rect, 0xff0000ff );
 	}
-} 
-void CWndChangeFace::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndChangeFace::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -48,48 +48,48 @@ void CWndChangeFace::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is first called.
-BOOL CWndChangeFace::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndChangeFace::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CHANGEFACE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndChangeFace::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndChangeFace::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndChangeFace::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndChangeFace::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndChangeFace::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndChangeFace::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-	// 10,25 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndChangeFace::OnLButtonUp( UINT nFlags, CPoint point )
+{
+	// 10,25
 	point.x -= 10;
-	
+
 	point.x /= 86;
 
 	if( point.x >=0 && point.x < 5 && point.y >= 0 && point.y < 180 )
 	{
 		m_nSelectFace = point.x;
 	}
-} 
-void CWndChangeFace::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndChangeFace::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+}
+void CWndChangeFace::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndChangeFace::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_OK )
 	{
 		CString strCommand;
@@ -104,25 +104,25 @@ BOOL CWndChangeFace::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		Destroy( TRUE );
 		return TRUE;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 #define MAX_FACE 5
 
-CWndChangeSex::CWndChangeSex() 
-{ 
+CWndChangeSex::CWndChangeSex()
+{
 	m_nSelectFace = 0;
 	m_pModel          = NULL;
 	m_dwItemId	= NULL_ID;
 	m_dwObjId	= NULL_ID;
-} 
-CWndChangeSex::~CWndChangeSex() 
-{ 
+}
+CWndChangeSex::~CWndChangeSex()
+{
 	SAFE_DELETE( m_pModel );
-} 
-void CWndChangeSex::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+void CWndChangeSex::OnDraw( C2DRender* p2DRender )
+{
 	if( g_pPlayer == NULL  )
 		return;
 
@@ -143,27 +143,27 @@ void CWndChangeSex::OnDraw( C2DRender* p2DRender )
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 
 	pd3dDevice->SetRenderState( D3DRS_AMBIENT,  D3DCOLOR_ARGB( 255, 255,255,255) );
-	
+
 	CRect rect = GetClientRect();
 
-	// Viewport setup 
+	// Viewport setup
 	D3DVIEWPORT9 viewport;
 
-	// World 
+	// World
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot;
 	D3DXMATRIXA16 matTrans;
 
-	// Camera 
+	// Camera
 	D3DXMATRIX  matView;
 	D3DXVECTOR3 vecLookAt( 0.0f, 0.0f, 3.0f );
 	D3DXVECTOR3 vecPos(  0.0f, 0.7f, -3.5f );
-	
+
 	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
-	
+
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
-	
+
 	// Render the original model on the left
 	{
 		LPWNDCTRL lpFace = GetWndCtrl( WIDC_STATIC1 );
@@ -182,22 +182,22 @@ void CWndChangeSex::OnDraw( C2DRender* p2DRender )
 		D3DXMATRIX matProj;
 		D3DXMatrixIdentity( &matProj );
 		FLOAT fAspect = ((FLOAT)viewport.Width) / (FLOAT)viewport.Height;
-/*		
+/*
 		D3DXMatrixPerspectiveFovLH( &matProj, D3DX_PI/4.0f, fAspect, CWorld::m_fNearPlane - 0.01f, CWorld::m_fFarPlane );
 		pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
-*/		
+*/
 		FLOAT fov = D3DX_PI/4.0f;//796.0f;
 		FLOAT h = cos(fov/2) / sin(fov/2);
 		FLOAT w = h * fAspect;
 		D3DXMatrixOrthoLH( &matProj, w, h, CWorld::m_fNearPlane - 0.01f, CWorld::m_fFarPlane );
 		pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
-		
-	    D3DXMatrixIdentity(&matScale);
+
+		D3DXMatrixIdentity(&matScale);
 		D3DXMatrixIdentity(&matTrans);
 		D3DXMatrixIdentity(&matWorld);
-		
+
 		D3DXMatrixScaling(&matScale, 4.5f, 4.5f, 4.5f);
-		
+
 		if( g_pPlayer->GetSex() == SEX_MALE )
 			D3DXMatrixTranslation(&matTrans,0.0f,-5.6f,0.0f);
 		else
@@ -207,10 +207,10 @@ void CWndChangeSex::OnDraw( C2DRender* p2DRender )
 		D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 		pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-		// Rendering 
+		// Rendering
 		pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 		pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );//m_bViewLight );
-		
+
 		::SetLight( FALSE );
 		::SetFog( FALSE );
 		SetDiffuse( 1.0f, 1.0f, 1.0f );
@@ -219,72 +219,72 @@ void CWndChangeSex::OnDraw( C2DRender* p2DRender )
 		m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[0] = 0.5f;
 		m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[1] = 0.5f;
 		m_pModel->GetObject3D(PARTS_HAIR)->m_fAmbient[2] = 0.5f;
-*/		
+*/
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
 #ifdef __YENV
 		D3DXVECTOR3 vDir( 0.0f, 0.0f, 1.0f );
 		SetLightVec( vDir );
-		
+
 		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-#else //__YENV						
+#else //__YENV
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
 		::SetTransformView( matView );
 		::SetTransformProj( matProj );
-				
+
 		m_pModel->Render( p2DRender->m_pd3dDevice, &matWorld );
 	}
-} 
-void CWndChangeSex::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndChangeSex::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 	SAFE_DELETE( m_pModel );
-	
+
 	// This is a sex change, so do the opposite~
 	int nMover = (g_pPlayer->GetSex() == SEX_MALE ? OBJECT_INDEX( 12, MI_FEMALE ) : OBJECT_INDEX( 11, MI_MALE ));
 	m_pModel = (CModelObject*)prj.m_modelMng.LoadModel( g_Neuz.m_pd3dDevice, OT_MOVER, nMover, TRUE );
 	prj.m_modelMng.LoadMotion( m_pModel,  OT_MOVER, nMover, MTI_STAND2 );
 
 
-	CMover::UpdateParts( !g_pPlayer->GetSex(), 
-						0, 0, 
-						g_pPlayer->m_dwHairMesh , 
+	CMover::UpdateParts( !g_pPlayer->GetSex(),
+						0, 0,
+						g_pPlayer->m_dwHairMesh ,
 						m_nSelectFace,
-						g_pPlayer->m_aEquipInfo, 
-						m_pModel, 
+						g_pPlayer->m_aEquipInfo,
+						m_pModel,
 						&g_pPlayer->m_Inventory );
 
 
 	m_pModel->InitDeviceObjects( g_Neuz.GetDevice() );
-	
+
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is first called.
-BOOL CWndChangeSex::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndChangeSex::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_CHANGESEX, 0, CPoint( 0, 0 ), pWndParent );
-} 
-BOOL CWndChangeSex::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+}
+BOOL CWndChangeSex::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndChangeSex::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndChangeSex::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndChangeSex::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndChangeSex::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndChangeSex::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_OK )
 	{
 		if( m_dwItemId == NULL_ID )
@@ -316,52 +316,52 @@ BOOL CWndChangeSex::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			m_nSelectFace = MAX_FACE-1;
 		}
 
-		CMover::UpdateParts( !g_pPlayer->GetSex(), 
-							0, 0, 
-							g_pPlayer->m_dwHairMesh, 
+		CMover::UpdateParts( !g_pPlayer->GetSex(),
+							0, 0,
+							g_pPlayer->m_dwHairMesh,
 							m_nSelectFace,
-							g_pPlayer->m_aEquipInfo, 
-							m_pModel, 
-							&g_pPlayer->m_Inventory );		
-	
+							g_pPlayer->m_aEquipInfo,
+							m_pModel,
+							&g_pPlayer->m_Inventory );
+
 	}
 	else
 	if( nID == WIDC_RIGHT )
 	{
 		m_nSelectFace++;
-		
+
 		if( m_nSelectFace >= MAX_FACE )
 		{
 			m_nSelectFace = 0;
 		}
 
-		CMover::UpdateParts( !g_pPlayer->GetSex(), 
-			0, 0, 
-			g_pPlayer->m_dwHairMesh, 
+		CMover::UpdateParts( !g_pPlayer->GetSex(),
+			0, 0,
+			g_pPlayer->m_dwHairMesh,
 			m_nSelectFace,
-			g_pPlayer->m_aEquipInfo, 
-			m_pModel, 
-			&g_pPlayer->m_Inventory );		
-		
+			g_pPlayer->m_aEquipInfo,
+			m_pModel,
+			&g_pPlayer->m_Inventory );
+
 	}
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 /****************************************************
   WndId : APP_ITEM_TRANSY - Item Transy(ITM)
-  CtrlId : WIDC_STATIC1 - 
+  CtrlId : WIDC_STATIC1 -
   CtrlId : WIDC_STATIC2 - Item Transy(ITM)
-  CtrlId : WIDC_STATIC3 - Item : 
+  CtrlId : WIDC_STATIC3 - Item :
   CtrlId : WIDC_OK - Button
   CtrlId : WIDC_CANCEL - Button
 ****************************************************/
 
-CWndItemTransy::CWndItemTransy() 
-{ 
-} 
-CWndItemTransy::~CWndItemTransy() 
-{ 
+CWndItemTransy::CWndItemTransy()
+{
+}
+CWndItemTransy::~CWndItemTransy()
+{
 }
 
 void CWndItemTransy::Init( FLItemElem* pItemElem, BOOL bMenu )
@@ -369,7 +369,7 @@ void CWndItemTransy::Init( FLItemElem* pItemElem, BOOL bMenu )
 	m_bMenu = bMenu;
 	for( int i = 0 ; i < 2 ; ++i )
 		m_pItemElem[i] = NULL;
-	 	
+
 	LPWNDCTRL pWndCtrl = NULL;
 	pWndCtrl = GetWndCtrl( WIDC_STATIC1 );
 	m_Rect[0] = pWndCtrl->rect;
@@ -386,12 +386,12 @@ void CWndItemTransy::Init( FLItemElem* pItemElem, BOOL bMenu )
 void CWndItemTransy::OnDestroy( void )
 {
 	if( m_pItemElem[0] )
-		m_pItemElem[0]->SetExtra( 0 );	
+		m_pItemElem[0]->SetExtra( 0 );
 	if( m_pItemElem[1] )
-		m_pItemElem[1]->SetExtra( 0 );	
+		m_pItemElem[1]->SetExtra( 0 );
 }
-void CWndItemTransy::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndItemTransy::OnDraw( C2DRender* p2DRender )
+{
 	if( m_pItemElem[0] )
 	{
 		if( m_pItemElem[0]->GetTexture() )
@@ -414,7 +414,7 @@ void CWndItemTransy::OnDraw( C2DRender* p2DRender )
 		else
 			g_toolTip.PutToolTip( 100, prj.GetText( TID_GAME_TRANSITEM_PUT ), *HitRect, Point2, 0 );
 	}
-	
+
 	HitRect = m_Rect[1];
 	if( m_Rect[1].PtInRect( Point ) )
 	{
@@ -425,10 +425,10 @@ void CWndItemTransy::OnDraw( C2DRender* p2DRender )
 		else
 			g_toolTip.PutToolTip( 100, prj.GetText( TID_GAME_TRANSITEM_PUT1 ), *HitRect, Point2, 0 );
 	}
-} 
-void CWndItemTransy::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndItemTransy::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
 	// Part that moves the window to the center.
@@ -437,27 +437,27 @@ void CWndItemTransy::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is first called.
-BOOL CWndItemTransy::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndItemTransy::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window using the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_ITEM_TRANSY, 0, CPoint( 0, 0 ), pWndParent );
-} 
-BOOL CWndItemTransy::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndItemTransy::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndItemTransy::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndItemTransy::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+}
+BOOL CWndItemTransy::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndItemTransy::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndItemTransy::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndItemTransy::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 void CWndItemTransy::OnRButtonUp( UINT nFlags, CPoint point )
 {
 	if( m_pItemElem[0] && PtInRect( &m_Rect[0], point ) )
@@ -466,8 +466,8 @@ void CWndItemTransy::OnRButtonUp( UINT nFlags, CPoint point )
 		m_pItemElem[0] = NULL;
 	}
 }
-BOOL CWndItemTransy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndItemTransy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_OK:
@@ -492,13 +492,13 @@ BOOL CWndItemTransy::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CWndItemTransy::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
 	CWndBase* pWndFrame = pShortcut->m_pFromWnd->GetFrameWnd();
-	
+
 	// Check whether it came from the inventory
 	if( !(pShortcut->m_dwShortcut == SHORTCUT_ITEM) && !(pWndFrame->GetWndId() == APP_INVENTORY) )
 		return FALSE;
@@ -510,20 +510,20 @@ BOOL CWndItemTransy::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		SetForbid( TRUE );
 		return FALSE;
 	}
-	
+
 	FLItemElem* pItemElem = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
 	if( pItemElem == NULL )
 	{
 		SetForbid( TRUE );
 		return FALSE;
 	}
-	
+
 	if( PtInRect( &m_Rect[0], point ) )
 	{
 		PT_ITEM_SPEC pItemPropChange = NULL;
 		// Check whether it is an item with a gender
 		PT_ITEM_SPEC pItemProp = pItemElem->GetProp();
-		
+
 		pItemPropChange = g_pPlayer->GetTransyItem( pItemProp );
 		if( pItemPropChange == NULL )
 		{
@@ -560,9 +560,9 @@ BOOL CWndItemTransy::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 		if( m_pItemElem[0] )
 		{
-			m_pItemElem[0]->SetExtra( 0 );	
+			m_pItemElem[0]->SetExtra( 0 );
 		}
-		
+
 		pItemElem->SetExtra( 1 );
 		m_pItemElem[0] = pItemElem;
 
@@ -570,6 +570,6 @@ BOOL CWndItemTransy::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		m_pItemElemChange.m_dwItemId = pItemPropChange->dwID;
 		m_pItemElemChange.m_nHitPoint	= ( pItemPropChange->dwEndurance == -1 ) ? 0 : pItemPropChange->dwEndurance;//pItemPropChange->dwEndurance;
 	}
-	
+
 	return TRUE;
 }

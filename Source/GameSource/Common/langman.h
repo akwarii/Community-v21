@@ -58,8 +58,8 @@ typedef	struct	stFONT_INFO
 
 	stFONT_INFO()
 	:	dwColor( 0xFFFFFFFF )
-	,	dwBgColor( 0xFF000000 )	
-	,	nOutLine( NULL )	
+	,	dwBgColor( 0xFF000000 )
+	,	nOutLine( NULL )
 	,	dwFlags( 0L )
 	,	dwFontSize( 9 )
 	{
@@ -75,8 +75,8 @@ typedef	struct	stNEUZ_FONT
 {
 	LANG_FONT			lfCaption;		// Caption
 	FONT_DATA			fdLang;			// Language Data
-	std::vector<FONT_INFO>	vecFontInfo;	
-	
+	std::vector<FONT_INFO>	vecFontInfo;
+
 	stNEUZ_FONT()
 	{
 	}
@@ -137,5 +137,3 @@ public:
 
 	static	CLangMan*	GetInstance( void );
 };
-
-

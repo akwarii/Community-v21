@@ -91,7 +91,7 @@ BOOL CMySplashWnd::GetBitmapAndPalette( UINT nIDResource, CBitmap & bitmap, CPal
 		SAFE_DELETE_ARRAY( pLP );
 		SAFE_DELETE_ARRAY( pRGB );
 	}
-		
+
 	return TRUE;
 }
 
@@ -133,7 +133,7 @@ void CMySplashWnd::OnTimer( UINT nIDEvent )
 		SAFE_DELETE_CONST( this );
 		return;
 	}
-	
+
 	CWnd::OnTimer( nIDEvent );
 }
 
@@ -152,6 +152,6 @@ BOOL CMySplashWnd::PreTranslateMessage( MSG* pMsg )
 		SAFE_DELETE_CONST( this );
 		return 1;
 	}
-	
+
 	return CWnd::PreTranslateMessage( pMsg );
 }

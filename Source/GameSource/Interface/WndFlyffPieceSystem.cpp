@@ -87,9 +87,9 @@ BOOL CWndFlyffPieceSystem::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 // param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
-void CWndFlyffPieceSystem::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndFlyffPieceSystem::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	m_pExchangeItemKindCtrl = GetWndCtrl( WIDC_TREECTRL1 );
 	FLERROR_ASSERT_LOG_RETURN_VOID( m_pExchangeItemKindCtrl, _T("[Flyff Piece System] Exchange item type control pointer is invalid.") );
@@ -134,7 +134,7 @@ void CWndFlyffPieceSystem::OnInitialUpdate()
 
 	CreateExchangeItemKindList();
 	MoveParentCenter();
-}  
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -152,7 +152,7 @@ bool CWndFlyffPieceSystem::CreateExchangeItemKindList()
 		FLERROR_ASSERT_LOG_RETURN( FALSE, false, _T("[Flyff Piece System] Failed to read script.") );
 
 	// Filter out only the top roots that have no parent
-	mapTreeDataContainer mapCopyTreeData = m_mapTreeData;	
+	mapTreeDataContainer mapCopyTreeData = m_mapTreeData;
 
 	for( mapTreeDataIter iter = mapCopyTreeData.begin(); iter != mapCopyTreeData.end();  /*none*/ )
 	{
@@ -220,20 +220,20 @@ bool CWndFlyffPieceSystem::ParsingScript( const char* szFileName )
 
 	if( !m_mapTreeData.empty( ) )
 		AssDeleter< mapTreeDataContainer >()( m_mapTreeData );
-	
+
 	DWORD dwKey = script.GetNumber(); // ID;
 
-	UINT nCount( 0 );	
+	UINT nCount( 0 );
 	while( script.tok != FINISHED )
 	{
 		TREEDATA* pData = new WndFlyffPieceSystem::TREEDATA;
 		FLERROR_ASSERT_LOG_DO( pData, continue, _T("[Flyff Piece System] Tree data pointer is invalid.") );
 
-		pData->_dwKey = dwKey; 
+		pData->_dwKey = dwKey;
 		FLERROR_ASSERT_LOG_DO( pData->_dwKey, continue, _T("[Flyff Piece System] Key value is 0!!") );
-	
+
 		int nBlock( 0 );
-	
+
 		do
 		{
 			script.GetToken();
@@ -246,7 +246,7 @@ bool CWndFlyffPieceSystem::ParsingScript( const char* szFileName )
 				--nBlock;
 			}
 			else if( script.Token == _T( "parent" ) )
-			{	
+			{
 				script.GetToken(); // (
 				pData->_dwParentKey = script.GetNumber( );
 				script.GetToken(); // )
@@ -342,7 +342,7 @@ CString CWndFlyffPieceSystem::GetExchangeItemMessageBoxText()
 			break;
 		}
 	}
-		
+
 	FLERROR_ASSERT_LOG_RETURN( bIsFind, strMessage, _T("[Flyff Piece System] Item not found.") );
 
 	PT_ITEM_SPEC pPayItemProp = g_xSpecManager->GetSpecItem( stData.kPayItem.dwItemID );
@@ -382,7 +382,7 @@ BOOL CWndFlyffPieceSystem::Process_ExchangeButtonClicked( UINT nID )
 			g_WndMng.GetMessageBox()->AddWndStyle( WBS_TOPMOST );
 		}
 	}
-	
+
 	return TRUE;
 }
 
@@ -446,7 +446,7 @@ BOOL CWndFlyffPieceSystem::Process_ItemButtonClicked( UINT nID )
 		m_bAscendingOrderByNeedCouponCound	= FALSE;
 
 		m_pFocusItem						= NULL;
-	
+
 		if( m_pExchangeItemList )
 			m_pExchangeItemList->EnableWindow( FALSE );
 
@@ -483,9 +483,9 @@ BOOL CWndFlyffPieceSystem::Process_LevelButtonClicked( UINT nID )
 	{
 		m_bAscendingOrderByName				= FALSE;
 		m_bAscendingOrderByNeedCouponCound	= FALSE;
-		
+
 		m_pFocusItem						= NULL;
-	
+
 		if( m_pExchangeItemList )
 			m_pExchangeItemList->EnableWindow( FALSE );
 
@@ -523,7 +523,7 @@ BOOL CWndFlyffPieceSystem::Process_NeedCouponCountButtonClicked( UINT nID )
 		m_bAscendingOrderByLevel	= FALSE;
 
 		m_pFocusItem				= NULL;
-	
+
 		if( m_pExchangeItemList )
 			m_pExchangeItemList->EnableWindow( FALSE );
 
@@ -562,15 +562,15 @@ BOOL CWndFlyffPieceSystem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndB
 
 	return CWndBase::OnCommand( nID, dwMessage, pWndBase );
 }
- 
+
 
 //---------------------------------------------------------------------------------------------
 // Message passing from the child
 // param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
-BOOL CWndFlyffPieceSystem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndFlyffPieceSystem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( WIDC_TREECTRL1 == nID )
 	{
 		if( message == WNM_CLICKED )
@@ -595,8 +595,8 @@ BOOL CWndFlyffPieceSystem::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 		}
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -611,14 +611,14 @@ bool CWndFlyffPieceSystem::SendPacket_ItemListReq( DWORD dwTreeKey )
 	{
 		TREEDATA* pData = Iter->second;
 		FLERROR_ASSERT_LOG_RETURN( pData, false, _T("[Flyff Piece System] Tree data is invalid.") );
-		
+
 		if( 0 != pData->_dwType[0] )		// A major category( Type1 ) was clicked.
 		{
-			m_bClickedExchangeItemKind_Type1 = true;	
+			m_bClickedExchangeItemKind_Type1 = true;
 			return true;
 		}
 		else								// A minor category( Type2 ) was clicked.
-			m_bClickedExchangeItemKind_Type1 = false;	
+			m_bClickedExchangeItemKind_Type1 = false;
 
 		if( false == m_bSendItemListPacket )
 		{
@@ -677,7 +677,7 @@ bool CWndFlyffPieceSystem::CreateExchangeItemList()
 	FLERROR_ASSERT_LOG_RETURN( m_pExchangeItemList, false, _T("[Flyff Piece System] Exchange item list window pointer is invalid.") );
 
 	m_pExchangeItemList->ResetContent();
-	
+
 	for( UINT nCount = 0; nCount < 	m_vecExchangeItem.size(); nCount++ )
 	{
 		m_pExchangeItemList->AddString( _T("") );
@@ -696,13 +696,13 @@ void CWndFlyffPieceSystem::OnDraw( C2DRender* p2DRender )
 {
 	if( NULL == p2DRender )
 		return ;
-	
+
 	if( m_bClickedExchangeItemKind_Type1 )
 	{
 		DrawGuideImage( p2DRender );
 		DrawGuideText( p2DRender );
 		return ;
-	}	
+	}
 
 	if( m_bSendItemListPacket )
 	{
@@ -730,7 +730,7 @@ void CWndFlyffPieceSystem::DrawGuideImage( C2DRender* p2DRender )
 
 	ptImageLeftTop.x += static_cast<long>( ( m_rtExchangeItemList.Width() - m_pExchangeItemList->GetScrollWidth() - m_pTexGuildImage->m_size.cx ) * 0.5f );
 	ptImageLeftTop.y += static_cast<long>( ( m_rtExchangeItemList.Height() - m_pTexGuildImage->m_size.cy ) * 0.5f );
-	
+
 	p2DRender->RenderTexture( ptImageLeftTop, m_pTexGuildImage );
 }
 
@@ -749,7 +749,7 @@ void CWndFlyffPieceSystem::DrawGuideText( C2DRender* p2DRender )
 
 	PFONTCOLOR_WNDFLYFFPIECESYSTEM pFontColorWndFlyffPieceSystem = g_WndFontColorManager->GetWndFlyffPieceSystem();
 	DWORD dwTextColor = pFontColorWndFlyffPieceSystem->m_stGuildText.GetFontColor();
-	
+
 	SIZE TextSize_1st = m_pFont->GetTextExtent( prj.GetText( TID_MMI_FLYFFCOUPONSHOP_TEXT01 ) );
 	SIZE TextSize_2nd = m_pFont->GetTextExtent( prj.GetText( TID_MMI_FLYFFCOUPONSHOP_TEXT02 ) );
 	SIZE TextSize_3rd = m_pFont->GetTextExtent( prj.GetText( TID_MMI_FLYFFCOUPONSHOP_TEXT03 ) );
@@ -766,7 +766,7 @@ void CWndFlyffPieceSystem::DrawGuideText( C2DRender* p2DRender )
 	CPoint ptTextLeftTop_2nd( m_rtExchangeItemList.TopLeft() );
 
 	ptTextLeftTop_2nd.x += static_cast<long>( ( m_rtExchangeItemList.Width() - m_pExchangeItemList->GetScrollWidth() - TextSize_2nd.cx ) * 0.5f );
-	ptTextLeftTop_2nd.y = ptTextLeftTop_1st.y + TextSize_2nd.cy; 
+	ptTextLeftTop_2nd.y = ptTextLeftTop_1st.y + TextSize_2nd.cy;
 
 	p2DRender->TextOut( ptTextLeftTop_2nd.x, ptTextLeftTop_2nd.y, prj.GetText( TID_MMI_FLYFFCOUPONSHOP_TEXT02 ), dwTextColor );
 
@@ -774,7 +774,7 @@ void CWndFlyffPieceSystem::DrawGuideText( C2DRender* p2DRender )
 	CPoint ptTextLeftTop_3rd( m_rtExchangeItemList.TopLeft() );
 
 	ptTextLeftTop_3rd.x += static_cast<long>( ( m_rtExchangeItemList.Width() - m_pExchangeItemList->GetScrollWidth() - TextSize_3rd.cx ) * 0.5f );
-	ptTextLeftTop_3rd.y = ptTextLeftTop_2nd.y + TextSize_3rd.cy; 
+	ptTextLeftTop_3rd.y = ptTextLeftTop_2nd.y + TextSize_3rd.cy;
 
 	p2DRender->TextOut( ptTextLeftTop_3rd.x, ptTextLeftTop_3rd.y, prj.GetText( TID_MMI_FLYFFCOUPONSHOP_TEXT03 ), dwTextColor );
 }
@@ -794,7 +794,7 @@ void CWndFlyffPieceSystem::DrawLoadingImage( C2DRender* p2DRender )
 
 	ptImageLeftTop.x += static_cast<long>( ( m_rtExchangeItemList.Width() - m_pExchangeItemList->GetScrollWidth() - m_pTexLoadingImage->m_size.cx ) * 0.5f );
 	ptImageLeftTop.y += static_cast<long>( ( m_rtExchangeItemList.Height() - m_pTexLoadingImage->m_size.cy ) * 0.5f );
-	
+
 	p2DRender->RenderTexture( ptImageLeftTop, m_pTexLoadingImage );
 }
 
@@ -811,14 +811,14 @@ void CWndFlyffPieceSystem::DrawLoadingText( C2DRender* p2DRender )
 
 	PFONTCOLOR_WNDFLYFFPIECESYSTEM pFontColorWndFlyffPieceSystem = g_WndFontColorManager->GetWndFlyffPieceSystem();
 	DWORD dwTextColor = pFontColorWndFlyffPieceSystem->m_stLoadingText.GetFontColor();
-	
+
 	SIZE TextSize = m_pFont->GetTextExtent( prj.GetText( TID_MMI_FLYFFCOUPONSHOP_LOADING ) );
 
 	CPoint ptImageLeftTop( m_rtExchangeItemList.TopLeft() );
 
 	ptImageLeftTop.x += static_cast<long>( ( m_rtExchangeItemList.Width() - m_pExchangeItemList->GetScrollWidth() - m_pTexLoadingImage->m_size.cx ) * 0.5f );
 	ptImageLeftTop.y += static_cast<long>( ( m_rtExchangeItemList.Height() - m_pTexLoadingImage->m_size.cy ) * 0.5f );
-	
+
 	CPoint ptTextLeftTop( ptImageLeftTop );
 
 	ptTextLeftTop.x += static_cast<long>( ( m_pTexLoadingImage->m_size.cx - TextSize.cx ) * 0.5f );
@@ -877,7 +877,7 @@ void CWndFlyffPieceSystem::DrawExchangeItem( C2DRender* p2DRender )
 	for( UINT nCount = 0; nCount < m_vecExchangeItem.size(); nCount++ )
 	{
 		T_EXCHANGE_ITEM_DATA stData = m_vecExchangeItem[nCount];
-		
+
 		CRect	rtItem( m_pExchangeItemList->GetItemRect( nCount ) );
 		CPoint	ptItem( rtItem.TopLeft() + m_pExchangeItemList->m_rectWindow.TopLeft() );
 
@@ -924,7 +924,7 @@ void CWndFlyffPieceSystem::DrawTooltip()
 
 	for( UINT nCount = 0; nCount < m_vecIconRect.size(); nCount++ )
 	{
-		if( m_vecIconRect[nCount].PtInRect( ptMouse ) ) 
+		if( m_vecIconRect[nCount].PtInRect( ptMouse ) )
 		{
 			dwIndex = m_vecExchangeItem[nCount].kPayItem.dwItemID;
 			rtIcon	= m_vecIconRect[nCount];
@@ -935,7 +935,7 @@ void CWndFlyffPieceSystem::DrawTooltip()
 	if( NULL == dwIndex )
 		return ;
 
-	FLItemElem ItemElem;	
+	FLItemElem ItemElem;
 	ItemElem.m_dwItemId = dwIndex;
 
 	CPoint	ptTemp = ptMouse;
@@ -963,7 +963,7 @@ void CWndFlyffPieceSystem::DrawItemListEmptyText( C2DRender* p2DRender )
 
 	PFONTCOLOR_WNDFLYFFPIECESYSTEM pFontColorWndFlyffPieceSystem = g_WndFontColorManager->GetWndFlyffPieceSystem();
 	DWORD dwTextColor = pFontColorWndFlyffPieceSystem->m_stItemListEmptyText.GetFontColor();
-	
+
 	SIZE TextSize_1st = m_pFont->GetTextExtent( prj.GetText( TID_MMI_FLYFFCOUPONSHOP_TEXT04 ) );
 	SIZE TextSize_2nd = m_pFont->GetTextExtent( prj.GetText( TID_MMI_FLYFFCOUPONSHOP_TEXT05 ) );
 
@@ -978,7 +978,7 @@ void CWndFlyffPieceSystem::DrawItemListEmptyText( C2DRender* p2DRender )
 	CPoint ptTextLeftTop_2nd( m_rtExchangeItemList.TopLeft() );
 
 	ptTextLeftTop_2nd.x += static_cast<long>( ( m_rtExchangeItemList.Width() - m_pExchangeItemList->GetScrollWidth() - TextSize_2nd.cx ) * 0.5f );
-	ptTextLeftTop_2nd.y = ptTextLeftTop_1st.y + ( TextSize_2nd.cy * 2 ); 
+	ptTextLeftTop_2nd.y = ptTextLeftTop_1st.y + ( TextSize_2nd.cy * 2 );
 
 	p2DRender->TextOut( ptTextLeftTop_2nd.x, ptTextLeftTop_2nd.y, prj.GetText( TID_MMI_FLYFFCOUPONSHOP_TEXT05 ), dwTextColor );
 }
@@ -999,7 +999,7 @@ void CWndFlyffPieceSystem::DrawExchangeItem_Icon( C2DRender* p2DRender, const PT
 
 		p2DRender->RenderTexture( ptItem, pTexture );
 
-		CRect rtIcon( ptItem.x, ptItem.y, ptItem.x + pTexture->m_size.cx, ptItem.y + pTexture->m_size.cy ); 
+		CRect rtIcon( ptItem.x, ptItem.y, ptItem.x + pTexture->m_size.cx, ptItem.y + pTexture->m_size.cy );
 
 		m_vecIconRect.push_back( rtIcon );
 	}
@@ -1026,15 +1026,15 @@ void CWndFlyffPieceSystem::DrawExchangeItem_Name( C2DRender* p2DRender, const PT
 
 	SIZE	TextSize( m_pFont->GetTextExtent( strName.GetString() ) );
 
-	int	nCalculationLeftPos =	ptItem.x + 
-								EXCHANGE_ITEM_ICON_DRAWOFFSET_X + 
-								pTexture->m_size.cx + 
-								EXCHANGE_ITEM_NAME_DRAWOFFSET_X - 
+	int	nCalculationLeftPos =	ptItem.x +
+								EXCHANGE_ITEM_ICON_DRAWOFFSET_X +
+								pTexture->m_size.cx +
+								EXCHANGE_ITEM_NAME_DRAWOFFSET_X -
 								WndListBox::TEXTOUT_OFFSET;
 
 	bool	bIsCutString( false );
 	int		nTextWidth( TextSize.cx );
-	
+
 	while( nTextWidth > EXCHANGE_ITEM_NAME_LIMIT_WIDTH )
 	{
 		bIsCutString = true;
@@ -1095,13 +1095,13 @@ void CWndFlyffPieceSystem::DrawExchangeItem_CouponIcon( C2DRender* p2DRender, co
 	CTexture* pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ITEM, pProp->szIcon ), WNDCOLOR_DEFAULT_KEY );
 	if( pTexture )
 	{
-		int	nCalculationLeftPos =	ptItem.x + 
-									m_rtButtonItem.Width() + 
+		int	nCalculationLeftPos =	ptItem.x +
+									m_rtButtonItem.Width() +
 									m_rtButtonLevel.Width() +
-									DRAW_WIDTHLINE_OFFSET_X + 
+									DRAW_WIDTHLINE_OFFSET_X +
 									DRAW_WIDTHLINE_OFFSET_X -
 									WndListBox::TEXTOUT_OFFSET;
-		
+
 		CPoint ptLeftTop( nCalculationLeftPos, ptItem.y );
 
 		ptLeftTop.x += static_cast<long>( ( m_rtButtonCoupon.Width() - pTexture->m_size.cx ) * 0.5f );
@@ -1128,9 +1128,9 @@ void CWndFlyffPieceSystem::DrawExchangeItem_CouponCount( C2DRender* p2DRender, c
 	strCouponCount.Format( _T( "%d" ), stData.kCondItem.nQuantity );
 
 	SIZE	TextSize( m_pFont->GetTextExtent( strCouponCount.GetString() ) );
-	int		nCalculationLeftPos =	ptItem.x + 
-									m_rtButtonItem.Width() + 
-									m_rtButtonLevel.Width() + DRAW_WIDTHLINE_OFFSET_X + 
+	int		nCalculationLeftPos =	ptItem.x +
+									m_rtButtonItem.Width() +
+									m_rtButtonLevel.Width() + DRAW_WIDTHLINE_OFFSET_X +
 									m_rtButtonCoupon.Width() + DRAW_WIDTHLINE_OFFSET_X -
 									WndListBox::TEXTOUT_OFFSET;
 
@@ -1189,10 +1189,10 @@ void CWndFlyffPieceSystem::DrawExchangeItem_WidthLine( C2DRender* p2DRender, con
 	PFLCOLOR_WNDFLYFFPIECESYSTEM pFLColorWndFlyffPieceSystem = g_FLColorManager->GetWndFlyffPieceSystem();
 	DWORD dwLineColor = pFLColorWndFlyffPieceSystem->m_stListBoxLineColor.GetColor();
 
-	CPoint ptItemLeftTop = m_pExchangeItemList->m_rectWindow.TopLeft(); 
+	CPoint ptItemLeftTop = m_pExchangeItemList->m_rectWindow.TopLeft();
 	ptItemLeftTop.y += ( nCount * rtItem.Height() ) + WndListBox::TEXTOUT_OFFSET;
 
-	p2DRender->RenderLine(	CPoint( ptItemLeftTop.x, ptItemLeftTop.y + rtItem.Height() ), 
+	p2DRender->RenderLine(	CPoint( ptItemLeftTop.x, ptItemLeftTop.y + rtItem.Height() ),
 							CPoint( ptItemLeftTop.x + rtItem.Width(), ptItemLeftTop.y + rtItem.Height() ),
 							dwLineColor, dwLineColor );
 }
@@ -1208,7 +1208,7 @@ void CWndFlyffPieceSystem::DrawExchangeItem_HeightLine( C2DRender* p2DRender )
 	PFLCOLOR_WNDFLYFFPIECESYSTEM pFLColorWndFlyffPieceSystem = g_FLColorManager->GetWndFlyffPieceSystem();
 	DWORD dwLineColor = pFLColorWndFlyffPieceSystem->m_stListBoxLineColor.GetColor();
 
-	CPoint ptListBoxLeftTop = m_pExchangeItemList->m_rectWindow.TopLeft(); 
+	CPoint ptListBoxLeftTop = m_pExchangeItemList->m_rectWindow.TopLeft();
 
 	CPoint ptButtonItemTop( ptListBoxLeftTop.x + m_rtButtonItem.Width(), ptListBoxLeftTop.y );
 	CPoint ptButtonItemBottom( ptListBoxLeftTop.x + m_rtButtonItem.Width(), ptListBoxLeftTop.y + m_pExchangeItemList->m_rectWindow.Height() );

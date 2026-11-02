@@ -14,7 +14,7 @@ CSfxHitArray::~CSfxHitArray()
 
 int CSfxHitArray::Add( int id, OBJID objid, DWORD dwAtkFlags, DWORD dwSkill, int nMaxDmgCnt )
 {
-	if( id == 0 )	
+	if( id == 0 )
 		id	= ++m_id;
 
 	for( int i = 0; i < nMaxSizeOfSfxHit; i++ )
@@ -46,7 +46,7 @@ PSfxHit CSfxHitArray::GetAt( int nIndex )
 BOOL CSfxHitArray::RemoveAt( int nIndex, BOOL bForce )
 {
 	if( nIndex < 0 || nIndex >= nMaxSizeOfSfxHit )
-		return( FALSE ); 
+		return( FALSE );
 	if( m_aSfxHit[nIndex].id != 0 )
 	{
 		if( --m_aSfxHit[nIndex].nMaxDmgCnt == 0 || bForce )		// Decrease the count and delete completely only when it reaches 0.

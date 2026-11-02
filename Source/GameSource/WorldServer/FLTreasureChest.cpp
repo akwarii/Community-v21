@@ -60,7 +60,7 @@ bool	FLTreasureChest::DoOpenTreasureChest( FLWSUser* pUser, const FLPacketTreasu
 		return false;
 	}
 
-	
+
 	TreasureItemVec vecTreasureItem;
 
 	if( GetTreasureItem( pKeyItem->m_dwItemId, vecTreasureItem ) == false )
@@ -98,7 +98,7 @@ bool	FLTreasureChest::GetTreasureItem( const DWORD dwKeyItemID, TreasureItemVec 
 	DWORD dwGetCount	= 0;
 	DWORD dwLoopCount	= 0;
 
-	do 
+	do
 	{
 		const DWORD dwRandomProb	= xRandom( MAX_TREASURE_KEY_PROB );
 
@@ -122,12 +122,12 @@ bool	FLTreasureChest::GetTreasureItem( const DWORD dwKeyItemID, TreasureItemVec 
 			vecTreasureItem.push_back( kTreasureItem );
 
 			--( pos->dwLimitCount );
-			
+
 			++dwGetCount;
 
 			break;
 		}
-		
+
 		// Let the loop run at most 2 times..
 		++dwLoopCount;
 
@@ -298,7 +298,7 @@ bool	FLTreasureChest::CanCreateItemToInventory( FLWSUser* pUser, const DWORD dwK
 		{
 			continue;
 		}
-		
+
 		const DWORD dwEmptyCount			= pUser->m_Inventory.GetEmptyCountByInventoryType( nInvenType );
 
 		if( dwEmptyCount < kTreasureKey.dwLoopCount )
@@ -418,7 +418,7 @@ bool	FLTreasureChest::IsMatching( const DWORD dwChestItemID, const DWORD dwKeyIt
 	{
 		return false;
 	}
-	
+
 	if( pChestSpec->arrKeyItemID[ pKeySpec->dwItemLV ] != dwKeyItemID )
 	{
 		return false;

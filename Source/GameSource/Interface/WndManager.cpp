@@ -33,13 +33,13 @@
 #include <yUtil.h>
 #include <guild.h>
 #include <ClientMsg.h>
-#include <playerdata.h>		
-#include <SecretRoom.h>		
+#include <playerdata.h>
+#include <SecretRoom.h>
 #include <GuildHouse.h>
 
 #ifdef __Y_INTERFACE_VER3
 	#include "WorldMap.h"
-#endif 
+#endif
 
 #ifdef __HYPERLINK_ITEM16
 	#include "WndTooltip.h"
@@ -52,7 +52,7 @@ CPtrArray										m_wndOrder;
 CTexture*										g_pCoolTexArry[128] = { NULL, };
 CTexture*										g_pEnchantTexArry[11] = { NULL, };
 
-extern CDPClient								g_DPlay;	 
+extern CDPClient								g_DPlay;
 extern CDPCertified								g_dpCertified;
 extern CDPLoginClient							g_dpLoginClient;
 
@@ -84,7 +84,7 @@ const char* GetATKSpeedString( float fSpeed )
 void RenderEnchant( C2DRender* p2DRender, CPoint pt )
 {
 	static int i=0;
-	
+
 	CPoint ptBack = pt;
 	CPoint ptBack_size( 32, 32 );
 
@@ -92,7 +92,7 @@ void RenderEnchant( C2DRender* p2DRender, CPoint pt )
 
 	if( i>=11 )
 		i = 0;
-	
+
 	p2DRender->RenderTextureEx( ptBack, ptBack_size, g_pEnchantTexArry[i], 255, 1.0f, 1.0f ) ;
 }
 
@@ -101,27 +101,27 @@ void RenderRadar( C2DRender* p2DRender, CPoint pt, DWORD dwValue, DWORD dwDiviso
 {
 	pt.y += 1;
 	pt.x += 15;
-	
+
 	CPoint pt_size( 15, 15 );
 	const BYTE bAlpha = 200;
 
 	int nDrawIndex = MulDiv( dwValue, 127, dwDivisor );
-	
+
 	CPoint ptBack = pt;
 	CPoint ptBack_size( 32, 32 );
 	ptBack.x -= 15;
 	p2DRender->RenderFillRect( CRect( ptBack, ptBack+ptBack_size ), D3DCOLOR_ARGB( 120, 255,255,255 ) );
-	
+
 	if( nDrawIndex >= 0 && nDrawIndex < 32 )
 	{
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[nDrawIndex], bAlpha, 1.1f, 1.1f );
-		
+
 		pt.y+=16;
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[32], bAlpha, 1.1f, 1.1f );
-		
+
 		pt.x-=16;
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[64], bAlpha, 1.1f, 1.1f );
-		
+
 		pt.y-=16;
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[96], bAlpha, 1.1f, 1.1f );
 	}
@@ -129,13 +129,13 @@ void RenderRadar( C2DRender* p2DRender, CPoint pt, DWORD dwValue, DWORD dwDiviso
 	if( nDrawIndex >= 32 && nDrawIndex <= 63 )
 	{
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[31], bAlpha, 1.1f, 1.1f );
-		
+
 		pt.y+=16;
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[nDrawIndex], bAlpha, 1.1f, 1.1f );
-		
+
 		pt.x-=16;
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[64], bAlpha, 1.1f, 1.1f );
-		
+
 		pt.y-=16;
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[96], bAlpha, 1.1f, 1.1f );
 	}
@@ -143,13 +143,13 @@ void RenderRadar( C2DRender* p2DRender, CPoint pt, DWORD dwValue, DWORD dwDiviso
 	if( nDrawIndex >= 64 && nDrawIndex <= 95 )
 	{
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[31], bAlpha, 1.1f, 1.1f );
-		
+
 		pt.y+=16;
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[63], bAlpha, 1.1f, 1.1f );
-		
+
 		pt.x-=16;
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[nDrawIndex], bAlpha, 1.1f, 1.1f );
-		
+
 		pt.y-=16;
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[96], bAlpha, 1.1f, 1.1f );
 	}
@@ -157,17 +157,17 @@ void RenderRadar( C2DRender* p2DRender, CPoint pt, DWORD dwValue, DWORD dwDiviso
 	if( nDrawIndex >= 96 && nDrawIndex <= 128 )
 	{
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[31], bAlpha, 1.1f, 1.1f );
-		
+
 		pt.y+=16;
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[63], bAlpha, 1.1f, 1.1f );
-		
+
 		pt.x-=16;
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[95], bAlpha, 1.1f, 1.1f );
-		
+
 		pt.y-=16;
 		p2DRender->RenderTextureEx( pt, pt_size, g_pCoolTexArry[nDrawIndex], bAlpha, 1.1f, 1.1f );
-	}	
-				
+	}
+
 }
 
 #pragma endregion GlobalFunction
@@ -182,14 +182,14 @@ void RenderRadar( C2DRender* p2DRender, CPoint pt, DWORD dwValue, DWORD dwDiviso
 // Constructor
 //---------------------------------------------------------------------------------------------
 CWndMgr::CWndMgr()
-:	m_pWndWorld( NULL )						
-,	m_pWndTradeConfirm( NULL )				
+:	m_pWndWorld( NULL )
+,	m_pWndTradeConfirm( NULL )
 ,	m_pWndTaskBar( NULL )
 ,	m_bTitle( FALSE )
 ,	m_bAutoRun( FALSE )
 ,	m_bConnect( FALSE )
 ,	m_clearFlag( FALSE )
-,	m_bAllAction( FALSE ) 
+,	m_bAllAction( FALSE )
 ,	m_bWaitRequestMail( FALSE )
 ,	m_bIsOpenLordSkill( false )
 ,	m_dwSavePlayerTime( 0 )
@@ -245,8 +245,8 @@ CWndMgr::~CWndMgr()
 void CWndMgr::RegisterAllCustomChild()
 {
 	//gmpbigsun(20110722) : Member variables of WndManager must be initialized this way so that OnDestroyChildWnd and Free handle them automatically.
-	
-	m_vecChildWnds.reserve( 300 ); 
+
+	m_vecChildWnds.reserve( 300 );
 
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 		RegisterCustomChild( (CWndBase*&)m_pWndTaskBar );
@@ -270,9 +270,9 @@ void CWndMgr::RegisterAllCustomChild()
 	RegisterCustomChild( (CWndBase*&)m_pWndCommand );
 	RegisterCustomChild( (CWndBase*&)m_pWndTrade );
 	RegisterCustomChild( (CWndBase*&)m_pWndBeautyShop );
-	RegisterCustomChild( (CWndBase*&)m_pWndFaceShop );			
+	RegisterCustomChild( (CWndBase*&)m_pWndFaceShop );
 	RegisterCustomChild( (CWndBase*&)m_pWndUseCouponConfirm );
-	RegisterCustomChild( (CWndBase*&)m_pWndSummonAngel );		
+	RegisterCustomChild( (CWndBase*&)m_pWndSummonAngel );
 	RegisterCustomChild( (CWndBase*&)m_pWndDropConfirm );
 	RegisterCustomChild( (CWndBase*&)m_pWndBank );
 	RegisterCustomChild( (CWndBase*&)m_pWndConfirmBank );
@@ -300,12 +300,12 @@ void CWndMgr::RegisterAllCustomChild()
 	RegisterCustomChild( (CWndBase*&)m_pWndPetMiracle );
 	RegisterCustomChild( (CWndBase*&)m_pWndPetFoodMill );
 	RegisterCustomChild( (CWndBase*&)m_pWndPetLifeConfirm );
-	RegisterCustomChild( (CWndBase*&)m_pWndHeroSkillUp );		
-	RegisterCustomChild( (CWndBase*&)m_pWndRemovePiercing );	
-	RegisterCustomChild( (CWndBase*&)m_pWndRemoveJewel );		
-	RegisterCustomChild( (CWndBase*&)m_pWndPetTransEggs );		
-	RegisterCustomChild( (CWndBase*&)m_pWndHeavenTower );		
-	RegisterCustomChild( (CWndBase*&)m_pWndRemoveAttribute );	
+	RegisterCustomChild( (CWndBase*&)m_pWndHeroSkillUp );
+	RegisterCustomChild( (CWndBase*&)m_pWndRemovePiercing );
+	RegisterCustomChild( (CWndBase*&)m_pWndRemoveJewel );
+	RegisterCustomChild( (CWndBase*&)m_pWndPetTransEggs );
+	RegisterCustomChild( (CWndBase*&)m_pWndHeavenTower );
+	RegisterCustomChild( (CWndBase*&)m_pWndRemoveAttribute );
 	RegisterCustomChild( (CWndBase*&)m_pWndPost );
 	RegisterCustomChild( (CWndBase*&)m_pWndQueryEquip );
 	RegisterCustomChild( (CWndBase*&)m_pWndSelectVillage );
@@ -324,7 +324,7 @@ void CWndMgr::RegisterAllCustomChild()
 	RegisterCustomChild( (CWndBase*&)m_pWndRankInfo );
 	RegisterCustomChild( (CWndBase*&)m_pWndRankWar );
 	RegisterCustomChild( (CWndBase*&)m_pWndGuildBank );
-	RegisterCustomChild( (CWndBase*&)m_pWndGuildBankLog );	
+	RegisterCustomChild( (CWndBase*&)m_pWndGuildBankLog );
 	RegisterCustomChild( (CWndBase*&)m_pWndGuildConfirm );
 	RegisterCustomChild( (CWndBase*&)m_pWndGuildWarPeaceConfirm );
 	RegisterCustomChild( (CWndBase*&)m_pWndGuildWarRequest );
@@ -332,7 +332,7 @@ void CWndMgr::RegisterAllCustomChild()
 	RegisterCustomChild( (CWndBase*&)m_pWndGuildCombatRanking );
 	RegisterCustomChild( (CWndBase*&)m_pWndFontEdit );
 	RegisterCustomChild( (CWndBase*&)m_pWndReSkillWarning );
-	RegisterCustomChild( (CWndBase*&)m_pWndGuildCombatBoard      );	
+	RegisterCustomChild( (CWndBase*&)m_pWndGuildCombatBoard      );
 	RegisterCustomChild( (CWndBase*&)m_pWndGuildCombatOffer		);
 	RegisterCustomChild( (CWndBase*&)m_pWndGuildCombatSelection	);
 	RegisterCustomChild( (CWndBase*&)m_pWndGuildCombatJoinSelection );
@@ -341,7 +341,7 @@ void CWndMgr::RegisterAllCustomChild()
 	RegisterCustomChild( (CWndBase*&)n_pWndGuildCombatResult );
 	RegisterCustomChild( (CWndBase*&)m_pWndGuildCombat1to1Selection );
 	RegisterCustomChild( (CWndBase*&)m_pWndGuildCombat1to1Offer );
-	RegisterCustomChild( (CWndBase*&)m_pWndChatLog );	
+	RegisterCustomChild( (CWndBase*&)m_pWndChatLog );
 	RegisterCustomChild( (CWndBase*&)m_pWndSecretRoomMsg );
 	RegisterCustomChild( (CWndBase*&)m_pWndSecretRoomSelection );
 	RegisterCustomChild( (CWndBase*&)m_pWndSecretRoomOffer );
@@ -365,8 +365,8 @@ void CWndMgr::RegisterAllCustomChild()
 	RegisterCustomChild( (CWndBase*&)m_pWndRRMiniGameTyping );
 	RegisterCustomChild( (CWndBase*&)m_pWndRRMiniGameCard );
 	RegisterCustomChild( (CWndBase*&)m_pWndRRMiniGameLadder );
-	RegisterCustomChild( (CWndBase*&)m_pWndCoupleMessage );		
-	RegisterCustomChild( (CWndBase*&)m_pWndChangeAttribute );	
+	RegisterCustomChild( (CWndBase*&)m_pWndCoupleMessage );
+	RegisterCustomChild( (CWndBase*&)m_pWndChangeAttribute );
 	RegisterCustomChild( (CWndBase*&)m_pWndLordState );
 	RegisterCustomChild( (CWndBase*&)m_pWndLordTender );
 	RegisterCustomChild( (CWndBase*&)m_pWndLordVote );
@@ -374,10 +374,10 @@ void CWndMgr::RegisterAllCustomChild()
 	RegisterCustomChild( (CWndBase*&)m_pWndLordSkillConfirm );
 	RegisterCustomChild( (CWndBase*&)m_pWndLordInfo );
 	RegisterCustomChild( (CWndBase*&)m_pWndLordRPInfo );
-	RegisterCustomChild( (CWndBase*&)m_pWndPetAwakCancel );	
+	RegisterCustomChild( (CWndBase*&)m_pWndPetAwakCancel );
 	RegisterCustomChild( (CWndBase*&)m_pWndRoomList );
 	RegisterCustomChild( (CWndBase*&)m_pWndQuitRoom );
-	RegisterCustomChild( (CWndBase*&)m_pWndChangePetName );	
+	RegisterCustomChild( (CWndBase*&)m_pWndChangePetName );
 	RegisterCustomChild( (CWndBase*&)m_pWndUpgradeBase );
 	RegisterCustomChild( (CWndBase*&)m_pWndPiercing );
 	RegisterCustomChild( (CWndBase*&)m_pWndInvenRemoveItem );
@@ -523,8 +523,8 @@ void CWndMgr::InitSetItemTextColor( )
 
 	dwItemColor[FIRST_TC].dwBlessingWarning		= D3DCOLOR_XRGB( 255, 0, 0 );				// Goddess's blessing warning
 	dwItemColor[FIRST_TC].dwBarunaRunePiercing	= D3DCOLOR_XRGB( 0, 0, 255 );				// Varuna rune piercing
-	
-	
+
+
 	memcpy( &dwItemColor[SECOND_TC], &dwItemColor[FIRST_TC], sizeof( ToolTipItemTextColor ) );
 	memcpy( &dwItemColor[THIRD_TC], &dwItemColor[FIRST_TC], sizeof( ToolTipItemTextColor ) );
 	dwItemColor[SECOND_TC].dwName0				= D3DCOLOR_XRGB(  12, 144, 231 );
@@ -695,7 +695,7 @@ void CWndMgr::OnInitialUpdate()
 	{
 		FLSPrintf( filename, _countof( filename ), "Icon_ImgIncAni_%.2d.tga", i );
 		g_pEnchantTexArry[i] = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice,  MakePath( DIR_ICON, filename ), 0xffffffff );
-	}	
+	}
 }
 
 void CWndMgr::OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags)
@@ -789,8 +789,8 @@ void CWndMgr::OnDestroyChildWnd( CWndBase* pWndChild )
 	SAFE_DELETE( m_pWndTextBook );
 	SAFE_DELETE( m_pWndTextScroll );
 	SAFE_DELETE( m_pWndTextLetter );
-	
-}	
+
+}
 void CWndMgr::OpenTextBook( CWndBase* pWndParent , FLItemBase* pItemBase )
 {
 	SAFE_DELETE( m_pWndTextBook );
@@ -896,7 +896,7 @@ void CWndMgr::OpenTitle( BOOL bFirstTime )
 		g_dpCertified.DeleteDPObject();
 		g_dpLoginClient.DeleteDPObject();
 		g_DPlay.DeleteDPObject();
-		
+
 		if( g_pBipedMesh )
 		{
 			g_pBipedMesh->DeleteDeviceObjects();
@@ -908,9 +908,9 @@ void CWndMgr::OpenTitle( BOOL bFirstTime )
 		g_GuildMng.Clear();
 		g_GuildCombatMng.GuildCombatClear( 99 );
 		CPost::GetInstance()->Clear();
-		CCoupleHelper::Instance()->Clear();					
-		CRainbowRace::GetInstance()->m_dwRemainTime = 0;	
-		CPlayerDataCenter::GetInstance()->Clear();			
+		CCoupleHelper::Instance()->Clear();
+		CRainbowRace::GetInstance()->m_dwRemainTime = 0;
+		CPlayerDataCenter::GetInstance()->Clear();
 		GuildHouse->Clear();
 
 		SAFE_DELETE( m_pWndQuestQuickInfo );
@@ -938,7 +938,7 @@ void CWndMgr::OpenTitle( BOOL bFirstTime )
 void CWndMgr::OpenField()
 {
 	m_bAutoRun = FALSE;
-	
+
 	memset(g_Neuz.m_aSavedInven, 0, sizeof(g_Neuz.m_aSavedInven));
 	memset( g_bSlotSwitchAboutEquipItem, FALSE, sizeof( g_bSlotSwitchAboutEquipItem ) );
 
@@ -953,7 +953,7 @@ void CWndMgr::OpenField()
 	for( int i = 0; i < MAX_CHARACTER_SLOT; i++ )
 	{
 		if( g_Neuz.m_apPlayer[i] )
-			g_Neuz.m_apPlayer[i]->m_pModel = NULL; 
+			g_Neuz.m_apPlayer[i]->m_pModel = NULL;
 // Test start
 		SAFE_DELETE( g_Neuz.m_apPlayer[i] );
 // Test end
@@ -961,7 +961,7 @@ void CWndMgr::OpenField()
 
 	g_DialogMsg.ClearAllMessage();
 	SetWndRect( g_Neuz.GetDeviceRect() );
-	
+
 	m_aChatString.RemoveAll();
 	m_aChatColor.RemoveAll();
 	m_aChatStyle.RemoveAll();
@@ -993,10 +993,10 @@ void CWndMgr::OpenField()
 	// Even if the notice is set to not open, force it open if the date was updated
 	{
 		CFileStatus fileStatus;
-		
+
 		CString strFilter;
 		strFilter = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_NOTICE );
-		
+
 		if( CFile::GetStatus( "Client\\"+strFilter, fileStatus ) == TRUE )
 		{
 			if( g_Option.m_tNoticeTime != fileStatus.m_mtime.GetTime() )
@@ -1035,8 +1035,8 @@ void CWndMgr::CloseMessageBox()
 	SAFE_DELETE( m_pWndMessageBoxUpper );
 }
 
-BOOL CWndMgr::OpenCustomBox( LPCTSTR lpszMessage, CWndMessageBox* pWndMessageBox, CWndBase* pWndParent ) 
-{ 
+BOOL CWndMgr::OpenCustomBox( LPCTSTR lpszMessage, CWndMessageBox* pWndMessageBox, CWndBase* pWndParent )
+{
 	SAFE_DELETE( m_pWndMessageBox );
 	m_pWndMessageBox = pWndMessageBox;
 	pWndParent = this;
@@ -1044,13 +1044,13 @@ BOOL CWndMgr::OpenCustomBox( LPCTSTR lpszMessage, CWndMessageBox* pWndMessageBox
 	if(pWndMessageBox->Initialize( pWndParent ) == FALSE)
 	{
 		SAFE_DELETE( m_pWndMessageBox );
-		return TRUE; 
+		return TRUE;
 	}
 	return FALSE;
 }
 
-BOOL CWndMgr::OpenMessageBox( LPCTSTR lpszMessage, UINT nType, CWndBase* pWndParent ) 
-{ 
+BOOL CWndMgr::OpenMessageBox( LPCTSTR lpszMessage, UINT nType, CWndBase* pWndParent )
+{
 	SAFE_DELETE( m_pWndMessageBox );
 
 	m_pWndMessageBox = new CWndMessageBox;
@@ -1059,10 +1059,10 @@ BOOL CWndMgr::OpenMessageBox( LPCTSTR lpszMessage, UINT nType, CWndBase* pWndPar
 		pWndParent = this;
 	}
 
-	if( m_pWndMessageBox->Initialize( lpszMessage, pWndParent, nType ) == FALSE) 
-	{	
+	if( m_pWndMessageBox->Initialize( lpszMessage, pWndParent, nType ) == FALSE)
+	{
 		SAFE_DELETE( m_pWndMessageBox );
-		return FALSE; 
+		return FALSE;
 	}
 	return TRUE;
 }
@@ -1081,31 +1081,31 @@ BOOL CWndMgr::OpenMessageBoxWithTitle( LPCTSTR lpszMessage, const CString& strTi
 	return FALSE;
 }
 
-BOOL CWndMgr::OpenMessageBoxUpper( LPCTSTR lpszMessage, UINT nType, BOOL bPostLogoutMsg ) 
-{ 
+BOOL CWndMgr::OpenMessageBoxUpper( LPCTSTR lpszMessage, UINT nType, BOOL bPostLogoutMsg )
+{
 	CWndBase* pWndParent = NULL;
 	SAFE_DELETE( m_pWndMessageBoxUpper );
 	m_pWndMessageBoxUpper = new CWndMessageBoxUpper;
 	pWndParent = this;
-	if( m_pWndMessageBoxUpper->Initialize( lpszMessage, pWndParent, nType, bPostLogoutMsg ) == FALSE) 
+	if( m_pWndMessageBoxUpper->Initialize( lpszMessage, pWndParent, nType, bPostLogoutMsg ) == FALSE)
 	{
 		SAFE_DELETE( m_pWndMessageBoxUpper );
-		return TRUE; 
+		return TRUE;
 	}
 	return FALSE;
 }
-BOOL CWndMgr::OpenTaskBar() 
-{ 
+BOOL CWndMgr::OpenTaskBar()
+{
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 	{
 		if(m_pWndTaskBar)
 			return FALSE;
 
-		m_pWndTaskBar = new CWndTaskBar;	
-		if(m_pWndTaskBar->Initialize(this) == FALSE) 
+		m_pWndTaskBar = new CWndTaskBar;
+		if(m_pWndTaskBar->Initialize(this) == FALSE)
 		{
 			SAFE_DELETE( m_pWndTaskBar );
-			return TRUE; 
+			return TRUE;
 		}
 	}
 	else if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
@@ -1115,10 +1115,10 @@ BOOL CWndMgr::OpenTaskBar()
 		g_WndMng.EnableHUD( TRUE );
 	}
 
-	
+
 	return TRUE;
 }
-BOOL CWndMgr::OpenMenu() 
+BOOL CWndMgr::OpenMenu()
 {
 	if( m_pWndMenu )
 	{
@@ -1132,10 +1132,10 @@ BOOL CWndMgr::OpenMenu()
 		return FALSE;
 	}
 	m_pWndMenu = new CWndTaskMenu;
-	if( m_pWndMenu->Initialize( this ) == FALSE ) 
+	if( m_pWndMenu->Initialize( this ) == FALSE )
 	{
 		SAFE_DELETE( m_pWndMenu );
-		return TRUE; 
+		return TRUE;
 	}
 	return TRUE;
 }
@@ -1221,7 +1221,7 @@ void CWndMgr::__HotKeyChange(DWORD dwId, char *pch)
 			*pch = 'T';
 			break;
 		}
-	}	
+	}
 }
 
 void CWndMgr::AddAppletFunc( LPVOID pAppletFunc, DWORD dwIdApplet, LPCTSTR lpszAppletName, LPCTSTR pszIconName, LPCTSTR lpszAppletDesc, CHAR cHotkey )
@@ -1231,11 +1231,11 @@ void CWndMgr::AddAppletFunc( LPVOID pAppletFunc, DWORD dwIdApplet, LPCTSTR lpszA
 	pApplet->m_dwIdApplet  = dwIdApplet ;
 	pApplet->m_pAppletName = lpszAppletName;
 	pApplet->m_pAppletDesc = lpszAppletDesc;
-	pApplet->m_pszIconName = pszIconName; 
+	pApplet->m_pszIconName = pszIconName;
 #ifdef __Y_INTERFACE_VER3
 	__HotKeyChange( dwIdApplet, &cHotkey );
 #endif //__Y_INTERFACE_VER3
-	pApplet->m_cHotkey = cHotkey; 
+	pApplet->m_cHotkey = cHotkey;
 	m_mapAppletFunc.SetAt( dwIdApplet, pApplet );
 }
 CWndBase* CWndMgr::CreateApplet( DWORD dwIdApplet )
@@ -1253,7 +1253,7 @@ CWndBase* CWndMgr::CreateApplet( DWORD dwIdApplet )
 //sun: 12, Tutorial improvement
 		CWndGuideSystem* pWndGuide = NULL;
 		pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
-		if(pWndGuide && pWndGuide->IsVisible()) 
+		if(pWndGuide && pWndGuide->IsVisible())
 		{
 			if(pWndGuide->m_CurrentGuide.m_nVicCondition == OPEN_WINDOW && pWndGuide->m_CurrentGuide.m_nInput == (int)dwIdApplet)
 				pWndGuide->m_Condition.nOpenedWindowID = 1;
@@ -1265,7 +1265,7 @@ CWndBase* CWndMgr::CreateApplet( DWORD dwIdApplet )
 			pWndBase = (CWndNeuz*)(*pAppletFunc->m_pFunc)();
 			if( pWndBase )
 			{
-				if( pWndBase->Initialize( this, dwIdApplet ) == FALSE )  
+				if( pWndBase->Initialize( this, dwIdApplet ) == FALSE )
 				{
 					SAFE_DELETE( pWndBase );
 					return pWndBase;
@@ -1285,23 +1285,23 @@ CWndBase* CWndMgr::CreateApplet( DWORD dwIdApplet )
 						{
 							((CWndNeuz*)pWndBase)->SetSizeWnd();
 							pWndBase->SetWndRect( pWndRegInfo->rect );
-						}								
+						}
 						if( pWndRegInfo->dwWndSize == WSIZE_MAX )
 							((CWndNeuz*)pWndBase)->SetSizeMax();
 					}
 					else
 					{
 						CRect wndRect = pWndBase->GetWindowRect();
-						pWndBase->SetWndRect( 
-							CRect( 
-							pWndRegInfo->rect.left, 
-							pWndRegInfo->rect.top, 
-							pWndRegInfo->rect.left + wndRect.Width(), 
-							pWndRegInfo->rect.top + wndRect.Height() 
+						pWndBase->SetWndRect(
+							CRect(
+							pWndRegInfo->rect.left,
+							pWndRegInfo->rect.top,
+							pWndRegInfo->rect.left + wndRect.Width(),
+							pWndRegInfo->rect.top + wndRect.Height()
 							) );
-					}							
+					}
 				}
-			
+
 				m_mapWndApplet.SetAt( dwIdApplet, pWndBase );
 			}
 		}
@@ -1335,7 +1335,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 		if( pShortcut->m_dwId == APP_SKILL3 )
 #endif //__SKILL_UI16
 		{
-			CWndBase* pWndBase = (CWndBase*)g_WndMng.GetWndBase( APP_QUEITMWARNING );	
+			CWndBase* pWndBase = (CWndBase*)g_WndMng.GetWndBase( APP_QUEITMWARNING );
 			if( pWndBase )
 				return;			// If it is a skill confirmation window, the skill window cannot be closed.
 
@@ -1356,7 +1356,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 				return;
 			}
 		}
-		
+
 		if( pShortcut->m_dwId == APP_QUIT)
 		{
 			OpenCustomBox( NULL, new CWndQuit );
@@ -1392,7 +1392,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 					CreateApplet( APP_PARTY_QUICK );
 				}
 			}
-			else if(pWndParty != NULL && pWndPartyQuick != NULL) 
+			else if(pWndParty != NULL && pWndPartyQuick != NULL)
 			{
 				if(pWndParty && pWndPartyQuick)//If all Party windows exist, destroy all PARTY windows.
 				{
@@ -1406,12 +1406,12 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 				if(pWndParty != NULL)
 				{
 					pWndParty->Destroy();
-					SetFocus();	
+					SetFocus();
 				}
 				else if(pWndPartyQuick != NULL)
 				{
 					pWndPartyQuick->Destroy();
-					SetFocus();	
+					SetFocus();
 				}
 			}
 		}
@@ -1420,7 +1420,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 			CWndHelperWebBox* pBox = ( CWndHelperWebBox* ) g_WndMng.GetApplet( APP_WEBBOX2 );
 			if( !pBox )
 				pBox = (CWndHelperWebBox*)g_WndMng.CreateApplet( APP_WEBBOX2 );
-				
+
 			pBox->SetMode( CWndHelperWebBox::WMODE_HELPER );
 		}
 		else if ( APP_WEBBOX2 == pShortcut->m_dwId )
@@ -1505,14 +1505,14 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 			if( bAble )	// Sent only when success is determined.
 			{
 				FLItemElem* pItemElem = ( FLItemElem* )pItemBase;
-		
+
 				if( g_WndMng.GetWndBase( APP_DIALOG_EX ) ||
 					g_WndMng.GetWndBase( APP_DIALOG ) ||
 					g_WndMng.GetWndBase( APP_DIALOG_EVENT ) ||
 					g_WndMng.GetWndBase( APP_INVEN_REMOVE_ITEM )||
 					g_WndMng.GetWndBase( APP_MAP_TELEPORT ))
 				{
-					g_WndMng.PutString( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_USE), NULL, 0xffff0000 );				
+					g_WndMng.PutString( prj.GetText(TID_GAME_GUILDCOMBAT_NOT_USE), NULL, 0xffff0000 );
 				}
 				else if( g_WndMng.GetWndBase( APP_SHOP_ )  ||
 					g_WndMng.GetWndBase( APP_BANK )  ||
@@ -1521,8 +1521,8 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 					g_WndMng.GetWndBase( APP_VENDOR_REVISION ))
 				{
 					g_WndMng.PutString( prj.GetText(TID_GAME_TRADELIMITUSING), NULL, prj.GetTextColor(TID_GAME_TRADELIMITUSING) );
-				}			
-				else 
+				}
+				else
 				{
 					if( pItemElem != NULL )
 					{
@@ -1561,7 +1561,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 								if( !CheckConfirm( pItemBase ) )		//gmpbigsun: Handles checks etc. before sending the packet
 									g_DPlay.SendDoUseItem( MAKELONG( 0, pItemBase->m_dwObjId ), dwObjId, nPart );
 							}
-						}					
+						}
 					}
 				}
 			}
@@ -1596,10 +1596,10 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 									{
 										continue;
 									}
-									if( ptr->GetId() == pShortcut->m_dwId )	
+									if( ptr->GetId() == pShortcut->m_dwId )
 										dwSkillTimeTmp = ptr->GetTotal();
 								}
-								if( dwSkillTimeTmp == 0 
+								if( dwSkillTimeTmp == 0
 									|| g_pPlayer->HasBuff( BUFF_ITEM, ITEM_INDEX( 26539, II_SYS_SYS_SCR_PARTYSKILLUP01 ) )
 									|| g_pPlayer->HasBuff( BUFF_ITEM, ITEM_INDEX( 26540, II_SYS_SYS_SCR_PARTYSKILLUP02 ) )
 									|| g_pPlayer->HasBuff( BUFF_ITEM, ITEM_INDEX( 20297, II_SYS_SYS_SCR_PARTYSKILLUP01_01 ) ) )
@@ -1682,7 +1682,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 				}
 				break;
 		};
-		
+
 	}
 	else if( pShortcut->m_dwShortcut == SHORTCUT_MOTION )
 	{
@@ -1700,7 +1700,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 		bool fBehavior	= false;
 		if( pShortcut->m_dwId == MOT_BASE_PICKUP )
 			g_pPlayer->DoPickupItemAround();
-		else		
+		else
 		if( pShortcut->m_dwId == MOT_BASE_BATTLE )
 		{
 			if( g_pPlayer->m_pActMover->IsStateFlag( OBJSTAF_COMBAT ) ) {
@@ -1720,7 +1720,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 		{
 			if( g_pPlayer->m_pActMover->IsStateFlag( OBJSTAF_SIT ) ) {	// When sitting
 				if( FALSE == g_pPlayer->m_pActMover->IsActJump() &&
-					FALSE == g_pPlayer->m_pActMover->IsActAttack() && 
+					FALSE == g_pPlayer->m_pActMover->IsActAttack() &&
 					FALSE == g_pPlayer->m_pActMover->IsActDamage() &&
 					FALSE == g_pPlayer->m_pActMover->IsAction() &&
 					!( g_pPlayer->m_dwReqFlag & REQ_USESKILL ) )
@@ -1730,7 +1730,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 			}
 			else {
 				if( FALSE == g_pPlayer->m_pActMover->IsActJump() &&
-					FALSE == g_pPlayer->m_pActMover->IsActAttack() && 
+					FALSE == g_pPlayer->m_pActMover->IsActAttack() &&
 					FALSE == g_pPlayer->m_pActMover->IsActDamage() &&
 					FALSE == g_pPlayer->m_pActMover->IsAction() &&
 					!( g_pPlayer->m_dwReqFlag & REQ_USESKILL ) )
@@ -1738,7 +1738,7 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 					g_DPlay.SendMotion( OBJMSG_SITDOWN );
 				}
 			}
-		} 
+		}
 		else
 		if( pShortcut->m_dwId == MOT_BASE_COLLECT )
 		{
@@ -1851,14 +1851,14 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 				}
 			}
 		}
-				
-		if( fBehavior ) 
+
+		if( fBehavior )
 		{
 			g_DPlay.SendEndSkillQueue();
 			g_pPlayer->ClearDest();
 			g_WorldMng()->SetObjFocus( NULL );
 			g_DPlay.SendPlayerBehavior();
-		}			
+		}
 	}
 	else
 	if( pShortcut->m_dwShortcut == SHORTCUT_OBJECT )
@@ -1870,29 +1870,29 @@ void CWndMgr::ObjectExecutor( LPSHORTCUT pShortcut )
 			g_WndMng.OpenMessage( pShortcut->m_szString );
 
 
-			
+
 
 			/*
 			if( pObj->GetType() == OT_MOVER )
 			{
 				CMover* pMover = (CMover*) pObj;
-				// >If it is oneself, status window  
+				// >If it is oneself, status window
 				if( pMover == g_Neuz.m_pPlayer )
 				{
 					CreateApplet( APP_EQUIPMENT );
 				}
 				elseaaaaaaaaaaaaaaa
-				// >If NPC, dialog or combat 
+				// >If NPC, dialog or combat
 				if( pMover->IsNPC() )
 				{
 					g_World.SetObjFocus( pMover );
 					CMover* pMover = (CMover*) pObj;
-					g_WndMng.CreateApplet( APP_DIALOG ); 					
-					
+					g_WndMng.CreateApplet( APP_DIALOG );
+
 
 				}
 				else
-				// >If player, send a message 
+				// >If player, send a message
 				{
 
 				}
@@ -1941,15 +1941,15 @@ void CWndMgr::OnDraw( C2DRender* p2DRender )
 
 
 /*
-BOOL CWndMgr::WndMessageBoxToTitle(CString strMessage) 
-{ 
+BOOL CWndMgr::WndMessageBoxToTitle(CString strMessage)
+{
 	if(m_pWndMessageBox) delete m_pWndMessageBox;
 	m_pWndMessageBox = new CWndToTitleBox;
-	if(m_pWndMessageBox->Initialize(strMessage,this) == FALSE) 
+	if(m_pWndMessageBox->Initialize(strMessage,this) == FALSE)
 	{
 		delete m_pWndMessageBox;
 		m_pWndMessageBox = NULL;
-		return TRUE; 
+		return TRUE;
 	}
 	return FALSE;
 }
@@ -2039,14 +2039,14 @@ bool CWndMgr::IsDontDestroy( DWORD dwWndId )
 	{
 		return true;
 	}
-	
+
 	return false;
 }
 
 
 //---------------------------------------------------------------------------------------------
 // Processing
-// param	: void 
+// param	: void
 // return	: success / failure
 //---------------------------------------------------------------------------------------------
 BOOL CWndMgr::Process()
@@ -2064,11 +2064,11 @@ BOOL CWndMgr::Process()
 
 	CWndRegVend*	pWndRegVend( (CWndRegVend*)g_WndMng.GetWndBase(APP_VENDOREX_SELL) );
 	CWndRegVend*	pWndVendorBuy( (CWndRegVend*)g_WndMng.GetWndBase(APP_VENDOREX_BUY) );
-	
+
 	if( pWndRegVend ||
 		pWndVendorBuy )
 		return CWndBase::Process();
-	
+
 	const PFLSHORTCUTKEY_CONTROL	pShortcutKey_Control( g_xKeyManager->GetShortcutKey_Control() );
 	const PFLSHORTCUTKEY_SYSTEM		pShortcutKey_System( g_xKeyManager->GetShortcutKey_System() );
 
@@ -2081,14 +2081,14 @@ BOOL CWndMgr::Process()
 
 			CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 			CWorldMap* pWorldMap = CWorldMap::GetInstance();
-			
+
 			if( pWndWorld && pWndWorld->IsViewMap() && pWorldMap )
 			{
 				pWndWorld->SetViewMap(FALSE);
 				pWorldMap->DeleteWorldMap();
 				return CWndBase::Process();
 			}
-		
+
 			if( g_pPlayer->IsDie() )
 			{
 				if( m_pWndRevival == NULL )
@@ -2167,7 +2167,7 @@ BOOL CWndMgr::Process()
 						if( CWndBase::m_GlobalShortcut.IsEmpty() )
 						{
 							CWndBase* pWndBase = g_WndMng.GetWndBase();
-							
+
 							if( pWndBase )
 							{
 								LPWNDAPPLET lpWndApplet = pWndBase->GetWndApplet();
@@ -2232,7 +2232,7 @@ BOOL CWndMgr::Process()
 				}
 			}
 		}
-		
+
 		if( !CSecretRoomMng::GetInstance()->IsInTheSecretRoom( g_pPlayer ) )
 		{
 			if(m_pWndSecretRoomQuick)
@@ -2376,7 +2376,7 @@ BOOL CWndMgr::Process()
 					g_bKeyTable[ pShortcutKey_System->Key1 ] = 0;
 					ObjectExecutor( SHORTCUT_APPLET, APP_HELPER_HELP );
 				}
-				
+
 				if( g_bKeyTable[ pShortcutKey_System->Key0 ] )
 				{
 					g_bKeyTable[ pShortcutKey_System->Key0 ] = 0;
@@ -2408,7 +2408,7 @@ BOOL CWndMgr::Process()
 			pWndPartyQuick->Destroy();
 			SetFocus();
 		}
-	}		
+	}
 	return CWndBase::Process();
 }
 void CWndMgr::SetPlayer( CMover* pMover )
@@ -2430,7 +2430,7 @@ void CWndMgr::SetPlayer( CMover* pMover )
 		if( pWndBase = GetApplet( APP_SKILL3 ) )
 			( (CWndSkillTreeEx*)pWndBase )->InitItem( pMover->GetJob(), pMover->m_aJobSkill );
 #endif //__SKILL_UI16
-		
+
 		switch(_GetContentState(CT_NEW_INVENTORY))
 		{
 		case CS_VER1:
@@ -2450,7 +2450,7 @@ void CWndMgr::SetPlayer( CMover* pMover )
 					{
 						( (CWndInventory*)pWndBase )->m_dwEnchantWaitTime = 0xffffffff;	// Fixed neuz crash when replacing during refining
 						( (CWndInventory*)pWndBase )->m_wndItemCtrl_[i].InitItem( &pMover->m_Inventory, APP_INVENTORY );
-					}			
+					}
 				}
 
 			}
@@ -2478,7 +2478,7 @@ void CWndMgr::SetPlayer( CMover* pMover )
 		m_bLock = TRUE;
 		CMover* pMoverTarget = (CMover*)g_WorldMng.Get()->GetObjFocus() ;
 		if( !(pMoverTarget && CMover::GetActiveMover()->m_pActMover->IsFly()) ) {
-			FLOAT fAngle = CMover::GetActiveMover()->GetAngle(); 
+			FLOAT fAngle = CMover::GetActiveMover()->GetAngle();
 			m_fRotx=-fAngle;
 		}
 		*/
@@ -2510,7 +2510,7 @@ void CWndMgr::SetPlayer( CMover* pMover )
 		}
 
 	}
-	else 
+	else
 	{
 #ifdef __SKILL_UI16
 		if(( pWndBase = GetApplet( APP_SKILL4 ) ))
@@ -2522,7 +2522,7 @@ void CWndMgr::SetPlayer( CMover* pMover )
 		if(( pWndBase = GetApplet( APP_GAUGE ) ))
 			SAFE_DELETE( ( (CWndStatus*)pWndBase )->m_pModel );
 
-		
+
 		switch(_GetContentState(CT_NEW_INVENTORY))
 		{
 		case CS_VER1:
@@ -2601,7 +2601,7 @@ void CWndMgr::WordChange( CString& rString )
 	for( std::map<std::string, std::string>::iterator it = prj.m_mapNonalphaFilter.begin(); it != prj.m_mapNonalphaFilter.end(); ++it )
 	{
 		CString str		= it->first.c_str();
-		if( g_Option.m_nSlangWord == 1 ) 
+		if( g_Option.m_nSlangWord == 1 )
 		{
 			TCHAR	szWord[256]	= { 0,};
 			memset( szWord, '*', str.GetLength() );
@@ -2620,7 +2620,7 @@ void CWndMgr::ParsingChat( CString string )
 //sun: 12, Tutorial improvement
 	CWndGuideSystem* pWndGuide = NULL;
 	pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
-	if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.strInput.Format("%s", string.GetString()); 
+	if(pWndGuide && pWndGuide->IsVisible()) pWndGuide->m_Condition.strInput.Format("%s", string.GetString());
 
 	string.TrimLeft( ' ' );
 	if( string.IsEmpty() == TRUE )
@@ -2683,7 +2683,7 @@ void CWndMgr::ParsingChat( CString string )
 			CWndChat* pWndChat = ( CWndChat* )g_WndMng.GetWndBase( APP_COMMUNICATION_CHAT );
 			if( !pWndChat )
 				return;
-			
+
 			string.Empty();
 			pWndChat->m_kTempHLData_Send.reset();
 			return;
@@ -2707,7 +2707,7 @@ void CWndMgr::ParsingChat( CString string )
 			pWndChat->m_kTempHLData_Send.reset();
 			return;
 		}
-	
+
 		//gmpbigsun( 20111213 ) Removed
 		if( nStart > 0 )
 		{
@@ -2742,7 +2742,7 @@ void CWndMgr::ParsingChat( CString string )
 				--nloop;
 			}
 		}
-		
+
 		if( nEnd - nStart > 100 )	//Too long
 		{
 			string.Empty();
@@ -2772,7 +2772,7 @@ void CWndMgr::ParsingChat( CString string )
 			ParsingCommand( string.LockBuffer(), g_pPlayer );
 			string.UnlockBuffer();
 		}
-		else 
+		else
 		{
 			if( m_timerBanning.IsTimeOut() == FALSE )
 			{
@@ -2931,7 +2931,7 @@ m_bChatSay
 m_bChatParty
 m_bChatGuild
 */
-//DWORD g_Option.m_dwChatFilter = CHATSTY_GENERAL | CHATSTY_HELP | 
+//DWORD g_Option.m_dwChatFilter = CHATSTY_GENERAL | CHATSTY_HELP |
 //	CHATSTY_SYSTEM | CHATSTY_GAME | CHATSTY_CLIENTMSG;
 void CWndMgr::PutString( LPCTSTR lpszString, CObj* pObj, DWORD dwColor, DWORD dwChatStyle, DWORD dwPStyle )
 {
@@ -2940,8 +2940,8 @@ void CWndMgr::PutString( LPCTSTR lpszString, CObj* pObj, DWORD dwColor, DWORD dw
 	DWORD dwStyle = 0;
 
 	dwPStyle = PS_USE_MACRO;
-	
-	// Text Message Style 
+
+	// Text Message Style
 	#define TMS_CLIENT   0x00000001
 	#define TMS_DIALOG   0x00000002
 	#define TMS_CAPTION  0x00000004
@@ -2959,32 +2959,32 @@ void CWndMgr::PutString( LPCTSTR lpszString, CObj* pObj, DWORD dwColor, DWORD dw
 	}
 	BOOL  bChatLog = TRUE;
 	DWORD dwChatFilter = g_Option.m_dwChatFilter[ nChannel ];
-	if( ( dwChatFilter & CHATSTY_GENERAL       ) == dwChatStyle ) 
-		{ dwStyle |= TMS_CHAT; bChatLog = FALSE; } 
-	if( ( dwChatFilter & CHATSTY_WHISPER       ) == dwChatStyle ) 
-		{ dwStyle |= TMS_CHAT; bChatLog = FALSE; } 
-	if( ( dwChatFilter & CHATSTY_SHOUT         ) == dwChatStyle ) 
-		{ dwStyle |= TMS_CHAT; bChatLog = FALSE; } 
-	if( ( dwChatFilter & CHATSTY_PARTY         ) == dwChatStyle ) 
-		{ dwStyle |= TMS_CHAT; bChatLog = FALSE; } 
-	if( ( dwChatFilter & CHATSTY_GUILD         ) == dwChatStyle ) 
-		{ dwStyle |= TMS_CHAT; bChatLog = FALSE; } 
+	if( ( dwChatFilter & CHATSTY_GENERAL       ) == dwChatStyle )
+		{ dwStyle |= TMS_CHAT; bChatLog = FALSE; }
+	if( ( dwChatFilter & CHATSTY_WHISPER       ) == dwChatStyle )
+		{ dwStyle |= TMS_CHAT; bChatLog = FALSE; }
+	if( ( dwChatFilter & CHATSTY_SHOUT         ) == dwChatStyle )
+		{ dwStyle |= TMS_CHAT; bChatLog = FALSE; }
+	if( ( dwChatFilter & CHATSTY_PARTY         ) == dwChatStyle )
+		{ dwStyle |= TMS_CHAT; bChatLog = FALSE; }
+	if( ( dwChatFilter & CHATSTY_GUILD         ) == dwChatStyle )
+		{ dwStyle |= TMS_CHAT; bChatLog = FALSE; }
 	if( ( dwChatFilter & CHATSTY_ALL			) == dwChatStyle )
 	{dwStyle |= TMS_CHAT; bChatLog = FALSE;	}
 
 	DWORD dwChatFilterEtc = g_Option.m_dwChatFilterEtc;
-	if( ( dwChatFilterEtc & CHATSTY_SYSTEM_CLIENT ) && ( dwChatStyle == CHATSTY_SYSTEM ) ) 
+	if( ( dwChatFilterEtc & CHATSTY_SYSTEM_CLIENT ) && ( dwChatStyle == CHATSTY_SYSTEM ) )
 	{ dwStyle |= TMS_CLIENT; dwChatStyle = CHATSTY_SYSTEM_CHAT; }
-	if( ( dwChatFilterEtc & CHATSTY_SYSTEM_CHAT   ) && ( dwChatStyle == CHATSTY_SYSTEM ) ) 
+	if( ( dwChatFilterEtc & CHATSTY_SYSTEM_CHAT   ) && ( dwChatStyle == CHATSTY_SYSTEM ) )
 	{ dwStyle |= TMS_CHAT  ; dwChatStyle = CHATSTY_SYSTEM_CHAT; }
-	if( ( dwChatFilterEtc & CHATSTY_HELP_CLIENT   ) && ( dwChatStyle == CHATSTY_HELP   ) ) 
-	{ dwStyle |= TMS_CLIENT; dwChatStyle = CHATSTY_HELP_CHAT  ; }   
-	if( ( dwChatFilterEtc & CHATSTY_HELP_CHAT     ) && ( dwChatStyle == CHATSTY_HELP   ) ) 
-	{ dwStyle |= TMS_CHAT  ; dwChatStyle = CHATSTY_HELP_CHAT  ; }  
-	if( ( dwChatFilterEtc & CHATSTY_GAME_CLIENT   ) && ( dwChatStyle == CHATSTY_GAME   ) ) 
-	{ dwStyle |= TMS_CLIENT; dwChatStyle = CHATSTY_GAME_CHAT  ; }  
-	if( ( dwChatFilterEtc & CHATSTY_GAME_CHAT     ) && ( dwChatStyle == CHATSTY_GAME   ) ) 
-	{ dwStyle |= TMS_CHAT  ; dwChatStyle = CHATSTY_GAME_CHAT  ; } 
+	if( ( dwChatFilterEtc & CHATSTY_HELP_CLIENT   ) && ( dwChatStyle == CHATSTY_HELP   ) )
+	{ dwStyle |= TMS_CLIENT; dwChatStyle = CHATSTY_HELP_CHAT  ; }
+	if( ( dwChatFilterEtc & CHATSTY_HELP_CHAT     ) && ( dwChatStyle == CHATSTY_HELP   ) )
+	{ dwStyle |= TMS_CHAT  ; dwChatStyle = CHATSTY_HELP_CHAT  ; }
+	if( ( dwChatFilterEtc & CHATSTY_GAME_CLIENT   ) && ( dwChatStyle == CHATSTY_GAME   ) )
+	{ dwStyle |= TMS_CLIENT; dwChatStyle = CHATSTY_GAME_CHAT  ; }
+	if( ( dwChatFilterEtc & CHATSTY_GAME_CHAT     ) && ( dwChatStyle == CHATSTY_GAME   ) )
+	{ dwStyle |= TMS_CHAT  ; dwChatStyle = CHATSTY_GAME_CHAT  ; }
 	BOOL bRecord = TRUE; // Always record. Let's remove this variable later.
 
 	CWndChat* pWndChat = (CWndChat*)g_WndMng.GetWndBase( APP_COMMUNICATION_CHAT );
@@ -2994,7 +2994,7 @@ void CWndMgr::PutString( LPCTSTR lpszString, CObj* pObj, DWORD dwColor, DWORD dw
 	//  Exception handling ( what was decided in the possible situation may be invalidated here )
 	//
 	if( pObj == NULL ) // No speech bubble if the object is null
-		dwStyle &= ~TMS_DIALOG; 
+		dwStyle &= ~TMS_DIALOG;
 	else
 	if( pObj->GetType() == OT_MOVER )
 	{
@@ -3014,9 +3014,9 @@ void CWndMgr::PutString( LPCTSTR lpszString, CObj* pObj, DWORD dwColor, DWORD dw
 
 		if( ( (CMover*)pObj )->GetWorld() && ( (CMover*)pObj )->GetWorld()->GetID() == WI_WORLD_QUIZ && ( ( (CMover*)pObj )->m_dwMode & QUIZ_RENDER_SKIP_MODE ) )
 			dwStyle &= ~TMS_DIALOG;
-	}		
+	}
 	/*******************************************
-	    >Output 
+	    >Output
 	*/
 	// Client message
 	if( dwStyle & TMS_CLIENT )
@@ -3036,7 +3036,7 @@ void CWndMgr::PutString( LPCTSTR lpszString, CObj* pObj, DWORD dwColor, DWORD dw
 			m_aChatColor.RemoveAt( 0, 250 );
 			m_aChatStyle.RemoveAt( 0, 250 );
 		}
-		
+
 		m_aChatString.Add( strChat );
 		m_aChatColor.Add( dwColor );
 		m_aChatStyle.Add( dwChatStyle );
@@ -3045,7 +3045,7 @@ void CWndMgr::PutString( LPCTSTR lpszString, CObj* pObj, DWORD dwColor, DWORD dw
 	{
 		if( pWndChat )
 			pWndChat->PutString( strChat, dwColor, dwPStyle );
-	}		
+	}
 	// Caption message
 	if( dwStyle & TMS_CAPTION )
 	{
@@ -3053,7 +3053,7 @@ void CWndMgr::PutString( LPCTSTR lpszString, CObj* pObj, DWORD dwColor, DWORD dw
 		if( g_xFlyffConfig->GetMainLanguage() != LANG_JAP )
 			g_Caption1.AddCaption( lpszString, pWndWorld->m_pFontAPITitle );
 		else
-			g_Caption1.AddCaption( lpszString, NULL );		
+			g_Caption1.AddCaption( lpszString, NULL );
 	}
 
 	// Dialog message
@@ -3102,18 +3102,18 @@ void CWndMgr::PutToolTip_Skill( DWORD dwSkill, DWORD dwLevel, CPoint point, CRec
 	else
 		string.Format( "#b#cff2fbe6d%s#nb#nc", pSkillProp->szName );
 	char statebuf[30] = {0,};
-	if( pAddSkillProp->nReqMp != 0xffffffff )	
+	if( pAddSkillProp->nReqMp != 0xffffffff )
 	{
 		FLSPrintf( statebuf, _countof( statebuf ), "\nMP : %d", g_pPlayer->GetReqMp( pAddSkillProp->nReqMp ) );
 		string += statebuf;
 	}
-	if( pAddSkillProp->nReqFp != 0xffffffff )	
+	if( pAddSkillProp->nReqFp != 0xffffffff )
 	{
 		FLSPrintf( statebuf, _countof( statebuf ), "\nFP : %d", g_pPlayer->GetReqFp( pAddSkillProp->nReqFp ) );
 		string += statebuf;
 	}
-	
-	
+
+
 
 	if( pSkillProp->dwReqSkill1 != NULL_ID )
 	{
@@ -3132,7 +3132,7 @@ void CWndMgr::PutToolTip_Skill( DWORD dwSkill, DWORD dwLevel, CPoint point, CRec
 	if( pSkillProp->dwReqSkill2 != NULL_ID )
 	{
 		LPSKILL pskill = g_pPlayer->GetSkill(pSkillProp->dwReqSkill2);
-		
+
 		if( pskill )
 		{
 			strstr.Format( prj.GetText(TID_GAME_SKILLDIS), pskill->GetProp()->szName, pSkillProp->dwReqSkillLevel2 );
@@ -3158,7 +3158,7 @@ void CWndMgr::PutToolTip_Skill( DWORD dwSkill, DWORD dwLevel, CPoint point, CRec
 		string += "\n";
 		string += pSkillProp->szCommand;
 	}
-	
+
 	int nSkillIdx = g_pPlayer->GetSkillIdx( dwSkill );
 
 	if( nSkillIdx != -1 )
@@ -3172,29 +3172,29 @@ void CWndMgr::PutToolTip_Skill( DWORD dwSkill, DWORD dwLevel, CPoint point, CRec
 			string += str;
 		}
 	}
-	
+
 	CEditString strEdit;
 	strEdit.SetParsingString( string );
-	
+
 	g_toolTip.PutToolTip( dwSkill, strEdit, *pRect, point, 0 );
 }
 void CWndMgr::PutToolTip_Troupe( DWORD dwSkill, CPoint point, CRect* pRect )
 {
 	SkillProp* pSkillProp = prj.GetPartySkill( dwSkill );
-	
+
 	if( pSkillProp == NULL )
 		return;
-	
+
 	CString string;
 	string.Format( "#b#cff2fbe6d%s#nb#nc", pSkillProp->szName );
 
 	char statebuf[30] = {0,};
-	if( pSkillProp->dwReqMp_ != 0xffffffff )	
+	if( pSkillProp->dwReqMp_ != 0xffffffff )
 	{
 		FLSPrintf( statebuf, _countof( statebuf ), "\nMP : %d", pSkillProp->dwReqMp_ );
 		string += statebuf;
 	}
-	if( pSkillProp->dwReqFp_ != 0xffffffff )	
+	if( pSkillProp->dwReqFp_ != 0xffffffff )
 	{
 		FLSPrintf( statebuf, _countof( statebuf ), "\nFP : %d", pSkillProp->dwReqFp_ );
 		string += statebuf;
@@ -3207,13 +3207,13 @@ void CWndMgr::PutToolTip_Troupe( DWORD dwSkill, CPoint point, CRect* pRect )
 	}
 	CEditString strEdit;
 	strEdit.SetParsingString( string );
-	
+
 	g_toolTip.PutToolTip( dwSkill, strEdit, *pRect, point, 0 );
 }
 void CWndMgr::PutToolTip_Item( DWORD dwType, DWORD dwId, CPoint point, CRect* pRect, int flag )
 {
 	FLItemBase* pItemBase = g_pPlayer->GetItemId( dwId );
-	
+
 	if( pItemBase )
 		PutToolTip_Item( pItemBase, point, pRect, flag );
 }
@@ -3224,9 +3224,9 @@ struct DST_STRING
 	int nNameIndex;
 };
 
-static DST_STRING g_DstString[] = 
+static DST_STRING g_DstString[] =
 {
-	DST_STR                     , TID_TOOLTIP_STR, 
+	DST_STR                     , TID_TOOLTIP_STR,
 	DST_DEX                     , TID_TOOLTIP_DEX,
 	DST_INT                     , TID_TOOLTIP_INT,
 	DST_STA                     , TID_TOOLTIP_STA,
@@ -3235,12 +3235,12 @@ static DST_STRING g_DstString[] =
 	DST_ABILITY_MAX             , TID_TOOLTIP_ABILITYMAX,
 	DST_ATTACKSPEED             , TID_TOOLTIP_ATKSPEED,
 	DST_ADJDEF                  , TID_TOOLTIP_DEFENCE,
-	DST_RESIST_MAGIC            , TID_TOOLTIP_DEFMAGIC, 
+	DST_RESIST_MAGIC            , TID_TOOLTIP_DEFMAGIC,
 	DST_RESIST_ELECTRICITY      , TID_TOOLTIP_DEFELECTRICITY,
 	DST_RESIST_ALL              , TID_TOOLTIP_DEFALLELEMETAL,
 	DST_RESIST_FIRE             , TID_TOOLTIP_DEFFIFE,
 	DST_RESIST_WIND             , TID_TOOLTIP_DEFWIND,
-	DST_RESIST_WATER            , TID_TOOLTIP_DEFWATER, 
+	DST_RESIST_WATER            , TID_TOOLTIP_DEFWATER,
 	DST_RESIST_EARTH            , TID_TOOLTIP_DEFEARTH,
 	DST_HP_MAX                  , TID_TOOLTIP_MAXHP,
 	DST_MP_MAX                  , TID_TOOLTIP_MAXMP,
@@ -3254,16 +3254,16 @@ static DST_STRING g_DstString[] =
 	DST_HP_RECOVERY_RATE        , TID_TOOLTIP_HPRECOVERYRATE,
 	DST_MP_RECOVERY_RATE        , TID_TOOLTIP_MPRECOVERYRATE,
 	DST_FP_RECOVERY_RATE        , TID_TOOLTIP_FPRECOVERYRATE,
-	DST_ALL_RECOVERY			, TID_TOOLTIP_ALL_RECOVERY,		
+	DST_ALL_RECOVERY			, TID_TOOLTIP_ALL_RECOVERY,
 	DST_ALL_RECOVERY_RATE		, TID_TOOLTIP_ALL_RECOVERY_RATE,
-	DST_KILL_HP					, TID_TOOLTIP_KILL_HP,		
-	DST_KILL_MP					, TID_TOOLTIP_KILL_MP,					
-	DST_KILL_FP					, TID_TOOLTIP_KILL_FP,					
-	DST_KILL_ALL				, TID_TOOLTIP_KILL_ALL,				
+	DST_KILL_HP					, TID_TOOLTIP_KILL_HP,
+	DST_KILL_MP					, TID_TOOLTIP_KILL_MP,
+	DST_KILL_FP					, TID_TOOLTIP_KILL_FP,
+	DST_KILL_ALL				, TID_TOOLTIP_KILL_ALL,
 	DST_KILL_HP_RATE			, TID_TOOLTIP_KILL_HP_RATE,
-	DST_KILL_MP_RATE			, TID_TOOLTIP_KILL_MP_RATE,			
-	DST_KILL_FP_RATE			, TID_TOOLTIP_KILL_FP_RATE,			
-	DST_KILL_ALL_RATE			, TID_TOOLTIP_KILL_ALL_RATE,			
+	DST_KILL_MP_RATE			, TID_TOOLTIP_KILL_MP_RATE,
+	DST_KILL_FP_RATE			, TID_TOOLTIP_KILL_FP_RATE,
+	DST_KILL_ALL_RATE			, TID_TOOLTIP_KILL_ALL_RATE,
 	DST_ALL_DEC_RATE			, TID_TOOLTIP_ALL_DEC_RATE,
 	DST_ADJ_HITRATE             , TID_TOOLTIP_HITRATE,
 	DST_CHR_DMG                 , TID_TOOLTIP_CHRDMG,
@@ -3278,7 +3278,7 @@ static DST_STRING g_DstString[] =
 	DST_ADDMAGIC				, TID_GAME_TOOLTIPCONDITIONRATE,
 	DST_ADJDEF_RATE				, TID_TOOLTIP_DST_ADJDEF_RATE,
 	DST_HP_MAX_RATE				, TID_TOOLTIP_DST_HP_MAX_RATE,
-	DST_MP_MAX_RATE				, TID_TOOLTIP_DST_MP_MAX_RATE, 
+	DST_MP_MAX_RATE				, TID_TOOLTIP_DST_MP_MAX_RATE,
 	DST_FP_MAX_RATE				, TID_TOOLTIP_DST_FP_RATE,
 	DST_CHR_CHANCECRITICAL		, TID_TOOLTIP_DST_CRITICAL_RATE,
 	DST_CHR_WEAEATKCHANGE		, TID_TOOLTIP_DST_CHR_WEAEATKCHANGE,
@@ -3320,7 +3320,7 @@ static DST_STRING g_DstString[] =
 	DST_BOWMASTER_DMG,				TID_TOOLTIP_DST_BOWMASTER_DMG,
 	DST_KNUCKLEMASTER_DMG,			TID_TOOLTIP_DST_KNUCKLEMASTER_DMG,
 	DST_HAWKEYE_RATE,				TID_TOOLTIP_DST_HAWKEYE,
-	DST_RESIST_MAGIC_RATE,			TID_TOOLTIP_DEFMAGIC_RATE, 
+	DST_RESIST_MAGIC_RATE,			TID_TOOLTIP_DEFMAGIC_RATE,
 
 	DST_GIFTBOX,					TID_TOOLTIP_DST_GIFTBOX,
 
@@ -3331,7 +3331,7 @@ static DST_STRING g_DstString[] =
 	DST_STOP_MOVEMENT,				TID_GAME_TOOLTIP_MOVEMENT1,
 	DST_IMMUNITY,					TID_GAME_TOOLTIP_IMMUNITY1,
 	DST_IGNORE_DMG_PVP,				TID_MMI_ABSOLUTEBERRIER01,
-	
+
 	DST_TAKE_PVP_DMG_PHYSICAL_RATE, 		TID_TOOLTIP_TAKE_PVP_DMG_PHYSICAL_RATE,
 	DST_TAKE_PVP_DMG_MAGIC_RATE,			TID_TOOLTIP_TAKE_PVP_DMG_MAGIC_RATE,
 	DST_TAKE_PVE_DMG_PHYSICAL_RATE, 		TID_TOOLTIP_TAKE_PVE_DMG_PHYSICAL_RATE,
@@ -3354,23 +3354,23 @@ static DST_STRING g_DstString[] =
 	DST_GIVE_DMG_RATE_ENEMY_LOOT,			TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_LOOT,
 	DST_GIVE_DMG_RATE_ENEMY_SETSTONE,		TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_SETSTONE,
 	DST_GIVE_DMG_RATE_ENEMY_SLEEPING,		TID_TOOLTIP_GIVE_DMG_RATE_ENEMY_SLEEPING,
-	
+
 	0,							  0									// Last element
 };
 
 BOOL IsDst_Rate( int nDstParam )
 {
 	static int nDstRate[] = {
-			0, 
-			0, 
+			0,
+			0,
 			DST_ADJ_HITRATE,
-			0, 
+			0,
 			DST_ATKPOWER_RATE,
 			DST_ADJDEF_RATE,
 			DST_DEFHITRATE_DOWN,
 			DST_HP_MAX_RATE,
-			DST_MP_MAX_RATE,		
-			DST_FP_MAX_RATE,		
+			DST_MP_MAX_RATE,
+			DST_FP_MAX_RATE,
 			DST_HP_RECOVERY_RATE,
 			DST_MP_RECOVERY_RATE,
 			DST_FP_RECOVERY_RATE,
@@ -3389,13 +3389,13 @@ BOOL IsDst_Rate( int nDstParam )
 			DST_PARRY,
 
 			DST_ALL_RECOVERY_RATE,
-			DST_KILL_HP_RATE,	
-			DST_KILL_MP_RATE,	
+			DST_KILL_HP_RATE,
+			DST_KILL_MP_RATE,
 			DST_KILL_FP_RATE,
 			DST_KILL_ALL_RATE,
 			DST_ALL_DEC_RATE,
 			DST_BLOCK_MELEE,
-			DST_BLOCK_RANGE,		
+			DST_BLOCK_RANGE,
 			DST_ATTACKSPEED_RATE,
 			DST_CHR_STEALHP,
 //sun: 10th Succession system Neuz, World, Trans
@@ -3411,28 +3411,28 @@ BOOL IsDst_Rate( int nDstParam )
 			, DST_TAKE_PVP_DMG_PHYSICAL_RATE
 			, DST_TAKE_PVP_DMG_MAGIC_RATE
 			, DST_TAKE_PVE_DMG_PHYSICAL_RATE
-			, DST_TAKE_PVE_DMG_MAGIC_RATE			
-			, DST_DROP_ITEM_ALLGRADE_RATE			
-			, DST_DROP_ITEM_ONEMORE_CHANCE		
-			, DST_GIVE_PVE_DMG_ELEMENT_FIRE_RATE	
+			, DST_TAKE_PVE_DMG_MAGIC_RATE
+			, DST_DROP_ITEM_ALLGRADE_RATE
+			, DST_DROP_ITEM_ONEMORE_CHANCE
+			, DST_GIVE_PVE_DMG_ELEMENT_FIRE_RATE
 			, DST_GIVE_PVE_DMG_ELEMENT_WATER_RATE
 			, DST_GIVE_PVE_DMG_ELEMENT_ELECT_RATE
-			, DST_GIVE_PVE_DMG_ELEMENT_WIND_RATE	
+			, DST_GIVE_PVE_DMG_ELEMENT_WIND_RATE
 			, DST_GIVE_PVE_DMG_ELEMENT_EARTH_RATE
-			, DST_GIVE_DMG_RATE_ENEMY_STUN	
-			, DST_GIVE_DMG_RATE_ENEMY_DARK	
-			, DST_GIVE_DMG_RATE_ENEMY_POISON	
-			, DST_GIVE_DMG_RATE_ENEMY_SLOW	
+			, DST_GIVE_DMG_RATE_ENEMY_STUN
+			, DST_GIVE_DMG_RATE_ENEMY_DARK
+			, DST_GIVE_DMG_RATE_ENEMY_POISON
+			, DST_GIVE_DMG_RATE_ENEMY_SLOW
 			, DST_GIVE_DMG_RATE_ENEMY_BLEEDING
-			, DST_GIVE_DMG_RATE_ENEMY_SILENT	
-			, DST_GIVE_DMG_RATE_ENEMY_LOOT	
+			, DST_GIVE_DMG_RATE_ENEMY_SILENT
+			, DST_GIVE_DMG_RATE_ENEMY_LOOT
 			, DST_GIVE_DMG_RATE_ENEMY_SETSTONE
 			, DST_GIVE_DMG_RATE_ENEMY_SLEEPING
 
 	};
-	
+
 	int n = sizeof( nDstRate ) / sizeof( nDstRate[0] );
-	
+
 	for( int i=0; i<n; ++i )
 	{
 		if( nDstRate[i] == nDstParam )
@@ -3484,15 +3484,15 @@ DWORD CWndMgr::PutItemName( FLItemElem* pItemElem, CEditString* pEdit )
 	else if( pItemElem->GetProp()->dwReferStat1 == WEAPON_ULTIMATE )
 		dwColorbuf = dwItemColor[g_Option.m_nToolTipText].dwName3;
 	else if( pItemElem->GetProp()->dwReferStat1 == ARMOR_SET )
-		dwColorbuf = dwItemColor[g_Option.m_nToolTipText].dwName1;	
+		dwColorbuf = dwItemColor[g_Option.m_nToolTipText].dwName1;
 	else if(	pItemElem->GetProp()->dwReferStat1 == BARUNA_D ||
 				pItemElem->GetProp()->dwReferStat1 == BARUNA_C ||
 				pItemElem->GetProp()->dwReferStat1 == BARUNA_B ||
 				pItemElem->GetProp()->dwReferStat1 == BARUNA_A ||
-				pItemElem->GetProp()->dwReferStat1 == BARUNA_S 	
+				pItemElem->GetProp()->dwReferStat1 == BARUNA_S
 				)
 	{
-		dwColorbuf = dwItemColor[g_Option.m_nToolTipText].dwName4;	
+		dwColorbuf = dwItemColor[g_Option.m_nToolTipText].dwName4;
 	}
 	else
 	{
@@ -3508,7 +3508,7 @@ DWORD CWndMgr::PutItemName( FLItemElem* pItemElem, CEditString* pEdit )
 		{
 			if(pItemProp->nBindCondition == BIND_CONDITION_NOTBIND)
 			{
-				if( pItemElem->IsFlag( FLItemElem::binds ) == TRUE )				// >If binding is set, or..		
+				if( pItemElem->IsFlag( FLItemElem::binds ) == TRUE )				// >If binding is set, or..
 				{
 					if( pItemElem->m_dwItemId != ITEM_INDEX( 2082, II_GEN_MAT_ORICHALCUM01_1 )
 						&& pItemElem->m_dwItemId != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ) )
@@ -3524,7 +3524,7 @@ DWORD CWndMgr::PutItemName( FLItemElem* pItemElem, CEditString* pEdit )
 				{
 					strTemp.Format( "" );//
 				}
-			}	
+			}
 		}
 	}
 
@@ -3570,7 +3570,7 @@ DWORD CWndMgr::PutItemName( FLItemElem* pItemElem, CEditString* pEdit )
 		stredit.Format("%s", strTemp.GetString());
 
 	pEdit->AddString( stredit, dwColorbuf, ESSTY_BOLD );
-	
+
 	return dwColorbuf;
 }
 
@@ -3585,15 +3585,15 @@ void CWndMgr::PutItemAbilityPiercing( FLItemElem* pItemElem, CEditString* pEdit,
 		if( pWndCommonItemExchange )
 		{
 			WndCommonItemExchange::ICONDRAWINFO stCurrentOnMouseItemDrawInfo = pWndCommonItemExchange->GetCurrentOnMouseItemDrawInfo();
-					
+
 			if( NULL != stCurrentOnMouseItemDrawInfo.m_dwMinGeneralEnchant &&
 				NULL != stCurrentOnMouseItemDrawInfo.m_dwMaxGeneralEnchant )
 			{
 				CString strRange( _T("") );
-			
+
 				strRange.Format( _T(" %+d ~ %+d"), stCurrentOnMouseItemDrawInfo.m_dwMinGeneralEnchant, stCurrentOnMouseItemDrawInfo.m_dwMaxGeneralEnchant );
 				pEdit->AddString( strRange, dwColorBuf, ESSTY_BOLD );
-				
+
 				return ;
 			}
 		}
@@ -3605,7 +3605,7 @@ void CWndMgr::PutItemAbilityPiercing( FLItemElem* pItemElem, CEditString* pEdit,
 		strTemp.Format( " %+d", pItemElem->GetAbilityOption() );
 		pEdit->AddString( strTemp, dwColorBuf, ESSTY_BOLD );
 	}
-	
+
 	int nCount = 0;
 	for( size_t j = 0; j < pItemElem->GetGeneralPiercingSize(); j++ )
 	{
@@ -3633,13 +3633,13 @@ void CWndMgr::PutItemResist( FLItemElem* pItemElem, CEditString* pEdit )
 		{
 			str = prj.GetText(TID_UPGRADE_FIRE);
 			dwResistColor = dwItemColor[g_Option.m_nToolTipText].dwResistFire;
-		}					
+		}
 		break;
 	case SAI79::WATER:
 		{
 			str = prj.GetText(TID_UPGRADE_WATER);
 			dwResistColor = dwItemColor[g_Option.m_nToolTipText].dwResistWater;
-		}					
+		}
 		break;
 	case SAI79::EARTH:
 		{
@@ -3651,16 +3651,16 @@ void CWndMgr::PutItemResist( FLItemElem* pItemElem, CEditString* pEdit )
 		{
 			str = prj.GetText(TID_UPGRADE_ELECTRICITY);
 			dwResistColor = dwItemColor[g_Option.m_nToolTipText].dwResistElectricity;
-		}					
+		}
 		break;
 	case SAI79::WIND:
 		{
 			str = prj.GetText(TID_UPGRADE_WIND);
 			dwResistColor = dwItemColor[g_Option.m_nToolTipText].dwResistWind;
-		}					
+		}
 		break;
 	}
-	
+
 	if( pItemElem->GetProp()->dwItemKind1 == IK1_WEAPON  || pItemElem->GetProp()->dwItemKind1 == IK1_ARMOR )
 	{
 		if( !str.IsEmpty() )
@@ -3692,7 +3692,7 @@ void CWndMgr::PutItemSpeed( FLItemElem* pItemElem, CEditString* pEdit )
 		{
 			pEdit->AddString( "\n" );
 			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_ATTACKSPEED), GetATKSpeedString( pItemElem->GetProp()->fAttackSpeed ) );
-			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral ); 
+			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral );
 		}
 	}
 }
@@ -3710,7 +3710,7 @@ void CWndMgr::PutBubbleTime( CEditString* pEdit )
 	CString strBubblePointPercent( _T("") );
 	strBubblePointPercent.Format( prj.GetText( TID_MMI_BUBBLEPOINTTOOLTIP ), GuildHouse->m_nExtraExp );
 
-	pEdit->AddString( strBubblePointPercent ); 
+	pEdit->AddString( strBubblePointPercent );
 }
 
 
@@ -3792,7 +3792,7 @@ void CWndMgr::PutAwakeningBlessing( FLItemElem* pItemElem, CEditString* pEdit )
 		{
 			WORD wDstID = pItemElem->GetRandomOptionExtensionDstID( Nth );
 			short shAdjValue = pItemElem->GetRandomOptionExtensionAdjValue( Nth );
-			
+
 			if( IsDst_Rate( wDstID ) == TRUE )
 			{
 				//sun: 12, Weapon piercing
@@ -3831,7 +3831,7 @@ void CWndMgr::PutAwakeningBlessing( FLItemElem* pItemElem, CEditString* pEdit )
 	}
 // //sun: 12, Weapon piercing
 // //sun: 12, Weapon piercing
-// 
+//
 }
 
 
@@ -3856,19 +3856,19 @@ void CWndMgr::PutRandomOpt( FLItemElem* pItemElem, CEditString* pEdit, int nType
 		{
 			int nDst = (int)pRandomOptItem->ia.anDstParam[i];
 			int nAdj = (int)pRandomOptItem->ia.anAdjParam[i];
-			
+
 			if( IsDst_Rate(nDst) )
 			{
 				if( nDst == DST_ATTACKSPEED )
 					strTemp.Format( "\n%s%+d%%", FindDstString(nDst), nAdj / 2 / 10 );
 				else
-					strTemp.Format( "\n%s%+d%%", FindDstString(nDst), nAdj );					
+					strTemp.Format( "\n%s%+d%%", FindDstString(nDst), nAdj );
 			}
 			else
 			{
-				strTemp.Format( "\n%s+%d", FindDstString(nDst), nAdj );								
+				strTemp.Format( "\n%s+%d", FindDstString(nDst), nAdj );
 			}
-	
+
 			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwRandomOption );
 		}
 	}
@@ -3883,12 +3883,12 @@ void CWndMgr::PutPiercingOpt( FLItemElem* pItemElem, CEditString* pEdit, int nTy
 	case 0 : pItemElem->GetPiercingAvail( &pa );	break;
 	case 1 : pItemElem->GetCombinedPiercingAvail( &pa ); break;
 	}
-	
+
 	for( int i = 0; i < pa.nSize; i++ )
 	{
 		int nDst = (int)pa.anDstParam[i];
 		int nAdj = (int)pa.anAdjParam[i];
-		
+
 		if( IsDst_Rate(nDst) )
 		{
 			if( nDst == DST_ATTACKSPEED )
@@ -3900,7 +3900,7 @@ void CWndMgr::PutPiercingOpt( FLItemElem* pItemElem, CEditString* pEdit, int nTy
 		{
 			strTemp.Format( "\n%s+%d", FindDstString( nDst ), nAdj );
 		}
-		
+
 		pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwPiercing );
 	}
 }
@@ -3911,7 +3911,7 @@ void CWndMgr::PutGemOpt( FLItemElem* pItemElem, CEditString* pEdit )
 	CString strTemp;
 
 	int nAblity[5] = {0,};
-	
+
 	for( int i = 0; i < pItemElem->GetUltimatePiercingSize(); i++ )
 	{
 		int nDst = (int)pItemElem->GetUltimatePiercingItemID( i );
@@ -3930,7 +3930,7 @@ void CWndMgr::PutGemOpt( FLItemElem* pItemElem, CEditString* pEdit )
 
 		if ( nAdj == 0 )
 			continue;
-		
+
 		if( IsDst_Rate(nDst) )
 		{
 			if( nDst == DST_ATTACKSPEED )
@@ -3942,7 +3942,7 @@ void CWndMgr::PutGemOpt( FLItemElem* pItemElem, CEditString* pEdit )
 		{
 			strTemp.Format( "\n%s+%d", FindDstString( nDst ), nAdj );
 		}
-		
+
 		pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwAddedOpt7 );
 	}
 }
@@ -3966,10 +3966,10 @@ void CWndMgr::PutEnchantOpt( CMover* pMover, FLItemElem* pItemElem, CEditString*
 			bPSetItem = TRUE;
 	}
 	if( bPSetItem ) // Output
-	{	
+	{
 		PSETITEMAVAIL psa = prj.GetSetItemAvail( nAbilityOption );
 		if( psa ) // DST_MAX_HITRATE
-		{					
+		{
 			if( psa->nHitRate > 0 )
 			{
 				strTemp.Format( "\n%s+%d%%", FindDstString( (int)DST_ADJ_HITRATE ), (int)psa->nHitRate );
@@ -4013,7 +4013,7 @@ void CWndMgr::PutSetItemOpt( CMover* pMover, FLItemElem* pItemElem, CEditString*
 		// 3. Output the set item title
 		strTemp.Format( "\n\n%s (%d/%d)", pSetItem->GetString(), nEquiped, nTotal );
 		pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwSetName );
-		
+
 		for( int i = 0; i < pSetItem->m_nElemSize; i++ )	{
 			PT_ITEM_SPEC pItemProp	= g_xSpecManager->GetSpecItem( pSetItem->m_adwItemId[i] );
 			if( pItemProp )	{
@@ -4032,12 +4032,12 @@ void CWndMgr::PutSetItemOpt( CMover* pMover, FLItemElem* pItemElem, CEditString*
 		for( int i = 0; i < itemAvail.nSize; i++ )	{
 			int nDst = (int)itemAvail.anDstParam[i];
 			int nAdj = (int)itemAvail.anAdjParam[i];
-			
+
 			if( IsDst_Rate(nDst) )	{
 				if( nDst == DST_ATTACKSPEED )
-					strTemp.Format( "\n%s: %s% +d%%", prj.GetText(TID_TOOLTIP_SET), FindDstString( nDst ), nAdj / 2 / 10 );	
+					strTemp.Format( "\n%s: %s% +d%%", prj.GetText(TID_TOOLTIP_SET), FindDstString( nDst ), nAdj / 2 / 10 );
 				else
-					strTemp.Format( "\n%s: %s% +d%%", prj.GetText(TID_TOOLTIP_SET), FindDstString( nDst ), nAdj );	
+					strTemp.Format( "\n%s: %s% +d%%", prj.GetText(TID_TOOLTIP_SET), FindDstString( nDst ), nAdj );
 			}
 			else	{
 				strTemp.Format( "\n%s: %s +%d", prj.GetText(TID_TOOLTIP_SET), FindDstString( nDst ), nAdj );
@@ -4055,12 +4055,12 @@ void CWndMgr::PutItemMinMax( CMover* pMover, FLItemElem* pItemElem, CEditString*
 {
 	pEdit->AddString( "\n" );
 	CString strTemp;
-	if( pItemElem->GetProp()->dwAbilityMin != 0xffffffff && pItemElem->GetProp()->dwAbilityMax != 0xffffffff 
+	if( pItemElem->GetProp()->dwAbilityMin != 0xffffffff && pItemElem->GetProp()->dwAbilityMax != 0xffffffff
 		&& pItemElem->GetProp()->dwEndurance != 0xffffffff )
-	{	
+	{
 		DWORD dwColorMinMax = dwItemColor[g_Option.m_nToolTipText].dwEffective3;	// Gray
 		float f = pMover->GetItemMultiplier( pItemElem );
-		
+
 		int nMin	= (int)( pMover->GetItemAbilityMin( pItemElem->GetProp()->dwID ) * f );
 		int nMax	= (int)( pMover->GetItemAbilityMax( pItemElem->GetProp()->dwID ) * f );
 		if( 1.0f <= f )
@@ -4069,7 +4069,7 @@ void CWndMgr::PutItemMinMax( CMover* pMover, FLItemElem* pItemElem, CEditString*
 			dwColorMinMax = dwItemColor[g_Option.m_nToolTipText].dwEffective1;		// Yellow
 		else if( 0.6f <= f )
 			dwColorMinMax = dwItemColor[g_Option.m_nToolTipText].dwEffective2;		// Red
-		
+
 		if( pItemElem->GetProp()->dwItemKind2 == IK2_WEAPON_DIRECT || pItemElem->GetProp()->dwItemKind2 == IK2_WEAPON_MAGIC )
 		{	// Attack power
 			int nOpt = 0;
@@ -4095,10 +4095,10 @@ void CWndMgr::PutItemMinMax( CMover* pMover, FLItemElem* pItemElem, CEditString*
 		}
 		else
 		{	// Defense
-			int nOpt = 0;			
-			if( 
+			int nOpt = 0;
+			if(
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-				!bCostume && 
+				!bCostume &&
 #endif
 				pItemElem->GetAbilityOption() > 0 )
 			{
@@ -4108,7 +4108,7 @@ void CWndMgr::PutItemMinMax( CMover* pMover, FLItemElem* pItemElem, CEditString*
 				nMax += nAdd;
 			}
 			if( nOpt )
-			{	
+			{
 				strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_DEFENSE_A) );
 				pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral );
 				strTemp.Format( " (%d ~ %d)+%d", nMin, nMax, nOpt );
@@ -4167,7 +4167,7 @@ void CWndMgr::PutBaseItemOpt( FLItemElem* pItemElem, CEditString* pEdit )
 
 	for( int i = 0; i < MAX_ITEM_PARAM; i ++ )	//sun: 10, __PROP_0827
 	{
-		if( pItemElem->GetProp()->dwDestParam[i] != 0xffffffff )		
+		if( pItemElem->GetProp()->dwDestParam[i] != 0xffffffff )
 		{
 			if( pItemElem->GetProp()->dwDestParam[i] == DST_STAT_ALLUP )
 			{
@@ -4248,7 +4248,7 @@ void CWndMgr::PutAddedOpt( FLItemElem* pItemElem, CEditString* pEdit )
 	CString strTemp;
 	int i;
 	int nCount = 0;
-	
+
 	int nAddedOptDST[9];
 	int nAddedOpt[5];
 	int nAddedValue[5];
@@ -4302,15 +4302,15 @@ void CWndMgr::PutAddedOpt( FLItemElem* pItemElem, CEditString* pEdit )
 			strTemp = str;
 //sun: 12, Weapon piercing
 			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwAddedOpt7 );
-		}			
-	}			
+		}
+	}
 }
 
 void CWndMgr::PutPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 {
 	if(pItemElem == NULL || pEdit == NULL)
 		return;
-	
+
 	CString strTemp;
 	pEdit->Empty();
 	//Name
@@ -4364,8 +4364,8 @@ void CWndMgr::PutPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 			int nParam;
 			DWORD dwTooltip;
 			pItemElem->m_pPet->GetAvailDestParam(dwDstParam, nParam);
-			
-			switch(dwDstParam) 
+
+			switch(dwDstParam)
 			{
 				case DST_STR:
 					dwTooltip = TID_TOOLTIP_STR;
@@ -4486,16 +4486,16 @@ void CWndMgr::PutPetFeedPocket( FLItemElem* pItemElem, CEditString* pEdit )
 						str.Format( prj.GetText(TID_PK_LIMIT_SECOND), time.GetSeconds() );
 				}
 
-				strTemp = str + prj.GetText(TID_TOOLTIP_PERIOD);	
+				strTemp = str + prj.GetText(TID_TOOLTIP_PERIOD);
 				pEdit->AddString( "\n" );
 				pEdit->AddString( strTemp, D3DCOLOR_XRGB( 255, 20, 20 ) );
 			}
-			
+
 			//Feed count
 			pEdit->AddString( "\n" );
 			strTemp.Format( "%s %d", prj.GetText( TID_GAME_PET_FEED_COUNT ), g_pPlayer->GetItemNumForClient( ITEM_INDEX( 21037, II_SYS_SYS_FEED_01 ) ) );
-			pEdit->AddString( strTemp, D3DCOLOR_XRGB( 50, 50, 205 ) ); 
-			
+			pEdit->AddString( strTemp, D3DCOLOR_XRGB( 50, 50, 205 ) );
+
 			//Sustainable time limit
 /*
 			CTimeSpan time( g_pPlayer->GetItemNum( ITEM_INDEX( 21037, II_SYS_SYS_FEED_01 ) ) * 2 );
@@ -4505,25 +4505,25 @@ void CWndMgr::PutPetFeedPocket( FLItemElem* pItemElem, CEditString* pEdit )
 
 			if(time.GetDays())
 			{
-				strTemp.Format( prj.GetText( TID_GAME_LIMIT_DAY ), time.GetDays() );	
+				strTemp.Format( prj.GetText( TID_GAME_LIMIT_DAY ), time.GetDays() );
 				pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwTime );
 				pEdit->AddString( " " );
 			}
 			if(time.GetHours())
 			{
-				strTemp.Format( prj.GetText( TID_GAME_LIMIT_HOUR ), time.GetHours() );	
+				strTemp.Format( prj.GetText( TID_GAME_LIMIT_HOUR ), time.GetHours() );
 				pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwTime );
 				pEdit->AddString( " " );
 			}
 			if(time.GetMinutes())
 			{
-				strTemp.Format( prj.GetText( TID_GAME_LIMIT_MINUTE ), time.GetMinutes() );	
+				strTemp.Format( prj.GetText( TID_GAME_LIMIT_MINUTE ), time.GetMinutes() );
 				pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwTime );
 				pEdit->AddString( " " );
 			}
 			if(time.GetSeconds())
 			{
-				strTemp.Format( prj.GetText( TID_GAME_LIMIT_SECOND ), time.GetSeconds() );	
+				strTemp.Format( prj.GetText( TID_GAME_LIMIT_SECOND ), time.GetSeconds() );
 				pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwTime );
 			}
 */
@@ -4551,12 +4551,12 @@ void CWndMgr::PutPetFeedPocket( FLItemElem* pItemElem, CEditString* pEdit )
 						str.Format( prj.GetText(TID_PK_LIMIT_SECOND), time.GetSeconds() );
 				}
 
-				strTemp = str + prj.GetText(TID_TOOLTIP_PERIOD);	
+				strTemp = str + prj.GetText(TID_TOOLTIP_PERIOD);
 				pEdit->AddString( "\n" );
 				pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwTime );
-			}		
+			}
 		}
-		
+
 		//Description
 		strTemp.Format( "%s", prj.GetText(TID_GAME_PET_FEEDPOCKET) );
 		pEdit->AddString( "\n" );
@@ -4570,7 +4570,7 @@ void CWndMgr::PutPetFeedPocket( FLItemElem* pItemElem, CEditString* pEdit )
 		//Description
 		strTemp.Format( "%s", prj.GetText(TID_GAME_PET_FEEDPOCKET_USE) );
 		pEdit->AddString( "\n" );
-		pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwPiercing );				
+		pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwPiercing );
 	}
 }
 
@@ -4589,12 +4589,12 @@ void CWndMgr::PutSealChar( FLItemElem* pItemElem, CEditString* pEdit )
 		strTemp2.Format( "%d%s", nLevel, prj.GetText( TID_GAME_TOOLTIP_MARK_MASTER ) );
 	else if( MAX_MASTER <= nJob )
 		strTemp2.Format( "%d%s", nLevel, prj.GetText( TID_GAME_TOOLTIP_MARK_HERO ) );
-	else 
+	else
 		strTemp2.Format( "%d", nLevel );
 
 	str.Format( "\n%s%s", prj.GetText(TID_TOOLTIP_CHARLEVEL), strTemp2.GetString() );
 	strTemp += str;
-	
+
 	strTemp3.Format("%s",prj.m_aJob[nJob].szName);
 
 	str.Format( "\n%s%s", prj.GetText(TID_TOOLTIP_CHARJOB), strTemp3.GetString() );
@@ -4602,7 +4602,7 @@ void CWndMgr::PutSealChar( FLItemElem* pItemElem, CEditString* pEdit )
 	str.Format( "\n%s", prj.GetText(TID_TOOLTIP_CHARSTAT) );
 	strTemp += str;
 
-	
+
 	str.Format( "\n%s%d", prj.GetText(TID_TOOLTIP_CHARSTA), (int)pItemElem->GetGeneralPiercingItemID( 0 ) );
 	strTemp += str;
 	str.Format( "\n%s%d", prj.GetText(TID_TOOLTIP_CHARSTR), (int)pItemElem->GetGeneralPiercingItemID( 1 ) );
@@ -4624,12 +4624,12 @@ void CWndMgr::PutHitPoint( FLItemElem* pItemElem, CEditString* pEdit )
 
 	CString strHitPoint( _T("") );
 	strHitPoint.Append( _T("\n") );
-	
+
 	CString strTemp( _T("") );
 	strTemp.Format( prj.GetText(TID_MMI_ELLDINPOTIONTOOLTIP_TEXT01), pItemElem->m_nHitPoint );
-	
+
 	strHitPoint.Append( strTemp );
-	
+
 	pEdit->AddString( strHitPoint );
 }
 
@@ -4674,7 +4674,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 	CString strTemp;
 	if( flag == APP_SHOP_ ) // Price is hidden for me and shown in the shop interface; 42 is the shop's Inventory count
 	{	// Shop
-		if( pItemElem->GetCost() != 0xffffffff ) 
+		if( pItemElem->GetCost() != 0xffffffff )
 		{	// Price
 //sun: 11, Using the shop with chips (guild war related)
 			CWndShop* pWndShop	= (CWndShop*)GetWndBase( APP_SHOP_ );
@@ -4700,13 +4700,13 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 //sun: Check feature, Perin related
 			if( pItemElem->m_dwItemId == ITEM_INDEX( 26456, II_SYS_SYS_SCR_PERIN ) )
 				nCost = PERIN_VALUE;
-			
+
 			if( nCost <= 0 )
 			{
 				nCost = 1;
 				nBeforeTax = 1;	//sun: 12, Tax
 			}
-			
+
 			char szbuffer[1024];
 			FLIntToString( nCost, szbuffer, _countof( szbuffer ), 10 );
 			str = GetNumberFormatEx(szbuffer);
@@ -4738,7 +4738,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 	{
 		// _JIN_SHOP_CART
 		// Shop
-		if( pItemElem->GetCost() != 0xffffffff ) 
+		if( pItemElem->GetCost() != 0xffffffff )
 		{	// Price
 			//sun: 11, Using the shop with chips (guild war related)
 			CFLWndShop_Cart* pWndShop_Cart = (CFLWndShop_Cart*)GetWndBase( APP_SHOP_CART_ );
@@ -4800,7 +4800,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 	}
 	else if( flag == APP_INVENTORY )	// Inventory / bank tooltip?
 	{
-							
+
 		// _JIN_SHOP_CART
 		switch( _GetContentState(CT_SHOP_CART_17) )
 		{
@@ -4821,7 +4821,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 							dwCostTem -= ( static_cast<DWORD>(dwCostTem * CTax::GetInstance()->GetSalesTaxRate( g_pPlayer )) );
 
 						if( dwCostTem < 1 )
-						{				
+						{
 							dwCostTem = 1;
 							dwBeforeTax = 1;		//sun: 12, Tax
 						}
@@ -4838,7 +4838,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 							str = GetNumberFormatEx(szbuffer);
 							strTemp.Format( prj.GetText( TID_GAME_TAX_RATE ), str.GetString() );
 							pEdit->AddString( "\n" );
-							pEdit->AddString( strTemp, prj.GetTextColor( TID_GAME_TAX_RATE ) );	
+							pEdit->AddString( strTemp, prj.GetTextColor( TID_GAME_TAX_RATE ) );
 						}
 					}
 				}
@@ -4862,7 +4862,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 							dwCostTem -= ( static_cast<DWORD>(dwCostTem * CTax::GetInstance()->GetSalesTaxRate( g_pPlayer )) );
 
 						if( dwCostTem < 1 )
-						{				
+						{
 							dwCostTem = 1;
 							dwBeforeTax = 1;		//sun: 12, Tax
 						}
@@ -4879,7 +4879,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 							str = GetNumberFormatEx(szbuffer);
 							strTemp.Format( prj.GetText( TID_GAME_TAX_RATE ), str.GetString() );
 							pEdit->AddString( "\n" );
-							pEdit->AddString( strTemp, prj.GetTextColor( TID_GAME_TAX_RATE ) );	
+							pEdit->AddString( strTemp, prj.GetTextColor( TID_GAME_TAX_RATE ) );
 						}
 					}
 				}
@@ -4900,7 +4900,7 @@ void CWndMgr::PutItemGold( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 			dwCostTem = pItemElem->m_nCost;
 			FLIntToString( dwCostTem, szbuffer, _countof( szbuffer ), 10 );
 			str = GetNumberFormatEx(szbuffer);
-			
+
 			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_SHELLCOST2), str.GetString() );
 			pEdit->AddString( "\n" );
 			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGold );
@@ -4919,11 +4919,11 @@ void CWndMgr::PutCoolTime( CMover* pMover, FLItemElem* pItemElem, CEditString* p
 		if( dwEnd != 0 && dwEnd > dwCur )
 		{
 			DWORD dwBase = pMover->m_cooltimeMgr.GetBase( dwGroup );	// Event start time
-			
+
 			CTimeSpan ct( (dwEnd - dwCur + 500) / 1000 );		// Converts the remaining time to seconds and passes it, rounded with +500
 			strTemp.Format( prj.GetText(TID_TOOLTIP_COOLTIME), ct.GetMinutes(), ct.GetSeconds() );		// Outputs the remaining time in min/sec form.
 			pEdit->AddString( "\n" );
-			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral );	
+			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral );
 		}
 	}
 }
@@ -4948,9 +4948,9 @@ void CWndMgr::PutKeepTime( FLItemElem* pItemElem, CEditString* pEdit )
 		{
 			CTimeSpan ct( pItemSpec->dwCircleTime );
 			strTemp.Format( "%s : ", prj.GetText( TID_TOOLTIP_ITEMTIME ) );	// Duration :
-			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwTime ); 
+			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwTime );
 			strTemp.Format( prj.GetText( TID_TOOLTIP_DATE ), static_cast<int>(ct.GetDays()), ct.GetHours(), ct.GetMinutes(), ct.GetSeconds() );	// Duration :
-			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwTime ); 
+			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwTime );
 		}
 	}
 
@@ -5027,7 +5027,7 @@ void CWndMgr::PutKeepTime( FLItemElem* pItemElem, CEditString* pEdit )
 			}
 		}
 
-		strTemp = str + prj.GetText(TID_TOOLTIP_PERIOD);	
+		strTemp = str + prj.GetText(TID_TOOLTIP_PERIOD);
 		pEdit->AddString( "\n" );
 		pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwTime );
 	}
@@ -5048,9 +5048,9 @@ void CWndMgr::PutSex( CMover* pMover, FLItemElem* pItemElem, CEditString* pEdit 
 			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_SEXFEMALE) );
 		pEdit->AddString( "\n" );
 		if( pItemElem->GetProp()->dwItemSex == pMover->GetSex() )
-			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral ); 
+			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral );
 		else
-			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwNotUse ); 
+			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwNotUse );
 	}
 }
 
@@ -5083,7 +5083,7 @@ void CWndMgr::PutJob( CMover* pMover, FLItemElem* pItemElem, CEditString* pEdit 
 		case JOB_KNIGHT:
 			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_KNIGHT) );
 			break;
-		case JOB_BLADE: 
+		case JOB_BLADE:
 			strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_BLADE) );
 			break;
 		case JOB_JESTER:
@@ -5187,7 +5187,7 @@ void CWndMgr::PutJob( CMover* pMover, FLItemElem* pItemElem, CEditString* pEdit 
 		pEdit->AddString( "\n" );
 		if( pMover->IsInteriorityJob( pItemElem->GetProp()->dwItemJob ) )
 			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral );
-		else 
+		else
 			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwNotUse );
 	}
 }
@@ -5206,12 +5206,12 @@ void CWndMgr::PutLevel( CMover* pMover, FLItemElem* pItemElem, CEditString* pEdi
 	if(!(nMinLevel == 1 && nMaxLevel == MAX_CHARACTER_LEVEL))
 	{
 		if(dwParts == NULL_ID)
-		{                     
+		{
 			if( nMinLevel > 1 || nMaxLevel < MAX_CHARACTER_LEVEL )//Show minimum ~ maximum level only when it is lower than the max level
 			{
 				strTemp.Format( prj.GetText(TID_MMI_TOOLTIP_LEVEL), pItemElem->GetProp()->nMinLimitLevel , pItemElem->GetProp()->nMaxLimitLevel);
 				pEdit->AddString( "\n" );
-			} 
+			}
 		}
 		else
 		{
@@ -5232,8 +5232,8 @@ void CWndMgr::PutLevel( CMover* pMover, FLItemElem* pItemElem, CEditString* pEdi
 	{
 		strTemp.Format( "(-%d)", pItemElem->GetLevelDown() );
 		pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwNotUse );
-	}	
-	
+	}
+
 }
 
 void CWndMgr::PutChangedLook( FLItemElem* pItemElem, CEditString* pEdit )
@@ -5241,7 +5241,7 @@ void CWndMgr::PutChangedLook( FLItemElem* pItemElem, CEditString* pEdit )
 	//Appearance change info
 	DWORD dwIndex = pItemElem->GetLooksChangeItemID( );
 	if( 0 != dwIndex )
-	{	
+	{
 		PT_ITEM_SPEC pSec = g_xSpecManager->GetSpecItem( dwIndex );
 		if( NULL == pSec )
 			return;
@@ -5269,7 +5269,7 @@ void CWndMgr::PutWeapon( FLItemElem* pItemElem, CEditString* pEdit )
 				strTemp.Format( prj.GetText(TID_GAME_TOOLTIP_TWOHANDWEAPON) );
 			}
 			pEdit->AddString( "\n" );
-			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral ); 
+			pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwGeneral );
 		}
 	}
 }
@@ -5327,7 +5327,7 @@ void CWndMgr::PutToolTip_Item( FLItemBase* pItemBase, CPoint point, CRect* pRect
 
 	g_toolTip.PutToolTip( pItemBase->m_dwItemId, strItem, *pRect, point, flag );
 
-	if( pItemProp->IsUltimate() 
+	if( pItemProp->IsUltimate()
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 		|| pItemProp->IsCostumeEnhanceParts()
 #endif
@@ -5454,7 +5454,7 @@ void CWndMgr::PutToolTipParts( FLItemBase* pPartsItemBase, CPoint point, CRect* 
 	case 0:
 		{
 			g_toolTip.PutToolTipEx( pPartsItemBase->m_dwItemId, strEquipItem, *pRect, point, 0, nSubToolTipFlag );
-			if( pPartsItemProp->IsUltimate() 
+			if( pPartsItemProp->IsUltimate()
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 		|| pPartsItemProp->IsCostumeEnhanceParts()
 #endif
@@ -5479,7 +5479,7 @@ void CWndMgr::PutToolTipParts( FLItemBase* pPartsItemBase, CPoint point, CRect* 
 	case 1:
 		{
 			g_toolTipSub1.PutToolTipEx( pPartsItemBase->m_dwItemId, strEquipItem, *pRect, point, 0, nSubToolTipFlag );
-			if( pPartsItemProp->IsUltimate() 
+			if( pPartsItemProp->IsUltimate()
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 		|| pPartsItemProp->IsCostumeEnhanceParts()
 #endif
@@ -5503,7 +5503,7 @@ void CWndMgr::PutToolTipParts( FLItemBase* pPartsItemBase, CPoint point, CRect* 
 	case 2:
 		{
 			g_toolTipSub2.PutToolTipEx( pPartsItemBase->m_dwItemId, strEquipItem, *pRect, point, 0, nSubToolTipFlag );
-			if( pPartsItemProp->IsUltimate() 
+			if( pPartsItemProp->IsUltimate()
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 		|| pPartsItemProp->IsCostumeEnhanceParts()
 #endif
@@ -5532,7 +5532,7 @@ void CWndMgr::PutItemCharge( FLItemElem* pItemElem, CEditString* pEdit )
 	//_JIN_ITEM_CHARGE
 	PT_ITEM_SPEC pItemProp = pItemElem->GetProp();
 
-	// Title 
+	// Title
 	// color = black
 	// prop  = red
 
@@ -5586,7 +5586,7 @@ void CWndMgr::PutItemCharge( FLItemElem* pItemElem, CEditString* pEdit )
 	case NULL_ID:
 		break;
 	}
-	
+
 
 	//=====================================
 	// Piercing (including Varuna piercing)
@@ -5628,7 +5628,7 @@ void CWndMgr::PutItemCharge( FLItemElem* pItemElem, CEditString* pEdit )
 void CWndMgr::PutBarunaPearcing( FLItemElem* pItemElem, CEditString* pEdit )
 {
 	DWORD dwIndex = 0;
-	
+
 	for( size_t nSize = 0; nSize < pItemElem->GetGeneralPiercingSize(); nSize++ )
 	{
 		if( pItemElem->GetGeneralPiercingItemID( nSize ) != 0 )
@@ -5637,14 +5637,14 @@ void CWndMgr::PutBarunaPearcing( FLItemElem* pItemElem, CEditString* pEdit )
 		}
 		else
 		{
-			dwIndex = 0;		
+			dwIndex = 0;
 		}
 	}
 
 	if(dwIndex == 0) return;
 
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem(dwIndex);
-	
+
 	if(pItemProp == NULL)return;
 	DWORD ddwID = pItemProp->dwHitActiveSkillId;
  	SkillProp* pSkillProp = prj.m_aPropSkill.GetAt( ddwID );
@@ -5652,7 +5652,7 @@ void CWndMgr::PutBarunaPearcing( FLItemElem* pItemElem, CEditString* pEdit )
 	if(pSkillProp)
 	{
 		szInfo.Format( "\n%s", pSkillProp->szCommand );
-		pEdit->AddString( szInfo ,dwItemColor[g_Option.m_nToolTipText].dwBarunaRunePiercing );	
+		pEdit->AddString( szInfo ,dwItemColor[g_Option.m_nToolTipText].dwBarunaRunePiercing );
 	}
 }
 
@@ -5690,7 +5690,7 @@ void CWndMgr::PutTHCombinedOption( FLItemElem* pItemElem, CEditString* pEdit )
 	{
 		WORD wDstID = pItemElem->GetCombinedRandomOptionExtensionDstID( Nth );
 		short shAdjValue = pItemElem->GetCombinedRandomOptionExtensionAdjValue( Nth );
-		
+
 		if( IsDst_Rate( wDstID ) == TRUE )
 		{
 			if( wDstID == DST_ATTACKSPEED )
@@ -5722,7 +5722,7 @@ void CWndMgr::PutTHCombinedOption( FLItemElem* pItemElem, CEditString* pEdit )
 //---------------------------------------------------------------------------------------------
 // Output the binding attribute in the tooltip
 // param	: item, string
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndMgr::PutBind( FLItemElem* pItemElem, CEditString* pEdit )
 {
@@ -5761,7 +5761,7 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 
 	if( NULL == g_pPlayer )
 		return;
-	
+
 	CMover* pMover( g_pPlayer );
 
 	if( flag == APP_QUERYEQUIP )
@@ -5787,7 +5787,7 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 	PutBind( pItemElem, &strEdit );			// Output binding status
 	PutWeapon( pItemElem, &strEdit );
 	PutSex( pMover, pItemElem, &strEdit );
-	
+
 	switch( pItemProp->dwItemKind2 )
 	{
 		case IK2_WEAPON_DIRECT:
@@ -5798,7 +5798,7 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 		case IK2_CLOTH:
 		case IK2_BLINKWING:
 		{
-			
+
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 			PutItemMinMax( pMover, pItemElem, &strEdit, pItemProp->IsCostumeParts() );
 #else
@@ -5811,10 +5811,10 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 				PutItemResist( pItemElem, &strEdit );
 
 			PutBaseResist( pItemElem, &strEdit );	// Attribute resistance
-			
+
 			PutBaseItemOpt( pItemElem, &strEdit );
 
-			PutRandomOpt( pItemElem, &strEdit );			
+			PutRandomOpt( pItemElem, &strEdit );
 			PutEnchantOpt( pMover, pItemElem, &strEdit, flag );
 			break;
 		}
@@ -5840,7 +5840,7 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 				PutNeededVis( pItemElem, &strEdit );
 				PutBaseItemOpt( pItemElem, &strEdit );
 			}
-			
+
 			if( pItemElem->m_dwItemId == ITEM_INDEX( 26476,II_SYS_SYS_SCR_SEALCHARACTER ) )
 			{
 				PutSealChar( pItemElem, &strEdit );
@@ -5861,14 +5861,14 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 					SkillProp *pSkillProp;
 					AddSkillProp* pAddSkillProp;
 					pMover->GetSkillProp( &pSkillProp, &pAddSkillProp, pItemProp->dwActiveSkill, 1, "CWndMgr::PutToolTip_Item" );
-					
+
 					if( pAddSkillProp )
 					{
 						PutDestParam( pAddSkillProp->dwDestParam[0], pAddSkillProp->dwDestParam[1],
 							pAddSkillProp->dwAdjParamVal[0], pAddSkillProp->dwAdjParamVal[1], strEdit );
 					}
 				}
-				
+
 			}
 			break;
 		}
@@ -5893,7 +5893,7 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 			SkillProp *pSkillProp;
 			AddSkillProp* pAddSkillProp;
 			pMover->GetSkillProp( &pSkillProp, &pAddSkillProp, pItemProp->dwActiveSkill, 1, "CWndMgr::PutToolTip_Item" );
-			
+
 			if( pAddSkillProp )
 			{
 				PutDestParam( pAddSkillProp->dwDestParam[0], pAddSkillProp->dwDestParam[1],
@@ -5911,7 +5911,7 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 	PutEndurance( pItemElem, &strEdit, flag );			// Durability
 	PutKeepTime( pItemElem, &strEdit );					// Usable time
 	PutJob( pMover, pItemElem, &strEdit );
-	PutLevel( pMover, pItemElem, &strEdit );	
+	PutLevel( pMover, pItemElem, &strEdit );
 	PutChangedLook( pItemElem, &strEdit );				//Appearance change
 	PutCommand( pItemElem, &strEdit );					// Purpose
 	PutItemGold( pMover, pItemElem, &strEdit, flag );	// Price
@@ -5927,8 +5927,8 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 
 
 //sun: 12, Weapon piercing
-	if( (pItemProp->dwItemKind2 == IK2_WEAPON_DIRECT || pItemProp->dwItemKind2 == IK2_WEAPON_MAGIC) && 
-		(pItemElem->GetProp()->dwReferStat1 == WEAPON_ULTIMATE 
+	if( (pItemProp->dwItemKind2 == IK2_WEAPON_DIRECT || pItemProp->dwItemKind2 == IK2_WEAPON_MAGIC) &&
+		(pItemElem->GetProp()->dwReferStat1 == WEAPON_ULTIMATE
 #ifdef BARUNA_UPGRADE_ENHANCEMENT_GEM
 		|| pItemElem->GetProp()->IsBarunaWeapon()
 #endif
@@ -5937,9 +5937,9 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	else
 		PutGemOpt( pItemElem, &strEdit );
-#endif	
+#endif
 	//_JIN_ITEM_CHARGE
-	switch(_GetContentState(CT_ITEM_CHARGE))	
+	switch(_GetContentState(CT_ITEM_CHARGE))
 	{
 	case CS_VER1:
 		PutItemCharge(pItemElem, &strEdit);
@@ -5961,7 +5961,7 @@ void CWndMgr::MakeToolTipText( FLItemBase* pItemBase, CEditString& strEdit, int 
 	{
 		PutTHCombinedOption(pItemElem, &strEdit );
 	}
-	
+
 }
 
 void CWndMgr::PutToolTip_Character( int SelectCharacter, CPoint point, CRect* pRect )
@@ -5991,7 +5991,7 @@ void CWndMgr::PutToolTip_Character( int SelectCharacter, CPoint point, CRect* pR
 	{
 		FLSPrintf( statebuf, _countof( statebuf ), prj.GetText(TID_GAME_TOOL_EX_LEVEL), g_Neuz.m_apPlayer[SelectCharacter]->m_nLevel );
 		string += '\n'; string += statebuf;
-		string += prj.GetText( TID_GAME_TOOLTIP_MARK_MASTER );		
+		string += prj.GetText( TID_GAME_TOOLTIP_MARK_MASTER );
 	}
 	else if(g_Neuz.m_apPlayer[SelectCharacter]->IsHero())
 	{
@@ -6014,19 +6014,19 @@ void CWndMgr::PutToolTip_Character( int SelectCharacter, CPoint point, CRect* pR
 	// Str
 	FLSPrintf( statebuf, _countof( statebuf ), prj.GetText(TID_GAME_TOOL_EX_STR), g_Neuz.m_apPlayer[SelectCharacter]->m_Stat.GetStr() );
 	string += '\n'; string += statebuf;
-	
-	// Sta 
+
+	// Sta
 	FLSPrintf( statebuf, _countof( statebuf ), prj.GetText(TID_GAME_TOOL_EX_STA), g_Neuz.m_apPlayer[SelectCharacter]->m_Stat.GetSta() );
 	string += '\n'; string += statebuf;
-	
+
 	// Dex
 	FLSPrintf( statebuf, _countof( statebuf ), prj.GetText(TID_GAME_TOOL_EX_DEX), g_Neuz.m_apPlayer[SelectCharacter]->m_Stat.GetDex() );
 	string += '\n'; string += statebuf;
-	
+
 	// Int
 	FLSPrintf( statebuf, _countof( statebuf ), prj.GetText(TID_GAME_TOOL_EX_INT), g_Neuz.m_apPlayer[SelectCharacter]->m_Stat.GetInt() );
 	string += '\n'; string += statebuf;
-				
+
 	// Job
 	FLSPrintf( statebuf, _countof( statebuf ), "%s : %s", prj.GetText(TID_APP_CHARACTER_JOB), prj.m_aJob[ g_Neuz.m_apPlayer[SelectCharacter]->m_nJob ].szName );
 	string += '\n'; string += statebuf;
@@ -6049,10 +6049,10 @@ void CWndMgr::UseSkillShortCut( DWORD dwType, DWORD dwSkillIdx )
 
 		{
 			// Skills cannot be used via hotkey while the skill bar is in use. / The target must be a mover.
-			if( ((CWndTaskBar *)g_WndMng.m_pWndTaskBar)->m_nExecute == 0 && (pCtrl == NULL || (pCtrl && pCtrl->GetType() == OT_MOVER)) )	
+			if( ((CWndTaskBar *)g_WndMng.m_pWndTaskBar)->m_nExecute == 0 && (pCtrl == NULL || (pCtrl && pCtrl->GetType() == OT_MOVER)) )
 			{
 				int nResult = 0;
-				
+
 				if( g_pPlayer->IsBullet( lpSkill->GetProp() ) == FALSE )
 				{
 					return;
@@ -6074,9 +6074,9 @@ void CWndMgr::UseSkillShortCut( DWORD dwType, DWORD dwSkillIdx )
 				{
 					// Reserve this skill for the next turn.
 					g_WndMng.m_pWndWorld->SetNextSkill( dwSkillIdx );
-				}				
+				}
 			}
-				
+
 		}
 	}
 }
@@ -6123,7 +6123,7 @@ BOOL CWndMgr::ScreenCapture()
 		string.Format( prj.GetText(TID_ADMIN_CAPTUREJPG), bmpcnt++ );
 		PutString( string, NULL, prj.GetTextColor(TID_ADMIN_CAPTUREJPG) );
 	}
-				
+
 	return TRUE;
 }
 
@@ -6151,7 +6151,7 @@ BOOL CWndMgr::SaveBitmap( LPCTSTR lpszName )
 	LPBYTE  lpData = new BYTE[ g_Option.m_nResWidth * g_Option.m_nResHeight * 4 ];
 	LPDWORD lpdwData = (LPDWORD) lpData;
 	memset( lpData, 255, g_Option.m_nResWidth * g_Option.m_nResHeight * 4 );
-	
+
 	IDirect3DSurface9* pDestSurface;
 
 	CTime ctTime = CTime::GetCurrentTime();
@@ -6168,37 +6168,37 @@ BOOL CWndMgr::SaveBitmap( LPCTSTR lpszName )
 	HRESULT hr = pDestSurface->LockRect( &lockedRect, NULL, 0 ) ;
 	if( hr == D3D_OK )// Lock
 	{
-		LPBYTE pSrcByte = (LPBYTE)lockedRect.pBits; 
+		LPBYTE pSrcByte = (LPBYTE)lockedRect.pBits;
 		LPWORD pSrcWord = (LPWORD)lockedRect.pBits; // 16bit
 
 		DWORD dwOffset = 0;
 		DWORD dwBit = 0;
 		switch( g_Neuz.m_d3dpp.BackBufferFormat )
 		{
-			case D3DFMT_R8G8B8: dwBit = 24; break; // 20 24-bit RGB pixel format with 8 bits per channel. 
-			case D3DFMT_A8R8G8B8: dwBit = 32; break; //  21 32-bit ARGB pixel format with alpha, using 8 bits per channel. 
-			case D3DFMT_X8R8G8B8: dwBit = 32; break; //  22 32-bit RGB pixel format, where 8 bits are reserved for each color. 
-			case D3DFMT_R5G6B5: dwBit = 16; break; //  23 16-bit RGB pixel format with 5 bits for red, 6 bits for green, and 5 bits for blue. 
-			case D3DFMT_X1R5G5B5: dwBit = 16; break; //  24 16-bit pixel format where 5 bits are reserved for each color. 
-			case D3DFMT_A1R5G5B5: dwBit = 16; break; //  25 16-bit pixel format where 5 bits are reserved for each color and 1 bit is reserved for alpha. 
-			case D3DFMT_A4R4G4B4: dwBit = 16; break; //  26 16-bit ARGB pixel format with 4 bits for each channel. 
-			case D3DFMT_R3G3B2: dwBit = 8; break; //  27 8-bit RGB texture format using 3 bits for red, 3 bits for green, and 2 bits for blue. 
-			case D3DFMT_A8: dwBit = 8; break; //  28 8-bit alpha only. 
-			case D3DFMT_A8R3G3B2: dwBit = 16; break; //  29 16-bit ARGB texture format using 8 bits for alpha, 3 bits each for red and green, and 2 bits for blue. 
-			case D3DFMT_X4R4G4B4: dwBit = 16; break; //  30 16-bit RGB pixel format using 4 bits for each color. 
-			case D3DFMT_A2B10G10R10: dwBit = 32; break; //  31 32-bit pixel format using 10 bits for each color and 2 bits for alpha. 
-			case D3DFMT_A8B8G8R8: dwBit = 32; break; //  32 32-bit ARGB pixel format with alpha, using 8 bits per channel. 
-			case D3DFMT_X8B8G8R8: dwBit = 32; break; //  33 32-bit RGB pixel format, where 8 bits are reserved for each color. 
-			case D3DFMT_G16R16: dwBit = 32; break; //  34 32-bit pixel format using 16 bits each for green and red. 
-			case D3DFMT_A2R10G10B10: dwBit = 32; break; //  35 32-bit pixel format using 10 bits each for red, green, and blue, and 2 bits for alpha. 
-			case D3DFMT_A16B16G16R16: dwBit = 64; break; //  36 64-bit pixel format using 16 bits for each component. 
-			case D3DFMT_A8P8: dwBit = 8; break; //  40 8-bit color indexed with 8 bits of alpha. 
-			case D3DFMT_P8: dwBit = 8; break; //  41 8-bit color indexed. 
-			case D3DFMT_L8: dwBit = 8; break; //  50 8-bit luminance only. 
-			case D3DFMT_L16: dwBit = 16; break; //  81 16-bit luminance only. 
-			case D3DFMT_A8L8: dwBit = 16; break; //  51 16-bit using 8 bits each for alpha and luminance. 
+			case D3DFMT_R8G8B8: dwBit = 24; break; // 20 24-bit RGB pixel format with 8 bits per channel.
+			case D3DFMT_A8R8G8B8: dwBit = 32; break; //  21 32-bit ARGB pixel format with alpha, using 8 bits per channel.
+			case D3DFMT_X8R8G8B8: dwBit = 32; break; //  22 32-bit RGB pixel format, where 8 bits are reserved for each color.
+			case D3DFMT_R5G6B5: dwBit = 16; break; //  23 16-bit RGB pixel format with 5 bits for red, 6 bits for green, and 5 bits for blue.
+			case D3DFMT_X1R5G5B5: dwBit = 16; break; //  24 16-bit pixel format where 5 bits are reserved for each color.
+			case D3DFMT_A1R5G5B5: dwBit = 16; break; //  25 16-bit pixel format where 5 bits are reserved for each color and 1 bit is reserved for alpha.
+			case D3DFMT_A4R4G4B4: dwBit = 16; break; //  26 16-bit ARGB pixel format with 4 bits for each channel.
+			case D3DFMT_R3G3B2: dwBit = 8; break; //  27 8-bit RGB texture format using 3 bits for red, 3 bits for green, and 2 bits for blue.
+			case D3DFMT_A8: dwBit = 8; break; //  28 8-bit alpha only.
+			case D3DFMT_A8R3G3B2: dwBit = 16; break; //  29 16-bit ARGB texture format using 8 bits for alpha, 3 bits each for red and green, and 2 bits for blue.
+			case D3DFMT_X4R4G4B4: dwBit = 16; break; //  30 16-bit RGB pixel format using 4 bits for each color.
+			case D3DFMT_A2B10G10R10: dwBit = 32; break; //  31 32-bit pixel format using 10 bits for each color and 2 bits for alpha.
+			case D3DFMT_A8B8G8R8: dwBit = 32; break; //  32 32-bit ARGB pixel format with alpha, using 8 bits per channel.
+			case D3DFMT_X8B8G8R8: dwBit = 32; break; //  33 32-bit RGB pixel format, where 8 bits are reserved for each color.
+			case D3DFMT_G16R16: dwBit = 32; break; //  34 32-bit pixel format using 16 bits each for green and red.
+			case D3DFMT_A2R10G10B10: dwBit = 32; break; //  35 32-bit pixel format using 10 bits each for red, green, and blue, and 2 bits for alpha.
+			case D3DFMT_A16B16G16R16: dwBit = 64; break; //  36 64-bit pixel format using 16 bits for each component.
+			case D3DFMT_A8P8: dwBit = 8; break; //  40 8-bit color indexed with 8 bits of alpha.
+			case D3DFMT_P8: dwBit = 8; break; //  41 8-bit color indexed.
+			case D3DFMT_L8: dwBit = 8; break; //  50 8-bit luminance only.
+			case D3DFMT_L16: dwBit = 16; break; //  81 16-bit luminance only.
+			case D3DFMT_A8L8: dwBit = 16; break; //  51 16-bit using 8 bits each for alpha and luminance.
 			case D3DFMT_A4L4: dwBit = 8; break; //  8-bit using 4 bits each for alpha and luminance.
-		}	
+		}
 		if( dwBit == 16 || dwBit == 32 )
 		{
 			int nPitch = lockedRect.Pitch;
@@ -6226,11 +6226,11 @@ BOOL CWndMgr::SaveBitmap( LPCTSTR lpszName )
 					for(int x = 0; x < g_Option.m_nResWidth; x++, dwOffset += 3 )
 					{
 						WORD wData = pSrcWord[ y * nPitch + x ];
-							
+
 						BYTE byData1 = ( wData & 0xf800 ) >> 8;
 						BYTE byData2 = ( wData & 0x07e0 ) >> 3;
 						BYTE byData3 = ( wData & 0x001f ) << 3 ;
-						
+
 						lpData[ dwOffset + 0 ] = byData3;
 						lpData[ dwOffset + 1 ] = byData2;
 						lpData[ dwOffset + 2 ] = byData1;
@@ -6240,7 +6240,7 @@ BOOL CWndMgr::SaveBitmap( LPCTSTR lpszName )
 		}
 		pDestSurface->UnlockRect();
 	}
-	
+
 	pDestSurface->Release();
 	BOOL bResult = SaveBMP( lpszName, lpData,CSize( g_Option.m_nResWidth, g_Option.m_nResHeight ) );
 	SAFE_DELETE_ARRAY( lpData );
@@ -6289,7 +6289,7 @@ BOOL CWndMgr::CloseCollecting()
 void CWndMgr::UpdateContentsByBuff( WORD wType, WORD wID )
 {
 	//Handling when the contents must be updated due to a buff
-	PT_ITEM_SPEC pItemProp = NULL; 
+	PT_ITEM_SPEC pItemProp = NULL;
 	if( wType == BUFF_ITEM )
 		pItemProp = g_xSpecManager->GetSpecItem( wID );
 
@@ -6381,7 +6381,7 @@ CWndInstantMsg* CWndMgr::OpenInstantMsg( LPCTSTR lpszFrom )
 		CPoint pt( rcWnd.right - ( rcMsg.Width() * nCount ) , rcWnd.bottom - ( rcMsg.Height() * nCount2 ) );
  		pWndMessage->Move( pt );
 		m_mapInstantMsg.SetAt( lpszFrom, pWndMessage );
-		
+
 	}
 	return pWndMessage;
 }
@@ -6391,7 +6391,7 @@ LPWNDREGINFO CWndMgr::GetRegInfo( DWORD dwWndId  )
 	LPWNDREGINFO pWndRegInfo = NULL;
 	m_mapWndRegInfo.Lookup( dwWndId, (void*&)pWndRegInfo );
 	return pWndRegInfo;
-}		
+}
 // Called when the current window is closed
 BOOL CWndMgr::PutRegInfo( CWndNeuz* pWndNeuz, BOOL bOpen )
 {
@@ -6513,7 +6513,7 @@ BOOL CWndMgr::LoadRegInfo( LPCTSTR lpszFileName )
 			if( dwRegVersion != REG_VERSION )
 				return FALSE;
 			WNDREGINFO wndRegInfo;
-			//CWndBase* pWndBase; 
+			//CWndBase* pWndBase;
 			int nNum = file.GetDW();
 			for( int i = 0; i < nNum; i++ )
 			{
@@ -6553,21 +6553,21 @@ BOOL CWndMgr::LoadRegInfo( LPCTSTR lpszFileName )
 							{
 								((CWndNeuz*)pWndBase)->SetSizeWnd();
 								pWndBase->SetWndRect( wndRegInfo.rect );
-							}								
+							}
 							if( wndRegInfo.dwWndSize == WSIZE_MAX )
 								((CWndNeuz*)pWndBase)->SetSizeMax();
 						}
 						else
 						{
-							CRect wndRect = pWndBase->GetWindowRect();	
-							pWndBase->SetWndRect( 
-								CRect( 
-								wndRegInfo.rect.left, 
-								wndRegInfo.rect.top, 
-								wndRegInfo.rect.left + wndRect.Width(), 
-								wndRegInfo.rect.top + wndRect.Height() 
+							CRect wndRect = pWndBase->GetWindowRect();
+							pWndBase->SetWndRect(
+								CRect(
+								wndRegInfo.rect.left,
+								wndRegInfo.rect.top,
+								wndRegInfo.rect.left + wndRect.Width(),
+								wndRegInfo.rect.top + wndRect.Height()
 								) );
-						}							
+						}
 					}
 				}*/
 				PutRegInfo( &wndRegInfo );//.dwWndId, wndRegInfo.rect, wndRegInfo.bOpen );
@@ -6583,7 +6583,7 @@ void CWndMgr::SetMessengerAutoState()
 {
 	if( m_bConnect && m_RTMessenger.GetState() == FRS_AUTOABSENT )
 	{
-		g_DPlay.SendSetState( FRS_ONLINE );	
+		g_DPlay.SendSetState( FRS_ONLINE );
 		m_timerMessenger.Set( MIN( 5 ) );
 	}
 }
@@ -6603,17 +6603,17 @@ void CWndMgr::PutDestParam( DWORD dwDst1, DWORD dwDst2, DWORD dwAdj1, DWORD dwAd
 			strSignAdj = "";
 		else
 			strSignAdj = "+";
-		
+
 		if( IsDst_Rate(dwDst1) )
 		{
 			if( dwDst1 == DST_ATTACKSPEED )
 				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst1), strSignAdj.GetString(), static_cast< int >( dwAdj1 ) / 2 / 10 );
 			else
-				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst1), strSignAdj.GetString(), dwAdj1 );					
+				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst1), strSignAdj.GetString(), dwAdj1 );
 		}
 		else
 		{
-			strTemp.Format( "\n%s%s%d", FindDstString(dwDst1), strSignAdj.GetString(), dwAdj1 );								
+			strTemp.Format( "\n%s%s%d", FindDstString(dwDst1), strSignAdj.GetString(), dwAdj1 );
 		}
 
 		str.AddString(strTemp, pFontColorWndMgr->m_stBuffSkillToolTipAbility.GetFontColor() );
@@ -6634,15 +6634,15 @@ void CWndMgr::PutDestParam( DWORD dwDst1, DWORD dwDst2, DWORD dwAdj1, DWORD dwAd
 			if( dwDst2 == DST_ATTACKSPEED )
 				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst2), strSignAdj.GetString(), static_cast< int >( dwAdj2 ) / 2 / 10 );
 			else
-				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst2), strSignAdj.GetString(), dwAdj2 );					
+				strTemp.Format( "\n%s%s%d%%", FindDstString(dwDst2), strSignAdj.GetString(), dwAdj2 );
 		}
 		else
 		{
-			strTemp.Format( "\n%s%s%d", FindDstString(dwDst2), strSignAdj.GetString(), dwAdj2 );								
+			strTemp.Format( "\n%s%s%d", FindDstString(dwDst2), strSignAdj.GetString(), dwAdj2 );
 		}
 
 		str.AddString(strTemp, pFontColorWndMgr->m_stBuffSkillToolTipAbility.GetFontColor() );
-	}	
+	}
 }
 
 BOOL IsEquipedVis( FLItemElem* pPetItem, DWORD visIndex );
@@ -6662,7 +6662,7 @@ void CWndMgr::PutNeededVis( FLItemElem* pItemElem, CEditString* pEdit )
 	FLERROR_ASSERT_LOG_RETURN_VOID( pItemPropVis, _T("[Window Manager] Cannot get Vis item properties.") );
 
 	PT_VIS_CHECK_LIST pVisCheckList( g_xSpecManager->GetVisCheckList( pItemPropVis->dwID ) );
-	
+
 	if( NULL == pVisCheckList )
 		return ;
 
@@ -6689,7 +6689,7 @@ void CWndMgr::PutNeededVis( FLItemElem* pItemElem, CEditString* pEdit )
 			if( 0 == nCount )
 				dwTextColor = 0xFFFF0000;
 		}
-	
+
 		if( FAILED_2ND_NEEDVIS == byVisState )
 		{
 			if( 1 == nCount )
@@ -6699,7 +6699,7 @@ void CWndMgr::PutNeededVis( FLItemElem* pItemElem, CEditString* pEdit )
 		PT_VIS_GROUP_LIST pVisGroupList( g_xSpecManager->GetVisGroupInfo( pVisCheckList->dwGroupID[nCount] ) );
 		FLERROR_ASSERT_LOG_DO( pVisGroupList, continue, _T("[Window Manager] Cannot get Vis item group list.") );
 
-		strToolTip.Format( _T("\n%s: %s"), GETTEXT( TID_GAME_BUFFPET_REQUIRE ), prj.GetText( pVisGroupList->dwGroupName ) ); 
+		strToolTip.Format( _T("\n%s: %s"), GETTEXT( TID_GAME_BUFFPET_REQUIRE ), prj.GetText( pVisGroupList->dwGroupName ) );
 
 		pEdit->AddString( strToolTip, dwTextColor );
 	}
@@ -6715,11 +6715,11 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 	std::map< int, int > cTotalOpt;
 	std::map< int, int >::iterator iter;
 	CString strTemp, strTemp2;
-	
+
 	static const int MAX_PROP = 3;
 
 	int availableSlot = pItemElem->GetGeneralPiercingSize( );
-	
+
 	// Add up the stats of all equipped Vis
 	for( int ia = 0; ia < availableSlot; ++ia )
 	{
@@ -6731,7 +6731,7 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 		if( pProp->dwSkillTime != 999999999 && time_null() >= pItemElem->GetVisPetPiercingItemKeepTime( ia ) )
 			continue;
 
-		BOOL bOK = g_pPlayer->IsSatisfyNeedVis( pItemElem, pProp );		
+		BOOL bOK = g_pPlayer->IsSatisfyNeedVis( pItemElem, pProp );
 
 		if( SUCCSESS_NEEDVIS == bOK )		//OK it is active.
 		{
@@ -6755,7 +6755,7 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 	{
 		int nDst = iter->first;
 		int nVal = iter->second;
-		
+
 		if( IsDst_Rate( nDst ) )
 		{
 			if( nDst == DST_ATTACKSPEED )
@@ -6793,7 +6793,7 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 			time_t t = dwKeepTime - time_null();
 			CTimeSpan ct( t );
 
-			
+
 			LONG nDay	= (LONG)( ct.GetDays() );
 			LONG nHour	= ct.GetHours();
 			LONG nMin	= ct.GetMinutes();
@@ -6825,7 +6825,7 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 			{
 				strTemp2.Format( prj.GetText( TID_PK_LIMIT_SECOND ), nSec );
 			}
-			else 
+			else
 			{
 				strTemp2.Format( GETTEXT( TID_GAME_TOOLTIP_TIMEOUT ) ); //"Time expired"
 			}
@@ -6836,9 +6836,9 @@ void CWndMgr::PutVisPetInfo( FLItemElem* pItemElem, CEditString* pEdit )
 
 			if( t > 0 )
 				pEdit->AddString( strTemp, dwItemColor[g_Option.m_nToolTipText].dwTime );
-			else 
+			else
 				pEdit->AddString( strTemp, 0xffff0000 );
-	
+
 		}
 	}
 }
@@ -6847,14 +6847,14 @@ void CWndMgr::PutPetKind( FLItemElem* pItemElem, CEditString* pEdit )
 {
 	// Enter the PET type
 	CString strTemp;
-	
+
 	if( pItemElem->IsEatPet() )
 	{
 		if( pItemElem->IsVisPet( ) )
 		{
 			strTemp.Format( "\n%s", GETTEXT(TID_TOOLTIP_PET_BUFF) );		//Buff pet
 		}
-		else 
+		else
 		{
 			strTemp.Format( "\n%s", GETTEXT(TID_TOOLTIP_PET_PICKUP) );	// Pickup pet
 		}
@@ -6876,7 +6876,7 @@ BOOL CWndMgr::CheckConfirm( FLItemBase* pItem )
 		return FALSE;
 
 	if( g_pPlayer->HasActivatedVisPet( ) )
-	{	
+	{
 		// The following must be called only when the buff pet is active.
 		if( pItemProp->IsVis( ) )
 		{
@@ -6884,9 +6884,9 @@ BOOL CWndMgr::CheckConfirm( FLItemBase* pItem )
 			if( !g_WndMng.m_pWndBuffPetStatus )
 			{
 				g_WndMng.m_pWndBuffPetStatus = new CWndBuffPetStatus;
-				g_WndMng.m_pWndBuffPetStatus->Initialize();	
+				g_WndMng.m_pWndBuffPetStatus->Initialize();
 			}
-				
+
 			g_WndMng.m_pWndBuffPetStatus->DoModal_ConfirmQuestion( pItem->m_dwObjId, g_pPlayer->GetId(), pItemProp->dwID );
 			return TRUE;
 		}
@@ -6896,9 +6896,9 @@ BOOL CWndMgr::CheckConfirm( FLItemBase* pItem )
 			if( !g_WndMng.m_pWndBuffPetStatus )
 			{
 				g_WndMng.m_pWndBuffPetStatus = new CWndBuffPetStatus;
-				g_WndMng.m_pWndBuffPetStatus->Initialize();	
+				g_WndMng.m_pWndBuffPetStatus->Initialize();
 			}
-				
+
 			g_WndMng.m_pWndBuffPetStatus->DoModal_ConfirmQuestion( pItem->m_dwObjId, g_pPlayer->GetId(), pItemProp->dwID, 0, CWndConfirmVis::CVS_EQUIP_VISKEY );
 			return TRUE;
 		}
@@ -6916,14 +6916,14 @@ BOOL CWndMgr::CheckConfirm( FLItemBase* pItem )
 		pWnd->m_dwItemId = pItem->m_dwObjId;
 		pWnd->m_objid = g_pPlayer->GetId();
 		pWnd->m_dwItemIndex = pItemProp->dwID;
-		
-		pWnd->m_eSection = CWndConfirmVis::CVS_PICKUP_TO_BUFF;		
+
+		pWnd->m_eSection = CWndConfirmVis::CVS_PICKUP_TO_BUFF;
 		pWnd->Initialize( &g_WndMng );
-	
+
 		return TRUE;
 	}
 
-	//gmpbigsun : 
+	//gmpbigsun :
 	//1. Pass to the awakening protection confirmation window
 	//2. On OK in the confirmation window, send the packet
 
@@ -6938,8 +6938,8 @@ BOOL CWndMgr::CheckConfirm( FLItemBase* pItem )
 		pWnd->m_dwItemId = pItem->m_dwObjId;
 		pWnd->m_objid = g_pPlayer->GetId();
 		pWnd->m_dwItemIndex = pItemProp->dwID;
-		
-		pWnd->m_eSection = CWndConfirmVis::ETC_PROTECT_AWAKE;		
+
+		pWnd->m_eSection = CWndConfirmVis::ETC_PROTECT_AWAKE;
 		pWnd->Initialize( &g_WndMng );
 
 		return TRUE;
@@ -6957,8 +6957,8 @@ BOOL CWndMgr::CheckConfirm( FLItemBase* pItem )
 		pWnd->m_objid = g_pPlayer->GetId();
 		pWnd->m_dwItemIndex = pItemProp->dwID;
 		// When the %s item is used, that map pops up and the item disappears
-		pWnd->m_strTitleString.Format(GETTEXT( TID_MMI_CASHMAP_MAPITEMUSE01 ), pItemProp->szName );	
-		
+		pWnd->m_strTitleString.Format(GETTEXT( TID_MMI_CASHMAP_MAPITEMUSE01 ), pItemProp->szName );
+
 		pWnd->m_eSection = CWndConfirmVis::ETC_CASHITEM;
 		pWnd->Initialize( &g_WndMng );
 
@@ -7052,7 +7052,7 @@ void CWndMgr::ClearAllWnd()
 			if( pAdvMgr )
 				pAdvMgr->SetVisible( FALSE );
 		}
-		
+
 		CWndChat* pWndChat = (CWndChat*)g_WndMng.GetApplet( APP_COMMUNICATION_CHAT );
 		if(pWndChat != NULL && pWndChat->m_bChatLog)
 			m_pWndChatLog->SetVisible(FALSE);
@@ -7122,7 +7122,7 @@ void CWndMgr::RestoreWnd()
 		CWndChat* pWndChat = (CWndChat*)g_WndMng.GetApplet( APP_COMMUNICATION_CHAT );
 		if(pWndChat != NULL && pWndChat->m_bChatLog)
 			m_pWndChatLog->SetVisible(TRUE);
-	
+
 		if( g_WndMng.m_pWndWorld )
 		{
 			CAdvMgr* pAdvMgr( g_WndMng.m_pWndWorld->GetAdvMgr() );
@@ -7151,7 +7151,7 @@ void CWndMgr::RestoreWnd()
 		CWndQuestQuickInfo* pWndQuestQuickInfo = ( CWndQuestQuickInfo* )g_WndMng.GetWndBase( APP_QUEST_QUICK_INFO );
 		if( pWndQuestQuickInfo )
 			pWndQuestQuickInfo->SetVisible( TRUE );
-		
+
 		CWndTaskBar* pTaskBar = g_WndMng.m_pWndTaskBar;
 		if( pTaskBar )
 		{
@@ -7205,7 +7205,7 @@ void CWndMgr::FormalizeChatString( CString & str )
 			str.TrimLeft();
 			str.TrimRight();
 		}
-	} 
+	}
 }
 void CWndMgr::CloseFuncApp()
 {
@@ -7214,7 +7214,7 @@ void CWndMgr::CloseFuncApp()
 #else //sun: 9th Succession system related Clienet
 	CWndSkillTreeEx* pSkillTree = (CWndSkillTreeEx*)g_WndMng.GetWndBase( APP_SKILL3 );
 #endif //__SKILL_UI16
-    if(pSkillTree)
+	if(pSkillTree)
 	{
 		pSkillTree->Destroy();
 	}
@@ -7269,7 +7269,7 @@ void CWndMgr::CloseFuncApp()
 	{
 		pWndGuild->Destroy();
 	}
-	
+
 	CWndGuildVote* pWndGuildVote = (CWndGuildVote*)g_WndMng.GetWndBase( APP_GUILD_VOTE );
 	if( pWndGuildVote )
 	{
@@ -7496,7 +7496,7 @@ BOOL CWndMgr::EnableHUD( BOOL bEnable )
 			m_pWndTargetHUD = new CWndTargetInfo_HUD;
 			m_pWndTargetHUD->Initialize( this );
 		}
-	
+
 		if( m_pWndTargetHUD )
 			m_pWndTargetHUD->SetVisible( TRUE );
 
@@ -7552,12 +7552,12 @@ int _GetHeadQuest( const int nQuest )
 	{
 		switch( pProp->m_nHeadQuest )
 		{
-		case QUEST_KIND_SCENARIO:	
-		case QUEST_KIND_EVENT:		
-		case QUEST_KIND_NORMAL:		
-		case QUEST_KIND_REQUEST:	return pProp->m_nHeadQuest;	
-									
-		default: 
+		case QUEST_KIND_SCENARIO:
+		case QUEST_KIND_EVENT:
+		case QUEST_KIND_NORMAL:
+		case QUEST_KIND_REQUEST:	return pProp->m_nHeadQuest;
+
+		default:
 			if( pProp->m_nHeadQuest <= 0 )	//data error
 				return -1;
 
@@ -7582,12 +7582,12 @@ int _CalcQuestEmotionOffset( const int nHeadQuest, const int nOffset )
 	int nRst = 0;
 	switch( nHeadQuest )
 	{
-	case QUEST_KIND_SCENARIO:	nRst += nOffset; 
-	case QUEST_KIND_EVENT:		nRst += nOffset; 
+	case QUEST_KIND_SCENARIO:	nRst += nOffset;
+	case QUEST_KIND_EVENT:		nRst += nOffset;
 	case QUEST_KIND_NORMAL:		//ok
 	case QUEST_KIND_REQUEST:	//ok
 								break;
-	default: 
+	default:
 		break;
 	}
 

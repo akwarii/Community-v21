@@ -5,23 +5,23 @@
 
 struct TAILVERTEX
 {
-    D3DXVECTOR3 v;
-    D3DCOLOR    color;
+	D3DXVECTOR3 v;
+	D3DCOLOR    color;
 	FLOAT	tx, ty;
-	
-    static const DWORD FVF;
+
+	static const DWORD FVF;
 };
 
 struct TAIL
 {
-    D3DXVECTOR3 m_vPos1;       // Tail coordinate 1
-    D3DXVECTOR3 m_vPos2;       // Tail coordinate 2
-	
-    D3DXCOLOR   m_clrDiffuse; // Initial diffuse color
-    D3DXCOLOR   m_clrFade;    // Faded diffuse color
-    FLOAT       m_fFade;      // Fade progression
-	
-    TAIL*   m_pNext;      // Next Tail in list
+	D3DXVECTOR3 m_vPos1;       // Tail coordinate 1
+	D3DXVECTOR3 m_vPos2;       // Tail coordinate 2
+
+	D3DXCOLOR   m_clrDiffuse; // Initial diffuse color
+	D3DXCOLOR   m_clrFade;    // Faded diffuse color
+	FLOAT       m_fFade;      // Fade progression
+
+	TAIL*   m_pNext;      // Next Tail in list
 };
 
 
@@ -57,57 +57,57 @@ protected:
 	int		m_nMaxTail;
 public:
 	virtual void Init( void ) { m_nType = 0; m_bActive = FALSE; };
-	
+
 	virtual void	Create( int nType, FLOAT fFadeSpeed = 0.030f ) {};
 	virtual int		CreateTail( const D3DXVECTOR3 &vPos1, const D3DXVECTOR3 &vPos2 ) { return 0; }
 	virtual void	Clear( void ) {};
 	int				GetType( void ) { return m_nType; }
 	BOOL			IsActive() { return m_bActive; }
-	
+
 	virtual void	Destroy( void ) = 0;
 	virtual HRESULT FrameMove( void ) = 0;
 	virtual HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName ) = 0;
 	virtual HRESULT RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice ) = 0;
-    virtual HRESULT InvalidateDeviceObjects() = 0;
+	virtual HRESULT InvalidateDeviceObjects() = 0;
 	virtual HRESULT Render( LPDIRECT3DDEVICE9 pd3dDevice ) = 0;
 
 	virtual HRESULT ChangeTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName, int nType ) { return S_OK; }
 };
-	
+
 class CTailEffectBelt : public CTailEffect
 {
 protected:
 	TAIL	*m_pPool;
 	int		m_nPoolPtr;
-    DWORD	m_dwBase;
+	DWORD	m_dwBase;
 	DWORD	m_dwFlush;
-    DWORD	m_dwDiscard;
-	
-    TAIL* m_pTails;			// Current pointer of the list.
-    TAIL* m_pTailsFree;		// Empty pointer
-	
-    LPDIRECT3DVERTEXBUFFER9 m_pVB;
-	
+	DWORD	m_dwDiscard;
+
+	TAIL* m_pTails;			// Current pointer of the list.
+	TAIL* m_pTailsFree;		// Empty pointer
+
+	LPDIRECT3DVERTEXBUFFER9 m_pVB;
+
 	virtual void Init( void );
 	virtual void Destroy( void );
-	
+
 public:
 	LPDIRECT3DTEXTURE9 m_pTexture;
-	
+
 	CTailEffectBelt();
 	virtual ~CTailEffectBelt();
-	
+
 	virtual void	Create( int nType, FLOAT fFadeSpeed = 0.030f );
 	virtual int		CreateTail( const D3DXVECTOR3 &vPos1, const D3DXVECTOR3 &vPos2 );
 	virtual void	Clear( void );
-	
+
 	virtual HRESULT FrameMove( void );
-	
+
 	virtual HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName );
 	virtual HRESULT RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
-    virtual HRESULT InvalidateDeviceObjects();
+	virtual HRESULT InvalidateDeviceObjects();
 	HRESULT ChangeTexture( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName, int nType );
-	
+
 	virtual HRESULT Render( LPDIRECT3DDEVICE9 pd3dDevice );
 };
 
@@ -123,24 +123,24 @@ protected:
 	int					m_nMaxTail;
 	CModelObject*		m_pModel;
 	std::vector<TAILMODEL>	m_vecTail;
-	
+
 	virtual void Init( void );
 	virtual void Destroy( void );
-	
+
 public:
 	CTailEffectModel();
 	virtual ~CTailEffectModel();
-	
+
 	virtual void	Create( int nType, FLOAT fFadeSpeed = 0.030f );
 	virtual int		CreateTail( D3DXMATRIX* pTail );
 	virtual void	Clear( void );
-	
+
 	virtual HRESULT FrameMove( void );
-	
+
 	virtual HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName );
 	virtual HRESULT RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
-    virtual HRESULT InvalidateDeviceObjects();
-	
+	virtual HRESULT InvalidateDeviceObjects();
+
 	virtual HRESULT Render( LPDIRECT3DDEVICE9 pd3dDevice );
 };
 
@@ -157,20 +157,20 @@ class CTailEffectMng
 	void	Destroy( void );
 public:
 	BOOL	m_bActive;
-	
+
 	CTailEffectMng();
 	~CTailEffectMng();
-	
+
 	HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice ) { m_pd3dDevice = pd3dDevice; return S_OK; }
 	HRESULT RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
-    HRESULT InvalidateDeviceObjects();
-		
+	HRESULT InvalidateDeviceObjects();
+
 	CTailEffect *AddEffect( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName, int nType, FLOAT fFadeSpeed = 0.030f );
 	int			Delete( CTailEffect *pTail );
-		
+
 	void	Process( void );
 	void	Render( LPDIRECT3DDEVICE9 pd3dDevice );
-	
+
 };
 
 

@@ -6,18 +6,18 @@ void QuaternionRotationToYPW( const D3DXQUATERNION& qRot, D3DXVECTOR3& vYPW );
 void	SetBB( D3DXVECTOR3 *pBBVList, const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax );
 
 // Collision detection between AABBs
-int		IsTouchAABB( const D3DXVECTOR3 &vMin1, const D3DXVECTOR3 &vMax1,  
+int		IsTouchAABB( const D3DXVECTOR3 &vMin1, const D3DXVECTOR3 &vMax1,
 					 const D3DXVECTOR3 &vMin2, const D3DXVECTOR3 &vMax2 );
 
-BOOL	IsTouchAABB_Line( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax, 
-						  const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, 
+BOOL	IsTouchAABB_Line( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax,
+						  const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2,
 						  D3DXVECTOR3 *pvIntersect );
 
-BOOL	IsTouchOBB_Line( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax, const D3DXMATRIX &m, 
+BOOL	IsTouchOBB_Line( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax, const D3DXMATRIX &m,
 						 const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, D3DXVECTOR3 *pvIntersect );
 
 BOOL	IsTouchRayTri( const D3DXVECTOR3 *v0, const D3DXVECTOR3 *v1, const D3DXVECTOR3 *v2,
-					   const D3DXVECTOR3 *vOrig, const D3DXVECTOR3 *vDir, 
+					   const D3DXVECTOR3 *vOrig, const D3DXVECTOR3 *vDir,
 					   FLOAT* pfDist );
 
 void	CalcSlideVec( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vDir, const D3DXVECTOR3 &vN );
@@ -51,7 +51,7 @@ inline void xGetDegree( float *pfAngXZ, float *pfAngH, const D3DXVECTOR3 &vDist 
 	FLOAT fLenXZ = D3DXVec3Length( &vDistXZ );						// Get the length on the XZ plane, ignoring the y coordinate.
 	FLOAT fAngH  = D3DXToDegree( (FLOAT)atan2( fLenXZ, vDist.y ) );		// Get the angle between the XZ plane length and the y height.
 	fAngH -= 90.0f;
-	
+
 	*pfAngXZ = fAngXZ;
 	*pfAngH  = fAngH;
 }
@@ -63,8 +63,8 @@ class Segment3
 public:
 	Segment3( const D3DXVECTOR3& v1, const D3DXVECTOR3& v2 );
 
-    D3DXVECTOR3 Origin, Direction;
-    float Extent;
+	D3DXVECTOR3 Origin, Direction;
+	float Extent;
 };
 
 // oriented bound box
@@ -77,7 +77,7 @@ public:
 
 	void UpdateMartix( const D3DXVECTOR3 &vMin, const D3DXVECTOR3 &vMax,
 		               const D3DXMATRIX& matScale, const D3DXMATRIX& matRotation, const D3DXMATRIX& matWorld );
-};						  
+};
 
 bool IntrSegment3Box3_Test( const Segment3& rkSegment, const BBOX& rkBox );
 

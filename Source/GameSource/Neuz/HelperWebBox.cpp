@@ -9,12 +9,12 @@
 //-----------------------------------------------------------------------------
 BOOL CALLBACK HelperWebDialogProc( HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lParam );
 //-----------------------------------------------------------------------------
-CHelperWebBox::CHelperWebBox( void ) : 
-m_strHelperWebAddress( _T( "" ) ), 
-m_hInstance( NULL ), 
-m_hParent( NULL ), 
-m_hDialog( NULL ), 
-m_hDialogBox( NULL ), 
+CHelperWebBox::CHelperWebBox( void ) :
+m_strHelperWebAddress( _T( "" ) ),
+m_hInstance( NULL ),
+m_hParent( NULL ),
+m_hDialog( NULL ),
+m_hDialogBox( NULL ),
 m_rectHelperWeb( 0, 0, 0, 0 ),
 m_iSizeX( HELPER_WEB_SIZE_NORMAL_X ),
 m_iSizeY( HELPER_WEB_SIZE_NORMAL_Y )
@@ -47,23 +47,23 @@ void CHelperWebBox::Initialize( void )
 	m_rectHelperWeb = CRect( 0, 0, CHelperWebBox::m_iSizeX, CHelperWebBox::m_iSizeY );
 	HINSTANCE hInstance = GetModuleHandle( NULL );
 	m_hDialog = CreateDialog( hInstance, MAKEINTRESOURCE( IDD_WEBDLG ), m_hParent, HelperWebDialogProc );
-	
+
 	//gmpbigsun(20100630): Blocked Alt+F4; SetClassLong is 32-bit only, so the Ptr version was used for extensibility.
 	SetClassLongPtr( m_hDialog, GCL_STYLE, (LONG_PTR)CS_NOCLOSE );
 
-	m_hDialogBox = CreateWindow( 
-		WC_WEBCTRL, 
-		m_strHelperWebAddress, 
+	m_hDialogBox = CreateWindow(
+		WC_WEBCTRL,
+		m_strHelperWebAddress,
 		WS_EX_TOPMOST | WS_CHILD | CS_NOCLOSE | WS_BORDER ,
-		m_rectHelperWeb.left, 
-		m_rectHelperWeb.top, 
-		m_rectHelperWeb.right, 
-		m_rectHelperWeb.bottom, 
-		m_hDialog, 
-		NULL, 
-		m_hInstance, 
+		m_rectHelperWeb.left,
+		m_rectHelperWeb.top,
+		m_rectHelperWeb.right,
+		m_rectHelperWeb.bottom,
+		m_hDialog,
+		NULL,
+		m_hInstance,
 		NULL );
-	
+
 	GoFirstPage();
 
 	ShowWindow( m_hDialogBox, SW_SHOW );
@@ -149,7 +149,7 @@ void CHelperWebBox::InitializeWebInformation( void )
 void CHelperWebBox::Close( void )
 {
 	if( m_hDialogBox )
-	{	
+	{
 		DestroyWindow( m_hDialogBox );
 		m_hDialogBox = NULL;
 	}
@@ -203,7 +203,7 @@ void CHelperWebBox::AutoPostion( )
 	CHelperWebBox* pHelperWebBox = CHelperWebBox::GetInstance();
 	int nHelperWebSizeX = m_iSizeX;
 	int nHelperWebSizeY = m_iSizeY;
-	
+
 	CRect rcCenter( 0, 0, 0, 0 );
 	GetWindowRect( pHelperWebBox->GetParentHandle(), &rcCenter );
 
@@ -214,7 +214,7 @@ void CHelperWebBox::AutoPostion( )
 	CWndHelperWebBox* pWndHelperWebBox = ( CWndHelperWebBox* )g_WndMng.GetApplet( APP_WEBBOX2 );
 	if( pWndHelperWebBox )
 	{
-		CRect rect = pWndHelperWebBox->GetWndRect();	
+		CRect rect = pWndHelperWebBox->GetWndRect();
 		xLeft = rcCenter.left + rect.left + 8;
 		yTop = rcCenter.top + rect.top + 32;
 	}
@@ -288,4 +288,3 @@ BOOL CALLBACK HelperWebDialogProc( HWND hWnd, UINT Msg, WPARAM wParam, LPARAM lP
 	return FALSE;
 }
 //-----------------------------------------------------------------------------
-

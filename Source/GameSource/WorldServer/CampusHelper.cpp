@@ -41,7 +41,7 @@ void CCampusHelper::OnAddCampusMember( CAr & ar )
 {
 	u_long idCampus, idMaster, idPupil;
 	ar >> idCampus >> idMaster >> idPupil;
-	
+
 	FLWSUser* pMaster = g_xWSUserManager->GetUserByPlayerID( idMaster );
 	FLWSUser* pPupil = g_xWSUserManager->GetUserByPlayerID( idPupil );
 
@@ -238,7 +238,7 @@ void CCampusHelper::LoadScript()
 		int nLevel				=	static_cast<int>( Lua.GetFieldToNumber( -1, "nLevel" ) );
 		reward.nMasterReward	=	static_cast<int>( Lua.GetFieldToNumber( -1, "nMasterReward" ) );
 		reward.nPupilReward		=	static_cast<int>( Lua.GetFieldToNumber( -1, "nPupilReward" ) );
-		
+
 		m_mapCReward.insert( MAP_CREWORD::value_type( nLevel, reward ) );
 		Lua.Pop( 1 );
 	}
@@ -460,7 +460,7 @@ void CCampusHelper::OnInviteCampusMember( FLWSUser* pRequest, FLWSUser* pTarget 
 {
 	if( !IsValidObj( pRequest ) || !IsValidObj( pTarget ) )
 		return;
-	
+
 	if( IsInviteAble( pRequest, pTarget ) )
 		pTarget->AddInviteCampusMember( pRequest );
 }
@@ -472,7 +472,7 @@ void CCampusHelper::OnAcceptCampusMember( FLWSUser* pRequest, FLWSUser* pTarget 
 
 	if( IsMasterLevel( pRequest ) && IsPupilLevel( pTarget ) && IsInviteAble( pRequest, pTarget ) )
 		g_dpDBClient.SendAddCampusMember( pRequest->m_idPlayer, pRequest->GetCampusPoint(), pTarget->m_idPlayer, pTarget->GetCampusPoint() );
-	
+
 	else if( IsMasterLevel( pTarget ) && IsPupilLevel( pRequest ) && IsInviteAble( pRequest, pTarget ) )
 		g_dpDBClient.SendAddCampusMember( pTarget->m_idPlayer, pTarget->GetCampusPoint(), pRequest->m_idPlayer, pRequest->GetCampusPoint() );
 }
@@ -481,7 +481,7 @@ void CCampusHelper::OnRemoveCampusMember( FLWSUser* pRequest, u_long idTarget )
 {
 	if( !IsValidObj( pRequest ) || idTarget <= 0 )
 		return;
-	
+
 	CCampus* pCampus = GetCampus( pRequest->GetCampusId() );
 	if( pCampus && pCampus->IsMember( idTarget ) )
 	{
@@ -491,7 +491,7 @@ void CCampusHelper::OnRemoveCampusMember( FLWSUser* pRequest, u_long idTarget )
 			g_dpDBClient.SendRemoveCampusMember( pCampus->GetCampusId(), pRequest->m_idPlayer );
 		else
 			return;
-		
+
 		g_dpDBClient.SendUpdateCampusPoint( pRequest->m_idPlayer, REMOVE_CAMPUS_POINT, FALSE, 'D' );
 	}
 }

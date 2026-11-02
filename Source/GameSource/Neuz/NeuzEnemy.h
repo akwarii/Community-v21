@@ -11,7 +11,7 @@
 
 typedef std::map< OBJID, DWORD > MAP_ENEMY;
 
-class CNeuzEnemy  
+class CNeuzEnemy
 {
 private:
 	MAP_ENEMY	m_Enemy;
@@ -23,7 +23,7 @@ public:
 	BOOL IsPKing( OBJID objid );
 	void Clear();
 	void CheckInvalid();
-	
+
 	CNeuzEnemy();
 	virtual ~CNeuzEnemy();
 

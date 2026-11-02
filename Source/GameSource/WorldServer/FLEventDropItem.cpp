@@ -18,43 +18,43 @@ FLEventDropItem_Mng::~FLEventDropItem_Mng()
 }
 
 // void FLEventDropItem_Mng::Load()
-// 
-// 
+//
+//
 // 	CLuaBase kLua;
-// 
-// 
-// 
-// 
+//
+//
+//
+//
 // 	//while( kLua.TableLoop( -2 ) )
 // 		FLEventSet kEventSet;
-// 
-// 
-// 
+//
+//
+//
 // 			FLPeriod kPeriod;
-// 
-// 
-// 
-// 
-// 
-// 		
+//
+//
+//
+//
+//
+//
 // 			DropItem_Data kDropItem;
-// 
-// 
-// 
-// 
-// 
+//
+//
+//
+//
+//
 // 		/************************************************************************/
 // 		// check
-// 
+//
 // 		/************************************************************************/
-// 
-// 
-// 
+//
+//
+//
 
 void	FLEventDropItem_Mng::DropItem( CMover & kMonster, FLWSUser & kUser )
 {
-// 
-// 
+//
+//
 
 	/************************************************************************/
 	if( kUser.IsPlayer() == FALSE || kMonster.IsPlayer() == TRUE ) {
@@ -86,15 +86,15 @@ FLEventDropItem_Mng & FLEventDropItem_Mng::GetInstance()
 
 // BOOL FLEventDropItem_Mng::FLEventSet::CheckEvent( CMover & kMonster/*, FLWSUser & kUser*/ )
 // 	// 1. CHECK LANG
-// 	
-// 
+//
+//
 // 	// 2. CHECK LEVEL
-// 
+//
 // 	// 3. CHECK PERIOD
-// 	
-// 
-// 
+//
+//
+//
 // void FLEventDropItem_Mng::FLEventSet::DropItem( CMover & kMonster, FLWSUser & kUser )
-// 
-// 
-// 			
+//
+//
+//

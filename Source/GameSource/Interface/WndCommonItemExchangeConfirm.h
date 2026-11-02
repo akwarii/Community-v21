@@ -1,5 +1,5 @@
 
-#pragma once 
+#pragma once
 
 #include "../CommonDefine/Packet/FLPacketItemExchange.h"
 
@@ -17,7 +17,7 @@ public:
 	virtual BOOL 								Initialize(CWndBase* pWndParent = NULL, DWORD dwWndId = 0);
 
 	virtual	void 								OnInitialUpdate( void );
-	virtual BOOL								OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
+	virtual BOOL								OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 
 	bool										SetItemExchangeInfo( const DWORD dwMMIDefineIndex, const int nSelectedIndex, const int PossibleMaxExchangeCount );
 

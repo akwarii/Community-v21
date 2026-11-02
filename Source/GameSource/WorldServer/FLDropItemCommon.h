@@ -1,4 +1,4 @@
-#pragma once 
+#pragma once
 
 //Vietnam
 
@@ -40,17 +40,17 @@ public:
 class FLDropSet
 {
 public:
-	enum E_DROP_SET_KIND			{	
+	enum E_DROP_SET_KIND			{
 		KIND_NONE	= 0,
 		KIND_WEAPON,
 		KIND_ARMOR,
 		KIND_ACCESSORY,
 		KIND_MATERIAL,
-		KIND_ETC, 
-		KIND_QUEST, 
+		KIND_ETC,
+		KIND_QUEST,
 		KIND_EVENT,
 		KIND_RARE,
-//		KIND_UNIQUE, 
+//		KIND_UNIQUE,
 	};
 
 public:
@@ -88,7 +88,3 @@ public:
 	static void				DropItem( CMover & kMonster, FLWSUser & kAttacker, const DWORD dwOwnerPlayerID, const DWORD dwItemID, const int nItemCount );
 	static void				DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dwOwnerPlayerID, const int nGold );
 };
-
-
-
-

@@ -16,7 +16,7 @@
 #define		MIN_MASTER_LEVEL		91
 #define		REMOVE_CAMPUS_POINT		5
 
-class CCampusHelper  
+class CCampusHelper
 {
 public:
 struct REWARD
@@ -36,7 +36,7 @@ typedef std::map<int, DWORD> MAP_CBUFF;
 	void	Serialize( CAr & ar )	{	m_pCampusMng->Serialize( ar );	}
 	u_long	AddCampus( CCampus* pCampus )	{	return m_pCampusMng->AddCampus( pCampus );	}
 	BOOL	RemoveCampus( u_long idCampus )	{	return m_pCampusMng->RemoveCampus( idCampus );	}
-	
+
 	CCampus*	GetCampus( u_long idCampus )	{	return m_pCampusMng->GetCampus( idCampus );	}
 
 	bool	AddPlayerId2CampusId( u_long idPlayer, u_long idCampus )	{	return m_pCampusMng->AddPlayerId2CampusId( idPlayer, idCampus );	}

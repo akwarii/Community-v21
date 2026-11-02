@@ -1,18 +1,18 @@
 /*************************************************************
- *													         *	
- *  Integer-only recursive descent parser		         *	
+ *													         *
+ *  Integer-only recursive descent parser		         *
  *  Supports variables and function calls,			 *
  *  goto command etc.: provides features Little C does not. *
- *                            								 *			        
+ *                            								 *
  *  by Travis nam			                       			 *
- *												             *			
+ *												             *
  *************************************************************/
 
 #include "StdAfx.h"
 
 
 // key word table
-struct Command 
+struct Command
 {
 	const char* command;
 	Toke tok;
@@ -20,29 +20,29 @@ struct Command
 
 
 // raiders.fix.2006.11.21
-Command _table[] = 
-{ 
+Command _table[] =
+{
 	" "       ,NONE_    ,
 	" "       ,ARG     ,
-	"int"     ,VAR     , 
-	"if"      ,IF      , 
-	"else"    ,ELSE    , 
-	"for"     ,FOR     , 
-	"do"      ,DO      , 
-	"while"   ,WHILE   , 
+	"int"     ,VAR     ,
+	"if"      ,IF      ,
+	"else"    ,ELSE    ,
+	"for"     ,FOR     ,
+	"do"      ,DO      ,
+	"while"   ,WHILE   ,
 	"break"   ,BREAK   ,
-	"switch"  ,SWITCH  , 
+	"switch"  ,SWITCH  ,
 	"answer"  ,ANSWER  ,
 	"Select"  ,SELECT  ,
 	"YesNo"   ,YESNO   ,
-	"case"    ,CASE    , 
+	"case"    ,CASE    ,
 	"default" ,DEFAULT ,
-	"goto"    ,GOTO    , 
-	"return"  ,RETURN  , 
-	" "       ,EOL     , 
-	"#define" ,DEFINE  , 
-	"#include",INCLUDE , 
-	"enum"	  ,ENUM    , 
+	"goto"    ,GOTO    ,
+	"return"  ,RETURN  ,
+	" "       ,EOL     ,
+	"#define" ,DEFINE  ,
+	"#include",INCLUDE ,
+	"enum"	  ,ENUM    ,
 	" "       ,FINISHED,
 	0         ,END      // Mark the end of the table
 };
@@ -60,12 +60,12 @@ void CParser::SntxErr( LPCTSTR /*lpszHeader*/, int /*error*/)
 std::map<std::string, int> CScript::m_defines;
 std::map<std::string, std::string>	CScript::m_mapString;
 
-#if defined( __WORLDSERVER ) 
+#if defined( __WORLDSERVER )
 	#if defined(__REMOVE_SCIRPT_060712)
 		InterFuncType interFunc[] = { 0, 0, 0 };
 	#else
 		extern InterFuncType interFunc[];
-	#endif	
+	#endif
 #else
 	InterFuncType interFunc[] = { 0, 0, 0 };
 #endif
@@ -113,7 +113,7 @@ void CScript::LoadString( void )
 			continue;
 		}
 		GetLastFull();
-		
+
 		bool bResult = m_mapString.insert( std::map<std::string, std::string>::value_type( (LPCTSTR)str, (LPCTSTR)Token ) ).second;
 		if( !bResult )
 			FLERROR_LOG( PROGRAM_NAME, _T( "string error: %s" ), str.GetString() );
@@ -135,8 +135,8 @@ void CScript::SntxErr( LPCTSTR lpszHeader, int /*error*/)
 	int i = 0;
 	for(; i < nLen; i++)
 		str[i] = m_pProg[i];
-	str[i] = 0; 
-	CString string; 
+	str[i] = 0;
+	CString string;
 	if( lpszHeader )
 		string.Format( "FileName %s(%d) : %s : %s", m_strFileName.GetString(), GetLineNum(), lpszHeader, str );
 	else
@@ -153,33 +153,33 @@ int CScript::GetLineNum( LPTSTR /*lpProg*/ )
 }
 void CScript::GetLastFull()
 {
-	CScanner::GetLastFull();	
+	CScanner::GetLastFull();
 	cmd = 0;
-	
-	if( *token == 0 && m_pOldProg ) 
+
+	if( *token == 0 && m_pOldProg )
 	{
-		m_pProg = m_pOldProg; 
+		m_pProg = m_pOldProg;
 		m_pOldProg = 0;
-		GetLastFull();	
+		GetLastFull();
 	}
 }
 int CScript::GetTkn( BOOL bComma )
 {
-	CScanner::GetToken( bComma ); 
+	CScanner::GetToken( bComma );
 	cmd = 0;
 
-	if( tokenType == DELIMITER ) 
+	if( tokenType == DELIMITER )
 	{
 		if( *token == '{' || *token == '}' ) // Block handling
 			tokenType = BLOCK;
 	}
 	else
-	if( tokenType == TEMP ) 
+	if( tokenType == TEMP )
 	{
 		tok = LookUp( token );
-		if( tok ) 
+		if( tok )
 			tokenType = KEYWORD;
-		else 
+		else
 			tokenType = IDENTIFIER;
 	}
 	return tokenType;
@@ -188,9 +188,9 @@ int CScript::GetToken( BOOL bComma )
 {
 	GetTkn( bComma );
 
-	if( tokenType == IDENTIFIER ) 
+	if( tokenType == IDENTIFIER )
 	{
-		// Run only in interpreter mode 
+		// Run only in interpreter mode
 		if( IsInterpriterMode() )
 		{
 			std::map<std::string, std::string>::iterator i = CScript::m_mapString.find( m_mszToken );
@@ -214,7 +214,7 @@ int CScript::GetToken( BOOL bComma )
 					if( m_dwDef == 1 )
 					{
 						// Because of properties. Using = as -1 is a potential problem.
-						if( *token != '\0' && *token != '=' && *token != '-' && *token != '+' ) 
+						if( *token != '\0' && *token != '=' && *token != '-' && *token != '+' )
 						{
 							CString string;
 							string.Format( "%s Not Found.", token );
@@ -236,9 +236,9 @@ int CScript::GetToken( BOOL bComma )
 			}
 		}
 	}
-	else if( tok == FINISHED && m_pOldProg ) 
+	else if( tok == FINISHED && m_pOldProg )
 	{
-		m_pProg = m_pOldProg; 
+		m_pProg = m_pOldProg;
 		m_pOldProg = 0;
 		return GetToken( bComma );
 	}
@@ -248,9 +248,9 @@ int CScript::GetToken( BOOL bComma )
 int CScript::GetToken_NoDef( BOOL bComma )
 {
 	GetTkn( bComma );
-	if( tok == FINISHED && m_pOldProg ) 
+	if( tok == FINISHED && m_pOldProg )
 	{
-		m_pProg = m_pOldProg; 
+		m_pProg = m_pOldProg;
 		m_pOldProg = 0;
 		return GetTkn( bComma );
 	}
@@ -268,12 +268,12 @@ void CScript::SetMark()
 }
 void CScript::GoMark()
 {
-	// define 
+	// define
 	if( m_bMarkInDefine == TRUE )
 	{
 		if( m_pOldProg == NULL )
 		{
-			m_pOldProg = m_pProg; 
+			m_pOldProg = m_pProg;
 		}
 	}
 	else
@@ -288,13 +288,13 @@ void CScript::GoMark()
 
 void CScript::DeclGlobal()
 {
-	GetToken(); // get type 
+	GetToken(); // get type
 
 	globalVars[gVarIndex].varType = tok;
-	globalVars[gVarIndex].value = 0; // init to 0 
+	globalVars[gVarIndex].value = 0; // init to 0
 
-	do { // process comma-separated list 
-		GetToken(); // get name 
+	do { // process comma-separated list
+		GetToken(); // get name
 		FLStrcpy(globalVars[gVarIndex].varName, _countof( globalVars[gVarIndex].varName ), token);
 		GetToken();
 		gVarIndex++;
@@ -304,7 +304,7 @@ void CScript::DeclGlobal()
 
 void CScript::PreScan()
 {
-	int brace = 0; 
+	int brace = 0;
 	funcIndex = 0;
 	char* p = m_pProg;
 	GetTkn();
@@ -313,88 +313,88 @@ void CScript::PreScan()
 	{
 		process = COMPILER;
 	}
-	else 
+	else
 	{
 		process = INTERPRITER;
 		m_pProg = p;
 	}
-	
-	do 
+
+	do
 	{
-		if( brace ) 			
-			return;	// bypass code inside functions 
+		if( brace )
+			return;	// bypass code inside functions
 
 		GetTkn();
 
-		if(tok==DEFINE) 
+		if(tok==DEFINE)
 			ExecDefine();
-		else if(tok==ENUM) 
+		else if(tok==ENUM)
 		{
-			int eNum = 0; 
+			int eNum = 0;
 			GetTkn(); // {
-			do 
+			do
 			{
 				GetTkn();
 				GetTkn(); //  , or =
-				if(*token=='=') 
+				if(*token=='=')
 				{
 					GetTkn(); // num
 					eNum = atoi(token);
 					GetTkn(); // ,
 				}
-				
+
 				if( m_defines.insert(std::make_pair( Token, eNum ) ).second == false )
 					FLTRACE_LOG( PROGRAM_NAME, _T( "Enum %s dup." ), Token.GetString() );
 				eNum++;
-			} 
+			}
 			while(*token!='}');
 
 			GetTkn(); // ;
 		}
-		else if(tok==INCLUDE) 
+		else if(tok==INCLUDE)
 		{
-			GetTkn(); 
+			GetTkn();
 			CString strFile( token );
 			CHAR* pOldProg = m_pProg;
 			CHAR* pOldBuf = m_pBuf;
 			int nOldSize = m_nProgSize;
 			m_pProg = m_pBuf = 0;
 			CScanner::Load( strFile );
-			PreScan(); 
+			PreScan();
 			CScanner::Free();
 			m_nProgSize = nOldSize;
 			m_pProg = pOldProg;
-			m_pBuf = pOldBuf; 
+			m_pBuf = pOldBuf;
 			tok = 0;
 		}
-		else if(tok==VAR) 
-		{ 
-			// is global var 
-			PutBack(); 
+		else if(tok==VAR)
+		{
+			// is global var
+			PutBack();
 			DeclGlobal();
 		}
-		else if(tokenType==IDENTIFIER) 
+		else if(tokenType==IDENTIFIER)
 		{
-			CString strTemp( token ); 
+			CString strTemp( token );
 
 			GetTkn();
-			if(*token=='(') 
-			{ 
-				// must be assume a function 
+			if(*token=='(')
+			{
+				// must be assume a function
 				funcTable[funcIndex].loc = m_pProg;
 				FLStrcpy(funcTable[funcIndex].name, _countof( funcTable[funcIndex].name ), strTemp);
 				++funcIndex;
-				while(*m_pProg!=')') 
-					m_pProg++;	
+				while(*m_pProg!=')')
+					m_pProg++;
 				m_pProg++;
-				// m_pProg points to opening cyrly brace of function 
+				// m_pProg points to opening cyrly brace of function
 			}
-			else 
+			else
 				PutBack();
 		}
-		else if(*token=='{') 
+		else if(*token=='{')
 			brace++;
-	} 
+	}
 	while( tok != FINISHED );
 
 	m_pProg = p;
@@ -406,7 +406,7 @@ void CScript::ExecDefine()
 	CScanner::GetToken( FALSE );
 	std::string str = token;
 	CScanner::GetToken( FALSE );
-	
+
 	int n;
 	if( tokenType == NUMBER )
 		n = atoi( token );
@@ -435,14 +435,14 @@ void CScript::ExecDefine()
 
 char CScript::LookUp(const char *s)
 {
-	if(!process) // Interpreter 
+	if(!process) // Interpreter
 	{
 	#ifdef __REMOVE_SCIRPT_060712
 		if( memcmp( s, "#define", 7 ) == 0 )
 			return DEFINE;
 	#else
 		for(int i=0; i<22; ++i)
-			if(!strcmp(_table[i].command,s)) 
+			if(!strcmp(_table[i].command,s))
 				return cmd = static_cast< char >( _table[i].tok );
 	#endif // __REMOVE_SCIRPT_060712
 	}
@@ -459,8 +459,8 @@ int CScript::InternalFunc(char *s)
 			if(!strcmp(interFunc[i].name,s))
 				return i;
 	}
-	else // Compile 
-	if(s[0]=='$') 
+	else // Compile
+	if(s[0]=='$')
 		return atoi(&s[1]);
 	return -1;
 }
@@ -478,7 +478,7 @@ char *CScript::FindFunc(char *name)
 
 void CScript::Free()
 {
-	CScanner::Free(); 
+	CScanner::Free();
 	process = INTERPRITER;
 	m_pOldProg       = 0;
 #if !defined(__REMOVE_SCIRPT_060712)
@@ -496,7 +496,7 @@ void CScript::Free()
 }
 BOOL CScript::Load( LPCTSTR lpszFileName, BOOL bMultiByte, int nProcess)
 {
-	if( !CScanner::Load( lpszFileName, bMultiByte ) ) 
+	if( !CScanner::Load( lpszFileName, bMultiByte ) )
 		return FALSE;
 
 #if defined(__REMOVE_SCIRPT_060712)
@@ -548,17 +548,17 @@ BOOL CScript::LookupDefine( LPCTSTR lpszString, int& rValue )
 			return TRUE;
 		}
 	}
-	
+
 	return FALSE;
 }
 
 //
-// remark 
+// remark
 //   If the content of the define lpId is a number, return the number.
-// 
-// return 
+//
+// return
 //   Return the Number for that Define. Otherwise -1
-//  
+//
 int CScript::GetDefineNum(LPCTSTR lpId)
 {
 	int nValue;
@@ -587,22 +587,22 @@ void CScript::GetFindIdToArray(LPCTSTR lpStrDef,CStringArray* pStrArray)
 #if !defined(__REMOVE_SCIRPT_060712)
 void CScript::Write(LPSTR* cplProg,char* str)
 {
-	while(*str) 
+	while(*str)
 		*((*cplProg)++) = *(str++);
 }
 
 void CScript::Compile()
 {
-	int r = 0; 
-	char str[256]; 
+	int r = 0;
+	char str[256];
 	LPSTR cplProg  = new CHAR[m_nProgSize];
 	LPSTR pBakProg = cplProg;
 	Write(&cplProg,"# ");
 	SetInterpriterMode();
-	do 
+	do
 	{
 		GetToken();
-		switch(tokenType) 
+		switch(tokenType)
 		{
 			case STRING:
 				Write(&cplProg,"\"");
@@ -611,26 +611,26 @@ void CScript::Compile()
 				break;
 			case IDENTIFIER:
 				// Compile internal functions only.
-				if((r=IsFunc(token))!=-1) 
+				if((r=IsFunc(token))!=-1)
 				{
-					str[0] = '$';	
+					str[0] = '$';
 					FLIntToString(r, str, _countof( str ), 10);
 					Write(&cplProg,str);
 				}
-				else 
+				else
 					Write(&cplProg,token);
 				break;
 			case KEYWORD:
-				switch(cmd) 
+				switch(cmd)
 				{
 					case DEFINE: // define
 					case INCLUDE: // include
-						while(*m_pProg!='\r'&&*m_pProg!='\0') 
+						while(*m_pProg!='\r'&&*m_pProg!='\0')
 							m_pProg++;
 						break;
 					case ENUM: // enum
 						GetTkn(); // {
-						do 
+						do
 						{
 							GetTkn();
 						} while(*token!='}');
@@ -642,10 +642,10 @@ void CScript::Compile()
 						break;
 				}
 
-				switch(cmd) 
+				switch(cmd)
 				{
-				case ELSE: case DO: case VAR: case RETURN: case GOTO: case CASE: 
-					Write(&cplProg," "); 
+				case ELSE: case DO: case VAR: case RETURN: case GOTO: case CASE:
+					Write(&cplProg," ");
 					break;
 				}
 				break;
@@ -654,15 +654,15 @@ void CScript::Compile()
 				break;
 		}
 	} while(tok!=FINISHED);
-	CScanner::Free();	
-	*cplProg = 0; 
+	CScanner::Free();
+	*cplProg = 0;
 	cplProg++;
 
 	m_pProg = new CHAR[(int)(cplProg-pBakProg)];
 	memcpy(m_pProg,pBakProg,(int)(cplProg-pBakProg));
 	SAFE_DELETE( pBakProg );
-	m_bMemFlag = 0; 
-	m_pBuf = m_pProg; 
+	m_bMemFlag = 0;
+	m_pBuf = m_pProg;
 	SetCompilerMode();
 }
 int CScript::IsFunc(char *str)
@@ -670,7 +670,7 @@ int CScript::IsFunc(char *str)
 	for(int i = 0; interFunc[i].p; i++)
 		if(!strcmp(interFunc[i].name,str))
 			return i;
-	return -1; // unknown command 
+	return -1; // unknown command
 }
 
 #endif
@@ -695,10 +695,10 @@ void CParser::EvalExp1(int *value)
 {
 	int partial_value; char op,op2;
 	EvalExp2(value); op = *token; op2 = *(token+1);
-	while(((op = *token) == '&' && (op2 = *(token+1)) == '&') || (op == '|' && op2 == '|')) 
+	while(((op = *token) == '&' && (op2 = *(token+1)) == '&') || (op == '|' && op2 == '|'))
 	{
 		GetToken();	EvalExp2(&partial_value);
-		switch(op) 
+		switch(op)
 		{
 			case '&': *value = *value && partial_value; break;
 			case '|': *value = *value || partial_value; break;
@@ -712,9 +712,9 @@ void CParser::EvalExp2(int *value)
 
 	EvalExp3(value);
 	op = m_nDoubleOps;
-	if(op) { 
+	if(op) {
 		GetToken();	EvalExp3(&partial_value);
-		switch(op) { // perform the relational operation 
+		switch(op) { // perform the relational operation
 			case LT: *value = *value <  partial_value; break;
 			case LE: *value = *value <= partial_value; break;
 			case GT: *value = *value >  partial_value; break;
@@ -734,7 +734,7 @@ void CParser::EvalExp3(int *value)
 	while((op = *token) == '+' || op == '-') {
 		GetToken();
 		EvalExp4(&partial_value);
-		switch(op) { // add or subtract 
+		switch(op) { // add or subtract
 			case '-':
 				*value = *value - partial_value;
 				break;
@@ -753,7 +753,7 @@ void CParser::EvalExp4(int *value)
 	while((op = *token) == '*' || op == '/' || op == '%') {
 		GetToken();
 		EvalExp5(&partial_value);
-		switch(op) { // mul, div, or modulus 
+		switch(op) { // mul, div, or modulus
 			case '*':
 				*value = *value * partial_value;
 				break;
@@ -783,7 +783,7 @@ void CParser::EvalExp6(int *value)
 {
 	if(*token=='(') {
 		GetToken();
-		EvalExp0(value); // get subexpression 
+		EvalExp0(value); // get subexpression
 		if(*token!=')') SntxErr( NULL, PAREN_EXPECTED);
 		GetToken();
 	}
@@ -792,13 +792,13 @@ void CParser::EvalExp6(int *value)
 void CParser::atom(int *value)
 {
 	switch(tokenType) {
-		case NUMBER: // is numeric constant 
+		case NUMBER: // is numeric constant
 			*value = atoi(token);
 			GetToken();
 			return;
 		default:
-			if(*token!=')')    // Process empty expression 
-				SntxErr( NULL, SYNTAX); // syntax error 
+			if(*token!=')')    // Process empty expression
+				SntxErr( NULL, SYNTAX); // syntax error
 	}
 }
 
@@ -807,13 +807,13 @@ BOOL CScript::Run()
 	m_dwDef = 2;
 	m_pProg        = m_pBuf;
 	m_pOldProg     = 0;
-	functos     = 0; 
-	funcIndex   = 0; 
-	gVarIndex   = 0; 
-	lvartos     = 0; 
-	labeltos    = 0; 
-	retValue    = 0; 
-	blocktos    = 0; 
+	functos     = 0;
+	funcIndex   = 0;
+	gVarIndex   = 0;
+	lvartos     = 0;
+	labeltos    = 0;
+	retValue    = 0;
+	blocktos    = 0;
 	answerCnt   = 0;
 	labelIndex  =-1;
 	retSign	    = 0;
@@ -821,17 +821,17 @@ BOOL CScript::Run()
 	m_pProg = FindFunc("main");
 	m_pProg--;
 	FLStrcpy(token, MAX_TOKENSTR, "main");
-	Call();	
+	Call();
 
-	
-	m_anInternalVal[0] = retValue; 
+
+	m_anInternalVal[0] = retValue;
 	return TRUE;
 }
 
 
 
 
-void CScript::SetIValue(int nVal,...) 
+void CScript::SetIValue(int nVal,...)
 {
 	va_list args;
 	va_start( args, nVal );
@@ -846,59 +846,59 @@ void CScript::SetIValue(int nVal,...)
 void CScript::Compute(int *value)
 {
 	GetToken();
-	if(!*token) 
+	if(!*token)
 		SntxErr( NULL, NO_EXP);
 	else
 	{
 		EvalExp0(value);
-		PutBack(); // return last token read to input stream 
+		PutBack(); // return last token read to input stream
 	}
 }
 
 void CScript::EvalExp0(int *value)
 {
-	char temp[ID_LEN]; // holds name of val receiving the assignment 
+	char temp[ID_LEN]; // holds name of val receiving the assignment
 	int temp_tok;
 
-	if(tokenType == IDENTIFIER) 
+	if(tokenType == IDENTIFIER)
 	{
-		if(IsVar(token)) 
-		{ // if a var, see if assignment 
+		if(IsVar(token))
+		{ // if a var, see if assignment
 			FLStrcpy( temp, _countof( temp ), token );
 			temp_tok = tokenType;
 			GetToken();
 			char op;
 			op =  *token;
-			if( ( op=='+' ||op=='-' || op=='|' || op=='&' ) && *m_pProg == '=' ) 
+			if( ( op=='+' ||op=='-' || op=='|' || op=='&' ) && *m_pProg == '=' )
 			{
 				GetToken();
 				GetToken();
-				EvalExp0(value); // get value to assign 
+				EvalExp0(value); // get value to assign
 				int *pnValue = GetVarPtr( temp );
 				if( pnValue )
 				{
 					switch( op )
 					{
-					case '+': *pnValue += *value; break; // += handling 
-					case '-': *pnValue -= *value; break; // -= handling 
-					case '*': *pnValue *= *value; break; // *= handling 
-					case '/': *pnValue /= *value; break; // /= handling 
-					case '|': *pnValue |= *value; break; // |= handling 
-					case '&': *pnValue &= *value; break; // &= handling 
+					case '+': *pnValue += *value; break; // += handling
+					case '-': *pnValue -= *value; break; // -= handling
+					case '*': *pnValue *= *value; break; // *= handling
+					case '/': *pnValue /= *value; break; // /= handling
+					case '|': *pnValue |= *value; break; // |= handling
+					case '&': *pnValue &= *value; break; // &= handling
 					}
 				}
 			}
 			else
-			if(*token=='=' && *(token+1)!='=') 
-			{ // is an assignment 
+			if(*token=='=' && *(token+1)!='=')
+			{ // is an assignment
 				GetToken();
-				EvalExp0(value); // get value to assign 
-				AssignVar(temp,*value); // assign the value 
+				EvalExp0(value); // get value to assign
+				AssignVar(temp,*value); // assign the value
 				return;
 			}
-			else 
-			{ // not an assignment 
-				PutBack(); // restore original token 
+			else
+			{ // not an assignment
+				PutBack(); // restore original token
 				FLStrcpy(token, MAX_TOKENSTR, temp);
 				tokenType = temp_tok;
 			}
@@ -910,30 +910,30 @@ void CScript::EvalExp0(int *value)
 void CScript::atom(int *value)
 {
 	int i;
-	switch(tokenType) 
+	switch(tokenType)
 	{
 		case IDENTIFIER:
 			i = InternalFunc(token);
-			if(i!=-1) 
-			{ // Call "standard libray" function 
+			if(i!=-1)
+			{ // Call "standard libray" function
 				retValue = (*interFunc[i].p)(this);
 				*value = retValue;
 			}
 			else
-			if(FindFunc(token)) 
-			{ // Call user-defined function 
+			if(FindFunc(token))
+			{ // Call user-defined function
 				Call();
 				*value = retValue;
 			}
-			else *value = FindVar(token); // fet var's value 
+			else *value = FindVar(token); // fet var's value
 			GetToken();
 			return;
-		case NUMBER: // is numeric constant 
+		case NUMBER: // is numeric constant
 			*value = atoi(token);
 			GetToken();
 			return;
-		case DELIMITER: // see if cahracter constant 
-			if(*token=='\'') 
+		case DELIMITER: // see if cahracter constant
+			if(*token=='\'')
 			{
 				CHAR* pProg = (CHAR*)m_pProg;
 				*value = *pProg;
@@ -946,14 +946,14 @@ void CScript::atom(int *value)
 			}
 			return;
 		default:
-			if(*token!=')')    // Process empty expression 
-				SntxErr( NULL, SYNTAX); // syntax error 
+			if(*token!=')')    // Process empty expression
+				SntxErr( NULL, SYNTAX); // syntax error
 	}
 }
 //
 //  return value
 //  0 == block end ( { } ), one line end( ; )
-//  1 == goto 
+//  1 == goto
 //  2 == break
 //  3 == return
 //
@@ -964,70 +964,70 @@ int CScript::InterpBlock(int aaa)
 	char tpTkn[64];
 	CHAR* p;
 
-	if(aaa) 
+	if(aaa)
 	{
 		block = 1; blocktos++;
 	}
 	do {
 		tokenType = GetToken();
 
-		// if interpreting single statement, return on first semicolon 
-		// see what kind of token is up 
-		if(tokenType==IDENTIFIER) 
+		// if interpreting single statement, return on first semicolon
+		// see what kind of token is up
+		if(tokenType==IDENTIFIER)
 		{
-			p = m_pProg;	
+			p = m_pProg;
 			FLStrcpy( tpTkn, _countof( tpTkn ), token );
 			GetToken();
-			if(*token!=':') 
+			if(*token!=':')
 			{
 				FLStrcpy(token, MAX_TOKENSTR, tpTkn);
 				m_pProg = p;
-				// not a keyword, so process expression 
+				// not a keyword, so process expression
 				PutBack(); //  restore token to input stream
-						   //  for further processing by Compute() 
-				Compute(&value); // process the expression 
+						   //  for further processing by Compute()
+				Compute(&value); // process the expression
 				GetToken();
 				if(*token!=';') SntxErr( NULL, SEMI_EXPECTED);
 			}
 		}
 		else
-		if(tokenType==BLOCK) 
-		{ // If block delimiter 
-			if(*token=='{') 
-			{    // is a block 
-				block = 1;         // interpreting block, not statement 
+		if(tokenType==BLOCK)
+		{ // If block delimiter
+			if(*token=='{')
+			{    // is a block
+				block = 1;         // interpreting block, not statement
 				blocktos++;
 			}
-			else 
+			else
 			{
 				blocktos--;
-				return 0;          // is a }, so return 
+				return 0;          // is a }, so return
 			}
 		}
-		else 									 // is keyword 
-		switch(tok) 
+		else 									 // is keyword
+		switch(tok)
 		{
-			case VAR: 	 // declare local variables 
+			case VAR: 	 // declare local variables
 				PutBack();
 				DeclLocal();
 				break;
 			case DEFINE:
 				ExecDefine();
 				break;
-			case RETURN: // return from function call 
-				FuncRet(); 
+			case RETURN: // return from function call
+				FuncRet();
 				retSign = 1;
 				break;
-			case IF: // process an if statement  
+			case IF: // process an if statement
 				ExecIf();
 				break;
-			case ELSE:   // process an else statement 
-				FindEob(); // find end of else block and continue execution 
+			case ELSE:   // process an else statement
+				FindEob(); // find end of else block and continue execution
 				break;
-			case WHILE:  // process a while loop 
+			case WHILE:  // process a while loop
 				ExecWhile();
 				break;
-			case DO:     // process a do-while loop 
+			case DO:     // process a do-while loop
 				ExecDo();
 				break;
 			case FOR:
@@ -1042,7 +1042,7 @@ int CScript::InterpBlock(int aaa)
 				break;
 			case SWITCH:
 				ExecSwitch();
-				break;				
+				break;
 			case GOTO:
 				GetToken();
 				for(c = callStack[functos-1].label; c < labeltos; c++)
@@ -1051,26 +1051,26 @@ int CScript::InterpBlock(int aaa)
 			case END:
 				exit(0);
 		}
-		if( retSign ) 
+		if( retSign )
 		{
 			// retSign makes the recursed-by-block state keep being returned.
 			// Return from a sub function in the recursive state. Code 3
-			if( blocktos-- != 1 )	
+			if( blocktos-- != 1 )
 				return 3;
 			// When all block recursive calls have returned, reset retSign to 0.
-			retSign = 0; 
+			retSign = 0;
 			return 0;
 		}
-		if( labelIndex!=-1 ) 
+		if( labelIndex!=-1 )
 		{
-			if( !block ) 
+			if( !block )
 				return 1;
-			if( labelTable[labelIndex].block < blocktos ) 
+			if( labelTable[labelIndex].block < blocktos )
 			{
-				blocktos--; 
+				blocktos--;
 				return 1;
 			}
-			else 
+			else
 			{
 				m_pProg = labelTable[labelIndex].loc;
 				labelIndex = -1;
@@ -1087,13 +1087,13 @@ void CScript::DeclLocal()
 {
 	VarType i;
 
-	GetToken(); // get type 
+	GetToken(); // get type
 
 	i.varType = tok;
-	i.value = 0; // init to 0 
+	i.value = 0; // init to 0
 
-	do { // process comma-separated list 
-		GetToken(); // get var name 
+	do { // process comma-separated list
+		GetToken(); // get var name
 		FLStrcpy( i.varName, _countof( i.varName ), token );
 		LocalPush(i);
 		GetToken();
@@ -1106,28 +1106,28 @@ void CScript::FindLabel()
 	char* p = m_pProg;
 	char temp[64];
 	m_dwDef = 0;
-	do 
+	do
 	{
 		GetToken();
-		if( tokenType == IDENTIFIER ) 
+		if( tokenType == IDENTIFIER )
 		{
 			FLStrcpy( temp, _countof( temp ), token );
 			GetToken();
-			if( *token==':' ) 
+			if( *token==':' )
 			{
 				FLStrcpy( labelTable[ labeltos ].name, _countof( labelTable[ labeltos ].name ), temp );
 				labelTable[ labeltos ].loc = m_pProg;
 				labelTable[ labeltos ].block = block;
 				labeltos++;
-				if( labeltos >= 45 ) 
+				if( labeltos >= 45 )
 				{
 					printf("label overflow");
 				}
 			}
 		}
 		else
-		if( tokenType == BLOCK ) 
-		{ // If block delimiter 
+		if( tokenType == BLOCK )
+		{ // If block delimiter
 			if( *token == '{') block++;
 			else block--;
 			if( !block ) { m_pProg = p;	return; }
@@ -1146,7 +1146,7 @@ void CScript::Call()
 	loc = FindFunc( token );     // find entry point of function
 	if( loc == NULL )
 		SntxErr( NULL, FUNC_UNDEF );   // function not defined
-	else 
+	else
 	{
 		lvartemp = lvartos;    // save local var stack index
 		GetArgs(); 			   // get function arguments
@@ -1178,25 +1178,25 @@ void CScript::GetArgs()
 	VarType i;
 	count = 0;
 	GetToken();
-	if( *token != '(' ) 
+	if( *token != '(' )
 		SntxErr( NULL, PAREN_EXPECTED);
 
 	GetToken();
-	if( *token == ')' ) 
+	if( *token == ')' )
 		return;
 	PutBack();
 
-	// process a comma-separated list of values 
-	do 
+	// process a comma-separated list of values
+	do
 	{
 		Compute(&value);
-		temp[count] = value; // save temporarily 
+		temp[count] = value; // save temporarily
 		GetToken();
 		count++;
 	} while(*token==',');
 
-	// now, push on localVarStack in reverse order 
-	for(count--; count >= 0; count--) 
+	// now, push on localVarStack in reverse order
+	for(count--; count >= 0; count--)
 	{
 		i.value = temp[count];
 		i.varType = ARG;
@@ -1207,10 +1207,10 @@ void CScript::GetParams()
 {
 	if(!lvartos)
 		GetToken();
-	else 
+	else
 	{
 		VarType *p; int i = lvartos-1;
-		do { // process comma-separated list of parameters 
+		do { // process comma-separated list of parameters
 			GetToken();
 			p = &localVarStack[i];
 			if(*token!=')') {
@@ -1218,7 +1218,7 @@ void CScript::GetParams()
 				p->varType = tokenType;
 				GetToken();
 
-				// link parameter name with argument already on local var stack 
+				// link parameter name with argument already on local var stack
 				FLStrcpy( p->varName, _countof( p->varName ), token );
 				GetToken();
 				i--;
@@ -1231,7 +1231,7 @@ void CScript::GetParams()
 void CScript::FuncRet()
 {
 	int value = 0;
-	// get return valuem if any 
+	// get return valuem if any
 	Compute(&value);
 	retValue = value;
 }
@@ -1257,61 +1257,61 @@ void CScript::FuncPush(FuncInfo fi)
 }
 void CScript::AssignVar(char *varName, int value)
 {
-	// first, see if it's a loca variable 
+	// first, see if it's a loca variable
 	for(int i = callStack[functos-1].var; i < lvartos; i++) {
 		if(!strcmp(localVarStack[i].varName,varName)) {
 			localVarStack[i].value = value;	return;
 		}
 	}
-	// if not local, try global var table 
+	// if not local, try global var table
 	for(int i = 0; i < gVarIndex; i++)
 		if(!strcmp(globalVars[i].varName,varName)) {
 			globalVars[i].value = value; return;
 		}
-	SntxErr( NULL, NOT_VAR); // variable not found 
+	SntxErr( NULL, NOT_VAR); // variable not found
 }
 int* CScript::GetVarPtr(char *varName)
 {
-	// first, see if it's a loca variable 
-	for(int i = callStack[functos-1].var; i < lvartos; i++) 
+	// first, see if it's a loca variable
+	for(int i = callStack[functos-1].var; i < lvartos; i++)
 	{
-		if(!strcmp(localVarStack[i].varName,varName)) 
+		if(!strcmp(localVarStack[i].varName,varName))
 		{
 			return &localVarStack[i].value;
 		}
 	}
-	// if not local, try global var table 
+	// if not local, try global var table
 	for(int i = 0; i < gVarIndex; i++)
 	{
-		if(!strcmp(globalVars[i].varName,varName)) 
+		if(!strcmp(globalVars[i].varName,varName))
 		{
 			return &globalVars[i].value;
 		}
 	}
-	SntxErr( NULL, NOT_VAR); // variable not found 
+	SntxErr( NULL, NOT_VAR); // variable not found
 	return NULL;
 }
 
 int CScript::FindVar(char *s)
 {
-	// first, see if it's a local variable 
+	// first, see if it's a local variable
 	for( int i = callStack[functos-1].var; i < lvartos; i++)
 		if(!strcmp(localVarStack[i].varName,s))
 			return localVarStack[i].value;
-	// otherwise, try global vars 
+	// otherwise, try global vars
 	for(int i = 0; i < gVarIndex; i++)
 		if(!strcmp(globalVars[i].varName,s))
 			return globalVars[i].value;
-	SntxErr( NULL, NOT_VAR); // vaiable not found 
+	SntxErr( NULL, NOT_VAR); // vaiable not found
 	return 0;
 }
 int CScript::IsVar(char *s)
 {
-	// first, see if it's a local variable 
+	// first, see if it's a local variable
 	for( int i = callStack[functos-1].var; i < lvartos; i++)
 		if(!strcmp(localVarStack[i].varName,s))
 			return 1;
-	// otherwise, try global bars 
+	// otherwise, try global bars
 	for( int i = 0; i < gVarIndex; i++)
 		if(!strcmp(globalVars[i].varName,s))
 			return 1;
@@ -1331,27 +1331,27 @@ int CScript::IsVar(char *s)
 
 void CScript::ExecIf()
 {
-	int cond; 
+	int cond;
 	CHAR* begin;
 
 	Compute(&cond); // get left expression
 
-	if(cond) 
+	if(cond)
 	{ // is true so process target of IF
 		begin = m_pProg;
-		switch(InterpBlock()) 
+		switch(InterpBlock())
 		{
 			case 2:	m_pProg = begin; FindEob();
 			case 1: case 3: return;
 		}
 	}
-	else 
+	else
 	{    // otherwise skip around IF block and process the ELSE, if present
 		GetToken();
-		if(*token!='{') 
+		if(*token!='{')
 		{
 			int flag = 0, iff = 0;
-			for(;;) 
+			for(;;)
 			{
 				if(flag && (!iff || (iff && tok!=ELSE)))
 					break;
@@ -1370,19 +1370,19 @@ void CScript::ExecIf()
 				GetToken();
 			}
 		}
-		else 
+		else
 		{
 			PutBack();
 			FindEob(); // find start of next line
 			GetToken();
 		}
-		if( tok != ELSE ) 
+		if( tok != ELSE )
 		{
 			PutBack(); // restore token if no ELSE if present
 			return;
 		}
 		begin = m_pProg;
-		switch( InterpBlock() ) 
+		switch( InterpBlock() )
 		{
 			case 2:	m_pProg = begin; FindEob();
 			case 1: case 3: return;
@@ -1396,16 +1396,16 @@ void CScript::ExecWhile()
 	CHAR* temp = m_pProg; // save location of top of while loop
 	GetToken();
 	Compute(&cond); // check the conditional expression
-	if(cond) 
+	if(cond)
 	{
 		CHAR* begin = m_pProg;
-		switch( InterpBlock() ) 
+		switch( InterpBlock() )
 		{
 			case 2: m_pProg = begin; FindEob();
 			case 1:	case 3: return;
 		}
 	}
-	else 
+	else
 	{ // otherwise, skip around loop
 		FindEob();
 		return;
@@ -1414,21 +1414,21 @@ void CScript::ExecWhile()
 }
 void CScript::ExecDo()
 {
-	int cond;	
+	int cond;
 	PutBack();
 	CHAR* temp = m_pProg; // save location of top of do loop
 	GetToken();  // get start of loop
 	CHAR* begin = m_pProg;
-	switch(InterpBlock()) 
+	switch(InterpBlock())
 	{
 		case 2:	m_pProg = begin; FindEob(); FindEob(); // bypassed block and while
 		case 1:	case 3: return;
 	}
 	GetToken();
-	if(tok!=WHILE) 
+	if(tok!=WHILE)
 		SntxErr( NULL, WHILE_EXPECTED);
 	Compute(&cond);       // check the loop condition
-	if( cond ) 
+	if( cond )
 		m_pProg = temp; // if true loop; otherwise, cotinue on
 }
 void CScript::ExecFor()
@@ -1438,18 +1438,18 @@ void CScript::ExecFor()
 	int brace;
 
 	GetToken();
-	Compute(&cond); // initialization expression 
+	Compute(&cond); // initialization expression
 	if(*token!=';') SntxErr( NULL, SEMI_EXPECTED);
-	m_pProg++; // get past the ; 
+	m_pProg++; // get past the ;
 	temp = m_pProg;
 	for(;;) {
-		cond = 1; // If there is nothing to compare in the next Compute (;;), keep cond = 1 to loop infinitely. 
-		Compute(&cond); // check the condition 
+		cond = 1; // If there is nothing to compare in the next Compute (;;), keep cond = 1 to loop infinitely.
+		Compute(&cond); // check the condition
 		if(*token!=';') SntxErr( NULL, SEMI_EXPECTED);
-		m_pProg++; // get past the ; 
+		m_pProg++; // get past the ;
 		temp2 = m_pProg;
 
-		// find the start of the for block 
+		// find the start of the for block
 		brace = 1;
 		while(brace) {
 			GetToken();
@@ -1463,13 +1463,13 @@ void CScript::ExecFor()
 				case 1:	case 3: return;
 			}
 		}
-		else  { // otherwise, skip around loop 
+		else  { // otherwise, skip around loop
 			FindEob();
 			return;
 		}
 		m_pProg = temp2;
-		Compute(&cond); // do the increment 
-		m_pProg = temp; // loop back to top 
+		Compute(&cond); // do the increment
+		m_pProg = temp; // loop back to top
 	}
 }
 void CScript::ExecSwitch()
@@ -1543,9 +1543,9 @@ BOOL CScript::GetStringByStringKey( const std::string& key, CString& rValue )
 	{
 		std::string strTemp = iter->second;
 		rValue = CString( strTemp.c_str() );
-		return TRUE; 
+		return TRUE;
 	}
-	
+
 	return FALSE;
 }
 

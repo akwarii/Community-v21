@@ -41,8 +41,8 @@ CRainbowRace::CRainbowRace()
 #endif // __WORLDSERVER
 }
 CRainbowRace::~CRainbowRace()
-{ 
-	DestroyGame();	
+{
+	DestroyGame();
 }
 
 void CRainbowRace::DestroyGame()
@@ -110,14 +110,14 @@ void CRainbowRace::SendMinigamePacket( int nGameKey, int nState, int nParam1, in
 	__MINIGAME_PACKET MiniGamePacket( m_wNowGame, nState, nParam1, nParam2 );
 	if( nGameKey != RMG_MAX )
 		MiniGamePacket.wNowGame = GetGameKeyToNowGame( nGameKey );
-    g_DPlay.SendRainbowRaceMiniGameState( MiniGamePacket );
+	g_DPlay.SendRainbowRaceMiniGameState( MiniGamePacket );
 }
 
 void CRainbowRace::SendMinigameExtPacket( std::vector<std::string> & vecszData, int nGameKey, int nState, int nParam1, int nParam2 )
 {
 	__MINIGAME_EXT_PACKET MiniGameExtPacket( m_wNowGame, nState, nParam1, nParam2 );
 	MiniGameExtPacket.vecszData.assign( vecszData.begin(), vecszData.end() );
-	
+
 	if( nGameKey != RMG_MAX )
 		MiniGameExtPacket.wNowGame = GetGameKeyToNowGame( nGameKey );
 	g_DPlay.SendRainbowRaceMiniGameExtState( MiniGameExtPacket );
@@ -130,7 +130,7 @@ void CRainbowRace::SetNextMiniGame()
 	DestroyGame();
 	if( IsAllCompleted() )
 		return;
-	
+
 	int nGame = xRandom( CRainbowRaceMng::GetInstance()->GetMiniGameSize() );
 	while( IsCompletedGame( nGame ) )
 	{
@@ -224,7 +224,7 @@ CRainbowRaceMng::~CRainbowRaceMng(void)
 
 	for( DWORD i=0; i<m_vecMiniGame.size(); i++ )
 		SAFE_DELETE( m_vecMiniGame[i] );
-	
+
 	m_vecMiniGame.clear();
 }
 
@@ -239,7 +239,7 @@ void CRainbowRaceMng::Clear()
 {
 	SetNextTime(0);
 	SetState( RR_CLOSED );
-	
+
 	for( MAPRR::iterator it=m_mapRainbowRace.begin(); it!=m_mapRainbowRace.end(); it++ )
 	{
 		CRainbowRace* pRainbowRace = it->second;
@@ -262,9 +262,9 @@ CRainbowRaceMng* CRainbowRaceMng::GetInstance()
 }
 
 // BOOL CRainbowRaceMng::LoadScript()
-// 
-// 
-// 
+//
+//
+//
 
 void CRainbowRaceMng::Process()
 {
@@ -285,13 +285,13 @@ void CRainbowRaceMng::Process()
 				SetState( RR_APPLICATION );
 				break;
 			}
-			
+
 			if( IsOpenTime() )
 			{
 				SetState( RR_OPEN );
 				break;
 			}
-			
+
 			break;
 		}
 
@@ -299,7 +299,7 @@ void CRainbowRaceMng::Process()
 		{
 			if( !IsApplicationTime() )
 			{
-				
+
 				SetNextTime( 0 );
 				SetState( RR_CLOSED );
 			}
@@ -377,7 +377,7 @@ void CRainbowRaceMng::Process()
 				if( m_vecdwRankingId.size() > 0 ) // Output winner
 				{
 					char szFinish[256] = {0,};
-					FLSPrintf( szFinish, _countof( szFinish ), GETTEXT( TID_GAME_RAINBOWRACE_CAPTION_FINISH02 ), 
+					FLSPrintf( szFinish, _countof( szFinish ), GETTEXT( TID_GAME_RAINBOWRACE_CAPTION_FINISH02 ),
 							CPlayerDataCenter::GetInstance()->GetPlayerString( m_vecdwRankingId[0] ) ); // Winner name
 					g_DPCoreClient.SendCaption( szFinish );
 				}
@@ -388,7 +388,7 @@ void CRainbowRaceMng::Process()
 			}
 			else
 				SetMiniGamePrize( dwTick );
-			
+
 			break;
 		}
 	}
@@ -396,8 +396,8 @@ void CRainbowRaceMng::Process()
 
 BOOL CRainbowRaceMng::IsApplicationTime()
 {
-// 
-// 
+//
+//
 
 	const int Day = CalcCurrentDay();
 
@@ -422,8 +422,8 @@ BOOL CRainbowRaceMng::IsApplicationTime()
 
 BOOL CRainbowRaceMng::IsOpenTime()
 {
-// 
-// 
+//
+//
 
 	const int Day = GetCurrentDay();
 
@@ -457,7 +457,7 @@ BOOL CRainbowRaceMng::IsEntry( DWORD dwPlayerId )
 		if( pRainbowRace && !pRainbowRace->IsFinished() )
 			return TRUE;
 	}
-	
+
 	return FALSE;
 }
 
@@ -508,7 +508,7 @@ void CRainbowRaceMng::SetApplication( DWORD dwPlayerId )
 {
 	if( !g_eLocal.GetState( EVE_RAINBOWRACE ) )
 		return;
-	
+
 	CRainbowRace* pRainbowRace	= new CRainbowRace;
 	bool bResult = m_mapRainbowRace.insert( MAPRR::value_type( dwPlayerId, pRainbowRace ) ).second;
 
@@ -523,7 +523,7 @@ BOOL CRainbowRaceMng::SetDropOut( DWORD dwPlayerId )
 	// Current participants who have not finished are eliminated!!
 	if( GetState() != RR_PROGRESS )
 		return FALSE;
-	
+
 	MAPRR::iterator it = m_mapRainbowRace.find( dwPlayerId );
 	if( it != m_mapRainbowRace.end() && !it->second->IsFinished() )
 	{
@@ -558,10 +558,10 @@ void CRainbowRaceMng::BeginRainbowRace()
 
 bool CRainbowRaceMng::SetNPC()
 {
-// 
-// 		
+//
+//
 // 			FLERROR_LOG( PROGRAM_NAME, _T( "pMover is NULL - %s, %s" ),
-// 
+//
 
 	for( nsRainbowRaceData::NPCDataVec::const_iterator pos = m_NPCData.begin(); pos != m_NPCData.end(); ++pos )
 	{
@@ -643,7 +643,7 @@ void CRainbowRaceMng::SetRanking( FLWSUser* pUser )
 			}
 			else
 				pUser->AddDefinedText( TID_GAME_RAINBOWRACE_ISNOTALLCOMPLETED );
-				
+
 		}
 		else
 			pUser->AddDefinedText( TID_GAME_RAINBOWRACE_ISFINISHED );
@@ -652,14 +652,14 @@ void CRainbowRaceMng::SetRanking( FLWSUser* pUser )
 
 void CRainbowRaceMng::SetPrize()
 {
-// 
+//
 // 		FLItemElem itemElem;
-// 		
-// 		
-// 
-// 
-// 
-// 
+//
+//
+//
+//
+//
+//
 
 	if( m_vecdwRankingId.empty() == true )
 	{
@@ -704,7 +704,7 @@ void CRainbowRaceMng::SetPrize()
 		char szTitle[MAX_MAILTITLE] = {0,}, szText[MAX_MAILTEXT] = {0,}, szTemp[100] = {0,};
 		FLSPrintf( szTitle, _countof( szTitle ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TITLE ) );
 		FLSPrintf( szText, _countof( szText ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TEXT_RANKING ), (*pos).Ranking );
-		
+
 		if( PayPenya > 0 )	// If Penya is given, show the Penya amount in the mail body
 		{
 			FLSPrintf( szTemp, _countof( szTemp ), GETTEXT( TID_GAME_RAINBOWRACE_POSTPRIZE_TEXT_PENYA ), PayPenya );
@@ -723,7 +723,7 @@ void CRainbowRaceMng::SetPrize()
 
 void CRainbowRaceMng::SetMiniGamePrize( DWORD dwTick )
 {
-// 	
+//
 // 				FLItemElem itemElem;
 
 
@@ -791,7 +791,7 @@ bool	CRainbowRaceMng::Load()
 		&& CheckLoadScript();
 
 	SetActivate( Ret );
-	
+
 	return Ret;
 }
 
@@ -857,7 +857,7 @@ bool	CRainbowRaceMng::LoadScript_Time( const TCHAR* _pFileName )
 			LastRead			= ( Lang == nsRainbowRaceData::LANG_COMMON && LastRead != ReadState::MyLanguage ) ? ReadState::Common : ReadState::MyLanguage;
 
 			const bool Insert	= ( Lang == MyLang || ( Lang == nsRainbowRaceData::LANG_COMMON && LastRead == ReadState::Common ) ) ? true : false;
-			
+
 			if( Insert == true && InsertApplicationData( Day, ApplicationData ) == false )
 			{
 				FLASSERT( 0 );
@@ -946,7 +946,7 @@ bool	CRainbowRaceMng::LoadScript_Prize( const TCHAR* _pFileName )
 		nsRainbowRaceData::T_RACE_PRIZE_DATA	PrizeData;
 
 		PrizeData.Ranking							= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Rank
-		
+
 		PrizeData.ItemData.ItemID					= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Item ID
 
 		PrizeData.ItemData.Quantity					= Scanner.GetNumber( TRUE );													// Payout count
@@ -1106,7 +1106,7 @@ bool	CRainbowRaceMng::InsertPrizeData( const int _Day, const nsRainbowRaceData::
 	nsRainbowRaceData::PrizeDataMap::iterator itr = m_PrizeData.find( _Day );
 
 	itr->second.push_back( _PrizeData );
-	
+
 	return true;
 }
 
@@ -1181,7 +1181,7 @@ bool	CRainbowRaceMng::CheckLoadScript() const
 		FLASSERT( 0 );
 		return false;
 	}
-	
+
 	for( nsRainbowRaceData::PrizeDataMap::const_iterator pos = m_PrizeData.begin(); pos != m_PrizeData.end(); ++pos )
 	{
 		// Ranking check.
@@ -1220,7 +1220,7 @@ bool	CRainbowRaceMng::IsActivate() const
 void	CRainbowRaceMng::SetActivate( const bool _Activation )
 {
 	m_Activation	= _Activation;
-	
+
 	if( m_Activation == false )
 	{
 		FLINFO_LOG( PROGRAM_NAME, _T( "Deactivated Content. Rainbow Race has been deactivated." ) );
@@ -1276,7 +1276,7 @@ int		CRainbowRaceMng::CalcCurrentDay() const
 bool	CRainbowRaceMng::SetCurrentDay( const int _Day )
 {
 	FLASSERT( _Day > DAY_NONE && _Day < DAY_MAX );
-	
+
 	if( _Day > DAY_NONE && _Day < DAY_MAX )
 	{
 		m_Day	= _Day;

@@ -3,7 +3,7 @@
 
 #undef max
 //
-//FLGameTimerCommon::FLGameTimerCommon() 
+//FLGameTimerCommon::FLGameTimerCommon()
 //: m_wMultiple( 1 )
 //, m_dwStartTick( 0 )
 //
@@ -11,7 +11,7 @@
 //
 //WORD FLGameTimerCommon::GetMultiple() const
 //
-//FLGameTimerCommon::FLGameTime FLGameTimerCommon::GetCurrentGameTime()			
+//FLGameTimerCommon::FLGameTime FLGameTimerCommon::GetCurrentGameTime()
 //
 //	////#ifdef _DEBUG
 //	////	const __time64_t t		= ::_time64( NULL );
@@ -40,7 +40,7 @@
 //
 //void		FLGameTimer_Server::Initialize( const WORD wMultiple )
 //\tconst long nGameSecond\t= FLTimeToSecond( tm->tm_hour, tm->tm_min, tm->tm_sec ) * m_wMultiple;\t\t\t//Error ( 999 millisecond * 6 )
-//	//m_nnStartGameTick		= nGameSecond * 
+//	//m_nnStartGameTick		= nGameSecond *
 //
 //FLTm\t\tFLGameTimer_Server::ToRealTime( const FLGameTime & gameTime )\t//Error by the multiplier
 //
@@ -57,7 +57,7 @@
 ////------------------------------------------------------------------------------------------------------------------------------------------//
 
 
-FLGameTimerCommon::FLGameTimerCommon() 
+FLGameTimerCommon::FLGameTimerCommon()
 //: m_wMultiple( 1 )
 : m_tmStart( INVALID_DATETIME )
 {
@@ -85,7 +85,7 @@ void FLGameTimerCommon::Initialize( FLGameTimerCommon::FLGameTime & CurrGameTime
 }
 
 
-FLGameTimerCommon::FLGameTime FLGameTimerCommon::GetCurrentGameTime()			
+FLGameTimerCommon::FLGameTime FLGameTimerCommon::GetCurrentGameTime()
 {
 #if !defined( __CLIENT )
 	const FLTm tmCurr		= DATE_TIMER().GetCurrentTime();
@@ -94,7 +94,7 @@ FLGameTimerCommon::FLGameTime FLGameTimerCommon::GetCurrentGameTime()
 	__time64_t tStartSecond;
 	BOOL bRet				= FLDateTimeToTimeT( tStartSecond, m_tmStart );
 	RELEASE_ASSERT( bRet == TRUE );		//@@@@@@@@@@@@@@@@
-	__time64_t tCurrSecond;	
+	__time64_t tCurrSecond;
 	bRet					= FLDateTimeToTimeT( tCurrSecond, tmCurr );
 	RELEASE_ASSERT( bRet == TRUE );		//@@@@@@@@@@@@@@@@
 
@@ -102,7 +102,7 @@ FLGameTimerCommon::FLGameTime FLGameTimerCommon::GetCurrentGameTime()
 	FLGameTime ret			= m_StartGameTime;
 	AddSecond( ret, ( tCurrSecond - tStartSecond ) * TIME_SPEED_MULTIPLE );
 #else
-	const DWORD dwDistTick	= ::GetTickCount() - m_dwStartTick;			
+	const DWORD dwDistTick	= ::GetTickCount() - m_dwStartTick;
 
 	// Game time calculation
 	FLGameTime ret			= m_StartGameTime;
@@ -123,7 +123,7 @@ void FLGameTimerCommon::GameSecondToGameDateTime( FLGameTime & o_GameTime, const
 
 long FLGameTimerCommon::ToGameSecond( const FLGameTime & GameTime )
 {
-	return ( long )( GameTime.wAccumulatedDay * FLTm::ONE_DAY_SECOND 
+	return ( long )( GameTime.wAccumulatedDay * FLTm::ONE_DAY_SECOND
 		+ GameTime.time.hour * FLTm::ONE_HOUR_SECOND
 		+ GameTime.time.minute * FLTm::ONE_MINUTE_SECOND
 		+ GameTime.time.second );
@@ -192,4 +192,3 @@ FLTm		FLGameTimerCommon::ToRealTime( const FLGameTime & gameTime )	//Changing so
 
 
 //------------------------------------------------------------------------------------------------------------------------------------------//
-

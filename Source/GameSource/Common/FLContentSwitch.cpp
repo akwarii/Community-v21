@@ -51,9 +51,9 @@ BOOL FLContentData::RegisterUserContent( ContentType eType, ContentState eState 
 
 		if( 0 == ( dwBaseState & dwTargetState ) )
 		{
-			AfxMessageBox( "[FLContentSwitch] Attempting to register an unsupported content state. Please check. Switching to default." ); 
+			AfxMessageBox( "[FLContentSwitch] Attempting to register an unsupported content state. Please check. Switching to default." );
 			FLERROR_LOG( PROGRAM_NAME, _T( "eType:%d eState:%d" ), eType, eState );
-			
+
 			// set default value
 			m_cUserData[ eType ] = ( dwBaseState & 0xFFFF0000 );
 		}
@@ -176,7 +176,7 @@ BOOL FLContentSwitch::Init( )
 	if( FALSE == bCheckOK )
 	{
 		AfxMessageBox( "[FLContentSwitch] Content initialize error, terminate the neuz" );
-		PostQuitMessage( 0 );	
+		PostQuitMessage( 0 );
 	}
 
 	return TRUE;
@@ -615,4 +615,3 @@ void FLContentSwitch::SetupUserContent( const int nUserVer )
 #endif
 
 #pragma warning ( pop )
-

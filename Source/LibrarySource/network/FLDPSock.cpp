@@ -97,7 +97,7 @@ BOOL CDPSock::CloseIoWorker()
 {
 	DWORD cbThread;
 	LPHANDLE lphThread;
-	
+
 	m_locklistthread.Enter();
 	cbThread	= static_cast< DWORD >( m_listthread.size() );
 	if( cbThread > 0 )
@@ -366,11 +366,11 @@ DWORD CDPSock::GetDebugInfo( DPID dpid )
 void CDPSock::AddCreatePlayerOrGroupMsg( DPID dpid )
 {
 	DPMSG_CREATEPLAYERORGROUP createPlayer;
-	
+
 	ZeroMemory( (void*)&createPlayer, sizeof(DPMSG_CREATEPLAYERORGROUP) );
-	createPlayer.dwType	= DPSYS_CREATEPLAYERORGROUP;	
-	createPlayer.dwPlayerType	= DPPLAYERTYPE_PLAYER;	
-	createPlayer.dpId	= dpid;	
+	createPlayer.dwType	= DPSYS_CREATEPLAYERORGROUP;
+	createPlayer.dwPlayerType	= DPPLAYERTYPE_PLAYER;
+	createPlayer.dpId	= dpid;
 	createPlayer.dpIdParent	= DPID_SERVERPLAYER;
 
 	CBuffer* pBuffer = CBufferFactory::GetInstance().CreateBuffer( MAX_BUFFER );
@@ -398,9 +398,9 @@ void CDPSock::AddDestroyPlayerOrGroupMsg( DPID dpid )
 
 	ZeroMemory( (void*)&destroyPlayer, sizeof(DPMSG_DESTROYPLAYERORGROUP) );
 	destroyPlayer.dwType	= DPSYS_DESTROYPLAYERORGROUP;
-	destroyPlayer.dwPlayerType	= DPPLAYERTYPE_PLAYER;	
-	destroyPlayer.dpId	= dpid;		
-	destroyPlayer.dpIdParent	= DPID_SERVERPLAYER;	
+	destroyPlayer.dwPlayerType	= DPPLAYERTYPE_PLAYER;
+	destroyPlayer.dpId	= dpid;
+	destroyPlayer.dpIdParent	= DPID_SERVERPLAYER;
 	destroyPlayer.dwFlags = GetDebugInfo( dpid );
 
 	CBuffer* pBuffer = CBufferFactory::GetInstance().CreateBuffer( MAX_BUFFER );
@@ -684,7 +684,7 @@ unsigned int	__stdcall	EventWorkerThread( LPVOID lpvThreadParameter )
 								}
 						}
 					}
-				
+
 					if( pClientSock->SendRemnant( dwBytes ) == false )
 					{
 						pDPSock->RemoveThread( pClientSock->m_hWorker );

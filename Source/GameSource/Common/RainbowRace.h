@@ -23,7 +23,7 @@ public:
 	void	Serialize( CAr & ar );
 	BOOL	IsCompletedGame( int nGameNum );	// nGameNum(RMG_...) Was the game cleared?
 	BOOL	IsAllCompleted() { return ( m_wGameState == (0x7fff >> (15 - RMG_MAX)) ); } // Have all mini-games been cleared?
-	
+
 	WORD	m_wGameState;		// Completion status of that mini-game (each bit)
 	WORD	m_wNowGame;			// Mini-game currently in progress (corresponding bit)
 #ifdef __CLIENT
@@ -70,9 +70,9 @@ public:
 
 	BOOL Init();
 	void Clear();
-	
+
 	static CRainbowRaceMng* GetInstance();
-	
+
 	int		GetMiniGameSize()			{ return m_vecMiniGame.size(); }	// Mini-game count
 	void	SetState( int nState )	{ m_nState = nState; }				// Change State
 	int		GetState()				{ return m_nState; }				// Current State
@@ -93,7 +93,7 @@ public:
 	void			SetRanking( FLWSUser* pUser );	// Register the character that finished the race in the ranking
 	void			SetPrevRanking( std::vector<DWORD> & vecPrevRanking );	// Register past ranking
 	std::vector<DWORD>	GetPrevRanking();
-	
+
 private:
 	struct MINIGMAME_PRIZE_LIST
 	{
@@ -106,7 +106,7 @@ private:
 public:
 	void	SetMiniGamePrizeList( DWORD dwPlayerId, int nCompletedNum, DWORD dwCompletedTick )// Reserve mini-game completion prize payout
 	{ m_vecMiniGamePrizeList.push_back( MINIGMAME_PRIZE_LIST( dwPlayerId, nCompletedNum, dwCompletedTick ) ); }
-	
+
 
 private:
 	BOOL	IsApplicationTime();		// Is it the Rainbow Race application time?
@@ -115,7 +115,7 @@ private:
 	bool	SetNPC();					// Spawn the progress NPC.
 	void	RemoveNPC();				// Remove the progress NPC when the race is complete.
 	void	SetPrize();					// Deliver the prize by mail.
-	
+
 	MAPRR					m_mapRainbowRace;	// State list for each player
 	std::vector<CMiniGameBase*>	m_vecMiniGame;		// Mini-game list
 	CLuaBase				m_Lua;

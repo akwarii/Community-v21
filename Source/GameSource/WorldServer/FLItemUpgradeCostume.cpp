@@ -471,13 +471,13 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemSetGem( FLWSUser* pUser, const FLPack
 		return COSTUME_GEM_CANCEL;
 	}
 
-		
+
 //sun: 12, Weapon piercing
 	size_t nCount=0;
 	for( ; nCount < pItemElem->GetUltimatePiercingSize(); nCount++ )
 		if( pItemElem->GetUltimatePiercingItemID( nCount ) == 0 )
 			break;
-	
+
 	// Stop if there is no empty slot
 //sun: 12, Weapon piercing
 	if( nCount == pItemElem->GetUltimatePiercingSize() )
@@ -491,10 +491,10 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemSetGem( FLWSUser* pUser, const FLPack
 		return COSTUME_GEM_CANCEL;
 
 	DWORD dwAblity = GetGemAbilityKindRandom( pItemElem->GetProp()->dwParts );
-	
+
 	if( dwAblity == NULL_ID )
 		return COSTUME_GEM_CANCEL;
-	
+
 	// Delete jewel
 	LogItemInfo aLogItem;
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
@@ -502,9 +502,9 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemSetGem( FLWSUser* pUser, const FLPack
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "COSTUME_GEM_PIERCING" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
 	aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-	g_DPSrvr.OnLogItem( aLogItem, pGemItemElem, 1 );	
+	g_DPSrvr.OnLogItem( aLogItem, pGemItemElem, 1 );
 	pUser->RemoveItem( pMsg->dwGemItemObjID, 1 );
-	
+
 	{
 		// Jewel combination
 //sun: 12, Weapon piercing
@@ -512,7 +512,7 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemSetGem( FLWSUser* pUser, const FLPack
 
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "COSTUME_GEM_PIERCING_SUCCESS" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemElem, 1 );
-		return COSTUME_GEM_SUCCESS;	
+		return COSTUME_GEM_SUCCESS;
 	}
 
 }
@@ -523,10 +523,10 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemRemoveGem( FLWSUser* pUser, const FLP
 	FLItemElem* pItemElemMat	= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID );
 	if( !IsUsableItem( pItemElem ) || !IsUsableItem( pItemElemMat ) )
 		return COSTUME_GEM_CANCEL;
-	
+
 	if( !pItemElem->GetProp()->IsCostumeEnhanceParts() )
 		return COSTUME_GEM_ISNOTULTIMATE;
-	
+
 	// X when there is no combined jewel
 //sun: 12, Weapon piercing
 	if( pItemElem->GetUltimatePiercingItemID( 0 ) == 0 )
@@ -534,13 +534,13 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemRemoveGem( FLWSUser* pUser, const FLP
 
 	if( pItemElemMat->m_dwItemId != ITEM_INDEX( 25337, II_GEN_MAT_COSTUME_GEM_CANCEL ) )
 		return COSTUME_GEM_CANCEL;
- 
+
 	// X when equipped
 	if( pUser->m_Inventory.IsEquip( pMsg->dwMainItemObjID ) )
 	{
 		pUser->AddDefinedText( TID_GAME_ULTIMATE_ISEQUIP , "" );
 		return COSTUME_GEM_CANCEL;
-	}	
+	}
 
 	// Delete moonstone
 	LogItemInfo aLogItem;
@@ -551,7 +551,7 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemRemoveGem( FLWSUser* pUser, const FLP
 	aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
 	g_DPSrvr.OnLogItem( aLogItem, pItemElemMat, 1 );
 	pUser->RemoveItem( pMsg->dwMaterialItemObjID, 1 );
-	
+
 
 		// On success - remove jewel
 //sun: 12, Weapon piercing
@@ -592,7 +592,7 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacketI
 	{
 		if ( pMsg->dwMaterialItemObjID[i] == NULL_ID )
 			continue;
-		
+
 		pItemElemMat	= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID[i] );
 		if( !IsUsableItem( pItemElemMat ) )
 			return FSC_ITEMUPGRADE_UPGRADE_FAIL;
@@ -606,7 +606,7 @@ DWORD FLItemUpgradeCostume::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacketI
 			pUser->AddDefinedText( TID_GAME_ULTIMATE_ISEQUIP , "" );
 			return FSC_ITEMUPGRADE_UPGRADE_FAIL;
 		}
-		
+
 		int nSameMaterialCount = 0;
 		for ( int j = 0; j < MaterialSIZE; j++ )
 		{
@@ -697,7 +697,7 @@ DWORD	FLItemUpgradeCostume::DoUpgradeItemRandomOptionInitialize( FLWSUser* pUser
 	g_DPSrvr.PutItemLog( pUser, "r", "::BlessednessCancel", pMainItem, pMainItem->m_nItemNum );
 
 	pUser->AddDefinedText( TID_GAME_BLESSEDNESS_CANCEL_INFO );
-	
+
 	return FSC_ITEMUPGRADE_UPGRADE_SUCCESS;
 }
 
@@ -706,7 +706,7 @@ DWORD	FLItemUpgradeCostume::DoUpgradeItemRandomOptionInitialize( FLWSUser* pUser
 BOOL FLItemUpgradeCostume::Load_GemProbability()
 {
 	CScanner s;
-	
+
 	const TCHAR szFileName[]	= _T( "Costume_GemProbability.txt" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
@@ -717,7 +717,7 @@ BOOL FLItemUpgradeCostume::Load_GemProbability()
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
 		return FALSE;
 	}
-	
+
 
 	s.GetToken();
 	while( s.tok != FINISHED )
@@ -729,12 +729,12 @@ BOOL FLItemUpgradeCostume::Load_GemProbability()
 			PartGemAbilityProb.nPart = CScript::GetDefineNum(s.Token );
 			s.GetToken(); // {
 			s.GetToken();
-			
+
 			while( *s.token != '}' )
 			{
-				
+
 				__GEMABILITYPROB GemAbilityProb;
-				GemAbilityProb.nAbility = CScript::GetDefineNum( s.Token );	
+				GemAbilityProb.nAbility = CScript::GetDefineNum( s.Token );
 				GemAbilityProb.nProbability = s.GetNumber();
 				PartGemAbilityProb.vecAbilityProb.push_back(GemAbilityProb);
 				s.GetToken();
@@ -743,7 +743,7 @@ BOOL FLItemUpgradeCostume::Load_GemProbability()
 			m_vecPartGemAbilityProb.push_back(PartGemAbilityProb);
 		}
 		s.GetToken();
-	}	
+	}
 	return TRUE;
 }
 
@@ -753,7 +753,7 @@ DWORD FLItemUpgradeCostume::GetGemAbilityKindRandom( int nPart ) const
 	if( m_vecPartGemAbilityProb.empty() == TRUE )
 		return NULL_ID;
 
-	
+
 
 	__PARTGEMABILITYPROB PartGemAbilityProb;
 
@@ -786,7 +786,7 @@ DWORD FLItemUpgradeCostume::GetGemAbilityKindRandom( int nPart ) const
 BOOL FLItemUpgradeCostume::Load_MixProbability()
 {
 	CScanner s;
-	
+
 	const TCHAR szFileName[]	= _T( "Costume_MixProbability.txt" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
@@ -797,7 +797,7 @@ BOOL FLItemUpgradeCostume::Load_MixProbability()
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
 		return FALSE;
 	}
-	
+
 
 	s.GetToken();
 	while( s.tok != FINISHED )
@@ -806,12 +806,12 @@ BOOL FLItemUpgradeCostume::Load_MixProbability()
 		{
 			s.GetToken(); // {
 			s.GetToken();
-			
+
 			while( *s.token != '}' )
 			{
-				
+
 				__MIXPROB	MixProb;
-				MixProb.dwItemIndex = CScript::GetDefineNum( s.Token );	
+				MixProb.dwItemIndex = CScript::GetDefineNum( s.Token );
 				MixProb.nProbability[0] = s.GetNumber();
 				MixProb.nProbability[1] = s.GetNumber();
 				MixProb.nProbability[2] = s.GetNumber();
@@ -820,7 +820,7 @@ BOOL FLItemUpgradeCostume::Load_MixProbability()
 			}
 		}
 		s.GetToken();
-	}	
+	}
 	return TRUE;
 }
 

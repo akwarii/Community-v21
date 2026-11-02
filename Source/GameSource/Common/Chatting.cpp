@@ -140,7 +140,7 @@ void CChattingMng::Clear( void )
 {
 	for( C2CharttingPtr::iterator i	= m_2ChatPtr.begin(); i != m_2ChatPtr.end(); ++i )
 		SAFE_DELETE( i->second );
-	
+
 	m_2ChatPtr.clear();
 }
 
@@ -149,7 +149,7 @@ u_long CChattingMng::NewChattingRoom( u_long uChattingId )
 	CChatting* pChatting = GetChttingRoom( uChattingId );
 	if( pChatting )
 	{
-		pChatting->ClearMember();		
+		pChatting->ClearMember();
 	}
 	else
 	{
@@ -180,4 +180,3 @@ CChatting* CChattingMng::GetChttingRoom( u_long uidChtting )
 }
 
 CChattingMng	g_ChattingMng;
-

@@ -26,7 +26,7 @@ struct HOUSING_ITEM
 };
 
 
-class CWndHousing : public CWndNeuz 
+class CWndHousing : public CWndNeuz
 {
 private:
 	// Information given by the server
@@ -37,39 +37,39 @@ private:
 	int						m_nSortType;
 	BOOL					m_bIsGreater;
 	int						m_nSelected;
-public: 
-	CWndHousing(); 
-	virtual ~CWndHousing(); 
-	
+public:
+	CWndHousing();
+	virtual ~CWndHousing();
+
 	virtual void SerializeRegInfo( CAr& ar, DWORD& dwVersion );
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual BOOL OnMouseWheel( UINT nFlags, short zDelta, CPoint pt );
-	
+
 	void RefreshItemList( );
 	void Sort();
-	
-	
-}; 
+
+
+};
 
 
 
-class CWndGHouseShowOneUnit : public CWndNeuz			
+class CWndGHouseShowOneUnit : public CWndNeuz
 {
 	// Outputs target info during install / reinstall ...
 public:
 	CWndGHouseShowOneUnit( );
 	virtual ~CWndGHouseShowOneUnit( );
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual	void OnInitialUpdate(); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual	void OnInitialUpdate();
+	virtual void OnDraw( C2DRender* p2DRender );
 
 	void SetItem( const HOUSING_ITEM& kItem )	{ m_kItem = kItem; }
 
@@ -85,18 +85,18 @@ class CWndGuildHousing : public CWndNeuz
 public:
 	enum GH_SECTION		// Category ( only items with that attribute are shown in the list. )
 	{
-		GS_ALL, 
+		GS_ALL,
 		GS_FURNITURE,
 		GS_TELEPORTER,
 	};
-		
+
 	CWndGuildHousing( );
 	virtual ~CWndGuildHousing( );
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual	void OnInitialUpdate(); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual	void OnInitialUpdate();
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 	virtual void OnLButtonUp( UINT nFlags, CPoint point );
 	virtual	BOOL Process();
 
@@ -119,7 +119,7 @@ protected:
 protected:
 	std::vector<HOUSING_ITEM>	m_cWndItems;
 
-	CWndButton	m_wndButton[ GH_MAX_VIEW_CAPACITY ];	
+	CWndButton	m_wndButton[ GH_MAX_VIEW_CAPACITY ];
 
 	int			m_nSortType;
 	BOOL		m_bIsGreater;
@@ -127,9 +127,9 @@ protected:
 
 	CTexture  m_texUp;
 	CTexture  m_texDown;
-	
+
 	int			m_nSelected;
-	
+
 	GH_SECTION	m_eSection;
 	BOOL		m_bDeploying;
 
@@ -155,17 +155,17 @@ struct GHBidData	//Guild house bid data
 typedef std::vector<GHBidData>				GHBidDataContainer;
 typedef GHBidDataContainer::iterator	GHBidDataIter;
 
-class CWndGuildHouseBid : public CWndNeuz			
+class CWndGuildHouseBid : public CWndNeuz
 {
 	//Guild house bid
 public:
 	CWndGuildHouseBid( );
 	virtual ~CWndGuildHouseBid( );
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual	void OnInitialUpdate(); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual	void OnInitialUpdate();
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 
 	void SetEnableWindow_Apply( BOOL bEnable, BOOL bWait = FALSE );
 	void ResetInputMoneyWindows( );				//Reset the input box to "0"
@@ -196,10 +196,10 @@ public:
 	CWndGHNoticeEdit();
 	virtual ~CWndGHNoticeEdit();
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual	void OnInitialUpdate(); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual	void OnInitialUpdate();
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 
 	void SetEditString( const int nMAX, const char* szComment );
 	const char* GetEditString( );
@@ -217,11 +217,11 @@ public:
 								CWndGuildHouseNotice();
 	virtual						~CWndGuildHouseNotice();
 
-	virtual BOOL 				Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
+	virtual BOOL 				Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
 
-	virtual BOOL 				OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void 				OnDraw( C2DRender* p2DRender ); 
-	virtual	void 				OnInitialUpdate( void ); 
+	virtual BOOL 				OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void 				OnDraw( C2DRender* p2DRender );
+	virtual	void 				OnInitialUpdate( void );
 
 	void						SetData( const T_PACKET_GUILDHOUSE_INFO& kData );
 
@@ -231,5 +231,3 @@ protected:
 	CWndGHNoticeEdit*			m_pEditComment;
 	T_PACKET_GUILDHOUSE_INFO	m_kData;
 };
-
-

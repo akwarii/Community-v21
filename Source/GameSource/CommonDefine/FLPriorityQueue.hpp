@@ -10,7 +10,7 @@ FLPriorityQueue< _Key, _Ptr >::FLPriorityQueue()
 }
 
 template < class _Key, class _Ptr >
-FLPriorityQueue< _Key, _Ptr >::~FLPriorityQueue() 
+FLPriorityQueue< _Key, _Ptr >::~FLPriorityQueue()
 {
 	List::iterator it	= m_list.Begin();
 	while( it != m_list.End() )
@@ -20,7 +20,7 @@ FLPriorityQueue< _Key, _Ptr >::~FLPriorityQueue()
 }
 
 template < class _Key, class _Ptr >
-void					
+void
 FLPriorityQueue< _Key, _Ptr >::Push( const _Key key, const _Ptr & t )
 {
 	List::iterator it	= m_list.Begin();
@@ -39,7 +39,7 @@ FLPriorityQueue< _Key, _Ptr >::Push( const _Key key, const _Ptr & t )
 }
 
 template < class _Key, class _Ptr >
-BOOL					
+BOOL
 FLPriorityQueue< _Key, _Ptr >::PopFront( _Key & o_key, _Ptr & o_t )
 {
 	List::iterator it	= m_list.Begin();
@@ -54,7 +54,7 @@ FLPriorityQueue< _Key, _Ptr >::PopFront( _Key & o_key, _Ptr & o_t )
 }
 
 template < class _Key, class _Ptr >
-BOOL					
+BOOL
 FLPriorityQueue< _Key, _Ptr >::Top( _Key & o_key, _Ptr & o_t )
 {
 	List::iterator it	= m_list.Begin();

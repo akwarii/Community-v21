@@ -36,7 +36,7 @@ HRESULT CTextureManager::DeleteDeviceObjects()
 	}
 	m_nMaxTexture = 0;
 	return  S_OK;
-}	
+}
 
 // Find and delete the material that uses pTexture.
 // If the texture is shared, check the use counter and delete only if it is 1..
@@ -112,10 +112,10 @@ MATERIAL*	CTextureManager :: AddMaterial( LPDIRECT3DDEVICE9 pd3dDevice, D3DMATER
 	{
 		strPath = MakePath( szPath, strFileName );		// If a path is specified, use it.
 	}
-	
-	if( FAILED( LoadTextureFromRes( pd3dDevice, strPath, 
-			  D3DX_DEFAULT, D3DX_DEFAULT, 4, 0, D3DFMT_UNKNOWN, //D3DFMT_A4R4G4B4, 
-			  D3DPOOL_MANAGED,  D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR              , 
+
+	if( FAILED( LoadTextureFromRes( pd3dDevice, strPath,
+			  D3DX_DEFAULT, D3DX_DEFAULT, 4, 0, D3DFMT_UNKNOWN, //D3DFMT_A4R4G4B4,
+			  D3DPOOL_MANAGED,  D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR              ,
 			   D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR               , 0x00000000, NULL, NULL, &pTexture ) ) )
 
 	{
@@ -165,10 +165,9 @@ MATERIAL*	CTextureManager :: AddMaterial( LPDIRECT3DDEVICE9 pd3dDevice, D3DMATER
 }
 D3DMATERIAL9* CTextureManager::GetMaterial( LPDIRECT3DDEVICE9 m_pd3dDevice, int nIdx )
 {
-	return &m_pMaterial[ nIdx ].m_Material; 
+	return &m_pMaterial[ nIdx ].m_Material;
 }
 LPDIRECT3DTEXTURE9	CTextureManager::GetTexture( LPDIRECT3DDEVICE9 m_pd3dDevice, int nIdx )
 {
-	return m_pMaterial[ nIdx ].m_pTexture; 
+	return m_pMaterial[ nIdx ].m_pTexture;
 }
-

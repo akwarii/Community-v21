@@ -58,11 +58,11 @@ class FLItemUpgradeBase
 		virtual DWORD	OnDoUpgradeItemPiercingSizeIncrease( FLWSUser* , const FLPacketItemUpgradePiercingSizeIncreaseReq*  ) const				{	return FSC_ITEMUPGRADE_NOT_SUPPORT;	}
 		virtual DWORD	OnDoUpgradeItemPiercingItemInsert( FLWSUser* , const FLPacketItemUpgradePiercingItemInsertReq*  ) const					{	return FSC_ITEMUPGRADE_NOT_SUPPORT;	}
 		virtual DWORD	OnDoUpgradeItemPiercingItemRemove( FLWSUser* , const FLPacketItemUpgradePiercingItemRemoveReq*  ) const					{	return FSC_ITEMUPGRADE_NOT_SUPPORT;	}
-		
+
 		virtual DWORD	OnDoUpgradeItemRandomOptionGenerate( FLWSUser* , const FLPacketItemUpgradeRandomOptionGenerateReq*  ) const				{	return FSC_ITEMUPGRADE_NOT_SUPPORT;	}
 		virtual DWORD	OnDoUpgradeItemRandomOptionGenerateRetry( FLWSUser* , const FLPacketItemUpgradeRandomOptionGenerateRetryReq*  ) const	{	return FSC_ITEMUPGRADE_NOT_SUPPORT;	}
 		virtual DWORD	OnDoUpgradeItemRandomOptionInitialize( FLWSUser* , const FLPacketItemUpgradeRandomOptionInitializeReq*  ) const			{	return FSC_ITEMUPGRADE_NOT_SUPPORT;	}
-		
+
 		virtual DWORD	OnDoUpgradeItemEquipLevelDecrease( FLWSUser* , const FLPacketItemUpgradeEquipLevelDecreaseReq*  ) const					{	return FSC_ITEMUPGRADE_NOT_SUPPORT;	}
 		virtual DWORD	OnDoUpgradeItemEquipLevelInitialize( FLWSUser* , const FLPacketItemUpgradeEquipLevelInitializeReq*  ) const				{	return FSC_ITEMUPGRADE_NOT_SUPPORT;	}
 

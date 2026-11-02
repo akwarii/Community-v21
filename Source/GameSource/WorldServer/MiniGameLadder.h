@@ -11,4 +11,3 @@ public:
 
 	virtual BOOL Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGamePacket );
 };
-

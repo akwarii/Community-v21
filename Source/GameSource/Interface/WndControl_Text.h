@@ -60,7 +60,7 @@ public:
 	virtual void 		OnChar( UINT nChar );
 
 	void				HideCaret( void )				{		m_bCaretVisible = FALSE;							}
-	void				ShowCaret( void )				{		m_bCaretVisible = TRUE;								}			
+	void				ShowCaret( void )				{		m_bCaretVisible = TRUE;								}
 
 	LONG				GetOffset( CPoint point );
 	CPoint				GetCaretPos( void )				{		return m_ptCaret;									}
@@ -78,14 +78,14 @@ public:
 
 	CEditString			m_string;
 
-	int					m_nLineSpace; 
+	int					m_nLineSpace;
 	BOOL				m_bEnableClipboard;
 
 	CPoint				m_ptDeflateRect;
 
 	CWndMenu			m_wndMenu;
 	CWndScrollBar		m_wndScrollBar;
-	
+
 	TCHAR				m_TextComp[3];
 	TCHAR				m_szCaret[ 3 ];
 
@@ -107,5 +107,3 @@ protected:
 	CTimer 				m_timerCaret;
 
 };
-
-

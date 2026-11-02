@@ -78,7 +78,7 @@ private:
 
 public:
 	CMclCritSec		m_AddRemoveLock;
-	
+
 public:
 //	Constructions
 	CUserMng();
@@ -100,7 +100,7 @@ public:
 };
 
 inline u_long CUserMng::GetCount( void )
-{	
+{
 	CMclAutoLock	Lock( m_AddRemoveLock );
 	return m_uCount;
 }

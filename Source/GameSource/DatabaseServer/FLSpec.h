@@ -15,5 +15,3 @@ private:
 	BYTE *					m_pCooperativeContributions_Buffer;
 	DWORD					m_nCooperativeContributions_BufferSize;
 };
-
-

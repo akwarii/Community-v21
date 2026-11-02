@@ -113,7 +113,7 @@ int		FLItemShopping::CheckBuyItemFromNPC( FLWSUser* pUser, const PT_PACKET_SHOPP
 
 	__int64 n64SumCost	= 0;
 	int nHaveChipNum	= pUser->m_Inventory.GetItemNumByItemId( ITEM_INDEX( 26460, II_CHP_RED ) );
-	
+
 	for( int i = 0; i < _MAX_SHOPPING_BASKET; ++i )
 	{
 		int		nShopTabId			= ptShoppingBasket->tBuyItemInfo[i].nShopTabId;
@@ -165,13 +165,13 @@ int		FLItemShopping::CheckBuyItemFromNPC( FLWSUser* pUser, const PT_PACKET_SHOPP
 
 		if( pNpc->m_nVenderType == VENDOR_TYPE_PENYA )
 		{
-			
+
 			__int64 n64Cost	= pItemElem->GetCost();
 			if( FLGetGlobalBuyFactor( n64Cost ) == FALSE )
 			{
 				return ERR_SUMCOST_OVERFLOW;
 			}
-			
+
 			if( pItemElem->IsPerin() == TRUE )
 			{
 				n64Cost = PERIN_VALUE;
@@ -434,4 +434,3 @@ int		FLItemShopping::BuyItemFromPC( FLWSUser* /*pUser*/, const PT_PACKET_SHOPPIN
 
 	return nResult;
 }
-

@@ -50,7 +50,7 @@ public:
 
 	//Registers the Version currently in use, such as the update number.
 	BOOL RegisterUserContent( ContentType eType, ContentState eState );
-	
+
 	//Gets the content state of the user currently in use.
 	DWORD GetUserContent( ContentType eType );
 
@@ -64,7 +64,7 @@ public:
 	void Reset( );
 
 	//Inserts types missing from UserContent in the Default state.
-	int InsertMissedUserContent( ); 
+	int InsertMissedUserContent( );
 };
 
 class  FLContentSwitch
@@ -127,12 +127,7 @@ enum ContentType
 	, CT_ATTR_SYSTEM_MODIFY				//VER1 : element refining correction value fix
 	, CT_REAWAKENING					//VER1 : awakening reroll
 	, CT_FLYFF_PIECE_SYSTEM				//VER1 : Flyff piece system
-	
+
 
 	, CT_MAX
 };
-
-
-
-
-

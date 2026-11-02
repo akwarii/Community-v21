@@ -2,10 +2,10 @@
 #define __DIALOGMSG_H
 
 #define DLGEMOT_ATTACK     0
-#define DLGEMOT_SUMMON     1 
+#define DLGEMOT_SUMMON     1
 #define DLGEMOT_EVADE      2
-#define DLGEMOT_HELPER     3 
-#define DLGEMOT_BERSERK    4 
+#define DLGEMOT_HELPER     3
+#define DLGEMOT_BERSERK    4
 #define DLGEMOT_LOOT       5
 #define DLGEMOT_STUN       6
 #define DLGEMOT_LOVE       7
@@ -23,7 +23,7 @@ typedef struct tagCUSTOMTEXT
 	CSize       m_size;
 	CObj*       m_pObj;
 	CRect       m_rect;
-	CTimer      m_timer; 
+	CTimer      m_timer;
 	BOOL	    m_bInfinite;
 	CTexture*   m_pTexture;
 	int			m_nKind;
@@ -40,13 +40,13 @@ typedef struct tagCUSTOMTEXT
 struct EmticonCmd
 {
 	DWORD m_dwIndex;
-	TCHAR m_szCommand[MAX_EMOTICON_STR];  
+	TCHAR m_szCommand[MAX_EMOTICON_STR];
 };
 
 
 class CDialogMsg : public CPtrArray
 {
-	struct Image 
+	struct Image
 	{
 		COLORREF    m_RGB;
 		CString     m_string;
@@ -59,13 +59,13 @@ class CDialogMsg : public CPtrArray
 	int    m_nAddLineNum;
 	void  Scroll();
 public:
-	
+
 	CTexturePack m_texPack_ex[3];
 
 	CTexturePack m_texEmoticonUser;
 	EmticonCmd	m_EmiticonCmd[MAX_EMOTICON_NUM];
 	void AddEmoticonUser( CObj* pObj, int nEmoticonIdx );
-		
+
 	bool LoadEmotion();
 	void ClearVendorObjMsg();
 	void RemoveVendorMessage(CObj* pObj);
@@ -77,12 +77,12 @@ public:
 	CD3DFont* m_pFontEffect;
 
 	CPtrArray m_textArray;
-	
+
 	CPtrArray m_VendortextArray;
-	
+
 	CTexture*		   m_pTex[3];
-	
-	CDialogMsg(); 
+
+	CDialogMsg();
 	~CDialogMsg();
 
 	void ClearAllMessage();
@@ -97,14 +97,13 @@ public:
 	void RemoveDeleteObjMsg();
 	void RemoveMessage( CObj* pObj );
 
-    // Initializing and destroying device-dependent objects
-    HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
-    HRESULT DeleteDeviceObjects();
-    HRESULT RestoreDeviceObjects();
-    HRESULT InvalidateDeviceObjects();
+	// Initializing and destroying device-dependent objects
+	HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
+	HRESULT DeleteDeviceObjects();
+	HRESULT RestoreDeviceObjects();
+	HRESULT InvalidateDeviceObjects();
 };
 extern CDialogMsg g_DialogMsg;
 #endif
 
 #endif
-

@@ -19,29 +19,29 @@ BOOL CWndScrollBar::Create(DWORD dwStyle,const RECT& rect,CWndBase* pParentWnd,U
 	rc.left = rc.right - 15;//VSCROLL_WIDTH;
 	return CWndBase::Create( dwStyle | WBS_CHILD | WBS_DOCKING, rc, pParentWnd, nID );
 }
-int CWndScrollBar::GetScrollPos() const // Retrieves the current position of a scroll box. 
+int CWndScrollBar::GetScrollPos() const // Retrieves the current position of a scroll box.
 {
 	return m_nScrollPos;
 }
-int CWndScrollBar::SetScrollPos(int nPos, BOOL bRedraw) // Sets the current position of a scroll box. 
+int CWndScrollBar::SetScrollPos(int nPos, BOOL bRedraw) // Sets the current position of a scroll box.
 {
 	m_nScrollPos = nPos;
 	return 1;
 }
-void CWndScrollBar::SetMinScrollPos() 
+void CWndScrollBar::SetMinScrollPos()
 {
 	m_nScrollPos = m_nScrollMinPos;
 }
-void CWndScrollBar::SetMaxScrollPos() 
+void CWndScrollBar::SetMaxScrollPos()
 {
 	m_nScrollPos = m_nScrollMaxPos - m_nScrollPage;
 	if( m_nScrollPos < 0 ) m_nScrollPos = 0;
 }
-int CWndScrollBar::GetMinScrollPos() 
+int CWndScrollBar::GetMinScrollPos()
 {
 	return m_nScrollMinPos;
 }
-int CWndScrollBar::GetMaxScrollPos() 
+int CWndScrollBar::GetMaxScrollPos()
 {
 	return m_nScrollMaxPos;
 }
@@ -49,10 +49,10 @@ int CWndScrollBar::GetScrollRange() const
 {
 	return m_nScrollMaxPos - m_nScrollMinPos;
 }
-int CWndScrollBar::GetScrollAbiliableRange() 
+int CWndScrollBar::GetScrollAbiliableRange()
 {
 	CRect rect = GetClientRect();
-	rect.top += m_wndArrow1.GetClientRect().Height(); 
+	rect.top += m_wndArrow1.GetClientRect().Height();
 	rect.bottom -= m_wndArrow2.GetClientRect().Height();
 	int nHeight = rect.Height();
 	int nPadHeight = ( m_nScrollPage * nHeight / GetScrollRange() );
@@ -61,22 +61,22 @@ int CWndScrollBar::GetScrollAbiliableRange()
 	// Compute backwards to adjust the length.
 	return nHeight * m_nScrollPage / nPadHeight;
 }
-int CWndScrollBar::GetScrollAbiliablePos() 
+int CWndScrollBar::GetScrollAbiliablePos()
 {
 	// Range : pos = AbiliableRange : AbiliablePos
 	return m_nScrollPos * GetScrollAbiliableRange() / GetScrollRange();
 }
-int CWndScrollBar::GetScrollAbiliablePage() 
+int CWndScrollBar::GetScrollAbiliablePage()
 {
 	// Range : page = AbiliableRange : AbiliablePage
 	return m_nScrollPage * GetScrollAbiliableRange() / GetScrollRange();
 }
-void CWndScrollBar::GetScrollRange(LPINT lpMinPos, LPINT lpMaxPos) const // Retrieves the current minimum and maximum scroll-bar positions for the given scroll bar. 
+void CWndScrollBar::GetScrollRange(LPINT lpMinPos, LPINT lpMaxPos) const // Retrieves the current minimum and maximum scroll-bar positions for the given scroll bar.
 {
 	*lpMinPos = m_nScrollMinPos;
 	*lpMinPos = m_nScrollMaxPos;
 }
-void CWndScrollBar::SetScrollRange(int nMinPos, int nMaxPos, BOOL bRedraw) // Sets minimum and maximum position values for the given scroll bar. 
+void CWndScrollBar::SetScrollRange(int nMinPos, int nMaxPos, BOOL bRedraw) // Sets minimum and maximum position values for the given scroll bar.
 {
 	m_nScrollMinPos = nMinPos;
 	m_nScrollMaxPos = nMaxPos;
@@ -88,18 +88,18 @@ void CWndScrollBar::SetScrollRange(int nMinPos, int nMaxPos, BOOL bRedraw) // Se
 		SetVisible( TRUE );
 	*/
 }
-void CWndScrollBar::ShowScrollBar(BOOL bShow) // Shows or hides a scroll bar. 
+void CWndScrollBar::ShowScrollBar(BOOL bShow) // Shows or hides a scroll bar.
 {
 }
-BOOL CWndScrollBar::EnableScrollBar(UINT nArrowFlags) // Enables or disables one or both arrows of a scroll bar. 
-{
-	return TRUE;
-}
-BOOL CWndScrollBar::SetScrollInfo(LPSCROLLINFO lpScrollInfo, BOOL bRedraw) // Sets information about the scroll bar. 
+BOOL CWndScrollBar::EnableScrollBar(UINT nArrowFlags) // Enables or disables one or both arrows of a scroll bar.
 {
 	return TRUE;
 }
-BOOL CWndScrollBar::GetScrollInfo(LPSCROLLINFO lpScrollInfo, UINT nMask) // Retrieves information about the scroll bar. 
+BOOL CWndScrollBar::SetScrollInfo(LPSCROLLINFO lpScrollInfo, BOOL bRedraw) // Sets information about the scroll bar.
+{
+	return TRUE;
+}
+BOOL CWndScrollBar::GetScrollInfo(LPSCROLLINFO lpScrollInfo, UINT nMask) // Retrieves information about the scroll bar.
 {
 	return TRUE;
 }
@@ -110,11 +110,11 @@ int CWndScrollBar::GetScrollLimit() // Retrieves the limit of the scroll bar
 int CWndScrollBar::GetScrollPage() const
 {
 	return m_nScrollPage;
-}	
+}
 void CWndScrollBar::SetScrollPage(int nPage)
 {
 	m_nScrollPage = nPage;
-}	
+}
 
 void CWndScrollBar::SetWndRect(CRect rectWnd, BOOL bOnSize )
 {
@@ -240,7 +240,7 @@ void CWndScrollBar::OnLButtonDown(UINT nFlags, CPoint point)
 	if(rect.PtInRect(point) && GetScrollRange())
 	{
 		rect = GetClientRect();
-		rect.top += m_wndArrow1.GetClientRect().Height(); 
+		rect.top += m_wndArrow1.GetClientRect().Height();
 		rect.bottom -= m_wndArrow2.GetClientRect().Height();
 		int nHeight = rect.Height();
 		int nRange = GetScrollRange();
@@ -290,12 +290,12 @@ void CWndScrollBar::OnMouseMove(UINT nFlags, CPoint point)
 	{
 		point.y -= ( m_wndArrow1.GetClientRect().Height() + m_nPos );
   		CRect rect = GetClientRect();
-		rect.top += m_wndArrow1.GetClientRect().Height(); 
+		rect.top += m_wndArrow1.GetClientRect().Height();
 		rect.bottom -= m_wndArrow2.GetClientRect().Height();
 		int nHeight = rect.Height();
 		// rect.Height() : pt.y = GetScrollRange() : x
 		int nPadHeight = ( m_nScrollPage * nHeight / GetScrollRange() );
-		if( nPadHeight < 6 ) 		
+		if( nPadHeight < 6 )
 			nHeight -= 6 - nPadHeight;
 		m_nScrollPos = point.y * GetScrollRange() / nHeight;
 		if( m_nScrollPos < m_nScrollMinPos ) m_nScrollPos = m_nScrollMinPos;
@@ -306,7 +306,7 @@ BOOL CWndScrollBar::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
 	switch(nID)
 	{
-		case 1000: 
+		case 1000:
 			if(--m_nScrollPos < m_nScrollMinPos)
 				m_nScrollPos = m_nScrollMinPos;
 			break;
@@ -340,7 +340,7 @@ SIZE CWndScrollBar::GetArrowUpButtomTextureSize()
 
 	TextureSize.cx = 0;
 	TextureSize.cy = 0;
-	
+
 	CTexture* pTexture = m_wndArrow1.GetTexture();
 	FLERROR_ASSERT_LOG_RETURN( pTexture, TextureSize, _T("[Window Scroll Bar] Scroll up button pointer is invalid.") );
 
@@ -355,7 +355,7 @@ SIZE CWndScrollBar::GetArrowDownButtomTextureSize()
 
 	TextureSize.cx = 0;
 	TextureSize.cy = 0;
-	
+
 	CTexture* pTexture = m_wndArrow2.GetTexture();
 	FLERROR_ASSERT_LOG_RETURN( pTexture, TextureSize, _T("[Window Scroll Bar] Scroll down button pointer is invalid.") );
 

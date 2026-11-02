@@ -10,7 +10,7 @@ public:
 	void					RemoveUser(  const u_long uPlayerID );
 
 	void					TryShutdown();
-	
+
 public:
 	std::map< u_long /*playerID*/, CTime >		m_mapDoubtUser;
 };

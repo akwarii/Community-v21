@@ -66,18 +66,18 @@ public:
 #ifdef __WORLDSERVER
 	BOOL			IsNearPC( FLWSUser* pUser );
 	LONG			GetRespawn()			{ return m_lRespawn; }
-	void			SetRespawn( LONG n, BYTE nType )	{ m_lRespawn = n; m_nRespawnType = nType; }	
+	void			SetRespawn( LONG n, BYTE nType )	{ m_lRespawn = n; m_nRespawnType = nType; }
 	BOOL			ProcessDeleteRespawn();
-	int				GetRespawnType( )		{ return m_nRespawnType; }	
+	int				GetRespawnType( )		{ return m_nRespawnType; }
 #endif	//__WORLDSERVER
 
 };
 
 #ifdef __WORLDSERVER
 
-//inline void CCtrl::PCSetAt( OBJID objid, CCtrl* pCtrl )	
+//inline void CCtrl::PCSetAt( OBJID objid, CCtrl* pCtrl )
 //
-//inline BOOL CCtrl::PCRemoveKey( OBJID objid )	
+//inline BOOL CCtrl::PCRemoveKey( OBJID objid )
 
 #endif	// __WORLDSERVER
 

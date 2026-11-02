@@ -19,12 +19,12 @@ class FLExchangeEvent
 
 	private:
 		bool	CanExchange( FLWSUser* pUser, const FLPacketItemExchangeReq* pMsg ) const;
-		
+
 		bool	DoExchange( FLWSUser* pUser, const FLPacketItemExchangeReq* pMsg ) const;
 
 		bool	IsValidStateUser( FLWSUser* pUser ) const;
 		bool	IsValidStateMsg( const FLPacketItemExchangeReq* pMsg ) const;
-		
+
 		bool	CheckConditionItem( FLWSUser* pUser, const ExchangeItemMap & mapExchangeItem, const BYTE byExchangeType, const int nExchangeCount ) const;
 		bool	CheckPaymentItem( FLWSUser* pUser, const ExchangeItemMap & mapExchangeItem, const int nExchangeCount ) const;
 

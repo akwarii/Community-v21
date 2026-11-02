@@ -28,12 +28,12 @@ void MakeItemLogInfo( LogItemInfo & o_info, const char * pszAction, const char *
 		o_info.kLogItem.CopyItemInfo( kItemElem );
 
 		o_info.kLogItem.nQuantity	= ( nItemNum <= 0 ) ? kItemElem.m_nItemNum : nItemNum;
-		
-// 
-// 
+
+//
+//
 // 		// mirchang_100514 TransformVisPet_Log
-// 
-// 
+//
+//
 	}
 
 

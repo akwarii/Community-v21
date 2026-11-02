@@ -26,9 +26,9 @@ extern	CDPClient	g_DPlay;
 #include "WndField3.h"
 
 void _help_commend(  std::vector< string >& arg )
-{ 
+{
 	gConsole()->AddString( "***************** Command list ************************" );
-	gConsole()->ShowAllCommand( );	
+	gConsole()->ShowAllCommand( );
 	gConsole()->AddString( "***************** Command list end ***");
 }
 
@@ -39,7 +39,7 @@ void _show_mypos( std::vector< string >& arg )
 		gConsole()->AddString( "g_pPlayer is NULL" );
 		return;
 	}
-			
+
 	D3DXVECTOR3 kMyPos = g_pPlayer->GetPos( );
 	char temp[ 64 ];
 	FLSPrintf( temp, _countof(temp), "MYPOS:%f %f %f", kMyPos.x, kMyPos.y, kMyPos.z );
@@ -55,7 +55,7 @@ void _show_fps( std::vector< string >& arg )
 	pWndWorld->m_bRenderFPS = !pWndWorld->m_bRenderFPS;
 
 	gConsole()->Log( "=>now showing fps is %d", pWndWorld->m_bRenderFPS );
-	
+
 }
 
 void _set_speed( std::vector< string >& arg )
@@ -154,7 +154,7 @@ void _change_model( std::vector< string >& arg )
 {
 	if( arg.size() < 2 )
 		return;
-	
+
 	int modelIndex = 0;
 #if	defined(_MSC_VER) && (_MSC_VER >= 1400)
 	sscanf_s( arg[ 1 ].c_str(), "%d", &modelIndex );
@@ -162,7 +162,7 @@ void _change_model( std::vector< string >& arg )
 	sscanf( arg[ 1 ].c_str(), "%d", &modelIndex );
 #endif
 
-	if( g_pPlayer ) 
+	if( g_pPlayer )
 	{
 		g_pPlayer->SetIndex( D3DDEVICE , modelIndex );
 	}
@@ -178,10 +178,10 @@ void _sfx_pos( std::vector< string >& arg )
 
 #if	defined(_MSC_VER) && (_MSC_VER >= 1400)
 	sscanf_s( arg[1].c_str(), "%d", &index );
-#else	
+#else
 	sscanf( arg[1].c_str(), "%d", &index );
 #endif
-	
+
 	if( g_pPlayer )
 	{
 		D3DXVECTOR3 kPos = g_pPlayer->GetPos( );
@@ -197,8 +197,8 @@ void _sfx_pos( std::vector< string >& arg )
 		CSfx *pSfx = NULL;
 		for( int i = 0; i < nRepeat; ++i )
 		{
-			
-			
+
+
 		}
 	}
 }
@@ -261,7 +261,7 @@ void _test_func( std::vector< string >& arg )
 	{
 		g_WndMng.m_pWndUpkeep = new CWndGHUpkeep;
 		g_WndMng.m_pWndUpkeep->Initialize(&g_WndMng, APP_CONFIRM_BUY_);
-		
+
 	}
 }
 
@@ -282,8 +282,8 @@ void _ambient( std::vector< string >& arg )
 	sscanf_s( arg[1].c_str(), "%d", &all );
 #else
 	sscanf( arg[1].c_str(), "%d", &all );
-#endif 
-	
+#endif
+
 	if( g_pPlayer )
 	{
 		CWorld* pWorld = g_pPlayer->GetWorld( );
@@ -293,7 +293,7 @@ void _ambient( std::vector< string >& arg )
 			pWorld->m_dwAmbient |= (all << 16 ) ;
 			pWorld->m_dwAmbient |= (all << 8 ) ;
 			pWorld->m_dwAmbient |= all;
-			
+
 		}
 	}
 }
@@ -309,7 +309,7 @@ void _diffuse( std::vector< string >& arg )
 #else
 	sscanf( arg[1].c_str(), "%d", &all );
 #endif
-	
+
 	if( g_pPlayer )
 	{
 		CWorld* pWorld = g_pPlayer->GetWorld( );
@@ -319,19 +319,19 @@ void _diffuse( std::vector< string >& arg )
 			pWorld->m_dwDiffuse |= (all << 16 ) ;
 			pWorld->m_dwDiffuse |= (all << 8 ) ;
 			pWorld->m_dwDiffuse |= all;
-			
+
 		}
 	}
 }
 
 //void _change_reflect_texture1( std::vector< string >& arg )
 //
-//	
+//
 //
 //
 //void _change_reflect_texture2( std::vector< string >& arg )
 //
-//	
+//
 //
 
 void _fog_start( std::vector< string >& arg )
@@ -365,7 +365,7 @@ void RandomMoving( DWORD dt )
 	dwDelta += dt;
 	if( dwDelta > 5000 && g_pPlayer )
 	{
-		CWndChat* pWndChat = (CWndChat*) g_WndMng.GetApplet( APP_COMMUNICATION_CHAT );		
+		CWndChat* pWndChat = (CWndChat*) g_WndMng.GetApplet( APP_COMMUNICATION_CHAT );
 		if( pWndChat )
 		{
 			static BOOL bFlaris = FALSE;
@@ -398,20 +398,20 @@ void RandomMoving( DWORD dt )
 
 
 void ConsoleRegister( )
-{	
+{
 	// Register command strings and functions here.
-	CONSOLE_REGISTER( string("help"), CON_DATA::VT_FUNCTION, _help_commend, string("Help") );	
+	CONSOLE_REGISTER( string("help"), CON_DATA::VT_FUNCTION, _help_commend, string("Help") );
 	CONSOLE_REGISTER( string("?"), CON_DATA::VT_FUNCTION, _help_commend, string("Help") );
 	CONSOLE_REGISTER( string("pos"), CON_DATA::VT_FUNCTION, _show_mypos, string("Show my coordinates") );
-	CONSOLE_REGISTER( string("fps"), CON_DATA::VT_FUNCTION, _show_fps, string("toggle show fps") );	
-	CONSOLE_REGISTER( string("speed"), CON_DATA::VT_FUNCTION, _set_speed, string("Speed multiplier") );	
-	CONSOLE_REGISTER( string("¤¤"), CON_DATA::VT_FUNCTION, _set_speed, string("Speed multiplier") );	
-	CONSOLE_REGISTER( string("mpu"), CON_DATA::VT_FUNCTION, _show_mpu, string("print MPU") );	
-	CONSOLE_REGISTER( string("vol"), CON_DATA::VT_FUNCTION, _volum, string("music volum ( 0 - 255 )") );	
-	CONSOLE_REGISTER( string("music_info"), CON_DATA::VT_FUNCTION, _show_music_info, string("music info") );	
+	CONSOLE_REGISTER( string("fps"), CON_DATA::VT_FUNCTION, _show_fps, string("toggle show fps") );
+	CONSOLE_REGISTER( string("speed"), CON_DATA::VT_FUNCTION, _set_speed, string("Speed multiplier") );
+	CONSOLE_REGISTER( string("¤¤"), CON_DATA::VT_FUNCTION, _set_speed, string("Speed multiplier") );
+	CONSOLE_REGISTER( string("mpu"), CON_DATA::VT_FUNCTION, _show_mpu, string("print MPU") );
+	CONSOLE_REGISTER( string("vol"), CON_DATA::VT_FUNCTION, _volum, string("music volum ( 0 - 255 )") );
+	CONSOLE_REGISTER( string("music_info"), CON_DATA::VT_FUNCTION, _show_music_info, string("music info") );
 	CONSOLE_REGISTER( string("music"), CON_DATA::VT_FUNCTION, _play_music, string("play music (number)") );
 	CONSOLE_REGISTER( string("sound"), CON_DATA::VT_FUNCTION, _play_sound, string("play sound (number)") );
-	
+
 	CONSOLE_REGISTER( string("weather"), CON_DATA::VT_FUNCTION, _set_weather, string("change weather( 2rain, 3snow)") );
 	CONSOLE_REGISTER( string("change_model"), CON_DATA::VT_FUNCTION, _change_model, string( "Change model" ) );
 	CONSOLE_REGISTER( string("sfx_pos"), CON_DATA::VT_FUNCTION, _sfx_pos, string( "Play sfx in front of main character" ) );
@@ -424,13 +424,13 @@ void ConsoleRegister( )
 	CONSOLE_REGISTER( string("ambient"), CON_DATA::VT_FUNCTION, _ambient, string("ambient value") );
 	CONSOLE_REGISTER( string("diffuse"), CON_DATA::VT_FUNCTION, _diffuse, string("diffuse value") );
 
-	
+
 	CONSOLE_REGISTER( string("fog_start"), CON_DATA::VT_FUNCTION, _fog_start, string("fog start") );
 }
 
 void _auto_start( )
 {
-	
+
 #ifdef _DEBUG
 	g_Console.AddString( "¡Ú Excute auto-command ¡Ú" );
 
@@ -490,13 +490,13 @@ void _update_console( )
 				//User info request
 				FLPacket_UserInfoReq kPacket;
 				g_DPlay.SendPacket( &kPacket );
-				
+
 			}
 			else
 			{
 				SAFE_DELETE( g_WndMng.m_pWndProxyMarket );
 			}
-			
+
 		}
 		else if( g_bKeyTable[ '1' ] )
 		{
@@ -574,7 +574,7 @@ void _update_console( )
 #ifdef _DEBUG
 			if( g_Console._bTestMTE == FALSE )
 			{
-				g_pPlayer->DeleteEnchantEffect_NEW( 1 );	
+				g_pPlayer->DeleteEnchantEffect_NEW( 1 );
 				g_Console._bTestMTE = TRUE;
 			}
 			else
@@ -609,7 +609,7 @@ void _update_console( )
 			if( g_Console._fTestMTE < 1.0f )
 				g_Console._fTestMTE = 1.0f;
 		}
-		
+
 	}
 
  	static DWORD sDelta = 0;
@@ -627,7 +627,7 @@ void _update_console2( )
 	if( GetAsyncKeyState( VK_CONTROL ) & 0x80000 )
 	{
 		if( g_bKeyTable[ 'Z' ] )
-		{	
+		{
 			switch( _GetContentState(CT_SHOP_CART_17) )
 			{
 			case CS_VER1:
@@ -659,7 +659,7 @@ void _update_console2( )
 			}
 		}
 		else if( g_bKeyTable[ 'I' ] )
-        {
+		{
 			switch(_GetContentState(CT_NEW_INVENTORY))
 			{
 			case CS_VER1:

@@ -40,7 +40,7 @@ void	FLItemUsing::HandleDoUseItem( FLWSUser* pUser, CAr & ar )
 	int	  nPart = 0;
 
 	ar >> dwData >> objid >> nPart;
-	if( nPart >= MAX_HUMAN_PARTS )	
+	if( nPart >= MAX_HUMAN_PARTS )
 		return;
 
 	if( IsValidObj( pUser ) == FALSE )
@@ -182,7 +182,7 @@ BOOL	FLItemUsing::CheckUseItem( FLWSUser* pUser, DWORD dwItemObjId )
 	if( pWorld == NULL ) {
 		return FALSE;
 	}
-	
+
 	if( pWorld->GetID() == WI_WORLD_QUIZ ) {
 		return FALSE;
 	}
@@ -219,7 +219,7 @@ BOOL	FLItemUsing::DoUseItem( FLWSUser* pUser, DWORD dwData, DWORD /*dwFocusId*/,
 	UNREFERENCED_PARAMETER( dwType );
 	WORD dwId   = HIWORD( dwData );
 
-	FLItemBase* pItemBase = pUser->GetItemId( dwId ); 
+	FLItemBase* pItemBase = pUser->GetItemId( dwId );
 	if( IsUsableItem( pItemBase ) == FALSE )
 		return FALSE;
 
@@ -389,7 +389,7 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 					aLogItem.WorldId	= pUser->GetWorld()->GetID();
 					aLogItem.Gold	= pUser->GetGold();
 					aLogItem.Gold2	= pUser->GetGold();
-					
+
 					g_DPSrvr.OnLogItem( aLogItem, pItemElem );
 				}
 				else
@@ -460,7 +460,7 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 			{
 				::__SetQuest( pUser->GetId(), pItemProp->dwQuestId );
 				pItemElem->m_byItemResist = TRUE;
-				pUser->UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_IR, pItemElem->m_byItemResist );	
+				pUser->UpdateItem( (BYTE)( pItemElem->m_dwObjId ), UI_IR, pItemElem->m_byItemResist );
 			}
 			break;
 
@@ -524,7 +524,7 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 					}
 					else
 					{
-						pUser->AddDefinedText( TID_GAME_LIMITED_USE, "" ); //   
+						pUser->AddDefinedText( TID_GAME_LIMITED_USE, "" ); //
 						return FALSE;
 					}
 					g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElem, pItemProp );
@@ -561,7 +561,7 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 				}
 				else
 				{
-					pUser->AddDefinedText( TID_GAME_LIMITED_USE, "" ); //   
+					pUser->AddDefinedText( TID_GAME_LIMITED_USE, "" ); //
 					return FALSE;
 				}
 				g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElem, pItemProp );
@@ -679,7 +679,7 @@ BOOL	FLItemUsing::DoUseGenericItem( FLWSUser* pUser, FLItemElem* pItemElem, DWOR
 						char szGMCommand[64] = {0,};
 						CString szGMText = pItemProp->szTextFileName;
 						szGMText.Replace( '(', '\"' );
-						szGMText.Replace( ')', '\"' ); 
+						szGMText.Replace( ')', '\"' );
 						int nGMCount = szGMText.Find( "/", 1 );
 
 						if( nGMCount != -1 )
@@ -892,7 +892,7 @@ BOOL	FLItemUsing::DoUseGiftbox( FLWSUser* pUser, FLItemElem* pItemElem, DWORD dw
 
 		if( pUser->CreateItem( &itemElem ) )
 		{
-			pUser->AddDefinedText( TID_GAME_REAPITEM, "\"%s\"", itemElem.GetProp()->szName );						
+			pUser->AddDefinedText( TID_GAME_REAPITEM, "\"%s\"", itemElem.GetProp()->szName );
 			LogItemInfo aLogItem;
 			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "E" );
 			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
@@ -909,7 +909,7 @@ BOOL	FLItemUsing::DoUseGiftbox( FLWSUser* pUser, FLItemElem* pItemElem, DWORD dw
 }
 
 
-void	FLItemUsing::DoUseEveFBOX( FLWSUser* pUser, FLItemElem* pItemElem ) 
+void	FLItemUsing::DoUseEveFBOX( FLWSUser* pUser, FLItemElem* pItemElem )
 {
 	DWORD dwIdx;
 	if( pItemElem )
@@ -1102,7 +1102,7 @@ void	FLItemUsing::DoUseEatPet( FLWSUser* pUser, FLItemElem* pItemElem )
 		pUser->AddPetLootOption();
 #endif // PAT_LOOTOPTION
 	}
-}		
+}
 
 void	FLItemUsing::DoUseSummonNPC( FLWSUser* pUser, FLItemElem & ItemElem )
 {
@@ -1269,7 +1269,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 		{
 			if( pUser->m_Stat.GetOriginStr() == DEFAULT_ORIGIN_STAT_VALUE )
 			{
-				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );			
+				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );
 				nResult = 1;
 			}
 			else
@@ -1280,7 +1280,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 		{
 			if( pUser->m_Stat.GetOriginSta() == DEFAULT_ORIGIN_STAT_VALUE )
 			{
-				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );			
+				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );
 				nResult = 1;
 			}
 			else
@@ -1291,7 +1291,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 		{
 			if( pUser->m_Stat.GetOriginDex() == DEFAULT_ORIGIN_STAT_VALUE )
 			{
-				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );			
+				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );
 				nResult = 1;
 			}
 			else
@@ -1302,7 +1302,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 		{
 			if( pUser->m_Stat.GetOriginInt() == DEFAULT_ORIGIN_STAT_VALUE )
 			{
-				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );			
+				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );
 				nResult = 1;
 			}
 			else
@@ -1579,7 +1579,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 			if( !pUser->IsSMMode( SM_REVIVAL ) && !pUser->IsSMMode( SM_REVIVAL2 ) )
 				pUser->SetSMMode( SM_REVIVAL, pItemProp->dwCircleTime );
 			else
-				nResult = 2;					
+				nResult = 2;
 		}
 		break;
 	case ITEM_INDEX( 25197, II_SYS_SYS_SCR_BLESSING_02 ):
@@ -1587,7 +1587,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 			if( !pUser->IsSMMode( SM_REVIVAL ) && !pUser->IsSMMode( SM_REVIVAL2 ) )
 				pUser->SetSMMode( SM_REVIVAL2, pItemProp->dwCircleTime );
 			else
-				nResult = 2;					
+				nResult = 2;
 		}
 		break;
 	case ITEM_INDEX( 10428, II_SYS_SYS_SCR_SELPAR ):
@@ -1627,7 +1627,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 			}
 			else
 			{
-				nResult = 2;	
+				nResult = 2;
 			}
 		}
 		break;
@@ -1646,7 +1646,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 			}
 			else
 			{
-				nResult = 2;	
+				nResult = 2;
 			}
 		}
 		break;
@@ -1667,7 +1667,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 	case ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ):	// "Refine Scroll"\t
 	case ITEM_INDEX( 26200, II_SYS_SYS_SCR_SUPERLEADERPARTY ):	// "Leader's Blessing"\t\t
 	case ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ):	// "Refine Scroll (True)"
-	case ITEM_INDEX( 30011, II_SYS_SYS_SCR_FONTEDIT ):	// "Font Edit"		
+	case ITEM_INDEX( 30011, II_SYS_SYS_SCR_FONTEDIT ):	// "Font Edit"
 	case ITEM_INDEX( 10477, II_SYS_SYS_SCR_SKLINSTRUCT ):	// "Skill Transferor"
 	case ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 ):	// Attribute refining scroll
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
@@ -1745,7 +1745,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 					D3DXVECTOR3 vPos = pUser->GetPos();
 					//This item cannot be used in Clockworks Dome / Kebaras, and if use is attempted, the message 'This is a restricted area, so items cannot be used.' is output
 					if( pWorld->GetID() == WI_WORLD_GUILDWAR || pWorld->GetID() == WI_WORLD_KEBARAS || prj.IsGuildQuestRegion( pWorld->GetID(), vPos ) )
-					{			
+					{
 						pUser->AddDefinedText( TID_GAME_LIMITZONE_USE );
 						return 0;
 					}
@@ -1824,7 +1824,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 			}
 			else
 			{
-				pUser->AddSummonFriendUse( pItemElem );	
+				pUser->AddSummonFriendUse( pItemElem );
 			}
 			nResult = 99;
 		}
@@ -1885,7 +1885,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 		{
 			if( pUser->m_Stat.GetOriginStr() == DEFAULT_ORIGIN_STAT_VALUE )
 			{
-				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );			
+				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );
 				nResult = 1;
 			}
 			else
@@ -1896,7 +1896,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 		{
 			if( pUser->m_Stat.GetOriginSta() == DEFAULT_ORIGIN_STAT_VALUE )
 			{
-				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );			
+				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );
 				nResult = 1;
 			}
 			else
@@ -1907,7 +1907,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 		{
 			if( pUser->m_Stat.GetOriginDex() == DEFAULT_ORIGIN_STAT_VALUE )
 			{
-				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );			
+				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );
 				nResult = 1;
 			}
 			else
@@ -1918,7 +1918,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 		{
 			if( pUser->m_Stat.GetOriginInt() == DEFAULT_ORIGIN_STAT_VALUE )
 			{
-				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );			
+				pUser->AddDefinedText( TID_GAME_DONOTUSE_RESTATE );
 				nResult = 1;
 			}
 			else
@@ -2028,7 +2028,7 @@ BOOL	FLItemUsing::DoUseItemBlinkWing( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, F
 	if( pUser->m_pActMover->IsSit() ) // 2005.12.08 raiders must not work while sitting
 		return FALSE;
 
-	if( pUser->IsStateMode( STATE_BASEMOTION_MODE ) ) 
+	if( pUser->IsStateMode( STATE_BASEMOTION_MODE ) )
 		return FALSE;
 
 	if( bUse )
@@ -2037,13 +2037,13 @@ BOOL	FLItemUsing::DoUseItemBlinkWing( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, F
 			return FALSE;
 	}
 
-// 
+//
 // \t//sun: 11, One-on-one guild war
-// 
+//
 // \t//sun: 12, Secret Room
-// 
+//
 // \t//sun: 13, Rainbow Race
-// 
+//
 // \t//sun: 13, Housing system
 // \tif( pUser->GetWorld()->GetID() == WI_WORLD_MINIROOM )\t// Blinkwing prohibited in housing.
 
@@ -2055,7 +2055,7 @@ BOOL	FLItemUsing::DoUseItemBlinkWing( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, F
 	{
 		REPLACE_TYPE type = REPLACE_NORMAL;
 		if( pItemProp->dwID == ITEM_INDEX( 10435, II_CHR_SYS_SCR_ESCAPEBLINKWING ) )
-			type = REPLACE_FORCE; 
+			type = REPLACE_FORCE;
 
 		// lodestar
 		if( bUse )
@@ -2318,7 +2318,7 @@ void	FLItemUsing::OnAfterUseItem( FLWSUser* pUser, const PT_ITEM_SPEC pItemProp 
 		}
 	}
 
-	if( dwSfxID != NULL_ID )		
+	if( dwSfxID != NULL_ID )
 		g_xWSUserManager->AddCreateSfxObj( pUser, dwSfxID, sPos.x, sPos.y, sPos.z );	// Use absolute coordinates.
 
 	pUser->SetHonorAdd(pItemProp->dwID,HI_USE_ITEM);
@@ -2345,7 +2345,7 @@ void	FLItemUsing::CompleteUseItem( FLWSUser* pUser, DWORD dwId )
 
 	if( pItemElem->m_bCharged == TRUE || pItemProp->bCharged == TRUE )		// Commercial item log
 	{
-		g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElem, pItemProp );		
+		g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElem, pItemProp );
 	}
 
 	CHAR cUIParam = UI_NUM;
@@ -2353,7 +2353,7 @@ void	FLItemUsing::CompleteUseItem( FLWSUser* pUser, DWORD dwId )
 	DWORD dwGroup = pUser->m_cooltimeMgr.GetGroup( pItemProp );
 	if( dwGroup )	// If it is a cooldown item, record the time of use.
 	{
-		pUser->m_cooltimeMgr.SetTime( dwGroup, pItemProp->GetCoolTime() );	
+		pUser->m_cooltimeMgr.SetTime( dwGroup, pItemProp->GetCoolTime() );
 		cUIParam = UI_COOLTIME;
 	}
 

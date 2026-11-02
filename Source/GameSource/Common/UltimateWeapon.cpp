@@ -32,10 +32,10 @@ CUltimateWeapon::~CUltimateWeapon()
 BOOL CUltimateWeapon::Load_GemAbility()
 {
 	CScanner s;
-	
+
 	if( !s.Load( "Ultimate_GemAbility.txt" ) )
 		return FALSE;
-	
+
 	s.GetToken();
 	while( s.tok != FINISHED )
 	{
@@ -44,7 +44,7 @@ BOOL CUltimateWeapon::Load_GemAbility()
 			__GEMABILITYKIND GemAbilityKind;
 			s.GetToken();
 			GemAbilityKind.nAbility = CScript::GetDefineNum( s.Token );
-			
+
 			s.GetToken(); // {
 			s.GetToken();
 			while( *s.token != '}' )
@@ -81,7 +81,7 @@ BOOL CUltimateWeapon::Load_GemAbility()
 			}
 		}
 		s.GetToken();
-	}	
+	}
 	return TRUE;
 }
 
@@ -102,7 +102,7 @@ DWORD CUltimateWeapon::GetGemKind( DWORD dwLimitLevel )
 BOOL CUltimateWeapon::Load_UltimateWeapon()
 {
 	CScanner s;
-	
+
 	const TCHAR szFileName[]	= _T( "Ultimate_UltimateWeapon.txt" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
@@ -113,7 +113,7 @@ BOOL CUltimateWeapon::Load_UltimateWeapon()
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
 		return FALSE;
 	}
-	
+
 
 	s.GetToken();
 	while( s.tok != FINISHED )
@@ -158,7 +158,7 @@ BOOL CUltimateWeapon::Load_UltimateWeapon()
 			}
 		}
 		s.GetToken();
-	}	
+	}
 	return TRUE;
 }
 
@@ -201,7 +201,7 @@ int CUltimateWeapon::MakeGem( FLWSUser* pUser, OBJID objItemId, int & nNum )
 #endif // __INTERNALSERVER
 		return ULTIMATE_CANCEL;
 	}
-	
+
 	// Cancel if equipped
 	if( pUser->m_Inventory.IsEquip( objItemId ) )
 	{
@@ -215,7 +215,7 @@ int CUltimateWeapon::MakeGem( FLWSUser* pUser, OBJID objItemId, int & nNum )
 
 	int nOpt = pItemElem->GetAbilityOption();
 	std::map<int, __MAKEGEMPROB>::iterator it = m_mapMakeGemProb.find( nOpt );
-	
+
 	if( it == m_mapMakeGemProb.end() )
 		return ULTIMATE_CANCEL;
 
@@ -240,16 +240,16 @@ int CUltimateWeapon::MakeGem( FLWSUser* pUser, OBJID objItemId, int & nNum )
 	{
 		return ULTIMATE_INVENTORY;
 	}
-	
+
 	LogItemInfo aLogItem;
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_MAKEGEM" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
 	aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-	g_DPSrvr.OnLogItem( aLogItem, pItemElem, 1 );	
+	g_DPSrvr.OnLogItem( aLogItem, pItemElem, 1 );
 	pUser->RemoveItem( objItemId, 1 );
-	
+
 	nNum = 0;
 	int nRandom = xRandom( 1000000 );
 	if( (DWORD)( nRandom ) < dwProb )
@@ -280,9 +280,9 @@ int CUltimateWeapon::SetGem( FLWSUser* pUser, OBJID objItemId, OBJID objGemItemI
 		return ULTIMATE_CANCEL;
 
 	// When it is not an Ultimate weapon
-	if( pItemElem->GetProp()->dwReferStat1 != WEAPON_ULTIMATE 
+	if( pItemElem->GetProp()->dwReferStat1 != WEAPON_ULTIMATE
 #ifdef BARUNA_UPGRADE_ENHANCEMENT_GEM
-		&& !pItemElem->GetProp()->IsBarunaWeapon() 
+		&& !pItemElem->GetProp()->IsBarunaWeapon()
 #endif
 		)
 		return ULTIMATE_ISNOTULTIMATE;
@@ -294,13 +294,13 @@ int CUltimateWeapon::SetGem( FLWSUser* pUser, OBJID objItemId, OBJID objGemItemI
 		pUser->AddDefinedText( TID_GAME_ULTIMATE_ISEQUIP , "" );
 		return ULTIMATE_CANCEL;
 	}
-		
+
 //sun: 12, Weapon piercing
 	size_t nCount=0;
 	for( ; nCount < pItemElem->GetUltimatePiercingSize(); nCount++ )
 		if( pItemElem->GetUltimatePiercingItemID( nCount ) == 0 )
 			break;
-		
+
 	// Stop if there is no empty slot
 //sun: 12, Weapon piercing
 	if( nCount == pItemElem->GetUltimatePiercingSize() )
@@ -312,7 +312,7 @@ int CUltimateWeapon::SetGem( FLWSUser* pUser, OBJID objItemId, OBJID objGemItemI
 	DWORD dwSetItemId = GetGemAbilityKindRandom( pGemItemElem->m_dwItemId );
 	if( dwSetItemId == NULL_ID )
 		return ULTIMATE_CANCEL;
-	
+
 	// Delete gem
 	LogItemInfo aLogItem;
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
@@ -320,9 +320,9 @@ int CUltimateWeapon::SetGem( FLWSUser* pUser, OBJID objItemId, OBJID objGemItemI
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_PIERCING" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
 	aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-	g_DPSrvr.OnLogItem( aLogItem, pGemItemElem, 1 );	
+	g_DPSrvr.OnLogItem( aLogItem, pGemItemElem, 1 );
 	pUser->RemoveItem( objGemItemId, 1 );
-	
+
 	int nRandom = xRandom( 1000000 );
 	if( nRandom < m_nSetGemProb )
 	{
@@ -332,7 +332,7 @@ int CUltimateWeapon::SetGem( FLWSUser* pUser, OBJID objItemId, OBJID objGemItemI
 
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_PIERCING_SUCCESS" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemElem, 1 );
-		return ULTIMATE_SUCCESS;	
+		return ULTIMATE_SUCCESS;
 	}
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_PIERCING_FAILED" );
 	g_DPSrvr.OnLogItem( aLogItem, pItemElem );
@@ -346,36 +346,36 @@ int CUltimateWeapon::RemoveGem( FLWSUser* pUser, OBJID objItemId, OBJID objItemG
 	FLItemElem* pItemElemGem	= pUser->m_Inventory.GetAtId( objItemGem );
 	if( !IsUsableItem( pItemElem ) || !IsUsableItem( pItemElemGem ) )
 		return ULTIMATE_CANCEL;
-	
-	if( pItemElem->GetProp()->dwReferStat1 != WEAPON_ULTIMATE 
+
+	if( pItemElem->GetProp()->dwReferStat1 != WEAPON_ULTIMATE
 #ifdef BARUNA_UPGRADE_ENHANCEMENT_GEM
 		&& !pItemElem->GetProp()->IsBarunaWeapon()
-#endif		
+#endif
 		)
 		return ULTIMATE_ISNOTULTIMATE;
-	
+
 	// X when there is no combined gem
 //sun: 12, Weapon piercing
 	if( pItemElem->GetUltimatePiercingItemID( 0 ) == 0 )
 		return ULTIMATE_CANCEL;
 
 	if( pItemElemGem->m_dwItemId != ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE )
-		&& pItemElemGem->m_dwItemId != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ) 
+		&& pItemElemGem->m_dwItemId != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 )
 #ifdef BARUNA_UPGRADE_ENHANCEMENT_GEM
-		&& pItemElemGem->m_dwItemId != ITEM_INDEX( 25584, II_GEN_MAT_BARUNA_CANCEL ) 
+		&& pItemElemGem->m_dwItemId != ITEM_INDEX( 25584, II_GEN_MAT_BARUNA_CANCEL )
 #endif
 		)
 		return ULTIMATE_CANCEL;
 
 	if ( pItemElem->GetProp()->IsBarunaWeapon() && pItemElemGem->m_dwItemId != ITEM_INDEX( 25584, II_GEN_MAT_BARUNA_CANCEL ) )
 		return ULTIMATE_CANCEL;
- 
+
 	// X when equipped
 	if( pUser->m_Inventory.IsEquip( objItemId ) )
 	{
 		pUser->AddDefinedText( TID_GAME_ULTIMATE_ISEQUIP , "" );
 		return ULTIMATE_CANCEL;
-	}	
+	}
 
 	// Delete Moonstone
 	LogItemInfo aLogItem;
@@ -386,7 +386,7 @@ int CUltimateWeapon::RemoveGem( FLWSUser* pUser, OBJID objItemId, OBJID objItemG
 	aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
 	g_DPSrvr.OnLogItem( aLogItem, pItemElemGem, 1 );
 	pUser->RemoveItem( objItemGem, 1 );
-	
+
 	int nRandom = xRandom( 1000000 );
 	if( nRandom < m_nRemoveGemProb )
 	{
@@ -424,7 +424,7 @@ int CUltimateWeapon::MakeItem( FLWSUser* pUser, OBJID* objItemId )
 			++(it1)->second;
 		else
 			mapObjId1.insert(std::map<OBJID, int>::value_type( objItemId[i], 1 ));
-		
+
 		std::map<OBJID, int>::iterator it2 = mapObjId2.find(objItemId[i+5]);
 		if( it2 != mapObjId2.end() )
 			++(it2)->second;
@@ -439,7 +439,7 @@ int CUltimateWeapon::MakeItem( FLWSUser* pUser, OBJID* objItemId )
 		pItemElem = pUser->m_Inventory.GetAtId( it->first );
 		if( !IsUsableItem( pItemElem ) )
 			return ULTIMATE_CANCEL;
-		
+
 		if( pItemElem->GetProp()->dwID != ITEM_INDEX( 2035, II_GEN_MAT_ORICHALCUM01 )
 			&& pItemElem->GetProp()->dwID != ITEM_INDEX( 2082, II_GEN_MAT_ORICHALCUM01_1 ) )
 			return ULTIMATE_CANCEL;
@@ -458,19 +458,19 @@ int CUltimateWeapon::MakeItem( FLWSUser* pUser, OBJID* objItemId )
 		pItemElem = pUser->m_Inventory.GetAtId( it->first );
 		if( !IsUsableItem( pItemElem ) )
 			return ULTIMATE_CANCEL;
-		
+
 		if( pItemElem->GetProp()->dwID != ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE )
 			&& pItemElem->GetProp()->dwID != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ) )
 			return ULTIMATE_CANCEL;
 		if( it->second > pItemElem->m_nItemNum )
 			return ULTIMATE_CANCEL;
-		
+
 		nItemCount += it->second;
 	}
 
 	if( nItemCount != 5 )
 		return ULTIMATE_CANCEL;
-	
+
 	//When inventory is insufficient - cancel
 	FLItemElem itemElemTemp;
 	itemElemTemp.m_dwItemId = ITEM_INDEX( 2034, II_GEN_MAT_ORICHALCUM02 );
@@ -479,25 +479,25 @@ int CUltimateWeapon::MakeItem( FLWSUser* pUser, OBJID* objItemId )
 	{
 		return ULTIMATE_INVENTORY;
 	}
-	
+
 	LogItemInfo aLogItem;
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
 	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_MAKEITEM" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
 	aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-	
+
 	FLItemElem* pItemElem;
 	for( std::map<OBJID, int>::iterator it = mapObjId1.begin() ; it != mapObjId1.end() ; ++it )
 	{
 		pItemElem = pUser->m_Inventory.GetAtId( it->first );
-		g_DPSrvr.OnLogItem( aLogItem, pItemElem, it->second );	
+		g_DPSrvr.OnLogItem( aLogItem, pItemElem, it->second );
 		pUser->RemoveItem( it->first, it->second );
 	}
 	for( std::map<OBJID, int>::iterator it = mapObjId2.begin() ; it != mapObjId2.end() ; ++it )
 	{
 		pItemElem = pUser->m_Inventory.GetAtId( it->first );
-		g_DPSrvr.OnLogItem( aLogItem, pItemElem, it->second );	
+		g_DPSrvr.OnLogItem( aLogItem, pItemElem, it->second );
 		pUser->RemoveItem( it->first, it->second );
 	}
 
@@ -506,11 +506,11 @@ int CUltimateWeapon::MakeItem( FLWSUser* pUser, OBJID* objItemId )
 	itemElem.m_nItemNum	= 1;
 	itemElem.SetSerialNumber();
 	itemElem.m_nHitPoint	= 0;
-	
+
 	pUser->CreateItem( &itemElem );
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_MAKEITEM_SUCCESS" );
 	g_DPSrvr.OnLogItem( aLogItem, &itemElem, 1 );
-	
+
 	return ULTIMATE_SUCCESS;
 }
 
@@ -530,14 +530,14 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 	{
 		return ULTIMATE_CANCEL;
 	}
-	
+
 	// Cancel if equipped
 	if( pUser->m_Inventory.IsEquip( objItem ) )
 	{
 		pUser->AddDefinedText( TID_GAME_ULTIMATE_ISEQUIP , "" );
 		return ULTIMATE_CANCEL;
 	}
-		
+
 	// Cancel if not a weapon
 	if( pItemElemWeapon->GetProp()->dwItemKind1 != IK1_WEAPON )
 	{
@@ -553,9 +553,9 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 #ifdef __INTERNALSERVER
 		pUser->AddText( "No item ID to convert to in dwReferTarget1." );
 #endif // __INTERNALSERVER
-		return ULTIMATE_CANCEL;	
+		return ULTIMATE_CANCEL;
 	}
-	
+
 	// When it is not a normal or unique item
 	if( pItemElemWeapon->GetProp()->dwReferStat1 != WEAPON_GENERAL &&
 		  pItemElemWeapon->GetProp()->dwReferStat1 != WEAPON_UNIQUE )
@@ -570,7 +570,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 	if( dwItemId != pItemElemGem1->m_dwItemId || pItemElemGem2->m_dwItemId != ITEM_INDEX( 2034, II_GEN_MAT_ORICHALCUM02 ) )
 		return ULTIMATE_CANCEL;
 
-	CString strTemp = "UNIQUE_"; 
+	CString strTemp = "UNIQUE_";
 	CString strLog;
 	int nProb = m_nGen2UniProb;
 	if( pItemElemWeapon->GetProp()->dwReferStat1 == WEAPON_UNIQUE )
@@ -584,19 +584,19 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 	// If there is no value, the value defined in Ultimate_UltimateWeapon.txt becomes the conversion probability.
 	if( pItemElemWeapon->GetProp()->dwReferTarget2 != NULL_ID )
 		nProb = pItemElemWeapon->GetProp()->dwReferTarget2;
-	
+
 	BOOL bSmelprot3	= FALSE;
 	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 ) )
 		&& pItemElemWeapon->GetProp()->dwReferStat1 == WEAPON_UNIQUE )
 	{
 		bSmelprot3	= TRUE;
 		pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 ) );
-		
+
 	}
 
 	LogItemInfo aLogItem;
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
-    FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
+	FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
 	strLog = strTemp + "TRANS";
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), (LPCTSTR)strLog );
 
@@ -624,7 +624,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 
 		if( pItemElemWeapon->GetProp()->dwReferStat1 == WEAPON_UNIQUE )
 			CreateItem.SetAbilityOption( 0 );
-		
+
 
 		g_DPSrvr.OnLogItem( aLogItem, pItemElemWeapon, 1 );
 		pUser->RemoveItem( objItem, 1 );
@@ -652,7 +652,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 			g_DPSrvr.OnLogItem( aLogItem, pItemElemWeapon );
 		}
 	}
-	
+
 	return ULTIMATE_FAILED;
 }
 
@@ -688,9 +688,9 @@ int CUltimateWeapon::EnchantWeapon( FLWSUser* pUser, OBJID objItem, OBJID objIte
 	{
 		bSmelprot3	= TRUE;
 		pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 ) );
-		
+
 	}
-	
+
 	//Gem exhausted
 	LogItemInfo aLogItem;
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "-" );
@@ -698,14 +698,14 @@ int CUltimateWeapon::EnchantWeapon( FLWSUser* pUser, OBJID objItem, OBJID objIte
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_ENCHANT" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
 	aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-	g_DPSrvr.OnLogItem( aLogItem, pItemElemGem, 1 );	
+	g_DPSrvr.OnLogItem( aLogItem, pItemElemGem, 1 );
 	pUser->RemoveItem( objItemGem, 1 );
 
 	int nRandom = xRandom( 1000000 );
 	std::map<int, int>::iterator it = m_mapUltimateProb.find( pAbilityOpt+1 );
 	if( it == m_mapUltimateProb.end() )
 		return ULTIMATE_CANCEL;
-	
+
 	if( nRandom < it->second )
 	{
 		pUser->UpdateItem( (BYTE)pItemElemWeapon->m_dwObjId, UI_AO, ++pAbilityOpt );
@@ -730,7 +730,7 @@ int CUltimateWeapon::EnchantWeapon( FLWSUser* pUser, OBJID objItem, OBJID objIte
 			g_DPSrvr.OnLogItem( aLogItem, pItemElemWeapon, 1 );
 			pUser->RemoveItem( objItem, 1 );
 		}
-	}	
+	}
 	return ULTIMATE_FAILED;
 }
 
@@ -790,7 +790,7 @@ BYTE CUltimateWeapon::SmeltSafetyUltimate( FLWSUser* pUser, FLItemElem* pItemMai
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
 	aLogItem.Gold = pUser->GetGold();
 	aLogItem.Gold2 = pUser->GetGold();
-	
+
 	// Delete the refine item - whether success or failure...
 	g_DPSrvr.OnLogItem( aLogItem, pItemMaterial, pItemMaterial->m_nItemNum );
 	pUser->RemoveItem( pItemMaterial->m_dwObjId, 1 );
@@ -804,7 +804,7 @@ BYTE CUltimateWeapon::SmeltSafetyUltimate( FLWSUser* pUser, FLItemElem* pItemMai
 	std::map<int, int>::iterator it = m_mapUltimateProb.find( pItemMain->GetAbilityOption() + 1 );
 	if( it == m_mapUltimateProb.end() )
 		return 0;
-	
+
 	if( (int)( xRandom( 1000000 ) ) > it->second )
 	{
 		// Failure
@@ -820,14 +820,14 @@ BYTE CUltimateWeapon::SmeltSafetyUltimate( FLWSUser* pUser, FLItemElem* pItemMai
 	else
 	{
 		// Success
-		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );		
+		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0 )
 			g_xWSUserManager->AddCreateSfxObj( ( CMover * )pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
-		
+
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_AO, pItemMain->GetAbilityOption() + 1 );
 		if( pItemMain->GetAbilityOption() > 5 )
 			pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_ULTIMATE_PIERCING_SIZE, pItemMain->GetAbilityOption() - 5 );
-		
+
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "ULTIMATE_ENC_SUC_SMELTSAFETY" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
@@ -839,16 +839,16 @@ BYTE CUltimateWeapon::SmeltSafetyUltimate( FLWSUser* pUser, FLItemElem* pItemMai
 // Apply stats after gem combination
 void CUltimateWeapon::SetDestParamUltimate( CMover* pMover, FLItemElem* pItemElem, BOOL bEquip, DWORD dwParts )
 {
-	
+
 	if( dwParts != PARTS_RWEAPON )
 		return;
-	
+
 	std::map<int, int> mapDst = GetDestParamUltimate( pItemElem );
 	for(std::map<int, int>::iterator it = mapDst.begin(); it != mapDst.end(); it++ )
 	{
 		if( bEquip )
 			pMover->SetDestParam( it->first, it->second, NULL_CHGPARAM );
-		else 
+		else
 			pMover->ResetDestParam( it->first, it->second, TRUE );
 	}
 }
@@ -856,15 +856,15 @@ void CUltimateWeapon::SetDestParamUltimate( CMover* pMover, FLItemElem* pItemEle
 // Types and abilities of the combined gems
 std::map<int, int> CUltimateWeapon::GetDestParamUltimate( FLItemElem* pItemElem )
 {
-	std::map<int, int> mapDst;  
-	if( !pItemElem || (pItemElem->GetProp()->dwReferStat1 != WEAPON_ULTIMATE 
+	std::map<int, int> mapDst;
+	if( !pItemElem || (pItemElem->GetProp()->dwReferStat1 != WEAPON_ULTIMATE
 #ifdef BARUNA_UPGRADE_ENHANCEMENT_GEM
 		&& !pItemElem->GetProp()->IsBarunaWeapon()
 #endif
 	) )
 		return mapDst;
-	
-	std::map<DWORD, int> mapItem;		
+
+	std::map<DWORD, int> mapItem;
 //sun: 12, Weapon piercing
 	for( size_t i=0; i<pItemElem->GetUltimatePiercingSize(); i++ )
 	{
@@ -877,12 +877,12 @@ std::map<int, int> CUltimateWeapon::GetDestParamUltimate( FLItemElem* pItemElem 
 		else
 			it->second++;
 	}
-	
+
 	for( std::map<DWORD, int>::iterator it=mapItem.begin(); it!=mapItem.end(); it++ )
 	{
 		PT_ITEM_SPEC pItemProp	= g_xSpecManager->GetSpecItem( it->first );
 		int nResultDst = GetDST( it->first, it->second, pItemProp->dwReferStat2 );
-		
+
 		std::map<int, int>::iterator iter=mapDst.find( pItemProp->dwReferStat2 );
 		if( iter==mapDst.end() )
 			mapDst.insert( std::map<int, int>::value_type( pItemProp->dwReferStat2, nResultDst ) );
@@ -919,6 +919,6 @@ int CUltimateWeapon::GetDST( DWORD dwItemId, int nItemNum, int nDSTInfo )
 			nResultDST = GemAbilityKind.vecAbilityKind[i].vecAbility[nItemNum-1];
 			break;
 		}
-	}	
+	}
 	return nResultDST;
 }

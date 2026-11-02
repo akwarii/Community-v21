@@ -12,29 +12,29 @@ extern	CGuildMng	g_GuildMng;
   WndId : APP_GUILDVOTE - Guild vote window
   CtrlId : WIDC_TABCTRL1 - TabCtrl
 ****************************************************/
-CWndGuildVote::CWndGuildVote() 
-{ 
+CWndGuildVote::CWndGuildVote()
+{
 	m_pWndGuildVoteSeting = NULL;
-} 
-CWndGuildVote::~CWndGuildVote() 
-{ 
+}
+CWndGuildVote::~CWndGuildVote()
+{
 	SAFE_DELETE( m_pWndGuildVoteSeting );
-} 
-void CWndGuildVote::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
+}
+void CWndGuildVote::OnDraw( C2DRender* p2DRender )
+{
+}
 
 void CWndGuildVote::UpdateDataAll()
 {
 }
 
-void CWndGuildVote::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndGuildVote::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
 	CWndEdit* pEdit;
-	
+
 	pEdit = (CWndEdit*) GetDlgItem( WIDC_EDIT1 );
 	pEdit->EnableWindow(FALSE);
 	pEdit = (CWndEdit*) GetDlgItem( WIDC_EDIT4 );
@@ -64,16 +64,16 @@ void CWndGuildVote::OnInitialUpdate()
 	CWndComboBox* pCombo = (CWndComboBox*)GetDlgItem(WIDC_COMBOBOX1);
 
 	pCombo->ResetContent();
-	
+
 	std::list <CGuildVote*>::iterator it = pGuild->m_votes.begin();
-	
+
 	for ( ; it != pGuild->m_votes.end() ; ++it )
 	{
 		int nIndex;
 		nIndex = pCombo->AddString( (*it)->GetTitle() );
 		pCombo->SetItemData( nIndex, (*it)->GetID() );
 	}
-		
+
 	CWndButton* pWndButton[4];
 
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_RADIO1 );
@@ -88,29 +88,29 @@ void CWndGuildVote::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndGuildVote::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGuildVote::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_VOTE, 0, CPoint( 0, 0 ), pWndParent );
-} 
-BOOL CWndGuildVote::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+}
+BOOL CWndGuildVote::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndGuildVote::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndGuildVote::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndGuildVote::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndGuildVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndGuildVote::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndGuildVote::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndGuildVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	CGuild* pGuild = g_pPlayer->GetGuild();
 
 	if( pGuild == NULL )
@@ -154,12 +154,12 @@ BOOL CWndGuildVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					g_WndMng.OpenMessageBox( "Please select a type.", MB_OK, this );
 					return FALSE;
 				}
-				
-				
+
+
 				if( pGuild->m_votes.size() )
 				{
 					std::list <CGuildVote*>::iterator it = pGuild->m_votes.begin();
-					
+
 					for ( ; it != pGuild->m_votes.end() ; ++it )
 					{
 						if( (*it)->GetID() == pCombo->GetItemData(pCombo->GetCurSel()) )
@@ -172,15 +172,15 @@ BOOL CWndGuildVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						}
 					}
 				}
-				
+
 				int nSelect = -1;
 
-				CWndButton* pWndButton[4];				
+				CWndButton* pWndButton[4];
 				pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_RADIO1 );
 				pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_RADIO2 );
 				pWndButton[ 2 ] = (CWndButton*)GetDlgItem( WIDC_RADIO3 );
 				pWndButton[ 3 ] = (CWndButton*)GetDlgItem( WIDC_RADIO4 );
-				
+
 				if( pWndButton[ 0 ]->GetCheck() )
 					nSelect = 0;
 				else
@@ -209,7 +209,7 @@ BOOL CWndGuildVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					case 1:
 						{
 							pEdit = (CWndEdit*) GetDlgItem( WIDC_EDIT2 );
-							
+
 							if( strlen( pEdit->GetString() ) <= 0 )
 								return FALSE;
 						}
@@ -217,7 +217,7 @@ BOOL CWndGuildVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					case 2:
 						{
 							pEdit = (CWndEdit*) GetDlgItem( WIDC_EDIT5 );
-							
+
 							if( strlen( pEdit->GetString() ) <= 0 )
 								return FALSE;
 						}
@@ -225,7 +225,7 @@ BOOL CWndGuildVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					case 3:
 						{
 							pEdit = (CWndEdit*) GetDlgItem( WIDC_EDIT3 );
-							
+
 							if( strlen( pEdit->GetString() ) <= 0 )
 								return FALSE;
 						}
@@ -237,8 +237,8 @@ BOOL CWndGuildVote::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 void CWndGuildVote::OnMouseMove(UINT nFlags, CPoint point )
 {
 }
@@ -247,19 +247,19 @@ void CWndGuildVote::OnMouseMove(UINT nFlags, CPoint point )
 /****************************************************
   WndId : APP_GUILD_VOTESETING
 ****************************************************/
-CWndGuildVoteSeting::CWndGuildVoteSeting() 
-{ 
+CWndGuildVoteSeting::CWndGuildVoteSeting()
+{
 	m_nSelect = -1;
-} 
-CWndGuildVoteSeting::~CWndGuildVoteSeting() 
-{ 
-} 
-void CWndGuildVoteSeting::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndGuildVoteSeting::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+CWndGuildVoteSeting::~CWndGuildVoteSeting()
+{
+}
+void CWndGuildVoteSeting::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndGuildVoteSeting::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
 	if( m_nSelect != -1 )
@@ -288,7 +288,7 @@ void CWndGuildVoteSeting::OnInitialUpdate()
 
 		pEdit = (CWndEdit*) GetDlgItem( WIDC_EDIT4 );
 		pEdit->SetString( ((CWndEdit*) GetParentWnd()->GetDlgItem(WIDC_EDIT3))->GetString() );
-		
+
 	}
 
 	// Moves the window to the center.
@@ -297,39 +297,39 @@ void CWndGuildVoteSeting::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndGuildVoteSeting::Initialize( CWndBase* pWndParent ) 
-{ 
+BOOL CWndGuildVoteSeting::Initialize( CWndBase* pWndParent )
+{
 	LPWNDAPPLET lpWndApplet = m_resMng.GetAt ( APP_GUILD_VOTESETING );
 	CRect rect = CRect( 0, 0, lpWndApplet->size.cx, lpWndApplet->size.cy );
 
-	return CWndNeuz::Create( /*WBS_THICKFRAME |*/ WBS_MOVE | WBS_SOUND | WBS_CAPTION | WBS_MODAL, rect, pWndParent, APP_GUILD_VOTESETING ); 
-} 
+	return CWndNeuz::Create( /*WBS_THICKFRAME |*/ WBS_MOVE | WBS_SOUND | WBS_CAPTION | WBS_MODAL, rect, pWndParent, APP_GUILD_VOTESETING );
+}
 
-BOOL CWndGuildVoteSeting::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndGuildVoteSeting::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndGuildVoteSeting::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndGuildVoteSeting::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndGuildVoteSeting::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndGuildVoteSeting::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndGuildVoteSeting::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	// Clear the guild setup window
 	case WIDC_VOTE_CLEAR:
 		{
 			CWndEdit* pEdit;
-			
+
 			pEdit = (CWndEdit*) GetDlgItem( WIDC_EDIT1 );
 			pEdit->SetString( "" );
 			pEdit = (CWndEdit*) GetDlgItem( WIDC_EDIT2 );
@@ -361,7 +361,7 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 					if( pGuild->m_votes.size() )
 					{
 						std::list <CGuildVote*>::iterator it = pGuild->m_votes.begin();
-						
+
 						for ( ; it != pGuild->m_votes.end() ; ++it )
 						{
 							if( (*it)->GetID() == pCombo->GetItemData(m_nSelect) )
@@ -376,12 +376,12 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 									g_WndMng.OpenMessageBox( "Already in progress.", MB_OK, this );
 									return FALSE;
 								}
-								
+
 							}
 						}
 					}
 				}
-				
+
 
 				// Input check part...
 				CWndEdit* pEdit1 = (CWndEdit*) GetDlgItem( WIDC_EDIT1 );
@@ -395,7 +395,7 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 
 				int nChk = -1;
 				CWndEdit* pEdit[4];
-				
+
 				pEdit[0] = (CWndEdit*) GetDlgItem( WIDC_EDIT3 );
 				pEdit[1] = (CWndEdit*) GetDlgItem( WIDC_EDIT5 );
 				pEdit[2] = (CWndEdit*) GetDlgItem( WIDC_EDIT6 );
@@ -423,7 +423,7 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 							return FALSE;
 						}
 					}
-					
+
 				}
 				else
 				{
@@ -437,7 +437,7 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 				ptext[1] = pEdit[1]->GetString();
 				ptext[2] = pEdit[2]->GetString();
 				ptext[3] = pEdit[3]->GetString();
-				
+
 				g_DPlay.SendAddVote( pEdit1->GetString(), pEdit2->GetString(), ptext );
 			}
 
@@ -448,7 +448,7 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 	case WIDC_VOTE_FINISH:
 		{
 			CWndComboBox* pCombo = (CWndComboBox*)GetParentWnd()->GetDlgItem(WIDC_COMBOBOX1);
-			
+
 			if( pCombo->GetCurSel() != -1 )
 				g_DPlay.SendCloseVote( pCombo->GetItemData( pCombo->GetCurSel() ) );
 
@@ -457,8 +457,8 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 void CWndGuildVote::SetRadioGroup(int ncount)
@@ -512,13 +512,13 @@ void CWndGuildVote::SetszString(char *text1, char *text2, char *text3, char *tex
 void CWndGuildVote::SetCount(int ncount1, int ncount2, int ncount3, int ncount4 )
 {
 	CWndStatic* pStatic;
-	
+
 	char buffer[255] = { 0 };
 
 	pStatic = (CWndStatic*) GetDlgItem( WIDC_STATIC5 );
 	FLIntToString( ncount1, buffer, _countof( buffer ), 10 );
 	pStatic->SetTitle( buffer );
-		
+
 	pStatic = (CWndStatic*) GetDlgItem( WIDC_STATIC6 );
 	FLIntToString( ncount2, buffer, _countof( buffer ), 10 );
 	pStatic->SetTitle( buffer );
@@ -540,11 +540,11 @@ void CWndGuildVote::SetCount(int ncount1, int ncount2, int ncount3, int ncount4 
 void CWndGuildVote::SelChange(CGuild* pGuild, int nIndex)
 {
 	GUILD_VOTE_SELECT guildvotesel[4];
-	
+
 	CWndComboBox* pCombo = (CWndComboBox*)GetDlgItem(WIDC_COMBOBOX1);
-	
+
 	std::list <CGuildVote*>::iterator it = pGuild->m_votes.begin();
-	
+
 	for ( ; it != pGuild->m_votes.end() ; ++it )
 	{
 		if( (*it)->GetID() == pCombo->GetItemData(nIndex) )
@@ -553,15 +553,12 @@ void CWndGuildVote::SelChange(CGuild* pGuild, int nIndex)
 			guildvotesel[1] = (*it)->GetVoteSelect(1);
 			guildvotesel[2] = (*it)->GetVoteSelect(2);
 			guildvotesel[3] = (*it)->GetVoteSelect(3);
-			
+
 			SetQuestion( (*it)->GetQuestion() );
 			break;
 		}
 	}
-	
+
 	SetszString( guildvotesel[0].szString, guildvotesel[1].szString, guildvotesel[2].szString, guildvotesel[3].szString );
 	SetCount( guildvotesel[0].cbCount, guildvotesel[1].cbCount, guildvotesel[2].cbCount, guildvotesel[3].cbCount );
 }
-
-
-

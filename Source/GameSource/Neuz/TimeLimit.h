@@ -1,7 +1,7 @@
 #ifndef __TIMELIMIT_H__
 #define __TIMELIMIT_H__
 
-// Class that handles attempt limits such as 'only 3 times allowed within 5 seconds'  
+// Class that handles attempt limits such as 'only 3 times allowed within 5 seconds'
 class CTimeLimit
 {
 private:

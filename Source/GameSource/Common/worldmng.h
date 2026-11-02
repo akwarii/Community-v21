@@ -50,7 +50,7 @@ public:
 	DWORD		GetObjCount();
 
 	CRegionElemArray	m_aRevivalPos;
-	CRegionElemArray	m_aRevivalRgn;	
+	CRegionElemArray	m_aRevivalRgn;
 #else	// __WORLDSERVER	//	not server	------------------------------------
 
 private:
@@ -59,7 +59,7 @@ public:
 //	Constructions
 //	Operations
 	void	Free();
-	CWorld*		operator () () {	return	m_pWorld; }	
+	CWorld*		operator () () {	return	m_pWorld; }
 	CWorld*		Get()	{	return	m_pWorld;	}
 	CWorld*		Open( LPDIRECT3DDEVICE9 pd3dDevice, LPCSTR lpszWorld );
 	CWorld*		Open( LPDIRECT3DDEVICE9 pd3dDevice, OBJID idWorld );

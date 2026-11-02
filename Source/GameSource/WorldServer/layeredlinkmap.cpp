@@ -27,7 +27,7 @@ void CLayeredLinkMap::Init( int nLandWidth, int nLandHeight, int nView, BOOL bBa
 
 	if( bBaseLayer )
 		CreateLinkMap( nDefaultLayer );
-	
+
 }
 
 void CLayeredLinkMap::Release()
@@ -60,7 +60,7 @@ BOOL CLayeredLinkMap::InsertObjLink( CObj* pObj )
 		return FALSE;
 	}
 
-	const bool ret			= pLinkMap->m_kMapGrid.Enter( pObj );	
+	const bool ret			= pLinkMap->m_kMapGrid.Enter( pObj );
 	DEBUG_ASSERT( ret == true );
 	return ( ret == true ) ? TRUE : FALSE;
 
@@ -180,7 +180,7 @@ bool CLayeredLinkMap::OnMove( CObj * pObj, const D3DXVECTOR3 & vOldPos, const D3
 	if( pLinkMap == NULL )
 		return false;
 
-	const bool ret			= pLinkMap->m_kMapGrid.TryMove( pObj, vOldPos, vNewPos );	
+	const bool ret			= pLinkMap->m_kMapGrid.TryMove( pObj, vOldPos, vNewPos );
 	DEBUG_ASSERT( ret == true );
 
 

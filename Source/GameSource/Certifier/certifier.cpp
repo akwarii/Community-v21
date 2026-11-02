@@ -147,7 +147,7 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
 {
 	WNDCLASSEX wcex;
 
-	wcex.cbSize = sizeof(WNDCLASSEX); 
+	wcex.cbSize = sizeof(WNDCLASSEX);
 
 	wcex.style			= CS_HREDRAW | CS_VREDRAW;
 	wcex.lpfnWndProc	= (WNDPROC)WndProc;
@@ -205,7 +205,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 
 	if( g_DbManager.CreateDbWorkers() == FALSE )
 	{
-		AfxMessageBox( "g_DbManager.CreateDbWorkers odbc connect timeout." ); 
+		AfxMessageBox( "g_DbManager.CreateDbWorkers odbc connect timeout." );
 		return FALSE;
 	}
 
@@ -235,7 +235,7 @@ void ExitInstance( void )
 	g_dpCertifier.DeleteDPObject();
 	g_dpAccountClient.DeleteDPObject();
 	g_DbManager.DestroyDbWorkers();
-	
+
 	UninitializeNetLib();
 }
 
@@ -371,11 +371,11 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	int wmId;//, wmEvent;
 	PAINTSTRUCT ps;
 	HDC hdc;
-	
-	switch (message) 
+
+	switch (message)
 	{
 		case WM_COMMAND:
-			wmId    = LOWORD(wParam); 
+			wmId    = LOWORD(wParam);
 			// Parse the menu selections:
 			switch (wmId)
 			{
@@ -392,7 +392,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 				WPARAM wTimerID	= wParam;
 				switch( wTimerID )
 				{
-					case 0:	// 
+					case 0:	//
 						{
 							CUserMng::GetInstance()->ClearDum( (CDPMng*)&g_dpCertifier );
 							hb.Run();

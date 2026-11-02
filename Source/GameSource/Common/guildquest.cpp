@@ -80,7 +80,7 @@ void CGuildQuestProcessor::Process()
 					case GQP_WORMON:
 						{
 							FLTRACE_LOG( PROGRAM_NAME, _T( "GQP_WORMON - p" ) );
-							
+
 							if( ++pElem->nCount < 10 )
 								continue;
 
@@ -190,7 +190,7 @@ void CGuildQuestProcessor::SetGuildQuest( int nQuestId, int nState, int ns, int 
 //#else	// __INTERNALSERVER
 	pElem->dwEndTime	= GetTickCount() + MIN( 60 );
 //#endif	// __INTERNALSERVER
-	
+
 	pElem->nProcess		= GQP_WORMON;
 	pElem->ns	= static_cast< BYTE >( ns );
 	pElem->nf	= static_cast< BYTE >( nf );
@@ -263,7 +263,7 @@ int CGuildQuestProcessor::PtInQuestRect( const D3DXVECTOR3 & vPos )
 	POINT point	= { (int)vPos.x, (int)vPos.z	};
 	for( int i = 0; i < m_nRect; i++ )
 	{
-		
+
 		if( m_pRect[i].rect.PtInRect( point ) )
 			return m_pRect[i].nId;
 	}

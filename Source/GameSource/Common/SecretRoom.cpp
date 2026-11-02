@@ -42,7 +42,7 @@ CSecretRoomMng::~CSecretRoomMng()
 }
 
 CSecretRoomMng* CSecretRoomMng::GetInstance( void )
-{	
+{
 	static CSecretRoomMng sSecretRoomMng;
 	return &sSecretRoomMng;
 }
@@ -74,7 +74,7 @@ BOOL CSecretRoomMng::LoadScript()
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
 		FLASSERT(0);
 	}
-	
+
 	m_nMinGuildLevel		= static_cast<int>( m_Lua.GetGlobalNumber( "MinGuildLevel" ) );
 	m_nMinGuildMemberLevel	= static_cast<int>( m_Lua.GetGlobalNumber( "MinGuildMemberLevel" ) );
 	m_nMinPenya				= static_cast<int>( m_Lua.GetGlobalNumber( "MinPenya" ) );
@@ -122,7 +122,7 @@ BOOL CSecretRoomMng::LoadScript()
 void CSecretRoomMng::Process()
 {
 	DWORD dwTick = GetTickCount();
-	
+
 	switch( m_nState )		// Handling when moving from the current State to the next State; m_nState is the current State
 	{
 		case SRMNG_CLOSE:
@@ -131,12 +131,12 @@ void CSecretRoomMng::Process()
 					SecretRoomOpen();
 			}
 			break;
-	
+
 		case SRMNG_OPEN :
 			{
 				m_nState = SRMNG_LINEUP;
 				m_dwRemainTime = dwTick + (DWORD)m_Lua.GetGlobalNumber( "LineUpTime" );
-				
+
 				std::map<BYTE, CSecretRoomContinent*>::iterator it = m_mapSecretRoomContinent.begin();
 				for( ; it!=m_mapSecretRoomContinent.end(); it++ )
 				{
@@ -175,21 +175,21 @@ void CSecretRoomMng::Process()
 				}
 			}
 			break;
-		
+
 		case SRMNG_LINEUP :
 			{
 				if( m_dwRemainTime < dwTick )
 				{
 					m_nState = SRMNG_ENTRANCE;
 					m_dwRemainTime = dwTick + (DWORD)m_Lua.GetGlobalNumber( "EntranceTime" );
-					
+
 					std::map<BYTE, CSecretRoomContinent*>::iterator it = m_mapSecretRoomContinent.begin();
 					for( int nContCount=0; it!=m_mapSecretRoomContinent.end(); it++, nContCount++ )
 					{
 						if( it->second )
 						{
 							it->second->SetSecretRoomWorld( nContCount );
-						}	
+						}
 					}
 					SendNowStateAllMember();
 				}
@@ -217,7 +217,7 @@ void CSecretRoomMng::Process()
 				}
 			}
 			break;
-		
+
 		case SRMNG_WAR :
 			{
 				int nCloseConut = 0;
@@ -229,7 +229,7 @@ void CSecretRoomMng::Process()
 						nCloseConut++;
 					}
 					else
-						it->second->Process( dwTick );			
+						it->second->Process( dwTick );
 				}
 
 				if( (DWORD)( nCloseConut ) >= m_mapSecretRoomContinent.size() )
@@ -241,7 +241,7 @@ void CSecretRoomMng::Process()
 					g_dpDBClient.SendSecretRoomClosed();
 				}
 			}
-			break;		
+			break;
 	}
 }
 
@@ -251,7 +251,7 @@ BOOL CSecretRoomMng::IsPossibleGuild( FLWSUser* pUser )
 	CGuild* pGuild = pUser->GetGuild();
 	if( pGuild && pGuild->m_nLevel >= m_nMinGuildLevel )
 		return TRUE;
-	
+
 	return FALSE;
 }
 
@@ -261,7 +261,7 @@ BOOL CSecretRoomMng::IsGuildMaster( FLWSUser* pUser )
 	CGuild* pGuild = pUser->GetGuild();
 	if( pGuild && pGuild->IsMaster( pUser->m_idPlayer ) )
 		return TRUE;
-	
+
 	return FALSE;
 }
 
@@ -275,7 +275,7 @@ BOOL CSecretRoomMng::IsOtherTenderGuild( FLWSUser* pUser )
 			if( it->second && it->second->GetTenderGuild( pUser->m_idGuild ) != NULL_ID )
 				return TRUE;
 	}
-	
+
 	return FALSE;
 }
 
@@ -315,7 +315,7 @@ void CSecretRoomMng::SendNowStateAllMember( BYTE nCont, int nState, DWORD dwRema
 				}
 			}
 		}
-	}	
+	}
 }
 
 // When an eligible user logs in, send the current progress state.
@@ -378,20 +378,20 @@ void CSecretRoomMng::SecretRoomOpen()
 
 	if( m_nState != SRMNG_CLOSE )
 		return;
-	
+
 	BOOL bOpen = FALSE;
-	
+
 	std::map<BYTE, CSecretRoomContinent*>::iterator it = m_mapSecretRoomContinent.begin();
 	for( ; it!=m_mapSecretRoomContinent.end(); it++ )
 	{
 		CSecretRoomContinent* pSRCont = it->second;
 		if( !pSRCont || pSRCont->m_vecSecretRoomTender.size() < (DWORD)( m_nMinGuildNum ) )
 			continue;
-		
+
 		CString strTemp;
 		strTemp.Format( prj.GetText( TID_GAME_SECRETROOM_CONTOPEN ), (LPCTSTR)( CContinent::GetInstance()->GetContinentName( it->first ) ) );
 		g_DPCoreClient.SendCaption( strTemp );
-		
+
 		bOpen = TRUE;
 		pSRCont->SecretRoomContOpen();
 	}
@@ -449,7 +449,7 @@ void CSecretRoomMng::SetTender( FLWSUser* pUser, int nPenya )
 		pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTENDER );
 		return;
 	}
-	
+
 	if( !IsGuildMaster( pUser ) )
 	{
 		pUser->AddDefinedText( TID_GAME_SECRETROOM_ISNOTGUILDMASTER );
@@ -461,11 +461,11 @@ void CSecretRoomMng::SetTender( FLWSUser* pUser, int nPenya )
 		pUser->AddDefinedText( TID_GAME_SECRETROOM_LOWGUILDLEVEL );
 		return;
 	}
-	
+
 	BYTE nCont = GetContinent( (CMover*)pUser );
 	if( nCont == CONT_NODATA )
 		return;
-	
+
 	CSecretRoomContinent* pSRCont = m_mapSecretRoomContinent.find(nCont)->second;
 
 	if( pSRCont )
@@ -490,7 +490,7 @@ void CSecretRoomMng::SetTenderCancelReturn( FLWSUser* pUser )
 	BYTE nCont = GetContinent( (CMover*)pUser );
 	if( nCont == CONT_NODATA )
 		return;
-	
+
 	CSecretRoomContinent* pSRCont = m_mapSecretRoomContinent.find(nCont)->second;
 	if( pSRCont )
 		pSRCont->SetContTenderCancelReturn( pUser );
@@ -587,7 +587,7 @@ void CSecretRoomMng::GetTenderView( FLWSUser* pUser )
 			t = static_cast<time_t>(m_Lua.ToNumber( -1 ) );
 		}
 		m_Lua.Pop(0);
-		
+
 		pUser->AddSecretRoomTenderView( nTenderPenya, nRanking, t, pSRCont->m_vecSecretRoomTender );
 	}
 }
@@ -705,7 +705,7 @@ void CSecretRoomContinent::Process( DWORD dwTick )
 				m_nState = SRCONT_WAR;
 				m_dwRemainTime = dwTick + (DWORD)CSecretRoomMng::GetInstance()->m_Lua.GetGlobalNumber( "WarTime" );
 				CSecretRoomMng::GetInstance()->SendNowStateAllMember( m_nContinent, m_nState, m_dwRemainTime - dwTick );
-				
+
 				// Eliminate guilds whose guild master has not entered.
 				/*
 				for( int i=0; i<m_vecSecretRoomTender.size(); i++ )
@@ -717,7 +717,7 @@ void CSecretRoomContinent::Process( DWORD dwTick )
 						if( IsValidObj( pUserTemp ) && pUserTemp->GetWorld() &&
 							pUserTemp->GetWorld()->GetID() == m_vecSecretRoomTender[i].dwWorldId )
 							continue;
-						
+
 						SetContFailGuild( pGuild->GetGuildId() );
 					}
 				}
@@ -734,7 +734,7 @@ void CSecretRoomContinent::Process( DWORD dwTick )
 					g_DPCoreClient.SendCaption( strTemp );
 					SetContCloseWait();
 				}
-				else 
+				else
 				{
 					ProcessInGuildMaster();		// Check whether the guild master is in that Secret Room and eliminate if not!!!
 					CreateMonster();
@@ -762,7 +762,7 @@ BOOL CSecretRoomContinent::IsLineUpMember( FLWSUser* pUser )
 		if( m_vecSecretRoomTender[nIndex].vecLineUpMember[i] == pUser->m_idPlayer )
 			return TRUE;
 	}
-	
+
 	return FALSE;
 }
 
@@ -773,13 +773,13 @@ void CSecretRoomContinent::SetContTender( FLWSUser* pUser, int nPenya )
 		pUser->AddDefinedText( TID_GAME_SECRETROOM_ISOTHERCONT );
 		return;
 	}
-	
+
 	if( nPenya < CSecretRoomMng::GetInstance()->m_nMinPenya )
 	{
 		pUser->AddDefinedText( TID_GAME_SECRETROOM_TRYMOREPENYA );
 		return;
 	}
-	
+
 	// Prepare to log
 	LogItemInfo aLogItem;
 	FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "h" );
@@ -791,7 +791,7 @@ void CSecretRoomContinent::SetContTender( FLWSUser* pUser, int nPenya )
 
 	int nIndex = GetTenderGuild( pUser->m_idGuild );
 	// Guild bidding for the first time
-	
+
 	if( nIndex == NULL_ID )
 	{
 		if( pUser->CheckUserGold( nPenya, false ) == false )
@@ -799,12 +799,12 @@ void CSecretRoomContinent::SetContTender( FLWSUser* pUser, int nPenya )
 			pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTENOUGHPENYA );
 			return;
 		}
-		
+
 		pUser->AddGold( -nPenya );
 		__SECRETROOM_TENDER srTender;
 		srTender.dwGuildId = pUser->m_idGuild;
 		srTender.nPenya = nPenya;
-		
+
 		m_vecSecretRoomTender.push_back( srTender );
 		// Insert into DB
 		g_dpDBClient.SendSecretRoomInsertToDB( m_nContinent, srTender );
@@ -859,7 +859,7 @@ struct TenderCompare :	public binary_function< __SECRETROOM_TENDER, __SECRETROOM
 void CSecretRoomContinent::SortTenderGuild()
 {
 	// Sort by bid amount
-	
+
 	if( m_vecSecretRoomTender.size() < 2 )
 		return;
 	for( DWORD i=0; i<m_vecSecretRoomTender.size()-1; i++ )
@@ -884,10 +884,10 @@ void CSecretRoomContinent::SetContTenderCancelReturn( FLWSUser* pUser )
 		pUser->AddDefinedText( TID_GAME_SECRETROOM_NOTENDERGUILD, "\"%s\"", (LPCTSTR)( CContinent::GetInstance()->GetContinentName( m_nContinent ) ) );
 		return;
 	}
-	
+
 	int nPenya = m_vecSecretRoomTender[nIndex].nPenya;
 	nPenya	= (int)( nPenya - ( nPenya * static_cast<float>(CSecretRoomMng::GetInstance()->m_nCancelReturnRate/100.0f) ) );
-	
+
 	if( pUser->CheckUserGold( nPenya, true ) == false )
 	{
 		pUser->AddDefinedText( TID_GAME_LACKSPACE );
@@ -904,7 +904,7 @@ void CSecretRoomContinent::SetContTenderCancelReturn( FLWSUser* pUser )
 	aLogItem.Gold = pUser->GetGold();
 
 	// Update in DB - 'C'
-	g_dpDBClient.SendSecretRoomUpdateToDB( m_nContinent, m_vecSecretRoomTender[nIndex], 'C' );	
+	g_dpDBClient.SendSecretRoomUpdateToDB( m_nContinent, m_vecSecretRoomTender[nIndex], 'C' );
 	m_vecSecretRoomTender.erase( remove( m_vecSecretRoomTender.begin(), m_vecSecretRoomTender.end(), pUser->m_idGuild ) );
 	pUser->AddGold( nPenya );
 	pUser->AddDefinedText( TID_GAME_SECRETROOM_CANCELRETURN, "%d", nPenya );
@@ -976,14 +976,14 @@ void CSecretRoomContinent::SecretRoomContOpen()
 				FLSPrintf( szTitle, _countof( szTitle ), prj.GetText( TID_GAME_SECRETROOM_RETURNPENYA_POST_TITLE ) );
 				FLSPrintf( szSub, _countof( szSub ), prj.GetText( TID_GAME_SECRETROOM_RETURNPENYA_POST_SUBSTANCE ) );
 				g_dpDBClient.SendQueryPostMail( pGuild->m_idMaster, 0, itemElem, nPenya, szTitle, szSub );
-				
+
 				// If the guild master is currently online, output a system message
 				FLWSUser* pUserTemp = (FLWSUser*)prj.GetUserByID( pGuild->m_idMaster );
 				if( IsValidObj( pUserTemp ) )
 					pUserTemp->AddDefinedText( TID_GAME_SECRETROOM_TENDERFAILED );
 			}
 			// Update in DB - 'F'
-			g_dpDBClient.SendSecretRoomUpdateToDB( m_nContinent, (*it), 'F' );	
+			g_dpDBClient.SendSecretRoomUpdateToDB( m_nContinent, (*it), 'F' );
 			it	= m_vecSecretRoomTender.erase( it );
 		}
 		else // If ranked, prepare the list of monsters to spawn in each Secret Room.
@@ -1003,7 +1003,7 @@ void CSecretRoomContinent::SetSecretRoomWorld( int nContCount )
 		if( dwWorldId <= WI_DUNGEON_SECRET_L )
 		{
 			m_vecSecretRoomTender[i].dwWorldId = dwWorldId;
-			
+
 			CGuild* pGuild = g_GuildMng.GetGuild( m_vecSecretRoomTender[i].dwGuildId );
 			if( pGuild )
 			{
@@ -1020,7 +1020,7 @@ void CSecretRoomContinent::SetTeleportSecretRoomCont( FLWSUser* pUser )
 	int nIndex = GetTenderGuild( pUser->m_idGuild );
 	if( nIndex == NULL_ID )
 		return;
-	
+
 	if( !IsLineUpMember( pUser ) )
 	{
 		pUser->AddDefinedText( TID_GAME_SECRETROOM_NOLINEUPMEMBER );
@@ -1033,16 +1033,16 @@ void CSecretRoomContinent::SetTeleportSecretRoomCont( FLWSUser* pUser )
 		pUser->AddDefinedText( TID_GAME_SECRETROOM_ISLOSTGUILD );
 		return;
 	}
-	
+
 	// When it is a boss mob
 	if( m_vecSecretRoomTender[nIndex].nWarState == MONSTER_BOSS )
 		SetTeleportBossRoom( pUser, nIndex );
 	else
 		SetTeleportNormalRoom( pUser, nIndex );
-	
+
 	// Remove buffs
 	pUser->RemoveCommonBuffs();
-	
+
 	// Leave party
 	if( pUser->GetPartyId() > 0 )
 		g_DPCoreClient.SendGCRemoveParty( pUser->GetPartyId(), pUser->m_idPlayer );
@@ -1087,19 +1087,19 @@ void CSecretRoomContinent::CreateMonster()
 		std::vector<__SECRETROOM_MONSTER>::iterator it = m_vecSecretRoomTender[i].vecMonster.begin();
 		if( (*it).nNum < nCount )
 				nCount = (*it).nNum;
-	
+
 		CWorld* pWorld = g_WorldMng.GetWorld( m_vecSecretRoomTender[i].dwWorldId );
 		if( !pWorld )
 			continue;
-				
+
 		MoverProp* pMoverProp = prj.GetMoverPropEx( (*it).dwId );
 		if( pMoverProp && pMoverProp->dwID != 0 )
 		{
 			for( int j=0; j<nCount; j++ )
 			{
 				CObj* pObj	= CreateObj( D3DDEVICE, OT_MOVER, pMoverProp->dwID );
-				if( NULL == pObj )	
-					return;	
+				if( NULL == pObj )
+					return;
 				D3DXVECTOR3 vPos;
 				vPos.x = (float)( (*it).x1 < (*it).x2 ? xRandom( (*it).x1, (*it).x2 ) : xRandom( (*it).x2, (*it).x1 ) );
 				vPos.y = (float)( (*it).y );
@@ -1201,7 +1201,7 @@ void CSecretRoomContinent::SetSecretRoomContKill( DWORD dwWorldId, DWORD dwMonst
 						if( pGuild )
 							strTemp.Format( prj.GetText( TID_GAME_SECRETROOM_WINNER ),
 								(LPCTSTR)( CContinent::GetInstance()->GetContinentName( m_nContinent ) ), pGuild->m_szGuild );
-						
+
 						g_DPCoreClient.SendCaption( strTemp );
 						SetContCloseWait();
 					}
@@ -1228,7 +1228,7 @@ void CSecretRoomContinent::SetContCloseWait()
 	//sun: 12, tax
 			CTax::GetInstance()->SetNextSecretRoomGuild( m_nContinent, m_vecSecretRoomTender[i].dwGuildId );
 			CTax::GetInstance()->SendSetTaxRateOpenWnd( m_nContinent, m_vecSecretRoomTender[i].dwGuildId );
-	
+
 			// Update in DB - 'W' : winning guild
 			g_dpDBClient.SendSecretRoomUpdateToDB( m_nContinent, m_vecSecretRoomTender[i], 'W' );
 		}
@@ -1257,7 +1257,7 @@ void CSecretRoomContinent::SetContClose()
 				pUserTemp->REPLACE( g_uIdofMulti, WI_WORLD_MADRIGAL, CContinent::GetInstance()->GetRevivalPos( m_nContinent ), REPLACE_NORMAL, nDefaultLayer );
 		}
 	}
-	
+
 	m_vecSecretRoomTender.clear();
 }
 
@@ -1300,12 +1300,12 @@ void CSecretRoomContinent::ProcessInGuildMaster()
 				pUserTemp->GetWorld()->GetID() == m_vecSecretRoomTender[i].dwWorldId )
 				continue;
 		}
-		
+
 		SetContFailGuild( m_vecSecretRoomTender[i].dwGuildId );
 	}
 }
 
-// After treating that guild as defeated because a defeat factor occurred, such as the guild master dying or logging out, 
+// After treating that guild as defeated because a defeat factor occurred, such as the guild master dying or logging out,
 // move them to town. All monsters in that Secret Room are also removed.
 void CSecretRoomContinent::SetContFailGuild( DWORD dwGuildId )
 {
@@ -1314,8 +1314,8 @@ void CSecretRoomContinent::SetContFailGuild( DWORD dwGuildId )
 		return;
 
 	// Update in DB - 'L'
-	g_dpDBClient.SendSecretRoomUpdateToDB( m_nContinent, m_vecSecretRoomTender[nIndex], 'L' );	
-	
+	g_dpDBClient.SendSecretRoomUpdateToDB( m_nContinent, m_vecSecretRoomTender[nIndex], 'L' );
+
 	m_vecSecretRoomTender[nIndex].nWarState = MONSTER_FAILED;
 	m_nFailedGuild++;
 	UpdateInfoToAllMember( SECRETROOM_WARSTATE, nIndex );
@@ -1357,10 +1357,10 @@ BOOL CSecretRoomContinent::IsSecretRoomMonster( DWORD dwMonsterId, int nWarState
 			itEnd = CSecretRoomMng::GetInstance()->m_vecBossMonster.end();
 			break;
 	}
-	
+
 	for( ; it!=itEnd; it++ )
 	{
-        if( (*it).dwId == dwMonsterId )
+		if( (*it).dwId == dwMonsterId )
 			return TRUE;
 	}
 

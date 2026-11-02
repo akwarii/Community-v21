@@ -24,7 +24,7 @@ public:
 
 	virtual	void Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey );
 	virtual void OnTimer();
-	
+
 	void DeleteFurnitureList( DWORD dwPlayerId, HOUSINGINFO housingInfo );
 
 private:

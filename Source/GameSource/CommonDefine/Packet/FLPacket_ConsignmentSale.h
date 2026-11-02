@@ -21,7 +21,7 @@ struct FLOneSaleInfo
 	UINT64				u64SaleSRL;
 	int					nItemCostTot;
 	TCHAR				szItemName[ ITEM_NAME_BUFFER_LEN ];
-    TCHAR				szPlayerName[ MAX_NAME ];
+	TCHAR				szPlayerName[ MAX_NAME ];
 	FLTm				tmExpiredDate;
 
 	mutable FLItemElem	kItemElem;
@@ -90,7 +90,7 @@ public:
 
 		E_OVERFLOW,
 		E_NO_TRADABLE_ITEM,
-		E_INVALID_GOLD, 
+		E_INVALID_GOLD,
 	};
 
 public:
@@ -169,7 +169,7 @@ struct FLPacket_CancelRegistedAck : public FLPacket
 public:
 	enum				E_RESULT
 	{
-		E_FAILURE				= 0, 
+		E_FAILURE				= 0,
 		E_SUCCESS,
 
 		E_AREADY_CANCELED,
@@ -407,8 +407,8 @@ protected:
 
 struct FLPacket_SaleGoldInfoListAck : public FLPacket
 {
-public: 
-	struct FLSaleGoldInfo 
+public:
+	struct FLSaleGoldInfo
 	{
 		FLSaleGoldInfo();
 		FLSaleGoldInfo( const FLSaleGoldInfo & r );
@@ -475,12 +475,3 @@ public:
 
 } /* nsConsignmentSale */
 #pragma pack(pop)
-
-
-
-
-
-
-
-
-

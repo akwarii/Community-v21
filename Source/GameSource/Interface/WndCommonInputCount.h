@@ -1,5 +1,5 @@
 
-#pragma once 
+#pragma once
 
 //---------------------------------------------------------------------------------------------
 // General-purpose quantity input message box
@@ -15,7 +15,7 @@ private:
 	CWndEdit*									m_pWndEditCount;
 
 	BYTE										m_bySlot;		// For storing the slot number taken out of the bank
-	int											m_nCount;		// Entered quantity										
+	int											m_nCount;		// Entered quantity
 
 	SHORTCUT									m_stShortcut;
 
@@ -28,7 +28,7 @@ public:
 	virtual BOOL 								Initialize(CWndBase* pWndParent = NULL, DWORD dwWndId = 0);
 
 	virtual	void 								OnInitialUpdate( void );
-	virtual BOOL								OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
+	virtual BOOL								OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 
 	void										SetInputCountInfo( const SHORTCUT* const pShortcut, const BYTE bySlot = 0 );
 
@@ -39,13 +39,13 @@ private:
 	bool										IsValidShortCutInfo( void );
 
 	BOOL										ProcessPrivateBank( void );
-	bool										ProcessChildNotifyFromPrivateBank( void );										
+	bool										ProcessChildNotifyFromPrivateBank( void );
 
 	BOOL										ProcessGuildBank( void );
-	bool										ProcessChildNotifyFromGuildBank( void );										
+	bool										ProcessChildNotifyFromGuildBank( void );
 
 	BOOL										ProcessMobileBag( void );
-	bool										ProcessChildNotifyFromMobileBag( void );										
+	bool										ProcessChildNotifyFromMobileBag( void );
 
 
 };

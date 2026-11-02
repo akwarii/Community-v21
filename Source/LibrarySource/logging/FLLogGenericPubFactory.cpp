@@ -122,4 +122,3 @@ void	FLLogGenericPubFactory::SetMaxLogFileSize( size_t nMaxLogFileSize )
 {
 	m_nMaxLogFileSize = nMaxLogFileSize;
 }
-

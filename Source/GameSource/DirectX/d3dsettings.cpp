@@ -1,7 +1,7 @@
 //-----------------------------------------------------------------------------
 // File: D3DSettings.cpp
 //
-// Desc: Settings class and change-settings dialog class for the Direct3D 
+// Desc: Settings class and change-settings dialog class for the Direct3D
 //       samples framework library.
 //
 // Copyright (c) 1998-2001 Microsoft Corporation. All rights reserved.
@@ -108,7 +108,7 @@ TCHAR* PresentIntervalToString( UINT pi )
 
 //-----------------------------------------------------------------------------
 // Name: DialogProcHelper
-// Desc: 
+// Desc:
 //-----------------------------------------------------------------------------
 INT_PTR CALLBACK DialogProcHelper( HWND hDlg, UINT msg, WPARAM wParam, LPARAM lParam )
 {
@@ -120,9 +120,9 @@ INT_PTR CALLBACK DialogProcHelper( HWND hDlg, UINT msg, WPARAM wParam, LPARAM lP
 
 //-----------------------------------------------------------------------------
 // Name: CD3DSettingsDialog constructor
-// Desc: 
+// Desc:
 //-----------------------------------------------------------------------------
-CD3DSettingsDialog::CD3DSettingsDialog( CD3DEnumeration* pEnumeration, 
+CD3DSettingsDialog::CD3DSettingsDialog( CD3DEnumeration* pEnumeration,
                                         CD3DSettings* pSettings)
 {
     s_pSettingsDialog = this;
@@ -160,7 +160,7 @@ void CD3DSettingsDialog::ComboBoxSelect( int id, void* pData )
         if( (void*)ComboBox_GetItemData( hwndCtrl, iItem ) == pData )
         {
             ComboBox_SetCurSel( hwndCtrl, iItem );
-            PostMessage( m_hDlg, WM_COMMAND, 
+            PostMessage( m_hDlg, WM_COMMAND,
                 MAKEWPARAM( id, CBN_SELCHANGE ), (LPARAM)hwndCtrl );
             return;
         }
@@ -178,7 +178,7 @@ void CD3DSettingsDialog::ComboBoxSelectIndex( int id, int index )
 {
     HWND hwndCtrl = GetDlgItem( m_hDlg, id );
     ComboBox_SetCurSel( hwndCtrl, index );
-    PostMessage( m_hDlg, WM_COMMAND, MAKEWPARAM( id, CBN_SELCHANGE ), 
+    PostMessage( m_hDlg, WM_COMMAND, MAKEWPARAM( id, CBN_SELCHANGE ),
         (LPARAM)hwndCtrl );
 }
 
@@ -203,9 +203,9 @@ void* CD3DSettingsDialog::ComboBoxSelected( int id )
 
 //-----------------------------------------------------------------------------
 // Name: ComboBoxSomethingSelected
-// Desc: Returns whether any entry in the combo box is selected.  This is 
-//       more useful than ComboBoxSelected() when you need to distinguish 
-//       between having no item selected vs. having an item selected whose 
+// Desc: Returns whether any entry in the combo box is selected.  This is
+//       more useful than ComboBoxSelected() when you need to distinguish
+//       between having no item selected vs. having an item selected whose
 //       itemData is NULL.
 //-----------------------------------------------------------------------------
 bool CD3DSettingsDialog::ComboBoxSomethingSelected( int id )
@@ -273,7 +273,7 @@ bool CD3DSettingsDialog::ComboBoxContainsText( int id, TCHAR* pstrText )
 //-----------------------------------------------------------------------------
 INT_PTR CD3DSettingsDialog::ShowDialog( HWND hwndParent )
 {
-    return DialogBox( NULL, MAKEINTRESOURCE( IDD_SELECTDEVICE ), 
+    return DialogBox( NULL, MAKEINTRESOURCE( IDD_SELECTDEVICE ),
         hwndParent, DialogProcHelper );
 }
 
@@ -390,7 +390,7 @@ void CD3DSettingsDialog::AdapterChanged( void )
     D3DAdapterInfo* pAdapterInfo = (D3DAdapterInfo*)ComboBoxSelected( IDC_ADAPTER_COMBO );
     if( pAdapterInfo == NULL )
         return;
-    
+
     if( m_d3dSettings.IsWindowed )
         m_d3dSettings.pWindowed_AdapterInfo = pAdapterInfo;
     else
@@ -401,7 +401,7 @@ void CD3DSettingsDialog::AdapterChanged( void )
     for( UINT idi = 0; idi < pAdapterInfo->pDeviceInfoList->Count(); idi++ )
     {
         D3DDeviceInfo* pDeviceInfo = (D3DDeviceInfo*)pAdapterInfo->pDeviceInfoList->GetPtr(idi);
-        ComboBoxAdd( IDC_DEVICE_COMBO, pDeviceInfo, 
+        ComboBoxAdd( IDC_DEVICE_COMBO, pDeviceInfo,
                      D3DDevTypeToString( pDeviceInfo->DevType ) );
         if( pDeviceInfo->DevType == m_d3dSettings.DevType() )
             ComboBoxSelect( IDC_DEVICE_COMBO, pDeviceInfo );
@@ -418,8 +418,8 @@ void CD3DSettingsDialog::AdapterChanged( void )
 
 //-----------------------------------------------------------------------------
 // Name: DeviceChanged
-// Desc: Respond to a change of selected device by resetting the 
-//       fullscreen/windowed radio buttons.  Updating these buttons will 
+// Desc: Respond to a change of selected device by resetting the
+//       fullscreen/windowed radio buttons.  Updating these buttons will
 //       trigger updates of the rest of the dialog.
 //-----------------------------------------------------------------------------
 void CD3DSettingsDialog::DeviceChanged( void )
@@ -464,7 +464,7 @@ void CD3DSettingsDialog::DeviceChanged( void )
 // Name: WindowedFullscreenChanged
 // Desc: Respond to a change of windowed/fullscreen state by rebuilding the
 //       adapter format list, resolution list, and refresh rate list.
-//       Updating the selected adapter format will trigger updates of the 
+//       Updating the selected adapter format will trigger updates of the
 //       rest of the dialog.
 //-----------------------------------------------------------------------------
 void CD3DSettingsDialog::WindowedFullscreenChanged( void )
@@ -492,7 +492,7 @@ void CD3DSettingsDialog::WindowedFullscreenChanged( void )
         TCHAR strResolution[50];
         dwResolutionData = MAKELONG( m_d3dSettings.Windowed_DisplayMode.Width,
                                      m_d3dSettings.Windowed_DisplayMode.Height );
-        FLSPrintf( strResolution, _countof( strResolution ), TEXT("%d by %d"), m_d3dSettings.Windowed_DisplayMode.Width, 
+        FLSPrintf( strResolution, _countof( strResolution ), TEXT("%d by %d"), m_d3dSettings.Windowed_DisplayMode.Width,
             m_d3dSettings.Windowed_DisplayMode.Height );
         strResolution[49] = 0;
         ComboBoxClear( IDC_RESOLUTION_COMBO );
@@ -529,7 +529,7 @@ void CD3DSettingsDialog::WindowedFullscreenChanged( void )
             D3DFORMAT adapterFormat = pDeviceCombo->AdapterFormat;
             if( !ComboBoxContainsText( IDC_ADAPTERFORMAT_COMBO, D3DUtil_D3DFormatToString( adapterFormat ) ) )
             {
-                ComboBoxAdd( IDC_ADAPTERFORMAT_COMBO, (void*)adapterFormat, 
+                ComboBoxAdd( IDC_ADAPTERFORMAT_COMBO, (void*)adapterFormat,
                     D3DUtil_D3DFormatToString( adapterFormat ) );
                 if( adapterFormat == m_d3dSettings.Fullscreen_DisplayMode.Format )
                 {
@@ -543,10 +543,10 @@ void CD3DSettingsDialog::WindowedFullscreenChanged( void )
             ComboBoxSelectIndex( IDC_ADAPTERFORMAT_COMBO, 0 );
         }
         EnableWindow( GetDlgItem( m_hDlg, IDC_ADAPTERFORMAT_COMBO), true );
-        
+
         // Update resolution combo box
         EnableWindow( GetDlgItem( m_hDlg, IDC_RESOLUTION_COMBO), true );
-        
+
         // Update refresh rate combo box
         EnableWindow( GetDlgItem( m_hDlg, IDC_REFRESHRATE_COMBO), true );
     }
@@ -558,8 +558,8 @@ void CD3DSettingsDialog::WindowedFullscreenChanged( void )
 //-----------------------------------------------------------------------------
 // Name: AdapterFormatChanged
 // Desc: Respond to a change of selected adapter format by rebuilding the
-//       resolution list and back buffer format list.  Updating the selected 
-//       resolution and back buffer format will trigger updates of the rest 
+//       resolution list and back buffer format list.  Updating the selected
+//       resolution and back buffer format will trigger updates of the rest
 //       of the dialog.
 //-----------------------------------------------------------------------------
 void CD3DSettingsDialog::AdapterFormatChanged( void )
@@ -592,7 +592,7 @@ void CD3DSettingsDialog::AdapterFormatChanged( void )
                 }
             }
         }
-        if (!ComboBoxSomethingSelected( IDC_RESOLUTION_COMBO ) && 
+        if (!ComboBoxSomethingSelected( IDC_RESOLUTION_COMBO ) &&
             ComboBoxCount( IDC_RESOLUTION_COMBO ) > 0)
         {
             ComboBoxSelectIndex( IDC_RESOLUTION_COMBO, 0 );
@@ -610,7 +610,7 @@ void CD3DSettingsDialog::AdapterFormatChanged( void )
         if (pDeviceCombo->IsWindowed == m_d3dSettings.IsWindowed &&
             pDeviceCombo->AdapterFormat == m_d3dSettings.DisplayMode().Format)
         {
-            if (!ComboBoxContainsText( IDC_BACKBUFFERFORMAT_COMBO, 
+            if (!ComboBoxContainsText( IDC_BACKBUFFERFORMAT_COMBO,
                 D3DUtil_D3DFormatToString( pDeviceCombo->BackBufferFormat ) ) )
             {
                 ComboBoxAdd( IDC_BACKBUFFERFORMAT_COMBO, (void*)pDeviceCombo->BackBufferFormat,
@@ -620,7 +620,7 @@ void CD3DSettingsDialog::AdapterFormatChanged( void )
             }
         }
     }
-    if (!ComboBoxSomethingSelected( IDC_BACKBUFFERFORMAT_COMBO ) && 
+    if (!ComboBoxSomethingSelected( IDC_BACKBUFFERFORMAT_COMBO ) &&
         ComboBoxCount( IDC_BACKBUFFERFORMAT_COMBO ) > 0)
     {
         ComboBoxSelectIndex( IDC_BACKBUFFERFORMAT_COMBO, 0 );
@@ -675,7 +675,7 @@ void CD3DSettingsDialog::ResolutionChanged( void )
             }
         }
     }
-    if (!ComboBoxSomethingSelected( IDC_REFRESHRATE_COMBO ) && 
+    if (!ComboBoxSomethingSelected( IDC_REFRESHRATE_COMBO ) &&
         ComboBoxCount( IDC_REFRESHRATE_COMBO ) > 0)
     {
         ComboBoxSelectIndex( IDC_REFRESHRATE_COMBO, 0 );
@@ -734,12 +734,12 @@ void CD3DSettingsDialog::BackBufferFormatChanged( void )
                 for( UINT ifmt = 0; ifmt < pDeviceCombo->pDepthStencilFormatList->Count(); ifmt++ )
                 {
                     D3DFORMAT fmt = *(D3DFORMAT*)pDeviceCombo->pDepthStencilFormatList->GetPtr(ifmt);
-                    ComboBoxAdd( IDC_DEPTHSTENCILBUFFERFORMAT_COMBO, (void*)fmt, 
+                    ComboBoxAdd( IDC_DEPTHSTENCILBUFFERFORMAT_COMBO, (void*)fmt,
                         D3DUtil_D3DFormatToString(fmt) );
                     if( fmt == m_d3dSettings.DepthStencilBufferFormat() )
                         ComboBoxSelect( IDC_DEPTHSTENCILBUFFERFORMAT_COMBO, (void*)fmt );
                 }
-                if (!ComboBoxSomethingSelected( IDC_DEPTHSTENCILBUFFERFORMAT_COMBO ) && 
+                if (!ComboBoxSomethingSelected( IDC_DEPTHSTENCILBUFFERFORMAT_COMBO ) &&
                     ComboBoxCount( IDC_DEPTHSTENCILBUFFERFORMAT_COMBO ) > 0)
                 {
                     ComboBoxSelectIndex( IDC_DEPTHSTENCILBUFFERFORMAT_COMBO, 0 );
@@ -760,7 +760,7 @@ void CD3DSettingsDialog::BackBufferFormatChanged( void )
                 if( vpt == m_d3dSettings.GetVertexProcessingType() )
                     ComboBoxSelect( IDC_VERTEXPROCESSING_COMBO, (void*)vpt );
             }
-            if (!ComboBoxSomethingSelected( IDC_VERTEXPROCESSING_COMBO ) && 
+            if (!ComboBoxSomethingSelected( IDC_VERTEXPROCESSING_COMBO ) &&
                 ComboBoxCount( IDC_VERTEXPROCESSING_COMBO ) > 0)
             {
                 ComboBoxSelectIndex( IDC_VERTEXPROCESSING_COMBO, 0 );
@@ -774,7 +774,7 @@ void CD3DSettingsDialog::BackBufferFormatChanged( void )
                 if( pi == m_d3dSettings.PresentInterval() )
                     ComboBoxSelect( IDC_PRESENTINTERVAL_COMBO, UlongToPtr( pi ) );
             }
-            if (!ComboBoxSomethingSelected( IDC_PRESENTINTERVAL_COMBO ) && 
+            if (!ComboBoxSomethingSelected( IDC_PRESENTINTERVAL_COMBO ) &&
                 ComboBoxCount( IDC_PRESENTINTERVAL_COMBO ) > 0)
             {
                 ComboBoxSelectIndex( IDC_PRESENTINTERVAL_COMBO, 0 );
@@ -823,7 +823,7 @@ void CD3DSettingsDialog::DepthStencilBufferFormatChanged( void )
                 ComboBoxSelect( IDC_MULTISAMPLE_COMBO, (void*)msType );
         }
     }
-    if (!ComboBoxSomethingSelected( IDC_MULTISAMPLE_COMBO ) && 
+    if (!ComboBoxSomethingSelected( IDC_MULTISAMPLE_COMBO ) &&
         ComboBoxCount( IDC_MULTISAMPLE_COMBO ) > 0)
     {
         ComboBoxSelectIndex( IDC_MULTISAMPLE_COMBO, 0 );
@@ -866,7 +866,7 @@ void CD3DSettingsDialog::MultisampleTypeChanged( void )
         if( msq == m_d3dSettings.MultisampleQuality() )
             ComboBoxSelect( IDC_MULTISAMPLE_QUALITY_COMBO, UlongToPtr( msq ) );
     }
-    if (!ComboBoxSomethingSelected( IDC_MULTISAMPLE_QUALITY_COMBO ) && 
+    if (!ComboBoxSomethingSelected( IDC_MULTISAMPLE_QUALITY_COMBO ) &&
         ComboBoxCount( IDC_MULTISAMPLE_QUALITY_COMBO ) > 0)
     {
         ComboBoxSelectIndex( IDC_MULTISAMPLE_QUALITY_COMBO, 0 );

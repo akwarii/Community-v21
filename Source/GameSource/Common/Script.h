@@ -3,11 +3,11 @@
 
 #include "scanner.h"
 
- 
-#define NUM_FUNC 	  	10 
-#define NUM_GLOBAL_VARS 10 
-#define NUM_LOCAL_VARS  10 
-#define NUM_BLOCK		10 
+
+#define NUM_FUNC 	  	10
+#define NUM_GLOBAL_VARS 10
+#define NUM_LOCAL_VARS  10
+#define NUM_BLOCK		10
 #define ID_LEN          31
 #define FUNC_CALLS      31
 #define NUM_PARAMS      31
@@ -35,22 +35,22 @@ enum ErrorMsg
 
 //  An array of these structures will hold
 //  the info associated with global variable.
-struct VarType 
+struct VarType
 {
 	char varName[64];
 	int  varType;
 	int  value;
 };
 //  this is the function call stack.
-struct FuncType 
+struct FuncType
 {
 	char name[64];
-	char *loc; // location of function entry point in file 
+	char *loc; // location of function entry point in file
 };
 
 
 ////////////////////////////////////////////////////////////////////////////////
-// 
+//
 // Parsor : calculator
 //
 class CParser : public CScanner
@@ -84,13 +84,13 @@ public:
 #endif // not __REMOVE_SCIRPT_060712
 };
 
-struct LblType 
+struct LblType
 {
 	char name[64];
 	char *loc;
 	int  block;
 };
-struct FuncInfo 
+struct FuncInfo
 {
 	int var;
 	int label;
@@ -101,7 +101,7 @@ struct FuncInfo
 
 
 #define MAX_GLOBAL_ARRAY 16
-#define MAX_SCRIPT_TIMER 6 
+#define MAX_SCRIPT_TIMER 6
 
 class CTimer;
 ////////////////////////////////////////////////////////////////////////////////
@@ -111,15 +111,15 @@ class CTimer;
 class CScript : public CParser
 {
 public:
-	CScript( BOOL bComma = FALSE ); 
+	CScript( BOOL bComma = FALSE );
 	virtual ~CScript();
 
 	enum  { INTERPRITER, COMPILER };
 
 protected:
-	BOOL		process;					// 0 : interpret, 1 : compile 
+	BOOL		process;					// 0 : interpret, 1 : compile
 	BOOL		m_bMarkInDefine;
-	CHAR*		m_pOldProg; 
+	CHAR*		m_pOldProg;
 
 	int			gVarIndex ; // index into global variable table
 	VarType     globalVars[NUM_GLOBAL_VARS];
@@ -137,7 +137,7 @@ protected:
 	int			labeltos  ; // index into local label table
 	int			retValue  ; // function return value
 	int			retSign   ; // return sing
-	int			blocktos  ; 
+	int			blocktos  ;
 	int			labelIndex;
 #endif
 
@@ -229,13 +229,12 @@ public:
 
 	BOOL			GetStringByStringKey( const std::string& key, CString& rValue );		//by gmpbigsun(20110831)
 
-}; 
+};
 
-struct InterFuncType 
+struct InterFuncType
 {
 	char* name;
 	int (*p)(CScript *SMC);
 };
 
 #endif
-

@@ -78,7 +78,7 @@ void CCoupleHelper::PlayProposeAnimation( FLWSUser* pProposer, FLWSUser* pTarget
 	g_xWSUserManager->AddCreateSfxObj( pTarget, XI_INDEX( 1718, XI_CHEERRECEIVEEFFECT ) );
 	g_xWSUserManager->AddMoverBehavior( pProposer );
 	//g_xWSUserManager->AddMoverBehavior( pProposer, pProposer->GetPos(), pProposer->m_pActMover->m_vDelta,
-	//	pProposer->GetAngle(), pProposer->m_pActMover->GetState(), pProposer->m_pActMover->GetStateFlag(), 
+	//	pProposer->GetAngle(), pProposer->m_pActMover->GetState(), pProposer->m_pActMover->GetStateFlag(),
 }
 
 void CCoupleHelper::OnProposeResult( CAr & ar )
@@ -102,7 +102,7 @@ void CCoupleHelper::OnProposeResult( CAr & ar )
 			pTarget->AddProposeResult( idProposer, pProposer->GetName() );
 			PlayProposeAnimation( pProposer, pTarget );
 		}
-		const char* pszTarget	= CPlayerDataCenter::GetInstance()->GetPlayerString( idTarget );	
+		const char* pszTarget	= CPlayerDataCenter::GetInstance()->GetPlayerString( idTarget );
 		if( !pszTarget )
 			pszTarget	= "";
 		pProposer->AddDefinedText( TID_GAME_COUPLE_S01, "%s", pszTarget );	// You proposed to %s.
@@ -132,7 +132,7 @@ void CCoupleHelper::OnRefuse( FLWSUser* pUser )
 	}
 	FLWSUser* pProposer	= static_cast<FLWSUser*>( prj.GetUserByID( pUser->GetProposer() ) );
 	if( IsValidObj( pProposer ) )
-		pProposer->AddDefinedText( TID_GAME_COUPLE_E03 );	// The other party rejected the proposal. 
+		pProposer->AddDefinedText( TID_GAME_COUPLE_E03 );	// The other party rejected the proposal.
 	const char* pszProposer	= CPlayerDataCenter::GetInstance()->GetPlayerString( pUser->GetProposer() );
 	if( pszProposer )
 		pUser->AddDefinedText( TID_GAME_COUPLE_E04, "%s", pszProposer );	// You rejected the proposal from %s.
@@ -215,7 +215,7 @@ void CCoupleHelper::OnDecoupleResult( CAr & ar )
 			pUser->AddDecoupleResult();
 			int nIdx = CTitleManager::Instance()->GetIdx(HS_COUPLE_LV,HI_COUNT_CHECK);
 			if( nIdx >= 0)
-			{	
+			{
 				int nPrevLvl = pUser->GetHonorTitle(nIdx);
 				pUser->SetHonorCount(nIdx,0);
 				int nNeedCount = CTitleManager::Instance()->GetNeedCount(HS_COUPLE_LV,HI_COUNT_CHECK);
@@ -228,7 +228,7 @@ void CCoupleHelper::OnDecoupleResult( CAr & ar )
 			pPartner->AddDecoupleResult();
 			int nIdx = CTitleManager::Instance()->GetIdx(HS_COUPLE_LV,HI_COUNT_CHECK);
 			if( nIdx >= 0)
-			{	
+			{
 				int nPrevLvl = pPartner->GetHonorTitle(nIdx);
 				pPartner->SetHonorCount(nIdx,0);
 				int nNeedCount = CTitleManager::Instance()->GetNeedCount(HS_COUPLE_LV,HI_COUNT_CHECK);

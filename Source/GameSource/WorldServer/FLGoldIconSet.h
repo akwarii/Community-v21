@@ -7,7 +7,7 @@ private:
 	{
 		FLIconSet( const int goldMax, const DWORD itemID );
 
-		int					nGoldMax;		
+		int					nGoldMax;
 		DWORD				dwItemID;
 	};
 

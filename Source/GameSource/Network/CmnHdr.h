@@ -192,7 +192,7 @@ inline BOOL IsAcValid( const TCHAR* lpszAccount, int nLang )
 				{
 					CHAR c2	= strAccount.GetAt( ++i );
 					WORD word	= ( ( c << 8 ) & 0xff00 ) | ( c2 & 0x00ff );
-					if( IsHangul( word ) == FALSE ) 
+					if( IsHangul( word ) == FALSE )
 					{
 						return FALSE;
 					}
@@ -226,7 +226,7 @@ inline BOOL IsPwdValid( const TCHAR* lpszPassword )
 				{
 					CHAR c2	= strPassword.GetAt( ++i );
 					WORD word	= ( ( c << 8 ) & 0xff00 ) | ( c2 & 0x00ff );
-					if( IsHangul( word ) == FALSE ) 
+					if( IsHangul( word ) == FALSE )
 					{
 						return FALSE;
 					}
@@ -250,7 +250,7 @@ inline void	NotifyProcessStart( DWORD /*dwId*/ )
 		return;
 
 	DWORD dwBytesWritten;
-	WriteFile( hWriteHandle, &dwData, sizeof(dwData), &dwBytesWritten, NULL );	
+	WriteFile( hWriteHandle, &dwData, sizeof(dwData), &dwBytesWritten, NULL );
 }
 
 
@@ -258,7 +258,7 @@ typedef	struct	tagPLAY_ACCOUNT
 {
 	TCHAR	lpszAccount[36];
 	SYSTEMTIME	m_stLogin;
-	TCHAR	lpAddr[16];	
+	TCHAR	lpAddr[16];
 }
 PLAY_ACCOUNT;
 
@@ -283,8 +283,8 @@ const UINT	MAX_ADDRESS_LEN			=	16;
 #if defined (__WORLDSERVER) || defined(__CLIENT) || defined(__CORESERVER) || defined(__DBSERVER)
 // SM abbreviation :: lol, show me the money~ lol
 // The time to apply must be set; if added, _ADDSMMODE must also be added
-enum 
-{	
+enum
+{
 	SM_BANK15
 	, SM_BANK30
 	, SM_PARTYSKILL15
@@ -328,7 +328,7 @@ typedef struct _ADDSMMODE
 	{
 		memset( bSMModetime, 0, sizeof( bSMModetime ) );
 		memset( dwSMItemID, 0, sizeof( dwSMItemID ) );
-		
+
 		bSMModetime[SM_BANK15]				= TRUE;
 		bSMModetime[SM_BANK30]				= TRUE;
 		bSMModetime[SM_BANK001]				= TRUE;
@@ -363,7 +363,7 @@ typedef struct _ADDSMMODE
 		dwSMItemID[SM_RESIST_ATTACK_RIGHT]	= 0;
 		dwSMItemID[SM_RESIST_DEFENSE]		= 0;
 		dwSMItemID[SM_REVIVAL]				= ITEM_INDEX( 10430, II_SYS_SYS_SCR_BLESSING );
-		dwSMItemID[SM_VELOCIJUMP]			= ITEM_INDEX( 10432, II_SYS_SYS_SCR_VELOCIJUMP );			
+		dwSMItemID[SM_VELOCIJUMP]			= ITEM_INDEX( 10432, II_SYS_SYS_SCR_VELOCIJUMP );
 		dwSMItemID[SM_ESCAPE]				= ITEM_INDEX( 10435, II_CHR_SYS_SCR_ESCAPEBLINKWING );
 		dwSMItemID[SM_ACTPOINT_30M]			= ITEM_INDEX( 20515, II_CHR_SYS_SCR_NEWACTIVITION );
 		dwSMItemID[SM_REVIVAL2]				= ITEM_INDEX( 25197, II_SYS_SYS_SCR_BLESSING_02 );

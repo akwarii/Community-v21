@@ -60,13 +60,13 @@ private:
 	CTexture m_texChar;
 };
 
-class CWndQuizEventButton : public CWndNeuz 
+class CWndQuizEventButton : public CWndNeuz
 {
 public:
 	CWndQuizEventButton();
 	virtual ~CWndQuizEventButton();
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
 	virtual	void OnInitialUpdate();
 	virtual void PaintFrame( C2DRender* p2DRender );
 	virtual void OnDraw( C2DRender* p2DRender );

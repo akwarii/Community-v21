@@ -25,7 +25,7 @@ CContinent::~CContinent()
 CContinent* CContinent::GetInstance( void )
 {
 	static CContinent sContinent;
-	return &sContinent;	
+	return &sContinent;
 }
 
 void CContinent::Init()
@@ -34,7 +34,7 @@ void CContinent::Init()
 	std::vector<CPoint> vecMap;
 
 	// Assume that the continent involved in taxes and the Secret Room exists only in Madrigal (main world) and will remain so.
-	const char* szWorldName = "WdMadrigal";				
+	const char* szWorldName = "WdMadrigal";
 	CString strDir = MakePath( DIR_WORLD, szWorldName );
 	CString strFullFileName = strDir + CString( "\\" ) + CString(szWorldName) + CString(".wld.cnt");
 
@@ -65,7 +65,7 @@ void CContinent::Init()
 				// gmpbigsun(100409): If bTown is TRUE, this area is a town; currently it is used for Client map info,
 				// but it can be used on the Server as well and the cost is very small, so it was opened up.
 				rst = ( bTown ? m_MapContTown.insert( make_pair( id, vecMap ) ) : m_MapCont.insert( make_pair( id, vecMap ) ) ) ;
-	
+
 				FLASSERT( rst.second );
 
 				bTown = FALSE;		//reset town
@@ -85,13 +85,13 @@ void CContinent::Init()
 
 			float z = script.GetFloat();
 			vecMap.push_back( CPoint( (int)( x ), (int)( z ) ) );
-		}	
+		}
 		else
 		if( script.Token == _T( "TOWN" ) )
 		{
 			bTown = script.GetNumber( );
 		}
-		else 
+		else
 		if( script.Token == _T( "C_useRealData" ) )
 		{
 			BOOL bReal = script.GetNumber( );
@@ -102,7 +102,7 @@ void CContinent::Init()
 					script.GetToken( );
 				}while( script.Token != "END" );		//Skip one continent
 			}
-		} 
+		}
 
 	}while( script.tok != FINISHED );
 }
@@ -113,12 +113,12 @@ BOOL CContinent::Point_In_Poly( std::vector<CPoint> vecMap, CPoint test_point )
 	int i;
 	double xinters;
 	CPoint p1,p2;
-	
+
 	p1 = vecMap.at( 0 );
 	for( i=1;i<=(int)( vecMap.size() );i++ )
 	{
 		p2 = vecMap.at( i % vecMap.size() );
-		
+
 		if (test_point.y > min_cont(p1.y,p2.y))
 		{
 			if (test_point.y <= max_cont(p1.y,p2.y))
@@ -128,7 +128,7 @@ BOOL CContinent::Point_In_Poly( std::vector<CPoint> vecMap, CPoint test_point )
 					if (p1.y != p2.y)
 					{
 						xinters = (test_point.y-p1.y)*(p2.x-p1.x)/(p2.y-p1.y)+p1.x;
-						
+
 						if (p1.x == p2.x || test_point.x <= xinters)
 							counter++;
 					}
@@ -137,7 +137,7 @@ BOOL CContinent::Point_In_Poly( std::vector<CPoint> vecMap, CPoint test_point )
 		}
 		p1 = p2;
 	}
-	
+
 	if (counter % 2 == 0)
 		return FALSE;
 	else
@@ -166,7 +166,7 @@ BYTE CContinent::GetArea( CMover* pMover )
 		return CONT_NODATA;
 
 
-	return GetArea( GetContinent(pMover) );	
+	return GetArea( GetContinent(pMover) );
 }
 
 BOOL CContinent::IsValidObj( CMover* pMover )
@@ -186,7 +186,7 @@ BYTE CContinent::GetContinent( const D3DXVECTOR3& vPos )
 
 	for( std::map< BYTE, std::vector<CPoint> >::iterator iter = m_MapCont.begin(); iter != m_MapCont.end(); ++iter )
 	{
-		vecPoint  = iter->second;	
+		vecPoint  = iter->second;
 		if( Point_In_Poly( vecPoint, cpoint ) )
 			return iter->first;
 	}
@@ -204,7 +204,7 @@ BYTE CContinent::GetTown( const D3DXVECTOR3& vPos )
 
 	for( std::map< BYTE, std::vector<CPoint> >::iterator iter = m_MapContTown.begin(); iter != m_MapContTown.end(); ++iter )
 	{
-		vecPoint  = iter->second;	
+		vecPoint  = iter->second;
 		if( Point_In_Poly( vecPoint, cpoint ) )
 			return iter->first;
 	}
@@ -258,7 +258,7 @@ BYTE CContinent::GetArea( BYTE nCont )
 CString CContinent::GetContinentName( BYTE nCont )
 {
 	CString strTemp;
-	
+
 	switch( nCont )
 	{
 		case CONT_FLARIS :
@@ -276,7 +276,7 @@ CString CContinent::GetContinentName( BYTE nCont )
 		case CONT_RICIS :
 			strTemp = prj.GetText( TID_GAME_CONT_RICIS );
 			break;
-		
+
 		case CONT_EAST :
 			strTemp = prj.GetText( TID_GAME_CONT_EAST );
 			break;
@@ -296,7 +296,7 @@ CString CContinent::GetContinentName( BYTE nCont )
 D3DXVECTOR3 CContinent::GetRevivalPos( BYTE nContinent )
 {
 	D3DXVECTOR3 vPos;
-	
+
 	switch( nContinent )
 	{
 		case CONT_NODATA :			vPos = D3DXVECTOR3( 6968, 0, 3328 );	break;
@@ -307,10 +307,10 @@ D3DXVECTOR3 CContinent::GetRevivalPos( BYTE nContinent )
 		case CONT_RICIS :			vPos = D3DXVECTOR3( 8470, 0, 3635 );	break;
 		case CONT_EAST :			vPos = D3DXVECTOR3( 6959, 0, 3217 );	break;
 		case CONT_WEST :			vPos = D3DXVECTOR3( 3824, 0, 4456 );	break;
-		
+
 		default :					vPos = D3DXVECTOR3( 6968, 0, 3328 );	break;
 	}
-	
+
 	return vPos;
 }
 #endif // __WORLDSERVER
@@ -347,7 +347,7 @@ int CContinent::GetContinentIndex( const char* continentName )
 	if( strcmp( "Flaris", continentName ) == 0 )
 	{
 		return CONT_FLARIS;
-	}else 
+	}else
 	if( strcmp( "Saint", continentName ) == 0 )
 	{
 		return CONT_SAINTMORNING;

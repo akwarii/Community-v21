@@ -83,12 +83,12 @@ class CBuyingInfoManager
 
 				return NULL;
 			}
-		
+
 		void	Process()
 			{
 				DWORD dwTickCount	= GetTickCount();
 				std::vector<DWORD>	adwKey;
-				
+
 				m_AddRemoveLock.Enter();
 				for( std::map<DWORD, PBUYING_INFO3>::iterator i = m_mapPbi3.begin(); i != m_mapPbi3.end(); ++i )
 				{
@@ -99,7 +99,7 @@ class CBuyingInfoManager
 						adwKey.push_back( pbi3->dwKey );
 					}
 				}
-				
+
 	//			Remove
 				for( DWORD j = 0; j < adwKey.size(); j++ )
 				{

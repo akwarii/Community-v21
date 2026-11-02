@@ -1,8 +1,8 @@
 #include "StdAfx.h"
 #include "TimeLimit.h"
 
-static int g_nLimit = INT_MAX;		// Limit count 
-static DWORD g_dwPeriod  = 5000;		// Limit period 
+static int g_nLimit = INT_MAX;		// Limit count
+static DWORD g_dwPeriod  = 5000;		// Limit period
 
 CTimeLimit::CTimeLimit()
 {

@@ -9,8 +9,8 @@ typedef unsigned int word32;
 typedef unsigned char byte;
 const word32 CRC32_NEGL = 0xffffffffL;
 
-//Intel CPUs are little endian 
-#define IS_LITTLE_ENDIAN 
+//Intel CPUs are little endian
+#define IS_LITTLE_ENDIAN
 
 #ifdef IS_LITTLE_ENDIAN
 #define CRC32_INDEX(c) (c & 0xff)
@@ -39,7 +39,7 @@ public:
 private:
 	void Reset() {m_crc = CRC32_NEGL;}
 	void ThrowIfInvalidTruncatedSize(unsigned int size) const;
-	
+
 	static const word32 m_tab[256];
 	word32 m_crc;
 };

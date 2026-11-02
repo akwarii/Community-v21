@@ -123,7 +123,7 @@ int CCampus::GetMemberLv( u_long idPlayer )
 	CCampusMember* pMember = GetMember( idPlayer );
 	if( pMember )
 		return pMember->GetLevel();
-	
+
 	return 0;
 }
 
@@ -132,7 +132,7 @@ BOOL CCampus::IsMember( u_long idPlayer )
 	CCampusMember* pCM = GetMember( idPlayer );
 	if( pCM )
 		return TRUE;
-	
+
 	return FALSE;
 }
 
@@ -172,7 +172,7 @@ CCampusMember* CCampus::GetMember( u_long idPlayer )
 	MAP_CM::iterator it = m_mapCM.find( idPlayer );
 	if( it != m_mapCM.end() )
 		return it->second;
-	
+
 	return NULL;
 }
 
@@ -232,7 +232,7 @@ void CCampusMng::Clear()
 {
 	for( MAP_CAMPUS::iterator it = m_mapCampus.begin(); it != m_mapCampus.end(); ++it )
 		SAFE_DELETE( it->second );
-	
+
 	m_mapCampus.clear();
 	m_mapPid2Cid.clear();
 }
@@ -240,7 +240,7 @@ void CCampusMng::Clear()
 void CCampusMng::Serialize( CAr & ar )
 {
 	int	i = 0;
-	
+
 	if( ar.IsStoring() )
 	{
 		ar << m_idCampus << m_mapCampus.size();
@@ -314,7 +314,7 @@ CCampus* CCampusMng::GetCampus( u_long idCampus )
 	MAP_CAMPUS::iterator it	= m_mapCampus.find( idCampus );
 	if( it != m_mapCampus.end() )
 		return it->second;
-	
+
 	return NULL;
 }
 
@@ -329,6 +329,6 @@ u_long CCampusMng::GetCampusIdByPlayerId( u_long idPlayer )
 	MAP_PID2CID::iterator it	= m_mapPid2Cid.find( idPlayer );
 	if( it != m_mapPid2Cid.end() )
 		return it->second;
-	
+
 	return NULL;
 }

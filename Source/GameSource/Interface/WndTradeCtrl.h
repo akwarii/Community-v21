@@ -14,13 +14,13 @@ class FLItemElem;
 
 class CWndTradeCtrl : public CWndBase
 {
-	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray); 
+	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray);
 
 	FLItemBase*    m_pFocusItem;
 	int           m_nCurSelect  ;
 	int           m_nFontHeight ;
 	DWORD         m_nWndColor   ;
-	DWORD         m_nFontColor  ; 
+	DWORD         m_nFontColor  ;
 	DWORD         m_nSelectColor;
 	CPtrArray     m_aItems;
 	CPtrArray     m_aColumns;
@@ -39,7 +39,7 @@ static CTextureMng m_textureMng;
 	virtual ~CWndTradeCtrl();
 
 	void Create( DWORD m_dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID );
-	void LoadListBoxScript(LPCTSTR lpFileName); 
+	void LoadListBoxScript(LPCTSTR lpFileName);
 
 // Attributes
 	COLORREF GetBkColor() const;
@@ -152,4 +152,3 @@ protected:
 
 
 #endif // !defined(AFX_WNDTRADECTRL_H__0B45596D_70D7_48A4_BCB2_3D0F32F58E57__INCLUDED_)
-

@@ -9,7 +9,7 @@
 
 
 
-FLNPCSummoner::FLNPCSummoner() 
+FLNPCSummoner::FLNPCSummoner()
 : m_dwNPCItemOBJID( NULL_ID )
 ,m_CalledNPCOBJID( NULL_ID )
 {
@@ -23,7 +23,7 @@ FLNPCSummoner::~FLNPCSummoner()
 
 FLNPCSummoner::E_OPERATION::E
 FLNPCSummoner::ExcuteCallNPCByItem( FLWSUser & Owner, FLItemElem & ItemElem/*,*/ /*const DWORD dwMoverIndex,*/ /*const TCHAR * szCharacterName*/ )
-{	
+{
 	if( Owner.IsPlayer() == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ Owner is not player : name(%s) ]"), Owner.GetName() );
@@ -46,7 +46,7 @@ FLNPCSummoner::GetNPCOBJID() const
 	return m_CalledNPCOBJID;
 }
 
-DWORD							
+DWORD
 FLNPCSummoner::GetNPCItemOBJID() const
 {
 	return m_dwNPCItemOBJID;
@@ -74,10 +74,10 @@ FLNPCSummoner::TryInactivateNPCByRange( FLWSUser & Owner, const float fRange )
 	}
 
 	const D3DXVECTOR3 vDistance	= Owner.GetPos() - pNPC->GetPos();
-	if( ::D3DXVec3LengthSq( &vDistance ) > fRange 
-		|| Owner.GetWorld() == NULL 
-		|| pNPC->GetWorld() == NULL 
-		|| ( Owner.GetWorld()->GetID() != pNPC->GetWorld()->GetID() ) 
+	if( ::D3DXVec3LengthSq( &vDistance ) > fRange
+		|| Owner.GetWorld() == NULL
+		|| pNPC->GetWorld() == NULL
+		|| ( Owner.GetWorld()->GetID() != pNPC->GetWorld()->GetID() )
 		)
 	{
 		return InactivateNPC( Owner );
@@ -121,7 +121,7 @@ FLNPCSummoner::activateNPC( FLWSUser & Owner, FLItemElem & ItemElem/*,*/ /*const
 	CMover  * pNPC			= CreateNPC( Owner.GetId(), *Owner.GetWorld(), pProp->szTextFileName, /*szCharacterName,*/ Owner.GetPos(), ItemElem.GetProp()->dwLinkKind, 1		//1 == aggressiveness
 	//CMover  * pNPC			= CreateNPC( Owner.GetId(), *Owner.GetWorld(), "MaFl_Snowman01", Owner.GetPos(), MI_NPC_SNOWMAN01, 1		//1 == aggressiveness
 #ifdef __LAYER_1015
-		, Owner.GetLayer() 
+		, Owner.GetLayer()
 #endif	// __LAYER_1015
 		);
 
@@ -129,7 +129,7 @@ FLNPCSummoner::activateNPC( FLWSUser & Owner, FLItemElem & ItemElem/*,*/ /*const
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ CAN'T CREATE NPC : World(%u), szCharacter(%s), Pos(x:%d,y:%d,z:%d ) Layer(%d) ]" ), Owner.GetWorld()->GetID(), pProp->szTextFileName, Owner.GetPos().x, Owner.GetPos().y, Owner.GetPos().z
 #ifdef __LAYER_1015
-			, Owner.GetLayer() 
+			, Owner.GetLayer()
 #else
 			, 0
 #endif	// __LAYER_1015
@@ -270,7 +270,7 @@ FLNPCSummoner::InactivateNPC( FLWSUser & Owner )
 ////
 ////	CMover  * pNPC			= CreateNPC( Owner.GetId(), *Owner.GetWorld(), pSpec->szTextFileName, Owner.GetPos(), pSpec->dwLinkKind, 1		//1 == aggressiveness
 ////#ifdef __LAYER_1015
-////		, Owner.GetLayer() 
+////		, Owner.GetLayer()
 ////#endif	// __LAYER_1015
 ////		);
 ////
@@ -278,7 +278,7 @@ FLNPCSummoner::InactivateNPC( FLWSUser & Owner )
 ////	{
 ////		FLERROR_LOG( PROGRAM_NAME, _T( "[ CAN'T CREATE NPC : World(%u), szCharacter(%s), Pos(x:%d,y:%d,z:%d ) Layer(%d) ]" )	, Owner.GetWorld()->GetID(), pSpec->szTextFileName, Owner.GetPos().x, Owner.GetPos().y, Owner.GetPos().z
 ////#ifdef __LAYER_1015
-////			, Owner.GetLayer() 
+////			, Owner.GetLayer()
 ////#else
 ////			, 0
 ////#endif	// __LAYER_1015
@@ -292,7 +292,7 @@ FLNPCSummoner::InactivateNPC( FLWSUser & Owner )
 ////		ItemElem.m_pPet->InitNPC();
 ////	}
 ////
-////	if( bimapCalledNPC.insert( ItemID_NPCBimap::value_type( ItemElem.m_dwItemId, pNPC->GetId() ) ).second == false 
+////	if( bimapCalledNPC.insert( ItemID_NPCBimap::value_type( ItemElem.m_dwItemId, pNPC->GetId() ) ).second == false
 ////		|| bimapUsedItem.insert( ItemObjID_ItemIDBimap::left_value_type( ItemElem.m_dwObjId, ItemElem.m_dwItemId ) ).second == false )
 ////	{
 ////		bimapCalledNPC.erase( ItemElem.m_dwItemId );

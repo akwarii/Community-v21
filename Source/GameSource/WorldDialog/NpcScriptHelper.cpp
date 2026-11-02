@@ -2562,7 +2562,7 @@ TABLES g_tables[] = {
 	{"mafl_meron_6", &CNpcScript::mafl_meron_6},
 	{"mafl_meron_8", &CNpcScript::mafl_meron_8},
 	{"mafl_meron_9", &CNpcScript::mafl_meron_9},
-	{"mafl_meron_10", &CNpcScript::mafl_meron_10},	
+	{"mafl_meron_10", &CNpcScript::mafl_meron_10},
 	{"mafl_august_0", &CNpcScript::mafl_august_0},
 	{"mafl_august_1", &CNpcScript::mafl_august_1},
 	{"mafl_august_2", &CNpcScript::mafl_august_2},
@@ -2572,7 +2572,7 @@ TABLES g_tables[] = {
 	{"mafl_august_6", &CNpcScript::mafl_august_6},
 	{"mafl_august_8", &CNpcScript::mafl_august_8},
 	{"mafl_august_9", &CNpcScript::mafl_august_9},
-	{"mafl_august_10", &CNpcScript::mafl_august_10},	
+	{"mafl_august_10", &CNpcScript::mafl_august_10},
 	{"mafl_picksirose_0", &CNpcScript::mafl_picksirose_0},
 	{"mafl_picksirose_1", &CNpcScript::mafl_picksirose_1},
 	{"mafl_picksirose_2", &CNpcScript::mafl_picksirose_2},
@@ -2692,7 +2692,7 @@ TABLES g_tables[] = {
 	{"mafl_commoner03_6", &CNpcScript::mafl_commoner03_6},
 	{"mafl_commoner03_8", &CNpcScript::mafl_commoner03_8},
 	{"mafl_commoner03_9", &CNpcScript::mafl_commoner03_9},
-	{"mafl_commoner03_10", &CNpcScript::mafl_commoner03_10},	
+	{"mafl_commoner03_10", &CNpcScript::mafl_commoner03_10},
 	{"mafl_teleporter_03veteran_0", &CNpcScript::mafl_teleporter_03veteran_0},
 	{"mafl_teleporter_03veteran_1", &CNpcScript::mafl_teleporter_03veteran_1},
 	{"mafl_teleporter_03veteran_2", &CNpcScript::mafl_teleporter_03veteran_2},
@@ -3192,7 +3192,7 @@ TABLES g_tables[] = {
 	{"mafl_brooks_6", &CNpcScript::mafl_brooks_6},
 	{"mafl_brooks_8", &CNpcScript::mafl_brooks_8},
 	{"mafl_brooks_9", &CNpcScript::mafl_brooks_9},
-	{"mafl_brooks_10", &CNpcScript::mafl_brooks_10},	
+	{"mafl_brooks_10", &CNpcScript::mafl_brooks_10},
 	{"mafl_demian_0", &CNpcScript::mafl_demian_0},
 	{"mafl_demian_1", &CNpcScript::mafl_demian_1},
 	{"mafl_demian_2", &CNpcScript::mafl_demian_2},
@@ -3262,7 +3262,7 @@ TABLES g_tables[] = {
 	{"maew_pinanoco_6", &CNpcScript::maew_pinanoco_6},
 	{"maew_pinanoco_8", &CNpcScript::maew_pinanoco_8},
 	{"maew_pinanoco_9", &CNpcScript::maew_pinanoco_9},
-	{"maew_pinanoco_10", &CNpcScript::maew_pinanoco_10},	
+	{"maew_pinanoco_10", &CNpcScript::maew_pinanoco_10},
 	{"mafl_kawibawibo04_0", &CNpcScript::mafl_kawibawibo04_0},
 	{"mafl_kawibawibo04_1", &CNpcScript::mafl_kawibawibo04_1},
 	{"mafl_kawibawibo04_2", &CNpcScript::mafl_kawibawibo04_2},
@@ -3272,7 +3272,7 @@ TABLES g_tables[] = {
 	{"mafl_kawibawibo04_6", &CNpcScript::mafl_kawibawibo04_6},
 	{"mafl_kawibawibo04_8", &CNpcScript::mafl_kawibawibo04_8},
 	{"mafl_kawibawibo04_9", &CNpcScript::mafl_kawibawibo04_9},
-	{"mafl_kawibawibo04_10", &CNpcScript::mafl_kawibawibo04_10},	
+	{"mafl_kawibawibo04_10", &CNpcScript::mafl_kawibawibo04_10},
 	{"maew_idelruna_0", &CNpcScript::maew_idelruna_0},
 	{"maew_idelruna_1", &CNpcScript::maew_idelruna_1},
 	{"maew_idelruna_2", &CNpcScript::maew_idelruna_2},
@@ -3904,7 +3904,7 @@ static map< string, PFN > g_functions;
 void InitFunctions()
 {
 	string str;
-	
+
 	int n = sizeof( g_tables ) / sizeof( g_tables[0] );
 	for(int i=0; i<n; ++i)
 	{
@@ -3930,7 +3930,7 @@ PFN GetFunction( const char* szFunction )
 //
 
 // TODO
-extern LPCTSTR GetDialogText( DWORD dwText );	// NpcScript.cpp 
+extern LPCTSTR GetDialogText( DWORD dwText );	// NpcScript.cpp
 
 //int CNpcScript::GetVal()
 //
@@ -4012,7 +4012,7 @@ int CNpcScript::Random( int n )
 	{
 		return rand() % n;
 	}
-	
+
 	return 0;
 }
 
@@ -4086,7 +4086,7 @@ int CNpcScript::IsSetQuest(int nQuest)
 	return 0;
 }
 
-void CNpcScript::CreateItem( DWORD dwID, int nCount)  
+void CNpcScript::CreateItem( DWORD dwID, int nCount)
 {
 	if( m_pInfo != NULL )
 	{
@@ -4098,7 +4098,7 @@ void CNpcScript::CreateItem( DWORD dwID, int nCount)
 	}
 }
 
-void CNpcScript::RemoveGold( int nGold )   
+void CNpcScript::RemoveGold( int nGold )
 {
 	if( m_pInfo != NULL )
 	{
@@ -4125,7 +4125,7 @@ int CNpcScript::GetPlayerGold()
 }
 
 
-int CNpcScript::IsGuildQuest( int nQuest )	
+int CNpcScript::IsGuildQuest( int nQuest )
 {
 	if( m_pInfo != NULL )
 	{
@@ -4153,7 +4153,7 @@ int CNpcScript::GetGuildQuestState( int nQuest )
 	return 0;
 }
 
-int CNpcScript::IsWormonServer() 
+int CNpcScript::IsWormonServer()
 {
 	if( m_pInfo != NULL )
 	{
@@ -4167,7 +4167,7 @@ int CNpcScript::IsWormonServer()
 	return 0;
 }
 
-int CNpcScript::MonHuntStart(int nQuest, int nState, int nState2, int n )   
+int CNpcScript::MonHuntStart(int nQuest, int nState, int nState2, int n )
 {
 	if( m_pInfo != NULL )
 	{
@@ -4181,7 +4181,7 @@ int CNpcScript::MonHuntStart(int nQuest, int nState, int nState2, int n )
 	return 0;
 }
 
-int CNpcScript::MonHuntStartParty(int nQuest, int nState, int nState2, int n ) 
+int CNpcScript::MonHuntStartParty(int nQuest, int nState, int nState2, int n )
 {
 	if( m_pInfo != NULL )
 	{
@@ -4195,13 +4195,13 @@ int CNpcScript::MonHuntStartParty(int nQuest, int nState, int nState2, int n )
 	return 0;
 }
 
-// DropQuestItem( II_SYS_SYS_QUE_HEROTALE01, 1000 );	,	
-//void CNpcScript::DropQuestItem( DWORD dwID, DWORD dwProb )  
+// DropQuestItem( II_SYS_SYS_QUE_HEROTALE01, 1000 );	,
+//void CNpcScript::DropQuestItem( DWORD dwID, DWORD dwProb )
 
 // ExpQuestEffect(NPCDIALOG_INFO* pInfo, DWORD dwID, BOOL bNPC )
-//void CNpcScript::ExpQuestEffect( DWORD dwID, BOOL bNPC ) 	
+//void CNpcScript::ExpQuestEffect( DWORD dwID, BOOL bNPC )
 
-void CNpcScript::RemoveItem(DWORD dwID, int nCount )	
+void CNpcScript::RemoveItem(DWORD dwID, int nCount )
 {
 	if( m_pInfo != NULL )
 	{
@@ -4213,7 +4213,7 @@ void CNpcScript::RemoveItem(DWORD dwID, int nCount )
 	}
 }
 
-//int CNpcScript::GetLocalEventState( int nEvent ) 
+//int CNpcScript::GetLocalEventState( int nEvent )
 //
 
 void CNpcScript::InitStat()
@@ -4235,9 +4235,9 @@ void CNpcScript::InitStat()
 //void CNpcScript::InitDex()
 //
 //void CNpcScript::InitInt()
- 
+
 // GetItemNum(II_SYS_SYS_QUE_BOMBTIMER) >= 5
-int  CNpcScript::GetItemNum( DWORD dwID )        
+int  CNpcScript::GetItemNum( DWORD dwID )
 {
 	if( m_pInfo != NULL )
 	{
@@ -4251,7 +4251,7 @@ int  CNpcScript::GetItemNum( DWORD dwID )
 	return 0;
 }
 
-void CNpcScript::RemoveAllItem( DWORD dwID )     
+void CNpcScript::RemoveAllItem( DWORD dwID )
 {
 	if( m_pInfo != NULL )
 	{
@@ -4262,7 +4262,7 @@ void CNpcScript::RemoveAllItem( DWORD dwID )
 		}
 	}
 }
-void CNpcScript::ChangeJob(int nJob )  	
+void CNpcScript::ChangeJob(int nJob )
 {
 	if( m_pInfo != NULL )
 	{
@@ -4273,19 +4273,19 @@ void CNpcScript::ChangeJob(int nJob )
 		}
 	}
 }
-//int CNpcScript::GetPlayerSex()      
+//int CNpcScript::GetPlayerSex()
 //
-//void CNpcScript::EquipItem( DWORD dwID )  
+//void CNpcScript::EquipItem( DWORD dwID )
 
-//int CNpcScript::IsPlayerSkillPoint() 
+//int CNpcScript::IsPlayerSkillPoint()
 //
 
 // /SetScriptTimer( 15 );
-//void CNpcScript::SetScriptTimer(int /*nTimer*/)   
+//void CNpcScript::SetScriptTimer(int /*nTimer*/)
 //// do nothing
 
 
-void CNpcScript::AddKey( DWORD szWord )           
+void CNpcScript::AddKey( DWORD szWord )
 {
 	if( m_pInfo != NULL )
 	{
@@ -4303,16 +4303,16 @@ void CNpcScript::AddKey( DWORD szWord )
 	}
 }
 
-//void CNpcScript::AddKey( DWORD szWord, DWORD szKey )           
+//void CNpcScript::AddKey( DWORD szWord, DWORD szKey )
 //
 //
-//void CNpcScript::AddKey( DWORD szWord , DWORD szKey, int nParam )          
+//void CNpcScript::AddKey( DWORD szWord , DWORD szKey, int nParam )
 //
 
-//void CNpcScript::AddAnswer( DWORD szWord, DWORD szKey, int n )          
+//void CNpcScript::AddAnswer( DWORD szWord, DWORD szKey, int n )
 //
 //
-//void CNpcScript::AddAnswer( DWORD szWord )  
+//void CNpcScript::AddAnswer( DWORD szWord )
 //
 
 void CNpcScript::RemoveKey(DWORD szKey )  // RemoveKey( "Decanes" );
@@ -4468,14 +4468,14 @@ void CNpcScript::PlaySound( DWORD szSound ) // PlaySound( "vocNpc-open1.wav" );
 //int CNpcScript::GetQuestId() // if( GetQuestId() == 500 )
 //
 
-//void CNpcScript::BeginQuest( int nQuest ) 
+//void CNpcScript::BeginQuest( int nQuest )
 
-//void CNpcScript::EndQuest( int nQuest ) 
+//void CNpcScript::EndQuest( int nQuest )
 
-//void CNpcScript::AddQuestKey( int nQuest, DWORD szKey )   
+//void CNpcScript::AddQuestKey( int nQuest, DWORD szKey )
 //
 
-void CNpcScript::SayQuest( int nQuest, int nDialog ) 
+void CNpcScript::SayQuest( int nQuest, int nDialog )
 {
 	if( m_pInfo != NULL )
 	{
@@ -4487,7 +4487,7 @@ void CNpcScript::SayQuest( int nQuest, int nDialog )
 	}
 }
 
-void CNpcScript::PrintSystemMessage( int nID ) 
+void CNpcScript::PrintSystemMessage( int nID )
 {
 	if( m_pInfo != NULL )
 	{
@@ -4507,7 +4507,7 @@ void CNpcScript::PrintSystemMessage( int nID )
 //int CNpcScript::GetHour()
 //
 
-void CNpcScript::AddCondKey( DWORD szWord, DWORD szKey )  
+void CNpcScript::AddCondKey( DWORD szWord, DWORD szKey )
 {
 	if( m_pInfo != NULL )
 	{

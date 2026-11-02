@@ -84,16 +84,16 @@ LONG	CrashHandlerExceptionFilter( EXCEPTION_POINTERS* pExPtrs )
 #else
 	lRet = EXCEPTION_EXECUTE_HANDLER;
 #endif
-	
+
 	// Find out why it died.
 	char szReason[ 1024*16 ] = {0, };
 	FLSPrintf( szReason, _countof( szReason ), "%s rCnt=%d\r\n%s", g_szVersion, s_nRecrvCnt, GetFaultReason(pExPtrs) );
 
 	FLStrcat( szReason, _countof( szReason ), "\n\n - Registers\n\n" );
 	FLStrcat( szReason, _countof( szReason ), GetRegisterString(pExPtrs) );
-	
+
 	DWORD	dwOp = GSTSO_MODULE | GSTSO_SYMBOL;
-	
+
 	LPCTSTR szPtr = GetFirstStackTraceString( dwOp, pExPtrs);
 	FLStrcat( szReason, _countof( szReason ), "\n\n" );
 	if( szPtr )
@@ -103,12 +103,12 @@ LONG	CrashHandlerExceptionFilter( EXCEPTION_POINTERS* pExPtrs )
 	while(1)
 	{
 		szPtr = GetNextStackTraceString( dwOp, pExPtrs);
-		if( szPtr == NULL )		
+		if( szPtr == NULL )
 			break;
 		FLStrcat( szReason, _countof( szReason ), "\n" );
 		FLStrcat( szReason, _countof( szReason ), szPtr );
 	}
-	
+
 	FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szReason );
 	FLStrcat( szReason, _countof( szReason ), "\n" );
 

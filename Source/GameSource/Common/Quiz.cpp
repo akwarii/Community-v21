@@ -59,7 +59,7 @@ void CQuiz::LoadScript()
 {
 	if( IsRun() )
 		return;
-	
+
 	CLuaBase Lua;
 
 	const TCHAR szFileName[]	= _T( "QuizEvent.lua" );
@@ -153,7 +153,7 @@ void CQuiz::SetNPC()
 		pMover->UpdateLocalMatrix();
 		pMover->AddItToGlobalId();
 		m_sNPC.idNpc = pMover->GetId();
-		
+
 		if( pWorld->ADDOBJ( pMover, FALSE, nDefaultLayer ) == FALSE )
 		{
 			SAFE_DELETE( pMover );
@@ -199,10 +199,10 @@ int CQuiz::EntranceQuizEvent( FLWSUser* pUser )
 
 	if( pUser->IsFly() )
 		return 0;
-	
+
 	if( m_nState == QE_CLOSE )
 		return TID_GAME_QUIZ_NOT_OPEN;
-	
+
 	pUser->AddQuizEventState( GetType(), GetState() );
 	if( pUser->HasActivatedSystemPet() )
 		pUser->PetRelease();
@@ -210,7 +210,7 @@ int CQuiz::EntranceQuizEvent( FLWSUser* pUser )
 		pUser->InactivateEatPet();
 	if( pUser->HasPet() )
 		pUser->RemovePet();
-	
+
 	else if( m_nState == QE_OPEN || m_nState == QE_WATCHINGZONE_OPEN )
 	{
 		// Enter quiz zone
@@ -244,7 +244,7 @@ int CQuiz::TeleportToQuizEvent( FLWSUser* pUser, int nZone )
 		if( GetState() != QE_OPEN && GetState() != QE_WATCHINGZONE_OPEN )
 			return TID_GAME_QUIZ_DO_NOT_TELEPORT;
 	}
-	
+
 	if( nZone == ZONE_EXIT )
 	{
 		GoOut( pUser );
@@ -254,7 +254,7 @@ int CQuiz::TeleportToQuizEvent( FLWSUser* pUser, int nZone )
 	D3DXVECTOR3 vPos = GetTeleportPos( nZone );
 	if( vPos == D3DXVECTOR3( 0, 0, 0 ) )
 		return TID_GAME_QUIZ_DO_NOT_TELEPORT;
-	
+
 	int nRandx = xRandom(4) - 2;
 	int nRandz = xRandom(4) - 2;
 	vPos += D3DXVECTOR3( (float)( nRandx ), (float)( 0 ), (float)( nRandz ) );
@@ -276,22 +276,22 @@ D3DXVECTOR3 CQuiz::GetTeleportPos( int nZone )
 				nRand = xRandom(4);
 			return m_sQuizData.aExamplePos[nRand];
 		}
-		
+
 	case ZONE_1:
 		return m_sQuizData.aExamplePos[0];
-		
+
 	case ZONE_2:
 		return m_sQuizData.aExamplePos[1];
-		
+
 	case ZONE_3:
 		return m_sQuizData.aExamplePos[2];
-		
+
 	case ZONE_4:
 		return m_sQuizData.aExamplePos[3];
-		
+
 	case ZONE_WATCHING:
 		return m_sQuizData.vWatchingZonePos;
-		
+
 	default:
 		return D3DXVECTOR3( 0, 0, 0 );
 	}
@@ -301,7 +301,7 @@ void CQuiz::Process()
 {
 	DWORD dwTick = GetTickCount();
 	std::vector<QUIZLIST>::iterator it = m_vecQuizList.begin();
-	
+
 	switch( m_nState )
 	{
 	case QE_CLOSE:
@@ -352,7 +352,7 @@ void CQuiz::Process()
 				g_dpDBClient.SendQuizEventState( QE_QUESTION, g_uIdofMulti );
 			}
 		}
-		
+
 		break;
 
 	case QE_QUESTION:
@@ -378,37 +378,37 @@ void CQuiz::Process()
 			g_dpDBClient.SendQuizEventState( QE_CORRECT_ANSWER, g_uIdofMulti );
 			++m_nQuizCount;
 		}
-		
+
 		break;
-		
+
 	case QE_CORRECT_ANSWER:
 		// Reveal answer
 		if( dwTick > GetNextTime() )
 		{
 /*			// Users cannot move - object
 			DWORD dwId	= NULL;
-			
+
 			if( GetType() == TYPE_OX )
 				dwId = 1116;
 			else
 				dwId = 1115;
-			
+
 			m_pVObj = CreateObj( D3DDEVICE, OT_OBJ, dwId );
 			if( !m_pVObj )
 				return;
-			
+
 			m_pVObj->SetPos( m_sQuizData.vQuizZonePos );
 			m_pVObj->UpdateLocalMatrix();
 			CWorld* pWorld = g_WorldMng.GetWorld( WI_WORLD_QUIZ );
 			if( pWorld )
 				pWorld->ADDOBJ( m_pVObj, TRUE, nDefaultLayer );
-			
+
 			if( GetType() == TYPE_4C )
 			{
 				m_pHObj = CreateObj( D3DDEVICE, OT_OBJ, dwId );
 				if( !m_pHObj )
 					return;
-				
+
 				m_pHObj->SetPos( m_sQuizData.vQuizZonePos );
 				m_pHObj->SetAngle( 90 );
 				m_pHObj->UpdateLocalMatrix();
@@ -435,7 +435,7 @@ void CQuiz::Process()
 
 			D3DXVECTOR3 vPos = m_sQuizData.aExamplePos[(*it).nCorrect - 1];
 			g_xWSUserManager->AddWorldCreateSfxObj( XI_INDEX( 1917, XI_QUIZCORRECTANSWER ), vPos.x, vPos.y, vPos.z, FALSE, WI_WORLD_QUIZ );
-			
+
 			CWorld* pWorld = g_WorldMng.GetWorld( WI_WORLD_QUIZ );
 			if( pWorld )
 			{
@@ -453,9 +453,9 @@ void CQuiz::Process()
 			SetState( QE_DROP_OUT );
 			g_dpDBClient.SendQuizEventState( QE_DROP_OUT, g_uIdofMulti );
 		}
-		
+
 		break;
-		
+
 	case QE_DROP_OUT:
 		if( dwTick > GetNextTime() )
 		{
@@ -463,9 +463,9 @@ void CQuiz::Process()
 			DropOutWrongUser( (*it).nQuizId, (*it).nCorrect );
 			m_vecQuizList.erase( it );
 		}
-		
+
 		break;
-		
+
 	case QE_CLOSE_WAIT:
 		{
 			// Open waiting zone if more questions remain than required
@@ -483,7 +483,7 @@ void CQuiz::Process()
 						}
 					}
 				}
-				
+
 				SetNextTime( dwTick + m_dwWatchingZoneOpenTime );
 				SetState( QE_WATCHINGZONE_OPEN );
 				m_bSelectLog = FALSE;
@@ -499,7 +499,7 @@ void CQuiz::Process()
 				g_dpDBClient.SendQuizEventState( QE_CLOSE_WAIT, g_uIdofMulti );
 			}
 		}
-		
+
 		break;
 
 	case QE_WATCHINGZONE_OPEN:
@@ -642,10 +642,10 @@ int CQuiz::GetUserSelectExample( FLWSUser* pUser )
 
 BOOL CQuiz::IsInQuizEventPlayer( CWorld* pWorld, int nLayer, int nIndex )
 {
-	if( pWorld->m_apObject[nIndex] && pWorld->m_apObject[nIndex]->GetType() == OT_MOVER && 
+	if( pWorld->m_apObject[nIndex] && pWorld->m_apObject[nIndex]->GetType() == OT_MOVER &&
 		static_cast<CMover*>( pWorld->m_apObject[nIndex] )->IsPlayer()  && pWorld->m_apObject[nIndex]->GetLayer() == nLayer)
 		return TRUE;
-	
+
 	return FALSE;
 }
 
@@ -680,7 +680,7 @@ void CQuiz::CloseQuizEvent()
 void CQuiz::InitQuizData( int nType )
 {
 	memset( &m_sQuizData, 0, sizeof( m_sQuizData ) );
-	
+
 	if( nType == TYPE_OX )
 	{
 		m_sQuizData.vQuizZonePos = D3DXVECTOR3( 800.0f, 100.0f, 752.0f );				// Quiz zone coordinates
@@ -691,7 +691,7 @@ void CQuiz::InitQuizData( int nType )
 		m_sQuizData.aExampleRect[1] = CRect( 801, 736, 832, 768 );						// X area
 		m_sQuizData.QuizEventRect = CRect( 768, 736, 832, 768 );						// Quiz zone area
 	}
-	
+
 	else if( nType == TYPE_4C )
 	{
 		m_sQuizData.vQuizZonePos = D3DXVECTOR3( 1760.026f, 100.0f, 1856.028f );

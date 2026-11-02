@@ -4,39 +4,39 @@
 
 /****************************************************
   WndId : APP_LVREQDOWN - >Wear Level Decrease Release Window
-  CtrlId : WIDC_TEXT1 - 
+  CtrlId : WIDC_TEXT1 -
   CtrlId : WIDC_BUTTON1 - Button
-  CtrlId : WIDC_STATIC1 - 
+  CtrlId : WIDC_STATIC1 -
 ****************************************************/
 
 //sun: 11, Awakening, Blessing
-CWndLvReqDown::CWndLvReqDown() 
-{ 
+CWndLvReqDown::CWndLvReqDown()
+{
 
 	m_pItemElem  = NULL;
 	m_pEItemProp = NULL;
 	m_pTexture   = NULL;
-	
-} 
-CWndLvReqDown::~CWndLvReqDown() 
-{ 
-} 
-void CWndLvReqDown::OnDraw( C2DRender* p2DRender ) 
-{ 
+
+}
+CWndLvReqDown::~CWndLvReqDown()
+{
+}
+void CWndLvReqDown::OnDraw( C2DRender* p2DRender )
+{
 	PT_ITEM_SPEC pItemProp;
-	
+
 	if(m_pItemElem != NULL)
 	{
 		pItemProp = m_pItemElem->GetProp();
 		LPWNDCTRL wndCtrl = GetWndCtrl( WIDC_STATIC1 );
-		
+
 		if(m_pTexture != NULL)
 			m_pTexture->Render( p2DRender, CPoint( wndCtrl->rect.left, wndCtrl->rect.top ) );
-	} 
-} 
-void CWndLvReqDown::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+	}
+}
+void CWndLvReqDown::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write code here
 	CWndButton* pButton = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 
@@ -57,13 +57,13 @@ void CWndLvReqDown::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );*/
 	MoveParentCenter();
-} 
+}
 // Calling this function the first time opens the window.
-BOOL CWndLvReqDown::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndLvReqDown::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_LVREQDOWN, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
 
 void CWndLvReqDown::OnDestroy()
@@ -76,31 +76,31 @@ void CWndLvReqDown::OnDestroy()
 }
 
 /*
-  >Used when opening the window directly 
-BOOL CWndLvReqDown::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  >Used when opening the window directly
+BOOL CWndLvReqDown::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndLvReqDown::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndLvReqDown::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndLvReqDown::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndLvReqDown::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndLvReqDown::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndLvReqDown::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndLvReqDown::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndLvReqDown::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndLvReqDown::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndLvReqDown::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_BUTTON1 )
 	{
 		//Notify the server of the start.
@@ -117,7 +117,7 @@ BOOL CWndLvReqDown::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				FLPacketItemUpgradeEquipLevelInitializeReq kPacket;
 
 				kPacket.dwMainItemObjID			= m_pItemElem->m_dwObjId;
-				
+
 				g_DPlay.SendPacket( &kPacket );
 
 				Destroy();
@@ -131,7 +131,7 @@ BOOL CWndLvReqDown::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		LPSHORTCUT pShortCut = (LPSHORTCUT)pLResult;
 		pTempElem  = (FLItemElem*)g_pPlayer->GetItemId( pShortCut->m_dwId );
 
-		// >Only items in the decreased state can be placed. 
+		// >Only items in the decreased state can be placed.
 		if(m_pItemElem == NULL && pTempElem != NULL)
 		{
 			if(pTempElem->GetLevelDown() < 0)
@@ -145,8 +145,8 @@ BOOL CWndLvReqDown::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 	}
 	*/
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndLvReqDown::OnLButtonDblClk( UINT nFlags, CPoint point )
 {
@@ -167,7 +167,7 @@ void CWndLvReqDown::OnLButtonDblClk( UINT nFlags, CPoint point )
 
 BOOL CWndLvReqDown::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
-	
+
 	FLItemElem* pTempElem;
 	pTempElem  = (FLItemElem*)g_pPlayer->GetItemId( pShortcut->m_dwId );
 
@@ -202,10 +202,10 @@ void CWndLvReqDown::SetDescription()
 
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "ReqLvDown.inc" ) ));
 	szChar = scanner.m_pProg;
-	
+
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString( szChar );
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 }

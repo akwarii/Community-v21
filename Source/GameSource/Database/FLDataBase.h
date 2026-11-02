@@ -12,7 +12,7 @@ class FLDataBase
 public:
 	FLDataBase();
 	virtual ~FLDataBase();
-#ifdef __DbStuff	
+#ifdef __DbStuff
 	bool Start(size_t udbThreadCount, CQuery::SqlDatabase dbType);
 #else
 	BOOL					Start( const size_t uDBThreadCount, const TCHAR * szDSNName, const TCHAR * szID, const TCHAR * szPW );
@@ -60,11 +60,11 @@ public:
 protected:
 	BOOL					connect( const TCHAR * szDSNName, const TCHAR * szID, const TCHAR * szPW );
 	static unsigned	WINAPI	ThreadProc( void * pVoid );
-	
+
 private:
 	HANDLE					m_hThread;
 	HANDLE					m_hIOCP;
-    
+
 	TCHAR					m_szDSNName[ MAX_CONNECT_STRING ];
 	TCHAR					m_szID[ MAX_CONNECT_STRING ];
 	TCHAR					m_szPW[ MAX_CONNECT_STRING ];
@@ -83,9 +83,7 @@ inline static FLCharacterDB &	CHARACTER_DB(){		return FLCharacterDB::GetInstance
 
 class FLLogDB : public FLDataBase
 {
-public:	
+public:
 	static FLLogDB &			GetInstance() {			static FLLogDB inst;	return inst;		}
 };
 inline static FLLogDB &			LOG_DB(){			return FLLogDB::GetInstance();				}
-
-

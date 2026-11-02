@@ -52,8 +52,8 @@ struct __GUILDBANKLOG_ENTRY
 	__GUILDBANKLOG_ENTRY()
 	{
 		szPlayer[0]	= '\0';
-		nDate = 0;	
-		nItemID = 0;	
+		nDate = 0;
+		nItemID = 0;
 		nItemAbilityOption = 0;
 		nItemCount = 0;
 	};
@@ -65,13 +65,13 @@ const int SEALCHAR_MAX = 3;
 struct __SEALCHAR_ENTRY
 {
 	char		szPlayer[42];						// Character name
-	u_long		idPlayer;							//  
+	u_long		idPlayer;							//
 	long		nPlayerSlot;								//
 	__SEALCHAR_ENTRY()
 	{
 		szPlayer[0]	= '\0';
-		idPlayer = 0;	
-		nPlayerSlot = 0;	
+		idPlayer = 0;
+		nPlayerSlot = 0;
 	};
 };
 
@@ -86,7 +86,7 @@ private:
 public:
 
 //	Constructions
-	CTraficLog()	
+	CTraficLog()
 	{
 		m_dwTotalPacket	= m_dwTotalBytes	= 0;
 	}

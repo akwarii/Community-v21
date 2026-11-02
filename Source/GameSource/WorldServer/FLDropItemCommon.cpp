@@ -69,7 +69,7 @@ void FLDropSet::DropItem( CMover & kMonster, FLWSUser & kUser )
 			nItemCount		= 1;
 
 		const DWORD dwOwnerID	= ( kMonster.GetProp()->m_kDropItemAttr.bDropOwnerShipOff ) ? NULL_ID : kUser.GetId();
-		
+
 		if( kDropItem.m_nQuestID == 0 )
 		{
 			FLDoDrop::DropItem( kMonster, kUser, dwOwnerID, kDropItem.m_dwItemID, nItemCount );
@@ -179,8 +179,8 @@ BOOL FLDropSet::Check_Item( const DWORD dwItemID, const int nQuestID )
 
 	case FLDropSet::KIND_QUEST:
 		{
-			if( ( pItemSpec->dwItemKind1 != IK1_SYSTEM || pItemSpec->dwItemKind2 != IK2_SYSTEM || pItemSpec->dwItemKind3 != IK3_QUEST ) 
-				&& ( pItemSpec->dwItemKind3 != IK3_EVENTSUB ) 
+			if( ( pItemSpec->dwItemKind1 != IK1_SYSTEM || pItemSpec->dwItemKind2 != IK2_SYSTEM || pItemSpec->dwItemKind3 != IK3_QUEST )
+				&& ( pItemSpec->dwItemKind3 != IK3_EVENTSUB )
 				&& ( pItemSpec->dwItemKind3 != IK3_EVENTMAIN ) )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "[ NOT QUEST SET (%u) ]" ), dwItemID );
@@ -203,7 +203,7 @@ BOOL FLDropSet::Check_Item( const DWORD dwItemID, const int nQuestID )
 	case FLDropSet::KIND_RARE:
 		{
 			__noop;
-		}	
+		}
 		break;
 
 	default:
@@ -303,7 +303,7 @@ namespace {
 // nProbability * GetItemDropRateFactor( pAttacker );/* Event */
 
 //void FLDoDrop::Drop( FLWUser & kMonster, FLWSUser & kAttacker )
-//	
+//
 
 float FLDoDrop::GetItemDropRateFactor( CMover * pMonster, FLWSUser & kAttacker, const FLDropSet::E_DROP_SET_KIND eSetKind )
 {
@@ -313,7 +313,7 @@ float FLDoDrop::GetItemDropRateFactor( CMover * pMonster, FLWSUser & kAttacker, 
 	fFactor					+= prj.m_EventLua.GetItemDropRate() - 1.0f;
 	fFactor					+= ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_DROP_RATE().GetRewardValue() / ( float )REWARD_PRECISION ) - 1.0f;
 	fFactor					+= CPCBang::GetInstance()->GetPieceItemDropFactor( static_cast< FLWSUser * >( &kAttacker ) ) - 1.0f;
-	
+
 	//sun: 12, Lord
 	ILordEvent* pEvent		= CSLord::Instance()->GetEvent();
 	if( pEvent != NULL )
@@ -416,7 +416,7 @@ int	FLDoDrop::GetAdditinalLoopCount( FLWSUser & kAttacker )
 
 
 	nLoop	+= kAttacker.GetAdjParam( DST_GIFTBOX );
-	
+
 	CParty* pParty			= g_PartyMng.GetParty( kAttacker.m_idparty );
 	if( pParty != NULL && pParty->GetKind() == PARTY_KIND_EXTEND )
 	{
@@ -505,26 +505,26 @@ void FLDoDrop::DropItem( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 		pItemElem->m_nItemNum	= nItemCount;
 		pItemElem->m_nHitPoint	= ( pItemProp->dwEndurance == -1 ) ? 0 : pItemProp->dwEndurance;//pItemProp->dwEndurance;
 
-		
+
 		// Random option start
 		MoverProp* lpMoverProp	= kMonster.GetProp();
 		const WORD wOriginID = static_cast< WORD >( CRandomOptItemGen::GetInstance()->GenRandomOptItem( lpMoverProp->dwLevel, (FLOAT)100 / 100.0f, pItemProp, lpMoverProp->dwClass ) );
 		pItemElem->SetRandomOptionOriginID( wOriginID );
 		int nSize = lpMoverProp->m_DropItemGenerator.GetSize();
-		
+
 		DWORD dwEnhanceProb = xRandom( 3000000000 );
 		DWORD dwEnhanceRandom	= xRandom( 3 );
 		if( dwEnhanceProb > 2100000000 && ( pItemProp->dwItemKind1 == IK1_WEAPON || pItemProp->dwItemKind1 == IK1_ARMOR ) )
 		{
 
-			
+
 			if ( !pItemProp->IsBaruna() && !pItemProp->IsUltimate() )	pItemElem->SetAbilityOption( dwEnhanceRandom+1 );		// Additional stat like +1, +2.
 			else if ( dwEnhanceProb > 2700000000)						pItemElem->SetAbilityOption( 1 );		// Additional stat like +1, +2.
-			
+
 		}
 
-		
-		
+
+
 		DROPITEM* lpDropItem;
 		for ( int i = 0; i < nSize; i++ )
 		{
@@ -704,5 +704,3 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //#ifdef __WORLDSERVER
 //#endif
 //
-
-

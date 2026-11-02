@@ -148,7 +148,7 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
 {
 	WNDCLASSEX wcex;
 
-	wcex.cbSize = sizeof(WNDCLASSEX); 
+	wcex.cbSize = sizeof(WNDCLASSEX);
 
 	wcex.style			= CS_HREDRAW | CS_VREDRAW;
 	wcex.lpfnWndProc	= (WNDPROC)WndProc;
@@ -270,10 +270,10 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	PAINTSTRUCT ps;
 	HDC hdc;
 
-	switch (message) 
+	switch (message)
 	{
 		case WM_COMMAND:
-			wmId    = LOWORD(wParam); 
+			wmId    = LOWORD(wParam);
 			// Parse the menu selections:
 			switch (wmId)
 			{
@@ -288,7 +288,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 			break;
 		case WM_TIMER:
 			{
-				OnTimer( static_cast< WORD >( wParam ) ); // wTimerID = wParam 
+				OnTimer( static_cast< WORD >( wParam ) ); // wTimerID = wParam
 				break;
 			}
 		case WM_PAINT:
@@ -343,7 +343,7 @@ void OnTimer( WORD wTimerID )
 	}
 
 #if !defined(__INTERNALSERVER)
-	if( wTimerID == TIMER_ID_WANTED )	// Bounty processing 
+	if( wTimerID == TIMER_ID_WANTED )	// Bounty processing
 	{
 		g_dpCoreSrvr.SendCWWantedList();	// Send the bounty list.
 		return;
@@ -384,7 +384,7 @@ void OnTimer( WORD wTimerID )
 		{
 			bValentinesDay	= ( tmCurr >= CTime( 2006, 2, 14, 0, 0, 0 ) && tmCurr < CTime( 2006, 2, 15, 13, 0, 0 ) );
 		}
-			
+
 		if( bXmas && !( s_dwEvent & EVE_FLAG1219 ) )
 		{
 			s_dwEvent	|= EVE_FLAG1219;
@@ -406,7 +406,7 @@ void OnTimer( WORD wTimerID )
 			s_dwEvent	&= ~EVE_FLAG0127;
 			f	= TRUE;
 		}
-		
+
 		if( bValentinesDay && !( s_dwEvent & EVE_FLAG0214 ) )
 		{
 			s_dwEvent	|= EVE_FLAG0214;
@@ -474,7 +474,7 @@ BOOL Script( LPCSTR lpszFileName )
 			}
 			else if( s.Token == "TEST" )
 			{
-				s_bTest	= TRUE;			
+				s_bTest	= TRUE;
 			}
 			else if( s.Token == "PartyExpRate" )
 			{
@@ -499,7 +499,7 @@ BOOL Script( LPCSTR lpszFileName )
 							topLeft.x	= s.GetNumber();	topLeft.y	= s.GetNumber();
 							size.cx		= s.GetNumber();	size.cy		= s.GetNumber();
 							pJurisdiction->m_rect.SetRect( topLeft.x, topLeft.y, topLeft.x + size.cx, topLeft.y + size.cy );
-							pJurisdiction->m_wLeft	= static_cast< WORD >( s.GetNumber() );	
+							pJurisdiction->m_wLeft	= static_cast< WORD >( s.GetNumber() );
 							pJurisdiction->m_wRight		= static_cast< WORD >( s.GetNumber() );
 							pServer->m_lspJurisdiction.push_back( pJurisdiction );
 						}

@@ -59,5 +59,3 @@ BOOL CFSMstate::GetOutput( int nInput, int& nOutputID )
 	}
 	return FALSE;
 }
-
-

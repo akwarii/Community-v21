@@ -106,14 +106,14 @@ void	GetFilePath( LPCTSTR szSrc, LPTSTR szFilePath, size_t cchFilePath )
 //Display CPU information.
 #ifdef __CLIENT
 static	char	_szTempBuff[256];
-LPCTSTR GetCPUInfo( void ) 
+LPCTSTR GetCPUInfo( void )
 {
 	CRegKey rg;
 	DWORD dwCount;
 
 	memset( _szTempBuff, 0, sizeof(_szTempBuff ) );
-	
-/*	if( rg.Open( HKEY_LOCAL_MACHINE, "Hardware\\Description\\System\\CentralProcessor\\0" ) == ERROR_SUCCESS ) 
+
+/*	if( rg.Open( HKEY_LOCAL_MACHINE, "Hardware\\Description\\System\\CentralProcessor\\0" ) == ERROR_SUCCESS )
 	{
 		if( rg.QueryValue( _szTempBuff, "ProcessorNameString", &dwCount ) != ERROR_SUCCESS )
 			if( rg.QueryValue( _szTempBuff, "Identifier", &dwCount ) != ERROR_SUCCESS )
@@ -122,7 +122,7 @@ LPCTSTR GetCPUInfo( void )
 	{
 		strcpy( _szTempBuff, "unknown" );
 	}
-		
+
 	rg.Close();
 */
 	HKEY hKey;
@@ -140,12 +140,12 @@ LPCTSTR GetCPUInfo( void )
 
 	OSVERSIONINFO versionInformation;
 	versionInformation.dwOSVersionInfoSize = sizeof(OSVERSIONINFO);
-	
+
 	BOOL b = GetVersionEx( &versionInformation );
 	if( b )
 	{
 		FLStrcat( _szTempBuff, _countof( _szTempBuff ), " " );
-		switch( versionInformation.dwMajorVersion ) 
+		switch( versionInformation.dwMajorVersion )
 		{
 		case 3:
 			FLStrcat( _szTempBuff, _countof( _szTempBuff ), "Windows NT 3.51 " );
@@ -154,7 +154,7 @@ LPCTSTR GetCPUInfo( void )
 		case 4:
 			switch( versionInformation.dwMinorVersion )
 			{
-			case 0:		
+			case 0:
 				if( versionInformation.dwPlatformId == VER_PLATFORM_WIN32_NT )
 				{
 					FLStrcat( _szTempBuff, _countof( _szTempBuff ), "Windows NT 4.0 " );
@@ -162,7 +162,7 @@ LPCTSTR GetCPUInfo( void )
 				}
 				else
 				{
-					FLStrcat( _szTempBuff, _countof( _szTempBuff ), "Windows 95 " );	
+					FLStrcat( _szTempBuff, _countof( _szTempBuff ), "Windows 95 " );
 					g_osVersion = WINDOWS_95;
 				}
 				break;
@@ -176,7 +176,7 @@ LPCTSTR GetCPUInfo( void )
 			case 0:		FLStrcat( _szTempBuff, _countof( _szTempBuff ), "Windows 2000 " );	g_osVersion = WINDOWS_2000;	break;
 			case 1:		FLStrcat( _szTempBuff, _countof( _szTempBuff ), "Windows XP " );	g_osVersion = WINDOWS_XP;	break;
 			case 2:		FLStrcat( _szTempBuff, _countof( _szTempBuff ), "Windows Server 2003 family " );	g_osVersion = WINDOWS_SERVER_2003;	break;
-				
+
 			}
 			break;
 		}
@@ -223,7 +223,7 @@ CString GetNumberFormatEx( LPCTSTR szNumber )
 
 	if( szNumber != NULL )
 	{
-		int nLength = lstrlen( szNumber );	
+		int nLength = lstrlen( szNumber );
 		for( int i=nLength-1; i>=0; --i)
 		{
 			str.Insert(0, szNumber[i]);
@@ -231,7 +231,7 @@ CString GetNumberFormatEx( LPCTSTR szNumber )
 				str.Insert(0, ',' );
 		}
 	}
-	
+
 	return str;
 }
 

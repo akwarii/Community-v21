@@ -21,10 +21,10 @@ public:
 #ifdef __DbStuff
 	enum class SqlDatabase { ACCOUNT, CHARACTER, RANKING, LOGGING, BACKEND, ITEM, SITE, WORLD };
 	SqlDatabase m_dbType;
-#endif 
+#endif
 
 	// Max number of columns, BLOB I/O unit, NULL field value
-	enum { MAXCOL=256, MAX_COLNAME = 128, BLOBBATCH=10000, CQUERYNULL=-100, CQUERYEOF=-101, 
+	enum { MAXCOL=256, MAX_COLNAME = 128, BLOBBATCH=10000, CQUERYNULL=-100, CQUERYEOF=-101,
 		CQUERYNOCOL=-102, CQUERYERROR=-103
 		, MAXTBL = MAX_PATH
 		, MAX_FULL_COL = MAXTBL+1+MAXCOL};			//1 is for '.'
@@ -98,7 +98,7 @@ public:
 
 	//---------------------------------------------------------------------------------------------
 	void					makeFullColName( char * szFullColName, const size_t uCCh, const char * szCol );
-		
+
 
 	int						GetIntFromTbl(char *sCol);					// Read integer column
 	__int64					GetInt64FromTbl( char* sCol );
@@ -138,7 +138,7 @@ public:
 //                            SQLPOINTER  parameterValuePtr,
 //                            SQLINTEGER bufferLength,
 //                            SQLINTEGER *strLen_or_IndPtr);
-	
+
 	BOOL MoreResults( void );
 
 	void WriteLogFile(const char *strLog,...);
@@ -150,33 +150,33 @@ public:
 	struct FLColumnInfo
 	{
 		enum				{		DB_STR_MAX = 31, 	};
-		//const size_t		
+		//const size_t
 
-		char				szCatalog[ DB_STR_MAX ];		
-		char				szSchema[ DB_STR_MAX ];			
-		char				szTableName[ DB_STR_MAX ];		
-		char				szColumnName[ DB_STR_MAX ];		
-		SQLSMALLINT			shDataType;				
-		char				szDataTypeName[ DB_STR_MAX ];	
-		SQLINTEGER			nColSize;					
-		SQLINTEGER			nBufferLen;				
-		SQLSMALLINT			shDecimalDigits;			
-		SQLSMALLINT			shNumPrecRadix;			
-		SQLSMALLINT			shNullAble;				
-		char				szRemark[ DB_STR_MAX ];			
-		char				szColumnDefault[ DB_STR_MAX ];	
-		SQLSMALLINT			shSqlDataType;			
-		SQLSMALLINT			shSqlDataTypeSub;		
-		SQLSMALLINT			shCharOctetLen;			
-		SQLSMALLINT			shOrdinalPosition;		
-		char				szIsNullAble[ DB_STR_MAX ];		
+		char				szCatalog[ DB_STR_MAX ];
+		char				szSchema[ DB_STR_MAX ];
+		char				szTableName[ DB_STR_MAX ];
+		char				szColumnName[ DB_STR_MAX ];
+		SQLSMALLINT			shDataType;
+		char				szDataTypeName[ DB_STR_MAX ];
+		SQLINTEGER			nColSize;
+		SQLINTEGER			nBufferLen;
+		SQLSMALLINT			shDecimalDigits;
+		SQLSMALLINT			shNumPrecRadix;
+		SQLSMALLINT			shNullAble;
+		char				szRemark[ DB_STR_MAX ];
+		char				szColumnDefault[ DB_STR_MAX ];
+		SQLSMALLINT			shSqlDataType;
+		SQLSMALLINT			shSqlDataTypeSub;
+		SQLSMALLINT			shCharOctetLen;
+		SQLSMALLINT			shOrdinalPosition;
+		char				szIsNullAble[ DB_STR_MAX ];
 	};
 
 
 	typedef					std::vector< FLColumnInfo >		ColumnInfoVec;
 	BOOL					GetColumns( SQLCHAR * szTable, ColumnInfoVec & o_vecColumnInfo );
 };
-// TODO: Separate the module 
+// TODO: Separate the module
 // Decrypt the encrypted token to get the password.
 // Example: token - 3A08DB22
 extern BOOL GetPWDFromToken( const char* szToken, char* szPWD );

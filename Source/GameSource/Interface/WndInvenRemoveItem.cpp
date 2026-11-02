@@ -11,16 +11,16 @@
   CtrlId : WIDC_CANCEL - Button
 ****************************************************/
 
-CWndInvenRemoveItem::CWndInvenRemoveItem() 
-{ 
+CWndInvenRemoveItem::CWndInvenRemoveItem()
+{
 	m_pWndItemCtrl	= NULL;
 	m_pWndEditNum		= NULL;
 	m_pItemElem		= NULL;
 	m_nRemoveNum = 0;
-} 
-CWndInvenRemoveItem::~CWndInvenRemoveItem() 
-{ 
-} 
+}
+CWndInvenRemoveItem::~CWndInvenRemoveItem()
+{
+}
 void CWndInvenRemoveItem::InitItem( FLItemElem* pItemElem )
 {
 	m_pItemElem = pItemElem;
@@ -29,63 +29,63 @@ void CWndInvenRemoveItem::InitItem( FLItemElem* pItemElem )
 	char szItemNum[10] = {0,};
 	FLIntToString( pItemElem->m_nItemNum, szItemNum, _countof( szItemNum ), 10 );
 	m_pWndEditNum->SetString( szItemNum );
-	
+
 	if( nItemNum <= 1 )
 		m_pWndEditNum->EnableWindow( FALSE );
 	else
 		m_pWndEditNum->SetFocus();
 
-	m_nRemoveNum = 0;	
+	m_nRemoveNum = 0;
 }
-void CWndInvenRemoveItem::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndInvenRemoveItem::OnDraw( C2DRender* p2DRender )
+{
 	if( m_pItemElem )
 		m_pItemElem->GetTexture()->Render( p2DRender, m_pWndItemCtrl->rect.TopLeft(), 255 );
-} 
-void CWndInvenRemoveItem::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndInvenRemoveItem::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write code here
 	m_pWndItemCtrl = GetWndCtrl( WIDC_CUSTOM1 );
 	m_pWndEditNum = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
-	
+
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function the first time opens the window.
-BOOL CWndInvenRemoveItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndInvenRemoveItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_INVEN_REMOVE_ITEM, WBS_MODAL, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  >Used when opening the window directly 
-BOOL CWndInvenRemoveItem::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  >Used when opening the window directly
+BOOL CWndInvenRemoveItem::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndInvenRemoveItem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndInvenRemoveItem::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndInvenRemoveItem::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndInvenRemoveItem::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+BOOL CWndInvenRemoveItem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndInvenRemoveItem::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndInvenRemoveItem::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndInvenRemoveItem::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 void CWndInvenRemoveItem::OnMouseWndSurface( CPoint point )
 {
 	if( m_pItemElem && m_pWndItemCtrl->rect.PtInRect( point ) )
@@ -97,14 +97,14 @@ void CWndInvenRemoveItem::OnMouseWndSurface( CPoint point )
 		g_WndMng.PutToolTip_Item( m_pItemElem, point2, &DrawRect, APP_INVEN_REMOVE_ITEM );
 	}
 }
-BOOL CWndInvenRemoveItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndInvenRemoveItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_CANCEL:
 		Destroy();
 		break;
-		
+
 	case WIDC_OK:
 		{
 			if( OnButtonOK() )
@@ -128,11 +128,11 @@ BOOL CWndInvenRemoveItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 			{
 				g_WndMng.PutString( prj.GetText(TID_ERROR_NOT_ITEM_NUM), NULL, prj.GetTextColor(TID_ERROR_NOT_ITEM_NUM) );
 			}
-		}		
+		}
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 BOOL CWndInvenRemoveItem::OnButtonOK( void )
 {
 	LPCTSTR szNumber = m_pWndEditNum->GetString();
@@ -148,7 +148,7 @@ BOOL CWndInvenRemoveItem::OnButtonOK( void )
 			break;
 		}
 	}
-	
+
 	// Check whether it is a deletable quantity
 	if( bOK )
 	{
@@ -165,7 +165,6 @@ BOOL CWndInvenRemoveItem::OnButtonOK( void )
 		FLIntToString( m_pItemElem->m_nItemNum, szItemNum, _countof( szItemNum ), 10 );
 		m_pWndEditNum->SetString( szItemNum );
 	}
-	
+
 	return bOK;
 }
-

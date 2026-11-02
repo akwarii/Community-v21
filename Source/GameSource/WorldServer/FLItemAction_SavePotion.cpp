@@ -32,9 +32,9 @@ bool FLItemAction_SavePotionStorage::Use( FLWSUser & kUser, FLItemElem & io_kUse
 	const int nRecoverPoint	= min( io_kUseItem.m_nHitPoint, kUser.GetMaxHitPoint() - kUser.GetHitPoint() );
 	if( nRecoverPoint <= 0 )
 	{
-		if( io_kUseItem.m_nHitPoint == 0 ) 
+		if( io_kUseItem.m_nHitPoint == 0 )
 			kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT01 );		// Cannot heal because the stored HP is insufficient.
-		else 
+		else
 			kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT10 );		// All HP is already full.
 		return false;
 	}
@@ -93,7 +93,7 @@ bool FLItemAction_SavePotionCharge::Apply( FLWSUser & kUser, FLItemElem & io_kUs
 		kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT06 );		//This item is sealed
 		return false;
 	}
-	
+
 	if( pDestSpec->nAdjParamVal[0] <= io_kDestItem.m_nHitPoint )
 	{
 		kUser.AddDefinedText( TID_MMI_ELLDINPOTION_TEXT04, "%d %d", io_kDestItem.m_nHitPoint, pDestSpec->nAdjParamVal[0] );       //The jar is already full.
@@ -107,7 +107,7 @@ bool FLItemAction_SavePotionCharge::Apply( FLWSUser & kUser, FLItemElem & io_kUs
 		const DWORD dwFillRateMin	= 30;
 		const DWORD dwFillRateMax	= 100;
 		const float fFillRate		= static_cast< float >( xRandom( dwFillRateMin, dwFillRateMax ) / 100.0f );
-		
+
 		nOneFillPoint			= static_cast< int >( pSrcSpec->nAdjParamVal[0] * fFillRate );	//dwDestParam1	nAdjParamVal1
 	}
 	else if( pSrcSpec->dwItemKind1 == IK1_PASSIVE && pSrcSpec->dwItemKind2 == IK2_ELLDINPOTION && pSrcSpec->dwItemKind3 == IK3_FOODELLDIN )
@@ -182,5 +182,3 @@ bool FLItemAction_SavePotionKey::Apply( FLWSUser & kUser, FLItemElem & io_kUseIt
 	}
 	return true;
 }
-
-

@@ -18,7 +18,7 @@ bool FLItemGold_LogQuery::Execute( CQuery & query )
 
 //--------------------------------------------------------------------------------------------------------------------------------------------------------//
 
-FLItem_LogQuery::FLItem_LogQuery( const char * szQueryState, const LogItemInfo & info, const u_long uPlayerID, const int nNo, const char * szItemName ) 
+FLItem_LogQuery::FLItem_LogQuery( const char * szQueryState, const LogItemInfo & info, const u_long uPlayerID, const int nNo, const char * szItemName )
 : m_kItemInfo( info )
 , m_uPlayerID( uPlayerID )
 , m_nNo( nNo )
@@ -41,9 +41,7 @@ bool FLItem_LogQuery::Execute( CQuery & query )
 		return false;
 	}
 
-// 
+//
 
 	return CDbManager::DBQryNewItemLog( query, m_kItemInfo ) != FALSE;
 }
-
-

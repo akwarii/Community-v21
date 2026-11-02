@@ -36,12 +36,12 @@ public:
 	FLPatrolBehavior();
 	virtual ~FLPatrolBehavior();
 
-	void					Clear();			
-	void					SetRandomPatrolPos( CMover & Src, const D3DXVECTOR3 & vPosBegin, const float fPatrolRange );		
+	void					Clear();
+	void					SetRandomPatrolPos( CMover & Src, const D3DXVECTOR3 & vPosBegin, const float fPatrolRange );
 
-	BOOL					PatrolUpdate( CMover & Src, const D3DXVECTOR3 & vPosBegin, const float fPatrolRange );		
-	
-	void					SetStopMoverTimeOut( CMover & Src, const DWORD tmStopInterval );		
+	BOOL					PatrolUpdate( CMover & Src, const D3DXVECTOR3 & vPosBegin, const float fPatrolRange );
+
+	void					SetStopMoverTimeOut( CMover & Src, const DWORD tmStopInterval );
 
 private:
 	DWORD					m_tmStopMoverTimeOut;
@@ -56,7 +56,7 @@ public:
 	void					Clear();		//AIMSG_INIT;
 	void					StartInit( CMover & Src, CMover & Target );
 	void					RunawayUpdate( CMover & Src, CMover & Target );
-	
+
 	void					SetStopMoverTimeOut( CMover & Src, const DWORD tmStopInterval );
 	BOOL					IsFirstRunaway() const;
 
@@ -75,14 +75,14 @@ public:
 	void					Clear();
 
 	void					SetAttackPointTime( const DWORD tmAttackPoint );
-	DWORD					GetAttackPointTime() const; 
+	DWORD					GetAttackPointTime() const;
 	void					SetRageTimeOutTime( const DWORD tmRangTimeOutInterval );
 	DWORD					GetRageTimeOutTime() const;
 
 	BOOL					AutoChoiceRangeAttack( CMover & Src, CMover & Target );
-	void					SetMoveForRangeAttacking( CMover & Src, CMover & Target );		
+	void					SetMoveForRangeAttacking( CMover & Src, CMover & Target );
 	BOOL					TryAttack( CMover & Src, CMover & Target, const BOOL bRangeAttack, const DWORD tmRageTimeoutInterval );
-		
+
 private:
 	BOOL					DoAttack( CMover & Src, CMover & Target, const DWORD dwAttackMethod, const DWORD tmRageTimeoutInterval );
 	DWORD					GetAtkRange( CMover & Src, const DWORD dwAtkMethod );
@@ -101,7 +101,7 @@ class FLSummonMonsterBehavior
 public:
 	FLSummonMonsterBehavior();
 	virtual ~FLSummonMonsterBehavior();
-	
+
 	void					Clear();
 	void					TrySummonUpdate( CMover & Src );
 
@@ -137,17 +137,17 @@ void FLSetRandomPos( CMover & Src );
 
 //Pet, Player, Monster
 enum E_AI_TARGET_TYPE		//@@@@@@@  If mutual hostility exists, replace with that
-{	
+{
 	AI_TARGET_TYPE_PLAYER,
-	AI_TARGET_TYPE_MONSTER, 
+	AI_TARGET_TYPE_MONSTER,
 };
 
 //utility
 BOOL					IsInRange( const D3DXVECTOR3 & vDist, const float fRange );
 
 //action
-void					SetMoveToDest( CMover & Src, const D3DXVECTOR3 & vDest );	
-void					SetMoveToDest( CMover & Src, const OBJID dwOBJID );		
+void					SetMoveToDest( CMover & Src, const D3DXVECTOR3 & vDest );
+void					SetMoveToDest( CMover & Src, const OBJID dwOBJID );
 void					SetReturnToBegin( CMover & Src, const D3DXVECTOR3 & vPosBegin );
 void					SetMaxHP( CMover & Src );
 
@@ -170,7 +170,7 @@ public:
 
 
 
-////CMover *				ScanTargetByNear( CMover & Src, CObj & CenterObj, const int nRangeMeter/*, const E_AI_TARGET_TYPE eTargetType*/ );		
+////CMover *				ScanTargetByNear( CMover & Src, CObj & CenterObj, const int nRangeMeter/*, const E_AI_TARGET_TYPE eTargetType*/ );
 
 
 
@@ -181,4 +181,3 @@ public:
 
 
 BOOL					RecvConditionUpdate( CMover & Src );
-

@@ -31,7 +31,7 @@ BOOL	CDPMng::CreateDPObject( FLStreamProtocol* pProtocol, BOOL bSingleThreaded )
 		if( !m_hClose )
 		{
 			m_hClose	= CreateEvent( NULL, FALSE, FALSE, NULL );
-			FLASSERT( m_hClose );			
+			FLASSERT( m_hClose );
 		}
 		// Create thread to receive player messages
 		if( !m_hRecvThread )

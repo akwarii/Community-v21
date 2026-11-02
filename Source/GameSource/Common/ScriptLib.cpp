@@ -20,7 +20,7 @@ Functions		g_functions;
 
 // Look for a function using the npc name and key.
 BOOL HasKey( NPCDIALOG_INFO* pInfo, LPCTSTR szKey )
-{	
+{
 	return CWorldDialog::GetInstance().Find( pInfo->GetName(), szKey );
 }
 
@@ -90,10 +90,10 @@ int APIENTRY AddKey( NPCDIALOG_INFO* pInfo, LPCTSTR szWord, LPCTSTR szKey, DWORD
 	strWord = szWord;
 	strKey = szKey;
 
-	if( strKey.IsEmpty() )	
+	if( strKey.IsEmpty() )
 		strKey = strWord;
 
-	if( HasKey( pInfo, strKey ) == FALSE ) 
+	if( HasKey( pInfo, strKey ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "key error AddKey %s %s" ), pInfo->GetName(), strKey.GetString() );
 		return 1;
@@ -110,10 +110,10 @@ int APIENTRY AddCondKey( NPCDIALOG_INFO* pInfo, LPCTSTR szWord, LPCTSTR szKey, D
 	strWord = szWord;
 	strKey = szKey;
 
-	if( strKey.IsEmpty() )	
+	if( strKey.IsEmpty() )
 		strKey = strWord;
 
-	if( HasKey( pInfo, strKey ) == FALSE ) 
+	if( HasKey( pInfo, strKey ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "key error %s %s" ), pInfo->GetName(), strKey.GetString() );
 		return 1;
@@ -150,10 +150,10 @@ int APIENTRY AddAnswer( NPCDIALOG_INFO*  pInfo, LPCTSTR szWord, LPCTSTR szKey, D
 	nParam1 = dwParam;
 	nParam2 = 0;
 
-	if( strKey.IsEmpty() )	
+	if( strKey.IsEmpty() )
 		strKey = strWord;
 
-	if( HasKey( pInfo, strKey ) == FALSE ) 
+	if( HasKey( pInfo, strKey ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "key error AddAnswer %s %s" ), pInfo->GetName(), strKey.GetString() );
 		return 1;
@@ -161,7 +161,7 @@ int APIENTRY AddAnswer( NPCDIALOG_INFO*  pInfo, LPCTSTR szWord, LPCTSTR szKey, D
 	return __AddAnswer( pInfo->GetPcId(), strWord, strKey, nParam1, nParam2 );
 }
 
-int APIENTRY RemoveQuest( NPCDIALOG_INFO* pInfo, int nQuest )      
+int APIENTRY RemoveQuest( NPCDIALOG_INFO* pInfo, int nQuest )
 {
 	return __RemoveQuest( pInfo->GetPcId(), nQuest );
 }
@@ -200,7 +200,7 @@ int APIENTRY AddQuestKey( NPCDIALOG_INFO* pInfo, int nQuest, LPCTSTR szKey )
 			strKey = pQuestProp->m_szTitle;
 	}
 
-	if( HasKey( pInfo, strKey ) == FALSE ) 
+	if( HasKey( pInfo, strKey ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "key error AddQuestKey %s %s" ), pInfo->GetName(), strKey.GetString() );
 		return 1;
@@ -213,34 +213,34 @@ int APIENTRY AddQuestKey( NPCDIALOG_INFO* pInfo, int nQuest, LPCTSTR szKey )
 int APIENTRY CreateMover( NPCDIALOG_INFO* /*pInfo*/ )
 {
 	return 1;
-}     
+}
 
 int APIENTRY CreateChar( NPCDIALOG_INFO*  /*pInfo*/ )
 {
 	return 1;
-}    
+}
 
 int APIENTRY RemoveMover( NPCDIALOG_INFO*  /*pInfo*/ )
 {
 	return 1;
-}   
+}
 
 int APIENTRY GetDay( NPCDIALOG_INFO* /*pInfo*/ )
 {
 	return g_GameTimer.m_nDay;
-}        
+}
 
 int APIENTRY GetMin( NPCDIALOG_INFO* /*pInfo*/ )
 {
 	return g_GameTimer.m_nMin;
-}      
+}
 
 int APIENTRY GetHour( NPCDIALOG_INFO* /*pInfo*/ )
 {
 	return g_GameTimer.m_nHour;
-}       
- 
-int APIENTRY SetTimer( NPCDIALOG_INFO*  /*pInfo*/ )  
+}
+
+int APIENTRY SetTimer( NPCDIALOG_INFO*  /*pInfo*/ )
 {
 	return 1;
 }
@@ -266,7 +266,7 @@ int APIENTRY GetQuestState( NPCDIALOG_INFO* pInfo, int nQuest )
 {
 	FLWSUser* pUser	= prj.GetUser( pInfo->GetPcId() );
 	LPQUEST pQuest = pUser->GetQuest( nQuest );
-	if( pQuest ) 
+	if( pQuest )
 		return pQuest->m_nState;
 	QUEST quest;
 	if( pUser->MakeCompleteQuest( nQuest, &quest ) )
@@ -292,14 +292,14 @@ int APIENTRY GoMark( NPCDIALOG_INFO* /*pInfo*/ )
 	return 1;
 }
 
-int APIENTRY RandomIndex( NPCDIALOG_INFO* /*pInfo*/) 
+int APIENTRY RandomIndex( NPCDIALOG_INFO* /*pInfo*/)
 {
 	return 1;
 }
 
 int APIENTRY RemoveKey(NPCDIALOG_INFO* pInfo, LPCTSTR szKey )
 {
-	if( HasKey(pInfo, szKey) ) 
+	if( HasKey(pInfo, szKey) )
 	{
 		FLWSUser* pUser = prj.GetUser( pInfo->GetPcId() );
 
@@ -367,7 +367,7 @@ int APIENTRY Replace( NPCDIALOG_INFO*  pInfo, int nWorld, float x, float y, floa
 int APIENTRY ReplaceKey( NPCDIALOG_INFO* pInfo, int nWorld, LPCTSTR szKey )
 {
 	FLWSUser* pUser = prj.GetUser( pInfo->GetPcId() );
-	RunScriptFunc rsf;	
+	RunScriptFunc rsf;
 	rsf.wFuncType = FUNCTYPE_EXIT;
 	pUser->AddRunScriptFunc( rsf );
 
@@ -377,13 +377,13 @@ int APIENTRY ReplaceKey( NPCDIALOG_INFO* pInfo, int nWorld, LPCTSTR szKey )
 	return 1;
 }
 
-int APIENTRY GetPlayerLvl( NPCDIALOG_INFO* pInfo )  
+int APIENTRY GetPlayerLvl( NPCDIALOG_INFO* pInfo )
 {
 	FLWSUser* pUser = prj.GetUser( pInfo->GetPcId() );
 	return pUser->GetLevel();
 }
 
-int APIENTRY GetPlayerJob( NPCDIALOG_INFO* pInfo )  
+int APIENTRY GetPlayerJob( NPCDIALOG_INFO* pInfo )
 {
 	FLWSUser* pUser = prj.GetUser( pInfo->GetPcId() );
 	return pUser->GetJob();
@@ -509,7 +509,7 @@ int APIENTRY  MonHuntStartParty( NPCDIALOG_INFO*  pInfo, int nQuest, int nState,
 		{
 			PARTYQUESTPROP* pProp	= prj.GetPartyQuestProp( nQuest );
 			if( pProp )
-			{				
+			{
 				if( pParty->ReplaceChkLv( pProp->nLevel+5 ) == FALSE )
 				{
 					CString str;
@@ -522,7 +522,7 @@ int APIENTRY  MonHuntStartParty( NPCDIALOG_INFO*  pInfo, int nQuest, int nState,
 				// Players who were already inside... whose party broke... are summoned to town...
 				// Delete for now
 				pProcessor->RemoveAllDynamicObj( pProp );
-				
+
 				BOOL bSuccess = FALSE;
 				for( DWORD i=0; i<pProp->vecWormon.size(); i++ )
 				{
@@ -562,12 +562,12 @@ int APIENTRY  MonHuntStartParty( NPCDIALOG_INFO*  pInfo, int nQuest, int nState,
 						}
 					}
 				}
-				
+
 				if( bSuccess )
 				{
 					pProcessor->SetPartyQuest( nQuest, nState, nState2, n, pUser->GetPartyId(), 0 );
 					pParty->Replace( pProp->dwWorldId, pProp->szWorldKey );
-									
+
 					return 1;
 				}
 			}
@@ -604,7 +604,7 @@ int	APIENTRY InitStr( NPCDIALOG_INFO*  pInfo )
 
 		pUser->m_Stat.SetRemainStatPoint( pUser->m_Stat.GetRemainStatPoint() + nStr - DEFAULT_ORIGIN_STAT_VALUE );
 	}
-	
+
 	RunScriptFunc rsf;
 	rsf.wFuncType		= FUNCTYPE_INITSTR;
 	rsf.dwVal1	= pUser->m_Stat.GetRemainStatPoint();
@@ -623,7 +623,7 @@ int	APIENTRY InitSta( NPCDIALOG_INFO*  pInfo )
 
 		pUser->m_Stat.SetRemainStatPoint( pUser->m_Stat.GetRemainStatPoint() + nSta - DEFAULT_ORIGIN_STAT_VALUE );
 	}
-	
+
 	RunScriptFunc rsf;
 	rsf.wFuncType		= FUNCTYPE_INITSTA;
 	rsf.dwVal1	= pUser->m_Stat.GetRemainStatPoint();
@@ -642,7 +642,7 @@ int	APIENTRY InitDex( NPCDIALOG_INFO*  pInfo )
 
 		pUser->m_Stat.SetRemainStatPoint( pUser->m_Stat.GetRemainStatPoint() + nDex - DEFAULT_ORIGIN_STAT_VALUE );
 	}
-	
+
 	RunScriptFunc rsf;
 	rsf.wFuncType		= FUNCTYPE_INITDEX;
 	rsf.dwVal1	= pUser->m_Stat.GetRemainStatPoint();
@@ -661,7 +661,7 @@ int	APIENTRY InitInt( NPCDIALOG_INFO*  pInfo )
 
 		pUser->m_Stat.SetRemainStatPoint( pUser->m_Stat.GetRemainStatPoint() + nInt - DEFAULT_ORIGIN_STAT_VALUE );
 	}
-	
+
 	RunScriptFunc rsf;
 	rsf.wFuncType		= FUNCTYPE_INITINT;
 	rsf.dwVal1	= pUser->m_Stat.GetRemainStatPoint();
@@ -671,23 +671,23 @@ int	APIENTRY InitInt( NPCDIALOG_INFO*  pInfo )
 	return 1;
 }
 
-int APIENTRY SetQuestState( NPCDIALOG_INFO* pInfo, int nQuest, int n )      
+int APIENTRY SetQuestState( NPCDIALOG_INFO* pInfo, int nQuest, int n )
 {
 	return __SetQuestState( pInfo->GetPcId(), nQuest, n );
 }
-int APIENTRY SetQuest( NPCDIALOG_INFO* pInfo, int nQuest )      
+int APIENTRY SetQuest( NPCDIALOG_INFO* pInfo, int nQuest )
 {
 	__SetQuest(  pInfo->GetPcId(), nQuest );
 	return 1;
 }
 
-int APIENTRY CreateItem( NPCDIALOG_INFO* pInfo, DWORD dwID, int nCount )	
+int APIENTRY CreateItem( NPCDIALOG_INFO* pInfo, DWORD dwID, int nCount )
 {
 	__CreateItem( pInfo->GetPcId(), dwID, nCount );
 	return 1;
 }
 
-int APIENTRY AddGold( NPCDIALOG_INFO* pInfo, int nGold )     
+int APIENTRY AddGold( NPCDIALOG_INFO* pInfo, int nGold )
 {
 	__AddGold(  pInfo->GetPcId(), nGold );
 	return 1;
@@ -710,7 +710,7 @@ int APIENTRY GetLocalEventState( NPCDIALOG_INFO* /*pInfo*/, int nEvent )
 	return g_eLocal.GetState( nEvent );
 }
 
-int APIENTRY AddExp( NPCDIALOG_INFO* pInfo, int nExp )      
+int APIENTRY AddExp( NPCDIALOG_INFO* pInfo, int nExp )
 {
 	FLWSUser* pUser	= prj.GetUser( pInfo->GetPcId() );
 	if( pUser->AddExperience( nExp, TRUE, FALSE ) )
@@ -876,12 +876,12 @@ int APIENTRY DestroyGuild( NPCDIALOG_INFO* pInfo )
 	return 1;
 }
 
-int APIENTRY IsPlayerSkillPoint( NPCDIALOG_INFO*  /*pInfo*/ )     
+int APIENTRY IsPlayerSkillPoint( NPCDIALOG_INFO*  /*pInfo*/ )
 {
 	return 0;
 }
 
-int APIENTRY ChangeJob( NPCDIALOG_INFO* pInfo, int nJob )     
+int APIENTRY ChangeJob( NPCDIALOG_INFO* pInfo, int nJob )
 {
 	int v1	=nJob;
 	FLWSUser* pUser	= prj.GetUser( pInfo->GetPcId() );
@@ -926,27 +926,27 @@ int APIENTRY ChangeJob( NPCDIALOG_INFO* pInfo, int nJob )
 	return 1;
 }
 
-int APIENTRY GetPlayerSex( NPCDIALOG_INFO* pInfo )  
+int APIENTRY GetPlayerSex( NPCDIALOG_INFO* pInfo )
 {
 	FLWSUser* pUser = prj.GetUser( pInfo->GetPcId() );
 	return pUser->GetSex();
 }
-int APIENTRY GetItemNum( NPCDIALOG_INFO* pInfo, DWORD dwID )    
+int APIENTRY GetItemNum( NPCDIALOG_INFO* pInfo, DWORD dwID )
 {
 	FLWSUser* pUser = prj.GetUser( pInfo->GetPcId() );
 	return pUser->GetItemNum( dwID );
 }
-int APIENTRY RemoveAllItem( NPCDIALOG_INFO* pInfo, DWORD dwID ) 
+int APIENTRY RemoveAllItem( NPCDIALOG_INFO* pInfo, DWORD dwID )
 {
 	FLWSUser* pUser = prj.GetUser( pInfo->GetPcId() );
 	pUser->RemoveAllItem( dwID );
 	return 1;
 }
-int APIENTRY EquipItem( NPCDIALOG_INFO* pInfo, DWORD dwID )     
+int APIENTRY EquipItem( NPCDIALOG_INFO* pInfo, DWORD dwID )
 {
 	int v1	= dwID;
 	FLWSUser* pUser	= prj.GetUser( pInfo->GetPcId() );
-	
+
 	DWORD adwItemObjID[MAX_INVENTORY] = { NULL_ID, };
 	DWORD dwCount = 0;
 
@@ -1121,13 +1121,13 @@ int APIENTRY Trace(NPCDIALOG_INFO* /*pInfo*/, LPCTSTR szMsg )
 }
 
 
-int APIENTRY GetPlayerExpPercent( NPCDIALOG_INFO* pInfo )  
+int APIENTRY GetPlayerExpPercent( NPCDIALOG_INFO* pInfo )
 {
 	FLWSUser* pUser = prj.GetUser( pInfo->GetPcId() );
 	return pUser->GetExpPercent();
 }
 
-int APIENTRY SetLevel( NPCDIALOG_INFO* pInfo , int nSetLevel )  
+int APIENTRY SetLevel( NPCDIALOG_INFO* pInfo , int nSetLevel )
 {
 	FLWSUser* pUser = prj.GetUser( pInfo->GetPcId() );
 	int rtn_val = pUser->SetLevel(nSetLevel);
@@ -1135,13 +1135,13 @@ int APIENTRY SetLevel( NPCDIALOG_INFO* pInfo , int nSetLevel )
 	return rtn_val;
 }
 
-int APIENTRY AddGPPoint( NPCDIALOG_INFO* pInfo , int nAddGPPoint )  
+int APIENTRY AddGPPoint( NPCDIALOG_INFO* pInfo , int nAddGPPoint )
 {
 	FLWSUser* pUser = prj.GetUser( pInfo->GetPcId() );
 	return pUser->AddGPPoint(nAddGPPoint);
 }
 #ifdef SCRIPT_ENTER_INSTANCEDUNGEON
-int APIENTRY EnterInstanceDungeon( NPCDIALOG_INFO* pInfo , DWORD dwTeleWorld, int nX, int nY, int nZ ) 
+int APIENTRY EnterInstanceDungeon( NPCDIALOG_INFO* pInfo , DWORD dwTeleWorld, int nX, int nY, int nZ )
 {
 	FLWSUser* pUser = prj.GetUser( pInfo->GetPcId() );
 	return pUser->EnterInstanceDungeon(dwTeleWorld, nX, nY, nZ);
@@ -1361,11 +1361,11 @@ void Eval7(CScript *pScript,int &v1,int &v2,int &v3,int &v4,int &v5,int &v6,int 
 }
 void Get2Tkn( CScript *pScript )
 {
-	GetToken(); GetToken();    
+	GetToken(); GetToken();
 }
 
 ////////////////////////////////
-// User-defined functions 
+// User-defined functions
 ////////////////////////////////
 
 int SayName( CScript *pScript )
@@ -1377,7 +1377,7 @@ int SayName( CScript *pScript )
 	GetToken(); // ,
 	GetToken(); // lpszStr
 	strToken = token;
-	GetToken(); 
+	GetToken();
 	while(*token != ')')
 	{
 		Compute(&array[i++]);
@@ -1395,7 +1395,7 @@ int SayName( CScript *pScript )
 	}
 	return 1;
 }
-// When sending a dialogue message from server to client 
+// When sending a dialogue message from server to client
 int Speak( CScript *pScript )
 {
 	int array[32], v1, i = 0;
@@ -1405,7 +1405,7 @@ int Speak( CScript *pScript )
 	GetToken(); // ,
 	GetToken(); // lpszStr
 	strToken = token;
-	GetToken(); 
+	GetToken();
 	while(*token != ')')
 	{
 		Compute(&array[i++]);
@@ -1421,7 +1421,7 @@ int Speak( CScript *pScript )
 	return 1;
 }
 
-// When sending a dialogue message from server to client 
+// When sending a dialogue message from server to client
 int SpeakName( CScript *pScript )
 {
 	int array[32], v1,v2, i = 0;
@@ -1431,7 +1431,7 @@ int SpeakName( CScript *pScript )
 	GetToken(); // ,
 	GetToken(); // lpszStr
 	strToken = token;
-	GetToken(); 
+	GetToken();
 	while(*token != ')')
 	{
 		Compute(&array[i++]);
@@ -1453,19 +1453,19 @@ int SpeakName( CScript *pScript )
 
 int GetVal( CScript *pScript )
 {
-	Get2Tkn(pScript); 
+	Get2Tkn(pScript);
 	return pScript->GetReturn();
 }
 
 int GetSrcId( CScript *pScript )
 {
-	Get2Tkn(pScript); 
+	Get2Tkn(pScript);
 	return pScript->GetPcId();
 }
 
 int GetDstId( CScript *pScript )
 {
-	Get2Tkn(pScript); 
+	Get2Tkn(pScript);
 	return pScript->GetNpcId();
 }
 
@@ -1533,10 +1533,10 @@ int AddKey( CScript* pScript )
 			dwParam		= atoi( token );
 		GetToken(); // ,
 	}
-	if( strKey.IsEmpty() )	
+	if( strKey.IsEmpty() )
 		strKey	= strWord;
 	LPSCRIPT lpScript = GetScript( pScript, strKey );
-	if( lpScript == NULL ) 
+	if( lpScript == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : %s" ), pScript->m_strFileName, pScript->GetLineNum(), strKey );
 		return 1;
@@ -1563,11 +1563,11 @@ int AddCondKey( CScript* pScript )
 			dwParam		= atoi( token );
 		GetToken(); // ,
 	}
-	if( strKey.IsEmpty() )	
+	if( strKey.IsEmpty() )
 		strKey	= strWord;
-	
+
 	LPSCRIPT lpScript = GetScript( pScript, strKey );
-	if( lpScript == NULL ) 
+	if( lpScript == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : %s" ), pScript->m_strFileName, pScript->GetLineNum(), strKey );
 		return 1;
@@ -1631,10 +1631,10 @@ int AddAnswer( CScript* pScript )
 
 		GetToken();	// ,
 	}
-	if( strKey.IsEmpty() )	
+	if( strKey.IsEmpty() )
 		strKey	= strWord;
 	LPSCRIPT lpScript = GetScript( pScript, strKey );
-	if( lpScript == NULL ) 
+	if( lpScript == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : %s" ), pScript->m_strFileName, pScript->GetLineNum(), strKey );
 		return 1;
@@ -1649,14 +1649,14 @@ int GetParam( CScript* pScript )
 	if( v1 < 0 || v1 > 3 )
 	{
 		v1 = 0;
-		FLERROR_LOG( PROGRAM_NAME, _T( "GetParam : Idx value out of range (0~3)" ) ); 
+		FLERROR_LOG( PROGRAM_NAME, _T( "GetParam : Idx value out of range (0~3)" ) );
 	}
 	QuestProp* pQuestProp = prj.m_aPropQuest.GetAt( v2 );
 	if( pQuestProp )
 		return pQuestProp->m_nParam[ v1 ];
 	return 0;
 }
-int RemoveQuest( CScript* pScript )      
+int RemoveQuest( CScript* pScript )
 {
 	int v1	= EvalExp( pScript );
 	return __RemoveQuest( pScript->GetPcId(), v1 );
@@ -1740,7 +1740,7 @@ int AddQuestKey( CScript* pScript )
 			strKey = pQuestProp->m_szTitle;
 	}
 	LPSCRIPT lpScript = GetScript( pScript, strKey );
-	if( lpScript == NULL ) 
+	if( lpScript == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : %s" ), pScript->m_strFileName, pScript->GetLineNum(), strKey );
 		return 1;
@@ -1759,7 +1759,7 @@ int SysMessage( CScript* pScript )
 	GetToken(); // )
 	return 1;
 }
-// CreateMover( int nMoverId, int nMoverIdx, int x, int y, int z, BOOL bActAttack )      
+// CreateMover( int nMoverId, int nMoverIdx, int x, int y, int z, BOOL bActAttack )
 int CreateMover( CScript* pScript )
 {
 	int nMoverId, nMoverIdx;
@@ -1785,7 +1785,7 @@ int CreateMover( CScript* pScript )
 	if( pMoverProp && pMoverProp->dwID != 0 )
 	{
 		CMover* pMover = (CMover*)CreateObj( D3DDEVICE, OT_MOVER, pMoverProp->dwID );
-		if( NULL == pMover )	
+		if( NULL == pMover )
 			return FALSE;
 		D3DXVECTOR3 vPos( (FLOAT)x, (FLOAT)y, (FLOAT)z );
 		pMover->SetPos( vPos );
@@ -1807,7 +1807,7 @@ int CreateMover( CScript* pScript )
 		}
 	}
 	return 1;
-}     
+}
 // CreateChar( int nMoverId, int nMoverIdx, LPCTSTR lpszCharKey, int x,int y,int z )
 int CreateChar( CScript* pScript )
 {
@@ -1858,7 +1858,7 @@ int CreateChar( CScript* pScript )
 		}
 	}
 	return TRUE;
-}    
+}
 int RemoveMover( CScript* pScript )
 {
 	BOOL bResult = FALSE;
@@ -1884,24 +1884,24 @@ int RemoveMover( CScript* pScript )
 	}
 
 	return bResult;
-}   
+}
 int GetDay( CScript* pScript )
 {
 	Get2Tkn( pScript );
 	return g_GameTimer.m_nDay;
-}        
+}
 int GetMin( CScript* pScript )
 {
 	Get2Tkn( pScript );
 	return g_GameTimer.m_nMin;
-}      
+}
 int GetHour( CScript* pScript )
 {
 	Get2Tkn( pScript );
 	return g_GameTimer.m_nHour;
-}       
- 
-int SetTimer( CScript* pScript )  
+}
+
+int SetTimer( CScript* pScript )
 {
 	int nTimerId, nSec;
 	Eval2( pScript, nTimerId, nSec );
@@ -1949,7 +1949,7 @@ int GetQuestState( CScript* pScript )
 	int v1 = EvalExp( pScript );
 	FLWSUser* pUser	= prj.GetUser( pScript->GetPcId() );
 	LPQUEST pQuest = pUser->GetQuest( v1 );
-	if( pQuest ) 
+	if( pQuest )
 		return pQuest->m_nState;
 	QUEST quest;
 	if( pUser->MakeCompleteQuest( v1, &quest ) )
@@ -2032,7 +2032,7 @@ int Say(CScript* pScript)
 	GetToken(); // (
 	GetToken(); // lpszStr
 	strToken	= token;
-	GetToken(); 
+	GetToken();
 	while( *token != ')' )
 	{
 		Compute( &array[i++] );
@@ -2052,7 +2052,7 @@ int Say(CScript* pScript)
 int EndSay( CScript* pScript )
 {
 	Get2Tkn( pScript );
-	// Unused 
+	// Unused
 	return 1;
 }
 
@@ -2134,7 +2134,7 @@ int ReplaceKey( CScript* pScript )
 	return 1;
 }
 
-int GetPlayerLvl( CScript* pScript )  
+int GetPlayerLvl( CScript* pScript )
 {
 	Get2Tkn( pScript );
 	FLWSUser* pUser	= prj.GetUser( pScript->GetPcId() );
@@ -2143,7 +2143,7 @@ int GetPlayerLvl( CScript* pScript )
 
 
 
-int GetPlayerJob( CScript* pScript )  
+int GetPlayerJob( CScript* pScript )
 {
 	Get2Tkn( pScript );
 	FLWSUser* pUser	= prj.GetUser( pScript->GetPcId() );
@@ -2277,7 +2277,7 @@ int MonHuntStartParty( CScript* pScript )
 		{
 			PARTYQUESTPROP* pProp	= prj.GetPartyQuestProp( v1 );
 			if( pProp )
-			{				
+			{
 				if( pParty->ReplaceChkLv( pProp->nLevel+5 ) == FALSE )
 				{
 					CString str;
@@ -2329,12 +2329,12 @@ int MonHuntStartParty( CScript* pScript )
 						}
 					}
 				}
-				
+
 				if( bSuccess )
 				{
 					pProcessor->SetPartyQuest( v1, v2, v3, v4, pUser->GetPartyId(), 0 );
 					pParty->Replace( pProp->dwWorldId, pProp->szWorldKey );
-									
+
 					return 1;
 				}
 			}
@@ -2373,7 +2373,7 @@ int	InitStr( CScript* pScript )
 
 		pUser->m_Stat.SetRemainStatPoint( pUser->m_Stat.GetRemainStatPoint() + nStr - DEFAULT_ORIGIN_STAT_VALUE );
 	}
-	
+
 	RunScriptFunc rsf;
 	rsf.wFuncType		= FUNCTYPE_INITSTR;
 	rsf.dwVal1	= pUser->m_Stat.GetRemainStatPoint();
@@ -2393,7 +2393,7 @@ int	InitSta( CScript* pScript )
 
 		pUser->m_Stat.SetRemainStatPoint( pUser->m_Stat.GetRemainStatPoint() + nSta - DEFAULT_ORIGIN_STAT_VALUE );
 	}
-	
+
 	RunScriptFunc rsf;
 	rsf.wFuncType		= FUNCTYPE_INITSTA;
 	rsf.dwVal1	= pUser->m_Stat.GetRemainStatPoint();
@@ -2413,7 +2413,7 @@ int	InitDex( CScript* pScript )
 
 		pUser->m_Stat.SetRemainStatPoint( pUser->m_Stat.GetRemainStatPoint() + nDex - DEFAULT_ORIGIN_STAT_VALUE );
 	}
-	
+
 	RunScriptFunc rsf;
 	rsf.wFuncType		= FUNCTYPE_INITDEX;
 	rsf.dwVal1	= pUser->m_Stat.GetRemainStatPoint();
@@ -2433,7 +2433,7 @@ int	InitInt( CScript* pScript )
 
 		pUser->m_Stat.SetRemainStatPoint( pUser->m_Stat.GetRemainStatPoint() + nInt - DEFAULT_ORIGIN_STAT_VALUE );
 	}
-	
+
 	RunScriptFunc rsf;
 	rsf.wFuncType		= FUNCTYPE_INITINT;
 	rsf.dwVal1	= pUser->m_Stat.GetRemainStatPoint();
@@ -2443,21 +2443,21 @@ int	InitInt( CScript* pScript )
 	return 1;
 }
 
-int SetQuestState( CScript* pScript )      
+int SetQuestState( CScript* pScript )
 {
 	int v1, v2;
 	Eval2( pScript, v1, v2 );
 	GetToken();
 	return __SetQuestState( pScript->GetPcId(), v1, v2 );
 }
-int SetQuest( CScript* pScript )      
+int SetQuest( CScript* pScript )
 {
 	int v1	= EvalExp( pScript );
 	__SetQuest(  pScript->GetPcId(), v1 );
 	return 1;
 }
 
-int CreateItem( CScript* pScript )	
+int CreateItem( CScript* pScript )
 {
 	int v1, v2;
 	Eval2( pScript, v1, v2 );
@@ -2466,7 +2466,7 @@ int CreateItem( CScript* pScript )
 	return 1;
 }
 
-int AddGold( CScript* pScript )     
+int AddGold( CScript* pScript )
 {
 	int v1	= EvalExp( pScript );
 	__AddGold(  pScript->GetPcId(), v1 );
@@ -2493,7 +2493,7 @@ int GetLocalEventState( CScript* pScript )
 	return g_eLocal.GetState( v1 );
 }
 
-int AddExp( CScript* pScript )      
+int AddExp( CScript* pScript )
 {
 	int v1	= EvalExp( pScript );
 	FLWSUser* pUser	= prj.GetUser( pScript->GetPcId() );
@@ -2677,12 +2677,12 @@ int DestroyGuild( CScript* pScript )
 	return 1;
 }
 
-int IsPlayerSkillPoint( CScript* pScript )     
+int IsPlayerSkillPoint( CScript* pScript )
 {
 	return 0;
 }
 
-int ChangeJob( CScript* pScript )     
+int ChangeJob( CScript* pScript )
 {
 	int v1	= EvalExp( pScript );
 	FLWSUser* pUser	= prj.GetUser( pScript->GetPcId() );
@@ -2718,31 +2718,31 @@ int ChangeJob( CScript* pScript )
 	return 1;
 }
 
-int GetPlayerSex( CScript* pScript )  
+int GetPlayerSex( CScript* pScript )
 {
 	Get2Tkn(pScript);
 	FLWSUser* pUser	= prj.GetUser( pScript->GetPcId() );
 	return pUser->GetSex();
 }
-int GetItemNum( CScript* pScript )    
+int GetItemNum( CScript* pScript )
 {
 	int v1	= EvalExp( pScript );
 	FLWSUser* pUser	= prj.GetUser( pScript->GetPcId() );
 	return pUser->GetItemNum( v1 );
 }
-int RemoveAllItem( CScript* pScript ) 
+int RemoveAllItem( CScript* pScript )
 {
 	int v1	= EvalExp( pScript );
 	FLWSUser* pUser	= prj.GetUser( pScript->GetPcId() );
 	pUser->RemoveAllItem( v1 );
 	return 1;
 }
-int EquipItem( CScript* pScript )     
+int EquipItem( CScript* pScript )
 {
 	int v1	= EvalExp( pScript );
 	FLWSUser* pUser	= prj.GetUser( pScript->GetPcId() );
 	DWORD dwItemObjID;
-	
+
 	FLItemElem itemElem;
 	itemElem.m_dwItemId		= v1;
 	itemElem.m_nItemNum		= 1;
@@ -2940,7 +2940,7 @@ int Trace(CScript* pScript)
 	GetToken(); // (
 	GetToken(); // lpszStr
 	strToken	= token;
-	GetToken(); 
+	GetToken();
 	while( *token != ')' )
 	{
 		Compute( &array[i++] );
@@ -2953,28 +2953,28 @@ int Trace(CScript* pScript)
 }
 
 
-int GetPlayerExpPercent( CScript* pScript )  
+int GetPlayerExpPercent( CScript* pScript )
 {
 	Get2Tkn( pScript );
 	FLWSUser* pUser	= prj.GetUser( pScript->GetPcId() );
 	return pUser->GetExpPercent();
 }
 
-int SetLevel( CScript* pScript )  
+int SetLevel( CScript* pScript )
 {
 	int v1	= EvalExp( pScript );
 	FLWSUser* pUser	= prj.GetUser( pScript->GetPcId() );
 	return pUser->SetLevel(v1);
 }
 
-int AddGPPoint( CScript* pScript )  
+int AddGPPoint( CScript* pScript )
 {
 	int v1	= EvalExp( pScript );
 	FLWSUser* pUser	= prj.GetUser( pScript->GetPcId() );
 	return pUser->AddGPPoint(v1);
 }
 #ifdef SCRIPT_ENTER_INSTANCEDUNGEON
-int EnterInstanceDungeon( CScript* pScript ) 
+int EnterInstanceDungeon( CScript* pScript )
 {
 	int v1, v2, v3, v4;
 	Eval2( pScript, v1, v2, v3, v4 );
@@ -2996,7 +2996,7 @@ int	ChkPartyLowLevel( CScript* pScript )
 //
 // Function table
 //
-InterFuncType interFunc[] = 
+InterFuncType interFunc[] =
 {
 	"GetVal"            ,	GetVal            ,
 	"GetSrcId"          ,	GetSrcId          ,
@@ -3023,7 +3023,7 @@ InterFuncType interFunc[] =
 	"IsSetQuest"          , IsSetQuest        ,//( Id ) Check whether that event is running.
 	"SetQuest"            , SetQuest          ,//( Id ) Check whether that event is running.
 	"RemoveQuest"         , RemoveQuest       ,//( Id ) Check whether that event is running.
-	"AddExp"              , AddExp            ,// EXP up 
+	"AddExp"              , AddExp            ,// EXP up
 	"CreateItem"          , CreateItem        ,//( Id ) Check whether that event is running.
 	"AddGold"         ,		AddGold           ,//( Id ) Check whether that event is running.
 	"RemoveGold"	,		RemoveGold	      ,
@@ -3037,7 +3037,7 @@ InterFuncType interFunc[] =
 	"DropQuestItem"	,		DropQuestItem	  ,// ( dwItemId, dwProbability )
 	"ExpQuestEffect"	,	ExpQuestEffect	  ,// ( dwSfx, bNPC )
 	"RemoveItem"	,		RemoveItem	      ,//( dwItemId, num )
-	"GetLocalEventState",	GetLocalEventState,//Guild competition (Dokdo event) related 
+	"GetLocalEventState",	GetLocalEventState,//Guild competition (Dokdo event) related
 	"InitStat",				InitStat          ,// Reset stats
 	"InitStr",				InitStr           ,// Reset Str stat
 	"InitSta",				InitSta           ,// Reset Sta stat
@@ -3061,7 +3061,7 @@ InterFuncType interFunc[] =
 	"IsPartyMaster"  ,		IsPartyMaster     ,
 	"GetPartyNum"	,		GetPartyNum	      ,
 	"GetPartyLevel"	,		GetPartyLevel     ,
-	"IsPartyGuild"	,		IsPartyGuild	  ,	// Checks when forming a guild 
+	"IsPartyGuild"	,		IsPartyGuild	  ,	// Checks when forming a guild
 	"IsGuild"        ,		IsGuild           ,
 	"IsGuildMaster"  ,		IsGuildMaster     ,
 	"CreateGuild"    ,		CreateGuild       ,
@@ -3075,22 +3075,22 @@ InterFuncType interFunc[] =
 	"AddQuestKey"       ,	AddQuestKey       ,
 	"SayQuest"          ,	SayQuest          ,
 	"PrintSystemMessage",	PrintSystemMessage,
-	"GetDay"            ,	GetDay            , 
-	"GetMin"            ,	GetMin            , 
-	"GetHour"           ,	GetHour           , 
-	"SetTimer"          ,	SetTimer          , 
-	"CreateChar"        ,	CreateChar        , 
-	"RemoveMover"       ,	RemoveMover       , 
-	"AddCondKey"        ,	AddCondKey        , 
+	"GetDay"            ,	GetDay            ,
+	"GetMin"            ,	GetMin            ,
+	"GetHour"           ,	GetHour           ,
+	"SetTimer"          ,	SetTimer          ,
+	"CreateChar"        ,	CreateChar        ,
+	"RemoveMover"       ,	RemoveMover       ,
+	"AddCondKey"        ,	AddCondKey        ,
 	"GetEmptyInventoryNum", GetEmptyInventoryNum,
-	"GetGValue"			,	GetGValue_		  , //For testing 
-	"SetGValue"			,	SetGValue		  , //For testing 
-	"AddGValue"			,	AddGValue		  , //For testing 
-	"SysMessage"        ,	SysMessage        , //For testing 
-	"CreateMover"       ,	CreateMover       , //For testing  
-	"IsTimeOut"         ,	IsTimeOut         , //For testing 
-	"LaunchQuest"       ,	LaunchQuest       , //For testing 
-	"GetParam"          ,	GetParam          , //For testing 
+	"GetGValue"			,	GetGValue_		  , //For testing
+	"SetGValue"			,	SetGValue		  , //For testing
+	"AddGValue"			,	AddGValue		  , //For testing
+	"SysMessage"        ,	SysMessage        , //For testing
+	"CreateMover"       ,	CreateMover       , //For testing
+	"IsTimeOut"         ,	IsTimeOut         , //For testing
+	"LaunchQuest"       ,	LaunchQuest       , //For testing
+	"GetParam"          ,	GetParam          , //For testing
 	"Trace"             ,	Trace             ,
 	"Exit"              ,	Exit              ,
 	"GetPlayerExpPercent"        , GetPlayerExpPercent      ,//( Id ) Get the character's exp as a %. 10000
@@ -3100,6 +3100,6 @@ InterFuncType interFunc[] =
 	"EnterInstanceDungeon",	EnterInstanceDungeon,			//Enter an instance dungeon. (party)
 	"ChkPartyLowLevel", ChkPartyLowLevel,
 #endif	// SCRIPT_ENTER_INSTANCEDUNGEON
-	0                   ,   0                      
+	0                   ,   0
 };
 #endif // #if !defined(__REMOVE_SCIRPT_060712)

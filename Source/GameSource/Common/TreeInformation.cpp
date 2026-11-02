@@ -3,8 +3,8 @@
 
 #if defined( __CLIENT )
 //-----------------------------------------------------------------------------
-CTreeInformation::CTreeInformation( void ) : 
-m_dwData( 0 ), 
+CTreeInformation::CTreeInformation( void ) :
+m_dwData( 0 ),
 m_bOpen( TRUE )
 {
 }

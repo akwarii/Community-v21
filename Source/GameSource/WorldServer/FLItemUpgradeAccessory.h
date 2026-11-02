@@ -17,7 +17,7 @@ class FLItemUpgradeAccessory : public FLItemUpgradeBase
 		bool			LoadScript( const TCHAR* pszFileName );
 
 		virtual DWORD	OnDoUpgradeItemGeneralEnchant( FLWSUser* pUser, const FLPacketItemUpgradeGeneralEnchantReq* pMsg ) const;
-		
+
 		virtual size_t	GetMaxSizeGeneralEnchant( const DWORD dwItemID ) const;
 
 

@@ -42,14 +42,13 @@ void FLShutdownRule_Mng::TryShutdown()
 		if( FLShutdownRule::IsShutDownAge( tmBirthDate ) == false )
 			continue;
 
-		FLWSUser *pUser			= g_xWSUserManager->GetUserByPlayerID( uPlayerID );	
+		FLWSUser *pUser			= g_xWSUserManager->GetUserByPlayerID( uPlayerID );
 		if( pUser == NULL )
 			continue;
 
 		pUser->AddDefinedText( TID_MMI_SHUTDOWNNOTICE02 );
 		g_DPSrvr.QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer );
-	}	
+	}
 
 	m_mapDoubtUser.clear();
 }
-

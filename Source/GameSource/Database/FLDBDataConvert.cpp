@@ -24,7 +24,7 @@ bool	FLDBDataConvert::ConvertGuildBank()
 	if( m_pOldCharacterQuery == NULL || m_pNewCharacterQuery == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "m_pCharacterQuery is NULL" ) );
-		
+
 		return false;
 	}
 
@@ -270,7 +270,7 @@ void	FLDBDataConvert::Init()
 	const char* pass	= CDbManager::GetInstance().DB_ADMIN_PASS_CHARACTER01;
 
 	m_pOldCharacterQuery = new CQuery;
-	
+
 #ifdef __DbStuff
 	if (!m_pOldCharacterQuery->Connect(CQuery::SqlDatabase::CHARACTER))
 #else
@@ -278,7 +278,7 @@ void	FLDBDataConvert::Init()
 #endif
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Can't connect db: CreateCharacterQuery" ) );
-		
+
 		SAFE_DELETE( m_pOldCharacterQuery );
 
 		return;
@@ -330,4 +330,3 @@ void	FLDBDataConvert::OutputConvertLog( int nConvertDataKind, DWORD dwId, const 
 		break;
 	}
 }
-

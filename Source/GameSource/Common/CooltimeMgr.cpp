@@ -8,7 +8,7 @@ CCooltimeMgr::CCooltimeMgr()
 	ZeroMemory( m_times, sizeof(m_times) );
 	ZeroMemory( m_bases, sizeof(m_bases) );
 }
-	
+
 CCooltimeMgr::~CCooltimeMgr()
 {
 }
@@ -121,6 +121,4 @@ void CCooltimeMgr::SetTime( DWORD dwGroup, DWORD dwCoolTime )
 
 	m_times[dwGroup - 1] = dwTick + dwCoolTime;
 	m_bases[dwGroup - 1] = dwTick;
-}	
-
-
+}

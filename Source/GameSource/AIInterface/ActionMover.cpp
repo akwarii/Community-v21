@@ -66,16 +66,16 @@ BOOL CMagicAtkMsgq::Process( CMover* pMover )
 		else
 			nError = pMover->DoAttackRange( pObj, pMagicAtkMsg->nParam3, pMagicAtkMsg->idSfxHit );
 
-		if( nError == 1 ) 
+		if( nError == 1 )
 		{
 			RemoveHead();
 			return( TRUE );
 		}
-		else if( nError == 0 ) 
+		else if( nError == 0 )
 		{
 			return( FALSE );
 		}
-		else if( nError == -1 ) 
+		else if( nError == -1 )
 		{
 			RemoveHead();
 			pMagicAtkMsg	= GetHead();
@@ -93,7 +93,7 @@ BOOL CMagicAtkMsgq::Process( CMover* pMover )
 	MEMPOOLER_IMPLEMENT( CActionMover, 128 );
 #endif	// __WORLDSERVER
 
-CActionMover::CActionMover() 
+CActionMover::CActionMover()
 {
 	Init();
 }
@@ -131,10 +131,10 @@ void	CActionMover::Init( void )
 	m_nShootCnt		= 0;
 	m_nMotionHitCount = 0;
 	m_fCurrentHeight = 0.0f;
-	
+
 
 #ifdef __WORLDSERVER
-	m_nDeadCnt		= 0;	
+	m_nDeadCnt		= 0;
 #endif
 
 #ifdef __CLIENT
@@ -157,14 +157,14 @@ BOOL	CActionMover::ProcessCollision( D3DXVECTOR3 *vPos )
 {
 	BOOL f	= FALSE;
 	BOOL bFly = FALSE;
-	
+
 	CMover *pMover = m_pMover;
 	MoverProp *pProp = pMover->GetProp();
 	if( IsFly() || pProp->dwFlying == 1 )
 		bFly = TRUE;
-	else 
+	else
 		bFly = FALSE;
-	
+
 	if( bFly )
 		f	= ProcessCollisionFly( vPos );
 	else
@@ -185,21 +185,21 @@ void	CActionMover :: ProcessPreAction( void )
 //
 //		Mover action processing
 //		Plays the appropriate motion according to the currently designated motion state
-//	vPos : pMover->m_vPos.  
+//	vPos : pMover->m_vPos.
 //
 int		CActionMover :: ProcessAction( const D3DXVECTOR3 *vPos )
 {
 	CMover* pMover = m_pMover;
 
 	if( IsFly() == FALSE )
-		m_vDelta.x	= m_vDelta.z	= 0.0f;		
-	
+		m_vDelta.x	= m_vDelta.z	= 0.0f;
+
 	BOOL bFly = FALSE;
 	if( pMover->IsFlyingNPC() )		// Is it a flying-type mover.
 		bFly = TRUE;
 
 	// Nothing state
-	if( GetState() == 0 ) 
+	if( GetState() == 0 )
 	{
 		SendActMsg( OBJMSG_STAND );
 #ifdef __CLIENT
@@ -221,32 +221,32 @@ int		CActionMover :: ProcessAction( const D3DXVECTOR3 *vPos )
 		{
 			ProcessState( GetState() & OBJSTA_MOVE_ALL, fSpeed );
 		}
-		
+
 		if( GetState() & OBJSTA_TURN_ALL )
 		{
 			ProcessState( GetState() & OBJSTA_TURN_ALL, fSpeed );
 		}
-		
+
 		if( GetState() & OBJSTA_LOOK_ALL )
 		{
 			ProcessState( GetState() & OBJSTA_LOOK_ALL, fSpeed );
 		}
-		
+
 		if( GetState() & OBJSTA_JUMP_ALL )
 		{
 			ProcessState( GetState() & OBJSTA_JUMP_ALL, fSpeed );
 		}
-		
+
 		if( GetState() & OBJSTA_ATK_ALL )
 		{
 			ProcessState( GetState() & OBJSTA_ATK_ALL, fSpeed );
 		}
-		
+
 		if( GetState() & OBJSTA_DMG_ALL )
 		{
 			ProcessState( GetState() & OBJSTA_DMG_ALL, fSpeed );
 		}
-		
+
 		if( GetState() & OBJSTA_ACTION_ALL )
 		{
 			ProcessState( GetState() & OBJSTA_ACTION_ALL, fSpeed );
@@ -257,13 +257,13 @@ int		CActionMover :: ProcessAction( const D3DXVECTOR3 *vPos )
 	if( m_vDelta.x == 0 && m_vDelta.z == 0 )	// No x,z coordinate movement. Did not move
 		if( m_vDeltaE.x == 0 && m_vDeltaE.y == 0 && m_vDeltaE.z == 0 )
 			m_bMove = 0;
-	
+
 	if( m_vDelta.y != 0 || m_bMove )			// If delta x, y, z values changed, release "standing"
-		m_bGround = 0;	
+		m_bGround = 0;
 	else if( fabs(vPos->y - m_vPosLast.y) > 0.001f )
 		m_bGround = 0;
-	
-	if( IsFly() == FALSE )	
+
+	if( IsFly() == FALSE )
 	{
 		// Ground mode - add gravity vector
 		if( !bFly && GetDmgState() != OBJSTA_DISAPPEAR )		// No gravity processing while dying and fading away
@@ -271,19 +271,19 @@ int		CActionMover :: ProcessAction( const D3DXVECTOR3 *vPos )
 			if( m_bGround != 1 )		// Gravity is processed only when not standing on the ground
 			{
 				m_vDelta.y -= 0.005f;
-				if( m_vDelta.y < -0.50f )		
+				if( m_vDelta.y < -0.50f )
 					m_vDelta.y = -0.50f;
 			}
 		}
-	} 
+	}
 	else
 		ProcessFlyMove();
 
-	if( IsDie() )	
+	if( IsDie() )
 		m_vDeltaE.x = m_vDeltaE.y = m_vDeltaE.z = 0;
 
 #ifdef __CLIENT
-	if( m_vDeltaE.x >= 0.025f || m_vDeltaE.z >= 0.025f ) 
+	if( m_vDeltaE.x >= 0.025f || m_vDeltaE.z >= 0.025f )
 	{
 		if( m_bGround )		// Dust when sliding on the ground.
 		{
@@ -292,18 +292,18 @@ int		CActionMover :: ProcessAction( const D3DXVECTOR3 *vPos )
 		}
 	}
 #endif
-	
+
 	m_vDelta += m_vDeltaE;		// Add external force.
 	m_vDeltaAccu += m_vDelta;
 
 	if( (GetState() & OBJSTA_DMG_FLY) == 0 )
 	{
 	//sun: 11, collision issue fix
-		if(D3DXVec3LengthSq(&m_vDeltaE) < 0.01f) 
+		if(D3DXVec3LengthSq(&m_vDeltaE) < 0.01f)
 		{
 			m_vDeltaE.x = 0.0f; m_vDeltaE.y = 0.0f; m_vDeltaE.z = 0.0f;
 		}
-	
+
 		m_vDeltaE *= 0.9f;			// External force keeps decreasing due to friction.
 	}
 
@@ -314,7 +314,7 @@ int		CActionMover :: ProcessAction( const D3DXVECTOR3 *vPos )
 
 
 int CActionMover::SendActMsg( OBJMSG dwMsg, int nParam1, int nParam2, int nParam3, int nParam4, int nParam5 )
-{	
+{
 	if( IsFly() )
 	{
 		return ProcessActMsgFly( m_pMover, dwMsg, nParam1, nParam2, nParam3, nParam4, nParam5 );
@@ -325,8 +325,8 @@ int CActionMover::SendActMsg( OBJMSG dwMsg, int nParam1, int nParam2, int nParam
 	}
 }
 
-void CActionMover::ProcessState( DWORD dwState, float fSpeed ) 
-{ 
+void CActionMover::ProcessState( DWORD dwState, float fSpeed )
+{
 	if( IsFly() )
 	{
 		ProcessStateFly( m_pMover, dwState, fSpeed );

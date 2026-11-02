@@ -5,22 +5,22 @@
 #define __WNDGUILDSECRETROOM__H
 
 //////////////////////////////////////////////////////////////////////////
-// Secret Room 
+// Secret Room
 //////////////////////////////////////////////////////////////////////////
 
 class CWndSecretRoomSelection : public CWndNeuz
 {
-protected:	
+protected:
 	std::multimap<int, CGuildMember*>	m_mapSelectPlayer;   // Sorted guild member list
 
 	std::vector<u_long>					m_vecGuildList   ;   // Guild member list
 	std::vector<u_long>					m_vecSelectPlayer;   // Participant list
-	
-public: 
+
+public:
 	void Reset();
 	CWndSecretRoomSelection();
 	virtual ~CWndSecretRoomSelection();
-	
+
 	virtual	BOOL	Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
 	virtual	BOOL	OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 	virtual	void	OnDraw( C2DRender* p2DRender );
@@ -29,7 +29,7 @@ public:
 	virtual	void	OnSize( UINT nType, int cx, int cy );
 	virtual void	OnLButtonUp( UINT nFlags, CPoint point );
 	virtual	void	OnLButtonDown( UINT nFlags, CPoint point );
-	void			EnableFinish( BOOL bFlag );		
+	void			EnableFinish( BOOL bFlag );
 
 	void			UpDateGuildListBox();
 
@@ -42,7 +42,7 @@ public:
 	u_long			FindCombatPlayer( u_long uiPlayer );
 	u_long			FindGuildPlayer( u_long uiPlayer );
 
-}; 
+};
 
 class CWndSecretRoomOffer : public CWndNeuz
 {
@@ -50,11 +50,11 @@ protected:
 	DWORD			m_dwReqGold;
 	DWORD			m_dwMinGold;
 	DWORD			m_dwBackupGold;
-	
-public: 
+
+public:
 	CWndSecretRoomOffer();
 	virtual ~CWndSecretRoomOffer();
-	
+
 	virtual	BOOL	Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
 	virtual	BOOL	OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 	virtual	void	OnDraw( C2DRender* p2DRender );
@@ -67,35 +67,35 @@ public:
 	void			SetMinGold( DWORD dwMinGold )		{ m_dwMinGold    = dwMinGold; }
 	void			SetReqGold( DWORD dwReqGold )		{ m_dwReqGold    = dwReqGold; }
 	void			SetBackupGold( DWORD dwBackupGold ) { m_dwBackupGold = dwBackupGold; }
-	void			EnableAccept( BOOL bFlag );	
-}; 
+	void			EnableAccept( BOOL bFlag );
+};
 
-class CWndSecretRoomOfferState : public CWndNeuz 
-{ 
-private: 
+class CWndSecretRoomOfferState : public CWndNeuz
+{
+private:
 	CTimeSpan		m_ct;
 	time_t    		m_tEndTime;		// timegettime+
 	time_t    		m_tCurrentTime; // timegettime+
-	
+
 public:
 	CWndSecretRoomOfferState();
-	virtual ~CWndSecretRoomOfferState(); 
-	
+	virtual ~CWndSecretRoomOfferState();
+
 	void		 InsertTitle( const char szTitle[] );
-	int          GetSelectIndex( const CPoint& point );	
+	int          GetSelectIndex( const CPoint& point );
 	void		 Init( time_t lTime );
-	void		 InsertGuild( const char szGuild[], const char szName[], int nNum );	
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	void		 InsertGuild( const char szGuild[], const char szName[], int nNum );
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual	void OnRButtonUp( UINT nFlags, CPoint point );
 	virtual void OnRButtonDown( UINT nFlags, CPoint point );
-	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);	
+	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);
 	virtual BOOL Process ();
 	void		 SetGold( int nGold );
 	void		 SetRate( int nRate );
@@ -104,10 +104,10 @@ public:
 
 class CWndSecretRoomBoard : public CWndNeuz
 {
-public: 
+public:
 	CWndSecretRoomBoard();
 	virtual ~CWndSecretRoomBoard();
-	
+
 	virtual	BOOL	Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
 	virtual	BOOL	OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 	virtual	void	OnDraw( C2DRender* p2DRender );
@@ -117,7 +117,7 @@ public:
 	virtual void	OnLButtonUp( UINT nFlags, CPoint point );
 	virtual	void	OnLButtonDown( UINT nFlags, CPoint point );
 	void			SetString();
-}; 
+};
 /*
 class CWndSecretRoomGuildMember : public CWndNeuz
 {
@@ -184,8 +184,8 @@ public:
 
 #define MAX_SECRETROOM_MEMBER 11
 
-class CWndSecretRoomQuick : public CWndNeuz 
-{ 
+class CWndSecretRoomQuick : public CWndNeuz
+{
 public:
 	int m_StaticID[MAX_SECRETROOM_MEMBER];
 	CWndStatic* m_pWndMemberStatic[MAX_SECRETROOM_MEMBER];
@@ -199,20 +199,20 @@ public:
 	int m_MemberCount;
 	int m_nWndHeight;
 	BOOL m_bMini;
-public: 
+public:
 
-	CWndSecretRoomQuick(); 
-	~CWndSecretRoomQuick(); 
-	
+	CWndSecretRoomQuick();
+	~CWndSecretRoomQuick();
+
 	virtual void SerializeRegInfo( CAr& ar, DWORD& dwVersion );
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
 	virtual HRESULT RestoreDeviceObjects();
 	virtual HRESULT InvalidateDeviceObjects();
-	virtual HRESULT DeleteDeviceObjects();	
+	virtual HRESULT DeleteDeviceObjects();
 
 	void SetActiveMember(int MemberNum);
 	void SetGuildMemCount(int nGuildMemCount) {m_MemberCount = nGuildMemCount;};
@@ -220,7 +220,7 @@ public:
 	void SortMemberList();
 };
 
-class CWndSecretRoomChangeTaxRate : public CWndNeuz 
+class CWndSecretRoomChangeTaxRate : public CWndNeuz
 {
 public:
 	int m_nDefaultSalesTax;
@@ -231,21 +231,21 @@ public:
 	int m_nMaxTax;
 
 	BYTE m_nCont;
-	
+
 public:
 	CWndSecretRoomChangeTaxRate();
-	virtual ~CWndSecretRoomChangeTaxRate(); 
-	
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
+	virtual ~CWndSecretRoomChangeTaxRate();
+
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate();
 
 	void SetDefaultTax(int nMinTax, int nMaxTax, BYTE nCont);
-}; 
+};
 
-class CWndSecretRoomCheckTaxRate : public CWndNeuz 
-{ 
+class CWndSecretRoomCheckTaxRate : public CWndNeuz
+{
 public:
 	int m_nSalesTax;
 	int m_nPurchaseTax;
@@ -255,35 +255,35 @@ public:
 
 public:
 	CWndSecretRoomCheckTaxRate();
-	virtual ~CWndSecretRoomCheckTaxRate(); 
-	
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
+	virtual ~CWndSecretRoomCheckTaxRate();
+
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate();
-}; 
+};
 
 //////////////////////////////////////////////////////////////////////////
 // Message Box Class
 //////////////////////////////////////////////////////////////////////////
 
 class CWndSecretRoomSelectionResetConfirm : public CWndMessageBox
-{ 
-public: 
+{
+public:
 	CString m_strMsg;
-	
+
 	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD dwWndId = 0 );
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-}; 
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+};
 
 class CWndSecretRoomOfferMessageBox : public CWndMessageBox
-{ 
-public: 
+{
+public:
 	DWORD m_nCost;
 	void	SetValue( CString str, DWORD nCost );
 	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD dwWndId = 0 );
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-}; 
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+};
 
 class CWndSecretRoomInfoMsgBox : public CWndNeuz
 {
@@ -300,8 +300,8 @@ public:
 };
 
 class CWndSecretRoomChangeTaxRateMsgBox : public CWndMessageBox
-{ 
-public: 
+{
+public:
 	int m_nSalesTax;
 	int m_nPurchaseTax;
 	BYTE m_nCont;
@@ -309,7 +309,7 @@ public:
 public:
 	void	SetValue( CString str, int nSalesTax, int nPurchaseTax, BYTE nCont );
 	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD dwWndId = 0 );
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 };
 
 class CWndSecretRoomCancelConfirm : public CWndNeuz
@@ -317,7 +317,7 @@ class CWndSecretRoomCancelConfirm : public CWndNeuz
 public:
 	CWndSecretRoomCancelConfirm();
 	virtual ~CWndSecretRoomCancelConfirm();
-	
+
 	virtual	BOOL	Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
 	virtual	BOOL	OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 	virtual	void	OnDraw( C2DRender* p2DRender );

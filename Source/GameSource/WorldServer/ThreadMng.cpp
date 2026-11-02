@@ -84,7 +84,7 @@ BOOL CTimeout::TimeoutReset( DWORD dwCurr )
 	if( dwTimeout > 0 )
 	{
 		Reset( dwCurr, dwTimeout );
-		return TRUE; 
+		return TRUE;
 	}
 	return FALSE;
 }
@@ -92,12 +92,12 @@ BOOL CTimeout::TimeoutReset( DWORD dwCurr )
 ////////////////////////////////////////////////////////////////////////////////////////////////////////
 void LogPerformance( DWORD dwCurTick )
 {
-	static int nFrame = 0;			
+	static int nFrame = 0;
 	static DWORD dwPrev = 0;
 	static DWORD dwElapsed = 0;
 
 	++nFrame;
-	DWORD dwTick = dwCurTick - dwPrev; 
+	DWORD dwTick = dwCurTick - dwPrev;
 	dwPrev = dwCurTick;
 	dwElapsed += dwTick;
 
@@ -112,7 +112,7 @@ void LogPerformance( DWORD dwCurTick )
 //#ifdef _DEBUG
 
 		//	//OutputDebugStr( str );
-		//	
+		//
 		//TCHAR str[ 1024 ];
 		////nHour	= g_GameTimer.m_nHour;
 //#else
@@ -163,10 +163,10 @@ BOOL CRunObject::Init( void )
 		return FALSE;
 	}
 
-// 
+//
 	m_hClose	= CreateEvent( NULL, FALSE, FALSE, NULL );
 	DWORD dwThreadId;
-	m_hRunObject	= chBEGINTHREADEX( NULL, 0, _Run, (LPVOID)this, 0, &dwThreadId ); 
+	m_hRunObject	= chBEGINTHREADEX( NULL, 0, _Run, (LPVOID)this, 0, &dwThreadId );
 //
 
 
@@ -281,7 +281,7 @@ void CRunObject::Run( void )
 			{
 				g_dpDBClient.ReceiveMessage();
 			}
-		
+
 		#ifdef __EVENTLUA_KEEPCONNECT
 			if( timeoutReadAccount.TimeoutReset( g_tmCurrent ) )
 				prj.m_EventLua.KeepConnectEventProcess();
@@ -375,9 +375,9 @@ void CRunObject::Run( void )
 			if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
 				FLShutdownRule_Mng::GetInstance().TryShutdown();
 		}
-		
+
 		LogPerformance( timeGetTime() );
-	
+
 	}
 	CLOSE_HANDLE( m_hClose );
 	CLOSE_HANDLE( hHeartbeat );

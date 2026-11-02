@@ -6,14 +6,14 @@
 
 CFLASH g_Flash;
 
-CFLASH::CFLASH()  
-{ 
-	Init(); 
+CFLASH::CFLASH()
+{
+	Init();
 }
 CFLASH::~CFLASH()
 {
 }
-	
+
 void CFLASH::Init()
 {
 	m_bAction		= FALSE;
@@ -25,7 +25,7 @@ void CFLASH::Init()
 	m_bStopTime     = FALSE;
 	m_bRunTime		= FALSE;
 	m_nAlphaAcc     = 10;
-	
+
 }
 void CFLASH::RenderFlash( C2DRender* p2DRender )
 {
@@ -51,7 +51,7 @@ void CFLASH::RenderFlash( C2DRender* p2DRender )
 			{
 				//Enter the duration hold time only once at the start
 				DWORD dwSaveTime = timeGetTime();
-				
+
 				BOOL bBackup = m_bRunTime;
 
 				if(	!m_bRunTime )
@@ -65,12 +65,12 @@ void CFLASH::RenderFlash( C2DRender* p2DRender )
 				D3DXCOLOR dwColor;
 				D3DXCOLOR dwStartColor = D3DCOLOR_RGBA( 255, 255, 255, 0 );
 				D3DXCOLOR dwEndColor   = D3DCOLOR_RGBA( 255, 255, 255, 255  );
-				
+
 				// Interpolation between elapsed time and completion time
 				D3DXColorLerp( &dwColor, &dwStartColor, &dwEndColor, fLerp );
-				
+
 				m_nAlphaCount = (int)( dwColor.a * 255 );
-				
+
 				if( m_nAlphaCount <= 0 || m_dwEndTime < dwSaveTime )
 					Init();
 			}
@@ -78,14 +78,14 @@ void CFLASH::RenderFlash( C2DRender* p2DRender )
 			{
 			}
 		}
-		
+
 		// When it reaches the brightest color, perform the fade out
 		if( m_nAlphaCount > MAX_ALPHA )
 		{
 			m_bFade = TRUE;
 			m_nAlphaCount = MAX_ALPHA;
 		}
-		
+
 		p2DRender->RenderFillRect( CRect( 0, 0, FULLSCREEN_WIDTH, FULLSCREEN_HEIGHT-48 ), D3DCOLOR_ARGB( m_nAlphaCount, 255, 255, 255 ) );
 	}
 }
@@ -121,7 +121,7 @@ int Point_In_Poly( std::vector<CPoint> vecMap, CPoint test_point )
 	int i;
 	double xinters;
 	CPoint p1,p2;
-	
+
 	p1 = vecMap[0];
 	for (i=1;i<=(int)( vecMap.size() );i++) {
 		p2 = vecMap[i % vecMap.size()];
@@ -138,7 +138,7 @@ int Point_In_Poly( std::vector<CPoint> vecMap, CPoint test_point )
 		}
 		p1 = p2;
 	}
-	
+
 	if (counter % 2 == 0)
 		return 0;
 	else
@@ -148,23 +148,23 @@ int Point_In_Poly( std::vector<CPoint> vecMap, CPoint test_point )
 {
 	int x, y;
 	int nx, ny, loop;
-	
+
 	//	Clockwise order.
-	
+
 	for ( loop = 0; loop < vecMap.size(); loop++ )
 	{
 		//	generate a 2d normal ( no need to normalise ).
 		nx = vecMap[ ( loop + 1 ) % vecMap.size() ].y - vecMap[ loop ].y;
 		ny = vecMap[ loop ].x - vecMap[ ( loop + 1 ) % vecMap.size() ].x;
-		
+
 		x = test_point.x - vecMap[ loop ].x;
 		y = test_point.y - vecMap[ loop ].y;
-		
+
 		//	Dot with edge normal to find side.
 		if ( ( x * nx ) + ( y * ny ) > 0 )
 			return 0;
 	}
-	
+
 	return 1;
 }
 */

@@ -1,5 +1,5 @@
 
-#pragma once 
+#pragma once
 
 typedef std::map< std::string, CTexture* >	CMapTexture;
 typedef CMapTexture::value_type		MapTexType;
@@ -34,7 +34,7 @@ private:
 
 	BOOL							LoadDefaultTexture( void );
 	BOOL							IsLoadFailedTexture( LPCTSTR pFileName );
-	
+
 
 public:
 
@@ -42,5 +42,3 @@ public:
 	CMapTexture						m_mapTexture;
 	VEC_LOADFAILED_FILENAME			m_vecLoadFailedFileName;
 };
-
-

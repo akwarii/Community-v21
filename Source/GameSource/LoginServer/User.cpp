@@ -137,9 +137,9 @@ BOOL CUserMng::AddUser( DPID dpid, CUser* pUser )
 		//////////////////////////////////////////////////////////////////////////
 		//	BEGIN100616
 
-// 
-// 
-// 
+//
+//
+//
 
 		//	END100616
 		//////////////////////////////////////////////////////////////////////////
@@ -234,7 +234,7 @@ void CUserMng::DestroyAbnormalPlayer( void )
 		if( ( t - pUser->m_tPingRecvd ) > 90000 ) // 90
 			g_dpLoginSrvr.DestroyPlayer( pUser->m_dpid );
 	}
-#endif //__INTERNALSERVER	
+#endif //__INTERNALSERVER
 }
 
 // nProtect related

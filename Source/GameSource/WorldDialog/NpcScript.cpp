@@ -279,7 +279,7 @@ int CNpcScript::CallIncomeFunc( /*CNpcScript & kNPCScript,*/ const char * szFunc
 	}
 	if( ::strcmp( "GetQuestState", szFunc ) == 0 )
 	{
-		return /*kNPCScript.*/GetQuestState( args.at( 0 ) );   
+		return /*kNPCScript.*/GetQuestState( args.at( 0 ) );
 	}
 	if( ::strcmp( "IsSetQuest", szFunc ) == 0 )
 	{
@@ -287,7 +287,7 @@ int CNpcScript::CallIncomeFunc( /*CNpcScript & kNPCScript,*/ const char * szFunc
 	}
 	if( ::strcmp( "CreateItem", szFunc ) == 0 )
 	{
-		/*kNPCScript.*/CreateItem( args.at( 0 ), args.at( 1 ) );  
+		/*kNPCScript.*/CreateItem( args.at( 0 ), args.at( 1 ) );
 		return 0;
 	}
 	if( ::strcmp( "RemoveGold", szFunc ) == 0 )
@@ -297,11 +297,11 @@ int CNpcScript::CallIncomeFunc( /*CNpcScript & kNPCScript,*/ const char * szFunc
 	}
 	if( ::strcmp( "GetPlayerGold", szFunc ) == 0 )
 	{
-		return /*kNPCScript.*/GetPlayerGold(); 
+		return /*kNPCScript.*/GetPlayerGold();
 	}
 	if( ::strcmp( "IsGuildQuest", szFunc ) == 0 )
 	{
-		return /*kNPCScript.*/IsGuildQuest( args.at( 0 ) );	
+		return /*kNPCScript.*/IsGuildQuest( args.at( 0 ) );
 	}
 	if( ::strcmp( "GetGuildQuestState", szFunc ) == 0 )
 	{
@@ -309,11 +309,11 @@ int CNpcScript::CallIncomeFunc( /*CNpcScript & kNPCScript,*/ const char * szFunc
 	}
 	if( ::strcmp( "IsWormonServer", szFunc ) == 0 )
 	{
-		return /*kNPCScript.*/IsWormonServer();  
+		return /*kNPCScript.*/IsWormonServer();
 	}
 	if( ::strcmp( "MonHuntStart", szFunc ) == 0 )
 	{
-		return /*kNPCScript.*/MonHuntStart( args.at( 0 ), args.at( 1 ), args.at( 2 ), args.at( 3 ) );      
+		return /*kNPCScript.*/MonHuntStart( args.at( 0 ), args.at( 1 ), args.at( 2 ), args.at( 3 ) );
 	}
 	if( ::strcmp( "MonHuntStartParty", szFunc ) == 0 )
 	{
@@ -331,7 +331,7 @@ int CNpcScript::CallIncomeFunc( /*CNpcScript & kNPCScript,*/ const char * szFunc
 	}
 	if( ::strcmp( "GetItemNum", szFunc ) == 0 )
 	{
-		return /*kNPCScript.*/GetItemNum( args.at( 0 ) );    
+		return /*kNPCScript.*/GetItemNum( args.at( 0 ) );
 	}
 	if( ::strcmp( "RemoveAllItem", szFunc ) == 0 )
 	{
@@ -345,7 +345,7 @@ int CNpcScript::CallIncomeFunc( /*CNpcScript & kNPCScript,*/ const char * szFunc
 	}
 	if( ::strcmp( "AddKey", szFunc ) == 0 )
 	{
-		/*kNPCScript.*/AddKey( args.at( 0 ) );	
+		/*kNPCScript.*/AddKey( args.at( 0 ) );
 		return 0;
 	}
 	if( ::strcmp( "RemoveKey", szFunc ) == 0 )
@@ -355,27 +355,27 @@ int CNpcScript::CallIncomeFunc( /*CNpcScript & kNPCScript,*/ const char * szFunc
 	}
 	if( ::strcmp( "IsParty", szFunc ) == 0 )
 	{
-		return /*kNPCScript.*/IsParty(); 
+		return /*kNPCScript.*/IsParty();
 	}
 	if( ::strcmp( "IsPartyMaster", szFunc ) == 0 )
 	{
-		return /*kNPCScript.*/IsPartyMaster(); 
+		return /*kNPCScript.*/IsPartyMaster();
 	}
 	if( ::strcmp( "GetPartyNum", szFunc ) == 0 )
 	{
-		return /*kNPCScript.*/GetPartyNum();	 
+		return /*kNPCScript.*/GetPartyNum();
 	}
 	if( ::strcmp( "IsPartyGuild", szFunc ) == 0 )
 	{
-		return /*kNPCScript.*/IsPartyGuild(); 
+		return /*kNPCScript.*/IsPartyGuild();
 	}
 	if( ::strcmp( "IsGuild", szFunc ) == 0 )
 	{
-		return /*kNPCScript.*/IsGuild(); 
+		return /*kNPCScript.*/IsGuild();
 	}
 	if( ::strcmp( "IsGuildMaster", szFunc ) == 0 )
 	{
-		return /*kNPCScript.*/IsGuildMaster(); 
+		return /*kNPCScript.*/IsGuildMaster();
 	}
 	if( ::strcmp( "CreateGuild", szFunc ) == 0 )
 	{
@@ -384,7 +384,7 @@ int CNpcScript::CallIncomeFunc( /*CNpcScript & kNPCScript,*/ const char * szFunc
 	}
 	if( ::strcmp( "PlaySound", szFunc ) == 0 )
 	{
-		/*kNPCScript.*/PlaySound( args.at( 0 ) ); 
+		/*kNPCScript.*/PlaySound( args.at( 0 ) );
 		return 0;
 	}
 	if( ::strcmp( "SayQuest", szFunc ) == 0 )
@@ -395,7 +395,7 @@ int CNpcScript::CallIncomeFunc( /*CNpcScript & kNPCScript,*/ const char * szFunc
 
 	if( ::strcmp( "PrintSystemMessage", szFunc ) == 0 )
 	{
-		/*kNPCScript.*/PrintSystemMessage( args.at( 0 ) ); 
+		/*kNPCScript.*/PrintSystemMessage( args.at( 0 ) );
 		return 0;
 	}
 	if( ::strcmp( "AddCondKey", szFunc ) == 0 )
@@ -409,12 +409,12 @@ int CNpcScript::CallIncomeFunc( /*CNpcScript & kNPCScript,*/ const char * szFunc
 	}
 	if( ::strcmp( "LaunchQuest", szFunc ) == 0 )
 	{
-		/*kNPCScript.*/LaunchQuest();	
+		/*kNPCScript.*/LaunchQuest();
 		return 0;
 	}
 	if( ::strcmp( "Exit", szFunc ) == 0 )
 	{
-		/*kNPCScript.*/Exit();	
+		/*kNPCScript.*/Exit();
 		return 0;
 	}
 	if( ::strcmp( "GetPlayerExpPercent", szFunc ) == 0 )
@@ -470,7 +470,7 @@ BOOL LoadDialogText( LPCTSTR szFile )
 			return FALSE;
 
 		fseek( fp, 0, SEEK_SET );
-		if( fread( pProg, nFileLength, 1, fp ) ) 
+		if( fread( pProg, nFileLength, 1, fp ) )
 		{
 			*(pProg + nFileLength ) = '\0';
 			*(pProg + nFileLength + 1 ) = '\0';
@@ -524,7 +524,7 @@ BOOL LoadDialogText( LPCTSTR szFile )
 			{
 				if( szBuffer[0] != '\0' )
 					szBuffer[ strlen( szBuffer ) - 1 ] = 0;
-					
+
 				g_strings.push_back( std::string( szBuffer ) );
 			}
 			else
@@ -645,7 +645,7 @@ void CNpcScript::DoExec( const char* szName, const char* szKey )
 //		(this->*pmf)();
 //#ifdef _DEBUG
 //#endif
-	
+
 	CallNPCFunction( /**this,*/ szFunction );
 }
 
@@ -668,4 +668,3 @@ BOOL CNpcScript::Find( const char* szName, const char* szKey )
 
 
 }
-

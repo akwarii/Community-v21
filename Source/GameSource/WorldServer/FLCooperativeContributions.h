@@ -48,9 +48,9 @@ private:
 } //nsCooperativeContributions
 
 
-inline static				nsCooperativeContributions::FLCooperativeContributions & COOPERATIVE_CONTRIBUTIONS()		
-{		
-	return nsCooperativeContributions::FLCooperativeContributions::GetInstance();		
+inline static				nsCooperativeContributions::FLCooperativeContributions & COOPERATIVE_CONTRIBUTIONS()
+{
+	return nsCooperativeContributions::FLCooperativeContributions::GetInstance();
 }
 
 #endif //__FLCOOPERATIVE_CONTRIBUTIONS_H__

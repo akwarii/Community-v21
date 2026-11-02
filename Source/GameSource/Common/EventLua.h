@@ -79,7 +79,7 @@ private:
 
 #endif // __WORLDSERVER
 
-class CEventLua  
+class CEventLua
 {
 public:
 	CEventLua();
@@ -135,7 +135,7 @@ public:
 	float			GetShopBuyFactor( BOOL bProxy = TRUE );
 	float			GetShopSellFactor( BOOL bProxy = TRUE );
 #endif // __WORLDSERVER
-	
+
 	DWORD	GetCouponEvent( BOOL bProxy = TRUE );
 
 #ifdef __WORLDSERVER
@@ -239,10 +239,10 @@ public:
 	//////////////////////////////////////////////////////////////////////////
 // 	private:
 // 		FLFlyffPieceDailyPayment	m_kFlyffPiece;
-// 
+//
 // 	public:
-// 
-// 
+//
+//
 	//////////////////////////////////////////////////////////////////////////
 
 

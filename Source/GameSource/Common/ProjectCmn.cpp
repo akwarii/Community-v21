@@ -2,14 +2,14 @@
 #include "lang.h"
 #include "langman.h"
 
-#if !( defined(__DBSERVER) ) 
+#if !( defined(__DBSERVER) )
 	#include "Project.h"
 #endif	// __DBSERVER
 
 CString GetLangFileName( int nLang, int nType )
 {
 	char* file[] =
-		{ "Filter", "InvalidName", "Notice", "GuildCombatTEXT_1", "GuildCombatTEXT_2", "GuildCombatTEXT_3", "GuildCombatTEXT_4", "GuildCombatTEXT_5", "GuildCombatTEXT_6" 
+		{ "Filter", "InvalidName", "Notice", "GuildCombatTEXT_1", "GuildCombatTEXT_2", "GuildCombatTEXT_3", "GuildCombatTEXT_4", "GuildCombatTEXT_5", "GuildCombatTEXT_6"
 			,"Letter"	//sun: 10, __RULE_0615
 
 //sun: 11, one-on-one guild battle
@@ -55,7 +55,7 @@ BOOL CProject::LoadJobItem( LPCTSTR lpszFileName )
 						m_jobItem[ nJob ].adwMale[ i ][ nSex ] = nItem;
 						nItem = script.GetNumber();
 						i++;
-					} 
+					}
 				}
 				if( script.Token == _T( "item" ) )
 				{
@@ -100,13 +100,13 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 		if( i == 0 )
 			continue;
 
-		if( i<0 || i>=MAX_PROPMOVER )		// Range check 
+		if( i<0 || i>=MAX_PROPMOVER )		// Range check
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "too many mover property or invalid id:%d FILE:%s" ), i, lpszFileName );
 			return FALSE;
 		}
 
-		if( !checker.insert( i ).second )	// ID duplicate check 
+		if( !checker.insert( i ).second )	// ID duplicate check
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "Last read:%s, ID:%d is duplicated. This error also occurs if columns are shifted. FILE:%s" ), szLastName, i, lpszFileName );
 			return FALSE;
@@ -114,7 +114,7 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 
 		MoverProp* pProperty = &m_pPropMover[i];
 		pProperty->dwID	= i;
-		
+
 		scanner.GetToken();
 		FLStrcpy( szLastName, _countof( szLastName ), scanner.token );
 		FLStrcpy( pProperty->szName, _countof( pProperty->szName ), scanner.token );
@@ -175,7 +175,7 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 		pProperty->nAbrasion			= scanner.GetNumber();
 		pProperty->nHardness			= scanner.GetNumber();
 		pProperty->dwAdjAtkDelay		= scanner.GetNumber();
-		
+
 		pProperty->eElementType			= static_cast<SAI79::ePropType>(scanner.GetNumber());	// Integer type and enum type differ, so type conversion is allowed.
 		pProperty->wElementAtk			= static_cast<short>(scanner.GetNumber());				// Integer type and short type differ, so type conversion is allowed.
 
@@ -207,7 +207,7 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 		pProperty->nBodyState			= scanner.GetNumber();
 		pProperty->dwAddAbility			= scanner.GetNumber();
 		pProperty->bKillable			= scanner.GetNumber();
-		
+
 		pProperty->dwVirtItem[0]		= scanner.GetNumber();
 		pProperty->dwVirtItem[1]		= scanner.GetNumber();
 		pProperty->dwVirtItem[2]		= scanner.GetNumber();
@@ -238,26 +238,26 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 		pProperty->nMadrigalGiftPoint	= scanner.GetNumber();
 
 #ifdef __S1108_BACK_END_SYSTEM
-		pProperty->m_fHitPoint_Rate = 1.0f;		
+		pProperty->m_fHitPoint_Rate = 1.0f;
 		pProperty->m_fAttackPower_Rate = 1.0f;
-		pProperty->m_fDefence_Rate = 1.0f;		
-		pProperty->m_fExp_Rate = 1.0f;			
+		pProperty->m_fDefence_Rate = 1.0f;
+		pProperty->m_fExp_Rate = 1.0f;
 		pProperty->m_fItemDrop_Rate = 1.0f;
-		pProperty->m_fPenya_Rate = 1.0f;			
+		pProperty->m_fPenya_Rate = 1.0f;
 		pProperty->m_bRate = FALSE;
 #endif // __S1108_BACK_END_SYSTEM
 	}
 
 	if( checker.size() > 0 )
 		m_nMoverPropSize = *(checker.rbegin()) + 1;
-	
+
 	/*
 	#ifdef __INTERNALSERVER
 	{
-		int nIndex = 20; // MI_AIBATT1 
+		int nIndex = 20; // MI_AIBATT1
 		MoverProp* pProperty = &m_pPropMover[ nIndex ];
-		pProperty->dwAI = AII_VER2_TYPE0; 
-	}	
+		pProperty->dwAI = AII_VER2_TYPE0;
+	}
 	#endif
 	*/
 
@@ -301,47 +301,47 @@ BOOL CProject::LoadPropSkill( LPCTSTR lpszFileName, CIndexArray< SkillProp >* ap
 		scanner.Token.TrimRight();
 		FLStrcpy( prop.szName, _countof( prop.szName ), (LPCSTR)scanner.Token );
 
- 		prop.dwNum_				= scanner.GetNumber();            
-		prop.dwPackMax_			= scanner.GetNumber();      
-		prop.dwSkillKind1		= scanner.GetNumber();      
-		prop.dwSkillKind2		= scanner.GetNumber();      
-		prop.dwSkillKind3_		= scanner.GetNumber();      
-		prop.dwSkillJob_			= scanner.GetNumber();      
-		prop.bPermanence_		= scanner.GetNumber();      
-		prop.dwUseable_			= scanner.GetNumber();      
-		prop.dwItemSex_			= scanner.GetNumber();      
-		prop.dwCost_				= scanner.GetNumber();      
-		prop.dwEndurance_		= scanner.GetNumber(); 
+ 		prop.dwNum_				= scanner.GetNumber();
+		prop.dwPackMax_			= scanner.GetNumber();
+		prop.dwSkillKind1		= scanner.GetNumber();
+		prop.dwSkillKind2		= scanner.GetNumber();
+		prop.dwSkillKind3_		= scanner.GetNumber();
+		prop.dwSkillJob_			= scanner.GetNumber();
+		prop.bPermanence_		= scanner.GetNumber();
+		prop.dwUseable_			= scanner.GetNumber();
+		prop.dwItemSex_			= scanner.GetNumber();
+		prop.dwCost_				= scanner.GetNumber();
+		prop.dwEndurance_		= scanner.GetNumber();
 		prop.nAbrasion_			= scanner.GetNumber();
 		prop.nMaxRepair_			= scanner.GetNumber();
-		prop.dwNeedItemHanded			= scanner.GetNumber();      
-		prop.dwFlag_				= scanner.GetNumber();      
-		prop.dwParts_			= scanner.GetNumber();      
-		prop.dwPartsub_			= scanner.GetNumber();      
-		prop.bPartsFile_			= scanner.GetNumber();      
-		prop.dwExclusive_		= scanner.GetNumber();      
-		prop.dwBasePartsIgnore_	= scanner.GetNumber();      
-		prop.dwItemLV_			= scanner.GetNumber();      
-		prop.dwSkillRare_			= scanner.GetNumber();   
+		prop.dwNeedItemHanded			= scanner.GetNumber();
+		prop.dwFlag_				= scanner.GetNumber();
+		prop.dwParts_			= scanner.GetNumber();
+		prop.dwPartsub_			= scanner.GetNumber();
+		prop.bPartsFile_			= scanner.GetNumber();
+		prop.dwExclusive_		= scanner.GetNumber();
+		prop.dwBasePartsIgnore_	= scanner.GetNumber();
+		prop.dwItemLV_			= scanner.GetNumber();
+		prop.dwSkillRare_			= scanner.GetNumber();
 		prop.dwShopAble_			= scanner.GetNumber();
 		prop.nSkillLog_				= scanner.GetNumber();
 		prop.bCharged_			= scanner.GetNumber();
 		prop.bCharged_	= ( prop.bCharged_ != 1? 0: 1 );
-		prop.dwNeedItemBulletKind2	= scanner.GetNumber();      
-		prop.dwNeedItemKind3			= scanner.GetNumber();      
-		prop.dwAbilityMin		= scanner.GetNumber();      
-		prop.dwAbilityMax		= scanner.GetNumber();      
+		prop.dwNeedItemBulletKind2	= scanner.GetNumber();
+		prop.dwNeedItemKind3			= scanner.GetNumber();
+		prop.dwAbilityMin		= scanner.GetNumber();
+		prop.dwAbilityMax		= scanner.GetNumber();
 		prop.eSkillType			= static_cast<SAI79::ePropType>(scanner.GetNumber());
 		prop.wItemEatk_			= static_cast<short>(scanner.GetNumber());
 		prop.dwParry_			= scanner.GetNumber();
 		prop.dwblockRating_		= scanner.GetNumber();
 		prop.nAddSkillMin_		= scanner.GetNumber();
 		prop.nAddSkillMax_		= scanner.GetNumber();
-		prop.dwAtkStyle			= scanner.GetNumber();      
+		prop.dwAtkStyle			= scanner.GetNumber();
 		prop.dwWeaponType_		= scanner.GetNumber();
-		prop.dwItemAtkOrder1_	= scanner.GetNumber();      	
-		prop.dwItemAtkOrder2_	= scanner.GetNumber();      	
-		prop.dwItemAtkOrder3_	= scanner.GetNumber();      	
+		prop.dwItemAtkOrder1_	= scanner.GetNumber();
+		prop.dwItemAtkOrder2_	= scanner.GetNumber();
+		prop.dwItemAtkOrder3_	= scanner.GetNumber();
 		prop.dwItemAtkOrder4_	= scanner.GetNumber();
 		prop.tmContinuousPain	= scanner.GetNumber();
 		prop.nShellQuantity_		= scanner.GetNumber();
@@ -372,12 +372,12 @@ BOOL CProject::LoadPropSkill( LPCTSTR lpszFileName, CIndexArray< SkillProp >* ap
 		prop.dwActiveSkillRate	= scanner.GetNumber();
 		prop.dwReqMp_			= scanner.GetNumber();
 		prop.dwReqFp_			= scanner.GetNumber();
-        prop.dwReqDisLV			= scanner.GetNumber();
+		prop.dwReqDisLV			= scanner.GetNumber();
 		prop.dwReqSkill1			= scanner.GetNumber();
 		prop.dwReqSkillLevel1	= scanner.GetNumber();
 		prop.dwReqSkill2			= scanner.GetNumber();
 		prop.dwReqSkillLevel2	= scanner.GetNumber();
-        prop.dwSkillReadyType_	= scanner.GetNumber();
+		prop.dwSkillReadyType_	= scanner.GetNumber();
 		prop.dwSkillReady		= scanner.GetNumber();
 		prop.dwSkillRange		= scanner.GetNumber();
 		prop.dwSfxElemental_		= scanner.GetNumber();
@@ -422,7 +422,7 @@ BOOL CProject::LoadPropSkill( LPCTSTR lpszFileName, CIndexArray< SkillProp >* ap
 		prop.nReflect_			= scanner.GetNumber();
 		prop.dwSndAttack1		= scanner.GetNumber();
 		prop.dwSndAttack2_		= scanner.GetNumber();
-		
+
 		// szIcon
 		scanner.GetToken();
 		scanner.GetToken();
@@ -464,7 +464,7 @@ BOOL CProject::LoadPropSkill( LPCTSTR lpszFileName, CIndexArray< SkillProp >* ap
 			apObjProp->SetAt( prop.dwID, &prop);
 		}
 
-		nVer = scanner.GetNumber();	// version; 
+		nVer = scanner.GetNumber();	// version;
 	}
 	apObjProp->Optimize();
 	return TRUE;
@@ -498,7 +498,7 @@ BOOL CProject::LoadText( LPCTSTR lpszFileName )
 			if( strArray.GetSize() > (int)( dwId ) )
 				if( strArray.GetAt( dwId ).IsEmpty() == FALSE )
 					FLERROR_LOG( PROGRAM_NAME, _T( "Same ID exists %d - %s" ), dwId, str );
-#endif	// _DEBUG	
+#endif	// _DEBUG
 			strArray.SetAtGrow( dwId, str );
 			colorArray.SetAtGrow( dwId, dwColor );
 			scanner.GetToken();	// }
@@ -613,7 +613,7 @@ bool CProject::LoadStrings()
 // 		"Client\\help.strings",
 // 		"Client\\Guide.strings",
 // 		"Client\\tutorial.strings",		//sun: 12, tutorial improvements
-// 
+//
 // //		"Client\\GameGuard.strings",
 // 		"Client\\faq.strings",
 // 		"World\\WdVolcane\\WdVolcane.strings",
@@ -632,12 +632,12 @@ bool CProject::LoadStrings()
 // 		,"World\\WdVolcane\\WdVolcane.strings"
 // 		,"World\\WdVolcaneRed\\WdVolcaneRed.strings"
 // 		,"World\\WdVolcaneYellow\\WdVolcaneYellow.strings"
-// 
+//
 // 		,"World\\WdArena\\WdArena.strings"
 // #endif	// __DBSERVER
-// 
+//
 // 		,"lordskill.strings"	//sun: 12, lord
-// 
+//
 // //sun: 12, Secret Room
 // 		,"World\\WdHeaven01\\wdheaven01.strings"
 // 		,"World\\WdHeaven02\\wdheaven02.strings"
@@ -647,24 +647,24 @@ bool CProject::LoadStrings()
 // 		,"World\\WdHeaven06\\wdheaven06.strings"
 // 		,"World\\WdHeaven06_1\\wdheaven06_1.strings"
 // 		, "honorList.strings"	//sun: 13, master
-// 
+//
 // 		, "World\\WdCisland\\WdCisland.strings"
 // #endif // __DBSERVER
-// 
+//
 // 		, "World\\DuOminous\\duominous.strings"
 // 		, "World\\DuOminous_1\\duominous_1.strings"
-// 
+//
 // 		, "World\\WdGuildhousesmall\\WdGuildhousesmall.strings"		// Small guild house
 // 		, "World\\WdGuildhousemiddle\\WdGuildhousemiddle.strings"	// Medium guild house
 // 		, "World\\WdGuildhouselarge\\WdGuildhouselarge.strings"		// Large guild house
 // 		, "World\\DuDreadfulCave\\DuDreadfulCave.strings"			// Additional instance dungeon (Dreadful Cave)
 // 		, "World\\DuRustia\\DuRustia.strings"						// Additional instance dungeon (Rustia normal)
 // 		, "World\\DuRustia_1\\DuRustia_1.strings"					// Additional instance dungeon (Rustia master)
-// 
+//
 // #ifdef __IMPROVE_MAP_SYSTEM
 // 		, "propMapComboBoxData.strings"
 // #endif // __IMPROVE_MAP_SYSTEM
-// 
+//
 // #ifdef __SKILL_UI16
 // 		, "World\\WdRartesia\\WdRartesia.strings"			// 16th Rartesia
 // 		, "World\\DuBehamah\\DuBehamah.strings"				// 16th Behemoth Temple
@@ -680,10 +680,10 @@ bool CProject::LoadStrings()
 // 		, "World\\WdFwc\\WdFwc.strings"
 // 		, "World\\WdMarket\\WdMarket.strings"
 // 		, "World\\WdDarkRartesia\\WdDarkRartesia.strings"
-// 
-// 
+//
+//
 // 		CScript s;
-// 
+//
 }
 
 bool	CProject::LoadDefines()
@@ -749,19 +749,19 @@ bool	CProject::LoadDefines()
 // 		"defineText.h",
 // 		"defineSound.h",
 // 		"resdata.h",
-// 		"WndStyle.h", 
+// 		"WndStyle.h",
 // 		"definelordskill.h"	//sun: 12, lord
 // 		, "defineHonor.h"	//sun: 13, master
-// 
+//
 // #ifdef __IMPROVE_MAP_SYSTEM
 // 		, "ContinentDef.h"
 // 		, "defineMapComboBoxData.h"
 // #endif // __IMPROVE_MAP_SYSTEM
-// 
+//
 // 		, "defineEventArena.h"
 // 		, "defineItemGrade.h"
 // 		, "defineItemType.h"
-// 
+//
 // 		CScript kScript;
 
 	// TODO txt defines
@@ -795,18 +795,18 @@ BOOL CProject::LoadInvalidName( void )
 {
 	CScanner s;
 	TCHAR szName[64] = { 0, };
-	
+
 	CString strFilter;
 	strFilter	= GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_INVALID );
 
-	if( s.Load( strFilter ) ) 
+	if( s.Load( strFilter ) )
 	{
 		s.GetToken();
 		while( s.tok != FINISHED )
 		{
 			FLStrcpy( szName, _countof( szName ), s.Token );
 			FLStrLowercase( szName, _countof( szName ) );
-			
+
 			m_sInvalidNames.insert( (LPCSTR)szName );
 			s.GetToken();
 		}
@@ -824,7 +824,7 @@ BOOL CProject::IsInvalidName( LPCSTR szName )
 	for(std::set<std::string>::iterator i = m_sInvalidNames.begin(); i != m_sInvalidNames.end(); ++i )
 	{
 		std::string strstr = *i;
-		
+
 		if( str.Find( (*i).c_str(), 0 ) != -1 )
 			return TRUE;
 	}
@@ -856,7 +856,7 @@ BOOL	CProject::LoadAllowedLetter( void )
 	strFile		= GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_ALLOWED_LETTER );
 	set<char>*	ptr		= &m_sAllowedLetter;
 #endif	// __VENDOR_1106
-	if( s.Load( strFile ) ) 
+	if( s.Load( strFile ) )
 	{
 		s.GetToken();
 		while( s.tok != FINISHED )
@@ -870,7 +870,7 @@ BOOL	CProject::LoadAllowedLetter( void )
 	return FALSE;
 }
 
-BOOL	CProject::IsAllowedLetter( LPCSTR szName, BOOL bVendor )	
+BOOL	CProject::IsAllowedLetter( LPCSTR szName, BOOL bVendor )
 {
 #ifdef __VENDOR_1106
 	std::set<char>* ptr		= NULL;
@@ -928,4 +928,3 @@ void	CProject::Formalize( LPSTR szName, size_t cchName )
 			}
 	}
 }
-

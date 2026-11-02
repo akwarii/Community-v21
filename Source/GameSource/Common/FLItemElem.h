@@ -36,9 +36,9 @@ class FLItemElem : public FLItemBase
 		bool		SelectRandomOption( BYTE bySelectFlag );
 
 		int			GetMinLimitLevel( void );
-		
 
-		
+
+
 		BOOL		IsPet( void )	{	return GetProp()->dwItemKind3 == IK3_EGG;	}
 
 		BOOL		IsEatPet( void )	{	return GetProp()->dwItemKind3 == IK3_PET;	}
@@ -95,7 +95,7 @@ class FLItemElem : public FLItemBase
 
 		//	Operations
 		void		UseItem();
-		
+
 		BOOL		IsVisPet();
 		DWORD		GetVisPetSfxId();
 		BOOL		IsTransformVisPet();
@@ -205,7 +205,7 @@ class FLItemElem : public FLItemBase
 
 		void		RandomOptionDataConverting( __int64 n64RandomOptionId );
 
-		
+
 		int			GetLevelDown() const;
 		void		SetLevelDown( const int nLevelDown );
 		void		InitializeLevelDown();
@@ -237,7 +237,7 @@ class FLItemElem : public FLItemBase
 		int			m_nRepair;			// Repair count
 		BYTE		m_nRepairNumber;
 		int			m_nHitPoint;
-		int			m_nItemNum; 
+		int			m_nItemNum;
 		BYTE		m_byFlag;
 		DWORD		m_idGuild;			// When a guild number is attached to the item (cloak)
 
@@ -247,7 +247,7 @@ class FLItemElem : public FLItemBase
 
 		BYTE   	    m_byItemResist;				// Which element is it? / For items that trigger a quest in TEXT form, if TRUE the quest can no longer be triggered.
 		int			m_nResistAbilityOption;		// Element additional stat variable option
-		int			m_nResistSMItemId;	
+		int			m_nResistSMItemId;
 
 #ifdef __WORLDSERVER
 		BOOL	m_bQuery;
@@ -257,7 +257,7 @@ class FLItemElem : public FLItemBase
 		BOOL	m_bCharged;			// Check whether it is a commercialized item
 		DWORD	m_dwKeepTime;		// Duration
 		BOOL	m_bTranformVisPet;
-	
+
 
 	private:
 		int					m_nLevelDown;

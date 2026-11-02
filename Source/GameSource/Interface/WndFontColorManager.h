@@ -9,7 +9,7 @@
 //---------------------------------------------------------------------------------------------
 // Window font color manager class
 //---------------------------------------------------------------------------------------------
-class CWndFontColorManager 
+class CWndFontColorManager
 {
 
 public:
@@ -19,12 +19,12 @@ public:
 
 	static	CWndFontColorManager*				GetInstance( void );
 
-	// Window control	
+	// Window control
 	PFONTCOLOR_WNDBASE							GetWndBase( void )						{	return &m_stWndBase;					}
 	PFONTCOLOR_WNDTEXT							GetWndText( void )						{	return &m_stWndText;					}
 	PFONTCOLOR_WNDBUTTON						GetWndButton( void )					{	return &m_stWndButton;					}
 	PFONTCOLOR_WNDDIALOG						GetWndDialog( void )					{	return &m_stWndDialog;					}
-	PFONTCOLOR_WNDTABCTRL						GetWndTabCtrl( void )					{	return &m_stWndTabCtrl;					}	
+	PFONTCOLOR_WNDTABCTRL						GetWndTabCtrl( void )					{	return &m_stWndTabCtrl;					}
 	PFONTCOLOR_WNDLISTBOX						GetWndListBox( void )					{	return &m_stWndListBox;					}
 	PFONTCOLOR_WNDTREECTRL						GetWndTreeCtrl( void )					{	return &m_stWndTreeCtrl;				}
 	PFONTCOLOR_EDITSTRING						GetEditString( void	)					{	return &m_stEditString;					}
@@ -32,7 +32,7 @@ public:
 	// Contents
 	PFONTCOLOR_WNDSELECTSERVER					GetWndSelectServer( void )				{	return &m_stWndSelectServer;			}
 	PFONTCOLOR_WNDQUESTDETAIL					GetWndQuestDetail( void )				{	return &m_stWndQuestDetail;				}
-	PFONTCOLOR_WNDTASKBAR						GetWndTaskBar( void )					{	return &m_stWndTaskBar;					}	
+	PFONTCOLOR_WNDTASKBAR						GetWndTaskBar( void )					{	return &m_stWndTaskBar;					}
 	PFONTCOLOR_WNDTOOLTIP						GetWndToolTip( void )					{	return &m_stWndToolTip;					}
 	PFONTCOLOR_WNDCHARINFO						GetWndCharInfo( void )					{	return &m_stWndCharInfo;				}
 	PFONTCOLOR_WNDPETSTATUS						GetWndPetStatus( void )					{	return &m_stWndPetStatus;				}
@@ -57,10 +57,10 @@ public:
 	PFONTCOLOR_WNDBUFFSTATUS					GetWndBuffStatus( void )				{	return &m_stWndBuffStatus;				}
 	PFONTCOLOR_WNDMGR							GetWndMgr( void )						{	return &m_stWndMgr;						}
 	PFONTCOLOR_WNDMADRIGALGIFT					GetWndMadrigalGift( void )				{	return &m_stWndMadrigalGift;			}
-	PFONTCOLOR_WNDFLYFFPIECESYSTEM				GetWndFlyffPieceSystem( void )			{	return &m_stWndFlyffPieceSystem;		}	
-	PFONTCOLOR_WNDWORLD							GetWndWorld( void )						{	return &m_stWndWorld;					}	
-	PFONTCOLOR_WNDCOMMITEMCTRL					GetWndCommItemCtrl( void )				{	return &m_stWndCommItemCtrl;			}	
-	PFONTCOLOR_WNDINSTANTMSG					GetWndInstantMsg( void )				{	return &m_stWndInstantMsg;				}	
+	PFONTCOLOR_WNDFLYFFPIECESYSTEM				GetWndFlyffPieceSystem( void )			{	return &m_stWndFlyffPieceSystem;		}
+	PFONTCOLOR_WNDWORLD							GetWndWorld( void )						{	return &m_stWndWorld;					}
+	PFONTCOLOR_WNDCOMMITEMCTRL					GetWndCommItemCtrl( void )				{	return &m_stWndCommItemCtrl;			}
+	PFONTCOLOR_WNDINSTANTMSG					GetWndInstantMsg( void )				{	return &m_stWndInstantMsg;				}
 	PFONTCOLOR_WNDCOMMONITEMEXCHANGE			GetWndCommonItemExchange( void )		{	return &m_stWndCommonItemExchange;		}
 
 
@@ -74,7 +74,7 @@ protected:
 	FONTCOLOR_WNDTABCTRL						m_stWndTabCtrl;
 	FONTCOLOR_WNDLISTBOX						m_stWndListBox;
 	FONTCOLOR_WNDTREECTRL						m_stWndTreeCtrl;
-	FONTCOLOR_EDITSTRING						m_stEditString;		
+	FONTCOLOR_EDITSTRING						m_stEditString;
 
 
 	FONTCOLOR_WNDSELECTSERVER					m_stWndSelectServer;			// Server selection
@@ -101,7 +101,7 @@ protected:
 	FONTCOLOR_WNDPOSTRECEIVE					m_stWndPostReceive;				// Mail (Receive)
 	FONTCOLOR_WNDPOSTREAD						m_stWndPostRead;				// Mail (Read)
 	FONTCOLOR_WNDGUILDTABMEMBER					m_stWndGuildTabMember;			// Guild (Member)
-	FONTCOLOR_WNDBUFFSTATUS						m_stWndBuffStatus;				// Buff 
+	FONTCOLOR_WNDBUFFSTATUS						m_stWndBuffStatus;				// Buff
 	FONTCOLOR_WNDMGR							m_stWndMgr;						// Window manager
 	FONTCOLOR_WNDMADRIGALGIFT					m_stWndMadrigalGift;			// Madrigal's Gift
 	FONTCOLOR_WNDFLYFFPIECESYSTEM				m_stWndFlyffPieceSystem;		// Freep piece system

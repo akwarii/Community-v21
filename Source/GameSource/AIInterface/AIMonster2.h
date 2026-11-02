@@ -11,7 +11,7 @@ public:
 	CAIMonster2();
 	CAIMonster2( CObj* pObj );
 	virtual ~CAIMonster2();
-	
+
 	virtual void	RouteMessage();
 	virtual void	SendAIMsg( DWORD dwMessage, DWORD dwParam1 = 0, DWORD dwParam2 = 0 );
 	virtual void	PostAIMsg( DWORD dwMessage, DWORD dwParam1 = 0, DWORD dwParam2 = 0 );
@@ -47,4 +47,3 @@ private:
 };
 
 #endif
-

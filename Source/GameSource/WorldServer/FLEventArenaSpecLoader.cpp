@@ -294,4 +294,3 @@ bool	FLEventArenaSpecLoader::LoadSummonList( const TCHAR* pszSummonList, FLEvent
 
 	return true;
 }
-

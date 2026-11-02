@@ -4,24 +4,24 @@
 
 
 
-CWndAdminCreateItem::CWndAdminCreateItem() 
-{ 
-} 
-CWndAdminCreateItem::~CWndAdminCreateItem() 
-{ 
-} 
-void CWndAdminCreateItem::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
+CWndAdminCreateItem::CWndAdminCreateItem()
+{
+}
+CWndAdminCreateItem::~CWndAdminCreateItem()
+{
+}
+void CWndAdminCreateItem::OnDraw( C2DRender* p2DRender )
+{
+}
 CString CWndAdminCreateItem::MakeName( PT_ITEM_SPEC pProp )
 {
 	CString szName;
 	szName.Format( "%s (%s%d)", pProp->szName, prj.GetText(TID_SKILL_BUFFICONLEVEL01),pProp->nMinLimitLevel );
 	return szName;
 }
-void CWndAdminCreateItem::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndAdminCreateItem::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndListBox* pListBox = (CWndListBox*)GetDlgItem( WIDC_CONTROL1 );
 	for( SpecItemIdItr it = g_xSpecManager->m_SpecItemIdMap.begin(); it != g_xSpecManager->m_SpecItemIdMap.end(); ++it )
@@ -75,47 +75,47 @@ void CWndAdminCreateItem::OnInitialUpdate()
 	pWndItemJob->m_wndListBox.SortListBox();
 	nIndex = pWndItemJob->m_wndListBox.FindString( 0, "ALL" );
 	pWndItemJob->SetCurSel( nIndex );
-	// Move coordinates 
+	// Move coordinates
 
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function the first time opens the window.
-BOOL CWndAdminCreateItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndAdminCreateItem::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_ADMIN_CREATEITEM, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndAdminCreateItem::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndAdminCreateItem::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndAdminCreateItem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
+BOOL CWndAdminCreateItem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndAdminCreateItem::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndAdminCreateItem::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndAdminCreateItem::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndAdminCreateItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndAdminCreateItem::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndAdminCreateItem::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndAdminCreateItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	PT_ITEM_SPEC pItemProp;
 	CWndListBox* pListBox = (CWndListBox*)GetDlgItem( WIDC_CONTROL1 );
 	if( nID == WIDC_ITEM_KIND || nID == WIDC_ITEM_SEX || nID == WIDC_ITEM_JOB || nID == WIDC_LEVEL )
@@ -157,17 +157,17 @@ BOOL CWndAdminCreateItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 		CWndText* pWndItemName = (CWndText*)GetDlgItem( WIDC_ITEM_NAME );
 		CWndText* pWndItemNum = (CWndText*)GetDlgItem( WIDC_ITEM_NUM );
 		DWORD dwNum;
-		if( pWndItemNum->m_string.GetLength() ) 
+		if( pWndItemNum->m_string.GetLength() )
 		{
 			dwNum = _ttoi(pWndItemNum->m_string);
 		}
-		else 
+		else
 		{
 			dwNum = 1;
 		}
-		
+
 		dwNum = ( dwNum == 0? 1:dwNum );
-		if( pWndItemName->m_string.GetLength() ) 
+		if( pWndItemName->m_string.GetLength() )
 		{
 			CString str2;
 			str2 = pWndItemName->m_string;
@@ -176,13 +176,13 @@ BOOL CWndAdminCreateItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 			ParsingCommand( string.LockBuffer(), g_pPlayer );
 			string.UnlockBuffer();
 		}
-		else 
+		else
 		{
 			int nIndex = pListBox->GetCurSel();
-			if( nIndex != -1 ) 	
+			if( nIndex != -1 )
 			{
 				pItemProp = (PT_ITEM_SPEC)pListBox->GetItemDataPtr( nIndex );
-				if( pItemProp )	
+				if( pItemProp )
 				{
 					string.Format( "/ci \"%s\" %d", pItemProp->szName, dwNum);
 					ParsingCommand( string.LockBuffer(), g_pPlayer );
@@ -198,6 +198,5 @@ BOOL CWndAdminCreateItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 		Destroy( TRUE );
 		return TRUE;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
-
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

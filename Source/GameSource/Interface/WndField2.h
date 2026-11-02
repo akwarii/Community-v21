@@ -37,7 +37,7 @@ public:
 	virtual void OnDestroyChildWnd( CWndBase* pWndChild );
 
 	//message
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 };
 
@@ -75,7 +75,7 @@ public:
 	virtual BOOL Process( void );
 
 	//message
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 
 	void SetData( const DWORD dwItemIndex, const int nCount );
@@ -99,7 +99,7 @@ public:
 	virtual BOOL Process( void );
 
 	//message
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 
 	void SetData( const int nCount );
@@ -142,7 +142,7 @@ public:
 	struct IN_DATA
 	{
 		IN_DATA() { _id = 0; _unit = 0; _max = 100; _curr = 0;}
-		DWORD _id; 
+		DWORD _id;
 		size_t _unit;
 		int _max;
 		int _curr;
@@ -152,8 +152,8 @@ protected:
 	CTexture* m_pTexGuage;
 	LPDIRECT3DVERTEXBUFFER9 m_pVertexBufferGauge;
 
-	float m_fRate; 
-	
+	float m_fRate;
+
 	int m_nMaxGauage;
 	int m_nCurrGauage;
 	__time64_t m_n64RemainSec;
@@ -178,8 +178,8 @@ public:
 	virtual BOOL Process( void );
 
 	//message
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);	
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 
 	void SetData( int arrCount, TCHAR szData[][MAX_NAME] );
 };
@@ -273,7 +273,7 @@ public:
 	{
 		BT_STAGE_READY,		//Stage preparation
 		BT_STAGE_COUNTDOWN,	//Countdown after the boss appears
-		BT_RETRY_READY,	
+		BT_RETRY_READY,
 	};
 	CWndColosseumModelessBox();
 	virtual ~CWndColosseumModelessBox();
@@ -281,7 +281,7 @@ public:
 	virtual	void OnInitialUpdate();
 	virtual BOOL Initialize(CWndBase* pWndParent = NULL, DWORD dwWndId = 0);
 	virtual BOOL Process( void );
-	virtual BOOL IsPickupSpace(CPoint point); 
+	virtual BOOL IsPickupSpace(CPoint point);
 
 	//message
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
@@ -295,7 +295,7 @@ protected:
 	BOX_TYPE m_eType;
 	float m_fSec; //Duration
 	CRect m_kRect; //Initial size
-	BOOL m_bTimeOver; 
+	BOOL m_bTimeOver;
 	int m_nCountDown;		//10...9...8 sound effect
 	float m_fEffectSound;	//Cheer
 
@@ -331,7 +331,7 @@ public:
 
 protected:
 	BOX_TYPE m_eType;
-	DWORD m_dwWorldID; 
+	DWORD m_dwWorldID;
 	CString m_strInvitePlayerName;
 };
 
@@ -377,23 +377,23 @@ protected:
 };
 
 //Colosseum ranking tab
-class CWndColosseumRankingTab : public CWndNeuz 
-{ 
-public: 
-	CWndColosseumRankingTab(); 
-	virtual ~CWndColosseumRankingTab(); 
+class CWndColosseumRankingTab : public CWndNeuz
+{
+public:
+	CWndColosseumRankingTab();
+	virtual ~CWndColosseumRankingTab();
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 
 	void SetData( const T_COLOSSEUM_RANKING& normal, const T_COLOSSEUM_RANKING& hard );
 	void AddListData( CWndListBox* pList, int index, DWORD dwTick, const char* szGuild, DWORD style  = 0 );
 
 protected:
-}; 
+};
 
 //Colosseum ranking
 class CWndColosseumRanking : public CWndNeuz
@@ -412,7 +412,7 @@ public:
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult);
 
 	void SetData( const T_COLOSSEUM_RANKING_PACK* pDatas );
-	void ResetItemAll( );	
+	void ResetItemAll( );
 
 protected:
 	void ResetItem( const DWORD wndID );
@@ -420,7 +420,7 @@ protected:
 	void UpdateData_Records( const DWORD wndID, const DWORD tick );
 	void SetCheckRadio_level1( const DWORD child_id );
 	void SetCheckRadio_level2( const DWORD child_id );
-	
+
 protected:
 	T_COLOSSEUM_RANKING_PACK	m_kData[2];	//0 normal, 1 hard
 
@@ -436,8 +436,8 @@ protected:
 class CWndEArenaCharInfo : public CWndNeuz
 {
 public:
-	CWndEArenaCharInfo(); 
-	virtual ~CWndEArenaCharInfo(); 
+	CWndEArenaCharInfo();
+	virtual ~CWndEArenaCharInfo();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -466,7 +466,7 @@ protected:
 	LPDIRECT3DVERTEXBUFFER9 m_pGauge;
 	CRect m_rectGauge;
 
-public:	
+public:
 	T_EVENT_ARENA_TEAM_MEMBER_INFO m_kData;
 	BOOL m_bSelected;
 };
@@ -478,12 +478,12 @@ typedef WndEACharInfo_Container::iterator	WndEACharInfo_Iter;
 class CWndEArenaGroup : public CWndNeuz
 {
 public:
-	enum 
+	enum
 	{
 		EA_MAX = 8,
 	};
-	CWndEArenaGroup(); 
-	virtual ~CWndEArenaGroup(); 
+	CWndEArenaGroup();
+	virtual ~CWndEArenaGroup();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -494,7 +494,7 @@ public:
 	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult);
 	virtual void SetWndRect( CRect rectWnd, BOOL bOnSize = TRUE);		//called when moving
-	virtual BOOL IsPickupSpace(CPoint point); 
+	virtual BOOL IsPickupSpace(CPoint point);
 	virtual void OnLButtonDown(UINT nFlags, CPoint point);
 
 	//
@@ -536,8 +536,8 @@ public:
 		EAM_MANAGER,
 	};
 
-	CWndEArenaTeam(); 
-	virtual ~CWndEArenaTeam(); 
+	CWndEArenaTeam();
+	virtual ~CWndEArenaTeam();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -562,7 +562,7 @@ public:
 	void DoSelectedUser( const DWORD dwSelectedID );		//When selected from outside
 
 	void Reset( );
-	
+
 protected:
 	//Individual move lock
 	void SetLock( BOOL bLock );
@@ -588,8 +588,8 @@ public:
 		EAT_BLUE = 1,
 		EAT_MAX = 2,
 	};
-	CWndEArenaTeamMng(); 
-	virtual ~CWndEArenaTeamMng(); 
+	CWndEArenaTeamMng();
+	virtual ~CWndEArenaTeamMng();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -608,8 +608,8 @@ public:
 class CWndEArenaStopBattle : public CWndNeuz
 {
 public:
-	CWndEArenaStopBattle(); 
-	virtual ~CWndEArenaStopBattle(); 
+	CWndEArenaStopBattle();
+	virtual ~CWndEArenaStopBattle();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -628,14 +628,14 @@ public:
 class CWndEArenaAdminMessage : public CWndNeuz
 {
 public:
-	enum 
+	enum
 	{
 		MSG_DOING_SUMMONS,		//Summon in progress
 		MSG_DOING_ENTRANCE,		//Entry in progress
 	};
 
-	CWndEArenaAdminMessage(); 
-	virtual ~CWndEArenaAdminMessage(); 
+	CWndEArenaAdminMessage();
+	virtual ~CWndEArenaAdminMessage();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -672,8 +672,8 @@ protected:
 class CWndEArenaUserMessage_Summons : public CWndNeuz
 {
 public:
-	CWndEArenaUserMessage_Summons(); 
-	virtual ~CWndEArenaUserMessage_Summons(); 
+	CWndEArenaUserMessage_Summons();
+	virtual ~CWndEArenaUserMessage_Summons();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -707,8 +707,8 @@ protected:
 class CWndEArenaReferee : public CWndNeuz
 {
 public:
-	CWndEArenaReferee(); 
-	virtual ~CWndEArenaReferee(); 
+	CWndEArenaReferee();
+	virtual ~CWndEArenaReferee();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -773,8 +773,8 @@ public:
 		MODE_WINNER,
 		MODE_FINAL_WINNER,
 	};
-	CWndEArenaWinner(); 
-	virtual ~CWndEArenaWinner(); 
+	CWndEArenaWinner();
+	virtual ~CWndEArenaWinner();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -808,8 +808,8 @@ class CWndScoreContent: public CWndNeuz
 {
 	friend CWndScoreTitle;
 public:
-	CWndScoreContent(); 
-	virtual ~CWndScoreContent(); 
+	CWndScoreContent();
+	virtual ~CWndScoreContent();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -833,8 +833,8 @@ protected:
 class CWndScoreTitle: public CWndNeuz
 {
 public:
-	CWndScoreTitle(); 
-	virtual ~CWndScoreTitle(); 
+	CWndScoreTitle();
+	virtual ~CWndScoreTitle();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -861,7 +861,7 @@ protected:
 
 	CWndScoreContent m_kContent;
 	FLSnapshotEventArenaGameScoreboardNoti m_kData;
-	
+
 	BOOL m_bToggleContent;
 	BOOL m_bToggleMatchInfo;
 	CRect m_rectMy;
@@ -949,8 +949,8 @@ public:
 	typedef std::map< DWORD, TREEDATA* >			mapTreeDataContainer;
 	typedef mapTreeDataContainer::iterator	mapTreeDataIter;
 
-	CWndCM_Sub1List(); 
-	virtual ~CWndCM_Sub1List(); 
+	CWndCM_Sub1List();
+	virtual ~CWndCM_Sub1List();
 
 	virtual BOOL Initialize(CWndBase* pWndParent = NULL, DWORD dwWndId = 0);
 	virtual	void OnInitialUpdate();
@@ -973,7 +973,7 @@ public:
 	void SetPageInfo( int nCurrPage, int nMaxPage );
 
 	//packet
-	void SendPacket_Refresh( );	
+	void SendPacket_Refresh( );
 
 protected:
 	int InitSearch( );		    //Reset search
@@ -982,15 +982,15 @@ protected:
 	void MakeListItem( );
 	void UpdatePageButton( );
 	void UpdateCheckButton_Grade( );		//Update grade check box buttons
-	
+
 	int GetLastPageSet( );
 	int PageIdToIndex( );		//Get a 0-based index from the Button ID
 	void SetPage( const int nPage );
-	
+
 	void CreateMessageBox_Buy( );
 
-	BOOL PutTooltip( const int nListIndex );	
-	
+	BOOL PutTooltip( const int nListIndex );
+
 	//packet
 	BOOL SendPacket_Search( DWORD dwBtnId = 0, int nPage = -1 );
 	void MakePacketData( FLPacket_SearchReq& kPacket );
@@ -999,7 +999,7 @@ protected:
 	void SendPacket_MovePageSet( const int nType );	//nType :  -2 first, -1 back one page set, 1 forward one page set, 2 last
 
 protected:
-	enum 
+	enum
 	{
 		MAX_PAGE = 10,
 		MAX_PAGE_SET = 19,
@@ -1010,9 +1010,9 @@ protected:
 		FIRST_PAGE_SET,
 	};
 	static const int m_snButtonID[ MAX_PAGE ];
-	int m_nCurPageButtonID;	
+	int m_nCurPageButtonID;
 	int m_nPageSet;				//Page set number ( one page = 0~9 )
-	
+
 	int m_nCurrPage;			//Current data page( server data )
 	int m_nPageMax;				//Pages according to the actual item count( server data )
 	DWORD m_dwSearchGrade;		//Grade : Normal, Unique, Ultimate, Varuna
@@ -1031,7 +1031,7 @@ protected:
 
 	int m_nSelected;
 	BOOL m_bReceivedData; //Data was received after the search request.
-	
+
 	FLPacket_SearchReq m_kOldPacket;			//When sorting or turning pages, the previous search info must be used.
 	FLPacket_SearchAck::SaleInfoVec m_vecListData;
 	mapTreeDataContainer m_mapTreeData;
@@ -1053,7 +1053,7 @@ class CWndCM_Sub2Registration : public CWndNeuz
 public:
 	CWndCM_Sub2Registration( );
 	virtual ~CWndCM_Sub2Registration( );
-	
+
 	virtual BOOL Initialize(CWndBase* pWndParent = NULL, DWORD dwWndId = 0);
 	virtual	void OnInitialUpdate();
 	virtual void OnDraw(C2DRender* p2DRender);
@@ -1077,7 +1077,7 @@ public:
 	void SetRegCount( const DWORD dwCurr, const DWORD dwMax );
 
 	//packet
-	void SendPacket_CancelReg( );	
+	void SendPacket_CancelReg( );
 	void SendPacket_Tax( const int nPrice );
 	void SendPakcet_Registration( );
 	void OnPacket_Tax( const int nTax );
@@ -1142,8 +1142,8 @@ public:
 		SELECT1_COLOR = 0x2211ff11,
 		SELECT2_COLOR = 0x7711ff11,
 	};
-	CWndConsignmentMarket(); 
-	virtual ~CWndConsignmentMarket(); 
+	CWndConsignmentMarket();
+	virtual ~CWndConsignmentMarket();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -1177,8 +1177,8 @@ typedef CWndConsignmentMarket CWndCM;
 class CWndInputNumCommon2 : public CWndNeuz
 {
 public:
-	CWndInputNumCommon2(); 
-	virtual ~CWndInputNumCommon2(); 
+	CWndInputNumCommon2();
+	virtual ~CWndInputNumCommon2();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -1193,7 +1193,7 @@ public:
 	__int64 GetEachPrice( );	//Sale price per unit
 	__int64 GetTotalPrice( );
 
-	void SetItem( DWORD dwItemID );						
+	void SetItem( DWORD dwItemID );
 	void SetPriceMAX( const __int64 n64MaxPrice )		{ m_n64MaxPrice = n64MaxPrice; }	//Set the maximum price value
 
 protected:
@@ -1229,8 +1229,8 @@ public:
 		SLOT_3,
 		SLOT_MAX,
 	};
-	CWndComposeTwohandWeapon(); 
-	virtual ~CWndComposeTwohandWeapon(); 
+	CWndComposeTwohandWeapon();
+	virtual ~CWndComposeTwohandWeapon();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -1282,8 +1282,8 @@ protected:
 class CWndCancel_ComposeWeapon : public CWndNeuz
 {
 public:
-	CWndCancel_ComposeWeapon(); 
-	virtual ~CWndCancel_ComposeWeapon(); 
+	CWndCancel_ComposeWeapon();
+	virtual ~CWndCancel_ComposeWeapon();
 
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -1308,7 +1308,7 @@ public:
 	void DropedIcon( DWORD dwItemId );
 	void SetTimer( float fMaxSec );
 	void Reset( );
-	void ReceivedPacket( const FLSnapshotItemUpgradeCombineInitializeDataAck& kData ); 
+	void ReceivedPacket( const FLSnapshotItemUpgradeCombineInitializeDataAck& kData );
 	void ReceivedPacket_Result( const DWORD dwResult );
 
 protected:
@@ -1353,7 +1353,7 @@ public:
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point );
 
 	//message
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 
 	void ResetSlot( int nSlot );		//Resets the corresponding slot.
@@ -1381,7 +1381,7 @@ protected:
 
 };
 
-//Target info 
+//Target info
 class CWndTargetInfo_HUD : public CWndNeuz
 {
 public:
@@ -1410,7 +1410,7 @@ public:
 	virtual	void PaintFrame( C2DRender* p2DRender );
 
 	//message
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 
 	virtual HRESULT RestoreDeviceObjects();
@@ -1424,7 +1424,7 @@ protected:
 	void DrawMoverBuff( C2DRender* p2DRender, CMover* pMover );		//not used, it is done in wndWorld. To do it here the buff area must be extended in daisy.
 
 	void DrawNoMover( C2DRender* p2DRender, CObj* pObj );
-	void DrawObjectName( C2DRender* p2DRender, const CString strName, const DWORD dwFontColor = C_NORMAL ); 
+	void DrawObjectName( C2DRender* p2DRender, const CString strName, const DWORD dwFontColor = C_NORMAL );
 
 protected:
 	CTexture m_texAttrCircle[ELEMENT_KIND_NUM];		//Attribute indicator orb
@@ -1437,13 +1437,10 @@ protected:
 	CTexture m_kTexEff;
 	D3DXMATRIX m_kMat;
 
-	
+
 	//gauge
 	CTexture m_texGau_HP;
 	CTexture m_texGau_MP;
 	LPDIRECT3DVERTEXBUFFER9 m_pGaugeHP;
 	LPDIRECT3DVERTEXBUFFER9 m_pGaugeMP;
 };
-
-
-

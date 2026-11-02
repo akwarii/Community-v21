@@ -51,7 +51,7 @@ BOOL CScriptDialog::InterpretScript( CScript& smc )
 		int nTokenType = smc.GetToken(); // first word
 
 		while(*smc.token != '}' && smc.tok != FINISHED )
-		{	
+		{
 			if( nTokenType != STRING )
 			{
 				CString string;
@@ -65,40 +65,40 @@ BOOL CScriptDialog::InterpretScript( CScript& smc )
 			else
 				nBlockCount = 6; // "main" + "()"
 			int nBlock = -1;
-			while( nBlock ) 
-			{ 
+			while( nBlock )
+			{
 				if( IsDBCSLeadByte( *pProg ) == FALSE )
 				{
-					if( *pProg == '"' ) 
+					if( *pProg == '"' )
 					{
-						do 
+						do
 						{
 							if( IsDBCSLeadByte( *pProg ) == FALSE )
 							{
-								nBlockCount++; pProg++; 
+								nBlockCount++; pProg++;
 							}
 							else
 							{
-								nBlockCount += 2; pProg += 2; 
+								nBlockCount += 2; pProg += 2;
 							}
 
 						} while( *pProg != '"' );
-						nBlockCount++; pProg++; 
+						nBlockCount++; pProg++;
 					}
-					if( *pProg == '{' )	
-					{ 
-						if( nBlock == -1 ) 
-							nBlock = 1; 
-						else 
-							nBlock++;	
+					if( *pProg == '{' )
+					{
+						if( nBlock == -1 )
+							nBlock = 1;
+						else
+							nBlock++;
 					}
-					if( *pProg == '}' )	
+					if( *pProg == '}' )
 						nBlock--;
-					nBlockCount++; pProg++; 
+					nBlockCount++; pProg++;
 				}
 				else
 				{
-					nBlockCount += 2; pProg += 2; 
+					nBlockCount += 2; pProg += 2;
 				}
 			}
 			lpScript = new SCRIPT;
@@ -106,16 +106,16 @@ BOOL CScriptDialog::InterpretScript( CScript& smc )
 			pScript = new CHAR[ nBlockCount + 10 ]; // 10 is just spare
 			lpScript->m_pScript = pScript;
 			_tcscpy( lpScript->m_szKey, szSubKey );
-			
+
 			m_scriptAry.Add( lpScript );
 			if( smc.IsCompilerMode() )
 			{
-				strcpy(pScript,"# main()");	
+				strcpy(pScript,"# main()");
 				memcpy(pScript+8,smc.m_pProg,nBlockCount-8);
 			}
 			else
 			{
-				strcpy(pScript,"main()");	
+				strcpy(pScript,"main()");
 				memcpy(pScript+6,smc.m_pProg,nBlockCount-6);
 			}
 			*(pScript + nBlockCount) = 0;
@@ -138,7 +138,7 @@ BOOL CScriptDialog::LoadScript(LPCTSTR lpszFileName)
 		strcpy( m_szFileName, lpszFileName );
 		// Skip until the first key is found.
 		smc.SetErrorCheck( FALSE );
-		while( smc.tokenType != STRING ) 
+		while( smc.tokenType != STRING )
 			smc.GetToken();
 		smc.PutBack();
 		smc.SetErrorCheck( TRUE );
@@ -160,7 +160,7 @@ BOOL CScriptDialog::LoadScript(LPCTSTR lpszFileName)
 			if( smc.Load( string, TRUE, nProcess ) == FALSE )
 				return FALSE;
 			smc.SetErrorCheck( FALSE );
-			while( smc.tokenType != STRING ) 
+			while( smc.tokenType != STRING )
 				smc.GetToken();
 			smc.PutBack();
 			smc.SetErrorCheck( TRUE );
@@ -176,7 +176,7 @@ BOOL CScriptDialog::LoadScript(LPCTSTR lpszFileName)
 				if( smc.Load( string, TRUE, nProcess ) == FALSE )
 					return FALSE;
 				smc.SetErrorCheck( FALSE );
-				while( smc.tokenType != STRING ) 
+				while( smc.tokenType != STRING )
 					smc.GetToken();
 				smc.PutBack();
 				smc.SetErrorCheck( TRUE );
@@ -185,7 +185,7 @@ BOOL CScriptDialog::LoadScript(LPCTSTR lpszFileName)
 			}
 		}
 		_findclose( hFile );
-	}	
+	}
 	return TRUE;
 }
 LPSCRIPT CScriptDialog::Lookup(LPCTSTR pKey)

@@ -8,7 +8,7 @@
 #define	MAX_CERTIFIER			32
 const int LEFTIME_NOTIFIED		= 1;
 
-//Billing result value 
+//Billing result value
 enum BILLING_RETURN
 {
 	SUCCESS				= 0,
@@ -20,17 +20,17 @@ enum BILLING_RETURN
 
 //struct BILLING_INFO
 //
-//	BILLING_INFO() : 
-//		szAccount( NULL ), 
+//	BILLING_INFO() :
+//		szAccount( NULL ),
 //		dwKey( 0 ),
 //		lResult( OTHER_ERROR ),
-//		cbLastOneLogon( 'N' )		
+//		cbLastOneLogon( 'N' )
 
 enum ACCOUNT_STATUS
 {
-	ACCOUNT_STATUS_INITIAL,			// Initial state 
-	ACCOUNT_STATUS_NOTIFIED,		// State where the remaining time was reported 
-	ACCOUNT_STATUS_SECONDQUERY,		// State waiting for the 2nd query result   
+	ACCOUNT_STATUS_INITIAL,			// Initial state
+	ACCOUNT_STATUS_NOTIFIED,		// State where the remaining time was reported
+	ACCOUNT_STATUS_SECONDQUERY,		// State waiting for the 2nd query result
 };
 
 class CAccount
@@ -61,7 +61,7 @@ public:
 	int				m_cbRef;
 	int				m_fCheck;
 	ACCOUNT_STATUS	m_nStatus;				// ACCOUNT_STATUS_INITIAL, ...
-	char			m_cbLastOneLogon;		// Flag used in Taiwan; the 30-minute notice is given only if 'Y'. 
+	char			m_cbLastOneLogon;		// Flag used in Taiwan; the 30-minute notice is given only if 'Y'.
 	u_long			m_uIdofMulti;
 	BOOL			m_bCertify;
 
@@ -112,7 +112,7 @@ public:
 	void	RemoveIdofServer( DWORD dpid, BOOL bRemoveConnection = TRUE );
 
 	BYTE	AddAccount( LPCTSTR lpszAccount, DWORD dpid1, DWORD dpid2, DWORD* pdwAuthKey, BYTE b18, int fCheck, const CTime & tmBirthDate, const TCHAR* pAddress );
-	void	RemoveAccount( LPCTSTR lpszAccount );	
+	void	RemoveAccount( LPCTSTR lpszAccount );
 	void	RemoveAccount( DWORD dpid1, DWORD dpid2 );
 	void	PreventExcess();
 	BOOL	IsTimeCheckAddr();

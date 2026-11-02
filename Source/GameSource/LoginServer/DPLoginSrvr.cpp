@@ -62,8 +62,8 @@ bool	CDPLoginSrvr::IsUseGameGuard()
 }
 
 // bool	CDPLoginSrvr::IsGameGuardAuth( CUser* pUser )
-// 
-// 
+//
+//
 //	END100616
 //////////////////////////////////////////////////////////////////////////
 
@@ -76,8 +76,8 @@ void CDPLoginSrvr::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/
 			LPDPMSG_CREATEPLAYERORGROUP lpCreatePlayer = (LPDPMSG_CREATEPLAYERORGROUP)lpMsg;
 			DPID dpid = lpCreatePlayer->dpId;
 
-			CUser* pUser = new CUser( dpid ); 
-		
+			CUser* pUser = new CUser( dpid );
+
 			if( g_UserMng.AddUser( dpid, pUser ) )
 			{
 #ifdef _gameguard
@@ -114,8 +114,8 @@ void CDPLoginSrvr::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/
 							FLERROR_LOG( PROGRAM_NAME, _T( "[NPROTECT] failed create CS certification query. playerID:(%d), uReturn:(%d)" ), pUser->m_idPlayer, uReturn );
 							DestroyPlayer( dpid );
 						}
-// 
-// 
+//
+//
 					}
 				}
 #endif
@@ -152,7 +152,7 @@ void CDPLoginSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 
 	GETTYPE( ar );
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
-	
+
 	if( pfn )
 	{
 		( this->*( pfn ) )( ar, idFrom );
@@ -353,7 +353,7 @@ void CDPLoginSrvr::OnPing( CAr & ar, DPID dpid )
 
 		DWORD dwPingTime;
 		ar >> dwPingTime;
-		
+
 		BEFORESEND( ar1, PACKETTYPE_PING );
 		ar1 << dwPingTime;
 		SEND( ar1, this, dpid );

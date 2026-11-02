@@ -46,4 +46,3 @@ typedef struct _BUYING_INFO3: public _BUYING_INFO2
 BUYING_INFO3, *PBUYING_INFO3;
 
 #endif	// __CHARGEDITEM_H__
-

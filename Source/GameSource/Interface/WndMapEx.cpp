@@ -24,40 +24,40 @@ const int CWndMapEx::WINDOW_TILE_TEXTURE_SIZE_XY( 16 );
 const int CWndMapEx::MINIMUM_WINDOW_TILE_NUMBER_X( 34 );
 const int CWndMapEx::MINIMUM_WINDOW_TILE_NUMBER_Y( 27 );
 //-----------------------------------------------------------------------------
-CWndMapEx::CWndMapEx( void ) : 
-m_eConstructionMode( NORMAL ), 
-m_pPCArrowTexture( NULL ), 
-m_pPartyPCArrowTexture( NULL ), 
-m_pMapTexture( NULL ), 
-m_pTeleportationPositionTexture( NULL ), 
-m_pDestinationPositionTexture( NULL ), 
-m_pNPCPositionTexture( NULL ), 
-m_pUserMarkPositionTexture( NULL ), 
-m_pHyperlinkMarkPositionTexture( NULL ), 
-m_fRevisedMapSizeRatio( 1.0F ), 
-m_rectRevisedMapPosition( 0, 0, 0, 0 ), 
-m_dwSelectedMapID( MCD_NONE ), 
-m_bySelectedMapLocationID( CONT_NODATA ), 
-m_bShowMonsterInformation( FALSE ), 
-m_bMonsterInformationToolTip( FALSE ), 
-m_nSelectedMonsterIconIndex( -1 ), 
-m_dwSelectedUserMarkID( 0 ), 
-m_nIconTextureAlpha( MINIMUM_ICON_TEXTURE_ALPHA ), 
-m_tmOld( g_tmCurrent ), 
-m_bAlphaSwitch( FALSE ), 
-m_idTeleporter( NULL_ID ), 
-m_fNPCPositionX( -1.0F ), 
-m_fNPCPositionY( -1.0F ), 
-m_strHyperlinkMarkTitle( _T( "" ) ), 
-m_fHyperlinkMarkPositionX( -1.0F ), 
-m_fHyperlinkMarkPositionY( -1.0F ), 
-m_bMapComboBoxInitialization( FALSE ), 
-m_byTransparentStateAlpha( NORMAL_STATE_ALPHA ), 
-m_pWndUserMarkNameChanger( NULL ), 
-m_nMinimumWindowTileWidth( WINDOW_TILE_TEXTURE_SIZE_XY * MINIMUM_WINDOW_TILE_NUMBER_X ), 
-m_nMinimumWindowTileHeight( WINDOW_TILE_TEXTURE_SIZE_XY * MINIMUM_WINDOW_TILE_NUMBER_Y ), 
-m_nMaximumWindowTileWidth( WINDOW_TILE_TEXTURE_SIZE_XY * ( MINIMUM_WINDOW_TILE_NUMBER_X + 1 ) ), 
-m_nMaximumWindowTileHeight( WINDOW_TILE_TEXTURE_SIZE_XY * ( MINIMUM_WINDOW_TILE_NUMBER_Y + 1 ) ), 
+CWndMapEx::CWndMapEx( void ) :
+m_eConstructionMode( NORMAL ),
+m_pPCArrowTexture( NULL ),
+m_pPartyPCArrowTexture( NULL ),
+m_pMapTexture( NULL ),
+m_pTeleportationPositionTexture( NULL ),
+m_pDestinationPositionTexture( NULL ),
+m_pNPCPositionTexture( NULL ),
+m_pUserMarkPositionTexture( NULL ),
+m_pHyperlinkMarkPositionTexture( NULL ),
+m_fRevisedMapSizeRatio( 1.0F ),
+m_rectRevisedMapPosition( 0, 0, 0, 0 ),
+m_dwSelectedMapID( MCD_NONE ),
+m_bySelectedMapLocationID( CONT_NODATA ),
+m_bShowMonsterInformation( FALSE ),
+m_bMonsterInformationToolTip( FALSE ),
+m_nSelectedMonsterIconIndex( -1 ),
+m_dwSelectedUserMarkID( 0 ),
+m_nIconTextureAlpha( MINIMUM_ICON_TEXTURE_ALPHA ),
+m_tmOld( g_tmCurrent ),
+m_bAlphaSwitch( FALSE ),
+m_idTeleporter( NULL_ID ),
+m_fNPCPositionX( -1.0F ),
+m_fNPCPositionY( -1.0F ),
+m_strHyperlinkMarkTitle( _T( "" ) ),
+m_fHyperlinkMarkPositionX( -1.0F ),
+m_fHyperlinkMarkPositionY( -1.0F ),
+m_bMapComboBoxInitialization( FALSE ),
+m_byTransparentStateAlpha( NORMAL_STATE_ALPHA ),
+m_pWndUserMarkNameChanger( NULL ),
+m_nMinimumWindowTileWidth( WINDOW_TILE_TEXTURE_SIZE_XY * MINIMUM_WINDOW_TILE_NUMBER_X ),
+m_nMinimumWindowTileHeight( WINDOW_TILE_TEXTURE_SIZE_XY * MINIMUM_WINDOW_TILE_NUMBER_Y ),
+m_nMaximumWindowTileWidth( WINDOW_TILE_TEXTURE_SIZE_XY * ( MINIMUM_WINDOW_TILE_NUMBER_X + 1 ) ),
+m_nMaximumWindowTileHeight( WINDOW_TILE_TEXTURE_SIZE_XY * ( MINIMUM_WINDOW_TILE_NUMBER_Y + 1 ) ),
 m_nWndTaskBarHeight( 0 )
 {
 	m_bNoCloseButton = TRUE;
@@ -165,7 +165,7 @@ void CWndMapEx::OnDraw( C2DRender* p2DRender )
 		if( FALSE == bOpen )
 		{
 			m_pMapTexture =	CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), _T( "WndMapBlind.dds" ) ), 0xffff00ff );
-			
+
 			RenderBackground( p2DRender );
 			CD3DFont* pOldFont = p2DRender->GetFont();
 			p2DRender->SetFont( CWndBase::m_Theme.m_pFontWorld );
@@ -183,7 +183,7 @@ void CWndMapEx::OnDraw( C2DRender* p2DRender )
 					pWndComboBoxNpcName->DrawBackground( p2DRender );
 
 				CWndComboBox* pWndComboBoxMapCategory = ( CWndComboBox* )GetDlgItem( WIDC_COMBOBOX_MAP_CATEGORY );
-				if( pWndComboBoxMapCategory )	
+				if( pWndComboBoxMapCategory )
 					pWndComboBoxMapCategory->DrawBackground( p2DRender );
 
 				CWndComboBox* pWndComboBoxMapName = ( CWndComboBox* )GetDlgItem( WIDC_COMBOBOX_MAP_NAME );
@@ -194,7 +194,7 @@ void CWndMapEx::OnDraw( C2DRender* p2DRender )
 			return;
 		}
 	}
-	
+
 	RenderBackground( p2DRender );
 	RenderTeleportationPosition( p2DRender );
 	RenderDestinationPosition( p2DRender );
@@ -213,7 +213,7 @@ void CWndMapEx::OnDraw( C2DRender* p2DRender )
 			pWndComboBoxNpcName->DrawBackground( p2DRender );
 
 		CWndComboBox* pWndComboBoxMapCategory = ( CWndComboBox* )GetDlgItem( WIDC_COMBOBOX_MAP_CATEGORY );
-		if( pWndComboBoxMapCategory )	
+		if( pWndComboBoxMapCategory )
 			pWndComboBoxMapCategory->DrawBackground( p2DRender );
 
 		CWndComboBox* pWndComboBoxMapName = ( CWndComboBox* )GetDlgItem( WIDC_COMBOBOX_MAP_NAME );
@@ -284,10 +284,10 @@ BOOL CWndMapEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 				}
 
 				CString strUserMarkText = _T( "" );
-				strUserMarkText.Format( 
-					_T( "[%s:%d,%d]" ), 
-					(LPCTSTR)( pUserMarkPositionInfo->GetName() ), 
-					static_cast< int >( pUserMarkPositionInfo->GetPositionX() ), 
+				strUserMarkText.Format(
+					_T( "[%s:%d,%d]" ),
+					(LPCTSTR)( pUserMarkPositionInfo->GetName() ),
+					static_cast< int >( pUserMarkPositionInfo->GetPositionX() ),
 					static_cast< int >( pUserMarkPositionInfo->GetPositionY() ) );
 				pUserMarkPositionInfo->GetPositionX();
 
@@ -381,9 +381,9 @@ BOOL CWndMapEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					CWndButton* pBtn = ( CWndButton* )GetDlgItem( WIDC_BUTTON_MONSTER_INFO );
 					if( pBtn )
 					{
-						if(m_bShowMonsterInformation) 
+						if(m_bShowMonsterInformation)
 							pBtn->SetCheck( 2 );
-						else 
+						else
 							pBtn->SetCheck( 0 );
 					}
 
@@ -435,9 +435,9 @@ void CWndMapEx::OnLButtonDown( UINT nFlags, CPoint point )
 		m_WndMenuUserMark.SetVisible( FALSE );
 
 		//gmpbigsun: Changed to right-click
-		//	ReconvertPosition( 
-		//		vReconvertedPosition, 
-		//		D3DXVECTOR3( static_cast< FLOAT >( point.x ), 0.0F, static_cast< FLOAT >( point.y ) ), 
+		//	ReconvertPosition(
+		//		vReconvertedPosition,
+		//		D3DXVECTOR3( static_cast< FLOAT >( point.x ), 0.0F, static_cast< FLOAT >( point.y ) ),
 		//		m_bySelectedMapLocationID );
 
 		if( m_eConstructionMode == TELEPORTATION )
@@ -450,9 +450,9 @@ void CWndMapEx::OnLButtonDown( UINT nFlags, CPoint point )
 					continue;
 				}
 
-				const D3DXVECTOR3 vTeleportationIconPosition( 
-					static_cast< FLOAT >( pTeleportationIconInfo->GetIconPoint().x ), 
-					0.0F, 
+				const D3DXVECTOR3 vTeleportationIconPosition(
+					static_cast< FLOAT >( pTeleportationIconInfo->GetIconPoint().x ),
+					0.0F,
 					static_cast< FLOAT >( pTeleportationIconInfo->GetIconPoint().y ) );
 				if( IsPositionInSelectedMapArea( vTeleportationIconPosition ) == FALSE )
 				{
@@ -463,11 +463,11 @@ void CWndMapEx::OnLButtonDown( UINT nFlags, CPoint point )
 				ConvertPosition( vConvertedPosition, vTeleportationIconPosition, m_bySelectedMapLocationID );
 
 				CRect rectTeleportationPositionIcon( 0, 0, 0, 0 );
-				CalculateMapIconRectFromPoint( 
-					rectTeleportationPositionIcon, 
-					vConvertedPosition.x, 
-					vConvertedPosition.z, 
-					m_pTeleportationPositionTexture, 
+				CalculateMapIconRectFromPoint(
+					rectTeleportationPositionIcon,
+					vConvertedPosition.x,
+					vConvertedPosition.z,
+					m_pTeleportationPositionTexture,
 					TELEPORTATION_POSITION_TEXTURE_SIZE_RATIO );
 				if( rectTeleportationPositionIcon.PtInRect( point ) == TRUE )
 				{
@@ -515,15 +515,15 @@ void CWndMapEx::OnRButtonDown( UINT nFlags, CPoint point )
 		if( GetAsyncKeyState( VK_CONTROL ) & 0x80000 )
 		{
 			D3DXVECTOR3 vReconvertedPosition( 0.0F, 0.0F, 0.0F );
-			ReconvertPosition( 
-				vReconvertedPosition, 
-				D3DXVECTOR3( static_cast< FLOAT >( point.x ), 0.0F, static_cast< FLOAT >( point.y ) ), 
+			ReconvertPosition(
+				vReconvertedPosition,
+				D3DXVECTOR3( static_cast< FLOAT >( point.x ), 0.0F, static_cast< FLOAT >( point.y ) ),
 				m_bySelectedMapLocationID );
-			
+
 			if( IsPositionInSelectedMapArea( vReconvertedPosition ) == TRUE )
 			{
 				//gmpbigsun: Make the ID of the added coordinate be recognized as the selected coordinate so it can be linked to the chat window right away...
-				m_dwSelectedUserMarkID = prj.m_MapInformationManager.InsertUserMarkPositionInfo( 
+				m_dwSelectedUserMarkID = prj.m_MapInformationManager.InsertUserMarkPositionInfo(
 					prj.GetText( TID_GAME_MAP_EX_MARK_INITIAL_TITLE_NAME ), vReconvertedPosition.x, vReconvertedPosition.z );
 			}
 			else
@@ -547,17 +547,17 @@ void CWndMapEx::OnRButtonDown( UINT nFlags, CPoint point )
 			}
 
 			D3DXVECTOR3 vConvertedPosition( 0.0F, 0.0F, 0.0F );
-			ConvertPosition( 
-				vConvertedPosition, 
-				D3DXVECTOR3( pUserMarkPositionInfo->GetPositionX(), 0.0F, pUserMarkPositionInfo->GetPositionY() ), 
+			ConvertPosition(
+				vConvertedPosition,
+				D3DXVECTOR3( pUserMarkPositionInfo->GetPositionX(), 0.0F, pUserMarkPositionInfo->GetPositionY() ),
 				m_bySelectedMapLocationID );
 
 			CRect rectUserMarkIcon( 0, 0, 0, 0 );
-			CalculateMapIconRectFromPoint( 
-				rectUserMarkIcon, 
-				vConvertedPosition.x, 
-				vConvertedPosition.z, 
-				m_pUserMarkPositionTexture, 
+			CalculateMapIconRectFromPoint(
+				rectUserMarkIcon,
+				vConvertedPosition.x,
+				vConvertedPosition.z,
+				m_pUserMarkPositionTexture,
 				USER_MARK_POSITION_TEXTURE_SIZE_RATIO );
 			if( rectUserMarkIcon.PtInRect( point ) == TRUE )
 			{
@@ -625,8 +625,8 @@ void CWndMapEx::SetConstructionMode( CWndMapEx::ConstructionMode eConstructionMo
 	m_eConstructionMode = eConstructionMode;
 }
 //-----------------------------------------------------------------------------
-void CWndMapEx::SetHyperlinkMarkPosition( const CString& strHyperlinkMarkTitle, 
-										  FLOAT fHyperlinkMarkPositionX, 
+void CWndMapEx::SetHyperlinkMarkPosition( const CString& strHyperlinkMarkTitle,
+										  FLOAT fHyperlinkMarkPositionX,
 										  FLOAT fHyperlinkMarkPositionY )
 {
 	SetConstructionMode( HYPERLINK );
@@ -749,8 +749,8 @@ void CWndMapEx::ResetNPCPosition( void )
 	}
 }
 //-----------------------------------------------------------------------------
-void CWndMapEx::RearrangeComboBoxData( DWORD dwParentSelectedListItemData, 
-									   DWORD dwComboBoxWIDC, 
+void CWndMapEx::RearrangeComboBoxData( DWORD dwParentSelectedListItemData,
+									   DWORD dwComboBoxWIDC,
 									   MapComboBoxDataVector* pMapComboBoxDataVector )
 {
 	CWndComboBox* pWndComboBox = ( CWndComboBox* )GetDlgItem( dwComboBoxWIDC );
@@ -1039,11 +1039,11 @@ void CWndMapEx::ProcessUserMarkToolTip( void )
 		ConvertPosition( vConvertedPosition, vUserMarkPosition, m_bySelectedMapLocationID );
 
 		CRect rectUserMarkIcon( 0, 0, 0, 0 );
-		CalculateMapIconRectFromPoint( 
-			rectUserMarkIcon, 
-			vConvertedPosition.x, 
-			vConvertedPosition.z, 
-			m_pUserMarkPositionTexture, 
+		CalculateMapIconRectFromPoint(
+			rectUserMarkIcon,
+			vConvertedPosition.x,
+			vConvertedPosition.z,
+			m_pUserMarkPositionTexture,
 			USER_MARK_POSITION_TEXTURE_SIZE_RATIO );
 		CPoint pointMouse = GetMousePoint();
 		if( rectUserMarkIcon.PtInRect( pointMouse ) == TRUE )
@@ -1082,17 +1082,17 @@ void CWndMapEx::ProcessHyperlinkMarkToolTip( void )
 	}
 
 	D3DXVECTOR3 vConvertedPosition( 0.0F, 0.0F, 0.0F );
-	ConvertPosition( 
-		vConvertedPosition, 
-		D3DXVECTOR3( m_fHyperlinkMarkPositionX, 0.0F, m_fHyperlinkMarkPositionY ), 
+	ConvertPosition(
+		vConvertedPosition,
+		D3DXVECTOR3( m_fHyperlinkMarkPositionX, 0.0F, m_fHyperlinkMarkPositionY ),
 		m_bySelectedMapLocationID );
 
 	CRect rectHyperlinkMarkIcon( 0, 0, 0, 0 );
-	CalculateMapIconRectFromPoint( 
-		rectHyperlinkMarkIcon, 
-		vConvertedPosition.x, 
-		vConvertedPosition.z, 
-		m_pHyperlinkMarkPositionTexture, 
+	CalculateMapIconRectFromPoint(
+		rectHyperlinkMarkIcon,
+		vConvertedPosition.x,
+		vConvertedPosition.z,
+		m_pHyperlinkMarkPositionTexture,
 		HYPERLINK_MARK_POSITION_TEXTURE_SIZE_RATIO );
 	CPoint pointMouse = GetMousePoint();
 	if( rectHyperlinkMarkIcon.PtInRect( pointMouse ) == TRUE )
@@ -1169,11 +1169,11 @@ void CWndMapEx::RenderBackground( C2DRender* p2DRender )
 		return;
 	}
 
-	p2DRender->RenderTexture( 
-		CPoint( m_rectRevisedMapPosition.left, m_rectRevisedMapPosition.top ), 
-		m_pMapTexture, 
-		m_byTransparentStateAlpha, 
-		m_fRevisedMapSizeRatio, 
+	p2DRender->RenderTexture(
+		CPoint( m_rectRevisedMapPosition.left, m_rectRevisedMapPosition.top ),
+		m_pMapTexture,
+		m_byTransparentStateAlpha,
+		m_fRevisedMapSizeRatio,
 		m_fRevisedMapSizeRatio );
 }
 //-----------------------------------------------------------------------------
@@ -1193,9 +1193,9 @@ void CWndMapEx::RenderTeleportationPosition( C2DRender* p2DRender )
 			continue;
 		}
 
-		const D3DXVECTOR3 vTeleportationIconPosition( 
-			static_cast< FLOAT >( pTeleportationIconInfo->GetIconPoint().x ), 
-			0.0F, 
+		const D3DXVECTOR3 vTeleportationIconPosition(
+			static_cast< FLOAT >( pTeleportationIconInfo->GetIconPoint().x ),
+			0.0F,
 			static_cast< FLOAT >( pTeleportationIconInfo->GetIconPoint().y ) );
 		if( IsPositionInSelectedMapArea( vTeleportationIconPosition ) == FALSE )
 		{
@@ -1206,36 +1206,36 @@ void CWndMapEx::RenderTeleportationPosition( C2DRender* p2DRender )
 		ConvertPosition( vConvertedPosition, vTeleportationIconPosition, m_bySelectedMapLocationID );
 
 		CRect rectTeleportationPositionIcon( 0, 0, 0, 0 );
-		FLOAT fRevisedTeleportationPositionTextureSizeRatio = CalculateMapIconRectFromPoint( 
-			rectTeleportationPositionIcon, 
-			vConvertedPosition.x, 
-			vConvertedPosition.z, 
-			m_pTeleportationPositionTexture, 
+		FLOAT fRevisedTeleportationPositionTextureSizeRatio = CalculateMapIconRectFromPoint(
+			rectTeleportationPositionIcon,
+			vConvertedPosition.x,
+			vConvertedPosition.z,
+			m_pTeleportationPositionTexture,
 			TELEPORTATION_POSITION_TEXTURE_SIZE_RATIO );
 		CPoint pointMouse = GetMousePoint();
 		if( rectTeleportationPositionIcon.PtInRect( pointMouse ) == TRUE )
 		{
 			CPoint pointExtendTeleportationPosition( 0, 0 );
-			FLOAT fExtendTeleportationPositionTextureSizeRatio = CalculateMapIconStartPosition( 
-				pointExtendTeleportationPosition, 
-				vConvertedPosition.x, 
-				vConvertedPosition.z, 
-				m_pTeleportationPositionTexture, 
+			FLOAT fExtendTeleportationPositionTextureSizeRatio = CalculateMapIconStartPosition(
+				pointExtendTeleportationPosition,
+				vConvertedPosition.x,
+				vConvertedPosition.z,
+				m_pTeleportationPositionTexture,
 				EXTEND_TELEPORTATION_POSITION_TEXTURE_SIZE_RATIO );
-			m_pTeleportationPositionTexture->RenderScal( 
-				p2DRender, 
-				pointExtendTeleportationPosition, 
-				255, 
-				fExtendTeleportationPositionTextureSizeRatio, 
+			m_pTeleportationPositionTexture->RenderScal(
+				p2DRender,
+				pointExtendTeleportationPosition,
+				255,
+				fExtendTeleportationPositionTextureSizeRatio,
 				fExtendTeleportationPositionTextureSizeRatio );
 		}
 		else
 		{
-			m_pTeleportationPositionTexture->RenderScal( 
-				p2DRender, 
-				CPoint( rectTeleportationPositionIcon.left, rectTeleportationPositionIcon.top ), 
-				255, 
-				fRevisedTeleportationPositionTextureSizeRatio, 
+			m_pTeleportationPositionTexture->RenderScal(
+				p2DRender,
+				CPoint( rectTeleportationPositionIcon.left, rectTeleportationPositionIcon.top ),
+				255,
+				fRevisedTeleportationPositionTextureSizeRatio,
 				fRevisedTeleportationPositionTextureSizeRatio );
 		}
 	}
@@ -1276,17 +1276,17 @@ void CWndMapEx::RenderDestinationPosition( C2DRender* p2DRender )
 	ConvertPosition( vConvertedPosition, vDestinationPosition, m_bySelectedMapLocationID );
 
 	CPoint pointRevisedDestinationPosition( 0, 0 );
-	FLOAT fRevisedDestinationPositionTextureSizeRatio = CalculateMapIconStartPosition( 
-		pointRevisedDestinationPosition, 
-		vConvertedPosition.x, 
-		vConvertedPosition.z, 
-		m_pDestinationPositionTexture, 
+	FLOAT fRevisedDestinationPositionTextureSizeRatio = CalculateMapIconStartPosition(
+		pointRevisedDestinationPosition,
+		vConvertedPosition.x,
+		vConvertedPosition.z,
+		m_pDestinationPositionTexture,
 		DESTINATION_POSITION_TEXTURE_SIZE_RATIO );
-	m_pDestinationPositionTexture->RenderScal( 
-		p2DRender, 
-		pointRevisedDestinationPosition, 
-		m_nIconTextureAlpha, 
-		fRevisedDestinationPositionTextureSizeRatio, 
+	m_pDestinationPositionTexture->RenderScal(
+		p2DRender,
+		pointRevisedDestinationPosition,
+		m_nIconTextureAlpha,
+		fRevisedDestinationPositionTextureSizeRatio,
 		fRevisedDestinationPositionTextureSizeRatio );
 }
 //-----------------------------------------------------------------------------
@@ -1312,16 +1312,16 @@ void CWndMapEx::RenderNPCPosition( C2DRender* p2DRender )
 	ConvertPosition( vConvertedPosition, vNPCPosition, m_bySelectedMapLocationID );
 
 	CPoint pointRevisedNPCPosition( 0, 0 );
-	FLOAT fRevisedNPCPositionTextureSizeRatio = CalculateMapIconStartPosition( 
-		pointRevisedNPCPosition, 
-		vConvertedPosition.x, 
-		vConvertedPosition.z, 
-		m_pNPCPositionTexture, 
+	FLOAT fRevisedNPCPositionTextureSizeRatio = CalculateMapIconStartPosition(
+		pointRevisedNPCPosition,
+		vConvertedPosition.x,
+		vConvertedPosition.z,
+		m_pNPCPositionTexture,
 		NPC_POSITION_TEXTURE_SIZE_RATIO );
 
 	//gmpbigsun( 20111125 ) : Mark blinks, size increased slightly.
 	//Use a constant value relative to the frame!
-	static int nAlpha = 0; 
+	static int nAlpha = 0;
 	static BOOL bToggle = TRUE;
 	float fFrameUP = ( g_Neuz.m_fFPS / 60.0f  );
 	if( fFrameUP > 1.0f )
@@ -1347,13 +1347,13 @@ void CWndMapEx::RenderNPCPosition( C2DRender* p2DRender )
 			bToggle = TRUE;
 		}
 	}
-	
+
 	fRevisedNPCPositionTextureSizeRatio *= 1.4f;
-	m_pNPCPositionTexture->RenderScal( 
-		p2DRender, 
-		pointRevisedNPCPosition, 
-		(DWORD)nAlpha, 
-		fRevisedNPCPositionTextureSizeRatio, 
+	m_pNPCPositionTexture->RenderScal(
+		p2DRender,
+		pointRevisedNPCPosition,
+		(DWORD)nAlpha,
+		fRevisedNPCPositionTextureSizeRatio,
 		fRevisedNPCPositionTextureSizeRatio );
 }
 //-----------------------------------------------------------------------------
@@ -1367,7 +1367,7 @@ void CWndMapEx::RenderUserMarkPosition( C2DRender* p2DRender )
 	//BEGIN --gmpbigsun: position mark blinking effect
 	static float fAddedDelta = 0.0f;
 	static BOOL bReverse = FALSE;
-	
+
 	if( fAddedDelta > 300.f )
 		bReverse = TRUE;
 	else if ( fAddedDelta <= 0.0f )
@@ -1375,7 +1375,7 @@ void CWndMapEx::RenderUserMarkPosition( C2DRender* p2DRender )
 		fAddedDelta = 0.0f;
 		bReverse = FALSE;
 	}
-	
+
 	bReverse ? fAddedDelta -= _GetDeltaTime( ) : fAddedDelta += _GetDeltaTime( );
 
 	float fRate = fAddedDelta / 200.0f;
@@ -1411,23 +1411,23 @@ void CWndMapEx::RenderUserMarkPosition( C2DRender* p2DRender )
 		ConvertPosition( vConvertedPosition, vUserMarkPosition, m_bySelectedMapLocationID );
 
 		CPoint pointRevisedUserMarkPosition( 0, 0 );
-		FLOAT fRevisedUserMarkPositionTextureSizeRatio = CalculateMapIconStartPosition( 
-			pointRevisedUserMarkPosition, 
-			vConvertedPosition.x, 
-			vConvertedPosition.z, 
-			m_pUserMarkPositionTexture, 
+		FLOAT fRevisedUserMarkPositionTextureSizeRatio = CalculateMapIconStartPosition(
+			pointRevisedUserMarkPosition,
+			vConvertedPosition.x,
+			vConvertedPosition.z,
+			m_pUserMarkPositionTexture,
 			USER_MARK_POSITION_TEXTURE_SIZE_RATIO );
 
 		DWORD dwAlpha_Applied = 255;
 		UserMarkPositionInfoList::iterator tempIter = Iterator;
 		if( ++tempIter == rUserMarkPositionInfoList.end() )	//last data
 			dwAlpha_Applied = dwAlpha;
-		
-		m_pUserMarkPositionTexture->RenderScal( 
-			p2DRender, 
-			pointRevisedUserMarkPosition, 
-			dwAlpha_Applied, 
-			fRevisedUserMarkPositionTextureSizeRatio, 
+
+		m_pUserMarkPositionTexture->RenderScal(
+			p2DRender,
+			pointRevisedUserMarkPosition,
+			dwAlpha_Applied,
+			fRevisedUserMarkPositionTextureSizeRatio,
 			fRevisedUserMarkPositionTextureSizeRatio );
 	}
 }
@@ -1453,7 +1453,7 @@ void CWndMapEx::RenderHyperlinkMarkPosition( C2DRender* p2DRender )
 	//BEGIN --gmpbigsun: position mark blinking effect
 	static float fAddedDelta = 0.0f;
 	static BOOL bReverse = FALSE;
-	
+
 	if( fAddedDelta > 300.f )
 		bReverse = TRUE;
 	else if ( fAddedDelta <= 0.0f )
@@ -1461,7 +1461,7 @@ void CWndMapEx::RenderHyperlinkMarkPosition( C2DRender* p2DRender )
 		fAddedDelta = 0.0f;
 		bReverse = FALSE;
 	}
-	
+
 	bReverse ? fAddedDelta -= _GetDeltaTime( ) : fAddedDelta += _GetDeltaTime( );
 
 	float fRate = fAddedDelta / 200.0f;
@@ -1475,17 +1475,17 @@ void CWndMapEx::RenderHyperlinkMarkPosition( C2DRender* p2DRender )
 	ConvertPosition( vConvertedPosition, vHyperlinkMarkPosition, m_bySelectedMapLocationID );
 
 	CPoint pointRevisedHyperlinkMarkPosition( 0, 0 );
-	FLOAT fRevisedHyperlinkMarkPositionTextureSizeRatio = CalculateMapIconStartPosition( 
-		pointRevisedHyperlinkMarkPosition, 
-		vConvertedPosition.x, 
-		vConvertedPosition.z, 
-		m_pHyperlinkMarkPositionTexture, 
+	FLOAT fRevisedHyperlinkMarkPositionTextureSizeRatio = CalculateMapIconStartPosition(
+		pointRevisedHyperlinkMarkPosition,
+		vConvertedPosition.x,
+		vConvertedPosition.z,
+		m_pHyperlinkMarkPositionTexture,
 		HYPERLINK_MARK_POSITION_TEXTURE_SIZE_RATIO );
-	m_pHyperlinkMarkPositionTexture->RenderScal( 
-		p2DRender, 
-		pointRevisedHyperlinkMarkPosition, 
-		dwAlpha, 
-		fRevisedHyperlinkMarkPositionTextureSizeRatio, 
+	m_pHyperlinkMarkPositionTexture->RenderScal(
+		p2DRender,
+		pointRevisedHyperlinkMarkPosition,
+		dwAlpha,
+		fRevisedHyperlinkMarkPositionTextureSizeRatio,
 		fRevisedHyperlinkMarkPositionTextureSizeRatio );
 }
 //-----------------------------------------------------------------------------
@@ -1499,32 +1499,32 @@ void CWndMapEx::RenderPlayerAndPartyPlayerPosition( C2DRender* p2DRender )
 			{
 				if( m_pPartyPCArrowTexture )
 				{
-					RenderPlayerPosition( 
-						p2DRender, 
-						m_pPartyPCArrowTexture, 
-						g_Party.GetPos( i ), 
-						g_Party.GetPos( i ) + D3DXVECTOR3( 0.0F, 0.0F, -1.0F ), 
-						CPlayerDataCenter::GetInstance()->GetPlayerString( g_Party.m_aMember[ i ].m_uPlayerId ), 
+					RenderPlayerPosition(
+						p2DRender,
+						m_pPartyPCArrowTexture,
+						g_Party.GetPos( i ),
+						g_Party.GetPos( i ) + D3DXVECTOR3( 0.0F, 0.0F, -1.0F ),
+						CPlayerDataCenter::GetInstance()->GetPlayerString( g_Party.m_aMember[ i ].m_uPlayerId ),
 						0xffffff7f );
 				}
 			}
 		}
 	}
 
-	RenderPlayerPosition( 
-		p2DRender, 
-		m_pPCArrowTexture, 
-		g_pPlayer->GetPos(), 
-		g_Neuz.m_camera.m_vPos, 
-		g_pPlayer->GetName(), 
+	RenderPlayerPosition(
+		p2DRender,
+		m_pPCArrowTexture,
+		g_pPlayer->GetPos(),
+		g_Neuz.m_camera.m_vPos,
+		g_pPlayer->GetName(),
 		0xff7fff7f );
 }
 //-----------------------------------------------------------------------------
-void CWndMapEx::RenderPlayerPosition( C2DRender* p2DRender, 
-									 CTexture* pArrowTexture, 
-									 const D3DXVECTOR3& vPlayerPosition, 
-									 const D3DXVECTOR3& vCameraPosition, 
-									 const CString& strName, 
+void CWndMapEx::RenderPlayerPosition( C2DRender* p2DRender,
+									 CTexture* pArrowTexture,
+									 const D3DXVECTOR3& vPlayerPosition,
+									 const D3DXVECTOR3& vCameraPosition,
+									 const CString& strName,
 									 DWORD dwNameColor )
 {
 	if( pArrowTexture == NULL )
@@ -1548,19 +1548,19 @@ void CWndMapEx::RenderPlayerPosition( C2DRender* p2DRender,
 	D3DXVec3Cross( &vAxis, &vDatumLine, &vView );
 	FLOAT fResultRadian = ( vAxis.y >= 0.0F ) ? acosf( fTheta ) : -acosf( fTheta );
 	CPoint pointRevisedPCArrowPosition( 0, 0 );
-	FLOAT fRevisedPCArrowTextureSizeRatio = CalculateMapIconStartPosition( 
-		pointRevisedPCArrowPosition, 
-		static_cast< FLOAT >( pointConvertedPosition.x ), 
-		static_cast< FLOAT >( pointConvertedPosition.y ), 
-		pArrowTexture, 
+	FLOAT fRevisedPCArrowTextureSizeRatio = CalculateMapIconStartPosition(
+		pointRevisedPCArrowPosition,
+		static_cast< FLOAT >( pointConvertedPosition.x ),
+		static_cast< FLOAT >( pointConvertedPosition.y ),
+		pArrowTexture,
 		PC_ARROW_POSITION_TEXTURE_SIZE_RATIO );
-	pArrowTexture->RenderRotate( 
-		p2DRender, 
-		pointRevisedPCArrowPosition, 
-		fResultRadian, 
-		TRUE, 
-		255, 
-		fRevisedPCArrowTextureSizeRatio, 
+	pArrowTexture->RenderRotate(
+		p2DRender,
+		pointRevisedPCArrowPosition,
+		fResultRadian,
+		TRUE,
+		255,
+		fRevisedPCArrowTextureSizeRatio,
 		fRevisedPCArrowTextureSizeRatio );
 
 	// Draw name
@@ -1621,26 +1621,26 @@ void CWndMapEx::RenderMapMonsterInformation( C2DRender* p2DRender )
 		}
 
 		CRect rectRevisedMonsterIconPosition( 0, 0, 0, 0 );
-		ReviseScriptRectInformation( 
-			rectRevisedMonsterIconPosition, 
+		ReviseScriptRectInformation(
+			rectRevisedMonsterIconPosition,
 			pMapMonsterInformation->GetIconPositionRect() );
 
 		if( i == m_nSelectedMonsterIconIndex )
 		{
-			pMonsterIconTexture->RenderScal( 
-				p2DRender, 
-				CPoint( rectRevisedMonsterIconPosition.left, rectRevisedMonsterIconPosition.top ), 
-				255, 
-				m_fRevisedMapSizeRatio, 
+			pMonsterIconTexture->RenderScal(
+				p2DRender,
+				CPoint( rectRevisedMonsterIconPosition.left, rectRevisedMonsterIconPosition.top ),
+				255,
+				m_fRevisedMapSizeRatio,
 				m_fRevisedMapSizeRatio );
 		}
 		else
 		{
-			pMonsterIconTexture->RenderScal( 
-				p2DRender, 
-				CPoint( rectRevisedMonsterIconPosition.left, rectRevisedMonsterIconPosition.top ), 
-				150, 
-				m_fRevisedMapSizeRatio, 
+			pMonsterIconTexture->RenderScal(
+				p2DRender,
+				CPoint( rectRevisedMonsterIconPosition.left, rectRevisedMonsterIconPosition.top ),
+				150,
+				m_fRevisedMapSizeRatio,
 				m_fRevisedMapSizeRatio );
 		}
 	}
@@ -1676,35 +1676,35 @@ void CWndMapEx::RenderRainbowNPCInformation( C2DRender* p2DRender )
 		CRect rectRevisedRainbowNPCPosition( 0, 0, 0, 0 );
 		if( m_dwSelectedMapID == MCD_MADRIGAL )
 		{
-			ReviseScriptRectInformation( 
-				rectRevisedRainbowNPCPosition, 
+			ReviseScriptRectInformation(
+				rectRevisedRainbowNPCPosition,
 				pRainbowNPCInformation->GetWorldPositionRect() );
-			pRainbowNPCTexture->RenderScal( 
-				p2DRender, 
-				CPoint( rectRevisedRainbowNPCPosition.left, rectRevisedRainbowNPCPosition.top ), 
-				255, 
-				m_fRevisedMapSizeRatio, 
+			pRainbowNPCTexture->RenderScal(
+				p2DRender,
+				CPoint( rectRevisedRainbowNPCPosition.left, rectRevisedRainbowNPCPosition.top ),
+				255,
+				m_fRevisedMapSizeRatio,
 				m_fRevisedMapSizeRatio );
 		}
 		else if( m_dwSelectedMapID == pRainbowNPCInformation->GetMapID() )
 		{
-			ReviseScriptRectInformation( 
-				rectRevisedRainbowNPCPosition, 
+			ReviseScriptRectInformation(
+				rectRevisedRainbowNPCPosition,
 				pRainbowNPCInformation->GetRegionPositionRect() );
-			pRainbowNPCTexture->RenderScal( 
-				p2DRender, 
-				CPoint( rectRevisedRainbowNPCPosition.left, rectRevisedRainbowNPCPosition.top ), 
-				255, 
-				m_fRevisedMapSizeRatio, 
+			pRainbowNPCTexture->RenderScal(
+				p2DRender,
+				CPoint( rectRevisedRainbowNPCPosition.left, rectRevisedRainbowNPCPosition.top ),
+				255,
+				m_fRevisedMapSizeRatio,
 				m_fRevisedMapSizeRatio );
 		}
 	}
 }
 //-----------------------------------------------------------------------------
-FLOAT CWndMapEx::CalculateMapIconRectFromPoint( CRect& rectDestinationIcon, 
-											    FLOAT fIconPositionX, 
-												FLOAT fIconPositionY, 
-												const CTexture* const pIconTexture, 
+FLOAT CWndMapEx::CalculateMapIconRectFromPoint( CRect& rectDestinationIcon,
+												FLOAT fIconPositionX,
+												FLOAT fIconPositionY,
+												const CTexture* const pIconTexture,
 												FLOAT fIconSizeRatio )
 {
 	if( pIconTexture == NULL )
@@ -1717,36 +1717,36 @@ FLOAT CWndMapEx::CalculateMapIconRectFromPoint( CRect& rectDestinationIcon,
 	FLOAT fRevisedIconSizeY = static_cast< FLOAT >( pIconTexture->m_size.cy ) * fRevisedIconSizeRatio;
 	FLOAT fRevisedIconStartPositionX = fIconPositionX - ( fRevisedIconSizeX * 0.5f );
 	FLOAT fRevisedIconStartPositionY = fIconPositionY - ( fRevisedIconSizeY * 0.5f );
-	rectDestinationIcon.SetRect( 
-		FtoInt( fRevisedIconStartPositionX ), 
-		FtoInt( fRevisedIconStartPositionY ), 
-		FtoInt( fRevisedIconStartPositionX + fRevisedIconSizeX ), 
+	rectDestinationIcon.SetRect(
+		FtoInt( fRevisedIconStartPositionX ),
+		FtoInt( fRevisedIconStartPositionY ),
+		FtoInt( fRevisedIconStartPositionX + fRevisedIconSizeX ),
 		FtoInt( fRevisedIconStartPositionY + fRevisedIconSizeY ) );
 	return fRevisedIconSizeRatio;
 }
 //-----------------------------------------------------------------------------
-FLOAT CWndMapEx::CalculateMapIconStartPosition( CPoint& pointDestinationPosition, 
-											    FLOAT fIconPositionX, 
-												FLOAT fIconPositionY, 
-												const CTexture* const pIconTexture, 
+FLOAT CWndMapEx::CalculateMapIconStartPosition( CPoint& pointDestinationPosition,
+												FLOAT fIconPositionX,
+												FLOAT fIconPositionY,
+												const CTexture* const pIconTexture,
 												FLOAT fIconSizeRatio )
 {
 	FLOAT fRevisedIconSizeRatio = fIconSizeRatio * m_fRevisedMapSizeRatio;
 	FLOAT fRevisedIconSizeX = static_cast< FLOAT >( pIconTexture->m_size.cx ) * fRevisedIconSizeRatio;
 	FLOAT fRevisedIconSizeY = static_cast< FLOAT >( pIconTexture->m_size.cy ) * fRevisedIconSizeRatio;
 
-	pointDestinationPosition.SetPoint(	FtoInt( fIconPositionX - ( fRevisedIconSizeX * 0.5f ) ), 			//gmpbigsun( 20110417 ) : static_cast< int > ===> FtoInt 
-										FtoInt( fIconPositionY - ( fRevisedIconSizeY * 0.5f ) ) ); 
+	pointDestinationPosition.SetPoint(	FtoInt( fIconPositionX - ( fRevisedIconSizeX * 0.5f ) ), 			//gmpbigsun( 20110417 ) : static_cast< int > ===> FtoInt
+										FtoInt( fIconPositionY - ( fRevisedIconSizeY * 0.5f ) ) );
 
 	return fRevisedIconSizeRatio;
 }
 
 
 //-----------------------------------------------------------------------------
-FLOAT CWndMapEx::CalculateQuestIconStartPosition(	CPoint&					ptDestinationPosition, 
-													float					fIconPositionX, 
-													float					fIconPositionY, 
-													const CTexture* const	pIconTexture, 
+FLOAT CWndMapEx::CalculateQuestIconStartPosition(	CPoint&					ptDestinationPosition,
+													float					fIconPositionX,
+													float					fIconPositionY,
+													const CTexture* const	pIconTexture,
 													float					fIconSizeRatio )
 {
 	if( NULL == pIconTexture )
@@ -1759,7 +1759,7 @@ FLOAT CWndMapEx::CalculateQuestIconStartPosition(	CPoint&					ptDestinationPosit
 	FLOAT fRevisedIconSizeX( static_cast< float >( pIconTexture->m_size.cx ) * fRevisedIconSizeRatio );	// Icon width * map ratio
 	FLOAT fRevisedIconSizeY( static_cast< float >( pIconTexture->m_size.cy ) * fRevisedIconSizeRatio ); // Icon height * map ratio
 
-	ptDestinationPosition.SetPoint(	FtoInt( fIconPositionX - ( fRevisedIconSizeX * 0.5f ) ),		
+	ptDestinationPosition.SetPoint(	FtoInt( fIconPositionX - ( fRevisedIconSizeX * 0.5f ) ),
 									FtoInt( fIconPositionY - ( fRevisedIconSizeY ) ) );					// Make the start position be at the very bottom of the icon... requested by design team
 
 	return fRevisedIconSizeRatio;
@@ -1767,12 +1767,12 @@ FLOAT CWndMapEx::CalculateQuestIconStartPosition(	CPoint&					ptDestinationPosit
 
 
 //-----------------------------------------------------------------------------
-const D3DXVECTOR3& CWndMapEx::ConvertPosition( D3DXVECTOR3& vDestination, 
-											   const D3DXVECTOR3& vSource, 
+const D3DXVECTOR3& CWndMapEx::ConvertPosition( D3DXVECTOR3& vDestination,
+											   const D3DXVECTOR3& vSource,
 											   BYTE byLocationID )
 {
 	CRect rectLocationRealPosition = prj.m_MapInformationManager.FindRealPosition( byLocationID );
-	FLOAT fLocationRealPositionX1 = static_cast< FLOAT >( rectLocationRealPosition.left );	
+	FLOAT fLocationRealPositionX1 = static_cast< FLOAT >( rectLocationRealPosition.left );
 	FLOAT fLocationRealPositionY1 = static_cast< FLOAT >( rectLocationRealPosition.top );
 	FLOAT fLocationRealPositionX2 = static_cast< FLOAT >( rectLocationRealPosition.right );
 	FLOAT fLocationRealPositionY2 = static_cast< FLOAT >( rectLocationRealPosition.bottom );
@@ -1786,8 +1786,8 @@ const D3DXVECTOR3& CWndMapEx::ConvertPosition( D3DXVECTOR3& vDestination,
 	return vDestination;
 }
 //-----------------------------------------------------------------------------
-const D3DXVECTOR3& CWndMapEx::ReconvertPosition( D3DXVECTOR3& vDestination, 
-												 const D3DXVECTOR3& vSource, 
+const D3DXVECTOR3& CWndMapEx::ReconvertPosition( D3DXVECTOR3& vDestination,
+												 const D3DXVECTOR3& vSource,
 												 BYTE byLocationID )
 {
 	CRect rectLocationRealPosition = prj.m_MapInformationManager.FindRealPosition( byLocationID );
@@ -1803,7 +1803,7 @@ const D3DXVECTOR3& CWndMapEx::ReconvertPosition( D3DXVECTOR3& vDestination,
 	return vDestination;
 }
 //-----------------------------------------------------------------------------
-const CRect& CWndMapEx::ReviseScriptRectInformation( CRect& rectDestination, 
+const CRect& CWndMapEx::ReviseScriptRectInformation( CRect& rectDestination,
 													 const CRect& rectSource )
 {
 	// The original position data in the script is all written based on a 1280 * 960 resolution
@@ -1903,7 +1903,7 @@ BOOL CWndMapEx::ScanQuest( )
 
 	//Collect quests that are start-in progress-awaiting completion, for all quests
 	//Must be called when the level changes.
-	
+
 	QuestProp* pQuestProp = NULL;
 	int nTotalSize = prj.m_aPropQuest.GetSize();
 	for( int i = 0; i < nTotalSize; ++i )
@@ -1930,31 +1930,31 @@ BOOL CWndMapEx::ScanQuest( )
 					m_mapMyQuestForEmoticon.insert( std::map<int, int>::value_type( nQuest, eState_Complete ) );
 					continue;
 				}
-				else 
+				else
 				{
 					//In progress
 					bProcessing = TRUE;
 				}
 			}
-			
+
 			if( pQuest == NULL && bComplete == FALSE )
 			{
 				//Does it meet the start conditions?
-				if( __IsBeginQuestCondition( g_pPlayer, nQuest ) ) 
+				if( __IsBeginQuestCondition( g_pPlayer, nQuest ) )
 				{
 					//Can start
 					m_mapMyQuestForEmoticon.insert( std::map<int,int>::value_type( nQuest, eState_PossibleStart ) );
 					continue;
 				}
 			}
-			
+
 			if( bProcessing )
 			{
 				//In progress
 				m_mapMyQuestForEmoticon.insert( std::map<int,int>::value_type( nQuest, eState_Progress ) );
 				continue;
 			}
-		
+
 		}
 	}
 
@@ -1981,11 +1981,11 @@ BYTE CWndMapEx::GetMapLocationIDFromWorldID( const DWORD dwWorldID )
 		case WI_INSTANCE_RUSTIA:			return DUNGEON_RUSTIA_1;
 		case WI_INSTANCE_RUSTIA_1:			return DUNGEON_RUSTIA_2;
 		case WI_INSTANCE_KALGAS:			return DUNGEON_KALGAS;
-		case WI_DUNGEON_FL_MAS:				return DUNGEON_MASDUNGEON;		
-		case WI_DUNGEON_DA_DK:				return DUNGEON_DEKANES;			
+		case WI_DUNGEON_FL_MAS:				return DUNGEON_MASDUNGEON;
+		case WI_DUNGEON_DA_DK:				return DUNGEON_DEKANES;
 		case WI_DUNGEON_SA_TA:				return DUNGEON_IBLESS;
 
-		case WI_INSTANCE_UPRESIA:			return DUNGEON_UPRESIA;		
+		case WI_INSTANCE_UPRESIA:			return DUNGEON_UPRESIA;
 		case WI_INSTANCE_UPRESIA_1:			return DUNGEON_UPRESIA_1;
 		case WI_INSTANCE_HERNEOS:			return DUNGEON_HERNEOS;
 		case WI_INSTANCE_HERNEOS_1:			return DUNGEON_HERNEOS_1;
@@ -2004,7 +2004,7 @@ BYTE CWndMapEx::GetMapLocationIDFromWorldID( const DWORD dwWorldID )
 
 		default:
 			break;
-	}	
+	}
 
 	return CONT_NODATA;
 }
@@ -2020,23 +2020,23 @@ bool CWndMapEx::GetQuestEmoticonPosition( D3DXVECTOR3& vPos, DWORD& dwWorldID, c
 {
 	switch( nQuestState )
 	{
-	case eState_PossibleStart:		
+	case eState_PossibleStart:
 		{
 			vPos.x		= pQuestProp->m_kBeginNpcData.m_fGoalPositionX;
 			vPos.z		= pQuestProp->m_kBeginNpcData.m_fGoalPositionZ;
 			dwWorldID	= pQuestProp->m_kBeginNpcData.m_dwGoalWorldID;
 		}
 		break;
-	
-	case eState_Progress:		
-	case eState_Complete:		
+
+	case eState_Progress:
+	case eState_Complete:
 		{
 			vPos.x		= pQuestProp->m_MeetCharacterGoalData.m_fGoalPositionX;
 			vPos.z		= pQuestProp->m_MeetCharacterGoalData.m_fGoalPositionZ;
 			dwWorldID	= pQuestProp->m_kBeginNpcData.m_dwGoalWorldID;
 		}
 		break;
-	
+
 	default:
 		{
 			FLASSERT( 0 );
@@ -2159,10 +2159,10 @@ void CWndMapEx::RenderQuestEmoticon( C2DRender* p2DRender )
 
 		ConvertPosition( vConvertedPosition, vPosition, m_bySelectedMapLocationID );
 
-		FLOAT fRevisedSizeRatio = CalculateQuestIconStartPosition(	pointRevisedNPCPosition, 
-																	vConvertedPosition.x, 
-																	vConvertedPosition.z, 
-																	m_pNPCPositionTexture, 
+		FLOAT fRevisedSizeRatio = CalculateQuestIconStartPosition(	pointRevisedNPCPosition,
+																	vConvertedPosition.x,
+																	vConvertedPosition.z,
+																	m_pNPCPositionTexture,
 																	NPC_POSITION_TEXTURE_SIZE_RATIO );
 
 		nTexIndex			= nQuestState + 23;

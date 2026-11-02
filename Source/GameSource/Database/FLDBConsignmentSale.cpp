@@ -55,7 +55,7 @@ bool		FLDBConsignmentSale::checkCondition( const nsConsignmentSale::FLPacketWDB_
 
 	//Check grade
 	size_t i = 0;
-	for( ; i < FLPacketWDB_SearchReq::GRADE_MULTI_CHECK_MAX; ++i ) 
+	for( ; i < FLPacketWDB_SearchReq::GRADE_MULTI_CHECK_MAX; ++i )
 	{
 		if( req.m_arrGrade[ i ]	== ITEM_GRADE_NONE )
 			continue;
@@ -103,7 +103,7 @@ void FLDBConsignmentSale::_SearchItemList( nsConsignmentSale::FLPacketWDB_Search
 
 	o_ack.m_vecSaleInfoList.reserve( ONE_PAGE_MAX );
 
-	
+
 	std::vector< UINT64 > vec;
 	vec.reserve( COUNT_MAX );
 
@@ -199,7 +199,7 @@ void FLDBConsignmentSale::tryGetRegistedCount_AndSendRegistedCount( const DPID d
 	const FLRegistCount & kRegistCount = it->second;
 	ack.m_dwDefaultRegistModeCount	= kRegistCount.arrCount[ DEFAULT_REGIST_MODE ];
 	ack.m_dwItemRegistModeCount		= kRegistCount.arrCount[ ITEM_REGIST_MODE ];
-	CDPTrans::GetInstance()->SendPacket( dpid, &ack );	
+	CDPTrans::GetInstance()->SendPacket( dpid, &ack );
 	return;
 }
 
@@ -354,7 +354,7 @@ bool FLDBConsignmentSale::addItem( const FLSaleInfo & kSaleInfo )
 	m_mapSorted_Price.insert(std::make_pair( FLIntKey( kSaleInfo.u64ItemInstanceSRL, kSaleInfo.nPrice ), kSaleInfo.u64ItemInstanceSRL ) );
 	m_mapSorted_OnePrice.insert(std::make_pair( FLOnePriceKey( kSaleInfo.u64ItemInstanceSRL, kSaleInfo.nPrice, kSaleInfo.kItemElem.m_nItemNum ), kSaleInfo.u64ItemInstanceSRL ) );
 	m_mapSorted_AbilityOption.insert(std::make_pair( FLIntKey( kSaleInfo.u64ItemInstanceSRL, kSaleInfo.nAbilityOption ), kSaleInfo.u64ItemInstanceSRL ) );
-	
+
 	return true;
 }
 
@@ -461,4 +461,3 @@ FLDBConsignmentSale::FLSaleInfo & FLDBConsignmentSale::FLSaleInfo::operator=( co
 	kItemElem				= r.kItemElem;
 	return *this;
 }
-

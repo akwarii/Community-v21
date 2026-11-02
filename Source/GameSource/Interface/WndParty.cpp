@@ -13,17 +13,17 @@
 
 CWndParty::CWndParty()
 
-{ 
+{
 	m_WndPartyChangeTroup = NULL;
 	m_pWndPartyQuick = NULL;			//sun: 8th: Party window related changes Neuz
 	FLINFO_LOG( PROGRAM_NAME, _T( "CWndParty::CWndParty()" ) );
-} 
-CWndParty::~CWndParty() 
-{ 
+}
+CWndParty::~CWndParty()
+{
 	SAFE_DELETE( m_WndPartyChangeTroup );
 
 	DeleteDeviceObjects();
-} 
+}
 void CWndParty::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 {
 	FLINFO_LOG( PROGRAM_NAME, _T( "IN" ) );
@@ -51,8 +51,8 @@ void CWndParty::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 
 	FLINFO_LOG( PROGRAM_NAME, _T( "OUT" ) );
 }
-void CWndParty::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndParty::OnDraw( C2DRender* p2DRender )
+{
 	if( g_Party.GetSizeofMember() < 2 )
 	{
 		m_pWndLeave->EnableWindow( FALSE );
@@ -83,7 +83,7 @@ void CWndParty::OnDraw( C2DRender* p2DRender )
 	{
 		strTemp.Format("%s",prj.GetText(TID_GAME_PARTY1));
 	}
-	else 
+	else
 	{
 		if( 0 == strlen( g_Party.m_sParty ) )
 			strTemp.Format("%s",prj.GetText(TID_GAME_PARTY2));
@@ -95,7 +95,7 @@ void CWndParty::OnDraw( C2DRender* p2DRender )
 	strTemp.Format("%d",g_Party.m_nLevel);
 	pWndStatic = (CWndStatic*)GetDlgItem( WIDC_LEVEL );
 	pWndStatic->SetTitle(strTemp);
-	
+
 	if( g_Party.m_nLevel >= 10 )
 	{
 		strTemp.Format("%.2f %%", (float)g_Party.m_nExp * 100 / (float)( ( ( 50 + g_Party.GetLevel() ) * g_Party.GetLevel() / 13 ) * 10 ));
@@ -118,7 +118,7 @@ void CWndParty::OnDraw( C2DRender* p2DRender )
 
 	// Update item/EXP distribution method state
 	CWndButton* pWndButton;
-	switch( g_Party.m_nTroupsShareExp) 
+	switch( g_Party.m_nTroupsShareExp)
 	{
 	case 0:
 		{
@@ -145,7 +145,7 @@ void CWndParty::OnDraw( C2DRender* p2DRender )
 		}
 		break;
 	}
-	switch(g_Party.m_nTroupeShareItem) 
+	switch(g_Party.m_nTroupeShareItem)
 	{
 	case 0:
 		{
@@ -196,14 +196,14 @@ void CWndParty::OnDraw( C2DRender* p2DRender )
 		}
 		break;
 	}
-} 
-void CWndParty::OnInitialUpdate() 
-{ 
+}
+void CWndParty::OnInitialUpdate()
+{
 	FLINFO_LOG( PROGRAM_NAME, _T( "IN" ) );
 
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 	m_pWndLeave = (CWndButton*)GetDlgItem( WIDC_LEAVE );
 	m_pWndChange = (CWndButton*)GetDlgItem( WIDC_CHANGE );
 	m_pWndTransfer = (CWndButton*)GetDlgItem( WIDC_BUTTON1 );
@@ -219,7 +219,7 @@ void CWndParty::OnInitialUpdate()
 		m_pBtnPartyQuick->EnableWindow( FALSE );		//sun: 8th: Party window related changes Neuz
 	}
 	m_pWndChange->EnableWindow( FALSE );
-	
+
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
 
 	if(pWndTabCtrl)
@@ -238,12 +238,12 @@ void CWndParty::OnInitialUpdate()
 	m_wndPartySkill.Create( WBS_CHILD | WBS_NOFRAME | WBS_NODRAWFRAME , rect, pWndTabCtrl, APP_PARTY_SKILL );
 
 	WTCITEM tabTabItem;
-	
+
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 	tabTabItem.pszText = prj.GetText(TID_APP_INFOMATION);//"Info";
 	tabTabItem.pWndBase = &m_wndPartyInfo;
 	pWndTabCtrl->InsertItem( 0, &tabTabItem );
-	
+
 	tabTabItem.pszText = prj.GetText(TID_APP_SKILL);//"Skill";
 	tabTabItem.pWndBase = &m_wndPartySkill;
 	pWndTabCtrl->InsertItem( 1, &tabTabItem );
@@ -251,53 +251,53 @@ void CWndParty::OnInitialUpdate()
 	MoveParentCenter();
 
 	FLINFO_LOG( PROGRAM_NAME, _T( "OUT" ) );
-} 
+}
 // The window opens when this function is called for the first time.
-BOOL CWndParty::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndParty::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	FLINFO_LOG( PROGRAM_NAME, _T( "IN" ) );
 	BOOL bFlag = CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PARTY, 0, CPoint( 0, 0 ), pWndParent );
 	FLINFO_LOG( PROGRAM_NAME, _T( "OUT" ) );
 
 	// Open the window with the resource set in Daisy.
 	return bFlag;
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndParty::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndParty::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndParty::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndParty::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndParty::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndParty::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndParty::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	if( nID == WIDC_LEAVE ) 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndParty::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndParty::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	if( nID == WIDC_LEAVE )
 	{ // Leave was pressed...
 		if( g_pPlayer->m_nDuel == 2 )		// Cannot leave during a party duel.
 		{
 			DWORD dwText = TID_GAME_PPVP_LEAVE;
 			g_WndMng.PutString( prj.GetText( dwText ), NULL, prj.GetTextColor( dwText ) );
-		} 
+		}
 		else
 		{
-			if(m_wndPartyInfo.m_nSelected!=-1) 
+			if(m_wndPartyInfo.m_nSelected!=-1)
 			{
 				u_long  nLeaveMember = g_Party.m_aMember[m_wndPartyInfo.m_nSelected].m_uPlayerId; //ID of the one to be kicked
 				// Leave here
@@ -349,7 +349,7 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						if( g_pPlayer->m_nDuel == 2 )	// Cannot change the party leader during a party duel
 							g_WndMng.PutString( prj.GetText( TID_PK_NOCHANGE_PARTYLEADER ), NULL, prj.GetTextColor( TID_PK_NOCHANGE_PARTYLEADER ) );
 						else
-							g_DPlay.SendPartyChangeLeader( g_pPlayer->m_idPlayer, nLeadMember );						
+							g_DPlay.SendPartyChangeLeader( g_pPlayer->m_idPlayer, nLeadMember );
 					}
 					else
 					{
@@ -403,10 +403,10 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		{
 			// The EXP distribution method belongs to an Advanced Party
 			int nTroupsShareExp = g_Party.m_nTroupsShareExp;
-			
+
 			if(nID==WIDC_EXP_SHARE) nTroupsShareExp   = 0;
 			else if(nID==WIDC_RADIO6) nTroupsShareExp = 1;
-			
+
 			if( nTroupsShareExp == 2 )
 			{
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0004) ) );
@@ -426,13 +426,13 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		if(nID==WIDC_ITEM_SHARE) nTroupeShareItem  = 0;
 		else if(nID==WIDC_RADIO2) nTroupeShareItem = 1;
 		else if(nID==WIDC_RADIO3) nTroupeShareItem = 2;
-		else if(nID==WIDC_RADIO4) nTroupeShareItem = 3;		
+		else if(nID==WIDC_RADIO4) nTroupeShareItem = 3;
 
 		if( nTroupeShareItem != g_Party.m_nTroupeShareItem )
 		{
 			// Send
 			g_DPlay.SendChangeShareItem( nTroupeShareItem );
-			
+
 		}
 	}
 	else
@@ -441,7 +441,7 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0008) ) );
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 
@@ -474,27 +474,27 @@ BOOL CWndParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 //---------------------------------------------------------------------------------------------
 // Constructor
 //---------------------------------------------------------------------------------------------
-CWndPartyInfo::CWndPartyInfo() 
+CWndPartyInfo::CWndPartyInfo()
 :	m_nSelected( -1 )
 ,	m_pVBGauge( NULL )
-,	m_pGauEmptyNormal( NULL ) 
+,	m_pGauEmptyNormal( NULL )
 ,	m_pGauFillNormal( NULL )
-{ 
-} 
+{
+}
 
 
 //---------------------------------------------------------------------------------------------
 // Destructor
 //---------------------------------------------------------------------------------------------
-CWndPartyInfo::~CWndPartyInfo() 
-{ 
+CWndPartyInfo::~CWndPartyInfo()
+{
 	DeleteDeviceObjects();
-} 
+}
 
 //---------------------------------------------------------------------------------------------
 // Restore device objects
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 HRESULT CWndPartyInfo::RestoreDeviceObjects()
 {
@@ -510,7 +510,7 @@ HRESULT CWndPartyInfo::RestoreDeviceObjects()
 //---------------------------------------------------------------------------------------------
 // Invalidate device objects
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 HRESULT CWndPartyInfo::InvalidateDeviceObjects()
 {
@@ -524,7 +524,7 @@ HRESULT CWndPartyInfo::InvalidateDeviceObjects()
 //---------------------------------------------------------------------------------------------
 // Delete device objects
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 HRESULT CWndPartyInfo::DeleteDeviceObjects()
 {
@@ -538,22 +538,22 @@ HRESULT CWndPartyInfo::DeleteDeviceObjects()
 //---------------------------------------------------------------------------------------------
 // Initialization
 // param	: parent window, window ID
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
-BOOL CWndPartyInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndPartyInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PARTY_INFO, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
 
 //---------------------------------------------------------------------------------------------
 // Initialize update
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
-void CWndPartyInfo::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndPartyInfo::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	RestoreDeviceObjects();
 
@@ -574,13 +574,13 @@ void CWndPartyInfo::OnInitialUpdate()
 
 	Move( point );
 	MoveParentCenter();
-} 
+}
 
 
 //---------------------------------------------------------------------------------------------
 // Outline check
 // param	: void
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndPartyInfo::CheckSummary()
 {
@@ -602,20 +602,20 @@ BOOL CWndPartyInfo::CheckSummary()
 //---------------------------------------------------------------------------------------------
 // Get color according to state
 // param	: member, member index
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 DWORD CWndPartyInfo::GetFillColorofStatus( CMover* pMember, UINT nMemberIndex )
 {
-	PFLCOLOR_WNDPARTYINFO	pColorPartyInfo( g_FLColorManager->GetWndPartyInfo() ); 
+	PFLCOLOR_WNDPARTYINFO	pColorPartyInfo( g_FLColorManager->GetWndPartyInfo() );
 	DWORD					dwFillColor( pColorPartyInfo->m_stStatusBoxFill_Normal.GetColor() );	// Default
 
 	if( IsValidObj( pMember ) )
 	{
-		if( pMember->GetHitPoint() == 0 ) 
+		if( pMember->GetHitPoint() == 0 )
 			dwFillColor = pColorPartyInfo->m_stStatusBoxFill_Die.GetColor();						// Dead
-		else 
+		else
 		{
-			if( pMember->GetMaxHitPoint() > 0 && ( (FLOAT)pMember->GetHitPoint() ) / ( (FLOAT)pMember->GetMaxHitPoint() ) <.1f ) 
+			if( pMember->GetMaxHitPoint() > 0 && ( (FLOAT)pMember->GetHitPoint() ) / ( (FLOAT)pMember->GetMaxHitPoint() ) <.1f )
 				dwFillColor = pColorPartyInfo->m_stStatusBoxFill_LowHP.GetColor();					// Low HP
 		}
 	}
@@ -623,7 +623,7 @@ DWORD CWndPartyInfo::GetFillColorofStatus( CMover* pMember, UINT nMemberIndex )
 	{
 		dwFillColor = pColorPartyInfo->m_stStatusBoxFill_NotFoundFromAround.GetColor();				// Not nearby
 
-		if( g_Party.m_aMember[nMemberIndex].m_bRemove ) 
+		if( g_Party.m_aMember[nMemberIndex].m_bRemove )
 			dwFillColor = pColorPartyInfo->m_stStatusBoxFill_Disconnect.GetColor();
 	}
 
@@ -634,7 +634,7 @@ DWORD CWndPartyInfo::GetFillColorofStatus( CMover* pMember, UINT nMemberIndex )
 //---------------------------------------------------------------------------------------------
 // Draw status box
 // param	: renderer, member, member index, height start position
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndPartyInfo::DrawStatusBox( C2DRender* p2DRender, CMover* pMember, UINT nMemberIndex, UINT nPosY )
 {
@@ -644,8 +644,8 @@ void CWndPartyInfo::DrawStatusBox( C2DRender* p2DRender, CMover* pMember, UINT n
 	CRect					rtBox( byBoxPosX, nPosY, byBoxPosX + byBoxSideSize, nPosY + byBoxSideSize );
 
 	// Draw outline
-	PFLCOLOR_WNDPARTYINFO	pColorPartyInfo( g_FLColorManager->GetWndPartyInfo() ); 
-	p2DRender->RenderFillRect( rtBox, pColorPartyInfo->m_stStatusBoxOutLine.GetColor() );	
+	PFLCOLOR_WNDPARTYINFO	pColorPartyInfo( g_FLColorManager->GetWndPartyInfo() );
+	p2DRender->RenderFillRect( rtBox, pColorPartyInfo->m_stStatusBoxOutLine.GetColor() );
 
 	rtBox.left		= rtBox.left	+ 1;
 	rtBox.top		= rtBox.top		+ 1;
@@ -661,21 +661,21 @@ void CWndPartyInfo::DrawStatusBox( C2DRender* p2DRender, CMover* pMember, UINT n
 //---------------------------------------------------------------------------------------------
 // Draw member info
 // param	: renderer, member, height start position
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT nMemberIndex, UINT nPosY )
 {
-	PFLCOLOR_WNDPARTYINFO		pColorPartyInfo( g_FLColorManager->GetWndPartyInfo() ); 
+	PFLCOLOR_WNDPARTYINFO		pColorPartyInfo( g_FLColorManager->GetWndPartyInfo() );
 	PFONTCOLOR_WNDPARTYINFO		pFontColorWndPartyInfo = g_WndFontColorManager->GetWndPartyInfo();
 
 	CString						strName( _T("") );
 	CString						strTemp( _T("") );
 	CString						strClass( _T("") );
 
-	DWORD						dwTextColor( m_dwColor );	
+	DWORD						dwTextColor( m_dwColor );
 	BOOL						bSummary( CheckSummary() );
 
-	static const int			nString1st_PosX( 30 );				
+	static const int			nString1st_PosX( 30 );
 	static const int			nString2nd_PosX( 80 );
 	static const int			nString3rd_PosX( 120 );
 	static const int			nString4th_PosX( 210 );
@@ -683,21 +683,21 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 	static const BYTE			byPlayerNameMaxCount( 8 );
 
 	// Check leader
-	if( g_Party.IsLeader( g_Party.m_aMember[nMemberIndex].m_uPlayerId ) ) 
+	if( g_Party.IsLeader( g_Party.m_aMember[nMemberIndex].m_uPlayerId ) )
 	{
-		strClass = prj.GetText( TID_GAME_LEADER );	
+		strClass = prj.GetText( TID_GAME_LEADER );
 		dwTextColor = pFontColorWndPartyInfo->m_stLeader.GetFontColor();
 	}
 	else
-		strClass = prj.GetText( TID_GAME_MEMBER );	
+		strClass = prj.GetText( TID_GAME_MEMBER );
 
 	if( IsValidObj(pMember) )
 	{
-		if( pMember->GetHitPoint() == 0 ) 
+		if( pMember->GetHitPoint() == 0 )
 			dwTextColor = pColorPartyInfo->m_stStatusBoxFill_Die.GetColor();						// Dead
-		else 
+		else
 		{
-			if( pMember->GetMaxHitPoint() > 0 && ( (FLOAT)pMember->GetHitPoint() ) / ( (FLOAT)pMember->GetMaxHitPoint() ) <.1f ) 
+			if( pMember->GetMaxHitPoint() > 0 && ( (FLOAT)pMember->GetHitPoint() ) / ( (FLOAT)pMember->GetMaxHitPoint() ) <.1f )
 				dwTextColor = pColorPartyInfo->m_stStatusBoxFill_LowHP.GetColor();					// Low HP
 		}
 
@@ -706,7 +706,7 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 			strTemp.Format( "%d%s", pMember->GetLevel(), prj.GetText( TID_GAME_TOOLTIP_MARK_MASTER ) );
 		else if( MAX_MASTER <= pMember->GetJob() )
 			strTemp.Format( "%d%s", pMember->GetLevel(), prj.GetText( TID_GAME_TOOLTIP_MARK_HERO ) );
-		else 
+		else
 			strTemp.Format( "%d", pMember->GetLevel() );
 
 		p2DRender->TextOut( nString1st_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor );				// Level, rank
@@ -733,7 +733,7 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 
 		dwTextColor = pColorPartyInfo->m_stStatusBoxFill_NotFoundFromAround.GetColor();				// Not nearby
 
-		if( g_Party.m_aMember[nMemberIndex].m_bRemove ) 
+		if( g_Party.m_aMember[nMemberIndex].m_bRemove )
 			dwTextColor = pColorPartyInfo->m_stStatusBoxFill_Disconnect.GetColor();
 
 		UINT nJob( pPlayerData->data.nJob );
@@ -743,11 +743,11 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 			strTemp.Format( "%d%s", nLevel, prj.GetText( TID_GAME_TOOLTIP_MARK_MASTER ) );
 		else if( MAX_MASTER <= nJob )
 			strTemp.Format( "%d%s", nLevel, prj.GetText( TID_GAME_TOOLTIP_MARK_HERO ) );
-		else 
+		else
 			strTemp.Format( "%d", nLevel );
-		
+
 		p2DRender->TextOut( nString1st_PosX, nPosY, 1.0f, 1.0f, strTemp, dwTextColor );
-		
+
 		if( !bSummary )
 		{
 			strTemp.Format( "%s", strClass.GetString() );
@@ -764,7 +764,7 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 	}
 
 	// Handle long names
-	if( strName.GetLength() > byPlayerNameMaxCount ) 
+	if( strName.GetLength() > byPlayerNameMaxCount )
 	{
 		int	nReduceCount( NULL );
 
@@ -788,7 +788,7 @@ void CWndPartyInfo::DrawMemberInfo( C2DRender* p2DRender, CMover* pMember, UINT 
 //---------------------------------------------------------------------------------------------
 // Draw gauge
 // param	: renderer, member, height start position
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndPartyInfo::DrawGauge(C2DRender* p2DRender, CMover* pMember, UINT nPosY)
 {
@@ -803,7 +803,7 @@ void CWndPartyInfo::DrawGauge(C2DRender* p2DRender, CMover* pMember, UINT nPosY)
 	else
 		rtGauge.SetRect( 310, nPosY - 2, 310 + wGaugeWidth, nPosY + 12 );	// Move 30 to the right
 
-	rtGaugeBg = rtGauge; 
+	rtGaugeBg = rtGauge;
 
 	if( IsValidObj( pMember ) )
 	{
@@ -822,7 +822,7 @@ void CWndPartyInfo::DrawGauge(C2DRender* p2DRender, CMover* pMember, UINT nPosY)
 	{
 		m_pTheme->RenderGauge( p2DRender, &rtGaugeBg, WNDCOLOR_WHITE, m_pVBGauge, m_pGauEmptyNormal );
 		m_pTheme->RenderGauge( p2DRender, &rtGauge, 0x64ff0000, m_pVBGauge, m_pGauFillNormal );
-	}			
+	}
 
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 	{
@@ -841,53 +841,53 @@ void CWndPartyInfo::DrawGauge(C2DRender* p2DRender, CMover* pMember, UINT nPosY)
 //---------------------------------------------------------------------------------------------
 // Draw party info ( party )
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
-void CWndPartyInfo::OnDraw( C2DRender* p2DRender ) 
+void CWndPartyInfo::OnDraw( C2DRender* p2DRender )
 {
-	PFLCOLOR_WNDPARTYINFO	pColorPartyInfo( g_FLColorManager->GetWndPartyInfo() ); 
+	PFLCOLOR_WNDPARTYINFO	pColorPartyInfo( g_FLColorManager->GetWndPartyInfo() );
 
 	// Show the currently selected one
-	if( m_nSelected != -1 ) 
+	if( m_nSelected != -1 )
 	{
 		CRect rect( 5, 8 + m_nSelected * 15, 410, 22 + m_nSelected * 15 );
 		p2DRender->RenderFillRect( rect, pColorPartyInfo->m_stSelectMember.GetColor() );
 	}
 
 	// Output party member info
-	if( g_Party.GetSizeofMember() < m_nSelected + 1 ) 
+	if( g_Party.GetSizeofMember() < m_nSelected + 1 )
 		m_nSelected = -1;
 
 	int nStartPosY( 10 );
-	for( int i = 0; i < g_Party.m_nSizeofMember; i++ ) 
-	{		
+	for( int i = 0; i < g_Party.m_nSizeofMember; i++ )
+	{
 		CMover*	pObjMember( prj.GetUserByID( g_Party.m_aMember[ i ].m_uPlayerId ) );
 
 		DrawStatusBox( p2DRender, pObjMember, i, nStartPosY );
-		DrawMemberInfo( p2DRender, pObjMember, i, nStartPosY );	
+		DrawMemberInfo( p2DRender, pObjMember, i, nStartPosY );
 		DrawGauge( p2DRender, pObjMember, nStartPosY );
-	
+
 		nStartPosY += 15; // Next line
 	}
-} 
+}
 
 
 
 
-void CWndPartyInfo::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+void CWndPartyInfo::OnLButtonDown( UINT nFlags, CPoint point )
+{
 //sun: 11, Changed target display method
 	CWndTaskBar* pTaskBar = g_WndMng.m_pWndTaskBar;
 	if(((CWndWorld*)g_WndMng.m_pWndWorld)->m_bAutoAttack || pTaskBar->m_nExecute != 0)
 		return;
-	
+
 	// Find out which one was clicked in the party window
 	CRect rect( 10, 10, 365, 10 + g_Party.GetSizeofMember() * 15 );
-	if( rect.PtInRect( point ) ) 
+	if( rect.PtInRect( point ) )
 		m_nSelected = ( point.y - 10 ) / 15;
-	else 
+	else
 		m_nSelected = -1;
-	if( m_nSelected != -1 ) 
+	if( m_nSelected != -1 )
 	{ // If there is a selected one
 		// Set that one as the target
 
@@ -895,9 +895,9 @@ void CWndPartyInfo::OnLButtonDown( UINT nFlags, CPoint point )
 		((CWndWorld*)g_WndMng.m_pWndWorld)->m_pSelectRenderObj = NULL; //The one drawn under the mouse must be erased before targeting so they do not overlap..
 
 		CMover* pObjMember = prj.GetUserByID( g_Party.m_aMember[m_nSelected].m_uPlayerId );
-		if(g_pPlayer!=pObjMember) 
+		if(g_pPlayer!=pObjMember)
 		{
-			if(IsValidObj(pObjMember)) 
+			if(IsValidObj(pObjMember))
 			{ // Skip the ones that are not on screen...
 				g_WorldMng()->SetObjFocus(pObjMember);
 				CWndWorld* pWndWorld = g_WndMng.m_pWndWorld;
@@ -908,12 +908,12 @@ void CWndPartyInfo::OnLButtonDown( UINT nFlags, CPoint point )
 		else
 			g_WorldMng()->SetObjFocus( NULL );	//sun: 8th: Party window related changes Neuz
 	}
-	else 
+	else
 	{
 		// If none, clear the target
 		g_WorldMng()->SetObjFocus(NULL);
 	}
-} 
+}
 
 
 #pragma endregion WndPartyInfo
@@ -924,24 +924,24 @@ void CWndPartyInfo::OnLButtonDown( UINT nFlags, CPoint point )
   WndId : APP_PARTY_SKILL - Party skill
 ****************************************************/
 
-CWndPartySkill::CWndPartySkill() 
-{ 
+CWndPartySkill::CWndPartySkill()
+{
 	ZeroMemory( m_atexSkill, sizeof( m_atexSkill ) );
 	m_nSkillSelect = -1;
-} 
-CWndPartySkill::~CWndPartySkill() 
-{ 
-} 
-void CWndPartySkill::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+CWndPartySkill::~CWndPartySkill()
+{
+}
+void CWndPartySkill::OnDraw( C2DRender* p2DRender )
+{
 	{
 		CRect rect = GetClientRect();
 		int nWidth = rect.Width() / 3;
 		int nHeight = rect.Height() / 3;
 		int nCount = 0;
-		
+
 		PFONTCOLOR_WNDPARTYSKILL pFontColorWndPartySkill = g_WndFontColorManager->GetWndPartySkill();
-		
+
 		for( int i = 0; i < 3; i++ )
 		{
 			for( int j = 0; j < 3; j++, nCount++ )
@@ -952,7 +952,7 @@ void CWndPartySkill::OnDraw( C2DRender* p2DRender )
 					m_atexSkill[ i * 3 + j ] = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, pSkillProp->szIcon/*pItemBase->GetProp()->szIcon*/), 0xffff00ff, FALSE );
 					CPoint point1 = CPoint( j * nWidth + 35 , i * nHeight + 6 );
 					CPoint point2 = CPoint( j * nWidth + 3, i * nHeight + 3 );
-					
+
 					if( g_Party.GetKind() == PARTY_KIND_EXTEND && int(g_Party.GetLevel() - pSkillProp->dwReqDisLV) >= 0 )
 					{
 						if( (g_Party.GetPoint() - pSkillProp->dwReqPartyPoint) >= 0 )
@@ -960,36 +960,36 @@ void CWndPartySkill::OnDraw( C2DRender* p2DRender )
 							// Usable skill
 							p2DRender->TextOut( point1.x, point1.y, pSkillProp->szName, m_dwColor );
 							p2DRender->RenderTexture( point2, m_atexSkill[ i * 3 + j ] );
-							
+
 						}
 						else
 						{
 							// Skill learned but cannot be used because of insufficient points
 							p2DRender->TextOut( point1.x, point1.y, pSkillProp->szName, pFontColorWndPartySkill->m_stlessPoint.GetFontColor() );
 							p2DRender->RenderTexture( point2, m_atexSkill[ i * 3 + j ] );
-							
+
 						}
 					}
 					else
 					{
 						// Skill not learned
 						p2DRender->TextOut( point1.x, point1.y, pSkillProp->szName, pFontColorWndPartySkill->m_stNoLearnSkill.GetFontColor() );
-						p2DRender->RenderTexture( point2, m_atexSkill[ i * 3 + j ], 54 );		
+						p2DRender->RenderTexture( point2, m_atexSkill[ i * 3 + j ], 54 );
 					}
 				}
 			}
 		}
 	}
-} 
-void CWndPartySkill::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+}
+void CWndPartySkill::OnLButtonDown( UINT nFlags, CPoint point )
+{
 	CRect rect = GetClientRect();
 	int nWidth = rect.Width() / 3;
 	int nHeight = rect.Height() / 3;
-	point.x /= nWidth; 
+	point.x /= nWidth;
 	point.y /= nHeight;
 	int nSkill = point.y * 3 + point.x;
-	
+
 	SkillProp* pSkillProp =  prj.GetPartySkill( nSkill + 1 );
 	if( pSkillProp )
 	{
@@ -997,7 +997,7 @@ void CWndPartySkill::OnLButtonDown( UINT nFlags, CPoint point )
 		return;
 	}
 	m_nSkillSelect = -1;
-} 
+}
 void CWndPartySkill::OnMouseWndSurface( CPoint point )
 {
 	CRect rect = GetClientRect();
@@ -1017,15 +1017,15 @@ void CWndPartySkill::OnMouseWndSurface( CPoint point )
 					CPoint point2 = point;
 					ClientToScreen( &point2 );
 					ClientToScreen( &rect );
-					
+
 					g_WndMng.PutToolTip_Troupe( i * 3 + j + 1, point2, &rect );
 				}
 			}
 		}
 	}
-}	
-void CWndPartySkill::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+}
+void CWndPartySkill::OnLButtonUp( UINT nFlags, CPoint point )
+{
 	m_nSkillSelect = -1;
 }
 
@@ -1051,51 +1051,51 @@ void CWndPartySkill::OnMouseMove(UINT nFlags, CPoint point)
 	}
 }
 
-void CWndPartySkill::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndPartySkill::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is called for the first time.
-BOOL CWndPartySkill::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndPartySkill::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PARTY_SKILL, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndPartySkill::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndPartySkill::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndPartySkill::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndPartySkill::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndPartySkill::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 void CWndPartySkill::OnLButtonDblClk( UINT nFlags, CPoint point)
 {
 	{
 		CRect rect = GetClientRect();
 		int nWidth = rect.Width() / 3;
 		int nHeight = rect.Height() / 3;
-		point.x /= nWidth; 
+		point.x /= nWidth;
 		point.y /= nHeight;
 		int nSkill = point.y * 3 + point.x;
-		
+
 		SkillProp* pSkillProp =  prj.GetPartySkill( nSkill + 1 );
 		if( pSkillProp )
 		{
@@ -1103,7 +1103,7 @@ void CWndPartySkill::OnLButtonDblClk( UINT nFlags, CPoint point)
 		}
 	}
 }
-BOOL CWndPartySkill::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+BOOL CWndPartySkill::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

@@ -31,7 +31,7 @@ class CWndDebugInfo : public CWndNeuz
 	CWndButton m_wndSetHair;
 	CWndButton m_wndSetColor;
 	CWndButton m_wndSetFace;
-	
+
 	CWndButton m_wndViewGrid;
 	CWndButton m_wndViewWireframe;
 	CWndButton m_wndViewSkybox;
@@ -45,7 +45,7 @@ class CWndDebugInfo : public CWndNeuz
 //	CWndCapture* m_pWndCapture;
 
 public:
-	CWndDebugInfo(); 
+	CWndDebugInfo();
 	virtual ~CWndDebugInfo();
 	virtual void OnDraw(C2DRender* p2DRender);
 	virtual	void OnInitialUpdate();
@@ -73,7 +73,7 @@ class CWndControlTest : public CWndNeuz
 	CWndButton   m_wndButtonReport;
 	CWndButton   m_wndButtonList;
 public:
-	CWndControlTest(); 
+	CWndControlTest();
 	virtual ~CWndControlTest();
 //	virtual CItem* GetFocusItem() { return NULL; }
 	virtual void OnDraw(C2DRender* p2DRender);

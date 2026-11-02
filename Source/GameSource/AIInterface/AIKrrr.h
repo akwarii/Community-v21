@@ -19,19 +19,19 @@ class CAIKrrr : public CAIInterface
 //	CMover*	m_pEventTarget;
 	OBJID	m_idEventTarget;
 	int		m_nEventCount;
-	
+
 	OBJID	m_idLastAttacker;		// The guy who last attacked me.
 
 	BOOL	m_bDefenseMode;			// Defense stance mode.
-	
+
 	BOOL	MoveProcessIdle();
 	BOOL	MoveProcessRage();
 	BOOL	MoveProcessRunaway();
-	
+
 	BOOL	StopProcessIdle();
 
 	BOOL	SelectTarget( void );		// Select a target when it is time to re-attack.
-		
+
 	void Init( void );
 	void Destroy( void );
 	int GetEvent( void ) { return m_nEvent; }
@@ -43,19 +43,18 @@ class CAIKrrr : public CAIInterface
 	BOOL	StateRage( const AIMSG & msg );
 
 public:
-	
+
 	CAIKrrr();
 	CAIKrrr( CObj* pObj );
 	virtual ~CAIKrrr();
-	
+
 	virtual void			InitAI();
 	virtual BOOL			IsIdleMode();
 
 public:
 	MEMPOOLER_DECLARE( CAIKrrr );
-	
+
 	DECLARE_AISTATE( CAIKrrr )
 };
 
 #endif
-

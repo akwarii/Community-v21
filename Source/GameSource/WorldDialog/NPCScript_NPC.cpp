@@ -4,12 +4,12 @@
 //------------------------------------------------------------//Script Begin//---------------------------------------------------------//
 void CNpcScript::dudk_drian_0()
 {
-	Speak( NpcId(), 44 );				
+	Speak( NpcId(), 44 );
 }
 void CNpcScript::dudk_drian_1()
 {
-	if(GetQuestState(QUEST_DUDK_VOL1) == QS_END)	//Condition success{ }		failure{ }	//Replaced by prerequisite quest// on else 
-	{ 
+	if(GetQuestState(QUEST_DUDK_VOL1) == QS_END)	//Condition success{ }		failure{ }	//Replaced by prerequisite quest// on else
+	{
 		LaunchQuest();
 	}
 	else
@@ -41,10 +41,10 @@ void CNpcScript::dudk_drian_4()
 		}
 		else
 		{
-			Say ( 48);	
-		}	
+			Say ( 48);
+		}
 	}
-	else 
+	else
 	{
 		Say ( 49 );
 	}
@@ -55,11 +55,11 @@ void CNpcScript::dudk_drian_5()
 void CNpcScript::dudk_drian_6()
 {
 	if(IsSetQuest(QUEST_DUDK_VOL3) == TRUE)
-	{ 
+	{
 		if( GetEmptyInventoryNum( II_SYS_SYS_KEY_NEVILPRISON ) < 1 )
 		{
 			PrintSystemMessage(TID_GAME_LACKSPACE);
-			Exit();	
+			Exit();
 		}
 
 		else
@@ -89,7 +89,7 @@ void CNpcScript::dudk_drian_11()
 	if( GetEmptyInventoryNum( II_SYS_SYS_QUE_DRIANCARGO ) < 1 )
 	{
 		PrintSystemMessage(TID_GAME_LACKSPACE);
-		Exit();	
+		Exit();
 	}
 
 	else
@@ -164,7 +164,7 @@ void CNpcScript::dudk_nevil_2()
 void CNpcScript::dudk_nevil_3()
 {
 	AddKey( 12 );
-	AddKey( 10 );	
+	AddKey( 10 );
 }
 void CNpcScript::dudk_nevil_4()
 {
@@ -359,7 +359,7 @@ void CNpcScript::kepe_yuna_10()
 //Script Begin
 void CNpcScript::mada_achaben_0()
 {
-	Speak( NpcId(), 83 );	
+	Speak( NpcId(), 83 );
 }
 
 void CNpcScript::mada_achaben_1()
@@ -370,7 +370,7 @@ void CNpcScript::mada_achaben_1()
 void CNpcScript::mada_achaben_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_achaben_3()
@@ -400,7 +400,7 @@ void CNpcScript::mada_achaben_8()
 
 void CNpcScript::mada_achaben_9()
 {
-	Say( 86 );	
+	Say( 86 );
 }
 
 void CNpcScript::mada_achaben_10()
@@ -422,7 +422,7 @@ void CNpcScript::mada_achaben_10()
 //Script Begin
 void CNpcScript::mada_almani_0()
 {
-	Speak( NpcId(), 88 );	
+	Speak( NpcId(), 88 );
 }
 
 void CNpcScript::mada_almani_1()
@@ -435,7 +435,7 @@ void CNpcScript::mada_almani_2()
 	AddKey( 9 );
 	AddKey( 10 );
 	AddKey( 14 );
-	AddKey( 15 );		
+	AddKey( 15 );
 }
 
 void CNpcScript::mada_almani_3()
@@ -465,13 +465,13 @@ void CNpcScript::mada_almani_8()
 
 void CNpcScript::mada_almani_9()
 {
-	Say( 91 );	
+	Say( 91 );
 }
 
 void CNpcScript::mada_almani_14()
 {
 	Say( 92 );
-	Say( 93 ); 
+	Say( 93 );
 	Say( 94 );
 	Say( 95 );
 	Say( 96 );
@@ -486,7 +486,7 @@ void CNpcScript::mada_almani_15()
 	Say(101);
 	Say(102);
 	Say(103);
-	Say(104); 	
+	Say(104);
 }
 
 void CNpcScript::mada_almani_10()
@@ -508,7 +508,7 @@ void CNpcScript::mada_almani_10()
 //Script Begin
 void CNpcScript::mada_amadolka_0()
 {
-	Speak( NpcId(), 106 );	
+	Speak( NpcId(), 106 );
 }
 
 void CNpcScript::mada_amadolka_1()
@@ -519,7 +519,7 @@ void CNpcScript::mada_amadolka_1()
 void CNpcScript::mada_amadolka_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_amadolka_3()
@@ -549,7 +549,7 @@ void CNpcScript::mada_amadolka_8()
 
 void CNpcScript::mada_amadolka_9()
 {
-	Say( 109 );	
+	Say( 109 );
 }
 
 void CNpcScript::mada_amadolka_10()
@@ -624,7 +624,7 @@ void CNpcScript::mada_bernard_2()
 {
 	AddKey( 12 );
 	AddCondKey( 115,16 );
-	AddKey( 10 );	
+	AddKey( 10 );
 }
 void CNpcScript::mada_bernard_3()
 {
@@ -640,7 +640,7 @@ void CNpcScript::mada_bernard_5()
 void CNpcScript::mada_bernard_6()
 {
 	if(IsSetQuest(QUEST_DUDK_VOL6) == TRUE)
-	{ 
+	{
 		if( GetEmptyInventoryNum( II_SYS_SYS_QUE_WAKEROACHWATER ) < 1)
 		{
 			PrintSystemMessage(TID_GAME_LACKSPACE);
@@ -651,7 +651,7 @@ void CNpcScript::mada_bernard_6()
 		{
 			CreateItem(II_SYS_SYS_QUE_WAKEROACHWATER, 1);
 		}
-	}	
+	}
 
 }
 void CNpcScript::mada_bernard_7()
@@ -687,7 +687,7 @@ void CNpcScript::mada_bernard_16()
 //Script Begin
 void CNpcScript::mada_bolpor_0()
 {
-	Speak( NpcId(), 121 );	
+	Speak( NpcId(), 121 );
 }
 
 void CNpcScript::mada_bolpor_1()
@@ -698,7 +698,7 @@ void CNpcScript::mada_bolpor_1()
 void CNpcScript::mada_bolpor_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_bolpor_3()
@@ -728,7 +728,7 @@ void CNpcScript::mada_bolpor_8()
 
 void CNpcScript::mada_bolpor_9()
 {
-	Say( 124 );	
+	Say( 124 );
 }
 
 void CNpcScript::mada_bolpor_10()
@@ -750,7 +750,7 @@ void CNpcScript::mada_bolpor_10()
 //Script Begin
 void CNpcScript::mada_boneper_0()
 {
-	Speak( NpcId(), 126 );	
+	Speak( NpcId(), 126 );
 }
 
 void CNpcScript::mada_boneper_1()
@@ -761,7 +761,7 @@ void CNpcScript::mada_boneper_1()
 void CNpcScript::mada_boneper_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_boneper_3()
@@ -798,7 +798,7 @@ void CNpcScript::mada_boneper_8()
 
 void CNpcScript::mada_boneper_9()
 {
-	Say( 128 );	
+	Say( 128 );
 }
 
 void CNpcScript::mada_boneper_10()
@@ -823,7 +823,7 @@ void CNpcScript::mada_boneper_10()
 //Script Begin
 void CNpcScript::mada_capafe_0()
 {
-	Speak( NpcId(), 130 );	
+	Speak( NpcId(), 130 );
 }
 
 void CNpcScript::mada_capafe_1()
@@ -834,7 +834,7 @@ void CNpcScript::mada_capafe_1()
 void CNpcScript::mada_capafe_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_capafe_3()
@@ -871,7 +871,7 @@ void CNpcScript::mada_capafe_8()
 
 void CNpcScript::mada_capafe_9()
 {
-	Say( 132 );	
+	Say( 132 );
 }
 
 void CNpcScript::mada_capafe_10()
@@ -950,7 +950,7 @@ void CNpcScript::mada_cell_17()
 //Script Begin
 void CNpcScript::mada_chenbing_0()
 {
-	Speak( NpcId(), 141 );	
+	Speak( NpcId(), 141 );
 }
 
 void CNpcScript::mada_chenbing_1()
@@ -961,7 +961,7 @@ void CNpcScript::mada_chenbing_1()
 void CNpcScript::mada_chenbing_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_chenbing_3()
@@ -991,7 +991,7 @@ void CNpcScript::mada_chenbing_8()
 
 void CNpcScript::mada_chenbing_9()
 {
-	Say( 144 );	
+	Say( 144 );
 }
 
 void CNpcScript::mada_chenbing_10()
@@ -1020,12 +1020,12 @@ void CNpcScript::mada_cloneeshylop_1()
 {
 	if( GetPlayerLvl() >= 70  && IsWormonServer() == TRUE && GetGuildQuestState( QUEST_WARMON_LV1 ) == QS_END )
 	{
-		Say( 146 );		
-		AddKey( 18 );	
+		Say( 146 );
+		AddKey( 18 );
 	}
 
 	else
-	{		
+	{
 		LaunchQuest();
 	}
 }
@@ -1033,7 +1033,7 @@ void CNpcScript::mada_cloneeshylop_1()
 void CNpcScript::mada_cloneeshylop_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_cloneeshylop_3()
@@ -1063,12 +1063,12 @@ void CNpcScript::mada_cloneeshylop_8()
 
 void CNpcScript::mada_cloneeshylop_9()
 {
-	Say( 149 );	
+	Say( 149 );
 }
 
 void CNpcScript::mada_cloneeshylop_18()
 {
-	Replace( WI_WORLD_MADRIGAL, 3780, 58, 4466 );		
+	Replace( WI_WORLD_MADRIGAL, 3780, 58, 4466 );
 }
 
 void CNpcScript::mada_cloneeshylop_10()
@@ -1159,7 +1159,7 @@ void CNpcScript::mada_colar_10()
 //Script Begin
 void CNpcScript::mada_condram_0()
 {
-	Speak( NpcId(), 155 );	
+	Speak( NpcId(), 155 );
 }
 
 void CNpcScript::mada_condram_1()
@@ -1170,7 +1170,7 @@ void CNpcScript::mada_condram_1()
 void CNpcScript::mada_condram_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_condram_3()
@@ -1200,7 +1200,7 @@ void CNpcScript::mada_condram_8()
 
 void CNpcScript::mada_condram_9()
 {
-	Say( 157 );	
+	Say( 157 );
 }
 
 void CNpcScript::mada_condram_10()
@@ -1223,7 +1223,7 @@ void CNpcScript::mada_condram_10()
 //Script Begin
 void CNpcScript::mada_corel_0()
 {
-	Speak( NpcId(), 159 );	
+	Speak( NpcId(), 159 );
 }
 
 void CNpcScript::mada_corel_1()
@@ -1235,7 +1235,7 @@ void CNpcScript::mada_corel_1()
 	}
 
 	else
-	{ 
+	{
 		LaunchQuest();
 	}
 }
@@ -1243,7 +1243,7 @@ void CNpcScript::mada_corel_1()
 void CNpcScript::mada_corel_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_corel_3()
@@ -1273,7 +1273,7 @@ void CNpcScript::mada_corel_8()
 
 void CNpcScript::mada_corel_9()
 {
-	Say( 161 );	
+	Say( 161 );
 }
 
 void CNpcScript::mada_corel_10()
@@ -1299,7 +1299,7 @@ void CNpcScript::mada_corel_10()
 //Script Begin
 void CNpcScript::mada_cylor_0()
 {
-	Speak( NpcId(), 163 );	
+	Speak( NpcId(), 163 );
 }
 
 void CNpcScript::mada_cylor_1()
@@ -1311,7 +1311,7 @@ void CNpcScript::mada_cylor_1()
 	}
 
 	else
-	{ 
+	{
 		LaunchQuest();
 	}
 }
@@ -1319,7 +1319,7 @@ void CNpcScript::mada_cylor_1()
 void CNpcScript::mada_cylor_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_cylor_3()
@@ -1349,7 +1349,7 @@ void CNpcScript::mada_cylor_8()
 
 void CNpcScript::mada_cylor_9()
 {
-	Say( 165 );	
+	Say( 165 );
 }
 
 void CNpcScript::mada_cylor_10()
@@ -1363,7 +1363,7 @@ void CNpcScript::mada_cylor_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.1( Modify060802 )
 // Author		: Jimmie
-// Title		: Madrigal Bionomics Investigator 
+// Title		: Madrigal Bionomics Investigator
 // File			: MaDa_DrEst.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -1372,7 +1372,7 @@ void CNpcScript::mada_cylor_10()
 //Script Begin
 void CNpcScript::mada_drest_0()
 {
-	Speak( NpcId(), 167 );	
+	Speak( NpcId(), 167 );
 }
 
 void CNpcScript::mada_drest_1()
@@ -1383,7 +1383,7 @@ void CNpcScript::mada_drest_1()
 void CNpcScript::mada_drest_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_drest_3()
@@ -1413,7 +1413,7 @@ void CNpcScript::mada_drest_8()
 
 void CNpcScript::mada_drest_9()
 {
-	Say( 169 );	
+	Say( 169 );
 }
 
 void CNpcScript::mada_drest_10()
@@ -1428,11 +1428,11 @@ void CNpcScript::mada_drest_10()
 // Version  : 1.0
 // Author   : Jimui
 // Serial   : FLYFF_AEON040418_004_v1
-// Title    : Vocation Master( 2nd ) 
+// Title    : Vocation Master( 2nd )
 // Link NPC : Madrigal Darkon Eliff
 // File Name: MaDa_Eliff.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -1450,7 +1450,7 @@ void CNpcScript::mada_eliff_1()
 	}
 
 	else
-	{ 
+	{
 		LaunchQuest();
 	}
 }
@@ -1516,7 +1516,7 @@ void CNpcScript::mada_eliff_10()
 //Script Begin
 void CNpcScript::mada_ellend_0()
 {
-	Speak( NpcId(), 176 );	
+	Speak( NpcId(), 176 );
 }
 
 void CNpcScript::mada_ellend_1()
@@ -1528,7 +1528,7 @@ void CNpcScript::mada_ellend_1()
 	}
 
 	else
-	{ 
+	{
 		LaunchQuest();
 	}
 }
@@ -1536,7 +1536,7 @@ void CNpcScript::mada_ellend_1()
 void CNpcScript::mada_ellend_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_ellend_3()
@@ -1566,7 +1566,7 @@ void CNpcScript::mada_ellend_8()
 
 void CNpcScript::mada_ellend_9()
 {
-	Say( 178 );	
+	Say( 178 );
 }
 
 void CNpcScript::mada_ellend_10()
@@ -1590,16 +1590,16 @@ void CNpcScript::mada_ellend_10()
 //Script Begin
 void CNpcScript::mada_eshylop_0()
 {
-	Speak( NpcId(), 180 );	
+	Speak( NpcId(), 180 );
 }
 
 void CNpcScript::mada_eshylop_1()
 {
 	if( GetPlayerLvl() >= 70 && IsWormonServer() == TRUE && IsGuild() == 1 && IsGuildMaster() == 1 )
-	{			
+	{
 		if( IsGuildQuest( QUEST_WARMON_LV1 ) == FALSE && GetQuestState( QUEST_ABILITYYE ) == QS_END )
 		{
-			Say( 181 ); 
+			Say( 181 );
 		}
 
 		else if( IsGuildQuest( QUEST_WARMON_LV1 ) == TRUE && (GetGuildQuestState( QUEST_WARMON_LV1 ) == QS_BEGIN || GetGuildQuestState( QUEST_WARMON_LV1 ) == 1 ) )
@@ -1613,13 +1613,13 @@ void CNpcScript::mada_eshylop_1()
 		}
 
 		else
-		{	
+		{
 			LaunchQuest();
 		}
 	}
 
 	else
-	{		
+	{
 		LaunchQuest();
 	}
 }
@@ -1627,7 +1627,7 @@ void CNpcScript::mada_eshylop_1()
 void CNpcScript::mada_eshylop_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_eshylop_3()
@@ -1657,7 +1657,7 @@ void CNpcScript::mada_eshylop_8()
 
 void CNpcScript::mada_eshylop_9()
 {
-	Say( 149 );	
+	Say( 149 );
 }
 
 void CNpcScript::mada_eshylop_19()
@@ -1672,7 +1672,7 @@ void CNpcScript::mada_eshylop_20()
 
 void CNpcScript::mada_eshylop_21()
 {
-	Say( 186 );	
+	Say( 186 );
 }
 
 void CNpcScript::mada_eshylop_22()
@@ -1694,7 +1694,7 @@ void CNpcScript::mada_eshylop_22()
 		{
 			Say( 188 );
 		}
-	}	
+	}
 }
 
 void CNpcScript::mada_eshylop_23()
@@ -1721,7 +1721,7 @@ void CNpcScript::mada_eshylop_10()
 //Script Begin
 void CNpcScript::mada_fera_0()
 {
-	Speak( NpcId(), 190 );	
+	Speak( NpcId(), 190 );
 }
 
 void CNpcScript::mada_fera_1()
@@ -1732,7 +1732,7 @@ void CNpcScript::mada_fera_1()
 void CNpcScript::mada_fera_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_fera_3()
@@ -1762,7 +1762,7 @@ void CNpcScript::mada_fera_8()
 
 void CNpcScript::mada_fera_9()
 {
-	Say( 192 );	
+	Say( 192 );
 }
 
 void CNpcScript::mada_fera_10()
@@ -1909,7 +1909,7 @@ void CNpcScript::mada_guildcombatshop_10()
 //Script Begin
 void CNpcScript::mada_hachal_0()
 {
-	Speak( NpcId(), 202 );	
+	Speak( NpcId(), 202 );
 }
 
 void CNpcScript::mada_hachal_1()
@@ -1920,7 +1920,7 @@ void CNpcScript::mada_hachal_1()
 void CNpcScript::mada_hachal_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_hachal_3()
@@ -1950,7 +1950,7 @@ void CNpcScript::mada_hachal_8()
 
 void CNpcScript::mada_hachal_9()
 {
-	Say( 204 );	
+	Say( 204 );
 }
 
 void CNpcScript::mada_hachal_10()
@@ -1984,7 +1984,7 @@ void CNpcScript::mada_haven_1()
 void CNpcScript::mada_haven_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_haven_3()
@@ -2037,7 +2037,7 @@ void CNpcScript::mada_haven_10()
 //Script Begin
 void CNpcScript::mada_heedan_0()
 {
-	Speak( NpcId(), 239 );	
+	Speak( NpcId(), 239 );
 }
 
 void CNpcScript::mada_heedan_1()
@@ -2048,7 +2048,7 @@ void CNpcScript::mada_heedan_1()
 void CNpcScript::mada_heedan_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_heedan_3()
@@ -2078,7 +2078,7 @@ void CNpcScript::mada_heedan_8()
 
 void CNpcScript::mada_heedan_9()
 {
-	Say( 241 );	
+	Say( 241 );
 }
 
 void CNpcScript::mada_heedan_10()
@@ -2093,11 +2093,11 @@ void CNpcScript::mada_heedan_10()
 // Version  : 1.0
 // Author   : Jimui
 // Serial   : FLYFF_AEON040418_009_v1
-// Title    : Hero Guardian 
+// Title    : Hero Guardian
 // Link NPC : Madrigal Darkon Heingard
 // File Name: MaDa_Heingard.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -2271,11 +2271,11 @@ void CNpcScript::mada_hent_10()
 // Version  : 1.0
 // Author   : Jimui
 // Serial   : FLYFF_AEON040418_005_v1
-// Title    : Jester Priestess 
+// Title    : Jester Priestess
 // Link NPC : Madrigal Darkon Homeit
 // File Name: MaDa_Homeit.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -2349,7 +2349,7 @@ void CNpcScript::mada_homeit_10()
 //Script Begin
 void CNpcScript::mada_horison_0()
 {
-	Speak( NpcId(), 258 );	
+	Speak( NpcId(), 258 );
 }
 
 void CNpcScript::mada_horison_1()
@@ -2361,7 +2361,7 @@ void CNpcScript::mada_horison_1()
 	}
 
 	else
-	{ 
+	{
 		LaunchQuest();
 	}
 }
@@ -2369,7 +2369,7 @@ void CNpcScript::mada_horison_1()
 void CNpcScript::mada_horison_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_horison_3()
@@ -2399,7 +2399,7 @@ void CNpcScript::mada_horison_8()
 
 void CNpcScript::mada_horison_9()
 {
-	Say( 260 );	
+	Say( 260 );
 }
 
 void CNpcScript::mada_horison_10()
@@ -2423,7 +2423,7 @@ void CNpcScript::mada_horison_10()
 //Script Begin
 void CNpcScript::mada_jeperdy_0()
 {
-	Speak( NpcId(), 262 );	
+	Speak( NpcId(), 262 );
 }
 
 void CNpcScript::mada_jeperdy_1()
@@ -2434,7 +2434,7 @@ void CNpcScript::mada_jeperdy_1()
 void CNpcScript::mada_jeperdy_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_jeperdy_3()
@@ -2464,7 +2464,7 @@ void CNpcScript::mada_jeperdy_8()
 
 void CNpcScript::mada_jeperdy_9()
 {
-	Say( 264 );	
+	Say( 264 );
 }
 
 void CNpcScript::mada_jeperdy_10()
@@ -2488,7 +2488,7 @@ void CNpcScript::mada_jeperdy_10()
 //Script Begin
 void CNpcScript::mada_jinitte_0()
 {
-	Speak( NpcId(), 266 );	
+	Speak( NpcId(), 266 );
 }
 
 void CNpcScript::mada_jinitte_1()
@@ -2499,7 +2499,7 @@ void CNpcScript::mada_jinitte_1()
 void CNpcScript::mada_jinitte_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_jinitte_3()
@@ -2529,7 +2529,7 @@ void CNpcScript::mada_jinitte_8()
 
 void CNpcScript::mada_jinitte_9()
 {
-	Say( 268 );	
+	Say( 268 );
 }
 
 void CNpcScript::mada_jinitte_10()
@@ -2551,7 +2551,7 @@ void CNpcScript::mada_jinitte_10()
 //Script Begin
 void CNpcScript::mada_kablloc_0()
 {
-	Speak( NpcId(), 269 );	
+	Speak( NpcId(), 269 );
 }
 
 void CNpcScript::mada_kablloc_1()
@@ -2562,7 +2562,7 @@ void CNpcScript::mada_kablloc_1()
 void CNpcScript::mada_kablloc_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_kablloc_3()
@@ -2592,7 +2592,7 @@ void CNpcScript::mada_kablloc_8()
 
 void CNpcScript::mada_kablloc_9()
 {
-	Say( 270 );	
+	Say( 270 );
 }
 
 void CNpcScript::mada_kablloc_10()
@@ -2605,11 +2605,11 @@ void CNpcScript::mada_kablloc_10()
 // Version  : 1.0
 // Author   : Jimui
 // Serial   : FLYFF_AEON040418_010_v1
-// Title    : Hero Guardian 
+// Title    : Hero Guardian
 // Link NPC : Madrigal Darkon Kailreard
 // File Name: MaDa_Kailreard.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -2699,7 +2699,7 @@ void CNpcScript::mada_kailreard_10()
 //Script Begin
 void CNpcScript::mada_karanduru_0()
 {
-	Speak( NpcId(), 275 );	
+	Speak( NpcId(), 275 );
 }
 
 void CNpcScript::mada_karanduru_1()
@@ -2711,7 +2711,7 @@ void CNpcScript::mada_karanduru_1()
 	}
 
 	else
-	{ 
+	{
 		LaunchQuest();
 	}
 }
@@ -2719,7 +2719,7 @@ void CNpcScript::mada_karanduru_1()
 void CNpcScript::mada_karanduru_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_karanduru_3()
@@ -2749,7 +2749,7 @@ void CNpcScript::mada_karanduru_8()
 
 void CNpcScript::mada_karanduru_9()
 {
-	Say( 277 );	
+	Say( 277 );
 }
 
 void CNpcScript::mada_karanduru_10()
@@ -2765,11 +2765,11 @@ void CNpcScript::mada_karanduru_10()
 // Version  : 1.0
 // Author   : Jimui
 // Serial   : FLYFF_AEON040422_003_v1
-// Title    : Darkon Shield Merchant 
+// Title    : Darkon Shield Merchant
 // Link NPC : Madrigal Darkon Krinton
 // File Name: MaDa_Krinton.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -2843,7 +2843,7 @@ void CNpcScript::mada_krinton_10()
 //Script Begin
 void CNpcScript::mada_laloa_0()
 {
-	Speak( NpcId(), 283 );	
+	Speak( NpcId(), 283 );
 }
 
 void CNpcScript::mada_laloa_1()
@@ -2854,7 +2854,7 @@ void CNpcScript::mada_laloa_1()
 void CNpcScript::mada_laloa_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_laloa_3()
@@ -2884,7 +2884,7 @@ void CNpcScript::mada_laloa_8()
 
 void CNpcScript::mada_laloa_9()
 {
-	Say( 285 );	
+	Say( 285 );
 }
 
 void CNpcScript::mada_laloa_10()
@@ -2903,7 +2903,7 @@ void CNpcScript::mada_laloa_10()
 // Link NPC : Madrigal Darkon Liekyen
 // File Name: MaDa_Liekyen.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 //Script Begin
 void CNpcScript::mada_liekyen_0()
@@ -2975,7 +2975,7 @@ void CNpcScript::mada_liekyen_10()
 //Script Begin
 void CNpcScript::mada_lobiet_0()
 {
-	Speak( NpcId(), 292 );	
+	Speak( NpcId(), 292 );
 }
 
 void CNpcScript::mada_lobiet_1()
@@ -2986,7 +2986,7 @@ void CNpcScript::mada_lobiet_1()
 void CNpcScript::mada_lobiet_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_lobiet_3()
@@ -3016,7 +3016,7 @@ void CNpcScript::mada_lobiet_8()
 
 void CNpcScript::mada_lobiet_9()
 {
-	Say( 294 );	
+	Say( 294 );
 }
 
 void CNpcScript::mada_lobiet_10()
@@ -3040,7 +3040,7 @@ void CNpcScript::mada_lobiet_10()
 //Script Begin
 void CNpcScript::mada_lodelight_0()
 {
-	Speak( NpcId(), 296 );	
+	Speak( NpcId(), 296 );
 }
 
 void CNpcScript::mada_lodelight_1()
@@ -3052,7 +3052,7 @@ void CNpcScript::mada_lodelight_2()
 {
 	AddKey( 9 );
 	AddKey( 10 );
-	AddKey( 36 );		
+	AddKey( 36 );
 }
 
 void CNpcScript::mada_lodelight_3()
@@ -3082,7 +3082,7 @@ void CNpcScript::mada_lodelight_8()
 
 void CNpcScript::mada_lodelight_9()
 {
-	Say( 299 );	
+	Say( 299 );
 }
 
 void CNpcScript::mada_lodelight_36()
@@ -3109,7 +3109,7 @@ void CNpcScript::mada_lodelight_10()
 //Script Begin
 void CNpcScript::mada_lodelight2_0()
 {
-	Speak( NpcId(), 296 );	
+	Speak( NpcId(), 296 );
 }
 
 void CNpcScript::mada_lodelight2_1()
@@ -3121,7 +3121,7 @@ void CNpcScript::mada_lodelight2_2()
 {
 	AddKey( 9 );
 	AddKey( 10 );
-	AddKey( 36 );		
+	AddKey( 36 );
 }
 
 void CNpcScript::mada_lodelight2_3()
@@ -3151,7 +3151,7 @@ void CNpcScript::mada_lodelight2_8()
 
 void CNpcScript::mada_lodelight2_9()
 {
-	Say( 302 );	
+	Say( 302 );
 }
 
 void CNpcScript::mada_lodelight2_36()
@@ -3170,11 +3170,11 @@ void CNpcScript::mada_lodelight2_10()
 // Version  : 1.0
 // Author   : Jimui
 // Serial   : FLYFF_AEON040418_001_v1
-// Title    : Vocation Master( 2nd ) 
+// Title    : Vocation Master( 2nd )
 // Link NPC : Madrigal Darkon Lorein
 // File Name: MaDa_Lorein.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -3192,7 +3192,7 @@ void CNpcScript::mada_lorein_1()
 	}
 
 	else
-	{ 
+	{
 		LaunchQuest();
 	}
 }
@@ -3253,7 +3253,7 @@ void CNpcScript::mada_lorein_10()
 // Link NPC : Madrigal Darkon Lurif
 // File Name: MaDa_Lurif.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -3376,7 +3376,7 @@ void CNpcScript::mada_nein_10()
 //Script Begin
 void CNpcScript::mada_ollien_0()
 {
-	Speak( NpcId(), 316 );	
+	Speak( NpcId(), 316 );
 }
 
 void CNpcScript::mada_ollien_1()
@@ -3417,7 +3417,7 @@ void CNpcScript::mada_ollien_8()
 
 void CNpcScript::mada_ollien_9()
 {
-	Say( 319);	
+	Say( 319);
 }
 
 void CNpcScript::mada_ollien_37()
@@ -3444,7 +3444,7 @@ void CNpcScript::mada_ollien_10()
 //Script Begin
 void CNpcScript::mada_pereb_0()
 {
-	Speak( NpcId(), 321 );	
+	Speak( NpcId(), 321 );
 }
 
 void CNpcScript::mada_pereb_1()
@@ -3455,7 +3455,7 @@ void CNpcScript::mada_pereb_1()
 void CNpcScript::mada_pereb_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_pereb_3()
@@ -3485,7 +3485,7 @@ void CNpcScript::mada_pereb_8()
 
 void CNpcScript::mada_pereb_9()
 {
-	Say( 323 );	
+	Say( 323 );
 }
 
 void CNpcScript::mada_pereb_10()
@@ -3508,7 +3508,7 @@ void CNpcScript::mada_pereb_10()
 //Script Begin
 void CNpcScript::mada_phacham_0()
 {
-	Speak( NpcId(), 325 );	
+	Speak( NpcId(), 325 );
 }
 
 void CNpcScript::mada_phacham_1()
@@ -3519,7 +3519,7 @@ void CNpcScript::mada_phacham_1()
 void CNpcScript::mada_phacham_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_phacham_3()
@@ -3549,7 +3549,7 @@ void CNpcScript::mada_phacham_8()
 
 void CNpcScript::mada_phacham_9()
 {
-	Say( 328 );	
+	Say( 328 );
 }
 
 void CNpcScript::mada_phacham_10()
@@ -3567,7 +3567,7 @@ void CNpcScript::mada_phacham_10()
 // Link NPC : Madrigal Darkon Pyre
 // File Name: MaDa_Pyre.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -3577,7 +3577,7 @@ void CNpcScript::mada_pyre_0()
 }
 void CNpcScript::mada_pyre_1()
 {
-	LaunchQuest(); 
+	LaunchQuest();
 }
 
 void CNpcScript::mada_pyre_2()
@@ -3660,13 +3660,13 @@ void CNpcScript::mada_rankashu_4()
 	else
 	{
 		Say ( 339 );
-	}	
+	}
 }
 void CNpcScript::mada_rankashu_5()
 {
 }
 void CNpcScript::mada_rankashu_6()
-{	
+{
 }
 void CNpcScript::mada_rankashu_7()
 {
@@ -3724,7 +3724,7 @@ void CNpcScript::mada_rankashu_39()
 //Script Begin
 void CNpcScript::mada_remine_0()
 {
-	Speak( NpcId(), 344 );	
+	Speak( NpcId(), 344 );
 }
 
 void CNpcScript::mada_remine_1()
@@ -3735,7 +3735,7 @@ void CNpcScript::mada_remine_1()
 void CNpcScript::mada_remine_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_remine_3()
@@ -3765,7 +3765,7 @@ void CNpcScript::mada_remine_8()
 
 void CNpcScript::mada_remine_9()
 {
-	Say( 347 );	
+	Say( 347 );
 }
 
 void CNpcScript::mada_remine_10()
@@ -3787,7 +3787,7 @@ void CNpcScript::mada_remine_10()
 //Script Begin
 void CNpcScript::mada_ride_0()
 {
-	Speak( NpcId(), 349 );	
+	Speak( NpcId(), 349 );
 }
 
 void CNpcScript::mada_ride_1()
@@ -3799,7 +3799,7 @@ void CNpcScript::mada_ride_1()
 	}
 
 	else
-	{ 
+	{
 		LaunchQuest();
 	}
 }
@@ -3807,7 +3807,7 @@ void CNpcScript::mada_ride_1()
 void CNpcScript::mada_ride_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_ride_3()
@@ -3837,7 +3837,7 @@ void CNpcScript::mada_ride_8()
 
 void CNpcScript::mada_ride_9()
 {
-	Say( 351 );	
+	Say( 351 );
 }
 
 void CNpcScript::mada_ride_10()
@@ -3861,7 +3861,7 @@ void CNpcScript::mada_ride_10()
 //Script Begin
 void CNpcScript::mada_romvoette_0()
 {
-	Speak( NpcId(), 353 );	
+	Speak( NpcId(), 353 );
 }
 
 void CNpcScript::mada_romvoette_1()
@@ -3872,7 +3872,7 @@ void CNpcScript::mada_romvoette_1()
 void CNpcScript::mada_romvoette_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_romvoette_3()
@@ -3910,7 +3910,7 @@ void CNpcScript::mada_romvoette_8()
 
 void CNpcScript::mada_romvoette_9()
 {
-	Say( 355 );	
+	Say( 355 );
 }
 
 void CNpcScript::mada_romvoette_10()
@@ -3933,7 +3933,7 @@ void CNpcScript::mada_romvoette_10()
 //Script Begin
 void CNpcScript::mada_roocky_0()
 {
-	Speak( NpcId(), 357 );	
+	Speak( NpcId(), 357 );
 }
 
 void CNpcScript::mada_roocky_1()
@@ -3944,7 +3944,7 @@ void CNpcScript::mada_roocky_1()
 void CNpcScript::mada_roocky_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_roocky_3()
@@ -3974,7 +3974,7 @@ void CNpcScript::mada_roocky_8()
 
 void CNpcScript::mada_roocky_9()
 {
-	Say( 360 );	
+	Say( 360 );
 }
 
 void CNpcScript::mada_roocky_10()
@@ -3988,11 +3988,11 @@ void CNpcScript::mada_roocky_10()
 // Version  : 1.0
 // Author   : Jimui
 // Serial   : FLYFF_AEON040418_006_v1
-// Title    : Ranger Priestess 
+// Title    : Ranger Priestess
 // Link NPC : Madrigal Darkon Homeit
 // File Name: MaDa_Rupim.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -4066,7 +4066,7 @@ void CNpcScript::mada_rupim_10()
 //Script Begin
 void CNpcScript::mada_sencyrit_0()
 {
-	Speak( NpcId(), 366 );	
+	Speak( NpcId(), 366 );
 }
 
 void CNpcScript::mada_sencyrit_1()
@@ -4077,7 +4077,7 @@ void CNpcScript::mada_sencyrit_1()
 void CNpcScript::mada_sencyrit_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_sencyrit_3()
@@ -4115,7 +4115,7 @@ void CNpcScript::mada_sencyrit_8()
 
 void CNpcScript::mada_sencyrit_9()
 {
-	Say( 368 );	
+	Say( 368 );
 }
 
 void CNpcScript::mada_sencyrit_10()
@@ -4138,7 +4138,7 @@ void CNpcScript::mada_sencyrit_10()
 //Script Begin
 void CNpcScript::mada_shyniff_0()
 {
-	Speak( NpcId(), 370 );	
+	Speak( NpcId(), 370 );
 }
 
 void CNpcScript::mada_shyniff_1()
@@ -4149,7 +4149,7 @@ void CNpcScript::mada_shyniff_1()
 void CNpcScript::mada_shyniff_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_shyniff_3()
@@ -4187,7 +4187,7 @@ void CNpcScript::mada_shyniff_8()
 
 void CNpcScript::mada_shyniff_9()
 {
-	Say( 372 );	
+	Say( 372 );
 }
 
 void CNpcScript::mada_shyniff_10()
@@ -4210,7 +4210,7 @@ void CNpcScript::mada_shyniff_10()
 //Script Begin
 void CNpcScript::mada_stima_0()
 {
-	Speak( NpcId(), 374 );	
+	Speak( NpcId(), 374 );
 }
 
 void CNpcScript::mada_stima_1()
@@ -4221,7 +4221,7 @@ void CNpcScript::mada_stima_1()
 void CNpcScript::mada_stima_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_stima_3()
@@ -4251,7 +4251,7 @@ void CNpcScript::mada_stima_8()
 
 void CNpcScript::mada_stima_9()
 {
-	Say( 377 );	
+	Say( 377 );
 }
 
 void CNpcScript::mada_stima_10()
@@ -4269,7 +4269,7 @@ void CNpcScript::mada_stima_10()
 // Link NPC : Madrigal Flaris Tailer
 // File Name: MaSa_Tailer.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -4353,7 +4353,7 @@ void CNpcScript::mada_tailer_10()
 //Script Begin
 void CNpcScript::mada_tandy_0()
 {
-	Speak( NpcId(), 853 );	
+	Speak( NpcId(), 853 );
 }
 
 void CNpcScript::mada_tandy_1()
@@ -4364,7 +4364,7 @@ void CNpcScript::mada_tandy_1()
 void CNpcScript::mada_tandy_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_tandy_3()
@@ -4394,7 +4394,7 @@ void CNpcScript::mada_tandy_8()
 
 void CNpcScript::mada_tandy_9()
 {
-	Say( 856 );	
+	Say( 856 );
 }
 
 void CNpcScript::mada_tandy_10()
@@ -4415,7 +4415,7 @@ void CNpcScript::mada_tandy_10()
 //Script Begin
 void CNpcScript::mada_wendien_0()
 {
-	Speak( NpcId(), 389 );	
+	Speak( NpcId(), 389 );
 }
 
 void CNpcScript::mada_wendien_1()
@@ -4426,7 +4426,7 @@ void CNpcScript::mada_wendien_1()
 void CNpcScript::mada_wendien_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_wendien_3()
@@ -4464,7 +4464,7 @@ void CNpcScript::mada_wendien_8()
 
 void CNpcScript::mada_wendien_9()
 {
-	Say( 391 );	
+	Say( 391 );
 }
 
 void CNpcScript::mada_wendien_10()
@@ -4487,7 +4487,7 @@ void CNpcScript::mada_wendien_10()
 //Script Begin
 void CNpcScript::mafl_andy_0()
 {
-	Speak( NpcId(), 393 );	
+	Speak( NpcId(), 393 );
 }
 
 void CNpcScript::mafl_andy_1()
@@ -4498,7 +4498,7 @@ void CNpcScript::mafl_andy_1()
 void CNpcScript::mafl_andy_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_andy_3()
@@ -4528,7 +4528,7 @@ void CNpcScript::mafl_andy_8()
 
 void CNpcScript::mafl_andy_9()
 {
-	Say( 395 );	
+	Say( 395 );
 }
 
 void CNpcScript::mafl_andy_10()
@@ -4551,7 +4551,7 @@ void CNpcScript::mafl_andy_10()
 //Script Begin
 void CNpcScript::mafl_aramy_0()
 {
-	Speak( NpcId(), 397 );	
+	Speak( NpcId(), 397 );
 }
 
 void CNpcScript::mafl_aramy_1()
@@ -4562,7 +4562,7 @@ void CNpcScript::mafl_aramy_1()
 void CNpcScript::mafl_aramy_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_aramy_3()
@@ -4592,7 +4592,7 @@ void CNpcScript::mafl_aramy_8()
 
 void CNpcScript::mafl_aramy_9()
 {
-	Say( 399 );	
+	Say( 399 );
 }
 
 void CNpcScript::mafl_aramy_10()
@@ -4606,7 +4606,7 @@ void CNpcScript::mafl_aramy_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: Jimmie
-// Title		: Astronomy Scholar 
+// Title		: Astronomy Scholar
 // File			: MaFl_Ata.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -4615,7 +4615,7 @@ void CNpcScript::mafl_aramy_10()
 //Script Begin
 void CNpcScript::mafl_ata_0()
 {
-	Speak( NpcId(), 401 );	
+	Speak( NpcId(), 401 );
 }
 
 void CNpcScript::mafl_ata_1()
@@ -4626,7 +4626,7 @@ void CNpcScript::mafl_ata_1()
 void CNpcScript::mafl_ata_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_ata_3()
@@ -4656,7 +4656,7 @@ void CNpcScript::mafl_ata_8()
 
 void CNpcScript::mafl_ata_9()
 {
-	Say( 403 );	
+	Say( 403 );
 }
 
 void CNpcScript::mafl_ata_10()
@@ -4679,7 +4679,7 @@ void CNpcScript::mafl_ata_10()
 //Script Begin
 void CNpcScript::mafl_atto_0()
 {
-	Speak( NpcId(), 405 );	
+	Speak( NpcId(), 405 );
 }
 
 void CNpcScript::mafl_atto_1()
@@ -4690,7 +4690,7 @@ void CNpcScript::mafl_atto_1()
 void CNpcScript::mafl_atto_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_atto_3()
@@ -4720,7 +4720,7 @@ void CNpcScript::mafl_atto_8()
 
 void CNpcScript::mafl_atto_9()
 {
-	Say( 407 );	
+	Say( 407 );
 }
 
 void CNpcScript::mafl_atto_10()
@@ -4743,7 +4743,7 @@ void CNpcScript::mafl_atto_10()
 //Script Begin
 void CNpcScript::mafl_boboko_0()
 {
-	Speak( NpcId(), 409 );	
+	Speak( NpcId(), 409 );
 }
 
 void CNpcScript::mafl_boboko_1()
@@ -4754,7 +4754,7 @@ void CNpcScript::mafl_boboko_1()
 void CNpcScript::mafl_boboko_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_boboko_3()
@@ -4784,7 +4784,7 @@ void CNpcScript::mafl_boboko_8()
 
 void CNpcScript::mafl_boboko_9()
 {
-	Say( 412 );	
+	Say( 412 );
 }
 
 void CNpcScript::mafl_boboko_10()
@@ -4806,7 +4806,7 @@ void CNpcScript::mafl_boboko_10()
 //Script Begin
 void CNpcScript::mafl_boboku_0()
 {
-	Speak( NpcId(), 414 );	
+	Speak( NpcId(), 414 );
 }
 
 void CNpcScript::mafl_boboku_1()
@@ -4817,7 +4817,7 @@ void CNpcScript::mafl_boboku_1()
 void CNpcScript::mafl_boboku_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_boboku_3()
@@ -4847,7 +4847,7 @@ void CNpcScript::mafl_boboku_8()
 
 void CNpcScript::mafl_boboku_9()
 {
-	Say( 417 );	
+	Say( 417 );
 }
 
 void CNpcScript::mafl_boboku_10()
@@ -4869,7 +4869,7 @@ void CNpcScript::mafl_boboku_10()
 //Script Begin
 void CNpcScript::mafl_buruto_0()
 {
-	Speak( NpcId(), 419 );	
+	Speak( NpcId(), 419 );
 }
 
 void CNpcScript::mafl_buruto_1()
@@ -4880,7 +4880,7 @@ void CNpcScript::mafl_buruto_1()
 void CNpcScript::mafl_buruto_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_buruto_3()
@@ -4910,7 +4910,7 @@ void CNpcScript::mafl_buruto_8()
 
 void CNpcScript::mafl_buruto_9()
 {
-	Say( 421 );	
+	Say( 421 );
 }
 
 void CNpcScript::mafl_buruto_10()
@@ -4933,7 +4933,7 @@ void CNpcScript::mafl_buruto_10()
 //Script Begin
 void CNpcScript::mafl_chichi_0()
 {
-	Speak( NpcId(), 423 );	
+	Speak( NpcId(), 423 );
 }
 
 void CNpcScript::mafl_chichi_1()
@@ -4944,7 +4944,7 @@ void CNpcScript::mafl_chichi_1()
 void CNpcScript::mafl_chichi_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_chichi_3()
@@ -4974,7 +4974,7 @@ void CNpcScript::mafl_chichi_8()
 
 void CNpcScript::mafl_chichi_9()
 {
-	Say( 425 );	
+	Say( 425 );
 }
 
 void CNpcScript::mafl_chichi_10()
@@ -4997,7 +4997,7 @@ void CNpcScript::mafl_chichi_10()
 //Script Begin
 void CNpcScript::mafl_chorus1_0()
 {
-	Speak( NpcId(), 427 );	
+	Speak( NpcId(), 427 );
 }
 
 void CNpcScript::mafl_chorus1_1()
@@ -5007,7 +5007,7 @@ void CNpcScript::mafl_chorus1_1()
 
 void CNpcScript::mafl_chorus1_2()
 {
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_chorus1_3()
@@ -5055,7 +5055,7 @@ void CNpcScript::mafl_chorus1_10()
 //Script Begin
 void CNpcScript::mafl_chorus2_0()
 {
-	Speak( NpcId(), 430 );	
+	Speak( NpcId(), 430 );
 }
 
 void CNpcScript::mafl_chorus2_1()
@@ -5065,7 +5065,7 @@ void CNpcScript::mafl_chorus2_1()
 
 void CNpcScript::mafl_chorus2_2()
 {
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_chorus2_3()
@@ -5113,7 +5113,7 @@ void CNpcScript::mafl_chorus2_10()
 //Script Begin
 void CNpcScript::mafl_chorus3_0()
 {
-	Speak( NpcId(), 432 );	
+	Speak( NpcId(), 432 );
 }
 
 void CNpcScript::mafl_chorus3_1()
@@ -5123,7 +5123,7 @@ void CNpcScript::mafl_chorus3_1()
 
 void CNpcScript::mafl_chorus3_2()
 {
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_chorus3_3()
@@ -5171,7 +5171,7 @@ void CNpcScript::mafl_chorus3_10()
 //Script Begin
 void CNpcScript::mafl_chorus4_0()
 {
-	Speak( NpcId(), 434 );	
+	Speak( NpcId(), 434 );
 }
 
 void CNpcScript::mafl_chorus4_1()
@@ -5181,7 +5181,7 @@ void CNpcScript::mafl_chorus4_1()
 
 void CNpcScript::mafl_chorus4_2()
 {
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_chorus4_3()
@@ -5229,7 +5229,7 @@ void CNpcScript::mafl_chorus4_10()
 //Script Begin
 void CNpcScript::mafl_clamb_0()
 {
-	Speak( NpcId(), 436 );	
+	Speak( NpcId(), 436 );
 }
 
 void CNpcScript::mafl_clamb_1()
@@ -5240,7 +5240,7 @@ void CNpcScript::mafl_clamb_1()
 void CNpcScript::mafl_clamb_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_clamb_3()
@@ -5270,7 +5270,7 @@ void CNpcScript::mafl_clamb_8()
 
 void CNpcScript::mafl_clamb_9()
 {
-	Say( 438 );	
+	Say( 438 );
 }
 
 void CNpcScript::mafl_clamb_10()
@@ -5293,7 +5293,7 @@ void CNpcScript::mafl_clamb_10()
 //Script Begin
 void CNpcScript::mafl_cuarine_0()
 {
-	Speak( NpcId(), 440 );	
+	Speak( NpcId(), 440 );
 }
 
 void CNpcScript::mafl_cuarine_1()
@@ -5304,7 +5304,7 @@ void CNpcScript::mafl_cuarine_1()
 void CNpcScript::mafl_cuarine_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_cuarine_3()
@@ -5334,7 +5334,7 @@ void CNpcScript::mafl_cuarine_8()
 
 void CNpcScript::mafl_cuarine_9()
 {
-	Say( 442 );	
+	Say( 442 );
 }
 
 void CNpcScript::mafl_cuarine_10()
@@ -5357,7 +5357,7 @@ void CNpcScript::mafl_cuarine_10()
 //Script Begin
 void CNpcScript::mafl_cuzrill_0()
 {
-	Speak( NpcId(), 444 );	
+	Speak( NpcId(), 444 );
 }
 
 void CNpcScript::mafl_cuzrill_1()
@@ -5368,7 +5368,7 @@ void CNpcScript::mafl_cuzrill_1()
 void CNpcScript::mafl_cuzrill_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_cuzrill_3()
@@ -5398,7 +5398,7 @@ void CNpcScript::mafl_cuzrill_8()
 
 void CNpcScript::mafl_cuzrill_9()
 {
-	Say( 446 );	
+	Say( 446 );
 }
 
 void CNpcScript::mafl_cuzrill_10()
@@ -5421,7 +5421,7 @@ void CNpcScript::mafl_cuzrill_10()
 //Script Begin
 void CNpcScript::mafl_dior_0()
 {
-	Speak( NpcId(), 448 );	
+	Speak( NpcId(), 448 );
 }
 
 void CNpcScript::mafl_dior_1()
@@ -5434,7 +5434,7 @@ void CNpcScript::mafl_dior_2()
 	AddKey( 9 );
 	AddKey( 40 );
 	AddKey( 41 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_dior_3()
@@ -5464,13 +5464,13 @@ void CNpcScript::mafl_dior_8()
 
 void CNpcScript::mafl_dior_9()
 {
-	Say( 451 );	
+	Say( 451 );
 }
 
 void CNpcScript::mafl_dior_40()
 {
 	Say(452);
-	Say(453); 
+	Say(453);
 	Say(454);
 	Say(455);
 	Say(456);
@@ -5485,7 +5485,7 @@ void CNpcScript::mafl_dior_41()
 	Say(461);
 	Say(462);
 	Say(463);
-	Say(464); 
+	Say(464);
 }
 
 void CNpcScript::mafl_dior_10()
@@ -5507,7 +5507,7 @@ void CNpcScript::mafl_dior_10()
 //Script Begin
 void CNpcScript::mafl_domek_0()
 {
-	Speak( NpcId(), 466 );	
+	Speak( NpcId(), 466 );
 }
 
 void CNpcScript::mafl_domek_1()
@@ -5518,7 +5518,7 @@ void CNpcScript::mafl_domek_1()
 void CNpcScript::mafl_domek_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_domek_3()
@@ -5548,7 +5548,7 @@ void CNpcScript::mafl_domek_8()
 
 void CNpcScript::mafl_domek_9()
 {
-	Say( 468 );	
+	Say( 468 );
 }
 
 void CNpcScript::mafl_domek_10()
@@ -5630,7 +5630,7 @@ void CNpcScript::mafl_donaris_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: Jimmie
-// Title		: Madrigal Bionomics Investigator 
+// Title		: Madrigal Bionomics Investigator
 // File			: MaFl_DrEstly.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -5639,7 +5639,7 @@ void CNpcScript::mafl_donaris_10()
 //Script Begin
 void CNpcScript::mafl_drestly_0()
 {
-	Speak( NpcId(), 474 );	
+	Speak( NpcId(), 474 );
 }
 
 void CNpcScript::mafl_drestly_1()
@@ -5650,7 +5650,7 @@ void CNpcScript::mafl_drestly_1()
 void CNpcScript::mafl_drestly_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_drestly_3()
@@ -5680,7 +5680,7 @@ void CNpcScript::mafl_drestly_8()
 
 void CNpcScript::mafl_drestly_9()
 {
-	Say( 476 );	
+	Say( 476 );
 }
 
 void CNpcScript::mafl_drestly_10()
@@ -5703,7 +5703,7 @@ void CNpcScript::mafl_drestly_10()
 //Script Begin
 void CNpcScript::mafl_elic_0()
 {
-	Speak( NpcId(), 478 );	
+	Speak( NpcId(), 478 );
 }
 
 void CNpcScript::mafl_elic_1()
@@ -5730,7 +5730,7 @@ void CNpcScript::mafl_elic_1()
 void CNpcScript::mafl_elic_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_elic_3()
@@ -5760,7 +5760,7 @@ void CNpcScript::mafl_elic_8()
 
 void CNpcScript::mafl_elic_9()
 {
-	Say( 480 );	
+	Say( 480 );
 }
 
 void CNpcScript::mafl_elic_10()
@@ -5783,7 +5783,7 @@ void CNpcScript::mafl_elic_10()
 //Script Begin
 void CNpcScript::mafl_eoners_0()
 {
-	Speak( NpcId(), 482 );	
+	Speak( NpcId(), 482 );
 }
 
 void CNpcScript::mafl_eoners_1()
@@ -5794,7 +5794,7 @@ void CNpcScript::mafl_eoners_1()
 void CNpcScript::mafl_eoners_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_eoners_3()
@@ -5824,7 +5824,7 @@ void CNpcScript::mafl_eoners_8()
 
 void CNpcScript::mafl_eoners_9()
 {
-	Say( 484 );	
+	Say( 484 );
 }
 
 void CNpcScript::mafl_eoners_10()
@@ -5848,7 +5848,7 @@ void CNpcScript::mafl_eoners_10()
 //Script Begin
 void CNpcScript::mafl_flamayor_0()
 {
-	Speak( NpcId(), 486 );	
+	Speak( NpcId(), 486 );
 }
 
 void CNpcScript::mafl_flamayor_1()
@@ -5859,7 +5859,7 @@ void CNpcScript::mafl_flamayor_1()
 void CNpcScript::mafl_flamayor_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_flamayor_3()
@@ -5889,7 +5889,7 @@ void CNpcScript::mafl_flamayor_8()
 
 void CNpcScript::mafl_flamayor_9()
 {
-	Say( 488 );	
+	Say( 488 );
 }
 
 void CNpcScript::mafl_flamayor_10()
@@ -5906,11 +5906,11 @@ void CNpcScript::mafl_flamayor_10()
 // Version  : 1.0
 // Author   : Jimui
 // Serial   : FLYFF_AEON040422_001_v1
-// Title    : Flaris Vagrant Merchant 
+// Title    : Flaris Vagrant Merchant
 // Link NPC : Madrigal Flaris Juria
 // File Name: MaFl_Flraness.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -6034,7 +6034,7 @@ void CNpcScript::mafl_furan_10()
 //Script Begin
 void CNpcScript::mafl_gergantes_0()
 {
-	Speak( NpcId(), 493 );	
+	Speak( NpcId(), 493 );
 }
 
 void CNpcScript::mafl_gergantes_1()
@@ -6045,7 +6045,7 @@ void CNpcScript::mafl_gergantes_1()
 void CNpcScript::mafl_gergantes_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_gergantes_3()
@@ -6075,7 +6075,7 @@ void CNpcScript::mafl_gergantes_8()
 
 void CNpcScript::mafl_gergantes_9()
 {
-	Say( 495 );	
+	Say( 495 );
 }
 
 void CNpcScript::mafl_gergantes_10()
@@ -6101,7 +6101,7 @@ void CNpcScript::mafl_gergantes_10()
 //Script Begin
 void CNpcScript::mafl_ghalade_0()
 {
-	Speak( NpcId(), 497 );	
+	Speak( NpcId(), 497 );
 }
 
 void CNpcScript::mafl_ghalade_1()
@@ -6112,7 +6112,7 @@ void CNpcScript::mafl_ghalade_1()
 void CNpcScript::mafl_ghalade_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_ghalade_3()
@@ -6142,7 +6142,7 @@ void CNpcScript::mafl_ghalade_8()
 
 void CNpcScript::mafl_ghalade_9()
 {
-	Say( 499 );	
+	Say( 499 );
 }
 
 void CNpcScript::mafl_ghalade_10()
@@ -6166,7 +6166,7 @@ void CNpcScript::mafl_ghalade_10()
 //Script Begin
 void CNpcScript::mafl_goripeg_0()
 {
-	Speak( NpcId(), 501 );	
+	Speak( NpcId(), 501 );
 }
 
 void CNpcScript::mafl_goripeg_1()
@@ -6177,7 +6177,7 @@ void CNpcScript::mafl_goripeg_1()
 void CNpcScript::mafl_goripeg_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_goripeg_3()
@@ -6207,7 +6207,7 @@ void CNpcScript::mafl_goripeg_8()
 
 void CNpcScript::mafl_goripeg_9()
 {
-	Say( 503 );	
+	Say( 503 );
 }
 
 void CNpcScript::mafl_goripeg_10()
@@ -6230,7 +6230,7 @@ void CNpcScript::mafl_goripeg_10()
 //Script Begin
 void CNpcScript::mafl_gornus_0()
 {
-	Speak( NpcId(), 505 );	
+	Speak( NpcId(), 505 );
 }
 
 void CNpcScript::mafl_gornus_1()
@@ -6238,7 +6238,7 @@ void CNpcScript::mafl_gornus_1()
 	if( GetPlayerLvl() >= 30 )
 	{
 		if( IsWormonServer() == TRUE )
-		{	
+		{
 			if( IsSetQuest( QUEST_DREADKREN ) == TRUE && GetQuestState( QUEST_DREADKREN ) == QS_END )
 			{
 				if( IsParty() == TRUE )
@@ -6258,22 +6258,22 @@ void CNpcScript::mafl_gornus_1()
 					else
 					{
 						Say( 507 );
-						AddKey( 10 );	
+						AddKey( 10 );
 					}
-				}	
+				}
 
 				else
 				{
-					Say( 508 );	
+					Say( 508 );
 					AddKey( 10 );
 				}
 
-			}	
+			}
 
 			else
 			{
 				Say( 509);
-				Say( 510 );	
+				Say( 510 );
 				AddKey( 10 );
 			}
 		}
@@ -6281,13 +6281,13 @@ void CNpcScript::mafl_gornus_1()
 		else
 		{
 			PrintSystemMessage( TID_GAME_NOTPLAYSERVER );
-			Exit();	
+			Exit();
 		}
 	}
 
 	else
 	{
-		Say( 511 );	
+		Say( 511 );
 		AddKey( 10 );
 	}
 }
@@ -6295,7 +6295,7 @@ void CNpcScript::mafl_gornus_1()
 void CNpcScript::mafl_gornus_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_gornus_3()
@@ -6325,7 +6325,7 @@ void CNpcScript::mafl_gornus_8()
 
 void CNpcScript::mafl_gornus_9()
 {
-	Say( 512 );	
+	Say( 512 );
 }
 
 void CNpcScript::mafl_gornus_10()
@@ -6351,7 +6351,7 @@ void CNpcScript::mafl_gornus_10()
 //Script Begin
 void CNpcScript::mafl_guabrill_0()
 {
-	Speak( NpcId(), 514 );	
+	Speak( NpcId(), 514 );
 }
 
 void CNpcScript::mafl_guabrill_1()
@@ -6362,7 +6362,7 @@ void CNpcScript::mafl_guabrill_1()
 void CNpcScript::mafl_guabrill_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_guabrill_3()
@@ -6392,7 +6392,7 @@ void CNpcScript::mafl_guabrill_8()
 
 void CNpcScript::mafl_guabrill_9()
 {
-	Say( 516 );	
+	Say( 516 );
 }
 
 void CNpcScript::mafl_guabrill_10()
@@ -6483,7 +6483,7 @@ void CNpcScript::mafl_guildwarser_10()
 //Script Begin
 void CNpcScript::mafl_hastan_0()
 {
-	Speak( NpcId(), 522 );	
+	Speak( NpcId(), 522 );
 }
 
 void CNpcScript::mafl_hastan_1()
@@ -6494,7 +6494,7 @@ void CNpcScript::mafl_hastan_1()
 void CNpcScript::mafl_hastan_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_hastan_3()
@@ -6524,7 +6524,7 @@ void CNpcScript::mafl_hastan_8()
 
 void CNpcScript::mafl_hastan_9()
 {
-	Say( 524 );	
+	Say( 524 );
 }
 
 void CNpcScript::mafl_hastan_10()
@@ -6547,7 +6547,7 @@ void CNpcScript::mafl_hastan_10()
 //Script Begin
 void CNpcScript::mafl_himadel_0()
 {
-	Speak( NpcId(), 505 );	
+	Speak( NpcId(), 505 );
 }
 
 void CNpcScript::mafl_himadel_1()
@@ -6555,7 +6555,7 @@ void CNpcScript::mafl_himadel_1()
 	if( GetPlayerLvl() >= 20 )
 	{
 		if( IsWormonServer() == TRUE )
-		{	
+		{
 			if( IsSetQuest( QUEST_DREADBIG ) == TRUE && GetQuestState( QUEST_DREADBIG ) == QS_END )
 			{
 				if( IsParty() == TRUE )
@@ -6575,13 +6575,13 @@ void CNpcScript::mafl_himadel_1()
 					else
 					{
 						Say( 507 );
-						AddKey( 10 );	
+						AddKey( 10 );
 					}
 				}
 
 				else
 				{
-					Say( 508 );	
+					Say( 508 );
 					AddKey( 10 );
 				}
 			}
@@ -6590,20 +6590,20 @@ void CNpcScript::mafl_himadel_1()
 			{
 				Say( 509);
 				Say( 510 );
-				AddKey( 10 );	
+				AddKey( 10 );
 			}
 		}
 
 		else
 		{
 			PrintSystemMessage( TID_GAME_NOTPLAYSERVER );
-			Exit();	
+			Exit();
 		}
 	}
 
 	else
 	{
-		Say( 511 );	
+		Say( 511 );
 		AddKey( 10 );
 	}
 }
@@ -6611,7 +6611,7 @@ void CNpcScript::mafl_himadel_1()
 void CNpcScript::mafl_himadel_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_himadel_3()
@@ -6641,7 +6641,7 @@ void CNpcScript::mafl_himadel_8()
 
 void CNpcScript::mafl_himadel_9()
 {
-	Say( 526 );	
+	Say( 526 );
 }
 
 void CNpcScript::mafl_himadel_10()
@@ -6667,7 +6667,7 @@ void CNpcScript::mafl_himadel_10()
 //Script Begin
 void CNpcScript::mafl_hormes_0()
 {
-	Speak( NpcId(), 527 );	
+	Speak( NpcId(), 527 );
 }
 
 void CNpcScript::mafl_hormes_1()
@@ -6678,7 +6678,7 @@ void CNpcScript::mafl_hormes_1()
 void CNpcScript::mafl_hormes_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_hormes_3()
@@ -6708,7 +6708,7 @@ void CNpcScript::mafl_hormes_8()
 
 void CNpcScript::mafl_hormes_9()
 {
-	Say( 529 );	
+	Say( 529 );
 }
 
 void CNpcScript::mafl_hormes_10()
@@ -6731,7 +6731,7 @@ void CNpcScript::mafl_hormes_10()
 //Script Begin
 void CNpcScript::mafl_hyuit_0()
 {
-	Speak( NpcId(), 531 );	
+	Speak( NpcId(), 531 );
 }
 
 void CNpcScript::mafl_hyuit_1()
@@ -6742,7 +6742,7 @@ void CNpcScript::mafl_hyuit_1()
 void CNpcScript::mafl_hyuit_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_hyuit_3()
@@ -6782,7 +6782,7 @@ void CNpcScript::mafl_hyuit_8()
 
 void CNpcScript::mafl_hyuit_9()
 {
-	Say( 533 );	
+	Say( 533 );
 }
 
 void CNpcScript::mafl_hyuit_10()
@@ -6827,7 +6827,7 @@ void CNpcScript::mafl_is_2()
 
 void CNpcScript::mafl_is_3()
 {
-	Say( 539 );	
+	Say( 539 );
 }
 
 void CNpcScript::mafl_is_4()
@@ -6877,8 +6877,8 @@ void CNpcScript::mafl_is_42()
 
 void CNpcScript::mafl_is_43()
 {
-	Say( 549 ); 
-	Say( 550 ); 
+	Say( 549 );
+	Say( 550 );
 	Say( 551);
 }
 
@@ -6922,8 +6922,8 @@ void CNpcScript::mafl_hairshop_2()
 }
 
 void CNpcScript::mafl_hairshop_3()
-{	
-	Say( 539 );	
+{
+	Say( 539 );
 }
 
 void CNpcScript::mafl_hairshop_4()
@@ -6998,8 +6998,8 @@ void CNpcScript::mafl_ismeralda_2()
 }
 
 void CNpcScript::mafl_ismeralda_3()
-{	
-	Say( 539 );	
+{
+	Say( 539 );
 }
 
 void CNpcScript::mafl_ismeralda_4()
@@ -7049,8 +7049,8 @@ void CNpcScript::mafl_ismeralda_42()
 
 void CNpcScript::mafl_ismeralda_43()
 {
-	Say( 549 ); 
-	Say( 550 ); 
+	Say( 549 );
+	Say( 550 );
 	Say( 551);
 }
 
@@ -7094,8 +7094,8 @@ void CNpcScript::mafl_ispim_2()
 }
 
 void CNpcScript::mafl_ispim_3()
-{	
-	Say( 539 );	
+{
+	Say( 539 );
 }
 
 void CNpcScript::mafl_ispim_4()
@@ -7145,8 +7145,8 @@ void CNpcScript::mafl_ispim_42()
 
 void CNpcScript::mafl_ispim_43()
 {
-	Say( 549 ); 
-	Say( 550 ); 
+	Say( 549 );
+	Say( 550 );
 	Say( 551);
 }
 
@@ -7190,8 +7190,8 @@ void CNpcScript::mafl_isruel_2()
 }
 
 void CNpcScript::mafl_isruel_3()
-{	
-	Say( 539 );	
+{
+	Say( 539 );
 }
 
 void CNpcScript::mafl_isruel_4()
@@ -7241,8 +7241,8 @@ void CNpcScript::mafl_isruel_42()
 
 void CNpcScript::mafl_isruel_43()
 {
-	Say( 549 ); 
-	Say( 550 ); 
+	Say( 549 );
+	Say( 550 );
 	Say( 551);
 }
 
@@ -7266,7 +7266,7 @@ void CNpcScript::mafl_isruel_10()
 //Script Begin
 void CNpcScript::mafl_jeff_0()
 {
-	Speak( NpcId(), 579 );	
+	Speak( NpcId(), 579 );
 }
 
 void CNpcScript::mafl_jeff_1()
@@ -7277,7 +7277,7 @@ void CNpcScript::mafl_jeff_1()
 void CNpcScript::mafl_jeff_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_jeff_3()
@@ -7307,7 +7307,7 @@ void CNpcScript::mafl_jeff_8()
 
 void CNpcScript::mafl_jeff_9()
 {
-	Say( 582 );	
+	Say( 582 );
 }
 
 void CNpcScript::mafl_jeff_10()
@@ -7329,7 +7329,7 @@ void CNpcScript::mafl_jeff_10()
 //Script Begin
 void CNpcScript::mafl_juglin_0()
 {
-	Speak( NpcId(), 584 );	
+	Speak( NpcId(), 584 );
 }
 
 void CNpcScript::mafl_juglin_1()
@@ -7340,7 +7340,7 @@ void CNpcScript::mafl_juglin_1()
 void CNpcScript::mafl_juglin_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_juglin_3()
@@ -7370,7 +7370,7 @@ void CNpcScript::mafl_juglin_8()
 
 void CNpcScript::mafl_juglin_9()
 {
-	Say( 586 );	
+	Say( 586 );
 }
 
 void CNpcScript::mafl_juglin_10()
@@ -7393,7 +7393,7 @@ void CNpcScript::mafl_juglin_10()
 //Script Begin
 void CNpcScript::mafl_juria_0()
 {
-	Speak( NpcId(), 588 );	
+	Speak( NpcId(), 588 );
 }
 
 void CNpcScript::mafl_juria_1()
@@ -7404,7 +7404,7 @@ void CNpcScript::mafl_juria_1()
 void CNpcScript::mafl_juria_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_juria_3()
@@ -7434,12 +7434,12 @@ void CNpcScript::mafl_juria_8()
 
 void CNpcScript::mafl_juria_9()
 {
-	Say( 591 );	
+	Say( 591 );
 }
 
 void CNpcScript::mafl_juria_37()
 {
-	InitStat();	
+	InitStat();
 }
 
 void CNpcScript::mafl_juria_10()
@@ -7461,7 +7461,7 @@ void CNpcScript::mafl_juria_10()
 //Script Begin
 void CNpcScript::mafl_kanane_0()
 {
-	Speak( NpcId(), 505 );	
+	Speak( NpcId(), 505 );
 }
 
 void CNpcScript::mafl_kanane_1()
@@ -7490,13 +7490,13 @@ void CNpcScript::mafl_kanane_1()
 					else
 					{
 						Say( 507 );
-						AddKey( 10 );	
+						AddKey( 10 );
 					}
 				}
 
 				else
 				{
-					Say( 508 );	
+					Say( 508 );
 					AddKey( 10 );
 				}
 
@@ -7506,28 +7506,28 @@ void CNpcScript::mafl_kanane_1()
 			{
 				Say( 509);
 				Say( 510 );
-				AddKey( 10 );	
+				AddKey( 10 );
 			}
 		}
 
 		else
 		{
 			PrintSystemMessage( TID_GAME_NOTPLAYSERVER );
-			Exit();	
+			Exit();
 		}
 	}
 
 	else
 	{
 		Say( 511 );
-		AddKey( 10 );	
+		AddKey( 10 );
 	}
 }
 
 void CNpcScript::mafl_kanane_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_kanane_3()
@@ -7556,7 +7556,7 @@ void CNpcScript::mafl_kanane_8()
 
 void CNpcScript::mafl_kanane_9()
 {
-	Say( 512 );	
+	Say( 512 );
 }
 
 void CNpcScript::mafl_kanane_10()
@@ -7582,7 +7582,7 @@ void CNpcScript::mafl_kanane_10()
 //Script Begin
 void CNpcScript::mafl_kidmen_0()
 {
-	Speak( NpcId(), 592 );	
+	Speak( NpcId(), 592 );
 }
 
 void CNpcScript::mafl_kidmen_1()
@@ -7593,7 +7593,7 @@ void CNpcScript::mafl_kidmen_1()
 void CNpcScript::mafl_kidmen_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_kidmen_3()
@@ -7635,7 +7635,7 @@ void CNpcScript::mafl_kidmen_8()
 
 void CNpcScript::mafl_kidmen_9()
 {
-	Say( 594 );	
+	Say( 594 );
 }
 
 void CNpcScript::mafl_kidmen_10()
@@ -7650,11 +7650,11 @@ void CNpcScript::mafl_kidmen_10()
 // Version  : 1.0
 // Author   : Jimui
 // Serial   : FLYFF_AEON040418_003_v1
-// Title    : One of 8 Sages 
+// Title    : One of 8 Sages
 // Link NPC : Madrigal Flaris Kimel
 // File Name: MaFl_Kimel.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -7728,7 +7728,7 @@ void CNpcScript::mafl_kimel_10()
 //Script Begin
 void CNpcScript::mafl_kurumin_0()
 {
-	Speak( NpcId(), 601 );	
+	Speak( NpcId(), 601 );
 }
 
 void CNpcScript::mafl_kurumin_1()
@@ -7739,7 +7739,7 @@ void CNpcScript::mafl_kurumin_1()
 void CNpcScript::mafl_kurumin_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_kurumin_3()
@@ -7769,7 +7769,7 @@ void CNpcScript::mafl_kurumin_8()
 
 void CNpcScript::mafl_kurumin_9()
 {
-	Say( 603 );	
+	Say( 603 );
 }
 
 void CNpcScript::mafl_kurumin_10()
@@ -7792,7 +7792,7 @@ void CNpcScript::mafl_kurumin_10()
 //Script Begin
 void CNpcScript::mafl_langdrong_0()
 {
-	Speak( NpcId(), 604 );	
+	Speak( NpcId(), 604 );
 }
 
 void CNpcScript::mafl_langdrong_1()
@@ -7803,7 +7803,7 @@ void CNpcScript::mafl_langdrong_1()
 void CNpcScript::mafl_langdrong_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_langdrong_3()
@@ -7833,7 +7833,7 @@ void CNpcScript::mafl_langdrong_8()
 
 void CNpcScript::mafl_langdrong_9()
 {
-	Say( 606 );	
+	Say( 606 );
 }
 
 void CNpcScript::mafl_langdrong_10()
@@ -7856,7 +7856,7 @@ void CNpcScript::mafl_langdrong_10()
 //Script Begin
 void CNpcScript::mafl_lodelight_0()
 {
-	Speak( NpcId(), 296 );	
+	Speak( NpcId(), 296 );
 }
 
 void CNpcScript::mafl_lodelight_1()
@@ -7868,7 +7868,7 @@ void CNpcScript::mafl_lodelight_2()
 {
 	AddKey( 9 );
 	AddKey( 10 );
-	AddKey( 36 );		
+	AddKey( 36 );
 }
 
 void CNpcScript::mafl_lodelight_3()
@@ -7898,7 +7898,7 @@ void CNpcScript::mafl_lodelight_8()
 
 void CNpcScript::mafl_lodelight_9()
 {
-	Say( 608 );	
+	Say( 608 );
 }
 
 void CNpcScript::mafl_lodelight_36()
@@ -7925,7 +7925,7 @@ void CNpcScript::mafl_lodelight_10()
 //Script Begin
 void CNpcScript::mafl_losha_0()
 {
-	Speak( NpcId(), 609 );	
+	Speak( NpcId(), 609 );
 }
 
 void CNpcScript::mafl_losha_1()
@@ -7936,7 +7936,7 @@ void CNpcScript::mafl_losha_1()
 void CNpcScript::mafl_losha_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_losha_3()
@@ -7966,7 +7966,7 @@ void CNpcScript::mafl_losha_8()
 
 void CNpcScript::mafl_losha_9()
 {
-	Say( 612 );	
+	Say( 612 );
 }
 
 void CNpcScript::mafl_losha_10()
@@ -7988,7 +7988,7 @@ void CNpcScript::mafl_losha_10()
 //Script Begin
 void CNpcScript::mafl_loyah_0()
 {
-	Speak( NpcId(), 614 );	
+	Speak( NpcId(), 614 );
 }
 
 void CNpcScript::mafl_loyah_1()
@@ -7999,7 +7999,7 @@ void CNpcScript::mafl_loyah_1()
 void CNpcScript::mafl_loyah_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_loyah_3()
@@ -8029,7 +8029,7 @@ void CNpcScript::mafl_loyah_8()
 
 void CNpcScript::mafl_loyah_9()
 {
-	Say( 616 );	
+	Say( 616 );
 }
 
 void CNpcScript::mafl_loyah_10()
@@ -8120,7 +8120,7 @@ void CNpcScript::mafl_luda_10()
 //Script Begin
 void CNpcScript::mafl_lui_0()
 {
-	Speak( NpcId(), 622 );	
+	Speak( NpcId(), 622 );
 }
 
 void CNpcScript::mafl_lui_1()
@@ -8132,7 +8132,7 @@ void CNpcScript::mafl_lui_1()
 void CNpcScript::mafl_lui_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_lui_3()
@@ -8162,7 +8162,7 @@ void CNpcScript::mafl_lui_8()
 
 void CNpcScript::mafl_lui_9()
 {
-	Say( 625 );	
+	Say( 625 );
 }
 
 void CNpcScript::mafl_lui_10()
@@ -8185,7 +8185,7 @@ void CNpcScript::mafl_lui_10()
 //Script Begin
 void CNpcScript::mafl_maki_0()
 {
-	Speak( NpcId(), 627 );	
+	Speak( NpcId(), 627 );
 }
 
 void CNpcScript::mafl_maki_1()
@@ -8196,7 +8196,7 @@ void CNpcScript::mafl_maki_1()
 void CNpcScript::mafl_maki_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_maki_3()
@@ -8226,7 +8226,7 @@ void CNpcScript::mafl_maki_8()
 
 void CNpcScript::mafl_maki_9()
 {
-	Say( 629 );	
+	Say( 629 );
 }
 
 void CNpcScript::mafl_maki_10()
@@ -8249,7 +8249,7 @@ void CNpcScript::mafl_maki_10()
 //Script Begin
 void CNpcScript::mafl_marche_0()
 {
-	Speak( NpcId(), 631 );	
+	Speak( NpcId(), 631 );
 }
 
 void CNpcScript::mafl_marche_1()
@@ -8260,7 +8260,7 @@ void CNpcScript::mafl_marche_1()
 void CNpcScript::mafl_marche_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_marche_3()
@@ -8290,7 +8290,7 @@ void CNpcScript::mafl_marche_8()
 
 void CNpcScript::mafl_marche_9()
 {
-	Say( 634 );	
+	Say( 634 );
 }
 
 void CNpcScript::mafl_marche_10()
@@ -8312,7 +8312,7 @@ void CNpcScript::mafl_marche_10()
 //Script Begin
 void CNpcScript::mafl_martinyc_0()
 {
-	Speak( NpcId(), 636 );	
+	Speak( NpcId(), 636 );
 }
 
 void CNpcScript::mafl_martinyc_1()
@@ -8323,7 +8323,7 @@ void CNpcScript::mafl_martinyc_1()
 void CNpcScript::mafl_martinyc_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_martinyc_3()
@@ -8353,7 +8353,7 @@ void CNpcScript::mafl_martinyc_8()
 
 void CNpcScript::mafl_martinyc_9()
 {
-	Say( 638 );	
+	Say( 638 );
 }
 
 void CNpcScript::mafl_martinyc_10()
@@ -8373,7 +8373,7 @@ void CNpcScript::mafl_martinyc_10()
 // Link NPC : Madrigal Flaris Mikyel
 // File Name: MaFl_Mikyel.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -8446,7 +8446,7 @@ void CNpcScript::mafl_mikyel_10()
 //Script Begin
 void CNpcScript::mafl_mustang_0()
 {
-	Speak( NpcId(), 642 );	
+	Speak( NpcId(), 642 );
 }
 
 void CNpcScript::mafl_mustang_1()
@@ -8466,7 +8466,7 @@ void CNpcScript::mafl_mustang_1()
 	}
 
 	else
-	{ 
+	{
 		LaunchQuest();
 	}
 }
@@ -8474,7 +8474,7 @@ void CNpcScript::mafl_mustang_1()
 void CNpcScript::mafl_mustang_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_mustang_3()
@@ -8504,7 +8504,7 @@ void CNpcScript::mafl_mustang_8()
 
 void CNpcScript::mafl_mustang_9()
 {
-	Say( 644);	
+	Say( 644);
 }
 
 void CNpcScript::mafl_mustang_10()
@@ -8528,7 +8528,7 @@ void CNpcScript::mafl_mustang_10()
 //Script Begin
 void CNpcScript::mafl_nina_0()
 {
-	Speak( NpcId(), 646 );	
+	Speak( NpcId(), 646 );
 }
 
 void CNpcScript::mafl_nina_1()
@@ -8539,7 +8539,7 @@ void CNpcScript::mafl_nina_1()
 void CNpcScript::mafl_nina_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_nina_3()
@@ -8569,7 +8569,7 @@ void CNpcScript::mafl_nina_8()
 
 void CNpcScript::mafl_nina_9()
 {
-	Say( 648 );	
+	Say( 648 );
 }
 
 void CNpcScript::mafl_nina_10()
@@ -8592,7 +8592,7 @@ void CNpcScript::mafl_nina_10()
 //Script Begin
 void CNpcScript::mafl_noier_0()
 {
-	Speak( NpcId(), 650 );	
+	Speak( NpcId(), 650 );
 }
 
 void CNpcScript::mafl_noier_1()
@@ -8603,7 +8603,7 @@ void CNpcScript::mafl_noier_1()
 void CNpcScript::mafl_noier_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_noier_3()
@@ -8633,7 +8633,7 @@ void CNpcScript::mafl_noier_8()
 
 void CNpcScript::mafl_noier_9()
 {
-	Say( 653 );	
+	Say( 653 );
 }
 
 void CNpcScript::mafl_noier_10()
@@ -8646,7 +8646,7 @@ void CNpcScript::mafl_noier_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: Jimmie
-// Title		: Madrigal Flarine Official 
+// Title		: Madrigal Flarine Official
 // File			: MaFl_Official.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -8655,7 +8655,7 @@ void CNpcScript::mafl_noier_10()
 //Script Begin
 void CNpcScript::mafl_official_0()
 {
-	Speak( NpcId(), 655 );	
+	Speak( NpcId(), 655 );
 }
 
 void CNpcScript::mafl_official_1()
@@ -8666,7 +8666,7 @@ void CNpcScript::mafl_official_1()
 void CNpcScript::mafl_official_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_official_3()
@@ -8696,7 +8696,7 @@ void CNpcScript::mafl_official_8()
 
 void CNpcScript::mafl_official_9()
 {
-	Say( 657 );	
+	Say( 657 );
 }
 
 void CNpcScript::mafl_official_10()
@@ -8722,7 +8722,7 @@ void CNpcScript::mafl_official_10()
 //Script Begin
 void CNpcScript::mafl_phoho_0()
 {
-	Speak( NpcId(), 659 );	
+	Speak( NpcId(), 659 );
 }
 
 void CNpcScript::mafl_phoho_1()
@@ -8733,7 +8733,7 @@ void CNpcScript::mafl_phoho_1()
 void CNpcScript::mafl_phoho_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_phoho_3()
@@ -8763,7 +8763,7 @@ void CNpcScript::mafl_phoho_8()
 
 void CNpcScript::mafl_phoho_9()
 {
-	Say( 661 );	
+	Say( 661 );
 }
 
 void CNpcScript::mafl_phoho_10()
@@ -8786,7 +8786,7 @@ void CNpcScript::mafl_phoho_10()
 //Script Begin
 void CNpcScript::mafl_pipi_0()
 {
-	Speak( NpcId(), 663 );	
+	Speak( NpcId(), 663 );
 }
 
 void CNpcScript::mafl_pipi_1()
@@ -8797,7 +8797,7 @@ void CNpcScript::mafl_pipi_1()
 void CNpcScript::mafl_pipi_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_pipi_3()
@@ -8827,7 +8827,7 @@ void CNpcScript::mafl_pipi_8()
 
 void CNpcScript::mafl_pipi_9()
 {
-	Say( 665 );	
+	Say( 665 );
 }
 
 void CNpcScript::mafl_pipi_10()
@@ -8842,11 +8842,11 @@ void CNpcScript::mafl_pipi_10()
 // Version  : 1.0
 // Author   : Jimui
 // Serial   : FLYFF_AEON040418_002_v1
-// Title    : One of 8 Sages 
+// Title    : One of 8 Sages
 // Link NPC : Madrigal Flaris Radyon
 // File Name: MaFl_Radyon.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -8936,7 +8936,7 @@ void CNpcScript::mafl_rudvihil_2()
 
 void CNpcScript::mafl_rudvihil_3()
 {
-	Say( 107 );	
+	Say( 107 );
 }
 
 void CNpcScript::mafl_rudvihil_4()
@@ -8988,7 +8988,7 @@ void CNpcScript::mafl_rudvihil_10()
 //Script Begin
 void CNpcScript::mafl_ryupang_0()
 {
-	Speak( NpcId(), 674 );	
+	Speak( NpcId(), 674 );
 }
 
 void CNpcScript::mafl_ryupang_1()
@@ -8999,7 +8999,7 @@ void CNpcScript::mafl_ryupang_1()
 void CNpcScript::mafl_ryupang_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_ryupang_3()
@@ -9029,7 +9029,7 @@ void CNpcScript::mafl_ryupang_8()
 
 void CNpcScript::mafl_ryupang_9()
 {
-	Say( 676 );	
+	Say( 676 );
 }
 
 void CNpcScript::mafl_ryupang_10()
@@ -9043,7 +9043,7 @@ void CNpcScript::mafl_ryupang_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.0( Create )
 // Author		: Jimmie
-// Title		: Astronomy Scholar 
+// Title		: Astronomy Scholar
 // File			: MaFl_Segho.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -9052,7 +9052,7 @@ void CNpcScript::mafl_ryupang_10()
 //Script Begin
 void CNpcScript::mafl_segho_0()
 {
-	Speak( NpcId(), 678 );	
+	Speak( NpcId(), 678 );
 }
 
 void CNpcScript::mafl_segho_1()
@@ -9063,7 +9063,7 @@ void CNpcScript::mafl_segho_1()
 void CNpcScript::mafl_segho_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_segho_3()
@@ -9093,7 +9093,7 @@ void CNpcScript::mafl_segho_8()
 
 void CNpcScript::mafl_segho_9()
 {
-	Say( 680 );	
+	Say( 680 );
 }
 
 void CNpcScript::mafl_segho_10()
@@ -9116,7 +9116,7 @@ void CNpcScript::mafl_segho_10()
 //Script Begin
 void CNpcScript::mafl_sgradion_0()
 {
-	Speak( NpcId(), 682 );	
+	Speak( NpcId(), 682 );
 }
 
 void CNpcScript::mafl_sgradion_1()
@@ -9127,7 +9127,7 @@ void CNpcScript::mafl_sgradion_1()
 void CNpcScript::mafl_sgradion_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_sgradion_3()
@@ -9157,7 +9157,7 @@ void CNpcScript::mafl_sgradion_8()
 
 void CNpcScript::mafl_sgradion_9()
 {
-	Say( 685 );	
+	Say( 685 );
 }
 
 void CNpcScript::mafl_sgradion_10()
@@ -9179,7 +9179,7 @@ void CNpcScript::mafl_sgradion_10()
 //Script Begin
 void CNpcScript::mafl_ssotta_0()
 {
-	Speak( NpcId(), 687 );	
+	Speak( NpcId(), 687 );
 }
 
 void CNpcScript::mafl_ssotta_1()
@@ -9190,7 +9190,7 @@ void CNpcScript::mafl_ssotta_1()
 void CNpcScript::mafl_ssotta_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_ssotta_3()
@@ -9220,7 +9220,7 @@ void CNpcScript::mafl_ssotta_8()
 
 void CNpcScript::mafl_ssotta_9()
 {
-	Say( 689 );	
+	Say( 689 );
 }
 
 void CNpcScript::mafl_ssotta_10()
@@ -9243,7 +9243,7 @@ void CNpcScript::mafl_ssotta_10()
 //Script Begin
 void CNpcScript::mafl_teshar_0()
 {
-	Speak( NpcId(), 691 );	
+	Speak( NpcId(), 691 );
 }
 
 void CNpcScript::mafl_teshar_1()
@@ -9254,7 +9254,7 @@ void CNpcScript::mafl_teshar_1()
 void CNpcScript::mafl_teshar_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_teshar_3()
@@ -9284,7 +9284,7 @@ void CNpcScript::mafl_teshar_8()
 
 void CNpcScript::mafl_teshar_9()
 {
-	Say( 693 );	
+	Say( 693 );
 }
 
 void CNpcScript::mafl_teshar_10()
@@ -9307,7 +9307,7 @@ void CNpcScript::mafl_teshar_10()
 //Script Begin
 void CNpcScript::mafl_tomba_0()
 {
-	Speak( NpcId(), 695 );	
+	Speak( NpcId(), 695 );
 }
 
 void CNpcScript::mafl_tomba_1()
@@ -9318,7 +9318,7 @@ void CNpcScript::mafl_tomba_1()
 void CNpcScript::mafl_tomba_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_tomba_3()
@@ -9348,7 +9348,7 @@ void CNpcScript::mafl_tomba_8()
 
 void CNpcScript::mafl_tomba_9()
 {
-	Say( 697 );	
+	Say( 697 );
 }
 
 void CNpcScript::mafl_tomba_10()
@@ -9441,7 +9441,7 @@ void CNpcScript::mafl_tucani_10()
 //Script Begin
 void CNpcScript::mafl_ancimys_0()
 {
-	Speak( NpcId(), 879 );	
+	Speak( NpcId(), 879 );
 }
 
 void CNpcScript::mafl_ancimys_1()
@@ -9452,7 +9452,7 @@ void CNpcScript::mafl_ancimys_1()
 void CNpcScript::mafl_ancimys_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_ancimys_3()
@@ -9482,7 +9482,7 @@ void CNpcScript::mafl_ancimys_8()
 
 void CNpcScript::mafl_ancimys_9()
 {
-	Say( 882 );	
+	Say( 882 );
 }
 
 void CNpcScript::mafl_ancimys_10()
@@ -9504,7 +9504,7 @@ void CNpcScript::mafl_ancimys_10()
 //Script Begin
 void CNpcScript::mama_ancimys_0()
 {
-	Speak( NpcId(), 704 );	
+	Speak( NpcId(), 704 );
 }
 
 void CNpcScript::mama_ancimys_1()
@@ -9515,7 +9515,7 @@ void CNpcScript::mama_ancimys_1()
 void CNpcScript::mama_ancimys_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mama_ancimys_3()
@@ -9545,7 +9545,7 @@ void CNpcScript::mama_ancimys_8()
 
 void CNpcScript::mama_ancimys_9()
 {
-	Say( 707 );	
+	Say( 707 );
 }
 
 void CNpcScript::mama_ancimys_10()
@@ -9580,7 +9580,7 @@ void CNpcScript::masa_ann_2()
 	AddKey( 26 );
 	AddKey( 42 );
 	AddKey( 43 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_ann_3()
@@ -9628,8 +9628,8 @@ void CNpcScript::masa_ann_42()
 
 void CNpcScript::masa_ann_43()
 {
-	Say( 549 ); 
-	Say( 550 ); 
+	Say( 549 );
+	Say( 550 );
 	Say( 551);
 }
 
@@ -9652,7 +9652,7 @@ void CNpcScript::masa_ann_10()
 //Script Begin
 void CNpcScript::masa_bill_0()
 {
-	Speak( NpcId(), 711 );	
+	Speak( NpcId(), 711 );
 }
 
 void CNpcScript::masa_bill_1()
@@ -9663,7 +9663,7 @@ void CNpcScript::masa_bill_1()
 void CNpcScript::masa_bill_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_bill_3()
@@ -9693,7 +9693,7 @@ void CNpcScript::masa_bill_8()
 
 void CNpcScript::masa_bill_9()
 {
-	Say( 714 );	
+	Say( 714 );
 }
 
 void CNpcScript::masa_bill_10()
@@ -9784,7 +9784,7 @@ void CNpcScript::masa_bowler_10()
 //Script Begin
 void CNpcScript::masa_bozman_0()
 {
-	Speak( NpcId(), 720 );	
+	Speak( NpcId(), 720 );
 }
 
 void CNpcScript::masa_bozman_1()
@@ -9795,7 +9795,7 @@ void CNpcScript::masa_bozman_1()
 void CNpcScript::masa_bozman_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_bozman_3()
@@ -9825,7 +9825,7 @@ void CNpcScript::masa_bozman_8()
 
 void CNpcScript::masa_bozman_9()
 {
-	Say( 723 );	
+	Say( 723 );
 }
 
 void CNpcScript::masa_bozman_10()
@@ -9847,7 +9847,7 @@ void CNpcScript::masa_bozman_10()
 //Script Begin
 void CNpcScript::masa_brodeay_0()
 {
-	Speak( NpcId(), 725 );	
+	Speak( NpcId(), 725 );
 }
 
 void CNpcScript::masa_brodeay_1()
@@ -9858,7 +9858,7 @@ void CNpcScript::masa_brodeay_1()
 void CNpcScript::masa_brodeay_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_brodeay_3()
@@ -9888,7 +9888,7 @@ void CNpcScript::masa_brodeay_8()
 
 void CNpcScript::masa_brodeay_9()
 {
-	Say( 727 );	
+	Say( 727 );
 }
 
 void CNpcScript::masa_brodeay_10()
@@ -9911,7 +9911,7 @@ void CNpcScript::masa_brodeay_10()
 //Script Begin
 void CNpcScript::masa_bulrox_0()
 {
-	Speak( NpcId(), 729 );	
+	Speak( NpcId(), 729 );
 }
 
 void CNpcScript::masa_bulrox_1()
@@ -9923,7 +9923,7 @@ void CNpcScript::masa_bulrox_1()
 void CNpcScript::masa_bulrox_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_bulrox_3()
@@ -9953,7 +9953,7 @@ void CNpcScript::masa_bulrox_8()
 
 void CNpcScript::masa_bulrox_9()
 {
-	Say( 732 );	
+	Say( 732 );
 }
 
 void CNpcScript::masa_bulrox_10()
@@ -10035,7 +10035,7 @@ void CNpcScript::masa_colack_10()
 //Script Information----------------------------------------------------------------//
 // Script Modify Version: 1.1( Modify060804 )
 // Author		: Jimmie
-// Title		: Madrigal Bionomics Investigator 
+// Title		: Madrigal Bionomics Investigator
 // File			: MaSa_DrEstern.txt
 // Save Type		: ANSI
 // Country Code		: KR
@@ -10044,7 +10044,7 @@ void CNpcScript::masa_colack_10()
 //Script Begin
 void CNpcScript::masa_drestern_0()
 {
-	Speak( NpcId(), 738 );	
+	Speak( NpcId(), 738 );
 }
 
 void CNpcScript::masa_drestern_1()
@@ -10055,7 +10055,7 @@ void CNpcScript::masa_drestern_1()
 void CNpcScript::masa_drestern_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_drestern_3()
@@ -10085,7 +10085,7 @@ void CNpcScript::masa_drestern_8()
 
 void CNpcScript::masa_drestern_9()
 {
-	Say( 741 );	
+	Say( 741 );
 }
 
 void CNpcScript::masa_drestern_10()
@@ -10164,7 +10164,7 @@ void CNpcScript::masa_furan_10()
 //Script Begin
 void CNpcScript::masa_gothante_0()
 {
-	Speak( NpcId(), 743 );	
+	Speak( NpcId(), 743 );
 }
 
 void CNpcScript::masa_gothante_1()
@@ -10175,7 +10175,7 @@ void CNpcScript::masa_gothante_1()
 void CNpcScript::masa_gothante_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_gothante_3()
@@ -10205,7 +10205,7 @@ void CNpcScript::masa_gothante_8()
 
 void CNpcScript::masa_gothante_9()
 {
-	Say( 745 );	
+	Say( 745 );
 }
 
 void CNpcScript::masa_gothante_10()
@@ -10228,7 +10228,7 @@ void CNpcScript::masa_gothante_10()
 //Script Begin
 void CNpcScript::masa_hee_0()
 {
-	Speak( NpcId(), 747 );	
+	Speak( NpcId(), 747 );
 }
 
 void CNpcScript::masa_hee_1()
@@ -10239,7 +10239,7 @@ void CNpcScript::masa_hee_1()
 void CNpcScript::masa_hee_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_hee_3()
@@ -10269,7 +10269,7 @@ void CNpcScript::masa_hee_8()
 
 void CNpcScript::masa_hee_9()
 {
-	Say( 749 );	
+	Say( 749 );
 }
 
 void CNpcScript::masa_hee_10()
@@ -10292,7 +10292,7 @@ void CNpcScript::masa_hee_10()
 //Script Begin
 void CNpcScript::masa_helena_0()
 {
-	Speak( NpcId(), 751 );	
+	Speak( NpcId(), 751 );
 }
 
 void CNpcScript::masa_helena_1()
@@ -10302,7 +10302,7 @@ void CNpcScript::masa_helena_1()
 		LaunchQuest();
 	}
 
-	else if( IsSetQuest( QUEST_CREGUILD ) == TRUE && GetQuestState( QUEST_CREGUILD ) == QS_END && GetPlayerGold() >= 3000000 )	
+	else if( IsSetQuest( QUEST_CREGUILD ) == TRUE && GetQuestState( QUEST_CREGUILD ) == QS_END && GetPlayerGold() >= 3000000 )
 	{
 		if( IsPartyMaster() == 1 && GetPartyNum() >= 3  && IsPartyGuild() == 0 )
 		{
@@ -10316,11 +10316,11 @@ void CNpcScript::masa_helena_1()
 		{
 			Say( 863 );
 			AddKey( 10 );
-		} 
+		}
 	}
 
 	else
-	{	
+	{
 		LaunchQuest();
 	}
 }
@@ -10328,7 +10328,7 @@ void CNpcScript::masa_helena_1()
 void CNpcScript::masa_helena_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_helena_3()
@@ -10353,7 +10353,7 @@ void CNpcScript::masa_helena_6()
 
 void CNpcScript::masa_helena_8()
 {
-	if( IsSetQuest( QUEST_CREGUILD ) == TRUE && GetQuestState( QUEST_CREGUILD ) == QS_END && GetPlayerGold() >= 3000000 )	
+	if( IsSetQuest( QUEST_CREGUILD ) == TRUE && GetQuestState( QUEST_CREGUILD ) == QS_END && GetPlayerGold() >= 3000000 )
 	{
 		if( IsPartyMaster() == 1 && GetPartyNum() >= 3 && IsPartyGuild() == 0   )
 		{
@@ -10365,18 +10365,18 @@ void CNpcScript::masa_helena_8()
 		else
 		{
 			Say( 753 );
-		} 
+		}
 	}
 
 	else
-	{	
+	{
 		Say( 755 );
 	}
 }
 
 void CNpcScript::masa_helena_9()
 {
-	Say( 756 );	
+	Say( 756 );
 }
 
 void CNpcScript::masa_helena_10()
@@ -10403,7 +10403,7 @@ void CNpcScript::masa_helena_865()
 		{
 			Say( 863 );
 			AddKey( 10 );
-		} 
+		}
 	}
 
 	else
@@ -10446,7 +10446,7 @@ void CNpcScript::masa_helgar_2()
 
 void CNpcScript::masa_helgar_3()
 {
-	Say( 107 );	
+	Say( 107 );
 }
 
 void CNpcScript::masa_helgar_4()
@@ -10582,7 +10582,7 @@ void CNpcScript::masa_herth_2()
 	AddKey( 26 );
 	AddKey( 42 );
 	AddKey( 43 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_herth_3()
@@ -10630,8 +10630,8 @@ void CNpcScript::masa_herth_42()
 
 void CNpcScript::masa_herth_43()
 {
-	Say( 549 ); 
-	Say( 550 ); 
+	Say( 549 );
+	Say( 550 );
 	Say( 551);
 }
 
@@ -10668,7 +10668,7 @@ void CNpcScript::masa_janne_2()
 	AddKey( 26 );
 	AddKey( 42 );
 	AddKey( 43 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_janne_3()
@@ -10716,8 +10716,8 @@ void CNpcScript::masa_janne_42()
 
 void CNpcScript::masa_janne_43()
 {
-	Say( 549 ); 
-	Say( 550 ); 
+	Say( 549 );
+	Say( 550 );
 	Say( 551);
 }
 
@@ -10740,7 +10740,7 @@ void CNpcScript::masa_janne_10()
 //Script Begin
 void CNpcScript::masa_jeonghwa_0()
 {
-	Speak( NpcId(), 768 );	
+	Speak( NpcId(), 768 );
 }
 
 void CNpcScript::masa_jeonghwa_1()
@@ -10751,7 +10751,7 @@ void CNpcScript::masa_jeonghwa_1()
 void CNpcScript::masa_jeonghwa_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_jeonghwa_3()
@@ -10781,7 +10781,7 @@ void CNpcScript::masa_jeonghwa_8()
 
 void CNpcScript::masa_jeonghwa_9()
 {
-	Say( 770 );	
+	Say( 770 );
 }
 
 void CNpcScript::masa_jeonghwa_10()
@@ -10804,7 +10804,7 @@ void CNpcScript::masa_jeonghwa_10()
 //Script Begin
 void CNpcScript::masa_karin_0()
 {
-	Speak( NpcId(), 772 );	
+	Speak( NpcId(), 772 );
 }
 
 void CNpcScript::masa_karin_1()
@@ -10815,7 +10815,7 @@ void CNpcScript::masa_karin_1()
 void CNpcScript::masa_karin_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_karin_3()
@@ -10845,7 +10845,7 @@ void CNpcScript::masa_karin_8()
 
 void CNpcScript::masa_karin_9()
 {
-	Say( 775 );	
+	Say( 775 );
 }
 
 void CNpcScript::masa_karin_10()
@@ -10881,7 +10881,7 @@ void CNpcScript::masa_kimberley_2()
 	AddKey( 26 );
 	AddKey( 42 );
 	AddKey( 43 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_kimberley_3()
@@ -10929,8 +10929,8 @@ void CNpcScript::masa_kimberley_42()
 
 void CNpcScript::masa_kimberley_43()
 {
-	Say( 549 ); 
-	Say( 550 ); 
+	Say( 549 );
+	Say( 550 );
 	Say( 551);
 }
 
@@ -10949,7 +10949,7 @@ void CNpcScript::masa_kimberley_10()
 // Link NPC : Madrigal Saintmorning Lancomi
 // File Name: MaSa_Lancomi.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 
 //Script Begin
@@ -11037,7 +11037,7 @@ void CNpcScript::masa_leann_2()
 	AddKey( 26 );
 	AddKey( 42 );
 	AddKey( 43 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_leann_3()
@@ -11085,8 +11085,8 @@ void CNpcScript::masa_leann_42()
 
 void CNpcScript::masa_leann_43()
 {
-	Say( 549 ); 
-	Say( 550 ); 
+	Say( 549 );
+	Say( 550 );
 	Say( 551);
 }
 
@@ -11109,7 +11109,7 @@ void CNpcScript::masa_leann_10()
 //Script Begin
 void CNpcScript::masa_lodelight_0()
 {
-	Speak( NpcId(), 296 );	
+	Speak( NpcId(), 296 );
 }
 
 void CNpcScript::masa_lodelight_1()
@@ -11121,7 +11121,7 @@ void CNpcScript::masa_lodelight_2()
 {
 	AddKey( 9 );
 	AddKey( 10 );
-	AddKey( 36 );		
+	AddKey( 36 );
 }
 
 void CNpcScript::masa_lodelight_3()
@@ -11151,7 +11151,7 @@ void CNpcScript::masa_lodelight_8()
 
 void CNpcScript::masa_lodelight_9()
 {
-	Say( 781 );	
+	Say( 781 );
 }
 
 void CNpcScript::masa_lodelight_36()
@@ -11178,7 +11178,7 @@ void CNpcScript::masa_lodelight_10()
 //Script Begin
 void CNpcScript::masa_lopaze_0()
 {
-	Speak( NpcId(), 782 );	
+	Speak( NpcId(), 782 );
 }
 
 void CNpcScript::masa_lopaze_1()
@@ -11189,7 +11189,7 @@ void CNpcScript::masa_lopaze_1()
 void CNpcScript::masa_lopaze_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_lopaze_3()
@@ -11229,7 +11229,7 @@ void CNpcScript::masa_lopaze_8()
 
 void CNpcScript::masa_lopaze_9()
 {
-	Say( 784 );	
+	Say( 784 );
 }
 
 void CNpcScript::masa_lopaze_10()
@@ -11252,7 +11252,7 @@ void CNpcScript::masa_lopaze_10()
 //Script Begin
 void CNpcScript::masa_martin_0()
 {
-	Speak( NpcId(), 786 );	
+	Speak( NpcId(), 786 );
 }
 
 void CNpcScript::masa_martin_1()
@@ -11263,7 +11263,7 @@ void CNpcScript::masa_martin_1()
 void CNpcScript::masa_martin_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_martin_3()
@@ -11293,7 +11293,7 @@ void CNpcScript::masa_martin_8()
 
 void CNpcScript::masa_martin_9()
 {
-	Say( 789 );	
+	Say( 789 );
 }
 
 void CNpcScript::masa_martin_10()
@@ -11315,7 +11315,7 @@ void CNpcScript::masa_martin_10()
 //Script Begin
 void CNpcScript::masa_mayun_0()
 {
-	Speak( NpcId(), 791 );	
+	Speak( NpcId(), 791 );
 }
 
 void CNpcScript::masa_mayun_1()
@@ -11326,7 +11326,7 @@ void CNpcScript::masa_mayun_1()
 void CNpcScript::masa_mayun_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_mayun_3()
@@ -11356,7 +11356,7 @@ void CNpcScript::masa_mayun_8()
 
 void CNpcScript::masa_mayun_9()
 {
-	Say( 793 );	
+	Say( 793 );
 }
 
 void CNpcScript::masa_mayun_10()
@@ -11379,7 +11379,7 @@ void CNpcScript::masa_mayun_10()
 //Script Begin
 void CNpcScript::masa_parine_0()
 {
-	Speak( NpcId(), 795 );	
+	Speak( NpcId(), 795 );
 }
 
 void CNpcScript::masa_parine_1()
@@ -11390,7 +11390,7 @@ void CNpcScript::masa_parine_1()
 void CNpcScript::masa_parine_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_parine_3()
@@ -11420,7 +11420,7 @@ void CNpcScript::masa_parine_8()
 
 void CNpcScript::masa_parine_9()
 {
-	Say( 797 );	
+	Say( 797 );
 }
 
 void CNpcScript::masa_parine_10()
@@ -11443,7 +11443,7 @@ void CNpcScript::masa_parine_10()
 //Script Begin
 void CNpcScript::masa_porgo_0()
 {
-	Speak( NpcId(), 799 );	
+	Speak( NpcId(), 799 );
 }
 
 void CNpcScript::masa_porgo_1()
@@ -11454,7 +11454,7 @@ void CNpcScript::masa_porgo_1()
 void CNpcScript::masa_porgo_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_porgo_3()
@@ -11484,7 +11484,7 @@ void CNpcScript::masa_porgo_8()
 
 void CNpcScript::masa_porgo_9()
 {
-	Say( 801 );	
+	Say( 801 );
 }
 
 void CNpcScript::masa_porgo_10()
@@ -11577,7 +11577,7 @@ void CNpcScript::masa_queercollector_10()
 //Script Begin
 void CNpcScript::masa_rovanett_0()
 {
-	Speak( NpcId(), 807 );	
+	Speak( NpcId(), 807 );
 }
 
 void CNpcScript::masa_rovanett_1()
@@ -11588,7 +11588,7 @@ void CNpcScript::masa_rovanett_1()
 void CNpcScript::masa_rovanett_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_rovanett_3()
@@ -11618,7 +11618,7 @@ void CNpcScript::masa_rovanett_8()
 
 void CNpcScript::masa_rovanett_9()
 {
-	Say( 809 );	
+	Say( 809 );
 }
 
 void CNpcScript::masa_rovanett_10()
@@ -11641,7 +11641,7 @@ void CNpcScript::masa_rovanett_10()
 //Script Begin
 void CNpcScript::masa_sainmayor_0()
 {
-	Speak( NpcId(), 811 );	
+	Speak( NpcId(), 811 );
 }
 
 void CNpcScript::masa_sainmayor_1()
@@ -11652,7 +11652,7 @@ void CNpcScript::masa_sainmayor_1()
 void CNpcScript::masa_sainmayor_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_sainmayor_3()
@@ -11682,7 +11682,7 @@ void CNpcScript::masa_sainmayor_8()
 
 void CNpcScript::masa_sainmayor_9()
 {
-	Say( 813 );	
+	Say( 813 );
 }
 
 void CNpcScript::masa_sainmayor_10()
@@ -11706,7 +11706,7 @@ void CNpcScript::masa_sainmayor_10()
 //Script Begin
 void CNpcScript::masa_tina_0()
 {
-	Speak( NpcId(), 815 );	
+	Speak( NpcId(), 815 );
 }
 
 void CNpcScript::masa_tina_1()
@@ -11719,7 +11719,7 @@ void CNpcScript::masa_tina_2()
 	AddKey( 9 );
 	AddKey( 40 );
 	AddKey( 41 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_tina_3()
@@ -11749,13 +11749,13 @@ void CNpcScript::masa_tina_8()
 
 void CNpcScript::masa_tina_9()
 {
-	Say( 818 );	
+	Say( 818 );
 }
 
 void CNpcScript::masa_tina_40()
 {
 	Say(452);
-	Say(453); 
+	Say(453);
 	Say(454);
 	Say(455);
 	Say(456);
@@ -11770,7 +11770,7 @@ void CNpcScript::masa_tina_41()
 	Say(461);
 	Say(462);
 	Say(463);
-	Say(464); 
+	Say(464);
 }
 
 void CNpcScript::masa_tina_10()
@@ -12092,7 +12092,7 @@ void CNpcScript::masa_troupemember4_10()
 // Link NPC : Madrigal Saintmorning Clak cable
 // File Name: MaSa_Troupemember5.txt
 // Code     : ANSI
-// Country  : KR 
+// Country  : KR
 //--------------------------------------------//
 //Script Begin
 void CNpcScript::masa_troupemember5_0()
@@ -12172,7 +12172,7 @@ void CNpcScript::masa_troupemember5_10()
 //Script Begin
 void CNpcScript::masa_wingyei_0()
 {
-	Speak( NpcId(), 844 );	
+	Speak( NpcId(), 844 );
 }
 
 void CNpcScript::masa_wingyei_1()
@@ -12200,7 +12200,7 @@ void CNpcScript::masa_wingyei_1()
 void CNpcScript::masa_wingyei_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_wingyei_3()
@@ -12233,7 +12233,7 @@ void CNpcScript::masa_wingyei_8()
 
 void CNpcScript::masa_wingyei_9()
 {
-	Say( 846 );	
+	Say( 846 );
 }
 
 void CNpcScript::masa_wingyei_10()
@@ -12256,7 +12256,7 @@ void CNpcScript::masa_wingyei_10()
 //Script Begin
 void CNpcScript::mada_darmayor_0()
 {
-	Speak( NpcId(), 858 );	
+	Speak( NpcId(), 858 );
 }
 
 void CNpcScript::mada_darmayor_1()
@@ -12267,7 +12267,7 @@ void CNpcScript::mada_darmayor_1()
 void CNpcScript::mada_darmayor_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_darmayor_3()
@@ -12297,7 +12297,7 @@ void CNpcScript::mada_darmayor_8()
 
 void CNpcScript::mada_darmayor_9()
 {
-	Say( 861 );	
+	Say( 861 );
 }
 
 void CNpcScript::mada_darmayor_10()
@@ -12320,7 +12320,7 @@ void CNpcScript::mada_darmayor_10()
 //Script Begin
 void CNpcScript::masa_daz_0()
 {
-	Speak( NpcId(), 877 );	
+	Speak( NpcId(), 877 );
 }
 
 void CNpcScript::masa_daz_1()
@@ -12360,7 +12360,7 @@ void CNpcScript::masa_daz_1()
 					else
 					{
 					Say( 872 );
-					AddKey( 10 );	
+					AddKey( 10 );
 					}
 					*/
 				}
@@ -12370,15 +12370,15 @@ void CNpcScript::masa_daz_1()
 					Say( 873 );
 					AddKey( 10 );
 				}
-			}	
+			}
 
 			else
 			{
-				Say( 870 );	
+				Say( 870 );
 				AddKey( 10 );
 			}
 
-		}	
+		}
 
 		else
 		{
@@ -12389,7 +12389,7 @@ void CNpcScript::masa_daz_1()
 
 	else
 	{
-		Say( 868 );	
+		Say( 868 );
 		AddKey( 10 );
 	}
 }
@@ -12397,7 +12397,7 @@ void CNpcScript::masa_daz_1()
 void CNpcScript::masa_daz_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::masa_daz_3()
@@ -12427,7 +12427,7 @@ void CNpcScript::masa_daz_8()
 
 void CNpcScript::masa_daz_9()
 {
-	Say( 876 );	
+	Say( 876 );
 }
 
 void CNpcScript::masa_daz_10()
@@ -12450,7 +12450,7 @@ void CNpcScript::masa_daz_10()
 //Script Begin
 void CNpcScript::mafl_iblis01_0()
 {
-	Speak( NpcId(), 884 );	
+	Speak( NpcId(), 884 );
 }
 
 void CNpcScript::mafl_iblis01_1()
@@ -12461,7 +12461,7 @@ void CNpcScript::mafl_iblis01_1()
 void CNpcScript::mafl_iblis01_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_iblis01_3()
@@ -12490,7 +12490,7 @@ void CNpcScript::mafl_iblis01_8()
 
 void CNpcScript::mafl_iblis01_9()
 {
-	Say( 886 );	
+	Say( 886 );
 }
 
 void CNpcScript::mafl_iblis01_10()
@@ -12513,7 +12513,7 @@ void CNpcScript::mafl_iblis01_10()
 //Script Begin
 void CNpcScript::mafl_iblis02_0()
 {
-	Speak( NpcId(), 888 );	
+	Speak( NpcId(), 888 );
 }
 
 void CNpcScript::mafl_iblis02_1()
@@ -12524,7 +12524,7 @@ void CNpcScript::mafl_iblis02_1()
 void CNpcScript::mafl_iblis02_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_iblis02_3()
@@ -12553,7 +12553,7 @@ void CNpcScript::mafl_iblis02_8()
 
 void CNpcScript::mafl_iblis02_9()
 {
-	Say( 890 );	
+	Say( 890 );
 }
 
 void CNpcScript::mafl_iblis02_10()
@@ -12576,7 +12576,7 @@ void CNpcScript::mafl_iblis02_10()
 //Script Begin
 void CNpcScript::mafl_iblis03_0()
 {
-	Speak( NpcId(), 892 );	
+	Speak( NpcId(), 892 );
 }
 
 void CNpcScript::mafl_iblis03_1()
@@ -12587,7 +12587,7 @@ void CNpcScript::mafl_iblis03_1()
 void CNpcScript::mafl_iblis03_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_iblis03_3()
@@ -12616,7 +12616,7 @@ void CNpcScript::mafl_iblis03_8()
 
 void CNpcScript::mafl_iblis03_9()
 {
-	Say( 894 );	
+	Say( 894 );
 }
 
 void CNpcScript::mafl_iblis03_10()
@@ -12639,7 +12639,7 @@ void CNpcScript::mafl_iblis03_10()
 //Script Begin
 void CNpcScript::mafl_iblis04_0()
 {
-	Speak( NpcId(), 896  );	
+	Speak( NpcId(), 896  );
 }
 
 void CNpcScript::mafl_iblis04_1()
@@ -12650,7 +12650,7 @@ void CNpcScript::mafl_iblis04_1()
 void CNpcScript::mafl_iblis04_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_iblis04_3()
@@ -12679,7 +12679,7 @@ void CNpcScript::mafl_iblis04_8()
 
 void CNpcScript::mafl_iblis04_9()
 {
-	Say( 898 );	
+	Say( 898 );
 }
 
 void CNpcScript::mafl_iblis04_10()
@@ -12702,7 +12702,7 @@ void CNpcScript::mafl_iblis04_10()
 //Script Begin
 void CNpcScript::mafl_iblis05_0()
 {
-	Speak( NpcId(), 900 );	
+	Speak( NpcId(), 900 );
 }
 
 void CNpcScript::mafl_iblis05_1()
@@ -12713,7 +12713,7 @@ void CNpcScript::mafl_iblis05_1()
 void CNpcScript::mafl_iblis05_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_iblis05_3()
@@ -12742,7 +12742,7 @@ void CNpcScript::mafl_iblis05_8()
 
 void CNpcScript::mafl_iblis05_9()
 {
-	Say( 902 );	
+	Say( 902 );
 }
 
 void CNpcScript::mafl_iblis05_10()
@@ -12765,7 +12765,7 @@ void CNpcScript::mafl_iblis05_10()
 //Script Begin
 void CNpcScript::mafl_autumnevent01_0()
 {
-	Speak( NpcId(), 904 );	
+	Speak( NpcId(), 904 );
 }
 
 void CNpcScript::mafl_autumnevent01_1()
@@ -12776,7 +12776,7 @@ void CNpcScript::mafl_autumnevent01_1()
 void CNpcScript::mafl_autumnevent01_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_autumnevent01_3()
@@ -12805,7 +12805,7 @@ void CNpcScript::mafl_autumnevent01_8()
 
 void CNpcScript::mafl_autumnevent01_9()
 {
-	Say( 906 );	
+	Say( 906 );
 }
 
 void CNpcScript::mafl_autumnevent01_10()
@@ -12828,7 +12828,7 @@ void CNpcScript::mafl_autumnevent01_10()
 //Script Begin
 void CNpcScript::mafl_autumnevent02_0()
 {
-	Speak( NpcId(), 908 );	
+	Speak( NpcId(), 908 );
 }
 
 void CNpcScript::mafl_autumnevent02_1()
@@ -12839,7 +12839,7 @@ void CNpcScript::mafl_autumnevent02_1()
 void CNpcScript::mafl_autumnevent02_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_autumnevent02_3()
@@ -12868,7 +12868,7 @@ void CNpcScript::mafl_autumnevent02_8()
 
 void CNpcScript::mafl_autumnevent02_9()
 {
-	Say( 910 );	
+	Say( 910 );
 }
 
 void CNpcScript::mafl_autumnevent02_10()
@@ -12891,7 +12891,7 @@ void CNpcScript::mafl_autumnevent02_10()
 //Script Begin
 void CNpcScript::mafl_autumnevent03_0()
 {
-	Speak( NpcId(), 912 );	
+	Speak( NpcId(), 912 );
 }
 
 void CNpcScript::mafl_autumnevent03_1()
@@ -12902,7 +12902,7 @@ void CNpcScript::mafl_autumnevent03_1()
 void CNpcScript::mafl_autumnevent03_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_autumnevent03_3()
@@ -12931,7 +12931,7 @@ void CNpcScript::mafl_autumnevent03_8()
 
 void CNpcScript::mafl_autumnevent03_9()
 {
-	Say( 914 );	
+	Say( 914 );
 }
 
 void CNpcScript::mafl_autumnevent03_10()
@@ -12954,7 +12954,7 @@ void CNpcScript::mafl_autumnevent03_10()
 //Script Begin
 void CNpcScript::mafl_autumnevent04_0()
 {
-	Speak( NpcId(), 916  );	
+	Speak( NpcId(), 916  );
 }
 
 void CNpcScript::mafl_autumnevent04_1()
@@ -12965,7 +12965,7 @@ void CNpcScript::mafl_autumnevent04_1()
 void CNpcScript::mafl_autumnevent04_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_autumnevent04_3()
@@ -12994,7 +12994,7 @@ void CNpcScript::mafl_autumnevent04_8()
 
 void CNpcScript::mafl_autumnevent04_9()
 {
-	Say( 918 );	
+	Say( 918 );
 }
 
 void CNpcScript::mafl_autumnevent04_10()
@@ -13017,7 +13017,7 @@ void CNpcScript::mafl_autumnevent04_10()
 //Script Begin
 void CNpcScript::mama_pknpc01_0()
 {
-	Speak( NpcId(), 920  );	
+	Speak( NpcId(), 920  );
 }
 
 void CNpcScript::mama_pknpc01_1()
@@ -13028,7 +13028,7 @@ void CNpcScript::mama_pknpc01_1()
 void CNpcScript::mama_pknpc01_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mama_pknpc01_3()
@@ -13057,7 +13057,7 @@ void CNpcScript::mama_pknpc01_8()
 
 void CNpcScript::mama_pknpc01_9()
 {
-	Say( 922 );	
+	Say( 922 );
 }
 
 void CNpcScript::mama_pknpc01_10()
@@ -13079,7 +13079,7 @@ void CNpcScript::mama_pknpc01_10()
 //Script Begin
 void CNpcScript::mafl_teacher01_0()
 {
-	Speak( NpcId(), 924 );	
+	Speak( NpcId(), 924 );
 }
 
 void CNpcScript::mafl_teacher01_1()
@@ -13090,7 +13090,7 @@ void CNpcScript::mafl_teacher01_1()
 void CNpcScript::mafl_teacher01_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_teacher01_3()
@@ -13119,7 +13119,7 @@ void CNpcScript::mafl_teacher01_8()
 
 void CNpcScript::mafl_teacher01_9()
 {
-	Say( 926 );	
+	Say( 926 );
 }
 
 void CNpcScript::mafl_teacher01_10()
@@ -13142,7 +13142,7 @@ void CNpcScript::mafl_teacher01_10()
 //Script Begin
 void CNpcScript::mafl_teacher02_0()
 {
-	Speak( NpcId(), 928 );	
+	Speak( NpcId(), 928 );
 }
 
 void CNpcScript::mafl_teacher02_1()
@@ -13153,7 +13153,7 @@ void CNpcScript::mafl_teacher02_1()
 void CNpcScript::mafl_teacher02_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_teacher02_3()
@@ -13182,7 +13182,7 @@ void CNpcScript::mafl_teacher02_8()
 
 void CNpcScript::mafl_teacher02_9()
 {
-	Say( 930 );	
+	Say( 930 );
 }
 
 void CNpcScript::mafl_teacher02_10()
@@ -13205,7 +13205,7 @@ void CNpcScript::mafl_teacher02_10()
 //Script Begin
 void CNpcScript::mafl_teacher03_0()
 {
-	Speak( NpcId(), 932 );	
+	Speak( NpcId(), 932 );
 }
 
 void CNpcScript::mafl_teacher03_1()
@@ -13216,7 +13216,7 @@ void CNpcScript::mafl_teacher03_1()
 void CNpcScript::mafl_teacher03_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_teacher03_3()
@@ -13245,7 +13245,7 @@ void CNpcScript::mafl_teacher03_8()
 
 void CNpcScript::mafl_teacher03_9()
 {
-	Say( 934 );	
+	Say( 934 );
 }
 
 void CNpcScript::mafl_teacher03_10()
@@ -13268,7 +13268,7 @@ void CNpcScript::mafl_teacher03_10()
 //Script Begin
 void CNpcScript::mafl_cooker01_0()
 {
-	Speak( NpcId(), 936 );	
+	Speak( NpcId(), 936 );
 }
 
 void CNpcScript::mafl_cooker01_1()
@@ -13279,7 +13279,7 @@ void CNpcScript::mafl_cooker01_1()
 void CNpcScript::mafl_cooker01_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_cooker01_3()
@@ -13308,7 +13308,7 @@ void CNpcScript::mafl_cooker01_8()
 
 void CNpcScript::mafl_cooker01_9()
 {
-	Say( 938 );	
+	Say( 938 );
 }
 
 void CNpcScript::mafl_cooker01_10()
@@ -13331,7 +13331,7 @@ void CNpcScript::mafl_cooker01_10()
 //Script Begin
 void CNpcScript::mafl_cooker02_0()
 {
-	Speak( NpcId(), 940 );	
+	Speak( NpcId(), 940 );
 }
 
 void CNpcScript::mafl_cooker02_1()
@@ -13342,7 +13342,7 @@ void CNpcScript::mafl_cooker02_1()
 void CNpcScript::mafl_cooker02_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_cooker02_3()
@@ -13371,7 +13371,7 @@ void CNpcScript::mafl_cooker02_8()
 
 void CNpcScript::mafl_cooker02_9()
 {
-	Say( 942 );	
+	Say( 942 );
 }
 
 void CNpcScript::mafl_cooker02_10()
@@ -13394,7 +13394,7 @@ void CNpcScript::mafl_cooker02_10()
 //Script Begin
 void CNpcScript::mafl_arborday01_0()
 {
-	Speak( NpcId(), 944);	
+	Speak( NpcId(), 944);
 }
 
 void CNpcScript::mafl_arborday01_1()
@@ -13405,7 +13405,7 @@ void CNpcScript::mafl_arborday01_1()
 void CNpcScript::mafl_arborday01_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_arborday01_3()
@@ -13434,7 +13434,7 @@ void CNpcScript::mafl_arborday01_8()
 
 void CNpcScript::mafl_arborday01_9()
 {
-	Say( 946);	
+	Say( 946);
 }
 
 void CNpcScript::mafl_arborday01_10()
@@ -13458,7 +13458,7 @@ void CNpcScript::mafl_arborday01_10()
 //Script Begin
 void CNpcScript::mafl_arborday02_0()
 {
-	Speak( NpcId(), 948);	
+	Speak( NpcId(), 948);
 }
 
 void CNpcScript::mafl_arborday02_1()
@@ -13469,7 +13469,7 @@ void CNpcScript::mafl_arborday02_1()
 void CNpcScript::mafl_arborday02_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_arborday02_3()
@@ -13498,7 +13498,7 @@ void CNpcScript::mafl_arborday02_8()
 
 void CNpcScript::mafl_arborday02_9()
 {
-	Say( 950 );	
+	Say( 950 );
 }
 
 void CNpcScript::mafl_arborday02_10()
@@ -13522,7 +13522,7 @@ void CNpcScript::mafl_arborday02_10()
 //Script Begin
 void CNpcScript::mafl_arborday03_0()
 {
-	Speak( NpcId(), 952 );	
+	Speak( NpcId(), 952 );
 }
 
 void CNpcScript::mafl_arborday03_1()
@@ -13533,7 +13533,7 @@ void CNpcScript::mafl_arborday03_1()
 void CNpcScript::mafl_arborday03_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_arborday03_3()
@@ -13586,7 +13586,7 @@ void CNpcScript::mafl_arborday03_10()
 //Script Begin
 void CNpcScript::mafl_arborday04_0()
 {
-	Speak( NpcId(), 956 );	
+	Speak( NpcId(), 956 );
 }
 
 void CNpcScript::mafl_arborday04_1()
@@ -13597,7 +13597,7 @@ void CNpcScript::mafl_arborday04_1()
 void CNpcScript::mafl_arborday04_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_arborday04_3()
@@ -13626,7 +13626,7 @@ void CNpcScript::mafl_arborday04_8()
 
 void CNpcScript::mafl_arborday04_9()
 {
-	Say( 958 );	
+	Say( 958 );
 }
 
 void CNpcScript::mafl_arborday04_10()
@@ -13647,7 +13647,7 @@ void CNpcScript::mafl_arborday04_10()
 //Script Begin
 void CNpcScript::mafl_pang_0()
 {
-	Speak( NpcId(), 960 );	
+	Speak( NpcId(), 960 );
 }
 
 void CNpcScript::mafl_pang_1()
@@ -13658,7 +13658,7 @@ void CNpcScript::mafl_pang_1()
 void CNpcScript::mafl_pang_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_pang_3()
@@ -13687,7 +13687,7 @@ void CNpcScript::mafl_pang_8()
 
 void CNpcScript::mafl_pang_9()
 {
-	Say( 961 );	
+	Say( 961 );
 }
 
 void CNpcScript::mafl_pang_10()
@@ -13711,7 +13711,7 @@ void CNpcScript::mafl_pang_10()
 //Script Begin
 void CNpcScript::mafl_kawibawibo01_0()
 {
-	Speak( NpcId(), 963 );	
+	Speak( NpcId(), 963 );
 }
 
 void CNpcScript::mafl_kawibawibo01_1()
@@ -13722,7 +13722,7 @@ void CNpcScript::mafl_kawibawibo01_1()
 void CNpcScript::mafl_kawibawibo01_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_kawibawibo01_3()
@@ -13751,7 +13751,7 @@ void CNpcScript::mafl_kawibawibo01_8()
 
 void CNpcScript::mafl_kawibawibo01_9()
 {
-	Say( 964 );	
+	Say( 964 );
 }
 
 void CNpcScript::mafl_kawibawibo01_10()
@@ -13773,7 +13773,7 @@ void CNpcScript::mafl_kawibawibo01_10()
 //Script Begin
 void CNpcScript::mada_redrobeman_0()
 {
-	Speak( NpcId(), 966 );	
+	Speak( NpcId(), 966 );
 }
 
 void CNpcScript::mada_redrobeman_1()
@@ -13784,7 +13784,7 @@ void CNpcScript::mada_redrobeman_1()
 void CNpcScript::mada_redrobeman_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_redrobeman_3()
@@ -13814,7 +13814,7 @@ void CNpcScript::mada_redrobeman_8()
 
 void CNpcScript::mada_redrobeman_9()
 {
-	Say( 968 );	
+	Say( 968 );
 }
 
 void CNpcScript::mada_redrobeman_10()
@@ -13835,7 +13835,7 @@ void CNpcScript::mada_redrobeman_10()
 //Script Begin
 void CNpcScript::mada_redrobegirl_0()
 {
-	Speak( NpcId(), 970 );	
+	Speak( NpcId(), 970 );
 }
 
 void CNpcScript::mada_redrobegirl_1()
@@ -13846,7 +13846,7 @@ void CNpcScript::mada_redrobegirl_1()
 void CNpcScript::mada_redrobegirl_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_redrobegirl_3()
@@ -13983,7 +13983,7 @@ void CNpcScript::mada_redrobegirl_8()
 
 void CNpcScript::mada_redrobegirl_9()
 {
-	Say( 972 );	
+	Say( 972 );
 }
 
 void CNpcScript::mada_redrobegirl_10()
@@ -14005,7 +14005,7 @@ void CNpcScript::mada_redrobegirl_10()
 //Script Begin
 void CNpcScript::mafl_pettamer_0()
 {
-	Speak( NpcId(), 974 );	
+	Speak( NpcId(), 974 );
 }
 
 void CNpcScript::mafl_pettamer_1()
@@ -14016,7 +14016,7 @@ void CNpcScript::mafl_pettamer_1()
 void CNpcScript::mafl_pettamer_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_pettamer_3()
@@ -14045,7 +14045,7 @@ void CNpcScript::mafl_pettamer_8()
 
 void CNpcScript::mafl_pettamer_9()
 {
-	Say( 976 );	
+	Say( 976 );
 }
 
 void CNpcScript::mafl_pettamer_10()
@@ -14066,7 +14066,7 @@ void CNpcScript::mafl_pettamer_10()
 //Script Begin
 void CNpcScript::mada_gatekeeper_0()
 {
-	Speak( NpcId(), 978 );	
+	Speak( NpcId(), 978 );
 }
 
 void CNpcScript::mada_gatekeeper_1()
@@ -14077,7 +14077,7 @@ void CNpcScript::mada_gatekeeper_1()
 void CNpcScript::mada_gatekeeper_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mada_gatekeeper_3()
@@ -14106,7 +14106,7 @@ void CNpcScript::mada_gatekeeper_8()
 
 void CNpcScript::mada_gatekeeper_9()
 {
-	Say( 980 );	
+	Say( 980 );
 }
 
 void CNpcScript::mada_gatekeeper_10()
@@ -14128,7 +14128,7 @@ void CNpcScript::mada_gatekeeper_10()
 //Script Begin
 void CNpcScript::mafl_july01_0()
 {
-	Speak( NpcId(), 982 );	
+	Speak( NpcId(), 982 );
 }
 
 void CNpcScript::mafl_july01_1()
@@ -14139,7 +14139,7 @@ void CNpcScript::mafl_july01_1()
 void CNpcScript::mafl_july01_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_july01_3()
@@ -14168,7 +14168,7 @@ void CNpcScript::mafl_july01_8()
 
 void CNpcScript::mafl_july01_9()
 {
-	Say( 984 );	
+	Say( 984 );
 }
 
 void CNpcScript::mafl_july01_10()
@@ -14190,7 +14190,7 @@ void CNpcScript::mafl_july01_10()
 //Script Begin
 void CNpcScript::mafl_july02_0()
 {
-	Speak( NpcId(), 986 );	
+	Speak( NpcId(), 986 );
 }
 
 void CNpcScript::mafl_july02_1()
@@ -14201,7 +14201,7 @@ void CNpcScript::mafl_july02_1()
 void CNpcScript::mafl_july02_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_july02_3()
@@ -14230,7 +14230,7 @@ void CNpcScript::mafl_july02_8()
 
 void CNpcScript::mafl_july02_9()
 {
-	Say( 988 );	
+	Say( 988 );
 }
 
 void CNpcScript::mafl_july02_10()
@@ -14251,7 +14251,7 @@ void CNpcScript::mafl_july02_10()
 //Script Begin
 void CNpcScript::mafl_bobochan_0()
 {
-	Speak( NpcId(), 990 );	
+	Speak( NpcId(), 990 );
 }
 
 void CNpcScript::mafl_bobochan_1()
@@ -14262,7 +14262,7 @@ void CNpcScript::mafl_bobochan_1()
 void CNpcScript::mafl_bobochan_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_bobochan_3()
@@ -14291,7 +14291,7 @@ void CNpcScript::mafl_bobochan_8()
 
 void CNpcScript::mafl_bobochan_9()
 {
-	Say( 992 );	
+	Say( 992 );
 }
 
 void CNpcScript::mafl_bobochan_10()
@@ -14312,7 +14312,7 @@ void CNpcScript::mafl_bobochan_10()
 //Script Begin
 void CNpcScript::mafl_nestle02_0()
 {
-	Speak( NpcId(), 994 );	
+	Speak( NpcId(), 994 );
 }
 
 void CNpcScript::mafl_nestle02_1()
@@ -14323,7 +14323,7 @@ void CNpcScript::mafl_nestle02_1()
 void CNpcScript::mafl_nestle02_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_nestle02_3()
@@ -14352,7 +14352,7 @@ void CNpcScript::mafl_nestle02_8()
 
 void CNpcScript::mafl_nestle02_9()
 {
-	Say( 995 );	
+	Say( 995 );
 }
 
 void CNpcScript::mafl_nestle02_10()
@@ -14373,7 +14373,7 @@ void CNpcScript::mafl_nestle02_10()
 //Script Begin
 void CNpcScript::mafl_nestle03_0()
 {
-	Speak( NpcId(), 997 );	
+	Speak( NpcId(), 997 );
 }
 
 void CNpcScript::mafl_nestle03_1()
@@ -14384,7 +14384,7 @@ void CNpcScript::mafl_nestle03_1()
 void CNpcScript::mafl_nestle03_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_nestle03_3()
@@ -14413,7 +14413,7 @@ void CNpcScript::mafl_nestle03_8()
 
 void CNpcScript::mafl_nestle03_9()
 {
-	Say( 998 );	
+	Say( 998 );
 }
 
 void CNpcScript::mafl_nestle03_10()
@@ -14434,7 +14434,7 @@ void CNpcScript::mafl_nestle03_10()
 //Script Begin
 void CNpcScript::mafl_kawibawibo03_0()
 {
-	Speak( NpcId(), 1000 );	
+	Speak( NpcId(), 1000 );
 }
 
 void CNpcScript::mafl_kawibawibo03_1()
@@ -14445,7 +14445,7 @@ void CNpcScript::mafl_kawibawibo03_1()
 void CNpcScript::mafl_kawibawibo03_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_kawibawibo03_3()
@@ -14454,7 +14454,7 @@ void CNpcScript::mafl_kawibawibo03_3()
 
 void CNpcScript::mafl_kawibawibo03_4()
 {
-	Say( 1001 );	
+	Say( 1001 );
 }
 
 void CNpcScript::mafl_kawibawibo03_5()
@@ -14474,7 +14474,7 @@ void CNpcScript::mafl_kawibawibo03_8()
 
 void CNpcScript::mafl_kawibawibo03_9()
 {
-	Say( 1002 );	
+	Say( 1002 );
 }
 
 void CNpcScript::mafl_kawibawibo03_10()
@@ -14495,7 +14495,7 @@ void CNpcScript::mafl_kawibawibo03_10()
 //Script Begin
 void CNpcScript::mafl_strangecollector_0()
 {
-	Speak( NpcId(), 1004 );	
+	Speak( NpcId(), 1004 );
 }
 
 void CNpcScript::mafl_strangecollector_1()
@@ -14506,7 +14506,7 @@ void CNpcScript::mafl_strangecollector_1()
 void CNpcScript::mafl_strangecollector_2()
 {
 	AddKey( 9 );
-	AddKey( 10 );		
+	AddKey( 10 );
 }
 
 void CNpcScript::mafl_strangecollector_3()
@@ -14515,7 +14515,7 @@ void CNpcScript::mafl_strangecollector_3()
 
 void CNpcScript::mafl_strangecollector_4()
 {
-	Say( 1005 );	
+	Say( 1005 );
 }
 
 void CNpcScript::mafl_strangecollector_5()
@@ -14535,7 +14535,7 @@ void CNpcScript::mafl_strangecollector_8()
 
 void CNpcScript::mafl_strangecollector_9()
 {
-	Say( 1006 );	
+	Say( 1006 );
 }
 
 void CNpcScript::mafl_strangecollector_10()
@@ -16342,7 +16342,7 @@ void CNpcScript::mafl_aberoo_2()
 
 void CNpcScript::mafl_aberoo_3()
 {
-	Say ( 1126 );	
+	Say ( 1126 );
 }
 
 void CNpcScript::mafl_aberoo_4()
@@ -18785,7 +18785,7 @@ void CNpcScript::maew_karl_2()
 
 void CNpcScript::maew_karl_3()
 {
-	Say( 1396 );	
+	Say( 1396 );
 }
 
 void CNpcScript::maew_karl_4()
@@ -18865,7 +18865,7 @@ void CNpcScript::maew_isilis_2()
 
 void CNpcScript::maew_isilis_3()
 {
-	Say( 1381 );	
+	Say( 1381 );
 }
 
 void CNpcScript::maew_isilis_4()
@@ -19175,7 +19175,7 @@ void CNpcScript::maew_huntrang_2()
 
 void CNpcScript::maew_huntrang_3()
 {
-	Say( 1373 );	
+	Say( 1373 );
 }
 
 void CNpcScript::maew_huntrang_4()
@@ -19466,7 +19466,7 @@ void CNpcScript::maew_kurang_3()
 
 void CNpcScript::maew_kurang_4()
 {
-	Say( 1285 );	
+	Say( 1285 );
 }
 
 void CNpcScript::maew_kurang_5()
@@ -19536,7 +19536,7 @@ void CNpcScript::maew_mawrang_3()
 
 void CNpcScript::maew_mawrang_4()
 {
-	Say( 1289 );	
+	Say( 1289 );
 }
 
 void CNpcScript::maew_mawrang_5()
@@ -19606,7 +19606,7 @@ void CNpcScript::maew_maurang_3()
 
 void CNpcScript::maew_maurang_4()
 {
-	Say( 1293 );	
+	Say( 1293 );
 }
 
 void CNpcScript::maew_maurang_5()
@@ -19677,7 +19677,7 @@ void CNpcScript::maew_arang_3()
 
 void CNpcScript::maew_arang_4()
 {
-	Say( 1297 );	
+	Say( 1297 );
 }
 
 void CNpcScript::maew_arang_5()
@@ -19984,7 +19984,7 @@ void CNpcScript::maew_heirang_3()
 
 void CNpcScript::maew_heirang_4()
 {
-	Say( 1301 );	
+	Say( 1301 );
 }
 
 void CNpcScript::maew_heirang_5()
@@ -20055,7 +20055,7 @@ void CNpcScript::maew_ralbadan_3()
 
 void CNpcScript::maew_ralbadan_4()
 {
-	Say( 1309 );	
+	Say( 1309 );
 }
 
 void CNpcScript::maew_ralbadan_5()
@@ -20126,7 +20126,7 @@ void CNpcScript::maew_rutam_3()
 
 void CNpcScript::maew_rutam_4()
 {
-	Say( 1313 );	
+	Say( 1313 );
 }
 
 void CNpcScript::maew_rutam_5()
@@ -20267,7 +20267,7 @@ void CNpcScript::maew_harlie_3()
 
 void CNpcScript::maew_harlie_4()
 {
-	Say( 1321 );	
+	Say( 1321 );
 }
 
 void CNpcScript::maew_harlie_5()
@@ -20337,7 +20337,7 @@ void CNpcScript::maew_rodella_3()
 
 void CNpcScript::maew_rodella_4()
 {
-	Say( 1325 );	
+	Say( 1325 );
 }
 
 void CNpcScript::maew_rodella_5()
@@ -20407,7 +20407,7 @@ void CNpcScript::maew_gelga_3()
 
 void CNpcScript::maew_gelga_4()
 {
-	Say( 1329 );	
+	Say( 1329 );
 }
 
 void CNpcScript::maew_gelga_5()
@@ -20477,7 +20477,7 @@ void CNpcScript::maew_huri_3()
 
 void CNpcScript::maew_huri_4()
 {
-	Say( 1333 );	
+	Say( 1333 );
 }
 
 void CNpcScript::maew_huri_5()
@@ -20547,7 +20547,7 @@ void CNpcScript::maew_epie_3()
 
 void CNpcScript::maew_epie_4()
 {
-	Say( 1337 );	
+	Say( 1337 );
 }
 
 void CNpcScript::maew_epie_5()
@@ -20616,7 +20616,7 @@ void CNpcScript::maew_ruoboru_3()
 
 void CNpcScript::maew_ruoboru_4()
 {
-	Say( 1341 );	
+	Say( 1341 );
 }
 
 void CNpcScript::maew_ruoboru_5()
@@ -20686,7 +20686,7 @@ void CNpcScript::maew_ruidan_3()
 
 void CNpcScript::maew_ruidan_4()
 {
-	Say( 1360 );	
+	Say( 1360 );
 }
 
 void CNpcScript::maew_ruidan_5()
@@ -22374,7 +22374,7 @@ void CNpcScript::mafl_zandark_1()
 	}
 
 	else
-	{ 
+	{
 		LaunchQuest();
 	}
 }
@@ -26049,7 +26049,7 @@ void CNpcScript::mafl_mordolrin_8()
 
 void CNpcScript::mafl_mordolrin_9()
 {
-	Say( 1728 );			
+	Say( 1728 );
 }
 
 void CNpcScript::mafl_mordolrin_10()

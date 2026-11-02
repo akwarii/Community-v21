@@ -24,7 +24,7 @@ CFunnyCoin::~CFunnyCoin()
 {
 	for( size_t i=0; i<m_vecAckWaitPlayer.size(); i++ )
 		FLERROR_LOG( PROGRAM_NAME, _T( "FunnyCoin AckWait Player - %07d" ), m_vecAckWaitPlayer.at( i ) );
-	
+
 	m_vecAckWaitPlayer.clear();
 }
 
@@ -43,11 +43,11 @@ BOOL CFunnyCoin::DoUseFunnyCoin( FLWSUser* pUser, FLItemElem* pItemElem )	// Use
 
 	if ( !IsUsable( pUser ) )
 		return FALSE;
-	
+
 	m_vecAckWaitPlayer.push_back( pUser->m_idPlayer );
 	g_dpDBClient.SendFunnyCoinReqUse( pUser->m_idPlayer, pItemElem );	// Send to Trans Server
 	g_DPSrvr.PutItemLog( pUser, "M", "FUNNYCOIN_USE", pItemElem );
-	
+
 	return TRUE;
 }
 
@@ -66,7 +66,7 @@ void CFunnyCoin::OnFunnyCoinAckUse( CAr & ar )	// Received the response to the F
 
 	if( IsAckWaitPlayer( dwPlayerId, TRUE ) )
 	{
-		FLWSUser* pUser = static_cast<FLWSUser*>( prj.GetUserByID( dwPlayerId ) );	
+		FLWSUser* pUser = static_cast<FLWSUser*>( prj.GetUserByID( dwPlayerId ) );
 		switch( nResult )
 		{
 		case FC_DBSUCCESS:
@@ -85,7 +85,7 @@ void CFunnyCoin::OnFunnyCoinAckUse( CAr & ar )	// Received the response to the F
 					itemElem.m_dwItemId = dwItemId;
 					itemElem.m_nItemNum = 1;
 					itemElem.SetSerialNumber( iSerialNumber );		// Restore the original serial number.
-					if( pUser->CreateItem( &itemElem ) )	
+					if( pUser->CreateItem( &itemElem ) )
 						g_DPSrvr.PutItemLog( pUser, "M", "FUNNYCOIN_REPAIR_SUCCESS", &itemElem );
 					else	// Item restore failed because the inventory is full, etc.!!
 					{
@@ -122,7 +122,7 @@ BOOL CFunnyCoin::IsAckWaitPlayer( DWORD dwPlayerId, BOOL bRemove )	// Is this a 
 	{
 		if( (*it) == dwPlayerId )
 		{
-			if( bRemove )	
+			if( bRemove )
 				m_vecAckWaitPlayer.erase( it );
 
 			return TRUE;
@@ -136,7 +136,7 @@ BOOL CFunnyCoin::IsUsable( FLWSUser* pUser )
 {
 	switch( g_xFlyffConfig->GetMainLanguage() )
 	{
-		case LANG_KOR :	
+		case LANG_KOR :
 			{
 				CString strTemp;
 				strTemp.Format( "%s", pUser->m_playAccount.lpszAccount );
@@ -154,7 +154,7 @@ BOOL CFunnyCoin::IsUsable( FLWSUser* pUser )
 				return TRUE;
 			}
 	}
-	
+
 	return FALSE;
 }
 #endif // __WORLDSERVER
@@ -206,7 +206,7 @@ int CFunnyCoinDbCtrl::InsertFunnyCoin( DWORD dwPlayerId, DWORD dwItemId, SERIALN
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( dwItemId );
 	if( !pItemProp )
 		return FC_DBFAILED;
-	
+
 	CQuery* pQuery = GetQueryObject();
 	if( !pQuery->Execute( "usp_FunnyCoin_input '%02d', '%07d', %d, %d, %d", g_appInfo.dwSys, dwPlayerId, dwItemId, pItemProp->dwCost, iSerialNumber ) )
 	{

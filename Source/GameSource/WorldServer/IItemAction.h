@@ -8,7 +8,7 @@ class FLItemElem;
 class IItem_UseFunc
 {
 public:
-	virtual bool			Use( FLWSUser & kUser, FLItemElem & io_kUseItem, CAr & ar )= 0;		
+	virtual bool			Use( FLWSUser & kUser, FLItemElem & io_kUseItem, CAr & ar )= 0;
 };
 
 class IItem_ApplyFunc
@@ -20,4 +20,3 @@ public:
 //Period expired
 //Delete // Type that is deleted on use : other type\t//\tbPermanence
 //Item that must be equipped to be used
-

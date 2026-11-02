@@ -19,7 +19,7 @@ protected:
 	int        m_nScrollBarIdx;
 	int        m_nScrollPage;
 	int        m_nPos;
-	BOOL       m_bPushPad; 
+	BOOL       m_bPushPad;
 	CRect      m_rectStick;
 	CWndButton m_wndArrow1;
 	CWndButton m_wndArrow2;
@@ -42,20 +42,20 @@ public:
 
 	void SetMinScrollPos();
 	void SetMaxScrollPos();
-	int  GetScrollPos() const; // Retrieves the current position of a scroll box. 
-	int  SetScrollPos(int nPos, BOOL bRedraw = TRUE); // Sets the current position of a scroll box. 
-	void GetScrollRange(LPINT lpMinPos, LPINT lpMaxPos) const; // Retrieves the current minimum and maximum scroll-bar positions for the given scroll bar. 
+	int  GetScrollPos() const; // Retrieves the current position of a scroll box.
+	int  SetScrollPos(int nPos, BOOL bRedraw = TRUE); // Sets the current position of a scroll box.
+	void GetScrollRange(LPINT lpMinPos, LPINT lpMaxPos) const; // Retrieves the current minimum and maximum scroll-bar positions for the given scroll bar.
 	int  GetScrollRange() const;
-	void SetScrollRange(int nMinPos, int nMaxPos, BOOL bRedraw = TRUE); // Sets minimum and maximum position values for the given scroll bar. 
+	void SetScrollRange(int nMinPos, int nMaxPos, BOOL bRedraw = TRUE); // Sets minimum and maximum position values for the given scroll bar.
 	void SetScrollPage(int nPage);
 	int  GetScrollPage() const;
 	int  GetScrollAbiliableRange();
 	int  GetScrollAbiliablePos();
-	int  GetScrollAbiliablePage(); 
-	void ShowScrollBar(BOOL bShow = TRUE); // Shows or hides a scroll bar. 
-	BOOL EnableScrollBar(UINT nArrowFlags = ESB_ENABLE_BOTH); // Enables or disables one or both arrows of a scroll bar. 
-	BOOL SetScrollInfo(LPSCROLLINFO lpScrollInfo, BOOL bRedraw = TRUE); // Sets information about the scroll bar. 
-	BOOL GetScrollInfo(LPSCROLLINFO lpScrollInfo, UINT nMask = SIF_ALL); // Retrieves information about the scroll bar. 
+	int  GetScrollAbiliablePage();
+	void ShowScrollBar(BOOL bShow = TRUE); // Shows or hides a scroll bar.
+	BOOL EnableScrollBar(UINT nArrowFlags = ESB_ENABLE_BOTH); // Enables or disables one or both arrows of a scroll bar.
+	BOOL SetScrollInfo(LPSCROLLINFO lpScrollInfo, BOOL bRedraw = TRUE); // Sets information about the scroll bar.
+	BOOL GetScrollInfo(LPSCROLLINFO lpScrollInfo, UINT nMask = SIF_ALL); // Retrieves information about the scroll bar.
 	int  GetScrollLimit(); // Retrieves the limit of the scroll bar
 	void SetScrollDown();
 	SIZE GetArrowUpButtomTextureSize( void );

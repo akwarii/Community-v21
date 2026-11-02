@@ -14,7 +14,7 @@
 //////////////////////////////////////////////////////////////////////
 // CFunnyCoin ////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////
-class CFunnyCoin  
+class CFunnyCoin
 {
 public:
 	CFunnyCoin();
@@ -23,7 +23,7 @@ public:
 
 	BOOL	DoUseFunnyCoin( FLWSUser* pUser, FLItemElem* pItemElem );		// Use Funny Coin.
 	void	OnFunnyCoinAckUse( CAr & ar );	// Received the response to the Funny Coin use from the TranServer.
-		
+
 private:
 	BOOL	IsUsable( FLWSUser* pUser );		// Is this a Player who can use Funny Coin?
 	BOOL	IsAckWaitPlayer( DWORD dwPlayerId, BOOL bRemove = FALSE );	// Is this a player waiting for the DB response after using Funny Coin?
@@ -40,7 +40,7 @@ private:
 #include "../DatabaseServer/dbcontroller.h"
 class CFunnyCoinDbCtrl : public CDbController
 {
-public:	
+public:
 	enum { FC_USE = 0 };
 
 	CFunnyCoinDbCtrl();

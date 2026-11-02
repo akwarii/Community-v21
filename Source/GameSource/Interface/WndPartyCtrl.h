@@ -14,16 +14,16 @@ class FLItemElem;
 
 class CWndPartyCtrl : public CWndBase
 {
-	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray); 
+	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray);
 	int           m_nCurSelect  ;
 	int           m_nFontHeight ;
 	CWndScrollBar m_wndScrollBar;
 
 	CTexture m_texGauEmptyNormal ;
 	CTexture m_texGauFillNormal  ;
-	
+
 	LPDIRECT3DVERTEXBUFFER9 m_pVBGauge;
-	
+
 // Constructors
 public:
 	CRect         m_rect;
@@ -34,7 +34,7 @@ public:
 	~CWndPartyCtrl();
 
 	void Create( DWORD m_dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID );
-	void LoadListBoxScript(LPCTSTR lpFileName); 
+	void LoadListBoxScript(LPCTSTR lpFileName);
 // Attributes
 	COLORREF GetBkColor() const;
 	BOOL SetBkColor(COLORREF cr);
@@ -142,7 +142,7 @@ public:
 public:
 	int InsertItem(UINT nMask, int nItem, LPCTSTR lpszItem, UINT nState,
 		UINT nStateMask, int nImage, LPARAM lParam);
-	
+
 	void ScrollBarPos( int nPos );
 
 protected:
@@ -154,4 +154,3 @@ protected:
 };
 
 #endif // !defined(AFX_WNDSKILLCTRL_H__0B45596D_70D7_48A4_BCB2_3D0F32F58E57__INCLUDED_)
-

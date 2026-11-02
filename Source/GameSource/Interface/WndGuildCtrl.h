@@ -14,7 +14,7 @@ class FLItemElem;
 
 class CWndGuildCtrl : public CWndBase
 {
-	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray); 
+	void InterpriteScript(CScanner& scanner,CPtrArray& ptrArray);
 	int           m_nCurSelect  ;
 	int           m_nFontHeight ;
 	CWndScrollBar m_wndScrollBar;
@@ -25,7 +25,7 @@ class CWndGuildCtrl : public CWndBase
 
 	CTexture m_texGauEmptyNormal ;
 	CTexture m_texGauFillNormal  ;
-	
+
 	LPDIRECT3DVERTEXBUFFER9 m_pVBGauge;
 
 // Constructors
@@ -49,7 +49,7 @@ public:
 	~CWndGuildCtrl();
 
 	void Create( DWORD m_dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID );
-	void LoadListBoxScript(LPCTSTR lpFileName); 
+	void LoadListBoxScript(LPCTSTR lpFileName);
 // Attributes
 	COLORREF GetBkColor() const;
 	BOOL SetBkColor(COLORREF cr);
@@ -170,4 +170,3 @@ protected:
 };
 
 #endif // !defined(AFX_WNDSKILLCTRL_H__0B45596D_70D7_48A4_BCB2_3D0F32F58E57__INCLUDED_)
-

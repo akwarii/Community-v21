@@ -67,7 +67,7 @@ BOOL CWndNavigator::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 
 	SetTitle( GETTEXT( TID_APP_NAVIGATOR ) );
 
-	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 792, 130 ), pWndParent );	
+	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), dwWndId, 0, CPoint( 792, 130 ), pWndParent );
 }
 
 
@@ -78,19 +78,19 @@ BOOL CWndNavigator::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 //---------------------------------------------------------------------------------------------
 void CWndNavigator::InitializeMenu()
 {
-	m_wndMenuPlace.CreateMenu( this );	
+	m_wndMenuPlace.CreateMenu( this );
 
 	m_wndMenuPlace.AppendMenu( 0, 0 , prj.GetText(TID_GAME_PLAYER) );
-	m_wndMenuPlace.AppendMenu( 0, 1 , prj.GetText(TID_GAME_PARTYTEXT) ); 
+	m_wndMenuPlace.AppendMenu( 0, 1 , prj.GetText(TID_GAME_PARTYTEXT) );
 	m_wndMenuPlace.AppendMenu( 0, 2 , prj.GetText(TID_GAME_NPC) );
-	m_wndMenuPlace.AppendMenu( 0, 3 , prj.GetText(TID_GAME_MONSTER) ); 
-	
+	m_wndMenuPlace.AppendMenu( 0, 3 , prj.GetText(TID_GAME_MONSTER) );
+
 	m_wndMenuPlace.CheckMenuItem( 0, m_bObjFilterPlayer );
 	m_wndMenuPlace.CheckMenuItem( 1, m_bObjFilterParty );
 	m_wndMenuPlace.CheckMenuItem( 2, m_bObjFilterNPC );
 	m_wndMenuPlace.CheckMenuItem( 3, m_bObjFilterMonster );
 
-	m_wndMenuMover.CreateMenu( this );	
+	m_wndMenuMover.CreateMenu( this );
 }
 
 
@@ -115,12 +115,12 @@ void CWndNavigator::CalculationWindowPosition()
 // param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
-void CWndNavigator::OnInitialUpdate() 
-{ 
+void CWndNavigator::OnInitialUpdate()
+{
 	CWndNeuz::OnInitialUpdate();
 
 	CRect rectClient = GetClientRect();
-	
+
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 	{
 		rectClient.right = 13;
@@ -142,11 +142,11 @@ void CWndNavigator::OnInitialUpdate()
 		m_wndPlace.Create  ( "", 0, CRect( rectClient.left,   1, rectClient.left + nSizeXY,   1 + nSizeXY ), this, 100000 );
 		m_wndPlace.SetTexture( D3DDEVICE, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "ButtMap04.tga" ), TRUE );
 		m_wndPlace.FitTextureSize();
-		
+
 		m_wndZoomIn.Create ( "", 0, CRect( rectClient.left,  54, rectClient.left + nSizeXY,  54 + nSizeXY ), this, 100005 );
 		m_wndZoomIn.SetTexture( D3DDEVICE, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "ButtMap01.tga" ), TRUE );
 		m_wndZoomIn.FitTextureSize();
-		
+
 		m_wndZoomOut.Create( "", 0, CRect( rectClient.left,  70, rectClient.left + nSizeXY,  70 + nSizeXY ), this, 100006 );
 		m_wndZoomOut.SetTexture( D3DDEVICE, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"ButtMap02.tga" ), TRUE );
 		m_wndZoomOut.FitTextureSize();
@@ -162,7 +162,7 @@ void CWndNavigator::OnInitialUpdate()
 
 	LPDIRECT3DDEVICE9 pd3dDevice = g_Neuz.m_pd3dDevice;
 	FLERROR_ASSERT_LOG_RETURN_VOID( pd3dDevice, _T("[Navigator] DirectX device pointer is invalid.") );
-		
+
 	m_pTexDungeonFog				= m_textureMng.AddTexture( pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T("NavDunFog.tga") ), NULL, TRUE );
 	m_pDestinationPositionTexture	= m_textureMng.AddTexture( pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), _T("ButtDestination.bmp") ), WNDCOLOR_DEFAULT_KEY );
 
@@ -174,7 +174,7 @@ void CWndNavigator::OnInitialUpdate()
 	CalculationWindowPosition();
 	InitializeMenu();
 	ResizeMiniMap();
-	
+
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 	{
 		CRect rectWnd( GetWndRect() );
@@ -188,13 +188,13 @@ void CWndNavigator::OnInitialUpdate()
 		// Optimal size 160 * 148
 		// This is D3DPOOL_DEFAULT, so do it in Restore!
 	}
-}  
+}
 
 
 //---------------------------------------------------------------------------------------------
 // Delete device objects
 // param	: void
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 HRESULT CWndNavigator::DeleteDeviceObjects()
 {
@@ -204,7 +204,7 @@ HRESULT CWndNavigator::DeleteDeviceObjects()
 
 	m_GuildCombatTextureMask.DeleteDeviceObjects();
 	m_kTexRenderTarget.DeleteDeviceObjects( );
-	
+
 	return CWndNeuz::DeleteDeviceObjects();
 }
 
@@ -212,12 +212,12 @@ HRESULT CWndNavigator::DeleteDeviceObjects()
 //---------------------------------------------------------------------------------------------
 // Invalidate device objects
 // param	: void
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 HRESULT CWndNavigator::InvalidateDeviceObjects()
 {
 	m_texNavPos.InvalidateDeviceObjects();
-	m_texNavObjs.InvalidateDeviceObjects();	
+	m_texNavObjs.InvalidateDeviceObjects();
 	m_billArrow.InvalidateDeviceObjects();
 
 	m_GuildCombatTextureMask.Invalidate();
@@ -231,16 +231,16 @@ HRESULT CWndNavigator::InvalidateDeviceObjects()
 //---------------------------------------------------------------------------------------------
 // Restore device objects
 // param	: void
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 HRESULT CWndNavigator::RestoreDeviceObjects()
 {
 	m_texNavPos.RestoreDeviceObjects( m_pApp->m_pd3dDevice );
-	m_texNavObjs.RestoreDeviceObjects( m_pApp->m_pd3dDevice );	
+	m_texNavObjs.RestoreDeviceObjects( m_pApp->m_pd3dDevice );
 	m_billArrow.RestoreDeviceObjects();
 
 	m_GuildCombatTextureMask.SetInvalidate(m_pApp->m_pd3dDevice);
-	
+
 	m_kTexRenderTarget.CreateTexture( m_pApp->m_pd3dDevice, m_kSizeCircle.cx, m_kSizeCircle.cy, 1, D3DUSAGE_RENDERTARGET, D3DFMT_X8R8G8B8, D3DPOOL_DEFAULT );
 
 	ResizeMiniMap();
@@ -345,7 +345,7 @@ bool CWndNavigator::RenderLandScape( C2DRender* p2DRender )
 	CLandscape* pLand( pWorld->GetLandscape( pWorld->m_pCamera->m_vPos ) );
 	if( pLand == NULL )
 		return false;
-	
+
 	CRect	rect( GetClientRect() );
 	BOOL	bOpen( prj.m_MapInformationManager.CanOpenMap( pWorld->GetID(), GetWndId(), TRUE ) );
 
@@ -368,7 +368,7 @@ bool CWndNavigator::RenderLandScape( C2DRender* p2DRender )
 			CRectClip		clipRect( 0, 0, p2DRender->m_clipRect.Width(), p2DRender->m_clipRect.Height() );
 
 			CPoint			point( 0, 0 );
-		
+
 			int				nImageBlock( pLand->m_texMiniMap.m_size.cx );
 
 			float			fx( (float)m_size.cx / ( MAP_SIZE * MPU ) );
@@ -389,7 +389,7 @@ bool CWndNavigator::RenderLandScape( C2DRender* p2DRender )
 				for( int x = 0; x < pWorld->m_nLandWidth; x++ )
 				{
 					point = CPoint ( x * nImageBlock, z * nImageBlock );
-				
+
 					point.y -= ( nImageBlock * pWorld->m_nLandHeight );
 					point.x += rect.Width() / 2;
 					point.y += rect.Height() / 2;
@@ -412,7 +412,7 @@ bool CWndNavigator::RenderLandScape( C2DRender* p2DRender )
 									m_GuildCombatTextureMask.Render( p2DRender, point, 200 );
 								}
 							}
-						} 
+						}
 					}
 				}
 			}
@@ -431,7 +431,7 @@ bool CWndNavigator::RenderLandScape( C2DRender* p2DRender )
 			p2DRender->RenderTextureForMinimap( m_rectWindow, &m_kTexRenderTarget, m_pTexAlpha, m_kSizeCircle );
 			return true;
 		}
-		else 
+		else
 		{
 			p2DRender->RenderTextureForMinimap( m_rectWindow, m_pTexBlind, m_pTexAlpha, m_kSizeCircle );
 			return false;
@@ -455,7 +455,7 @@ bool CWndNavigator::IsPointInNavigationCircle( const CPoint ptDestPos )
 
 		float			fLength( 0.0f );
 		float			fNaviRadius( (float)GetClientRect().Width() * 0.3f );
-		
+
 		//Circular map; display only when within range.
 		D3DXVECTOR2 vDestPos( D3DXVECTOR2( (float)ptDestPos.x, (float)ptDestPos.y ) );
 		D3DXVECTOR2 vDir( vNaviCenter - vDestPos );
@@ -466,7 +466,7 @@ bool CWndNavigator::IsPointInNavigationCircle( const CPoint ptDestPos )
 			return true;
 
 	}
-	
+
 	return true;
 }
 
@@ -487,7 +487,7 @@ void CWndNavigator::MakeVertexNormalObject( C2DRender* p2DRender, const CPoint p
 	CWorld* pWorld( g_WorldMng() );
 	if( NULL == pWorld )
 		return ;
-	
+
 	CLandscape*	pLand( pWorld->GetLandscape( pWorld->m_pCamera->m_vPos ) );
 	if( NULL == pLand )
 		return ;
@@ -506,7 +506,7 @@ void CWndNavigator::MakeVertexNormalObject( C2DRender* p2DRender, const CPoint p
 		{
 			if( pObj != g_pPlayer )
 			{
-				CMover* pMover = (CMover*)pObj;		
+				CMover* pMover = (CMover*)pObj;
 				if( NULL == pMover )
 					continue;
 
@@ -518,17 +518,17 @@ void CWndNavigator::MakeVertexNormalObject( C2DRender* p2DRender, const CPoint p
 						// and also not the party filter, skip
 						if( m_bObjFilterParty == FALSE )
 							continue;
-						if( g_Party.IsMember( pMover->m_idPlayer ) == FALSE ) 
+						if( g_Party.IsMember( pMover->m_idPlayer ) == FALSE )
 							continue;
 					}
 					if( m_bObjFilterMonster == FALSE && ( pMover->IsPlayer() == FALSE && pMover->IsPeaceful() == FALSE ) )
 						continue;
-					
+
 					if( m_bObjFilterNPC == FALSE && ( pMover->IsPlayer() == FALSE && pMover->IsPeaceful() == TRUE ) )
 					{
 						// If it is not a shop, continue.
 						LPCHARACTER lpCharacter = pMover->GetCharacter();
-						if( lpCharacter == NULL || lpCharacter->m_nStructure == -1 ) 
+						if( lpCharacter == NULL || lpCharacter->m_nStructure == -1 )
 							continue;
 					}
 
@@ -536,7 +536,7 @@ void CWndNavigator::MakeVertexNormalObject( C2DRender* p2DRender, const CPoint p
 						pMover->IsAuthHigher( AUTH_GAMEMASTER ) )	// A target in transparent mode or a GM cannot be targeted.
 						continue;
 				}
-				
+
 				CPoint			ptMouse( GetMousePoint() );
 				D3DXVECTOR3		vPos( pObj->GetPos() );
 
@@ -593,11 +593,11 @@ void CWndNavigator::MakeVertexNormalObject( C2DRender* p2DRender, const CPoint p
 				{
 					FLASSERT( NULL );
 					continue;
-				}				
-					
+				}
+
 				LPCHARACTER lpCharacter = pMover->GetCharacter();
 
-				if( lpCharacter && lpCharacter->m_nStructure != -1 ) 
+				if( lpCharacter && lpCharacter->m_nStructure != -1 )
 					m_texNavObjs.MakeVertex( p2DRender, CPoint( point.x - 8, point.y - 8 ), 6 + lpCharacter->m_nStructure, &pVertices );
 				else
 				{
@@ -647,7 +647,7 @@ void CWndNavigator::MakeVertexQuestEmoticon( C2DRender* p2DRender, const CPoint 
 
 			if( false == IsPointInNavigationCircle( point ) )
 				continue;
-			
+
 			int nQuestIndex( pMover->m_nQuestEmoticonIndex >> 8 );
 
 			QuestProp* pProp = prj.m_aPropQuest.GetAt( nQuestIndex );
@@ -670,14 +670,14 @@ void CWndNavigator::MakeVertexQuestEmoticon( C2DRender* p2DRender, const CPoint 
 					continue;
 				else
 				{
-					int nIndex( nQuestEmoState + 23 );	 
+					int nIndex( nQuestEmoState + 23 );
 					int nHead( _GetHeadQuest( nQuestIndex ) );
-					int nOffset( _CalcQuestEmotionOffset( nHead, eState_Complete ) );	
+					int nOffset( _CalcQuestEmotionOffset( nHead, eState_Complete ) );
 					nIndex += nOffset;
-					
+
 					if( wCurrentObjCount < MAX_DRAW_OBJECT_COUNT )
 					{
-						m_texNavObjs.MakeVertex( p2DRender, CPoint( point.x - 5, point.y - 5 ), nIndex, &pVertices );		
+						m_texNavObjs.MakeVertex( p2DRender, CPoint( point.x - 5, point.y - 5 ), nIndex, &pVertices );
 						wCurrentObjCount++;
 					}
 					else
@@ -695,14 +695,14 @@ void CWndNavigator::MakeVertexQuestEmoticon( C2DRender* p2DRender, const CPoint 
 					continue;
 				else
 				{
-					int nIndex( nQuestEmoState + 23 );	 
+					int nIndex( nQuestEmoState + 23 );
 					int nHead( _GetHeadQuest( nQuestIndex ) );
-					int nOffset( _CalcQuestEmotionOffset( nHead, eState_Complete ) );	
+					int nOffset( _CalcQuestEmotionOffset( nHead, eState_Complete ) );
 					nIndex += nOffset;
-					
+
 					if( wCurrentObjCount < MAX_DRAW_OBJECT_COUNT )
 					{
-						m_texNavObjs.MakeVertex( p2DRender, CPoint( point.x - 5, point.y - 5 ), nIndex, &pVertices );		
+						m_texNavObjs.MakeVertex( p2DRender, CPoint( point.x - 5, point.y - 5 ), nIndex, &pVertices );
 						wCurrentObjCount++;
 					}
 					else
@@ -748,7 +748,7 @@ void CWndNavigator::MakeVertexRegionObject( C2DRender* p2DRender, const CPoint p
 		vPos.z	*= (float)m_size.cy / ( MAP_SIZE * MPU );;
 		point.x = (LONG)( ( rtWindow.Width() / 2 ) + vPos.x );
 		point.y = (LONG)( ( rtWindow.Height() / 2 ) - vPos.z );
-	
+
 		point.x -= ptCenter.x;
 		point.y -= ptCenter.y;
 
@@ -900,8 +900,8 @@ void CWndNavigator::RenderPlayerArrow( C2DRender* p2DRender )
 
 	pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
-	
-	
+
+
 	D3DXVECTOR3		vDir( D3DXVECTOR3( 0.0f, 0.0f, 1.0f ) );
 	D3DXVECTOR3		vDestNor( g_pPlayer->GetPos() - g_Neuz.m_camera.m_vPos );
 	D3DXVECTOR3		vAxis( D3DXVECTOR3( 0.0f, 0.0f, 0.0f ) );
@@ -914,15 +914,15 @@ void CWndNavigator::RenderPlayerArrow( C2DRender* p2DRender )
 	D3DXVec3Cross( &vAxis, &vDir, &vDestNor );
 	fTheta = D3DXVec3Dot( &vDir, &vDestNor );
 	D3DXQuaternionRotationAxis( &qRot, &vAxis, acosf( fTheta ) );
-	
+
 	QuaternionRotationToYPW( qRot, vYPW );
 	D3DXMatrixRotationZ( &matScale, -(vYPW.y) );
-	
+
 	D3DXMatrixMultiply( &matWorld, &matWorld, &matScale );
 	pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_POINT );		
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_POINT );		
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_POINT );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_POINT );
 
 	DWORD dwOldAlphaTestEnable( NULL );
 	pd3dDevice->GetRenderState( D3DRS_ALPHATESTENABLE, &dwOldAlphaTestEnable );
@@ -975,7 +975,7 @@ BOOL CWndNavigator::OnEraseBkgnd( C2DRender* p2DRender )
 
 	ZeroMemory( m_arrayObjVertex, sizeof( TEXTUREVERTEX ) * (MAX_DRAW_OBJECT_COUNT * VERTEXCOUNT_OF_ONE_RECTANGLE) );
 
-	TEXTUREVERTEX*	pVertices = m_arrayObjVertex; 
+	TEXTUREVERTEX*	pVertices = m_arrayObjVertex;
 	WORD			wObjectCount = 0;
 
 	CMover*			apQuest[ 100 ] = { NULL, };
@@ -1005,7 +1005,7 @@ void CWndNavigator::RenderMark( C2DRender* p2DRender, CMover* Player )
 	FLOAT fy = (FLOAT)m_size.cy / ( MAP_SIZE * MPU );
 
 	if ( Player->m_nvPoint.Time != 0 )
-	{	
+	{
 		D3DXVECTOR3 Pos = g_pPlayer->GetPos() - Player->m_nvPoint.Pos;
 		Pos.x *= fx ;
 		Pos.z *= -fy;
@@ -1015,7 +1015,7 @@ void CWndNavigator::RenderMark( C2DRender* p2DRender, CMover* Player )
 		CRect rect = GetClientRect();
 		point.x = (LONG)( ( rect.Width() / 2 ) - ( Pos.x + 2 ) );
 		point.y = (LONG)( ( rect.Height() / 2 ) - ( Pos.z + 2 ) );
-		
+
 		m_texNavPos.Render( p2DRender, point, m_iFrame, 255, 0.5f, 0.5f);
 
 		CRect rectHit( point.x - 8, point.y - 8, point.x + 8, point.y + 8);
@@ -1053,7 +1053,7 @@ void CWndNavigator::RenderMarkAll( C2DRender* p2DRender , CMover * Player )
 			CRect rect = GetClientRect();
 			point.x = (LONG)( ( rect.Width() / 2 ) - ( Pos.x + 2 ) );
 			point.y = (LONG)( ( rect.Height() / 2 ) - ( Pos.z + 2 ) );
-			
+
 			m_texNavPos.Render( p2DRender, point, m_iFrame, 255, 0.5f, 0.5f);
 
 			CRect rectHit( point.x - 8, point.y - 8, point.x + 8, point.y + 8);
@@ -1073,7 +1073,7 @@ void CWndNavigator::RenderMarkAll( C2DRender* p2DRender , CMover * Player )
 		{
 			g_pPlayer->m_vOtherPoint.erase(nvi);
 		}
-		
+
 	}
 }
 
@@ -1126,7 +1126,7 @@ BOOL CWndNavigator::UpdateRenderTarget( )
 
 	CRect rect = GetClientRect();
 	LPDIRECT3DDEVICE9 pd3dDevice = g_Neuz.m_pd3dDevice;
-	
+
 	D3DVIEWPORT9 viewportOld;
 	pd3dDevice->GetViewport(&viewportOld);
 
@@ -1162,11 +1162,11 @@ BOOL CWndNavigator::UpdateRenderTarget( )
 	{
 		//Combining (each drawing) the 4 images below borrows the existing code.
 		CLandscape* pLand = pWorld->GetLandscape( pWorld->m_pCamera->m_vPos );
-		if( pLand == NULL ) 
+		if( pLand == NULL )
 			return FALSE;
 
 		int nImageBlock = pLand->m_texMiniMap.m_size.cx;
-		
+
 		CRectClip clipRect( 0, 0, m_rectWindow.Width(), m_rectWindow.Height() ); //p2DRender->m_clipRect.Width(), p2DRender->m_clipRect.Height() );
 		CPoint point;
 		CRect rectCur;
@@ -1186,7 +1186,7 @@ BOOL CWndNavigator::UpdateRenderTarget( )
 			for( int x = 0; x < pWorld->m_nLandWidth; x++ )
 			{
 				point = CPoint ( x * nImageBlock, z * nImageBlock );
-			
+
 				point.y -= ( nImageBlock * pWorld->m_nLandHeight );
 				point.x += rect.Width() / 2;
 				point.y += rect.Height() / 2;
@@ -1202,12 +1202,12 @@ BOOL CWndNavigator::UpdateRenderTarget( )
 				{
 					if( pLand->m_texMiniMap.m_pTexture )
 						pLand->m_texMiniMap.Render( p2DRender, point, 255);//CWndBase::m_nAlpha );
-				} 
+				}
 
 			}
 
 		}
-		
+
 		pd3dDevice->EndScene();
 	}  //end of if
 
@@ -1319,7 +1319,7 @@ BOOL CWndNavigator::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 					*/
 				ResizeMiniMap();
 				break;
-			case 100006: // zoom out 
+			case 100006: // zoom out
 				m_nSizeCnt = -1;
 				m_size.cx -= 32;
 				m_size.cy -= 32;
@@ -1336,7 +1336,7 @@ BOOL CWndNavigator::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 
 			case 100008:
 			{
-#ifdef __CLIENT					
+#ifdef __CLIENT
 					LPWNDAPPLET lpWndApplet = m_resMng.GetAt ( GetWndId() );
 					if(g_WndMng.m_pWndHelpInstant)
 						SAFE_DELETE(g_WndMng.m_pWndHelpInstant);
@@ -1353,19 +1353,19 @@ BOOL CWndNavigator::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 }
 void CWndNavigator::OnLButtonDblClk( UINT nFlags, CPoint point)
 {
-	if( g_pPlayer == NULL ) 
+	if( g_pPlayer == NULL )
 		return;
 	if( g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) )
 	{
 		CRect rect = GetClientRect();
 		CPoint pt = point;
-		
+
 		pt.x -= ( rect.Width() / 2 );
 		pt.y -= ( rect.Height() / 2 );
-		
+
 		FLOAT fx = (FLOAT)m_size.cx / ( MAP_SIZE * MPU );//(FLOAT)m_size.cx / (FLOAT)MINIMAP_SIZE;// * 2;
 		FLOAT fy = (FLOAT)m_size.cy / ( MAP_SIZE * MPU );//(FLOAT)m_size.cy / (FLOAT)MINIMAP_SIZE;// * 2;
-		
+
 		D3DXVECTOR3 vPos = g_pPlayer->GetPos();
 		vPos.x += ( pt.x / fx );
 		vPos.z -= ( pt.y / fy );
@@ -1384,7 +1384,7 @@ BOOL CWndNavigator::Process ()
 	return TRUE;
 }
 
-BOOL CWndNavigator::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
+BOOL CWndNavigator::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
 	if( pWndBase == &m_wndMenuMover )
 	{
@@ -1398,10 +1398,10 @@ BOOL CWndNavigator::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 	}
 	/*
 	CRect rect = GetWindowRect( TRUE );
-	
+
 	switch(nID)
 	{
-		case 100: // wnd1 
+		case 100: // wnd1
 			m_wndMenu.Move( CPoint( rect.right, rect.top ) );
 			m_wndMenu.SetVisible( !m_wndMenu.IsVisible() );
 			m_wndMenu.SetFocus();
@@ -1448,7 +1448,7 @@ void CWndNavigator::OnSize(UINT nType, int cx, int cy)
 	CWndNeuz::OnSize(nType,cx,cy);
 }
 void CWndNavigator::OnRButtonDown(UINT nFlags, CPoint point)
-{				
+{
 	CWorld* pWorld = g_WorldMng();
 	pWorld->SetObjFocus(  NULL );
 	g_pPlayer->ClearDest();
@@ -1512,7 +1512,7 @@ void CWndNavigator::OnLButtonDown(UINT nFlags, CPoint point)
 		if( fLen > 65.0f )
 			return;
 	}
-	
+
 	D3DXVECTOR3 vPos, vCenter = ( g_pPlayer != NULL ? g_pPlayer->GetPos() : D3DXVECTOR3( 0, 0 , 0 ) );
 	// 128 : m_texture.m_size.cx = 1 : x
 	FLOAT fx = (FLOAT)m_size.cx / ( MAP_SIZE * MPU );
@@ -1523,7 +1523,7 @@ void CWndNavigator::OnLButtonDown(UINT nFlags, CPoint point)
 	g_pPlayer->m_nvPoint.Pos.x = vCenter.x + ( (float)( point.x - (rect.right / 2) ) / fx );
 	g_pPlayer->m_nvPoint.Pos.z = vCenter.z - ( (float)( point.y - (rect.bottom / 2) ) / fy );
 	//	This is the time remaining in the navigator; it could be moved to a define or file, but for now it is hard-coded.
-	g_pPlayer->m_nvPoint.Time = 200;	
+	g_pPlayer->m_nvPoint.Time = 200;
 	if( pWorld )
 	{
 		CObj* pObj	= pWorld->GetObjFocus();
@@ -1542,7 +1542,7 @@ void CWndNavigator::OnLButtonDown(UINT nFlags, CPoint point)
 	vCenter.z *= fy;
 	int xCenter = (int)( vCenter.x );
 	int yCenter = (int)( - vCenter.z );
-	
+
 	CObj* pObj;
 	CLandscape* pLand;
 	CMover *pMover;

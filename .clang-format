@@ -1,0 +1,34 @@
+# Matches the existing style of the code base (tabs, Allman braces, "if( x )" spacing).
+# Columns are not limited and comments are not reflowed: the formatter only fixes indentation, spacing and braces.
+BasedOnStyle: LLVM
+Language: Cpp
+UseTab: Always
+TabWidth: 4
+IndentWidth: 4
+ContinuationIndentWidth: 4
+ColumnLimit: 0
+BreakBeforeBraces: Allman
+SpacesInParens: Custom
+SpacesInParensOptions:
+  ExceptDoubleParentheses: false
+  InConditionalStatements: true
+  InCStyleCasts: false
+  InEmptyParentheses: false
+  Other: true
+SpaceBeforeParens: Never
+PointerAlignment: Left
+AlignConsecutiveAssignments: None
+AlignConsecutiveDeclarations: None
+AlignConsecutiveMacros: None
+AlignTrailingComments: false
+SortIncludes: Never
+IndentCaseLabels: true
+NamespaceIndentation: None
+MaxEmptyLinesToKeep: 2
+AllowShortFunctionsOnASingleLine: All
+AllowShortIfStatementsOnASingleLine: AllIfsAndElse
+AllowShortLoopsOnASingleLine: true
+AllowShortBlocksOnASingleLine: Always
+AllowShortCaseLabelsOnASingleLine: true
+ReflowComments: false
+LineEnding: DeriveCRLF

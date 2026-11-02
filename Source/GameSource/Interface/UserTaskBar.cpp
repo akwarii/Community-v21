@@ -100,7 +100,7 @@ void CUserTaskBar::Serialize( CAr &ar )
 					if( m_aSlotItem[i][j].m_dwShortcut == SHORTCUT_CHAT)
 						ar.WriteString( m_aSlotItem[i][j].m_szString );
 					nCount++;
-					
+
 				}
 
 				// If m_aSlotItem[i][j] is a valid shortcut
@@ -121,7 +121,7 @@ void CUserTaskBar::Serialize( CAr &ar )
 				ar << m_aSlotQueue[i].m_dwIndex << m_aSlotQueue[i].m_dwUserId << m_aSlotQueue[i].m_dwData;
 				nCount++;
 			}
-			
+
 							// If m_aSlotQueue[i] is a valid shortcut
 //				ar << i << (save required info of m_aSlotQueue[i])
 		}
@@ -153,7 +153,7 @@ void CUserTaskBar::Serialize( CAr &ar )
 		}
 
 		ar >> nCount;	// slot item count
-		
+
 		for( int i = 0; i < nCount; i++ )
 		{
 			int nIndex	= 0;
@@ -189,7 +189,7 @@ void CUserTaskBar::SetShortcut( int nIndex, DWORD dwShortcut, DWORD dwType, DWOR
 		pShortcut = &m_aSlotItem[0][ nIndex ];
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "nWhere:%d" ), nWhere ); 
+		FLERROR_LOG( PROGRAM_NAME, _T( "nWhere:%d" ), nWhere );
 		return;
 	}
 
@@ -251,7 +251,7 @@ bool	CUserTaskBar::SetNextSkill( FLWSUser *pUser )
 	}
 	else {
 		LPSHORTCUT pShortcut = &m_aSlotQueue[ m_nUsedSkillQueue ];
-		
+
 		if( pShortcut->IsEmpty() ) {	// Queue progress reached the end || queue is empty
 			OnEndSkillQueue( pUser );
 			return false;		// Queue execution finished.

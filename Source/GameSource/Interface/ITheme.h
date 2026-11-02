@@ -1,11 +1,11 @@
 
-#if !defined(AFX_THEME) 
-#define AFX_THEME 
+#if !defined(AFX_THEME)
+#define AFX_THEME
 
 
 #if _MSC_VER > 1000
 #pragma once
-#endif 
+#endif
 
 
 // WallPaper Type
@@ -52,12 +52,12 @@ public:
 	CD3DFont*	GetFont( const CString& strFontName );
 
 
-	// Functions needed for GUI rendering 
+	// Functions needed for GUI rendering
 	void		GradationRect( C2DRender* p2DRender, CRect* pRect, DWORD dwColor1t, DWORD dwColor1b, DWORD dwColor2b, int nMidPercent = 40 );
 	DWORD		GetButtonFontColor( CWndButton* pWndButton );
 	POINT		GetButtonTextPos( C2DRender* p2DRender, CWndButton* pWndButton );
 
-	// Start window interface render 
+	// Start window interface render
 	void 		RenderEdge              ( C2DRender* p2DRender, CRect* pRect, BOOL bClient = TRUE );
 	void 		RenderWndBaseTitleBar   ( C2DRender* p2DRender, CRect* pRect, int nX, int nY, LPCTSTR lpszTitle, DWORD dwColor = 0xFF000000 );
 	void 		RenderWndBaseTitleBar   ( C2DRender* p2DRender, int nX, int nY, LPCTSTR lpszTitle, DWORD dwColor = 0xFF000000 );
@@ -100,13 +100,13 @@ private:
 
 	bool		InitFont( int nMainLanguage );
 
-	bool		CreateFont( CString		strFontName, 
-							UINT		nFontSize, 
+	bool		CreateFont( CString		strFontName,
+							UINT		nFontSize,
 							CD3DFont*&	pFont,
 							CString		strFontID,
-							UINT		nOutLine, 
-							DWORD		dwColor, 
-							DWORD		dwBgColor, 
+							UINT		nOutLine,
+							DWORD		dwColor,
+							DWORD		dwBgColor,
 							DWORD		dwFlags
 						  );
 
@@ -114,7 +114,7 @@ private:
 private:
 
 
-	LPDIRECT3DDEVICE9					m_pd3dDevice; 
+	LPDIRECT3DDEVICE9					m_pd3dDevice;
 	LPDIRECT3DVERTEXBUFFER9				m_pVBTexture;
 	LPDIRECT3DVERTEXBUFFER9				m_pVBGauge;
 	CMapStringToPtr						m_mapFont;
@@ -155,7 +155,7 @@ public:
 	// Button
 	D3DCOLOR 							m_d3dcButtonBkgr;
 	D3DCOLOR 							m_d3dcButtonBolder;
-	D3DCOLOR 							m_d3dcButtonFrame; 
+	D3DCOLOR 							m_d3dcButtonFrame;
 	D3DCOLOR 							m_d3dcFont;
 	D3DCOLOR 							m_d3dcHighLightFont ;
 	D3DCOLOR 							m_d3dcPushFont;
@@ -169,7 +169,7 @@ public:
 	// Chat or Message
 	D3DCOLOR 							m_d3dcChatMyFont;
 	D3DCOLOR 							m_d3dcMsgFont;
-	D3DCOLOR 							m_d3dcMsgFontWarning; 
+	D3DCOLOR 							m_d3dcMsgFontWarning;
 	D3DCOLOR 							m_d3dcMsgFontEffect;
 	D3DCOLOR 							m_d3dcMsgFontNotice;
 
@@ -206,15 +206,15 @@ public:
 		DWORD							m_dwStartTime;
 		DWORD							m_dwEndTime;
 		BOOL							m_bStartCameraWork;
-	 
+
 
 		void							ReadTitleWorld();
 		void							DestoryTitleWorld();
 
-#endif 
+#endif
 
 
 };
 
 
-#endif 
+#endif

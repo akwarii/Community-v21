@@ -52,7 +52,7 @@ public:
 	void	SendGetCorePlayer( CPlayer* pOperator );
 	void	SendSystem( const CHAR* lpString );
 	void	SendCaption( const CHAR* lpString, DWORD dwWorldId, BOOL bSmall, DWORD dwPartyId );
-		
+
 	void	SendDefinedText( int dwText, DPID dpidCache, DPID dpidUser, LPCSTR lpszFormat, ... );
 	void	SendErrorParty( DWORD dwError, CPlayer* pPlayer );
 	void	SendAddFriend( u_long uLeader, u_long uMember, LONG nLeaderJob, BYTE nLeaderSex, char * szLeaderName, CPlayer* pMember );

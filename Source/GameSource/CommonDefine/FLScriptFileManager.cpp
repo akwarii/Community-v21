@@ -77,7 +77,7 @@ bool	FLScriptFileManager::LoadMoveFileList( const TCHAR* pszFileName ) const
 }
 
 // DWORD	FLScriptFileManager::GetOrder( const TCHAR* pszKey ) const
-// 
+//
 
 bool	FLScriptFileManager::CreateDir( const TCHAR* pszPath, const TCHAR* pszDirName ) const
 {

@@ -188,7 +188,7 @@ public:
 	// Delegate processing to m_pLord
 	virtual	void	Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey );
 	// Delegate processing to m_pLord
-	virtual	void	OnTimer( void ); 
+	virtual	void	OnTimer( void );
 
 private:
 	CTLord*	m_pLord;	// Lord object

@@ -52,8 +52,8 @@ void CDPDatabaseClient::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgS
 	{
 		case DPSYS_CREATEPLAYERORGROUP:
 			#if !defined(__INTERNALSERVER )
-				SendCTWanted( CT_WANTED_REQ_LIST, 0, 0, time(NULL), "" );  // List request 
-			#endif 
+				SendCTWanted( CT_WANTED_REQ_LIST, 0, 0, time(NULL), "" );  // List request
+			#endif
 			break;
 		case DPSYS_DESTROYPLAYERORGROUP:
 			break;
@@ -65,7 +65,7 @@ void CDPDatabaseClient::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSi
 	CAr ar( (LPBYTE)lpMsg, dwMsgSize );
 
 	GETTYPE( ar );
-	
+
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
 
 	if( pfn ) {
@@ -79,12 +79,12 @@ void CDPDatabaseClient::OnPartyName( CAr & ar )
 	u_long uSize;
 	u_long uidPlayer;
 	char szPartyName[36];
-	
+
 	ar >> uSize;
 	for( DWORD i = 0 ; i < uSize ; i++ )
 	{
 		ar >> uidPlayer;
-		ar.ReadString( szPartyName, _countof( szPartyName ) );	
+		ar.ReadString( szPartyName, _countof( szPartyName ) );
 		g_PartyMng.AddPartyName( uidPlayer, szPartyName );
 	}
 }
@@ -160,7 +160,7 @@ void CDPDatabaseClient::SendAcptWar( u_long idWar, u_long idDecl, u_long idAcpt 
 void CDPDatabaseClient::SendWarEnd( u_long idWar, u_long idDecl, u_long idAcpt, int nWptDecl, int nWptAcpt, int nType, CTime Time, int nWinPointDecl, int nWinPointAcpt, int nGetPointDecl, int nGetPointAcpt )
 {
 	char GuildWarStartTime[15] = {0,};
-	
+
 	FLSPrintf( GuildWarStartTime, _countof( GuildWarStartTime ), "%s", (LPCTSTR)( Time.Format( "%Y%m%d%H%M%S" ) ) );
 
 	BEFORESEND( ar, PACKETTYPE_WAR_END );
@@ -244,23 +244,23 @@ void CDPDatabaseClient::OnGlobalData( CAr & ar )
 	CGuildTable::GetInstance().Serialize( ar );
 	g_GuildWarMng.Serialize( ar );
 	ar.Read( (void*)g_PartyMng.m_aExpParty, sizeof(g_PartyMng.m_aExpParty) );
-	
-#if defined(__INTERNALSERVER )	
+
+#if defined(__INTERNALSERVER )
 	OnTCList( ar );		//Get the bounty list.
 #endif // __INTERNALSERVER
-	
+
 	extern DWORD   g_dwId;
-	NotifyProcessStart( g_dwId );	
+	NotifyProcessStart( g_dwId );
 }
 
 
 void CDPDatabaseClient::SendTag( u_long idFrom, u_long idTo, LPCTSTR lpszString )
 {
 	BEFORESEND( ar, PACKETTYPE_TAG );
-	
+
 	ar << idFrom << idTo;
 	ar.WriteString( lpszString );
-	
+
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
@@ -286,12 +286,12 @@ void CDPDatabaseClient::OnInsertTagResult( CAr & ar )
 void CDPDatabaseClient::OnAddVoteResult( CAr & ar )
 {
 	VOTE_INSERTED_INFO	info;
-	ar >> info;						
+	ar >> info;
 
 	if( info.idVote )
 	{
-		CMclAutoLock	Lock( g_GuildMng.m_AddRemoveLock );	
-		
+		CMclAutoLock	Lock( g_GuildMng.m_AddRemoveLock );
+
 		CGuild* pGuild = g_GuildMng.GetGuild( info.idGuild );
 		if( pGuild )
 			pGuild->AddVote( info );
@@ -303,13 +303,13 @@ void CDPDatabaseClient::OnAddVoteResult( CAr & ar )
 void CDPDatabaseClient::SendAddVote( u_long idGuild, const char* szTitle, const char* szQuestion, char szSelections[4][MAX_BYTE_VOTESELECT] )
 {
 	BEFORESEND( ar, PACKETTYPE_CD_ADDVOTE );
-	
+
 	ar << idGuild;
 	ar.WriteString( szTitle );
 	ar.WriteString( szQuestion );
 	for( int i=0; i<4; ++i)
 		ar.WriteString( szSelections[i] );
-	
+
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
@@ -317,7 +317,7 @@ void CDPDatabaseClient::SendRemoveVote( u_long idVote )
 {
 	BEFORESEND( ar, PACKETTYPE_CD_REMOVEVOTE );
 	ar << idVote;
-	
+
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
@@ -325,7 +325,7 @@ void CDPDatabaseClient::SendCloseVote( u_long idVote )
 {
 	BEFORESEND( ar, PACKETTYPE_CD_CLOSEVOTE );
 	ar << idVote;
-	
+
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
@@ -333,7 +333,7 @@ void CDPDatabaseClient::SendCastVote( u_long idVote, BYTE cbSelection )
 {
 	BEFORESEND( ar, PACKETTYPE_CD_CASTVOTE );
 	ar << idVote;
-	ar << cbSelection;	
+	ar << cbSelection;
 
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
@@ -354,14 +354,14 @@ void CDPDatabaseClient::OnDelPlayer( CAr & ar )
 
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
 	CMclAutoLock	Lock2( g_GuildMng.m_AddRemoveLock );
-	
+
 	CGuild* pGuild	= g_GuildMng.GetGuild( idGuild );
-	
+
 	if( NULL == pGuild )
 		return;
 	if( FALSE == pGuild->IsMember( idPlayer ) )
 		return;
-	
+
 	if( pGuild->IsMaster( idPlayer ) )	// master
 	{
 		CGuildMember* pMember;
@@ -405,7 +405,7 @@ void CDPDatabaseClient::OnGuildMemberTime( CAr & ar )
 	u_long idPlayer;
 	char GuildMemberTime[15] = {0,};
 	ar >> idPlayer;
-	ar.ReadString( GuildMemberTime, _countof( GuildMemberTime ) );		
+	ar.ReadString( GuildMemberTime, _countof( GuildMemberTime ) );
 
 
 	//////////////////////////////////////////////////////////////////////////
@@ -423,7 +423,7 @@ void CDPDatabaseClient::OnGuildMemberTime( CAr & ar )
 	char cDay[3] = {0,};
 	char cHour[3] = {0,};
 	char cMin[3] = {0,};
-	
+
 	FLStrncpy(cYear, _countof( cYear ), GuildMemberTime, 4);
 	FLStrncpy(cMonth, _countof( cMonth ), GuildMemberTime + 4, 2 );
 	FLStrncpy(cDay, _countof( cDay ), GuildMemberTime + 6, 2 );
@@ -461,7 +461,7 @@ void CDPDatabaseClient::OnGuildMemberTime( CAr & ar )
 	//////////////////////////////////////////////////////////////////////////
 
 
-	
+
 	CTime tGuildMember( nYear, nMonth, nDay, nHour, nMin, 0 );
 
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
@@ -470,7 +470,7 @@ void CDPDatabaseClient::OnGuildMemberTime( CAr & ar )
 	if( pPlayer )
 	{
 		pPlayer->m_tGuildMember = tGuildMember;
-	}	
+	}
 }
 
 void CDPDatabaseClient::OnBuyingInfo( CAr & ar )
@@ -502,7 +502,7 @@ void CDPDatabaseClient::OnBuyingInfo( CAr & ar )
 	}
 }
 
-// Requests related to the bounty system 
+// Requests related to the bounty system
 void CDPDatabaseClient::SendCTWanted( BYTE byReqType, u_long idPlayer, int nGold, long nEnd, LPCTSTR szMsg )
 {
 	BEFORESEND( ar, PACKETTYPE_CT_WANTED );
@@ -521,7 +521,7 @@ void CDPDatabaseClient::SendBuyingInfo( PBUYING_INFO2 pbi2 )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-// Bounty list 
+// Bounty list
 void CDPDatabaseClient::OnTCList( CAr & ar )
 {
 	CWantedList& wantedList = CWantedList::GetInstance();
@@ -635,7 +635,7 @@ void CDPDatabaseClient::OnRemovePlayerFriend( CAr & ar )
 
 	CPlayer* pFriendUser;
 	CMclAutoLock	Lock( g_PlayerMng.m_AddRemoveLock );
-	
+
 	pFriendUser = g_PlayerMng.GetPlayer( uFriendId );
 	if( pFriendUser )
 	{

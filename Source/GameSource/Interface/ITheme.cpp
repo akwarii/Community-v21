@@ -4,9 +4,9 @@
 
 #ifdef __FLYFF_INITPAGE_EXT
 	#include "ResData.h"
-#endif 
+#endif
 
-char		g_szVersion[128] = { NULL, };	
+char		g_szVersion[128] = { NULL, };
 
 #define		ITHEME_TEXTURE_KEYCOLOR_	0xFFFF00FF
 
@@ -14,16 +14,16 @@ char		g_szVersion[128] = { NULL, };
 #define		DWCOLOR_WHITE				0xFFFFFFFF
 
 //---------------------------------------------------------------------------------------------
-// Constructor 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CTheme::CTheme()
-:	m_pd3dDevice( NULL )	
+:	m_pd3dDevice( NULL )
 ,	m_pVBTexture( NULL )
 ,	m_pVBGauge( NULL )
 ,	m_pActiveDesktop( NULL )
 ,	m_pFontGuildCombatText( NULL )
 ,	m_pFontGameTitle( NULL )
-,	m_pFontSRMyGiuld( NULL )		
+,	m_pFontSRMyGiuld( NULL )
 ,	m_pFontWndTitle( NULL )
 ,	m_pFontSRGiuld( NULL )
 ,	m_pFontCaption( NULL )
@@ -43,7 +43,7 @@ CTheme::CTheme()
 ,	m_d3dcTextFrame( DWCOLOR_BLACK )
 ,	m_d3dcButtonBkgr( DWCOLOR_BLACK )
 ,	m_d3dcButtonBolder( DWCOLOR_BLACK )
-,	m_d3dcButtonFrame( DWCOLOR_BLACK ) 
+,	m_d3dcButtonFrame( DWCOLOR_BLACK )
 ,	m_d3dcFont( DWCOLOR_BLACK )
 ,	m_d3dcHighLightFont( DWCOLOR_BLACK )
 ,	m_d3dcPushFont( DWCOLOR_BLACK )
@@ -53,7 +53,7 @@ CTheme::CTheme()
 ,	m_d3dcMenuItemFrame( DWCOLOR_BLACK )
 ,	m_d3dcChatMyFont( DWCOLOR_BLACK )
 ,	m_d3dcMsgFont( DWCOLOR_BLACK )
-,	m_d3dcMsgFontWarning( DWCOLOR_BLACK ) 
+,	m_d3dcMsgFontWarning( DWCOLOR_BLACK )
 ,	m_d3dcMsgFontEffect( DWCOLOR_BLACK )
 ,	m_d3dcMsgFontNotice( DWCOLOR_BLACK )
 ,	m_d3dcSBarPad( DWCOLOR_BLACK )
@@ -72,12 +72,12 @@ CTheme::CTheme()
 	m_dwStartTime			= 0;
 	m_dwEndTime				= 0;
 	m_bStartCameraWork		= FALSE;
-#endif 
+#endif
 
 }
 
 //---------------------------------------------------------------------------------------------
-// Destructor 
+// Destructor
 //---------------------------------------------------------------------------------------------
 CTheme::~CTheme()
 {
@@ -101,7 +101,7 @@ bool CTheme::CreateFont( CString strFontName, UINT nFontSize, CD3DFont*& pConnec
 {
 	CD3DFont* pNewFont( NULL );
 	pNewFont = new CD3DFont( strFontName, nFontSize, dwFlags );
-	FLERROR_ASSERT_LOG_RETURN( pNewFont, false, _T("[Theme] Failed to create font [ %s ]."), strFontName.GetString() );	
+	FLERROR_ASSERT_LOG_RETURN( pNewFont, false, _T("[Theme] Failed to create font [ %s ]."), strFontName.GetString() );
 
 	pNewFont->m_nOutLine	= nOutLine;
 	pNewFont->m_dwColor		= dwColor;
@@ -114,7 +114,7 @@ bool CTheme::CreateFont( CString strFontName, UINT nFontSize, CD3DFont*& pConnec
 	{
 		TCHAR szBuffer[256] = { NULL, };
 		_sntprintf_s(szBuffer, _countof(szBuffer), _TRUNCATE, _T("%s%d"), strFontName.GetString(), nFontSize );
-		
+
 		m_mapFont.SetAt( szBuffer, pNewFont );
 		strResultFontID = szBuffer;
 	}
@@ -139,29 +139,29 @@ bool CTheme::CreateFont( CString strFontName, UINT nFontSize, CD3DFont*& pConnec
 bool CTheme::InitFont( int nMainLanguage )
 {
 	LANG_DATA const * pLangData = CLangMan::GetInstance()->GetLangData( nMainLanguage );
-	FLERROR_ASSERT_LOG_RETURN( pLangData, false, _T("[Theme] Failed to read font info file.") );	
+	FLERROR_ASSERT_LOG_RETURN( pLangData, false, _T("[Theme] Failed to read font info file.") );
 
 	NEUZ_FONT NeuzFont = pLangData->stFont;
 
-	CreateFont( NeuzFont.vecFontInfo[0].szFont,	NeuzFont.vecFontInfo[0].dwFontSize,	m_pFontText,			_T("FontText"),				NeuzFont.vecFontInfo[0].nOutLine, NeuzFont.vecFontInfo[0].dwColor, NeuzFont.vecFontInfo[0].dwBgColor, NeuzFont.vecFontInfo[0].dwFlags );	
-	CreateFont( NeuzFont.vecFontInfo[1].szFont,	NeuzFont.vecFontInfo[1].dwFontSize,	m_pFontStatus,			_T("FontStatus"),			NeuzFont.vecFontInfo[1].nOutLine, NeuzFont.vecFontInfo[1].dwColor, NeuzFont.vecFontInfo[2].dwBgColor, NeuzFont.vecFontInfo[2].dwFlags );	
-	CreateFont( NeuzFont.vecFontInfo[4].szFont,	NeuzFont.vecFontInfo[4].dwFontSize,	m_pFontWorld,			_T("FontWorld"),			NeuzFont.vecFontInfo[4].nOutLine, NeuzFont.vecFontInfo[4].dwColor, NeuzFont.vecFontInfo[4].dwBgColor, NeuzFont.vecFontInfo[4].dwFlags );	
-	CreateFont( NeuzFont.vecFontInfo[5].szFont,	NeuzFont.vecFontInfo[5].dwFontSize,	m_pFontCaption,			_T("FontCaption"),			NeuzFont.vecFontInfo[5].nOutLine, NeuzFont.vecFontInfo[5].dwColor, NeuzFont.vecFontInfo[5].dwBgColor, NeuzFont.vecFontInfo[5].dwFlags );	
-	CreateFont( NeuzFont.vecFontInfo[6].szFont,	NeuzFont.vecFontInfo[6].dwFontSize,	m_pFontButton,			_T("FontButtom"),			NeuzFont.vecFontInfo[6].nOutLine, NeuzFont.vecFontInfo[6].dwColor, NeuzFont.vecFontInfo[6].dwBgColor, NeuzFont.vecFontInfo[6].dwFlags );	
-	CreateFont( NeuzFont.vecFontInfo[7].szFont,	NeuzFont.vecFontInfo[7].dwFontSize,	m_pFontSRMyGiuld,		_T("FontSRMyGuild"),		NeuzFont.vecFontInfo[7].nOutLine, NeuzFont.vecFontInfo[7].dwColor, NeuzFont.vecFontInfo[7].dwBgColor, NeuzFont.vecFontInfo[7].dwFlags );	
-	CreateFont( NeuzFont.vecFontInfo[8].szFont,	NeuzFont.vecFontInfo[8].dwFontSize,	m_pFontSRGiuld,			_T("FontSRGuild"),			NeuzFont.vecFontInfo[8].nOutLine, NeuzFont.vecFontInfo[8].dwColor, NeuzFont.vecFontInfo[8].dwBgColor, NeuzFont.vecFontInfo[8].dwFlags );	
-	CreateFont( NeuzFont.vecFontInfo[9].szFont,	NeuzFont.vecFontInfo[9].dwFontSize,	m_pFontGuildCombatText,	_T("FontGuildCombatText"),	NeuzFont.vecFontInfo[9].nOutLine, NeuzFont.vecFontInfo[9].dwColor, NeuzFont.vecFontInfo[9].dwBgColor, NeuzFont.vecFontInfo[9].dwFlags );	
+	CreateFont( NeuzFont.vecFontInfo[0].szFont,	NeuzFont.vecFontInfo[0].dwFontSize,	m_pFontText,			_T("FontText"),				NeuzFont.vecFontInfo[0].nOutLine, NeuzFont.vecFontInfo[0].dwColor, NeuzFont.vecFontInfo[0].dwBgColor, NeuzFont.vecFontInfo[0].dwFlags );
+	CreateFont( NeuzFont.vecFontInfo[1].szFont,	NeuzFont.vecFontInfo[1].dwFontSize,	m_pFontStatus,			_T("FontStatus"),			NeuzFont.vecFontInfo[1].nOutLine, NeuzFont.vecFontInfo[1].dwColor, NeuzFont.vecFontInfo[2].dwBgColor, NeuzFont.vecFontInfo[2].dwFlags );
+	CreateFont( NeuzFont.vecFontInfo[4].szFont,	NeuzFont.vecFontInfo[4].dwFontSize,	m_pFontWorld,			_T("FontWorld"),			NeuzFont.vecFontInfo[4].nOutLine, NeuzFont.vecFontInfo[4].dwColor, NeuzFont.vecFontInfo[4].dwBgColor, NeuzFont.vecFontInfo[4].dwFlags );
+	CreateFont( NeuzFont.vecFontInfo[5].szFont,	NeuzFont.vecFontInfo[5].dwFontSize,	m_pFontCaption,			_T("FontCaption"),			NeuzFont.vecFontInfo[5].nOutLine, NeuzFont.vecFontInfo[5].dwColor, NeuzFont.vecFontInfo[5].dwBgColor, NeuzFont.vecFontInfo[5].dwFlags );
+	CreateFont( NeuzFont.vecFontInfo[6].szFont,	NeuzFont.vecFontInfo[6].dwFontSize,	m_pFontButton,			_T("FontButtom"),			NeuzFont.vecFontInfo[6].nOutLine, NeuzFont.vecFontInfo[6].dwColor, NeuzFont.vecFontInfo[6].dwBgColor, NeuzFont.vecFontInfo[6].dwFlags );
+	CreateFont( NeuzFont.vecFontInfo[7].szFont,	NeuzFont.vecFontInfo[7].dwFontSize,	m_pFontSRMyGiuld,		_T("FontSRMyGuild"),		NeuzFont.vecFontInfo[7].nOutLine, NeuzFont.vecFontInfo[7].dwColor, NeuzFont.vecFontInfo[7].dwBgColor, NeuzFont.vecFontInfo[7].dwFlags );
+	CreateFont( NeuzFont.vecFontInfo[8].szFont,	NeuzFont.vecFontInfo[8].dwFontSize,	m_pFontSRGiuld,			_T("FontSRGuild"),			NeuzFont.vecFontInfo[8].nOutLine, NeuzFont.vecFontInfo[8].dwColor, NeuzFont.vecFontInfo[8].dwBgColor, NeuzFont.vecFontInfo[8].dwFlags );
+	CreateFont( NeuzFont.vecFontInfo[9].szFont,	NeuzFont.vecFontInfo[9].dwFontSize,	m_pFontGuildCombatText,	_T("FontGuildCombatText"),	NeuzFont.vecFontInfo[9].nOutLine, NeuzFont.vecFontInfo[9].dwColor, NeuzFont.vecFontInfo[9].dwBgColor, NeuzFont.vecFontInfo[9].dwFlags );
 
 	if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 	{
-		CreateFont( NeuzFont.vecFontInfo[3].szFont,	NeuzFont.vecFontInfo[3].dwFontSize,	m_pFontWndTitle,	_T("FontWndTitle"),			2, DWCOLOR_WHITE, D3DCOLOR_ARGB( 255, 217, 91, 51 ), NeuzFont.vecFontInfo[3].dwFlags );	
-		CreateFont( NeuzFont.vecFontInfo[0].szFont,	NeuzFont.vecFontInfo[0].dwFontSize,	m_pFontChat,		_T("FontChat"),				NeuzFont.vecFontInfo[0].nOutLine, DWCOLOR_BLACK, NeuzFont.vecFontInfo[0].dwBgColor, NeuzFont.vecFontInfo[0].dwFlags );	
+		CreateFont( NeuzFont.vecFontInfo[3].szFont,	NeuzFont.vecFontInfo[3].dwFontSize,	m_pFontWndTitle,	_T("FontWndTitle"),			2, DWCOLOR_WHITE, D3DCOLOR_ARGB( 255, 217, 91, 51 ), NeuzFont.vecFontInfo[3].dwFlags );
+		CreateFont( NeuzFont.vecFontInfo[0].szFont,	NeuzFont.vecFontInfo[0].dwFontSize,	m_pFontChat,		_T("FontChat"),				NeuzFont.vecFontInfo[0].nOutLine, DWCOLOR_BLACK, NeuzFont.vecFontInfo[0].dwBgColor, NeuzFont.vecFontInfo[0].dwFlags );
 	}
-	
+
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 	{
-		CreateFont( NeuzFont.vecFontInfo[3].szFont,	NeuzFont.vecFontInfo[3].dwFontSize,	m_pFontWndTitle,	_T("FontWndTitle"),			NeuzFont.vecFontInfo[3].nOutLine, NeuzFont.vecFontInfo[3].dwColor, NeuzFont.vecFontInfo[3].dwBgColor, NeuzFont.vecFontInfo[3].dwFlags );	
-		CreateFont( NeuzFont.vecFontInfo[0].szFont,	NeuzFont.vecFontInfo[0].dwFontSize,	m_pFontChat,		_T("FontChat"),				NeuzFont.vecFontInfo[0].nOutLine, NeuzFont.vecFontInfo[0].dwColor, NeuzFont.vecFontInfo[0].dwBgColor, NeuzFont.vecFontInfo[0].dwFlags );	
+		CreateFont( NeuzFont.vecFontInfo[3].szFont,	NeuzFont.vecFontInfo[3].dwFontSize,	m_pFontWndTitle,	_T("FontWndTitle"),			NeuzFont.vecFontInfo[3].nOutLine, NeuzFont.vecFontInfo[3].dwColor, NeuzFont.vecFontInfo[3].dwBgColor, NeuzFont.vecFontInfo[3].dwFlags );
+		CreateFont( NeuzFont.vecFontInfo[0].szFont,	NeuzFont.vecFontInfo[0].dwFontSize,	m_pFontChat,		_T("FontChat"),				NeuzFont.vecFontInfo[0].nOutLine, NeuzFont.vecFontInfo[0].dwColor, NeuzFont.vecFontInfo[0].dwBgColor, NeuzFont.vecFontInfo[0].dwFlags );
 	}
 
 	FLINFO_LOG( PROGRAM_NAME, "[Theme] Font creation complete" );
@@ -172,20 +172,20 @@ bool CTheme::InitFont( int nMainLanguage )
 //---------------------------------------------------------------------------------------------
 // LoadTheme ( load theme )
 // param	: pd3dDevice, lpszFileName
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CTheme::LoadTheme( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR lpszFileName)
 {
-	FLERROR_ASSERT_LOG_RETURN( pd3dDevice, FALSE, _T("[Theme] D3D device pointer is invalid.") );	
-	FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[Theme] File name pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN( pd3dDevice, FALSE, _T("[Theme] D3D device pointer is invalid.") );
+	FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[Theme] File name pointer is invalid.") );
 
 	m_pd3dDevice = pd3dDevice;
 
 	int nMainLanguage( g_xFlyffConfig->GetMainLanguage() );
-	
+
 	CScanner scanner;
 	if( FALSE == scanner.Load( MakePath( DIR_THEME, nMainLanguage,lpszFileName ) ) )
-		FLERROR_ASSERT_LOG_RETURN( NULL, FALSE, _T("[Theme] Failed to read theme file.") );	
+		FLERROR_ASSERT_LOG_RETURN( NULL, FALSE, _T("[Theme] Failed to read theme file.") );
 
 	scanner.GetToken(); // subject or FINISHED
 
@@ -204,7 +204,7 @@ BOOL CTheme::LoadTheme( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR lpszFileName)
 
 			m_texWallPaper.LoadTexture( m_pd3dDevice, MakePath( DIR_THEME , nMainLanguage, scanner.token ),		ITHEME_TEXTURE_KEYCOLOR_ );
 			m_texWndPaper.LoadTexture(	m_pd3dDevice, MakePath( DIR_THEME , nMainLanguage, "WindField.bmp" ),	ITHEME_TEXTURE_KEYCOLOR_ );
-		}	
+		}
 		else
 		if( scanner.Token == "m_dwWallPaperType" )
 		{
@@ -218,11 +218,11 @@ BOOL CTheme::LoadTheme( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR lpszFileName)
 	m_pGameGradeTexture = CWndBase::m_textureMng.AddTexture( m_pd3dDevice, MakePath( _T( DIR_THEME  ), nMainLanguage, _T( "GameGradeMark.bmp" ) ), ITHEME_TEXTURE_KEYCOLOR_ );
 
 	InitFont( nMainLanguage );
-	SetVersion( nMainLanguage ); 
+	SetVersion( nMainLanguage );
 
 #ifdef __FLYFF_INITPAGE_EXT
 	ReadTitleWorld();
-#endif 
+#endif
 
 	FLINFO_LOG( PROGRAM_NAME, "[Theme] Theme loading complete" );
 	return TRUE;
@@ -236,7 +236,7 @@ BOOL CTheme::SaveTheme(LPCTSTR lpszFileName)
 void CTheme::DeleteTheme()
 {
 	DeleteDeviceObjects();
-} 
+}
 HRESULT CTheme::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 {
 	m_pd3dDevice = pd3dDevice;
@@ -248,13 +248,13 @@ HRESULT CTheme::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 		pFont->InitDeviceObjects( pd3dDevice );
 	}
 
-	
+
 	return TRUE;//m_pFontGameTitle->InitDeviceObjects( pd3dDevice );
 }
 HRESULT CTheme::InvalidateDeviceObjects()
 {
 	HRESULT h = S_OK;
-    SAFE_RELEASE( m_pVBTexture );
+	SAFE_RELEASE( m_pVBTexture );
 	SAFE_RELEASE( m_pVBGauge );
 	POSITION pos = m_mapFont.GetStartPosition();
 	CString strFont; CD3DFont* pFont;
@@ -294,7 +294,7 @@ HRESULT CTheme::DeleteDeviceObjects()
 }
 HRESULT CTheme::RestoreDeviceObjects( )
 {
-	if( m_pVBTexture ) 
+	if( m_pVBTexture )
 		return S_OK;
 	POSITION pos = m_mapFont.GetStartPosition();
 	CString strFont; CD3DFont* pFont;
@@ -319,7 +319,7 @@ void CTheme::ReadTitleWorld()
 		{
 			if(!m_bLoadTerrainScript)
 				m_bLoadTerrainScript = prj.m_terrainMng.LoadScript("Terrain.script");
-			
+
 			if(m_bLoadTerrainScript)
 			{
 				if(m_pTitleWorld->InitDeviceObjects( m_pd3dDevice ) == S_OK)
@@ -340,7 +340,7 @@ void CTheme::ReadTitleWorld()
 						m_pGameGrade = CWndBase::m_textureMng.AddTexture( m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), _T( "gamegradetest.bmp" ) ), 0xffff00ff );
 						m_pAeonLogo = CWndBase::m_textureMng.AddTexture( m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), _T( "aeonsoftlogotest.bmp" ) ), 0xffff00ff );
 						m_pGalaLogo = CWndBase::m_textureMng.AddTexture( m_pd3dDevice, MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), _T( "galalogotest.bmp" ) ), 0xffff00ff );
-						
+
 						m_bRenderTitleWorld = TRUE;
 					}
 					else
@@ -442,7 +442,7 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 	viewport.MinZ   = 0.0f;
 	viewport.MaxZ   = 1.0f;
 
-	// Projection 
+	// Projection
 	FLOAT fAspect = (FLOAT)viewport.Width / (FLOAT)viewport.Height;
 	float fFov = D3DX_PI / 4.0f;
 	float fNear = CWorld::m_fNearPlane;
@@ -453,7 +453,7 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 	DWORD dwColor = CWorld::GetDiffuseColor();
 	p2DRender->m_pd3dDevice->Clear(0, NULL, D3DCLEAR_ZBUFFER | D3DCLEAR_TARGET, dwColor /*D3DCOLOR_ARGB( 255, 255, 255, 255 )*/, 1.0f, 0 ) ;
 
-	// Field output 
+	// Field output
 	if(m_pTitleWorld != NULL)
 	{
 		static const float START_X = 345.0f;
@@ -517,7 +517,7 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 			ptPos.y = 20;
 			m_pGameGrade->Render( p2DRender, ptPos, m_dwTexturAlpha2 );
 		}
-		if(m_pAeonLogo != NULL)	
+		if(m_pAeonLogo != NULL)
 		{
 			CPoint ptPos;
 			ptPos.x = (g_Option.m_nResWidth - 10) - m_pAeonLogo->m_size.cx;
@@ -543,7 +543,7 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 	texture.SetAutoFree( FALSE );
 	p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	CRect rectWindow = p2DRender->m_clipRect;
-	if( m_dwWallPaperType == WPT_STRETCH ) // Stretch whole 
+	if( m_dwWallPaperType == WPT_STRETCH ) // Stretch whole
 	{
 //sun: Wide and high resolution added
 		if(rectWindow.Width() == 1280 && (rectWindow.Height() == 720 || rectWindow.Height() == 768 || rectWindow.Height() == 800)) //Wide
@@ -566,7 +566,7 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 			case 1680:
 				rectWidth = 1400;
 				isWide = TRUE;
-			    break;
+				break;
 			}
 		}
 
@@ -587,14 +587,14 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 
 	}
 	else
-	if( m_dwWallPaperType == WPT_CENTER ) // Center align 
+	if( m_dwWallPaperType == WPT_CENTER ) // Center align
 	{
 		CPoint pt( ( rectWindow.Width() / 2 ) - ( texture.m_size.cx / 2 ), ( rectWindow.Height() / 2 ) - ( texture.m_size.cy / 2 ) );
 		p2DRender->m_pd3dDevice->Clear(0, NULL,  D3DCLEAR_TARGET, m_d3dcBackground, 1.0f, 0 ) ;
 		p2DRender->RenderTexture( pt, &texture );
 	}
 	else
-	if( m_dwWallPaperType == WPT_CENTERSTRETCH ) // Center stretch  
+	if( m_dwWallPaperType == WPT_CENTERSTRETCH ) // Center stretch
 	{
 		if(( (int) rectWindow.Width() - texture.m_size.cx ) < ( (int)rectWindow.Height() - texture.m_size.cy ) )
 		{
@@ -612,7 +612,7 @@ void CTheme::RenderDesktop( C2DRender* p2DRender )
 		p2DRender->RenderTexture( pt, &texture );
 	}
 	else
-	if( m_dwWallPaperType == WPT_TILE ) // Tile align 
+	if( m_dwWallPaperType == WPT_TILE ) // Tile align
 	{
 		FLOAT fu = (FLOAT)rectWindow.Width()  / texture.m_size.cx;
 		FLOAT fv = (FLOAT)rectWindow.Height() / texture.m_size.cy;
@@ -644,7 +644,7 @@ void CTheme::RenderGameGradeScreen( C2DRender* p2DRender )
 	texture.SetAutoFree( FALSE );
 	p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, FALSE );
 	CRect rectWindow = p2DRender->m_clipRect;
-	if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_STRETCH ) // Stretch whole 
+	if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_STRETCH ) // Stretch whole
 	{
 		if(rectWindow.Width() == 1280 && (rectWindow.Height() == 720 || rectWindow.Height() == 768 || rectWindow.Height() == 800)) //Wide
 		{
@@ -685,13 +685,13 @@ void CTheme::RenderGameGradeScreen( C2DRender* p2DRender )
 		p2DRender->m_pd3dDevice->Clear(0, NULL,  D3DCLEAR_TARGET, g_WndMng.m_Theme.m_d3dcBackground, 1.0f, 0 ) ;
 		p2DRender->RenderTexture( CPoint( xOffset, 0 ), &texture );
 	}
-	else if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_CENTER ) // Center align 
+	else if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_CENTER ) // Center align
 	{
 		CPoint pt( ( rectWindow.Width() / 2 ) - ( texture.m_size.cx / 2 ), ( rectWindow.Height() / 2 ) - ( texture.m_size.cy / 2 ) );
 		p2DRender->m_pd3dDevice->Clear(0, NULL,  D3DCLEAR_TARGET, g_WndMng.m_Theme.m_d3dcBackground, 1.0f, 0 ) ;
 		p2DRender->RenderTexture( pt, &texture );
 	}
-	else if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_CENTERSTRETCH ) // Center stretch  
+	else if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_CENTERSTRETCH ) // Center stretch
 	{
 		if(( (int) rectWindow.Width() - texture.m_size.cx ) < ( (int)rectWindow.Height() - texture.m_size.cy ) )
 		{
@@ -708,7 +708,7 @@ void CTheme::RenderGameGradeScreen( C2DRender* p2DRender )
 		p2DRender->m_pd3dDevice->Clear(0, NULL,  D3DCLEAR_TARGET, g_WndMng.m_Theme.m_d3dcBackground, 1.0f, 0 ) ;
 		p2DRender->RenderTexture( pt, &texture );
 	}
-	else if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_TILE ) // Tile align 
+	else if( g_WndMng.m_Theme.m_dwWallPaperType == WPT_TILE ) // Tile align
 	{
 		FLOAT fu = (FLOAT)rectWindow.Width()  / texture.m_size.cx;
 		FLOAT fv = (FLOAT)rectWindow.Height() / texture.m_size.cy;
@@ -741,7 +741,7 @@ void CTheme::RenderGameGradeMark( C2DRender* p2DRender, DWORD dwAlpha )
 void CTheme::GradationRect( C2DRender* p2DRender, CRect* pRect, DWORD dwColor1t, DWORD dwColor1b, DWORD dwColor2b, int nMidPercent )
 {
 	int nFirstHeight = pRect->Height() * nMidPercent / 100;
-	
+
 	CRect rect1 = *pRect; rect1.bottom = rect1.top + nFirstHeight;
 	CRect rect2 = *pRect; rect2.top    = rect2.top + nFirstHeight;
 
@@ -753,7 +753,7 @@ void CTheme::GradationRect( C2DRender* p2DRender, CRect* pRect, DWORD dwColor1t,
 //---------------------------------------------------------------------------------------------
 // Draw title text on window title bar ( with gradient )
 // param	: p2DRender, pRect, nX, nY, lpszTitle, dwColor
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CTheme::RenderWndBaseTitleBar( C2DRender* p2DRender, CRect* pRect, int nX, int nY, LPCTSTR lpszTitle, DWORD dwColor  )
 {
@@ -761,9 +761,9 @@ void CTheme::RenderWndBaseTitleBar( C2DRender* p2DRender, CRect* pRect, int nX, 
 	FLERROR_ASSERT_LOG_RETURN_VOID( pRect,		_T("[Theme] Rect pointer is invalid.") );
 	FLERROR_ASSERT_LOG_RETURN_VOID( lpszTitle,	_T("[Theme] Title pointer is invalid.") );
 
-	DWORD dwColor1 = D3DCOLOR_ARGB( 255, 255, 255, 255 );	
-	DWORD dwColor2 = D3DCOLOR_ARGB( 255, 150, 150, 150 );	
-	DWORD dwColor3 = D3DCOLOR_ARGB( 255, 230, 230, 230 );	
+	DWORD dwColor1 = D3DCOLOR_ARGB( 255, 255, 255, 255 );
+	DWORD dwColor2 = D3DCOLOR_ARGB( 255, 150, 150, 150 );
+	DWORD dwColor3 = D3DCOLOR_ARGB( 255, 230, 230, 230 );
 
 	GradationRect( p2DRender, pRect, dwColor1 ,dwColor2, dwColor3 );
 	p2DRender->TextOut( nX, nY, lpszTitle, dwColor);
@@ -773,7 +773,7 @@ void CTheme::RenderWndBaseTitleBar( C2DRender* p2DRender, CRect* pRect, int nX, 
 //---------------------------------------------------------------------------------------------
 // Draw title text on window title bar ( without gradient )
 // param	: p2DRender, nX, nY, lpszTitle, dwColor
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CTheme::RenderWndBaseTitleBar( C2DRender* p2DRender, int nX, int nY, LPCTSTR lpszTitle, DWORD dwColor  )
 {
@@ -803,8 +803,8 @@ void CTheme::RenderWndBaseFrame( C2DRender* p2DRender, CRect* pRect )
 
 		CRect rect, rectOrg = *pRect;
 		rectOrg += p2DRender->m_ptOrigin;
-		
-		
+
+
 		TEXTUREVERTEX* pVertices;
 		m_pVBTexture->Lock( 0, sizeof(TEXTUREVERTEX) * 24, (void**) &pVertices, 0 );
 
@@ -827,7 +827,7 @@ void CTheme::RenderWndBaseFrame( C2DRender* p2DRender, CRect* pRect )
 		SetTextureVertex( pVertices, (FLOAT)rect.right,  (FLOAT)rect.top,    texture. m_fuRT + 0.000001f, texture.m_fvRT + 0.000001f ); pVertices++;
 		SetTextureVertex( pVertices, (FLOAT)rect.left,   (FLOAT)rect.bottom, texture. m_fuLB + 0.000001f, texture.m_fvLB + 0.000001f ); pVertices++;
 		SetTextureVertex( pVertices, (FLOAT)rect.right,  (FLOAT)rect.bottom ,texture. m_fuRB + 0.000001f, texture.m_fvRB + 0.000001f ); pVertices++;
-		
+
 
 
 		texture	= m_texWndPaper;
@@ -845,11 +845,11 @@ void CTheme::RenderWndBaseFrame( C2DRender* p2DRender, CRect* pRect )
 		SetTextureVertex( pVertices, (FLOAT)rect.left,  (FLOAT)rect.top,    texture. m_fuLT + 0.000001f, texture.m_fvLT + 0.000001f ); pVertices++;
 		SetTextureVertex( pVertices, (FLOAT)rect.right, (FLOAT)rect.top,    texture. m_fuRT + 0.000001f, texture.m_fvRT + 0.000001f ); pVertices++;
 		SetTextureVertex( pVertices, (FLOAT)rect.left,  (FLOAT)rect.bottom ,texture. m_fuLB + 0.000001f, texture.m_fvLB + 0.000001f ); pVertices++;
-		
+
 		SetTextureVertex( pVertices, (FLOAT)rect.right,  (FLOAT)rect.top,    texture. m_fuRT + 0.000001f, texture.m_fvRT + 0.000001f ); pVertices++;
 		SetTextureVertex( pVertices, (FLOAT)rect.left,   (FLOAT)rect.bottom, texture. m_fuLB + 0.000001f, texture.m_fvLB + 0.000001f ); pVertices++;
 		SetTextureVertex( pVertices, (FLOAT)rect.right,  (FLOAT)rect.bottom ,texture. m_fuRB + 0.000001f, texture.m_fvRB + 0.000001f ); pVertices++;
-		
+
 
 
 		// vertical
@@ -868,11 +868,11 @@ void CTheme::RenderWndBaseFrame( C2DRender* p2DRender, CRect* pRect )
 		SetTextureVertex( pVertices, (FLOAT)rect.left,  (FLOAT)rect.top,    texture. m_fuLT + 0.000001f, texture.m_fvLT + 0.000001f ); pVertices++;
 		SetTextureVertex( pVertices, (FLOAT)rect.right, (FLOAT)rect.top,    texture. m_fuRT + 0.000001f, texture.m_fvRT + 0.000001f ); pVertices++;
 		SetTextureVertex( pVertices, (FLOAT)rect.left,  (FLOAT)rect.bottom ,texture. m_fuLB + 0.000001f, texture.m_fvLB + 0.000001f ); pVertices++;
-		
+
 		SetTextureVertex( pVertices, (FLOAT)rect.right,  (FLOAT)rect.top,    texture. m_fuRT + 0.000001f, texture.m_fvRT + 0.000001f ); pVertices++;
 		SetTextureVertex( pVertices, (FLOAT)rect.left,   (FLOAT)rect.bottom, texture. m_fuLB + 0.000001f, texture.m_fvLB + 0.000001f ); pVertices++;
 		SetTextureVertex( pVertices, (FLOAT)rect.right,  (FLOAT)rect.bottom ,texture. m_fuRB + 0.000001f, texture.m_fvRB + 0.000001f ); pVertices++;
-		
+
 
 
 		texture	= m_texWndPaper;
@@ -891,16 +891,16 @@ void CTheme::RenderWndBaseFrame( C2DRender* p2DRender, CRect* pRect )
 		SetTextureVertex( pVertices, (FLOAT)rect.left,  (FLOAT)rect.top,    texture. m_fuLT + 0.000001f, texture.m_fvLT + 0.000001f ); pVertices++;
 		SetTextureVertex( pVertices, (FLOAT)rect.right, (FLOAT)rect.top,    texture. m_fuRT + 0.000001f, texture.m_fvRT + 0.000001f ); pVertices++;
 		SetTextureVertex( pVertices, (FLOAT)rect.left,  (FLOAT)rect.bottom ,texture. m_fuLB + 0.000001f, texture.m_fvLB + 0.000001f ); pVertices++;
-		
+
 		SetTextureVertex( pVertices, (FLOAT)rect.right,  (FLOAT)rect.top,    texture. m_fuRT + 0.000001f, texture.m_fvRT + 0.000001f ); pVertices++;
 		SetTextureVertex( pVertices, (FLOAT)rect.left,   (FLOAT)rect.bottom, texture. m_fuLB + 0.000001f, texture.m_fvLB + 0.000001f ); pVertices++;
 		SetTextureVertex( pVertices, (FLOAT)rect.right,  (FLOAT)rect.bottom ,texture. m_fuRB + 0.000001f, texture.m_fvRB + 0.000001f ); pVertices++;
 
 
 
-		m_pVBTexture->Unlock(); 
+		m_pVBTexture->Unlock();
 
-		
+
 		p2DRender->m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_SELECTARG1 );
 		p2DRender->m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
 		p2DRender->m_pd3dDevice->SetTexture( 0, texture.m_pTexture );
@@ -911,7 +911,7 @@ void CTheme::RenderWndBaseFrame( C2DRender* p2DRender, CRect* pRect )
 	//
 	}
 	///////////////////////////////////////////////
-	// Border box 
+	// Border box
 	p2DRender->RenderRoundRect( *pRect, dwColor1 );
 	pRect->DeflateRect(1,1);
 	p2DRender->RenderRoundRect( *pRect, dwColor3 );
@@ -950,7 +950,7 @@ void CTheme::RenderWndBaseBkgr( C2DRender* p2DRender, CRect* pRect  )
 {
 	if( m_bNudeSkin  == FALSE )
 	{
-		// Border box 
+		// Border box
 		DWORD dwColor1t = D3DCOLOR_ARGB( 155, 100, 100, 100 );//D3DCOLOR_ARGB( 255, 250, 250, 255 );//
 		DWORD dwColor1b = D3DCOLOR_ARGB( 155,  70,  70,  70 );//D3DCOLOR_ARGB( 255, 200, 200, 210 );//
 		DWORD dwColor2b = D3DCOLOR_ARGB( 155,  43,  73, 45 );//D3DCOLOR_ARGB( 255, 143, 173, 245 );//
@@ -984,7 +984,7 @@ void CTheme::RenderWndEditFrame( C2DRender* p2DRender, CRect* pRect  )
 	DWORD dwColor1 = D3DCOLOR_ARGB( 255, 255, 255, 255 );//D3DCOLOR_ARGB(255,200,200,250);//
 	DWORD dwColor2 = D3DCOLOR_ARGB( 255, 200, 200, 200 );//D3DCOLOR_ARGB(255,150,150,200);//
 #endif // __IMPROVE_MAP_SYSTEM
-	
+
 	p2DRender->RenderRoundRect( *pRect, dwColor1 );
 	pRect->DeflateRect(1,1);
 	p2DRender->RenderFillRect( *pRect, dwColor2 );
@@ -1016,7 +1016,7 @@ DWORD CTheme::GetButtonFontColor( CWndButton* pWndButton  )
 	if( pWndButton->IsWindowEnabled() )
 	{
 		DWORD dwColor = pWndButton->GetFontColor();
-		
+
 		if( pWndButton->IsHighLight() )
 			dwColor = pWndButton->GetHighLightFontColor();
 
@@ -1040,7 +1040,7 @@ POINT CTheme::GetButtonTextPos( C2DRender* p2DRender, CWndButton* pWndButton  )
 //---------------------------------------------------------------------------------------------
 // Draw window button
 // param	: p2DRender, pRect, nX, nY, lpszTitle, dwColor
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CTheme::RenderWndButton( C2DRender* p2DRender, CWndButton* pWndButton  )
 {
@@ -1052,7 +1052,7 @@ void CTheme::RenderWndButton( C2DRender* p2DRender, CWndButton* pWndButton  )
 	BOOL		bEnable( pWndButton->IsWindowEnabled() );
 
 	DWORD 		dwStringColor( GetButtonFontColor( pWndButton ) );
-	DWORD 		dwStringShadowColor( pWndButton->GetShadowFontColor() ); 
+	DWORD 		dwStringShadowColor( pWndButton->GetShadowFontColor() );
 
 	if( pWndButton->m_pTexture )
 	{
@@ -1060,7 +1060,7 @@ void CTheme::RenderWndButton( C2DRender* p2DRender, CWndButton* pWndButton  )
 
 		switch( _GetContentState( CT_NEWUI_19 ) )
 		{
-		case CS_VER1 : 
+		case CS_VER1 :
 			//Use an image but the title must be forcibly output, by gmpbigsun( 20110620 )
 			if( FALSE == pWndButton->m_bForcedDrawTitle )
 				return;
@@ -1086,21 +1086,21 @@ void CTheme::RenderWndButton( C2DRender* p2DRender, CWndButton* pWndButton  )
 	{
 		CD3DFont* pOldFont = p2DRender->GetFont();
 		p2DRender->SetFont( CTheme::m_pFontButton );
-		
+
 		POINT pt = GetButtonTextPos( p2DRender, pWndButton );
 
 		if( FALSE == bPush )
 		{
 			if( bEnable )
 				p2DRender->TextOut( pt.x+1, pt.y+2, pWndButton->GetTitle(), dwStringShadowColor );
-			
+
 			p2DRender->TextOut( pt.x, pt.y+1, pWndButton->GetTitle(), dwStringColor );
 		}
 		else
 		{
 			if( bEnable )
 				p2DRender->TextOut( pt.x+3, pt.y+4, pWndButton->GetTitle(), dwStringShadowColor );
-			
+
 			p2DRender->TextOut( pt.x+2, pt.y+3, pWndButton->GetTitle(), dwStringColor );
 		}
 
@@ -1137,11 +1137,11 @@ void CTheme::RenderWndButton_4Texture( C2DRender* p2DRender, CWndButton* pWndBut
 
 	if( pWndButton->m_pTexture == FALSE )
 		return;
-	
+
 	CTexture* pTexture = pWndButton->m_pTexture;
 	CSize sizeOld = pTexture->m_size;
 	pTexture->m_size.cx /= 4;
-	
+
 	if( bEnable == FALSE )
 	{
 		pTexture->m_fuLT = ( (FLOAT) pTexture->m_size.cx / pTexture->m_sizePitch.cx ) * 3.0f;
@@ -1163,13 +1163,13 @@ void CTheme::RenderWndButton_4Texture( C2DRender* p2DRender, CWndButton* pWndBut
 		{
 			pTexture->m_fuLT = 0.0f;
 			pTexture->m_fvLT = 0.0f;
-			
+
 			pTexture->m_fuRT = (FLOAT) pTexture->m_size.cx / pTexture->m_sizePitch.cx;
 			pTexture->m_fvRT = 0.0f;
-			
+
 			pTexture->m_fuLB = 0.0f;
 			pTexture->m_fvLB = (FLOAT) pTexture->m_size.cy / pTexture->m_sizePitch.cy;
-			
+
 			pTexture->m_fuRB = (FLOAT) pTexture->m_size.cx / pTexture->m_sizePitch.cx;
 			pTexture->m_fvRB = (FLOAT) pTexture->m_size.cy / pTexture->m_sizePitch.cy;
 		}
@@ -1177,13 +1177,13 @@ void CTheme::RenderWndButton_4Texture( C2DRender* p2DRender, CWndButton* pWndBut
 		{
 			pTexture->m_fuLT = ( (FLOAT) pTexture->m_size.cx / pTexture->m_sizePitch.cx ) * 1.0f;
 			pTexture->m_fvLT = 0.0f;
-			
+
 			pTexture->m_fuRT = ( (FLOAT) pTexture->m_size.cx / pTexture->m_sizePitch.cx ) * 2.0f;
 			pTexture->m_fvRT = 0.0f;
-			
+
 			pTexture->m_fuLB = ( (FLOAT) pTexture->m_size.cx / pTexture->m_sizePitch.cx ) * 1.0f;
 			pTexture->m_fvLB = ( (FLOAT) pTexture->m_size.cy / pTexture->m_sizePitch.cy );
-			
+
 			pTexture->m_fuRB = ( (FLOAT) pTexture->m_size.cx / pTexture->m_sizePitch.cx ) * 2.0f;
 			pTexture->m_fvRB = (FLOAT) pTexture->m_size.cy / pTexture->m_sizePitch.cy;
 		}
@@ -1221,10 +1221,10 @@ void CTheme::RenderWndButton_6Texture( C2DRender* p2DRender, CWndButton* pWndBut
 		CTexture* pTexture = pWndButton->m_pTexture;
 		CSize sizeOld = pTexture->m_size;
 		pTexture->m_size.cx /= 6;
-		
+
 		if( bEnable == FALSE )
 		{
-			if( bPush == FALSE && nCheck == 0 ) 
+			if( bPush == FALSE && nCheck == 0 )
 			{
 				pTexture->m_fuLT = ( (FLOAT) pTexture->m_size.cx / pTexture->m_sizePitch.cx ) * 4.0f;
 				pTexture->m_fvLT = 0.0f;
@@ -1260,13 +1260,13 @@ void CTheme::RenderWndButton_6Texture( C2DRender* p2DRender, CWndButton* pWndBut
 			{
 				pTexture->m_fuLT = 0.0f;
 				pTexture->m_fvLT = 0.0f;
-				
+
 				pTexture->m_fuRT = (FLOAT) pTexture->m_size.cx / (FLOAT)pTexture->m_sizePitch.cx;
 				pTexture->m_fvRT = 0.0f;
-				
+
 				pTexture->m_fuLB = 0.0f;
 				pTexture->m_fvLB = (FLOAT) pTexture->m_size.cy / (FLOAT)pTexture->m_sizePitch.cy;
-				
+
 				pTexture->m_fuRB = (FLOAT) pTexture->m_size.cx / (FLOAT)pTexture->m_sizePitch.cx;
 				pTexture->m_fvRB = (FLOAT) pTexture->m_size.cy / (FLOAT)pTexture->m_sizePitch.cy;
 			}
@@ -1274,13 +1274,13 @@ void CTheme::RenderWndButton_6Texture( C2DRender* p2DRender, CWndButton* pWndBut
 			{
 				pTexture->m_fuLT = ( (FLOAT) pTexture->m_size.cx / pTexture->m_sizePitch.cx ) * 1.0f;
 				pTexture->m_fvLT = 0.0f;
-				
+
 				pTexture->m_fuRT = ( (FLOAT) pTexture->m_size.cx / pTexture->m_sizePitch.cx ) * 2.0f;
 				pTexture->m_fvRT = 0.0f;
-				
+
 				pTexture->m_fuLB = ( (FLOAT) pTexture->m_size.cx / pTexture->m_sizePitch.cx ) * 1.0f;
 				pTexture->m_fvLB = ( (FLOAT) pTexture->m_size.cy / pTexture->m_sizePitch.cy );
-				
+
 				pTexture->m_fuRB = ( (FLOAT) pTexture->m_size.cx / pTexture->m_sizePitch.cx ) * 2.0f;
 				pTexture->m_fvRB = (FLOAT) pTexture->m_size.cy / pTexture->m_sizePitch.cy;
 			}
@@ -1326,7 +1326,7 @@ void CTheme::RenderWndButton_6Texture( C2DRender* p2DRender, CWndButton* pWndBut
 //---------------------------------------------------------------------------------------------
 // Draw window check box button
 // param	: p2DRender, pWndButton
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CTheme::RenderWndButtonCheck( C2DRender* p2DRender, CWndButton* pWndButton  )
 {
@@ -1336,7 +1336,7 @@ void CTheme::RenderWndButtonCheck( C2DRender* p2DRender, CWndButton* pWndButton 
 	int		nFontHeight = pWndButton->GetFontHeight();
 	DWORD	dwColor		= GetButtonFontColor( pWndButton );
 
-	if( pWndButton->m_pTexture ) 
+	if( pWndButton->m_pTexture )
 	{
 		RenderWndButton_6Texture( p2DRender, pWndButton );
 		p2DRender->TextOut( pWndButton->m_pTexture->m_size.cx / 6 + 2, p2DRender->m_clipRect.Height() / 2 - nFontHeight / 2, pWndButton->GetTitle(), dwColor );
@@ -1348,7 +1348,7 @@ void CTheme::RenderWndButtonCheck( C2DRender* p2DRender, CWndButton* pWndButton 
 		BOOL  bEnable     = pWndButton->IsWindowEnabled();
 
 		p2DRender->RenderRect( CRect( 0, 0, 10, 10 ), dwColor );
-		if( pWndButton->GetCheck() ) 
+		if( pWndButton->GetCheck() )
 		{
 			p2DRender->RenderLine( CPoint( 2,  2), CPoint( 5, 8), dwColor );
 			p2DRender->RenderLine( CPoint( 2,  2), CPoint( 6, 8), dwColor );
@@ -1362,7 +1362,7 @@ void CTheme::RenderWndButtonCheck( C2DRender* p2DRender, CWndButton* pWndButton 
 //---------------------------------------------------------------------------------------------
 // Draw window radio button
 // param	: p2DRender, pWndButton
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CTheme::RenderWndButtonRadio( C2DRender* p2DRender, CWndButton* pWndButton  )
 {
@@ -1376,18 +1376,18 @@ void CTheme::RenderWndButtonRadio( C2DRender* p2DRender, CWndButton* pWndButton 
 
 	int nFontHeight( pWndButton->GetFontHeight() );
 
-	if( pWndButton->m_pTexture ) 
+	if( pWndButton->m_pTexture )
 	{
 		RenderWndButton_6Texture( p2DRender, pWndButton );
-		p2DRender->TextOut( pWndButton->m_pTexture->m_size.cx / 6 + 2, 
-							p2DRender->m_clipRect.Height() / 2 - nFontHeight / 2, 
+		p2DRender->TextOut( pWndButton->m_pTexture->m_size.cx / 6 + 2,
+							p2DRender->m_clipRect.Height() / 2 - nFontHeight / 2,
 							pWndButton->GetTitle(), dwColor );
 	}
 	else
 	{
 		CRect rect( 0, 0, 10, 10 );
 		p2DRender->RenderRoundRect( rect, dwColor );
-		if( pWndButton->GetCheck() ) 
+		if( pWndButton->GetCheck() )
 		{
 			rect.DeflateRect( 2, 2, 2, 2 );
 			p2DRender->RenderFillRect( rect, dwColor );
@@ -1426,7 +1426,7 @@ void CTheme::RenderWndTaskBar( C2DRender* p2DRender, CRect* pRect )
 	texture.m_fuRB = fu  ; texture.m_fvRB = fv  ;
 	p2DRender->RenderTexture( CPoint( 0, 0), &texture );
 
-	// Border box 
+	// Border box
 	/*
 	DWORD dwColor1t = D3DCOLOR_ARGB( 255,  91, 104, 205 );
 	DWORD dwColor2t = D3DCOLOR_ARGB( 255, 116, 128, 220 );
@@ -1442,7 +1442,7 @@ void CTheme::RenderWndTaskBar( C2DRender* p2DRender, CRect* pRect )
 
 
 	GradationRect( p2DRender, &rect, dwColor1 ,dwColor2, dwColor3, 40 );
-	
+
 	rect = *pRect;//GetWindowRect();
 	rect.DeflateRect( 3, 3);
 	rect.left = 65;
@@ -1461,7 +1461,7 @@ void CTheme::RenderWndMenu( C2DRender* p2DRender, CRect* pRect )
 	RenderWndBaseFrame( p2DRender, pRect );
 	/*
 	CRect rect = *pRect;
-	// Border box 
+	// Border box
 	p2DRender->RenderRoundRect( rect, D3DCOLOR_ARGB( 155, 100, 100, 200 ) );
 	rect.DeflateRect(1,1);
 	p2DRender->RenderRoundRect( rect, D3DCOLOR_ARGB( 155, 180, 180, 220 ) );
@@ -1494,10 +1494,10 @@ BOOL CTheme::MakeGaugeVertex( LPDIRECT3DDEVICE9 pd3dDevice, CRect* pRect, DWORD 
 	// Only 2 can be completed with the default pattern. If less than 2 the image may break, so return.
 	if( nWidth < 2 )
 		return FALSE;
-	
+
 	int nTileNum = 3;
 	int nVertexNum = 3 * 6;
-	
+
 	TEXTUREVERTEX2* pVertices,* pVertices_;
 	HRESULT hr = pVB->Lock( 0, sizeof(TEXTUREVERTEX2) * nVertexNum, (void**) &pVertices_, D3DLOCK_DISCARD );
 	if(hr != D3D_OK) return FALSE;
@@ -1505,7 +1505,7 @@ BOOL CTheme::MakeGaugeVertex( LPDIRECT3DDEVICE9 pd3dDevice, CRect* pRect, DWORD 
 		SIZE size = pTexture->m_size;//
 		SIZE sizePitch = pTexture->m_sizePitch;//
 		size.cx /= 3;
-		
+
 		pVertices = pVertices_;
 		for( int i = 0; i < nVertexNum; i++ )
 		{
@@ -1518,7 +1518,7 @@ BOOL CTheme::MakeGaugeVertex( LPDIRECT3DDEVICE9 pd3dDevice, CRect* pRect, DWORD 
 
 		left   = (FLOAT)( pt.x );
 		right  = (FLOAT)( pt.x + nTexWidth );
-			
+
 		pVertices->vec.x = (FLOAT)left - 0.5f;
 		pVertices->vec.y = (FLOAT)top - 0.5f;
 		pVertices->u = 0.0f;
@@ -1542,13 +1542,13 @@ BOOL CTheme::MakeGaugeVertex( LPDIRECT3DDEVICE9 pd3dDevice, CRect* pRect, DWORD 
 		pVertices->u = (FLOAT)size.cx / sizePitch.cx;
 		pVertices->v = 0.0f;
 		pVertices++;
-		
+
 		pVertices->vec.x = (FLOAT)left - 0.5f;
 		pVertices->vec.y = (FLOAT)bottom - 0.5f;
 		pVertices->u = 0.0f;
 		pVertices->v = (FLOAT)size.cy / sizePitch.cy;
 		pVertices++;
-		
+
 		pVertices->vec.x = (FLOAT)right - 0.5f;
 		pVertices->vec.y = (FLOAT)bottom - 0.5f;
 		pVertices->u = (FLOAT)size.cx / sizePitch.cx;
@@ -1556,40 +1556,40 @@ BOOL CTheme::MakeGaugeVertex( LPDIRECT3DDEVICE9 pd3dDevice, CRect* pRect, DWORD 
 		pVertices++;
 
 		//////////////////////////////////
-		
+
 		left   = (FLOAT)( pt.x + nTexWidth );
 		right  = (FLOAT)( pt.x + nTexWidth + ( ( nWidth - 2 ) * nTexWidth ) );
-		
+
 		pVertices->vec.x = (FLOAT)left - 0.5f;
 		pVertices->vec.y = (FLOAT)top - 0.5f;
 		pVertices->u = ( (FLOAT)size.cx / sizePitch.cx ) * 1.0f;
 		pVertices->v = 0.0f;
 		pVertices++;
-		
+
 		pVertices->vec.x = (FLOAT)right - 0.5f;
 		pVertices->vec.y = (FLOAT)top - 0.5f;
 		pVertices->u = ( (FLOAT)size.cx / sizePitch.cx ) * 2.0f;
 		pVertices->v = 0.0f;
 		pVertices++;
-		
+
 		pVertices->vec.x = (FLOAT)left - 0.5f;
 		pVertices->vec.y = (FLOAT)bottom - 0.5f;
 		pVertices->u = ( (FLOAT)size.cx / sizePitch.cx ) * 1.0f;
 		pVertices->v = ( (FLOAT)size.cy / sizePitch.cy ) * 1.0f;
 		pVertices++;
-		
+
 		pVertices->vec.x = (FLOAT)right - 0.5f;
 		pVertices->vec.y = (FLOAT)top - 0.5f;
 		pVertices->u = ( (FLOAT)size.cx / sizePitch.cx ) * 2.0f;
 		pVertices->v = 0.0f;
 		pVertices++;
-		
+
 		pVertices->vec.x = (FLOAT)left - 0.5f;
 		pVertices->vec.y = (FLOAT)bottom - 0.5f;
 		pVertices->u = ( (FLOAT)size.cx / sizePitch.cx ) * 1.0f;
 		pVertices->v = ( (FLOAT)size.cy / sizePitch.cy ) * 1.0f;
 		pVertices++;
-		
+
 		pVertices->vec.x = (FLOAT)right - 0.5f;
 		pVertices->vec.y = (FLOAT)bottom - 0.5f;
 		pVertices->u = ( (FLOAT)size.cx / sizePitch.cx ) * 2.0f;
@@ -1605,31 +1605,31 @@ BOOL CTheme::MakeGaugeVertex( LPDIRECT3DDEVICE9 pd3dDevice, CRect* pRect, DWORD 
 		pVertices->u = ( (FLOAT)size.cx / sizePitch.cx ) * 2.0f;
 		pVertices->v = 0.0f;//(FLOAT)size.cy / sizePitch.cy;
 		pVertices++;
-		
+
 		pVertices->vec.x = (FLOAT)right - 0.5f;
 		pVertices->vec.y = (FLOAT)top - 0.5f;
 		pVertices->u = ( (FLOAT)size.cx / sizePitch.cx ) * 3.0f;
 		pVertices->v = 0.0f;
 		pVertices++;
-		
+
 		pVertices->vec.x = (FLOAT)left - 0.5f;
 		pVertices->vec.y = (FLOAT)bottom - 0.5f;
 		pVertices->u = ( (FLOAT)size.cx / sizePitch.cx ) * 2.0f;
 		pVertices->v = ( (FLOAT)size.cy / sizePitch.cy ) * 1.0f;
 		pVertices++;
-		
+
 		pVertices->vec.x = (FLOAT)right - 0.5f;
 		pVertices->vec.y = (FLOAT)top - 0.5f;
 		pVertices->u = ( (FLOAT)size.cx / sizePitch.cx ) * 3.0f;
 		pVertices->v = 0.0f;
 		pVertices++;
-		
+
 		pVertices->vec.x = (FLOAT)left - 0.5f;
 		pVertices->vec.y = (FLOAT)bottom - 0.5f;
 		pVertices->u = ( (FLOAT)size.cx / sizePitch.cx ) * 2.0f;
 		pVertices->v = ( (FLOAT)size.cy / sizePitch.cy ) * 1.0f;
 		pVertices++;
-		
+
 		pVertices->vec.x = (FLOAT)right - 0.5f;
 		pVertices->vec.y = (FLOAT)bottom - 0.5f;
 		pVertices->u = ( (FLOAT)size.cx / sizePitch.cx ) * 3.0f;
@@ -1637,19 +1637,19 @@ BOOL CTheme::MakeGaugeVertex( LPDIRECT3DDEVICE9 pd3dDevice, CRect* pRect, DWORD 
 		pVertices++;
 
 	}
-	pVB->Unlock(); 
+	pVB->Unlock();
 	return TRUE;
-}				
+}
 void CTheme::RenderGauge( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER9 pVB, CTexture* pTexture )
 {
 	///////////////////////////////////////////////////////////////
 
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSU, 1 );
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSV, 1 );
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 
-	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );	
+	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 
 	pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 255, 0, 0, 0 ) );
@@ -1665,18 +1665,18 @@ void CTheme::RenderGauge( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER9 
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE );
-	
+
 	int nVertexNum = 3 * 6;
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetTexture( 0, pTexture->m_pTexture );
 	pd3dDevice->SetFVF( D3DFVF_TEXTUREVERTEX2 );
 	pd3dDevice->SetStreamSource( 0, pVB, 0,sizeof( TEXTUREVERTEX2 ) );
 	pd3dDevice->DrawPrimitive( D3DPT_TRIANGLELIST, 0, nVertexNum / 3 );
-}				
+}
 
 void CTheme::RenderGauge( C2DRender* p2DRender, CRect* pRect, DWORD dwColor, LPDIRECT3DVERTEXBUFFER9 pVB, CTexture* pTexture )
 {
-	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice; 
+	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
 	CPoint pt = pRect->TopLeft();
 	pt += p2DRender->m_ptOrigin;
 	CPoint ptCenter = pTexture->m_ptCenter;
@@ -1696,20 +1696,20 @@ void CTheme::RenderGauge( C2DRender* p2DRender, CRect* pRect, DWORD dwColor, LPD
 	// Only 2 can be completed with the default pattern. If less than 2 the image may break, so return.
 	if( nWidth < 2 )
 		return;
-	
+
 	int nTileNum = 3;
 	int nVertexNum = 3 * 6;
-	
+
 	TEXTUREVERTEX2* pVertices = NULL;
 	TEXTUREVERTEX2* pVertices_ = NULL;
 	HRESULT hr = pVB->Lock( 0, sizeof(TEXTUREVERTEX2) * nVertexNum, (void**) &pVertices_, D3DLOCK_DISCARD );
-	if(hr != D3D_OK) 
+	if(hr != D3D_OK)
 		return;
 
 	SIZE size = pTexture->m_size;//
 	SIZE sizePitch = pTexture->m_sizePitch;//
 	size.cx /= 3;
-	
+
 	pVertices = pVertices_;
 	for( int i = 0; i < nVertexNum; i++ )
 	{
@@ -1722,7 +1722,7 @@ void CTheme::RenderGauge( C2DRender* p2DRender, CRect* pRect, DWORD dwColor, LPD
 
 	left   = (FLOAT)( pt.x );
 	right  = (FLOAT)( pt.x + nTexWidth );
-	
+
 	pVertices->vec.x = left;
 	pVertices->vec.y = top - 0.5f;
 	pVertices->u = 0.0f;
@@ -1746,13 +1746,13 @@ void CTheme::RenderGauge( C2DRender* p2DRender, CRect* pRect, DWORD dwColor, LPD
 	pVertices->u = (FLOAT)size.cx / (FLOAT)sizePitch.cx;
 	pVertices->v = 0.0f;
 	pVertices++;
-	
+
 	pVertices->vec.x = left;
 	pVertices->vec.y = bottom - 0.5f;
 	pVertices->u = 0.0f;
 	pVertices->v = (FLOAT)size.cy / (FLOAT)sizePitch.cy;
 	pVertices++;
-	
+
 	pVertices->vec.x = right;
 	pVertices->vec.y = bottom - 0.5f;
 	pVertices->u = (FLOAT)size.cx / (FLOAT)sizePitch.cx;
@@ -1762,37 +1762,37 @@ void CTheme::RenderGauge( C2DRender* p2DRender, CRect* pRect, DWORD dwColor, LPD
 	//////////////////////////////////
 	left   = (FLOAT)( pt.x + nTexWidth );
 	right  = (FLOAT)( pt.x + nTexWidth + ( ( nWidth - 2 ) * nTexWidth ) );
-	
+
 	pVertices->vec.x = left ;
 	pVertices->vec.y = top - 0.5f;
 	pVertices->u = ( (FLOAT)size.cx / (FLOAT)sizePitch.cx ) * 1.0f;
 	pVertices->v = 0.0f;
 	pVertices++;
-	
+
 	pVertices->vec.x = right;
 	pVertices->vec.y = top - 0.5f;
 	pVertices->u = ( (FLOAT)size.cx / (FLOAT)sizePitch.cx ) * 2.0f;
 	pVertices->v = 0.0f;
 	pVertices++;
-	
+
 	pVertices->vec.x = left;
 	pVertices->vec.y = bottom - 0.5f;
 	pVertices->u = ( (FLOAT)size.cx / (FLOAT)sizePitch.cx ) * 1.0f;
 	pVertices->v = ( (FLOAT)size.cy / (FLOAT)sizePitch.cy ) * 1.0f;
 	pVertices++;
-	
+
 	pVertices->vec.x = right;
 	pVertices->vec.y = top - 0.5f;
 	pVertices->u = ( (FLOAT)size.cx / (FLOAT)sizePitch.cx ) * 2.0f;
 	pVertices->v = 0.0f;
 	pVertices++;
-	
+
 	pVertices->vec.x = left;
 	pVertices->vec.y = bottom - 0.5f;
 	pVertices->u = ( (FLOAT)size.cx / (FLOAT)sizePitch.cx ) * 1.0f;
 	pVertices->v = ( (FLOAT)size.cy / (FLOAT)sizePitch.cy ) * 1.0f;
 	pVertices++;
-	
+
 	pVertices->vec.x = right;
 	pVertices->vec.y = bottom - 0.5f;
 	pVertices->u = ( (FLOAT)size.cx / (FLOAT)sizePitch.cx ) * 2.0f;
@@ -1808,47 +1808,47 @@ void CTheme::RenderGauge( C2DRender* p2DRender, CRect* pRect, DWORD dwColor, LPD
 	pVertices->u = ( (FLOAT)size.cx / (FLOAT)sizePitch.cx ) * 2.0f;
 	pVertices->v = 0.0f;//(FLOAT)size.cy / sizePitch.cy;
 	pVertices++;
-	
+
 	pVertices->vec.x = right;
 	pVertices->vec.y = top - 0.5f;
 	pVertices->u = ( (FLOAT)size.cx / (FLOAT)sizePitch.cx ) * 3.0f;
 	pVertices->v = 0.0f;
 	pVertices++;
-	
+
 	pVertices->vec.x = left;
 	pVertices->vec.y = bottom - 0.5f;
 	pVertices->u = ( (FLOAT)size.cx / (FLOAT)sizePitch.cx ) * 2.0f;
 	pVertices->v = ( (FLOAT)size.cy / (FLOAT)sizePitch.cy ) * 1.0f;
 	pVertices++;
-	
+
 	pVertices->vec.x = right;
 	pVertices->vec.y = top - 0.5f;
 	pVertices->u = ( (FLOAT)size.cx / (FLOAT)sizePitch.cx ) * 3.0f;
 	pVertices->v = 0.0f;
 	pVertices++;
-	
+
 	pVertices->vec.x = left;
 	pVertices->vec.y = bottom - 0.5f;
 	pVertices->u = ( (FLOAT)size.cx / (FLOAT)sizePitch.cx ) * 2.0f;
 	pVertices->v = ( (FLOAT)size.cy / (FLOAT)sizePitch.cy ) * 1.0f;
 	pVertices++;
-	
+
 	pVertices->vec.x = right;
 	pVertices->vec.y = bottom - 0.5f;
 	pVertices->u = ( (FLOAT)size.cx / (FLOAT)sizePitch.cx ) * 3.0f;
 	pVertices->v = ( (FLOAT)size.cy / (FLOAT)sizePitch.cy ) * 1.0f;
 	pVertices++;
 
-	pVB->Unlock(); 
+	pVB->Unlock();
 
 	///////////////////////////////////////////////////////////////
 
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSU, 1 );
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSV, 1 );
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );		
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );		
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
 
-	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );	
+	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 
 	pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( 255, 0, 0, 0 ) );
@@ -1864,13 +1864,13 @@ void CTheme::RenderGauge( C2DRender* p2DRender, CRect* pRect, DWORD dwColor, LPD
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG2, D3DTA_DIFFUSE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_DISABLE );
 	pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE );
-	
+
 	pd3dDevice->SetVertexShader( NULL );
 	pd3dDevice->SetTexture( 0, pTexture->m_pTexture );
 	pd3dDevice->SetFVF( D3DFVF_TEXTUREVERTEX2 );
 	pd3dDevice->SetStreamSource( 0, pVB, 0,sizeof( TEXTUREVERTEX2 ) );
 	pd3dDevice->DrawPrimitive( D3DPT_TRIANGLELIST, 0, nVertexNum / 3 );
-}				
+}
 
 void CTheme::SetVersion(int Lang)
 {
@@ -1880,14 +1880,14 @@ void CTheme::SetVersion(int Lang)
 CD3DFont* CTheme::GetFont( const CString& strFontName )
 {
 	POSITION pos = m_mapFont.GetStartPosition();
-	CString strFont; 
+	CString strFont;
 	CD3DFont* pFont = NULL;
 	while(pos)
 	{
 		m_mapFont.GetNextAssoc( pos, strFont, (void*&)pFont );
 		if( strFont == strFontName )
 			return pFont;
-	}	
+	}
 
 	return NULL;
 }

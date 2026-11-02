@@ -24,11 +24,11 @@ CDPSrvr::CDPSrvr()
 	m_bCheckAddr	= true;
 	m_nMaxConn		=	MAX_CONN;
 	m_bReloadPro	= TRUE;
-	
+
 
 	memset( m_nIPCut, 0, sizeof( m_nIPCut ) );
 	m_nSizeofIPCut	= 0;
-	
+
 
 	ON_MSG( PACKETTYPE_ADD_ACCOUNT, OnAddAccount );
 	ON_MSG( PACKETTYPE_REMOVE_ACCOUNT, OnRemoveAccount );
@@ -64,7 +64,7 @@ void CDPSrvr::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/, DPI
 void CDPSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID idFrom )
 {
 	static size_t	nSize	= sizeof(DPID);
-	
+
 	LPBYTE lpBuffer		= (LPBYTE)lpMsg + nSize;
 	u_long uBufSize		= dwMsgSize - nSize;
 
@@ -104,7 +104,7 @@ void CDPSrvr::OnAddAccount( CAr & ar, DPID dpid1, DPID dpid2 )
 	BYTE	cbAccountFlag = 0;
 	int		fCheck = 0;
 
-	ar.ReadString( lpAddr, _countof( lpAddr ) );	
+	ar.ReadString( lpAddr, _countof( lpAddr ) );
 	ar.ReadString( lpszAccount, _countof( lpszAccount ) );
 	ar >> cbAccountFlag;
 
@@ -140,22 +140,22 @@ void CDPSrvr::OnAddAccount( CAr & ar, DPID dpid1, DPID dpid2 )
 			cbResult = ACCOUNT_EXTERNAL_ADDR;
 		}
 
-// 
+//
 	}
 
 	{
 		CMclAutoLock	Lock( m_csIPCut );
 		if( lpAddr[0] == '\0' || IsABClass(lpAddr) == TRUE )
-			cbResult = ACCOUNT_IPCUT_ADDR;	
+			cbResult = ACCOUNT_IPCUT_ADDR;
 
 		if( lpAddr[0] == '\0' )
 			FLERROR_LOG( PROGRAM_NAME, _T( "Not Addr : %s" ), lpAddr );
 	}
-	
-	// 2. MAX, duplicate check  
+
+	// 2. MAX, duplicate check
 	if( cbResult == ACCOUNT_CHECK_OK )
 	{
-		if( g_AccountMng.m_nCount < m_nMaxConn )	
+		if( g_AccountMng.m_nCount < m_nMaxConn )
 		{
 			cbResult = g_AccountMng.AddAccount( lpszAccount, dpid1, dpid2, &dwAuthKey, cbAccountFlag, fCheck, tmBirthDate, lpAddr );
 
@@ -171,7 +171,7 @@ void CDPSrvr::OnAddAccount( CAr & ar, DPID dpid1, DPID dpid2 )
 	OnAfterChecking( cbResult, lpszAccount, dpid1, dpid2, dwAuthKey, cbAccountFlag, 0, szCheck, szBak, nPermitip );
 }
 
-void CDPSrvr::OnAfterChecking( BYTE cbResult, LPCTSTR lpszAccount, DPID dpid1, DPID dpid2, 
+void CDPSrvr::OnAfterChecking( BYTE cbResult, LPCTSTR lpszAccount, DPID dpid1, DPID dpid2,
 							   DWORD dwAuthKey, BYTE cbAccountFlag, time_t /*lTimeSpan*/, const char* szCheck, const char* szBak, int nPermitip )
 {
 	if( cbResult == ACCOUNT_CHECK_OK )
@@ -209,10 +209,10 @@ void CDPSrvr::OnPing( CAr & /*ar*/, DPID dpid1, DPID dpid2 )
 }
 
 // bool CDPSrvr::LoadAddrPmttd( LPCTSTR lpszFileName )
-// 
-// 
+//
+//
 // 	CScanner s;
-// 
+//
 
 
 BOOL CDPSrvr::LoadIPCut( LPCSTR lpszFileName )
@@ -230,7 +230,7 @@ BOOL CDPSrvr::LoadIPCut( LPCSTR lpszFileName )
 		while( s.tok != FINISHED )
 		{
 			ZeroMemory( strABClass, sizeof( strABClass ) );
-			
+
 			GetABCClasstoString( s.Token, strABClass, m_nIPCut[m_nSizeofIPCut][0] );
 			s.GetToken();
 			s.GetToken();
@@ -239,7 +239,7 @@ BOOL CDPSrvr::LoadIPCut( LPCSTR lpszFileName )
 			int nFindLast = -1;
 			STRING2INT::iterator iFind = m_sIPCut.find( strABClass );
 			if( iFind != m_sIPCut.end() )
-			{	
+			{
 				const int nFind = iFind->second;
 				if( nFind >= MAX_IP )
 				{
@@ -265,7 +265,7 @@ BOOL CDPSrvr::LoadIPCut( LPCSTR lpszFileName )
 		}
 		return TRUE;
 	}
-	
+
 	return FALSE;
 }
 
@@ -308,7 +308,7 @@ void CDPSrvr::GetABCClasstoString( LPCSTR lpszIP, char * lpABClass, int &nCClass
 	nFindAB = strBuf1.Find( ".", nFindAB + 1 );
 	if( nFindAB == -1 )
 		AfxMessageBox( strBuf1 );
-	
+
 	memcpy( lpABClass, lpszIP, nFindAB );
 	nFindC = strBuf1.Find( ".", nFindAB + 1 );
 	if( nFindC == -1 )
@@ -369,19 +369,19 @@ void CDPSrvr::OnCloseExistingConnection( CAr & ar, DPID /*dpid1*/, DPID /*dpid2*
 }
 
 // Disconnect the currently connected account.
-// There are 2 connection cases. - Playing after connecting 
-//                           - Connecting process 
+// There are 2 connection cases. - Playing after connecting
+//                           - Connecting process
 void CDPSrvr::CloseExistingConnection( LPCTSTR lpszAccount, LONG lError )
 {
 	CMclAutoLock	Lock( g_AccountMng.m_AddRemoveLock );
 	CAccount* pAccount	= g_AccountMng.GetAccount( lpszAccount );
 	if( pAccount )
 	{
-		if( pAccount->m_fRoute )	// Playing after connecting 
+		if( pAccount->m_fRoute )	// Playing after connecting
 		{
 			g_dpDbSrvr.SendCloseExistingConnection( lpszAccount, lError );
 		}
-		else						// Connecting process 
+		else						// Connecting process
 		{
 			DestroyPlayer( pAccount->m_dpid1, pAccount->m_dpid2 );
 			g_AccountMng.RemoveAccount( pAccount->m_dpid1, pAccount->m_dpid2 );

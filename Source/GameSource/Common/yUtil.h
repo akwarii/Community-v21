@@ -9,16 +9,16 @@ class CFLASH
 	int		m_nAlphaAcc;
 	int     m_nTick;
 	DWORD	m_dwTime;
-	DWORD	m_dwEndTime;	
+	DWORD	m_dwEndTime;
 	DWORD	m_dwStopTime;
 	BOOL	m_bStopTime;
 	BOOL	m_bRunTime;
-	
-	
+
+
 public:
 	CFLASH();
 	~CFLASH();
-	
+
 	void	Init();
 	void    RenderFlash( C2DRender* p2DRender );
 	void	SetTime( DWORD dwStopTime, DWORD dwTime, BOOL bAction );

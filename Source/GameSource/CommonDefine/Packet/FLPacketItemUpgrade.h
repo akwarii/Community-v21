@@ -571,7 +571,7 @@ public:
 	DWORD	dwMainItemObjID;	// Item to apply to
 	BYTE	byIndex;			// Option index that was retried
 	DWORD	dwResult;			// Result value
-	
+
 	BYTE	byDummyIndex;								// Index of the retried option in the dummy data
 	RandomOptionExtensionVec	vecDummyRandomOption;	// Dummy data containing the retried option
 

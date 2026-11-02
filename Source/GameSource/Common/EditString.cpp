@@ -39,7 +39,7 @@ CEditString::CEditString()
 	m_sizeFont.cx = 12;
 	m_sizeFont.cy = 12;
 
-#endif 
+#endif
 }
 
 
@@ -54,7 +54,7 @@ CEditString::CEditString( const CString& stringSrc )
 
 {
 #ifdef __IMPROVE_MAP_SYSTEM
-	
+
 	PFONTCOLOR_EDITSTRING pFontColorEditString = g_WndFontColorManager->GetEditString();
 	SetColor( pFontColorEditString->m_stDefault.GetFontColor() );
 	SetStyle( 0 );
@@ -63,7 +63,7 @@ CEditString::CEditString( const CString& stringSrc )
 	m_sizeFont.cx = 12;
 	m_sizeFont.cy = 12;
 
-#endif 
+#endif
 }
 
 
@@ -105,7 +105,7 @@ CEditString::CEditString( TCHAR ch, int nRepeat )
 //---------------------------------------------------------------------------------------------
 // Constructor
 //---------------------------------------------------------------------------------------------
-CEditString::CEditString( LPCTSTR lpch, int nLength ) 
+CEditString::CEditString( LPCTSTR lpch, int nLength )
 :	CString( lpch, nLength )
 ,	m_pFont( NULL )
 ,	m_bWordAlign( TRUE )
@@ -124,7 +124,7 @@ CEditString::CEditString( LPCTSTR lpch, int nLength )
 //---------------------------------------------------------------------------------------------
 // Constructor
 //---------------------------------------------------------------------------------------------
-CEditString::CEditString( const unsigned char* psz ) 
+CEditString::CEditString( const unsigned char* psz )
 :	CString( psz )
 ,	m_pFont( NULL )
 ,	m_bWordAlign( TRUE )
@@ -162,7 +162,7 @@ CEditString::CEditString( LPCWSTR lpsz )
 //---------------------------------------------------------------------------------------------
 // Constructor
 //---------------------------------------------------------------------------------------------
-CEditString::CEditString( LPCSTR lpsz ) 
+CEditString::CEditString( LPCSTR lpsz )
 :	CString( lpsz )
 ,	m_pFont( NULL )
 ,	m_bWordAlign( TRUE )
@@ -225,24 +225,24 @@ void CEditString::Init( CD3DFont* pFont, CRect* pRect )
 //---------------------------------------------------------------------------------------------
 // Add String ( add a string )
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::AddString( LPCTSTR lpsz )
-{ 
+{
 	int nLine	= GetLineCount() - 1;
 	int nBegin	= GetLength();
 	int nEnd	= nBegin + _tcslen( lpsz );
 
-	*((CString*)this) += lpsz; 
+	*((CString*)this) += lpsz;
 
 	for( int i = nBegin; i < nEnd; i++ )
-		m_adwColor.SetAtGrow( i, GET_DEFAULT_FONTCOLOR ); 
+		m_adwColor.SetAtGrow( i, GET_DEFAULT_FONTCOLOR );
 
 	for( int i = nBegin; i < nEnd; i++ )
-		m_abyStyle.SetAtGrow( i, static_cast<BYTE>( DEFAULT_STYLE ) ); 
+		m_abyStyle.SetAtGrow( i, static_cast<BYTE>( DEFAULT_STYLE ) );
 
 	for( int i = nBegin; i < nEnd; i++ )
-		m_awCodePage.SetAtGrow( i, CODE_PAGE( DEFAULT_CODEPAGE ) ); 
+		m_awCodePage.SetAtGrow( i, CODE_PAGE( DEFAULT_CODEPAGE ) );
 
 	Align( m_pFont, nLine );
 }
@@ -251,24 +251,24 @@ void CEditString::AddString( LPCTSTR lpsz )
 //---------------------------------------------------------------------------------------------
 // Add String ( add a string )
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::AddString( LPCTSTR lpsz, DWORD dwColor )
-{ 
+{
 	int nLine	= GetLineCount() - 1;
 	int nBegin	= GetLength();
 	int nEnd	= nBegin + _tcslen( lpsz );
 
-	*((CString*)this) += lpsz; 
+	*((CString*)this) += lpsz;
 
 	for( int i = nBegin; i < nEnd; i++ )
-		m_adwColor.SetAtGrow( i, dwColor ); 
+		m_adwColor.SetAtGrow( i, dwColor );
 
 	for( int i = nBegin; i < nEnd; i++ )
-		m_abyStyle.SetAtGrow( i, static_cast<BYTE>( DEFAULT_STYLE ) ); 
+		m_abyStyle.SetAtGrow( i, static_cast<BYTE>( DEFAULT_STYLE ) );
 
 	for( int i = nBegin; i < nEnd; i++ )
-		m_awCodePage.SetAtGrow( i, CODE_PAGE( DEFAULT_CODEPAGE ) ); 
+		m_awCodePage.SetAtGrow( i, CODE_PAGE( DEFAULT_CODEPAGE ) );
 
 	Align( m_pFont, nLine );
 }
@@ -277,24 +277,24 @@ void CEditString::AddString( LPCTSTR lpsz, DWORD dwColor )
 //---------------------------------------------------------------------------------------------
 // Add String ( add a string )
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::AddString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle )
-{ 
+{
 	int nLine	= GetLineCount() - 1;
 	int nBegin	= GetLength();
 	int nEnd	= nBegin + _tcslen( lpsz );
 
-	*((CString*)this) += lpsz; 
+	*((CString*)this) += lpsz;
 
 	for( int i = nBegin; i < nEnd; i++ )
-		m_adwColor.SetAtGrow( i, dwColor ); 
+		m_adwColor.SetAtGrow( i, dwColor );
 
 	for( int i = nBegin; i < nEnd; i++ )
-		m_abyStyle.SetAtGrow( i, (BYTE)( dwStyle ) ); 
+		m_abyStyle.SetAtGrow( i, (BYTE)( dwStyle ) );
 
 	for( int i = nBegin; i < nEnd; i++ )
-		m_awCodePage.SetAtGrow( i, CODE_PAGE( DEFAULT_CODEPAGE ) ); 
+		m_awCodePage.SetAtGrow( i, CODE_PAGE( DEFAULT_CODEPAGE ) );
 
 	Align( m_pFont, nLine );
 }
@@ -303,24 +303,24 @@ void CEditString::AddString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle )
 //---------------------------------------------------------------------------------------------
 // Add String ( add a string )
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::AddString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WORD wCodePage )
-{ 
+{
 	int nLine	= GetLineCount() - 1;
 	int nBegin	= GetLength();
 	int nEnd	= nBegin + _tcslen( lpsz );
 
-	*((CString*)this) += lpsz; 
+	*((CString*)this) += lpsz;
 
 	for( int i = nBegin; i < nEnd; i++ )
-		m_adwColor.SetAtGrow( i, dwColor ); 
+		m_adwColor.SetAtGrow( i, dwColor );
 
 	for( int i = nBegin; i < nEnd; i++ )
-		m_abyStyle.SetAtGrow( i, (BYTE)( dwStyle ) ); 
+		m_abyStyle.SetAtGrow( i, (BYTE)( dwStyle ) );
 
 	for( int i = nBegin; i < nEnd; i++ )
-		m_awCodePage.SetAtGrow( i, CODE_PAGE( DEFAULT_CODEPAGE ) ); 
+		m_awCodePage.SetAtGrow( i, CODE_PAGE( DEFAULT_CODEPAGE ) );
 
 	Align( m_pFont, nLine );
 }
@@ -329,16 +329,16 @@ void CEditString::AddString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WORD wC
 //---------------------------------------------------------------------------------------------
 // Add String ( add a string )
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::AddString( char ch )
-{ 
+{
 	int nLine	= GetLineCount() - 1;
 
-	*((CString*)this) += ch; 
+	*((CString*)this) += ch;
 
-	m_adwColor.Add( GET_DEFAULT_FONTCOLOR ); 
-	m_abyStyle.Add( (BYTE)( static_cast<BYTE>( DEFAULT_STYLE ) ) ); 
+	m_adwColor.Add( GET_DEFAULT_FONTCOLOR );
+	m_abyStyle.Add( (BYTE)( static_cast<BYTE>( DEFAULT_STYLE ) ) );
 	m_awCodePage.Add( CODE_PAGE( DEFAULT_CODEPAGE ) );
 
 	Align( m_pFont, nLine );
@@ -348,16 +348,16 @@ void CEditString::AddString( char ch )
 //---------------------------------------------------------------------------------------------
 // Add String ( add a string )
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::AddString( char ch,	DWORD dwColor, DWORD dwStyle )
-{ 
+{
 	int nLine	= GetLineCount() - 1;
 
-	*((CString*)this) += ch; 
+	*((CString*)this) += ch;
 
-	m_adwColor.Add( dwColor ); 
-	m_abyStyle.Add( (BYTE)( static_cast<BYTE>( dwStyle ) ) ); 
+	m_adwColor.Add( dwColor );
+	m_abyStyle.Add( (BYTE)( static_cast<BYTE>( dwStyle ) ) );
 	m_awCodePage.Add( CODE_PAGE( DEFAULT_CODEPAGE ) );
 
 	Align( m_pFont, nLine );
@@ -367,16 +367,16 @@ void CEditString::AddString( char ch,	DWORD dwColor, DWORD dwStyle )
 //---------------------------------------------------------------------------------------------
 // Add String ( add a string )
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::AddString( char ch, DWORD dwColor, DWORD dwStyle, WORD wCodePage )
-{ 
+{
 	int nLine	= GetLineCount() - 1;
 
-	*((CString*)this) += ch; 
+	*((CString*)this) += ch;
 
-	m_adwColor.Add( dwColor ); 
-	m_abyStyle.Add( (BYTE)( dwStyle ) ); 
+	m_adwColor.Add( dwColor );
+	m_abyStyle.Add( (BYTE)( dwStyle ) );
 	m_awCodePage.Add( CODE_PAGE(wCodePage) );
 
 	Align( m_pFont, nLine );
@@ -386,7 +386,7 @@ void CEditString::AddString( char ch, DWORD dwColor, DWORD dwStyle, WORD wCodePa
 //---------------------------------------------------------------------------------------------
 // Add EditString ( add an edit string )
 // param	: string
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::AddEditString( const CEditString& string )
 {
@@ -394,7 +394,7 @@ void CEditString::AddEditString( const CEditString& string )
 	int nBegin	= GetLength();
 	int nEnd	= nBegin + string.GetLength();
 
-	*((CString*)this) += string; 
+	*((CString*)this) += string;
 
 	m_adwColor.Append( string.m_adwColor );
 	m_abyStyle.Append( string.m_abyStyle );
@@ -407,10 +407,10 @@ void CEditString::AddEditString( const CEditString& string )
 //---------------------------------------------------------------------------------------------
 // Add ParseString ( add a parse string )
 // param	: lpsz
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::AddParsingString( LPCTSTR lpsz )
-{ 
+{
  	int nLine = GetLineCount() - 1;
 
 	ParsingString( lpsz, GET_DEFAULT_FONTCOLOR, DEFAULT_STYLE, CODE_PAGE( DEFAULT_CODEPAGE ),(CString&)*this, m_adwColor, m_abyStyle, m_awCodePage, DEFAULT_PSTYLE );
@@ -421,10 +421,10 @@ void CEditString::AddParsingString( LPCTSTR lpsz )
 //---------------------------------------------------------------------------------------------
 // Add ParseString ( add a parse string )
 // param	: lpsz
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::AddParsingString( LPCTSTR lpsz, DWORD dwColor )
-{ 
+{
  	int nLine = GetLineCount() - 1;
 
 	ParsingString( lpsz, dwColor, DEFAULT_STYLE, CODE_PAGE( DEFAULT_CODEPAGE ),(CString&)*this, m_adwColor, m_abyStyle, m_awCodePage, DEFAULT_PSTYLE );
@@ -435,10 +435,10 @@ void CEditString::AddParsingString( LPCTSTR lpsz, DWORD dwColor )
 //---------------------------------------------------------------------------------------------
 // Add ParseString ( add a parse string )
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::AddParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle )
-{ 
+{
  	int nLine = GetLineCount() - 1;
 
 	ParsingString( lpsz, dwColor, dwStyle, CODE_PAGE( DEFAULT_CODEPAGE ),(CString&)*this, m_adwColor, m_abyStyle, m_awCodePage, DEFAULT_PSTYLE );
@@ -449,10 +449,10 @@ void CEditString::AddParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle )
 //---------------------------------------------------------------------------------------------
 // Add ParseString ( add a parse string )
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::AddParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WORD wCodePage, DWORD dwPStyle )
-{ 
+{
  	int nLine = GetLineCount() - 1;
 
 	ParsingString( lpsz, dwColor, dwStyle, CODE_PAGE(wCodePage),(CString&)*this, m_adwColor, m_abyStyle, m_awCodePage, dwPStyle );
@@ -469,13 +469,13 @@ void CEditString::AddParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, 
 //---------------------------------------------------------------------------------------------
 // Set String ( set a string )
 // param	: string
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::SetString( LPCTSTR lpsz )
-{ 
+{
 	Empty();
 
-	*((CString*)this) = lpsz; 
+	*((CString*)this) = lpsz;
 
 	SetColor( GET_DEFAULT_FONTCOLOR );
 	SetStyle( DEFAULT_STYLE );
@@ -488,13 +488,13 @@ void CEditString::SetString( LPCTSTR lpsz )
 //---------------------------------------------------------------------------------------------
 // Set String ( set a string )
 // param	: string, dwColor
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::SetString( LPCTSTR lpsz, DWORD dwColor )
-{ 
+{
 	Empty();
 
-	*((CString*)this) = lpsz; 
+	*((CString*)this) = lpsz;
 
 	SetColor( dwColor );
 	SetStyle( DEFAULT_STYLE );
@@ -507,13 +507,13 @@ void CEditString::SetString( LPCTSTR lpsz, DWORD dwColor )
 //---------------------------------------------------------------------------------------------
 // Set String ( set a string )
 // param	: string, dwColor
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::SetString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle )
-{ 
+{
 	Empty();
 
-	*((CString*)this) = lpsz; 
+	*((CString*)this) = lpsz;
 
 	SetColor( dwColor );
 	SetStyle( dwStyle );
@@ -526,13 +526,13 @@ void CEditString::SetString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle )
 //---------------------------------------------------------------------------------------------
 // Set String ( set a string )
 // param	: string
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::SetString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WORD wCodePage )
-{ 
+{
 	Empty();
 
-	*((CString*)this) = lpsz; 
+	*((CString*)this) = lpsz;
 
 	SetColor( dwColor );
 	SetStyle( dwStyle );
@@ -545,13 +545,13 @@ void CEditString::SetString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WORD wC
 //---------------------------------------------------------------------------------------------
 // Set String ( set a string )
 // param	: lpsz
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::SetString( char* lpsz )
 {
 	Empty();
 
-	*((CString*)this) = lpsz; 
+	*((CString*)this) = lpsz;
 
 	SetColor( GET_DEFAULT_FONTCOLOR );
 	SetStyle( DEFAULT_STYLE );
@@ -564,13 +564,13 @@ void CEditString::SetString( char* lpsz )
 //---------------------------------------------------------------------------------------------
 // Set String ( set a string )
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::SetString( char* lpsz, DWORD dwColor , DWORD dwStyle, WORD wCodePage )
 {
 	Empty();
 
-	*((CString*)this) = lpsz; 
+	*((CString*)this) = lpsz;
 
 	SetColor( dwColor );
 	SetStyle( dwStyle );
@@ -583,10 +583,10 @@ void CEditString::SetString( char* lpsz, DWORD dwColor , DWORD dwStyle, WORD wCo
 //---------------------------------------------------------------------------------------------
 // Set ParseString ( set a parse string )
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::SetParsingString( LPCTSTR lpsz )
-{ 
+{
 	Empty();
 
 	ParsingString( lpsz, GET_DEFAULT_FONTCOLOR, DEFAULT_STYLE, CODE_PAGE( DEFAULT_CODEPAGE ), (CString&)*this, m_adwColor, m_abyStyle, m_awCodePage, DEFAULT_PSTYLE );
@@ -598,10 +598,10 @@ void CEditString::SetParsingString( LPCTSTR lpsz )
 //---------------------------------------------------------------------------------------------
 // Set ParseString ( set a parse string )
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::SetParsingString( LPCTSTR lpsz, DWORD dwColor )
-{ 
+{
 	Empty();
 
 	ParsingString( lpsz, dwColor, DEFAULT_STYLE, CODE_PAGE( DEFAULT_CODEPAGE ), (CString&)*this, m_adwColor, m_abyStyle, m_awCodePage, DEFAULT_PSTYLE );
@@ -613,10 +613,10 @@ void CEditString::SetParsingString( LPCTSTR lpsz, DWORD dwColor )
 //---------------------------------------------------------------------------------------------
 // Set ParseString ( set a parse string )
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::SetParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WORD wCodePage, DWORD dwPStyle )
-{ 
+{
 	Empty();
 
 	ParsingString( lpsz, dwColor, dwStyle, CODE_PAGE(wCodePage), (CString&)*this, m_adwColor, m_abyStyle, m_awCodePage, dwPStyle );
@@ -629,10 +629,10 @@ void CEditString::SetParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, 
 //---------------------------------------------------------------------------------------------
 // Set ParseString ( set a parse string )
 // param	: ...
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::SetParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WORD wCodePage, DWORD dwPStyle, BOOL bNoInitAlign )
-{ 
+{
 	Empty();
 
 	ParsingString( lpsz, dwColor, dwStyle, CODE_PAGE(wCodePage), (CString&)*this, m_adwColor, m_abyStyle, m_awCodePage, dwPStyle );
@@ -645,13 +645,13 @@ void CEditString::SetParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, 
 //---------------------------------------------------------------------------------------------
 // Set Edit String ( set an edit string )
 // param	: string
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CEditString::SetEditString( const CEditString& string )
 {
 	Empty();
 
-	*((CString*)this) = string; 
+	*((CString*)this) = string;
 
 	m_adwColor.RemoveAll();
 	m_adwColor.Append( string.m_adwColor );
@@ -811,8 +811,8 @@ void CEditString::GetTextFormat( CString& str )
 				{
 					CString strColor;
 					strColor.Format( "#c%x", dwColor );
-					
-					str += strColor;	
+
+					str += strColor;
 					nColorMarkCnt++;
 				}
 
@@ -845,14 +845,14 @@ void CEditString::GetTextFormat( CString& str )
 					str += "#nb";
 					nBMarkCnt--;
 				}
-				
+
 				if( dwStyleB & ESSTY_BOLD )
 				{
 					str += "#b";
 					nBMarkCnt++;
 				}
 			}
-			
+
 			if( dwStyleS != dwOldStyleS )
 			{
 				if( nSMarkCnt )
@@ -860,14 +860,14 @@ void CEditString::GetTextFormat( CString& str )
 					str += "#ns";
 					nSMarkCnt--;
 				}
-				
+
 				if( dwStyleS & ESSTY_STRIKETHROUGH )
 				{
 					str += "#s";
 					nSMarkCnt++;
 				}
 			}
-			
+
 			str += CString::GetAt(i);
 
 			dwOldColor = dwColor;
@@ -890,7 +890,7 @@ void CEditString::GetTextFormat( CString& str )
 			str += "#nb";
 
 		if( nUMarkCnt )
-			str += "#nu";	
+			str += "#nu";
 #ifdef __HYPERLINK_ITEM16
 		if( nHIMarkCnt )
 			str += "$ni";
@@ -910,7 +910,7 @@ void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WOR
 	CString strTemp;
 	TCHAR szColor[9];
 	int nLen = strlen( lpsz );
-	
+
 	for( int i = 0; i < nLen; i++ )
 	{
 		if( lpsz[ i ] == '#' ) // Recognition code
@@ -965,33 +965,33 @@ void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WOR
 						break;
 
 					if( dwPStyle & PS_USE_MACRO )
-					{						
+					{
 						memcpy( szColor, &lpsz[ i ], 4 );
 						szColor[ 4 ] = 0;
 						wCurCodePage = CODE_PAGE( atoi( szColor ) );
 					}
 					i += 3;
-				}				
+				}
 				break;
 			case 'n':
 				if( ++i >= nLen )
 					break;
 
 				if( dwPStyle & PS_USE_MACRO )
-				{					
+				{
 					switch( lpsz[ i ] )
 					{
 					case 'c':
 						dwCurColor = dwColor;
 						break;
 					case 'b':
-						dwCurStyle &= ~ESSTY_BOLD; 
+						dwCurStyle &= ~ESSTY_BOLD;
 						break;
 					case 'u':
-						dwCurStyle &= ~ESSTY_UNDERLINE; 
+						dwCurStyle &= ~ESSTY_UNDERLINE;
 						break;
 					case 's':
-						dwCurStyle &= ~ESSTY_STRIKETHROUGH; 
+						dwCurStyle &= ~ESSTY_STRIKETHROUGH;
 						break;
 					case 'l':
 						wCurCodePage = wCodePage;
@@ -1005,7 +1005,7 @@ void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WOR
 					// Insert the # code
 					strTemp += lpsz[ i - 1 ];
 					adwColor.Add( dwCurColor );
-					abyStyle.Add( (BYTE)( dwCurStyle ) );			
+					abyStyle.Add( (BYTE)( dwCurStyle ) );
 					awCodePage.Add( (WORD)( wCurCodePage ) );
 					// Insert the next character.
 					strTemp += lpsz[ i ];
@@ -1045,7 +1045,7 @@ void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WOR
 						szColor[ 8 ] = 0;
 						szMasterID[ 8 ] = 0;
 						szItemID[ 4 ] = 0;
-						
+
 
 						if( dwPStyle & PS_REALADDING_CHATWND )
 						{
@@ -1064,7 +1064,7 @@ void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WOR
 							DWORD key = ( tmp << 16 ) | 0; // For now only one per line ( line number | order )
 							pWndChat->m_cHyperLinkItems.insert( HyperLinkItemContainer::value_type( key, kReceData ) );
 						}
-			
+
 						DWORDLONG dwlNumber = 0;
 						DWORD dwMulCnt = 0;
 						CHAR cVal;
@@ -1093,14 +1093,14 @@ void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WOR
 					}
 
 					if( dwPStyle & PS_USE_MACRO )
-					{					
+					{
 						switch( lpsz[ i ] )
 						{
 						case 'i':
 							{
 								dwCurColor = dwColor;
 								dwCurStyle &= ~ESSTY_BOLD;
-								dwCurStyle &= ~ESSTY_HYPERLINK_ITEM; 
+								dwCurStyle &= ~ESSTY_HYPERLINK_ITEM;
 								break;
 							}
 						}
@@ -1116,7 +1116,7 @@ void CEditString::ParsingString( LPCTSTR lpsz, DWORD dwColor, DWORD dwStyle, WOR
 			}
 		}
 #endif // __HYPERLINK_ITEM16
-		else 
+		else
 		{
 			if( lpsz[ i ] == '\\' && lpsz[ i+1 ] == 'n' )
 			{
@@ -1193,7 +1193,7 @@ int CEditString::DeleteLine( int nBeginLine, int nCount )
 	m_adwColor.RemoveAt( nBeginOffset, nLengthCount );
 	m_abyStyle.RemoveAt( nBeginOffset, nLengthCount );
 	m_awCodePage.RemoveAt( nBeginOffset, nLengthCount );
-	m_adwLineOffset.RemoveAt( nBeginLine, nCount ); 
+	m_adwLineOffset.RemoveAt( nBeginLine, nCount );
 
 	for( int j = nBeginLine; j < m_adwLineOffset.GetSize(); j++ )
 	{
@@ -1265,13 +1265,13 @@ void CEditString::Align( CD3DFont* pFont, int nBeginLine )
 	{
 		nOffset = GetLineOffset( nBeginLine );
 		//  If the line offset value is abnormal
-		if( nOffset < 0 || nOffset >= nLength ) 
+		if( nOffset < 0 || nOffset >= nLength )
 			FLERROR_LOG( PROGRAM_NAME, _T( "pos = %c, LineCount = %d, Length = %d" ), nOffset, GetLineCount(), nLength );
 	}
-	char chr = 0; 
+	char chr = 0;
 	int nLineHeight = sizeString.cy;
 	LPCTSTR lpszString = *this;
-	CSize sizeTemp;	
+	CSize sizeTemp;
 	CString strAdd;
 	int nSpace = 0;
 	int nOffAdd = 0;
@@ -1301,7 +1301,7 @@ void CEditString::Align( CD3DFont* pFont, int nBeginLine )
 		sizeTemp = CSize( 0, 0 );
 		strAdd.Empty();
 		nSpace = 0;
-		do 
+		do
 		{
 			nOffAdd = 0;
 			chr = GetAt( nOffset + nOffAdd );
@@ -1327,12 +1327,12 @@ void CEditString::Align( CD3DFont* pFont, int nBeginLine )
 				CSize sizeAdd;
 				pFont->GetTextExtent( strAdd, &sizeAdd );
 				sizeTemp.cx += sizeAdd.cx;
-				if( strAdd[ 0 ] != ' ' && sizeTemp.cx > nWidth ) 
+				if( strAdd[ 0 ] != ' ' && sizeTemp.cx > nWidth )
 				{
 					if( bWordAlign && nSpace )
 						nOffset = nSpace;
 					break;
-				}		
+				}
 				else
 				{
 					strTemp += strAdd;
@@ -1343,18 +1343,18 @@ void CEditString::Align( CD3DFont* pFont, int nBeginLine )
 		} while( nOffset < nLength && chr != '\0' && chr != '\n' );
 
 		sizeString.cy += nLineHeight;
-	} 
+	}
 	while( chr != '\0' && nOffset < nLength );
 }
 
 
-DWORD CEditString::GetLineCount() 
+DWORD CEditString::GetLineCount()
 {
 	return (DWORD) m_adwLineOffset.GetSize();//- 1;
 }
-DWORD CEditString::GetLineOffset( DWORD dwLine ) 
+DWORD CEditString::GetLineOffset( DWORD dwLine )
 {
-	if ( dwLine >= (DWORD)m_adwLineOffset.GetSize() ) 
+	if ( dwLine >= (DWORD)m_adwLineOffset.GetSize() )
 		return GetLength();
 	if ( dwLine < 0 ) return 0;
 	return m_adwLineOffset[ dwLine ];
@@ -1363,13 +1363,13 @@ void CEditString::GetLine( DWORD dwLine, CHAR* szStr )
 {
 	CString retval = _T("");
 
-	if( dwLine >= 0 && dwLine < GetLineCount() ) 
+	if( dwLine >= 0 && dwLine < GetLineCount() )
 	{
 		LONG begin = GetLineOffset( dwLine );
 		LONG size;
-		if( dwLine < GetLineCount() ) 
+		if( dwLine < GetLineCount() )
 			size = GetLineOffset( dwLine + 1 ) - begin ;//- 1;
-		else 
+		else
 			size = GetLength() - begin;
 
 		PCXSTR pData = GetString();
@@ -1383,15 +1383,15 @@ CString CEditString::GetLine(DWORD dwLine)
 {
 	CString retval = _T("");
 
-	if( dwLine >= 0 && dwLine < GetLineCount() ) 
+	if( dwLine >= 0 && dwLine < GetLineCount() )
 	{
 		LONG begin = GetLineOffset( dwLine );
 		LONG size;
-		if( dwLine < GetLineCount() ) 
+		if( dwLine < GetLineCount() )
 			size = GetLineOffset( dwLine + 1 ) - begin ;//- 1;
-		else 
+		else
 			size = GetLength() - begin;
-		retval = Mid( begin, size ); 
+		retval = Mid( begin, size );
 	}
 	return retval;
 }
@@ -1417,16 +1417,16 @@ CString CEditString::GetLine( DWORD dwLine, int& rnLineStartPosition )
 CEditString CEditString::GetEditString( DWORD dwLine )
 {
 	CEditString retval = _T("");
-	
-	if( dwLine >= 0 && dwLine < GetLineCount() ) 
+
+	if( dwLine >= 0 && dwLine < GetLineCount() )
 	{
 		LONG begin = GetLineOffset( dwLine );
 		LONG size;
-		if( dwLine < GetLineCount() ) 
+		if( dwLine < GetLineCount() )
 			size = GetLineOffset( dwLine + 1 ) - begin;
-		else 
+		else
 			size = GetLength() - begin;
-		retval = Mid( begin, size ); 
+		retval = Mid( begin, size );
 		for( int i = 0; i < size; i++ )
 		{
 			retval.m_adwColor[ i ] = m_adwColor[ begin + i ];
@@ -1442,7 +1442,7 @@ DWORD CEditString::OffsetToLine(DWORD dwOffset)
 
 	DWORD dwLineCount = GetLineCount();
 
-	for(DWORD i = 0; i < dwLineCount; i++) 
+	for(DWORD i = 0; i < dwLineCount; i++)
 	{
 		DWORD dwBegin = GetLineOffset( i );
 		DWORD dwNext = GetLineOffset( i + 1 );

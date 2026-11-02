@@ -110,7 +110,7 @@ public:
 	u_long	GetResult( void );
 
 	time_t	GetNextBegin( void );
-	
+
 protected:
 	void	SetNextBegin( void );
 	void	SortDeposit( void );
@@ -126,7 +126,7 @@ protected:
 
 	// Script
 	struct	sProperty
-		{	
+		{
 			int		nDayOfWeek;		// Start day of week
 			int		nHour;		// Start time
 			time_t	tCandidacy;		// Candidacy period
@@ -141,7 +141,7 @@ protected:
 };
 
 // Functor for comparing bids between candidates
-/* C++ 17 
+/* C++ 17
 struct	DepositCompare:
 	public binary_function<SPC, SPC, bool>	{
 	bool operator() ( const SPC & lhs, const SPC & rhs )	const
@@ -214,9 +214,9 @@ public:
 	void	Initialize( void );
 	CLEComponent*	GetComponent( u_long idPlayer );
 	CLEComponent*	GetComponentAt( int i );
-	int		GetComponentSize( void )		{	return m_vComponents.size();	} 
+	int		GetComponentSize( void )		{	return m_vComponents.size();	}
 	__int64		GetCost( int iEEvent, int iIEvent );
-	
+
 	float	GetEFactor( int iEEvent );
 	float	GetIFactor( int iIEvent );
 	int		GetEFactorSize( void )	{	return m_vEFactor.size();	}
@@ -232,7 +232,7 @@ public:
 protected:
 	virtual	BOOL	DoTestAddComponent( CLEComponent* pComponent )	= 0;
 	virtual	BOOL	DoTestInitialize( void )	= 0;
-	
+
 private:
 	VLEC::iterator	Remove( VLEC::iterator i );
 
@@ -251,7 +251,7 @@ class CLord	// mediator
 public:
 	~CLord();
 	void	Serialize( CAr & ar );
-	
+
 	void	Set( u_long idPlayer )	{	m_idPlayer	= idPlayer;	}
 	u_long	Get( void )		{	return m_idPlayer;	}
 	BOOL	IsLord( u_long idPlayer )	{	return m_idPlayer == idPlayer;	}

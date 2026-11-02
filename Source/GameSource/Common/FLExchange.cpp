@@ -16,7 +16,7 @@ FLExchange::FLExchange()
 
 FLExchange::~FLExchange()
 {
-	Clear();	
+	Clear();
 }
 
 void	FLExchange::Clear()
@@ -39,12 +39,12 @@ void	FLExchange::Clear()
 
 bool	FLExchange::CheckExchangeData()
 {
-	//	BEGIN120201	
+	//	BEGIN120201
 	for( ExchangeDataCItr posExchangeData = m_mapExchange.begin(); posExchangeData != m_mapExchange.end(); ++posExchangeData )
 	{
 		const DWORD	dwMenuID								= posExchangeData->first;
 		const T_EXCHANGE_DATA kExchangeData					= posExchangeData->second;
-		
+
 		for( ExchangeItemListCItr posExchangeItemList = kExchangeData.mapExchangeItemList.begin(); posExchangeItemList != kExchangeData.mapExchangeItemList.end(); ++posExchangeItemList )
 		{
 			const T_EXCHANGE_ITEM_LIST kExchangeItemList	= posExchangeItemList->second;
@@ -85,7 +85,7 @@ bool	FLExchange::CheckExchangeData()
 				for( ExchangeItemCItr pos = kExchangeItemList.mapPaymentItem.begin(); pos != kExchangeItemList.mapPaymentItem.end(); ++pos )
 				{
 					const T_EXCHANGE_ITEM kExchangeItemData		= pos->second;
-					
+
 					const DWORD dwMaxGeneralEnchantLevel		= g_pItemUpgradeManager->GetMaxSizeGeneralEnchant( kExchangeItemData.dwItemID );
 					if( dwMaxGeneralEnchantLevel < kExchangeItemData.dwMaxGeneralEnchant )
 					{
@@ -226,7 +226,7 @@ bool	FLExchange::LoadScript()
 					}
 
 					kSetList.vecDesciprtionTextID.push_back( dwTextID );
-					
+
 					kScanner.GetToken();
 				}
 			}
@@ -528,7 +528,7 @@ bool	FLExchange::LoadScript()
 								FLASSERT( 0 );
 								return false;
 							}
-							
+
 							kScanner.GetToken();
 						}
 					}

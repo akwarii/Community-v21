@@ -4,9 +4,9 @@
 #include "MapMonsterInformation.h"
 
 //-----------------------------------------------------------------------------
-CMapMonsterInformation::CMapMonsterInformation( void ) : 
-m_nMonsterIDNumber( 0 ), 
-m_dwDropItemID( 0 ), 
+CMapMonsterInformation::CMapMonsterInformation( void ) :
+m_nMonsterIDNumber( 0 ),
+m_dwDropItemID( 0 ),
 m_rectIconPosition( 0, 0, 0, 0 )
 {
 }

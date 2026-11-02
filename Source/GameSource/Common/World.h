@@ -20,7 +20,7 @@
 #endif
 
 ////////////////////////////////////////////////////////////////////////////////////////////
-// define 
+// define
 ///////////////////////////////////////////////////////////////////////////////////////////
 
 #define	MAX_ADDOBJS				20480
@@ -29,7 +29,7 @@
 #define	MAX_MODIFYLINK			4096
 #define	MAX_REPLACEOBJ			1024
 #define	CLOSEWORKER				(DWORD)-1
-#define D3DFVF_BOUNDBOXVERTEX	(D3DFVF_XYZ|D3DFVF_DIFFUSE) 
+#define D3DFVF_BOUNDBOXVERTEX	(D3DFVF_XYZ|D3DFVF_DIFFUSE)
 #define MAX_DISPLAYOBJ			5000
 #define MAX_DISPLAYSFX			500
 #define MINIMAP_SIZE			256
@@ -39,7 +39,7 @@
 #define	MAX_ON_DIE				1024
 
 ////////////////////////////////////////////////////////////////////////////////////////////
-// extern 
+// extern
 ///////////////////////////////////////////////////////////////////////////////////////////
 extern LPDIRECT3DINDEXBUFFER9	g_pIB;
 extern LPDIRECT3DINDEXBUFFER9	g_pExIB;
@@ -52,10 +52,10 @@ extern WORD						g_anStartIndex[4];
 // struct declaration
 ///////////////////////////////////////////////////////////////////////////////////////////
 
-struct BOUNDBOXVERTEX 
-{ 
-	D3DXVECTOR3 p; 
-	DWORD		color; 
+struct BOUNDBOXVERTEX
+{
+	D3DXVECTOR3 p;
+	DWORD		color;
 };
 
 typedef struct tagLANDATTR
@@ -69,11 +69,11 @@ typedef struct tagLANDATTR
 	DWORD dwLandName;
 	DWORD dwPayID;
 	CHAR  dwKey[ 64 ];
-} LANDATTR,* LPLANDATTR; 
+} LANDATTR,* LPLANDATTR;
 
-typedef struct tagLIGHTCOLOR 
+typedef struct tagLIGHTCOLOR
 {
-	FLOAT r1,g1,b1,r2,g2,b2; 
+	FLOAT r1,g1,b1,r2,g2,b2;
 } LIGHTCOLOR,* LPLIGHTCOLOR;
 
 #ifdef __WORLDSERVER
@@ -93,7 +93,7 @@ typedef struct tagREPLACEOBJ
 #ifdef __LAYER_1015
 	int		nLayer;
 #endif	// __LAYER_1015
-} REPLACEOBJ, *LPREPLACEOBJ; 
+} REPLACEOBJ, *LPREPLACEOBJ;
 
 
 typedef std::vector< D3DXVECTOR3 >		Vec3D_Container;
@@ -120,7 +120,7 @@ struct ENVIR_INFO
 		_bUseRealData = FALSE;
 #ifdef _DEBUG
 		_VBforLine = NULL;
-#endif 
+#endif
 	}
 
 	int		_id;
@@ -141,7 +141,7 @@ struct ENVIR_INFO
 
 	Vec3D_Container _cVertices;
 
-		
+
 #ifdef _DEBUG
 	IDirect3DVertexBuffer9* _VBforLine;
 	~ENVIR_INFO( ) { SAFE_RELEASE( _VBforLine ); }
@@ -202,8 +202,8 @@ private:
 	int		m_cbRunnableObject;
 public:
 	int		GetRunnableObjectCount()	{	return m_cbRunnableObject;	}
-	float*			m_apHeightMap;	
-	LPWATERHEIGHT	m_apWaterHeight;		
+	float*			m_apHeightMap;
+	LPWATERHEIGHT	m_apWaterHeight;
 
 #ifdef __LAYER_1015
 	CLayeredLinkMap	m_linkMap;
@@ -243,7 +243,7 @@ public:
 
 public:
 	void			Process();
-	BOOL			ReadWorld( const CRect & rcLandscapce ); 
+	BOOL			ReadWorld( const CRect & rcLandscapce );
 	BOOL			PreremoveObj( OBJID objid );
 	CObj*			PregetObj( OBJID objid );
 	u_long			Respawn()	{	return m_respawner.Spawn( this );	}
@@ -295,7 +295,7 @@ public:
 
 	int                     m_nBoundBoxVertexNum;
 	LPDIRECT3DVERTEXBUFFER9 m_pBoundBoxVertexBuffer;
-    LPDIRECT3DDEVICE9       m_pd3dDevice;        
+	LPDIRECT3DDEVICE9       m_pd3dDevice;
 	D3DMATERIAL9			m_baseMaterial;
 
 	// Debug info related
@@ -332,8 +332,8 @@ public:
 	void			Process();
 	static DWORD	GetDiffuseColor() { return D3DCOLOR_ARGB( 255,(int)(m_lightFogSky.Diffuse.r * 255),(int)(m_lightFogSky.Diffuse.g * 255),(int)(m_lightFogSky.Diffuse.b * 255) ); }
 	static DWORD	GetAmbientColor() { return D3DCOLOR_ARGB( 255,(int)(m_lightFogSky.Ambient.r * 255),(int)(m_lightFogSky.Ambient.g * 255),(int)(m_lightFogSky.Ambient.b * 255) ); }
-	void			WorldPosToLand( D3DXVECTOR3 vPos, int& x, int& z ); 
-	void			WorldPosToLandPos( D3DXVECTOR3 vPos, int& x, int& z ); 
+	void			WorldPosToLand( D3DXVECTOR3 vPos, int& x, int& z );
+	void			WorldPosToLandPos( D3DXVECTOR3 vPos, int& x, int& z );
 	BOOL			LandInWorld( int x, int z );
 	BOOL			IsVecInVisibleLand( D3DXVECTOR3 vPos, D3DXVECTOR3 vCenterPos, int nVisibilityLand );
 	BOOL			IsVecInRange( D3DXVECTOR3 vPos, D3DXVECTOR3 vCenterPos, FLOAT fRadius );
@@ -366,7 +366,7 @@ public:
 	TCHAR			m_szFileName[ 64  ];
 	TCHAR			m_szWorldName[ 128 ];
 	TCHAR			m_szKeyRevival[ 32 ];
-	DWORD			m_dwIdWorldRevival; 
+	DWORD			m_dwIdWorldRevival;
 	BOOL			m_bFly;
 	BOOL			m_bIsIndoor;
 	DWORD			m_dwDiffuse;
@@ -382,7 +382,7 @@ public:
 	LIGHTCOLOR m_k24Light[24];				//Get the 24-hour Light info per world from external Data
 
 	std::string m_strCurContName;
-	BOOL m_bProcessingEnvir;			
+	BOOL m_bProcessingEnvir;
 	DWORD m_dwAddedTime;
 
 	float m_fOldFogStart[2];
@@ -469,19 +469,19 @@ public:
 	LPWATERHEIGHT	GetWaterHeight( const D3DXVECTOR3& vPos )	{ return GetWaterHeight( (int)vPos.x, (int)vPos.z ); }
 	LPWATERHEIGHT	GetWaterHeight( int x, int z );
 	int				GetHeightAttribute( float x, float z );
-	
+
 #ifdef __LAYER_1015
 	BOOL			ProcessCollision( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vDir, int nSlideCnt, int nLayer );
 #else	// __LAYER_1015
 	BOOL			ProcessCollision( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vDir, int nSlideCnt );
 #endif	// __LAYER_1015
 	BOOL			ProcessCollisionReflection( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vDir, int nRecusCnt );
-	FLOAT			ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D3DXVECTOR3 &vPos );	
-	BOOL			IntersectObjLine( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vEnd, BOOL bSkipTrans = FALSE, BOOL bWithTerrain = FALSE, BOOL bWithObject = TRUE );	
-	BOOL			IntersectObjLine2( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vEnd, BOOL bSkipTrans = FALSE, BOOL bWithTerrain = FALSE, BOOL bWithObject = TRUE );	
+	FLOAT			ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D3DXVECTOR3 &vPos );
+	BOOL			IntersectObjLine( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vEnd, BOOL bSkipTrans = FALSE, BOOL bWithTerrain = FALSE, BOOL bWithObject = TRUE );
+	BOOL			IntersectObjLine2( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vEnd, BOOL bSkipTrans = FALSE, BOOL bWithTerrain = FALSE, BOOL bWithObject = TRUE );
 	FLOAT			IntersectRayTerrain2( const D3DXVECTOR3 &vPickRayOrig, const D3DXVECTOR3 &vPickRayDir );
 	void			SendDamageAround( const D3DXVECTOR3 *pvPos, int nDmgType, CMover *pAttacker, int nApplyType, int nAttackID, float fRange );
-		
+
 #ifdef __WORLDSERVER
 	BOOL	IsUsableDYO( CObj* pObj );
 	BOOL	IsUsableDYO2( LPCHARACTER pCharacter );
@@ -495,7 +495,7 @@ public:
 	ENVIR_INFO*		GetContinentInfo( const std::string& name );
 
 	//Hook the rendering
-	BOOL			HookRenderSky( CSkyBox::SKY_TYPE eType, int numRender, float& fAlpha );	
+	BOOL			HookRenderSky( CSkyBox::SKY_TYPE eType, int numRender, float& fAlpha );
 
 protected:
 	//for the world
@@ -506,16 +506,16 @@ protected:
 	void			ReadFileContinent( const char* filename );
 	void			InitContinent( const char* filename );		//Initialization on world entry ( extract file info )
 	void			InitAfterCreatedPlayer( );				//Secondary initialization after the world is created and the protagonist is created
-	void			StartEV( const ENVIR_INFO& kOld );		//Start environment change !				
+	void			StartEV( const ENVIR_INFO& kOld );		//Start environment change !
 	BOOL			CheckInOutContinent( );					//Continent entry check for the protagonist ( world <-> continent )
 	void			MoveInContinent( const ENVIR_INFO& kInfo );
 	void			MoveOutContinent( const std::string& oldname );
 	void			HookUpdateLight( CLight* pLight );		//Hooking the light when the environment needs to change
 	ENVIR_INFO*		GetInContinent( const D3DXVECTOR3& test_point );
-	
+
 	BOOL			HookRenderSky_Side( int numRender, ENVIR_INFO* pInfo, float& fAlpha );
 	BOOL			HookRenderSky_Cloud( int numRender, ENVIR_INFO* pInfo,float& fAlpha );
-	
+
 	//debugging
 	void			UpdateContinentLines( );
 	void			RenderContinentLines( );
@@ -542,7 +542,7 @@ public:
 	void			Projection( LPDIRECT3DDEVICE9 pd3dDevice, int nWidth, int nHeight );
 	void			Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont = NULL );
 	void			RenderBase( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont );
-		
+
 	// Light, Camera and etc...
 	void			AddLight( CLight* pLight );
 	CLight*			GetLight( LPCTSTR lpszKey );
@@ -563,11 +563,11 @@ public:
 	CObj*			PickObject_Fast( RECT rectClient, POINT ptClient, D3DXMATRIX* pmatProj, D3DXMATRIX* pmatView, DWORD dwObjectFilter = 0xffffffff, CObj* pExceptionObj = NULL, BOOL bBoundBox = FALSE, BOOL bOnlyNPC = FALSE );
 	CObj*			FindObject( DWORD dwObjectFilter, CObj* pExceptionObj,  BOOL bOnlyNPC );
 	BOOL			CheckBound( D3DXVECTOR3* vPos, D3DXVECTOR3* vDest, D3DXVECTOR3* vOut, FLOAT* fLength );
-		
+
 	void			RenderGrid();
 	void			RenderGrids( CRect rect, WORD dx, DWORD color );
 	void			RenderWorldGrids(int wx,int wy,CPoint ptLT,CPoint ptRB,WORD dx,DWORD color);
-	
+
 	// Direct3D-related object initialization, removal, and reset
 	HRESULT			InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
 	HRESULT			RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
@@ -592,7 +592,7 @@ private:
 
 #endif // !__WORLDSERVER
 
-	
+
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
 // WorldFile.cpp
 //////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -654,19 +654,19 @@ inline BOOL CWorld::IsVecInRange( D3DXVECTOR3 vPos, D3DXVECTOR3 vCenterPos, FLOA
 {
 	if( (int)vPos.x < 0 || (int)vPos.z < 0 || (int)vPos.x >= WORLD_WIDTH * m_iMPU || (int)vPos.z >= WORLD_HEIGHT * m_iMPU )
 		return FALSE;
-	if( vPos.x >= ( vCenterPos.x - fRadius ) && vPos.z >= ( vCenterPos.z - fRadius ) 
+	if( vPos.x >= ( vCenterPos.x - fRadius ) && vPos.z >= ( vCenterPos.z - fRadius )
 		&& vPos.x < ( vCenterPos.x + fRadius ) && vPos.z < ( vCenterPos.z + fRadius ) )
 		return TRUE;
 	return FALSE;
 }
 
-inline void CWorld::WorldPosToLand( D3DXVECTOR3 vPos, int& x, int& z ) 
+inline void CWorld::WorldPosToLand( D3DXVECTOR3 vPos, int& x, int& z )
 {
 	x = int( vPos.x ) / ( MAP_SIZE * m_iMPU );
 	z = int( vPos.z ) / ( MAP_SIZE * m_iMPU );
 }
 
-inline void CWorld::WorldPosToLandPos( D3DXVECTOR3 vPos, int& x, int& z ) 
+inline void CWorld::WorldPosToLandPos( D3DXVECTOR3 vPos, int& x, int& z )
 {
 	x = int( vPos.x ) % ( MAP_SIZE * m_iMPU );
 	z = int( vPos.z ) % ( MAP_SIZE * m_iMPU );
@@ -727,7 +727,7 @@ inline BOOL CWorld::VecInWorld( FLOAT x, FLOAT z )
 		return FALSE;
 	if( x < 0.0f )
 		return FALSE;
-	if( (x * inv_mpu) >= ( WORLD_WIDTH-1 ) )	
+	if( (x * inv_mpu) >= ( WORLD_WIDTH-1 ) )
 	{
 		return FALSE;
 	}
@@ -736,7 +736,7 @@ inline BOOL CWorld::VecInWorld( FLOAT x, FLOAT z )
 		return FALSE;
 	if( z < 0.0f )
 		return FALSE;
-	if( (z * inv_mpu) >= ( WORLD_HEIGHT-1 ) )		
+	if( (z * inv_mpu) >= ( WORLD_HEIGHT-1 ) )
 		return FALSE;
 
 	return TRUE;
@@ -752,24 +752,24 @@ inline BOOL CWorld::VecInWorld( const D3DXVECTOR3 & vPos )
 
 inline void CWorld::ClipX( FLOAT& x )
 {
-	if( x < WLD_EXTRA_WIDTH ) 
+	if( x < WLD_EXTRA_WIDTH )
 		x = WLD_EXTRA_WIDTH;
 	else
 	{
 		float fMax = WORLD_WIDTH * m_iMPU - WLD_EXTRA_WIDTH;
-		if( x > fMax )	
+		if( x > fMax )
 			x = fMax;
 	}
 }
 
 inline void CWorld::ClipZ( FLOAT& z )
 {
-	if( z < WLD_EXTRA_WIDTH ) 
+	if( z < WLD_EXTRA_WIDTH )
 		z = WLD_EXTRA_WIDTH;
 	else
 	{
 		float fMax = WORLD_HEIGHT * m_iMPU - WLD_EXTRA_WIDTH;
-		if( z > fMax )	
+		if( z > fMax )
 			z = fMax;
 	}
 }
@@ -793,7 +793,7 @@ extern CObj *GetLastPickObj( void );
 //			{																																\
 //				for( std::map<OBJID, OBJID>::const_iterator __it = pTile->arrCtrlSightMap[ _dwLinkType ].begin(); __it != pTile->arrCtrlSightMap[ _dwLinkType ].end(); ++__it )	\
 //				{																																							\
-//					_pObj		= prj.GetCtrl( __it->first );																											
+//					_pObj		= prj.GetCtrl( __it->first );
 //
 //#define END_LINKMAP									\
 //				}									\
@@ -801,7 +801,7 @@ extern CObj *GetLastPickObj( void );
 //			}										\
 //		}											\
 //	}												\
-//}		
+//}
 
 #define FOR_LINKMAP( _pWorld, _vPos, _pObj, _nRange, _dwLinkType, _nLayer ) {											\
 	if( 0 <= _dwLinkType && _dwLinkType < MAX_LINKTYPE && _nRange >= 0 )																\
@@ -818,7 +818,7 @@ extern CObj *GetLastPickObj( void );
 					; ++__it )																							\
 				{																										\
 					_pObj		= __it._MyType();
-					
+
 
 #define END_LINKMAP									\
 				}									\
@@ -826,7 +826,7 @@ extern CObj *GetLastPickObj( void );
 			}										\
 		}											\
 	}												\
-}		
+}
 
 
 #define FOR_LINKMAP_COLLISION( _pWorld, _vPos, _pObj, _nRange, _dwLinkType, _nLayer ) {											\
@@ -851,8 +851,8 @@ extern CObj *GetLastPickObj( void );
 					}										\
 				}											\
 			}												\
-		}		
-	
+		}
+
 
 	//#define FOR_LINKMAP( _pWorld, _vPos, _pObj, _nRange, _dwLinkType, _nLayer ) { \
 	//		int _nLinkX = (int)( _vPos.x / _pWorld->m_iMPU );	\
@@ -887,7 +887,7 @@ extern CObj *GetLastPickObj( void );
 	//					_nPos = _j * _nMaxWidth + _k;	\
 	//					_pObj = _pObjs[ _nPos ];	\
 	//					int __limit = 1000;  \
-	//					while( _pObj && __limit-- ) { 
+	//					while( _pObj && __limit-- ) {
 #else	// __LAYER_1015
 	#define FOR_LINKMAP( _pWorld, _vPos, _pObj, _nRange, _dwLinkType, _nLayer ) { \
 			int _nLinkX = (int)( _vPos.x / _pWorld->m_iMPU );	\
@@ -922,7 +922,7 @@ extern CObj *GetLastPickObj( void );
 						_nPos = _j * _nMaxWidth + _k;	\
 						_pObj = _pObjs[ _nPos ];	\
 						int __limit = 1000;  \
-						while( _pObj && __limit-- ) { 
+						while( _pObj && __limit-- ) {
 #endif	// __LAYER_1015
 	//#define END_LINKMAP	\
 	//	pObj = pObj->GetNextNode(); } } } } }
@@ -964,11 +964,11 @@ extern CObj *GetLastPickObj( void );
 						FLASSERT( _pObjs ); \
 						_pObj = _pObjs[ _nPos ]; \
 						while( _pObj ) { \
-							if( IsValidObj( pObj ) )  
+							if( IsValidObj( pObj ) )
 
 	#define END_LINKMAP pObj = pObj->GetNextNode(); } } } } } }
 
-	#define FOR_LINKMAP_COLLISION	FOR_LINKMAP				
+	#define FOR_LINKMAP_COLLISION	FOR_LINKMAP
 	#define END_LINKMAP_COLLISION	END_LINKMAP
 
 	#define FOR_LAND( _pWorld, _pLand, _nVisibilityLand, _bVisuble ) { \
@@ -987,7 +987,7 @@ extern CObj *GetLastPickObj( void );
 					if( (_pWorld)->m_apLand[ _i * (_pWorld)->m_nLandWidth + _j ] ) \
 					{ \
 						_pLand = (_pWorld)->m_apLand[ _i * (_pWorld)->m_nLandWidth + _j ]; \
-						if( _bVisuble == FALSE || ( _bVisuble == TRUE && _pLand->isVisibile() ) ) 
+						if( _bVisuble == FALSE || ( _bVisuble == TRUE && _pLand->isVisibile() ) )
 
 	#define END_LAND } } } } }
 
@@ -998,7 +998,7 @@ extern CObj *GetLastPickObj( void );
 			for( int _l = 0; _l < int( _pLand->m_adwObjNum[ _k ] ); _l++ ) \
 			{ \
 				_pObj = _apObjs[ _l ]; \
-				if( IsValidObj( _pObj ) )  
+				if( IsValidObj( _pObj ) )
 
 	#define END_OBJARRAY } } }
 
@@ -1007,9 +1007,9 @@ extern CObj *GetLastPickObj( void );
 			for( int _l = 0; _l < int( _pLand->m_adwObjNum[ _nType ] ); _l++ ) \
 			{ \
 				_pObj = _apObjs[ _l ]; \
-				if( IsValidObj( _pObj ) )  
+				if( IsValidObj( _pObj ) )
 
-	#define END_OBJ } }  
+	#define END_OBJ } }
 
 #endif	// __WORLDSERVER
 #endif	// __WORLD_2002_1_22

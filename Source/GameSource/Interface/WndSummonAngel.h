@@ -20,8 +20,8 @@ struct ItemCountSet{
 #define ITEM_MAX_OVERFLOW	1
 #define ITEM_INVALID		2
 
-class CWndSummonAngel : public CWndNeuz 
-{ 
+class CWndSummonAngel : public CWndNeuz
+{
 public:
 	CWndText* m_pText;
 	CWndStatic* m_pStatic[3];
@@ -39,22 +39,22 @@ public:
 	float m_GreenAngelRate;
 
 	BOOL m_nowStarting;
-	
+
 	CWndInventory* m_pWndInventory;
-public: 
-	
-	CWndSummonAngel(); 
-	~CWndSummonAngel(); 
-	
+public:
+
+	CWndSummonAngel();
+	~CWndSummonAngel();
+
 	virtual void SerializeRegInfo( CAr& ar, DWORD& dwVersion );
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point );
 	virtual void OnRButtonDblClk( UINT nFlags, CPoint point );
 	virtual	void OnMouseMove( UINT nFlags, CPoint point );
@@ -66,6 +66,6 @@ public:
 	void SummonRateRefresh();
 	void ReFreshAll(BOOL extracheck);
 	void SetDie(FLItemElem* pItemElem);
-}; 
+};
 
 #endif

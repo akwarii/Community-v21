@@ -36,7 +36,7 @@ void	FLItemUpgradeManager::Load()
 	{
 		// set
 	}
-	
+
 	if( FLItemUpgradeGeneral::GetInstance()->LoadScript( "ItemUpgradeGeneral.lua" ) == true )
 	{
 		// set
@@ -101,7 +101,7 @@ void	FLItemUpgradeManager::OnDoUpgradeItemGeneralEnchant( FLWSUser* pUser, const
 			g_xWSUserManager->AddCreateSfxObj( pUser, dwSfxObjID, pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
 		}
 	}
-	
+
 	kPacket.dwResult			= dwResult;
 
 	pUser->AddPacket( &kPacket );
@@ -322,7 +322,7 @@ void	FLItemUpgradeManager::OnDoUpgradeItemRandomOptionGenerate( FLWSUser* pUser,
 		toClient.dwItemObjID		= pMainItem->m_dwObjId;
 		toClient.dwSerialNumber		= pMainItem->GetSerialNumber();
 		pMainItem->GetRandomOption( toClient.kRandomOption );
-		
+
 		pUser->AddPacket( &toClient );
 	}
 
@@ -977,7 +977,7 @@ void	FLItemUpgradeManager::OnDoUpgradeItemSetGem( FLWSUser* pUser, const FLPacke
 	}
 
 	const DWORD dwResult		= pItemUpgradeBase->OnDoUpgradeItemSetGem( pUser, pMsg );
-	
+
 	DWORD dwResult2 = ( dwResult == FLItemUpgradeCostume::COSTUME_GEM_SUCCESS ) ? FSC_ITEMUPGRADE_UPGRADE_SUCCESS : FSC_ITEMUPGRADE_UPGRADE_FAIL	;
 	if( dwResult2 == FSC_ITEMUPGRADE_UPGRADE_SUCCESS || dwResult2 == FSC_ITEMUPGRADE_UPGRADE_FAIL )
 	{
@@ -990,7 +990,7 @@ void	FLItemUpgradeManager::OnDoUpgradeItemSetGem( FLWSUser* pUser, const FLPacke
 			g_xWSUserManager->AddCreateSfxObj( pUser, dwSfxObjID, pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
 		}
 	}
-	
+
 	kPacket.dwResult			= dwResult2;
 
 	pUser->AddPacket( &kPacket );
@@ -1022,15 +1022,15 @@ void	FLItemUpgradeManager::OnDoUpgradeItemRemoveGem( FLWSUser* pUser, const FLPa
 	}
 
 	const DWORD dwResult		= pItemUpgradeBase->OnDoUpgradeItemRemoveGem( pUser, pMsg );
-	
+
 	DWORD dwResult2 = ( dwResult == FLItemUpgradeCostume::COSTUME_GEM_SUCCESS ) ? FSC_ITEMUPGRADE_UPGRADE_SUCCESS : FSC_ITEMUPGRADE_UPGRADE_FAIL	;
 	if( dwResult2 == FSC_ITEMUPGRADE_UPGRADE_SUCCESS )
 	{
 		//Output success message
 		pUser->AddDefinedText( TID_GAME_REMOVEGEM_SUCCESS, "" );
-		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );		
+		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
-			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);	
+			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 	}
 	else
 	{
@@ -1038,9 +1038,9 @@ void	FLItemUpgradeManager::OnDoUpgradeItemRemoveGem( FLWSUser* pUser, const FLPa
 		pUser->AddDefinedText( TID_GAME_REMOVEGEM_FAILED, "" );
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
-			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);	
+			g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 	}
-	
+
 	kPacket.dwResult			= dwResult2;
 
 	pUser->AddPacket( &kPacket );
@@ -1082,10 +1082,10 @@ void	FLItemUpgradeManager::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacketIt
 
 	DWORD	dwItemIndex = NULL_ID;
 	const DWORD dwResult		= pItemUpgradeBase->OnDoUpgradeItemMix( pUser, pMsg, dwItemIndex );
-	
+
 	//\t//Output success message
 	//\t// Output failure message
-	
+
 	kPacket.dwResult					= dwResult;
 	kPacket.dwResultItemObjID			= dwItemIndex;
 

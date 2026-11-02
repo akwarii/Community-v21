@@ -9,8 +9,8 @@ CAction::CAction()
 {
 	Init();
 }
-CAction::CAction( CMover* pMover ) 
-{ 
+CAction::CAction( CMover* pMover )
+{
 	Init();
 	m_pMover = pMover;
 }
@@ -26,18 +26,18 @@ void CAction::Init( void )
 	m_dwStateFlag	= 0;
 }
 
-void	CAction::AddStateFlag( DWORD dwFlag ) 
+void	CAction::AddStateFlag( DWORD dwFlag )
 {
 #ifdef __BS_EFFECT_LUA
 	//When a state is added, trigger the effect the first time.
-	if( dwFlag & OBJSTAF_COMBAT && !IsStateFlag( OBJSTAF_COMBAT ) )	
+	if( dwFlag & OBJSTAF_COMBAT && !IsStateFlag( OBJSTAF_COMBAT ) )
 	{
 		// If entering combat state for the first time, call per-state effects. Only NPC types for now
 		if( m_pMover->IsNPC( ) )
 			run_lua_sfx( OBJSTAF_COMBAT, m_pMover->GetId(), m_pMover->GetNameO3D() );
 	}
 #endif //__BS_EFFECT_LUA
-	m_dwStateFlag |= dwFlag; 
+	m_dwStateFlag |= dwFlag;
 }
 
 void	CAction::RemoveStateFlag( DWORD dwFlag )
@@ -60,9 +60,9 @@ void CAction::ProcessAtkMsg( void )
 }
 
 
-CWorld* CAction::GetWorld( ) 
-{ 
-	return m_pMover->GetWorld(); 
+CWorld* CAction::GetWorld( )
+{
+	return m_pMover->GetWorld();
 }
 
 // Occurs the moment the OBJSTA_MOVE_ALL state is cleared.
@@ -74,7 +74,7 @@ void	CAction::OnEndMoveState( void )
 	case OBJSTA_SIT:		// During landing motion.
 		m_dwStateFlag &= (~OBJSTAF_SIT);
 		break;
-	}	
+	}
 }
 
 void	CAction::OnEndTurnState( void )
@@ -113,7 +113,7 @@ void	CAction::OnEndAttackState( DWORD dwState )
 	case OBJSTA_RANGE3:
 	case OBJSTA_RANGE4:
 #ifdef __WORLDSERVER
-		if( m_pMover->IsPlayer() && m_pMover->IsFly() )	
+		if( m_pMover->IsPlayer() && m_pMover->IsFly() )
 			return;
 
 		if( !IsAtkMsgEmpty() )
@@ -150,55 +150,55 @@ void	CAction::ClearState( void )
 	DWORD dwState = m_dwState;
 	// Do not reset everything at once with 0xFFFFFFFF.
 	ResetState( OBJSTA_ALL );
-	
+
 	if( m_dwState )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "There is still a value that has not been cleared. %08x, %08x" ), dwState, m_dwState );
-		m_dwState = 0; 
+		m_dwState = 0;
 	}
 }
 
 // dwState may contain a mix of OBJSTAs.
 // Clears only the states to be reset while calling the corresponding handler.
 void	CAction::ResetState( DWORD dwState )
-{ 
+{
 	DWORD dw	= m_dwState;
 	if( dwState & OBJSTA_MOVE_ALL )
 	{
 		OnEndMoveState();				// Call handler
 		m_dwState &= (~dwState);		// Clear the corresponding bit value.
 	}
-	
+
 	if( dwState & OBJSTA_TURN_ALL )
 	{
 		OnEndTurnState();
 		m_dwState &= (~dwState);		// Clear the corresponding bit value.
 	}
-	
+
 	if( dwState & OBJSTA_LOOK_ALL )
 	{
 		OnEndLookState();
 		m_dwState &= (~dwState);		// Clear the corresponding bit value.
 	}
-	
+
 	if( dwState & OBJSTA_JUMP_ALL )
 	{
 		m_dwState &= (~dwState);		// Clear the corresponding bit value.
 		OnEndJumpState( dw );
 	}
-	
+
 	if( dwState &	OBJSTA_ATK_ALL )
 	{
 		m_dwState &= (~dwState);		// Clear the corresponding bit value.
 		OnEndAttackState(dw);
 	}
-	
+
 	if( dwState &	OBJSTA_DMG_ALL )
 	{
 		OnEndDamageState();
 		m_dwState &= (~dwState);		// Clear the corresponding bit value.
 	}
-	
+
 	if( dwState & OBJSTA_ACTION_ALL )
 	{
 		OnEndActionState();
@@ -220,4 +220,3 @@ void CAction::SetMoveState( DWORD dwState )
 {
 	ResetState(OBJSTA_MOVE_ALL);	m_dwState |= dwState;
 }
-

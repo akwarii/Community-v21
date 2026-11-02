@@ -24,4 +24,3 @@ class FLApplyItemEffect
 
 
 #endif // __FLAPPLYITEMEFFECT_H__
-

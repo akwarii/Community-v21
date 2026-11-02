@@ -8,9 +8,9 @@ extern	CGuildMng	g_GuildMng;
 //////////////////////////////////////////////////////////////////////////////
 BOOL CPiercingMessageBox::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	return CWndMessageBox::Initialize( prj.GetText(TID_PIERCING_ERROR_NOTICE), 
-		pWndParent, 
-		MB_OKCANCEL );	
+	return CWndMessageBox::Initialize( prj.GetText(TID_PIERCING_ERROR_NOTICE),
+		pWndParent,
+		MB_OKCANCEL );
 }
 
 BOOL CPiercingMessageBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
@@ -33,8 +33,8 @@ BOOL CPiercingMessageBox::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 		break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 
@@ -60,7 +60,7 @@ CWndPiercing::~CWndPiercing()
 	if( m_pSfx )
 	{
 		m_pSfx->Delete();
-	}			
+	}
 }
 
 void CWndPiercing::OnDraw( C2DRender* p2DRender )
@@ -85,14 +85,14 @@ void CWndPiercing::OnDraw( C2DRender* p2DRender )
 				CPoint point2 = point;
 				ClientToScreen( &point2 );
 				ClientToScreen( &hitrect );
-				
+
 				g_WndMng.PutToolTip_Item( (FLItemBase*)m_pItemElem[i], point2, &hitrect );
 			}
 			/**/
 		}
 	}
 
-	CWndStatic* pWndFocusStatic = (CWndStatic*)GetDlgItem(WIDC_STATIC9);		
+	CWndStatic* pWndFocusStatic = (CWndStatic*)GetDlgItem(WIDC_STATIC9);
 	if( m_pItemElem[0] )
 	{
 		int nCost = 0;
@@ -103,20 +103,20 @@ void CWndPiercing::OnDraw( C2DRender* p2DRender )
 
 		char buff[10] = { 0 };
 		FLIntToString( nCost, buff, _countof( buff ), 10 );
-		pWndFocusStatic->SetTitle( buff );		
+		pWndFocusStatic->SetTitle( buff );
 	}
 	else
 	{
-		pWndFocusStatic->SetTitle( "0" );		
-	}	
+		pWndFocusStatic->SetTitle( "0" );
+	}
 }
 
 void CWndPiercing::OnInitialUpdate()
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 
 	CWndInventory* pWndInventory = (CWndInventory*)g_WndMng.CreateApplet( APP_INVENTORY );
-	
+
 	CRect rcInventory	= pWndInventory->GetWindowRect( TRUE );
 	CRect rcVendor = GetWindowRect( TRUE );
 	CPoint ptInventory	= rcInventory.TopLeft();
@@ -138,18 +138,18 @@ void CWndPiercing::OnInitialUpdate()
 
 	CWndStatic* pGoldNum = (CWndStatic*) GetDlgItem( WIDC_STATIC9 );
 	pGoldNum->AddWndStyle( WSS_MONEY );
-	
+
 
 	if( g_pPlayer )
 		m_pSfx = CreateSfx( g_Neuz.m_pd3dDevice, XI_INDEX( 1716, XI_INT_INCHANT ), g_pPlayer->GetPos(), g_pPlayer->GetId(), g_pPlayer->GetPos(), g_pPlayer->GetId(), -1 );
-} 
+}
 
-BOOL CWndPiercing::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
+BOOL CWndPiercing::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PIERCING, 0, 0, pWndParent );
 }
 
-BOOL CWndPiercing::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
+BOOL CWndPiercing::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 {
 	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
@@ -159,12 +159,12 @@ void CWndPiercing::OnSize( UINT nType, int cx, int cy )
 	CWndNeuz::OnSize( nType, cx, cy );
 }
 
-void CWndPiercing::OnLButtonUp( UINT nFlags, CPoint point ) 
+void CWndPiercing::OnLButtonUp( UINT nFlags, CPoint point )
 {
 
 }
 
-void CWndPiercing::OnLButtonDown( UINT nFlags, CPoint point ) 
+void CWndPiercing::OnLButtonDown( UINT nFlags, CPoint point )
 {
 
 }
@@ -175,7 +175,7 @@ BOOL CWndPiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	// Did the item come from the inventory?
 	if( !(pShortcut->m_dwShortcut == SHORTCUT_ITEM) && !(pWndFrame->GetWndId() == APP_INVENTORY) )
 		return FALSE;
-		
+
 	if( g_pPlayer->m_Inventory.IsEquip( pShortcut->m_dwId ) )
 	{
 		g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor(TID_GAME_EQUIPPUT) );
@@ -191,10 +191,10 @@ BOOL CWndPiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( PtInRect(&m_Rect[0], point) )
 	{
 // //sun: 9th,10th refinement __ULTIMATE
-		
+
 		// Cannot pierce more than 4
 //sun: 12, Weapon piercing
-		if( pItemElem->GetProp()->IsBaruna() == TRUE 
+		if( pItemElem->GetProp()->IsBaruna() == TRUE
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
 			&& pItemElem->GetProp()->dwItemKind3 != IK3_SUIT
 #endif
@@ -209,7 +209,7 @@ BOOL CWndPiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			g_WndMng.PutString( prj.GetText(TID_PIERCING_POSSIBLE), NULL, prj.GetTextColor(TID_PIERCING_POSSIBLE) );
 			return FALSE;
 		}
-		
+
 		if( pItemElem->GetProp()->dwItemRare == 0xffffffff )
 		{
 			g_WndMng.PutString( prj.GetText(TID_PIERCING_POSSIBLE_ITEM), NULL, prj.GetTextColor(TID_PIERCING_POSSIBLE_ITEM) );
@@ -220,8 +220,8 @@ BOOL CWndPiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			m_pItemElem[0]->SetExtra( 0 );
 
 		pItemElem->SetExtra( 1 );
-		m_pItemElem[0]	= pItemElem;	
-		
+		m_pItemElem[0]	= pItemElem;
+
 		if( m_pItemElem[1] )
 		{
 			m_pItemElem[1]->SetExtra( 0 );
@@ -240,7 +240,7 @@ BOOL CWndPiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( m_pItemElem[0] )
 		{
 //sun: 8th refinement item change
-			if( pItemElem->GetProp()->dwID != ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) && pItemElem->GetProp()->dwID != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ) 
+			if( pItemElem->GetProp()->dwID != ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) && pItemElem->GetProp()->dwID != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 )
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
 				&& pItemElem->GetProp()->dwID != ITEM_INDEX( 25580, II_GEN_MAT_COSMOSTONE)
 #endif
@@ -262,7 +262,7 @@ BOOL CWndPiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( m_pItemElem[0] )
 		{
 			// Only commercial items are checked for auxiliary items
-			if( pItemElem->GetProp()->dwID != ITEM_INDEX( 10465, II_SYS_SYS_SCR_PIEPROT ) && pItemElem->GetProp()->dwID != ITEM_INDEX( 25234, II_SYS_SYS_SCR_PIEPROT2 ) 
+			if( pItemElem->GetProp()->dwID != ITEM_INDEX( 10465, II_SYS_SYS_SCR_PIEPROT ) && pItemElem->GetProp()->dwID != ITEM_INDEX( 25234, II_SYS_SYS_SCR_PIEPROT2 )
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
 				&& pItemElem->GetProp()->dwID != ITEM_INDEX( 25581, II_SYS_SYS_SCR_PIEPROT3 )
 #endif
@@ -274,17 +274,17 @@ BOOL CWndPiercing::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 
 			if( m_pItemElem[2] )
 				m_pItemElem[2]->SetExtra( 0 );
-			
+
 			pItemElem->SetExtra( 1 );
 			m_pItemElem[2]	= pItemElem;
 		}
-	}		
+	}
 
 	return TRUE;
 }
 
-BOOL CWndPiercing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndPiercing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 		case WIDC_OK:
@@ -301,7 +301,7 @@ BOOL CWndPiercing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				else
 					m_pPiercingMessageBox->m_Objid[2] = NULL_ID;
 
-				g_WndMng.OpenCustomBox( "", m_pPiercingMessageBox, this );				
+				g_WndMng.OpenCustomBox( "", m_pPiercingMessageBox, this );
 			}
 			break;
 		case WIDC_CANCEL:
@@ -310,7 +310,7 @@ BOOL CWndPiercing::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			}
 			break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 void CWndPiercing::OnDestroyChildWnd( CWndBase* pWndChild )

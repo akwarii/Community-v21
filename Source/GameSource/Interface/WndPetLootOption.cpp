@@ -21,18 +21,18 @@ static char THIS_FILE[] = __FILE__;
 #ifdef PAT_LOOTOPTION
 CWndPetLootOption::CWndPetLootOption() : m_nLootType ( g_Option.m_nLootType )
 {
-} 
-CWndPetLootOption::~CWndPetLootOption() 
-{ 
-} 
-void CWndPetLootOption::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndPetLootOption::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+CWndPetLootOption::~CWndPetLootOption()
+{
+}
+void CWndPetLootOption::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndPetLootOption::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 	CWndButton* pWndOption1 = (CWndButton*)GetDlgItem( WIDC_CHECK1 );
 	CWndButton* pWndOption2 = (CWndButton*)GetDlgItem( WIDC_CHECK2 );
 	CWndButton* pWndOption3 = (CWndButton*)GetDlgItem( WIDC_CHECK3 );
@@ -48,7 +48,7 @@ void CWndPetLootOption::OnInitialUpdate()
 	CWndButton* pWndOption13 = (CWndButton*)GetDlgItem( WIDC_CHECK13 );
 	CWndButton* pWndOption14 = (CWndButton*)GetDlgItem( WIDC_CHECK14 );
 
-	
+
 	if (m_nLootType & 0x1) pWndOption1->SetCheck(TRUE);
 	if (m_nLootType & 0x2) pWndOption2->SetCheck(TRUE);
 	if (m_nLootType & 0x4) pWndOption3->SetCheck(TRUE);
@@ -70,21 +70,21 @@ void CWndPetLootOption::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function the first time opens the window.
-BOOL CWndPetLootOption::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndPetLootOption::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PET_LOOT_OPTION, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-  //Used when opening the window directly 
-/*BOOL CWndPetLootOption::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
+  //Used when opening the window directly
+/*BOOL CWndPetLootOption::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
 }*/
 void CWndPetLootOption::ReceivedPacket()
 {
@@ -92,21 +92,21 @@ void CWndPetLootOption::ReceivedPacket()
 }
 
 
-BOOL CWndPetLootOption::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndPetLootOption::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndPetLootOption::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndPetLootOption::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndPetLootOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndPetLootOption::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndPetLootOption::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndPetLootOption::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndPetLootOption::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndPetLootOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	CWndButton* pWndOption1 = (CWndButton*)GetDlgItem( WIDC_CHECK1 );
 	CWndButton* pWndOption2 = (CWndButton*)GetDlgItem( WIDC_CHECK2 );
@@ -190,8 +190,8 @@ BOOL CWndPetLootOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 		Destroy();
 		break;
 	}
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 #endif // PAT_LOOTOPTION

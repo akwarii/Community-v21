@@ -22,5 +22,3 @@ time_t			g_tCurrent	= 0;
 int				g_nProcessCnt = 0;	// Variable counted once per process.
 
 CGuildCombat1to1Mng	g_GuildCombat1to1Mng;
-
-

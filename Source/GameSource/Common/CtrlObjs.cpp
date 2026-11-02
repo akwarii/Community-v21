@@ -3,7 +3,7 @@
 #include "../WorldServer/User.h"
 #include "party.h"
 #include "FLSkillSystem.h"
- 
+
 extern	CPartyMng	g_PartyMng;
 
 
@@ -17,17 +17,17 @@ void CContDamageCtrl::Init( void )
 	// chipi - Fixed the issue of becoming chaotic after a duel ends due to the area ctrl creation skill
 	m_bDuelTarget = FALSE;
 }
- 
+
 void CContDamageCtrl::Destroy( void )
 {
 	Init();
 }
- 
+
 void CContDamageCtrl::ApplyDamage( void )
 {
 	SkillProp *pSkillProp = m_pSkillProp;
 	AddSkillProp *pAddSkillProp = m_pAddSkillProp;
-	
+
 	CCtrl *pSrc = prj.GetCtrl( m_idSrc );			// Caster.  May disappear midway.
 	if( IsInvalidObj(pSrc) )
 	{
@@ -39,7 +39,7 @@ void CContDamageCtrl::ApplyDamage( void )
 	// chipi - Fixed the issue of becoming chaotic after a duel ends due to the area ctrl creation skill
 	if( pSrc->GetType() == OT_MOVER && !((CMover*)pSrc)->m_nDuel && m_bDuelTarget )
 		return;
-	
+
 	CCtrl *pCenter = prj.GetCtrl( m_idTarget );		// Central object.  May disappear midway.
 	D3DXVECTOR3 vPos = GetPos();					// Center coordinates
 	int nApplyType;
@@ -51,7 +51,7 @@ void CContDamageCtrl::ApplyDamage( void )
 void CContDamageCtrl::Process()
 {
 	SkillProp *pSkillProp = m_pSkillProp;
-	
+
 	if( pSkillProp->tmContinuousPain == NULL_ID )
 		FLERROR_LOG( PROGRAM_NAME, _T( "SkillProp tmContinuousPain of %s is -1" ), pSkillProp->dwID );
 
@@ -65,6 +65,3 @@ void CContDamageCtrl::Process()
 	if( (int)(g_tmCurrent - m_tmStart) > (int)m_pAddSkillProp->dwSkillTime )		// Ends when the total time has passed.
 		Delete();
 }
- 
-	
-

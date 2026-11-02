@@ -10,26 +10,26 @@ public:
 	virtual BOOL OnDropIcon( LPSHORTCUT pShortcut, CPoint point = 0 );
 
 };
-class CWndConfirmBuy : public CWndNeuz 
-{ 
-public: 
-	CWndConfirmBuy(); 
-	~CWndConfirmBuy(); 
+class CWndConfirmBuy : public CWndNeuz
+{
+public:
+	CWndConfirmBuy();
+	~CWndConfirmBuy();
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 
 private:
 	void		OnOK();
 	void		OnChangeBuyCount( DWORD dwBuy );
 
-public: 
+public:
 	CMover*			m_pMover;
 	FLItemElem*		m_pItemElem;
 	DWORD			m_dwItemId;
@@ -40,25 +40,25 @@ public:
 	int				m_nBuyType;		//sun: 11, Using shops with chips (guild war related)
 };
 
-class CWndWarning : public CWndNeuz 
-{ 
-public: 
-	CMover*			m_pMover;
-	FLItemElem*		m_pItemElem;
-	CWndWarning(); 
-	~CWndWarning(); 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-}; 
-
-// _JIN_SHOP_CART
-class FLWndCart : public CWndNeuz 
+class CWndWarning : public CWndNeuz
 {
 public:
-	FLWndCart(); 
-	~FLWndCart(); 
+	CMover*			m_pMover;
+	FLItemElem*		m_pItemElem;
+	CWndWarning();
+	~CWndWarning();
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+};
 
-public: 
+// _JIN_SHOP_CART
+class FLWndCart : public CWndNeuz
+{
+public:
+	FLWndCart();
+	~FLWndCart();
+
+public:
 	CMover*			m_pMover;
 	CWndItemCtrl*	m_pItemCtrl;
 	FLItemElem*		m_pItemElem;
@@ -69,8 +69,8 @@ public:
 	ULONGLONG		m_ulCostSum;
 	std::vector<int>		m_vecItemCheck;
 public:
-    virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 
 private:
 	void InsertNumber( int nNumber );
@@ -88,56 +88,56 @@ private:
 	BOOL		m_bSameID;
 	LPCHARACTER m_lpCharacter;
 	BOOL		m_bBlockState;
-}; 
+};
 
-class CWndConfirmSell : public CWndNeuz 
-{ 
-public: 
+class CWndConfirmSell : public CWndNeuz
+{
+public:
 	CMover* m_pMover;
 	FLItemElem* m_pItemElem;
 	CWndEdit* m_pEdit;
 	CWndStatic* m_pStatic;
 	CWndStatic* m_pStaticGold;
-	CWndConfirmSell(); 
-	~CWndConfirmSell(); 
+	CWndConfirmSell();
+	~CWndConfirmSell();
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 	virtual BOOL Process( void );
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
-}; 
-class CWndShop : public CWndNeuz 
-{ 
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
+};
+class CWndShop : public CWndNeuz
+{
 public:
 	CWndConfirmSell* m_pWndConfirmSell;
 	CWndWarning*	m_pWndWarning;
-public: 
+public:
 	BOOL m_bSexSort;
 	BOOL m_bLevelSort;
 	int		m_nCartCnt;
-	
+
 	CMover* m_pMover;
 	CWndItemCtrlVendor m_wndItemCtrl[ MAX_VENDOR_INVENTORY_TAB ];
 	CWndStatic m_static;
-	CWndShop(); 
-	~CWndShop(); 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	CWndShop();
+	~CWndShop();
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual void OnDestroyChildWnd( CWndBase* pWndChild );
 	virtual	void OnDestroy( void );
 	virtual BOOL OnDropIcon( LPSHORTCUT pShortcut, CPoint point = 0 ){return FALSE;}
-}; 
+};
 
 // _JIN_SHOP_CART
 typedef struct _T_SHOPCART
@@ -147,15 +147,15 @@ typedef struct _T_SHOPCART
 	LPSHORTCUT	m_pShortcut;
 	int			m_nShoptab;
 	int			m_nItemCnt;
-	
+
 }_T_SHOPCART,*PT_T_SHOPCART;
 
 
-class CFLWndShop_Cart : public CWndNeuz 
-{ 
+class CFLWndShop_Cart : public CWndNeuz
+{
 public:
-	CFLWndShop_Cart(); 
-	~CFLWndShop_Cart(); 
+	CFLWndShop_Cart();
+	~CFLWndShop_Cart();
 
 public:
 	void SetVecCart(std::vector<PT_T_SHOPCART> vecCart){m_vecCart = vecCart;/*.push_back(ptCart);*/}
@@ -178,14 +178,14 @@ public:
 	void			ReceivedPacket( PT_PACKET_SHOPPING_BASKET  ptShop );
 
 	virtual void OnMouseWndSurface( CPoint point );
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);
 	virtual void OnDestroyChildWnd( CWndBase* pWndChild );
 	virtual	void OnDestroy( void );
@@ -213,13 +213,13 @@ private:
 
 	BOOL	m_bWndState;
 	ULONGLONG	m_ulTempCost;
-	
+
 	//Cart Icon Render position
 	int			m_nCart_Width;
 	int			m_nCart_nHeight;
 	int			m_nCartIcon_PosX;
 	int			m_nCartIcon_PosY;
-    int			m_nSlotWidth;
+	int			m_nSlotWidth;
 	int			m_nCartCnt;
 	int			m_nCurSelect;
 	int			m_nDropItem;
@@ -244,18 +244,18 @@ private:
 	BOOL	IsFull(FLItemElem* pElem, PT_ITEM_SPEC pItemProp, int nNum );
 
 	UINT GetCostofOneItem( FLItemElem* pItemElem );
-	
+
 	void	CalculationWindowPosition( void );
-	
-}; 
+
+};
 
 
 // sun: 8th hair shop related changes and added plastic surgery feature.
 class CWndBeautyShopConfirm;
 class CWndUseCouponConfirm;
 
-class CWndBeautyShop : public CWndNeuz 
-{ 
+class CWndBeautyShop : public CWndNeuz
+{
 public:
 	CTexture         m_Texture;
 	CWndConfirmSell* m_pWndConfirmSell;
@@ -271,11 +271,11 @@ public:
 
 	int              m_nHairColorCostR;
 	int              m_nHairColorCostG;
-	int              m_nHairColorCostB;	
+	int              m_nHairColorCostB;
 
 	CPoint			 m_ColorScrollBar[3];
 	CPoint			 m_OriginalColorScrollBar[3];
-	
+
 // sun: 8th hair shop related changes and added plastic surgery feature.
 	CModelObject*	 m_pApplyModel;
 	CWndEdit*		 m_pRGBEdit[3];
@@ -284,28 +284,28 @@ public:
 	DWORD			 m_nHairNum[4];
 	DWORD			 m_dwSelectHairMesh;
 	CWndBeautyShopConfirm* m_pWndBeautyShopConfirm;
-	
+
 	BOOL m_bUseCoupon;
 	CWndUseCouponConfirm* m_pWndUseCouponConfirm;
-	
-public: 
-	CWndBeautyShop(); 
-	~CWndBeautyShop(); 
+
+public:
+	CWndBeautyShop();
+	~CWndBeautyShop();
 	void    ReSetBar( FLOAT r, FLOAT g, FLOAT b );
 
 	virtual HRESULT RestoreDeviceObjects();
 	virtual HRESULT InvalidateDeviceObjects();
 	virtual HRESULT DeleteDeviceObjects();
-	
+
 	virtual void OnMouseWndSurface( CPoint point );
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual void OnDestroyChildWnd( CWndBase* pWndChild );
 	virtual	void OnDestroy( void );
 
@@ -316,52 +316,52 @@ public:
 	void UpdateModels();
 
 	void UseHairCoupon(BOOL isUse);
-}; 
+};
 
 // sun: 8th hair shop related changes and added plastic surgery feature.
-class CWndUseCouponConfirm : public CWndNeuz 
-{	
+class CWndUseCouponConfirm : public CWndNeuz
+{
 public:
 	BOOL  m_bUseCoupon;
 	DWORD m_TargetWndId;
 	BOOL  m_checkClose;
 	int   m_MainFlag;
-public: 
-	CWndUseCouponConfirm(); 
-	virtual ~CWndUseCouponConfirm(); 
-	
+public:
+	CWndUseCouponConfirm();
+	virtual ~CWndUseCouponConfirm();
+
 	virtual void OnDestroy();
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 
 	void SetInfo(DWORD targetWndId, int flag);
-}; 
+};
 
-class CWndBeautyShopConfirm : public CWndNeuz 
+class CWndBeautyShopConfirm : public CWndNeuz
 {
 public:
 	int m_ParentId;
 
-public: 
-	CWndBeautyShopConfirm(); 
-	virtual ~CWndBeautyShopConfirm(); 
-	
+public:
+	CWndBeautyShopConfirm();
+	virtual ~CWndBeautyShopConfirm();
+
 	virtual void OnDestroy();
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
-}; 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
+};
 
 class CWndFaceShop : public CWndNeuz
 {
@@ -378,27 +378,27 @@ public:
 	DWORD m_nNewFaceNum[4];
 	int m_nCost;
 	int m_ChoiceBar;
-	
+
 	CWndBeautyShopConfirm* m_pWndBeautyShopConfirm;
 
 	BOOL m_bUseCoupon;
-	CWndUseCouponConfirm* m_pWndUseCouponConfirm;	
+	CWndUseCouponConfirm* m_pWndUseCouponConfirm;
 
 public:
-	CWndFaceShop(); 
+	CWndFaceShop();
 	~CWndFaceShop();
-	
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual	void OnDestroy( void );
 	virtual void OnDestroyChildWnd( CWndBase* pWndChild );
-		
+
 	void DrawFaces(int ChoiceFlag, C2DRender* p2DRender, D3DXMATRIX matView);
 	void UpdateModels();
 

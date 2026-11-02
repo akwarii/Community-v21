@@ -19,7 +19,7 @@ const FLOAT CFLWndTeleporterMng::EXTEND_RATIO( 0.4F );
 CFLWndTeleporterMng::CFLWndTeleporterMng():
 m_rectRevisedMapPosition( 0, 0, 0, 0 ),
 m_byTransparentStateAlpha( NORMAL_STATE_ALPHA ),
-m_bySelectedMapLocationID( CONT_NODATA ), 
+m_bySelectedMapLocationID( CONT_NODATA ),
 m_fRevisedMapSizeRatio( 1.0F ),
 m_pTelGeneral(NULL),
 m_pTelUse(NULL),
@@ -28,34 +28,34 @@ m_pTexTeleport_Use(NULL),
 m_pMapTexture(NULL),
 m_nPointState(-1)
 {
-	
+
 }
 CFLWndTeleporterMng::~CFLWndTeleporterMng()
 {
 
 }
 //-------------------------------------------------------------------------------------------------
-FLOAT CFLWndTeleporterMng::CalculateMapIconStartPosition( CPoint& pointDestinationPosition, 
-															  FLOAT fIconPositionX, 
-															  FLOAT fIconPositionY, 
-															  const CTexture* const pIconTexture, 
+FLOAT CFLWndTeleporterMng::CalculateMapIconStartPosition( CPoint& pointDestinationPosition,
+															  FLOAT fIconPositionX,
+															  FLOAT fIconPositionY,
+															  const CTexture* const pIconTexture,
 															  FLOAT fIconSizeRatio ,
 															  float fRevisedMapSizeRatio)
 {
 	FLOAT fRevisedIconSizeRatio = fIconSizeRatio * fRevisedMapSizeRatio;
 	FLOAT fRevisedIconSizeX = static_cast< FLOAT >( pIconTexture->m_size.cx ) * fRevisedIconSizeRatio;
 	FLOAT fRevisedIconSizeY = static_cast< FLOAT >( pIconTexture->m_size.cy ) * fRevisedIconSizeRatio;
-	pointDestinationPosition.SetPoint( 
-		static_cast< int >( fIconPositionX - ( fRevisedIconSizeX * 0.5f ) ), 
+	pointDestinationPosition.SetPoint(
+		static_cast< int >( fIconPositionX - ( fRevisedIconSizeX * 0.5f ) ),
 		static_cast< int >( fIconPositionY - ( fRevisedIconSizeY * 0.5f ) ) );
 	return fRevisedIconSizeRatio;
 }
 //-------------------------------------------------------------------------------------------------
 
-FLOAT CFLWndTeleporterMng::CalculateMapIconRectFromPoint( CRect& rectDestinationIcon, 
-															  FLOAT fIconPositionX, 
-															  FLOAT fIconPositionY, 
-															  const CTexture* const pIconTexture, 
+FLOAT CFLWndTeleporterMng::CalculateMapIconRectFromPoint( CRect& rectDestinationIcon,
+															  FLOAT fIconPositionX,
+															  FLOAT fIconPositionY,
+															  const CTexture* const pIconTexture,
 															  FLOAT fIconSizeRatio,
 															  float fRevisedMapSizeRatio)
 {
@@ -69,16 +69,16 @@ FLOAT CFLWndTeleporterMng::CalculateMapIconRectFromPoint( CRect& rectDestination
 	FLOAT fRevisedIconSizeY = static_cast< FLOAT >( pIconTexture->m_size.cy ) * fRevisedIconSizeRatio;
 	FLOAT fRevisedIconStartPositionX = fIconPositionX - ( fRevisedIconSizeX * 0.5f );
 	FLOAT fRevisedIconStartPositionY = fIconPositionY - ( fRevisedIconSizeY * 0.5f );
-	rectDestinationIcon.SetRect( 
-		static_cast< int >( fRevisedIconStartPositionX ), 
-		static_cast< int >( fRevisedIconStartPositionY ), 
-		static_cast< int >( fRevisedIconStartPositionX + fRevisedIconSizeX ), 
+	rectDestinationIcon.SetRect(
+		static_cast< int >( fRevisedIconStartPositionX ),
+		static_cast< int >( fRevisedIconStartPositionY ),
+		static_cast< int >( fRevisedIconStartPositionX + fRevisedIconSizeX ),
 		static_cast< int >( fRevisedIconStartPositionY + fRevisedIconSizeY ) );
 	return fRevisedIconSizeRatio;
 }
 //-------------------------------------------------------------------------------------------------
-const D3DXVECTOR3& CFLWndTeleporterMng::ConvertPosition( D3DXVECTOR3& vDestination, 
-															 const D3DXVECTOR3& vSource, 
+const D3DXVECTOR3& CFLWndTeleporterMng::ConvertPosition( D3DXVECTOR3& vDestination,
+															 const D3DXVECTOR3& vSource,
 															 BYTE byLocationID,CRect rectRevisedMapPosition)
 {
 	CRect rectLocationRealPosition = prj.m_MapInformationManager.FindRealPosition( byLocationID );
@@ -96,8 +96,8 @@ const D3DXVECTOR3& CFLWndTeleporterMng::ConvertPosition( D3DXVECTOR3& vDestinati
 	return vDestination;
 }
 //-------------------------------------------------------------------------------------------------
-const D3DXVECTOR3& CFLWndTeleporterMng::ReconvertPosition( D3DXVECTOR3& vDestination, 
-															   const D3DXVECTOR3& vSource, 
+const D3DXVECTOR3& CFLWndTeleporterMng::ReconvertPosition( D3DXVECTOR3& vDestination,
+															   const D3DXVECTOR3& vSource,
 															   BYTE byLocationID ,
 															   CRect rectRevisedMapPosition)
 {
@@ -114,7 +114,7 @@ const D3DXVECTOR3& CFLWndTeleporterMng::ReconvertPosition( D3DXVECTOR3& vDestina
 	return vDestination;
 }
 //-------------------------------------------------------------------------------------------------
-const CRect& CFLWndTeleporterMng::ReviseScriptRectInformation( CRect& rectDestination, 
+const CRect& CFLWndTeleporterMng::ReviseScriptRectInformation( CRect& rectDestination,
 																   const CRect& rectSource,
 																   float fRevisedMapSizeRatio,
 																   CRect rectRevisedMapPosition)
@@ -207,13 +207,13 @@ BOOL CFLWndTeleporterMng::OnChildNotify	( UINT message, UINT nID, LRESULT* pLRes
 		}
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //-------------------------------------------------------------------------------------------------
 void CFLWndTeleporterMng::OnDraw			( C2DRender* p2DRender )
 {
-    RenderMap( p2DRender );
+	RenderMap( p2DRender );
 	CPoint point = this->GetMousePoint();
 	if(m_pTelGeneral)
 	{
@@ -225,7 +225,7 @@ void CFLWndTeleporterMng::OnDraw			( C2DRender* p2DRender )
 	}
 	if(m_pTelUse)
 	{
-		m_pTelUse->RenderAddUserPoint( p2DRender, 
+		m_pTelUse->RenderAddUserPoint( p2DRender,
 									   m_bySelectedMapLocationID,
 									   point,
 									   m_rectRevisedMapPosition,
@@ -265,7 +265,7 @@ void CFLWndTeleporterMng::SendPacket(const FLPacket* pkPacket)
 //-------------------------------------------------------------------------------------------------
 void CFLWndTeleporterMng::ReceivedPacket( FLSnapshotTeleportMapOpenNoti* pkOpenTeleport)
 {
-	g_WndMng.CloseFuncApp();	
+	g_WndMng.CloseFuncApp();
 
 	if(pkOpenTeleport->dwItemObjID != NULL_ID)
 	{
@@ -324,7 +324,7 @@ void CFLWndTeleporterMng::RecChangePointNamePacket( FLSnapshotTeleportMapChgPoin
 //-------------------------------------------------------------------------------------------------
 void CFLWndTeleporterMng::OnInitialUpdate( )
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 
 	m_pTexTeleport_General = prj.m_MapInformationManager.GetTeleportTexture_General();
 	m_pTexTeleport_Use = prj.m_MapInformationManager.GetTeleportTexture_User();
@@ -341,7 +341,7 @@ void CFLWndTeleporterMng::OnInitialUpdate( )
 	case TELEPORT_MAP_TYPE_SPEC:
 		{
 			if( pBT_PositionInvert )
-				pBT_PositionInvert->EnableWindow( FALSE );	
+				pBT_PositionInvert->EnableWindow( FALSE );
 		}
 		break;
 
@@ -431,11 +431,11 @@ void CFLWndTeleporterMng::RenderMap( C2DRender* p2DRender )
 		return;
 	}
 
-	p2DRender->RenderTexture( 
-		CPoint( m_rectRevisedMapPosition.left, m_rectRevisedMapPosition.top ), 
-		m_pMapTexture, 
-		m_byTransparentStateAlpha, 
-		m_fRevisedMapSizeRatio, 
+	p2DRender->RenderTexture(
+		CPoint( m_rectRevisedMapPosition.left, m_rectRevisedMapPosition.top ),
+		m_pMapTexture,
+		m_byTransparentStateAlpha,
+		m_fRevisedMapSizeRatio,
 		m_fRevisedMapSizeRatio );
 }
 

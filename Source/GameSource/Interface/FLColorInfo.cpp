@@ -5,7 +5,7 @@
 
 
 //---------------------------------------------------------------------------------------------
-// Constructor 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CFLColorInfo::CFLColorInfo()
 :	m_byA( 255 )
@@ -18,7 +18,7 @@ CFLColorInfo::CFLColorInfo()
 
 
 //---------------------------------------------------------------------------------------------
-// Destructor 
+// Destructor
 //---------------------------------------------------------------------------------------------
 CFLColorInfo::~CFLColorInfo()
 {
@@ -28,7 +28,7 @@ CFLColorInfo::~CFLColorInfo()
 //---------------------------------------------------------------------------------------------
 // Set Color Info ( set color info )
 // param	: Red, Green, Blue, Alpha
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CFLColorInfo::SetColorInfo( BYTE byR, BYTE byG, BYTE byB, BYTE byA /* = 255*/ )
 {
@@ -44,7 +44,7 @@ void CFLColorInfo::SetColorInfo( BYTE byR, BYTE byG, BYTE byB, BYTE byA /* = 255
 //---------------------------------------------------------------------------------------------
 // Set Color Info ( set color info )
 // param	: dwColor
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CFLColorInfo::SetColorInfo( DWORD dwColor )
 {
@@ -55,6 +55,3 @@ void CFLColorInfo::SetColorInfo( DWORD dwColor )
 	m_byG = static_cast<BYTE>( ( dwColor >> 8  ) & 0xFF );
 	m_byB = static_cast<BYTE>( dwColor & 0xFF );
 }
-
-
-

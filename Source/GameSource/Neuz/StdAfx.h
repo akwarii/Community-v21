@@ -1,6 +1,6 @@
 #if !defined(AFX_STDAFX_H__A9DB83DB_A9FD_11D0_BFD1_444553540000__INCLUDED_)
 #define AFX_STDAFX_H__A9DB83DB_A9FD_11D0_BFD1_444553540000__INCLUDED_
-#pragma once 
+#pragma once
 #define POINTER_64 __ptr64
 
 #define WIN32_LEAN_AND_MEAN		// Exclude rarely-used stuff from Windows headers
@@ -14,32 +14,32 @@
 
 #define		__CLIENT
 #define		_HAS_ITERATOR_DEBUGGING 0
-   
-// Windows or Standard        
-#include <afxwin.h>      
-#include <AFXTEMPL.H>        // MFC Automation classes  
+
+// Windows or Standard
+#include <afxwin.h>
+#include <AFXTEMPL.H>        // MFC Automation classes
 #ifdef _xtrap
-#include <xdebug>   
+#include <xdebug>
 #endif
-#include <winuser.h>    
-#include <basetsd.h>  
-#include <memory.h>  
-#include <mmsystem.h>   
-#include <string>   
-#include <string.h> 
-#include <stdio.h>  
-#include <tchar.h>  
-#include <time.h> 
+#include <winuser.h>
+#include <basetsd.h>
+#include <memory.h>
+#include <mmsystem.h>
+#include <string>
+#include <string.h>
+#include <stdio.h>
+#include <tchar.h>
+#include <time.h>
 #include <stdlib.h>
 #include <process.h>
 
 #include <afxdisp.h>        // MFC Automation classes
 
-// STL 
+// STL
 #include <vector>
 #include <list>
 #include <map>
-#include <string> 
+#include <string>
 #include <queue>
 
 #ifndef	_DEBUG
@@ -56,9 +56,9 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include <logging/FLLogFacade.h>
 #include <network/FLNetworkCommon.h>
 
-// exception handler related 
+// exception handler related
 
-#include "NeuzVersion.h"  
+#include "NeuzVersion.h"
 #include "VersionCommon.h"
 #include "../all/Dekane.hpp"
 
@@ -68,8 +68,8 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "../CommonDefine/FLReturnStateCode.h"
 
 #include "DefineCommon.h"
-#include "resource.h"    
-#include "authorization.h" 
+#include "resource.h"
+#include "authorization.h"
 
 #pragma	warning( push )
 #pragma warning( disable : 4819 )
@@ -79,9 +79,9 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include <DShow.h>
 
 #include "dxutil.h"
-#include "d3denumeration.h" 
+#include "d3denumeration.h"
 #include "d3dsettings.h"
-#include "d3dapp.h" 
+#include "d3dapp.h"
 #include "vutil.h"
 #include "d3dfont.h"
 #include "d3dutil.h"
@@ -130,7 +130,7 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "../UnhandledException/ExceptionHandler.h"
 #include "FLContentSwitch.h"
 // MultiMedia
-#include <atlbase.h> 
+#include <atlbase.h>
 // Common
 #include "data.h"
 #include "timer.h"
@@ -182,7 +182,7 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "Ctrl.h"
 #include "Item.h"
 #include "sfxbase.h"
-#include "Mover.h"   
+#include "Mover.h"
 #include "Region.h"
 //#include "Weather.h"
 #include "Camera.h"
@@ -195,33 +195,33 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 
 // Interface
 #include "EditString.h"      // CEditString extending CString
-#include "tooltip.h"         // Tooltip 
-#include "ITheme.h"          // Class defining interface colors, skins, fonts, etc. 
-#include "WndBase.h"         // Base window class, and various other controls (buttons, scrollbars, etc.) 
+#include "tooltip.h"         // Tooltip
+#include "ITheme.h"          // Class defining interface colors, skins, fonts, etc.
+#include "WndBase.h"         // Base window class, and various other controls (buttons, scrollbars, etc.)
 #include "WndControl.h"      // Various window controls (buttons, scrollbars, etc.)
 #include "WndEditCtrl.h"     // Edit control, IME, text input
 #include "WndItemCtrl.h"     // Various window controls (buttons, scrollbars, etc.)
 #include "WndTradeCtrl.h"     // Various window controls (buttons, scrollbars, etc.)
-#include "WndNeuz.h"         // Base class for Neuz-style window output 
-#include "WndMessageBox.h"   // Message box, warning, exit, etc. 
+#include "WndNeuz.h"         // Base class for Neuz-style window output
+#include "WndMessageBox.h"   // Message box, warning, exit, etc.
 #include "WndGuideSystem.h"
 #include "WndTitle.h"        // Title window classes (Login, Character List, etc.)
-#include "WndTaskBar.h"      // Task bar class related, menu, etc. 
+#include "WndTaskBar.h"      // Task bar class related, menu, etc.
 #include "WndField.h"        // Field window classes (status, inventory, etc.)
 #include "WndCommunication.h"// Field window classes (status, inventory, etc.)
-#include "WndOption.h"       // Option related 
+#include "WndOption.h"       // Option related
 #include "WndOptionGame.h"	 // Game options
-#include "WndDialog.h"       // Conversation  
-#include "WndShop.h"         // Shop 
+#include "WndDialog.h"       // Conversation
+#include "WndShop.h"         // Shop
 #include "WndMessengerSearch.h" // Messenger search window
-#include "WndManager.h"      // Window manager 
-#include "WndWorld.h"        // World window 
+#include "WndManager.h"      // Window manager
+#include "WndWorld.h"        // World window
 #include "WndGuild.h"			// Guild window
 #include "WndRankGuild.h"		// Guild ranking
 #include "WndRankInfo.h"
 #include "WndRankWar.h"
 #include "WndGuildVote.h"         // Guild vote window
-#include "WndUpgradeBase.h"         // Refining window 
+#include "WndUpgradeBase.h"         // Refining window
 
 #include "FLColorManager.h"
 #include "WndFontColorManager.h"
@@ -257,13 +257,13 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #define D3DDEVICE   g_Neuz.m_pd3dDevice
 
 
-extern BYTE             g_bKeyTable[256]; // Key input table 
+extern BYTE             g_bKeyTable[256]; // Key input table
 extern BOOL             g_bSlotSwitchAboutEquipItem[ MAX_SLOT_ITEM ];
-extern CNeuzApp         g_Neuz        ; // Application class, DX3D framework 
-extern CToolTip         g_toolTip     ; // Tooltip output 
+extern CNeuzApp         g_Neuz        ; // Application class, DX3D framework
+extern CToolTip         g_toolTip     ; // Tooltip output
 extern CToolTip         g_toolTipSub1 ;
 extern CToolTip         g_toolTipSub2 ;
-extern CMover*          g_pPlayer     ; // Player object 
+extern CMover*          g_pPlayer     ; // Player object
 extern CWorldMng	    g_WorldMng    ;
 extern CProject         prj;
 extern CModelObject*    g_pBipedMesh;
@@ -279,7 +279,7 @@ struct CULLINFO
 };
 extern CULLINFO     g_cullinfo;
 extern FLTickCount	g_TickCount;
-extern CFlyffEvent	g_eLocal; 
+extern CFlyffEvent	g_eLocal;
 extern ADDSMMODE	g_AddSMMode;
 extern DWORD		g_tmCurrent;	// Current time for global use.
 extern int			g_nRenderCnt;	// Variable counted once per render frame
@@ -301,4 +301,4 @@ inline int (WINAPIV* __vsnprintf)(char*, size_t, const char*, va_list) = _vsnpri
 inline int (WINAPIV* __vsnwprintf)(wchar_t*, size_t, const wchar_t*, va_list) = _vsnwprintf;
 
 
-#endif 
+#endif

@@ -21,8 +21,8 @@ typedef struct GUIDE_STRUCT
 	int		m_nLevel;
 	UINT	m_nInput;
 	CString m_strInput;
-	
-	GUIDE_STRUCT() 
+
+	GUIDE_STRUCT()
 	{
 		init();
 	};
@@ -36,10 +36,10 @@ typedef struct GUIDE_STRUCT
 
 } GUIDE_STRUCT;
 
-class CWndGuideTextMgr : public CWndNeuz 
-{ 
+class CWndGuideTextMgr : public CWndNeuz
+{
 
-public: 
+public:
 	CString		m_strHelpKey;
 	CTexture*	m_pTextureBG;
 	CRect       m_Rect[4];
@@ -58,36 +58,36 @@ public:
 //sun: 12, tutorial improvements
 	void _SetGuideText( GUIDE_STRUCT guide, bool bIsNext);
 
-	CWndGuideTextMgr(); 
-	~CWndGuideTextMgr(); 
-	
+	CWndGuideTextMgr();
+	~CWndGuideTextMgr();
+
 	void UpDate();
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual	void PaintFrame( C2DRender* p2DRender );
 	virtual	BOOL OnEraseBkgnd( C2DRender* p2DRender );
-}; 
+};
 
-class CWndGuideSelection : public CWndNeuz 
+class CWndGuideSelection : public CWndNeuz
 {
 public:
 	CWndGuideSelection();
 	virtual ~CWndGuideSelection();
-	
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual void OnRButtonDown( UINT nFlags, CPoint point );
 };
 //sun: 12, tutorial improvements
@@ -113,7 +113,7 @@ struct CONDITION
 	int			nOpenedWindowID;
 	CString		strInput;
 
-	void Init() 
+	void Init()
 	{
 		bIsKeyMove = bIsCamMove = bIsCamZoomed = bIsClickOnLand = false;
 		nOpenedWindowID = nInputKey = 0;
@@ -121,25 +121,25 @@ struct CONDITION
 	};
 };
 
-class CWndInfoPang : public CWndNeuz 
+class CWndInfoPang : public CWndNeuz
 {
 
 public:
-	CWndInfoPang() {}; 
-	virtual ~CWndInfoPang(); 
+	CWndInfoPang() {};
+	virtual ~CWndInfoPang();
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual void OnRButtonUp( UINT nFlags, CPoint point );
 };
 
-class CWndGuideSystem : public CWndNeuz 
+class CWndGuideSystem : public CWndNeuz
 {
 public:
 	BOOL				 m_bIsLoad;
@@ -163,10 +163,10 @@ public:
 	CModelObject*		 m_pModel;
 	CWndGuideTextMgr*    m_wndGuideText;
 	CWndGuideSelection*  m_wndGuideSelection;
-	
+
 	CWndMenu			m_wndMenuPlace;
-	
-	
+
+
 public:
 	void SetAni(int nJob, int nAniKind);
 	void ChangeModel( int nJob );
@@ -180,15 +180,15 @@ public:
 
 	void		 SendGuideMessage( int nMsg );
 	BOOL		 LoadGuide( LPCTSTR lpszFileName );
-		
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 	virtual void OnRButtonDown( UINT nFlags, CPoint point );
 	virtual	void PaintFrame( C2DRender* p2DRender );
 	virtual BOOL Process();

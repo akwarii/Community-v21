@@ -6,14 +6,14 @@
 #include "Sfx.h"
 
 // Call this to create an SFX.
-// 
+//
 // pd3dDevice d3d device
 // dwSfxObj ID of the SFX
 // vPosSrc position it was shot from
 // idSrc ID of the shooter
 // vPosDest position to be hit
 // idDest ID of the target
-CSfx* CreateSfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj, const D3DXVECTOR3& vPosSrc, OBJID idSrc = NULL_ID, const D3DXVECTOR3& vPosDest = D3DXVECTOR3( 0, 0, 0), OBJID idDest = NULL_ID, int nSec = 0, BOOL bManageWorld  = TRUE );				
+CSfx* CreateSfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj, const D3DXVECTOR3& vPosSrc, OBJID idSrc = NULL_ID, const D3DXVECTOR3& vPosDest = D3DXVECTOR3( 0, 0, 0), OBJID idDest = NULL_ID, int nSec = 0, BOOL bManageWorld  = TRUE );
 CSfx* CreateItemReadySfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj, const D3DXVECTOR3& vPosSrc, OBJID idSrc = NULL_ID, const D3DXVECTOR3& vPosDest = D3DXVECTOR3( 0, 0, 0), OBJID idDest = NULL_ID, int nSec = 0 );
 CSfxShoot* CreateShootSfx( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj, D3DXVECTOR3& vPosSrc, OBJID idSrc = NULL_ID, const D3DXVECTOR3& vPosDest = D3DXVECTOR3( 0, 0, 0), OBJID idDest = NULL_ID, int nSec = 0 );
 CSfx* CreateSfxYoYo( LPDIRECT3DDEVICE9 pd3dDevice, DWORD dwSfxObj, D3DXVECTOR3& vPosSrc, OBJID idSrc = NULL_ID, const D3DXVECTOR3& vPosDest = D3DXVECTOR3( 0, 0, 0), OBJID idDest = NULL_ID, int nSec = 0 );

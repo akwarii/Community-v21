@@ -26,7 +26,7 @@ void CHousingDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKe
 			{
 				DWORD dwPlayerId;
 				ar >> dwPlayerId;
-				
+
 				LoadHousingInfo( dwPlayerId, dwCompletionKey );
 			}
 			break;
@@ -35,11 +35,11 @@ void CHousingDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKe
 			{
 				DWORD dwPlayerId, dwItemId;
 				ar >> dwPlayerId >> dwItemId;
-				
+
 				InsertFurnitureList( dwPlayerId, dwItemId, dwCompletionKey );
 			}
 			break;
-			
+
 		case QUERY_HOUSING_SETUP_FURNITURE:
 			{
 				DWORD dwPlayerId;
@@ -134,7 +134,7 @@ void CHousingDBCtrl::InsertFurnitureList( DWORD dwPlayerId, DWORD dwItemId, DPID
 
 void CHousingDBCtrl::SetupFurniture( DWORD dwPlayerId, HOUSINGINFO housingInfo, DPID dpId )
 {
-	if( GetQueryObject()->Execute( "usp_Housing_Update '%02d', '%07d', %d, %d, %f, %f, %f, %f", 
+	if( GetQueryObject()->Execute( "usp_Housing_Update '%02d', '%07d', %d, %d, %f, %f, %f, %f",
 		g_appInfo.dwSys, dwPlayerId, housingInfo.dwItemId, housingInfo.bSetup,
 		housingInfo.vPos.x, housingInfo.vPos.y, housingInfo.vPos.z, housingInfo.fAngle ) )
 	{
@@ -156,7 +156,7 @@ void CHousingDBCtrl::DeleteFurnitureList( DWORD dwPlayerId, HOUSINGINFO housingI
 
 void CHousingDBCtrl::SetVisitAllow( DWORD dwPlayerId, DWORD dwTargetId, BOOL bAllow, DPID dpId )
 {
-	if( GetQueryObject()->Execute( "%s '%02d', '%07d', '%07d'", 
+	if( GetQueryObject()->Execute( "%s '%02d', '%07d', '%07d'",
 		bAllow? "usp_Housing_Visit_Insert": "usp_Housing_Visit_Delete",
 		g_appInfo.dwSys, dwPlayerId, dwTargetId ) )
 	{

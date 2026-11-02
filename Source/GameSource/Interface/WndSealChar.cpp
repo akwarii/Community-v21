@@ -2,32 +2,32 @@
 #include "WndSealChar.h"
 
 /****************************************************
- 
+
 
 ****************************************************/
 
-CWndSealChar::CWndSealChar() 
-{ 
+CWndSealChar::CWndSealChar()
+{
 
-} 
-CWndSealChar::~CWndSealChar() 
-{ 
-} 
-void CWndSealChar::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndSealChar::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+CWndSealChar::~CWndSealChar()
+{
+}
+void CWndSealChar::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndSealChar::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
 	CString strTemp;
 
 
 	strTemp.Format( _T( prj.GetText(TID_DIAG_SEAL_CHAR_TEXT01) ) ); // Change this to change the message
-	
+
 	pWndText->SetString( strTemp );
 
 	// Part that moves the window to the center.
@@ -41,35 +41,35 @@ void CWndSealChar::OnInitialUpdate()
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
-	Move( point );	
-} 
+	Move( point );
+}
 // Calling this function the first time opens the window.
-BOOL CWndSealChar::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSealChar::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SEAL_CHAR, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
- 
+
 */
-BOOL CWndSealChar::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndSealChar::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndSealChar::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndSealChar::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndSealChar::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndSealChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndSealChar::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndSealChar::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndSealChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	BOOL bResult = FALSE;
-	if( nID == WIDC_OK ) 
+	if( nID == WIDC_OK )
 	{
 		g_DPlay.SendSealChar(  );		// Character seal request
 		bResult = TRUE;
@@ -77,12 +77,12 @@ BOOL CWndSealChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	// Must!!! Set to TRUE and remove it from memory!!
 	if( bResult )
 		Destroy( /*TRUE*/ );
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
-CWndSealCharSelect::CWndSealCharSelect() 
-{ 
+CWndSealCharSelect::CWndSealCharSelect()
+{
 	memset( m_szSrc1, 0, sizeof(m_szSrc1) );
 	m_idSrc1 = NULL_ID;
 	memset( m_szSrc2, 0, sizeof(m_szSrc2) );
@@ -90,26 +90,26 @@ CWndSealCharSelect::CWndSealCharSelect()
 	m_lPlayerSlot1 = -1;
 	m_lPlayerSlot2 = -1;
 	m_sCount = 0;
-} 
+}
 
-CWndSealCharSelect::~CWndSealCharSelect() 
-{ 
-} 
+CWndSealCharSelect::~CWndSealCharSelect()
+{
+}
 
-void CWndSealCharSelect::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
+void CWndSealCharSelect::OnDraw( C2DRender* p2DRender )
+{
+}
 
 
-void CWndSealCharSelect::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
-	
+void CWndSealCharSelect::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
+
 	CString strTemp( _T("") );
 	CString	strName1( _T("") );
 	CString strName2( _T("") );
 
-	strTemp.Format( _T( prj.GetText(TID_DIAG_SEAL_CHAR_SELECT_TEXT01) ) ); 
+	strTemp.Format( _T( prj.GetText(TID_DIAG_SEAL_CHAR_SELECT_TEXT01) ) );
 
 	CWndText* pWndText( (CWndText*)GetDlgItem( WIDC_TEXT1 ) );
 	FLERROR_ASSERT_LOG_RETURN_VOID( pWndText, _T("[Character Seal Selection] Window text pointer is invalid.") );
@@ -118,7 +118,7 @@ void CWndSealCharSelect::OnInitialUpdate()
 
 	CWndButton* pWndButtonChar_1st( NULL );
 	CWndButton* pWndButtonChar_2nd( NULL );
-	
+
 	pWndButtonChar_1st = (CWndButton*)GetDlgItem( WIDC_RADIO1 );
 	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButtonChar_1st, _T("[Character Seal Selection] Window text pointer is invalid.") );
 
@@ -132,37 +132,37 @@ void CWndSealCharSelect::OnInitialUpdate()
 	CRect rectWindow = GetWindowRect();
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
 
-	Move( point );	
-} 
+	Move( point );
+}
 
 
 // Calling this function the first time opens the window.
-BOOL CWndSealCharSelect::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSealCharSelect::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SEAL_CHAR_SELECT, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
- 
+
 */
-BOOL CWndSealCharSelect::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndSealCharSelect::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndSealCharSelect::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndSealCharSelect::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndSealCharSelect::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndSealCharSelect::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndSealCharSelect::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndSealCharSelect::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndSealCharSelect::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	BOOL bResult = FALSE;
-	if( nID == WIDC_OK ) 
+	if( nID == WIDC_OK )
 	{
 		UINT nRadios[2] = { WIDC_RADIO1, WIDC_RADIO2 };
 		int i=0;
@@ -195,8 +195,8 @@ BOOL CWndSealCharSelect::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 	// Must!!! Set to TRUE and remove it from memory!!
 	if( bResult )
 		Destroy( /*TRUE*/ );
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndSealCharSelect::SetData( short sCount,LONG lPlayerSolt1,LONG lPlayerSolt2,u_long uPlayerID1,u_long uPlayerID2, char* szName1, char* szName2 )
 {
@@ -210,7 +210,7 @@ void CWndSealCharSelect::SetData( short sCount,LONG lPlayerSolt1,LONG lPlayerSol
 	m_sCount = sCount;
 
 	CWndButton* pWndButton[ 2 ];
-	
+
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_RADIO1 );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_RADIO2 );
 
@@ -219,22 +219,22 @@ void CWndSealCharSelect::SetData( short sCount,LONG lPlayerSolt1,LONG lPlayerSol
 }
 
 
-CWndSealCharSend::CWndSealCharSend() 
-{ 
+CWndSealCharSend::CWndSealCharSend()
+{
 	memset( m_szSrc1, 0, sizeof(m_szSrc1) );
 	m_idSrc1 = NULL_ID;
-} 
-CWndSealCharSend::~CWndSealCharSend() 
-{ 
-} 
-void CWndSealCharSend::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndSealCharSend::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+CWndSealCharSend::~CWndSealCharSend()
+{
+}
+void CWndSealCharSend::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndSealCharSend::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
 	CString strTemp;
@@ -254,35 +254,35 @@ void CWndSealCharSend::OnInitialUpdate()
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
-	Move( point );	
-} 
+	Move( point );
+}
 // Calling this function the first time opens the window.
-BOOL CWndSealCharSend::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSealCharSend::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SEAL_CHAR_SEND, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
- 
+
 */
-BOOL CWndSealCharSend::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndSealCharSend::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndSealCharSend::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndSealCharSend::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndSealCharSend::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndSealCharSend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndSealCharSend::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndSealCharSend::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndSealCharSend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	BOOL bResult = TRUE;
-	if( nID == WIDC_YES ) 
+	if( nID == WIDC_YES )
 	{
 
 		g_DPlay.SendSealCharConm( m_idSrc1 );		// Character seal request
@@ -292,8 +292,8 @@ BOOL CWndSealCharSend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 	// Must!!! Set to TRUE and remove it from memory!!
 	if( bResult )
 		Destroy( /*TRUE*/ );
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndSealCharSend::SetData( u_long uPlayerID1, char* szName1 )
 {
@@ -311,22 +311,22 @@ void CWndSealCharSend::SetData( u_long uPlayerID1, char* szName1 )
 
 
 
-CWndSealCharSet::CWndSealCharSet() 
-{ 
+CWndSealCharSet::CWndSealCharSet()
+{
 	memset( m_szSrc1, 0, sizeof(m_szSrc1) );
 	m_idSrc1 = NULL_ID;
-} 
-CWndSealCharSet::~CWndSealCharSet() 
-{ 
-} 
-void CWndSealCharSet::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndSealCharSet::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+CWndSealCharSet::~CWndSealCharSet()
+{
+}
+void CWndSealCharSet::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndSealCharSet::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	//	CWndStatic* pWndStatic;
 	CString strTemp;
@@ -347,45 +347,45 @@ void CWndSealCharSet::OnInitialUpdate()
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( ( rectRoot.right - rectWindow.Width() ) / 2, 70 );
-	Move( point );	
-} 
+	Move( point );
+}
 // Calling this function the first time opens the window.
-BOOL CWndSealCharSet::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSealCharSet::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SEAL_CHAR_SET, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
- 
+
 */
-BOOL CWndSealCharSet::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndSealCharSet::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndSealCharSet::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndSealCharSet::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndSealCharSet::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndSealCharSet::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndSealCharSet::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndSealCharSet::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndSealCharSet::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	BOOL bResult = TRUE;
-	if( nID == WIDC_YES ) 
+	if( nID == WIDC_YES )
 	{
 		g_DPlay.SendSealCharSet(m_dwData);
-	
+
 
 	}
 	// Must!!! Set to TRUE and remove it from memory!!
 	if( bResult )
 		Destroy( /*TRUE*/ );
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndSealCharSet::SetData( DWORD dwId, WORD wReset )
 {

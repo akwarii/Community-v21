@@ -38,7 +38,7 @@ BOOL CWorldDialog::Load()
 	if( hModule )
 	{
 		m_hDLL = hModule;
-		m_pfnRunDialog = (PFRUNDIALOG)GetProcAddress( m_hDLL, "RunDialog" );		
+		m_pfnRunDialog = (PFRUNDIALOG)GetProcAddress( m_hDLL, "RunDialog" );
 		m_pfnFindScriptKey = (PFFINDSCIRPTKEY)GetProcAddress( m_hDLL, "FindScriptKey" );
 		m_pfnInitWorldDialog = (PFINITWORLDDIALOG)GetProcAddress( m_hDLL, "InitWorldDialog" );
 		m_pfnCloseWorldDialog = (PFCLOSE_WORLD_DIALOG)GetProcAddress( m_hDLL, "CloseWorldDialog" );

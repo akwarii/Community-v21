@@ -45,7 +45,7 @@ public:
 
 	void	Clear();
 	void	Serialize( CAr & ar );
-	
+
 	u_long	GetCampusId()	{	return m_idCampus;	}
 	void	SetCampusId( u_long idCampus )	{	m_idCampus = idCampus;	}
 	u_long	GetMaster()		{	return m_idMaster;	}
@@ -56,14 +56,14 @@ public:
 	BOOL	IsPupil( u_long idPlayer );
 	std::vector<u_long>	GetPupilPlayerId();
 	int		GetPupilNum();
-	
+
 	std::vector<u_long>	GetAllMemberPlayerId();
 	int		GetMemberLv( u_long idPlayer );
 	BOOL	IsMember( u_long idPlayer );
 	BOOL	AddMember( CCampusMember* pCM );
 	BOOL	RemoveMember( u_long idPlayer );
 	CCampusMember*	GetMember( u_long idPlayer );
-	
+
 
 private:
 	u_long	m_idCampus;

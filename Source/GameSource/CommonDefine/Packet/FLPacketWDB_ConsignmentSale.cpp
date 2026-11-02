@@ -5,7 +5,7 @@
 namespace nsConsignmentSale {
 
 
-FLPacketWDB_CheckRegistedCountReq::FLPacketWDB_CheckRegistedCountReq( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_CHECK_REGISTED_COUNT_REQ */ ) 
+FLPacketWDB_CheckRegistedCountReq::FLPacketWDB_CheckRegistedCountReq( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_CHECK_REGISTED_COUNT_REQ */ )
 :  FLPacket( nPacketID )
 , m_uPlayerID( NULL_PLAYER_ID )
 //, m_dwDefaultRegistCountMax( 0 )
@@ -32,7 +32,7 @@ bool FLPacketWDB_CheckRegistedCountReq::BodyDeserialize( CAr & kAr )
 
 //----------------------------------------------------------------------------------------------------------------------------------------//
 
-FLPacketWDB_CheckRegistedCountAck::FLPacketWDB_CheckRegistedCountAck( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_CHECK_REGISTED_COUNT_ACK */ ) 
+FLPacketWDB_CheckRegistedCountAck::FLPacketWDB_CheckRegistedCountAck( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_CHECK_REGISTED_COUNT_ACK */ )
 :  FLPacket( nPacketID )
 , m_uPlayerID( NULL_PLAYER_ID )
 , m_dwDefaultRegistCount( 0 )
@@ -59,7 +59,7 @@ bool FLPacketWDB_CheckRegistedCountAck::BodyDeserialize( CAr & kAr )
 
 //----------------------------------------------------------------------------------------------------------------------------------------//
 
-FLPacketWDB_GetRegistedCountReq::FLPacketWDB_GetRegistedCountReq( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_GET_REGISTED_COUNT_REQ */ ) 
+FLPacketWDB_GetRegistedCountReq::FLPacketWDB_GetRegistedCountReq( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_GET_REGISTED_COUNT_REQ */ )
 : FLPacket( nPacketID )
 , m_uPlayerID( NULL_PLAYER_ID )
 {
@@ -80,7 +80,7 @@ bool FLPacketWDB_GetRegistedCountReq::BodyDeserialize( CAr & kAr )
 
 //--------------------------------------------------------------------------------------------------------------------------------------------//
 
-FLPacketWDB_GetRegistedCountAck::FLPacketWDB_GetRegistedCountAck( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_GET_REGISTED_COUNT_ACK */ ) 
+FLPacketWDB_GetRegistedCountAck::FLPacketWDB_GetRegistedCountAck( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_GET_REGISTED_COUNT_ACK */ )
 : FLPacket( nPacketID )
 , m_uPlayerID( NULL_PLAYER_ID )
 , m_dwDefaultRegistModeCount( 0 )
@@ -108,7 +108,7 @@ bool FLPacketWDB_GetRegistedCountAck::BodyDeserialize( CAr & kAr )
 //--------------------------------------------------------------------------------------------------------------------------------------------//
 
 
-FLPacketWDB_GetPriceReq::FLPacketWDB_GetPriceReq( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_GET_PRICE_REQ */ ) 
+FLPacketWDB_GetPriceReq::FLPacketWDB_GetPriceReq( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_GET_PRICE_REQ */ )
 : FLPacket( nPacketID )
 , m_uPlayerID( NULL_PLAYER_ID )
 , m_u64SaleSRL( NULL_CONSIGNMENT_SALE_SRL )
@@ -131,7 +131,7 @@ bool FLPacketWDB_GetPriceReq::BodyDeserialize( CAr & kAr )
 //--------------------------------------------------------------------------------------------------------//
 
 
-FLPacketWDB_ClearReservedInfoNoti::FLPacketWDB_ClearReservedInfoNoti( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_CLEAR_RESERVE_INFO */ ) 
+FLPacketWDB_ClearReservedInfoNoti::FLPacketWDB_ClearReservedInfoNoti( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_CLEAR_RESERVE_INFO */ )
 : FLPacket( nPacketID )
 , m_u64SaleSRL( NULL_CONSIGNMENT_SALE_SRL )
 {
@@ -151,7 +151,7 @@ bool FLPacketWDB_ClearReservedInfoNoti::BodyDeserialize( CAr & kAr )
 
 //--------------------------------------------------------------------------------------------------------//
 
-FLPacketWDB_GetPriceAck::FLPacketWDB_GetPriceAck( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_GET_PRICE_ACK */ ) 
+FLPacketWDB_GetPriceAck::FLPacketWDB_GetPriceAck( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_GET_PRICE_ACK */ )
 : FLPacket( nPacketID )
 , m_eResult( E_FAILURE )
 , m_uPlayerID( NULL_PLAYER_ID )
@@ -208,7 +208,7 @@ bool FLPacketWDB_BuyItemReq::BodyDeserialize( CAr & kAr )
 
 //---------------------------------------------------------------------------------------------------------
 
-FLPacketWDB_RegistReq::FLPacketWDB_RegistReq( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_REGIST_REQ */ ) 
+FLPacketWDB_RegistReq::FLPacketWDB_RegistReq( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_REGIST_REQ */ )
 : FLPacket( nPacketID )
 , m_uPlayerID( NULL_PLAYER_ID )
 , m_nPrice( 0 )
@@ -256,7 +256,7 @@ bool FLPacketWDB_RegistReq::BodyDeserialize( CAr & kAr )
 
 //--------------------------------------------------------------------------------------------------------------------------------------------//
 
-FLPacketWDB_RegistAck::FLPacketWDB_RegistAck( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_REGIST_ACK */ ) 
+FLPacketWDB_RegistAck::FLPacketWDB_RegistAck( const int nPacketID /*= PACKETTYPE_CONSIGNMENT_SALE_REGIST_ACK */ )
 : FLPacket( nPacketID )
 , m_uPlayerID( NULL_PLAYER_ID )
 , m_eResult( E_FAILURE )

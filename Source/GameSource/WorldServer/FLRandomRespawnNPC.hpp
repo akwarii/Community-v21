@@ -16,7 +16,7 @@ FLRandomRespawnNPCAlarm< _BaseClass >::FLRandomRespawnNPCAlarm()
 {
 	m_data.m_dwMoverIndex	= NULL_ID;
 	m_data.m_bActiveAttack	= FALSE;
-	
+
 
 	m_objid					= NULL_ID;
 }
@@ -54,8 +54,8 @@ BOOL FLRandomRespawnNPCAlarm< _BaseClass >::OnStart()
 			, FLTmToString( getStartTime(), FLTm::E_FORMAT::HHMMSS ).c_str(), FLTmToString( getEndTime(), FLTm::E_FORMAT::HHMMSS ).c_str() );
 		return FALSE;
 	}
-	
-	MoverProp * pProp = prj.GetMoverProp( m_data.m_dwMoverIndex );	
+
+	MoverProp * pProp = prj.GetMoverProp( m_data.m_dwMoverIndex );
 	if( pProp == NULL )
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "[ INVALID MOVER INDEX ][ MoverIndex(%u), sdate(%s), edate(%s), stime(%s), etime(%s) ]" ), m_data.m_dwMoverIndex
@@ -99,7 +99,7 @@ BOOL FLRandomRespawnNPCAlarm< _BaseClass >::OnStart()
 	default:
 		{
 			pMover = static_cast< CMover * >( CreateObj( D3DDEVICE, OT_MOVER, m_data.m_dwMoverIndex ) );		//AI inserts itself.
-			if( NULL == pMover )	
+			if( NULL == pMover )
 				break;
 
 			pMover->SetPos( flpos.pos );
@@ -145,14 +145,14 @@ BOOL FLRandomRespawnNPCAlarm< _BaseClass >::OnEnd()
 	{
 		m_objid					= NULL_ID;
 	}
-	else 
+	else
 	{
 		// When there is no ai
 		if( pMover->m_pAIInterface == NULL )
 		{
 			pMover->Delete();
 			m_objid					= NULL_ID;
-		}	
+		}
 		else	//When there is an ai.
 		{
 			if( pMover->m_pAIInterface->IsIdleMode() == TRUE )		// If not in combat
@@ -170,7 +170,7 @@ BOOL FLRandomRespawnNPCAlarm< _BaseClass >::OnEnd()
 #ifdef _DEBUG
 	const FLTm curr = DATE_TIMER().GetCurrentTime();
 	FLTRACE_LOG( PROGRAM_NAME, _T( "[ End : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, curr.year, curr.month, curr.day, curr.hour, curr.minute, curr.second );
-#endif //_DEBUG		
+#endif //_DEBUG
 
 	return TRUE;
 }
@@ -182,7 +182,7 @@ void FLRandomRespawnNPCAlarm< _BaseClass >::OnExpired()
 //	const FLTm curr = DATE_TIMER().GetCurrentTime();
 //	FLTRACE_LOG( PROGRAM_NAME, _T( "[ Expired : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, curr.year, curr.month, curr.day, curr.hour, curr.minute, curr.second );
 //	FLTRACE_LOG( PROGRAM_NAME, _T( "[ /-----------------------------------------------------------------------------------------------------------------------------------------/ ]" ) );
-#endif //_DEBUG		
+#endif //_DEBUG
 	__noop;
 }
 
@@ -192,5 +192,5 @@ void FLRandomRespawnNPCAlarm< _BaseClass >::OnError()
 #ifdef _DEBUG
 	//const FLTm curr = DATE_TIMER().GetCurrentTime();
 	//FLTRACE_LOG( PROGRAM_NAME, _T( "[ Error : (%u) y(%I64u) month(%I64u) day(%I64u) hour(%I64u) minute(%I64u) second(%I64u) ]" ), (DWORD)this, curr.year, curr.month, curr.day, curr.hour, curr.minute, curr.second );
-#endif //_DEBUG		
+#endif //_DEBUG
 }

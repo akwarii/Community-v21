@@ -7,7 +7,7 @@
 class CDPLoginClient : public CDPMng
 {
 private:
-	BOOL	m_fDestroy; 
+	BOOL	m_fDestroy;
 	BOOL	m_fConn;
 	CTimer	m_timer;
 	BOOL	m_bShowDisconnectMsg;

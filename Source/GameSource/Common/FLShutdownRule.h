@@ -15,6 +15,5 @@ public:
 
 	static bool				IsShutDownAge( const CTime & tmBirthDate );
 	static bool				IsShutDownTime();
-	
-};
 
+};

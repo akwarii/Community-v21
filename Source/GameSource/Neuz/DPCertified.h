@@ -11,7 +11,7 @@ class CDPCertified : public CDPMng
 private:
 	BOOL	m_fConn;
 	CTimer	m_timer;
-	LONG	m_lError;					// protocol error code 
+	LONG	m_lError;					// protocol error code
 
 public:
 //	Constructions
@@ -54,7 +54,7 @@ inline void CDPCertified::SendHdr( DWORD dwHdr )
 }
 inline void CDPCertified::Ping( void )
 {
-	if( m_timer.IsTimeOut() ) 
+	if( m_timer.IsTimeOut() )
 	{
 		m_timer.Reset();
 		SendHdr( PACKETTYPE_PING );
@@ -62,8 +62,8 @@ inline void CDPCertified::Ping( void )
 }
 
 inline BOOL CDPCertified::IsConnected( void )
-{	
-	return m_fConn;	
+{
+	return m_fConn;
 }
 
 #endif	// __DPCERTIFIED_H__

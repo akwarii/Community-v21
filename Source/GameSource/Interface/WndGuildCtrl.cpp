@@ -13,7 +13,7 @@
 // CWndPartyCtrl
 ////////////////////////////////////////////////////////////////////////////////////////////////////////////
 
-CWndGuildCtrl::CWndGuildCtrl() 
+CWndGuildCtrl::CWndGuildCtrl()
 {
 	m_nCurSelect = -1;
 	m_bDrag = FALSE;
@@ -28,10 +28,10 @@ void CWndGuildCtrl::Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase* p
 	m_dwListCtrlStyle = dwListCtrlStyle;
 	CWndBase::Create( WBS_CHILD, rect, pParentWnd, nID );
 }
-void CWndGuildCtrl::LoadListBoxScript(LPCTSTR lpFileName) 
+void CWndGuildCtrl::LoadListBoxScript(LPCTSTR lpFileName)
 {
-}	
-void CWndGuildCtrl::InterpriteScript(CScanner& scanner,CPtrArray& ptrArray) 
+}
+void CWndGuildCtrl::InterpriteScript(CScanner& scanner,CPtrArray& ptrArray)
 {
 }
 HRESULT CWndGuildCtrl::RestoreDeviceObjects()
@@ -44,7 +44,7 @@ HRESULT CWndGuildCtrl::RestoreDeviceObjects()
 HRESULT CWndGuildCtrl::InvalidateDeviceObjects()
 {
 	CWndBase::InvalidateDeviceObjects();
-    SAFE_RELEASE( m_pVBGauge );
+	SAFE_RELEASE( m_pVBGauge );
 	return S_OK;
 }
 HRESULT CWndGuildCtrl::DeleteDeviceObjects()
@@ -65,7 +65,7 @@ void CWndGuildCtrl::OnInitialUpdate()
 	m_texGauFillNormal.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "GauFillSmall.bmp" ), 0xffff00ff, TRUE );
 }
 
-void CWndGuildCtrl::OnDraw( C2DRender* p2DRender ) 
+void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 {
 	if( NULL == g_pPlayer )
 		return;
@@ -74,7 +74,7 @@ void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 
 	CWndMessenger* pWndMessenger = (CWndMessenger*)GetWndBase( APP_MESSENGER_ );
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-	
+
 	CGuild * pGuild = g_pPlayer->GetGuild();
 	if( pGuild )
 	{
@@ -133,13 +133,13 @@ void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 				// Change color by state
 				DWORD dwColor = 0xff000000;
 				if( i == m_nCurSelect )
-					dwColor = 0xff6060ff; 
-				
+					dwColor = 0xff6060ff;
+
 				int x = 0, nWidth = m_rectClient.Width();// - 1;
-				
+
 				CRect rect( x, pt.y, x + nWidth, pt.y + m_nFontHeight );
-				rect.SetRect( x + 3, pt.y + 6, x + 3 + 32, pt.y + 6 + 32 ); 
-				
+				rect.SetRect( x + 3, pt.y + 6, x + 3 + 32, pt.y + 6 + 32 );
+
 				p2DRender->TextOut( x + 40, pt.y + 3, szMember, dwColor );	// Draw name
 
 				// Create job and gender item
@@ -191,15 +191,15 @@ void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 					// Change color by state
 					DWORD dwColor = 0xff000000;
 					if( j == m_nCurSelect )
-						dwColor = 0xff6060ff; 
-					
+						dwColor = 0xff6060ff;
+
 					int x = 0, nWidth = m_rectClient.Width();// - 1;
-					
+
 					CRect rect( x, pt.y, x + nWidth, pt.y + m_nFontHeight );
-					rect.SetRect( x + 3, pt.y + 6, x + 3 + 32, pt.y + 6 + 32 ); 
-					
-					p2DRender->TextOut( x + 40, pt.y + 3, szMember, dwColor ); 	
-					
+					rect.SetRect( x + 3, pt.y + 6, x + 3 + 32, pt.y + 6 + 32 );
+
+					p2DRender->TextOut( x + 40, pt.y + 3, szMember, dwColor );
+
 					if( j == 10 )	// OFFLINE
 					{
 						// Create job and gender item
@@ -255,12 +255,12 @@ void CWndGuildCtrl::OnDraw( C2DRender* p2DRender )
 void CWndGuildCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 {
 	m_bDrag = FALSE;
-	
+
 	CPoint pt( 3, 3 );
 	CRect rect;
-	
+
 	pt.y -= (m_nFontHeight) * m_wndScrollBar.GetScrollPos();
-	int count = 0;	
+	int count = 0;
 	for( int j = 0 ; j < m_nServerCount[g_Neuz.m_uIdofMulti-1] ; ++j, ++count )
 	{
 		rect.SetRect( pt.x, pt.y, pt.x + m_rectWindow.Width() - m_wndScrollBar.GetClientRect().Width(), pt.y + m_nFontHeight );
@@ -270,7 +270,7 @@ void CWndGuildCtrl::OnLButtonUp( UINT nFlags, CPoint point )
 		}
 		pt.y += m_nFontHeight;
 	}
-	
+
 	for( int j = 0 ; j < 11 ; ++j )
 	{
 		if( j == g_Neuz.m_uIdofMulti -1 )
@@ -411,7 +411,7 @@ void CWndGuildCtrl::OnLButtonDblClk( UINT nFlags, CPoint point )
 				g_WndMng.PutString( szMessage, NULL, prj.GetTextColor(TID_GAME_MSGSELFSENDERROR) );
 			}
 		}
-	}	
+	}
 }
 
 
@@ -422,7 +422,7 @@ int CWndGuildCtrl::GetSelect( CPoint point, CGuildMember ** lppGuildMember )
 	pt.y -= (m_nFontHeight) * m_wndScrollBar.GetScrollPos();
 
 	pt.y += ( m_nFontHeight * m_nDrawCount );
-	int count = 0;	
+	int count = 0;
 	CGuild * pGuild = g_pPlayer->GetGuild();
 	if( pGuild )
 	{

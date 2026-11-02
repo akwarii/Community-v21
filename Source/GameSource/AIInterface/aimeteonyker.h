@@ -18,7 +18,7 @@ class CAIMeteonyker : public CAIInterface
 // 1. Triggers with a 5% chance on every attack.
 // Summons all characters within a 30m range and attacks.
 	BOOL	ProcessSummon( BOOL bUnconditional = FALSE );
-//	3. Once Meteonyker R's own HP drops to 20% or below, triggers with a 2% chance on every attack.								
+//	3. Once Meteonyker R's own HP drops to 20% or below, triggers with a 2% chance on every attack.
 //	Damages all characters in the WdVolcaneRed map and inflicts 'burn'.
 //	Burn (debuff)	The target takes 500 damage per tick for 120 seconds.
 	BOOL	ProcessBurn( BOOL bUnconditional = FALSE );

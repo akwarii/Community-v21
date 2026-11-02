@@ -28,11 +28,11 @@ HRESULT CFLWndTreasurechest_Open::RestoreDeviceObjects()
 {
 	CWndBase::RestoreDeviceObjects();
 	if( m_pVertexBufferGauge == NULL )
-		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6, 
-		D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, 
-		D3DFVF_TEXTUREVERTEX2, 
-		D3DPOOL_DEFAULT, 
-		&m_pVertexBufferGauge, 
+		m_pApp->m_pd3dDevice->CreateVertexBuffer(sizeof(TEXTUREVERTEX2) * 3 * 6,
+		D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC,
+		D3DFVF_TEXTUREVERTEX2,
+		D3DPOOL_DEFAULT,
+		&m_pVertexBufferGauge,
 		NULL);
 	FLASSERT(m_pVertexBufferGauge != NULL);
 
@@ -56,9 +56,9 @@ HRESULT CFLWndTreasurechest_Open::DeleteDeviceObjects()
 //---------------------------------------------------------------------------------------------------------
 void CFLWndTreasurechest_Open::OnInitialUpdate()
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 
-	if(GetWndBase( APP_BAG_EX )) 
+	if(GetWndBase( APP_BAG_EX ))
 		GetWndBase( APP_BAG_EX )->Destroy();
 
 	if( g_WndMng.m_pWndTrade || g_WndMng.m_pWndBank || g_WndMng.m_pWndGuildBank || g_WndMng.GetWndVendorBase() )
@@ -95,10 +95,10 @@ void CFLWndTreasurechest_Open::OnInitialUpdate()
 	m_pWndGauge = (CWndStatic*)GetDlgItem( WIDC_PC_DELAY );
 
 	//Error log if any one is not set!
-	if( !( m_pWndNoticeItem 
+	if( !( m_pWndNoticeItem
 		   && m_pWndGauge
 		   && m_pWndKeyItem ) )
-	{	
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndTreasurechest_Open::OnInitialUpdate()" ) );
 		return;
 	}
@@ -107,7 +107,7 @@ void CFLWndTreasurechest_Open::OnInitialUpdate()
 	m_rectSlot_TreasureChest[0] = m_pWndNoticeItem->GetWndRect( );
 	m_rectSlot_TreasureChest[1] = m_pWndKeyItem->GetWndRect( );
 
-	
+
 	// Attach the UI window next to the inventory -> request
 	CWndInventory* pWndInventory = (CWndInventory*)GetWndBase( APP_INVENTORY );
 	if(pWndInventory)
@@ -126,7 +126,7 @@ void CFLWndTreasurechest_Open::OnInitialUpdate()
 		Move( ptMove );
 
 	}
-	else 
+	else
 	{
 		CRect rectRoot = m_pWndRoot->GetLayoutRect();
 		CRect rectWindow = GetWindowRect();
@@ -136,7 +136,7 @@ void CFLWndTreasurechest_Open::OnInitialUpdate()
 	}
 
 	m_pWndGauge->SetVisible(FALSE);
-	// Disable the button 
+	// Disable the button
 	CWndButton* pBtnOK  = ( CWndButton* )GetDlgItem( WIDC_BT_OK );
 	if( !pBtnOK )
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndBaruna_Wakeup_Cancel::OnInitialUpdate()" ) );
@@ -171,7 +171,7 @@ BOOL CFLWndTreasurechest_Open::OnChildNotify( UINT message,UINT nID,LRESULT* pLR
 		Destroy();
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 //---------------------------------------------------------------------------------------------------------
 BOOL CFLWndTreasurechest_Open::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
@@ -185,7 +185,7 @@ BOOL CFLWndTreasurechest_Open::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	}
 
 	// Allow only items from the inventory
-	if( APP_INVENTORY != pWndFrame->GetWndId( ) )			
+	if( APP_INVENTORY != pWndFrame->GetWndId( ) )
 	{
 		g_WndMng.OpenMessageBox( prj.GetText(TID_BARUNAPEARCING_ERRORMSG) );
 		return FALSE;
@@ -207,7 +207,7 @@ BOOL CFLWndTreasurechest_Open::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if(pChestItem == NULL) return FALSE;
 
 	PT_TREASURE_CHEST pChest	= g_xSpecManager->GetSpecTreasureChest( pChestItem->m_dwItemId );
-	
+
 	if( PtInRect( &m_rectSlot_TreasureChest[1], point ) )// Key item
 	{
 		if(m_objID_TreasureChest[1] == NULL_ID)
@@ -226,14 +226,14 @@ BOOL CFLWndTreasurechest_Open::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 						return FALSE;
 					}
 				}
-				else 
+				else
 				{
 					g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_TREASURE_ERRORTKEY) );
 					return FALSE;
 				}
 			}
 		}
-		else 
+		else
 		{
 			g_WndMng.OpenMessageBox( prj.GetText(TID_MMI_BARUNA_WAKEUP_E_TEXT02) );
 			return FALSE;
@@ -247,7 +247,7 @@ BOOL CFLWndTreasurechest_Open::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		if( pBtnOK )
 			pBtnOK->EnableWindow( TRUE );
 	}
-	else 
+	else
 		return FALSE;
 
 	return FALSE;
@@ -291,7 +291,7 @@ void CFLWndTreasurechest_Open::SendPacket()
 	pPacket.dwChestItemObjID = m_objID_TreasureChest[0];
 	pPacket.dwKeyItemObjID = m_objID_TreasureChest[1];
 	g_DPlay.SendPacket(&pPacket);
-	Destroy();	
+	Destroy();
 }
 
 //-------------------------------------------------------------------------------------------
@@ -333,7 +333,7 @@ void CFLWndTreasurechest_Open::OnDraw( C2DRender* p2DRender )
 				SendPacket();
 				m_bGaugeBarState = FALSE;
 			}
-			rect.right = m_nCurrGauge;	
+			rect.right = m_nCurrGauge;
 			m_pTheme->RenderGauge(p2DRender, &rect, 0xffffffff, m_pVertexBufferGauge, m_pTexGauge);
 		}
 	}
@@ -359,7 +359,7 @@ CFLWndTreasurechest_Result::~CFLWndTreasurechest_Result()
 //-------------------------------------------------------------------------------------------
 void CFLWndTreasurechest_Result::OnInitialUpdate()
 {
-	CWndNeuz::OnInitialUpdate(); 
+	CWndNeuz::OnInitialUpdate();
 
 	// ------------ UI control setup ----------------------
 	CWndStatic* pWndResultItem_01 = (CWndStatic*)GetDlgItem( WIDC_CB_OPEN03 );	// Key item slot
@@ -367,10 +367,10 @@ void CFLWndTreasurechest_Result::OnInitialUpdate()
 	CWndStatic* pWndResultItem_03 = (CWndStatic*)GetDlgItem( WIDC_CB_OPEN );
 
 	//Error log if any one is not set!
-	if( !( pWndResultItem_01 
+	if( !( pWndResultItem_01
 		&& pWndResultItem_02
 		&& pWndResultItem_03 ) )
-	{	
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "CFLWndTreasurechest_Result::OnInitialUpdate()" ) );
 		return;
 	}
@@ -408,12 +408,12 @@ void CFLWndTreasurechest_Result::ReceivedPacket( FLSnapshotTreasureChestOpenByKe
 		{
 			tTreasureItem.dwItemID = NULL_ID;
 		}
-		else 
+		else
 		{
 			tTreasureItem.dwItemID = pkOpenChestByKey->arrTreasureItem[n].dwItemID;
 		}
 		tTreasureItem.dwQuantity = pkOpenChestByKey->arrTreasureItem[n].dwQuantity;
-		
+
 		m_vecTreasureItemInfo.push_back(tTreasureItem);
 	}
 	Initialize( &g_WndMng, APP_TREASURECHEST_RESULT);
@@ -433,7 +433,7 @@ BOOL CFLWndTreasurechest_Result::OnChildNotify( UINT message,UINT nID,LRESULT* p
 		Destroy();
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //-------------------------------------------------------------------------------------------
@@ -459,12 +459,12 @@ void CFLWndTreasurechest_Result::OnDraw( C2DRender* p2DRender )
 				{
 					nX = 15;
 				}
-				else 
+				else
 				{
 					nX = 5;
 				}
-				p2DRender->TextOut(m_rectSlot_TreasureChest_Result[nCNT].BottomRight().x-nX, m_rectSlot_TreasureChest_Result[nCNT].BottomRight().y-13, strItemCount,m_dwColor);			
-				p2DRender->TextOut(m_rectSlot_TreasureChest_Result[nCNT].BottomRight().x-nX, m_rectSlot_TreasureChest_Result[nCNT].BottomRight().y-14, strItemCount,0xff00cc00);			
+				p2DRender->TextOut(m_rectSlot_TreasureChest_Result[nCNT].BottomRight().x-nX, m_rectSlot_TreasureChest_Result[nCNT].BottomRight().y-13, strItemCount,m_dwColor);
+				p2DRender->TextOut(m_rectSlot_TreasureChest_Result[nCNT].BottomRight().x-nX, m_rectSlot_TreasureChest_Result[nCNT].BottomRight().y-14, strItemCount,0xff00cc00);
 			}
  			//TOOLTIP
 			if(m_rectSlot_TreasureChest_Result[nCNT].PtInRect(pointMouse))

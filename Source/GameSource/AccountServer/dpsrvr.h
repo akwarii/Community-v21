@@ -19,7 +19,7 @@ public:
 	BOOL	m_bReloadPro;
 
 // 	CMclCritSec		m_csAddrPmttd;
-	
+
 
 	CMclCritSec		m_csIPCut;
 	STRING2INT m_sIPCut;

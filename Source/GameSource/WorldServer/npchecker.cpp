@@ -49,7 +49,7 @@ void CNpcChecker::RemoveNpc( CObj* pObj )
 	{
 		set<OBJID>::iterator	i = m_aset[j].find( objid );
 		if( i != m_aset[j].end() )
-			m_aset[j].erase( i );		
+			m_aset[j].erase( i );
 	}
 }
 

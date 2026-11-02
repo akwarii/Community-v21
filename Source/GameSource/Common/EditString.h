@@ -1,17 +1,17 @@
 
-#pragma once 
+#pragma once
 
 #include "vutil.h"
 
 #define		ESSTY_UNDERLINE     		1
-#define		ESSTY_BOLD          		2 
+#define		ESSTY_BOLD          		2
 #define		ESSTY_STRIKETHROUGH 		4
 #define		ESSTY_SHADOW				8
 #define		ESSTY_BLOCK					16
 
 #ifdef __HYPERLINK_ITEM16
 	#define ESSTY_HYPERLINK_ITEM		32
-#endif 
+#endif
 
 
 class CD3DFont* pFont;
@@ -50,7 +50,7 @@ public:
 	int					Delete( int nIndex, int nCount = 1 );
 	int					DeleteLine( int nBeginLine, int nCount  = 1 );
 
-	int					Find( LPCTSTR pstr, int nStart ) const;		
+	int					Find( LPCTSTR pstr, int nStart ) const;
 	void				Align( CD3DFont* pFont, int nBeginLine = 0 );
 	void				Empty( void );
 
@@ -108,30 +108,30 @@ public:
 
 	CString				GetLine( DWORD dwLine, int& rnLineStartPosition );
 
-#endif 
+#endif
 
 	// Operators
-	const CEditString&	operator=( const CString& stringSrc ) { SetString( stringSrc ); return *this; } 
-	const CEditString&	operator=( LPCSTR lpsz )  { SetString( lpsz ); return *this; } 
+	const CEditString&	operator=( const CString& stringSrc ) { SetString( stringSrc ); return *this; }
+	const CEditString&	operator=( LPCSTR lpsz )  { SetString( lpsz ); return *this; }
 	const CEditString&	operator=( const CEditString& stringSrc );
 
 #ifdef _UNICODE
-	const CEditString&	operator=( char ch ) { SetString( ch ); return *this; } 
+	const CEditString&	operator=( char ch ) { SetString( ch ); return *this; }
 #endif
 
-	const CEditString&	operator+=( const CEditString& string ) { AddEditString( string ); return *this; } 
-	const CEditString&	operator+=( const CString& string ) { AddString( string ); return *this; } 
-	const CString&		operator+= (LPCTSTR lpsz ) { SetString( lpsz ); return *this; } 
-	const CString&		operator+= (char* lpsz ) { SetString( lpsz ); return *this; } 
+	const CEditString&	operator+=( const CEditString& string ) { AddEditString( string ); return *this; }
+	const CEditString&	operator+=( const CString& string ) { AddString( string ); return *this; }
+	const CString&		operator+= (LPCTSTR lpsz ) { SetString( lpsz ); return *this; }
+	const CString&		operator+= (char* lpsz ) { SetString( lpsz ); return *this; }
 
 #ifdef _UNICODE
-	const CString&		operator+=( char ch ) { SetString( ch ); return *this; } 
+	const CString&		operator+=( char ch ) { SetString( ch ); return *this; }
 #endif
 
 
 protected:
-	
-	
+
+
 	void				InitWordAlignment( void );
 
 
@@ -163,4 +163,3 @@ inline BOOL IsAlphaNum(TCHAR c)
 {
 	return iswalnum(c);
 }
-

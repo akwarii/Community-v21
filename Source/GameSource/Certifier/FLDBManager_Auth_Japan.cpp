@@ -59,21 +59,21 @@ u_int __stdcall JapanAuthWorker( LPVOID pParam )
 										(LPOVERLAPPED*)&pov,
 										INFINITE );
 
-		if( fOk == FALSE ) 
-		{	
+		if( fOk == FALSE )
+		{
 			FLASSERT( 0 );				// fatal error
 			continue;
 		}
 
 		if( dwBytesTransferred == 0 )	// terminate
 			return( 0 );
-		
+
 		switch( pov->nQueryMode )
 		{
 			case CERTIFY:
 				g_DbManager.Certify_Japan( query, pov, mgr );
 				break;
-			
+
 			case CLOSE_EXISTING_CONNECTION:
 				g_DbManager.CloseExistingConnection_Japan( query, pov );
 				break;
@@ -115,7 +115,7 @@ void CDbManager::Certify_Japan( CQuery & query, LPDB_OVERLAPPED_PLUS pov, CAccou
 				return;
 		}
 	}
-	
+
 	JAPAN_AUTH_RESULT tAuthResult = GetJapanAuthResult( pov );
 
 	if( tAuthResult.nResult == JAPAN_AUTH_RESULT_AGREE )
@@ -164,19 +164,19 @@ void	CDbManager::AccountLogOut_Japan( LPDB_OVERLAPPED_PLUS pov )
 JAPAN_AUTH_RESULT GetJapanAuthResult( LPDB_OVERLAPPED_PLUS pov )
 {
 	JAPAN_AUTH_RESULT result;
-	
+
 	CInternetSession	session( _T( "Japan_Auth" ) );
 	CHttpConnection*	pServer		= NULL;
 
 	CHttpFile*	pFile	= NULL;
 	char pszSendMsg[700]	= { 0,};
-	
-	
+
+
 	int nReadSize	= 0;
-	
+
 	char sAddr[16]	= { 0,};
 	g_dpCertifier.GetPlayerAddr( pov->AuthInfo.dpId, sAddr, _countof( sAddr ) );
-	
+
 
 	if(	pov->AuthInfo.AccountInfo.nSiteValue == 10 )		// GPotato
 	{
@@ -215,7 +215,7 @@ JAPAN_AUTH_RESULT GetJapanAuthResult( LPDB_OVERLAPPED_PLUS pov )
 			FLERROR_LOG( PROGRAM_NAME, _T( "\"%s\" Connection Failed!" ), szWebCertURL );
 			goto DONE;
 		}
-		
+
 		pFile	= pServer->OpenRequest( CHttpConnection::HTTP_VERB_POST, pszSendMsg );
 
 		if( pFile == NULL )
@@ -300,13 +300,13 @@ DONE:
 		result.nResult	= -1;
 		FLStrcpy( result.szResultMsg, _countof( result.szResultMsg ), "Could not establish a connection with the server..." );
 	}
-	
+
 	return result;
 }
 
 DWORD	NotiAccountLogOut_Japan( LPDB_OVERLAPPED_PLUS pov )
 {
-	
+
 	CInternetSession	session( _T( "Japan_Auth" ) );
 
 	CHttpFile*			pFile		= NULL;
@@ -380,12 +380,12 @@ DONE:
 	{
 		CString strResult	= szResult;
 		int nFirst			= strResult.Find( "\r\n", 0 );
-		
+
 		if( nFirst < 0 )
 		{
 			nFirst			= strResult.Find( "\n\r", 0 );
 		}
-		
+
 		if( nFirst < 0 )
 		{
 			return dwResult;

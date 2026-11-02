@@ -58,7 +58,7 @@ void CPocketController::Avail( int nPocket, time_t t )
 
 	time_t tCurrent		= time_null();
 	DWORD dwPocketSize	= MAX_DEFAULT_POCKET;
-	
+
 	if( nPocket > 0 )
 	{
 		dwPocketSize = MAX_EXTENSION_POCKET;
@@ -86,8 +86,8 @@ void CPocketController::Avail( int nPocket, time_t t )
 	{
 		SetExpirationDate( nPocket, 0 );
 	}
-	
-// 
+
+//
 }
 
 #if defined(__WORLDSERVER) || defined(__CLIENT)

@@ -27,7 +27,7 @@ public:
 	void			Process();
 private:
 	BOOL			IsPartyDungeon( DWORD dwWorldId ) { return CInstanceDungeonHelper::GetInstance()->IsDungeonType( dwWorldId, GetType() ); }
-	
+
 	typedef std::map<DWORD, DWORD> MAP_PLTIME;
 	MAP_PLTIME m_mapPLTime;
 #endif // __WORLDSERVER

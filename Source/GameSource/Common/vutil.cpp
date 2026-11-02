@@ -23,18 +23,18 @@ int GetStrCut( const CHAR* pSrc, CHAR* pDest, int nCount )
 {
 	int nOffset = 0;
 	int nLen;
-	
+
 	while( nCount )
 	{
 		nLen = GetCharLen( &pSrc[ nOffset ]  );
 		nOffset += nLen;
 		nCount--;
 	}
-	
+
 	memcpy( pDest, pSrc, sizeof(char)*nOffset);
-	
+
 	return 1;
-}	
+}
 
 // Find the number of characters in a string including foreign languages
 int GetStrLen( const CHAR* pSrc )
@@ -42,16 +42,16 @@ int GetStrLen( const CHAR* pSrc )
 	int nCount = 0;
 	int nOffset = 0;
 	int nLen;
-	
+
 	while( pSrc[ nOffset ] != NULL )
 	{
 		nLen = GetCharLen( &pSrc[ nOffset ]  );
 		nOffset += nLen;
 		nCount++;
 	}
-	
+
 	return nCount;
-}	
+}
 
 
 int CopyChar( const char* pSrc, char* pDest )
@@ -98,16 +98,16 @@ BOOL IsNative( LPCTSTR lpszStr )
 			return TRUE;
 		}
 		else
-		if ( ( ( (BYTE)*lpszStr >= 0x41 ) && 
-		 	 ( (BYTE)*lpszStr <= 0x5A ) ) || 
-		   	( ( (BYTE)*lpszStr >= 0x61 ) && ( (BYTE)*lpszStr <= 0x7A) ) ) 	
-		{ 
-			return TRUE;			
-		} 
+		if ( ( ( (BYTE)*lpszStr >= 0x41 ) &&
+		 	 ( (BYTE)*lpszStr <= 0x5A ) ) ||
+		   	( ( (BYTE)*lpszStr >= 0x61 ) && ( (BYTE)*lpszStr <= 0x7A) ) )
+		{
+			return TRUE;
+		}
 		else
 		if( isdigit2( (BYTE)*lpszStr ) )
 			return TRUE;
-		
+
 	}
 	return FALSE;
 }
@@ -127,7 +127,7 @@ BOOL IsHangul( WORD word )
 	if( h >= 0xb0 && h <= 0xc8 && l >= 0xa1 && l <= 0xfe )
 		return TRUE;
 	return FALSE;
-} 
+}
 
 void SetStrNull( TCHAR* lpStr, int nNullLength )
 {
@@ -188,22 +188,22 @@ void SetStrNull( CString& string, int nNullLength )
 
 #if	defined (__WORLDSERVER) || defined (__CLIENT)
 
-HRESULT LoadTextureFromRes( 
-	LPDIRECT3DDEVICE9 pd3dDevice, 
+HRESULT LoadTextureFromRes(
+	LPDIRECT3DDEVICE9 pd3dDevice,
 	LPCTSTR strTexture,
 	LPDIRECT3DTEXTURE9* ppTexture,
 	DWORD MipFilter,
-	D3DFORMAT d3dFormat 
+	D3DFORMAT d3dFormat
 	)
 {
 
-    return LoadTextureFromRes( pd3dDevice, strTexture, 
-		D3DX_DEFAULT, D3DX_DEFAULT, MipFilter, 0, d3dFormat, 
-		D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 
+	return LoadTextureFromRes( pd3dDevice, strTexture,
+		D3DX_DEFAULT, D3DX_DEFAULT, MipFilter, 0, d3dFormat,
+		D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR,
 		D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, 0, NULL, NULL, ppTexture );
 }
 
-HRESULT LoadTextureFromRes( 
+HRESULT LoadTextureFromRes(
 	LPDIRECT3DDEVICE9 pDevice,
 	LPCTSTR pFileName,
 	UINT Width,
@@ -227,7 +227,7 @@ HRESULT LoadTextureFromRes(
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s not found" ), pFileName );
 		return E_FAIL;
 	}
-	
+
 	int nSrcDataSize = file.GetLength();
 	LPBYTE pSrcData = new BYTE[ nSrcDataSize ];
 	if( file.Read( pSrcData, nSrcDataSize ) >= 1 )
@@ -270,7 +270,7 @@ void PaintTexture( LPVOID pDestData, LPIMAGE pImage, CPoint pt, CSize sizeSurfac
 						UNREFERENCED_PARAMETER( bitcount );
 						if( pImage->dwSize != pImage->dwSizeBak )
 						{
-							
+
 							char szFile[2048] = { 0 };
 
 							FLSPrintf( szFile, _countof( szFile ), "D3DFMT_A4R4G4B4 ERROR IMGBIT_24\n Current = %d   Tex X = %d, Y = %d  [%d,%d]\n LINE = %d\n Size = %d", dwOffsetSrc, sizeTexture.cx, sizeTexture.cy, sizeSurface.cx, sizeSurface.cy, dwLine, pImage->dwSize );
@@ -280,9 +280,9 @@ void PaintTexture( LPVOID pDestData, LPIMAGE pImage, CPoint pt, CSize sizeSurfac
 							break;
 						}
 
-						BYTE byData1 = pSrc[ dwOffsetSrc + 0 ] >> 4; 
-						BYTE byData2 = pSrc[ dwOffsetSrc + 1 ] >> 4; 
-						BYTE byData3 = pSrc[ dwOffsetSrc + 2 ] >> 4; 
+						BYTE byData1 = pSrc[ dwOffsetSrc + 0 ] >> 4;
+						BYTE byData2 = pSrc[ dwOffsetSrc + 1 ] >> 4;
+						BYTE byData3 = pSrc[ dwOffsetSrc + 2 ] >> 4;
 						// To preserve the existing background, do not draw if it is ff00ff.
 						if( byData1 != 0xf || byData2 != 0 || byData3 != 0xf )
 							pDest[ dwOffsetDest ] = 0xf000 | ( byData3 << 8 ) | ( byData2 << 4 ) | byData1;
@@ -305,12 +305,12 @@ void PaintTexture( LPVOID pDestData, LPIMAGE pImage, CPoint pt, CSize sizeSurfac
 							break;
 						}
 
-						BYTE byData1 = pSrc[ dwOffsetSrc + 0 ] >> 4; 
-						BYTE byData2 = pSrc[ dwOffsetSrc + 1 ] >> 4; 
-						BYTE byData3 = pSrc[ dwOffsetSrc + 2 ] >> 4; 
-						
+						BYTE byData1 = pSrc[ dwOffsetSrc + 0 ] >> 4;
+						BYTE byData2 = pSrc[ dwOffsetSrc + 1 ] >> 4;
+						BYTE byData3 = pSrc[ dwOffsetSrc + 2 ] >> 4;
 
-						BYTE byData4 = pSrc[ dwOffsetSrc + 3 ] >> 4; 
+
+						BYTE byData4 = pSrc[ dwOffsetSrc + 3 ] >> 4;
 						// To preserve the existing background, do not draw if there is no alpha value at all.
 						if( byData4 )
 							pDest[ dwOffsetDest ] = ( byData4 << 12 ) | ( byData3 << 8 ) | ( byData2 << 4 ) | byData1;
@@ -338,9 +338,9 @@ void PaintTexture( LPVOID pDestData, LPIMAGE pImage, CPoint pt, CSize sizeSurfac
 							break;
 						}
 
-						BYTE byData1 = pSrc[ dwOffsetSrc + 0 ]; 
-						BYTE byData2 = pSrc[ dwOffsetSrc + 1 ]; 
-						BYTE byData3 = pSrc[ dwOffsetSrc + 2 ]; 
+						BYTE byData1 = pSrc[ dwOffsetSrc + 0 ];
+						BYTE byData2 = pSrc[ dwOffsetSrc + 1 ];
+						BYTE byData3 = pSrc[ dwOffsetSrc + 2 ];
 						// To preserve the existing background, do not draw if it is ff00ff.
 						if( byData1 != 0xff || byData2 != 0 || byData3 != 0xff )
 							pDest[ dwOffsetDest ] = 0xf000 | ( byData3 << 16 ) | ( byData2 << 8 ) | byData1;
@@ -436,7 +436,7 @@ BOOL LoadTGA( LPCTSTR lpszFileName, LPIMAGE lpImage ) //LPBYTE* lppData, SIZE* p
 	CTarga targa;
 	return targa.Load( lpszFileName, &lpImage->lpData, &lpImage->size );
 }
-#else 
+#else
 BOOL LoadTGA( LPCTSTR /*lpszFileName*/, LPIMAGE /*lpImage*/ ) //LPBYTE* lppData, SIZE* pSize )
 {
 	return FALSE;
@@ -488,7 +488,7 @@ BOOL LoadBMP( LPCTSTR lpszFileName, LPIMAGE lpImage ) //LPBYTE* lppData, SIZE* p
 	lpImage->size.cx = nLgWidth;
 	lpImage->size.cy = nLgHeight;
 
-	if( bitCount == 1 ) 
+	if( bitCount == 1 )
 	{
 		if( infoHeader.biClrUsed == 0 )
 			infoHeader.biClrUsed = 256;
@@ -538,7 +538,7 @@ BOOL SaveBMP( LPCTSTR lpszFileName, LPBYTE lpData, SIZE size )
 	BMPheader.bfType = 'M';
 	BMPheader.bfType <<= 8;
 	BMPheader.bfType += 'B';
-	BMPheader.bfReserved1 = 0; 
+	BMPheader.bfReserved1 = 0;
 	BMPheader.bfReserved2 = 0;
 	// Even for 16-bit (nBit==2), unless it is treated as if it had a palette, the picture is output shifted. Bug related to Arcane capture
 	if(nBit == 1 || nBit == 2)
@@ -570,7 +570,7 @@ BOOL SaveBMP( LPCTSTR lpszFileName, LPBYTE lpData, SIZE size )
 	for( i = 0; i < abs(header.biHeight); i ++ )
 	{
 		j  -= header.biWidth * nBit;
-		memcpy( pp, pSurface + j, header.biWidth * nBit );		
+		memcpy( pp, pSurface + j, header.biWidth * nBit );
 		pp += header.biWidth * nBit;
 	}
 
@@ -583,7 +583,7 @@ BOOL SaveBMP( LPCTSTR lpszFileName, LPBYTE lpData, SIZE size )
 	}
 
 	SAFE_DELETE_ARRAY( pBMP );
-	return FALSE; 
+	return FALSE;
 }
 
 void GetPickRay(CRect rect,POINT ptCursor,D3DXMATRIX* pmatProj,D3DXMATRIX* pmatView,D3DXVECTOR3* pvPickRayOrig,D3DXVECTOR3* pvPickRayDir)
@@ -618,7 +618,7 @@ void GetRayEnd(D3DXVECTOR3* pvPickRayOrig,D3DXVECTOR3* pvPickRayDir,D3DXVECTOR3*
 
 
 BOOL IntersectTriangle( D3DXVECTOR3& v0, D3DXVECTOR3& v1, D3DXVECTOR3& v2,
-			            const D3DXVECTOR3& orig, const D3DXVECTOR3& dir, 
+						const D3DXVECTOR3& orig, const D3DXVECTOR3& dir,
 						D3DXVECTOR3* pIntersect, FLOAT* pfDist )
 {
 	FLOAT fU,fV;
@@ -630,7 +630,7 @@ BOOL IntersectTriangle( D3DXVECTOR3& v0, D3DXVECTOR3& v1, D3DXVECTOR3& v2,
 	return FALSE;
 }
 
-#endif	//defined (__WORLDSERVER) || defined (__CLIENT) 
+#endif	//defined (__WORLDSERVER) || defined (__CLIENT)
 
 #ifdef __CLIENT
 static int CALLBACK FontEnumProc(const LOGFONT*, const TEXTMETRIC*, DWORD, LPARAM lParam)

@@ -5,7 +5,7 @@
 
 #if _MSC_VER > 1000
 #pragma once
-#endif 
+#endif
 
 
 //////////////////////////////////////////////////////////////////////////////////////
@@ -69,13 +69,13 @@ public:
 // Task window
 // Menu buttons, command icons, shortcut icons, activation features, etc.
 //
-class CWndNeuz : public CWndBase  
+class CWndNeuz : public CWndBase
 {
 	CWndButton m_wndButton;
 	BOOL m_bFullMax;
 	DWORD m_dwWID;
 	BOOL m_bPutRegInfo;
-	
+
 protected:
 	CWndTitleBar m_wndTitleBar;
 	std::vector< CWndBase* > m_aryDlgItem;
@@ -84,7 +84,7 @@ protected:
 
 public:
 	CPoint m_ptMouseCenter;
-	int m_nWndType; // nomal wnd, tool wnd, 
+	int m_nWndType; // nomal wnd, tool wnd,
 
 	// Window info saving related
 	void SetPutRegInfo( BOOL bPutRegInfo ) { m_bPutRegInfo = bPutRegInfo; }

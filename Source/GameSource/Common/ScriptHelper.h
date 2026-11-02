@@ -2,7 +2,7 @@
 #define __SCRIPT_HELPER_H__
 
 class CNpcDialogInfo;
-void InitPredefineKey(); 
+void InitPredefineKey();
 BOOL RunPredefineKey( LPCTSTR szKey, CNpcDialogInfo& info );
 
 CWorld* __GetWorld( int nPcId, int nSrcId, int nCaller );

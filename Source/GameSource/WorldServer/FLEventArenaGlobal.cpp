@@ -92,4 +92,3 @@ FLEventArena*	FLEventArenaGlobal::GetEventArena()	const
 {
 	return m_pEventArena;
 }
-

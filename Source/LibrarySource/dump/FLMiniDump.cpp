@@ -115,7 +115,7 @@ bool	FLMiniDump::CallMiniDump( HANDLE hDumpFile,
 								DWORD* pError )
 {
 	typedef	BOOL (WINAPI * PMINI_DUMP_WRITE_DUMP_F)(
-			HANDLE, DWORD, HANDLE, MINIDUMP_TYPE, 
+			HANDLE, DWORD, HANDLE, MINIDUMP_TYPE,
 			const PMINIDUMP_EXCEPTION_INFORMATION,
 			const PMINIDUMP_USER_STREAM_INFORMATION,
 			const PMINIDUMP_CALLBACK_INFORMATION
@@ -147,7 +147,7 @@ bool	FLMiniDump::CallMiniDump( HANDLE hDumpFile,
 				{
 					// Find a memory region of 256 bytes centered on the
 					// faulting instruction pointer.
-					const ULONG64 n64InstructionPointer = 
+					const ULONG64 n64InstructionPointer =
 #if defined(_M_IX86)
 					pException->ContextRecord->Eip;
 #elif defined(_M_AMD64)

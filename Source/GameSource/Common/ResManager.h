@@ -25,7 +25,7 @@ typedef struct tagWndCtrl
 
 	CString			strDefine;
 	CString			strTitle;
-	CString			strToolTip;	
+	CString			strToolTip;
 	CString			strTexture;
 
 	int				m_nFontColorR;
@@ -52,7 +52,7 @@ typedef struct tagWndCtrl
 	,	m_nFontColorB( NULL )
 	{
 	}
-} WNDCTRL,* LPWNDCTRL; 
+} WNDCTRL,* LPWNDCTRL;
 
 
 //---------------------------------------------------------------------------------------------
@@ -67,13 +67,13 @@ typedef struct tagWndApplet
 
 	CString			strTitle;
 	CString			strDefine;
-	CString			strToolTip;	
+	CString			strToolTip;
 	CString			strTexture;
 	CString			strDefaultImg;
 
 	BOOL			bTile;
 	BOOL			m_bNoCloseButton;
-	
+
 	CSize			size;
 	CPtrArray		ptrCtrlArray;
 
@@ -108,7 +108,7 @@ public:
 
 					CResManager();
 					~CResManager();
-		
+
 	void			Free( void );
 	BOOL			Load( LPCTSTR lpszName );
 	LPWNDAPPLET		GetAt( DWORD dwAppletId );

@@ -64,7 +64,7 @@ enum { GH_TENDER_CLOSE = 0, GH_TENDER_CANCEL, GH_TENDER_CHECK_OPEN, GH_TENDER_OP
 #ifdef __CLIENT
 #define GuildHouse CGuildHouseBase::GetInstance()
 #endif // __CLIENT
-#define GH_Fntr_Info CGuildHouseBase::GuildHouse_Furniture_Info 
+#define GH_Fntr_Info CGuildHouseBase::GuildHouse_Furniture_Info
 
 struct HOUSING_ITEM;
 
@@ -86,7 +86,7 @@ public:
 	};
 	typedef std::vector<GuildHouse_Furniture_Info>	VECFurnituretInfo;
 	typedef VECFurnituretInfo::iterator			VECFurnitureIter;
-	
+
 protected:
 	DWORD	m_dwGuildId;
 	DWORD	m_dwWorldId;
@@ -128,7 +128,7 @@ public:
 	void	SetGuildHouseComment( const TCHAR* pszComment );
 #endif // __nCLIENT
 #endif // __GUILD_HOUSE_MIDDLE
-	
+
 #ifdef __CLIENT
 	static CGuildHouseBase* GetInstance();
 	void	SendClientToWorld( int nPacketType, GuildHouse_Furniture_Info & gfi, int nIndex );
@@ -174,7 +174,7 @@ public:
 	BOOL	EnteranceGuildHouseRoom( FLWSUser* pUser );
 	void	GoOutGuildHouseRoom( FLWSUser* pUser );
 	void	CheckDestroyRoom( FLWSUser* pUser = NULL );
-	
+
 	virtual float		GetRestPointFactor() = 0;
 #endif // __WORLDSERVER
 
@@ -195,10 +195,10 @@ private:
 	BOOL	IsListUpAble( DWORD dwItemId );
 	virtual int			GetMaxListUpNum( PT_ITEM_SPEC pItemProp ) = 0;
 	virtual int			GetUpkeepPenya() = 0;
-	
+
 	virtual D3DXVECTOR3	GetEnterPos() = 0;
 	virtual BOOL		IsSetupAble( FLWSUser* pUser, int nIndex ) = 0;
-	
+
 	DWORD	m_dwWaitDBAckPlayerId;
 #endif // __WORLDSERVER
 #ifndef __CLIENT
@@ -274,7 +274,7 @@ private:
 
 
 /*	As of the 15th - there is no design at all, so no preliminary work can be done.
-				Later workers should refer to CGuildHouseMiddle. 
+				Later workers should refer to CGuildHouseMiddle.
 				CGuildHouseMng::MakeGuildHouse() function also needs to be changed.
 				- chipi -
 //////////////////////////////////////////////////////////////////////
@@ -349,10 +349,10 @@ public:
 
 	void	AddRestExpFactorTable( int nMinLevel, int nMaxLevel, float fFactor );
 	float	GetRestExpFactor( int nLevel );
-	
+
 private:
 	BOOL	IsBuyAble( FLWSUser* pUser );
-	
+
 	typedef std::map<int, float> MapRestExpFactor;
 	MapRestExpFactor	m_mapRestExpFactorTable;
 #endif // __WORLDSERVER
@@ -387,7 +387,7 @@ public:
 		DWORD	dwPrevNoticeTick;
 		DWORD	dwTenderNoticeTick;
 		std::map<DWORD, int>	mapNpc;
-		
+
 		_T_TENDER_DATA() : nTenderId( 0 ), nTenderArea( 0 ), nTenderState( 0 ), dwNoticeTick( 0 ),
 		nMaxHouse( 0 ), nMinPenya( 0 ), nChargeRate( 0 ), dwPrevNoticeTick( 0 ), dwTenderNoticeTick( 0 )	{}
 
@@ -404,7 +404,7 @@ public:
 		int		nState;
 		_T_GUILDHOUSE_DATA()
 		: dwGHIndex( 0 ), dwNpcIndex( 0 ), dwGHType( 0 ), dwGHTitleIndex( 0 ), nTenderArea( 0 ), nState( 0 )	{}
-	
+
 	} T_GUILDHOUSE_DATA, *PT_GUILDHOUSE_DATA;
 	typedef std::map<DWORD, T_GUILDHOUSE_DATA>		MAP_T_GUILDHOUSE_DATA;	// <Guild house index, >
 
@@ -414,7 +414,7 @@ public:
 		int		nLevel;
 		DWORD	dwDoorIndex;
 		_T_GUILDHOUSE_QUEST() : dwGHType( 0 ), nLevel( 0 ), dwDoorIndex( 0 )	{}
-	
+
 	} T_GUILDHOUSE_QUEST, *PT_GUILDHOUSE_QUEST;
 	typedef std::map<int, T_GUILDHOUSE_QUEST>		MAP_T_GUILDHOUSE_QUEST;
 
@@ -435,7 +435,7 @@ public:
 		_T_GUILDHOUSE_TENDER( DWORD _dwGHIndex, DWORD _dwGuildId, DWORD _dwPlayerId, int _nTenderPerin, int _nTenderPenya )
 		: dwGHIndex( _dwGHIndex ), dwGuildId( _dwGuildId ), dwPlayerId( _dwPlayerId ), nTenderPerin( _nTenderPerin ), nTenderPenya( _nTenderPenya ),
 		dwGHType( 0 ), nAreaIndex( 0 ), tTenderTime( NULL ), chState( 'T' )	{}
-	
+
 		void Serialize( CAr & ar )
 		{
 			if( ar.IsStoring() == TRUE )
@@ -455,7 +455,7 @@ public:
 	int		GetTenderState( DWORD dwGHType );
 	void	SetTenderState( DWORD dwGHType, int nState );
 	void	LoadScript();
-	
+
 	int		GetTenderArea( DWORD dwGHType );
 	int		GetTenderId( DWORD dwGHType );
 
@@ -468,7 +468,7 @@ public:
 	bool	AddGuildHouseTender( const PT_GUILDHOUSE_TENDER ptGHTender );
 
 	void	CloseTender( DWORD dwGHType );
-	
+
 	CLuaBase	m_Lua;
 
 private:
@@ -477,7 +477,7 @@ private:
 	MAP_T_TENDER_DATA			m_mapTenderData;
 	MAP_T_GUILDHOUSE_DATA		m_mapGuildHouseData;
 	MAP_T_GUILDHOUSE_TENDER		m_mapGuildHouseTender;
-	
+
 
 
 #ifdef __DBSERVER
@@ -508,7 +508,7 @@ private:
 	bool		m_bGMTenderMode;
 
 #endif // __DBSERVER
-	
+
 #ifdef __WORLDSERVER
 public:
 	bool	ReqTenderGuildHouseList( FLWSUser* pUser, DWORD dwGHType, DWORD dwNpcIndex );
@@ -524,7 +524,7 @@ public:
 	PT_GUILDHOUSE_TENDER	GetGuildHouseTender( DWORD dwGuildId );
 	std::vector<DWORD>			GetTenderView( DWORD dwGHIndex );
 
-	
+
 	void	OnGuildHouseTenderInfo( CAr & ar );
 	void	OnGuildHouseTenderJoin( CAr & ar );
 	void	OnGuildHouseTenderState( CAr & ar );
@@ -548,7 +548,7 @@ private:
 
 #endif // __GUILD_HOUSE_MIDDLE
 };
-#endif // __CLIENT 
+#endif // __CLIENT
 
 
 #endif // !defined(AFX_GUILDHOUSE_H__7A401B90_A88E_4AB9_A5A3_CBFE71AB03F6__INCLUDED_)

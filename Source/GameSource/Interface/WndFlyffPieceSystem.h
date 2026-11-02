@@ -1,5 +1,5 @@
 
-#pragma once 
+#pragma once
 
 namespace WndFlyffPieceSystem
 {
@@ -18,7 +18,7 @@ namespace WndFlyffPieceSystem
 		:	_dwKey( NULL_ID )
 		,	_dwParentKey( NULL_ID )
 		,	_strTitle( _T("") )
-		{  
+		{
 			ZeroMemory( _dwType, sizeof( DWORD ) * 2 );
 		}
 	}TREEDATA, *LPTREEDATA;
@@ -34,7 +34,7 @@ class CWndFlyffPieceSystem		:	public CWndNeuz
 
 private:
 
-	
+
 	CWndTreeCtrl*								m_pExchangeItemKindList;
 	CWndListBox*								m_pExchangeItemList;
 	CWndButton*									m_pExchangeButton;
@@ -51,8 +51,8 @@ private:
 	CRect										m_rtButtonLevel;
 	CRect										m_rtButtonCoupon;
 
-	CTexture*									m_pTexGuildImage;						// Guide background image		
-	CTexture*									m_pTexLoadingImage;						// Loading background image	
+	CTexture*									m_pTexGuildImage;						// Guide background image
+	CTexture*									m_pTexLoadingImage;						// Loading background image
 
 	CWndListBox::LPLISTITEM						m_pFocusItem;							// Currently selected item
 
@@ -66,14 +66,14 @@ private:
 	BOOL										m_bAscendingOrderByNeedCouponCound;		// Is it sorted ascending (required coupon count)
 
 	typedef std::map< DWORD, TREEDATA* >				mapTreeDataContainer;
-	typedef mapTreeDataContainer::iterator		mapTreeDataIter;						
+	typedef mapTreeDataContainer::iterator		mapTreeDataIter;
 
 	mapTreeDataContainer						m_mapTreeData;							// Item type list read from the script
 
-	typedef std::vector< T_EXCHANGE_ITEM_DATA >		vecExchangeItem;					
+	typedef std::vector< T_EXCHANGE_ITEM_DATA >		vecExchangeItem;
 	vecExchangeItem								m_vecExchangeItem;						// Exchange item list
 
-	typedef std::vector< CRect >						vecIconRect;	
+	typedef std::vector< CRect >						vecIconRect;
 	vecIconRect									m_vecIconRect;							// Icon area list
 
 public:
@@ -87,13 +87,13 @@ public:
 	virtual BOOL								Process( void );
 	virtual	void 								OnInitialUpdate( void );
 	virtual void 								OnDraw( C2DRender* p2DRender );
-	virtual BOOL								OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual BOOL								OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL								OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual BOOL								OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 
 	bool										SendPacket_ItemListReq( DWORD dwTreeKey );
 	void										SetListData( const vecExchangeItem vecItemData );
 
-	void										SetSendItemExchangePacket( bool bSend )		{	m_bSendItemExchangePacket = bSend;		}			
+	void										SetSendItemExchangePacket( bool bSend )		{	m_bSendItemExchangePacket = bSend;		}
 
 
 private:
@@ -136,13 +136,13 @@ private:
 	BOOL										Process_LevelButtonClicked( UINT nID );
 	BOOL										Process_NeedCouponCountButtonClicked( UINT nID );
 
-	static bool									SortItemListByName_Ascending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA& rRight );									
-	static bool									SortItemListByName_Descending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA& rRight );										
+	static bool									SortItemListByName_Ascending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA& rRight );
+	static bool									SortItemListByName_Descending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA& rRight );
 
-	static bool									SortItemListByLevel_Ascending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA&  rRight );										
-	static bool									SortItemListByLevel_Descending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA&  rRight );										
-	
-	static bool									SortItemListByNeedCouponCount_Ascending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA&  rRight );										
-	static bool									SortItemListByNeedCouponCount_Descending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA&  rRight );										
+	static bool									SortItemListByLevel_Ascending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA&  rRight );
+	static bool									SortItemListByLevel_Descending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA&  rRight );
+
+	static bool									SortItemListByNeedCouponCount_Ascending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA&  rRight );
+	static bool									SortItemListByNeedCouponCount_Descending( const T_EXCHANGE_ITEM_DATA& rLeft, const T_EXCHANGE_ITEM_DATA&  rRight );
 
 };

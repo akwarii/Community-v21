@@ -25,7 +25,7 @@ CDPLoginSrvr::CDPLoginSrvr()
 #ifdef PASSWORD_RESET_2ND
 	ON_MSG( PACKETTYPE_CHANGEBANKPASS, OnChangeBankPass );
 #endif // PASSWORD_RESET_2ND
-	
+
 }
 
 CDPLoginSrvr::~CDPLoginSrvr()
@@ -55,11 +55,11 @@ void CDPLoginSrvr::SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/
 void CDPLoginSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID /*idFrom*/ )
 {
 	static size_t	nSize	= sizeof(DPID);
-	
+
 	CAr ar( (LPBYTE)lpMsg + nSize, dwMsgSize - nSize );
 	GETTYPE( ar );
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
-	
+
 	if( pfn ) {
 		( this->*( pfn ) )( ar, *(UNALIGNED LPDPID)lpMsg, (LPBYTE)lpMsg + nSize + nSize, dwMsgSize - nSize - nSize );
 	}

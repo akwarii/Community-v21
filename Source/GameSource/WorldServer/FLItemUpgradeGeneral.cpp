@@ -653,7 +653,7 @@ bool	FLItemUpgradeGeneral::CanUpgradeItemAttributeEnchant( FLWSUser* pUser, cons
 	{
 		if( pMainItem->m_byItemResist != pMaterialProp->eItemType )
 		{
-			pUser->AddDefinedText( TID_UPGRADE_ERROR_TWOELEMENT );								
+			pUser->AddDefinedText( TID_UPGRADE_ERROR_TWOELEMENT );
 			return false;
 		}
 	}
@@ -1635,7 +1635,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemPiercingSizeIncrease( FLWSUser* pUser, 
 	{
 		pUser->UpdateItem( pMainItem->m_dwObjId, UI_PIERCING_SIZE, nPiercingSize + 1 );
 		g_DPSrvr.PutItemLog( pUser, "#", "PIERCING", pMainItem );
-		
+
 		pUser->AddDefinedText( TID_MMI_PIERCINGSUCCESS );
 		dwResult = FSC_ITEMUPGRADE_UPGRADE_SUCCESS;
 	}
@@ -1705,12 +1705,12 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemPiercingItemRemove( FLWSUser* pUser, co
 
 			// Remove Penya
 			const T_PIERCING_DATA* pPiercingData	= GetPiercingData( pMainItem->GetProp(), m_vecPiercingData );
-			
+
 			pUser->AddGold( -( pPiercingData->nItemRemovePenya ) );
 			g_DPSrvr.PutPenyaLog( pUser, "!", "PIERCING_REMOVE", pPiercingData->nItemRemovePenya );
-			
+
 			pUser->AddDefinedText( TID_GAME_REMOVE_PIERCING_SUCCESS );
-			
+
 			dwResult = FSC_ITEMUPGRADE_UPGRADE_SUCCESS;
 
 			break;
@@ -1856,7 +1856,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemCombine( FLWSUser* pUser, const FLPacke
 	FLItemElem* pProtectionItem	= pUser->m_Inventory.GetAtId( pMsg->dwProtectionItemObjID );
 
 	const T_COMBINE_DATA* pCombineData = GetCombineData( pMainItem->GetProp(), m_vecCombineData );
-	
+
 	const DWORD dwRandomProb = ::xRandom( MAX_UPGRADE_PROB );
 
 	if( dwRandomProb < pCombineData->dwSuccessProb )	// success
@@ -1998,7 +1998,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemCard( FLWSUser* pUser, const FLPacketIt
 	FLItemElem* pProtectionItem	= pUser->m_Inventory.GetAtId( pMsg->dwProtectionItemObjID );
 
 	const T_CARD_COMBINE_DATA* pCombineCardData = GetCardCombineData( pMainItem->GetProp(), m_vecCardCombineData );
-	
+
 	const DWORD dwRandomProb = ::xRandom( MAX_UPGRADE_PROB );
 
 
@@ -2007,7 +2007,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemCard( FLWSUser* pUser, const FLPacketIt
 
 	if( dwRandomProb < pCombineCardData->dwSuccessProb )	// success
 	{
-		
+
 		FLItemElem CreateItem;
 		CreateItem.m_dwItemId = pMainItem->GetProp()->dwReferTarget1;
 		CreateItem.m_nItemNum = 1;
@@ -2021,8 +2021,8 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemCard( FLWSUser* pUser, const FLPacketIt
 			pUser->AddDefinedText( TID_MMI_CARDUPGRADE_SUCCESSTEXT01 );
 
 			dwResult = FSC_ITEMUPGRADE_UPGRADE_SUCCESS;
-			
-			
+
+
 		}
 		else
 		{
@@ -2053,7 +2053,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemCard( FLWSUser* pUser, const FLPacketIt
 		dwResult = FSC_ITEMUPGRADE_UPGRADE_FAIL;
 	}
 
-	
+
 
 
 	/*if( bProtection == false )
@@ -2066,7 +2066,7 @@ DWORD	FLItemUpgradeGeneral::DoUpgradeItemCard( FLWSUser* pUser, const FLPacketIt
 		g_DPSrvr.PutItemLog( pUser, "R", szComment, pProtectionItem );
 		pUser->RemoveItem( pProtectionItem->m_dwObjId, 1 );
 	}
-	
+
 	pUser->AddGold( -nConsumption );
 	g_DPSrvr.PutPenyaLog( pUser, "O", "CARD_COMBINE_PENYA", nConsumption );
 

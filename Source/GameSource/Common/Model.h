@@ -9,8 +9,8 @@
 #define MODELTYPE_NONE               0
 #define MODELTYPE_MESH               1
 #define	MODELTYPE_ANIMATED_MESH		 2
-#define MODELTYPE_BILLBOARD          3 
-#define MODELTYPE_SFX                4		// ANIMATED_BILLBOARD 4 
+#define MODELTYPE_BILLBOARD          3
+#define MODELTYPE_SFX                4		// ANIMATED_BILLBOARD 4
 #define MODELTYPE_ASE				 5		// ASE model
 
 // Vertex order of the BoundBox
@@ -27,7 +27,7 @@ struct BOUND_BOX
 	D3DXVECTOR3		m_vPos[8];
 };
 
-// Model Render Effect 
+// Model Render Effect
 #define REFF_NONE    0
 #define REFF_ALPHA   1
 #define REFF_SFX     2
@@ -65,9 +65,9 @@ typedef struct _SPARKINFO
 
 	_SPARKINFO() { m_nCnt = 0; m_fLerp = 1.0f; }
 } _SPARKINFO, *_PSPARKINFO;
-#endif //defined(__CLIENT) 
+#endif //defined(__CLIENT)
 
-class CModel 
+class CModel
 {
 protected:
 	LPDIRECT3DDEVICE9	m_pd3dDevice;        // The D3D rendering device
@@ -103,7 +103,7 @@ public:
 
 	void Init( void )
 	{
-		m_nModelType = MODELTYPE_MESH; 
+		m_nModelType = MODELTYPE_MESH;
 		m_dwRenderEffect = REFF_NONE;
 		InitAnimate();
 		m_vMin.x = m_vMin.y = m_vMin.z = 0.0f;
@@ -171,10 +171,10 @@ public:
 	virtual void	ResetAttr( int /*nNumFrm*/, DWORD /*dwAttr*/ ) {}
 	virtual	void	SetGroup( int /*nNum*/ ) {}		// Set LOD Group
 	virtual int		IsHaveCollObj( void ) { return 0; }
-	
+
 	// Rendering
 	virtual BOOL	Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX* pmWorld = NULL );
-	virtual void	RenderEffect( LPDIRECT3DDEVICE9 /*pd3dDevice*/, const D3DXMATRIX* pmWorld = NULL, DWORD dwItemKind3 = NULL_ID, int nLevelL = 0, int nLeveR = 0, int nType = 0 ) 
+	virtual void	RenderEffect( LPDIRECT3DDEVICE9 /*pd3dDevice*/, const D3DXMATRIX* pmWorld = NULL, DWORD dwItemKind3 = NULL_ID, int nLevelL = 0, int nLeveR = 0, int nType = 0 )
 	{
 		UNREFERENCED_PARAMETER( pmWorld );	 UNREFERENCED_PARAMETER( dwItemKind3 );		UNREFERENCED_PARAMETER( nLevelL );	UNREFERENCED_PARAMETER( nLeveR );	UNREFERENCED_PARAMETER( nType );
 	}
@@ -186,23 +186,23 @@ public:
 
 	BOOL			IntersectBB( const D3DXVECTOR3 &vRayOrig, const D3DXVECTOR3 &vRayDir, const D3DXMATRIX &mWorld, D3DXVECTOR3* pvIntersect, FLOAT* pfDist );
 
-	virtual BOOL	Intersect( const D3DXVECTOR3 &/*vRayOrig*/, const D3DXVECTOR3 &/*vRayDir*/, const D3DXMATRIX &/*mWorld*/, D3DXVECTOR3* /*pvIntersect*/, FLOAT* /*pfDist*/, BOOL bColl = FALSE ) 
-	{ 
+	virtual BOOL	Intersect( const D3DXVECTOR3 &/*vRayOrig*/, const D3DXVECTOR3 &/*vRayDir*/, const D3DXMATRIX &/*mWorld*/, D3DXVECTOR3* /*pvIntersect*/, FLOAT* /*pfDist*/, BOOL bColl = FALSE )
+	{
 		UNREFERENCED_PARAMETER( bColl );
-		return FALSE; 
+		return FALSE;
 	}
-	virtual D3DXVECTOR3 *IntersectRayTri( const D3DXVECTOR3 &/*vRayOrig*/, const D3DXVECTOR3 &/*vRayDir*/, const D3DXMATRIX &/*mWorld*/, D3DXVECTOR3* /*pvIntersect*/, FLOAT* /*pfDist*/, BOOL bColl = FALSE ) 
-	{ 
+	virtual D3DXVECTOR3 *IntersectRayTri( const D3DXVECTOR3 &/*vRayOrig*/, const D3DXVECTOR3 &/*vRayDir*/, const D3DXMATRIX &/*mWorld*/, D3DXVECTOR3* /*pvIntersect*/, FLOAT* /*pfDist*/, BOOL bColl = FALSE )
+	{
 		UNREFERENCED_PARAMETER( bColl );
-		return NULL; 
+		return NULL;
 	}
-	virtual	BOOL	IsTouchOBB_Line( const D3DXVECTOR3 &/*vStart*/, const D3DXVECTOR3 &/*vEnd*/, const D3DXMATRIX &/*mWorld*/, D3DXVECTOR3* /*pvIntersect*/, BOOL bNeedCollObject = TRUE ) 
-	{ 
+	virtual	BOOL	IsTouchOBB_Line( const D3DXVECTOR3 &/*vStart*/, const D3DXVECTOR3 &/*vEnd*/, const D3DXMATRIX &/*mWorld*/, D3DXVECTOR3* /*pvIntersect*/, BOOL bNeedCollObject = TRUE )
+	{
 		UNREFERENCED_PARAMETER( bNeedCollObject );
 		return FALSE;
 	}
-	virtual	BOOL	TestIntersectionOBB_Line( const Segment3& /*segment*/, const CObj* /*pObj*/, BOOL bNeedCollObject = TRUE ) 
-	{ 
+	virtual	BOOL	TestIntersectionOBB_Line( const Segment3& /*segment*/, const CObj* /*pObj*/, BOOL bNeedCollObject = TRUE )
+	{
 		UNREFERENCED_PARAMETER( bNeedCollObject );
 		return FALSE;
 	}
@@ -212,6 +212,3 @@ public:
 };
 
 #endif
-
-
-

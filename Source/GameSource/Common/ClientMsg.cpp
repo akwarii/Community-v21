@@ -39,10 +39,10 @@ void CClientMsg::ClearAllMessage()
 }
 void CClientMsg::Render( CPoint point, C2DRender* p2DRender )
 {
-	CSize size;	
+	CSize size;
 	m_nLineSpace = -3;
 	LPCLIENTMSG lpClientMsg;
-	int nLine = 0;//(p2DRender->m_clipRect.bottom - 30) - p2DRender->m_clipRect.top; 
+	int nLine = 0;//(p2DRender->m_clipRect.bottom - 30) - p2DRender->m_clipRect.top;
 	for( int i = m_textArray.GetSize() - 1; i >= 0 ; i-- )
 	{
 		lpClientMsg = (LPCLIENTMSG) m_textArray.GetAt( i );
@@ -57,7 +57,7 @@ void CClientMsg::Render( CPoint point, C2DRender* p2DRender )
 			pt.y = pt.y + ( ( m_textArray.GetSize() * ( size.cy + m_nLineSpace ) ) / 2 ) + nLine;
 			lpClientMsg->m_string.SetColor( ( lpClientMsg->m_nAlpha << 24 ) | ( lpClientMsg->m_dwRGB & 0x00ffffff ) );
 			p2DRender->TextOut_EditString( pt.x, pt.y, lpClientMsg->m_string );
-			
+
 			if( lpClientMsg->m_nAlpha != 255 )
 			{
 				lpClientMsg->m_nAlpha -= 10;

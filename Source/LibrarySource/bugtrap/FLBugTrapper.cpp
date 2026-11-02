@@ -52,7 +52,7 @@ void	FLBugTrapper::AddFile( const TCHAR* pszFullPathFolderName, DWORD dwDays )
 
 	TCHAR pszFullPathFileName[MAX_PATH + _MAX_FNAME] = { 0, };
 	::PathCombine( pszFullPathFileName, pszFullPathFolderName, _T( "*" ) );
-	
+
 	WIN32_FIND_DATA kFindData;
 
 	HANDLE hFindFile = ::FindFirstFile( pszFullPathFileName, &kFindData );

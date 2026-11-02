@@ -134,7 +134,7 @@ void CAr::Write( const void* lpBuf, u_long nSize )
 		FLERROR_LOG( GetNetworkLogName(), _T( "-- IsStoring() Error" ) );
 		FLPrintCallStackHelper( _T( "CAr" ), _T( "-- IsStoring() Error" ), _T( __FUNCTION__ ), _T( __FILE__ ), __LINE__ );
 		return;
-	}	
+	}
 	//	END100708
 	//////////////////////////////////////////////////////////////////////////
 
@@ -312,4 +312,3 @@ void CAr::ReelIn( u_long uOffset )
 
 	m_lpBufCur	= m_lpBufStart + uOffset;
 }
-

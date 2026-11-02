@@ -29,7 +29,7 @@
 
 #ifdef __BS_EFFECT_LUA
 #define XE_MTE				(0x00200000)		// multi texturing effect
-#define XE_MTE_NOSKIN		(0x00400000)		
+#define XE_MTE_NOSKIN		(0x00400000)
 #endif //__BS_EFFECT_LUA
 
 // Do not use the upper 8 bits.  They will be used for element level. Range 0 ~ 5.
@@ -60,7 +60,7 @@ void	SetFog( BOOL bFog );
 
 extern LPD3DXRENDERTOSURFACE   g_pRenderToSurface;
 extern LPDIRECT3DSURFACE9      g_pShadowSurface;
-extern LPDIRECT3DTEXTURE9      g_pShadowTexture; 
+extern LPDIRECT3DTEXTURE9      g_pShadowTexture;
 
 extern D3DXMATRIX g_mViewLight;		// View matrix looking from the light toward the player.
 extern D3DXMATRIX g_mShadowProj;		// Shadow projection
@@ -75,26 +75,26 @@ void ResetStateShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, int nShadowStage );
 class CModelGlobal
 {
 	LPDIRECT3DTEXTURE9	m_pExtTexture;		// Externally specified texture.
-	
+
 public:
 	D3DXVECTOR3		m_vCameraPos, m_vCameraDest, m_vCameraForward;
 	LPDIRECT3DTEXTURE9	m_pElecTexture[MAX_ELETEXTURE];
 	BOOL	m_bDepthBias;
-	
-	CModelGlobal() 
+
+	CModelGlobal()
 	{
 		memset( m_pElecTexture, 0, sizeof(m_pElecTexture) );
 		m_bDepthBias = FALSE;
 	}
 	~CModelGlobal() {}
-	
+
 	void	SetCamera( const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vDest );
-	
+
 	// Externally specified texture
 	// After specifying this, calling CObject3D::Render() renders with the specified texture.
 	LPDIRECT3DTEXTURE9	GetTexture( void ) { return m_pExtTexture; }
 	void	SetTexture( LPDIRECT3DTEXTURE9 pTexture ) { m_pExtTexture = pTexture; }		// Externally specified texture.
-		
+
 	HRESULT RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
 	HRESULT InvalidateDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
 };
@@ -141,7 +141,7 @@ public:
 
 	virtual HRESULT InvalidateDeviceObjects( LPDIRECT3DDEVICE9 /*pd3dDevice*/ ) { return S_OK; }
 	virtual HRESULT RestoreDeviceObjects( LPDIRECT3DDEVICE9 /*pd3dDevice*/ ) { return S_OK; }
-	
+
 };
 
 
@@ -163,7 +163,7 @@ class CPartsFire : public CPartsEffect
 	CSfxModel *m_pList_2[ MAX_PARTS_FIRE_2 ];
 
 public:
-	CPartsFire() 
+	CPartsFire()
 	{
 		m_nType = PE_FIRE;
 		memset( m_pList, 0, sizeof(m_pList) );
@@ -206,7 +206,7 @@ public:
 
 protected:
 	CSfxModel* m_pSfx;
-	
+
 };
 
 //sun: Meteoniker fire launch!!!
@@ -215,26 +215,26 @@ protected:
 
 struct PARTICLE_DRAGON
 {
-    D3DXVECTOR3 m_vPos;       // Current position
-    D3DXVECTOR3 m_vVel;       // Current velocity
-	
-    D3DXCOLOR   m_clrDiffuse; // Initial diffuse color
-    D3DXCOLOR   m_clrFade;    // Faded diffuse color
-    FLOAT       m_fFade;      // Fade progression
-	FLOAT		m_fGroundY;	
+	D3DXVECTOR3 m_vPos;       // Current position
+	D3DXVECTOR3 m_vVel;       // Current velocity
+
+	D3DXCOLOR   m_clrDiffuse; // Initial diffuse color
+	D3DXCOLOR   m_clrFade;    // Faded diffuse color
+	FLOAT       m_fFade;      // Fade progression
+	FLOAT		m_fGroundY;
 	FLOAT       m_fScale;
 	int			m_nAni;
 };
 
 struct FIREVERTEX
 {
-    D3DXVECTOR3 v;
-    D3DCOLOR    color;
-    D3DXVECTOR2				    m_v2Tex;
-	
-    enum { 
-        FVF = (D3DFVF_XYZ|D3DFVF_DIFFUSE|D3DFVF_TEX1)
-    };
+	D3DXVECTOR3 v;
+	D3DCOLOR    color;
+	D3DXVECTOR2				    m_v2Tex;
+
+	enum {
+		FVF = (D3DFVF_XYZ|D3DFVF_DIFFUSE|D3DFVF_TEX1)
+	};
 };
 
 #define BASE_VERTEX		6
@@ -247,7 +247,7 @@ class CPartsFireDragon : public CPartsEffect
 	PARTICLE_DRAGON*	m_pList[ MAX_PARTS_FIRE_DRAGON ];
 
 public:
-	CPartsFireDragon(); 
+	CPartsFireDragon();
 	~CPartsFireDragon() {}
 	void	Create( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3 &vPos, DWORD dwSfx, const D3DXVECTOR3 &vScale, const D3DXVECTOR3 &vVel );
 	void	Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld );
@@ -259,7 +259,7 @@ public:
 /////////////////////////////////////////////////////////////////////////////////////
 struct FVF_BEAM
 {
-    D3DXVECTOR3 pos;	// The 3D position for the vertex
+	D3DXVECTOR3 pos;	// The 3D position for the vertex
 	FLOAT	tu, tv;
 };
 #define	D3DFVF_BEAM			(D3DFVF_XYZ | D3DFVF_TEX1)
@@ -274,27 +274,27 @@ class CPartsBeam : public CPartsEffect
 	float		m_fSize[MAX_BEAM];
 	FVF_BEAM m_vList[MAX_BEAM * 2 * 2];		// Actual beam vertices transformed according to the camera view..
 	int			m_nLevel[ MAX_BEAM ];
-	
+
 public:
 	int		m_nMax;		// Number of beams (2 vertices make one set)
 	D3DXVECTOR3 m_vLast;
-	
-	CPartsBeam() 
-	{ 
+
+	CPartsBeam()
+	{
 		m_nType = PE_ELEC;
-		m_bActive = FALSE; m_nMax = 0; 
+		m_bActive = FALSE; m_nMax = 0;
 		memset( m_vBeam, 0, sizeof(m_vBeam) );
 		memset( m_vList, 0, sizeof(m_vList) );
 		memset( m_vCenter, 0, sizeof(m_vCenter) );
 		memset( m_nLevel, 0, sizeof(m_nType) );
 	}
 	~CPartsBeam() {};
-	
+
 	void	Create( const D3DXVECTOR3 &v );
 	void	Create( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, float fSize = 1.0f, int nLevel = 0 );
 	void	Generate( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, int nLevel );
-	void	Render( LPDIRECT3DDEVICE9 pd3dDevice, 
-					const D3DXMATRIX *mWorld, const D3DXVECTOR3 &vEye, const D3DXVECTOR3 &vForward, 
+	void	Render( LPDIRECT3DDEVICE9 pd3dDevice,
+					const D3DXMATRIX *mWorld, const D3DXVECTOR3 &vEye, const D3DXVECTOR3 &vForward,
 					const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, int nLevel );
 };
 
@@ -307,15 +307,15 @@ class CPartsLaser : public CPartsEffect
 //	D3DXVECTOR3 m_vCenter;	// Center of the laser
 	float		m_fSize;
 	FVF_BEAM m_vList[2 * 2];		// Actual beam vertices transformed according to the camera view..
-	int		m_nCount;	
+	int		m_nCount;
 	FLOAT	m_fRadian;				// sin radian value used for growing/shrinking.
 	LPDIRECT3DTEXTURE9	m_pTexture;
-	
+
 public:
 	BOOL	m_bActive;
-	
-	CPartsLaser() 
-	{ 
+
+	CPartsLaser()
+	{
 		m_nType = PE_LASER;
 		m_bActive = FALSE;
 		m_nCount = 0;
@@ -325,10 +325,10 @@ public:
 		memset( m_vList, 0, sizeof(m_vList) );
 	}
 	~CPartsLaser() {}
-	
+
 	HRESULT InvalidateDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
 	HRESULT RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
-		
+
 	void	Create( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, float fSize = 1.0f );
 	void	SetPos( const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, float fSize );
 	void	Render( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld, const D3DXVECTOR3 &vEye, const D3DXVECTOR3 &vForward/*, const D3DXVECTOR3 &v1, const D3DXVECTOR3 &v2, FLOAT fSize = 0*/ );
@@ -346,24 +346,24 @@ class CTextureSurface
 	LPD3DXRENDERTOSURFACE   m_pRenderToSurface;
 	LPDIRECT3DSURFACE9      m_pSurface;
 	LPDIRECT3DVERTEXBUFFER9		m_pd3dVB;
-	
+
 	void Init();
 	void Destroy();
-	
+
 public:
-	LPDIRECT3DTEXTURE9      m_pTexture; 
+	LPDIRECT3DTEXTURE9      m_pTexture;
 	int		m_nWidth, m_nHeight;
 	BOOL	bTest;
-	
+
 	CTextureSurface();
 	~CTextureSurface();
-	
+
 	HRESULT Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferFormat, int nWidth, int nHeight, BOOL bDepth = FALSE );
 	void DeleteDeviceObjects( void );
-	
+
 	void BeginScene( void );
 	void EndScene( void );
-	
+
 	void SetTexture( void );
 
 	void	RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pDst = NULL, BOOL bBlend = FALSE );
@@ -371,7 +371,7 @@ public:
 	void	RenderTargetBlur( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pDst );
 	void	RenderTargetBlurH( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pDst );
 	void	RenderTargetBlurV( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pDst );
-	
+
 };
 
 
@@ -382,7 +382,7 @@ class CGlareLevel
 {
 	LPDIRECT3DDEVICE9 m_pd3dDevice;
 	int		m_nWidth, m_nHeight;
-	
+
 	CTextureSurface		m_Surface[5];
 	CTextureSurface		m_Black;
 
@@ -394,7 +394,7 @@ public:
 
 	CGlareLevel();
 	~CGlareLevel();
-	
+
 	void Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferFormat, int nWidth, int nHeight );
 	void DeleteDeviceObjects( void );
 	void SetState( LPDIRECT3DDEVICE9 pd3dDevice );
@@ -402,7 +402,7 @@ public:
 	void RenderWorld( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax );
 	void RenderGlareEffect( LPDIRECT3DDEVICE9 pd3dDevice );
 	void Blur( LPDIRECT3DDEVICE9 pd3dDevice );
-		
+
 };
 
 extern CGlareLevel		g_Glare;
@@ -410,4 +410,3 @@ extern CGlareLevel		g_Glare;
 
 
 #endif
-

@@ -6,22 +6,22 @@
 class CFLWndTeleporter_General;
 class CFLWndTeleporter_Use;
 
-class CFLWndTeleporterMng : public CWndNeuz 
+class CFLWndTeleporterMng : public CWndNeuz
 {
 public:
 	CFLWndTeleporterMng();
 	~CFLWndTeleporterMng();
 
-	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw			( C2DRender* p2DRender ); 
+	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw			( C2DRender* p2DRender );
 	virtual	void PaintFrame( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate( );
 	virtual BOOL OnDropIcon		( LPSHORTCUT pShortcut, CPoint point );
 	virtual void OnRButtonDown  ( UINT nFlags, CPoint point );
 	virtual void OnLButtonDown  ( UINT nFlags, CPoint point );
 	virtual	BOOL Process		( void );
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual void OnMouseWndSurface( CPoint point );
 
 	void SendPacket( const FLPacket* pkPacket );
@@ -32,44 +32,44 @@ public:
 	void RecDelAllPointPacket( FLSnapShotTeleportMapDelAllPointAck* pkDelAllPointTeleport);
 	void RecChangePointNamePacket( FLSnapshotTeleportMapChgPointNameAck* pkChangePointNameTeleport);
 
-	void RenderMap( C2DRender* p2DRender );		//Existing map info 
+	void RenderMap( C2DRender* p2DRender );		//Existing map info
 	void ProcessMapSizeInformation();
-	BOOL IsPositionInSelectedMapArea( const D3DXVECTOR3& vPosition );	
+	BOOL IsPositionInSelectedMapArea( const D3DXVECTOR3& vPosition );
 	void ResetMapInfo();
 	void SetPointState(int nState){m_nPointState = nState;}
 	int	 GetPointState(){return m_nPointState;}
 
-	const D3DXVECTOR3& ConvertPosition( 
-		D3DXVECTOR3& vDestination, 
-		const D3DXVECTOR3& vSource, 
+	const D3DXVECTOR3& ConvertPosition(
+		D3DXVECTOR3& vDestination,
+		const D3DXVECTOR3& vSource,
 		BYTE byLocationID,
 		CRect rectRevisedMapPosition );
 
-	const D3DXVECTOR3& ReconvertPosition( 
-		D3DXVECTOR3& vDestination, 
-		const D3DXVECTOR3& vSource, 
+	const D3DXVECTOR3& ReconvertPosition(
+		D3DXVECTOR3& vDestination,
+		const D3DXVECTOR3& vSource,
 		BYTE byLocationID,
 		CRect rectRevisedMapPosition);
-	
-	const CRect& ReviseScriptRectInformation( 
-		CRect& rectDestination, 
+
+	const CRect& ReviseScriptRectInformation(
+		CRect& rectDestination,
 		const CRect& rectSource,
 		float fRevisedMapSizeRatio,
 		CRect rectRevisedMapPosition);
-	
-	
-	FLOAT CalculateMapIconRectFromPoint( CRect& rectDestinationIcon, 
-		FLOAT fIconPositionX, 
-		FLOAT fIconPositionY, 
-		const CTexture* const pIconTexture, 
+
+
+	FLOAT CalculateMapIconRectFromPoint( CRect& rectDestinationIcon,
+		FLOAT fIconPositionX,
+		FLOAT fIconPositionY,
+		const CTexture* const pIconTexture,
 		FLOAT fIconSizeRatio,
 		float fRevisedMapSizeRatio);
 
-	FLOAT CalculateMapIconStartPosition( 
-		CPoint& pointDestinationPosition, 
-		FLOAT fIconPositionX, 
-		FLOAT fIconPositionY, 
-		const CTexture* const pIconTexture, 
+	FLOAT CalculateMapIconStartPosition(
+		CPoint& pointDestinationPosition,
+		FLOAT fIconPositionX,
+		FLOAT fIconPositionY,
+		const CTexture* const pIconTexture,
 		FLOAT fIconSizeRatio,
 		float fRevisedMapSizeRatio );
 
@@ -89,20 +89,20 @@ private:
 	CTexture*		m_pMapTexture;
 	CTexture*		m_pTexTeleport_General;
 	CTexture*		m_pTexTeleport_Use;
-	
+
 	CRect			m_rectRevisedMapPosition;
 	BYTE			m_byTransparentStateAlpha;
 	float			m_fRevisedMapSizeRatio;
 	BYTE			m_bySelectedMapLocationID;
 	D3DXVECTOR3		m_vConvertedPosition;
-	
+
 	int				m_nPointState;
 
-	DWORD			m_dwItemObjID;	
-	BYTE			m_byItemType;	// Normal type or user-registered type 
+	DWORD			m_dwItemObjID;
+	BYTE			m_byItemType;	// Normal type or user-registered type
 
 	std::vector< T_TELEPORTMAP_POINT >	m_vecUserPoints;
-	
+
 	CFLWndTeleporter_General*	m_pTelGeneral;
 	CFLWndTeleporter_Use	*   m_pTelUse;
 

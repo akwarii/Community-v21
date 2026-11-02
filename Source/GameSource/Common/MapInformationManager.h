@@ -45,9 +45,9 @@ public:
 	UserMarkPositionInfoList& GetUserMarkPositionInfoList( void );
 
 	CMapComboBoxData* FindMapComboBoxData( const DWORD worldID );				//by gmpbigsun(20110214)
-	
+
 	//Map that can be opened considering buffs, etc.? arg1: world id for wnd; if it is a real id starting with WI_, a conversion must be requested in arg2.
-	BOOL CanOpenMap( const DWORD wndWorldID, const DWORD wndID, BOOL bNeedConverting = FALSE );	
+	BOOL CanOpenMap( const DWORD wndWorldID, const DWORD wndID, BOOL bNeedConverting = FALSE );
 
 private:
 	BOOL LoadMapIconTexture( void );

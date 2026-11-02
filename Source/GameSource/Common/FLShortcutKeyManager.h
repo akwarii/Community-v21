@@ -80,7 +80,7 @@ typedef struct FLShortcutKey_Control
 	,	KeyRight( _T('D') )
 	,	KeyWalk( _T('X') )
 	,	KeyJump( VK_SPACE )
-	,	KeyTrace( _T('Z') )	
+	,	KeyTrace( _T('Z') )
 	,	KeyCameraUp( VK_UP )
 	,	KeyCameraDown( VK_DOWN )
 	,	KeyCameraLeft( VK_LEFT )
@@ -170,7 +170,7 @@ class	FLShortcutKeyManager
 
 public:
 
-	
+
 											FLShortcutKeyManager( void );
 											~FLShortcutKeyManager( void );
 
@@ -184,7 +184,7 @@ public:
 
 private:
 
-	
+
 	void									SetShortcutKey_French( void );
 
 
@@ -199,4 +199,3 @@ private:
 
 
 #define g_xKeyManager						FLShortcutKeyManager::GetInstance()
-

@@ -3,7 +3,7 @@
 #ifdef __CLIENT
 #include "WndUserMarkNameChanger.h"
 //-----------------------------------------------------------------------------
-CWndUserMarkNameChanger::CWndUserMarkNameChanger( void ) : 
+CWndUserMarkNameChanger::CWndUserMarkNameChanger( void ) :
 m_dwUserMarkPositionInfoID( 0 )
 {
 }

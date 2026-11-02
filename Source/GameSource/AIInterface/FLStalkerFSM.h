@@ -67,14 +67,12 @@ public:
 
 public:
 	//FLAIOptionalFlags			m_OptinalFlags;
-	D3DXVECTOR3					m_vPosBegin;			
+	D3DXVECTOR3					m_vPosBegin;
 	D3DXVECTOR3					m_vOldPos;				//Position for checking whether the character is trapped
-	
-	//RAGE 
+
+	//RAGE
 	FLAttackBehavior			m_Attack;
-	OBJID						m_TargetOBJID;	
+	OBJID						m_TargetOBJID;
 
 	DWORD						m_tmRageTimeOutInterval;
 };
-
-

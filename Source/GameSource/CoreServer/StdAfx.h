@@ -17,7 +17,7 @@
 #include <mmsystem.h>
 
 #pragma	warning( push )
-#pragma warning( disable : 4819 )	
+#pragma warning( disable : 4819 )
 #pragma	warning( pop )
 
 #include <map>

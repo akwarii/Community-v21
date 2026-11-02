@@ -52,7 +52,7 @@ void CDPCoreClient::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, 
 	GETTYPE( ar );
 
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
-	
+
 	if( pfn )
 		( this->*( pfn ) )( ar, dpidUser );
 	else
@@ -206,8 +206,8 @@ void CDPCoreClient::SendToServer( DPID dpidUser, LPVOID lpMsg, DWORD dwMsgSize )
 
 // void CDPCoreClient::OnBuyingInfo( CAr & ar, DPID dpid )
 // 	BUYING_INFO2 bi2;
-// 
-// 	
+//
+//
 
 // void CDPCoreClient::SendBuyingInfo( PBUYING_INFO2 pbi2 )
 

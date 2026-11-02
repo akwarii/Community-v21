@@ -15,7 +15,7 @@ FLApplyItemEffect::~FLApplyItemEffect()
 FLApplyItemEffect*	FLApplyItemEffect::GetInstance()
 {
 	static FLApplyItemEffect xApplyItemEffect;
-	
+
 	return & xApplyItemEffect;
 }
 
@@ -60,7 +60,7 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 				{
 					return FALSE;
 				}
-				pDest->m_wDarkCover = 0;		
+				pDest->m_wDarkCover = 0;
 			}
 			else if( nAdjParam & CHS_STUN )	// To stun state...
 			{
@@ -68,7 +68,7 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 				{
 					return FALSE;
 				}
-				pDest->m_wStunCnt = 0;		
+				pDest->m_wStunCnt = 0;
 			}
 			else if( nAdjParam & CHS_POISON )	// To poison state..
 			{
@@ -122,7 +122,7 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 			}
 			break;
 
-		case DST_CHR_STEALHP_IMM: 			// Absorb a specified amount of HP.  
+		case DST_CHR_STEALHP_IMM: 			// Absorb a specified amount of HP.
 			{
 				if( pDest->GetType() == OT_MOVER )
 				{
@@ -178,4 +178,3 @@ BOOL	FLApplyItemEffect::ApplyParameter( CMover* pSrc, CMover* pDest, PT_ITEM_SPE
 
 //////////////////////////////////////////////////////////////////////////
 //////////////////////////////////////////////////////////////////////////
-

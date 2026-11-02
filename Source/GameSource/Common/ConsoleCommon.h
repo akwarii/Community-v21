@@ -19,7 +19,7 @@ namespace con
 			{  FLASSERT( ms_pSingleton && "Singleton reference Error");  return ( *ms_pSingleton );  }
 			static T* GetSingletonPtr( void )
 			{  return ( ms_pSingleton );  }
-			
+
 		public:
 			Singleton()
 			{
@@ -27,7 +27,7 @@ namespace con
 				int offset = (int)((T*)1) - (int)(Singleton <T>*)((T*)1);
 				ms_pSingleton = (T*)((int)this + offset);
 			}
-			
+
 		private:
 			static T* ms_pSingleton;
 	};

@@ -46,7 +46,7 @@ class CTarga
 
 	LPBYTE m_pBuf;
 	DWORD  m_nFileSize;
-	DWORD	 m_nTgaDataIdx; 
+	DWORD	 m_nTgaDataIdx;
 	int		 m_nReadPixelCount;
 
 	//////////////////////////// targa original source

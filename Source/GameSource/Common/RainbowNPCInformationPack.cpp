@@ -41,7 +41,7 @@ BOOL CRainbowNPCInformationPack::LoadScript( const CString& strFileName )
 			bMultiLanguage = TRUE;
 		}
 		else if( scanner.Token == _T( "texture" ) )
-		{	
+		{
 			scanner.GetToken();
 
 			CString strTexturePackFileName = scanner.token;
@@ -49,35 +49,35 @@ BOOL CRainbowNPCInformationPack::LoadScript( const CString& strFileName )
 
 			D3DXIMAGE_INFO imageInfo;
 
-// 				LoadTextureFromRes( 
-// 					D3DDEVICE, 
-// 					MakePath( _T( DIR_THEME ), g_xFlyffConfig->GetMainLanguage(), strTexturePackFileName ), 
-// 					D3DX_DEFAULT, 
-// 					D3DX_DEFAULT, 
-// 					D3DX_DEFAULT, 
-// 					0, 
-// 					D3DFMT_UNKNOWN, 
-// 					D3DPOOL_MANAGED, 
-// 					D3DX_FILTER_TRIANGLE | D3DX_FILTER_MIRROR, 
-// 					D3DX_FILTER_TRIANGLE | D3DX_FILTER_MIRROR, 
-// 					d3dKeyColor, 
-// 					&imageInfo, 
-// 					NULL, 
+// 				LoadTextureFromRes(
+// 					D3DDEVICE,
+// 					MakePath( _T( DIR_THEME ), g_xFlyffConfig->GetMainLanguage(), strTexturePackFileName ),
+// 					D3DX_DEFAULT,
+// 					D3DX_DEFAULT,
+// 					D3DX_DEFAULT,
+// 					0,
+// 					D3DFMT_UNKNOWN,
+// 					D3DPOOL_MANAGED,
+// 					D3DX_FILTER_TRIANGLE | D3DX_FILTER_MIRROR,
+// 					D3DX_FILTER_TRIANGLE | D3DX_FILTER_MIRROR,
+// 					d3dKeyColor,
+// 					&imageInfo,
+// 					NULL,
 // 					&m_pTexture );
-				LoadTextureFromRes( 
-					D3DDEVICE, 
-					MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexturePackFileName ), 
-					D3DX_DEFAULT, 
-					D3DX_DEFAULT, 
-					D3DX_DEFAULT, 
-					0, 
-					D3DFMT_UNKNOWN, 
-					D3DPOOL_MANAGED, 
-					D3DX_FILTER_TRIANGLE | D3DX_FILTER_MIRROR, 
-					D3DX_FILTER_TRIANGLE | D3DX_FILTER_MIRROR, 
-					d3dKeyColor, 
-					&imageInfo, 
-					NULL, 
+				LoadTextureFromRes(
+					D3DDEVICE,
+					MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexturePackFileName ),
+					D3DX_DEFAULT,
+					D3DX_DEFAULT,
+					D3DX_DEFAULT,
+					0,
+					D3DFMT_UNKNOWN,
+					D3DPOOL_MANAGED,
+					D3DX_FILTER_TRIANGLE | D3DX_FILTER_MIRROR,
+					D3DX_FILTER_TRIANGLE | D3DX_FILTER_MIRROR,
+					d3dKeyColor,
+					&imageInfo,
+					NULL,
 					&m_pTexture );
 
 			m_size.cx = imageInfo.Width;

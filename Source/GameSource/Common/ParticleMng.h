@@ -5,7 +5,7 @@ struct POINTVERTEX
 {
     D3DXVECTOR3 v;
     D3DCOLOR    color;
-	
+
     static const DWORD FVF;
 };
 
@@ -13,12 +13,12 @@ struct PARTICLE
 {
     D3DXVECTOR3 m_vPos;       // Current position
     D3DXVECTOR3 m_vVel;       // Current velocity
-	
+
     D3DXCOLOR   m_clrDiffuse; // Initial diffuse color
     D3DXCOLOR   m_clrFade;    // Faded diffuse color
     FLOAT       m_fFade;      // Fade progression
-	FLOAT		m_fGroundY;	
-	
+	FLOAT		m_fGroundY;
+
     PARTICLE*   m_pNext;      // Next particle in list
 };
 
@@ -32,38 +32,38 @@ protected:
     DWORD	m_dwBase;
 	DWORD	m_dwFlush;
     DWORD	m_dwDiscard;
-	
+
     DWORD     m_dwParticles;
     DWORD     m_dwParticlesLim;
     PARTICLE* m_pParticles;
     PARTICLE* m_pParticlesFree;
-	
+
     // Geometry
     LPDIRECT3DVERTEXBUFFER9 m_pVB;
 
 	void Init( void );
 	void Destroy( void );
-	
+
 public:
 	BOOL	m_bActive;
 	BOOL	m_bGravity;
 	FLOAT	m_fSize;
 	LPDIRECT3DTEXTURE9 m_pParticleTexture;
-	
+
 	CParticles();
     CParticles( DWORD dwFlush, DWORD dwDiscard, int nType );
 	~CParticles();
 
 	void Create( DWORD dwFlush, DWORD dwDiscard, int nType );
-	
+
 	HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR szFileName );
 	HRESULT RestoreDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
     HRESULT InvalidateDeviceObjects();
-	
+
 	HRESULT CreateParticle( int nType, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vVel, FLOAT fGroundY );
 	HRESULT Update( void );
 	HRESULT Update2( void );
-		
+
     HRESULT Render( LPDIRECT3DDEVICE9 pd3dDevice );
 };
 
@@ -88,10 +88,10 @@ public:
     HRESULT InvalidateDeviceObjects();
 
 	CParticles *CreateParticle( int nType, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vVel, FLOAT fGroundY );
-		
+
 	void	Process( void );
 	void	Render( LPDIRECT3DDEVICE9 pd3dDevice );
-	
+
 };
 
 extern D3DXCOLOR g_clrColor;

@@ -29,7 +29,7 @@ HRESULT CDialogMsg::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_texPack_ex[0].LoadScript( pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), _T( "texDialogBox.inc" ) ) );
 	m_texPack_ex[1].LoadScript( pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), _T( "texDialogBoxParty.inc" ) ) );
 	m_texPack_ex[2].LoadScript( pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), _T( "texDialogBoxGuild.inc" ) ) );
-	
+
 	m_texEmoticon.LoadScript( pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), _T( "texDialogEmoticon.inc" ) ) );
 
 
@@ -39,9 +39,9 @@ HRESULT CDialogMsg::InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice )
 	m_pTex[0] = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"texDialogBox_left.tga" ), 0xffff00ff );
 	m_pTex[1] = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "texDialogBox_center.TGA" ), 0xffff00ff );
 	m_pTex[2] = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "texDialogBox_right.tga" ), 0xffff00ff );
-	
+
 	RemoveDeleteObjMsg();
-	
+
 	return S_OK;
 }
 HRESULT CDialogMsg::DeleteDeviceObjects()
@@ -52,7 +52,7 @@ HRESULT CDialogMsg::DeleteDeviceObjects()
 
 	m_texEmoticon.DeleteDeviceObjects();
 	m_texEmoticonUser.DeleteDeviceObjects();
-	
+
 	return S_OK;
 }
 HRESULT CDialogMsg::RestoreDeviceObjects()
@@ -64,7 +64,7 @@ HRESULT CDialogMsg::RestoreDeviceObjects()
 	m_texPack_ex[2].RestoreDeviceObjects(g_Neuz.m_pd3dDevice);
 
 	m_texEmoticonUser.RestoreDeviceObjects(g_Neuz.m_pd3dDevice);
-	
+
 	return S_OK;
 }
 
@@ -77,7 +77,7 @@ HRESULT CDialogMsg::InvalidateDeviceObjects()
 	m_texPack_ex[2].InvalidateDeviceObjects();
 
 	m_texEmoticonUser.InvalidateDeviceObjects();
-	
+
 	return S_OK;
 }
 void CDialogMsg::ClearAllMessage()
@@ -129,7 +129,7 @@ void CDialogMsg::RemoveDeleteObjMsg()
 {
 	for( int i = 0; i < m_textArray.GetSize(); i++ )
 	{
-		LPCUSTOMTEXT lpCustomText 
+		LPCUSTOMTEXT lpCustomText
 			= (LPCUSTOMTEXT) m_textArray.GetAt( i );
 		if( !IsValidObj( lpCustomText->m_pObj ) )
 		{
@@ -144,7 +144,7 @@ void CDialogMsg::RemoveDeleteObjMsg()
 
 	for( int i = 0; i < m_VendortextArray.GetSize(); i++ )
 	{
-		LPCUSTOMTEXT lpCustomText 
+		LPCUSTOMTEXT lpCustomText
 			= (LPCUSTOMTEXT) m_VendortextArray.GetAt( i );
 		if( !IsValidObj( lpCustomText->m_pObj ) )
 		{
@@ -153,39 +153,39 @@ void CDialogMsg::RemoveDeleteObjMsg()
 			i --;
 		}
 	}
-	
+
 }
 
 void CDialogMsg::Render( C2DRender* p2DRender )
 {
-	CSize size;	
+	CSize size;
 	LPCUSTOMTEXT lpCustomText;
 
-	
+
 	LPDIRECT3DDEVICE9 pd3dDevice = p2DRender->m_pd3dDevice;
-	
+
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSU, 1 );
 	pd3dDevice->SetSamplerState( 0, D3DSAMP_ADDRESSV, 1 );
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_POINT );		
-	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_POINT );		
-	
-	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );	
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_POINT );
+	pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_POINT );
+
+	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE,   TRUE );
-	
+
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_MODULATE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG2, D3DTA_TFACTOR  );
-	
+
 	TEXTUREVERTEX vertex[ 4 * 18 ];
 	CPoint point;
 	int nIndex;
-		
+
 	for( int i = 0; i < m_textArray.GetSize(); i++ )
 	{
 		lpCustomText = (LPCUSTOMTEXT) m_textArray.GetAt( i );
-		TEXTUREVERTEX* pVertices = vertex; 
+		TEXTUREVERTEX* pVertices = vertex;
 		if( !lpCustomText->m_bInfinite && lpCustomText->m_timer.TimeOut() )
 		{
 			// Make the quest emoticon visible again.
@@ -206,7 +206,7 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 					D3DXVECTOR3 vOut, vPos = pObj->GetPos(), vPosHeight;
 					D3DVIEWPORT9 vp;
 					const BOUND_BOX* pBB;
-					
+
 					if( pObj->m_pModel )
 						pBB	= pObj->m_pModel->GetBBVector();
 					else
@@ -226,16 +226,16 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 					vPosHeight = pBB->m_vPos[0];
 					vPosHeight.x = 0;
 					vPosHeight.z = 0;
-					
+
 					D3DXVec3Project( &vOut, &vPosHeight, &vp, &pObj->GetWorld()->m_matProj,
 						&pObj->GetWorld()->m_pCamera->m_matView, &matWorld);
 
 					CPoint point;
 					point.x = (LONG)( vOut.x - 32 / 2 );
 					point.y = (LONG)( vOut.y - 32 );
-					
-					MakeEven( point.x );			
-	
+
+					MakeEven( point.x );
+
 					p2DRender->RenderTexture( point, lpCustomText->m_pTexture );
 				}
 			}
@@ -248,12 +248,12 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 				int nAlpha = 200;
 				if( !lpCustomText->m_bInfinite && lpCustomText->m_timer.GetLeftTime() > 4000 )
 					nAlpha = (int)( 200 - ( ( lpCustomText->m_timer.GetLeftTime() - 4000 )* 200 / 1000 ) );
-	
+
 				// Project world coordinates to screen coordinates.
 				D3DXVECTOR3 vOut, vPos = pObj->GetPos(), vPosHeight;
 				D3DVIEWPORT9 vp;
 				const BOUND_BOX* pBB;
-				
+
 				if( pObj->m_pModel )
 					pBB	= pObj->m_pModel->GetBBVector();
 				else
@@ -273,10 +273,10 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 				vPosHeight = pBB->m_vPos[0];
 				vPosHeight.x = 0;
 				vPosHeight.z = 0;
-				
+
 				D3DXVec3Project( &vOut, &vPosHeight, &vp, &pObj->GetWorld()->m_matProj,
 					&pObj->GetWorld()->m_pCamera->m_matView, &matWorld);
-			
+
 				CRect rect = lpCustomText->m_rect;
 				vOut.x -= rect.Width() / 2;
 				vOut.y -= rect.Height();
@@ -297,16 +297,16 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 
 				FLOAT fOffsetX = 0;
 				FLOAT fOffsetY = 0;
-				
+
 				nIndex = 0;
 
 				int i;
-				
+
 
 				if( lpCustomText->m_nKind == CHAT_SHOUT )
 				{
 					char buffer[256] = { 0 };
-					
+
 					// Fix related to texture render bug
 					CTexture* pShoutTex = NULL;
 
@@ -351,7 +351,7 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 						fOffsetY=fEdge;
 					else
 						fOffsetY=fHeight;
-					
+
 					fOffsetX = 0;
 
 					for( int j=0; j<3; j++ )
@@ -390,13 +390,13 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 						SetTextureVertex( pVertices, x+fOffsetX, y+fOffsetY, pTexture->m_fuRB, pTexture->m_fvRB );
 						pVertices++;
 
-						x+=fOffsetX;			
+						x+=fOffsetX;
 
 						nIndex++;
 					}
 
 					x = vOut.x;
-					
+
 					y+=fOffsetY;
 
 				}
@@ -408,13 +408,13 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 					nIndex = 9;
 				}
 				else
-				if( nWidth == 4 || nWidth == 5 ) 
+				if( nWidth == 4 || nWidth == 5 )
 				{
 					point =  CPoint( (int)( x + 3 * 8 ), (int)( y ) );
 					nIndex = 9;
 				}
 				else
-				if( nWidth == 3 ) 
+				if( nWidth == 3 )
 				{
 					point =  CPoint( (int)( x + 1 * 8 ), (int)( y ) );
 					nIndex = 9;
@@ -427,7 +427,7 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 				pVertices++;
 				SetTextureVertex( pVertices, (FLOAT)( point.x ), (FLOAT)( point.y + 8.0f ), pTexture->m_fuLB, pTexture->m_fvLB);
 				pVertices++;
-				
+
 				SetTextureVertex( pVertices, (FLOAT)( point.x + 8.0f ), (FLOAT)( point.y ), pTexture->m_fuRT, pTexture->m_fvRT);
 				pVertices++;
 				SetTextureVertex( pVertices, (FLOAT)( point.x ), (FLOAT)( point.y + 8.0f ), pTexture->m_fuLB, pTexture->m_fvLB);
@@ -439,7 +439,7 @@ void CDialogMsg::Render( C2DRender* p2DRender )
 				pd3dDevice->SetVertexShader( NULL );
 
 				pd3dDevice->SetTexture( 0, m_texPack_ex[lpCustomText->m_nKind].GetAt( 0 )->m_pTexture );
-				
+
 				pd3dDevice->SetFVF( D3DFVF_TEXTUREVERTEX );
 				pd3dDevice->DrawPrimitiveUP( D3DPT_TRIANGLELIST, 20, vertex, sizeof( TEXTUREVERTEX ) );
 
@@ -447,8 +447,8 @@ g_ShoutChat:
 
 				/*
 				CPoint point;
-				point.x = vOut.x + 8;;		
-				point.y = vOut.y + 8;;		
+				point.x = vOut.x + 8;;
+				point.y = vOut.y + 8;;
 				*/
 
 				x = vOut.x + 8;
@@ -460,18 +460,18 @@ g_ShoutChat:
 				MakeEven( point.x );
 				point.y -= ptOrigin.y;
 				*/
-				
+
 				lpCustomText->m_string.SetAlpha( nAlpha );
 				p2DRender->TextOut_EditString( (int)( x ), (int)( y ), lpCustomText->m_string, 0, 0, 0 );
 			}
 			}
 		}
 	}
-	
+
 	for( int i = 0; i < m_VendortextArray.GetSize(); i++ )
 	{
 		lpCustomText = (LPCUSTOMTEXT) m_VendortextArray.GetAt( i );
-		TEXTUREVERTEX* pVertices = vertex; 
+		TEXTUREVERTEX* pVertices = vertex;
 
 		LPCTSTR lpStr = lpCustomText->m_string;
 		lpCustomText->m_pFont->GetTextExtent( (TCHAR*)lpStr, &size );
@@ -484,7 +484,7 @@ g_ShoutChat:
 			D3DXVECTOR3 vOut, vPos = pObj->GetPos(), vPosHeight;
 			D3DVIEWPORT9 vp;
 			const BOUND_BOX* pBB;
-			
+
 			if( pObj->m_pModel )
 				pBB	= pObj->m_pModel->GetBBVector();
 			else
@@ -504,10 +504,10 @@ g_ShoutChat:
 			vPosHeight = pBB->m_vPos[0];
 			vPosHeight.x = 0;
 			vPosHeight.z = 0;
-			
+
 			D3DXVec3Project( &vOut, &vPosHeight, &vp, &pObj->GetWorld()->m_matProj,
 				&pObj->GetWorld()->m_pCamera->m_matView, &matWorld);
-		
+
 			CRect rect = lpCustomText->m_rect;
 			vOut.x -= rect.Width() / 2;
 			vOut.y -= rect.Height();
@@ -527,22 +527,22 @@ g_ShoutChat:
 
 			CPoint ptTex1;
 			CPoint ptTex2;
-			
+
 			ptTex1.x = (LONG)( vOut.x-24 );
 			ptTex1.y = (LONG)( vOut.y-fGap );
-			
+
 			p2DRender->RenderTexture(ptTex1, m_pTex[0], nAlpha, 1.0f, 1.0f );
 
 			ptTex1.x = (LONG)( vOut.x+8 );
 			ptTex1.y = (LONG)( vOut.y-fGap );
-				
+
 			ptTex2.x = (int)fWidth;
 			ptTex2.y = 32;
 			p2DRender->RenderTextureEx( ptTex1, ptTex2, m_pTex[1], nAlpha, 1.0f, 1.0f );
 
 			ptTex1.x = (LONG)( (int)(vOut.x+8)+ptTex2.x );
 			ptTex1.y = (LONG)( vOut.y-fGap );
-				
+
 			p2DRender->RenderTexture(ptTex1, m_pTex[2], nAlpha, 1.0f, 1.0f );
 
 			fGap -= 2.0f;
@@ -655,9 +655,9 @@ void CDialogMsg::AddMessage( CObj* pObj, LPCTSTR lpszMessage, DWORD RGB, int nKi
 		scanner.GetToken();
 
 		// Emoticon command
-/*		
+/*
 		if( scanner.Token == "/" )
-		{			
+		{
 			scanner.GetToken();
 
 			CString strstr = scanner.token;
@@ -674,7 +674,7 @@ void CDialogMsg::AddMessage( CObj* pObj, LPCTSTR lpszMessage, DWORD RGB, int nKi
 		}
 */
 		if( scanner.Token == "/" )
-		{			
+		{
 			CString strstr = lpszMessage;
 			scanner.GetToken();
 			for( int j=0; j < MAX_EMOTICON_NUM; j++ )
@@ -687,7 +687,7 @@ void CDialogMsg::AddMessage( CObj* pObj, LPCTSTR lpszMessage, DWORD RGB, int nKi
 					return;
 				}
 			}
-		}		
+		}
 		else
 		if( scanner.Token == "!" )
 		{
@@ -695,7 +695,7 @@ void CDialogMsg::AddMessage( CObj* pObj, LPCTSTR lpszMessage, DWORD RGB, int nKi
 			AddEmoticon( pObj, nEmoticonIdx );
 			return;
 		}
-		
+
 		for( int i = 0; i < m_textArray.GetSize(); i++ )
 		{
 			LPCUSTOMTEXT lpCustomText = (LPCUSTOMTEXT) m_textArray.GetAt( i );
@@ -737,12 +737,12 @@ void CDialogMsg::AddMessage( CObj* pObj, LPCTSTR lpszMessage, DWORD RGB, int nKi
 	{
 		cx = 160;
 		cy = 160; // This value is meaningless. Recalculated from the line count after Reset
-		
+
 		lpCustomText->m_string.Init( lpCustomText->m_pFont, FLTempAddr( CRect( 0, 0, cx - 16, cy - 16) ) );
 	}
 	else
 	{
-		cx = size.cx + 16; 
+		cx = size.cx + 16;
 		cx = ( ( cx / 16 ) * 16 ) + ( ( cx % 16 ) ? 16 : 0 );
 		cy = size.cy;// This value is meaningless. Recalculated from the line count after Reset
 		lpCustomText->m_string.Init( lpCustomText->m_pFont, FLTempAddr( CRect( 0, 0, cx - 16, cy - 16) ) );
@@ -788,7 +788,7 @@ void CDialogMsg::AddVendorMessage(CObj *pObj, LPCTSTR lpszMessage, DWORD RGB)
 			break;
 		}
 	}
-	
+
 	LPCUSTOMTEXT lpCustomText = new CUSTOMTEXT;
 	lpCustomText->m_dwRGB = RGB;
 	lpCustomText->m_pFont = CWndBase::m_Theme.m_pFontText; //ect ? m_pFontEffect : m_pFont;
@@ -796,7 +796,7 @@ void CDialogMsg::AddVendorMessage(CObj *pObj, LPCTSTR lpszMessage, DWORD RGB)
 	lpCustomText->m_timer.Set( 5000 );
 	lpCustomText->m_bInfinite	= TRUE;	//( pObj->GetType() == OT_MOVER && ( (CMover*)pObj )->m_vtInfo.IsVendorOpen() );
 	lpCustomText->m_pTexture = NULL;
-	
+
 	int nMaxHeight = lpCustomText->m_pFont->GetMaxHeight();
 	CSize size = lpCustomText->m_pFont->GetTextExtent( lpszMessage );
 	int cx, cy;
@@ -805,13 +805,13 @@ void CDialogMsg::AddVendorMessage(CObj *pObj, LPCTSTR lpszMessage, DWORD RGB)
 	if( size.cx >= 160 )
 	{
 		cx = 160;
-		cy = 160; // This value is meaningless. Recalculated from the line count after Reset 
+		cy = 160; // This value is meaningless. Recalculated from the line count after Reset
 		lpCustomText->m_string.Init( lpCustomText->m_pFont, &CRect( 0, 0, cx - 16, cy - 16) );
 	}
 	else
 	*/
 	{
-		cx = size.cx + 16; 
+		cx = size.cx + 16;
 		cx = ( ( cx / 16 ) * 16 ) + ( ( cx % 16 ) ? 16 : 0 );
 		cy = size.cy;// This value is meaningless. Recalculated from the line count after Reset
 		lpCustomText->m_string.Init( lpCustomText->m_pFont, FLTempAddr( CRect( 0, 0, cx - 16, cy - 16) ) );
@@ -826,10 +826,10 @@ void CDialogMsg::AddVendorMessage(CObj *pObj, LPCTSTR lpszMessage, DWORD RGB)
 	}
 	else
 		lpCustomText->m_string.SetParsingString( lpszMessage );
-	
+
 	cy = lpCustomText->m_string.GetLineCount() * nMaxHeight + 16; // Get the vertical length from the number of lines
 	cy = ( ( cy / 16 ) * 16 ) + ( ( cy % 16 ) ? 16 : 0 );
-	
+
 	lpCustomText->m_rect = CRect( 0, 0, cx, cy );
 	m_VendortextArray.Add( lpCustomText );
 }
@@ -845,7 +845,7 @@ void CDialogMsg::RemoveVendorMessage(CObj *pObj)
 			m_VendortextArray.RemoveAt( i );
 			return;
 		}
-	}	
+	}
 }
 
 bool CDialogMsg::LoadEmotion()
@@ -855,7 +855,7 @@ bool CDialogMsg::LoadEmotion()
 		return FALSE;
 
 	memset( m_EmiticonCmd, 0, sizeof(m_EmiticonCmd) );
-	
+
 	int i = 0;
 	script.GetToken();
 
@@ -872,7 +872,7 @@ bool CDialogMsg::LoadEmotion()
 		FLStrcpy( m_EmiticonCmd[ i ].m_szCommand, _countof( m_EmiticonCmd[ i ].m_szCommand ), script.token );
 
 		script.GetToken();
-		i++;	
+		i++;
 	}
 
 	return TRUE;

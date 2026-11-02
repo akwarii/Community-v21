@@ -21,7 +21,7 @@ CWndTabCtrl::~CWndTabCtrl()
 {
 	for( UINT nIndex = 0; nIndex < m_aTab.size(); nIndex++ )
 		SAFE_DELETE( m_aTab[nIndex] );
-		
+
 	m_aTab.clear();
 }
 
@@ -29,7 +29,7 @@ CWndTabCtrl::~CWndTabCtrl()
 //---------------------------------------------------------------------------------------------
 // Create
 // param	: window style, area, parent window, window id
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndTabCtrl::Create(DWORD dwStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID)
 {
@@ -40,7 +40,7 @@ BOOL CWndTabCtrl::Create(DWORD dwStyle, const RECT& rect, CWndBase* pParentWnd, 
 //---------------------------------------------------------------------------------------------
 // Load normal tab control textures
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::LoadTabTexture()
 {
@@ -51,14 +51,14 @@ void CWndTabCtrl::LoadTabTexture()
 	//"WndTabTile03.bmp"
 	//"WndTabTile04.bmp"
 	//"WndTabTile05.bmp"
-	
+
 	CString strTexture( _T("") );
 
 	for( UINT nIndex = 0; nIndex < nTabTextureCount; nIndex++ )
 	{
 		strTexture.Format( _T("WndTabTile%02d.bmp"), nIndex );
 		BOOL bResult = m_TextureTab[nIndex].LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexture ), dwTextureKeyColor, TRUE );
-		FLERROR_ASSERT_LOG_DO( bResult,	continue, _T("[Window Tab Control] Failed to create tab texture - [ %s ]."), strTexture.GetString() );	
+		FLERROR_ASSERT_LOG_DO( bResult,	continue, _T("[Window Tab Control] Failed to create tab texture - [ %s ]."), strTexture.GetString() );
 
 		strTexture = _T("");
 	}
@@ -76,7 +76,7 @@ void CWndTabCtrl::LoadTabTexture()
 	{
 		strTexture.Format( _T("WndTabTile%d.bmp"), nIndex + 10 );
 		BOOL bResult = m_TextureTabSelect[nIndex].LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strTexture ), dwTextureKeyColor, TRUE );
-		FLERROR_ASSERT_LOG_DO( bResult,	continue, _T("[Window Tab Control] Failed to create selected tab texture - [ %s ]."), strTexture.GetString() );	
+		FLERROR_ASSERT_LOG_DO( bResult,	continue, _T("[Window Tab Control] Failed to create selected tab texture - [ %s ]."), strTexture.GetString() );
 
 		strTexture = _T("");
 	}
@@ -86,31 +86,31 @@ void CWndTabCtrl::LoadTabTexture()
 //---------------------------------------------------------------------------------------------
 // Load inventory tab control textures
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::LoadInventoryTabTexture()
 {
 	// Texture list
 	//"WndInventab01.tga"
 	//"WndInventab02.tga"
-	
-	m_aInventoryTexture[0].LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "WndInventab02.tga" ), dwTextureKeyColor, TRUE );	
-	m_aInventoryTexture[1].LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "WndInventab01.tga" ), dwTextureKeyColor, TRUE );	
+
+	m_aInventoryTexture[0].LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "WndInventab02.tga" ), dwTextureKeyColor, TRUE );
+	m_aInventoryTexture[1].LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "WndInventab01.tga" ), dwTextureKeyColor, TRUE );
 }
 
 
 //---------------------------------------------------------------------------------------------
 // Initialize before update
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::OnInitialUpdate()
 {
 	CWndBase* pWndBase = this->GetParentWnd();
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[Window Tab Control] Parent window pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[Window Tab Control] Parent window pointer is invalid.") );
 
 	int nParent( pWndBase->GetWndId() );
-	
+
 	if(nParent == APP_INVENTORY)
 	{
 		switch(_GetContentState(CT_NEW_INVENTORY))
@@ -119,13 +119,13 @@ void CWndTabCtrl::OnInitialUpdate()
 			LoadTabTexture();
 			return;
 		case CS_VER2:
-			LoadInventoryTabTexture();	
+			LoadInventoryTabTexture();
 			return;
 		default:
 			FLASSERT(0);
 			return;
 		}
-    }
+	}
 	else
 		LoadTabTexture();
 }
@@ -134,7 +134,7 @@ void CWndTabCtrl::OnInitialUpdate()
 //---------------------------------------------------------------------------------------------
 // Insert item
 // param	: nItem, tab control item
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndTabCtrl::InsertItem( int nItem, WTCITEM* pTabCtrlItem )
 {
@@ -142,7 +142,7 @@ BOOL CWndTabCtrl::InsertItem( int nItem, WTCITEM* pTabCtrlItem )
 		m_aTab.resize( nItem + 1 );
 
 	LPWTCITEM pItem = new WTCITEM;
-	FLERROR_ASSERT_LOG_RETURN( pItem, FALSE,	_T("[Window Tab Control] Failed to create window tab control item.") );	
+	FLERROR_ASSERT_LOG_RETURN( pItem, FALSE,	_T("[Window Tab Control] Failed to create window tab control item.") );
 
 	memcpy( pItem, pTabCtrlItem, sizeof( WTCITEM ) );
 	m_aTab[ nItem ] = pItem;
@@ -169,7 +169,7 @@ BOOL CWndTabCtrl::InsertItem( int nItem, WTCITEM* pTabCtrlItem )
 	}
 
 	m_nTabButtonLength = GetClientRect().Width() / m_aTab.size();
-	
+
 	return TRUE;
 }
 
@@ -177,12 +177,12 @@ BOOL CWndTabCtrl::InsertItem( int nItem, WTCITEM* pTabCtrlItem )
 //---------------------------------------------------------------------------------------------
 // Get the rectangle area of the tab
 // param	: renderer
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 CRect CWndTabCtrl::GetWndTabCtrlWindowRect()
 {
 	CRect rtRect( 0, 0 ,0 ,0 );
-	
+
 	rtRect = GetWindowRect();
 	rtRect.right -= 15;	// Seems to be pushed to the left because of the scroll bar (sigh)...
 
@@ -193,12 +193,12 @@ CRect CWndTabCtrl::GetWndTabCtrlWindowRect()
 //---------------------------------------------------------------------------------------------
 // Draw inventory tab
 // param	: renderer
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::DrawTabInventory( C2DRender* p2DRender )
 {
 	CWndBase* pWndBase = this->GetParentWnd();
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[Window Tab Control] Parent window pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[Window Tab Control] Parent window pointer is invalid.") );
 
 	int		nParent( pWndBase->GetWndId() );
 	int		nTabSize( m_aTab.size() );
@@ -217,7 +217,7 @@ void CWndTabCtrl::DrawTabInventory( C2DRender* p2DRender )
 
 
 	switch(_GetContentState(CT_NEW_INVENTORY))
-	{	
+	{
 	case CS_VER1:
 		{
 			if( m_nCurSelect >= 0 )
@@ -240,10 +240,10 @@ void CWndTabCtrl::DrawTabInventory( C2DRender* p2DRender )
 
 				int nFirstTabTextureIndex = ( m_nCurSelect == 0 ) ? 0 : 1;
 				m_TextureTabSelect[ nFirstTabTextureIndex ].Render( p2DRender, pointStart, CWndBase::m_nAlpha );
-				m_TextureTabSelect[ 1 ].Render( p2DRender, 
-					CPoint( pointStart.x + TEXTURE_TAB_SIZE_X, pointStart.y ), 
-					CPoint( TEXTURE_TAB_SIZE_X, TEXTURE_TAB_SIZE_Y ), 
-					CWndBase::m_nAlpha, 
+				m_TextureTabSelect[ 1 ].Render( p2DRender,
+					CPoint( pointStart.x + TEXTURE_TAB_SIZE_X, pointStart.y ),
+					CPoint( TEXTURE_TAB_SIZE_X, TEXTURE_TAB_SIZE_Y ),
+					CWndBase::m_nAlpha,
 					static_cast<FLOAT>( nSize - 3 ));
 				m_TextureTabSelect[ 2 ].Render( p2DRender, CPoint( pointStart.x + ( TEXTURE_TAB_SIZE_X * ( nSize - 2 ) ), pointStart.y ), CWndBase::m_nAlpha );
 				if( m_nCurSelect == nTabSize - 1 )
@@ -362,12 +362,12 @@ void CWndTabCtrl::DrawTabInventory( C2DRender* p2DRender )
 //---------------------------------------------------------------------------------------------
 // Draw selected tab
 // param	: renderer
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::DrawTabSelect( C2DRender* p2DRender )
 {
 	CWndBase* pWndBase = this->GetParentWnd();
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[Window Tab Control] Parent window pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[Window Tab Control] Parent window pointer is invalid.") );
 
 	int		nParent( pWndBase->GetWndId() );
 	int		nTabSize( m_aTab.size() );
@@ -378,7 +378,7 @@ void CWndTabCtrl::DrawTabSelect( C2DRender* p2DRender )
 	CRect rtTabCtrlRect = GetWndTabCtrlWindowRect();
 
 	CTexture* pTexture = &m_TextureTabSelect[0];
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase, _T("[Window Tab Control] Tab texture pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase, _T("[Window Tab Control] Tab texture pointer is invalid.") );
 
 	int nWidth( rtTabCtrlRect.Width() / pTexture->m_size.cx );
 	int nHeight( rtTabCtrlRect.Height() / pTexture->m_size.cy );
@@ -390,7 +390,7 @@ void CWndTabCtrl::DrawTabSelect( C2DRender* p2DRender )
 
 	if( m_aTab.empty() )
 		return ;
-	
+
 	UINT nOneTabBlockCount( nWidth / m_aTab.size() );
 
 	CPoint ptLeftTop( rtTabRect.left, rtTabRect.top );
@@ -398,7 +398,7 @@ void CWndTabCtrl::DrawTabSelect( C2DRender* p2DRender )
 	{
 		if( m_nCurSelect != nCount )
 		{
-			ptLeftTop.x += ( pTexture->m_size.cx * nOneTabBlockCount );	
+			ptLeftTop.x += ( pTexture->m_size.cx * nOneTabBlockCount );
 			continue;
 		}
 
@@ -411,7 +411,7 @@ void CWndTabCtrl::DrawTabSelect( C2DRender* p2DRender )
 			else												// Center texture
 				m_TextureTabSelect[ 1 ].Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 
-			ptLeftTop.x += pTexture->m_size.cx ;	
+			ptLeftTop.x += pTexture->m_size.cx ;
 		}
 	}
 
@@ -482,12 +482,12 @@ void CWndTabCtrl::DrawTabSelect( C2DRender* p2DRender )
 //---------------------------------------------------------------------------------------------
 // Draw tab
 // param	: renderer
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::DrawTab( C2DRender* p2DRender )
 {
 	CWndBase* pWndBase = this->GetParentWnd();
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[Window Tab Control] Parent window pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase,	_T("[Window Tab Control] Parent window pointer is invalid.") );
 
 	int		nParent( pWndBase->GetWndId() );
 	int		nTabSize( m_aTab.size() );
@@ -498,7 +498,7 @@ void CWndTabCtrl::DrawTab( C2DRender* p2DRender )
 	CRect rtTabCtrlRect = GetWndTabCtrlWindowRect();
 
 	CTexture* pTexture = &m_TextureTab[0];
-	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase, _T("[Window Tab Control] Tab texture pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pWndBase, _T("[Window Tab Control] Tab texture pointer is invalid.") );
 
 	int nWidth( rtTabCtrlRect.Width() / pTexture->m_size.cx );
 	int nHeight( rtTabCtrlRect.Height() / pTexture->m_size.cy );
@@ -510,7 +510,7 @@ void CWndTabCtrl::DrawTab( C2DRender* p2DRender )
 
 	if( m_aTab.empty() )
 		return ;
-	
+
 	UINT nOneTabBlockCount( nWidth / m_aTab.size() );
 
 	CPoint ptLeftTop( rtTabRect.left, rtTabRect.top );
@@ -525,7 +525,7 @@ void CWndTabCtrl::DrawTab( C2DRender* p2DRender )
 			else												// Center texture
 				m_TextureTab[ 1 ].Render( p2DRender, ptLeftTop, CWndBase::m_nAlpha );
 
-			ptLeftTop.x += pTexture->m_size.cx; 
+			ptLeftTop.x += pTexture->m_size.cx;
 		}
 	}
 }
@@ -534,11 +534,11 @@ void CWndTabCtrl::DrawTab( C2DRender* p2DRender )
 //---------------------------------------------------------------------------------------------
 // Draw
 // param	: renderer
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::OnDraw( C2DRender* p2DRender )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender,	_T("[Window Tab Control] Renderer pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( p2DRender,	_T("[Window Tab Control] Renderer pointer is invalid.") );
 
 	DrawTabInventory( p2DRender );
 	DrawTab( p2DRender );
@@ -553,7 +553,7 @@ void CWndTabCtrl::OnDraw( C2DRender* p2DRender )
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::AdditionalSkinTexture_Background( CRect rtRect, LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( pDest,	_T("[Window Tab Control] Target pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pDest,	_T("[Window Tab Control] Target pointer is invalid.") );
 
 	const UINT			nImageCount = 9;
 	LPIMAGE				lpImage[nImageCount] = { NULL, };
@@ -568,10 +568,10 @@ void CWndTabCtrl::AdditionalSkinTexture_Background( CRect rtRect, LPWORD pDest, 
 		if( m_strWndTileMap.Lookup( strFileName, (void*&)lpImage[nIndex] ) == FALSE )
 		{
 			lpImage[nIndex] = new IMAGE;
-			FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[Window Tab Control] Failed to create image [ %s ]."), strFileName.GetString() );	
-			
+			FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[Window Tab Control] Failed to create image [ %s ]."), strFileName.GetString() );
+
 			if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strFileName ), lpImage[nIndex] ) == FALSE )
-				FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[Window Tab Control] Failed to load image [ %s ]."), strFileName.GetString() );	
+				FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[Window Tab Control] Failed to load image [ %s ]."), strFileName.GetString() );
 
 			m_strWndTileMap.SetAt( strFileName, lpImage[nIndex] );
 		}
@@ -614,7 +614,7 @@ void CWndTabCtrl::AdditionalSkinTexture_Background( CRect rtRect, LPWORD pDest, 
 					if( j == nWidth - 1 )
 						PaintTexture( pDest, lpImage[ 8 ], point, sizeSurface, d3dFormat );
 					else
-						PaintTexture( pDest, lpImage[ 7 ], point, sizeSurface, d3dFormat );					
+						PaintTexture( pDest, lpImage[ 7 ], point, sizeSurface, d3dFormat );
 			}
 			else
 			{
@@ -624,7 +624,7 @@ void CWndTabCtrl::AdditionalSkinTexture_Background( CRect rtRect, LPWORD pDest, 
 					if( j == nWidth - 1 )
 						PaintTexture( pDest, lpImage[ 5 ], point, sizeSurface, d3dFormat );
 					else
-						PaintTexture( pDest, lpImage[ 4 ], point, sizeSurface, d3dFormat );				
+						PaintTexture( pDest, lpImage[ 4 ], point, sizeSurface, d3dFormat );
 			}
 		}
 	}
@@ -638,7 +638,7 @@ void CWndTabCtrl::AdditionalSkinTexture_Background( CRect rtRect, LPWORD pDest, 
 //---------------------------------------------------------------------------------------------
 void CWndTabCtrl::AdditionalSkinTexture_TabImage( CRect rtRect, LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat )
 {
-	FLERROR_ASSERT_LOG_RETURN_VOID( pDest,	_T("[Window Tab Control] Target pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN_VOID( pDest,	_T("[Window Tab Control] Target pointer is invalid.") );
 
 	const UINT			nTabButtonImageCount = 6;
 	LPIMAGE				lpImage[nTabButtonImageCount] = { NULL, };
@@ -653,15 +653,15 @@ void CWndTabCtrl::AdditionalSkinTexture_TabImage( CRect rtRect, LPWORD pDest, CS
 		if( m_strWndTileMap.Lookup( strFileName, (void*&)lpImage[nIndex] ) == FALSE )
 		{
 			lpImage[nIndex] = new IMAGE;
-			FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[Window Tab Control] Failed to create tab button image [ %s ]."), strFileName.GetString() );	
-			
+			FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[Window Tab Control] Failed to create tab button image [ %s ]."), strFileName.GetString() );
+
 			if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strFileName ), lpImage[nIndex] ) == FALSE )
-				FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[Window Tab Control] Failed to load tab button image [ %s ]."), strFileName.GetString() );	
+				FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[Window Tab Control] Failed to load tab button image [ %s ]."), strFileName.GetString() );
 
 			m_strWndTileMap.SetAt( strFileName, lpImage[nIndex] );
 		}
 
-		if( NULL == nIndex)	
+		if( NULL == nIndex)
 		{
 			nImageWidth		= lpImage[nIndex]->size.cx;
 			nImageHeight	= lpImage[nIndex]->size.cy;
@@ -678,7 +678,7 @@ void CWndTabCtrl::AdditionalSkinTexture_TabImage( CRect rtRect, LPWORD pDest, CS
 
 	if( m_aTab.empty() )
 		return ;
-	
+
 	UINT nOneTabBlockCount( nWidth / m_aTab.size() );
 
 	CPoint ptLeftTop( rtTabRect.left, rtTabRect.top );
@@ -690,10 +690,10 @@ void CWndTabCtrl::AdditionalSkinTexture_TabImage( CRect rtRect, LPWORD pDest, CS
 				PaintTexture( pDest, lpImage[ 0 ], ptLeftTop, sizeSurface, d3dFormat );
 			else if( (nOneTabBlockCount - 1) == nBlockCount )	// Right end
 				PaintTexture( pDest, lpImage[ 5 ], ptLeftTop, sizeSurface, d3dFormat );
-			else 
+			else
 				PaintTexture( pDest, lpImage[ 1 ], ptLeftTop, sizeSurface, d3dFormat );
 
-			ptLeftTop.x += nImageWidth;	
+			ptLeftTop.x += nImageWidth;
 		}
 	}
 }
@@ -743,7 +743,7 @@ void CWndTabCtrl::OnLButtonDown(UINT nFlags, CPoint point)
 	{
 		SetCurSel( nSelect );
 		CWndBase* pParent = (CWndBase*)GetParentWnd();
-		pParent->OnChildNotify( WNM_SELCHANGE, GetWndId(), (LRESULT*) this ); 
+		pParent->OnChildNotify( WNM_SELCHANGE, GetWndId(), (LRESULT*) this );
 	}
 }
 
@@ -751,7 +751,7 @@ void CWndTabCtrl::OnLButtonDown(UINT nFlags, CPoint point)
 BOOL CWndTabCtrl::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 {
 	CWndBase* pParent = (CWndBase*)GetParentWnd();
-	return pParent->OnChildNotify( message,nID,pLResult); 
+	return pParent->OnChildNotify( message,nID,pLResult);
 }
 
 
@@ -765,7 +765,7 @@ int CWndTabCtrl::SetCurSel( int nItem )
 	{
 		pItem = m_aTab[ nOldSelect ];
 		pItem->pWndBase->SetVisible( FALSE );
-		
+
 		if( m_nCurSelect >= (int)( m_aTab.size() ) )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "nItem is out of range : nItem(%d) m_aTabSize(%d)" ), m_nCurSelect, m_aTab.size() );
@@ -820,7 +820,7 @@ void CWndTabCtrl::OnSize(UINT nType, int cx, int cy)
 	}
 	if(  m_aTab.size() )
 		m_nTabButtonLength = GetClientRect().Width() / m_aTab.size();
-	
+
 	CWndBase::OnSize(nType,cx,cy);
 }
 

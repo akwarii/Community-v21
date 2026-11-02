@@ -63,13 +63,13 @@ ACCOUNT_CHECK CAccountMgr::Check( const AUTH_INFO & kAuthInfo )
 			}
 
 			m_cache.erase( it );
-			m_cache.push_front( pInfo );		// Move the used one to the front 
+			m_cache.push_front( pInfo );		// Move the used one to the front
 			return result;
 		}
 	}
-	
-	// If larger than MAX - reuse the LRU 
-	//     or       - insert with new. 
+
+	// If larger than MAX - reuse the LRU
+	//     or       - insert with new.
 	ACCOUNT_CACHE* pInfo = NULL;
 	if( m_cache.size() < 3 )
 		pInfo = new ACCOUNT_CACHE;
@@ -117,7 +117,7 @@ void	CAccountMgr::ResetErrorCount()
 	{
 		ACCOUNT_CACHE* pInfo = m_cache.front();		// MRU
 
-		pInfo->m_nError = 0; 
+		pInfo->m_nError = 0;
 		pInfo->m_tmError = time( NULL );
 	}
 }

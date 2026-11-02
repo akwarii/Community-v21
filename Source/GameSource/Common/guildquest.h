@@ -26,7 +26,7 @@ struct	GUILDQUESTPROP
 	int y1;
 	int x2;
 	int y2;
-	
+
 	GUILDQUESTPROP()
 		{
 			ZeroMemory( szTitle, sizeof(szTitle) );

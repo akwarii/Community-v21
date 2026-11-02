@@ -31,8 +31,8 @@ bool FLQuery_Regist::Execute( CQuery & query )
 	FLSPrintf( szPlayerId, _countof( szPlayerId ), "%07d", req.m_uPlayerID );
 	FLSPrintf( szServerIndex, _countof( szServerIndex ), "%02d", g_appInfo.dwSys );
 
-	
-	const DWORD MAX_PARAMETER		= _GetContentState( CT_DB_ITEM_EXTEND ) == CS_VER1 ? 
+
+	const DWORD MAX_PARAMETER		= _GetContentState( CT_DB_ITEM_EXTEND ) == CS_VER1 ?
 									MAX_ITEM_PARAMETER + 12 + MAX_ADD_ITEM_PARAMETER : MAX_ITEM_PARAMETER + 12;
 
 	TCHAR szQuery[MAX_QUERY_SIZE]	= { 0, };
@@ -71,7 +71,7 @@ bool FLQuery_Regist::Execute( CQuery & query )
 // 		",@dwLimitLevel=%u"
 // 		",@nRmainHour=%d"
 // 		",@eRegistMode=%d"
-// 
+//
 // 		",@m_idPlayer='%07d'"
 // 		",@serverindex='%02d'"
 // 		",@dwItemId=%d"
@@ -143,8 +143,8 @@ bool FLQuery_Regist::Execute( CQuery & query )
 // 		",@nRandomOptionExtAdj3=%d"
 // 		",@nRandomOptionExtDst4=%d"
 // 		",@nRandomOptionExtAdj4=%d "
-// 
-// 
+//
+//
 // 		, req.m_nPrice
 // 		, req.m_nOnePrice
 // 		, req.m_szItemName
@@ -155,7 +155,7 @@ bool FLQuery_Regist::Execute( CQuery & query )
 // 		, req.m_nLimitLevel
 // 		, req.m_uRemainHour
 // 		, req.m_eRegistMode
-// 
+//
 // 		, req.m_uPlayerID
 // 		, g_appInfo.dwSys
 // 		, req.m_kItemElem.m_dwItemId
@@ -236,24 +236,24 @@ bool FLQuery_Regist::Execute( CQuery & query )
 	{
 		ack.m_eResult				= FLPacketWDB_RegistAck::E_FAILURE;
 		CDPTrans::GetInstance()->SendPacket( m_kDBOverlappedPlus.dpid, &ack );
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );	
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return false;
 	}
 
 
 	if( query.Exec( szQuery ) == FALSE )
-	{ 
+	{
 		ack.m_eResult				= FLPacketWDB_RegistAck::E_FAILURE;
 		CDPTrans::GetInstance()->SendPacket( m_kDBOverlappedPlus.dpid, &ack );
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return false;
 	}
 
 	if( query.Fetch() == FALSE )		// NO_DATA
-	{ 
+	{
 		ack.m_eResult				= FLPacketWDB_RegistAck::E_FAILURE;
 		CDPTrans::GetInstance()->SendPacket( m_kDBOverlappedPlus.dpid, &ack );
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return false;
 	}
 
@@ -262,7 +262,7 @@ bool FLQuery_Regist::Execute( CQuery & query )
 	{
 		ack.m_eResult				= FLPacketWDB_RegistAck::E_FAILURE;
 		CDPTrans::GetInstance()->SendPacket( m_kDBOverlappedPlus.dpid, &ack );
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ ret(%d) (%s) ]" ), nRet, szQuery ); 
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ ret(%d) (%s) ]" ), nRet, szQuery );
 		return true;
 	}
 
@@ -283,7 +283,7 @@ bool FLQuery_Regist::Execute( CQuery & query )
 	FLDBConsignmentSale::FLSaleInfo kSaleInfo;
 	kSaleInfo.u64ItemInstanceSRL	= query.GetInt64( "u64ItemInstanceSRL" );
 	kSaleInfo.uPlayerID				= req.m_uPlayerID;
-			  
+
 	kSaleInfo.nPrice				= req.m_nPrice;
 	kSaleInfo.nOnePrice				= req.m_nOnePrice;
 	FLStrcpy( kSaleInfo.szItemName, _countof( kSaleInfo.szItemName ), req.m_szItemName );
@@ -293,7 +293,7 @@ bool FLQuery_Regist::Execute( CQuery & query )
 	kSaleInfo.dwGrade				= req.m_dwGrade;
 	kSaleInfo.nLimitLevel			= req.m_nLimitLevel;
 	kSaleInfo.nAbilityOption		= req.m_kItemElem.GetAbilityOption();
-	kSaleInfo.eRegistMode			= req.m_eRegistMode;		
+	kSaleInfo.eRegistMode			= req.m_eRegistMode;
 
 
 	//Expiration time
@@ -303,7 +303,7 @@ bool FLQuery_Regist::Execute( CQuery & query )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATE currDate(%s), add second(%d) ]" ), FLTmToString( DATE_TIMER().GetCurrentTime(), FLTm::E_FORMAT::YYYYMMDD_HHMMSS ).c_str(), nPeriodSec );
 	}
-			  
+
 	kSaleInfo.kItemElem				= req.m_kItemElem;
 
 	DB_CONSIGNMENT_SALE()._AddItem_AndSendRegistedCount( m_kDBOverlappedPlus.dpid, kSaleInfo );
@@ -346,7 +346,7 @@ bool FLQuery_CancelRegisted::Execute( CQuery & query )
 	FLSPrintf( szQuery, _countof( szQuery ), "{ call uspConsignmentSale_Delete ( ?, ?, ? ) }" );
 	if( query.PrepareQuery( szQuery ) == FALSE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );		
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return true;
 	}
 
@@ -361,14 +361,14 @@ bool FLQuery_CancelRegisted::Execute( CQuery & query )
 
 
 	if( query.Exec( szQuery ) == FALSE )
-	{ 
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return false;
 	}
 
 	if( query.Fetch() == FALSE )		// NO_DATA
-	{ 
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return false;
 	}
 
@@ -398,7 +398,7 @@ bool FLQuery_CancelRegisted::Execute( CQuery & query )
 	// send to client
 	ack.m_eResult				= FLPacket_CancelRegistedAck::E_SUCCESS;
 	CDPTrans::GetInstance()->SendPacket( m_kDBOverlappedPlus.dpid, &ack );
-	
+
 	return true;
 }
 
@@ -440,8 +440,8 @@ bool FLQuery_BuyItem::Execute( CQuery & query )
 
 	//EXEC
 	if( query.Exec( szQuery ) == FALSE )
-	{ 
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return false;
 	}
 
@@ -452,12 +452,12 @@ bool FLQuery_BuyItem::Execute( CQuery & query )
 
 
 	if( query.Fetch() == FALSE )		// NO_DATA
-	{ 
+	{
 		ack.m_eResult			= FLPacketWDB_BuyItemAck::E_ALREADY_DELETE;
 		CDPTrans::GetInstance()->SendPacket( m_kDBOverlappedPlus.dpid, &ack );
 
 		// Logging & restore gold
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return false;
 	}
 
@@ -468,7 +468,7 @@ bool FLQuery_BuyItem::Execute( CQuery & query )
 		CDPTrans::GetInstance()->SendPacket( m_kDBOverlappedPlus.dpid, &ack );
 
 		// Logging & restore gold
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return true;
 	}
 
@@ -491,7 +491,7 @@ bool FLQuery_BuyItem::Execute( CQuery & query )
 	FLStrcpy( noti.m_szPlayerName, _countof( noti.m_szPlayerName ), req.m_szPlayerName );
 	noti.m_dwItemID				= kSaleInfo.kItemElem.m_dwItemId;
 	noti.m_nGold				= kSaleInfo.nPrice;
-	noti.m_eRegistMode			= kSaleInfo.eRegistMode;	
+	noti.m_eRegistMode			= kSaleInfo.eRegistMode;
 
 	CDPTrans::GetInstance()->SendPacket( DPID_ALLPLAYERS, &noti );
 
@@ -521,8 +521,8 @@ bool FLQuery_CollectSaleGold::Execute( CQuery & query )
 
 
 	if( query.Exec( szQuery ) == FALSE )
-	{ 
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s " ), szQuery ); 
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s " ), szQuery );
 		return false;
 	}
 
@@ -532,10 +532,10 @@ bool FLQuery_CollectSaleGold::Execute( CQuery & query )
 
 
 	if( query.Fetch() == FALSE )		// NO_DATA
-	{ 
+	{
 		ack.m_eResult				= FLPacketWDB_CollectSaleGoldAck::E_AREADY_COLLECT;
 		CDPTrans::GetInstance()->SendPacket( m_kDBOverlappedPlus.dpid, &ack );
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s " ), szQuery ); 
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s " ), szQuery );
 		return false;
 	}
 
@@ -577,8 +577,8 @@ bool FLQuery_SaleGoldInfoList::Execute( CQuery & query )
 	query.BindParameterChar( SQL_PARAM_INPUT,		_countof(szServerIndex)-1,	szServerIndex );
 
 	if( query.Exec( szQuery ) == FALSE )
-	{ 
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return false;
 	}
 
@@ -586,7 +586,7 @@ bool FLQuery_SaleGoldInfoList::Execute( CQuery & query )
 	ack.m_uPlayerID				= req.m_uPlayerID;
 
 	while( query.Fetch() == TRUE )		// NO_DATA
-	{ 
+	{
 		FLPacket_SaleGoldInfoListAck::FLSaleGoldInfo info;
 
 		info.u64SaleGoldSRL		= query.GetInt64( "u64ItemInstanceSRL" );
@@ -607,7 +607,7 @@ bool FLQuery_SaleGoldInfoList::Execute( CQuery & query )
 		{
 			FLStrcpy( info.szItemName, _countof( info.szItemName ), pSpec->szName );
 		}
-		
+
 		ack.m_vecSaleGoldInfo.push_back( info );
 	}
 
@@ -630,13 +630,13 @@ bool FLQuery_Load::Execute( CQuery & query )
 
 	query.BindParameterChar( SQL_PARAM_INPUT, _countof(szServerIndex)-1, szServerIndex );
 	if( query.Exec( szQuery ) == FALSE )
-	{ 
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); 
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return false;
 	}
 
 	while( query.Fetch() == TRUE )		// NO_DATA
-	{ 
+	{
 		FLDBConsignmentSale::FLSaleInfo kSaleInfo;
 		CDbManager::LoadOneSaleInfo_ForServer( query, kSaleInfo );
 
@@ -664,7 +664,7 @@ bool FLQuery_Search::Execute( CQuery & /*query*/ )
 	ack.m_uPlayerID				= req.m_uPlayerID;
 	DB_CONSIGNMENT_SALE()._SearchItemList( ack, req );
 
-	CDPTrans::GetInstance()->SendPacket( m_kDBOverlappedPlus.dpid, &ack );	
+	CDPTrans::GetInstance()->SendPacket( m_kDBOverlappedPlus.dpid, &ack );
 	return true;
 }
 

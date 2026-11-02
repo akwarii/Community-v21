@@ -71,7 +71,7 @@ void CDPAdbill::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD /*dwMsgSize*/, 
 	FLTRACE_LOG( PROGRAM_NAME, _T( "ACCOUNTSERVER.EXE\t// Recv from billing\t// dwServerIndex = %d\tdwPlayerId = %d\tdwSenderId=%d\tdwItemId = %d\tdwItemNum = %d" ),
 		pbi3->dwServerIndex, pbi3->dwPlayerId, pbi3->dwSenderId, pbi3->dwItemId, pbi3->dwItemNum );
 
-//	FLTRACE_LOG( PROGRAM_NAME, _T( "dwServerIndex = %d\tdwPlayerId = %d\tdwItemId = %d\tdwItemNum = %d" ), 
+//	FLTRACE_LOG( PROGRAM_NAME, _T( "dwServerIndex = %d\tdwPlayerId = %d\tdwItemId = %d\tdwItemNum = %d" ),
 //		pbi3->dwServerIndex, pbi3->dwPlayerId, pbi3->dwItemId, pbi3->dwItemNum );
 //	FLINFO_LOG( LOG_BUYING_INFO, _T( "dwServerIndex = %d\tdwPlayerId = %d\tdwItemId = %d\tdwItemNum = %d" ),
 //		pbi3->dwServerIndex, pbi3->dwPlayerId, pbi3->dwItemId, pbi3->dwItemNum );

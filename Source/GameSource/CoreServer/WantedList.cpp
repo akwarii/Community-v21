@@ -9,24 +9,24 @@ extern	CDPDatabaseClient	g_dpDatabaseClient;
 // file global
 //////////////////////////////////////////////////////////////////////
 
-// Get the date 30 days later. 
+// Get the date 30 days later.
 static long CalcEnd()
 {
 	CTime t = CTime::GetCurrentTime();
 	CTimeSpan delta1( 0, t.GetHour(), t.GetMinute(), t.GetSecond() );
 	t -= delta1;
 
-	CTimeSpan delta2( 30, 23, 59, 30 );		
+	CTimeSpan delta2( 30, 23, 59, 30 );
 	t += delta2;
 
 	return	( (long)( t.GetTime() ) );
 }
 
-struct wantedComparison 
+struct wantedComparison
 {
    bool operator () (const WANTED_ENTRY * left, const WANTED_ENTRY * right) const
-   { 
-	   return left->nGold > right->nGold; 
+   {
+	   return left->nGold > right->nGold;
    }
 };
 
@@ -58,14 +58,14 @@ void CWantedList::Read( CAr& ar )
 
 	m_wantedList.clear();
 
-	int nCount;				
+	int nCount;
 
-	ar >> nCount;						
+	ar >> nCount;
 	for( int i=0; i<nCount; i++)
 	{
 		WANTED_ENTRY *pEntry = new WANTED_ENTRY;
 		u_long idPlayer;
-		
+
 		ar >> idPlayer;
 		ar.ReadString( pEntry->szPlayer, _countof( pEntry->szPlayer ) );
 		ar >> pEntry->nGold;
@@ -110,7 +110,7 @@ void CWantedList::Write( CAr& ar )
 	{
 		ar.WriteString( array[i]->szPlayer );
 		ar << array[i]->nGold;
-		ar << array[i]->nEnd; 
+		ar << array[i]->nEnd;
 		ar.WriteString( array[i]->szMsg );
 	}
 
@@ -128,16 +128,16 @@ BOOL CWantedList::SetEntry( u_long idPlayer, LPCTSTR szPlayer, int nGold, LPCTST
 	__int64 nResult;
 	long nEnd = CalcEnd();
 
-	WANTED_ENTRY* pEntry = NULL; 
+	WANTED_ENTRY* pEntry = NULL;
 	WANTED_ENTRY_LIST::iterator it = m_wantedList.find( idPlayer );
 	if( it != m_wantedList.end() )
 	{
-		pEntry = it->second; 
+		pEntry = it->second;
 		pEntry->nEnd = nEnd;
-		
-		if( nGold >= (0.30f * pEntry->nGold) )	
+
+		if( nGold >= (0.30f * pEntry->nGold) )
 			FLStrcpy( pEntry->szMsg, _countof( pEntry->szMsg ), szMsg );		// The 10-character comment of the user who bet 30% or more of the total accumulated amount is kept.
-			
+
 		pEntry->nGold += nGold;
 	}
 	else
@@ -148,11 +148,11 @@ BOOL CWantedList::SetEntry( u_long idPlayer, LPCTSTR szPlayer, int nGold, LPCTST
 		pEntry->nGold = nGold;
 		pEntry->nEnd = nEnd;
 		FLStrcpy( pEntry->szMsg, _countof( pEntry->szMsg ), szMsg );
-		
+
 		m_wantedList.insert(std::make_pair(idPlayer, pEntry) );
 	}
 	nResult = pEntry->nGold;
-	g_dpDatabaseClient.SendCTWanted( CT_WANTED_SET, idPlayer, nGold, nEnd, szMsg );	// DB processing 
+	g_dpDatabaseClient.SendCTWanted( CT_WANTED_SET, idPlayer, nGold, nEnd, szMsg );	// DB processing
 
 	return IsUpdatable( nResult );
 }
@@ -166,9 +166,9 @@ __int64	CWantedList::GetReward( u_long idPlayer, LPTSTR lpszReward, size_t cchRe
 	WANTED_ENTRY_LIST::iterator it = m_wantedList.find( idPlayer );
 	if( it != m_wantedList.end() )
 	{
-		WANTED_ENTRY* pEntry = it->second; 
+		WANTED_ENTRY* pEntry = it->second;
 		long lCurrent = time( NULL );
-		if( pEntry->nEnd > lCurrent )		// If not expired, return that prize money 
+		if( pEntry->nEnd > lCurrent )		// If not expired, return that prize money
 		{
 			nGold = pEntry->nGold;
 			FLStrcpy( lpszReward, cchReward, pEntry->szPlayer );
@@ -199,4 +199,3 @@ void CWantedList::Rename( u_long idPlayer, const char* lpszPlayer )
 		FLStrcpy( pEntry->szPlayer, _countof( pEntry->szPlayer ), lpszPlayer );
 	}
 }
-

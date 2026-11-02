@@ -13,7 +13,7 @@
 #ifdef __WORLDSERVER
 	#include "worldmng.h"
 	#include "guild.h"
-	#include "../WorldServer/User.h"	
+	#include "../WorldServer/User.h"
 	extern	CWorldMng	g_WorldMng;
 	extern	CGuildMng	g_GuildMng;
 	extern	CGuildCombat g_GuildCombatMng;
@@ -40,7 +40,7 @@ CGuildCombat1to1::CGuildCombat1to1( std::vector<CGuildCombat1to1Mng::__GC1TO1TEN
 			m_vecTenderGuild.at( i ).nNowPlayerLife = g_GuildCombat1to1Mng.m_nPlayerLife;	// Reset life count
 			nIndex = 1;
 			if( (int)( m_vecTenderGuild.at( i ).vecMemberId.size() ) > m_nTotalWarCount )
-				m_nTotalWarCount = m_vecTenderGuild.at( i ).vecMemberId.size();		
+				m_nTotalWarCount = m_vecTenderGuild.at( i ).vecMemberId.size();
 		}
 	}
 }
@@ -58,18 +58,18 @@ void	CGuildCombat1to1::ClearTime()
 
 void	CGuildCombat1to1::Process()
 {
-	
+
 	if( m_nWaitTime > 0 )
 	{
 		m_nWaitTime -= GetTickCount() - m_dwTime;
-		m_dwTime = GetTickCount();	
+		m_dwTime = GetTickCount();
 	}
-	
+
 	switch( m_nState )
 	{
-		case GC1TO1WAR_CLOSE :	// 
+		case GC1TO1WAR_CLOSE :	//
 			break;
-		
+
 		case GC1TO1WAR_WAIT :	// Current-order player waiting for combat...
 		{
 			if( m_nWaitTime <=0 )
@@ -89,7 +89,7 @@ void	CGuildCombat1to1::Process()
 			}
 			break;
 		}
-		
+
 		case GC1TO1WAR_FINISH :		// Current-order player combat ended (result processing)
 		{
 			ClearTime();
@@ -136,7 +136,7 @@ void	CGuildCombat1to1::SendNowState( FLWSUser* pUser )
 				pUser->AddGC1to1NowState( m_nState, m_nWaitTime, m_nProgWarCount );
 			break;
 		}
-		
+
 		case GC1TO1WAR_WAR :
 		case GC1TO1WAR_CLOSEWAIT :
 		{
@@ -182,23 +182,23 @@ void	CGuildCombat1to1::SendWarResultAllPlayer()
 					{
 						int nOurWinCount = m_vecTenderGuild.at( m_nIndex[i] ).nWinCount;
 						int nOtherWinCount = m_vecTenderGuild.at( m_nIndex[(i+1)%2] ).nWinCount;
-						
+
 						pUser->AddGC1to1WarResult( m_vecTenderGuild.at( m_nIndex[i] ).nLastWinState, uIdPlayer, nOurWinCount, nOtherWinCount );
-						
+
 						// Output global message
 						int nIndex = 2;	// When drawn
 						if( m_vecTenderGuild.at( m_nIndex[0] ).nLastWinState == g_GuildCombat1to1Mng.GC1TO1_PLAYER_WIN )
 							nIndex = 0; // When guild 0 wins
 						else if( m_vecTenderGuild.at( m_nIndex[1] ).nLastWinState == g_GuildCombat1to1Mng.GC1TO1_PLAYER_WIN )
 							nIndex = 1;	// When guild 1 wins
-						
+
 						// Output message to all players in the arena
 						if( nIndex == 2 ) // When drawn
 							pUser->AddDefinedCaption( TRUE, TID_GAME_GUILDCOMBAT1TO1_DRAWMSG, "%d", m_nProgWarCount+1 );
 						else
 						{
 							FLWSUser* pWinUser = NULL;
-							if( (int)( m_vecTenderGuild.at( m_nIndex[nIndex] ).vecMemberId.size() ) > m_nProgWarCount	)								
+							if( (int)( m_vecTenderGuild.at( m_nIndex[nIndex] ).vecMemberId.size() ) > m_nProgWarCount	)
 								pWinUser = (FLWSUser*)prj.GetUserByID( m_vecTenderGuild.at( m_nIndex[nIndex] ).vecMemberId.at( m_nProgWarCount ) );
 							if( IsValidObj( pWinUser ) )
 							{
@@ -220,7 +220,7 @@ BOOL	CGuildCombat1to1::IsPossibleUser( FLWSUser* pUser )
 {
 	if( !pUser )
 		return FALSE;
-	
+
 	int nIndex = g_GuildCombat1to1Mng.GetTenderGuildIndexByUser( pUser );
 	if( nIndex != NULL_ID )
 	{
@@ -228,7 +228,7 @@ BOOL	CGuildCombat1to1::IsPossibleUser( FLWSUser* pUser )
 		if( pWorld && pWorld->GetID() == m_vecTenderGuild.at( nIndex ).dwWorldId )
 			return TRUE;
 	}
-		
+
 	return FALSE;
 }
 
@@ -259,7 +259,7 @@ void	CGuildCombat1to1::SetWinChip( FLWSUser* pUserWin, FLWSUser* pUserLost, BOOL
 
 		const DWORD dwRewardItemID	= g_GuildCombat1to1Mng.GetRewardItemID();
 		itemElem.m_dwItemId = dwRewardItemID;
-		
+
 		itemElem.m_nItemNum = GetChipNum();
 		if( itemElem.m_nItemNum < 1 )
 			itemElem.m_nItemNum = 1;
@@ -276,7 +276,7 @@ void	CGuildCombat1to1::SetWinChip( FLWSUser* pUserWin, FLWSUser* pUserLost, BOOL
 
 		aLogItem.Gold_1 = itemElem.m_nItemNum;
 		aLogItem.WorldId = pUserWin->GetWorld()->m_dwWorldID;
-				
+
 		if( pUserWin->CreateItem( &itemElem ) )
 		{
 
@@ -291,14 +291,14 @@ void	CGuildCombat1to1::SetWinChip( FLWSUser* pUserWin, FLWSUser* pUserLost, BOOL
 			if( !bDiag )
 				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT1TO1_CHIP_G_POST" );
 		}
-		
+
 		if( bDiag ) // Show message box for individual win/loss only
 		{
 			CString strTemp;
 			strTemp.Format( prj.GetText( TID_GAME_GUILDCOMBAT_1TO1_WARWIN ), GetChipNum() );
 			pUserWin->AddDiagText( strTemp );
 		}
-			
+
 		g_DPSrvr.OnLogItem( aLogItem, &itemElem, itemElem.m_nItemNum );
 	}
 
@@ -321,7 +321,7 @@ void	CGuildCombat1to1::GuildCombat1to1CloseWait()
 		nWinIndex = m_nIndex[0];
 	else if( m_vecTenderGuild.at( m_nIndex[0] ).nWinCount < m_vecTenderGuild.at( m_nIndex[1] ).nWinCount )
 		nWinIndex = m_nIndex[1];
-	
+
 	// Output guild win/loss message (winning guild gets extra chips)
 	FLWSUser* pUser = NULL;
 	for( int i=0; i<2; i++ )
@@ -388,10 +388,10 @@ void	CGuildCombat1to1::GuildCombat1to1WarWait()
 		GuildCombat1to1CloseWait();
 		return;
 	}
-	
+
 	FLWSUser* pUser0 = NULL;
 	FLWSUser* pUser1 = NULL;
-	
+
 	// When one side has more members
 
 	if( (int)( m_vecTenderGuild.at( m_nIndex[0] ).vecMemberId.size() ) > m_nProgWarCount )
@@ -403,7 +403,7 @@ void	CGuildCombat1to1::GuildCombat1to1WarWait()
 	{
 		pUser1 = (FLWSUser*)prj.GetUserByID( m_vecTenderGuild.at( m_nIndex[1] ).vecMemberId.at( m_nProgWarCount ) );
 	}
-		
+
 	// If both combatants exist, wait for battle
 	if( IsPossibleUser( pUser0 ) && IsPossibleUser( pUser1 ) )
 	{
@@ -483,7 +483,7 @@ void	CGuildCombat1to1::GuildCombat1to1WarResultCheck( BOOL bLogOut, FLWSUser* pU
 				return;
 			}
 		}
-		
+
 		// When the war time has ended
 		if( m_nWaitTime <= 0 )
 		{
@@ -504,7 +504,7 @@ void	CGuildCombat1to1::GuildCombat1to1WarResultCheck( BOOL bLogOut, FLWSUser* pU
 				SetLastWinState( 2 );	// 2 means a draw
 				SetWinChip( pUser0, pUser1, TRUE );	// Output draw message without giving chips
 			}
-				
+
 			m_nState = GC1TO1WAR_FINISH;
 		}
 	}
@@ -575,7 +575,7 @@ void	CGuildCombat1to1::SetLost( FLWSUser* pUserDef )
 {
 	FLWSUser* pUser0 = NULL;
 	FLWSUser* pUser1 = NULL;
-	
+
 	if( (int)( m_vecTenderGuild.at( m_nIndex[0] ).vecMemberId.size() ) > m_nProgWarCount	)
 		pUser0 = (FLWSUser*)prj.GetUserByID( m_vecTenderGuild.at( m_nIndex[0] ).vecMemberId.at( m_nProgWarCount ) );
 	if( (int)( m_vecTenderGuild.at( m_nIndex[1] ).vecMemberId.size() ) > m_nProgWarCount	)
@@ -602,7 +602,7 @@ void	CGuildCombat1to1::SetTeleportToWaitStageNowPlayers()
 		pUser0 = (FLWSUser*)prj.GetUserByID( m_vecTenderGuild.at( m_nIndex[0] ).vecMemberId.at( m_nProgWarCount ) );
 	if( (int)( m_vecTenderGuild.at( m_nIndex[1] ).vecMemberId.size() ) > m_nProgWarCount	)
 		pUser1 = (FLWSUser*)prj.GetUserByID( m_vecTenderGuild.at( m_nIndex[1] ).vecMemberId.at( m_nProgWarCount ) );
-	
+
 	if( IsPossibleUser( pUser0 ) )
 		SetTeleportToWaitStage( pUser0 );
 	if( IsPossibleUser( pUser1 ) )
@@ -620,7 +620,7 @@ void	CGuildCombat1to1::SetTeleportToWaitStage( FLWSUser* pUser )
 	}
 	pUser->m_nGuildCombatState = 2; // Spectator mode
 	g_xWSUserManager->AddGuildCombatUserState( pUser );
-	
+
 	int nRandx = xRandom(4) - 2;
 	int nRandz = xRandom(4) - 2;
 	if( m_vecTenderGuild.at( nIndex ).nPosition == 0 )
@@ -731,7 +731,7 @@ BOOL	CGuildCombat1to1Mng::IsPossibleMover( CMover* pMover )
 {
 	if( !pMover )
 		return FALSE;
-	
+
 	CWorld* pWorld = pMover->GetWorld();
 	if( pWorld )
 	{
@@ -742,7 +742,7 @@ BOOL	CGuildCombat1to1Mng::IsPossibleMover( CMover* pMover )
 				return TRUE;
 		}
 	}
-	
+
 	return FALSE;
 }
 
@@ -762,7 +762,7 @@ int		CGuildCombat1to1Mng::CheckOpenTIme()
 	if( m_Lua.GetLuaFunction( "CheckOpenTime" ) )
 	{
 		m_Lua.CallLuaFunction( 0, 1 );
-		
+
 		nReturnValue = (int)( m_Lua.ToNumber( -1 ) );
 	}
 	m_Lua.Pop(0);
@@ -810,7 +810,7 @@ BOOL CGuildCombat1to1Mng::LoadScript()
 		m_nMinJoinPlayer = (int)m_Lua.GetGlobalNumber( "MinJoinPlayer" );
 #ifndef __MAINSERVER
 		m_nMinJoinPlayer = 1;
-#endif 
+#endif
 		m_nMaxJoinPlayer = (int)m_Lua.GetGlobalNumber( "MaxJoinPlayer" );
 		m_nMinJoinPlayerLevel = (int)m_Lua.GetGlobalNumber( "MinJoinPlayerLevel" );
 		m_nCancelReturnRate = (int)m_Lua.GetGlobalNumber( "CancelReturnRate" );
@@ -824,7 +824,7 @@ BOOL CGuildCombat1to1Mng::LoadScript()
 			return false;
 		}
 		SetRewardItemID(dwRewardItemID);
-	}	
+	}
 	return true;
 }
 #endif // __WORLDSERVER || __DBSERVER
@@ -840,7 +840,7 @@ void	CGuildCombat1to1Mng::CreateGuildCombat1to1()
 	{
 		mapRandom.insert( make_pair( xRandom(m_vecTenderGuild.size()), i/2 ) );
 	}
-	
+
 	i = 0;
 	for( multimap<int, int>::iterator it=mapRandom.begin(); it!=mapRandom.end(); it++ )
 	{
@@ -899,7 +899,7 @@ BOOL	CGuildCombat1to1Mng::IsLineUpMember( FLWSUser* pUser )
 		if( m_vecTenderGuild.at( nIndex ).vecMemberId.at( i ) == pUser->m_idPlayer )
 			return TRUE;
 	}
-	
+
 	return FALSE;
 }
 
@@ -948,14 +948,14 @@ void	CGuildCombat1to1Mng::Process()
 	if( m_nWaitTime > 0 )
 	{
 		m_nWaitTime -= GetTickCount() - m_dwTime;
-		m_dwTime = GetTickCount();	
+		m_dwTime = GetTickCount();
 	}
-	
+
 	switch( m_nState )
 	{
 		case GC1TO1_CLOSE :	// State where all arenas' combat has ended or has not been opened
 			break;
-		
+
 		case GC1TO1_OPEN : // 1:1 guild combat is open... (participant composition time)
 		{
 			if( m_nWaitTime <= 0 )
@@ -1003,7 +1003,7 @@ void	CGuildCombat1to1Mng::SendNowState( FLWSUser* pUser )
 {
 	if( !g_eLocal.GetState( EVE_GUILDCOMBAT1TO1 ) )
 		return;
-	
+
 	switch( m_nState )
 	{
 		case GC1TO1_OPEN :
@@ -1013,7 +1013,7 @@ void	CGuildCombat1to1Mng::SendNowState( FLWSUser* pUser )
 				pUser->AddGC1to1NowState( m_nState, m_nWaitTime );
 			break;
 		}
-			
+
 		case GC1TO1_ENTRANCE :
 		{
 			if( IsLineUpMember( pUser ) )
@@ -1021,7 +1021,7 @@ void	CGuildCombat1to1Mng::SendNowState( FLWSUser* pUser )
 			else if( IsGuildMaster( pUser ) )
 				pUser->AddGC1to1NowState( GC1TO1_WAR, 0 );
 			break;
-		}		
+		}
 
 		case GC1TO1_WAR :
 		{
@@ -1046,7 +1046,7 @@ void	CGuildCombat1to1Mng::GuildCombat1to1Open( BOOL bGMText )
 {
 	if( !g_eLocal.GetState( EVE_GUILDCOMBAT1TO1 ) )
 		return;
-	
+
 	std::vector<__GC1TO1TENDER>::iterator it;
 	if( !bGMText )
 	{
@@ -1057,27 +1057,27 @@ void	CGuildCombat1to1Mng::GuildCombat1to1Open( BOOL bGMText )
 		}
 		m_vecTenderFailGuild.clear();
 	}
-	
+
 	// When the number of applied guilds is less than the minimum number of participating guilds
 	if( (int)( m_vecTenderGuild.size() ) < m_nMinJoinGuild )
 	{
 		// Handle cancellation and extension of 1:1 guild combat
 		CString strTemp;
 		strTemp.Format( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_NOGAME ), m_nMinJoinGuild );
-		g_DPCoreClient.SendCaption( strTemp );	
+		g_DPCoreClient.SendCaption( strTemp );
 		ClearTime();
 		m_nState = GC1TO1_CLOSE;
 		return;
 	}
-	
+
 	// 1:1 guild combat open message..
 	g_DPCoreClient.SendCaption( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_OPEN ) );
 	g_DPCoreClient.SendCaption( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_LINEUP ) );
-	
+
 	// Set participant composition time
 	m_nState = GC1TO1_OPEN;
 	m_nWaitTime = (int)m_Lua.GetGlobalNumber( "MemberLineUpTime" );
-	m_dwTime = GetTickCount();	
+	m_dwTime = GetTickCount();
 
 	// Remove guilds that did not make the bid ranking
 	int nCount = 0;
@@ -1095,12 +1095,12 @@ void	CGuildCombat1to1Mng::GuildCombat1to1Open( BOOL bGMText )
 				if( IsValidObj( pUser ) )
 					pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_FAILTENDER );
 			}
-			
+
 			g_dpDBClient.SendGC1to1Tender( 'U', (*it).ulGuildId, (*it).nPenya, 'F' );
 			m_vecTenderFailGuild.push_back( (*it) );
 			it = m_vecTenderGuild.erase( it );
 		}
-	}		
+	}
 
 	// Made the bid ranking but has no opposing guild (odd count)
 	if( m_vecTenderGuild.size() % 2 != 0 )
@@ -1192,13 +1192,13 @@ void	CGuildCombat1to1Mng::SendTenderGuildOpenWnd( FLWSUser* pUser )
 {
 	if( !g_eLocal.GetState( EVE_GUILDCOMBAT1TO1 ) )
 		return;
-	
+
 	if( m_nState != GC1TO1_CLOSE )	// Cannot bid.
 	{
 		pUser->AddDiagText( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_NOTENDER ) );
 		return;
 	}
-	
+
 	// Only the guild master can bid
 	if( !IsGuildMaster( pUser ) )
 	{
@@ -1249,7 +1249,7 @@ void	CGuildCombat1to1Mng::SendTenderGuildView( FLWSUser* pUser )
 		nTenderPenya = m_vecTenderGuild.at( nIndex ).nPenya;
 		nTenderRanking = nIndex+1;
 	}
-		
+
 	time_t t = 0;
 	if( m_Lua.GetLuaFunction( "GetRemainNextTime" ) )	// Get the time remaining until open (Lua)
 	{
@@ -1257,7 +1257,7 @@ void	CGuildCombat1to1Mng::SendTenderGuildView( FLWSUser* pUser )
 		t = (time_t)( m_Lua.ToNumber( -1 ) );
 	}
 	m_Lua.Pop(0);
-	
+
 	pUser->AddGC1to1TenderGuildView( nTenderPenya, nTenderRanking, t, m_vecTenderGuild );
 }
 
@@ -1266,20 +1266,20 @@ void	CGuildCombat1to1Mng::SetTenderGuild( FLWSUser* pUser, int nPenya )
 {
 	if( !g_eLocal.GetState( EVE_GUILDCOMBAT1TO1 ) )
 		return;
-	
+
 	if( m_nState != GC1TO1_CLOSE )
 	{
 		pUser->AddDiagText( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_NOTENDER ) );
 		return;
 	}
-	
+
 	// A guild that already bid in guild combat cannot bid.
 	if( IsGCTenderGuild( pUser ) )
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_ISGCTENDER );
 		return;
 	}
-	
+
 	// Only the guild master can bid
 	if( !IsGuildMaster( pUser ) )
 	{
@@ -1293,7 +1293,7 @@ void	CGuildCombat1to1Mng::SetTenderGuild( FLWSUser* pUser, int nPenya )
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_LOWGUILDLEVEL, "%d", m_nGuildLevel );
 		return;
 	}
-	
+
 	// Must be more than the minimum bid Penya.
 	if( nPenya < m_nJoinPenya )
 	{
@@ -1308,7 +1308,7 @@ void	CGuildCombat1to1Mng::SetTenderGuild( FLWSUser* pUser, int nPenya )
 	FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "GUILDCOMBAT1TO1" );
 	aLogItem.WorldId = pUser->GetWorld()->GetID();
 	FLSPrintf( aLogItem.kLogItem.szItemName, _countof( aLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
-	
+
 	int nIndex = GetTenderGuildIndexByUser( pUser );
 	if( nIndex != NULL_ID ) // A guild that already bid must bid a larger amount.
 	{
@@ -1411,10 +1411,10 @@ void	CGuildCombat1to1Mng::SetCancelTenderGuild( FLWSUser* pUser )
 				}
 
 				pUser->AddGold( nReturnGold );
-			
+
 				g_dpDBClient.SendGC1to1Tender( 'U', (*it).ulGuildId, (*it).nPenya, 'C' );
 				m_vecTenderGuild.erase( it );
-				
+
 				CString strTemp;
 				strTemp.Format( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_CANCELTENDER ), nReturnGold );
 				pUser->AddDiagText( strTemp );
@@ -1471,10 +1471,10 @@ void	CGuildCombat1to1Mng::SetFailedTenderGuild( FLWSUser* pUser )
 				}
 
 				pUser->AddGold( nReturnGold );
-				
+
 				g_dpDBClient.SendGC1to1Tender( 'U', pUser->m_idGuild, (*it).nPenya, 'G' );
 				m_vecTenderFailGuild.erase( it );
-				
+
 				CString strTemp;
 				strTemp.Format( prj.GetText( TID_GAME_GUILDCOMBAT1TO1_FAILRETURN ), nReturnGold );
 				pUser->AddDiagText( strTemp );
@@ -1507,14 +1507,14 @@ void	CGuildCombat1to1Mng::SendMemberLineUpOpenWnd( FLWSUser* pUser )
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_NOLINEUP );
 		return;
 	}
-	
+
 	int nIndex = GetTenderGuildIndexByUser( pUser );
 	if( nIndex == NULL_ID )
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_CANNOT_MAKEUP );
 		return;
 	}
-	
+
 	// Only the guild master or kingpin rank can do this
 	if( !IsGuildMaster( pUser ) )
 	{
@@ -1575,7 +1575,7 @@ void	CGuildCombat1to1Mng::SetMemberLineUp( FLWSUser* pUser, std::vector<u_long>&
 			}
 		}
 	}
-			
+
 	BOOL bMasterOrKingpin = FALSE;
 	// Check minimum participation level
 	for( int i=0; i<(int)( vecMemberId.size() ); i++ )
@@ -1591,7 +1591,7 @@ void	CGuildCombat1to1Mng::SetMemberLineUp( FLWSUser* pUser, std::vector<u_long>&
 			CGuildMember* pGuildMember = pGuild->GetMember( pUserTemp->m_idPlayer );
 			if( pGuildMember )
 				if( pGuildMember->m_nMemberLv == GUD_MASTER || pGuildMember->m_nMemberLv == GUD_KINGPIN )
-					bMasterOrKingpin = TRUE;	
+					bMasterOrKingpin = TRUE;
 		}
 	}
 	if( !bMasterOrKingpin )
@@ -1599,7 +1599,7 @@ void	CGuildCombat1to1Mng::SetMemberLineUp( FLWSUser* pUser, std::vector<u_long>&
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_HAVENOT_MASTER );
 		return;
 	}
-			
+
 	m_vecTenderGuild.at( nIndex ).vecMemberId.clear();
 	m_vecTenderGuild.at( nIndex ).vecMemberId = vecMemberId;
 	pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_LINEUPCOMPLETE );
@@ -1643,7 +1643,7 @@ void	CGuildCombat1to1Mng::SetTeleportToNPC( FLWSUser* pUser )
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_NOENTRANCETIME );
 		return;
 	}
-	
+
 	PRegionElem pRgnElem = g_WorldMng.GetRevivalPos( WI_WORLD_MADRIGAL, "flaris" );
 	if( pRgnElem )
 		pUser->REPLACE( g_uIdofMulti, WI_WORLD_MADRIGAL, D3DXVECTOR3( 6983.0f, 0.0f, 3326.0f ), REPLACE_NORMAL, nDefaultLayer );
@@ -1657,7 +1657,7 @@ void	CGuildCombat1to1Mng::SetTeleportToStage( FLWSUser* pUser )
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_NOENTRANCETIME );
 		return;
 	}
-	
+
 	if( !IsLineUpMember( pUser ) )
 	{
 		pUser->AddDefinedText( TID_GAME_GUILDCOMBAT1TO1_NOT_GUILD_MEMBER );
@@ -1671,12 +1671,12 @@ void	CGuildCombat1to1Mng::SetTeleportToStage( FLWSUser* pUser )
 	if( nStageId == NULL_ID )
 		return;
 	m_vecGuilCombat1to1.at( nStageId ).SetTeleportToWaitStage( pUser );
-	
+
 	// Remove buffs
 	pUser->RemoveCommonBuffs();
 	g_xWSUserManager->AddRemoveAllSkillInfluence( pUser );
 	// Leave party
 	if( pUser->GetPartyId() > 0 )
 		g_DPCoreClient.SendGCRemoveParty( pUser->GetPartyId(), pUser->m_idPlayer );
-}	
+}
 #endif // __WORLDSERVER

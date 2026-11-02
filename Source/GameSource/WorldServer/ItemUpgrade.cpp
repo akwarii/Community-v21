@@ -30,7 +30,7 @@ CItemUpgrade::~CItemUpgrade(void)
 }
 
 CItemUpgrade* CItemUpgrade::GetInstance( void )
-{	
+{
 	static CItemUpgrade sItemUpgrade;
 	return &sItemUpgrade;
 }
@@ -79,7 +79,7 @@ void CItemUpgrade::LoadScript()
 		lua.Pop( 1 );
 	}
 	lua.Pop(0);
-	
+
 	// Normal refine
 	lua.GetGloabal( "tGeneral" );
 	lua.PushNil();
@@ -110,7 +110,7 @@ void CItemUpgrade::LoadScript()
 		attrEnchant.nAddDamageRate = static_cast<int>(lua.GetFieldToNumber( -1, "nDamageRate" ));
 		attrEnchant.nDefenseRate = static_cast<int>(lua.GetFieldToNumber( -1, "nDefenseRate" ));
 		attrEnchant.nAddAtkDmgRate = static_cast<int>(lua.GetFieldToNumber( -1, "nAddAtkDmgRate" ));
-		m_mapAttributeEnchant.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), attrEnchant ) );  
+		m_mapAttributeEnchant.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), attrEnchant ) );
 		lua.Pop( 1 );
   	}
 	lua.Pop(0);
@@ -123,8 +123,8 @@ void CItemUpgrade::LoadScript()
  		__BARUNA_NPC_LEVEL barunaNPCLevel;
 		barunaNPCLevel.dwExpRequired = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwExpRequired" ));
 		barunaNPCLevel.dwAdditionalSuccessProp = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwAdditionalSuccessProp" ));
-		
-		m_mapBarunaNPCLevel.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), barunaNPCLevel ) );  
+
+		m_mapBarunaNPCLevel.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), barunaNPCLevel ) );
 		lua.Pop( 1 );
   	}
 	lua.Pop(0);
@@ -140,7 +140,7 @@ void CItemUpgrade::LoadScript()
 		barunaWeaponEnchant.dwSuccessProb = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwSuccessProb" ));
 		barunaWeaponEnchant.dwFailProb = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwFailProb" ));
 		barunaWeaponEnchant.dwMinusProb = 10000 - barunaWeaponEnchant.dwSuccessProb - barunaWeaponEnchant.dwFailProb;
-		m_mapBarunaWeaponEnchant.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), barunaWeaponEnchant ) );  
+		m_mapBarunaWeaponEnchant.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), barunaWeaponEnchant ) );
 		lua.Pop( 1 );
   	}
 	lua.Pop(0);
@@ -156,7 +156,7 @@ void CItemUpgrade::LoadScript()
 		barunaArmorEnchant.dwSuccessProb = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwSuccessProb" ));
 		barunaArmorEnchant.dwFailProb = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwFailProb" ));
 		barunaArmorEnchant.dwMinusProb = 10000 - barunaArmorEnchant.dwSuccessProb - barunaArmorEnchant.dwFailProb;
-		m_mapBarunaArmorEnchant.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), barunaArmorEnchant ) );  
+		m_mapBarunaArmorEnchant.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), barunaArmorEnchant ) );
 		lua.Pop( 1 );
   	}
 	lua.Pop(0);
@@ -188,7 +188,7 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 		return;
 	}
 
-	if( pMainProp->IsBaruna() == TRUE 
+	if( pMainProp->IsBaruna() == TRUE
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
 		&& pMainProp->dwItemKind3 != IK3_SUIT
 #endif
@@ -199,13 +199,13 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 	}
 
 	if( pUser->m_vtInfo.GetOther() || pUser->m_vtInfo.VendorIsVendor() ) // If trading...
-		return;	
-	
+		return;
+
 	if( pUser->m_Inventory.IsEquip( pItemElem0->m_dwObjId ) )
 	{
 		pUser->AddDefinedText( TID_GAME_EQUIPPUT );
 		return;
-	}	
+	}
 
 	//////////////// First item ////////////////
 	if( !pItemElem0->IsPierceAble( NULL_ID, TRUE ) )
@@ -222,7 +222,7 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// Not possible unless it is a die needed for piercing
 			return;
 		}
-		
+
 		if( IsUsableItem( pItemElem2 ) && pItemElem2->m_dwItemId != ITEM_INDEX( 25581, II_SYS_SYS_SCR_PIEPROT3 ))
 		{
 			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// Not possible unless it is a commercial item
@@ -232,13 +232,13 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 	else
 #endif
 	{
-		if( pMaterialProp->dwID != ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) 
+		if( pMaterialProp->dwID != ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE )
 			&& pMaterialProp->dwID != ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 ) )
 		{
 			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// Not possible unless it is a die needed for piercing
 			return;
 		}
-		
+
 		if( IsUsableItem( pItemElem2 ) && pItemElem2->m_dwItemId != ITEM_INDEX( 10465, II_SYS_SYS_SCR_PIEPROT ) && pItemElem2->m_dwItemId != ITEM_INDEX( 25234, II_SYS_SYS_SCR_PIEPROT2 ))
 		{
 			pUser->AddDefinedText( TID_SBEVE_NOTUSEITEM );			// Not possible unless it is a commercial item
@@ -279,8 +279,8 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 	int nPersent = 0;
 	if( pItemElem1->GetProp()->dwID == ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE )
 		|| pItemElem1->GetProp()->dwID == ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 )
-#ifdef BARUNA_UPGRADE_SUIT_PIERCING 
-		|| pItemElem1->GetProp()->dwID == ITEM_INDEX( 25580, II_GEN_MAT_COSMOSTONE ) 
+#ifdef BARUNA_UPGRADE_SUIT_PIERCING
+		|| pItemElem1->GetProp()->dwID == ITEM_INDEX( 25580, II_GEN_MAT_COSMOSTONE )
 #endif
 		)
 		nPersent = GetSizeProb( pItemElem0 );
@@ -296,14 +296,14 @@ void CItemUpgrade::OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DW
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 		pUser->AddDefinedText( TID_MMI_PIERCINGFAIL , "" );
-		
+
 		if( pItemElem2 == NULL )								// If a commercial item was not used
 			pUser->RemoveItem( dwId1, 1 );	// The piercing target item is deleted.\t\t\t
 	}
 	else
 	{	// Success\t\t\t
-		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );			
-		g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);			
+		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
+		g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 		pUser->UpdateItem( pItemElem0->m_dwObjId, UI_PIERCING_SIZE, pItemElem0->GetGeneralPiercingSize() + 1 );
 		pUser->AddDefinedText( TID_MMI_PIERCINGSUCCESS , "" );
 
@@ -350,7 +350,7 @@ int CItemUpgrade::GetSizeProb( FLItemElem* pItemElem )
 			return it->second;
 	}
 #endif
-	
+
 	// As a workaround... if IK3_SOCKETCARD2 is valid, weapon side...
 	if( pItemElem->IsPierceAble( IK3_SOCKETCARD2 ) )
 	{
@@ -372,7 +372,7 @@ void CItemUpgrade::OnPiercing( FLWSUser* pUser, DWORD dwItemId, DWORD dwSocketCa
 
 	PT_ITEM_SPEC pMainProp		= g_xSpecManager->GetSpecItem( pItemElem0->m_dwItemId );
 	PT_ITEM_SPEC pMaterialProp	= g_xSpecManager->GetSpecItem( pItemElem1->m_dwItemId );
-    if( pMainProp == NULL || pMaterialProp == NULL )
+	if( pMainProp == NULL || pMaterialProp == NULL )
 	{
 		return;
 	}
@@ -383,7 +383,7 @@ void CItemUpgrade::OnPiercing( FLWSUser* pUser, DWORD dwItemId, DWORD dwSocketCa
 		return;
 	}
 
-	if( pMainProp->IsBaruna() == TRUE 
+	if( pMainProp->IsBaruna() == TRUE
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
 && pMainProp->dwItemKind3 != IK3_SUIT
 #endif
@@ -398,7 +398,7 @@ void CItemUpgrade::OnPiercing( FLWSUser* pUser, DWORD dwItemId, DWORD dwSocketCa
 	{
 		pUser->AddDefinedText( TID_GAME_EQUIPPUT , "" );
 		return;
-	}			
+	}
 
 	// Check whether the item the card goes into can be pierced
 	if( !pItemElem0->IsPierceAble() )
@@ -410,8 +410,8 @@ void CItemUpgrade::OnPiercing( FLWSUser* pUser, DWORD dwItemId, DWORD dwSocketCa
 	//  Cannot pierce if not IK3_SOCKETCARD?
 	if( !pItemElem0->IsPierceAble( pMaterialProp->dwItemKind3 ) )
 	{
-		pUser->AddDefinedText( TID_UPGRADE_ERROR_WRONGUPLEVEL , "" );			
-		return;					
+		pUser->AddDefinedText( TID_UPGRADE_ERROR_WRONGUPLEVEL , "" );
+		return;
 	}
 
 	// Compare the total pierced count with the total count.
@@ -474,7 +474,7 @@ void CItemUpgrade::OnPiercingRemove( FLWSUser* pUser, DWORD objId1, DWORD objId2
 		return;
 	}
 
-	if( pItemSpec->IsBaruna() == TRUE 
+	if( pItemSpec->IsBaruna() == TRUE
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
 && pItemSpec->dwItemKind3 != IK3_SUIT
 #endif
@@ -593,10 +593,10 @@ void	CItemUpgrade::OnEnchant( FLWSUser* pUser, FLItemElem* pItemMain, FLItemElem
 	{
 		return;
 	}
-	
+
 	switch( pItemMaterial->GetProp()->dwItemKind3 )
 	{
-		case IK3_ELECARD:	
+		case IK3_ELECARD:
 			EnchantAttribute( pUser, pItemMain, pItemMaterial );
 			break;
 
@@ -660,7 +660,7 @@ BYTE	CItemUpgrade::OnSmeltSafety( FLWSUser* pUser, FLItemElem* pItemMain, FLItem
 		// When it is an attribute card
 		case IK3_ELECARD:
 			return SmeltSafetyAttribute( pUser, pItemMain, pItemMaterial, pItemProtScr, pItemSmeltScr );
-		
+
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 		case IK3_SMELT_COSTUME_MATERIAL:
 			return SmeltSafetyCostume( pUser, pItemMain, pItemMaterial, pItemProtScr );
@@ -699,7 +699,7 @@ BYTE	CItemUpgrade::SmeltSafetyNormal( FLWSUser* pUser, FLItemElem* pItemMain, FL
 			return prj.m_UltimateWeapon.SmeltSafetyUltimate( pUser, pItemMain, pItemMaterial, pItemProtScr );
 #ifdef BARUNA_UPGRADE_SMELT_SAFETY
 		case ITEM_INDEX( 7049, II_GEN_MAT_OPERCID ):
-			return SmeltSafetyBarunaGeneral( pUser, pItemMain, pItemMaterial, pItemProtScr);		
+			return SmeltSafetyBarunaGeneral( pUser, pItemMain, pItemMaterial, pItemProtScr);
 #endif
 		default:
 			break;
@@ -732,7 +732,7 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 	{
 		return 0;
 	}
-	
+
 	//\tReturn if it is an Ultimate Weapon or not a normal protection scroll
 	if( pMainProp->dwReferStat1 == WEAPON_ULTIMATE || pProtScrProp->dwID != ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) )
 	{
@@ -747,16 +747,16 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 	}
 
 #endif // __ENCHANT_BARUNA16
-	
+
 	//\tReturn when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= GetMaxGeneralEnchantSize() )
 	{
 		return 3;
 	}
-	
+
 	// Success percent in units of 1000
 	int nPercent = GetGeneralEnchantProb( pItemMain->GetAbilityOption() );
-	
+
 	//\tIf a refining scroll was used
 	if( pItemSmeltScr != NULL )
 	{
@@ -804,10 +804,10 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 	{
 		// Output failure message
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
-		
+
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
-		
+
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "F" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
@@ -817,10 +817,10 @@ BYTE	CItemUpgrade::SmeltSafetyGeneral( FLWSUser* pUser, FLItemElem* pItemMain, F
 	{
 		// Success
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
-		
+
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
-		
+
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_AO,  pItemMain->GetAbilityOption() + 1 );
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "H" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
@@ -862,21 +862,21 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 	{
 		return 0;
 	}
-	
+
 	//\tReturn if it is an Ultimate Weapon or not a normal protection scroll
 	if( pMainProp->dwReferStat1 == WEAPON_ULTIMATE || (pProtScrProp->dwItemKind3 != IK3_BARUNA_PROTECTION && pProtScrProp->dwItemKind3 != IK3_BARUNA_PROTECTION_KEEP))
 	{
 		return 0;
 	}
 
-	
+
 	//\tReturn when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= GetMaxBarunaGeneralEnchantSize(pMainProp->dwItemKind1) )
 	{
 		return 3;
 	}
 
-	
+
 	bool bMinusProtect		= false;
 	int nProtectionResult = g_xUseActiveItem->OnDoUseActiveItem( pUser, pItemProtScr, pItemMain );
 
@@ -906,10 +906,10 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 	{
 		// Success
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
-		
+
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
-		
+
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_AO,  pItemMain->GetAbilityOption() + 1 );
 #ifdef BARUNA_UPGRADE_ENHANCEMENT_GEM
 		if( pMainProp->dwItemKind1 == IK1_WEAPON && (nAbilityOption + 1) >= 12 )
@@ -926,10 +926,10 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 	{
 		// Output failure message
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
-		
+
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
-		
+
 		g_DPSrvr.PutItemLog( pUser, "F", "BARUNA_SMELT_ENCHANT_FAIL", pItemMain );
 
 		dwResult = 2;
@@ -938,10 +938,10 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 	{
 		// Output failure message
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
-		
+
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
-		
+
 		if( bMinusProtect == true )
 		{
 			g_DPSrvr.PutItemLog( pUser, "F", "BARUNA_SMELT_ENCHANT_MINUS", pItemMain );
@@ -977,7 +977,7 @@ BYTE	CItemUpgrade::SmeltSafetyBarunaGeneral( FLWSUser* pUser, FLItemElem* pItemM
 	}
 
 	g_xBarunaUpgradeNpc->AddExpToBarunaNPC( pUser, IUTYPE_ENCHANT_GENERAL, nAbilityOption + 1, dwUpgradeResult );
-	
+
 	return (BYTE)dwResult;
 }
 #endif
@@ -1061,7 +1061,7 @@ BYTE	CItemUpgrade::SmeltSafetyAccessory(FLWSUser* pUser, FLItemElem* pItemMain, 
 	else	// Success
 	{
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
-			
+
 		if( pUser->IsMode( TRANSPARENT_MODE ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 
@@ -1095,7 +1095,7 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 	}
 #ifdef __ENCHANT_BARUNA16
 
-	if( pMainProp->IsBaruna() == TRUE 
+	if( pMainProp->IsBaruna() == TRUE
 #ifdef BARUNA_UPGRADE_SUIT_PIERCING
 && pMainProp->dwItemKind3 != IK3_SUIT
 #endif
@@ -1177,7 +1177,7 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 	g_dpDBClient.SendLogSMItemUse( "2", pUser, NULL, pProtScrProp );
 
 	pUser->RemoveItem( pItemProtScr->m_dwObjId, 1 );
-	
+
 	int nPercent = GetSizeProb( pItemMain );
 
 	if( nPercent < (int)( xRandom( 10000 ) ) )
@@ -1185,7 +1185,7 @@ BYTE	CItemUpgrade::SmeltSafetyPiercingSize(FLWSUser* pUser, FLItemElem* pItemMai
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
 		if( pUser->IsMode( TRANSPARENT_MODE ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
-		
+
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "!" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
@@ -1245,7 +1245,7 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 	}
 
 #endif // __ENCHANT_BARUNA16
-	
+
 	//\tReturn when the refine value exceeds the max
 	if( pItemMain->GetAbilityOption() >= GetMaxCostumeEnchantSize() )
 	{
@@ -1257,7 +1257,7 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 		return 0;
 	}
 
-	
+
 	// Success percent in units of 1000
 	int nPercent = GetCostumeEnchantProb( pItemMain->GetAbilityOption() );
 
@@ -1284,10 +1284,10 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 	{
 		// Output failure message
 		pUser->AddPlaySound( SND_INF_UPGRADEFAIL );
-		
+
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1715, XI_INT_FAIL ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
-		
+
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "F" );
 		g_DPSrvr.OnLogItem( aLogItem, pItemMain, pItemMain->m_nItemNum );
 
@@ -1297,10 +1297,10 @@ BYTE	CItemUpgrade::SmeltSafetyCostume(FLWSUser* pUser, FLItemElem* pItemMain, FL
 	{
 		// Success
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
-		
+
 		if((pUser->IsMode( TRANSPARENT_MODE ) ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z );
-		
+
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_AO,  pItemMain->GetAbilityOption() + 1 );
 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
@@ -1376,7 +1376,7 @@ void	CItemUpgrade::RefineAccessory( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 	{
 		pUser->AddDefinedText( TID_UPGRADE_SUCCEEFUL );
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
-			
+
 		if( pUser->IsMode( TRANSPARENT_MODE ) == 0)
 			g_xWSUserManager->AddCreateSfxObj( (CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 
@@ -1449,7 +1449,7 @@ void	CItemUpgrade::RefineCollector( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 		pUser->AddDefinedText( TID_GAME_MAX_COLLECTOR_LEVEL );
 		return;
 	}
-	
+
 	int nProb	= pProperty->GetEnchantProbability( pItemMain->GetAbilityOption() );
 	if( nProb == 0 )
 		return;
@@ -1640,14 +1640,14 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 	}
 
 	if( pMaterialProp->dwID != ITEM_INDEX( 2035, II_GEN_MAT_ORICHALCUM01 )
-		&& pMaterialProp->dwID != ITEM_INDEX( 2082, II_GEN_MAT_ORICHALCUM01_1 ) 
+		&& pMaterialProp->dwID != ITEM_INDEX( 2082, II_GEN_MAT_ORICHALCUM01_1 )
 #ifdef ENCHANT_ABSOLUTE
-		&& pMaterialProp->dwID != ITEM_INDEX( 25435, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE06 ) 
-		&& pMaterialProp->dwID != ITEM_INDEX( 25436, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE07 ) 
-		&& pMaterialProp->dwID != ITEM_INDEX( 25437, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE08 ) 
-		&& pMaterialProp->dwID != ITEM_INDEX( 25438, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE09 ) 
-		&& pMaterialProp->dwID != ITEM_INDEX( 25439, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE10 ) 
-#endif		
+		&& pMaterialProp->dwID != ITEM_INDEX( 25435, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE06 )
+		&& pMaterialProp->dwID != ITEM_INDEX( 25436, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE07 )
+		&& pMaterialProp->dwID != ITEM_INDEX( 25437, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE08 )
+		&& pMaterialProp->dwID != ITEM_INDEX( 25438, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE09 )
+		&& pMaterialProp->dwID != ITEM_INDEX( 25439, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE10 )
+#endif
 		)
 	{
 		pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
@@ -1683,13 +1683,13 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 
 	if( !FLItemElem::IsDiceRefineryAble( pMainProp ) )
 	{
-		pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );			
-		return;								
+		pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
+		return;
 	}
 
 	if( *pAbilityOption >= GetMaxGeneralEnchantSize() )
 	{
-		pUser->AddDefinedText( TID_UPGRADE_MAXOVER );			
+		pUser->AddDefinedText( TID_UPGRADE_MAXOVER );
 		return;
 	}
 
@@ -1713,16 +1713,16 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 
 	// Normal refine
 	nPercent += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pItemMain, IK3_GENERAL_ENCHANT_RATE, true );
-	
+
 	// Normal + attribute refine
 	nPercent += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pItemMain, IK3_GEN_ATT_ENCHANT_RATE, true );
-	
+
 	if( pMainProp->dwItemKind1 == IK1_WEAPON )
 	{
 		// Normal weapon refine
 		nPercent += g_xApplyItemEffect->GetAdjValueGeneralEnchantRateBuff( pUser, pItemMain, IK3_GENERAL_WEAPON_ENCHANT_RATE, true );
 	}
-	
+
 	int nEnchantAbsoluteOption = 0;
 #ifdef ENCHANT_ABSOLUTE
 	if( pMaterialProp->dwID >= ITEM_INDEX( 25435, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE06 ) && pMaterialProp->dwID <= ITEM_INDEX( 25439, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE10 ))
@@ -1732,13 +1732,13 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 		// Ex) If the material item is a +7 absolute enhancement scroll -> 25434 - 25433 + 6 = 7
 		nEnchantAbsoluteOption = pMaterialProp->dwID - ITEM_INDEX( 25435, II_SYS_SYS_SCR_ENCHANT_ABSOLUTE06 ) + 6;
 	}
-	
 
-#endif	
 
-// 
+#endif
 
-// 
+//
+
+//
 
 	// Get the probability from that item's attribute and normal level.
 	if( (int)( xRandom( 10000 ) ) > nPercent )
@@ -1792,14 +1792,14 @@ void	CItemUpgrade::EnchantGeneral( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 int		CItemUpgrade::GetGeneralEnchantProb( int nAbilityOption )
 {
 	int nProb = 0;
-	
+
 	std::map<int, int>::iterator it = m_mapGeneralEnchant.find( nAbilityOption + 1 );
 	if( it != m_mapGeneralEnchant.end() )
 		nProb = it->second;
 
 	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR && nAbilityOption >= 3 )	// From refine 4, probability reduced by 10% (overseas only)
 		nProb = static_cast<int>(static_cast<float>(nProb) * 0.9f);
-	
+
 	return nProb;
 }
 
@@ -1836,7 +1836,7 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 
 	if( *pAbilityOption >= GetMaxCostumeEnchantSize() )
 	{
-		pUser->AddDefinedText( TID_UPGRADE_MAXOVER );			
+		pUser->AddDefinedText( TID_UPGRADE_MAXOVER );
 		return;
 	}
 
@@ -1875,9 +1875,9 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 	//
 	//\t// Normal weapon refine
 
-// 
+//
 
-// 
+//
 
 	// Get the probability from that item's attribute and normal level.
 	if( (int)( xRandom( 10000 ) ) > nPercent )
@@ -1916,7 +1916,7 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 
 		pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_AO,  pItemMain->GetAbilityOption()+1 );
 
-		
+
 		// Jewel combination
 		if( pItemMain->GetAbilityOption() > 6 )
 			pUser->UpdateItem( (BYTE)pItemMain->m_dwObjId, UI_ULTIMATE_PIERCING_SIZE, pItemMain->GetAbilityOption() - 6 );
@@ -1935,11 +1935,11 @@ void	CItemUpgrade::EnchantCostume( FLWSUser* pUser, FLItemElem* pItemMain, FLIte
 int		CItemUpgrade::GetCostumeEnchantProb( int nAbilityOption )
 {
 	int nProb = 0;
-	
+
 	std::map<int, int>::iterator it = m_mapCostumeEnchant.find( nAbilityOption + 1 );
 	if( it != m_mapCostumeEnchant.end() )
 		nProb = it->second;
-	
+
 	return nProb;
 }
 #endif
@@ -1973,7 +1973,7 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 	{
 		if( pItemMain->m_byItemResist != pMaterialProp->eItemType )
 		{
-			pUser->AddDefinedText( TID_UPGRADE_ERROR_TWOELEMENT );								
+			pUser->AddDefinedText( TID_UPGRADE_ERROR_TWOELEMENT );
 			return;
 		}
 	}
@@ -1981,7 +1981,7 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 	if( !FLItemElem::IsEleRefineryAble( pMainProp ) )
 	{
 		pUser->AddDefinedText( TID_GAME_NOTEQUALITEM );
-		return;								
+		return;
 	}
 
 	if( pMainProp->IsUpgradeAble( IUTYPE_ENCHANT_ATTRIBUTE ) == FALSE )
@@ -1995,14 +1995,14 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 
 	if( pMaterialProp->dwID != dwReqCard )
 	{
-		pUser->AddDefinedText( TID_UPGRADE_ERROR_WRONGUPLEVEL );			
-		return;					
+		pUser->AddDefinedText( TID_UPGRADE_ERROR_WRONGUPLEVEL );
+		return;
 	}
 
 	// Stop if it exceeds the max value
 	if( *pAbilityOption >= GetMaxAttributeEnchantSize() )
 	{
-		pUser->AddDefinedText( TID_UPGRADE_MAXOVER );			
+		pUser->AddDefinedText( TID_UPGRADE_MAXOVER );
 		return;
 	}
 	// Success percent in units of 10000
@@ -2025,7 +2025,7 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 	}
 
 	nPercent += g_xApplyItemEffect->GetAdjValueAttributeEnchantRateBuff( pUser, pItemMain, IK3_GEN_ATT_ENCHANT_RATE, true );
-	
+
 	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 ) ) )	// Attribute refining scroll
 	{
 		if( *pAbilityOption < 10 )
@@ -2035,7 +2035,7 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 		}
 	}
 
-// 
+//
 
 	// Get the probability from that item's attribute and normal level.
 	if( (int)( xRandom( 10000 ) ) > nPercent )
@@ -2088,7 +2088,7 @@ void	CItemUpgrade::EnchantAttribute( FLWSUser* pUser, FLItemElem* pItemMain, FLI
 void CItemUpgrade::ChangeAttribute( FLWSUser* pUser, OBJID dwTargetItem, OBJID dwUseItem , SAI79::ePropType nAttribute )
 {
 	FLItemElem* pTargetItemElem	= pUser->m_Inventory.GetAtId( dwTargetItem );
-	FLItemElem* pUseItemElem = pUser->m_Inventory.GetAtId( dwUseItem );		
+	FLItemElem* pUseItemElem = pUser->m_Inventory.GetAtId( dwUseItem );
 
 	if( pUser->m_vtInfo.GetOther() )	// If there is a trading partner?
 		return;
@@ -2104,7 +2104,7 @@ void CItemUpgrade::ChangeAttribute( FLWSUser* pUser, OBJID dwTargetItem, OBJID d
 		pUser->AddDefinedText( TID_GAME_EQUIPPUT , "" );
 		return;
 	}
-	
+
 	if( pTargetItemElem->GetProp() == NULL )
 	{
 		return;
@@ -2128,7 +2128,7 @@ void CItemUpgrade::ChangeAttribute( FLWSUser* pUser, OBJID dwTargetItem, OBJID d
 		pUser->AddDefinedText( TID_GAME_NOCHANGE_SAME_ATTRIBUTE );
 		return;
 	}
-	
+
 	if( (pTargetItemElem->m_byItemResist != SAI79::NO_PROP) && (pTargetItemElem->m_nResistAbilityOption > 0) )
 	{
 		pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
@@ -2145,7 +2145,7 @@ void CItemUpgrade::ChangeAttribute( FLWSUser* pUser, OBJID dwTargetItem, OBJID d
 		aLogItem.Gold2 = pUser->GetGold();
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "O" );
 		g_DPSrvr.OnLogItem( aLogItem, pTargetItemElem );
-		
+
 		FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "CHANGE_ATTRIBUTE_MATERIAL" );
 		g_DPSrvr.OnLogItem( aLogItem, pUseItemElem );
 		pUser->RemoveItem( dwUseItem, 1 );	// Delete paid item
@@ -2230,14 +2230,14 @@ __BARUNA_ENCHANT CItemUpgrade::GetBarunaEnchant( int nAbilityOption, DWORD dwIte
 	return barunaEnchant;
 }
 
-int		CItemUpgrade::GetMaxBarunaGeneralEnchantSize( DWORD dwItemKind1 ) 
+int		CItemUpgrade::GetMaxBarunaGeneralEnchantSize( DWORD dwItemKind1 )
 {
 	switch ( dwItemKind1 )
 	{
 		case IK1_WEAPON:
-			return m_mapBarunaWeaponEnchant.size(); 
+			return m_mapBarunaWeaponEnchant.size();
 		case IK1_ARMOR:
-			return m_mapBarunaArmorEnchant.size(); 
+			return m_mapBarunaArmorEnchant.size();
 	}
 
 	return 0;
@@ -2266,7 +2266,7 @@ DWORD CItemUpgrade::WhatEleCard( DWORD dwItemType )
 
 void CItemUpgrade::OnItemTransy( FLWSUser* pUser, OBJID objidTarget, OBJID objidTransy, DWORD dwChangeId, BOOL bCash )
 {
-	FLItemElem* pItemElemTarget = pUser->m_Inventory.GetAtId( objidTarget );	
+	FLItemElem* pItemElemTarget = pUser->m_Inventory.GetAtId( objidTarget );
 	if( !IsUsableItem( pItemElemTarget ) )
 		return;
 
@@ -2292,7 +2292,7 @@ void CItemUpgrade::OnItemTransy( FLWSUser* pUser, OBJID objidTarget, OBJID objid
 		// Check whether the material is a transy (ITM)
 		if( pItemElemTransy->GetProp()->dwID != ITEM_INDEX( 26204, II_CHR_SYS_SCR_ITEMTRANSY_A ) && pItemElemTransy->GetProp()->dwID != ITEM_INDEX( 26218, II_CHR_SYS_SCR_ITEMTRANSY_B ) )
 			return;
-		
+
 		// Level check
 		if( pItemElemTransy->GetProp()->dwID == ITEM_INDEX( 26204, II_CHR_SYS_SCR_ITEMTRANSY_A ) )
 		{
@@ -2307,7 +2307,7 @@ void CItemUpgrade::OnItemTransy( FLWSUser* pUser, OBJID objidTarget, OBJID objid
 
 		if( RunItemTransy( pUser, pItemElemTarget, dwChangeId ) )
 		{
-			g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemTransy, pItemElemTransy->GetProp(), "RemoveItem" );	
+			g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemTransy, pItemElemTransy->GetProp(), "RemoveItem" );
 			pUser->RemoveItem( objidTransy, 1 );		// Delete existing item material
 		}
 	}
@@ -2346,17 +2346,17 @@ BOOL CItemUpgrade::RunItemTransy( FLWSUser* pUser, FLItemElem* pItemElemTarget, 
 {
 	PT_ITEM_SPEC pItemProp = pItemElemTarget->GetProp();
 	PT_ITEM_SPEC pItemPropChange = g_xSpecManager->GetSpecItem( dwChangeId );
-	
+
 	// Check whether the conditions of the item to be changed are met.
-	if( !pItemProp || !pItemPropChange || pItemProp->dwID == pItemPropChange->dwID 
+	if( !pItemProp || !pItemPropChange || pItemProp->dwID == pItemPropChange->dwID
 		|| ( pItemProp->dwItemKind2 != IK2_ARMOR && pItemProp->dwItemKind2 != IK2_ARMORETC )
 		|| ( pItemProp->dwItemSex != SEX_MALE && pItemProp->dwItemSex != SEX_FEMALE )
 		|| ( pItemPropChange->dwItemKind2 != IK2_ARMOR && pItemPropChange->dwItemKind2 != IK2_ARMORETC )
 		|| ( pItemPropChange->dwItemSex != SEX_MALE && pItemPropChange->dwItemSex != SEX_FEMALE )
 		|| pItemProp->dwItemSex == pItemPropChange->dwItemSex
 		|| pItemProp->dwItemKind1 != pItemPropChange->dwItemKind1 || pItemProp->dwItemKind2 != pItemPropChange->dwItemKind2
-		|| pItemProp->dwItemKind3 != pItemPropChange->dwItemKind3 || pItemProp->dwItemJob != pItemPropChange->dwItemJob 
-		|| pItemProp->dwHanded != pItemPropChange->dwHanded || pItemProp->dwParts != pItemPropChange->dwParts  
+		|| pItemProp->dwItemKind3 != pItemPropChange->dwItemKind3 || pItemProp->dwItemJob != pItemPropChange->dwItemJob
+		|| pItemProp->dwHanded != pItemPropChange->dwHanded || pItemProp->dwParts != pItemPropChange->dwParts
 		|| pItemProp->dwItemLV != pItemPropChange->dwItemLV || pItemProp->dwAbilityMin != pItemPropChange->dwAbilityMin
 		|| pItemProp->dwAbilityMax != pItemPropChange->dwAbilityMax || pItemProp->fAttackSpeed != pItemPropChange->fAttackSpeed
 		)
@@ -2364,8 +2364,8 @@ BOOL CItemUpgrade::RunItemTransy( FLWSUser* pUser, FLItemElem* pItemElemTarget, 
 
 
 	// Item transy succeeded
-	pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );			
-	g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);			
+	pUser->AddPlaySound( SND_INF_UPGRADESUCCESS );
+	g_xWSUserManager->AddCreateSfxObj((CMover *)pUser, XI_INDEX( 1714, XI_INT_SUCCESS ), pUser->GetPos().x, pUser->GetPos().y, pUser->GetPos().z);
 
 	// Saving the Elem info of the existing item...
 	FLItemElem ItemElemSend;
@@ -2373,16 +2373,16 @@ BOOL CItemUpgrade::RunItemTransy( FLWSUser* pUser, FLItemElem* pItemElemTarget, 
 	ItemElemSend.m_dwItemId = pItemPropChange->dwID;
 	ItemElemSend.m_nHitPoint	= ( pItemPropChange->dwEndurance == -1 ) ? 0 : pItemPropChange->dwEndurance;//pItemPropChange->dwEndurance;\t\t// Durability 100%
 
-	g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemTarget, pItemElemTarget->GetProp(), "RemoveItem" );	
-	g_dpDBClient.SendLogSMItemUse( "1", pUser, &ItemElemSend, ItemElemSend.GetProp(), "CreateItem" );	
+	g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemTarget, pItemElemTarget->GetProp(), "RemoveItem" );
+	g_dpDBClient.SendLogSMItemUse( "1", pUser, &ItemElemSend, ItemElemSend.GetProp(), "CreateItem" );
 	pUser->AddDefinedText( TID_GAME_ITEM_TRANSY_SUCCESS, "\"%s\" \"%s\"", pItemElemTarget->GetProp()->szName, ItemElemSend.GetProp()->szName );
 
 	// Delete existing item material
 	pUser->RemoveItem( pItemElemTarget->m_dwObjId, 1 );
-	
+
 	// Give new item
 	pUser->CreateItem( &ItemElemSend );
-	
+
 	return TRUE;
 }
 
@@ -2396,7 +2396,7 @@ void CItemUpgrade::PetVisSize( FLWSUser* pUser, OBJID objIdMaterial )
 
 	if( !IsUsableItem( pItemElemPet ) || !pItemElemPet->IsVisPet() )
 	{
-		pUser->AddDefinedText( TID_GAME_BUFFPET_NOSUMMON02 );	
+		pUser->AddDefinedText( TID_GAME_BUFFPET_NOSUMMON02 );
 		return;
 	}
 
@@ -2412,10 +2412,10 @@ void CItemUpgrade::PetVisSize( FLWSUser* pUser, OBJID objIdMaterial )
 		pUser->AddDefinedText( TID_GAME_BUFFPET_EXPANSION );
 		return;
 	}
-		
+
 	g_DPSrvr.PutItemLog( pUser, "!", "VIS_SLOT_MATERIAL", pItemElemMaterial );
 	if( pItemElemMaterial->m_bCharged )
-		g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemMaterial, pItemElemMaterial->GetProp() );	
+		g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemMaterial, pItemElemMaterial->GetProp() );
 	pUser->UpdateItem( pItemElemPet->m_dwObjId, UI_PETVIS_SIZE, pItemElemPet->GetGeneralPiercingSize() + 1 );
 	g_DPSrvr.PutItemLog( pUser, "#", "VIS_SLOT_SIZE", pItemElemPet );
 	pUser->RemoveItem( objIdMaterial, 1 );
@@ -2434,7 +2434,7 @@ void CItemUpgrade::SetPetVisItem( FLWSUser* pUser, OBJID objIdVis )
 		pUser->AddDefinedText( TID_GAME_BUFFPET_NOSUMMON01 );
 		return;
 	}
-		
+
 	if( !IsUsableItem( pItemElemVis ) )
 		return;
 
@@ -2471,12 +2471,12 @@ void CItemUpgrade::SetPetVisItem( FLWSUser* pUser, OBJID objIdVis )
 		return;
 	}
 
-	
+
 	pUser->ResetPetVisDST( pItemElemPet );
 	pUser->UpdateItem( pItemElemPet->m_dwObjId, UI_PETVIS_ITEM, MAKELONG( nFirstEmptySlot, pItemElemVis->m_dwItemId ), pVisProp->dwAbilityMin );
 	PutPetVisItemLog( pUser, "!", "VIS_MATERIAL", pItemElemPet, nFirstEmptySlot );
 	if( pItemElemVis->m_bCharged )		// Commercial item log
-		g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemVis, pVisProp );		
+		g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElemVis, pVisProp );
 	g_DPSrvr.PutItemLog( pUser, "$", "VIS_PIERCING", pItemElemPet );
 	pUser->RemoveItem( objIdVis, 1 );
 	pUser->SetPetVisDST( pItemElemPet );
@@ -2531,7 +2531,7 @@ void CItemUpgrade::SwapVis( FLWSUser* pUser, int nPos1, int nPos2 )
 	FLItemElem* pItemElemPet = pUser->GetVisPetItem();
 	if( !IsUsableItem( pItemElemPet ) )
 		return;
-	
+
 	pUser->UpdateItem( (BYTE)( pItemElemPet->m_dwObjId ), UI_PETVIS_ITEMSWAP, MAKELONG( nPos1, nPos2 ) );
 }
 
@@ -2567,7 +2567,7 @@ void CItemUpgrade::TransFormVisPet( FLWSUser* pUser, OBJID objIdMaterial )
 					pUser->AddDefinedText( TID_GAME_PET_TRAN_FAILURE );
 					return;
 				}
-								
+
 				if( pItemMaterial->m_bCharged )		// Commercial item log
 					g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemMaterial, pItemMaterial->GetProp() );
 				pUser->RemoveItem( objIdMaterial, 1 );
@@ -2582,4 +2582,3 @@ void CItemUpgrade::TransFormVisPet( FLWSUser* pUser, OBJID objIdMaterial )
 		pUser->AddDefinedText( TID_GAME_PET_TRAN_FAILURE );
 	}
 }
-

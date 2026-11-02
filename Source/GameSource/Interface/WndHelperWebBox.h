@@ -5,8 +5,8 @@
 class CWndHelperWebBox : public CWndNeuz
 {
 public:
-	enum 
-	{ 
+	enum
+	{
 		TASKBAR_HEIGHT = 48,
 	};
 

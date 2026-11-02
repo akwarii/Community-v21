@@ -11,5 +11,3 @@ Copyright (c) 1997-2000 John Robbins -- All rights reserved.
 #include <crtdbg.h>
 
 #endif      // _MSJDBG_H
-
-

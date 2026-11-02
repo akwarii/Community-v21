@@ -99,7 +99,7 @@ void CMover::SetDestPos( const D3DXVECTOR3 & vDestPos, bool bForward, BOOL fTran
 	ClearDestObj();
 
 #ifdef __CLIENT
-	if( IsActiveMover() && fTransfer ) 
+	if( IsActiveMover() && fTransfer )
 	{
 		g_DPlay.PutPlayerDestPos( vDestPos, bForward );
 	}
@@ -114,7 +114,7 @@ void CMover::SetDestPos( CShip *pIAObj, const D3DXVECTOR3 &vDestPos )
 		return;
 
 	m_pIADestPos = pIAObj;
-	
+
 	D3DXMATRIX mTrans, mInvIA, mLocal;
 	D3DXMatrixTranslation( &mTrans, vDestPos.x, vDestPos.y, vDestPos.z );		// Convert world coordinates to a matrix
 	D3DXMatrixInverse( &mInvIA, NULL, pIAObj->GetMatrixWorldPtr() );			// Inverse matrix of IAObj.
@@ -124,7 +124,7 @@ void CMover::SetDestPos( CShip *pIAObj, const D3DXVECTOR3 &vDestPos )
 	vLocal.x = mLocal._41;
 	vLocal.y = mLocal._42;
 	vLocal.z = mLocal._43;
-	
+
 	SetDestPos( vLocal, true, FALSE );	// do not transfer
 
 #ifdef __CLIENT
@@ -178,28 +178,28 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 	if( pSkill == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s skill(%d) not found" ), m_szName, nSkillIdx );
-		return 0;	// 
+		return 0;	//
 	}
 
 	SkillProp* pSkillProp = pSkill->GetProp();
 	if( pSkillProp == NULL )		// Get the property of the skill taken from the JobSkill list.
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s. skill(%d) property not found" ), m_szName, pSkill->dwSkill );
-		return 0;	// 
+		return 0;	//
 	}
-	
+
 	if( IsPlayer() && IsStateMode( STATE_BASEMOTION_MODE ) )	// Prohibited while casting (preparation time).
 	{
 	#ifdef __CLIENT
 		g_DPlay.SendStateModeCancel( STATE_BASEMOTION_MODE, STATEMODE_BASEMOTION_CANCEL );
-	#endif 
-		return 0;		
+	#endif
+		return 0;
 	}
 
 	// Reach range - how close one must get. In meters
-	float	fArrivalRange = 0.0f;		
+	float	fArrivalRange = 0.0f;
 	fArrivalRange = GetAttackRange( pSkillProp->dwAttackRange );
-	
+
 	switch( pSkillProp->dwUseChance )
 	{
 	case WUI_NOW:	// Used on oneself regardless of targeting.
@@ -222,11 +222,11 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 	case WUI_TARGETCURSORPTZ:
 		{
 			idTarget = GetId();
-			
+
 			CRect rect;
 			D3DXVECTOR3 vPos;
 			CWndWorld* pWndWorld;
-			
+
 			pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 
 			rect = pWndWorld->GetClientRect();
@@ -243,17 +243,17 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 					FLERROR_LOG( PROGRAM_NAME, _T( "%s. No property for add skill (%d)." ), m_szName, nSkillIdx );
 					return 0;	// property not found
 				}
-				
+
 				FLOAT	fDist;
 				FLOAT	fMaxDistSq;
 				D3DXVECTOR3	vDist;
 				fMaxDistSq  = (float)pAddSkillProp->dwSkillRange;
 				fMaxDistSq *= fMaxDistSq;
 				vDist = vPos - GetPos();
-				fDist = D3DXVec3LengthSq( &vDist );	
+				fDist = D3DXVec3LengthSq( &vDist );
 
 				SetAngle( GetDegree(vPos, GetPos()) );		// Turn toward the target.
-				
+
 				// If the teleport destination is far, change it to the distance for the current skill
 				if( fDist > fMaxDistSq )
 				{
@@ -268,13 +268,13 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 					// If the spot changed to the skill distance is unreachable, look for a reachable area.
 					int nAttr = GetWorld()->GetHeightAttribute( vPos.x, vPos.z );
 
-					if( nAttr != HATTR_NONE ) 
+					if( nAttr != HATTR_NONE )
 					{
 						while( nAttr != HATTR_NONE )
 						{
 							if( nAttr == HATTR_NOFLY )
 								break;
-							
+
 							fLength -= 1.0f; // Calculate while shrinking by 1 meter at a time.
 							vPos  = GetPos() + (vDirNor * fLength);
 							nAttr = GetWorld()->GetHeightAttribute( vPos.x, vPos.z );
@@ -289,9 +289,9 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 								break;
 							}
 						}
-						
+
 						// Shrink once more
-						fLength -= 1.0f; 
+						fLength -= 1.0f;
 						vPos = GetPos() + (vDirNor * fLength);
 
 						// The shrunk spot may be an unreachable area.
@@ -318,7 +318,7 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 
 						fLength -= 1.0f;
 						vPos = GetPos() + (vDirNor * fLength);
-						
+
 						nAttr = GetWorld()->GetHeightAttribute( vPos.x, vPos.z );
 
 						// If movement is blocked both in front of and behind the character, keep calculating and moving until the rear is no longer blocked
@@ -360,15 +360,15 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 	}
 
 	// Check only when used on others...
-	if( idTarget != GetId() )		
+	if( idTarget != GetId() )
 	{
 		CMover *pTarget = prj.GetMover( idTarget );
 		if( IsValidObj(pTarget) )
 		{
-			if( pSkillProp->IsDebuff() == TRUE )	// A harmful skill 
+			if( pSkillProp->IsDebuff() == TRUE )	// A harmful skill
 				if( IsAttackAble(pTarget) == FALSE )	// Cannot be used if attacking is not allowed.
 					return 0;
-				
+
 			if( pSkill->dwSkill == SKILL_INDEX( 45, SI_ASS_HEAL_RESURRECTION ) )	// When resurrection is used
 			{
 				if( pTarget->IsNPC() || pTarget->IsDie() == FALSE )		// Cancel if the target is an NPC or is not dead
@@ -419,7 +419,7 @@ int	CMover::CMD_SetUseSkill( OBJID idTarget, int nSkillIdx, SKILLUSETYPE sutType
 		SetDestObj( idTarget, fArrivalRange, TRUE );		// Set idTarget as the move target.
 #endif // __WORLDSERVER
 	}
-	
+
 	ClearActParam();
 	SetCmd( OBJACT_USESKILL, nSkillIdx, idTarget, sutType );		// Set the command to run when in range.
 	FLTRACE_LOG( PROGRAM_NAME, _T( ") CMD_SetUseSkill" ) );
@@ -435,15 +435,15 @@ void	CMover::CMD_SetMeleeAttack( OBJID idTarget, FLOAT fRange )
 	if( pProp->dwItemKind2 == IK2_TOOLS )			// Cannot attack while holding a tool.
 		return;
 
-	if( m_pActMover->IsActAttack() )	
+	if( m_pActMover->IsActAttack() )
 		return;
-	if( IsDie() )	
+	if( IsDie() )
 		return;										// Prohibited when dead.
 
 	// The yoyo is a melee attack but attacks from a slight distance. ( refers to property )
 	if( pProp->dwItemKind3 == IK3_YOYO )
 		fRange = GetAttackRange( pProp->dwAttackRange );
-	
+
 #ifdef __CLIENT
 	ClearActParam();
 	SetDestObj( idTarget, fRange );		// Set idTarget as the move target.
@@ -465,7 +465,7 @@ void	CMover::CMD_SetCollect( CObj *pObj )
 	if( m_pActMover->IsActJump() )		return;
 	if( m_pActMover->IsActDamage() )		return;
 	if( IsDie() )	return;		// Prohibited when dead.
-	
+
 	CMover *pTarget = (CMover *)pObj;
 	ClearActParam();
 	SetDestObj( pTarget->GetId(), 3.0f );		// Set idTarget as the move target.
@@ -482,24 +482,24 @@ void	CMover::CMD_SetRangeAttack( OBJID idTarget, int nPower )
 	if( m_pActMover->IsActAttack() )		// Cancel if already attacking.
 		return;
 
-	if( IsDie() )	
+	if( IsDie() )
 		return;								// Prohibited when dead.
-	
+
 	PT_ITEM_SPEC pItemProp = GetActiveHandItemProp();
-	if( pItemProp == NULL )		
+	if( pItemProp == NULL )
 		return;
-	
+
 	if( pItemProp->dwItemKind3 != IK3_BOW )	// Error if the held weapon is not a bow
 #ifdef __ADDWEAPON_CROSSBOW16
-		if( pItemProp->dwItemKind3 != IK3_CROSSBOW )	// Error if it is not a crossbow either 
+		if( pItemProp->dwItemKind3 != IK3_CROSSBOW )	// Error if it is not a crossbow either
 #endif //__ADDWEAPON_CROSSBOW16
 		return;
-	
+
 	if( IsBullet( pItemProp ) == FALSE )
 		return;
-	
+
 	ClearActParam();
-	SetDestObj( idTarget, GetAttackRange( pItemProp->dwAttackRange ), TRUE );		// Set the move target (idTarget) and its distance 
+	SetDestObj( idTarget, GetAttackRange( pItemProp->dwAttackRange ), TRUE );		// Set the move target (idTarget) and its distance
 	SetCmd( OBJACT_RANGE_ATTACK, idTarget, nPower, 0 );		// Set the command to run when in range.
 }
 
@@ -510,7 +510,7 @@ void	CMover::CMD_SetMagicAttack( OBJID idTarget, int nMagicPower )
 	if( m_pActMover->IsActAttack() )		// Cancel if already attacking.
 		return;
 	if( IsDie() )	return;		// Prohibited when dead.
-	
+
 	// Get the property of the wand in hand
 	// Calculate range
 	PT_ITEM_SPEC pItemProp = GetActiveHandItemProp();
@@ -518,10 +518,10 @@ void	CMover::CMD_SetMagicAttack( OBJID idTarget, int nMagicPower )
 
 	if( pItemProp->dwItemKind3 != IK3_WAND /*&& pItemProp->dwItemKind3 != IK3_STAFF*/ )	//Staff->ata2k	// Cancel if the held weapon is not a wand
 		return;
-	
+
 	// Reach range - how close one must get. In meters
 	float	fArrivalRange = GetAttackRange( AR_WAND );
-	
+
 	ClearActParam();
 	SetDestObj( idTarget, fArrivalRange );		// Set idTarget as the move target.
 	SetCmd( OBJACT_MAGIC_ATTACK, idTarget, nMagicPower );		// Set the command to run when in range.
@@ -544,7 +544,7 @@ void	CMover::CMD_SetUseItem( CCtrl *pCtrl )
 	if( m_pActMover->IsFly() ) {
 		return;
 	}
-	
+
 	ClearActParam();
 	SetDestObj( pCtrl );
 	SetCmd( OBJACT_USEITEM );		// Set the command to run when in range.
@@ -556,18 +556,16 @@ void	CMover::CMD_SetUseItem( CCtrl *pCtrl )
 
 
 											Mover act parameter
-											
+
 
 ----------------------------------------------------------------------------------------------------------*/
 
 void	CMover::SetActParam( OBJACT act, int nParam1, int nParam2, int nParam3, int nParam4, int nParam5 )
 {
-	m_oaAct = act;				
+	m_oaAct = act;
 	m_nAParam[0] = nParam1;		// Command parameter.
 	m_nAParam[1] = nParam2;
 	m_nAParam[2] = nParam3;
 	m_nAParam[3] = nParam4;		// Attack determination when not a skill( dwAtkFlag(AF_GENERIC, AF_MAGIC, AF_MISS, ... ) : replaces CActionMover::m_dwAtkFlags
 	m_nAParam[4] = nParam5;
 }
-
-

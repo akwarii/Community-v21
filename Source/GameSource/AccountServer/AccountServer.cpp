@@ -81,7 +81,7 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 
 	if (!g_xFlyffConfig->LoadFlyffConfig("config.ini"))
 		return false;
-	
+
 	LoadString(hInstance, IDS_APP_TITLE, szTitle, MAX_LOADSTRING);
 	LoadString(hInstance, IDC_ACCOUNTSERVER, szWindowClass, MAX_LOADSTRING);
 	MyRegisterClass(hInstance);
@@ -148,7 +148,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	if (!Script("AccountServer.ini"))
 		return false;
 
-	if (!CConnectionIPCheck::GetInstance()->Load("pmttd.ini")) 
+	if (!CConnectionIPCheck::GetInstance()->Load("pmttd.ini"))
 		FLWARNING_LOG(PROGRAM_NAME, _T("FAILED LOAD pmttd.ini"));
 	g_xASDBManager->CreateDbWorkers();
 
@@ -351,7 +351,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	PAINTSTRUCT ps;
 	HDC hdc;
 
-	switch (message) 
+	switch (message)
 	{
 		case WM_TIMER:
 			{
@@ -361,7 +361,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 					g_dpDbSrvr.SendPlayerCount();
 					break;
 				case IDT_PREVENT_EXCESS:
-					g_AccountMng.PreventExcess();	
+					g_AccountMng.PreventExcess();
 					break;
 				case IDT_TIME_CHECKADDR:
 					{
@@ -384,7 +384,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 			break;
 
 		case WM_COMMAND:
-			wmId    = LOWORD(wParam); 
+			wmId    = LOWORD(wParam);
 			// Parse the menu selections:
 			switch (wmId)
 			{
@@ -466,7 +466,7 @@ void ExitInstance( void )
 
 	g_AccountMng.Clear();
 	MEMPOOLER_DESTROY( CAccount );
-	
+
 	g_xASDBManager->CloseDbWorkers();
 
 	UninitializeNetLib();
@@ -494,7 +494,7 @@ BOOL CALLBACK ToggleDlgProc( HWND hDlg, UINT iMessage, WPARAM wParam, LPARAM /*l
 						dwParent	= atoi( lpString );
 						GetDlgItemText( hDlg, IDC_EDIT4, lpString, MAX_PATH );
 						dwID	= atoi( lpString );
-						
+
 						g_dpSrvr.RemoteServerConnectionMode( dwParent, dwID, true );
 
 						EndDialog( hDlg, 0 );
@@ -516,7 +516,7 @@ BOOL CALLBACK ToggleDlgProc( HWND hDlg, UINT iMessage, WPARAM wParam, LPARAM /*l
 						dwID	= atoi( lpString );
 
 						g_dpSrvr.RemoteServerConnectionMode( dwParent, dwID, false );
-						
+
 						EndDialog( hDlg, 0 );
 						return TRUE;
 					}
@@ -615,7 +615,7 @@ BOOL SetTimeDlg( HWND hDlg )
 	g_AccountMng.m_nDay		= nDay;
 	g_AccountMng.m_nHour	= nHour;
 	g_AccountMng.m_nMinute	= nMinute;
-	return TRUE;	
+	return TRUE;
 }
 
 BOOL CALLBACK SetTimeDlgProc( HWND hDlg, UINT iMessage, WPARAM wParam, LPARAM lParam )

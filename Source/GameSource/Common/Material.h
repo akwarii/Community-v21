@@ -20,7 +20,7 @@ class CTextureManager
 protected:
 //	LPDIRECT3DDEVICE9 m_pd3dDevice;        // The D3D rendering device
 	int		m_nMaxTexture;
-	
+
 public:
 	MATERIAL	m_pMaterial[ MAX_MATERIAL ];		// Holds all materials used in the game.
 	CTextureManager();
@@ -33,7 +33,7 @@ public:
 
 	D3DMATERIAL9			*GetMaterial( LPDIRECT3DDEVICE9 pd3dDevice, int nIdx );
 	LPDIRECT3DTEXTURE9		GetTexture( LPDIRECT3DDEVICE9 pd3dDevice, int nIdx );
-		
+
 	//D3DMATERIAL9			*GetMaterial( int nIdx ) { return &m_pMaterial[ nIdx ].m_Material; }
 	//LPDIRECT3DTEXTURE9		GetTexture( int nIdx ) { return m_pMaterial[ nIdx ].m_pTexture; }
 
@@ -44,4 +44,3 @@ extern CTextureManager		g_TextureMng;
 
 
 #endif
-

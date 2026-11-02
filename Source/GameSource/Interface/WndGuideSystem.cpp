@@ -41,7 +41,7 @@ CWndGuideSystem::~CWndGuideSystem()
 }
 
 BOOL CWndGuideSystem::Initialize( CWndBase* pWndParent, DWORD nType )
-{	
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUIDE, WBS_TOPMOST, CPoint( 0, 0 ), pWndParent );
 }
 
@@ -67,27 +67,27 @@ void CWndGuideSystem::OnDraw( C2DRender* p2DRender )
 	pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
 
 	pd3dDevice->SetRenderState( D3DRS_AMBIENT,  D3DCOLOR_ARGB( 255, 255,255,255) );
-	
+
 	CRect rect = GetClientRect();
 
-	// Viewport setting 
+	// Viewport setting
 	D3DVIEWPORT9 viewport;
 
-	// World 
+	// World
 	D3DXMATRIXA16 matWorld;
 	D3DXMATRIXA16 matScale;
 	D3DXMATRIXA16 matRot;
 	D3DXMATRIXA16 matTrans;
 
-	// Camera 
+	// Camera
 	D3DXMATRIX  matView;
 	D3DXVECTOR3 vecLookAt( 0.0f, 0.0f, 3.0f );
 	D3DXVECTOR3 vecPos(  0.0f, 0.7f, -5.5f );
-	
+
 	D3DXMatrixLookAtLH( &matView, &vecPos, &vecLookAt, FLTempAddr( D3DXVECTOR3(0.0f,1.0f,0.0f) ) );
-	
+
 	pd3dDevice->SetTransform( D3DTS_VIEW, &matView );
-	
+
 	{
 		D3DXMatrixIdentity(&matScale);
 		D3DXMatrixIdentity(&matTrans);
@@ -108,52 +108,52 @@ void CWndGuideSystem::OnDraw( C2DRender* p2DRender )
 		D3DXMATRIX matProj;
 		D3DXMatrixIdentity( &matProj );
 		FLOAT fAspect = ((FLOAT)viewport.Width) / (FLOAT)viewport.Height;
-/*		
+/*
 		D3DXMatrixPerspectiveFovLH( &matProj, D3DX_PI/4.0f, fAspect, CWorld::m_fNearPlane - 0.01f, CWorld::m_fFarPlane );
 		pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
-*/		
+*/
 		FLOAT fov = D3DX_PI/4.0f;
 		FLOAT h = cos(fov/2) / sin(fov/2);
 		FLOAT w = h * fAspect;
 		D3DXMatrixOrthoLH( &matProj, w, h, CWorld::m_fNearPlane - 0.01f, CWorld::m_fFarPlane );
 		pd3dDevice->SetTransform( D3DTS_PROJECTION, &matProj );
-		
+
 		D3DXMatrixScaling(&matScale, 2.8f, 2.8f, 2.8f);
-		
+
 		D3DXMatrixTranslation(&matTrans,0.0f,-0.8f,0.0f);
 
 		D3DXMatrixMultiply(&matWorld,&matWorld,&matScale);
 		D3DXMatrixMultiply(&matWorld, &matWorld, &matTrans );
 		pd3dDevice->SetTransform( D3DTS_WORLD, &matWorld );
 
-		// Rendering 
+		// Rendering
 		pd3dDevice->SetRenderState( D3DRS_FOGENABLE, FALSE );
 		pd3dDevice->SetRenderState( D3DRS_LIGHTING, FALSE );//m_bViewLight );
-		
+
 		::SetLight( FALSE );
 		::SetFog( FALSE );
 		SetDiffuse( 1.0f, 1.0f, 1.0f );
 		SetAmbient( 1.0f, 1.0f, 1.0f );
 
 		D3DXVECTOR4 vConst( 1.0f, 1.0f, 1.0f, 1.0f );
-		
-#ifdef __YENV	
+
+#ifdef __YENV
 		D3DXVECTOR3 vDir( 0.0f, 0.0f, 1.0f );
 		SetLightVec( vDir );
-	
+
 		g_Neuz.m_pEffect->SetVector( g_Neuz.m_hvFog, &vConst );
-#else //__YENV						
+#else //__YENV
 		pd3dDevice->SetVertexShaderConstantF( 95, (float*)&vConst, 1 );
 #endif //__YENV
-		
-		::SetTransformView( matView );		
+
+		::SetTransformView( matView );
 		::SetTransformProj( matProj );
 		m_pModel->Render( p2DRender->m_pd3dDevice, &matWorld );
 	}
-	
+
 	pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 	pd3dDevice->SetRenderState( D3DRS_CULLMODE, D3DCULL_NONE );
-}					
+}
 void CWndGuideSystem::PaintFrame( C2DRender* p2DRender )
 {
 }
@@ -205,23 +205,23 @@ void CWndGuideSystem::ChangeModel( int nJob )
 					m_pModel->LoadBone( "Mvr_AcrGuidepang.chr" );
 					m_pModel->LoadElement("Mvr_AcrGuidepang.o3d", 0 );
 				}
-				break;				
+				break;
 		}
 	}
-}	
+}
 
 void CWndGuideSystem::SetAni(int nJob, int nAniKind)
 {
 	if( m_pModel == NULL )
 		return;
-		
+
 	CString filename;
 	char* VagArry[3] = { "Mvr_Guidepang_Appear.ani", "Mvr_Guidepang_Default.ani", "Mvr_Guidepang_Disappear.ani"	};
 	char* MerArry[3] = { "Mvr_McGuidepang_appear.ani", "Mvr_McGuidepang_default.ani", "Mvr_McGuidepang_Disappear.ani"	};
 	char* AssArry[3] = { "Mvr_AsGuidepang_Appear.ani", "Mvr_AsGuidepang_Default.ani", "Mvr_AsGuidepang_Disappear.ani"	};
 	char* MagArry[3] = { "Mvr_MgGuidepang_Appear.ani", "Mvr_MgGuidepang_Dafault.ani", "Mvr_MgGuidepang_DisAppear.ani"	};
 	char* AcrArry[3] = { "Mvr_AcrGuidepang_Appear.ani", "Mvr_AcrGuidepang_Default.ani", "Mvr_AcrGuidepang_DisAppear.ani"	};
-	
+
 	switch( nJob )
 	{
 	default:
@@ -258,32 +258,32 @@ void CWndGuideSystem::SetAni(int nJob, int nAniKind)
 			filename = AcrArry[nAniKind];
 		}
 		break;
-		
+
 	}
-	
+
 	m_pModel->LoadMotion( filename );
-	
+
 	switch(nAniKind)
 	{
 	case ANI_INTRO:
 		{
 			m_pModel->SetMotionBlending( TRUE );
 			m_pModel->SetLoop( ANILOOP_CONT );
-			m_bAniState = ANI_INTRO;					
+			m_bAniState = ANI_INTRO;
 		}
 		break;
 	case ANI_IDLE:
 		{
 			m_pModel->SetMotionBlending( TRUE );
 			m_pModel->SetLoop( ANILOOP_LOOP );
-			m_bAniState = ANI_IDLE;	
+			m_bAniState = ANI_IDLE;
 		}
 		break;
 	case ANI_BYTE:
 		{
 			m_pModel->SetMotionBlending( TRUE );
 			m_pModel->SetLoop( ANILOOP_CONT );
-			m_bAniState = ANI_BYTE;	
+			m_bAniState = ANI_BYTE;
 		}
 		break;
 	}
@@ -303,61 +303,61 @@ void CWndInfoPang::OnInitialUpdate()
 }
 
 
-CWndInfoPang::~CWndInfoPang() 
-{ 
-} 
-void CWndInfoPang::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
+CWndInfoPang::~CWndInfoPang()
+{
+}
+void CWndInfoPang::OnDraw( C2DRender* p2DRender )
+{
+}
 
 // Calling this function for the first time opens the window.
-BOOL CWndInfoPang::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndInfoPang::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_INFOPANG, 0, CPoint( 0, 0 ), pWndParent );
 	SetVisible(FALSE);
 	return TRUE;
-} 
+}
 /*
-  Use when opening the window directly 
-BOOL CWndMap::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
-*/
-BOOL CWndInfoPang::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndInfoPang::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndInfoPang::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndInfoPang::OnRButtonUp( UINT nFlags, CPoint point ) 
-{ 
-	Destroy();
-} 
-void CWndInfoPang::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndInfoPang::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+  Use when opening the window directly
+BOOL CWndMap::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
+*/
+BOOL CWndInfoPang::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndInfoPang::OnSize( UINT nType, int cx, int cy ) \
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndInfoPang::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndInfoPang::OnRButtonUp( UINT nFlags, CPoint point )
+{
+	Destroy();
+}
+void CWndInfoPang::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndInfoPang::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 //================================================================================
 
 BOOL CWndGuideSystem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	CWndBase* pWndBase = (CWndBase*) pLResult;
-	
+
 	if( pWndBase->m_pParentWnd == &m_wndMenuPlace )
 	{
 		int nState = !m_wndMenuPlace.GetMenuState( nID, 0 );
@@ -367,16 +367,16 @@ BOOL CWndGuideSystem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		SetFocus();
 		switch( nID )
 		{
-		case 0: // Hide 
+		case 0: // Hide
 			{
 				if(g_pPlayer)
 					SetAni( g_pPlayer->GetJob(), ANI_BYTE );
-				
+
 				if( m_wndGuideText->m_VecGuideText.size() )
 					m_wndGuideText->m_bVisible = FALSE;
 
 				m_pWndTutorialView->SetVisible(FALSE);
-				
+
 			}
 			break;
 		// gmpbigsun( 20101202 ) : removed the view-guide menu
@@ -418,21 +418,21 @@ void CWndGuideSystem::OnInitialUpdate()
 
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rect = GetWindowRect();
-	int nWidth  = rect.Width(); 
-	int nHeight = rect.Height(); 
+	int nWidth  = rect.Width();
+	int nHeight = rect.Height();
 	int x = rectRoot.right - rect.Width();
-	int y = rectRoot.bottom - nHeight;	
+	int y = rectRoot.bottom - nHeight;
 
 	CPoint point( x, y );
 	Move( point );
-	
+
 	LoadGuide( MakePath( DIR_CLIENT, "Guide.inc" ) );
 	//*
 	//Output text window
 	SAFE_DELETE(m_wndGuideText);
 	m_wndGuideText = new CWndGuideTextMgr;
 	m_wndGuideText->Initialize( this );
-	
+
 	SAFE_DELETE(m_pWndTutorialView);
 	m_pWndTutorialView = new CWndTutorial;
 	m_pWndTutorialView->Initialize(this);
@@ -440,17 +440,17 @@ void CWndGuideSystem::OnInitialUpdate()
 
 	m_bIsGuideChart[0] = FALSE;
 	m_bIsGuideChart[1] = FALSE;
-	
+
 	m_dwTime = g_tmCurrent;
 
-	m_wndMenuPlace.CreateMenu( this );	
+	m_wndMenuPlace.CreateMenu( this );
 	m_wndMenuPlace.AppendMenu( 0, 0 , prj.GetText(TID_GAME_GUIDE_HIDE) );
 	m_wndMenuPlace.AppendMenu( 0, 1 , prj.GetText(TID_GAME_VIEW_TUTORIAL) );
 	m_wndMenuPlace.CheckMenuItem( 0, FALSE );
 	m_wndMenuPlace.CheckMenuItem( 1, FALSE );
 
 // gmpbigsun( 20101202 ) : removed the view-guide menu
-	
+
 	m_dwGuideLevel = 1;
 }
 
@@ -470,10 +470,10 @@ BOOL CWndGuideSystem::Process()
 
 	if( m_pModel == NULL )
 		return FALSE;
-	
+
 	// From here, Infopang model handling
 	m_pModel->FrameMove();
-	
+
 	if( m_pModel->IsEndFrame() )
 	{
 		if( m_bAniState == ANI_INTRO )
@@ -520,7 +520,7 @@ BOOL CWndGuideSystem::Process()
 			{
 				// If not the last, go to the next guide
 				++m_CurrentIter;
-				if(m_CurrentIter != m_mapGuide.end()) 
+				if(m_CurrentIter != m_mapGuide.end())
 				{
 					m_CurrentGuide = m_CurrentIter->second;
 					m_wndGuideText->AddGuideText(m_CurrentGuide);
@@ -534,7 +534,7 @@ BOOL CWndGuideSystem::Process()
 				}
 				else
 				{
-					
+
 					m_wndGuideText->SetVisible(FALSE);
 					g_Option.m_nTutorialLv = m_CurrentGuide.m_nLevel;
 					g_DPlay.SendTutorialState(g_Option.m_nTutorialLv);
@@ -560,7 +560,7 @@ BOOL CWndGuideSystem::PassToNext()
 		if(m_CurrentIter == m_mapGuide.end())
 		{
 			// If it is the last guide, finish processing
-			
+
 			m_wndGuideText->SetVisible(FALSE);
 			g_Option.m_nTutorialLv = m_CurrentGuide.m_nLevel;
 			g_DPlay.SendTutorialState(g_Option.m_nTutorialLv);
@@ -584,7 +584,7 @@ BOOL CWndGuideSystem::PassToNext()
 		{
 			// If not the last, go to the next guide
 			++m_CurrentIter;
-			if(m_CurrentIter != m_mapGuide.end()) 
+			if(m_CurrentIter != m_mapGuide.end())
 			{
 				m_CurrentGuide = m_CurrentIter->second;
 				m_wndGuideText->AddGuideText(m_CurrentGuide);
@@ -643,7 +643,7 @@ BOOL CWndGuideSystem::CheckCompletion(GUIDE_STRUCT Guide)
 			if(m_Condition.bIsClickOnLand) return TRUE;
 			break;
 
-		case MOVE_ON_KEY: 
+		case MOVE_ON_KEY:
 			if(m_Condition.bIsKeyMove) return TRUE;
 			break;
 		case OPEN_WINDOW:
@@ -665,7 +665,7 @@ BOOL CWndGuideSystem::LoadGuide( LPCTSTR lpszFileName )
 	GUIDE_STRUCT guidestruct;
 
 	script.tok = 0;
-	
+
 	while( script.tok != FINISHED )
 	{
 		guidestruct.init();
@@ -725,9 +725,9 @@ BOOL CWndGuideSystem::LoadGuide( LPCTSTR lpszFileName )
 		else
 			script.GetToken();
 	}
-	
+
 	m_bIsLoad = TRUE;
-	
+
 	return TRUE;
 }
 
@@ -755,7 +755,7 @@ void CWndGuideSystem::GuideStart(BOOL ischart)
 		}
 	}
 	else
-	{	
+	{
 		// Start the basic guide that runs sequentially
 		if(m_mapGuide.size())
 		{
@@ -766,7 +766,7 @@ void CWndGuideSystem::GuideStart(BOOL ischart)
 				m_CurrentIter = Iter;
 				m_bIsOrderedGuideEnd = false;
 				m_CurrentGuide = (Iter->second);
-				if(g_Option.m_nTutorialLv + 1 <= m_CurrentGuide.m_nLevel) 
+				if(g_Option.m_nTutorialLv + 1 <= m_CurrentGuide.m_nLevel)
 				{
 					m_wndGuideText->AddGuideText(m_CurrentGuide);
 					return;
@@ -777,7 +777,7 @@ void CWndGuideSystem::GuideStart(BOOL ischart)
 			SetVisible(FALSE);
 		}
 	}
-	
+
 }
 
 BOOL CWndGuideSystem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
@@ -789,7 +789,7 @@ BOOL CWndGuideSystem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 	SetFocus();
 	switch( nID )
 	{
-	case 0: // Hide 
+	case 0: // Hide
 		{
 			if(g_pPlayer)
 				SetAni( g_pPlayer->GetJob(), ANI_BYTE );
@@ -821,7 +821,7 @@ void CWndGuideSystem::OnLButtonUp( UINT nFlags, CPoint point )
 void CWndGuideSystem::OnLButtonDown( UINT nFlags, CPoint point )
 {
 	m_wndMenuPlace.SetVisible( FALSE );
-	
+
 	if( IsPickupSpace(point) )
 	{
 		m_bPickup = TRUE;
@@ -845,7 +845,7 @@ void CWndGuideSystem::OnRButtonDown( UINT nFlags, CPoint point )
 		m_wndMenuPlace.Move( CPoint( rect.left - m_wndMenuPlace.GetWindowRect().Width(), rect.top ) );
 
 	m_wndMenuPlace.SetVisible( !m_wndMenuPlace.IsVisible() );
-	m_wndMenuPlace.SetFocus();	
+	m_wndMenuPlace.SetFocus();
 }
 
 
@@ -863,24 +863,24 @@ void CWndGuideSystem::CreateGuideSelection()
 
 
 ////////////////////////////////////////////////////////////////////////////////////
-CWndGuideTextMgr::CWndGuideTextMgr() 
-{ 
+CWndGuideTextMgr::CWndGuideTextMgr()
+{
 	m_pTextureBG = NULL;
 	SetPutRegInfo( FALSE );
-} 
-CWndGuideTextMgr::~CWndGuideTextMgr() 
-{ 
-} 
-void CWndGuideTextMgr::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+CWndGuideTextMgr::~CWndGuideTextMgr()
+{
+}
+void CWndGuideTextMgr::OnDraw( C2DRender* p2DRender )
+{
 	CWndGuideSystem* pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
-	
+
 	if( !pWndGuide )
 		return;
-} 
-void CWndGuideTextMgr::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndGuideTextMgr::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	DelWndStyle(WBS_MOVE);
 	AddWndStyle(WBS_TOPMOST);
@@ -894,7 +894,7 @@ void CWndGuideTextMgr::OnInitialUpdate()
 
 	CWndButton* pWndButtonBack = (CWndButton*)GetDlgItem( WIDC_BACK );
 	FLERROR_ASSERT_LOG_RETURN_VOID( pWndButtonBack, _T("[Window Guide Text Manager] Window button pointer is invalid.") );
-	pWndButtonBack->SetVisible(FALSE);		
+	pWndButtonBack->SetVisible(FALSE);
 
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		pWndButtonBack->SetTitle( prj.GetText( TID_MMI_UIBUTTON_BUTTON01 ) );
@@ -919,32 +919,32 @@ void CWndGuideTextMgr::OnInitialUpdate()
 		pWndButtonClose->SetTitle( prj.GetText( TID_MMI_INFOPANGTIP_BUTTON02 ) );
 
 	m_nCurrentVector = 0;
-	m_VecGuideText.clear();	
+	m_VecGuideText.clear();
 
 	m_pTextureBG = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"GuideBG.tga" ), 0, TRUE );
-} 
+}
 
-BOOL CWndGuideTextMgr::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGuideTextMgr::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUIDE_TEXT, 0, CPoint( 0, 0 ), pWndParent );
-} 
-BOOL CWndGuideTextMgr::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+}
+BOOL CWndGuideTextMgr::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndGuideTextMgr::OnSize( UINT nType, int cx, int cy )
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndGuideTextMgr::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndGuideTextMgr::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndGuideTextMgr::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndGuideTextMgr::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 //sun: 12, tutorial improvements
-BOOL CWndGuideTextMgr::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndGuideTextMgr::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	GUIDE_STRUCT guide;
 	switch( nID )
 	{
@@ -960,7 +960,7 @@ BOOL CWndGuideTextMgr::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 
 					guide = m_VecGuideText[m_nCurrentVector];
 					_SetGuideText(guide);
-					
+
 					CWndWorld* pWndWorld = (CWndWorld*)GetWndBase( APP_WORLD );
 				}*/
 				CWndGuideSystem* pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
@@ -975,7 +975,7 @@ BOOL CWndGuideTextMgr::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		//default:
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 void CWndGuideTextMgr::PaintFrame( C2DRender* p2DRender )
@@ -985,7 +985,7 @@ void CWndGuideTextMgr::PaintFrame( C2DRender* p2DRender )
 BOOL CWndGuideTextMgr::OnEraseBkgnd( C2DRender* p2DRender )
 {
 	CWndGuideSystem* pWndGuide = (CWndGuideSystem*)GetWndBase( APP_GUIDE );
-	
+
 	if( !pWndGuide )
 		return FALSE;
 
@@ -995,7 +995,7 @@ BOOL CWndGuideTextMgr::OnEraseBkgnd( C2DRender* p2DRender )
 	p2DRender->m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
 	if(m_pTextureBG)
 		m_pTextureBG->Render( p2DRender, CPoint(8,0), CPoint( rect.right, rect.bottom ), 200 );
-	
+
 	return TRUE;
 }
 
@@ -1034,7 +1034,7 @@ void CWndGuideTextMgr::_SetGuideText(GUIDE_STRUCT guide, bool bIsNext)
 	{
 		pWndCloseButton->SetWndRect( m_rectCloseButton );
 	}
-	
+
 	m_bVisible = TRUE;
 
 	m_strHelpKey = guide.m_str;
@@ -1047,16 +1047,16 @@ void CWndGuideTextMgr::_SetGuideText(GUIDE_STRUCT guide, bool bIsNext)
 	CRect rect = pWndText->GetWndRect();
 
 	pWndText->m_string.Align( m_pFont );
-	
+
 	int nLine = pWndText->m_string.GetLineCount();
-	
+
 	if( nLine < 10 )
 	{
 		if( nLine < 8 )
 			nLine = 8;
 
 		CRect clientrect = GetWndRect();
-		
+
 		int ngap = rect.Height() - (nLine * 22);
 		clientrect.top += ngap;
 		SetWndRect(clientrect);
@@ -1080,7 +1080,7 @@ void CWndGuideTextMgr::_SetGuideText(GUIDE_STRUCT guide, bool bIsNext)
 		ptRect = pWndButton->GetWndRect();
 		ptRect.OffsetRect( 0, -ngap );
 		pWndButton->SetWndRect(ptRect);
-		
+
 		pWndText->m_wndScrollBar.m_bVisible = FALSE;
 	}
 	else
@@ -1105,9 +1105,9 @@ void CWndGuideTextMgr::_SetGuideText(GUIDE_STRUCT guide, bool bIsNext)
 	CPoint ptMove;
 
 	pWndGuide->m_bVisible = TRUE;
-	
+
 	CRect windowrect = GetWindowRect( TRUE );
-	
+
 	if( ptGuide.x > windowrect.Width() )
 		ptMove = ptGuide - CPoint( windowrect.Width(), 0 );
 	else
@@ -1115,10 +1115,10 @@ void CWndGuideTextMgr::_SetGuideText(GUIDE_STRUCT guide, bool bIsNext)
 
 	ptMove.y = rectGuide.bottom;
 	ptMove.y -= windowrect.Height();
-	
+
 	if( ptMove.y < 0 )
 		ptMove.y = rectGuide.top;
-	
+
 	Move( ptMove );
 }
 
@@ -1128,7 +1128,7 @@ void CWndGuideTextMgr::UpDate()
 	if( m_VecGuideText.size() )
 	{
 		m_bVisible = TRUE;
-		
+
 		GUIDE_STRUCT guide;
 		guide = m_VecGuideText[m_nCurrentVector];
 	}
@@ -1149,7 +1149,7 @@ CWndGuideSelection::~CWndGuideSelection()
 }
 
 BOOL CWndGuideSelection::Initialize( CWndBase* pWndParent, DWORD nType )
-{	
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUIDE_SELECTION, 0, CPoint( 0, 0 ), pWndParent );
 }
 BOOL CWndGuideSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
@@ -1186,7 +1186,7 @@ BOOL CWndGuideSelection::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 						if(g_pPlayer)
 							pWndGuide->SetAni( g_pPlayer->GetJob(), CWndGuideSystem::ANI_BYTE );
 					}
-									
+
 					Destroy();
 				}
 			}
@@ -1201,7 +1201,7 @@ void CWndGuideSelection::OnDraw( C2DRender* p2DRender )
 void CWndGuideSelection::OnInitialUpdate()
 {
 	CWndNeuz::OnInitialUpdate();
-	
+
 	m_wndTitleBar.SetVisible( FALSE );
 
 	CWndButton* pWndButton[3];
@@ -1212,7 +1212,7 @@ void CWndGuideSelection::OnInitialUpdate()
 	pWndButton[ 0 ]->SetCheck( TRUE );
 
 	*g_Option.m_pGuide = 0;
-	
+
 	MoveParentCenter();
 }
 BOOL CWndGuideSelection::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
@@ -1234,6 +1234,3 @@ void CWndGuideSelection::OnRButtonDown( UINT nFlags, CPoint point )
 }
 
 ////////////////////////////////////////////////////////////////////////////////////
-
-
-

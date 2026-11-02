@@ -70,7 +70,7 @@ bool	FLIniFile::IniReadInt( const TCHAR * pApp, const TCHAR *pKey, int & o_rOut 
 	TCHAR valueString[ MAX_PATH ] = { 0 };
 
 	const DWORD Ret = GetPrivateProfileString( pApp, pKey, NULL, valueString, _countof( valueString ), m_szFilePath );
-	
+
 	return	( Ret != 0 ) ? o_rOut = ::_ttoi( valueString ), true : false;
 }
 

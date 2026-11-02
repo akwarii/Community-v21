@@ -60,7 +60,7 @@ inline BOOL IsSkillAttack( DWORD dwAtkFlags )
 
 
 /////////////////////////////////////////////////////////////////////
-// CActionMover 
+// CActionMover
 /////////////////////////////////////////////////////////////////////
 class CActionMover : public CAction
 {
@@ -82,15 +82,15 @@ public:
 	float			m_fCurrentHeight;	// Height coordinate of where currently standing
 	FLOAT			m_fTurnAngle;
 	DWORD			m_idTarget;		// Target ID (multipurpose target)
-	int				m_nMotionEx;		
+	int				m_nMotionEx;
 	float			m_fDistance;
 	int				m_nShootCnt;	// Number of projectiles.  Fired once every ?? frames.
-	int				m_nMotionHitCount;	
+	int				m_nMotionHitCount;
 #ifdef __CLIENT
 	DWORD			m_dwCtrlMsg;	// Control message
 #endif
 #ifdef __WORLDSERVER
-	int				m_nDeadCnt;		
+	int				m_nDeadCnt;
 #endif
 
 private:
@@ -110,7 +110,7 @@ private:
 
 public:
 	virtual int		SendActMsg( OBJMSG dwMsg, int nParam1 = 0, int nParam2 = 0, int nParam3 = 0, int nParam4 = 0, int nParam5 = 0 );
-	virtual	void	ProcessState( DWORD dwState, float fSpeed );	
+	virtual	void	ProcessState( DWORD dwState, float fSpeed );
 
 
 //sun: 10th Succession System	Neuz, World, Trans
@@ -119,7 +119,7 @@ public:
 	void			SetCastingEndTick(DWORD dwCastingEnd) { m_dwCastingEndTick = dwCastingEnd;}
 	int				GetCastingTick() { return m_nCastingTick;}
 
-	void			DoDamageFly( float fAngleXZ, float fAngleY, float fPower );		
+	void			DoDamageFly( float fAngleXZ, float fAngleY, float fPower );
 	void			SetExternalForce( const D3DXVECTOR3 &vForce ) { m_vDeltaE = vForce; }		// Force applied from outside.
 	int				MakeParamDamage( int nMagicPower, int nSkill, int nDmgCnt = 0 );
 	int				SendDamage( DWORD dwAtkFlags, OBJID idSender, int nParam = 0, BOOL bTarget = TRUE, int nReflect = 0 )	{	return SendActMsg( OBJMSG_DAMAGE, dwAtkFlags, idSender, nParam, bTarget, nReflect );	}
@@ -149,7 +149,7 @@ public:
 
 
 	void			SetObjHit( OBJID idHit ) {	m_objidHit = idHit;	}
-	OBJID			GetObjHit() {	return m_objidHit; }	
+	OBJID			GetObjHit() {	return m_objidHit; }
 	CMover*			PreProcessDamage( CMover* pMover, OBJID idAttacker, BOOL bTarget, int nReflect );
 
 #ifdef __CLIENT

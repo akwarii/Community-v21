@@ -88,7 +88,7 @@ private:
 	DWORD	m_dwInterval;	// Spawn interval ms
 	DWORD	m_dwTimeout;	// Spawn time timeout
 public:
-	DWORD	m_dwType;	// Spawn object type	
+	DWORD	m_dwType;	// Spawn object type
 	DWORD	m_dwIndex;		// Spawn object index
 public:
 // Constructions

@@ -45,7 +45,7 @@ BOOL	CTitleManager::LoadTitle(LPCTSTR lpszFileName)
 
 	while(script.tok != FINISHED)
 	{
-		
+
 		TempData.nLGrouping = script.GetNumber();	// Major category
 		TempData.nSGrouping = script.GetNumber();	// Minor category
 		TempData.nNeed		= script.GetNumber();	// Acquisition condition
@@ -88,7 +88,7 @@ BOOL	CTitleManager::LoadTitle(LPCTSTR lpszFileName)
 		TempData.Init();
 		TempData.nID		= script.GetNumber(); // ID
 	}
-	
+
 	return TRUE;
 }
 /*
@@ -101,7 +101,7 @@ BOOL	CTitleManager::AddValue( int nId, int nGroup, int nAmount)	// Used for coun
 	{
 		case HI_HUNT_MONSTER:
 			iter = m_mapMonster.find(nId); // Search by monster ID
-			if(iter != m_mapMonster.end()) 
+			if(iter != m_mapMonster.end())
 			{
 				iter->second.nValue += nAmount;
 				if(iter->second.nNeed <= iter->second.nValue)
@@ -115,7 +115,7 @@ BOOL	CTitleManager::AddValue( int nId, int nGroup, int nAmount)	// Used for coun
 
 		case HI_USE_ITEM:
 			iter = m_mapItem.find(nId);	// Search by item ID
-			if(iter != m_mapItem.end()) 
+			if(iter != m_mapItem.end())
 			{
 				iter->second.nValue += nAmount;
 				if(iter->second.nNeed <= iter->second.nValue)
@@ -126,11 +126,11 @@ BOOL	CTitleManager::AddValue( int nId, int nGroup, int nAmount)	// Used for coun
 			else
 				return HM_NONE;
 			break;
-		
+
 		default:
 			for(iter = m_mapEtc.begin(); iter != m_mapEtc.end(); ++iter) // Others: linear search.. there are few entries so it should be fine..
 			{
-				if(iter != m_mapEtc.end()) 
+				if(iter != m_mapEtc.end())
 				{
 					iter->second.nValue += nAmount;
 					if(iter->second.nNeed <= iter->second.nValue)
@@ -149,7 +149,7 @@ BOOL	CTitleManager::AddValue( int nId, int nGroup, int nAmount)	// Used for coun
 }*/
 
 /*
-BOOL	CTitleManager::IsQualified(int nId, int nGroup)		// Used only to check whether the qualification was earned. 
+BOOL	CTitleManager::IsQualified(int nId, int nGroup)		// Used only to check whether the qualification was earned.
 {
 
 	std::map<int, HonorData>::iterator iter;
@@ -158,7 +158,7 @@ BOOL	CTitleManager::IsQualified(int nId, int nGroup)		// Used only to check whet
 	{
 		case HI_HUNT_MONSTER:
 			iter = m_mapMonster.find(nId); // Search by monster ID
-			if(iter != m_mapMonster.end()) 
+			if(iter != m_mapMonster.end())
 			{
 				if(iter->second.nNeed <= iter->second.nValue)
 					return TRUE;
@@ -171,7 +171,7 @@ BOOL	CTitleManager::IsQualified(int nId, int nGroup)		// Used only to check whet
 
 		case HI_USE_ITEM:
 			iter = m_mapItem.find(nId);	// Search by item ID
-			if(iter != m_mapItem.end()) 
+			if(iter != m_mapItem.end())
 			{
 				if(iter->second.nNeed <= iter->second.nValue)
 					return TRUE;
@@ -185,7 +185,7 @@ BOOL	CTitleManager::IsQualified(int nId, int nGroup)		// Used only to check whet
 		default:
 			for(iter = m_mapEtc.begin(); iter != m_mapEtc.end(); ++iter) // Others: linear search.. there are few entries so it should be fine..
 			{
-				if(iter != m_mapEtc.end()) 
+				if(iter != m_mapEtc.end())
 				{
 					if(iter->second.nNeed <= iter->second.nValue)
 						return TRUE;
@@ -211,7 +211,7 @@ BOOL	CTitleManager::Reset(int nId, int nGroup, int nNew)	// Literally used to re
 	{
 		case HI_HUNT_MONSTER:
 			iter = m_mapMonster.find(nId); // Search by monster ID
-			if(iter != m_mapMonster.end()) 
+			if(iter != m_mapMonster.end())
 			{
 				iter->second.nValue = nNew;
 				if(iter->second.nNeed <= iter->second.nValue)
@@ -225,7 +225,7 @@ BOOL	CTitleManager::Reset(int nId, int nGroup, int nNew)	// Literally used to re
 
 		case HI_USE_ITEM:
 			iter = m_mapItem.find(nId);	// Search by item ID
-			if(iter != m_mapItem.end()) 
+			if(iter != m_mapItem.end())
 			{
 				iter->second.nValue = nNew;
 				if(iter->second.nNeed <= iter->second.nValue)
@@ -236,11 +236,11 @@ BOOL	CTitleManager::Reset(int nId, int nGroup, int nNew)	// Literally used to re
 			else
 				return HM_NONE;
 			break;
-		
+
 		default:
 			for(iter = m_mapEtc.begin(); iter != m_mapEtc.end(); ++iter) // Others: linear search.. there are few entries so it should be fine..
 			{
-				if(iter != m_mapEtc.end()) 
+				if(iter != m_mapEtc.end())
 				{
 					iter->second.nValue = nNew;
 					if(iter->second.nNeed <= iter->second.nValue)
@@ -262,18 +262,18 @@ BOOL	CTitleManager::Reset(int nId, int nGroup, int nNew)	// Literally used to re
 char	*CTitleManager::GetTitle(int nId)		// Return the title
 {
 	std::map<int, HonorData>::iterator iter;
-	if(nId == -1) return NULL; 
+	if(nId == -1) return NULL;
 	iter = m_mapAll.find(nId);	// Search by monster ID
-	if(iter != m_mapAll.end()) 
+	if(iter != m_mapAll.end())
 	{
 		return (LPSTR)(LPCSTR)iter->second.strTitle;
 	}/*
 	switch(nGroup)
 	{
-		
+
 		case HI_HUNT_MONSTER:
 			iter = m_mapMonster.find(nId); // Search by monster ID
-			if(iter != m_mapMonster.end()) 
+			if(iter != m_mapMonster.end())
 			{
 				return (LPSTR)(LPCSTR)iter->second.strTitle;
 			}
@@ -283,18 +283,18 @@ char	*CTitleManager::GetTitle(int nId)		// Return the title
 
 		case HI_USE_ITEM:
 			iter = m_mapItem.find(nId); // Search by monster ID
-			if(iter != m_mapItem.end()) 
+			if(iter != m_mapItem.end())
 			{
 				return (LPSTR)(LPCSTR)iter->second.strTitle;
 			}
 			else
 				return NULL;
 			break;
-		
+
 		default:
 			for(iter = m_mapEtc.begin(); iter != m_mapEtc.end(); ++iter) // Others: linear search.. there are few entries so it should be fine..
 			{
-				if(iter != m_mapEtc.end()) 
+				if(iter != m_mapEtc.end())
 				{
 					return (LPSTR)(LPCSTR)iter->second.strTitle;
 				}
@@ -317,7 +317,7 @@ int	CTitleManager::GetNeedCount(int nId, int nGroup)		// Return the obtainable c
 	{
 		case HI_HUNT_MONSTER:
 			iter = m_mapMonster.find(nId); // Search by monster ID
-			if(iter != m_mapMonster.end()) 
+			if(iter != m_mapMonster.end())
 			{
 				return iter->second.nNeed;
 			}
@@ -327,7 +327,7 @@ int	CTitleManager::GetNeedCount(int nId, int nGroup)		// Return the obtainable c
 
 		case HI_USE_ITEM:
 			iter = m_mapItem.find(nId);	// Search by item ID
-			if(iter != m_mapItem.end()) 
+			if(iter != m_mapItem.end())
 			{
 				return iter->second.nNeed;
 			}
@@ -337,7 +337,7 @@ int	CTitleManager::GetNeedCount(int nId, int nGroup)		// Return the obtainable c
 
 		case -1:		// Search all
 			iter = m_mapAll.find(nId);	// Search by monster ID
-			if(iter != m_mapAll.end()) 
+			if(iter != m_mapAll.end())
 			{
 				return iter->second.nNeed;
 			}
@@ -347,7 +347,7 @@ int	CTitleManager::GetNeedCount(int nId, int nGroup)		// Return the obtainable c
 
 		default:
 			iter = m_mapEtc.find(nId);	// Search by item ID
-			if(iter != m_mapEtc.end()) 
+			if(iter != m_mapEtc.end())
 			{
 				return iter->second.nNeed;
 			}
@@ -365,7 +365,7 @@ HonorData*		CTitleManager::GetHonorDataByID(int nId,int nGroup)
 	{
 		case HI_HUNT_MONSTER:
 			iter = m_mapMonster.find(nId); // Search by monster ID
-			if(iter != m_mapMonster.end()) 
+			if(iter != m_mapMonster.end())
 			{
 				return &iter->second;
 			}
@@ -375,7 +375,7 @@ HonorData*		CTitleManager::GetHonorDataByID(int nId,int nGroup)
 
 		case HI_USE_ITEM:
 			iter = m_mapItem.find(nId);	// Search by item ID
-			if(iter != m_mapItem.end()) 
+			if(iter != m_mapItem.end())
 			{
 				return &iter->second;
 			}
@@ -385,7 +385,7 @@ HonorData*		CTitleManager::GetHonorDataByID(int nId,int nGroup)
 
 		default:
 			iter = m_mapEtc.find(nId);	// Search by item ID
-			if(iter != m_mapEtc.end()) 
+			if(iter != m_mapEtc.end())
 			{
 				return &iter->second;
 			}
@@ -394,7 +394,7 @@ HonorData*		CTitleManager::GetHonorDataByID(int nId,int nGroup)
 			break;
 	};
 }
-int	CTitleManager::GetIdx(int nId, int nGroup)		// 
+int	CTitleManager::GetIdx(int nId, int nGroup)		//
 {
 
 	std::map<int, HonorData>::iterator iter;
@@ -403,7 +403,7 @@ int	CTitleManager::GetIdx(int nId, int nGroup)		//
 	{
 		case HI_HUNT_MONSTER:
 			iter = m_mapMonster.find(nId); // Search by monster ID
-			if(iter != m_mapMonster.end()) 
+			if(iter != m_mapMonster.end())
 			{
 				return iter->second.nID;
 			}
@@ -413,7 +413,7 @@ int	CTitleManager::GetIdx(int nId, int nGroup)		//
 
 		case HI_USE_ITEM:
 			iter = m_mapItem.find(nId);	// Search by item ID
-			if(iter != m_mapItem.end()) 
+			if(iter != m_mapItem.end())
 			{
 				return iter->second.nID;
 			}
@@ -423,7 +423,7 @@ int	CTitleManager::GetIdx(int nId, int nGroup)		//
 
 		default:
 			iter = m_mapEtc.find(nId);	// Search by item ID
-			if(iter != m_mapEtc.end()) 
+			if(iter != m_mapEtc.end())
 			{
 				return iter->second.nID;
 			}
@@ -440,16 +440,16 @@ int		CTitleManager::GetIdxType(int nId)
 
 	iter = m_mapAll.find(nId); // Search by monster ID
 
-	if(iter != m_mapAll.end()) 
+	if(iter != m_mapAll.end())
 	{
 		return iter->second.nLGrouping;
 	}
-	
+
 	return -1;
 }
 
 
-int CTitleManager::GetIdxByName(LPCTSTR chName)		// 
+int CTitleManager::GetIdxByName(LPCTSTR chName)		//
 {
 	std::map<int, HonorData>::iterator iter;
 
@@ -460,7 +460,7 @@ int CTitleManager::GetIdxByName(LPCTSTR chName)		//
            return TempData.nID;
 	};
 	return -1;
-	
+
 }
 int     CTitleManager::GetIdxByGroup(int nLarge,int nSmall)
 {
@@ -473,7 +473,7 @@ int     CTitleManager::GetIdxByGroup(int nLarge,int nSmall)
 			return TempData.nID;
 	}
 	return -1;
-}	
+}
 #ifdef __CLIENT
 BOOL	CTitleManager::IsEarned(int nId)
 {
@@ -489,7 +489,7 @@ void	CTitleManager::AddEarned(int nId)
 {
 	EarnedTitle Temp;
 	Temp.nId		= nId;
-	Temp.strTitle	= GetTitle(nId); 
+	Temp.strTitle	= GetTitle(nId);
 	m_vecEarned.push_back(Temp);
 }
 

@@ -11,18 +11,18 @@
   CtrlId : WIDC_STATIC2 - Static
 ****************************************************/
 
-CWndSummonFriendMsg::CWndSummonFriendMsg() 
-{ 
-} 
-CWndSummonFriendMsg::~CWndSummonFriendMsg() 
-{ 
-} 
-void CWndSummonFriendMsg::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndSummonFriendMsg::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndSummonFriendMsg::CWndSummonFriendMsg()
+{
+}
+CWndSummonFriendMsg::~CWndSummonFriendMsg()
+{
+}
+void CWndSummonFriendMsg::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndSummonFriendMsg::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here
 	m_objid = 0;
 	m_dwData = 0;
@@ -33,13 +33,13 @@ void CWndSummonFriendMsg::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens the first time this function is called.
-BOOL CWndSummonFriendMsg::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSummonFriendMsg::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSAGEBOX_SUMMONFRINED, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 void CWndSummonFriendMsg::SetData( OBJID objid, DWORD dwData, char* szName, char* szWorldName )
 {
 	m_objid = objid;
@@ -47,25 +47,25 @@ void CWndSummonFriendMsg::SetData( OBJID objid, DWORD dwData, char* szName, char
 	FLStrcpy( m_szName, _countof( m_szName ), szName );
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CString strTemp;
-	strTemp.Format(_T( prj.GetText(TID_DIAG_SUMMONFRIEND_CONFIRM) ),m_szName, szWorldName ); 
-	pWndText->SetString( strTemp );		
+	strTemp.Format(_T( prj.GetText(TID_DIAG_SUMMONFRIEND_CONFIRM) ),m_szName, szWorldName );
+	pWndText->SetString( strTemp );
 }
-BOOL CWndSummonFriendMsg::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndSummonFriendMsg::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndSummonFriendMsg::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndSummonFriendMsg::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndSummonFriendMsg::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndSummonFriendMsg::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndSummonFriendMsg::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndSummonFriendMsg::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndSummonFriendMsg::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndSummonFriendMsg::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 		case WIDC_OK:
@@ -81,8 +81,8 @@ BOOL CWndSummonFriendMsg::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 			}
 			break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 /****************************************************
   WndId : APP_SUMMON_FRIEND - Summon
@@ -93,18 +93,18 @@ BOOL CWndSummonFriendMsg::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
   CtrlId : WIDC_CANCEL - Button
 ****************************************************/
 
-CWndSummonFriend::CWndSummonFriend() 
-{ 
-} 
-CWndSummonFriend::~CWndSummonFriend() 
-{ 
-} 
-void CWndSummonFriend::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndSummonFriend::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndSummonFriend::CWndSummonFriend()
+{
+}
+CWndSummonFriend::~CWndSummonFriend()
+{
+}
+void CWndSummonFriend::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndSummonFriend::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here
 	m_dwData	= 0;
 
@@ -124,33 +124,33 @@ void CWndSummonFriend::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens the first time this function is called.
-BOOL CWndSummonFriend::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSummonFriend::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SUMMON_FRIEND, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 void CWndSummonFriend::SetData( WORD wId, WORD wReset )
 {
 	m_dwData	= MAKELONG( wId, wReset );
 }
-BOOL CWndSummonFriend::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndSummonFriend::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndSummonFriend::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndSummonFriend::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndSummonFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndSummonFriend::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndSummonFriend::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndSummonFriend::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndSummonFriend::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndSummonFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_OK:
@@ -168,7 +168,7 @@ BOOL CWndSummonFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 					{
 						g_DPlay.SendSummonFriend( m_dwData, (LPSTR)(LPCSTR)string );
 					}
-					else 
+					else
 					{
 						PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 26201, II_SYS_SYS_SCR_FRIENDSUMMON_A ) );
 						if( pItemProp )
@@ -176,7 +176,7 @@ BOOL CWndSummonFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 							char lpString[260]	= { 0, };
 							FLSPrintf( lpString, _countof( lpString ), prj.GetText( TID_ERROR_SUMMONFRIEND_NOITEM ), pItemProp->szName, string.GetString() );
 							g_WndMng.PutString( lpString, NULL, prj.GetTextColor( TID_ERROR_SUMMONFRIEND_NOITEM ) );
-						}					
+						}
 					}
 				}
 				else
@@ -193,38 +193,38 @@ BOOL CWndSummonFriend::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		}
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 /****************************************************
   WndId : APP_MESSAGEBOX_SUMMONPARTY - Party summon
-  CtrlId : WIDC_TEXT1 - 
+  CtrlId : WIDC_TEXT1 -
   CtrlId : WIDC_OK - Button
   CtrlId : WIDC_CANCEL - Button
 ****************************************************/
 
-CWndSummonPartyMsg::CWndSummonPartyMsg() 
-{ 
-} 
-CWndSummonPartyMsg::~CWndSummonPartyMsg() 
-{ 
-} 
+CWndSummonPartyMsg::CWndSummonPartyMsg()
+{
+}
+CWndSummonPartyMsg::~CWndSummonPartyMsg()
+{
+}
 HRESULT CWndSummonPartyMsg::DeleteDeviceObjects()
 {
 	CWndBase::DeleteDeviceObjects();
 	m_Texture.DeleteDeviceObjects();
 	return TRUE;
 }
-void CWndSummonPartyMsg::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndSummonPartyMsg::OnDraw( C2DRender* p2DRender )
+{
 	int	sx, sy;
 	sx = 8;
 	sy = 120;
 	p2DRender->RenderTexture( CPoint(sx+4, sy - 4), &m_Texture, 255  );
-} 
-void CWndSummonPartyMsg::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndSummonPartyMsg::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ) );
 	if( pItemProp )
@@ -236,29 +236,29 @@ void CWndSummonPartyMsg::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens the first time this function is called.
-BOOL CWndSummonPartyMsg::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSummonPartyMsg::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSAGEBOX_SUMMONPARTY, 0, CPoint( 0, 0 ), pWndParent );
-} 
-BOOL CWndSummonPartyMsg::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndSummonPartyMsg::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndSummonPartyMsg::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndSummonPartyMsg::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndSummonPartyMsg::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+}
+BOOL CWndSummonPartyMsg::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndSummonPartyMsg::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndSummonPartyMsg::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndSummonPartyMsg::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndSummonPartyMsg::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_OK:
@@ -267,8 +267,8 @@ BOOL CWndSummonPartyMsg::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 		}
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 void CWndSummonPartyMsg::SetData( OBJID objid, DWORD dwData, const char* szWorldName )
 {
 	g_Neuz.m_dwSummonPartyObjid = objid;
@@ -277,35 +277,35 @@ void CWndSummonPartyMsg::SetData( OBJID objid, DWORD dwData, const char* szWorld
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CWndText* pWndText1 = (CWndText*)GetDlgItem( WIDC_TEXT2 );
 	CString strTemp;
-	strTemp.Format( _T( prj.GetText(TID_DIAG_SUMMONPARTY_CONFIRM) ), g_Party.m_sParty ); 
-	pWndText->SetString( strTemp );		
+	strTemp.Format( _T( prj.GetText(TID_DIAG_SUMMONPARTY_CONFIRM) ), g_Party.m_sParty );
+	pWndText->SetString( strTemp );
 
 	PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ) );
 	if( pItemProp )
 	{
-		strTemp.Format( _T( prj.GetText(TID_DIAG_SUMMONPARTY_CONFIRM_USE) ), pItemProp->szName ); 
-		pWndText1->SetString( strTemp );		
+		strTemp.Format( _T( prj.GetText(TID_DIAG_SUMMONPARTY_CONFIRM_USE) ), pItemProp->szName );
+		pWndText1->SetString( strTemp );
 	}
 }
 /****************************************************
   WndId : APP_SUMMON_PARTY - Applet
-  CtrlId : WIDC_TEXT1 - 
+  CtrlId : WIDC_TEXT1 -
   CtrlId : WIDC_CANCEL - Button
   CtrlId : WIDC_OK - Button
 ****************************************************/
 
-CWndSummonParty::CWndSummonParty() 
-{ 
-} 
-CWndSummonParty::~CWndSummonParty() 
-{ 
-} 
-void CWndSummonParty::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndSummonParty::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndSummonParty::CWndSummonParty()
+{
+}
+CWndSummonParty::~CWndSummonParty()
+{
+}
+void CWndSummonParty::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndSummonParty::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here
 	m_dwData	= 0;
 
@@ -315,29 +315,29 @@ void CWndSummonParty::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens the first time this function is called.
-BOOL CWndSummonParty::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSummonParty::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SUMMON_PARTY, 0, CPoint( 0, 0 ), pWndParent );
-} 
-BOOL CWndSummonParty::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndSummonParty::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndSummonParty::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndSummonParty::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndSummonParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+}
+BOOL CWndSummonParty::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndSummonParty::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndSummonParty::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndSummonParty::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndSummonParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_OK:
@@ -349,7 +349,7 @@ BOOL CWndSummonParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 				g_DPlay.SendSummonParty( m_dwData );
 			}
-			else 
+			else
 			{
 				PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ) );
 				if( pItemProp )
@@ -357,7 +357,7 @@ BOOL CWndSummonParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					char lpString[260]	= { 0, };
 					FLSPrintf( lpString, _countof( lpString ), prj.GetText( TID_ERROR_SUMMONPARTY_NOITEM ), pItemProp->szName );
 					g_WndMng.PutString( lpString, NULL, prj.GetTextColor( TID_ERROR_SUMMONPARTY_NOITEM ) );
-				}					
+				}
 			}
 			Destroy();
 		}
@@ -368,83 +368,83 @@ BOOL CWndSummonParty::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		}
 		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 void CWndSummonParty::SetData( WORD wId, WORD wReset )
 {
 	m_dwData	= MAKELONG( wId, wReset );
 
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CString strTemp;
-	strTemp.Format( _T( prj.GetText(TID_GAME_SUMMONPARTY) ), g_pPlayer->GetWorld()->m_szWorldName ); 
-	pWndText->SetString( strTemp );		
-	
+	strTemp.Format( _T( prj.GetText(TID_GAME_SUMMONPARTY) ), g_pPlayer->GetWorld()->m_szWorldName );
+	pWndText->SetString( strTemp );
+
 }
 
 /****************************************************
 WndId : APP_SUMMON_PARTY_USE - Party summon
-CtrlId : WIDC_TEXT1 - 
+CtrlId : WIDC_TEXT1 -
 CtrlId : WIDC_OK - Button
 CtrlId : WIDC_CANCEL - Button
 ****************************************************/
 
-CWndSummonPartyUse::CWndSummonPartyUse() 
-{ 
-} 
-CWndSummonPartyUse::~CWndSummonPartyUse() 
-{ 
-} 
-void CWndSummonPartyUse::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndSummonPartyUse::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndSummonPartyUse::CWndSummonPartyUse()
+{
+}
+CWndSummonPartyUse::~CWndSummonPartyUse()
+{
+}
+void CWndSummonPartyUse::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndSummonPartyUse::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write your code here
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CString strMsg;
 	strMsg.Format( prj.GetText(TID_DIAG_SUMMONPARTY_USE) , g_Neuz.m_szSummonPartyWorldName );
-	pWndText->SetString( strMsg );		
-	
+	pWndText->SetString( strMsg );
+
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens the first time this function is called.
-BOOL CWndSummonPartyUse::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndSummonPartyUse::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_SUMMON_PARTY_USE, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-Used when opening the window directly 
-BOOL CWndSummonPartyUse::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-CRect rect( 50 ,50, 300, 300 ); 
-SetTitle( _T( "title" ) ); 
-return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+Used when opening the window directly
+BOOL CWndSummonPartyUse::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+CRect rectWindow = m_pWndRoot->GetWindowRect();
+CRect rect( 50 ,50, 300, 300 );
+SetTitle( _T( "title" ) );
+return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndSummonPartyUse::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndSummonPartyUse::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndSummonPartyUse::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndSummonPartyUse::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndSummonPartyUse::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndSummonPartyUse::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndSummonPartyUse::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndSummonPartyUse::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndSummonPartyUse::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndSummonPartyUse::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WIDC_OK:
@@ -457,6 +457,6 @@ BOOL CWndSummonPartyUse::OnChildNotify( UINT message, UINT nID, LRESULT* pLResul
 		{
 			Destroy();
 		}
-	}				
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	}
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

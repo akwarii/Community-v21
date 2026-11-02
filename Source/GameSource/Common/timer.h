@@ -5,7 +5,7 @@
 #define	SEC(x)	(1000*((int)x))
 
 class CTimer
-{ 
+{
 protected:
 	double	m_curTime;
 	double	m_endTime;
@@ -39,7 +39,7 @@ public:
 
 #define SKIPPING_PARAM 6 // Set from 2 and up; the higher it is, the smoother the skipping.
 class CSkipTimer : public CTimer
-{ 
+{
 protected:
 	int		m_bMaxSkip;
 
@@ -146,4 +146,4 @@ BOOL	IsDrawTiming( void );
 void	SetFST( void );
 
 
-#endif 
+#endif

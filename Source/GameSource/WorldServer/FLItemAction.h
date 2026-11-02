@@ -10,9 +10,9 @@ struct FLItemCategoryKey
 	{}
 
 	bool					operator == ( const FLItemCategoryKey & r ) const  {		return ( m_dwKind1 == r.m_dwKind1 && m_dwKind2 == r.m_dwKind2 && m_dwKind3 == r.m_dwKind3 );	}
-	bool					operator < ( const FLItemCategoryKey & r ) const  
-	{	
-		return ( m_dwKind1 != r.m_dwKind1 )	
+	bool					operator < ( const FLItemCategoryKey & r ) const
+	{
+		return ( m_dwKind1 != r.m_dwKind1 )
 			? ( m_dwKind1 < r.m_dwKind1 )
 			: ( m_dwKind2 != r.m_dwKind2 )
 				? ( m_dwKind2 < r.m_dwKind2 )
@@ -45,8 +45,8 @@ public:
 
 	static FLItemAction &	GetInstance();
 
-	bool					ItemUseHandler( FLWSUser & kUser, CAr & ar );			
-	bool					ItemApplyHandler( FLWSUser & kUser, CAr & ar );	
+	bool					ItemUseHandler( FLWSUser & kUser, CAr & ar );
+	bool					ItemApplyHandler( FLWSUser & kUser, CAr & ar );
 
 private:
 	bool					isItemValid_Common( FLWSUser & kUser, const DWORD dwInvenIndex );

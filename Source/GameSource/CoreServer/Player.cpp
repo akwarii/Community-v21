@@ -103,8 +103,8 @@ BOOL CPlayerMng::AddPlayer( u_long idPlayer, const CHAR* lpszPlayer, const CHAR*
 	CPlayer* pPlayer = GetPlayer( idPlayer );
 	if( pPlayer )
 		return FALSE;
- 
-	pPlayer		= new CPlayer( idPlayer, lpszPlayer, lpszAccount );	
+
+	pPlayer		= new CPlayer( idPlayer, lpszPlayer, lpszAccount );
 	m_ulong2.insert( std::map<u_long, CPlayer*>::value_type( idPlayer, pPlayer ) );
 	return TRUE;
 }
@@ -118,7 +118,7 @@ BOOL CPlayerMng::UnregisterPlayerInfo( CPlayer* pPlayer, BOOL bNotify )
 	g_GuildMng.RemoveConnection( pPlayer );
 
 	pPlayer->Lock();
-	
+
 	// messenger
 	pPlayer->m_RTMessenger.SetState( FRS_OFFLINE );
 	for( std::map<u_long, Friend>::iterator i = pPlayer->m_RTMessenger.begin(); i != pPlayer->m_RTMessenger.end(); ++i )
@@ -139,7 +139,7 @@ BOOL CPlayerMng::UnregisterPlayerInfo( CPlayer* pPlayer, BOOL bNotify )
 			SEND( ar, &g_DPCacheSrvr, pPlayer->dpidCache );
 		}
 	}
-	pPlayer->dpidCache = pPlayer->dpidUser	= DPID_UNKNOWN;	
+	pPlayer->dpidCache = pPlayer->dpidUser	= DPID_UNKNOWN;
 
 	pPlayer->Unlock();
 	return TRUE;
@@ -155,7 +155,7 @@ BOOL CPlayerMng::RegisterPlayerInfo( CPlayer* pPlayer )
 	std::vector< u_long > vecIdFriend;
 	// This routine sends a message to the people who registered me that I have logged in
 	pPlayer->Lock();
-	
+
 	for( std::map<u_long, Friend>::iterator i = pPlayer->m_RTMessenger.begin(); i != pPlayer->m_RTMessenger.end(); ++i )
 	{
 		Friend* pFriend		= &i->second;
@@ -173,19 +173,19 @@ BOOL CPlayerMng::RegisterPlayerInfo( CPlayer* pPlayer )
 			g_DPCacheSrvr.SendFriendJoin( pFriendPlayer, pPlayer );
 		}
 	}
-	
+
 	return TRUE;
 }
 
 // bNotify - Should the CACHE server be notified of the player removal?
 void CPlayerMng::RemovePlayer( CPlayer* pPlayer, BOOL bNotify )
 {
-	UnregisterPlayerInfo( pPlayer, bNotify );				// Remove from m_players 
+	UnregisterPlayerInfo( pPlayer, bNotify );				// Remove from m_players
 
 	m_ulong2.erase( pPlayer->uKey );
 	g_dpCoreSrvr.SendRemoveUser( pPlayer->m_dwSerial );		// Have the world server remove it as well.
 
-	m_set.erase( pPlayer->uKey );				
+	m_set.erase( pPlayer->uKey );
 	SAFE_DELETE( pPlayer );
 }
 
@@ -245,8 +245,8 @@ BOOL CPlayerMng::IsOperator( u_long idPlayer )
 }
 
 u_long CPlayerMng::GetCount( void )
-{	
-	return m_uCount;	
+{
+	return m_uCount;
 }
 
 void	CPlayerMng::Logout( CPlayer * pPlayer )

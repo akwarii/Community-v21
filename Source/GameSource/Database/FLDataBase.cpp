@@ -6,7 +6,7 @@
 #include "Query.h"
 
 
-FLDataBase::FLDataBase() 
+FLDataBase::FLDataBase()
 : m_parDB( NULL ), m_uDBThreadCount( 0 )
 {
 
@@ -58,7 +58,7 @@ BOOL FLDataBase::Start( const size_t uDBThreadCount, const TCHAR * szDSNName, co
 			FLERROR_LOG( PROGRAM_NAME, _T( "[ DB connect FAIL ]" ) );
 			SAFE_DELETE_ARRAY( m_parDB );
 			return FALSE;
-		}	
+		}
 	}
 
 	return TRUE;
@@ -116,7 +116,7 @@ bool FLDBChild::Start(CQuery::SqlDatabase dbType)
 		FLERROR_LOG(PROGRAM_NAME, _T("[ FAIL - DB CONNECT : dbType %d) ]"), dbType);
 		return false;
 	}
-	
+
 	m_hIOCP = ::CreateIoCompletionPort(INVALID_HANDLE_VALUE, nullptr, 0, 0);
 	if (m_hIOCP == INVALID_HANDLE_VALUE)
 	{
@@ -188,7 +188,7 @@ void FLDBChild::PostQueryCommand( FLQueryCommand * pCommand )
 	if( pCommand == NULL )
 		return;
 
-	if( ::PostQueuedCompletionStatus( m_hIOCP, DB_QUERY, NULL, reinterpret_cast< LPOVERLAPPED >( pCommand ) ) == FALSE )		
+	if( ::PostQueuedCompletionStatus( m_hIOCP, DB_QUERY, NULL, reinterpret_cast< LPOVERLAPPED >( pCommand ) ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ DATABASE INSTANCE NOT START OR SYSTEM ERROR : GetLastError(%d) ] " ), ::GetLastError() );
 		delete pCommand;
@@ -246,5 +246,3 @@ unsigned WINAPI FLDBChild::ThreadProc( void * pVoid )
 
 	return 0;
 }
-
-

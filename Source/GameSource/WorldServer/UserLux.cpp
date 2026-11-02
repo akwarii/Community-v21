@@ -10,7 +10,7 @@ extern	CWorldMng	g_WorldMng;
 #include "FLMapGrid.h"
 #include "LinkMap.h"
 
-/*  
+/*
 //
 // Start resource gathering
 //
@@ -18,7 +18,7 @@ BOOL FLWSUser::DoCollect( CMover *pTarget )
 {
 	BOOL bAble = TRUE;
 
-	if( pTarget->m_idCollecter != NULL_ID )	// pTarget is a mob that has an owner and 
+	if( pTarget->m_idCollecter != NULL_ID )	// pTarget is a mob that has an owner and
 	{
 		CMover *pCollecter = prj.GetMover( pTarget->m_idCollecter );
 		if( IsValidObj(pCollecter) )
@@ -47,12 +47,12 @@ BOOL FLWSUser::DoCollect( CMover *pTarget )
 		AddDefinedText( TID_COLLECT_ERROROTHER );		// print an error message and
 		return FALSE;				// this cannot take pTarget.
 	}
-	
+
 
 	SkillProp *pHandProp = GetActiveHandItemProp();
 	if( pHandProp->dwItemKind3 != IK3_COLLECTER )
 		return FALSE;
-				
+
 	if( CMover::DoCollect( pTarget ) == TRUE )
 	{
 		m_idTargetCollect = pTarget->GetId();	// Mark that pTarget is being gathered.
@@ -60,7 +60,7 @@ BOOL FLWSUser::DoCollect( CMover *pTarget )
 		m_tmCollect = g_tmCurrent;
 	} else
 		return FALSE;
-	
+
 	return TRUE;
 }
 */
@@ -87,7 +87,7 @@ int		FLWSUser::OnActCollecting( void )
 		}
 		if( pHandProp->dwItemKind3 != IK3_COLLECTER )		// Gathering is canceled if the tool is removed during gathering.
 			return TRUE;
-		
+
 		m_nCollect += (int)pHandProp->dwLoadingTime;				// Accumulate the gathered amount according to the item's gathering ability.
 		pTarget->m_nResource -= (int)pHandProp->dwLoadingTime;		// Subtract the gathered amount from the target's resource.
 		if( pTarget->m_nResource < 0 )
@@ -130,11 +130,11 @@ int		FLWSUser::OnActCollecting( void )
 			D3DXVECTOR3 vScale = D3DXVECTOR3( fScale, fScale, fScale );
 			pTarget->SetScale( vScale );
 			if( fScale > 10.0f )
-				FLERROR_LOG( PROGRAM_NAME, _T( "%s %f %f %d %d" ), GetName(), fScale, 
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s %f %f %d %d" ), GetName(), fScale,
 														pTarget->m_pModel->m_pModelElem->m_fScale, pTarget->m_nResource, pTarget->GetProp()->dwMaterialAmount );
-			
+
 			g_xWSUserManager->AddSetScale( pTarget, fResRatio );
-			
+
 
 			m_nCollect -= pHandProp->nShellQuantity;	// Readjust the overflow.
 		}
@@ -144,7 +144,7 @@ int		FLWSUser::OnActCollecting( void )
 			pTarget->m_nResource = 0;							// Just set it to 0; the target's removal is handled on that side.
 			AddDefinedText( TID_COLLECT_EMPTY );	// Gathering is finished
 			return TRUE;	// Release the gathering action.
-		}			
+		}
 	}
 	return 0;
 }
@@ -154,7 +154,7 @@ int		FLWSUser::OnActCollecting( void )
 void FLWSUser::AddEscape( DWORD tmMaxEscape )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_DO_ESCAPE;
@@ -165,7 +165,7 @@ void FLWSUser::AddEscape( DWORD tmMaxEscape )
 void FLWSUser::AddSetActionPoint( int nAP )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_SETACTIONPOINT;
@@ -175,7 +175,7 @@ void FLWSUser::AddSetActionPoint( int nAP )
 void FLWSUser::AddSetTarget( OBJID idTarget )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.cb++;
 	m_Snapshot.ar << NULL_ID;
 	m_Snapshot.ar << SNAPSHOTTYPE_SETTARGET;
@@ -194,7 +194,7 @@ void	FLWSUserManager::AddDoCollect( FLWSUser* pUser, OBJID idTarget )
 	ar << GETID( pUser ) << SNAPSHOTTYPE_DO_COLLECT;
 	ar << idTarget;
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	FOR_VISIBILITYRANGE( pUser )
 		USERPTR->AddBlock( lpBuf, nBufSize );
 	NEXT_VISIBILITYRANGE( pUser )
@@ -212,7 +212,7 @@ void	FLWSUserManager::AddCreateSkillEffect( CMover *pAttacker, OBJID idTarget, D
 	ar << GETID( pAttacker ) << SNAPSHOTTYPE_ACTIVESKILL;
 	ar << idTarget << dwSkill << dwLevel;
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pAttacker->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pAttacker )->AddBlock( lpBuf, nBufSize );
@@ -238,7 +238,7 @@ void	FLWSUserManager::AddSetStun( CMover *pMover, int nMaxTime )
 	ar << GETID( pMover ) << SNAPSHOTTYPE_SETSTUN;
 	ar << nMaxTime;
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -263,7 +263,7 @@ void	FLWSUserManager::AddDoApplySkill( CCtrl *pCtrl, OBJID idTarget, DWORD dwSki
 	ar << GETID( pCtrl ) << SNAPSHOTTYPE_DOAPPLYUSESKILL;
 	ar << idTarget << dwSkill << dwLevel;
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	FOR_VISIBILITYRANGE( pCtrl )
 		USERPTR->AddBlock( lpBuf, nBufSize );
 	NEXT_VISIBILITYRANGE( pCtrl )
@@ -283,7 +283,7 @@ void	FLWSUserManager::AddSendActMsg( CMover *pMover, OBJMSG dwMsg, int nParam1, 
 	ar << pMover->IsFly();
 	ar << nParam1 << nParam2 << nParam3;
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -300,7 +300,7 @@ void	FLWSUserManager::AddSendActMsg( CMover *pMover, OBJMSG dwMsg, int nParam1, 
 // Push the Mover in some direction.
 // pMover : the mover being pushed
 // vPos : vPos at the moment of being pushed - coordinates and angle are needed for exact synchronization.
-// fAngle : Angle at the moment of being pushed - 
+// fAngle : Angle at the moment of being pushed -
 // fPushAngle : push angle.
 // fPower : push force.
 void	FLWSUserManager::AddPushPower( CMover *pMover, D3DXVECTOR3 vPos, FLOAT fAngle, FLOAT fPushAngle, FLOAT fPower )
@@ -319,7 +319,7 @@ void	FLWSUserManager::AddPushPower( CMover *pMover, D3DXVECTOR3 vPos, FLOAT fAng
 	ar << fAngle;
 	ar << fPushAngle << fPower;
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -345,7 +345,7 @@ void	FLWSUserManager::AddRemoveSkillInfluence( CMover *pMover, WORD wType, WORD 
 	ar << wType;
 	ar << wID;
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	if( pMover->IsPlayer() == TRUE )
 	{
 		static_cast<FLWSUser*>( pMover )->AddBlock( lpBuf, nBufSize );
@@ -367,12 +367,12 @@ void FLWSUserManager::AddSetPosAngle( CCtrl* pCtrl, const D3DXVECTOR3 &vPos, FLO
 	}
 
 	CAr ar;
-	
+
 	ar << GETID( pCtrl ) << SNAPSHOTTYPE_SETPOSANGLE;
 	ar << vPos << fAngle;
-	
+
 	GETBLOCK( ar, lpBuf, nBufSize );
-	
+
 	FOR_VISIBILITYRANGE( pCtrl )
 		USERPTR->AddBlock( lpBuf, nBufSize );
 	NEXT_VISIBILITYRANGE( pCtrl )
@@ -382,14 +382,14 @@ void FLWSUserManager::AddSetPosAngle( CCtrl* pCtrl, const D3DXVECTOR3 &vPos, FLO
 void FLWSUser::AddRemoveSkillInfluence( WORD wType, WORD wID )
 {
 	if( IsDelete() )	return;
-	
+
 	m_Snapshot.Lock();
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
 	m_Snapshot.ar << SNAPSHOTTYPE_REMOVESKILLINFULENCE;
 	m_Snapshot.ar << wType;
 	m_Snapshot.ar << wID;
-	
+
 	m_Snapshot.Unlock();
 }
 */

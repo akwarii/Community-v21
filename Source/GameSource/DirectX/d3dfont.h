@@ -53,7 +53,7 @@ typedef struct tagGlyphInfo
 	WORD wCodePage;
 	char text[6];
 	bool operator < (const tagGlyphInfo& glyphInfo) const { return memcmp(this, &glyphInfo, sizeof(tagGlyphInfo)) < 0; }
-	
+
 	tagGlyphInfo()
 	:	wCodePage( NULL )
 	{
@@ -83,9 +83,9 @@ class CD3DFontAPI
 	//LPD3DXFONT    m_pStatsFont;
 	LPD3DXMESH    m_pMesh3DText;
 	//WCHAR*        m_strTextBuffer;
-	
+
 	ID3DXSprite*  m_pD3DXSprite;
-	
+
 	/////////////////////////////////////////
 
 public:
@@ -93,28 +93,28 @@ public:
 	DWORD m_dwColor;
 	DWORD m_dwBgColor;
 	DWORD m_dwFlags;
-	
+
 public:
 	SIZE m_sizeBitmap;
 
 	//LPFONTTEX GetFontOffset( WORD wText ) { if( wText >= m_aFontOffset.GetSize() ) return NULL; return (LPFONTTEX)m_aFontOffset.GetAt( wText ); }
     // 2D and 3D text drawing functions
 #if defined( __CLIENT)
-    virtual HRESULT DrawText( FLOAT x, FLOAT y, DWORD dwColor, 
+    virtual HRESULT DrawText( FLOAT x, FLOAT y, DWORD dwColor,
 		CEditString& editString, int nPos = 0, int nLine = 0, int nLineSpace = 0, DWORD dwFlags=0L );
 	virtual HRESULT DrawText( FLOAT x, FLOAT y, FLOAT fXScale, FLOAT fYScale, DWORD dwColor,
 		CEditString& editString, int nPos = 0, int nLine = 0, int nLineSpace = 0, DWORD dwFlags=0L  );
-#endif 
-	
-    virtual HRESULT DrawText( FLOAT x, FLOAT y, DWORD dwColor, 
+#endif
+
+    virtual HRESULT DrawText( FLOAT x, FLOAT y, DWORD dwColor,
                       const TCHAR* strText, DWORD dwFlags=0L );
 	virtual HRESULT DrawText( FLOAT x, FLOAT y, FLOAT fXScale, FLOAT fYScale, DWORD dwColor,
                             const TCHAR* strText, DWORD dwFlags=0L  );
-    HRESULT DrawTextScaled( FLOAT x, FLOAT y, FLOAT z, 
-                            FLOAT fXScale, FLOAT fYScale, DWORD dwColor, 
+    HRESULT DrawTextScaled( FLOAT x, FLOAT y, FLOAT z,
+                            FLOAT fXScale, FLOAT fYScale, DWORD dwColor,
                             const TCHAR* strText, DWORD dwFlags=0L );
     HRESULT Render3DText( const TCHAR* strText, DWORD dwColor, DWORD dwFlags=0L );
-    
+
     // Function to get extent of text
     virtual HRESULT GetTextExtent( const TCHAR* strText, SIZE* pSize );
 
@@ -151,26 +151,26 @@ public:
 					~CD3DFontAPIVTN();
 
 #if defined( __CLIENT)
-   
-	HRESULT					DrawText(	FLOAT			x, 
+
+	HRESULT					DrawText(	FLOAT			x,
 										FLOAT			y,
 										DWORD			dwColor,
 										CEditString&	editString,
-										int				nPos		= 0, 
-										int				nLine		= 0, 
-										int				nLineSpace	= 0, 
+										int				nPos		= 0,
+										int				nLine		= 0,
+										int				nLineSpace	= 0,
 										DWORD			dwFlags		= 0L
 									 );
-	
-	HRESULT					DrawText(	FLOAT			x, 
-										FLOAT			y, 
-										FLOAT			fXScale, 
-										FLOAT			fYScale, 
+
+	HRESULT					DrawText(	FLOAT			x,
+										FLOAT			y,
+										FLOAT			fXScale,
+										FLOAT			fYScale,
 										DWORD			dwColor,
-										CEditString&	editString, 
-										int				nPos		= 0, 
-										int				nLine		= 0, 
-										int				nLineSpace	= 0, 
+										CEditString&	editString,
+										int				nPos		= 0,
+										int				nLine		= 0,
+										int				nLineSpace	= 0,
 										DWORD			dwFlags		= 0L
 									 );
 #endif
@@ -203,7 +203,7 @@ public:
 //---------------------------------------------------------------------------------------------
 // D3D font class
 //---------------------------------------------------------------------------------------------
-class CD3DFont 
+class CD3DFont
 {
 
 public:
@@ -222,25 +222,25 @@ public:
 
 #if defined( __CLIENT)
 
-	HRESULT					DrawText(	FLOAT			x, 
+	HRESULT					DrawText(	FLOAT			x,
 										FLOAT			y,
 										DWORD			dwColor,
 										CEditString&	editString,
-										int				nPos		= 0, 
-										int				nLine		= 0, 
-										int				nLineSpace	= 0, 
+										int				nPos		= 0,
+										int				nLine		= 0,
+										int				nLineSpace	= 0,
 										DWORD			dwFlags		= 0L
 									 );
-	
-	HRESULT					DrawText(	FLOAT			x, 
-										FLOAT			y, 
-										FLOAT			fXScale, 
-										FLOAT			fYScale, 
+
+	HRESULT					DrawText(	FLOAT			x,
+										FLOAT			y,
+										FLOAT			fXScale,
+										FLOAT			fYScale,
 										DWORD			dwColor,
-										CEditString&	editString, 
-										int				nPos		= 0, 
-										int				nLine		= 0, 
-										int				nLineSpace	= 0, 
+										CEditString&	editString,
+										int				nPos		= 0,
+										int				nLine		= 0,
+										int				nLineSpace	= 0,
 										DWORD			dwFlags		= 0L
 									 );
 
@@ -260,26 +260,26 @@ public:
     CSize					GetTextExtent( LPCTSTR pszText )		{	SIZE size; GetTextExtent( pszText, &size ); return size;	}
 
 
-private : 
+private :
 
- 
+
     HRESULT   				CreateGDIFont( HDC hDC, HFONT* pFont );
     HRESULT   				PaintAlphabet( HDC hDC,DWORD* pBitmapBits, BOOL bMeasureOnly=FALSE );
 	void					CopyToTexture( LPDIRECT3DTEXTURE9 pTex, CSize size, DWORD dwBgColor );
-	void					MakeOutLine( int nWidth, WORD* pDst16 );	
+	void					MakeOutLine( int nWidth, WORD* pDst16 );
 	LPDIRECT3DTEXTURE9		CreateTexture( void );
 
 
 public:
 
-   
+
 	DWORD								m_dwColor;
 	DWORD								m_dwBgColor;
 	DWORD								m_nOutLine;
 	DWORD								m_dwFlags;
-	
+
 	SIZE								m_sizeBitmap;
-	
+
 	WORD								m_wCodePage;
 
 	DWORD								m_dwNumTriangles;
@@ -296,25 +296,25 @@ public:
 	typedef font_map::iterator			font_map_iter;
 
 	font_map							m_fontMap;
-	
+
 
 private:
 
 
-    LPDIRECT3DDEVICE9					m_pd3dDevice;			
-	LPDIRECT3DVERTEXBUFFER9				m_pVB;					
+    LPDIRECT3DDEVICE9					m_pd3dDevice;
+	LPDIRECT3DVERTEXBUFFER9				m_pVB;
 	LPDIRECT3DSTATEBLOCK9				m_pStateBlockSaved;
     LPDIRECT3DSTATEBLOCK9				m_pStateBlockDrawText;
 	LPDIRECT3DTEXTURE9					m_pCurTexture;
-		
+
     DWORD   							m_dwFontHeight;
     DWORD   							m_dwFontFlags;
 
 	DWORD								m_bCaption;
-    DWORD   							m_dwTexWidth;           
+    DWORD   							m_dwTexWidth;
     DWORD   							m_dwTexHeight;
     FLOAT   							m_fTextScale;
-    DWORD   							m_dwSpacing;            
+    DWORD   							m_dwSpacing;
 
 	HFONT   							m_hFont;
 	HFONT   							m_hFontOld;
@@ -326,11 +326,11 @@ private:
 	int									m_nCurX;
 	int									m_nCurY;
 
-	char    							m_strFontName[80];      
+	char    							m_strFontName[80];
 };
 
 
-#endif 
+#endif
 
 
 
@@ -355,10 +355,10 @@ private:
 //
 //public:
 //	CPtrArray m_apTexture;
-//    
-//	
+//
+//
 //	SIZE m_sizeBitmap;
-//	
+//
 //
 //
 //
@@ -366,11 +366,11 @@ private:
 //
 //
 //	font_map		m_fontMap;
-//	
-//    HRESULT DrawText( FLOAT x, FLOAT y, DWORD dwColor, 
+//
+//    HRESULT DrawText( FLOAT x, FLOAT y, DWORD dwColor,
 //	HRESULT DrawText( FLOAT x, FLOAT y, FLOAT fXScale, FLOAT fYScale, DWORD dwColor,
 //
-//    HRESULT DrawText( FLOAT x, FLOAT y, DWORD dwColor, 
+//    HRESULT DrawText( FLOAT x, FLOAT y, DWORD dwColor,
 //	HRESULT DrawText( FLOAT x, FLOAT y, FLOAT fXScale, FLOAT fYScale, DWORD dwColor,
 //	CSize GetTextExtent_EditString( CEditString& editString, int nLineBegin = 0, int nLineCount = -1, WORD wCodePage=0) { SIZE size; GetTextExtent_EditString( editString, &size, nLineBegin, nLineCount, wCodePage ); return size; }
 //#endif
@@ -384,10 +384,3 @@ private:
 //	// add
 //
 //	DWORD GetMaxHeight() { return m_dwMaxHeight; }
-
-
-
-
-
-
-

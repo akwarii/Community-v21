@@ -9,46 +9,46 @@ extern	CGuildCombat	g_GuildCombatMng;
 /****************************************************
   WndId : APP_GUILD_BANK - Guild bank
   CtrlId : WIDC_CUSTOM1 - Custom
-  CtrlId : WIDC_TABCTRL1 - 
+  CtrlId : WIDC_TABCTRL1 -
   CtrlId : WIDC_GUILDBANK_NUM - 0
   CtrlId : WIDC_BUTTON1 - Guild support
   CtrlId : WIDC_BUTTON2 - Make cloak
 ****************************************************/
 
-CWndGuildBank::CWndGuildBank() 
-{ 
+CWndGuildBank::CWndGuildBank()
+{
 	m_pwndGuildMerit = NULL;
-} 
-CWndGuildBank::~CWndGuildBank() 
-{ 
+}
+CWndGuildBank::~CWndGuildBank()
+{
 	SAFE_DELETE( m_pwndGuildMerit );
 	SAFE_DELETE( g_WndMng.m_pWndTradeGold );
 
 	SAFE_DELETE( g_WndMng.m_pWndGuildBankLog );		//sun: 11, added guild bank log window
-} 
-void CWndGuildBank::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+void CWndGuildBank::OnDraw( C2DRender* p2DRender )
+{
 	if( g_pPlayer && g_pPlayer->GetGuild() )
 	{
 		CString			string;
 		string.Format( _T( "%u" ),g_pPlayer->GetGuild()->m_nGoldGuild );
 		CWndStatic*	pCost = (CWndStatic*) GetDlgItem( WIDC_GUILDBANK_NUM );
 
-		pCost->SetTitle( string );	
+		pCost->SetTitle( string );
 	}
-} 
-void CWndGuildBank::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndGuildBank::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 //sun: 11, pouch
-	if(GetWndBase( APP_BAG_EX )) 
+	if(GetWndBase( APP_BAG_EX ))
 		GetWndBase( APP_BAG_EX )->Destroy();
 
-	if( g_WndMng.m_pWndTrade || 
+	if( g_WndMng.m_pWndTrade ||
 		g_WndMng.m_pWndShop ||
-		g_WndMng.m_pWndShop_Cart|| 
-		g_WndMng.m_pWndBank || 
+		g_WndMng.m_pWndShop_Cart||
+		g_WndMng.m_pWndBank ||
 		g_WndMng.GetWndVendorBase()||
 		g_WndMng.m_pWndBarunaNPC )
 	{
@@ -56,22 +56,22 @@ void CWndGuildBank::OnInitialUpdate()
 		return;
 	}
 
-	
+
 	CWndStatic* pCost = (CWndStatic*) GetDlgItem( WIDC_GUILDBANK_NUM );
 	pCost->AddWndStyle(WSS_MONEY);
 
 	CWndTabCtrl* pTabCtrl = reinterpret_cast<CWndTabCtrl*>(GetDlgItem(WIDC_TABCTRL1));
-	
+
 	m_wndItemCtrl.Create( WLVS_ICON, CRect( 0, 0, 250, 250 ), pTabCtrl, 11 );
 	m_wndItemCtrl.InitItem( &g_pPlayer->GetGuild()->m_GuildBank, APP_GUILD_BANK );
 
 	WTCITEM tabTabItem;
-	
+
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 	tabTabItem.pszText = prj.GetText(TID_GAME_ITEM);//"Item";
 	tabTabItem.pWndBase = &m_wndItemCtrl;
 	pTabCtrl->InsertItem( 0, &tabTabItem );
-	
+
 	LPWNDCTRL lpWndCtrl = GetWndCtrl( WIDC_CUSTOM1 );
 	m_wndGold.Create( "g", WBS_NODRAWFRAME, lpWndCtrl->rect, this, WIDC_CUSTOM1 );
 	m_wndGold.AddWndStyle( WBS_NODRAWFRAME );
@@ -79,7 +79,7 @@ void CWndGuildBank::OnInitialUpdate()
 	CGuild *pGuild = g_pPlayer->GetGuild();
 	if( pGuild )
 	{
-		if(	pGuild->IsMaster( g_pPlayer->m_idPlayer ) == FALSE )	// If not the guild master 
+		if(	pGuild->IsMaster( g_pPlayer->m_idPlayer ) == FALSE )	// If not the guild master
 		{
 			CWndButton* pWndButt = (CWndButton*)GetDlgItem(WIDC_BUTTON2);	// Disable the make-cloak button.
 			pWndButt->EnableWindow( FALSE );
@@ -90,53 +90,53 @@ void CWndGuildBank::OnInitialUpdate()
 	CRect rectInventory = pWndInventory->GetWindowRect( TRUE );
 	CPoint ptInventory = rectInventory.TopLeft();
 	CPoint ptMove;
-	
+
 	CRect rect = GetWindowRect( TRUE );
-	
+
 	if( ptInventory.x > rect.Width() / 2 )
 		ptMove = ptInventory - CPoint( rect.Width(), 0 );
 	else
 		ptMove = ptInventory + CPoint( rectInventory.Width(), 0 );
-	
+
 	Move( ptMove );
 
 //sun: 11, added guild bank log window
 	CWndButton* pWndButtLog = (CWndButton*)GetDlgItem(WIDC_LOG);
 	pWndButtLog->EnableWindow(TRUE);
 	pWndButtLog->SetVisible(TRUE);
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndGuildBank::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGuildBank::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_BANK, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Use when opening the window directly 
-BOOL CWndGuildBank::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Use when opening the window directly
+BOOL CWndGuildBank::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndGuildBank::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndGuildBank::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndGuildBank::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndGuildBank::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndGuildBank::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndGuildBank::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndGuildBank::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( WIN_DBLCLK == message )
 		return FALSE;
 
@@ -155,14 +155,14 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			return FALSE;
 		if( lpShortcut->m_pFromWnd == NULL )
 			return FALSE;
-		
+
 		pWndFrame	= lpShortcut->m_pFromWnd->GetFrameWnd();
 	}
 	else
 	{
 		return FALSE;
 	}
-	
+
 	if(  pWndFrame == NULL )
 		return FALSE;
 
@@ -179,12 +179,12 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					if( lpShortcut->m_dwData != 0 )
 					{
 						CWndItemCtrl* pWndItemCtrl = (CWndItemCtrl*)lpShortcut->m_pFromWnd;
-						
+
 						UINT SelectCount = pWndItemCtrl->GetSelectedCount();
 						if( SelectCount != 1)
 						{
 							g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
-							
+
 						}
 						else
 						{
@@ -194,7 +194,7 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 								pWndItemCtrl->GetItem( nItem );
 							}
 							FLItemElem* itemElem = (FLItemElem*)lpShortcut->m_dwData;
-							
+
 							if( itemElem->IsCharged() )
 							{
 								g_WndMng.PutString( prj.GetText( TID_GAME_NOTTRADE ), NULL, prj.GetTextColor( TID_GAME_NOTTRADE ) );
@@ -202,13 +202,13 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							}
 
 							if( itemElem->m_nItemNum > 1 )
-							{ 
+							{
 								g_WndMng.m_pWndTradeGold = new CWndTradeGold;
 								memcpy( &g_WndMng.m_pWndTradeGold->m_Shortcut, pLResult, sizeof(SHORTCUT) );
 								g_WndMng.m_pWndTradeGold->m_dwGold = itemElem->m_nItemNum;
 								g_WndMng.m_pWndTradeGold->m_nIdWndTo = APP_GUILD_BANK;
 								g_WndMng.m_pWndTradeGold->m_pWndBase = this;
-								
+
 								g_WndMng.m_pWndTradeGold->Initialize( NULL, APP_TRADE_GOLD );
 								g_WndMng.m_pWndTradeGold->MoveParentCenter();
 								g_WndMng.m_pWndTradeGold->SetTitle( prj.GetText( TID_MMI_BANK_SAVEITEM ) );
@@ -223,7 +223,7 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							{
 								g_DPlay.SendPutItemGuildBank( (BYTE)( lpShortcut->m_dwId ), 1, 1 );
 							}
-							
+
 						}
 					}
 				}
@@ -234,7 +234,7 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 			}
 			break;
-			
+
 		case	WNM_CLICKED:
 			{
 				switch( nID )
@@ -260,7 +260,7 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 		case WIDC_BUTTON1:		// Guild support (contribution)
 			SAFE_DELETE(m_pwndGuildMerit);
-			// TID_GAME_GUILDNOTHINGNAME 
+			// TID_GAME_GUILDNOTHINGNAME
 			{
 				CGuild *pGuild = g_pPlayer->GetGuild();
 				if( pGuild )
@@ -297,9 +297,9 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			{
 				CGuild* pGuild = g_pPlayer->GetGuild();
 				CGuildMember* pGuildMemberl;
-					
+
 				pGuildMemberl = pGuild->GetMember( g_pPlayer->m_idPlayer );
-						
+
 				if( pGuildMemberl && (pGuildMemberl->m_nMemberLv == GUD_MASTER || pGuildMemberl->m_nMemberLv == GUD_KINGPIN) )
 				{
 					CWndGuildBankLog* pwndbanklog = (CWndGuildBankLog*)GetWndBase(APP_GUILD_BANK_LOG);
@@ -317,38 +317,38 @@ BOOL CWndGuildBank::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			break;
 		}
 	}
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 //sun: 11, added guild bank log window
 //////////////////////////////////////////////////////////////////////////
 // Guild Bank Log Window
 //////////////////////////////////////////////////////////////////////////
 
-CWndGuildBankLog::CWndGuildBankLog() 
-{ 
+CWndGuildBankLog::CWndGuildBankLog()
+{
 }
 
-CWndGuildBankLog::~CWndGuildBankLog() 
-{ 
+CWndGuildBankLog::~CWndGuildBankLog()
+{
 }
 
-void CWndGuildBankLog::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
+void CWndGuildBankLog::OnDraw( C2DRender* p2DRender )
+{
+}
 
-void CWndGuildBankLog::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndGuildBankLog::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
-	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );	
+	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
 	WTCITEM tabTabItem;
 
 	CRect rect = pWndTabCtrl->GetClientRect();
 	rect.bottom -= 15;
-	
+
 	m_wndAddItemLog.Create( rect, pWndTabCtrl, 11 );
 	m_wndAddItemLog.AddWndStyle( WBS_NODRAWFRAME );
 
@@ -368,7 +368,7 @@ void CWndGuildBankLog::OnInitialUpdate()
 	tabTabItem.pszText = prj.GetText(TID_GAME_GUILD_BANK_ADDITEMLOG); //"Add item"
 	tabTabItem.pWndBase = &m_wndAddItemLog;
 	pWndTabCtrl->InsertItem( 0, &tabTabItem );
-	
+
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 	tabTabItem.pszText = prj.GetText(TID_GAME_GUILD_BANK_REMOVEITEMLOG); //"Remove item"
 	tabTabItem.pWndBase = &m_wndRemoveItemLog;
@@ -419,27 +419,27 @@ void CWndGuildBankLog::OnInitialUpdate()
 }
 
 // Calling this function for the first time opens the window.
-BOOL CWndGuildBankLog::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndGuildBankLog::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_BANK_LOG, 0, CPoint( 0, 0 ), pWndParent );
-} 
-
-BOOL CWndGuildBankLog::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
 }
 
-void CWndGuildBankLog::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+BOOL CWndGuildBankLog::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
 }
 
-void CWndGuildBankLog::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+void CWndGuildBankLog::OnLButtonUp( UINT nFlags, CPoint point )
+{
 }
 
-BOOL CWndGuildBankLog::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+void CWndGuildBankLog::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+
+BOOL CWndGuildBankLog::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_TABCTRL1 )
 	{
 		CWndTabCtrl* pTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
@@ -456,7 +456,7 @@ BOOL CWndGuildBankLog::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 	else if( nID == WIDC_OK )
 		Destroy();
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 void CWndGuildBankLog::UpdateScroll()
@@ -477,7 +477,7 @@ void CWndGuildBankLog::UpdateScroll()
 // Add Item Log Window
 //////////////////////////////////////////////////////////////////////////
 
-CWndAddItemLog::CWndAddItemLog() 
+CWndAddItemLog::CWndAddItemLog()
 {
 	m_nCurSelect = -1;
 	m_nFontHeight = 20;
@@ -520,7 +520,7 @@ void CWndAddItemLog::UpdateLogList()
 	g_DPlay.SendReqGuildBankLogList(nType);
 }
 
-void CWndAddItemLog::OnDraw( C2DRender* p2DRender ) 
+void CWndAddItemLog::OnDraw( C2DRender* p2DRender )
 {
 	CPoint pt( 3, 3 );
 	m_nDrawCount = 0;
@@ -532,9 +532,9 @@ void CWndAddItemLog::OnDraw( C2DRender* p2DRender )
 	m_nDrawCount = m_wndScrollBar.GetScrollPos();
 
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-	
+
 	std::vector < CString >::iterator iter = m_vLogList.begin();
-	
+
 	for(int i=0; iter != m_vLogList.end(); i++, iter++)
 	{
 		CString strFormat;
@@ -568,7 +568,7 @@ int CWndAddItemLog::GetDrawCount( void )
 // Remove Item Log Window
 //////////////////////////////////////////////////////////////////////////
 
-CWndRemoveItemLog::CWndRemoveItemLog() 
+CWndRemoveItemLog::CWndRemoveItemLog()
 {
 	m_nCurSelect = -1;
 	m_nFontHeight = 20;
@@ -606,12 +606,12 @@ void CWndRemoveItemLog::UpdateScroll()
 
 void CWndRemoveItemLog::UpdateLogList()
 {
-	m_vLogList.clear();	
+	m_vLogList.clear();
 	BYTE nType = 0x02;
 	g_DPlay.SendReqGuildBankLogList(nType);
 }
 
-void CWndRemoveItemLog::OnDraw( C2DRender* p2DRender ) 
+void CWndRemoveItemLog::OnDraw( C2DRender* p2DRender )
 {
 	CPoint pt( 3, 3 );
 	m_nDrawCount = 0;
@@ -623,9 +623,9 @@ void CWndRemoveItemLog::OnDraw( C2DRender* p2DRender )
 	m_nDrawCount = m_wndScrollBar.GetScrollPos();
 
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-	
+
 	std::vector < CString >::iterator iter = m_vLogList.begin();
-	
+
 	for(int i=0; iter != m_vLogList.end(); i++, iter++)
 	{
 		CString strFormat;
@@ -658,7 +658,7 @@ int CWndRemoveItemLog::GetDrawCount( void )
 // Receive Penya Log Window
 //////////////////////////////////////////////////////////////////////////
 
-CWndReceivePenyaLog::CWndReceivePenyaLog() 
+CWndReceivePenyaLog::CWndReceivePenyaLog()
 {
 	m_nCurSelect = -1;
 	m_nFontHeight = 20;
@@ -696,12 +696,12 @@ void CWndReceivePenyaLog::UpdateScroll()
 
 void CWndReceivePenyaLog::UpdateLogList()
 {
-	m_vLogList.clear();	
+	m_vLogList.clear();
 	BYTE nType = 0x03;
 	g_DPlay.SendReqGuildBankLogList(nType);
 }
 
-void CWndReceivePenyaLog::OnDraw( C2DRender* p2DRender ) 
+void CWndReceivePenyaLog::OnDraw( C2DRender* p2DRender )
 {
 	CPoint pt( 3, 3 );
 	m_nDrawCount = 0;
@@ -715,7 +715,7 @@ void CWndReceivePenyaLog::OnDraw( C2DRender* p2DRender )
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 	if( NULL == pWndWorld )
 		return;
-	
+
 	CString strFormat;
 	std::vector < CString >::iterator iter = m_vLogList.begin();
 	for(int i=0; iter != m_vLogList.end(); i++, iter++)
@@ -748,7 +748,7 @@ int CWndReceivePenyaLog::GetDrawCount( void )
 // Invest Penya Log Window
 //////////////////////////////////////////////////////////////////////////
 
-CWndInvestPenyaLog::CWndInvestPenyaLog() 
+CWndInvestPenyaLog::CWndInvestPenyaLog()
 {
 	m_nCurSelect = -1;
 	m_nFontHeight = 20;
@@ -786,12 +786,12 @@ void CWndInvestPenyaLog::UpdateScroll()
 
 void CWndInvestPenyaLog::UpdateLogList()
 {
-	m_vLogList.clear();	
+	m_vLogList.clear();
 	BYTE nType = 0x04;
 	g_DPlay.SendReqGuildBankLogList(nType);
 }
 
-void CWndInvestPenyaLog::OnDraw( C2DRender* p2DRender ) 
+void CWndInvestPenyaLog::OnDraw( C2DRender* p2DRender )
 {
 	CPoint pt( 3, 3 );
 	m_nDrawCount = 0;
@@ -803,9 +803,9 @@ void CWndInvestPenyaLog::OnDraw( C2DRender* p2DRender )
 	m_nDrawCount = m_wndScrollBar.GetScrollPos();
 
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-	
+
 	std::vector < CString >::iterator iter = m_vLogList.begin();
-	
+
 	for(int i=0; iter != m_vLogList.end(); i++, iter++)
 	{
 		CString strFormat;

@@ -9,7 +9,7 @@ extern	CPlayerMng	g_PlayerMng;
 
 // %Y%m%d%H%M%S
 
-CDPLoginSrvr::CDPLoginSrvr() 
+CDPLoginSrvr::CDPLoginSrvr()
 {
 	m_dpid	= 0xFFFFFFFF;
 
@@ -47,7 +47,7 @@ void CDPLoginSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 	CAr ar( (LPBYTE)lpMsg, dwMsgSize );
 	GETTYPE( ar );
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
-	
+
 	if( pfn ) {
 		( this->*( pfn ) )( ar );
 	}

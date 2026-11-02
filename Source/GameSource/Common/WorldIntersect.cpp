@@ -45,9 +45,9 @@ FLOAT CWorld::GetFullHeight( const D3DXVECTOR3& vPos )
 	}
 	END_LINKMAP_COLLISION
 	//END_LINKMAP
-	
-	
-	if( pMinObj )	// Is there a closest object hit by the ray	
+
+
+	if( pMinObj )	// Is there a closest object hit by the ray
 	{
 		pModel = pMinObj->m_pModel;
 		// Detailed check with ray and triangles
@@ -97,7 +97,7 @@ CObj *CWorld::GetObjByName(TCHAR* ObjName)
 		END_LINKMAP_COLLISION
 		//END_LINKMAP
 	}
-	
+
 	return NULL;
 }
 
@@ -143,7 +143,7 @@ BOOL	CWorld::ProcessObjCollision(D3DXVECTOR3 vPos, CObj* pTargetObj, CObj* pWall
 		}
 	}
 	END_LINKMAP
-	
+
 // 	FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkStatic, 0)
 // 			// pWallObj is a special box wrapping the entire wall, so failing collision means being outside the room
 // 	END_LINKMAP
@@ -162,7 +162,7 @@ BOOL	CWorld::TestTriIntersect(CObj* pWallObj, CObj* pTargetObj)
 
 	//	// If there is a collision object, use the collision object
 
-	
+
 	return FALSE;
 
 }
@@ -173,7 +173,7 @@ BOOL	CWorld::TestOBBIntersect(BBOX* BoxA, BBOX* BoxB)
 	float		ra, rb, t;
 	long		i, k;
 	D3DXVECTOR3 vDist = BoxB->Center - BoxA->Center;	// Line between the two boxes
-	float		fTrans[3]; 
+	float		fTrans[3];
 
  	for( i = 0; i < 3; ++i )			//If there is no backface, Extent becomes negative. It would be better to fix it at export time...
  	{
@@ -188,9 +188,9 @@ BOOL	CWorld::TestOBBIntersect(BBOX* BoxA, BBOX* BoxB)
 	for( i=0 ; i<3 ; i++ )
 		for( k=0 ; k<3 ; k++ )
 		{
-			fReal[i][k] = D3DXVec3Dot(&BoxA->Axis[i], &BoxB->Axis[k]); 
+			fReal[i][k] = D3DXVec3Dot(&BoxA->Axis[i], &BoxB->Axis[k]);
 		}
-	
+
 	//Compute the basis vectors of box A
 	for( i=0 ; i<3 ; i++ )
 	{
@@ -284,7 +284,7 @@ BOOL	CWorld::TestOBBIntersect(BBOX* BoxA, BBOX* BoxB)
 //
 FLOAT CWorld::GetUnderHeight( const D3DXVECTOR3 &vPos )
 {
-	static D3DXVECTOR3 vDir( 0.0f, -1000.0f, 0.0f );	
+	static D3DXVECTOR3 vDir( 0.0f, -1000.0f, 0.0f );
 	D3DXVECTOR3 vEnd = vPos + vDir;
 	Segment3 segment( vPos, vEnd );
 
@@ -313,7 +313,7 @@ FLOAT CWorld::GetUnderHeight( const D3DXVECTOR3 &vPos )
 	//END_LINKMAP
 
 LP1:
-	if( pMinObj )	// Is there a closest object hit by the ray	
+	if( pMinObj )	// Is there a closest object hit by the ray
 	{
 		FLOAT fDist;
 		pModel = pMinObj->m_pModel;
@@ -367,7 +367,7 @@ FLOAT CWorld::GetOverHeightForPlayer( D3DXVECTOR3 &vPos, CObj* /*pExceptionObj*/
 {
 	//suntodo: Problem found: even when multiple objects collide with the vertical vector, only the last hit object is checked.
 	//gmpbigsun( 20110406 ) : Detect multiple objects, then return the closest y coordinate.
-	
+
 	static D3DXVECTOR3 vDir( 0.0f, 1.0f, 0.0f );
 	D3DXVECTOR3 vIntersect, vEnd;
 	FLOAT fDist;
@@ -414,7 +414,7 @@ FLOAT CWorld::GetOverHeightForPlayer( D3DXVECTOR3 &vPos, CObj* /*pExceptionObj*/
 //
 FLOAT CWorld::GetOverHeight( D3DXVECTOR3 &vPos, CObj* /*pExceptionObj*/ )
 {
-	static D3DXVECTOR3 vDir( 0.0f, 1.0f, 0.0f );	
+	static D3DXVECTOR3 vDir( 0.0f, 1.0f, 0.0f );
 	D3DXVECTOR3 vIntersect, vEnd;
 	FLOAT fDist;
 
@@ -468,16 +468,16 @@ BOOL	CWorld::ProcessCollision( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 	CObj	*pObj = NULL;
 	CModel	*pModel = NULL;
 	D3DXVECTOR3	vEnd, vIntersect, vSlide;
-	
+
 	vEnd = vPos + vDir;		// Convert the ray to a line segment.
 	Segment3 segment( vPos, vEnd );
-	
+
 	*pOut = vDir;
 
 	//Collision is only done with OT_CTRL among dynamic objects.
 	FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkDynamic, nLayer )
 	{
-		if( pObj->GetType() == OT_CTRL ) 
+		if( pObj->GetType() == OT_CTRL )
 		{
 			// Test of line segment against object OBB.
 			pModel = pObj->m_pModel;
@@ -514,14 +514,14 @@ BOOL	CWorld::ProcessCollision( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 		}
 	}
 	END_LINKMAP
-		
-		
+
+
  	//FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	FOR_LINKMAP_COLLISION( this, vPos, pObj, nRange, CObj::linkStatic, nDefaultLayer )
 	{
 		// Test of line segment against object OBB.
 		pModel = pObj->m_pModel;
-		
+
 		//sun!!
 		if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 		{
@@ -544,7 +544,7 @@ BOOL	CWorld::ProcessCollision( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 					}
 				}
 				else if( nSlideCnt <= 1 )
-				{	
+				{
 #ifdef __LAYER_1015
 					int r = ProcessCollision( pOut, vPos, vSlide, nSlideCnt, nLayer );	// Check once more with the vector from the collision point to the slid point.
 #else	// __LAYER_1015
@@ -562,7 +562,7 @@ BOOL	CWorld::ProcessCollision( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 	}
 	END_LINKMAP_COLLISION
 	//END_LINKMAP
-		
+
 	return FALSE;
 }
 
@@ -603,7 +603,7 @@ BOOL	CWorld::ProcessCollisionReflection( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &v
 				mTM._41 = mTM._42 = mTM._43 = 0;
 				D3DXVec3TransformCoord( &vN, &vN, &mTM );	// If mTM has scale, the normal grows too, so Normalize must be done later.
 				D3DXVec3Normalize( &vN, &vN );
-				
+
 				v1.x = -vDir.x;	v1.y = -vDir.y;	v1.z = -vDir.z;	// -D
 				FLOAT fLenN = D3DXVec3Dot( &v1, &vN );			// -D dot N
 				vN *= (fLenN * 2.0f);							// (-D dot N) * 2  N must be a unit vector at this time.
@@ -611,7 +611,7 @@ BOOL	CWorld::ProcessCollisionReflection( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &v
 
 				if( nRecusCnt++ < 3 )
 					ProcessCollisionReflection( pOut, vPos, *pOut, nRecusCnt );
-				
+
 				return TRUE;
 			}
 		}
@@ -637,7 +637,7 @@ BOOL	CWorld::ProcessCollisionReflection( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &v
 				mTM._41 = mTM._42 = mTM._43 = 0;
 				D3DXVec3TransformCoord( &vN, &vN, &mTM );	// If mTM has scale, the normal grows too, so Normalize must be done later.
 				D3DXVec3Normalize( &vN, &vN );
-				
+
 				v1.x = -vDir.x;	v1.y = -vDir.y;	v1.z = -vDir.z;	// -D
 				FLOAT fLenN = D3DXVec3Dot( &v1, &vN );			// -D dot N
 				vN *= (fLenN * 2.0f);							// (-D dot N) * 2  N must be a unit vector at this time.
@@ -645,7 +645,7 @@ BOOL	CWorld::ProcessCollisionReflection( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &v
 
 				if( nRecusCnt++ < 3 )
 					ProcessCollisionReflection( pOut, vPos, *pOut, nRecusCnt );
-				
+
 				return TRUE;
 			}
 		}
@@ -664,13 +664,13 @@ D3DXVECTOR3 *FindTouchLandTri( D3DXVECTOR3 *pTris, int nMaxTri, const D3DXVECTOR
 	D3DXVECTOR3	v1, v2;
 	FLOAT	fDist;
 	BOOL	bRet;
-	
+
 	for( i = 0; i < nMaxTri; i ++ )
 	{
-		pv0 = pTris++;		
-		pv1 = pTris++;		
+		pv0 = pTris++;
+		pv1 = pTris++;
 		pv2 = pTris++;
-		
+
 		bRet = IsTouchRayTri( pv0, pv1, pv2, &vPos, &vDir, &fDist );
 		if( bRet && fDist >= 0.0f )	// Do not check back-facing faces.
 		{
@@ -678,7 +678,7 @@ D3DXVECTOR3 *FindTouchLandTri( D3DXVECTOR3 *pTris, int nMaxTri, const D3DXVECTOR
 			return pv0;
 		}
 	}
-	
+
 	return NULL;
 }
 
@@ -711,7 +711,7 @@ BOOL	CWorld::IntersectObjLine( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 			{
 				if( pObj->GetType() == OT_OBJ || pObj->GetType() == OT_CTRL )
 				{
-					if( pObj->IsCull() == FALSE /*&& pObj->GetModel()->m_pModelElem->m_dwDistant <= 1*/ ) 
+					if( pObj->IsCull() == FALSE /*&& pObj->GetModel()->m_pModelElem->m_dwDistant <= 1*/ )
 					{
 						if( nNonCullNum >= 10000 )
 						{
@@ -725,9 +725,9 @@ BOOL	CWorld::IntersectObjLine( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 				}
 			}
 		}
-		
+
 		int ObjSortNearToFar( const VOID* arg1, const VOID* arg2 );
-		qsort( pNonCullObjs, nNonCullNum, sizeof(CObj*), ObjSortNearToFar ); 
+		qsort( pNonCullObjs, nNonCullNum, sizeof(CObj*), ObjSortNearToFar );
 
 		CModel	*pModel = NULL;
 		D3DXVECTOR3	vIntersect;
@@ -759,7 +759,7 @@ BOOL	CWorld::IntersectObjLine( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, const
 #endif // CLIENT
 
 	BOOL bRet = FALSE;
-	
+
 	if( bWithTerrain )		// Terrain is checked too.
 	{
 		vDir = vEnd - vPos;		// Get the ray.
@@ -808,7 +808,7 @@ BOOL	CWorld::IntersectObjLine2( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, cons
 		bAble = TRUE;
 		if( bSkipTrans && pObj->m_pModel->m_pModelElem->m_bTrans )	// Objects that become semi-transparent are excluded from checking.
 			bAble = FALSE;
-		
+
 		if( bAble )
 		{
 			// Test of line segment against object OBB.
@@ -843,18 +843,18 @@ BOOL	CWorld::IntersectObjLine2( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, cons
 	}
 	END_LINKMAP_COLLISION
 	//END_LINKMAP
-	
+
 	if(bIsCol) return TRUE;
 
 	// Kang: Client code used for camera collision, so set the layer value to 0
 	FOR_LINKMAP( this, vPos, pObj, nRange, CObj::linkDynamic, nTempLayer )
 	{
-		if( pObj->GetType() == OT_CTRL ) 
+		if( pObj->GetType() == OT_CTRL )
 		{
 			bAble = TRUE;
 			if( bSkipTrans && pObj->m_pModel->m_pModelElem->m_bTrans )	// Objects that become semi-transparent are excluded from checking.
 				bAble = FALSE;
-			
+
 			if( bAble )
 			{
 				// Test of line segment against object OBB.
@@ -877,7 +877,7 @@ BOOL	CWorld::IntersectObjLine2( D3DXVECTOR3 *pOut, const D3DXVECTOR3 &vPos, cons
 		}
 	}
 	END_LINKMAP
-	
+
 	if( bWithTerrain )		// Terrain is checked too.
 	{
 		vDir = vEnd - vPos;		// Get the ray.
@@ -902,7 +902,7 @@ BOOL	CWorld::IntersectObjLine2( D3DXVECTOR3 * /*pOut*/, const D3DXVECTOR3 &/*vPo
 // Check the floor colliding with the given ray. - Used for laser attacks.
 FLOAT CWorld::IntersectRayTerrain2( const D3DXVECTOR3 &vPickRayOrig, const D3DXVECTOR3 &vPickRayDir )
 {
-#ifdef __CLIENT	
+#ifdef __CLIENT
 	D3DXVECTOR3 vPickRayAdd ;
 	D3DXVECTOR3 vPickRayCur;
 	D3DXVECTOR3 vLength;
@@ -911,17 +911,17 @@ FLOAT CWorld::IntersectRayTerrain2( const D3DXVECTOR3 &vPickRayOrig, const D3DXV
 	BOOL bTriangle1 = FALSE;
 	D3DXVECTOR3 vecIntersect;
 	FLOAT fDist;               // Ray-Intersection Parameter Distance
-	FLOAT fNearDist = m_fFarPlane;                    
-	
+	FLOAT fNearDist = m_fFarPlane;
+
 	vPickRayCur = vPickRayOrig;
 	vPickRayAdd = vPickRayDir;
 	vPickRayAdd.x *= (FLOAT)MPU * 2;
 	vPickRayAdd.z *= (FLOAT)MPU * 2;
 	vPickRayAdd.y *= (FLOAT)MPU * 2;
-	
+
 	FLOAT fFarPlane = m_fFarPlane;
 	fFarPlane /= 2;
-	do 
+	do
 	{
 		vPickRayCur += vPickRayAdd;
 		if( VecInWorld( vPickRayCur ) )
@@ -939,12 +939,12 @@ FLOAT CWorld::IntersectRayTerrain2( const D3DXVECTOR3 &vPickRayOrig, const D3DXV
 						v2=D3DXVECTOR3( (FLOAT)( tempx + MPU ), GetLandHeight( ( FLOAT ) tempx + MPU, ( FLOAT ) tempy       ), (FLOAT)( tempy       ) );
 						v3=D3DXVECTOR3( (FLOAT)( tempx       ), GetLandHeight( ( FLOAT ) tempx      , ( FLOAT ) tempy + MPU ), (FLOAT)( tempy + MPU ) );
 						v4=D3DXVECTOR3( (FLOAT)( tempx + MPU ), GetLandHeight( ( FLOAT ) tempx + MPU, ( FLOAT ) tempy + MPU ), (FLOAT)( tempy + MPU ) );
-						if( IntersectTriangle( v1, v2, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) ) 
+						if( IntersectTriangle( v1, v2, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) )
 						{
 							if( fDist < fNearDist ) { fNearDist = fDist; bTriangle1 = TRUE; }
 						}
 						else
-							if( IntersectTriangle( v2, v4, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) ) 
+							if( IntersectTriangle( v2, v4, v3, vPickRayOrig, vPickRayDir, &vecIntersect, &fDist ) )
 							{
 								if( fDist < fNearDist ) {	fNearDist = fDist; bTriangle1 = TRUE; }
 							}
@@ -961,7 +961,7 @@ FLOAT CWorld::IntersectRayTerrain2( const D3DXVECTOR3 &vPickRayOrig, const D3DXV
 	FLOAT	x, z;
 	int		i, j;
 	FLOAT	fDist = 0, fMinDist = 65535.0f;
-	BOOL	bRet = FALSE; 
+	BOOL	bRet = FALSE;
 
 	x = vPickRayOrig.x;		z = vPickRayOrig.z;
 
@@ -1007,15 +1007,15 @@ BOOL CanSlide( const D3DXVECTOR3& v0, const D3DXVECTOR3& v1, const D3DXVECTOR3& 
 				 float fCosine, D3DXVECTOR3* pOut )
 {
 	// 1. Compute normal
-	D3DXVECTOR3	u = v1 - v0;		
+	D3DXVECTOR3	u = v1 - v0;
 	D3DXVECTOR3	v = v2 - v0;
 
 	D3DXVECTOR3 vN;
-	D3DXVec3Cross( &vN, &u, &v );					
+	D3DXVec3Cross( &vN, &u, &v );
 	D3DXVec3Normalize( &vN, &vN );
 
 	// 2. Compute the slide vector only for faces tilted beyond a certain angle
-	D3DXVECTOR3	vDir( 0.0f, -1.0f, 0.0f );		
+	D3DXVECTOR3	vDir( 0.0f, -1.0f, 0.0f );
 	if( D3DXVec3Dot( &vN, &vDir ) > fCosine )
 	{
 		vDir.y = -0.2f;									// Sliding speed
@@ -1033,8 +1033,8 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DX
 {
 	D3DXVECTOR3		vDir( 0.0f, -1.5f, 0.0f );	// Character height (1.5)
 	D3DXVECTOR3		vIntersect;
-	float			fMaxY = -65535.0f;			
-	D3DXVECTOR3		vOut( 0.0f, 0.0f, 0.0f );	
+	float			fMaxY = -65535.0f;
+	D3DXVECTOR3		vOut( 0.0f, 0.0f, 0.0f );
 	CObj*			pObj;
 	CModel*			pModel;
 	int				nRange = 0;
@@ -1050,7 +1050,7 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DX
 
 			// Test of ray (vPos-vDir) against object OBB.
 			pModel = pObj->m_pModel;
-			if( pObj->GetType() == OT_CTRL ) 
+			if( pObj->GetType() == OT_CTRL )
 			{
 				if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 				{
@@ -1115,7 +1115,7 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DX
 	D3DXVECTOR3 vLandTri[3];
 	GetLandTri( vPos.x, vPos.z, vLandTri );		// Read the heightmap triangle at the current position
 	BOOL b = IsTouchRayTri( &vLandTri[0], &vLandTri[1], &vLandTri[2], &vPos, &vDir, &fDist );
-	
+
 #ifdef _DEBUG
 	if( b == FALSE )
 		FLERROR_LOG( PROGRAM_NAME, _T( "D3DXIntersectTri x:%f z:%f" ), vPos.x, vPos.z );
@@ -1125,7 +1125,7 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DX
 	vIntersect.z = vPos.z;
 
 	if( fMaxY > vIntersect.y )  // If there is an intersection above the terrain?
-	{		
+	{
 		if( pOut->y )			// Cannot slide below the terrain.
 		{
 			if( pOut->y < vIntersect.y )
@@ -1136,14 +1136,14 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **ppObj, const D3DX
 	{
 		*pOut = D3DXVECTOR3( 0.0f, 0.0f, 0.0f );
 		fMaxY = vIntersect.y;
-	
+
 		// Sliding on terrain - slides only when tilted 112 degrees or more.
-		if( CanSlide( vLandTri[0], vLandTri[1], vLandTri[2], -0.37864f, &vDir ) )	 // -0.37864f = cos(112) 
+		if( CanSlide( vLandTri[0], vLandTri[1], vLandTri[2], -0.37864f, &vDir ) )	 // -0.37864f = cos(112)
 		{
 			D3DXVECTOR3 vTris[3 * 9 * 2];							// 54 triangles
 			int nCount = GetLandTris( vPos.x, vPos.z, vTris ) / 3;	// Read the 9 grid triangles around vPos.
 			// Check whether any triangle on the slide-direction side of the intersection collides...
-			D3DXVECTOR3* p = FindTouchLandTri( vTris, nCount, vIntersect, vDir, &fDist );	
+			D3DXVECTOR3* p = FindTouchLandTri( vTris, nCount, vIntersect, vDir, &fDist );
 			if( p )
 				*pOut = vIntersect + vDir * fDist;
 			else
@@ -1184,7 +1184,7 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D
 
 			// Test of ray (vPos-vDir) against object OBB.
 			pModel = pObj->m_pModel;
-			if( pObj->GetType() == OT_CTRL ) 
+			if( pObj->GetType() == OT_CTRL )
 			{
 				if( pModel->TestIntersectionOBB_Line( segment, pObj ) == TRUE )
 				{
@@ -1251,7 +1251,7 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D
 	D3DXVECTOR3	v1, v2;
 	// Read the heightmap triangle at the current position
 	// Find the intersect point with the vertical vector (height) and compute the slide.
-	// 
+	//
 	D3DXVECTOR3 pTri[3 * 9 * 2];		// 54 triangles
 	FLOAT	fDist;
 	FLOAT	vx, vz;
@@ -1269,8 +1269,8 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D
 	vIntersect.x = vx;
 	vIntersect.z = vz;
 	vIntersect.y = (vPos.y + fDist * vDir.y); + 0.01f;		// Intersection of the vertical ray and floor triangle - this is also used as height.
-	
-	
+
+
 	v2.x = v2.z = 0;	v2.y = -1.0f;	// This must be a unit vector.
 	// -0.19080f == cos(101)   -0.37864 == cos(112)
 	D3DXVECTOR3 *p = NULL, vTemp9;

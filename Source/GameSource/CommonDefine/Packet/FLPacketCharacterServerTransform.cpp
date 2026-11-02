@@ -44,11 +44,11 @@ FLPacket( SNAPSHOTTYPE_CHARACTER_SERVER_TRANSFORM_OPEN_NOTI )
 bool	FLSnapshotCharacterServerTransformNoti::BodySerialize( CAr& kAr )	const
 {
 	kAr << dwItemObjID;
-	
-// 
-// 
+
+//
+//
 // 		kAr << *pos;
-// 
+//
 
 	return true;
 }
@@ -58,7 +58,7 @@ bool	FLSnapshotCharacterServerTransformNoti::BodyDeserialize( CAr& kAr )
 	kAr >> dwItemObjID;
 
 // 	kAr >> byCount;
-// 
+//
 // 		T_SERVER_INFO kServerInfo;
 // 		kAr >> kServerInfo;
 

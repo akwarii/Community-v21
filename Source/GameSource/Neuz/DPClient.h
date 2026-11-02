@@ -73,7 +73,7 @@ class CDPClient : public CDPMng
 {
 private:
 	SNAPSHOT	m_ss;
-	LONG		m_lError; 
+	LONG		m_lError;
 	PLAYERANGLE		m_pa;
 
 public:
@@ -88,7 +88,7 @@ public:
 	u_long  m_uLoginPlayerIdGuild[ 200 ];
 	u_long  m_uLoginGuildMulti[ 200 ];
 
-	DWORD	m_dwReturnScroll;		// Scroll of Return 
+	DWORD	m_dwReturnScroll;		// Scroll of Return
 
 #ifdef __TRAFIC_1218
 	CTraficLog	m_traficLog;
@@ -169,7 +169,7 @@ public:
 	void	SendRemovePartyMember( u_long LeaderId, u_long MemberId );
 	void	SendChangeShareItem( int nItemMode );
 	void	SendChangeShareExp( int nExpMode );
-	void	SendExpBoxInfo( OBJID objid );		
+	void	SendExpBoxInfo( OBJID objid );
 	void	SendChangeTroup( BOOL bSendName, const char * szPartyName = "" );
 	void	SendChangePartyName( const char * szPartyName );
 	void	SendDuelRequest( CMover* pSrc, CMover* pDst );
@@ -181,7 +181,7 @@ public:
 	void	SendPartyChangeLeader( u_long uLeaderId, u_long uChangerLeaderid );
 	void	SendMoverFocus( u_long uidPlayer );
 	void	SendChangeFace( u_long objid, DWORD dwFaceNum, int cost);
-	
+
 	void	SendScriptDialogReq( OBJID objid, LPCTSTR lpKey, int nGlobal1, int nGlobal2, int nGlobal3, int nGlobal4 );
 	void	SendOpenShopWnd( OBJID objid );
 	void	SendCloseShopWnd( void );
@@ -201,13 +201,13 @@ public:
 	void	SendSfxID( OBJID idTarget, int idSfxHit, DWORD dwType, DWORD dwSkill = NULL_ID, int nMaxDmgCnt = 1 );
 	void	SendSetTarget( OBJID idTarget, BYTE bClear );
 	void	SendTeleSkill( OBJID objid, D3DXVECTOR3 vPos );
-		
+
 	void	SendIncJobLevel( CHAR chID );
 	void	SendExp( EXPINTEGER nExp );
 	void	SendChangeJob( int nJob, BOOL bGama = TRUE );
 
 	void	SendOpenBankWnd( DWORD dwId, DWORD dwItemId );
-	
+
 	void	SendFocusObj();
 
 	void	SendOpenGuildBankWnd();
@@ -230,7 +230,7 @@ public:
 	void	SendPutGoldBankToBank( BYTE nPutSlot, BYTE nSlot, DWORD dwGold );
 	void	SendStateModeCancel( DWORD dwStateMode, BYTE nFlag );
 
-	
+
 	void	SendMoveBankItem( BYTE nSrcIndex, BYTE nDestIndex );
 
 	void	SendChangeBankPass( const char *szLastPass, const char *szNewPass, DWORD dwId, DWORD dwItemId );
@@ -244,16 +244,16 @@ public:
 	void	SendScriptCreateItem( BYTE nItemType, DWORD dwItemId, int nNum, int nOption );
 	void	SendScriptAddGold( int nGold );
 	void	SendScriptRemoveQuest( int nQuestId );
-	void	SendSetQuest( int nQuestIdx, int nQuest );		
+	void	SendSetQuest( int nQuestIdx, int nQuest );
 	void	SendScriptReplace( DWORD dwWorld, D3DXVECTOR3 vPos );
 	void	SendScriptReplaceKey( DWORD dwWorld, LPCSTR lpszKey );
 	void    SendScriptAddExp( int nExp );
 	void	SendCreateGuildCloak( void );
 //________________________________________________________________________________
 	void	SendPlayerBehavior( void );
-		
+
 	void	SendPlayerDestObj( OBJID objid, float fRange = 0.0f );
-	void	SendCtrlCoolTimeCancel();		
+	void	SendCtrlCoolTimeCancel();
 	void	SendQueryGetDestObj( CMover* pMover );
 	void	SendGetDestObj( OBJID objid, OBJID objidDest );
 	void	SendSkillTaskBar( void );
@@ -276,9 +276,9 @@ public:
 	void	SendSetState( int state );
 	void	SendFriendInterceptState( u_long uidPlayer );
 	void	SendRemoveFriend( u_long uidPlayer );
-	void	SendUpgradeBase( DWORD dwItemId0, DWORD dwItemId1, 
-							DWORD dwItemId2, DWORD dwItemCount2, 
-							DWORD dwItemId3, DWORD dwItemCount3, 
+	void	SendUpgradeBase( DWORD dwItemId0, DWORD dwItemId1,
+							DWORD dwItemId2, DWORD dwItemCount2,
+							DWORD dwItemId3, DWORD dwItemCount3,
 							DWORD dwItemId4, DWORD dwItemCount4,
 							DWORD dwItemId5, DWORD dwItemCount5 );
 
@@ -324,7 +324,7 @@ public:
 	void	OnSetWar( OBJID objid, CAr & ar );
 	void	SendDeclWar( u_long idMaster, const char* szGuild );
 	void	SendAcptWar( u_long idMaster, u_long idDecl );
-	
+
 	void	SendSurrender( u_long idPlayer );	// Surrender
 	void	SendQueryTruce( u_long idPlayer );	// Ceasefire request
 	void	SendAcptTruce( u_long idPlayer );	// Ceasefire accept
@@ -339,10 +339,10 @@ public:
 
 	void	OnRemoveSkillInfluence( OBJID objid, CAr & ar );
 	void	OnRemoveAllSkillInfluence( OBJID objid, CAr & ar );
-	
+
 	void	OnRequestGuildRank( CAr & ar );
 	void	SendActionPoint( int nAP );
-		
+
 //________________________________________________________________________________
 
 	void	SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart = -1 , BOOL bResult = TRUE );
@@ -387,7 +387,7 @@ public:
 	void	SendWantedName();
 
 	void	SendWantedInfo( LPCTSTR szPlayer );
-	void	SendReqLeave();	
+	void	SendReqLeave();
 	void	SendReqRevivalBySkill( const bool allowRevival );
 	void	SendChangePKPVPMode( DWORD dwMode, int nFlag );
 	void	SendDoEscape( void );
@@ -448,17 +448,17 @@ public:
 	void	SendGC1to1TenderFailed();
 	void	OnGC1to1TenderOpenWnd( CAr & ar );
 	void	OnGC1to1TenderView( CAr & ar );
-	
+
 	void	OnGC1to1NowState( CAr & ar );
 	void	OnGC1to1WarResult( CAr & ar );
-	
+
 	void	SendGC1to1MemberLienUpOpenWnd();
 	void	SendGC1to1MemberLienUp( std::vector<u_long>& vecMemberId );
 	void	OnGC1to1MemberLineUpOpenWnd( CAr & ar );
 
 	void	SendGC1to1TeleportToNPC();
 	void	SendGC1to1TeleportToStage();
-	
+
 // Guild warehouse log feature world,database,neuz
 	void	SendReqGuildBankLogList( BYTE byListType );
 	void	OnGuildBankLogList( CAr & ar );
@@ -473,8 +473,8 @@ public:
 //sun: 13, Master
 	void	SendReqHonorList();
 	void	SendReqHonorTitleChange( int nChange );
-	void	OnHonorListAck( CAr & ar ); 
-	void	OnHonorChangeAck( OBJID objid,CAr & ar ); 
+	void	OnHonorListAck( CAr & ar );
+	void	OnHonorChangeAck( OBJID objid,CAr & ar );
 
 	//sun: 8th Angel summon Neuz, World, Trans
 	void SendCreateAngel(CString sendstr);
@@ -489,7 +489,7 @@ public:
 
 #ifdef	KEYBOARD_SET
 	void SendKeyBoard (int nKeyType);
-#endif	// KEYBOARD_SET 
+#endif	// KEYBOARD_SET
 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	void SendCostumeSetGem( OBJID objItemWeapon, OBJID objItemGem );
@@ -520,7 +520,7 @@ public:
 #endif	// INVENTORY_ITEM_ALIGN
 	void	OnDoEquip( OBJID objid, CAr & ar );
 	void	OnShipActMsg( OBJID objid, CAr & ar );
-		
+
 	void	OnTrade( OBJID objid, CAr & ar );
 	void	OnConfirmTrade( OBJID objid, CAr & ar );
 	void	OnConfirmTradeCancel( OBJID objid, CAr & ar );
@@ -545,7 +545,7 @@ public:
 	void	OnBankWindow( OBJID objid, CAr & ar );
 
 	void    OnFocusObj( CAr & ar );
-	
+
 	void	OnGuildBankWindow( OBJID objid, CAr & ar );
 	void	OnPutItemGuildBank( OBJID objid, CAr & ar );
 	void	OnGetItemGuildBank( OBJID objid, CAr & ar );
@@ -569,7 +569,7 @@ public:
 
 	void	OnSetPointParam( OBJID objid, CAr & ar );
 	void	OnSetScale( OBJID objid, CAr & ar );
-		
+
 	void	OnSetPos( OBJID objid, CAr & ar );
 	void	OnSetPosAngle( OBJID objid, CAr & ar );
 	void	OnSetLevel( OBJID objid, CAr & ar );
@@ -581,7 +581,7 @@ public:
 	void	OnText( CAr & ar );
 
 	void	OnAllAction( CAr & ar );
-	
+
 	void	OnRevivalBySkill( OBJID objid );
 	void	OnRevivalCurrentPos( OBJID objid );
 	void	OnRevivalLodestar( OBJID objid );
@@ -599,11 +599,11 @@ public:
 	void	OnAttackSP( OBJID objid, CAr & ar );
 	void	OnMoverSetDestObj( OBJID objid, CAr & ar );
 	void	OnUseSkill( OBJID objid, CAr & ar );
-	
+
 	void	OnCreateSfxObj( OBJID objid, CAr & ar );
 	void	OnRemoveSfxObj( OBJID objid, CAr & ar );	//sun, 11, Probability skill effect fix world,neuz
 
-	void	OnCreateSfxAllow( OBJID objid, CAr & ar );				
+	void	OnCreateSfxAllow( OBJID objid, CAr & ar );
 	void	OnDefinedText( CAr & ar );
 	void	OnChatText( CAr & ar );
 	void	OnDefinedText1( CAr & ar );
@@ -643,7 +643,7 @@ public:
 	void	OnPartyMapInfo( CAr & ar );
 
 	void	OnChatting( OBJID objid, CAr & ar );
-	
+
 	void	OnCommonPlace( OBJID objid, CAr & ar );
 	void	OnDoApplySkill( OBJID objid, CAr & ar );
 	void	OnCommonSkill( OBJID objid, CAr & ar );
@@ -651,7 +651,7 @@ public:
 	void	OnSetLocalEvent( CAr & ar );
 	void	OnGameRate( CAr & ar );
 	void	OnClearTarget( CAr & ar );
-	
+
 	void	OnEventLuaDesc( CAr & ar );					//sun: 9, Event (Lua script applied)
 	void	OnRemoveAttributeResult( CAr & ar );		//sun: 10, Remove attribute refining (changed to 10th)
 
@@ -662,13 +662,13 @@ public:
 #endif // __S1108_BACK_END_SYSTEM
 
 	void	OnChangeFace( CAr & ar );
-	
+
 	void	OnGuildCombat( CAr& ar );
 	void	OnQuestTextTime( CAr& ar );
-	
+
 	void	OnGCInWindow( CAr& ar );
 	void	OnGCRequestStatus( CAr& ar );
-	void	OnGCSelectPlayer( CAr& ar );	
+	void	OnGCSelectPlayer( CAr& ar );
 	void	OnGuildCombatEnterTime( CAr & ar );
 	void	OnGuildCombatNextTimeState( CAr & ar );
 	void	OnGuildCombatState( CAr & ar );
@@ -683,7 +683,7 @@ public:
 	void	OnGCBestPlayer( CAr & ar );
 	void	OnGCWarPlayerList( CAr & ar );
 	void	OnGCTele( CAr & ar );
-	void	OnGCDiagMessage( CAr & ar );	
+	void	OnGCDiagMessage( CAr & ar );
 	void	OnIsRequest( CAr & ar );
 	void	OnGCLog( CAr & ar );
 	void	OnGCLogRealTime( CAr & ar );
@@ -701,7 +701,7 @@ public:
 
 	void	OnSExpBoxInfo( OBJID objid, CAr & ar );
 	void	OnSExpBoxCoolTime( OBJID objid, CAr & ar );
-	
+
 	void	OnFriendGameJoin( CAr & ar );
 	void	OnAddFriend( CAr & ar );
 	void	OnRemoveFriend( CAr & ar );
@@ -746,7 +746,7 @@ public:
 	void	OnClearUseSkill( OBJID objid );
 	void	OnSetFame( OBJID objid, CAr & ar );
 	void	OnSetFuel( OBJID objid, CAr & ar );
-		
+
 		//________________________________________________________________________________
 	void	OnMoverBehavior( OBJID objid, CAr & ar );
 	void	OnQueryGetDestObj( CAr & ar );
@@ -796,7 +796,7 @@ public:
 	void	OnSetStun( OBJID objid, CAr & ar );
 	void	OnSendActMsg( OBJID objid, CAr & ar );
 	void	OnPushPower( OBJID objid, CAr & ar );
-		
+
 public:
 private:
 
@@ -814,7 +814,7 @@ private:
 	void	OnResetBuffSkill( OBJID objid, CAr & ar );
 	void	OnWantedInfo( CAr & ar );
 	void	OnWantedList( CAr & ar );
-	void	OnWantedName( CAr & ar );		
+	void	OnWantedName( CAr & ar );
 	void	OnRevivalBySkillMessage();
 	void	OnWorldMsg( OBJID objid, CAr & ar );
 	void	OnSetPlayerName( CAr & ar );
@@ -849,7 +849,7 @@ private:
 
 #ifdef __TRAFIC_1218
 	void	OnTraficLog( CAr & ar );
-#endif	// __TRAFIC_1218	
+#endif	// __TRAFIC_1218
 
 //sun: 9, 9th-10th pets
 	void	OnPetCall( OBJID objid, CAr & ar );
@@ -857,7 +857,7 @@ private:
 	void	OnPetSetExp( OBJID objid, CAr & ar );
 	void	OnPet( OBJID objid, CAr & ar );
 	void	OnPetLevelup( OBJID objid, CAr & ar );
-	void	OnPetState( OBJID objid, CAr & ar ); 
+	void	OnPetState( OBJID objid, CAr & ar );
 	void	OnPetFeed( OBJID objid, CAr & ar );
 	void	OnPetFoodMill( OBJID objid, CAr & ar );
 
@@ -1154,7 +1154,7 @@ private:			//Colosseum
 	void	OnColosseum_RegistAdditionalRealMonsterRateItemAck( CAr & ar );		//Register : Colosseum true-monster probability increase item
 	void	OnColosseum_UnregistAdditionalRealMonsterRateItemAck( CAr & ar );	//Unregister : Colosseum true-monster probability increase item
 	void	OnColosseum_RegistedAdditionalRealMonsterRateItemNoti( CAr & ar );	//Registration info : Colosseum true-monster probability increase item
-	void	OnColosseum_RankingInfo( CAr & ar );								//Ranking info : Colosseum 
+	void	OnColosseum_RankingInfo( CAr & ar );								//Ranking info : Colosseum
 
 public:
 	//////////////////////////////////////////////////////////////////////////
@@ -1272,11 +1272,11 @@ public:
 	void SendColosseumRegistAdditionalRealMonsterRateItem( const DWORD dwItemObjID );	//Register Colosseum true-monster probability increase item
 	void SendColosseumUnregistAdditionalRealMonsterRateItem();							//Unregister Colosseum true-monster probability increase item
 	void SendColosseumGetRankingInfo();													//Ranking info request
-	
+
 private:
 	void OnColosseumEnter( CAr & ar );				//Entry, received by party leader only.
 	void OnColosseumInvite( CAr & ar );				//Colosseum entry invitation from the party leader
-	void OnColosseumWaitingStart( CAr& ar );		//Waiting to start ( inviting party members.. ) 
+	void OnColosseumWaitingStart( CAr& ar );		//Waiting to start ( inviting party members.. )
 	void OnColosseumWaitingStageReady( CAr& ar );   //Stage preparation start
 	void OnColosseumStartedStage( CAr& ar );		//Stage started
 	void OnColosseumEndedState( CAr& ar );			//Stage ended
@@ -1286,7 +1286,7 @@ private:
 	void OnColosseumAllCleared( CAr & ar );			// Colosseum ended
 
 // EVENT ARENA
-	
+
 private:
 	void OnEArena_TeamInfo( CAr& ar );				//Team info
 	void OnEArena_TeamMemberLogin( CAr& ar );		//Team member login
@@ -1345,7 +1345,7 @@ private:
 	// Flyff Piece system
 	void	OnFlyffPieceExchangeList( CAr & ar );
 	void	OnExchangeFlyffPieceItemAck( CAr & ar );
-	
+
 //________________________________________________________________________________
 //	Operator commands
 	void	OnShout( CAr & ar );
@@ -1356,7 +1356,7 @@ private:
 	void	OnGetCorePlayer( CAr & ar );
 	void	OnSystem( CAr & ar );
 	void	OnCaption( CAr & ar );
-	
+
 	void    OnDisguise( OBJID objid, CAr & ar );
 	void    OnNoDisguise( OBJID objid, CAr & ar );
 
@@ -1367,7 +1367,7 @@ private:
 	void	OnRefreshBuffAdjValue( CAr & ar );
 
 	void	OnMadrigalSystemActivation( CAr & ar );
-	void	OnCommonItemExchangeAck( CAr & ar );		// General-purpose item exchange 
+	void	OnCommonItemExchangeAck( CAr & ar );		// General-purpose item exchange
 #ifdef PAT_LOOTOPTION
 	void	OnPetLootOption( CAr & ar );
 #endif // PAT_LOOTOPTION

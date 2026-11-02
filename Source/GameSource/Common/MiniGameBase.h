@@ -53,7 +53,7 @@ struct __MINIGAME_EXT_PACKET : public __MINIGAME_PACKET
 class CMiniGameBase
 {
 public:
-		
+
 	CMiniGameBase(void);
 	virtual ~CMiniGameBase(void);
 

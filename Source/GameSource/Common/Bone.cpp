@@ -63,7 +63,7 @@ BONE	*CBones :: FindBone( int nID )
 		if( pBone->m_nID == nID )	return pBone;
 		pBone ++;
 	}
-	
+
 	return NULL;
 }
 */
@@ -79,8 +79,8 @@ int		CBones :: LoadBone( LPCTSTR szFileName )
 	int		nVer = 0;
 
 	CResFile resFp;
-	BOOL bRet = resFp.Open( MakePath( DIR_MODEL, szFileName ), "rb" );	
-	if( bRet == FALSE )		
+	BOOL bRet = resFp.Open( MakePath( DIR_MODEL, szFileName ), "rb" );
+	if( bRet == FALSE )
 		return	FAIL;
 
 	resFp.Read( &nVer, 4, 1 );		// version
@@ -128,12 +128,12 @@ int		CBones :: LoadBone( LPCTSTR szFileName )
 	}
 
 	resFp.Read( &m_bSendVS, 4, 1 );
-	
+
 	// Matrix of the right-hand weapon grip position
 	resFp.Read( &m_mLocalRH, sizeof(D3DXMATRIX), 1 );
 	resFp.Read( &m_mLocalShield, sizeof(D3DXMATRIX), 1 );
 	resFp.Read( &m_mLocalKnuckle, sizeof(D3DXMATRIX), 1 );
-	
+
 	// Version with m_vEvent added.
 	if( nVer == 5 )
 	{
@@ -358,7 +358,7 @@ int		CMotion :: LoadMotion( LPCTSTR szFileName )
 
 	CResFile resFp;
 	BOOL bRet = resFp.Open( MakePath( DIR_MODEL, szFileName ), "rb" );
-	if( bRet == FALSE )	
+	if( bRet == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s : not found" ), szFileName );
 		resFp.Close();
@@ -385,8 +385,8 @@ int		CMotion :: LoadMotion( LPCTSTR szFileName )
 
 	// Copy file name
 	FLStrcpy( m_szName, _countof( m_szName ), szFileName );
-	
-	resFp.Read( &m_fPerSlerp, sizeof(float), 1 );		// 
+
+	resFp.Read( &m_fPerSlerp, sizeof(float), 1 );		//
 	resFp.Seek( 32, SEEK_CUR );		// reserved
 
 	resFp.Read( &nNumBone, 4, 1 );			// Read bone count
@@ -401,7 +401,7 @@ int		CMotion :: LoadMotion( LPCTSTR szFileName )
 		return FAIL;
 	}
 
-	// path 
+	// path
 	int nTemp;
 	resFp.Read( &nTemp, 4, 1 );	// Is there path info?
 	if( nTemp )
@@ -413,14 +413,14 @@ int		CMotion :: LoadMotion( LPCTSTR szFileName )
 	//
 	// Read TM_Animation data.
 	ReadTM( &resFp, nNumBone, nNumFrame );
-	
+
 	// Read frame attributes.
 	resFp.Read( m_pAttr, sizeof(MOTION_ATTR) * nNumFrame, 1 );
 
 	resFp.Read( &m_nMaxEvent, 4, 1 );	// Store event coordinates
 	if( m_nMaxEvent > 0 )
 		resFp.Read( m_vEvent, sizeof(D3DXVECTOR3) * m_nMaxEvent, 1 );
-	
+
 
 	resFp.Close();
 
@@ -444,12 +444,12 @@ void	CMotion :: ReadTM( CResFile *file, int nNumBone, int nNumFrame )
 	//--- Read skeleton structure info.
 	m_pBoneInfo = new BONE[ nNumBone ];			// Allocate as many as the bone count
 	memset( m_pBoneInfo, 0, sizeof(BONE) * nNumBone );		// zero clear
-	
+
 	int		nLen;
 	for( i = 0; i < nNumBone; i ++ )
 	{
 		file->Read( &nLen, 4, 1 );
-		if( nLen > 32 )		
+		if( nLen > 32 )
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s bonename is too long" ), m_szName );
 
 		file->Read( m_pBoneInfo[i].m_szName,	nLen, 1 );		// bone node name
@@ -457,7 +457,7 @@ void	CMotion :: ReadTM( CResFile *file, int nNumBone, int nNumFrame )
 		file->Read( &m_pBoneInfo[i].m_mLocalTM,		sizeof(D3DXMATRIX), 1 );			// LocalTM
 		file->Read( &m_pBoneInfo[i].m_nParentIdx,	4, 1 );								// parent bone index
 	}
-	
+
 	// Set the parent pointer
 	for( i = 0; i < nNumBone; i ++ )
 	{
@@ -466,7 +466,7 @@ void	CMotion :: ReadTM( CResFile *file, int nNumBone, int nNumFrame )
 		else
 			m_pBoneInfo[i].m_pParent = &m_pBoneInfo[ m_pBoneInfo[i].m_nParentIdx ];
 	}
-	
+
 
 	file->Read( &nNumSize, 4, 1 );			// Read frame size - memory pool size
 	//--- Read motion.
@@ -476,7 +476,7 @@ void	CMotion :: ReadTM( CResFile *file, int nNumBone, int nNumFrame )
 	memset( m_pAttr, 0, sizeof(MOTION_ATTR) * nNumFrame );	// It was nNumSize, but nNumFrame seems to be correct.
 	TM_ANIMATION	*p = m_pMotion;
 	int		nCnt = 0;
-	
+
 	// Loop over the number of bones
 	for( i = 0; i < nNumBone; i ++ )
 	{
@@ -494,16 +494,16 @@ void	CMotion :: ReadTM( CResFile *file, int nNumBone, int nNumFrame )
 			// It was put into m_mLocalTM, so it does not need to go into the memory pool.
 		}
 	}
-	
+
 	if( nCnt != nNumSize )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s : frame size error" ), m_szName );
-	}	
+	}
 }
 
 //
 // Bone animation
-// 
+//
 void	CMotion :: AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, float fFrameCurrent, int nNextFrame, int nFrameOld, BOOL bMotionTrans, float fBlendWeight )
 {
 	int		i;
@@ -571,14 +571,14 @@ void	CMotion :: AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, floa
 			// Calculate matAniTM
 			// Build the translation matrix
 			D3DXMatrixTranslation( &m1,	 vSlerp.x,  vSlerp.y,  vSlerp.z );
-		
+
 			// Build the rotation matrix from the quaternion-interpolated rotation key
 			D3DXMatrixRotationQuaternion( &m2, &qSlerp );
 			m2 *= m1;		// Translation matrix X rotation matrix = animation matrix
 
 			if( pBone->m_pParent )
 				m2 *= pMatBones[ pBone->m_nParentIdx ];		// If there is no parent it is the root, and multiplying by the identity matrix is unnecessary, so it was omitted.
-			
+
 			// Store the final transformed world matrix in a member so Render() can call SetTransform.
 		} else
 		// When this bone has no frames.
@@ -611,7 +611,7 @@ void	CMotion :: AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, floa
 					D3DXVec3Lerp( &vSlerp, &vLocal2, &vLocal, fBlendSlp );		// Get the interpolated Pos vector
 				}
 				D3DXMatrixTranslation( &m1,	 vSlerp.x,  vSlerp.y,  vSlerp.z );
-			
+
 				// Build the rotation matrix from the quaternion-interpolated rotation key
 				D3DXMatrixRotationQuaternion( &m2, &qSlerp );
 				m2 *= m1;			// Translation matrix X rotation matrix = animation matrix
@@ -630,4 +630,3 @@ void	CMotion :: AnimateBone( D3DXMATRIX *pmUpdateBone, CMotion *pMotionOld, floa
 		pmUpdateBone ++;			// bone transform matrix ++
 	}
 }
-

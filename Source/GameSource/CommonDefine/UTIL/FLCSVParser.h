@@ -15,13 +15,13 @@
 //		struct definition
 //			//boost::spirit::rule< ScannerT >			line, col, quata_col, simple_col;
 //			boost::spirit::rule< ScannerT >			line, col, quata_col, simple_col, newline;
-//			boost::spirit::rule< ScannerT > const &	start() const 
+//			boost::spirit::rule< ScannerT > const &	start() const
 //			{ return line; }
 //
 //
 //			//definition(csv_grammar const &self)
 //			//{
-//			//	quata_col = 
+//			//	quata_col =
 //			//		chlit<>('\"') >>
 //			//		(*( strlit<>("\"\"") | anychar_p - chlit<>('\"'))) [push_back_a(self.v)] >>
 //			//		chlit<>('\"')
@@ -37,7 +37,7 @@
 //			//}
 //
 //			definition(csv_grammar const &self)
-//				quata_col	= 
+//				quata_col	=
 //					chlit<>('\"') >>
 //					(*( strlit<>("\"\"") | anychar_p - chlit<>('\"'))) [push_back_a(self.v)] >>
 //					chlit<>('\"')
@@ -45,13 +45,13 @@
 //
 //
 //
-//				col			= 
+//				col			=
 //					quata_col
 //					| simple_col
 //					| newline
 //					;
 //
-//				
+//
 //				//col = quata_col
 //				//	| simple_col
 //				//;

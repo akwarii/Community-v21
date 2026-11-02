@@ -14,7 +14,7 @@
 typedef struct WORMON
 {
 	DWORD	dwWormon;
-	D3DXVECTOR3		vPos;	
+	D3DXVECTOR3		vPos;
 } WORMON, *PWORMON;
 
 
@@ -27,12 +27,12 @@ struct	PARTYQUESTPROP
 	DWORD	dwWorldId;
 	char    szWorldKey[32];
 //	D3DXVECTOR3		vPos;
-	std::vector< WORMON > vecWormon;	
+	std::vector< WORMON > vecWormon;
 	int	x1;
 	int y1;
 	int x2;
 	int y2;
-	
+
 	PARTYQUESTPROP()
 		{
 			ZeroMemory( szTitle, sizeof(szTitle) );
@@ -41,7 +41,7 @@ struct	PARTYQUESTPROP
 			dwWorldId	= 0;
 			vecWormon.clear();
 			x1	= y1	= x2	= y2	= 0;
-			ZeroMemory( szWorldKey, sizeof(szWorldKey) );		
+			ZeroMemory( szWorldKey, sizeof(szWorldKey) );
 		};
 };
 

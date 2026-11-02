@@ -83,7 +83,7 @@ bool	FLExchangeEvent::GetExchangeItemList( const DWORD dwMenuID, OUT ExchangeIte
 	const T_EXCHANGE_DATA* pSetList = m_kExchange.Find( dwMenuID );
 	FLERROR_ASSERT_LOG_RETURN( pSetList, false, _T("[Exchange Event] Cannot find exchange info for MMI. MMI ID - [%u]"), dwMenuID );
 
-	mapExchangeItemList = pSetList->mapExchangeItemList;	
+	mapExchangeItemList = pSetList->mapExchangeItemList;
 
 	if( mapExchangeItemList.empty() )
 		return false;

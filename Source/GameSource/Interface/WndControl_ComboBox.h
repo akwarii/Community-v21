@@ -21,7 +21,7 @@ namespace WndComboBox
 class CWndComboBox : public CWndEdit
 {
 
-public: 
+public:
 
 							CWndComboBox();
 							~CWndComboBox();
@@ -64,7 +64,7 @@ public:
 	void					SelectItem( const CString& strItem );
 	void					SelectItem( DWORD dwItem, BOOL bMessage = TRUE );
 
-#endif 
+#endif
 
 
 private:
@@ -97,12 +97,3 @@ protected:
 
 	CTexture*				m_pTextureBackground[WndComboBox::nBackgroundTextureCount];
 };
-
-
-
-
-
-
-
-
-

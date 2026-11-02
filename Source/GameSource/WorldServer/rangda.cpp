@@ -45,12 +45,12 @@ void CRangda::AddPos( const RANGDA_POS & vPos )
 RANGDA_POS CRangda::GetRandomPos( void )
 {	// Return one of the added coordinates at random
 	FLASSERT( !m_vvPos.empty() );
-	
+
 	// If only one coordinate was added, the rule below
 	// cannot be followed, so return it as is
 	if( m_vvPos.size() == 1 )
 		return m_vvPos[0];
-	
+
 	int nPos;
 	do	{	// The output coordinate must differ from the existing coordinate
 		nPos	= xRandom( 0, m_vvPos.size() );
@@ -208,7 +208,7 @@ BOOL CRangdaController::LoadScript( const char* szFile )
 		AddRangda( pRangda );
 		s.GetToken();	// {
 		s.GetToken();	// subject or '}'
-		
+
 		while( *s.token != '}' )
 		{
 			if( s.Token == _T( "nInterval" ) )
@@ -237,4 +237,3 @@ BOOL CRangdaController::LoadScript( const char* szFile )
 	}
 	return TRUE;
 }
-

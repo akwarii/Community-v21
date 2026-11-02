@@ -1,13 +1,13 @@
 
-#pragma once 
+#pragma once
 
 namespace WndNavigator
 {
 	enum eObjectFilter : BYTE
 	{
-		OBJFILTER_PLAYER = 0, 
-		OBJFILTER_PARTY, 
-		OBJFILTER_NPC,    
+		OBJFILTER_PLAYER = 0,
+		OBJFILTER_PARTY,
+		OBJFILTER_NPC,
 		OBJFILTER_MONSTER,
 
 		OBJFILTER_MAX,
@@ -33,8 +33,8 @@ public:
 
 	virtual BOOL 								Initialize(CWndBase* pWndParent = NULL, DWORD dwWndId = 0);
 
-	BOOL										UpdateRenderTarget( void );	
-	void										SetRegionName( TCHAR *tszName );		
+	BOOL										UpdateRenderTarget( void );
+	void										SetRegionName( TCHAR *tszName );
 
 	virtual	void 								OnInitialUpdate( void );
 
@@ -48,8 +48,8 @@ public:
 
 	virtual BOOL								Process( void );
 
-	virtual BOOL								OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual BOOL								OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
+	virtual BOOL								OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual BOOL								OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual void								OnLButtonDown( UINT nFlags, CPoint point );
 	virtual void								OnRButtonDown( UINT nFlags, CPoint point );
 	virtual void								OnLButtonDblClk( UINT nFlags, CPoint point );
@@ -67,16 +67,16 @@ private:
 	void										CalculationWindowPosition( void );
 
 	void 										RenderMarkAll( C2DRender* p2DRender , CMover* Player );
-	void 										RenderMark( C2DRender* p2DRender, CMover* Player );	
+	void 										RenderMark( C2DRender* p2DRender, CMover* Player );
 	void 										ResizeMiniMap( void );
 
 	inline void									AccuFrame( void )
-												{ 
+												{
 													DWORD CurTime = g_tmCurrent;
-												
+
 													if (CurTime - m_iPastTime > 120)
 													{
-														m_iFrame++; 
+														m_iFrame++;
 														m_iPastTime = CurTime;
 													}
 
@@ -97,7 +97,7 @@ private:
 
 	void										RenderDestinationArrow( C2DRender* p2DRender, const CPoint ptCenter );
 	void										RenderPlayerArrow( C2DRender* p2DRender );
-	
+
 
 public:
 
@@ -138,7 +138,7 @@ private:
 	BILLBOARD  									m_billboard;
 
 	CTexture									m_GuildCombatTextureMask;
-	CTexture 									m_kTexRenderTarget;	
+	CTexture 									m_kTexRenderTarget;
 
 	CTexturePack 								m_texNavObjs;
 	CTexturePack 								m_texNavPos;
@@ -148,10 +148,3 @@ private:
 	TEXTUREVERTEX								m_arrayObjVertex[ MAX_DRAW_OBJECT_COUNT * VERTEXCOUNT_OF_ONE_RECTANGLE ];
 
 };
-
-
-
-
-
-
-

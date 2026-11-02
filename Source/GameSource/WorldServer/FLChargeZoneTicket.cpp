@@ -69,7 +69,7 @@ void	FLChargeZoneTicket::EnterChargeZoneWorld( FLWSUser* pUser, FLPacketChargeZo
 		pUser->AddDefinedText( TID_GAME_NOMOVING );
 		return;
 	}
-	
+
 	if( pItemElem->m_dwKeepTime == 0 )
 	{
 		pUser->UpdateItem( static_cast<BYTE>( pItemElem->m_dwObjId ), UI_KEEPTIME, pItemElem->GetProp()->dwAbilityMin );
@@ -319,7 +319,7 @@ bool	FLChargeZoneTicket::HasSameActiveChargeZoneTicket( FLWSUser* pUser, FLItemE
 			for( DWORD dwObjID = 0; dwObjID < pUser->m_Pocket.m_kPocket[nPocket].GetMax(); ++dwObjID )
 			{
 				pTmpItemElem	= pUser->m_Pocket.m_kPocket[nPocket].GetAtId( dwObjID );
-				
+
 				if( IsValidStateItem( pUser, pTmpItemElem ) == false )
 				{
 					continue;

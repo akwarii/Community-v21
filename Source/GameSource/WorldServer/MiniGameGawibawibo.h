@@ -16,6 +16,6 @@ private:
 	int m_nWinProb;
 	int m_nDrawProb;
 	int m_nLostProb;
-	
+
 	int m_nWinCount;	// Win streak
 };

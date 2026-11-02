@@ -218,7 +218,7 @@ bool CDbManager::DBQryAccount( CQuery* pQuery, LPDB_OVERLAPPED_PLUS pData )
 	pQuery->BindParameterVarChar( SQL_PARAM_INPUT,		15,	szAddr );
 
 	if( pQuery->Exec( szQuery ) == FALSE )
-	{ 
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ERROR] Exec. %s - %s, %s, %s, %s" )
 			, szQuery, pData->AuthInfo.AccountInfo.szAccount, pData->AuthInfo.AccountInfo.szPassword
 			, pData->AuthInfo.AccountInfo.szSessionPwd, szAddr );
@@ -261,7 +261,7 @@ bool CDbManager::Query_Account( CQuery & query, LPDB_OVERLAPPED_PLUS pData )
 
 	//exec
 	if( query.Exec( szQuery ) == FALSE )
-	{ 
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ERROR] Exec. %s - %s, %s, %s, %s" )
 			, szQuery, pData->AuthInfo.AccountInfo.szAccount, pData->AuthInfo.AccountInfo.szPassword
 			, pData->AuthInfo.AccountInfo.szSessionPwd, szAddr );
@@ -274,9 +274,9 @@ bool CDbManager::Query_Account( CQuery & query, LPDB_OVERLAPPED_PLUS pData )
 //////////////////////////////////////////////////////////////////////////
 
 // Get the AccountFlag.
-// f18 - data obtained from the DB 
-//       Thailand: 2 - minor, 4 - unregistered adult, 8 - registered adult 
-//       Others: 0 - minor, 1 - adult 
+// f18 - data obtained from the DB
+//       Thailand: 2 - minor, 4 - unregistered adult, 8 - registered adult
+//       Others: 0 - minor, 1 - adult
 
 BYTE CDbManager::GetAccountFlag( int f18, LPCTSTR szAccount )
 {
@@ -364,7 +364,7 @@ bool	CDbManager::OnCertifyQueryOK( CQuery & query, LPDB_OVERLAPPED_PLUS pData, c
 		if( (cbAccountFlag & ACCOUNT_FLAG_18) == 0x00 )
 		{
 			CTime cur = CTime::GetCurrentTime();
-			if( cur.GetHour() >= 22 || cur.GetHour() < 6 ) 
+			if( cur.GetHour() >= 22 || cur.GetHour() < 6 )
 			{
 				g_dpCertifier.SendError( ERROR_TOO_LATE_PLAY, pData->AuthInfo.dpId );
 				return false;
@@ -384,7 +384,7 @@ bool	CDbManager::OnCertifyQueryOK( CQuery & query, LPDB_OVERLAPPED_PLUS pData, c
 
 void CDbManager::Certify( CQuery & query, LPDB_OVERLAPPED_PLUS pData, CAccountMgr& accountMgr )
 {
-		
+
 	if( pData->AuthInfo.dwIP && pData->AuthInfo.AccountInfo.szAccount[0] != '\0' )
 	{
 		ACCOUNT_CHECK result = CHECK_OK;
@@ -410,7 +410,7 @@ void CDbManager::Certify( CQuery & query, LPDB_OVERLAPPED_PLUS pData, CAccountMg
 	int nCode = ERROR_CERT_GENERAL;
 
 	if(  g_xFlyffConfig->GetMainLanguage() == LANG_KOR		//Shutdown-law query for Korea only
-		? ( Query_Account( query, pData ) == true ) 
+		? ( Query_Account( query, pData ) == true )
 		: ( DBQryAccount( &query, pData ) == true ) )
 	{
 		if( query.Fetch() )
@@ -434,7 +434,7 @@ void CDbManager::Certify( CQuery & query, LPDB_OVERLAPPED_PLUS pData, CAccountMg
 				nCode = ERROR_FLYFF_PASSWORD;
 				break;
 			case 3:	// Account blocked or paid usage exceeded
-				nCode = ERROR_BLOCKGOLD_ACCOUNT;				
+				nCode = ERROR_BLOCKGOLD_ACCOUNT;
 				break;
 			case 4:	// Game access is possible after real-name verification. Please visit www.flyff.com
 				nCode = ERROR_FLYFF_AUTH;
@@ -457,8 +457,8 @@ void CDbManager::Certify( CQuery & query, LPDB_OVERLAPPED_PLUS pData, CAccountMg
 			case 91:
 				nCode	= ERROR_FLYFF_EXPIRED_SESSION_PASSWORD;
 				break;
-			default: 
-				nCode = ERROR_FLYFF_ACCOUNT;				
+			default:
+				nCode = ERROR_FLYFF_ACCOUNT;
 				break;
 			}
 		}
@@ -478,7 +478,7 @@ void CDbManager::CloseExistingConnection( CQuery & query, LPDB_OVERLAPPED_PLUS p
 	query.ClearParam();
 
 	if(  g_xFlyffConfig->GetMainLanguage() == LANG_KOR		//Shutdown-law query for Korea only
-		? ( Query_Account( query, pData ) == true ) 
+		? ( Query_Account( query, pData ) == true )
 		: ( DBQryAccount( &query, pData ) == true ) )
 	{
 		if( query.Fetch() )
@@ -528,15 +528,15 @@ u_int __stdcall DbWorkerThread( LPVOID nIndex )
 										(LPOVERLAPPED*)&pData,
 										INFINITE );
 
-		if( fOk == FALSE ) 
-		{	
+		if( fOk == FALSE )
+		{
 			FLASSERT( 0 );				// fatal error
 			continue;
 		}
 
 		if( dwBytesTransferred == 0 )	// terminate
 			return( 0 );
-		
+
 		switch( pData->nQueryMode )
 		{
 			case CERTIFY:
@@ -597,4 +597,3 @@ HANDLE CDbManager::GetIOCPHandle( int n )
 {
 	return m_hIOCP[n];
 }
-

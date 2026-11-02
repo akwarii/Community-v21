@@ -12,7 +12,7 @@
 #include <network/FLAr.h>
 //#include "User.h"
 
-class CUserTaskBar  
+class CUserTaskBar
 {
 private:
 	DWORD	m_dwActionSlotUseTick;
@@ -40,7 +40,7 @@ public:
 	void	OnEndSkillQueue( FLWSUser *pUser );
 	bool	ExistCanUseSkillByActionSlot( FLWSUser* pUser ) const;
 	DWORD	GetNextActionSlotSkillIndex_HardCording( FLWSUser* pUser );
-	
+
 	bool	IsExecutionSkillQueue() const		{	return m_nUsedSkillQueue != SKILL_QUEUE_NONE;	}
 
 	void	SetUseSkillQueue();

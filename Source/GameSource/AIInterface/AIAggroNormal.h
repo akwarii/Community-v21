@@ -1,4 +1,4 @@
-#pragma once 
+#pragma once
 
 #if defined __WORLDSERVER && defined __AGGRO16
 
@@ -48,7 +48,7 @@ protected:
 	BOOL					StateRage( const AIMSG & msg );
 
 	BOOL					StateRagePatrol( const AIMSG & msg );
-	BOOL					MoveProcessRagePatrol( const AIMSG & msg );	
+	BOOL					MoveProcessRagePatrol( const AIMSG & msg );
 	BOOL					StateStand( const AIMSG & msg );
 	BOOL					StatePatrol( const AIMSG & msg );
 	BOOL					MoveProcessStand( const AIMSG & msg );
@@ -68,7 +68,7 @@ public:
 protected:
 	DWORD 					m_tmMove;
 	DWORD					m_tmAttackDelay;
-	DWORD					m_tmAttack;		
+	DWORD					m_tmAttack;
 	DWORD					m_tmSummon;					// Summon timer.
 	DWORD					m_tmHelp;					// Help request timer.
 	DWORD					m_tmReturnToBegin;			// Measures time to return to the regen point.
@@ -98,4 +98,4 @@ protected:
 	DWORD					m_idLootItem;				// Item to loot.
 };
 
-#endif 
+#endif

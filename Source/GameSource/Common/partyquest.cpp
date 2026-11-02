@@ -88,7 +88,7 @@ void CPartyQuestProcessor::Process()
 					case PQP_WORMON:
 						{
 							FLTRACE_LOG( PROGRAM_NAME, _T( "PQP_WORMON - p" ) );
-							
+
 							if( ++pElem->nCount < 10 )
 								continue;
 
@@ -99,13 +99,13 @@ void CPartyQuestProcessor::Process()
 							if( pParty )
 							{
 								FLWSUser* pUser;
-								
+
 								for( int k = 0 ; k < pParty->GetSizeofMember() ; k++ )
 								{
 									u_long idPlayer = pParty->GetPlayerId( k );
 									pUser = (FLWSUser*)prj.GetUserByID( idPlayer );
 									if( IsValidObj( pUser ) )
-									{										
+									{
 										POINT point = { (int)pUser->GetPos().x, (int)pUser->GetPos().z	};
 										if( rect.PtInRect( point ) && pUser->IsLive() )
 										{
@@ -114,7 +114,7 @@ void CPartyQuestProcessor::Process()
 										}
 										else
 										{
-											pUser->AddQuestTextTime( 0, 0, 0xffffffff );											
+											pUser->AddQuestTextTime( 0, 0, 0xffffffff );
 										}
 									}
 								}
@@ -124,15 +124,15 @@ void CPartyQuestProcessor::Process()
 									u_long idPlayer = pParty->GetPlayerId( k );
 									pUser = (FLWSUser*)prj.GetUserByID( idPlayer );
 									if( IsValidObj( pUser ) )
-									{										
+									{
 										POINT point = { (int)pUser->GetPos().x, (int)pUser->GetPos().z	};
 										if( !rect.PtInRect( point ) )
 										{
-											pUser->AddQuestTextTime( 0, 0, 0xffffffff );											
+											pUser->AddQuestTextTime( 0, 0, 0xffffffff );
 										}
 									}
 								}
-								
+
 							}
 
 							if( !bsurvivor  )
@@ -145,7 +145,7 @@ void CPartyQuestProcessor::Process()
 								//CPoint		point;
 								//D3DXVECTOR3 vPos;
 								RemoveAllDynamicObj( pProp );
-								
+
 								RemovePartyQuest( pElem->nId );
 							}
 						}
@@ -160,7 +160,7 @@ void CPartyQuestProcessor::Process()
 							if( pParty )
 							{
 								FLWSUser* pUser;
-								
+
 								for( int k = 0 ; k < pParty->GetSizeofMember() ; k++ )
 								{
 									u_long idPlayer = pParty->GetPlayerId( k );
@@ -185,7 +185,7 @@ void CPartyQuestProcessor::Process()
 										POINT point = { (int)pUser->GetPos().x, (int)pUser->GetPos().z	};
 										if( !rect.PtInRect( point ) )
 										{
-											pUser->AddQuestTextTime( 0, 0, 0xffffffff );											
+											pUser->AddQuestTextTime( 0, 0, 0xffffffff );
 										}
 									}
 								}
@@ -250,7 +250,7 @@ void CPartyQuestProcessor::RemoveAllDynamicObj( PARTYQUESTPROP* pProp )
 		if( pObj )
 		{
 			FLWSUser* pUser = (FLWSUser*)pObj;
-			pUser->AddQuestTextTime( 0, 0, 0xffffffff );			
+			pUser->AddQuestTextTime( 0, 0, 0xffffffff );
 			( (FLWSUser*)pObj )->REPLACE( g_uIdofMulti, WI_WORLD_MADRIGAL, vPos2, REPLACE_NORMAL, nDefaultLayer );
 		}
 	}
@@ -278,7 +278,7 @@ void CPartyQuestProcessor::SetPartyQuest( int nQuestId, int nState, int ns, int 
 	pElem->nState	= nState;
 	pElem->idParty	= idParty;
 	pElem->dwEndTime	= GetTickCount() + MIN( 60 );
-	
+
 	pElem->nProcess		= PQP_WORMON;
 	pElem->ns	= static_cast< BYTE >( ns );
 	pElem->nf	= static_cast< BYTE >( nf );
@@ -292,11 +292,11 @@ void CPartyQuestProcessor::SetPartyQuest( int nQuestId, int nState, int ns, int 
 	CString strQuestInfo;
 	CString strMemberName;
 	CString strDateTime;
-	
+
 	CTime time = CTime::GetCurrentTime();
 	strDateTime.Format( "DATE : %d%.2d%.2d\nTIME : %d::%d::%d\n", time.GetYear(), time.GetMonth(), time.GetDay(), time.GetHour(), time.GetMinute(), time.GetSecond() );
 	strQuestInfo.Format( "QUEST ID = %d, PARTY ID = %d, WORMON ID = %d\n", nQuestId, idParty, objidWormon );
-	
+
 	CParty* pParty	= g_PartyMng.GetParty( idParty );
 	if( pParty )
 	{
@@ -414,7 +414,7 @@ int CPartyQuestProcessor::PtInQuestRect( DWORD dwWorldId, const D3DXVECTOR3 & vP
 	POINT point	= { (int)vPos.x, (int)vPos.z	};
 	for( int i = 0; i < m_nRect; i++ )
 	{
-		
+
 		if( m_pRect[i].dwWorldId == dwWorldId && m_pRect[i].rect.PtInRect( point ) )
 			return m_pRect[i].nId;
 	}

@@ -15,7 +15,7 @@ public:
 //	Constructions
 	CDPCoreSrvr();
 	virtual	~CDPCoreSrvr();
-	
+
 //	Operations
 	virtual void	SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID dpid );
 	virtual void	UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID dpid );
@@ -38,7 +38,7 @@ public:
 	void	SendNoticeMessage( const TCHAR* szNotice );
 #endif // __GUILD_HOUSE_MIDDLE
 
-//	Handlers	
+//	Handlers
 	USES_PFNENTRIES( CDPCoreSrvr, ( CAr & ar, LPBYTE lpBuf, u_long uBufSize ) );
 
 	void	OnCreateGuild( CAr & ar, LPBYTE lpBuf, u_long uBufSize );
@@ -74,8 +74,8 @@ private:
 
 	void	OnAddPartyName( CAr & ar, LPBYTE lpBuf, u_long uBufSize );
 	void	OnTag( CAr & ar, LPBYTE lpBuf, u_long uBufSize );
-	void	OnWanted( CAr & ar, LPBYTE lpBuf, u_long uBufSize );	
-	void	OnSnoopGuild( CAr & ar, LPBYTE lpBuf, u_long uBufSize );	
+	void	OnWanted( CAr & ar, LPBYTE lpBuf, u_long uBufSize );
+	void	OnSnoopGuild( CAr & ar, LPBYTE lpBuf, u_long uBufSize );
 
 	void	OnBuyingInfo( CAr & ar, LPBYTE lpBuf, u_long uBufSize );
 };

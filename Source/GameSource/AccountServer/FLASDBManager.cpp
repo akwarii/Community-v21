@@ -338,8 +338,8 @@ u_int __stdcall	DbWorkerThread( LPVOID lpvDbManager )
 			(LPOVERLAPPED*)&lpDbOverlappedPlus,
 			INFINITE );
 
-		if( fOk == FALSE ) 
-		{	
+		if( fOk == FALSE )
+		{
 			FLASSERT( 0 );
 			if( lpDbOverlappedPlus != NULL )
 			{
@@ -394,4 +394,3 @@ u_int __stdcall	DbWorkerThread( LPVOID lpvDbManager )
 
 	return( 0 );
 }
-

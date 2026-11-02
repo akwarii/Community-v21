@@ -47,4 +47,3 @@ FLItemMergeBase* FLItemMergeManager::GetItemMergeType( PT_PACKET_ITEM_MERGE ptIt
 
 	return NULL;
 }
-

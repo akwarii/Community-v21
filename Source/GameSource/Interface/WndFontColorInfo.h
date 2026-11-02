@@ -2,11 +2,11 @@
 
 #pragma once
 
-#define WNDFONTCOLOR_WHITE	0xFFFFFFFF 
-#define WNDFONTCOLOR_BLACK	0xFF000000 
+#define WNDFONTCOLOR_WHITE	0xFFFFFFFF
+#define WNDFONTCOLOR_BLACK	0xFF000000
 
 //---------------------------------------------------------------------------------------------
-// Window font color info class 
+// Window font color info class
 //---------------------------------------------------------------------------------------------
 class CWndFontColorInfo
 {
@@ -39,5 +39,3 @@ protected:
 	DWORD			m_dwColor;
 
 };
-
-

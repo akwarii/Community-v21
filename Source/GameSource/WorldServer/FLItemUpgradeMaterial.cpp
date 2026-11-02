@@ -31,7 +31,7 @@ DWORD FLItemUpgradeMaterial::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacket
 
 	std::map<DWORD,int> map;
 	std::map<DWORD,int>::iterator iter;
-	
+
 
 	for( int i = 0; i < MaterialSIZE; i++ )
 	{
@@ -58,20 +58,20 @@ DWORD FLItemUpgradeMaterial::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacket
 				return FSC_ITEMUPGRADE_UPGRADE_FAIL;
 			}
 		}
-		
+
 	}
 
-	
+
 
 	if ( nMaterialCount != MaterialSIZE || nTotalCount < MaterialSIZE)
 		return FSC_ITEMUPGRADE_UPGRADE_FAIL;
 
-	
+
 	int nMaterialIndex = 0;
 	for( int i = 0; i < MaterialSIZE; i++ )
 	{
 		pItemElemMat	= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID[i] );
-		
+
 		if( nMaterialIndex == 0 )
 			nMaterialIndex = pItemElemMat->GetItemIndex();
 
@@ -89,7 +89,7 @@ DWORD FLItemUpgradeMaterial::OnDoUpgradeItemMix( FLWSUser* pUser, const FLPacket
 		}
 	}
 
-	
+
 
 	pItemElemMat	= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID[0] );
 	dwItemIndex =  pItemElemMat->GetProp()->dwReferTarget1;

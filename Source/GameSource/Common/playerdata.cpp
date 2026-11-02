@@ -80,7 +80,7 @@ PlayerData*	CPlayerDataCenter::AddPlayerData( u_long idPlayer, PlayerData & pd )
 	{
 		PlayerData* pPlayerData		= new PlayerData;
 		memcpy( pPlayerData, &pd, sizeof(PlayerData) );
-		b	= m_mapPlayerData.insert( std::map<u_long, PlayerData*>::value_type( idPlayer, pPlayerData ) ).second;	
+		b	= m_mapPlayerData.insert( std::map<u_long, PlayerData*>::value_type( idPlayer, pPlayerData ) ).second;
 		if( b == false )
 		{
 			SAFE_DELETE( pPlayerData );
@@ -157,7 +157,7 @@ int CPlayerDataCenter::Serialize( CAr & ar, int nFirst, int nCount )
 			for( std::map<u_long, PlayerData*>::iterator i = m_mapPlayerData.begin(); i != m_mapPlayerData.end(); ++i )
 			{
 				ar << i->first;
-				PlayerData* pPlayerData	= i->second; 
+				PlayerData* pPlayerData	= i->second;
 				ar.WriteString( pPlayerData->szPlayer );
 				ar.Write( &pPlayerData->data, sizeof(sPlayerData) );
 			}
@@ -174,7 +174,7 @@ int CPlayerDataCenter::Serialize( CAr & ar, int nFirst, int nCount )
 				if( nth >= nFirst && nth < nRBount )
 				{
 					ar << i->first;
-					PlayerData* pPlayerData	= i->second; 
+					PlayerData* pPlayerData	= i->second;
 					ar.WriteString( pPlayerData->szPlayer );
 					ar.Write( &pPlayerData->data, sizeof(sPlayerData) );
 					nRet++;

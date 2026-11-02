@@ -201,7 +201,7 @@ void CGuildWarMng::Result( CGuildWar* pWar, CGuild* pDecl, CGuild* pAcpt, int nT
 	int nWinPointDecl = 0;
 	int nWinPoint = 0;
 #endif //__CORESERVER
-	
+
 	if( nType < WR_TRUCE )
 	{
 #ifdef __CORESERVER

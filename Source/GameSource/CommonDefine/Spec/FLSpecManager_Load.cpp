@@ -27,10 +27,10 @@ bool	FLSpecManager::LoadSpecItem()
 
 		tItemSpec.nVer	= nVer;
 		tItemSpec.dwID	= dwID;
-		
+
 		scanner.GetToken();
 		scanner.Token.TrimRight();
-		
+
 		FLStrcpy( tItemSpec.szName, _countof( tItemSpec.szName ), (LPCSTR)scanner.Token );
 
 		tItemSpec.dwNum							= static_cast<DWORD>( scanner.GetInt64() );
@@ -50,7 +50,7 @@ bool	FLSpecManager::LoadSpecItem()
 		tItemSpec.dwUseable						= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwItemSex						= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwCost						= static_cast<DWORD>( scanner.GetInt64() );
-		
+
 		tItemSpec.dwEndurance					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.nAbrasion						= scanner.GetNumber();
 		tItemSpec.nMaxRepair					= scanner.GetNumber();
@@ -67,7 +67,7 @@ bool	FLSpecManager::LoadSpecItem()
 
 		tItemSpec.dwExclusive					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwBasePartsIgnore				= static_cast<DWORD>( scanner.GetInt64() );
-		
+
 		tItemSpec.dwItemLV						= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwItemRare					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwShopAble					= static_cast<DWORD>( scanner.GetInt64() );
@@ -78,31 +78,31 @@ bool	FLSpecManager::LoadSpecItem()
 		tItemSpec.dwLinkKind					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwAbilityMin					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwAbilityMax					= static_cast<DWORD>( scanner.GetInt64() );
-		
+
 		tItemSpec.eItemType						= static_cast<SAI79::ePropType>(scanner.GetNumber());
 		tItemSpec.wItemEatk						= static_cast<short>(scanner.GetNumber());
 		tItemSpec.dwParry						= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwblockRating					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.nAddSkillMin					= scanner.GetNumber();
-		
+
 		tItemSpec.nAddSkillMax					= scanner.GetNumber();
 		tItemSpec.dwAtkStyle					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwWeaponType					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwItemAtkOrder1				= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwItemAtkOrder2				= static_cast<DWORD>( scanner.GetInt64() );
-		
+
 		tItemSpec.dwItemAtkOrder3				= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwItemAtkOrder4				= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.tmContinuousPain				= scanner.GetNumber();
 		tItemSpec.nShellQuantity				= scanner.GetNumber();
 		tItemSpec.dwRecoil						= static_cast<DWORD>( scanner.GetInt64() );
-		
+
 		tItemSpec.dwLoadingTime					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.nAdjHitRate					= scanner.GetNumber();
-		tItemSpec.fAttackSpeed					= scanner.GetFloat(); 
+		tItemSpec.fAttackSpeed					= scanner.GetFloat();
 		tItemSpec.dwDmgShift					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwAttackRange					= static_cast<DWORD>( scanner.GetInt64() );
-		
+
 		tItemSpec.nProbability					= scanner.GetNumber();
 
 		for( size_t Nth = 0; Nth < MAX_ITEM_PARAM; ++Nth )
@@ -125,70 +125,70 @@ bool	FLSpecManager::LoadSpecItem()
 			tItemSpec.nDestData1[ Nth ]			= scanner.GetNumber();
 		}
 
-// 
-// 
-// 
-		
+//
+//
+//
+
 		tItemSpec.dwActiveSkill					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwActiveSkillLv				= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwActiveSkillRate				= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwReqMp						= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwReqFp						= static_cast<DWORD>( scanner.GetInt64() );
-		
+
 		tItemSpec.dwReqDisLV					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwReSkill1					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwReSkillLevel1				= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwReSkill2					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwReSkillLevel2				= static_cast<DWORD>( scanner.GetInt64() );
-		
+
 		tItemSpec.dwSkillReadyType				= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwSkillReady					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec._dwSkillRange					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwSfxElemental				= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwSfxObj						= static_cast<DWORD>( scanner.GetInt64() );
-		
+
 		tItemSpec.dwSfxObj2						= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwSfxObj3						= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwSfxObj4						= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwSfxObj5						= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwUseMotion					= static_cast<DWORD>( scanner.GetInt64() );
-		
+
 		tItemSpec.dwCircleTime					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwSkillTime					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwExeTarget					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwUseChance					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwSpellRegion					= static_cast<DWORD>( scanner.GetInt64() );
-		
+
 		tItemSpec.dwSpellType					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwReferStat1					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwReferStat2					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwReferTarget1				= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwReferTarget2				= static_cast<DWORD>( scanner.GetInt64() );
-		
+
 		tItemSpec.dwReferValue1					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwReferValue2					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwSkillType					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.nItemResistElecricity			= static_cast<int>( scanner.GetFloat() * 100.0f );
 		tItemSpec.nItemResistFire	    		= static_cast<int>( scanner.GetFloat() * 100.0f );
-		
+
 		tItemSpec.nItemResistWind	    		= static_cast<int>( scanner.GetFloat() * 100.0f );
 		tItemSpec.nItemResistWater	    		= static_cast<int>( scanner.GetFloat() * 100.0f );
 		tItemSpec.nItemResistEarth	    		= static_cast<int>( scanner.GetFloat() * 100.0f );
 		tItemSpec.nEvildoing					= scanner.GetNumber();
 		tItemSpec.dwExpertLV					= static_cast<DWORD>( scanner.GetInt64() );
-		
+
 		tItemSpec.dwExpertMax					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwSubDefine					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwExp							= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwComboStyle					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.fFlightSpeed					= scanner.GetFloat();
-		
+
 		tItemSpec.fFlightLRAngle				= scanner.GetFloat();
 		tItemSpec.fFlightTBAngle				= scanner.GetFloat();
 		tItemSpec.dwFlightLimit					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwFFuelReMax					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwAFuelReMax					= static_cast<DWORD>( scanner.GetInt64() );
-		
+
 		tItemSpec.dwFuelRe						= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.dwLimitLevel1					= static_cast<DWORD>( scanner.GetInt64() );
 		tItemSpec.nReflect						= scanner.GetNumber();
@@ -205,7 +205,7 @@ bool	FLSpecManager::LoadSpecItem()
 		// dwQuestId
 		tItemSpec.dwQuestId						= static_cast<DWORD>( scanner.GetInt64() );
 
-		// szTextFileName 
+		// szTextFileName
 		scanner.GetToken();
 		scanner.GetToken();
 		FLStrcpy( tItemSpec.szTextFileName, _countof( tItemSpec.szTextFileName ), scanner.token );
@@ -295,7 +295,7 @@ bool	FLSpecManager::LoadSpecItem()
 #ifdef __INTERNALSERVER
 		tItemSpec.nLog = -1;			// Do not leave a log..
 #endif // __INTERNALSERVER
-		
+
 		if( g_eLocal.GetState( EVE_SCHOOL ) )
 		{
 			tItemSpec.dwShopAble = 1;
@@ -356,7 +356,7 @@ bool	FLSpecManager::LoadSpecItem()
 			}
 		}
 
-		nVer = scanner.GetNumber();		// version; 
+		nVer = scanner.GetNumber();		// version;
 	}
 
 	if( m_SpecItemIdMap.empty() == false )
@@ -546,7 +546,7 @@ bool	FLSpecManager::LoadSpecChargeZoneTicket()
 			SpecChargeZoneTicketVec vecTicket;
 			vecTicket.clear();
 			vecTicket.push_back( kTicket );
-			
+
 			bool bResult = m_mapChargeZoneTicket.insert( SpecChargeZoneTicketMap::value_type( kTicket.dwItemID, vecTicket ) ).second;
 			if( bResult == false )
 			{

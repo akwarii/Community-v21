@@ -17,15 +17,15 @@
 //protected:
 //
 //protected:
-//	FLTm					m_startDate;					
+//	FLTm					m_startDate;
 //	FLTm					m_endDate;
-//	FLTm					m_startTime;			
+//	FLTm					m_startTime;
 //	FLTm					m_endTime;
 
 class IPeriodRepetitionAlarm
 {
 public:
-	virtual BOOL			Initialize( const FLTm startDate, const FLTm endDate, const FLTm startTime, const FLTm endTime ) = 0;		
+	virtual BOOL			Initialize( const FLTm startDate, const FLTm endDate, const FLTm startTime, const FLTm endTime ) = 0;
 
 	virtual BOOL			Start() = 0;
 
@@ -45,9 +45,9 @@ protected:
 	FLTm					getEndTime() const;
 
 protected:
-	FLTm					m_startDate;					
+	FLTm					m_startDate;
 	FLTm					m_endDate;
-	FLTm					m_startTime;			
+	FLTm					m_startTime;
 	FLTm					m_endTime;
 
 	FLTm					m_checkTime;
@@ -61,7 +61,7 @@ class FLPeriodRepetitionAlarm_RealDateTime : public IPeriodRepetitionAlarm			//P
 public:
 	FLPeriodRepetitionAlarm_RealDateTime();
 	virtual ~FLPeriodRepetitionAlarm_RealDateTime();
-	
+
 	virtual BOOL			Initialize( const FLTm startDate, const FLTm endDate, const FLTm startTime, const FLTm endTime );
 	virtual BOOL			Start();
 	virtual void			OnAlarm();

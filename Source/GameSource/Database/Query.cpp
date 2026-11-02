@@ -12,11 +12,11 @@ void Decrpyt( unsigned char* pEncrypted, char* szResult )
 		{ 0x1F, 0x67, 0x89, 0x54, 0xCD, 0xEF, 0x00, 0x23 }
 	};
 
-    FL_des3_context ctx3;
-    des3_set_3keys( &ctx3, keys[0], keys[1], keys[2] );
+	FL_des3_context ctx3;
+	des3_set_3keys( &ctx3, keys[0], keys[1], keys[2] );
 
-    unsigned char* input = pEncrypted;
-    unsigned char* result = (unsigned char*)szResult;
+	unsigned char* input = pEncrypted;
+	unsigned char* result = (unsigned char*)szResult;
 	for( int i=0; i<3; i++ )
 		des3_decrypt( &ctx3, input + i*8, result + i*8 );
 }
@@ -58,7 +58,7 @@ BOOL GetPWDFromToken( const char* szToken, char* szPWD )
 		// uncomment this block to make encrypted password
 		unsigned char input[24] = {0, };       // original password
 		unsigned char output[24];
-		
+
 		strcpy( (char*)input, szToken );
 
 		for( i=0; i<3; i++ )
@@ -73,7 +73,7 @@ BOOL GetPWDFromToken( const char* szToken, char* szPWD )
 			sprintf( szBuffer+i*2, "%02X", output[i] );
 
 		FLTRACE_LOG( PROGRAM_NAME, szBuffer );
-		
+
 	}
 
 	return TRUE;
@@ -138,7 +138,7 @@ BOOL CQuery::EnableConnectionPooling()
 						             (SQLPOINTER)SQL_CP_ONE_PER_DRIVER,
 						             SQL_IS_INTEGER );
 
-	return SQL_SUCCEEDED( result ); 
+	return SQL_SUCCEEDED( result );
 }
 
 #ifdef __DbStuff
@@ -150,7 +150,7 @@ bool CQuery::Connect(const SqlDatabase dbType)
 	SQLAllocHandle(SQL_HANDLE_DBC, hEnv, &hDbc);
 
 #ifdef __PWD_CRYPT_DB
-	char buffer[256]{0}; 
+	char buffer[256]{0};
 	::GetPWDFromToken(&dbf::password[0], buffer);
 	std::string conStr = Lexer::build("Server=", &dbf::server[0], ";Driver={SQL Server Native Client 11.0};PWD=", buffer, ";UID=", &dbf::username[0], ";Database=");
 #else
@@ -206,13 +206,13 @@ BOOL CQuery::Connect(int Type, char *ConStr, char *UID, const char *PWD)
 	FLStrcpy( DBName, _countof( DBName ), ConStr );
 	FLStrcpy( DBId, _countof( DBId ), UID );
 	FLStrcpy( DBPass, _countof( DBPass ), PWD );
-	
+
 	//////////////////////////////////////////////////////////////////////////
 	//	BEGIN100616	Data Initialize
 	SQLCHAR InCon[255] = { 0, };
 	SQLCHAR OutCon[255] = { 0, };
-	
-    SQLSMALLINT cbOutCon	= 0;
+
+	SQLSMALLINT cbOutCon	= 0;
 	SQLRETURN ret	= 0;
 	//	END100616	Data Initialize
 	//////////////////////////////////////////////////////////////////////////
@@ -220,10 +220,10 @@ BOOL CQuery::Connect(int Type, char *ConStr, char *UID, const char *PWD)
 	// Allocate the environment handle and set the version attribute.
 	SQLAllocHandle(SQL_HANDLE_ENV,SQL_NULL_HANDLE,&hEnv);
 	SQLSetEnvAttr(hEnv,SQL_ATTR_ODBC_VERSION,(SQLPOINTER)SQL_OV_ODBC3,SQL_IS_INTEGER);
-	
+
 	// Connect to an MDB or SQL server, or a DSN, depending on the connection type.
 	SQLAllocHandle(SQL_HANDLE_DBC,hEnv,&hDbc);
-	switch (Type) 
+	switch (Type)
 	{
 	case 1:
 		FLSPrintf((char *)InCon, _countof( InCon ), "DRIVER={Microsoft Access Driver (*.mdb)};DBQ=%s;",ConStr);
@@ -241,7 +241,7 @@ BOOL CQuery::Connect(int Type, char *ConStr, char *UID, const char *PWD)
 		break;
 	}
 
-	if ((ret != SQL_SUCCESS) && (ret != SQL_SUCCESS_WITH_INFO)) 
+	if ((ret != SQL_SUCCESS) && (ret != SQL_SUCCESS_WITH_INFO))
 	{
 		PrintDiag( ConStr );
 		return FALSE;
@@ -249,7 +249,7 @@ BOOL CQuery::Connect(int Type, char *ConStr, char *UID, const char *PWD)
 
 	// Allocate the command handle.
 	ret=SQLAllocHandle(SQL_HANDLE_STMT,hDbc,&hStmt);
-	if ((ret != SQL_SUCCESS) && (ret != SQL_SUCCESS_WITH_INFO)) 
+	if ((ret != SQL_SUCCESS) && (ret != SQL_SUCCESS_WITH_INFO))
 	{
 		PrintDiag( ConStr );
 		hStmt=0;
@@ -306,13 +306,13 @@ BOOL	CQuery::BindParameterInt( SQLSMALLINT ParamType, SQLPOINTER ParameterValueP
 {
 	SQLRETURN ret = ::SQLBindParameter( hStmt, ++ParameterNumber, ParamType, SQL_C_SLONG, SQL_INTEGER, 0,
 		0, ParameterValuePtr, 0, &ValueLength );
-	
+
 	if( ret != SQL_SUCCESS )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ BIND FALIED. Result(%d), ThreadID(%d) ]" ), ret, ::GetCurrentThreadId() );
 		return FALSE;
 	}
-	
+
 	return TRUE;
 }
 
@@ -415,22 +415,22 @@ BOOL	CQuery::BindParameterVarChar( SQLSMALLINT ParamType, SQLUINTEGER ColumnSize
 // Execute the SQL statement. On failure, print diagnostic info and return FALSE.
 BOOL CQuery::Exec(LPCTSTR szSQL)
 {
-	Clear();	// Experimentally, always run in a cleared state.	
+	Clear();	// Experimentally, always run in a cleared state.
 
 	SQLRETURN ret = SQLExecDirect( hStmt, (SQLCHAR*)szSQL, lstrlen( szSQL ) );
 	switch( ret )
 	{
 	case SQL_SUCCESS_WITH_INFO:
 #ifdef _DEBUG
-		PrintDiag( szSQL, SQL_HANDLE_STMT );	
+		PrintDiag( szSQL, SQL_HANDLE_STMT );
 #endif
-		// Continue execution below 
+		// Continue execution below
 	case SQL_SUCCESS:
 	case SQL_NO_DATA_FOUND:
 		break;
 	default:
 		{
-			PrintDiag( szSQL, SQL_HANDLE_STMT );	
+			PrintDiag( szSQL, SQL_HANDLE_STMT );
 			DisConnect();
 #ifdef __DbStuff
 			if (Connect(m_dbType))
@@ -439,7 +439,7 @@ BOOL CQuery::Exec(LPCTSTR szSQL)
 #endif
 			{
 				ret = SQLExecDirect( hStmt, (SQLCHAR *)szSQL, SQL_NTS );
-				if ((ret != SQL_SUCCESS) && (ret != SQL_SUCCESS_WITH_INFO) && (ret != SQL_NO_DATA)) 
+				if ((ret != SQL_SUCCESS) && (ret != SQL_SUCCESS_WITH_INFO) && (ret != SQL_NO_DATA))
 				{
 					return FALSE;
 				}
@@ -456,14 +456,14 @@ BOOL CQuery::Exec(LPCTSTR szSQL)
 
 BOOL CQuery::MoreResults()
 {
-	
+
 	SQLRETURN ret = SQLMoreResults( hStmt );
 	switch( ret ) {
 	case SQL_SUCCESS:
 	case SQL_SUCCESS_WITH_INFO:
 		break;
 	default:
-		PrintDiag( "SQLMoreResults", SQL_HANDLE_STMT );	
+		PrintDiag( "SQLMoreResults", SQL_HANDLE_STMT );
 		return FALSE;
 	}
 
@@ -515,7 +515,7 @@ void CQuery::ClearParam()
 int CQuery::FindCol(char *name)
 {
 	int i;
-	for (i=0;i<nCol;i++) 
+	for (i=0;i<nCol;i++)
 	{
 		if (_stricmp(name,(LPCTSTR)ColName[i])==0)
 			return i+1;
@@ -540,10 +540,10 @@ int CQuery::GetInt(int nCol)
 	if (nCol > this->nCol)
 		return CQUERYNOCOL;
 
-	if (lCol[nCol-1]==SQL_NULL_DATA) 
+	if (lCol[nCol-1]==SQL_NULL_DATA)
 	{
 		return CQUERYNULL;
-	} else 
+	} else
 	{
 		return atoi(Col[nCol-1]);
 	}
@@ -554,10 +554,10 @@ int CQuery::GetInt(char *sCol)
 {
 	int n;
 	n=FindCol(sCol);
-	if (n==-1) 
+	if (n==-1)
 	{
 		return CQUERYNOCOL;
-	} else 
+	} else
 	{
 		return GetInt(n);
 	}
@@ -569,10 +569,10 @@ __int64 CQuery::GetInt64(int nCol)
 	if (nCol > this->nCol)
 		return CQUERYNOCOL;
 
-	if (lCol[nCol-1]==SQL_NULL_DATA) 
+	if (lCol[nCol-1]==SQL_NULL_DATA)
 	{
 		return CQUERYNULL;
-	} else 
+	} else
 	{
 		return _atoi64(Col[nCol-1]);
 	}
@@ -583,10 +583,10 @@ __int64 CQuery::GetInt64(char *sCol )
 {
 	int n;
 	n=FindCol(sCol);
-	if (n==-1) 
+	if (n==-1)
 	{
 		return CQUERYNOCOL;
-	} else 
+	} else
 	{
 		return GetInt64( n );
 	}
@@ -597,11 +597,11 @@ float CQuery::GetFloat(int nCol)
 {
 	if (nCol > this->nCol)
 		return CQUERYNOCOL;
-	
-	if (lCol[nCol-1]==SQL_NULL_DATA) 
+
+	if (lCol[nCol-1]==SQL_NULL_DATA)
 	{
 		return CQUERYNULL;
-	} else 
+	} else
 	{
 		return	( (float)( atof(Col[nCol-1]) ) );
 	}
@@ -623,11 +623,11 @@ char CQuery::GetChar(int nCol)					// Read real-number column
 {
 	if (nCol > this->nCol)
 		return CQUERYNOCOL;
-	
-	if (lCol[nCol-1]==SQL_NULL_DATA) 
+
+	if (lCol[nCol-1]==SQL_NULL_DATA)
 	{
 		return CQUERYNULL;
-	} else 
+	} else
 	{
 		return Col[nCol-1][0];
 	}
@@ -643,17 +643,17 @@ char CQuery::GetChar(char *sCol)				// Read real-number column
 		return GetChar(n);
 }
 
-// Read the value of column nCol as a string. Fills the string with NULL if NULL. 
+// Read the value of column nCol as a string. Fills the string with NULL if NULL.
 // The length of buf must be at least 256 and the length is not checked.
 void CQuery::GetStr(int nCol, char *buf, size_t cchBuf)
 {
-	if (nCol > this->nCol) 
+	if (nCol > this->nCol)
 	{
 		FLStrcpy(buf, cchBuf, "CQUERYNOCOL");
 		return;
 	}
 
-	if (lCol[nCol-1]==SQL_NULL_DATA) 
+	if (lCol[nCol-1]==SQL_NULL_DATA)
 	{
 		FLStrcpy(buf, cchBuf, "NULL");
 	} else {
@@ -666,10 +666,10 @@ void CQuery::GetStr(char *sCol, char *buf, size_t cchBuf)
 {
 	int n;
 	n=FindCol(sCol);
-	if (n==-1) 
+	if (n==-1)
 	{
 		FLStrcpy(buf, cchBuf, "ERROR:Colume not found");
-	} else 
+	} else
 	{
 		GetStr(n, buf, cchBuf);
 	}
@@ -717,12 +717,12 @@ void CQuery::PrintDiag( LPCTSTR szSQL, SQLSMALLINT type )
 			nIndex++;
 		}
 		else
-			break;	
+			break;
 	}
 }
 
-// Fill buf with BLOB data. buf must have enough memory allocated in advance. 
-// Returns 0 if NULL and -1 on error. On success returns the total number of bytes read. 
+// Fill buf with BLOB data. buf must have enough memory allocated in advance.
+// Returns 0 if NULL and -1 on error. On success returns the total number of bytes read.
 // szSQL must be a Select SQL statement that reads one BLOB field.
 int CQuery::ReadBlob(LPCTSTR szSQL, void *buf)
 {
@@ -738,12 +738,12 @@ int CQuery::ReadBlob(LPCTSTR szSQL, void *buf)
 		return -1;
 	}
 
-	while ((ret=SQLFetch(hStmt)) != SQL_NO_DATA) 
+	while ((ret=SQLFetch(hStmt)) != SQL_NO_DATA)
 	{
 		p=(char *)buf;
 		while ((ret=SQLGetData(hStmt,1,SQL_C_BINARY,BinaryPtr,sizeof(BinaryPtr),
 			&LenBin))!=SQL_NO_DATA) {
-			if (LenBin==SQL_NULL_DATA) 
+			if (LenBin==SQL_NULL_DATA)
 			{
 				Clear();
 				return 0;
@@ -775,13 +775,13 @@ void CQuery::WriteBlob(LPCTSTR szSQL, void *buf, int size)
 		size,0,(SQLPOINTER)1,0,&cbBlob);
 	SQLExecDirect(hStmt,(SQLCHAR *)szSQL,SQL_NTS);
 	SQLRETURN ret=SQLParamData(hStmt, &pToken);
-	while (ret==SQL_NEED_DATA) 
+	while (ret==SQL_NEED_DATA)
 	{
-		if (ret==SQL_NEED_DATA) 
+		if (ret==SQL_NEED_DATA)
 		{
-			if ((int)pToken==1) 
+			if ((int)pToken==1)
 			{
-				for (p=(char *)buf;p<(char *)buf+size;p+=BLOBBATCH) 
+				for (p=(char *)buf;p<(char *)buf+size;p+=BLOBBATCH)
 				{
 					nPut=min(BLOBBATCH,(char *)buf+size-p);
 					memcpy(tmp,p,nPut);
@@ -813,24 +813,24 @@ BOOL CQuery::PrepareFetch()
 	SQLNumResultCols(hStmt,&nCol);
 	if (nCol > MAXCOL)
 		return FALSE;
-	
-	// If nCol is 0, a command other than a Select statement was run, so 
+
+	// If nCol is 0, a command other than a Select statement was run, so
 	// there is no need to bind.
-	if (nCol == 0) 
+	if (nCol == 0)
 	{
 		Clear();
 		return TRUE;
 	}
-	
+
 	SWORD	nActualLen;
 	SWORD	m_nSQLType;
 	UDWORD	m_nPrecision;
 	SWORD	m_nScale;
 	SWORD	m_nNullability;
- 
-	// Bind all columns as strings. Note that the Col array is zero based, 
+
+	// Bind all columns as strings. Note that the Col array is zero based,
 	// while column numbers are one based
-	for (SQLUSMALLINT c=0;c<nCol;c++) 
+	for (SQLUSMALLINT c=0;c<nCol;c++)
 	{
 		SQLBindCol( hStmt, c+1, SQL_C_CHAR, Col[c], 8192, &lCol[c] );
 		SQLDescribeCol( hStmt, c+1, ColName[c], _countof( ColName ),
@@ -871,7 +871,7 @@ BOOL CQuery::Execute( LPCTSTR lpszFormat, ... )
 BOOL CQuery::GetColumns( SQLCHAR * szTable, ColumnInfoVec & o_vecColumnInfo )
 {
 	const SQLRETURN ret = ::SQLColumns( hStmt, NULL, 0, NULL, 0, szTable, SQL_NTS, NULL, 0 );
-    if( ret != SQL_SUCCESS )
+	if( ret != SQL_SUCCESS )
 	{
 		PrintDiag( NULL, SQL_HANDLE_STMT );
 		return FALSE;
@@ -930,7 +930,7 @@ BOOL CQuery::GetColumns( SQLCHAR * szTable, ColumnInfoVec & o_vecColumnInfo )
 	//		shNumPrecRadix(%d) shNullAble(%d) szRemark(%s) szColumDefault(%s) shSqlDataType(%d)\
 	//		shSqlDataTypeSub(%d) shCharOctetLen(%d) shOrdinalPosition(%d) szIsNullAble(%s) ]\r\n"
 	//		, szCatalog, szSchema, szTableName, szColumnName
-	//		, shDataType, szDataTypeName, nColSize, nBufferLen, shDecimalDigits 
+	//		, shDataType, szDataTypeName, nColSize, nBufferLen, shDecimalDigits
 	//		, shNumPrecRadix, shNullAble, szRemark, szColumnDefault, shSqlDataType
 	//		, shSqlDataTypeSub, shCharOctetLen, shOrdinalPosition, szIsNullAble );
 
@@ -1035,5 +1035,3 @@ void CQuery::GetStrFromTbl( char *sCol, char *buf, size_t cchBuf )
 
 	return GetStr( sCol, buf, cchBuf );
 }
-
-

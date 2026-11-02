@@ -59,7 +59,7 @@ BOOL FLItemEndCondition_Global::Contribute( FLWSUser & User )
 		return FALSE;
 	}
 
-	return TRUE; 
+	return TRUE;
 }
 
 BOOL FLItemEndCondition_Global::Query_Contribute( const DWORD dwContributionID, const FLTm & tmStartDate, const FLTm & tmEndDate, const u_long idPlayer, const TCHAR * szName )
@@ -77,7 +77,7 @@ BOOL FLItemEndCondition_Global::Query_Contribute( const DWORD dwContributionID, 
 
 	BEFORESENDDUAL( ar, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_REQ, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar.Write( &contribute, sizeof( contribute ) );
-	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );	
+	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );
 	return TRUE;
 }
 
@@ -91,7 +91,7 @@ void FLItemEndCondition_Global::SetContributed( const DWORD dwContributedCount )
 //------------------------------------------------------------------------------------------------------------------------------------//
 
 
-FLGoldEndCondition_Global::FLGoldEndCondition_Global( const DWORD dwTextID, const int nGoldMax, const int nContributionUnit ) 
+FLGoldEndCondition_Global::FLGoldEndCondition_Global( const DWORD dwTextID, const int nGoldMax, const int nContributionUnit )
 : m_dwTextID( dwTextID )
 , m_nGoldMax( nGoldMax )
 , m_dwContributionUnit( nContributionUnit )
@@ -164,7 +164,7 @@ BOOL FLGoldEndCondition_Global::Query_Contribute( const DWORD dwContributionID, 
 
 	BEFORESENDDUAL( ar, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_REQ, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar.Write( &contribute, sizeof( contribute ) );
-	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );	
+	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );
 	return TRUE;
 }
 
@@ -204,7 +204,7 @@ BOOL FLJobBeginCondition_User::IsValid( FLWSUser & User )
 
 //-----------------------------------------------------------------------------------------------------//
 
-FLLevelBeginConditioin_User::FLLevelBeginConditioin_User( const BYTE byMinLevel, const BYTE byMaxLevel ) 
+FLLevelBeginConditioin_User::FLLevelBeginConditioin_User( const BYTE byMinLevel, const BYTE byMaxLevel )
 : m_byMinLevel( byMinLevel ), m_byMaxLevel( byMaxLevel )
 {
 	RELEASE_ASSERT( m_byMinLevel <= m_byMaxLevel );

@@ -26,8 +26,8 @@ BOOL CMiniGameArithmetic::Excute( FLWSUser* pUser, __MINIGAME_PACKET* pMiniGameP
 	}
 
 	BOOL bReturn = FALSE;
-	
-	__MINIGAME_EXT_PACKET MP( pMiniGamePacket->wNowGame );	
+
+	__MINIGAME_EXT_PACKET MP( pMiniGamePacket->wNowGame );
 	if( pMiniGamePacket->nState == MP_OPENWND || pMiniGamePacket->nState == MP_FAIL )
 	{
 		MP.nState = pMiniGamePacket->nState;

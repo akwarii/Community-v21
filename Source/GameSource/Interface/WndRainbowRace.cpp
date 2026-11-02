@@ -18,12 +18,12 @@ CWndRainbowRaceOffer::~CWndRainbowRaceOffer()
 {
 }
 
-void CWndRainbowRaceOffer::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndRainbowRaceOffer::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
-	
+
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RainbowRaceOffer.inc" ) ));
@@ -40,16 +40,16 @@ void CWndRainbowRaceOffer::OnInitialUpdate()
 	}
 
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndRainbowRaceOffer::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRainbowRaceOffer::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_OFFER, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndRainbowRaceOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndRainbowRaceOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if(nID == WIDC_OK)
 	{
 		g_DPlay.SendRainbowRaceApplication();
@@ -57,8 +57,8 @@ BOOL CWndRainbowRaceOffer::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 	}
 	else if(nID == WIDC_CANCEL)
 		Destroy();
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -74,12 +74,12 @@ CWndRainbowRaceInfo::~CWndRainbowRaceInfo()
 {
 }
 
-void CWndRainbowRaceInfo::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndRainbowRaceInfo::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
-	
+
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RainbowRaceInfo.inc" ) ));
@@ -88,19 +88,19 @@ void CWndRainbowRaceInfo::OnInitialUpdate()
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString(szChar);
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndRainbowRaceInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRainbowRaceInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_INFO, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndRainbowRaceInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndRainbowRaceInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if( nID == WIDC_OK )
 		Destroy();
@@ -121,12 +121,12 @@ CWndRainbowRaceRule::~CWndRainbowRaceRule()
 {
 }
 
-void CWndRainbowRaceRule::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndRainbowRaceRule::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
-	
+
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RainbowRaceRule.inc" ) ));
@@ -135,20 +135,20 @@ void CWndRainbowRaceRule::OnInitialUpdate()
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString(szChar);
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndRainbowRaceRule::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRainbowRaceRule::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_RULE, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndRainbowRaceRule::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndRainbowRaceRule::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_OK )
 		Destroy();
 
@@ -172,28 +172,28 @@ CWndRainbowRaceRanking::~CWndRainbowRaceRanking()
 {
 }
 
-void CWndRainbowRaceRanking::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndRainbowRaceRanking::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndRainbowRaceRanking::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRainbowRaceRanking::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_RANKING, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndRainbowRaceRanking::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndRainbowRaceRanking::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( nID == WIDC_OK )
 		Destroy();
 
 	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
-void CWndRainbowRaceRanking::OnDraw( C2DRender* p2DRender ) 
+void CWndRainbowRaceRanking::OnDraw( C2DRender* p2DRender )
 {
 	TEXTUREVERTEX2* pVertex = new TEXTUREVERTEX2[60];
 	TEXTUREVERTEX2* pVertices = pVertex;
@@ -210,7 +210,7 @@ void CWndRainbowRaceRanking::OnDraw( C2DRender* p2DRender )
 		if(m_dwPlayerId[i] != 0 && pPlayerData && strlen(pPlayerData->szPlayer) > 0)
 		{
 			int nJob = pPlayerData->data.nJob;
-			// Draw Text Name.		
+			// Draw Text Name.
 			m_p2DRender->TextOut( 80, 55 + nTextGap, pPlayerData->szPlayer, m_dwColor );
 
 			// Draw Job Icon
@@ -218,7 +218,7 @@ void CWndRainbowRaceRanking::OnDraw( C2DRender* p2DRender )
 
 			if(pWndWorld)
 			{
-				if( prj.m_aJob[ nJob ].dwJobType == JTYPE_PRO )			
+				if( prj.m_aJob[ nJob ].dwJobType == JTYPE_PRO )
 					pWndWorld->m_texPlayerDataIcon.MakeVertex( p2DRender, CPoint( 218, 55 + nTextGap ),  ( 19 + nJob - 6 ), &pVertices, WNDCOLOR_WHITE );
 				else if( prj.m_aJob[ nJob ].dwJobType == JTYPE_MASTER )
 				{
@@ -274,12 +274,12 @@ CWndRainbowRacePrize::~CWndRainbowRacePrize()
 {
 }
 
-void CWndRainbowRacePrize::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndRainbowRacePrize::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
-	
+
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RainbowRacePrize.inc" ) ));
@@ -288,19 +288,19 @@ void CWndRainbowRacePrize::OnInitialUpdate()
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString(szChar);
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndRainbowRacePrize::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRainbowRacePrize::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_PRIZE, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndRainbowRacePrize::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndRainbowRacePrize::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if( nID == WIDC_OK )
 		Destroy();
@@ -318,7 +318,7 @@ CWndRainbowRaceMiniGame::CWndRainbowRaceMiniGame()
 	m_bReverse = FALSE;
 	m_fLerp = 0.0f;
 	m_nCurrentGame = -1;
-	
+
 	for(int i=0; i<7; i++)
 		m_bIsCompletedGame[i] = FALSE;
 
@@ -331,9 +331,9 @@ CWndRainbowRaceMiniGame::~CWndRainbowRaceMiniGame()
 		SAFE_DELETE(m_pWndMiniGameInfo);
 }
 
-void CWndRainbowRaceMiniGame::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndRainbowRaceMiniGame::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	m_strMiniGameInfo[0] = "RRMinigameKawiBawiBo.inc";
 	m_strMiniGameInfo[1] = "RRMinigameDice.inc";
@@ -350,7 +350,7 @@ void CWndRainbowRaceMiniGame::OnInitialUpdate()
 	m_strPathCheck[4] = "CheckBlue.bmp";
 	m_strPathCheck[5] = "CheckIndigo.bmp";
 	m_strPathCheck[6] = "CheckViolet.bmp";
-	
+
 	m_TitleStaticID[0] = WIDC_STATIC1;
 	m_TitleStaticID[1] = WIDC_STATIC2;
 	m_TitleStaticID[2] = WIDC_STATIC3;
@@ -431,19 +431,19 @@ void CWndRainbowRaceMiniGame::OnInitialUpdate()
 
 		Move( ptMove );
 	}
-} 
+}
 
-BOOL CWndRainbowRaceMiniGame::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRainbowRaceMiniGame::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_MINIGAME, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndRainbowRaceMiniGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndRainbowRaceMiniGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if(nID == WIDC_OK)
 		Destroy();
-	
+
 	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
@@ -479,12 +479,12 @@ void CWndRainbowRaceMiniGame::OnDraw(C2DRender* p2DRender)
 	}
 }
 
-void CWndRainbowRaceMiniGame::OnLButtonUp( UINT nFlags, CPoint point ) 
+void CWndRainbowRaceMiniGame::OnLButtonUp( UINT nFlags, CPoint point )
 {
 	CRect rect;
 	LPWNDCTRL lpWndCtrl;
 
-	for(int i=0; i<7; i++) 
+	for(int i=0; i<7; i++)
 	{
 		lpWndCtrl = GetWndCtrl( m_TitleStaticID[i] );
 		rect = lpWndCtrl->rect;
@@ -509,7 +509,7 @@ BOOL CWndRainbowRaceMiniGame::OnSetCursor( CWndBase* pWndBase, UINT nHitTest, UI
 	BOOL bOnTitle = FALSE;
 	CPoint point = GetMousePoint();
 
-	for(int i=0; i<7; i++) 
+	for(int i=0; i<7; i++)
 	{
 		lpWndCtrl = GetWndCtrl( m_TitleStaticID[i] );
 		rect = lpWndCtrl->rect;
@@ -560,18 +560,18 @@ void CWndRainbowRaceMiniGame::FillRect(C2DRender *p2DRender, CRect rectBg, DWORD
 		fLerp = m_fLerp;
 
 		D3DXColorLerp( &dwColor2, &dwColor, &dwColorDest2, fLerp );
-		int nthick = 8;	
+		int nthick = 8;
 		CRect Rect = CRect( 0, 0, rectBg.right - rectBg.left, rectBg.bottom - rectBg.top );
-		
+
 		p2DRender->RenderFillRect( CRect( Point.x+Rect.left, Point.y+Rect.top, Point.x+Rect.left+nthick, Point.y+Rect.bottom ),
 			dwColor2, dwColor1, dwColor2, dwColor1 );
-		
+
 		p2DRender->RenderFillRect( CRect( Point.x+Rect.left, Point.y+Rect.top+nthick, Point.x+Rect.right, Point.y+Rect.top ),
 			dwColor1, dwColor1, dwColor2, dwColor2 );
-		
+
 		p2DRender->RenderFillRect( CRect( Point.x+Rect.right, Point.y+Rect.top, Point.x+Rect.right-nthick, Point.y+Rect.bottom ),
 			dwColor2, dwColor1, dwColor2, dwColor1 );
-		
+
 		p2DRender->RenderFillRect( CRect( Point.x+Rect.left, Point.y+Rect.bottom, Point.x+Rect.right, Point.y+Rect.bottom-nthick ),
 			dwColor2, dwColor2, dwColor1, dwColor1 );
 	}
@@ -610,12 +610,12 @@ CWndRainbowRaceMiniGameInfo::~CWndRainbowRaceMiniGameInfo()
 {
 }
 
-void CWndRainbowRaceMiniGameInfo::OnInitialUpdate() 
-{ 
+void CWndRainbowRaceMiniGameInfo::OnInitialUpdate()
+{
 	CWndNeuz::OnInitialUpdate();
 	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
-	
+
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  m_strFileName ));
@@ -624,7 +624,7 @@ void CWndRainbowRaceMiniGameInfo::OnInitialUpdate()
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString(szChar);
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 
 	CWndRainbowRaceMiniGame* pWndGame = (CWndRainbowRaceMiniGame*)GetWndBase( APP_RAINBOWRACE_MINIGAME );
@@ -652,15 +652,15 @@ void CWndRainbowRaceMiniGameInfo::OnInitialUpdate()
 
 		Move( ptMove );
 	}
-} 
+}
 
-BOOL CWndRainbowRaceMiniGameInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRainbowRaceMiniGameInfo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_MINIGAME_INFO, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndRainbowRaceMiniGameInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndRainbowRaceMiniGameInfo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if(nID == WIDC_OK)
 		Destroy();
@@ -705,8 +705,8 @@ HRESULT CWndRainbowRaceMiniGameButton::InvalidateDeviceObjects()
 	return CWndNeuz::InvalidateDeviceObjects();
 }
 
-void CWndRainbowRaceMiniGameButton::OnInitialUpdate() 
-{ 
+void CWndRainbowRaceMiniGameButton::OnInitialUpdate()
+{
 	CWndNeuz::OnInitialUpdate();
 	// Code here
 	this->DelWndStyle(WBS_CAPTION);
@@ -731,7 +731,7 @@ void CWndRainbowRaceMiniGameButton::OnInitialUpdate()
 	Move( point );
 
 	m_bLoadTexMap = m_BtnTexture.LoadScript( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), _T( "texMapRainbowButton.inc" ) ) );
-} 
+}
 
 void CWndRainbowRaceMiniGameButton::PaintFrame( C2DRender* p2DRender )
 {
@@ -823,8 +823,8 @@ BOOL CWndRainbowRaceMiniGameButton::Process()
 	return TRUE;
 }
 
-BOOL CWndRainbowRaceMiniGameButton::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRainbowRaceMiniGameButton::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RAINBOWRACE_BUTTON, WBS_NOFOCUS, CPoint( 0, 0 ), pWndParent );
 }
@@ -845,7 +845,7 @@ void CWndRainbowRaceMiniGameButton::OnDraw(C2DRender* p2DRender)
 			nTexNum = 0;
 		else if(m_bFocus && m_bPush)
 			nTexNum = 2;
-		
+
 		if(nTexNum != -1)
 			pTexture = m_BtnTexture.GetAt(nTexNum);
 
@@ -859,7 +859,7 @@ void CWndRainbowRaceMiniGameButton::OnDraw(C2DRender* p2DRender)
 	}
 }
 /*
-BOOL CWndRainbowRaceMiniGameButton::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndRainbowRaceMiniGameButton::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if(nID == WIDC_BUTTON1)
 	{
@@ -923,14 +923,14 @@ BOOL CWndRainbowRaceMiniGameEnd::OnChildNotify( UINT message, UINT nID, LRESULT*
 			}
 			break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //////////////////////////////////////////////////////////////////////////
 // RainbowRace Minigame - KawiBawiBo Window
 //////////////////////////////////////////////////////////////////////////
 
-CWndRRMiniGameKawiBawiBo::CWndRRMiniGameKawiBawiBo() 
+CWndRRMiniGameKawiBawiBo::CWndRRMiniGameKawiBawiBo()
 {
 	m_pText = NULL;
 	m_nWinningCount = 0;
@@ -948,15 +948,15 @@ CWndRRMiniGameKawiBawiBo::CWndRRMiniGameKawiBawiBo()
 	m_nItemCount = -1;
 	m_nNextItemCount = -1;
 }
- 
-CWndRRMiniGameKawiBawiBo::~CWndRRMiniGameKawiBawiBo() 
-{ 
-} 
+
+CWndRRMiniGameKawiBawiBo::~CWndRRMiniGameKawiBawiBo()
+{
+}
 
 int CWndRRMiniGameKawiBawiBo::GetKawiBawiBoComResult(int nMyChoice, int nResult)
 {
 	int nRtn = 0;
-	
+
 	if(nResult == MP_TRUE || nResult == MP_FINISH)
 	{
 		switch(nMyChoice)
@@ -996,7 +996,7 @@ int CWndRRMiniGameKawiBawiBo::GetKawiBawiBoComResult(int nMyChoice, int nResult)
 BOOL CWndRRMiniGameKawiBawiBo::Process()
 {
 	int nCom = -1;
-	
+
 	if(m_nStatus == 1) //When the Start button is pressed, make the computer's choice rotate.
 	{
 		if(m_nCount > m_nDelay)
@@ -1014,17 +1014,17 @@ BOOL CWndRRMiniGameKawiBawiBo::Process()
 					nCom = GetKawiBawiBoComResult(m_nMyChoice, m_nResult);
 				}
 			}
-			
+
 			m_nComChoice++;
 			( m_nComChoice > 2 ) ? m_nComChoice = 0 : m_nComChoice;
 			m_pStComChoice->SetTitle( m_strChoice[m_nComChoice] );
-			
+
 			if(m_nComChoice == nCom)
 			{
 				m_nStatus = 2;
 				m_nDelay = 40;
 			}
-			
+
 			m_nCount = 0;
 		}
 		m_nCount++;
@@ -1063,20 +1063,20 @@ BOOL CWndRRMiniGameKawiBawiBo::Process()
 				g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_KAWIBAWIBO_DEFEAT ) );
 				m_nWinningCount = 0;
 				RefreshInfo();
-			}			
+			}
 			EnableAllBtn();
-			
+
 			m_nStatus = 0;
 			m_nDelay = 1;
-			m_nResult = -1;	
+			m_nResult = -1;
 		}
 		m_nCount++;
 	}
-	
+
 	return TRUE;
 }
 
-void CWndRRMiniGameKawiBawiBo::OnDraw( C2DRender* p2DRender ) 
+void CWndRRMiniGameKawiBawiBo::OnDraw( C2DRender* p2DRender )
 {
 	//Draw Image
 	CTexture* pTexture;
@@ -1090,7 +1090,7 @@ void CWndRRMiniGameKawiBawiBo::OnDraw( C2DRender* p2DRender )
 		{
 			nChoice = m_nMyChoice;
 			pstr = &strMyPath;
-			switch(nChoice) 
+			switch(nChoice)
 			{
 			case KAWI:
 				*pstr = MakePath( DIR_ICON, "Icon_Kawi1.dds");
@@ -1107,7 +1107,7 @@ void CWndRRMiniGameKawiBawiBo::OnDraw( C2DRender* p2DRender )
 		{
 			nChoice = m_nComChoice;
 			pstr = &strComPath;
-			switch(nChoice) 
+			switch(nChoice)
 			{
 			case KAWI:
 				*pstr = MakePath( DIR_ICON, "Icon_Kawi2.dds");
@@ -1121,28 +1121,28 @@ void CWndRRMiniGameKawiBawiBo::OnDraw( C2DRender* p2DRender )
 			}
 		}
 	}
-	
+
 	if(strMyPath.GetLength() > 0)
 	{
 		pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, strMyPath, 0xffff00ff );
 		if(pTexture != NULL)
-			pTexture->Render( p2DRender, CPoint( GetWndCtrl( WIDC_STATIC_MY1 )->rect.left + 3, GetWndCtrl( WIDC_STATIC_MY1 )->rect.top + 8 ) );		
+			pTexture->Render( p2DRender, CPoint( GetWndCtrl( WIDC_STATIC_MY1 )->rect.left + 3, GetWndCtrl( WIDC_STATIC_MY1 )->rect.top + 8 ) );
 	}
 
 	if(strComPath.GetLength() > 0)
 	{
 		pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, strComPath, 0xffff00ff );
 		if(pTexture != NULL)
-			pTexture->Render( p2DRender, CPoint( GetWndCtrl( WIDC_STATIC_COM1 )->rect.left + 3, GetWndCtrl( WIDC_STATIC_COM1 )->rect.top + 8 ) );		
+			pTexture->Render( p2DRender, CPoint( GetWndCtrl( WIDC_STATIC_COM1 )->rect.left + 3, GetWndCtrl( WIDC_STATIC_COM1 )->rect.top + 8 ) );
 	}
 }
 
-void CWndRRMiniGameKawiBawiBo::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndRRMiniGameKawiBawiBo::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
-	
+
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RRMinigameKawiBawiBo.inc" ) ));
@@ -1151,7 +1151,7 @@ void CWndRRMiniGameKawiBawiBo::OnInitialUpdate()
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString(szChar);
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 
 	m_pStWinningCount = (CWndStatic*)GetDlgItem( WIDC_WINNING_COUNT );
@@ -1161,19 +1161,19 @@ void CWndRRMiniGameKawiBawiBo::OnInitialUpdate()
 	RefreshInfo();
 
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndRRMiniGameKawiBawiBo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRRMiniGameKawiBawiBo::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RR_MINIGAME_KAWIBAWIBO, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndRRMiniGameKawiBawiBo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndRRMiniGameKawiBawiBo::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if(message == WNM_CLICKED)
 	{
-		switch(nID) 
+		switch(nID)
 		{
 			case WIDC_LBUTTON:
 				m_nMyChoice--;
@@ -1186,14 +1186,14 @@ BOOL CWndRRMiniGameKawiBawiBo::OnChildNotify( UINT message, UINT nID, LRESULT* p
 				RefreshInfo();
 				break;
 			case WIDC_BTN_START:
-				DisableAllBtn();				
+				DisableAllBtn();
 				m_nStatus = 1;											//To rotate the computer's choice on screen.
 				CRainbowRace::GetInstance()->SendMinigamePacket();		//Pass info to DpClient and wait for the rock-paper-scissors result.
 				break;
 		}
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 void CWndRRMiniGameKawiBawiBo::RefreshInfo()
 {
@@ -1252,12 +1252,12 @@ CWndRRMiniGameDice::~CWndRRMiniGameDice()
 {
 }
 
-void CWndRRMiniGameDice::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndRRMiniGameDice::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
-	
+
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RRMinigameDice.inc" ) ));
@@ -1266,7 +1266,7 @@ void CWndRRMiniGameDice::OnInitialUpdate()
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString(szChar);
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 
 	m_strPathDice[0] = MakePath( DIR_ICON, "Icon_1Dice90X90.dds");
@@ -1280,7 +1280,7 @@ void CWndRRMiniGameDice::OnInitialUpdate()
 		Destroy();
 
 	MoveParentCenter();
-} 
+}
 
 HRESULT CWndRRMiniGameDice::DeleteDeviceObjects()
 {
@@ -1298,13 +1298,13 @@ HRESULT CWndRRMiniGameDice::RestoreDeviceObjects()
 	return CWndNeuz::RestoreDeviceObjects();
 }
 
-BOOL CWndRRMiniGameDice::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRRMiniGameDice::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RR_MINIGAME_DICE, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndRRMiniGameDice::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndRRMiniGameDice::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if(nID == WIDC_START)
 	{
@@ -1336,14 +1336,14 @@ void CWndRRMiniGameDice::OnDraw(C2DRender* p2DRender )
 
 	// Draw twe Dice
 	CString strPath;
-	
+
 	strPath = m_strPathDice[m_nDiceNum1];
 
 	if(strPath.GetLength() > 0)
 	{
 		pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, strPath, 0xffff00ff );
 		if(pTexture != NULL)
-			pTexture->Render( p2DRender, CPoint( GetWndCtrl( WIDC_STATIC2 )->rect.left + 3, GetWndCtrl( WIDC_STATIC2 )->rect.top + 4 ) );	
+			pTexture->Render( p2DRender, CPoint( GetWndCtrl( WIDC_STATIC2 )->rect.left + 3, GetWndCtrl( WIDC_STATIC2 )->rect.top + 4 ) );
 	}
 
 	strPath = m_strPathDice[m_nDiceNum2];
@@ -1352,7 +1352,7 @@ void CWndRRMiniGameDice::OnDraw(C2DRender* p2DRender )
 	{
 		pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, strPath, 0xffff00ff );
 		if(pTexture != NULL)
-			pTexture->Render( p2DRender, CPoint( GetWndCtrl( WIDC_STATIC3 )->rect.left + 3, GetWndCtrl( WIDC_STATIC3 )->rect.top + 4 ) );	
+			pTexture->Render( p2DRender, CPoint( GetWndCtrl( WIDC_STATIC3 )->rect.left + 3, GetWndCtrl( WIDC_STATIC3 )->rect.top + 4 ) );
 	}
 }
 
@@ -1379,7 +1379,7 @@ BOOL CWndRRMiniGameDice::Process()
 				{
 					randnum++;
 					( randnum > 5 ) ? randnum = 0 : randnum;
-					
+
 				}
 				m_nDiceNum1 = randnum;
 			}
@@ -1400,10 +1400,10 @@ BOOL CWndRRMiniGameDice::Process()
 				{
 					randnum++;
 					( randnum > 5 ) ? randnum = 0 : randnum;
-					
+
 				}
 				m_nDiceNum1 = randnum;
-				
+
 				m_nCount1 = 0;
 			}
 			else
@@ -1435,9 +1435,9 @@ BOOL CWndRRMiniGameDice::Process()
 				{
 					randnum++;
 					( randnum > 5 ) ? randnum = 0 : randnum;
-					
+
 				}
-				m_nDiceNum2 = randnum;			
+				m_nDiceNum2 = randnum;
 			}
 		}
 		m_nCount2++;
@@ -1452,13 +1452,13 @@ BOOL CWndRRMiniGameDice::Process()
 			if(m_nDelay2 < 24)
 			{
 				m_nDelay2 += 1;
-			
+
 				int randnum = rand() % 6;
 				if(randnum == m_nDiceNum2)
 				{
 					randnum++;
 					( randnum > 5 ) ? randnum = 0 : randnum;
-					
+
 				}
 				m_nDiceNum2 = randnum;
 			}
@@ -1467,7 +1467,7 @@ BOOL CWndRRMiniGameDice::Process()
 				m_nDiceNum2 = m_nResultDiceNum2;
 				m_nStatus2 = 2;
 				m_nDelay2 = 40;
-			}			
+			}
 			m_nCount2 = 0;
 		}
 		m_nCount2++;
@@ -1548,12 +1548,12 @@ CWndRRMiniGameArithmetic::~CWndRRMiniGameArithmetic()
 		SAFE_DELETE(m_pWndRRMiniGameArithmeticTimeOver);
 }
 
-void CWndRRMiniGameArithmetic::OnInitialUpdate() 
-{ 
+void CWndRRMiniGameArithmetic::OnInitialUpdate()
+{
 	CWndNeuz::OnInitialUpdate();
 	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT2 );
-	
+
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RRMinigameArithmetic.inc" ) ));
@@ -1562,19 +1562,19 @@ void CWndRRMiniGameArithmetic::OnInitialUpdate()
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString(szChar);
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndRRMiniGameArithmetic::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRRMiniGameArithmetic::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RR_MINIGAME_ARITHMETIC, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndRRMiniGameArithmetic::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndRRMiniGameArithmetic::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if(nID == WIDC_BUTTON1)
 	{
@@ -1660,7 +1660,7 @@ BOOL CWndRRMiniGameArithmeticTimeOver::OnChildNotify( UINT message, UINT nID, LR
 			Destroy();
 			break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -1682,12 +1682,12 @@ CWndRRMiniGameStopWatch::~CWndRRMiniGameStopWatch()
 {
 }
 
-void CWndRRMiniGameStopWatch::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndRRMiniGameStopWatch::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
-	
+
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RRMinigameStopwatch.inc" ) ));
@@ -1696,14 +1696,14 @@ void CWndRRMiniGameStopWatch::OnInitialUpdate()
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString(szChar);
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 
 	if(!m_texStopWatchNum.LoadScript( D3DDEVICE, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"RainbowStopWatchNumber.inc" ) ))
 		Destroy();
 
 	MoveParentCenter();
-} 
+}
 
 HRESULT CWndRRMiniGameStopWatch::DeleteDeviceObjects()
 {
@@ -1721,12 +1721,12 @@ HRESULT CWndRRMiniGameStopWatch::RestoreDeviceObjects()
 	return CWndNeuz::RestoreDeviceObjects();
 }
 
-BOOL CWndRRMiniGameStopWatch::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRRMiniGameStopWatch::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RR_MINIGAME_STOPWATCH, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndRRMiniGameStopWatch::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndRRMiniGameStopWatch::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if(nID == WIDC_START && message == WNM_CLICKED)
 	{
@@ -1837,7 +1837,7 @@ BOOL CWndRRMiniGameStopWatch::Process()
 		DWORD dwTime = m_timeSec*1000 + m_nUSec;
 		CRainbowRace::GetInstance()->SendMinigamePacket( RMG_MAX, MP_NONE, dwTime );
 	}
-	
+
 	return TRUE;
 }
 
@@ -1881,12 +1881,12 @@ CWndRRMiniGameTyping::~CWndRRMiniGameTyping()
 {
 }
 
-void CWndRRMiniGameTyping::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndRRMiniGameTyping::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT4 );
-	
+
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RRMinigameTyping.inc" ) ));
@@ -1895,7 +1895,7 @@ void CWndRRMiniGameTyping::OnInitialUpdate()
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString(szChar);
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 
 	m_QuestionStaticID[0] = WIDC_STATIC1;
@@ -1907,15 +1907,15 @@ void CWndRRMiniGameTyping::OnInitialUpdate()
 	m_TypingStaticID[2] = WIDC_EDIT3;
 
 	MoveParentCenter();
-} 
+}
 
-BOOL CWndRRMiniGameTyping::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRRMiniGameTyping::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RR_MINIGAME_TYPING, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndRRMiniGameTyping::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndRRMiniGameTyping::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if(nID == WIDC_OK)
 	{
@@ -1928,7 +1928,7 @@ BOOL CWndRRMiniGameTyping::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 			if(pWndEdit)
 				vecStrValue.push_back(pWndEdit->GetString());
 		}
-		
+
 		CRainbowRace::GetInstance()->SendMinigameExtPacket( vecStrValue, RMG_MAX, MP_NONE, 0, 0 );
 	}
 
@@ -1975,12 +1975,12 @@ CWndRRMiniGameCard::~CWndRRMiniGameCard()
 {
 }
 
-void CWndRRMiniGameCard::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndRRMiniGameCard::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
-	
+
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RRMinigameCard.inc" ) ));
@@ -1989,7 +1989,7 @@ void CWndRRMiniGameCard::OnInitialUpdate()
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString(szChar);
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 
 	m_strCard[0] = "RainbowRaceCard1.tga";
@@ -2027,7 +2027,7 @@ void CWndRRMiniGameCard::OnInitialUpdate()
 		Destroy();
 
 	MoveParentCenter();
-} 
+}
 
 HRESULT CWndRRMiniGameCard::DeleteDeviceObjects()
 {
@@ -2045,14 +2045,14 @@ HRESULT CWndRRMiniGameCard::RestoreDeviceObjects()
 	return CWndNeuz::RestoreDeviceObjects();
 }
 
-BOOL CWndRRMiniGameCard::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRRMiniGameCard::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RR_MINIGAME_CARD, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndRRMiniGameCard::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndRRMiniGameCard::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
@@ -2062,7 +2062,7 @@ void CWndRRMiniGameCard::OnDraw(C2DRender* p2DRender)
 	{
 		if((m_stCard[i].m_bCheck && m_stCard[i].m_pTexture != NULL) || i == m_nPair[0] || i == m_nPair[1])
 		{
-			m_stCard[i].m_pTexture->Render(p2DRender, CPoint( GetWndCtrl( m_nCustomID[i] )->rect.left, GetWndCtrl( m_nCustomID[i] )->rect.top ));	
+			m_stCard[i].m_pTexture->Render(p2DRender, CPoint( GetWndCtrl( m_nCustomID[i] )->rect.left, GetWndCtrl( m_nCustomID[i] )->rect.top ));
 		}
 		else if(m_texCardBack != NULL)
 			m_texCardBack->Render(p2DRender, CPoint( GetWndCtrl( m_nCustomID[i] )->rect.left, GetWndCtrl( m_nCustomID[i] )->rect.top ));
@@ -2098,22 +2098,22 @@ void CWndRRMiniGameCard::SetQuestion(CString strQuestion)
 	for(int i=0; i<strQuestion.GetLength(); i++)
 	{
 		m_stCard[i].m_nCardNum = strQuestion.GetAt(i) - 1;
-		
+
 		if(m_stCard[i].m_nCardNum >= 0 && m_stCard[i].m_nCardNum < 9)
 			m_stCard[i].m_pTexture = CWndBase::m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME,  g_xFlyffConfig->GetMainLanguage(),m_strCard[m_stCard[i].m_nCardNum]), 0xffff00ff );
-		
+
 		m_stCard[i].m_bCheck = FALSE;
 	}
 }
 
-void CWndRRMiniGameCard::OnLButtonUp( UINT nFlags, CPoint point ) 
+void CWndRRMiniGameCard::OnLButtonUp( UINT nFlags, CPoint point )
 {
 	CRect rect;
 	LPWNDCTRL lpWndCtrl;
 
 	if(m_dwPenaltyTime == 0)
 	{
-		for(int i=0; i<18; i++) 
+		for(int i=0; i<18; i++)
 		{
 			lpWndCtrl = GetWndCtrl( m_nCustomID[i] );
 			rect = lpWndCtrl->rect;
@@ -2139,7 +2139,7 @@ BOOL CWndRRMiniGameCard::OnSetCursor( CWndBase* pWndBase, UINT nHitTest, UINT me
 	BOOL bOnTitle = FALSE;
 	CPoint point = GetMousePoint();
 
-	for(int i=0; i<18; i++) 
+	for(int i=0; i<18; i++)
 	{
 		lpWndCtrl = GetWndCtrl( m_nCustomID[i] );
 		rect = lpWndCtrl->rect;
@@ -2204,7 +2204,7 @@ BOOL CWndRRMiniGameLadderFail::OnChildNotify( UINT message, UINT nID, LRESULT* p
 			break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -2244,12 +2244,12 @@ CWndRRMiniGameLadder::~CWndRRMiniGameLadder()
 		SAFE_DELETE(m_pWndRRMiniGameLadderFail);
 }
 
-void CWndRRMiniGameLadder::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndRRMiniGameLadder::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	m_pText = (CWndText *)GetDlgItem( WIDC_TEXT1 );
-	
+
 	CScript scanner;
 	BOOL checkflag;
 	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RRMinigameLadder.inc" ) ));
@@ -2258,7 +2258,7 @@ void CWndRRMiniGameLadder::OnInitialUpdate()
 	if(m_pText != NULL && checkflag)
 	{
 		m_pText->m_string.AddParsingString(szChar);
-		m_pText->ResetString();	
+		m_pText->ResetString();
 	}
 
 	m_nStartCustomID[0] = WIDC_CUSTOM1;
@@ -2292,18 +2292,18 @@ void CWndRRMiniGameLadder::OnInitialUpdate()
 	m_rectPointLine.right = m_rectPointLine.left + 5;
 	m_rectPointLine.top = m_ptPoint.y + 24;
 	m_rectPointLine.bottom = m_rectPointLine.top;
-	
+
 	MoveParentCenter();
 	Reset();
-} 
+}
 
-BOOL CWndRRMiniGameLadder::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndRRMiniGameLadder::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_RR_MINIGAME_LADDER, 0, CPoint( 0, 0 ), pWndParent );
 }
 
-BOOL CWndRRMiniGameLadder::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
+BOOL CWndRRMiniGameLadder::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 {
 	if(nID == WIDC_OK)
 	{
@@ -2324,7 +2324,7 @@ void CWndRRMiniGameLadder::OnLButtonUp(UINT nFlags, CPoint point )
 
 	if(!m_bStart)
 	{
-		for(int i=0; i<15; i++) 
+		for(int i=0; i<15; i++)
 		{
 			lpWndCtrl = GetWndCtrl(m_nStartCustomID[i]);
 			rect = lpWndCtrl->rect;
@@ -2350,7 +2350,7 @@ BOOL CWndRRMiniGameLadder::OnSetCursor(CWndBase* pWndBase, UINT nHitTest, UINT m
 	BOOL bOnTitle = FALSE;
 	CPoint point = GetMousePoint();
 
-	for(int i=0; i<15; i++) 
+	for(int i=0; i<15; i++)
 	{
 		lpWndCtrl = GetWndCtrl( m_nStartCustomID[i] );
 		rect = lpWndCtrl->rect;
@@ -2390,7 +2390,7 @@ void CWndRRMiniGameLadder::OnDraw(C2DRender* p2DRender)
 			// Draw Background
 			m_pTexBg2->Render( p2DRender, CPoint( GetWndCtrl( WIDC_CUSTOM_BG )->rect.left, GetWndCtrl( WIDC_CUSTOM_BG )->rect.top ) );
 			int nStartGap = GetWndCtrl( WIDC_CUSTOM_BG )->rect.top + 32;
-			
+
 			// Draw Random Horizon Line
 			for(int i=0; i<15; i++)
 			{
@@ -2455,7 +2455,7 @@ void CWndRRMiniGameLadder::SetFillRectValue()
 void CWndRRMiniGameLadder::FillRect(C2DRender *p2DRender, CRect rectBg, DWORD dwColorstart, DWORD dwColorend)
 {
 	CPoint Point = CPoint( rectBg.TopLeft().x, rectBg.TopLeft().y );
-	
+
 	D3DXCOLOR dwColorDest2 = dwColorstart;
 	D3DXCOLOR dwColor = dwColorend;
 	D3DXCOLOR dwColor1 = D3DCOLOR_ARGB( 0, 255, 255, 255 );
@@ -2465,18 +2465,18 @@ void CWndRRMiniGameLadder::FillRect(C2DRender *p2DRender, CRect rectBg, DWORD dw
 	fLerp = m_fLerp;
 
 	D3DXColorLerp( &dwColor2, &dwColor, &dwColorDest2, fLerp );
-	int nthick = 8;	
+	int nthick = 8;
 	CRect Rect = CRect( 0, 0, rectBg.right - rectBg.left, rectBg.bottom - rectBg.top );
-	
+
 	p2DRender->RenderFillRect( CRect( Point.x+Rect.left, Point.y+Rect.top, Point.x+Rect.left+nthick, Point.y+Rect.bottom ),
 		dwColor2, dwColor1, dwColor2, dwColor1 );
-	
+
 	p2DRender->RenderFillRect( CRect( Point.x+Rect.left, Point.y+Rect.top+nthick, Point.x+Rect.right, Point.y+Rect.top ),
 		dwColor1, dwColor1, dwColor2, dwColor2 );
-	
+
 	p2DRender->RenderFillRect( CRect( Point.x+Rect.right, Point.y+Rect.top, Point.x+Rect.right-nthick, Point.y+Rect.bottom ),
 		dwColor2, dwColor1, dwColor2, dwColor1 );
-	
+
 	p2DRender->RenderFillRect( CRect( Point.x+Rect.left, Point.y+Rect.bottom, Point.x+Rect.right, Point.y+Rect.bottom-nthick ),
 		dwColor2, dwColor2, dwColor1, dwColor1 );
 }
@@ -2496,7 +2496,7 @@ BOOL CWndRRMiniGameLadder::Process()
 
 		if(m_nLevel == -1) // Before the first branch, the point is the start point (point = bar number)
 			m_nPoint = m_nStart;
-			
+
 		if(m_nPoint >=0 && m_nPoint < 15)
 			nStartLeft = GetWndCtrl(m_nStartCustomID[m_nPoint])->rect.left;
 
@@ -2534,7 +2534,7 @@ BOOL CWndRRMiniGameLadder::Process()
 							{
 								m_nPoint = m_nLadder[m_nPoint][m_nLevel];
 								m_nGoTo = GO_LEFT;
-								
+
 								m_rectPointLine.top = m_rectPointLine.bottom - 2;
 								m_rectPointLine.bottom += 3;
 								m_rectPointLine.left = m_rectPointLine.right;
@@ -2628,7 +2628,7 @@ BOOL CWndRRMiniGameLadder::Process()
 				m_pWndRRMiniGameLadderFail->Initialize(NULL);
 		}
 	}
-	
+
 	return TRUE;
 }
 
@@ -2653,7 +2653,7 @@ BOOL CWndRRMiniGameLadder::MakeLadder()
 				{
 					if(i>1 && m_nLadder[i-2][j] == i-1 && nNext == GO_LEFT) // From the third bar on, exclude branch if the bar before the previous faces the previous bar and the outgoing direction is left
 						nNext = GO_DOWN;
-					
+
 					switch(nNext)
 					{
 						case GO_DOWN:
@@ -2723,7 +2723,7 @@ BOOL CWndRRMiniGameLadder::MakeLadder()
 	int nTarget = nGoal;
 	while(nTarget == nGoal)
 		nTarget = rand() % 15;
-	
+
 	if(m_nResult == MP_FINISH)
 		m_nTarget = nGoal;
 	else if(m_nResult == MP_FAIL)

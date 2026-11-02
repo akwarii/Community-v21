@@ -21,11 +21,11 @@ CAIInterface::CAIInterface()
 	m_pObj = NULL;
 	m_uParty	= 0;	//sun: 9,	//__AI_0509
 }
-CAIInterface::CAIInterface( CObj* pObj ) 
+CAIInterface::CAIInterface( CObj* pObj )
 #if defined __WORLDSERVER && defined __AGGRO16
 :m_HasAggro( FALSE )
 #endif
-{ 
+{
 	m_pObj = pObj;
 	m_pStateFunc = NULL;
 	m_uParty	= 0;	//sun: 9,	//__AI_0509
@@ -41,7 +41,7 @@ FUNCAISTATE CAIInterface::GetAIStateFunc( DWORD dwState)
 {
 	const STATEMAP* lpCurrentStateMap = GetStateMap();
 	const STATEMAP_ENTRIES* lpEntries = lpCurrentStateMap->lpStateMapEntries;
-	// Find the matching message starting from the lower object. 
+	// Find the matching message starting from the lower object.
 	while( lpCurrentStateMap->lpBaseStateMap->lpStateMapEntries != lpEntries )
 	{
 		int i = 0;
@@ -140,11 +140,11 @@ CMover* CAIInterface::ScanTargetNext( CObj* pObjCenter, int nRange, OBJID dwIdTa
 	FOR_LINKMAP( pObjCenter->GetWorld(), vPos, pObj, nRange, CObj::linkPlayer, GetMover()->GetLayer() )
 	{
 		pTarget	= (CMover *)pObj;
-		if( pTarget->IsLive() && pTarget->GetId() != dwIdTarget ) 
+		if( pTarget->IsLive() && pTarget->GetId() != dwIdTarget )
 		{
 			if( bFlyMob == pTarget->IsFly() || bFlyMob == FALSE  )
 			{
-				vDist	= pTarget->GetPos() - vPos;				
+				vDist	= pTarget->GetPos() - vPos;
 				if( D3DXVec3LengthSq( &vDist ) < fRadius && pTarget->m_idparty == uParty )
 				{
 					if( pTarget->IsMode( TRANSPARENT_MODE ) == FALSE )
@@ -175,7 +175,7 @@ CMover* CAIInterface::ScanTarget( CObj* pObjCenter, int nRangeMeter, int nJobCon
 	BOOL bGuard = ( GetMover()->GetProp()->dwClass == RANK_GUARD );
 	BOOL bFlyMob = GetMover()->IsFlyingNPC();
 
-	float fRadius = (float)( nRangeMeter * nRangeMeter );	// Distance 
+	float fRadius = (float)( nRangeMeter * nRangeMeter );	// Distance
 
 	FOR_LINKMAP( pObjCenter->GetWorld(), vPos, pObj, nRangeMeter, CObj::linkPlayer, GetMover()->GetLayer() )
 	{
@@ -185,24 +185,24 @@ CMover* CAIInterface::ScanTarget( CObj* pObjCenter, int nRangeMeter, int nJobCon
 		// If it is not a condition scan, always possible.
 		nAble = 0;
 		// If it is a condition scan, only those matching the prop are possible.
-		if( bCondScan == TRUE && pTarget->IsLive() ) 
+		if( bCondScan == TRUE && pTarget->IsLive() )
 		{
-			// 1. Check job condition    
+			// 1. Check job condition
 			if( nJobCond == 0 )
 				nAble++;
 			else if( nJobCond == JOB_ALL || pTarget->GetJob() == nJobCond )		// JOB_ALL : all jobs
 				nAble++;
-			// 2. Check item condition  
+			// 2. Check item condition
 			if( dwItem == 0 )
 				nAble++;
-			else if( pTarget->GetItemNum( dwItem ) != 0 )	
+			else if( pTarget->GetItemNum( dwItem ) != 0 )
 				nAble++;
-			// 3. Check quest condition 
+			// 3. Check quest condition
 			if( dwQuest == 0 )
 				nAble++;
 			else if( pTarget->GetQuest( dwQuest ) != NULL )
-				nAble++;	
-			//4. Check chaotic (PK) condition  
+				nAble++;
+			//4. Check chaotic (PK) condition
 			if( nChao == 0 )
 				nAble++;
 			else
@@ -226,13 +226,13 @@ CMover* CAIInterface::ScanTarget( CObj* pObjCenter, int nRangeMeter, int nJobCon
 		}
 		if( nAble == 4 )
 		{
-			// Guards always attack			
+			// Guards always attack
 			// Flying mobs attack only flying players, ground mobs attack only ground players - 1. true true  2. false false
 
-			if( bGuard || bFlyMob == pTarget->IsFly() )		
+			if( bGuard || bFlyMob == pTarget->IsFly() )
 			{
-				vDist = pTarget->GetPos() - vPos;				
-				if( D3DXVec3LengthSq( &vDist ) < fRadius )	// If the distance between two objects is within range 
+				vDist = pTarget->GetPos() - vPos;
+				if( D3DXVec3LengthSq( &vDist ) < fRadius )	// If the distance between two objects is within range
 				{
 					if( pTarget->IsMode( TRANSPARENT_MODE ) == FALSE )
 					{
@@ -258,14 +258,14 @@ CMover* CAIInterface::ScanTargetStrong( CObj* pObjCenter, FLOAT fRangeMeter  )
 	D3DXVECTOR3 vPos = pObjCenter->GetPos();
 	D3DXVECTOR3 vDist;
 
-	// Diameter 
+	// Diameter
 	FLOAT fRadius = fRangeMeter * fRangeMeter;
 
 	FOR_LINKMAP( pObjCenter->GetWorld(), vPos, pObj, (int)( fRangeMeter / MPU ), CObj::linkPlayer, GetMover()->GetLayer() )
 	{
 		vDist = pObj->GetPos() - vPos;	// Vector between the two coordinates
 		float fDistSq = D3DXVec3LengthSq( &vDist );		// Distance Sq between the two objects
-		if( fDistSq < fRadius )	
+		if( fDistSq < fRadius )
 		{
 			if(  !( ((CMover*)pObj)->IsMode( TRANSPARENT_MODE ) ) )
 			{
@@ -292,14 +292,14 @@ CMover* CAIInterface::ScanTargetOverHealer( CObj* pObjCenter, FLOAT fRangeMeter 
 	D3DXVECTOR3 vPos = pObjCenter->GetPos();
 	D3DXVECTOR3 vDist;
 
-	// Diameter 
+	// Diameter
 	FLOAT fRadius = fRangeMeter * fRangeMeter;
 
 	FOR_LINKMAP( pObjCenter->GetWorld(), vPos, pObj, (int)( fRangeMeter / MPU ), CObj::linkPlayer, GetMover()->GetLayer() )
 	{
 		vDist = pObj->GetPos() - vPos;	// Vector between the two coordinates
 		float fDistSq = D3DXVec3LengthSq( &vDist );		// Distance Sq between the two objects
-		if( fDistSq < fRadius )	
+		if( fDistSq < fRadius )
 		{
 			if(  !( ((CMover*)pObj)->IsMode( TRANSPARENT_MODE ) ) )
 			{
@@ -320,7 +320,7 @@ CMover* CAIInterface::ScanTargetOverHealer( CObj* pObjCenter, FLOAT fRangeMeter 
 
 #if defined __WORLDSERVER && defined __AGGRO16
 
-CAIAggroInterface::CAIAggroInterface( CObj * pMover, const DWORD dwAggroID ) 
+CAIAggroInterface::CAIAggroInterface( CObj * pMover, const DWORD dwAggroID )
 : CAIInterface( pMover )
 , m_pAggro( new FLAggro( dwAggroID ) )
 {
@@ -389,14 +389,14 @@ void CAIAggroInterface::SendAIMsg( DWORD dwMessage, DWORD dwParam1 /*= 0*/, DWOR
 	{
 		switch( dwMessage )
 		{
-		case AIMSG_INIT_TARGETCLEAR:		
-		case AIMSG_DSTDIE:	
+		case AIMSG_INIT_TARGETCLEAR:
+		case AIMSG_DSTDIE:
 			{
 				const OBJID objid = ( OBJID )dwParam1;
 				GetAggroMng()->RemoveMover( /**GetMover(),*/ objid );
 				if( GetAggroMng()->Size() == 0 )
 				{
-					Init();		
+					Init();
 				}
 			}
 			break;
@@ -420,7 +420,7 @@ void CAIAggroInterface::SendAIMsg( DWORD dwMessage, DWORD dwParam1 /*= 0*/, DWOR
 		case AIMSG_INIT:
 			//case AIMSG_INIT_TARGETCLEAR:
 		case AIMSG_TIMEOUT:
-		case AIMSG_DIE:	
+		case AIMSG_DIE:
 		case AIMSG_EXIT:
 			{
 				Init();

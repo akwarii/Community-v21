@@ -9,7 +9,7 @@ template < class _Key >
 class FLAlarmClock
 {
 public:
-	class IAlarm : public FLPriorityQueue< _Key, IAlarm * >::FLNode			
+	class IAlarm : public FLPriorityQueue< _Key, IAlarm * >::FLNode
 	{
 	public:
 	//	IAlarm() {}

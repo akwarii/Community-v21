@@ -21,7 +21,7 @@ typedef struct stWndBase
 		{
 			m_stDefault.SetFontColorInfo( 0, 0, 0 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stDefault.SetFontColorInfo( 255, 255, 255 );
@@ -47,7 +47,7 @@ typedef struct stWndTreeCtrl
 			m_stDefault.SetFontColorInfo( 64, 64, 64 );
 			m_stSelect.SetFontColorInfo( 0, 0 ,255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stDefault.SetFontColorInfo( 255, 255, 255 );
@@ -74,7 +74,7 @@ typedef struct stWndTabCtrl
 			m_stDefault.SetFontColorInfo( 255, 255, 255 );
 			m_stSelectTab.SetFontColorInfo( 0, 0 ,0 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stDefault.SetFontColorInfo( 150, 137, 112 );
@@ -111,7 +111,7 @@ typedef struct stWndButton
 			m_stDisable.SetFontColorInfo( 140, 140, 140 );
 			m_stShadow.SetFontColorInfo( 0, 0, 0 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stMainMenuDesc.SetFontColorInfo( 255, 255, 255 );
@@ -141,7 +141,7 @@ typedef struct stWndText
 		{
 			m_stDefault.SetFontColorInfo( 0, 0, 0 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stDefault.SetFontColorInfo( 255, 255, 255 );
@@ -169,7 +169,7 @@ typedef struct stWndListBox
 			m_stMouseOverColor.SetFontColorInfo( 255, 128, 0 );
 			m_stInvalidColor.SetFontColorInfo( 170, 170, 170 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stSelectColor.SetFontColorInfo( 64, 64, 255 );
@@ -197,12 +197,12 @@ typedef struct stWndDialog
 		if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stGroupBoxTitle.SetFontColorInfo( 128, 0, 64 );
-			
+
 			m_stKeyButtonDetault.SetFontColorInfo( 80, 80, 80 );
 			m_stKeyButtonSelect.SetFontColorInfo( 128, 0, 255 );
 			m_stKeyButtonRollOver.SetFontColorInfo( 16, 16, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stGroupBoxTitle.SetFontColorInfo( 246, 204, 77 );
@@ -230,7 +230,7 @@ typedef struct stEditSring
 		{
 			m_stDefault.SetFontColorInfo( 0, 0, 0 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stDefault.SetFontColorInfo( 255, 255, 255 );
@@ -260,19 +260,19 @@ typedef struct stWndSelectServer
 			m_stServerListSelect.SetFontColorInfo( 0, 0, 255 );
 			m_stServerListMouseOver.SetFontColorInfo( 255, 128, 0 );
 			m_stServerListInvalid.SetFontColorInfo( 170, 170, 170 );
-			m_stMultiListSelect.SetFontColorInfo( 0, 0, 255 );	
-			m_stMultiListMouseOver.SetFontColorInfo( 255, 128, 0 );	
+			m_stMultiListSelect.SetFontColorInfo( 0, 0, 255 );
+			m_stMultiListMouseOver.SetFontColorInfo( 255, 128, 0 );
 			m_stMultiListInvalid.SetFontColorInfo( 170, 170, 170 );
 
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stServerListSelect.SetFontColorInfo( 39, 196, 203 );
 			m_stServerListMouseOver.SetFontColorInfo( 253, 95, 255 );
 			m_stServerListInvalid.SetFontColorInfo( 170, 170, 170 );
-			m_stMultiListSelect.SetFontColorInfo( 39, 196, 203 );	
-			m_stMultiListMouseOver.SetFontColorInfo( 253, 95, 255 );	
+			m_stMultiListSelect.SetFontColorInfo( 39, 196, 203 );
+			m_stMultiListMouseOver.SetFontColorInfo( 253, 95, 255 );
 			m_stMultiListInvalid.SetFontColorInfo( 170, 170, 170 );
 		}
 	}
@@ -286,7 +286,7 @@ typedef struct stWndSelectServer
 typedef struct stWndQuestDetail
 {
 
-	CWndFontColorInfo	m_stQuestCondition;				// Quest completion condition	
+	CWndFontColorInfo	m_stQuestCondition;				// Quest completion condition
 	CWndFontColorInfo	m_stQuestConditionSelect;		// Quest completion condition selected
 	CWndFontColorInfo	m_stQuestConditionComplete;		// Quest completion condition completed
 
@@ -298,7 +298,7 @@ typedef struct stWndQuestDetail
 			m_stQuestConditionSelect.SetFontColorInfo( 0, 0, 255 );
 			m_stQuestConditionComplete.SetFontColorInfo( 64, 64, 64 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stQuestCondition.SetFontColorInfo( 255, 255, 255 );
@@ -318,7 +318,7 @@ typedef struct stWndTaskBar
 	CWndFontColorInfo	m_stToolTip_ShortCutApplet;		// Window on the taskbar
 	CWndFontColorInfo	m_stToolTip_ShortCutHotKey;		// Shortcut on the taskbar
 	CWndFontColorInfo	m_stToolTip_ShortCutMotion;		// Action on the taskbar
-	
+
 	stWndTaskBar()
 	{
 		if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
@@ -328,7 +328,7 @@ typedef struct stWndTaskBar
 			m_stToolTip_ShortCutMotion.SetFontColorInfo( 0, 0, 0 );
 
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stToolTip_ShortCutApplet.SetFontColorInfo( 255, 255, 255 );
@@ -355,7 +355,7 @@ typedef struct stToolTip
 			m_stToolTip.SetFontColorInfo( 0, 0, 0 );
 			m_stPutEquipItemText.SetFontColorInfo( 0, 0, 0 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stToolTip.SetFontColorInfo( 255, 255, 255 );
@@ -388,7 +388,7 @@ typedef struct stWndCharInfo
 			m_stIncreaseAbilityNumberColor.SetFontColorInfo( 0, 0, 255 );
 			m_stDecreaseAbilityNumberColor.SetFontColorInfo( 0, 0, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stPropertyNameColor.SetFontColorInfo( 246, 204, 77 );
@@ -422,7 +422,7 @@ typedef struct stWndPetStatus
 			m_stPropertyValueColor.SetFontColorInfo( 255, 28, 174 );
 			m_stGaugeValueColor.SetFontColorInfo( 255, 255, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stPropertyNameColor.SetFontColorInfo( 246, 204, 77 );
@@ -448,7 +448,7 @@ typedef struct stWndPartyInfo
 		{
 			m_stLeader.SetFontColorInfo( 31, 183, 45 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stLeader.SetFontColorInfo( 255, 95, 95 );
@@ -473,7 +473,7 @@ typedef struct stWndPartySkill
 			m_stlessPoint.SetFontColorInfo( 0, 0, 255 );
 			m_stNoLearnSkill.SetFontColorInfo( 255, 0, 0 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stlessPoint.SetFontColorInfo( 0, 0, 255 );
@@ -507,7 +507,7 @@ typedef struct stWndMessengerEx
 			m_stServer.SetFontColorInfo( 96, 96, 96 );
 			m_stChannel.SetFontColorInfo( 96, 96, 96 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stName.SetFontColorInfo( 255, 255, 255 );
@@ -539,7 +539,7 @@ typedef struct stWndFriendCtrlEx
 			m_stSelect.SetFontColorInfo( 96, 96, 255 );
 			m_stBlock.SetFontColorInfo( 255, 0, 0 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stVisitAllow.SetFontColorInfo( 0, 255, 0 );
@@ -565,7 +565,7 @@ typedef struct stWndGuildCtrlEx
 		{
 			m_stSelect.SetFontColorInfo( 96, 96, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stSelect.SetFontColorInfo( 39, 196, 203 );
@@ -588,7 +588,7 @@ typedef struct stWndCampus
 		{
 			m_stSelect.SetFontColorInfo( 96, 96, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stSelect.SetFontColorInfo( 39, 196, 203 );
@@ -611,7 +611,7 @@ typedef struct stWndHousing
 		{
 			m_stSelect.SetFontColorInfo( 0, 0, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stSelect.SetFontColorInfo( 39, 196, 203 );
@@ -634,7 +634,7 @@ typedef struct stWndGuildHousing
 		{
 			m_stDeploy.SetFontColorInfo( 0, 0, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stDeploy.SetFontColorInfo( 237, 20, 91 );
@@ -659,7 +659,7 @@ typedef struct stWndGuildMetricCtrl
 			m_stItemCount.SetFontColorInfo( 16, 16, 255 );
 			m_stItemCountShadow.SetFontColorInfo( 0, 0, 0 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stItemCount.SetFontColorInfo( 136, 255, 133 );
@@ -685,7 +685,7 @@ typedef struct stWndGuildCombatRank_Class
 			m_st1stPlayer.SetFontColorInfo( 200, 0, 0 );
 			m_stSelfPlayer.SetFontColorInfo( 0, 0, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_st1stPlayer.SetFontColorInfo( 200, 0, 0 );
@@ -721,7 +721,7 @@ typedef struct stWndShop_Cart
 
 			m_stTotalShoppingBagItemCount.SetFontColorInfo( 255, 0, 0 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stlessUserMoney.SetFontColorInfo( 242, 7, 29 );
@@ -753,7 +753,7 @@ typedef struct stWndElldinsJar
 			m_stItemCount.SetFontColorInfo( 176, 176, 240 );
 			m_stItemCountShadow.SetFontColorInfo( 0, 0, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stItemCount.SetFontColorInfo( 136, 255, 133 );
@@ -779,7 +779,7 @@ typedef struct stWndInventory
 			m_stItemCount.SetFontColorInfo( 176, 176, 240 );
 			m_stItemCountShadow.SetFontColorInfo( 0, 0, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stItemCount.SetFontColorInfo( 136, 255, 133 );
@@ -805,7 +805,7 @@ typedef struct stWndItemCtrl
 			m_stItemCount.SetFontColorInfo( 176, 176, 240 );
 			m_stItemCountShadow.SetFontColorInfo( 0, 0, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stItemCount.SetFontColorInfo( 136, 255, 133 );
@@ -831,7 +831,7 @@ typedef struct stWndPostSend
 			m_stItemCount.SetFontColorInfo( 176, 176, 240 );
 			m_stItemCountShadow.SetFontColorInfo( 0, 0, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stItemCount.SetFontColorInfo( 136, 255, 133 );
@@ -857,7 +857,7 @@ typedef struct stWndPostReceive
 			m_stItemCount.SetFontColorInfo( 176, 176, 240 );
 			m_stItemCountShadow.SetFontColorInfo( 0, 0, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stItemCount.SetFontColorInfo( 136, 255, 133 );
@@ -883,7 +883,7 @@ typedef struct stWndPostRead
 			m_stItemCount.SetFontColorInfo( 176, 176, 240 );
 			m_stItemCountShadow.SetFontColorInfo( 0, 0, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stItemCount.SetFontColorInfo( 136, 255, 133 );
@@ -909,7 +909,7 @@ typedef struct stWndGuildTabMember
 			m_stSelect.SetFontColorInfo( 0, 0, 255 );
 			m_stOffLine.SetFontColorInfo( 144, 144, 144 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stSelect.SetFontColorInfo( 39, 196, 203 );
@@ -936,7 +936,7 @@ typedef struct stWndBuffStatus
 			m_stBuffSkillTime.SetFontColorInfo( 255, 255, 255 );
 			m_stBuffSkillTimeShadow.SetFontColorInfo( 0, 0, 0 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stBuffSkillTime.SetFontColorInfo( 118, 255, 177 );
@@ -960,7 +960,7 @@ typedef struct stWndMgr
 		{
 			m_stBuffSkillToolTipAbility.SetFontColorInfo( 0, 0, 255 );
 		}
-	
+
 		if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		{
 			m_stBuffSkillToolTipAbility.SetFontColorInfo( 97, 97, 255 );
@@ -979,7 +979,7 @@ typedef struct stWndMadrigalGift
 
 	stWndMadrigalGift()
 	{
-		m_stToolTip.SetFontColorInfo( 75, 145, 220 );					
+		m_stToolTip.SetFontColorInfo( 75, 145, 220 );
 	}
 
 }FONTCOLOR_WNDMADRIGALGIFT, *PFONTCOLOR_WNDMADRIGALGIFT;
@@ -1034,7 +1034,7 @@ typedef struct stWndCommItemCtrl
 {
 	CWndFontColorInfo	m_stItemName;						// Item name color
 	CWndFontColorInfo	m_stToolTipItemName;				// Tooltip item name color
-	
+
 	stWndCommItemCtrl()
 	{
 		if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )
@@ -1059,7 +1059,7 @@ typedef struct stWndCommItemCtrl
 typedef struct stWndInstantMsg
 {
 	CWndFontColorInfo	m_stMessage;						// Message color
-	
+
 	stWndInstantMsg()
 	{
 		if( CS_VER1 == _GetContentState( CT_NEWUI_19 ) )

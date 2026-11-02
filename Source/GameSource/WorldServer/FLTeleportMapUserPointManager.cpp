@@ -250,7 +250,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapToPoint( FLWSUser* pUser, c
 		return;
 	}
 
-	FLItemBase* pItemBase = pUser->GetItemId( pMsg->dwItemObjID ); 
+	FLItemBase* pItemBase = pUser->GetItemId( pMsg->dwItemObjID );
 	if( IsUsableItem( pItemBase ) == FALSE )
 	{
 		return;
@@ -397,7 +397,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapAddMyPoint( FLWSUser* pUser
 		return;
 	}
 
-	FLItemBase* pItemBase = pUser->GetItemId( pMsg->dwItemObjID ); 
+	FLItemBase* pItemBase = pUser->GetItemId( pMsg->dwItemObjID );
 	if( IsUsableItem( pItemBase ) == FALSE )
 	{
 		return;
@@ -506,7 +506,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapChgPointName( FLWSUser* pUs
 		return;
 	}
 
-	FLItemBase* pItemBase = pUser->GetItemId( pMsg->dwItemObjID ); 
+	FLItemBase* pItemBase = pUser->GetItemId( pMsg->dwItemObjID );
 	if( IsUsableItem( pItemBase ) == FALSE )
 	{
 		return;
@@ -590,7 +590,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapDelPoint( FLWSUser* pUser, 
 		return;
 	}
 
-	FLItemBase* pItemBase = pUser->GetItemId( pMsg->dwItemObjID ); 
+	FLItemBase* pItemBase = pUser->GetItemId( pMsg->dwItemObjID );
 	if( IsUsableItem( pItemBase ) == FALSE )
 	{
 		return;
@@ -677,7 +677,7 @@ void	FLTeleportMapUserPointManager::HandleTeleportMapDelAllPoint( FLWSUser* pUse
 		return;
 	}
 
-	FLItemBase* pItemBase = pUser->GetItemId( pMsg->dwItemObjID ); 
+	FLItemBase* pItemBase = pUser->GetItemId( pMsg->dwItemObjID );
 	if( IsUsableItem( pItemBase ) == FALSE )
 	{
 		return;

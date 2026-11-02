@@ -10,7 +10,7 @@
 // Tree element
 //---------------------------------------------------------------------------------------------
 tagScriptElem::tagScriptElem( void )
-:	m_lpParent( NULL ) 
+:	m_lpParent( NULL )
 ,	m_pWndCheckBox( NULL )
 ,	m_dwColor( TREEELEM_DEFAULT_COLOR )
 ,	m_dwSelectColor( TREEELEM_SELECT_COLOR )
@@ -23,11 +23,11 @@ tagScriptElem::tagScriptElem( void )
 tagScriptElem::tagScriptElem( CRect* pRect )
 :	m_lpParent( NULL )
 ,	m_pWndCheckBox( NULL )
-,	m_dwColor( TREEELEM_DEFAULT_COLOR ) 
-,	m_dwSelectColor( TREEELEM_SELECT_COLOR ) 
-,	m_dwData( 0 ) 
-,	m_strKeyword( _T( "" ) ) 
-,	m_bOpen( FALSE ) 
+,	m_dwColor( TREEELEM_DEFAULT_COLOR )
+,	m_dwSelectColor( TREEELEM_SELECT_COLOR )
+,	m_dwData( 0 )
+,	m_strKeyword( _T( "" ) )
+,	m_bOpen( FALSE )
 {
 	m_strKeyword.Init( CWndBase::m_Theme.m_pFontText, pRect );
 }
@@ -56,7 +56,7 @@ CWndTreeCtrl::CWndTreeCtrl()
 
 	m_nFontColor   = pFontColorWndTreeCtrl->m_stDefault.GetFontColor();
 	m_nSelectColor = pFontColorWndTreeCtrl->m_stSelect.GetFontColor();
-} 
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -71,7 +71,7 @@ CWndTreeCtrl::~CWndTreeCtrl()
 //---------------------------------------------------------------------------------------------
 // Initialize before update
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndTreeCtrl::OnInitialUpdate()
 {
@@ -88,7 +88,7 @@ void CWndTreeCtrl::OnInitialUpdate()
 //---------------------------------------------------------------------------------------------
 // Create
 // param	: ...
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndTreeCtrl::Create(DWORD dwTextStyle,const RECT& rect,CWndBase* pParentWnd,UINT nID )
 {
@@ -99,7 +99,7 @@ BOOL CWndTreeCtrl::Create(DWORD dwTextStyle,const RECT& rect,CWndBase* pParentWn
 //---------------------------------------------------------------------------------------------
 // Create
 // param	: ...
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndTreeCtrl::Create(DWORD dwTextStyle,const RECT& rect,CWndBase* pParentWnd,UINT nID, int nFontColorR, int nFontColorG, int nFontColorB )
 {
@@ -111,9 +111,9 @@ BOOL CWndTreeCtrl::Create(DWORD dwTextStyle,const RECT& rect,CWndBase* pParentWn
 //---------------------------------------------------------------------------------------------
 // Load tree script
 // param	: ...
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
-void CWndTreeCtrl::LoadTreeScript( LPCTSTR lpFileName ) 
+void CWndTreeCtrl::LoadTreeScript( LPCTSTR lpFileName )
 {
 	CScript script;
 
@@ -133,9 +133,9 @@ void CWndTreeCtrl::LoadTreeScript( LPCTSTR lpFileName )
 //---------------------------------------------------------------------------------------------
 // Parse script
 // param	: ...
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
-void CWndTreeCtrl::InterpriteScript( CScript& script, CPtrArray& ptrArray ) 
+void CWndTreeCtrl::InterpriteScript( CScript& script, CPtrArray& ptrArray )
 {
 	LPTREEELEM lpTreeElem( NULL );
 	script.GetToken();	// keyword
@@ -180,7 +180,7 @@ BOOL CWndTreeCtrl::DeleteAllItems()
 //---------------------------------------------------------------------------------------------
 // Delete item array
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndTreeCtrl::DeleteItemArray()
 {
@@ -194,7 +194,7 @@ void CWndTreeCtrl::DeleteItemArray()
 //---------------------------------------------------------------------------------------------
 // Draw
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndTreeCtrl::PaintFrame(C2DRender* p2DRender)
 {
@@ -208,9 +208,9 @@ void CWndTreeCtrl::PaintFrame(C2DRender* p2DRender)
 //---------------------------------------------------------------------------------------------
 // Draw
 // param	: renderer
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
-void CWndTreeCtrl::OnDraw(C2DRender* p2DRender) 
+void CWndTreeCtrl::OnDraw(C2DRender* p2DRender)
 {
 	CPoint pt( 3, 3 );
 
@@ -229,7 +229,7 @@ void CWndTreeCtrl::OnDraw(C2DRender* p2DRender)
 	int nPage = GetClientRect().Height() / m_nFontHeight;
 	int nRange = m_treeItemArray.GetSize();
 
-	if(	IsWndStyle( WBS_VSCROLL ) )  
+	if(	IsWndStyle( WBS_VSCROLL ) )
 	{
 		m_wndScrollBar.SetVisible( TRUE );
 		m_wndScrollBar.SetScrollRange( 0, nRange );
@@ -248,14 +248,14 @@ LPTREEELEM CWndTreeCtrl::GetCurSel()
 {
 	return m_pFocusElem;
 }
-LPTREEELEM CWndTreeCtrl::GetRootElem() 
-{ 
-	return &m_treeElem; 
+LPTREEELEM CWndTreeCtrl::GetRootElem()
+{
+	return &m_treeElem;
 }
 LPTREEELEM CWndTreeCtrl::GetNextElem( LPTREEELEM pElem, int& nPos )
 {
 	LPTREEELEM pGetElem = NULL;
-	if( nPos < pElem->m_ptrArray.GetSize() ) 
+	if( nPos < pElem->m_ptrArray.GetSize() )
 	{
 		pGetElem = (LPTREEELEM)pElem->m_ptrArray.GetAt( nPos );
 		nPos++;
@@ -292,7 +292,7 @@ LPTREEELEM CWndTreeCtrl::SetCurSel( LPCTSTR lpszKeyword )
 	return m_pFocusElem;
 }
 
-void CWndTreeCtrl::FreeTree( CPtrArray& ptrArray ) 
+void CWndTreeCtrl::FreeTree( CPtrArray& ptrArray )
 {
 	for(int i = 0; i < ptrArray.GetSize(); i++)
 	{
@@ -546,7 +546,7 @@ void CWndTreeCtrl::SetWndRect(CRect rectWnd, BOOL bOnSize )
 	m_rectWindow = rectWnd;
 	m_rectClient = m_rectWindow;
 	m_rectClient.DeflateRect( 4, 4 );
-	if( IsWndStyle( WBS_VSCROLL ) ) 
+	if( IsWndStyle( WBS_VSCROLL ) )
 		m_rectClient.right -= 15;
 	m_wndScrollBar.SetVisible( IsWndStyle( WBS_VSCROLL ) );
 
@@ -556,7 +556,7 @@ void CWndTreeCtrl::SetWndRect(CRect rectWnd, BOOL bOnSize )
 
 
 
-void CWndTreeCtrl::PaintTree(C2DRender* p2DRender,CPoint& pt,CPtrArray& ptrArray) 
+void CWndTreeCtrl::PaintTree(C2DRender* p2DRender,CPoint& pt,CPtrArray& ptrArray)
 {
 	LPTREEELEM pTreeElem;
 	LPTREEITEM pTreeItem;
@@ -628,7 +628,7 @@ void CWndTreeCtrl::OnLButtonUp(UINT nFlags, CPoint point)
 		if(pTreeItem->m_rect.PtInRect(point))
 		{
 			m_pFocusElem = pTreeItem->m_lpTreeElem;
-			
+
 			CWndBase* pWnd = m_pParentWnd;
 			if( NULL == pWnd )
 				return ;
@@ -645,7 +645,7 @@ void CWndTreeCtrl::OnLButtonUp(UINT nFlags, CPoint point)
 				// This is the existing logic.. no idea why it was made this way, but it is kept alive since there is no choice...
 				while(pWnd->GetStyle() & WBS_CHILD)
 					pWnd = pWnd->GetParentWnd();
-				
+
 				if( NULL != pWnd )
 					pWnd->OnChildNotify( WNM_CLICKED, m_nIdWnd, (LRESULT*)m_pFocusElem );
 			}
@@ -728,7 +728,7 @@ void CWndTreeCtrl::OnRButtonDblClk( UINT nFlags, CPoint point)
 void CWndTreeCtrl::OnSize(UINT nType, int cx, int cy)
 {
 	CRect rect = GetWindowRect();
-	if( IsWndStyle( WBS_VSCROLL ) ) 
+	if( IsWndStyle( WBS_VSCROLL ) )
 		rect.left = rect.right - VSCROLL_WIDTH;
 	m_wndScrollBar.SetVisible( IsWndStyle( WBS_VSCROLL ) );
 	m_wndScrollBar.SetWndRect( rect );
@@ -753,11 +753,10 @@ BOOL CWndTreeCtrl::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 				m_wndScrollBar.SetScrollPos( m_wndScrollBar.GetMinScrollPos() );
 		}
 	}
-	
+
 	return TRUE;
 }
 BOOL CWndTreeCtrl::OnEraseBkgnd( C2DRender* p2DRender )
 {
 	return TRUE;
 }
-

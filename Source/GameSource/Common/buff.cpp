@@ -109,7 +109,7 @@ DWORD IBuff::GetRemain()
 	{
 		return 0;
 	}
-	
+
 	DWORD dwElapsedTime = ::timeGetTime() - GetInst();
 	if( dwElapsedTime >= GetTotal() )	// Remaining time cannot be greater than the total buff time.
 	{
@@ -204,13 +204,13 @@ void IBuff::SerializeLevel( CAr & ar )
 	}
 }
 
-void IBuff::Serialize( CAr & ar, CMover* 
+void IBuff::Serialize( CAr & ar, CMover*
 #ifdef __WORLDSERVER
-					  pMover 
-#endif 
+					  pMover
+#endif
 					  )
 {
-	
+
 	if( ar.IsStoring() )
 	{
 		ar << m_wType;
@@ -407,7 +407,7 @@ void IBuff::CreateSFX( CMover* pMover )
 					//gmpbigsun( 20100908 ) : #10212
 					//When the same buff is used while a buff is active, the sfx frame should be reset, but there is no such routine and no way to do it.
 					//So set it to infinite so the sfx persists until the buff ends
-					m_pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj4, pMover->GetPos(), pMover->GetId(), 
+					m_pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj4, pMover->GetPos(), pMover->GetId(),
 						D3DXVECTOR3( 0, 0, 0), pMover->GetId(), -1, FALSE ); //(int)( fSkillTime ) );
 				}
 			}
@@ -431,7 +431,7 @@ void IBuff::CreateSFX( CMover* pMover )
 					//gmpbigsun( 20100908 ) : #10212
 					//When the same buff is used while a buff is active, the sfx frame should be reset, but there is no such routine and no way to do it.
 					//So set it to infinite so the sfx persists until the buff ends
-					m_pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pItemProp->dwSfxObj4, pMover->GetPos(), pMover->GetId(), 
+					m_pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pItemProp->dwSfxObj4, pMover->GetPos(), pMover->GetId(),
 						D3DXVECTOR3( 0, 0, 0), pMover->GetId(), -1, FALSE ); //(int)( fSkillTime ) );
 				}
 			}
@@ -471,7 +471,7 @@ void IBuffItemBase::Release( CBuffMgr* pBuffMgr )
 			char szCommand[100]	= { 0,};
 			CString strCommand	= pProp->szTextFileName;
 			strCommand.Replace( '(', '\"' );
-			strCommand.Replace( ')', '\"' ); 
+			strCommand.Replace( ')', '\"' );
 			int n	= strCommand.Find( "/", 1 );
 			if( n >= 0 )
 			{
@@ -922,7 +922,7 @@ BOOL CBuffSkill::IsAttacker( CMover* pMover, OBJID oiAttacker )
 #ifdef __WORLDSERVER
 bool	CBuffSkill::IsValidBuff( CMover* /*pMover*/ )
 {
-// 
+//
 
 	return true;
 }
@@ -958,7 +958,7 @@ void CBuffPet::Release( CBuffMgr* pBuffMgr )
 // BOOL CBuffItem2::Timeover( CMover* pMover, DWORD tmCurrent )
 // #ifdef __WORLDSERVER
 // #endif	// __WORLDSERVER
-// 
+//
 // void CBuffItem2::SerializeLevel( CAr & ar )
 // 		ar << t;
 // 		time_t t;
@@ -1025,14 +1025,14 @@ BOOL CBuffMgr::Overwrite( IBuff* pNewBuff )
 	if( pRemainBuff->GetLevel() == pNewBuff->GetLevel() )
 	{
 		pRemainBuff->AddTotal( pNewBuff->GetTotal() );
-		
+
 		return TRUE;
 	}
 	else if( pRemainBuff->GetLevel() < pNewBuff->GetLevel() )
 	{
 		pNewBuff->SetAdjValue( pRemainBuff->GetAdjValue() );
 		RemoveBuff( pRemainBuff, FALSE );
-		
+
 		return FALSE;
 	}
 	else	// if( pOld->GetLevel() > pBuff->GetLevel() )	// ignore
@@ -1044,7 +1044,7 @@ BOOL CBuffMgr::Overwrite( IBuff* pNewBuff )
 // 		//////////////////////////////////////////////////////////////////////////
 // 		// mirchang_101101
 // 		//////////////////////////////////////////////////////////////////////////
-// 
+//
 }
 
 BOOL CBuffMgr::HasBuff( WORD wType, WORD wId )
@@ -1249,7 +1249,7 @@ void	CBuffMgr::DoApplyHitActiveSkill( CMover* pDest, const DWORD dwProb )
 		if( pBuff != NULL && pBuff->GetType() == BUFF_ITEM )
 		{
 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pBuff->GetId() );
-			
+
 			if( pItemProp != NULL && pItemProp->dwItemKind3 == IK3_USESKILL
 				&& pItemProp->dwHitActiveSkillId != NULL_ID && pItemProp->dwHitActiveSkillLv != NULL_ID && pItemProp->dwHitActiveSkillProb > dwProb )
 			{
@@ -1591,7 +1591,7 @@ void CBuffMgr::Serialize( CAr & ar )
 		{
 			WORD wType;
 			ar >> wType;
-			IBuff* pBuff	
+			IBuff* pBuff
 				= CreateBuff( wType );
 
 			if( pBuff != NULL )
@@ -1713,7 +1713,7 @@ void CBuffMgr::ToString( char* szString, size_t cchString )
 				continue;
 		}
 
-		FLSPrintf( szBuff, _countof( szBuff ), "%d,%d,%d,%d,%d/", 
+		FLSPrintf( szBuff, _countof( szBuff ), "%d,%d,%d,%d,%d/",
 			pBuff->GetType(), pBuff->GetId(), pBuff->GetLevel(), pBuff->GetTotal(), pBuff->GetAdjValue() );
 		FLStrcat( szString, cchString, szBuff );
 	}

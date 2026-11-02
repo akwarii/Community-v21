@@ -14,7 +14,7 @@ typedef struct _T_ADDITEM_INFO
 } T_ADDITEM_INFO, *PT_ADDITEM_INFO;
 
 
-template <class T> class CItemContainer  
+template <class T> class CItemContainer
 {
 public:
 	CItemContainer();
@@ -105,7 +105,7 @@ public:
 	}
 #endif // __WORLDSERVER
 
-	
+
 private:
 	void	Init();
 	bool	AddItemToItem( DWORD dwSrcIndex, DWORD dwDstIndex );
@@ -121,7 +121,7 @@ public:
 private:
 	DWORD		m_dwIndexNum;				// Pure container size excluding equip
 	DWORD		m_dwItemMax;				// Total size including equip
-	
+
 	BOOL		m_bAllocedSerialNumber;		// Variable for serial number conversion
 
 	int			m_nContainerType;			// Type
@@ -260,7 +260,7 @@ template <class T> void CItemContainer<T>::Deserialize( CAr & ar )
 }
 
 template <class T> BOOL CItemContainer<T>::DoEquip( DWORD dwSrcObjIndex, DWORD dwDestObjIndex )
-{ 
+{
 	if( dwSrcObjIndex < MAX_HUMAN_PARTS || dwDestObjIndex >= MAX_HUMAN_PARTS )
 	{
 		return FALSE;
@@ -365,7 +365,7 @@ template <class T> T* CItemContainer<T>::GetAt( DWORD dwObjIndex ) const
 		if( dwObjId != NULL_ID && dwObjId < m_dwItemMax )
 		{
 			T* pItemElem = &m_apItem[ dwObjId ];
-			if( pItemElem != NULL && pItemElem->IsEmpty() == FALSE ) 
+			if( pItemElem != NULL && pItemElem->IsEmpty() == FALSE )
 			{
 				return pItemElem;
 			}
@@ -653,15 +653,15 @@ template<class T> bool CItemContainer<T>::CheckItem( std::vector<T_ADDITEM_INFO>
 		std::map<int,int> mapItem;
 		std::map<int,int>::iterator it;
 
-		std::vector<T_ADDITEM_INFO> vecItem; 
+		std::vector<T_ADDITEM_INFO> vecItem;
 		for( int i = 0; i < (int)( vecAddItemInfo.size() ); ++i )
 		{
 			T_ADDITEM_INFO tAddItemInfo;
 			int nItemId = vecAddItemInfo[i].dwItemId;
 			int nNum = vecAddItemInfo[i].nItemNum;
-			
+
 			int nItemNum = GetItemNumByItemId ( nItemId );
-			
+
 			it = mapItem.find(nItemId);
 			if ( it == mapItem.end() )
 			{
@@ -681,7 +681,7 @@ template<class T> bool CItemContainer<T>::CheckItem( std::vector<T_ADDITEM_INFO>
 			}
 			it = mapItem.find(nItemId);*/
 
-			
+
 			if ( it->second < 0 )
 				return FALSE;
 
@@ -1250,7 +1250,7 @@ template <class T> BOOL CItemContainer<T>::Add( T* pElem, DWORD* pItemObjID, int
 					pItemObjID[*pCount]		= dwObjId;
 					pItemQuantity[*pCount]	= pElemtmp->m_nItemNum;
 					++( *pCount );
-					
+
 					nNumtmp = 0;
 					break;
 				}
@@ -1274,7 +1274,7 @@ template <class T> BOOL CItemContainer<T>::Add( T* pElem, DWORD* pItemObjID, int
 						break;
 					}
 				}
-				
+
 				if( dwObjIndex < m_dwItemMax )
 				{
 					*pElemtmp				= *( (FLItemElem*)pElem );
@@ -1331,9 +1331,9 @@ template <class T> void CItemContainer<T>::Copy( const CItemContainer<T> & rItem
 	{
 		return;
 	}
-	
+
 	memcpy( (void*)m_apIndex, (void*)rItemContainer.m_apIndex, sizeof(DWORD) * m_dwItemMax );
-	
+
 	for( DWORD dwObjId = 0; dwObjId < m_dwItemMax; ++dwObjId )
 	{
 		if( rItemContainer.m_apItem[ dwObjId ].IsEmpty() == FALSE )
@@ -1433,7 +1433,7 @@ template <class T> void CItemContainer<T>::ConvertInventoryIndex( DWORD dwOldInv
 			if( m_apItem[ dwObjId ].IsEmpty() == FALSE && m_apItem[ dwObjId ].m_dwObjIndex != NULL_ID )
 			{
 				DWORD dwNewObjIndex = 0;
-				
+
 				// Is it an equipped item..
 				if( m_apItem[ dwObjId ].m_dwObjIndex >= dwOldInvenSize && m_apItem[ dwObjId ].m_dwObjIndex < ( dwOldInvenSize + dwOldPartsSize ) )
 				{
@@ -1759,7 +1759,7 @@ template <class T> void CItemContainer<T>::Align(DWORD dwIndex)
 					{
 						if ( !pSrFLItemElem )
 							MoveItemToEmpty( j, i );		// To where there is no item..
-						else	
+						else
 							ChangeItemToItem( i, j );
 					}
 				}
@@ -1790,7 +1790,7 @@ template <class T> void CItemContainer<T>::Align(DWORD dwIndex)
 	for ( int i = 91; i >= 50; i-- )
 	{
 		pSrFLItemElem	= (FLItemElem*)GetAtId( m_apIndex[ i ] );
-		
+
 		if ( pSrFLItemElem == 0 ) continue;
 
 		int temp = count;
@@ -1923,4 +1923,3 @@ template <class T> bool CItemContainer<T>::MoveItemToEmpty( DWORD dwSrcObjIndex,
 //////////////////////////////////////////////////////////////////////////
 
 #endif // __FLITEMCONTAINER_H__
-

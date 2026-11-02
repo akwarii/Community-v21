@@ -13,7 +13,7 @@
 #include "WndNotice.h"
 #include "WndHousing.h"				//sun: 13, Housing system
 #include "WndCommItem.h"
-#include "WndDebugInfo.h"    		// Debug window 
+#include "WndDebugInfo.h"    		// Debug window
 #include "WndGuildVote.h"
 #include "WndMessenger.h"
 #include "WndNavigator.h"
@@ -30,26 +30,26 @@
 
 #ifdef __IMPROVE_MAP_SYSTEM
 	#include "WndMapEx.h"
-#else 
+#else
 	#include "WndMap.h"
-#endif 
+#endif
 
 //---------------------------------------------------------------------------------------------
 //	The applet classes defined here include settings that can be added to the task menu.
-//	To add an applet to the task menu, 
-//	
+//	To add an applet to the task menu,
+//
 //	Step. 1 - Define Applet ID
 //	  Open ResData.h and define the Applet ID. The main processor recognizes an Applet by its Applet ID.
 //	  If using Daisy, just assign the Id in Daisy. In that case there is no need to edit ResData.h directly.
-//	
+//
 //	Step. 2 - DECLAREAPPLET Declare the constructor function
 //	  DECLAREAPPLETallocates the corresponding class when an execute command is issued and returns the pointer to
 //	  the main processor. If this function is not defined, the main processor cannot run the class.
 //	  DECLAREAPPLETis a define that simply defines creating an AppMain function. Usage is as follows.
-//	
-//	Step. 3 - Add to the map. For the tooltip setting of the last field, see Resource\textClient.script. 
+//
+//	Step. 3 - Add to the map. For the tooltip setting of the last field, see Resource\textClient.script.
 //---------------------------------------------------------------------------------------------
-  
+
 #pragma region DeclareApplet
 
 
@@ -109,15 +109,15 @@
 
 	#ifdef __IMPROVE_MAP_SYSTEM															//sun		: 9, Add full map menu to the Start menu
 		DECLAREAPPLET( AppMain_WndMap				, new CWndMapEx					);
-	#else 
+	#else
 		DECLAREAPPLET( AppMain_WndMap				, new CWndMap					);
-	#endif 
+	#endif
 
 	#ifdef __SKILL_UI16
 		DECLAREAPPLET( AppMain_WndSkill2			, new CWndSkill_16				);
-	#else  
+	#else
 		DECLAREAPPLET( AppMain_WndSkill2			, new CWndSkillTreeEx			);
-	#endif 
+	#endif
 
 	#ifdef __GUILDVOTE
 		DECLAREAPPLET( AppMain_WndGuildVote			, new CWndGuildVote				);
@@ -141,7 +141,7 @@ void CWndMgr::AddAllApplet()
 	//----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 	//				| Constructor						| ID							| Title						| Icon						| Tooltip text										| Hotkey
 	//----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
-	AddAppletFunc( AppMain_WndNavigator				, APP_NAVIGATOR               	, _T( "WndNavigator" )    		, _T( "Icon_Navigator.dds" )    , GETTEXT( TID_TIP_NAVIGATOR )						, pShortcutKey_UI->KeyNavigation		);	
+	AddAppletFunc( AppMain_WndNavigator				, APP_NAVIGATOR               	, _T( "WndNavigator" )    		, _T( "Icon_Navigator.dds" )    , GETTEXT( TID_TIP_NAVIGATOR )						, pShortcutKey_UI->KeyNavigation		);
 	AddAppletFunc( AppMain_WndQuest					, APP_QUEST_EX_LIST           	, _T( "WndQuest" )    			, _T( "Icon_Quest.dds" )		, GETTEXT( TID_TIP_QUEST )							, pShortcutKey_UI->KeyQuest				);
 	AddAppletFunc( AppMain_WndParty					, APP_PARTY                   	, _T( "WndParty" )    			, _T( "Icon_Troupe.dds" )		, GETTEXT( TID_TIP_PARTY )							, pShortcutKey_UI->KeyParty 			);
 	AddAppletFunc( AppMain_WndGuild					, APP_GUILD                   	, _T( "WndGuild" )    			, _T( "Icon_Troupe.dds" )		, GETTEXT( TID_TIP_COMPANY )						, pShortcutKey_UI->KeyGuild 			);
@@ -153,8 +153,8 @@ void CWndMgr::AddAllApplet()
 	AddAppletFunc( AppMain_WndOptSound     			, APP_OPTION_SOUND           	, _T( "WndOptSound" )     		, _T( "Icon_OptSound.dds" )     , GETTEXT( TID_TIP_OPTION_SOUND )					, 0  									);
 	AddAppletFunc( AppMain_WndOptWindow    			, APP_OPTION_WINDOW          	, _T( "WndOptWindow" )    		, _T( "Icon_Applet.dds" )		, GETTEXT( TID_TIP_OPTION_WINDOW )					, 0  									);
 	AddAppletFunc( AppMain_WndOptMyInfo    			, APP_OPTION_MYINFO          	, _T( "WndOptMyInfo" )    		, _T( "Icon_Applet.dds" )       , GETTEXT( TID_TIP_OPTION_MYINFO )					, 0  									);
-	AddAppletFunc( AppMain_WndOption	   			, APP_OPTIONEX				 	, _T( "WndOption" )				, _T( "Icon_Applet.dds" )		, GETTEXT( TID_APP_OPTION )							, 0  									);			
-	AddAppletFunc( AppMain_WndOption2	   			, APP_OPTIONEX2				 	, _T( "WndOption" )				, _T( "Icon_Applet.dds" )		, GETTEXT( TID_APP_OPTION )							, 0  									);			
+	AddAppletFunc( AppMain_WndOption	   			, APP_OPTIONEX				 	, _T( "WndOption" )				, _T( "Icon_Applet.dds" )		, GETTEXT( TID_APP_OPTION )							, 0  									);
+	AddAppletFunc( AppMain_WndOption2	   			, APP_OPTIONEX2				 	, _T( "WndOption" )				, _T( "Icon_Applet.dds" )		, GETTEXT( TID_APP_OPTION )							, 0  									);
 	AddAppletFunc( AppMain_WndHelpHelp     			, APP_HELPER_HELP            	, _T( "WndHelpHelp" )     		, _T( "Icon_HelperHelp.dds" )   , GETTEXT( TID_TIP_HELPER_HELP )					, 0  									);
 	AddAppletFunc( AppMain_WndHelpTip      			, APP_HELPER_TIP             	, _T( "WndHelpTip" )      		, _T( "Icon_HelperTip.dds" )    , GETTEXT( TID_TIP_HELPER_TIP )						, 0  									);
 	AddAppletFunc( AppMain_WndHelpFAQ      			, APP_HELPER_FAQ             	, _T( "WndHelpFAQ" )      		, _T( "Icon_HelperFAQ.dds" )    , GETTEXT( TID_TIP_HELPER_FAQ )						, 0  									);
@@ -185,10 +185,10 @@ void CWndMgr::AddAllApplet()
 	AddAppletFunc( AppMain_WndInventoryWear			, APP_INVENTORY_WEAR			, _T( "WndInventoryWear" )  	, _T( "" )						, _T( "" )											, 0										);
 	AddAppletFunc( AppMain_WndInventoryItem			, APP_INVENTORY_ITEM			, _T( "WndInventoryItem" )  	, _T( "" )						, _T( "" )											, 0										);
 
-		AddAppletFunc( AppMain_WndStatus			, APP_STATUS1                 	, _T( "WndStatus" )       		, _T( "Icon_Status.dds" )		, GETTEXT( TID_TIP_STATUS )							, 0								);	
+		AddAppletFunc( AppMain_WndStatus			, APP_STATUS1                 	, _T( "WndStatus" )       		, _T( "Icon_Status.dds" )		, GETTEXT( TID_TIP_STATUS )							, 0								);
 
 	if( CS_VER1 == _GetContentState( CT_ELLDINS_JAR ) )
-		AddAppletFunc( AppMain_WndElldinsJar		, APP_ELLDINPOTION				, _T( "WndElldinsJar" )			, _T( "Icon_Applet.dds" )       , _T( "" )											, pShortcutKey_UI->KeyElldinsJar		);	
+		AddAppletFunc( AppMain_WndElldinsJar		, APP_ELLDINPOTION				, _T( "WndElldinsJar" )			, _T( "Icon_Applet.dds" )       , _T( "" )											, pShortcutKey_UI->KeyElldinsJar		);
 
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		AddAppletFunc( AppMain_WndTaskBar_HUD		, APP_NEWTASKBAR				, _T( "WndTaskBar_HUD" )		, _T( "" )						, _T( "" )											,0										);
@@ -202,17 +202,17 @@ void CWndMgr::AddAllApplet()
 //sun: 9, Add full map menu to the Start menu
 #ifdef __IMPROVE_MAP_SYSTEM
 	AddAppletFunc( AppMain_WndMap					, APP_MAP_EX					, _T( "WndMap" )       			, _T( "Icon_Applet.dds" )		, GETTEXT( TID_TIP_MAP )							, pShortcutKey_UI->KeyWorldMap 			);
-#else 
+#else
 	AddAppletFunc( AppMain_WndMap					, APP_MAP						, _T( "WndMap" )       			, _T( "Icon_Applet.dds" )		, GETTEXT( TID_TIP_MAP )							, pShortcutKey_UI->KeyWorldMap 			);
-#endif 
+#endif
 
 
 //sun: Round 9 Succession-related Clienet
 #ifdef __SKILL_UI16
 	AddAppletFunc( AppMain_WndSkill2				, APP_SKILL4					, _T( "WndSkill" )    			, _T( "Icon_Skill.dds" )		, GETTEXT( TID_TIP_SKILL )							, pShortcutKey_UI->KeySkill 			);
-#else	
+#else
 	AddAppletFunc( AppMain_WndSkill2				, APP_SKILL3					, _T( "WndSkill" )    			, _T( "Icon_Skill.dds" )		, GETTEXT( TID_TIP_SKILL )							, pShortcutKey_UI->KeySkill 			);
-#endif 
+#endif
 
 #ifdef __GUILDVOTE
 	AddAppletFunc( AppMain_WndGuildVote				, APP_GUILD_VOTE				, _T( "WndGuildVote")			, _T( "Icon_Troupe.dds" )		, GETTEXT( TID_TIP_COMPANY )						, 0										);

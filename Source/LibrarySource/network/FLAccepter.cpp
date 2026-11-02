@@ -168,7 +168,7 @@ void	FLAccepter::DoAccept()
 				memset( &addr, 0, sizeof( addr ) );
 				int nSize = sizeof( addr );
 
-				SOCKET hSocket = WSAAccept( m_hListenSocket, reinterpret_cast< SOCKADDR * >( &addr ), &nSize, nullptr, 0 ); 
+				SOCKET hSocket = WSAAccept( m_hListenSocket, reinterpret_cast< SOCKADDR * >( &addr ), &nSize, nullptr, 0 );
 				if( hSocket  == INVALID_SOCKET )
 				{
 					FLERROR_LOG( GetNetworkLogName(), _T( "WSAAccept failed Err: %d" ), WSAGetLastError() );

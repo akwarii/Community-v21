@@ -44,7 +44,7 @@ void	FLMakeFileData::Decrypt( const TCHAR* szIn, TCHAR* szOut )
 	if( nCount > 0 )
 	{
 		unsigned char szEncrypt[512] = { 0 };
-		
+
 		for( DWORD i = 0; i < nCount; ++i )
 		{
 			TCHAR szEnc[3] = { 0 };
@@ -59,7 +59,7 @@ void	FLMakeFileData::Decrypt( const TCHAR* szIn, TCHAR* szOut )
 		unsigned char szDecrypt[512] = { 0 };
 
 		DWORD dwCount = 0;
-		
+
 
 		while( true )
 		{
@@ -99,9 +99,9 @@ bool	FLMakeFileData::MakeFileDataFromList( const TCHAR* szFileName )
 		return false;
 	}
 
-	
-	
-	
+
+
+
 
 	while( true )
 	{

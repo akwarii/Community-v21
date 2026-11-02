@@ -14,14 +14,14 @@
 typedef std::vector<WANTED_ENTRY>	WANTED_ENTRY_VECTOR;
 
 // Object for list display ( note that it is not updated in real time )
-class CWantedListSnapshot  
+class CWantedListSnapshot
 {
 public:
 	CWantedListSnapshot();
 	virtual ~CWantedListSnapshot();
 
 protected:
-	long							m_lRecvTime;		// Time the list was received 
+	long							m_lRecvTime;		// Time the list was received
 	WANTED_ENTRY_VECTOR				m_wantedList;
 
 public:

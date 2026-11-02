@@ -177,8 +177,8 @@ private:
 			FLERROR_LOG( PROGRAM_NAME, ##__VA_ARGS__ ); \
 			FLASSERT( obj ); \
 			do_type; \
-		} 
-#endif 
+		}
+#endif
 //////////////////////////////////////////////////////////////////////////
 
 

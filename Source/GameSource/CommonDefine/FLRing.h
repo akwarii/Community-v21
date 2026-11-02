@@ -27,7 +27,7 @@ public:
 
 	public:
 		bool				Unlink();
-	
+
 	//private:
 	//	void *				operator new( size_t )			{}
 	//	void				operator delete( void *, size_t ) {}
@@ -39,7 +39,7 @@ public:
 
 
 public:
-	struct iterator			
+	struct iterator
 	{
 	public:
 		iterator() : m_pNode( NULL )		{}
@@ -78,7 +78,7 @@ public:
 	};
 
 public:
-	FLRing();			
+	FLRing();
 	virtual ~FLRing();
 
 	bool					InsertBack( iterator it, _Type * pDest );
@@ -86,11 +86,11 @@ public:
 
 	bool					UnlinkNode( _Type * pObj );
 
-	iterator				PopHead();				
+	iterator				PopHead();
 	iterator				PopTail();
 
 	iterator				Begin();
-	iterator				Tail();	
+	iterator				Tail();
 	iterator				End();
 
 	iterator				Erase( iterator it );

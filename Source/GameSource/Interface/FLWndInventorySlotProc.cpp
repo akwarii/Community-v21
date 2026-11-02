@@ -71,5 +71,3 @@ void CFLWndInventorySlotProc::SetSlotItem()
 		}
 	}
 }
-
-

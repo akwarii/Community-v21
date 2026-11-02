@@ -3,7 +3,7 @@
 //Author : gmpbigsun
 //Note : all about BARUNA ( new enchant )
 
-#pragma  once 
+#pragma  once
 
 #ifdef __ENCHANT_BARUNA16
 
@@ -20,9 +20,9 @@ public:
 
 	virtual void OnDestroy();
 
-	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw			( C2DRender* p2DRender ); 
+	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw			( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate( );
 	virtual BOOL OnDropIcon		( LPSHORTCUT pShortcut, CPoint point );
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);
@@ -43,7 +43,7 @@ protected:
 	enum {  N_CHASHITEM = 0,
 			N_OFFERSEED,
 			N_ITEM,
-            N_MAX,};	
+			N_MAX,};
 	CRect	m_rectSlot_EnchantBaruna[N_MAX];		//Cash item, Offer Seed, item
 	FLItemElem* m_pItem[N_MAX];
 
@@ -59,9 +59,9 @@ public:
 	CWndBarunaUltimateTrans( );
 	virtual ~CWndBarunaUltimateTrans( );
 
-	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw			( C2DRender* p2DRender ); 
+	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw			( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate( );
 	virtual BOOL OnDropIcon		( LPSHORTCUT pShortcut, CPoint point );
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);
@@ -79,7 +79,7 @@ protected:
 	enum {  N_OFFERSEED = 0,
 			N_ITEM,
 			N_JEWELRY,
-            N_MAX,};	
+			N_MAX,};
 	CRect	m_rectSlot_Baruna[N_MAX];		//Cash item, Offer Seed, item
 	OBJID	m_objID_Baruna[N_MAX];
 
@@ -101,9 +101,9 @@ public:
 	virtual void OnDestroy();
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);
 
-	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw			( C2DRender* p2DRender ); 
+	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw			( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate( );
 	virtual BOOL OnDropIcon		( LPSHORTCUT pShortcut, CPoint point );
 
@@ -120,7 +120,7 @@ protected:
 	enum {  N_OFFER = 0,
 			N_CID,
 			N_MEAL,
-			N_MAX,};	
+			N_MAX,};
 	CRect m_rectSlot[N_MAX];	//Offer, Seed, Barium Powder
 	//OBJID m_objID[N_MAX];
 
@@ -139,9 +139,9 @@ public:
 	virtual void OnDestroy();
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);
 
-	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw			( C2DRender* p2DRender ); 
+	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw			( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate( );
 	virtual BOOL OnDropIcon		( LPSHORTCUT pShortcut, CPoint point );
 
@@ -155,9 +155,9 @@ protected:
 	BOOL SendPacket( );
 
 protected:
-    enum {  N_OFFER = 0,
-		    N_OFFERMIX,
-			N_MAX,};	
+	enum {  N_OFFER = 0,
+			N_OFFERMIX,
+			N_MAX,};
 	CRect m_rectSlot[N_MAX];
 
 	FLItemElem* m_pItem[N_MAX];
@@ -176,9 +176,9 @@ public:
 	virtual void OnDestroy();
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);
 
-	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw			( C2DRender* p2DRender ); 
+	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw			( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate( );
 	virtual BOOL OnDropIcon		( LPSHORTCUT pShortcut, CPoint point );
 
@@ -194,7 +194,7 @@ protected:
 protected:
 	enum { N_CID = 0,
 		   N_CIDMIX,
-		   N_MAX,};	
+		   N_MAX,};
 	CRect m_rectSlot[N_MAX];
 	//OBJID m_objID[N_MAX];
 
@@ -213,9 +213,9 @@ public:
 	virtual void OnDestroy();
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);
 
-	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw			( C2DRender* p2DRender ); 
+	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw			( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate( );
 	virtual BOOL OnDropIcon		( LPSHORTCUT pShortcut, CPoint point );
 
@@ -223,17 +223,17 @@ public:
 
 	BOOL SetItem(FLItemElem* pItemElem);
 
-	void ReceivedPacket( );	
+	void ReceivedPacket( );
 
 protected:
 	BOOL SendPacket( );
 
 protected:
 	enum { N_EXTOFFER = 0,
-		   N_MAX,};	
+		   N_MAX,};
 	CRect m_rectSlot[N_MAX];
 	//OBJID m_objID[N_MAX];
-	
+
 	FLItemElem* m_pItem[N_MAX];
 	BOOL m_bSendPacket;
 };
@@ -248,9 +248,9 @@ public:
 	virtual void OnDestroy();
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);
 
-	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw			( C2DRender* p2DRender ); 
+	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw			( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate( );
 	virtual BOOL Process		( );
 	virtual BOOL OnDropIcon		( LPSHORTCUT pShortcut, CPoint point );
@@ -266,7 +266,7 @@ private:
 		   N_RUNE,					// Ancient rune stone
 		   N_PROTECT,				// Rune stone protection item
 		   N_ITEM,					// Success rate increase item
-		   N_MAX = 4,};	
+		   N_MAX = 4,};
 	CRect m_rectSlot_Pearcing[N_MAX];	//item, ancient rune stone, rune stone protection item, success rate increase item
 	//OBJID m_objID_Pearcing[N_MAX];
 
@@ -284,16 +284,16 @@ public:
 	virtual ~CFLWndBaruna_Wakeup();
 	virtual void OnDestroy();
 
-	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw			( C2DRender* p2DRender ); 
+	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw			( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate( );
 	virtual BOOL Process		( );
 	virtual BOOL OnDropIcon		( LPSHORTCUT pShortcut, CPoint point );
 	virtual BOOL OnCommand		( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);
 
-	void	ReceivedPacket( );	
+	void	ReceivedPacket( );
 
 	BOOL SetItem(FLItemElem* pItem);
 
@@ -308,7 +308,7 @@ private:
 	CWndStatic* m_pWndBarunaPenya;
 	CString m_strPenya;
 
-    //Gauge bar related
+	//Gauge bar related
 	CTexture* m_pTexGuage;
 	LPDIRECT3DVERTEXBUFFER9 m_pVertexBufferGauge;
 	int m_nCurrGauage;
@@ -318,7 +318,7 @@ private:
 
 	BOOL	m_bGauageBarState;
 	BOOL	m_bSend;
-	
+
 	void	InitCtrl();
 	void	SetWakeup(BOOL bSend);
 };
@@ -330,23 +330,23 @@ public:
 	virtual ~CFLWndBaruna_Wakeup_Cancel();
 	virtual void OnDestroy();
 
-	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw			( C2DRender* p2DRender ); 
+	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw			( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate( );
 	virtual BOOL Process		( );
 	virtual BOOL OnDropIcon		( LPSHORTCUT pShortcut, CPoint point );
 	virtual BOOL OnCommand		( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);
-	void	ReceivedPacket( );	
+	void	ReceivedPacket( );
 
 	BOOL SetItem(FLItemElem* pItem);
 
 private:
 	enum { N_WAKEUP_CANCEL = 0,//Item to cancel awakening
 			N_OBLIVION = 1,	//Oblivion agent
-			N_MAX,};	
-	CRect m_rectSlot_BrunaITem_Cancel[N_MAX];	
+			N_MAX,};
+	CRect m_rectSlot_BrunaITem_Cancel[N_MAX];
 	//OBJID m_objID_BrunaITem_Cancel[N_MAX];
 
 	FLItemElem* m_pItem[N_MAX];
@@ -373,16 +373,16 @@ public:
 	virtual ~CFLWndBaruna_Element_Smelt();
 	virtual void OnDestroy();
 
-	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw			( C2DRender* p2DRender ); 
+	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw			( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate( );
 	virtual BOOL Process		( );
 	virtual BOOL OnDropIcon		( LPSHORTCUT pShortcut, CPoint point );
 	virtual BOOL OnCommand		( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
 	virtual void OnLButtonDblClk( UINT nFlags, CPoint point);
 
-	void	ReceivedPacket( );	
+	void	ReceivedPacket( );
 	void	SendPacket(BOOL bSend);
 	void	SetGauageBarState(BOOL bState){m_bGauageBarState = bState;}
 	BOOL	GetGauageBarState(){return m_bGauageBarState;}
@@ -405,7 +405,7 @@ private:
 	int		m_nCurrGauage;
 	BOOL	m_bGauageBarState;
 	BOOL	m_bSend;
-	
+
 	OBJID	m_objID_Confirm;
 	CRect	m_rect_Element_Smelt[N_MAX];
 	//OBJID	m_objID_Element_Smelt[N_MAX];
@@ -413,7 +413,7 @@ private:
 	FLItemElem* m_pItem[N_MAX];
 
 	BOOL m_bSendPacket;
-	
+
 	void	StartSmelt();
 	void	InitCtrl();
 	void	Element_Smelt_Check_Orb(FLItemElem* pItemBaruna);
@@ -444,14 +444,14 @@ public:
 	CWndBarunaNPC( );
 	virtual ~CWndBarunaNPC( );
 
-	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw			( C2DRender* p2DRender ); 
+	virtual BOOL Initialize		( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify	( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw			( C2DRender* p2DRender );
 	virtual	void OnInitialUpdate( );
 	virtual BOOL Process		( );
 	virtual BOOL OnDropIcon		( LPSHORTCUT pShortcut, CPoint point );
 
-		
+
 	virtual HRESULT RestoreDeviceObjects();
 	virtual HRESULT InvalidateDeviceObjects();
 	virtual HRESULT DeleteDeviceObjects();
@@ -469,7 +469,7 @@ protected:
 	DWORD   m_dwLevel;
 	DWORD   m_dwExpRatio;	//exp percentage, 0~100
 	BOOL	m_bWait;		//The object is created later than the window, so wait and then update.
-	
+
 	CTexture m_texGauFillNormal  ;
 	CRect	m_rectEXP;
 	int		m_nWidth;

@@ -21,10 +21,10 @@ FLLogPubLoggingDialog g_cLogPubDialog;
 
 bool ParseCmdLine(const char* lpCmdLine)
 {
-	TCHAR szArg1[64] = {0, }; 
-	TCHAR szArg2[64] = {0, }; 
-	TCHAR szArg3[64] = {0, }; 
-	TCHAR szArg4[MAX_ENCRYPT_PWD] = {0, }; 
+	TCHAR szArg1[64] = {0, };
+	TCHAR szArg2[64] = {0, };
+	TCHAR szArg3[64] = {0, };
+	TCHAR szArg4[MAX_ENCRYPT_PWD] = {0, };
 
 
 	TCHAR szArg5[64] = {0, };
@@ -99,8 +99,8 @@ BOOL InitApp()
 
 
 	TIMECAPS tc;
-	const UINT uPeriod = (TIMERR_NOERROR == timeGetDevCaps(&tc, sizeof(tc))) ? tc.wPeriodMin : 1;  
-	timeBeginPeriod( uPeriod ); 
+	const UINT uPeriod = (TIMERR_NOERROR == timeGetDevCaps(&tc, sizeof(tc))) ? tc.wPeriodMin : 1;
+	timeBeginPeriod( uPeriod );
 
 	xSRand(timeGetTime());
 	srand(timeGetTime());

@@ -130,4 +130,3 @@ void*	FLAdbillProtocol::GetNextStream( void* pStream )
 	char* pStart = reinterpret_cast< char* >( pHeader );
 	return pStart + sizeof( *pHeader ) + pHeader->nSize;
 }
-

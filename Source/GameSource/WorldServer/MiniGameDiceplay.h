@@ -14,4 +14,3 @@ public:
 private:
 	int m_nTargetNum;
 };
-

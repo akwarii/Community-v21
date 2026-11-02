@@ -396,7 +396,7 @@ bool	FLFlyffPieceEvent::RemoveCondItem( FLWSUser* pUser, const T_ITEM_BASE_INFO 
 	{
 		return false;
 	}
-	
+
 	int nRemainNum			= kCondItemInfo.nQuantity;
 
 	DWORD dwRemoveItemObjID = GetRemoveItemObjID( pUser, kCondItemInfo );

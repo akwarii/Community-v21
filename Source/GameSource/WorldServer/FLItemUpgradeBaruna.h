@@ -45,7 +45,7 @@ class FLItemUpgradeBaruna : public FLItemUpgradeBase
 		virtual size_t	GetMaxSizePiercing( const DWORD dwItemID ) const;
 		virtual size_t	GetMaxSizeRandomOption( const DWORD dwItemID ) const;
 #ifdef BARUNA_ULTIMATE_UPDATE
-	public:	
+	public:
 		DWORD			OnDoUpgradeItemUltimateTrans( FLWSUser* pUser, const FLPacketItemUpgradeUltimateTransReq* pMsg ) const;
 #endif
 
@@ -88,7 +88,7 @@ class FLItemUpgradeBaruna : public FLItemUpgradeBase
 		DWORD			DoUpgradeItemUltimateTrans( FLWSUser* pUser, const FLPacketItemUpgradeUltimateTransReq* pMsg ) const;
 		bool			LoadUltimateTransData( CLuaBase & kLua, UltimateTransDataVec & vecUltimateTransData ) const;
 		const			T_ULTIMATETRANS_DATA*		GetUltimateData( const T_ITEM_SPEC* pItemSpec, const UltimateTransDataVec & vecUltimateTransData ) const;
-#endif	
+#endif
 	private:
 		EnchantDataVec				m_vecGeneralEnchantData;
 		EnchantDataVec				m_vecAttributeEnchantData;

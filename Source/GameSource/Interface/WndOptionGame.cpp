@@ -8,19 +8,19 @@
   WndId : APP_OPTION_GAME - Game Option
 ****************************************************/
 
-CWndOptionGame::CWndOptionGame() 
-{ 
+CWndOptionGame::CWndOptionGame()
+{
 //sun: 12, Option window improvement
 	m_bLButtonClick = FALSE;
 	m_bLButtonClick2 = FALSE;
-	
+
 	m_nStep[0] = 0;
 	m_nStep[1] = 0;
-} 
-CWndOptionGame::~CWndOptionGame() 
-{ 
-} 
-void CWndOptionGame::OnDraw( C2DRender* p2DRender ) 
+}
+CWndOptionGame::~CWndOptionGame()
+{
+}
+void CWndOptionGame::OnDraw( C2DRender* p2DRender )
 {
 //sun: 12, Option window improvement
 	CPoint pt;
@@ -28,12 +28,12 @@ void CWndOptionGame::OnDraw( C2DRender* p2DRender )
 	LPWNDCTRL lpWndCtrl = GetWndCtrl( WIDC_CUSTOM2 );
 	CPoint pt1 = lpWndCtrl->rect.TopLeft();
 	CPoint pt2 = lpWndCtrl->rect.BottomRight() - lpWndCtrl->rect.TopLeft();
-	p2DRender->RenderFillRect( lpWndCtrl->rect, 0);	
+	p2DRender->RenderFillRect( lpWndCtrl->rect, 0);
 	m_Texture.Render( p2DRender, pt1, pt2 );
 	pt = pt1;
 	pt.x += GetStepPos( m_nStep[0], lpWndCtrl->rect.right - lpWndCtrl->rect.left, 10 ).x;
 	m_TexturePt.Render( p2DRender, pt, CPoint( 16, 16 ) );
-	
+
 	lpWndCtrl = GetWndCtrl( WIDC_CUSTOM1 );
 	pt1 = lpWndCtrl->rect.TopLeft();
 	pt2 = lpWndCtrl->rect.BottomRight() - lpWndCtrl->rect.TopLeft();
@@ -41,15 +41,15 @@ void CWndOptionGame::OnDraw( C2DRender* p2DRender )
 	pt = pt1;
 	pt.x += GetStepPos( m_nStep[1], lpWndCtrl->rect.right - lpWndCtrl->rect.left, 10 ).x;
 	m_TexturePt.Render( p2DRender, pt, CPoint( 16, 16 ) );
-} 
+}
 
-void CWndOptionGame::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndOptionGame::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
 	CWndButton* pWndButton[ 2 ];
-	
+
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_RADIO1 );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_RADIO2 );
 	pWndButton[ 0 ]->SetGroup( TRUE );
@@ -66,7 +66,7 @@ void CWndOptionGame::OnInitialUpdate()
 	pWndButton[ !(g_Option.m_bParty) ]->SetCheck( TRUE );
 //sun: 12, Option window improvement
 	m_Texture.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndVolumeBar.tga" ), 0xffff00ff, TRUE );
-	m_TexturePt.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"ButtSpin.tga" ), 0xffffffff, TRUE );	
+	m_TexturePt.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"ButtSpin.tga" ), 0xffffffff, TRUE );
 	m_nStep[0] = (int)( g_Option.m_fEffectVolume * 10 );
 	m_nStep[1] = (int)( g_Option.m_fBGMVolume * 10 );
 
@@ -88,7 +88,7 @@ void CWndOptionGame::OnInitialUpdate()
 #ifdef	KEYBOARD_SET
 	CWndButton* pWndKeyboardMode = (CWndButton*)GetDlgItem( WIDC_CHECK6 );
 	pWndKeyboardMode->SetCheck( g_pPlayer->IsMode( OLD_KEYBOARD_MODE ) ? TRUE : FALSE );
-#endif	// KEYBOARD_SET 
+#endif	// KEYBOARD_SET
 	CWndButton* pWndCheckGameGrade = (CWndButton*)GetDlgItem( WIDC_CHECK_GAME_GRADE );
 	if( pWndCheckGameGrade )
 	{
@@ -139,7 +139,7 @@ void CWndOptionGame::OnInitialUpdate()
 	lpWndCtrl = GetWndCtrl( WIDC_AUTOPK_OFF );
 	rect = lpWndCtrl->rect;
 	pWndButton[ 1 ]->Move(rect.TopLeft().x, rect.TopLeft().y);
-	
+
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_ACCEPTPVP_ON );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_ACCEPTPVP_OFF );
 	pWndButton[ 0 ]->SetGroup( TRUE );
@@ -147,7 +147,7 @@ void CWndOptionGame::OnInitialUpdate()
 		pWndButton[ g_pPlayer->IsMode( PVPCONFIRM_MODE ) ]->SetCheck( TRUE );
 	else
 		pWndButton[ 0 ]->SetCheck( TRUE );
-	
+
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_RADIO12 );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_RADIO13 );
 	pWndButton[ 0 ]->SetGroup( TRUE );
@@ -155,62 +155,62 @@ void CWndOptionGame::OnInitialUpdate()
 		pWndButton[ 1 ]->SetCheck( TRUE );
 	else
 		pWndButton[ 0 ]->SetCheck( TRUE );
-	
+
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_RADIO14 );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_RADIO15 );
 	pWndButton[ 0 ]->SetGroup( TRUE );
 
 	if( g_Option.m_bAutoAttack )
-		pWndButton[ 0 ]->SetCheck( TRUE );	
+		pWndButton[ 0 ]->SetCheck( TRUE );
 	else
-		pWndButton[ 1 ]->SetCheck( TRUE );		
-	
+		pWndButton[ 1 ]->SetCheck( TRUE );
+
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is called for the first time.
-BOOL CWndOptionGame::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndOptionGame::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_OPTION_GAME, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndOptionGame::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndOptionGame::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndOptionGame::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndOptionGame::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndOptionGame::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndOptionGame::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndOptionGame::OnLButtonUp( UINT nFlags, CPoint point )
+{
 //sun: 12, Option window improvement
 	PLAYSND(SND_NONE);
 	ReleaseCapture();
 	m_bLButtonClick = FALSE;
 	m_bLButtonClick2 = FALSE;
-} 
-void CWndOptionGame::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
+}
+void CWndOptionGame::OnLButtonDown( UINT nFlags, CPoint point )
+{
 //sun: 12, Option window improvement
 	SetCapture();
 
 	int nResult = 0;
-	nResult = GetSliderStep( WIDC_CUSTOM2, m_nStep[0], point );	
+	nResult = GetSliderStep( WIDC_CUSTOM2, m_nStep[0], point );
 	if( nResult == -1 )
 	{
 		m_bLButtonClick = TRUE;
@@ -223,7 +223,7 @@ void CWndOptionGame::OnLButtonDown( UINT nFlags, CPoint point )
 		g_SoundMng.m_nSoundVolume	= (int)( -(1.0f-g_Option.m_fEffectVolume)*5000 );
 	}
 	/////////////////////////////////////////
-	nResult = GetSliderStep( WIDC_CUSTOM1, m_nStep[1], point );	
+	nResult = GetSliderStep( WIDC_CUSTOM1, m_nStep[1], point );
 	if( nResult == -1 )
 	{
 		m_bLButtonClick2 = TRUE;
@@ -233,11 +233,11 @@ void CWndOptionGame::OnLButtonDown( UINT nFlags, CPoint point )
 	if( nResult == 1 )
 	{
 		g_Option.m_fBGMVolume = m_nStep[1]*0.1f;
-		SetVolume(g_Option.m_fBGMVolume);		
+		SetVolume(g_Option.m_fBGMVolume);
 	}
-} 
-BOOL CWndOptionGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+}
+BOOL CWndOptionGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	CWndButton* pWndHelp = (CWndButton*)GetDlgItem( WIDC_CHECK1 );
 	CWndButton* pWndCheck = (CWndButton*)GetDlgItem( WIDC_CHECK2 );
 	CWndButton* pWndAlpha = (CWndButton*)GetDlgItem( WIDC_CHECK3 );
@@ -246,7 +246,7 @@ BOOL CWndOptionGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	CWndButton* pWndCheckGameGrade = (CWndButton*)GetDlgItem( WIDC_CHECK_GAME_GRADE );
 #ifdef	KEYBOARD_SET
 	CWndButton* pWndKeyboardMode = (CWndButton*)GetDlgItem( WIDC_CHECK6 );
-#endif	// KEYBOARD_SET 
+#endif	// KEYBOARD_SET
 	switch( nID )
 	{
 	case WIDC_RADIO1:
@@ -275,7 +275,7 @@ BOOL CWndOptionGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			g_Option.m_nInstantHelp = FALSE;
 		break;
 	case WIDC_CHECK2:
-		if(pWndCheck->GetCheck()) 
+		if(pWndCheck->GetCheck())
 			*g_Option.m_pGuide = 0;
 		else
 		{
@@ -302,7 +302,7 @@ BOOL CWndOptionGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			g_DPlay.SendKeyBoard(pWndKeyboardMode->GetCheck());
 			break;
 		}
-#endif	// KEYBOARD_SET 
+#endif	// KEYBOARD_SET
 	case WIDC_CHECK_GAME_GRADE: // Game rating display
 		{
 			BOOL bGameGradeChecked = pWndCheckGameGrade->GetCheck();
@@ -338,21 +338,21 @@ BOOL CWndOptionGame::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 	case WIDC_ACCEPTPVP_OFF:
 		g_DPlay.SendChangePKPVPMode( PVPCONFIRM_MODE, 2 );
 		break;
-	case WIDC_RADIO12:		
-		g_DPlay.SendQueryEquipSetting(TRUE);			
+	case WIDC_RADIO12:
+		g_DPlay.SendQueryEquipSetting(TRUE);
 		break;
 	case WIDC_RADIO13:
-		g_DPlay.SendQueryEquipSetting(FALSE);			
+		g_DPlay.SendQueryEquipSetting(FALSE);
 		break;
 	case WIDC_RADIO14:
 		g_Option.m_bAutoAttack = 1;
-		break;		
+		break;
 	case WIDC_RADIO15:
 		g_Option.m_bAutoAttack = 0;
-		break;		
+		break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 //sun: 12, Option window improvement
 
@@ -382,22 +382,22 @@ CPoint CWndOptionGame::GetStepPos(int nStep, int nWidth, int nDivision)
 
 int CWndOptionGame::GetSliderStep(DWORD dwWndId, int &nStep, CPoint point )
 {
-	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );	
+	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );
 	CRect crect = lpWndCtrl->rect;
-	
+
 	crect.left += GetStepPos( nStep, lpWndCtrl->rect.right - lpWndCtrl->rect.left, MAX_SLIDER ).x;
 	crect.right = crect.left+16;
-	
+
 	if( PtInRect( crect, point ) )
 	{
 		return -1;
 	}
-	
+
 	crect = lpWndCtrl->rect;
 	if( PtInRect( crect, point ) )
 	{
 		int nWidth = lpWndCtrl->rect.right - lpWndCtrl->rect.left;
-		
+
 		if( point.x > lpWndCtrl->rect.left+GetStepPos( nStep, nWidth, MAX_SLIDER ).x )
 			nStep += 1;//nWidth / 10;
 		else
@@ -411,17 +411,17 @@ int CWndOptionGame::GetSliderStep(DWORD dwWndId, int &nStep, CPoint point )
 
 void CWndOptionGame::GetRangeSlider(DWORD dwWndId, int &nStep, CPoint point)
 {
-	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );	
+	LPWNDCTRL lpWndCtrl = GetWndCtrl( dwWndId );
 	int nWidth = lpWndCtrl->rect.right - lpWndCtrl->rect.left;
-	
+
 	if( point.x > lpWndCtrl->rect.left+GetStepPos( nStep, nWidth, MAX_SLIDER ).x )
 		nStep += 1;//nWidth / 10;
 	if( point.x < lpWndCtrl->rect.left+GetStepPos( nStep, nWidth, MAX_SLIDER ).x )
 		nStep -= 1;//nWidth / 10;
-	
+
 	if( nStep < 0 )
 		nStep = 0;
-	
+
 	if( nStep > MAX_SLIDER )
 		nStep = MAX_SLIDER;
 }
@@ -438,7 +438,7 @@ HRESULT CWndOptionGame::RestoreDeviceObjects()
 void CWndOptionGame::UpdateData( )
 {
 	CWndButton* pWndButton[ 2 ];
-	
+
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_RADIO1 );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_RADIO2 );
 	pWndButton[ 0 ]->SetGroup( TRUE );
@@ -461,7 +461,7 @@ void CWndOptionGame::UpdateData( )
 	pWndButton[ !(g_Option.m_bParty) ]->SetCheck( TRUE );
 //sun: 12, Option window improvement
 	m_Texture.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "WndVolumeBar.tga" ), 0xffff00ff, TRUE );
-	m_TexturePt.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "ButtSpin.tga" ), 0xffffffff, TRUE );	
+	m_TexturePt.LoadTexture( g_Neuz.GetDevice(), MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "ButtSpin.tga" ), 0xffffffff, TRUE );
 	m_nStep[0] = (int)( g_Option.m_fEffectVolume * 10 );
 	m_nStep[1] = (int)( g_Option.m_fBGMVolume * 10 );
 
@@ -534,7 +534,7 @@ void CWndOptionGame::UpdateData( )
 	lpWndCtrl = GetWndCtrl( WIDC_AUTOPK_OFF );
 	rect = lpWndCtrl->rect;
 	pWndButton[ 1 ]->Move(rect.TopLeft().x, rect.TopLeft().y);
-	
+
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_ACCEPTPVP_ON );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_ACCEPTPVP_OFF );
 	pWndButton[ 0 ]->SetGroup( TRUE );
@@ -544,7 +544,7 @@ void CWndOptionGame::UpdateData( )
 		pWndButton[ g_pPlayer->IsMode( PVPCONFIRM_MODE ) ]->SetCheck( TRUE );
 	else
 		pWndButton[ 0 ]->SetCheck( TRUE );
-	
+
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_RADIO12 );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_RADIO13 );
 	pWndButton[ 0 ]->SetGroup( TRUE );
@@ -554,7 +554,7 @@ void CWndOptionGame::UpdateData( )
 		pWndButton[ 1 ]->SetCheck( TRUE );
 	else
 		pWndButton[ 0 ]->SetCheck( TRUE );
-	
+
 	pWndButton[ 0 ] = (CWndButton*)GetDlgItem( WIDC_RADIO14 );
 	pWndButton[ 1 ] = (CWndButton*)GetDlgItem( WIDC_RADIO15 );
 	pWndButton[ 0 ]->SetGroup( TRUE );
@@ -562,11 +562,9 @@ void CWndOptionGame::UpdateData( )
 	pWndButton[ 1 ]->SetCheck( FALSE );
 
 	if( g_Option.m_bAutoAttack )
-		pWndButton[ 0 ]->SetCheck( TRUE );	
+		pWndButton[ 0 ]->SetCheck( TRUE );
 	else
-		pWndButton[ 1 ]->SetCheck( TRUE );	
+		pWndButton[ 1 ]->SetCheck( TRUE );
 
 	CWndBase::m_nAlpha = 255;
 }
-
-

@@ -12,7 +12,7 @@ public:
 public:
 	void SetIndex( int nIndex );
 	int GetIndex( void ) const;
-    void SetIconPoint( const CPoint& pointIcon );
+	void SetIconPoint( const CPoint& pointIcon );
 	const CPoint& GetIconPoint( void ) const;
 	void SetMapName(const CString strMapName);
 	CString GetMapName() const;

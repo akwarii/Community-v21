@@ -1,7 +1,7 @@
 #ifndef __APPDEFINE_H__
 #define __APPDEFINE_H__
 
-#include "ResData.h"           // Collection of unique window IDs 
+#include "ResData.h"           // Collection of unique window IDs
 
 const UINT APP_SHOP_   = APP_SHOPEX;
 const UINT APP_SHOP_CART_   = APP_MARKET;	// _JIN_SHOP_CART

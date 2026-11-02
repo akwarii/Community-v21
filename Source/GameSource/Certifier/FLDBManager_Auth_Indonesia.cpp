@@ -61,14 +61,14 @@ u_int __stdcall		IndonesiaAuthWorker( LPVOID pParam )
 		// Login timeout processing
 		cAuthWait.TimeoutProcess( IndonesiaAuthTimeout, &cIDNAuth );
 
-		// 
+		//
 		BOOL fOk = GetQueuedCompletionStatus( hIOCP,
 			&dwBytesTransferred,
 			(LPDWORD)&lpCompletionKey,
 			(LPOVERLAPPED*)&pov,
 			1 );
 
-		if( fOk == FALSE ) 
+		if( fOk == FALSE )
 		{
 			if( ::GetLastError() == WAIT_TIMEOUT )
 			{

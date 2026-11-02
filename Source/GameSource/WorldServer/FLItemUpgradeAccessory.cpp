@@ -140,7 +140,7 @@ bool	FLItemUpgradeAccessory::CanUpgradeItemGeneralEnchant( FLWSUser* pUser, cons
 			return false;
 		}
 
-		if( pProtectionProp->dwID != ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ) 
+		if( pProtectionProp->dwID != ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 )
 			&& pProtectionProp->dwID != ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ))
 		{
 			pUser->AddDefinedText( TID_GAME_SMELT_SAFETY_ERROR08 );
@@ -240,7 +240,7 @@ DWORD	FLItemUpgradeAccessory::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, cons
 		}
 
 		pUser->AddDefinedText( TID_UPGRADE_FAIL );
-		
+
 		dwResult = FSC_ITEMUPGRADE_UPGRADE_FAIL;
 	}
 	//////////////////////////////////////////////////////////////////////////

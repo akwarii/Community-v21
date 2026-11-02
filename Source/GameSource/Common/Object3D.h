@@ -42,38 +42,38 @@ struct	INDEX_BUFFER
 
 struct SKINVERTEX
 {
-    D3DXVECTOR3 position;	// The 3D position for the vertex
+	D3DXVECTOR3 position;	// The 3D position for the vertex
 	FLOAT		w1, w2;		// vertex weight
 	DWORD		matIdx;
-    D3DXVECTOR3 normal;		// The surface normal for the vertex
-    FLOAT       tu, tv;		// The texture coordinates
+	D3DXVECTOR3 normal;		// The surface normal for the vertex
+	FLOAT       tu, tv;		// The texture coordinates
 };
 
 #ifdef __YENV
 struct SKINVERTEX_BUMP
 {
-    D3DXVECTOR3 position;	// The 3D position for the vertex
+	D3DXVECTOR3 position;	// The 3D position for the vertex
 	FLOAT		w1, w2;		// vertex weight
 	DWORD		matIdx;
-    D3DXVECTOR3 normal;		// The surface normal for the vertex
-	D3DXVECTOR3 tangent;	
+	D3DXVECTOR3 normal;		// The surface normal for the vertex
+	D3DXVECTOR3 tangent;
 	FLOAT       tu, tv;		// The texture coordinates
 };
 #endif //__YENV
 
 struct NORMALVERTEX
 {
-    D3DXVECTOR3 position;	// The 3D position for the vertex
-    D3DXVECTOR3 normal;		// The surface normal for the vertex
-    FLOAT       tu, tv;		// The texture coordinates
+	D3DXVECTOR3 position;	// The 3D position for the vertex
+	D3DXVECTOR3 normal;		// The surface normal for the vertex
+	FLOAT       tu, tv;		// The texture coordinates
 };
 
 #ifdef __YENV
 struct NORMALVERTEX_BUMP
 {
-    D3DXVECTOR3 position;	// The 3D position for the vertex
-    D3DXVECTOR3 normal;		// The surface normal for the vertex
-	D3DXVECTOR3 tangent;	
+	D3DXVECTOR3 position;	// The 3D position for the vertex
+	D3DXVECTOR3 normal;		// The surface normal for the vertex
+	D3DXVECTOR3 tangent;
 	FLOAT       tu, tv;		// The texture coordinates
 };
 #endif //__YENV
@@ -99,7 +99,7 @@ struct GMOBJECT		// base object
 	GMTYPE	m_Type;					// GMOBJECT Type
 	int			m_nVertexSize;		// sizeof(FVF)
 	DWORD		m_dwFVF;			// FVF format
-	int			m_nMaxUseBone;		
+	int			m_nMaxUseBone;
 	int			m_UseBone[ MAX_VS_BONE ];
 	int			m_nID;
 	int			m_bOpacity;
@@ -114,10 +114,10 @@ struct GMOBJECT		// base object
 	int			m_nParentIdx;				// read		// for skin it is the bone index, for normal it is the GMOBJECT index
 	GMOBJECT*	m_pParent;					// link meshes whose parent is a biped do not use this.
 	D3DXMATRIX		m_mLocalTM;			// read
-	D3DXMATRIX		m_mInverseTM;			// read pre-transformed inverse TM 
+	D3DXMATRIX		m_mInverseTM;			// read pre-transformed inverse TM
 
 	D3DXVECTOR3		*m_pVertexList;			// read local coordinates for each joint go here
-//	INDEX_BUFFER	*m_pIndexBuffer;		// read 
+//	INDEX_BUFFER	*m_pIndexBuffer;		// read
 	int				*m_pPhysiqueVertex;		// read physique, the bone ID referenced by each vertex's physique
 	MATERIAL_BLOCK	*m_pMtrlBlk;			// read
 	LPDIRECT3DTEXTURE9	*m_pMtrlBlkTexture;		// texture pointer in the material block
@@ -127,7 +127,7 @@ struct GMOBJECT		// base object
 	LPDIRECT3DTEXTURE9	*m_pNormalTexture;		// normal map (for bump)
 	LPDIRECT3DTEXTURE9	*m_pNoSpecTexture;		// no-specular map (for bump)
 #endif //__YENV
-	
+
 	TM_ANIMATION	*m_pFrame;				// if there is an animation, there are as many as the frame count
 
 	D3DXVECTOR3		m_vBBMin, m_vBBMax;			// read bound box min, max
@@ -151,7 +151,7 @@ struct GMOBJECT		// base object
 
 	// temporary - written temporarily.
 //	SKINVERTEX		*_pVB;					// used only for skinning objects. Same content as d3d_VB. May disappear in the future...
-	
+
 
 };
 
@@ -161,7 +161,7 @@ struct GMOBJECT		// base object
 // Object3D is composed of GMOBJECTs. Within the class they are called Object for convenience.
 // it is an o3d file.
 // smallest unit of 3D object data.
-// 
+//
 //
 /*
 Various types
@@ -187,7 +187,7 @@ struct LOD_GROUP
 {
 	int			m_nMaxObject;
 	GMOBJECT*	m_pObject;		// sizeof(GMOBJECT) * m_nMaxObject
-	// temporary buffer to hold the matrices updated after hierarchical animation, created for m_nMaxObject. 
+	// temporary buffer to hold the matrices updated after hierarchical animation, created for m_nMaxObject.
 	// if the object has only skins, this is not created.
 	D3DXMATRIX	*_mUpdate;
 };
@@ -199,17 +199,17 @@ private:
 	LOD_GROUP		m_Group[ MAX_GROUP ];		// LOD group
 	D3DXMATRIX	*m_pmExternBone;	// bone pointer specified externally.
 	D3DXMATRIX	*m_pmExternBoneInv;	// bone Inv pointer specified externally.
-	
+
 	int			m_nMaxBone;			// number of bones used by this object. Also verify it matches this count when a skeleton is specified externally.
 	D3DXMATRIX	*m_pBaseBone;		// default skeleton set contained in the o3d. Holds an already calculated matWorld list. If no skeleton is used this is NULL.
 	D3DXMATRIX	*m_pBaseBoneInv;	// Inverse of BaseBone. This is not destroyed.
 	CMotion		*m_pMotion;			// allocated if the o3d contains bone animation.
-	
+
 	int		m_nMaxEvent;
 
 	int		m_nTextureEx;			// which texture set to render with.
 	MOTION_ATTR		*m_pAttr;			// allocated for the frame count. Attributes of each frame.
-	
+
 public:
 	D3DXVECTOR3	m_vEvent[MAX_MDL_EVENT];
 	LPDIRECT3DDEVICE9		m_pd3dDevice;
@@ -219,7 +219,7 @@ public:
 	int		m_nHavePhysique;			// does it have a physique object.
 	char	m_szFileName[64];			// object file name
 	GMOBJECT	m_CollObject;	// collision mesh
-	
+
 	// sword glow points cannot be indices; actual vertex positions must be recorded.
 	D3DXVECTOR3		m_vBBMin, m_vBBMax;			// read bound box min, max
 	D3DXVECTOR3		m_vForce1, m_vForce2;		// sword glow start point, end point
@@ -230,13 +230,13 @@ public:
 	int		m_nMaxFace;					// total polygon count of the objects
 	int		m_nNoTexture;				// do not use textures.
 	int		m_nNoEffect;				// do not touch the state settings.
-	
+
 	// used if there is its own keyframe animation.
 	float		m_fPerSlerp;
 	int			m_nMaxFrame;
 //	D3DXVECTOR3		m_vBBVList[8];				// read bound box vlist
 
-	int		m_nUseCnt;		// how many times it has been shared and used.	
+	int		m_nUseCnt;		// how many times it has been shared and used.
 
 	FLOAT	m_fAmbient[3];
 
@@ -251,7 +251,7 @@ public:
 	};
 	MTE_DATA* m_pMteData;
 #endif //__BS_EFFECT_LUA
-	
+
 private:
 	void	Init( void );
 	void	Destroy( void );
@@ -268,7 +268,7 @@ public:
 	HRESULT						ExtractBuffers( int nType, LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB, GMOBJECT *pObject );
 	LPDIRECT3DTEXTURE9			CreateNormalMap( int nType, LPDIRECT3DDEVICE9 m_pd3dDevice, LPDIRECT3DTEXTURE9* pTexture, LPCTSTR strFileName, LPCTSTR szPath = NULL );
 #endif //__YENV
-	
+
 	CObject3D();
 	~CObject3D();
 
@@ -285,7 +285,7 @@ public:
 	void	SetTextureEx( int nNumEx )
 	{
 		for( int i = 0; i < m_pGroup->m_nMaxObject; i ++ )
-			SetTextureEx( &(m_pGroup->m_pObject[i]), nNumEx );		
+			SetTextureEx( &(m_pGroup->m_pObject[i]), nNumEx );
 	}
 	void	LoadTextureEx( int nNumEx, GMOBJECT *pObj, MATERIAL *pmMaterial[16] );
 	void	ChangeTexture( LPCTSTR szSrc, LPCTSTR szDest );
@@ -295,24 +295,24 @@ public:
 	int		GetMaxMtrlBlk( void );
 	BOOL	IsHaveCollObj( void ) { return (m_CollObject.m_Type != GMT_ERROR)? TRUE : FALSE; }
 	BOOL	IsUseExternBone( void ) { if( m_nHavePhysique && m_pBaseBone == NULL ) return TRUE; else return FALSE; }	// it is a skin object without its own bones. This is a skin that uses external bones
-	void	SetLOD( int nLevel ) 
-	{ 
+	void	SetLOD( int nLevel )
+	{
 		if( nLevel < 0 || nLevel >= MAX_GROUP )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "lv=%d, %s" ), nLevel, m_szFileName );
 			nLevel = 0;
 		}
 		if( m_bLOD == 0 ) nLevel = 0;	// if there is no LOD data, always High level only..
-		m_pGroup = &m_Group[nLevel]; 
+		m_pGroup = &m_Group[nLevel];
 	}	// 0:high,  1:medium,   2:low
-	MOTION_ATTR *GetMotionAttr( int nNumFrm ) { return m_pAttr + nNumFrm; }	
-	DWORD	GetAttr( int nNumFrm ) 
-	{ 
+	MOTION_ATTR *GetMotionAttr( int nNumFrm ) { return m_pAttr + nNumFrm; }
+	DWORD	GetAttr( int nNumFrm )
+	{
 		if( m_pAttr == NULL )	return 0;
-		return m_pAttr[ nNumFrm ].m_dwAttr; 
+		return m_pAttr[ nNumFrm ].m_dwAttr;
 	}
-	DWORD	IsAttrHit( float fNumFrm ) 
-	{ 
+	DWORD	IsAttrHit( float fNumFrm )
+	{
 		if( m_pAttr == NULL )	return 0;
 		MOTION_ATTR		*pAttr = &m_pAttr[ (int)fNumFrm ];
 		if( pAttr->m_dwAttr & MA_HIT )
@@ -321,7 +321,7 @@ public:
 			return 0;
 	}
 	MOTION_ATTR *IsAttrSound( float fNumFrm )
-	{ 
+	{
 		if( m_pAttr == NULL )	return 0;
 		MOTION_ATTR		*pAttr = &m_pAttr[ (int)fNumFrm ];
 		if( pAttr->m_dwAttr & MA_SOUND )
@@ -329,8 +329,8 @@ public:
 				return pAttr;
 			return NULL;
 	}
-	DWORD	IsAttrQuake( float fNumFrm ) 
-	{ 
+	DWORD	IsAttrQuake( float fNumFrm )
+	{
 		if( m_pAttr == NULL )	return 0;
 		MOTION_ATTR		*pAttr = &m_pAttr[ (int)fNumFrm ];
 		if( pAttr->m_dwAttr & MA_QUAKE )
@@ -338,8 +338,8 @@ public:
 				return pAttr->m_dwAttr;
 			return 0;
 	}
-	
-	
+
+
 	HRESULT	CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB, D3DPOOL pool = D3DPOOL_MANAGED );
 	HRESULT SendVertexBuffer( GMOBJECT *pObj, LPDIRECT3DVERTEXBUFFER9 pd3d_VB );
 	HRESULT SendIndexBuffer( GMOBJECT *pObj );
@@ -368,12 +368,12 @@ static 	BOOL IsAnimateFile( LPCTSTR szFileName );		// does szFileName have an an
 	void	Render( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB, FLOAT fFrameCurrent, int nNextFrame, const D3DXMATRIX *mWorld, int nEffect = 0, DWORD dwBlendFactor = 0xff000000 );
 	void	RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER9 pd3d_VB, GMOBJECT *pObj, const D3DXMATRIX *mWorld, int nEffect, DWORD dwBlendFactor = 0xff000000 );
 	void	RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, GMOBJECT *pObj, const D3DXMATRIX *mWorld, int nEffect, int nBlendFactor = 255 );
-	
+
 	void	RenderBB( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXMATRIX *mWorld );
 #endif
 
 	BOOL	TriIntersect_BBOX( D3DXMATRIX mWorld, CObj* pTargetObj, D3DXMATRIX mTargetWorld);		//gmpbigsun(20101021 )
-	
+
 	HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice ) { m_pd3dDevice = pd3dDevice;  return S_OK; }
 	HRESULT RestoreDeviceObjects( LPDIRECT3DVERTEXBUFFER9 *ppd3d_VB, D3DPOOL pool = D3DPOOL_MANAGED );
 	HRESULT InvalidateDeviceObjects();
@@ -394,7 +394,7 @@ public:
 	void	Destroy( void );
 	HRESULT DeleteDeviceObjects();
 	HRESULT InvalidateDeviceObjects();
-		
+
 	CObject3DMng();
 	~CObject3DMng();
 

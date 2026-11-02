@@ -2,7 +2,7 @@
 #define __SKYBOX_H_2002_5_14
 
 #include <d3d9.h>
-#include <basetsd.h> 
+#include <basetsd.h>
 
 class CWorld;
 
@@ -40,16 +40,16 @@ struct D3DSUNVERTEX
 	FLOAT       tu1, tv1;
 };
 
-//#define WEATHER_NONE 0 
-//#define WEATHER_SLOW 1 
-//#define WEATHER_RAIN 2 
+//#define WEATHER_NONE 0
+//#define WEATHER_SLOW 1
+//#define WEATHER_RAIN 2
 class CSkyBox
 {
 	CTimer m_timerWeather;
 	int m_nWeather;
 	void	DrawRain(LPDIRECT3DDEVICE9 pd3dDevice);
 	void	DrawSnow(LPDIRECT3DDEVICE9 pd3dDevice, int nType = 0 );
-	
+
 public:
 	enum SKY_TYPE
 	{
@@ -100,7 +100,7 @@ public:
 
 	static	CSkyBox*	GetInstance();
 
-	void SetWeather( int nWeather, BOOL bOnOff );		
+	void SetWeather( int nWeather, BOOL bOnOff );
 
 	void InitFall();
 
@@ -113,7 +113,7 @@ public:
 	void    Render(CWorld* pWorld, LPDIRECT3DDEVICE9 pd3dDevice);
 	void	DrawLensFlare(LPDIRECT3DDEVICE9 pd3dDevice);
 	void    RenderFall( LPDIRECT3DDEVICE9 pd3dDevice, int nType = 0 );
-		
+
 	BOOL CheckSun(LPDIRECT3DDEVICE9 pd3dDevice);
 
 	int GetWeather( )	{ return m_nWeather; }

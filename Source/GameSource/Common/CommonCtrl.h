@@ -26,14 +26,14 @@ typedef struct CCtrlElem
 	// mirchang_100817 Fixed size...currently not used..(by Yang Seung-il..-_-)
 	BOOL		m_bSetJob[32];				//- Box open condition (class)\t\t\t\t\t\t\t\t- UA_CLASS
 	//////////////////////////////////////////////////////////////////////////
-	
+
 	DWORD		m_dwSetEndu;				//- Box durability ? applied together with hp\t
-	 
+
 	DWORD		m_dwMinItemNum;				//- Min number of items generated
 	DWORD		m_dwMaxiItemNum;			//- Max number of items generated
 	DWORD		m_dwInsideItemKind[MAX_CTRLDROPITEM];		//- Item kind values that go inside !!!CAUTION!!! The last MAX_CTRLDROPITEM-1 is the rare item slot
 	DWORD		m_dwInsideItemPer [MAX_CTRLDROPITEM];		//- Spawn probability of the contained item ( 3000000000 )
-	
+
 	DWORD       m_dwMonResKind  [MAX_CTRLDROPMOB];          //- Monster 1 spawn kind (enter monster ID)
 	DWORD		m_dwMonResNum   [MAX_CTRLDROPMOB];			//- Monster 1 spawn quantity
 	DWORD		m_dwMonActAttack[MAX_CTRLDROPMOB];			//- Quantity of aggressive monsters spawned within monster type 1 (must not exceed the field quantity above)
@@ -42,7 +42,7 @@ typedef struct CCtrlElem
 	DWORD		m_dwTrapOperType;              // Trap activation type TOT_RANDOM, TOT_NOENDU
 	DWORD		m_dwTrapRandomPer;             // Trap activation probability (for TOT_RANDOM)
 	DWORD		m_dwTrapDelay;				   // Trap activation delay; 0 means immediate
-	
+
 	DWORD		m_dwTrapKind	[MAX_TRAP];    // Trap kind - used as a virtual skill; every trap is a skill (ID value of the skill property)
  	DWORD		m_dwTrapLevel	[MAX_TRAP];
 	TCHAR		m_strLinkCtrlKey[MAX_KEY];		// Key name of the linked control
@@ -56,7 +56,7 @@ typedef struct CCtrlElem
 	DWORD		m_dwTeleX;
 	DWORD		m_dwTeleY;
 	DWORD		m_dwTeleZ;
-	
+
 } CCtrlElem, *LPCtrlElem;
 
 /// Boxes and traps on the terrain
@@ -75,11 +75,11 @@ public:
 	BOOL		 m_bAlpha;
 	int			 m_nBlendFactorLocal;
 	DWORD		 m_dwTrapProcessTime;
-	
+
 	float		 m_fFrameCount;
 	BOOL		 m_bAniDelay;
 	DWORD		 m_dwAniDelay;
-	
+
 public:
 	void Init();
 	SkillProp *m_pSkillProp;
@@ -100,15 +100,15 @@ public:
 
 	DWORD		m_dwDelete;
 	EXPINTEGER	m_nExpBox;
-	u_long      m_idExpPlayer;		
-	
+	u_long      m_idExpPlayer;
+
 	void DestroyWall( void );
 	void _ProcessWall( void );
 	void _CreateTrapSkill();
 	void _ProcessTrap();
 	void _ProcessAction();
 	void DropNPC();
-	
+
 	void			DropItem();
 	void			SetActionPlay();
 //#ifdef __WORLDSERVER

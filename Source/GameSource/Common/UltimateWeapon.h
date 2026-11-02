@@ -13,12 +13,12 @@
 
 //sun: 9,10th refine __ULTIMATE
 class FLItemElem;
-class CUltimateWeapon  
+class CUltimateWeapon
 {
 public:
 	enum { ULTIMATE_SUCCESS, ULTIMATE_FAILED, ULTIMATE_CANCEL, ULTIMATE_ISULTIMATE,
 			ULTIMATE_INVENTORY, ULTIMATE_ISNOTULTIMATE };
-	
+
 	struct __MAKEGEMPROB
 	{
 		int		nEnchant;
@@ -55,13 +55,13 @@ public:
 		DWORD		dwAbilityItemId;
 		std::vector<int>	vecAbility;
 	};
-	
+
 	struct __GEMABILITYKIND
 	{
 		int						nAbility;
 		std::vector<__GEMABILITY>	vecAbilityKind;
 	};
-		
+
 	BOOL Load_GemAbility();
 	DWORD GetGemKind( DWORD dwItemLV );
 #ifdef __WORLDSERVER
@@ -84,7 +84,7 @@ public:
 	std::vector<__MAKEGEMITEM>	m_vecMakeGemItem;
 	std::vector<__GEMABILITYKIND>	m_vecGemAbilityKind;
 #ifdef __WORLDSERVER
-	std::map<int, __MAKEGEMPROB> m_mapMakeGemProb;	
+	std::map<int, __MAKEGEMPROB> m_mapMakeGemProb;
 	std::map<int, int>			m_mapUltimateProb;
 	int						m_nSetGemProb;		// Gem combination probability
 	int						m_nRemoveGemProb;	// Gem removal probability

@@ -33,7 +33,7 @@ void FLPartyAggroSubMonsterFSM::sendAIMsg( const DWORD dwMessage, const DWORD dw
 	CMover * pOwner = prj.GetMover( m_dwPartyOwnerOBJID );
 	if( IsValidObj( pOwner ) == TRUE && pOwner->IsLive() == TRUE && pOwner->GetAggroMng() != NULL )
 	{
-		switch( dwMessage )		
+		switch( dwMessage )
 		{
 		case AIMSG_DSTDAMAGE:
 			{

@@ -29,7 +29,7 @@ class CQuizDBCtrl :	public CDbController
 public:
 	CQuizDBCtrl();
 	virtual ~CQuizDBCtrl();
-	
+
 	virtual void Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey );
 	virtual void OnTimer();
 

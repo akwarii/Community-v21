@@ -11,7 +11,7 @@
 #include "TerrainMng.h"
 #include <objmap.h>
 #include "ProjectCmn.h"
-#include "Script.h" 
+#include "Script.h"
 #include "guildquest.h"
 
 #include "partyquest.h"
@@ -32,7 +32,7 @@
 #endif // __IMPROVE_MAP_SYSTEM
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-// define  
+// define
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #define		MAX_RESPAWN			1536
@@ -40,7 +40,7 @@
 #define		MAX_GUILDAPPELL		5
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-// extern 
+// extern
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 extern CString GetLangFileName( int nLang, int nType );
@@ -71,10 +71,10 @@ struct QuestGoalData
 	DWORD	m_dwGoalTextID;
 };
 
-struct QuestPropItem 
+struct QuestPropItem
 {
 	char    m_nSex;
-	char	m_nType; 
+	char	m_nType;
 	int     m_nJobOrItem;
 	int		m_nItemIdx;
 	int		m_nItemNum;
@@ -103,9 +103,9 @@ struct QuestProp
 	TCHAR	m_szNpcName[ 32 ];
 	WORD	m_nHeadQuest;
 	CHAR	m_nQuestType;
-	bool	m_bNoRemove; // If TRUE, cannot be deleted 
+	bool	m_bNoRemove; // If TRUE, cannot be deleted
 
-	// Start - conditions 
+	// Start - conditions
 	int		m_nParam[ 4 ];
 	char    m_nBeginCondPreviousQuestType;
 	WORD	m_anBeginCondPreviousQuest[ 6 ];
@@ -114,25 +114,25 @@ struct QuestProp
 	char	m_nBeginCondJobNum;
 	BYTE	m_nBeginCondLevelMax;
 	BYTE	m_nBeginCondLevelMin;
-	char	m_nBeginCondParty; 
-	char 	m_nBeginCondPartyNumComp; 
-	char	m_nBeginCondPartyNum; 
-	char	m_nBeginCondPartyLeader; 
-	char	m_nBeginCondGuild; 
-	char 	m_nBeginCondGuildNumComp; 
-	WORD	m_nBeginCondGuildNum; 
-	char	m_nBeginCondGuildLeader; 
-	QuestPropItem* m_paBeginCondItem; 
+	char	m_nBeginCondParty;
+	char 	m_nBeginCondPartyNumComp;
+	char	m_nBeginCondPartyNum;
+	char	m_nBeginCondPartyLeader;
+	char	m_nBeginCondGuild;
+	char 	m_nBeginCondGuildNumComp;
+	WORD	m_nBeginCondGuildNum;
+	char	m_nBeginCondGuildLeader;
+	QuestPropItem* m_paBeginCondItem;
 	char	m_nBeginCondItemNum;
-	char	m_nBeginCondSex; 
+	char	m_nBeginCondSex;
 	int		m_nBeginCondSkillIdx;
 	char	m_nBeginCondSkillLvl;
 //sun: 8, // __S8_PK
-	QuestPropItem* m_paBeginCondNotItem; 
+	QuestPropItem* m_paBeginCondNotItem;
 	char	m_nBeginCondNotItemNum;
 	int		m_nBeginCondPKValue;
 	int		m_nBeginCondDisguiseMoverIndex;
-	// Start - additions 
+	// Start - additions
 	int  	m_nBeginSetAddItemIdx[ 4 ];
 	int		m_nBeginSetAddItemNum[ 4 ];
 	int		m_nBeginSetAddGold;
@@ -155,48 +155,48 @@ struct QuestProp
 	QuestGoalData m_kBeginNpcData;
 	char m_szCharacterKey[64];
 
-	// End - conditions  
-	int     m_nEndCondLimitTime; //  Quest time limit 
-	QuestPropItem* m_paEndCondItem; 
+	// End - conditions
+	int     m_nEndCondLimitTime; //  Quest time limit
+	QuestPropItem* m_paEndCondItem;
 	char	m_nEndCondItemNum;
-	int     m_nEndCondKillNPCIdx[ MAX_QUEST_KILL_NPC_COUNT ]; // Index of NPCs to kill - 2 total 
-	int     m_nEndCondKillNPCNum[ MAX_QUEST_KILL_NPC_COUNT ]; // Count of NPCs to kill - 2 total    
+	int     m_nEndCondKillNPCIdx[ MAX_QUEST_KILL_NPC_COUNT ]; // Index of NPCs to kill - 2 total
+	int     m_nEndCondKillNPCNum[ MAX_QUEST_KILL_NPC_COUNT ]; // Count of NPCs to kill - 2 total
 	QuestGoalData m_KillNPCGoalData[ MAX_QUEST_KILL_NPC_COUNT ]; // Target data for NPCs to kill
-	DWORD   m_dwEndCondPatrolWorld; // Map to scout 
+	DWORD   m_dwEndCondPatrolWorld; // Map to scout
 	DWORD	m_dwPatrolDestinationID;	// ID used to look up the scouting destination name
 	QuestGoalData m_PatrolWorldGoalData; // Target data for areas to scout
-	CRect   m_rectEndCondPatrol; // Area of the place to scout 
+	CRect   m_rectEndCondPatrol; // Area of the place to scout
 	CHAR    m_szEndCondCharacter[64]; // Character key used to judge quest completion (self if NULL)
 	QuestGoalData m_MeetCharacterGoalData; // Character target data used to judge quest completion
-	CHAR*   m_lpszEndCondMultiCharacter; 
+	CHAR*   m_lpszEndCondMultiCharacter;
 	int		m_nEndCondSkillIdx;
 	char	m_nEndCondSkillLvl;
 //sun: 8, // __S8_PK
 	QuestPropItem* m_paEndCondOneItem;
 	char	m_nEndCondOneItemNum;
 	int		m_nEndCondGold;
-	BYTE	m_nEndCondLevelMin;	
+	BYTE	m_nEndCondLevelMin;
 	BYTE	m_nEndCondLevelMax;
 	//sun: 10th Succession system	Neuz, World, Trans
-	int		m_nEndCondExpPercentMin;	
+	int		m_nEndCondExpPercentMin;
 	int		m_nEndCondExpPercentMax;
 
 //sun: 9, 9th-10th pet
 	int		m_nEndCondPetLevel;
 	int		m_nEndCondPetExp;
 
-	int		m_nEndCondDisguiseMoverIndex; // Transformation 
-	char	m_nEndCondParty; // Party status (solo, party, guild)  
-	char 	m_nEndCondPartyNumComp; 
-	WORD 	m_nEndCondPartyNum; 
+	int		m_nEndCondDisguiseMoverIndex; // Transformation
+	char	m_nEndCondParty; // Party status (solo, party, guild)
+	char 	m_nEndCondPartyNumComp;
+	WORD 	m_nEndCondPartyNum;
 	char	m_nEndCondPartyLeader;
-	char	m_nEndCondGuild; 
-	char 	m_nEndCondGuildNumComp; 
-	WORD	m_nEndCondGuildNum; 
-	char	m_nEndCondGuildLeader; 
-	BYTE	m_nEndCondState; // State status  
+	char	m_nEndCondGuild;
+	char 	m_nEndCondGuildNumComp;
+	WORD	m_nEndCondGuildNum;
+	char	m_nEndCondGuildLeader;
+	BYTE	m_nEndCondState; // State status
 	BYTE    m_nEndCondCompleteQuestOper; // 0 = or, 1 = and
-	WORD	m_nEndCondCompleteQuest[ 6 ]; // Whether quest is completed. Needed for scenario quests 
+	WORD	m_nEndCondCompleteQuest[ 6 ]; // Whether quest is completed. Needed for scenario quests
 	CHAR    m_szEndCondDlgCharKey[ 64 ];
 	QuestGoalData m_DialogCharacterGoalData; // Target data for characters to talk to
 	CHAR    m_szEndCondDlgAddKey[ 64 ];
@@ -212,14 +212,14 @@ struct QuestProp
 	// Item to give at EndDialog conversation (a kind of reward)
 	int		m_nDlgRewardItemIdx[ 4 ];
 	int		m_nDlgRewardItemNum[ 4 ];
-	// End - removal 
+	// End - removal
 	DWORD		m_dwEndRemoveItemIdx[ 8 ];
 	int		m_nEndRemoveItemNum[ 8 ];
 	int		m_nEndRemoveGold;
 	int		m_anEndRemoveQuest[ MAX_QUESTREMOVE ];
 	int		m_nEndRemoveTSP;
-	// Reward 
-	QuestPropItem* m_paEndRewardItem; 
+	// Reward
+	QuestPropItem* m_paEndRewardItem;
 	int		m_nEndRewardItemNum;
 	int		m_nEndRewardGoldMin;
 	int		m_nEndRewardGoldMax;
@@ -241,7 +241,7 @@ struct QuestProp
 
 	T_SKILL_BASE_DATA	m_kEndRewardSkillBuff[ MAX_QUEST_REWARD_BUFF ];
 
-#if defined( __WORLDSERVER ) 
+#if defined( __WORLDSERVER )
 	CHAR*		m_apQuestDialog[ 32 ];
 #endif
 	QuestState*	m_questState[ 16 ];
@@ -252,7 +252,7 @@ struct QuestProp
 #endif // DAILY_QUEST
 };
 
-typedef struct 
+typedef struct
 {
 	TCHAR	m_szSrc[ 64 ];
 	TCHAR	m_szDst[ 64 ];
@@ -272,7 +272,7 @@ typedef struct tagSTRUCTURE
 {
 	TCHAR	szName[ 32 ];
 	TCHAR	szEName[ 32 ];
-	
+
 } STRUCTURE,* LPSTRUCTURE;
 
 
@@ -280,7 +280,7 @@ typedef struct tagGUILD_APPELL
 {
 	TCHAR	szName[ 32 ];
 	TCHAR	szEName[ 32 ];
-	
+
 } GUILD_APPELL,* LPGUILD_APPELL;
 
 typedef struct tagFxpCharacter
@@ -305,21 +305,21 @@ typedef struct tagADDEXPPARTY
 
 struct MotionProp
 {
-	DWORD	dwID;   
+	DWORD	dwID;
 	DWORD	dwAction;
 	DWORD	dwMotion;
 	DWORD	dwPlay;				// 0:1play    1:cont		2:loop
-	DWORD	dwRequireLv;		// Required level 
-	DWORD	dwRequireExp;		// Required EXP 
-	TCHAR	szName[ 32 ];		// Display word 
-	TCHAR	szRoot[ 32 ];		// Root name 
-	TCHAR	szLink[ 128];		// Link word 
-	TCHAR	szIconName[ 32 ];	// Icon file name 
-	TCHAR	szDesc[ 128 ];		// Description 
+	DWORD	dwRequireLv;		// Required level
+	DWORD	dwRequireExp;		// Required EXP
+	TCHAR	szName[ 32 ];		// Display word
+	TCHAR	szRoot[ 32 ];		// Root name
+	TCHAR	szLink[ 128];		// Link word
+	TCHAR	szIconName[ 32 ];	// Icon file name
+	TCHAR	szDesc[ 128 ];		// Description
 	CTexture*	pTexture;
 };
 
-typedef struct _VENDOR_ITEM 
+typedef struct _VENDOR_ITEM
 {
 	DWORD	m_dwItemId;		//sun: 11, use shop with chips (guild battle related)
 
@@ -346,14 +346,14 @@ typedef struct _NPC_BUFF_SKILL
 //	CHAR			m_szKey[ 64 ];
 //	CHAR			m_szChar[ 64 ];
 //	CHAR			m_szDialog[ 64 ];
-//	CHAR			m_szDlgQuest[ 64 ];		// TODO_raiders: Not used. Remove 
+//	CHAR			m_szDlgQuest[ 64 ];		// TODO_raiders: Not used. Remove
 //	RANDOM_ITEM		m_randomItem;
 //	CPtrArray		m_venderItemAry[ 4 ];
 //
-//	CWordArray		m_awSrcQuest; // List of quest IDs owned by this character 
-//	CWordArray		m_awDstQuest; // List of quest IDs owned by this character 
-//	CUIntArray		m_anSrcQuestItem; 
-//	CUIntArray		m_anDstQuestItem; 
+//	CWordArray		m_awSrcQuest; // List of quest IDs owned by this character
+//	CWordArray		m_awDstQuest; // List of quest IDs owned by this character
+//	CUIntArray		m_anSrcQuestItem;
+//	CUIntArray		m_anDstQuestItem;
 //
 //
 ////	typedef			std::vector< DWORD >		DWORDArray;
@@ -376,10 +376,10 @@ typedef struct _NPC_BUFF_SKILL
 
 
 //---------------------------------------------------------------------------------------------
-// NPC  
+// NPC
 //---------------------------------------------------------------------------------------------
 typedef struct tagCHARACTER
-{	
+{
 	tagCHARACTER();
 
 	CString												m_strName;
@@ -387,7 +387,7 @@ typedef struct tagCHARACTER
 	CHAR												m_szKey[ 64 ];
 	CHAR												m_szChar[ 64 ];
 	CHAR												m_szDialog[ 64 ];
-	CHAR												m_szDlgQuest[ 64 ];		// TODO_raiders: Not used. Remove 
+	CHAR												m_szDlgQuest[ 64 ];		// TODO_raiders: Not used. Remove
 	CString												m_venderSlot[ 4 ];
 
 	D3DXVECTOR3											m_vPos;
@@ -406,17 +406,17 @@ typedef struct tagCHARACTER
 	DWORD												m_dwHairMesh;
 	DWORD												m_dwHeadMesh;
 	DWORD												m_dwHairColor;
-	DWORD												m_dwContributionID;				//Cooperative contribution ID : 
+	DWORD												m_dwContributionID;				//Cooperative contribution ID :
 
 	DWORD												m_adwEquip[ MAX_HUMAN_PARTS ];
 	BOOL												m_abMoverMenu[ MAX_MOVER_MENU ];
 
 	RANDOM_ITEM											m_randomItem;
 
-	CWordArray											m_awSrcQuest; // List of quest IDs owned by this character 
-	CWordArray											m_awDstQuest; // List of quest IDs owned by this character 
-	CUIntArray											m_anSrcQuestItem; 
-	CUIntArray											m_anDstQuestItem; 
+	CWordArray											m_awSrcQuest; // List of quest IDs owned by this character
+	CWordArray											m_awDstQuest; // List of quest IDs owned by this character
+	CUIntArray											m_anSrcQuestItem;
+	CUIntArray											m_anDstQuestItem;
 	CPtrArray											m_venderItemAry[ 4 ];
 	CPtrArray											m_venderItemAry2[ 4 ];
 
@@ -447,7 +447,7 @@ typedef struct	_MONSTER_RESPAWN
 	int			nTime;
 
 	_MONSTER_RESPAWN()
-	{	
+	{
 		szMonsterName[0] = '\0';
 		vPos = D3DXVECTOR3( 0.0f, 0.0f, 0.0f );
 		nQuantity = 0;
@@ -542,7 +542,7 @@ typedef struct _PK_SETTING
 		dwReadyColor = 0;
 		dwChaoColor = 0;
 		nGeneralAttack = 0;
-		nReadyAttack = 0; 
+		nReadyAttack = 0;
 		nLimitLevel = 0;
 		nDiePropensityMin = 0;
 		nDiePropensityMax = 0;
@@ -552,16 +552,16 @@ typedef struct _PK_SETTING
 } PK_SETTING, *PPK_SETTING;
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-// enum 
+// enum
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-// macro and inline 
+// macro and inline
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 inline void LOG_RANGE( const char* szMsg, int nMin, int nMax, int nIndex )
 {
-	FLERROR_LOG( PROGRAM_NAME, _T( "%s min:%d, max:%d, index:%d" ), szMsg, nMin, nMax, nIndex ); 
+	FLERROR_LOG( PROGRAM_NAME, _T( "%s min:%d, max:%d, index:%d" ), szMsg, nMin, nMax, nIndex );
 }
 
 inline void LOG_CALLSTACK()
@@ -596,7 +596,7 @@ inline void LOG_CALLSTACK()
 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-// KARMAPROP 
+// KARMAPROP
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 #ifdef __WORLDSERVER
@@ -642,7 +642,7 @@ private:
 public:
 	CGiftboxMan();
 	virtual	~CGiftboxMan()	{}
-	
+
 	static	CGiftboxMan* GetInstance( void );
 
 	BOOL	AddItem( DWORD dwGiftbox, DWORD dwItem, DWORD dwProbability, int nNum, BYTE nFlag = 0, int nSpan	= 0, int nAbilityOption = 0 );
@@ -685,7 +685,7 @@ public:
 	{
 		DWORD					dwPackItemID;
 		int						nSpan;
-		std::vector< _T_ITEM_INFO >		vecItemInfo;	
+		std::vector< _T_ITEM_INFO >		vecItemInfo;
 	} T_ELEM, *PT_ELEM;
 
 public:
@@ -697,8 +697,8 @@ public:
 	BOOL					AddItem( const DWORD dwPackItemID, const DWORD dwItemID, const int nAbilityOption, const int nNum );
 	_T_ELEM *				Find( const DWORD dwPackItemID );
 
-private: 
-	typedef					std::map< DWORD/*PackItemID*/, _T_ELEM * > 
+private:
+	typedef					std::map< DWORD/*PackItemID*/, _T_ELEM * >
 							PackItemMap;
 
 	PackItemMap				m_mapPackItem;
@@ -871,7 +871,7 @@ public:
 
 
 ////////////////////////////////////////////////////////////////////////////////////////////////////
-// typedef 
+// typedef
 ////////////////////////////////////////////////////////////////////////////////////////////////////
 
 typedef std::map<u_long, std::string>	ULONG2STRING;
@@ -892,8 +892,8 @@ class FLWSUser;
 #endif
 
 
-class CProject  
-{ 
+class CProject
+{
 public:
 	CProject();
 	virtual ~CProject();
@@ -903,7 +903,7 @@ private:
 	std::map<std::string, DWORD>			m_mapMVI;
 	std::map<std::string, DWORD>			m_mapCtrl;
 #ifdef __CLIENT
-	CDWordArray					m_aStateQuest; // Array to check whether states are in use 
+	CDWordArray					m_aStateQuest; // Array to check whether states are in use
 #endif
 
 	std::map< int, CString >			m_mapQuestDestination;		// Quest destination description
@@ -977,9 +977,9 @@ public:
 #ifdef __CLIENT
 	CTerrainMng					m_terrainMng;
 	CMapStringToString			m_mapHelp;
-	CMapStringToString			m_mapWordToolTip;	
+	CMapStringToString			m_mapWordToolTip;
 #endif
-	
+
 #ifdef __S1108_BACK_END_SYSTEM
 	FLOAT						m_fMonsterRebirthRate;	// Monster respawn rate (time)
 	FLOAT						m_fMonsterHitpointRate;	// Monster HP rate
@@ -993,7 +993,7 @@ public:
 	int							m_nMonsterPropSize;
 	char						m_chGMChat[10][256];
 #endif // __S1108_BACK_END_SYSTEM
-	
+
 //sun: improved refining effect version
 	int				m_nEnchantLimitLevel[3];
 	float			m_fEnchantLevelScal[2][10];
@@ -1005,7 +1005,7 @@ public:
 #if defined(__WORLDSERVER) // __WORLDSERVER
 	CEventLua m_EventLua;
 #endif // __WORLDSERVER
-	
+
 #ifdef __CLIENT
 	enum { BLOCKING_NUMBER_MAX = 1000 };
 	std::set< CString > m_setBlockedUserID;
@@ -1039,16 +1039,16 @@ public:
 	PARTYQUESTPROP*	GetPartyQuestProp( int nQuestId );
 	BOOL			IsGuildQuestRegion( DWORD dwWorldID, const D3DXVECTOR3 & vPos );
 	CtrlProp*		GetCtrlProp( int nIndex );
-	SkillProp*		GetSkillProp( int nIndex ); 
+	SkillProp*		GetSkillProp( int nIndex );
 	CPtrArray*		GetItemKindAry( int nKind );
 	MoverProp*		GetMoverProp( int nIndex ) ;
 	MoverProp*		GetMoverPropEx( int nIndex );
 	DWORD			GetSkillPoint( const SkillProp* pSkillProp ) const;
-	MoverProp*		GetMoverProp( LPCTSTR lpszMover ); 
+	MoverProp*		GetMoverProp( LPCTSTR lpszMover );
 	CtrlProp*		GetCtrlProp( LPCTSTR lpszMover );
 	MotionProp*		GetMotionProp ( int nIndex ) { return m_aPropMotion.GetAt( nIndex ); }
 //	LPATKSTYLE		GetAttackStyle( int nIndex ) { return &m_aAttackStyle[ nIndex ]; }
-	int				GetExpUpItem( FLItemElem* pItemElem, int nOption ); 
+	int				GetExpUpItem( FLItemElem* pItemElem, int nOption );
 	AddSkillProp*	GetAddSkillProp( DWORD dwSubDefine, DWORD dwLevel );
 	AddSkillProp*	GetAddSkillProp( DWORD dwSubDefine );
 	SkillProp*		GetPartySkill ( int nIndex ) { return m_aPartySkill.GetAt( nIndex ); }
@@ -1076,7 +1076,7 @@ public:
 	BOOL			LoadEtc( LPCTSTR szFileName );
 	BOOL			LoadPropAddSkill( LPCTSTR lpszFileName );
 	void			InterpretRandomItem( LPRANDOM_ITEM pRandomItem, CScript& script );
-  	
+
 	BOOL			LoadScriptDiePenalty( LPCTSTR lpszFileName );	//sun: 8,
 	BOOL			LoadScriptPK( LPCTSTR lpszFileName );			//sun: 8, // __S8_PK
 //!	BOOL			LoadPropKarma( LPCTSTR lpszFileName );
@@ -1088,7 +1088,7 @@ public:
 	BOOL			LoadGiftbox( LPCTSTR lpszFileName );
 	BOOL			LoadPackItem( LPCTSTR lpszFileName );
 	BOOL			LoadPiercingAvail( LPCTSTR lpszFileName );
-	DWORD			GetTextColor( DWORD dwIndex ); 
+	DWORD			GetTextColor( DWORD dwIndex );
 	LPCTSTR			GetText( DWORD dwIndex );
 	LPCTSTR			GetGuildAppell( int nAppell );
 	CCtrl*			GetCtrl( OBJID objid );
@@ -1129,7 +1129,7 @@ public:
 #ifdef __CLIENT
 	BOOL			LoadFilter( LPCTSTR lpszFileName );
 	BOOL			LoadWordToolTip( LPCTSTR lpszFileName );
-	BOOL			LoadHelp( LPCTSTR lpszFileName ); 
+	BOOL			LoadHelp( LPCTSTR lpszFileName );
 	CString			GetHelp( LPCTSTR lpStr );
 	CString			GetWordToolTip( LPCTSTR lpStr );
 	CSfx*			GetSfx( OBJID objid );
@@ -1155,7 +1155,7 @@ public:
 #ifdef __S1108_BACK_END_SYSTEM
 	void			AddMonsterProp( MONSTER_PROP MonsterProp );
 	void			RemoveMonsterProp( char* lpszMonsterName );
-#endif 
+#endif
 
 #if defined( __CLIENT )
 	BOOL LoadQuestDestination( void );
@@ -1173,7 +1173,7 @@ public:
 	BOOL m_bLoadedMoverProp;		//gmbpigsun( 20120719 ) : Required loading element for the character selection window, for __CLIENT
 #endif // __CLIENT
 
-	
+
 };
 
 //sun: 8, // __S8_PK
@@ -1193,7 +1193,7 @@ inline CHAO_PROPENSITY CProject::GetPropensityPenalty( DWORD dwPropensity )
 		if( Propensity.dwPropensityMin <= dwPropensity && dwPropensity <= Propensity.dwPropensityMax )
 			return Propensity;
 	}
-	
+
 	it = m_PKSetting.mapPropensityPenalty.find( 8 );	// If not found, send to the last stage 8 // must exist
 	if( it != m_PKSetting.mapPropensityPenalty.end() )
 		return it->second;
@@ -1218,25 +1218,25 @@ inline MoverProp* CProject::GetMoverProp( LPCTSTR lpszMover )
 	return NULL;
 }
 
-inline CtrlProp* CProject::GetCtrlProp( int nIndex ) 
-{ 
+inline CtrlProp* CProject::GetCtrlProp( int nIndex )
+{
 	VERIFY_RANGE_ASSERT( nIndex, 0, m_aPropCtrl.GetSize(), "GetCtrlProp range_error", NULL );
-	return m_aPropCtrl.GetAt( nIndex ); 
+	return m_aPropCtrl.GetAt( nIndex );
 }
 
-inline SkillProp* CProject::GetSkillProp( int nIndex ) 
-{ 
+inline SkillProp* CProject::GetSkillProp( int nIndex )
+{
 	VERIFY_RANGE( nIndex, 0, m_aPropSkill.GetSize(), "GetSkillProp range_error", NULL );
-	return m_aPropSkill.GetAt( nIndex ); 
+	return m_aPropSkill.GetAt( nIndex );
 }
 
-inline CPtrArray* CProject::GetItemKindAry( int nKind )  
-{ 
-	return &m_itemKindAry[nKind]; 
+inline CPtrArray* CProject::GetItemKindAry( int nKind )
+{
+	return &m_itemKindAry[nKind];
 }
 
-inline MoverProp* CProject::GetMoverProp( int nIndex ) 
-{ 
+inline MoverProp* CProject::GetMoverProp( int nIndex )
+{
 	VERIFY_RANGE( nIndex, 0, m_nMoverPropSize, "GetMoverProp range_error", NULL );
 	return m_pPropMover + nIndex;
 }
@@ -1248,20 +1248,20 @@ inline MoverProp* CProject::GetMoverPropEx( int nIndex )
 	return GetMoverProp( nIndex );
 }
 
-inline DWORD CProject::GetTextColor( DWORD dwIndex ) 
-{ 
+inline DWORD CProject::GetTextColor( DWORD dwIndex )
+{
 	VERIFY_RANGE( (int)( dwIndex ), 0, m_colorText.GetSize(), "GetTextColor range_error", 0xFFFFFFFF );
 	if( m_colorText.GetAt( dwIndex ) == NULL )
 		return 0;
-	return m_colorText.GetAt( dwIndex )->dwColor; 
+	return m_colorText.GetAt( dwIndex )->dwColor;
 }
 
-inline LPCTSTR CProject::GetText( DWORD dwIndex ) 
-{ 
+inline LPCTSTR CProject::GetText( DWORD dwIndex )
+{
 	VERIFY_RANGE( (int)( dwIndex ), 0, m_colorText.GetSize(), "GetText range_error", "error" );
 	if( m_colorText.GetAt( dwIndex ) == NULL )
 		return "";
-	return m_colorText.GetAt( dwIndex )->lpszData; 
+	return m_colorText.GetAt( dwIndex )->lpszData;
 }
 
 inline CMover* CProject::GetUserByID( u_long idPlayer )
@@ -1273,14 +1273,14 @@ inline CMover* CProject::GetUserByID( u_long idPlayer )
 }
 
 inline LPCHARACTER CProject::GetCharacter( LPCTSTR lpStrKey )
-{ 
+{
 	if( lpStrKey[0] == 0 )	return NULL;
-	LPCHARACTER lpCharacter = NULL; 
+	LPCHARACTER lpCharacter = NULL;
 	TCHAR szStrKeyLwr[ 64 ] = { 0, };
 	FLStrcpy( szStrKeyLwr, _countof( szStrKeyLwr ), lpStrKey );
 	FLStrLowercase( szStrKeyLwr, _countof( szStrKeyLwr ) );
-	m_mapCharacter.Lookup( szStrKeyLwr, (void*&)lpCharacter ); 
-	return lpCharacter; 
+	m_mapCharacter.Lookup( szStrKeyLwr, (void*&)lpCharacter );
+	return lpCharacter;
 }
 
 extern CProject prj;

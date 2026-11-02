@@ -6,7 +6,7 @@
 FLItemAction_PK_Penalty & FLItemAction_PK_Penalty::GetInstance()
 {
 	static FLItemAction_PK_Penalty sPK_Penalty;
-	
+
 	return sPK_Penalty;
 }
 

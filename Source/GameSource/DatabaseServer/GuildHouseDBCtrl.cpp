@@ -50,7 +50,7 @@ void CGuildHouseDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletio
 
 		case GUILDHOUSE_DEFAULT_PACKET:
 			RunDefaultPacket( ar, dwCompletionKey );
-			break;	
+			break;
 
 		case GUILDHOUSE_SAVE_RESTPOINT:
 			DWORD dwPlayerId; int nRestPoint; time_t tLogOut;
@@ -98,7 +98,7 @@ void CGuildHouseDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletio
 }
 
 void CGuildHouseDBCtrl::OnTimer()
-{ 
+{
 	GuildHouseMng->ProcessExpired();
 
 #ifdef __GUILD_HOUSE_MIDDLE
@@ -120,7 +120,7 @@ void CGuildHouseDBCtrl::CreateGuildHouse( CAr & ar, DPID dpId )
 {
 	DWORD dwPlayerId, dwGuildId;
 	ar >> dwPlayerId >> dwGuildId;
-	
+
 	CQuery* pQuery = GetQueryObject();
 
 	BEFORESENDDUAL( arCreate, PACKETTYPE_GUILDHOUSE_BUY, DPID_UNKNOWN, DPID_UNKNOWN );
@@ -156,7 +156,7 @@ void CGuildHouseDBCtrl::RemoveGuildHouse( DWORD dwGuildId )
 {
 	if( GetQueryObject()->Execute( "usp_GuildHouse_Delete '%02d', '%06d'", g_appInfo.dwSys, dwGuildId ) )
 		GuildHouseMng->RemoveGuildHouse( dwGuildId );
-	
+
 	BEFORESENDDUAL( arOut, PACKETTYPE_GUILDHOUSE_REMOVE, DPID_UNKNOWN, DPID_UNKNOWN );
 	arOut << dwGuildId;
 	SEND( arOut, CDPTrans::GetInstance(), DPID_ALLPLAYERS );
@@ -200,10 +200,10 @@ BOOL CGuildHouseDBCtrl::ExcuteQuery( DWORD dwGuildId, CGuildHouseBase* pGuildHou
 	{
 		case GUILDHOUSE_PCKTTYPE_LISTUP:
 			if( GetQueryObject()->Execute( "usp_GuildFurniture_Insert '%02d', '%06d', %d, %d, %d, %d,\
-											%f, %f, %f, %f", 
-											g_appInfo.dwSys, dwGuildId,	GuildHouseMng->GetSeqNum() + 1, gfi.dwItemId, gfi.tKeepTime, static_cast<int>( gfi.bSetup ), 
+											%f, %f, %f, %f",
+											g_appInfo.dwSys, dwGuildId,	GuildHouseMng->GetSeqNum() + 1, gfi.dwItemId, gfi.tKeepTime, static_cast<int>( gfi.bSetup ),
 											gfi.vPos.x, gfi.vPos.y, gfi.vPos.z, gfi.fAngle ) )
-			{		
+			{
 				gfi.nSeqNum = GuildHouseMng->AddSeqNum();
 				return TRUE;
 			}
@@ -215,7 +215,7 @@ BOOL CGuildHouseDBCtrl::ExcuteQuery( DWORD dwGuildId, CGuildHouseBase* pGuildHou
 				return FALSE;
 			gfi.nSeqNum = pGuildHouse->GetFurnitureInfo( nIndex ).nSeqNum;
 			return GetQueryObject()->Execute( "usp_GuildFurniture_Delete '%02d', '%06d', %d", g_appInfo.dwSys, dwGuildId, gfi.nSeqNum );
-		
+
 		case GUILDHOUSE_PCKTTYPE_SETUP:
 		case GUILDHOUSE_PCKTTYPE_REMOVE:
 		case GUILDHOUSE_PCKTTYPE_RESET:
@@ -223,9 +223,9 @@ BOOL CGuildHouseDBCtrl::ExcuteQuery( DWORD dwGuildId, CGuildHouseBase* pGuildHou
 				return FALSE;
 			gfi.nSeqNum = pGuildHouse->GetFurnitureInfo( nIndex ).nSeqNum;
 			return GetQueryObject()->Execute(  "usp_GuildFurniture_Update '%02d', '%06d', %d, %d, %d, \
-												%f, %f, %f, %f, %d", 
-												g_appInfo.dwSys, dwGuildId, gfi.nSeqNum, gfi.dwItemId, static_cast<int>( gfi.bSetup ), 
-												gfi.vPos.x, gfi.vPos.y, gfi.vPos.z, gfi.fAngle, gfi.tKeepTime );	
+												%f, %f, %f, %f, %d",
+												g_appInfo.dwSys, dwGuildId, gfi.nSeqNum, gfi.dwItemId, static_cast<int>( gfi.bSetup ),
+												gfi.vPos.x, gfi.vPos.y, gfi.vPos.z, gfi.fAngle, gfi.tKeepTime );
 
 		case GUILDHOUSE_PCKTTYPE_UPKEEP:
 			return GetQueryObject()->Execute( "usp_GuildHouse_Update '%02d', '%06d', %d", g_appInfo.dwSys, dwGuildId, gfi.tKeepTime );

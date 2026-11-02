@@ -1,4 +1,4 @@
-#ifndef __NEUZAPP_H 
+#ifndef __NEUZAPP_H
 #define __NEUZAPP_H
 
 #define WM_LOGOUT ( WM_USER + 10 )
@@ -28,15 +28,15 @@ struct LOGIN_STEP_INFO
 {
 	LPCTSTR		pszAccount;			// account
 	LPCTSTR		pszPassword;		// password
-	DWORD		dwID;				// pServerDesc->dwID server number 
-	int			nCount;				// 
+	DWORD		dwID;				// pServerDesc->dwID server number
+	int			nCount;				//
 };
 
 #include "NeuzEnemy.h"
 
 
 
-class CNeuzApp : public CD3DApplication 
+class CNeuzApp : public CD3DApplication
 {
 public:
 	CNeuzApp();
@@ -51,7 +51,7 @@ public:
 	CNeuzEnemy				m_NeuzEnemy;
 	DWORD					m_dwTimeReSkillPoint;
 	BOOL					m_bQuit;
-	CTimer					m_timerQuit;//.Set( SEC( 1 ) );	
+	CTimer					m_timerQuit;//.Set( SEC( 1 ) );
 	CTexturePack			m_texQuestEmoticon;
 	C2DRender				m_2DRender;
 	HCURSOR					m_ahCursor[ 20 ];
@@ -103,12 +103,12 @@ public:
 	char					m_strTagMessage[ 20 ][ 256 ];
 	DWORD					m_dwPingTime;
 	short					m_nPingCount;
-	BYTE					m_cbAccountFlag;	// 18+, inter-school competition, 24-hour play flag 
+	BYTE					m_cbAccountFlag;	// 18+, inter-school competition, 24-hour play flag
 	DWORD					m_dwCurTick;
 	DWORD					m_dwTimeLeft;		// Remaining time available to play (for Thailand)
 	UINT					m_nLeftTimeNotifyStatus;
 	u_long					m_uIdofMulti;
-	BOOL					m_b18Server;		
+	BOOL					m_b18Server;
 	HANDLE					m_hThread;
 	DWORD					m_dwSummonPartyData;
 	OBJID					m_dwSummonPartyObjid;
@@ -132,7 +132,7 @@ public:
 	CString					m_strNewPasswordNumber;
 
 #endif // PASSWORD_RESET_2ND
-	
+
 
 	int						m_certifySiteValue;				// Japan authentication channel selection
 
@@ -154,7 +154,7 @@ public:
 
 	CTexture				m_TextureAngelGauge[2];		//sun: 8th Angel summon Neuz, World, Trans
 	TCHAR					m_szWhisperName[MAX_NAME];			// Name to send a whisper to
-	
+
 //sun: 12, Monster spawn Neuz, World
 	D3DXVECTOR3				m_vCursorPos;
 	FLItemElem*				m_pCreateMonItem;
@@ -173,11 +173,11 @@ public:
 	D3DXHANDLE				m_hvFog;
 	D3DXHANDLE				m_hvEye;
 	D3DXHANDLE				m_hvDiffuse;
-	D3DXHANDLE				m_hvSpecual;	
+	D3DXHANDLE				m_hvSpecual;
 	D3DXHANDLE				m_hvAmbient;
-	
+
 	LPDIRECT3DTEXTURE9		m_pEnvTex;
-#endif //__YENV	
+#endif //__YENV
 
 	CWndBase* pOldModalWindow;
 
@@ -192,9 +192,9 @@ protected:
 	HRESULT		InvalidateDeviceObjects();
 	HRESULT		DeleteDeviceObjects();
 	HRESULT		FinalCleanup();
-	HRESULT		Render(); 
+	HRESULT		Render();
 	HRESULT		FrameMove();
-	HRESULT		ConfirmDevice( D3DCAPS9* pCaps, DWORD dwBehavior, 
+	HRESULT		ConfirmDevice( D3DCAPS9* pCaps, DWORD dwBehavior,
 								D3DFORMAT adapterFormat, D3DFORMAT backBufferFormat );
 	void		NotifyLeftTime();
 	void		NotifyLeftMinute( UINT type, int nMin );
@@ -212,14 +212,14 @@ public:
 
 	LRESULT		MsgProc( HWND hWnd, UINT msg, WPARAM wParam, LPARAM lParam );
 	void		SetLeftTime( long lTimeLeft );
-	HRESULT		CaptureBitmap();	   
+	HRESULT		CaptureBitmap();
 
 	void		SetAccountInfo( LPCTSTR lpszAccount, LPCTSTR lpszpw, LPCTSTR lpszSessionPwd = "", bool bEncrypt = true );
 
 	void		GetDeleteKey( LPCTSTR szNo, TCHAR* deleteKey, const size_t lenDeleteKey );
 	BOOL		LoadOption();
 	BOOL		KillWindow( int wParam );
-	void		BeginLoadThread();	
+	void		BeginLoadThread();
 	void		WaitLoading();
 	void		FinalLoaing( );			//gmpbigsun( 20120703 ) : Final loading task!
 

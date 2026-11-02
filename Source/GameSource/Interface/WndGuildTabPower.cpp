@@ -2,22 +2,22 @@
 #include "StdAfx.h"
 #include "WndGuildTabPower.h"
 
-CWndGuildTabPower::CWndGuildTabPower() 
-{ 
+CWndGuildTabPower::CWndGuildTabPower()
+{
 	m_bChanedCheckBox = FALSE;
-} 
+}
 
-CWndGuildTabPower::~CWndGuildTabPower() 
-{ 
-} 
+CWndGuildTabPower::~CWndGuildTabPower()
+{
+}
 
-void CWndGuildTabPower::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
+void CWndGuildTabPower::OnDraw( C2DRender* p2DRender )
+{
+}
 
-void CWndGuildTabPower::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndGuildTabPower::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
 	UpdateData();
@@ -29,25 +29,25 @@ void CWndGuildTabPower::OnInitialUpdate()
 	Move( point );
 	MoveParentCenter();
 
-	//Button disabled initially 
+	//Button disabled initially
 	CWndButton* pWndBtnOK = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 	pWndBtnOK->EnableWindow(m_bChanedCheckBox);
-} 
+}
 
-BOOL CWndGuildTabPower::Initialize( CWndBase* pWndParent, DWORD ) 
-{ 
+BOOL CWndGuildTabPower::Initialize( CWndBase* pWndParent, DWORD )
+{
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD_TAPPOWER, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndGuildTabPower::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndGuildTabPower::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 
-void CWndGuildTabPower::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
+void CWndGuildTabPower::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
 
 void CWndGuildTabPower::UpdateData()
 {
@@ -76,27 +76,27 @@ void CWndGuildTabPower::EnableButton(BOOL bEnable)
 	pWndCheck->EnableWindow(bEnable);
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK9);
 	pWndCheck->EnableWindow(bEnable);
-	
+
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK2);
 	pWndCheck->EnableWindow(bEnable);
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK10);
 	pWndCheck->EnableWindow(bEnable);
-	
+
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK3);
 	pWndCheck->EnableWindow(bEnable);
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK11);
 	pWndCheck->EnableWindow(bEnable);
-		
+
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK4);
 	pWndCheck->EnableWindow(bEnable);
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK12);
 	pWndCheck->EnableWindow(bEnable);
-	
+
 	// Button part
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
 	pWndCheck->EnableWindow(bEnable);
-	
-	//Lock the cancel button for now 
+
+	//Lock the cancel button for now
 	pWndCheck = (CWndButton*)GetDlgItem(WIDC_BUTTON11);
 	pWndCheck->EnableWindow(FALSE);
 }
@@ -162,23 +162,23 @@ void CWndGuildTabPower::SetData(DWORD dwPower[])
 	}
 }
 
-BOOL CWndGuildTabPower::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndGuildTabPower::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	CGuild* pGuild = g_pPlayer->GetGuild();
-	
+
 	if( !pGuild )
 		return FALSE;
-	
+
 	CGuildMember* pGuildMember = pGuild->GetMember(g_pPlayer->m_idPlayer);
-	
+
 	if( !pGuildMember )
 		return FALSE;
-	
+
 	if(	pGuildMember->m_nMemberLv != GUD_MASTER )
 		return FALSE;
 
-	static BOOL bChanged = FALSE;		//Request only when something changed 
-	
+	static BOOL bChanged = FALSE;		//Request only when something changed
+
 	//Kingpin
 	if( nID == WIDC_CHECK1 )
 	{
@@ -186,15 +186,15 @@ BOOL CWndGuildTabPower::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 		pWndCheck->GetCheck() ? m_adwPower[GUD_KINGPIN] |= PF_GUILDHOUSE_FURNITURE : m_adwPower[GUD_KINGPIN] &= (~PF_GUILDHOUSE_FURNITURE);
 		bChanged = TRUE;
 	}
-	
+
 	if( nID == WIDC_CHECK9 )
 	{
 		CWndButton* pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK9);
 		pWndCheck->GetCheck() ? m_adwPower[GUD_KINGPIN] |= PF_GUILDHOUSE_UPKEEP : m_adwPower[GUD_KINGPIN] &= (~PF_GUILDHOUSE_UPKEEP);
 		bChanged = TRUE;
 	}
-	
-	
+
+
 	//GA_LEADER
 	if( nID == WIDC_CHECK2 )
 	{
@@ -202,14 +202,14 @@ BOOL CWndGuildTabPower::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 		pWndCheck->GetCheck() ? m_adwPower[GUD_CAPTAIN] |= PF_GUILDHOUSE_FURNITURE : m_adwPower[GUD_CAPTAIN] &= (~PF_GUILDHOUSE_FURNITURE);
 		bChanged = TRUE;
 	}
-	
+
 	if( nID == WIDC_CHECK10 )
 	{
 		CWndButton* pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK10);
 		pWndCheck->GetCheck() ? m_adwPower[GUD_CAPTAIN] |= PF_GUILDHOUSE_UPKEEP : m_adwPower[GUD_CAPTAIN] &= (~PF_GUILDHOUSE_UPKEEP);
 		bChanged = TRUE;
 	}
-	
+
 	//GA_SUPPORTER
 	if( nID == WIDC_CHECK3 )
 	{
@@ -217,15 +217,15 @@ BOOL CWndGuildTabPower::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 		pWndCheck->GetCheck() ? m_adwPower[GUD_SUPPORTER] |= PF_GUILDHOUSE_FURNITURE : m_adwPower[GUD_SUPPORTER] &= (~PF_GUILDHOUSE_FURNITURE);
 		bChanged = TRUE;
 	}
-	
+
 	if( nID == WIDC_CHECK11 )
 	{
 		CWndButton* pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK11);
 		pWndCheck->GetCheck() ? m_adwPower[GUD_SUPPORTER] |= PF_GUILDHOUSE_UPKEEP : m_adwPower[GUD_SUPPORTER] &= (~PF_GUILDHOUSE_UPKEEP);
 		bChanged = TRUE;
 	}
-	
-	
+
+
 	//GA_ROOKIE
 	if( nID == WIDC_CHECK4 )
 	{
@@ -233,14 +233,14 @@ BOOL CWndGuildTabPower::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 		pWndCheck->GetCheck() ? m_adwPower[GUD_ROOKIE] |= PF_GUILDHOUSE_FURNITURE : m_adwPower[GUD_ROOKIE] &= (~PF_GUILDHOUSE_FURNITURE);
 		bChanged = TRUE;
 	}
-	
+
 	if( nID == WIDC_CHECK12 )
 	{
 		CWndButton* pWndCheck = (CWndButton*)GetDlgItem(WIDC_CHECK12);
 		pWndCheck->GetCheck() ? m_adwPower[GUD_ROOKIE] |= PF_GUILDHOUSE_UPKEEP : m_adwPower[GUD_ROOKIE] &= (~PF_GUILDHOUSE_UPKEEP);
 		bChanged = TRUE;
 	}
-	
+
 
 	 if( WIDC_BUTTON1 == nID && bChanged )	// Send
 	{
@@ -253,6 +253,6 @@ BOOL CWndGuildTabPower::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 	{
 		pWndBtnOK->EnableWindow( bChanged );
 	}
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

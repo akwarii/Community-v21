@@ -28,7 +28,7 @@ CCampusDBCtrl::~CCampusDBCtrl()
 void CCampusDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey )
 {
 	CAr ar( pov->lpBuf, pov->uBufSize );
-	
+
 	switch( pov->nQueryMode )
 	{
 	case CAMPUS_LOAD:
@@ -74,11 +74,11 @@ void CCampusDBCtrl::LoadAllCampus()
 {
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0, };
-	
+
 	FLSPrintf( szQuery, _countof( szQuery ), "usp_Campus_Load @serverindex = '%02d'", g_appInfo.dwSys );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
-	
+
 	while( pQuery->Fetch() )
 	{
 		CCampus* pCampus = new CCampus;
@@ -89,7 +89,7 @@ void CCampusDBCtrl::LoadAllCampus()
 			SAFE_DELETE( pCampus );
 		}
 	}
-	
+
 	FLSPrintf( szQuery, _countof( szQuery ), "usp_CampusMember_Load @serverindex = '%02d'", g_appInfo.dwSys );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{
@@ -97,7 +97,7 @@ void CCampusDBCtrl::LoadAllCampus()
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 		return;
 	}
-	
+
 	u_long idCampus;
 	while( pQuery->Fetch() )
 	{
@@ -276,7 +276,7 @@ void CCampusDBCtrl::UpdateCampusPoint( CAr & ar )
 	BOOL bAdd;
 	char chState;
 	ar >> idPlayer >> nCampusPoint >> bAdd >> chState;
-	
+
 	int nPrevPoint, nCurrPoint;
 	nPrevPoint = nCurrPoint = 0;
 	if( bAdd )
@@ -303,7 +303,7 @@ void CCampusDBCtrl::InsertCampus( u_long idCampus )
 {
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0, };
-	
+
 	FLSPrintf( szQuery, _countof( szQuery ), "usp_Campus_Insert @idCampus = %d, @serverindex = '%02d'", idCampus, g_appInfo.dwSys );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -313,7 +313,7 @@ void CCampusDBCtrl::DeleteCampus( u_long idCampus )
 {
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0, };
-	
+
 	FLSPrintf( szQuery, _countof( szQuery ), "usp_Campus_Delete @idCampus = %d, @serverindex = '%02d'", idCampus, g_appInfo.dwSys );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -323,8 +323,8 @@ void CCampusDBCtrl::InsertCampusMember( u_long idCampus, u_long idPlayer, int nM
 {
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0, };
-	
-	FLSPrintf( szQuery, _countof( szQuery ), "usp_CampusMember_Insert @idCampus = %d, @serverindex = '%02d', @m_idPlayer = '%07d', @nMemberLv = %d", 
+
+	FLSPrintf( szQuery, _countof( szQuery ), "usp_CampusMember_Insert @idCampus = %d, @serverindex = '%02d', @m_idPlayer = '%07d', @nMemberLv = %d",
 		idCampus, g_appInfo.dwSys, idPlayer, nMemberLv );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -334,8 +334,8 @@ void CCampusDBCtrl::DeleteCampusMember( u_long idPlayer, int nMemberLv )
 {
 	CQuery* pQuery = GetQueryObject();
 	char szQuery[MAX_QUERY_SIZE] = {0, };
-	
-	FLSPrintf( szQuery, _countof( szQuery ), "usp_CampusMember_Delete  @serverindex = '%02d', @m_idPlayer = '%07d', @nMemberLv = %d", 
+
+	FLSPrintf( szQuery, _countof( szQuery ), "usp_CampusMember_Delete  @serverindex = '%02d', @m_idPlayer = '%07d', @nMemberLv = %d",
 		g_appInfo.dwSys, idPlayer, nMemberLv );
 	if( pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -368,14 +368,14 @@ int CCampusDBCtrl::UpdateCampusPoint( u_long idPlayer, int nCampusPoint )
 
 	if( pQuery->Fetch() )
 		nTotalPoint = pQuery->GetInt( "m_nCampusPoint" );
-	
+
 	return nTotalPoint;
 }
 
 void CCampusDBCtrl::UpdateCampusId( u_long idPlayer, u_long idCampus )
 {
 	CQuery* pQuery = GetQueryObject();
-	
+
 	//////////////////////////////////////////////////////////////////////////
 	// BEGIN110119
 
@@ -388,7 +388,7 @@ void CCampusDBCtrl::UpdateCampusId( u_long idPlayer, u_long idCampus )
 	g_DbManager.DBQryCharacter( pQuery, &tCharacter );
 
 // 	{ WriteLog( "%s, %d\t%s", __FILE__, __LINE__, szQuery ); return; }
-	
+
 	// END110119
 	//////////////////////////////////////////////////////////////////////////
 }
@@ -397,7 +397,7 @@ void CCampusDBCtrl::LogUpdateCampusMember( u_long idCampus, u_long idMaster, u_l
 {
 	char szQuery[MAX_QUERY_SIZE] = {0, };
 
-	FLSPrintf( szQuery, _countof( szQuery ), "usp_CampusLog_Insert  @m_idMaster = '%07d', @serverindex = '%02d', @idCampus = %d, @m_idPupil = '%07d', @chState = '%c'", 
+	FLSPrintf( szQuery, _countof( szQuery ), "usp_CampusLog_Insert  @m_idMaster = '%07d', @serverindex = '%02d', @idCampus = %d, @m_idPupil = '%07d', @chState = '%c'",
 		idMaster, g_appInfo.dwSys, idCampus, idPupil, chState );
 	if( m_pLogQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -407,7 +407,7 @@ void CCampusDBCtrl::LogUpdateCampusPoint( u_long idPlayer, int nPrevPoint, int n
 {
 	char szQuery[MAX_QUERY_SIZE] = {0, };
 
-	FLSPrintf( szQuery, _countof( szQuery ), "usp_CampusPointLog_Insert  @m_idPlayer = '%07d', @serverindex = '%02d', @chState = '%c', @nPrevPoint = %0d, @nCurrPoint = %d", 
+	FLSPrintf( szQuery, _countof( szQuery ), "usp_CampusPointLog_Insert  @m_idPlayer = '%07d', @serverindex = '%02d', @chState = '%c', @nPrevPoint = %0d, @nCurrPoint = %d",
 		idPlayer, g_appInfo.dwSys, chState, nPrevPoint, nCurrPoint );
 	if( m_pLogQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -444,6 +444,6 @@ int CCampusHelper::GetMaxPupilNum( int nCampusPoint )
 		return 2;
 	else if( nCampusPoint >= MIN_LV3_POINT )
 		return 3;
-	
+
 	return 0;
 }

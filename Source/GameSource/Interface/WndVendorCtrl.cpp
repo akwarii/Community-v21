@@ -38,7 +38,7 @@ void CWndVendorCtrl::OnInitialUpdate( void )
 {
 	CRect rect	= GetWindowRect();
 	rect.left	= rect.right - 15;
-	
+
 	m_pTex = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME,g_xFlyffConfig->GetMainLanguage(), "WndPosMark.tga" ), 0xffff00ff );
 }
 
@@ -46,11 +46,11 @@ void CWndVendorCtrl::OnInitialUpdate( void )
 CString CWndVendorCtrl::GetNumberFormatSelling( LPCTSTR szNumber )
 {
 	FLASSERT( szNumber );
-	
+
 	CString str;
 	int nCommaCount = 0;
-	
-	int nLength = lstrlen( szNumber );	
+
+	int nLength = lstrlen( szNumber );
 	str.Insert(0, prj.GetText( TID_GAME_SELLING_COST_0 ) );
 	for( int i=nLength-1; i>=0; --i)
 	{
@@ -79,10 +79,10 @@ void CWndVendorCtrl::OnDrawItemInfo( C2DRender* p2DRender, FLItemElem* pItemElem
 	{
 		strItem.Format( "%s", (LPCTSTR)( pItemElem->GetName() ) );
 	}
-	
+
 	int nLen	= strItem.GetLength();
 	CSize size	= p2DRender->m_pFont->GetTextExtent( strItem );
-	
+
 	if( size.cx > MAX_VENDOR_ITEM_TEXT_EXTENT )
 	{
 		CString str, strOld;
@@ -107,7 +107,7 @@ void CWndVendorCtrl::OnDrawItemInfo( C2DRender* p2DRender, FLItemElem* pItemElem
 	}
 /*
 	// If the item name is too long, truncate it with ...
-	if( strItem.GetLength() > 18 ) 
+	if( strItem.GetLength() > 18 )
 	{
 		int	nReduceCount = 0;
 
@@ -123,7 +123,7 @@ void CWndVendorCtrl::OnDrawItemInfo( C2DRender* p2DRender, FLItemElem* pItemElem
 	}
 */
 	p2DRender->TextOut( nX + 50, nY + 3, strItem, m_dwColor );
-	
+
 	char szCost[1024] = { NULL, };
 	DWORD dwCostTem = pItemElem->m_nCost;
 	FLIntToString( dwCostTem, szCost, _countof( szCost ), 10 );
@@ -131,7 +131,7 @@ void CWndVendorCtrl::OnDrawItemInfo( C2DRender* p2DRender, FLItemElem* pItemElem
 		strItem = GetNumberFormatSelling(szCost);
 	else
 		strItem = GetNumberFormatEx(szCost);
-	
+
 	DWORD dwCostColor = m_dwColor;
 	if( dwCostTem >= 1000000000 ) // 1 billion
 		dwCostColor = 0xff990099;
@@ -143,7 +143,7 @@ void CWndVendorCtrl::OnDrawItemInfo( C2DRender* p2DRender, FLItemElem* pItemElem
 		dwCostColor = 0xff3333FF;
 	else if( dwCostTem >= 100000 ) // 100 thousand
 		dwCostColor = 0xff009900;
-	
+
 	p2DRender->TextOut( nX + 50, nY + 17, strItem, dwCostColor );
 }
 
@@ -151,7 +151,7 @@ void CWndVendorCtrl::OnDraw( C2DRender* p2DRender )
 {
 	if( m_pMover == NULL )
 		return;
-	
+
 	CRect rect	= GetClientRect();
 	int nWidth	= rect.Width() / 32;
 	int nHeight		= rect.Height() / 32;
@@ -162,7 +162,7 @@ void CWndVendorCtrl::OnDraw( C2DRender* p2DRender )
 	{
 		int x	= i % 2;
 		int y	= i / 2;
-		
+
 		int nX;
 		int nY = y * 32 + 8 + y * 4;
 		if( x == 0 )
@@ -182,7 +182,7 @@ void CWndVendorCtrl::OnDraw( C2DRender* p2DRender )
 					m_pTex->Render( p2DRender, ptx );		// Draw item border
 				}
 			}
-		}			
+		}
 		FLItemBase* pItemBase = GetItem( i );
 		if( pItemBase )
 		{
@@ -199,9 +199,9 @@ void CWndVendorCtrl::OnDraw( C2DRender* p2DRender )
 				g_WndMng.PutToolTipItemAndSubToolTip( pItemBase, point2, &rectHittest, APP_VENDOR );
 			}
 
-			// Item icon 
+			// Item icon
 			if( ((FLItemElem*)pItemBase)->IsFlag( FLItemElem::expired ) )
-				pItemBase->GetTexture()->Render2( p2DRender, CPoint( nX, nY ), D3DCOLOR_XRGB( 255, 100, 100 ) );					
+				pItemBase->GetTexture()->Render2( p2DRender, CPoint( nX, nY ), D3DCOLOR_XRGB( 255, 100, 100 ) );
 			else
 				pItemBase->GetTexture()->Render2( p2DRender, CPoint( nX, nY ), D3DCOLOR_XRGB( 255, 255, 255 ), fScal, fScal );
 
@@ -249,16 +249,16 @@ BOOL CWndVendorCtrl::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 //sun: 8, // __S8_VENDOR_REVISION
 				int x	= i % 2;
 				int y	= i / 2;
-				
+
 				int nX;
 				int nY = y * 32 + 8 + y * 4;
 				if( x == 0 )
-					nX = x * 32 + 15;			
+					nX = x * 32 + 15;
 				else
 					nX = 235;
-				
+
 				rect.SetRect( nX, nY, nX + 180, nY + 32 );
-				
+
 				if( rect.PtInRect( point ) && GetItem( i ) == NULL )
 				{
 					pShortcut->m_dwData		= i + 100;
@@ -431,7 +431,7 @@ int CWndVendorCtrl::HitTest( CPoint point )
 //sun: 8, // __S8_VENDOR_REVISION
 		int x	= i % 2;
 		int y	= i / 2;
-		
+
 		int nX;
 		int nY = y * 32 + 8 + y * 4;
 		if( x == 0 )
@@ -439,10 +439,9 @@ int CWndVendorCtrl::HitTest( CPoint point )
 		else
 			nX = 235;
 		rect.SetRect( nX, nY, nX + 32, nY + 32 );
-		
+
 		if( rect.PtInRect( point ) )
 			return i;
 	}
 	return -1;
 }
-

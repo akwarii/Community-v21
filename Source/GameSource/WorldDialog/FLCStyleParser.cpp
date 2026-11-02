@@ -6,7 +6,7 @@
 #include <ctype.h>
 
 
-FLCStyleReader::FLCStyleReader( const char * pBuffer, const size_t uBufferSize ) 
+FLCStyleReader::FLCStyleReader( const char * pBuffer, const size_t uBufferSize )
 : m_pBuffer( NULL ), m_uBufferSize( 0 ), m_uCurser( 0 ), m_uLine( 1 )
 {
 	m_szPath[ 0 ]		= '\0';
@@ -19,7 +19,7 @@ FLCStyleReader::FLCStyleReader( const char * pBuffer, const size_t uBufferSize )
 	m_uBufferSize		= uBufferSize;
 }
 
-FLCStyleReader::FLCStyleReader( const char * szFileName ) 
+FLCStyleReader::FLCStyleReader( const char * szFileName )
 : m_pBuffer( NULL ), m_uBufferSize( 0 ), m_uCurser( 0 ), m_uLine( 1 )
 {
 	m_szPath[ 0 ]		= '\0';
@@ -36,7 +36,7 @@ FLCStyleReader::FLCStyleReader( const char * szFileName )
 
 	const long r		= ::_filelength( ::_fileno( fp ) );
 	if( r == -1 )
-		return; 
+		return;
 
 	const size_t uBufferSize = static_cast< size_t >( r );
 	m_pBuffer			= new char[ uBufferSize ];
@@ -60,7 +60,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 	if( m_pBuffer == NULL )
 	{
 		out			= FLToken();
-		FLERROR_LOG( PROGRAM_NAME, "[ NULL BUFFER ]" );	
+		FLERROR_LOG( PROGRAM_NAME, "[ NULL BUFFER ]" );
 		DEBUG_BREAK;
 		return false;
 	}
@@ -146,7 +146,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 
 				if( bFindEnd == FALSE )
 				{
-					FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : End of /* comment not found ]", m_szPath, uBeginLine );	
+					FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : End of /* comment not found ]", m_szPath, uBeginLine );
 					DEBUG_BREAK;
 					return false;
 				}
@@ -164,7 +164,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 			{
 				if( m_pBuffer[ m_uCurser ] == '\n ')
 				{
-					FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : Newline character not allowed within a string. ]", m_szPath, m_uLine );	
+					FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : Newline character not allowed within a string. ]", m_szPath, m_uLine );
 					DEBUG_BREAK;
 					return false;
 				}
@@ -185,7 +185,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 				++m_uCurser;
 			}
 
-			FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : String end mark not found. ]", m_szPath, m_uLine );	
+			FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : String end mark not found. ]", m_szPath, m_uLine );
 			DEBUG_BREAK;
 			return false;
 		}
@@ -221,7 +221,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 
 			if( m_uCurser + 1 < m_uBufferSize )
 			{
-				if( m_pBuffer[ m_uCurser ] == '0' && m_pBuffer[ m_uCurser + 1 ] == 'x' ) 
+				if( m_pBuffer[ m_uCurser ] == '0' && m_pBuffer[ m_uCurser + 1 ] == 'x' )
 				{
 					m_uCurser += 2;
 					bHex		= true;
@@ -230,7 +230,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 
 			if( ::isdigit( m_pBuffer[ m_uCurser ] ) == 0 )
 			{
-				FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : Not a HEX value]", m_szPath, m_uLine );	
+				FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : Not a HEX value]", m_szPath, m_uLine );
 				DEBUG_BREAK;
 				return false;
 			}
@@ -242,7 +242,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 					++m_uCurser;
 					continue;
 				}
-	
+
 				if( m_uCurser == uStart )
 					break;
 
@@ -272,7 +272,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 		{
 			if( m_uCurser + 1 < m_uBufferSize )
 			{
-				if( ( m_pBuffer[ m_uCurser ] == '|' && m_pBuffer[ m_uCurser + 1 ] == '|' ) 
+				if( ( m_pBuffer[ m_uCurser ] == '|' && m_pBuffer[ m_uCurser + 1 ] == '|' )
 					|| ( m_pBuffer[ m_uCurser ] == '&' && m_pBuffer[ m_uCurser + 1 ] == '&' )
 					|| ( m_pBuffer[ m_uCurser ] == '=' && m_pBuffer[ m_uCurser + 1 ] == '=' )
 					|| ( m_pBuffer[ m_uCurser ] == '<' && m_pBuffer[ m_uCurser + 1 ] == '=' )
@@ -290,7 +290,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 			return true;
 		}
 
-		FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : Unusable character (%c). ]", m_szPath, m_uLine, c );	
+		FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : Unusable character (%c). ]", m_szPath, m_uLine, c );
 		DEBUG_BREAK;
 		return false;
 	}
@@ -322,13 +322,13 @@ bool FLCStyleReader::Load( vector< FLToken > & out )
 	return true;
 }
 
-FLCStyleReader::FLToken 
+FLCStyleReader::FLToken
 FLCStyleReader::PopToken( vector< FLToken >::const_iterator & it, vector< FLToken >::const_iterator & it_end )
 {
 	return ( it != it_end ) ? *it++ : FLToken();
 }
 
-FLCStyleReader::FLToken 
+FLCStyleReader::FLToken
 FLCStyleReader::GetToken( vector< FLToken >::const_iterator & it, vector< FLToken >::const_iterator & it_end )
 {
 	return ( it != it_end ) ? *it : FLToken();
@@ -338,4 +338,3 @@ const char * FLCStyleReader::GetPath() const
 {
 	return m_szPath;
 }
-

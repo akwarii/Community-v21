@@ -16,7 +16,7 @@ typedef struct tagCLIENTMSG
 
 class CClientMsg : public CPtrArray
 {
-	struct Image 
+	struct Image
 	{
 		COLORREF    m_RGB;
 		CString     m_string;
@@ -24,10 +24,10 @@ class CClientMsg : public CPtrArray
 		int         m_nEffectCnt;
 		int         m_nEffectAdd;
 		BOOL        m_bEffect;
-		//CDibBitmap* m_pDibBitmap; 
-		//LPVOID m_pDibBitmap; 
+		//CDibBitmap* m_pDibBitmap;
+		//LPVOID m_pDibBitmap;
 	};
-	CTimer m_timer; 
+	CTimer m_timer;
 	CRect  m_rectPage;
 	int    m_nLinePos;
 	int    m_nLineSpace;
@@ -39,7 +39,7 @@ public:
 
 	CPtrArray m_textArray;
 
-	CClientMsg(); 
+	CClientMsg();
 	~CClientMsg();
 
 	void Render( CPoint point, C2DRender* p2DRender );
@@ -51,13 +51,12 @@ public:
 	void SetLineNum(C2DRender* p2DRender,int nLineNum);
 	void AddMessage( LPCTSTR lpszMessage, DWORD RGB, BOOL bEffect = FALSE );
 
-    // Initializing and destroying device-dependent objects
-    HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
-    HRESULT DeleteDeviceObjects();
-    HRESULT RestoreDeviceObjects();
-    HRESULT InvalidateDeviceObjects();
+	// Initializing and destroying device-dependent objects
+	HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
+	HRESULT DeleteDeviceObjects();
+	HRESULT RestoreDeviceObjects();
+	HRESULT InvalidateDeviceObjects();
 };
 extern CClientMsg g_ClientMsg;
 
 #endif
-

@@ -34,4 +34,3 @@ class FLItemMergeManager
 
 
 #endif // __FLITEMMERGEMANAGER_H__
-

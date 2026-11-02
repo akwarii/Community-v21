@@ -4,10 +4,10 @@
 #pragma once
 
 typedef	struct	_T_FILE_INFO
-{	
+{
 	DWORD		dwFileSize;					// Size
 	__int64		n64FileTime;				// Modify Time
-	TCHAR		szFullFileName[MAX_PATH];	// Path	
+	TCHAR		szFullFileName[MAX_PATH];	// Path
 	BYTE		byCompare;
 
 } T_FILE_INFO, *PT_FILE_INFO;

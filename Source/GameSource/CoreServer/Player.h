@@ -6,10 +6,10 @@
 #include <memory/FLMemPooler.h>
 #include <rtmessenger.h>
 
-enum TAG_RESULT 
+enum TAG_RESULT
 {
-	TAG_NOTFRIEND, 
-	TAG_BLOCKED, 
+	TAG_NOTFRIEND,
+	TAG_BLOCKED,
 	TAG_OK
 };
 
@@ -26,7 +26,7 @@ public:
 	CHAR			lpAddr[16];					// ip
 	CHAR			lpszAccount[MAX_ACCOUNT];	// account
 	CRTMessenger	m_RTMessenger;
-	u_long			m_uPartyId;	
+	u_long			m_uPartyId;
 	u_long			m_idGuild;
 	u_long			m_idWar;
 	u_long			m_uIdofMulti;
@@ -57,7 +57,7 @@ public:
 	std::map< DWORD, CPlayer*>	m_players;			// serial value key
 	ULONG2PTR				m_ulong2;			// player id key
 	std::set<u_long>				m_set;				// set of operators
-	u_long					m_uCount;			
+	u_long					m_uCount;
 
 public:
 	CPlayerMng();

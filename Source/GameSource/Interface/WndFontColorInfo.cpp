@@ -5,7 +5,7 @@
 
 
 //---------------------------------------------------------------------------------------------
-// Constructor 
+// Constructor
 //---------------------------------------------------------------------------------------------
 CWndFontColorInfo::CWndFontColorInfo()
 :	m_byA( 255 )
@@ -18,7 +18,7 @@ CWndFontColorInfo::CWndFontColorInfo()
 
 
 //---------------------------------------------------------------------------------------------
-// Destructor 
+// Destructor
 //---------------------------------------------------------------------------------------------
 CWndFontColorInfo::~CWndFontColorInfo()
 {
@@ -28,7 +28,7 @@ CWndFontColorInfo::~CWndFontColorInfo()
 //---------------------------------------------------------------------------------------------
 // Set Font Color Info ( set font color info )
 // param	: Red, Green, Blue, Alpha
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFontColorInfo::SetFontColorInfo( BYTE byR, BYTE byG, BYTE byB, BYTE byA /* = 255*/ )
 {
@@ -44,7 +44,7 @@ void CWndFontColorInfo::SetFontColorInfo( BYTE byR, BYTE byG, BYTE byB, BYTE byA
 //---------------------------------------------------------------------------------------------
 // Set Font Color Info ( set font color info )
 // param	: dwColor
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndFontColorInfo::SetFontColorInfo( DWORD dwColor )
 {
@@ -55,6 +55,3 @@ void CWndFontColorInfo::SetFontColorInfo( DWORD dwColor )
 	m_byG = static_cast<BYTE>( ( dwColor >> 8  ) & 0xFF );
 	m_byB = static_cast<BYTE>( dwColor & 0xFF );
 }
-
-
-

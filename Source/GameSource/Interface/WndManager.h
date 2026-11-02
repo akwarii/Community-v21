@@ -4,7 +4,7 @@
 
 #if _MSC_VER > 1000
 	#pragma once
-#endif 
+#endif
 
 //---------------------------------------------------------------------------------------------
 // Header
@@ -15,12 +15,12 @@
 
 #ifdef __GUILD_HOUSE_MIDDLE
 	#include "WndHousing.h"
-#endif 
+#endif
 
 
 #ifdef __ENCHANT_BARUNA16
 	#include "WndEnchantBaruna.h"
-#endif 
+#endif
 
 #include "WndPvp.h"						// PVP
 #include "WndLord.h"					// 12th: Lord
@@ -30,9 +30,9 @@
 #include "WndGuild.h"					// Guild
 #include "WndWorld.h"					// World
 #include "WndQuest.h"					// Quest
-#include "WndExtra.h"			
-#include "WndPetRes.h"			
-#include "WndPetSys.h"			
+#include "WndExtra.h"
+#include "WndPetRes.h"
+#include "WndPetSys.h"
 #include "WndRankWar.h"
 #include "WndSealChar.h"				// 11th: Character sealing trade feature
 #include "WndCommItem.h"
@@ -40,7 +40,7 @@
 #include "WndPiercing.h"				// Piercing
 #include "WndSelectCh.h"
 #include "WndRoomList.h"				// 13th: Housing
-#include "WndQuitRoom.h"				
+#include "WndQuitRoom.h"
 #include "WndMiniGame.h"				// 10th: Mini-game
 #include "WndRankGuild.h"				// Guild ranking
 #include "WndGuildBank.h"				// Guild bank
@@ -59,7 +59,7 @@
 #include "WndMadrigalGift.h"			// Madrigal's Gift
 #include "WndQuestQuickInfo.h"			// Quest quick info
 #include "FLWndCancellation.h"			// Release binding
-#include "WndBlessingCancel.h"	
+#include "WndBlessingCancel.h"
 #include "FLWndTeleporterMng.h"			// Teleport map
 #include "FLWndTreasurechest.h"			// Treasure chest
 #include "WndGuildWarRequest.h"
@@ -70,7 +70,7 @@
 #include "FLWndInventorySlotProc.h"		// Inventory expansion
 #include "WndChattingBlockingList.h"
 #include "WndGuildWarPeaceConfirm.h"
-#include "FLWndCharServerMovement.h" 
+#include "FLWndCharServerMovement.h"
 #ifdef PAT_LOOTOPTION
 #include "WndPetLootOption.h"
 #endif // PAT_LOOTOPTION
@@ -268,7 +268,7 @@ struct ToolTipItemTextColor
 #pragma region WindowManager
 
 class CWndMgr : public CWndBase
-{ 
+{
 
 	friend CWndApplet;
 
@@ -277,7 +277,7 @@ public:
 
 
 	// Enumerations
-	enum 
+	enum
 	{
 		FIRST_TC,
 		SECOND_TC,
@@ -286,23 +286,23 @@ public:
 	};
 
 	enum
-	{ 
+	{
 		BANNING_POINT							= 5,
-		BANNING_2_POINT 						= 2 
+		BANNING_2_POINT 						= 2
 	};
-	
+
 	enum
-	{ 
-		WARNING_MILLISECOND						= 700, 
-		WARNING_2_MILLISECOND					= 1000, 
-		SHORTCUT_WARNING_MILLISECOND			= 3000, 
+	{
+		WARNING_MILLISECOND						= 700,
+		WARNING_2_MILLISECOND					= 1000,
+		SHORTCUT_WARNING_MILLISECOND			= 3000,
 		BANNING_MILLISECOND						= 180000
 	};
 
 	enum
-	{ 
-		TOOL_TIP_SWITCH_MAIN 					= 0, 
-		TOOL_TIP_SWITCH_SUB1 					= 1, 
+	{
+		TOOL_TIP_SWITCH_MAIN 					= 0,
+		TOOL_TIP_SWITCH_SUB1 					= 1,
 		TOOL_TIP_SWITCH_SUB2 					= 2
 	};
 
@@ -368,7 +368,7 @@ public:
 	void 										ParsingChat( CString string );
 	void 										WordChange( CString& rString );
 	void 										PutDefinedString( DWORD dwText, ... );
-	void 										PutDestParam( DWORD dwDst1, DWORD dwDst2, DWORD dwAdj1, DWORD dwAdj2, CEditString &str );	
+	void 										PutDestParam( DWORD dwDst1, DWORD dwDst2, DWORD dwAdj1, DWORD dwAdj2, CEditString &str );
 	void 										PutString( LPCTSTR lpszString, CObj* pObj = NULL, DWORD dwColor = 0xffffffff, DWORD dwChatStyle = CHATSTY_GAME, DWORD dwPStyle = 0x00000001 );
 
 
@@ -496,12 +496,12 @@ public:
 
 	// Capture
 	BOOL										ScreenCapture( void );
-	BOOL										SaveJPG( LPCTSTR lpszName );	
+	BOOL										SaveJPG( LPCTSTR lpszName );
 	BOOL										SaveBitmap( LPCTSTR lpszName );
 
 	// Custom child
 	void 										RegisterCustomChild( CWndBase*& pWndChild );	//Initialization and registration
-	void 										DeleteAllCustomChild( void );	
+	void 										DeleteAllCustomChild( void );
 
 
 	// HUD
@@ -523,16 +523,16 @@ public:
 
 #ifdef __HYPERLINK_ITEM16
 	DWORD										GetItemTitleTextColor( FLItemElem* pItemElem );
-#endif 
+#endif
 
 
 protected:
 
 	void										OpenMadrigalGift( void );
-	void										OpenQuestQuickInfo( void );	
-	
+	void										OpenQuestQuickInfo( void );
+
 	bool										IsDontDestroy( DWORD dwWndId );
-	void										RegisterAllCustomChild( void );							
+	void										RegisterAllCustomChild( void );
 
 
 	void										__HotKeyChange( DWORD dwId, char* pch );
@@ -592,18 +592,18 @@ public:
 	CWndPetRes*    								m_pPetRes;
 	CWndPetStatus*								m_pWndPetStatus;
 	CWndPetMiracle*								m_pWndPetMiracle;
-	CWndChangePetName*							m_pWndChangePetName;	
+	CWndChangePetName*							m_pWndChangePetName;
 	CWndFoodConfirm*							m_pWndFoodConfirm;
 	CWndPetFoodMill*							m_pWndPetFoodMill;
 	CWndPetLifeConfirm*							m_pWndPetLifeConfirm;
-	CWndHeroSkillUp*							m_pWndHeroSkillUp;		
-	CWndRemovePiercing*							m_pWndRemovePiercing;	
-	CWndRemoveJewel*							m_pWndRemoveJewel;		
-	CWndPetTransEggs*							m_pWndPetTransEggs;		
-	CWndHeavenTower*							m_pWndHeavenTower;	
-	CWndChatLog*								m_pWndChatLog;					
+	CWndHeroSkillUp*							m_pWndHeroSkillUp;
+	CWndRemovePiercing*							m_pWndRemovePiercing;
+	CWndRemoveJewel*							m_pWndRemoveJewel;
+	CWndPetTransEggs*							m_pWndPetTransEggs;
+	CWndHeavenTower*							m_pWndHeavenTower;
+	CWndChatLog*								m_pWndChatLog;
 	CFLWndChatNotice*							m_pWndChatNotice;
-	CWndRemoveAttribute*						m_pWndRemoveAttribute;	
+	CWndRemoveAttribute*						m_pWndRemoveAttribute;
 	CWndQueryEquip*								m_pWndQueryEquip;
 	CWndSelectVillage*							m_pWndSelectVillage;
 	CWndQuestItemWarning*						m_pWndQuestItemWarning;
@@ -628,11 +628,11 @@ public:
 	CFLWndCancellation*							m_pWndCancellation;
 	CWndFunnyCoinConfirm*						m_pFunnyCoinConfirm;
 	CWndGuildNickName*							m_pWndGuildNickName;
-	CWndGuildBankLog*							m_pWndGuildBankLog;		
+	CWndGuildBankLog*							m_pWndGuildBankLog;
 	CWndGuildConfirm*							m_pWndGuildConfirm;
 	CWndGuildWarPeaceConfirm*					m_pWndGuildWarPeaceConfirm;
 	CWndGuildWarRequest*						m_pWndGuildWarRequest;
-	CWndGuildCombatState*						m_pWndGuildWarState;	
+	CWndGuildCombatState*						m_pWndGuildWarState;
 	CWndGuildCombatRank_Person*					m_pWndGuildCombatRanking;				// Guild war
 	CWndGuildCombat1to1Offer*					m_pWndGuildCombatOffer;					// Guild war
 	CWndGuildCombatSelection*					m_pWndGuildCombatSelection;				// Guild war
@@ -644,7 +644,7 @@ public:
 	CWndGuildCombat1to1Selection*				m_pWndGuildCombat1to1Selection;			// Guild war
 	CWndGuildCombat1to1Offer*					m_pWndGuildCombat1to1Offer;				// Guild war
 	CWndBlessingCancel*							m_pWndBlessingCancel;
-	CWndPetAwakCancel*							m_pWndPetAwakCancel;	
+	CWndPetAwakCancel*							m_pWndPetAwakCancel;
 	CWndSelectCh*								m_pWndSelectCh;
 	CWndDiceGame*								m_pWndDiceGame;
 	CWndPuzzleGame*								m_pWndPuzzleGame;
@@ -668,7 +668,7 @@ public:
 	CWndRRMiniGameLadder*						m_pWndRRMiniGameLadder;					// Rainbow Race ranking
 	CWndCoupleMessage*							m_pWndCoupleMessage;					// Couple system
 	CWndChangeAttribute*						m_pWndChangeAttribute;					// Refine expansion (attribute, general)
-	CWndReSkillWarning*							m_pWndReSkillWarning;	
+	CWndReSkillWarning*							m_pWndReSkillWarning;
 	CWndFontEdit*								m_pWndFontEdit;
 	CWndPartyChangeName*						m_pWndPartyChangeName;
 	CWndPartyConfirm*							m_pWndPartyConfirm;
@@ -726,7 +726,7 @@ public:
 	CWndConsignmentMarket*						m_pWndProxyMarket;
 	CWndComposeTwohandWeapon*					m_pWndComposeTwoWeapon;
 	CWndCancel_ComposeWeapon*					m_pWndCancel_CTW;
-	CWndChangeLook*								m_pWndChangeLook;						
+	CWndChangeLook*								m_pWndChangeLook;
 	CWndQuestItemInfo*							m_pQuestItemInfo;
 	CWndTextBook*								m_pWndTextBook;
 	CWndTextScroll*								m_pWndTextScroll;
@@ -756,7 +756,7 @@ public:
 #ifdef PAT_LOOTOPTION
 	CWndPetLootOption*							m_pWndPetLootOption;				// Pet looting option box
 #endif // PAT_LOOTOPTION
-	
+
 #ifdef CARD_UPGRADE_SYSTEM
 	CWndCardUpgrade*							m_pWndCardUpgrade;					// Card upgrade
 #endif	// CARD_UPGRADE_SYSTEM
@@ -764,11 +764,11 @@ public:
 #ifdef __GUILD_HOUSE_MIDDLE
 	CWndGuildHouseBid*							m_pWndGHBid;
 	CWndGuildHouseNotice*						m_pWndGHNotice;
-#endif 
+#endif
 
 #ifdef __ENCHANT_BARUNA16
 	CWndBarunaNPC*								m_pWndBarunaNPC;
-#endif 
+#endif
 
 
 public:
@@ -847,11 +847,11 @@ private:
 
 
 //---------------------------------------------------------------------------------------------
-int												_GetHeadQuest( const int nQuest );		
-int												_CalcQuestEmotionOffset( const int nHeadQuest, const int nOffset );	
+int												_GetHeadQuest( const int nQuest );
+int												_CalcQuestEmotionOffset( const int nHeadQuest, const int nOffset );
 
 extern CParty									g_Party;
-extern CWndMgr									g_WndMng; 
+extern CWndMgr									g_WndMng;
 extern CPtrArray								m_wndOrder;
 extern CGuildMng								g_GuildMng;
 extern CGuildWarMng								g_GuildWarMng;
@@ -866,4 +866,4 @@ extern void										RenderRadar( C2DRender* p2DRender, CPoint pt, DWORD dwValue
 //---------------------------------------------------------------------------------------------
 
 
-#endif 
+#endif

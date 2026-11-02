@@ -34,8 +34,8 @@ void CObj::Serialize( CAr & ar, int nMethod )	// 21
 	{
 		u_short u2;
 		short i2;
-		m_dwType = m_dwIndex = 0; 
-		
+		m_dwType = m_dwIndex = 0;
+
 		ar >> (u_char&)m_dwType;				// m_dwType
 
 		// mirchang_100513 type cast fix
@@ -178,7 +178,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 			ar << m_dwPKExp;
 			ar << m_nFame;
 			ar << (u_char)m_nDuel;
-			ar << m_nHonor;		//sun: 13, Master 
+			ar << m_nHonor;		//sun: 13, Master
 			{
 				for( DWORD dwObjIndex = 0; dwObjIndex < MAX_HUMAN_PARTS; ++dwObjIndex )
 				{
@@ -192,12 +192,12 @@ void CMover::Serialize( CAr & ar, int nMethod )
 					{
 						m_aEquipInfo[ dwObjIndex ].Init();
 					}
-				
+
 					ar << m_aEquipInfo[ dwObjIndex ];
 				}
 			}
 			ar << m_nGuildCombatState;
-			
+
 			for( int j = 0 ; j < SM_MAX ; ++j )
 				ar << m_dwSMTime[j];
 
@@ -209,7 +209,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 				ar << m_nTutorialState;			//sun: 12, tutorial improvement
 
 				ar << m_nFxp;
-				
+
 				dwGold = GetGold();
 				ar << dwGold;
 				ar << m_nExp1;
@@ -224,15 +224,15 @@ void CMover::Serialize( CAr & ar, int nMethod )
 				ar << m_nQuestSize;
 				ar.Write( m_aQuest, sizeof(QUEST) * m_nQuestSize );
 				ar << m_nCompleteQuestSize;
-				ar.Write( m_aCompleteQuest, sizeof(WORD) * m_nCompleteQuestSize ); 
+				ar.Write( m_aCompleteQuest, sizeof(WORD) * m_nCompleteQuestSize );
 
 				ar << m_nCheckedQuestSize;
-				ar.Write( m_aCheckedQuest, sizeof(WORD) * m_nCheckedQuestSize ); 
+				ar.Write( m_aCheckedQuest, sizeof(WORD) * m_nCheckedQuestSize );
 
 				ar << m_idMurderer;
 // 						ar << m_aEquipInfo[i].dwId;
 				ar.Write( (void*)m_aJobSkill, sizeof(SKILL) *  ( MAX_SKILL_JOB ) );
-				
+
 				ar << (BYTE)m_nCheerPoint << m_dwTickCheer - GetTickCount();
 
 				ar << m_nDBDataSlot;
@@ -352,11 +352,11 @@ void CMover::Serialize( CAr & ar, int nMethod )
 		m_idWar	=
 		m_idparty	=
 		m_idDuelParty	=
-		m_nDuel		= 
+		m_nDuel		=
 		m_dwRideItemIdx		= 0;
 
 		ClearEquipInfo();
-		
+
 		ar >> (u_char&)m_bPlayer;
 
 #ifdef __SKILL_0205
@@ -446,7 +446,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 			int nTemp = -1;
 			ar >> nTemp;
 #ifdef __CLIENT
-			if(m_nHonor != nTemp)// Master selection 
+			if(m_nHonor != nTemp)// Master selection
 			{
 				m_nHonor = nTemp;
 				SetTitle(CTitleManager::Instance()->GetTitle(m_nHonor));
@@ -462,7 +462,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 				}
 			}
 			ar >> m_nGuildCombatState;
-			
+
 			for( int j = 0 ; j < SM_MAX ; ++j )
 				ar >> m_dwSMTime[j];
 			// for exception handling of grilled eel, scroll of speed, etc., m_nPlusMaxHitPoint etc. are set and then OnApplySM() is executed.
@@ -489,15 +489,15 @@ void CMover::Serialize( CAr & ar, int nMethod )
 				ar >> m_nSkillLevel;
 				ar >> m_nSkillPoint;
 				ar >> m_nDeathExp;
-				ar >> m_nDeathLevel; 
-				DWORD dwJobLv[MAX_JOB];		// not used 
+				ar >> m_nDeathLevel;
+				DWORD dwJobLv[MAX_JOB];		// not used
 				ar.Read( (void*)dwJobLv, sizeof(DWORD) * MAX_JOB );
 				ar >> m_idMarkingWorld;
 				ar >> m_vMarkingPos;
 				ar >> m_nQuestSize;
-				ar.Read( m_aQuest, sizeof(QUEST) * m_nQuestSize ); 
+				ar.Read( m_aQuest, sizeof(QUEST) * m_nQuestSize );
 				ar >> m_nCompleteQuestSize;
-				ar.Read( m_aCompleteQuest, sizeof(WORD) * m_nCompleteQuestSize ); 
+				ar.Read( m_aCompleteQuest, sizeof(WORD) * m_nCompleteQuestSize );
 
 				ar >> m_nCheckedQuestSize;
 				ar.Read( m_aCheckedQuest, sizeof(WORD) * m_nCheckedQuestSize );
@@ -508,7 +508,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 				ar.Read( (void*)m_aJobSkill, sizeof(SKILL) *  ( MAX_SKILL_JOB ) );
 
 				/************************************************************************/
-				/* 
+				/*
 				method used to save only the changed user skill data to DB. Not used now since everything is saved again.
 				*/
 				/************************************************************************/
@@ -573,7 +573,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 					int nNeed = CTitleManager::Instance()->GetNeedCount(l, -1);
 					if(m_aHonorTitle[l] >= nNeed && nNeed > 0)
 					{
-						CTitleManager::Instance()->AddEarned(l);	
+						CTitleManager::Instance()->AddEarned(l);
 					}
 					else
 					{
@@ -617,7 +617,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 	#ifdef __CLIENT
 				m_pet.SetName( szPetName );
 	#endif	// __CLIENT
-	
+
 			}
 
 		#if defined(__WORLDSERVER) || defined(__CLIENT)
@@ -701,7 +701,7 @@ void CMover::Serialize( CAr & ar, int nMethod )
 
 	} // LOADING
 
-#ifdef __CLIENT	
+#ifdef __CLIENT
 	m_fDestScale = GetScale().x;
 	if( m_fDestScale > 10.0f )
 	{

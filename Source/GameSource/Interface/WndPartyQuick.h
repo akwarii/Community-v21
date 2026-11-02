@@ -8,26 +8,26 @@ class CWndParty;
 //---------------------------------------------------------------------------------------------
 // Window party quick class
 //---------------------------------------------------------------------------------------------
-class CWndPartyQuick : public CWndNeuz 
-{ 
+class CWndPartyQuick : public CWndNeuz
+{
 
-public: 
+public:
 
-								CWndPartyQuick(); 
-								~CWndPartyQuick(); 
-	
-	virtual BOOL				Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
+								CWndPartyQuick();
+								~CWndPartyQuick();
+
+	virtual BOOL				Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
 	void						SetActiveMember( int MemberNum );
 
 	virtual HRESULT				RestoreDeviceObjects( void );
 	virtual HRESULT				InvalidateDeviceObjects( void );
-	virtual HRESULT				DeleteDeviceObjects( void );	
+	virtual HRESULT				DeleteDeviceObjects( void );
 
 
-	virtual	void 				OnInitialUpdate( void ); 
-	virtual BOOL 				OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void 				OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void 				OnDraw( C2DRender* p2DRender ); 
+	virtual	void 				OnInitialUpdate( void );
+	virtual BOOL 				OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void 				OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void 				OnDraw( C2DRender* p2DRender );
 
 
 public:
@@ -37,7 +37,7 @@ public:
 	int							m_MemberCount;
 
 	CWndParty*					m_pWndParty;
-	CMover*						m_pFocusMember;	
+	CMover*						m_pFocusMember;
 
 	CWndButton*					m_pBtnParty;
 	CWndStatic*					m_pWndMemberStatic[MAX_PARTY_MEMBER];
@@ -47,5 +47,4 @@ public:
 
 	CTexture*					m_pGauEmptyNormal;
 	CTexture*					m_pGauFillNormal;
-}; 
-
+};

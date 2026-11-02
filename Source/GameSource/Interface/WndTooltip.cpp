@@ -5,7 +5,7 @@
 
 #include "WndTooltip.h"
 
-CWndTooltip::CWndTooltip( ) : 
+CWndTooltip::CWndTooltip( ) :
 m_pIconTexture( NULL ),
 m_pUltimateTexture( NULL ),
 m_pJewelBgTexture( NULL )
@@ -22,20 +22,20 @@ CWndTooltip::~CWndTooltip( )
 
 }
 
-void CWndTooltip::OnDraw( C2DRender* p2DRender ) 
-{ 
+void CWndTooltip::OnDraw( C2DRender* p2DRender )
+{
 	//icon
 	CPoint point = m_rectIcon.TopLeft();
 	m_pIconTexture->Render( p2DRender, point );
-	
+
 	p2DRender->TextOut_EditString( m_rectRender.TopLeft().x + 3, m_rectRender.TopLeft().y + 45, m_strToolTip, 0, 0, 2 );
-	
+
 	if( 1 == m_nAdded )
 	{
 		if(m_pUltimateTexture != NULL)
 			m_pUltimateTexture->Render( p2DRender, CPoint( 2, 43 ) );
 
-		//Added Jewel Icon 
+		//Added Jewel Icon
 		CRect PlusRect = m_rectRender;
 		CPoint point;
 		point.x = PlusRect.left + ((PlusRect.Width() - 194) / 2);
@@ -76,7 +76,7 @@ void CWndTooltip::OnDraw( C2DRender* p2DRender )
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	else if( 4 == m_nAdded )
 	{
-		//Added Jewel Icon 
+		//Added Jewel Icon
 		CRect PlusRect = m_rectRender;
 		CPoint point;
 		point.x = PlusRect.left + ((PlusRect.Width() - 194) / 2);
@@ -106,11 +106,11 @@ void CWndTooltip::OnDraw( C2DRender* p2DRender )
 		}
 	}
 #endif
-} 
+}
 
-void CWndTooltip::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndTooltip::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	CWndChat* pWndChat = (CWndChat*) g_WndMng.GetApplet( APP_COMMUNICATION_CHAT );
 	if( pWndChat )
@@ -121,17 +121,17 @@ void CWndTooltip::OnInitialUpdate()
 	}
 
 	InitTexture( );
-} 
+}
 
 // Calling this function for the first time opens the window.
-BOOL CWndTooltip::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndTooltip::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TOOLTIP_LINKEDITEM, WBS_KEY, CPoint( 0, 0 ), pWndParent );
-} 
+}
 
-BOOL CWndTooltip::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndTooltip::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
 	case WTBID_CLOSE:	//The tooltip hooks the close message and hides itself instead of actually destroying.
@@ -139,9 +139,9 @@ BOOL CWndTooltip::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		nID = 0;
 		break;
 	}
-	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CWndTooltip::Process()
 {
@@ -169,14 +169,14 @@ BOOL CWndTooltip::ShowTooltip( FLItemBase* pItemBase )
 		SetVisible( FALSE );
 		return FALSE;
 	}
-	
+
 	return TRUE;
 }
 
 BOOL CWndTooltip::UpdateData( FLItemBase* pItemBase )
 {
 	PT_ITEM_SPEC pItemProp = pItemBase->GetProp();
-	if( !pItemProp )		
+	if( !pItemProp )
 		return FALSE;
 
 	//data init.
@@ -190,7 +190,7 @@ BOOL CWndTooltip::UpdateData( FLItemBase* pItemBase )
 	m_strToolTip = strItem;
 	m_strToolTip.Init( CWndBase::m_Theme.m_pFontText, FLTempAddr( CRect( 0, 0, 200, 0 ) ) );
 	CSize size = CWndBase::m_Theme.m_pFontText->GetTextExtent_EditString( m_strToolTip );
-	
+
 	m_rectRender = CRect( 0, 0, size.cx + 20, size.cy + 80 + ( 2 * ( size.cy / CWndBase::m_Theme.m_pFontText->GetMaxHeight() ) ) );
 
 	//Prevents the window from becoming too small due to a short description
@@ -219,7 +219,7 @@ BOOL CWndTooltip::UpdateData( FLItemBase* pItemBase )
 BOOL CWndTooltip::InitTexture( )
 {
 	CString strPath;
-	
+
 	if(g_xFlyffConfig->GetMainLanguage() == LANG_FRE)
 		strPath = MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), "Icon_Ultimate.dds");
 	else
@@ -247,7 +247,7 @@ void CWndTooltip::CheckExtraInfo( FLItemBase* pItemBase )
 	if( !pProp )
 		return;
 
-	if( pProp->IsUltimate() 
+	if( pProp->IsUltimate()
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 		|| pProp->IsCostumeEnhanceParts()
 #endif

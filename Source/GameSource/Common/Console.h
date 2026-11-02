@@ -3,12 +3,12 @@
 // Date : 20090714
 // Author : gmpbigsun
 
-#pragma  once 
+#pragma  once
 
 #ifndef _DEBUG
 #ifdef __BS_CONSOLE
 #undef __BS_CONSOLE
-#endif 
+#endif
 #endif
 
 #ifdef __BS_CONSOLE
@@ -22,7 +22,7 @@ void _update_auto_login( const DWORD dwDelta );
 // console data
 struct CON_DATA
 {
-	enum VALUE_TYPE 
+	enum VALUE_TYPE
 	{
 		VT_FUNCTION,
 	//	VT_INT,
@@ -30,22 +30,22 @@ struct CON_DATA
 	//	VT_BOOLEAN,
 	};
 
-	CON_DATA( const string& key, VALUE_TYPE vt, void* func, const string& exp ) 
-	{ 
+	CON_DATA( const string& key, VALUE_TYPE vt, void* func, const string& exp )
+	{
 		_strKey = key;
 		_strExplain = exp;
-		_func.func = NULL; 
+		_func.func = NULL;
 		switch( vt )
 		{
 		case VT_FUNCTION : _func.func = func; break;
 		}
-		
+
 	}
 
 	VALUE_TYPE _eVt;
 	string _strKey;
 	string _strExplain;
-	
+
 	union VAL
 	{
 		void* func;
@@ -64,7 +64,7 @@ struct CON_DATA
 	{
 		if( _func.func )
 			( ( void (*)( std::vector<string>& ) ) _func.func ) ( arguments );
-	}												
+	}
 
 };
 
@@ -83,7 +83,7 @@ class DlgConsole : public con::Singleton< DlgConsole >
 public:
 	DlgConsole( );
 	virtual ~DlgConsole( );
-	
+
 	void Init( HWND hWnd );
 	void Show( );
 	void Hide( );
@@ -91,7 +91,7 @@ public:
 	void AddString( const char* str );
 	int Log( char* fmt, ... );
 	void Reset( );
-	
+
 	HWND GetHWnd( )			{ return _hWnd; }
 	HWND GetParentHWnd( )	{ return _hWndParent; }
 
@@ -101,7 +101,7 @@ public:
 
 	void ShowAllCommand( );
 	void Update( );
-	
+
 protected:
 	bool _bShow;
 	HWND _hWnd;

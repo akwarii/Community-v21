@@ -32,7 +32,7 @@ public:
 	int		FindChattingMember( u_long uidPlayer );
 
 	void	ClearMember( void );
-	
+
 	void	Serialize( CAr & ar );
 	int		GetChattingMember() { return m_nSizeofMember; }
 public:

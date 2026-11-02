@@ -6,7 +6,7 @@ class FLSkillStringParsing
 {
 public:
 	FLSkillStringParsing();
-    ~FLSkillStringParsing();
+	~FLSkillStringParsing();
 
 public:
 	typedef struct _T_SKILL_DATA

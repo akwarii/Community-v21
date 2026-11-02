@@ -70,14 +70,14 @@ void CDPCacheSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 	CPlayer* pPlayer	= CPlayerMng::Instance()->GetPlayer( idFrom );
 	if ( !pPlayer )	return;
 
-	if ( ( g_xFlyffConfig->GetMainLanguage() == LANG_JAP ) && dw == PACKETTYPE_DROPITEM ) 
+	if ( ( g_xFlyffConfig->GetMainLanguage() == LANG_JAP ) && dw == PACKETTYPE_DROPITEM )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "DropItem (Char:%s) PacketType : %x ReadCount:%d IP:%s, MsgSize:%d" ),  pPlayer->GetPlayer(), dw, pPlayer->m_nReadCount, pPlayer->GetAddr(), dwMsgSize ); 
+		FLERROR_LOG( PROGRAM_NAME, _T( "DropItem (Char:%s) PacketType : %x ReadCount:%d IP:%s, MsgSize:%d" ),  pPlayer->GetPlayer(), dw, pPlayer->m_nReadCount, pPlayer->GetAddr(), dwMsgSize );
 		DestroyPlayer( idFrom );
 		return;
 	}
 
-	// 
+	//
 
 	//}	else
 	////	DestroyPlayer( idFrom );
@@ -105,7 +105,7 @@ void CDPCacheSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 			case PACKETTYPE_ADD_GUILD_MEMBER:
 			case PACKETTYPE_REMOVE_GUILD_MEMBER:
 			case PACKETTYPE_GUILD_MEMBER_LEVEL:
-			case PACKETTYPE_GUILD_AUTHORITY:	
+			case PACKETTYPE_GUILD_AUTHORITY:
 			case PACKETTYPE_GUILD_PENYA:
 			case PACKETTYPE_GUILD_SETNAME:
 			case PACKETTYPE_GUILD_CLASS:
@@ -117,12 +117,12 @@ void CDPCacheSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 			case PACKETTYPE_ACPT_TRUCE:		// Truce
 
 #ifdef __GUILDVOTE
-			case PACKETTYPE_NC_ADDVOTE:	   // Vote input 
-			case PACKETTYPE_NC_REMOVEVOTE: // Vote cancel 
-			case PACKETTYPE_NC_CLOSEVOTE:  // Vote end 
-			case PACKETTYPE_NC_CASTVOTE:   // Cast vote 
+			case PACKETTYPE_NC_ADDVOTE:	   // Vote input
+			case PACKETTYPE_NC_REMOVEVOTE: // Vote cancel
+			case PACKETTYPE_NC_CLOSEVOTE:  // Vote end
+			case PACKETTYPE_NC_CASTVOTE:   // Cast vote
 #endif  // __GUILDVOTE
-			case PACKETTYPE_CHG_MASTER:   // Change guild master 
+			case PACKETTYPE_CHG_MASTER:   // Change guild master
 			case PACKETTYPE_SENDTAG:
 				g_DPCoreClient.SendToServer( idFrom, lpMsg, dwMsgSize );
 				break;
@@ -146,7 +146,7 @@ void CDPCacheSrvr::OnAddConnection( CAr & ar, DPID dpid, LPBYTE /*lpBuf*/, u_lon
 		int nSize	= rtmessenger.Serialize( ar );
 		if( nSize )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "CRTMessenger.Serialize: %s(%d)" ), pPlayer->GetAddr(), nSize ); 
+			FLERROR_LOG( PROGRAM_NAME, _T( "CRTMessenger.Serialize: %s(%d)" ), pPlayer->GetAddr(), nSize );
 			DestroyPlayer( dpid );
 		}
 		else
@@ -159,7 +159,7 @@ void CDPCacheSrvr::OnAddConnection( CAr & ar, DPID dpid, LPBYTE /*lpBuf*/, u_lon
 void CDPCacheSrvr::OnRemoveConnection( DPID dpid )
 {
 	CMclAutoLock	Lock( CPlayerMng::Instance()->m_AddRemoveLock );
-	
+
 	CPlayer* pPlayer	= CPlayerMng::Instance()->GetPlayer( dpid );
 	if( pPlayer )
 	{

@@ -30,7 +30,7 @@ enum {	IDKIND_GENERAL = 0, IDKIND_COLOSSEUM	};
 
 //enum {
 //	NORMAL_LEVEL				= 0,
-//	HIGH_LEVEL, 
+//	HIGH_LEVEL,
 //	__MAX_LEVEL__,
 
 
@@ -159,7 +159,7 @@ struct INDUN_INFO //: boost::noncopyable
 {
 	INDUN_INFO( const DWORD dwWI, const ULONG uMK, const DWORD dungeonID, const DWORD guildID = 0, const DWORD dwDungeonLevel = DUNGEON_LEVEL_NORMAL );
 	void	Serialize( CAr & ar );
-	
+
 
 #ifdef __WORLDSERVER		//---- Colosseum
 	BOOL					IsValidState_( ITimeAlarmState * pState );
@@ -178,7 +178,7 @@ public:
 	PairMonsterVec2D		vec2DPairMonsterList;			//Monster list per Stage
 	CalledMonsterVec		vecCalledMonster;
 
-	FLAutoStartState			AutoStartState;	
+	FLAutoStartState			AutoStartState;
 	FLStageWaitingState			StageWaitingState;
 	FLStageLimitState			StageLimitState;
 	FLRetriedStageWaitingState	RetriedStageWaitingState;
@@ -218,7 +218,7 @@ public:
 #endif // __WORLDSERVER
 
 
-}; //INDUN_INFO;	
+}; //INDUN_INFO;
 
 
 class FLWSUser;
@@ -233,7 +233,7 @@ public:
 #include <map>
 #include <vector>
 typedef std::vector<INDUN_INFO*> VEC_IDINFO;
-typedef std::map<DWORD/*DungeonID*/, VEC_IDINFO> MAP_IDBASE;			
+typedef std::map<DWORD/*DungeonID*/, VEC_IDINFO> MAP_IDBASE;
 
 struct COOLTIME_INFO
 {
@@ -264,7 +264,7 @@ class CInstanceDungeonBase
 public:
 	CInstanceDungeonBase( int nIDType );
 	virtual ~CInstanceDungeonBase();
-	
+
 	int		GetType()	{ return m_nIDType; }
 	void	SerializeAllInfo( CAr & ar );
 
@@ -273,7 +273,7 @@ public:
 
 
 	BOOL	GetDungeonLevel( const DWORD dwWorldID, const DWORD dwDungeonID, DWORD & o_dwDungoenLevel );
-	
+
 	INDUN_INFO *	CreateDungeon( const DWORD dwDungeonId, const DWORD dwWorldId, const ULONG uMultiKey, const DWORD dwGuildID, const int eDungeonLevel );
 	BOOL	DestroyDungeon( INDUN_INFO & ID_Info, DWORD dwDungeonId );
 	void	DestroyAllDungeonByDungeonID( DWORD dwDungeonId );
@@ -299,12 +299,12 @@ private:
 	BOOL	DestroyDungeonLayer( const INDUN_INFO & ID_Info, DWORD dwLayer );
 
 	VEC_IDINFO* GetDungeonVector( DWORD dwDungeonId );
-	
+
 
 	VEC_CTINFO*		GetCoolTimeVector( DWORD dwPlayerId );
 	COOLTIME_INFO*	GetCoolTimeInfo( DWORD dwPlayerId, DWORD dwWorldId );
-	
-	
+
+
 	void			TeleportToNextStage( INDUN_INFO & o_Info, const DWORD dwDungeonID );
 
 
@@ -328,20 +328,20 @@ public:
 	{
 		DUNGEON_DATA() : bColosseumStyle( FALSE ), dwClass( 65535 ), dwCoolTime( 0 )
 #ifdef PARTY_WARP
-		, bPartyWarp ( FALSE ) 
+		, bPartyWarp ( FALSE )
 		, nTicketIndex ( 0 )
 #endif // PARTY_WARP
 		{}
 
 		struct FLLevelProp
 		{
-			FLLevelProp() : 
+			FLLevelProp() :
 				nMinLevel( 0 ), nMaxLevel( 0 ), nMaxStage( 0 ),
-				dwAutoStart_WaitingTick( 0 ), 
-				dwStartStage_WaitingTick( 0 ), 
+				dwAutoStart_WaitingTick( 0 ),
+				dwStartStage_WaitingTick( 0 ),
 				dwComplete_WaitingTick( 0 ),
-				dwRetry_WaitingTick( 0 ), 
-				dwRetryStartStage_WaitingTick( 0 ),	
+				dwRetry_WaitingTick( 0 ),
+				dwRetryStartStage_WaitingTick( 0 ),
 				dwMailTitleTID( 0 ), dwMailTextTID( 0 )
 				{}
 
@@ -352,7 +352,7 @@ public:
 
 			int						nMinLevel;
 			int						nMaxLevel;
-			
+
 			//Info
 			int						nMaxStage;
 
@@ -378,7 +378,7 @@ public:
 		DWORD					dwClass;
 		DWORD					dwCoolTime;
 		BOOL					bColosseumStyle;			//Colosseum style
-		
+
 		FLLevelProp				arrLevelProp[ DUNGEON_LEVEL_MAX ];
 
 		std::map<int/*Stage*/, D3DXVECTOR3>	mapTeleportPos;
@@ -413,10 +413,10 @@ protected:
 	void	SetLeaveMarkingPos( FLWSUser* pUser, DWORD dwWorldId, D3DXVECTOR3 vPos );
 public:
 	BOOL	LeaveToOutside( FLWSUser* pUser, DWORD dwWorldId, DWORD dwDungeonId );
-	
+
 
 public:
-	DUNGEON_DATA *		GetDuneonData( const INDUN_INFO & info );		
+	DUNGEON_DATA *		GetDuneonData( const INDUN_INFO & info );
 	DUNGEON_DATA *		GetDuneonData( const DWORD dwWorldID, const DWORD dwDungeonLevel );
 
 	BOOL		IncreasePlayerCount( DWORD dwDungeonId, DWORD dwWorldId );
@@ -464,7 +464,7 @@ public:
 	void DestroyAllDungeonByMultiKey( ULONG uMultiKey );
 
 
-	
+
 
 private:
 	CInstanceDungeonBase* GetDungeonPtr( int nType );
@@ -501,9 +501,9 @@ public:
 	BYTE	m_nIDLayerNum;
 
 private:
-	
 
-	//BOOL	IsCertifying()	{ return m_uCertifyKey != NULL_ID; } 
+
+	//BOOL	IsCertifying()	{ return m_uCertifyKey != NULL_ID; }
 	int		GetType( DWORD dwWorldId );
 
 	ULONG	m_uCertifyKey;

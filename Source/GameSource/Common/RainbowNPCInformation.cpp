@@ -4,9 +4,9 @@
 #include "RainbowNPCInformation.h"
 
 //-----------------------------------------------------------------------------
-CRainbowNPCInformation::CRainbowNPCInformation( void ) : 
-m_nMapID( 0 ), 
-m_rectWorldPosition( -1, -1, -1, -1 ), 
+CRainbowNPCInformation::CRainbowNPCInformation( void ) :
+m_nMapID( 0 ),
+m_rectWorldPosition( -1, -1, -1, -1 ),
 m_rectRegionPosition( -1, -1, -1, -1 )
 {
 }

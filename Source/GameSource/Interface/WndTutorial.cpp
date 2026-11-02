@@ -5,21 +5,21 @@
 //sun: 12, Tutorial improvements
 /****************************************************
   WndId : APP_TUTORIAL_VIEW - Tutorial
-  CtrlId : WIDC_TREE1 - 
-  CtrlId : WIDC_TEXT1 - 
-  CtrlId : WIDC_TEXT2 - 
+  CtrlId : WIDC_TREE1 -
+  CtrlId : WIDC_TEXT1 -
+  CtrlId : WIDC_TEXT2 -
 ****************************************************/
 
-CWndTutorial::CWndTutorial() 
-{ 
+CWndTutorial::CWndTutorial()
+{
 	m_strKeyword.Empty();
-} 
-CWndTutorial::~CWndTutorial() 
-{ 
+}
+CWndTutorial::~CWndTutorial()
+{
 	m_strKeyword.Empty();
-} 
-void CWndTutorial::OnDraw( C2DRender* p2DRender ) 
-{ 
+}
+void CWndTutorial::OnDraw( C2DRender* p2DRender )
+{
 	if(m_strKeyword.IsEmpty()) return;
 
 	DWORD dwLeft = m_rectClient.Width() * 50 / 100;
@@ -29,52 +29,52 @@ void CWndTutorial::OnDraw( C2DRender* p2DRender )
 
 	p2DRender->TextOut( rect.left + 12, rect.top + 10, m_strKeyword, m_dwColor );
 
-} 
-void CWndTutorial::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndTutorial::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
-	
+
 	DWORD dwRight = m_rectClient.Width() * 50 / 100;
 
 	LoadTutorial( MakePath( DIR_CLIENT,  _T( "tutorial.inc" ) ) );
 
 	// Part that moves the window to the center.
 	MoveParentCenter();
-} 
+}
 // Calling this function for the first time opens the window.
-BOOL CWndTutorial::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndTutorial::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set up in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_TUTORIAL_VIEW, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndTutorial::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndTutorial::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndTutorial::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndTutorial::OnSize( UINT nType, int cx, int cy ) 
-{ 
+BOOL CWndTutorial::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndTutorial::OnSize( UINT nType, int cx, int cy )
+{
 	DWORD dwRight = m_rectClient.Width() * 50 / 100;
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndTutorial::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndTutorial::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndTutorial::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndTutorial::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndTutorial::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndTutorial::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch(nID)
 	{
 		case WIDC_LIST1: // view ctrl
@@ -92,12 +92,12 @@ BOOL CWndTutorial::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			break;
 	}
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 BOOL CWndTutorial::LoadTutorial(LPCTSTR lpszFileName)
 {
-	
+
 	CScript			s;
 	int				nIndex = 0;
 	CString			strKeyword;

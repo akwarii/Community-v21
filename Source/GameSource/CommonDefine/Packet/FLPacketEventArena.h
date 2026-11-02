@@ -42,7 +42,7 @@ enum
 
 enum
 {
-	EVENT_ARENA_GAME_STATE_NONE,	// 
+	EVENT_ARENA_GAME_STATE_NONE,	//
 	EVENT_ARENA_GAME_STATE_CALL,	// Players being summoned
 	EVENT_ARENA_GAME_STATE_JOIN,	// Players entering
 	EVENT_ARENA_GAME_STATE_PLAYING,	// In a match

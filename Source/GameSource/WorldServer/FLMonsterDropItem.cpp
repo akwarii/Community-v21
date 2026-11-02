@@ -128,7 +128,7 @@ void FLMonsterDropItem_Mng::Load()
 			kDropSetMng.m_nGoldMax		= nGoldMax;
 
 			dwMonsterID					= dwCurrMonsterID;
-		
+
 			const bool bInsert = m_mapDropSetMng.insert( DropSetMngMap::value_type( dwCurrMonsterID, kDropSetMng ) ).second;
 			if( bInsert == false )
 			{
@@ -229,4 +229,3 @@ void FLMonsterDropItem_Mng::DropItemNGold( CMover & kMonster, FLWSUser & kUser )
 	kDropSetMng.DropItem( kMonster, kUser );
 	kDropSetMng.DropGold( kMonster, kUser );
 }
-

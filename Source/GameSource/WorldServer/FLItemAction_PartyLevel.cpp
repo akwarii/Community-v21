@@ -9,7 +9,7 @@ extern CPartyMng g_PartyMng;
 FLItemAction_PartyLevelUp & FLItemAction_PartyLevelUp::GetInstance()
 {
 	static FLItemAction_PartyLevelUp sPartyLevel;
-	
+
 	return sPartyLevel;
 }
 

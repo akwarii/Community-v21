@@ -47,7 +47,7 @@ bool FLCStyleScript::CompileScript( FLCStyleReader & reader, map< string, FLExec
 	vector< FLCStyleReader::FLToken >::const_iterator it_end = v.end();
 	while( it != it_end )
 	{
-		// void function start	 
+		// void function start
 		const FLCStyleReader::FLToken ret = FLCStyleReader::PopToken( it, it_end );
 		if( ret.e == FLCStyleReader::EOF_VALUE )
 			break;
@@ -118,7 +118,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 				{
 					if( bIfPasing == TRUE )
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : DUPLICATE IF ]" ), r.l, r.s.c_str() );	
+						FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : DUPLICATE IF ]" ), r.l, r.s.c_str() );
 						DEBUG_BREAK;
 						return NULL;
 					}
@@ -136,8 +136,8 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 						const FLCStyleReader::FLToken o = FLCStyleReader::PopToken( it, it_end );
 						if( ::strcmp( o.s.c_str(), "{" ) != 0 )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Missing brace '{' after IF statement. ]" ), o.l, o.s.c_str() );	
-							DEBUG_BREAK;	
+							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Missing brace '{' after IF statement. ]" ), o.l, o.s.c_str() );
+							DEBUG_BREAK;
 							return NULL;
 						}
 
@@ -165,7 +165,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 				{
 					if( bIfPasing == FALSE )
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s): else statement without if statement. ]" ), r.l, r.s.c_str() );	
+						FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s): else statement without if statement. ]" ), r.l, r.s.c_str() );
 						DEBUG_BREAK;
 						return NULL;
 					}
@@ -182,7 +182,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 						const FLCStyleReader::FLToken o = FLCStyleReader::PopToken( it, it_end );
 						if( ::strcmp( o.s.c_str(), "{" ) != 0 )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Missing brace '{' after IF statement. ]" ), o.l, o.s.c_str() );	
+							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Missing brace '{' after IF statement. ]" ), o.l, o.s.c_str() );
 							DEBUG_BREAK;
 							return NULL;
 						}
@@ -193,7 +193,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 						const FLCStyleReader::FLToken c = FLCStyleReader::PopToken( it, it_end );
 						if( ::strcmp( c.s.c_str(), "}" ) != 0 )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Missing brace '}' after IF statement. ]" ), c.l, c.s.c_str() );	
+							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Missing brace '}' after IF statement. ]" ), c.l, c.s.c_str() );
 							DEBUG_BREAK;
 							return NULL;
 						}
@@ -215,7 +215,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 						const FLCStyleReader::FLToken c = FLCStyleReader::PopToken( it, it_end );
 						if( ::strcmp( c.s.c_str(), ";" ) != 0 )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Missing ';' after statement. ]" ), c.l, c.s.c_str() );	
+							FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Missing ';' after statement. ]" ), c.l, c.s.c_str() );
 							DEBUG_BREAK;
 							return NULL;
 						}
@@ -234,7 +234,7 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 				const FLCStyleReader::FLToken c = FLCStyleReader::GetToken( it, it_end );
 				if( ::strcmp( c.s.c_str(), "}" ) != 0 )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) :Missing brace '}'. ]" ), c.l, c.s.c_str() );	
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) :Missing brace '}'. ]" ), c.l, c.s.c_str() );
 					DEBUG_BREAK;
 					return NULL;
 				}
@@ -247,9 +247,9 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 		case FLCStyleReader::STRING_VALUE:
 		default:
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Unsupported character. ]" ), r.l, r.s.c_str() );	
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ line(%u) s(%s) : Unsupported character. ]" ), r.l, r.s.c_str() );
 				DEBUG_BREAK;
-				return NULL; 
+				return NULL;
 			}
 		}
 	}
@@ -263,33 +263,33 @@ FLExecuter_Sequence * FLCStyleScript::compileProcess( vector< FLCStyleReader::FL
 //------------------------------------------------------------------------------------------------------//
 
 
-E_OPERATION_TYPE 
+E_OPERATION_TYPE
 FLCStyleScript::GetOperationType( const string & op )
 {
-	if( ::strcmp( op.c_str(), "+" ) == 0 
+	if( ::strcmp( op.c_str(), "+" ) == 0
 		|| ::strcmp( op.c_str(), "-" ) == 0 )
 		return CALC_ADD_SUB_OPERATION;
 
-	if( ::strcmp( op.c_str(), "/" ) == 0 
-		|| ::strcmp( op.c_str(), "*" ) == 0 
+	if( ::strcmp( op.c_str(), "/" ) == 0
+		|| ::strcmp( op.c_str(), "*" ) == 0
 		|| ::strcmp( op.c_str(), "%" ) == 0 )
 		return CALC_MUL_DIV_OPERATION;
 
-	if( ::strcmp( op.c_str(), "<=" ) == 0		//ARITHMETIC 
-		|| ::strcmp( op.c_str(), ">=" ) == 0 
-		|| ::strcmp( op.c_str(), "<" ) == 0 
-		|| ::strcmp( op.c_str(), ">" ) == 0 
+	if( ::strcmp( op.c_str(), "<=" ) == 0		//ARITHMETIC
+		|| ::strcmp( op.c_str(), ">=" ) == 0
+		|| ::strcmp( op.c_str(), "<" ) == 0
+		|| ::strcmp( op.c_str(), ">" ) == 0
 		|| ::strcmp( op.c_str(), "==" ) == 0 )
 		return ARITHMETIC_COMPARE_OPERATION;
 
-	if( ::strcmp( op.c_str(), "||" ) == 0 
+	if( ::strcmp( op.c_str(), "||" ) == 0
 		|| ::strcmp( op.c_str(), "&&" ) == 0 )		//LOGICAL
 		return LOGIC_CALC_OPERATION;
 
 	return NONE_OPERATION;
 }
 
-FLExecuter_Sentence * 
+FLExecuter_Sentence *
 //IExecuter *
 FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end )
 {
@@ -328,7 +328,7 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 	return pSentence;
 }
 
-//FLExecuter_Sentence * 
+//FLExecuter_Sentence *
 //FLCStyleScript::new_Sentence( vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end )
 //
 //	//IExecuter *		pVec = NULL;
@@ -353,12 +353,12 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 //
 //
 //
-//		// For cases other than arithmetic operations 
+//		// For cases other than arithmetic operations
 //
 //
 
 //
-//FLExecuter_Sentence * 
+//FLExecuter_Sentence *
 //FLCStyleScript::new_Sentence( vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end )
 //
 //
@@ -384,18 +384,18 @@ FLCStyleScript::new_IfSentence( vector< FLCStyleReader::FLToken >::const_iterato
 //
 //
 //
-//		// For cases other than arithmetic operations 
+//		// For cases other than arithmetic operations
 //
 //
 
 
-IExecuter * 
+IExecuter *
 FLCStyleScript::new_Arg( vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end )
 {
-	const FLCStyleReader::FLToken arg	= FLCStyleReader::PopToken( it, it_end );	
+	const FLCStyleReader::FLToken arg	= FLCStyleReader::PopToken( it, it_end );
 	switch( arg.e )
 	{
-	case FLCStyleReader::NAME_VALUE:		
+	case FLCStyleReader::NAME_VALUE:
 		{
 			int num = 0;
 			if( FLDefinedsToString::GetInstance().GetInt( num, arg.s.c_str() ) == true )		//number
@@ -458,16 +458,16 @@ FLCStyleScript::new_Arg( vector< FLCStyleReader::FLToken >::const_iterator & it,
 
 }
 
-//IExecuter_BinaryOperation * 
+//IExecuter_BinaryOperation *
 //FLCStyleScript::new_Operation( const size_t line, IExecuter & l, const string & op, IExecuter & r )
 //
-//	
+//
 //
 
-FLExecuter_Function * 
+FLExecuter_Function *
 FLCStyleScript::new_Funtion( const string & name, vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end )
 {
-	const FLCStyleReader::FLToken s		= FLCStyleReader::PopToken( it, it_end );	
+	const FLCStyleReader::FLToken s		= FLCStyleReader::PopToken( it, it_end );
 	if( ::strcmp( s.s.c_str(), "(" ) != 0 )		// There is no function start.
 	{
 		FLERROR_LOG( PROGRAM_NAME, "[ line(%u) function(%s) Missing function start '('.", s.l, name.c_str() );
@@ -533,7 +533,7 @@ bool FLCStyleScript::CallFunction( const string & func )
 
 //------------------------------------------------------------------------------------------------//
 
-FLExecuter_Number::FLExecuter_Number( const size_t line, const int num ) 
+FLExecuter_Number::FLExecuter_Number( const size_t line, const int num )
 : m_line( line ), m_num( num )
 {
 
@@ -547,7 +547,7 @@ int FLExecuter_Number::Execute()
 
 //------------------------------------------------------------------------------------------------//
 
-FLExecuter_Function::FLExecuter_Function( const size_t line, const string & str ) 
+FLExecuter_Function::FLExecuter_Function( const size_t line, const string & str )
 : m_line( line ), m_strFuntion( str )
 {
 
@@ -578,11 +578,11 @@ int FLExecuter_Function::Execute()
 	}
 
 	// execute
-	if( GetNPCScriptInstance().m_pInfo == NULL )			
+	if( GetNPCScriptInstance().m_pInfo == NULL )
 	{
 		return 0;
 	}
-	
+
 	return GetNPCScriptInstance().CallIncomeFunc( m_strFuntion.c_str(), args );
 }
 
@@ -658,13 +658,13 @@ int FLExecuter_Sequence::Execute()
 //----------------------------------------------------------------------------------------------------//
 FLExecuter_If::~FLExecuter_If()
 {
-	for( vector< FLExecuter_Sentence * >::iterator it = m_vecConditions.begin(); it != m_vecConditions.end(); ++it )		
+	for( vector< FLExecuter_Sentence * >::iterator it = m_vecConditions.begin(); it != m_vecConditions.end(); ++it )
 	{
 		IExecuter * p		= *it;
 		delete p;
 	}
 
-	for( vector< FLExecuter_Sequence * >::iterator it = m_vecProcess.begin(); it != m_vecProcess.end(); ++it )		
+	for( vector< FLExecuter_Sequence * >::iterator it = m_vecProcess.begin(); it != m_vecProcess.end(); ++it )
 	{
 		IExecuter * p		= *it;
 		delete p;
@@ -693,7 +693,7 @@ void FLExecuter_If::AddSequence( FLExecuter_Sequence & p )
 int FLExecuter_If::Get_GotoIndex()
 {
 	int i = 0;
-	for( vector< FLExecuter_Sentence * >::iterator it = m_vecConditions.begin(); it != m_vecConditions.end(); ++it, ++i )		
+	for( vector< FLExecuter_Sentence * >::iterator it = m_vecConditions.begin(); it != m_vecConditions.end(); ++it, ++i )
 	{
 		IExecuter * p		= *it;
 		if( p->Execute() != 0 )
@@ -774,14 +774,14 @@ int FLExecuter_Sentence::Execute()
 		else if( it_r != mapResult.end() )
 			ret			= p->Execute_ModifyLeftValue( it_r->second );
 		else
-			ret			= p->Execute();	
+			ret			= p->Execute();
 
 		mapResult.insert( make_pair( reinterpret_cast< DWORD >( p ), ret ) );
 	}
 	return ret;
 }
 
-void FLExecuter_Sentence::Add( IExecuter & p ) 
+void FLExecuter_Sentence::Add( IExecuter & p )
 {
 	m_vec.push_back( &p );
 }
@@ -843,7 +843,7 @@ int FLExecuter_LogicCmp::execute( IExecuter & l, const std::string & op, IExecut
 	}
 	else if( ::strcmp( op.c_str(), "||" ) == 0 )
 	{
-		return l.Execute() || r.Execute();	
+		return l.Execute() || r.Execute();
 	}
 	else if( ::strcmp( op.c_str(), "&&" ) == 0 )
 	{
@@ -1047,7 +1047,7 @@ int FLExecuter_CalcMulDiv::execute( IExecuter & l, const std::string & op, IExec
 //---------------------------------------------------------------------------------------------------------------------
 
 
-FLExecuter_Sentence * 
+FLExecuter_Sentence *
 FLCStyleScript::new_Sentence( vector< FLCStyleReader::FLToken >::const_iterator & it, vector< FLCStyleReader::FLToken >::const_iterator & it_end )
 {
 	FLExecuter_Sentence * pSentence	= new FLExecuter_Sentence( 0 );
@@ -1068,9 +1068,9 @@ FLCStyleScript::new_Sentence( vector< FLCStyleReader::FLToken >::const_iterator 
 		RELEASE_BREAK;
 		return NULL;
 	}
-	
+
 	pSentence->Add( *pOneSentence );
-	
+
 	return pSentence;
 }
 
@@ -1090,7 +1090,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryLogicCmpSentence( IExecuter * p
 		if( FLCStyleScript::GetOperationType( op.s ) != LOGIC_CALC_OPERATION )		//1. Search for lower-priority operations
 		{
 			//Find the lower tree.
-			left						= new_TryArithmeticCmpSentence( left, it, it_end );	
+			left						= new_TryArithmeticCmpSentence( left, it, it_end );
 			if( left == NULL )					//2. End?
 				return pSequence;
 
@@ -1113,7 +1113,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryLogicCmpSentence( IExecuter * p
 		RELEASE_ASSERT( nextLeft != NULL );
 
 		IExecuter * right				= new_TryArithmeticCmpSentence( nextLeft, it, it_end );	//@@@@@@@@@Recursive call???????
-		if( right == NULL )		
+		if( right == NULL )
 			right						= nextLeft;
 
 		RELEASE_ASSERT( right != NULL );
@@ -1150,7 +1150,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryArithmeticCmpSentence( IExecute
 		if( FLCStyleScript::GetOperationType( op.s ) != ARITHMETIC_COMPARE_OPERATION )		//1. Search for lower-priority operations
 		{
 			//Find the lower tree.
-			left						= new_TryCalcAddSub( left, it, it_end );	
+			left						= new_TryCalcAddSub( left, it, it_end );
 			if( left == NULL )					//2. End?
 				return pSequence;
 
@@ -1171,13 +1171,13 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryArithmeticCmpSentence( IExecute
 		// Check whether there is a next priority.
 		IExecuter * nextLeft			= new_Arg( it, it_end );
 		RELEASE_ASSERT( nextLeft != NULL );
-				
+
 		IExecuter * right				= new_TryCalcAddSub( nextLeft, it, it_end );	//@@@@@@@@@Recursive call???????
-		if( right == NULL )		
+		if( right == NULL )
 			right						= nextLeft;
 
 		RELEASE_ASSERT( right != NULL );
-		
+
 
 		// One binary operation is complete.
 		IExecuter_BinaryOperation * pCalc		= new FLExecuter_ArithmeticCmp( left->GetLine(), *left, op.s, *right );
@@ -1212,7 +1212,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryCalcAddSub( IExecuter * pLeft, 
 		if( FLCStyleScript::GetOperationType( op.s ) != CALC_ADD_SUB_OPERATION )		//1. Search for lower-priority operations
 		{
 			//Find the lower tree.
-			left						= new_TryCalcMulDiv( left, it, it_end );	
+			left						= new_TryCalcMulDiv( left, it, it_end );
 			if( left == NULL )					//2. End?
 				return pSequence;
 
@@ -1235,7 +1235,7 @@ FLExecuter_CalcSequence * FLCStyleScript::new_TryCalcAddSub( IExecuter * pLeft, 
 		RELEASE_ASSERT( nextLeft != NULL );
 
 		IExecuter * right				= new_TryCalcMulDiv( nextLeft, it, it_end );	//@@@@@@@@@Recursive call???????
-		if( right == NULL )		
+		if( right == NULL )
 			right						= nextLeft;
 
 		// One binary operation is complete.
@@ -1333,5 +1333,3 @@ void FLExecuter_CalcSequence::PushBack( IExecuter * p )
 {
 	m_vecSequence.push_back( p );
 }
-
-

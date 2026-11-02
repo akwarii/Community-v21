@@ -62,7 +62,7 @@ public:
 };
 #endif
 
-class CObjMap 
+class CObjMap
 {
 public:
 #ifndef __CLIENT

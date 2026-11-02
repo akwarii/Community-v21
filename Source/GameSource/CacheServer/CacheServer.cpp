@@ -119,7 +119,7 @@ ATOM MyRegisterClass(HINSTANCE hInstance)
 {
 	WNDCLASSEX wcex;
 
-	wcex.cbSize = sizeof(WNDCLASSEX); 
+	wcex.cbSize = sizeof(WNDCLASSEX);
 
 	wcex.style			= CS_HREDRAW | CS_VREDRAW;
 	wcex.lpfnWndProc	= (WNDPROC)WndProc;
@@ -169,7 +169,7 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 
 	if( !g_DPCoreClient.ConnectToServer( g_szCoreAddr, PN_CORESRVR + 1, FLNormalProtocol::GetInstance() ) )
 		return FALSE;
-	
+
 	if( !g_DPCacheSrvr.StartServer( g_szClientBindIP, g_xFlyffConfig->GetCachePort(), FLXORProtocol::GetInstance(), FALSE ) )
 		return FALSE;
 
@@ -202,10 +202,10 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 	PAINTSTRUCT ps;
 	HDC hdc;
 
-	switch (message) 
+	switch (message)
 	{
 		case WM_COMMAND:
-			wmId    = LOWORD(wParam); 
+			wmId    = LOWORD(wParam);
 			// Parse the menu selections:
 			switch (wmId)
 			{

@@ -131,7 +131,7 @@ void CDPDBSrvr::OnGetPlayerList( CAr & ar, DPID dpid, LPBYTE lpBuf, u_long uBufS
 	ar >> uIdofMulti;
 	ar.ReadString( szAccount, _countof( szAccount ) );	// o
  	ar.ReadString( szPassword, _countof( szPassword ) );
- 
+
 // 	// BEGIN110520
  	BYTE bySelectPage	= 0;
  	ar >> bySelectPage;
@@ -190,7 +190,7 @@ void CDPDBSrvr::OnJoin( CAr & ar, DPID dpid, LPBYTE /*lpBuf*/, u_long /*uBufSize
 		return;
 	}
 
-	if( pAccount->m_dwAuthKey == fromDB.m_kAccount.dwAuthKey 
+	if( pAccount->m_dwAuthKey == fromDB.m_kAccount.dwAuthKey
 		&& pAccount->m_bCertify == TRUE && pAccount->m_cbRef == 1 )
 	{
 		FLPacketAtoDB_ChannelJoinAck toDB;
@@ -212,7 +212,7 @@ void CDPDBSrvr::OnJoin( CAr & ar, DPID dpid, LPBYTE /*lpBuf*/, u_long /*uBufSize
 		toDB.m_eResult		= E_LOGIN_SUCCESS;
 		SendPacket( dpid, &toDB );
 		FLTRACE_LOG( PROGRAM_NAME, _T( "ACCOUNTSERVER.EXE\t// PACKETTYPE_JOIN" ) );
-		
+
 		// Send the concurrent user count.
 		long lConnectionCount = g_pServerDescription->IncreaseConnectionCount( pAccount->m_dwIdofServer, pAccount->m_uIdofMulti );
 		g_dpSrvr.SendPlayerCount( pAccount->m_dwIdofServer, pAccount->m_uIdofMulti, lConnectionCount );
@@ -325,7 +325,7 @@ void CDPDBSrvr::SendOneHourNotify( CAccount* pAccount )
 {
 	BEFORESEND( ar, PACKETTYPE_ONE_HOUR_NOTIFY );
 	ar.WriteString( pAccount->m_lpszAccount );
-	
+
 	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
@@ -385,7 +385,7 @@ void CDPDBSrvr::OnBuyingInfo( CAr & ar, DPID /*dpid*/, LPBYTE lpBuf, u_long uBuf
 			}
 			else
 			{
-				
+
 				FLSPrintf( szBuyingLog, _countof( szBuyingLog )
 					, "[AccountServer->Billing] [ SEND FAIL ] - Key:[%d], ServerIndex[%02d], InvenCreate:[%d], BuyPlayer:[%07d], RecvPlayer:[%07d], ItemId:[%d], ItemNum:[%d], szBxaid:[%s], iSerialNumber:[%d]"
 					, bi2.dwKey, bi2.dwServerIndex, bi2.dwRetVal, bi2.dwSenderId, bi2.dwPlayerId, bi2.dwItemId, bi2.dwItemNum, bi2.szBxaid, iSerialNumber );

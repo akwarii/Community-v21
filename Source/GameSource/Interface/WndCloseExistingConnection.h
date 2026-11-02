@@ -5,7 +5,7 @@ class CWndCloseExistingConnection : public CWndNeuz
 {
 protected:
 	CWndText	m_wndText;
-public: 
+public:
 	CWndCloseExistingConnection();
 	~CWndCloseExistingConnection();
 
@@ -17,5 +17,5 @@ public:
 	virtual	void	OnSize( UINT nType, int cx, int cy );
 	virtual void	OnLButtonUp( UINT nFlags, CPoint point );
 	virtual	void	OnLButtonDown( UINT nFlags, CPoint point );
-}; 
+};
 #endif	// __WNDCLOSEEXISTINGCONNECTION__H

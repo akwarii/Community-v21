@@ -65,7 +65,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 				if( pModel->IsEndFrame() )
 					RemoveStateFlag( OBJSTAF_ETC );
 #endif // not client
-			} 
+			}
 			else
 			{
 				if( pModel->IsEndFrame() )
@@ -77,10 +77,10 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 					else
 					{
 						if( xRandom( 5000 ) < 2 )
-							pMover->SetMotion( MTI_IDLE2, ANILOOP_1PLAY ); // idle2 action 
+							pMover->SetMotion( MTI_IDLE2, ANILOOP_1PLAY ); // idle2 action
 						else
 						if( xRandom( 2000 ) < 2 )
-							pMover->SetMotion( MTI_IDLE1, ANILOOP_1PLAY ); // idle2 action 
+							pMover->SetMotion( MTI_IDLE1, ANILOOP_1PLAY ); // idle2 action
 						else
 							pMover->SetMotion( MTI_STAND );		// Standing in peace mode
 					}
@@ -94,11 +94,11 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		}
 		break;
 
-#ifdef __Y_INTERFACE_VER3		
+#ifdef __Y_INTERFACE_VER3
 		// Forward-left
 	case OBJSTA_LMOVE:
 		{
-			if( pMover->m_dwFlag & MVRF_NOMOVE )	
+			if( pMover->m_dwFlag & MVRF_NOMOVE )
 				break;		// If movement is prohibited, just return.
 //sun: 10th Succession system	Neuz, World, Trans
 			if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)	break;
@@ -111,7 +111,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 			fT = D3DXToRadian(fT);
 
 			if( IsStateFlag( OBJSTAF_WALK ) )		// Walking mode
-			{				
+			{
 				m_vDelta.x	= sinf( fT ) * (fSpeed/4.0f);
 				m_vDelta.z	= -cos( fT ) * (fSpeed/4.0f);
 
@@ -138,7 +138,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 				if( GetState() != OBJSTA_LMOVE )	break;		// Motion only plays while moving forward
 				pMover->SetMotion( MTI_RUN );
 			}
-#ifdef __CLIENT		
+#ifdef __CLIENT
 			if( pMover->IsNPC() )
 				if( pModel->IsAttrHit() )
 					GetWorld()->m_pCamera->SetQuake( 15 );
@@ -149,7 +149,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		// Forward-right
 	case OBJSTA_RMOVE:
 		{
-			if( pMover->m_dwFlag & MVRF_NOMOVE )	
+			if( pMover->m_dwFlag & MVRF_NOMOVE )
 				break;		// If movement is prohibited, just return.
 
 //sun: 10th Succession system	Neuz, World, Trans
@@ -160,13 +160,13 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 			if( fT < 0 )
 				fT += 360.0f;
 
-			fT = D3DXToRadian(fT);			
-			
+			fT = D3DXToRadian(fT);
+
 			if( IsStateFlag( OBJSTAF_WALK ) )		// Walking mode
 			{
 				m_vDelta.x = sinf(fT) * (fSpeed/4.0f);		// Walking....
 				m_vDelta.z = -cosf(fT) * (fSpeed/4.0f);
-				
+
 				if( GetState() != OBJSTA_RMOVE )	break;		// Motion only plays while moving forward
 				if( IsStateFlag( OBJSTAF_COMBAT ) )	// Combat mode
 					pMover->SetMotion( MTI_WALK );		// Walk in combat mode
@@ -190,7 +190,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 				if( GetState() != OBJSTA_RMOVE )		break;		// Motion only plays while moving forward
 				pMover->SetMotion( MTI_RUN );
 			}
-#ifdef __CLIENT	
+#ifdef __CLIENT
 			if( pMover->IsNPC() )
 				if( pModel->IsAttrHit() )
 					GetWorld()->m_pCamera->SetQuake( 15 );
@@ -202,7 +202,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 	// Forward
 	case OBJSTA_FMOVE:
 		{
-			if( pMover->m_dwFlag & MVRF_NOMOVE )	
+			if( pMover->m_dwFlag & MVRF_NOMOVE )
 				break;		// If movement is prohibited, just return.
 //sun: 10th Succession system	Neuz, World, Trans
 			if( pMover->GetAdjParam( DST_CHRSTATE ) & CHS_LOOT)			break;
@@ -239,31 +239,31 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 					m_vDelta.x = sinf(fTheta) * fSpeed;
 					m_vDelta.z = -cosf(fTheta) * fSpeed;
 				}
-				
-#ifdef KEYBOARD_SET	
+
+#ifdef KEYBOARD_SET
 				if ( pMover->IsMode( OLD_KEYBOARD_MODE ) )
 				{
 					if( GetState() != OBJSTA_FMOVE )	break;
-					
+
 				}
 				else
 				{
 					if ( ( GetState() != OBJSTA_FMOVE )
-					&& (GetState() != OBJSTA_BMOVE) 
+					&& (GetState() != OBJSTA_BMOVE)
 					&& (GetState() != OBJSTA_LEFT)
 					&& (GetState() != OBJSTA_RIGHT)
 					&& (GetState() != OBJSTA_LMOVE)
-					&& (GetState() != OBJSTA_RMOVE) ) 
+					&& (GetState() != OBJSTA_RMOVE) )
 					break;
 				}
 #else
 				if( GetState() != OBJSTA_FMOVE )	 break;		// Motion only plays while moving forward
-#endif					
-				
-							
+#endif
+
+
 				pMover->SetMotion( MTI_RUN );
 			}
-#ifdef __CLIENT		
+#ifdef __CLIENT
 			if( pMover->IsNPC() )
 				if( pModel->IsAttrHit() )
 					GetWorld()->m_pCamera->SetQuake( 15 );
@@ -281,14 +281,14 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		pMover->SetMotion( MTI_RUN );
 		break;
 #endif //__CLIENT
-		
+
 	// Backward
 	case OBJSTA_BMOVE:
 		if( IsActDamage() )	break;
 		m_vDelta.x =  sinf(fTheta) * (-fSpeed/5.0f);
 		m_vDelta.z = -cosf(fTheta) * (-fSpeed/5.0f);
 		if( GetState() != OBJSTA_BMOVE )		break;		// Motion only plays while moving forward
-		if( IsStateFlag( OBJSTAF_COMBAT ) )		
+		if( IsStateFlag( OBJSTAF_COMBAT ) )
 			pMover->SetMotion( MTI_BACK );	// Walk in combat mode
 		else
 			pMover->SetMotion( MTI_BACK );			// Just walk
@@ -307,11 +307,11 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 				if( g_Party.IsMember( pMover->m_idPlayer) && g_Party.m_dwModeTime[PARTY_STRETCHING_MODE] )
 				{
 					D3DXVECTOR3 v = pMover->GetPos();
-					
+
 					SkillProp* pSkillProp = prj.GetPartySkill( SKILL_INDEX( 7, ST_STRETCHING ) );
-					
+
 					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pMover->GetId() );	// Create sfx above the head.
-					
+
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(1.0f, 1.0f, 1.0f) );
 				}
@@ -392,7 +392,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 			}
 		}
 		break;
-		
+
 	case OBJSTA_APPEAR:  // Appearance scene.
 		if( pModel->IsEndFrame() )
 		{
@@ -417,12 +417,12 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 //
 //
 //				//if( GetState() != OBJSTA_LMOVE )	break;		// Motion only plays while moving forward
-//#ifdef __CLIENT		
+//#ifdef __CLIENT
 //#endif // CLIENT
-		
 
-		
-		
+
+
+
 		break;
 	case OBJSTA_RTURN:
 		if( IsActAttack() )		break;
@@ -440,10 +440,10 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		if( pMover->GetAngleX() < 45.0f )
 			pMover->AddAngleX( 1 );
 		break;
-		
+
 	// Jump - take-off
 	case OBJSTA_SJUMP1:
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			break;		// If movement is prohibited, just return.
 		SetJumpState( OBJSTA_SJUMP2 );
 		m_vDelta.y = 0.2f + (pMover->GetParam( DST_JUMPING, 0 ) / 1000.0f);
@@ -456,7 +456,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 
 	// Jump - ascend
 	case OBJSTA_SJUMP2:
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			break;		// If movement is prohibited, just return.
 		if( (GetState() & OBJSTA_COLLECT)== 0 )
 		{
@@ -472,7 +472,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 
 	// Jump - descend
 	case OBJSTA_SJUMP3:
-		if( pMover->m_dwFlag & MVRF_NOMOVE )	
+		if( pMover->m_dwFlag & MVRF_NOMOVE )
 			break;		// If movement is prohibited, just return.
 		if( (GetState() & OBJSTA_DMG_ALL) == 0 || (GetState() & OBJSTA_COLLECT)== 0 )			// Switch to descending motion only when not taking damage.
 		{
@@ -509,7 +509,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 			FLERROR_LOG( PROGRAM_NAME, _T( "processstate1()AddHonorListAck()" ) );
 #endif // __MAINSERVER
 		if(pMover->IsPlayer() )
-            ((FLWSUser*)pMover)->SetHonorAdd(HS_JUMP,HI_COUNT_CHECK);
+			((FLWSUser*)pMover)->SetHonorAdd(HS_JUMP,HI_COUNT_CHECK);
 #endif	// __WORLDSERVER
 		break;
 
@@ -521,7 +521,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 	case OBJSTA_ATK5:
 		ProcessStateAttackMelee( dwState, nParam );
 		break;
-		
+
 	case OBJSTA_SP_ATK1:
 	case OBJSTA_SP_ATK2:
 		ProcessStateAttackSP( dwState, nParam );
@@ -536,7 +536,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 	case OBJSTA_ATK_RANGE1:
 		ProcessStateAttackRange( dwState, nParam );
 		break;
-		
+
 	case OBJSTA_ATK_MELEESKILL:
 		ProcessStateMeleeSkill( dwState, nParam );
 		break;
@@ -549,10 +549,10 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 	case OBJSTA_ATK_MAGICSKILL:
 		ProcessStateMagicSkill( dwState, nParam );
 		break;
-		
+
 	//----------- Damage -------------------------
 	case OBJSTA_DMG:
-		if( pModel->IsEndFrame() )	
+		if( pModel->IsEndFrame() )
 		{
 			ResetState( OBJSTA_DMG_ALL );
 		}
@@ -566,14 +566,14 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 				ResetState( OBJSTA_DMG_FLY );			// Also release the action state.
 				break;
 			}
-			
+
 			if( m_vDelta.y == 0 )	// m_bGround is also 1 when first rising, so only touching the ground while descending is valid!
 			{
 				m_vDelta.x = m_vDelta.z = 0;	// When it falls, just remove the speed.
 				m_vDeltaE.x = m_vDelta.x;	// Friction is calculated automatically for m_vDeltaE.
 				m_vDeltaE.z = m_vDelta.z;
 				m_vDelta.y = 0.04f;
-				SetState( OBJSTA_DMG_ALL, OBJSTA_DMG_DIE );	
+				SetState( OBJSTA_DMG_ALL, OBJSTA_DMG_DIE );
 				pMover->SetMotion( MTI_DMGDIE, ANILOOP_CONT );		// Thud! Lying down after falling
 				break;
 			}
@@ -584,14 +584,14 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 	case OBJSTA_DMG_DIE:
 		m_vDelta.x = 0;
 		m_vDelta.z = 0;
-		
+
 		if( pModel->IsEndFrame() )		// When the frame ends, it is lying dead. The motion continues as the current motion.
 		{
-			if( pMover->m_nHitPoint > 0 )	// If HP remains after falling to the ground 
+			if( pMover->m_nHitPoint > 0 )	// If HP remains after falling to the ground
 			{
 				SetState( OBJSTA_DMG_ALL, OBJSTA_DMG_LIVE );	// get up again
 				pMover->SetMotion( MTI_DMGLIVE, ANILOOP_1PLAY );	// Getting-up motion
-			} 
+			}
 			else
 			{
 				SetState( OBJSTA_DMG_ALL, OBJSTA_DEAD );		// If there is no HP, die immediately.
@@ -616,12 +616,12 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 		pMover->m_dwFlag &= (~MVRF_NOACTION);		// Also release the action prohibition
  #ifdef __WORLDSERVER
 		// On the client, object removal comes separately, so this part need not run.
-		if( !pMover->IsPlayer() ) 
+		if( !pMover->IsPlayer() )
 		{
 			m_nDeadCnt--;
 			/*
 			if( pMover->IsResourceMonster() )		// Is it a monster with resources
-			{				
+			{
 				if( pMover->m_nResource == 0 )		// Are the resources used up
 				{
 					if( m_nDeadCnt > 10800 - 200 )	// It just appeared, so if resources are already used up, something is wrong.
@@ -635,7 +635,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 				SetState( OBJSTA_DMG_ALL, OBJSTA_DISAPPEAR );	// Switch to disappearing state
 				m_nCount = 0;
 			}
-		} 
+		}
  #endif // WORLDSERVER
 
 #ifdef __CLIENT
@@ -698,7 +698,7 @@ void	CActionMover::ProcessStateMeleeSkill( DWORD /*dwState*/, int /*nParam*/ )
 			ResetState( OBJSTA_ATK_ALL );
 			return;
 		}
-	} 
+	}
 	else
 	{
 		if( pModel->m_fFrameCurrent >= (pModel->m_nFrameMax * 0.65f) )	// Use a different method than this when canceling motions!!!!!!!!!!!!!!!!!!!!!
@@ -717,12 +717,12 @@ void	CActionMover::ProcessStateMeleeSkill( DWORD /*dwState*/, int /*nParam*/ )
 			m_nShootCnt--;				// Decrease the count by one.
 		}
 	}
-	
+
 
 	if( pModel->m_nPause > 0 )
 	{
 		pModel->m_nPause --;
-	} 
+	}
 	else
 	{
 		if( pModel->IsAttrHit() )	// Is there a hit attribute in the current frame?
@@ -732,7 +732,7 @@ void	CActionMover::ProcessStateMeleeSkill( DWORD /*dwState*/, int /*nParam*/ )
 				D3DXVECTOR3 vForce;
 				AngleToVectorXZ( &vForce, pMover->GetAngle(), 0.75f );		// Set the forward charging force.
 				SetExternalForce( vForce );
-			} 
+			}
 			else if( nSkill == SKILL_INDEX( 152, SI_BIL_KNU_BELIALSMESHING ) )	// Belial Smashing also moves forward.
 			{
 				D3DXVECTOR3 vForce;
@@ -743,11 +743,11 @@ void	CActionMover::ProcessStateMeleeSkill( DWORD /*dwState*/, int /*nParam*/ )
 			g_cSkillSystem->OnMeleeSkill( pMover, 0, m_nMotionHitCount );	// Call the mover's handler.
 			m_nMotionHitCount++;
 
-#ifdef __CLIENT			
+#ifdef __CLIENT
 			pModel->m_nPause = 4;	// Frame stop - stop only on the client.
 #endif
 
-			if( pMover->GetAct() != OBJACT_USESKILL )	
+			if( pMover->GetAct() != OBJACT_USESKILL )
 				return;	// Switched to another command after skill use before the hit point. This situation must not happen.
 
 			int		nSkill = pMover->GetActParam(0);
@@ -761,7 +761,7 @@ void	CActionMover::ProcessStateMeleeSkill( DWORD /*dwState*/, int /*nParam*/ )
 			BOOL bRet = pMover->GetSkillProp( &pSkillProp, &pAddSkillProp, nSkill, dwLevel, "ProcessStateMeleeSkill" );
 			if( bRet == FALSE )
 				return;
-			
+
 			if( pAddSkillProp->nSkillCount > 0 )		// For magic skills, when there is a projectile count.
 			{
 				m_nShootCnt = pAddSkillProp->nSkillCount;		// Fire in turn once every xx frames after the casting fire motion.
@@ -780,7 +780,7 @@ void	CActionMover::ProcessStateMagicCasting( DWORD dwState, int /*nParam*/ )
 {
 	CMover* pMover = m_pMover;
 	CModelObject *pModel = (CModelObject *)pMover->m_pModel;
-	
+
 	if( dwState == OBJSTA_ATK_CASTING1 )	// Raising the arm
 	{
 		if( pModel->IsEndFrame() )	// If the animation has ended, next.
@@ -788,7 +788,7 @@ void	CActionMover::ProcessStateMagicCasting( DWORD dwState, int /*nParam*/ )
 			pMover->SetMotion( pMover->m_dwMotion + 1, ANILOOP_LOOP, MOP_SWDFORCE | MOP_NO_TRANS | MOP_FIXED );		// To the next motion
 			SetState( OBJSTA_ATK_ALL, OBJSTA_ATK_CASTING2 );
 		}
-	} 
+	}
 	else if( dwState == OBJSTA_ATK_CASTING2 )	// In cast time delay
 	{
 		if( m_nCount >= ( m_nCastingTime ) )
@@ -810,7 +810,7 @@ void	CActionMover::ProcessStateMagicCasting( DWORD dwState, int /*nParam*/ )
 	pModel->m_SparkInfo.m_v3Color.z = 2.0f;
 	pModel->m_SparkInfo.m_nCnt = 0;
 	pModel->m_SparkInfo.m_fLerp= 1.0f;
-	
+
 	AngleToVectorXZ( &pModel->m_SparkInfo.m_v3SparkDir, pMover->GetAngle(), -1.0f );
 #endif //defined(__CLIENT)
 }
@@ -841,8 +841,8 @@ void	CActionMover::ProcessStateMagicSkill( DWORD /*dwState*/, int /*nParam*/ )
 	{
 		g_cSkillSystem->OnMagicSkill( pMover, 0, m_nMotionHitCount );	// Call the mover's handler.
 		m_nMotionHitCount++;
-		
-		if( pMover->GetAct() != OBJACT_USESKILL )	
+
+		if( pMover->GetAct() != OBJACT_USESKILL )
 			return;	// Switched to another command after skill use before the hit point. This situation must not happen.
 
 		int		nSkill = pMover->GetActParam(0);
@@ -850,19 +850,19 @@ void	CActionMover::ProcessStateMagicSkill( DWORD /*dwState*/, int /*nParam*/ )
 		UNREFERENCED_PARAMETER( idTarget );
 
 		DWORD	dwLevel = pMover->GetActParam(3);
-		
+
 		SkillProp* pSkillProp = NULL;
 		AddSkillProp* pAddSkillProp = NULL;
 		BOOL bRet = pMover->GetSkillProp( &pSkillProp, &pAddSkillProp, nSkill, dwLevel, "ProcessStateMagicSkill" );
 		if( bRet == FALSE )
 			return;
-		
+
 		if( pAddSkillProp->nSkillCount > 0 )		// For magic skills, when there is a projectile count.
 		{
 			m_nShootCnt = pAddSkillProp->nSkillCount;		// Fire in turn once every xx frames after the casting fire motion.
 			m_nShootCnt --;		// One was already fired here, so it is right to subtract one.
 		}
-		
+
 	}
 }
 
@@ -897,7 +897,7 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 			}
 			if( pModel->IsEndFrame() )		// The animation has ended. Whether to move on to the combo or not.
 			{
-#ifdef __WORLDSERVER					
+#ifdef __WORLDSERVER
 				m_objidHit = NULL_ID;
 #endif
 				ResetState( OBJSTA_ATK_ALL );
@@ -918,9 +918,9 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 							g_WndMng.m_pWndWorld->GetNextSkill() == NEXTSKILL_NONE
 							&& pMover->IsRangeObj( pHitObj, pMover->GetAttackRange( pItemProp != NULL ? pItemProp->dwAttackRange : AR_SHORT ) ) == TRUE )	// Check whether within attackable range.
 						{
-							
+
 							pMover->DoAttackMelee( pHitObj, dwNextMsg, 0 );
-							
+
 						}
 						else
 							m_objidHit = NULL_ID;
@@ -928,8 +928,8 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 				}
 #endif	// CLIENT
 			}
-		} 
-		else	
+		}
+		else
 		// monster
 		{
 #ifdef __CLIENT
@@ -940,7 +940,7 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 					if( (pMover->m_dwFlag & MVRF_LASERCHARGE) == 0 )	// The laser charging effect has not been created yet.
 					{
 						// Energy-gathering effect at the forehead.
-						CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1611, XI_NPCSP1DIRAMP ), pMover->GetPos(), pMover->GetId(), D3DXVECTOR3(0,0,0), NULL_ID, -1 );			
+						CSfx *pSfx = CreateSfx( D3DDEVICE, XI_INDEX( 1611, XI_NPCSP1DIRAMP ), pMover->GetPos(), pMover->GetId(), D3DXVECTOR3(0,0,0), NULL_ID, -1 );
 						if( pSfx )
 						{
 							pSfx->SetScale( D3DXVECTOR3( 2.0f, 2.0f, 2.0f ) );
@@ -977,28 +977,28 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 					{
 						CSfxMushmootCharge *pSfx = NULL;
 						// Energy-gathering effect at the forehead.
-						pSfx = (CSfxMushmootCharge*)CreateSfx( D3DDEVICE, XI_INDEX( 1747, XI_SKILL_MUSHMOOT_CHARGE ), pMover->GetPos(), pMover->GetId(), D3DXVECTOR3(0,0,0), NULL_ID, -1 );			
+						pSfx = (CSfxMushmootCharge*)CreateSfx( D3DDEVICE, XI_INDEX( 1747, XI_SKILL_MUSHMOOT_CHARGE ), pMover->GetPos(), pMover->GetId(), D3DXVECTOR3(0,0,0), NULL_ID, -1 );
 						if( pSfx )
 						{
 							pSfx->m_nEventPos = 1;
 							pSfx->SetScale( D3DXVECTOR3( 2.0f, 2.0f, 2.0f ) );
 							pMover->m_dwFlag |= MVRF_LASERCHARGE;
 						}
-						pSfx = (CSfxMushmootCharge*)CreateSfx( D3DDEVICE, XI_INDEX( 1747, XI_SKILL_MUSHMOOT_CHARGE ), pMover->GetPos(), pMover->GetId(), D3DXVECTOR3(0,0,0), NULL_ID, -1 );			
+						pSfx = (CSfxMushmootCharge*)CreateSfx( D3DDEVICE, XI_INDEX( 1747, XI_SKILL_MUSHMOOT_CHARGE ), pMover->GetPos(), pMover->GetId(), D3DXVECTOR3(0,0,0), NULL_ID, -1 );
 						if( pSfx )
 						{
 							pSfx->m_nEventPos = 2;
 							pSfx->SetScale( D3DXVECTOR3( 2.0f, 2.0f, 2.0f ) );
 							pMover->m_dwFlag |= MVRF_LASERCHARGE;
 						}
-						pSfx = (CSfxMushmootCharge*)CreateSfx( D3DDEVICE, XI_INDEX( 1747, XI_SKILL_MUSHMOOT_CHARGE ), pMover->GetPos(), pMover->GetId(), D3DXVECTOR3(0,0,0), NULL_ID, -1 );			
+						pSfx = (CSfxMushmootCharge*)CreateSfx( D3DDEVICE, XI_INDEX( 1747, XI_SKILL_MUSHMOOT_CHARGE ), pMover->GetPos(), pMover->GetId(), D3DXVECTOR3(0,0,0), NULL_ID, -1 );
 						if( pSfx )
 						{
 							pSfx->m_nEventPos = 3;
 							pSfx->SetScale( D3DXVECTOR3( 2.0f, 2.0f, 2.0f ) );
 							pMover->m_dwFlag |= MVRF_LASERCHARGE;
 						}
-						pSfx = (CSfxMushmootCharge*)CreateSfx( D3DDEVICE, XI_INDEX( 1747, XI_SKILL_MUSHMOOT_CHARGE ), pMover->GetPos(), pMover->GetId(), D3DXVECTOR3(0,0,0), NULL_ID, -1 );			
+						pSfx = (CSfxMushmootCharge*)CreateSfx( D3DDEVICE, XI_INDEX( 1747, XI_SKILL_MUSHMOOT_CHARGE ), pMover->GetPos(), pMover->GetId(), D3DXVECTOR3(0,0,0), NULL_ID, -1 );
 						if( pSfx )
 						{
 							pSfx->m_nEventPos = 4;
@@ -1007,7 +1007,7 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 						}
 					}
 				}
-			}	
+			}
 #endif // Client
 			if( pMover->m_dwFlag & MVRF_HITCONT )
 				pMover->OnAttackMeleeContinue( dwState );
@@ -1026,7 +1026,7 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 				pMover->m_pActMover->m_nMotionHitCount = 0;
 			}
 		}
-		
+
 		if( pModel->m_nPause > 0 )
 		{
 #ifdef __CLIENT
@@ -1074,18 +1074,18 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 					nEffLevel = 2;
 				else if( nOption >= 4 )	// 4 ~ 6
 					nEffLevel = 1;
-				else 
+				else
 					nEffLevel = 0;
-					
+
 				for( i = 0; i < 1; i ++ )
 				{
 					fAngXZ = xRandomF(360);
-					
+
 					fAngXZ = D3DXToRadian( fAngXZ );
 					fAngH = 15.0f + xRandomF(45);
 					fAngH = D3DXToRadian( fAngH );
 					fSpeed = (0.1f + xRandomF(0.03f));// / 1.0f;
-					
+
 					fDist = cosf(-fAngH) * fSpeed;
 					vVel.x = sinf(fAngXZ) * fDist;
 					vVel.z = -cosf(fAngXZ) * fDist;
@@ -1103,11 +1103,11 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 				}
 			}
 #endif // CLIENT
-		
+
 		// When the pose count ends, start being pushed back
 		// 2006.09.16 raiders blocked. Reason: m_fAccAng of CActionMover is an unused variable
-			--pModel->m_nPause; 
-		// Pause > 0 
+			--pModel->m_nPause;
+		// Pause > 0
 		}
 		else
 		{
@@ -1124,28 +1124,28 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 					break;
 
 				DWORD dwSfxObj = pItemProp->dwSfxObj2;
-				
-				if( dwSfxObj == NULL_ID )	
+
+				if( dwSfxObj == NULL_ID )
 					break;
-				
+
 				D3DXVECTOR3 vPos;
 				D3DXVECTOR3 vLocal;
-				D3DXVECTOR3 vPosSrc   = pMover->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // Arbitrarily raise the fire point. Workaround 
-				D3DXVECTOR3 vPosDest  = pHitObj->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // Arbitrarily raise the target point. Workaround 
-				
+				D3DXVECTOR3 vPosSrc   = pMover->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // Arbitrarily raise the fire point. Workaround
+				D3DXVECTOR3 vPosDest  = pHitObj->GetPos() + D3DXVECTOR3( 0.0f, 1.0f, 0.0f ); // Arbitrarily raise the target point. Workaround
+
 				CSfx* pSfx = NULL;
-				
+
 				if( pMover->m_dwMotion == MTI_ATK1 )
 				{
 					pModel->GetHandPos( &vPos, PARTS_RWEAPON, pMover->GetMatrixWorld() );
-					pSfx = CreateSfxYoYo( D3DDEVICE, dwSfxObj, vPos, pMover->GetId(), vPosDest );	
-					((CSfxItemYoyoAtk*)pSfx)->MakePath(PARTS_RWEAPON);					
+					pSfx = CreateSfxYoYo( D3DDEVICE, dwSfxObj, vPos, pMover->GetId(), vPosDest );
+					((CSfxItemYoyoAtk*)pSfx)->MakePath(PARTS_RWEAPON);
 				}
 				else
 				if( pMover->m_dwMotion == MTI_ATK2 )
 				{
 					pModel->GetHandPos( &vPos, PARTS_LWEAPON, pMover->GetMatrixWorld() );
-					pSfx = CreateSfxYoYo( D3DDEVICE, dwSfxObj, vPos, pMover->GetId(), vPosDest );	
+					pSfx = CreateSfxYoYo( D3DDEVICE, dwSfxObj, vPos, pMover->GetId(), vPosDest );
 					((CSfxItemYoyoAtk*)pSfx)->MakePath(PARTS_LWEAPON);
 				}
 			}
@@ -1154,7 +1154,7 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 			if( pModel->IsAttrHit() )	// Is there a hit attribute in the current frame?
 			{
 				pMover->m_dwFlag |= MVRF_HITCONT;
-				
+
 				CMover* pHitObj	= prj.GetMover( m_idTarget );
 				if( IsValidObj( (CObj*)pHitObj ) && pHitObj->IsLive() )
 				{
@@ -1166,17 +1166,17 @@ void	CActionMover::ProcessStateAttackMelee( DWORD dwState, int /*nParam*/ )
 #if defined(__CLIENT)
 			if( pModel->IsAttrQuake() )
 			{
-				if( pMover->m_dwIndex == OBJECT_INDEX( 165, MI_BIGMUSCLE ) || 
-					pMover->m_dwIndex == OBJECT_INDEX( 166, MI_KRRR ) || 
+				if( pMover->m_dwIndex == OBJECT_INDEX( 165, MI_BIGMUSCLE ) ||
+					pMover->m_dwIndex == OBJECT_INDEX( 166, MI_KRRR ) ||
 					pMover->m_dwIndex == OBJECT_INDEX( 1554, MI_KRRR2 ) ||
 					pMover->m_dwIndex == OBJECT_INDEX( 167, MI_MUSHMOOT ) ||
 					pMover->m_dwIndex == OBJECT_INDEX( 1552, MI_MUSHMOOT2 ) ||
 					pMover->m_dwIndex == OBJECT_INDEX( 1565, MI_GIANTTREEK1 )
 					)
-					pMover->GetWorld()->m_pCamera->SetQuake( 60, 0.7f );	
+					pMover->GetWorld()->m_pCamera->SetQuake( 60, 0.7f );
 			}
 #endif // defined(__CLIENT)
-			
+
 		}
 		break;
 	}
@@ -1189,7 +1189,7 @@ void	CActionMover::ProcessStateAttackSP( DWORD dwState, int /*nParam*/ )
 {
 	CMover* pMover = m_pMover;
 	CModelObject	*pModel = (CModelObject *)pMover->m_pModel;
-	
+
 	switch( dwState )
 	{
 	case OBJSTA_SP_ATK1:
@@ -1198,7 +1198,7 @@ void	CActionMover::ProcessStateAttackSP( DWORD dwState, int /*nParam*/ )
 		{
 			ResetState( OBJSTA_ATK_ALL );
 		}
-		if( pModel->IsAttrHit() )			// Is there a hit attribute in the current frame? 
+		if( pModel->IsAttrHit() )			// Is there a hit attribute in the current frame?
 		{
 			pMover->OnAttackSP();		// Call the mover's special attack handler.
 		}
@@ -1214,14 +1214,14 @@ void	CActionMover::ProcessStateAttackMagic( DWORD dwState, int /*nParam*/ )
 {
 	CMover* pMover = m_pMover;
 	CModelObject	*pModel = (CModelObject *)pMover->m_pModel;
-	
+
 	switch( dwState )
 	{
 	case OBJSTA_ATK_MAGIC1:
 		if( pModel->IsEndFrame() )
 			ResetState( OBJSTA_ATK_ALL );
 
-		if( pModel->IsAttrHit() )			// Is there a hit attribute in the current frame? 
+		if( pModel->IsAttrHit() )			// Is there a hit attribute in the current frame?
 		{
 			pMover->OnAttackMagic();		// Call the mover's wand attack handler.
 		}
@@ -1237,7 +1237,7 @@ void	CActionMover::ProcessStateAttackRange( DWORD dwState, int /*nParam*/ )
 {
 	CMover* pMover = m_pMover;
 	CModelObject	*pModel = (CModelObject *)pMover->m_pModel;
-	
+
 	switch( dwState )
 	{
 	case OBJSTA_ATK_RANGE1:
@@ -1246,9 +1246,9 @@ void	CActionMover::ProcessStateAttackRange( DWORD dwState, int /*nParam*/ )
 		{
 			ResetState( OBJSTA_ATK_ALL );
 		}
-		if( pModel->IsAttrHit() )			// Is there a hit attribute in the current frame? 
+		if( pModel->IsAttrHit() )			// Is there a hit attribute in the current frame?
 		{
-			pMover->m_dwFlag |= MVRF_HITCONT;	
+			pMover->m_dwFlag |= MVRF_HITCONT;
 			CMover* pHitObj	= prj.GetMover( m_idTarget );
 
 			if( IsValidObj( (CObj*)pHitObj ) && pHitObj->IsLive() )
@@ -1258,4 +1258,3 @@ void	CActionMover::ProcessStateAttackRange( DWORD dwState, int /*nParam*/ )
 	}
 
 }
-

@@ -4,21 +4,21 @@
 #include "WndManager.h"
 
 
-CWndMotion::CWndMotion() 
-{ 
-} 
-CWndMotion::~CWndMotion() 
-{ 
-} 
-void CWndMotion::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
+CWndMotion::CWndMotion()
+{
+}
+CWndMotion::~CWndMotion()
+{
+}
+void CWndMotion::OnDraw( C2DRender* p2DRender )
+{
+}
 void CWndMotion::OnMouseWndSurface( CPoint point )
 {
-}	
-void CWndMotion::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndMotion::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 
 	CRect rect = GetClientRect();
@@ -29,50 +29,50 @@ void CWndMotion::OnInitialUpdate()
 	m_wndEmoticon.Create( WBS_CHILD | WBS_NODRAWFRAME , rect, lpTapCtrl, 1000001 );
 
 	WTCITEM tabTabItem;
-	
+
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 	tabTabItem.pszText = prj.GetText(TID_GAME_TOOLTIP_MOTION);//"Basic";
 	tabTabItem.pWndBase = &m_wndMotion1;
 	lpTapCtrl->InsertItem( 0, &tabTabItem );
-	
+
 	tabTabItem.pszText = prj.GetText(TID_GAME_TOOLTIP_EMOTICON);//"Detailed";
 	tabTabItem.pWndBase = &m_wndEmoticon;
 	lpTapCtrl->InsertItem( 1, &tabTabItem );
 	lpTapCtrl->SetCurSel( 0 );
-	
+
 	lpTapCtrl->SetButtonLength( 130 );
 
-	
+
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CPoint point( rectRoot.left, rectRoot.top  );
-	
+
 	CRect rectWindow = GetWindowRect();
 	Move( point );
-} 
+}
 // The window opens when this function is called for the first time.
-BOOL CWndMotion::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndMotion::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MOTION, 0, CPoint( 0, 0 ), pWndParent );
-} 
-BOOL CWndMotion::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+}
+BOOL CWndMotion::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndMotion::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndMotion::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndMotion::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndMotion::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndMotion::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndMotion::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndMotion::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 void CWndMotion::OnMouseMove( UINT nFlags, CPoint point )
 {
 }
@@ -80,7 +80,7 @@ void CWndMotion::OnMouseMove( UINT nFlags, CPoint point )
 CWndMotion1::CWndMotion1()
 {
 	m_pSelectMotion = NULL;
-	m_nSelect = 0;	
+	m_nSelect = 0;
 }
 CWndMotion1::~CWndMotion1()
 {
@@ -99,7 +99,7 @@ void CWndMotion1::OnDraw(C2DRender* p2DRender)
 			p2DRender->RenderTexture( CPoint( ( j - ( ny * 8 ) ) * 32 + 3, 7 + ( ny * 32 ) ), pMotionProp->pTexture );
 			j++;
 		}
-	}	
+	}
 }
 void CWndMotion1::OnInitialUpdate()
 {
@@ -124,11 +124,11 @@ void CWndMotion1::OnInitialUpdate()
 BOOL CWndMotion1::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
 	CRect rectWindow = m_pWndRoot->GetWindowRect();
-	CRect rect( 240, 0, 240 + 330, 255 - 135 ); 
+	CRect rect( 240, 0, 240 + 330, 255 - 135 );
 	return CWndBase::Create(WBS_THICKFRAME|WBS_MOVE|WBS_SOUND|WBS_CAPTION|WBS_EXTENSION,rect,pWndParent,dwWndId);
 }
 BOOL CWndMotion1::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
-{ 
+{
 	return CWndBase::OnChildNotify( message, nID, pLResult );
 }
 BOOL CWndMotion1::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
@@ -158,7 +158,7 @@ void CWndMotion1::OnLButtonUp(UINT nFlags, CPoint point)
 {
 	if( m_pSelectMotion )
 		g_WndMng.ObjectExecutor( SHORTCUT_MOTION, m_pSelectMotion->dwID );
-			
+
 }
 void CWndMotion1::OnLButtonDown(UINT nFlags, CPoint point)
 {
@@ -174,9 +174,9 @@ void CWndMotion1::OnLButtonDown(UINT nFlags, CPoint point)
 			ny = j / 8;
 			pt = CPoint( ( j - ( ny * 8 ) ) * 32 + 3, 7 + ( ny * 32 ) );
 			CRect rect( pt.x, pt.y, pt.x+32, pt.y+32 );
-			
+
 			CPoint pt2 = point;
-			
+
 			ClientToScreen( &pt2 );
 			ClientToScreen( &rect );
 
@@ -191,7 +191,7 @@ void CWndMotion1::OnLButtonDown(UINT nFlags, CPoint point)
 				m_pSelectMotion = NULL;
 				m_nSelect = 0;
 			}
-			
+
 			j++;
 		}
 	}
@@ -201,7 +201,7 @@ BOOL CWndMotion1::Process( void )
 {
 	if( !IsFocusChild() )
 		return FALSE;
-	
+
 	CPoint point = GetMousePoint();
 	CPoint pt;
 	MotionProp* pMotionProp = NULL;
@@ -221,26 +221,26 @@ BOOL CWndMotion1::Process( void )
 			ny = j / 8;
 			pt = CPoint( ( j - ( ny * 8 ) ) * 32 + 3, 7 + ( ny * 32 ) );
 			CRect rect( pt.x, pt.y, pt.x+32, pt.y+32 );
-			
+
 			CPoint pt2 = point;
-			
+
 			ClientToScreen( &pt2 );
 			ClientToScreen( &rect );
-			
+
 			TCHAR szDesc [ 1024 ] = { 0 };
 			FLStrcpy( szDesc, _countof( szDesc ), pMotionProp->szDesc );
-			
+
 			if( g_pPlayer )
 			{
 				TCHAR szChar[ 256 ] = { 0 };
 				FLSPrintf( szChar, _countof( szChar ), prj.GetText(TID_CHEER_MESSAGE1), g_pPlayer->m_nCheerPoint );
 				FLStrcat( szDesc, _countof( szDesc ), "\n" );
 				FLStrcat( szDesc, _countof( szDesc ), szChar );
-				
+
 				if( g_pPlayer->m_nCheerPoint < MAX_CHEERPOINT )
 				{
 					CTimeSpan ct( ((g_pPlayer->m_dwTickCheer - GetTickCount()) / 1000) );		// Convert the remaining time to seconds and return it
-					
+
 					TCHAR szChar2[ 256 ] = { 0 };
 					if( ct.GetMinutes() <= 0 )
 					{
@@ -250,14 +250,14 @@ BOOL CWndMotion1::Process( void )
 					{
 						FLSPrintf( szChar2, _countof( szChar2 ), prj.GetText(TID_PK_LIMIT_MINUTE), ct.GetMinutes() );
 					}
-					
+
 					FLStrcat( szDesc, _countof( szDesc ), "\n" );
-					FLStrcat( szDesc, _countof( szDesc ), prj.GetText(TID_CHEER_MESSAGE2) );	
-					FLStrcat( szDesc, _countof( szDesc ), szChar2 );	
+					FLStrcat( szDesc, _countof( szDesc ), prj.GetText(TID_CHEER_MESSAGE2) );
+					FLStrcat( szDesc, _countof( szDesc ), szChar2 );
 				}
-				
+
 				g_toolTip.PutToolTip( pt.x + 10000, szDesc, rect, pt2, 0 );
-				
+
 				break;
 			}
 			j++;
@@ -281,22 +281,22 @@ void CWndMotion1::OnMouseWndSurface( CPoint point )
 			ny = j / 8;
 			pt = CPoint( ( j - ( ny * 8 ) ) * 32 + 3, 7 + ( ny * 32 ) );
 			CRect rect( pt.x, pt.y, pt.x+32, pt.y+32 );
-	
+
 			CPoint pt2 = point;
-			
+
 			ClientToScreen( &pt2 );
 			ClientToScreen( &rect );
-			
+
 			TCHAR szDesc [ 1024 ] = { 0 };
 			FLStrcpy( szDesc, _countof( szDesc ), pMotionProp->szDesc );
 
-			if( pMotionProp->dwID != MOT_BASE_CHEER )		
+			if( pMotionProp->dwID != MOT_BASE_CHEER )
 				g_toolTip.PutToolTip( pt.x + 10000, szDesc, rect, pt2, 0 );
-			
+
 			j++;
 		}
 	}
-}	
+}
 void CWndMotion1::OnMouseMove( UINT nFlags, CPoint point )
 {
 	if( m_pSelectMotion && IsPush())
@@ -320,7 +320,7 @@ void CWndEmoticon::OnDraw(C2DRender* p2DRender)
 {
 	int j = 0;
 	int ny = 0;
-	
+
 	for( int i=0; i < (int)( g_DialogMsg.m_texEmoticonUser.GetNumber() ); i++ )
 	{
 		CTexture *pTexture = g_DialogMsg.m_texEmoticonUser.GetAt(i);
@@ -341,11 +341,11 @@ void CWndEmoticon::OnInitialUpdate()
 BOOL CWndEmoticon::Initialize( CWndBase* pWndParent, DWORD dwWndId )
 {
 	CRect rectWindow = m_pWndRoot->GetWindowRect();
-	CRect rect( 240, 0, 240 + 330, 255 - 135 ); 
+	CRect rect( 240, 0, 240 + 330, 255 - 135 );
 	return CWndBase::Create(WBS_THICKFRAME|WBS_MOVE|WBS_SOUND|WBS_CAPTION|WBS_EXTENSION,rect,pWndParent,dwWndId);
 }
 BOOL CWndEmoticon::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
-{ 
+{
 	return CWndBase::OnChildNotify( message, nID, pLResult );
 }
 BOOL CWndEmoticon::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
@@ -359,7 +359,7 @@ void CWndEmoticon::OnSize(UINT nType, int cx, int cy)
 void CWndEmoticon::OnLButtonUp(UINT nFlags, CPoint point)
 {
 	if( m_pSelectTexture )
-		g_WndMng.ObjectExecutor( SHORTCUT_EMOTICON, m_nSelect );	
+		g_WndMng.ObjectExecutor( SHORTCUT_EMOTICON, m_nSelect );
 }
 void CWndEmoticon::OnLButtonDown(UINT nFlags, CPoint point)
 {
@@ -377,9 +377,9 @@ void CWndEmoticon::OnLButtonDown(UINT nFlags, CPoint point)
 			ny = j / 8;
 			pt = CPoint( ( j - ( ny * 8 ) ) * 32 + 3, 7 + ( ny * 32 ) );
 			CRect rect( pt.x, pt.y, pt.x+32, pt.y+32 );
-			
+
 			CPoint pt2 = point;
-			
+
 			ClientToScreen( &pt2 );
 			ClientToScreen( &rect );
 
@@ -389,7 +389,7 @@ void CWndEmoticon::OnLButtonDown(UINT nFlags, CPoint point)
 				m_nSelect = i;
 				break;
 			}
-			
+
 			j++;
 		}
 	}
@@ -407,12 +407,12 @@ void CWndEmoticon::OnMouseWndSurface( CPoint point )
 			ny = j / 8;
 			pt = CPoint( ( j - ( ny * 8 ) ) * 32 + 3, 7 + ( ny * 32 ) );
 			CRect rect( pt.x, pt.y, pt.x+32, pt.y+32 );
-			
+
 			CPoint pt2 = point;
-			
+
 			ClientToScreen( &pt2 );
 			ClientToScreen( &rect );
-			
+
 			if( PtInRect( &rect, pt2 ) )
 			{
 				TCHAR szCmd[1024] = { 0 };
@@ -422,13 +422,13 @@ void CWndEmoticon::OnMouseWndSurface( CPoint point )
 
 				g_toolTip.PutToolTip( pt.x + 10000, szCmd, rect, pt2, 0 );
 			}
-			
+
 			j++;
 		}
 	}
-	
-	
-}	
+
+
+}
 void CWndEmoticon::OnMouseMove( UINT nFlags, CPoint point )
 {
 	if( m_pSelectTexture && IsPush())
@@ -442,11 +442,10 @@ void CWndEmoticon::OnMouseMove( UINT nFlags, CPoint point )
 		m_GlobalShortcut.m_dwData     = (DWORD) m_pSelectTexture;
 
 		TCHAR szCmd[1024] = { 0 };
-		
+
 		FLStrcat( szCmd, _countof( szCmd ), "/" );
 		FLStrcat( szCmd, _countof( szCmd ), g_DialogMsg.m_EmiticonCmd[m_nSelect].m_szCommand );
-		
+
 		FLStrcpy( m_GlobalShortcut.m_szString, _countof( m_GlobalShortcut.m_szString ), szCmd  );
 	}
 }
-

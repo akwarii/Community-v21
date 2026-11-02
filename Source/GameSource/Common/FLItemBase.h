@@ -9,13 +9,13 @@ class FLItemBase
 		FLItemBase();
 		FLItemBase( const FLItemBase & rhs );
 		virtual ~FLItemBase()	{}
-		
+
 		virtual	FLItemBase &	operator = ( const FLItemBase & rhs );
-		
-		
+
+
 		virtual void	Serialize( CAr & ar ) const;
 		virtual void	Deserialize( CAr & ar );
-		
+
 		BOOL			IsEmpty() const { return m_dwItemId ? FALSE : TRUE; }
 		BOOL			IsQuest() const;
 

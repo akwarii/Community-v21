@@ -69,16 +69,16 @@ public:
 
 	PT_ITEM_SPEC			GetSpecItem( DWORD dwItemCode );
 	PT_ITEM_SPEC			GetSpecItem( const TCHAR* pItemName );
-	
+
 	PT_TELEPORTMAP_POINT	GetSpecTeleportMapPoint( DWORD dwPointID );
 
 	PT_WORLD_EXPAND_LAYER	GetSpecWorldExpandLayer( DWORD dwWorldID );
-	
+
 	PT_CHARGE_ZONE_WORLD	GetSpecChargeZoneWorldByPointID( DWORD dwPointID );
 	PT_CHARGE_ZONE_WORLD	GetSpecChargeZoneWorldByWorldID( DWORD dwWorldID );
 	bool					GetSpecChargeZoneWorldByItemID( DWORD dwItemID, SpecChargeZoneWorldMap* mapChargeZoneWorld );
 	bool					IsChargeZoneWorld( DWORD dwWorldID );
-	
+
 	bool					GetSpecChargeZoneTicket( DWORD dwItemID, SpecChargeZoneTicketVec* vecChargeZoneTicket );
 	bool					IsChargeZoneTicket( DWORD dwItemID );
 

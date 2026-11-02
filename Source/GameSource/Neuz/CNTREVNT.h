@@ -2,13 +2,13 @@
 #define CNTREVNT_H
 
 #include <shlobj.h>
-#include <EXDISPID.H> 
+#include <EXDISPID.H>
 #include <ATLBASE.H>
 
 class CWebEventSink : public IDispatch
 {
 public:
- 
+
    CWebEventSink()
    {
       m_cRef = 0;
@@ -75,7 +75,7 @@ private:
    LONG m_cRef;
 };
 
-class CWebContainer : public IOleClientSite, 
+class CWebContainer : public IOleClientSite,
                       public IOleInPlaceSite,
                       public IOleInPlaceFrame,
                       public IOleControlSite,
@@ -191,7 +191,7 @@ public:
    }
 
    STDMETHOD (GetWindowContext)(
-      IOleInPlaceFrame    **ppFrame, 
+      IOleInPlaceFrame    **ppFrame,
       IOleInPlaceUIWindow **ppIIPUIWin,
       LPRECT                prcPosRect,
       LPRECT                prcClipRect,
@@ -385,4 +385,3 @@ private:
 };
 
 #endif
-

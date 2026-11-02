@@ -6,28 +6,28 @@
 
 /****************************************************
   WndId : APP_BAG_EX - Portable bag
-  CtrlId : WIDC_EXBAG1 - 
-  CtrlId : WIDC_EXBAG2 - 
+  CtrlId : WIDC_EXBAG1 -
+  CtrlId : WIDC_EXBAG2 -
   CtrlId : WIDC_TABCTRL3 - TabCtrl
-  CtrlId : WIDC_BASIC - 
+  CtrlId : WIDC_BASIC -
   CtrlId : WIDC_TABCTRL2 - TabCtrl
-  CtrlId : WIDC_ICO_BAG1 - 
-  CtrlId : WIDC_ICO_BAG2 - 
+  CtrlId : WIDC_ICO_BAG1 -
+  CtrlId : WIDC_ICO_BAG2 -
 ****************************************************/
 //sun: 11, Pouch
 
-CWndBagEx::CWndBagEx() 
-{ 
+CWndBagEx::CWndBagEx()
+{
 	m_bUse[0] = FALSE;
 	m_bUse[1] = FALSE;
 	m_pTexNouse		= NULL;
 	m_pTexIco		= NULL;;
 	m_pTexIco_empty = NULL;
-} 
+}
 
-CWndBagEx::~CWndBagEx() 
-{ 
-} 
+CWndBagEx::~CWndBagEx()
+{
+}
 
 void CWndBagEx::InitItem( void )
 {
@@ -54,48 +54,48 @@ void CWndBagEx::InitItem( void )
 // 	// Check whether the bag is enabled
 }
 
-void CWndBagEx::OnDraw( C2DRender* p2DRender ) 
-{ 
-	
+void CWndBagEx::OnDraw( C2DRender* p2DRender )
+{
+
 	int     nBag[2] = { WIDC_CUSTOM4, WIDC_CUSTOM5};
 	int     nIco[2] = { WIDC_ICO_BAG1, WIDC_ICO_BAG2};
 	if(g_pPlayer)
 	{
 		/*
-		if(g_pPlayer->m_Pocket.IsAvailable(1)) 
+		if(g_pPlayer->m_Pocket.IsAvailable(1))
 		{
 			m_bUse[0] = TRUE;
 		}
-		else								   
+		else
 			m_bUse[0] = FALSE;
-		if(g_pPlayer->m_Pocket.IsAvailable(2)) 
+		if(g_pPlayer->m_Pocket.IsAvailable(2))
 		{
 			m_bUse[1] = TRUE;
 		}
-		else								   
+		else
 			m_bUse[1] = FALSE;
-		if(g_pPlayer->m_Pocket.IsAvailable(0)) 
+		if(g_pPlayer->m_Pocket.IsAvailable(0))
 		{
 			m_wndItemCtrl[0].InitItem( g_pPlayer->m_Pocket.GetPocket(0), APP_CANCEL_BLESSING );
 		}
 		// Check whether the bag is enabled
-		if(g_pPlayer->m_Pocket.IsAvailable(1)) 
+		if(g_pPlayer->m_Pocket.IsAvailable(1))
 		{
 			m_bUse[0] = TRUE;
 			m_wndItemCtrl[1].InitItem( g_pPlayer->m_Pocket.GetPocket(1), APP_CANCEL_BLESSING );
 		}
-		else								   
+		else
 			m_bUse[0] = FALSE;
-		if(g_pPlayer->m_Pocket.IsAvailable(2)) 
+		if(g_pPlayer->m_Pocket.IsAvailable(2))
 		{
 			m_bUse[1] = TRUE;
 			m_wndItemCtrl[2].InitItem( g_pPlayer->m_Pocket.GetPocket(2), APP_CANCEL_BLESSING );
 		}
-		else								   
+		else
 			m_bUse[1] = FALSE;
 		*/
 	}
-	else 
+	else
 		return;
 
 	for( int i = 1 ; i < 3 ; ++i )
@@ -103,35 +103,35 @@ void CWndBagEx::OnDraw( C2DRender* p2DRender )
 		if( m_bUse[i - 1] == FALSE )
 		{
 			LPWNDCTRL lpWndCtrl = GetWndCtrl( nBag[i - 1] );
-			if(m_pTexNouse) 
+			if(m_pTexNouse)
 				m_pTexNouse->Render( p2DRender, lpWndCtrl->rect.TopLeft(), 150 );
 
 			lpWndCtrl = GetWndCtrl( nIco[i - 1] );
-			if(m_pTexIco_empty) 
+			if(m_pTexIco_empty)
 				m_pTexIco_empty->Render( p2DRender, lpWndCtrl->rect.TopLeft(), 200 );
 		}
 		else
 		{
 			LPWNDCTRL lpWndCtrl = GetWndCtrl( nIco[i - 1] );
-			if(m_pTexIco) 
+			if(m_pTexIco)
 				m_pTexIco->Render( p2DRender, lpWndCtrl->rect.TopLeft(), 200 );
 		}
 	}
-} 
-void CWndBagEx::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndBagEx::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 	CWndTabCtrl* pTab0 = (CWndTabCtrl*) GetDlgItem( WIDC_BASIC );
 	CWndTabCtrl* pTab1 = (CWndTabCtrl*) GetDlgItem( WIDC_EXBAG1 );
 	CWndTabCtrl* pTab2 = (CWndTabCtrl*) GetDlgItem( WIDC_EXBAG2 );
-	
+
 
 	if( g_WndMng.GetApplet( APP_TRADE ) ||
-		g_WndMng.GetWndBase( APP_POST_READ ) || 
-		g_WndMng.m_pWndShop || 
+		g_WndMng.GetWndBase( APP_POST_READ ) ||
+		g_WndMng.m_pWndShop ||
 		g_WndMng.m_pWndShop_Cart ||
-		g_WndMng.m_pWndGuildBank || 
+		g_WndMng.m_pWndGuildBank ||
 		g_WndMng.GetWndVendorBase() ||
 		g_WndMng.GetWndBase( APP_COSTUME_MIXMENU )||
 		g_WndMng.GetWndBase( APP_TREASURECHEST_OPEN )||
@@ -152,12 +152,12 @@ void CWndBagEx::OnInitialUpdate()
 
 	m_wndItemCtrl[1].Create( WLVS_ICON, CRect( 0, 0, 250, 250 ), pTab1, 11 );
 	m_wndItemCtrl[1].InitItem( &( g_pPlayer->m_Pocket.m_kPocket[1] ), APP_CANCEL_BLESSING );
-	
+
 	m_wndItemCtrl[2].Create( WLVS_ICON, CRect( 0, 0, 250, 250 ), pTab2, 11 );
 	m_wndItemCtrl[2].InitItem( &( g_pPlayer->m_Pocket.m_kPocket[2] ), APP_CANCEL_BLESSING );
 
 	WTCITEM tabTabItem;
-	
+
 	tabTabItem.mask = WTCIF_TEXT | WTCIF_PARAM;
 	tabTabItem.pszText = prj.GetText(TID_GAME_ITEM);//"Item";
 	tabTabItem.pWndBase = &m_wndItemCtrl[0];
@@ -183,37 +183,37 @@ void CWndBagEx::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function the first time opens the window.
-BOOL CWndBagEx::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndBagEx::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_BAG_EX, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndBagEx::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndBagEx::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndBagEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
-void CWndBagEx::OnSize( UINT nType, int cx, int cy ) 
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndBagEx::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndBagEx::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
+BOOL CWndBagEx::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
+void CWndBagEx::OnSize( UINT nType, int cx, int cy )
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndBagEx::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndBagEx::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
 
 BOOL CWndBagEx::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 {
@@ -230,12 +230,12 @@ BOOL CWndBagEx::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( !pItemProp )
 		return FALSE;
 
-	// Bag 1 
+	// Bag 1
 	if( DrawRect.PtInRect( point ) )
 	{
 		if( pItemProp->dwItemKind3 == IK3_POCKET )
 		{
-			if(m_bUse[0]) 
+			if(m_bUse[0])
 			{
 				// If the bag is already in use, handle notice message
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_GAME_ALREADY_USE) ) );
@@ -243,22 +243,22 @@ BOOL CWndBagEx::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 			else
 			{
-				// If it is a portable bag usage ticket 
+				// If it is a portable bag usage ticket
 				g_DPlay.SendAvailPocket(1, pTempElem->m_dwObjId);
 			}	return TRUE;
 		}
-		
+
 	}
-	
+
 	lpWndCtrl = GetWndCtrl( WIDC_ICO_BAG2 );
 	DrawRect  = lpWndCtrl->rect;
-	
+
 	// Bag 2
 	if( DrawRect.PtInRect( point ) )
 	{
 		if( pItemProp->dwItemKind3 == IK3_POCKET )
 		{
-			if(m_bUse[1]) 
+			if(m_bUse[1])
 			{
 				// If the bag is already in use, handle notice message
 				g_WndMng.OpenMessageBox( _T( prj.GetText(TID_GAME_ALREADY_USE) ) );
@@ -266,7 +266,7 @@ BOOL CWndBagEx::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 			else
 			{
-				// If it is a portable bag usage ticket 
+				// If it is a portable bag usage ticket
 				g_DPlay.SendAvailPocket(2, pTempElem->m_dwObjId);
 				return TRUE;
 			}
@@ -283,7 +283,7 @@ void CWndBagEx::OnMouseWndSurface( CPoint point )
 	LPWNDCTRL	lpWndCtrl 	= GetWndCtrl( WIDC_ICO_BAG1 );		//Bag icon 1
 	CRect		DrawRect	= lpWndCtrl->rect;
 
-	// Bag 1 
+	// Bag 1
 	if( DrawRect.PtInRect( point ) )
 	{
 		CPoint point2 = point;
@@ -291,7 +291,7 @@ void CWndBagEx::OnMouseWndSurface( CPoint point )
 
 		ClientToScreen( &point2 );
 		ClientToScreen( &DrawRect );
-		
+
 		if(m_bUse[0])
 		{
 			// If in use, show the time
@@ -356,8 +356,8 @@ BOOL CWndBagEx::process()
 }
 
 
-BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	if( message == WIN_ITEMDROP )
 	{
 		LPSHORTCUT lpShortcut = (LPSHORTCUT)pLResult;
@@ -379,7 +379,7 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			nSlot = 2;
 			if(!m_bUse[1]) return FALSE;
 		}
-		
+
 		BOOL bForbid = TRUE;
 		if( nID == 11 ) // item
 		{
@@ -393,7 +393,7 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					if( SelectCount != 1)
 					{
 						g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
-						
+
 					}
 					else
 					{
@@ -444,7 +444,7 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			else if( pWndFrame->GetWndId() == APP_BAG_EX )
 			{
 				BYTE nPutSlot;
-			
+
 				SAFE_DELETE( g_WndMng.m_pWndTradeGold );
 				if( lpShortcut->m_dwData != 0 )
 				{
@@ -468,7 +468,7 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 					if( SelectCount != 1)
 					{
 						g_WndMng.PutString( prj.GetText(TID_GAME_EQUIPPUT), NULL, prj.GetTextColor( TID_GAME_EQUIPPUT ) );
-						
+
 					}
 					else
 					{
@@ -479,7 +479,7 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						}
 						FLItemElem* itemElem = (FLItemElem*)lpShortcut->m_dwData;
 						if( itemElem->m_nItemNum > 1 )
-						{ 
+						{
 							g_WndMng.m_pWndTradeGold = new CWndTradeGold;
 							memcpy( &g_WndMng.m_pWndTradeGold->m_Shortcut, pLResult, sizeof(SHORTCUT) );
 							g_WndMng.m_pWndTradeGold->m_dwGold = itemElem->m_nItemNum;
@@ -487,7 +487,7 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 							g_WndMng.m_pWndTradeGold->m_pWndBase = this;
 							g_WndMng.m_pWndTradeGold->m_nSlot = nSlot;
 							g_WndMng.m_pWndTradeGold->m_nPutSlot = nPutSlot;
-							
+
 							g_WndMng.m_pWndTradeGold->Initialize( NULL, APP_TRADE_GOLD );
 							g_WndMng.m_pWndTradeGold->MoveParentCenter();
 							//flyingjin : Fixed the phenomenon where moving an item appeared as moving Penya
@@ -504,7 +504,7 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 						{
 							g_DPlay.SendMoveItem_Pocket( nPutSlot, lpShortcut->m_dwId, 1 , nSlot);
 						}
-						
+
 					}
 				}
 			}
@@ -521,6 +521,6 @@ BOOL CWndBagEx::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			case WTBID_CLOSE: // End
 				break;
 		}
-	}	
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	}
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

@@ -47,7 +47,7 @@ void	FLExchangeEvent::OnDoExchange( FLWSUser* pUser, const FLPacketItemExchangeR
 		pUser->AddPacket( &toClient );
 		return;
 	}
-	
+
 	const bool bResult	= DoExchange( pUser, pMsg );
 
 	toClient.bSuccess	= bResult;
@@ -65,7 +65,7 @@ bool	FLExchangeEvent::CanExchange( FLWSUser* pUser, const FLPacketItemExchangeRe
 	{
 		return false;
 	}
-	
+
 	const T_EXCHANGE_DATA* pSetList					= m_kExchange.Find( pMsg->dwMenuID );
 
 	ExchangeItemListCItr kCItr						= pSetList->mapExchangeItemList.find( pMsg->dwListNth );
@@ -151,32 +151,32 @@ bool	FLExchangeEvent::DoExchange( FLWSUser* pUser, const FLPacketItemExchangeReq
 	//////////////////////////////////////////////////////////////////////////
 
 
-// 
+//
 // 		ExchangeItemVec vecPaymentItem;
-// 
-// 
-//  
-//  
-// 
+//
+//
+//
+//
+//
 // 			FLERROR_LOG( PROGRAM_NAME, _T( "pConditionItemSpec is NULL. dwMenuID [%d] dwListNth [%d] dwItemID [%d]" )
 // 				, pMsg->dwMenuID, pMsg->dwListNth, tConditionItem.dwItemID );
-// 
-// 
-// 
-// 
+//
+//
+//
+//
 // 			FLERROR_LOG( PROGRAM_NAME, _T( "pPaymentItemSpec is NULL. dwMenuID [%d] dwListNth [%d] dwItemID [%d]" )
 // 				, pMsg->dwMenuID, pMsg->dwListNth, tPaymentItem.dwItemID );
-// 
-// 
-// 
-// 
+//
+//
+//
+//
 // 		FLItemElem kItemElem;
-// 
+//
 // 		FLRandomOption	kRandomOption;
-// 
-// 
-// 
-// 
+//
+//
+//
+//
 // 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID EXCHANGE TYPE. MENU_ID(%u), LIST_NTH(%u), TYPE(%d) ]" )
 // 			, pMsg->dwMenuID, pMsg->dwListNth, kExchangeItemList.byExchangeType );
 
@@ -345,7 +345,7 @@ bool	FLExchangeEvent::RemoveExchangeItem( FLWSUser* pUser, const ExchangeItemMap
 
 			dwRemoveItemObjID = GetRemoveItemObjID( pUser, kExchangeItem, byExchangeType );
 		}
-	}		
+	}
 
 	return true;
 }

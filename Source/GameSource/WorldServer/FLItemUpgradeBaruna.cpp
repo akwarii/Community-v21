@@ -1078,7 +1078,7 @@ bool	FLItemUpgradeBaruna::CanUpgradeItemUltimateTrans( FLWSUser* pUser, const FL
 
 	FLItemElem* pMainItem		= pUser->m_Inventory.GetAtId( pMsg->dwMainItemObjID );
 	FLItemElem* pMaterialItem1	= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID1 );
-	FLItemElem* pMaterialItem2	= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID2 );	
+	FLItemElem* pMaterialItem2	= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID2 );
 	if( IsUsableItem( pMainItem ) == FALSE || IsUsableItem( pMaterialItem1 ) == FALSE || IsUsableItem( pMaterialItem2 ) == FALSE)
 	{
 		return false;
@@ -1121,7 +1121,7 @@ bool	FLItemUpgradeBaruna::CanUpgradeItemUltimateTrans( FLWSUser* pUser, const FL
 		// Not enough materials.
 		return false;
 	}
-	
+
 
 	const int nAbilityOption	= pMainItem->GetAbilityOption();
 	if( nAbilityOption != 20 )
@@ -1199,7 +1199,7 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, const F
 		g_DPSrvr.PutItemLog( pUser, "S", "BARUNA_GENERAL_ENCHANT_SUCCESS", pMainItem );
 
 		pUser->AddDefinedText( TID_MMI_NEWSMELT_NEWSMELT03 );
-		
+
 		dwResult = FSC_ITEMUPGRADE_UPGRADE_SUCCESS;
 	}
 	// fail
@@ -1327,7 +1327,7 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemAttributeEnchant( FLWSUser* pUser, const
 		g_DPSrvr.PutItemLog( pUser, "O", "BARUNA_ATT_ENCHANT_SUCCESS", pMainItem );
 
 		pUser->AddDefinedText( TID_MMI_BARUNA_ELESMELT_TEXT02 );
-		
+
 		dwResult = FSC_ITEMUPGRADE_UPGRADE_SUCCESS;
 	}
 	// fail
@@ -1474,7 +1474,7 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemPiercingItemInsert( FLWSUser* pUser, con
 
 		g_DPSrvr.PutItemLog( pUser, "!", "BARUNA_PIERCING_MATERIAL", pMaterialItem );
 		pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
-		
+
 		pUser->AddDefinedText( TID_BW_PEARCING_CONFIRM_MSG_1 );
 
 		dwResult = FSC_ITEMUPGRADE_UPGRADE_SUCCESS;
@@ -1484,7 +1484,7 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemPiercingItemInsert( FLWSUser* pUser, con
 		if( bDestroyProtect == true )
 		{
 			g_DPSrvr.PutItemLog( pUser, "!", "BARUNA_PIERCE_MATERIAL_PROTECT", pMaterialItem );
-			
+
 			pUser->AddDefinedText( TID_BW_PEARCING_CONFIRM_MSG_3 );
 		}
 		else
@@ -1574,7 +1574,7 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemRandomOptionInitialize( FLWSUser* pUser,
 	pUser->RemoveItem( pMaterialItem->m_dwObjId, 1 );
 
 	pUser->AddDefinedText( TID_GAME_PETAWAKECANCEL_S00 );
-	
+
 	return FSC_ITEMUPGRADE_UPGRADE_SUCCESS;
 }
 
@@ -1611,7 +1611,7 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemUltimateTrans( FLWSUser* pUser, const FL
 	FLItemElem* pMaterialItem1		= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID1 );
 	FLItemElem* pMaterialItem2		= pUser->m_Inventory.GetAtId( pMsg->dwMaterialItemObjID2 );
 
-	
+
 
 	const int nAbilityOption					= pMainItem->GetAbilityOption();
 
@@ -1659,10 +1659,10 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemUltimateTrans( FLWSUser* pUser, const FL
 
 	}
 
-	
+
 	//////////////////////////////////////////////////////////////////////////
 
-	
+
 
 	return dwResult;
 }
@@ -1711,8 +1711,8 @@ bool	FLItemUpgradeBaruna::LoadUltimateTransData( CLuaBase & kLua, UltimateTransD
 			return false;
 		}
 		kUltimateData.nInitializePenya	= static_cast<int>( kLua.GetFieldToNumber( -1, "nInitializePenya" ) );
-		
-		
+
+
 
 		vecUltimateTransData.push_back( kUltimateData );
 

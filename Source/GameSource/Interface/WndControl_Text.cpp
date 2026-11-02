@@ -47,18 +47,18 @@ CWndText::~CWndText()
 //---------------------------------------------------------------------------------------------
 // Create
 // param	: ...
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndText::Create( DWORD dwStyle,const RECT& rect,CWndBase* pParentWnd,UINT nID )
 {
-	FLERROR_ASSERT_LOG_RETURN( pParentWnd,	NULL, _T("[Window Text] Parent window pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN( pParentWnd,	NULL, _T("[Window Text] Parent window pointer is invalid.") );
 
 	PFONTCOLOR_WNDTEXT pFontColorWndText = g_WndFontColorManager->GetWndText();
 
 	BYTE byR = pFontColorWndText->m_stDefault.GetFontColorR();
 	BYTE byG = pFontColorWndText->m_stDefault.GetFontColorG();
 	BYTE byB = pFontColorWndText->m_stDefault.GetFontColorB();
-	
+
 	SetFontColor( byR, byG, byB );
 	return CWndBase::Create( dwStyle | WBS_CHILD, rect, pParentWnd, nID );
 }
@@ -66,11 +66,11 @@ BOOL CWndText::Create( DWORD dwStyle,const RECT& rect,CWndBase* pParentWnd,UINT 
 //---------------------------------------------------------------------------------------------
 // Create
 // param	: ...
-// return	: BOOL 
+// return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CWndText::Create( DWORD dwStyle,const RECT& rect,CWndBase* pParentWnd,UINT nID,  int nFontColorR, int nFontColorG, int nFontColorB )
 {
-	FLERROR_ASSERT_LOG_RETURN( pParentWnd,	NULL, _T("[Window Text] Parent window pointer is invalid.") );	
+	FLERROR_ASSERT_LOG_RETURN( pParentWnd,	NULL, _T("[Window Text] Parent window pointer is invalid.") );
 
 	SetFontColor( nFontColorR, nFontColorG, nFontColorB );
 	return CWndBase::Create( dwStyle | WBS_CHILD, rect, pParentWnd, nID );
@@ -80,11 +80,11 @@ BOOL CWndText::Create( DWORD dwStyle,const RECT& rect,CWndBase* pParentWnd,UINT 
 //---------------------------------------------------------------------------------------------
 // On Initialize Update ( initialize )
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndText::OnInitialUpdate()
 {
-	m_wndMenu.CreateMenu( this );	
+	m_wndMenu.CreateMenu( this );
 
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_FRE )
 	{
@@ -99,7 +99,7 @@ void CWndText::OnInitialUpdate()
 	m_wndScrollBar.Create( WBS_DOCKING | WBS_VERT, Rect, this, 1000 );
 	UpdateScrollBar();
 	m_wndScrollBar.SetVisible( IsWndStyle( WBS_VSCROLL ) );
-	
+
 	m_bScr = TRUE;
 	m_nLineRefresh = 0;
 }
@@ -108,7 +108,7 @@ void CWndText::OnInitialUpdate()
 //---------------------------------------------------------------------------------------------
 // Reset String
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndText::ResetString()
 {
@@ -121,7 +121,7 @@ void CWndText::ResetString()
 //---------------------------------------------------------------------------------------------
 // Update Scroll Bar
 // param	: void
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndText::UpdateScrollBar()
 {
@@ -130,7 +130,7 @@ void CWndText::UpdateScrollBar()
 		int nPage( GETRANGE );
 		int nRange( m_string.GetLineCount() );
 
-		if(	IsWndStyle( WBS_VSCROLL ) )  
+		if(	IsWndStyle( WBS_VSCROLL ) )
 		{
 			m_wndScrollBar.SetVisible( TRUE );
 			m_wndScrollBar.SetScrollRange( 0, nRange );
@@ -148,7 +148,7 @@ void CWndText::UpdateScrollBar()
 //---------------------------------------------------------------------------------------------
 // Insert
 // param	: nIndex, pstr
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndText::Insert( int nIndex, LPCTSTR pstr )
 {
@@ -161,14 +161,14 @@ void CWndText::Insert( int nIndex, LPCTSTR pstr )
 	m_dwOffset = m_string.GetLength();
 
 	CPoint ptCaret = OffsetToPoint( m_dwOffset, m_szCaret, _countof( m_szCaret ) );
-	SetCaretPos( ptCaret );	
+	SetCaretPos( ptCaret );
 }
 
 
 //---------------------------------------------------------------------------------------------
 // Delete
 // param	: nIndex, nLen
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndText::Delete( int nIndex, int nLen )
 {
@@ -177,14 +177,14 @@ void CWndText::Delete( int nIndex, int nLen )
 	UpdateScrollBar();
 	m_dwOffset = m_string.GetLength();
 	CPoint ptCaret = OffsetToPoint( m_dwOffset, m_szCaret, _countof( m_szCaret ) );
-	SetCaretPos( ptCaret );		
+	SetCaretPos( ptCaret );
 }
 
 
 //---------------------------------------------------------------------------------------------
 // Set String
 // param	: pszString
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndText::SetString( LPCTSTR pszString )
 {
@@ -200,7 +200,7 @@ void CWndText::SetString( LPCTSTR pszString )
 
 	CPoint ptCaret = OffsetToPoint( m_dwOffset, m_szCaret, _countof( m_szCaret ) );
 	SetCaretPos( ptCaret );
-	
+
 	m_dwBlockBegin = m_dwBlockEnd = 0;
 }
 
@@ -208,7 +208,7 @@ void CWndText::SetString( LPCTSTR pszString )
 //---------------------------------------------------------------------------------------------
 // Set String
 // param	: pszString, dwColor
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndText::SetString( LPCTSTR pszString, DWORD dwColor )
 {
@@ -224,7 +224,7 @@ void CWndText::SetString( LPCTSTR pszString, DWORD dwColor )
 
 	CPoint ptCaret = OffsetToPoint( m_dwOffset, m_szCaret, _countof( m_szCaret ) );
 	SetCaretPos( ptCaret );
-	
+
 	m_dwBlockBegin = m_dwBlockEnd = 0;
 }
 
@@ -232,7 +232,7 @@ void CWndText::SetString( LPCTSTR pszString, DWORD dwColor )
 //---------------------------------------------------------------------------------------------
 // Add String
 // param	: pszString
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndText::AddString( LPCTSTR pszString )
 {
@@ -251,7 +251,7 @@ void CWndText::AddString( LPCTSTR pszString )
 //---------------------------------------------------------------------------------------------
 // Add String
 // param	: pszString, dwColor
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndText::AddString(LPCTSTR pszString, DWORD dwColor )
 {
@@ -270,7 +270,7 @@ void CWndText::AddString(LPCTSTR pszString, DWORD dwColor )
 //---------------------------------------------------------------------------------------------
 // Add String
 // param	: pszString, dwColor, dwPStyle
-// return	: void 
+// return	: void
 //---------------------------------------------------------------------------------------------
 void CWndText::AddString(LPCTSTR pszString, DWORD dwColor, DWORD dwPStyle )
 {
@@ -292,7 +292,7 @@ void CWndText::OnSize( UINT nType, int cx, int cy )
 	CRect rect = GetClientRect();
 	m_string.Init( m_pFont, &rect );
 	rect = GetWindowRect();
-	if( IsWndStyle( WBS_VSCROLL ) ) 
+	if( IsWndStyle( WBS_VSCROLL ) )
 		rect.left = rect.right - VSCROLL_WIDTH;
 	m_wndScrollBar.SetVisible( IsWndStyle( WBS_VSCROLL ) );
 	m_wndScrollBar.SetWndRect( rect );
@@ -308,14 +308,14 @@ void CWndText::SetWndRect(CRect rectWnd, BOOL bOnSize )
 	if( !IsWndStyle( WBS_NOFRAME ) )
 		m_rectClient.DeflateRect( m_ptDeflateRect.x, m_ptDeflateRect.y );
 
-	if( IsWndStyle( WBS_VSCROLL ) ) 
+	if( IsWndStyle( WBS_VSCROLL ) )
 		m_rectClient.right -= 15;
 	m_wndScrollBar.SetVisible( IsWndStyle( WBS_VSCROLL ) );
 	if( bOnSize )
 		OnSize( 0, m_rectClient.Width(), m_rectClient.Height() );
 	CPoint ptCaret = OffsetToPoint( m_dwOffset, m_szCaret, _countof( m_szCaret ) );
 	SetCaretPos( ptCaret );
-	
+
 }
 
 
@@ -332,14 +332,14 @@ void CWndText::OnDraw( C2DRender* p2DRender )
 	DWORD dwLineCount = m_string.GetLineCount();
 	CD3DFont* pOldFont = p2DRender->GetFont();
 	p2DRender->SetFont( m_pFont );
-	
+
 	int nPos = IsWndStyle( WBS_VSCROLL ) ? m_wndScrollBar.GetScrollPos() : 0;
 	int nLines = IsWndStyle( WBS_VSCROLL ) ? m_wndScrollBar.GetScrollPage() : GETRANGE;// GetClientRect().Height() + m_nLineSpace ) / GetFontHeight();
 
 	int nPage = GETRANGE;//( GetClientRect().Height() + m_nLineSpace ) / GetFontHeight();
 	int nRange = m_string.GetLineCount();
 
-	if(	IsWndStyle( WBS_VSCROLL ) ) 
+	if(	IsWndStyle( WBS_VSCROLL ) )
 	{
 		m_wndScrollBar.SetVisible( TRUE );
 		m_wndScrollBar.SetScrollRange( 0, nRange );
@@ -405,12 +405,12 @@ void CWndText::OnDraw( C2DRender* p2DRender )
 						p2DRender->RenderFillRect(CRect( dwBegin, 0 + y * dwMaxHeight, dwBegin + size.cx, 0 + y * dwMaxHeight + size.cy), dwBkgr );
 					}
 				}
-				p2DRender->TextOut( dwBegin, 0 + y * dwMaxHeight, strHan, dwColor ); 
+				p2DRender->TextOut( dwBegin, 0 + y * dwMaxHeight, strHan, dwColor );
 				if( dwStyle & ESSTY_BOLD )
-					p2DRender->TextOut( dwBegin + 1, 0 + y * dwMaxHeight, strHan, dwColor ); 
+					p2DRender->TextOut( dwBegin + 1, 0 + y * dwMaxHeight, strHan, dwColor );
 				if( dwStyle & ESSTY_UNDERLINE )
 					p2DRender->RenderLine( CPoint( dwBegin, y * dwMaxHeight + size.cy ), CPoint( dwBegin + size.cx, y * dwMaxHeight + size.cy ), dwColor );
-				
+
 
 				// If the position within the sentence equals the caret, it is the output position.
 				if(dwCurOffset == m_dwOffset)
@@ -445,7 +445,7 @@ void CWndText::BlockSetStyle(DWORD dwStyle)
 	{
 		DWORD dwBlockBegin;
 		DWORD dwBlockEnd;
-		if(m_dwBlockBegin > m_dwBlockEnd) 
+		if(m_dwBlockBegin > m_dwBlockEnd)
 			dwBlockBegin = m_dwBlockEnd, dwBlockEnd = m_dwBlockBegin;
 		else
 			dwBlockBegin = m_dwBlockBegin, dwBlockEnd = m_dwBlockEnd;
@@ -453,7 +453,7 @@ void CWndText::BlockSetStyle(DWORD dwStyle)
 		{
 			m_string.SetStyle( dwBlockBegin, dwBlockEnd - dwBlockBegin, dwStyle );
 		}
-	}	
+	}
 }
 
 
@@ -463,7 +463,7 @@ void CWndText::BlockSetColor( DWORD dwColor )
 	{
 		DWORD dwBlockBegin;
 		DWORD dwBlockEnd;
-		if(m_dwBlockBegin > m_dwBlockEnd) 
+		if(m_dwBlockBegin > m_dwBlockEnd)
 			dwBlockBegin = m_dwBlockEnd, dwBlockEnd = m_dwBlockBegin;
 		else
 			dwBlockBegin = m_dwBlockBegin, dwBlockEnd = m_dwBlockEnd;
@@ -471,7 +471,7 @@ void CWndText::BlockSetColor( DWORD dwColor )
 		{
 			m_string.SetColor( dwBlockBegin, dwBlockEnd - dwBlockBegin, dwColor );
 		}
-	}	
+	}
 }
 
 
@@ -481,7 +481,7 @@ void CWndText::BlockClearStyle(DWORD dwStyle)
 	{
 		DWORD dwBlockBegin;
 		DWORD dwBlockEnd;
-		if(m_dwBlockBegin > m_dwBlockEnd) 
+		if(m_dwBlockBegin > m_dwBlockEnd)
 			dwBlockBegin = m_dwBlockEnd, dwBlockEnd = m_dwBlockBegin;
 		else
 			dwBlockBegin = m_dwBlockBegin, dwBlockEnd = m_dwBlockEnd;
@@ -489,7 +489,7 @@ void CWndText::BlockClearStyle(DWORD dwStyle)
 		{
 			m_string.ClearStyle( dwBlockBegin, dwBlockEnd - dwBlockBegin, dwStyle );
 		}
-	}	
+	}
 }
 
 
@@ -614,7 +614,7 @@ LONG CWndText::GetOffset(CPoint point)
 			 int absX = abs( pt.x );
 			if(absX-dwBegin < (dwBegin+size.cx)-absX)		//#9849
 				return iter-begin;
-			else 
+			else
 				return next-begin;
 		}
 
@@ -637,7 +637,7 @@ void CWndText::OnChar( UINT nChar  )
 				dwBlockBegin = m_dwBlockBegin, dwBlockEnd = m_dwBlockEnd;
 			CString strClipboard;
 			strClipboard = m_string.Mid( dwBlockBegin, dwBlockEnd - dwBlockBegin );
-			if( m_bEnableClipboard ) 
+			if( m_bEnableClipboard )
 				CClipboard::SetText( strClipboard );
 		}
 	}
@@ -647,7 +647,7 @@ void CWndText::OnLButtonDown( UINT nFlags, CPoint point )
 	m_string.ClearStyle( ESSTY_BLOCK );
 	LONG lOffset = GetOffset(point);
 	if(lOffset != -1)
-		m_dwBlockBegin = m_dwBlockEnd = m_dwOffset = lOffset; 
+		m_dwBlockBegin = m_dwBlockEnd = m_dwOffset = lOffset;
 	m_bLButtonDown = TRUE;
 	SetCapture();
 	m_TextComp[ 0 ] = 0;
@@ -660,7 +660,7 @@ void CWndText::OnLButtonUp(UINT nFlags, CPoint point)
 	m_bLButtonDown = FALSE;
 	ReleaseCapture();
 	CWndBase* pWnd = m_pParentWnd;
-	pWnd->OnChildNotify( STN_CLICKED, m_nIdWnd, (LRESULT*)this); 
+	pWnd->OnChildNotify( STN_CLICKED, m_nIdWnd, (LRESULT*)this);
 }
 void CWndText::OnRButtonUp(UINT nFlags, CPoint point)
 {
@@ -674,13 +674,13 @@ void CWndText::OnRButtonUp(UINT nFlags, CPoint point)
 	}
 }
 
-BOOL CWndText::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
-	return CWndBase::OnChildNotify( message, nID, pLResult ); 
-} 
+BOOL CWndText::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
+	return CWndBase::OnChildNotify( message, nID, pLResult );
+}
 
-BOOL CWndText::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
+BOOL CWndText::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
 	if( pWndBase == &m_wndMenu )
 	{
 		switch( nID )
@@ -691,13 +691,13 @@ BOOL CWndText::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 			g_WndMng.m_pWndFontEdit->Initialize();
 			g_WndMng.m_pWndFontEdit->m_pWndText = this;
 			break;
-		} 
+		}
 	}
-	
+
 	m_wndMenu.SetVisible(FALSE);
 
-	return CWndBase::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+	return CWndBase::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndText::OnMouseMove(UINT nFlags, CPoint point)
 {
 	if(m_bLButtonDown == TRUE)
@@ -706,7 +706,7 @@ void CWndText::OnMouseMove(UINT nFlags, CPoint point)
 		LONG lOffset = GetOffset(point);
 
 		if(lOffset != -1)
-			m_dwBlockEnd = m_dwOffset = lOffset; 
+			m_dwBlockEnd = m_dwOffset = lOffset;
 	}
 	else
 	{
@@ -716,9 +716,9 @@ void CWndText::OnMouseMove(UINT nFlags, CPoint point)
 		LONG lOffset = GetOffset( point );
 		BYTE chr1, chr2;
 
-		if(lOffset >= 0 && lOffset < m_string.GetLength() ) 
+		if(lOffset >= 0 && lOffset < m_string.GetLength() )
 		{
-			if( !IsWhite( m_string.GetAt( lOffset ) ) ) 
+			if( !IsWhite( m_string.GetAt( lOffset ) ) )
 			{
 				dwBlockBegin = lOffset;
 				dwBlockEnd = lOffset;
@@ -726,7 +726,7 @@ void CWndText::OnMouseMove(UINT nFlags, CPoint point)
 				while( dwBlockBegin > 1 )
 				{
 					chr1 = m_string.GetAt ( dwBlockBegin - 1 );
-					chr2 = m_string.GetAt ( dwBlockBegin - 2 ); 
+					chr2 = m_string.GetAt ( dwBlockBegin - 2 );
 
 					if( IsDBCSLeadByte( chr1 ) && IsDBCSLeadByte( chr2 ) )
 						dwBlockBegin -= 2;
@@ -750,7 +750,7 @@ void CWndText::OnMouseMove(UINT nFlags, CPoint point)
 						break;
 				}
 				*/
-				dwOffset = dwBlockEnd; 
+				dwOffset = dwBlockEnd;
 
 				CString strFind = m_string.Mid( dwBlockBegin, dwBlockEnd - dwBlockBegin );
 				/*
@@ -774,9 +774,9 @@ void CWndText::OnLButtonDblClk(UINT nFlags, CPoint point)
 	LONG lOffset = GetOffset(point);
 	BYTE chr1;
 
-	if(lOffset >= 0 && lOffset < m_string.GetLength() ) 
+	if(lOffset >= 0 && lOffset < m_string.GetLength() )
 	{
-		if( !IsWhite( m_string.GetAt( lOffset ) ) ) 
+		if( !IsWhite( m_string.GetAt( lOffset ) ) )
 		{
 			chr1 = 0;
 			const char* begin = m_string;
@@ -835,7 +835,7 @@ BOOL CWndText::OnMouseWheel( UINT nFlags, short zDelta, CPoint pt )
 		else
 			m_wndScrollBar.SetScrollPos( m_wndScrollBar.GetMinScrollPos() );
 	}
-	
+
 	return TRUE;
 }
 
@@ -858,17 +858,17 @@ void CWndText::BlockInsert( LPCTSTR pstr, LPCTSTR pstr2 )
 {
 	DWORD dwBlockTemp;
 
-	if(m_dwBlockBegin > m_dwBlockEnd) 
+	if(m_dwBlockBegin > m_dwBlockEnd)
 	{
 		dwBlockTemp = m_dwBlockBegin;
 		m_dwBlockBegin = m_dwBlockEnd;
 		m_dwBlockEnd   = dwBlockTemp;
 	}
-		
+
 	if( m_dwBlockBegin >= 0 )
 	{
 		m_string.Insert( m_dwBlockBegin, pstr );
-		
+
 		m_dwBlockBegin += strlen(pstr);
 
 		if( (int)( m_dwBlockEnd + strlen(pstr) ) < m_string.GetLength() )
@@ -881,21 +881,21 @@ void CWndText::BlockInsert( LPCTSTR pstr, LPCTSTR pstr2 )
 		UpdateScrollBar();
 		m_dwOffset = m_string.GetLength();
 		CPoint ptCaret = OffsetToPoint( m_dwOffset, m_szCaret, _countof( m_szCaret ) );
-		SetCaretPos( ptCaret );	
+		SetCaretPos( ptCaret );
 	}
 }
 
 void CWndText::BlockDelete( LPCTSTR pstr, LPCTSTR pstr2 )
 {
 	DWORD dwBlockTemp;
-	
-	if(m_dwBlockBegin > m_dwBlockEnd) 
+
+	if(m_dwBlockBegin > m_dwBlockEnd)
 	{
 		dwBlockTemp = m_dwBlockBegin;
 		m_dwBlockBegin = m_dwBlockEnd;
 		m_dwBlockEnd   = dwBlockTemp;
 	}
-	
+
 	if( m_dwBlockBegin >= 0 )
 	{
 		int nColor = _stricmp( pstr, "#c" );
@@ -922,13 +922,13 @@ void CWndText::BlockDelete( LPCTSTR pstr, LPCTSTR pstr2 )
 
 				if( nIndex != -1 )
 				{
-					Delete( nIndex, strlen(pstr) );	
+					Delete( nIndex, strlen(pstr) );
 
 					if( nColor != -1 )
 					{
-						Delete( nIndex, 8 );							
-					}					
-					
+						Delete( nIndex, 8 );
+					}
+
 					break;
 				}
 			}
@@ -941,20 +941,18 @@ void CWndText::BlockDelete( LPCTSTR pstr, LPCTSTR pstr2 )
 		{
 			m_dwBlockBegin -= 8;
 			m_dwBlockEnd   -= 8;
-		}					
-		
+		}
+
 
 		if( (int)m_dwBlockBegin < 0 )
 			m_dwBlockBegin = 0;
 
 		if( (int)m_dwBlockEnd < 0 )
 			m_dwBlockEnd = 0;
-								
+
 		UpdateScrollBar();
 		m_dwOffset = m_string.GetLength();
 		CPoint ptCaret = OffsetToPoint( m_dwOffset, m_szCaret, _countof( m_szCaret ) );
-		SetCaretPos( ptCaret );	
+		SetCaretPos( ptCaret );
 	}
 }
-
-

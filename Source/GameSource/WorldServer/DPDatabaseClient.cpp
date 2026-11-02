@@ -282,9 +282,9 @@ void CDPDatabaseClient::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSi
 
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
 
-	if( pfn ) 
+	if( pfn )
 		( this->*( pfn ) )( ar, *(UNALIGNED LPDPID)lpMsg, *(UNALIGNED LPDPID)( (LPBYTE)lpMsg + sizeof(DPID) ) );
-	else 
+	else
 		FLERROR_LOG( PROGRAM_NAME, _T( "Handler not found(%08x)"), dw );
 }
 
@@ -300,7 +300,7 @@ void CDPDatabaseClient::SavePlayer( FLWSUser* pUser, DWORD dwWorldId, const D3DX
 		return;
 	}
 
-	BEFORESENDDUAL( ar, PACKETTYPE_SAVE_PLAYER, DPID_UNKNOWN, DPID_UNKNOWN );  
+	BEFORESENDDUAL( ar, PACKETTYPE_SAVE_PLAYER, DPID_UNKNOWN, DPID_UNKNOWN );
 
 	ar << bLogout;
 
@@ -350,13 +350,13 @@ void CDPDatabaseClient::SavePlayer( FLWSUser* pUser, DWORD dwWorldId, const D3DX
 
 void CDPDatabaseClient::SendRecommend( FLWSUser* pUser, int nValue )
 {
-	BEFORESENDDUAL( ar, PACKETTYPE_EVE_RECOMMEND, DPID_UNKNOWN, DPID_UNKNOWN );  
+	BEFORESENDDUAL( ar, PACKETTYPE_EVE_RECOMMEND, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar.WriteString( pUser->m_playAccount.lpszAccount );
 	ar << pUser->m_idPlayer;
 	ar << pUser->GetLevel();
 	ar << pUser->GetSex();
 	ar << nValue;
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPDatabaseClient::SendITEM_TBL_Update()
@@ -508,7 +508,7 @@ void CDPDatabaseClient::SendGuildCombatResult( void )
 			{
 				ar << g_GuildCombatMng.GetPrizePenya( 1 );
 			}
-			else 
+			else
 			{
 				ar << (__int64)0;
 			}
@@ -681,7 +681,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 		pUser->m_playTaskBar.Serialize( ar );
 
 #ifdef __ON_ERROR
-		nOnError	= 3; 
+		nOnError	= 3;
 #endif	// __ON_ERROR
 
 		pUser->m_RTMessenger.Serialize( ar );
@@ -846,7 +846,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 #endif	// __ON_ERROR
 
 #ifdef __LAYER_1015
-		if( 
+		if(
 			GuildHouseMng->IsLoginAble( pUser, dwWorldId, nLayer ) &&
 			pWorld && pWorld->m_linkMap.GetLinkMap( nLayer )							// The layer exists and
 			&& !CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( dwWorldId )	// It is not an instance dungeon...
@@ -959,7 +959,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 #ifdef GUILD_WINNER_BUFF
 		CTime tNextTime = g_GuildCombatMng.GetNextGuildCobmatTime();
 		time_t d = (time_t)( tNextTime.GetTime() - time_null() );
-		
+
 		pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 25582, II_SYS_SYS_LS_WINNERDIGNITY ) );
 		pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 25583, II_SYS_SYS_LS_SPLENDIDGLORY ) );
 
@@ -970,7 +970,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 			else if (g_GuildCombatMng.m_nWinGuildCount == 2)
 				pUser->AddBuff( BUFF_ITEM, ITEM_INDEX( 25583, II_SYS_SYS_LS_SPLENDIDGLORY ), 0, d * 1000, 0, BT_TICK );
 		}
-		
+
 #endif
 		if( g_GuildCombatMng.m_nState != CGuildCombat::CLOSE_STATE )
 		{
@@ -1334,7 +1334,7 @@ void CDPDatabaseClient::OnGetPenyaGuildGC( CAr & ar, DPID, DPID )
 			}
 
 			if( erase_pos != end && nGetResult )
-			{				
+			{
 				__int64 nTotal = (__int64)pMover->GetGold() + nGetPenya;
 				if( nGetPenya > INT_MAX || nTotal > INT_MAX )
 				{
@@ -1355,7 +1355,7 @@ void CDPDatabaseClient::OnGetPenyaGuildGC( CAr & ar, DPID, DPID )
 				aLogItem.kLogItem.nQuantity	= static_cast<int>( nGetPenya );
 				g_DPSrvr.OnLogItem( aLogItem );
 
-				g_GuildCombatMng.m_GCResultValueGuild.erase( erase_pos );		
+				g_GuildCombatMng.m_GCResultValueGuild.erase( erase_pos );
 			}
 		}
 	}
@@ -1389,7 +1389,7 @@ void CDPDatabaseClient::OnGetPenyaPlayerGC( CAr & ar, DPID, DPID )
 		}
 
 		if( erase_pos != end )
-		{				
+		{
 			__int64 nTotal = (__int64)pMover->GetGold() + nGetPenya;
 			if( nGetPenya > INT_MAX || nTotal > INT_MAX )
 			{
@@ -1414,7 +1414,7 @@ void CDPDatabaseClient::OnGetPenyaPlayerGC( CAr & ar, DPID, DPID )
 				g_DPSrvr.OnLogItem( aLogItem );
 			}
 
-			g_GuildCombatMng.m_GCResultValuePlayer.erase( erase_pos );		
+			g_GuildCombatMng.m_GCResultValuePlayer.erase( erase_pos );
 		}
 	}
 }
@@ -1451,14 +1451,14 @@ void CDPDatabaseClient::OnDeletePlayerData( CAr & ar, DPID, DPID )
 
 void CDPDatabaseClient::SendUpdatePlayerData( FLWSUser* pUser )
 {
-	BEFORESENDDUAL( ar, PACKETTYPE_UPDATE_PLAYER_DATA, DPID_UNKNOWN, DPID_UNKNOWN );  
+	BEFORESENDDUAL( ar, PACKETTYPE_UPDATE_PLAYER_DATA, DPID_UNKNOWN, DPID_UNKNOWN );
 	sPlayerData data;
 	data.nJob	= static_cast< BYTE >( pUser->GetJob() );
 	data.nLevel	= static_cast< BYTE >( pUser->GetLevel() );
 	data.nSex	= pUser->GetSex();
 	ar << pUser->m_idPlayer;
 	ar.Write( &data, sizeof(sPlayerData) );
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void	CDPDatabaseClient::SendPacket( const FLPacket* pPacket )
@@ -1522,13 +1522,13 @@ void CDPDatabaseClient::OnBaseGameSetting( CAr & ar, DPID, DPID )
 
 	g_xWSUserManager->AddGameRate( prj.m_fMonsterExpRate, GAME_RATE_MONSTEREXP );
 	g_xWSUserManager->AddGameRate( prj.m_fGoldDropRate, GAME_RATE_GOLDDROP );
-	g_xWSUserManager->AddGameRate( prj.m_fItemDropRate, GAME_RATE_ITEMDROP );	
+	g_xWSUserManager->AddGameRate( prj.m_fItemDropRate, GAME_RATE_ITEMDROP );
 	g_xWSUserManager->AddGameRate( prj.m_fMonsterHitRate, GAME_RATE_MONSTERHIT );
 	g_xWSUserManager->AddGameRate( prj.m_fShopCost, GAME_RATE_SHOPCOST );
 	g_xWSUserManager->AddGameRate( prj.m_fMonsterRebirthRate, GAME_RATE_REBIRTH );
 	g_xWSUserManager->AddGameRate( prj.m_fMonsterHitpointRate, GAME_RATE_HITPOINT );
 	g_xWSUserManager->AddGameRate( prj.m_fMonsterAggressiveRate, GAME_RATE_AGGRESSIVE );
-	g_xWSUserManager->AddGameRate( prj.m_fMonsterRespawnRate, GAME_RATE_RESPAWN );	
+	g_xWSUserManager->AddGameRate( prj.m_fMonsterRespawnRate, GAME_RATE_RESPAWN );
 
 	if( bFirst )
 	{
@@ -1558,7 +1558,7 @@ void CDPDatabaseClient::OnBaseGameSetting( CAr & ar, DPID, DPID )
 						CEventGeneric::GetInstance()->AddRegionGeneric( pMoverProp->dwLevel, pWorld->GetID(), pRespawnInfo );
 #ifdef __EVENTLUA_SPAWN
 						if( pWorld->GetID() == WI_WORLD_MADRIGAL )	// For now, it appears only on the Madrigal continent.
-							prj.m_EventLua.SetAddSpawnRegion( pWorld->GetID(), pRespawnInfo->m_rect );		
+							prj.m_EventLua.SetAddSpawnRegion( pWorld->GetID(), pRespawnInfo->m_rect );
 #endif // __EVENTLUA_SPAWN
 					}	// if
 				}	// if
@@ -1622,7 +1622,7 @@ void CDPDatabaseClient::OnMonsterRespawnSetting( CAr & ar, DPID, DPID )
 
 			pWorld->m_respawner.Add( ri, TRUE );
 		}
-	} 
+	}
 
 	int nRemoveSize;
 	int nRemoveIndex;
@@ -1689,7 +1689,7 @@ void CDPDatabaseClient::OnMonsterPropSetting( CAr & ar, DPID, DPID )
 			MonsterProp.nPenya = nPenya;
 			prj.AddMonsterProp( MonsterProp );
 		}
-	} 
+	}
 
 	int	nRemovePropSize;
 	ar >> nRemovePropSize;
@@ -1851,45 +1851,45 @@ void CDPDatabaseClient::SendLogSMItemUse( const char *Action, FLWSUser* pUser, F
 //   //   When it is a number..
 //   //   1 - Paid item used.
 //   //   2 - Paid item use expired.
-// 
-// 
+//
+//
 // 	//////////////////////////////////////////////////////////////////////////
 //   // mirchang_101011 Added Send, Recv PlayerID to LOG_ITEM_STR
 // 	u_long idSendPlayer, idRecvPlayer;
-// 
-// 
-// 
-// 
+//
+//
+//
+//
 // 	ar << idSendPlayer;
 // 	ar << idRecvPlayer;
 // 	//////////////////////////////////////////////////////////////////////////
-// 
+//
 //   // chipi_090623 fix - For a buff that expired on first login, it comes in without a world. // Begin
 // 	// ar << pUser->GetWorld()->GetID();
 // 	ar << dwWorldId;
 // 	// chipi_090623 // End
-// 
-// 
-// 
+//
+//
+//
 // 		ar << pUser->m_dwGoldBank[byProgramDataSlot];
-// 
-// 
-// 
+//
+//
+//
 // 		ar << pItemElem->m_nHitPoint;
 // 		ar << pItemElem->m_nRepair;
 // 		//ar.WriteString( (char*)pItemElem->GetProp()->szName );
-// 
+//
 // 		ar << pUser->m_dwGoldBank[byProgramDataSlot];
 // 		ar << pItemElem->m_bCharged;
 // 		ar << pItemElem->m_dwKeepTime;
-// 
-// 
-// 
+//
+//
+//
 // 		// mirchang_100514 TransformVisPet_Log
-// 
+//
 // 		// mirchang_100514 TransformVisPet_Log
-// 
-// 
+//
+//
 }
 
 void CDPDatabaseClient::SendChangeBankPass( const char* szName, const char *szNewPass, u_long uidPlayer )
@@ -1991,7 +1991,7 @@ void CDPDatabaseClient::SendLogPkPvp( CMover* pUser, CMover* pLose, int nPoint, 
 		ar << pUser->m_dwPKPropensity;
 	}
 
-	SEND( ar, this, DPID_SERVERPLAYER );		
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPDatabaseClient::SendLogSchool( u_long idPlayer, LPCTSTR szName )
@@ -2013,7 +2013,7 @@ void CDPDatabaseClient::SendGuildGetPay( u_long idGuild, DWORD nGoldGuild, DWORD
 void CDPDatabaseClient::SendGuildContribution( CONTRIBUTION_CHANGED_INFO & info, BYTE nLevelUp, LONG nMemberLevel )
 {
 	BEFORESENDDUAL( ar, PACKETTYPE_WD_GUILD_CONTRIBUTION, DPID_UNKNOWN, DPID_UNKNOWN );
-	ar << info; 
+	ar << info;
 	ar << nLevelUp;	// Level up 1 : 0 ( 1 if done )
 	ar << nMemberLevel;
 	SEND( ar, this, DPID_SERVERPLAYER );
@@ -2121,7 +2121,7 @@ void CDPDatabaseClient::SendInsertGuildQuest( u_long idGuild, int nId )
 void CDPDatabaseClient::SendUpdateGuildQuest( u_long idGuild, int nId, int nState )
 {
 	BEFORESENDDUAL( ar, PACKETTYPE_UPDATEGUILDQUEST, DPID_UNKNOWN, DPID_UNKNOWN );
-	ar << idGuild << nId << nState;	
+	ar << idGuild << nId << nState;
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
@@ -2136,7 +2136,7 @@ void CDPDatabaseClient::OnQueryGuildQuest( CAr & ar, DPID, DPID )
 	for( int i = 0; i < nCount; i++ )
 	{
 		ar >> idGuild;
-		pGuild	= g_GuildMng.GetGuild( idGuild );	
+		pGuild	= g_GuildMng.GetGuild( idGuild );
 		if( pGuild )
 		{
 			ar >> pGuild->m_nQuestSize;
@@ -2193,7 +2193,7 @@ void CDPDatabaseClient::OnPing( CAr & ar, DPID, DPID )
 
 	if( d >  10 )
 		FLERROR_LOG( PROGRAM_NAME, _T( "ping TRANS - %d, trans:%s" ), d, (LPCTSTR)( tmTrans.Format( "%Y/%m/%d %H:%M:%S" ) ) );
-#endif 
+#endif
 
 	m_bAlive	= TRUE;
 }
@@ -2531,11 +2531,11 @@ u_long idReceiver, nMail, uQuery;
 ar >> idReceiver >> nMail >> uQuery;
 
 CMailBox* pMailBox	= CPost::GetInstance()->GetMailBox( idReceiver );
-if( pMailBox == NULL)		
+if( pMailBox == NULL)
 return;
 
 CMail* pMail	= pMailBox->GetMail( nMail );
-if( pMail == NULL )	
+if( pMail == NULL )
 return;
 
 // DWORD -> int
@@ -2547,7 +2547,7 @@ return;
 	FLWSUser* pUser	= (FLWSUser*)prj.GetUserByID( idReceiver );
 	if( IsValidObj( pUser ) == false )
 	{
-		//restore 
+		//restore
 		if( nMailGold > 0 && g_uIdofMulti == uQuery )
 		{
 			FLItemElem itemElem;		// empty item
@@ -2564,7 +2564,7 @@ return;
 		}
 		else
 		{
-			//restore 
+			//restore
 			if( nMailGold > 0 && g_uIdofMulti == uQuery )
 			{
 				FLItemElem itemElem;		// empty item
@@ -2579,7 +2579,7 @@ return;
 }
 else
 {
-//restore 
+//restore
 if( nMailGold > 0 && g_uIdofMulti == uQuery )
 {
 CItemElem itemElem;		// empty item
@@ -2995,8 +2995,8 @@ void CDPDatabaseClient::OnGuildBankLogViewFromDB( CAr & ar, DPID, DPID )
 	int	nCount = 0;
 	BYTE	byListType = 0;
 	ar >> nCount;
-	ar >> byListType;	
-	ar >> idReceiver;	
+	ar >> byListType;
+	ar >> idReceiver;
 
 	if( nCount > GUILDBANKLOGVIEW_MAX )
 		return;
@@ -3007,11 +3007,11 @@ void CDPDatabaseClient::OnGuildBankLogViewFromDB( CAr & ar, DPID, DPID )
 		__GUILDBANKLOG_ENTRY	logs[GUILDBANKLOGVIEW_MAX];
 		for(int i = 0; i < nCount ; ++i)
 		{
-			ar.ReadString( logs[i].szPlayer, _countof( logs[i].szPlayer ) );		// 
-			ar >> logs[i].nDate;					// 
-			ar >> logs[i].nItemID;					// 
-			ar >> logs[i].nItemAbilityOption;					// 
-			ar >> logs[i].nItemCount;					// 
+			ar.ReadString( logs[i].szPlayer, _countof( logs[i].szPlayer ) );		//
+			ar >> logs[i].nDate;					//
+			ar >> logs[i].nItemID;					//
+			ar >> logs[i].nItemAbilityOption;					//
+			ar >> logs[i].nItemCount;					//
 		}
 		pUser->AddGuildBankLogView( byListType, (short)nCount, logs);
 	}
@@ -3037,7 +3037,7 @@ void CDPDatabaseClient::OnSealCharFromDB( CAr & ar, DPID, DPID )
 	u_long idReceiver;
 	int	nCount = 0;
 	ar >> nCount;
-	ar >> idReceiver;	
+	ar >> idReceiver;
 
 	FLWSUser* pUser	= g_xWSUserManager->GetUserByPlayerID( idReceiver );
 	if( IsValidObj( pUser ) )
@@ -3047,9 +3047,9 @@ void CDPDatabaseClient::OnSealCharFromDB( CAr & ar, DPID, DPID )
 		__SEALCHAR_ENTRY	seals[SEALCHAR_MAX];
 		for(int i = 0; i < nCount ; ++i)
 		{
-			ar >> seals[i].nPlayerSlot;					// 
-			ar >> seals[i].idPlayer;					// 
-			ar.ReadString( seals[i].szPlayer, _countof( seals[i].szPlayer ) );		// 
+			ar >> seals[i].nPlayerSlot;					//
+			ar >> seals[i].idPlayer;					//
+			ar.ReadString( seals[i].szPlayer, _countof( seals[i].szPlayer ) );		//
 		}
 
 		//////////////////////////////////////////////////////////////////////////
@@ -3092,7 +3092,7 @@ void CDPDatabaseClient::OnSealCharGetFromDB( CAr & ar, DPID, DPID )
 {
 	u_long idReceiver;
 	int	nCount = 0;
-	
+
 	DWORD dwGetID;
 	ar >> nCount;
 	ar >> idReceiver;
@@ -3110,9 +3110,9 @@ void CDPDatabaseClient::OnSealCharGetFromDB( CAr & ar, DPID, DPID )
 		__SEALCHAR_ENTRY	seals[SEALCHAR_MAX];
 		for(int i = 0; i < nCount ; ++i)
 		{
-			ar >> seals[i].nPlayerSlot;					// 
-			ar >> seals[i].idPlayer;					// 
-			ar.ReadString( seals[i].szPlayer, _countof( seals[i].szPlayer ) );		// 
+			ar >> seals[i].nPlayerSlot;					//
+			ar >> seals[i].idPlayer;					//
+			ar.ReadString( seals[i].szPlayer, _countof( seals[i].szPlayer ) );		//
 		}
 
 		if( nCount >= MAX_CHARACTER_SLOT || nCount < 1 )
@@ -3169,7 +3169,7 @@ void CDPDatabaseClient::OnSealCharGetFromDB( CAr & ar, DPID, DPID )
 
 				PT_ITEM_SPEC pItemProp  = pItemElem->GetProp();
 
-				g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElem, pItemProp );		
+				g_dpDBClient.SendLogSMItemUse( "1", pUser, pItemElem, pItemProp );
 				OBJID       dwTmpObjId = pItemElem->m_dwObjId;
 				pUser->RemoveItem( dwTmpObjId, 1 );
 				g_DPSrvr.QueryDestroyPlayer( pUser->m_Snapshot.dpidCache, pUser->m_Snapshot.dpidUser, pUser->m_dwSerial, pUser->m_idPlayer ); // pUser->m_Snapshot.dpidUser holds the socket number.
@@ -3724,28 +3724,28 @@ void CDPDatabaseClient::OnHousingDBFailed( CAr & ar, DPID, DPID )
 
 void CDPDatabaseClient::SendPropose( u_long idProposer, u_long idTarget )
 {
-	BEFORESENDDUAL( ar, PACKETTYPE_PROPOSE, DPID_UNKNOWN, DPID_UNKNOWN );  
+	BEFORESENDDUAL( ar, PACKETTYPE_PROPOSE, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << idProposer << idTarget;
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPDatabaseClient::SendCouple( u_long idProposer, u_long idTarget )
 {
-	BEFORESENDDUAL( ar, PACKETTYPE_COUPLE, DPID_UNKNOWN, DPID_UNKNOWN );  
+	BEFORESENDDUAL( ar, PACKETTYPE_COUPLE, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << idProposer << idTarget;
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPDatabaseClient::SendDecouple( u_long idPlayer )
 {
-	BEFORESENDDUAL( ar, PACKETTYPE_DECOUPLE, DPID_UNKNOWN, DPID_UNKNOWN );  
+	BEFORESENDDUAL( ar, PACKETTYPE_DECOUPLE, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << idPlayer;
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPDatabaseClient::SendClearPropose()
 {
-	BEFORESENDDUAL( ar, PACKETTYPE_CLEAR_PROPOSE, DPID_UNKNOWN, DPID_UNKNOWN );  
+	BEFORESENDDUAL( ar, PACKETTYPE_CLEAR_PROPOSE, DPID_UNKNOWN, DPID_UNKNOWN );
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
@@ -3771,7 +3771,7 @@ void CDPDatabaseClient::OnCouple( CAr & ar, DPID, DPID )
 
 void CDPDatabaseClient::SendQueryAddCoupleExperience( u_long idPlayer, int nExperience )
 {
-	BEFORESENDDUAL( ar, PACKETTYPE_ADD_COUPLE_EXPERIENCE, DPID_UNKNOWN, DPID_UNKNOWN );  
+	BEFORESENDDUAL( ar, PACKETTYPE_ADD_COUPLE_EXPERIENCE, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << idPlayer << nExperience;
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
@@ -4453,7 +4453,7 @@ void CDPDatabaseClient::OnConsignmentSale_CheckRegistedCountAck( CAr & ar, DPID,
 	kReqDB.m_kItemElem		= kRegistItem;
 	kReqDB.m_eRegistMode	= eRegistMode;
 	kReqDB.m_dwWorldID		= dwWorldId;//( pUser->GetWorld() ) ? pUser->GetWorld()->GetID() : WI_WORLD_NONE;
-	g_dpDBClient.SendPacket( &kReqDB );	
+	g_dpDBClient.SendPacket( &kReqDB );
 
 	kAuto_SetRegistingFlagFale.Disable();
 }
@@ -4525,7 +4525,7 @@ void CDPDatabaseClient::OnConsignmentSale_RegistAck( CAr & ar, DPID, DPID )
 
 
 void CDPDatabaseClient::OnConsignmentSale_CancelRegistedAck( CAr & ar, DPID, DPID )
-{	
+{
 	using namespace nsConsignmentSale;
 
 	FLPacketWDB_CancelRegistedAck kDBAck;
@@ -4548,7 +4548,7 @@ void CDPDatabaseClient::OnConsignmentSale_CancelRegistedAck( CAr & ar, DPID, DPI
 		case FLPacketWDB_CancelRegistedAck::E_AREADY_CANCELED:
 			//@@@@@@@@This item has already been deleted.
 			break;
-		case FLPacketWDB_CancelRegistedAck::E_FAILURE:	
+		case FLPacketWDB_CancelRegistedAck::E_FAILURE:
 			__noop;
 			break;
 		case FLPacketWDB_CancelRegistedAck::E_BUSY:
@@ -4624,7 +4624,7 @@ void CDPDatabaseClient::OnConsignmentSale_GetPriceAck( CAr & ar, DPID, DPID )
 			ack.m_eResult	= FLSnapshot_BuyItemAck::E_ALREADY_DELETE;
 			pUser->AddDefinedText( TID_MMI_TRADESYSTEM_BUYTEXT02 );
 			break;
-		case FLPacketWDB_GetPriceAck::E_FAILURE:	
+		case FLPacketWDB_GetPriceAck::E_FAILURE:
 			ack.m_eResult	= FLSnapshot_BuyItemAck::E_FAILURE;
 			__noop;
 			break;
@@ -4667,9 +4667,9 @@ void CDPDatabaseClient::OnConsignmentSale_GetPriceAck( CAr & ar, DPID, DPID )
 #endif	// __LAYER_1015
 
 	FLPacketWDB_BuyItemReq kDBReq;
-	kDBReq.m_uPlayerID		= kDBAck.m_uPlayerID;		
+	kDBReq.m_uPlayerID		= kDBAck.m_uPlayerID;
 	kDBReq.m_u64SaleSRL		= kDBAck.m_u64SaleSRL;
-	kDBReq.m_nPrice			= kDBAck.m_nPrice;	
+	kDBReq.m_nPrice			= kDBAck.m_nPrice;
 	kDBReq.m_uSalerID		= kDBAck.m_uSalerID;
 	kDBReq.m_dwWorldID		= pUser->GetWorld() ? pUser->GetWorld()->GetID() : WI_WORLD_NONE; FLStrcpy( kDBReq.m_szPlayerName, _countof( kDBReq.m_szPlayerName ), pUser->GetName() );
 
@@ -4701,10 +4701,10 @@ void CDPDatabaseClient::OnConsignmentSale_BuyItemAck( CAr & ar, DPID, DPID )
 		case FLPacketWDB_BuyItemAck::E_ALREADY_DELETE:
 			pUser->AddDefinedText( TID_MMI_TRADESYSTEM_ITEMBUTNOTFOUND );
 			break;
-		case FLPacketWDB_BuyItemAck::E_FAILURE:	
+		case FLPacketWDB_BuyItemAck::E_FAILURE:
 			__noop;
 			break;
-		case FLPacketWDB_BuyItemAck::E_BUSY:	
+		case FLPacketWDB_BuyItemAck::E_BUSY:
 			pUser->AddDefinedText( TID_MMI_TRADESYSTEM_ITEMRESEARCH01 );
 			break;
 		default:
@@ -4748,7 +4748,7 @@ void CDPDatabaseClient::OnConsignmentSale_CollectSaleGoldAck( CAr & ar, DPID, DP
 		case FLPacketWDB_CollectSaleGoldAck::E_AREADY_COLLECT:
 			//@@@@@@@@This settlement has already been deleted.
 			break;
-		case FLPacketWDB_CollectSaleGoldAck::E_FAILURE:	
+		case FLPacketWDB_CollectSaleGoldAck::E_FAILURE:
 			__noop;
 			break;
 		default:
@@ -4783,7 +4783,7 @@ void CDPDatabaseClient::OnConsignmentSale_SearchAck( CAr & ar, DPID, DPID )
 	FLSnapshot_SearchAck kAck;
 
 	kAck.m_dwCountMax		= kDBAck.m_dwCountMax;
-	kAck.m_dwPage			= kDBAck.m_dwPage;		
+	kAck.m_dwPage			= kDBAck.m_dwPage;
 	kAck.m_vecSaleInfoList	= kDBAck.m_vecSaleInfoList;
 
 	pUser->AddPacket( &kAck );
@@ -4900,7 +4900,7 @@ void	CDPDatabaseClient::OnGuildBankOutputItemAck( CAr & ar, DPID, DPID )
 				, fromTrans.dwGuildID, fromTrans.dwPlayerID, fromTrans.kOutputItemElem.GetSerialNumber() );
 
 			g_DPSrvr.SendPutItemLog( pUser, "F", "FAIL_GUILDBANK", pUser->GetName(), &fromTrans.kOutputItemElem, fromTrans.kOutputItemElem.m_nItemNum );
-			
+
 			return;
 		}
 
@@ -4919,9 +4919,9 @@ void	CDPDatabaseClient::OnGuildBankOutputItemAck( CAr & ar, DPID, DPID )
 	{
 		FLERROR_LOG( _T( "FAIL_GUILDBANK_OUTPUT_ITEM" ), _T( "[ FAILED UPDATE DB GUILD BANK TABLE. GUILD_ID(%06d), PLAYER_ID(%07d) ]" )
 			, fromTrans.dwGuildID, fromTrans.dwPlayerID );
-		
+
 		g_DPSrvr.SendPutItemLog( pUser, "F", "FAIL_GUILDBANK", pUser->GetName(), &fromTrans.kOutputItemElem, fromTrans.kOutputItemElem.m_nItemNum );
-		
+
 		return;
 	}
 }
@@ -4995,7 +4995,7 @@ void	CDPDatabaseClient::OnGuildBankOutputGoldAck( CAr & ar, DPID, DPID )
 
 		g_dpDBClient.SavePlayer( pUser, pWorld->GetID(), pUser->GetPos(), pUser->GetLayer() );
 
-		
+
 		aLogItem.Gold = pUser->GetGold() - nOutputGold;
 		aLogItem.Gold2 = pUser->GetGold();
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "Y" );
@@ -5019,7 +5019,7 @@ void	CDPDatabaseClient::OnGuildBankOutputGoldAck( CAr & ar, DPID, DPID )
 		FLERROR_LOG( _T( "FAIL_GUILDBANK_OUTPUT_GOLD" ), _T( "[ FAILED UPDATE DB GUILD TABLE. GUILD_ID(%06d), PLAYER_ID(%07d), GOLD(%u) ]" )
 			, fromTrans.dwGuildID, fromTrans.dwPlayerID, fromTrans.dwOutputGold );
 
-		
+
 		aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
 		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "F" );
 		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), "FAIL_GUILDBANK" );

@@ -9,8 +9,8 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-DECLARE_WNDMESSAGEBOX( CWndConnectingBox ) 
-DECLARE_WNDMESSAGEBOX( CWndDisconnectedBox ) 
+DECLARE_WNDMESSAGEBOX( CWndConnectingBox )
+DECLARE_WNDMESSAGEBOX( CWndDisconnectedBox )
 DECLARE_WNDMESSAGEBOX( CWndCharBlockBox )
 DECLARE_WNDMESSAGEBOX( CWndAllCharBlockBox )
 
@@ -39,7 +39,7 @@ public:
 	CWndButton m_wndSaveAccount ;
 	CWndButton m_wndSavePassword;
 	CWndButton m_wndFindAccount ;
-	
+
 	CWndButton m_wndLogin    ;
 	CWndButton m_wndRegist   ;
 	CWndButton m_wndQuit     ;
@@ -70,10 +70,10 @@ public:
 
 BEGIN_WNDCLASS( CWndSelectServer )
 public:
-	std::vector<CString> m_vecStrBanner;	
+	std::vector<CString> m_vecStrBanner;
 	DWORD		 m_dwChangeBannerTime;
 	LPIMAGE		 m_atexPannel;
-	
+
 	CWndEdit     m_wndURL       ;
 	CWndButton   m_wndSearch    ;
 	CWndListCtrl	m_wndServerList;
@@ -83,7 +83,7 @@ public:
 	virtual BOOL Process ();
 	void AfterSkinTexture( LPWORD pDest, CSize size, D3DFORMAT d3dFormat = D3DFMT_A4R4G4B4 );
 	void Connected();
-	virtual void OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags);	
+	virtual void OnKeyDown(UINT nChar, UINT nRepCnt, UINT nFlags);
 
 	std::vector< T_SERVER_DESC > m_vecServerDesc;
 END_WNDCLASS
@@ -92,35 +92,35 @@ END_WNDCLASS
 BEGIN_WNDCLASS( CWndDeleteChar )
 public:
 /*
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 */
 	void DeletePlayer( int nSelect, LPCTSTR szNo );
 	virtual void AdditionalSkinTexture( LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat = D3DFMT_A4R4G4B4 );
 END_WNDCLASS
 /*
-class CWndConfirmSell : public CWndNeuz 
-{ 
-public: 
+class CWndConfirmSell : public CWndNeuz
+{
+public:
 	CMover* m_pMover;
 	FLItemElem* m_pItemElem;
-	CWndConfirmSell(); 
-	~CWndConfirmSell(); 
+	CWndConfirmSell();
+	~CWndConfirmSell();
 
-	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK ); 
-	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ); 
-	virtual void OnDraw( C2DRender* p2DRender ); 
-	virtual	void OnInitialUpdate(); 
-	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ); 
-	virtual void OnSize( UINT nType, int cx, int cy ); 
-	virtual void OnLButtonUp( UINT nFlags, CPoint point ); 
-	virtual void OnLButtonDown( UINT nFlags, CPoint point ); 
+	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
+	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
+	virtual void OnDraw( C2DRender* p2DRender );
+	virtual	void OnInitialUpdate();
+	virtual BOOL OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase );
+	virtual void OnSize( UINT nType, int cx, int cy );
+	virtual void OnLButtonUp( UINT nFlags, CPoint point );
+	virtual void OnLButtonDown( UINT nFlags, CPoint point );
 };
 */
 BEGIN_WNDCLASS( CWndSelectChar )
@@ -128,10 +128,10 @@ public:
 	CWndText m_wndText1;
 	CWndText m_wndText2;
 	CWndText m_wndText3;
-	
+
 	CWndDeleteChar* m_pWndDeleteChar;
 	CWnd2ndPassword* m_pWnd2ndPassword;
-static int m_nSelectCharacter; 
+static int m_nSelectCharacter;
 	CRect m_aRect[ MAX_CHARACTER_SLOT ];
 	DWORD m_dwMotion[ MAX_CHARACTER_SLOT ];
 	CModelObject* m_pBipedMesh[ MAX_CHARACTER_SLOT ];
@@ -153,7 +153,7 @@ public:
 	void OnDestroyChildWnd( CWndBase* pWndChild );
 
 	BOOL SetMotion( CModelObject* pModel, DWORD dwIndex, DWORD dwMotion, int nLoop, DWORD dwOption );
-		
+
 	void SelectCharacter( int i );
 
 	virtual BOOL    Process();

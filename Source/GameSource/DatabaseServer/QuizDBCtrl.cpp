@@ -30,7 +30,7 @@ CQuizDBCtrl::~CQuizDBCtrl()
 void CQuizDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey )
 {
 	CAr ar( pov->lpBuf, pov->uBufSize );
-	
+
 	switch( pov->nQueryMode )
 	{
 	case QUERY_QUIZ_OPEN:
@@ -69,7 +69,7 @@ void CQuizDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey )
 				SetState( dwCompletionKey, nState );
 		}
 		break;
-		
+
 	case QUERY_QUIZ_ENTRANCE:
 		{
 			u_long idPlayer;
@@ -87,7 +87,7 @@ void CQuizDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey )
 			SelectQuizExample( dwCompletionKey, idPlayer, nChannel, nQuizId, nSelect, nAnswer );
 		}
 		break;
-		
+
 	case QUERY_QUIZ_POST_PRIZE:
 		{
 			u_long idPlayer;
@@ -97,7 +97,7 @@ void CQuizDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCompletionKey )
 			PostPrizeItem( idPlayer, dwItemId, nItemNum );
 		}
 		break;
-		
+
 	case QUERY_QUIZ_CLOSE:
 		{
 			WORLDDATA* pWD = GetWorldData( dwCompletionKey );
@@ -118,7 +118,7 @@ void CQuizDBCtrl::OnTimer()
 		return;
 
 	DWORD dwTick = GetTickCount();
-	
+
 	for( std::map<DPID, WORLDDATA>::iterator it = m_mapWorldData.begin(); it != m_mapWorldData.end(); ++it )
 	{
 		// notice send
@@ -161,7 +161,7 @@ void CQuizDBCtrl::DeleteWorldData( DPID dpId, int nState )
 		// Update quiz questions as not used
 		CQuery* pQuery = GetQueryObject();
 		char szQuery[MAX_QUERY_SIZE] = {0, };
-		
+
 		FLSPrintf( szQuery, _countof( szQuery ), "usp_Quiz_Update @serverindex = '%02d', @m_nQuizType = %d", g_appInfo.dwSys, CQuiz::GetInstance()->GetType() );
 		if( pQuery->Exec( szQuery ) == FALSE )
 		{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -210,14 +210,14 @@ void CQuizDBCtrl::InsertQuizEvent( DPID dpId, int nChannel )
 {
 	if( !CQuiz::GetInstance()->IsRun() )
 		return;
-	
+
 	int nId = GetQuizEventId( dpId );
 	if( nId == 0 )
 		return;
 
 	char szQuery[MAX_QUERY_SIZE] = {0, };
-	
-	FLSPrintf( szQuery, _countof( szQuery ), "usp_QuizLog_Insert @idQuizEvent = %d, @serverindex = '%02d', @nChannel = %d, @nQuizType = %d", 
+
+	FLSPrintf( szQuery, _countof( szQuery ), "usp_QuizLog_Insert @idQuizEvent = %d, @serverindex = '%02d', @nChannel = %d, @nQuizType = %d",
 		nId, g_appInfo.dwSys, nChannel, CQuiz::GetInstance()->GetType() );
 	if( m_pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -227,14 +227,14 @@ void CQuizDBCtrl::UpdateQuizEvent( DPID dpId, int nChannel, int nWinnerCount, in
 {
 	if( !CQuiz::GetInstance()->IsRun() )
 		return;
-	
+
 	int nId = GetQuizEventId( dpId );
 	if( nId == 0 )
 		return;
 
 	char szQuery[MAX_QUERY_SIZE] = {0, };
-	
-	FLSPrintf( szQuery, _countof( szQuery ), "usp_QuizLog_Update @idQuizEvent = %d, @serverindex = '%02d', @nChannel = %d, @nWinnerCount = %d, @nQuizCount = %d", 
+
+	FLSPrintf( szQuery, _countof( szQuery ), "usp_QuizLog_Update @idQuizEvent = %d, @serverindex = '%02d', @nChannel = %d, @nWinnerCount = %d, @nQuizCount = %d",
 		nId, g_appInfo.dwSys, nChannel, nWinnerCount, nQuizCount );
 	if( m_pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -246,7 +246,7 @@ void CQuizDBCtrl::LoadQuizList( DPID /*dpId*/ )
 	{
 		CQuery* pQuery = GetQueryObject();
 		char szQuery[MAX_QUERY_SIZE] = {0, };
-		
+
 		FLSPrintf( szQuery, _countof( szQuery ), "usp_Quiz_Load @serverindex = '%02d', @m_nQuizType = %d", g_appInfo.dwSys, CQuiz::GetInstance()->GetType() );
 		if( pQuery->Exec( szQuery ) == FALSE )
 		{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -277,14 +277,14 @@ void CQuizDBCtrl::EntranceQuizEvent( DPID dpId, u_long idPlayer, int nChannel )
 {
 	if( !CQuiz::GetInstance()->IsRun() )
 		return;
-	
+
 	int nId = GetQuizEventId( dpId );
 	if( nId == 0 )
 		return;
 
 	char szQuery[MAX_QUERY_SIZE] = {0, };
-	
-	FLSPrintf( szQuery, _countof( szQuery ), "usp_QuizUserLog_Insert @m_idQuizEvent = %d, @m_idPlayer = '%07d', @serverindex = '%02d', @m_nChannel = %d", 
+
+	FLSPrintf( szQuery, _countof( szQuery ), "usp_QuizUserLog_Insert @m_idQuizEvent = %d, @m_idPlayer = '%07d', @serverindex = '%02d', @m_nChannel = %d",
 		nId, idPlayer, g_appInfo.dwSys, nChannel );
 	if( m_pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }
@@ -294,14 +294,14 @@ void CQuizDBCtrl::SelectQuizExample( DPID dpId, u_long idPlayer, int nChannel, i
 {
 	if( !CQuiz::GetInstance()->IsRun() )
 		return;
-	
+
 	int nId = GetQuizEventId( dpId );
 	if( nId == 0 )
 		return;
 
 	char szQuery[MAX_QUERY_SIZE] = {0, };
-	
-	FLSPrintf( szQuery, _countof( szQuery ), "usp_QuizAnswerLog_Insert @m_idQuizEvent = %d, @m_idPlayer = '%07d', @serverindex = '%02d', @m_nChannel = %d, @m_nQuizNum = %d, @m_nSelect = %d, @m_nAnswer = %d", 
+
+	FLSPrintf( szQuery, _countof( szQuery ), "usp_QuizAnswerLog_Insert @m_idQuizEvent = %d, @m_idPlayer = '%07d', @serverindex = '%02d', @m_nChannel = %d, @m_nQuizNum = %d, @m_nSelect = %d, @m_nAnswer = %d",
 		nId, idPlayer, g_appInfo.dwSys, nChannel, nQuizId, nSelect, nAnswer );
 	if( m_pQuery->Exec( szQuery ) == FALSE )
 	{ FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery ); return; }

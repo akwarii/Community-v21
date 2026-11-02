@@ -29,10 +29,10 @@ extern	CProject	prj;
 
 #define ITYPE_ITEM      0
 #define ITYPE_CARD      1
-#define ITYPE_CUBE      2 
+#define ITYPE_CUBE      2
 #define ITYPE_PET		3
 
-enum 
+enum
 {
 	METHOD_NONE, METHOD_EXCLUDE_ITEM
 };
@@ -295,10 +295,10 @@ public:
 	int				m_nSkillLevel;						// Skill level raised so far
 	int				m_nSkillPoint;						// SP
 
-	CActionMover*					m_pActMover; 
+	CActionMover*					m_pActMover;
 
 	u_long							m_idPlayerBank[ MAX_CHARACTER_SLOT ];
-	
+
 	DWORD							m_dwGoldBank[ MAX_CHARACTER_SLOT ];
 
 	D3DXVECTOR3		m_vReturnPos;						//Related to 'Return Scroll'
@@ -330,7 +330,7 @@ private:
 public:
 	DWORD	GetPetId( void ) const	{	return m_dwPetId;	}
 	void	SetPetId( DWORD dwPetId )		{	m_dwPetId	= dwPetId;	}
-	
+
 
 	FLOAT	m_fSpeedFactor;
 
@@ -358,11 +358,11 @@ public:
  		memset( m_aEquipInfo, 0, sizeof(m_aEquipInfo) );
  	}
 #endif // __DBSERVER
-	
+
 	DWORD			m_dwStateMode;
 	OBJID			m_dwUseItemId;					// Flight casting time
 	LPQUEST			m_aQuest;
-	LPWORD			m_aCompleteQuest; 
+	LPWORD			m_aCompleteQuest;
 	size_t			m_nQuestSize;
 	size_t			m_nCompleteQuestSize;
 	DWORD			m_dwPeriodicTick;

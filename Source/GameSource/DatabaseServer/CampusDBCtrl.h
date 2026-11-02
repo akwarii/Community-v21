@@ -28,7 +28,7 @@ enum
 class CCampusDBCtrl : public CDbController
 {
 public:
-	
+
 	CCampusDBCtrl();
 	virtual ~CCampusDBCtrl();
 
@@ -74,7 +74,7 @@ public:
 	u_long	AddCampus( CCampus* pCampus )	{	return m_pCampusMng->AddCampus( pCampus );	}
 	BOOL	RemoveCampus( u_long idCampus )	{	return m_pCampusMng->RemoveCampus( idCampus );	}
 	BOOL	IsEmpty()	{	return m_pCampusMng->IsEmpty();	}
-	
+
 	CCampus*	GetCampus( u_long idCampus )	{	return m_pCampusMng->GetCampus( idCampus );	}
 
 	void	Clear()	{	m_pCampusMng->Clear();	}

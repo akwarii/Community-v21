@@ -41,7 +41,7 @@ public:
 //	Constructions
 	CDPLoginSrvr();
 	virtual	~CDPLoginSrvr();
-	
+
 //	Operations
 	virtual void	SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID idFrom );
 	virtual void	UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID idFrom );

@@ -7,7 +7,7 @@
 
 #define WININC
 #include <EXDISPID.H>
-#include <ATLBASE.H> 
+#include <ATLBASE.H>
 #include <ATLCONV.H>
 
 #include <Mshtml.h>
@@ -77,7 +77,7 @@ void CWebContainer::add()
 void CWebContainer::remove()
 {
    IOleObject *pioo;
-   
+
    m_punk->QueryInterface( IID_IOleObject, (PVOID *) &pioo );
 
    pioo->Close( OLECLOSE_NOSAVE );
@@ -167,13 +167,13 @@ void CWebContainer::DisconnectEvents()
 }
 
 STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
-                                LCID lcid, WORD wFlags,
-                                DISPPARAMS* pDispParams,
-                                VARIANT* pvarResult,
-                                EXCEPINFO*  pExcepInfo, UINT* puArgErr)
+								LCID lcid, WORD wFlags,
+								DISPPARAMS* pDispParams,
+								VARIANT* pvarResult,
+								EXCEPINFO*  pExcepInfo, UINT* puArgErr)
 {
    USES_CONVERSION;
-   
+
    if (!pDispParams)
       return E_INVALIDARG;
 
@@ -182,12 +182,12 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
       // The parameters for this DISPID are as follows:
       // [0]: Cancel flag  - VT_BYREF|VT_BOOL
       // [1]: HTTP headers - VT_BYREF|VT_VARIANT
-      // [2]: Address of HTTP POST data  - VT_BYREF|VT_VARIANT 
-      // [3]: Target frame name - VT_BYREF|VT_VARIANT 
+      // [2]: Address of HTTP POST data  - VT_BYREF|VT_VARIANT
+      // [3]: Target frame name - VT_BYREF|VT_VARIANT
       // [4]: Option flags - VT_BYREF|VT_VARIANT
       // [5]: URL to navigate to - VT_BYREF|VT_VARIANT
       // [6]: An object that evaluates to the top-level or frame
-      //      WebBrowser object corresponding to the event. 
+      //      WebBrowser object corresponding to the event.
       //
       case DISPID_BEFORENAVIGATE2:
          if (pDispParams->cArgs >= 5 &&
@@ -195,12 +195,12 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
          {
          /*   CComVariant varURL(*pDispParams->rgvarg[5].pvarVal);
             varURL.ChangeType(VT_BSTR);
-			
+
 
 			char TempChar[256];
 
 
-			
+
 
 			char temp[120];
 			mem_set(temp, 0, 120);
@@ -210,7 +210,7 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 			int tempsize = strlen(temp);
             mem_set(&temp[ tempsize], 0, 120 - tempsize);
 
-			
+
 			if( !strcmp(TempChar, "loading_start.htm") )
 				//g_MainGame->m_GameData->m_bLoadingView = false;*/
          }
@@ -219,7 +219,7 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
       // The parameters for this DISPID:
       // [0]: URL navigated to - VT_BYREF|VT_VARIANT
       // [1]: An object that evaluates to the top-level or frame
-      //      WebBrowser object corresponding to the event. 
+      //      WebBrowser object corresponding to the event.
       //
 		case DISPID_NAVIGATECOMPLETE2:
 			{
@@ -227,7 +227,7 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 					g_WndMng.GetWndBase(APP_WEBBOX)->SetVisible(TRUE);
 				if(g_WndMng.GetWndBase(APP_WEBBOX2))
 						g_WndMng.GetWndBase(APP_WEBBOX2)->SetVisible(TRUE);
-			
+
 				ShowWindow( CWebBox::GetInstance()->m_hDlg, SW_SHOW );
 				ShowWindow( CHelperWebBox::GetInstance()->GetDialogHandle(), SW_SHOW );
 
@@ -235,10 +235,10 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 				//			LPDISPATCH pdisp;
 				//			CComQIPtr<IHTMLElement> iElementtest;
 
-				//		
-				
-				
-					
+				//
+
+
+
 				/*if (pDispParams->rgvarg[0].vt == (VT_BYREF|VT_VARIANT))
 				{
 					CComVariant varURL(*pDispParams->rgvarg[0].pvarVal);
@@ -252,7 +252,7 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 
 						try
 						{
-							pFile = (CInternetFile *)InetSession.OpenURL( TempChar );  
+							pFile = (CInternetFile *)InetSession.OpenURL( TempChar );
 						}
 						catch(CInternetException *pEx)
 						{
@@ -260,7 +260,7 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 							pEx = NULL;
 						}
 
-						
+
 
 						if( pFile )
 						{
@@ -286,7 +286,7 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 						}
 					}
 				}*/
-				
+
 
 				/*if (pDispParams->rgvarg[0].vt == (VT_BYREF|VT_VARIANT))
 				{
@@ -307,7 +307,7 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 					g_WndMng.GetWndBase(APP_WEBBOX)->SetVisible(TRUE);
 			if(g_WndMng.GetWndBase(APP_WEBBOX2))
 					g_WndMng.GetWndBase(APP_WEBBOX2)->SetVisible(TRUE);
-		
+
 			ShowWindow( CWebBox::GetInstance()->m_hDlg, SW_SHOW );
 			ShowWindow( CHelperWebBox::GetInstance()->GetDialogHandle(), SW_SHOW );
 
@@ -317,7 +317,7 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 				varURL.ChangeType(VT_BSTR);
 				char TempChar[1024];
 				strcpy(TempChar, (char*)(LPSTR)OLE2T(varURL.bstrVal) );
-				if( !strcmp(TempChar, "http://119.46.99.241/play/games/ack_token.aspx#_=_") || !strcmp(TempChar, "http://119.46.99.241/play/games/ack_token.aspx#") 
+				if( !strcmp(TempChar, "http://119.46.99.241/play/games/ack_token.aspx#_=_") || !strcmp(TempChar, "http://119.46.99.241/play/games/ack_token.aspx#")
 					|| !strcmp(TempChar, "https://secure6.playpark.com/play/games/ack_token.aspx#_=_" ) || !strcmp(TempChar, "https://secure6.playpark.com/play/games/ack_token.aspx#" ))
 				{
 					CWebCtrl *pthis = (CWebCtrl *) GetProp( CHelperWebBox::GetInstance()->GetDialogBoxHandle(), "this" );
@@ -379,7 +379,7 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 						bool bResult = false;
 						char buff[100]; // Put the source here
 
-						 
+
 						hr = pDisp->QueryInterface(IID_IHTMLDocument2, (LPVOID*)&pDoc);
 						if (SUCCEEDED(hr))
 						{
@@ -402,7 +402,7 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 											if ( size >= 100 )
 												break;
 											::memcpy(buff, data, size);
-											
+
 
 											char* ptr = strtok ( buff, " " );
 											if ( ptr == NULL )
@@ -468,7 +468,7 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 
 					try
 					{
-						pFile = (CInternetFile *)InetSession.OpenURL( TempChar );  
+						pFile = (CInternetFile *)InetSession.OpenURL( TempChar );
 					}
 					catch(CInternetException *pEx)
 					{
@@ -476,7 +476,7 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 						pEx = NULL;
 					}
 
-					
+
 
 					if( pFile )
 					{
@@ -502,20 +502,20 @@ STDMETHODIMP CWebEventSink::Invoke(DISPID dispidMember, REFIID riid,
 					}
 				}
 
-				
+
 			}*/
 			break;
       default:
          break;
    }
 
-    return S_OK;
+	return S_OK;
 }
 
 IConnectionPoint* CWebContainer::GetConnectionPoint( REFIID riid )
 {
    IConnectionPointContainer *pcpc;
-   
+
    m_punk->QueryInterface( IID_IConnectionPointContainer, (PVOID *) &pcpc );
 
    IConnectionPoint *pcp;
@@ -537,7 +537,7 @@ CWebCtrl::CWebCtrl( HWND hwnd )
    m_hWnd = hwnd;
    m_cxScroll = GetSystemMetrics( SM_CXHSCROLL ) + 2;
    m_cyScroll = GetSystemMetrics( SM_CYVSCROLL ) + 2;
-       
+
    m_cxWidth = 0;
    m_cxHeight = 0;
 }
@@ -727,7 +727,7 @@ LRESULT CWebCtrl::WebCtrlProc( UINT uMsg, WPARAM wParam, LPARAM lParam )
 		case WEB_CTRL_ADDRESS:
 			memset(g_address, 0, sizeof( g_address ));
 			FLStrcpy(g_address, _countof( g_address ), (char*)lParam);
-			break ; 
+			break ;
 		case WEB_CTRL_POST:
 			memset( g_postdata, 0, sizeof( g_postdata ) );
 			FLStrcpy( g_postdata, _countof( g_postdata ), (char*)lParam );
@@ -740,7 +740,7 @@ LRESULT CWebCtrl::WebCtrlProc( UINT uMsg, WPARAM wParam, LPARAM lParam )
 			break;
 		case WEB_CTRL_NAVIGATE:
 			Navigate( g_address, g_postdata, g_header );
-			break ; 
+			break ;
 		case WEB_CTRL_GO_BACK:
 			{
 				m_pweb->GoBack();
@@ -781,12 +781,12 @@ LRESULT CWebCtrl::WebCtrlProc( UINT uMsg, WPARAM wParam, LPARAM lParam )
 				m_cxWidth = LOWORD( lParam );
 				m_cxHeight = HIWORD( lParam );
 			}
-			else 
+			else
 			{
 			}
 
-	        m_pContainer->setLocation( -2, -2, m_cxWidth + m_cxScroll, m_cxHeight + m_cyScroll );
-	        break;
+			m_pContainer->setLocation( -2, -2, m_cxWidth + m_cxScroll, m_cxHeight + m_cyScroll );
+			break;
 
 	  case WEB_CTRL_SHOW:
 		 m_pContainer->setVisible( true );
@@ -822,7 +822,7 @@ void CWebCtrl::ShowScroll( BOOL bShow )
 		m_cxScroll = 0;
 		m_cyScroll = 0;
 	}
-	else 
+	else
 	{
 		m_cxScroll = GetSystemMetrics( SM_CXHSCROLL ) + 2;
 		m_cyScroll = GetSystemMetrics( SM_CYVSCROLL ) + 2;
@@ -836,14 +836,14 @@ bool WINAPI InitWebCtrl()
 {
    CoInitialize( NULL );
 
- 
+
 
    HINSTANCE hinst = GetModuleHandle( NULL );
 
    WNDCLASS wc = { 0 };
    if ( !GetClassInfo( hinst, WC_WEBCTRL, &wc ) )
    {
-	   
+
       WNDCLASS wc2 = { 0 };
 
       wc2.style         = CS_DBLCLKS | CS_GLOBALCLASS | CS_NOCLOSE | CS_OWNDC ;
@@ -854,7 +854,7 @@ bool WINAPI InitWebCtrl()
 
       return RegisterClass( &wc2 ) ? true : false;
    }
-   
+
    return true;
 }
 

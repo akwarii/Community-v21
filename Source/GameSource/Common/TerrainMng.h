@@ -51,7 +51,7 @@ public:
 	HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );
 	HRESULT RestoreDeviceObjects();
 	HRESULT InvalidateDeviceObjects();
-	HRESULT DeleteDeviceObjects();	
+	HRESULT DeleteDeviceObjects();
 };
 
 #endif

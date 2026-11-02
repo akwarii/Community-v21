@@ -78,7 +78,7 @@ BOOL CNpcProperty::RunDialog( LPCTSTR szKey, int* pResult, int nValue, int nDstI
 	info.m_nSrcId    = nSrcId;
 	info.m_nDstId    = nDstId;
 	info.m_nQuestId  = nQuestId;
-	info.m_pszName   = m_szName; 
+	info.m_pszName   = m_szName;
 	info.m_pnGlobal  = &m_nGlobal;
 	info.m_pFuctions = GetDialogFunctions();
 
@@ -89,4 +89,3 @@ BOOL CNpcProperty::RunDialog( LPCTSTR szKey, int* pResult, int nValue, int nDstI
 	return TRUE;
 #endif
 }
-

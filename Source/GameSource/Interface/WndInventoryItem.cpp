@@ -10,7 +10,7 @@ namespace WndInventoryItem
 {
 	static const BYTE	MAXITEMCOUNT_OF_ONE_PAGE( 42 );
 	static const BYTE	HORIZON_ITEMCOUNT( 6 );
-	static const BYTE	VERTICAL_ITEMCOUNT( MAXITEMCOUNT_OF_ONE_PAGE / HORIZON_ITEMCOUNT );	
+	static const BYTE	VERTICAL_ITEMCOUNT( MAXITEMCOUNT_OF_ONE_PAGE / HORIZON_ITEMCOUNT );
 };
 
 using namespace WndInventoryItem;
@@ -65,7 +65,7 @@ CRect CWndInventoryItem::GetWndCtrlRect( DWORD dwWndId )
 	CRect rtWndCtrl( 0, 0, 0 ,0 );
 
 	LPWNDCTRL pWndCtrl( GetWndCtrl( dwWndId ) );
-	FLERROR_ASSERT_LOG_RETURN( pWndCtrl, rtWndCtrl, _T("[Window Inventory (Item)] Window control pointer is invalid. ID - [ %u ]"), dwWndId ); 
+	FLERROR_ASSERT_LOG_RETURN( pWndCtrl, rtWndCtrl, _T("[Window Inventory (Item)] Window control pointer is invalid. ID - [ %u ]"), dwWndId );
 
 	return pWndCtrl->rect;
 }
@@ -76,9 +76,9 @@ CRect CWndInventoryItem::GetWndCtrlRect( DWORD dwWndId )
 // param	: none
 // return	: void
 //---------------------------------------------------------------------------------------------
-void CWndInventoryItem::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+void CWndInventoryItem::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 
 	m_pButtonItemType[eItemType_Normal]		= static_cast<CWndButton*>( GetDlgItem(WIDC_INV_ITEM_ICON) );
 	m_pButtonItemType[eItemType_Pet]		= static_cast<CWndButton*>( GetDlgItem(WIDC_INV_PET_ICON) );
@@ -96,7 +96,7 @@ void CWndInventoryItem::OnInitialUpdate()
 	SetSelectedButtonFromItemSlot();
 
 	CalculationItemRect();
-}  
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -106,9 +106,9 @@ void CWndInventoryItem::OnInitialUpdate()
 //---------------------------------------------------------------------------------------------
 void CWndInventoryItem::CalculationItemRect()
 {
-	CRect	rtItemTotalSpace( GetWndCtrlRect( WIDC_ITEM_TOTAL_SPACE ) );  
-	CRect	rtItemDrawSpace( GetWndCtrlRect( WIDC_ITEM_DRAW_SPACE ) );  
-	CRect	rtItemOrgDrawSpace( rtItemDrawSpace );  
+	CRect	rtItemTotalSpace( GetWndCtrlRect( WIDC_ITEM_TOTAL_SPACE ) );
+	CRect	rtItemDrawSpace( GetWndCtrlRect( WIDC_ITEM_DRAW_SPACE ) );
+	CRect	rtItemOrgDrawSpace( rtItemDrawSpace );
 
 	WORD	wOffsetVertical( rtItemTotalSpace.Width() - rtItemDrawSpace.Width() );
 	WORD	wOffsetHorizon( rtItemTotalSpace.Height() - rtItemDrawSpace.Height() );
@@ -126,7 +126,7 @@ void CWndInventoryItem::CalculationItemRect()
 			stItemInfo.rtDrawItemSpace = rtItemDrawSpace;
 
 			m_vecItemInfo.push_back( stItemInfo );
-			
+
 			rtItemDrawSpace.OffsetRect( rtItemDrawSpace.Width() + wOffsetHorizon, 0 );
 			wCount++;
 		}
@@ -340,46 +340,46 @@ BOOL CWndInventoryItem::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase
 {
 	return CWndBase::OnCommand( nID, dwMessage, pWndBase );
 }
- 
+
 
 //---------------------------------------------------------------------------------------------
 // Message passed from a child
 // param	: message, ID, result
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
-BOOL CWndInventoryItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+BOOL CWndInventoryItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch( nID )
 	{
-		case WIDC_INV_ITEM_ICON:	
+		case WIDC_INV_ITEM_ICON:
 			m_eCurrentItemType = eItemType_Normal;
 			break;
 
-		case WIDC_INV_PET_ICON:	
+		case WIDC_INV_PET_ICON:
 			m_eCurrentItemType = eItemType_Pet;
 			break;
 
-		case WIDC_INV_COSTUME_ICON:	
+		case WIDC_INV_COSTUME_ICON:
 			m_eCurrentItemType = eItemType_Costume;
 			break;
 
-		case WIDC_INV_QUEST_ICON:	
+		case WIDC_INV_QUEST_ICON:
 			m_eCurrentItemType = eItemType_Quest;
 			break;
 
-		case WIDC_BUTT_INV_SLOT1:	
+		case WIDC_BUTT_INV_SLOT1:
 			m_eCurrentItemSlot = eItemSlot_1;
 			break;
 
-		case WIDC_BUTT_INV_SLOT2:	
+		case WIDC_BUTT_INV_SLOT2:
 			m_eCurrentItemSlot = eItemSlot_2;
 			break;
 
-		case WIDC_BUTT_INV_SLOT3:	
+		case WIDC_BUTT_INV_SLOT3:
 			m_eCurrentItemSlot = eItemSlot_3;
 			break;
 
-		case WIDC_BUTT_INV_SLOT4:	
+		case WIDC_BUTT_INV_SLOT4:
 			m_eCurrentItemSlot = eItemSlot_4;
 			break;
 
@@ -390,8 +390,8 @@ BOOL CWndInventoryItem::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult
 	SetSelectedButtonFromItemType();
 	SetSelectedButtonFromItemSlot();
 
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}
 
 
 //---------------------------------------------------------------------------------------------
@@ -407,7 +407,7 @@ bool CWndInventoryItem::DrawItemIcon( C2DRender* const p2DRender )
 	{
 		ITEMINFO	stItemInfo( m_vecItemInfo[nCount] );
 		bool		bChangeTextureSize( false );
-		
+
 		FLItemElem* pItemElem( stItemInfo.pItemElem );
 		if( NULL == pItemElem )
 			continue;
@@ -426,9 +426,9 @@ bool CWndInventoryItem::DrawItemIcon( C2DRender* const p2DRender )
 			pTexture->m_size.cy += 4;
 			bChangeTextureSize = true;
 		}
-		
+
 		CPoint	ptTexture( 0, 0 );
-		CRect	rtOrgItemDrawSpace( GetWndCtrlRect( WIDC_ITEM_DRAW_SPACE ) );  
+		CRect	rtOrgItemDrawSpace( GetWndCtrlRect( WIDC_ITEM_DRAW_SPACE ) );
 
 		long nOffsetX = static_cast<long>( ( rtOrgItemDrawSpace.Width() - pTexture->m_size.cx ) * 0.5f );
 		long nOffsetY = static_cast<long>( ( rtOrgItemDrawSpace.Width() - pTexture->m_size.cx ) * 0.5f );
@@ -479,7 +479,7 @@ void CWndInventoryItem::OnMouseWndSurface(  CPoint point  )
 	for( UINT nCount = 0; nCount < m_vecItemInfo.size(); nCount++ )
 	{
 		ITEMINFO stItemInfo( m_vecItemInfo[nCount] );
-		
+
 		if( stItemInfo.rtDrawItemSpace.PtInRect( point ) )
 		{
 			FLItemBase* pItemBase( stItemInfo.pItemElem );
@@ -491,7 +491,7 @@ void CWndInventoryItem::OnMouseWndSurface(  CPoint point  )
 
 			ClientToScreen( &ptConvert );
 			ClientToScreen( &rtConvert );
-		
+
 			g_toolTip.SetSubToolTipNumber( 0 );
 			g_WndMng.PutToolTip_Item( pItemBase, ptConvert, &rtConvert, APP_INVENTORY );
 
@@ -536,17 +536,17 @@ void CWndInventoryItem::PickItem( const CPoint point )
 	for( UINT nCount = 0; nCount < m_vecItemInfo.size(); nCount++ )
 	{
 		ITEMINFO stItemInfo( m_vecItemInfo[nCount] );
-		
+
 		if( stItemInfo.rtDrawItemSpace.PtInRect( point ) )
 		{
-			FLItemElem* pItemElem( stItemInfo.pItemElem ); 
-			
+			FLItemElem* pItemElem( stItemInfo.pItemElem );
+
 			if( NULL == pItemElem )
 				return ;
-			
+
 			if( FALSE == IsUsableItem( pItemElem ) )
 				return ;
-			
+
 			///& What is this m_useDieFlag? Supposedly related to item lock; it seems to check situations where an item can be used.
 			/// What is this !pWndInventory->m_bRemoveJewel now....
 			/// if( ((pItemElem != NULL && m_useDieFlag) || IsUsableItem( pItemElem )) && !pWndInventory->m_bRemoveJewel) ( original code )
@@ -559,7 +559,7 @@ void CWndInventoryItem::PickItem( const CPoint point )
 			m_GlobalShortcut.m_dwIndex    = stItemInfo.dwOrgArrayIndex;
 			m_GlobalShortcut.m_pTexture   = pItemElem->GetTexture();
 			m_GlobalShortcut.m_dwData     = (DWORD)pItemElem;
-				
+
 			FLStrcpy( m_GlobalShortcut.m_szString, _countof( m_GlobalShortcut.m_szString ), pItemElem->GetName() );
 		}
 	}
@@ -616,7 +616,7 @@ BOOL CWndInventoryItem::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 	if( false == IsValidShortCutInfo( pShortcut ) )
 		FLERROR_ASSERT_LOG_RETURN( NULL, FALSE, _T("[Window Inventory (Item)] Selected item info is invalid.") );
 
-	ProcessItemMove_FromInventoryItem( pShortcut, point );	
+	ProcessItemMove_FromInventoryItem( pShortcut, point );
 	ProcessItemMove_FromPrivateBank( pShortcut, point );
 	ProcessItemMove_FromGuildBank( pShortcut, point );
 	ProcessItemMove_FromMobileBag( pShortcut, point );
@@ -647,20 +647,20 @@ bool CWndInventoryItem::ProcessItemMove_FromInventoryItem( const SHORTCUT* const
 	for( UINT nCount = 0; nCount < m_vecItemInfo.size(); nCount++ )
 	{
 		ITEMINFO stItemInfo( m_vecItemInfo[nCount] );
-		
+
 		if( stItemInfo.rtDrawItemSpace.PtInRect( point ) )
 		{
 			FLItemElem* pItemElem( g_pPlayer->m_Inventory.GetAt( pShortcut->m_dwIndex ) );
-			
+
 			if( NULL == pItemElem )
 				return false;
-			
+
 			if( FALSE == IsUsableItem( pItemElem ) )
 				return false;
 
 			if( IsUsingItem( pItemElem ) )
 				return false;
-			
+
 			g_DPlay.SendMoveItem( pShortcut->m_dwIndex, stItemInfo.dwOrgArrayIndex );
 			return true;
 		}
@@ -697,20 +697,20 @@ bool CWndInventoryItem::ProcessItemMove_FromPrivateBank( const SHORTCUT* const p
 		{
 			CWndCommonInputCount* pWndCommonInputCount( g_WndMng.GetWndCommonInputCount( this ) );
 			FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[Window Inventory (Item)] General quantity input window pointer is invalid.") );
-				
+
 			pWndCommonInputCount->SetInputCountInfo( pShortcut, byBankItemSlotIndex );
 		}
 		else
 			g_DPlay.SendGetItemBank( byBankItemSlotIndex, static_cast<BYTE>( pShortcut->m_dwId ), pItemElem->m_nItemNum );
 
 		return true;
-	
+
 	}
 	else // Money
 	{
 		CWndCommonInputCount* pWndCommonInputCount( g_WndMng.GetWndCommonInputCount( this ) );
 		FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[Window Inventory (Item)] General quantity input window pointer is invalid.") );
-			
+
 		pWndCommonInputCount->SetInputCountInfo( pShortcut, byBankMoneySlotIndex );
 		return true;
 	}
@@ -749,20 +749,20 @@ bool CWndInventoryItem::ProcessItemMove_FromGuildBank( const SHORTCUT* const pSh
 		{
 			CWndCommonInputCount* pWndCommonInputCount( g_WndMng.GetWndCommonInputCount( this ) );
 			FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[Window Inventory (Item)] General quantity input window pointer is invalid.") );
-				
+
 			pWndCommonInputCount->SetInputCountInfo( pShortcut );
 		}
 		else
 			g_DPlay.SendGetItemGuildBank( static_cast<BYTE>( pShortcut->m_dwId ), 1, 1 );
 
 		return true;
-	
+
 	}
 	else // Money
 	{
 		CWndCommonInputCount* pWndCommonInputCount( g_WndMng.GetWndCommonInputCount( this ) );
 		FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[Window Inventory (Item)] General quantity input window pointer is invalid.") );
-			
+
 		pWndCommonInputCount->SetInputCountInfo( pShortcut );
 		return true;
 	}
@@ -792,7 +792,7 @@ bool CWndInventoryItem::ProcessItemMove_FromPost( const SHORTCUT* const pShortcu
 		pWndPostRead->MailReceiveItem();
 	else
 		pWndPostRead->MailReceiveGold();
-					
+
 	return true;
 }
 
@@ -820,7 +820,7 @@ bool CWndInventoryItem::ProcessItemMove_FromMobileBag( const SHORTCUT* const pSh
 
 	BYTE		bySlot( NULL );
 	CWndBase*	pWndSlot( pWndFrame->m_pCurFocus );
-	
+
 	if( pWndSlot->m_pParentWnd->GetWndId() == WIDC_BASIC )
 	{
 		bySlot = 0;
@@ -829,14 +829,14 @@ bool CWndInventoryItem::ProcessItemMove_FromMobileBag( const SHORTCUT* const pSh
 	{
 		if( FALSE == g_pPlayer->m_Pocket.IsAvailable(1) )
 			return false;
-		else		
+		else
 			bySlot = 1;
 	}
 	else
 	{
 		if( FALSE == g_pPlayer->m_Pocket.IsAvailable(2) )
 			return false;
-		else		
+		else
 			bySlot = 2;
 	}
 
@@ -844,7 +844,7 @@ bool CWndInventoryItem::ProcessItemMove_FromMobileBag( const SHORTCUT* const pSh
 	{
 		CWndCommonInputCount* pWndCommonInputCount( g_WndMng.GetWndCommonInputCount( this ) );
 		FLERROR_ASSERT_LOG_RETURN( pWndCommonInputCount, false, _T("[Window Inventory (Item)] General quantity input window pointer is invalid.") );
-			
+
 		pWndCommonInputCount->SetInputCountInfo( pShortcut, bySlot );
 	}
 	else
@@ -871,7 +871,7 @@ bool CWndInventoryItem::ProcessItemMove_FromVendor( const SHORTCUT* const pShort
 	if( pShortcut->m_dwData == 0 )
 		return false;
 
-	CWndVendor* pWndVendor( static_cast<CWndVendor*>( pWndFrame ) ); 
+	CWndVendor* pWndVendor( static_cast<CWndVendor*>( pWndFrame ) );
 	FLERROR_ASSERT_LOG_RETURN( pWndVendor, false, _T("[Window Inventory (Item)] Personal shop window pointer is invalid.") );
 
 	if( pWndVendor->m_pVendor == g_pPlayer )

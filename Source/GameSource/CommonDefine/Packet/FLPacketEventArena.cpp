@@ -873,5 +873,3 @@ bool	FLPacketEventArenaManageGameStopNoti::BodyDeserialize( CAr& /*kAr*/ )
 	return true;
 }
 //////////////////////////////////////////////////////////////////////////
-
-

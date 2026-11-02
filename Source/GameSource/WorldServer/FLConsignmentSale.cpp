@@ -5,7 +5,7 @@
 
 //----------------------------------------------------------------------------------------------------------//
 
-FLConsignmentSale::T_USER_DATA::T_USER_DATA() 
+FLConsignmentSale::T_USER_DATA::T_USER_DATA()
 : dwLastQueryTick( 0 )
 , bRegisting( FALSE )
 {
@@ -31,7 +31,7 @@ int FLConsignmentSale::GetTax( FLWSUser* kUser, const int nTotPrice )
 			u64Tax	= 0;
 		}
 	}
-	
+
 	return static_cast< int >( u64Tax );
 }
 
@@ -52,7 +52,7 @@ BOOL FLConsignmentSale::IsQueryableTime_TryUpdateTime( T_USER_DATA & kUserData )
 
 //----------------------------------------------------------------------------------------------------------//
 
-FLConsignmentSale_Spec::T_STOCK::T_STOCK() 
+FLConsignmentSale_Spec::T_STOCK::T_STOCK()
 : nSaleHour( 0 )
 , nDefaultRegistLimit( 0 )
 , nTaxRate( 0 )
@@ -162,8 +162,3 @@ const FLConsignmentSale_Spec::T_STOCK & FLConsignmentSale_Spec::m() const
 {
 	return m_kStock;
 }
-
-
-
-
-

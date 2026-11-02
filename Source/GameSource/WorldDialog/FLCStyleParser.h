@@ -23,7 +23,7 @@ public:
 	{
 		FLToken()
 			: e( EOF_VALUE ), l( 0 ), c( 0 ) {}
-		FLToken( const E_VALUE ee, const std::string & str, const size_t line, const size_t count ) 
+		FLToken( const E_VALUE ee, const std::string & str, const size_t line, const size_t count )
 			: e( ee ), s( str ), l( line ), c( count ) {}
 
 		FLCStyleReader::E_VALUE			e;
@@ -56,5 +56,3 @@ private:
 	size_t					m_uLine;
 	//size_t					m_uUnitCount;			//per line
 };
-
-

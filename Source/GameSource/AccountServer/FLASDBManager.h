@@ -7,11 +7,11 @@
 
 
 enum QUERYMODE
-{	
-	ACCOUNT_ON			// User login 
-	, ACCOUNT_OFF		// User logout  
-	, LOG_SM_ITEM		// Paid item related 
-	, QUERY_BILLINGINFO	// Query billing info 
+{
+	ACCOUNT_ON			// User login
+	, ACCOUNT_OFF		// User logout
+	, LOG_SM_ITEM		// Paid item related
+	, QUERY_BILLINGINFO	// Query billing info
 	, RELOAD_PROJECT
 };
 

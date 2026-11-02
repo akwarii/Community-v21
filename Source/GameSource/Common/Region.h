@@ -7,7 +7,7 @@
 
 #if _MSC_VER > 1000
 #pragma once
-#endif // _MSC_VER > 1000  
+#endif // _MSC_VER > 1000
 
 #define MAX_REGIONDESC 256
 #define MAX_REGIONTITLE 256
@@ -19,8 +19,8 @@ struct REGIONELEM
 	D3DXVECTOR3   m_vTeleWorld;			//Target position to teleport to
 	D3DXVECTOR3   m_vPos;				//Position where teleport is set
 	TCHAR         m_szName[ 32];
-	TCHAR         m_szKey[ 32];	
-	DWORD         m_dwIdTeleWorld; // 
+	TCHAR         m_szKey[ 32];
+	DWORD         m_dwIdTeleWorld; //
 	TCHAR         m_szSound[ 32];
 	TCHAR         m_szScript[ 32];
 	DWORD         m_dwAttribute;
@@ -41,12 +41,12 @@ struct REGIONELEM
 
 	union
 	{
-		DWORD		  m_dwStructure; // structure type 
+		DWORD		  m_dwStructure; // structure type
 		DWORD         m_dwIdMusic;
 	};
 	DWORD	m_dwWorldId;
 	DWORD	m_dwIndex;
-	
+
 	u_long	m_uItemId;
 	UINT	m_uiItemCount;
 	UINT	m_uiMinLevel;

@@ -400,5 +400,3 @@ CBuffer* CBufferFactory::CreateBuffer( u_long uBufSize )
 	FLERROR_LOG( GetNetworkLogName(), _T( "Failed to allocate buffer. BufSize: %d" ), uBufSize );
 	return NULL;
 }
-
-

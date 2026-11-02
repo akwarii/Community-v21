@@ -27,20 +27,20 @@ void CWantedListSnapshot::Read( CAr& ar )
 {
 	m_wantedList.clear();
 
-	int nCount;				// Number of items in the list 
+	int nCount;				// Number of items in the list
 
 	ar >> m_lRecvTime;
-	ar >> nCount;						
+	ar >> nCount;
 	for( int i=0; i<nCount; i++)
 	{
 		WANTED_ENTRY	entry;
 		ar.ReadString( entry.szPlayer, _countof( entry.szPlayer ) );
 		ar >> entry.nGold;
-		ar >> entry.nEnd; 
+		ar >> entry.nEnd;
 		ar.ReadString( entry.szMsg, _countof( entry.szMsg ) );
 
 		m_wantedList.push_back( entry );
-	}	
+	}
 }
 
 void CWantedListSnapshot::Write( CAr& ar )
@@ -53,7 +53,7 @@ void CWantedListSnapshot::Write( CAr& ar )
 	{
 		ar.WriteString( (*it).szPlayer );
 		ar << (*it).nGold;
-		ar << (*it).nEnd; 
+		ar << (*it).nEnd;
 		ar.WriteString( (*it).szMsg );
 	}
 }

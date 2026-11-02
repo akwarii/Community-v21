@@ -32,8 +32,8 @@ extern CDPCoreSrvr g_dpCoreSrvr;
 
 //////////////////////////////////////////////////////////////////////
 
-INDUN_INFO::INDUN_INFO( const DWORD dwWI, const ULONG uMK, const DWORD dungeonID, const DWORD guildID, const DWORD dwDungeonLevel /*= DUNGEON_LEVEL_NORMAL */ ) 
-: dwWorldId( dwWI ), uMultiKey( uMK ), dwDungeonID( dungeonID ), dwGuildID( guildID ), eDungeonLevel( dwDungeonLevel ) 
+INDUN_INFO::INDUN_INFO( const DWORD dwWI, const ULONG uMK, const DWORD dungeonID, const DWORD guildID, const DWORD dwDungeonLevel /*= DUNGEON_LEVEL_NORMAL */ )
+: dwWorldId( dwWI ), uMultiKey( uMK ), dwDungeonID( dungeonID ), dwGuildID( guildID ), eDungeonLevel( dwDungeonLevel )
 #ifdef __WORLDSERVER
 , dwCreatedTick( 0 )
 , nCurrStage( ID_NORMAL ), dwTimeLimitTick( 0 ), dwTurnaroundTime( 0 ), dwStartStageTick( 0 ), nPlayerCount( 0 ), nKillCount( 0 )
@@ -92,8 +92,8 @@ BOOL INDUN_INFO::IsRandomMonsterStage( const int nStage )
 
 BOOL INDUN_INFO::IsValidState_( ITimeAlarmState * pState )
 {
-	if( pState == NULL 
-		|| pState == &AutoStartState 
+	if( pState == NULL
+		|| pState == &AutoStartState
 		|| pState == &StageWaitingState
 		|| pState == &StageLimitState
 		|| pState == &RetriedStageWaitingState
@@ -249,7 +249,7 @@ BOOL CInstanceDungeonBase::CreateDungeonLayer( INDUN_INFO & ID_Info, DWORD dwLay
 	const CInstanceDungeonBase::DUNGEON_DATA & dungeonData = it->second;
 
 	g_dpDBClient.SendLogInstanceDungeon( dwLayer, ID_Info.dwWorldId, g_uIdofMulti, GetType(), 'M' );
-	INDUN_INFO* pInfo = GetDungeonInfo( dwLayer, ID_Info.dwWorldId );	
+	INDUN_INFO* pInfo = GetDungeonInfo( dwLayer, ID_Info.dwWorldId );
 	if( pInfo == NULL )			//neodeath : add
 	{
 		pWorld->ReleaseLayer( static_cast<int>( dwLayer ) );
@@ -267,7 +267,7 @@ BOOL CInstanceDungeonBase::CreateDungeonLayer( INDUN_INFO & ID_Info, DWORD dwLay
 	//Generate Monster Table
 	const DUNGEON_DATA::FLLevelProp & levelProp = dungeonData.arrLevelProp[ pInfo->eDungeonLevel ];
 	pInfo->vec2DPairMonsterList	= levelProp.vec2DPairMonster;						//copy
-		
+
 	for( PairMonsterVec::const_iterator it = levelProp.vecRandomMonster.begin()	//Apply random
 		; it != levelProp.vecRandomMonster.end()
 		; ++it )
@@ -279,16 +279,16 @@ BOOL CInstanceDungeonBase::CreateDungeonLayer( INDUN_INFO & ID_Info, DWORD dwLay
 		PairMonsterVec & vec			= *it2D;
 		vec.push_back( randomMonster );
 	}
-		
+
 	//skip stage
-	
+
 	if( dungeonData.bColosseumStyle == TRUE )
 	{
 		ID_Info.SetState( &ID_Info.AutoStartState, dungeonData.arrLevelProp[ ID_Info.eDungeonLevel ].dwAutoStart_WaitingTick/*, dwLayer*/ );
 	}
 	else
 	{		//Skip to the first starting stage
-		while( GetObjCount_CurrStage( pInfo->dwWorldId, dwLayer ) <= 0 && pInfo->nCurrStage < ( dungeonData.arrLevelProp[ pInfo->eDungeonLevel ].nMaxStage )  )//&& pInfo->nStage < ID_BOSS )		
+		while( GetObjCount_CurrStage( pInfo->dwWorldId, dwLayer ) <= 0 && pInfo->nCurrStage < ( dungeonData.arrLevelProp[ pInfo->eDungeonLevel ].nMaxStage )  )//&& pInfo->nStage < ID_BOSS )
 			pInfo->nCurrStage++;
 
 		if( pInfo->nCurrStage >= dungeonData.arrLevelProp[ pInfo->eDungeonLevel ].nMaxStage )
@@ -390,7 +390,7 @@ INDUN_INFO * CInstanceDungeonBase::CreateDungeon( const DWORD dwDungeonId, const
 			SAFE_DELETE( pInfo );
 			return NULL;
 		}
-			
+
 		return pInfo;
 	}
 	else
@@ -405,7 +405,7 @@ INDUN_INFO * CInstanceDungeonBase::CreateDungeon( const DWORD dwDungeonId, const
 		}
 		VEC_IDINFO & vecInfo = ret.first->second;
 		vecInfo.push_back( pInfo );
-		
+
 		if( CreateDungeonLayer( *pInfo, dwDungeonId ) == FALSE )
 		{
 			for( VEC_IDINFO::iterator it=vecInfo.begin(); it!=vecInfo.end(); it++ )
@@ -422,7 +422,7 @@ INDUN_INFO * CInstanceDungeonBase::CreateDungeon( const DWORD dwDungeonId, const
 			return NULL;
 		}
 
-		
+
 		return pInfo;
 	}
 
@@ -443,7 +443,7 @@ BOOL CInstanceDungeonBase::DestroyDungeon( INDUN_INFO & ID_Info, DWORD dwDungeon
 			if( pInfo->dwWorldId == ID_Info.dwWorldId )
 			{
 				DestroyDungeonLayer( *pInfo, dwDungeonId );// == FALSE )
-				
+
 				SAFE_DELETE( pInfo );
 
 				it->second.erase( itVec );
@@ -691,7 +691,7 @@ void CInstanceDungeonBase::LoadScript( const char* szFilename )
 #ifdef PARTY_WARP
 		realData.bPartyWarp	= static_cast<int>( Lua.GetFieldToNumber( -1, "bPartyWarp" ) );
 		realData.nTicketIndex	= static_cast<int>( CScript::GetDefineNum( Lua.GetFieldToString( -1, "strTicketIndex" ) ) );
-#endif // PARTY_WARP		
+#endif // PARTY_WARP
 		Lua.GetField( -1, "tTeleport" );
 		Lua.PushNil();
 		CWorld* pWorld = g_WorldMng.GetWorld( dwWorldId );
@@ -736,7 +736,7 @@ void CInstanceDungeonBase::LoadScript( const char* szFilename )
 			{
 				if( nStage >= ( int )realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster.size() )
 					realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster.push_back( PairMonsterVec() );
-				else 
+				else
 					break;
 			}
 			realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster[ nStage ].push_back( monster );
@@ -773,7 +773,7 @@ void CInstanceDungeonBase::LoadScript( const char* szFilename )
 			{
 				if( nStage >= ( int )realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster.size() )
 					realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster.push_back( PairMonsterVec() );
-				else 
+				else
 					break;
 			}
 			realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster[ nStage ].push_back( monster );
@@ -820,7 +820,7 @@ void CInstanceDungeonBase::LoadScript( const char* szFilename )
 		Lua.Pop( 1 );
 
 		//------- Set number of stages -------//
-		realData.arrLevelProp[ eDungeonLevel ].nMaxStage	
+		realData.arrLevelProp[ eDungeonLevel ].nMaxStage
 			= realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster.size() + realData.arrLevelProp[ eDungeonLevel ].vecRandomMonster.size();
 
 		CInstanceDungeonHelper::GetInstance()->SetDungeonType( dwWorldId, GetType() );
@@ -945,7 +945,7 @@ void	CInstanceDungeonBase::UpdateState_OnlyColosseum()
 				UpdateWhenChangedPartyLeader( *pInfo );
 				if( CheckAllPlayerDie( pInfo->dwWorldId, dwDungeonID ) == TRUE )
 				{
-					DUNGEON_DATA * pData = GetDuneonData( *pInfo );	
+					DUNGEON_DATA * pData = GetDuneonData( *pInfo );
 					if( pData == NULL )
 					{
 						FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), pInfo->dwWorldId );
@@ -954,13 +954,13 @@ void	CInstanceDungeonBase::UpdateState_OnlyColosseum()
 					}
 
 					if(  pInfo->m_pState != NULL && pInfo->m_pState != &pInfo->CompleteAllWaitingState && pInfo->m_pState != &pInfo->AllDieWaitingState )		//@@@@
-						pInfo->SetState( &pInfo->AllDieWaitingState, pData->arrLevelProp[ pInfo->eDungeonLevel ].dwRetry_WaitingTick/*, dwDungeonID*/ );		
+						pInfo->SetState( &pInfo->AllDieWaitingState, pData->arrLevelProp[ pInfo->eDungeonLevel ].dwRetry_WaitingTick/*, dwDungeonID*/ );
 				}
 
 				if( HasLeader( *pInfo ) == FALSE )	//Destroy the instance dungeon if the auto-start time elapses with no party
 				{
 					CInstanceDungeonHelper::GetInstance()->OnColosseumFail( *pInfo );
-					pInfo->SetState( NULL, 0 );	
+					pInfo->SetState( NULL, 0 );
 				}
 			}
 		}
@@ -987,7 +987,7 @@ void CInstanceDungeonBase::SetNextStage( INDUN_INFO* pInfo, DWORD dwDungeonId/*,
 
 	const CInstanceDungeonBase::DUNGEON_DATA & dungeonData = it->second;
 	// If it is not the last stage
-	if( pInfo && pInfo->nCurrStage < dungeonData.arrLevelProp[ pInfo->eDungeonLevel ].nMaxStage )//pInfo->nStage < ID_BOSS )	
+	if( pInfo && pInfo->nCurrStage < dungeonData.arrLevelProp[ pInfo->eDungeonLevel ].nMaxStage )//pInfo->nStage < ID_BOSS )
 	{
 		TeleportToNextStage( *pInfo, dwDungeonId );
 
@@ -1001,7 +1001,7 @@ void CInstanceDungeonBase::SetNextStage( INDUN_INFO* pInfo, DWORD dwDungeonId/*,
 			++pInfo->nCurrStage;
 			pInfo->nKillCount			= 0;
 
-			if( pInfo->nKillCount >= GetObjCount_CurrStage( pInfo->dwWorldId, dwDungeonId ) )	
+			if( pInfo->nKillCount >= GetObjCount_CurrStage( pInfo->dwWorldId, dwDungeonId ) )
 				SetNextStage( pInfo, dwDungeonId );
 
 
@@ -1014,7 +1014,7 @@ void CInstanceDungeonBase::SetNextStage( INDUN_INFO* pInfo, DWORD dwDungeonId/*,
 				pInfo->SetState( &pInfo->CompleteAllWaitingState, dungeonData.arrLevelProp[ pInfo->eDungeonLevel ].dwComplete_WaitingTick/*, dwDungeonId*/ );
 			}
 		}
-		else 
+		else
 		{
 			//set next
 			++pInfo->nCurrStage;
@@ -1056,8 +1056,8 @@ BOOL CInstanceDungeonBase::CheckClassLevel( FLWSUser* pUser, DWORD dwWorldId, DW
 	WORD wClass = 0x0000;
 	switch( pUser->GetLegendChar() )
 	{
-	case LEGEND_CLASS_NORMAL : wClass = CLASS_NORMAL; break;		
-	case LEGEND_CLASS_MASTER : wClass = CLASS_MASTER; break;	
+	case LEGEND_CLASS_NORMAL : wClass = CLASS_NORMAL; break;
+	case LEGEND_CLASS_MASTER : wClass = CLASS_MASTER; break;
 	case LEGEND_CLASS_HERO : wClass = CLASS_HERO; break;
 	case LEGEND_CLASS_LEGEND_HERO : wClass = CLASS_LEGEND_HERO; break;
 
@@ -1172,7 +1172,7 @@ void CInstanceDungeonBase::RespawnMonster_AndTrySwitchToStageLimit( DWORD dwDung
 			continue;
 		}
 
-		dwTimeLimit			= std::min( monster.dwLimitTime, dwTimeLimit );	
+		dwTimeLimit			= std::min( monster.dwLimitTime, dwTimeLimit );
 	}
 
 	//State transition
@@ -1192,13 +1192,13 @@ BOOL CInstanceDungeonBase::respawnOneMonster( CWorld & World, const PAIR_MONSTER
 
 	DWORD dwMonsterID			= Monster.dwFakeMonsterID;
 	io_info.bCallRealMonster	= FALSE;
-	if( dwRealMonsterRate > xRandom( 10000 ) ) 
+	if( dwRealMonsterRate > xRandom( 10000 ) )
 	{
 		dwMonsterID					= Monster.dwRealMonsterID;
 		io_info.bCallRealMonster	= TRUE;
 	}
 
-	MoverProp* pMoverProp = prj.GetMoverProp( dwMonsterID );	
+	MoverProp* pMoverProp = prj.GetMoverProp( dwMonsterID );
 	if( pMoverProp == NULL )
 		return FALSE;
 
@@ -1246,8 +1246,8 @@ void CInstanceDungeonBase::ClearCalledMonster( DWORD dwDungeonId, DWORD dwWorldI
 		CMover * pMover		= static_cast< CMover *>( pObj );
 		if( pMover->GetLayer() == static_cast<int>( dwDungeonId )
 			&& pMover->IsNPC()
-			&& pMover->GetCharacter() == NULL 
-			&& pMover->m_dwAIInterface != AII_NONE 
+			&& pMover->GetCharacter() == NULL
+			&& pMover->m_dwAIInterface != AII_NONE
 			&& pMover->m_dwAIInterface != AII_PET
 			)	//If it is a monster
 		{
@@ -1268,7 +1268,7 @@ BOOL CInstanceDungeonBase::TeleportToDungeon( FLWSUser* pUser, DWORD dwWorldId, 
 {
 	if( pUser->HasBuffByIk3( IK3_TEXT_DISGUISE ) )
 	{
-		pUser->AddDefinedText( TID_GAME_INSTANCE_DISGUISE02 );	
+		pUser->AddDefinedText( TID_GAME_INSTANCE_DISGUISE02 );
 		return FALSE;
 	}
 
@@ -1343,13 +1343,13 @@ BOOL CInstanceDungeonBase::TeleportToDungeon( FLWSUser* pUser, DWORD dwWorldId, 
 		//Find teleport position
 		D3DXVECTOR3 vPos		= D3DXVECTOR3( 0, 0, 0 );
 
-		if( pData->bColosseumStyle == TRUE 
+		if( pData->bColosseumStyle == TRUE
 #ifdef PARTY_WARP
-		|| pData->bPartyWarp 
+		|| pData->bPartyWarp
 #endif // PARTY_WARP
 		)
 		{
-			vPos				= pData->vStartPos;				
+			vPos				= pData->vStartPos;
 		}
 		else
 		{
@@ -1389,7 +1389,7 @@ BOOL CInstanceDungeonBase::TeleportToDungeon( FLWSUser* pUser, DWORD dwWorldId, 
 						vPos += D3DXVECTOR3( (float)( nRandx ), (float)( 0 ), (float)( nRandz ) );
 						if ( pMember->GetWorld() != NULL && pMember->GetWorld()->GetID() == dwWorldId )		// Will not be moved if already in the area being moved to.
 							continue;
-		
+
 						if( pMember->REPLACE( g_uIdofMulti, dwWorldId, vPos, REPLACE_NORMAL, static_cast<int>( dwDungeonId ) ) == FALSE )
 						{
 							pMember->AddDefinedText( TID_GAME_INSTANCE_NOT_TELEPORT );
@@ -1535,7 +1535,7 @@ BOOL CInstanceDungeonBase::HasNowStateMonsterInfo( DWORD dwWorldId, DWORD dwDung
 		; it != pInfo->vec2DPairMonsterList.at( nCurrStage ).end()
 		; ++it
 		)
-	{	
+	{
 		const PAIR_MONSTER & monster = *it;
 		if( pInfo->bCallRealMonster == FALSE && monster.dwFakeMonsterID == dwMonsterId )
 			return TRUE;
@@ -1577,7 +1577,7 @@ void CInstanceDungeonBase::SetInstanceDungeonKill( DWORD dwWorldId, DWORD dwDung
 
 			pInfo->nKillCount++;
 			if( pInfo->nKillCount >= GetObjCount_CurrStage( dwWorldId, dwDungeonId ) )
-			{				
+			{
 				if( pData->bColosseumStyle == TRUE )
 				{
 					CParty* pParty = g_PartyMng.GetParty( pInfo->dwDungeonID );
@@ -1588,7 +1588,7 @@ void CInstanceDungeonBase::SetInstanceDungeonKill( DWORD dwWorldId, DWORD dwDung
 					{
 						FLWSUser* pMember = g_xWSUserManager->GetUserByPlayerID( pParty->GetPlayerId( i ) );
 						if( IsValidObj( pMember ) == FALSE )
-							continue;	
+							continue;
 
 						if( pMember->GetWorld() == NULL )
 							continue;
@@ -1598,7 +1598,7 @@ void CInstanceDungeonBase::SetInstanceDungeonKill( DWORD dwWorldId, DWORD dwDung
 					}
 				}
 
-				SetNextStage( pInfo, dwDungeonId );			
+				SetNextStage( pInfo, dwDungeonId );
 			}
 		}
 	}
@@ -1666,10 +1666,10 @@ BOOL CInstanceDungeonBase::CheckAllPlayerDie( const DWORD dwWorldID, const DWORD
 	if( pParty == NULL )
 		return TRUE;
 
-	for( int i = 0; i < pParty->m_nSizeofMember; ++i ) 
+	for( int i = 0; i < pParty->m_nSizeofMember; ++i )
 	{
 		const u_long uPlayerID	= pParty->m_aMember[i].m_uPlayerId;
-		FLWSUser *pUser			= g_xWSUserManager->GetUserByPlayerID( uPlayerID );	
+		FLWSUser *pUser			= g_xWSUserManager->GetUserByPlayerID( uPlayerID );
 		if( pUser == NULL )
 			continue;
 
@@ -1809,7 +1809,7 @@ void CInstanceDungeonHelper::OnCreateDungeon( int nType, DWORD dwDungeonId, cons
 
 #ifdef __WORLDSERVER
 	// Teleport (when entering indirectly via an NPC, etc., rather than entering the area)
-	FLWSUser *pUser			= g_xWSUserManager->GetUserByPlayerID( dwPlayerID );	
+	FLWSUser *pUser			= g_xWSUserManager->GetUserByPlayerID( dwPlayerID );
 	if( IsValidObj( pUser ) == FALSE )
 	{
 		SendInstanceDungeonDestroy( pID->GetType(), dwDungeonId, *pInfo );
@@ -2315,7 +2315,7 @@ int	CInstanceDungeonHelper::GetDungeonKind( FLWSUser* pUser )
 void		CInstanceDungeonHelper::DungeonFailLogQuery( const INDUN_INFO & info )
 {
 	//Colosseum failure log
-	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	
+	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );
 	if( pData == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%u) ]" ), info.dwWorldId );
@@ -2334,13 +2334,13 @@ void		CInstanceDungeonHelper::DungeonFailLogQuery( const INDUN_INFO & info )
 	noti.dwWorldID			= info.dwWorldId;
 	noti.eDungeonLevel		= info.eDungeonLevel;
 	noti.dwCompleteTimeTick	= info.dwTurnaroundTime;
-	noti.tmStartedDate		= info.tmStartedDate;	
+	noti.tmStartedDate		= info.tmStartedDate;
 	noti.tmFinishedDate		= DATE_TIMER().GetCurrentTime();
 	noti.bSuccess			= FALSE;
 
 	ar.Write( & noti, sizeof( noti ) );
 
-	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );	
+	SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );
 }
 
 void	CInstanceDungeonHelper::OnDungeonBestCompleteTimeAck( const T_W2DB_PACKET_RECORD_DUNGEON_PLAY_INFO & fromTrans )
@@ -2442,7 +2442,7 @@ void FLAutoStartState::OnEnter( INDUN_INFO & info/*, const DWORD dwDungeonID*/ )
 		{
 			if( info.dwGuildID == 0 )
 				pMember->AddColosseum_AutoInviteReq( pLeader->GetName(), info.dwWorldId );		//Invite
-			else 
+			else
 			{
 				if( pMember->GetGuild() != NULL && info.dwGuildID == pMember->GetGuild()->GetGuildId() )
 				{
@@ -2543,7 +2543,7 @@ void FLStageWaitingState::OnAlarm( INDUN_INFO & info/*, const DWORD dwDungeonID*
 				g_DPSrvr.PutItemLog( pUser, "N", "ColosseumBossRate_Use", pAdditionalRateItem );
 				g_pItemUsing->CompleteUseItem( pUser, pAdditionalRateItem->m_dwObjId );
 			}
-            info.idPlayer_UseAddRealBossRateItem		= 0;	
+			info.idPlayer_UseAddRealBossRateItem		= 0;
 			info.dwAddRealBossRate_ItemObjID			= NULL_ID;
 		}
 	}
@@ -2669,7 +2669,7 @@ void FLRetriedStageWaitingState::OnEnter( INDUN_INFO & info/*, const DWORD dwDun
 				continue;
 
 			if( pMember->GetWorld()->GetID() == info.dwWorldId )
-			{	
+			{
 				if( pMember->IsDie() == TRUE )
 				{
 					pMember->TryRevival( 100.0f );
@@ -2679,7 +2679,7 @@ void FLRetriedStageWaitingState::OnEnter( INDUN_INFO & info/*, const DWORD dwDun
 			}
 		}
 	}
-	
+
 }
 
 void FLRetriedStageWaitingState::OnLeave( INDUN_INFO & /*info*//*, const DWORD dwDungeonID*/ )
@@ -2707,7 +2707,7 @@ void FLRetriedStageWaitingState::OnAlarm( INDUN_INFO & info/*, const DWORD dwDun
 //------------------------------------------------------------------------------------------------------//
 
 void FLAllDieWaitingState::OnEnter( INDUN_INFO & info/*, const DWORD dwDungeonID*/ )
-{	
+{
 	CInstanceDungeonParty::GetInstance()->ClearCalledMonster( info.dwDungeonID, info.dwWorldId );
 
 	CInstanceDungeonBase::DUNGEON_DATA * pData = CInstanceDungeonParty::GetInstance()->GetDuneonData( info );	//@@@@@@@ Referencing upper object -_-;
@@ -2834,11 +2834,11 @@ void FLCompleteAllWaitingState::OnEnter( INDUN_INFO & info/*, const DWORD dwDung
 		return;
 	}
 
-// 
-// 
-// 			pMember->AddColosseum_AllClear( pData->arrLevelProp[ info.eDungeonLevel ].dwComplete_WaitingTick, info.dwTurnaroundTime, 
+//
+//
+// 			pMember->AddColosseum_AllClear( pData->arrLevelProp[ info.eDungeonLevel ].dwComplete_WaitingTick, info.dwTurnaroundTime,
 // 				pData->arrLevelProp[ info.eDungeonLevel ].vecReward	);
-// 
+//
 // 			; it != pData->arrLevelProp[ info.eDungeonLevel ].vecReward.end()
 // 			; ++it )
 
@@ -2855,7 +2855,7 @@ void FLCompleteAllWaitingState::OnEnter( INDUN_INFO & info/*, const DWORD dwDung
 		noti.dwWorldID			= info.dwWorldId;
 		noti.eDungeonLevel		= info.eDungeonLevel;
 		noti.dwCompleteTimeTick	= info.dwTurnaroundTime;
-		noti.tmStartedDate		= info.tmStartedDate;	
+		noti.tmStartedDate		= info.tmStartedDate;
 		noti.tmFinishedDate		= DATE_TIMER().GetCurrentTime();
 		noti.bSuccess			= TRUE;
 
@@ -2863,7 +2863,7 @@ void FLCompleteAllWaitingState::OnEnter( INDUN_INFO & info/*, const DWORD dwDung
 
 		ar.Write( & noti, sizeof( noti ) );
 
-		SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );	
+		SEND( ar, &g_dpDBClient, DPID_SERVERPLAYER );
 	}
 	else
 	{
@@ -2888,7 +2888,7 @@ void FLCompleteAllWaitingState::OnEnter( INDUN_INFO & info/*, const DWORD dwDung
 // 				; ++it )
 		}
 	}
-	
+
 }
 
 void FLCompleteAllWaitingState::OnLeave( INDUN_INFO & /*info*//*, const DWORD dwDungeonID*/ )
@@ -2935,7 +2935,7 @@ void FLCompleteAllWaitingState::OnAlarm( INDUN_INFO & info )
 //	T_W2DB_PACKET_REWARD_ITEM_NOTI noti;
 //
 //
-//		
+//
 //
 //void FLReward_Item::PushSnapshotTail( CAr & ar )
 //	ar << /*E_REWARD_TYPE:*/REWARD_ITEM;
@@ -2955,4 +2955,3 @@ void FLCompleteAllWaitingState::OnAlarm( INDUN_INFO & info )
 //	ar << /*E_REWARD_TYPE:*/REWARD_GOLD;
 //	ar << m_nGold;
 #endif // __WORLDSERVER
-

@@ -58,9 +58,9 @@ BOOL CAccount::IsAdult()
 //	default:
 //
 //	else  // ACCOUNT_STATUS_INITIAL or ACCOUNT_STATUS_NOTIFIED
-//			// If less than 1 day of payment remains, show an 'X hours Y minutes left' message when the user logs in 
-//		
-//		g_dpSrvr.OnAfterChecking( cbResult, pResult->szAccount, m_dpid1, m_dpid2, 
+//			// If less than 1 day of payment remains, show an 'X hours Y minutes left' message when the user logs in
+//
+//		g_dpSrvr.OnAfterChecking( cbResult, pResult->szAccount, m_dpid1, m_dpid2,
 //								  m_dwAuthKey, m_cbAccountFlag, lTimeSpan, "", "" );
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------
 
@@ -160,28 +160,28 @@ BYTE CAccountMng::AddAccount( LPCTSTR lpszAccount, DWORD dpid1, DWORD dpid2, DWO
 
 // Notifying the billing server that the user has left applies only to Thailand.
 // This is for the convenience of the billing company (Payletter).
-// Because the game server does not actively deduct the available play time, 
-// even with periodic time deduction, there are cases where logout must be reported to the billing server. 
+// Because the game server does not actively deduct the available play time,
+// even with periodic time deduction, there are cases where logout must be reported to the billing server.
 //
 
-// Example: 
+// Example:
 // step1: User A logs in ( a user with 2 minutes of play time left )
-// step2: Ask the billing server for the remaining time; it answers 2 minutes 
-// step3: Play the game 
+// step2: Ask the billing server for the remaining time; it answers 2 minutes
+// step3: Play the game
 // step4: Game time expires, disconnect
-// step5: The billing server asks whether user A is playing 
-// step6: Answer not playing -> the billing server does not deduct time for user A -> play time remains 2 minutes 
-// step7: User A logs in -> login allowed state 
+// step5: The billing server asks whether user A is playing
+// step6: Answer not playing -> the billing server does not deduct time for user A -> play time remains 2 minutes
+// step7: User A logs in -> login allowed state
 
-// Solution A: Receive the remaining time when asking periodically and disconnect. 
-//		Downside: if the period is 20 minutes, one can play for free for 18 minutes  
+// Solution A: Receive the remaining time when asking periodically and disconnect.
+//		Downside: if the period is 20 minutes, one can play for free for 18 minutes
 // Solution B: The game server deducts the time, and the billing server only receives and stores it.
 //		Downside: ?
 
-// Payletter mainly used Solution A, so we accept this and report logout to the billing server. 
+// Payletter mainly used Solution A, so we accept this and report logout to the billing server.
 
 // Yes... a request saying there is no playable ticket is sent at game start, and then a game exit request comes right after.
-// Ah.. yes, could you not send it in that case? ^^; It doesn't matter much, but billing has to check once more anyway.. 
+// Ah.. yes, could you not send it in that case? ^^; It doesn't matter much, but billing has to check once more anyway..
 
 void CAccountMng::RemoveAccount( LPCTSTR lpszAccount )
 {
@@ -333,7 +333,7 @@ void CAccountMng::PreventExcess()
 	CTime cur = CTime::GetCurrentTime();
 
 	if( cur.GetHour() == 22 && m_nOldHour != 22 )
-	{	
+	{
 		CAccount* pAccount;
 		CMclAutoLock	Lock( m_AddRemoveLock );
 		std::map<std::string, CAccount*>::iterator i	= m_stringToPAccount.begin();
@@ -346,7 +346,7 @@ void CAccountMng::PreventExcess()
 				continue;
 
 			g_dpSrvr.CloseExistingConnection( pAccount->m_lpszAccount, 0 );
-		}	
+		}
 	}
 
 	m_nOldHour = cur.GetHour();
@@ -362,11 +362,11 @@ CAccount* CAccountMng::GetAccount( LPCTSTR lpszAccount, DWORD dwKey )
 
 	if( dwKey && pAccount->m_dwAuthKey != dwKey )		// If dwKey is 0, do not check.
 		return NULL;		// may be different account
-	
+
 	return pAccount;
 }
 
-//// Send the billing check result (lResult) to szAccount 
+//// Send the billing check result (lResult) to szAccount
 //void CAccountMng::SendBillingResult( BILLING_INFO* pResult )
 //
 //

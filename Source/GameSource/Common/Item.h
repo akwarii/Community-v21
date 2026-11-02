@@ -29,7 +29,7 @@ typedef struct tagSkill
 	DWORD dwSkill;
 	DWORD dwLevel;
 	SkillProp* GetProp()	{ return prj.GetSkillProp( dwSkill ); }
-	
+
 } SKILL,* LPSKILL;
 
 
@@ -47,9 +47,9 @@ class CItem  : public CCtrl
 private:
 #ifdef __CLIENT
 	float	m_fGroundY;		// Precompute the Y coordinate of the position when the item is created.
-	D3DXVECTOR3	 m_vDelta;	// 
+	D3DXVECTOR3	 m_vDelta;	//
 #endif // __CLIENT
-	
+
 public:
 	FLItemBase* m_pItemBase;
 	u_long	m_idHolder;
@@ -71,13 +71,13 @@ public:
 	FLItemBase* GetItemBase() const { return m_pItemBase; }
 
 	PT_ITEM_SPEC GetProp() { return g_xSpecManager->GetSpecItem( GetIndex() ); }
-	
+
 	virtual void Serialize( CAr & ar, int nMethod );
 	virtual void Process();
 	virtual void Render( LPDIRECT3DDEVICE9 pd3dDevice );
 	virtual void RenderName( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont, DWORD dwColor = 0xffffffff );
 	virtual BOOL Read( CFileIO* pFile );
-		
+
 #ifdef __CLIENT
 	void SetDelta( float fGroundY, D3DXVECTOR3 &vDelta );
 #endif // __CLIENT

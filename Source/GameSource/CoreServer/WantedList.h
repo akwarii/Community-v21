@@ -7,8 +7,8 @@
 typedef std::map<u_long, WANTED_ENTRY *>	WANTED_ENTRY_LIST;
 
 
-// Reward list object 
-class CWantedList  
+// Reward list object
+class CWantedList
 {
 public:
 	virtual ~CWantedList();
@@ -16,7 +16,7 @@ public:
 protected:
 	WANTED_ENTRY_LIST		m_wantedList;
 	CMclCritSec				m_AccessLock;
-	__int64					m_nMinGold;			// Minimum bounty of the displayed list 
+	__int64					m_nMinGold;			// Minimum bounty of the displayed list
 
 public:
 	static CWantedList&		GetInstance();

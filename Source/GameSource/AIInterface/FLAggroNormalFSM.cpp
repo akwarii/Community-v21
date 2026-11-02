@@ -20,8 +20,8 @@ const static float			RANGE_MOVE				= 15.0f;
 
 
 
-FLAggroNormalFSM::FLAggroNormalFSM( CMover & Owner, const DWORD dwAggroID ) 
-: FLFSM< FLAggroNormalFSM >( Owner ) 
+FLAggroNormalFSM::FLAggroNormalFSM( CMover & Owner, const DWORD dwAggroID )
+: FLFSM< FLAggroNormalFSM >( Owner )
 , m_pAggro( new FLAggro( dwAggroID ) )
 {
 	ClearAll();
@@ -33,7 +33,7 @@ FLAggroNormalFSM::~FLAggroNormalFSM()
 	delete m_pAggro;
 }
 
-void					
+void
 FLAggroNormalFSM::SetPartyLeader( const DWORD dwLeaderObjid )
 {
 	m_dwPartyOwnerOBJID		= dwLeaderObjid;
@@ -43,7 +43,7 @@ void
 FLAggroNormalFSM::InitProp()
 {
 	ClearAll();
-	
+
 	m_vPosBegin				= GetMover().GetPos();//vPosBegin;
 	m_fPatrolRange			= RANGE_MOVE;
 
@@ -64,7 +64,7 @@ FLAggroNormalFSM::ClearAll()
 	ClearWithoutProp();
 }
 
-void 
+void
 FLAggroNormalFSM::ClearWithoutProp()
 {
 	m_RageState.Clear();
@@ -79,13 +79,13 @@ FLAggroNormalFSM::ClearWithoutProp()
 	m_vOldPos				= D3DXVECTOR3( 0, 0, 0 );
 }
 
-FLAggro *		
+FLAggro *
 FLAggroNormalFSM::GetAggroMng()
 {
 	return m_pAggro;
 }
 
-void			
+void
 FLAggroNormalFSM::sendAIMsg( const DWORD dwMessage, const DWORD dwParam1, const DWORD dwParam2 )
 {
 	///aggro related behavior processing. Not related to STATE_.
@@ -102,8 +102,8 @@ FLAggroNormalFSM::sendAIMsg( const DWORD dwMessage, const DWORD dwParam1, const 
 		{
 		}
 		break;
-	case AIMSG_INIT_TARGETCLEAR:		
-	case AIMSG_DSTDIE:	
+	case AIMSG_INIT_TARGETCLEAR:
+	case AIMSG_DSTDIE:
 		{
 			const OBJID objid	= ( OBJID )dwParam1;
 			if( GetAggroMng() == NULL )
@@ -112,9 +112,9 @@ FLAggroNormalFSM::sendAIMsg( const DWORD dwMessage, const DWORD dwParam1, const 
 			GetAggroMng()->RemoveMover( objid );
 			if( GetAggroMng()->Size() == 0 )
 			{
-				GetAggroMng()->Clear();		
+				GetAggroMng()->Clear();
 			}
-			else 
+			else
 			{
 				CMover * pTarget = FLScanTarget::ByAggro( GetMover(), m_OptinalFlags );
 				if( pTarget != NULL )
@@ -141,7 +141,7 @@ FLAggroNormalFSM::sendAIMsg( const DWORD dwMessage, const DWORD dwParam1, const 
 		}
 		break;
 
-	
+
 	case AIMSG_EXIT:
 		{
 			if( GetAggroMng() != NULL )
@@ -150,7 +150,7 @@ FLAggroNormalFSM::sendAIMsg( const DWORD dwMessage, const DWORD dwParam1, const 
 			m_LeaderBehavior.ClearAllSubMonster();
 		}
 		break;
-	case AIMSG_DIE:	
+	case AIMSG_DIE:
 		{
 			if( GetAggroMng() != NULL )
 				GetAggroMng()->Clear();
@@ -243,7 +243,7 @@ void FLAggroNormalFSM::FLIdleState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 
 			//If the leader is dead or absent.
 			CMover * pLeader = prj.GetMover( FSM.m_dwPartyOwnerOBJID );
-			if( IsValidObj( pLeader ) == TRUE && pLeader->IsLive() )		
+			if( IsValidObj( pLeader ) == TRUE && pLeader->IsLive() )
 			{
 				//Receive instructions from the leader.
 			}
@@ -274,8 +274,8 @@ void FLAggroNormalFSM::FLIdleState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 			FSM.ChangeState( FSM.m_RageState );
 		}
 		break;
-	
-	case AIMSG_COLLISION: 
+
+	case AIMSG_COLLISION:
 		{
 			if( FSM.m_OptinalFlags.bIgnoreCollision == FALSE )
 				FSM.m_Patrol.SetRandomPatrolPos( Owner, FSM.m_vPosBegin, FSM.m_fPatrolRange );
@@ -312,13 +312,13 @@ void FLAggroNormalFSM::FLRageState::Clear()
 
 void FLAggroNormalFSM::FLRageState::OnEnter( FLAggroNormalFSM & FSM )
 {
-	FSM.m_Attack.SetRageTimeOutTime( /*::GetTickCount() + */FSM.m_tmRageTimeOutInterval ); 
+	FSM.m_Attack.SetRageTimeOutTime( /*::GetTickCount() + */FSM.m_tmRageTimeOutInterval );
 
 	FSM.GetMover().SetSpeedFactor( 2.0F );
 }
 
 void FLAggroNormalFSM::FLRageState::UpdateAI( FLAggroNormalFSM & FSM, const AIMSG & msg )
-{	
+{
 	CMover & Owner			= FSM.GetMover();
 
 	switch( msg.dwMessage )
@@ -328,7 +328,7 @@ void FLAggroNormalFSM::FLRageState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 	case AIMSG_NONE:
 	case AIMSG_PROCESS:
 		{
-			// Do not process movement when in damage state or dead 
+			// Do not process movement when in damage state or dead
 			if( Owner.IsDie() || ( Owner.m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL ) )
 				return;
 
@@ -336,9 +336,9 @@ void FLAggroNormalFSM::FLRageState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 			if( FSM.m_OptinalFlags.bIgnoreTraceRange == FALSE )
 			{
 				const D3DXVECTOR3 vDist = Owner.GetPos() - FSM.m_vPosBegin;
-				const float fRange		= Owner.IsFlyingNPC() ? ( RANGE_MOVE * 3.0f ) : RANGE_MOVE;		
+				const float fRange		= Owner.IsFlyingNPC() ? ( RANGE_MOVE * 3.0f ) : RANGE_MOVE;
 				if( CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( Owner.GetWorld()->GetID() ) == FALSE
-					&& IsInRange( vDist, RANGE_RETURN_TO_BEGIN + fRange ) == FALSE )	
+					&& IsInRange( vDist, RANGE_RETURN_TO_BEGIN + fRange ) == FALSE )
 				{
 					FSM.ChangeState( FSM.m_ReturnToBeginState );
 					break;
@@ -353,11 +353,11 @@ void FLAggroNormalFSM::FLRageState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 				break;
 			}
 
-			//neodeath : Analysis result: in an aggressive state, if it could not attack even once within a certain range for a certain time 
+			//neodeath : Analysis result: in an aggressive state, if it could not attack even once within a certain range for a certain time
 			//			it is judged to be trapped and warped ( conclusion: workaround code )
 			if( ::GetTickCount() > FSM.m_Attack.GetRageTimeOutTime() )			// If the set tracking time has expired.
 			{
-				//Seems to be workaround code to dodge an error	
+				//Seems to be workaround code to dodge an error
 				FSM.m_Attack.SetRageTimeOutTime( /*::GetTickCount() + */FSM.m_tmRageTimeOutInterval );
 				// Calculate the distance between the coordinates 5 seconds ago and now.
 				D3DXVECTOR3 vDist	= Owner.GetPos() - FSM.m_vOldPos;
@@ -391,14 +391,14 @@ void FLAggroNormalFSM::FLRageState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 					break;
 			}
 
-			// Try to summon child monsters		
-			FSM.m_TrySummonMonster.TrySummonUpdate( Owner );	
+			// Try to summon child monsters
+			FSM.m_TrySummonMonster.TrySummonUpdate( Owner );
 		}
 		break;
 
 	case AIMSG_DAMAGE:
 		{
-			// Search for a target.			
+			// Search for a target.
 			CMover * pTarget = FLScanTarget::ByAggro( FSM.GetMover(), FSM.m_OptinalFlags );
 			if( pTarget == NULL )
 			{
@@ -421,7 +421,7 @@ void FLAggroNormalFSM::FLRageState::UpdateAI( FLAggroNormalFSM & FSM, const AIMS
 		}
 		break;
 
-	case AIMSG_COLLISION: 
+	case AIMSG_COLLISION:
 		{
 			if( FSM.m_OptinalFlags.bIgnoreCollision == FALSE )
 				FLSetRandomPos( FSM.GetMover() );
@@ -453,14 +453,14 @@ void FLAggroNormalFSM::FLTokenToBeginState::UpdateAI( FLAggroNormalFSM & FSM, co
 	case AIMSG_NONE:
 	case AIMSG_PROCESS:
 		{
-			if( IsInRange( FSM.m_vPosBegin - FSM.GetMover().GetPos(), 7.0f ) == TRUE )		//neodeath : 7.0f was hard-coded. Not my fault	
+			if( IsInRange( FSM.m_vPosBegin - FSM.GetMover().GetPos(), 7.0f ) == TRUE )		//neodeath : 7.0f was hard-coded. Not my fault
 			{
 				SetMaxHP( FSM.GetMover() );
-				FSM.ChangeState( FSM.m_IdleState );		
+				FSM.ChangeState( FSM.m_IdleState );
 			}
 		}
 		break;
-	case AIMSG_COLLISION: 
+	case AIMSG_COLLISION:
 		{
 			if( FSM.m_OptinalFlags.bIgnoreCollision == FALSE )
 				FLSetRandomPos( FSM.GetMover() );
@@ -499,7 +499,7 @@ void FLAggroNormalFSM::FLRunawayState::UpdateAI( FLAggroNormalFSM & FSM, const A
 	case AIMSG_NONE:
 	case AIMSG_PROCESS:
 		{
-			// Do not process movement when in damage state or dead 
+			// Do not process movement when in damage state or dead
 			if( Owner.IsDie() || ( Owner.m_pActMover->GetState() & OBJSTA_DMG_FLY_ALL ) )
 				return;
 
@@ -526,7 +526,7 @@ void FLAggroNormalFSM::FLRunawayState::UpdateAI( FLAggroNormalFSM & FSM, const A
 	case AIMSG_COLLISION:
 		{
 			// Flee in the opposite direction of the current one
-			// Change the angle with a 5-degree width. The larger the width, the more it moves in a zigzag. 
+			// Change the angle with a 5-degree width. The larger the width, the more it moves in a zigzag.
 			Owner.AddAngle( ( float )( 180 + ( 20 - xRandom( 40 ) ) ) );
 
 			const FLOAT fAngle		= Owner.GetAngle();

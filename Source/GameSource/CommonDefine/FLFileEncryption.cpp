@@ -104,7 +104,7 @@ DWORD	FLFileEncryption::EncryptionFile( const TCHAR* pszFileName )
 		return	( ENCRYPTION_RESULT_FILE_OPEN_ERROR );
 	}
 
-	
+
 
 	while( true )
 	{
@@ -158,7 +158,7 @@ DWORD	FLFileEncryption::DecryptionFile( const TCHAR* pszFileName )
 		return	( DECRYPTION_RESULT_FILE_OPEN_ERROR );
 	}
 
-	
+
 
 	while( true )
 	{
@@ -228,7 +228,7 @@ void	FLFileEncryption::Decrypt( const TCHAR* szIn, TCHAR* szOut )
 	if( nCount > 0 )
 	{
 		unsigned char szEncrypt[512] = { 0 };
-		
+
 		for( DWORD i = 0; i < nCount; ++i )
 		{
 			TCHAR szEnc[3] = { 0 };
@@ -243,7 +243,7 @@ void	FLFileEncryption::Decrypt( const TCHAR* szIn, TCHAR* szOut )
 		unsigned char szDecrypt[512] = { 0 };
 
 		DWORD dwCount = 0;
-		
+
 
 		while( true )
 		{
@@ -271,4 +271,3 @@ void	FLFileEncryption::Decrypt( const TCHAR* szIn, TCHAR* szOut )
 		::memcpy( szOut, szDecrypt, sizeof( szDecrypt ) );
 	}
 }
-

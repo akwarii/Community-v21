@@ -57,6 +57,3 @@ BOOL CFSM::AddState( CFSMstate *pNewState )
 	else
 		return FALSE;		// leak: pNewState
 }
-
-
-

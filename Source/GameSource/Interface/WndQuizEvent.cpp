@@ -61,7 +61,7 @@ BOOL CWndQuizEventConfirm::OnChildNotify( UINT message, UINT nID, LRESULT* pLRes
 void CWndQuizEventConfirm::SetString( const char* lpszMessage )
 {
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
-	
+
 	pWndText->m_string.AddParsingString( lpszMessage  );
 	pWndText->ResetString();
 }
@@ -90,10 +90,10 @@ void CWndQuizEventQuestionOX::OnInitialUpdate( void )
 
 	if( pWndBase )
 		pWndBase->Destroy();
-	
+
 	m_texChar.DeleteDeviceObjects();
 	m_texChar.LoadTexture( g_Neuz.m_pd3dDevice, MakePath( "char\\", "char_Juria_JAP.tga" ), 0xffff00ff, TRUE );
-	
+
 	MoveParentCenter();
 }
 
@@ -104,7 +104,7 @@ BOOL CWndQuizEventQuestionOX::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 	case WIDC_O:
 		{
 			if( CQuiz::GetInstance()->GetState() != CQuiz::QE_CORRECT_ANSWER
-				&& CQuiz::GetInstance()->GetState() != CQuiz::QE_DROP_OUT 
+				&& CQuiz::GetInstance()->GetState() != CQuiz::QE_DROP_OUT
 				&& CQuiz::GetInstance()->GetZoneType( g_pPlayer ) == CQuiz::ZONE_QUIZ )
 				g_DPlay.SendQuizEventTeleport( CQuiz::ZONE_1 );
 			else
@@ -115,7 +115,7 @@ BOOL CWndQuizEventQuestionOX::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 	case WIDC_X:
 		{
 			if( CQuiz::GetInstance()->GetState() != CQuiz::QE_CORRECT_ANSWER
-				&& CQuiz::GetInstance()->GetState() != CQuiz::QE_DROP_OUT 
+				&& CQuiz::GetInstance()->GetState() != CQuiz::QE_DROP_OUT
 				&& CQuiz::GetInstance()->GetZoneType( g_pPlayer ) == CQuiz::ZONE_QUIZ )
 				g_DPlay.SendQuizEventTeleport( CQuiz::ZONE_2 );
 			else
@@ -172,10 +172,10 @@ void CWndQuizEventQuestion4C::OnInitialUpdate( void )
 
 	if( pWndBase )
 		pWndBase->Destroy();
-	
+
 	m_texChar.DeleteDeviceObjects();
 	m_texChar.LoadTexture( g_Neuz.m_pd3dDevice, MakePath( "char\\", "char_Juria_JAP.tga" ), 0xffff00ff, TRUE );
-	
+
 	MoveParentCenter();
 }
 
@@ -186,7 +186,7 @@ BOOL CWndQuizEventQuestion4C::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 	case WIDC_NO1:
 		{
 			if( CQuiz::GetInstance()->GetState() != CQuiz::QE_CORRECT_ANSWER
-				&& CQuiz::GetInstance()->GetState() != CQuiz::QE_DROP_OUT 
+				&& CQuiz::GetInstance()->GetState() != CQuiz::QE_DROP_OUT
 				&& CQuiz::GetInstance()->GetZoneType( g_pPlayer ) == CQuiz::ZONE_QUIZ )
 				g_DPlay.SendQuizEventTeleport( CQuiz::ZONE_1 );
 			else
@@ -197,7 +197,7 @@ BOOL CWndQuizEventQuestion4C::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 	case WIDC_NO2:
 		{
 			if( CQuiz::GetInstance()->GetState() != CQuiz::QE_CORRECT_ANSWER
-				&& CQuiz::GetInstance()->GetState() != CQuiz::QE_DROP_OUT 
+				&& CQuiz::GetInstance()->GetState() != CQuiz::QE_DROP_OUT
 				&& CQuiz::GetInstance()->GetZoneType( g_pPlayer ) == CQuiz::ZONE_QUIZ )
 				g_DPlay.SendQuizEventTeleport( CQuiz::ZONE_2 );
 			else
@@ -208,7 +208,7 @@ BOOL CWndQuizEventQuestion4C::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 	case WIDC_NO3:
 		{
 			if( CQuiz::GetInstance()->GetState() != CQuiz::QE_CORRECT_ANSWER
-				&& CQuiz::GetInstance()->GetState() != CQuiz::QE_DROP_OUT 
+				&& CQuiz::GetInstance()->GetState() != CQuiz::QE_DROP_OUT
 				&& CQuiz::GetInstance()->GetZoneType( g_pPlayer ) == CQuiz::ZONE_QUIZ )
 				g_DPlay.SendQuizEventTeleport( CQuiz::ZONE_3 );
 			else
@@ -219,7 +219,7 @@ BOOL CWndQuizEventQuestion4C::OnChildNotify( UINT message, UINT nID, LRESULT* pL
 	case WIDC_NO4:
 		{
 			if( CQuiz::GetInstance()->GetState() != CQuiz::QE_CORRECT_ANSWER
-				&& CQuiz::GetInstance()->GetState() != CQuiz::QE_DROP_OUT 
+				&& CQuiz::GetInstance()->GetState() != CQuiz::QE_DROP_OUT
 				&& CQuiz::GetInstance()->GetZoneType( g_pPlayer ) == CQuiz::ZONE_QUIZ )
 				g_DPlay.SendQuizEventTeleport( CQuiz::ZONE_4 );
 			else
@@ -289,8 +289,8 @@ HRESULT CWndQuizEventButton::InvalidateDeviceObjects()
 	return CWndNeuz::InvalidateDeviceObjects();
 }
 
-void CWndQuizEventButton::OnInitialUpdate() 
-{ 
+void CWndQuizEventButton::OnInitialUpdate()
+{
 	CWndNeuz::OnInitialUpdate();
 	// Code here
 	this->DelWndStyle(WBS_CAPTION);
@@ -299,14 +299,14 @@ void CWndQuizEventButton::OnInitialUpdate()
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
 	CRect rectWindow = GetWindowRect();
 	CPoint point;
-	
+
 	point.x = rectRoot.left + 10;
 	point.y = rectRoot.top + rectWindow.Height() + 100;
 
 	Move( point );
 
 	m_bLoadTexMap = m_BtnTexture.LoadScript( g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),_T( "texMapQuizEventButton.inc" ) ) );
-} 
+}
 
 void CWndQuizEventButton::PaintFrame( C2DRender* p2DRender )
 {
@@ -406,8 +406,8 @@ BOOL CWndQuizEventButton::Process()
 	return TRUE;
 }
 
-BOOL CWndQuizEventButton::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndQuizEventButton::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_QUIZ_BUTTON, WBS_NOFOCUS, CPoint( 0, 0 ), pWndParent );
 }
@@ -419,7 +419,7 @@ void CWndQuizEventButton::OnDraw( C2DRender* p2DRender )
 		int nTexNum = -1;
 		BOOL bNormal = FALSE;
 		CTexture* pTexture = NULL;
-		
+
 		if( CQuiz::GetInstance()->GetState() == CQuiz::QE_QUESTION )
 		{
 			if( !m_bFocus && !m_bPush )
@@ -434,7 +434,7 @@ void CWndQuizEventButton::OnDraw( C2DRender* p2DRender )
 		}
 		else
 			nTexNum = 2;
-		
+
 		if( nTexNum != -1 )
 			pTexture = m_BtnTexture.GetAt( nTexNum );
 

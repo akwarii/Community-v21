@@ -37,7 +37,7 @@ ATK_TYPE ATTACK_INFO::GetAtkType() const
 	else if( dwAtkFlags & AF_MAGICSKILL )
 	{
 		type = ATK_MAGICSKILL;
-	}	
+	}
 	else if( dwAtkFlags & AF_MAGIC )		// Normal wand attack
 	{
 		type = ATK_MAGIC;
@@ -51,7 +51,7 @@ ATK_TYPE ATTACK_INFO::GetAtkType() const
 }
 
 // Is this a case of ignoring defense?
-BOOL ATTACK_INFO::CanIgnoreDEF() const		
+BOOL ATTACK_INFO::CanIgnoreDEF() const
 {
 	int nSkill = GetSkill();
 	switch ( nSkill )
@@ -67,21 +67,21 @@ BOOL ATTACK_INFO::CanIgnoreDEF() const
 	return FALSE;
 }
 
-int ATTACK_INFO::GetChargeLevel() const 
+int ATTACK_INFO::GetChargeLevel() const
 {
 	if( IsSkillAttack( dwAtkFlags ) )
 		return 0;
-	
+
 	return ( nParam & 0xFF);			// Wand charge amount
 }
 
-int ATTACK_INFO::GetSkillLevel() const 
+int ATTACK_INFO::GetSkillLevel() const
 {
 	FLASSERT( IsSkillAttack( dwAtkFlags ) );
-	return ( nParam & 0xFF);	
+	return ( nParam & 0xFF);
 }
 
-int ATTACK_INFO::GetAttackCount() const 
+int ATTACK_INFO::GetAttackCount() const
 {
 	return ( nParam >> 8) & 0xFF;		// Normal 0, damage over time 1 or more
 }
@@ -104,13 +104,13 @@ BOOL ATTACK_INFO::IsRangeAttack() const
 //////////////////////////////////////////////////////////////////////
 
 CAttackArbiter::CAttackArbiter( DWORD dwMsg, CMover* pAttacker, CMover* pDefender, DWORD dwAtkFlags, int nParam, BOOL bTarget, int nReflect )
-		: m_dwMsg( dwMsg ), 
-		  m_pAttacker( pAttacker ), 
-		  m_pDefender( pDefender ), 
-		  m_dwAtkFlags( dwAtkFlags ), 
+		: m_dwMsg( dwMsg ),
+		  m_pAttacker( pAttacker ),
+		  m_pDefender( pDefender ),
+		  m_dwAtkFlags( dwAtkFlags ),
 		  m_nParam( nParam ),
 		  m_bTarget( bTarget ),
-		  m_nReflect( nReflect )		  
+		  m_nReflect( nReflect )
 {
 	m_nReflectDmg = 0;
 }
@@ -135,7 +135,7 @@ int CAttackArbiter::OnDamageMsgW()
 
 	int nDamage = 0;
 	BYTE cbHandFlag	= GetHandFlag();
-	for( BYTE cbFlag = 0x01; cbFlag <= 0x02; ++cbFlag )	
+	for( BYTE cbFlag = 0x01; cbFlag <= 0x02; ++cbFlag )
 	{
 		if( cbHandFlag & cbFlag )
 		{
@@ -260,9 +260,9 @@ int CAttackArbiter::OnDamageMsgW()
 			m_nReflectDmg = 0;
 		}
 	}
-	else	
+	else
 		OnDied();											// EXP, item drop
-	
+
 
 	m_pDefender->EndPVP(nHP);
 
@@ -292,10 +292,10 @@ BOOL CAttackArbiter::CheckValidDamageMsg()
 		m_pDefender->m_idTargeter = NULL_ID;
 	}
 
-	if( m_dwAtkFlags & AF_MISS ) 
+	if( m_dwAtkFlags & AF_MISS )
 	{
 		m_pDefender->PostAIMsg( AIMSG_DAMAGE, m_pAttacker->GetId(), 0 );
-        g_xWSUserManager->AddDamage( m_pDefender, GETID( m_pAttacker ), 0, m_dwAtkFlags );
+		g_xWSUserManager->AddDamage( m_pDefender, GETID( m_pAttacker ), 0, m_dwAtkFlags );
 		return FALSE;
 	}
 
@@ -305,7 +305,7 @@ BOOL CAttackArbiter::CheckValidDamageMsg()
 	if( !g_eLocal.GetState( EVE_STEAL ) )
 	{
 		if( m_pAttacker->IsSteal( m_pDefender ) )	// Is m_pAttacker trying to steal?
-			return FALSE;					
+			return FALSE;
 	}
 
 	return TRUE;
@@ -319,8 +319,8 @@ int CAttackArbiter::CalcATK( ATTACK_INFO* pInfo )
 	switch( pInfo->GetAtkType() )
 	{
 	case ATK_FORCE:								// Pre-calculated damage (reflect, Psychic Wall)
-		nATK = m_nParam;						
-		nCount = 0;		
+		nATK = m_nParam;
+		nCount = 0;
 		break;
 	case ATK_MELEESKILL:						// Melee skill
 		nATK = m_pAttacker->GetMeleeSkillPower( pInfo );
@@ -369,10 +369,10 @@ int CAttackArbiter::CalcATK( ATTACK_INFO* pInfo )
 int CAttackArbiter::CalcDamage( ATTACK_INFO* pInfo )
 {
 	if( m_pAttacker->m_dwMode & ONEKILL_MODE )	// One-kill mode
-		return m_pDefender->GetHitPoint();	
+		return m_pDefender->GetHitPoint();
 
 	if( m_pAttacker->m_pFSM != NULL && m_pAttacker->m_pFSM->GetOptionalFlags().bOneKillMode == TRUE )
-		return m_pDefender->GetHitPoint();	
+		return m_pDefender->GetHitPoint();
 
 	int nDamage = PostCalcDamage( CalcATK( pInfo ), pInfo );
 	m_dwAtkFlags = pInfo->dwAtkFlags;
@@ -455,20 +455,20 @@ POSTCALC_TYPE GetPostCalcType( DWORD dwAtkFlags )
 
 	if ( dwAtkFlags & AF_GENERIC )			// Normal attack
 		return POSTCALC_GENERIC;
-	
+
 	return POSTCALC_DPC;
 }
 
 int CAttackArbiter::PostCalcDamage( int nATK, ATTACK_INFO* pInfo )
 {
-	if ( pInfo->dwAtkFlags & AF_FORCE )		// 
+	if ( pInfo->dwAtkFlags & AF_FORCE )		//
 		return nATK;
 
 	CMover* pAttacker = pInfo->pAttacker;
 	CMover* pDefender = pInfo->pDefender;
 
 	// Exception: if not a magic skill, attack power goes up according to level difference when a monster attacks a player
-	if( ((pInfo->dwAtkFlags & AF_MAGICSKILL) == 0) && pAttacker->IsNPC() && pDefender->IsPlayer() )	
+	if( ((pInfo->dwAtkFlags & AF_MAGICSKILL) == 0) && pAttacker->IsNPC() && pDefender->IsPlayer() )
 	{
 		int nDelta = pAttacker->GetLevel() - pDefender->GetLevel();
 		if( nDelta > 0 )
@@ -502,14 +502,14 @@ int CAttackArbiter::PostCalcDamage( int nATK, ATTACK_INFO* pInfo )
 	nDamage	= (int)( nDamage * pAttacker->GetDamageMultiplier( pInfo ) );		// Damage amplification
 	nDamage = OnAfterDamage( pInfo, nDamage );
 	return nDamage;
-}	
+}
 
 int CAttackArbiter::PostAsalraalaikum()
 {
 	int nAddDmg = 0;
 
 	LPSKILL pSkill = m_pAttacker->GetSkill( SKILL_INDEX( 159, SI_BIL_PST_ASALRAALAIKUM ) );
-	DWORD dwSkillLevel = 
+	DWORD dwSkillLevel =
 #ifdef __SKILL0517
 		m_pAttacker->GetSkillLevel( pSkill );
 #else	// __SKILL0517
@@ -552,7 +552,7 @@ void CAttackArbiter::ChanceSkill( int nDestParam, CCtrl *pAttackCtrl, CCtrl *pDe
 #endif
 	if( m_pAttacker->GetType() != OT_MOVER )	return;
 	if( m_pDefender->GetType() != OT_MOVER )	return;
-	
+
 	CMover *pAttacker = (CMover *)pAttackCtrl;
 	CMover *pDefender = (CMover *)pDefendCtrl;
 
@@ -562,13 +562,13 @@ void CAttackArbiter::ChanceSkill( int nDestParam, CCtrl *pAttackCtrl, CCtrl *pDe
 		if( (int)( xRandom(100) ) <= nRate )
 		{
 			DWORD dwAddSkill = pAttacker->GetChgParam( nDestParam );		// Add skill triggered on hit
-			
+
 			AddSkillProp *pAddSkillProp;
 			pAddSkillProp = prj.GetAddSkillProp( dwAddSkill );
 			if( pAddSkillProp )
 				g_cSkillSystem->DoActiveSkill( pAttacker, pAddSkillProp->dwSkillPropID, pAddSkillProp->dwSkillLvl, pDefender );		// dwActiveSkill Lv1 is activated.
 		}
-		
+
 	}
 }
 
@@ -582,7 +582,7 @@ void CAttackArbiter::ProcessAbnormal( int nDamage, ATTACK_INFO* pInfo )
 	int nReflectDmgRate = m_pDefender->GetAdjParam( DST_REFLECT_DAMAGE );
 	if( nReflectDmgRate > 0 )
 	{
-		int nReflectRate = m_pDefender->GetChgParam( DST_REFLECT_DAMAGE );	
+		int nReflectRate = m_pDefender->GetChgParam( DST_REFLECT_DAMAGE );
 
 		BOOL bAble = TRUE;
 		if( nReflectRate > 0 )			// If there is a reflect chance, do the probability check
@@ -625,7 +625,7 @@ void CAttackArbiter::ProcessAbnormal( int nDamage, ATTACK_INFO* pInfo )
 				break;
 		}
 	}
-		
+
 	if( m_dwAtkFlags & (AF_GENERIC | AF_MELEESKILL) )		// Hit by melee normal attack / melee skill.
 	{
 		if( m_pAttacker->IsPlayer() )
@@ -636,7 +636,7 @@ void CAttackArbiter::ProcessAbnormal( int nDamage, ATTACK_INFO* pInfo )
 			ChanceSkill( DST_CHR_CHANCEBLEEDING, m_pAttacker, m_pDefender );
 			ChanceSkill( DST_CHR_CHANCESTEALHP, m_pAttacker, m_pDefender );
 		}
-		
+
 		// Active Skill (magic activation)
 		{
 			PT_ITEM_SPEC pAttackerHandItemProp = m_pAttacker->GetActiveHandItemProp();
@@ -708,8 +708,8 @@ int CAttackArbiter::MinusHP( int *pnDamage )
 		nHP				= 0;
 
 		// Semi-invincible check
-		if( ( m_pAttacker->m_pFSM == NULL )		
-			|| ( ( m_pAttacker->m_pFSM != NULL && m_pAttacker->m_pFSM->GetOptionalFlags().bIgnoreMatchless == FALSE ) ) 
+		if( ( m_pAttacker->m_pFSM == NULL )
+			|| ( ( m_pAttacker->m_pFSM != NULL && m_pAttacker->m_pFSM->GetOptionalFlags().bIgnoreMatchless == FALSE ) )
 			)
 		{
 			if( m_pDefender->m_dwMode & MATCHLESS2_MODE )	// HP dropped below 0 and in semi-invincible state?
@@ -719,7 +719,7 @@ int CAttackArbiter::MinusHP( int *pnDamage )
 		*pnDamage = m_pDefender->GetHitPoint() - nHP;
 	}
 	/*
-	else	
+	else
 	{
 		int nActionHPRate = m_pDefender->GetAdjParam( DST_AUTOHP );							// Trigger HP rate
 		if( nActionHPRate > 0 )
@@ -732,7 +732,7 @@ int CAttackArbiter::MinusHP( int *pnDamage )
 				nHP += nAddHP;
 				m_pDefender->SetPointParam( DST_HP, nHP );									// Increase HP.
 				g_xWSUserManager->AddCreateSfxObj( m_pDefender, XI_INDEX( 62, XI_GEN_CURE01 ) );					// Play recovery effect.
-				m_pDefender->RemoveBuff( BUFF_SKILL, SI_ASS_HEAL_PREVENTION );	// Release.				
+				m_pDefender->RemoveBuff( BUFF_SKILL, SI_ASS_HEAL_PREVENTION );	// Release.
 			}
 		}
 	}
@@ -790,7 +790,7 @@ void CAttackArbiter::OnDied()
 		return;
 	}
 
-	if( m_pDefender && m_pAttacker && m_pDefender->m_nDuel != 0 && m_pAttacker->m_nDuel != 0 && 
+	if( m_pDefender && m_pAttacker && m_pDefender->m_nDuel != 0 && m_pAttacker->m_nDuel != 0 &&
 		m_pDefender->m_idDuelOther == m_pAttacker->GetId() )
 	{
 		OnDiedPVP();
@@ -803,7 +803,7 @@ void CAttackArbiter::OnDied()
 
 	OnDiedSchoolEvent();
 
-	if( m_pDefender->IsNPC() && m_pDefender->IsDie() )	 
+	if( m_pDefender->IsNPC() && m_pDefender->IsDie() )
 	{
 		m_pDefender->Delete();							// A temporary patch for now... just remove this case.
 		return;
@@ -813,7 +813,7 @@ void CAttackArbiter::OnDied()
 		m_pDefender->SubAroundExp( m_pAttacker, 50.0f );		// EXP is shared among everyone within a 50 meter radius.
 	else
 		m_pAttacker->SubExperience( m_pDefender );		// EXP handling for m_pAttacker after killing m_pDefender.
-	
+
 	switch( _GetContentState( CT_DROP_ITEM_REFORM  ) )
 	{
 	case CS_VER1:
@@ -837,7 +837,7 @@ void CAttackArbiter::OnDied()
 			m_pDefender->SetPKPropensity( 0 );
 		g_xWSUserManager->AddPKPropensity( m_pDefender );
 		g_dpDBClient.SendLogPkPvp( m_pDefender, m_pAttacker, 0, 'P' );
-	}	
+	}
 
 	m_pAttacker->m_nAtkCnt = 0;							// If the target was killed, clear the attacker's attack count
 	m_pDefender->DoDie( m_pAttacker, m_dwMsg );			// m_pDefender, die.
@@ -848,14 +848,14 @@ void CAttackArbiter::OnDied()
 // Handling when attacked in PVP and dying
 void CAttackArbiter::OnDiedPVP()
 {
-	if( m_pDefender->IsNPC() && m_pDefender->IsDie() )	 
+	if( m_pDefender->IsNPC() && m_pDefender->IsDie() )
 	{
 		m_pDefender->Delete();							// A temporary patch for now... just remove this case.
 		return;
 	}
 
 	m_pDefender->SubDuel( m_pAttacker );//Send duel result
-	
+
 	m_pDefender->SetPosChanged( TRUE );
 	m_pAttacker->SetPosChanged( TRUE );
 
@@ -892,7 +892,7 @@ void CAttackArbiter::OnDiedSchoolEvent()
 			{
 				CGuild* pGuild	= m_pDefender->GetGuild();
 				if( pGuild )
-					pGuild->m_nDead++;	
+					pGuild->m_nDead++;
 			}
 			m_pDefender->SetMode( OBSERVE_MODE );
 			g_xWSUserManager->AddModifyMode( (FLWSUser*)m_pDefender );
@@ -936,7 +936,7 @@ BYTE CAttackArbiter::GetHandFlag()
 	if( m_dwAtkFlags & AF_GENERIC )		// For normal attacks
 	{
 		cbHandFlag = static_cast< BYTE >( m_nParam & 0x03 );	// Extracting the lower 2 bits tells whether the right or left hand was used.
-		if( cbHandFlag == 0 )	
+		if( cbHandFlag == 0 )
 			cbHandFlag = 0x01;			// If there is no value, default is the right hand
 	}
 

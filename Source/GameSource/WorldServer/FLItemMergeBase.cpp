@@ -13,4 +13,3 @@ FLItemMergeBase::~FLItemMergeBase()
 {
 
 }
-

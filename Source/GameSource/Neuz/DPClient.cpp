@@ -8,7 +8,7 @@
 #include "DialogMsg.h"
 #include "Misc.h"
 #include "WndMessenger.h"
-#include "WndQuest.h" 
+#include "WndQuest.h"
 #include "Mover.h"
 #include "Ship.h"
 #include "Sfx.h"
@@ -116,7 +116,7 @@ BOOL	fJoin	= FALSE;
 
 CDPClient::CDPClient()
 {
-	m_lError = 0; 
+	m_lError = 0;
 	m_dwReturnScroll = 0;
 	m_bEventTextColor = TRUE;
 
@@ -132,7 +132,7 @@ CDPClient::CDPClient()
 	ON_MSG( PACKETTYPE_GETCOREPLAYER, OnGetCorePlayer );
 	ON_MSG( PACKETTYPE_SYSTEM, OnSystem );
 	ON_MSG( PACKETTYPE_CAPTION, OnCaption );
-	
+
 	ON_MSG( PACKETTYPE_DEFINEDTEXT, OnDefinedText );
 	ON_MSG( PACKETTYPE_ADDFRIENDJOIN, OnFriendJoin );
 	ON_MSG( PACKETTYPE_ADDFRIENDLOGOUT, OnFriendLogOut );
@@ -160,7 +160,7 @@ CDPClient::CDPClient()
 	ON_MSG( PACKETTYPE_WAR_DEAD, OnWarDead );
 	ON_MSG( PACKETTYPE_WAR_END, OnWarEnd );
 	ON_MSG( PACKETTYPE_SURRENDER, OnSurrender );
-	ON_MSG( PACKETTYPE_QUERY_TRUCE, OnQueryTruce );	
+	ON_MSG( PACKETTYPE_QUERY_TRUCE, OnQueryTruce );
 
 	ON_MSG( PACKETTYPE_REQUEST_GUILD_RANKING, OnGuildRank );
 	ON_MSG( PACKETTYPE_ADDFRIENDNAMEREQEST, OnAddFriendNameReqest );
@@ -198,7 +198,7 @@ CDPClient::CDPClient()
 
 	memset( &m_ss, 0, sizeof(m_ss) );
 	memset( &m_pa, 0, sizeof(m_pa) );
-	
+
 	m_nMaxLoginGuild = 0;
 	memset( m_uLoginPlayerIdGuild, 0, sizeof(m_uLoginPlayerIdGuild) );
 	memset( m_uLoginGuildMulti, 0, sizeof(m_uLoginGuildMulti) );
@@ -210,7 +210,7 @@ CDPClient::CDPClient()
 }
 
 CDPClient::~CDPClient()
-{ 
+{
 
 }
 
@@ -266,7 +266,7 @@ void CDPClient::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID
 	CAr ar( (LPBYTE)lpMsg, dwMsgSize );
 	GETTYPE( ar );
 	PACKET_HANDLER_FUNC pfn	=	GetHandler( dw );
-	
+
 	if( pfn ) {
 		( this->*( pfn ) )( ar );
 	}
@@ -346,7 +346,7 @@ void CDPClient::OnSnapshot( CAr & ar )
 		default:
 			{
 				int b = 0;
-			} 
+			}
 			break;
 		}
 #endif //end for test
@@ -471,7 +471,7 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_BANKISFULL:	OnErrorBankIsFull( objid, ar ); break;
 			case SNAPSHOTTYPE_BANKWINDOW:	OnBankWindow( objid, ar );		break;
 			case SNAPSHOTTYPE_REMOVESKILLINFULENCE: OnRemoveSkillInfluence( objid, ar );		break;
-			case SNAPSHOTTYPE_REMOVEALLSKILLINFULENCE: OnRemoveAllSkillInfluence( objid, ar );	break;				
+			case SNAPSHOTTYPE_REMOVEALLSKILLINFULENCE: OnRemoveAllSkillInfluence( objid, ar );	break;
 			case SNAPSHOTTYPE_GUILD_BANK_WND:	OnGuildBankWindow( objid, ar );		break;
 			case SNAPSHOTTYPE_PUTITEMGUILDBANK:	OnPutItemGuildBank( objid, ar );	break;
 			case SNAPSHOTTYPE_GETITEMGUILDBANK: OnGetItemGuildBank( objid, ar );	break;
@@ -483,7 +483,7 @@ void CDPClient::OnSnapshot( CAr & ar )
 			//sun COMMENT END: Character info integration
 
 			case SNAPSHOTTYPE_FOCUSOBJ:			OnFocusObj( ar );			break;
-				
+
 			case SNAPSHOTTYPE_GUILD_INVITE:		OnGuildInvite( ar );		break;
 			case SNAPSHOTTYPE_SET_GUILD:		OnSetGuild( objid, ar );	break;
 			case SNAPSHOTTYPE_CREATE_GUILD:		OnCreateGuild( ar );		break;
@@ -508,7 +508,7 @@ void CDPClient::OnSnapshot( CAr & ar )
 
 
 			//sun: 11, Pouch
-			case SNAPSHOTTYPE_POCKET_ATTRIBUTE:		OnPocketAttribute( ar );		break;		
+			case SNAPSHOTTYPE_POCKET_ATTRIBUTE:		OnPocketAttribute( ar );		break;
 			case SNAPSHOTTYPE_POCKET_ADD_ITEM:		OnPocketAddItem( ar );			break;
 			case SNAPSHOTTYPE_POCKET_REMOVE_ITEM:	OnPocketRemoveItem( ar );		break;
 
@@ -542,7 +542,7 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_REVIVAL_BY_SKILL_MESSAGE:	OnRevivalBySkillMessage();	break;
 			case SNAPSHOTTYPE_REVIVAL_BY_SKILL:		OnRevivalBySkill( objid );		break;
 			case SNAPSHOTTYPE_REVIVAL_TO_CURRENT_POS:		OnRevivalCurrentPos( objid );					break;
-			case SNAPSHOTTYPE_REVIVAL_TO_LODESTAR:	OnRevivalLodestar( objid );		break;	
+			case SNAPSHOTTYPE_REVIVAL_TO_LODESTAR:	OnRevivalLodestar( objid );		break;
 			case SNAPSHOTTYPE_REVIVAL_TO_LODELIGHT:	OnRevivalLodelight( objid );	break;
 			case SNAPSHOTTYPE_USESKILL:			OnUseSkill( objid, ar );			break;
 			case SNAPSHOTTYPE_SET_STAT_LEVEL:	OnSetStatLevel( objid, ar );		break;
@@ -556,10 +556,10 @@ void CDPClient::OnSnapshot( CAr & ar )
 
 			case SNAPSHOTTYPE_SETFAME:			OnSetFame( objid, ar );			break;
 			case SNAPSHOTTYPE_SETFUEL:			OnSetFuel( objid, ar );			break;
-			case SNAPSHOTTYPE_TRADEPUTERROR:	OnTradePutError( objid, ar );	break;	
+			case SNAPSHOTTYPE_TRADEPUTERROR:	OnTradePutError( objid, ar );	break;
 			case SNAPSHOTTYPE_CORRREQ:			OnCorrReq( objid, ar );			break;
 			case SNAPSHOTTYPE_DISGUISE:			OnDisguise( objid, ar );		break;
-			case SNAPSHOTTYPE_NODISGUISE:		OnNoDisguise( objid, ar );		break;	
+			case SNAPSHOTTYPE_NODISGUISE:		OnNoDisguise( objid, ar );		break;
 			case SNAPSHOTTYPE_SETSTATE:			OnSetState( objid, ar );		break;
 			case SNAPSHOTTYPE_CMDSETSKILLLEVEL:	OnCmdSetSkillLevel( ar );		break;
 			case SNAPSHOTTYPE_ACTIVESKILL:		OnCreateSkillEffect( objid, ar );	break;
@@ -572,13 +572,13 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_SETTARGET:		OnSetTarget( objid, ar );		break;
 			case SNAPSHOTTYPE_EXPBOXINFO:		OnSExpBoxInfo( objid, ar );		break;
 			case SNAPSHOTTYPE_EXPBOXCOLLTIME:	OnSExpBoxCoolTime( objid, ar );	break;
-				
-				
+
+
 			case SNAPSHOTTYPE_MOTION:			OnMotion( objid, ar );			break;
 			case SNAPSHOTTYPE_RUNSCRIPTFUNC:	OnRunScriptFunc( objid, ar );	break;
 			case SNAPSHOTTYPE_TAG:				OnTag( objid, ar );				break;
 			case SNAPSHOTTYPE_SCHOOL_REPORT:	OnSchoolReport( ar );			break;
-			case SNAPSHOTTYPE_SEX_CHANGE:		OnSexChange( objid, ar );		break;		
+			case SNAPSHOTTYPE_SEX_CHANGE:		OnSexChange( objid, ar );		break;
 			case SNAPSHOTTYPE_CHATTING:			OnChatting( objid, ar );		break;
 			case SNAPSHOTTYPE_REMOVEQUEST:		OnRemoveQuest( ar );			break;
 			case SNAPSHOTTYPE_INITSKILLPOINT:	OnInitSkillPoint( ar );			break;
@@ -624,9 +624,9 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_LEGENDSKILLUP_RESULT:	OnLegendSkillUp( ar );			break;	//sun : 9th Succession-related Client - Neuz
 
 			//sun: 11th, Gathering system
-			case SNAPSHOTTYPE_START_COLLECTING:		OnStartCollecting( objid );			break;	
-			case SNAPSHOTTYPE_STOP_COLLECTING:		OnStopCollecting( objid );			break;	
-			case SNAPSHOTTYPE_RESTART_COLLECTING:	OnRestartCollecting( objid, ar );	break;	
+			case SNAPSHOTTYPE_START_COLLECTING:		OnStartCollecting( objid );			break;
+			case SNAPSHOTTYPE_STOP_COLLECTING:		OnStopCollecting( objid );			break;
+			case SNAPSHOTTYPE_RESTART_COLLECTING:	OnRestartCollecting( objid, ar );	break;
 			case SNAPSHOTTYPE_QUE_PETRESURRECTION_RESULT:	OnQuePetResurrectionResult( ar );	break;
 
 			//sun : 1-on-1 guild war
@@ -635,7 +635,7 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_GC1TO1_NOWSTATE:		OnGC1to1NowState( ar );			break;
 			case SNAPSHOTTYPE_GC1TO1_MEMBERLINEUPOPENWND: OnGC1to1MemberLineUpOpenWnd( ar ); break;
 			case SNAPSHOTTYPE_GC1TO1_WARRESULT:		OnGC1to1WarResult( ar );		break;
-				
+
 			case SNAPSHOTTYPE_GUILDLOG_VIEW:		OnGuildBankLogList( ar );		break;	//sun : // Guild bank log feature world,database,neuz
 
 			case SNAPSHOTTYPE_SEALCHAR_REQ:			OnSealChar( ar );				break;	// sun : Character sealing trade feature world,database,neuz
@@ -695,18 +695,18 @@ void CDPClient::OnSnapshot( CAr & ar )
 
 			case SNAPSHOTTYPE_QUESTHELPER_NPCPOS:	OnNPCPos( ar );			break;	// Quest NPC location notification
 			case SNAPSHOTTYPE_CLEAR_TARGET:			OnClearTarget( ar );	break;
-			
+
 			//sun: Couple system
 			case SNAPSHOTTYPE_COUPLE:			OnCouple( ar );			break;
 			case SNAPSHOTTYPE_PROPOSE_RESULT:	OnProposeResult( ar );	break;
 			case SNAPSHOTTYPE_COUPLE_RESULT:	OnCoupleResult( ar );	break;
 			case SNAPSHOTTYPE_DECOUPLE_RESULT:	OnDecoupleResult( ar );	break;
-			
+
 			//sun: Couple reward
 			case SNAPSHOTTYPE_ADD_COUPLE_EXPERIENCE:	OnAddCoupleExperience( ar );	break;
 
 			//sun: Fix ResetDestParam speed so it no longer looks slowed down; also plan to fix the initial speed desync of other users
-			case SNAPSHOTTYPE_RESETDESTPARAM_SYNC:		OnResetDestParamSync( objid,ar );	break;	 
+			case SNAPSHOTTYPE_RESETDESTPARAM_SYNC:		OnResetDestParamSync( objid,ar );	break;
 			case SNAPSHOTTYPE_PCBANG_INFO:				OnPCBangInfo( ar );					break;	//sun: 14, PC cafe benefits
 			case SNAPSHOTTYPE_ACCOUNT_PLAYTIME:			OnAccountPlayTime( ar );			break;	//sun: Vietnam play time limit
 			case SNAPSHOTTYPE_SMELT_SAFETY:				OnSmeltSafety( ar );				break;	//sun: 14, 14th safe refine
@@ -742,7 +742,7 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_GUILDHOUSE_TENDER_INFOWND:	OnGuildHouseTenderInfoWnd( ar ); break;
 			case SNAPSHOTTYPE_GUILDHOUSE_TENDER_RESULT:		OnGuildHouseTenderResult( ar ); break;
 			case SNAPSHOTTYPE_GUILDHOUSE_INFOWND:			OnGuildHouseInfoWnd( ar ); break;
-				
+
 #endif // __GUILD_HOUSE_MIDDLE
 
 #ifdef __HYPERLINK_ITEM16
@@ -811,13 +811,13 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_EVENT_ARENA_MANAGE_WAIT_JOIN_PLAYERS_NOTI: OnEArena_Mng_WaitEntrance( ar );	break;
 			case SNAPSHOTTYPE_EVENT_ARENA_MANAGE_RED_BLUE_TEAM_INFO_NOTI:	OnEArena_Mng_TeamInfo( ar );	break;
 			case SNAPSHOTTYPE_EVENT_ARENA_MANAGE_RED_BLUE_TEAM_INFO_CLOSE_NOTI:	OnEARena_Mng_CloseTeamerInfo( ar ); break;
-			
+
 
 			case SNAPSHOTTYPE_ITEM_MERGE_RESULT_ACK:					OnResultItemMerge( ar );	break;
-	
+
 			// random option
 			case SNAPSHOTTYPE_ITEM_UPGRADE_RANDOM_OPTION_ACK:			OnResultRandomOptionExtension( ar );	break;
-			
+
 			// item upgrade
 			case SNAPSHOTTYPE_ITEM_UPGRADE_GENERAL_ENCHANT_RESULT_ACK:					OnResultUpgradeItemGeneralEnchant( ar );	break;
 			case SNAPSHOTTYPE_ITEM_UPGRADE_ATTRIBUTE_ENCHANT_RESULT_ACK:				OnResultUpgradeItemAttributeEnchant( ar );	break;
@@ -830,7 +830,7 @@ void CDPClient::OnSnapshot( CAr & ar )
 #ifdef BARUNA_ULTIMATE_UPDATE
 			case SNAPSHOTTYPE_ITEM_UPGRADE_ULTIMATE_TRANS_RESULT_ACK:					OnResultUpgradeItemUltimateTrans( ar );break;
 #endif
-			 
+
 			//_JIN_WORLD_FREETICKET
 			case SNAPSHOTTYPE_CHARGE_ZONE_TICKET_ENTERANCE_NOTI:					OnResultChargeZoneTicketEnterance( ar ); break;//Paid area entry open
 			case SNAPSHOTTYPE_CHARGE_ZONE_TICKET_LEAVE_NOTI:						OnResultChargeZoneTicketLeave( ar ); break;//Paid area exit open
@@ -839,12 +839,12 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_TREASURE_CHEST_OPEN_BY_KEY_ACK:						OnResultTreasureChestOpen_ByKey( ar ); break;
 
 
-			case SNAPSHOTTYPE_CONSIGNMENT_SALE_USER_INFO_ACK:						OnConsignmentSale_UserInfoAck( ar );			break;			
+			case SNAPSHOTTYPE_CONSIGNMENT_SALE_USER_INFO_ACK:						OnConsignmentSale_UserInfoAck( ar );			break;
 			case SNAPSHOTTYPE_CONSIGNMENT_SALE_REGIST_ACK:							OnConsignmentSale_RegistAck( ar );				break;
 			case SNAPSHOTTYPE_CONSIGNMENT_SALE_CANCEL_REGISTED_ACK:					OnConsignmentSale_CancelRegistedAck( ar );		break;
 			case SNAPSHOTTYPE_CONSIGNMENT_SALE_REGISTED_INFO_LIST_ACK:				OnConsignmentSale_RegistedInfoListAck( ar );	break;
 			case SNAPSHOTTYPE_CONSIGNMENT_SALE_BUY_ITEM_ACK:						OnConsignmentSale_BuyItemAck( ar );				break;
-			case SNAPSHOTTYPE_CONSIGNMENT_SALE_SELL_ITEM_NOTI:						OnConsignmentSale_SellItemNoti( ar );			break;	
+			case SNAPSHOTTYPE_CONSIGNMENT_SALE_SELL_ITEM_NOTI:						OnConsignmentSale_SellItemNoti( ar );			break;
 			case SNAPSHOTTYPE_CONSIGNMENT_SALE_COLLECT_GOLD_ACK:					OnConsignmentSale_CollectSaleGoldAck( ar );		break;
 			case SNAPSHOTTYPE_CONSIGNMENT_SALE_SEARCH_ACK:							OnConsignmentSale_SearchAck( ar );				break;
 			case SNAPSHOTTYPE_CONSIGNMENT_SALE_SALE_GOLD_INFO_LIST_ACK:				OnConsignmentSale_SaleGoldInfoListAck( ar );	break;
@@ -910,7 +910,7 @@ void CDPClient::OnWorldMsg( OBJID objid, CAr & ar )
 void CDPClient::OnJoin( CAr & ar )
 {
 	CNetwork::GetInstance().OnEvent( CACHE_ACK_JOIN );
-	
+
 	// ata2k - (2) hour release
 	g_Neuz.m_dwTimeOutDis = 0xffffffff;
 
@@ -987,7 +987,7 @@ void CDPClient::OnUpdatePlayerData( CAr & ar )
 	ar.Read( &data, sizeof(sPlayerData) );
 	PlayerData* pPlayerData		= CPlayerDataCenter::GetInstance()->GetPlayerData( idPlayer );
 
-	FLTRACE_LOG( PROGRAM_NAME, _T( "o = %s, v = %d, l = %d, ----> v = %d, l = %d" ), 
+	FLTRACE_LOG( PROGRAM_NAME, _T( "o = %s, v = %d, l = %d, ----> v = %d, l = %d" ),
 		pPlayerData->szPlayer, pPlayerData->data.nVer, pPlayerData->data.uLogin,
 		data.nVer, data.uLogin );
 
@@ -1058,7 +1058,7 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 //COMMENT BEGIN : Code that ignores creation of specific objects
 
 //COMMENT END
-	
+
 	CObj* pObj	= (CObj*)prj.GetCtrl( objid );
 	if( pObj != NULL )
 	{
@@ -1096,12 +1096,12 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 			FLStrcpy( pd.szPlayer, _countof( pd.szPlayer ), pPlayer->GetName() );
 			CPlayerDataCenter::GetInstance()->AddPlayerData( ( (CMover*)pObj )->m_idPlayer, pd );
 		}
-		else 
+		else
 		{
 
 			( (CMover*)pObj )->RedoEquip( TRUE, FALSE );
 			// npc
-			if( !fJoin ) 
+			if( !fJoin )
 			{
 				if( g_pPlayer )
 				{
@@ -1140,11 +1140,11 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 				if( g_xFlyffConfig->GetMainLanguage() != LANG_JAP )
 					g_Caption1.AddCaption( prj.GetText(TID_GAME_BIGMONSTER), pWndWorld->m_pFontAPITitle );
 				else
-					g_Caption1.AddCaption( prj.GetText(TID_GAME_BIGMONSTER), NULL );					
+					g_Caption1.AddCaption( prj.GetText(TID_GAME_BIGMONSTER), NULL );
 			}
 		}
 		CMover* pPlayer	= (CMover*)pObj;
-		if( pPlayer->m_pActMover->IsFly() ) 
+		if( pPlayer->m_pActMover->IsFly() )
 		{
 			CModel* pModel	= prj.m_modelMng.LoadModel( D3DDEVICE, OT_ITEM, pPlayer->GetRideItemIdx() );
 			if( pModel )
@@ -1173,7 +1173,7 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 			}
 
 		}
-		pPlayer->InitMotion( pPlayer->m_dwMotion );	
+		pPlayer->InitMotion( pPlayer->m_dwMotion );
 	}
 	else if( pObj->GetType() == OT_ITEM )
 	{
@@ -1239,9 +1239,9 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 					PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( pMover->m_dwUseItemId );
 					if( pItemProp )
 					{
-						CreateItemReadySfx( D3DDEVICE, pItemProp->dwSfxObj, pMover->GetPos(), pMover->GetId(), 
-							pMover->GetPos(), pMover->GetId(), -1 ); 
-					}					
+						CreateItemReadySfx( D3DDEVICE, pItemProp->dwSfxObj, pMover->GetPos(), pMover->GetId(),
+							pMover->GetPos(), pMover->GetId(), -1 );
+					}
 				}
 			}
 
@@ -1270,7 +1270,7 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 					g_EAPlayersPTR()->UpdatePlayer( pMover );
 
 			}
-			
+
 		}
 
 	}
@@ -1290,7 +1290,7 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 
 			if( pItem->m_pModel )
 			{
-				float fHeight = pItem->m_pModel->GetMaxHeight();	
+				float fHeight = pItem->m_pModel->GetMaxHeight();
 				if( fHeight < 0 )
 				{
 					FLERROR_LOG( PROGRAM_NAME, _T( "OnAddObj Height < 0 -%d" ), pItem->GetIndex() );
@@ -1300,10 +1300,10 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 				fGroundY += 0.12f;
 
 			}
-			
+
 			// The falling effect applies only when the height difference between the ground and the created item is 1 meter or less
 			// Does not apply to items created in the air, such as items dropped when killing a flying mob.
-			if( fabs(fGroundY - vPosOrig.y) < 1.0f )	
+			if( fabs(fGroundY - vPosOrig.y) < 1.0f )
 			{
 				pObj->SetPos( vPos );
 				D3DXVECTOR3 vDelta;
@@ -1322,7 +1322,7 @@ void CDPClient::OnChat( OBJID objid, CAr & ar )
 	char szBuf[1024];
 	ar.ReadString( szBuf, _countof( szBuf ) );
 	CMover* pMover	= prj.GetMover( objid );
-	if( IsValidObj( pMover ) ) 
+	if( IsValidObj( pMover ) )
 	{
 		if( pMover && pMover->IsPlayer() == TRUE )
 		{
@@ -1407,10 +1407,10 @@ void CDPClient::OnEventMessage( OBJID objid, CAr & ar )
 				default:
 					break;
 				}
-				
+
 				if( pSfx )
 					pSfx->SetScale( D3DXVECTOR3(1.5f, 1.5f, 1.5f) );
-				
+
 				if( g_pPlayer == pMover )
 					g_WndMng.PutString( strString, NULL, 0xff0000 );
 			}
@@ -1489,10 +1489,10 @@ void CDPClient::OnAllAction( CAr & ar )
 void CDPClient::OnRemoveObj( OBJID objid )
 {
 	CCtrl* pCtrl	= prj.GetCtrl( objid );
-	if( IsValidObj( pCtrl ) == FALSE ) 
+	if( IsValidObj( pCtrl ) == FALSE )
 		return;
 
-	if( pCtrl->GetWorld() ) 
+	if( pCtrl->GetWorld() )
 	{
 		if( pCtrl->GetType() == OT_MOVER )
 		{
@@ -1522,7 +1522,7 @@ void CDPClient::OnRemoveObj( OBJID objid )
 						CWndBase::m_GlobalShortcut.Empty();
 					pWndVendor->Destroy();
 				}
-				
+
 				//------------------------------------------------------------------------------
 				// _JIN_SHOP_CART
 				//------------------------------------------------------------------------------
@@ -1568,7 +1568,7 @@ void CDPClient::OnRemoveObj( OBJID objid )
 				g_pPlayer->m_vtInfo.SetOther( NULL );
 			}
 		}
-		
+
 		if( pCtrl == g_pShip )	// They say this routine may not be able to ride - Hyeonmin said...
 		{
 			g_pShip	= NULL;
@@ -1576,7 +1576,7 @@ void CDPClient::OnRemoveObj( OBJID objid )
 
 		pCtrl->Delete();
 	}
-	else 
+	else
 	{
 		//safety
 		if( g_pPlayer )
@@ -1596,7 +1596,7 @@ void CDPClient::OnRemoveObj( OBJID objid )
 				}
 			}
 		}
-		
+
 		SAFE_DELETE( pCtrl );
 	}
 }
@@ -1607,7 +1607,7 @@ void CDPClient::OnShipActMsg( OBJID objid, CAr & ar )
 	int nParam1, nParam2;
 	OBJID idShip;
 	ar >> dwMsg >> nParam1 >> nParam2 >> idShip;
-	
+
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( pMover ) )
 	{
@@ -1617,7 +1617,7 @@ void CDPClient::OnShipActMsg( OBJID objid, CAr & ar )
 			pShip->SendActMsg( (OBJMSG)dwMsg, nParam1, nParam2 );
 		}
 	}
-		
+
 }
 
 void CDPClient::OnDamage( OBJID objid, CAr & ar )
@@ -1637,7 +1637,7 @@ void CDPClient::OnDamage( OBJID objid, CAr & ar )
 	}
 
 	CMover* pMover	= prj.GetMover( objid );	// Target receiving the damage.
-	
+
 	D3DXVECTOR3 vPos;
 	FLOAT		fAngle;
 
@@ -1659,13 +1659,13 @@ void CDPClient::OnDamage( OBJID objid, CAr & ar )
 
 		if( pMover->m_pActMover->IsSit() )		// If hit while sitting, cancel sitting.
 			pMover->m_pActMover->ResetState( OBJSTA_MOVE_ALL );
-		
+
 		// Show damage info only when the one being hit is a player / or the one hitting is a player.
 		CObj* pObj = g_pPlayer->GetWorld()->GetObjFocus();
 
 		if( pMover->IsActiveMover() )
 		{
-			CWndBase* pWndBase	= g_WndMng.GetWndVendorBase();				
+			CWndBase* pWndBase	= g_WndMng.GetWndVendorBase();
 			if( pWndBase )
 			{
 				pWndBase->Destroy();
@@ -1681,7 +1681,7 @@ void CDPClient::OnDamage( OBJID objid, CAr & ar )
 		CCtrl*	pAttacker = prj.GetCtrl( objidAttacker );
 		if( IsValidObj( pAttacker ) == FALSE )
 			goto g_PASS;
-		
+
 		// If the option to show all damage is checked
 		if( g_Option.m_bDamageRender )
 		{
@@ -1693,14 +1693,14 @@ void CDPClient::OnDamage( OBJID objid, CAr & ar )
 		{
 			if(g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) && pObj )
 			{
-				if( pObj == (CObj*)pMover || pMover->IsActiveMover() || ( pAttacker->GetType() == OT_MOVER && ( (CMover *)pAttacker )->IsActiveMover() ) ) 
+				if( pObj == (CObj*)pMover || pMover->IsActiveMover() || ( pAttacker->GetType() == OT_MOVER && ( (CMover *)pAttacker )->IsActiveMover() ) )
 				{
 					goto g_PASS;
 				}
 			}
 		}
 
-		if( pMover->IsActiveMover() || ( pAttacker->GetType() == OT_MOVER && ((CMover *)pAttacker)->IsActiveMover() ) ) 
+		if( pMover->IsActiveMover() || ( pAttacker->GetType() == OT_MOVER && ((CMover *)pAttacker)->IsActiveMover() ) )
 		{
 g_PASS:
 			// If casting, cancel it
@@ -1708,7 +1708,7 @@ g_PASS:
 			{
 				SendStateModeCancel( STATE_BASEMOTION_MODE, STATEMODE_BASEMOTION_CANCEL );
 			}
-		
+
 
 			if( dwAtkFlags & AF_BLOCKING )		// When blocked
 			{
@@ -1747,7 +1747,7 @@ g_PASS:
 				}
 			}
 			else
-			if( dwAtkFlags & AF_MISS )		// 
+			if( dwAtkFlags & AF_MISS )		//
 			{
 				D3DXVECTOR3 vPos = pMover->GetPos();
 				vPos.y += 1.5f;
@@ -1783,7 +1783,7 @@ g_PASS:
 					if( pItemProp && pItemProp->dwSndAttack2 != NULL_ID )
 						PLAYSND( pItemProp->dwSndAttack2, &pAttacker->GetPos() );
 				}
-				
+
 				if( dwAtkFlags & AF_FLYING )
 				{
 					if( (pMover->m_pActMover->GetState() != OBJSTA_STUN) )			//gmpbigsun: -_-meaningless comparison. The 0x01 standby state is on most of the time.
@@ -1842,14 +1842,14 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 			//Note : m_pNextTargetObj, m_pRenderTargetObj, LastTarget ... coded however they pleased..
 			//Crazy code with unidentifiable targets where bugs cannot help but occur
 			//First, if the protagonist is the attacker, compare with the current target and reset the target.
-	
+
 			CWorld* pWorld = pAttacker->GetWorld( );
 			if( NULL == pWorld )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "Attacker has no world" ) );
 				return;
 			}
-			
+
 			CObj* pObj = pWorld->GetObjFocus( );
 			if( pObj )
 			{
@@ -1877,10 +1877,10 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 							( (CWndWorld *)g_WndMng.m_pWndWorld )->m_pNextTargetObj = NULL;
 
 					}
-				} 
+				}
 			} //end of if( pObj )
 		}
-		
+
 		//sun: 8th Angel summon Neuz, World, Trans
 		if(pMover->IsPlayer() && pMover->m_pAngelFlag) //Reset Angel-related data on death.
 		{
@@ -1917,7 +1917,7 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 				pAttacker->ClearDestObj();
 			}
 			pMover->SendActMsg( OBJMSG_DIE, dwMsg, (int)pAttacker );
-			if( pMover->IsActiveMover() ) 
+			if( pMover->IsActiveMover() )
 			{
 				BOOL bBossDie = FALSE;
 
@@ -1940,7 +1940,7 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 				{
 					PlayMusic( BGM_IN_DEATH );
 				}
-				
+
 //sun: 11, 1-on-1 guild war
 				if( !g_GuildCombat1to1Mng.IsPossibleMover( pMover ) )
 				{
@@ -1977,7 +1977,7 @@ void CDPClient::OnMoverDeath( OBJID objid, CAr & ar )
 						}
 					}
 				}
-				
+
 				CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 
 				((CWndWorld*)g_WndMng.m_pWndWorld)->m_bAutoAttack = FALSE;		// If g_pPlayer died, cancel auto attack
@@ -2023,7 +2023,7 @@ void CDPClient::UpdateQuestItemText( CMover* pMover, int nItemIdx, BOOL bRemove 
 		if( bResult )
 		{
 			CWndQuest* pWndQuest = (CWndQuest*)g_WndMng.GetApplet( APP_QUEST );
-			if( pWndQuest ) 
+			if( pWndQuest )
 				pWndQuest->UpdateText();
 		}
 	}
@@ -2045,7 +2045,7 @@ void CDPClient::OnCreateItem( OBJID objid, CAr & ar )
 	if( IsValidObj( (CObj*)pMover ) )
 	{
 		D3DXVECTOR3 vPos = pMover->GetPos();
-		
+
 		itemElem.m_nItemNum		= nQuantity;
 
 		pMover->m_Inventory.SetAtId( dwItemObjID, &itemElem );
@@ -2118,7 +2118,7 @@ void CDPClient::OnSetPos( OBJID objid, CAr & ar )
 			((CMover*)pCtrl)->SendActMsg( OBJMSG_STAND );
 			pWorld->m_pCamera->m_vPos = vPos;
 		}
-		else 
+		else
 		{
 			/*
 			if( pCtrl == pWorld->GetObjFocus() )
@@ -2162,7 +2162,7 @@ void CDPClient::OnSetPosAngle( OBJID objid, CAr & ar )
 	D3DXVECTOR3 vPos;
 	FLOAT fAngle;
 	ar >> vPos >> fAngle;
-	
+
 	CCtrl* pCtrl	= prj.GetCtrl( objid );
 	if( IsValidObj( (CObj*)pCtrl ) && ( pWorld = pCtrl->GetWorld() ) )
 	{
@@ -2189,7 +2189,7 @@ void CDPClient::OnReplace( CAr & ar )
 	g_WndMng.CloseBoundWindow(); // When the world changes, forcibly close all windows that hold items or may manipulate items.
 
 //sun: 13, Housing system
-	if(	CDeployManager::GetInstance()->IsReady())		
+	if(	CDeployManager::GetInstance()->IsReady())
 		CDeployManager::GetInstance()->EndDeploy();
 
 	//gmpbigsun(20100621) : Increased from 3 to 6 ( for countries with 3, same images with only different names )
@@ -2243,7 +2243,7 @@ void CDPClient::OnReplace( CAr & ar )
 	{
 		strPath = MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), "MapLoading_Colosseum.tga" );
 	}
-	else if( WI_WORLD_CISLAND == dwWorldID )	
+	else if( WI_WORLD_CISLAND == dwWorldID )
 	{
 		strPath = MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), "MapLoading_Cisland.tga" );
 	}
@@ -2316,7 +2316,7 @@ void CDPClient::OnReplace( CAr & ar )
 		strPath = MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), "MapLoading2.tga" );	//Default start image name before the change
 		g_Neuz.m_TexLoading.LoadTexture( g_Neuz.m_pd3dDevice, strPath, 0xffff00ff, FALSE );
 	}
-	
+
 	g_Neuz.m_bTexLoad = TRUE;
 	g_Neuz.m_nTexAlpha = 255;
 	if(SUCCEEDED(g_Neuz.m_pd3dDevice->BeginScene()))
@@ -2324,7 +2324,7 @@ void CDPClient::OnReplace( CAr & ar )
 		// render
 //sun: Added Wide and high resolution
 		int wideOffsetX = 0;
-		
+
 		if(g_Option.m_nResWidth == 1280 && (g_Option.m_nResHeight == 720 || g_Option.m_nResHeight == 768 || g_Option.m_nResHeight == 800)) //Wide Offset
 		{
 			g_Neuz.m_TexLoading.m_size = CSize(960, FULLSCREEN_HEIGHT);
@@ -2342,7 +2342,7 @@ void CDPClient::OnReplace( CAr & ar )
 			g_Neuz.m_TexLoading.m_size = CSize(1200, FULLSCREEN_HEIGHT);
 			wideOffsetX = (g_Option.m_nResWidth - 1200) / 2;
 			g_Neuz.m_2DRender.RenderFillRect( CRect( 0, 0, g_Option.m_nResWidth, g_Option.m_nResHeight ), 0xff000000 );
-		}		
+		}
 		else if(g_Option.m_nResWidth == 1680 && g_Option.m_nResHeight == 1050)
 		{
 			g_Neuz.m_TexLoading.m_size = CSize(1400, FULLSCREEN_HEIGHT);
@@ -2352,7 +2352,7 @@ void CDPClient::OnReplace( CAr & ar )
 		else
 			g_Neuz.m_TexLoading.m_size = CSize(FULLSCREEN_WIDTH, FULLSCREEN_HEIGHT);
 
-		g_Neuz.m_2DRender.RenderTexture( CPoint(0 + wideOffsetX, 0), &g_Neuz.m_TexLoading, g_Neuz.m_nTexAlpha );		
+		g_Neuz.m_2DRender.RenderTexture( CPoint(0 + wideOffsetX, 0), &g_Neuz.m_TexLoading, g_Neuz.m_nTexAlpha );
 
 		//sun: Added Wide and high resolution( < 9 )
 
@@ -2362,22 +2362,22 @@ void CDPClient::OnReplace( CAr & ar )
 
 	if( dwWorldID == WI_WORLD_GUILDWAR )
 		Sleep( 2000 );
-	
+
 	if( dwWorldID == WI_WORLD_GUILDWAR )
 	{
 		// If it is a guild war map, force the time to early evening.. (for atmosphere) ^^
-		g_GameTimer.SetFixed( TRUE );		
+		g_GameTimer.SetFixed( TRUE );
 		g_GameTimer.SetTime( 0, 19, 0, 0 );
 	}
 	else
 	{
-		g_GameTimer.SetFixed( FALSE );	
+		g_GameTimer.SetFixed( FALSE );
 	}
-	
-	CMover::SetActiveObj( NULL );	
+
+	CMover::SetActiveObj( NULL );
 	g_WndMng.SetPlayer( g_pPlayer = NULL );
 	g_DialogMsg.RemoveDeleteObjMsg();
-	
+
 	pWndWorld->m_dwIdBgmMusic = 0;
 
 	StopMusic();
@@ -2401,7 +2401,7 @@ void CDPClient::OnReplace( CAr & ar )
 	D3DXVECTOR3& rDestinationArrow = g_WndMng.m_pWndWorld->m_vDestinationArrow;
 	rDestinationArrow = D3DXVECTOR3( -1.0F, 0.0F, -1.0F );
 
-	//GMPBIGSUN : check world loading 
+	//GMPBIGSUN : check world loading
 	FLINFO_LOG( PROGRAM_NAME, _T( "END OK" ) );
 }
 
@@ -2411,7 +2411,7 @@ void CDPClient::OnDoEquip( OBJID objid, CAr & ar )
 	DWORD	idGuild;
 	BYTE fEquip;
 	int		nPart = 0;
-	
+
 	ar >> dwItemObjID >> idGuild >> fEquip;
 	EQUIP_INFO equipInfo;
 	ar.Read( (void*)&equipInfo, sizeof(EQUIP_INFO) );
@@ -2454,7 +2454,7 @@ void CDPClient::OnDoEquip( OBJID objid, CAr & ar )
 			{
 				pWndInventory->UpdateParts();
 			}
-			
+
 			// Sync when boarding and dismounting flying vehicles
 		}
 		else
@@ -2495,7 +2495,7 @@ void CDPClient::OnConfirmTrade( OBJID objid, CAr & ar )
 {
 	CMover* pTrader	= prj.GetMover( objid );
 	if( pTrader != NULL )
-	{ 
+	{
 		// Request-type message boxes can come in multiple at once, regardless of my will.
 		// In this case, when closing the window in CWndDuelConfirm::OnChildNotify, use Destroy( TRUE )
 		// to destroy it completely from memory. Otherwise a leak remains, or it crashes on ALT+ENTER, ALT+TAB.
@@ -2506,13 +2506,13 @@ void CDPClient::OnConfirmTrade( OBJID objid, CAr & ar )
 		}
 
 		CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_REPAIR );
-		
+
 		if( pWndBaseBuf )
 		{
 			SendBlock( 4, g_pPlayer->GetName(), pTrader->GetName() );
 			return;
 		}
-		
+
 		pWndBaseBuf = g_WndMng.GetWndBase( APP_TRADE );
 		if( pWndBaseBuf )
 		{
@@ -2533,17 +2533,17 @@ void CDPClient::OnConfirmTrade( OBJID objid, CAr & ar )
 			SendBlock( 8, g_pPlayer->GetName(), pTrader->GetName() );
 			return;
 		}
-		
+
 		//sun: 8th Angel summon Neuz, World, Trans
 		pWndBaseBuf = g_WndMng.GetWndBase( APP_SUMMON_ANGEL );
 		if( pWndBaseBuf )
 		{
 			SendBlock( 8, g_pPlayer->GetName(), pTrader->GetName() );
 			return;
-		}		
-		
+		}
+
 		g_WndMng.m_pWndConfirmTrade = new CWndConfirmTrade;
-		g_WndMng.m_pWndConfirmTrade->Initialize( NULL, APP_CONFIRM_TRADE );			
+		g_WndMng.m_pWndConfirmTrade->Initialize( NULL, APP_CONFIRM_TRADE );
 		g_WndMng.m_pWndConfirmTrade->OnSetName( pTrader->GetName(), objid );
 	}
 }
@@ -2557,9 +2557,9 @@ void CDPClient::OnConfirmTradeCancel( OBJID objid, CAr & ar )
 void CDPClient::OnTradePut( OBJID objid, CAr & ar )
 {
 	BYTE byNth, byType;
-    DWORD dwItemObjID;
+	DWORD dwItemObjID;
 	int nItemNum;
-	
+
 	ar >> byNth >> byType >> dwItemObjID >> nItemNum;
 
 	CMover* pOther = g_pPlayer->m_vtInfo.GetOther();
@@ -2600,7 +2600,7 @@ void CDPClient::OnTradePutGold( OBJID objid, CAr & ar )
 	if( nGold <= 0 )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "nGold [%d]" ), nGold );
-		
+
 		return;
 	}
 	//	END100708
@@ -2651,9 +2651,9 @@ void CDPClient::OnTradeClearGold( OBJID objid )
 }
 */
 
-void CDPClient::SendTradeOk( void )	
-{	
-	SendHdr( PACKETTYPE_TRADEOK );	
+void CDPClient::SendTradeOk( void )
+{
+	SendHdr( PACKETTYPE_TRADEOK );
 }
 
 void CDPClient::SendChangeFace( u_long objid, DWORD dwFaceNum, int cost )
@@ -2671,7 +2671,7 @@ void CDPClient::SendChangeFace( u_long objid, DWORD dwFaceNum, int cost )
 			bUseCoupon = g_WndMng.m_pWndFaceShop->m_bUseCoupon;
 		}
 		ar << objid << dwFaceNum << cost << bUseCoupon;
-		
+
 		//_SUN_CHECKDATA_
 		if( cost < 0 )
 		{
@@ -2685,8 +2685,8 @@ void CDPClient::SendChangeFace( u_long objid, DWORD dwFaceNum, int cost )
 //raiders.2006.11.28
 /*
 void	CDPClient::SendTradeClearGold( void )
-{	
-	SendHdr( PACKETTYPE_TRADECLEARGOLD );	
+{
+	SendHdr( PACKETTYPE_TRADECLEARGOLD );
 }
 */
 
@@ -2696,7 +2696,7 @@ void CDPClient::OnTradeCancel( OBJID objid, CAr & ar )
 	u_long uidPlayer;
 	ar >> uidPlayer;
 	ar >> nMode;
-	
+
 	CMover* pTrader	= g_pPlayer->m_vtInfo.GetOther();
 	if( pTrader )
 		pTrader->m_vtInfo.TradeClear();
@@ -2870,7 +2870,7 @@ void CDPClient::OnPutItemGuildBank(OBJID objid, CAr & ar )
 {
 	BYTE mode = 0;
 	ar >> mode;
-	
+
 	FLItemElem itemElem;
 	itemElem.Deserialize( ar );
 	g_pPlayer->GetGuild()->m_GuildBank.Add( &itemElem );
@@ -2937,7 +2937,7 @@ void CDPClient::OnGetItemGuildBank( OBJID objid, CAr & ar )
 		{
 			FLItemElem itemElem;
 			itemElem.Deserialize( ar );
-		
+
 			FLItemElem* pTempElem = g_pPlayer->GetGuild()->m_GuildBank.GetAtId(static_cast<FLItemBase*>(&itemElem)->m_dwObjId);
 			if (pTempElem)
 			{
@@ -2946,7 +2946,7 @@ void CDPClient::OnGetItemGuildBank( OBJID objid, CAr & ar )
 				if (pTempElem->m_nItemNum > itemElem.m_nItemNum )
 					pTempElem->m_nItemNum -= itemElem.m_nItemNum;
 				else
-					g_pPlayer->GetGuild()->m_GuildBank.RemoveAtId( static_cast<FLItemBase*>(&itemElem)->m_dwObjId );		
+					g_pPlayer->GetGuild()->m_GuildBank.RemoveAtId( static_cast<FLItemBase*>(&itemElem)->m_dwObjId );
 			}
 		}
 		break;
@@ -2954,7 +2954,7 @@ void CDPClient::OnGetItemGuildBank( OBJID objid, CAr & ar )
 		{
 			FLItemElem itemElem;
 			itemElem.Deserialize( ar );
-			
+
 			FLItemElem* pTempElem = g_pPlayer->GetGuild()->m_GuildBank.GetAtId(static_cast<FLItemBase*>(&itemElem)->m_dwObjId);
 			if (pTempElem)
 			{
@@ -2981,9 +2981,9 @@ void CDPClient::OnUpdateBankItem( OBJID objid, CAr & ar )
 	DWORD dwItemObjID;
 	CHAR cParam;
 	DWORD dwValue;
-	
+
 	ar >> nSlot >> dwItemObjID >> cParam >> dwValue;
-	
+
 	if( g_pPlayer)
 	{
 		g_pPlayer->UpdateItemBank( nSlot, dwItemObjID, cParam, dwValue );
@@ -3038,13 +3038,13 @@ void CDPClient::OnGuildBankWindow( OBJID objid, CAr & ar )
 	int nMode;
 	ar >> nMode;
 
-	switch(nMode) 
+	switch(nMode)
 	{
 	case 0:
 		{
 			SAFE_DELETE( g_WndMng.m_pWndGuildBank );
 			g_WndMng.m_pWndGuildBank = new CWndGuildBank;
-			
+
 			int nGuildGold = 0;
 			ar >> nGuildGold;
 
@@ -3052,7 +3052,7 @@ void CDPClient::OnGuildBankWindow( OBJID objid, CAr & ar )
 			g_pPlayer->GetGuild()->m_GuildBank.Deserialize(ar);
 
 			g_WndMng.CreateApplet( APP_INVENTORY );
-			
+
 			g_WndMng.m_pWndGuildBank->Initialize(NULL, APP_GUILD_BANK);
 		}
 		break;
@@ -3082,7 +3082,7 @@ void CDPClient::OnChangeBankPass( OBJID objid, CAr & ar )
 		g_WndMng.m_pWndBankPassword = new CWndBankPassword;
 		g_WndMng.m_pWndBankPassword->SetItem( dwId, dwItemId );
 		g_WndMng.m_pWndBankPassword->SetBankPassword( 1 );
-		g_WndMng.m_pWndBankPassword->Initialize( NULL, APP_BANK_PASSWORD );				
+		g_WndMng.m_pWndBankPassword->Initialize( NULL, APP_BANK_PASSWORD );
 
 		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0028) ) );
 	}
@@ -3094,7 +3094,7 @@ void CDPClient::OnConfirmBankPass( OBJID objid, CAr & ar )
 	ar >> nMode;
 	DWORD dwId, dwItemId;
 	ar >> dwId >> dwItemId;
-	
+
 	SAFE_DELETE( g_WndMng.m_pWndBank );
 	SAFE_DELETE( g_WndMng.m_pWndConfirmBank );
 	SAFE_DELETE( g_WndMng.m_pWndBankPassword );
@@ -3108,7 +3108,7 @@ void CDPClient::OnConfirmBankPass( OBJID objid, CAr & ar )
 	{
 		g_WndMng.m_pWndConfirmBank = new CWndConfirmBank;
 		g_WndMng.m_pWndConfirmBank->SetItem( dwId, dwItemId );
-		g_WndMng.m_pWndConfirmBank->Initialize( NULL, APP_CONFIRM_BANK );			
+		g_WndMng.m_pWndConfirmBank->Initialize( NULL, APP_CONFIRM_BANK );
 		g_WndMng.OpenMessageBox( _T( prj.GetText(TID_DIAG_0028) ) );
 	}
 }
@@ -3194,10 +3194,10 @@ void CDPClient::OnUpdateVendor( OBJID objid, CAr & ar )
 //sun: 11, Awakening, Blessing
 // void CDPClient::OnUpdateItemEx( OBJID objid, CAr & ar )
 // 	__int64 iValue;
-// 
+//
 // 	ar >> id >> cParam >> iValue;
-// 
-// 
+//
+//
 
 void CDPClient::OnUpdateItem( OBJID objid, CAr & ar )
 {
@@ -3216,22 +3216,22 @@ void CDPClient::OnUpdateItem( OBJID objid, CAr & ar )
 	if( cParam == UI_COOLTIME )
 	{
 		CMover* pPlayer	= CMover::GetActiveMover();
-		if( !pPlayer ) 
+		if( !pPlayer )
 			return;
 
 		if( pMover == pPlayer )
 		{
 			FLItemBase* pItemBase	= pPlayer->GetItemId( dwId );
-			if( !pItemBase )	
+			if( !pItemBase )
 				return;
 
 			PT_ITEM_SPEC pItemProp		= pItemBase->GetProp();
-			if( !pItemProp )	
+			if( !pItemProp )
 				return;
 
 			DWORD dwGroup = g_pPlayer->m_cooltimeMgr.GetGroup( pItemProp );
 			if( dwGroup )
-				pPlayer->m_cooltimeMgr.SetTime( dwGroup, pItemProp->GetCoolTime() );	
+				pPlayer->m_cooltimeMgr.SetTime( dwGroup, pItemProp->GetCoolTime() );
 		}
 	}
 
@@ -3327,7 +3327,7 @@ void CDPClient::OnSetFlightLevel( OBJID objid, CAr & ar )
 {
 	WORD wFlightLv;
 	ar >> wFlightLv;
-	
+
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( (CObj*)pMover ) )
 	{
@@ -3398,7 +3398,7 @@ void CDPClient::OnSetFxp( OBJID objid, CAr & ar )
 {
 	WORD wFxp, wFlightLv;
 	ar >> wFxp >> wFlightLv;
-	
+
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( (CObj*)pMover ) )
 	{
@@ -3472,7 +3472,7 @@ void CDPClient::OnRevivalLodestar( OBJID objid )
 			pMover->SetFatiguePoint( nVal );
 
 		if( pMover->IsActiveMover() && g_WndMng.m_pWndResurrectionConfirm )
-			g_WndMng.m_pWndResurrectionConfirm->Destroy();		
+			g_WndMng.m_pWndResurrectionConfirm->Destroy();
 	}
 }
 
@@ -3487,7 +3487,7 @@ void CDPClient::OnRevivalLodelight( OBJID objid )
 		pMover->SetHitPoint( pMover->GetMaxHitPoint() / 5 );
 
 		if( pMover->IsActiveMover() && g_WndMng.m_pWndResurrectionConfirm )
-			g_WndMng.m_pWndResurrectionConfirm->Destroy();		
+			g_WndMng.m_pWndResurrectionConfirm->Destroy();
 	}
 }
 
@@ -3495,7 +3495,7 @@ void CDPClient::OnSetGrowthLearningPoint( OBJID objid, CAr & ar )
 {
 	long nRemainGP;
 	ar >> nRemainGP;
-	
+
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( (CObj*)pMover ) )
 	{
@@ -3544,7 +3544,7 @@ void CDPClient::OnSetStatLevel( OBJID objid, CAr & ar )
 		if( g_pPlayer == pMover )
 		{
 //sun: 13, Character info window renewal
-			
+
 			g_WndMng.PutString( lpString, NULL, dwColor );
 		}
 	}
@@ -3579,7 +3579,7 @@ void CDPClient::OnSetChangeJob( OBJID objid, CAr & ar )
 
 		if( pSkillTree )
 			pSkillTree->InitItem(g_pPlayer->GetJob(), g_pPlayer->m_aJobSkill );
-		
+
 		if( pMover->IsActiveMover() )
 		{
 
@@ -3592,13 +3592,13 @@ void CDPClient::OnSetChangeJob( OBJID objid, CAr & ar )
 			g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_EVE_CHGJOB ) );
 
 			CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-			
-			if( pWndWorld ) 
+
+			if( pWndWorld )
 			{
 				pWndWorld->m_pWndGuideSystem->ChangeModel( pMover->GetJob() );
 				pWndWorld->m_pWndGuideSystem->SetAni( pMover->GetJob(), CWndGuideSystem::ANI_IDLE );
 			}
-		}			
+		}
 	}
 	else
 	{
@@ -3743,9 +3743,9 @@ void CDPClient::OnSetMovePattern( OBJID objid, CAr & ar )
 	FLOAT fAngle, fAngleX;
 	D3DXVECTOR3 vPos;
 	int		nPattern;
-	
+
 	ar >> nPattern >> vPos >> fAngle >> fAngleX;
-	
+
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( pMover ) )
 	{
@@ -3780,7 +3780,7 @@ void CDPClient::OnMeleeAttack2( OBJID objid, CAr & ar )
 	OBJID id;
 	int	nParam2, nParam3;
 	ar >> dwAtkMsg >> id >> nParam2 >> nParam3;
-	
+
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( (CObj*)pMover ) )
 	{
@@ -3803,7 +3803,7 @@ void CDPClient::OnMagicAttack( OBJID objid, CAr & ar )
 	if( IsValidObj( pMover ) )
 	{
 		CCtrl* pTarget		= prj.GetCtrl( id );
-		if( IsValidObj( pTarget ) ) 
+		if( IsValidObj( pTarget ) )
 		{
 			if( pMover->DoAttackMagic( pTarget, nMagicPower, idSfxHit ) == 0 )
 				pMover->m_pActMover->m_qMagicAtkMsg.AddTail( new MAGICATKMSG( (OBJMSG)dwAtkMsg, id, nParam2, nParam3, nMagicPower, idSfxHit ) );
@@ -3826,7 +3826,7 @@ void CDPClient::OnRangeAttack( OBJID objid, CAr & ar )
 
 	if( IsValidObj( pMover ) )
 	{
-		if( IsValidObj( pTarget ) ) 
+		if( IsValidObj( pTarget ) )
 		{
 			if( pMover->DoAttackRange( pTarget, dwItemID, idSfxHit ) == 0 )
 				pMover->m_pActMover->m_qMagicAtkMsg.AddTail( new MAGICATKMSG( (OBJMSG)dwAtkMsg, id, 1, dwItemID, 0, idSfxHit ) );
@@ -3840,12 +3840,12 @@ void CDPClient::OnAttackSP( OBJID objid, CAr & ar )
 	OBJID id;
 	int nParam2, nParam3;
 	DWORD dwItemID;
-	
+
 	ar >> dwAtkMsg >> id >> nParam2 >> nParam3;
 	dwItemID = nParam2;	// NULL_ID or 0 may come.
 	CMover* pMover	= prj.GetMover( objid );
 	CMover* pTarget = prj.GetMover( id );
-	if( IsValidObj( pMover ) ) 
+	if( IsValidObj( pMover ) )
 	{
 		pMover->DoAttackSP( pTarget, dwItemID );
 	}
@@ -3896,12 +3896,12 @@ void CDPClient::OnUseSkill( OBJID objid, CAr & ar )
 				g_WndMng.m_pWndTaskBar->UsedSkill( nUseType );
 
 			FLTRACE_LOG( PROGRAM_NAME, _T( "OnUseSkill succeeded %d, " ), dwSkill );
-			
+
 			if( g_Option.m_bAutoAttack && pMover->IsActiveMover() )		// Here it is - auto attack ON
 			{
 				PT_ITEM_SPEC pItemProp = g_pPlayer->GetActiveHandItemProp();
 				if( pItemProp )
-				{   
+				{
 					// Auto attack only when what is held in hand is not a staff or cheer stick.
 //sun: 11, Target display method change
 					if( pItemProp->dwItemKind3 != IK3_STAFF && pItemProp->dwItemKind3 != IK3_CHEERSTICK && pItemProp->dwItemKind3 != IK3_WAND )
@@ -3910,7 +3910,7 @@ void CDPClient::OnUseSkill( OBJID objid, CAr & ar )
 						pSkillProp = prj.GetSkillProp( dwSkill );
 						//Fixed the problem where auto attack started if there was a target when casting a skill on oneself.
 //sun: 10th Succession system	Neuz, World, Trans
-						if( g_WndMng.m_pWndWorld && pSkillProp && pSkillProp->dwExeTarget != EXT_SELFCHGPARAMET && 
+						if( g_WndMng.m_pWndWorld && pSkillProp && pSkillProp->dwExeTarget != EXT_SELFCHGPARAMET &&
 							dwSkill != SKILL_INDEX( 238, SI_KNT_HERO_DRAWING ) ) //The Hero Knight's recall skill is not an attack skill.
 							//pSkillProp->dwUseChance == WUI_NOW && dwSkill != SKILL_INDEX( 238, SI_KNT_HERO_DRAWING ) ) //The Hero Knight's recall skill is not an attack skill.
 
@@ -3920,7 +3920,7 @@ void CDPClient::OnUseSkill( OBJID objid, CAr & ar )
 					}
 				}
 			}
-		} 
+		}
 		else
 		{
 			FLTRACE_LOG( PROGRAM_NAME, _T( "OnUseSkill failed %d, " ), dwSkill );
@@ -3954,9 +3954,9 @@ void CDPClient::OnSetFame( OBJID objid, CAr & ar )
 {
 	int nFame;
 	ar >> nFame;
-	
+
 	CMover* pPlayer	= prj.GetMover( objid );
-	if( IsValidObj( (CObj*)pPlayer ) ) 
+	if( IsValidObj( (CObj*)pPlayer ) )
 	{
 		pPlayer->m_nFame = nFame;
 	}
@@ -3967,13 +3967,13 @@ void CDPClient::OnSetFuel( OBJID objid, CAr & ar )
 	int nFuel;
 	int	tmAccFuel;
 	ar >> nFuel >> tmAccFuel;
-	
+
 	CMover* pPlayer	= prj.GetMover( objid );
-	if( IsValidObj( (CObj*)pPlayer ) ) 
+	if( IsValidObj( (CObj*)pPlayer ) )
 	{
 		pPlayer->m_nFuel = nFuel;
 		if( nFuel == 0 )	// If there is no fuel, stop in place
-			pPlayer->SendActMsg( OBJMSG_ACC_STOP );	
+			pPlayer->SendActMsg( OBJMSG_ACC_STOP );
 		pPlayer->m_tmAccFuel = tmAccFuel;
 	}
 }
@@ -3992,7 +3992,7 @@ void CDPClient::OnCreateSfxObj( OBJID objid, CAr & ar )
 	D3DXVECTOR3 vPos;
 
 	CCtrl* pObj	= prj.GetCtrl( objid );
-	if( IsValidObj( (CObj*)pObj ) ) 
+	if( IsValidObj( (CObj*)pObj ) )
 	{
 		OBJID idObj = pObj->GetId();
 		if( x || y || z )		// If there is an absolute coordinate, use it as the creation position.
@@ -4023,7 +4023,7 @@ void CDPClient::OnRemoveSfxObj( OBJID objid, CAr & ar )
 //	D3DXVECTOR3 vPos;
 
 	CMover* pObj	= prj.GetMover( objid );
-	if( IsValidObj( (CObj*)pObj ) ) 
+	if( IsValidObj( (CObj*)pObj ) )
 	{
 		pObj->SetRemoveSfxObj( dwSfxObj );
 	}
@@ -4037,14 +4037,14 @@ void CDPClient::OnCreateSfxAllow( OBJID objid, CAr & ar )
 	D3DXVECTOR3 v3DestPos;
 	int   idTarget;
 	ar >> dwSfxObjAllow >> dwSfxObjHit >> v3DestPos.x >> v3DestPos.y >> v3DestPos.z >> idTarget;
-	
+
 	CCtrl* pObj	= prj.GetCtrl( objid );
-	if( IsValidObj( (CObj*)pObj ) ) 
+	if( IsValidObj( (CObj*)pObj ) )
 	{
 		CMover* pHit = prj.GetMover( idTarget );	// Get the target's pointer.
-		
-		if( IsInvalidObj(pHit) )	
-			return;						
+
+		if( IsInvalidObj(pHit) )
+			return;
 
 		CMover* pMover = (CMover*)pObj;
 
@@ -4108,7 +4108,7 @@ void CDPClient::OnChatText( CAr & ar )
 	//sun: System message windowing
 	TCHAR lpString[1024], argv[32][256], *pargv[32];
 	int argc	= 0;
-	
+
 	DWORD dwText;
 	ar >> dwText;
 	ar.ReadString( lpString, _countof( lpString ) );
@@ -4155,7 +4155,7 @@ void CDPClient::OnDefinedText1( CAr & ar )
 	ar >> dwText;
 
 	CString strText	= GETTEXT( dwText );
-	
+
 	DWORD dwColor	= prj.GetTextColor( dwText );
 	g_WndMng.PutString( (LPCTSTR)strText, NULL, dwColor );
 }
@@ -4176,7 +4176,7 @@ void CDPClient::OnGameTimer( CAr & ar )
 	{
 		g_WndMng.m_dwSkillTime[i] = 0;
 	}
-	
+
 }
 
 void CDPClient::OnGameJoin( CAr & ar )
@@ -4199,14 +4199,14 @@ void CDPClient::OnGameJoin( CAr & ar )
 		}
 	}
 	strMessage.Format( prj.GetText( TID_GAME_TOOLTIP_PRELEVEL ) , g_pPlayer->GetLevel() );
-	g_WndMng.PutString( strMessage, NULL, 0xffff0000 );	
+	g_WndMng.PutString( strMessage, NULL, 0xffff0000 );
 }
 
 void CDPClient::OnTaskBar( CAr & ar )
 {
 	if( CS_VER2 == _GetContentState( CT_NEWUI_19 ) )
 		g_WndMng.m_pWndTaskBar = (CWndTaskBar_HUD*) g_WndMng.CreateApplet( APP_NEWTASKBAR );
-	
+
 	if( g_WndMng.m_pWndTaskBar )
 		g_WndMng.m_pWndTaskBar->Serialize( ar );
 }
@@ -4228,7 +4228,7 @@ void CDPClient::OnErrorParty( CAr & ar )
 			{
 				// Max 5 people
 				szMessageBuf = prj.GetText(TID_GAME_FULLPARTY1);
-				
+
 			}
 			else if( 6 <= g_Party.GetLevel() && g_Party.GetLevel() <= 9 )
 			{
@@ -4288,7 +4288,7 @@ void CDPClient::OnErrorParty( CAr & ar )
 			{
 				SkillProp * pItemProp  = prj.GetPartySkill( dwSkill );
 				g_WndMng.m_dwSkillTime[dwSkill] = timeGetTime();	// + pItemProp->dwCircleTime;
-				 
+
 			}
 			g_WndMng.PutString( prj.GetText( TID_GAME_NOTTARGET ), NULL, prj.GetTextColor( TID_GAME_NOTTARGET ) );
 		}
@@ -4349,7 +4349,7 @@ void CDPClient::OnAddPartyMember( CAr & ar )
 
 		if( g_Party.m_idDuelParty )
 		{
-			g_pPlayer->m_idDuelParty	= g_Party.m_idDuelParty;	
+			g_pPlayer->m_idDuelParty	= g_Party.m_idDuelParty;
 			g_pPlayer->m_nDuel	= 2;
 		}
 	}
@@ -4382,7 +4382,7 @@ void CDPClient::OnPartyRequest( CAr & ar )
 	ar >> uMember >> nMemberLevel >> nMemberJob >> byMemberSex;
 	ar.ReadString( szLeaderName, _countof( szLeaderName ) );
 	ar >> bTroup;
-	
+
 	if( g_Option.m_bParty == FALSE )
 	{
 		SendPartyMemberCancle( uLeader, uMember, 3 );
@@ -4393,7 +4393,7 @@ void CDPClient::OnPartyRequest( CAr & ar )
 		return;
 
 	CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_PARTY_CONFIRM );
-	
+
 	if( pWndBaseBuf )
 	{
 		SendBlock( 7, g_pPlayer->GetName(), szLeaderName );
@@ -4411,7 +4411,7 @@ void CDPClient::OnPartyRequestCancel( CAr & ar )
 	// 0 : Refused to join
 	// 1 : Already in another party
 	u_long uLeader, uMember;
-	
+
 	ar >> uLeader >> uMember;
 	ar >> nMode;
 
@@ -4480,7 +4480,7 @@ void CDPClient::OnPartyRequestCancel( CAr & ar )
 			{
 				sMessage += " is already in the party.";
 			}
-			
+
 		}
 		else
 		{
@@ -4498,7 +4498,7 @@ void CDPClient::OnPartyRequestCancel( CAr & ar )
 void CDPClient::OnDuelCount( CAr & ar )
 {
 	int nCount;
-	ar >> nCount;	
+	ar >> nCount;
 	g_Neuz.m_nPVPCount = nCount;
 	g_Neuz.m_dwPVPTime = GetTickCount();
 }
@@ -4507,7 +4507,7 @@ void CDPClient::OnDuelRequest( CAr & ar )
 {
 	u_long uidSrc, uidDst;
 	ar >> uidSrc >> uidDst;
-	
+
 	// Request-type message boxes can come in multiple at once, regardless of my will.
 	// In this case, when closing the window in CWndDuelConfirm::OnChildNotify, use Destroy( TRUE )
 	// to destroy it completely from memory. Otherwise a leak remains, or it crashes on ALT+ENTER, ALT+TAB.
@@ -4528,9 +4528,9 @@ void CDPClient::OnDuelStart( CAr & ar )
 	int nFlag = 0;
 	u_long uidTarget;
 	ar >> uidTarget;
-	
+
 	ar >> nFlag;
-	
+
 //sun: 8, // 8th Duel 061226 ma
 	SAFE_DELETE( g_WndMng.m_pWndPartyConfirm );
 
@@ -4554,7 +4554,7 @@ void CDPClient::OnDuelStart( CAr & ar )
 			{
 				g_pPlayer->m_nDuelState = 1;
 				str.Format( prj.GetText( TID_GAME_DUELSTART ), pTarget->GetName() );
-				g_WndMng.PutString( str, NULL, prj.GetTextColor( TID_GAME_DUELSTART ) );			
+				g_WndMng.PutString( str, NULL, prj.GetTextColor( TID_GAME_DUELSTART ) );
 			}
 			break;
 		case 2:
@@ -4606,7 +4606,7 @@ void CDPClient::OnDuelNo( CAr & ar )
 {
 	OBJID	idTarget;
 	ar >> idTarget;
-	
+
 	CMover *pTarget = prj.GetMover( idTarget );		// Pointer of the duel target
 	if( IsValidObj( pTarget ) )
 	{
@@ -4622,7 +4622,7 @@ void CDPClient::OnDuelCancel( CAr & ar )
 {
 	OBJID	idTarget;
 	ar >> idTarget;
-	
+
 	CMover *pMover1 = g_pPlayer;		// Duelist 1
 	CMover *pTarget = prj.GetMover( idTarget );		// Duelist 2
 	if( IsValidObj(pMover1) )
@@ -4641,7 +4641,7 @@ void CDPClient::OnDuelPartyRequest( CAr & ar )
 {
 	u_long uidSrc, uidDst;
 	ar >> uidSrc >> uidDst;
-	
+
 	// Request-type message boxes can come in multiple at once, regardless of my will.
 	// In this case, when closing the window in CWndDuelConfirm::OnChildNotify, use Destroy( TRUE )
 	// to destroy it completely from memory. Otherwise a leak remains, or it crashes on ALT+ENTER, ALT+TAB.
@@ -4655,8 +4655,8 @@ void CDPClient::OnDuelPartyRequest( CAr & ar )
 		g_WndMng.m_pWndDuelConfirm->m_bDuelParty = TRUE;	// The window is shared.
 		g_WndMng.m_pWndDuelConfirm->Initialize();
 	}
-	
-	
+
+
 }
 
 // Duel start!
@@ -4704,7 +4704,7 @@ void CDPClient::OnDuelPartyStart( CAr & ar )
 	g_pPlayer->m_idparty = g_Party.m_uPartyId;
 	g_pPlayer->m_nDuel = 2;						// Also set g_pPlayer as having started the duel
 	g_pPlayer->m_idDuelParty = idDstParty;
-	
+
 	g_Party.m_idDuelParty = idDstParty;			// Also set it in g_pPlayer's party.
 
 	if( nFlag == 1 )
@@ -4712,7 +4712,7 @@ void CDPClient::OnDuelPartyStart( CAr & ar )
 		g_pPlayer->m_nDuelState = 1;
 		CString str;
 		str.Format( prj.GetText( TID_GAME_PDSTART ), szPartyName );
-		g_WndMng.PutString( str, NULL, prj.GetTextColor( TID_GAME_PDSTART ) );	
+		g_WndMng.PutString( str, NULL, prj.GetTextColor( TID_GAME_PDSTART ) );
 	}
 	else if( nFlag == 0 )
 	{
@@ -4725,11 +4725,11 @@ void CDPClient::OnDuelPartyNo( CAr & ar )
 {
 	OBJID	idTarget;
 	ar >> idTarget;
-	
+
 	CMover *pTarget = prj.GetMover( idTarget );		// Pointer of the duel target
 	if( IsValidObj( pTarget ) )
 	{
-		
+
 		CString str;
 		str.Format( prj.GetText(TID_GAME_DUELNO), pTarget->GetName() );
 		g_WndMng.PutString( str, NULL, prj.GetTextColor(TID_GAME_DUELNO) );
@@ -4785,7 +4785,7 @@ void CDPClient::OnDuelPartyResult( CAr & ar )
 	if( bWin )
 	{
 		g_WndMng.PutString( prj.GetText(TID_GAME_PDVICTORY), NULL, prj.GetTextColor(TID_GAME_PDVICTORY) );
-	} 
+	}
 	else
 	{
 		g_WndMng.PutString( prj.GetText(TID_GAME_PDLOSE), NULL, prj.GetTextColor(TID_GAME_PDLOSE) );
@@ -4804,7 +4804,7 @@ void CDPClient::OnPartyExpLevel( CAr & ar )
 		else
 			g_WndMng.PutString( prj.GetText(TID_GAME_PARTYLUP), NULL, prj.GetTextColor(TID_GAME_PARTYLUP) ); // "The party level has risen."
 	}
-	g_Party.m_nLevel = nLevel;	
+	g_Party.m_nLevel = nLevel;
 }
 
 void CDPClient::OnPartyChangeLeader( CAr  & ar )
@@ -4854,13 +4854,13 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 	case PARTY_LINKATTACK_MODE:
 		{
 			pSkillProp = prj.GetPartySkill( SKILL_INDEX( 5, ST_LINKATTACK ) );
-			
+
 			if( bOnOff )
-			{			
+			{
 				if( g_Party.IsLeader( g_pPlayer->m_idPlayer ) )
 				{
 					D3DXVECTOR3 v = g_pPlayer->GetPos();
-					
+
 					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, NULL_ID, D3DXVECTOR3(0,0,0), g_pPlayer->GetId() );	// Create sfx above the head.
 
 					if( pSfx )
@@ -4870,17 +4870,17 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 				{
 					u_long idPlayer = g_Party.GetPlayerId( 0 );
 					CMover* pMover = prj.GetUserByID( idPlayer );
-					
+
 					if( !IsValidObj(pMover) )
 						break;
-					
+
 					D3DXVECTOR3 v = pMover->GetPos();
-					
+
 					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pMover->GetId() );	// Create sfx above the head.
-					
+
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(0.8f, 0.8f, 0.8f) );
-					
+
 				}
 			}
 
@@ -4896,9 +4896,9 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 				if( g_Party.IsLeader( g_pPlayer->m_idPlayer ) )
 				{
 					D3DXVECTOR3 v = g_pPlayer->GetPos();
-					
+
 					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, NULL_ID, D3DXVECTOR3(0,0,0), g_pPlayer->GetId() );	// Create sfx above the head.
-					
+
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(0.7f, 0.7f, 0.7f) );
 				}
@@ -4906,14 +4906,14 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 				{
 					u_long idPlayer = g_Party.GetPlayerId( 0 );
 					CMover* pMover = prj.GetUserByID( idPlayer );
-					
+
 					if( !IsValidObj(pMover) )
 						break;
-					
+
 					D3DXVECTOR3 v = pMover->GetPos();
-					
+
 					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pMover->GetId() );	// Create sfx above the head.
-					
+
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(0.7f, 0.7f, 0.7f) );
 				}
@@ -4925,27 +4925,27 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 	case PARTY_STRETCHING_MODE:
 		{
 			pSkillProp = prj.GetPartySkill( SKILL_INDEX( 7, ST_STRETCHING ) );
-			
+
 			// If the members are sitting, create the SFX
 			for( int i = 0 ; i < g_Party.GetSizeofMember() ; i++ )
 			{
 				u_long idPlayer = g_Party.GetPlayerId( i );
 				CMover* pPlayerMover = prj.GetUserByID( idPlayer );
-				
+
 				if( !IsValidObj(pPlayerMover) )
 					continue;
 
 				if( pPlayerMover->m_pActMover->IsSit() )
 				{
 					D3DXVECTOR3 v = pPlayerMover->GetPos();
-					
+
 					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pPlayerMover->GetId() );	// Create sfx above the head.
-					
+
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(1.0f, 1.0f, 1.0f) );
 				}
 			}
-			
+
 			// If not sitting, send the sit message
 			// Created in CActionMover::ProcessState
 
@@ -4954,12 +4954,12 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 			if( bOnOff )
 			{
 				// When this message arrives, just make them sit
-				if( g_pPlayer->m_pActMover->IsStateFlag( OBJSTAF_SIT ) ) 
+				if( g_pPlayer->m_pActMover->IsStateFlag( OBJSTAF_SIT ) )
 				{	// When in the sitting state
 				}
 				else {														// When not in the sitting state
 					if( FALSE == g_pPlayer->m_pActMover->IsActJump() &&
-						FALSE == g_pPlayer->m_pActMover->IsActAttack() && 
+						FALSE == g_pPlayer->m_pActMover->IsActAttack() &&
 						FALSE == g_pPlayer->m_pActMover->IsActDamage() &&
 						FALSE == g_pPlayer->m_pActMover->IsAction() &&
 						!( g_pPlayer->m_dwReqFlag & REQ_USESKILL ) )
@@ -4982,7 +4982,7 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 					D3DXVECTOR3 v = g_pPlayer->GetPos();
 
 					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, g_pPlayer->GetId() );	// Create sfx above the head.
-					
+
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(1.0f, 1.0f, 1.0f) );
 				}
@@ -4990,14 +4990,14 @@ void CDPClient::OnSetPartyMode( CAr & ar )
 				{
 					u_long idPlayer = g_Party.GetPlayerId( 0 );
 					CMover* pMover = prj.GetUserByID( idPlayer );
-					
+
 					if( !IsValidObj(pMover) )
 						break;
-					
+
 					D3DXVECTOR3 v = pMover->GetPos();
-					
+
 					CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pMover->GetId() );	// Create sfx above the head.
-					
+
 					if( pSfx )
 						pSfx->SetScale( D3DXVECTOR3(1.0f, 1.0f, 1.0f) );
 				}
@@ -5057,9 +5057,9 @@ void CDPClient::OnPartyChangeExpMode( CAr & ar )
 void CDPClient::OnPartyChangeName( CAr & ar )
 {
 	BOOL	bNoName = FALSE;
-	TCHAR	sParty[33];		
+	TCHAR	sParty[33];
 	ar.ReadString( sParty, _countof( sParty ) );
-	
+
 	if( 0 != strlen( sParty ) )
 	{
 		if( 0 != strcmp( sParty, prj.GetText(TID_GAME_PARTY_NAME) ) )
@@ -5088,24 +5088,24 @@ void CDPClient::OnPartyChangeName( CAr & ar )
 	{
 		SAFE_DELETE( g_WndMng.m_pWndPartyChangeName );
 		g_WndMng.m_pWndPartyChangeName = new CWndPartyChangeName;
-		g_WndMng.m_pWndPartyChangeName->Initialize( );		
+		g_WndMng.m_pWndPartyChangeName->Initialize( );
 	}
-	
-	
+
+
 
 }
 
 void CDPClient::OnPartyChangeTroup( CAr & ar )
 {
 	BOOL	bNoName = FALSE;
-	TCHAR	sParty[33];		
+	TCHAR	sParty[33];
 	ar.ReadString( sParty, _countof( sParty ) );
 
 	g_Party.SetKind( PARTY_KIND_EXTEND );
 	g_WndMng.PutString( prj.GetText(TID_GAME_PARTYCHANGE), NULL, prj.GetTextColor(TID_GAME_PARTYCHANGE)); //Changed to an Advanced Party.
 
 	PlayMusic( BGM_IN_FITUP );
-	
+
 	if( 0 != strlen( sParty ) )
 	{
 		FLStrcpy( g_Party.m_sParty, _countof( g_Party.m_sParty ), sParty );
@@ -5130,7 +5130,7 @@ void CDPClient::OnSetPartyMemberParam( CAr & ar )
 				int i	= g_Party.FindMember( idMember );
 				if( i >= 0 )
 					g_Party.m_aMember[i].m_bRemove	= (BOOL)nVal;
-				
+
 				if( nVal == 1 && i == 0 )
 				{
 					bool fRemoveParty	= true;
@@ -5162,15 +5162,15 @@ void CDPClient::OnPartySkillCall( OBJID objid, CAr & ar )
 {
 	D3DXVECTOR3	vLeader;
 	ar >> vLeader;
-	
+
 	CMover *pMover = CMover::GetActiveMover();
 	if( IsInvalidObj(pMover) )	return;
-	
+
 	D3DXVECTOR3 v = pMover->GetPos();
 	v.y += pMover->m_pModel->GetMaxHeight();;
 
 	SkillProp* pSkillProp = prj.GetPartySkill( SKILL_INDEX( 1, ST_CALL ) );
-	
+
 	if( g_Party.IsLeader( g_pPlayer->m_idPlayer ) )
 	{
 		/*
@@ -5185,7 +5185,7 @@ void CDPClient::OnPartySkillCall( OBJID objid, CAr & ar )
 			#define ST_GIFTBOX                         9
 		 */
 		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj2, v, objid );	// Create sfx above the head.
-	
+
 		if( pSfx )
 			pSfx->SetScale( D3DXVECTOR3(1.1f, 1.1f, 1.1f) );
 	}
@@ -5194,17 +5194,17 @@ void CDPClient::OnPartySkillCall( OBJID objid, CAr & ar )
 		// Show the leader's head marker
 		u_long idPlayer      = g_Party.GetPlayerId( 0 );
 		CMover* pLeaderMover = prj.GetUserByID( idPlayer );
-		
+
 		if( IsValidObj(pLeaderMover) )
 		{
 			D3DXVECTOR3 v = pLeaderMover->GetPos();
-			
+
 			CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj2, v, pLeaderMover->GetId() );	// Create sfx above the head.
-			
+
 			if( pSfx )
 				pSfx->SetScale( D3DXVECTOR3(1.1f, 1.1f, 1.1f) );
 		}
-		
+
 		// Show the member marker
 		CSfx *pSfx2 = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, objid );	// Create sfx above the head.
 		if( pSfx2 )
@@ -5225,17 +5225,17 @@ void CDPClient::OnPartySkillBlitz( CAr & ar )
 {
 	OBJID idTarget;
 	ar >> idTarget;
-	
+
 	CMover *pTarget = prj.GetMover( idTarget );
 	if( IsInvalidObj(pTarget) )	return;
-	
+
 	D3DXVECTOR3 v = pTarget->GetPos();
 	v.y += pTarget->m_pModel->GetMaxHeight();;
-	
+
 	OBJID tagetID= pTarget->GetId();
 
 	SkillProp* pSkillProp = prj.GetPartySkill( SKILL_INDEX( 2, ST_BLITZ ) );
-	
+
 	CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, NULL_ID, D3DXVECTOR3(0,0,0), tagetID );	// Create sfx above the head.
 
 	if( pSfx )
@@ -5249,7 +5249,7 @@ void CDPClient::OnPartySkillRetreat( OBJID objid )
 	if( IsInvalidObj(pMover) )	return;
 
 	SkillProp* pSkillProp = prj.GetPartySkill( SKILL_INDEX( 3, ST_RETREAT ) );
-	
+
 	for( int i = 0 ; i < g_Party.GetSizeofMember() ; i++ )
 	{
 		u_long idPlayer = g_Party.GetPlayerId( i );
@@ -5259,7 +5259,7 @@ void CDPClient::OnPartySkillRetreat( OBJID objid )
 			continue;
 
 		D3DXVECTOR3 v = pPlayerMover->GetPos();
-		
+
 		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pPlayerMover->GetId() );	// Create sfx above the head.
 
 		if( pSfx )
@@ -5275,18 +5275,18 @@ void CDPClient::OnPartySkillSphereCircle( OBJID objid )
 
 
 	CMover *pTarget = prj.GetMover( objid );
-	
+
 	if( IsInvalidObj(pTarget) )	return;
 
 	D3DXVECTOR3 v = pTarget->GetPos();
-	
+
 	SkillProp* pSkillProp = prj.GetPartySkill( SKILL_INDEX( 4, ST_SPHERECIRCLE ) );
-	
+
 	CMover* pLeader	= g_Party.GetLeader();
 	if( IsValidObj( (CObj*)pLeader ) )
 	{
 		CSfx *pSfx = CreateSfx( g_Neuz.m_pd3dDevice, pSkillProp->dwSfxObj, v, pLeader->GetId(), D3DXVECTOR3(0,0,0) );	// Create sfx above the head.
-		
+
 		if( pSfx )
 			pSfx->SetScale( D3DXVECTOR3(1.0f, 1.0f, 1.0f) );
 	}
@@ -5315,7 +5315,7 @@ void CDPClient::OnSeasonEffect( CAr & ar )
 	if( pWorld == NULL ) {
 		return;
 	}
-	
+
 	if( _tcslen( szEffectTitle ) > 0 ) {
 		TCHAR lpszTitle[512] = { 0, };
 
@@ -5378,7 +5378,7 @@ static	\
 	str.Format( "[%s] %s", lpName, lpString );
 	g_WndMng.PutString( str, NULL, 0xff99cc00, CHATSTY_PARTY );
 
-	if( IsValidObj( pMover ) ) 
+	if( IsValidObj( pMover ) )
 	{
 		if( strlen( lpString ) )
 			g_DialogMsg.AddMessage( pMover, lpString, 0xfffffff, CHAT_PARTY );
@@ -5396,7 +5396,7 @@ void CDPClient::OnSMMode( CAr & ar )
 	DWORD dwTime;
 	ar >> nType;
 	ar >> dwTime;
-	
+
 	if( nType < 0 || SM_MAX <= nType )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%d" ), nType );
@@ -5419,7 +5419,7 @@ void CDPClient::OnSMMode( CAr & ar )
 			( (CWndBank*)pWndBase )->ReSetBank();
 		}
 	}
-	
+
 	if( nType == SM_RESIST_ATTACK_LEFT || nType == SM_RESIST_ATTACK_RIGHT )
 	{
 		BYTE nfind = 0;
@@ -5427,7 +5427,7 @@ void CDPClient::OnSMMode( CAr & ar )
 			nfind = g_pPlayer->m_nAttackResistLeft;
 		else
 			nfind = g_pPlayer->m_nAttackResistRight;
-		
+
 		switch( nfind )
 		{
 		case SAI79::FIRE:
@@ -5488,7 +5488,7 @@ void CDPClient::OnSMModeAll( CAr & ar )
 			int *p = NULL;
 			*p = 1;
 		}
-		
+
 		if( g_pPlayer == NULL )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "Player NULL" ) );
@@ -5609,7 +5609,7 @@ void CDPClient::OnResistSMMode( CAr & ar )
 		g_AddSMMode.dwSMItemID[SM_RESIST_ATTACK_RIGHT] = ITEM_INDEX( 10281, II_CHR_SYS_SCR_EARTHYSTONE );
 		break;
 	}
-	
+
 	switch( g_pPlayer->m_nDefenseResist )
 	{
 	case SAI79::FIRE:
@@ -5651,7 +5651,7 @@ void CDPClient::OnCommercialElem( CAr & ar )
 		{
 			pItemElem->m_nResistSMItemId = nSmItemId;
 		}
-	}	
+	}
 
 }
 
@@ -5922,7 +5922,7 @@ void CDPClient::OnRemoveAttributeResult( CAr & ar )
 
 	CWndRemoveAttribute* pWndRemoveAttribute = (CWndRemoveAttribute*)g_WndMng.GetWndBase( APP_REMOVE_ATTRIBUTE );
 	if(pWndRemoveAttribute != NULL)
-		pWndRemoveAttribute->ReceiveResult(bSuccess);	
+		pWndRemoveAttribute->ReceiveResult(bSuccess);
 }
 
 void CDPClient::OnGameRate( CAr & ar )
@@ -6081,7 +6081,7 @@ void CDPClient::OnGameRate( CAr & ar )
 
 	if( bMessage )
 	{
-		g_WndMng.PutString( chMessage, NULL, 0xffff0000, CHATSTY_GENERAL );		
+		g_WndMng.PutString( chMessage, NULL, 0xffff0000, CHATSTY_GENERAL );
 	}
 }
 
@@ -6095,12 +6095,12 @@ void CDPClient::OnMonsterProp( CAr & ar )
 	int		nExp;
 	int		nItemDrop;
 	int		nPenya;
-	
+
 	int		nMonsterPropSize;
-	
+
 	prj.m_nAddMonsterPropSize = 0;
 	prj.m_nRemoveMonsterPropSize = 0;
-	
+
 	ar >> nMonsterPropSize;
 	for( int i = 0 ; i < nMonsterPropSize ; ++i )
 	{
@@ -6111,7 +6111,7 @@ void CDPClient::OnMonsterProp( CAr & ar )
 		ar >> nExp;
 		ar >> nItemDrop;
 		ar >> nPenya;
-		
+
 		MoverProp* pMoverProp	= NULL;
 		pMoverProp	= prj.GetMoverProp( szMonsterName );
 		if( pMoverProp )
@@ -6123,7 +6123,7 @@ void CDPClient::OnMonsterProp( CAr & ar )
 			pMoverProp->m_fItemDrop_Rate = (float)nItemDrop / 100.0f;
 			pMoverProp->m_fPenya_Rate = (float)nPenya / 100.0f;
 			pMoverProp->m_bRate = TRUE;
-			
+
 			MONSTER_PROP MonsterProp;
 			FLStrcpy( MonsterProp.szMonsterName, _countof( MonsterProp.szMonsterName ), szMonsterName );
 			MonsterProp.nHitPoint = nHitPoint;
@@ -6134,8 +6134,8 @@ void CDPClient::OnMonsterProp( CAr & ar )
 			MonsterProp.nPenya = nPenya;
 			prj.AddMonsterProp( MonsterProp );
 		}
-	} 
-	
+	}
+
 	int	nRemovePropSize;
 	ar >> nRemovePropSize;
 	for( int i = 0 ; i < nRemovePropSize ; ++i )
@@ -6176,11 +6176,11 @@ void CDPClient::OnChangeFace( CAr & ar )
 {
 	u_long uidPlayer;
 	DWORD dwFace;
-	
+
 	ar >> uidPlayer >> dwFace;
 
 	CMover* pMover = prj.GetUserByID( uidPlayer );
-	
+
 	if( IsValidObj( pMover ) )
 	{
 		pMover->m_dwHeadMesh = dwFace;
@@ -6192,39 +6192,39 @@ void CDPClient::OnChangeFace( CAr & ar )
 				pWndInventory->UpdateParts();
 			}
 
-			CMover::UpdateParts( pMover->GetSex(), 
-				pMover->m_dwSkinSet, 
-				pMover->m_dwFace, 
-				pMover->m_dwHairMesh, 
-				pMover->m_dwHeadMesh, 
-				pMover->m_aEquipInfo, 
-				(CModelObject*)pMover->m_pModel, 
-				&pMover->m_Inventory );		
-			CMover::UpdateParts( pMover->GetSex(), 
-				pMover->m_dwSkinSet, 
-				pMover->m_dwFace, 
-				pMover->m_dwHairMesh, 
-				pMover->m_dwHeadMesh, 
-				pMover->m_aEquipInfo, 
-				g_pBipedMesh, 
-				&pMover->m_Inventory );		
-		
-		
+			CMover::UpdateParts( pMover->GetSex(),
+				pMover->m_dwSkinSet,
+				pMover->m_dwFace,
+				pMover->m_dwHairMesh,
+				pMover->m_dwHeadMesh,
+				pMover->m_aEquipInfo,
+				(CModelObject*)pMover->m_pModel,
+				&pMover->m_Inventory );
+			CMover::UpdateParts( pMover->GetSex(),
+				pMover->m_dwSkinSet,
+				pMover->m_dwFace,
+				pMover->m_dwHairMesh,
+				pMover->m_dwHeadMesh,
+				pMover->m_aEquipInfo,
+				g_pBipedMesh,
+				&pMover->m_Inventory );
+
+
 			// sun: 8th hair shop related fixes and plastic surgery feature added.
 		}
 		else
 		{
-			CMover::UpdateParts( pMover->GetSex(), 
-								 pMover->m_dwSkinSet, 
-								 pMover->m_dwFace, 
-								 pMover->m_dwHairMesh, 
-								 pMover->m_dwHeadMesh, 
-								 pMover->m_aEquipInfo, 
-								 (CModelObject*)pMover->m_pModel, 
-								 NULL );		
+			CMover::UpdateParts( pMover->GetSex(),
+								 pMover->m_dwSkinSet,
+								 pMover->m_dwFace,
+								 pMover->m_dwHairMesh,
+								 pMover->m_dwHeadMesh,
+								 pMover->m_aEquipInfo,
+								 (CModelObject*)pMover->m_pModel,
+								 NULL );
 		}
 
-	}		
+	}
 }
 
 void CDPClient::OnQuestTextTime( CAr & ar )
@@ -6236,7 +6236,7 @@ void CDPClient::OnQuestTextTime( CAr & ar )
 	ar >> bFlag;
 	ar >> nState;
 	ar >> dwTime;
-	
+
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 
 	if( pWndWorld )
@@ -6330,23 +6330,23 @@ void CDPClient::OnGCInWindow( CAr& ar )
 	DWORD dwRequestPenya;	// Own guild prize amount
 	DWORD dwMinPenya;		// Minimum Penya
 	ar >> nPrizePenya >> dwRequestPenya >> dwMinPenya ;
-	
+
 	if( g_GuildCombatMng.m_nState != CGuildCombat::CLOSE_STATE )
 	{
 		g_WndMng.OpenMessageBox( prj.GetText( TID_GAME_GUILDCOMBAT_REQUESTEND ) );
 		return;
 	}
-	
+
 	SAFE_DELETE(g_WndMng.m_pWndGuildCombatOffer);
 //sun: 11, 1-on-1 guild war
 	g_WndMng.m_pWndGuildCombatOffer = new CWndGuildCombat1to1Offer(0);
 
 	if( g_WndMng.m_pWndGuildCombatOffer )
 	{
-		g_WndMng.m_pWndGuildCombatOffer->Initialize( NULL );				
+		g_WndMng.m_pWndGuildCombatOffer->Initialize( NULL );
 
 		g_WndMng.m_pWndGuildCombatOffer->SetMinGold( dwMinPenya );
-		
+
 		if( dwRequestPenya == 0 )
 		{
 			g_WndMng.m_pWndGuildCombatOffer->SetReqGold(dwRequestPenya);
@@ -6357,7 +6357,7 @@ void CDPClient::OnGCInWindow( CAr& ar )
 		{
 			g_WndMng.m_pWndGuildCombatOffer->SetReqGold(dwRequestPenya);
 			g_WndMng.m_pWndGuildCombatOffer->SetBackupGold( dwRequestPenya );
-			g_WndMng.m_pWndGuildCombatOffer->SetGold( dwRequestPenya );			
+			g_WndMng.m_pWndGuildCombatOffer->SetGold( dwRequestPenya );
 		}
 
 		g_WndMng.m_pWndGuildCombatOffer->EnableAccept( TRUE );
@@ -6375,7 +6375,7 @@ void CDPClient::OnGCRequestStatus( CAr& ar )
 	ar >> tNext;
 	ar >> nPrizePenya;						// Total prize amount
 	ar >> nSize;
-	
+
 	SAFE_DELETE(g_WndMng.m_pWndGuildWarState);
 //sun: 11, 1-on-1 guild war
 	g_WndMng.m_pWndGuildWarState = new CWndGuildCombatState(0);
@@ -6385,7 +6385,7 @@ void CDPClient::OnGCRequestStatus( CAr& ar )
 		g_WndMng.m_pWndGuildWarState->Initialize();
 
 		g_WndMng.m_pWndGuildWarState->SetTime( tNext );
-		
+
 		int nRate = -1;
 		CGuild* pGuild = g_pPlayer->GetGuild();
 
@@ -6403,22 +6403,22 @@ void CDPClient::OnGCRequestStatus( CAr& ar )
 				}
 			}
 
-//			Show the participant count when forming the guild war participants			
+//			Show the participant count when forming the guild war participants
 			ar >> nSelect;
 //
 			g_WndMng.m_pWndGuildWarState->InsertGuild( strGuildName, "1", i+1, nSelect );
 		}
 
-		g_WndMng.m_pWndGuildWarState->SetRate( nRate );	
+		g_WndMng.m_pWndGuildWarState->SetRate( nRate );
 	}
 
 	ar >> dwRequstPenya;					// Amount My guild applied
 
 	if( g_WndMng.m_pWndGuildWarState )
 	{
-		g_WndMng.m_pWndGuildWarState->SetGold( dwRequstPenya );	
+		g_WndMng.m_pWndGuildWarState->SetGold( dwRequstPenya );
 		g_WndMng.m_pWndGuildWarState->SetTime( tNext );
-	}	
+	}
 }
 
 void CDPClient::OnGCSelectPlayer( CAr& ar )
@@ -6436,7 +6436,7 @@ void CDPClient::OnGCSelectPlayer( CAr& ar )
 	if( bRequestWar )
 	{
 		ar >> bWindow;			// Is it a message that opened a window?
-	
+
 		if( bWindow )
 		{
 			ar >> uidDefender;		// Defender
@@ -6445,10 +6445,10 @@ void CDPClient::OnGCSelectPlayer( CAr& ar )
 			g_WndMng.m_pWndGuildCombatSelection = new CWndGuildCombatSelection;
 			if( g_WndMng.m_pWndGuildCombatSelection )
 			{
-				g_WndMng.m_pWndGuildCombatSelection->Initialize( NULL );	
+				g_WndMng.m_pWndGuildCombatSelection->Initialize( NULL );
 				g_WndMng.m_pWndGuildCombatSelection->SetMemberSize(nMaxJoinMember, nMaxWarMember );
 			}
-			
+
 			for( int i = 0 ; i < nSize ; ++i )
 			{
 				ar >> uidPlayer;
@@ -6456,13 +6456,13 @@ void CDPClient::OnGCSelectPlayer( CAr& ar )
 				if( g_WndMng.m_pWndGuildCombatSelection )
 				{
 					g_WndMng.m_pWndGuildCombatSelection->AddCombatPlayer( uidPlayer );
-				}	
+				}
 			}
-			
+
 			if( g_WndMng.m_pWndGuildCombatSelection )
 			{
 				g_WndMng.m_pWndGuildCombatSelection->SetDefender( uidDefender );
-			}	
+			}
 		}
 		else
 		{
@@ -6501,7 +6501,7 @@ void CDPClient::OnGCGuildStatus( CAr & ar )
 
 	for( int i = 0  ; i < nSize ; ++i )
 	{
-		ar >> uidPlayer;	
+		ar >> uidPlayer;
 		ar >> nLife;
 
 		if( pWndWorld )
@@ -6509,7 +6509,7 @@ void CDPClient::OnGCGuildStatus( CAr & ar )
 			if( nJoinCount == i && nJoinCount != 0 )
 				pWndWorld->AddGuildStatus( uidPlayer, nLife, TRUE );
 			else
-				pWndWorld->AddGuildStatus( uidPlayer, nLife, FALSE );			
+				pWndWorld->AddGuildStatus( uidPlayer, nLife, FALSE );
 		}
 	}
 
@@ -6523,13 +6523,13 @@ void CDPClient::OnGCGuildPrecedence( CAr & ar )
 	int nSize;
 	char strGuildName[128];
 	int nGuildPoint;
-	
+
 	ar >> nSize;
 
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 	if( pWndWorld )
 		pWndWorld->ClearGuildPrecedence();
-	
+
 	for( int i = 0 ; i < nSize ; ++i )
 	{
 		BOOL bRecive;
@@ -6579,7 +6579,7 @@ void CDPClient::OnGCPlayerPrecedence( CAr & ar )
 	// Ranking must be sorted randomly
 	// Character id uidPlayer
 	// Character points nPoint
-	
+
 }
 
 void CDPClient::OnGCJoinWarWindow( CAr & ar )
@@ -6602,7 +6602,7 @@ void CDPClient::OnGCJoinWarWindow( CAr & ar )
 }
 void CDPClient::OnGCGetPenyaGuild( CAr & ar )
 {
-	int		nGetResult;			
+	int		nGetResult;
 	__int64	nGetPenya;
 	ar >> nGetResult;
 	ar >> nGetPenya;
@@ -6624,7 +6624,7 @@ void CDPClient::OnGCGetPenyaGuild( CAr & ar )
 		break;
 	case 2:		// Nothing to get
 		{
-			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_WINNER_NOT_GUILD) ); //Not the guild that won this week's guild war.	
+			g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_WINNER_NOT_GUILD) ); //Not the guild that won this week's guild war.
 		}
 		break;
 	case 3:		// There is something to get but overflow is possible, so handle separately
@@ -6647,7 +6647,7 @@ void CDPClient::OnGCGetPenyaGuild( CAr & ar )
 }
 void CDPClient::OnGCGetPenyaPlayer( CAr & ar )
 {
-	int		nGetResult;			
+	int		nGetResult;
 	__int64 nGetPenya;
 	ar >> nGetResult;
 	ar >> nGetPenya;
@@ -6668,7 +6668,7 @@ void CDPClient::OnGCGetPenyaPlayer( CAr & ar )
 	case 2:		// There is something to get but overflow is possible, so handle separately
 		{
 			__int64 nPenya = nGetPenya + (__int64)g_pPlayer->GetGold();
-			
+
 			if( nGetPenya > INT_MAX )
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_JACKPOT_LIMIT2) );
@@ -6677,7 +6677,7 @@ void CDPClient::OnGCGetPenyaPlayer( CAr & ar )
 			if( nPenya > INT_MAX )
 			{
 				g_WndMng.OpenMessageBox( prj.GetText(TID_GAME_GUILDCOMBAT_JACKPOT_LIMIT1) );
-			}				
+			}
 		}
 		break;
 	}
@@ -6686,7 +6686,7 @@ void CDPClient::OnGCDiagMessage( CAr & ar )
 {
 	char strMessage[512] = {0,};
 	ar.ReadString( strMessage, _countof( strMessage ) );
-	
+
 	SAFE_DELETE( g_WndMng.m_pWndGuildCombatInfoMessageBox2);
 	g_WndMng.m_pWndGuildCombatInfoMessageBox2 = new CGuildCombatInfoMessageBox2;
 
@@ -6704,7 +6704,7 @@ void CDPClient::OnGCTele( CAr & ar )
 	SAFE_DELETE( g_WndMng.m_pWndGuildCombatInfoMessageBox);
 //sun: 11, 1-on-1 guild war
 	g_WndMng.m_pWndGuildCombatInfoMessageBox = new CGuildCombatInfoMessageBox(0);
-	
+
 	if( g_WndMng.m_pWndGuildCombatInfoMessageBox )
 	{
 		g_WndMng.m_pWndGuildCombatInfoMessageBox->Initialize(&g_WndMng);
@@ -6737,7 +6737,7 @@ void CDPClient::OnGCWarPlayerList( CAr & ar )
 				pWndWorld->AddGCStatus( uidDefender, uidPlayer, nStatus );
 			}
 		}
-	}		
+	}
 }
 void CDPClient::OnIsRequest( CAr & ar )
 {
@@ -6755,7 +6755,7 @@ void CDPClient::OnGCLog( CAr & ar )
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 	SAFE_DELETE( g_WndMng.n_pWndGuildCombatResult );
 	g_WndMng.n_pWndGuildCombatResult = new CWndGuildCombatResult;
-		
+
 	if( pWndWorld && g_WndMng.n_pWndGuildCombatResult )
 	{
 		g_WndMng.n_pWndGuildCombatResult->Initialize();
@@ -6769,20 +6769,20 @@ void CDPClient::OnGCLog( CAr & ar )
 		int nPoint;
 		CString str, strTemp;
 		int nOldPoint = 0xffffffff;
-		
+
 
 		for(std::multimap<int, CString>::reverse_iterator i = mmapGuildRate.rbegin(); i != mmapGuildRate.rend(); ++i )
 		{
 			nPoint  = i->first;
 			str		= i->second;
-			
+
 			if( nOldPoint != nPoint )
 				nRate++;
 
-			
+
 			char szBuf[MAX_NAME] = { 0 };
 			GetStrCut( str, szBuf, 10 );
-			
+
 			if( 10 <= GetStrLen(str) )
 			{
 				FLStrcat( szBuf, _countof( szBuf ), "..." );
@@ -6790,20 +6790,20 @@ void CDPClient::OnGCLog( CAr & ar )
 			else
 			{
 				FLStrcpy( szBuf, _countof( szBuf ), str );
-			}						
+			}
 
 			if( nOldPoint != nPoint )
 			{
 				if( nRate == 1 )
 					strTemp.Format( "%2d   %s\t(%d) WINNER", nRate, szBuf, nPoint );
 				else
-					strTemp.Format( "%2d   %s\t(%d)", nRate, szBuf, nPoint );				
+					strTemp.Format( "%2d   %s\t(%d)", nRate, szBuf, nPoint );
 			}
 			else
-			{					
+			{
 				strTemp.Format( "%s   %s\t(%d)", "  ", szBuf, nPoint );
 			}
-			
+
 			g_WndMng.n_pWndGuildCombatResult->InsertGuildRate( strTemp );
 
 			nOldPoint = nPoint;
@@ -6816,10 +6816,10 @@ void CDPClient::OnGCLog( CAr & ar )
 
 		std::multimap<int, u_long> mmapPersonRate = pWndWorld->m_mmapGuildCombat_PlayerPrecedence;
 		for(std::multimap<int, u_long>::reverse_iterator j = mmapPersonRate.rbegin(); j != mmapPersonRate.rend(); ++j )
-		{ 
+		{
 			nPoint			= j->first;
-			uiPlayer		= j->second;	
-			
+			uiPlayer		= j->second;
+
 			if( nOldPoint != nPoint )
 				nRate++;
 
@@ -6827,9 +6827,9 @@ void CDPClient::OnGCLog( CAr & ar )
 			str		= CPlayerDataCenter::GetInstance()->GetPlayerString( uiPlayer );
 
 			char szBuf[MAX_NAME] = { 0 };
-				
+
 			GetStrCut( str, szBuf, 10 );
-			
+
 			if( 10 <= GetStrLen(str) )
 			{
 				FLStrcat( szBuf, _countof( szBuf ), "..." );
@@ -6837,23 +6837,23 @@ void CDPClient::OnGCLog( CAr & ar )
 			else
 			{
 				FLStrcpy( szBuf, _countof( szBuf ), str );
-			}			
+			}
 
 			if( nOldPoint != nPoint )
 			{
 				if( uiPlayer == g_GuildCombatMng.m_uBestPlayer)
 					strTemp.Format( "%2d   %s\t(%d) MVP", nRate, szBuf, nPoint );
 				else
-					strTemp.Format( "%2d   %s\t(%d)", nRate, szBuf, nPoint );				
+					strTemp.Format( "%2d   %s\t(%d)", nRate, szBuf, nPoint );
 			}
 			else
-			{					
+			{
 				strTemp.Format( "%s   %s\t(%d)", "  ", szBuf, nPoint );
 			}
-			
+
 			g_WndMng.n_pWndGuildCombatResult->InsertPersonRate( strTemp );
 
-			nOldPoint = nPoint;			
+			nOldPoint = nPoint;
 		}
 
 		CString strAtk, strDef;
@@ -6880,7 +6880,7 @@ void CDPClient::OnGCLog( CAr & ar )
 
 			BOOL bAtkMaster = pGuildAtk->IsMaster( GCGetPoint.uidPlayerAttack );
 			BOOL bDefMaster = pGuildDef->IsMaster( GCGetPoint.uidPlayerDefence );
-			
+
 			if( bAtkMaster && bDefMaster )
 			{
 				strGuild1 = prj.GetText(TID_GAME_GC_LOG_MASTER);
@@ -6913,7 +6913,7 @@ void CDPClient::OnGCLog( CAr & ar )
 			{
 				strGuild2 = prj.GetText(TID_GAME_GC_LOG_DEFENDER);
 			}
-			
+
 			CString szTempGuild;
 			szTempGuild.Format( prj.GetText(TID_GAME_GC_LOG_GUILD), pGuildAtk->m_szGuild );
 			CString szTempPoint;
@@ -6922,38 +6922,38 @@ void CDPClient::OnGCLog( CAr & ar )
 			szTempGuildDef.Format( prj.GetText(TID_GAME_GC_LOG_GUILD), pGuildDef->m_szGuild );
 			CString szTempAttack;
 			szTempAttack = prj.GetText(TID_GAME_ATTACK);
-			
+
 			if( GCGetPoint.uidPlayerAttack == g_pPlayer->m_idPlayer )
 			{
-				strTemp.Format( "#cff009c00%s %s %s%s#nc %s ¡æ %s %s %s", 
+				strTemp.Format( "#cff009c00%s %s %s%s#nc %s ¡æ %s %s %s",
 					szTempGuild.GetString(), strGuild1.GetString(), strAtk.GetString(), szTempPoint.GetString(), szTempAttack.GetString(), szTempGuildDef.GetString(), strGuild2.GetString(), strDef.GetString() );
 			}
 			else
 			{
 				if( pPlayerGuild && pPlayerGuild->GetGuildId() == GCGetPoint.uidGuildAttack )
 				{
-					strTemp.Format( "#cff009c00%s %s %s%s#nc %s ¡æ %s %s %s", 
+					strTemp.Format( "#cff009c00%s %s %s%s#nc %s ¡æ %s %s %s",
 						szTempGuild.GetString(), strGuild1.GetString(), strAtk.GetString(), szTempPoint.GetString(), szTempAttack.GetString(), szTempGuildDef.GetString(), strGuild2.GetString(), strDef.GetString() );
 				}
 				else
 				if( pPlayerGuild && pPlayerGuild->GetGuildId() == GCGetPoint.uidGuildDefence )
 				{
-					strTemp.Format( "%s %s %s%s %s ¡æ #cff9c0000%s %s %s#nc", 
+					strTemp.Format( "%s %s %s%s %s ¡æ #cff9c0000%s %s %s#nc",
 						szTempGuild.GetString(), strGuild1.GetString(), strAtk.GetString(), szTempPoint.GetString(), szTempAttack.GetString(), szTempGuildDef.GetString(), strGuild2.GetString(), strDef.GetString() );
 				}
 				else
 				{
-					strTemp.Format( "%s %s %s%s %s ¡æ %s %s %s", 
+					strTemp.Format( "%s %s %s%s %s ¡æ %s %s %s",
 						szTempGuild.GetString(), strGuild1.GetString(), strAtk.GetString(), szTempPoint.GetString(), szTempAttack.GetString(), szTempGuildDef.GetString(), strGuild2.GetString(), strDef.GetString() );
 				}
 			}
 			strTemp += "\n";
-			
+
 			g_WndMng.n_pWndGuildCombatResult->InsertLog( strTemp );
 
 			strTemp.Empty();
 			strTemp += prj.GetText(TID_GAME_GC_LOG1);
-			
+
 			if( GCGetPoint.bMaster )
 			{
 				strTemp += ", ";
@@ -6974,11 +6974,11 @@ void CDPClient::OnGCLog( CAr & ar )
 				strTemp += ", ";
 				strTemp += prj.GetText(TID_GAME_GC_LOG5);
 			}
-			
+
 				strTemp2.Format( "< %s >", 	strTemp.GetString() );
 
 			strTemp2+="\n";
-			
+
 			g_WndMng.n_pWndGuildCombatResult->InsertLog( strTemp2 );
 			g_WndMng.n_pWndGuildCombatResult->InsertLog( "\r\n" );
 		}
@@ -7000,17 +7000,17 @@ void CDPClient::OnGCLogRealTime( CAr & ar )
 	ar >>GCGetPoint.bMaster;				// +1 if master
 	ar >>GCGetPoint.bDefender;				// Defender +1
 	ar >>GCGetPoint.bLastLife;				// +1 on the last life
-	
+
 	CString strAtk, strDef;
 	CString strGuild1, strGuild2;
 	CString strTemp2;
 
 	CGuild* pGuildAtk = g_GuildMng.GetGuild( GCGetPoint.uidGuildAttack );
 	CGuild* pGuildDef = g_GuildMng.GetGuild( GCGetPoint.uidGuildDefence );
-	
+
 	BOOL bAtkMaster = pGuildAtk->IsMaster( GCGetPoint.uidPlayerAttack );
 	BOOL bDefMaster = pGuildDef->IsMaster( GCGetPoint.uidPlayerDefence );
-				
+
 	if( bAtkMaster && bDefMaster )
 	{
 		strGuild1 = prj.GetText(TID_GAME_GC_LOG_MASTER);
@@ -7034,15 +7034,15 @@ void CDPClient::OnGCLogRealTime( CAr & ar )
 		strGuild1 = "";
 		strGuild2 = "";
 	}
-	
+
 	strAtk.Format( prj.GetText(TID_GAME_GC_FROM3), szAttacker );
 	strDef.Format( prj.GetText(TID_GAME_GC_FROM4), szDefender );
-	
+
 	if( GCGetPoint.bDefender )
 	{
 		strGuild2 = prj.GetText(TID_GAME_GC_LOG_DEFENDER);
 	}
-	
+
 	CString szTempGuild;
 	szTempGuild.Format( prj.GetText(TID_GAME_GC_LOG_GUILD), pGuildAtk->m_szGuild );
 	CString szTempPoint;
@@ -7059,7 +7059,7 @@ void CDPClient::OnGCLogRealTime( CAr & ar )
 		FLSPrintf( szChat, _countof( szChat ), "[%s][%s] has killed [%s][%s] and has gained %d points.", pGuildAtk->m_szGuild, szAttacker, pGuildDef->m_szGuild, szDefender, GCGetPoint.nPoint );
 	}
 	else
-	{	
+	{
 		FLSPrintf( szChat, _countof( szChat ), "%s %s %s %s %s %s %s", szTempGuild.GetString(), strGuild1.GetString(), strAtk.GetString(), szTempGuildDef.GetString(), strGuild2.GetString(), strDef.GetString(), szTempPoint.GetString()) ;
 	}
 
@@ -7073,8 +7073,8 @@ void CDPClient::OnGCPlayerPoint( CAr & ar )
 	ar >> uSize;
 
 	SAFE_DELETE( g_WndMng.m_pWndGuildCombatRanking );
-	g_WndMng.m_pWndGuildCombatRanking = new CWndGuildCombatRank_Person;	
-	
+	g_WndMng.m_pWndGuildCombatRanking = new CWndGuildCombatRank_Person;
+
 	if( g_WndMng.m_pWndGuildCombatRanking )
 	{
 		g_WndMng.m_pWndGuildCombatRanking->Initialize();
@@ -7121,7 +7121,7 @@ void CDPClient::OnGuildCombatState( CAr & ar )
 	if( g_GuildCombatMng.m_nGCState == CGuildCombat::NOTENTER_COUNT_STATE )
 	{
 		CGuild* pGuild	= g_pPlayer->GetGuild();
-		if( pGuild && g_GuildCombatMng.IsRequest() )	
+		if( pGuild && g_GuildCombatMng.IsRequest() )
 		{
 			if( pGuild->IsMaster( g_pPlayer->m_idPlayer ) )
 			{
@@ -7129,7 +7129,7 @@ void CDPClient::OnGuildCombatState( CAr & ar )
 			}
 		}
 	}
-	
+
 
 	CWorld* pWorld = g_pPlayer->GetWorld();
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
@@ -7143,22 +7143,22 @@ void CDPClient::OnGuildCombatState( CAr & ar )
 			CD3DFont* pOldFont = g_Neuz.m_2DRender.GetFont();
 			g_Neuz.m_2DRender.SetFont( CWndBase::m_Theme.m_pFontText );
 			g_WndMng.PutString( prj.GetText(TID_GAME_GUILDCOMBAT_MAINTENANCE2), NULL, 0xffffffff );
-			g_Neuz.m_2DRender.SetFont( pOldFont );			
+			g_Neuz.m_2DRender.SetFont( pOldFont );
 		}
-			
+
 		// Battle start
 		if( g_GuildCombatMng.m_nState == CGuildCombat::WAR_STATE &&
 			g_GuildCombatMng.m_nGCState == CGuildCombat::WAR_WAR_STATE )
 		{
 			PlayMusic( BGM_BA_CRISIS, 0 );
-			g_Caption1.AddCaption( prj.GetText(TID_GAME_GUILDCOMBAT_WAR), pWndWorld->m_pFontAPITitle );			
+			g_Caption1.AddCaption( prj.GetText(TID_GAME_GUILDCOMBAT_WAR), pWndWorld->m_pFontAPITitle );
 		}
 
 		// Battle end
 		if( g_GuildCombatMng.m_nState == CGuildCombat::COMPLET_CLOSE_STATE &&
 			g_GuildCombatMng.m_nGCState == CGuildCombat::WAR_CLOSE_STATE )
 		{
-			g_Caption1.AddCaption( prj.GetText(TID_GAME_GUILDCOMBAT_WAR_END), pWndWorld->m_pFontAPITitle );			
+			g_Caption1.AddCaption( prj.GetText(TID_GAME_GUILDCOMBAT_WAR_END), pWndWorld->m_pFontAPITitle );
 		}
 
 		// Waiting for guild war to end
@@ -7167,7 +7167,7 @@ void CDPClient::OnGuildCombatState( CAr & ar )
 		{
 			g_GuildCombatMng.m_bRequest = FALSE;
 		}
-		
+
 		// Return point
 		if( g_GuildCombatMng.m_nState == CGuildCombat::CLOSE_STATE &&
 			g_GuildCombatMng.m_nGCState == CGuildCombat::WAR_TELEPORT_STATE )
@@ -7184,16 +7184,16 @@ void CDPClient::OnGuildCombatNextTimeState( CAr & ar )
 {
 	DWORD dwTime, dwGuildCombatState;
 	ar >> dwTime >> dwGuildCombatState;
-	
+
 	CWorld* pWorld = g_pPlayer->GetWorld();
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-	
+
 	if( pWorld == NULL || pWndWorld == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "No World" ) );
 		return;
 	}
-	
+
 	{
 		BOOL bTimeSet = FALSE;
 		switch( dwGuildCombatState )
@@ -7203,7 +7203,7 @@ void CDPClient::OnGuildCombatNextTimeState( CAr & ar )
 					if( pWorld->GetID() == WI_WORLD_GUILDWAR )
 					{
 						bTimeSet = TRUE;
-						FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_MAINTENANCE) );			
+						FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_MAINTENANCE) );
 					}
 				}
 				break;
@@ -7212,7 +7212,7 @@ void CDPClient::OnGuildCombatNextTimeState( CAr & ar )
 					if( pWorld->GetID() == WI_WORLD_GUILDWAR )
 					{
 						bTimeSet = TRUE;
-						FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_WAR_END) );			
+						FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_WAR_END) );
 					}
 				}
 				break;
@@ -7221,7 +7221,7 @@ void CDPClient::OnGuildCombatNextTimeState( CAr & ar )
 					if( pWorld->GetID() == WI_WORLD_GUILDWAR )
 					{
 						bTimeSet = TRUE;
-						FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_EXIT_MSG) );			
+						FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_EXIT_MSG) );
 					}
 				}
 				break;
@@ -7232,11 +7232,11 @@ void CDPClient::OnGuildCombatNextTimeState( CAr & ar )
 
 					CGuild* pGuild = g_pPlayer->GetGuild();
 					CGuildMember* pGuildMemberl;
-					
+
 					if( pGuild && g_GuildCombatMng.IsRequest() )
 					{
 						pGuildMemberl = pGuild->GetMember( g_pPlayer->m_idPlayer );
-						
+
 						if( pGuildMemberl && (pGuildMemberl->m_nMemberLv == GUD_MASTER || pGuildMemberl->m_nMemberLv == GUD_KINGPIN) )
 						{
 							bTimeSet = TRUE;
@@ -7258,18 +7258,18 @@ void CDPClient::OnGuildCombatEnterTime( CAr & ar )
 {
 	DWORD dwEnterTime;
 	ar >> dwEnterTime;
-	
+
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-	
+
 	if( pWndWorld && g_GuildCombatMng.IsRequest())
 	{
 		pWndWorld->m_dwGuildCombatTime = GetTickCount() + dwEnterTime;
-		
+
 		FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_JOIN_LIMIT_TIME) );
-		
-		g_WndMng.PutString( prj.GetText(TID_GAME_GUILDCOMBAT_JOIN_NOW), NULL, 0xffffffff );	
+
+		g_WndMng.PutString( prj.GetText(TID_GAME_GUILDCOMBAT_JOIN_NOW), NULL, 0xffffffff );
 	}
-	
+
 }
 void CDPClient::OnGCWinGuild( CAr & ar )
 {
@@ -7341,7 +7341,7 @@ void CDPClient::OnAddFriendReqest( CAr & ar )
 	ar >> nLeaderSex;
 	ar >> nLeaderJob;
 	ar.ReadString( szLeaderName, _countof( szLeaderName ) );
-	
+
 	/*
 	CWndFriendConFirm* pFriendConfirm=new CWndFriendConFirm;
 	pFriendConfirm->Initialize();
@@ -7358,7 +7358,7 @@ void CDPClient::OnAddFriendReqest( CAr & ar )
 	}
 
 	CWndBase* pWndBaseBuf = g_WndMng.GetWndBase( APP_FRIEND_CONFIRM );
-	
+
 	if( pWndBaseBuf )
 	{
 		SendBlock( 6, g_pPlayer->GetName(), szLeaderName );
@@ -7508,7 +7508,7 @@ void CDPClient::OnGetFriendState( CAr & ar )
 	//sun: 11, Messenger window improvement
 		CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 		if( pWndMessengerEx )
-			pWndMessengerEx->UpdateFriendList();	
+			pWndMessengerEx->UpdateFriendList();
 	}
 	for( int i = 0 ; i < nCountBlock ; ++i )
 	{
@@ -7521,7 +7521,7 @@ void CDPClient::OnGetFriendState( CAr & ar )
 	//sun: 11, Messenger window improvement
 		CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 		if( pWndMessengerEx )
-			pWndMessengerEx->UpdateFriendList();	
+			pWndMessengerEx->UpdateFriendList();
 	}
 }
 
@@ -7546,7 +7546,7 @@ void CDPClient::OnSetFriendState( CAr & ar )
 	//sun: 11, Messenger window improvement
 			CWndMessengerEx* pWndMessengerEx = (CWndMessengerEx*)g_WndMng.GetWndBase( APP_MESSENGER_ );
 			if( pWndMessengerEx )
-				pWndMessengerEx->UpdateFriendList();	
+				pWndMessengerEx->UpdateFriendList();
 		}
 	}
 }
@@ -7572,12 +7572,12 @@ void CDPClient::OnBlock( CAr & ar )
 	char szName[MAX_NAME] = {0,};
 	ar >> nGu;
 	ar.ReadString( szName, _countof( szName ) );
-	
+
 	CString szMessage;
 	if( nGu == 1 )
 	{
 		CWndMessage* pWndMessage =	g_WndMng.GetMessage( szName );
-		if( pWndMessage ) 
+		if( pWndMessage )
 		{
 			pWndMessage->Destroy();
 		}
@@ -7606,25 +7606,25 @@ void CDPClient::OnBlock( CAr & ar )
 	if( nGu == 5 )
 	{
 		// Already requested a trade
-		g_WndMng.PutString( prj.GetText( TID_GAME_YETTRADE ), NULL, prj.GetTextColor( TID_GAME_YETTRADE ) );		
+		g_WndMng.PutString( prj.GetText( TID_GAME_YETTRADE ), NULL, prj.GetTextColor( TID_GAME_YETTRADE ) );
 	}
 	else
 	if( nGu == 6 )
 	{
 		// Already requested to join as a friend
-		g_WndMng.PutString( prj.GetText( TID_GAME_YETFRIEND ), NULL, prj.GetTextColor( TID_GAME_YETFRIEND ) );		
+		g_WndMng.PutString( prj.GetText( TID_GAME_YETFRIEND ), NULL, prj.GetTextColor( TID_GAME_YETFRIEND ) );
 	}
 	else
 	if( nGu == 7 )
 	{
 		// Already requested to join a party
-		g_WndMng.PutString( prj.GetText( TID_GAME_YETPARTY ), NULL, prj.GetTextColor( TID_GAME_YETPARTY ) );		
+		g_WndMng.PutString( prj.GetText( TID_GAME_YETPARTY ), NULL, prj.GetTextColor( TID_GAME_YETPARTY ) );
 	}
 	else
 	if( nGu == 8 )
 	{
 		// Using the guild bank
-		g_WndMng.PutString( prj.GetText( TID_GAME_TRADELIMITPC ), NULL, prj.GetTextColor( TID_GAME_TRADELIMITPC ) );		
+		g_WndMng.PutString( prj.GetText( TID_GAME_TRADELIMITPC ), NULL, prj.GetTextColor( TID_GAME_TRADELIMITPC ) );
 	}
 }
 
@@ -7635,12 +7635,12 @@ void CDPClient::OnTagResult( CAr & ar )
 	// Result: 0 - Failure (when exceeding 20), 1 - Success
 	if( cbResult == 0 )
 	{
-		g_WndMng.PutString( prj.GetText( TID_GAME_MESSFULLNOTE ), NULL, prj.GetTextColor( TID_GAME_MESSFULLNOTE ) );	
+		g_WndMng.PutString( prj.GetText( TID_GAME_MESSFULLNOTE ), NULL, prj.GetTextColor( TID_GAME_MESSFULLNOTE ) );
 	}
 	else
 	if( cbResult == 1 )
 	{
-		g_WndMng.PutString( prj.GetText( TID_GAME_MESSSENTNOET ), NULL, prj.GetTextColor( TID_GAME_MESSSENTNOET ) );	
+		g_WndMng.PutString( prj.GetText( TID_GAME_MESSSENTNOET ), NULL, prj.GetTextColor( TID_GAME_MESSSENTNOET ) );
 	}
 }
 
@@ -7665,9 +7665,9 @@ void CDPClient::OnRemoveGuildQuest( CAr & ar )
 {
 	int nQuestId;
 	ar >> nQuestId;
-	
+
 	CMover* pPlayer;
-	
+
 	if(( pPlayer = CMover::GetActiveMover() ))
 	{
 		CGuild* pGuild	= pPlayer->GetGuild();
@@ -7685,7 +7685,7 @@ void CDPClient::OnSetQuest( OBJID objid, CAr & ar )
 
 	QUEST quest;
 	ar.Read( &quest, sizeof( quest ) );
-	
+
 	CString strTemp;
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( (CObj*)pMover ) && pMover->IsActiveMover() )
@@ -7715,7 +7715,7 @@ void CDPClient::OnSetQuest( OBJID objid, CAr & ar )
 				else
 				{
 					g_WndMng.PutString( GETTEXT( TID_QUEST_LIMIT_TIMEOUT ) );
-					g_WndMng.PutString( GETTEXT( TID_QUEST_FAILURE ) ); 
+					g_WndMng.PutString( GETTEXT( TID_QUEST_FAILURE ) );
 					SendRemoveQuest( quest.m_wId );
 				}
 			}
@@ -7733,7 +7733,7 @@ void CDPClient::OnSetQuest( OBJID objid, CAr & ar )
 					MoverProp* pMoverProp = prj.GetMoverProp( pQuestProp->m_nEndCondKillNPCIdx[ i ] );
 					strTemp.Format( GETTEXT( TID_QUEST_KILL_NPC ), pMoverProp->szName, quest.m_nKillNPCNum[ i ], pQuestProp->m_nEndCondKillNPCNum[ i ] );
 					g_WndMng.PutString( strTemp );
-				}		
+				}
 			}
 			// Talk
 			if( lpCurQuest->m_bDialog != quest.m_bDialog )
@@ -7757,7 +7757,7 @@ void CDPClient::OnSetQuest( OBJID objid, CAr & ar )
 			pMover->SetQuest( &quest );
 
 			if( pWndQuestDetail )
-				pWndQuestDetail->UpdateQuestText( quest.m_wId ); 
+				pWndQuestDetail->UpdateQuestText( quest.m_wId );
 
 			CWndQuestQuickInfo* pWndQuestQuickInfo = g_WndMng.m_pWndQuestQuickInfo;
 			if( pWndQuestQuickInfo )
@@ -7769,7 +7769,7 @@ void CDPClient::OnSetQuest( OBJID objid, CAr & ar )
 			QuestState* pQuestState = pQuestProp->m_questState[ quest.m_nState ];
 			if( quest.m_nState == 1 )
 				g_WndMng.PutDefinedString( TID_EVE_STARTJOB1, ""  );
-			else 
+			else
 			if( quest.m_nState == QS_END ) // VHOME
 			{
 				if( quest.m_wId != QUEST_INDEX( 142, QUEST_CREGUILD ) )
@@ -7817,7 +7817,7 @@ void CDPClient::OnGetDestObj( OBJID objid, CAr & ar )
 	FLOAT fRange = 0;
 	ar >> objidDest;
 	ar >> fRange;
-	
+
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( (CObj*)pMover ) )
 		pMover->SetDestObj( objidDest, fRange, FALSE );
@@ -7826,17 +7826,17 @@ void CDPClient::OnGetDestObj( OBJID objid, CAr & ar )
 //  void CDPClient::OnQueryGetPos( CAr & ar )
 //  	OBJID objid;
 //  	ar >> objid;
-//  
-// 
+//
+//
 //  void CDPClient::OnGetPos( OBJID objid, CAr & ar )
 //  	D3DXVECTOR3 vPos;
-//  	
+//
 //  	ar >> vPos >> fAngle;
-//  
-//  		
+//
+//
 
 // In response to a request for the wanted list
-void CDPClient::OnWantedName( CAr & ar )		
+void CDPClient::OnWantedName( CAr & ar )
 {
 	char szName[64];
 	ar.ReadString( szName, _countof( szName ) );
@@ -7855,7 +7855,7 @@ void CDPClient::OnWantedName( CAr & ar )
 }
 
 // In response to a request for the wanted list
-void CDPClient::OnWantedList( CAr & ar )		
+void CDPClient::OnWantedList( CAr & ar )
 {
 	int nCount;						// Number of list entries
 	long lTime;
@@ -7863,15 +7863,15 @@ void CDPClient::OnWantedList( CAr & ar )
 	WANTED_ENTRY	entry;
 
 	ar >> lTime;
-	ar >> nCount;	
-	
+	ar >> nCount;
+
 	FLASSERT( g_WndMng.m_pWanted == NULL );
 	g_WndMng.m_pWanted = new CWndWanted;
 
 	CWndWanted* pWndWanted	= g_WndMng.m_pWanted;
 
 	if( pWndWanted )
-	{		
+	{
 		pWndWanted->Init( (time_t)lTime );
 
 		for( int i=0; i<nCount; i++ )
@@ -7885,7 +7885,7 @@ void CDPClient::OnWantedList( CAr & ar )
 		}
 	}
 
-	g_WndMng.m_pWanted->Initialize( &g_WndMng, APP_WANTED );				
+	g_WndMng.m_pWanted->Initialize( &g_WndMng, APP_WANTED );
 }
 
 // Sender
@@ -7896,7 +7896,7 @@ void CDPClient::SendJoin( BYTE nSlot, DWORD dwWorldID, CMover* pMover, CRTMessen
 #endif //__FLYFF_INITPAGE_EXT
 
 	g_Neuz.m_idPlayer	=  pMover->m_idPlayer;
-	
+
 	BEFORESENDSOLE( ar, PACKETTYPE_JOIN, DPID_UNKNOWN );
 	ar << dwWorldID;
 	ar << pMover->m_idPlayer;
@@ -8038,7 +8038,7 @@ void CDPClient::SendRemoveItem( FLItemElem* pItemElem, int nNum )
 	BEFORESENDSOLE( ar, PACKETTYPE_REMOVEINVENITEM, DPID_UNKNOWN );
 	ar << pItemElem->m_dwObjId;
 	ar << nNum;
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::SendDoEquip( FLItemElem* pItemElem, int nPart, BOOL bResult )
@@ -8086,14 +8086,14 @@ void CDPClient::SendDoEquip( FLItemElem* pItemElem, int nPart, BOOL bResult )
 		{
 			if( pItemElem->GetProp()->dwItemKind3 != IK3_BOW )	// If the equipped item is a bow, no need to take it off
 			{
-				FLItemElem* pItemElemBullet = g_pPlayer->m_Inventory.GetEquip( PARTS_BULLET );	
+				FLItemElem* pItemElemBullet = g_pPlayer->m_Inventory.GetEquip( PARTS_BULLET );
 				if( pItemElemBullet && pItemElemBullet->GetProp()->dwItemKind3 == IK3_ARROW )
 				{
 					BEFORESENDSOLE( ar, PACKETTYPE_DOEQUIP, DPID_UNKNOWN );
 					ar << pItemElemBullet->m_dwObjId;
 					ar << PARTS_BULLET;
 					SEND( ar, this, DPID_SERVERPLAYER );
-				}			
+				}
 			}
 		}
 
@@ -8102,14 +8102,14 @@ void CDPClient::SendDoEquip( FLItemElem* pItemElem, int nPart, BOOL bResult )
 		{
 			if( pItemElem->GetProp()->dwItemKind3 != IK3_CROSSBOW )	// If the equipped item is a c-bow, no need to take it off
 			{
-				FLItemElem* pItemElemBullet = g_pPlayer->m_Inventory.GetEquip( PARTS_BULLET );	
+				FLItemElem* pItemElemBullet = g_pPlayer->m_Inventory.GetEquip( PARTS_BULLET );
 				if( pItemElemBullet && pItemElemBullet->GetProp()->dwItemKind3 == IK3_CROSSARROW )
 				{
 					BEFORESENDSOLE( ar, PACKETTYPE_DOEQUIP, DPID_UNKNOWN );
 					ar << pItemElemBullet->m_dwObjId;
 					ar << PARTS_BULLET;
 					SEND( ar, this, DPID_SERVERPLAYER );
-				}			
+				}
 			}
 		}
 #endif //__ADDWEAPON_CROSSBOW16
@@ -8379,11 +8379,11 @@ void CDPClient::SendDuelNo( CMover* pSrc )
 void CDPClient::SendFocusObj()
 {
 	CObj* pFocusObj = g_WorldMng()->GetObjFocus();
-	if( pFocusObj && IsValidObj(pFocusObj) && pFocusObj->GetType() == OT_MOVER )	
+	if( pFocusObj && IsValidObj(pFocusObj) && pFocusObj->GetType() == OT_MOVER )
 	{
 		CMover* pMover = ((CMover*)pFocusObj);
 		if( pMover->GetWorld() && pMover->GetWorld()->GetObjFocus() )
-		{			
+		{
 			BEFORESENDSOLE( ar, PACKETTYPE_FOCUSOBJ, DPID_UNKNOWN );
 			ar << ((CMover*)pMover->GetWorld()->GetObjFocus())->GetId();
 			SEND( ar, this, DPID_SERVERPLAYER );
@@ -8397,7 +8397,7 @@ void CDPClient::OnFocusObj( CAr & ar )
 	ar >> objid;
 
 	CMover* pMover	= prj.GetMover( objid );
-	if( IsValidObj( pMover ) ) 
+	if( IsValidObj( pMover ) )
 	{
 		CWorld* pWorld = g_WorldMng.Get();
 
@@ -8506,7 +8506,7 @@ void CDPClient::SendDoUseSkillPoint( SKILL aJobSkill[] )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_DOUSESKILLPOINT, DPID_UNKNOWN );
 
-	for( int i = 0; i < MAX_SKILL_JOB; i++ ) 
+	for( int i = 0; i < MAX_SKILL_JOB; i++ )
 	{
 		LPSKILL lpSkill;
 		lpSkill = &aJobSkill[ i ];
@@ -8515,7 +8515,7 @@ void CDPClient::SendDoUseSkillPoint( SKILL aJobSkill[] )
 
 		if( lpSkill->dwSkill != NULL_ID )
 			pSkillProp    = prj.GetSkillProp( lpSkill->dwSkill );
-		
+
 		ar << lpSkill->dwSkill << lpSkill->dwLevel;
 	}
 
@@ -8566,7 +8566,7 @@ void CDPClient::SendPutGoldBankToBank( BYTE nPutSlot, BYTE nSlot, DWORD dwGold )
 	BEFORESENDSOLE( ar, PACKETTYPE_PUTBACKTOBANK, DPID_UNKNOWN );
 	BYTE nFlag = 0;
 	ar << nFlag << nPutSlot << nSlot << dwGold;
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 void CDPClient::SendPutItemGuildBank( DWORD dwItemObjID, int ItemNum, BYTE p_Mode )
 {
@@ -8599,7 +8599,7 @@ void CDPClient::SendPutGoldBank( BYTE nSlot, DWORD dwGold )
 
 	BEFORESENDSOLE( ar, PACKETTYPE_PUTGOLDBACK, DPID_UNKNOWN );
 	ar << nSlot << dwGold;
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::SendGetItemBank( BYTE nSlot, DWORD dwItemObjID, int ItemNum )
@@ -8625,7 +8625,7 @@ void CDPClient::SendGetGoldBank( BYTE nSlot, DWORD dwGold )
 
 	BEFORESENDSOLE( ar, PACKETTYPE_GETGOLDBACK, DPID_UNKNOWN );
 	ar << nSlot << dwGold;
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::SendBuyItem( CHAR cTab, DWORD dwItemObjID, int nNum, DWORD dwItemId )
@@ -8767,7 +8767,7 @@ void CDPClient::SendCorrReq( CObj *pObj )
 	BEFORESENDSOLE( ar, PACKETTYPE_CORR_REQ, DPID_UNKNOWN );
 	ar << pMover->GetId();
 	SEND( ar, this, DPID_SERVERPLAYER );
-	
+
 }
 
 void CDPClient::SendCorrReq( OBJID idObj )
@@ -8808,7 +8808,7 @@ void CDPClient::OnSExpBoxInfo( OBJID objid, CAr & ar )
 	DWORD dwTime;
 	u_long uidPlyaer;
 	ar >> ctrlid >> dwElemSet >> dwTime >> uidPlyaer;
-	
+
 	CCtrl* pCtrl	= prj.GetCtrl( ctrlid );
 	if( IsValidObj( pCtrl ) )
 	{
@@ -8826,14 +8826,14 @@ void CDPClient::OnSExpBoxCoolTime( OBJID objid, CAr & ar )
 	OBJID ctrlid;
 	DWORD dwTime;
 	ar >> ctrlid >> dwTime;
-	
+
 	CCtrl* pCtrl	= prj.GetCtrl( ctrlid );
 	CMover *pMover = prj.GetMover( objid );
 	if( IsValidObj( pCtrl ) && IsValidObj( pMover ) )
 	{
 		pMover->m_dwCtrlReadyTime = timeGetTime() + dwTime;
 		pMover->m_dwCtrlReadyId	  = ctrlid;
-		
+
 		((CCommonCtrl*)pCtrl)->m_dwCtrlReadyTime = timeGetTime() + dwTime;
 	}
 }
@@ -8844,9 +8844,9 @@ void CDPClient::OnCorrReq( OBJID objid, CAr & ar )
 	D3DXVECTOR3 vPos;
 	OBJID idAttacker;
 	ar >> vPos >> idAttacker;
-	
+
 	CMover *pMover = prj.GetMover( objid );
-	if( IsValidObj( pMover ) ) 
+	if( IsValidObj( pMover ) )
 	{
 		pMover->SetPos( vPos );
 		pMover->m_idAttacker = idAttacker;
@@ -8954,20 +8954,20 @@ void CDPClient::SendBlessednessCancel( int nItem )
 void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bResult )
 {
 	CMover* pPlayer	= CMover::GetActiveMover();
-	if( !pPlayer ) 
+	if( !pPlayer )
 		return;
 
-	if( pPlayer->IsDie() )	
+	if( pPlayer->IsDie() )
 		return;
 
 	WORD dwType	= LOWORD( dwItemId );
 	WORD dwId	= HIWORD( dwItemId );
 	FLItemBase* pItemBase	= pPlayer->GetItemId( dwId );
-	if( !pItemBase )	
+	if( !pItemBase )
 		return;
 
 	PT_ITEM_SPEC pItemProp		= pItemBase->GetProp();
-	if( !pItemProp )	
+	if( !pItemProp )
 		return;
 
 	if( g_WndMng.m_bAllAction == FALSE )
@@ -8978,7 +8978,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 
 	// sun: 8th hair shop related fixes and plastic surgery feature added.
 	if(pItemProp->dwParts == PARTS_HAT  || pItemProp->dwParts == PARTS_CAP)
-	{	
+	{
 		if(g_WndMng.GetWndBase( APP_BEAUTY_SHOP_EX ) || g_WndMng.GetWndBase( APP_BEAUTY_SHOP_SKIN ))
 		{
 			//Head-worn items cannot be used while using the hair shop or makeup.
@@ -8999,7 +8999,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 			return;
 		}
 	}
-		
+
 //sun: 12, Monster creation Neuz, World
 	BOOL bCreateMonster = FALSE;
 	if( g_Neuz.m_pCreateMonItem )
@@ -9010,7 +9010,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 			bCreateMonster = TRUE;
 		}
 	}
-	
+
 	DWORD dwGroup = pPlayer->m_cooltimeMgr.GetGroup( pItemProp );
 	if( dwGroup )
 	{
@@ -9037,7 +9037,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 			return;
 		}
 	}
-	
+
 	if( g_pPlayer && ( g_pPlayer->HasBuff( BUFF_ITEM, ITEM_INDEX( 10223, II_CHR_MAG_TRI_ANGELWING ) ) || g_pPlayer->HasBuff( BUFF_ITEM, ITEM_INDEX( 6319, II_SYS_SYS_EVE_WINGS ) ) ) )
 	{
 		if(pItemProp->dwItemKind3 == IK3_TEXT_DISGUISE)
@@ -9072,7 +9072,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		{
 			pItemElemOld = g_pPlayer->m_Inventory.GetEquip( nPart );
 		}
-		
+
 		if( pItemElemOld != NULL )
 		{
 			if( pItemElemOld->m_nResistSMItemId != 0 )
@@ -9086,7 +9086,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 			}
 		}
 	}
-	
+
 	if( pItemProp->dwItemKind2 == IK2_BLINKWING	&& g_pPlayer->GetWorld()->m_dwWorldID == WI_WORLD_KEBARAS )
 	{
 		char szMessege[128] = {0,};
@@ -9094,7 +9094,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		g_WndMng.PutString( szMessege, NULL, prj.GetTextColor(TID_PK_BLINK_NO) );
 		return;
 	}
-	
+
 	if( pItemProp->dwItemKind2 == IK2_BLINKWING && g_pPlayer->GetWorld()->m_dwWorldID == WI_WORLD_GUILDWAR )
 	{
 		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_GAME_GUILDCOMBAT_NO_OUTWAR) );
@@ -9114,13 +9114,13 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 	{
 		if( g_pPlayer->HasBuff( BUFF_ITEM, ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) ) )
 		{
-			g_WndMng.PutString( prj.GetText( TID_GAME_LIMITED_USE ), NULL, prj.GetTextColor( TID_GAME_LIMITED_USE ) );			
+			g_WndMng.PutString( prj.GetText( TID_GAME_LIMITED_USE ), NULL, prj.GetTextColor( TID_GAME_LIMITED_USE ) );
 			return;
 		}
 
 		if( g_WndMng.m_pWndMessageBox == NULL )
 		{
-			CReturnScrollMsgBox* pMsgBox = new CReturnScrollMsgBox; 
+			CReturnScrollMsgBox* pMsgBox = new CReturnScrollMsgBox;
 			m_dwReturnScroll = dwItemId;
 			g_WndMng.OpenCustomBox( "", pMsgBox );
 		}
@@ -9228,13 +9228,13 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		g_WndMng.m_pWndChangeName->SetData( (WORD)( pItemBase->m_dwObjId ), 0 );
 		return;
 	}
-	
+
 	if( pItemProp->dwID == ITEM_INDEX( 15083, II_SYS_SYS_SCR_CUSTODY ) )
 	{
 		SendOpenBankWnd( pItemBase->m_dwObjId, pItemBase->m_dwItemId );
 		return;
 	}
-	
+
 	if( pItemProp->dwID == ITEM_INDEX( 10463, II_SYS_SYS_SCR_GCHANAM ) )
 	{
 		CWndGuildName *pWndGuildName	= (CWndGuildName*)g_WndMng.GetWndBase( APP_GUILDNAME );
@@ -9262,11 +9262,11 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 			g_WndMng.m_pFunnyCoinConfirm->SetInfo( dwId, (FLItemElem*)pItemBase );
 			g_WndMng.m_pFunnyCoinConfirm->Initialize( &g_WndMng, APP_FUNNYCOIN_CONFIRM );
 		}
-		
+
 		return;
 	}
 	if( pItemProp->dwID == ITEM_INDEX( 10220, II_CHR_SYS_SCR_TRANSY ) && nPart == -1 )
-	{		
+	{
 		// This item must not be used while armor is equipped~~~~
 		for( DWORD dwParts = 0; dwParts < MAX_HUMAN_PARTS; dwParts++ )
 		{
@@ -9274,16 +9274,16 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 				|| dwParts == PARTS_RWEAPON || dwParts == PARTS_SHIELD || dwParts == PARTS_RIDE
 				|| ( dwParts >= PARTS_NECKLACE1 && dwParts <= PARTS_BULLET ) )
 				continue;
-	
+
 			FLItemElem* pArmor	= g_pPlayer->m_Inventory.GetEquip( dwParts );
 			if( pArmor )
 			{
 				g_WndMng.PutString( prj.GetText( TID_GAME_CHECK_EQUIP ), NULL, prj.GetTextColor( TID_GAME_CHECK_EQUIP ) );
 				return;
-			}			
-				
+			}
+
 		}
-		
+
 		CWndChangeSex* pWndChangeSex	= (CWndChangeSex*)g_WndMng.GetWndBase( APP_CHANGESEX );
 		if( NULL == pWndChangeSex )
 		{
@@ -9329,7 +9329,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 				g_WndMng.m_pWndCommItemDlg = new CWndCommItemDlg;
 				g_WndMng.m_pWndCommItemDlg->Initialize( &g_WndMng, APP_COMMITEM_DIALOG );
 				g_WndMng.m_pWndCommItemDlg->SetItem( TID_GAME_PET_HATCH_DESC, dwId, objid );
-				return;	
+				return;
 			case ITEM_INDEX( 21037, II_SYS_SYS_FEED_01 ):
 //sun: 12, Pet awakening
 				{	// Changed to use the maximum usable amount without entering a separate count
@@ -9353,7 +9353,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 				SAFE_DELETE( g_WndMng.m_pWndPetLifeConfirm );
 				g_WndMng.m_pWndPetLifeConfirm = new CWndPetLifeConfirm;
 				g_WndMng.m_pWndPetLifeConfirm->SetItem(dwId);
-				g_WndMng.m_pWndPetLifeConfirm->Initialize( &g_WndMng, APP_MESSAGEBOX );				
+				g_WndMng.m_pWndPetLifeConfirm->Initialize( &g_WndMng, APP_MESSAGEBOX );
 				return;
 //sun: 11, Gathering system
 			case ITEM_INDEX( 26453, II_GEN_TOO_COL_NORMALBATTERY ):
@@ -9361,7 +9361,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 				g_WndMng.m_pWndCommItemDlg = new CWndCommItemDlg;
 				g_WndMng.m_pWndCommItemDlg->Initialize( &g_WndMng, APP_COMMITEM_DIALOG );
 				g_WndMng.m_pWndCommItemDlg->SetItem( TID_GAME_BETTERY_DESC, dwId, ITEM_INDEX( 26453, II_GEN_TOO_COL_NORMALBATTERY ) );
-				return;	
+				return;
 			case ITEM_INDEX( 26560, II_GEN_TOO_COL_BATTERY001 ):
 			case ITEM_INDEX( 26454, II_GEN_TOO_COL_SILVERBATTERY ):
 			case ITEM_INDEX( 26455, II_GEN_TOO_COL_GOLDBATTERY ):
@@ -9374,7 +9374,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 				g_WndMng.m_pWndCommItemDlg = new CWndCommItemDlg;
 				g_WndMng.m_pWndCommItemDlg->Initialize( &g_WndMng, APP_COMMITEM_DIALOG );
 				g_WndMng.m_pWndCommItemDlg->SetItem( TID_GAME_CACHE_BETTERY_DESC, dwId, pItemProp->dwID );
-				return;	
+				return;
 			default:
 				break;
 		}
@@ -9391,7 +9391,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		}
 		return;
 	}
-	
+
 //sun: 12, Monster creation Neuz, World
 	if( pItemProp->dwItemKind3 == IK3_CREATE_MONSTER )
 	{
@@ -9428,7 +9428,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		{
 			if( pItemBase->GetProp()->dwItemKind3 != IK3_BOW )	// If the equipped item is a bow, no need to take it off
 			{
-				FLItemElem* pItemElemBullet = g_pPlayer->m_Inventory.GetEquip( PARTS_BULLET );	
+				FLItemElem* pItemElemBullet = g_pPlayer->m_Inventory.GetEquip( PARTS_BULLET );
 				if( pItemElemBullet && pItemElemBullet->GetProp()->dwItemKind3 == IK3_ARROW )
 				{
 					BEFORESENDSOLE( ar, PACKETTYPE_DOUSEITEM, DPID_UNKNOWN );
@@ -9436,7 +9436,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 					ar << pItemElemBullet->m_dwObjId;
 					ar << PARTS_BULLET;
 					SEND( ar, this, DPID_SERVERPLAYER );
-				}			
+				}
 			}
 		}
 #ifdef __ADDWEAPON_CROSSBOW16
@@ -9444,7 +9444,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		{
 			if( pItemBase->GetProp()->dwItemKind3 != IK3_CROSSBOW )	// If the equipped item is a c-bow, no need to take it off
 			{
-				FLItemElem* pItemElemBullet = g_pPlayer->m_Inventory.GetEquip( PARTS_BULLET );	
+				FLItemElem* pItemElemBullet = g_pPlayer->m_Inventory.GetEquip( PARTS_BULLET );
 				if( pItemElemBullet && pItemElemBullet->GetProp()->dwItemKind3 == IK3_CROSSARROW )
 				{
 					BEFORESENDSOLE( ar, PACKETTYPE_DOUSEITEM, DPID_UNKNOWN );
@@ -9452,7 +9452,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 					ar << pItemElemBullet->m_dwObjId;
 					ar << PARTS_BULLET;
 					SEND( ar, this, DPID_SERVERPLAYER );
-				}			
+				}
 			}
 		}
 #endif //__ADDWEAPON_CROSSBOW16
@@ -9481,8 +9481,8 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		ar << dwItemId << objid;
 		ar << nPart;
 		SEND( ar, this, DPID_SERVERPLAYER );
-	
-		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//You have been disconnected from the server.		  
+
+		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//You have been disconnected from the server.
 */
 		return;
 	}
@@ -9556,7 +9556,7 @@ void CDPClient::SendGetDestObj( OBJID objid, OBJID objidDest )
 }
 
 //  void CDPClient::SendQueryGetPos( CMover* pMover )
-// 
+//
 //  void CDPClient::SendGetPos( const D3DXVECTOR3 & vPos, float fAngle, OBJID objid )
 //  	ar << vPos << fAngle << objid;
 
@@ -9578,14 +9578,14 @@ void CDPClient::SendSkillTaskBar( void )
 	}
 	nCount = MAX_SLOT_QUEUE;
 	ar.WriteReservedSpace( nCountTag, &nCount, sizeof( nCount ) );
-	
+
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 void CDPClient::SendRemoveAppletTaskBar( BYTE nIndex )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_REMOVEAPPLETTASKBAR, DPID_UNKNOWN );
 	ar << nIndex;
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 void CDPClient::SendAddAppletTaskBar( BYTE nIndex, LPSHORTCUT pAppletShortcut )
 {
@@ -9680,16 +9680,16 @@ void CDPClient::SendGetFriendState()
 	BEFORESENDSOLE( ar, PACKETTYPE_GETFRIENDSTATE, DPID_UNKNOWN );
 
 	ar << g_pPlayer->m_idPlayer;
-	
+
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::SendSetState( int state ) // Change state
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_SETFRIENDSTATE, DPID_UNKNOWN );
-	
+
 	ar << g_pPlayer->m_idPlayer;
-	ar << state;	
+	ar << state;
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
@@ -9706,7 +9706,7 @@ void CDPClient::SendRemoveFriend( u_long uidPlayer )
 	BEFORESENDSOLE( ar, PACKETTYPE_REMOVEFRIEND, DPID_UNKNOWN );
 	ar << g_pPlayer->m_idPlayer;
 	ar << uidPlayer;
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::SendBlock( BYTE Gu, const char *szName, const char *szFrom )
@@ -9788,8 +9788,8 @@ void CDPClient::SendSnapshot( BOOL fUnconditional )
 	}
 }
 
-void CDPClient::SendSfxHit( int idSfxHit, int nMagicPower, DWORD dwSkill, OBJID idAttacker, 
-						    int nDmgCnt, float fDmgAngle, float fDmgPower )
+void CDPClient::SendSfxHit( int idSfxHit, int nMagicPower, DWORD dwSkill, OBJID idAttacker,
+							int nDmgCnt, float fDmgAngle, float fDmgPower )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_SFX_HIT, DPID_UNKNOWN );
 	ar << idSfxHit << nMagicPower << dwSkill << idAttacker << nDmgCnt << fDmgAngle << fDmgPower;
@@ -9801,7 +9801,7 @@ void CDPClient::SendSfxClear( int idSfxHit, OBJID idMover )
 	BEFORESENDSOLE( ar, PACKETTYPE_SFX_CLEAR, DPID_UNKNOWN );
 	ar << idSfxHit;
 	ar << idMover;
-	
+
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
@@ -9876,7 +9876,7 @@ void CDPClient::OnCreateAngel( OBJID objid, CAr & ar )
 
 	ar >> isSuccess;
 	ar.ReadString( createAngel, 12 );
-	
+
 	if(isSuccess)
 	{
 		pSummonAngel = (CWndSummonAngel*)g_WndMng.GetWndBase( APP_SUMMON_ANGEL );
@@ -9900,7 +9900,7 @@ void CDPClient::OnAngelInfo( OBJID objid, CAr & ar )
 	{
 		pMover->m_nAngelExp = nAngelExp;
 		pMover->m_nAngelLevel = nAngelLevel;
-		
+
 		if( bComplete )
 			g_WndMng.PutString( prj.GetText( TID_GAME_COMPLETE_ANGEL ), NULL, prj.GetTextColor(TID_GAME_COMPLETE_ANGEL) );
 	}
@@ -9921,7 +9921,7 @@ void CDPClient::SendKeyBoard (int nKeyType)
 	ar << nKeyType;
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
-#endif	// KEYBOARD_SET 
+#endif	// KEYBOARD_SET
 
 //sun: 10, __EVE_MINIGAME
 void CDPClient::OnMiniGame( OBJID objid, CAr & ar )
@@ -9968,13 +9968,13 @@ void CDPClient::OnKawibawibo_Result( CAr & ar )
 	ar >> nWinCount;
 
 	CWndKawiBawiBoGame* pWndGame = (CWndKawiBawiBoGame*)g_WndMng.GetWndBase( APP_MINIGAME_KAWIBAWIBO );
-	
+
 	if( nResult == CMiniGame::KAWIBAWIBO_WIN )
 	{
 		ar >> dwItemId >> dwNextItemId;
 		ar >> nItemCount >> nNextItemCount;
 		ar >> nMaxWinCount;
-		
+
 		pWndGame->m_nWinningMaxCount = nMaxWinCount;
 		PT_ITEM_SPEC ITem = g_xSpecManager->GetSpecItem(dwItemId);
 		PT_ITEM_SPEC ITemNext = g_xSpecManager->GetSpecItem(dwNextItemId);
@@ -9983,7 +9983,7 @@ void CDPClient::OnKawibawibo_Result( CAr & ar )
 	else if( nResult == CMiniGame::KAWIBAWIBO_GETITEM )
 	{
 		ar >> dwItemId;
-		ar >> nItemCount;	
+		ar >> nItemCount;
 		PT_ITEM_SPEC ITem = g_xSpecManager->GetSpecItem(dwItemId);
 
 		CString message;
@@ -9996,8 +9996,8 @@ void CDPClient::OnKawibawibo_Result( CAr & ar )
 		}
 		else
 			message.Format(prj.GetText( TID_GAME_KAWIBAWIBO_WIN ), nWinCount, ITem->szName, nItemCount);
-		
-		g_WndMng.OpenMessageBox( message );				
+
+		g_WndMng.OpenMessageBox( message );
 	}
 
 	if(pWndGame != NULL)
@@ -10019,7 +10019,7 @@ void CDPClient::OnReassemble_OpenWnd( CAr & ar )
 		vecItemId.push_back( dwItemId );
 	}
 
-	// vecItemId - ID values of the puzzle items	
+	// vecItemId - ID values of the puzzle items
 	CWndPuzzleGame* pWndGame = (CWndPuzzleGame*)g_WndMng.GetWndBase( APP_MINIGAME_PUZZLE );
 	if(pWndGame != NULL)
 		pWndGame->SetPuzzle(vecItemId);
@@ -10074,7 +10074,7 @@ void CDPClient::OnAlphabet_Result( CAr & ar )
 	int nItemCount = 0;
 
 	ar >> nResult;
-	
+
 	if(nResult != CMiniGame::ALPHABET_FAILED)
 	{
 		// On success
@@ -10096,7 +10096,7 @@ void CDPClient::OnFiveSystem_OpenWnd( CAr & ar )
 	ar >> nMinBetPenya;
 	ar >> nMaxBetPenya;
 	ar >> nMulitple;
-	
+
 	CWndDiceGame* pWndGame = (CWndDiceGame*)g_WndMng.GetWndBase( APP_MINIGAME_DICE );
 	if(pWndGame != NULL)
 		pWndGame->SetMinMaxPenya(nMinBetPenya, nMaxBetPenya, nMulitple);
@@ -10109,7 +10109,7 @@ void CDPClient::OnFiveSystem_Result( CAr & ar )
 	int nBetNum;
 
 	ar >> nResult;
-	
+
 	CWndDiceGame* pWndGame = (CWndDiceGame*)g_WndMng.GetWndBase( APP_MINIGAME_DICE );
 
 	if( nResult == CMiniGame::FIVESYSTEM_NOTENOUGH )
@@ -10130,7 +10130,7 @@ void CDPClient::OnFiveSystem_Result( CAr & ar )
 		ar >> nBetNum;
 
 		if(pWndGame != NULL)
-			pWndGame->SetTenderPenya(nBetNum, nGetPenya);		
+			pWndGame->SetTenderPenya(nBetNum, nGetPenya);
 	}
 	else
 	{
@@ -10149,7 +10149,7 @@ void CDPClient::OnUltimateWeapon( OBJID objid, CAr & ar )
 	ar >> nState;
 	switch( nState )
 	{
-	case ULTIMATE_MAKEITEM: 
+	case ULTIMATE_MAKEITEM:
 		OnUltimateMakeItem( objid, ar );
 		break;
 	case ULTIMATE_TRANSWEAPON:
@@ -10166,7 +10166,7 @@ void CDPClient::OnUltimateWeapon( OBJID objid, CAr & ar )
 		break;
 	case ULTIMATE_ENCHANTWEAPON:
 		OnUltimateEnchantWeapon( objid, ar );
-		break;		
+		break;
 	}
 }
 
@@ -10174,7 +10174,7 @@ void CDPClient::OnUltimateMakeItem( OBJID objid, CAr & ar )
 {
 	int nResult;
 	ar >> nResult;
-	
+
 	CWndMixJewel* pWndMixJewel = (CWndMixJewel*)g_WndMng.GetWndBase( APP_SMELT_MIXJEWEL );
 	if(pWndMixJewel != NULL)
 		pWndMixJewel->ReceiveResult(nResult);
@@ -10184,10 +10184,10 @@ void CDPClient::OnUltimateTransWeapon( OBJID objid, CAr & ar )
 {
 	int nResult;
 	ar >> nResult;
-	
+
 	CWndChangeWeapon* pWndChangeWeapon = (CWndChangeWeapon*)g_WndMng.GetWndBase( APP_SMELT_CHANGEWEAPON );
 	if(pWndChangeWeapon != NULL)
-		pWndChangeWeapon->ReceiveResult(nResult);	
+		pWndChangeWeapon->ReceiveResult(nResult);
 }
 
 void CDPClient::OnUltimateMakeGem( OBJID objid, CAr & ar )
@@ -10208,7 +10208,7 @@ void CDPClient::OnUltimateSetGem( OBJID objid, CAr & ar )
 
 	CWndSmeltJewel* pWndSmeltJewel = (CWndSmeltJewel*)g_WndMng.GetWndBase( APP_SMELT_JEWEL );
 	if(pWndSmeltJewel != NULL)
-		pWndSmeltJewel->ReceiveResult(nResult);	
+		pWndSmeltJewel->ReceiveResult(nResult);
 }
 
 void CDPClient::OnUltimateRemoveGem( OBJID objid, CAr & ar )
@@ -10272,7 +10272,7 @@ CHAR	lpszPlayer[MAX_PLAYER], lpString[260];
 		if( g_pPlayer && g_pPlayer->m_dwAuthorization >= AUTH_GAMEMASTER )
 			FLINFO_LOG( LOG_CHAT, (LPCSTR)str );
 
-		if( IsValidObj( pMover ) ) 
+		if( IsValidObj( pMover ) )
 		{
 			if( strlen( lpString ) )
 				g_DialogMsg.AddMessage( pMover, lpString, 0xfffffff, CHAT_SHOUT );
@@ -10285,7 +10285,7 @@ void CDPClient::OnPlayMusic( CAr & ar )
 	u_long idmusic;
 	ar >> idmusic;
 	FLTRACE_LOG( PROGRAM_NAME, _T( "OnPlayMusic, %d" ), idmusic );
-	PlayMusic( idmusic, 1 );	
+	PlayMusic( idmusic, 1 );
 }
 
 void CDPClient::OnPlaySound( CAr & ar )
@@ -10372,7 +10372,7 @@ void CDPClient::OnWhisper( CAr & ar )
 		g_WndMng.PutString( prj.GetText( TID_GAME_NOTLOGIN ), NULL, prj.GetTextColor( TID_GAME_NOTLOGIN ) );
 		return;
 	}
-	
+
 	FLTRACE_LOG( PROGRAM_NAME, _T( "%s - %s" ), sPlayerFrom, lpString );
 
 	BOOL bWhisperOK = FALSE;
@@ -10393,7 +10393,7 @@ void CDPClient::OnWhisper( CAr & ar )
 			ar1.WriteString( sPlayerFrom );
 			ar1.WriteString( lpString );
 			SEND( ar1, this, DPID_SERVERPLAYER );
-		}	
+		}
 		bWhisperOK = TRUE;
 	}
 
@@ -10435,7 +10435,7 @@ void CDPClient::OnSay( CAr & ar )
 	else
 		idPlayer	= idFrom;
 	Friend* pFriend		= g_WndMng.m_RTMessenger.GetFriend( idPlayer );
-	
+
 	if( pFriend )
 	{
 		if( pFriend->bBlock )
@@ -10467,10 +10467,10 @@ void CDPClient::OnSay( CAr & ar )
 		//wsprintf( lpString, "Not connected." );.
 
 		g_WndMng.PutString( prj.GetText( TID_GAME_NOTLOGIN ), NULL, prj.GetTextColor( TID_GAME_NOTLOGIN ) );
-		
+
 		return;
 	}
-	
+
 	FLTRACE_LOG( PROGRAM_NAME, _T( "%s - %s" ), sPlayerFrom, lpString );
 
 	CString strFrom = sPlayerFrom;
@@ -10481,7 +10481,7 @@ void CDPClient::OnSay( CAr & ar )
 		strFrom = sPlayerTo;
 		strTo = sPlayerFrom;
 		CWndMessage* pWndMessage =	g_WndMng.GetMessage( strFrom );
-		if( pWndMessage ) 
+		if( pWndMessage )
 			pWndMessage->AddMessage( sPlayerFrom, lpString );
 		else
 		{
@@ -10490,12 +10490,12 @@ void CDPClient::OnSay( CAr & ar )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "pWndMessage is NULL %s %s %s" ), strFrom.GetString(), strTo.GetString(), lpString );
 			}
-				
+
 			pWndMessage->AddMessage( strTo, lpString );
 		}
 	}
 	else
-	{	 
+	{
 		if( 1 ) //g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) == FALSE )
 		{
 			if( g_Option.m_bSay == FALSE )
@@ -10505,17 +10505,17 @@ void CDPClient::OnSay( CAr & ar )
 			}
 
 			CWndMessage* pWndMessage =	g_WndMng.GetMessage( strFrom );
-			if( pWndMessage ) 
+			if( pWndMessage )
 				pWndMessage->AddMessage( sPlayerFrom, lpString );
 			else
 			{
 				CWndInstantMsg* pWndInstantMsg = g_WndMng.OpenInstantMsg( strFrom );
-				if( pWndInstantMsg ) 
+				if( pWndInstantMsg )
 					pWndInstantMsg->AddMessage( sPlayerFrom, lpString );
 
 				CString str;
 				str.Format( "[%s] %s", sPlayerFrom, lpString );
-				g_WndMng.PutString( str, NULL, 0xffffff00 );		
+				g_WndMng.PutString( str, NULL, 0xffffff00 );
 			}
 		}
 		else
@@ -10523,7 +10523,7 @@ void CDPClient::OnSay( CAr & ar )
 			// Whisper
 			CString str;
 			str.Format( "[%s] %s", sPlayerFrom, lpString );
-			g_WndMng.PutString( str, NULL, 0xffffff00 );		
+			g_WndMng.PutString( str, NULL, 0xffffff00 );
 		}
 	}
 }
@@ -10626,7 +10626,7 @@ void CDPClient::OnCaption( CAr & ar )
 	FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), lpString );
 
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-	
+
 	if( pWndWorld )
 	{
 		BOOL bCaption = FALSE;
@@ -10639,10 +10639,10 @@ void CDPClient::OnCaption( CAr & ar )
 				if ( g_pPlayer->m_idparty == dwPartyID)
 					bCaption = TRUE;
 			}
-			else 
+			else
 				bCaption = TRUE;
 		}
-		
+
 
 
 		if( bCaption )
@@ -10668,7 +10668,7 @@ void CDPClient::OnCaption( CAr & ar )
 void CDPClient::OnCtrlCoolTimeCancel( OBJID objid, CAr & ar )
 {
 	CMover* pPlayer	= prj.GetMover( objid );
-	if( IsValidObj( (CObj*)pPlayer ) ) 
+	if( IsValidObj( (CObj*)pPlayer ) )
 	{
 		if( pPlayer->IsActiveMover() )
 		{
@@ -10683,12 +10683,12 @@ void CDPClient::OnDefinedCaption( CAr & ar )
 	TCHAR lpString[1024], argv[32][256], *pargv[32];
 	int argc	= 0;
 	BOOL bSmall;
-	
+
 	DWORD dwText;
 	ar >> bSmall;
 	ar >> dwText;
 	ar.ReadString( lpString, _countof( lpString ) );
-	
+
 	if( dwText == TID_GAME_REAPMONEY )
 	{
 		//Exception handling: the money string contains ',', so working with CScanner is undesirable.
@@ -10710,17 +10710,17 @@ void CDPClient::OnDefinedCaption( CAr & ar )
 			s.GetToken();
 		}
 	}
-	
+
 	for( int i = 0; i < argc; i++ )
 	{
 		pargv[ i ] = argv[ i ];
 	}
-	
+
 	CString string;
 	string.FormatV( prj.GetText( dwText ), (va_list) pargv );
 
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-	
+
 	if( pWndWorld )
 	{
 		if( bSmall )
@@ -10737,7 +10737,7 @@ void CDPClient::OnDefinedCaption( CAr & ar )
 			else
 				g_Caption1.AddCaption( string, NULL );// CWndBase::m_Theme.m_pFontCaption );
 		}
-	}	
+	}
 }
 
 void CDPClient::OnModifyMode( OBJID objid, CAr & ar )
@@ -10806,7 +10806,7 @@ void CDPClient::OnModifyMode( OBJID objid, CAr & ar )
 			}
 			if( pPlayer->IsMode( PVPCONFIRM_MODE ) )
 			{
-				str += "PVP ";				
+				str += "PVP ";
 			}
 			if( pPlayer->m_dwMode != 0 )
 			{
@@ -10826,16 +10826,16 @@ void CDPClient::OnModifyMode( OBJID objid, CAr & ar )
 			{
 				CString str;
 				str += prj.GetText(TID_MAIL_RECEIVE);
-				
+
 				CWndInstantMsg* pWndInstantMsg = g_WndMng.OpenInstantMsg( "Mail" );
 				if( pWndInstantMsg )
 				{
 					pWndInstantMsg->AddPostMessage(prj.GetText(TID_MAIL_RECEIVE));
 					pWndInstantMsg->m_timer.Set( MIN(1) );		//chipi_080808 - Changed mail message window retention to 1 minute
 				}
-				
+
 				g_WndMng.PutString( str, NULL, prj.GetTextColor(TID_ADMIN_NORMAL) );
-				
+
 			}
 		}
 	}
@@ -10852,7 +10852,7 @@ void CDPClient::OnStateMode( OBJID objid, CAr & ar )
 	{
 		ar >> dwItemId;
 	}
-	
+
 	CMover* pPlayer	= prj.GetMover( objid );
 	if( IsValidObj( (CObj*)pPlayer ) )
 	{
@@ -10861,8 +10861,8 @@ void CDPClient::OnStateMode( OBJID objid, CAr & ar )
 			PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( dwItemId );
 			if( pItemProp )
 			{
-				CreateItemReadySfx( D3DDEVICE, pItemProp->dwSfxObj, pPlayer->GetPos(), pPlayer->GetId(), 
-					pPlayer->GetPos(), pPlayer->GetId(), -1 ); 
+				CreateItemReadySfx( D3DDEVICE, pItemProp->dwSfxObj, pPlayer->GetPos(), pPlayer->GetId(),
+					pPlayer->GetPos(), pPlayer->GetId(), -1 );
 			}
 		}
 
@@ -10903,7 +10903,7 @@ void CDPClient::OnReturnSay( OBJID objid, CAr & ar )
 {
 	int ReturnFlag;
 	CHAR	lpString[260];
-	
+
 	ar >> ReturnFlag;
 	ar.ReadString( lpString, _countof( lpString ) );
 	CMover* pPlayer = prj.GetMover( objid );
@@ -11089,7 +11089,7 @@ void CDPClient::OnGuild( CAr & ar )
 		{
 		}
 	}
-	
+
 	CWndGuild* pWndGuild = (CWndGuild*)g_WndMng.GetWndBase( APP_GUILD );
 	if( pWndGuild )
 	{
@@ -11128,7 +11128,7 @@ void CDPClient::OnSetGuild( OBJID objid, CAr & ar )
 	ar >> idGuild;
 
 	CMover* pMover	= prj.GetMover( objid );
-	if( IsValidObj( pMover ) ) 
+	if( IsValidObj( pMover ) )
 	{
 		u_long idGuildOld		= pMover->m_idGuild;
 		pMover->m_idGuild	= idGuild;
@@ -11155,7 +11155,7 @@ void CDPClient::OnSetGuild( OBJID objid, CAr & ar )
 					CString str;
 					str.Format( prj.GetText( TID_GAME_COMACCEPT ), pGuild->m_szGuild );
 					g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_COMACCEPT ) );
-					
+
 					CWndGuild* pWndGuild = (CWndGuild*)g_WndMng.GetWndBase( APP_GUILD );
 					if( pWndGuild )
 					{
@@ -11203,7 +11203,7 @@ void CDPClient::OnAddGuildMember( CAr & ar )
 			g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_COMACCEPTWELCOME ) );
 //			CWndX
 		}
-		
+
 		CWndGuild* pWndGuild = (CWndGuild*)g_WndMng.GetWndBase( APP_GUILD );
 		if( pWndGuild )
 		{
@@ -11240,7 +11240,7 @@ void CDPClient::OnRemoveGuildMember( CAr & ar )
 				g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_COMLEAVEBYE ) );
 			}
 //			CWndX
-			
+
 			CWndGuild* pWndGuild = (CWndGuild*)g_WndMng.GetWndBase( APP_GUILD );
 			if( pWndGuild )
 			{
@@ -11264,7 +11264,7 @@ void CDPClient::OnGuildChat( CAr & ar )
 	char sPlayer[MAX_PLAYER]	= { 0, };
 	OBJID objid;
 	ar >> objid;
-	
+
 	ar.ReadString( sPlayer, _countof( sPlayer ) );
 	ar.ReadString( sChat, _countof( sChat ) );
 
@@ -11281,8 +11281,8 @@ void CDPClient::OnGuildChat( CAr & ar )
 	str.Format( "[%s] %s", sPlayer, sChat );
 
 	g_WndMng.PutString( str, NULL, prj.GetTextColor( TID_GUILD_CHAT ), CHATSTY_GUILD );
-	
-	if( IsValidObj( pMover ) ) 
+
+	if( IsValidObj( pMover ) )
 	{
 		if( strlen( sChat ) )
 			g_DialogMsg.AddMessage( pMover, sChat, 0xfffffff, CHAT_GUILD );
@@ -11300,7 +11300,7 @@ void CDPClient::OnGuildMemberLv( CAr & ar )
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "OnGuildMemberLv" ) );
 		CGuildMember* pMember	= pGuild->GetMember( idPlayer );
-		
+
 		CString str;
 		if( pMember->m_nMemberLv < nMemberLv )
 		{
@@ -11341,10 +11341,10 @@ void CDPClient::OnGuildClass( CAr & ar )
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "OnGuildClass" ) );
 		CGuildMember* pMember	= pGuild->GetMember( idPlayer );
-		
+
 		if( pMember )
 			pMember->m_nClass = nClass;
-		
+
 		CWndGuild* pWndGuild = (CWndGuild*)g_WndMng.GetWndBase( APP_GUILD );
 		if( pWndGuild )
 		{
@@ -11406,16 +11406,16 @@ void CDPClient::OnGuildNickName( CAr & ar )
 	{
 		FLTRACE_LOG( PROGRAM_NAME, _T( "OnGuildClass" ) );
 		CGuildMember* pMember	= pGuild->GetMember( idPlayer );
-		
+
 		FLStrcpy( pMember->m_szAlias, _countof( pMember->m_szAlias ), strNickName );
-		
+
 		CWndGuild* pWndGuild = (CWndGuild*)g_WndMng.GetWndBase( APP_GUILD );
 		if( pWndGuild )
 		{
 			pWndGuild->m_WndGuildTabInfo.UpdateData();
 			pWndGuild->m_WndGuildTabMember.UpdateData();
 		}
-	}	
+	}
 }
 
 
@@ -11509,7 +11509,7 @@ void CDPClient::OnGuildError( CAr & ar )
 	case 2:
 		{
 			g_WndMng.PutString( prj.GetText(TID_GAME_GUILDONLYNUMBER), NULL, prj.GetTextColor( TID_GAME_GUILDONLYNUMBER ) );
-			break;			
+			break;
 		}
 	default:
 		break;
@@ -11618,7 +11618,7 @@ void CDPClient::SendGuildAuthority( u_long uGuildId, DWORD dwAuthority[] )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_GUILD_AUTHORITY, DPID_UNKNOWN );
 	ar << g_pPlayer->m_idPlayer << uGuildId;
-	
+
 	ar.Write( dwAuthority, sizeof(DWORD) * MAX_GM_LEVEL );
 
 	SEND( ar, this, DPID_SERVERPLAYER );
@@ -11675,7 +11675,7 @@ void CDPClient::UpdateGuildWnd()
 	{
 		pWndGuild->m_WndGuildTabInfo.UpdateData();
 		pWndGuild->m_WndGuildTabMember.UpdateData();
-	}	 
+	}
 }
 
 // Called when contribution and level change due to a contribution.
@@ -11692,7 +11692,7 @@ void CDPClient::OnGuildContribution( CAr & ar )
 	{
 		g_WndMng.PutString( prj.GetText(TID_GAME_GUILDLEVELUP), NULL, prj.GetTextColor(TID_GAME_GUILDLEVELUP) );
 	}
-	
+
 	pGuild->SetContribution( info );
 	UpdateGuildWnd();
 }
@@ -11706,12 +11706,12 @@ void CDPClient::OnGuildAddVote( CAr & ar )
 	CGuild* pGuild	= g_GuildMng.GetGuild( info.idGuild );
 	if( pGuild == NULL )
 		return;
-	
+
 	if( info.idVote )
 	{
 		// Vote add success
 		pGuild->AddVote( info );
-		
+
 		CWndGuildVote* pWndGuildVote = (CWndGuildVote*)g_WndMng.GetWndBase( APP_GUILD_VOTE );
 		if( pWndGuildVote )
 		{
@@ -11720,9 +11720,9 @@ void CDPClient::OnGuildAddVote( CAr & ar )
 			pCombo->ResetContent();
 
 			std::list <CGuildVote*>::iterator it = pGuild->m_votes.begin();
-			
+
 			int nIndex = -1;
-			
+
 			for ( ; it != pGuild->m_votes.end() ; ++it )
 			{
 				nIndex = pCombo->AddString( (*it)->GetTitle() );
@@ -11731,7 +11731,7 @@ void CDPClient::OnGuildAddVote( CAr & ar )
 
 			pCombo->SetCurSel(nIndex);
 			pWndGuildVote->SelChange( pGuild, nIndex );
-		}	 
+		}
 	}
 	else
 	{
@@ -11755,14 +11755,14 @@ void CDPClient::OnGuildModifyVote( CAr & ar )
 		return;
 
 	pGuild->ModifyVote( idVote, cbOperation, cbExtra );
-	
+
 	CGuildVote* pGuildVote = pGuild->FindVote( idVote );
 
 	CWndGuildVote* pWndGuildVote = (CWndGuildVote*)g_WndMng.GetWndBase(APP_GUILD_VOTE);
 
 	if( pWndGuildVote )
 	{
-		pWndGuildVote->SetCount( pGuildVote->GetVoteSelect(0).cbCount, pGuildVote->GetVoteSelect(1).cbCount, 
+		pWndGuildVote->SetCount( pGuildVote->GetVoteSelect(0).cbCount, pGuildVote->GetVoteSelect(1).cbCount,
 			pGuildVote->GetVoteSelect(2).cbCount, pGuildVote->GetVoteSelect(3).cbCount );
 	}
 }
@@ -11794,7 +11794,7 @@ void CDPClient::OnGuildAuthority( CAr & ar )
 	DWORD dwAuthority[MAX_GM_LEVEL];
 
 	ar.Read( dwAuthority, sizeof(dwAuthority) );
-	
+
 	CGuild* pGuild = g_pPlayer->GetGuild();
 	if( pGuild )
 	{
@@ -11818,7 +11818,7 @@ void CDPClient::OnGuildPenya( CAr & ar )
 	if( pGuild )
 	{
 		pGuild->m_adwPenya[dwType] = dwPenya;
-		
+
 		CWndGuild* pWndGuild = (CWndGuild*)g_WndMng.GetWndBase( APP_GUILD );
 		if( pWndGuild )
 		{
@@ -11838,13 +11838,13 @@ void CDPClient::OnGuildRealPenya( CAr & ar )
 	if( pGuild )
 	{
 		pGuild->m_nGoldGuild = nGoldGuild;
-		
+
 		CWndGuild* pWndGuild = (CWndGuild*)g_WndMng.GetWndBase( APP_GUILD );
 		if( pWndGuild )
 		{
 			pWndGuild->m_WndGuildTabInfo.UpdateData();
 		}
-		
+
 		if( 0 < pGuild->m_adwPenya[ nType ] )
 		{
 			CString str;
@@ -11871,11 +11871,11 @@ void CDPClient::OnGuildSetName( CAr & ar )
 		g_GuildMng.SetName( pGuild, szName );
 
 		g_WndMng.PutString( str );
-		
+
 		CWndGuild* pWndGuild = (CWndGuild*)g_WndMng.GetWndBase( APP_GUILD );
 		if( pWndGuild )
 			pWndGuild->m_WndGuildTabInfo.UpdateData();
-	}		
+	}
 }
 
 void CDPClient::OnGuildRank( CAr & ar )
@@ -11904,7 +11904,7 @@ void CDPClient::OnSetState( OBJID objid, CAr & ar )
 {
 	Stat stat;
 	stat.Serialize( ar );
-	
+
 	CMover* pMover =  prj.GetMover( objid );
 	if( !::IsValidObj( pMover ) )
 		return;
@@ -11966,11 +11966,11 @@ void CDPClient::OnCmdSetSkillLevel( CAr & ar )
 		SkillProp* pSkillProp = prj.GetSkillProp( pSkill->dwSkill );
 		if( pSkillProp )
 		{
-			CString str; 
+			CString str;
 			str.Format( prj.GetText( TID_GAME_SKILLLEVELUP ), pSkillProp->szName, pSkill->dwLevel );
 			g_WndMng.PutString( (LPCTSTR)str, NULL, prj.GetTextColor( TID_GAME_REAPSKILL ) );
 		}
-		
+
 		g_pPlayer->PutLvUpSkillName_2( dwSkill );
 
 #ifdef __SKILL_UI16
@@ -12036,7 +12036,7 @@ void CDPClient::OnDisguise( OBJID objid, CAr & ar )
 	ar >> dwMoverIdx;
 
 	CMover* pMover =  prj.GetMover( objid );
-	if( IsInvalidObj(pMover) )		
+	if( IsInvalidObj(pMover) )
 		return;
 
 	if( pMover )
@@ -12054,7 +12054,7 @@ void CDPClient::OnDisguise( OBJID objid, CAr & ar )
 void CDPClient::OnNoDisguise( OBJID objid, CAr & ar )
 {
 	CMover* pMover =  prj.GetMover( objid );
-	if( IsInvalidObj(pMover) )		
+	if( IsInvalidObj(pMover) )
 		return;
 
 	if( pMover )
@@ -12134,7 +12134,7 @@ void CDPClient::OnPVendorOpen( OBJID objid, CAr & ar )
 		pWndEdit->EnableWindow( FALSE );
 
 		SendEnterChattingRoom( pMover->m_idPlayer );
-		
+
 		if( pWnd->m_pwndVenderMessage == NULL )
 		{
 			g_Chatting.m_bState = TRUE;
@@ -12143,7 +12143,7 @@ void CDPClient::OnPVendorOpen( OBJID objid, CAr & ar )
 			//sun: 11, Personal shop improvement
 				if(pWnd->m_pVendor->IsActiveMover())
 					pWnd->m_pwndVenderMessage->m_nIsOwner = TRUE;
-			
+
 			pWnd->m_pwndVenderMessage->Initialize( pWnd );
 
 			pWnd->SetFocus();   // Make the personal shop window appear in front of the chat window. (design decision)
@@ -12194,7 +12194,7 @@ void CDPClient::OnPVendorClose( OBJID objid, CAr & ar )
 						apItem_VT[i].m_dwObjId = pItemBase->m_dwObjId;
 						apItem_VT[i].m_nExtra = pItemBase->m_nExtra;
 						apItem_VT[i].m_nCost = pItemBase->m_nCost;
-					}					
+					}
 				}
 				strVendorTitle = pMover->m_vtInfo.GetTitle();
 			}
@@ -12213,7 +12213,7 @@ void CDPClient::OnPVendorClose( OBJID objid, CAr & ar )
 				g_WndMng.CreateApplet( APP_VENDOR_REVISION );
 			//sun: 11, Personal shop improvement
 				// In the modified version, this is handled collectively when the personal shop is initialized
-			
+
 				pWndVendor = (CWndVendor*)g_WndMng.GetWndBase(APP_VENDOR_REVISION);
 				if(pWndVendor)
 				{
@@ -12231,7 +12231,7 @@ void CDPClient::OnPVendorClose( OBJID objid, CAr & ar )
 						pWndEdit->SetString( strVendorTitle );
 					}
 				}
-				
+
 			}
 		}
 
@@ -12298,7 +12298,7 @@ void CDPClient::OnPVendorItemNum( OBJID objid, CAr & ar )
 
 				if( pWndVendor->m_pwndVenderMessage )
 					pWndVendor->m_pwndVenderMessage->WriteBuyInfo(sBuyer, strItem, nNum, nTotal);
-			}			
+			}
 		}
 
 		pPVendor->m_vtInfo.VendorItemNum( byNth, nVend );
@@ -12320,14 +12320,14 @@ void CDPClient::OnPVendorItem( OBJID objid, CAr & ar )
 	for( BYTE i = 0; i < byVendorItem; i++ )
 	{
 		FLItemElem* pItemElem = new FLItemElem;
-		
+
 		ar >> byNth;
 		pItemElem->Deserialize( ar );
 		ar >> nExtra;
 		ar >> pItemElem->m_nCost;
-		
+
 		pItemElem->SetExtra( nExtra );
-		pItemElem->SetTexture();		
+		pItemElem->SetTexture();
 		apItemVd[byNth] = pItemElem;
 	}
 	ar >> g_Chatting.m_bState;
@@ -12351,7 +12351,7 @@ void CDPClient::OnPVendorItem( OBJID objid, CAr & ar )
 			}
 
 			pWndVendor->SetVendor( pPVendor );
-		}			
+		}
 	}
 	else
 	{
@@ -12375,7 +12375,7 @@ void CDPClient::OnAddFriendNameReqest( CAr & ar )
 
 	if( g_WndMng.m_bAllAction == FALSE )
 		return;
-	
+
 	if( g_Option.m_bMessenger == FALSE )
 	{
 		SendBlock( 2, g_pPlayer->GetName(), szLeaderName );
@@ -12430,21 +12430,21 @@ void CDPClient::OnSetHair( OBJID objid, CAr & ar )
 		b	= (float)nB / 255.0f;
 
 		pMover->SetHairColor( r, g, b );
-		
+
 		if( g_pPlayer )
 		{
 			if( g_pPlayer == pMover )
 			{
 				if( g_pBipedMesh )
-					CMover::UpdateParts( g_pPlayer->GetSex(), 
-					g_pPlayer->m_dwSkinSet, 
-					g_pPlayer->m_dwFace, 
-					g_pPlayer->m_dwHairMesh, 
-					g_pPlayer->m_dwHeadMesh, 
-					g_pPlayer->m_aEquipInfo, 
-					g_pBipedMesh, 
+					CMover::UpdateParts( g_pPlayer->GetSex(),
+					g_pPlayer->m_dwSkinSet,
+					g_pPlayer->m_dwFace,
+					g_pPlayer->m_dwHairMesh,
+					g_pPlayer->m_dwHeadMesh,
+					g_pPlayer->m_aEquipInfo,
+					g_pBipedMesh,
 					&g_pPlayer->m_Inventory );
-			
+
 				CWndInventory* pWndInventory	= (CWndInventory*)g_WndMng.GetWndBase( APP_INVENTORY );
 				if(pWndInventory && pWndInventory->GetModel())
 				{
@@ -12487,7 +12487,7 @@ void CDPClient::OnSetSkillState( CAr & ar )
 
 void CDPClient::SendCreateGuildCloak( void )
 {
-	
+
 	SendHdr( PACKETTYPE_CREATE_GUILDCLOAK );
 }
 
@@ -12553,7 +12553,7 @@ void CDPClient::OnTag( OBJID objid, CAr & ar )
 	ar >> m_nCount;
 	g_Neuz.m_nTagCount = m_nCount;
 	g_Neuz.m_bCheckTag = FALSE;
-	
+
 	for( int i = 0 ; i < g_Neuz.m_nTagCount ; i++ )
 	{
 		ar.ReadString( g_Neuz.m_strTagName[ i ], _countof( g_Neuz.m_strTagName[ i ] ) );
@@ -12829,7 +12829,7 @@ void CDPClient::SendAddVote( const char* szTitle, const char* szQuestion, const 
 void CDPClient::SendRemoveVote( u_long idVote )
 {
 	FLASSERT( idVote );
-	
+
 	BEFORESENDSOLE( ar, PACKETTYPE_NC_REMOVEVOTE, DPID_UNKNOWN );
 	CMover* pMover	= CMover::GetActiveMover();
 	ar << pMover->m_idGuild;
@@ -12954,7 +12954,7 @@ void CDPClient::OnRemoveQuest( CAr & ar )
 	CWndQuest* pWndQuest = (CWndQuest*)g_WndMng.GetApplet( APP_QUEST_EX_LIST );
 	if( pWndQuest )
 	{
-		pWndQuest->Update();	
+		pWndQuest->Update();
 	}
 }
 
@@ -12995,7 +12995,7 @@ void CDPClient::OnInitSkillPoint( CAr & ar )
 #endif //__SKILL_UI16
 	if( pSkillTree )
 		pSkillTree->InitItem(g_pPlayer->GetJob(), g_pPlayer->m_aJobSkill );
-	
+
 	g_WndMng.PutString( prj.GetText(TID_GAME_RECCURENCE), NULL, prj.GetTextColor(TID_GAME_RECCURENCE) );
 }
 
@@ -13020,9 +13020,9 @@ void CDPClient::OnDoUseSkillPoint( CAr & ar )
 		pSkillTree->InitItem(g_pPlayer->GetJob(), g_pPlayer->m_aJobSkill );
 }
 
-void CDPClient::SendUpgradeBase( DWORD dwItemId0, DWORD dwItemId1, 
-								 DWORD dwItemId2, DWORD dwItemCount2, 
-								 DWORD dwItemId3, DWORD dwItemCount3, 
+void CDPClient::SendUpgradeBase( DWORD dwItemId0, DWORD dwItemId1,
+								 DWORD dwItemId2, DWORD dwItemCount2,
+								 DWORD dwItemId3, DWORD dwItemCount3,
 								 DWORD dwItemId4, DWORD dwItemCount4,
 								 DWORD dwItemId5, DWORD dwItemCount5 )
 {
@@ -13125,11 +13125,11 @@ void	CDPClient::SendDoCollect( CObj *pObj )
 	CMover *pTarget = (CMover *)pObj;
 	if( pTarget->IsPlayer() || pTarget->IsLive() )		// Fails if it targets a player or a living one.
 		return;
-	
+
 	BEFORESENDSOLE( ar, PACKETTYPE_DO_COLLECT, DPID_UNKNOWN );
 	ar << pTarget->GetId();
 	SEND( ar, this, DPID_SERVERPLAYER );
-	
+
 }
 
 // Received from the server: objid should start gathering.
@@ -13137,9 +13137,9 @@ void	CDPClient::OnDoCollect( OBJID objid, CAr & ar )
 {
 	OBJID idTarget;
 	ar >> idTarget;
-	
+
 	CMover *pPlayer = prj.GetMover( objid );
-	if( IsValidObj( pPlayer ) ) 
+	if( IsValidObj( pPlayer ) )
 	{
 		CMover *pTarget = prj.GetMover( idTarget );
 		if( IsValidObj( pTarget ) )
@@ -13151,7 +13151,7 @@ void	CDPClient::OnDoCollect( OBJID objid, CAr & ar )
 void	CDPClient::OnStopCollect( OBJID objid, CAr & ar )
 {
 	CMover *pPlayer = prj.GetMover( objid );
-	if( IsValidObj( pPlayer ) ) 
+	if( IsValidObj( pPlayer ) )
 	{
 		pPlayer->m_pActMover->ResetState( OBJSTA_ACTION_ALL );
 	}
@@ -13164,9 +13164,9 @@ void	CDPClient::OnCreateSkillEffect( OBJID objid, CAr & ar )
 	OBJID idTarget;
 	DWORD dwSkill, dwLevel;
 	ar >> idTarget >> dwSkill >> dwLevel;
-	
+
 	CMover *pAttacker = prj.GetMover( objid );		// Active skill activator.
-	if( IsValidObj( pAttacker ) ) 
+	if( IsValidObj( pAttacker ) )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Who called this....%d %d" ), dwSkill, dwLevel );
 	}
@@ -13177,15 +13177,15 @@ void	CDPClient::OnSetStun( OBJID objid, CAr & ar )
 {
 	DWORD tmMaxTime;
 	ar >> tmMaxTime;
-	
-	CMover *pMover = prj.GetMover( objid );		// 
-	if( IsValidObj( pMover ) ) 
+
+	CMover *pMover = prj.GetMover( objid );		//
+	if( IsValidObj( pMover ) )
 	{
 		if( tmMaxTime > 0 )
 			pMover->SetStun( TRUE, tmMaxTime );
 		else
 			pMover->SetStun( FALSE );
-			
+
 	}
 }
 
@@ -13198,9 +13198,9 @@ void	CDPClient::OnSendActMsg( OBJID objid, CAr & ar )
 	ar >> nParam1;	dwMsg = (OBJMSG)nParam1;
 	ar >> bFly;
 	ar >> nParam1 >> nParam2 >> nParam3;
-	
-	CMover *pMover = prj.GetMover( objid );		// 
-	if( IsValidObj( pMover ) ) 
+
+	CMover *pMover = prj.GetMover( objid );		//
+	if( IsValidObj( pMover ) )
 	{
 		if( bFly == FALSE )
 			pMover->m_pActMover->ProcessActMsg( pMover, dwMsg, nParam1, nParam2, nParam3, 1, 0 );
@@ -13234,13 +13234,13 @@ void CDPClient::OnSexChange( OBJID objid, CAr & ar )
 		pMover->UpdateParts( !pMover->IsActiveMover() );
 		if( pMover->IsActiveMover() && g_pBipedMesh )
 		{
-			CMover::UpdateParts( pMover->GetSex(), 
-				pMover->m_dwSkinSet, 
-				pMover->m_dwFace, 
-				pMover->m_dwHairMesh, 
-				pMover->m_dwHeadMesh, 
-				pMover->m_aEquipInfo, 
-				g_pBipedMesh, 
+			CMover::UpdateParts( pMover->GetSex(),
+				pMover->m_dwSkinSet,
+				pMover->m_dwFace,
+				pMover->m_dwHairMesh,
+				pMover->m_dwHeadMesh,
+				pMover->m_aEquipInfo,
+				g_pBipedMesh,
 				&pMover->m_Inventory );
 		}
 
@@ -13251,7 +13251,7 @@ void CDPClient::OnSexChange( OBJID objid, CAr & ar )
 			{
 				pWndInventory->UpDateModel();
 			}
-		}		
+		}
 	}
 }
 
@@ -13259,7 +13259,7 @@ void CDPClient::OnRemoveSkillInfluence( OBJID objid, CAr & ar )
 {
 	WORD	wType, wID;
 	ar >> wType >> wID;
-	
+
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( (CObj*)pMover ) )
 	{
@@ -13279,7 +13279,7 @@ void CDPClient::OnSetScale( OBJID objid, CAr & ar )
 {
 	float fScalePerscale;
 	ar >> fScalePerscale;
-	
+
 	CMover* pMover	= prj.GetMover( objid );
 	if( TRUE == IsValidObj( pMover ) )
 	{
@@ -13337,7 +13337,7 @@ void CDPClient::OnChatting( OBJID objid, CAr & ar )
 				ar.ReadString( szName, _countof( szName )/*MAX_NAME*/ );
 				g_Chatting.AddChattingMember( uidPlayer, szName );
 			}
-		}		
+		}
 		break;
 	case CHATTING_ENTERMEMBER:
 		{
@@ -13346,7 +13346,7 @@ void CDPClient::OnChatting( OBJID objid, CAr & ar )
 			g_Chatting.AddChattingMember( uidPlayer, szName );
 
 			CWndVendor* pWndVendor = (CWndVendor*)g_WndMng.GetWndVendorBase();
-			
+
 			if(pWndVendor)
 			{
 				for( int i = 0 ; i < g_Chatting.GetChattingMember() ; ++i )
@@ -13357,7 +13357,7 @@ void CDPClient::OnChatting( OBJID objid, CAr & ar )
 							pWndVendor->m_pwndVenderMessage->AddChattingMemver( g_Chatting.m_szName[i] );
 					}
 				}
-			}				
+			}
 		}
 		break;
 	case CHATTING_DELETECHATTING:
@@ -13370,7 +13370,7 @@ void CDPClient::OnChatting( OBJID objid, CAr & ar )
 			ar >> uidPlayer;
 
 			CWndVendor* pWndVendor = (CWndVendor*)g_WndMng.GetWndVendorBase();
-			
+
 			if(pWndVendor)
 			{
 				for( int i = 0 ; i < g_Chatting.GetChattingMember() ; ++i )
@@ -13381,8 +13381,8 @@ void CDPClient::OnChatting( OBJID objid, CAr & ar )
 							pWndVendor->m_pwndVenderMessage->RemoveChattingMemver( g_Chatting.m_szName[i] );
 					}
 				}
-			}		
-			
+			}
+
 			g_Chatting.RemoveChattingMember( uidPlayer );
 		}
 		break;
@@ -13392,7 +13392,7 @@ void CDPClient::OnChatting( OBJID objid, CAr & ar )
 
 			ar >> uidPlayer;
 			ar.ReadString( sChat, _countof( sChat ) );
-			
+
 			CWndVendor* pWndVendor = (CWndVendor*)g_WndMng.GetWndVendorBase();
 
 			if(pWndVendor)
@@ -13405,7 +13405,7 @@ void CDPClient::OnChatting( OBJID objid, CAr & ar )
 							pWndVendor->m_pwndVenderMessage->AddMessage( g_Chatting.m_szName[i], sChat );
 					}
 				}
-				
+
 			}
 			// Chat
 		}
@@ -13420,7 +13420,7 @@ void CDPClient::OnChatting( OBJID objid, CAr & ar )
 				CWndVendor* pVendor = (CWndVendor*)g_WndMng.GetWndVendorBase();
 				if( pVendor )
 				{
-					if( pVendor->m_pwndVenderMessage != NULL )					
+					if( pVendor->m_pwndVenderMessage != NULL )
 						SAFE_DELETE( pVendor->m_pwndVenderMessage );
 				}
 			}
@@ -13458,7 +13458,7 @@ void CDPClient::OnCommonPlace( OBJID objid, CAr & ar )
 		case COMMONPLACE_QUAKE:
 			{
 				CWorld* pWorld = ((CMover*)pObj)->GetWorld();
-				
+
 				if( pWorld )
 				{
 					if( pWorld->m_pCamera )
@@ -13467,7 +13467,7 @@ void CDPClient::OnCommonPlace( OBJID objid, CAr & ar )
 					}
 				}
 			}
-			break;			
+			break;
 //		case COMMONPLACE_ERROR:
 		}
 	}
@@ -13508,17 +13508,17 @@ void CDPClient::OnCommonSkill( OBJID objid, CAr & ar )
 {
 	DWORD dwSkill, dwLevel;
 	ar >> dwSkill >> dwLevel;
-	
+
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( (CObj*)pMover ) )
 	{
 		SkillProp* pSkill = prj.GetSkillProp(dwSkill);
-		
+
 		if(pSkill == NULL )
 			return;
-		
+
 		AddSkillProp* pAddSkill = prj.GetAddSkillProp(pSkill->dwSubDefine, dwLevel);
-		
+
 		if( pAddSkill == NULL )
 			return;
 
@@ -13531,12 +13531,12 @@ void	CDPClient::OnPushPower( OBJID objid, CAr & ar )
 {
 	D3DXVECTOR3 vPos;
 	FLOAT fAngle, fPushAngle, fPower;
-	ar >> vPos;	
+	ar >> vPos;
 	ar >> fAngle;
 	ar >> fPushAngle >> fPower;
-	
-	CMover *pMover = prj.GetMover( objid );		// 
-	if( IsValidObj( pMover ) ) 
+
+	CMover *pMover = prj.GetMover( objid );		//
+	if( IsValidObj( pMover ) )
 	{
 		pMover->SetAngle( fAngle );
 		AngleToVectorXZ( &pMover->m_pActMover->m_vDeltaE, fPushAngle, fPower );	// Set the push force.
@@ -13547,7 +13547,7 @@ void	CDPClient::OnPushPower( OBJID objid, CAr & ar )
 void	CDPClient::OnResetBuffSkill( OBJID objid, CAr & ar )
 {
 	CMover *pPlayer = prj.GetMover( objid );
-	if( IsValidObj( pPlayer ) ) 
+	if( IsValidObj( pPlayer ) )
 		pPlayer->ClearBuffInst();
 }
 
@@ -13667,7 +13667,7 @@ void CDPClient::OnSetDuel( OBJID objid, CAr & ar )
 	OBJID idDuelOther;
 	OBJID dwObjid;
 	u_long idDuelParty;
-	
+
 	ar >> dwObjid >> nDuel >> nDuelState >> idDuelOther >> idDuelParty;
 
 	CMover *pPlayer = prj.GetMover( dwObjid );
@@ -13750,7 +13750,7 @@ void CDPClient::OnWantedInfo( CAr & ar )
 
 	ar >> vPos;
 	ar >> byOnline;
-	ar >> dwWorldID;		
+	ar >> dwWorldID;
 	ar.ReadString( szWorld, _countof( szWorld ) );
 
 	if( byOnline )
@@ -13768,7 +13768,7 @@ void CDPClient::OnWantedInfo( CAr & ar )
 		{
 			FLSPrintf( szBuffer, _countof( szBuffer ), prj.GetText(TID_PK_POINT_DIFFER), szWorld, vPos.x, vPos.y, vPos.z );
 		}
-		g_WndMng.OpenMessageBoxUpper( szBuffer );		
+		g_WndMng.OpenMessageBoxUpper( szBuffer );
 	}
 	else
 	{
@@ -13866,7 +13866,7 @@ void CDPClient::OnSetPlayerName( CAr & ar )
 }
 
 void	CDPClient::SendDoEscape( void )
-{	
+{
 	if( g_pPlayer )
 	{
 		CWorld* pWorld = g_pPlayer->GetWorld();
@@ -13877,7 +13877,7 @@ void	CDPClient::SendDoEscape( void )
 			return;
 		}
 
-		SendHdr( PACKETTYPE_DO_ESCAPE );	
+		SendHdr( PACKETTYPE_DO_ESCAPE );
 	}
 }
 
@@ -13898,7 +13898,7 @@ void CDPClient::SendCheering( OBJID objid )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_CHEERING, DPID_UNKNOWN );
 	ar << objid;
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::OnSetCheerParam( OBJID objid, CAr & ar )
@@ -13941,7 +13941,7 @@ void CDPClient::OnQueryEquip( OBJID objid, CAr & ar )
 	FLItemElem	aEquipInfoAdd[MAX_HUMAN_PARTS];
 
 //	EQUIP_INFO_ADD	aEquipInfoAdd[MAX_HUMAN_PARTS];// = { static_cast< EQUIP_INFO_ADD >( 0 ) };
-	
+
 	int cbEquip;
 	ar >> cbEquip;
 
@@ -14001,10 +14001,10 @@ void	CDPClient::OnSetActionPoint( OBJID objid, CAr & ar )
 {
 	int nAP;
 	ar >> nAP;		// Receive the maximum cooldown time from the server.
-	
-	if( IsInvalidObj(g_pPlayer) )	
+
+	if( IsInvalidObj(g_pPlayer) )
 		return;
-	
+
 	g_WndMng.m_pWndTaskBar->m_nActionPoint = nAP;
 }
 
@@ -14014,15 +14014,15 @@ void	CDPClient::OnSetTarget( OBJID objid, CAr & ar )
 	OBJID idTarget;
 	ar >> idTarget;		// Receive the maximum cooldown time from the server.
 	if( IsInvalidObj(g_pPlayer) )	return;
-	
+
 	CMover *pMover = prj.GetMover( idTarget );
 	if( IsValidObj(pMover) )
 		g_WorldMng()->SetObjFocus( pMover );
 }
 
-void CDPClient::SendEndSkillQueue( void )	
-{	
-	SendHdr( PACKETTYPE_ENDSKILLQUEUE );	
+void CDPClient::SendEndSkillQueue( void )
+{
+	SendHdr( PACKETTYPE_ENDSKILLQUEUE );
 }
 
 //sun: 12, Monster creation Neuz, World
@@ -14158,9 +14158,9 @@ void CDPClient::OnMailBoxReq( CAr & ar )
 		//Received; count 5 seconds from now, and if mail still has not been received, request mail.
 		g_WndMng.m_bWaitRequestMail = TRUE;
 	}
-	else 
+	else
 	{
-		
+
 		// Close the request window since there is no mail,,,
 		CWndPost* pWndPost	= (CWndPost*)g_WndMng.GetWndBase( APP_POST );
 		if( pWndPost )
@@ -14222,7 +14222,7 @@ void CDPClient::OnSummonFriend( CAr & ar )
 
 	DWORD dwId = HIWORD( dwData );
 	FLItemBase* pItemBase	= g_pPlayer->GetItemId( dwId );
-	if( pItemBase )	
+	if( pItemBase )
 	{
 		CWndSummonFriend *pWndSummonFriend	= (CWndSummonFriend*)g_WndMng.GetWndBase( APP_SUMMON_FRIEND );
 		if( !pWndSummonFriend )
@@ -14242,7 +14242,7 @@ void CDPClient::OnSummonFriendConfirm( CAr & ar )
 	ar >> objid >> dwData;
 	ar.ReadString( szName, _countof( szName ) );
 	ar.ReadString( szWorldName, _countof( szWorldName ) );
-	
+
 	if( g_pPlayer )
 	{
 		CWndSummonFriendMsg *pWndSummonFriendConfirm	= (CWndSummonFriendMsg*)g_WndMng.GetWndBase( APP_MESSAGEBOX_SUMMONFRINED );
@@ -14251,7 +14251,7 @@ void CDPClient::OnSummonFriendConfirm( CAr & ar )
 			pWndSummonFriendConfirm	= new CWndSummonFriendMsg;
 			pWndSummonFriendConfirm->Initialize( &g_WndMng );
 		}
-		pWndSummonFriendConfirm->SetData( objid, dwData, szName, szWorldName );		
+		pWndSummonFriendConfirm->SetData( objid, dwData, szName, szWorldName );
 	}
 }
 void CDPClient::OnSummonPartyConfirm( CAr & ar )
@@ -14261,7 +14261,7 @@ void CDPClient::OnSummonPartyConfirm( CAr & ar )
 	char szWorldName[256] = {0,};
 	ar >> objid >> dwData;
 	ar.ReadString( szWorldName, _countof( szWorldName ) );
-	
+
 	if( g_pPlayer )
 	{
 		CWndSummonPartyMsg* pWndSummonPartyConfirm = (CWndSummonPartyMsg*)g_WndMng.GetWndBase( APP_MESSAGEBOX_SUMMONPARTY );
@@ -14293,11 +14293,11 @@ void CDPClient::OnRemoveGuildBankItem( CAr & ar )
 void CDPClient::OnMotionArrive( OBJID objid, CAr & ar )
 {
 	DWORD objmsg;
-	
+
 	ar >> objmsg;
-	
+
 	CMover* pMover	= prj.GetMover( objid );
-	if( IsValidObj( (CObj*)pMover ) ) 
+	if( IsValidObj( (CObj*)pMover ) )
 	{
 		pMover->m_dwMotionArrive = (OBJMSG)objmsg;
 	}
@@ -14316,7 +14316,7 @@ void CDPClient::OnAddRegion( CAr & ar )
 	{
 		DPID objid;
 		ar >> objid;
-		CMover* pMover	= prj.GetMover( objid );		
+		CMover* pMover	= prj.GetMover( objid );
 		if( IsValidObj( pMover ) )
 			pMover->SetPosChanged( TRUE );
 	}
@@ -14350,8 +14350,8 @@ void CDPClient::OnCallTheRoll( CAr & ar )
 		char lpString[260]	= { 0, };
 		FLSPrintf( lpString, _countof( lpString ), prj.GetText( TID_GAME_EVENT_INSTANCE_TITLE ), ctTime.GetYear(), ctTime.GetMonth(), ctTime.GetDay() );
 
-		pWndInstantMsg->AddPostMessage( lpString );						
-	#ifdef __INTERNALSERVER		
+		pWndInstantMsg->AddPostMessage( lpString );
+	#ifdef __INTERNALSERVER
 		pWndInstantMsg->m_timer.Set( MIN(5) );
 	#else //__INTERNALSERVER
 		pWndInstantMsg->m_timer.Set( MIN(30) );
@@ -14389,7 +14389,7 @@ void CDPClient::SendReassembleStart(OBJID* pdwItemId, int count)
 		ar << pdwItemId[i];
 
 	SEND( ar, this, DPID_SERVERPLAYER );
-}	
+}
 
 void CDPClient::SendReassembleOpenWnd()
 {
@@ -14401,7 +14401,7 @@ void CDPClient::SendAlphabetOpenWnd()
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_ALPHABET_OPENWND, DPID_UNKNOWN );
 	SEND( ar, this, DPID_SERVERPLAYER );
-}	
+}
 
 void CDPClient::SendAlphabetStart(OBJID* pdwItemId, int count, int nQuestionID)
 {
@@ -14410,9 +14410,9 @@ void CDPClient::SendAlphabetStart(OBJID* pdwItemId, int count, int nQuestionID)
 	ar << nQuestionID;
 	for(int i=0; i<count; i++)
 		ar << pdwItemId[i];
-	
+
 	SEND( ar, this, DPID_SERVERPLAYER );
-}	
+}
 
 void CDPClient::SendFiveSystemOpenWnd()
 {
@@ -14423,10 +14423,10 @@ void CDPClient::SendFiveSystemOpenWnd()
 void CDPClient::SendFiveSystemBet( int nBetNum, int nBetPenya )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_FIVESYSTEM_BET, DPID_UNKNOWN );
-	
+
 	ar << nBetNum;
 	ar << nBetPenya;
-	
+
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
@@ -14448,12 +14448,12 @@ void CDPClient::SendFiveSystemDestroyWnd()
 void CDPClient::SendUltimateMakeItem( OBJID* pdwItemId )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_ULTIMATE_MAKEITEM, DPID_UNKNOWN );
-	
+
 //		ar << pdwItemId[i];
 	ar.Write( pdwItemId, sizeof(OBJID) * MAX_JEWEL );
-	
+
 	SEND( ar, this, DPID_SERVERPLAYER );
-}	
+}
 
 void CDPClient::SendUltimateMakeGem( OBJID objItemId )
 {
@@ -14692,7 +14692,7 @@ void CDPClient::OnPetFeed( OBJID objid, CAr & ar )
 {
 	WORD wEnergy;
 	ar >> wEnergy;
-	
+
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( pMover ) )
 	{
@@ -14740,7 +14740,7 @@ void CDPClient::SendLegendSkillUp(OBJID* pdwItemId, int count)
 	{
 		ar << pdwItemId[i];
 	}
-	
+
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
@@ -14748,9 +14748,9 @@ void CDPClient::SendLegendSkillUp(OBJID* pdwItemId, int count)
 void CDPClient::SendModifyStatus(int nStrCount, int nStaCount, int nDexCount, int nIntCount)
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_MODIFY_STATUS, DPID_UNKNOWN );
-	
+
 	ar << nStrCount << nStaCount << nDexCount << nIntCount;
-	
+
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
@@ -14877,7 +14877,7 @@ void CDPClient::OnGC1to1TenderOpenWnd( CAr & ar )
 	int nPenya;
 	ar >> nPenya;
 	ar >> g_GuildCombat1to1Mng.m_nJoinPenya;
-	
+
 	SAFE_DELETE(g_WndMng.m_pWndGuildCombat1to1Offer);
 	g_WndMng.m_pWndGuildCombat1to1Offer = new CWndGuildCombat1to1Offer(1);
 
@@ -14894,7 +14894,7 @@ void CDPClient::OnGC1to1TenderOpenWnd( CAr & ar )
 		{
 			g_WndMng.m_pWndGuildCombat1to1Offer->SetReqGold( nPenya );
 			g_WndMng.m_pWndGuildCombat1to1Offer->SetBackupGold( nPenya );
-			g_WndMng.m_pWndGuildCombat1to1Offer->SetGold( nPenya );			
+			g_WndMng.m_pWndGuildCombat1to1Offer->SetGold( nPenya );
 		}
 	}
 }
@@ -14919,7 +14919,7 @@ void CDPClient::OnGC1to1TenderView( CAr & ar )
 		g_WndMng.m_pWndGuildWarState->SetTime(t);
 		g_WndMng.m_pWndGuildWarState->SetRate(nRanking);
 		g_WndMng.m_pWndGuildWarState->SetGold(nPenya);
-		
+
 		for( int i=0; i<nSize; i++ )
 		{
 			ar >> ulTemp;
@@ -14938,13 +14938,13 @@ void CDPClient::OnGC1to1NowState( CAr & ar )
 	g_GuildCombat1to1Mng.m_nState = nState;
 
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-	
+
 	if( pWndWorld == NULL )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "No World" ) );
 		return;
 	}
-	
+
 	BOOL bTimeSet = FALSE;
 	switch( nState )
 	{
@@ -14976,11 +14976,11 @@ void CDPClient::OnGC1to1NowState( CAr & ar )
 				g_GuildCombat1to1Mng.ClearGuildCombat1to1Players();
 
 				bTimeSet = TRUE;
-				FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_1TO1_ENTRANCE_TIME) );	
+				FLSPrintf( pWndWorld->m_szGuildCombatStr, _countof( pWndWorld->m_szGuildCombatStr ), prj.GetText(TID_GAME_GUILDCOMBAT_1TO1_ENTRANCE_TIME) );
 
 				SAFE_DELETE( g_WndMng.m_pWndGuildCombatInfoMessageBox );
 				g_WndMng.m_pWndGuildCombatInfoMessageBox = new CGuildCombatInfoMessageBox(1);
-	
+
 				if( g_WndMng.m_pWndGuildCombatInfoMessageBox )
 				{
 					g_WndMng.m_pWndGuildCombatInfoMessageBox->Initialize(&g_WndMng);
@@ -14992,7 +14992,7 @@ void CDPClient::OnGC1to1NowState( CAr & ar )
 				int nSize;
 				u_long nPlayerId;
 				u_long nGuildId;
-			
+
 				ar >> nSize;
 
 				for( int i=0; i<nSize; i++ )
@@ -15000,7 +15000,7 @@ void CDPClient::OnGC1to1NowState( CAr & ar )
 					ar >> nPlayerId;
 					g_GuildCombat1to1Mng.AddGuildCombat1to1Player(nPlayerId);
 				}
-				
+
 				ar >> nGuildId;
 				g_GuildCombat1to1Mng.SetGuildCombat1to1Guild(nGuildId);
 				pWndWorld->m_bGuildCombat1to1Wait = FALSE;
@@ -15064,7 +15064,7 @@ void CDPClient::OnGC1to1MemberLineUpOpenWnd( CAr & ar )
 {
 	u_long nTemp;
 	int nSize;
-	
+
 	ar >> g_GuildCombat1to1Mng.m_nMinJoinPlayerLevel;
 	ar >> g_GuildCombat1to1Mng.m_nMinJoinPlayer;
 	ar >> g_GuildCombat1to1Mng.m_nMaxJoinPlayer;
@@ -15073,7 +15073,7 @@ void CDPClient::OnGC1to1MemberLineUpOpenWnd( CAr & ar )
 	SAFE_DELETE(g_WndMng.m_pWndGuildCombat1to1Selection);
 	g_WndMng.m_pWndGuildCombat1to1Selection = new CWndGuildCombat1to1Selection;
 	if( g_WndMng.m_pWndGuildCombat1to1Selection )
-		g_WndMng.m_pWndGuildCombat1to1Selection->Initialize( NULL );	
+		g_WndMng.m_pWndGuildCombat1to1Selection->Initialize( NULL );
 
 	for( int i=0; i<nSize; i++ )
 	{
@@ -15111,7 +15111,7 @@ void CDPClient::OnGuildBankLogList( CAr & ar )
 
 	ar >> byListType;
 	ar >> nLogCount;
-	
+
 	switch( byListType )
 	{
 		case GI_LOG_VIEW_ITEM_ADD:
@@ -15135,8 +15135,8 @@ void CDPClient::OnGuildBankLogList( CAr & ar )
 			}
 			break;
 	}
-	
-	char szDate[256] = { 0 };			
+
+	char szDate[256] = { 0 };
 	for(short i=0; i<nLogCount; i++)
 	{
 		CString strLog;
@@ -15147,7 +15147,7 @@ void CDPClient::OnGuildBankLogList( CAr & ar )
 		{
 			ar >> nAbilityOption;
 			ar >> nItem_count;
-			CTime cTime( (time_t)nDate );		
+			CTime cTime( (time_t)nDate );
 			FLSPrintf( szDate, _countof( szDate ), "%.2d%.2d%.2d %.2d:%.2d   ", cTime.GetYear(), cTime.GetMonth(), cTime.GetDay(), cTime.GetHour(), cTime.GetMinute() );
 
 			CString strItemName, strCharName;
@@ -15170,7 +15170,7 @@ void CDPClient::OnGuildBankLogList( CAr & ar )
 				nItem == ITEM_INDEX( 4705, II_ARM_S_CLO_CLO_DRAGON3 ) || nItem == ITEM_INDEX( 4706, II_ARM_S_CLO_CLO_DRAGON4 ) )
 				bGuildCombatCloak  = TRUE;
 
-			if( pItemProp->dwItemKind3 == IK3_CLOAK  )	// 
+			if( pItemProp->dwItemKind3 == IK3_CLOAK  )	//
 			{
 				CGuild *pGuild = g_GuildMng.GetGuild( g_pPlayer->m_idGuild );
 				if( pGuild && bGuildCombatCloak == TRUE )
@@ -15179,7 +15179,7 @@ void CDPClient::OnGuildBankLogList( CAr & ar )
 					strItemName.Format( "%s", pItemProp->szName );
 			}
 
-			if( strCharName.GetLength() > 9 ) 
+			if( strCharName.GetLength() > 9 )
 			{
 				int	nReduceCount = 0;
 
@@ -15194,8 +15194,8 @@ void CDPClient::OnGuildBankLogList( CAr & ar )
 				strCharName = strCharName.Left( nReduceCount );
 				strCharName += "...";
 			}
-			
-			if( strItemName.GetLength() > 25 ) 
+
+			if( strItemName.GetLength() > 25 )
 			{
 				int	nReduceCount = 0;
 
@@ -15221,13 +15221,13 @@ void CDPClient::OnGuildBankLogList( CAr & ar )
 				strLog.Format(prj.GetText(TID_GAME_GUILDBANK_LOG_ITEM_ADD), szDate, strCharName.GetString(), strItemName.GetString(), nItem_count);
 			else if(byListType == GI_LOG_VIEW_ITEM_REMOVE)
 				strLog.Format(prj.GetText(TID_GAME_GUILDBANK_LOG_ITEM_REMOVE), szDate, strCharName.GetString(), strItemName.GetString(), nItem_count);
-	
+
 			if(pvString)
 				pvString->push_back(strLog);
 		}
 		else if(byListType == GI_LOG_VIEW_MONEY_ADD || byListType == GI_LOG_VIEW_MONEY_REMOVE)
 		{
-			CTime cTime( (time_t)nDate );		
+			CTime cTime( (time_t)nDate );
 			FLSPrintf( szDate, _countof( szDate ), "%.2d%.2d%.2d %.2d:%.2d   ", cTime.GetYear(), cTime.GetMonth(), cTime.GetDay(), cTime.GetHour(), cTime.GetMinute() );
 
 			if(byListType == GI_LOG_VIEW_MONEY_ADD)
@@ -15263,7 +15263,7 @@ void CDPClient::OnSealChar( CAr & ar )
 		FLERROR_LOG( PROGRAM_NAME, _T( "Seal Char Count Invalid:[%d]" ), nCount );
 		return;
 	}
-	
+
 	for(short i=0; i<nCount; i++)
 	{
 		CString strLog;
@@ -15271,7 +15271,7 @@ void CDPClient::OnSealChar( CAr & ar )
 		ar >> uidPlayer[i];
 		ar.ReadString(szPlayer[i], _countof( szPlayer[i] ));
 	}
-	
+
 	if( g_pPlayer )
 	{
 		CWndSealCharSelect* pWndCWndSealCharSelect = (CWndSealCharSelect*)g_WndMng.GetWndBase( APP_SEAL_CHAR_SELECT );
@@ -15306,7 +15306,7 @@ void CDPClient::OnSealCharGet( CAr & ar )
 {
 	if( g_pPlayer )
 	{
-		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//You have been disconnected from the server.		
+		g_WndMng.OpenMessageBoxUpper( prj.GetText(TID_DIAG_0023), MB_OK, TRUE );	//You have been disconnected from the server.
 	}
 }
 
@@ -15334,11 +15334,11 @@ void CDPClient::SendReqHonorTitleChange( int nChange )
 void CDPClient::OnHonorListAck( CAr & ar )
 {
 	int nHonorTitle[MAX_HONOR_TITLE];
-	
-    for(int i = 0 ; i<MAX_HONOR_TITLE ; i++)
+
+	for(int i = 0 ; i<MAX_HONOR_TITLE ; i++)
 	{
 		ar >> nHonorTitle[i];
-		
+
 		int nNeed = CTitleManager::Instance()->GetNeedCount(i, -1);
 		if(nHonorTitle[i] >= nNeed && (0 < nNeed))
 		{
@@ -15348,7 +15348,7 @@ void CDPClient::OnHonorListAck( CAr & ar )
 				// Send notice
 				CString	strNotice;
 				strNotice.Format( prj.GetText( TID_GAME_GET_TITLE ), CTitleManager::Instance()->GetTitle(i));
-				g_WndMng.PutString( (LPCTSTR)strNotice, NULL, prj.GetTextColor( TID_GAME_GET_TITLE ) );	
+				g_WndMng.PutString( (LPCTSTR)strNotice, NULL, prj.GetTextColor( TID_GAME_GET_TITLE ) );
 			}
 		}
 		else
@@ -15359,24 +15359,24 @@ void CDPClient::OnHonorListAck( CAr & ar )
 				CTitleManager::Instance()->RemoveEarned(i);
 			}
 		}
-		
+
 	}
-	
+
 	CWndBase* pWndBase	= g_WndMng.GetWndBase( APP_CHARACTER3 );
 
 	if( pWndBase )
 		( (CWndCharacter*)pWndBase )->m_wndHonor.RefreshList();
-	
+
 }
 
 void CDPClient::OnHonorChangeAck( OBJID objid ,CAr & ar )
 {
 	int nChange;
 	ar >> nChange;
-	
+
 	CMover* pMover	= prj.GetMover( objid );
 	if( IsValidObj( pMover ) )
-	{	
+	{
 		pMover->m_nHonor = nChange;
 		pMover->SetTitle(CTitleManager::Instance()->GetTitle(pMover->m_nHonor));
 	}
@@ -15426,7 +15426,7 @@ void CDPClient::SendNPCBuff( const char* szKey )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_NPC_BUFF, DPID_UNKNOWN );
 	ar.WriteString( szKey );
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::OnEventCoupon( CAr & ar )
@@ -15440,7 +15440,7 @@ void CDPClient::OnEventCoupon( CAr & ar )
 		char lpString[260]	= { 0, };
 		FLSPrintf( lpString, _countof( lpString ), prj.GetText( TID_GAME_EVENT_COUPON ) );
 
-		pWndInstantMsg->AddPostMessage( lpString );						
+		pWndInstantMsg->AddPostMessage( lpString );
 		pWndInstantMsg->m_timer.Set( MIN(5) );
 	}
 }
@@ -15520,7 +15520,7 @@ void CDPClient::OnSecretRoomMngState( CAr & ar )
 						}
 					}
 				}
-				strTemp = prj.GetText(TID_GAME_SECRETROOM_MSG_SELECTION); //"You can now do ""Secret Room participant formation"".";		
+				strTemp = prj.GetText(TID_GAME_SECRETROOM_MSG_SELECTION); //"You can now do ""Secret Room participant formation"".";
 			}
 			break;
 		case SRMNG_ENTRANCE :
@@ -15553,7 +15553,7 @@ void CDPClient::OnSecretRoomMngState( CAr & ar )
 			{
 				bTimeSet = TRUE;
 				FLSPrintf( pWndWorld->m_szSecretRoomStr, _countof( pWndWorld->m_szSecretRoomStr ), prj.GetText(TID_GAME_SECRETROOM_WAR_TIME) );
-				strTemp = prj.GetText(TID_GAME_SECRETROOM_MSG_START); //"The Secret Room battle has started!";				
+				strTemp = prj.GetText(TID_GAME_SECRETROOM_MSG_START); //"The Secret Room battle has started!";
 			}
 			break;
 		case SRCONT_CLOSEWAIT :
@@ -15586,13 +15586,13 @@ void CDPClient::OnSecretRoomInfo( CAr & ar )
 	int nSize;
 	ar >> nContinent;
 	ar >> nType;
-	
+
 	std::map<BYTE, CSecretRoomContinent*>::iterator it = CSecretRoomMng::GetInstance()->m_mapSecretRoomContinent.find(nContinent);
 	CSecretRoomContinent* pSRCont = it->second;
 
 	switch( nType )
 	{
-		// Get the list of guilds that participated in the same continent.	
+		// Get the list of guilds that participated in the same continent.
 		case SECRETROOM_GUILDLIST :
 			{
 				if( pSRCont )
@@ -15600,7 +15600,7 @@ void CDPClient::OnSecretRoomInfo( CAr & ar )
 					pSRCont->m_vecSecretRoomTender.clear();
 					CSecretRoomMng::GetInstance()->m_pSRCont = pSRCont;	// Set the continent I belong to as a member.
 				}
-	
+
 				ar >> nSize;
 				for( int i=0; i<nSize; i++ )
 				{
@@ -15672,8 +15672,8 @@ void CDPClient::OnSecretRoomInfo( CAr & ar )
 						if( pGuild )
 							strTemp.Format( prj.GetText(TID_GAME_SECRETROOM_GUILD_FAILED), pGuild->m_szGuild );
 						break;
-				}		
-				
+				}
+
 				CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
 
 				if( pWndWorld == NULL )
@@ -15681,7 +15681,7 @@ void CDPClient::OnSecretRoomInfo( CAr & ar )
 					FLERROR_LOG( PROGRAM_NAME, _T( "No World" ) );
 					return;
 				}
-				
+
 				if( !strTemp.IsEmpty() )
 				{
 					if( g_xFlyffConfig->GetMainLanguage() != LANG_JAP )
@@ -15723,7 +15723,7 @@ void CDPClient::OnSecretRoomTenderOpenWnd( CAr & ar )
 	{
 		g_WndMng.m_pWndSecretRoomOffer->SetReqGold( nTenderPenya );
 		g_WndMng.m_pWndSecretRoomOffer->SetBackupGold( nTenderPenya );
-		g_WndMng.m_pWndSecretRoomOffer->SetGold( nTenderPenya );			
+		g_WndMng.m_pWndSecretRoomOffer->SetGold( nTenderPenya );
 	}
 }
 
@@ -15961,7 +15961,7 @@ void CDPClient::OnLordSkillUse( OBJID objid, CAr & ar )
 
 	CMover* pLord	= prj.GetMover( objid );
 	CMover* pTarget	= prj.GetUserByID( idTarget );
-	
+
 	if( IsValidObj( pLord ) && pSkill->GetSrcSfx() != NULL_ID )
 	{
 		// Apply the pSkill->GetSrcSfx() effect to pLord
@@ -16114,7 +16114,7 @@ void CDPClient::OnRainbowRacePrevRankingOpenWnd( CAr & ar )
 
 	int nSize;
 	ar >> nSize;
-	
+
 	for( int i=0; i<nSize; i++)
 		ar >> adwPlayerId[i];
 
@@ -16180,7 +16180,7 @@ void CDPClient::OnRainbowRaceMiniGameState( CAr & ar, BOOL bExt )
 					if(g_WndMng.m_pWndRRMiniGameKawiBawiBo)
 						g_WndMng.m_pWndRRMiniGameKawiBawiBo->Initialize(NULL);
 				}
-				else 
+				else
 				{
 					if(pMiniGamePacket->nState == MP_FINISH)
 					{
@@ -16238,7 +16238,7 @@ void CDPClient::OnRainbowRaceMiniGameState( CAr & ar, BOOL bExt )
 						std::string strQuestion;
 						for( int i=0; i<(int)( pPacket->vecszData.size() ); i++ )
 							strQuestion = pPacket->vecszData.at( i );
-						
+
 						g_WndMng.m_pWndRRMiniGameArithmetic->Initialize(NULL);
 						g_WndMng.m_pWndRRMiniGameArithmetic->SetNextQuestion(strQuestion.c_str(), pPacket->nParam1);
 					}
@@ -16250,7 +16250,7 @@ void CDPClient::OnRainbowRaceMiniGameState( CAr & ar, BOOL bExt )
 						std::string strQuestion;
 						for( int i=0; i<(int)( pPacket->vecszData.size() ); i++ )
 							strQuestion = pPacket->vecszData.at( i );
-						
+
 						g_WndMng.m_pWndRRMiniGameArithmetic->SetNextQuestion(strQuestion.c_str(), pPacket->nParam1);
 					}
 				}
@@ -16262,7 +16262,7 @@ void CDPClient::OnRainbowRaceMiniGameState( CAr & ar, BOOL bExt )
 						std::string strQuestion;
 						for( int i=0; i<(int)( pPacket->vecszData.size() ); i++ )
 							strQuestion = pPacket->vecszData.at( i );
-						
+
 						g_WndMng.m_pWndRRMiniGameArithmetic->SetNextQuestion(strQuestion.c_str(), pPacket->nParam1);
 					}
 				}
@@ -16283,7 +16283,7 @@ void CDPClient::OnRainbowRaceMiniGameState( CAr & ar, BOOL bExt )
 					}
 
 					if(g_WndMng.m_pWndRRMiniGameArithmetic)
-						SAFE_DELETE(g_WndMng.m_pWndRRMiniGameArithmetic);			
+						SAFE_DELETE(g_WndMng.m_pWndRRMiniGameArithmetic);
 				}
 			}
 			break;
@@ -16348,7 +16348,7 @@ void CDPClient::OnRainbowRaceMiniGameState( CAr & ar, BOOL bExt )
 						{
 							strQuestion = pPacket->vecszData.at( i );
 							g_WndMng.m_pWndRRMiniGameTyping->SetQuestion(i, strQuestion.c_str());
-						}						
+						}
 					}
 				}
 				else if(pPacket->nState == MP_FAIL)
@@ -16443,7 +16443,7 @@ void CDPClient::OnRainbowRaceMiniGameState( CAr & ar, BOOL bExt )
 				{
 					if(g_WndMng.m_pWndRainbowRaceMiniGame)
 						g_WndMng.m_pWndRainbowRaceMiniGame->m_bGameInfoRefresh = FALSE;
-					
+
 					if(g_WndMng.m_pWndRRMiniGameLadder)
 						g_WndMng.m_pWndRRMiniGameLadder->ReceiveResult(pMiniGamePacket->nState);
 				}
@@ -16561,7 +16561,7 @@ void CDPClient::OnHousingPaperingInfo( CAr & ar )
 	ar >> dwItemId;
 	ar >> bSetup;
 
-	
+
 	if( dwItemId == NULL_ID && !bSetup )	// Wallpaper, flooring reset conditions...
 	{
 		CDeployManager::GetInstance()->ChangeWallTex();
@@ -16574,13 +16574,13 @@ void CDPClient::OnHousingPaperingInfo( CAr & ar )
 	{
 		switch( pItemProp->dwItemKind3 )
 		{
-			case IK3_WALLPAPER: 
+			case IK3_WALLPAPER:
 				if(bSetup)
 					CDeployManager::GetInstance()->ChangeWallTex(pItemProp->szTextFileName);
 				else
 					CDeployManager::GetInstance()->ChangeWallTex();
 				break;
-			case IK3_CARPET: 
+			case IK3_CARPET:
 				if(bSetup)
 					CDeployManager::GetInstance()->ChangeTileTex(pItemProp->szTextFileName);
 				else
@@ -16646,7 +16646,7 @@ void CDPClient::SendHousingReqSetVisitAllow( DWORD dwPlayerId, BOOL bAllow )
 void CDPClient::SendHousingVisitRoom( DWORD dwPlayerId )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_HOUSING_VISITROOM, DPID_UNKNOWN );
-	if(g_pPlayer) 
+	if(g_pPlayer)
 	{
 		if(g_pPlayer->m_idPlayer == dwPlayerId)
 			CDeployManager::GetInstance()->SetMyRoom(TRUE);
@@ -16838,7 +16838,7 @@ void CDPClient::OnQuizSystemMessage( CAr & ar )
 	BOOL bAll;
 	int nDefinedTextId, nChannel, nTime;
 	ar >> nDefinedTextId >> bAll >> nChannel >> nTime;
-	
+
 	CString strMessage;
 	//Channel info
 	if( nChannel )
@@ -16937,7 +16937,7 @@ void CDPClient::OnQuizEventMessage( CAr & ar )
 	ar >> nState;
 
 	CWndWorld* pWndWorld = (CWndWorld*)g_WndMng.GetWndBase( APP_WORLD );
-	
+
 	if( pWndWorld )
 	{
 		if( g_xFlyffConfig->GetMainLanguage() != LANG_JAP )
@@ -16956,33 +16956,33 @@ void CDPClient::OnQuizEventMessage( CAr & ar )
 				SAFE_DELETE( g_WndMng.m_pWndQuizEventQuestionOX );
 			if( g_WndMng.m_pWndQuizEventQuestion4C )
 				SAFE_DELETE( g_WndMng.m_pWndQuizEventQuestion4C );
-			
+
 /*			DWORD dwId = NULL;
 			if( CQuiz::GetInstance()->GetType() == TYPE_OX )
 				dwId = 1116;
 			else
 				dwId = 1115;
-			
+
 			CQuiz::GetInstance()->m_pVObj = (CCtrl*)CreateObj( g_Neuz.m_pd3dDevice, OT_OBJ, dwId );
 			if( !CQuiz::GetInstance()->m_pVObj )
 				return;
-			
+
 			CQuiz::GetInstance()->m_pVObj->SetPos( CQuiz::GetInstance()->m_sQuizData.vQuizZonePos );
 			CQuiz::GetInstance()->m_pVObj->UpdateLocalMatrix();
 			g_WorldMng.Get()->AddObj( CQuiz::GetInstance()->m_pVObj, TRUE );
-			
+
 			if( CQuiz::GetInstance()->GetType() == TYPE_4C )
 			{
 				CQuiz::GetInstance()->m_pHObj = (CCtrl*)CreateObj( g_Neuz.m_pd3dDevice, OT_OBJ, dwId );
 				if( !CQuiz::GetInstance()->m_pHObj )
 					return;
-				
+
 				CQuiz::GetInstance()->m_pHObj->SetPos( CQuiz::GetInstance()->m_sQuizData.vQuizZonePos );
 				CQuiz::GetInstance()->m_pHObj->SetAngle( 90 );
 				CQuiz::GetInstance()->m_pHObj->UpdateLocalMatrix();
 				g_WorldMng.Get()->AddObj( CQuiz::GetInstance()->m_pHObj, TRUE );
 			}*/
-			
+
 		}
 /*		else if( nState == CQuiz::QE_DROP_OUT )
 		{
@@ -17028,7 +17028,7 @@ void CDPClient::OnActivateVisPet( CAr & ar )
 	OBJID objIdVisPetItem;
 	OBJID objIdVisPetId;
 	ar >> objIdVisPetItem >> objIdVisPetId;
-	
+
 	g_pPlayer->SetEatPetId( objIdVisPetId );
 	g_pPlayer->SetVisPetItem( objIdVisPetItem );
 
@@ -17097,7 +17097,7 @@ void CDPClient::OnGuildHouseAllInfo( CAr & ar )
 {
 	BOOL bSetFurnitureChannel, bHaveGuildHouse;
 	ar >> bSetFurnitureChannel >> bHaveGuildHouse;
-	
+
 	GuildHouse->SetFurnitureChannel( bSetFurnitureChannel );
 	if( bHaveGuildHouse )
 		GuildHouse->SerializeAllInfo( ar );
@@ -17117,7 +17117,7 @@ void CDPClient::OnRestPoint( CAr & ar )
 
 	int val = (int)( nRestPoint * 100 / MAX_REST_POINT );
 	FLASSERT( val > -1 && val < 101 );
-	
+
 	GuildHouse->m_nExtraExp = val;
 
 	if( g_pPlayer && g_pPlayer->IsAuthHigher( AUTH_GAMEMASTER ) )
@@ -17227,11 +17227,11 @@ void CDPClient::SendSelectedAwakeningValue( DWORD dwObjID, SERIALNUMBER iSerialN
 
 // void CDPClient::OnSafeAwakening( CAr& ar )
 // 	//Awakening was attempted during awakening cancel protection. Show the option selection window.
-// 
+//
 // 	ar >> dwObjId >> iSerialNumber;
-// 
-// 
-// 
+//
+//
+//
 
 
 #ifdef __GUILD_HOUSE_MIDDLE
@@ -17241,7 +17241,7 @@ void CDPClient::OnGuildHouseTenderMainWnd( CAr & ar )
 	//When the CWndGuildHouseBid window initializes it sends a request packet; what if the window was not created yet, or was removed right after appearing?
 	if( !g_WndMng.m_pWndGHBid )
 	{
-		g_WndMng.m_pWndGHBid = new CWndGuildHouseBid;		
+		g_WndMng.m_pWndGHBid = new CWndGuildHouseBid;
 		g_WndMng.m_pWndGHBid->Initialize( );
 	}
 
@@ -17263,7 +17263,7 @@ void CDPClient::OnGuildHouseTenderMainWnd( CAr & ar )
 
 	//Update bid button
 	g_WndMng.m_pWndGHBid->SetEnableWindow_Apply( TRUE );
-	
+
 }
 
 void CDPClient::OnGuildHouseTenderInfoWnd( CAr & ar )
@@ -17324,7 +17324,7 @@ void CDPClient::OnGuildHouseInfoWnd( CAr & ar )
 
 	g_WndMng.m_pWndGHNotice = new CWndGuildHouseNotice;
 	g_WndMng.m_pWndGHNotice->Initialize( );
-	
+
 
 	if( tGuildHouseInfo.dwGuildId == NULL_ID )
 	{
@@ -17406,7 +17406,7 @@ void	CDPClient::OnItemLinkInfo( CAr & ar )
 {
 	T_PACKET_ITEM_LINK tItemLink = { 0 };
 	FLItemElem* pItem = NULL;
-	
+
 	ar.Read( (void*)(&tItemLink), sizeof( T_PACKET_ITEM_LINK ) );
 
 	FLItemElem* pNewItem = new FLItemElem;
@@ -17425,7 +17425,7 @@ void	CDPClient::OnItemLinkInfo( CAr & ar )
 				kData.pItem = pNewItem;
 				_ShowTooltip_LinkedItem( kData.pItem );
 			}
-			else 
+			else
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "CDPClient::OnItemLinkInfo" ) );
 				SAFE_DELETE( pNewItem );
@@ -17445,8 +17445,8 @@ void	CDPClient::OnSetSleeping( OBJID objid, CAr & ar )
 	DWORD dwDuration = 0;
 	ar >> dwDuration;
 
-	CMover *pMover = prj.GetMover( objid );		// 
-	if( IsValidObj( pMover ) ) 
+	CMover *pMover = prj.GetMover( objid );		//
+	if( IsValidObj( pMover ) )
 	{
 		if( dwDuration > 0 )
 		{
@@ -17502,7 +17502,7 @@ void	CDPClient::OnResultOperExtract( CAr & ar )
 	T_PACKET_OPER_EXTRACT tOperExtract = { 0 };
 
 	ar.Read( (void*)(&tOperExtract), sizeof( T_PACKET_OPER_EXTRACT ) );
-	
+
 	if( g_WndMng.m_pWndBarunaNPC )
 		g_WndMng.m_pWndBarunaNPC->ReceivedPacket( CWndBarunaNPC::BW_EXTRACT_OPER, tOperExtract.bResult );
 }
@@ -17513,7 +17513,7 @@ void	CDPClient::OnResultOperCreate( CAr & ar )
 	//::mem_set( &tOperCreate, 0, sizeof( tOperCreate ) )
 
 	ar.Read( (void*)(&tOperCreate), sizeof( T_PACKET_OPER_CREATE ) );
-	
+
 	if( g_WndMng.m_pWndBarunaNPC )
 		g_WndMng.m_pWndBarunaNPC->ReceivedPacket( CWndBarunaNPC::BW_OPER, tOperCreate.bResult );
 }
@@ -17523,7 +17523,7 @@ void	CDPClient::OnResultCidCreate( CAr & ar )
 	T_PACKET_CID_CREATE tCidCreate = { 0 };
 
 	ar.Read( (void*)(&tCidCreate), sizeof( T_PACKET_CID_CREATE ) );
-	
+
 	if( g_WndMng.m_pWndBarunaNPC )
 		g_WndMng.m_pWndBarunaNPC->ReceivedPacket( CWndBarunaNPC::BW_CID, tCidCreate.bResult );
 }
@@ -17614,32 +17614,32 @@ void CDPClient::SendColosseumRetry( DWORD dwRetryItemObjId )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_COLOSSEUM_RETRY_REQ, DPID_UNKNOWN );
 	ar << dwRetryItemObjId;
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::SendColosseumOut( ) //Leave request
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_COLOSSEUM_LEAVE_NOTI, DPID_UNKNOWN );
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::SendColosseumRegistAdditionalRealMonsterRateItem( const DWORD dwItemObjID )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_COLOSSEUM_REGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM, DPID_UNKNOWN );
 	ar << dwItemObjID;
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::SendColosseumUnregistAdditionalRealMonsterRateItem()
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_COLOSSEUM_UNREGIST_ADDITIONAL_REAL_MONSTER_RATE_ITEM, DPID_UNKNOWN );
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::SendColosseumGetRankingInfo()
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_COLOSSEUM_GET_RANKING_INFO, DPID_UNKNOWN );
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 
@@ -17667,7 +17667,7 @@ void	CDPClient::OnColosseum_Enter( CAr & ar )
 }
 
 void	CDPClient::OnColosseum_Retry( CAr & ar )
-{	
+{
 	T_PACKET_COLOSSEUM_RETRY_ACK ack = { ( T_PACKET_COLOSSEUM_RETRY_ACK::E_RESULT ) 0 };
 	ar.Read( &ack, sizeof( ack ) );
 
@@ -17801,7 +17801,7 @@ void	CDPClient::OnColosseum_Retried( CAr & ar )
 	//Retry succeeded, so remove the resurrection window
 	SAFE_DELETE( g_WndMng.m_pWndRevival );
 	SAFE_DELETE( g_WndMng.m_pWndColosseumRetry );
-	
+
 	//Retry wait
 	SAFE_DELETE( g_WndMng.m_pWndColosseumModeless );
 	g_WndMng.m_pWndColosseumModeless = new CWndColosseumModelessBox;
@@ -17846,7 +17846,7 @@ void CDPClient::OnColosseum_RegistAdditionalRealMonsterRateItemAck( CAr & ar )
 	{
 		//Registration succeeded
 	}
-	else 
+	else
 	{
 		//Registration failed
 		g_WndMng.m_pWndColosseumReadyToStart->SetItemID( NULL_ID );
@@ -17876,7 +17876,7 @@ void CDPClient::OnColosseum_RegistedAdditionalRealMonsterRateItemNoti( CAr & ar 
 
 	//Notification that the true boss additional probability item was registered
 	//Release if NULL_ID
-	
+
 	if( !g_WndMng.m_pWndColosseumReadyToStart )
 		return;
 
@@ -17903,7 +17903,7 @@ void CDPClient::OnColosseum_RankingInfo( CAr & ar )
 }
 
 //void	CDPClient::OnColosseum_Kick( CAr & ar )
-//	//no date	
+//	//no date
 //-Colosseum
 
 
@@ -17967,7 +17967,7 @@ void CDPClient::SendCooperativeContributions_Contribute( const DWORD dwObjidNPC 
 
 	BEFORESENDSOLE( ar, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_REQ, DPID_UNKNOWN );
 	ar.Write( &req, sizeof( req ) );
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 //
 ////void CDPClient::SendCooperativeContributions_ContributeGold()
@@ -17979,7 +17979,7 @@ void CDPClient::SendCooperativeContributions_GetRanking( const DWORD dwObjidNPC 
 
 	BEFORESENDSOLE( ar, PACKETTYPE_COOPERATIVE_CONTRIBUTIONS_GET_RANKING_REQ, DPID_UNKNOWN );
 	ar.Write( &req, sizeof( req ) );
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::OnCooperativeContributions_Info( CAr & ar )
@@ -18010,7 +18010,7 @@ void CDPClient::OnCooperativeContributions_Info( CAr & ar )
 				DWORD dwItemMax			= 0;			//Donation goal
 				size_t nContributionUnit= 0;	//Donation unit
 				DWORD dwContributed		= 0;		//Completed donation amount
-				
+
 				FLCooperativeContributions_Common::SerializeInfo_GlobalItemEndCondition( ar, dwItemID, dwItemMax, nContributionUnit, dwContributed );
 				//ar >> dwItemID >> dwItemMax >> dwContributionUnit >> dwContributed;
 
@@ -18116,7 +18116,7 @@ void CDPClient::OnCooperativeContributions_Info( CAr & ar )
 	{
 		SAFE_DELETE( g_WndMng.m_pWndDonation );
 	}
-	
+
 }
 
 void CDPClient::OnCooperativeContributions_SetGlobalBuffReward( CAr & ar )
@@ -18181,7 +18181,7 @@ void CDPClient::OnCooperativeContributions_ContributeAck( CAr & ar )
 	T_PACKET_COOPERATIVE_CONTRIBUTIONS_CONTRIBUTE_ACK ack;
 	ar.Read( &ack, sizeof( ack ) );
 
-	
+
 }
 
 void CDPClient::OnCooperativeContributions_GetRankingAck( CAr & ar )
@@ -18309,7 +18309,7 @@ void	CDPClient::OnResultUpgradeItemRandomOptionGenerate( CAr & ar )
 	FLSnapshotItemUpgradeRandomOptionGenerateResultAck kPacket;
 
 	kPacket.Deserialize( ar );
-	
+
 	if( g_WndMng.m_pWndBarunaNPC )
 	{
 		g_WndMng.m_pWndBarunaNPC->ReceivedPacket( CWndBarunaNPC::BW_BARUNA_WAKEUP, kPacket.dwResult );
@@ -18343,7 +18343,7 @@ void	CDPClient::OnResultUpgradeItemRandomOptionInitialize( CAr & ar )
 	FLSnapshotItemUpgradeRandomOptionInitializeResultAck kPacket;
 
 	kPacket.Deserialize( ar );
-	
+
 	if( g_WndMng.m_pWndBarunaNPC )
 	{
 		g_WndMng.m_pWndBarunaNPC->ReceivedPacket( CWndBarunaNPC::BW_BARUNA_WAKEUP_CANCEL, kPacket.dwResult );
@@ -18472,7 +18472,7 @@ void CDPClient::OnResultDelAllPointTeleport( CAr & ar )
 	if(g_WndMng.m_pWndTeleporterMng != NULL)
 	{
 		g_WndMng.m_pWndTeleporterMng->RecDelAllPointPacket( &kDelAllPoint );
-	} 
+	}
 }
 //////////////////////////////////////////////////////////////////////////
 
@@ -18485,7 +18485,7 @@ void CDPClient::OnResultChangePointNameTeleport( CAr & ar )
 	if(g_WndMng.m_pWndTeleporterMng != NULL)
 	{
 		g_WndMng.m_pWndTeleporterMng->RecChangePointNamePacket( &kChangePointName );
-	} 
+	}
 
 }
 //////////////////////////////////////////////////////////////////////////
@@ -18570,7 +18570,7 @@ void CDPClient::OnEArena_GameResult( CAr& ar )
 }
 
 void CDPClient::OnEArena_TeamInfoForView( CAr& ar )
-{	
+{
 #ifdef _DEBUG
 	if( g_pPlayer && g_pPlayer->GetWorld() )
 	{
@@ -18579,7 +18579,7 @@ void CDPClient::OnEArena_TeamInfoForView( CAr& ar )
 			FLERROR_LOG( PROGRAM_NAME, "Error, Received EA Team Info but g_pPlayer is not located" );
 		}
 	}
-#endif 
+#endif
 
 	//Info for view info ( friend-or-foe identification )
 	FLSnapshotEventArenaGameJoinTeamInfoNoti kData;
@@ -18691,10 +18691,10 @@ void CDPClient::OnEArena_Mng_TeamInfo( CAr& ar )
 		g_WndMng.m_pWndEArenaMng = new CWndEArenaTeamMng;
 		g_WndMng.m_pWndEArenaMng->Initialize( &g_WndMng );
 	}
-	
+
 	g_WndMng.m_pWndEArenaMng->m_kTeam[0].SetData( kData.kRedTeamInfo );
 	g_WndMng.m_pWndEArenaMng->m_kTeam[0].SetMode( CWndEArenaTeam::EAM_MANAGER );
-	
+
 	g_WndMng.m_pWndEArenaMng->m_kTeam[1].SetData( kData.kBlueTeamInfo );
 	g_WndMng.m_pWndEArenaMng->m_kTeam[1].SetMode( CWndEArenaTeam::EAM_MANAGER );
 
@@ -18745,7 +18745,7 @@ void CDPClient::OnResultTreasureChestOpen(  CAr& ar )
 		g_WndMng.OpenMessageBox(prj.GetText( TID_MMI_TREASURE_NOTCLOSEDUI));
 		return;
 	}
-	else 
+	else
 	{
 		SAFE_DELETE( g_WndMng.m_pWndTreasurechest);
 		g_WndMng.m_pWndTreasurechest = new CFLWndTreasurechest_Open();
@@ -18921,7 +18921,7 @@ void CDPClient::OnConsignmentSale_RegistedInfoListAck( CAr & ar )
 		CWndCM_Sub2Registration* pWndTarget = &g_WndMng.m_pWndProxyMarket->m_kWndPage2;
 
 		pWndTarget->SetListData( kAck.m_vecSaleInfoList );
-		
+
 	}
 }
 
@@ -18936,7 +18936,7 @@ void CDPClient::OnConsignmentSale_BuyItemAck( CAr & ar )
 
 	if( g_WndMng.m_pWndProxyMarket )
 	{
-		CWndCM_Sub1List* pWndSub1 =  &g_WndMng.m_pWndProxyMarket->m_kWndPage1; 
+		CWndCM_Sub1List* pWndSub1 =  &g_WndMng.m_pWndProxyMarket->m_kWndPage1;
 		pWndSub1->SendPacket_Refresh( );
 	}
 }
@@ -18976,7 +18976,7 @@ void CDPClient::OnConsignmentSale_SearchAck( CAr & ar )
 		//item datas
 		pWndTarget->SetListData( kAck.m_vecSaleInfoList );
 	}
-	
+
 }
 
 void CDPClient::OnConsignmentSale_SaleGoldInfoListAck( CAr & ar )
@@ -19003,7 +19003,7 @@ void CDPClient::OnConsignmentSale_TaxAck( CAr & ar )
 		CWndCM_Sub2Registration* pWndTarget = &g_WndMng.m_pWndProxyMarket->m_kWndPage2;
 		pWndTarget->OnPacket_Tax( kAck.m_nTax );
 	}
-	
+
 }
 
 void	CDPClient::OnCombine_Result( CAr & ar )
@@ -19099,10 +19099,10 @@ void CDPClient::OnMadrigalGiftPointNoti( CAr& ar )
 	if( pWndMadrigalGift )
 	{
 		pWndMadrigalGift->SetStep( (WndMadrigalGift::eGiftStep)kPacket.byCurrStep );
-		
+
 		BYTE byPercent = static_cast<BYTE>( ( kPacket.nCurrPoint * 100 ) / kPacket.nMaxPoint );
 
-		pWndMadrigalGift->SetPointPercent( (int)byPercent );	
+		pWndMadrigalGift->SetPointPercent( (int)byPercent );
 		pWndMadrigalGift->SetLevelForCompensation( static_cast<WORD>( kPacket.nCurrRewardLevel ) );
 		pWndMadrigalGift->SetGiftBoxButtonEnable( kPacket.bActivate );
 	}
@@ -19189,7 +19189,7 @@ void CDPClient::OnCommonItemExchangeAck( CAr& ar )
 	CWndCommonItemExchange* pWndCommonItemExchange( (CWndCommonItemExchange*)g_WndMng.GetWndBase( APP_DIALOG_EVENT ) );
 	FLERROR_ASSERT_LOG_RETURN_VOID( pWndCommonItemExchange, _T("[Packet Communication] General exchange window pointer is invalid.") );
 
-	pWndCommonItemExchange->SetReceivedPacket();	
+	pWndCommonItemExchange->SetReceivedPacket();
 }
 
 
@@ -19208,7 +19208,7 @@ void	CDPClient::OnChangePartyKindNoti( CAr & ar )
 {
 	SAFE_DELETE( g_WndMng.m_pWndPartyChangeName );
 	g_WndMng.m_pWndPartyChangeName = new CWndPartyChangeName;
-	g_WndMng.m_pWndPartyChangeName->Initialize( &g_WndMng );	
+	g_WndMng.m_pWndPartyChangeName->Initialize( &g_WndMng );
 }
 
 void	CDPClient::OnSetPartyEffectModeNoti( CAr & ar )
@@ -19227,7 +19227,7 @@ void CDPClient::SendUnSealItem(DWORD dwUnSealKeyItemIndex, DWORD dwUnSealItemInd
 	ar << dwUnSealKeyItemIndex;
 	ar << dwUnSealItemIndex;
 
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void CDPClient::SendFillElldinsJarWithPotion( DWORD dwPotionItemIndex, DWORD dwElldinsJarItemIndex )
@@ -19236,7 +19236,7 @@ void CDPClient::SendFillElldinsJarWithPotion( DWORD dwPotionItemIndex, DWORD dwE
 	ar << dwPotionItemIndex;
 	ar << dwElldinsJarItemIndex;
 
-	SEND( ar, this, DPID_SERVERPLAYER );	
+	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
 void	CDPClient::SendTeleportToNPC( const DWORD dwNPC_ObjID, const int nMMI_ID )
@@ -19300,11 +19300,11 @@ void	CDPClient::OnRefreshBuffAdjValue( CAr & ar )
 void	CDPClient::OnPetLootOption( CAr & ar )
 {
 
-	
+
 	SAFE_DELETE( g_WndMng.m_pWndPetLootOption );
 	g_WndMng.m_pWndPetLootOption = new CWndPetLootOption;
 	g_WndMng.m_pWndPetLootOption->Initialize(&g_WndMng);;
-	
+
 	/*SAFE_DELETE( g_WndMng.m_pWndPartyChangeName );
 	g_WndMng.m_pWndPartyChangeName = new CWndPartyChangeName;
 	g_WndMng.m_pWndPartyChangeName->Initialize( &g_WndMng );	*/

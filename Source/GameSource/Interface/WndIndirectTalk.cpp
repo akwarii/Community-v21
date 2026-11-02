@@ -10,14 +10,14 @@
   CtrlId : WIDC_BUTTON1 - Send
 ****************************************************/
 
-CWndIndirectTalk::CWndIndirectTalk() 
-{ 
-} 
-CWndIndirectTalk::~CWndIndirectTalk() 
-{ 
-} 
-void CWndIndirectTalk::OnDraw( C2DRender* p2DRender ) 
-{ 
+CWndIndirectTalk::CWndIndirectTalk()
+{
+}
+CWndIndirectTalk::~CWndIndirectTalk()
+{
+}
+void CWndIndirectTalk::OnDraw( C2DRender* p2DRender )
+{
 	CWorld* pWorld = g_WorldMng();
 	CMover* pMover = (CMover*)pWorld->GetObjFocus();
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
@@ -27,10 +27,10 @@ void CWndIndirectTalk::OnDraw( C2DRender* p2DRender )
 	else
 		FLIntToString( 0, szNum, _countof( szNum ), 10 );
 	pWndEdit->SetString( szNum );
-} 
-void CWndIndirectTalk::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+}
+void CWndIndirectTalk::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Write code here
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT2);
 	pWndEdit->AddWndStyle( EBS_AUTOVSCROLL );
@@ -41,39 +41,39 @@ void CWndIndirectTalk::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // Calling this function the first time opens the window.
-BOOL CWndIndirectTalk::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndIndirectTalk::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Opens the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_ADMIN_INDIRECT_TALK, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  >Used when opening the window directly 
-BOOL CWndIndirectTalk::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  >Used when opening the window directly
+BOOL CWndIndirectTalk::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndIndirectTalk::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndIndirectTalk::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndIndirectTalk::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndIndirectTalk::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndIndirectTalk::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndIndirectTalk::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndIndirectTalk::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndIndirectTalk::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndIndirectTalk::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	CWorld* pWorld = g_WorldMng();
 	CObj* pObj = pWorld->GetObjFocus();
 	if( pObj && pObj->GetType() == OT_MOVER )
@@ -103,6 +103,5 @@ BOOL CWndIndirectTalk::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult 
 		Destroy( TRUE );
 		return TRUE;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
-
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

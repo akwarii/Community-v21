@@ -19,15 +19,15 @@ public:
 	volatile long	m_cb;
 	volatile long	m_nActiveAttackNum;
 	CRect			m_rect;
-	D3DXVECTOR3		m_vPos; // Only meaningful for flying 
+	D3DXVECTOR3		m_vPos; // Only meaningful for flying
 	u_short			m_uTime;
 	short			m_cbTime;
 
 	u_short			m_cbRespawn;
 	BOOL			m_bHalf;
 	BOOL			m_bRemove;
-	int m_nItemMin; // Item min count  
-	int m_nItemMax; // Item max count  
+	int m_nItemMin; // Item min count
+	int m_nItemMax; // Item max count
 	int m_nDayMin;
 	int m_nDayMax;
 	int m_nHourMin;
@@ -42,7 +42,7 @@ public:
 #endif // __S1108_BACK_END_SYSTEM
 
 	DWORD	m_dwAiState;
-	float	m_fAngle;	
+	float	m_fAngle;
 	DWORD	m_dwPatrolIndex;
 	BYTE    m_bPatrolCycle: 1;			// Full loop? Or end->start->end direction
 #ifdef __RES0807
@@ -50,7 +50,7 @@ public:
 #endif	// __RES0807
 
 	DWORD m_dwAI;	//added by gmpbigsun( 20101012 ) : per-area AI
-	
+
 public:
 //	Constructions
 	CRespawnInfo();
@@ -60,7 +60,7 @@ public:
 	CRespawnInfo&	operator=( const CRespawnInfo & ri );
 	void			Clear( void )	{	m_cb	= 0;	}
 	u_long			Get( void )		{	return m_cb;	}
-	void			Increment( BOOL bActiveAttack );	
+	void			Increment( BOOL bActiveAttack );
 	void			GetPos( D3DXVECTOR3 & v, BOOL bRespawn=TRUE );
 #ifdef __RES0807
 	BOOL	GenResPoint( CWorld* pWorld );
@@ -81,7 +81,7 @@ public:
 
 	//	Operations
 private:
-	BOOL	DoRemove( int nRespawnNo, int nType ); // Perform actual Remove 
+	BOOL	DoRemove( int nRespawnNo, int nType ); // Perform actual Remove
 public:
 	int		Add( CRespawnInfo & ri, int nType = RESPAWNTYPE_REGION );
 	CRespawnInfo*	GetRespawnInfo( int nRespawnNo, int nType );

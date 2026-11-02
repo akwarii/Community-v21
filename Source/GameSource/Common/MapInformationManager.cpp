@@ -9,14 +9,14 @@
 #include "Continent.h"
 #include "ResData.h"
 //-----------------------------------------------------------------------------
-CMapInformationManager::CMapInformationManager( void ) : 
-m_pPCArrowTexture( NULL ), 
-m_pPartyPCArrowTexture( NULL ), 
-m_pTeleportationPositionTexture( NULL ), 
-m_pDestinationPositionTexture( NULL ), 
-m_pNPCPositionTexture( NULL ), 
-m_pUserMarkPositionTexture( NULL ), 
-m_pHyperlinkMarkPositionTexture( NULL ), 
+CMapInformationManager::CMapInformationManager( void ) :
+m_pPCArrowTexture( NULL ),
+m_pPartyPCArrowTexture( NULL ),
+m_pTeleportationPositionTexture( NULL ),
+m_pDestinationPositionTexture( NULL ),
+m_pNPCPositionTexture( NULL ),
+m_pUserMarkPositionTexture( NULL ),
+m_pHyperlinkMarkPositionTexture( NULL ),
 m_pRainbowNPCInformationPack( NULL ),
 m_pTexTeleport_General( NULL ),
 m_pTexTeleport_User( NULL )
@@ -163,9 +163,9 @@ DWORD CMapInformationManager::InsertUserMarkPositionInfo( const CString& strName
 {
 	if( static_cast< int >( m_UserMarkPositionInfoList.size() ) >= USER_MARK_MAX_SIZE )
 	{
-		g_WndMng.PutString( 
-			prj.GetText( TID_ERROR_MAP_EX_MARK_MAX_NUMBER ), 
-			NULL, 
+		g_WndMng.PutString(
+			prj.GetText( TID_ERROR_MAP_EX_MARK_MAX_NUMBER ),
+			NULL,
 			prj.GetTextColor( TID_ERROR_MAP_EX_MARK_MAX_NUMBER ) );
 
 		return FALSE;
@@ -436,7 +436,7 @@ BOOL CMapInformationManager::LoadPropMapComboBoxData( void )
 
 		CMapComboBoxData* pMapComboBoxData = new CMapComboBoxData( dwMapComboBoxDataID, eMapComboBoxCategory, strMapComboBoxTitle );
 		pMapComboBoxData->SetPictureFileName( strMapPictureFileName );
-		
+
 		if( eMapComboBoxCategory == MCC_MAP_NAME )
 		{
 			//gmpbigsun( 20110712 ) : fixed leak

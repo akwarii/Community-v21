@@ -20,14 +20,14 @@
 #define		LIMIT_USER_COUNT	50
 
 
-class CQuiz 
+class CQuiz
 {
 public:
 	enum {	QE_CLOSE, QE_OPEN, QE_CLOSE_WAIT, QE_WATCHINGZONE_OPEN, QE_QUESTION, QE_CORRECT_ANSWER, QE_DROP_OUT, QE_WINNER	};
-	
+
 	CQuiz();
 	~CQuiz();
-	
+
 	static CQuiz* GetInstance();
 
 	void	SetType( int nType )	{	m_nType = nType;	}
@@ -35,7 +35,7 @@ public:
 
 private:
 	int			m_nType;		// O/X or multiple choice...
-	
+
 #if defined(__DBSERVER) || defined(__WORLDSERVER)
 public:
 	typedef struct _QUIZLIST
@@ -45,7 +45,7 @@ public:
 		int		nCorrect;		// Quiz answer
 		int		nItemId;		// Item id to give when the answer is correct
 		int		nItemNum;		// Item count
-		
+
 		void Serialize( CAr & ar )
 		{
 			if( ar.IsStoring() )
@@ -70,7 +70,7 @@ public:
 		}
 	} QUIZLIST;
 	typedef std::vector<QUIZLIST>	VEC_QUIZLIST;
-	
+
 	void	SetAutoMode( BOOL bAuto )	{	m_bAuto = bAuto;	}
 	BOOL	IsAutoMode()	{	return m_bAuto;		}
 	void	SetRun( BOOL bRun )		{	m_bRun = bRun;	}
@@ -79,22 +79,22 @@ public:
 	void	Clear();
 	void	LoadScript();
 #endif // defined(__DBSERVER) || defined(__WORLDSERVER)
-	
+
 #if defined(__CLIENT) || defined(__WORLDSERVER)
 public:
 	enum {	ZONE_QUIZ = 100, ZONE_1, ZONE_2, ZONE_3, ZONE_4, ZONE_WATCHING, ZONE_EXIT	};
-	
+
 	void	SetState( int nState )	{	m_nState = nState;	}
 	int		GetState()	{	return m_nState;	}
 	void	InitQuizData( int nType );
 	int		GetZoneType( CMover* pMover );
 #endif // defined(__CLIENT) || defined(__WORLDSERVER)
-	
+
 #ifdef __WORLDSERVER
 public:
 	void	SetNextTime( DWORD dwNextTime )		{	m_dwNextTime = dwNextTime;	}
 	DWORD	GetNextTime()		{	return m_dwNextTime;	}
-	
+
 	void	Process();
 	void	OpenQuizEvent();
 	void	MakeQuizList( QUIZLIST & QL );
@@ -112,22 +112,22 @@ public:
 private:
 	BOOL	IsInQuizEventPlayer( CWorld* pWorld, int nLayer, int nIndex );
 #endif // __WORLDSERVER
-	
+
 #if defined(__DBSERVER) || defined(__WORLDSERVER)
 private:
 	BOOL			m_bAuto;						// GM or Auto
 	BOOL			m_bRun;
 	DWORD			m_dwEntranceTime;				// Entry time
-	
+
 public:
 	int				m_nQuizSize;					// Number of quiz questions
 	VEC_QUIZLIST	m_vecQuizList;					// Quiz list
 #endif // defined(__DBSERVER) || defined(__WORLDSERVER)
-	
+
 #if defined(__CLIENT) || defined(__WORLDSERVER)
 private:
 	int				m_nState;						// Progress state
-	
+
 	typedef struct _QUIZDATA
 	{
 		D3DXVECTOR3		vQuizZonePos;				// Quiz zone coordinates
@@ -136,13 +136,13 @@ private:
 		CRect			aExampleRect[MAX_EXAMPLE];	// Question view area
 		CRect			QuizEventRect;				// Quiz event zone area
 	} QUIZDATA;
-	
+
 public:
 	QUIZDATA		m_sQuizData;
 	//	CObj*			m_pVObj;
 	//	CObj*			m_pHObj;
 #endif // defined(__CLIENT) || defined(__WORLDSERVER)
-	
+
 #ifdef __WORLDSERVER
 private:
 	struct QUIZNPC
@@ -167,7 +167,7 @@ private:
 
 	QUIZNPC			m_sNPC;
 #endif // __WORLDSERVER
-	
+
 #ifdef __CLIENT
 public:
 	std::string			m_strQuestion;

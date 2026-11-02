@@ -39,7 +39,7 @@ public:
 	static CPCBangInfo* GetInstance();
 	DWORD	GetConnectTime()			{ return (g_tmCurrent - m_dwConnectTime)/SEC(1); }
 #endif // __CLIENT
-	
+
 private:
 	DWORD	m_dwPCBangClass;
 	DWORD	m_dwConnectTime;
@@ -51,14 +51,14 @@ private:
 #ifdef __WORLDSERVER
 typedef std::map<DWORD, CPCBangInfo> MAPPBI;
 
-class CPCBang  
+class CPCBang
 {
 public:
 	CPCBang();
 	~CPCBang();
 	static CPCBang*	GetInstance();
-	
-	BOOL	LoadScript();		
+
+	BOOL	LoadScript();
 
 	void	SetPCBangPlayer( FLWSUser* pUser, DWORD dwPCBangClass );	// add the PC cafe user to the list.
 	void	DestroyPCBangPlayer( DWORD dwPlayerId );	// save the disconnect time.
@@ -71,11 +71,11 @@ public:
 	float	GetPieceItemDropFactor( FLWSUser* pUser );		// get the item drop rate to be increased.
 	void	SetApply( BOOL bApply );
 	BOOL	IsApply()				{ return m_bApply; }
-	
+
 private:
 	CPCBangInfo*	GetPCBangInfo( DWORD dwPlayerId );			// is it a PC cafe user?
 	int		GetPlayTime( DWORD dwConnectTime ) { return ( g_tmCurrent - dwConnectTime ) / MIN(60); }	// total play time since connecting
-	
+
 	MAPPBI m_mapPCBang;	// PC cafe user info
 	std::vector<float>	m_vecfExp;			// experience by time period
 	std::vector<float>	m_vecfDropRate;		// item drop rate by time period

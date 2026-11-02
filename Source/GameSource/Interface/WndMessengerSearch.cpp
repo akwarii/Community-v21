@@ -9,36 +9,36 @@ extern	CDPCertified	g_dpCertified;
 /****************************************************
   WndId : APP_MESSENGER_SEARCH - User search
   CtrlId : WIDC_STATIC_ID - ID search
-  CtrlId : WIDC_EDIT_ID - 
+  CtrlId : WIDC_EDIT_ID -
   CtrlId : WIDC_STATIC_SERVER - Search by server
-  CtrlId : WIDC_COMBOBOX_SERVER - 
+  CtrlId : WIDC_COMBOBOX_SERVER -
   CtrlId : WIDC_STATIC_SEX - Search by gender
   CtrlId : WIDC_RADIO_MALE - Male
   CtrlId : WIDC_RADIO_FEMALE - Female
   CtrlId : WIDC_BUTTON_OK - Button
   CtrlId : WIDC_BUTTON_CANCLE - Button
-  CtrlId : WIDC_LIST - 
+  CtrlId : WIDC_LIST -
 ****************************************************/
 
-CWndMessengerSearch::CWndMessengerSearch() 
-{ 
-} 
-CWndMessengerSearch::~CWndMessengerSearch() 
-{ 
-} 
-void CWndMessengerSearch::OnDraw( C2DRender* p2DRender ) 
-{ 
-} 
-void CWndMessengerSearch::OnInitialUpdate() 
-{ 
-	CWndNeuz::OnInitialUpdate(); 
+CWndMessengerSearch::CWndMessengerSearch()
+{
+}
+CWndMessengerSearch::~CWndMessengerSearch()
+{
+}
+void CWndMessengerSearch::OnDraw( C2DRender* p2DRender )
+{
+}
+void CWndMessengerSearch::OnInitialUpdate()
+{
+	CWndNeuz::OnInitialUpdate();
 	// Code here
 
 	CWndComboBox* pWndComboBox = (CWndComboBox*)GetDlgItem( WIDC_COMBOBOX_SERVER );
-	
+
 	CWndTabCtrl* pWndTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_LIST );
 	WTCITEM tabTabItem;
-	
+
 	m_wndFriend.Create( WLVS_ICON, CRect( 0, 0, 250, 250 ), pWndTabCtrl, 11 );
 	m_wndFriend.AddWndStyle( WBS_NODRAWFRAME );
 
@@ -71,8 +71,8 @@ void CWndMessengerSearch::OnInitialUpdate()
 	pWndButton[ 0 ]->SetGroup( TRUE );
 	pWndButton[ 2 ]->SetCheck( TRUE );
 	nSexSearch = 3;
-	
-	
+
+
 
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -80,39 +80,39 @@ void CWndMessengerSearch::OnInitialUpdate()
 	CPoint point( rectRoot.right - rectWindow.Width(), 110 );
 	Move( point );
 	MoveParentCenter();
-} 
+}
 // The window opens when this function is called for the first time.
-BOOL CWndMessengerSearch::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ ) 
-{ 
+BOOL CWndMessengerSearch::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
+{
 	// Open the window with the resource set in Daisy.
 	return CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_MESSENGER_SEARCH, 0, CPoint( 0, 0 ), pWndParent );
-} 
+}
 /*
-  Used when opening the window directly 
-BOOL CWndMessengerSearch::Initialize( CWndBase* pWndParent, DWORD dwWndId ) 
-{ 
-	CRect rectWindow = m_pWndRoot->GetWindowRect(); 
-	CRect rect( 50 ,50, 300, 300 ); 
-	SetTitle( _T( "title" ) ); 
-	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId ); 
-} 
+  Used when opening the window directly
+BOOL CWndMessengerSearch::Initialize( CWndBase* pWndParent, DWORD dwWndId )
+{
+	CRect rectWindow = m_pWndRoot->GetWindowRect();
+	CRect rect( 50 ,50, 300, 300 );
+	SetTitle( _T( "title" ) );
+	return CWndNeuz::Create( WBS_THICKFRAME | WBS_MOVE | WBS_SOUND | WBS_CAPTION, rect, pWndParent, dwWndId );
+}
 */
-BOOL CWndMessengerSearch::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase ) 
-{ 
-	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase ); 
-} 
+BOOL CWndMessengerSearch::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
+{
+	return CWndNeuz::OnCommand( nID, dwMessage, pWndBase );
+}
 void CWndMessengerSearch::OnSize( UINT nType, int cx, int cy ) \
-{ 
-	CWndNeuz::OnSize( nType, cx, cy ); 
-} 
-void CWndMessengerSearch::OnLButtonUp( UINT nFlags, CPoint point ) 
-{ 
-} 
-void CWndMessengerSearch::OnLButtonDown( UINT nFlags, CPoint point ) 
-{ 
-} 
-BOOL CWndMessengerSearch::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult ) 
-{ 
+{
+	CWndNeuz::OnSize( nType, cx, cy );
+}
+void CWndMessengerSearch::OnLButtonUp( UINT nFlags, CPoint point )
+{
+}
+void CWndMessengerSearch::OnLButtonDown( UINT nFlags, CPoint point )
+{
+}
+BOOL CWndMessengerSearch::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
+{
 	switch(nID)
 	{
 		case WIDC_BUTTON_OK:
@@ -148,6 +148,5 @@ BOOL CWndMessengerSearch::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 		default:
 			break;
 	}
-	return CWndNeuz::OnChildNotify( message, nID, pLResult ); 
-} 
-
+	return CWndNeuz::OnChildNotify( message, nID, pLResult );
+}

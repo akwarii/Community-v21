@@ -201,5 +201,3 @@ void CRC32::TruncatedFinal(byte *hash, unsigned int size)
 
 	Reset();
 }
-
-

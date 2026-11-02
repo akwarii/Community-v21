@@ -22,7 +22,7 @@ CEventMonster::~CEventMonster()
 }
 
 CEventMonster* CEventMonster::GetInstance( void )
-{	
+{
 	static CEventMonster sEventMonster;
 	return &sEventMonster;
 }
@@ -58,7 +58,7 @@ void CEventMonster::LoadScript()
 		EventMonster.fItemDropRange = static_cast<float>( lua.GetFieldToNumber( -1, "fItemDropRange" ) );
 		EventMonster.bPet = lua.GetFieldToBool( -1, "bPet" );
 		EventMonster.bGiftBox = lua.GetFieldToBool( -1, "bGiftBox" );
-		
+
 		m_mapEventMonster.insert( make_pair( dwId, EventMonster ) );
 		lua.Pop( 1 );
 	}
@@ -71,7 +71,7 @@ BOOL CEventMonster::IsEventMonster( DWORD dwId )
 	std::map< DWORD, __EVENTMONSTER >::iterator it = m_mapEventMonster.find( dwId );
 	if( it != m_mapEventMonster.end() )
 		return TRUE;
-	
+
 	return FALSE;
 }
 
@@ -81,15 +81,15 @@ BOOL CEventMonster::SetEventMonster( DWORD dwId )
 	if( m_it != m_mapEventMonster.end() )
 		return TRUE;
 
-	return FALSE;	
+	return FALSE;
 }
 
 BOOL CEventMonster::IsPetAble()
 {
 	if( m_it != m_mapEventMonster.end() )
 		return m_it->second.bPet;
-	
-	return FALSE;	
+
+	return FALSE;
 }
 
 BOOL CEventMonster::IsGiftBoxAble()
@@ -97,7 +97,7 @@ BOOL CEventMonster::IsGiftBoxAble()
 	if( m_it != m_mapEventMonster.end() )
 		return m_it->second.bGiftBox;
 
-	return FALSE;	
+	return FALSE;
 }
 
 
@@ -105,7 +105,7 @@ DWORD CEventMonster::GetLootTime()
 {
 	if( m_it != m_mapEventMonster.end() )
 		return m_it->second.dwLootTime;
-	
+
 	return 0;
 }
 
@@ -113,7 +113,7 @@ int CEventMonster::GetLevelGap()
 {
 	if( m_it != m_mapEventMonster.end() )
 		return m_it->second.nLevel;
-	
+
 	return MAX_CHARACTER_LEVEL;
 }
 

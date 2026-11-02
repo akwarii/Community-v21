@@ -29,7 +29,7 @@ public:
 	BOOL	m_bDrag;
 	DWORD	m_dwListCtrlStyle;
 	CMover*		m_pMover;
-	
+
 	void	InitVendor( CMover* pMover );
 	void	Create( DWORD dwListCtrlStyle, const RECT& rect, CWndBase* pParentWnd, UINT nID );
 
