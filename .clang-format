@@ -3,8 +3,6 @@
 BasedOnStyle: LLVM
 Language: Cpp
 
-# The only deviations from LLVM:
-# - include order is significant here (stdafx.h first, headers that depend on earlier ones), so do not sort.
-# - the working tree uses CRLF; keep whatever the file already has.
+# The only deviation from LLVM: include order is significant here (stdafx.h first, headers that depend on
+# earlier ones), so do not sort.
 SortIncludes: Never
-LineEnding: DeriveCRLF

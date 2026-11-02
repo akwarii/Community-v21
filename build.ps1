@@ -17,6 +17,10 @@
 .PARAMETER StopServers
     Stop any running server/client from Data\Program and Client before copying (copying over a running exe fails).
 
+.PARAMETER MaxCpu
+    Limit MSBuild's parallel project builds (/m:N). A full rebuild with unlimited /m can fail with C1090/C1041 PDB errors;
+    rerun with -MaxCpu 2 then.
+
 .PARAMETER NoCopy
     Build only; do not copy anything into Data\Program / Client.
 
@@ -27,7 +31,8 @@
 param(
     [string]$Toolset,
     [switch]$StopServers,
-    [switch]$NoCopy
+    [switch]$NoCopy,
+    [int]$MaxCpu = 0
 )
 
 $ErrorActionPreference = 'Stop'
@@ -95,7 +100,7 @@ function Invoke-Build([string]$Solution, [string]$Configuration) {
     $name = [IO.Path]::GetFileNameWithoutExtension($Solution)
     $log  = Join-Path $logDir "$name.log"
     Step "Building $name ($Configuration|Win32)"
-    & $msbuild $Solution "/p:Configuration=$Configuration" '/p:Platform=Win32' "/p:PlatformToolset=$Toolset" '/m' '/nologo' '/v:m' "/flp:logfile=$log;verbosity=normal" | Out-Null
+    & $msbuild $Solution "/p:Configuration=$Configuration" '/p:Platform=Win32' "/p:PlatformToolset=$Toolset" $(if ($MaxCpu -gt 0) { "/m:$MaxCpu" } else { '/m' }) '/nologo' '/v:m' "/flp:logfile=$log;verbosity=normal" | Out-Null
     if ($LASTEXITCODE -ne 0) {
         Write-Host "Build FAILED: $name  (full log: $log)" -ForegroundColor Red
         Select-String -Path $log -Pattern ' error ' | Select-Object -First 15 | ForEach-Object { '  ' + $_.Line.Trim() }

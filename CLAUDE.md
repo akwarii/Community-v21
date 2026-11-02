@@ -26,7 +26,10 @@ session. See the `verify-change` skill. A green build proves little for data; a 
 - Do not touch `#if __VER` blocks. Never-defined macros that are commented-out or documented switches are not dead code.
 - Encodings: C++ sources and old data are CP949; translated/new data is UTF-8 with BOM; world `.rgn/.wld` are UTF-16.
   Edit CP949/mixed files byte-safe with Python (latin1 round trip) or `scripts/data/*`; do not use the Edit tool on them.
-  Data files need CRLF (the scanner ends `//` comments at `\r`); `git show` gives LF, so fixtures built from it parse as empty.
+  Line endings: the repository stores and checks out LF (`.gitattributes`: `* text=auto eol=lf`, CRLF only for `.sln/.bat/.cmd/.rc`).
+  The scanner ends lines at `\r`, so `CScanner::Read` expands LF-only text to CRLF in memory (`NormalizeLineEndings`); a buffer that already
+  contains a CR is left alone. Five tables with bare LFs inside strings (`textClient.script/.strings`, `Language/InvalidName_CHI/THA/TWN.txt`)
+  keep their CRLF line ends and are marked `-text`: never convert them.
 - Do not translate runtime keys (Korean chat aliases in `FuncTextCmd.cpp`, `HwOption.cpp` keywords, font glyph strings,
   console commands such as `/텔레`, `SendGMSay("건의")`).
 - Data tables are loaded by name: after moving/renaming a file grep the file name AND its stem, update the tools in
@@ -34,7 +37,6 @@ session. See the `verify-change` skill. A green build proves little for data; a 
 - A missing text makes the client print the raw `IDS_...`/`TID_...` id. `WorldDialog.txt` is indexed by line number
   (keep line count and order) and its key lines must stay unique.
 - Stop all Neuz/server processes before scripted edits of `Data/Resource/*.h` (they hold them open).
-- LF migration is deferred by the user; keep CRLF in the working tree.
 - Formatting: `.clang-format` is plain LLVM (only `SortIncludes: Never` and `LineEnding: DeriveCRLF` differ). New and rewritten code follows it
   (`clang-format.exe` is in `C:\Program Files\Microsoft Visual Studio8\Community\VC\Tools\Llvmdin`); do not mass-reformat old code (tabs, Allman).
 - Say plainly when a mistake of mine caused a problem, fix it, and note the lesson in the plan.
@@ -50,6 +52,7 @@ Use subagents for bulk translation (see `translate-data`), not for searches you 
 - Python: `py -3 -I <file.py>`; the `python` command is a Store stub. Never pipe a heredoc into python (`py -3 -I -` hangs): write a file first.
   Heredocs in bash eat backslashes: avoid `\\` in inline Python, use the Write tool for scripts.
 - `Start-Sleep N` followed by other commands in one call can be blocked: put waits inside script files.
+- A full rebuild can fail with `C1090`/`C1041` (PDB) errors after mass file changes: delete the git-ignored `Output\Win32` and run `build.ps1 -MaxCpu 4`.
 - Long commands (> 2 min) get moved to the background: use `timeout` on the tool call or run in the background and wait for the notification.
 - Console output of Korean needs `sys.stdout.reconfigure(encoding='utf-8')` in Python.
 - clangd is the IDE language server: `Source/GenCompileCommands.py` regenerates `compile_commands.json`; do not hand-edit `.clangd`.
