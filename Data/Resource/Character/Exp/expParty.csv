@@ -1,0 +1,12 @@
+// Party levels (0 based): experience and points
+index,exp,point
+0,0,0
+1,200,15
+2,200,15
+3,250,15
+4,300,15
+5,350,15
+6,400,15
+7,450,15
+8,500,15
+9,500,15

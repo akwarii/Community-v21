@@ -180,27 +180,6 @@ void CGuildTable::Serialize( CAr & ar )
 	}
 }
 
-// Read from script file
-BOOL CGuildTable::ReadBlock( CScript & script )
-{
-	script.GetToken(); // {
-	DWORD dwVal = script.GetNumber();
-
-	int i=0;
-	for( ; *script.token != '}' ; ++i )
-	{
-		m_table[ i ].dwPxpCount = dwVal;
-		m_table[ i ].dwPenya    = script.GetNumber();
-		m_table[ i ].nMaxMember = static_cast< WORD >( script.GetNumber() );
-
-		dwVal = script.GetNumber();
-	}
-
-	FLASSERT( i <= MAX_GUILD_LEVEL );
-	m_nCount = i;
-	return TRUE;
-}
-
 // Number of PXP contributions needed to level up
 DWORD CGuildTable::GetPxpCount(int nLevel) const
 {

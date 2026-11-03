@@ -539,7 +539,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		else if( scanner.Token == "expTable" )
 		{
 			scanner.GetToken();
-			LoadExpTable( scanner.token );
+			LoadExpTable();
 		}
 		else if( scanner.Token == "MotionProp" )
 		{
@@ -3371,199 +3371,167 @@ void CProject::InterpretRandomItem(LPRANDOM_ITEM /*pRandomItem*/,CScript& script
 	}
 }
 
-BOOL CProject::LoadExpTable( LPCTSTR lpszFileName )
+namespace
 {
-	CScript script;
-	if( script.Load(lpszFileName) == FALSE )
+	// 0 ... nMax - 1: where the row goes (the file names the index so a row can not move by accident)
+	bool IndexInRange( const FLRow& rRow, const char* szFile, int nMax )
+	{
+		const int nIndex	= rRow.Int( "index" );
+		if( nIndex >= 0 && nIndex < nMax )
+			return true;
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: index %d is outside 0 ... %d ]" ), szFile, (int)rRow.Index() + 1, nIndex, nMax - 1 );
+		return false;
+	}
+}
+
+// the experience tables (Character/Exp/*.csv)
+BOOL CProject::LoadExpTable()
+{
+	std::string strFile;
+
+	strFile	= "Character/Exp/expCharacter.csv";
+	FLTable kCharacter;
+	if( kCharacter.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "exp1", FLColumn::INT64 }, { "exp2", FLColumn::INT64 }, { "lpPoint", FLColumn::UINT }, { "limitExp", FLColumn::INT64 } } ) == false )
+		return FALSE;
+	ZeroMemory( m_aExpCharacter, sizeof( m_aExpCharacter ) );
+	for( const FLRow& kRow : kCharacter )
+	{
+		if( IndexInRange( kRow, strFile.c_str(), MAX_EXPCHARACTER ) == false )
+			return FALSE;
+		EXPCHARACTER& rExp	= m_aExpCharacter[ kRow.Int( "index" ) ];
+		rExp.nExp1		= kRow.Int64( "exp1" );
+		rExp.nExp2		= kRow.Int64( "exp2" );
+		rExp.dwLPPoint	= kRow.UInt( "lpPoint" );
+		rExp.nLimitExp	= kRow.Int64( "limitExp" );
+	}
+
+	strFile	= "Character/Exp/expFlight.csv";
+	FLTable kFlight;
+	if( kFlight.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "fxp", FLColumn::UINT }, { "fxp2", FLColumn::UINT } } ) == false )
+		return FALSE;
+	ZeroMemory( m_aFxpCharacter, sizeof( m_aFxpCharacter ) );
+	for( const FLRow& kRow : kFlight )
+	{
+		if( IndexInRange( kRow, strFile.c_str(), MAX_FXPCHARACTER ) == false )
+			return FALSE;
+		m_aFxpCharacter[ kRow.Int( "index" ) ].dwFxp	= kRow.UInt( "fxp" );
+		m_aFxpCharacter[ kRow.Int( "index" ) ].dwFxp2	= kRow.UInt( "fxp2" );
+	}
+
+	strFile	= "Character/Exp/expLPPoint.csv";
+	FLTable kLP;
+	if( kLP.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "lp", FLColumn::UINT } } ) == false )
+		return FALSE;
+	ZeroMemory( m_aExpLPPoint, sizeof( m_aExpLPPoint ) );
+	for( const FLRow& kRow : kLP )
+	{
+		if( IndexInRange( kRow, strFile.c_str(), MAX_EXPLPPOINT ) == false )
+			return FALSE;
+		m_aExpLPPoint[ kRow.Int( "index" ) ]	= kRow.UInt( "lp" );
+	}
+
+	strFile	= "Character/Exp/expSkill.csv";
+	FLTable kSkill;
+	if( kSkill.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "exp", FLColumn::UINT } } ) == false )
+		return FALSE;
+	ZeroMemory( m_aExpSkill, sizeof( m_aExpSkill ) );
+	for( const FLRow& kRow : kSkill )
+	{
+		if( IndexInRange( kRow, strFile.c_str(), MAX_EXPSKILL ) == false )
+			return FALSE;
+		m_aExpSkill[ kRow.Int( "index" ) ]	= kRow.UInt( "exp" );
+	}
+
+	strFile	= "Character/Exp/expParty.csv";
+	FLTable kParty;
+	if( kParty.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "exp", FLColumn::UINT }, { "point", FLColumn::UINT } } ) == false )
+		return FALSE;
+	ZeroMemory( m_aExpParty, sizeof( m_aExpParty ) );
+	for( const FLRow& kRow : kParty )
+	{
+		if( IndexInRange( kRow, strFile.c_str(), MAX_PARTYLEVEL ) == false )
+			return FALSE;
+		m_aExpParty[ kRow.Int( "index" ) ].Exp	= kRow.UInt( "exp" );
+		m_aExpParty[ kRow.Int( "index" ) ].Point	= kRow.UInt( "point" );
+	}
+
+	strFile	= "Character/Exp/expPartySkill.csv";
+	FLTable kPartySkill;
+	if( kPartySkill.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "exp", FLColumn::UINT }, { "level", FLColumn::UINT } } ) == false )
+		return FALSE;
+	ZeroMemory( m_aAddExpParty, sizeof( m_aAddExpParty ) );
+	for( const FLRow& kRow : kPartySkill )
+	{
+		if( IndexInRange( kRow, strFile.c_str(), MAX_ADDEXPPARTY ) == false )
+			return FALSE;
+		m_aAddExpParty[ kRow.Int( "index" ) ].Exp	= kRow.UInt( "exp" );
+		m_aAddExpParty[ kRow.Int( "index" ) ].Level	= kRow.UInt( "level" );
+	}
+
+	if( CGuildTable::GetInstance().Load( "Character/Exp/expGuild.csv" ) == FALSE )
 		return FALSE;
 
-	DWORD dwVal;
-	int i = 0;
-
-	script.GetToken(); // subject or FINISHED
-	while( script.tok != FINISHED )
+	strFile	= "Character/Exp/expDropLuck.csv";
+	FLTable kLuck;
+	if( kLuck.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "luck0", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck1", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck2", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck3", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck4", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck5", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck6", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck7", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck8", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck9", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck10", FLColumn::UINT, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+	static const char* s_aszLuck[ 11 ]	= { "luck0", "luck1", "luck2", "luck3", "luck4", "luck5", "luck6", "luck7", "luck8", "luck9", "luck10" };
+	memset( m_adwExpDropLuck, 0, sizeof( m_adwExpDropLuck ) );
+	for( const FLRow& kRow : kLuck )
 	{
-		i = 0;
-		if( script.Token == _T( "expCharacter" ) )
-		{
-			EXPINTEGER nVal;
-			ZeroMemory( m_aExpCharacter, sizeof( m_aExpCharacter ) );
-			script.GetToken(); // {
-			nVal	= script.GetExpInteger();
-			while( *script.token != '}' )
-			{
-				m_aExpCharacter[i].nExp1	= nVal;
-				m_aExpCharacter[i].nExp2	= script.GetExpInteger();
-				m_aExpCharacter[i].dwLPPoint	= script.GetNumber();
-				m_aExpCharacter[i++].nLimitExp		= script.GetExpInteger();
-				nVal	= script.GetExpInteger();
-			}
-		}
-		else if( script.Token == _T( "expFlight" ) )
-		{
-			ZeroMemory( m_aFxpCharacter, sizeof( m_aFxpCharacter ) );
-			script.GetToken(); // {
-			dwVal = script.GetNumber();
-			while( *script.token != '}' )
-			{
-				m_aFxpCharacter[ i ].dwFxp = dwVal;
-				m_aFxpCharacter[ i++ ].dwFxp2 = script.GetNumber();
-				dwVal = script.GetNumber();
-			}
-		}
-		else if( script.Token == _T( "expLPPoint" ) )
-		{
-			ZeroMemory( m_aExpLPPoint, sizeof( m_aExpLPPoint ) );
-			script.GetToken(); // {
-			dwVal = script.GetNumber();
-			while( *script.token != '}' )
-			{
-				m_aExpLPPoint[ i++ ] = dwVal;
-				dwVal = script.GetNumber();
-			}
-		}
-		else if( script.Token == _T( "expJobLevel" ) )
-		{
-			script.GetToken(); // {
-			dwVal = script.GetNumber();
-			while( *script.token != '}' )
-			{
-				script.GetNumber();		// skip
-				script.GetNumber();		// skip
-			}
-		}
-		else if( script.Token == _T( "expSkill" ) )
-		{
-			ZeroMemory( m_aExpSkill, sizeof( m_aExpSkill ) );
-			script.GetToken(); // {
-			dwVal = script.GetNumber();
-			while( *script.token != '}' )
-			{
-				m_aExpSkill[ i++ ] = dwVal;
-				dwVal = script.GetNumber();
-			}
-		}
-		else if( script.Token == _T( "attackStyle" ) )
-		{
-			script.GetToken(); // {
-			dwVal = script.GetNumber();
-			while( *script.token != '}' )
-			{
-				script.GetNumber();
-				script.GetNumber();
-				dwVal = script.GetNumber();
-			}
-		}
-		else if( script.Token == _T( "expParty" ) )
-		{
-			ZeroMemory( m_aExpParty, sizeof( m_aExpParty ) );
-			script.GetToken(); // {
-			dwVal = script.GetNumber();
-			while( *script.token != '}' )
-			{
-				m_aExpParty[ i ].Exp = dwVal;
-				m_aExpParty[ i++ ].Point = script.GetNumber();
-				dwVal = script.GetNumber();
-			}
-		}
-		else if( script.Token == _T( "expPartySkill" ) )
-		{
-			ZeroMemory( m_aAddExpParty, sizeof( m_aAddExpParty ) );
-			script.GetToken(); // {
-			dwVal = script.GetNumber();
-			while( *script.token != '}' )
-			{
-				m_aAddExpParty[ i ].Exp = dwVal;
-				m_aAddExpParty[ i++ ].Level = script.GetNumber();
-				dwVal = script.GetNumber();
-			}
-		}
-		else if( script.Token == _T( "expCompanyTest" ) )
-		{
-			CGuildTable::GetInstance().ReadBlock( script );
-		}
-		else if( script.Token == _T( "expDropLuck" ) )
-		{
-			memset( m_adwExpDropLuck, 0, sizeof(m_adwExpDropLuck) );
-			script.GetToken();	// {
-			DWORD* pdw	= &m_adwExpDropLuck[0][0];
-			DWORD dwValue	= (DWORD)script.GetNumber();	//
-			while( *script.token != '}' )
-			{
-				FLASSERT( pdw <= &m_adwExpDropLuck[121][10] );
-				*pdw	= dwValue;
-				pdw++;
-				dwValue	= script.GetNumber();
-			}
-		}
-		else if( script.Token == _T( "Setitem" ) )
-		{
-			script.GetToken();	// {
-			int	 nAbilityOption		= 0;
-			int nVal	= script.GetNumber();
-			while( *script.token != '}' )
-			{
-				m_aSetItemAvail[nAbilityOption].nHitRate	= nVal;
-				m_aSetItemAvail[nAbilityOption].nBlock	= script.GetNumber();
-				m_aSetItemAvail[nAbilityOption].nMaxHitPointRate	= script.GetNumber();
-				m_aSetItemAvail[nAbilityOption].nAddMagic	= script.GetNumber();
-				m_aSetItemAvail[nAbilityOption].nAdded	= script.GetNumber();
-				nVal	= script.GetNumber();
-				nAbilityOption++;
-			}
-		}
-		else if( script.Token == _T( "expUpitem" ) )
-		{
-			ZeroMemory( m_aExpUpItem, sizeof( m_aExpUpItem ) );
-			script.GetToken();		// {
-			int i = 0, j = 0, nVal;
-			while( 1 )
-			{
-				nVal = script.GetNumber();
-				if( *script.token == '}' )	break;
-				j = 0;
-				m_aExpUpItem[ j++ ][ i ] = nVal;
-				m_aExpUpItem[ j++ ][ i ] = script.GetNumber();
-				m_aExpUpItem[ j++ ][ i ] = script.GetNumber();
-				m_aExpUpItem[ j++ ][ i ] = script.GetNumber();
-				m_aExpUpItem[ j++ ][ i ] = script.GetNumber();
-				m_aExpUpItem[ j++ ][ i ] = script.GetNumber();
-#ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-				m_aExpUpItem[ j++ ][ i ] = script.GetNumber();
-#endif
-
-				i++;
-			}
-#ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-			if( j != 7 )
-#else
-			if( j != 6 )
-#endif
-				FLERROR_LOG( PROGRAM_NAME, _T( "Column count of expUpitem block data does not match. %d" ), j );
-			if( i != _MAX_ENCHANT_LEVEL + 1 )
-				FLERROR_LOG( PROGRAM_NAME, _T( "Row count of expUpitem block data does not match. %d" ), j );
-
-
-		} // expUpitem
-		else if( script.Token == _T( "RestExpFactorTable" ) )
-		{
-			int nMinLevel, nMaxLevel;
-			float fFactor;
-			script.GetToken(); // {
-			while( 1 )
-			{
-				nMinLevel	= script.GetNumber();
-				if( *script.token == '}' ) break;
-				nMaxLevel	= script.GetNumber();
-				fFactor		= script.GetFloat();
-#ifdef __WORLDSERVER
-				GuildHouseMng->AddRestExpFactorTable( nMinLevel, nMaxLevel, fFactor );
-#endif // __WORLDSERVER
-			}
-		}
-
-		script.GetToken(); // type name or }
+		if( IndexInRange( kRow, strFile.c_str(), 122 ) == false )
+			return FALSE;
+		for( int i = 0; i < 11; ++i )
+			m_adwExpDropLuck[ kRow.Int( "index" ) ][ i ]	= kRow.UInt( s_aszLuck[ i ] );
 	}
+
+	strFile	= "Character/Exp/setItemAvail.csv";
+	FLTable kSetItem;
+	if( kSetItem.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "hitRate", FLColumn::INT }, { "block", FLColumn::INT }, { "maxHitPointRate", FLColumn::INT }, { "addMagic", FLColumn::INT }, { "added", FLColumn::INT } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kSetItem )
+	{
+		if( IndexInRange( kRow, strFile.c_str(), 11 ) == false )
+			return FALSE;
+		SETITEMAVAIL& rAvail	= m_aSetItemAvail[ kRow.Int( "index" ) ];
+		rAvail.nHitRate			= kRow.Int( "hitRate" );
+		rAvail.nBlock			= kRow.Int( "block" );
+		rAvail.nMaxHitPointRate	= kRow.Int( "maxHitPointRate" );
+		rAvail.nAddMagic		= kRow.Int( "addMagic" );
+		rAvail.nAdded			= kRow.Int( "added" );
+	}
+
+	strFile	= "Character/Exp/expUpItem.csv";
+	FLTable kUpItem;
+	if( kUpItem.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "weapon", FLColumn::INT }, { "helmet", FLColumn::INT }, { "suit", FLColumn::INT },
+		{ "gauntlet", FLColumn::INT }, { "boots", FLColumn::INT }, { "shield", FLColumn::INT }, { "gem", FLColumn::INT } } ) == false )
+		return FALSE;
+	static const char* s_aszUpItem[ 7 ]	= { "weapon", "helmet", "suit", "gauntlet", "boots", "shield", "gem" };
+	ZeroMemory( m_aExpUpItem, sizeof( m_aExpUpItem ) );
+	for( const FLRow& kRow : kUpItem )
+	{
+		if( IndexInRange( kRow, strFile.c_str(), _MAX_ENCHANT_LEVEL + 1 ) == false )
+			return FALSE;
+		for( int j = 0; j < 7; ++j )
+			m_aExpUpItem[ j ][ kRow.Int( "index" ) ]	= kRow.Int( s_aszUpItem[ j ] );
+	}
+	if( kUpItem.Size() != _MAX_ENCHANT_LEVEL + 1 )
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s: %d rows, expected %d ]" ), strFile.c_str(), (int)kUpItem.Size(), _MAX_ENCHANT_LEVEL + 1 );
+
+	strFile	= "Character/Exp/restExpFactor.csv";
+	FLTable kRest;
+	if( kRest.Load( strFile.c_str(), { { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT }, { "factor", FLColumn::FLOAT } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kRest )
+	{
+		const int nMinLevel		= kRow.Int( "minLevel" );
+		const int nMaxLevel		= kRow.Int( "maxLevel" );
+		const float fFactor		= kRow.Float( "factor" );
+#ifdef __WORLDSERVER
+		GuildHouseMng->AddRestExpFactorTable( nMinLevel, nMaxLevel, fFactor );
+#endif // __WORLDSERVER
+	}
+
 	return TRUE;
 }
 

@@ -43,7 +43,7 @@ propQuest "Quest/propQuest-Scenario.script"
 propQuest "Quest/propQuest-DungeonandPK.script" 
 
 
-expTable   "Character/expTable.script"
+expTable   "Character/Exp"
 help       "Client\help.inc"
 
 // Event

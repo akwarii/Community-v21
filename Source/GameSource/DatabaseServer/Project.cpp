@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 #include "project.h"
 //#include "company.h"
 #include <lang.h>
@@ -161,7 +162,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		else if( s.Token == _T( "expTable" ) )
 		{
 			s.GetToken();
-			LoadExpTable( s.token );
+			LoadExpTable();
 		}
 	}	while( s.tok != FINISHED );
 
@@ -391,36 +392,28 @@ BOOL CProject::LoadDefOfWorld( LPCTSTR lpszFileName )
 	return( TRUE );
 }
 
-BOOL CProject::LoadExpTable( LPCTSTR lpszFileName )
+BOOL CProject::LoadExpTable()
 {
 #ifdef __DBSERVER
-	CScript s;
-	if( s.Load( lpszFileName ) == FALSE )
+
+	if( CGuildTable::GetInstance().Load( "Character/Exp/expGuild.csv" ) == FALSE )
 		return FALSE;
-	int i	= 0;
 
-	s.GetToken();	// subject or FINISHED
-	while( s.tok != FINISHED )
+	const std::string strFile	= "Character/Exp/expParty.csv";
+	FLTable kParty;
+	if( kParty.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "exp", FLColumn::UINT }, { "point", FLColumn::UINT } } ) == false )
+		return FALSE;
+	ZeroMemory( m_aExpParty, sizeof( m_aExpParty ) );
+	for( const FLRow& kRow : kParty )
 	{
-		i	= 0;
-		if( s.Token == _T( "expCompanyTest" ) )
+		const int nIndex	= kRow.Int( "index" );
+		if( nIndex < 0 || nIndex >= MAX_PARTYLEVEL )
 		{
-			CGuildTable::GetInstance().ReadBlock( s );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: index %d is outside 0 ... %d ]" ), strFile.c_str(), (int)kRow.Index() + 1, nIndex, MAX_PARTYLEVEL - 1 );
+			return FALSE;
 		}
-		else if( s.Token == _T( "expParty" ) )
-		{
-			ZeroMemory( m_aExpParty, sizeof( m_aExpParty ) );
-			s.GetToken();	// {
-			DWORD dwVal	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				m_aExpParty[i].Exp	= dwVal;
-				m_aExpParty[i++].Point	= s.GetNumber();
-				dwVal	= s.GetNumber();
-			}
-		}
-
-		s.GetToken();	// type name or }
+		m_aExpParty[ nIndex ].Exp	= kRow.UInt( "exp" );
+		m_aExpParty[ nIndex ].Point	= kRow.UInt( "point" );
 	}
 #endif	// __DBSERVER
 	return TRUE;

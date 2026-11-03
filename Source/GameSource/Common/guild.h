@@ -161,12 +161,11 @@ class CGuildTable
 public:
 	virtual ~CGuildTable();
 
-	BOOL	Load(LPCTSTR szFileName);
 	DWORD	GetPxpCount(int nLevel) const;
 	DWORD	GetPenya(int nLevel) const;
 	WORD	GetMaxMemeber(int nLevel) const;
 	void	Serialize( CAr & ar );
-	BOOL	ReadBlock( CScript & script );
+	BOOL	Load( const char* szFile );
 	int		GetMaxLevel() const { return m_nCount; }
 
 	static CGuildTable& GetInstance();

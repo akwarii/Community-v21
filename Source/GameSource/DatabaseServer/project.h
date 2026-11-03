@@ -176,7 +176,7 @@ public:
 	CString GetLangScript( CScript& script );
 
 #if defined(__DBSERVER)
-	BOOL	LoadExpTable( LPCTSTR lpszFileName );
+	BOOL	LoadExpTable();
 #endif	// __DBSERVER
 	MoverProp*  GetMoverProp( int nIndex )
 	{

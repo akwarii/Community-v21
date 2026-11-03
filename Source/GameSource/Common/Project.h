@@ -1061,7 +1061,7 @@ public:
 	BOOL			LoadPropSfx( LPCTSTR lpszFileName );
 	BOOL			LoadPropCtrl( LPCTSTR lpszFileName, CIndexArray<CtrlProp>*	apObjProp);
 	BOOL			LoadMotionProp( LPCTSTR lpszFileName );
-	BOOL			LoadExpTable( LPCTSTR lpszFileName );
+	BOOL			LoadExpTable();
 	BOOL			LoadPropMoverEx_AI_SCAN( LPCTSTR szFileName, CScript &script, int nVal );
 	BOOL			LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, int nVal );
 	BOOL			LoadPropMoverEx_AI_MOVE( LPCTSTR szFileName, CScript &script, int nVal );

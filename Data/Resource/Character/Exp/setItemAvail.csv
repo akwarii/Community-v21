@@ -1,0 +1,12 @@
+// Set item bonus by the number of equipped parts (row 0 = 2 parts, +1): hit rate, block rate, additional HP rate, magic attack, additional stats
+index,hitRate,block,maxHitPointRate,addMagic,added
+0,0,0,0,0,0
+1,0,0,0,0,0
+2,5,3,0,3,0
+3,10,3,0,4,0
+4,10,3,5,5,1
+5,20,6,5,6,1
+6,20,6,5,7,1
+7,30,10,10,8,2
+8,30,10,10,9,2
+9,45,15,20,10,3
