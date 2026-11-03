@@ -48,6 +48,7 @@ public:
 	bool Bool( const char* szColumn, bool bDefault = false ) const;
 	std::string String( const char* szColumn, const char* szDefault = "" ) const;
 	int Symbol( const char* szColumn, int nDefault = 0 ) const;		// a SYMBOL (or INT) column as number
+	std::string Text( const char* szColumn ) const;		// a STRING column that holds a text id (IDS_xxx): the text of the catalog, else the cell itself
 	size_t Index() const { return m_nRow; }				// 0 based data row
 
 private:

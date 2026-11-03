@@ -1,0 +1,18 @@
+// Penalty on death by character level (a row applies up to its level). HP and EXP values are percent x 100 (8000 = 80%).
+// REVIVAL: HP recovered on revival; DECEXP: EXP lost on death; LEVEL_DOWN: 1 = the character can lose a level
+kind,level,value
+REVIVAL,1,8000
+REVIVAL,2,6000
+REVIVAL,5,5000
+REVIVAL,10,4000
+REVIVAL,200,3000
+DECEXP,20,0
+DECEXP,29,600
+DECEXP,59,500
+DECEXP,89,400
+DECEXP,99,300
+DECEXP,109,200
+DECEXP,129,150
+DECEXP,200,100
+LEVEL_DOWN,20,0
+LEVEL_DOWN,200,1

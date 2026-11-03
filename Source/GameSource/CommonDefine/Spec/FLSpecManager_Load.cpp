@@ -1,5 +1,6 @@
 
 #include "StdAfx.h"
+#include "../../Common/FLTable.h"
 
 
 bool	FLSpecManager::LoadSpecItem()
@@ -449,30 +450,25 @@ bool	FLSpecManager::LoadSpecWorldExpandLayer()
 
 bool	FLSpecManager::LoadSpecChargeZoneWorld()
 {
-	CScript kScanner;
-
-	if( kScanner.Load( "WorldData/PaidWorldSet.txt", FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( "WorldData/PaidWorldSet.csv", { { "index", FLColumn::UINT, FLColumn::UNIQUE }, { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" }, { "x", FLColumn::FLOAT },
+		{ "y", FLColumn::FLOAT }, { "z", FLColumn::FLOAT }, { "name", FLColumn::STRING } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Charge Zone World Property Load Failed." ) );
 		return false;
 	}
 
-	DWORD dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
-
-	while( kScanner.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
 		T_CHARGE_ZONE_WORLD		kWorld = { 0 };
 
-		kWorld.dwIndex			= dwIndex;
-		kWorld.dwWorldID		= static_cast<DWORD>( kScanner.GetNumber() );
-		kWorld.kStartingPos.x	= kScanner.GetFloat();
-		kWorld.kStartingPos.y	= kScanner.GetFloat();
-		kWorld.kStartingPos.z	= kScanner.GetFloat();
+		kWorld.dwIndex			= kRow.UInt( "index" );
+		kWorld.dwWorldID		= static_cast<DWORD>( kRow.Symbol( "world" ) );
+		kWorld.kStartingPos.x	= kRow.Float( "x" );
+		kWorld.kStartingPos.y	= kRow.Float( "y" );
+		kWorld.kStartingPos.z	= kRow.Float( "z" );
 
-		kScanner.GetToken();
-		kScanner.Token.TrimRight();
-
-		FLStrcpy( kWorld.szWorldName, _countof( kWorld.szWorldName ), kScanner.Token );
+		FLStrcpy( kWorld.szWorldName, _countof( kWorld.szWorldName ), kRow.Text( "name" ).c_str() );
 
 		PT_WORLD_EXPAND_LAYER pSpec	= GetSpecWorldExpandLayer( kWorld.dwWorldID );
 		if( pSpec != NULL )
@@ -492,9 +488,8 @@ bool	FLSpecManager::LoadSpecChargeZoneWorld()
 		}
 
 		m_mapChargeZoneWorldByWorldID.insert( SpecChargeZoneWorldMap::value_type( kWorld.dwWorldID, kWorld ) );
-
-		dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
 	}
+
 
 	return true;
 }

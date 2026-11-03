@@ -1,0 +1,5 @@
+// Refine limit level per kind of item
+key,value
+NORMAL,0
+AL,0
+NONE,0

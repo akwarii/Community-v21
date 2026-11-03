@@ -245,6 +245,7 @@ BOOL CEveSchool::LoadPos( LPCSTR lpszFileName )
 			m_avPos[id-1]	= vPos;
 		id	= s.GetNumber();
 	}
+
 	return TRUE;
 }
 

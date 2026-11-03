@@ -1,0 +1,10 @@
+// Player kill (chaos) settings; colors are 0xAARRGGBB, attack times in seconds
+key,value
+GENERAL_COLOR,0xffffffff
+READY_COLOR,0xffffc0cb
+CHAO_COLOR,0xffff0000
+GENERAL_ATTACK_TIME,16
+READY_ATTACK_TIME,8
+LIMITE_LEVEL,20
+DIE_PROPENSITY_MIN,300
+DIE_PROPENSITY_MAX,500

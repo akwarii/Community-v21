@@ -368,6 +368,13 @@ int FLRow::Symbol( const char* szColumn, int nDefault ) const
 	return ( pCell != NULL && ParseSymbol( *pCell, NULL, nValue ) ) ? nValue : nDefault;
 }
 
+std::string FLRow::Text( const char* szColumn ) const
+{
+	const std::string strCell = String( szColumn );
+	std::map< std::string, std::string >::const_iterator it = CScript::m_mapString.find( strCell );
+	return it != CScript::m_mapString.end() ? it->second : strCell;
+}
+
 bool FLSettings::Load( const char* szFile )
 {
 	m_strFile = szFile;

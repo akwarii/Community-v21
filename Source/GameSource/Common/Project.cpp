@@ -617,7 +617,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadEtc( "Guild/GuildRank.script" );
 
 	//sun: refine effect improvement version
-	LoadPropEnchant( "ItemData/propEnchant.script" );
+	LoadPropEnchant( "ItemData/EnchantLimit.csv" );
 
 #ifdef __WORLDSERVER
 
@@ -633,11 +633,11 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadGiftbox( "ItemData/propGiftbox.script" );
 	LoadPackItem( "ItemData/propPackItem.script" );
 
-	LoadScriptDiePenalty( "Character/DiePenalty.script" );	//sun: 8,
+	LoadScriptDiePenalty( "Character/DiePenalty.csv" );	//sun: 8,
 
 #endif // __WORLDSERVER
 
-	LoadScriptPK( "Character/PKSetting.script" );			//sun: 8, // __S8_PK
+	LoadScriptPK( "Character/PKSetting.csv" );			//sun: 8, // __S8_PK
 	LoadPiercingAvail( "ItemData/PiercingAvail.script" );
 	LoadPiercingAvail( "ItemData/SetItem.script" );
 	LoadPiercingAvail( "ItemData/RandomOptItem.script" );
@@ -4797,8 +4797,11 @@ JobProp* CProject::GetJobProp( int nIndex )
 //sun:9, refine effect improvement version
 BOOL CProject::LoadPropEnchant( LPCTSTR lpszFileName )
 {
-	CScript scanner;
-	if( scanner.Load( lpszFileName, FALSE ) == FALSE )
+	// the file name is the limit table (NORMAL / AL / NONE); the scale factors are in EnchantScale.csv next to it
+	FLSettings kLimit;
+	FLTable kScale;
+	if( kLimit.Load( lpszFileName ) == false
+		|| kScale.Load( "ItemData/EnchantScale.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "normal", FLColumn::FLOAT }, { "all", FLColumn::FLOAT } } ) == false )
 	{
 #ifdef __CLIENT
 		MessageBox( g_Neuz.GetSafeHwnd(), "Failed to read property : Enchant", "Flyff", MB_OK );
@@ -4807,50 +4810,23 @@ BOOL CProject::LoadPropEnchant( LPCTSTR lpszFileName )
 		return FALSE;
 	}
 
-	scanner.GetToken();
-	while( scanner.tok != FINISHED )
-	{
-		if( scanner.Token == _T( "NORMAL" ) )
-		{
-			m_nEnchantLimitLevel[0] = scanner.GetNumber();
-		}
-		else if( scanner.Token == _T( "AL" ) )
-		{
-			m_nEnchantLimitLevel[1] = scanner.GetNumber();
-		}
-		else if( scanner.Token == _T( "NONE" ) )
-		{
-			m_nEnchantLimitLevel[2] = scanner.GetNumber();
-		}
-		else if( scanner.Token == _T( "NORMAL_SCAL" ) )
-		{
-			m_fEnchantLevelScal[0][0] = scanner.GetFloat();
-			m_fEnchantLevelScal[0][1] = scanner.GetFloat();
-			m_fEnchantLevelScal[0][2] = scanner.GetFloat();
-			m_fEnchantLevelScal[0][3] = scanner.GetFloat();
-			m_fEnchantLevelScal[0][4] = scanner.GetFloat();
-			m_fEnchantLevelScal[0][5] = scanner.GetFloat();
-			m_fEnchantLevelScal[0][6] = scanner.GetFloat();
-			m_fEnchantLevelScal[0][7] = scanner.GetFloat();
-			m_fEnchantLevelScal[0][8] = scanner.GetFloat();
-			m_fEnchantLevelScal[0][9] = scanner.GetFloat();
-		}
-		else if( scanner.Token == _T( "ALL_SCAL" ) )
-		{
-			m_fEnchantLevelScal[1][0] = scanner.GetFloat();
-			m_fEnchantLevelScal[1][1] = scanner.GetFloat();
-			m_fEnchantLevelScal[1][2] = scanner.GetFloat();
-			m_fEnchantLevelScal[1][3] = scanner.GetFloat();
-			m_fEnchantLevelScal[1][4] = scanner.GetFloat();
-			m_fEnchantLevelScal[1][5] = scanner.GetFloat();
-			m_fEnchantLevelScal[1][6] = scanner.GetFloat();
-			m_fEnchantLevelScal[1][7] = scanner.GetFloat();
-			m_fEnchantLevelScal[1][8] = scanner.GetFloat();
-			m_fEnchantLevelScal[1][9] = scanner.GetFloat();
-		}
+	m_nEnchantLimitLevel[0]	= kLimit.Int( "NORMAL", m_nEnchantLimitLevel[0] );
+	m_nEnchantLimitLevel[1]	= kLimit.Int( "AL", m_nEnchantLimitLevel[1] );
+	m_nEnchantLimitLevel[2]	= kLimit.Int( "NONE", m_nEnchantLimitLevel[2] );
+	kLimit.ReportUnused();
 
-		scanner.GetToken();
+	for( const FLRow& kRow : kScale )
+	{
+		const int nLevel	= kRow.Int( "level" );
+		if( nLevel < 0 || nLevel >= 10 )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE ItemData/EnchantScale.csv row %d: level %d is outside 0 ... 9 ]" ), (int)kRow.Index() + 1, nLevel );
+			return FALSE;
+		}
+		m_fEnchantLevelScal[0][nLevel]	= kRow.Float( "normal" );
+		m_fEnchantLevelScal[1][nLevel]	= kRow.Float( "all" );
 	}
+
 
 	return TRUE;
 }
@@ -4944,72 +4920,38 @@ BOOL CProject::LoadPropCtrl( LPCTSTR lpszFileName, CIndexArray<CtrlProp>*	apObjP
 //sun: 8,
 BOOL CProject::LoadScriptDiePenalty( LPCTSTR lpszFileName )
 {
-	CScript scanner;
-	if( scanner.Load( lpszFileName, FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "kind", FLColumn::STRING }, { "level", FLColumn::INT }, { "value", FLColumn::INT } } ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "DiePenalty.ini not found" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s not loaded" ), lpszFileName );
 		return FALSE;
 	}
 	m_vecRevivalPenalty.clear();
 	m_vecDecExpPenalty.clear();
 	m_vecLevelDownPenalty.clear();
 
-	scanner.GetToken();
-	while( scanner.tok != FINISHED )
+	// kind: REVIVAL (HP recovered), DECEXP (EXP lost), LEVEL_DOWN (1 = may lose a level); a row applies up to its level
+	for( const FLRow& kRow : kTable )
 	{
-		if( scanner.Token == _T( "REVIVAL_PENALTY" ) )
-		{
-			scanner.GetToken();	// {
-			scanner.GetToken();	// {
+		DIE_PENALTY DiePenalty;
+		DiePenalty.nLevel	= kRow.Int( "level" );
+		DiePenalty.nValue	= kRow.Int( "value" );
 
-			while( *scanner.token != '}' )
-			{
-				if( scanner.Token == _T( "ADDPENALTY" ) )
-				{
-					DIE_PENALTY DiePenalty;
-					DiePenalty.nLevel	= scanner.GetNumber();
-					DiePenalty.nValue	= scanner.GetNumber();
-					m_vecRevivalPenalty.push_back( DiePenalty );
-				}
-				scanner.GetToken();
-			}
-		}
-		if( scanner.Token == _T( "DECEXP_PENALTY" ) )
+		const std::string strKind	= kRow.String( "kind" );
+		if( strKind == "REVIVAL" )
+			m_vecRevivalPenalty.push_back( DiePenalty );
+		else if( strKind == "DECEXP" )
+			m_vecDecExpPenalty.push_back( DiePenalty );
+		else if( strKind == "LEVEL_DOWN" )
+			m_vecLevelDownPenalty.push_back( DiePenalty );
+		else
 		{
-			scanner.GetToken();	// {
-			scanner.GetToken();	// {
-
-			while( *scanner.token != '}' )
-			{
-				if( scanner.Token == _T( "ADDPENALTY" ) )
-				{
-					DIE_PENALTY DiePenalty;
-					DiePenalty.nLevel	= scanner.GetNumber();
-					DiePenalty.nValue	= scanner.GetNumber();
-					m_vecDecExpPenalty.push_back( DiePenalty );
-				}
-				scanner.GetToken();
-			}
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: unknown kind %s ]" ), lpszFileName, (int)kRow.Index() + 1, strKind.c_str() );
+			return FALSE;
 		}
-		if( scanner.Token == _T( "LEVEL_DOWN_PENALTY" ) )
-		{
-			scanner.GetToken();	// {
-			scanner.GetToken();	// {
-
-			while( *scanner.token != '}' )
-			{
-				if( scanner.Token == _T( "ADDPENALTY" ) )
-				{
-					DIE_PENALTY DiePenalty;
-					DiePenalty.nLevel	= scanner.GetNumber();
-					DiePenalty.nValue	= scanner.GetNumber();
-					m_vecLevelDownPenalty.push_back( DiePenalty );
-				}
-				scanner.GetToken();
-			}
-		}
-		scanner.GetToken();
 	}
+
+
 	return TRUE;
 }
 
@@ -5017,94 +4959,51 @@ BOOL CProject::LoadScriptDiePenalty( LPCTSTR lpszFileName )
 //sun: 8, // __S8_PK
 BOOL CProject::LoadScriptPK( LPCTSTR lpszFileName )
 {
-	CScript scanner;
-	if( scanner.Load( lpszFileName, FALSE ) == FALSE )
+	// the file name is the settings table; the penalties and the EXP table sit next to it
+	FLSettings kSettings;
+	if( kSettings.Load( lpszFileName ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Character/PKSetting.script not found" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s not loaded" ), lpszFileName );
 		return FALSE;
 	}
+	m_PKSetting.dwGeneralColor		= kSettings.UInt( "GENERAL_COLOR", m_PKSetting.dwGeneralColor );
+	m_PKSetting.dwReadyColor		= kSettings.UInt( "READY_COLOR", m_PKSetting.dwReadyColor );
+	m_PKSetting.dwChaoColor			= kSettings.UInt( "CHAO_COLOR", m_PKSetting.dwChaoColor );
+	m_PKSetting.nGeneralAttack		= kSettings.Int( "GENERAL_ATTACK_TIME", m_PKSetting.nGeneralAttack );
+	m_PKSetting.nReadyAttack		= kSettings.Int( "READY_ATTACK_TIME", m_PKSetting.nReadyAttack );
+	m_PKSetting.nLimitLevel			= kSettings.Int( "LIMITE_LEVEL", m_PKSetting.nLimitLevel );
+	m_PKSetting.nDiePropensityMin	= kSettings.Int( "DIE_PROPENSITY_MIN", m_PKSetting.nDiePropensityMin );
+	m_PKSetting.nDiePropensityMax	= kSettings.Int( "DIE_PROPENSITY_MAX", m_PKSetting.nDiePropensityMax );
+	kSettings.ReportUnused();
 
-	scanner.GetToken();
-	while( scanner.tok != FINISHED )
+	FLTable kPropensity;
+	if( kPropensity.Load( "Character/PKPropensity.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "min", FLColumn::UINT }, { "max", FLColumn::UINT },
+		{ "equip_drop_min", FLColumn::INT }, { "equip_drop_max", FLColumn::INT }, { "inventory_drop_min", FLColumn::INT }, { "inventory_drop_max", FLColumn::INT },
+		{ "shop", FLColumn::INT }, { "bank", FLColumn::INT }, { "fly", FLColumn::INT }, { "guard_attack", FLColumn::INT }, { "vendor", FLColumn::INT } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kPropensity )
 	{
-		if( scanner.Token == _T( "GENERAL_COLOR" ) )
-		{
-			m_PKSetting.dwGeneralColor = scanner.GetNumber();
-		}
-		else if( scanner.Token == _T( "READY_COLOR" ) )
-		{
-			m_PKSetting.dwReadyColor = scanner.GetNumber();
-		}
-		else if( scanner.Token == _T( "CHAO_COLOR" ) )
-		{
-			m_PKSetting.dwChaoColor = scanner.GetNumber();
-		}
-		else if( scanner.Token == _T( "GENERAL_ATTACK_TIME" ) )
-		{
-			m_PKSetting.nGeneralAttack = scanner.GetNumber();
-		}
-		else if( scanner.Token == _T( "READY_ATTACK_TIME" ) )
-		{
-			m_PKSetting.nReadyAttack = scanner.GetNumber();
-		}
-		else if( scanner.Token == _T( "LIMITE_LEVEL" ) )
-		{
-			m_PKSetting.nLimitLevel = scanner.GetNumber();
-		}
-		else if( scanner.Token == _T( "DIE_PROPENSITY_MIN" ) )
-		{
-			m_PKSetting.nDiePropensityMin = scanner.GetNumber();
-		}
-		else if( scanner.Token == _T( "DIE_PROPENSITY_MAX" ) )
-		{
-			m_PKSetting.nDiePropensityMax = scanner.GetNumber();
-		}
-		else if( scanner.Token == _T( "PROPENSITY_PENALTY" ) )
-		{
-			scanner.GetToken();	// {
-			scanner.GetToken();	// {
-
-			while( *scanner.token != '}' )
-			{
-				if( scanner.Token == _T( "ADDPENALTY" ) )
-				{
-					int nPropensity;
-					CHAO_PROPENSITY bufPropensity;
-					nPropensity						= scanner.GetNumber();
-					bufPropensity.dwPropensityMin	= scanner.GetNumber();
-					bufPropensity.dwPropensityMax	= scanner.GetNumber();
-					bufPropensity.nEquipDorpMin		= scanner.GetNumber();
-					bufPropensity.nEquipDorpMax		= scanner.GetNumber();
-					bufPropensity.nInvenDorpMin		= scanner.GetNumber();
-					bufPropensity.nInvenDorpMax		= scanner.GetNumber();
-					bufPropensity.nShop				= scanner.GetNumber();
-					bufPropensity.nBank				= scanner.GetNumber();
-					bufPropensity.nFly				= scanner.GetNumber();
-					bufPropensity.nGuardAttack		= scanner.GetNumber();
-					bufPropensity.nVendor			= scanner.GetNumber();
-					m_PKSetting.mapPropensityPenalty.insert( std::map<int,CHAO_PROPENSITY>::value_type( nPropensity, bufPropensity ) );
-				}
-				scanner.GetToken();
-			}
-		}
-		else if( scanner.Token == _T( "LEVEL_EXP" ) )
-		{
-			scanner.GetToken();	// {
-			scanner.GetToken();	// {
-
-			while( *scanner.token != '}' )
-			{
-				if( scanner.Token == _T( "ADDEXP" ) )
-				{
-					int nLevel = scanner.GetNumber();
-					DWORD dwExp = scanner.GetNumber();
-					m_PKSetting.mapLevelExp.insert( std::map<int,DWORD>::value_type( nLevel, dwExp ) );
-				}
-				scanner.GetToken();
-			}
-		}
-		scanner.GetToken();
+		CHAO_PROPENSITY bufPropensity;
+		bufPropensity.dwPropensityMin	= kRow.UInt( "min" );
+		bufPropensity.dwPropensityMax	= kRow.UInt( "max" );
+		bufPropensity.nEquipDorpMin		= kRow.Int( "equip_drop_min" );
+		bufPropensity.nEquipDorpMax		= kRow.Int( "equip_drop_max" );
+		bufPropensity.nInvenDorpMin		= kRow.Int( "inventory_drop_min" );
+		bufPropensity.nInvenDorpMax		= kRow.Int( "inventory_drop_max" );
+		bufPropensity.nShop				= kRow.Int( "shop" );
+		bufPropensity.nBank				= kRow.Int( "bank" );
+		bufPropensity.nFly				= kRow.Int( "fly" );
+		bufPropensity.nGuardAttack		= kRow.Int( "guard_attack" );
+		bufPropensity.nVendor			= kRow.Int( "vendor" );
+		m_PKSetting.mapPropensityPenalty.insert( std::map<int,CHAO_PROPENSITY>::value_type( kRow.Int( "level" ), bufPropensity ) );
 	}
+
+	FLTable kLevelExp;
+	if( kLevelExp.Load( "Character/PKLevelExp.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "exp", FLColumn::UINT } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kLevelExp )
+		m_PKSetting.mapLevelExp.insert( std::map<int,DWORD>::value_type( kRow.Int( "level" ), kRow.UInt( "exp" ) ) );
+
 
 	return TRUE;
 }
