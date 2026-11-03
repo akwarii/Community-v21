@@ -529,3 +529,9 @@ void FLSettings::ReportUnused() const
 			FLWARNING_LOG( PROGRAM_NAME, _T( "[ SETTINGS %s: key %s is not used by the game ]" ), m_strFile.c_str(), it->first.c_str() );
 	}
 }
+
+// a data file as the game finds it (also inside the client data archives)
+bool FLReadWholeFile( const char* szFile, std::string& rContent )
+{
+	return ReadWholeFile( szFile, rContent );
+}

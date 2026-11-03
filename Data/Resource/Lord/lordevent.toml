@@ -1,0 +1,89 @@
+# Lord events: the EXP and the item rate of an event step and its cost in penya (a step is picked by its position).
+
+[[exp]]
+rate = 0
+cost = 0
+
+[[exp]]
+rate = 0.05
+cost = 100000000
+
+[[exp]]
+rate = 0.1
+cost = 200000000
+
+[[exp]]
+rate = 0.15
+cost = 300000000
+
+[[exp]]
+rate = 0.2
+cost = 400000000
+
+[[exp]]
+rate = 0.25
+cost = 500000000
+
+[[exp]]
+rate = 0.3
+cost = 600000000
+
+[[exp]]
+rate = 0.35
+cost = 700000000
+
+[[exp]]
+rate = 0.4
+cost = 800000000
+
+[[exp]]
+rate = 0.45
+cost = 900000000
+
+[[exp]]
+rate = 0.5
+cost = 1000000000
+
+[[item]]
+rate = 0
+cost = 0
+
+[[item]]
+rate = 0.05
+cost = 300000000
+
+[[item]]
+rate = 0.1
+cost = 600000000
+
+[[item]]
+rate = 0.15
+cost = 900000000
+
+[[item]]
+rate = 0.2
+cost = 1200000000
+
+[[item]]
+rate = 0.25
+cost = 1500000000
+
+[[item]]
+rate = 0.3
+cost = 1800000000
+
+[[item]]
+rate = 0.35
+cost = 2100000000
+
+[[item]]
+rate = 0.4
+cost = 2400000000
+
+[[item]]
+rate = 0.45
+cost = 2700000000
+
+[[item]]
+rate = 0.5
+cost = 3000000000

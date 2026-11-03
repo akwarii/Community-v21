@@ -22,6 +22,9 @@
 //   for( const FLRow& kRow : kTable )
 //       pProb[ kRow.Int( "level" ) ] = kRow.Int( "probability" );
 
+// a data file as the game finds it (also inside the client data archives)
+bool FLReadWholeFile( const char* szFile, std::string& rContent );
+
 struct FLColumn
 {
 	enum Type { INT, INT64, UINT, FLOAT, BOOL, STRING, SYMBOL };

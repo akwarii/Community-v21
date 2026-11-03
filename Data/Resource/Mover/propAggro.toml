@@ -1,0 +1,28 @@
+# Aggro correction sets of the monsters. The first set is id 1, the next 2, and so on: do not reorder.
+
+[[aggro]]
+name = "NORMAL_AGGRO"
+buff_aggro_rate = 3  # Buff aggro correction %
+debuff_aggro_rate = 10  # Debuff aggro correction %
+first_attack_aggro_rate = 5  # First attacker aggro correction %
+first_target_aggro_rate = 1  # First target aggro correction %
+heal_rate = 10  # Overheal aggro correction %
+single_heal_dice = 1  # Normal heal dice %
+group_heal_dice = 3  # Group heal dice %
+over_heal_addition_dice = 2  # Overheal dice %
+lod_sup_anger = 5  # Lord Templar : Hostility amplification skill correction %
+lod_sup_pulling = 3  # Lord Templar : Pulling skill correction %
+
+[[aggro]]
+name = "SINGLE_AGGRO"
+buff_aggro_rate = 0
+debuff_aggro_rate = 0
+first_attack_aggro_rate = 100
+first_target_aggro_rate = 200
+heal_rate = 0
+single_heal_dice = 0
+group_heal_dice = 0
+over_heal_addition_dice = 0
+lod_sup_anger = 0
+lod_sup_pulling = 0
+next_target_aggro_rate = 100

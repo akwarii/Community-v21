@@ -1,0 +1,20 @@
+# Lord election schedule, bid refunds and the items a new lord receives.
+
+requirement_factor = 0.1  # Minimum lord vote ratio
+# Refund rate of the bid by vote rank (first entries), the last one is the rate for eliminated candidates
+return_deposit_rates = [1.0, 1.0, 0.8, 0.6, 0.4, 0.2, 0.0, 0.0, 0.0, 0.0, 0.98]
+
+[property]
+day_of_week = 6  # Candidacy start day = Friday
+hour = 0  # Candidacy start time = 0:00
+candidacy_seconds = 86400  # Candidacy period = 24 hours
+vote_seconds = 172800  # Voting period = 48 hours
+days = 14  # Lord election interval = 14 days
+
+[[item]]
+sex = 0  # Lord item grant // Male
+items = ["II_ARM_M_CHR_MAJESTY01HAT", "II_ARM_M_CHR_MAJESTY01SUIT", "II_ARM_M_CHR_MAJESTY01GLOVES", "II_ARM_M_CHR_MAJESTY01SHOES", "II_PET_YETI", "II_ARM_S_CLO_CLO_MAJESTY", "II_RID_RID_STI_MAJESTYBIKE"]
+
+[[item]]
+sex = 1  # Lord item grant // Female
+items = ["II_ARM_F_CHR_MAJESTY01HAT", "II_ARM_F_CHR_MAJESTY01SUIT", "II_ARM_F_CHR_MAJESTY01GLOVES", "II_ARM_F_CHR_MAJESTY01SHOES", "II_PET_YETI", "II_ARM_S_CLO_CLO_MAJESTY", "II_RID_RID_STI_MAJESTYBIKE"]

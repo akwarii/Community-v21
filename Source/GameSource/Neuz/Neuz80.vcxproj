@@ -239,6 +239,7 @@
     <ClCompile Include="..\Common\lordskill.cpp" />
     <ClCompile Include="..\Common\LuaBase.cpp" />
     <ClCompile Include="..\Common\FLTable.cpp" />
+    <ClCompile Include="..\Common\FLToml.cpp" />
     <ClCompile Include="..\Common\GuildTable.cpp" />
     <ClCompile Include="..\Common\MapComboBoxData.cpp" />
     <ClCompile Include="..\Common\MapInformationManager.cpp" />

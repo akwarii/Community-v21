@@ -3,6 +3,8 @@
 
 #if _MSC_VER > 1000
 #pragma once
+
+class FLTomlTable;
 #endif // _MSC_VER > 1000
 
 #include "../CommonDefine/Spec/FLSpecStruct.h"
@@ -1024,7 +1026,7 @@ public:
 
 public:
 	BOOL			LoadPropEnchant( LPCTSTR lpszFileName );		//sun: improved refining effect version
-	static void		ReadConstant( CScript& script );
+	static void		ReadConstant( const FLTomlTable& kFormula );
 	static BOOL		LoadConstant( LPCTSTR lpszFileName );
 	static void		SetGlobal( UINT type, float fValue );
 

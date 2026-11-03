@@ -32,7 +32,7 @@ void CCLord::CreateColleagues( void )
 	CLEvent* pEvent		= new CLEvent( this );
 	CLordSkill* pSkills		= new CLordSkill( this );
 	// Load script
-	pEvent->Initialize( "Lord/lordevent.script" );
+	pEvent->Initialize( "Lord/lordevent.toml" );
 	pSkills->Initialize( "Lord/lordskill.csv" );
 	// Setting
 	m_pElection		= pElection;

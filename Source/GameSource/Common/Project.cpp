@@ -7,6 +7,7 @@
 #include <common/FLStdFile.h>
 #include "couple.h"
 #include "FLTable.h"
+#include "FLToml.h"
 #include "pet.h"			//sun: 9, 9th-10th pets
 #include "collecting.h"		//sun: 11, collecting system
 #include "SecretRoom.h"		//sun: 12, secret room
@@ -621,7 +622,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 
 
-	LoadConstant( "Constant.script" );
+	LoadConstant( "Constant.toml" );
 	LoadPropGuildQuest( "Quest/propGuildQuest.script" );
 	LoadPropPartyQuest( "Quest/propPartyQuest.script" );
 
@@ -834,80 +835,45 @@ void CProject::SetGlobal( UINT type, float fValue )
 	}
 }
 
-void CProject::ReadConstant( CScript& script )
+void CProject::ReadConstant( const FLTomlTable& kFormula )
 {
-	do
-	{
-		script.GetToken();
-		if( script.Token == "itemDropRate" )
-		{
-			script.GetToken();// bypass '='
-			SetGlobal( GAME_RATE_ITEMDROP, script.GetFloat() );
-		}
-		else if( script.Token == "monsterExpRate" )
-		{
-			script.GetToken();// bypass '='
-			SetGlobal( GAME_RATE_MONSTEREXP, script.GetFloat() );
-		}
-		else if( script.Token == "monsterHitRate" )
-		{
-			script.GetToken();// bypass '='
-			SetGlobal( GAME_RATE_MONSTERHIT, script.GetFloat() );
-		}
-		else if( script.Token == "goldDropRate" )
-		{
-			script.GetToken();// bypass '='
-			SetGlobal( GAME_RATE_GOLDDROP, script.GetFloat() );
-		}
-		else if( script.Token == "dwVagSP" )
-		{
-			script.GetToken();// bypass '='
-			m_dwVagSP = script.GetNumber();
-		}
-		else if( script.Token == "dwExpertSP" )
-		{
-			script.GetToken();// bypass '='
-			m_dwExpertSP = script.GetNumber();
-		}
-		else if( script.Token == "dwProSP" )
-		{
-			script.GetToken();// bypass '='
-			m_dwProSP = script.GetNumber();
-		}
-	}
-	while( script.tok != FINISHED && *script.token != '}' );
+	if( kFormula.Has( "item_drop_rate" ) )
+		SetGlobal( GAME_RATE_ITEMDROP, kFormula.Float( "item_drop_rate" ) );
+	if( kFormula.Has( "monster_exp_rate" ) )
+		SetGlobal( GAME_RATE_MONSTEREXP, kFormula.Float( "monster_exp_rate" ) );
+	if( kFormula.Has( "monster_hit_rate" ) )
+		SetGlobal( GAME_RATE_MONSTERHIT, kFormula.Float( "monster_hit_rate" ) );
+	if( kFormula.Has( "gold_drop_rate" ) )
+		SetGlobal( GAME_RATE_GOLDDROP, kFormula.Float( "gold_drop_rate" ) );
+	if( kFormula.Has( "vagrant_sp" ) )
+		m_dwVagSP	= kFormula.Int( "vagrant_sp" );
+	if( kFormula.Has( "expert_sp" ) )
+		m_dwExpertSP	= kFormula.Int( "expert_sp" );
+	if( kFormula.Has( "pro_sp" ) )
+		m_dwProSP	= kFormula.Int( "pro_sp" );
 }
 
 BOOL CProject::LoadConstant( LPCTSTR lpszFileName )
 {
-	CScript script;
-	if( script.Load( lpszFileName ) == FALSE )
+	FLToml kToml;
+	if( kToml.Load( lpszFileName ) == false )
 		return FALSE;
 
-	do
+	// only the formula table of the main language counts; the other languages and the test tables are not read
+	for( const FLTomlTable& kLang : kToml.Tables( "lang" ) )
 	{
-		if( script.Token == "lang" )
+		if( kLang.Need( "id" ) == false || kLang.Symbol( "id", 0, "LANG_" ) != g_xFlyffConfig->GetMainLanguage() )
 		{
-			int nLang = script.GetNumber();
-			if( g_xFlyffConfig->GetMainLanguage() == nLang )
-			{
-				script.GetToken(); // {
-				do
-				{
-					if( script.Token == "formula" )
-					{
-						ReadConstant( script );
-					}
-
-					script.GetToken(); // server type
-				} while( script.tok != FINISHED && *script.token != '}' );
-				script.GetToken(); // }
-			}
+			kLang.Skip();
+			continue;
 		}
-		script.GetToken();
-	} while( script.tok != FINISHED );
+		kLang.Table( "test" ).Skip();
+		ReadConstant( kLang.Table( "formula" ) );
+	}
+	kToml.ReportUnused();
 
-	return TRUE;
+
+	return kToml.Ok() ? TRUE : FALSE;
 }
 #endif //__WORLDSERVER
 

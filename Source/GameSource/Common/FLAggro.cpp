@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "FLToml.h"
 
 #if defined __WORLDSERVER && defined __AGGRO16
 
@@ -35,113 +36,33 @@ DWORD FLAggroProp::StringToAggroID( const char * szAggroName )
 
 BOOL FLAggroProp::Load()
 {
-	const char * szFileName = "Mover/propAggro.txt";
-
-	CScript script;
-	if( script.Load( szFileName ) == FALSE )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ NOT EXIST : (%s) ]" ), szFileName );
+	FLToml kToml;
+	if( kToml.Load( "Mover/propAggro.toml" ) == false )
 		return FALSE;
-	}
 
 	static DWORD s_dwAggroID		= 0;
 
-	while( script.tok != FINISHED )
+	// the sets get their id in the order of the file
+	for( const FLTomlTable& kAggro : kToml.Tables( "aggro" ) )
 	{
-		// ContributionID
-		script.GetToken();
-		if( script.Token == "" )
+		if( kAggro.Need( "name" ) == false )
 			continue;
 
 		++s_dwAggroID;
-		const std::string strAggroName	= script.Token.GetString();
-
-		script.GetToken();		//skip next
-		if( script.Token != "{" )
-		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TOKEN : pos({) (%s) ]" ), script.Token.GetString() );
-			return FALSE;
-		}
+		const std::string strAggroName	= kAggro.String( "name" );
 
 		FLAggroProp::FLData * pData		= new FLAggroProp::FLData( s_dwAggroID, strAggroName.c_str() );
-		for( ;; )
-		{
-			//Done }
-			script.GetToken();		//skip next
-			if( script.Token == "}" )
-				break;
-
-			if( script.Token == "BUFF_AGGRO_RATE" )
-			{
-				script.GetToken();												//"="
-				RELEASE_ASSERT( script.Token == "=" );
-				pData->nBuffAggroRate	= script.GetNumber();
-			}
-			else if( script.Token == "DEBUFF_AGGRO_RATE" )
-			{
-				script.GetToken();												//"="
-				RELEASE_ASSERT( script.Token == "=" );
-				pData->nDebuffAggroRate	= script.GetNumber();
-			}
-			else if( script.Token == "FIRST_ATTACK_AGGRO_RATE" )
-			{
-				script.GetToken();												//"="
-				RELEASE_ASSERT( script.Token == "=" );
-				pData->nFirstAttackAggroRate	= script.GetNumber();
-			}
-			else if( script.Token == "FIRST_TARGET_AGGRO_RATE" )
-			{
-				script.GetToken();												//"="
-				RELEASE_ASSERT( script.Token == "=" );
-				pData->nFirstTargetAggroRate	= script.GetNumber();
-			}
-			else if( script.Token == "HEAL_RATE" )
-			{
-				script.GetToken();												//"="
-				RELEASE_ASSERT( script.Token == "=" );
-				pData->nHealRate				= script.GetNumber();
-			}
-
-			// dice
-			else if( script.Token == "SINGLE_HEAL_DICE" )
-			{
-				script.GetToken();												//"="
-				RELEASE_ASSERT( script.Token == "=" );
-				pData->nSingleHealDice			= script.GetNumber();
-			}
-			else if( script.Token == "GROUP_HEAL_DICE" )
-			{
-				script.GetToken();												//"="
-				RELEASE_ASSERT( script.Token == "=" );
-				pData->nGroupHealDice			= script.GetNumber();
-			}
-			else if( script.Token == "OVER_HEAL_ADDISION_DICE" )
-			{
-				script.GetToken();												//"="
-				RELEASE_ASSERT( script.Token == "=" );
-				pData->nOverHealAdditionDice	= script.GetNumber();
-			}
-
-			//skill
-			else if( script.Token == "SI_LOD_SUP_ANGER" )
-			{
-				script.GetToken();												//"="
-				RELEASE_ASSERT( script.Token == "=" );
-				pData->nLodSupAnger				= script.GetNumber();
-			}
-			else if( script.Token == "SI_LOD_SUP_PULLING" )
-			{
-				script.GetToken();												//"="
-				RELEASE_ASSERT( script.Token == "=" );
-				pData->nLodSupPulling				= script.GetNumber();
-			}
-			else if( script.Token == "NEXT_TARET_AGGRO_RATE" )
-			{
-				script.GetToken();												//"="
-				RELEASE_ASSERT( script.Token == "=" );
-				pData->nNextTargetAggroRate			= script.GetNumber();
-			}
-		}
+		pData->nBuffAggroRate			= kAggro.Int( "buff_aggro_rate" );
+		pData->nDebuffAggroRate			= kAggro.Int( "debuff_aggro_rate" );
+		pData->nFirstAttackAggroRate	= kAggro.Int( "first_attack_aggro_rate" );
+		pData->nFirstTargetAggroRate	= kAggro.Int( "first_target_aggro_rate" );
+		pData->nHealRate				= kAggro.Int( "heal_rate" );
+		pData->nSingleHealDice			= kAggro.Int( "single_heal_dice" );
+		pData->nGroupHealDice			= kAggro.Int( "group_heal_dice" );
+		pData->nOverHealAdditionDice	= kAggro.Int( "over_heal_addition_dice" );
+		pData->nLodSupAnger				= kAggro.Int( "lod_sup_anger" );
+		pData->nLodSupPulling			= kAggro.Int( "lod_sup_pulling" );
+		pData->nNextTargetAggroRate		= kAggro.Int( "next_target_aggro_rate" );
 
 		//insert
 		if( m_mapStringToID.insert( StringToID::value_type( strAggroName, s_dwAggroID ) ).second == false )
@@ -154,24 +75,10 @@ BOOL FLAggroProp::Load()
 			SAFE_DELETE( pData );
 		}
 	}
-
-	return TRUE;
-
-
-	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "DEBUFF_AGGRO_RATE" ), m_Data.nDebuffAggroRate ) == FALSE ||
-	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "FIRST_ATTACK_AGGRO_RATE" ), m_Data.nFirstAttackAggroRate ) == FALSE ||
-	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "FIRST_TARGET_AGGRO_RATE" ), m_Data.nFirstTargetAggroRate ) == FALSE ||
-	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "HEAL_RATE" ), m_Data.nHealRate ) == FALSE ||
-	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "SINGLE_HEAL_DICE" ), m_Data.nSingleHealDice ) == FALSE ||
-	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "GROUP_HEAL_DICE" ), m_Data.nGroupHealDice ) == FALSE ||
-	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "OVER_HEAL_ADDISION_DICE" ), m_Data.nOverHealAdditionDice ) == FALSE ||
-	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "SI_LOD_SUP_ANGER" ), m_Data.nLodSupAnger ) == FALSE ||
-	//	ini.IniReadInt( _T( "PROPERTY" ), _T( "SI_LOD_SUP_PULLING" ), m_Data.nLodSupPulling ) == FALSE )
+	kToml.ReportUnused();
 
 
-
-
-
+	return kToml.Ok() ? TRUE : FALSE;
 }
 
 //------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------//

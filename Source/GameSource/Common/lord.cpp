@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "FLToml.h"
 
 //sun: 12, Lord
 
@@ -452,38 +453,25 @@ void ILordEvent::Clear( void )
 
 BOOL ILordEvent::Initialize( const char* szFile )
 {
-	CScript s;
-	if( s.Load( szFile ) == FALSE )
+	FLToml kToml;
+	if( kToml.Load( szFile ) == false )
 		return FALSE;
 
-	s.GetToken();
-	while( s.tok != FINISHED )
+	// the EXP and the item steps, in the order of the file
+	for( const FLTomlTable& kStep : kToml.Tables( "exp" ) )
 	{
-		if( s.Token == _T( "exp" ) )
-		{
-			s.GetToken();	// {
-			float fRate	= s.GetFloat();
-			while( *s.token != '}' )
-			{
-				__int64 iCost	= s.GetInt64();
-				m_vEFactor.push_back(std::make_pair( fRate, iCost ) );
-				fRate	= s.GetFloat();
-			}
-		}
-		else if( s.Token == _T( "item" ) )
-		{
-			s.GetToken();	// {
-			float fRate	= s.GetFloat();
-			while( *s.token != '}' )
-			{
-				__int64 iCost	= s.GetInt64();
-				m_vIFactor.push_back(std::make_pair( fRate, iCost ) );
-				fRate	= s.GetFloat();
-			}
-		}
-		s.GetToken();
+		if( kStep.Need( "rate" ) && kStep.Need( "cost" ) )
+			m_vEFactor.push_back( std::make_pair( kStep.Float( "rate" ), static_cast< __int64 >( kStep.Int64( "cost" ) ) ) );
 	}
-	return TRUE;
+	for( const FLTomlTable& kStep : kToml.Tables( "item" ) )
+	{
+		if( kStep.Need( "rate" ) && kStep.Need( "cost" ) )
+			m_vIFactor.push_back( std::make_pair( kStep.Float( "rate" ), static_cast< __int64 >( kStep.Int64( "cost" ) ) ) );
+	}
+	kToml.ReportUnused();
+
+
+	return kToml.Ok() ? TRUE : FALSE;
 }
 
 __int64 ILordEvent::GetCost( int iEEvent, int iIEvent )

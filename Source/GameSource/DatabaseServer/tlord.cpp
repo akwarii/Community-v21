@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "../Common/FLToml.h"
 #include "tlord.h"
 #include "lordskillexecutable.h"
 #include <CmnHdr.h>
@@ -39,13 +40,13 @@ void CTLord::CreateColleagues( void )
 		pSkills		= new CTLordSkill( this );
 		// Script
 
-		const TCHAR szFileName[]	= _T( "Lord/election.script" );
+		const TCHAR szFileName[]	= _T( "Lord/election.toml" );
 
 		TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 		g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
 
 		pElection->Initialize( szFullPath );
-		pEvent->Initialize( "Lord/lordevent.script" );
+		pEvent->Initialize( "Lord/lordevent.toml" );
 		pSkills->Initialize( "Lord/lordskill.csv" );
 		// Setting
 		m_pElection		= pElection;
@@ -215,61 +216,40 @@ BOOL CTElection::Initialize( const char* szFile )
 }
 
 BOOL CTElection::ReadIni( const char* szFile )
-{	// Load script
-	CScript s;
-	if( s.Load( szFile ) == FALSE )
+{	// Load the election table
+	FLToml kToml;
+	if( kToml.Load( szFile ) == false )
 		return FALSE;
 
-	s.GetToken();
-	while( s.tok != FINISHED )
+	property.fRequirementFactor	= kToml.Float( "requirement_factor", property.fRequirementFactor );
+	for( float fRate : kToml.Floats( "return_deposit_rates" ) )
+		property.m_vReturnDepositRates.push_back( fRate );
+
+	const FLTomlTable kProperty	= kToml.Table( "property" );
+	if( kProperty.Valid() )
 	{
-		if( s.Token == _T( "property" ) )
-		{
-			s.GetToken();	// {
-			s.GetToken();
-			while( *s.token != '}' )
-			{
-				if( s.Token == _T( "nDayOfWeek" ) )
-					property.nDayOfWeek		= s.GetNumber();
-				else if( s.Token == _T( "nHour" ) )
-					property.nHour	= s.GetNumber();
-				else if( s.Token == _T( "tCandidacy" ) )
-					property.tCandidacy	= s.GetNumber();
-				else if( s.Token == _T( "tVote" ) )
-					property.tVote	= s.GetNumber();
-				else if( s.Token == _T( "nDays" ) )
-					property.nDays	= s.GetNumber();
-				s.GetToken();
-			}
-		}
-		else if( s.Token == _T( "rate" ) )
-		{
-			s.GetToken();	// {
-			float fRate	= s.GetFloat();
-			while( *s.token != '}' )
-			{
-				property.m_vReturnDepositRates.push_back( fRate );
-				fRate	= s.GetFloat();
-			}
-		}
-		else if( s.Token == _T( "fRequirementFactor" ) )
-		{
-			property.fRequirementFactor	= s.GetFloat();
-		}
-		else if( s.Token == _T( "item" ) )
-		{
-			int iIndex	= s.GetNumber();
-			s.GetToken();	// {
-			int nItem		= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				property.m_vItems[iIndex].push_back( nItem );
-				nItem	= s.GetNumber();
-			}
-		}
-		s.GetToken();
+		property.nDayOfWeek	= kProperty.Int( "day_of_week", property.nDayOfWeek );
+		property.nHour		= kProperty.Int( "hour", property.nHour );
+		property.tCandidacy	= static_cast< time_t >( kProperty.Int64( "candidacy_seconds", property.tCandidacy ) );
+		property.tVote		= static_cast< time_t >( kProperty.Int64( "vote_seconds", property.tVote ) );
+		property.nDays		= kProperty.Int( "days", property.nDays );
 	}
-	return TRUE;
+
+	for( const FLTomlTable& kItem : kToml.Tables( "item" ) )
+	{
+		const int iIndex	= kItem.Int( "sex", -1 );
+		if( iIndex < 0 || iIndex > 1 )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML %s line %d item.sex: must be 0 (male) or 1 (female) ]" ), szFile, kItem.Line( "sex" ) );
+			return FALSE;
+		}
+		for( int nItem : kItem.Symbols( "items", "II_" ) )
+			property.m_vItems[iIndex].push_back( nItem );
+	}
+	kToml.ReportUnused();
+
+
+	return kToml.Ok() ? TRUE : FALSE;
 }
 
 CString	CTElection::ttos( time_t t )

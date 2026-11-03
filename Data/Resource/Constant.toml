@@ -1,0 +1,36 @@
+# Game constants per language. The server reads the formula table of its main language (the test tables are for test servers and are not read).
+
+# Language settings, applied to the Korean version below
+[[lang]]
+id = "LANG_KOR"
+[lang.formula]
+item_drop_rate = 1.0
+gold_drop_rate = 1.0
+monster_exp_rate = 1.0
+monster_hit_rate = 1.0
+vagrant_sp = 1
+expert_sp = 2
+pro_sp = 3
+
+# Japan difficulty settings. (Japanese staff should only edit this part; since it may be overwritten by the Korean version in later patches, please notify Korea of the finalized values)
+[[lang]]
+id = "LANG_JAP"
+[lang.formula]
+item_drop_rate = 1.0  # Item drop rate: 1.0 is the default, 2.0 is double, 3.0 is triple. All below follow the same rule. The higher, the higher the drop rate
+gold_drop_rate = 1.0  # Penya drop rate ; the higher, the higher the Penya drop rate
+monster_exp_rate = 1.0  # Monster EXP rate ; the higher, the more EXP monsters give
+monster_hit_rate = 1.0  # Monster hit rate (monster attack power) the higher, the stronger the monsters' attack power.
+
+# Language settings, applied to the Korean version below
+[[lang]]
+id = "LANG_CHI"
+[lang.formula]
+item_drop_rate = 1.0
+gold_drop_rate = 1.0
+monster_exp_rate = 0.9
+monster_hit_rate = 1.0
+[lang.test]
+item_drop_rate = 1.0
+gold_drop_rate = 1.0
+monster_exp_rate = 0.9
+monster_hit_rate = 1.0

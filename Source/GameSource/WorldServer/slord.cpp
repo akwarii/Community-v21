@@ -26,7 +26,7 @@ void CSLord::CreateColleagues( void )
 	CSElection * pElection	= new CSElection( this );
 	CLEvent* pEvent		= new CLEvent( this );
 	CLordSkill* pSkills		= new CSLordSkill( this );
-	pEvent->Initialize( "Lord/lordevent.script" );
+	pEvent->Initialize( "Lord/lordevent.toml" );
 	pSkills->Initialize( "Lord/lordskill.csv" );
 	m_pElection		= pElection;
 	m_pEvent	= pEvent;
