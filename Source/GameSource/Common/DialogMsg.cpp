@@ -1,5 +1,6 @@
 #include "StdAfx.h"
 #include "DialogMsg.h"
+#include "FLTable.h"
 #include "timer.h"
 
 
@@ -850,30 +851,26 @@ void CDialogMsg::RemoveVendorMessage(CObj *pObj)
 
 bool CDialogMsg::LoadEmotion()
 {
-	CScript script;
-	if( script.Load( "Window/textEmotion.txt" ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( "Window/textEmotion.csv", { { "index", FLColumn::UINT, FLColumn::REQUIRED }, { "command", FLColumn::STRING, FLColumn::REQUIRED } } ) == false )
 		return FALSE;
 
 	memset( m_EmiticonCmd, 0, sizeof(m_EmiticonCmd) );
 
 	int i = 0;
-	script.GetToken();
-
-	while( script.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
 		if( i>=MAX_EMOTICON_NUM )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Window/textEmotion.txt count does not match" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Window/textEmotion.csv count does not match" ) );
 			return FALSE;
 		}
 
-		m_EmiticonCmd[ i ].m_dwIndex = atoi( script.token );
-		script.GetToken();
-		FLStrcpy( m_EmiticonCmd[ i ].m_szCommand, _countof( m_EmiticonCmd[ i ].m_szCommand ), script.token );
-
-		script.GetToken();
+		m_EmiticonCmd[ i ].m_dwIndex = kRow.UInt( "index" );
+		FLStrcpy( m_EmiticonCmd[ i ].m_szCommand, _countof( m_EmiticonCmd[ i ].m_szCommand ), kRow.Text( "command" ).c_str() );
 		i++;
 	}
+
 
 	return TRUE;
 }

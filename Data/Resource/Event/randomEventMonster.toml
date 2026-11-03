@@ -1,0 +1,46 @@
+# Random event monsters (Rangda): respawn interval and position change interval (seconds), active_attack 1 = aggressive,
+# and the places where the monster can appear (in this order).
+
+[[monster]]
+id = "MI_RANGDA01"
+interval = 3600
+replace = 3600
+active_attack = 0
+positions = [
+	{ world = "WI_WORLD_MADRIGAL", x = 4609.0, y = 60.0, z = 4409.0 },
+	{ world = "WI_WORLD_MADRIGAL", x = 4390.0, y = 20.0, z = 3998.0 },
+	{ world = "WI_WORLD_MADRIGAL", x = 4496.0, y = 60.0, z = 3846.0 },
+]
+
+[[monster]]
+id = "MI_RANGDA02"
+interval = 3600
+replace = 3600
+active_attack = 0
+positions = [
+	{ world = "WI_WORLD_MADRIGAL", x = 2587.0, y = 52.0, z = 3603.0 },
+	{ world = "WI_WORLD_MADRIGAL", x = 3589.0, y = 36.0, z = 3849.0 },
+	{ world = "WI_WORLD_MADRIGAL", x = 4080.0, y = 30.0, z = 3711.0 },
+]
+
+[[monster]]
+id = "MI_RANGDA03"
+interval = 3600
+replace = 3600
+active_attack = 0
+positions = [
+	{ world = "WI_WORLD_MADRIGAL", x = 3187.0, y = 36.0, z = 3192.0 },
+	{ world = "WI_WORLD_MADRIGAL", x = 3512.0, y = 117.0, z = 2190.0 },
+	{ world = "WI_WORLD_MADRIGAL", x = 2805.0, y = 109.0, z = 2336.0 },
+]
+
+[[monster]]
+id = "MI_RANGDA04"
+interval = 3600
+replace = 3600
+active_attack = 0
+positions = [
+	{ world = "WI_DUNGEON_VOLCANE", x = 601.0, y = 89.0, z = 1509.0 },
+	{ world = "WI_DUNGEON_VOLCANE", x = 509.0, y = 87.0, z = 597.0 },
+	{ world = "WI_DUNGEON_VOLCANE", x = 1498.0, y = 88.0, z = 1524.0 },
+]

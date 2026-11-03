@@ -1,7 +1,7 @@
 #include "StdAfx.h"
 
 #include "rangda.h"
-#include "../Common/FLTable.h"
+#include "../Common/FLToml.h"
 #include <worldmng.h>
 #include <lord.h>
 extern	CWorldMng	g_WorldMng;
@@ -191,41 +191,32 @@ void CRangdaController::OnTimer( void )
 
 BOOL CRangdaController::LoadScript()
 {
-	FLTable kMonsters;
-	if( kMonsters.Load( "Event/randomEventMonster.csv", { { "monster", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "interval", FLColumn::INT, FLColumn::NOT_REQUIRED },
-		{ "replace", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "activeAttack", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false )
+	FLToml kToml;
+	if( kToml.Load( "Event/randomEventMonster.toml" ) == false )
 		return FALSE;
 
-	std::map< DWORD, CRangda* > mapRangda;
-	for( const FLRow& kRow : kMonsters )
+
+	for( const FLTomlTable& kMonster : kToml.Tables( "monster" ) )
 	{
-		CRangda* pRangda	= new CRangda( kRow.Symbol( "monster" ) );
+		const DWORD dwMonster	= static_cast<DWORD>( kMonster.Symbol( "id", 0, "MI_" ) );
+		CRangda* pRangda	= new CRangda( dwMonster );
 		AddRangda( pRangda );
-		pRangda->SetInterval( kRow.Int( "interval" ) );
-		pRangda->SetReplace( kRow.Int( "replace" ) );
-		pRangda->SetActiveAttack( static_cast<BOOL>( kRow.Int( "activeAttack" ) ) );
-		mapRangda[ kRow.Symbol( "monster" ) ]	= pRangda;
-	}
+		pRangda->SetInterval( kMonster.Int( "interval" ) );
+		pRangda->SetReplace( kMonster.Int( "replace" ) );
+		pRangda->SetActiveAttack( static_cast<BOOL>( kMonster.Int( "active_attack" ) ) );
 
-	FLTable kPositions;
-	if( kPositions.Load( "Event/randomEventMonsterPos.csv", { { "monster", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" },
-		{ "x", FLColumn::FLOAT }, { "y", FLColumn::FLOAT }, { "z", FLColumn::FLOAT } } ) == false )
-		return FALSE;
-	for( const FLRow& kRow : kPositions )
-	{
-		std::map< DWORD, CRangda* >::iterator it	= mapRangda.find( kRow.Symbol( "monster" ) );
-		if( it == mapRangda.end() )
+		for( const FLTomlTable& kPos : kMonster.Tables( "positions" ) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Event/randomEventMonsterPos.csv row %d: monster %s is not in randomEventMonster.csv ]" ), (int)kRow.Index() + 1, kRow.String( "monster" ).c_str() );
-			return FALSE;
+			RANGDA_POS pos;
+			pos.dwWorldId	= kPos.Symbol( "world", 0, "WI_" );
+			pos.vPos.x		= kPos.Float( "x" );
+			pos.vPos.y		= kPos.Float( "y" );
+			pos.vPos.z		= kPos.Float( "z" );
+			pRangda->AddPos( pos );
 		}
-		RANGDA_POS pos;
-		pos.dwWorldId	= kRow.Symbol( "world" );
-		pos.vPos.x		= kRow.Float( "x" );
-		pos.vPos.y		= kRow.Float( "y" );
-		pos.vPos.z		= kRow.Float( "z" );
-		it->second->AddPos( pos );
 	}
+	kToml.ReportUnused();
 
-	return TRUE;
+
+	return kToml.Ok() ? TRUE : FALSE;
 }
