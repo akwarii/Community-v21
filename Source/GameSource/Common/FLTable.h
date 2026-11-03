@@ -24,7 +24,7 @@
 
 struct FLColumn
 {
-	enum Type { INT, UINT, FLOAT, BOOL, STRING, SYMBOL };
+	enum Type { INT, INT64, UINT, FLOAT, BOOL, STRING, SYMBOL };
 	enum Flags { REQUIRED = 0, NOT_REQUIRED = 1, UNIQUE = 2 };		// a column is required unless NOT_REQUIRED
 
 	FLColumn( const char* szName, Type eType, int nFlags = REQUIRED, const char* szPrefix = NULL )
@@ -43,6 +43,7 @@ class FLRow
 public:
 	bool IsSet( const char* szColumn ) const;			// the cell is neither empty nor `=`
 	int Int( const char* szColumn, int nDefault = 0 ) const;
+	long long Int64( const char* szColumn, long long nDefault = 0 ) const;
 	unsigned int UInt( const char* szColumn, unsigned int uDefault = 0 ) const;
 	float Float( const char* szColumn, float fDefault = 0.0f ) const;
 	bool Bool( const char* szColumn, bool bDefault = false ) const;

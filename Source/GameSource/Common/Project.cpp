@@ -564,7 +564,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		else if( scanner.Token == "propMover" )
 		{
 			scanner.GetToken();
-			if( !LoadPropMover( "Mover/propMover.txt" ) )
+			if( !LoadPropMover( "Mover/propMover.csv" ) )
 				return FALSE;
 		}
 		else if( scanner.Token == "propCtrl" )

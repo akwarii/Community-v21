@@ -21,7 +21,7 @@ model      "ModelData/mdlDyna.script"
 world      "WorldData/World.script"
 terrain    "ModelData/Terrain.script" 
 
-propMover  "Mover/propMover.txt"
+propMover  "Mover/propMover.csv"
 propItem   "ItemData/propItem.txt"
 propSkill  "SkillData/propSkill.txt"
 propMotion "Character/propMotion.csv"

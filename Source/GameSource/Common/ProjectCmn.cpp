@@ -2,6 +2,7 @@
 #include "lang.h"
 #include "langman.h"
 #include "FLTextCatalog.h"
+#include "FLTable.h"
 
 #if !( defined(__DBSERVER) )
 	#include "Project.h"
@@ -81,8 +82,30 @@ BOOL CProject::LoadJobItem( LPCTSTR lpszFileName )
 
 BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 {
-	CScript scanner;
-	if( scanner.Load( lpszFileName, FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, {
+		{ "id", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "name", FLColumn::STRING },
+		{ "dwAI", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwStr", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSta", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDex", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwInt", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwHR", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwER", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwRace", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwBelligerence", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwGender", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwLevel", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwFlightLevel", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwSize", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwClass", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bIfParts", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nChaotic", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwUseable", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwActionRadius", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAtkMin", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAtkMax", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwAtk1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAtk2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAtk3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAtk4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "fFrame", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "dwOrthograde", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwThrustRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwChestRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwHeadRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwArmRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwLegRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAttackSpeed", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwReAttackDelay", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAddHp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAddMp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwNaturalArmor", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "nAbrasion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nHardness", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAdjAtkDelay", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "eElementType", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "wElementAtk", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwHideLevel", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "fSpeed", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "dwShelter", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwFlying", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwJumpIng", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAirJump", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bTaming", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwResisMgic", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nResistElecricity", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nResistFire", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nResistWind", FLColumn::FLOAT, FLColumn::NOT_REQUIRED },
+		{ "nResistWater", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nResistEarth", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "dwCash", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSourceMaterial", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwMaterialAmount", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwCohesion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwHoldingTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwCorrectionValue", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "nExpValue", FLColumn::INT64, FLColumn::NOT_REQUIRED }, { "nFxpValue", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nBodyState", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAddAbility", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "bKillable", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwVirtItem0", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwVirtItem1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwVirtItem2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "bVirtType0", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bVirtType1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bVirtType2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndAtk1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwSndAtk2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDie1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDie2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDmg1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwSndDmg2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDmg3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndIdle1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndIdle2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "comment", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "dwAreaColor", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "szMarkFileName", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "nMadrigalGiftPoint", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 #ifdef __CLIENT
 		MessageBox( g_Neuz.GetSafeHwnd(), "Failed to read property : Mover", "Flyff", MB_OK );
@@ -97,12 +120,10 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 
 	int i = 0;
 	int old;
-	for( ;; )
+	for( const FLRow& kRow : kTable )
 	{
 		old = i;
-		i = scanner.GetNumber();		// id
-		if( scanner.tok == FINISHED )
-			break;
+		i = kRow.Symbol( "id" );		// id
 
 		if( i == 0 )
 			continue;
@@ -122,127 +143,125 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 		MoverProp* pProperty = &m_pPropMover[i];
 		pProperty->dwID	= i;
 
-		scanner.GetToken();
-		FLStrcpy( szLastName, _countof( szLastName ), scanner.token );
-		FLStrcpy( pProperty->szName, _countof( pProperty->szName ), scanner.token );
+		const std::string strName = kRow.Text( "name" );
+		FLStrcpy( szLastName, _countof( szLastName ), strName.c_str() );
+		FLStrcpy( pProperty->szName, _countof( pProperty->szName ), strName.c_str() );
 
 #if !defined(__DBSERVER)
 		m_mapMVI.insert( std::map<std::string, DWORD>::value_type( pProperty->szName, pProperty->dwID ) );
 #endif	// __DBSERVER
 
-		pProperty->dwAI					= scanner.GetNumber();
-		pProperty->dwStr				= scanner.GetNumber();
-		pProperty->dwSta				= scanner.GetNumber();
-		pProperty->dwDex				= scanner.GetNumber();
-		pProperty->dwInt				= scanner.GetNumber();
-		pProperty->dwHR					= scanner.GetNumber();
-		pProperty->dwER					= scanner.GetNumber();
-		pProperty->dwRace				= scanner.GetNumber();
-		pProperty->dwBelligerence		= scanner.GetNumber();
-		pProperty->dwGender				= scanner.GetNumber();
-		pProperty->dwLevel				= scanner.GetNumber();
-		pProperty->dwFlightLevel		= scanner.GetNumber();
-		pProperty->dwSize				= scanner.GetNumber();
-		pProperty->dwClass				= scanner.GetNumber();
-		pProperty->bIfParts				= scanner.GetNumber();
+		pProperty->dwAI					= kRow.Symbol( "dwAI", NULL_ID );
+		pProperty->dwStr				= kRow.Symbol( "dwStr", NULL_ID );
+		pProperty->dwSta				= kRow.Symbol( "dwSta", NULL_ID );
+		pProperty->dwDex				= kRow.Symbol( "dwDex", NULL_ID );
+		pProperty->dwInt				= kRow.Symbol( "dwInt", NULL_ID );
+		pProperty->dwHR					= kRow.Symbol( "dwHR", NULL_ID );
+		pProperty->dwER					= kRow.Symbol( "dwER", NULL_ID );
+		pProperty->dwRace				= kRow.Symbol( "dwRace", NULL_ID );
+		pProperty->dwBelligerence		= kRow.Symbol( "dwBelligerence", NULL_ID );
+		pProperty->dwGender				= kRow.Symbol( "dwGender", NULL_ID );
+		pProperty->dwLevel				= kRow.Symbol( "dwLevel", NULL_ID );
+		pProperty->dwFlightLevel		= kRow.Symbol( "dwFlightLevel", NULL_ID );
+		pProperty->dwSize				= kRow.Symbol( "dwSize", NULL_ID );
+		pProperty->dwClass				= kRow.Symbol( "dwClass", NULL_ID );
+		pProperty->bIfParts				= kRow.Symbol( "bIfParts", NULL_ID );
 
 		if( pProperty->bIfParts == NULL_ID )
 			FLERROR_LOG( PROGRAM_NAME, _T( "-1 must not be put in bIfParts. %s Columns may be shifted or the working folder may be wrong" ), pProperty->szName );
 
-		pProperty->nChaotic				= scanner.GetNumber();
+		pProperty->nChaotic				= kRow.Symbol( "nChaotic", NULL_ID );
 #ifdef __S1108_BACK_END_SYSTEM
-		pProperty->dwUseable			= scanner.GetNumber();
+		pProperty->dwUseable			= kRow.Symbol( "dwUseable", NULL_ID );
 #else // __S1108_BACK_END_SYSTEM
-		pProperty->dwDefExtent			= scanner.GetNumber();
+		pProperty->dwDefExtent			= kRow.Symbol( "dwDefExtent", NULL_ID );
 #endif // __S1108_BACK_END_SYSTEM
-		pProperty->dwActionRadius		= scanner.GetNumber();
-		pProperty->dwAtkMin				= scanner.GetNumber();
-		pProperty->dwAtkMax				= scanner.GetNumber();
-		pProperty->dwAtk1				= scanner.GetNumber();
-		pProperty->dwAtk2				= scanner.GetNumber();
-		pProperty->dwAtk3				= scanner.GetNumber();
-		pProperty->dwAtk4				= scanner.GetNumber();
+		pProperty->dwActionRadius		= kRow.Symbol( "dwActionRadius", NULL_ID );
+		pProperty->dwAtkMin				= kRow.Symbol( "dwAtkMin", NULL_ID );
+		pProperty->dwAtkMax				= kRow.Symbol( "dwAtkMax", NULL_ID );
+		pProperty->dwAtk1				= kRow.Symbol( "dwAtk1", NULL_ID );
+		pProperty->dwAtk2				= kRow.Symbol( "dwAtk2", NULL_ID );
+		pProperty->dwAtk3				= kRow.Symbol( "dwAtk3", NULL_ID );
+		pProperty->dwAtk4				= kRow.Symbol( "dwAtk4", NULL_ID );
 //sun: 9,	//__AI_0509
-		pProperty->fFrame	= scanner.GetFloat();	// If -1, no weight effect. Default value is 1.0
+		pProperty->fFrame	= kRow.Float( "fFrame", -1.0f );	// If -1, no weight effect. Default value is 1.0
 		if( abs( -1.0F  - pProperty->fFrame ) < 0.000001F )
 			pProperty->fFrame	= 1.0F;
-		pProperty->dwOrthograde	= scanner.GetNumber();
-		pProperty->dwThrustRate			= scanner.GetNumber();
+		pProperty->dwOrthograde	= kRow.Symbol( "dwOrthograde", NULL_ID );
+		pProperty->dwThrustRate			= kRow.Symbol( "dwThrustRate", NULL_ID );
 
-		pProperty->dwChestRate			= scanner.GetNumber();
-		pProperty->dwHeadRate			= scanner.GetNumber();
-		pProperty->dwArmRate			= scanner.GetNumber();
-		pProperty->dwLegRate			= scanner.GetNumber();
+		pProperty->dwChestRate			= kRow.Symbol( "dwChestRate", NULL_ID );
+		pProperty->dwHeadRate			= kRow.Symbol( "dwHeadRate", NULL_ID );
+		pProperty->dwArmRate			= kRow.Symbol( "dwArmRate", NULL_ID );
+		pProperty->dwLegRate			= kRow.Symbol( "dwLegRate", NULL_ID );
 
-		pProperty->dwAttackSpeed		= scanner.GetNumber();
-		pProperty->dwReAttackDelay		= scanner.GetNumber();
-		pProperty->dwAddHp				= scanner.GetNumber();
-		pProperty->dwAddMp				= scanner.GetNumber();
-		pProperty->dwNaturalArmor		= scanner.GetNumber();
-		pProperty->nAbrasion			= scanner.GetNumber();
-		pProperty->nHardness			= scanner.GetNumber();
-		pProperty->dwAdjAtkDelay		= scanner.GetNumber();
+		pProperty->dwAttackSpeed		= kRow.Symbol( "dwAttackSpeed", NULL_ID );
+		pProperty->dwReAttackDelay		= kRow.Symbol( "dwReAttackDelay", NULL_ID );
+		pProperty->dwAddHp				= kRow.Symbol( "dwAddHp", NULL_ID );
+		pProperty->dwAddMp				= kRow.Symbol( "dwAddMp", NULL_ID );
+		pProperty->dwNaturalArmor		= kRow.Symbol( "dwNaturalArmor", NULL_ID );
+		pProperty->nAbrasion			= kRow.Symbol( "nAbrasion", NULL_ID );
+		pProperty->nHardness			= kRow.Symbol( "nHardness", NULL_ID );
+		pProperty->dwAdjAtkDelay		= kRow.Symbol( "dwAdjAtkDelay", NULL_ID );
 
-		pProperty->eElementType			= static_cast<SAI79::ePropType>(scanner.GetNumber());	// Integer type and enum type differ, so type conversion is allowed.
-		pProperty->wElementAtk			= static_cast<short>(scanner.GetNumber());				// Integer type and short type differ, so type conversion is allowed.
+		pProperty->eElementType			= static_cast<SAI79::ePropType>(kRow.Symbol( "eElementType", NULL_ID ));	// Integer type and enum type differ, so type conversion is allowed.
+		pProperty->wElementAtk			= static_cast<short>(kRow.Symbol( "wElementAtk", NULL_ID ));				// Integer type and short type differ, so type conversion is allowed.
 
-		pProperty->dwHideLevel			= scanner.GetNumber();
-		pProperty->fSpeed				= scanner.GetFloat();
+		pProperty->dwHideLevel			= kRow.Symbol( "dwHideLevel", NULL_ID );
+		pProperty->fSpeed				= kRow.Float( "fSpeed", -1.0f );
 		if ( pProperty->dwID == OBJECT_INDEX( 12, MI_FEMALE ) || pProperty->dwID == OBJECT_INDEX( 11, MI_MALE ) )
 			pProperty->fSpeed = 0.1f;
-		pProperty->dwShelter			= scanner.GetNumber();
-		pProperty->dwFlying				= scanner.GetNumber();
-		pProperty->dwJumpIng			= scanner.GetNumber();
-		pProperty->dwAirJump			= scanner.GetNumber();
-		pProperty->bTaming				= scanner.GetNumber();
-		pProperty->dwResisMgic			= scanner.GetNumber();
+		pProperty->dwShelter			= kRow.Symbol( "dwShelter", NULL_ID );
+		pProperty->dwFlying				= kRow.Symbol( "dwFlying", NULL_ID );
+		pProperty->dwJumpIng			= kRow.Symbol( "dwJumpIng", NULL_ID );
+		pProperty->dwAirJump			= kRow.Symbol( "dwAirJump", NULL_ID );
+		pProperty->bTaming				= kRow.Symbol( "bTaming", NULL_ID );
+		pProperty->dwResisMgic			= kRow.Symbol( "dwResisMgic", NULL_ID );
 
-		pProperty->nResistElecricity	= (int)(scanner.GetFloat() * 100.0f);
-		pProperty->nResistFire			= (int)(scanner.GetFloat() * 100.0f);
-		pProperty->nResistWind			= (int)(scanner.GetFloat() * 100.0f);
-		pProperty->nResistWater			= (int)(scanner.GetFloat() * 100.0f);
-		pProperty->nResistEarth			= (int)(scanner.GetFloat() * 100.0f);
+		pProperty->nResistElecricity	= (int)(kRow.Float( "nResistElecricity", -1.0f ) * 100.0f);
+		pProperty->nResistFire			= (int)(kRow.Float( "nResistFire", -1.0f ) * 100.0f);
+		pProperty->nResistWind			= (int)(kRow.Float( "nResistWind", -1.0f ) * 100.0f);
+		pProperty->nResistWater			= (int)(kRow.Float( "nResistWater", -1.0f ) * 100.0f);
+		pProperty->nResistEarth			= (int)(kRow.Float( "nResistEarth", -1.0f ) * 100.0f);
 
-		pProperty->dwCash				= scanner.GetNumber();
-		pProperty->dwSourceMaterial		= scanner.GetNumber();
-		pProperty->dwMaterialAmount		= scanner.GetNumber();
-		pProperty->dwCohesion			= scanner.GetNumber();
-		pProperty->dwHoldingTime		= scanner.GetNumber();
-		pProperty->dwCorrectionValue	= scanner.GetNumber();
-		pProperty->nExpValue			= scanner.GetExpInteger();
-		pProperty->nFxpValue			= scanner.GetNumber();
-		pProperty->nBodyState			= scanner.GetNumber();
-		pProperty->dwAddAbility			= scanner.GetNumber();
-		pProperty->bKillable			= scanner.GetNumber();
+		pProperty->dwCash				= kRow.Symbol( "dwCash", NULL_ID );
+		pProperty->dwSourceMaterial		= kRow.Symbol( "dwSourceMaterial", NULL_ID );
+		pProperty->dwMaterialAmount		= kRow.Symbol( "dwMaterialAmount", NULL_ID );
+		pProperty->dwCohesion			= kRow.Symbol( "dwCohesion", NULL_ID );
+		pProperty->dwHoldingTime		= kRow.Symbol( "dwHoldingTime", NULL_ID );
+		pProperty->dwCorrectionValue	= kRow.Symbol( "dwCorrectionValue", NULL_ID );
+		pProperty->nExpValue			= kRow.Int64( "nExpValue", NULL_ID );
+		pProperty->nFxpValue			= kRow.Symbol( "nFxpValue", NULL_ID );
+		pProperty->nBodyState			= kRow.Symbol( "nBodyState", NULL_ID );
+		pProperty->dwAddAbility			= kRow.Symbol( "dwAddAbility", NULL_ID );
+		pProperty->bKillable			= kRow.Symbol( "bKillable", NULL_ID );
 
-		pProperty->dwVirtItem[0]		= scanner.GetNumber();
-		pProperty->dwVirtItem[1]		= scanner.GetNumber();
-		pProperty->dwVirtItem[2]		= scanner.GetNumber();
-		pProperty->bVirtType[0]			= scanner.GetNumber();
-		pProperty->bVirtType[1]			= scanner.GetNumber();
-		pProperty->bVirtType[2]			= scanner.GetNumber();
+		pProperty->dwVirtItem[0]		= kRow.Symbol( "dwVirtItem0", NULL_ID );
+		pProperty->dwVirtItem[1]		= kRow.Symbol( "dwVirtItem1", NULL_ID );
+		pProperty->dwVirtItem[2]		= kRow.Symbol( "dwVirtItem2", NULL_ID );
+		pProperty->bVirtType[0]			= kRow.Symbol( "bVirtType0", NULL_ID );
+		pProperty->bVirtType[1]			= kRow.Symbol( "bVirtType1", NULL_ID );
+		pProperty->bVirtType[2]			= kRow.Symbol( "bVirtType2", NULL_ID );
 
-		pProperty->dwSndAtk1			= scanner.GetNumber();
-		pProperty->dwSndAtk2 			= scanner.GetNumber();
+		pProperty->dwSndAtk1			= kRow.Symbol( "dwSndAtk1", NULL_ID );
+		pProperty->dwSndAtk2 			= kRow.Symbol( "dwSndAtk2", NULL_ID );
 
-		pProperty->dwSndDie1 			= scanner.GetNumber();
-		pProperty->dwSndDie2 			= scanner.GetNumber();
+		pProperty->dwSndDie1 			= kRow.Symbol( "dwSndDie1", NULL_ID );
+		pProperty->dwSndDie2 			= kRow.Symbol( "dwSndDie2", NULL_ID );
 
-		pProperty->dwSndDmg1 			= scanner.GetNumber();
-		pProperty->dwSndDmg2 			= scanner.GetNumber();
-		pProperty->dwSndDmg3 			= scanner.GetNumber();
+		pProperty->dwSndDmg1 			= kRow.Symbol( "dwSndDmg1", NULL_ID );
+		pProperty->dwSndDmg2 			= kRow.Symbol( "dwSndDmg2", NULL_ID );
+		pProperty->dwSndDmg3 			= kRow.Symbol( "dwSndDmg3", NULL_ID );
 
-		pProperty->dwSndIdle1 			= scanner.GetNumber();
-		pProperty->dwSndIdle2 			= scanner.GetNumber();
-		scanner.GetToken();
+		pProperty->dwSndIdle1 			= kRow.Symbol( "dwSndIdle1", NULL_ID );
+		pProperty->dwSndIdle2 			= kRow.Symbol( "dwSndIdle2", NULL_ID );
 
-		pProperty->dwAreaColor			= scanner.GetNumber();
+		pProperty->dwAreaColor			= kRow.Symbol( "dwAreaColor", NULL_ID );
 
-		scanner.GetToken();
 
-		FLStrcpy( pProperty->szMarkFileName, _countof( pProperty->szMarkFileName ), scanner.token );
+		FLStrcpy( pProperty->szMarkFileName, _countof( pProperty->szMarkFileName ), kRow.String( "szMarkFileName", "=" ).c_str() );
 
-		pProperty->nMadrigalGiftPoint	= scanner.GetNumber();
+		pProperty->nMadrigalGiftPoint	= kRow.Symbol( "nMadrigalGiftPoint", NULL_ID );
 
 #ifdef __S1108_BACK_END_SYSTEM
 		pProperty->m_fHitPoint_Rate = 1.0f;
@@ -267,6 +286,8 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 	}
 	#endif
 	*/
+
+
 
 #ifdef __CLIENT
 	m_bLoadedMoverProp = TRUE;

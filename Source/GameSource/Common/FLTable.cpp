@@ -67,6 +67,16 @@ namespace
 		return *pEnd == '\0';
 	}
 
+	bool ParseInt64( const std::string& str, long long& rValue )
+	{
+		if( str.empty() )
+			return false;
+		char* pEnd = NULL;
+		const bool bHex = str.size() > 2 && str[ 0 ] == '0' && ( str[ 1 ] == 'x' || str[ 1 ] == 'X' );
+		rValue = _strtoi64( str.c_str(), &pEnd, bHex ? 16 : 10 );
+		return *pEnd == '\0';
+	}
+
 	bool ParseUInt( const std::string& str, unsigned long& rValue )
 	{
 		if( str.empty() || str[ 0 ] == '-' )
@@ -123,6 +133,7 @@ namespace
 	const char* Validate( const FLColumn& rColumn, const std::string& str )
 	{
 		long nLong = 0;
+		long long nLong64 = 0;
 		unsigned long uLong = 0;
 		double dDouble = 0;
 		bool bBool = false;
@@ -130,6 +141,7 @@ namespace
 		switch( rColumn.type )
 		{
 			case FLColumn::INT:		return ParseInt( str, nLong ) ? NULL : "not an integer";
+			case FLColumn::INT64:	return ParseInt64( str, nLong64 ) ? NULL : "not an integer";
 			case FLColumn::UINT:	return ParseUInt( str, uLong ) ? NULL : "not an unsigned integer";
 			case FLColumn::FLOAT:	return ParseFloat( str, dDouble ) ? NULL : "not a number";
 			case FLColumn::BOOL:	return ParseBool( str, bBool ) ? NULL : "not TRUE/FALSE/1/0";
@@ -332,6 +344,13 @@ int FLRow::Int( const char* szColumn, int nDefault ) const
 	const std::string* pCell = Cell( szColumn );
 	long nValue = 0;
 	return ( pCell != NULL && ParseInt( *pCell, nValue ) ) ? static_cast< int >( nValue ) : nDefault;
+}
+
+long long FLRow::Int64( const char* szColumn, long long nDefault ) const
+{
+	const std::string* pCell = Cell( szColumn );
+	long long nValue = 0;
+	return ( pCell != NULL && ParseInt64( *pCell, nValue ) ) ? nValue : nDefault;
 }
 
 unsigned int FLRow::UInt( const char* szColumn, unsigned int uDefault ) const
