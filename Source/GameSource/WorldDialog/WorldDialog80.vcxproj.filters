@@ -24,9 +24,6 @@
     <ClCompile Include="NpcScript.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="NPCScript_NPC.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
     <ClCompile Include="NpcScriptHelper.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
