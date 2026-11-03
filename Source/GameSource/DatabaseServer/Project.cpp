@@ -183,7 +183,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 	CTax::GetInstance()->LoadScript();
 
-	CTitleManager::Instance()->LoadTitle("Character/honorList.txt");
+	CTitleManager::Instance()->LoadTitle("Character/honorList.csv");
 
 	CCoupleHelper::Instance()->Initialize();
 

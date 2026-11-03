@@ -24,13 +24,13 @@ terrain    "ModelData/Terrain.script"
 propMover  "Mover/propMover.txt"
 propItem   "ItemData/propItem.txt"
 propSkill  "SkillData/propSkill.txt"
-propMotion "Character/propMotion.txt"
+propMotion "Character/propMotion.csv"
 propTroupeSkill "SkillData/propTroupeSkill.txt"
 propKarma  "Character/propKarma.txt"
 
 
-propJob   "Character/propJob.script"
-propCtrl   "Mover/propCtrl.txt"
+propJob   "Character/propJob.csv"
+propCtrl   "Mover/propCtrl.csv"
 propSkillAdd "SkillData/propSkillAdd.csv"
 
 character "Character/character.script"

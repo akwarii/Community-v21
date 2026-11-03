@@ -1,5 +1,6 @@
 
 #include "StdAfx.h"
+#include "FLTable.h"
 #include "..\Common\honor.h"
 
 
@@ -32,25 +33,20 @@ CTitleManager* CTitleManager::Instance( void )
 BOOL	CTitleManager::LoadTitle(LPCTSTR lpszFileName)
 {
 	HonorData	TempData;
-	CScript		script;
 
-
-	if( script.Load( lpszFileName ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "id", FLColumn::INT, FLColumn::UNIQUE }, { "group", FLColumn::SYMBOL, FLColumn::REQUIRED, "HI_" }, { "subgroup", FLColumn::SYMBOL },
+		{ "need", FLColumn::INT }, { "title", FLColumn::STRING } } ) == false )
 		return FALSE;
 
-	script.tok = 0;
-
-	TempData.Init();
-	TempData.nID		= script.GetNumber(); // ID
-
-	while(script.tok != FINISHED)
+	for( const FLRow& kRow : kTable )
 	{
-
-		TempData.nLGrouping = script.GetNumber();	// Major category
-		TempData.nSGrouping = script.GetNumber();	// Minor category
-		TempData.nNeed		= script.GetNumber();	// Acquisition condition
-		script.GetToken();
-		TempData.strTitle	= script.Token;	// Title name
+		TempData.Init();
+		TempData.nID		= kRow.Int( "id" );					// ID
+		TempData.nLGrouping = kRow.Symbol( "group" );			// Major category
+		TempData.nSGrouping = kRow.Symbol( "subgroup" );		// Minor category
+		TempData.nNeed		= kRow.Int( "need" );				// Acquisition condition
+		TempData.strTitle	= kRow.Text( "title" ).c_str();		// Title name
 		switch(TempData.nLGrouping)
 		{
 			case HI_HUNT_MONSTER:
@@ -85,9 +81,8 @@ BOOL	CTitleManager::LoadTitle(LPCTSTR lpszFileName)
 				break;
 		};
 		m_nCurrentTitleCount++;
-		TempData.Init();
-		TempData.nID		= script.GetNumber(); // ID
 	}
+
 
 	return TRUE;
 }

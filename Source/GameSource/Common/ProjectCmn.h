@@ -514,7 +514,7 @@ enum JOB_PROP_TYPE
 	JOB_PROP_CRITICAL,
 };
 
-// Per-job properties (read from Character/propJob.script)
+// Per-job properties (read from Character/propJob.csv)
 struct JobProp
 {
 	float	fAttackSpeed;			//Attack speed

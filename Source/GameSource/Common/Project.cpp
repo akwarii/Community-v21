@@ -549,7 +549,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		else if( scanner.Token == "propJob" )
 		{
 			scanner.GetToken();
-			LoadPropJob( "Character/propJob.script" );
+			LoadPropJob( "Character/propJob.csv" );
 		}
 		else if( scanner.Token == "propSkill" )
 		{
@@ -570,7 +570,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		else if( scanner.Token == "propCtrl" )
 		{
 			scanner.GetToken();
-			LoadPropCtrl( "Mover/propCtrl.txt", &m_aPropCtrl );
+			LoadPropCtrl( "Mover/propCtrl.csv", &m_aPropCtrl );
 		}
 		else if( scanner.Token == "propItem" )
 		{
@@ -609,7 +609,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	} while(scanner.tok!=FINISHED);
 
 
-	LoadMotionProp( "Character/propMotion.txt" );
+	LoadMotionProp( "Character/propMotion.csv" );
 	LoadPropMoverEx( "Mover/propMoverEx.script" );
 	LoadJobItem( "Character/jobItem.script" );
 	LoadEtc( "Character/JobTree.script" );
@@ -754,7 +754,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif	// __WORLDSERVER
 
 	//sun: 13, Master
-	CTitleManager::Instance()->LoadTitle("Character/honorList.txt");
+	CTitleManager::Instance()->LoadTitle("Character/honorList.csv");
 
 #if defined( __CLIENT )
 #endif // defined( __CLIENT )
@@ -986,19 +986,17 @@ BOOL CProject::LoadEtc( LPCTSTR lpszFileName )
 
 BOOL CProject::LoadMotionProp( LPCTSTR lpszFileName )
 {
-	// version  motion index  required Lv  required exp  display word  root name  linked word
-	CScript script;
-	if( script.Load( lpszFileName, FALSE ) == FALSE )
+	// version  motion id  motion  icon  play  displayed word  description
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "version", FLColumn::INT }, { "id", FLColumn::SYMBOL, FLColumn::REQUIRED, "MOT_" }, { "motion", FLColumn::SYMBOL }, { "icon", FLColumn::STRING },
+		{ "play", FLColumn::INT }, { "name", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "desc", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 	MotionProp MotionProp;
 	ZeroMemory( &MotionProp, sizeof( MotionProp ) );
 
-
-	int nVer = script.GetNumber();  // version		061206 ma	version added for managing motions to be included in the 8th	Character/propMotion.txt
-
-	while( script.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
-		DWORD dwID = script.GetNumber();	// IID_
+		DWORD dwID = kRow.Symbol( "id" );	// MOT_
 		if( dwID <= 0 )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s ID:%d last_read(ID:%d name:%s)" ), lpszFileName, dwID, MotionProp.dwID, MotionProp.szName);
@@ -1006,27 +1004,22 @@ BOOL CProject::LoadMotionProp( LPCTSTR lpszFileName )
 		}
 
 		MotionProp.dwID = dwID;
-		MotionProp.dwMotion = script.GetNumber();
-		script.GetToken();
-		script.GetToken();
-		if( strlen(script.m_mszToken) >= sizeof(MotionProp.szIconName) )
-			FLERROR_LOG( PROGRAM_NAME, _T( "Memory overrun. %s buffer size (%d), string length (%d)" ), script.m_mszToken, sizeof(MotionProp.szIconName), strlen(script.m_mszToken) );
+		MotionProp.dwMotion = kRow.Symbol( "motion" );
+		const std::string strIcon	= kRow.String( "icon" );
+		if( strIcon.size() >= sizeof(MotionProp.szIconName) )
+			FLERROR_LOG( PROGRAM_NAME, _T( "Memory overrun. %s buffer size (%d), string length (%d)" ), strIcon.c_str(), sizeof(MotionProp.szIconName), strIcon.size() );
 
-		FLStrcpy( MotionProp.szIconName, _countof( MotionProp.szIconName ), script.m_mszToken );
-		script.GetToken();
-		MotionProp.dwPlay = (DWORD)script.GetNumber();
-
-		script.GetToken();
-		FLStrcpy( MotionProp.szName, _countof( MotionProp.szName ), script.m_mszToken );
-		script.GetToken();
-		FLStrcpy( MotionProp.szDesc, _countof( MotionProp.szDesc ), script.m_mszToken );
-		if( nVer <= __VER )
+		FLStrcpy( MotionProp.szIconName, _countof( MotionProp.szIconName ), strIcon.c_str() );
+		MotionProp.dwPlay = (DWORD)kRow.Int( "play" );
+		FLStrcpy( MotionProp.szName, _countof( MotionProp.szName ), kRow.Text( "name" ).c_str() );
+		FLStrcpy( MotionProp.szDesc, _countof( MotionProp.szDesc ), kRow.Text( "desc" ).c_str() );
+		if( kRow.Int( "version" ) <= __VER )	// the 8th update manages which motions are included by version
 		{
 			m_aPropMotion.SetAt( MotionProp.dwID, &MotionProp);
 		}
-
-		nVer = script.GetNumber();
 	}
+
+
 	m_aPropMotion.Optimize();
 	return TRUE;
 
@@ -4834,8 +4827,11 @@ BOOL CProject::LoadPropEnchant( LPCTSTR lpszFileName )
 // propJob.incis loaded.
 BOOL CProject::LoadPropJob( LPCTSTR lpszFileName )
 {
-	CScript scanner;
-	if( scanner.Load( lpszFileName, FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "job", FLColumn::SYMBOL, FLColumn::REQUIRED, "JOB_" }, { "attack_speed", FLColumn::FLOAT }, { "max_hp", FLColumn::FLOAT }, { "max_mp", FLColumn::FLOAT },
+		{ "max_fp", FLColumn::FLOAT }, { "defense", FLColumn::FLOAT }, { "hp_recovery", FLColumn::FLOAT }, { "mp_recovery", FLColumn::FLOAT }, { "fp_recovery", FLColumn::FLOAT },
+		{ "melee_swd", FLColumn::FLOAT }, { "melee_axe", FLColumn::FLOAT }, { "melee_staff", FLColumn::FLOAT }, { "melee_stick", FLColumn::FLOAT }, { "melee_knuckle", FLColumn::FLOAT },
+		{ "magic_wand", FLColumn::FLOAT }, { "blocking", FLColumn::FLOAT }, { "melee_yoyo", FLColumn::FLOAT }, { "critical", FLColumn::FLOAT }, { "mark", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 #ifdef __CLIENT
 		MessageBox( g_Neuz.GetSafeHwnd(), "Failed to read property : Job", "Flyff", MB_OK );
@@ -4844,43 +4840,48 @@ BOOL CProject::LoadPropJob( LPCTSTR lpszFileName )
 		return FALSE;
 	}
 
-	while( 1 )
+	for( const FLRow& kRow : kTable )
 	{
-		int nJob = scanner.GetNumber();
-		if( scanner.tok == FINISHED )
-			break;
+		const int nJob = kRow.Symbol( "job" );
+		if( nJob < 0 || nJob >= MAX_JOB )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: job %d is outside 0 ... %d ]" ), lpszFileName, (int)kRow.Index() + 1, nJob, MAX_JOB - 1 );
+			return FALSE;
+		}
 
 		JobProp* pProperty = &m_aPropJob[nJob];
-		pProperty->fAttackSpeed      = scanner.GetFloat();
-		pProperty->fFactorMaxHP      = scanner.GetFloat();
-		pProperty->fFactorMaxMP      = scanner.GetFloat();
-		pProperty->fFactorMaxFP      = scanner.GetFloat();
-		pProperty->fFactorDef        = scanner.GetFloat();
-		pProperty->fFactorHPRecovery = scanner.GetFloat();
-		pProperty->fFactorMPRecovery = scanner.GetFloat();
-		pProperty->fFactorFPRecovery = scanner.GetFloat();
-		pProperty->fMeleeSWD		 = scanner.GetFloat();
-		pProperty->fMeleeAXE		 = scanner.GetFloat();
-		pProperty->fMeleeSTAFF		 = scanner.GetFloat();
-		pProperty->fMeleeSTICK		 = scanner.GetFloat();
-		pProperty->fMeleeKNUCKLE	 = scanner.GetFloat();
-		pProperty->fMagicWAND		 = scanner.GetFloat();
-		pProperty->fBlocking		 = scanner.GetFloat();
-		pProperty->fMeleeYOYO        = scanner.GetFloat();
-		pProperty->fCritical         = scanner.GetFloat();
+		pProperty->fAttackSpeed      = kRow.Float( "attack_speed" );
+		pProperty->fFactorMaxHP      = kRow.Float( "max_hp" );
+		pProperty->fFactorMaxMP      = kRow.Float( "max_mp" );
+		pProperty->fFactorMaxFP      = kRow.Float( "max_fp" );
+		pProperty->fFactorDef        = kRow.Float( "defense" );
+		pProperty->fFactorHPRecovery = kRow.Float( "hp_recovery" );
+		pProperty->fFactorMPRecovery = kRow.Float( "mp_recovery" );
+		pProperty->fFactorFPRecovery = kRow.Float( "fp_recovery" );
+		pProperty->fMeleeSWD		 = kRow.Float( "melee_swd" );
+		pProperty->fMeleeAXE		 = kRow.Float( "melee_axe" );
+		pProperty->fMeleeSTAFF		 = kRow.Float( "melee_staff" );
+		pProperty->fMeleeSTICK		 = kRow.Float( "melee_stick" );
+		pProperty->fMeleeKNUCKLE	 = kRow.Float( "melee_knuckle" );
+		pProperty->fMagicWAND		 = kRow.Float( "magic_wand" );
+		pProperty->fBlocking		 = kRow.Float( "blocking" );
+		pProperty->fMeleeYOYO        = kRow.Float( "melee_yoyo" );
+		pProperty->fCritical         = kRow.Float( "critical" );
 
 		//gmpbigsun( 20111223 ) : class mark file name added.
-		scanner.GetToken();
-		FLStrcpy( pProperty->szMarkFileName, _countof( pProperty->szMarkFileName ), scanner.token );
+		FLStrcpy( pProperty->szMarkFileName, _countof( pProperty->szMarkFileName ), kRow.String( "mark", "=" ).c_str() );	// "=" means no class mark (WndField2 tests for it)
 	}
+
+
 	return TRUE;
 }
 
 BOOL CProject::LoadPropCtrl( LPCTSTR lpszFileName, CIndexArray<CtrlProp>*	apObjProp)
 {
-	CScript scanner;
-	// load unicode
-	if( scanner.Load( lpszFileName, FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "id", FLColumn::SYMBOL, FLColumn::REQUIRED, "CI_" }, { "name", FLColumn::STRING },
+		{ "kind1", FLColumn::SYMBOL, FLColumn::REQUIRED, "CK1_" }, { "kind2", FLColumn::SYMBOL, FLColumn::REQUIRED, "CK2_" }, { "kind3", FLColumn::SYMBOL, FLColumn::REQUIRED, "CK3_" },
+		{ "sfx", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "damage_sound", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "comment", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 #ifdef __CLIENT
 		MessageBox( g_Neuz.GetSafeHwnd(), "Failed to read property : Ctrl", "Flyff", MB_OK );
@@ -4891,28 +4892,24 @@ BOOL CProject::LoadPropCtrl( LPCTSTR lpszFileName, CIndexArray<CtrlProp>*	apObjP
 
 	CtrlProp ctrlProp;
 
-	char szTemp[ 128 ];
-
-	int i	= scanner.GetNumber();	// id
-
-	while( scanner.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
+		const int i	= kRow.Symbol( "id" );
 		ctrlProp.dwID = i;
 		if( i <= 0 )
-			FLERROR_LOG( PROGRAM_NAME, _T( "While reading %s, ID %d appeared. Last read: %s" ), lpszFileName, i, szTemp );
-		scanner.GetToken();
-		FLStrcpy( ctrlProp.szName, _countof( ctrlProp.szName ), scanner.token );
+			FLERROR_LOG( PROGRAM_NAME, _T( "While reading %s, ID %d appeared (row %d)" ), lpszFileName, i, (int)kRow.Index() + 1 );
+		FLStrcpy( ctrlProp.szName, _countof( ctrlProp.szName ), kRow.Text( "name" ).c_str() );
 		m_mapCtrl.insert( std::map<std::string, DWORD>::value_type( ctrlProp.szName, ctrlProp.dwID ) );
-		ctrlProp.dwCtrlKind1 = scanner.GetNumber();
-		ctrlProp.dwCtrlKind2 = scanner.GetNumber();
-		ctrlProp.dwCtrlKind3 = scanner.GetNumber();
-		ctrlProp.dwSfxCtrl = scanner.GetNumber();
-		ctrlProp.dwSndDamage = scanner.GetNumber();
+		ctrlProp.dwCtrlKind1 = kRow.Symbol( "kind1" );
+		ctrlProp.dwCtrlKind2 = kRow.Symbol( "kind2" );
+		ctrlProp.dwCtrlKind3 = kRow.Symbol( "kind3" );
+		ctrlProp.dwSfxCtrl = kRow.Symbol( "sfx", NULL_ID );
+		ctrlProp.dwSndDamage = kRow.Symbol( "damage_sound", NULL_ID );
 
-		scanner.GetToken();		// skip szCommand (not used.)
 		apObjProp->SetAt( i, &ctrlProp);
-		i = scanner.GetNumber();
 	}
+
+
 	apObjProp->Optimize();
 	return TRUE;
 }
