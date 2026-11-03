@@ -13037,7 +13037,7 @@ description = ["TID_MMI_BORA_ACCESSORY_TEXT"]
 
 [[menu.set]]
 kind = "set"
-text = -1  # TID_MMI_BORA_ACCESSORY_TEXT01 is not defined (kept as before: NULL_ID)
+text = "TID_MMI_BORA_ACCESSORY_TEXT_01"
 pay_limit = 1
 condition = [
 	{ item = "II_SYS_SYS_SCR_BORA_JP_ACCE_TICKET", count = 1 },
@@ -13048,7 +13048,7 @@ pay = [
 
 [[menu.set]]
 kind = "set"
-text = -1  # TID_MMI_BORA_ACCESSORY_TEXT02 is not defined (kept as before: NULL_ID)
+text = "TID_MMI_BORA_ACCESSORY_TEXT_02"
 pay_limit = 1
 condition = [
 	{ item = "II_SYS_SYS_SCR_BORA_JP_ACCE_TICKET_1", count = 1 },
@@ -13059,7 +13059,7 @@ pay = [
 
 [[menu.set]]
 kind = "set"
-text = -1  # TID_MMI_BORA_ACCESSORY_TEXT03 is not defined (kept as before: NULL_ID)
+text = "TID_MMI_BORA_ACCESSORY_TEXT_03"
 pay_limit = 1
 condition = [
 	{ item = "II_SYS_SYS_SCR_BORA_JP_ACCE_TICKET_2", count = 1 },
@@ -13070,7 +13070,7 @@ pay = [
 
 [[menu.set]]
 kind = "set"
-text = -1  # TID_MMI_BORA_ACCESSORY_TEXT04 is not defined (kept as before: NULL_ID)
+text = "TID_MMI_BORA_ACCESSORY_TEXT_04"
 pay_limit = 1
 condition = [
 	{ item = "II_SYS_SYS_SCR_BORA_JP_ACCE_TICKET_3", count = 1 },
@@ -13081,7 +13081,7 @@ pay = [
 
 [[menu.set]]
 kind = "set"
-text = -1  # TID_MMI_BORA_ACCESSORY_TEXT05 is not defined (kept as before: NULL_ID)
+text = "TID_MMI_BORA_ACCESSORY_TEXT_05"
 pay_limit = 1
 condition = [
 	{ item = "II_SYS_SYS_SCR_BORA_JP_ACCE_TICKET_4", count = 1 },
@@ -13092,7 +13092,7 @@ pay = [
 
 [[menu.set]]
 kind = "set"
-text = -1  # TID_MMI_BORA_ACCESSORY_TEXT06 is not defined (kept as before: NULL_ID)
+text = "TID_MMI_BORA_ACCESSORY_TEXT_06"
 pay_limit = 1
 condition = [
 	{ item = "II_SYS_SYS_SCR_BORA_JP_ACCE_TICKET_5", count = 1 },
@@ -13103,7 +13103,7 @@ pay = [
 
 [[menu.set]]
 kind = "set"
-text = -1  # TID_MMI_BORA_ACCESSORY_TEXT07 is not defined (kept as before: NULL_ID)
+text = "TID_MMI_BORA_ACCESSORY_TEXT_07"
 pay_limit = 1
 condition = [
 	{ item = "II_SYS_SYS_SCR_BORA_JP_ACCE_TICKET_7", count = 1 },
@@ -13114,7 +13114,7 @@ pay = [
 
 [[menu.set]]
 kind = "set"
-text = -1  # TID_MMI_BORA_ACCESSORY_TEXT08 is not defined (kept as before: NULL_ID)
+text = "TID_MMI_BORA_ACCESSORY_TEXT_08"
 pay_limit = 1
 condition = [
 	{ item = "II_SYS_SYS_SCR_BORA_JP_ACCE_TICKET_9", count = 1 },
@@ -13125,7 +13125,7 @@ pay = [
 
 [[menu.set]]
 kind = "set"
-text = -1  # TID_MMI_BORA_ACCESSORY_TEXT09 is not defined (kept as before: NULL_ID)
+text = "TID_MMI_BORA_ACCESSORY_TEXT_09"
 pay_limit = 1
 condition = [
 	{ item = "II_SYS_SYS_SCR_BORA_JP_ACCE_TICKET_11", count = 1 },
@@ -13136,7 +13136,7 @@ pay = [
 
 [[menu.set]]
 kind = "set"
-text = -1  # TID_MMI_BORA_ACCESSORY_TEXT10 is not defined (kept as before: NULL_ID)
+text = "TID_MMI_BORA_ACCESSORY_TEXT_10"
 pay_limit = 1
 condition = [
 	{ item = "II_SYS_SYS_SCR_BORA_JP_ACCE_TICKET_13", count = 1 },
@@ -13147,7 +13147,7 @@ pay = [
 
 [[menu.set]]
 kind = "set"
-text = -1  # TID_MMI_BORA_ACCESSORY_TEXT11 is not defined (kept as before: NULL_ID)
+text = "TID_MMI_BORA_ACCESSORY_TEXT_11"
 pay_limit = 1
 condition = [
 	{ item = "II_SYS_SYS_SCR_BORA_JP_ACCE_TICKET_15", count = 1 },
