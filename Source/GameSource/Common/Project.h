@@ -1070,7 +1070,7 @@ public:
 	BOOL			LoadJobItem( LPCTSTR szFileName );
 	CString			GetLangScript( CScript& script );
 	BOOL			LoadCharacter( LPCTSTR szFileName );
-	BOOL			LoadEtc( LPCTSTR szFileName );
+	BOOL			LoadEtc();
 	BOOL			LoadPropAddSkill( LPCTSTR lpszFileName );
 	void			InterpretRandomItem( LPRANDOM_ITEM pRandomItem, CScript& script );
 

@@ -612,9 +612,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadMotionProp( "Character/propMotion.csv" );
 	LoadPropMoverEx( "Mover/propMoverEx.script" );
 	LoadJobItem( "Character/jobItem.script" );
-	LoadEtc( "Character/JobTree.script" );
-	LoadEtc( "WorldData/StructureType.script" );
-	LoadEtc( "Guild/GuildRank.script" );
+	LoadEtc();
 
 	//sun: refine effect improvement version
 	LoadPropEnchant( "ItemData/EnchantLimit.csv" );
@@ -937,50 +935,55 @@ AddSkillProp* CProject::GetAddSkillProp( DWORD dwSubDefine )
 	return GetAddSkillProp( dwSubDefine, 1 );
 }
 
-BOOL CProject::LoadEtc( LPCTSTR lpszFileName )
+// Character/JobTree.csv, WorldData/StructureType.csv and Guild/GuildRank.csv: display names of jobs, structure types and guild ranks
+BOOL CProject::LoadEtc()
 {
-	CScript script;
-	if( script.Load( lpszFileName ) == FALSE )
+	FLTable kJobs;
+	if( kJobs.Load( "Character/JobTree.csv", { { "job", FLColumn::SYMBOL, FLColumn::REQUIRED, "JOB_" }, { "name", FLColumn::STRING },
+		{ "base", FLColumn::SYMBOL, FLColumn::REQUIRED, "JOB_" }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "JTYPE_" } } ) == false )
 		return FALSE;
-	int id;
-	do {
-		script.GetToken();
-		if( script.Token == _T( "job" ) )
+	for( const FLRow& kRow : kJobs )
+	{
+		const int id	= kRow.Symbol( "job" );
+		if( id < 0 || id >= MAX_JOB )
 		{
-			script.GetToken(); // skip {
-			id = script.GetNumber();
-			while( *script.token != '}' )
-			{
-				script.GetToken();
-				FLStrcpy( m_aJob[ id ].szName, _countof( m_aJob[ id ].szName ), script.token );
-				m_aJob[ id ].dwJobBase = script.GetNumber();
-				m_aJob[ id ].dwJobType = script.GetNumber();
-				id = script.GetNumber();
-			}
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Character/JobTree.csv row %d: job %d is outside 0 ... %d ]" ), (int)kRow.Index() + 1, id, MAX_JOB - 1 );
+			return FALSE;
 		}
-		else if( script.Token == _T( "structure" ) )
-			{
-				script.GetToken(); // skip {
-				id = script.GetNumber();
-				while( *script.token != '}' )
-				{
-					script.GetToken();
-					FLStrcpy( m_aStructure[ id ].szName, _countof( m_aStructure[ id ].szName ), script.token );
-					id = script.GetNumber();
-				}
-			}
-			else if( script.Token == _T( "Guild" ) )
-				{
-					script.GetToken(); // skip {
-					id = script.GetNumber();
-					while( *script.token != '}' )
-					{
-						script.GetToken();
-						FLStrcpy( m_aGuildAppell[ id ].szName, _countof( m_aGuildAppell[ id ].szName ), script.token );
-						id = script.GetNumber();
-					}
-				}
-	} while( script.tok != FINISHED );
+		FLStrcpy( m_aJob[ id ].szName, _countof( m_aJob[ id ].szName ), kRow.Text( "name" ).c_str() );
+		m_aJob[ id ].dwJobBase	= kRow.Symbol( "base" );
+		m_aJob[ id ].dwJobType	= kRow.Symbol( "type" );
+	}
+
+	FLTable kStructures;
+	if( kStructures.Load( "WorldData/StructureType.csv", { { "id", FLColumn::SYMBOL, FLColumn::REQUIRED, "SRT_" }, { "name", FLColumn::STRING } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kStructures )
+	{
+		const int id	= kRow.Symbol( "id" );
+		if( id < 0 || id >= MAX_STRUCTURE )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE WorldData/StructureType.csv row %d: id %d is outside 0 ... %d ]" ), (int)kRow.Index() + 1, id, MAX_STRUCTURE - 1 );
+			return FALSE;
+		}
+		FLStrcpy( m_aStructure[ id ].szName, _countof( m_aStructure[ id ].szName ), kRow.Text( "name" ).c_str() );
+	}
+
+	FLTable kRanks;
+	if( kRanks.Load( "Guild/GuildRank.csv", { { "id", FLColumn::SYMBOL, FLColumn::REQUIRED, "GUD_" }, { "name", FLColumn::STRING } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kRanks )
+	{
+		const int id	= kRow.Symbol( "id" );
+		if( id < 0 || id >= MAX_GUILDAPPELL )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Guild/GuildRank.csv row %d: id %d is outside 0 ... %d ]" ), (int)kRow.Index() + 1, id, MAX_GUILDAPPELL - 1 );
+			return FALSE;
+		}
+		FLStrcpy( m_aGuildAppell[ id ].szName, _countof( m_aGuildAppell[ id ].szName ), kRow.Text( "name" ).c_str() );
+	}
+
+
 	return TRUE;
 }
 

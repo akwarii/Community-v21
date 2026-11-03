@@ -84,9 +84,9 @@ resource 1 "..\ResClient\data.res"
 
 resource 1 "..\ResClient\dataSub1.res"
 {
-	file	"Character/JobTree.script"
-	file	"WorldData/StructureType.script"
-	file	"Guild/GuildRank.script"
+	file	"Character/JobTree.csv"
+	file	"WorldData/StructureType.csv"
+	file	"Guild/GuildRank.csv"
 	file	"Character/propJob.csv"
 	file	"Window/resdata.script"
 	file	"definelordskill.h"
