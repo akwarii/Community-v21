@@ -7,13 +7,13 @@
 #include "../Common/post.h"
 #include "FLQuestInterface.h"
 
-#include <boost/noncopyable.hpp>
+#include "..\CommonDefine\FLNonCopyable.h"
 
 namespace nsCooperativeContributions
 {
 
 // Donation condition // Reward // Donated info
-class FLContribution : boost::noncopyable
+class FLContribution : FLNonCopyable
 {
 public:
 	FLContribution( const DWORD dwContributionID );

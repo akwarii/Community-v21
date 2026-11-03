@@ -2,9 +2,8 @@
 #define __FLRING_H__
 
 
-#include <boost/static_assert.hpp>
-#include <boost/type_traits/is_pointer.hpp>
-#include <boost/noncopyable.hpp>
+#include <type_traits>
+#include "FLNonCopyable.h"
 
 //neodeath comment:
 // const_iterator needs to be made.
@@ -13,12 +12,12 @@
 // Advantage: Pop is possible with O(1) complexity.
 
 template < class _Type >
-class FLRing : boost::noncopyable			//Prevent container copy
+class FLRing : FLNonCopyable			//Prevent container copy
 {
-	BOOST_STATIC_ASSERT( ( boost::is_pointer< _Type >::value == false ) );
+	static_assert( !std::is_pointer< _Type >::value, "_Type must not be a pointer type" );
 
 public:
-	struct FLNode : boost::noncopyable		//Prevent copy of inserted nodes
+	struct FLNode : FLNonCopyable		//Prevent copy of inserted nodes
 	{
 		friend				FLRing< _Type >;
 	public:

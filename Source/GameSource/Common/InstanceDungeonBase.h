@@ -155,7 +155,7 @@ typedef					std::vector< PairMonsterVec >	PairMonsterVec2D;
 
 
 //Progress info
-struct INDUN_INFO //: boost::noncopyable
+struct INDUN_INFO
 {
 	INDUN_INFO( const DWORD dwWI, const ULONG uMK, const DWORD dungeonID, const DWORD guildID = 0, const DWORD dwDungeonLevel = DUNGEON_LEVEL_NORMAL );
 	void	Serialize( CAr & ar );

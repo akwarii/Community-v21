@@ -13,12 +13,12 @@
 class FLWUser;
 
 
-#include <boost/noncopyable.hpp>
+#include "..\CommonDefine\FLNonCopyable.h"
 
 //------------------------------------------------- Cooperative donation object --------------------------------------------------//
 namespace nsCooperativeContributions {
 
-class FLCooperativeContributions : boost::noncopyable//, public FLSingleton< FLCooperativeContributions >
+class FLCooperativeContributions : FLNonCopyable//, public FLSingleton< FLCooperativeContributions >
 {
 public:
 	FLCooperativeContributions();

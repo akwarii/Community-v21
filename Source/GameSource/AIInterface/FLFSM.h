@@ -3,8 +3,7 @@
 #include "AIInterface.h"
 
 #include "..\CommonDefine\FLSingleton.h"
-#include <boost/type_traits/is_base_and_derived.hpp>
-#include <boost/static_assert.hpp>
+#include <type_traits>
 
 class CMover;
 class FLAggro;
@@ -124,7 +123,7 @@ FLFSM< _ConcreteFSM >::FLFSM( CMover & Owner )
 : m_Owner( Owner )
 , m_pState( & NULL_STATE() )
 {
-	BOOST_STATIC_ASSERT( ( boost::is_base_and_derived< FLFSM< _ConcreteFSM >, _ConcreteFSM >::value == true ) );
+	static_assert( std::is_base_of< FLFSM< _ConcreteFSM >, _ConcreteFSM >::value, "_ConcreteFSM must derive from FLFSM" );
 }
 
 template < class _ConcreteFSM >

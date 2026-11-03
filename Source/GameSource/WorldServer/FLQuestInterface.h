@@ -1,16 +1,16 @@
 #ifndef __FLQUEST_INTERFACE_H__
 #define __FLQUEST_INTERFACE_H__
 
-#include <boost/noncopyable.hpp>
+#include "..\CommonDefine\FLNonCopyable.h"
 
 // User start condition.
-struct IUserBeginCondition : boost::noncopyable	{
+struct IUserBeginCondition : FLNonCopyable	{
 	virtual				~IUserBeginCondition() {}
 	virtual	BOOL 		IsValid( FLWSUser & User ) = 0;
 };
 
 // Global variable - completion condition
-struct IGlobalEndCondition : boost::noncopyable	{
+struct IGlobalEndCondition : FLNonCopyable	{
 	virtual				~IGlobalEndCondition() {}
 	virtual void		SerializeOut_Info( CAr & ar ) = 0;						// Donation goal info packet serializer
 	//virtual DWORD		GetTextID() const = 0;									// Donation goal description text
@@ -25,7 +25,7 @@ struct IGlobalEndCondition : boost::noncopyable	{
 };
 
 // Rewards that must be given to each individual user
-struct IUserReward : boost::noncopyable		{
+struct IUserReward : FLNonCopyable		{
 	virtual				~IUserReward() {}
 	virtual void		SerializeOut_Info( CAr & ar ) = 0;						// Reward info packet serializer
 
@@ -37,7 +37,7 @@ struct IUserReward : boost::noncopyable		{
 
 
 // Set as a Global variable; once the value is set, it rewards automatically
-struct IGlobalReward : boost::noncopyable	{
+struct IGlobalReward : FLNonCopyable	{
 	virtual				~IGlobalReward() {}
 	virtual void		SerializeOut_Info( CAr & ar ) = 0;						// Reward info packet serializer
 	//virtual DWORD		GetRewardTextID() const	= 0;							// Reward info text

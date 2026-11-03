@@ -2,7 +2,7 @@
 #define __FLPRIORITYQUEUE_H__
 
 #include "../CommonDefine/FLRing.hpp"
-#include <boost/static_assert.hpp>
+#include <type_traits>
 
 
 //For performance, _Type can only be received as a pointer type
@@ -10,7 +10,7 @@
 template < class _Key, class _Ptr >		//A DELETER is needed~
 class FLPriorityQueue
 {
-	BOOST_STATIC_ASSERT( ( boost::is_pointer< _Ptr >::value == true ) );
+	static_assert( std::is_pointer< _Ptr >::value, "_Ptr must be a pointer type" );
 
 public:
 	struct FLNode : public FLRing< FLNode >::FLNode

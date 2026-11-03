@@ -7,7 +7,7 @@
 #include "xUtil3D.h"
 #include "ModelGlobal.h"
 #ifdef __ATTACH_MODEL
-#include <boost/shared_ptr.hpp>
+#include <memory>
 #endif //__ATTACH_MODEL
 
 #define		MAX_SF_SLERP		3		// How many steps to interpolate between keys
@@ -100,7 +100,7 @@ struct O3D_ELEMENT
 
 #ifdef __ATTACH_MODEL
 class CModelObject;
-typedef	boost::shared_ptr<CModelObject>	SpModelObject;
+typedef	std::shared_ptr<CModelObject>	SpModelObject;
 typedef	std::map<int, SpModelObject> MapSpModelObject;
 #endif //__ATTACH_MODEL
 

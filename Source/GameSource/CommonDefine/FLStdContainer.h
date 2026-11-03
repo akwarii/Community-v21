@@ -14,8 +14,7 @@
 //		_Deleter< std::vector< _Ty, _Ax > >() ( *this );
 
 
-#include <boost/static_assert.hpp>
-#include <boost/type_traits/is_pointer.hpp>
+#include <type_traits>
 
 
 template < class _Ty, class _Deleter, class _Ax = std::allocator< _Ty > >
@@ -32,7 +31,7 @@ public:
 template < class _Ptr, class _Ax = std::allocator< _Ptr > >
 class FLVector_autoDelete : public FLVector< _Ptr, SeqDeleter< std::vector< _Ptr, _Ax > >, _Ax >
 {
-	BOOST_STATIC_ASSERT( ( boost::is_pointer< _Ptr >::value == true ) );
+	static_assert( std::is_pointer< _Ptr >::value, "_Ptr must be a pointer type" );
 };
 
 template < class _Kty, class _Ty, class _Deleter, class _Pr = std::less< _Ty >, class _Ax = std::allocator< std::pair< const _Kty, _Ty > > >
@@ -49,7 +48,7 @@ public:
 template < class _Kty, class _Ty, class _Pr = std::less< _Kty >, class _Ax = std::allocator< std::pair< const _Kty, _Ty > > >
 class FLMap_DeleteSecond : public FLMap< _Kty, _Ty, AssDeleter< std::map< _Kty, _Ty, _Pr, _Ax > >, _Pr, _Ax >
 {
-	BOOST_STATIC_ASSERT( ( boost::is_pointer< _Ty >::value == true ) );
+	static_assert( std::is_pointer< _Ty >::value, "_Ty must be a pointer type" );
 };
 
 
