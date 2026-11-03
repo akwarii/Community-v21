@@ -1,0 +1,185 @@
+# Event arena (FWC tournament): read when the world server runs the arena channel (EVENT_ARENA in WorldServer.ini).
+# Replaces Arena/EventArena.txt and the six lists it named (team list, tournament list, reward items, times, start positions, summon).
+# Start position kind / team: EVENT_ARENA_* of defineEventArena.h; radius is optional (not set = NULL_ID).
+
+[time]
+# seconds
+battle = 180
+call_wait = 5
+battle_standby = 20
+winner_display = 10
+
+[summon]
+death_npc = "MI_EVENT_FWCMONSTER"
+wall_ctrl = "CI_FWC_EVENTARENA_WALL"
+transform_mover = "MI_AIBATT1"
+
+[[tournament]]
+name = "Round of 16"
+wins = 2
+description = "Best of 3"
+
+[[tournament]]
+name = "Quarterfinals"
+wins = 3
+description = "Best of 5"
+
+[[tournament]]
+name = "Semifinals"
+wins = 3
+description = "Best of 5"
+
+[[tournament]]
+name = "3rd/4th Place Match"
+wins = 4
+description = "Best of 7"
+
+[[tournament]]
+name = "Finals"
+wins = 4
+description = "Best of 7"
+
+[[reward]]
+item = "II_ARM_S_CLO_TAEGUK"
+count = 1
+
+[[reward]]
+item = "II_WEA_SEC_ACR_ARROW"
+count = 9999
+
+[[reward]]
+item = "II_CHR_REF_REF_HOLD"
+count = 99
+
+[[reward]]
+item = "II_CHR_POT_DRI_VITALX"
+count = 99
+
+[[reward]]
+item = "II_CHR_FOO_COO_GRILLEDEEL"
+count = 99
+
+[[reward]]
+item = "II_CHR_SYS_SCR_UPCUTSTONE"
+count = 99
+
+[[start_position]]
+world = "WI_WORLD_FWC"
+kind = "EVENT_ARENA_START"
+team = "EVENT_ARENA_ALL"
+x = 1241
+y = 116
+z = 1327
+
+[[start_position]]
+world = "WI_WORLD_FWC"
+kind = "EVENT_ARENA_START"
+team = "EVENT_ARENA_ALL"
+x = 1241
+y = 116
+z = 1225
+
+[[start_position]]
+world = "WI_WORLD_FWC"
+kind = "EVENT_ARENA_START"
+team = "EVENT_ARENA_ALL"
+x = 1289
+y = 116
+z = 1272
+
+[[start_position]]
+world = "WI_WORLD_FWC"
+kind = "EVENT_ARENA_START"
+team = "EVENT_ARENA_ALL"
+x = 1191
+y = 116
+z = 1263
+
+[[start_position]]
+world = "WI_WORLD_FWC"
+kind = "EVENT_ARENA_STANDBY"
+team = "EVENT_ARENA_RED"
+x = 1241
+y = 104
+z = 1217
+
+[[start_position]]
+world = "WI_WORLD_FWC"
+kind = "EVENT_ARENA_FIGHT"
+team = "EVENT_ARENA_RED"
+x = 1241
+y = 101
+z = 1239
+
+[[start_position]]
+world = "WI_WORLD_FWC"
+kind = "EVENT_ARENA_STANDBY"
+team = "EVENT_ARENA_BLUE"
+x = 1241
+y = 104
+z = 1326
+
+[[start_position]]
+world = "WI_WORLD_FWC"
+kind = "EVENT_ARENA_FIGHT"
+team = "EVENT_ARENA_BLUE"
+x = 1241
+y = 100
+z = 1304
+
+[[start_position]]
+world = "WI_WORLD_FWC"
+kind = "EVENT_ARENA_MONSTERSPAWN"
+team = "EVENT_ARENA_ALL"
+x = 1241
+y = 100
+z = 1271
+radius = 47
+
+[[start_position]]
+world = "WI_WORLD_FWC"
+kind = "EVENT_ARENA_TRANSWALL"
+team = "EVENT_ARENA_ALL"
+x = 1241
+y = 100
+z = 1271
+
+[[team_member]]
+team = "Fly"
+party = 1
+character = "FWCSeoHyojin"
+
+[[team_member]]
+team = "Fly"
+party = 1
+character = "FWCHongInpyo"
+
+[[team_member]]
+team = "Fly"
+party = 2
+character = "FWCKimChangseop"
+
+[[team_member]]
+team = "Fly"
+party = 2
+character = "FWCTaeSeon"
+
+[[team_member]]
+team = "For"
+party = 1
+character = "gjfgjf"
+
+[[team_member]]
+team = "For"
+party = 1
+character = "FWCYangSeungil"
+
+[[team_member]]
+team = "For"
+party = 2
+character = "FWCKimGitae"
+
+[[team_member]]
+team = "For"
+party = 2
+character = "FWCJeongDoyeong"

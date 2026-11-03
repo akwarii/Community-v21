@@ -1,3 +1,0 @@
-//Battle time Summon wait time Battle wait time Winner display time
-//bSetFighttime	bSetCalltime	bSetFightStandby	bSetWinnertime
-180	5	20	10

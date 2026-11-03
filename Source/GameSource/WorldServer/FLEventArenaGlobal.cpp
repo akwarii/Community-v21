@@ -25,7 +25,7 @@ FLEventArenaGlobal::~FLEventArenaGlobal()
 
 void	FLEventArenaGlobal::Clear()
 {
-	const TCHAR* szDefaultEventArenaConfigFile = _T( "Arena/EventArena.txt" );
+	const TCHAR* szDefaultEventArenaConfigFile = _T( "Arena/EventArena.toml" );
 
 	m_bIsArenaChannel = false;
 	FLStrcpy( m_szConfigFile, _countof( m_szConfigFile ), szDefaultEventArenaConfigFile );

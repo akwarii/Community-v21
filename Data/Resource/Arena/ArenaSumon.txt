@@ -1,3 +1,0 @@
-//Summoned monster Control Transformed monster
-//dwMonster	dwControl	dwUserMonster
-MI_EVENT_FWCMONSTER	CI_FWC_EVENTARENA_WALL	MI_AIBATT1
