@@ -532,11 +532,6 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 			scanner.GetToken();
 			LoadPropAddSkill( scanner.token );
 		}
-		else if( scanner.Token == "propQuest" )
-		{
-			scanner.GetToken();
-			LoadPropQuest( scanner.token, FALSE );
-		}
 		else if( scanner.Token == "expTable" )
 		{
 			scanner.GetToken();
@@ -609,7 +604,8 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		}
 	} while(scanner.tok!=FINISHED);
 
-	LoadPropQuestTexts();
+	LoadPropQuests();
+
 
 
 
@@ -1362,995 +1358,35 @@ BOOL CProject::LoadPropPartyQuest( LPCTSTR lpszFilename )
 }
 
 
-static bool IsMovedQuestCall( const CString& strToken )
+// Fills one QuestPropItem of the item lists of a quest (the same five columns in every item table).
+static void ReadQuestItem( const FLRow& kItem, const char* szTable, QuestPropItem& rItem )
 {
-	static const char* const aMoved[] = {
-		"SetQuestType", "SetRepeat", "SetRemove", "SetBeginCondSex",
-		"SetBeginCondSkillLvl", "SetBeginCondPKValue", "SetBeginCondLevel", "SetBeginCondParty",
-		"SetBeginCondGuild", "SetBeginCondDisguise", "SetBeginSetDisguise", "SetBeginSetAddGold",
-		"SetBeginCondPetExp", "SetBeginCondPetLevel", "SetBeginCondTutorialState", "SetBeginCondTSP",
-		"SetEndCondParty", "SetEndCondGuild", "SetEndCondState", "SetEndCondSkillLvl",
-		"SetEndCondLevel", "SetEndCondExpPercent", "SetEndCondGold", "SetEndCondLimitTime",
-		"SetEndCondPetLevel", "SetEndCondPetExp", "SetEndCondDisguise", "SetEndCondTSP",
-		"SetEndCondGuildWarWin", "SetBeginCondGuildWarWin", "SetEndRewardGold", "SetEndRewardExp",
-		"SetEndRewardSkillPoint", "SetEndRewardPKValue", "SetEndRewardHide", "SetEndRewardTSP",
-		"SetEndRemoveGold", "SetEndRemoveTSP", "SetCheckBuff", "SetRewardBuff",
-		"SetEndRewardTeleport", "SetTitle", "SetHeadQuest", "SetEndRewardPetLevelup",
-	};
-	for( size_t i = 0; i < _countof( aMoved ); ++i )
+	const int nSex = kItem.Symbol( "sex" );
+	const int nType = kItem.Symbol( "type" );
+	int nJobOrItem = kItem.Symbol( "job_or_item" );
+	if( nType == 0 && nJobOrItem >= MAX_QUESTCONDITEM )
 	{
-		if( strToken == aMoved[ i ] )
-			return true;
+		nJobOrItem = -1;
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s row %d: job_or_item out of range (0~%d)" ), szTable, (int)kItem.Index() + 1, MAX_QUESTCONDITEM );
 	}
-	return false;
+	rItem.m_nSex = static_cast< char >( nSex );
+	rItem.m_nType = static_cast< char >( nType );
+	rItem.m_nJobOrItem = nJobOrItem;
+	rItem.m_nItemIdx = kItem.Symbol( "item" );
+	rItem.m_nItemNum = kItem.Symbol( "count" );
 }
 
-BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
+// "QUEST_DESTINATION_ID_0002" -> 2: the number is the last four characters (what the old script reader did)
+static DWORD QuestTextId( const std::string& strId )
 {
-	CScript script;
-	if( script.Load( lpszFileName ) == FALSE )
-		return FALSE;
-	QuestProp propQuest;
-	TCHAR szLinkChar[ 10 ][ 64 ];
-	int szLinkCharNum = 0;
-	int szEndCondCharNum = 0;
-	int nQuest = script.GetNumber();  // id
-	if( nQuest > MAX_QUEST_INDEX )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ QUEST INDEX OVERFLOW. INDEX : %d, MAX : %d ]" ), nQuest, MAX_QUEST_INDEX );
-		return FALSE;
-	}
-	static DWORD dwGoalIndex = 0;
-
-	while( script.tok != FINISHED )
-	{
-		ZeroMemory( &propQuest, sizeof( propQuest ) );
-
-		BOOL bEndCondCharacter = FALSE;
-		propQuest.m_nBeginCondSex = -1;
-		propQuest.m_wId = static_cast< WORD >( nQuest );
-
-		QuestPropItem aEndRewardItem[ MAX_QUESTCONDITEM ];
-		int nEndRewardItemNum = 0;
-		ZeroMemory( aEndRewardItem, sizeof( aEndRewardItem ) );
-
-		QuestPropItem aBeginCondItem[ MAX_QUESTCONDITEM ];
-		int nBeginCondItemNum = 0;
-		ZeroMemory( aBeginCondItem, sizeof( aBeginCondItem ) );
-
-		//sun: 8, // __S8_PK
-		QuestPropItem aBeginCondNotItem[ MAX_QUESTCONDITEM ];
-		int nBeginCondNotItemNum = 0;
-		ZeroMemory( aBeginCondNotItem, sizeof( aBeginCondNotItem ) );
-
-		QuestPropItem aEndCondOneItem[ MAX_QUESTCONDITEM ];
-		int nEndCondOneItemNum = 0;
-		ZeroMemory( aEndCondOneItem, sizeof( aEndCondOneItem ) );
-
-		QuestPropItem aEndCondItem[ MAX_QUESTCONDITEM ];
-		int nEndCondItemNum = 0;
-		ZeroMemory( aEndCondItem, sizeof( aEndCondItem ) );
-
-		ZeroMemory( szLinkChar, sizeof( szLinkChar ) );
-		szLinkCharNum = 0;
-		szEndCondCharNum = 0;
-
-#if defined( __WORLDSERVER )
-		ZeroMemory( propQuest.m_apQuestDialog, sizeof( propQuest.m_apQuestDialog ) );
-#endif
-
-		//sun: 9, 9th-10th pets
-		propQuest.m_nBeginCondPetLevel	= -1;	// PL_EGG is 0, so the default value is -1
-		propQuest.m_nEndCondPetLevel	= -1;	// PL_EGG is 0, so the default value is -1
-
-		propQuest.m_nBeginCondTutorialState		= -1;		//sun: 12, tutorial improvement
-
-		script.GetToken();
-		int nBlock = 1;
-		while( nBlock && script.tok != FINISHED )
-		{
-			script.GetToken();
-			if( script.Token == "{" )
-				nBlock++;
-			else if( script.Token == "}" )
-				nBlock--;
-			
-			else if( script.Token == "m_szTitle" )
-			{
-				script.GetToken(); // (
-				script.GetToken();
-				FLStrcpy( propQuest.m_szTitle, _countof( propQuest.m_szTitle ), script.Token );
-			}
-			else if( script.Token == "SetNPCName" )
-			{
-				script.GetToken(); // (
-				FLStrcpy( propQuest.m_szNpcName, _countof( propQuest.m_szNpcName ), GetLangScript( script ) );
-			}
-			else if( script.Token == "m_szNPC" )
-			{
-				script.GetToken();
-				script.GetToken();
-			}
-			else if( script.Token == "SetCharacter" )
-			{
-				script.GetToken(); // (
-				script.GetToken(); // key
-				//sun: 13, // chipi_090702 : added country code
-				char szKey[512] = {0,};
-				FLStrcpy( szKey, _countof( szKey ), script.token );
-				FLStrcpy( propQuest.m_szCharacterKey, _countof( propQuest.m_szCharacterKey ), script.token );
-
-				script.GetToken(); // , or )
-				if( script.Token ==  "," )
-				{
-					int nLang = script.GetNumber();
-					script.GetToken(); // ,
-					int nSubLang = 0;
-					if( script.Token == "," )
-						nSubLang = script.GetNumber();
-					if( nLang != g_xFlyffConfig->GetMainLanguage() )
-						continue;
-				}
-				szLinkCharNum = 0;
-				FLStrcpy( szLinkChar[ szLinkCharNum ], _countof( szLinkChar[ szLinkCharNum ] ), szKey );
-
-				LPCHARACTER lpCharacter = GetCharacter( szLinkChar[ szLinkCharNum++ ] );
-				if( lpCharacter )
-				{
-					lpCharacter->m_awSrcQuest.Add( static_cast< WORD >( nQuest ) );
-					lpCharacter->m_anSrcQuestItem.Add( 0 );
-				}
-			}
-			else if( script.Token == "SetMultiCharacter" )
-			{
-				script.GetToken(); // (
-				szLinkCharNum = 0;
-				do
-				{
-					script.GetToken(); // key
-					FLStrcpy( szLinkChar[ szLinkCharNum ], _countof( szLinkChar[ szLinkCharNum ] ), script.token );
-					script.GetToken(); // ,
-					int nItem = script.GetNumber();
-					LPCHARACTER lpCharacter = GetCharacter( szLinkChar[ szLinkCharNum ] );
-					if( lpCharacter )
-					{
-						lpCharacter->m_awSrcQuest.Add( static_cast< WORD >( nQuest ) );
-						lpCharacter->m_anSrcQuestItem.Add( nItem );
-					}
-					else
-					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : %s does not exist" ), lpszFileName, script.GetLineNum(), szLinkChar[ szLinkCharNum ] );
-					}
-					szLinkCharNum++;
-					script.GetToken(); // , or )
-				} while( *script.token != ')' && szLinkCharNum < 10 );
-			}
-			else
-				// start - conditions
-				if( IsMovedQuestCall( script.Token ) )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) %s is not read here any more: the single-valued settings are in Quest/quest.csv" ), lpszFileName, script.GetLineNum(), (const char*)script.Token );
-				}
-				
-				//sun: 8, // __S8_PK
-				
-				else if( script.Token == "SetBeginCondNotItem" )
-				{
-					script.GetToken(); // (
-					int nSex = script.GetNumber();
-					script.GetToken(); // ,
-					int nType = script.GetNumber();
-					script.GetToken(); // ,
-					int nJobOrItem = script.GetNumber();
-					if( nType == 0 && nJobOrItem >= MAX_QUESTCONDITEM )
-					{
-						nJobOrItem = -1;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginCondNotItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM );
-					}
-					script.GetToken(); // ,
-					aBeginCondNotItem[ nBeginCondNotItemNum ].m_nSex = static_cast< char >( nSex );
-					aBeginCondNotItem[ nBeginCondNotItemNum ].m_nType = static_cast< char >( nType );
-					aBeginCondNotItem[ nBeginCondNotItemNum ].m_nJobOrItem =  nJobOrItem;
-					aBeginCondNotItem[ nBeginCondNotItemNum ].m_nItemIdx = script.GetNumber();
-					script.GetToken(); // ,
-					aBeginCondNotItem[ nBeginCondNotItemNum ].m_nItemNum = script.GetNumber();
-
-					if( ++nBeginCondNotItemNum >= MAX_QUESTCONDITEM )
-					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ BEGIN COND NOT ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
-						return FALSE;
-					}
-				}
-				
-				
-				
-				else if( script.Token == "SetBeginCondJob" )
-				{
-					script.GetToken(); // (
-					do
-					{
-						propQuest.m_nBeginCondJob[ propQuest.m_nBeginCondJobNum++ ] = static_cast< char >( script.GetNumber() );
-						script.GetToken(); // , or )
-					} while( *script.token != ')' && propQuest.m_nBeginCondJobNum < MAX_JOB );
-				}
-				else if( script.Token == "SetBeginCondPreviousQuest" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nBeginCondPreviousQuestType = static_cast< char >( script.GetNumber() ); // 0 in progress, 1 previous quest completed
-					script.GetToken(); // ,
-					int nCnt = 0;
-					do
-					{
-						propQuest.m_anBeginCondPreviousQuest[ nCnt++ ] = static_cast< WORD >( script.GetNumber() );
-						script.GetToken(); // , or )
-					} while( *script.token != ')' && nCnt < 6 );
-				}
-				else if( script.Token == "SetBeginCondExclusiveQuest" )
-				{
-					script.GetToken(); // (
-					int nCnt = 0;
-					do
-					{
-						propQuest.m_anBeginCondExclusiveQuest[ nCnt++ ] = static_cast< WORD >(script.GetNumber() );
-						script.GetToken(); // , or )
-					} while( *script.token != ')' && nCnt < 6 );
-				}
-				else if( script.Token == "SetBeginCondItem" )
-				{
-					script.GetToken(); // (
-					int nSex = script.GetNumber();
-					script.GetToken(); // ,
-					int nType = script.GetNumber();
-					script.GetToken(); // ,
-					int nJobOrItem = script.GetNumber();
-					if( nType == 0 && nJobOrItem >= MAX_QUESTCONDITEM )
-					{
-						nJobOrItem = -1;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginCondItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM );
-					}
-					script.GetToken(); // ,
-					aBeginCondItem[ nBeginCondItemNum ].m_nSex = static_cast< char >( nSex );
-					aBeginCondItem[ nBeginCondItemNum ].m_nType = static_cast< char >( nType );
-					aBeginCondItem[ nBeginCondItemNum ].m_nJobOrItem =  nJobOrItem;
-					aBeginCondItem[ nBeginCondItemNum ].m_nItemIdx = script.GetNumber();
-					script.GetToken(); // ,
-					aBeginCondItem[ nBeginCondItemNum ].m_nItemNum = script.GetNumber();
-
-					if( ++nBeginCondItemNum >= MAX_QUESTCONDITEM )
-					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ BEGIN COND ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
-						return FALSE;
-					}
-				}
-				
-
-				//////////////////////////////////////////////////////////////////
-				// start - additions and changes
-				//////////////////////////////////////////////////////////////////
-				
-				
-				else if( script.Token == "SetBeginSetAddItem" )
-				{
-					script.GetToken(); // (
-					int nIdx = script.GetNumber();
-					if( nIdx < 0 || nIdx > 3 )
-					{
-						nIdx = 0;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetBeginSetAddItem Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() );
-					}
-					script.GetToken(); // ,
-					propQuest.m_nBeginSetAddItemIdx[nIdx] = script.GetNumber();
-					script.GetToken(); // ,
-					propQuest.m_nBeginSetAddItemNum[nIdx] = script.GetNumber();
-				}
-				//sun: 9, 9th-10th pets
-				
-				
-
-				//sun: 12, tutorial improvement
-				
-				
-
-				////////////////////////// end - conditions
-				
-				
-				
-				else if( script.Token == "SetEndCondCompleteQuest" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndCondCompleteQuestOper = static_cast< BYTE >( script.GetNumber() );
-					script.GetToken(); // ,
-					int nIdx = 0;
-					while( *script.token != ')' )
-					{
-						propQuest.m_nEndCondCompleteQuest[ nIdx++ ] = static_cast< WORD >( script.GetNumber() );
-						script.GetToken(); // ,
-					}
-				}
-				
-				//sun: 8, // __S8_PK
-				
-				//sun: 10th Succession system	Neuz, World, Trans
-				
-				
-				else if( script.Token == "SetEndCondOneItem" )
-				{
-					script.GetToken(); // (
-					int nSex = script.GetNumber();
-					script.GetToken(); // ,
-					int nType = script.GetNumber();
-					script.GetToken(); // ,
-					int nJobOrItem = script.GetNumber();
-					if( nType == 0 && nJobOrItem >= MAX_QUESTCONDITEM )
-					{
-						nJobOrItem = -1;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndCondOneItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM );
-					}
-					script.GetToken(); // ,
-
-					aEndCondOneItem[ nEndCondOneItemNum ].m_nSex = static_cast< char >( nSex );
-					aEndCondOneItem[ nEndCondOneItemNum ].m_nType = static_cast< char >( nType );
-					aEndCondOneItem[ nEndCondOneItemNum ].m_nJobOrItem =  nJobOrItem;
-					aEndCondOneItem[ nEndCondOneItemNum ].m_nItemIdx = script.GetNumber();
-					script.GetToken(); // ,
-					aEndCondOneItem[ nEndCondOneItemNum ].m_nItemNum = script.GetNumber();
-
-					if( ++nEndCondOneItemNum >= MAX_QUESTCONDITEM )
-					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ END COND ONE ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
-						return FALSE;
-					}
-				}
-				
-				else if( script.Token == "SetEndCondItem" )
-				{
-					script.GetToken(); // (
-					int nSex = script.GetNumber();
-					script.GetToken(); // ,
-					int nType = script.GetNumber();
-					script.GetToken(); // ,
-					int nJobOrItem = script.GetNumber();
-					if( nType == 0 && nJobOrItem >= MAX_QUESTCONDITEM )
-					{
-						nJobOrItem = -1;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndCondItem out of range (0~%d)" ), lpszFileName, script.GetLineNum(), MAX_QUESTCONDITEM );
-					}
-					script.GetToken(); // ,
-
-					aEndCondItem[ nEndCondItemNum ].m_nSex = static_cast< char >( nSex );
-					aEndCondItem[ nEndCondItemNum ].m_nType = static_cast< char >( nType );
-					aEndCondItem[ nEndCondItemNum ].m_nJobOrItem =  nJobOrItem;
-					aEndCondItem[ nEndCondItemNum ].m_nItemIdx = script.GetNumber();
-					script.GetToken(); // ,
-					aEndCondItem[ nEndCondItemNum ].m_nItemNum = script.GetNumber();
-					script.GetToken(); // , or )
-					if( script.Token ==  "," )
-					{
-						aEndCondItem[ nEndCondItemNum ].m_ItemGoalData.m_dwGoalIndex = ++dwGoalIndex;
-						aEndCondItem[ nEndCondItemNum ].m_ItemGoalData.m_fGoalPositionX = script.GetFloat();
-						script.GetToken(); // ,
-						aEndCondItem[ nEndCondItemNum ].m_ItemGoalData.m_fGoalPositionZ = script.GetFloat();
-						script.GetToken(); // ,
-						script.GetToken_NoDef(); // szGoalTextID
-						aEndCondItem[ nEndCondItemNum ].m_ItemGoalData.m_dwGoalTextID = atoi( script.Token.Right( 4 ) );
-						script.GetToken(); // , or )
-						if( script.Token == "," )
-							aEndCondItem[ nEndCondItemNum ].m_ItemGoalData.m_nOwnMonster = script.GetNumber();	// item-owning monster Index
-					}
-
-					if( ++nEndCondItemNum >= MAX_QUESTCONDITEM )
-					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ END COND ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
-						return FALSE;
-					}
-				}
-				else if( script.Token == "SetEndCondKillNPC" )
-				{
-					script.GetToken(); // (
-					int nIdx = script.GetNumber();
-					if( nIdx < 0 || nIdx >= MAX_QUEST_KILL_NPC_COUNT )
-					{
-						nIdx = 0;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) Idx value out of range in SetEndCondKillNPC:[%d], MAX:[%d]" )
-							, lpszFileName, script.GetLineNum(), nIdx, MAX_QUEST_KILL_NPC_COUNT );
-					}
-					script.GetToken(); // ,
-					propQuest.m_nEndCondKillNPCIdx[nIdx] = script.GetNumber();
-					script.GetToken(); // ,
-					propQuest.m_nEndCondKillNPCNum[nIdx] = script.GetNumber();
-					script.GetToken(); // , or )
-					if( script.Token ==  "," )
-					{
-						propQuest.m_KillNPCGoalData[ nIdx ].m_dwGoalIndex = ++dwGoalIndex;
-						propQuest.m_KillNPCGoalData[ nIdx ].m_fGoalPositionX = script.GetFloat();
-						script.GetToken(); // ,
-						propQuest.m_KillNPCGoalData[ nIdx ].m_fGoalPositionZ = script.GetFloat();
-						script.GetToken(); // ,
-						script.GetToken_NoDef(); // szGoalTextID
-						propQuest.m_KillNPCGoalData[ nIdx ].m_dwGoalTextID = atoi( script.Token.Right( 4 ) );
-						propQuest.m_KillNPCGoalData[ nIdx ].m_nOwnMonster = propQuest.m_nEndCondKillNPCIdx[nIdx];
-					}
-				}
-				else if( script.Token == "SetEndCondPatrolZone" )
-				{
-					script.GetToken(); // (
-					propQuest.m_dwEndCondPatrolWorld = script.GetNumber();
-					script.GetToken(); // ,
-					propQuest.m_rectEndCondPatrol.left = script.GetNumber();
-					script.GetToken(); // ,
-					propQuest.m_rectEndCondPatrol.top = script.GetNumber();
-					script.GetToken(); // ,
-					propQuest.m_rectEndCondPatrol.right = script.GetNumber();
-					script.GetToken(); // ,
-					propQuest.m_rectEndCondPatrol.bottom = script.GetNumber();
-					propQuest.m_rectEndCondPatrol.NormalizeRect();
-					script.GetToken(); // , or )
-					if( script.Token ==  "," )
-					{
-						script.GetToken_NoDef();
-						propQuest.m_dwPatrolDestinationID = atoi( script.Token.Right( 4 ) );
-						script.GetToken(); // ,
-						propQuest.m_PatrolWorldGoalData.m_dwGoalIndex = ++dwGoalIndex;
-						propQuest.m_PatrolWorldGoalData.m_fGoalPositionX = script.GetFloat();
-						script.GetToken(); // ,
-						propQuest.m_PatrolWorldGoalData.m_fGoalPositionZ = script.GetFloat();
-						script.GetToken(); // ,
-						script.GetToken_NoDef(); // szGoalTextID
-						propQuest.m_PatrolWorldGoalData.m_dwGoalTextID = atoi( script.Token.Right( 4 ) );
-					}
-				}
-				else if( script.Token == "SetBeginCondCharacter" )		//gmpbigsun(20110413) : added
-				{
-					script.GetToken(); // (
-					script.GetToken(); // "key"	-> unused, already saved in SetCharacter above.
-					script.GetToken(); // , or )
-					if( script.Token ==  "," )
-					{
-						propQuest.m_kBeginNpcData.m_dwGoalWorldID	= script.GetNumber();
-						if( propQuest.m_kBeginNpcData.m_dwGoalWorldID < WI_WORLD_NONE || propQuest.m_kBeginNpcData.m_dwGoalWorldID > WI_WORLD_GUILDWAR1TO1_L )
-						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "%s QuestID: %d(%s) SetBeginCondCharacter WorldID Error" ), lpszFileName, propQuest.m_wId, propQuest.m_szTitle );
-						}
-						script.GetToken(); // ,
-						propQuest.m_kBeginNpcData.m_fGoalPositionX	= script.GetFloat();
-						script.GetToken(); // ,
-						propQuest.m_kBeginNpcData.m_fGoalPositionZ	= script.GetFloat();
-						script.GetToken(); // ')'
-					}
-				}
-				else if( script.Token == "SetEndCondCharacter" )
-				{
-					script.GetToken(); // (
-					script.GetToken(); // "key"
-					// if there is no string, substitute what is set in szLinkChar. i.e. itself.
-					if( strlen( script.token ) == 0 )
-						FLStrcpy( propQuest.m_szEndCondCharacter, _countof( propQuest.m_szEndCondCharacter ), szLinkChar[ 0 ] );
-					else
-						FLStrcpy( propQuest.m_szEndCondCharacter, _countof( propQuest.m_szEndCondCharacter ), script.token );
-					LPCHARACTER lpCharacter = GetCharacter( propQuest.m_szEndCondCharacter );
-					if( lpCharacter )
-					{
-						lpCharacter->m_awDstQuest.Add( static_cast< WORD >( nQuest ) );
-						lpCharacter->m_anDstQuestItem.Add( 0 );
-					}
-					bEndCondCharacter = TRUE;
-					script.GetToken(); // , or )
-					if( script.Token ==  "," )
-					{
-						propQuest.m_MeetCharacterGoalData.m_dwGoalIndex = ++dwGoalIndex;
-						propQuest.m_kBeginNpcData.m_dwGoalWorldID	= script.GetNumber();
-						script.GetToken(); // ,
-
-						if( propQuest.m_kBeginNpcData.m_dwGoalWorldID < WI_WORLD_NONE || propQuest.m_kBeginNpcData.m_dwGoalWorldID > WI_WORLD_GUILDWAR1TO1_L )
-						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "%s QuestID: %d(%s) SetEndCondCharacter WorldID Error" ), lpszFileName, propQuest.m_wId, propQuest.m_szTitle );
-						}
-						propQuest.m_MeetCharacterGoalData.m_fGoalPositionX = script.GetFloat();
-						script.GetToken(); // ,
-						propQuest.m_MeetCharacterGoalData.m_fGoalPositionZ = script.GetFloat();
-						script.GetToken(); // ,
-						script.GetToken_NoDef(); // szGoalTextID
-						propQuest.m_MeetCharacterGoalData.m_dwGoalTextID = atoi( script.Token.Right( 4 ) );
-					}
-				}
-				else if( script.Token == "SetEndCondMultiCharacter" )
-				{
-					script.GetToken(); // (
-					szEndCondCharNum = 0;
-					propQuest.m_lpszEndCondMultiCharacter = new CHAR[ 64 * 10 ];
-					ZeroMemory( propQuest.m_lpszEndCondMultiCharacter, 64 * 10 );
-					do
-					{
-						script.GetToken(); // key
-						FLStrcpy( &propQuest.m_lpszEndCondMultiCharacter[ szEndCondCharNum * 64 ], 64, script.token );
-
-						script.GetToken(); // ,
-						int nItem = script.GetNumber();
-
-						LPCHARACTER lpCharacter = GetCharacter( &propQuest.m_lpszEndCondMultiCharacter[ szEndCondCharNum * 64 ] );
-						if( lpCharacter )
-						{
-							lpCharacter->m_awDstQuest.Add( static_cast< WORD >( nQuest ) );
-							lpCharacter->m_anDstQuestItem.Add( nItem );
-						}
-						else
-						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) : %s does not exist" ), lpszFileName, script.GetLineNum(), szLinkChar[ szLinkCharNum ] );
-						}
-						szEndCondCharNum++;
-						script.GetToken(); // , or )
-					} while( *script.token != ')' && szEndCondCharNum < 10 );
-					bEndCondCharacter = TRUE;
-				}
-				else if( script.Token == "SetEndCondDialog" )
-				{
-					script.GetToken(); // (
-					script.GetToken();
-					FLStrcpy( propQuest.m_szEndCondDlgCharKey, _countof( propQuest.m_szEndCondDlgCharKey ), script.token );
-					script.GetToken(); // ,
-					script.GetToken();
-					FLStrcpy( propQuest.m_szEndCondDlgAddKey, _countof( propQuest.m_szEndCondDlgAddKey ), script.token );
-					script.GetToken(); // , or )
-					if( script.Token ==  "," )
-					{
-						propQuest.m_DialogCharacterGoalData.m_dwGoalIndex = ++dwGoalIndex;
-						propQuest.m_DialogCharacterGoalData.m_fGoalPositionX = script.GetFloat();
-						script.GetToken(); // ,
-						propQuest.m_DialogCharacterGoalData.m_fGoalPositionZ = script.GetFloat();
-						script.GetToken(); // ,
-						script.GetToken_NoDef(); // szGoalTextID
-						propQuest.m_DialogCharacterGoalData.m_dwGoalTextID = atoi( script.Token.Right( 4 ) );
-					}
-				}
-				//sun: 9, 9th-10th pets
-				
-				
-				
-				else if( script.Token == "SetParam" )
-				{
-					script.GetToken(); // (
-					int nIdx = script.GetNumber();
-					if( nIdx < 0 || nIdx > 3 )
-					{
-						nIdx = 0;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetParam Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() );
-					}
-					script.GetToken(); // ,
-					propQuest.m_nParam[ nIdx ] = script.GetNumber();
-				}
-				
-
-
-				////////////////////////// dialogue - reward
-				else if( script.Token == "SetDlgRewardItem" )
-				{
-					script.GetToken(); // (
-					int nIdx = script.GetNumber();
-					if( nIdx < 0 || nIdx > 3 )
-					{
-						nIdx = 0;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetDlgRewardItem Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() );
-					}
-					script.GetToken(); // ,
-					propQuest.m_nDlgRewardItemIdx[ nIdx ] = script.GetNumber();
-					script.GetToken(); // ,
-					propQuest.m_nDlgRewardItemNum[ nIdx ] = script.GetNumber();
-				}
-				else if( script.Token == "SetEndRewardItem" )
-				{
-					script.GetToken(); // (
-
-					int nSex = script.GetNumber();
-					script.GetToken(); // ,
-
-					int nType = script.GetNumber();
-					script.GetToken(); // ,
-					int nJobOrItem = script.GetNumber();
-					if( nType == 0 && nJobOrItem >= MAX_JOB )	// this is a Job check, so why was it checked with MAX_QUESTCONDITEM..
-					{
-						TCHAR szErrorMsg[128] = { 0, };
-						FLSPrintf( szErrorMsg, _countof( szErrorMsg ), "[FileName:%s][Line:%d] Job Invalid:[%d]", lpszFileName, script.GetLineNum(), nJobOrItem );
-						AfxMessageBox( szErrorMsg, MB_OK );
-					}
-					else if( nType == 1 )
-					{
-						PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( nJobOrItem );
-						if( pItemProp == NULL )
-						{
-							TCHAR szErrorMsg[128] = { 0, };
-							FLSPrintf( szErrorMsg, _countof( szErrorMsg ), "[FileName:%s][Line:%d] ItemId Invalid:[%d]", lpszFileName, script.GetLineNum(), nJobOrItem );
-							AfxMessageBox( szErrorMsg, MB_OK );
-						}
-					}
-					script.GetToken(); // ,
-
-					aEndRewardItem[ nEndRewardItemNum ].m_nSex = static_cast< char >( nSex );
-					aEndRewardItem[ nEndRewardItemNum ].m_nType = static_cast< char >( nType );
-					aEndRewardItem[ nEndRewardItemNum ].m_nJobOrItem =  nJobOrItem;
-					aEndRewardItem[ nEndRewardItemNum ].m_nItemIdx = script.GetNumber();
-					script.GetToken(); // ,
-					aEndRewardItem[ nEndRewardItemNum ].m_nItemNum = script.GetNumber();
-					//sun: 13, __CHIPI_QUESTITEM_FLAG
-					script.GetToken();
-					if( script.Token == "," )	// , (binding setting)
-						aEndRewardItem[ nEndRewardItemNum ].m_byFlag = static_cast<BYTE>( script.GetNumber() );
-
-					if( ++nEndRewardItemNum >= MAX_QUESTCONDITEM )
-					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ END REWARD ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
-						return FALSE;
-					}
-				}
-				else if( script.Token == "SetEndRewardItemWithAbilityOption" )
-				{
-					script.GetToken();	// (
-					int nSex	= script.GetNumber();
-					script.GetToken();	// ,
-					int nType	= script.GetNumber();
-					script.GetToken();	// ,
-					int nJobOrItem	= script.GetNumber();
-					if( nType == 0 && nJobOrItem >= MAX_JOB )	// this is a Job check, so why was it checked with MAX_QUESTCONDITEM..
-					{
-						TCHAR szErrorMsg[128] = { 0, };
-						FLSPrintf( szErrorMsg, _countof( szErrorMsg ), "%s(%d) Job Invalid:[%d]", lpszFileName, script.GetLineNum(), nJobOrItem );
-						AfxMessageBox( szErrorMsg, MB_OK );
-					}
-					else if( nType == 1 )
-					{
-						PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( nJobOrItem );
-						if( pItemProp == NULL )
-						{
-							TCHAR szErrorMsg[128] = { 0, };
-							FLSPrintf( szErrorMsg, _countof( szErrorMsg ), "%s(%d) ItemId Invalid:[%d]", lpszFileName, script.GetLineNum(), nJobOrItem );
-							AfxMessageBox( szErrorMsg, MB_OK );
-						}
-					}
-					script.GetToken();	// ,
-					aEndRewardItem[nEndRewardItemNum].m_nSex	= static_cast< char >( nSex );
-					aEndRewardItem[nEndRewardItemNum].m_nType	= static_cast< char >( nType );
-					aEndRewardItem[nEndRewardItemNum].m_nJobOrItem	=  nJobOrItem;
-					aEndRewardItem[nEndRewardItemNum].m_nItemIdx	= script.GetNumber();
-					script.GetToken();	// ,
-					aEndRewardItem[nEndRewardItemNum].m_nItemNum	= script.GetNumber();
-					script.GetToken();	// ,
-					aEndRewardItem[nEndRewardItemNum].m_nAbilityOption	= script.GetNumber();
-					//sun: 13, __CHIPI_QUESTITEM_FLAG
-					script.GetToken();
-					if( script.Token == "," )	// , (binding setting)
-						aEndRewardItem[ nEndRewardItemNum ].m_byFlag = static_cast<BYTE>( script.GetNumber() );
-
-					nEndRewardItemNum++;
-				}
-				
-				//sun: 9, 9th-10th pets
-				
-				
-				
-				//sun: 8, // __S8_PK
-				
-				//sun: 9th additions
-				
-				
-				else if( script.Token == "SetEndRewardSkillBuff" )
-				{
-					script.GetToken(); // (
-					const int Nth = script.GetNumber();
-					if( Nth < 0 || Nth >= MAX_QUEST_REWARD_BUFF )
-					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID REWARD SKILL BUFF INDEX. INDEX:(%d), MAX:(%d) ]" )
-							, Nth, MAX_QUEST_REWARD_BUFF );
-						FLASSERT( 0 );
-						return FALSE;
-					}
-					script.GetToken(); // ,
-					propQuest.m_kEndRewardSkillBuff[ Nth ].dwSkillID		= script.GetNumber();
-
-					SkillProp* pSkillProp		= GetSkillProp( propQuest.m_kEndRewardSkillBuff[ Nth ].dwSkillID );
-					if( pSkillProp == NULL )
-					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID REWARD SKILL ID. SKILL_ID:(%d) ]" )
-							, propQuest.m_kEndRewardSkillBuff[ Nth ].dwSkillID );
-						FLASSERT( 0 );
-						return FALSE;
-					}
-
-					script.GetToken(); // ,
-					propQuest.m_kEndRewardSkillBuff[ Nth ].dwSkillLevel		= script.GetNumber();
-
-					AddSkillProp* pAddSkillProp	= GetAddSkillProp( pSkillProp->dwSubDefine, propQuest.m_kEndRewardSkillBuff[ Nth ].dwSkillLevel );
-					if( pAddSkillProp == NULL )
-					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID REWARD SKILL LEVEL. SKILL_ID:(%d), LEVEL(%d) ]" )
-							, propQuest.m_kEndRewardSkillBuff[ Nth ].dwSkillID, propQuest.m_kEndRewardSkillBuff[ Nth ].dwSkillLevel );
-						FLASSERT( 0 );
-						return FALSE;
-					}
-				}
-				// remove end quest
-				else if( script.Token == "SetEndRemoveQuest" )
-				{
-					script.GetToken(); // (
-					int nRemoveQuestIdx = 0;
-					do
-					{
-						propQuest.m_anEndRemoveQuest[ nRemoveQuestIdx++ ] = script.GetNumber();;
-						script.GetToken(); // , or )
-					} while( *script.token != ')' && nRemoveQuestIdx < MAX_QUESTREMOVE );
-				}
-				// remove end item
-				else if( script.Token == "SetEndRemoveItem" )
-				{
-					script.GetToken(); // (
-					int nIdx = script.GetNumber();
-					if( nIdx < 0 || nIdx > 7 )
-					{
-						nIdx = 0;
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetEndRemoveItem Idx value out of range (0~3)" ), lpszFileName, script.GetLineNum() );
-					}
-					script.GetToken(); // ,
-					propQuest.m_dwEndRemoveItemIdx[ nIdx ] = static_cast< DWORD >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nEndRemoveItemNum[ nIdx ] = script.GetNumber();
-				}
-				
-				
-				else if( script.Token == "QuestItem" )
-				{
-					QUESTITEM qi;
-					script.GetToken();	// (
-					DWORD dwMoverIdx = script.GetNumber();
-					qi.dwQuest	= nQuest;//script.GetNumber();
-					qi.dwState	= 0;//script.GetNumber();
-					script.GetToken();	// ,
-					qi.dwIndex	= script.GetNumber();
-					FLASSERT( qi.dwIndex );
-					script.GetToken();	// ,
-					qi.dwProbability	= script.GetNumber();	//
-					script.GetToken();	// ,
-					qi.dwNumber	= script.GetNumber();	//
-					script.GetToken();	// )
-
-
-					if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
-					{
-						MoverProp* pMoverProp = GetMoverProp( dwMoverIdx );
-						pMoverProp->m_QuestItemGenerator.AddTail( qi );	// copy
-					}
-				}
-				
-				
-				//////////////////////////
-				else if( script.Token == "SetDialog" )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetDialog is not read here any more: the lines are in Quest/questDialog.csv" ), lpszFileName, script.GetLineNum() );
-				}
-				if( script.Token == "SetPatrolZoneName" )
-				{
-					script.GetToken(); // (
-					CString string = GetLangScript( script );
-					if( string.GetLength() < 64 )
-						FLStrcpy( propQuest.m_szPatrolZoneName, _countof( propQuest.m_szPatrolZoneName ), string );
-					else
-						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetPatrolZoneName string exceeds 64 bytes" ), lpszFileName, script.GetLineNum() );
-				}
-				
-				
-				
-				else if( script.Token == "state" )
-				{
-					int nState = script.GetNumber();
-
-					QuestState* pQuestState = new QuestState;
-					propQuest.m_questState[ nState ] = pQuestState;
-					pQuestState->m_szDesc[ 0 ] = 0;
-					script.GetToken(); // key or anything
-
-					int temp=0;
-
-
-					while( script.Token[0] != '}' )
-					{
-						temp++;
-
-
-						if( script.Token == "QuestItem" )
-						{
-							QUESTITEM qi;
-							script.GetToken();	// (
-							DWORD dwMoverIdx = script.GetNumber();
-							qi.dwQuest	= nQuest;//script.GetNumber();
-							qi.dwState	= nState;//script.GetNumber();
-							script.GetToken();	// ,
-							qi.dwIndex	= script.GetNumber();
-							script.GetToken();	// ,
-							qi.dwProbability	= script.GetNumber();	//
-							script.GetToken();	// ,
-							qi.dwNumber	= script.GetNumber();	//
-							script.GetToken();	// )
-
-							if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
-							{
-								MoverProp* pMoverProp = GetMoverProp( dwMoverIdx );
-								pMoverProp->m_QuestItemGenerator.AddTail( qi );	// copy
-							}
-						}
-						else if( script.Token == "SetDesc" || script.Token == "SetCond" || script.Token == "SetStatus" )
-						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) %s is not read here any more: the state texts are in Quest/questState.csv" ), lpszFileName, script.GetLineNum(), (const char*)script.Token );
-						}
-						script.GetToken(); // key or anything
-					}
-				}
-		}
-		// if EndCondCharacter is not set, substitute LinkChar.
-		if( bEndCondCharacter == FALSE )
-		{
-			// if there is no string, substitute what is set in szLinkChar. i.e. itself.
-			if( szLinkCharNum == 1 )
-			{
-				LPCHARACTER lpCharacter = GetCharacter( szLinkChar[ 0 ] );
-				if( lpCharacter )
-				{
-					lpCharacter->m_awDstQuest.Add( static_cast< WORD >( nQuest ) );
-					lpCharacter->m_anDstQuestItem.Add( lpCharacter->m_anSrcQuestItem.GetAt( 0 ) );
-				}
-				FLStrcpy( propQuest.m_szEndCondCharacter, _countof( propQuest.m_szEndCondCharacter ), szLinkChar[ 0 ] );
-			}
-			else if( szLinkCharNum > 1 )
-				{
-					propQuest.m_lpszEndCondMultiCharacter = new CHAR[ 64 * 10 ];
-					ZeroMemory( propQuest.m_lpszEndCondMultiCharacter, 64 * 10 );
-					for( int i = 0; i < szLinkCharNum; i++ )
-					{
-						FLStrcpy( &propQuest.m_lpszEndCondMultiCharacter[ i * 64 ], 64, szLinkChar[ 0 ] );
-						LPCHARACTER lpCharacter = GetCharacter( szLinkChar[ i ] );
-						if( lpCharacter )
-						{
-							lpCharacter->m_awDstQuest.Add( static_cast< WORD >( nQuest ) );
-							lpCharacter->m_anDstQuestItem.Add( lpCharacter->m_anSrcQuestItem.GetAt( i ) );
-						}
-					}
-				}
-		}
-		if( nBeginCondItemNum )
-		{
-			propQuest.m_paBeginCondItem = new QuestPropItem[ nBeginCondItemNum ];
-			memcpy( propQuest.m_paBeginCondItem, aBeginCondItem, sizeof( QuestPropItem ) * nBeginCondItemNum );
-			propQuest.m_nBeginCondItemNum = static_cast< char >( nBeginCondItemNum );
-		}
-		//sun: 8, // __S8_PK
-		if( nBeginCondNotItemNum )
-		{
-			propQuest.m_paBeginCondNotItem = new QuestPropItem[ nBeginCondNotItemNum ];
-			memcpy( propQuest.m_paBeginCondNotItem, aBeginCondNotItem, sizeof( QuestPropItem ) * nBeginCondNotItemNum );
-			propQuest.m_nBeginCondNotItemNum = static_cast< char >( nBeginCondNotItemNum );
-		}
-
-		if( nEndCondOneItemNum )
-		{
-			propQuest.m_paEndCondOneItem = new QuestPropItem[ nEndCondOneItemNum ];
-			memcpy( propQuest.m_paEndCondOneItem, aEndCondOneItem, sizeof( QuestPropItem ) * nEndCondOneItemNum );
-			propQuest.m_nEndCondOneItemNum = static_cast< char >( nEndCondOneItemNum );
-		}
-
-		if( nEndCondItemNum )
-		{
-			propQuest.m_paEndCondItem = new QuestPropItem[ nEndCondItemNum ];
-			memcpy( propQuest.m_paEndCondItem, aEndCondItem, sizeof( QuestPropItem ) * nEndCondItemNum );
-			propQuest.m_nEndCondItemNum = static_cast< char >( nEndCondItemNum );
-		}
-		if( nEndRewardItemNum )
-		{
-			propQuest.m_paEndRewardItem = new QuestPropItem[ nEndRewardItemNum ];
-			memcpy( propQuest.m_paEndRewardItem, aEndRewardItem, sizeof( QuestPropItem ) * nEndRewardItemNum );
-			propQuest.m_nEndRewardItemNum = nEndRewardItemNum;
-		}
-
-		BOOL bAdd	= TRUE;
-		// the rock-paper-scissors quest is for Taiwan only	// delete quest
-		if( //g_xFlyffConfig->GetMainLanguage() != LANG_TWN &&
-			nQuest == QUEST_INDEX( 5015, QUEST_KAWIBAWIBO01 ) )
-			bAdd	= FALSE;
-		if( bAdd )
-		{
-			if( nQuest >= 0 )
-			{
-				m_aPropQuest.SetAt( nQuest, &propQuest );
-			}
-			else
-			{
-#ifdef __WORLDSERVER
-				for( int nNth = 0; nNth < 32; ++nNth )
-				{
-					SAFE_DELETE_ARRAY( propQuest.m_apQuestDialog[ nNth ] );
-				}
-#endif // __WORLDSERVER
-			}
-		}
-		else
-		{
-#ifdef __WORLDSERVER
-			for( int nNth = 0; nNth < 32; ++nNth )
-			{
-				SAFE_DELETE_ARRAY( propQuest.m_apQuestDialog[ nNth ] );
-			}
-#endif // __WORLDSERVER			}
-		}
-
-		nQuest = script.GetNumber();  // id
-	}
-	if( bOptimize )
-		m_aPropQuest.Optimize();
-
-	return TRUE;
+	CString str( strId.c_str() );
+	return static_cast< DWORD >( atoi( str.Right( 4 ) ) );
 }
 
-// Dialog lines (world server only) and state descriptions of every quest; the quests themselves come from the propQuest scripts.
-BOOL CProject::LoadPropQuestTexts()
+// Builds every quest from the Quest/*.csv tables. quest.csv has one row per quest, in the order the quests are added; the other
+// tables hold their rows by quest (several rows per quest keep their order).
+BOOL CProject::LoadPropQuests()
 {
-#ifdef __WORLDSERVER
-	FLTable kDialog;
-	if( kDialog.Load( "Quest/questDialog.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "slot", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "text", FLColumn::STRING, FLColumn::REQUIRED } } ) == false )
-		return FALSE;
-	for( const FLRow& kRow : kDialog )
-	{
-		QuestProp* pQuest	= m_aPropQuest.GetAt( kRow.Symbol( "quest" ) );
-		if( pQuest == NULL )
-		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Quest/questDialog.csv row %d: the quest %s does not exist ]" ), (int)kRow.Index() + 1, kRow.String( "quest" ).c_str() );
-			continue;
-		}
-		const int nNum	= kRow.Symbol( "slot" );
-		CString string	= kRow.Text( "text" ).c_str();
-		if( string.IsEmpty() )
-			string	= " ";
-		if( nNum >= 0 && nNum < 32 )
-		{
-			if( pQuest->m_apQuestDialog[ nNum ] != NULL )
-			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATE QUEST DIALOG NUMBER (%s)(%s)(%d) ]" ), pQuest->m_szTitle, pQuest->m_apQuestDialog[ nNum ], nNum );
-				SAFE_DELETE_ARRAY( pQuest->m_apQuestDialog[ nNum ] );
-			}
-			pQuest->m_apQuestDialog[ nNum ]	= new CHAR[ string.GetLength() + 1 ];
-			FLStrcpy( pQuest->m_apQuestDialog[ nNum ], string.GetLength() + 1, string );
-		}
-	}
-#endif	// __WORLDSERVER
-
-	FLTable kState;
-	if( kState.Load( "Quest/questState.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "state", FLColumn::INT, FLColumn::REQUIRED }, { "desc", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
-		return FALSE;
-	for( const FLRow& kRow : kState )
-	{
-		QuestProp* pQuest	= m_aPropQuest.GetAt( kRow.Symbol( "quest" ) );
-		if( pQuest == NULL )
-		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Quest/questState.csv row %d: the quest %s does not exist ]" ), (int)kRow.Index() + 1, kRow.String( "quest" ).c_str() );
-			continue;
-		}
-		const int nState	= kRow.Int( "state" );
-		if( nState < 0 || nState >= _countof( pQuest->m_questState ) )
-		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Quest/questState.csv row %d: state %d is out of range (0~%d) ]" ), (int)kRow.Index() + 1, nState, (int)_countof( pQuest->m_questState ) - 1 );
-			continue;
-		}
-		if( pQuest->m_questState[ nState ] == NULL )
-		{
-			pQuest->m_questState[ nState ]	= new QuestState;
-			pQuest->m_questState[ nState ]->m_szDesc[ 0 ]	= 0;
-		}
-		if( kRow.IsSet( "desc" ) )
-		{
-			CString string	= kRow.Text( "desc" ).c_str();
-			if( string.IsEmpty() )
-				string	= " ";
-			if( string.GetLength() < 512 )
-				FLStrcpy( pQuest->m_questState[ nState ]->m_szDesc, _countof( pQuest->m_questState[ nState ]->m_szDesc ), string );
-			else
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Quest/questState.csv row %d: the text is too long (SetDesc length exceeded) ]" ), (int)kRow.Index() + 1 );
-		}
-	}
-
 	FLTable kQuest;
 	if( kQuest.Load( "Quest/quest.csv", {
 		{ "quest", FLColumn::SYMBOL, FLColumn::UNIQUE }, { "title", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "head", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
@@ -2377,189 +1413,645 @@ BOOL CProject::LoadPropQuestTexts()
 		{ "reward_buff_index", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "reward_buff_time", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_reward_teleport", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
 		{ "end_reward_teleport_pos_x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "end_reward_teleport_pos_y", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "end_reward_teleport_pos_z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
+	FLTable kNpc;
+	if( kNpc.Load( "Quest/questNpc.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "character", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "character_lang", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_world", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "begin_z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "end_character", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "end_world", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "end_z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "end_text", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "dialog_char", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "dialog_add", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "patrol_world", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "patrol_left", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "patrol_top", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "patrol_right", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "patrol_bottom", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "patrol_destination", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "patrol_x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "patrol_z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "patrol_text", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+	FLTable kPrevious;
+	if( kPrevious.Load( "Quest/questPrevious.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "previous", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
+		return FALSE;
+	FLTable kComplete;
+	if( kComplete.Load( "Quest/questComplete.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "oper", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "complete", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
+		return FALSE;
+	FLTable kJob;
+	if( kJob.Load( "Quest/questJob.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
+		return FALSE;
+	FLTable kBeginItem;
+	if( kBeginItem.Load( "Quest/questBeginItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job_or_item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
+		return FALSE;
+	FLTable kBeginNotItem;
+	if( kBeginNotItem.Load( "Quest/questBeginNotItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job_or_item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
+		return FALSE;
+	FLTable kAddItem;
+	if( kAddItem.Load( "Quest/questAddItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "slot", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
+		return FALSE;
+	FLTable kEndOneItem;
+	if( kEndOneItem.Load( "Quest/questEndOneItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job_or_item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
+		return FALSE;
+	FLTable kEndItem;
+	if( kEndItem.Load( "Quest/questEndItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job_or_item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "goal_x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "goal_z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "goal_text", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "own_monster", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+	FLTable kKill;
+	if( kKill.Load( "Quest/questKill.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "slot", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "goal_x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "goal_z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "goal_text", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+	FLTable kRemoveItem;
+	if( kRemoveItem.Load( "Quest/questRemoveItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "slot", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
+		return FALSE;
+	FLTable kReward;
+	if( kReward.Load( "Quest/questRewardItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job_or_item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "ability", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "flag", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+	FLTable kDrop;
+	if( kDrop.Load( "Quest/questDrop.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "state", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "probability", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "number", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
+		return FALSE;
+	FLTable kState;
+	if( kState.Load( "Quest/questState.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "state", FLColumn::INT, FLColumn::REQUIRED }, { "desc", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+#ifdef __WORLDSERVER
+	FLTable kDialog;
+	if( kDialog.Load( "Quest/questDialog.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "slot", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "text", FLColumn::STRING, FLColumn::REQUIRED } } ) == false )
+		return FALSE;
+#endif	// __WORLDSERVER
+
+	typedef std::map< int, std::vector< FLRow > > RowMap;
+	RowMap mapNpc, mapPrevious, mapComplete, mapJob, mapBeginItem, mapBeginNotItem, mapAddItem, mapEndOneItem, mapEndItem, mapKill, mapRemoveItem, mapReward, mapDrop, mapState;
+	const FLTable* apTable[] = { &kNpc, &kPrevious, &kComplete, &kJob, &kBeginItem, &kBeginNotItem, &kAddItem, &kEndOneItem, &kEndItem, &kKill, &kRemoveItem, &kReward, &kDrop, &kState };
+	RowMap* apMap[] = { &mapNpc, &mapPrevious, &mapComplete, &mapJob, &mapBeginItem, &mapBeginNotItem, &mapAddItem, &mapEndOneItem, &mapEndItem, &mapKill, &mapRemoveItem, &mapReward, &mapDrop, &mapState };
+	for( size_t i = 0; i < _countof( apTable ); ++i )
+	{
+		for( const FLRow& kRow : *apTable[ i ] )
+			( *apMap[ i ] )[ kRow.Symbol( "quest" ) ].push_back( kRow );
+	}
+#ifdef __WORLDSERVER
+	RowMap mapDialog;
+	for( const FLRow& kRow : kDialog )
+		mapDialog[ kRow.Symbol( "quest" ) ].push_back( kRow );
+#endif
+	static const std::vector< FLRow > vecNone;
+	struct Rows
+	{
+		static const std::vector< FLRow >& Of( const RowMap& rMap, int nQuest )
+		{
+			RowMap::const_iterator it = rMap.find( nQuest );
+			return it != rMap.end() ? it->second : vecNone;
+		}
+	};
+
+	static DWORD dwGoalIndex = 0;		// the ids of the quest window destinations: only their being unique matters
+
 	for( const FLRow& kRow : kQuest )
 	{
-		QuestProp* pQuest	= m_aPropQuest.GetAt( kRow.Symbol( "quest" ) );
-		if( pQuest == NULL )
+		const int nQuest = kRow.Symbol( "quest" );
+		if( nQuest > MAX_QUEST_INDEX )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Quest/quest.csv row %d: the quest %s does not exist ]" ), (int)kRow.Index() + 1, kRow.String( "quest" ).c_str() );
-			continue;
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ QUEST INDEX OVERFLOW. INDEX : %d, MAX : %d ]" ), nQuest, MAX_QUEST_INDEX );
+			return FALSE;
 		}
+
+		QuestProp propQuest;
+		ZeroMemory( &propQuest, sizeof( propQuest ) );
+		propQuest.m_nBeginCondSex = -1;
+		propQuest.m_wId = static_cast< WORD >( nQuest );
+		propQuest.m_nBeginCondPetLevel	= -1;	// PL_EGG is 0, so the default value is -1
+		propQuest.m_nEndCondPetLevel	= -1;
+		propQuest.m_nBeginCondTutorialState		= -1;
+
+		QuestPropItem aEndRewardItem[ MAX_QUESTCONDITEM ];
+		int nEndRewardItemNum = 0;
+		ZeroMemory( aEndRewardItem, sizeof( aEndRewardItem ) );
+		QuestPropItem aBeginCondItem[ MAX_QUESTCONDITEM ];
+		int nBeginCondItemNum = 0;
+		ZeroMemory( aBeginCondItem, sizeof( aBeginCondItem ) );
+		QuestPropItem aBeginCondNotItem[ MAX_QUESTCONDITEM ];
+		int nBeginCondNotItemNum = 0;
+		ZeroMemory( aBeginCondNotItem, sizeof( aBeginCondNotItem ) );
+		QuestPropItem aEndCondOneItem[ MAX_QUESTCONDITEM ];
+		int nEndCondOneItemNum = 0;
+		ZeroMemory( aEndCondOneItem, sizeof( aEndCondOneItem ) );
+		QuestPropItem aEndCondItem[ MAX_QUESTCONDITEM ];
+		int nEndCondItemNum = 0;
+		ZeroMemory( aEndCondItem, sizeof( aEndCondItem ) );
+
+		TCHAR szLinkChar[ 64 ] = { 0, };		// the key of the character that gives the quest
+		int nLinkCharNum = 0;
+		BOOL bEndCondCharacter = FALSE;
+
 		if( kRow.IsSet( "title" ) )
 		{
 			CString string	= kRow.Text( "title" ).c_str();
 			if( string.IsEmpty() )
 				string	= " ";
-			FLStrcpy( pQuest->m_szTitle, _countof( pQuest->m_szTitle ), string );
+			FLStrcpy( propQuest.m_szTitle, _countof( propQuest.m_szTitle ), string );
 		}
 		if( kRow.IsSet( "head" ) )
 		{
-			pQuest->m_nHeadQuest	= static_cast< WORD >( kRow.Symbol( "head" ) );
-			if( pQuest->m_nHeadQuest >= 1800 && pQuest->m_nHeadQuest <= 1999 )
+			propQuest.m_nHeadQuest	= static_cast< WORD >( kRow.Symbol( "head" ) );
+			if( propQuest.m_nHeadQuest >= 1800 && propQuest.m_nHeadQuest <= 1999 )
 			{
-				switch( pQuest->m_nHeadQuest )
+				switch( propQuest.m_nHeadQuest )
 				{
 				case 1992:
-					pQuest->m_nHeadQuest	= QUEST_KIND_EVENT;
+					propQuest.m_nHeadQuest	= QUEST_KIND_EVENT;
 					break;
 				case 1993:
 				case 1994:
 				case 1995:
 				case 1997:
 				case 1998:
-					pQuest->m_nHeadQuest	= QUEST_KIND_NORMAL;
+					propQuest.m_nHeadQuest	= QUEST_KIND_NORMAL;
 					break;
 				case 1996:
-					pQuest->m_nHeadQuest	= QUEST_KIND_SCENARIO;
+					propQuest.m_nHeadQuest	= QUEST_KIND_SCENARIO;
 					break;
 				case 1999:
-					pQuest->m_nHeadQuest	= QUEST_KIND_REQUEST;
+					propQuest.m_nHeadQuest	= QUEST_KIND_REQUEST;
 					break;
 				default:
-					pQuest->m_nHeadQuest	= QUEST_KIND_SCENARIO;
+					propQuest.m_nHeadQuest	= QUEST_KIND_SCENARIO;
 				}
 			}
 		}
 		if( kRow.Bool( "pet_levelup", false ) )
-			pQuest->m_bEndRewardPetLevelup	= TRUE;
+			propQuest.m_bEndRewardPetLevelup	= TRUE;
 		if( kRow.IsSet( "quest_type" ) )
-			pQuest->m_nQuestType	= static_cast< CHAR >( kRow.Symbol( "quest_type" ) );
+			propQuest.m_nQuestType	= static_cast< CHAR >( kRow.Symbol( "quest_type" ) );
 		if( kRow.IsSet( "repeat" ) )
-			pQuest->m_bRepeat	= ( kRow.Symbol( "repeat" ) != 0 );
+			propQuest.m_bRepeat	= ( kRow.Symbol( "repeat" ) != 0 );
 		if( kRow.IsSet( "no_remove" ) )
-			pQuest->m_bNoRemove	= !kRow.Symbol( "no_remove" );
+			propQuest.m_bNoRemove	= !kRow.Symbol( "no_remove" );
 		if( kRow.IsSet( "begin_cond_sex" ) )
-			pQuest->m_nBeginCondSex	= static_cast< char >( kRow.Symbol( "begin_cond_sex" ) );
+			propQuest.m_nBeginCondSex	= static_cast< char >( kRow.Symbol( "begin_cond_sex" ) );
 		if( kRow.IsSet( "begin_cond_skill_idx" ) )
-			pQuest->m_nBeginCondSkillIdx	= kRow.Symbol( "begin_cond_skill_idx" );
+			propQuest.m_nBeginCondSkillIdx	= kRow.Symbol( "begin_cond_skill_idx" );
 		if( kRow.IsSet( "begin_cond_skill_lvl" ) )
-			pQuest->m_nBeginCondSkillLvl	= static_cast< char >( kRow.Symbol( "begin_cond_skill_lvl" ) );
+			propQuest.m_nBeginCondSkillLvl	= static_cast< char >( kRow.Symbol( "begin_cond_skill_lvl" ) );
 		if( kRow.IsSet( "begin_cond_pkvalue" ) )
-			pQuest->m_nBeginCondPKValue	= kRow.Symbol( "begin_cond_pkvalue" );
+			propQuest.m_nBeginCondPKValue	= kRow.Symbol( "begin_cond_pkvalue" );
 		if( kRow.IsSet( "begin_cond_level_min" ) )
-			pQuest->m_nBeginCondLevelMin	= static_cast< BYTE >( kRow.Symbol( "begin_cond_level_min" ) );
+			propQuest.m_nBeginCondLevelMin	= static_cast< BYTE >( kRow.Symbol( "begin_cond_level_min" ) );
 		if( kRow.IsSet( "begin_cond_level_max" ) )
-			pQuest->m_nBeginCondLevelMax	= static_cast< BYTE >( kRow.Symbol( "begin_cond_level_max" ) );
+			propQuest.m_nBeginCondLevelMax	= static_cast< BYTE >( kRow.Symbol( "begin_cond_level_max" ) );
 		if( kRow.IsSet( "begin_cond_party" ) )
-			pQuest->m_nBeginCondParty	= static_cast< char >( kRow.Symbol( "begin_cond_party" ) );
+			propQuest.m_nBeginCondParty	= static_cast< char >( kRow.Symbol( "begin_cond_party" ) );
 		if( kRow.IsSet( "begin_cond_party_num_comp" ) )
-			pQuest->m_nBeginCondPartyNumComp	= static_cast< char >( kRow.Symbol( "begin_cond_party_num_comp" ) );
+			propQuest.m_nBeginCondPartyNumComp	= static_cast< char >( kRow.Symbol( "begin_cond_party_num_comp" ) );
 		if( kRow.IsSet( "begin_cond_party_num" ) )
-			pQuest->m_nBeginCondPartyNum	= static_cast< char >( kRow.Symbol( "begin_cond_party_num" ) );
+			propQuest.m_nBeginCondPartyNum	= static_cast< char >( kRow.Symbol( "begin_cond_party_num" ) );
 		if( kRow.IsSet( "begin_cond_party_leader" ) )
-			pQuest->m_nBeginCondPartyLeader	= static_cast< char >( kRow.Symbol( "begin_cond_party_leader" ) );
+			propQuest.m_nBeginCondPartyLeader	= static_cast< char >( kRow.Symbol( "begin_cond_party_leader" ) );
 		if( kRow.IsSet( "begin_cond_guild" ) )
-			pQuest->m_nBeginCondGuild	= static_cast< char >( kRow.Symbol( "begin_cond_guild" ) );
+			propQuest.m_nBeginCondGuild	= static_cast< char >( kRow.Symbol( "begin_cond_guild" ) );
 		if( kRow.IsSet( "begin_cond_guild_num_comp" ) )
-			pQuest->m_nBeginCondGuildNumComp	= static_cast< char >( kRow.Symbol( "begin_cond_guild_num_comp" ) );
+			propQuest.m_nBeginCondGuildNumComp	= static_cast< char >( kRow.Symbol( "begin_cond_guild_num_comp" ) );
 		if( kRow.IsSet( "begin_cond_guild_num" ) )
-			pQuest->m_nBeginCondGuildNum	= static_cast< WORD >( kRow.Symbol( "begin_cond_guild_num" ) );
+			propQuest.m_nBeginCondGuildNum	= static_cast< WORD >( kRow.Symbol( "begin_cond_guild_num" ) );
 		if( kRow.IsSet( "begin_cond_guild_leader" ) )
-			pQuest->m_nBeginCondGuildLeader	= static_cast< char >( kRow.Symbol( "begin_cond_guild_leader" ) );
+			propQuest.m_nBeginCondGuildLeader	= static_cast< char >( kRow.Symbol( "begin_cond_guild_leader" ) );
 		if( kRow.IsSet( "begin_cond_disguise_mover_index" ) )
-			pQuest->m_nBeginCondDisguiseMoverIndex	= kRow.Symbol( "begin_cond_disguise_mover_index" );
+			propQuest.m_nBeginCondDisguiseMoverIndex	= kRow.Symbol( "begin_cond_disguise_mover_index" );
 		if( kRow.IsSet( "begin_set_disguise_mover_index" ) )
-			pQuest->m_nBeginSetDisguiseMoverIndex	= kRow.Symbol( "begin_set_disguise_mover_index" );
+			propQuest.m_nBeginSetDisguiseMoverIndex	= kRow.Symbol( "begin_set_disguise_mover_index" );
 		if( kRow.IsSet( "begin_set_add_gold" ) )
-			pQuest->m_nBeginSetAddGold	= kRow.Symbol( "begin_set_add_gold" );
+			propQuest.m_nBeginSetAddGold	= kRow.Symbol( "begin_set_add_gold" );
 		if( kRow.IsSet( "begin_cond_pet_exp" ) )
-			pQuest->m_nBeginCondPetExp	= kRow.Symbol( "begin_cond_pet_exp" );
+			propQuest.m_nBeginCondPetExp	= kRow.Symbol( "begin_cond_pet_exp" );
 		if( kRow.IsSet( "begin_cond_pet_level" ) )
-			pQuest->m_nBeginCondPetLevel	= kRow.Symbol( "begin_cond_pet_level" );
+			propQuest.m_nBeginCondPetLevel	= kRow.Symbol( "begin_cond_pet_level" );
 		if( kRow.IsSet( "begin_cond_tutorial_state" ) )
-			pQuest->m_nBeginCondTutorialState	= kRow.Symbol( "begin_cond_tutorial_state" );
+			propQuest.m_nBeginCondTutorialState	= kRow.Symbol( "begin_cond_tutorial_state" );
 		if( kRow.IsSet( "begin_cond_tsp" ) )
-			pQuest->m_nBeginCondTSP	= kRow.Symbol( "begin_cond_tsp" );
+			propQuest.m_nBeginCondTSP	= kRow.Symbol( "begin_cond_tsp" );
 		if( kRow.IsSet( "end_cond_party" ) )
-			pQuest->m_nEndCondParty	= static_cast< char >( kRow.Symbol( "end_cond_party" ) );
+			propQuest.m_nEndCondParty	= static_cast< char >( kRow.Symbol( "end_cond_party" ) );
 		if( kRow.IsSet( "end_cond_party_num_comp" ) )
-			pQuest->m_nEndCondPartyNumComp	= static_cast< char >( kRow.Symbol( "end_cond_party_num_comp" ) );
+			propQuest.m_nEndCondPartyNumComp	= static_cast< char >( kRow.Symbol( "end_cond_party_num_comp" ) );
 		if( kRow.IsSet( "end_cond_party_num" ) )
-			pQuest->m_nEndCondPartyNum	= static_cast< WORD >( kRow.Symbol( "end_cond_party_num" ) );
+			propQuest.m_nEndCondPartyNum	= static_cast< WORD >( kRow.Symbol( "end_cond_party_num" ) );
 		if( kRow.IsSet( "end_cond_party_leader" ) )
-			pQuest->m_nEndCondPartyLeader	= static_cast< char >( kRow.Symbol( "end_cond_party_leader" ) );
+			propQuest.m_nEndCondPartyLeader	= static_cast< char >( kRow.Symbol( "end_cond_party_leader" ) );
 		if( kRow.IsSet( "end_cond_guild" ) )
-			pQuest->m_nEndCondGuild	= static_cast< char >( kRow.Symbol( "end_cond_guild" ) );
+			propQuest.m_nEndCondGuild	= static_cast< char >( kRow.Symbol( "end_cond_guild" ) );
 		if( kRow.IsSet( "end_cond_guild_num_comp" ) )
-			pQuest->m_nEndCondGuildNumComp	= static_cast< char >( kRow.Symbol( "end_cond_guild_num_comp" ) );
+			propQuest.m_nEndCondGuildNumComp	= static_cast< char >( kRow.Symbol( "end_cond_guild_num_comp" ) );
 		if( kRow.IsSet( "end_cond_guild_num" ) )
-			pQuest->m_nEndCondGuildNum	= static_cast< WORD >( kRow.Symbol( "end_cond_guild_num" ) );
+			propQuest.m_nEndCondGuildNum	= static_cast< WORD >( kRow.Symbol( "end_cond_guild_num" ) );
 		if( kRow.IsSet( "end_cond_guild_leader" ) )
-			pQuest->m_nEndCondGuildLeader	= static_cast< char >( kRow.Symbol( "end_cond_guild_leader" ) );
+			propQuest.m_nEndCondGuildLeader	= static_cast< char >( kRow.Symbol( "end_cond_guild_leader" ) );
 		if( kRow.IsSet( "end_cond_state" ) )
-			pQuest->m_nEndCondState	= static_cast< BYTE >( kRow.Symbol( "end_cond_state" ) );
+			propQuest.m_nEndCondState	= static_cast< BYTE >( kRow.Symbol( "end_cond_state" ) );
 		if( kRow.IsSet( "end_cond_skill_idx" ) )
-			pQuest->m_nEndCondSkillIdx	= kRow.Symbol( "end_cond_skill_idx" );
+			propQuest.m_nEndCondSkillIdx	= kRow.Symbol( "end_cond_skill_idx" );
 		if( kRow.IsSet( "end_cond_skill_lvl" ) )
-			pQuest->m_nEndCondSkillLvl	= static_cast< char >( kRow.Symbol( "end_cond_skill_lvl" ) );
+			propQuest.m_nEndCondSkillLvl	= static_cast< char >( kRow.Symbol( "end_cond_skill_lvl" ) );
 		if( kRow.IsSet( "end_cond_level_min" ) )
-			pQuest->m_nEndCondLevelMin	= static_cast< BYTE >( kRow.Symbol( "end_cond_level_min" ) );
+			propQuest.m_nEndCondLevelMin	= static_cast< BYTE >( kRow.Symbol( "end_cond_level_min" ) );
 		if( kRow.IsSet( "end_cond_level_max" ) )
-			pQuest->m_nEndCondLevelMax	= static_cast< BYTE >( kRow.Symbol( "end_cond_level_max" ) );
+			propQuest.m_nEndCondLevelMax	= static_cast< BYTE >( kRow.Symbol( "end_cond_level_max" ) );
 		if( kRow.IsSet( "end_cond_exp_percent_min" ) )
-			pQuest->m_nEndCondExpPercentMin	= kRow.Symbol( "end_cond_exp_percent_min" );
+			propQuest.m_nEndCondExpPercentMin	= kRow.Symbol( "end_cond_exp_percent_min" );
 		if( kRow.IsSet( "end_cond_exp_percent_max" ) )
-			pQuest->m_nEndCondExpPercentMax	= kRow.Symbol( "end_cond_exp_percent_max" );
+			propQuest.m_nEndCondExpPercentMax	= kRow.Symbol( "end_cond_exp_percent_max" );
 		if( kRow.IsSet( "end_cond_gold" ) )
-			pQuest->m_nEndCondGold	= kRow.Symbol( "end_cond_gold" );
+			propQuest.m_nEndCondGold	= kRow.Symbol( "end_cond_gold" );
 		if( kRow.IsSet( "end_cond_limit_time" ) )
-			pQuest->m_nEndCondLimitTime	= kRow.Symbol( "end_cond_limit_time" );
+			propQuest.m_nEndCondLimitTime	= kRow.Symbol( "end_cond_limit_time" );
 		if( kRow.IsSet( "end_cond_pet_level" ) )
-			pQuest->m_nEndCondPetLevel	= kRow.Symbol( "end_cond_pet_level" );
+			propQuest.m_nEndCondPetLevel	= kRow.Symbol( "end_cond_pet_level" );
 		if( kRow.IsSet( "end_cond_pet_exp" ) )
-			pQuest->m_nEndCondPetExp	= kRow.Symbol( "end_cond_pet_exp" );
+			propQuest.m_nEndCondPetExp	= kRow.Symbol( "end_cond_pet_exp" );
 		if( kRow.IsSet( "end_cond_disguise_mover_index" ) )
-			pQuest->m_nEndCondDisguiseMoverIndex	= kRow.Symbol( "end_cond_disguise_mover_index" );
+			propQuest.m_nEndCondDisguiseMoverIndex	= kRow.Symbol( "end_cond_disguise_mover_index" );
 		if( kRow.IsSet( "end_cond_tsp" ) )
-			pQuest->m_nEndCondTSP	= kRow.Symbol( "end_cond_tsp" );
+			propQuest.m_nEndCondTSP	= kRow.Symbol( "end_cond_tsp" );
 #ifdef __GUILD_HOUSE_MIDDLE
 		if( kRow.IsSet( "end_cond_guild_war_win" ) )
-			pQuest->m_nEndCondGuildWarWin	= kRow.Symbol( "end_cond_guild_war_win" );
+			propQuest.m_nEndCondGuildWarWin	= kRow.Symbol( "end_cond_guild_war_win" );
 #endif	// __GUILD_HOUSE_MIDDLE
 #ifdef __GUILD_HOUSE_MIDDLE
 		if( kRow.IsSet( "begin_cond_guild_war_win" ) )
-			pQuest->m_nBeginCondGuildWarWin	= kRow.Symbol( "begin_cond_guild_war_win" );
+			propQuest.m_nBeginCondGuildWarWin	= kRow.Symbol( "begin_cond_guild_war_win" );
 #endif	// __GUILD_HOUSE_MIDDLE
 		if( kRow.IsSet( "end_reward_gold_min" ) )
-			pQuest->m_nEndRewardGoldMin	= kRow.Symbol( "end_reward_gold_min" );
+			propQuest.m_nEndRewardGoldMin	= kRow.Symbol( "end_reward_gold_min" );
 		if( kRow.IsSet( "end_reward_gold_max" ) )
-			pQuest->m_nEndRewardGoldMax	= kRow.Symbol( "end_reward_gold_max" );
+			propQuest.m_nEndRewardGoldMax	= kRow.Symbol( "end_reward_gold_max" );
 		if( kRow.IsSet( "end_reward_exp_min" ) )
-			pQuest->m_n64EndRewardExpMin	= kRow.Int64( "end_reward_exp_min" );
+			propQuest.m_n64EndRewardExpMin	= kRow.Int64( "end_reward_exp_min" );
 		if( kRow.IsSet( "end_reward_exp_max" ) )
-			pQuest->m_n64EndRewardExpMax	= kRow.Int64( "end_reward_exp_max" );
+			propQuest.m_n64EndRewardExpMax	= kRow.Int64( "end_reward_exp_max" );
 		if( kRow.IsSet( "end_reward_skill_point" ) )
-			pQuest->m_nEndRewardSkillPoint	= kRow.Symbol( "end_reward_skill_point" );
+			propQuest.m_nEndRewardSkillPoint	= kRow.Symbol( "end_reward_skill_point" );
 		if( kRow.IsSet( "end_reward_pkvalue_min" ) )
-			pQuest->m_nEndRewardPKValueMin	= kRow.Symbol( "end_reward_pkvalue_min" );
+			propQuest.m_nEndRewardPKValueMin	= kRow.Symbol( "end_reward_pkvalue_min" );
 		if( kRow.IsSet( "end_reward_pkvalue_max" ) )
-			pQuest->m_nEndRewardPKValueMax	= kRow.Symbol( "end_reward_pkvalue_max" );
+			propQuest.m_nEndRewardPKValueMax	= kRow.Symbol( "end_reward_pkvalue_max" );
 		if( kRow.IsSet( "end_reward_hide" ) )
-			pQuest->m_bEndRewardHide	= ( kRow.Symbol( "end_reward_hide" ) != 0 );
+			propQuest.m_bEndRewardHide	= ( kRow.Symbol( "end_reward_hide" ) != 0 );
 		if( kRow.IsSet( "end_reward_tsp" ) )
-			pQuest->m_nEndRewardTSP	= kRow.Symbol( "end_reward_tsp" );
+			propQuest.m_nEndRewardTSP	= kRow.Symbol( "end_reward_tsp" );
 		if( kRow.IsSet( "end_remove_gold" ) )
-			pQuest->m_nEndRemoveGold	= kRow.Symbol( "end_remove_gold" );
+			propQuest.m_nEndRemoveGold	= kRow.Symbol( "end_remove_gold" );
 		if( kRow.IsSet( "end_remove_tsp" ) )
-			pQuest->m_nEndRemoveTSP	= kRow.Symbol( "end_remove_tsp" );
+			propQuest.m_nEndRemoveTSP	= kRow.Symbol( "end_remove_tsp" );
 #ifdef DAILY_QUEST
 		if( kRow.IsSet( "check_buff_index" ) )
-			pQuest->m_nCheckBuffIndex	= kRow.Symbol( "check_buff_index" );
+			propQuest.m_nCheckBuffIndex	= kRow.Symbol( "check_buff_index" );
 #endif	// DAILY_QUEST
 #ifdef DAILY_QUEST
 		if( kRow.IsSet( "reward_buff_index" ) )
-			pQuest->m_nRewardBuffIndex	= kRow.Symbol( "reward_buff_index" );
+			propQuest.m_nRewardBuffIndex	= kRow.Symbol( "reward_buff_index" );
 		if( kRow.IsSet( "reward_buff_time" ) )
-			pQuest->m_nRewardBuffTime	= kRow.Symbol( "reward_buff_time" );
+			propQuest.m_nRewardBuffTime	= kRow.Symbol( "reward_buff_time" );
 #endif	// DAILY_QUEST
 		if( kRow.IsSet( "end_reward_teleport" ) )
-			pQuest->m_nEndRewardTeleport	= kRow.Symbol( "end_reward_teleport" );
+			propQuest.m_nEndRewardTeleport	= kRow.Symbol( "end_reward_teleport" );
 		if( kRow.IsSet( "end_reward_teleport_pos_x" ) )
-			pQuest->m_nEndRewardTeleportPos.x	= kRow.Float( "end_reward_teleport_pos_x" );
+			propQuest.m_nEndRewardTeleportPos.x	= kRow.Float( "end_reward_teleport_pos_x" );
 		if( kRow.IsSet( "end_reward_teleport_pos_y" ) )
-			pQuest->m_nEndRewardTeleportPos.y	= kRow.Float( "end_reward_teleport_pos_y" );
+			propQuest.m_nEndRewardTeleportPos.y	= kRow.Float( "end_reward_teleport_pos_y" );
 		if( kRow.IsSet( "end_reward_teleport_pos_z" ) )
-			pQuest->m_nEndRewardTeleportPos.z	= kRow.Float( "end_reward_teleport_pos_z" );
+			propQuest.m_nEndRewardTeleportPos.z	= kRow.Float( "end_reward_teleport_pos_z" );
+
+		// the characters
+		for( const FLRow& kNpcRow : Rows::Of( mapNpc, nQuest ) )
+		{
+			if( kNpcRow.IsSet( "character" ) )
+			{
+				char szKey[ 512 ] = { 0, };
+				FLStrcpy( szKey, _countof( szKey ), kNpcRow.String( "character" ).c_str() );
+				FLStrcpy( propQuest.m_szCharacterKey, _countof( propQuest.m_szCharacterKey ), szKey );
+				// a quest of another language is not linked to the character
+				if( kNpcRow.IsSet( "character_lang" ) == false || kNpcRow.Symbol( "character_lang" ) == g_xFlyffConfig->GetMainLanguage() )
+				{
+					nLinkCharNum = 0;
+					FLStrcpy( szLinkChar, _countof( szLinkChar ), szKey );
+					nLinkCharNum++;
+					LPCHARACTER lpCharacter = GetCharacter( szLinkChar );
+					if( lpCharacter )
+					{
+						lpCharacter->m_awSrcQuest.Add( static_cast< WORD >( nQuest ) );
+						lpCharacter->m_anSrcQuestItem.Add( 0 );
+					}
+				}
+			}
+			if( kNpcRow.IsSet( "begin_world" ) )
+			{
+				propQuest.m_kBeginNpcData.m_dwGoalWorldID	= kNpcRow.Symbol( "begin_world" );
+				if( propQuest.m_kBeginNpcData.m_dwGoalWorldID < WI_WORLD_NONE || propQuest.m_kBeginNpcData.m_dwGoalWorldID > WI_WORLD_GUILDWAR1TO1_L )
+				{
+					FLERROR_LOG( PROGRAM_NAME, _T( "Quest/questNpc.csv QuestID: %d(%s) begin_world error" ), propQuest.m_wId, propQuest.m_szTitle );
+				}
+				propQuest.m_kBeginNpcData.m_fGoalPositionX	= kNpcRow.Float( "begin_x" );
+				propQuest.m_kBeginNpcData.m_fGoalPositionZ	= kNpcRow.Float( "begin_z" );
+			}
+			if( kNpcRow.IsSet( "end_character" ) )
+			{
+				if( kNpcRow.String( "end_character" ) == "*" )		// the giver of the quest
+					FLStrcpy( propQuest.m_szEndCondCharacter, _countof( propQuest.m_szEndCondCharacter ), szLinkChar );
+				else
+					FLStrcpy( propQuest.m_szEndCondCharacter, _countof( propQuest.m_szEndCondCharacter ), kNpcRow.String( "end_character" ).c_str() );
+				LPCHARACTER lpCharacter = GetCharacter( propQuest.m_szEndCondCharacter );
+				if( lpCharacter )
+				{
+					lpCharacter->m_awDstQuest.Add( static_cast< WORD >( nQuest ) );
+					lpCharacter->m_anDstQuestItem.Add( 0 );
+				}
+				bEndCondCharacter = TRUE;
+				if( kNpcRow.IsSet( "end_world" ) )
+				{
+					propQuest.m_MeetCharacterGoalData.m_dwGoalIndex = ++dwGoalIndex;
+					propQuest.m_kBeginNpcData.m_dwGoalWorldID	= kNpcRow.Symbol( "end_world" );		// (sic) the old reader stored it in the begin data
+					if( propQuest.m_kBeginNpcData.m_dwGoalWorldID < WI_WORLD_NONE || propQuest.m_kBeginNpcData.m_dwGoalWorldID > WI_WORLD_GUILDWAR1TO1_L )
+					{
+						FLERROR_LOG( PROGRAM_NAME, _T( "Quest/questNpc.csv QuestID: %d(%s) end_world error" ), propQuest.m_wId, propQuest.m_szTitle );
+					}
+					propQuest.m_MeetCharacterGoalData.m_fGoalPositionX = kNpcRow.Float( "end_x" );
+					propQuest.m_MeetCharacterGoalData.m_fGoalPositionZ = kNpcRow.Float( "end_z" );
+					propQuest.m_MeetCharacterGoalData.m_dwGoalTextID = QuestTextId( kNpcRow.String( "end_text" ) );
+				}
+			}
+			if( kNpcRow.IsSet( "dialog_char" ) )
+			{
+				FLStrcpy( propQuest.m_szEndCondDlgCharKey, _countof( propQuest.m_szEndCondDlgCharKey ), kNpcRow.String( "dialog_char" ).c_str() );
+				FLStrcpy( propQuest.m_szEndCondDlgAddKey, _countof( propQuest.m_szEndCondDlgAddKey ), kNpcRow.String( "dialog_add" ).c_str() );
+			}
+			if( kNpcRow.IsSet( "patrol_world" ) )
+			{
+				propQuest.m_dwEndCondPatrolWorld = kNpcRow.Symbol( "patrol_world" );
+				propQuest.m_rectEndCondPatrol.left = kNpcRow.Symbol( "patrol_left" );
+				propQuest.m_rectEndCondPatrol.top = kNpcRow.Symbol( "patrol_top" );
+				propQuest.m_rectEndCondPatrol.right = kNpcRow.Symbol( "patrol_right" );
+				propQuest.m_rectEndCondPatrol.bottom = kNpcRow.Symbol( "patrol_bottom" );
+				propQuest.m_rectEndCondPatrol.NormalizeRect();
+				if( kNpcRow.IsSet( "patrol_destination" ) )
+				{
+					propQuest.m_dwPatrolDestinationID = QuestTextId( kNpcRow.String( "patrol_destination" ) );
+					propQuest.m_PatrolWorldGoalData.m_dwGoalIndex = ++dwGoalIndex;
+					propQuest.m_PatrolWorldGoalData.m_fGoalPositionX = kNpcRow.Float( "patrol_x" );
+					propQuest.m_PatrolWorldGoalData.m_fGoalPositionZ = kNpcRow.Float( "patrol_z" );
+					propQuest.m_PatrolWorldGoalData.m_dwGoalTextID = QuestTextId( kNpcRow.String( "patrol_text" ) );
+				}
+			}
+		}
+
+		// jobs and quests the quest depends on
+		for( const FLRow& kJobRow : Rows::Of( mapJob, nQuest ) )
+		{
+			if( propQuest.m_nBeginCondJobNum < MAX_JOB )
+				propQuest.m_nBeginCondJob[ propQuest.m_nBeginCondJobNum++ ] = static_cast< char >( kJobRow.Symbol( "job" ) );
+		}
+		{
+			int nCnt = 0;
+			for( const FLRow& kPrev : Rows::Of( mapPrevious, nQuest ) )
+			{
+				propQuest.m_nBeginCondPreviousQuestType = static_cast< char >( kPrev.Symbol( "type" ) );		// 0 in progress, 1 previous quest completed
+				if( nCnt < 6 )
+					propQuest.m_anBeginCondPreviousQuest[ nCnt++ ] = static_cast< WORD >( kPrev.Symbol( "previous" ) );
+			}
+		}
+		{
+			int nIdx = 0;
+			for( const FLRow& kComp : Rows::Of( mapComplete, nQuest ) )
+			{
+				propQuest.m_nEndCondCompleteQuestOper = static_cast< BYTE >( kComp.Symbol( "oper" ) );
+				if( nIdx < 6 )
+					propQuest.m_nEndCondCompleteQuest[ nIdx++ ] = static_cast< WORD >( kComp.Symbol( "complete" ) );
+				else
+					FLERROR_LOG( PROGRAM_NAME, _T( "Quest/questComplete.csv row %d: more than 6 quests" ), (int)kComp.Index() + 1 );
+			}
+		}
+
+		// begin conditions and what is given at the start
+		for( const FLRow& kItem : Rows::Of( mapBeginItem, nQuest ) )
+		{
+			ReadQuestItem( kItem, "Quest/questBeginItem.csv", aBeginCondItem[ nBeginCondItemNum ] );
+			if( ++nBeginCondItemNum >= MAX_QUESTCONDITEM )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ BEGIN COND ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
+				return FALSE;
+			}
+		}
+		for( const FLRow& kItem : Rows::Of( mapBeginNotItem, nQuest ) )
+		{
+			ReadQuestItem( kItem, "Quest/questBeginNotItem.csv", aBeginCondNotItem[ nBeginCondNotItemNum ] );
+			if( ++nBeginCondNotItemNum >= MAX_QUESTCONDITEM )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ BEGIN COND NOT ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
+				return FALSE;
+			}
+		}
+		for( const FLRow& kItem : Rows::Of( mapAddItem, nQuest ) )
+		{
+			int nIdx = kItem.Symbol( "slot" );
+			if( nIdx < 0 || nIdx > 3 )
+			{
+				nIdx = 0;
+				FLERROR_LOG( PROGRAM_NAME, _T( "Quest/questAddItem.csv row %d: slot out of range (0~3)" ), (int)kItem.Index() + 1 );
+			}
+			propQuest.m_nBeginSetAddItemIdx[ nIdx ] = kItem.Symbol( "item" );
+			propQuest.m_nBeginSetAddItemNum[ nIdx ] = kItem.Symbol( "count" );
+		}
+
+		// end conditions
+		for( const FLRow& kItem : Rows::Of( mapEndOneItem, nQuest ) )
+		{
+			ReadQuestItem( kItem, "Quest/questEndOneItem.csv", aEndCondOneItem[ nEndCondOneItemNum ] );
+			if( ++nEndCondOneItemNum >= MAX_QUESTCONDITEM )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ END COND ONE ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
+				return FALSE;
+			}
+		}
+		for( const FLRow& kItem : Rows::Of( mapEndItem, nQuest ) )
+		{
+			QuestPropItem& rItem = aEndCondItem[ nEndCondItemNum ];
+			ReadQuestItem( kItem, "Quest/questEndItem.csv", rItem );
+			if( kItem.IsSet( "goal_x" ) )
+			{
+				rItem.m_ItemGoalData.m_dwGoalIndex = ++dwGoalIndex;
+				rItem.m_ItemGoalData.m_fGoalPositionX = kItem.Float( "goal_x" );
+				rItem.m_ItemGoalData.m_fGoalPositionZ = kItem.Float( "goal_z" );
+				rItem.m_ItemGoalData.m_dwGoalTextID = QuestTextId( kItem.String( "goal_text" ) );
+				if( kItem.IsSet( "own_monster" ) )
+					rItem.m_ItemGoalData.m_nOwnMonster = kItem.Symbol( "own_monster" );		// the monster that has the item
+			}
+			if( ++nEndCondItemNum >= MAX_QUESTCONDITEM )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ END COND ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
+				return FALSE;
+			}
+		}
+		for( const FLRow& kKillRow : Rows::Of( mapKill, nQuest ) )
+		{
+			int nIdx = kKillRow.Symbol( "slot" );
+			if( nIdx < 0 || nIdx >= MAX_QUEST_KILL_NPC_COUNT )
+			{
+				nIdx = 0;
+				FLERROR_LOG( PROGRAM_NAME, _T( "Quest/questKill.csv row %d: slot out of range, MAX:[%d]" ), (int)kKillRow.Index() + 1, MAX_QUEST_KILL_NPC_COUNT );
+			}
+			propQuest.m_nEndCondKillNPCIdx[ nIdx ] = kKillRow.Symbol( "mover" );
+			propQuest.m_nEndCondKillNPCNum[ nIdx ] = kKillRow.Symbol( "count" );
+			if( kKillRow.IsSet( "goal_x" ) )
+			{
+				propQuest.m_KillNPCGoalData[ nIdx ].m_dwGoalIndex = ++dwGoalIndex;
+				propQuest.m_KillNPCGoalData[ nIdx ].m_fGoalPositionX = kKillRow.Float( "goal_x" );
+				propQuest.m_KillNPCGoalData[ nIdx ].m_fGoalPositionZ = kKillRow.Float( "goal_z" );
+				propQuest.m_KillNPCGoalData[ nIdx ].m_dwGoalTextID = QuestTextId( kKillRow.String( "goal_text" ) );
+				propQuest.m_KillNPCGoalData[ nIdx ].m_nOwnMonster = propQuest.m_nEndCondKillNPCIdx[ nIdx ];
+			}
+		}
+
+		// what is taken and given when the quest is completed
+		for( const FLRow& kItem : Rows::Of( mapRemoveItem, nQuest ) )
+		{
+			int nIdx = kItem.Symbol( "slot" );
+			if( nIdx < 0 || nIdx > 7 )
+			{
+				nIdx = 0;
+				FLERROR_LOG( PROGRAM_NAME, _T( "Quest/questRemoveItem.csv row %d: slot out of range (0~7)" ), (int)kItem.Index() + 1 );
+			}
+			propQuest.m_dwEndRemoveItemIdx[ nIdx ] = static_cast< DWORD >( kItem.Symbol( "item" ) );
+			propQuest.m_nEndRemoveItemNum[ nIdx ] = kItem.Symbol( "count" );
+		}
+		for( const FLRow& kItem : Rows::Of( mapReward, nQuest ) )
+		{
+			const int nType = kItem.Symbol( "type" );
+			const int nJobOrItem = kItem.Symbol( "job_or_item" );
+			if( nType == 0 && nJobOrItem >= MAX_JOB )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "Quest/questRewardItem.csv row %d: Job Invalid:[%d]" ), (int)kItem.Index() + 1, nJobOrItem );
+			}
+			else if( nType == 1 )
+			{
+				PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( nJobOrItem );
+				if( pItemProp == NULL )
+				{
+					FLERROR_LOG( PROGRAM_NAME, _T( "Quest/questRewardItem.csv row %d: ItemId Invalid:[%d]" ), (int)kItem.Index() + 1, nJobOrItem );
+				}
+			}
+			QuestPropItem& rItem = aEndRewardItem[ nEndRewardItemNum ];
+			rItem.m_nSex = static_cast< char >( kItem.Symbol( "sex" ) );
+			rItem.m_nType = static_cast< char >( nType );
+			rItem.m_nJobOrItem = nJobOrItem;
+			rItem.m_nItemIdx = kItem.Symbol( "item" );
+			rItem.m_nItemNum = kItem.Symbol( "count" );
+			rItem.m_nAbilityOption = kItem.Symbol( "ability" );
+			if( kItem.IsSet( "flag" ) )
+				rItem.m_byFlag = static_cast< BYTE >( kItem.Symbol( "flag" ) );		// binding setting
+			if( ++nEndRewardItemNum >= MAX_QUESTCONDITEM )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ END REWARD ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
+				return FALSE;
+			}
+		}
+
+		// quest items the monsters drop (only the old drop system reads them)
+		for( const FLRow& kDropRow : Rows::Of( mapDrop, nQuest ) )
+		{
+			QUESTITEM qi;
+			qi.dwQuest	= nQuest;
+			qi.dwState	= kDropRow.Symbol( "state" );
+			qi.dwIndex	= kDropRow.Symbol( "item" );
+			qi.dwProbability	= kDropRow.Symbol( "probability" );
+			qi.dwNumber	= kDropRow.Symbol( "number" );
+			if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
+			{
+				MoverProp* pMoverProp = GetMoverProp( kDropRow.Symbol( "mover" ) );
+				if( pMoverProp != NULL )
+					pMoverProp->m_QuestItemGenerator.AddTail( qi );	// copy
+			}
+		}
+
+		// the texts: dialog lines (world server only) and the description of each state
+#ifdef __WORLDSERVER
+		for( const FLRow& kDlg : Rows::Of( mapDialog, nQuest ) )
+		{
+			const int nNum	= kDlg.Symbol( "slot" );
+			CString string	= kDlg.Text( "text" ).c_str();
+			if( string.IsEmpty() )
+				string	= " ";
+			if( nNum >= 0 && nNum < 32 )
+			{
+				if( propQuest.m_apQuestDialog[ nNum ] != NULL )
+				{
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATE QUEST DIALOG NUMBER (%s)(%s)(%d) ]" ), propQuest.m_szTitle, propQuest.m_apQuestDialog[ nNum ], nNum );
+					SAFE_DELETE_ARRAY( propQuest.m_apQuestDialog[ nNum ] );
+				}
+				propQuest.m_apQuestDialog[ nNum ]	= new CHAR[ string.GetLength() + 1 ];
+				FLStrcpy( propQuest.m_apQuestDialog[ nNum ], string.GetLength() + 1, string );
+			}
+		}
+#endif	// __WORLDSERVER
+		for( const FLRow& kStateRow : Rows::Of( mapState, nQuest ) )
+		{
+			const int nState	= kStateRow.Int( "state" );
+			if( nState < 0 || nState >= _countof( propQuest.m_questState ) )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Quest/questState.csv row %d: state %d is out of range (0~%d) ]" ), (int)kStateRow.Index() + 1, nState, (int)_countof( propQuest.m_questState ) - 1 );
+				continue;
+			}
+			if( propQuest.m_questState[ nState ] == NULL )
+			{
+				propQuest.m_questState[ nState ]	= new QuestState;
+				propQuest.m_questState[ nState ]->m_szDesc[ 0 ]	= 0;
+			}
+			if( kStateRow.IsSet( "desc" ) )
+			{
+				CString string	= kStateRow.Text( "desc" ).c_str();
+				if( string.IsEmpty() )
+					string	= " ";
+				if( string.GetLength() < 512 )
+					FLStrcpy( propQuest.m_questState[ nState ]->m_szDesc, _countof( propQuest.m_questState[ nState ]->m_szDesc ), string );
+				else
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Quest/questState.csv row %d: the text is too long (SetDesc length exceeded) ]" ), (int)kStateRow.Index() + 1 );
+			}
+		}
+
+		// without an end character the quest ends at the character that gives it
+		if( bEndCondCharacter == FALSE && nLinkCharNum == 1 )
+		{
+			LPCHARACTER lpCharacter = GetCharacter( szLinkChar );
+			if( lpCharacter )
+			{
+				lpCharacter->m_awDstQuest.Add( static_cast< WORD >( nQuest ) );
+				lpCharacter->m_anDstQuestItem.Add( lpCharacter->m_anSrcQuestItem.GetAt( 0 ) );
+			}
+			FLStrcpy( propQuest.m_szEndCondCharacter, _countof( propQuest.m_szEndCondCharacter ), szLinkChar );
+		}
+
+		if( nBeginCondItemNum )
+		{
+			propQuest.m_paBeginCondItem = new QuestPropItem[ nBeginCondItemNum ];
+			memcpy( propQuest.m_paBeginCondItem, aBeginCondItem, sizeof( QuestPropItem ) * nBeginCondItemNum );
+			propQuest.m_nBeginCondItemNum = static_cast< char >( nBeginCondItemNum );
+		}
+		if( nBeginCondNotItemNum )
+		{
+			propQuest.m_paBeginCondNotItem = new QuestPropItem[ nBeginCondNotItemNum ];
+			memcpy( propQuest.m_paBeginCondNotItem, aBeginCondNotItem, sizeof( QuestPropItem ) * nBeginCondNotItemNum );
+			propQuest.m_nBeginCondNotItemNum = static_cast< char >( nBeginCondNotItemNum );
+		}
+		if( nEndCondOneItemNum )
+		{
+			propQuest.m_paEndCondOneItem = new QuestPropItem[ nEndCondOneItemNum ];
+			memcpy( propQuest.m_paEndCondOneItem, aEndCondOneItem, sizeof( QuestPropItem ) * nEndCondOneItemNum );
+			propQuest.m_nEndCondOneItemNum = static_cast< char >( nEndCondOneItemNum );
+		}
+		if( nEndCondItemNum )
+		{
+			propQuest.m_paEndCondItem = new QuestPropItem[ nEndCondItemNum ];
+			memcpy( propQuest.m_paEndCondItem, aEndCondItem, sizeof( QuestPropItem ) * nEndCondItemNum );
+			propQuest.m_nEndCondItemNum = static_cast< char >( nEndCondItemNum );
+		}
+		if( nEndRewardItemNum )
+		{
+			propQuest.m_paEndRewardItem = new QuestPropItem[ nEndRewardItemNum ];
+			memcpy( propQuest.m_paEndRewardItem, aEndRewardItem, sizeof( QuestPropItem ) * nEndRewardItemNum );
+			propQuest.m_nEndRewardItemNum = nEndRewardItemNum;
+		}
+
+		// the rock-paper-scissors quest is for Taiwan only: not added
+		if( nQuest == QUEST_INDEX( 5015, QUEST_KAWIBAWIBO01 ) || nQuest < 0 )
+		{
+#ifdef __WORLDSERVER
+			for( int nNth = 0; nNth < 32; ++nNth )
+			{
+				SAFE_DELETE_ARRAY( propQuest.m_apQuestDialog[ nNth ] );
+			}
+#endif // __WORLDSERVER
+		}
+		else
+		{
+			m_aPropQuest.SetAt( nQuest, &propQuest );
+		}
 	}
 	return TRUE;
 }

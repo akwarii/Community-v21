@@ -35,10 +35,6 @@ propSkillAdd "SkillData/propSkillAdd.csv"
 
 character "Character/character.csv"
 
-propQuest "Quest/propQuest.script"
-propQuest "Quest/propQuest-RequestBox.script"
-propQuest "Quest/propQuest-Scenario.script"
-propQuest "Quest/propQuest-DungeonandPK.script" 
 
 
 expTable   "Character/Exp"
