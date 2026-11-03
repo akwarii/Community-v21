@@ -457,22 +457,19 @@ bool	FLSpecManager::LoadSpecTeleportMap()
 
 bool	FLSpecManager::LoadSpecWorldExpandLayer()
 {
-	CScript kScanner;
-
-	if( kScanner.Load( "WorldData/layer.script", FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( "WorldData/layer.csv", { { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" }, { "expand", FLColumn::UINT, FLColumn::REQUIRED } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "World Expand Layer Property Load Failed." ) );
 		return false;
 	}
 
-	DWORD dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
-
-	while( kScanner.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
 		T_WORLD_EXPAND_LAYER	kLayer = { 0 };
 
-		kLayer.dwWorldID			= dwIndex;
-		kLayer.byExpandLayerCount	= static_cast<BYTE>( kScanner.GetNumber() );
+		kLayer.dwWorldID			= static_cast<DWORD>( kRow.Symbol( "world" ) );
+		kLayer.byExpandLayerCount	= static_cast<BYTE>( kRow.UInt( "expand" ) );
 
 		bool bResult = m_mapWorldExpandLayer.insert( SpecWorldExpandLayerMap::value_type( kLayer.dwWorldID, kLayer ) ).second;
 		if( bResult == false )
@@ -480,9 +477,8 @@ bool	FLSpecManager::LoadSpecWorldExpandLayer()
 			FLERROR_LOG( PROGRAM_NAME, _T( "World Expand Layer insert failed. WorldID:[%d]" ), kLayer.dwWorldID );
 			return false;
 		}
-
-		dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
 	}
+
 
 	return true;
 }

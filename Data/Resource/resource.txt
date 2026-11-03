@@ -115,7 +115,7 @@ resource 1 "..\ResClient\dataSub1.res"
 	file	"Lord/lordskill.csv"
 	file	"Lord/lordevent.toml"
 	wildcard	"Couple/*.csv"
-	file	"WorldData/layer.script"
+	file	"WorldData/layer.csv"
 	wildcard	"Character/character*.csv"
 	wildcard	"Quest/propQuest*.script"
 }

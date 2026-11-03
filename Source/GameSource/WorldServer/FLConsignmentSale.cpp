@@ -1,6 +1,7 @@
 #include "StdAfx.h"
 
 #include "FLConsignmentSale.h"
+#include "../Common/FLTable.h"
 #include <../../CommonDefine/UTIL/FLIniFile.h>
 
 //----------------------------------------------------------------------------------------------------------//
@@ -125,26 +126,19 @@ void FLConsignmentSale_Spec::loadConfig()
 
 void FLConsignmentSale_Spec::loadVendibleWorldList()
 {
-	//const char * szFileName	= "/ConsignmentMarket/VendibleWorldList.txt";		//Relative to the execution folder
-
-	const char * szFileName	= "\\ConsignmentMarket\\VendibleWorldList.txt";		//Relative to the execution folder
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-
-	CScript script;
-	if( script.Load( szFullPath ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( "ConsignmentMarket/VendibleWorldList.csv", { { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" } } ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), "ConsignmentMarket/VendibleWorldList.csv" );
 		return;
 	}
 
-	for( DWORD dwWorldID = script.GetNumber(); script.tok != FINISHED; dwWorldID = script.GetNumber() )
+	for( const FLRow& kRow : kTable )
 	{
+		const DWORD dwWorldID = static_cast<DWORD>( kRow.Symbol( "world" ) );
 		if( dwWorldID == WI_WORLD_NONE )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%s) ]" ), script.Token.GetString() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%s) ]" ), kRow.String( "world" ).c_str() );
 			continue;
 		}
 
