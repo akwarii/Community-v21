@@ -37,7 +37,7 @@ ext = ('.cpp', '.h', '.hpp', '.c', '.inl', '.inc', '.txt', '.ini', '.lua', '.csv
 count = collections.Counter()
 seen = set()
 for f in files:
-    if not f or f in seen or not f.lower().endswith(ext) or f.startswith('Data/Resource/Sheets/') or f.startswith('Data/Resource/Text/') or f.startswith('Source/ThirdParty'):
+    if not f or f in seen or not f.lower().endswith(ext) or f.startswith('Data/Resource/Text/') or f.startswith('Source/ThirdParty'):
         continue
     seen.add(f)
     p = os.path.join(repo, f)

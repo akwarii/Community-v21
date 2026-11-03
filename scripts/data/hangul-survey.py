@@ -15,7 +15,7 @@ prefix = sys.argv[1] if len(sys.argv) > 1 else ''
 hangul = re.compile('[가-힣]')
 rows = []
 for f in subprocess.check_output(['git', '-C', repo, 'ls-files', 'Data/Resource'], text=True, encoding='utf-8').split('\n'):
-    if not f or f.startswith('Data/Resource/Sheets/') or not f.startswith('Data/Resource/' + prefix):
+    if not f or not f.startswith('Data/Resource/' + prefix):
         continue
     if not f.lower().endswith(('.txt', '.script', '.csv', '.strings', '.lua', '.h', '.ini', '.prj')):
         continue

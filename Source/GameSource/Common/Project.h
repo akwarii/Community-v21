@@ -977,7 +977,6 @@ public:
 #ifdef __CLIENT
 	CTerrainMng					m_terrainMng;
 	CMapStringToString			m_mapHelp;
-	CMapStringToString			m_mapWordToolTip;
 #endif
 
 #ifdef __S1108_BACK_END_SYSTEM
@@ -1125,10 +1124,8 @@ public:
 
 #ifdef __CLIENT
 	BOOL			LoadFilter( LPCTSTR lpszFileName );
-	BOOL			LoadWordToolTip( LPCTSTR lpszFileName );
 	BOOL			LoadHelp( LPCTSTR lpszFileName );
 	CString			GetHelp( LPCTSTR lpStr );
-	CString			GetWordToolTip( LPCTSTR lpStr );
 	CSfx*			GetSfx( OBJID objid );
 #endif	// __CLIENT
 

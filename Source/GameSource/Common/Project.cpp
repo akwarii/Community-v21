@@ -318,7 +318,6 @@ CProject::~CProject()
 {
 #ifdef __CLIENT
 	m_mapHelp.RemoveAll();
-	m_mapWordToolTip.RemoveAll();
 #endif	// __CLIENT
 
 	//sun: 10, __RULE_0615
@@ -1095,12 +1094,6 @@ CString CProject::GetHelp( LPCTSTR lpStr )
 	m_mapHelp.Lookup( lpStr, string );
 	return string;
 }
-CString CProject::GetWordToolTip( LPCTSTR lpStr )
-{
-	CString string;
-	m_mapWordToolTip.Lookup( lpStr, string );
-	return string;
-}
 BOOL CProject::LoadFilter( LPCTSTR lpszFileName )
 {
 	CScanner scanner;
@@ -1141,23 +1134,6 @@ BOOL CProject::LoadFilter( LPCTSTR lpszFileName )
 		scanner.GetToken();
 	}
 
-	return TRUE;
-}
-BOOL CProject::LoadWordToolTip( LPCTSTR lpszFileName )
-{
-	CScanner scanner;
-	if(scanner.Load(lpszFileName)==FALSE)
-		return FALSE;
-	CString strWord;
-	CString strToolTip;
-	scanner.GetToken();
-	while( scanner.tok != FINISHED )
-	{
-		strWord = scanner.Token;
-		scanner.GetToken();
-		m_mapWordToolTip.SetAt( strWord, scanner.token );
-		scanner.GetToken();
-	}
 	return TRUE;
 }
 #endif

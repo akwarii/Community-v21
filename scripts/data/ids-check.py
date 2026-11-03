@@ -65,7 +65,7 @@ tok = re.compile(rb'\bIDS_[A-Z0-9_]+_\d+\b')      # game text ids end in a numbe
 refs = collections.defaultdict(list)
 files = subprocess.check_output(['git', '-C', repo, 'ls-files', 'Data/Resource', 'Source/GameSource'], text=True, encoding='utf-8').split('\n')
 for f in files:
-    if not f or f.startswith(('Data/Resource/Sheets/', 'Data/Resource/Text/')) or not f.lower().endswith(('.script', '.txt', '.csv', '.lua', '.h', '.cpp')):
+    if not f or f.startswith('Data/Resource/Text/') or not f.lower().endswith(('.script', '.txt', '.csv', '.lua', '.h', '.cpp')):
         continue
     p = os.path.join(repo, f)
     if os.path.isfile(p) and os.path.getsize(p) < 30_000_000:

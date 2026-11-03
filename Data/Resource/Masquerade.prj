@@ -22,11 +22,10 @@ world      "WorldData/World.script"
 terrain    "ModelData/Terrain.script" 
 
 propMover  "Mover/propMover.csv"
-propItem   "ItemData/propItem.txt"
+propItem   "ItemData/Spec_Item.csv"
 propSkill  "SkillData/propSkill.csv"
 propMotion "Character/propMotion.csv"
 propTroupeSkill "SkillData/propTroupeSkill.csv"
-propKarma  "Character/propKarma.txt"
 
 
 propJob   "Character/propJob.csv"
@@ -41,4 +40,3 @@ expTable   "Character/Exp"
 help       "Client\help.inc"
 
 // Event
-Event_LevelUp_ItemList "Event/Event_LevelUp_ItemList.txt"
