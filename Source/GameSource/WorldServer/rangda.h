@@ -54,7 +54,7 @@ public:
 	static	CRangdaController*	Instance( void );
 	void	AddRangda( CRangda* pRangda );	// Add random event monster
 	void	OnTimer( void );	// Tick
-	BOOL	LoadScript( const char* szFile );
+	BOOL	LoadScript();
 private:
 	CRangdaController();
 private:

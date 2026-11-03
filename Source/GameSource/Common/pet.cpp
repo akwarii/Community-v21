@@ -834,95 +834,83 @@ CTransformItemProperty*	CTransformItemProperty::Instance( void )
 	return &sTransformItemProperty;
 }
 
-BOOL CTransformItemProperty::LoadScript( const char* szFile )
+BOOL CTransformItemProperty::LoadScript()
 {
-	CScript s;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFile );
-
-	if( s.Load( szFullPath ) == FALSE )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+	FLTable kTransforms;
+	if( kTransforms.Load( "ItemData/transformItem.csv", { { "transform", FLColumn::INT, FLColumn::UNIQUE }, { "stuff", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
+	FLTable kElements;
+	if( kElements.Load( "ItemData/transformElement.csv", { { "transform", FLColumn::INT }, { "prob", FLColumn::INT }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "TI_" },
+		{ "item", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "count", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "kind", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "PK_" },
+		{ "stats", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "life", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "exp", FLColumn::FLOAT, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+
+	std::map< int, CTransformItemComponent* > mapComponents;
+	for( const FLRow& kRow : kTransforms )
+	{
+		const int nTransform	= kRow.Int( "transform" );
+		CTransformItemComponent* pComponent		= new CTransformItemComponent( nTransform );
+		const u_int uStuffSize	= kRow.Int( "stuff" );
+		pComponent->SetStuffSize( uStuffSize );
+		AddComponent( pComponent );
+		mapComponents[ nTransform ]	= pComponent;
 	}
 
-	int nTransform	= s.GetNumber();		// subject or FINISHED
-	while( s.tok != FINISHED )
+	for( const FLRow& kRow : kElements )
 	{
-		CTransformItemComponent* pComponent		= new CTransformItemComponent( nTransform );
-
-		s.GetToken();	// {
-		s.GetToken();	// subject or '}'
-		while( *s.token != '}' )
+		const int nTransform	= kRow.Int( "transform" );
+		std::map< int, CTransformItemComponent* >::iterator it	= mapComponents.find( nTransform );
+		if( it == mapComponents.end() )
 		{
-			if( s.Token == _T( "stuff" ) )
-			{
-				u_int uStuffSize = s.GetNumber();
-				if( pComponent )
-				{
-					pComponent->SetStuffSize( uStuffSize );
-				}
-			}
-			else if( s.Token == _T( "item" ) )
-			{
-				s.GetToken();	// {
-				int nProb	= s.GetNumber();
-				while( *s.token != '}' )
-				{
-					int nType	= s.GetNumber();
-					FLItemElem* pItem = NULL;
-					if( nType == TI_GENERIC )
-						pItem	= CreateItemGeneric( s );
-					else if( nType == TI_PET )
-						pItem	= CreateItemPet( s );
-					FLASSERT( pItem );
-					if( pComponent )
-					{
-						pComponent->AddElement( TransformItemElement( pItem, nProb ) );
-					}
-					else
-					{
-						SAFE_DELETE( pItem );
-					}
-					nProb	= s.GetNumber();
-				}
-			}
-			s.GetToken();
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE ItemData/transformElement.csv row %d: transform %d is not in transformItem.csv ]" ), (int)kRow.Index() + 1, nTransform );
+			return FALSE;
 		}
-		AddComponent( pComponent );
-		nTransform	= s.GetNumber();
+		CTransformItemComponent* pComponent	= it->second;
+
+		const int nProb		= kRow.Int( "prob" );
+		const int nType		= kRow.Symbol( "type" );
+		FLItemElem* pItem	= NULL;
+		if( nType == TI_GENERIC )
+			pItem	= CreateItemGeneric( kRow );
+		else if( nType == TI_PET )
+			pItem	= CreateItemPet( kRow );
+		if( pItem == NULL )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE ItemData/transformElement.csv row %d: the item can not be created ]" ), (int)kRow.Index() + 1 );
+			return FALSE;
+		}
+		pComponent->AddElement( TransformItemElement( pItem, nProb ) );
 	}
 	return TRUE;
 }
 
-FLItemElem* CTransformItemProperty::CreateItemGeneric( CScript & s )
+FLItemElem* CTransformItemProperty::CreateItemGeneric( const FLRow& kRow )
 {
 	FLItemElem* pItem	= new FLItemElem;
-	pItem->m_dwItemId	= s.GetNumber();
+	pItem->m_dwItemId	= kRow.Symbol( "item" );
 	if( !pItem->GetProp() )
 	{
 		SAFE_DELETE( pItem );
 		return NULL;
 	}
-	pItem->m_nItemNum	= s.GetNumber();
+	pItem->m_nItemNum	= kRow.Int( "count" );
 	return pItem;
 }
 
-FLItemElem* CTransformItemProperty::CreateItemPet( CScript & s )
+FLItemElem* CTransformItemProperty::CreateItemPet( const FLRow& kRow )
 {
 	FLItemElem* pItem	= new FLItemElem;
 	pItem->m_nItemNum	= 1;
 	CPet* pPet	= pItem->m_pPet	= new CPet;
-	pPet->SetKind( static_cast< BYTE >( s.GetNumber() ) );
-	s.GetToken();
-	pPet->SetLevel( static_cast< BYTE >( s.Token.GetLength() ) );
+	pPet->SetKind( static_cast< BYTE >( kRow.Symbol( "kind" ) ) );
+	const std::string strStats	= kRow.String( "stats" );
+	pPet->SetLevel( static_cast< BYTE >( strStats.size() ) );
 	pItem->m_dwItemId	= pPet->GetItemId();
 	BYTE anAvail[PL_MAX - 1]	= { 0,};
 	char sAvail[2]	= { 0,};
 	for( int i = 0; i < pPet->GetLevel(); i++ )
 	{
-		sAvail[0]	= s.Token.GetAt( i );
+		sAvail[0]	= strStats[ i ];
 		sAvail[1]	= '\0';
 		anAvail[i]	= static_cast< BYTE >( atoi( sAvail ) );
 		if( anAvail[i] < 1 || anAvail[i] > 9 )
@@ -935,8 +923,8 @@ FLItemElem* CTransformItemProperty::CreateItemPet( CScript & s )
 		pPet->SetAvailLevel( i, anAvail[i-1] );
 	for( BYTE i = pPet->GetLevel() + 1; i <= PL_S; i++ )
 		pPet->SetAvailLevel( i, 0 );
-	pPet->SetLife( static_cast< WORD >( s.GetNumber() ) );
-	DWORD dwExp		= (DWORD)( pPet->GetMaxExp() * s.GetFloat() / 100 );
+	pPet->SetLife( static_cast< WORD >( kRow.Int( "life" ) ) );
+	DWORD dwExp		= (DWORD)( pPet->GetMaxExp() * kRow.Float( "exp" ) / 100 );
 	pPet->SetExp( dwExp );
 	pPet->SetEnergy( pPet->GetMaxEnergy() );
 	return pItem;

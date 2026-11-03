@@ -1,6 +1,7 @@
 #include "StdAfx.h"
 
 #include "rangda.h"
+#include "../Common/FLTable.h"
 #include <worldmng.h>
 #include <lord.h>
 extern	CWorldMng	g_WorldMng;
@@ -188,52 +189,43 @@ void CRangdaController::OnTimer( void )
 		( *i )->OnTimer();
 }
 
-BOOL CRangdaController::LoadScript( const char* szFile )
+BOOL CRangdaController::LoadScript()
 {
-	CScript s;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFile );
-
-	if( s.Load( szFullPath ) == FALSE )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+	FLTable kMonsters;
+	if( kMonsters.Load( "Event/randomEventMonster.csv", { { "monster", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "interval", FLColumn::INT, FLColumn::NOT_REQUIRED },
+		{ "replace", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "activeAttack", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
-	}
 
-	DWORD dwMonster		= s.GetNumber();		// subject or FINISHED
-	while( s.tok != FINISHED )
+	std::map< DWORD, CRangda* > mapRangda;
+	for( const FLRow& kRow : kMonsters )
 	{
-		CRangda* pRangda	= new CRangda( dwMonster );
+		CRangda* pRangda	= new CRangda( kRow.Symbol( "monster" ) );
 		AddRangda( pRangda );
-		s.GetToken();	// {
-		s.GetToken();	// subject or '}'
-
-		while( *s.token != '}' )
-		{
-			if( s.Token == _T( "nInterval" ) )
-				pRangda->SetInterval( s.GetNumber() );
-			else if( s.Token == _T( "nReplace" ) )
-				pRangda->SetReplace( s.GetNumber() );
-			else if( s.Token == _T( "bActiveAttack" ) )
-				pRangda->SetActiveAttack( static_cast<BOOL>( s.GetNumber() ) );
-			else if( s.Token == _T( "vRangda" ) )
-			{
-				RANGDA_POS pos;
-				s.GetToken();	// {
-				pos.dwWorldId	= s.GetNumber();
-				while( *s.token != '}' )
-				{
-					pos.vPos.x	= s.GetFloat();
-					pos.vPos.y	= s.GetFloat();
-					pos.vPos.z	= s.GetFloat();
-					pRangda->AddPos( pos );
-					pos.dwWorldId	= s.GetNumber();
-				}
-			}
-			s.GetToken();
-		}
-		dwMonster	= s.GetNumber();
+		pRangda->SetInterval( kRow.Int( "interval" ) );
+		pRangda->SetReplace( kRow.Int( "replace" ) );
+		pRangda->SetActiveAttack( static_cast<BOOL>( kRow.Int( "activeAttack" ) ) );
+		mapRangda[ kRow.Symbol( "monster" ) ]	= pRangda;
 	}
+
+	FLTable kPositions;
+	if( kPositions.Load( "Event/randomEventMonsterPos.csv", { { "monster", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" },
+		{ "x", FLColumn::FLOAT }, { "y", FLColumn::FLOAT }, { "z", FLColumn::FLOAT } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kPositions )
+	{
+		std::map< DWORD, CRangda* >::iterator it	= mapRangda.find( kRow.Symbol( "monster" ) );
+		if( it == mapRangda.end() )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Event/randomEventMonsterPos.csv row %d: monster %s is not in randomEventMonster.csv ]" ), (int)kRow.Index() + 1, kRow.String( "monster" ).c_str() );
+			return FALSE;
+		}
+		RANGDA_POS pos;
+		pos.dwWorldId	= kRow.Symbol( "world" );
+		pos.vPos.x		= kRow.Float( "x" );
+		pos.vPos.y		= kRow.Float( "y" );
+		pos.vPos.z		= kRow.Float( "z" );
+		it->second->AddPos( pos );
+	}
+
 	return TRUE;
 }

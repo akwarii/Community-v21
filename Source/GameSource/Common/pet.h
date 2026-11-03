@@ -1,6 +1,8 @@
 #ifndef __PET_H__
 #define	__PET_H__
 
+class FLRow;
+
 #ifdef __CLIENT
 #include "..\AIInterface\AIInterface.h"
 #endif	// __CLIENT
@@ -323,9 +325,9 @@ public:
 	void	AddComponent( CTransformItemComponent* pComponent );
 	u_int	GetStuffSize( int nTransform );
 	FLItemElem*	GetItem( int nTransform );
-	BOOL	LoadScript( const char* szFile );
-	FLItemElem*	CreateItemGeneric( CScript& s );
-	FLItemElem*	CreateItemPet( CScript& s );
+	BOOL	LoadScript();
+	FLItemElem*	CreateItemGeneric( const FLRow& kRow );
+	FLItemElem*	CreateItemPet( const FLRow& kRow );
 private:
 	CTransformItemComponent* GetComponent( int nTransform );
 private:

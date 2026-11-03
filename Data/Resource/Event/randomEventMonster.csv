@@ -1,0 +1,6 @@
+// Random event monsters: respawn interval and position change interval (seconds), 1 = aggressive; empty = 0
+monster,interval,replace,activeAttack
+MI_RANGDA01,3600,3600,0
+MI_RANGDA02,3600,3600,0
+MI_RANGDA03,3600,3600,0
+MI_RANGDA04,3600,3600,0

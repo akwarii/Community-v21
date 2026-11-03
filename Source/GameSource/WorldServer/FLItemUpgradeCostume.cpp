@@ -1,5 +1,6 @@
 
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 #include "FLItemUpgradeCostume.h"
 #include "FLItemUsing.h"
 #include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
@@ -705,45 +706,28 @@ DWORD	FLItemUpgradeCostume::DoUpgradeItemRandomOptionInitialize( FLWSUser* pUser
 
 BOOL FLItemUpgradeCostume::Load_GemProbability()
 {
-	CScanner s;
-
-	const TCHAR szFileName[]	= _T( "Probability/Costume_GemProbability.txt" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( !s.Load( szFullPath ) )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+	FLTable kTable;
+	if( kTable.Load( "Probability/Costume_GemProbability.csv", { { "part", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK3_" }, { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" },
+		{ "probability", FLColumn::INT } } ) == false )
 		return FALSE;
-	}
 
-
-	s.GetToken();
-	while( s.tok != FINISHED )
+	// the rows of one part are next to each other
+	for( const FLRow& kRow : kTable )
 	{
-		if( s.Token == _T( "PART_ABILITY_PROB" ) )
+		const int nPart	= kRow.Symbol( "part" );
+		if( m_vecPartGemAbilityProb.empty() || m_vecPartGemAbilityProb.back().nPart != nPart )
 		{
-			__PARTGEMABILITYPROB	PartGemAbilityProb;
-			s.GetToken();
-			PartGemAbilityProb.nPart = CScript::GetDefineNum(s.Token );
-			s.GetToken(); // {
-			s.GetToken();
-
-			while( *s.token != '}' )
-			{
-
-				__GEMABILITYPROB GemAbilityProb;
-				GemAbilityProb.nAbility = CScript::GetDefineNum( s.Token );
-				GemAbilityProb.nProbability = s.GetNumber();
-				PartGemAbilityProb.vecAbilityProb.push_back(GemAbilityProb);
-				s.GetToken();
-			}
-
-			m_vecPartGemAbilityProb.push_back(PartGemAbilityProb);
+			__PARTGEMABILITYPROB PartGemAbilityProb;
+			PartGemAbilityProb.nPart	= nPart;
+			m_vecPartGemAbilityProb.push_back( PartGemAbilityProb );
 		}
-		s.GetToken();
+
+		__GEMABILITYPROB GemAbilityProb;
+		GemAbilityProb.nAbility		= kRow.Symbol( "ability" );
+		GemAbilityProb.nProbability	= kRow.Int( "probability" );
+		m_vecPartGemAbilityProb.back().vecAbilityProb.push_back( GemAbilityProb );
 	}
+
 	return TRUE;
 }
 

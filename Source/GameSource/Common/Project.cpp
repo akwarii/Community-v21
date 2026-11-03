@@ -731,8 +731,8 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 #ifdef __WORLDSERVER
 	//sun: 12, // __RANGDA_0521
-	CRangdaController::Instance()->LoadScript( "Event/randomeventmonster.script" );
-	CTransformItemProperty::Instance()->LoadScript( "ItemData/transformitem.script" );
+	CRangdaController::Instance()->LoadScript();
+	CTransformItemProperty::Instance()->LoadScript();
 #endif // __WORLDSERVER
 
 #ifdef __WORLDSERVER
