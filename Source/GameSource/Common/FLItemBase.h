@@ -23,6 +23,9 @@ class FLItemBase
 
 		virtual	void	Empty();
 
+		// all data members to zero; memset over the object would also wipe the vtable pointer
+		void			ZeroFields();
+
 		int				GetCost() const;
 		void			SetExtra( int nExtra );
 		int				GetExtra() const;
@@ -61,6 +64,12 @@ class FLItemBase
 	private:
 		SERIALNUMBER	m_iSerialNumber;
 };
+
+inline void ZeroItems( FLItemBase* pItems, const size_t nCount )
+{
+	for( size_t i = 0; i < nCount; ++i )
+		pItems[ i ].ZeroFields();
+}
 
 extern BOOL IsUsableItem( FLItemBase* pItem );
 

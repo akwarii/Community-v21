@@ -437,7 +437,7 @@ void CWndReawakening::SendPacket_Start( )
 		}
 	}
 
-	if( -1 == nIndex )
+	if( static_cast< BYTE >( -1 ) == nIndex )
 	{
 		FLASSERT( 0 );
 		Reset( );

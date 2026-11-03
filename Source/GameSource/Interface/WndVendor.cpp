@@ -412,7 +412,7 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 		{
 
 			FLItemBase	apItem_VT[MAX_VENDITEM];		/// vendor and trader share pointer array
-			ZeroMemory( apItem_VT, sizeof( apItem_VT ) );
+			ZeroItems( apItem_VT, _countof( apItem_VT ) );
 
 				for( int i = 0; i < MAX_VENDITEM; i++ )
 				{
@@ -426,7 +426,7 @@ BOOL CWndVendor::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 				}
 
 				// Also clear the save buffer
-				memset(g_Neuz.m_aSavedInven, 0, sizeof(g_Neuz.m_aSavedInven));
+				ZeroItems( g_Neuz.m_aSavedInven, _countof( g_Neuz.m_aSavedInven ) );
 		}
 
 	}

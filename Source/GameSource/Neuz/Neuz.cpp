@@ -137,7 +137,7 @@ CNeuzApp::CNeuzApp()
 	m_hThread = INVALID_HANDLE_VALUE;
 	memset( m_apPlayer, 0, sizeof(m_apPlayer) );
 
-	memset( m_aSavedInven, 0, sizeof(m_aSavedInven) );	//sun: 11, Personal shop improvement
+	ZeroItems( m_aSavedInven, _countof( m_aSavedInven ) );	//sun: 11, Personal shop improvement
 
 	for(int i = 0; i < 6; i++) m_pMasterIcon[i] = NULL;
 	m_pHeroIcon = NULL;

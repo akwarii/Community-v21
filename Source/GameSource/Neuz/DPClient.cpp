@@ -12180,7 +12180,7 @@ void CDPClient::OnPVendorClose( OBJID objid, CAr & ar )
 		BOOL bReSetVendor = FALSE;
 		CString strVendorTitle;
 		FLItemBase	apItem_VT[MAX_VENDITEM];		/// vendor and trader share pointer array
-		ZeroMemory( apItem_VT, sizeof( apItem_VT ) );
+		ZeroItems( apItem_VT, _countof( apItem_VT ) );
 		if( pMover == g_pPlayer )
 		{
 			if( pMover->m_vtInfo.IsVendorOpen() )

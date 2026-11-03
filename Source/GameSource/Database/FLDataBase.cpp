@@ -188,7 +188,7 @@ void FLDBChild::PostQueryCommand( FLQueryCommand * pCommand )
 	if( pCommand == NULL )
 		return;
 
-	if( ::PostQueuedCompletionStatus( m_hIOCP, DB_QUERY, NULL, reinterpret_cast< LPOVERLAPPED >( pCommand ) ) == FALSE )
+	if( ::PostQueuedCompletionStatus( m_hIOCP, DB_QUERY, NULL, static_cast< LPOVERLAPPED >( pCommand ) ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ DATABASE INSTANCE NOT START OR SYSTEM ERROR : GetLastError(%d) ] " ), ::GetLastError() );
 		delete pCommand;
@@ -224,9 +224,9 @@ unsigned WINAPI FLDBChild::ThreadProc( void * pVoid )
 	{
 		DWORD dwBytesTransferred	= 0;
 		ULONG_PTR pCompletionKey	= 0;
-		FLQueryCommand * pQueryWrapper = NULL;
+		LPOVERLAPPED pOverlapped = NULL;
 
-		const BOOL bRet	= ::GetQueuedCompletionStatus( pDB->m_hIOCP, &dwBytesTransferred, &pCompletionKey, reinterpret_cast< OVERLAPPED ** >( &pQueryWrapper ), INFINITE );
+		const BOOL bRet	= ::GetQueuedCompletionStatus( pDB->m_hIOCP, &dwBytesTransferred, &pCompletionKey, &pOverlapped, INFINITE );
 		if( bRet == FALSE )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "GetQueuedCompletionStatus return FALSE. Error:[%d]" ), ::GetLastError() );
@@ -236,6 +236,7 @@ unsigned WINAPI FLDBChild::ThreadProc( void * pVoid )
 		if( dwBytesTransferred == DB_EXIT ) //End
 			break;
 
+		FLQueryCommand * pQueryWrapper = static_cast< FLQueryCommand * >( pOverlapped );	// the OVERLAPPED base is not at offset 0 (the class has a vtable)
 		if( pQueryWrapper == NULL )
 			continue;
 

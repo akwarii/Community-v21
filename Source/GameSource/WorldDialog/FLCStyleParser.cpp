@@ -162,7 +162,7 @@ bool			FLCStyleReader::GetToken( FLToken & out )
 
 			while( m_uCurser < m_uBufferSize )
 			{
-				if( m_pBuffer[ m_uCurser ] == '\n ')
+				if( m_pBuffer[ m_uCurser ] == '\n' )
 				{
 					FLERROR_LOG( PROGRAM_NAME, "[ file(%s) line(%u) : Newline character not allowed within a string. ]", m_szPath, m_uLine );
 					DEBUG_BREAK;

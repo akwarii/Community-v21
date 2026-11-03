@@ -5642,7 +5642,7 @@ BOOL	TextCmd_NpcOutPut( CScanner & scanner )
 				pCharacter->bOutput = TRUE;
 				pCharacter->m_dwWorldId = pUser->GetWorld()->GetID();
 				pCharacter->m_vPos = vPos;
-				memcpy ( lpChar, pCharacter, sizeof(CHARACTER) );
+				memcpy( static_cast< void* >( lpChar ), pCharacter, sizeof(CHARACTER) );	// shallow copy on purpose: CHARACTER cannot be assigned
 
 			}
 		}

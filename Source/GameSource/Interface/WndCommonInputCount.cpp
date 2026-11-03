@@ -214,7 +214,7 @@ bool CWndCommonInputCount::ProcessChildNotifyFromPrivateBank()
 	if( false == IsValidShortCutInfo() )
 		return false;
 
-	if( -1 == m_bySlot )
+	if( static_cast< BYTE >( -1 ) == m_bySlot )
 		FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[Generic Quantity Input Window] Slot index info is invalid.") );
 
 	if( APP_COMMON_BANK != m_stShortcut.m_pFromWnd->GetFrameWnd()->GetWndId() )

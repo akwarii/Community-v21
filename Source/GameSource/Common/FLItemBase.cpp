@@ -63,6 +63,21 @@ void FLItemBase::Deserialize( CAr & ar )
 	ar.ReadString( m_szItemText, _countof( m_szItemText ) );
 }
 
+void FLItemBase::ZeroFields()
+{
+	m_dwObjId			= 0;
+	m_dwObjIndex		= 0;
+	m_dwItemId			= 0;
+	m_nExtra			= 0;
+	memset( m_szItemText, 0, sizeof( m_szItemText ) );
+	m_nCost				= 0;
+	m_iSerialNumber		= 0;
+#ifdef __CLIENT
+	m_pTexture			= NULL;
+	m_bControlForbidden	= FALSE;
+#endif // __CLIENT
+}
+
 void	FLItemBase::Init()
 {
 	m_szItemText[0]		= '\0';

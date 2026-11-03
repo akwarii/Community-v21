@@ -2432,7 +2432,7 @@ void CDPCacheSrvr::OnCastVote( CAr & ar, DPID /*dpidCache*/, DPID dpidUser, u_lo
 			return;
 
 		GUILD_VOTE_SELECT& select = pVote->GetVoteSelect( cbSelection );
-		if( select.szString == '\0' )				// Empty string cannot be voted
+		if( select.szString[ 0 ] == '\0' )				// Empty string cannot be voted
 			return;
 
 		g_dpDatabaseClient.SendCastVote( idVote, cbSelection );

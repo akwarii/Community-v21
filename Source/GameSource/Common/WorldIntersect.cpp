@@ -1268,7 +1268,7 @@ FLOAT CWorld::ProcessUnderCollision( D3DXVECTOR3 *pOut, CObj **pObjColl, const D
 	BOOL b = IsTouchRayTri( &pTri[0], &pTri[1], &pTri[2], &vPos, &vDir, &fDist );
 	vIntersect.x = vx;
 	vIntersect.z = vz;
-	vIntersect.y = (vPos.y + fDist * vDir.y); + 0.01f;		// Intersection of the vertical ray and floor triangle - this is also used as height.
+	vIntersect.y = (vPos.y + fDist * vDir.y) + 0.01f;		// Intersection of the vertical ray and floor triangle - this is also used as height.
 
 
 	v2.x = v2.z = 0;	v2.y = -1.0f;	// This must be a unit vector.

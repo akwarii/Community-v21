@@ -4042,8 +4042,7 @@ BOOL FLPackItemProp::AddItem( const DWORD dwPackItemID, const DWORD dwItemID, co
 	PackItemMap::iterator it= m_mapPackItem.find( dwPackItemID );
 	if( it == m_mapPackItem.end() )
 	{
-		pElem				= new _T_ELEM;
-		::ZeroMemory( pElem, sizeof( _T_ELEM ) );
+		pElem				= new _T_ELEM();
 		if( m_mapPackItem.insert( PackItemMap::value_type( dwPackItemID, pElem ) ).second == false )
 		{
 			FLERROR_LOG( PROGRAM_NAME, "[ FLPackItemPropProp::AddItem ][ fail - insert(%u) ]", dwPackItemID );

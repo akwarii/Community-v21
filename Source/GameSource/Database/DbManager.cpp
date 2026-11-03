@@ -3685,7 +3685,6 @@ void CDbManager::WarEnd( CQuery* pQuery, CQuery* pQueryLog, LPDB_OVERLAPPED_PLUS
 	qi.nLevel = nGetPointAcpt;
 	qi.nGuildLv = 0;
 	qi.nGuildPxp = 0;
-	qi.pszState = (char*)wqi.iState;
 	qi.nItem = idWar;
 	qi.pszTime = GuildWarStartTime;
 	qi.pszState = szState[1];

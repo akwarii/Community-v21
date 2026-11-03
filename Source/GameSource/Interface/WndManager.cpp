@@ -939,7 +939,7 @@ void CWndMgr::OpenField()
 {
 	m_bAutoRun = FALSE;
 
-	memset(g_Neuz.m_aSavedInven, 0, sizeof(g_Neuz.m_aSavedInven));
+	ZeroItems( g_Neuz.m_aSavedInven, _countof( g_Neuz.m_aSavedInven ) );
 	memset( g_bSlotSwitchAboutEquipItem, FALSE, sizeof( g_bSlotSwitchAboutEquipItem ) );
 
 	g_WndMng.SetWarningCounter( 0 );
