@@ -1,0 +1,15 @@
+# Guild quests: the battle area, the monsters that appear and the quest log text of each state (0 start, 1 in progress, 14 done).
+
+[[quest]]
+id = "QUEST_WARMON_LV1"
+title = "Clockworks Appears"
+level = 70
+world = "WI_WORLD_MADRIGAL"
+region = [3787, 4064, 4000, 3843]
+wormon = "MI_CLOCKWORK1"
+position = [3892.785, 78.038, 3960.506]
+states = [
+	{ state = 0, desc = "Quest start" },
+	{ state = 1, desc = "Quest in progress (monster hunt failed)" },
+	{ state = 14, desc = "Quest complete (monster hunt succeeded)" },
+]

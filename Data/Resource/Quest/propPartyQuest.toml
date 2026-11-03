@@ -1,0 +1,87 @@
+# Party quests: the battle area, the monsters that appear and the quest log text of each state (0 start, 1 in progress, 14 done).
+
+[[quest]]
+id = "QUEST_BOSS_LV1"
+title = "Big Muscle Appears"
+level = 25
+world = 210
+world_key = "boss1"
+region = [0, 500, 500, 0]
+monsters = [
+	{ id = "MI_BIGMUSCLE", x = 267.8, y = 100, z = 338 },
+	{ id = "MI_ANTTURTLE", x = 256, y = 100, z = 216 },
+	{ id = "MI_ANTTURTLE", x = 251, y = 100, z = 219 },
+	{ id = "MI_ANTTURTLE", x = 267, y = 100, z = 221 },
+	{ id = "MI_ANTTURTLE", x = 263, y = 100, z = 241 },
+	{ id = "MI_ANTTURTLE", x = 263, y = 100, z = 257 },
+	{ id = "MI_ANTTURTLE", x = 257, y = 100, z = 259 },
+	{ id = "MI_ANTTURTLE", x = 273, y = 100, z = 259 },
+]
+states = [
+	{ state = 0, desc = "Quest start" },
+	{ state = 1, desc = "Quest in progress (monster hunt failed)" },
+	{ state = 14, desc = "Quest complete (monster hunt succeeded)" },
+]
+
+[[quest]]
+id = "QUEST_BOSS_LV2"
+title = "Krrr Appears"
+level = 35
+world = 220
+world_key = "boss2"
+region = [0, 500, 500, 0]
+monsters = [
+	{ id = "MI_KRRR", x = 270.2, y = 100, z = 311 },
+	{ id = "MI_HAMMERKICK", x = 242, y = 100, z = 207 },
+	{ id = "MI_HAMMERKICK", x = 245, y = 100, z = 211 },
+	{ id = "MI_HAMMERKICK", x = 242, y = 100, z = 212 },
+	{ id = "MI_HAMMERKICK", x = 302, y = 100, z = 214 },
+	{ id = "MI_HAMMERKICK", x = 298, y = 100, z = 210 },
+	{ id = "MI_HAMMERKICK", x = 302, y = 100, z = 208 },
+	{ id = "MI_HAMMERKICK", x = 270, y = 100, z = 231 },
+	{ id = "MI_HAMMERKICK", x = 277, y = 100, z = 230 },
+	{ id = "MI_HAMMERKICK", x = 263, y = 100, z = 230 },
+]
+states = [
+	{ state = 0, desc = "Quest start" },
+	{ state = 1, desc = "Quest in progress (monster hunt failed)" },
+	{ state = 14, desc = "Quest complete (monster hunt succeeded)" },
+]
+
+[[quest]]
+id = "QUEST_BOSS_LV3"
+title = "Mushmoot Appears"
+level = 45
+world = 230
+world_key = "boss3"
+region = [0, 500, 500, 0]
+monsters = [
+	{ id = "MI_MUSHMOOT", x = 333.7, y = 100, z = 312.6 },
+	{ id = "MI_LEYENA4", x = 131, y = 131, z = 222 },
+	{ id = "MI_LEYENA3", x = 131, y = 131, z = 222 },
+	{ id = "MI_LEYENA4", x = 131, y = 129, z = 280 },
+	{ id = "MI_LEYENA3", x = 131, y = 129, z = 280 },
+	{ id = "MI_LEYENA3", x = 198, y = 143, z = 151 },
+	{ id = "MI_DRILLER4", x = 198, y = 143, z = 151 },
+]
+states = [
+	{ state = 0, desc = "Quest start" },
+	{ state = 1, desc = "Quest in progress (monster hunt failed)" },
+	{ state = 14, desc = "Quest complete (monster hunt succeeded)" },
+]
+
+[[quest]]
+id = "QUEST_IBLBOSS"
+title = "Evilness Appears"
+level = 70
+world = 205
+world_key = "IBLBOSS"
+region = [399, 499, 511, 413]
+monsters = [
+	{ id = "MI_IBLLINESS", x = 466, y = 2, z = 464 },
+]
+states = [
+	{ state = 0, desc = "Quest start" },
+	{ state = 1, desc = "Quest in progress (monster hunt failed)" },
+	{ state = 14, desc = "Quest complete (monster hunt succeeded)" },
+]

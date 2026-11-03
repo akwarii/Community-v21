@@ -622,8 +622,8 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 
 	LoadConstant( "Constant.toml" );
-	LoadPropGuildQuest( "Quest/propGuildQuest.script" );
-	LoadPropPartyQuest( "Quest/propPartyQuest.script" );
+	LoadPropGuildQuest( "Quest/propGuildQuest.toml" );
+	LoadPropPartyQuest( "Quest/propPartyQuest.toml" );
 
 	if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
 		LoadDropEvent( "DropItem/propDropEvent.script" );
@@ -1167,86 +1167,53 @@ BOOL CProject::LoadPropGuildQuest( LPCTSTR lpszFilename )
 #ifdef __WORLDSERVER
 	CGuildQuestProcessor* pProcessor	= CGuildQuestProcessor::GetInstance();
 #endif	// __WORLDSERVER
-	CScript s;
-	if( s.Load( lpszFilename ) == FALSE )
+	FLToml kToml;
+	if( kToml.Load( lpszFilename ) == false )
 		return FALSE;
-	GUILDQUESTPROP prop;
 
-	int nQuestId	= s.GetNumber();	// id
-
-	while( s.tok != FINISHED )
+	for( const FLTomlTable& kQuest : kToml.Tables( "quest" ) )
 	{
+		const int nQuestId	= kQuest.Symbol( "id", 0, "QUEST_" );
+		GUILDQUESTPROP prop;
 		ZeroMemory( &prop, sizeof(prop) );
 
-		s.GetToken();
-		while( s.Token[0] != '}' )
+		FLStrcpy( prop.szTitle, _countof( prop.szTitle ), kQuest.String( "title" ).c_str() );
+		prop.nLevel		= kQuest.Int( "level" );
+		prop.dwWormon	= kQuest.Symbol( "wormon", 0, "MI_" );
+		prop.dwWorldId	= kQuest.Symbol( "world", 0, "WI_" );
+		const std::vector< float > vecPos	= kQuest.Floats( "position" );		// the monster spawn position x, y, z
+		if( vecPos.size() == 3 )
 		{
-			if( s.Token == "Title" )
-			{
-				s.GetToken();	// =
-				s.GetToken();
-				FLStrcpy( prop.szTitle, _countof( prop.szTitle ), s.Token );
-			}
-			else if( s.Token == "Level" )
-			{
-				s.GetToken();	// =
-				prop.nLevel		= s.GetNumber();
-			}
-			else if( s.Token == "Wormon" )
-			{
-				s.GetToken();	// =
-				prop.dwWormon	= s.GetNumber();
-			}
-			else if( s.Token == "World" )
-			{
-				s.GetToken();	// =
-				prop.dwWorldId	= s.GetNumber();
-			}
-			else if( s.Token == "Position" )
-			{
-				s.GetToken();	// =
-				prop.vPos.x		= s.GetFloat();
-				s.GetToken();	// ,
-				prop.vPos.y		= s.GetFloat();
-				s.GetToken();	// ,
-				prop.vPos.z		= s.GetFloat();
-			}
-			else if( s.Token == "Region" )
-			{
-				s.GetToken();	// =
-				prop.x1	= s.GetNumber();
-				s.GetToken();	// ,
-				prop.y1	= s.GetNumber();
-				s.GetToken();	// ,
-				prop.x2	= s.GetNumber();
-				s.GetToken();	// ,
-				prop.y2	= s.GetNumber();
+			prop.vPos.x		= vecPos[ 0 ];
+			prop.vPos.y		= vecPos[ 1 ];
+			prop.vPos.z		= vecPos[ 2 ];
+		}
+		const std::vector< int > vecRegion	= kQuest.Ints( "region" );			// the battle area left, top, right, bottom
+		if( vecRegion.size() == 4 )
+		{
+			prop.x1	= vecRegion[ 0 ];
+			prop.y1	= vecRegion[ 1 ];
+			prop.x2	= vecRegion[ 2 ];
+			prop.y2	= vecRegion[ 3 ];
 #ifdef __WORLDSERVER
-				pProcessor->AddQuestRect( nQuestId, prop.x1, prop.y1, prop.x2, prop.y2 );
+			pProcessor->AddQuestRect( nQuestId, prop.x1, prop.y1, prop.x2, prop.y2 );
 #endif	// __WORLDSERVER
-			}
-			else if( s.Token == "State" )
+		}
+		for( const FLTomlTable& kState : kQuest.Tables( "states" ) )
+		{
+			const int nState	= kState.Int( "state" );
+			if( nState < 0 || nState >= MAX_GUILD_QUEST_STATE )
 			{
-				int nState	= s.GetNumber();
-				s.GetToken();	// key or anything
-				while( s.Token[0] != '}' )
-				{
-					if( s.Token == "desc" )
-					{
-						s.GetToken();	// =
-						s.GetToken();
-						FLStrcpy( prop.szDesc[nState], _countof( prop.szDesc[nState] ), s.Token );
-					}
-					s.GetToken();	// key or anything
-				}
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s: quest %s state %d is out of range (0~%d)" ), lpszFilename, kQuest.String( "id" ).c_str(), nState, MAX_GUILD_QUEST_STATE - 1 );
+				continue;
 			}
-			s.GetToken();
+			FLStrcpy( prop.szDesc[ nState ], _countof( prop.szDesc[ nState ] ), kState.String( "desc" ).c_str() );
 		}
 		m_aPropGuildQuest.SetAt( nQuestId, &prop );
-		nQuestId	= s.GetNumber();	// id
 	}
+	kToml.ReportUnused();
 	m_aPropGuildQuest.Optimize();
-	return TRUE;
+	return kToml.Ok() ? TRUE : FALSE;
 }
 
 BOOL CProject::LoadPropPartyQuest( LPCTSTR lpszFilename )
@@ -1254,107 +1221,53 @@ BOOL CProject::LoadPropPartyQuest( LPCTSTR lpszFilename )
 #ifdef __WORLDSERVER
 	CPartyQuestProcessor* pProcessor	= CPartyQuestProcessor::GetInstance();
 #endif	// __WORLDSERVER
-	CScript s;
-	if( s.Load( lpszFilename ) == FALSE )
+	FLToml kToml;
+	if( kToml.Load( lpszFilename ) == false )
 		return FALSE;
-	//	PARTYQUESTPROP prop;
 
-	int nQuestId	= s.GetNumber();	// id
-
-	while( s.tok != FINISHED )
+	for( const FLTomlTable& kQuest : kToml.Tables( "quest" ) )
 	{
+		const int nQuestId	= kQuest.Symbol( "id", 0, "QUEST_" );
 		PARTYQUESTPROP prop;
 
-		s.GetToken();
-		while( s.Token[0] != '}' )
+		FLStrcpy( prop.szTitle, _countof( prop.szTitle ), kQuest.String( "title" ).c_str() );
+		prop.nLevel		= kQuest.Int( "level" );
+		prop.dwWorldId	= kQuest.Symbol( "world", 0, "WI_" );
+		FLStrcpy( prop.szWorldKey, _countof( prop.szWorldKey ), kQuest.String( "world_key" ).c_str() );
+		for( const FLTomlTable& kMonster : kQuest.Tables( "monsters" ) )
 		{
-			if( s.Token == "Title" )
-			{
-				s.GetToken();	// =
-				s.GetToken();
-				FLStrcpy( prop.szTitle, _countof( prop.szTitle ), s.Token );
-			}
-			else if( s.Token == "Level" )
-			{
-				s.GetToken();	// =
-				prop.nLevel		= s.GetNumber();
-			}
-			else if( s.Token == "Wormon" )
-			{
-				prop.vecWormon.clear();
-				int nErrCnt = 0;
-				//
-				s.GetToken();
-				while( s.Token[0] != '}' )
-				{
-					WORMON WorMon = { 0 };
-					nErrCnt++;
-
-					WorMon.dwWormon = s.GetNumber();
-					s.GetToken();	// ,
-					WorMon.vPos.x   = s.GetFloat();
-					s.GetToken();	// ,
-					WorMon.vPos.y   = s.GetFloat();
-					s.GetToken();	// ,
-					WorMon.vPos.z   = s.GetFloat();
-					s.GetToken();	// ,
-
-					prop.vecWormon.push_back( WorMon );
-
-					if( nErrCnt > 1000 )
-					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "Quest/propPartyQuest.script = %s Error" ), prop.szTitle );
-						return FALSE;
-					}
-				}
-			}
-			else if( s.Token == "World" )
-			{
-				s.GetToken();	// =
-				prop.dwWorldId	= s.GetNumber();
-			}
-			else if( s.Token == "WorldKey" )
-			{
-				s.GetToken();	// =
-				s.GetToken();
-				FLStrcpy( prop.szWorldKey, _countof( prop.szWorldKey ), s.Token );
-			}
-			else if( s.Token == "Region" )
-			{
-				s.GetToken();	// =
-				prop.x1	= s.GetNumber();
-				s.GetToken();	// ,
-				prop.y1	= s.GetNumber();
-				s.GetToken();	// ,
-				prop.x2	= s.GetNumber();
-				s.GetToken();	// ,
-				prop.y2	= s.GetNumber();
-#ifdef __WORLDSERVER
-				pProcessor->AddQuestRect( nQuestId, prop.dwWorldId, prop.x1, prop.y1, prop.x2, prop.y2 );
-#endif	// __WORLDSERVER
-			}
-			else if( s.Token == "State" )
-			{
-				int nState	= s.GetNumber();
-				s.GetToken();	// key or anything
-				while( s.Token[0] != '}' )
-				{
-					if( s.Token == "desc" )
-					{
-						s.GetToken();	// =
-						s.GetToken();
-						FLStrcpy( prop.szDesc[nState], _countof( prop.szDesc[nState] ), s.Token );
-					}
-					s.GetToken();	// key or anything
-				}
-			}
-			s.GetToken();
+			WORMON WorMon = { 0 };
+			WorMon.dwWormon	= kMonster.Symbol( "id", 0, "MI_" );
+			WorMon.vPos.x	= kMonster.Float( "x" );
+			WorMon.vPos.y	= kMonster.Float( "y" );
+			WorMon.vPos.z	= kMonster.Float( "z" );
+			prop.vecWormon.push_back( WorMon );
 		}
-		bool bResult = m_propPartyQuest.insert( std::map<int, PARTYQUESTPROP>::value_type( nQuestId, prop) ).second;
-		UNREFERENCED_PARAMETER( bResult );
-		nQuestId	= s.GetNumber();	// id
+		const std::vector< int > vecRegion	= kQuest.Ints( "region" );			// the battle area left, top, right, bottom
+		if( vecRegion.size() == 4 )
+		{
+			prop.x1	= vecRegion[ 0 ];
+			prop.y1	= vecRegion[ 1 ];
+			prop.x2	= vecRegion[ 2 ];
+			prop.y2	= vecRegion[ 3 ];
+#ifdef __WORLDSERVER
+			pProcessor->AddQuestRect( nQuestId, prop.dwWorldId, prop.x1, prop.y1, prop.x2, prop.y2 );
+#endif	// __WORLDSERVER
+		}
+		for( const FLTomlTable& kState : kQuest.Tables( "states" ) )
+		{
+			const int nState	= kState.Int( "state" );
+			if( nState < 0 || nState >= MAX_PARTY_QUEST_STATE )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s: quest %s state %d is out of range (0~%d)" ), lpszFilename, kQuest.String( "id" ).c_str(), nState, MAX_PARTY_QUEST_STATE - 1 );
+				continue;
+			}
+			FLStrcpy( prop.szDesc[ nState ], _countof( prop.szDesc[ nState ] ), kState.String( "desc" ).c_str() );
+		}
+		m_propPartyQuest.insert( std::map<int, PARTYQUESTPROP>::value_type( nQuestId, prop ) );
 	}
-	return TRUE;
+	kToml.ReportUnused();
+	return kToml.Ok() ? TRUE : FALSE;
 }
 
 
