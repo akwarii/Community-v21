@@ -1077,6 +1077,7 @@ public:
 //!	BOOL			LoadPropKarma( LPCTSTR lpszFileName );
 
 	BOOL			LoadPropQuest( LPCTSTR szFileName, BOOL bOptimize = TRUE );
+	BOOL			LoadPropQuestTexts();
 	BOOL			LoadPropGuildQuest( LPCTSTR szFilename );
 	BOOL			LoadPropPartyQuest( LPCTSTR szFilename );
 	BOOL			LoadDropEvent( LPCTSTR lpszFileName );

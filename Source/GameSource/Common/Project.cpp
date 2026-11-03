@@ -609,6 +609,8 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		}
 	} while(scanner.tok!=FINISHED);
 
+	LoadPropQuestTexts();
+
 
 	LoadMotionProp( "Character/propMotion.csv" );
 	LoadPropMoverEx( "Mover/propMoverEx.csv" );
@@ -2318,23 +2320,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				//////////////////////////
 				else if( script.Token == "SetDialog" )
 				{
-					script.GetToken(); // (
-					int nNum = script.GetNumber();
-					script.GetToken(); // ,
-					CString string = GetLangScript( script );
-#if defined( __WORLDSERVER )
-					if( nNum >= 0 && nNum < 32 )
-					{
-						if( propQuest.m_apQuestDialog[ nNum ] != NULL )
-						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATE QUEST DIALOG NUMBER (%s)(%s)(%d) ]" ), propQuest.m_szTitle, propQuest.m_apQuestDialog[ nNum ], nNum );
-							SAFE_DELETE_ARRAY( propQuest.m_apQuestDialog[ nNum ] );
-						}
-
-						propQuest.m_apQuestDialog[ nNum ] = new CHAR[ string.GetLength() + 1 ];
-						FLStrcpy( propQuest.m_apQuestDialog[ nNum ], string.GetLength() + 1, string );
-					}
-#endif // __WORLDSERVER
+					FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetDialog is not read here any more: the lines are in Quest/questDialog.csv" ), lpszFileName, script.GetLineNum() );
 				}
 				if( script.Token == "SetPatrolZoneName" )
 				{
@@ -2432,25 +2418,9 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 								pMoverProp->m_QuestItemGenerator.AddTail( qi );	// copy
 							}
 						}
-						else if( script.Token == "SetDesc" )
+						else if( script.Token == "SetDesc" || script.Token == "SetCond" || script.Token == "SetStatus" )
 						{
-							script.GetToken(); // (
-							CString string = GetLangScript( script );
-							if( string.GetLength() < 512 ) // 255 because of null
-								FLStrcpy( pQuestState->m_szDesc, _countof( pQuestState->m_szDesc ), string );
-							else
-								FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetDesc length exceeded in LoadPropQuest" ), lpszFileName, script.GetLineNum() );
-
-						}
-						else if( script.Token == "SetCond" )
-						{
-							script.GetToken(); // (
-							CString string = GetLangScript( script );
-						}
-						else if( script.Token == "SetStatus" )
-						{
-							script.GetToken(); // (
-							CString string = GetLangScript( script );
+							FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) %s is not read here any more: the state texts are in Quest/questState.csv" ), lpszFileName, script.GetLineNum(), (const char*)script.Token );
 						}
 						script.GetToken(); // key or anything
 					}
@@ -2556,6 +2526,74 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 	if( bOptimize )
 		m_aPropQuest.Optimize();
 
+	return TRUE;
+}
+
+// Dialog lines (world server only) and state descriptions of every quest; the quests themselves come from the propQuest scripts.
+BOOL CProject::LoadPropQuestTexts()
+{
+#ifdef __WORLDSERVER
+	FLTable kDialog;
+	if( kDialog.Load( "Quest/questDialog.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "slot", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "text", FLColumn::STRING, FLColumn::REQUIRED } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kDialog )
+	{
+		QuestProp* pQuest	= m_aPropQuest.GetAt( kRow.Symbol( "quest" ) );
+		if( pQuest == NULL )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Quest/questDialog.csv row %d: the quest %s does not exist ]" ), (int)kRow.Index() + 1, kRow.String( "quest" ).c_str() );
+			continue;
+		}
+		const int nNum	= kRow.Symbol( "slot" );
+		CString string	= kRow.Text( "text" ).c_str();
+		if( string.IsEmpty() )
+			string	= " ";
+		if( nNum >= 0 && nNum < 32 )
+		{
+			if( pQuest->m_apQuestDialog[ nNum ] != NULL )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATE QUEST DIALOG NUMBER (%s)(%s)(%d) ]" ), pQuest->m_szTitle, pQuest->m_apQuestDialog[ nNum ], nNum );
+				SAFE_DELETE_ARRAY( pQuest->m_apQuestDialog[ nNum ] );
+			}
+			pQuest->m_apQuestDialog[ nNum ]	= new CHAR[ string.GetLength() + 1 ];
+			FLStrcpy( pQuest->m_apQuestDialog[ nNum ], string.GetLength() + 1, string );
+		}
+	}
+#endif	// __WORLDSERVER
+
+	FLTable kState;
+	if( kState.Load( "Quest/questState.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "state", FLColumn::INT, FLColumn::REQUIRED }, { "desc", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kState )
+	{
+		QuestProp* pQuest	= m_aPropQuest.GetAt( kRow.Symbol( "quest" ) );
+		if( pQuest == NULL )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Quest/questState.csv row %d: the quest %s does not exist ]" ), (int)kRow.Index() + 1, kRow.String( "quest" ).c_str() );
+			continue;
+		}
+		const int nState	= kRow.Int( "state" );
+		if( nState < 0 || nState >= _countof( pQuest->m_questState ) )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Quest/questState.csv row %d: state %d is out of range (0~%d) ]" ), (int)kRow.Index() + 1, nState, (int)_countof( pQuest->m_questState ) - 1 );
+			continue;
+		}
+		if( pQuest->m_questState[ nState ] == NULL )
+		{
+			pQuest->m_questState[ nState ]	= new QuestState;
+			pQuest->m_questState[ nState ]->m_szDesc[ 0 ]	= 0;
+		}
+		if( kRow.IsSet( "desc" ) )
+		{
+			CString string	= kRow.Text( "desc" ).c_str();
+			if( string.IsEmpty() )
+				string	= " ";
+			if( string.GetLength() < 512 )
+				FLStrcpy( pQuest->m_questState[ nState ]->m_szDesc, _countof( pQuest->m_questState[ nState ]->m_szDesc ), string );
+			else
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Quest/questState.csv row %d: the text is too long (SetDesc length exceeded) ]" ), (int)kRow.Index() + 1 );
+		}
+	}
 	return TRUE;
 }
 

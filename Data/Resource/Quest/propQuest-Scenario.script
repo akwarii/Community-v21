@@ -2,15 +2,12 @@
 //There is a conflict in the Unicode part.
 //Please use Notepad.
 
-
-
 995
 {
 	SetTitle
 	(
 		IDS_PROPQUEST_SCENARIO_INC_000000
 	);
-
 
 }
 
@@ -110,8 +107,6 @@
 	}
 }
 
-
-
 7000 // In Search of a New Continent
 {
 	SetTitle
@@ -171,7 +166,6 @@
 		SetHeadQuest( 6012 );
 	}
 }
-
 
 7005 // Clown War
 {
@@ -305,7 +299,6 @@
 	}
 }
 
-
 7016
 {
 	SetTitle
@@ -318,8 +311,6 @@
 	}
 }
 
-
-
 7017 // Hello, New Humanity
 {
 	SetTitle
@@ -331,7 +322,6 @@
 		SetHeadQuest( 7016 );
 	}
 }
-
 
 7018 // The Unfinished Adventure
 {
@@ -429,11 +419,6 @@
 	}
 }
 
-
-
-
-
-
 QUEST_SCENARIO1
 {
 	SetTitle
@@ -455,79 +440,6 @@ QUEST_SCENARIO1
 		SetHeadQuest( 7002 );
 	}
 
-	SetDialog
-	(
-		0,
-		IDS_PROPQUEST_SCENARIO_INC_000002
-	);
-	SetDialog
-	(
-		1,
-		IDS_PROPQUEST_SCENARIO_INC_000003
-	);
-	SetDialog
-	(
-		2,
-		IDS_PROPQUEST_SCENARIO_INC_000004
-	);
-	SetDialog
-	(
-		3,
-		IDS_PROPQUEST_SCENARIO_INC_000005
-	);
-	SetDialog
-	(
-		4,
-		IDS_PROPQUEST_SCENARIO_INC_000006
-	);
-	SetDialog
-	(
-		5,
-		IDS_PROPQUEST_SCENARIO_INC_000007
-	);
-	SetDialog
-	(
-		6,
-		IDS_PROPQUEST_SCENARIO_INC_000008
-	);
-	SetDialog
-	(
-		7,
-		IDS_PROPQUEST_SCENARIO_INC_000009
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000010
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000011
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000012
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000013
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000014
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000015
-		);
-	}
 }
 
 QUEST_SCENARIO1_1
@@ -551,101 +463,10 @@ QUEST_SCENARIO1_1
 		SetHeadQuest( 7002 );
 	}
 
-	SetDialog
-	(
-		0,
-		IDS_PROPQUEST_SCENARIO_INC_000017
-	);
-	SetDialog
-	(
-		1,
-		IDS_PROPQUEST_SCENARIO_INC_000018
-	);
-	SetDialog
-	(
-		2,
-		IDS_PROPQUEST_SCENARIO_INC_000019
-	);
-	SetDialog
-	(
-		3,
-		IDS_PROPQUEST_SCENARIO_INC_000020
-	);
-	SetDialog
-	(
-		4,
-		IDS_PROPQUEST_SCENARIO_INC_000021
-	);
-	SetDialog
-	(
-		5,
-		IDS_PROPQUEST_SCENARIO_INC_000022
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000023
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000024
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000025
-		);
-	}
 	state 1
 	{
 		QuestItem(MI_FEFERN3, II_SYS_SYS_QUE_TARINROOT, 2000000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000026
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000027
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000028
-		);
-	}
-	state 13
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000029
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000030
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000031
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000032
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000033
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000034
-		);
 	}
 }
 
@@ -670,127 +491,15 @@ QUEST_SCENARIO1_2
 		SetHeadQuest( 7002 );
 	}
 
-	SetDialog
-	(
-		0,
-		IDS_PROPQUEST_SCENARIO_INC_000036
-	);
-	SetDialog
-	(
-		1,
-		IDS_PROPQUEST_SCENARIO_INC_000037
-	);
-	SetDialog
-	(
-		2,
-		IDS_PROPQUEST_SCENARIO_INC_000038
-	);
-	SetDialog
-	(
-		3,
-		IDS_PROPQUEST_SCENARIO_INC_000039
-	);
-	SetDialog
-	(
-		4,
-		IDS_PROPQUEST_SCENARIO_INC_000040
-	);
-	SetDialog
-	(
-		5,
-		IDS_PROPQUEST_SCENARIO_INC_000041
-	);
-	SetDialog
-	(
-		6,
-		IDS_PROPQUEST_SCENARIO_INC_000042
-	);
-	SetDialog
-	(
-		7,
-		IDS_PROPQUEST_SCENARIO_INC_000043
-	);
-	SetDialog
-	(
-		8,
-		IDS_PROPQUEST_SCENARIO_INC_000044
-	);
-	SetDialog
-	(
-		9,
-		IDS_PROPQUEST_SCENARIO_INC_000045
-	);
-	SetDialog
-	(
-		10,
-		IDS_PROPQUEST_SCENARIO_INC_000046
-	);
-
 	state 0
 	{
 		QuestItem(MI_NYANGNYANG2, II_SYS_SYS_QUE_SHININGST, 2000000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000047
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000048
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000049
-		);
-	}
-	state 3
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000050
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000051
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000052
-		);
 	}
 	state 7
 	{
 		QuestItem(MI_NYANGNYANG3, II_SYS_SYS_QUE_RATTOOTH, 2000000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000053
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000054
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000055
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000056
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000057
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000058
-		);
 	}
 }
 
@@ -814,142 +523,10 @@ QUEST_SCENARIO1_3
 		SetHeadQuest( 7002 );
 	}
 
-	SetDialog
-	(
-		0,
-		IDS_PROPQUEST_SCENARIO_INC_000060
-	);
-	SetDialog
-	(
-		1,
-		IDS_PROPQUEST_SCENARIO_INC_000061
-	);
-	SetDialog
-	(
-		2,
-		IDS_PROPQUEST_SCENARIO_INC_000062
-	);
-	SetDialog
-	(
-		3,
-		IDS_PROPQUEST_SCENARIO_INC_000063
-	);
-	SetDialog
-	(
-		4,
-		IDS_PROPQUEST_SCENARIO_INC_000064
-	);
-	SetDialog
-	(
-		5,
-		IDS_PROPQUEST_SCENARIO_INC_000065
-	);
-	SetDialog
-	(
-		6,
-		IDS_PROPQUEST_SCENARIO_INC_000066
-	);
-	SetDialog
-	(
-		7,
-		IDS_PROPQUEST_SCENARIO_INC_000067
-	);
-	SetDialog
-	(
-		8,
-		IDS_PROPQUEST_SCENARIO_INC_000068
-	);
-	SetDialog
-	(
-		9,
-		IDS_PROPQUEST_SCENARIO_INC_000069
-	);
-	SetDialog
-	(
-		10,
-		IDS_PROPQUEST_SCENARIO_INC_000070
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000071
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000072
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000073
-		);
-	}
-	state 1
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000074
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000075
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000076
-		);
-	}
 	state 3
 	{
 		QuestItem(MI_WAGSAAC3, II_SYS_SYS_QUE_BIGBLUE, 1500000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000077
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000078
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000079
-		);
-	}
-	state 7
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000080
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000081
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000082
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000083
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000084
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000085
-		);
 	}
 }
 
@@ -959,7 +536,6 @@ QUEST_SCENARIO1_3
 	(
 		IDS_PROPQUEST_SCENARIO_INC_000086
 	);
-
 
 }
 
@@ -985,103 +561,6 @@ QUEST_SCENARIO2
 		SetHeadQuest( 7003 );
 	}
 
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000088
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000089
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000090
-		);
-	}
-	state 1
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000091
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000092
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000093
-		);
-	}
-	state 2
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000094
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000095
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000096
-		);
-	}
-	state 3
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000097
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000098
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000099
-		);
-	}
-	state 4
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000100
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000101
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000102
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000103
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000104
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000105
-		);
-	}
 }
 
 997
@@ -1090,7 +569,6 @@ QUEST_SCENARIO2
 	(
 		IDS_PROPQUEST_SCENARIO_INC_000106
 	);
-
 
 }
 
@@ -1115,248 +593,6 @@ QUEST_SCENARIO3
 		SetHeadQuest( 7004 );
 	}
 
-	SetDialog
-	(
-		0,
-		IDS_PROPQUEST_SCENARIO_INC_000108
-	);
-	SetDialog
-	(
-		1,
-		IDS_PROPQUEST_SCENARIO_INC_000109
-	);
-	SetDialog
-	(
-		2,
-		IDS_PROPQUEST_SCENARIO_INC_000110
-	);
-	SetDialog
-	(
-		3,
-		IDS_PROPQUEST_SCENARIO_INC_000111
-	);
-	SetDialog
-	(
-		4,
-		IDS_PROPQUEST_SCENARIO_INC_000112
-	);
-	SetDialog
-	(
-		5,
-		IDS_PROPQUEST_SCENARIO_INC_000113
-	);
-	SetDialog
-	(
-		6,
-		IDS_PROPQUEST_SCENARIO_INC_000114
-	);
-	SetDialog
-	(
-		7,
-		IDS_PROPQUEST_SCENARIO_INC_000115
-	);
-	SetDialog
-	(
-		8,
-		IDS_PROPQUEST_SCENARIO_INC_000116
-	);
-	SetDialog
-	(
-		9,
-		IDS_PROPQUEST_SCENARIO_INC_000117
-	);
-	SetDialog
-	(
-		10,
-		IDS_PROPQUEST_SCENARIO_INC_000118
-	);
-	SetDialog
-	(
-		11,
-		IDS_PROPQUEST_SCENARIO_INC_000119
-	);
-	SetDialog
-	(
-		12,
-		IDS_PROPQUEST_SCENARIO_INC_000120
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000121
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000122
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000123
-		);
-	}
-	state 1
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000124
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000125
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000126
-		);
-	}
-	state 2
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000127
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000128
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000129
-		);
-	}
-	state 3
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000130
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000131
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000132
-		);
-	}
-	state 4
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000133
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000134
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000135
-		);
-	}
-	state 5
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000136
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000137
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000138
-		);
-	}
-	state 6
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000139
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000140
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000141
-		);
-	}
-	state 7
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000142
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000143
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000144
-		);
-	}
-	state 13
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000145
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000146
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000147
-		);
-	}
-	state 12
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000148
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000149
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000150
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000151
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000152
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000153
-		);
-	}
 }
 
 QUEST_SCENARIO3_1
@@ -1378,39 +614,10 @@ QUEST_SCENARIO3_1
 		SetHeadQuest( 7004 );
 	}
 
-
 	state 0
 	{
 		QuestItem(MI_FLYBAT3, II_SYS_SYS_QUE_BATPOLIS, 1500000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000155
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000156
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000157
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000158
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000159
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000160
-		);
 	}
 }
 
@@ -1433,39 +640,10 @@ QUEST_SCENARIO3_2
 		SetHeadQuest( 7004 );
 	}
 
-
 	state 0
 	{
 		QuestItem(MI_MIA3, II_SYS_SYS_QUE_MIADOLL, 1500000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000162
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000163
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000164
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000165
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000166
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000167
-		);
 	}
 }
 
@@ -1489,39 +667,10 @@ QUEST_SCENARIO3_3
 		SetHeadQuest( 7004 );
 	}
 
-
 	state 0
 	{
 		QuestItem(MI_MRPUMPKIN3, II_SYS_SYS_QUE_FPUMPKINHEAD, 1500000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000169
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000170
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000171
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000172
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000173
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000174
-		);
 	}
 }
 
@@ -1546,39 +695,10 @@ QUEST_SCENARIO3_4
 		SetHeadQuest( 7004 );
 	}
 
-
 	state 0
 	{
 		QuestItem(MI_MRPUMPKIN3, II_SYS_SYS_QUE_FPUMPKINHEAD, 1500000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000176
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000177
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000178
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000179
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000180
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000181
-		);
 	}
 }
 
@@ -1603,39 +723,10 @@ QUEST_SCENARIO3_5
 		SetHeadQuest( 7004 );
 	}
 
-
 	state 0
 	{
 		QuestItem(MI_MIA3, II_SYS_SYS_QUE_MIADOLL, 1500000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000183
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000184
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000185
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000186
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000187
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000188
-		);
 	}
 }
 
@@ -1660,39 +751,10 @@ QUEST_SCENARIO3_6
 		SetHeadQuest( 7004 );
 	}
 
-
 	state 0
 	{
 		QuestItem(MI_REDMANTIS3, II_SYS_SYS_QUE_CARDRIN, 1500000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000190
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000191
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000192
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000193
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000194
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000195
-		);
 	}
 }
 
@@ -1702,7 +764,6 @@ QUEST_SCENARIO3_6
 	(
 		IDS_PROPQUEST_SCENARIO_INC_000196
 	);
-
 
 }
 
@@ -1726,273 +787,20 @@ QUEST_SCENARIO4
 		SetHeadQuest( 7005 );
 	}
 
-	SetDialog
-	(
-		0,
-		IDS_PROPQUEST_SCENARIO_INC_000198
-	);
-	SetDialog
-	(
-		1,
-		IDS_PROPQUEST_SCENARIO_INC_000199
-	);
-	SetDialog
-	(
-		2,
-		IDS_PROPQUEST_SCENARIO_INC_000200
-	);
-	SetDialog
-	(
-		3,
-		IDS_PROPQUEST_SCENARIO_INC_000201
-	);
-	SetDialog
-	(
-		4,
-		IDS_PROPQUEST_SCENARIO_INC_000202
-	);
-	SetDialog
-	(
-		5,
-		IDS_PROPQUEST_SCENARIO_INC_000203
-	);
-	SetDialog
-	(
-		6,
-		IDS_PROPQUEST_SCENARIO_INC_000204
-	);
-	SetDialog
-	(
-		7,
-		IDS_PROPQUEST_SCENARIO_INC_000205
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000206
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000207
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000208
-		);
-	}
-	state 1
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000209
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000210
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000211
-		);
-	}
-	state 2
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000212
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000213
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000214
-		);
-	}
-	state 3
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000215
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000216
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000217
-		);
-	}
-	state 4
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000218
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000219
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000220
-		);
-	}
 	state 5
 	{
 		QuestItem(MI_TRANGFOMA3, II_SYS_SYS_QUE_RANGLASS, 1500000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000221
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000222
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000223
-		);
-	}
-	state 6
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000224
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000225
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000226
-		);
-	}
-	state 7
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000227
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000228
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000229
-		);
 	}
 	state 8
 	{
 		QuestItem(MI_STEELKNIGHT3, II_SYS_SYS_QUE_KNIGHTLER, 1500000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000230
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000231
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000232
-		);
-	}
-	state 9
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000233
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000234
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000235
-		);
-	}
-	state 10
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000236
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000237
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000238
-		);
 	}
 	state 11
 	{
 		QuestItem(MI_DRILLER3, II_SYS_SYS_QUE_DROIL, 1500000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000239
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000240
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000241
-		);
-	}
-	state 12
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000242
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000243
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000244
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000245
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000246
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000247
-		);
 	}
 }
 
@@ -2002,7 +810,6 @@ QUEST_SCENARIO4
 	(
 		IDS_PROPQUEST_SCENARIO_INC_000248
 	);
-
 
 }
 
@@ -2031,157 +838,15 @@ QUEST_SCENARIO5
 		SetHeadQuest( 7006 );
 	}
 
-	SetDialog
-	(
-		0,
-		IDS_PROPQUEST_SCENARIO_INC_000250
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000251
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000252
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000253
-		);
-	}
 	state 1
 	{
 		QuestItem(MI_ELDERGUARD3, II_SYS_SYS_QUE_GUARDIEYE, 900000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000254
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000255
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000256
-		);
-	}
-	state 2
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000257
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000258
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000259
-		);
 	}
 	state 3
 	{
 		QuestItem(MI_VOLT3, II_SYS_SYS_QUE_AMPERE, 270000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000260
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000261
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000262
-		);
-	}
-	state 4
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000263
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000264
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000265
-		);
-	}
-	state 5
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000266
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000267
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000268
-		);
-	}
-	state 6
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000269
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000270
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000271
-		);
-	}
-	state 7
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000272
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000273
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000274
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000275
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000276
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000277
-		);
 	}
 }
 
@@ -2206,39 +871,10 @@ QUEST_SCENARIO5_1
 		SetHeadQuest( 7006 );
 	}
 
-
 	state 0
 	{
 		QuestItem(MI_SYLIACA3, II_SYS_SYS_QUE_SYCALE, 100000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000279
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000280
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000281
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000282
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000283
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000284
-		);
 	}
 }
 
@@ -2267,39 +903,10 @@ QUEST_SCENARIO5_2
 		SetHeadQuest( 7006 );
 	}
 
-
 	state 0
 	{
 		QuestItem(MI_GREEMONG3, II_SYS_SYS_QUE_MONGTEAR, 100000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000286
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000287
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000288
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000289
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000290
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000291
-		);
 	}
 }
 
@@ -2328,39 +935,10 @@ QUEST_SCENARIO5_3
 		SetHeadQuest( 7006 );
 	}
 
-
 	state 0
 	{
 		QuestItem(MI_CARRIERBOMB3, II_SYS_SYS_QUE_BOMBTIMER, 100000000, 1);
 
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000293
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000294
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000295
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000296
-		);
-		SetCond
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000297
-		);
-		SetStatus
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000298
-		);
 	}
 }
 
@@ -2372,7 +950,6 @@ QUEST_SCENARIO5_3
 		IDS_PROPQUEST_SCENARIO_INC_000299
 	);
 }
-
 
 1801
 {
@@ -2476,67 +1053,6 @@ QUEST_SCE_BEGINDOUT
 		SetHeadQuest( 7007 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000305
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000306
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000307
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000308
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000309
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000310
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000311
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000312
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000313
-		);
-		
-	}
 }
 
 QUEST_SCE_REASONCONDIV
@@ -2566,85 +1082,6 @@ QUEST_SCE_REASONCONDIV
 		SetHeadQuest( 7007 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000315
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000316
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000317
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000318
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN5, 
-		IDS_PROPQUEST_SCENARIO_INC_000319
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000320
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000321
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000322
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000323
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000324
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000325
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000326
-		);
-		
-	}
 }
 
 QUEST_SCE_PLOTBEGIN
@@ -2671,73 +1108,6 @@ QUEST_SCE_PLOTBEGIN
 		SetHeadQuest( 7007 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000328
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000329
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000330
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000331
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000332
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000333
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE3, 
-		IDS_PROPQUEST_SCENARIO_INC_000334
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000335
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000336
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000337
-		);
-		
-	}
 }
 
 QUEST_SCE_BUBBLEPLN
@@ -2766,79 +1136,6 @@ QUEST_SCE_BUBBLEPLN
 		SetHeadQuest( 7008 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000339
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000340
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000341
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000342
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN5, 
-		IDS_PROPQUEST_SCENARIO_INC_000343
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000344
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000345
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000346
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000347
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000348
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000349
-		);
-		
-	}
 }
 
 QUEST_SCE_STRMARK
@@ -2863,73 +1160,6 @@ QUEST_SCE_STRMARK
 		SetHeadQuest( 7008 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000351
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000352
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000353
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000354
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000355
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000356
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000357
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000358
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000359
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000360
-		);
-		
-	}
 }
 
 QUEST_SCE_VIOMAGTRP
@@ -2956,73 +1186,6 @@ QUEST_SCE_VIOMAGTRP
 		SetHeadQuest( 7008 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000362
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000363
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000364
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000365
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000366
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000367
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000368
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000369
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000370
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000371
-		);
-		
-	}
 }
 
 QUEST_SCE_SHADEHILL
@@ -3047,73 +1210,6 @@ QUEST_SCE_SHADEHILL
 		SetHeadQuest( 7009 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000373
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000374
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000375
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000376
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000377
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000378
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000379
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000380
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000381
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000382
-		);
-		
-	}
 }
 
 QUEST_SCE_VMTAM
@@ -3142,73 +1238,6 @@ QUEST_SCE_VMTAM
 	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000384
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000385
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000386
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000387
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000388
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000389
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000390
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000391
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000392
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000393
-		);
-		
-	}
 }
 
 QUEST_SCE_TRBHISTORY
@@ -3235,62 +1264,6 @@ QUEST_SCE_TRBHISTORY
 		SetHeadQuest( 7009 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000395
-	);
-		
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000396
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000397
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000398
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000399
-	);
-
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000400
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000401
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000402
-		);
-		
-	}
 }
 
 QUEST_SCE_BLKMAGI
@@ -3316,85 +1289,6 @@ QUEST_SCE_BLKMAGI
 		SetHeadQuest( 7010 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000404
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000405
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000406
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4,
-		IDS_PROPQUEST_SCENARIO_INC_000407
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN5, 
-		IDS_PROPQUEST_SCENARIO_INC_000408
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000409
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000410
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000411
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000412
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000413
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000414
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000415
-		);
-		
-	}
 }
 
 QUEST_SCE_SCEALTAR
@@ -3419,74 +1313,6 @@ QUEST_SCE_SCEALTAR
 		SetHeadQuest( 7010 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000417
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000418
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000419
-	);
-
-		
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000420
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000421
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000422
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000423
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000424
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000425
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000426
-		);
-		
-	}
 }
 
 QUEST_SCE_MYSTGEM
@@ -3512,92 +1338,6 @@ QUEST_SCE_MYSTGEM
 		SetHeadQuest( 7010 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000428
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000429
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000430
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000431
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN5, 
-		IDS_PROPQUEST_SCENARIO_INC_000432
-	);
-
-		
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000433
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000434
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000435
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000436
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE3, 
-		IDS_PROPQUEST_SCENARIO_INC_000437
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000438
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000439
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000440
-		);
-		
-	}
 }
 
 QUEST_SCE_LAOLA
@@ -3626,73 +1366,6 @@ QUEST_SCE_LAOLA
 		SetHeadQuest( 7010 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000442
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000443
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000444
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000445
-	);
-		
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000446
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000447
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000448
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000449
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000450
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000451
-		);
-		
-	}
 }
 
 QUEST_SCE_VMIDEN
@@ -3719,91 +1392,6 @@ QUEST_SCE_VMIDEN
 		SetHeadQuest( 7010 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000453
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000454
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000455
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000456
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN5, 
-		IDS_PROPQUEST_SCENARIO_INC_000457
-	);
-		
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000458
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000459
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000460
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000461
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE3, 
-		IDS_PROPQUEST_SCENARIO_INC_000462
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000463
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000464
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000465
-		);
-		
-	}
 }
 
 QUEST_SCE_SHADOW
@@ -3829,93 +1417,7 @@ QUEST_SCE_SHADOW
 		SetHeadQuest( 7011 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000467
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000468
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000469
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000470
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN5, 
-		IDS_PROPQUEST_SCENARIO_INC_000471
-	);
-		
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000472
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000473
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000474
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000475
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE3, 
-		IDS_PROPQUEST_SCENARIO_INC_000476
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000477
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000478	
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000479
-		);
-		
-	}
 }
-
 
 QUEST_SCE_DAILYBOOK
 {
@@ -3941,61 +1443,6 @@ QUEST_SCE_DAILYBOOK
 		SetHeadQuest( 7001 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000483
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000484
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000485
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000486
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000487
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000785
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000488
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000489
-		);
-		
-	}
 }
 
 QUEST_SCE_DAILYBOOK1
@@ -4022,74 +1469,6 @@ QUEST_SCE_DAILYBOOK1
 		SetHeadQuest( 7001 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000491
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000492
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000493
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000494
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000495
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000496
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000497
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000786
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000498
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000499
-
-		);
-		
-	}
 }
 
 QUEST_SCE_DAILYBOOK2
@@ -4117,76 +1496,6 @@ QUEST_SCE_DAILYBOOK2
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000502
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000503
-
-	);
-	
-		SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000504
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000505
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000506
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000507
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000787
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000508
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000509
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_HARMONINFIND
@@ -4212,76 +1521,6 @@ QUEST_SCE_HARMONINFIND
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000516
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000517
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000518
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000519
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000520
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000521
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000788
-	);
-	
-	state 0
-	{
-
-		SetDesc
-		( 
-			IDS_PROPQUEST_SCENARIO_INC_000522
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000523
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_HARMONINFIND1
@@ -4307,70 +1546,6 @@ QUEST_SCE_HARMONINFIND1
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000525
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000526
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000527
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000528
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000529
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000789
-	);
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000530
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000531
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_HARMONINFIND2
@@ -4395,71 +1570,6 @@ QUEST_SCE_HARMONINFIND2
 		SetHeadQuest( 7000 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000533
-
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000797
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000798
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000534
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000535
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000790
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000536
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000537
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_HARMONINFIND3
@@ -4491,66 +1601,6 @@ QUEST_SCE_HARMONINFIND3
 		SetHeadQuest( 7000 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000540
-
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000541
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000542
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000543
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000544
-
-	);
-
-		
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000545
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000546
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_HARMONINFIND4
@@ -4575,64 +1625,6 @@ QUEST_SCE_HARMONINFIND4
 		SetHeadQuest( 7000 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000549
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000793
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000794
-
-	);
-
-	
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000550
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000791
-
-	);
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000551
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000552
-
-
-		);
-		
-	}
 }
 QUEST_SCE_HARMONINFIND5
 {
@@ -4658,75 +1650,6 @@ QUEST_SCE_HARMONINFIND5
 		SetHeadQuest( 7000 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000555
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000795
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000796
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000556
-
-	);
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000557
-
-	);
-	SetDialog
-	(
-		QSAY_END_COMPLETE3, 
-		IDS_PROPQUEST_SCENARIO_INC_000558
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000792
-
-	);
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000559
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000560
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_HARMONINDAILYBOOK1
@@ -4750,72 +1673,6 @@ QUEST_SCE_HARMONINDAILYBOOK1
 				
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000565
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000566
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000567
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000568
-
-	);
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000569
-
-	);
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000570
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000761
-
-	);
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000571
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000572
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_HARMONINDAILYBOOK2
@@ -4840,72 +1697,6 @@ QUEST_SCE_HARMONINDAILYBOOK2
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000574
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000575
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000576
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000577
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000578
-
-	);
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000579
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000762
-
-	);
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000580
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000581
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_HARMONINDAILYBOOK3
@@ -4932,65 +1723,6 @@ QUEST_SCE_HARMONINDAILYBOOK3
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000583
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000584
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000585
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000586
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000587
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000588
-	);
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000589
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000590
-
-
-		);
-		
-	}
 }
 QUEST_SCE_HARMONINDAILYBOOK4
 {
@@ -5016,65 +1748,6 @@ QUEST_SCE_HARMONINDAILYBOOK4
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000592
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000593
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000594
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000595
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000596
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000597
-	);
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000598
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000599
-
-
-		);
-		
-	}
 }
 QUEST_SCE_HARMONINDAILYBOOK5
 {
@@ -5100,62 +1773,6 @@ QUEST_SCE_HARMONINDAILYBOOK5
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000601
-	);
-	
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000602
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000603
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000604
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000763
-	);
-	
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000605
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000606
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_QUESTIONDAILY1
@@ -5179,67 +1796,6 @@ QUEST_SCE_QUESTIONDAILY1
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000610
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000611
-	);
-	
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000612
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000613
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000614
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000766
-	);
-	
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000615
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000616
-
-
-		);
-		
-	}
 }
 QUEST_SCE_QUESTIONDAILY2
 {
@@ -5265,69 +1821,6 @@ QUEST_SCE_QUESTIONDAILY2
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000618
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000619
-	);
-	
-	
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000620
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000621
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000622
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000623
-
-	);
-	
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000624
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000625
-
-
-		);
-		
-	}
 }
 QUEST_SCE_QUESTIONDAILY3
 {
@@ -5351,68 +1844,6 @@ QUEST_SCE_QUESTIONDAILY3
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000627
-	);
-	
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000628
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000629
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000630
-
-	);
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000631
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000767
-	);
-	
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000632
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000633
-
-
-		);
-		
-	}
 }
 QUEST_SCE_QUESTIONDAILY4
 {
@@ -5439,68 +1870,6 @@ QUEST_SCE_QUESTIONDAILY4
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000635
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000636
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000637
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000638
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000639
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000640
-
-	);
-	
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000641
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000642
-
-
-		);
-		
-	}
 }
 QUEST_SCE_QUESTIONDAILY5
 {
@@ -5526,63 +1895,6 @@ QUEST_SCE_QUESTIONDAILY5
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000644
-	);
-	
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000645
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000646
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000647
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000768
-
-	);
-	
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000648
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000649
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_QUESTIONDAILY6
@@ -5610,74 +1922,6 @@ QUEST_SCE_QUESTIONDAILY6
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000747
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000748
-	);
-	
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000749
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000750
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000752
-
-	);
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000753
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000751
-
-	);
-	
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000754
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000755
-
-
-		);
-		
-	}
 }
 QUEST_SCE_CAVEDISCOVERY1
 {
@@ -5708,69 +1952,6 @@ QUEST_SCE_CAVEDISCOVERY1
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000653
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000654
-	);
-	
-	
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000655
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000656
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000657
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000658
-
-	);
-	
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000659
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000660
-
-
-		);
-		
-	}
 }
 QUEST_SCE_CAVEDISCOVERY2
 {
@@ -5796,69 +1977,6 @@ QUEST_SCE_CAVEDISCOVERY2
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000662
-	);
-	
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000663
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000664
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000665
-
-	);
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000666
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000771
-
-	);
-	
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000667
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000668
-
-
-		);
-		
-	}
 }
 QUEST_SCE_CAVEDISCOVERY3
 {
@@ -5884,74 +2002,6 @@ QUEST_SCE_CAVEDISCOVERY3
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000670
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000671
-	);
-	
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000672
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000673
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000674
-
-	);
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000675
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000772
-
-	);
-	
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000676
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000677
-
-
-		);
-		
-	}
 }
 QUEST_SCE_CAVEDISCOVERY4
 {
@@ -5978,79 +2028,6 @@ QUEST_SCE_CAVEDISCOVERY4
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000679
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000680
-	);
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000756
-	);
-	
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000681
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000683
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000682
-
-	);
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000757
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000684
-
-	);
-	
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000685
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000686
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_MDRIGALTEACHER1
@@ -6073,71 +2050,6 @@ QUEST_SCE_MDRIGALTEACHER1
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000690
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000691
-	);
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000692
-	);
-	
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000693
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000694
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000695
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000776
-	);
-
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000697
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000698
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_MDRIGALTEACHER2
@@ -6161,73 +2073,6 @@ QUEST_SCE_MDRIGALTEACHER2
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000700
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000701
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000702
-	);
-	
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000703
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000704
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000705
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000777
-	);
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000707
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000708
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_MDRIGALTEACHER3
@@ -6251,76 +2096,6 @@ QUEST_SCE_MDRIGALTEACHER3
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000710
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000711
-	);
-	
-	
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_000712
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000713
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000714
-	);
-
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000715
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000778
-	);
-	
-	
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000717
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000718
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_MDRIGALTEACHER4
@@ -6344,73 +2119,6 @@ QUEST_SCE_MDRIGALTEACHER4
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000720
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000721
-	);
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000722
-	);
-	
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000723
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000724
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000725
-
-	);
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000779
-	);
-	
-	
-	
-	
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000726
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000727
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_MDRIGALTEACHER5
@@ -6434,70 +2142,6 @@ QUEST_SCE_MDRIGALTEACHER5
 		
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000729
-	);
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000730
-	);
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000731
-	);
-	
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_000732
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000733
-	);
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000734
-
-	);	
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000780
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000735
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000736
-
-
-		);
-		
-	}
 }
 
 //16th Scenario Quest (Start)
@@ -6523,80 +2167,7 @@ QUEST_SCE_NEWTRIBE1
 		SetHeadQuest( 7017 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000806
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000807
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000808
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000809
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000810
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000812
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000811
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000813
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000814
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_NEWTRIBE2
 {
@@ -6619,75 +2190,7 @@ QUEST_SCE_NEWTRIBE2
 		SetHeadQuest( 7017 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000816
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000817
-
-	);
-	
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000818
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000819
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000821
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000820
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000822
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000823
-
-
-		);
-		
-	}
 }
-
-
 
 QUEST_SCE_NEWTRIBE3
 {
@@ -6712,87 +2215,7 @@ QUEST_SCE_NEWTRIBE3
 		SetHeadQuest( 7017 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000825
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000826
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000827
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000828
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000829
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000941
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000831
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000830
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000832
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000833
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_NEWTRIBE4
 {
@@ -6818,68 +2241,7 @@ QUEST_SCE_NEWTRIBE4
 		SetHeadQuest( 7017 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001161
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001162
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001163
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001164
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001165
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001166
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001167
-
-
-		);
-		
-	}
 }
-
-
-
 
 QUEST_SCE_NEWTRIBE5
 {
@@ -6904,81 +2266,7 @@ QUEST_SCE_NEWTRIBE5
 		SetHeadQuest( 7017 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000835
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000836
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000837
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000838
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000839
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000841
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000840
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000842
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000843
-
-
-		);
-		
-	}
 }
-
-
 
 QUEST_SCE_NEWTRIBE6
 {
@@ -7005,80 +2293,7 @@ QUEST_SCE_NEWTRIBE6
 		SetHeadQuest( 7017 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000845
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000846
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000847
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000848
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000849
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000851
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000850
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000852
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000853
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_NEWTRIBE7
 {
@@ -7103,69 +2318,7 @@ QUEST_SCE_NEWTRIBE7
 		SetHeadQuest( 7017 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001169
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001170
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001171
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001172
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001173
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001174
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001175
-
-
-		);
-		
-	}
 }
-
-
-
-
 
 QUEST_SCE_NEWTRIBE8
 {
@@ -7189,101 +2342,7 @@ QUEST_SCE_NEWTRIBE8
 		SetHeadQuest( 7017 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000856
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000857
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000858
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000859
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000860
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000861
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000863
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000864
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_COMPLETE3, 
-		IDS_PROPQUEST_SCENARIO_INC_000865
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000862
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000866
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000867
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_UNENDEDEXPEDITION1
 {
@@ -7308,81 +2367,7 @@ QUEST_SCE_UNENDEDEXPEDITION1
 		SetHeadQuest( 7018 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000871
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000872
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000873
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000874
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000875
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000877
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000876
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000878
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000879
-
-
-		);
-		
-	}
 }
-
-
 
 QUEST_SCE_UNENDEDEXPEDITION2
 {
@@ -7408,87 +2393,7 @@ QUEST_SCE_UNENDEDEXPEDITION2
 		SetHeadQuest( 7018 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000881
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000882
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000883
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000884
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000885
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000886
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000888
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000887
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000889
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000890
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_UNENDEDEXPEDITION3
 {
@@ -7513,68 +2418,7 @@ QUEST_SCE_UNENDEDEXPEDITION3
 		SetHeadQuest( 7018 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001177
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001178
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001179
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001180
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001181
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001182
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001183
-
-
-		);
-		
-	}
 }
-
-
-
 
 QUEST_SCE_UNENDEDEXPEDITION4
 {
@@ -7597,95 +2441,7 @@ QUEST_SCE_UNENDEDEXPEDITION4
 		SetHeadQuest( 7018 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000893
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000894
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000895
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000896
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000897
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000898
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000900
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000901
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000899
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000902
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000903
-
-
-		);
-		
-	}
 }
-
-
 
 QUEST_SCE_UNENDEDEXPEDITION5
 {
@@ -7708,80 +2464,7 @@ QUEST_SCE_UNENDEDEXPEDITION5
 		SetHeadQuest( 7018 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000905
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000906
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000907
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000908
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000910
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000911
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000909
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000912
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000913
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_UNENDEDEXPEDITION6
 {
@@ -7804,88 +2487,7 @@ QUEST_SCE_UNENDEDEXPEDITION6
 		SetHeadQuest( 7018 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000915
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000916
-
-	);
-	
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000917
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000918
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000920
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000921
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_COMPLETE3, 
-		IDS_PROPQUEST_SCENARIO_INC_000922
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000919
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000923
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000924
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_UNENDEDEXPEDITION7
 {
@@ -7910,108 +2512,9 @@ QUEST_SCE_UNENDEDEXPEDITION7
 		SetHeadQuest( 7018 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000927
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000928
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000929
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN4, 
-		IDS_PROPQUEST_SCENARIO_INC_000930
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000931
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000932
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000934
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_000935
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_COMPLETE3, 
-		IDS_PROPQUEST_SCENARIO_INC_000936
-
-	);
-	
-	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000933
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000937
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000938
-
-
-		);
-		
-	}
 }
 
-
-
-
 //16th low-level scenario quest
-
-
 
 QUEST_SCE_ADVENTURER01
 {
@@ -8035,81 +2538,7 @@ QUEST_SCE_ADVENTURER01
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000946
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000947
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000948
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000949
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000950
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000951
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000952
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000953
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000954
-
-
-		);
-		
-	}
 }
-
-
 
 QUEST_SCE_ADVENTURER02
 {
@@ -8132,66 +2561,7 @@ QUEST_SCE_ADVENTURER02
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000956
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000957
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000958
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000959
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000960
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000961
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000962
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER03
 {
@@ -8214,80 +2584,7 @@ QUEST_SCE_ADVENTURER03
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000964
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000965
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_000966
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000967
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000968
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000969
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000970
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000971
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000972
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER04
 {
@@ -8312,74 +2609,7 @@ QUEST_SCE_ADVENTURER04
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000974
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000975
-
-	);
-	
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000976
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000977
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000978
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000979
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000980
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000981
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER05
 {
@@ -8402,67 +2632,7 @@ QUEST_SCE_ADVENTURER05
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000983
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000984
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000985
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000986
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000987
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000988
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000989
-
-
-		);
-		
-	}
 }
-
-
 
 QUEST_SCE_ADVENTURER06
 {
@@ -8485,73 +2655,7 @@ QUEST_SCE_ADVENTURER06
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_000991
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_000992
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_000993
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_000994
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_000995
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_000996
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000997
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_000998
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER07
 {
@@ -8576,73 +2680,7 @@ QUEST_SCE_ADVENTURER07
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001000
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001001
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001002
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001003
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001004
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001005
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001006
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001007
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER08
 {
@@ -8665,66 +2703,7 @@ QUEST_SCE_ADVENTURER08
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001009
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001010
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001011
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001012
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001013
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001014
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001015
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER09
 {
@@ -8747,72 +2726,6 @@ QUEST_SCE_ADVENTURER09
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001017
-
-	);
-	
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001018
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001019
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001020
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001021
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001022
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001023
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001024
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_ADVENTURER10
@@ -8836,71 +2749,6 @@ QUEST_SCE_ADVENTURER10
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001026
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001027
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001028
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001029
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001030
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001031
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001032
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001033
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_ADVENTURER11
@@ -8925,80 +2773,7 @@ QUEST_SCE_ADVENTURER11
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001035
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001036
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_001037
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001038
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001039
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001040
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001041
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001042
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001043
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER12
 {
@@ -9021,66 +2796,7 @@ QUEST_SCE_ADVENTURER12
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001045
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001046
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001047
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001048
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001049
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001050
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001051
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER13
 {
@@ -9103,80 +2819,7 @@ QUEST_SCE_ADVENTURER13
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001053
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001054
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_001055
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001056
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001057
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001058
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001059
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001060
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001061
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER14
 {
@@ -9201,74 +2844,7 @@ QUEST_SCE_ADVENTURER14
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001063
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001064
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001065
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001066
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001067
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001068
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001069
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001070
-
-
-		);
-		
-	}
 }
-
-
 
 QUEST_SCE_ADVENTURER15
 {
@@ -9293,66 +2869,7 @@ QUEST_SCE_ADVENTURER15
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001072
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001073
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001074
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001075
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001076
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001077
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001078
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER16
 {
@@ -9375,73 +2892,7 @@ QUEST_SCE_ADVENTURER16
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001080
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001081
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001082
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001083
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001084
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001085
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001086
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001087
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER17
 {
@@ -9464,73 +2915,7 @@ QUEST_SCE_ADVENTURER17
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001089
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001090
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001091
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001092
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001093
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001094
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001095
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001096
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER18
 {
@@ -9553,73 +2938,7 @@ QUEST_SCE_ADVENTURER18
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001098
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001099
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001100
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001101
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001102
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001103
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001104
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001105
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER19
 {
@@ -9642,67 +2961,7 @@ QUEST_SCE_ADVENTURER19
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001107
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001108
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001109
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001110
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001111
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001112
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001113
-
-
-		);
-		
-	}
 }
-
-
 
 QUEST_SCE_ADVENTURER20
 {
@@ -9726,73 +2985,7 @@ QUEST_SCE_ADVENTURER20
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001115
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001116
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001117
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001118
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001119
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001120
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001121
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001122
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER21
 {
@@ -9817,67 +3010,7 @@ QUEST_SCE_ADVENTURER21
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001124
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001125
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001126
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001127
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001128
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001129
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001130
-
-
-		);
-		
-	}
 }
-
-
 
 QUEST_SCE_ADVENTURER22
 {
@@ -9902,68 +3035,7 @@ QUEST_SCE_ADVENTURER22
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001132
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001133
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001135
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001136
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001137
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001138
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001139
-
-
-		);
-		
-	}
 }
-
-
-
 
 QUEST_SCE_ADVENTURER23
 {
@@ -9986,66 +3058,7 @@ QUEST_SCE_ADVENTURER23
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001141
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001142
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001143
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001144
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001145
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001146
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001147
-
-
-		);
-		
-	}
 }
-
 
 QUEST_SCE_ADVENTURER24
 {
@@ -10070,85 +3083,6 @@ QUEST_SCE_ADVENTURER24
 		SetHeadQuest( 7019 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001149
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001150
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001151
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001152
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001153
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_001154
-
-	);
-	
-	SetDialog
-	(
-		QSAY_END_COMPLETE3, 
-		IDS_PROPQUEST_SCENARIO_INC_001155
-
-	);
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001156
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001157
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001158
-
-
-		);
-		
-	}
 }
 
 QUEST_SCE_DEADTHBAHARA01			//17th Bahara, Land of Death Act 1
@@ -10172,71 +3106,6 @@ QUEST_SCE_DEADTHBAHARA01			//17th Bahara, Land of Death Act 1
 		SetHeadQuest( 7020 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001187
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001188
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001189
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001190
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001191
-
-	);
-	
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001192
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001193
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001194
-
-		);
-		
-	}
 }
 
 QUEST_SCE_DEADTHBAHARA02						//17th Bahara, Land of Death Act 2
@@ -10263,77 +3132,6 @@ QUEST_SCE_DEADTHBAHARA02						//17th Bahara, Land of Death Act 2
 		SetHeadQuest( 7020 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001196
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001197
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001198
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001199
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001200
-
-	);
-	SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_001201
-
-	);
-	
-		
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001202
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001203
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001204
-
-		);
-		
-	}
 }
 QUEST_SCE_DEADTHBAHARA03						//17th Bahara, Land of Death Act 3
 {
@@ -10357,75 +3155,6 @@ QUEST_SCE_DEADTHBAHARA03						//17th Bahara, Land of Death Act 3
 		SetHeadQuest( 7020 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001206
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001207
-
-	);
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_001208
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001209
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001210
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001211
-
-	);	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001212
-
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001213
-
-
-		);
-		
-	}
-
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001214
-
-		);
-		
-	}
 }
 QUEST_SCE_DEADTHBAHARA04						//17th Bahara, Land of Death Act 4
 {
@@ -10450,63 +3179,6 @@ QUEST_SCE_DEADTHBAHARA04						//17th Bahara, Land of Death Act 4
 		SetHeadQuest( 7020 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001216
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001217
-
-	);	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001218
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001219
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001220
-	);	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001221
-
-	);
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001222
-
-		);
-		
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001223
-
-		);
-		
-	}
 }
 QUEST_SCE_DEADTHBAHARA05						//17th Bahara, Land of Death Act 5
 {
@@ -10530,72 +3202,6 @@ QUEST_SCE_DEADTHBAHARA05						//17th Bahara, Land of Death Act 5
 		SetHeadQuest( 7020 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001225
-
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2, 
-		IDS_PROPQUEST_SCENARIO_INC_001226
-
-	);	
-	SetDialog
-	(
-		QSAY_BEGIN3, 
-		IDS_PROPQUEST_SCENARIO_INC_001227
-
-	);	
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001228
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001229
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001230
-
-	);	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001231
-
-	);
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001232
-
-
-		);
-		
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001233
-
-		);
-		
-	}
 }
 QUEST_SCE_DEADTHBAHARA06						//17th Bahara, Land of Death Act 6
 {
@@ -10620,70 +3226,6 @@ QUEST_SCE_DEADTHBAHARA06						//17th Bahara, Land of Death Act 6
 		SetHeadQuest( 7020 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1, 
-		IDS_PROPQUEST_SCENARIO_INC_001235
-
-	);
-	SetDialog
-	(
-		QSAY_BEGIN_YES, 
-		IDS_PROPQUEST_SCENARIO_INC_001236
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO, 
-		IDS_PROPQUEST_SCENARIO_INC_001237
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1, 
-		IDS_PROPQUEST_SCENARIO_INC_001238
-
-	);	
-		SetDialog
-	(
-		QSAY_END_COMPLETE2, 
-		IDS_PROPQUEST_SCENARIO_INC_001239
-
-	);	
-		SetDialog
-	(
-		QSAY_END_COMPLETE3, 
-		IDS_PROPQUEST_SCENARIO_INC_001240
-
-	);	
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001241
-
-	);
-	state 0
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001242
-
-
-		);
-		
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-			IDS_PROPQUEST_SCENARIO_INC_001243
-
-		);
-		
-	}
 }
 
 QUEST_SCE_MADRIGALCOLLAPSE01			//Round 18 scenario quest Chapter 1
@@ -10708,75 +3250,7 @@ QUEST_SCE_MADRIGALCOLLAPSE01			//Round 18 scenario quest Chapter 1
 		SetHeadQuest( 7021 );	
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001247
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001248
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_001249
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001250
-
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001251
-
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001252
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001254
-
-	);
-
-	
-
-	state 0
-	{
-
-		SetDesc
-		(
-			
-			IDS_PROPQUEST_SCENARIO_INC_001253
-		);
-	}
-	state 14
-	{
-		SetDesc
-		(
-	
-			IDS_PROPQUEST_SCENARIO_INC_001255
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE02
 {
@@ -10801,62 +3275,7 @@ QUEST_SCE_MADRIGALCOLLAPSE02
 		SetHeadQuest( 7021 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001257
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001258
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001259
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001260
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001263
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001261
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001262
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001264
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE03
 {
@@ -10881,56 +3300,7 @@ QUEST_SCE_MADRIGALCOLLAPSE03
 		SetHeadQuest( 7021 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001266
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001267
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001268
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001270
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001269
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001271
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001272
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE04
 {
@@ -11026,57 +3396,8 @@ QUEST_SCE_MADRIGALCOLLAPSE04
 
 		SetHeadQuest( 7021 );
 	}
-	
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001274
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001275
-	);
 
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001276
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001277
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001278
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001279
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001280
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE05
 {
@@ -11101,67 +3422,6 @@ QUEST_SCE_MADRIGALCOLLAPSE05
 		SetHeadQuest( 7021 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001282
-	);
-	
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001283
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_001284
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001285
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001286
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001287
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001288
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001289
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001290
-		);
-	}
 }
 
 QUEST_SCE_MADRIGALCOLLAPSE06
@@ -11187,57 +3447,7 @@ QUEST_SCE_MADRIGALCOLLAPSE06
 		SetHeadQuest( 7021 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001292
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001293
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001294
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001295
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001296
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001297
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001298
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE07
 {
@@ -11262,60 +3472,6 @@ QUEST_SCE_MADRIGALCOLLAPSE07
 		SetHeadQuest( 7021 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001300
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001301
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001302
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001303
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001304
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001305
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001306
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001307
-		);
-	}
 }
 
 QUEST_SCE_MADRIGALCOLLAPSE08
@@ -11341,69 +3497,7 @@ QUEST_SCE_MADRIGALCOLLAPSE08
 		SetHeadQuest( 7021 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001309
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001310
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_001311
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001312
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001313
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001314
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001315
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001316
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001317
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE09
 {
@@ -11428,69 +3522,7 @@ QUEST_SCE_MADRIGALCOLLAPSE09
 		SetHeadQuest( 7021 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001319
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001320
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_001321
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001322
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001323
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001324
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001325
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001326
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001327
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE10
 {
@@ -11515,68 +3547,7 @@ QUEST_SCE_MADRIGALCOLLAPSE10
 		SetHeadQuest( 7021 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001329
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001330
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_001331
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001332
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001333
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001334
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001335
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001336
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001337
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE11
 {
@@ -11601,61 +3572,6 @@ QUEST_SCE_MADRIGALCOLLAPSE11
 		SetHeadQuest( 7021 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001339
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001340
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001341
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001342
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001343
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001344
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001345
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001346
-		);
-	}
 }
 
 QUEST_SCE_MADRIGALCOLLAPSE12
@@ -11681,69 +3597,7 @@ QUEST_SCE_MADRIGALCOLLAPSE12
 		SetHeadQuest( 7021 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001348
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001349
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_001350
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001351
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001352
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001353
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001352
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001355
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001356
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE13
 {
@@ -11769,61 +3623,6 @@ QUEST_SCE_MADRIGALCOLLAPSE13
 		SetHeadQuest( 7021 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001358
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001359
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001360
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001361
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001362
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001363
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001364
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001365
-		);
-	}
 }
 
 QUEST_SCE_MADRIGALCOLLAPSE14
@@ -11850,57 +3649,7 @@ QUEST_SCE_MADRIGALCOLLAPSE14
 		SetHeadQuest( 7021 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001367
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001368
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001369
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001370
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001371
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001372
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001373
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE15
 {
@@ -11926,73 +3675,6 @@ QUEST_SCE_MADRIGALCOLLAPSE15
 		SetHeadQuest( 7021 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001375
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001376
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_001377
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4,
-		IDS_PROPQUEST_SCENARIO_INC_001378
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001379
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001380
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001381
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001382
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001383
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001384
-		);
-	}
 }	
 
 QUEST_SCE_MADRIGALCOLLAPSE16
@@ -12018,57 +3700,7 @@ QUEST_SCE_MADRIGALCOLLAPSE16
 		SetHeadQuest( 7021 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001386
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001387
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001388
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001389
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001390
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001391
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001392
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE17
 {
@@ -12095,62 +3727,7 @@ QUEST_SCE_MADRIGALCOLLAPSE17
 		SetHeadQuest( 7021 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001394
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001395
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001396
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001397
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001398
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001399
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001400
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001401
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE18
 {
@@ -12175,63 +3752,7 @@ QUEST_SCE_MADRIGALCOLLAPSE18
 		SetHeadQuest( 7021 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001403
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001404
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001405
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001406
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001407
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001408
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001409
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001410
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE19
 {
@@ -12256,70 +3777,7 @@ QUEST_SCE_MADRIGALCOLLAPSE19
 		SetHeadQuest( 7021 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001412
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001413
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_001414
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001415
-    
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001416
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001417
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001418
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001419
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001420
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE20
 {
@@ -12346,64 +3804,7 @@ QUEST_SCE_MADRIGALCOLLAPSE20
 		SetHeadQuest( 7021 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_001422
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_001423
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_001424
-    
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_001425
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_001426
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_001427
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001428
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_001429
-		);
-	}
 }
-
 
 QUEST_SCE_MADRIGALCOLLAPSE21
 {
@@ -12501,57 +3902,7 @@ QUEST_SCE_MADRIGALCOLLAPSE21
 		SetHeadQuest( 7021 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002133
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002134
-    
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002135
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002136
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002137
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002138
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002139
-		);
-	}
 }
-
 
 //Round 18 scenario quest Chapter 3 
 
@@ -12574,60 +3925,6 @@ QUEST_SCE_HEROCOMBACK01
 		SetEndRewardExp( 	1016049	,	1016049	);
 	
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001668	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001669	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001670	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN4,	
-		IDS_PROPQUEST_SCENARIO_INC_001671	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001672	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001673	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001674	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001675	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001676
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001677
-		);	
-	}	
 }			
 QUEST_SCE_HEROCOMBACK02			
 {			
@@ -12649,50 +3946,6 @@ QUEST_SCE_HEROCOMBACK02
 		SetEndRewardGold(	1000000	,	1000000	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001679	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001680	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001681	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001682	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001683	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001684	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001685
-		);	
-	}	
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001686
-		);	
-	}	
 }			
 QUEST_SCE_HEROCOMBACK03			
 {			
@@ -12715,60 +3968,6 @@ QUEST_SCE_HEROCOMBACK03
 		SetEndRewardExp( 	2032097	,	2032097	);
 	
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001688	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001689	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001690	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN4,	
-		IDS_PROPQUEST_SCENARIO_INC_001691	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001692	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001693	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001694	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001695	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001696
-		);	
-	}
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001697
-		);	
-	}
 }		
 QUEST_SCE_HEROCOMBACK04			
 {			
@@ -12789,45 +3988,6 @@ QUEST_SCE_HEROCOMBACK04
 		SetEndRewardExp( 	1132459	,	1132459	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001699	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001700	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001701	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001702	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001703	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001704
-		);	
-	}	
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001705
-		);	
-	}
 }			
 QUEST_SCE_HEROCOMBACK05			
 {			
@@ -12850,50 +4010,6 @@ QUEST_SCE_HEROCOMBACK05
 		SetEndRewardExp( 	2264918	,	2264918	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001707	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001708	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001709	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001710	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001711	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001712	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001713
-		);	
-	}
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001714
-		);	
-	}	
 }			
 QUEST_SCE_HEROCOMBACK06			
 {			
@@ -12913,50 +4029,6 @@ QUEST_SCE_HEROCOMBACK06
 		SetBeginCondPreviousQuest( 1,QUEST_SCE_HEROCOMBACK05);	
 		SetEndRewardExp( 	1132459	,	1132459	);
 
-	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001716	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001717	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001718	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001719	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001720	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001721	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001722
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001723
-		);	
 	}		
 }			
 QUEST_SCE_HEROCOMBACK07			
@@ -12980,55 +4052,6 @@ QUEST_SCE_HEROCOMBACK07
 		SetEndRewardExp( 	2264918	,	2264918	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001725	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001726	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001727	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001728	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001729	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001730	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001731	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001732
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001733
-		);	
-	}		
 }			
 QUEST_SCE_HEROCOMBACK08			
 {			
@@ -13049,60 +4072,6 @@ QUEST_SCE_HEROCOMBACK08
 		SetEndCondKillNPC(0,MI_VOLT3, 10, 5201, 4268, QUEST_DESTINATION_ID_0000 );	
 		SetEndRewardExp( 	2346716	,	2346716	);
 
-	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001735	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001736	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001737	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN4,	
-		IDS_PROPQUEST_SCENARIO_INC_001738	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001739	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001740	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001741	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001742	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001743
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001744
-		);	
 	}		
 }			
 QUEST_SCE_HEROCOMBACK09			
@@ -13127,55 +4096,6 @@ QUEST_SCE_HEROCOMBACK09
 		SetEndRewardItem(-1, 0,	-1	,	II_SYS_SYS_SCR_REWARD_BX_AWAKE	,1);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001746	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001747	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001748	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001749	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001750	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001751	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001752	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001753
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001754
-		);	
-	}		
 }			
 QUEST_SCE_HEROCOMBACK10			
 {			
@@ -13199,55 +4119,6 @@ QUEST_SCE_HEROCOMBACK10
 		SetEndRewardExp( 	2346716	,	2346716	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001756	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001757	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001758	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001759	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001760	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001761	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001762	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001763
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001764
-		);	
-	}		
 }			
 QUEST_SCE_HEROCOMBACK11			
 {			
@@ -13268,55 +4139,6 @@ QUEST_SCE_HEROCOMBACK11
 		SetEndCondKillNPC(0,MI_GARBAGEPIDER1, 20, 5084, 3908, QUEST_DESTINATION_ID_0000 );	
 		SetEndRewardExp( 	2382890	,	2382890	);
 	
-	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001766	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001767	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001768	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001769	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001770	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001771	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001772	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001773
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001774
-		);	
 	}		
 }			
 QUEST_SCE_HEROCOMBACK12			
@@ -13341,50 +4163,6 @@ QUEST_SCE_HEROCOMBACK12
 		SetEndRewardExp( 	1191445	,	1191445	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001776	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001777	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001778	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001779	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001780	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001781	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001782
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001783
-		);	
-	}		
 }			
 QUEST_SCE_HEROCOMBACK13			
 {			
@@ -13402,60 +4180,10 @@ QUEST_SCE_HEROCOMBACK13
 		SetBeginCondParty( 0, 0, 0, 0 );	
 		SetBeginCondJob(JOB_KNIGHT,JOB_BLADE,JOB_JESTER,JOB_RANGER,JOB_RINGMASTER,JOB_BILLPOSTER,JOB_PSYCHIKEEPER,JOB_ELEMENTOR,JOB_KNIGHT_MASTER,JOB_BLADE_MASTER,JOB_JESTER_MASTER,JOB_RANGER_MASTER,JOB_RINGMASTER_MASTER,JOB_BILLPOSTER_MASTER,JOB_PSYCHIKEEPER_MASTER,JOB_ELEMENTOR_MASTER,JOB_KNIGHT_HERO,JOB_BLADE_HERO,JOB_JESTER_HERO,JOB_RANGER_HERO,JOB_RINGMASTER_HERO,JOB_BILLPOSTER_HERO,JOB_PSYCHIKEEPER_HERO,JOB_ELEMENTOR_HERO,JOB_LORDTEMPLER_HERO,JOB_STORMBLADE_HERO,JOB_WINDLURKER_HERO,JOB_CRACKSHOOTER_HERO,JOB_FORCEMASTER_HERO,JOB_FLORIST_HERO,JOB_MENTALIST_HERO,JOB_ELEMENTORLORD_HERO );	
 		SetBeginCondPreviousQuest( 1,QUEST_SCE_HEROCOMBACK12);	
-		SetEndCondItem(-1, 0, -1, II_SYS_SYS_QUE_HINELRING01, 1, -1, -1, QUEST_DESTINATION_ID_0119 );	
-			
-			
+		SetEndCondItem(-1, 0, -1, II_SYS_SYS_QUE_HINELRING01, 1, -1, -1, QUEST_DESTINATION_ID_0119 );
+
 		SetEndRewardExp( 	2382890	,	2382890	);
 
-	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001785	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001786	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001787	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001788	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001789	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001790	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001791	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001792
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001793
-		);	
 	}		
 }			
 QUEST_SCE_HEROCOMBACK14			
@@ -13480,50 +4208,6 @@ QUEST_SCE_HEROCOMBACK14
 		SetEndRewardExp( 	1191445	,	1191445	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001795	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001796	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001797	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001798	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001799	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001800	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001801
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001802
-		);	
-	}		
 }			
 QUEST_SCE_HEROCOMBACK15			
 {			
@@ -13543,60 +4227,6 @@ QUEST_SCE_HEROCOMBACK15
 		SetBeginCondPreviousQuest( 1,QUEST_SCE_HEROCOMBACK14);	
 		SetEndRewardExp( 	1191445	,	1191445	);
 
-	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001804	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001805	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001806	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN4,	
-		IDS_PROPQUEST_SCENARIO_INC_001807	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001808	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001809	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001810	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001811	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001812
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001813
-		);	
 	}		
 }			
 QUEST_SCE_HEROCOMBACK16			
@@ -13620,55 +4250,6 @@ QUEST_SCE_HEROCOMBACK16
 	SetEndRewardExp( 	2822663	,	2822663	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001815	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001816	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001817	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001818	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001819	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001820	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001821	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001822
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001823
-		);	
-	}		
 }			
 QUEST_SCE_HEROCOMBACK17			
 {			
@@ -13689,45 +4270,6 @@ QUEST_SCE_HEROCOMBACK17
 		SetEndRewardExp( 	1411332	,	1411332	);	
 		SetEndRewardGold(	1000000	,	1000000	);
 
-	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001825	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001826	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001827	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001828	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001829	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001830
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001831
-		);	
 	}		
 }			
 QUEST_SCE_HEROCOMBACK18			
@@ -13750,55 +4292,6 @@ QUEST_SCE_HEROCOMBACK18
 		SetEndRewardExp( 	2822663	,	2822663	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001833	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001834	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001835	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001836	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001837	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001838	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001839	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001840
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001841
-		);	
-	}		
 }			
 QUEST_SCE_HEROCOMBACK19			
 {			
@@ -13818,50 +4311,6 @@ QUEST_SCE_HEROCOMBACK19
 		SetBeginCondPreviousQuest( 1,QUEST_SCE_HEROCOMBACK18);	
 		SetEndRewardExp( 	1411332	,	1411332	);
 
-	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001843	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001844	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001845	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001846	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001847	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001848	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001849
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001850
-		);	
 	}		
 }			
 QUEST_SCE_HEROCOMBACK20			
@@ -13886,50 +4335,6 @@ QUEST_SCE_HEROCOMBACK20
 		SetEndRewardExp( 	1671047	,	1671047	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001852	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001853	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001854	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001855	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001856	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001857	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001858
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001859
-		);	
-	}		
 }			
 QUEST_SCE_HEROCOMBACK21			
 {			
@@ -13952,55 +4357,6 @@ QUEST_SCE_HEROCOMBACK21
 		SetEndRewardGold(	1000000	,	1000000	);	
 		SetEndRewardItem(-1, 0,	-1	,	II_SYS_SYS_SCR_REWARD_BX_ORIMOON	,1);
 
-	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001861	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001862	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001863	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001864	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001865	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001866	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001867	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001868
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001869
-		);	
 	}		
 }			
 QUEST_SCE_HEROCOMBACK22			
@@ -14026,55 +4382,6 @@ QUEST_SCE_HEROCOMBACK22
 		SetEndRewardExp( 	38179579	,	38179579	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001871	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001872	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001873	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001874	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001875	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001876	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001877	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001878
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001879
-		);	
-	}		
 }			
 QUEST_SCE_HEROCOMBACK23			
 {			
@@ -14097,55 +4404,6 @@ QUEST_SCE_HEROCOMBACK23
 		SetEndRewardExp( 	38179579	,	38179579	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001881	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001882	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001883	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001884	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001885	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001886	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001887	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001888
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001889
-		);	
-	}		
 }			
 QUEST_SCE_HEROCOMBACK24			
 {			
@@ -14167,50 +4425,6 @@ QUEST_SCE_HEROCOMBACK24
 		SetEndRewardExp( 	38179579	,	38179579	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001891	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001892	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001893	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001894	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001895	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001896	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001897
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001898
-		);	
-	}		
 }			
 QUEST_SCE_HEROCOMBACK25			
 {			
@@ -14230,55 +4444,6 @@ QUEST_SCE_HEROCOMBACK25
 		SetBeginCondPreviousQuest( 1,QUEST_SCE_HEROCOMBACK24);	
 		SetEndRewardExp( 	19089790	,	19089790	);
 
-	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001900	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001901	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001902	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001903	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001904	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001905	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001906	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001907
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001908
-		);	
 	}		
 }			
 QUEST_SCE_HEROCOMBACK26			
@@ -14301,55 +4466,6 @@ QUEST_SCE_HEROCOMBACK26
 		SetEndRewardGold(	1000000	,	1000000	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001910	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001911	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001912	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001913	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001914	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001915	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001916	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001917
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001918
-		);	
-	}		
 }			
 QUEST_SCE_HEROCOMBACK27			
 {			
@@ -14371,50 +4487,6 @@ QUEST_SCE_HEROCOMBACK27
 		SetEndRewardExp( 	40684821	,	40684821	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001920	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001921	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001922	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001923	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001924	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001925	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001926
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001927
-		);	
-	}		
 }			
 QUEST_SCE_HEROCOMBACK28			
 {			
@@ -14435,60 +4507,6 @@ QUEST_SCE_HEROCOMBACK28
 		SetEndRewardExp( 	20342411	,	20342411	);
 		SetEndRewardGold(	1000000	,	1000000	);
 
-	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001929	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001930	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN3,	
-		IDS_PROPQUEST_SCENARIO_INC_001931	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN4,	
-		IDS_PROPQUEST_SCENARIO_INC_001932	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001933	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001934	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001935	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001936	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001937
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001938
-		);	
 	}		
 }			
 QUEST_SCE_HEROCOMBACK29			
@@ -14517,50 +4535,6 @@ QUEST_SCE_HEROCOMBACK29
 		SetEndRewardExp( 	40684821	,	40684821	);
 
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001940	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001941	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001942	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001943	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001944	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001945	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001946
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001947
-		);	
-	}		
 }			
 QUEST_SCE_HEROCOMBACK30			
 {			
@@ -14585,45 +4559,6 @@ QUEST_SCE_HEROCOMBACK30
 		SetEndRewardGold(	1000000	,	1000000	);	
 		SetEndRewardItem(-1, 0,	-1	,	II_SYS_SYS_SCR_REWARD_BX_ORIMOON	,1);
 
-	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001949	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001950	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001951	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001952	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001953	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001954
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001955
-		);	
 	}		
 }			
 QUEST_SCE_HEROCOMBACK31			
@@ -14680,57 +4615,10 @@ QUEST_SCE_HEROCOMBACK31
 		SetEndRewardItem(-1, 0,	JOB_MENTALIST_HERO	, II_SYS_SYS_SCR_REWARD_BX_CLOCK_INT ,1);
 		SetEndRewardItem(-1, 0,	JOB_ELEMENTORLORD_HERO	, II_SYS_SYS_SCR_REWARD_BX_CLOCK_INT ,1);
 	}		
-	SetDialog		
-	(		
-		QSAY_BEGIN1,	
-		IDS_PROPQUEST_SCENARIO_INC_001957	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN2,	
-		IDS_PROPQUEST_SCENARIO_INC_001958	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_YES,	
-		IDS_PROPQUEST_SCENARIO_INC_001959	
-	);		
-	SetDialog		
-	(		
-		QSAY_BEGIN_NO,	
-		IDS_PROPQUEST_SCENARIO_INC_001960	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_COMPLETE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001961	
-	);		
-	SetDialog		
-	(		
-		QSAY_END_FAILURE1,	
-		IDS_PROPQUEST_SCENARIO_INC_001962	
-	);		
-	state 0		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001963
-		);	
-	}		
-	state 14		
-	{		
-		SetDesc	
-		(	
-			IDS_PROPQUEST_SCENARIO_INC_001964
-		);	
-	}		
-}			
-
-
+}
 
 //18th
 
-							
 QUEST_SCE_FORGOTTENPAST01							
 {							
 	SetTitle						
@@ -14749,55 +4637,6 @@ QUEST_SCE_FORGOTTENPAST01
 		SetBeginCondPreviousQuest( 1,QUEST_SCE_MADRIGALCOLLAPSE21);
 		SetEndRewardExp( 	39037	,	39037	);
 					
-	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001456					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001457					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_001458					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001459					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001460					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001461					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001462					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001463				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001464				
-		);					
 	}						
 }	
 						
@@ -14879,50 +4718,6 @@ QUEST_SCE_FORGOTTENPAST03
 		SetEndRewardGold(	200000	,	200000	);
 				
 	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001477					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001478					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001479					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001480					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001481					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001482					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001483				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001484				
-		);					
-	}						
 }							
 QUEST_SCE_FORGOTTENPAST04							
 {							
@@ -14946,60 +4741,6 @@ QUEST_SCE_FORGOTTENPAST04
 		SetEndRewardExp( 	87710	,	87710	);
 				
 	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001486
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001487
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_001488
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001489
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001490
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,				
-		IDS_PROPQUEST_SCENARIO_INC_001491
-	);
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE2,				
-		IDS_PROPQUEST_SCENARIO_INC_001453
-	);
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001492
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001493				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001494				
-		);					
-	}						
 }							
 QUEST_SCE_FORGOTTENPAST05							
 {							
@@ -15022,46 +4763,6 @@ QUEST_SCE_FORGOTTENPAST05
 		SetEndRewardExp( 	43855	,	43855	);
 		SetEndRewardItem(-1, 0,	-1	,	II_SYS_SYS_SCR_REWARD_BX_AWAKE	,1);
 
-			
-	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001496					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001497					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001498					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001499					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001500					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001501				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001502				
-		);					
 	}						
 }							
 QUEST_SCE_FORGOTTENPAST06							
@@ -15085,55 +4786,6 @@ QUEST_SCE_FORGOTTENPAST06
 		SetEndRewardExp( 	45813	,	45813	);
 
 	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001504					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001505					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_001506					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001507					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001508					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001509					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001510					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001511				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001512				
-		);					
-	}						
 }							
 QUEST_SCE_FORGOTTENPAST07							
 {							
@@ -15155,55 +4807,6 @@ QUEST_SCE_FORGOTTENPAST07
 		SetEndRewardGold(	300000	,	300000	);
 				
 	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001514					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001515					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_001516					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001517					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001518					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001519					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001520					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001521				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001522				
-		);					
-	}						
 }							
 QUEST_SCE_FORGOTTENPAST08							
 {							
@@ -15224,60 +4827,6 @@ QUEST_SCE_FORGOTTENPAST08
 		SetEndCondKillNPC(0,MI_TOMBSTONEBEARER1, 15, 8994, 4142 , QUEST_DESTINATION_ID_0000 );					
 		SetEndRewardExp( 	93789	,	93789	);
 			
-	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001524					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001525					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_001526					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN4,					
-		IDS_PROPQUEST_SCENARIO_INC_001527					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001528					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001529					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001530					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001531					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001532				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001533				
-		);					
 	}						
 }							
 QUEST_SCE_FORGOTTENPAST09							
@@ -15301,55 +4850,6 @@ QUEST_SCE_FORGOTTENPAST09
 		SetEndRemoveItem(0, II_SYS_SYS_QUE_SLAVESTAMP01, 1 );
 		SetEndRewardExp( 	93789	,	93789	);
 				
-	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001535					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001536					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_001537					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001538					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001539					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001540					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001541					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001542				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001543				
-		);					
 	}						
 }							
 QUEST_SCE_FORGOTTENPAST10							
@@ -15375,60 +4875,10 @@ QUEST_SCE_FORGOTTENPAST10
 		SetEndRewardExp( 	112035	,	112035	);
 			
 	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001545					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001546					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_001547					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001548					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001549					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001550					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001551					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001552				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001553				
-		);					
-	}						
 }
 
 //// 18th Completed up to here Steps 1~10 Steps 11~27
 
-							
 QUEST_SCE_FORGOTTENPAST11							
 {							
 	SetTitle						
@@ -15451,53 +4901,6 @@ QUEST_SCE_FORGOTTENPAST11
 		SetEndRemoveItem(0, II_SYS_SYS_QUE_EBLESTRACE01, 1 );					
 		SetEndRewardExp( 	133864	,	133864	);
 			
-	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001555
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001556
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001557
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001558					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001559					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001560					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001561				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001562				
-		);					
 	}						
 }							
 QUEST_SCE_FORGOTTENPAST12							
@@ -15527,50 +4930,6 @@ QUEST_SCE_FORGOTTENPAST12
 		SetEndRewardItem(-1, 0,	JOB_MAGICIAN	,	II_SYS_SYS_SCR_REWARD_BX_40WEAPON_MAG	,1);
 
 	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001564					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001565					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001566					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001567					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001568					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001569					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001570				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001571				
-		);					
-	}						
 }							
 QUEST_SCE_FORGOTTENPAST13							
 {							
@@ -15592,50 +4951,6 @@ QUEST_SCE_FORGOTTENPAST13
 		SetEndRewardExp( 	461376	,	461376	);
 			
 	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001573					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001574					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001575					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001576					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001577					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001578					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001579				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001580				
-		);					
-	}						
 }							
 QUEST_SCE_FORGOTTENPAST14							
 {							
@@ -15655,50 +4970,6 @@ QUEST_SCE_FORGOTTENPAST14
 		SetBeginCondPreviousQuest( 1,QUEST_SCE_FORGOTTENPAST13);					
 		SetEndRewardExp( 	230688	,	230688	);
 			
-	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001582					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001583					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001584					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001585					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001586					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001587					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001588				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001589				
-		);					
 	}						
 }							
 QUEST_SCE_FORGOTTENPAST15							
@@ -15722,60 +4993,6 @@ QUEST_SCE_FORGOTTENPAST15
 		SetEndRewardExp( 	259425	,	259425	);
 		
 	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001591					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001592					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_001593					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN4,					
-		IDS_PROPQUEST_SCENARIO_INC_001594					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001595					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001596					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001597					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001598					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001599				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001600				
-		);					
-	}						
 }							
 QUEST_SCE_FORGOTTENPAST16							
 {							
@@ -15796,65 +5013,6 @@ QUEST_SCE_FORGOTTENPAST16
 		SetEndRewardExp( 	259425	,	259425	);	
 		SetEndRewardGold(	300000	,	300000	);
 			
-	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001602					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001603					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_001604					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN4,					
-		IDS_PROPQUEST_SCENARIO_INC_001605					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN5,					
-		IDS_PROPQUEST_SCENARIO_INC_001606					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001607					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001608					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001609					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001610					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001611				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001612				
-		);					
 	}						
 }							
 QUEST_SCE_FORGOTTENPAST17							
@@ -15877,60 +5035,6 @@ QUEST_SCE_FORGOTTENPAST17
 		SetEndRewardExp( 	518851	,	518851	);
 				
 	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001614					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001615					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_001616					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN4,					
-		IDS_PROPQUEST_SCENARIO_INC_001617					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001618					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001619					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001620					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001621					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001622				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001623				
-		);					
-	}						
 }							
 QUEST_SCE_FORGOTTENPAST18							
 {							
@@ -15951,50 +5055,6 @@ QUEST_SCE_FORGOTTENPAST18
 		SetEndRewardExp( 	271149	,	271149	);	
 		SetEndRewardGold(	300000	,	300000	);
 				
-	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001625					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001626					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001627					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001628					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001629					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001630					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001631				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001632				
-		);					
 	}						
 }							
 QUEST_SCE_FORGOTTENPAST19							
@@ -16017,50 +5077,6 @@ QUEST_SCE_FORGOTTENPAST19
 		SetEndRewardExp( 	542298	,	542298	);
 				
 	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001634					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001635					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001636					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001637					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001638					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001639					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001640				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001641				
-		);					
-	}						
 }							
 QUEST_SCE_FORGOTTENPAST20							
 {							
@@ -16082,60 +5098,6 @@ QUEST_SCE_FORGOTTENPAST20
 		SetEndRewardGold(	300000	,	300000	);
 					
 	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001643					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001644					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_001645					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN4,					
-		IDS_PROPQUEST_SCENARIO_INC_001646					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001647					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001648					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001649					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001650					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001651				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001652				
-		);					
-	}						
 }							
 QUEST_SCE_FORGOTTENPAST21							
 {							
@@ -16156,60 +5118,6 @@ QUEST_SCE_FORGOTTENPAST21
 		SetEndCondKillNPC(0,MI_CARRIERBOMB3, 20, 4078, 4447, QUEST_DESTINATION_ID_0104 );
 		SetEndRewardExp( 	555470	,	555470	);
 					
-	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001654					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001655					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_001656					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN4,					
-		IDS_PROPQUEST_SCENARIO_INC_001657					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_001658					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_001659					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001660					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_001661					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001662				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_001663				
-		);					
 	}						
 }							
 QUEST_SCE_FORGOTTENPAST22							
@@ -16233,58 +5141,7 @@ QUEST_SCE_FORGOTTENPAST22
 		SetEndRewardExp( 	555470	,	555470	);
 				
 	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_001996
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_001997					
-	);						
 
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_002000
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_002001
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002002
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002003
-					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_002004
-				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_002005
-				
-		);					
-	}						
 }							
 QUEST_SCE_FORGOTTENPAST23							
 {							
@@ -16307,64 +5164,6 @@ QUEST_SCE_FORGOTTENPAST23
 		SetEndRemoveItem(0, II_SYS_SYS_QUE_STEELPIECE01, -1 );	
 		SetEndRewardExp( 	663612	,	663612	);
 				
-	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_002007
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_002008
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_002009
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_002010
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_002011
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002012
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002013
-					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_002014
-				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_002015
-				
-		);					
 	}						
 }							
 QUEST_SCE_FORGOTTENPAST24							
@@ -16390,58 +5189,6 @@ QUEST_SCE_FORGOTTENPAST24
 		SetEndRewardGold(	300000	,	300000	);
 			
 	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_002017
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_002018
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_002019
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_002020
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002021
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002022
-					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_002023
-				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_002024
-				
-		);					
-	}						
 }							
 QUEST_SCE_FORGOTTENPAST25							
 {							
@@ -16465,59 +5212,6 @@ QUEST_SCE_FORGOTTENPAST25
 		SetEndRewardExp( 	331806	,	331806	);	
 		SetEndRewardGold(	300000	,	300000	);
 
-		
-	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_002026
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_002027
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_002028
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_002029
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002030
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002031
-					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_002032
-				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_002033
-				
-		);					
 	}						
 }							
 QUEST_SCE_FORGOTTENPAST26							
@@ -16543,58 +5237,6 @@ QUEST_SCE_FORGOTTENPAST26
 		SetEndRewardExp( 	792680	,	792680	);
 		SetEndRewardItem(-1, 0,	-1	,	II_SYS_SYS_SCR_REWARD_BX_ORIMOON	,1);
 	
-	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_002035
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_002036
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_002037
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_002038
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002039
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002040
-					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_002041
-				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_002042
-				
-		);					
 	}						
 }			
 				
@@ -16625,60 +5267,7 @@ QUEST_SCE_FORGOTTENPAST27
 		SetEndRewardItem(-1, 0,	JOB_MAGICIAN	,	II_SYS_SYS_SCR_REWARD_BX_55WEAPON_MAG	,1);
 	
 	}						
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_002044
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_002045
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_002046
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_002047
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002048
-					
-	);						
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002049
-					
-	);						
-	state 0						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_002050
-				
-		);					
-	}						
-	state 14						
-	{						
-		SetDesc					
-		(					
-			IDS_PROPQUEST_SCENARIO_INC_002051
-				
-		);					
-	}						
-}							
-
+}
 
 QUEST_SCE_PERCUSSIONALWORLD01			//Round 18 scenario quest Chapter 4
 {
@@ -16702,67 +5291,6 @@ QUEST_SCE_PERCUSSIONALWORLD01			//Round 18 scenario quest Chapter 4
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002142
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002143
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_002144
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002145
-    
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002146
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002147
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002148
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002149
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002150
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD02
@@ -16788,63 +5316,7 @@ QUEST_SCE_PERCUSSIONALWORLD02
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002152
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002153
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002154
-    
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002155
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002156
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002157
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002158
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002159
-		);
-	}
 }
-
 
 QUEST_SCE_PERCUSSIONALWORLD03
 {
@@ -16869,67 +5341,6 @@ QUEST_SCE_PERCUSSIONALWORLD03
 		SetHeadQuest( 7024 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002161
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002162
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_002163
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002164
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002165
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002166
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002167
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002168
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002169
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD04
@@ -16954,62 +5365,7 @@ QUEST_SCE_PERCUSSIONALWORLD04
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002171
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002172
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002173
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002174
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002175
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002176
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002177
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002178
-		);
-	}
 }
-
 
 QUEST_SCE_PERCUSSIONALWORLD05
 {
@@ -17035,66 +5391,6 @@ QUEST_SCE_PERCUSSIONALWORLD05
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002180
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002181
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_002182
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002183
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002184
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002185
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002186
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002187
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002188
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD06
@@ -17121,62 +5417,7 @@ QUEST_SCE_PERCUSSIONALWORLD06
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002190
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002191
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002192
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002193
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002194
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002195
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002196
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002197
-		);
-	}
 }
-
 
 QUEST_SCE_PERCUSSIONALWORLD07
 {
@@ -17201,72 +5442,6 @@ QUEST_SCE_PERCUSSIONALWORLD07
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002199
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002200
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_002201
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN4,
-		IDS_PROPQUEST_SCENARIO_INC_002202
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002203
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002204
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002205
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002206
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002207
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002208
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD08
@@ -17292,60 +5467,6 @@ QUEST_SCE_PERCUSSIONALWORLD08
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002210
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002211
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002212
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002213
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002214
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002215
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002216
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002217
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD09
@@ -17371,66 +5492,6 @@ QUEST_SCE_PERCUSSIONALWORLD09
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002219
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002220
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_002221
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002222
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002223
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002224
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002225
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002226
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002227
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD10
@@ -17455,66 +5516,6 @@ QUEST_SCE_PERCUSSIONALWORLD10
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002229
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002230
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_002231
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002232
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002233
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002234
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002235
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002236
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002237
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD11
@@ -17540,60 +5541,6 @@ QUEST_SCE_PERCUSSIONALWORLD11
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002239
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002240
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002241
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002242
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002243
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002244
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002245
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002246
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD12
@@ -17620,60 +5567,6 @@ QUEST_SCE_PERCUSSIONALWORLD12
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002248
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002249
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002250
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002251
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002252
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002253
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002254
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002255
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD13
@@ -17701,60 +5594,6 @@ QUEST_SCE_PERCUSSIONALWORLD13
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002257
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002258
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002259
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002260
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002261
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002262
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002263
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002264
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD14
@@ -17780,60 +5619,6 @@ QUEST_SCE_PERCUSSIONALWORLD14
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002266
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002267
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002268
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002269
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002270
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002271
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002272
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002273
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD15
@@ -17861,60 +5646,6 @@ QUEST_SCE_PERCUSSIONALWORLD15
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002275
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002276
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002277
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002278
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002279
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002280
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002281
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002282
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD16
@@ -17941,60 +5672,6 @@ QUEST_SCE_PERCUSSIONALWORLD16
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002284
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002285
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002286
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002287
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002288
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002289
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002290
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002291
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD17
@@ -18020,66 +5697,6 @@ QUEST_SCE_PERCUSSIONALWORLD17
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002293
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002294
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_002295
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002296
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002297
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002298
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002299
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002300
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002301
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD18
@@ -18105,67 +5722,6 @@ QUEST_SCE_PERCUSSIONALWORLD18
 		SetHeadQuest( 7024 );
 	}
 
-
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002303
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002304
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN3,
-		IDS_PROPQUEST_SCENARIO_INC_002305
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002306
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002307
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002308
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002309
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002310
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002311
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD19
@@ -18192,60 +5748,6 @@ QUEST_SCE_PERCUSSIONALWORLD19
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002313
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN2,
-		IDS_PROPQUEST_SCENARIO_INC_002314
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002315
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002316
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002317
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002318
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002319
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002320
-		);
-	}
 }
 
 QUEST_SCE_PERCUSSIONALWORLD20
@@ -18274,54 +5776,6 @@ QUEST_SCE_PERCUSSIONALWORLD20
 		SetHeadQuest( 7024 );
 	}
 
-	SetDialog
-	(
-		QSAY_BEGIN1,
-		IDS_PROPQUEST_SCENARIO_INC_002322
-	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_YES,
-		IDS_PROPQUEST_SCENARIO_INC_002323
-    	);
-
-	SetDialog
-	(
-		QSAY_BEGIN_NO,
-		IDS_PROPQUEST_SCENARIO_INC_002324
-	);
-
-	SetDialog
-	(
-		QSAY_END_COMPLETE1,
-		IDS_PROPQUEST_SCENARIO_INC_002325
-	);
-
-	SetDialog
-	(
-		QSAY_END_FAILURE1,
-		IDS_PROPQUEST_SCENARIO_INC_002326
-	);
-
-	state 0
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002327
-		);
-	}
-	state 14
-	{
-
-		SetDesc
-		(
-
-			IDS_PROPQUEST_SCENARIO_INC_002328
-		);
-	}
 }
 
 QUEST_SCE_NEWHERO01			//22nd Dungeon Entry Scenario Quest				
@@ -18345,69 +5799,8 @@ QUEST_SCE_NEWHERO01			//22nd Dungeon Entry Scenario Quest
 		SetEndRewardExp( 	65479133	,	65479133	);	
 							
 		SetHeadQuest( 7025 );					
-	}						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_002330					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_002331					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_002332					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_002333					
-    							
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_002334					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002335					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002336					
-	);						
-							
-	state 0						
-	{						
-							
-		SetDesc					
-		(					
-							
-			IDS_PROPQUEST_SCENARIO_INC_002337				
-		);					
-	}						
-	state 14						
-	{						
-							
-		SetDesc					
-		(					
-							
-			IDS_PROPQUEST_SCENARIO_INC_002338				
-		);					
-	}						
+	}
+
 }							
 							
 QUEST_SCE_NEWHERO02							
@@ -18430,63 +5823,8 @@ QUEST_SCE_NEWHERO02
 		SetEndRewardItem( -1, 0, -1, II_SYS_BLI_BLI_FLOATINGCASTLE, 1 );					
 							
 		SetHeadQuest( 7025 );					
-	}						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_002340					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_002341					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_002342					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_002343					
-    							
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_002344					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002345					
-	);						
-							
-	state 0						
-	{						
-							
-		SetDesc					
-		(					
-							
-			IDS_PROPQUEST_SCENARIO_INC_002346				
-		);					
-	}						
-	state 14						
-	{						
-							
-		SetDesc					
-		(					
-							
-			IDS_PROPQUEST_SCENARIO_INC_002347				
-		);					
-	}						
+	}
+
 }							
 							
 QUEST_SCE_NEWHERO03							
@@ -18513,63 +5851,8 @@ QUEST_SCE_NEWHERO03
 		SetEndRewardExp( 	65479133	,	65479133	);	
 							
 		SetHeadQuest( 7025 );					
-	}						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_002349					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_002350					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_002351					
-    							
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_002352					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002353					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002354					
-	);						
-							
-	state 0						
-	{						
-							
-		SetDesc					
-		(					
-							
-			IDS_PROPQUEST_SCENARIO_INC_002355				
-		);					
-	}						
-	state 14						
-	{						
-							
-		SetDesc					
-		(					
-							
-			IDS_PROPQUEST_SCENARIO_INC_002356				
-		);					
-	}						
+	}
+
 }							
 							
 QUEST_SCE_NEWHERO04							
@@ -18592,63 +5875,8 @@ QUEST_SCE_NEWHERO04
 		SetEndRewardItem( -1, 0, -1, II_SYS_SYS_SCR_REGION_RHISISRUINS_BUFF_1HOUR, 1 );					
 							
 		SetHeadQuest( 7025 );					
-	}						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_002358					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_002359					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_002360					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_002361					
-    							
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_002362					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002363					
-	);						
-							
-	state 0						
-	{						
-							
-		SetDesc					
-		(					
-							
-			IDS_PROPQUEST_SCENARIO_INC_002364				
-		);					
-	}						
-	state 14						
-	{						
-							
-		SetDesc					
-		(					
-							
-			IDS_PROPQUEST_SCENARIO_INC_002365				
-		);					
-	}						
+	}
+
 }							
 							
 QUEST_SCE_NEWHERO05							
@@ -18671,57 +5899,8 @@ QUEST_SCE_NEWHERO05
 		SetEndRewardTeleport( 236, 1120, 109, 52)					
 							
 		SetHeadQuest( 7025 );					
-	}						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_002367					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_002368					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_002369					
-    							
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_002370					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002371					
-	);						
-							
-	state 0						
-	{						
-							
-		SetDesc					
-		(					
-							
-			IDS_PROPQUEST_SCENARIO_INC_002372				
-		);					
-	}						
-	state 14						
-	{						
-							
-		SetDesc					
-		(					
-							
-			IDS_PROPQUEST_SCENARIO_INC_002373				
-		);					
-	}						
+	}
+
 }							
 							
 QUEST_SCE_NEWHERO06							
@@ -18744,64 +5923,8 @@ QUEST_SCE_NEWHERO06
 		SetEndRewardExp( 	1	,	1	);	
 							
 		SetHeadQuest( 7025 );					
-	}						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_002375					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_002376					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_002377					
-    							
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_002378					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002379					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_END_FAILURE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002380					
-	);						
-							
-							
-	state 0						
-	{						
-							
-		SetDesc					
-		(					
-							
-			IDS_PROPQUEST_SCENARIO_INC_002381				
-		);					
-	}						
-	state 14						
-	{						
-							
-		SetDesc					
-		(					
-							
-			IDS_PROPQUEST_SCENARIO_INC_002382				
-		);					
-	}						
+	}
+
 }							
 							
 QUEST_SCE_NEWHERO07							
@@ -18824,61 +5947,6 @@ QUEST_SCE_NEWHERO07
 		SetEndRewardItem( -1, 0, -1, II_SYS_SYS_SCR_REGION_RHISISRUINS_BUFF_1HOUR, 1 );					
 							
 		SetHeadQuest( 7025 );					
-	}						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN1,					
-		IDS_PROPQUEST_SCENARIO_INC_002384					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN2,					
-		IDS_PROPQUEST_SCENARIO_INC_002385					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN3,					
-		IDS_PROPQUEST_SCENARIO_INC_002386					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN_YES,					
-		IDS_PROPQUEST_SCENARIO_INC_002387					
-    							
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_BEGIN_NO,					
-		IDS_PROPQUEST_SCENARIO_INC_002388					
-	);						
-							
-	SetDialog						
-	(						
-		QSAY_END_COMPLETE1,					
-		IDS_PROPQUEST_SCENARIO_INC_002389					
-	);						
-							
-	state 0						
-	{						
-							
-		SetDesc					
-		(					
-							
-			IDS_PROPQUEST_SCENARIO_INC_002390				
-		);					
-	}						
-	state 14						
-	{						
-							
-		SetDesc					
-		(					
-							
-			IDS_PROPQUEST_SCENARIO_INC_002391				
-		);					
-	}						
+	}
+
 }
