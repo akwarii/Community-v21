@@ -1,0 +1,77 @@
+# Guild siege (guild combat). Amounts of penya, sizes and percents of the siege rules.
+
+join_penya = 100000000
+guild_level = 20
+min_join_guild_size = 3
+max_join_guild_size = 8
+max_player_life = 6
+max_join_member_size = 10
+max_war_player = 5
+max_map_time = 10
+item_penya = 1000
+max_guild_percent = 0
+max_player_percent = 0
+request_cancel_percent = 80
+not_request_percent = 98
+
+# Automatic opening: day (1-7), hour, minute. The main server build uses auto_open_live, every other build auto_open_test.
+[[auto_open_live]]
+day = 7  # Day Hour (enter in 24-hour format) Minute
+hour = 18
+minute = 30
+
+[[auto_open_test]]
+day = 1  # Day Hour (enter in 24-hour format) Minute
+hour = 17
+minute = 0
+
+[[auto_open_test]]
+day = 2  # Day Hour (enter in 24-hour format) Minute
+hour = 17
+minute = 0
+
+[[auto_open_test]]
+day = 3  # Day Hour (enter in 24-hour format) Minute
+hour = 17
+minute = 0
+
+[[auto_open_test]]
+day = 4  # Day Hour (enter in 24-hour format) Minute
+hour = 17
+minute = 0
+
+[[auto_open_test]]
+day = 5  # Day Hour (enter in 24-hour format) Minute
+hour = 17
+minute = 0
+
+[[auto_open_test]]
+day = 6  # Day Hour (enter in 24-hour format) Minute
+hour = 17
+minute = 0
+
+[[auto_open_test]]
+day = 7  # Day Hour (enter in 24-hour format) Minute
+hour = 17
+minute = 0
+
+# The siege steps. kind: open, maintenance or war. count is the length value the server keeps for the kind.
+# action: ALLMSG GUILDMSG JOINMSG WORLDMSG (message: time ms, text id, state), STATE WARSTATE WAIT (state change: time ms, command, parameter).
+[[process]]
+kind = "open"
+count = 14  # Open time
+steps = [
+  { action = "WORLDMSG", time = 5000, command = 2706, param = 101 },  # TID_GAME_GUILDCOMBAT_OPEN_READY_MSG
+  { action = "WARSTATE", time = 3600000, command = 101, param = 102 },  # NOTENTER_COUNT_STATE
+  { action = "WARSTATE", time = 0, command = 102, param = 0 },  # ENTER_STATE
+  { action = "ALLMSG", time = 420000, command = 2710, param = 103 },  # TID_GAME_GUILDCOMBAT_OPEN_MSG
+  { action = "STATE", time = 0, command = 2, param = 0 },  # WAR_STATE
+  { action = "WARSTATE", time = 60000, command = 103, param = 104 },  # MAINTENANCE_STATE
+  { action = "WARSTATE", time = 1800000, command = 104, param = 105 },  # WAR_WAR_STATE
+  { action = "STATE", time = 0, command = 3, param = 0 },  # COMPLET_CLOSE_STATE
+  { action = "WARSTATE", time = 0, command = 105, param = 0 },  # WAR_CLOSE_STATE
+  { action = "WAIT", time = 10000, command = 0, param = 0 },  # WAIT
+  { action = "WARSTATE", time = 0, command = 106, param = 0 },  # WAR_CLOSE_WAIT_STATE
+  { action = "STATE", time = 30000, command = 4, param = 107 },  # GM_COLSE_STATE
+  { action = "WARSTATE", time = 0, command = 107, param = 0 },  # WAR_TELEPORT_STATE
+]

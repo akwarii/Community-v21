@@ -258,7 +258,7 @@ public:
 							BOOL bKillDiffernceGuild, BOOL bMaster, BOOL bDefender, BOOL bLastLife );
 	void	AddvecGCPlayerPoint( u_long uidPlayer, int nJob, int nPoint );
 #ifdef __WORLDSERVER
-	BOOL	LoadScript( LPCSTR lpszFileName );
+	BOOL	LoadScript();
 	void	JoinGuildCombat( u_long idGuild, DWORD dwPenya, BOOL bRequest );
 	void	AddSelectPlayer( u_long idGuild, u_long uidPlayer );
 	void	GetSelectPlayer( u_long idGuild, std::vector<__JOINPLAYER> &vecSelectPlayer );

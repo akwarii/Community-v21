@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "FLToml.h"
 
 #include "eveschool.h"
 #ifdef __WORLDSERVER
@@ -2175,276 +2176,165 @@ void CGuildCombat::ProcessCommand()
 }
 
 
-BOOL CGuildCombat::LoadScript( LPCSTR lpszFileName )
+BOOL CGuildCombat::LoadScript()
 {
-	CScanner s;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), lpszFileName );
-
-	if( !s.Load( szFullPath ) )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+	FLToml kToml;
+	if( kToml.Load( "Guild/GuildCombat.toml" ) == false )
 		return FALSE;
-	}
 
 	ZeroMemory( m_nProcessCount, sizeof( int ) * 25 );
 	ZeroMemory( GuildCombatProcess, sizeof( __GuildCombatProcess ) * 250 );
-	int		nCount;
-	int		nAutoOpenCnt = 0;
 
-	while( s.tok != FINISHED )
-	{
-		nCount = -1;
-
+	// the main server build opens by auto_open_live, every other build by auto_open_test
 #if defined(__MAINSERVER)
-		if( s.Token == _T( "AUTO_OPEN_IDC" ) )
-		{
-			s.GetToken();	// {
-			s.GetToken();	// {
-
-			int nDay, nTime1, nTime2;
-			while( *s.token != '}' )
-			{
-				if( nAutoOpenCnt >= 7 )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Auto start setting count exceeded!!" ) );
-					return FALSE;
-				}
-
-				nDay = atoi( s.Token );
-				m_nDay = nDay;
-				if( nDay <= 0 || nDay > 7 )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Day Error = %d" ), nDay );
-					return FALSE;
-				}
-				__AutoOpen[nDay-1].bUseing = TRUE;
-
-				nTime1 = s.GetNumber();
-				if( nTime1 < 0 || nTime1 > 24 )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Time Error = %d" ), nTime1 );
-					return FALSE;
-				}
-				__AutoOpen[nDay-1].nHour = nTime1;
-
-				nTime2 = s.GetNumber();
-				if( nTime2 < 0 || nTime2 > 59 )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Time Error = %d" ), nTime2 );
-					return FALSE;
-				}
-				__AutoOpen[nDay-1].nMinute = nTime2;
-
-				nAutoOpenCnt++;
-
-				s.GetToken();
-			}
-		}
+	const char* szAutoOpen		= "auto_open_live";
+	const char* szOtherAutoOpen	= "auto_open_test";
 #else
-		if( s.Token == _T( "AUTO_OPEN_TEST" ) )
-		{
-			s.GetToken();	// {
-			s.GetToken();	// {
-
-			int nDay, nTime1, nTime2;
-			while( *s.token != '}' )
-			{
-				if( nAutoOpenCnt >= 7 )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Auto start setting count exceeded!!" ) );
-					return FALSE;
-				}
-
-				nDay = atoi( s.Token );
-				m_nDay = nDay;
-				if( nDay <= 0 || nDay > 7 )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Day Error = %d" ), nDay );
-					return FALSE;
-				}
-				__AutoOpen[nDay-1].bUseing = TRUE;
-
-				nTime1 = s.GetNumber();
-				if( nTime1 < 0 || nTime1 > 24 )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Time Error = %d" ), nTime1 );
-					return FALSE;
-				}
-				__AutoOpen[nDay-1].nHour = static_cast< BYTE >( nTime1 );
-
-				nTime2 = s.GetNumber();
-				if( nTime2 < 0 || nTime2 > 59 )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Time Error = %d" ), nTime2 );
-					return FALSE;
-				}
-				__AutoOpen[nDay-1].nMinute = static_cast< BYTE >( nTime2 );
-
-				nAutoOpenCnt++;
-
-				s.GetToken();
-			}
-		}
+	const char* szAutoOpen		= "auto_open_test";
+	const char* szOtherAutoOpen	= "auto_open_live";
 #endif
-		else if( s.Token == _T( "JOINPENYA" ) )
+	for( const FLTomlTable& kOther : kToml.Tables( szOtherAutoOpen ) )
+		kOther.Skip();
+
+	int nAutoOpenCnt = 0;
+	for( const FLTomlTable& kOpen : kToml.Tables( szAutoOpen ) )
+	{
+		if( nAutoOpenCnt >= 7 )
 		{
-			m_nJoinPanya = s.GetNumber();
-		}
-		else if( s.Token == _T( "GUILDLEVEL" ) )
-		{
-			m_nGuildLevel = s.GetNumber();
-		}
-//sun: 8, // __GUILDCOMBAT_85
-		else if( s.Token == _T( "MINJOINGUILDSIZE" ) )
-		{
-			m_nMinGuild = s.GetNumber();
+			FLERROR_LOG( PROGRAM_NAME, _T( "Auto start setting count exceeded!!" ) );
+			return FALSE;
 		}
 
-		else if( s.Token == _T( "MAXJOINGUILDSIZE" ) )
+		const int nDay	= kOpen.Int( "day" );
+		m_nDay	= nDay;
+		if( nDay <= 0 || nDay > 7 )
 		{
-			m_nMaxGuild = s.GetNumber();
+			FLERROR_LOG( PROGRAM_NAME, _T( "Day Error = %d" ), nDay );
+			return FALSE;
 		}
-		else if( s.Token == _T( "MAXPLAYERLIFE" ) )
-		{
-			m_nMaxPlayerLife = s.GetNumber();
-		}
-		else if( s.Token == _T( "MAXWARPLAYER" ) )
-		{
-			m_nMaxWarPlayer = s.GetNumber();
-		}
-		else if( s.Token == _T( "MAXMAPTIME" ) )
-		{
-			m_nMaxMapTime = s.GetNumber();
-		}
-		else if( s.Token == _T( "MAXJOINMEMBERSIZE" ) )
-		{
-			m_nMaxJoinMember = s.GetNumber();
-		}
-		else if( s.Token == _T( "MAXGUILDPERCENT" ) )
-		{
-			m_nMaxGuildPercent = s.GetNumber();
-		}
-		else if( s.Token == _T( "MAXPLAYERPERCENT" ) )
-		{
-			m_nMaxPlayerPercent = s.GetNumber();
-		}
-		else if( s.Token == _T( "REQUESTCANCLEPERCENT" ) )
-		{
-			m_nRequestCanclePercent = s.GetNumber();
-		}
-		else if( s.Token == _T( "NOTREQUESTPERCENT" ) )
-		{
-			m_nNotRequestPercent = s.GetNumber();
-		}
-		else if( s.Token == _T( "ITEMPENYA" ) )
-		{
-			m_nItemPenya = s.GetNumber();
-		}
-//sun: 8, // __GUILDCOMBAT_85
-		else if( s.Token == _T( "MAX_GCSIENDITEM" ) )
-		{
-			m_nMaxGCSendItem = s.GetNumber();
-		}
-		else if( s.Token == _T( "GCSENDITEM" ) )
-		{
-			int nWinCount = s.GetNumber();
-			s.GetToken();
-			DWORD dwItemId = CScript::GetDefineNum( s.Token );
-			if( dwItemId == -1 )
-			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Set an item that does not exist" ) );
-				return FALSE;
-			}
-			int nItemNum = s.GetNumber();
-			__GCSENDITEM GCSendItem;
-			GCSendItem.nWinCount = nWinCount;
-			GCSendItem.dwItemId = dwItemId;
-			GCSendItem.nItemNum = nItemNum;
-			vecGCSendItem.push_back( GCSendItem );
-		}
-		else if( s.Token == _T( "REWARD_ITEM" ) )
-		{
-			__GCREWARDITEM rewardItem;
-			rewardItem.m_dwRank = s.GetNumber();
-			rewardItem.m_nWinCount  = s.GetNumber();
-			s.GetToken();
-			rewardItem.m_dwRewardItemID	= static_cast<DWORD>( CScript::GetDefineNum( s.Token ) );
-			const T_ITEM_SPEC* pITemSpec	= g_xSpecManager->GetSpecItem( rewardItem.m_dwRewardItemID );
-			if( pITemSpec == NULL )
-			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID REWARD ITEM ID. ITEM_ID(%u) ]" ), rewardItem.m_dwRewardItemID );
-				RELEASE_BREAK;
-				return FALSE;
-			}
-			rewardItem.m_nItemNum = s.GetNumber();
-			m_vecRewardItem.push_back(rewardItem);
+		__AutoOpen[nDay-1].bUseing	= TRUE;
 
-		}
-
-		else if( s.Token == _T( "OPEN" ) )
+		const int nTime1	= kOpen.Int( "hour" );
+		if( nTime1 < 0 || nTime1 > 24 )
 		{
-			nCount = 0;
+			FLERROR_LOG( PROGRAM_NAME, _T( "Time Error = %d" ), nTime1 );
+			return FALSE;
 		}
-		else if( s.Token == _T( "MAINTENANCE" ) )
-		{
-			nCount = 1;
-		}
-		else if( s.Token == _T( "WAR" ) )
-		{
-			nCount = 2;
-		}
+		__AutoOpen[nDay-1].nHour	= static_cast< BYTE >( nTime1 );
 
-		if( nCount != -1 )
+		const int nTime2	= kOpen.Int( "minute" );
+		if( nTime2 < 0 || nTime2 > 59 )
 		{
-			m_nProcessCount[nCount] = s.GetNumber();
-			s.GetToken();	// {
-			s.GetToken();	// {
-			int nSoCount = 0;
-			while( *s.token != '}' )
-			{
-				if( s.Token == _T( "ALLMSG" ) )
-				{
-					GuildCombatProcess[25*nCount+nSoCount].nState	= ALLMSG;
-				}
-				else if( s.Token == _T( "GUILDMSG" ) )
-				{
-					GuildCombatProcess[25*nCount+nSoCount].nState	= GUILDMSG;
-				}
-				else if( s.Token == _T( "JOINMSG" ) )
-				{
-					GuildCombatProcess[25*nCount+nSoCount].nState	= JOINMSG;
-				}
-				else if( s.Token == _T( "WORLDMSG" ) )
-				{
-					GuildCombatProcess[25*nCount+nSoCount].nState	= WORLDMSG;
-				}
-				else if( s.Token == _T( "STATE" ) )
-				{
-					GuildCombatProcess[25*nCount+nSoCount].nState	= STATE;
-				}
-				else if( s.Token == _T( "WARSTATE" ) )
-				{
-					GuildCombatProcess[25*nCount+nSoCount].nState	= WARSTATE;
-				}
-				else if( s.Token == _T( "WAIT" ) )
-				{
-					GuildCombatProcess[25*nCount+nSoCount].nState	= WAIT;
-				}
-				GuildCombatProcess[25*nCount+nSoCount].dwTime	= s.GetNumber();
-				GuildCombatProcess[25*nCount+nSoCount].dwCommand	= s.GetNumber();
-				GuildCombatProcess[25*nCount+nSoCount].dwParam		= s.GetNumber();
-				if( GuildCombatProcess[25*nCount+nSoCount].nState == STATE )
-					m_nProcessCount[GuildCombatProcess[25*nCount+nSoCount].dwCommand] = 25*nCount+nSoCount;
-
-				++nSoCount;
-				s.GetToken();
-			}
+			FLERROR_LOG( PROGRAM_NAME, _T( "Time Error = %d" ), nTime2 );
+			return FALSE;
 		}
+		__AutoOpen[nDay-1].nMinute	= static_cast< BYTE >( nTime2 );
 
-		s.GetToken();
+		nAutoOpenCnt++;
 	}
+
+	m_nJoinPanya			= kToml.Int( "join_penya", m_nJoinPanya );
+	m_nGuildLevel			= kToml.Int( "guild_level", m_nGuildLevel );
+	m_nMinGuild				= kToml.Int( "min_join_guild_size", m_nMinGuild );
+	m_nMaxGuild				= kToml.Int( "max_join_guild_size", m_nMaxGuild );
+	m_nMaxPlayerLife		= kToml.Int( "max_player_life", m_nMaxPlayerLife );
+	m_nMaxWarPlayer			= kToml.Int( "max_war_player", m_nMaxWarPlayer );
+	m_nMaxMapTime			= kToml.Int( "max_map_time", m_nMaxMapTime );
+	m_nMaxJoinMember		= kToml.Int( "max_join_member_size", m_nMaxJoinMember );
+	m_nMaxGuildPercent		= kToml.Int( "max_guild_percent", m_nMaxGuildPercent );
+	m_nMaxPlayerPercent		= kToml.Int( "max_player_percent", m_nMaxPlayerPercent );
+	m_nRequestCanclePercent	= kToml.Int( "request_cancel_percent", m_nRequestCanclePercent );
+	m_nNotRequestPercent	= kToml.Int( "not_request_percent", m_nNotRequestPercent );
+	m_nItemPenya			= kToml.Int( "item_penya", m_nItemPenya );
+	m_nMaxGCSendItem		= kToml.Int( "max_send_item", m_nMaxGCSendItem );
+
+	for( const FLTomlTable& kSend : kToml.Tables( "send_item" ) )
+	{
+		__GCSENDITEM GCSendItem;
+		GCSendItem.nWinCount	= kSend.Int( "wins" );
+		GCSendItem.dwItemId		= kSend.Symbol( "item", -1, "II_" );
+		GCSendItem.nItemNum		= kSend.Int( "count" );
+		vecGCSendItem.push_back( GCSendItem );
+	}
+
+	for( const FLTomlTable& kReward : kToml.Tables( "reward_item" ) )
+	{
+		__GCREWARDITEM rewardItem;
+		rewardItem.m_dwRank			= kReward.Int( "rank" );
+		rewardItem.m_nWinCount		= kReward.Int( "wins" );
+		rewardItem.m_dwRewardItemID	= static_cast<DWORD>( kReward.Symbol( "item", -1, "II_" ) );
+		const T_ITEM_SPEC* pITemSpec	= g_xSpecManager->GetSpecItem( rewardItem.m_dwRewardItemID );
+		if( pITemSpec == NULL )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID REWARD ITEM ID. ITEM_ID(%u) ]" ), rewardItem.m_dwRewardItemID );
+			RELEASE_BREAK;
+			return FALSE;
+		}
+		rewardItem.m_nItemNum	= kReward.Int( "count" );
+		m_vecRewardItem.push_back(rewardItem);
+	}
+
+	// the siege steps of open, maintenance and war
+	for( const FLTomlTable& kProcess : kToml.Tables( "process" ) )
+	{
+		const std::string strKind	= kProcess.String( "kind" );
+		int nCount	= -1;
+		if( strKind == "open" )
+			nCount	= 0;
+		else if( strKind == "maintenance" )
+			nCount	= 1;
+		else if( strKind == "war" )
+			nCount	= 2;
+		else
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML Guild/GuildCombat.toml line %d process.kind: must be open, maintenance or war ]" ), kProcess.Line( "kind" ) );
+			return FALSE;
+		}
+
+		m_nProcessCount[nCount]	= kProcess.Int( "count" );
+		int nSoCount	= 0;
+		for( const FLTomlTable& kStep : kProcess.Tables( "steps" ) )
+		{
+			if( nSoCount >= 25 )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML Guild/GuildCombat.toml: more than 25 steps in the %s process ]" ), strKind.c_str() );
+				return FALSE;
+			}
+
+			__GuildCombatProcess& rStep	= GuildCombatProcess[25*nCount+nSoCount];
+			const std::string strAction	= kStep.String( "action" );
+			if( strAction == "ALLMSG" )
+				rStep.nState	= ALLMSG;
+			else if( strAction == "GUILDMSG" )
+				rStep.nState	= GUILDMSG;
+			else if( strAction == "JOINMSG" )
+				rStep.nState	= JOINMSG;
+			else if( strAction == "WORLDMSG" )
+				rStep.nState	= WORLDMSG;
+			else if( strAction == "STATE" )
+				rStep.nState	= STATE;
+			else if( strAction == "WARSTATE" )
+				rStep.nState	= WARSTATE;
+			else if( strAction == "WAIT" )
+				rStep.nState	= WAIT;
+			else
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML Guild/GuildCombat.toml line %d step.action: unknown action %s ]" ), kStep.Line( "action" ), strAction.c_str() );
+				return FALSE;
+			}
+			rStep.dwTime	= kStep.Int( "time" );
+			rStep.dwCommand	= kStep.Int( "command" );
+			rStep.dwParam	= kStep.Int( "param" );
+			if( rStep.nState == STATE )
+				m_nProcessCount[rStep.dwCommand]	= 25*nCount+nSoCount;
+
+			++nSoCount;
+		}
+	}
+	kToml.ReportUnused();
+	if( kToml.Ok() == false )
+		return FALSE;
+
 
 	if( CheckScriptData() == false )
 	{

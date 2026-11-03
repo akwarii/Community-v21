@@ -205,9 +205,9 @@ BOOL CRunObject::Init( void )
 			return FALSE;
 		}
 	}
-	if( g_eLocal.GetState( EVE_GUILDCOMBAT ) && !g_GuildCombatMng.LoadScript( "Guild/GuildCombat.txt" ) )
+	if( g_eLocal.GetState( EVE_GUILDCOMBAT ) && !g_GuildCombatMng.LoadScript() )
 	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "Guild/GuildCombat.txt not found" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "Guild/GuildCombat.toml not found" ) );
 		return FALSE;
 	}
 
