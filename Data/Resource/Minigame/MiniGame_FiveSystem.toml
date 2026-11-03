@@ -1,0 +1,36 @@
+# Five bet: the bet range, the prize multiplier and, per number of winners, the share range (n/1000000).
+
+min_penya = 100
+max_penya = 100000000
+multiple = 5
+
+[[percent]]
+count = 0
+min = 166667
+max = 166667
+
+[[percent]]
+count = 1
+min = 160000
+max = 168000
+
+[[percent]]
+count = 2
+min = 160000
+max = 170000
+
+[[percent]]
+count = 3
+min = 160000
+max = 173333
+
+[[percent]]
+count = 4
+min = 160000
+max = 180000
+
+[[percent]]
+count = 5
+min = 160000
+max = 200000
+

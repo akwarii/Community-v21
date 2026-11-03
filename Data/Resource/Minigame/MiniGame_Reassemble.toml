@@ -1,0 +1,9 @@
+# Reassemble: the card items (at most 10 are used) and the prize list with chances (n/1000000).
+
+cards = ["II_SYS_SYS_QUE_HOLYRED", "II_SYS_SYS_QUE_HOLYRED", "II_SYS_SYS_QUE_HOLYRED", "II_SYS_SYS_QUE_HOLYBLUE", "II_SYS_SYS_QUE_HOLYBLUE", "II_SYS_SYS_QUE_HOLYBLUE", "II_SYS_SYS_QUE_HOLYYELLOW", "II_SYS_SYS_QUE_HOLYYELLOW", "II_SYS_SYS_QUE_HOLYYELLOW"]
+
+[[item]]
+item = "II_SYS_SYS_SCR_BXTREASURE03"
+count = 1
+chance = 1000000
+

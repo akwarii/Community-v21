@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "StdAfx.h"
+#include "FLToml.h"
 #include "MiniGame.h"
 #ifdef __WORLDSERVER
 #include "../WorldServer/User.h"
@@ -643,194 +644,117 @@ int CMiniGame::GetKawibawiboYou( int nMy, int nResult )
 
 BOOL CMiniGame::Load_Alphabet()
 {
-	CScanner s;
-	if( !s.Load( "Minigame/MiniGame_Alphabet.txt", 0 ) )
+	FLToml kToml;
+	if( kToml.Load( "Minigame/MiniGame_Alphabet.toml" ) == false )
 		return FALSE;
 
-	s.GetToken();
-
-	while( s.tok != FINISHED )
+	m_nPayPenya	= kToml.Int( "pay_penya", m_nPayPenya );
+	for( const FLTomlTable& kWord : kToml.Tables( "word" ) )
 	{
-		if( s.Token == _T( "PENYA" ) )
-		{
-			m_nPayPenya  = s.GetNumber();
-		}
-		else if( s.Token == _T( "WORD" ) )
-		{
-			s.GetToken();
+		__ALPHABET	Alpabet;
+		Alpabet.strWord	= kWord.String( "word" ).c_str();
+		Alpabet.strWord.MakeUpper();
+		Alpabet.nPublic	= kWord.Int( "public" );
+		char szQuestionKey[ 64 ];
+		_snprintf_s( szQuestionKey, _countof( szQuestionKey ), _TRUNCATE, "ALPHABET_QUESTION_ID_%04d", kWord.Int( "question" ) );
+		std::map< std::string, std::string >::const_iterator it = CScript::m_mapString.find( szQuestionKey );		// Text/<language>/Minigame/alphabet.csv
+		if( it != CScript::m_mapString.end() )
+			Alpabet.strQuestion = it->second.c_str();
+		else
+			FLERROR_LOG( PROGRAM_NAME, _T( "Non-existent question ID -> %s" ), szQuestionKey );
 
-			__ALPHABET	Alpabet;
-			Alpabet.strWord = s.Token;
-			Alpabet.strWord.MakeUpper();
-			Alpabet.nPublic = s.GetNumber();
-			s.GetLastFull();
-			char szQuestionKey[ 64 ];
-			_snprintf_s( szQuestionKey, _countof( szQuestionKey ), _TRUNCATE, "ALPHABET_QUESTION_ID_%04d", atoi( s.Token.Right(4) ) );
-			std::map< std::string, std::string >::const_iterator it = CScript::m_mapString.find( szQuestionKey );		// Text/<language>/Minigame/alphabet.csv
-			if( it != CScript::m_mapString.end() )
-				Alpabet.strQuestion = it->second.c_str();
-			else
-				FLERROR_LOG( PROGRAM_NAME, _T( "Non-existent question ID -> %s" ), s.Token.GetString() );
-
-			s.GetToken();	// {
-			s.GetToken();
-			while( *s.token != '}' )
-			{
-				__ITEMGAME	ItemGame;
-				ItemGame.dwItemId = CScript::GetDefineNum( s.Token );
-				if( ItemGame.dwItemId == -1 )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Set an item that does not exist" ) );
-					return FALSE;
-				}
-				ItemGame.nItemCount = s.GetNumber();
-				ItemGame.dwPer = s.GetNumber();
-				Alpabet.vecItem.push_back( ItemGame );
-				s.GetToken();
-			}
-			m_vecAlphabet.push_back( Alpabet );
+		for( const FLTomlTable& kItem : kWord.Tables( "items" ) )
+		{
+			__ITEMGAME	ItemGame;
+			ItemGame.dwItemId	= kItem.Symbol( "item", -1, "II_" );
+			ItemGame.nItemCount	= kItem.Int( "count" );
+			ItemGame.dwPer		= kItem.Int( "chance" );
+			Alpabet.vecItem.push_back( ItemGame );
 		}
-		s.GetToken();
+		m_vecAlphabet.push_back( Alpabet );
 	}
-	return TRUE;
+	kToml.ReportUnused();
+
+
+	return kToml.Ok() ? TRUE : FALSE;
 }
 
 
 BOOL CMiniGame::Load_KawiBawiBo()
 {
-	CScanner s;
-
-	if( !s.Load( "Minigame/MiniGame_KawiBawiBo.txt", 0 ) )
+	FLToml kToml;
+	if( kToml.Load( "Minigame/MiniGame_KawiBawiBo.toml" ) == false )
 		return FALSE;
 
-	s.GetToken();
-
 	int nMaxWin = 0;
-	while( s.tok != FINISHED )
+	for( const FLTomlTable& kSend : kToml.Tables( "send_item" ) )
 	{
-		if( s.Token == _T( "SENDITEM" ))
-		{
-			__KAWIBAWIBO	KawiBawiBo;
+		__KAWIBAWIBO	KawiBawiBo;
 
-			int nWinCount = s.GetNumber();
-			KawiBawiBo.dwDraw	= s.GetNumber();
-			KawiBawiBo.dwLost	= s.GetNumber();
-			KawiBawiBo.dwWin	= s.GetNumber();
-			s.GetToken();
-			KawiBawiBo.dwItemId = CScript::GetDefineNum( s.Token );
-			if( KawiBawiBo.dwItemId == -1 )
-			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Set an item that does not exist" ) );
-				return FALSE;
-			}
+		const int nWinCount	= kSend.Int( "wins" );
+		KawiBawiBo.dwDraw	= kSend.Int( "draw" );
+		KawiBawiBo.dwLost	= kSend.Int( "lost" );
+		KawiBawiBo.dwWin	= kSend.Int( "win" );
+		KawiBawiBo.dwItemId	= kSend.Symbol( "item", -1, "II_" );
+		KawiBawiBo.nItemCount	= kSend.Int( "count" );
 
-			KawiBawiBo.nItemCount = s.GetNumber();
+		m_mapKawiBawiBo.insert(std::make_pair( nWinCount, KawiBawiBo) );
 
-			m_mapKawiBawiBo.insert(std::make_pair( nWinCount, KawiBawiBo) );
-
-			if( nMaxWin < nWinCount )
-				nMaxWin = nWinCount;
-		}
-		s.GetToken();
+		if( nMaxWin < nWinCount )
+			nMaxWin = nWinCount;
 	}
+	kToml.ReportUnused();
 
 	nKawiBawiBo_MaxWin = nMaxWin;
-	return TRUE;
+
+	return kToml.Ok() ? TRUE : FALSE;
 }
 
 BOOL CMiniGame::Load_FiveSystem()
 {
-	CScanner s;
-
-	if( !s.Load( "Minigame/MiniGame_FiveSystem.txt", 0 ) )
+	FLToml kToml;
+	if( kToml.Load( "Minigame/MiniGame_FiveSystem.toml" ) == false )
 		return FALSE;
 
-	s.GetToken();
-
-	while( s.tok != FINISHED )
+	m_nBetMinPenya	= kToml.Int( "min_penya", m_nBetMinPenya );
+	m_nBetMaxPenya	= kToml.Int( "max_penya", m_nBetMaxPenya );
+	m_nMultiple		= kToml.Int( "multiple", m_nMultiple );
+	for( const FLTomlTable& kPercent : kToml.Tables( "percent" ) )
 	{
-		if( s.Token == _T( "MINPENYA" ) )
-		{
-			m_nBetMinPenya = s.GetNumber();
-		}
-
-		else if( s.Token == _T( "MAXPENYA" ) )
-		{
-			m_nBetMaxPenya = s.GetNumber();
-		}
-		else if( s.Token == _T( "PERCENT" ) )
-		{
-			__FIVESYSTEM	FiveSystem;
-
-			int nCount = s.GetNumber();
-			FiveSystem.dwMin = s.GetNumber();
-			FiveSystem.dwMax = s.GetNumber();
-
-			m_mapFiveSystem.insert( std::map<int, __FIVESYSTEM>::value_type( nCount, FiveSystem ) );
-		}
-		else if( s.Token == _T( "MULTIPLE" ) )
-		{
-			m_nMultiple = s.GetNumber();
-		}
-
-		s.GetToken();
+		__FIVESYSTEM	FiveSystem;
+		FiveSystem.dwMin	= kPercent.Int( "min" );
+		FiveSystem.dwMax	= kPercent.Int( "max" );
+		m_mapFiveSystem.insert( std::map<int, __FIVESYSTEM>::value_type( kPercent.Int( "count" ), FiveSystem ) );
 	}
-	return TRUE;
+	kToml.ReportUnused();
 
+
+	return kToml.Ok() ? TRUE : FALSE;
 }
 
 
 BOOL CMiniGame::Load_Reassemble()
 {
-	CScanner s;
-
-	if( !s.Load( "Minigame/MiniGame_Reassemble.txt", 0 ) )
+	FLToml kToml;
+	if( kToml.Load( "Minigame/MiniGame_Reassemble.toml" ) == false )
 		return FALSE;
 
-	s.GetToken();
-
-
-	while( s.tok != FINISHED )
+	for( int nCard : kToml.Symbols( "cards", "II_" ) )
 	{
-		if( s.Token == _T( "CARD" ) )
-		{
-			s.GetToken();	// {
-			s.GetToken();
-			while( *s.token != '}' )
-			{
-				DWORD dwCard = CScript::GetDefineNum( s.Token );
-				if( dwCard == -1 )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Set a \"CARD\" item that does not exist" ) );
-					return FALSE;
-				}
-				// Make sure no more than 9 go in..
-				if( m_vecReassembleCard.size() <= 9 )
-					m_vecReassembleCard.push_back( dwCard );
-
-				s.GetToken();
-			}
-		}
-		else if( s.Token == _T( "ITEM" ) )
-		{
-			s.GetToken();	// {
-			s.GetToken();	// {
-			while( *s.token != '}' )
-			{
-				__ITEMGAME	ItemGame;
-				ItemGame.dwItemId = CScript::GetDefineNum( s.Token );
-				if( ItemGame.dwItemId == -1 )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Set an \"ITEM\" item that does not exist" ) );
-					return FALSE;
-				}
-				ItemGame.nItemCount = s.GetNumber();
-				ItemGame.dwPer = s.GetNumber();
-				m_vecReassembleItem.push_back( ItemGame );
-				s.GetToken();
-			}
-		}
-		s.GetToken();
+		// Make sure no more than 9 go in..
+		if( m_vecReassembleCard.size() <= 9 )
+			m_vecReassembleCard.push_back( nCard );
 	}
-	return TRUE;
+	for( const FLTomlTable& kItem : kToml.Tables( "item" ) )
+	{
+		__ITEMGAME	ItemGame;
+		ItemGame.dwItemId	= kItem.Symbol( "item", -1, "II_" );
+		ItemGame.nItemCount	= kItem.Int( "count" );
+		ItemGame.dwPer		= kItem.Int( "chance" );
+		m_vecReassembleItem.push_back( ItemGame );
+	}
+	kToml.ReportUnused();
+
+
+	return kToml.Ok() ? TRUE : FALSE;
 }

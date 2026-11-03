@@ -1,0 +1,90 @@
+# Rock paper scissors: the prize after N wins in a row and the chances (n/1000000) of a draw, a loss and a win of the next round.
+
+[[send_item]]
+wins = 0
+draw = 333334
+lost = 333333
+win = 333333
+item = "II_SYS_SYS_EVE_PUMPKIN01"
+count = 1
+
+[[send_item]]
+wins = 1
+draw = 340000
+lost = 330000
+win = 330000
+item = "II_GEN_FOO_LASAGNE"
+count = 5
+
+[[send_item]]
+wins = 2
+draw = 340000
+lost = 330000
+win = 330000
+item = "II_SYS_SYS_SCR_TELEPORTV"
+count = 1
+
+[[send_item]]
+wins = 3
+draw = 340000
+lost = 330000
+win = 330000
+item = "II_SYS_SYS_SCR_SMELPROT5"
+count = 1
+
+[[send_item]]
+wins = 4
+draw = 350000
+lost = 330000
+win = 320000
+item = "II_SYS_SYS_SCR_SMELPROT4"
+count = 2
+
+[[send_item]]
+wins = 5
+draw = 350000
+lost = 330000
+win = 320000
+item = "II_SYS_SYS_SCR_SMELPROT3"
+count = 2
+
+[[send_item]]
+wins = 6
+draw = 350000
+lost = 330000
+win = 320000
+item = "II_SYS_SYS_SCR_RANDOMOPTIONRTRY"
+count = 3
+
+[[send_item]]
+wins = 7
+draw = 350000
+lost = 330000
+win = 320000
+item = "II_SYS_SYS_SCR_AWAKECANCEL"
+count = 10
+
+[[send_item]]
+wins = 8
+draw = 350000
+lost = 330000
+win = 320000
+item = "II_SYS_SYS_SCR_CANCELLATION"
+count = 1
+
+[[send_item]]
+wins = 9
+draw = 360000
+lost = 330000
+win = 310000
+item = "II_SYS_SYS_SCR_EVEAMPESS"
+count = 20
+
+[[send_item]]
+wins = 10
+draw = 360000
+lost = 330000
+win = 310000
+item = "II_ARM_S_CLO_CLO_MAJESTY_EVENT"
+count = 1
+
