@@ -39,6 +39,9 @@ public:
 	std::string String( const char* szKey, const char* szDefault = "" ) const;
 	int Symbol( const char* szKey, int nDefault = 0, const char* szPrefix = NULL ) const;	// a number, or a name of the define*.h headers (optionally with a required prefix)
 
+	bool Date( const char* szKey, int& rnYear, int& rnMonth, int& rnDay ) const;		// a TOML local date (2010-10-10); false when missing (a wrong type is logged)
+	bool Time( const char* szKey, int& rnHour, int& rnMinute, int& rnSecond ) const;	// a TOML local time (18:00:00)
+
 	FLTomlTable Table( const char* szKey ) const;					// a sub table; invalid (and logged by Need) when missing
 	std::vector< FLTomlTable > Tables( const char* szKey ) const;	// an array of tables ([[key]]); empty when missing
 	std::vector< int > Ints( const char* szKey ) const;				// an array of integers

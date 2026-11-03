@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "FLToml.h"
 
 #include "FLPeriodRepetitionAlarm.h"
 
@@ -563,37 +564,40 @@ namespace
 }
 
 
-void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
+namespace
 {
-	const char * szFileName	= "NPC/PeriodRepetitionEvent.txt";		//Relative to the execution folder
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	CScript script;
-	if( script.Load( szFullPath ) == FALSE )
+	// a TOML date or time as the FLTm of the old date strings (INVALID_DATETIME when missing)
+	FLTm ReadDate( const FLTomlTable& kTable, const char* szKey )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
-		return;
+		int nYear = 0, nMonth = 0, nDay = 0;
+		if( kTable.Date( szKey, nYear, nMonth, nDay ) == false )
+			return INVALID_DATETIME;
+		char szDate[ 16 ];
+		_snprintf_s( szDate, _countof( szDate ), _TRUNCATE, "%04d-%02d-%02d", nYear, nMonth, nDay );
+		return FLStringToFLTm( szDate, FLTm::E_FORMAT::YYYYMMDD );
 	}
 
-	while( script.tok != FINISHED )
+	FLTm ReadTime( const FLTomlTable& kTable, const char* szKey )
 	{
-		// Start : title
-		script.GetToken();		//skip next
-		const std::string strTitle	= script.Token.GetString();
+		int nHour = 0, nMinute = 0, nSecond = 0;
+		if( kTable.Time( szKey, nHour, nMinute, nSecond ) == false )
+			return INVALID_DATETIME;
+		char szTime[ 16 ];
+		_snprintf_s( szTime, _countof( szTime ), _TRUNCATE, "%02d:%02d:%02d", nHour, nMinute, nSecond );
+		return FLStringToFLTm( szTime, FLTm::E_FORMAT::HHMMSS );
+	}
+}
 
-		if( script.Token == "" )
-			continue;
+void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
+{
+	FLToml kToml;
+	if( kToml.Load( "NPC/PeriodRepetitionEvent.toml" ) == false )
+		return;
 
-		script.GetToken();		//skip next
-		if( script.Token != "{" )
-		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID TOKEN : pos({) (%s) ]" ), script.Token.GetString() );
-			return;
-		}
+	for( const FLTomlTable& kEvent : kToml.Tables( "event" ) )
+	{
+		const std::string strTitle	= kEvent.String( "name" );
 
-		//
 		FLTm startDate			= INVALID_DATETIME;
 		FLTm endDate			= INVALID_DATETIME;
 
@@ -606,158 +610,69 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 		// Random position list
 		FLRandomRespawnNPC_Data::VecRandomPos vecPos;
 
-		for( ;; )
+		for( const FLTomlTable& kPeriod : kEvent.Tables( "period" ) )
 		{
-			//Done }
-			script.GetToken();		//skip next
-			if( script.Token == "}" )
-				break;
+			const int iLang		= kPeriod.Symbol( "language", LANG_MAX, "LANG_" );
+			const FLTm sDate	= ReadDate( kPeriod, "start" );
+			if( sDate == INVALID_DATETIME )
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startDate of %s ]" ), strTitle.c_str() );
+			const FLTm eDate	= ReadDate( kPeriod, "end" );
+			if( eDate == INVALID_DATETIME )
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endDate of %s ]" ), strTitle.c_str() );
 
-			//Period
-			if( script.Token == "Period" )			//g_xFlyffConfig->GetMainLanguage()
+			// set period
+			if( iLang == g_xFlyffConfig->GetMainLanguage() || iLang == LANG_MAX )
 			{
-				script.GetToken();											//"("
-				RELEASE_ASSERT( script.Token == "(" );
-
-				const int iLang		= script.GetNumber();					//LANG_KOR
-
-				script.GetToken();	//","
-				script.GetToken();
-				const FLTm sDate	= FLStringToFLTm( script.Token, FLTm::E_FORMAT::YYYYMMDD );		//start date
-				if( sDate == INVALID_DATETIME )
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startDate(%s) ]" ), script.Token.GetString() );
-
-				script.GetToken();	//","
-				script.GetToken();
-				const FLTm eDate	= FLStringToFLTm( script.Token, FLTm::E_FORMAT::YYYYMMDD  );	//end date
-				if( eDate == INVALID_DATETIME )
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endDate(%s) ]" ), script.Token.GetString() );
-
-				script.GetToken();												//")"
-				RELEASE_ASSERT( script.Token == ")" );
-				script.GetToken();												//";"
-				RELEASE_ASSERT( script.Token == ";" );
-
-				// set period
-				if( iLang == g_xFlyffConfig->GetMainLanguage() || iLang == LANG_MAX )
-				{
-					RELEASE_ASSERT( startDate == INVALID_DATETIME && endDate == INVALID_DATETIME ); //Duplicate setting check
-					startDate		= sDate;
-					endDate			= eDate;
-				}
+				RELEASE_ASSERT( startDate == INVALID_DATETIME && endDate == INVALID_DATETIME ); //Duplicate setting check
+				startDate		= sDate;
+				endDate			= eDate;
 			}
-			//Data outside of time
-			else if( script.Token == "AddMonster_RealTime" || script.Token == "AddMonster_GameTime" )
-			{
-				MonsterData data;
-				data.bGameTime		= ( script.Token == "AddMonster_GameTime" );
+		}
 
-				//read
-				script.GetToken();												//"("
-				RELEASE_ASSERT( script.Token == "(" );
-				const int iLang		= script.GetNumber();						//LANG_KOR
+		for( const FLTomlTable& kMonster : kEvent.Tables( "monster" ) )
+		{
+			MonsterData data;
+			data.bGameTime		= kMonster.Bool( "game_time" ) ? TRUE : FALSE;
+			data.dwMoverIndex	= kMonster.Symbol( "mover", 0, "MI_" );
+			data.bActiveAttack	= kMonster.Int( "active_attack" ) != 0;
+			data.startTime		= ReadTime( kMonster, "start" );
+			if( data.startTime == INVALID_DATETIME )
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startTime of %s ]" ), strTitle.c_str() );
+			data.endTime		= ReadTime( kMonster, "end" );
+			if( data.endTime == INVALID_DATETIME )
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endTime of %s ]" ), strTitle.c_str() );
 
-				script.GetToken();	//","
-				data.dwMoverIndex	= script.GetNumber();					// MI
+			const int iLang		= kMonster.Symbol( "language", LANG_MAX, "LANG_" );
+			if( iLang == g_xFlyffConfig->GetMainLanguage() || iLang == LANG_MAX )
+				vecMonsterData.push_back( data );
+		}
 
-				script.GetToken();	//","
-				data.bActiveAttack	= ( script.GetNumber() != 0 );			//Aggressive or not
+		for( const FLTomlTable& kDialog : kEvent.Tables( "dialog_npc" ) )
+		{
+			DialogNPCData data;
+			data.bGameTime		= kDialog.Bool( "game_time" ) ? TRUE : FALSE;
+			data.dwMoverIndex	= kDialog.Symbol( "mover", 0, "MI_" );
+			data.strCharacterKey	= kDialog.String( "character" );
+			data.startTime		= ReadTime( kDialog, "start" );
+			if( data.startTime == INVALID_DATETIME )
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startTime of %s ]" ), strTitle.c_str() );
+			data.endTime		= ReadTime( kDialog, "end" );
+			if( data.endTime == INVALID_DATETIME )
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endTime of %s ]" ), strTitle.c_str() );
 
-				script.GetToken();	//","
-				script.GetToken();
-				data.startTime		= FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//start time
-				if( data.startTime == INVALID_DATETIME )
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startTime(%s) ]" ), script.Token.GetString() );
+			const int iLang		= kDialog.Symbol( "language", LANG_MAX, "LANG_" );
+			if( iLang == g_xFlyffConfig->GetMainLanguage() || iLang == LANG_MAX )
+				vecDialogNPCData.push_back( data );
+		}
 
-				script.GetToken();	//","
-				script.GetToken();
-				data.endTime		= FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//end time
-				if( data.endTime == INVALID_DATETIME )
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endTime(%s) ]" ), script.Token.GetString() );
-
-				script.GetToken();												//")"
-				RELEASE_ASSERT( script.Token == ")" );
-				script.GetToken();												//";"
-				RELEASE_ASSERT( script.Token == ";" );
-
-				//add
-				if( iLang == g_xFlyffConfig->GetMainLanguage() || iLang == LANG_MAX )
-				{
-					vecMonsterData.push_back( data );
-				}
-			}
-			else if( script.Token == "AddDialogNPC_RealTime" || script.Token == "AddDialogNPC_GameTime" )
-			{
-				DialogNPCData data;
-				data.bGameTime		= ( script.Token == "AddDialogNPC_GameTime" );
-
-				//read
-				script.GetToken();												//"("
-				RELEASE_ASSERT( script.Token == "(" );
-				const int iLang		= script.GetNumber();						//LANG_KOR
-
-				script.GetToken();	//","
-				data.dwMoverIndex	= script.GetNumber();					// MI
-
-				script.GetToken();	//","
-				script.GetToken();
-				data.strCharacterKey = script.Token;							//CharacterKey
-
-				script.GetToken();	//","
-				script.GetToken();
-				data.startTime		 = FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//start time
-				if( data.startTime == INVALID_DATETIME )
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : startTime(%s) ]" ), script.Token.GetString() );
-
-				script.GetToken();	//","
-				script.GetToken();
-				data.endTime		= FLStringToFLTm( script.Token, FLTm::E_FORMAT::HHMMSS );			//end time
-				if( data.endTime == INVALID_DATETIME )
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA : endTime(%s) ]" ), script.Token.GetString() );
-
-				script.GetToken();												//")"
-				RELEASE_ASSERT( script.Token == ")" );
-				script.GetToken();												//";"
-				RELEASE_ASSERT( script.Token == ";" );
-
-				//add
-				if( iLang == g_xFlyffConfig->GetMainLanguage() || iLang == LANG_MAX )
-				{
-					// Dialogue NPC DATA
-					vecDialogNPCData.push_back( data );
-				}
-			}
-			//Position
-			else if( script.Token == "AddRandomPos" )
-			{
-				//read
-				FLRandomRespawnNPC_Data::Pos pos;
-
-				script.GetToken();											//"("
-				RELEASE_ASSERT( script.Token == "(" );
-				pos.worldID			= script.GetNumber();		//WorldIndex
-
-				script.GetToken();	//","
-				pos.pos.x			= ( float )script.GetNumber();//x
-
-				script.GetToken();	//","
-				pos.pos.y			= ( float )script.GetNumber();//y
-
-				script.GetToken();	//","
-				pos.pos.z			= ( float )script.GetNumber();//z
-
-				script.GetToken();												//")"
-				RELEASE_ASSERT( script.Token == ")" );
-				script.GetToken();												//";"
-				RELEASE_ASSERT( script.Token == ";" );
-
-				// add
-				vecPos.push_back( pos );
-			}
-			else
-			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID FUNTION (\"%s\") ]" ), script.Token.GetString() );
-			}
+		for( const FLTomlTable& kPos : kEvent.Tables( "position" ) )
+		{
+			FLRandomRespawnNPC_Data::Pos pos;
+			pos.worldID			= kPos.Symbol( "world", 0, "WI_" );
+			pos.pos.x			= kPos.Float( "x" );
+			pos.pos.y			= kPos.Float( "y" );
+			pos.pos.z			= kPos.Float( "z" );
+			vecPos.push_back( pos );
 		}
 
 		// Register alarm
@@ -812,6 +727,8 @@ void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 		}
 
 	}
+
+	kToml.ReportUnused();
 }
 
 //------------------------------------------------------------------------------------------------------------------//

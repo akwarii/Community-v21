@@ -1,0 +1,24 @@
+# Events that repeat in a period of the real calendar: random respawn monsters and dialog NPCs that appear at given hours at random positions.
+# language: a LANG_ name, LANG_MAX = every language (only the entries of the server language count). game_time: the hours are game clock hours, not real ones.
+
+[[event]]
+name = "RANDOM_RESPAWN_BAHARA01"
+
+[[event.period]]
+language = "LANG_MAX"
+start = 2010-10-10
+end = 3000-01-01
+
+[[event.dialog_npc]]
+language = "LANG_MAX"
+game_time = true
+mover = "MI_MaEw_GIGAKA"
+character = "MaEw_Gigaka"
+start = 18:00:00
+end = 06:00:00
+
+[[event.position]]
+world = 1
+x = 5758
+y = 88
+z = 8165

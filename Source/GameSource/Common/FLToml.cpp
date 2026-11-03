@@ -231,6 +231,40 @@ int FLTomlTable::Symbol( const char* szKey, int nDefault, const char* szPrefix )
 	return nDefault;
 }
 
+bool FLTomlTable::Date( const char* szKey, int& rnYear, int& rnMonth, int& rnDay ) const
+{
+	const toml::node* pNode = static_cast< const toml::node* >( Node( szKey ) );
+	if( pNode == NULL )
+		return false;
+	const toml::value< toml::date >* pDate = pNode->as_date();
+	if( pDate == NULL )
+	{
+		Fail( pNode, szKey, "not a date (yyyy-mm-dd)" );
+		return false;
+	}
+	rnYear	= pDate->get().year;
+	rnMonth	= pDate->get().month;
+	rnDay	= pDate->get().day;
+	return true;
+}
+
+bool FLTomlTable::Time( const char* szKey, int& rnHour, int& rnMinute, int& rnSecond ) const
+{
+	const toml::node* pNode = static_cast< const toml::node* >( Node( szKey ) );
+	if( pNode == NULL )
+		return false;
+	const toml::value< toml::time >* pTime = pNode->as_time();
+	if( pTime == NULL )
+	{
+		Fail( pNode, szKey, "not a time (hh:mm:ss)" );
+		return false;
+	}
+	rnHour		= pTime->get().hour;
+	rnMinute	= pTime->get().minute;
+	rnSecond	= pTime->get().second;
+	return true;
+}
+
 FLTomlTable FLTomlTable::Table( const char* szKey ) const
 {
 	const toml::node* pNode = static_cast< const toml::node* >( Node( szKey ) );
