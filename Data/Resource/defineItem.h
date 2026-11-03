@@ -5765,7 +5765,7 @@
 #define	II_SYS_SYS_EVE_DUAL	30136
 
 // 2007 Japan Odd/Even Box Event
-#define	II_SYS_SYS_EVE_NUMBERBOX1J	30137	// Odd Box // Drop // propEvent.script
+#define	II_SYS_SYS_EVE_NUMBERBOX1J	30137	// Odd Box // Drop // Event/propEvent.script
 #define	II_SYS_SYS_EVE_NUMBERBOX2J	30138	// Even Box // Sale // IK3_EVENTSUB // 190
 // 2007 Taiwan Love Gift Box
 #define	II_SYS_SYS_SCR_BXLOVE02	30139

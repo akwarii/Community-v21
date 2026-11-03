@@ -347,7 +347,7 @@ BOOL CEventGeneric::LoadScript( LPCSTR lpFilename )
 
 						if( nCallTheRollCount < 0 || pItemProp == NULL || nItemNum <= 0 || nBinds < 0 )
 						{
-							::AfxMessageBox( "CEventGeneric::LoadScript - Invalid Data. Check propEvent.script CallTheRollItem" );
+							::AfxMessageBox( "CEventGeneric::LoadScript - Invalid Data. Check Event/propEvent.script CallTheRollItem" );
 							ExitProcess( 0 );
 						}
 

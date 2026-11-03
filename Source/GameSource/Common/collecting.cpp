@@ -48,17 +48,17 @@ DWORD CCollectingProperty::GetPremiumItem( void )
 }
 #endif
 
-// collecting.csv (settings) and collectingCooldown.csv (seconds to wait per refine level of the collector)
+// ItemData/collecting.csv (settings) and ItemData/collectingCooldown.csv (seconds to wait per refine level of the collector)
 BOOL CCollectingProperty::Load()
 {
 	FLSettings kSettings;
-	if( kSettings.Load( "collecting.csv" ) == false )
+	if( kSettings.Load( "ItemData/collecting.csv" ) == false )
 		return FALSE;
 	m_nMaxBattery	= kSettings.Int( "nMaxBattery", m_nMaxBattery );
 	kSettings.ReportUnused();
 
 	FLTable kCooldown;
-	if( kCooldown.Load( "collectingCooldown.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "seconds", FLColumn::INT } } ) == false )
+	if( kCooldown.Load( "ItemData/collectingCooldown.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "seconds", FLColumn::INT } } ) == false )
 		return FALSE;
 	if( kCooldown.ToSeries( "level", "seconds", 0, m_anCool ) == false )
 		return FALSE;

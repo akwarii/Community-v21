@@ -198,10 +198,10 @@ BOOL CRunObject::Init( void )
 #ifdef __IDC
 		if( !CEveSchool::GetInstance()->LoadPos( "..\\script\\school.txt" ) )	//
 #else	// __IDC
-		if( !CEveSchool::GetInstance()->LoadPos( "school.txt" ) )
+		if( !CEveSchool::GetInstance()->LoadPos( "WorldData/school.txt" ) )
 #endif	// __IDC
 		{
-			FLTRACE_LOG( PROGRAM_NAME, _T( "school.txt not found" ) );
+			FLTRACE_LOG( PROGRAM_NAME, _T( "WorldData/school.txt not found" ) );
 			return FALSE;
 		}
 	}

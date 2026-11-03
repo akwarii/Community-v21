@@ -30,7 +30,7 @@ CLangMan::~CLangMan()
 
 //---------------------------------------------------------------------------------------------
 // Load
-// param	: lpszFileName ( currently : proplang.txt )
+// param	: lpszFileName ( currently : Language/propLang.txt )
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CLangMan::Load( LPCTSTR lpszFileName )

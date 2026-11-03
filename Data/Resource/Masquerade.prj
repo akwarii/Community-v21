@@ -16,20 +16,20 @@ localDef   "defineSkill.h"
 localDef   "defineText.h"
 localDef   "defineSound.h"
 
-model      "mdlObj.script" 
-model      "mdlDyna.script" 
+model      "ModelData/mdlObj.script" 
+model      "ModelData/mdlDyna.script" 
 world      "WorldData/World.script"
-terrain    "Terrain.script" 
+terrain    "ModelData/Terrain.script" 
 
 propMover  "Mover/propMover.txt"
 propItem   "ItemData/propItem.txt"
 propSkill  "SkillData/propSkill.txt"
-propMotion "propMotion.txt"
+propMotion "Character/propMotion.txt"
 propTroupeSkill "SkillData/propTroupeSkill.txt"
-propKarma  "propKarma.txt"
+propKarma  "Character/propKarma.txt"
 
 
-propJob   "propJob.script"
+propJob   "Character/propJob.script"
 propCtrl   "Mover/propCtrl.txt"
 propSkillAdd "SkillData/propSkillAdd.csv"
 
@@ -43,8 +43,8 @@ propQuest "Quest/propQuest-Scenario.script"
 propQuest "Quest/propQuest-DungeonandPK.script" 
 
 
-expTable   "expTable.script"
+expTable   "Character/expTable.script"
 help       "Client\help.inc"
 
 // Event
-Event_LevelUp_ItemList "Event_LevelUp_ItemList.txt"
+Event_LevelUp_ItemList "Event/Event_LevelUp_ItemList.txt"

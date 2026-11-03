@@ -166,7 +166,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	}	while( s.tok != FINISHED );
 
 	LoadBeginPos();
-	LoadJobItem( _T( "jobItem.script" ) );
+	LoadJobItem( _T( "Character/jobItem.script" ) );
 
 	m_EventLua.LoadScript();
 	m_EventLua.CheckEventState();
@@ -179,11 +179,11 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadAllowedLetter( TRUE );
 #endif	// __VENDOR_1106
 
-	CPetProperty::GetInstance()->LoadScript( "pet.script" );
+	CPetProperty::GetInstance()->LoadScript( "Character/pet.script" );
 
 	CTax::GetInstance()->LoadScript();
 
-	CTitleManager::Instance()->LoadTitle("honorList.txt");
+	CTitleManager::Instance()->LoadTitle("Character/honorList.txt");
 
 	CCoupleHelper::Instance()->Initialize();
 

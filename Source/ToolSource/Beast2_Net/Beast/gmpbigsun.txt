@@ -99,7 +99,7 @@ TODO :  1.네비게이션 메쉬 생성 ( 타일 속성이 같고 위에 충돌 오브젝트가 없는경우 
 * 대륙 안에서의 Light direction을 인도어가 아닐경우 월드와 같게 맞춤 
 
 2010_03_16
-* 맵 오브젝트 속성이 skin인경우 mdlObj.script 에서 해당 오브젝트의 속성값을 ANIMATION_MESH로 바꿔줘야한다.
+* 맵 오브젝트 속성이 skin인경우 ModelData/mdlObj.script 에서 해당 오브젝트의 속성값을 ANIMATION_MESH로 바꿔줘야한다.
 안그럼 해당 VertexBuffer는 지워져버린다. ( 즉 랜더링이 안되거나, 이상한 모양이 출력된다 )
 => common/worldfile.cpp 참고 
 

@@ -107,7 +107,7 @@ bool	CSeasonEffect::load()
 #ifdef __WORLDSERVER
 	CScript scanner( TRUE );
 
-	const TCHAR szFileName[]	= _T( "EnvironmentEffect.csv" );
+	const TCHAR szFileName[]	= _T( "WorldData/EnvironmentEffect.csv" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );

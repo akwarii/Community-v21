@@ -181,9 +181,9 @@ void CSExtDlg::OnButtonRun()
 	FromtextClient( _T( "Client//treeHelp.inc" ) );
 //FromtextClient( _T( "Client//PatchClient.inc" ) );
 // #2
-	FrompropItemEtc( _T( "JobTree.script" ) );
-	FrompropItemEtc( _T( "StructureType.script" ) );
-	FrompropItemEtc( _T( "GuildRank.script" ) );
+	FrompropItemEtc( _T( "Character/JobTree.script" ) );
+	FrompropItemEtc( _T( "WorldData/StructureType.script" ) );
+	FrompropItemEtc( _T( "Guild/GuildRank.script" ) );
 	FrompropItemEtc( _T( "ItemData/PiercingAvail.script" ) );
 	FrompropItemEtc( _T( "ItemData/SetItem.script" ) );
 	FrompropItemEtc( _T( "ItemData/RandomOptItem.script" ) );
@@ -197,10 +197,10 @@ void CSExtDlg::OnButtonRun()
 	FrompropQuest( _T( "character-etc.script" ) );
 	FrompropQuest( _T( "character-school.script" ) );
 // #4
-	FrompropItem(  _T( "propKarma.txt" ) );
+	FrompropItem(  _T( "Character/propKarma.txt" ) );
 	FrompropItem(  _T( "Mover/propCtrl.txt" ) );
 	FrompropItem(  _T( "Mover/propMover.txt" ) );
-	FrompropItem(  _T( "propMotion.txt" ), 1 );
+	FrompropItem(  _T( "Character/propMotion.txt" ), 1 );
 	FrompropItem(  _T( "ItemData/propItem.txt" ), 2 );
 	FrompropItem(  _T( "SkillData/propSkill.txt" ), 2 );
 	FrompropItem(  _T( "SkillData/propTroupeSkill.txt" ), 2 );

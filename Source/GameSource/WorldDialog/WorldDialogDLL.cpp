@@ -82,7 +82,7 @@ BOOL APIENTRY InitWorldDialog()
 	}
 
 
-	FLCStyleReader script( "NpcScript.txt" );
+	FLCStyleReader script( "NPC/NpcScript.txt" );
 	if( CompileScript( script ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, "[ FAIL - LOAD SCRIPT ]" );

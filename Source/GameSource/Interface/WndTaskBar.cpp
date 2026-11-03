@@ -438,7 +438,7 @@ void CWndTaskBar::SetTaskBarTexture( LPSHORTCUT pShortcut )
 	else if ( pShortcut->m_dwShortcut == SHORTCUT_MOTION )
 	{
 		MotionProp* pMotionProp = prj.GetMotionProp( pShortcut->m_dwId );
-		if(pMotionProp)			//061206 ma	Added version to manage motions for the 8th update	propMotion.txt
+		if(pMotionProp)			//061206 ma	Added version to manage motions for the 8th update	Character/propMotion.txt
 		{
 			pMotionProp->pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, pMotionProp->szIconName ), 0xffff00ff );
 			pShortcut->m_pTexture = pMotionProp->pTexture;
@@ -632,7 +632,7 @@ void CWndTaskBar::PutTooTip( LPSHORTCUT pShortcut, CPoint point, CRect* pRect, B
 	if( pShortcut->m_dwShortcut == SHORTCUT_MOTION )
 	{
 		MotionProp* pMotionProp = prj.GetMotionProp( pShortcut->m_dwId );
-		if(!pMotionProp)		//061206 ma	Added version to manage motions for the 8th update	propMotion.txt
+		if(!pMotionProp)		//061206 ma	Added version to manage motions for the 8th update	Character/propMotion.txt
 			return;
 
 		CString string;
@@ -1541,7 +1541,7 @@ BOOL CWndTaskBar::SetShortcut( int nIndex, DWORD dwShortcut, DWORD dwType, DWORD
 		if( dwShortcut == SHORTCUT_MOTION )
 		{
 			MotionProp* pMotionProp = prj.GetMotionProp( dwId );
-			if(pMotionProp)		//061206 ma	Added version to manage motions for the 8th update	propMotion.txt
+			if(pMotionProp)		//061206 ma	Added version to manage motions for the 8th update	Character/propMotion.txt
 			{
 				pMotionProp->pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, pMotionProp->szIconName ), 0xffff00ff );
 				pShortcut->m_pTexture = pMotionProp->pTexture;
@@ -4217,7 +4217,7 @@ BOOL CWndTaskBar_HUD::SetShortcut2( int nPage, int nIndex, DWORD dwShortcut, DWO
 		if( dwShortcut == SHORTCUT_MOTION )
 		{
 			MotionProp* pMotionProp = prj.GetMotionProp( dwId );
-			if(pMotionProp)		//061206 ma	Added version to manage motions for the 8th update	propMotion.txt
+			if(pMotionProp)		//061206 ma	Added version to manage motions for the 8th update	Character/propMotion.txt
 			{
 				pMotionProp->pTexture = m_textureMng.AddTexture( g_Neuz.m_pd3dDevice, MakePath( DIR_ICON, pMotionProp->szIconName ), 0xffff00ff );
 				pShortcut->m_pTexture = pMotionProp->pTexture;

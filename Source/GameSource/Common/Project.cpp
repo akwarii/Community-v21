@@ -549,7 +549,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		else if( scanner.Token == "propJob" )
 		{
 			scanner.GetToken();
-			LoadPropJob( "propJob.script" );
+			LoadPropJob( "Character/propJob.script" );
 		}
 		else if( scanner.Token == "propSkill" )
 		{
@@ -609,12 +609,12 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	} while(scanner.tok!=FINISHED);
 
 
-	LoadMotionProp( "propMotion.txt" );
+	LoadMotionProp( "Character/propMotion.txt" );
 	LoadPropMoverEx( "Mover/propMoverEx.script" );
-	LoadJobItem( "jobItem.script" );
-	LoadEtc( "JobTree.script" );
-	LoadEtc( "StructureType.script" );
-	LoadEtc( "GuildRank.script" );
+	LoadJobItem( "Character/jobItem.script" );
+	LoadEtc( "Character/JobTree.script" );
+	LoadEtc( "WorldData/StructureType.script" );
+	LoadEtc( "Guild/GuildRank.script" );
 
 	//sun: refine effect improvement version
 	LoadPropEnchant( "ItemData/propEnchant.script" );
@@ -624,8 +624,8 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 
 	LoadConstant( "Constant.script" );
-	LoadPropGuildQuest( "propGuildQuest.script" );
-	LoadPropPartyQuest( "propPartyQuest.script" );
+	LoadPropGuildQuest( "Quest/propGuildQuest.script" );
+	LoadPropPartyQuest( "Quest/propPartyQuest.script" );
 
 	if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
 		LoadDropEvent( "DropItem/propDropEvent.script" );
@@ -633,11 +633,11 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadGiftbox( "ItemData/propGiftbox.script" );
 	LoadPackItem( "ItemData/propPackItem.script" );
 
-	LoadScriptDiePenalty( "DiePenalty.script" );	//sun: 8,
+	LoadScriptDiePenalty( "Character/DiePenalty.script" );	//sun: 8,
 
 #endif // __WORLDSERVER
 
-	LoadScriptPK( "PKSetting.script" );			//sun: 8, // __S8_PK
+	LoadScriptPK( "Character/PKSetting.script" );			//sun: 8, // __S8_PK
 	LoadPiercingAvail( "ItemData/PiercingAvail.script" );
 	LoadPiercingAvail( "ItemData/SetItem.script" );
 	LoadPiercingAvail( "ItemData/RandomOptItem.script" );
@@ -648,12 +648,12 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 #ifdef __EVENT_0117
 #ifdef __WORLDSERVER
-	CEventGeneric::GetInstance()->LoadScript( "propEvent.script" );
+	CEventGeneric::GetInstance()->LoadScript( "Event/propEvent.script" );
 #endif	// __WORLDSERVER
 #endif	// __EVENT_0117
 
 #ifdef __CLIENT	// load on client only
-	CEventGeneric::GetInstance()->LoadScript( "propEvent.script" );
+	CEventGeneric::GetInstance()->LoadScript( "Event/propEvent.script" );
 	LoadFilter( GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_FILTER ) );
 #endif	// __CLIENT
 
@@ -664,7 +664,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadAllowedLetter( TRUE );
 #endif	// __VENDOR_1106
 
-	CPetProperty::GetInstance()->LoadScript( "pet.script" );		//sun: 9, 9th-10th pets
+	CPetProperty::GetInstance()->LoadScript( "Character/pet.script" );		//sun: 9, 9th-10th pets
 
 	//sun: 11, collecting system
 	CCollectingProperty::GetInstance()->Load();
@@ -754,7 +754,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif	// __WORLDSERVER
 
 	//sun: 13, Master
-	CTitleManager::Instance()->LoadTitle("honorList.txt");
+	CTitleManager::Instance()->LoadTitle("Character/honorList.txt");
 
 #if defined( __CLIENT )
 #endif // defined( __CLIENT )
@@ -994,7 +994,7 @@ BOOL CProject::LoadMotionProp( LPCTSTR lpszFileName )
 	ZeroMemory( &MotionProp, sizeof( MotionProp ) );
 
 
-	int nVer = script.GetNumber();  // version		061206 ma	version added for managing motions to be included in the 8th	propMotion.txt
+	int nVer = script.GetNumber();  // version		061206 ma	version added for managing motions to be included in the 8th	Character/propMotion.txt
 
 	while( script.tok != FINISHED )
 	{
@@ -1342,7 +1342,7 @@ BOOL CProject::LoadPropPartyQuest( LPCTSTR lpszFilename )
 
 					if( nErrCnt > 1000 )
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "propPartyQuest.script = %s Error" ), prop.szTitle );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Quest/propPartyQuest.script = %s Error" ), prop.szTitle );
 						return FALSE;
 					}
 				}
@@ -4691,7 +4691,7 @@ void CProject::OnAfterLoadPropItem()
 		}
 	}
 
-	LoadExcept( "except.txt" );
+	LoadExcept( "ItemData/except.txt" );
 }
 
 
@@ -5020,7 +5020,7 @@ BOOL CProject::LoadScriptPK( LPCTSTR lpszFileName )
 	CScript scanner;
 	if( scanner.Load( lpszFileName, FALSE ) == FALSE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "PKSetting.script not found" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Character/PKSetting.script not found" ) );
 		return FALSE;
 	}
 

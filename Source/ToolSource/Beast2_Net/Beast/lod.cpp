@@ -1964,7 +1964,7 @@ HRESULT CLandscape::RenderWater( LPDIRECT3DDEVICE9 pd3dDevice )
 		m_pd3dDevice->SetRenderState( D3DRS_ZWRITEENABLE, TRUE );
 		m_pd3dDevice->SetRenderState( D3DRS_ZENABLE, TRUE );
 		// TODO : 
-		// 10번이 구름텍스쳐로 지정되어있는데 "Terrain.script" 이건뭐 어쩌라는거임..
+		// 10번이 구름텍스쳐로 지정되어있는데 "ModelData/Terrain.script" 이건뭐 어쩌라는거임..
 		// 이 텍스쳐를 바꾸고 싶다고 하는데
 		// 일단 툴에서 구름텍스쳐 이름을 지정하게 하고
 		// 지정되어 있는경우 강제로 해당 텍스쳐로 바꿔주자.

@@ -370,13 +370,13 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		else if( scanner.Token == _T( "propKarma" ) )
 		{
 			scanner.GetToken();
-			LoadPropKarma( "propKarma.txt" );
+			LoadPropKarma( "Character/propKarma.txt" );
 		}
 #endif	// __NPP_050308
 		else if( scanner.Token == _T( "propJob" ) )
 		{
 			scanner.GetToken();
-			LoadPropJob( "propJob.script" );
+			LoadPropJob( "Character/propJob.script" );
 		}
 		else
 		if( scanner.Token == _T( "propSkill" ) )
@@ -507,18 +507,18 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 // 비스트에선 읽지 않는다.
 #ifndef __BEAST
 
-	LoadMotionProp( _T( "propMotion.txt" ) );
+	LoadMotionProp( _T( "Character/propMotion.txt" ) );
 	LoadPropMoverEx( _T( "Mover/propMoverEx.script" ) );
-	LoadJobItem( _T( "jobItem.script" ) );
-	LoadEtc( _T( "JobTree.script" ) );
-	LoadEtc( _T( "StructureType.script" ) );
-	LoadEtc( _T( "GuildRank.script" ) );
+	LoadJobItem( _T( "Character/jobItem.script" ) );
+	LoadEtc( _T( "Character/JobTree.script" ) );
+	LoadEtc( _T( "WorldData/StructureType.script" ) );
+	LoadEtc( _T( "Guild/GuildRank.script" ) );
 
 #ifdef __WORLDSERVER
 	#ifndef __S1108_BACK_END_SYSTEM
 		LoadConstant( "Constant.script" );
 	#endif // __S1108_BACK_END_SYSTEM
-	LoadPropGuildQuest( _T( "propGuildQuest.script" ) );
+	LoadPropGuildQuest( _T( "Quest/propGuildQuest.script" ) );
 	LoadDropEvent( _T( "DropItem/propDropEvent.script" ) );
 	LoadGiftbox( _T( "ItemData/propGiftbox.script" ) );
 #endif	// __WORLDSERVER

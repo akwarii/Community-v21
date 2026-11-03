@@ -2804,10 +2804,7 @@
     </ResourceCompile>
   </ItemGroup>
   <ItemGroup>
-    <Text Include="..\..\resource\credit.txt">
-      <Filter>Resource Data</Filter>
-    </Text>
-    <Text Include="..\..\resource\serverIPList.txt">
+    <Text Include="..\..\resource\Window\credit.txt">
       <Filter>Resource Data</Filter>
     </Text>
   </ItemGroup>

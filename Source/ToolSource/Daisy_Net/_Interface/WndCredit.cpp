@@ -229,7 +229,7 @@ void CWndCredit::OnInitialUpdate()
 		if( g_Option.m_nLanguage == LANG_JAP )
 			strfile = "Theme\\Japanese\\Openning.inc";
 		else
-			strfile = "credit.txt";
+			strfile = "Window/credit.txt";
 		
 		if( file.Open( strfile.GetBuffer(0), "rb" ) )
 		{

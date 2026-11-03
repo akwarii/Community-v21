@@ -339,7 +339,7 @@ enum JOB_PROP_TYPE
 	JOB_PROP_CRITICAL,
 };
 
-// 직업에 따른 프로퍼티 ( propJob.script에서 읽어들임 )
+// 직업에 따른 프로퍼티 ( Character/propJob.script에서 읽어들임 )
 struct JobProp
 {
 	float	fAttackSpeed;			//공속 

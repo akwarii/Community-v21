@@ -895,8 +895,7 @@
     <ResourceCompile Include="WinMain.rc" />
   </ItemGroup>
   <ItemGroup>
-    <Text Include="..\..\resource\credit.txt" />
-    <Text Include="..\..\resource\serverIPList.txt" />
+    <Text Include="..\..\resource\Window\credit.txt" />
   </ItemGroup>
   <ItemGroup>
     <Image Include="res\ico00001.ico" />

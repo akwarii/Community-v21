@@ -657,7 +657,7 @@ bool CProject::LoadPreFiles()
 {
 	const bool bRet = ( LoadDefines()
 						&& LoadStrings()
-						&& CLangMan::GetInstance()->Load( "propLang.txt" ) );
+						&& CLangMan::GetInstance()->Load( "Language/propLang.txt" ) );
 
 	return bRet;
 }
