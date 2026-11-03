@@ -4,6 +4,7 @@
 
 #include "StdAfx.h"
 #include "UltimateWeapon.h"
+#include "FLTable.h"
 #ifdef __WORLDSERVER
 #include "../WorldServer/User.h"
 #endif // __WORLDSERVER
@@ -31,57 +32,47 @@ CUltimateWeapon::~CUltimateWeapon()
 
 BOOL CUltimateWeapon::Load_GemAbility()
 {
-	CScanner s;
-
-	if( !s.Load( "ItemData/Ultimate_GemAbility.txt" ) )
+	FLTable kAbilities;
+	if( kAbilities.Load( "ItemData/Ultimate_GemAbility.csv", { { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "gem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" },
+		{ "abilityGem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "level1", FLColumn::INT }, { "level2", FLColumn::INT }, { "level3", FLColumn::INT },
+		{ "level4", FLColumn::INT }, { "level5", FLColumn::INT } } ) == false )
 		return FALSE;
 
-	s.GetToken();
-	while( s.tok != FINISHED )
+	// the rows of one ability are next to each other: they make one kind
+	for( const FLRow& kRow : kAbilities )
 	{
-		if( s.Token == _T( "ABILITY" ) )
+		const int nAbility	= kRow.Symbol( "ability" );
+		if( m_vecGemAbilityKind.empty() || m_vecGemAbilityKind.back().nAbility != nAbility )
 		{
 			__GEMABILITYKIND GemAbilityKind;
-			s.GetToken();
-			GemAbilityKind.nAbility = CScript::GetDefineNum( s.Token );
-
-			s.GetToken(); // {
-			s.GetToken();
-			while( *s.token != '}' )
-			{
-				__GEMABILITY GemAbility;
-				GemAbility.dwGemItemId = CScript::GetDefineNum( s.Token );
-				s.GetToken();
-				GemAbility.dwAbilityItemId = CScript::GetDefineNum( s.Token );
-				for( int i=0; i<5; i++ )
-					GemAbility.vecAbility.push_back( s.GetNumber() );
-				GemAbilityKind.vecAbilityKind.push_back( GemAbility );
-				s.GetToken();
-			}
+			GemAbilityKind.nAbility	= nAbility;
 			m_vecGemAbilityKind.push_back( GemAbilityKind );
 		}
-		else if( s.Token == _T( "LEVEL_GEM" ) )
-		{
-			__MAKEGEMITEM	MakeGemItem;
-			s.GetToken(); // {
-			s.GetToken();
-			while( *s.token != '}' )
-			{
-				MakeGemItem.dwItemID = CScript::GetDefineNum( s.Token );
-				if( MakeGemItem.dwItemID == (DWORD)-1 )		// cr
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Set an item that does not exist" ) );
-					return FALSE;
-				}
-				MakeGemItem.nMinLevel = s.GetNumber();
-				MakeGemItem.nMaxLevel = s.GetNumber();
 
-				m_vecMakeGemItem.push_back( MakeGemItem );
-				s.GetToken();
-			}
-		}
-		s.GetToken();
+		__GEMABILITY GemAbility;
+		GemAbility.dwGemItemId		= kRow.Symbol( "gem" );
+		GemAbility.dwAbilityItemId	= kRow.Symbol( "abilityGem" );
+		GemAbility.vecAbility.push_back( kRow.Int( "level1" ) );
+		GemAbility.vecAbility.push_back( kRow.Int( "level2" ) );
+		GemAbility.vecAbility.push_back( kRow.Int( "level3" ) );
+		GemAbility.vecAbility.push_back( kRow.Int( "level4" ) );
+		GemAbility.vecAbility.push_back( kRow.Int( "level5" ) );
+		m_vecGemAbilityKind.back().vecAbilityKind.push_back( GemAbility );
 	}
+
+	FLTable kLevels;
+	if( kLevels.Load( "ItemData/Ultimate_GemLevel.csv", { { "gem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kLevels )
+	{
+		__MAKEGEMITEM MakeGemItem;
+		MakeGemItem.dwItemID	= kRow.Symbol( "gem" );
+		MakeGemItem.nMinLevel	= kRow.Int( "minLevel" );
+		MakeGemItem.nMaxLevel	= kRow.Int( "maxLevel" );
+		m_vecMakeGemItem.push_back( MakeGemItem );
+	}
+
+
 	return TRUE;
 }
 
@@ -101,64 +92,36 @@ DWORD CUltimateWeapon::GetGemKind( DWORD dwLimitLevel )
 #ifdef __WORLDSERVER
 BOOL CUltimateWeapon::Load_UltimateWeapon()
 {
-	CScanner s;
-
-	const TCHAR szFileName[]	= _T( "ItemData/Ultimate_UltimateWeapon.txt" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( !s.Load( szFullPath ) )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+	FLSettings kSettings;
+	if( kSettings.Load( "ItemData/Ultimate_Settings.csv" ) == false )
 		return FALSE;
-	}
+	m_nSetGemProb		= kSettings.Int( "SET_GEM", m_nSetGemProb );
+	m_nRemoveGemProb	= kSettings.Int( "REMOVE_GEM", m_nRemoveGemProb );
+	m_nGen2UniProb		= kSettings.Int( "GENERAL2UNIQUE", m_nGen2UniProb );
+	m_nUni2UltiProb		= kSettings.Int( "UNIQUE2ULTIMATE", m_nUni2UltiProb );
+	kSettings.ReportUnused();
 
-
-	s.GetToken();
-	while( s.tok != FINISHED )
+	FLTable kMakeGem;
+	if( kMakeGem.Load( "ItemData/Ultimate_MakeGem.csv", { { "enchant", FLColumn::INT, FLColumn::UNIQUE }, { "generalProb", FLColumn::UINT }, { "generalNum", FLColumn::INT },
+		{ "uniqueProb", FLColumn::UINT }, { "uniqueNum", FLColumn::INT } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kMakeGem )
 	{
-		if( s.Token == _T( "SET_GEM" ) )
-			m_nSetGemProb = s.GetNumber();
-		else if( s.Token == _T( "REMOVE_GEM" ) )
-			m_nRemoveGemProb = s.GetNumber();
-		else if( s.Token == _T( "GENERAL2UNIQUE" ) )
-			m_nGen2UniProb = s.GetNumber();
-		else if( s.Token == _T( "UNIQUE2ULTIMATE" ) )
-			m_nUni2UltiProb = s.GetNumber();
-		else if( s.Token == _T( "MAKE_GEM" ) )
-		{
-			__MAKEGEMPROB infoMakeGem;
-			s.GetToken();	// {
-			s.GetToken();
-			while( *s.token != '}' )
-			{
-				int nEnchant = atoi( s.Token );
-				infoMakeGem.dwGeneralProb = s.GetNumber();
-				infoMakeGem.nGeneralNum = s.GetNumber();
-				infoMakeGem.dwUniqueProb = s.GetNumber();
-				infoMakeGem.nUniqueNum = s.GetNumber();
-
-				m_mapMakeGemProb.insert( std::map<int, __MAKEGEMPROB>::value_type( nEnchant, infoMakeGem ) );
-				s.GetToken();
-			}
-		}
-		else if( s.Token == _T( "ULTIMATE_ENCHANT" ) )
-		{
-			int nNum = 0;
-			int nProb= 0;
-			s.GetToken(); // {
-			s.GetToken();
-			while( *s.token != '}' )
-			{
-				nNum = atoi( s.Token );
-				nProb = s.GetNumber();
-				m_mapUltimateProb.insert( std::map<int, int>::value_type( nNum, nProb ) );
-				s.GetToken();
-			}
-		}
-		s.GetToken();
+		__MAKEGEMPROB infoMakeGem;
+		infoMakeGem.dwGeneralProb	= kRow.UInt( "generalProb" );
+		infoMakeGem.nGeneralNum		= kRow.Int( "generalNum" );
+		infoMakeGem.dwUniqueProb	= kRow.UInt( "uniqueProb" );
+		infoMakeGem.nUniqueNum		= kRow.Int( "uniqueNum" );
+		m_mapMakeGemProb.insert( std::map<int, __MAKEGEMPROB>::value_type( kRow.Int( "enchant" ), infoMakeGem ) );
 	}
+
+	FLTable kEnchant;
+	if( kEnchant.Load( "ItemData/Ultimate_Enchant.csv", { { "enchant", FLColumn::INT, FLColumn::UNIQUE }, { "prob", FLColumn::INT } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kEnchant )
+		m_mapUltimateProb.insert( std::map<int, int>::value_type( kRow.Int( "enchant" ), kRow.Int( "prob" ) ) );
+
+
 	return TRUE;
 }
 
@@ -581,7 +544,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 		strTemp = "ULTIMATE_";
 	}
 	// The value in ItemData/propItem.txt -> dwReferTarget2 (reference target 2) becomes the conversion probability.
-	// If there is no value, the value defined in ItemData/Ultimate_UltimateWeapon.txt becomes the conversion probability.
+	// If there is no value, the value defined in ItemData/Ultimate_Settings.csv becomes the conversion probability.
 	if( pItemElemWeapon->GetProp()->dwReferTarget2 != NULL_ID )
 		nProb = pItemElemWeapon->GetProp()->dwReferTarget2;
 

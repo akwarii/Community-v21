@@ -4281,31 +4281,20 @@ PPIERCINGAVAIL CPiercingAvail::GetPiercingAvail( DWORD dwItemId  )
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 BOOL CProject::Load_GemAbility()
 {
-	CScanner s;
-
-	if( !s.Load( "ItemData/Costume_GemAbility.txt" ) )
+	FLTable kTable;
+	if( kTable.Load( "ItemData/Costume_GemAbility.csv", { { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "level1", FLColumn::INT }, { "level2", FLColumn::INT },
+		{ "level3", FLColumn::INT }, { "level4", FLColumn::INT } } ) == false )
 		return FALSE;
 
-	s.GetToken();
-	while( s.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
-		if( s.Token == _T( "ABILITY" ) )
-		{
-			__GEMABILITYKIND GemAbilityKind;
-			s.GetToken();
-			GemAbilityKind.nAbility = CScript::GetDefineNum( s.Token );
-
-			s.GetToken(); // {
-			while( *s.token != '}' )
-			{
-				for( int i=0; i<4; i++ )
-					GemAbilityKind.vecAbility.push_back( s.GetNumber() );
-				s.GetToken();
-			}
-			CSetGem::GetInstance()->AddGemAvail(GemAbilityKind);
-		}
-
-		s.GetToken();
+		__GEMABILITYKIND GemAbilityKind;
+		GemAbilityKind.nAbility	= kRow.Symbol( "ability" );
+		GemAbilityKind.vecAbility.push_back( kRow.Int( "level1" ) );
+		GemAbilityKind.vecAbility.push_back( kRow.Int( "level2" ) );
+		GemAbilityKind.vecAbility.push_back( kRow.Int( "level3" ) );
+		GemAbilityKind.vecAbility.push_back( kRow.Int( "level4" ) );
+		CSetGem::GetInstance()->AddGemAvail( GemAbilityKind );
 	}
 	return TRUE;
 }

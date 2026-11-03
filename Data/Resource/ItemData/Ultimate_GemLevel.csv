@@ -1,0 +1,7 @@
+// Gem made from a weapon by its equip level
+gem,minLevel,maxLevel
+II_GEN_MAT_TOPAZ,60,70
+II_GEN_MAT_RUBY,71,85
+II_GEN_MAT_SAPPHIRE,86,100
+II_GEN_MAT_EMERALD,101,119
+II_GEN_MAT_DIAMOND,120,120
