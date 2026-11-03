@@ -538,7 +538,7 @@ void CDbManager::SaveSMCode( CMover* pMover, char* szSMTime, size_t cchSMTime )
 
 	if( bSMSave == FALSE )
 	{
-		memset( szSMTime, 0, sizeof( szSMTime ) );
+		memset( szSMTime, 0, cchSMTime );
 	}
 }
 

@@ -45,7 +45,7 @@ void CWndTextBook::OnInitialUpdate()
 		file.Read( pText, file.GetLength() );
 		pText[ file.GetLength() ] = 0;
 		pWndText->SetString( pText );
-		SAFE_DELETE( pText );
+		SAFE_DELETE_ARRAY( pText );
 	}
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -144,7 +144,7 @@ void CWndTextScroll::OnInitialUpdate()
 		file.Read( pText, file.GetLength() );
 		pText[ file.GetLength() ] = 0;
 		pWndText->SetString( pText );
-		SAFE_DELETE( pText );
+		SAFE_DELETE_ARRAY( pText );
 	}
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();
@@ -243,7 +243,7 @@ void CWndTextLetter::OnInitialUpdate()
 		file.Read( pText, file.GetLength() );
 		pText[ file.GetLength() ] = 0;
 		pWndText->SetString( pText );
-		SAFE_DELETE( pText );
+		SAFE_DELETE_ARRAY( pText );
 	}
 	// Part that moves the window to the center.
 	CRect rectRoot = m_pWndRoot->GetLayoutRect();

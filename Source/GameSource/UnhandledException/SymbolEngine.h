@@ -155,7 +155,7 @@ public      :
         }
 
         // Got the version size, now get the version information.
-        LPVOID lpData = (LPVOID)new TCHAR [ dwVerSize ] ;
+        TCHAR * lpData = new TCHAR [ dwVerSize ] ;
         if ( FALSE == GetFileVersionInfo ( szImageHlp       ,
                                            dwVerInfoHandle  ,
                                            dwVerSize        ,

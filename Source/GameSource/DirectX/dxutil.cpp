@@ -927,7 +927,10 @@ CArrayList::CArrayList( ArrayListType Type, UINT BytesPerEntry )
 CArrayList::~CArrayList( void )
 {
     if( m_pData != NULL )
-        SAFE_DELETE_ARRAY( m_pData );
+    {
+        delete[] static_cast< BYTE* >( m_pData );        // allocated as BYTE[] in Add()
+        m_pData = NULL;
+    }
 }
 
 
@@ -955,7 +958,8 @@ HRESULT CArrayList::Add( void* pEntry )
         if( m_pData != NULL )
         {
             CopyMemory( pDataNew, m_pData, m_NumEntries * m_BytesPerEntry );
-            SAFE_DELETE_ARRAY( m_pData );
+            delete[] static_cast< BYTE* >( m_pData );
+            m_pData = NULL;
         }
         m_pData = pDataNew;
         m_NumEntriesAllocated = NumEntriesAllocatedNew;

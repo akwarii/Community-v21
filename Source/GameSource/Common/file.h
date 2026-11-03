@@ -33,7 +33,7 @@ public:
 	int  PutW( WORD w ) { return _putw( w, fp ); }
 	int  PutDW( DWORD dw ) { return fwrite( &dw, sizeof( dw ), 1, fp ); }
 	size_t Write( LPVOID ptr, size_t size, size_t n = 1 ) { return fwrite( ptr, size, n, fp ); }
-	int PutString( LPCTSTR lpszString ) { return _ftprintf( fp, lpszString ); }
+	int PutString( LPCTSTR lpszString ) { return _ftprintf( fp, _T( "%s" ), lpszString ); }
 	int PutWideString( LPCTSTR lpszString );
 };
 

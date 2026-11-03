@@ -329,7 +329,7 @@ void CWndCredit::OnInitialUpdate()
 				m_strArray.Add( szString );
 
 			}
-			SAFE_DELETE( pChar );
+			SAFE_DELETE_ARRAY( pChar );
 		}
 	}
 	m_timerScreenShot.Set( SEC( 10 ) );

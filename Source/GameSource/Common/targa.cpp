@@ -188,7 +188,7 @@ void CTarga::DoDecode(DWORD ** ppPal,int * pDestBPP,char * pDataSrc)
 void CTarga::readTgaHeader(TGAHEADER * m_header,char * pDataSrc)
 {
   // Read the TGA header (Version 1.0 and 2.0).
-	memset( m_header, 0, sizeof(m_header) );
+	memset( m_header, 0, sizeof(*m_header) );
   m_header->IdLength      = *(pDataSrc + m_nTgaDataIdx); m_nTgaDataIdx+=sizeof(char);
   m_header->CmapType      = *(pDataSrc + m_nTgaDataIdx); m_nTgaDataIdx+=sizeof(char);
   m_header->ImageType     = *(pDataSrc + m_nTgaDataIdx); m_nTgaDataIdx+=sizeof(char);

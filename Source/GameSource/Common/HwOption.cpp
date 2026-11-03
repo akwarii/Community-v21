@@ -811,7 +811,7 @@ int COption::Load( LPCTSTR szFileName )
 		if( scan.Token == _T( "ChatFilter5" ) )
 		{
 			m_dwChatFilter[5] = scan.GetNumber( );
-			m_dwChatFilter[6] &= ~( CHATSTY_HELP | CHATSTY_SYSTEM | CHATSTY_GAME );
+			m_dwChatFilter[5] &= ~( CHATSTY_HELP | CHATSTY_SYSTEM | CHATSTY_GAME );
 		}
 		else
 		if( scan.Token == _T( "ChatFilterEtc" ) )
@@ -956,7 +956,7 @@ int	COption::Save( LPCTSTR szFileName )
 		return 0;
 
 	_ftprintf(fp, _T( "// neuz browser ini file\n\n" ) );
-	_ftprintf(fp, _T( "// option\n" ) ,0);
+	_ftprintf(fp, _T( "// option\n" ) );
 	_ftprintf(fp, _T( "resolution %d %d\n" ) ,m_nResWidth, m_nResHeight );
 	_ftprintf(fp, _T( "fullscreen %d\n" ) ,m_bFullScreenOldData );
 	_ftprintf(fp, _T( "texture %d\n" ) ,m_nTextureQuality );

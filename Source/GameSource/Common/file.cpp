@@ -33,7 +33,7 @@ BOOL CFileIO::Open( LPCTSTR fileName, TCHAR* mode )
 LPVOID CFileIO::Read(void)
 {
 	long size = GetLength();
-	LPVOID ptr = new BYTE[ size ];
+	BYTE* ptr = new BYTE[ size ];
 	if( !ptr )
 		return NULL;
 

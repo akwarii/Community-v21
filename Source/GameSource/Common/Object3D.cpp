@@ -397,6 +397,13 @@ void	CObject3D :: Init( void )
 #endif
 }
 
+// The vertex buffers are allocated as arrays of several vertex structures (trivially destructible) and stored as void*.
+static void DeleteVertexBuffer( void*& rpVertexBuffer )
+{
+	delete[] static_cast< BYTE* >( rpVertexBuffer );
+	rpVertexBuffer	= NULL;
+}
+
 void	CObject3D :: Destroy( void )
 {
 	int		i, j, k;
@@ -431,7 +438,7 @@ void	CObject3D :: Destroy( void )
 			SAFE_DELETE_ARRAY( pObject[i].m_pNoSpecTexture );
 #endif //__YENV
 
-			SAFE_DELETE_ARRAY( pObject[i].m_pVB );
+			DeleteVertexBuffer( pObject[i].m_pVB );
 			SAFE_DELETE_ARRAY( pObject[i].m_pIB );
 			pObject[i].m_pIIB = NULL;		// IIB uses the same block as IB, so do not delete it.
 		}
@@ -446,7 +453,7 @@ void	CObject3D :: Destroy( void )
 
 	SAFE_DELETE_ARRAY( m_pAttr );
 
-	SAFE_DELETE_ARRAY( m_CollObject.m_pVB );
+	DeleteVertexBuffer( m_CollObject.m_pVB );
 	SAFE_DELETE_ARRAY( m_CollObject.m_pIB );
 	m_CollObject.m_pIIB = NULL;		// IIB uses the same block as IB, so do not delete it.
 

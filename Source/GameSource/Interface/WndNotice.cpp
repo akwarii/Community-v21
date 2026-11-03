@@ -103,7 +103,7 @@ void CWndInfoNotice::OnInitialUpdate()
 				pChar[ nLength ] = 0;
 				pWndText->m_string.AddParsingString( pChar );
 				pWndText->ResetString();
-				SAFE_DELETE( pChar );
+				SAFE_DELETE_ARRAY( pChar );
 			}
 		}
 	}

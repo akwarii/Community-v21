@@ -5333,7 +5333,7 @@ void CProject::OutputDropItem( void )
 				if(!(fp))
 					return;
 			}
-			fprintf(fp,sLog[nWrite++]);
+			fprintf(fp,"%s",sLog[nWrite++]);
 			fclose(fp);
 		}
 		CString s;
@@ -5435,7 +5435,7 @@ void CProject::OutputDropItem( void )
 		if(!(fp))
 			return;
 	}
-	fprintf(fp,sLog[nWrite]);
+	fprintf(fp,"%s",sLog[nWrite]);
 	fclose(fp);
 }
 
