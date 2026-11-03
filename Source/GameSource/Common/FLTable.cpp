@@ -57,14 +57,16 @@ namespace
 		return str.empty() || str == "=";
 	}
 
+	// 32 bit integer; a value up to 4294967295 wraps like a DWORD does (the tables hold NULL_ID and flag masks as unsigned numbers)
+	bool ParseInt64( const std::string& str, long long& rValue );
+
 	bool ParseInt( const std::string& str, long& rValue )
 	{
-		if( str.empty() )
+		long long nValue = 0;
+		if( ParseInt64( str, nValue ) == false || nValue < -2147483647LL - 1 || nValue > 4294967295LL )
 			return false;
-		char* pEnd = NULL;
-		const bool bHex = str.size() > 2 && str[ 0 ] == '0' && ( str[ 1 ] == 'x' || str[ 1 ] == 'X' );
-		rValue = strtol( str.c_str(), &pEnd, bHex ? 16 : 10 );
-		return *pEnd == '\0';
+		rValue = static_cast< long >( static_cast< int >( nValue ) );
+		return true;
 	}
 
 	bool ParseInt64( const std::string& str, long long& rValue )
