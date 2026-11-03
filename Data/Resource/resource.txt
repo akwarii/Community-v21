@@ -119,6 +119,7 @@ resource 1 "..\ResClient\dataSub1.res"
 	wildcard	"Character/character*.csv"
 	wildcard	"Quest/propQuest*.script"
 	file	"Quest/questState.csv"
+	file	"Quest/quest.csv"
 }
 
 resource 1 "..\ResClient\dataSub2.res"

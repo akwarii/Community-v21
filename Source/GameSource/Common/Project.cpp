@@ -612,6 +612,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadPropQuestTexts();
 
 
+
 	LoadMotionProp( "Character/propMotion.csv" );
 	LoadPropMoverEx( "Mover/propMoverEx.csv" );
 	LoadJobItem();
@@ -1361,6 +1362,29 @@ BOOL CProject::LoadPropPartyQuest( LPCTSTR lpszFilename )
 }
 
 
+static bool IsMovedQuestCall( const CString& strToken )
+{
+	static const char* const aMoved[] = {
+		"SetQuestType", "SetRepeat", "SetRemove", "SetBeginCondSex",
+		"SetBeginCondSkillLvl", "SetBeginCondPKValue", "SetBeginCondLevel", "SetBeginCondParty",
+		"SetBeginCondGuild", "SetBeginCondDisguise", "SetBeginSetDisguise", "SetBeginSetAddGold",
+		"SetBeginCondPetExp", "SetBeginCondPetLevel", "SetBeginCondTutorialState", "SetBeginCondTSP",
+		"SetEndCondParty", "SetEndCondGuild", "SetEndCondState", "SetEndCondSkillLvl",
+		"SetEndCondLevel", "SetEndCondExpPercent", "SetEndCondGold", "SetEndCondLimitTime",
+		"SetEndCondPetLevel", "SetEndCondPetExp", "SetEndCondDisguise", "SetEndCondTSP",
+		"SetEndCondGuildWarWin", "SetBeginCondGuildWarWin", "SetEndRewardGold", "SetEndRewardExp",
+		"SetEndRewardSkillPoint", "SetEndRewardPKValue", "SetEndRewardHide", "SetEndRewardTSP",
+		"SetEndRemoveGold", "SetEndRemoveTSP", "SetCheckBuff", "SetRewardBuff",
+		"SetEndRewardTeleport", "SetTitle", "SetHeadQuest", "SetEndRewardPetLevelup",
+	};
+	for( size_t i = 0; i < _countof( aMoved ); ++i )
+	{
+		if( strToken == aMoved[ i ] )
+			return true;
+	}
+	return false;
+}
+
 BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 {
 	CScript script;
@@ -1430,11 +1454,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 				nBlock++;
 			else if( script.Token == "}" )
 				nBlock--;
-			else if( script.Token == "SetTitle" )
-			{
-				script.GetToken(); // (
-				FLStrcpy( propQuest.m_szTitle, _countof( propQuest.m_szTitle ), GetLangScript( script ) );
-			}
+			
 			else if( script.Token == "m_szTitle" )
 			{
 				script.GetToken(); // (
@@ -1507,24 +1527,13 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 			}
 			else
 				// start - conditions
-				if( script.Token == "SetBeginCondSex" )
+				if( IsMovedQuestCall( script.Token ) )
 				{
-					script.GetToken(); // (
-					propQuest.m_nBeginCondSex  = static_cast< char >( script.GetNumber() );
+					FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) %s is not read here any more: the single-valued settings are in Quest/quest.csv" ), lpszFileName, script.GetLineNum(), (const char*)script.Token );
 				}
-				else if( script.Token == "SetBeginCondSkillLvl" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nBeginCondSkillIdx = script.GetNumber();
-					script.GetToken(); // ,
-					propQuest.m_nBeginCondSkillLvl = static_cast< char >( script.GetNumber() );
-				}
+				
 				//sun: 8, // __S8_PK
-				else if( script.Token == "SetBeginCondPKValue" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nBeginCondPKValue = script.GetNumber();
-				}
+				
 				else if( script.Token == "SetBeginCondNotItem" )
 				{
 					script.GetToken(); // (
@@ -1552,35 +1561,9 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						return FALSE;
 					}
 				}
-				else if( script.Token == "SetBeginCondLevel" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nBeginCondLevelMin = static_cast< BYTE >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nBeginCondLevelMax = static_cast< BYTE >( script.GetNumber() );
-				}
-				else if( script.Token == "SetBeginCondParty" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nBeginCondParty = static_cast< char >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nBeginCondPartyNumComp = static_cast< char >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nBeginCondPartyNum = static_cast< char >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nBeginCondPartyLeader = static_cast< char >( script.GetNumber() );
-				}
-				else if( script.Token == "SetBeginCondGuild" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nBeginCondGuild = static_cast< char >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nBeginCondGuildNumComp = static_cast< char >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nBeginCondGuildNum = static_cast< WORD >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nBeginCondGuildLeader = static_cast< char >( script.GetNumber() );
-				}
+				
+				
+				
 				else if( script.Token == "SetBeginCondJob" )
 				{
 					script.GetToken(); // (
@@ -1639,25 +1622,13 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						return FALSE;
 					}
 				}
-				else if( script.Token == "SetBeginCondDisguise" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nBeginCondDisguiseMoverIndex = script.GetNumber();
-				}
+				
 
 				//////////////////////////////////////////////////////////////////
 				// start - additions and changes
 				//////////////////////////////////////////////////////////////////
-				else if( script.Token == "SetBeginSetDisguise" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nBeginSetDisguiseMoverIndex = script.GetNumber();
-				}
-				else if( script.Token == "SetBeginSetAddGold" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nBeginSetAddGold = script.GetNumber();
-				}
+				
+				
 				else if( script.Token == "SetBeginSetAddItem" )
 				{
 					script.GetToken(); // (
@@ -1673,66 +1644,17 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					propQuest.m_nBeginSetAddItemNum[nIdx] = script.GetNumber();
 				}
 				//sun: 9, 9th-10th pets
-				else if( script.Token == "SetBeginCondPetExp" )
-				{
-					script.GetToken();	// (
-					propQuest.m_nBeginCondPetExp	= script.GetNumber();
-				}
-				else if( script.Token == "SetBeginCondPetLevel" )
-				{
-					script.GetToken();	// (
-					propQuest.m_nBeginCondPetLevel	= script.GetNumber();
-				}
+				
+				
 
 				//sun: 12, tutorial improvement
-				else if( script.Token == "SetBeginCondTutorialState" )
-				{
-					script.GetToken();	// (
-					propQuest.m_nBeginCondTutorialState		= script.GetNumber();
-				}
-				else if( script.Token == "SetBeginCondTSP" )
-				{
-					script.GetToken();	// (
-					propQuest.m_nBeginCondTSP	= script.GetNumber();
-				}
+				
+				
 
-#ifdef __GUILD_HOUSE_MIDDLE
-
-				else if( script.Token == "SetBeginCondGuildWarWin" )
-				{
-					script.GetToken();	// (
-					propQuest.m_nBeginCondGuildWarWin	= script.GetNumber();
-				}
-
-#endif // __GUILD_HOUSE_MIDDLE
 				////////////////////////// end - conditions
-				else if( script.Token == "SetEndCondParty" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndCondParty = static_cast< char >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nEndCondPartyNumComp = static_cast< char >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nEndCondPartyNum = static_cast< WORD >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nEndCondPartyLeader = static_cast< char >( script.GetNumber() );
-				}
-				else if( script.Token == "SetEndCondGuild" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndCondGuild = static_cast< char >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nEndCondGuildNumComp = static_cast< char >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nEndCondGuildNum = static_cast< WORD >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nEndCondGuildLeader = static_cast< char >( script.GetNumber() );
-				}
-				else if( script.Token == "SetEndCondState" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndCondState = static_cast< BYTE >( script.GetNumber() );
-				}
+				
+				
+				
 				else if( script.Token == "SetEndCondCompleteQuest" )
 				{
 					script.GetToken(); // (
@@ -1745,34 +1667,12 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						script.GetToken(); // ,
 					}
 				}
-				else if( script.Token == "SetEndCondSkillLvl" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndCondSkillIdx = script.GetNumber();
-					script.GetToken(); // ,
-					propQuest.m_nEndCondSkillLvl = static_cast< char >( script.GetNumber() );
-				}
+				
 				//sun: 8, // __S8_PK
-				else if( script.Token == "SetEndCondLevel" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndCondLevelMin = static_cast< BYTE >( script.GetNumber() );
-					script.GetToken(); // ,
-					propQuest.m_nEndCondLevelMax = static_cast< BYTE >( script.GetNumber() );
-				}
+				
 				//sun: 10th Succession system	Neuz, World, Trans
-				else if( script.Token == "SetEndCondExpPercent" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndCondExpPercentMin = script.GetNumber();
-					script.GetToken(); // ,
-					propQuest.m_nEndCondExpPercentMax = script.GetNumber();
-				}
-				else if( script.Token == "SetEndCondGold" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndCondGold = script.GetNumber();
-				}
+				
+				
 				else if( script.Token == "SetEndCondOneItem" )
 				{
 					script.GetToken(); // (
@@ -1801,11 +1701,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						return FALSE;
 					}
 				}
-				else if( script.Token == "SetEndCondLimitTime" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndCondLimitTime = script.GetNumber();
-				}
+				
 				else if( script.Token == "SetEndCondItem" )
 				{
 					script.GetToken(); // (
@@ -2007,21 +1903,9 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					}
 				}
 				//sun: 9, 9th-10th pets
-				else if( script.Token == "SetEndCondPetLevel" )
-				{	// SetEndCondPetLevel( 0 );
-					script.GetToken();	// (
-					propQuest.m_nEndCondPetLevel	= script.GetNumber();
-				}
-				else if( script.Token == "SetEndCondPetExp" )
-				{
-					script.GetToken();	// (
-					propQuest.m_nEndCondPetExp	= script.GetNumber();
-				}
-				else if( script.Token == "SetEndCondDisguise" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndCondDisguiseMoverIndex = script.GetNumber();
-				}
+				
+				
+				
 				else if( script.Token == "SetParam" )
 				{
 					script.GetToken(); // (
@@ -2034,22 +1918,9 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					script.GetToken(); // ,
 					propQuest.m_nParam[ nIdx ] = script.GetNumber();
 				}
-				else if( script.Token == "SetEndCondTSP" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndCondTSP  = script.GetNumber();
-				}
+				
 
 
-#ifdef __GUILD_HOUSE_MIDDLE
-
-				else if( script.Token == "SetEndCondGuildWarWin" )
-				{
-					script.GetToken();	// (
-					propQuest.m_nEndCondGuildWarWin	= script.GetNumber();
-				}
-
-#endif // __GUILD_HOUSE_MIDDLE
 				////////////////////////// dialogue - reward
 				else if( script.Token == "SetDlgRewardItem" )
 				{
@@ -2150,69 +2021,16 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 
 					nEndRewardItemNum++;
 				}
-				else if( script.Token == "SetEndRewardGold" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndRewardGoldMin = script.GetNumber();
-					script.GetToken(); // ,
-					propQuest.m_nEndRewardGoldMax = script.GetNumber();
-				}
-#ifdef DAILY_QUEST
-				else if( script.Token == "SetCheckBuff" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nCheckBuffIndex = script.GetNumber();
-				}
-				else if( script.Token == "SetRewardBuff" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nRewardBuffIndex = script.GetNumber();
-					script.GetToken(); // ,
-					propQuest.m_nRewardBuffTime = script.GetNumber();
-				}
-#endif // DAILY_QUEST
+				
 				//sun: 9, 9th-10th pets
-				else if( script.Token == "SetEndRewardPetLevelup" )
-				{
-					propQuest.m_bEndRewardPetLevelup	= TRUE;
-				}
-				else if( script.Token == "SetEndRewardExp" )
-				{
-					script.GetToken(); // (
-					propQuest.m_n64EndRewardExpMin = script.GetInt64();
-					script.GetToken(); // ,
-					propQuest.m_n64EndRewardExpMax = script.GetInt64();
-				}
-				else if( script.Token == "SetEndRewardSkillPoint" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndRewardSkillPoint = script.GetNumber();
-				}
+				
+				
+				
 				//sun: 8, // __S8_PK
-				else if( script.Token == "SetEndRewardPKValue" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndRewardPKValueMin = script.GetNumber();
-					script.GetToken(); // ,
-					propQuest.m_nEndRewardPKValueMax = script.GetNumber();
-				}
+				
 				//sun: 9th additions
-				else if( script.Token == "SetEndRewardTeleport" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndRewardTeleport = script.GetNumber();
-					script.GetToken(); // ,
-					propQuest.m_nEndRewardTeleportPos.x = script.GetFloat();
-					script.GetToken(); // ,
-					propQuest.m_nEndRewardTeleportPos.y = script.GetFloat();
-					script.GetToken(); // ,
-					propQuest.m_nEndRewardTeleportPos.z = script.GetFloat();
-				}
-				else if( script.Token == "SetEndRewardHide" )
-				{
-					script.GetToken(); // (
-					propQuest.m_bEndRewardHide = ( script.GetNumber() != 0 );
-				}
+				
+				
 				else if( script.Token == "SetEndRewardSkillBuff" )
 				{
 					script.GetToken(); // (
@@ -2274,16 +2092,8 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					script.GetToken(); // ,
 					propQuest.m_nEndRemoveItemNum[ nIdx ] = script.GetNumber();
 				}
-				else if( script.Token == "SetEndRemoveGold" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndRemoveGold = script.GetNumber();
-				}
-				else if( script.Token == "SetRepeat" )
-				{
-					script.GetToken(); // (
-					propQuest.m_bRepeat = ( script.GetNumber() != 0 );
-				}
+				
+				
 				else if( script.Token == "QuestItem" )
 				{
 					QUESTITEM qi;
@@ -2307,16 +2117,8 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 						pMoverProp->m_QuestItemGenerator.AddTail( qi );	// copy
 					}
 				}
-				else if( script.Token == "SetEndRewardTSP" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndRewardTSP  = script.GetNumber();
-				}
-				else if( script.Token == "SetEndRemoveTSP" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nEndRemoveTSP  = script.GetNumber();
-				}
+				
+				
 				//////////////////////////
 				else if( script.Token == "SetDialog" )
 				{
@@ -2331,55 +2133,9 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 					else
 						FLERROR_LOG( PROGRAM_NAME, _T( "%s(%d) SetPatrolZoneName string exceeds 64 bytes" ), lpszFileName, script.GetLineNum() );
 				}
-				else if( script.Token == "SetHeadQuest" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nHeadQuest = static_cast< WORD >( script.GetNumber() );
-					if( propQuest.m_nHeadQuest >= 1800 && propQuest.m_nHeadQuest <= 1999 )
-					{
-						switch( propQuest.m_nHeadQuest )
-						{
-						case 1992:
-							{
-								propQuest.m_nHeadQuest = QUEST_KIND_EVENT;
-								break;
-							}
-						case 1993:
-						case 1994:
-						case 1995:
-						case 1997:
-						case 1998:
-							{
-								propQuest.m_nHeadQuest = QUEST_KIND_NORMAL;
-								break;
-							}
-						case 1996:
-							{
-								propQuest.m_nHeadQuest = QUEST_KIND_SCENARIO;
-								break;
-							}
-						case 1999:
-							{
-								propQuest.m_nHeadQuest = QUEST_KIND_REQUEST;
-								break;
-							}
-						default:
-							{
-								propQuest.m_nHeadQuest = QUEST_KIND_SCENARIO;
-							}
-						}
-					}
-				}
-				else if( script.Token == "SetQuestType" )
-				{
-					script.GetToken(); // (
-					propQuest.m_nQuestType = static_cast< CHAR >( script.GetNumber() );
-				}
-				else if( script.Token == "SetRemove" )
-				{
-					script.GetToken(); // (
-					propQuest.m_bNoRemove = !script.GetNumber();
-				}
+				
+				
+				
 				else if( script.Token == "state" )
 				{
 					int nState = script.GetNumber();
@@ -2593,6 +2349,217 @@ BOOL CProject::LoadPropQuestTexts()
 			else
 				FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Quest/questState.csv row %d: the text is too long (SetDesc length exceeded) ]" ), (int)kRow.Index() + 1 );
 		}
+	}
+
+	FLTable kQuest;
+	if( kQuest.Load( "Quest/quest.csv", {
+		{ "quest", FLColumn::SYMBOL, FLColumn::UNIQUE }, { "title", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "head", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "pet_levelup", FLColumn::BOOL, FLColumn::NOT_REQUIRED }, { "quest_type", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "repeat", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "no_remove", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_cond_sex", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_cond_skill_idx", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "begin_cond_skill_lvl", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_cond_pkvalue", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_cond_level_min", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "begin_cond_level_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_cond_party", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_cond_party_num_comp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "begin_cond_party_num", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_cond_party_leader", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_cond_guild", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "begin_cond_guild_num_comp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_cond_guild_num", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_cond_guild_leader", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "begin_cond_disguise_mover_index", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_set_disguise_mover_index", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_set_add_gold", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "begin_cond_pet_exp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_cond_pet_level", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_cond_tutorial_state", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "begin_cond_tsp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_party", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_party_num_comp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "end_cond_party_num", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_party_leader", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_guild", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "end_cond_guild_num_comp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_guild_num", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_guild_leader", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "end_cond_state", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_skill_idx", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_skill_lvl", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "end_cond_level_min", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_level_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_exp_percent_min", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "end_cond_exp_percent_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_gold", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_limit_time", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "end_cond_pet_level", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_pet_exp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_disguise_mover_index", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "end_cond_tsp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_cond_guild_war_win", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "begin_cond_guild_war_win", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "end_reward_gold_min", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_reward_gold_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_reward_exp_min", FLColumn::INT64, FLColumn::NOT_REQUIRED },
+		{ "end_reward_exp_max", FLColumn::INT64, FLColumn::NOT_REQUIRED }, { "end_reward_skill_point", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_reward_pkvalue_min", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "end_reward_pkvalue_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_reward_hide", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_reward_tsp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "end_remove_gold", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_remove_tsp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "check_buff_index", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "reward_buff_index", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "reward_buff_time", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "end_reward_teleport", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "end_reward_teleport_pos_x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "end_reward_teleport_pos_y", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "end_reward_teleport_pos_z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kQuest )
+	{
+		QuestProp* pQuest	= m_aPropQuest.GetAt( kRow.Symbol( "quest" ) );
+		if( pQuest == NULL )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Quest/quest.csv row %d: the quest %s does not exist ]" ), (int)kRow.Index() + 1, kRow.String( "quest" ).c_str() );
+			continue;
+		}
+		if( kRow.IsSet( "title" ) )
+		{
+			CString string	= kRow.Text( "title" ).c_str();
+			if( string.IsEmpty() )
+				string	= " ";
+			FLStrcpy( pQuest->m_szTitle, _countof( pQuest->m_szTitle ), string );
+		}
+		if( kRow.IsSet( "head" ) )
+		{
+			pQuest->m_nHeadQuest	= static_cast< WORD >( kRow.Symbol( "head" ) );
+			if( pQuest->m_nHeadQuest >= 1800 && pQuest->m_nHeadQuest <= 1999 )
+			{
+				switch( pQuest->m_nHeadQuest )
+				{
+				case 1992:
+					pQuest->m_nHeadQuest	= QUEST_KIND_EVENT;
+					break;
+				case 1993:
+				case 1994:
+				case 1995:
+				case 1997:
+				case 1998:
+					pQuest->m_nHeadQuest	= QUEST_KIND_NORMAL;
+					break;
+				case 1996:
+					pQuest->m_nHeadQuest	= QUEST_KIND_SCENARIO;
+					break;
+				case 1999:
+					pQuest->m_nHeadQuest	= QUEST_KIND_REQUEST;
+					break;
+				default:
+					pQuest->m_nHeadQuest	= QUEST_KIND_SCENARIO;
+				}
+			}
+		}
+		if( kRow.Bool( "pet_levelup", false ) )
+			pQuest->m_bEndRewardPetLevelup	= TRUE;
+		if( kRow.IsSet( "quest_type" ) )
+			pQuest->m_nQuestType	= static_cast< CHAR >( kRow.Symbol( "quest_type" ) );
+		if( kRow.IsSet( "repeat" ) )
+			pQuest->m_bRepeat	= ( kRow.Symbol( "repeat" ) != 0 );
+		if( kRow.IsSet( "no_remove" ) )
+			pQuest->m_bNoRemove	= !kRow.Symbol( "no_remove" );
+		if( kRow.IsSet( "begin_cond_sex" ) )
+			pQuest->m_nBeginCondSex	= static_cast< char >( kRow.Symbol( "begin_cond_sex" ) );
+		if( kRow.IsSet( "begin_cond_skill_idx" ) )
+			pQuest->m_nBeginCondSkillIdx	= kRow.Symbol( "begin_cond_skill_idx" );
+		if( kRow.IsSet( "begin_cond_skill_lvl" ) )
+			pQuest->m_nBeginCondSkillLvl	= static_cast< char >( kRow.Symbol( "begin_cond_skill_lvl" ) );
+		if( kRow.IsSet( "begin_cond_pkvalue" ) )
+			pQuest->m_nBeginCondPKValue	= kRow.Symbol( "begin_cond_pkvalue" );
+		if( kRow.IsSet( "begin_cond_level_min" ) )
+			pQuest->m_nBeginCondLevelMin	= static_cast< BYTE >( kRow.Symbol( "begin_cond_level_min" ) );
+		if( kRow.IsSet( "begin_cond_level_max" ) )
+			pQuest->m_nBeginCondLevelMax	= static_cast< BYTE >( kRow.Symbol( "begin_cond_level_max" ) );
+		if( kRow.IsSet( "begin_cond_party" ) )
+			pQuest->m_nBeginCondParty	= static_cast< char >( kRow.Symbol( "begin_cond_party" ) );
+		if( kRow.IsSet( "begin_cond_party_num_comp" ) )
+			pQuest->m_nBeginCondPartyNumComp	= static_cast< char >( kRow.Symbol( "begin_cond_party_num_comp" ) );
+		if( kRow.IsSet( "begin_cond_party_num" ) )
+			pQuest->m_nBeginCondPartyNum	= static_cast< char >( kRow.Symbol( "begin_cond_party_num" ) );
+		if( kRow.IsSet( "begin_cond_party_leader" ) )
+			pQuest->m_nBeginCondPartyLeader	= static_cast< char >( kRow.Symbol( "begin_cond_party_leader" ) );
+		if( kRow.IsSet( "begin_cond_guild" ) )
+			pQuest->m_nBeginCondGuild	= static_cast< char >( kRow.Symbol( "begin_cond_guild" ) );
+		if( kRow.IsSet( "begin_cond_guild_num_comp" ) )
+			pQuest->m_nBeginCondGuildNumComp	= static_cast< char >( kRow.Symbol( "begin_cond_guild_num_comp" ) );
+		if( kRow.IsSet( "begin_cond_guild_num" ) )
+			pQuest->m_nBeginCondGuildNum	= static_cast< WORD >( kRow.Symbol( "begin_cond_guild_num" ) );
+		if( kRow.IsSet( "begin_cond_guild_leader" ) )
+			pQuest->m_nBeginCondGuildLeader	= static_cast< char >( kRow.Symbol( "begin_cond_guild_leader" ) );
+		if( kRow.IsSet( "begin_cond_disguise_mover_index" ) )
+			pQuest->m_nBeginCondDisguiseMoverIndex	= kRow.Symbol( "begin_cond_disguise_mover_index" );
+		if( kRow.IsSet( "begin_set_disguise_mover_index" ) )
+			pQuest->m_nBeginSetDisguiseMoverIndex	= kRow.Symbol( "begin_set_disguise_mover_index" );
+		if( kRow.IsSet( "begin_set_add_gold" ) )
+			pQuest->m_nBeginSetAddGold	= kRow.Symbol( "begin_set_add_gold" );
+		if( kRow.IsSet( "begin_cond_pet_exp" ) )
+			pQuest->m_nBeginCondPetExp	= kRow.Symbol( "begin_cond_pet_exp" );
+		if( kRow.IsSet( "begin_cond_pet_level" ) )
+			pQuest->m_nBeginCondPetLevel	= kRow.Symbol( "begin_cond_pet_level" );
+		if( kRow.IsSet( "begin_cond_tutorial_state" ) )
+			pQuest->m_nBeginCondTutorialState	= kRow.Symbol( "begin_cond_tutorial_state" );
+		if( kRow.IsSet( "begin_cond_tsp" ) )
+			pQuest->m_nBeginCondTSP	= kRow.Symbol( "begin_cond_tsp" );
+		if( kRow.IsSet( "end_cond_party" ) )
+			pQuest->m_nEndCondParty	= static_cast< char >( kRow.Symbol( "end_cond_party" ) );
+		if( kRow.IsSet( "end_cond_party_num_comp" ) )
+			pQuest->m_nEndCondPartyNumComp	= static_cast< char >( kRow.Symbol( "end_cond_party_num_comp" ) );
+		if( kRow.IsSet( "end_cond_party_num" ) )
+			pQuest->m_nEndCondPartyNum	= static_cast< WORD >( kRow.Symbol( "end_cond_party_num" ) );
+		if( kRow.IsSet( "end_cond_party_leader" ) )
+			pQuest->m_nEndCondPartyLeader	= static_cast< char >( kRow.Symbol( "end_cond_party_leader" ) );
+		if( kRow.IsSet( "end_cond_guild" ) )
+			pQuest->m_nEndCondGuild	= static_cast< char >( kRow.Symbol( "end_cond_guild" ) );
+		if( kRow.IsSet( "end_cond_guild_num_comp" ) )
+			pQuest->m_nEndCondGuildNumComp	= static_cast< char >( kRow.Symbol( "end_cond_guild_num_comp" ) );
+		if( kRow.IsSet( "end_cond_guild_num" ) )
+			pQuest->m_nEndCondGuildNum	= static_cast< WORD >( kRow.Symbol( "end_cond_guild_num" ) );
+		if( kRow.IsSet( "end_cond_guild_leader" ) )
+			pQuest->m_nEndCondGuildLeader	= static_cast< char >( kRow.Symbol( "end_cond_guild_leader" ) );
+		if( kRow.IsSet( "end_cond_state" ) )
+			pQuest->m_nEndCondState	= static_cast< BYTE >( kRow.Symbol( "end_cond_state" ) );
+		if( kRow.IsSet( "end_cond_skill_idx" ) )
+			pQuest->m_nEndCondSkillIdx	= kRow.Symbol( "end_cond_skill_idx" );
+		if( kRow.IsSet( "end_cond_skill_lvl" ) )
+			pQuest->m_nEndCondSkillLvl	= static_cast< char >( kRow.Symbol( "end_cond_skill_lvl" ) );
+		if( kRow.IsSet( "end_cond_level_min" ) )
+			pQuest->m_nEndCondLevelMin	= static_cast< BYTE >( kRow.Symbol( "end_cond_level_min" ) );
+		if( kRow.IsSet( "end_cond_level_max" ) )
+			pQuest->m_nEndCondLevelMax	= static_cast< BYTE >( kRow.Symbol( "end_cond_level_max" ) );
+		if( kRow.IsSet( "end_cond_exp_percent_min" ) )
+			pQuest->m_nEndCondExpPercentMin	= kRow.Symbol( "end_cond_exp_percent_min" );
+		if( kRow.IsSet( "end_cond_exp_percent_max" ) )
+			pQuest->m_nEndCondExpPercentMax	= kRow.Symbol( "end_cond_exp_percent_max" );
+		if( kRow.IsSet( "end_cond_gold" ) )
+			pQuest->m_nEndCondGold	= kRow.Symbol( "end_cond_gold" );
+		if( kRow.IsSet( "end_cond_limit_time" ) )
+			pQuest->m_nEndCondLimitTime	= kRow.Symbol( "end_cond_limit_time" );
+		if( kRow.IsSet( "end_cond_pet_level" ) )
+			pQuest->m_nEndCondPetLevel	= kRow.Symbol( "end_cond_pet_level" );
+		if( kRow.IsSet( "end_cond_pet_exp" ) )
+			pQuest->m_nEndCondPetExp	= kRow.Symbol( "end_cond_pet_exp" );
+		if( kRow.IsSet( "end_cond_disguise_mover_index" ) )
+			pQuest->m_nEndCondDisguiseMoverIndex	= kRow.Symbol( "end_cond_disguise_mover_index" );
+		if( kRow.IsSet( "end_cond_tsp" ) )
+			pQuest->m_nEndCondTSP	= kRow.Symbol( "end_cond_tsp" );
+#ifdef __GUILD_HOUSE_MIDDLE
+		if( kRow.IsSet( "end_cond_guild_war_win" ) )
+			pQuest->m_nEndCondGuildWarWin	= kRow.Symbol( "end_cond_guild_war_win" );
+#endif	// __GUILD_HOUSE_MIDDLE
+#ifdef __GUILD_HOUSE_MIDDLE
+		if( kRow.IsSet( "begin_cond_guild_war_win" ) )
+			pQuest->m_nBeginCondGuildWarWin	= kRow.Symbol( "begin_cond_guild_war_win" );
+#endif	// __GUILD_HOUSE_MIDDLE
+		if( kRow.IsSet( "end_reward_gold_min" ) )
+			pQuest->m_nEndRewardGoldMin	= kRow.Symbol( "end_reward_gold_min" );
+		if( kRow.IsSet( "end_reward_gold_max" ) )
+			pQuest->m_nEndRewardGoldMax	= kRow.Symbol( "end_reward_gold_max" );
+		if( kRow.IsSet( "end_reward_exp_min" ) )
+			pQuest->m_n64EndRewardExpMin	= kRow.Int64( "end_reward_exp_min" );
+		if( kRow.IsSet( "end_reward_exp_max" ) )
+			pQuest->m_n64EndRewardExpMax	= kRow.Int64( "end_reward_exp_max" );
+		if( kRow.IsSet( "end_reward_skill_point" ) )
+			pQuest->m_nEndRewardSkillPoint	= kRow.Symbol( "end_reward_skill_point" );
+		if( kRow.IsSet( "end_reward_pkvalue_min" ) )
+			pQuest->m_nEndRewardPKValueMin	= kRow.Symbol( "end_reward_pkvalue_min" );
+		if( kRow.IsSet( "end_reward_pkvalue_max" ) )
+			pQuest->m_nEndRewardPKValueMax	= kRow.Symbol( "end_reward_pkvalue_max" );
+		if( kRow.IsSet( "end_reward_hide" ) )
+			pQuest->m_bEndRewardHide	= ( kRow.Symbol( "end_reward_hide" ) != 0 );
+		if( kRow.IsSet( "end_reward_tsp" ) )
+			pQuest->m_nEndRewardTSP	= kRow.Symbol( "end_reward_tsp" );
+		if( kRow.IsSet( "end_remove_gold" ) )
+			pQuest->m_nEndRemoveGold	= kRow.Symbol( "end_remove_gold" );
+		if( kRow.IsSet( "end_remove_tsp" ) )
+			pQuest->m_nEndRemoveTSP	= kRow.Symbol( "end_remove_tsp" );
+#ifdef DAILY_QUEST
+		if( kRow.IsSet( "check_buff_index" ) )
+			pQuest->m_nCheckBuffIndex	= kRow.Symbol( "check_buff_index" );
+#endif	// DAILY_QUEST
+#ifdef DAILY_QUEST
+		if( kRow.IsSet( "reward_buff_index" ) )
+			pQuest->m_nRewardBuffIndex	= kRow.Symbol( "reward_buff_index" );
+		if( kRow.IsSet( "reward_buff_time" ) )
+			pQuest->m_nRewardBuffTime	= kRow.Symbol( "reward_buff_time" );
+#endif	// DAILY_QUEST
+		if( kRow.IsSet( "end_reward_teleport" ) )
+			pQuest->m_nEndRewardTeleport	= kRow.Symbol( "end_reward_teleport" );
+		if( kRow.IsSet( "end_reward_teleport_pos_x" ) )
+			pQuest->m_nEndRewardTeleportPos.x	= kRow.Float( "end_reward_teleport_pos_x" );
+		if( kRow.IsSet( "end_reward_teleport_pos_y" ) )
+			pQuest->m_nEndRewardTeleportPos.y	= kRow.Float( "end_reward_teleport_pos_y" );
+		if( kRow.IsSet( "end_reward_teleport_pos_z" ) )
+			pQuest->m_nEndRewardTeleportPos.z	= kRow.Float( "end_reward_teleport_pos_z" );
 	}
 	return TRUE;
 }

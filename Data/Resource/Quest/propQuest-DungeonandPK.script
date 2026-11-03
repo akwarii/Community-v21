@@ -7,1121 +7,734 @@
 */
 1995 // Normal quests: quests without SetHeadQuest set use 0 as the header.
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000000
-	);
 
 }
 1998 // Normal quests: quests without SetHeadQuest set use 0 as the header.
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000001
-	);
 
 }
 
 6000
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000621
-	);
 	
 }
 
 6001
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000622
-	);
 	
 }
 
 6002
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000623
-	);
 	
 }
 
 6003
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000624
-	);
 	
 }
 
 6016
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000617
-	);
-	Setting
-	{
-		SetHeadQuest( 6001 );
-	}
 }
 
 6017
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000618
-	);
-	Setting
-	{
-		SetHeadQuest( 6001 );
-	}
 }
 
 6018
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000619
-	);
-	Setting
-	{
-		SetHeadQuest( 6001 );
-	}
 }
 
 6019
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000620
-	);
-	Setting
-	{
-		SetHeadQuest( 6001 );
-	}
 }
 
 6053
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000625
-	);
-	Setting
-	{
-		SetHeadQuest( 6001 );
-	}
 }
 
 6055
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000626
-	);
-	Setting
-	{
-		SetHeadQuest( 6001 );
-	}
 }
 
 //P.K related quests
 4000
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000002
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(22, 26);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_WAGSAAC, 200 );
 		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
-		SetHeadQuest( 6053 );		
 	}
 }
 4001
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000013
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(27, 31);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_MRPUMPKIN, 200 );
 		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 	
-		SetHeadQuest( 6053 );		
 	}
 
 }
 4002
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000024
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(32, 36);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GIGGLEBOX, 200 );
 		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
-		SetHeadQuest( 6053 );	 		
 	}
 }
 4003
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000035
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(37, 41);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_HOBO, 200 );
 		// Reward
 		SetEndRewardKarmaPoint(2, 2000);  
-		SetHeadQuest( 6053 );			
 	}
 }
 4004
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000046
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(42, 46);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_CARDPUPPET, 200 );
 		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
-		SetHeadQuest( 6053 );		
 	}
 }
 4005
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000057
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(47, 51);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_BASQUE, 200 );
 		// Reward
 		SetEndRewardKarmaPoint(2, 2000);
-		SetHeadQuest( 6053 );	  		
 	}
 }
 4006
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000068
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(52, 56);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_LEYENA, 200 );
 		// Reward
 		SetEndRewardKarmaPoint(2, 2000);
-		SetHeadQuest( 6053 );	  		
 	}
 }
 4007
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000079
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(57, 61);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_STEELKNIGHT, 200 );
 		// Reward
 		SetEndRewardKarmaPoint(2, 2000);  
-		SetHeadQuest( 6053 );			
 	}
 }
 4008
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000090
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(62, 66);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_VOLT, 200 );
 		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
-		SetHeadQuest( 6053 );	 		
 	}
 }
 4009
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000101
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(67, 71);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GARBAGEPIDER, 200 );
 		// Reward 
 		SetEndRewardKarmaPoint(2, 2000); 	
-		SetHeadQuest( 6053 );		
 	}
 }
 4010
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000112
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(72, 76);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GREEMONG, 200 );
 		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
-		SetHeadQuest( 6053 );			
 	}
 }
 4011
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000123
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(77, 82);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_HOPPRE, 200 );
 		// Reward
 		SetEndRewardKarmaPoint(2, 2000);  
-		SetHeadQuest( 6053 );			
 	}
 }
 4012
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000134
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(83, 86);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_IREN, 200 );
 		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
-		SetHeadQuest( 6053 );	 		
 	}
 
 }
 4013
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000145
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(87, 91);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_WATANGKA, 200 );
 		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
-		SetHeadQuest( 6053 );	 		
 	}
 
 }
 4014
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000156
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(92, 96);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_LUIA, 200 );
 		// Reward
 		SetEndRewardKarmaPoint(2, 2000); 
-		SetHeadQuest( 6053 );			
 	}
 
 }
 4015
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000167
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(97, 103);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_SHUHAMMA, 200 );
 		// Reward 
 		SetEndRewardKarmaPoint(2, 2000); 
-		SetHeadQuest( 6053 );			
 	}
 
 }
 4016
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000178
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(104, 129);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GLAPHAN, 200 );
 		// Reward 
 		SetEndRewardKarmaPoint(2, 2000); 
-		SetHeadQuest( 6053 );			
 	}
 
 }
 4017
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000189
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(22, 26);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_WAGSAAC, 50 );
 		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 	
-		SetHeadQuest( 6053 );		
 	}
 
 }
 4018
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000200
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(27, 31);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_MRPUMPKIN, 50 );
 		// Reward
 		SetEndRewardKarmaPoint(1, 0); 	 
-		SetHeadQuest( 6053 );			
 	}
 
 }
 4019
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000211
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(32, 36);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GIGGLEBOX, 50 );
 		// Reward
 		SetEndRewardKarmaPoint(1, 0);
-		SetHeadQuest( 6053 );	 	 		
 	}
 }
 4020
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000222
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(37, 41);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_HOBO, 50 );
 		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 	
-		SetHeadQuest( 6053 );			
 	}
 
 }
 4021
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000233
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(42, 46);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_CARDPUPPET, 50 );
 		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 
-		SetHeadQuest( 6053 );				
 	}
 
 }
 4022
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000244
-	);
 
 	setting
 	{
 
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(47, 51);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_BASQUE, 50 );
 		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 
-		SetHeadQuest( 6053 );				
 	}
 
 }
 4023
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000255
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(52, 56);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_LEYENA, 50 );
 		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 	
-		SetHeadQuest( 6053 );			
 	}
 
 }
 4024
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000266
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(57, 61);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_STEELKNIGHT, 50 );
 		// Reward
 		SetEndRewardKarmaPoint(1, 0); 
-		SetHeadQuest( 6053 );		 		
 	}
 
 }
 4025
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000277
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(62, 66);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_VOLT, 50 );
 		// Reward 		
 		SetEndRewardKarmaPoint(1, 0); 	
-		SetHeadQuest( 6053 );			
 	}
 
 }
 4026
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000288
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(67, 71);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GARBAGEPIDER, 50 );
 		// Reward
 		SetEndRewardKarmaPoint(1, 0); 
-		SetHeadQuest( 6053 );		 		
 	}
 
 }
 4027
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000299
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(72, 76);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GREEMONG, 50 );
 		// Reward
 		SetEndRewardKarmaPoint(1, 0); 	 
-		SetHeadQuest( 6053 );			
 	}
 
 }
 4028
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000310
-	);
 
 	setting
 	{
 
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(77, 82);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_HOPPRE, 50 );
 		// Reward
 		SetEndRewardKarmaPoint(1, 0); 	
-		SetHeadQuest( 6053 );	 		
 	}
 
 }
 4029
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000321
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(83, 86);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_IREN, 50 );
 		// Reward
 		SetEndRewardKarmaPoint(1, 0); 	 
-		SetHeadQuest( 6053 );			
 	}
 
 }
 4030
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000332
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(87, 91);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_WATANGKA, 50 );
 		// Reward
 		SetEndRewardKarmaPoint(1, 0); 	 
-		SetHeadQuest( 6053 );			
 	}
 
 }
 4031
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000343
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(92, 96);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_LUIA, 50 );
 		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 	
-		SetHeadQuest( 6053 );			
 	}
 
 }
 4032
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000354
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(97, 103);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_SHUHAMMA, 50 );
 		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 	
-		SetHeadQuest( 6053 );			
 	}
 
 }
 4033
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000365
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(104, 129);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_GLAPHAN, 50 );
 		// Reward
 		SetEndRewardKarmaPoint(1, 0); 
-		SetHeadQuest( 6053 );		 		
 	}
 
 }
 4034
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000376
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		SetBeginCondExecusivQuest(4035);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(15, 25);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondItem( -1, 0, -1, II_SYS_SYS_QUE_KARMABALL, 10 );
 		SetEndRemoveItem( 0, II_SYS_SYS_QUE_KARMABALL, 10 );
 		// Reward 
 		SetEndRewardKarmaPoint(1, 0);
-		SetHeadQuest( 6053 );			
 	}
 
 }
 4035
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000387
-	);
 
 	setting
 	{
 		
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		SetBeginCondExecusivQuest(4034);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
-		SetBeginCondLevel(15, 129);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondItem( -1, 0, -1,  II_SYS_SYS_QUE_KARMABALL, 30 );
 		SetEndRemoveItem( 0, II_SYS_SYS_QUE_KARMABALL, 30 );
 		// Reward 	
 		SetEndRewardItem( -1, 0, -1, II_SYS_SYS_KEY_PKENTRANCE, 1 );
-		SetHeadQuest( 6053 );		
 	}
 
 }
 4036
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000398
-	);
 
 	setting
 	{
 	
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondKarmaPoint( -1, -1999 );
-		SetBeginCondLevel(15, 21);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_FEFERN, 200 );
 		// Reward 
 		SetEndRewardKarmaPoint(2, 2000); 	
-		SetHeadQuest( 6053 );		
 	}
 
 }
 4037
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000409
-	);
 
 	setting
 	{
-		SetRepeat(1);
 		SetCharacter( "KePe_Heron" );
-		SetQuestType( QT_GENERAL);
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondChaotic(1);
 		SetBeginCondKarmaPoint( 1, -2000 );
-		SetBeginCondLevel(15, 21);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "KePe_Heron" );
 		SetEndCondKillNPC( 0,MI_PK_FEFERN, 50 );
 		// Reward 
 		SetEndRewardKarmaPoint(1, 0); 	
-		SetHeadQuest( 6053 );		
 	}
 
 }
 //Decanes Dungeon quest start
 67
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000420
-	);
 
 	setting
 	{
 	
 		SetCharacter( "MaDa_Cell" );		
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
-		SetBeginCondLevel(70, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "MaDa_Cell", WI_WORLD_MADRIGAL,5561, 3909, QUEST_DESTINATION_ID_0000 );
 		SetEndCondDialog( "MaDa_Rankashu", "Cell" );
 		SetEndCondItem( -1, 0, -1,  II_SYS_SYS_QUE_LETTERRANKASHU, 1, -1, -1, QUEST_DESTINATION_ID_0066 );
 		SetEndRemoveItem( 0,  II_SYS_SYS_QUE_LETTERRANKASHU, 1 );
 		// Reward
-		SetEndRewardHide( 1 ); 
 		SetEndRewardItem( -1, 0, -1, II_SYS_SYS_KEY_DKDUIDCARD, 1 ); 
-		SetHeadQuest( 6053 );			
 	}
 
 }
 68
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000431
-	);
 
 	setting
 	{
@@ -1129,7 +742,6 @@
 		SetCharacter( "DuDk_Drian" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL1); 
-		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "DuDk_Drian", WI_DUNGEON_DA_DK,-1, -1, QUEST_DESTINATION_ID_0067 );
 		SetEndCondItem( -1, 0, -1,  II_SYS_SYS_QUE_KEYPIECE1, 1, -1, -1, QUEST_DESTINATION_ID_0068 );
@@ -1163,19 +775,11 @@
 		QuestItem(MI_DU_DKKEAKOON7, II_SYS_SYS_QUE_KEYPIECE3, 750000000, 1);
 		QuestItem(MI_DU_DKKEAKOON8, II_SYS_SYS_QUE_KEYPIECE3, 900000000, 1);
 		// Reward
-		SetEndRewardHide( 1 ); 
-		SetEndRewardGold( 100000, 100000 );
-		SetEndRewardExp( 10000000, 10000000 );	
-		SetHeadQuest( 6053 );	
 	}
 
 }
 69
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000444
-	);
 
 	setting
 	{
@@ -1184,22 +788,13 @@
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "DuDk_CTRL", WI_DUNGEON_DA_DK,-1, -1, QUEST_DESTINATION_ID_0069 );
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL2); 
-		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		// Reward
-		SetEndRewardHide( 1 );
-		SetEndRewardGold( 100000, 100000 );
-		SetEndRewardExp( 10000000, 10000000 ); 
-		SetHeadQuest( 6053 );		
 	}
 
 }
 70
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000455
-	);
 
 	setting
 	{
@@ -1207,7 +802,6 @@
 		SetCharacter( "DuDk_Nevil" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL3); 
-		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "DuDk_Nevil", WI_DUNGEON_DA_DK,-1, -1, QUEST_DESTINATION_ID_0071 );
 		SetEndCondDialog( "DuDk_Drian", "CARGO" );
@@ -1217,21 +811,13 @@
 		SetEndRemoveItem( 1,  II_SYS_SYS_QUE_DRIANCARGO, -1 );
 		QuestItem(MI_DU_DKKEAKOON8, II_SYS_SYS_QUE_CHIEFSIGN, 1500000000, 1);
 		// Reward
-		SetEndRewardHide( 1 ); 
 		SetEndRewardItem( -1, 0, -1, II_GEN_JEW_RIN_SHUBRIN, 1 );
 		SetEndRewardItem( -1, 0, -1, II_SYS_SYS_KEY_ROACHKEY, 1 ); 
-		SetEndRewardGold( 100000, 100000 );
-		SetEndRewardExp( 30000000, 30000000 );	
-		SetHeadQuest( 6053 );	
 	}
 
 }
 71
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000467
-	);
 
 	setting
 	{
@@ -1239,7 +825,6 @@
 		SetCharacter( "MaDa_Bernard" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL4); 
-		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "MaDa_Bernard", WI_WORLD_MADRIGAL,3826, 4548, QUEST_DESTINATION_ID_0000 );
 		SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_ROACHFLUID1, 15, -1, -1, QUEST_DESTINATION_ID_0072 );
@@ -1249,19 +834,11 @@
 		QuestItem(MI_DU_DKROACHFL5, II_SYS_SYS_QUE_ROACHFLUID1, 1000000000, 1);
 		QuestItem(MI_DU_DKROACHFL6, II_SYS_SYS_QUE_ROACHFLUID2, 1000000000, 1);
 		// Reward
-		SetEndRewardHide( 1 ); 
-		SetEndRewardGold( 500000, 500000 );
-		SetEndRewardExp( 50000000, 50000000 );	
-		SetHeadQuest( 6053 );	
 	}
 
 }
 72
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000480
-	);
 
 	setting
 	{
@@ -1269,7 +846,6 @@
 		SetCharacter( "MaDa_Bernard" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL5); 
-		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "MaDa_Bernard", WI_WORLD_MADRIGAL,3826, 4548, QUEST_DESTINATION_ID_0000 );
 		SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_ROACHFLUID3, 10, -1, -1, QUEST_DESTINATION_ID_0074 );
@@ -1279,7 +855,6 @@
 		QuestItem(MI_DU_DKROACHFL3, II_SYS_SYS_QUE_ROACHFLUID3, 1000000000, 1);
 		QuestItem(MI_DU_DKROACHFL4, II_SYS_SYS_QUE_ROACHFLUID4, 1000000000, 1);
 		// Reward
-		SetEndRewardHide( 1 ); 
 		SetEndRewardItem( -1, 0, 6,  II_WEA_SWT_QURION, 1);
 		SetEndRewardItem( -1, 0, 7,  II_WEA_AXE_QURION, 1);
 		SetEndRewardItem( -1, 0, 8,  II_WEA_YOY_QURION, 1);
@@ -1306,18 +881,11 @@
 		SetEndRewardItem( -1, 0, 31,  II_WEA_STA_QURION, 1);
 
 		SetEndRewardItem( -1, 0, -1,  II_SYS_SYS_KEY_DKDUIDCARD2, 1);  
-		SetEndRewardGold( 500000, 500000 );
-		SetEndRewardExp( 50000000, 50000000 );	
-		SetHeadQuest( 6053 );		
 	}
 
 }
 73
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000495
-	);
 
 	setting
 	{
@@ -1325,25 +893,16 @@
 		SetCharacter( "DuDk_Kazen" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL6); 
-		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "DuDk_Kazen", WI_DUNGEON_DA_DK,-1, -1, QUEST_DESTINATION_ID_0077 );
 		SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_CILLIN, 30, -1, -1, QUEST_DESTINATION_ID_0076 );
 		SetEndRemoveItem( 0,  II_SYS_SYS_QUE_CILLIN, -1);
 		// Reward
-		SetEndRewardHide( 1 ); 
-		SetEndRewardGold( 50000, 50000 );
-		SetEndRewardExp( 5000000, 5000000 );
-		SetHeadQuest( 6053 );		
 	}
 
 }
 74//QUEST_DUDK_VOL8
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000507
-	);
 
 	setting
 	{
@@ -1351,25 +910,17 @@
 		SetCharacter( "DuDk_Kazen" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL7); 
-		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "DuDk_Kazen", WI_DUNGEON_DA_DK,-1, -1, QUEST_DESTINATION_ID_0077 );
 		SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_FAKERIBENUUM, 30, -1, -1, QUEST_DESTINATION_ID_0078 );
 		QuestItem(MI_DU_DKTRILLIPY1, II_SYS_SYS_QUE_FAKERIBENUUM, 100000000, 1);
 		QuestItem(MI_DU_DKTRILLIPY2, II_SYS_SYS_QUE_FAKERIBENUUM, 1000000000, 1);
 		// Reward
-		SetEndRewardHide( 1 ); 
-		SetEndRewardExp( 10000000, 10000000 );
-		SetHeadQuest( 6053 );		
 	}
 
 }
 75//QUEST_DUDK_VOL9
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000520
-	);
 
 	setting
 	{
@@ -1377,26 +928,17 @@
 		SetCharacter( "DuDk_Kazen" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL8); 
-		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "DuDk_Kazen", WI_DUNGEON_DA_DK,-1, -1, QUEST_DESTINATION_ID_0077 );
 		SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_PURERIBENUUM, 10, -1, -1, QUEST_DESTINATION_ID_0079 );
 		SetEndRemoveItem( 0,  II_SYS_SYS_QUE_PURERIBENUUM, 10);
 		// Reward 
-		SetEndRewardHide( 1 );
 		SetEndRewardItem( -1, 0, -1,  II_GEN_JEW_NEC_PURAN, 1);  
-		SetEndRewardGold( 500000, 500000 );
-		SetEndRewardExp( 10000000, 10000000 );	
-		SetHeadQuest( 6053 );		
 	}
 
 }
 76//QUEST_DUDK_VOL10
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000533
-	);
 
 	setting
 	{
@@ -1404,7 +946,6 @@
 		SetCharacter( "MaDa_Nein" );
 		//Quest Start Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondPreviousQuest( 2, QUEST_DUDK_VOL9); 
-		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "MaDa_Nein", WI_WORLD_MADRIGAL,3947, 2748, QUEST_DESTINATION_ID_0000 );
 		SetEndCondItem( -1, 0, -1,    II_SYS_SYS_QUE_FAKERIBENUUM, 30, -1, -1, QUEST_DESTINATION_ID_0081 );
@@ -1414,19 +955,12 @@
 		QuestItem(MI_DU_DKTRILLIPY3, II_SYS_SYS_QUE_TRIDUUM, 100000000, 1);
 		QuestItem(MI_DU_DKTRILLIPY4, II_SYS_SYS_QUE_TRIDUUM, 1000000000, 1);
 		// Reward 
-		SetEndRewardHide( 1 );
 		SetEndRewardItem( -1, 0, -1,  II_SYS_SYS_QUE_PURERIBENUUM, 10);  
-		SetEndRewardExp( 10000000, 10000000 );
-		SetHeadQuest( 6053 );		
 	}
 
 }
 77//QUEST_DUDK_VOL11
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000548
-	);
 
 	setting
 	{
@@ -1434,23 +968,15 @@
 		SetCharacter( "MaDa_Cell" );
 		//Quest Start Process//////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondPreviousQuest( 2, QUEST_DUDK_VOL10); 
-		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondDialog( "MaDa_Bernard", "IDCARD" );
 		SetEndCondCharacter( "MaDa_Andre", WI_WORLD_MADRIGAL,2991, 4063, QUEST_DESTINATION_ID_0000 );
 		// Reward 
-		SetEndRewardHide( 1 );
-		SetEndRewardExp( 10000000, 10000000 );
-		SetHeadQuest( 6053 );		
 	}
 
 }
 78//QUEST_DUDK_VOL12
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000560
-	);
 
 	setting
 	{
@@ -1458,111 +984,75 @@
 		SetCharacter( "MaDa_Andre" );
 		//Quest Start Process//////////////////////////////////////////////////////////////////////////////////////////
 		SetBeginCondPreviousQuest( 1, QUEST_DUDK_VOL11); 
-		SetBeginCondLevel(85, 150);
 		//Quest End Process///////////////////////////////////////////////////////////////////////////////////////////
 		SetEndCondCharacter( "MaDa_Andre", WI_WORLD_MADRIGAL,2991, 4063, QUEST_DESTINATION_ID_0000 );
 		SetEndCondKillNPC( 0, MI_WATANGKA3, 30, 2795, 3871, QUEST_DESTINATION_ID_0000 );
 		SetEndCondKillNPC( 1, MI_WATANGKA4, 1, 2795, 3871, QUEST_DESTINATION_ID_0000 );
 		// Reward 
-		SetEndRewardHide( 1 );
 		SetEndRewardItem( -1, 0, -1,  II_SYS_SYS_KEY_DKDUIDCARD3, 1);  
-		SetEndRewardExp( 10000000, 10000000 );	
-		SetHeadQuest( 6053 );	
 	}
 
 }
 
 QUEST_DARKGATE
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000572
-	);
 	
 	setting
 	{
 		
 		SetCharacter( "MaSa_SainMayor" );
 		SetEndCondCharacter( "MaSa_SainMayor", WI_WORLD_MADRIGAL,8464, 3652, QUEST_DESTINATION_ID_0000 );
-		SetBeginCondLevel( 45, 70 );
-		SetBeginCondParty( 0, 0, 0, 0 );
 		SetBeginCondJob( JOB_MERCENARY, JOB_ACROBAT, JOB_ASSIST, JOB_MAGICIAN, JOB_KNIGHT, JOB_BLADE, JOB_JESTER, JOB_RANGER, JOB_RINGMASTER, JOB_BILLPOSTER, JOB_PSYCHIKEEPER, JOB_ELEMENTOR );
 		SetEndCondPatrolZone( WI_WORLD_MADRIGAL, 8606, 2172, 8657, 2158, PATROL_DESTINATION_ID_0003, 8632, 2169, QUEST_DESTINATION_ID_0000 );
-		SetEndRewardExp( 200796, 200796 );
-		SetHeadQuest( 6055 );	
 	}
 
 }
 
 QUEST_CLOWNTEMPLE
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000584
-	);
 	
 	setting
 	{
 		
 		SetCharacter( "MaSa_SainMayor" );
 		SetEndCondCharacter( "MaSa_SainMayor", WI_WORLD_MADRIGAL,8464, 3652, QUEST_DESTINATION_ID_0000 );
-		SetBeginCondLevel( 45, 70 );
-		SetBeginCondParty( 0, 0, 0, 0 );
 		SetBeginCondPreviousQuest( 1, QUEST_DARKGATE );
 		SetBeginCondJob( JOB_MERCENARY, JOB_ACROBAT, JOB_ASSIST, JOB_MAGICIAN, JOB_KNIGHT, JOB_BLADE, JOB_JESTER, JOB_RANGER, JOB_RINGMASTER, JOB_BILLPOSTER, JOB_PSYCHIKEEPER, JOB_ELEMENTOR );
 		SetEndCondItem( -1, 0, -1, II_SYS_SYS_QUE_IBLRECORD, 1, -1, -1, QUEST_DESTINATION_ID_0084 );
 		SetEndRemoveItem( 0, II_SYS_SYS_QUE_IBLRECORD, -1 );	
-		SetEndRewardExp( 319984, 319984 );
-		SetHeadQuest( 6055 );	
 	}
 
 }
 
 QUEST_EXISTDARK
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000593
-	);
 	
 	setting
 	{
 	
 		SetCharacter( "MaSa_SainMayor" );
 		SetEndCondCharacter( "MaSa_SainMayor", WI_WORLD_MADRIGAL,8464, 3652, QUEST_DESTINATION_ID_0000 );
-		SetBeginCondLevel( 45, 70 );
-		SetBeginCondParty( 0, 0, 0, 0 );
 		SetBeginCondPreviousQuest( 1, QUEST_CLOWNTEMPLE );
 		SetBeginCondJob( JOB_MERCENARY, JOB_ACROBAT, JOB_ASSIST, JOB_MAGICIAN, JOB_KNIGHT, JOB_BLADE, JOB_JESTER, JOB_RANGER, JOB_RINGMASTER, JOB_BILLPOSTER, JOB_PSYCHIKEEPER, JOB_ELEMENTOR );
 		SetEndCondKillNPC( 0, MI_IBLCRASHER, 8, -1, -1, QUEST_DESTINATION_ID_0085 );
-		SetEndRewardExp( 669234, 669234 );
-		SetHeadQuest( 6055 );	
 	}
 
 }
 
 QUEST_INTHEDARK
 {
-	SetTitle
-	(
-		IDS_PROPQUEST_DUNGEONANDPK_INC_000605
-	);
 	
 	setting
 	{
 		
 		SetCharacter( "MaSa_SainMayor" );
 		SetEndCondCharacter( "MaSa_SainMayor", WI_WORLD_MADRIGAL,8464, 3652, QUEST_DESTINATION_ID_0000 );
-		SetBeginCondLevel( 45, 70 );
-		SetBeginCondParty( 0, 0, 0, 0 );
 		SetBeginCondPreviousQuest( 1, QUEST_EXISTDARK );
 		SetBeginCondJob( JOB_MERCENARY, JOB_ACROBAT, JOB_ASSIST, JOB_MAGICIAN, JOB_KNIGHT, JOB_BLADE, JOB_JESTER, JOB_RANGER, JOB_RINGMASTER, JOB_BILLPOSTER, JOB_PSYCHIKEEPER, JOB_ELEMENTOR );
 		SetEndCondKillNPC( 0, MI_IBLGUARDER, 4, -1, -1, QUEST_DESTINATION_ID_0086 );
 		QuestItem( MI_IBLGUARDER, II_SYS_SYS_QUE_IBLGUAMARK, 3000000000, 1);
 		SetEndCondItem( -1, 0, -1, II_SYS_SYS_QUE_IBLGUAMARK, 4, -1, -1, QUEST_DESTINATION_ID_0087 );
 		SetEndRemoveItem( 0, II_SYS_SYS_QUE_IBLGUAMARK, -1 );	
-		SetEndRewardExp( 1331100, 1331100 );
-		SetHeadQuest( 6055 );	
 	}
 
 }
