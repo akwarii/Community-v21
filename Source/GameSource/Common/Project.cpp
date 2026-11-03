@@ -1311,8 +1311,14 @@ BOOL CProject::LoadPropQuests()
 	FLTable kComplete;
 	if( kComplete.Load( "Quest/questComplete.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "oper", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "complete", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
 		return FALSE;
+	FLTable kJobGroup;
+	if( kJobGroup.Load( "Quest/questJobGroup.csv", { { "group", FLColumn::STRING, FLColumn::REQUIRED }, { "job", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
+		return FALSE;
+	std::map< std::string, std::vector< int > > mapJobGroup;		// a quest job row can name one of these groups instead of a job
+	for( const FLRow& kRow : kJobGroup )
+		mapJobGroup[ kRow.String( "group" ) ].push_back( kRow.Symbol( "job" ) );
 	FLTable kJob;
-	if( kJob.Load( "Quest/questJob.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
+	if( kJob.Load( "Quest/questJob.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job", FLColumn::STRING, FLColumn::REQUIRED } } ) == false )
 		return FALSE;
 	FLTable kBeginItem;
 	if( kBeginItem.Load( "Quest/questBeginItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job_or_item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
@@ -1674,8 +1680,21 @@ BOOL CProject::LoadPropQuests()
 		// jobs and quests the quest depends on
 		for( const FLRow& kJobRow : Rows::Of( mapJob, nQuest ) )
 		{
-			if( propQuest.m_nBeginCondJobNum < MAX_JOB )
-				propQuest.m_nBeginCondJob[ propQuest.m_nBeginCondJobNum++ ] = static_cast< char >( kJobRow.Symbol( "job" ) );
+			std::vector< int > vecJob;
+			const std::string strJob	= kJobRow.String( "job" );
+			const std::map< std::string, std::vector< int > >::const_iterator itGroup	= mapJobGroup.find( strJob );
+			int nJob	= 0;
+			if( itGroup != mapJobGroup.end() )
+				vecJob	= itGroup->second;
+			else if( CScript::LookupDefine( strJob.c_str(), nJob ) )
+				vecJob.push_back( nJob );
+			else
+				FLERROR_LOG( PROGRAM_NAME, _T( "Quest/questJob.csv: quest %d: unknown job or group %s" ), nQuest, strJob.c_str() );
+			for( const int nGroupJob : vecJob )
+			{
+				if( propQuest.m_nBeginCondJobNum < MAX_JOB )
+					propQuest.m_nBeginCondJob[ propQuest.m_nBeginCondJobNum++ ] = static_cast< char >( nGroupJob );
+			}
 		}
 		{
 			int nCnt = 0;
