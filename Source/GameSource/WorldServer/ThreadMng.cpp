@@ -192,12 +192,12 @@ BOOL CRunObject::Init( void )
 	if( g_eLocal.GetState( EVE_SCHOOL ) )
 	{
 #ifdef __IDC
-		if( !CEveSchool::GetInstance()->LoadPos( "..\\script\\school.txt" ) )	//
+		if( !CEveSchool::GetInstance()->LoadPos( "..\\script\\school.csv" ) )	//
 #else	// __IDC
-		if( !CEveSchool::GetInstance()->LoadPos( "WorldData/school.txt" ) )
+		if( !CEveSchool::GetInstance()->LoadPos( "WorldData/school.csv" ) )
 #endif	// __IDC
 		{
-			FLTRACE_LOG( PROGRAM_NAME, _T( "WorldData/school.txt not found" ) );
+			FLTRACE_LOG( PROGRAM_NAME, _T( "WorldData/school.csv not found" ) );
 			return FALSE;
 		}
 	}

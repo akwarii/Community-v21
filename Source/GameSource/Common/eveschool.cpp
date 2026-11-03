@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "FLTable.h"
 #include "FLToml.h"
 
 #include "eveschool.h"
@@ -225,26 +226,19 @@ BOOL CEveSchool::End( void )
 
 BOOL CEveSchool::LoadPos( LPCSTR lpszFileName )
 {
-	CScanner s;
-
-	if( !s.Load( lpszFileName ) )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "school", FLColumn::INT }, { "x", FLColumn::FLOAT }, { "y", FLColumn::FLOAT }, { "z", FLColumn::FLOAT }, { "note", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 
-	u_long id;
-	D3DXVECTOR3 vPos;
-
-	id	= s.GetNumber();
-	while( s.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
-		vPos.x	= s.GetFloat();
-		vPos.y	= s.GetFloat();
-		vPos.z	= s.GetFloat();
+		const u_long id	= static_cast< u_long >( kRow.Int( "school" ) );
+		const D3DXVECTOR3 vPos( kRow.Float( "x" ), kRow.Float( "y" ), kRow.Float( "z" ) );
 
 		if( id > MAX_SCHOOL || id < 1 )
 			m_vDefault	= vPos;
 		else
 			m_avPos[id-1]	= vPos;
-		id	= s.GetNumber();
 	}
 
 	return TRUE;

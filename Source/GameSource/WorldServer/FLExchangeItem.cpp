@@ -1,6 +1,7 @@
 
 #include "StdAfx.h"
 #include "FLExchangeItem.h"
+#include "../Common/FLTable.h"
 
 
 FLExchangeItem::FLExchangeItem()
@@ -15,33 +16,31 @@ FLExchangeItem::~FLExchangeItem()
 
 bool	FLExchangeItem::LoadScript( const TCHAR* pszFileName, ExchangeItemDataMap & mapExchangeItemData ) const
 {
-	CScript kScanner;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );
-
-	if( kScanner.Load( szFullPath, FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( pszFileName, {
+		{ "index", FLColumn::INT }, { "item", FLColumn::SYMBOL }, { "count", FLColumn::INT }, { "coupon", FLColumn::SYMBOL },
+		{ "coupon_count", FLColumn::INT }, { "lockdown", FLColumn::INT }, { "name", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), pszFileName );
 		return false;
 	}
 
 	DWORD dwLine = 0;
 
-	DWORD dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
-
-	while( kScanner.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
 		++dwLine;
+
+		const DWORD dwIndex = static_cast<DWORD>( kRow.Int( "index" ) );
 
 		T_EXCHANGE_ITEM_DATA kData;
 
 		kData.dwIndex				= dwIndex;
-		kData.kPayItem.dwItemID		= static_cast<DWORD>( kScanner.GetNumber() );
-		kData.kPayItem.nQuantity	= kScanner.GetNumber();
-		kData.kCondItem.dwItemID	= static_cast<DWORD>( kScanner.GetNumber() );
-		kData.kCondItem.nQuantity	= kScanner.GetNumber();
-		kData.bBinds				= ( kScanner.GetNumber() != 0 );
+		kData.kPayItem.dwItemID		= static_cast<DWORD>( kRow.Symbol( "item" ) );
+		kData.kPayItem.nQuantity	= kRow.Int( "count" );
+		kData.kCondItem.dwItemID	= static_cast<DWORD>( kRow.Symbol( "coupon" ) );
+		kData.kCondItem.nQuantity	= kRow.Int( "coupon_count" );
+		kData.bBinds				= ( kRow.Int( "lockdown" ) != 0 );
 
 		const PT_ITEM_SPEC	pPayItemProp	= g_xSpecManager->GetSpecItem( kData.kPayItem.dwItemID );
 		if( pPayItemProp == NULL )
@@ -84,8 +83,6 @@ bool	FLExchangeItem::LoadScript( const TCHAR* pszFileName, ExchangeItemDataMap &
 			FLASSERT( 0 );
 			return false;
 		}
-
-		dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
 	}
 
 	return ( dwLine != 0 ) ? true : false;

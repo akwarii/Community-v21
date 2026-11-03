@@ -625,7 +625,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadPropPartyQuest( "Quest/propPartyQuest.toml" );
 
 	if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
-		LoadDropEvent( "DropItem/propDropEvent.script" );
+		LoadDropEvent( "DropItem/propDropEvent.csv" );
 
 	LoadGiftbox( "ItemData/propGiftbox.csv" );
 	LoadPackItem( "ItemData/propPackItem.csv" );
@@ -2846,48 +2846,38 @@ void CProject::RemoveMonsterProp( char* lpszMonsterName )
 #ifdef __WORLDSERVER
 BOOL CProject::LoadDropEvent( LPCTSTR lpszFileName )
 {
-	CScript s;
-	if( s.Load( lpszFileName ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "item", FLColumn::SYMBOL }, { "probability", FLColumn::INT }, { "level", FLColumn::INT }, { "number", FLColumn::INT },
+		{ "min_level", FLColumn::INT }, { "max_level", FLColumn::INT }, { "note", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 
-	do {
-		s.GetToken();
-		if( s.Token == "DropItem" )
+	for( const FLRow& kRow : kTable )
+	{
+		DROPITEM di = { static_cast< DROPTYPE >( 0 ) };
+		di.dtType	= DROPTYPE_NORMAL;
+		di.dwIndex	= kRow.Symbol( "item" );					// specific item index
+		di.dwProbability	= kRow.Int( "probability" );
+		di.dwLevel	= kRow.Int( "level" );
+		di.dwNumber	= kRow.Int( "number" );
+		const DWORD dwMinLevel	= kRow.Int( "min_level" );
+		const DWORD dwMaxLevel	= kRow.Int( "max_level" );
+
+		set<DWORD>::iterator i2	= m_setExcept.find( di.dwIndex );
+		if( i2 != m_setExcept.end() )
+			continue;
+		if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
 		{
-			DROPITEM di = { static_cast< DROPTYPE >( 0 ) };
-			DWORD dwMinLevel, dwMaxLevel;
-			di.dtType = DROPTYPE_NORMAL;
-			s.GetToken();	// (
-			di.dwIndex	= s.GetNumber();	// specific item index
-			s.GetToken();	// ,
-			di.dwProbability	= s.GetNumber();	// probability
-			s.GetToken();	// ,
-			di.dwLevel	= s.GetNumber();	// level
-			s.GetToken();	// ,
-			di.dwNumber	= s.GetNumber();	// number
-			s.GetToken();	// ,
-			dwMinLevel	= s.GetNumber();	// min
-			s.GetToken();	// ,
-			dwMaxLevel	= s.GetNumber();	// max
-			s.GetToken();	// )
-
-			set<DWORD>::iterator i2	= m_setExcept.find( di.dwIndex );
-			if( i2 != m_setExcept.end() )
-				continue;
-			if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
-			{
-				if( di.dwIndex == ITEM_INDEX( 4100, II_GEN_SKILL_BUFFBREAKER ) )
-					di.dwProbability	= (DWORD)( di.dwProbability	* 0.5 );
-			}
-
-			for( int i = 0; i < m_nMoverPropSize; i++ )
-			{
-				MoverProp* pProp	= m_pPropMover + i;
-				if( pProp->dwID && pProp->dwLevel >= dwMinLevel && pProp->dwLevel <= dwMaxLevel	)
-					pProp->m_DropItemGenerator.AddTail( di, pProp->szName );	// copy
-			}
+			if( di.dwIndex == ITEM_INDEX( 4100, II_GEN_SKILL_BUFFBREAKER ) )
+				di.dwProbability	= (DWORD)( di.dwProbability	* 0.5 );
 		}
-	} while( s.tok != FINISHED );
+
+		for( int i = 0; i < m_nMoverPropSize; i++ )
+		{
+			MoverProp* pProp	= m_pPropMover + i;
+			if( pProp->dwID && pProp->dwLevel >= dwMinLevel && pProp->dwLevel <= dwMaxLevel	)
+				pProp->m_DropItemGenerator.AddTail( di, pProp->szName );	// copy
+		}
+	}
 
 	return TRUE;
 }
