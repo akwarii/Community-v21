@@ -51,7 +51,6 @@ extern  DWORD				g_tmCurrent;
 extern	char				g_sHeartbeat[32];
 extern	CPartyMng			g_PartyMng;
 
-extern  BOOL LoadAIScript();		// aimonster2.cpp
 
 void LogPerformance( DWORD dwCurTick );
 
@@ -146,9 +145,6 @@ CRunObject::~CRunObject()
 
 BOOL CRunObject::Init( void )
 {
-	if( LoadAIScript() == FALSE )
-		return FALSE;
-
 	//////////////////////////////////////////////////////////////////////////
 	// Initialize serial number
 	if( CSerialNumber::GetInstance()->Init( CNetSerialNumberRequest::GetInstance() ) == false )

@@ -5,7 +5,6 @@
 	#include "../AIInterface/FLFSM.h"
 #ifdef __WORLDSERVER
 	#include "..\AIInterface\AIMonster.h"
-	#include "..\AIInterface\AIMonster2.h"
 	#include "..\AIInterface\AIClockWorks.h"
 	#include "..\AIInterface\AIPet.h"
 	#include "..\AIInterface\AIBigMuscle.h"
@@ -787,7 +786,6 @@ void CObj::SetAIInterface( DWORD dwAIInterface, DWORD dwState )
 		case AII_BIGMUSCLE:		m_pAIInterface = new CAIBigMuscle( this );			break;
 		case AII_KRRR:			m_pAIInterface = new CAIKrrr( this );				break;
 		case AII_BEAR:			m_pAIInterface = new CAIBear( this );				break;
-		case AII_VER2_TYPE0:	m_pAIInterface = new CAIMonster2( this );			break;
 		case AII_METEONYKER:	m_pAIInterface	= new CAIMeteonyker( this );		break;		//sun: __METEONYKER_0608
 #ifdef __AGGRO16
 		case AII_AGGRO_NORMAL:

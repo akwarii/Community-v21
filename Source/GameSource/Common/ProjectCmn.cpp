@@ -277,15 +277,6 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 	if( checker.size() > 0 )
 		m_nMoverPropSize = *(checker.rbegin()) + 1;
 
-	/*
-	#ifdef __INTERNALSERVER
-	{
-		int nIndex = 20; // MI_AIBATT1
-		MoverProp* pProperty = &m_pPropMover[ nIndex ];
-		pProperty->dwAI = AII_VER2_TYPE0;
-	}
-	#endif
-	*/
 
 
 

@@ -876,9 +876,6 @@
     <ClCompile Include="..\AIInterface\aimonster.cpp">
       <Filter>AI</Filter>
     </ClCompile>
-    <ClCompile Include="..\AIInterface\AIMonster2.cpp">
-      <Filter>AI</Filter>
-    </ClCompile>
     <ClCompile Include="..\AIInterface\AIPet.cpp">
       <Filter>AI</Filter>
     </ClCompile>
@@ -898,12 +895,6 @@
       <Filter>AI</Filter>
     </ClCompile>
     <ClCompile Include="..\AIInterface\FLStalkerFSM.cpp">
-      <Filter>AI</Filter>
-    </ClCompile>
-    <ClCompile Include="..\AIInterface\FSM.cpp">
-      <Filter>AI</Filter>
-    </ClCompile>
-    <ClCompile Include="..\AIInterface\FSMstate.cpp">
       <Filter>AI</Filter>
     </ClCompile>
     <ClCompile Include="..\CommonDefine\UTIL\FLCSVParser.cpp">
@@ -1700,9 +1691,6 @@
     <ClInclude Include="..\AIInterface\aimonster.h">
       <Filter>AI</Filter>
     </ClInclude>
-    <ClInclude Include="..\AIInterface\AIMonster2.h">
-      <Filter>AI</Filter>
-    </ClInclude>
     <ClInclude Include="..\AIInterface\AIPet.h">
       <Filter>AI</Filter>
     </ClInclude>
@@ -1722,12 +1710,6 @@
       <Filter>AI</Filter>
     </ClInclude>
     <ClInclude Include="..\AIInterface\FLStalkerFSM.h">
-      <Filter>AI</Filter>
-    </ClInclude>
-    <ClInclude Include="..\AIInterface\FSM.h">
-      <Filter>AI</Filter>
-    </ClInclude>
-    <ClInclude Include="..\AIInterface\FSMstate.h">
       <Filter>AI</Filter>
     </ClInclude>
     <ClInclude Include="..\CommonDefine\FLCommonContentDefine.h">

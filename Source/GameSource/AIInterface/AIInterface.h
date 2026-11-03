@@ -80,16 +80,6 @@ enum
 //
 //};					};
 
-enum AI2_STATE
-{
-	AI2_IDLE,
-	AI2_MOVE,
-	AI2_RAGE,
-	AI2_SEARCH,			// Search state
-	AI2_TRACKING,		// Chase state
-	AI2_ATTACK,			// Attack state
-};
-
 //////////////////////////////////////////////////////////////////////////////
 // AI message handler macro definition
 #define BeginAIHandler() if( 0 ) {

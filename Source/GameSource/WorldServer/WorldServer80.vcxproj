@@ -169,7 +169,6 @@
     <ClCompile Include="..\AIInterface\AIKrrr.cpp" />
     <ClCompile Include="..\AIInterface\aimeteonyker.cpp" />
     <ClCompile Include="..\AIInterface\aimonster.cpp" />
-    <ClCompile Include="..\AIInterface\AIMonster2.cpp" />
     <ClCompile Include="..\AIInterface\AIPet.cpp" />
     <ClCompile Include="..\AIInterface\FLAggroNormalFSM.cpp" />
     <ClCompile Include="..\AIInterface\FLArenaReaper.cpp" />
@@ -177,8 +176,6 @@
     <ClCompile Include="..\AIInterface\FLFSM.cpp" />
     <ClCompile Include="..\AIInterface\FLPartyAggroFSM.cpp" />
     <ClCompile Include="..\AIInterface\FLStalkerFSM.cpp" />
-    <ClCompile Include="..\AIInterface\FSM.cpp" />
-    <ClCompile Include="..\AIInterface\FSMstate.cpp" />
     <ClCompile Include="..\CommonDefine\FLFileEncryption.cpp" />
     <ClCompile Include="..\CommonDefine\FLFlyffConfig.cpp" />
     <ClCompile Include="..\CommonDefine\FLLFH.cpp" />
@@ -439,7 +436,6 @@
     <ClInclude Include="..\AIInterface\AIKrrr.h" />
     <ClInclude Include="..\AIInterface\aimeteonyker.h" />
     <ClInclude Include="..\AIInterface\aimonster.h" />
-    <ClInclude Include="..\AIInterface\AIMonster2.h" />
     <ClInclude Include="..\AIInterface\AIPet.h" />
     <ClInclude Include="..\AIInterface\FLAggroNormalFSM.h" />
     <ClInclude Include="..\AIInterface\FLArenaReaper.h" />
@@ -447,8 +443,6 @@
     <ClInclude Include="..\AIInterface\FLFSM.h" />
     <ClInclude Include="..\AIInterface\FLPartyAggroFSM.h" />
     <ClInclude Include="..\AIInterface\FLStalkerFSM.h" />
-    <ClInclude Include="..\AIInterface\FSM.h" />
-    <ClInclude Include="..\AIInterface\FSMstate.h" />
     <ClInclude Include="..\CommonDefine\FLCommonContentDefine.h" />
     <ClInclude Include="..\CommonDefine\FLCommonCount.h" />
     <ClInclude Include="..\CommonDefine\FLCommonDumper.h" />

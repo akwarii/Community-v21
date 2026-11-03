@@ -48,7 +48,6 @@ BOOL				InitInstance(HINSTANCE, int);
 BOOL				Script( LPCSTR lpszFileName );
 void				ExitInstance( void );
 void				SetTitle();
-extern BOOL			LoadAIScript();
 
 const int			MAX_LOADSTRING = 100;
 static TCHAR		g_szTitle[MAX_LOADSTRING];
