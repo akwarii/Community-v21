@@ -404,7 +404,7 @@ int SortJobSkill( const void *arg1, const void *arg2 )
 
 void CProject::LoadSkill()
 {
-	LoadPropSkill( "SkillData/propSkill.txt", &m_aPropSkill );
+	LoadPropSkill( "SkillData/propSkill.csv", &m_aPropSkill );
 	ZeroMemory( m_aJobSkillNum, sizeof( m_aJobSkillNum ) );
 	// sort each skill and put them in the array
 	for( int i = 1; i < m_aPropSkill.GetSize(); i++ )
@@ -524,7 +524,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		if( scanner.Token == "propTroupeSkill" )
 		{
 			scanner.GetToken();
-			LoadPropSkill( "SkillData/propTroupeSkill.txt", &m_aPartySkill );
+			LoadPropSkill( "SkillData/propTroupeSkill.csv", &m_aPartySkill );
 		}
 		else if( scanner.Token == "propSkillAdd" )
 		{
@@ -2591,7 +2591,7 @@ BOOL CProject::LoadPropQuest( LPCTSTR lpszFileName, BOOL bOptimize )
 }
 
 const DWORD	dwDefault	= (DWORD)0xFFFFFFFF;
-// must be done after loading SkillData/propSkill.txt.
+// must be done after loading SkillData/propSkill.csv.
 BOOL CProject::LoadPropAddSkill( LPCTSTR lpszFileName )
 {
 	CScript script;

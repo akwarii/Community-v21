@@ -298,8 +298,40 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 
 BOOL CProject::LoadPropSkill( LPCTSTR lpszFileName, CIndexArray< SkillProp >* apObjProp )
 {
-	CScript scanner;
-	if( scanner.Load( lpszFileName, FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, {
+		{ "version", FLColumn::INT }, { "id", FLColumn::SYMBOL }, { "name", FLColumn::STRING }, { "dwNum_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwPackMax_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillKind1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillKind2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillKind3_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwSkillJob_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bPermanence_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwUseable_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemSex_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwCost_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwEndurance_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nAbrasion_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nMaxRepair_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwNeedItemHanded", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwFlag_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwParts_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwPartsub_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "bPartsFile_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwExclusive_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwBasePartsIgnore_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemLV_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwSkillRare_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwShopAble_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nSkillLog_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bCharged_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwNeedItemBulletKind2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwNeedItemKind3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAbilityMin", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAbilityMax", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "eSkillType", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "wItemEatk_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwParry_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwblockRating_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "nAddSkillMin_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nAddSkillMax_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAtkStyle", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwWeaponType_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwItemAtkOrder1_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemAtkOrder2_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemAtkOrder3_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemAtkOrder4_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "tmContinuousPain", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nShellQuantity_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwRecoil_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwLoadingTime_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "nAdjHitRate_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "fAttackSpeed_", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "dwDmgShift", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAttackRange", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "nProbability", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDestParam0", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDestParam1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDestParam2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "nAdjParamVal0", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nAdjParamVal1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nAdjParamVal2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwChgParamVal0", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwChgParamVal1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwChgParamVal2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nDestData10", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nDestData11", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "nDestData12", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwActiveSkill", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwActiveSkillLv", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwActiveSkillRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwReqMp_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReqFp_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReqDisLV", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReqSkill1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwReqSkillLevel1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReqSkill2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReqSkillLevel2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillReadyType_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwSkillReady", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillRange", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSfxElemental_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSfxObj", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwSfxObj2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSfxObj3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSfxObj4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSfxObj5", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwUseMotion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwCircleTime_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwExeTarget", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwUseChance", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSpellRegion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillSpellType", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReferStat1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwReferStat2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReferTarget1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReferTarget2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReferValue1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwReferValue2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillType", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nItemResistElecricity_", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nItemResistFire_", FLColumn::FLOAT, FLColumn::NOT_REQUIRED },
+		{ "nItemResistWind_", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nItemResistWater_", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nItemResistEarth_", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nEvildoing", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwExpertLV_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwExpertMax", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSubDefine", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReqPartyPoint", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwComboStyle", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "fFlightSpeed_", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "fFlightLRAngle_", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "fFlightTBAngle_", FLColumn::FLOAT, FLColumn::NOT_REQUIRED },
+		{ "dwFlightLimit_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwFFuelReMax_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAFuelReMax_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwFuelRe_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwLimitLevel1_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nReflect_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndAttack1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndAttack2_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "szIcon", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "dwQuestId_", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "szTextFileName", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "szCommand", FLColumn::STRING, FLColumn::NOT_REQUIRED },
+		{ "byBuffTickType", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAdjMonsterGrade", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwEquipItemKeepSkill", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bCanUseActionSlot", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 	#ifdef __CLIENT
 		MessageBox( g_Neuz.GetSafeHwnd(), "LoadPropSkill", "flyff", MB_OK );
@@ -311,188 +343,164 @@ BOOL CProject::LoadPropSkill( LPCTSTR lpszFileName, CIndexArray< SkillProp >* ap
 	SkillProp prop;
 	ZeroMemory( &prop, sizeof(prop) );
 
-	int nVer = scanner.GetNumber();	// version
-	while( scanner.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
-		DWORD dwID = scanner.GetNumber();	// IID_
+		const int nVer = kRow.Int( "version" );	// version
+		DWORD dwID = kRow.Symbol( "id" );	// IID_
 		if( dwID <= 0 )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "%s ID:%d last_read(ID:%d name:%s)" ), lpszFileName, dwID, prop.dwID, prop.szName);
 			return FALSE;
 		}
 
-//#ifdef __CLIENT
 		prop.nVer	= nVer;
-//#endif	// __CLIENT
 		prop.dwID = dwID;
-		scanner.GetToken();
-		scanner.Token.TrimRight();
-		FLStrcpy( prop.szName, _countof( prop.szName ), (LPCSTR)scanner.Token );
+		CString strName	= kRow.Text( "name" ).c_str();
+		strName.TrimRight();
+		FLStrcpy( prop.szName, _countof( prop.szName ), (LPCSTR)strName );
 
- 		prop.dwNum_				= scanner.GetNumber();
-		prop.dwPackMax_			= scanner.GetNumber();
-		prop.dwSkillKind1		= scanner.GetNumber();
-		prop.dwSkillKind2		= scanner.GetNumber();
-		prop.dwSkillKind3_		= scanner.GetNumber();
-		prop.dwSkillJob_			= scanner.GetNumber();
-		prop.bPermanence_		= scanner.GetNumber();
-		prop.dwUseable_			= scanner.GetNumber();
-		prop.dwItemSex_			= scanner.GetNumber();
-		prop.dwCost_				= scanner.GetNumber();
-		prop.dwEndurance_		= scanner.GetNumber();
-		prop.nAbrasion_			= scanner.GetNumber();
-		prop.nMaxRepair_			= scanner.GetNumber();
-		prop.dwNeedItemHanded			= scanner.GetNumber();
-		prop.dwFlag_				= scanner.GetNumber();
-		prop.dwParts_			= scanner.GetNumber();
-		prop.dwPartsub_			= scanner.GetNumber();
-		prop.bPartsFile_			= scanner.GetNumber();
-		prop.dwExclusive_		= scanner.GetNumber();
-		prop.dwBasePartsIgnore_	= scanner.GetNumber();
-		prop.dwItemLV_			= scanner.GetNumber();
-		prop.dwSkillRare_			= scanner.GetNumber();
-		prop.dwShopAble_			= scanner.GetNumber();
-		prop.nSkillLog_				= scanner.GetNumber();
-		prop.bCharged_			= scanner.GetNumber();
+ 		prop.dwNum_				= kRow.Symbol( "dwNum_", NULL_ID );
+		prop.dwPackMax_			= kRow.Symbol( "dwPackMax_", NULL_ID );
+		prop.dwSkillKind1		= kRow.Symbol( "dwSkillKind1", NULL_ID );
+		prop.dwSkillKind2		= kRow.Symbol( "dwSkillKind2", NULL_ID );
+		prop.dwSkillKind3_		= kRow.Symbol( "dwSkillKind3_", NULL_ID );
+		prop.dwSkillJob_			= kRow.Symbol( "dwSkillJob_", NULL_ID );
+		prop.bPermanence_		= kRow.Symbol( "bPermanence_", NULL_ID );
+		prop.dwUseable_			= kRow.Symbol( "dwUseable_", NULL_ID );
+		prop.dwItemSex_			= kRow.Symbol( "dwItemSex_", NULL_ID );
+		prop.dwCost_				= kRow.Symbol( "dwCost_", NULL_ID );
+		prop.dwEndurance_		= kRow.Symbol( "dwEndurance_", NULL_ID );
+		prop.nAbrasion_			= kRow.Symbol( "nAbrasion_", NULL_ID );
+		prop.nMaxRepair_			= kRow.Symbol( "nMaxRepair_", NULL_ID );
+		prop.dwNeedItemHanded			= kRow.Symbol( "dwNeedItemHanded", NULL_ID );
+		prop.dwFlag_				= kRow.Symbol( "dwFlag_", NULL_ID );
+		prop.dwParts_			= kRow.Symbol( "dwParts_", NULL_ID );
+		prop.dwPartsub_			= kRow.Symbol( "dwPartsub_", NULL_ID );
+		prop.bPartsFile_			= kRow.Symbol( "bPartsFile_", NULL_ID );
+		prop.dwExclusive_		= kRow.Symbol( "dwExclusive_", NULL_ID );
+		prop.dwBasePartsIgnore_	= kRow.Symbol( "dwBasePartsIgnore_", NULL_ID );
+		prop.dwItemLV_			= kRow.Symbol( "dwItemLV_", NULL_ID );
+		prop.dwSkillRare_			= kRow.Symbol( "dwSkillRare_", NULL_ID );
+		prop.dwShopAble_			= kRow.Symbol( "dwShopAble_", NULL_ID );
+		prop.nSkillLog_				= kRow.Symbol( "nSkillLog_", NULL_ID );
+		prop.bCharged_			= kRow.Symbol( "bCharged_", NULL_ID );
 		prop.bCharged_	= ( prop.bCharged_ != 1? 0: 1 );
-		prop.dwNeedItemBulletKind2	= scanner.GetNumber();
-		prop.dwNeedItemKind3			= scanner.GetNumber();
-		prop.dwAbilityMin		= scanner.GetNumber();
-		prop.dwAbilityMax		= scanner.GetNumber();
-		prop.eSkillType			= static_cast<SAI79::ePropType>(scanner.GetNumber());
-		prop.wItemEatk_			= static_cast<short>(scanner.GetNumber());
-		prop.dwParry_			= scanner.GetNumber();
-		prop.dwblockRating_		= scanner.GetNumber();
-		prop.nAddSkillMin_		= scanner.GetNumber();
-		prop.nAddSkillMax_		= scanner.GetNumber();
-		prop.dwAtkStyle			= scanner.GetNumber();
-		prop.dwWeaponType_		= scanner.GetNumber();
-		prop.dwItemAtkOrder1_	= scanner.GetNumber();
-		prop.dwItemAtkOrder2_	= scanner.GetNumber();
-		prop.dwItemAtkOrder3_	= scanner.GetNumber();
-		prop.dwItemAtkOrder4_	= scanner.GetNumber();
-		prop.tmContinuousPain	= scanner.GetNumber();
-		prop.nShellQuantity_		= scanner.GetNumber();
-		prop.dwRecoil_			= scanner.GetNumber();
-		prop.dwLoadingTime_		= scanner.GetNumber();
-		prop.nAdjHitRate_		= scanner.GetNumber();
-		prop.fAttackSpeed_		= scanner.GetFloat();
-		prop.dwDmgShift			= scanner.GetNumber();
-		prop.dwAttackRange		= scanner.GetNumber();
-		prop.nProbability		= scanner.GetNumber();
-		prop.dwDestParam[0]		= scanner.GetNumber();
-		prop.dwDestParam[1]		= scanner.GetNumber();
-		prop.dwDestParam[2]		= scanner.GetNumber();
-
-		prop.nAdjParamVal[0]	= scanner.GetNumber();
-		prop.nAdjParamVal[1]	= scanner.GetNumber();
-		prop.nAdjParamVal[2]	= scanner.GetNumber();
-
-		prop.dwChgParamVal[0]	= scanner.GetNumber();
-		prop.dwChgParamVal[1]	= scanner.GetNumber();
-		prop.dwChgParamVal[2]	= scanner.GetNumber();
-
-		prop.nDestData1[0]		= scanner.GetNumber();
-		prop.nDestData1[1]		= scanner.GetNumber();
-		prop.nDestData1[2]		= scanner.GetNumber();
-		prop.dwActiveSkill		= scanner.GetNumber();
-		prop.dwActiveSkillLv	= scanner.GetNumber();
-		prop.dwActiveSkillRate	= scanner.GetNumber();
-		prop.dwReqMp_			= scanner.GetNumber();
-		prop.dwReqFp_			= scanner.GetNumber();
-		prop.dwReqDisLV			= scanner.GetNumber();
-		prop.dwReqSkill1			= scanner.GetNumber();
-		prop.dwReqSkillLevel1	= scanner.GetNumber();
-		prop.dwReqSkill2			= scanner.GetNumber();
-		prop.dwReqSkillLevel2	= scanner.GetNumber();
-		prop.dwSkillReadyType_	= scanner.GetNumber();
-		prop.dwSkillReady		= scanner.GetNumber();
-		prop.dwSkillRange		= scanner.GetNumber();
-		prop.dwSfxElemental_		= scanner.GetNumber();
-		prop.dwSfxObj			= scanner.GetNumber();
-		prop.dwSfxObj2			= scanner.GetNumber();
-		prop.dwSfxObj3			= scanner.GetNumber();
-		prop.dwSfxObj4			= scanner.GetNumber();
-		prop.dwSfxObj5			= scanner.GetNumber();
-		prop.dwUseMotion		= scanner.GetNumber();
-		prop.dwCircleTime_		= scanner.GetNumber();
-		prop.dwSkillTime		= scanner.GetNumber();
-		prop.dwExeTarget		= scanner.GetNumber();
-		prop.dwUseChance		= scanner.GetNumber();
-		prop.dwSpellRegion		= scanner.GetNumber();
-		prop.dwSkillSpellType		= scanner.GetNumber();
-		prop.dwReferStat1		= scanner.GetNumber();
-		prop.dwReferStat2		= scanner.GetNumber();
-		prop.dwReferTarget1		= scanner.GetNumber();
-		prop.dwReferTarget2		= scanner.GetNumber();
-		prop.dwReferValue1		= scanner.GetNumber();
-		prop.dwReferValue2		= scanner.GetNumber();
-		prop.dwSkillType		= scanner.GetNumber();
-		prop.nItemResistElecricity_	= (int)(scanner.GetFloat() * 100.0f);
-		prop.nItemResistFire_	    = (int)(scanner.GetFloat() * 100.0f);
-		prop.nItemResistWind_	    = (int)(scanner.GetFloat() * 100.0f);
-		prop.nItemResistWater_	    = (int)(scanner.GetFloat() * 100.0f);
-		prop.nItemResistEarth_	    = (int)(scanner.GetFloat() * 100.0f);
-		prop.nEvildoing			= scanner.GetNumber();
-		prop.dwExpertLV_		= scanner.GetNumber();
-		prop.dwExpertMax		= scanner.GetNumber();
-		prop.dwSubDefine		= scanner.GetNumber();
-		prop.dwReqPartyPoint	= scanner.GetNumber();
-		prop.dwComboStyle		= scanner.GetNumber();
-		prop.fFlightSpeed_		= scanner.GetFloat();
-		prop.fFlightLRAngle_		= scanner.GetFloat();
-		prop.fFlightTBAngle_		= scanner.GetFloat();
-		prop.dwFlightLimit_		= scanner.GetNumber();
-		prop.dwFFuelReMax_		= scanner.GetNumber();
-		prop.dwAFuelReMax_		= scanner.GetNumber();
-		prop.dwFuelRe_			= scanner.GetNumber();
-		prop.dwLimitLevel1_		= scanner.GetNumber();
-		prop.nReflect_			= scanner.GetNumber();
-		prop.dwSndAttack1		= scanner.GetNumber();
-		prop.dwSndAttack2_		= scanner.GetNumber();
-
+		prop.dwNeedItemBulletKind2	= kRow.Symbol( "dwNeedItemBulletKind2", NULL_ID );
+		prop.dwNeedItemKind3			= kRow.Symbol( "dwNeedItemKind3", NULL_ID );
+		prop.dwAbilityMin		= kRow.Symbol( "dwAbilityMin", NULL_ID );
+		prop.dwAbilityMax		= kRow.Symbol( "dwAbilityMax", NULL_ID );
+		prop.eSkillType			= static_cast<SAI79::ePropType>(kRow.Symbol( "eSkillType", NULL_ID ));
+		prop.wItemEatk_			= static_cast<short>(kRow.Symbol( "wItemEatk_", NULL_ID ));
+		prop.dwParry_			= kRow.Symbol( "dwParry_", NULL_ID );
+		prop.dwblockRating_		= kRow.Symbol( "dwblockRating_", NULL_ID );
+		prop.nAddSkillMin_		= kRow.Symbol( "nAddSkillMin_", NULL_ID );
+		prop.nAddSkillMax_		= kRow.Symbol( "nAddSkillMax_", NULL_ID );
+		prop.dwAtkStyle			= kRow.Symbol( "dwAtkStyle", NULL_ID );
+		prop.dwWeaponType_		= kRow.Symbol( "dwWeaponType_", NULL_ID );
+		prop.dwItemAtkOrder1_	= kRow.Symbol( "dwItemAtkOrder1_", NULL_ID );
+		prop.dwItemAtkOrder2_	= kRow.Symbol( "dwItemAtkOrder2_", NULL_ID );
+		prop.dwItemAtkOrder3_	= kRow.Symbol( "dwItemAtkOrder3_", NULL_ID );
+		prop.dwItemAtkOrder4_	= kRow.Symbol( "dwItemAtkOrder4_", NULL_ID );
+		prop.tmContinuousPain	= kRow.Symbol( "tmContinuousPain", NULL_ID );
+		prop.nShellQuantity_		= kRow.Symbol( "nShellQuantity_", NULL_ID );
+		prop.dwRecoil_			= kRow.Symbol( "dwRecoil_", NULL_ID );
+		prop.dwLoadingTime_		= kRow.Symbol( "dwLoadingTime_", NULL_ID );
+		prop.nAdjHitRate_		= kRow.Symbol( "nAdjHitRate_", NULL_ID );
+		prop.fAttackSpeed_		= kRow.Float( "fAttackSpeed_", -1.0f );
+		prop.dwDmgShift			= kRow.Symbol( "dwDmgShift", NULL_ID );
+		prop.dwAttackRange		= kRow.Symbol( "dwAttackRange", NULL_ID );
+		prop.nProbability		= kRow.Symbol( "nProbability", NULL_ID );
+		prop.dwDestParam[0]		= kRow.Symbol( "dwDestParam0", NULL_ID );
+		prop.dwDestParam[1]		= kRow.Symbol( "dwDestParam1", NULL_ID );
+		prop.dwDestParam[2]		= kRow.Symbol( "dwDestParam2", NULL_ID );
+		prop.nAdjParamVal[0]	= kRow.Symbol( "nAdjParamVal0", NULL_ID );
+		prop.nAdjParamVal[1]	= kRow.Symbol( "nAdjParamVal1", NULL_ID );
+		prop.nAdjParamVal[2]	= kRow.Symbol( "nAdjParamVal2", NULL_ID );
+		prop.dwChgParamVal[0]	= kRow.Symbol( "dwChgParamVal0", NULL_ID );
+		prop.dwChgParamVal[1]	= kRow.Symbol( "dwChgParamVal1", NULL_ID );
+		prop.dwChgParamVal[2]	= kRow.Symbol( "dwChgParamVal2", NULL_ID );
+		prop.nDestData1[0]		= kRow.Symbol( "nDestData10", NULL_ID );
+		prop.nDestData1[1]		= kRow.Symbol( "nDestData11", NULL_ID );
+		prop.nDestData1[2]		= kRow.Symbol( "nDestData12", NULL_ID );
+		prop.dwActiveSkill		= kRow.Symbol( "dwActiveSkill", NULL_ID );
+		prop.dwActiveSkillLv	= kRow.Symbol( "dwActiveSkillLv", NULL_ID );
+		prop.dwActiveSkillRate	= kRow.Symbol( "dwActiveSkillRate", NULL_ID );
+		prop.dwReqMp_			= kRow.Symbol( "dwReqMp_", NULL_ID );
+		prop.dwReqFp_			= kRow.Symbol( "dwReqFp_", NULL_ID );
+		prop.dwReqDisLV			= kRow.Symbol( "dwReqDisLV", NULL_ID );
+		prop.dwReqSkill1			= kRow.Symbol( "dwReqSkill1", NULL_ID );
+		prop.dwReqSkillLevel1	= kRow.Symbol( "dwReqSkillLevel1", NULL_ID );
+		prop.dwReqSkill2			= kRow.Symbol( "dwReqSkill2", NULL_ID );
+		prop.dwReqSkillLevel2	= kRow.Symbol( "dwReqSkillLevel2", NULL_ID );
+		prop.dwSkillReadyType_	= kRow.Symbol( "dwSkillReadyType_", NULL_ID );
+		prop.dwSkillReady		= kRow.Symbol( "dwSkillReady", NULL_ID );
+		prop.dwSkillRange		= kRow.Symbol( "dwSkillRange", NULL_ID );
+		prop.dwSfxElemental_		= kRow.Symbol( "dwSfxElemental_", NULL_ID );
+		prop.dwSfxObj			= kRow.Symbol( "dwSfxObj", NULL_ID );
+		prop.dwSfxObj2			= kRow.Symbol( "dwSfxObj2", NULL_ID );
+		prop.dwSfxObj3			= kRow.Symbol( "dwSfxObj3", NULL_ID );
+		prop.dwSfxObj4			= kRow.Symbol( "dwSfxObj4", NULL_ID );
+		prop.dwSfxObj5			= kRow.Symbol( "dwSfxObj5", NULL_ID );
+		prop.dwUseMotion		= kRow.Symbol( "dwUseMotion", NULL_ID );
+		prop.dwCircleTime_		= kRow.Symbol( "dwCircleTime_", NULL_ID );
+		prop.dwSkillTime		= kRow.Symbol( "dwSkillTime", NULL_ID );
+		prop.dwExeTarget		= kRow.Symbol( "dwExeTarget", NULL_ID );
+		prop.dwUseChance		= kRow.Symbol( "dwUseChance", NULL_ID );
+		prop.dwSpellRegion		= kRow.Symbol( "dwSpellRegion", NULL_ID );
+		prop.dwSkillSpellType		= kRow.Symbol( "dwSkillSpellType", NULL_ID );
+		prop.dwReferStat1		= kRow.Symbol( "dwReferStat1", NULL_ID );
+		prop.dwReferStat2		= kRow.Symbol( "dwReferStat2", NULL_ID );
+		prop.dwReferTarget1		= kRow.Symbol( "dwReferTarget1", NULL_ID );
+		prop.dwReferTarget2		= kRow.Symbol( "dwReferTarget2", NULL_ID );
+		prop.dwReferValue1		= kRow.Symbol( "dwReferValue1", NULL_ID );
+		prop.dwReferValue2		= kRow.Symbol( "dwReferValue2", NULL_ID );
+		prop.dwSkillType		= kRow.Symbol( "dwSkillType", NULL_ID );
+		prop.nItemResistElecricity_	= (int)(kRow.Float( "nItemResistElecricity_", -1.0f ) * 100.0f);
+		prop.nItemResistFire_	    = (int)(kRow.Float( "nItemResistFire_", -1.0f ) * 100.0f);
+		prop.nItemResistWind_	    = (int)(kRow.Float( "nItemResistWind_", -1.0f ) * 100.0f);
+		prop.nItemResistWater_	    = (int)(kRow.Float( "nItemResistWater_", -1.0f ) * 100.0f);
+		prop.nItemResistEarth_	    = (int)(kRow.Float( "nItemResistEarth_", -1.0f ) * 100.0f);
+		prop.nEvildoing			= kRow.Symbol( "nEvildoing", NULL_ID );
+		prop.dwExpertLV_		= kRow.Symbol( "dwExpertLV_", NULL_ID );
+		prop.dwExpertMax		= kRow.Symbol( "dwExpertMax", NULL_ID );
+		prop.dwSubDefine		= kRow.Symbol( "dwSubDefine", NULL_ID );
+		prop.dwReqPartyPoint	= kRow.Symbol( "dwReqPartyPoint", NULL_ID );
+		prop.dwComboStyle		= kRow.Symbol( "dwComboStyle", NULL_ID );
+		prop.fFlightSpeed_		= kRow.Float( "fFlightSpeed_", -1.0f );
+		prop.fFlightLRAngle_		= kRow.Float( "fFlightLRAngle_", -1.0f );
+		prop.fFlightTBAngle_		= kRow.Float( "fFlightTBAngle_", -1.0f );
+		prop.dwFlightLimit_		= kRow.Symbol( "dwFlightLimit_", NULL_ID );
+		prop.dwFFuelReMax_		= kRow.Symbol( "dwFFuelReMax_", NULL_ID );
+		prop.dwAFuelReMax_		= kRow.Symbol( "dwAFuelReMax_", NULL_ID );
+		prop.dwFuelRe_			= kRow.Symbol( "dwFuelRe_", NULL_ID );
+		prop.dwLimitLevel1_		= kRow.Symbol( "dwLimitLevel1_", NULL_ID );
+		prop.nReflect_			= kRow.Symbol( "nReflect_", NULL_ID );
+		prop.dwSndAttack1		= kRow.Symbol( "dwSndAttack1", NULL_ID );
+		prop.dwSndAttack2_		= kRow.Symbol( "dwSndAttack2_", NULL_ID );
 		// szIcon
-		scanner.GetToken();
-		scanner.GetToken();
 	#ifdef __CLIENT
-		FLStrncpy( prop.szIcon, _countof( prop.szIcon ), scanner.token, _countof(prop.szIcon)-1 );
+		FLStrncpy( prop.szIcon, _countof( prop.szIcon ), kRow.String( "szIcon" ).c_str(), _countof(prop.szIcon)-1 );
 		prop.szCommand[sizeof(prop.szIcon)-1] = 0;
 	#endif
-
-		scanner.GetToken();
-
 		// dwQuestId
-		prop.dwQuestId_	= scanner.GetNumber();
-
+		prop.dwQuestId_	= kRow.Symbol( "dwQuestId_", NULL_ID );
 		// szTextFileName
-		scanner.GetToken();
-		scanner.GetToken();
-		FLStrcpy( prop.szTextFileName_, _countof( prop.szTextFileName_ ), scanner.token );
-		scanner.GetToken();
-
+		FLStrcpy( prop.szTextFileName_, _countof( prop.szTextFileName_ ), kRow.String( "szTextFileName" ).c_str() );
 		// szCommand
-		scanner.GetToken();
 	#ifdef __CLIENT
-		FLStrncpy( prop.szCommand, _countof( prop.szCommand ), scanner.token, _countof( prop.szCommand )-1 );
+		FLStrncpy( prop.szCommand, _countof( prop.szCommand ), kRow.Text( "szCommand" ).c_str(), _countof( prop.szCommand )-1 );
 		prop.szCommand[ _countof(prop.szCommand)-1 ] = 0;
 	#endif // __CLIENT
-
-		prop.byBuffTickType			= static_cast< BYTE >( scanner.GetNumber() );	// Buff type
-
-		prop.dwAdjMonsterGrade		= static_cast<DWORD>( scanner.GetNumber() );	// Applicable monster grade
-
-		prop.dwEquipItemKeepSkill	= static_cast<DWORD>( scanner.GetNumber() );
-
-		prop.bCanUseActionSlot		= static_cast<bool>( scanner.GetNumber() != 0 );
-
-
+		prop.byBuffTickType			= static_cast< BYTE >( kRow.Symbol( "byBuffTickType", NULL_ID ) );	// Buff type
+		prop.dwAdjMonsterGrade		= static_cast<DWORD>( kRow.Symbol( "dwAdjMonsterGrade", NULL_ID ) );	// Applicable monster grade
+		prop.dwEquipItemKeepSkill	= static_cast<DWORD>( kRow.Symbol( "dwEquipItemKeepSkill", NULL_ID ) );
+		prop.bCanUseActionSlot		= static_cast<bool>( kRow.Symbol( "bCanUseActionSlot", NULL_ID ) != 0 );
 		if( nVer <= __VER )
 		{
 			m_mapII.insert( std::map<std::string, DWORD>::value_type( prop.szName, prop.dwID ) );
 			apObjProp->SetAt( prop.dwID, &prop);
 		}
 
-		nVer = scanner.GetNumber();	// version;
 	}
 	apObjProp->Optimize();
 	return TRUE;
