@@ -1,5 +1,6 @@
 #include "StdAfx.h"
 #include "pet.h"
+#include "FLTable.h"
 
 #ifdef __WORLDSERVER
 #include "../WorldServer/User.h"
@@ -116,171 +117,81 @@ CPetProperty* CPetProperty::GetInstance( void )
 	return &sPetProperty;
 }
 
-BOOL CPetProperty::LoadScript( LPCTSTR szFile )
+BOOL CPetProperty::LoadScript()
 {
-	CScript s;
-	if( s.Load( szFile ) == FALSE )
+	// the pet kinds in the order of the PK_ enum
+	FLTable kAvail;
+	if( kAvail.Load( "Character/Pet_AvailParam.csv", { { "dst", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" },
+		{ "level1", FLColumn::INT }, { "level2", FLColumn::INT }, { "level3", FLColumn::INT }, { "level4", FLColumn::INT }, { "level5", FLColumn::INT },
+		{ "level6", FLColumn::INT }, { "level7", FLColumn::INT }, { "level8", FLColumn::INT }, { "level9", FLColumn::INT },
+		{ "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "mover1", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "mover2", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" },
+		{ "mover3", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "hatchChance", FLColumn::INT } } ) == false )
 		return FALSE;
-
-	s.GetToken();	// subject or FINISHED
-	while( s.tok != FINISHED )
+	static const char* s_aszLevel[ MAX_PET_AVAIL_LEVEL ]	= { "level1", "level2", "level3", "level4", "level5", "level6", "level7", "level8", "level9" };
+	int nKind	= 0;
+	for( const FLRow& kRow : kAvail )
 	{
-		if( s.Token == _T( "AvailDestParam" ) )
+		if( nKind >= PK_MAX )
 		{
-			// 	DST_STR
-			int	nKind	= 0;
-			s.GetToken();	// {
-			DWORD dwDstParam	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				FLASSERT( nKind < PK_MAX );
-				m_aPetAvailParam[nKind].dwDstParam	= dwDstParam;
-				for( int i = 0; i < MAX_PET_AVAIL_LEVEL; i++ )
-					m_aPetAvailParam[nKind].m_anParam[i]	= s.GetNumber();
-				m_aPetAvailParam[nKind].m_dwItemId	= s.GetNumber();
-				m_aPetAvailParam[nKind].m_adwIndex[0]	= s.GetNumber();
-				m_aPetAvailParam[nKind].m_adwIndex[1]	= s.GetNumber();
-				m_aPetAvailParam[nKind].m_adwIndex[2]	= s.GetNumber();
-				m_aPetAvailParam[nKind++].m_dwProbability	= s.GetNumber();
-				dwDstParam	= s.GetNumber();
-			}
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Character/Pet_AvailParam.csv row %d: more than %d pet kinds ]" ), (int)kRow.Index() + 1, PK_MAX );
+			return FALSE;
 		}
-		else if( s.Token == _T( "LevelupAvail" ) )
-		{
-			// 	10000	0	0	0	0	0	0	0	0
-			int	nLevel	= (int)PL_D;
-			s.GetToken();	// {{
-			DWORD	dwProbability	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				m_adwLevelupAvailLevelProbability[nLevel][0]	= dwProbability;
-				for( BYTE i = 1; i < MAX_PET_AVAIL_LEVEL; i++ )
-				{
-					m_adwLevelupAvailLevelProbability[nLevel][i]	= s.GetNumber();
-					if( m_adwLevelupAvailLevelProbability[nLevel][i] > 0 )
-						m_anLevelupAvailLevelMax[nLevel]	= i;
-				}
-				nLevel++;
-				dwProbability	= s.GetNumber();
-			}
-		}
-		else if( s.Token == _T( "FeedEnergy" ) )
-		{
-			int nIndex	= s.GetNumber();
-			FLASSERT( nIndex >= 0 && nIndex <= 1 );
-
-			std::vector<FEEDENERGY>* pArr	= &m_aFeedEnergy[nIndex];
-			// 	1	575	7	14
-			FEEDENERGY	fe;
-			s.GetToken();	// {
-			fe.dwCostMin	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				fe.dwCostMax	= s.GetNumber();
-				fe.wEnergyMin	= static_cast< WORD >( s.GetNumber() );
-				fe.wEnergyMax	= static_cast< WORD >( s.GetNumber() );
-				pArr->push_back( fe );	// add
-				fe.dwCostMin	= s.GetNumber();
-			}
-		}
-		else if( s.Token == _T( "IncrementExp" ) )
-		{
-			//	100	// 0.1%	// based on 1/100000
-			int	nLevel	= 0;
-			s.GetToken();	// {
-			DWORD	dwIncrementExp	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				FLASSERT( nLevel < PL_S );
-				m_adwIncrementExp[nLevel++]	= dwIncrementExp;
-				dwIncrementExp	= s.GetNumber();
-			}
-		}
-		else if( s.Token == _T( "MaxEnergy" ) )
-		{
-			//	250	// D	// Max energy
-			int	nLevel	= 0;
-			s.GetToken();	// {
-			DWORD	dwMaxEnergy	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				FLASSERT( nLevel <= PL_S );
-				m_awMaxEnergy[nLevel++]	= (WORD)( dwMaxEnergy );
-				dwMaxEnergy		= s.GetNumber();
-			}
-		}
-		else if( s.Token == _T( "AddLifeProbability" ) )
-		{
-			// Lifespan recovery amount chance	// When added, extend so the sum is 100
-			// 	50	// +1
-			s.GetToken();	// {
-			WORD wProbability	= static_cast< WORD >( s.GetNumber() );
-			while( *s.token != '}' )
-			{
-				m_awAddLifeProbability.push_back( wProbability );
-				wProbability	= static_cast< WORD >( s.GetNumber() );
-			}
-		}
-		else if( s.Token == _T( "Penalty" ) )
-		{
-			// When a Pet is dismissed after summoning, it loses experience at levels D~A,
-			// and it no longer decreases below a minimum of 0%.
-			// At level S, HP decreases, and it no longer decreases below a minimum of 5P.
-			s.GetToken();	// {
-			FLOAT fExp	= s.GetFloat();
-			int nLevel	= PL_D;
-			while( *s.token != '}' )
-			{
-				m_aPenalty[nLevel].fExp		= fExp;
-				m_aPenalty[nLevel].wEnergy	= (WORD)s.GetNumber();
-				nLevel++;
-				fExp	= s.GetFloat();
-			}
-		}
-		s.GetToken();
+		m_aPetAvailParam[ nKind ].dwDstParam	= kRow.Symbol( "dst" );
+		for( int i = 0; i < MAX_PET_AVAIL_LEVEL; i++ )
+			m_aPetAvailParam[ nKind ].m_anParam[ i ]	= kRow.Int( s_aszLevel[ i ] );
+		m_aPetAvailParam[ nKind ].m_dwItemId		= kRow.Symbol( "item" );
+		m_aPetAvailParam[ nKind ].m_adwIndex[ 0 ]	= kRow.Symbol( "mover1" );
+		m_aPetAvailParam[ nKind ].m_adwIndex[ 1 ]	= kRow.Symbol( "mover2" );
+		m_aPetAvailParam[ nKind ].m_adwIndex[ 2 ]	= kRow.Symbol( "mover3" );
+		m_aPetAvailParam[ nKind++ ].m_dwProbability	= kRow.Int( "hatchChance" );
 	}
 
-/*
-#ifdef _DEBUG
-	FLTRACE_LOG( PROGRAM_NAME, _T( "GetAvailParam" ) );
-	for( int i = 0; i < PK_MAX; i++ )
+	FLTable kFeed;
+	if( kFeed.Load( "Character/Pet_FeedEnergy.csv", { { "kind", FLColumn::INT }, { "costMin", FLColumn::UINT }, { "costMax", FLColumn::UINT },
+		{ "energyMin", FLColumn::INT }, { "energyMax", FLColumn::INT } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kFeed )
 	{
-		PPETAVAILPARAM pPetAvailParam	= GetAvailParam( i );
-		FLTRACE_LOG( PROGRAM_NAME, _T( "dwDstParam=%d, nBase=%d, nParam=%d" ), pPetAvailParam->dwDstParam, pPetAvailParam->nBase, pPetAvailParam->nParam );
-	}
-	FLTRACE_LOG( PROGRAM_NAME, _T( "GetLevelupAvailLevel" ) );
-	// 0 must be all 0.
-	for( i = PL_EGG; i < PL_MAX; i++ )
-	{
-		for( int j = 0; j < 100; j++ )
+		const int nIndex	= kRow.Int( "kind" );
+		if( nIndex < 0 || nIndex > 1 )
 		{
-			BYTE nAvailLevel	= GetLevelupAvailLevel( i );
-			FLTRACE_LOG( PROGRAM_NAME, _T( "PetLevel=%d, AvailLevel=%d" ), i, nAvailLevel );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Character/Pet_FeedEnergy.csv row %d: kind %d is not 0 or 1 ]" ), (int)kRow.Index() + 1, nIndex );
+			return FALSE;
 		}
+		FEEDENERGY	fe;
+		fe.dwCostMin	= kRow.UInt( "costMin" );
+		fe.dwCostMax	= kRow.UInt( "costMax" );
+		fe.wEnergyMin	= static_cast< WORD >( kRow.Int( "energyMin" ) );
+		fe.wEnergyMax	= static_cast< WORD >( kRow.Int( "energyMax" ) );
+		m_aFeedEnergy[ nIndex ].push_back( fe );
 	}
 
-	FLTRACE_LOG( PROGRAM_NAME, _T( "GetFeedEnergy" ) );
-	for( i = 1; i <= 100; i++ )
+	// D, C, B, A, S: the arrays count from the first pet level (PL_D), the penalty from PL_EGG
+	FLTable kLevel;
+	if( kLevel.Load( "Character/Pet_Level.csv", { { "level", FLColumn::STRING, FLColumn::UNIQUE }, { "incrementExp", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "maxEnergy", FLColumn::INT },
+		{ "penaltyExp", FLColumn::FLOAT }, { "penaltyEnergy", FLColumn::INT } } ) == false )
+		return FALSE;
+	static const char* s_aszPetLevel[]	= { "D", "C", "B", "A", "S" };
+	for( const FLRow& kRow : kLevel )
 	{
-		DWORD dwCost	= i * 120;
-		WORD wEnergy	= GetFeedEnergy( dwCost );
-		FLTRACE_LOG( PROGRAM_NAME, _T( "dwCost=%d, wEnergy=%d" ), dwCost, wEnergy );
+		int nLevel	= -1;
+		for( int i = 0; i < 5; ++i )
+		{
+			if( kRow.String( "level" ) == s_aszPetLevel[ i ] )
+				nLevel	= i;
+		}
+		if( nLevel < 0 )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Character/Pet_Level.csv row %d: level %s is not D, C, B, A or S ]" ), (int)kRow.Index() + 1, kRow.String( "level" ).c_str() );
+			return FALSE;
+		}
+		m_adwIncrementExp[ nLevel ]					= kRow.Int( "incrementExp" );
+		m_awMaxEnergy[ nLevel ]						= static_cast< WORD >( kRow.Int( "maxEnergy" ) );
+		m_aPenalty[ PL_D + nLevel ].fExp			= kRow.Float( "penaltyExp" );
+		m_aPenalty[ PL_D + nLevel ].wEnergy			= static_cast< WORD >( kRow.Int( "penaltyEnergy" ) );
 	}
-	FLTRACE_LOG( PROGRAM_NAME, _T( "GetIncrementExp" ) );
-	for( i = PL_D; i < PL_MAX; i++ )
-		FLTRACE_LOG( PROGRAM_NAME, _T( "nLevel=%d, IncrementExp=%d" ), i, GetIncrementExp( (PETLEVEL)i ) );
 
-	FLTRACE_LOG( PROGRAM_NAME, _T( "GetMaxEnergy" ) );
-	for( i = PL_D; i < PL_MAX; i++ )
-		FLTRACE_LOG( PROGRAM_NAME, _T( "nLevel=%d, MaxEnergy=%d" ), i, GetMaxEnergy( (PETLEVEL)i ) );
 
-	FLTRACE_LOG( PROGRAM_NAME, _T( "GetAddLife" ) );
-	for( i = 0; i < 100; i++ )
-	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "AddLife=%d" ), GetAddLife() );
-	}
-#endif	// _DEBUG
-*/
 	return TRUE;
 }
 
@@ -331,7 +242,7 @@ void CPet::Serialize( CAr & ar )
 void CPet::SetEnergy( WORD wEnergy )
 {
 #ifdef __DBSERVER
-	m_wEnergy	= wEnergy;		// The trans server does not read Character/pet.script.
+	m_wEnergy	= wEnergy;		// The trans server does not read the Character/Pet_*.csv tables.
 #else	// __DBSERVER
 	WORD wMaxEnergy		= GetMaxEnergy();
 	m_wEnergy	= wEnergy > wMaxEnergy? wMaxEnergy: wEnergy;

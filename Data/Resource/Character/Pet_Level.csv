@@ -1,0 +1,7 @@
+// Per pet level: EXP per minute (n/100000), max energy, and the penalty (EXP fraction, energy) when a summoned pet is dismissed
+level,incrementExp,maxEnergy,penaltyExp,penaltyEnergy
+D,250,180,0.16,0
+C,125,300,0.08,0
+B,62,420,0.04,0
+A,31,600,0.02,0
+S,,1500,0,0

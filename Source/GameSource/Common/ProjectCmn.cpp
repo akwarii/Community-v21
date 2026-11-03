@@ -35,48 +35,48 @@ CString GetLangFileName( int nLang, int nType )
 	return strLanguageFile;
 }
 
-BOOL CProject::LoadJobItem( LPCTSTR lpszFileName )
+BOOL CProject::LoadJobItem()
 {
-	CScript script;
-	if( script.Load( lpszFileName ) == FALSE )
-		return FALSE;
-	script.GetToken();
-	int nJob, nSex, i, j, nItem;
 	memset( m_jobItem, 0xff, sizeof( m_jobItem ) );
-	while( script.tok != FINISHED )
+
+	// equipment: the rows of one job and sex give the slots in order
+	FLTable kEquip;
+	if( kEquip.Load( "Character/jobEquip.csv", { { "job", FLColumn::SYMBOL, FLColumn::REQUIRED, "JOB_" }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEX_" },
+		{ "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" } } ) == false )
+		return FALSE;
+	int anSlot[ MAX_JOBITEM ][ 2 ]	= { { 0 } };
+	for( const FLRow& kRow : kEquip )
 	{
-		if( script.Token == _T( "job" ) )
+		const int nJob	= kRow.Symbol( "job" );
+		const int nSex	= kRow.Symbol( "sex" );
+		if( nJob < 0 || nJob >= MAX_JOBITEM || nSex < 0 || nSex > 1 || anSlot[ nJob ][ nSex ] >= MAX_BEGINEQUIP )
 		{
-			nJob = script.GetNumber();
-			script.GetToken(); // {
-			script.GetToken(); // sex
-			j = 0;
-			while( script.Token != _T( "}" ) )
-			{
-				if( script.Token == _T( "sex" ) )
-				{
-					nSex = script.GetNumber();
-					script.GetToken(); // {
-					i = 0; nItem = script.GetNumber();
-					while( script.Token != _T( "}" ) )
-					{
-						m_jobItem[ nJob ].adwMale[ i ][ nSex ] = nItem;
-						nItem = script.GetNumber();
-						i++;
-					}
-				}
-				if( script.Token == _T( "item" ) )
-				{
-					m_jobItem[ nJob ].beginItem[ j ].dwItemType = script.GetNumber();
-					m_jobItem[ nJob ].beginItem[ j ].dwItemId   = script.GetNumber();
-					m_jobItem[ nJob ].beginItem[ j ].dwNum      = script.GetNumber();
-					j++;
-				}
-				script.GetToken();
-			}
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Character/jobEquip.csv row %d: job %d sex %d is outside the table or has more than %d items ]" ), (int)kRow.Index() + 1, nJob, nSex, MAX_BEGINEQUIP );
+			return FALSE;
 		}
-		script.GetToken();
+		m_jobItem[ nJob ].adwMale[ anSlot[ nJob ][ nSex ]++ ][ nSex ]	= kRow.Symbol( "item" );
 	}
+
+	FLTable kItems;
+	if( kItems.Load( "Character/jobItem.csv", { { "job", FLColumn::SYMBOL, FLColumn::REQUIRED, "JOB_" }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "ITYPE_" },
+		{ "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "num", FLColumn::INT } } ) == false )
+		return FALSE;
+	int anItem[ MAX_JOBITEM ]	= { 0 };
+	for( const FLRow& kRow : kItems )
+	{
+		const int nJob	= kRow.Symbol( "job" );
+		if( nJob < 0 || nJob >= MAX_JOBITEM || anItem[ nJob ] >= MAX_BEGINITEM )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Character/jobItem.csv row %d: job %d is outside the table or has more than %d items ]" ), (int)kRow.Index() + 1, nJob, MAX_BEGINITEM );
+			return FALSE;
+		}
+		BEGINITEM& rItem	= m_jobItem[ nJob ].beginItem[ anItem[ nJob ]++ ];
+		rItem.dwItemType	= kRow.Symbol( "type" );
+		rItem.dwItemId		= kRow.Symbol( "item" );
+		rItem.dwNum			= kRow.Int( "num" );
+	}
+
+
 	return TRUE;
 }
 

@@ -166,7 +166,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	}	while( s.tok != FINISHED );
 
 	LoadBeginPos();
-	LoadJobItem( _T( "Character/jobItem.script" ) );
+	LoadJobItem();
 
 	m_EventLua.LoadScript();
 	m_EventLua.CheckEventState();
@@ -179,7 +179,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadAllowedLetter( TRUE );
 #endif	// __VENDOR_1106
 
-	CPetProperty::GetInstance()->LoadScript( "Character/pet.script" );
+	CPetProperty::GetInstance()->LoadScript();
 
 	CTax::GetInstance()->LoadScript();
 

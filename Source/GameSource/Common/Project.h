@@ -1067,7 +1067,7 @@ public:
 	BOOL			LoadPropMoverEx_AI_MOVE( LPCTSTR szFileName, CScript &script, int nVal );
 	BOOL			LoadPropMoverEx_AI( LPCTSTR szFileName, CScript &script, int nVal );
 	BOOL			LoadPropMoverEx( LPCTSTR szFileName );
-	BOOL			LoadJobItem( LPCTSTR szFileName );
+	BOOL			LoadJobItem();
 	CString			GetLangScript( CScript& script );
 	BOOL			LoadCharacter( LPCTSTR szFileName );
 	BOOL			LoadEtc();

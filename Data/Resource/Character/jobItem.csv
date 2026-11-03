@@ -1,0 +1,4 @@
+// Starting items per job (at most 42 per job)
+job,type,item,num
+JOB_VAGRANT,ITYPE_ITEM,II_GEN_FOO_INS_LOLLIPOP,3
+JOB_VAGRANT,ITYPE_ITEM,II_GEN_FOO_INS_BISCUIT,1

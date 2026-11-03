@@ -1,6 +1,7 @@
 
 #include "StdAfx.h"
 #include "FLItemMergeRandomOption.h"
+#include "../Common/FLTable.h"
 #include "../CommonDefine/Packet/FLPacketItemOption.h"
 
 
@@ -16,76 +17,50 @@ FLItemMergeRandomOption::~FLItemMergeRandomOption()
 
 bool	FLItemMergeRandomOption::LoadScript()
 {
-	CScript s;
-
-	const TCHAR szFileName[]	= _T( "ItemData/ItemMergeRandomOption.txt" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( s.Load( szFullPath ) == FALSE )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+	FLTable kTable;
+	if( kTable.Load( "ItemData/ItemMergeRandomOption.csv", { { "type", FLColumn::STRING }, { "prob", FLColumn::UINT }, { "parts", FLColumn::SYMBOL, FLColumn::REQUIRED, "PARTS_" },
+		{ "kind1", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK1_" }, { "kind2", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK2_" }, { "kind3", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK3_" } } ) == false )
 		return false;
-	}
 
-	s.GetToken();	// subject or FINISHED
-
-	while( s.tok != FINISHED )
+	// the rows with the same type and probability are one merge: its count is the number of rows
+	for( const FLRow& kRow : kTable )
 	{
-		if( s.Token == _T( "MERGE_RANDOMOPTION" ) )
+		if( kRow.String( "type" ) != "MERGE_RANDOMOPTION" )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE ItemData/ItemMergeRandomOption.csv row %d: unknown type %s ]" ), (int)kRow.Index() + 1, kRow.String( "type" ).c_str() );
+			return false;
+		}
+
+		if( m_listItemMergeData.empty() || m_listItemMergeData.back().dwMergeProb != kRow.UInt( "prob" ) )
 		{
 			T_ITEM_MERGE_DATA tItemMergeData;
-
 			tItemMergeData.dwMergeType	= MERGE_RANDOMOPTION;
-			tItemMergeData.dwMergeCount	= s.GetNumber();	// load count
-			if( tItemMergeData.dwMergeCount > MAX_ITEM_MERGE_COUNT )
-			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Merge Count Overflow. Fix Size:[%d]" ), tItemMergeData.dwMergeCount );
-				return false;
-			}
-			tItemMergeData.dwMergeProb	= s.GetNumber();	// load prob
-
-			s.GetToken();	// {
-
-			DWORD dwParts = s.GetNumber();		// load parts
-
-			while( *s.token != '}' )
-			{
-				if( dwParts != 0 && dwParts <= MAX_HUMAN_PARTS )
-				{
-					s.GetToken();	// {
-
-					T_ITEM_DATA	tItemData = { 0 };
-
-					tItemData.dwParts		= dwParts;
-					tItemData.dwItemKind1	= s.GetNumber();	// load itemkind1
-					tItemData.dwItemKind2	= s.GetNumber();	// load itemkind2
-					tItemData.dwItemKind3	= s.GetNumber();	// load itemkind3
-
-					tItemMergeData.vectorItemData.push_back( tItemData );
-
-					s.GetToken();	// }
-
-					dwParts = s.GetNumber();		// load parts
-				}
-				else
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Item Parts Invalid. dwParts:[%d]" ), dwParts );
-					return false;
-				}
-			}
-
-			if( tItemMergeData.vectorItemData.size() != tItemMergeData.dwMergeCount )
-			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Merge Count Different. Fix Size:[%d], Load Count:[%d]" ),
-					tItemMergeData.dwMergeCount, tItemMergeData.vectorItemData.size() );
-				return false;
-			}
+			tItemMergeData.dwMergeProb	= kRow.UInt( "prob" );
 			m_listItemMergeData.push_back( tItemMergeData );
 		}
-		s.GetToken();
+		T_ITEM_MERGE_DATA& rMerge	= m_listItemMergeData.back();
+
+		const DWORD dwParts	= kRow.Symbol( "parts" );
+		if( dwParts == 0 || dwParts > MAX_HUMAN_PARTS )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "Item Parts Invalid. dwParts:[%d]" ), dwParts );
+			return false;
+		}
+
+		T_ITEM_DATA	tItemData = { 0 };
+		tItemData.dwParts		= dwParts;
+		tItemData.dwItemKind1	= kRow.Symbol( "kind1" );
+		tItemData.dwItemKind2	= kRow.Symbol( "kind2" );
+		tItemData.dwItemKind3	= kRow.Symbol( "kind3" );
+		rMerge.vectorItemData.push_back( tItemData );
+		rMerge.dwMergeCount	= rMerge.vectorItemData.size();
+		if( rMerge.dwMergeCount > MAX_ITEM_MERGE_COUNT )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "Merge Count Overflow. Fix Size:[%d]" ), rMerge.dwMergeCount );
+			return false;
+		}
 	}
+
 
 	return true;
 }

@@ -154,7 +154,7 @@ public:
 	BOOL	LoadPropMover( LPCTSTR lpszFileName );
 	BOOL	LoadPropSkill( LPCTSTR lpszFileName, CIndexArray<SkillProp>* apObjProp );
 	BOOL	LoadDefOfWorld( LPCTSTR lpszFileName );
-	BOOL	LoadJobItem( LPCTSTR lpszFileName );
+	BOOL	LoadJobItem();
 
 	//////////////////////////////////////////////////////////////////////////
 	DWORD	GetSkillPoint( const SkillProp* pSkillProp ) const;

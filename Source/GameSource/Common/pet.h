@@ -68,7 +68,7 @@ public:
 	std::vector<WORD>*	GetAddLifeProbabilityPtr( void )	{	return &m_awAddLifeProbability;		}
 
 	static	CPetProperty*	GetInstance( void );
-	BOOL	LoadScript( LPCTSTR szFile );
+	BOOL	LoadScript();
 	BYTE	Hatch( void );
 	PPETPENALTY		GetPenalty( BYTE nLevel );
 private:

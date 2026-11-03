@@ -611,7 +611,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 	LoadMotionProp( "Character/propMotion.csv" );
 	LoadPropMoverEx( "Mover/propMoverEx.script" );
-	LoadJobItem( "Character/jobItem.script" );
+	LoadJobItem();
 	LoadEtc();
 
 	//sun: refine effect improvement version
@@ -662,7 +662,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadAllowedLetter( TRUE );
 #endif	// __VENDOR_1106
 
-	CPetProperty::GetInstance()->LoadScript( "Character/pet.script" );		//sun: 9, 9th-10th pets
+	CPetProperty::GetInstance()->LoadScript();		//sun: 9, 9th-10th pets
 
 	//sun: 11, collecting system
 	CCollectingProperty::GetInstance()->Load();
