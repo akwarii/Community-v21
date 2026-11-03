@@ -467,8 +467,8 @@ Mafl_Cashshop_two,,0,IK3_ELLDINKEY,-1,50,50,50
 Mafl_Cashshop_two,,0,IK3_RANDOMOPTION_RETRY,-1,50,50,50
 Mafl_Cashshop_two,,0,IK3_SMELT_GENERAL_MATERIAL,-1,50,50,50
 Mafl_Cashshop_two,,0,IK3_COSTUME_RANDOMOPTION_GEN,-1,50,50,50
-Mafl_Demianz,,0,IK3_COOKING,-1,30,30,0
-Mafl_Demianz,,0,IK3_PILL,-1,30,30,0
+Mafl_Demianz,,0,IK3_COOKING,-1,30,30,50
+Mafl_Demianz,,0,IK3_PILL,-1,30,30,50
 MaFl_Accesoremerchant,,0,IK3_ULTIMATE,-1,217,217,50
 MaFl_PcoinExchange,,0,IK3_ULTIMATE,-1,219,219,50
 MaSC_SCWeapon1,,0,IK3_SWD,1,45,45,2
