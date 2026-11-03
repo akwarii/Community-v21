@@ -1,5 +1,6 @@
 #include "StdAfx.h"
 #include "couple.h"
+#include "FLTable.h"
 
 
 BOOL CCoupleTestCase::Test()
@@ -244,64 +245,101 @@ CCoupleProperty::~CCoupleProperty()
 	m_vSkills.clear();
 }
 
+// Couple/*.csv: CoupleLevel (experience per couple level), CoupleItem (items given at a level), CoupleSkillKind (buff skills), CoupleSkillLevel (their levels per couple level)
 BOOL CCoupleProperty::Initialize()
 {
-	CScript s;
-	if( s.Load( "couple.script" ) == FALSE )
+	if( LoadLevel() == false || LoadItem() == false || LoadSkillKind() == false || LoadSkillLevel() == false )
 		return FALSE;
-	s.GetToken();
-	while( s.tok != FINISHED )
-	{
-		if( s.Token == _T( "Level" ) )
-			LoadLevel( s );
-		else if( s.Token == _T( "Item" ) )
-			LoadItem( s );
-		else if( s.Token == _T( "SkillKind" ) )
-			LoadSkillKind( s );
-		else if( s.Token == _T( "SkillLevel" ) )
-			LoadSkillLevel( s );
-		s.GetToken();
-	}
+
 	return TRUE;
 }
 
-void CCoupleProperty::LoadLevel( CScript & s )
+bool CCoupleProperty::LoadLevel()
 {
-	s.GetToken();	// {
-	int nExp	= s.GetNumber();
-	while( *s.token != '}' )
-	{
+	FLTable kTable;
+	if( kTable.Load( "Couple/CoupleLevel.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "experience", FLColumn::INT } } ) == false )
+		return false;
+	if( kTable.ToSeries( "level", "experience", 1, m_vExp ) == false )
+		return false;
+
 #ifndef __MAINSERVER
-		nExp	/= 100;	// If not the official server, reduce the time to 1/100 for testing.
+	for( size_t i = 0; i < m_vExp.size(); ++i )
+		m_vExp[ i ]	/= 100;	// If not the official server, reduce the time to 1/100 for testing.
 #endif	// __MAINSERVER
-		m_vExp.push_back( nExp );
-		nExp	= s.GetNumber();
-	}
 	m_vItems.resize( m_vExp.size() );
 	m_vSkills.resize( m_vExp.size() );
+	return true;
 }
 
-void CCoupleProperty::LoadItem( CScript & s )
+bool CCoupleProperty::LoadItem()
 {
 	FLASSERT( m_vItems.size() > 0 );
-	s.GetToken();	// {
-	int nLevel	= s.GetNumber();
-	while( *s.token != '}' )
+	FLTable kTable;
+	if( kTable.Load( "Couple/CoupleItem.csv", { { "level", FLColumn::INT }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEX_" },
+		{ "flags", FLColumn::INT }, { "minutes", FLColumn::INT }, { "count", FLColumn::INT } } ) == false )
+		return false;
+
+	for( const FLRow& kRow : kTable )
 	{
-		FLASSERT( nLevel <= (int)( m_vItems.size() ) );
-		s.GetToken();	// {
-		int nItem	= s.GetNumber();
-		while( *s.token != '}' )
+		const int nLevel	= kRow.Int( "level" );
+		if( nLevel < 1 || nLevel > (int)( m_vItems.size() ) )
 		{
-			int	nSex	= s.GetNumber();
-			int nFlags	= s.GetNumber();
-			int nLife	= s.GetNumber();
-			int nNum	= s.GetNumber();
-			AddItem( nLevel, COUPLE_ITEM( nItem, nSex, nFlags, nLife, nNum ) );
-			nItem	= s.GetNumber();
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Couple/CoupleItem.csv row %d: level %d is outside the couple levels ]" ), (int)kRow.Index() + 1, nLevel );
+			return false;
 		}
-		nLevel	= s.GetNumber();
+		AddItem( nLevel, COUPLE_ITEM( kRow.Symbol( "item" ), kRow.Symbol( "sex" ), kRow.Int( "flags" ), kRow.Int( "minutes" ), kRow.Int( "count" ) ) );
 	}
+	return true;
+}
+
+bool CCoupleProperty::LoadSkillKind()
+{
+	FLTable kTable;
+	if( kTable.Load( "Couple/CoupleSkillKind.csv", { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "skill", FLColumn::SYMBOL } } ) == false )
+		return false;
+	return kTable.ToSeries( "index", "skill", 0, m_vSkillKinds );
+}
+
+// one row per couple level that changes a buff: skill_N is the level of the skill CoupleSkillKind[N]
+bool CCoupleProperty::LoadSkillLevel()
+{
+	FLASSERT( m_vSkillKinds.size() > 0 );
+	FLASSERT( m_vSkills.size() > 0 );
+	static const char* const COLUMNS[] = { "skill_0", "skill_1", "skill_2", "skill_3" };
+	if( m_vSkillKinds.size() > _countof( COLUMNS ) )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Couple/CoupleSkillLevel.csv: %d buff skills but only %d columns ]" ), (int)m_vSkillKinds.size(), (int)_countof( COLUMNS ) );
+		return false;
+	}
+
+	FLTable kTable;
+	if( kTable.Load( "Couple/CoupleSkillLevel.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "skill_0", FLColumn::INT }, { "skill_1", FLColumn::INT, FLColumn::NOT_REQUIRED },
+		{ "skill_2", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "skill_3", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false )
+		return false;
+
+	for( const FLRow& kRow : kTable )
+	{
+		const int nLevel	= kRow.Int( "level" );
+		if( nLevel < 1 || nLevel > (int)( m_vSkills.size() ) )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Couple/CoupleSkillLevel.csv row %d: level %d is outside the couple levels ]" ), (int)kRow.Index() + 1, nLevel );
+			return false;
+		}
+		for( int i = 0; i < (int)( m_vSkillKinds.size() ); i++ )
+		{
+			const int nSkillLevel	= kRow.Int( COLUMNS[ i ] );
+			int nSkill	= 0;
+			if( nSkillLevel > 0 )
+				nSkill	= m_vSkillKinds.at( i ) + nSkillLevel - 1;
+			m_vSkills.at( nLevel-1 ).push_back( nSkill );
+		}
+	}
+	for( int i = 1; i <(int)( m_vSkills.size() ); i++ )
+	{
+		if( m_vSkills.at( i ).empty() )
+			m_vSkills.at( i ).assign( m_vSkills.at( i-1 ).begin(), m_vSkills.at( i-1 ).end() );
+	}
+	return true;
 }
 
 VCI& CCoupleProperty::GetItems( int nLevel )
@@ -314,42 +352,6 @@ void CCoupleProperty::AddItem( int nLevel, const COUPLE_ITEM & ci )
 {
 	VCI& vci	= GetItems( nLevel );
 	vci.push_back( ci );
-}
-
-void CCoupleProperty::LoadSkillKind( CScript & s )
-{
-	s.GetToken();	// {
-	int nSkill	= s.GetNumber();
-	while( *s.token != '}' )
-	{
-		m_vSkillKinds.push_back( nSkill );
-		nSkill	= s.GetNumber();
-	}
-}
-
-void CCoupleProperty::LoadSkillLevel( CScript & s )
-{
-	FLASSERT( m_vSkillKinds.size() > 0 );
-	FLASSERT( m_vSkills.size() > 0 );
-	s.GetToken();	// {
-	int nLevel	= s.GetNumber();
-	while( *s.token != '}' )
-	{
-		for( int i = 0; i < (int)( m_vSkillKinds.size() ); i++ )
-		{
-			int nSkillLevel	= s.GetNumber();
-			int nSkill	= 0;
-			if( nSkillLevel > 0 )
-				nSkill	= m_vSkillKinds.at( i ) + nSkillLevel - 1;
-			m_vSkills.at( nLevel-1 ).push_back( nSkill );
-		}
-		nLevel	= s.GetNumber();
-	}
-	for( int i = 1; i <(int)( m_vSkills.size() ); i++ )
-	{
-		if( m_vSkills.at( i ).empty() )
-			m_vSkills.at( i ).assign( m_vSkills.at( i-1 ).begin(), m_vSkills.at( i-1 ).end() );
-	}
 }
 
 int CCoupleProperty::GetLevel( int nExperience )

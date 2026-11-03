@@ -32,6 +32,7 @@ session. See the `verify-change` skill. A green build proves little for data; a 
   keep their CRLF line ends and are marked `-text`: never convert them.
 - Do not translate runtime keys (Korean chat aliases in `FuncTextCmd.cpp`, `HwOption.cpp` keywords, font glyph strings,
   console commands such as `/텔레`, `SendGMSay("건의")`).
+- Data tables are being moved from the old brace scripts (`CScanner` token loops) to typed CSV tables read by `FLTable`/`FLSettings` (`Common/FLTable.h`): a header row names the columns, the loader declares name/type/required, the reader validates the whole file (missing or unknown column, bad number, unknown define symbol, duplicate key) and logs `file row N column: message`; `//` and `#` lines are comments, `=` or empty means not set; `ToSeries` reads level-indexed series. Done: `collecting*.csv`, `Couple/*.csv`, `Probability/*.csv`. Prove each migration by dumping what the old and the new loader parsed (temporary dump code in the loader, compare, remove). Lua stays for real logic only. Plan and design: `PROPOSAL_SCRIPTS.md`.
 - A language without its own `Language/<name>_<LANG>.txt` falls back to the English file (`GetLangFileName`); `FLYFF_LANGUAGE`/`FLYFF_CODEPAGE` env vars select another language when there is no config.ini (tests).
 - Data tables are loaded by name: after moving/renaming a file grep the file name AND its stem, update the tools in
   `Source/ToolSource` (they carry copies of the loaders), `resource.txt`, `Masquerade.prj`, then run `check-resources.ps1`.

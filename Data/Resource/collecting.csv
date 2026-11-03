@@ -1,0 +1,3 @@
+// Collector settings
+key,value,comment
+nMaxBattery,1800,maximum battery

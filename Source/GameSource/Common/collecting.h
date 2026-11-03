@@ -18,7 +18,7 @@ public:
 	CCollectingProperty();
 	virtual	~CCollectingProperty();
 	static	CCollectingProperty*	GetInstance();
-	BOOL	LoadScript( LPCTSTR szFile );
+	BOOL	Load();
 
 	int		GetCool( int nAbilityOption );
 	int		GetMaxBattery( void )	{	return m_nMaxBattery;	}

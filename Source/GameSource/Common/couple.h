@@ -70,10 +70,10 @@ public:
 	float	GetExperienceRate( int nLevel, int nExperience );
 	VSK&	GetSKillKinds() { return m_vSkillKinds; };
 private:
-	void	LoadLevel( CScript & s );
-	void	LoadItem( CScript & s );
-	void	LoadSkillKind( CScript & s );
-	void	LoadSkillLevel( CScript & s );
+	bool	LoadLevel();
+	bool	LoadItem();
+	bool	LoadSkillKind();
+	bool	LoadSkillLevel();
 	void	AddItem( int nLevel, const COUPLE_ITEM & ci );
 private:
 	VE		m_vExp;

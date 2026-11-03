@@ -1,0 +1,7 @@
+// Pet: lifespan recovery potion, probability (%) of +1, +2 ... lifespan; extend so that the sum is 100
+plus,probability
+1,35
+2,30
+3,20
+4,10
+5,5

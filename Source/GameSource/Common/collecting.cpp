@@ -1,5 +1,6 @@
 #include "StdAfx.h"
 #include "collecting.h"
+#include "FLTable.h"
 
 CCollectingProperty::CCollectingProperty()
 {
@@ -47,71 +48,21 @@ DWORD CCollectingProperty::GetPremiumItem( void )
 }
 #endif
 
-BOOL CCollectingProperty::LoadScript( LPCTSTR szFile )
+// collecting.csv (settings) and collectingCooldown.csv (seconds to wait per refine level of the collector)
+BOOL CCollectingProperty::Load()
 {
-	CScript s;
-	if( s.Load( szFile ) == FALSE )
+	FLSettings kSettings;
+	if( kSettings.Load( "collecting.csv" ) == false )
+		return FALSE;
+	m_nMaxBattery	= kSettings.Int( "nMaxBattery", m_nMaxBattery );
+	kSettings.ReportUnused();
+
+	FLTable kCooldown;
+	if( kCooldown.Load( "collectingCooldown.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "seconds", FLColumn::INT } } ) == false )
+		return FALSE;
+	if( kCooldown.ToSeries( "level", "seconds", 0, m_anCool ) == false )
 		return FALSE;
 
-	s.GetToken();	// subject or FINISHED
-	while( s.tok != FINISHED )
-	{
-		if( s.Token == _T( "Cool" ) )
-		{
-			// Seconds
-			s.GetToken();	// {
-			int nCool	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				m_anCool.push_back( nCool );
-				nCool	= s.GetNumber();
-			}
-		}
-		else if( s.Token == _T( "Enchant" ) )
-		{
-			// 1 / 1000
-			s.GetToken();	// {
-			int nProb	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				m_anEnchant.push_back( nProb );
-				nProb	= s.GetNumber();
-			}
-		}
-		else if( s.Token == _T( "nMaxBattery" ) )
-		{
-			s.GetToken();	// =
-			m_nMaxBattery	= s.GetNumber();
-		}
-		else if( s.Token == _T( "Item" ) )
-		{
-			COLLECTING_ITEM item;
-			DWORD dwTotal	= 0;
-			s.GetToken();	// {
-			item.dwItemId	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				dwTotal		+= s.GetNumber();
-				item.dwProb	= dwTotal;
-				m_aItem.push_back( item );
-				item.dwItemId	= s.GetNumber();
-			}
-		}
-		s.GetToken();
-	}
-/*
-	FLTRACE_LOG( PROGRAM_NAME, _T( "cool" ) );
-	for( int i = 0; i < m_anCool.size(); i++ )
-	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "%d\t%d" ), i, m_anCool[i] );
-	}
-	FLTRACE_LOG( PROGRAM_NAME, _T( "enchant" ) );
-	for( i = 0; i < m_anEnchant.size(); i++ )
-	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "%d\t%d" ), i, m_anEnchant[i] );
-	}
-	FLTRACE_LOG( PROGRAM_NAME, _T( "max battery = %d" ), m_nMaxBattery );
-*/
 	return TRUE;
 }
 

@@ -6,6 +6,7 @@
 #include "spevent.h"
 #include <common/FLStdFile.h>
 #include "couple.h"
+#include "FLTable.h"
 #include "pet.h"			//sun: 9, 9th-10th pets
 #include "collecting.h"		//sun: 11, collecting system
 #include "SecretRoom.h"		//sun: 12, secret room
@@ -666,7 +667,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	CPetProperty::GetInstance()->LoadScript( "pet.script" );		//sun: 9, 9th-10th pets
 
 	//sun: 11, collecting system
-	CCollectingProperty::GetInstance()->LoadScript( "collecting.script" );
+	CCollectingProperty::GetInstance()->Load();
 	CAccessoryProperty::GetInstance()->LoadScript( "ItemData/accessory.script" );
 
 	m_aPropQuest.Optimize();
@@ -693,9 +694,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif // __WORLDSERVER
 
 #ifdef __WORLDSERVER
-	LoadServerScript( "Probability/AccessoryProbability.script" );
-	LoadServerScript( "Probability/CollectingProbability.script" );
-	LoadServerScript( "Probability/PetProbability.script" );
+	LoadServerProbability();
 #endif	// __WORLDSERVER
 
 #ifdef __EVENT_MONSTER
@@ -5264,121 +5263,115 @@ int CProject::GetExpUpItem( FLItemElem* pItemElem, int nOption )
 
 
 #ifdef __WORLDSERVER
-BOOL	CProject::LoadServerScript( const char* sFile )
+// Probability/*.csv: accessory upgrade, collector refine and items, pet level up and lifespan potion
+static BOOL AddCollectingItems( const char* szFile, std::vector<COLLECTING_ITEM>* ptr )
 {
-	CScript s;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), sFile );
-
-	if( s.Load( szFullPath ) == FALSE )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+	FLTable kTable;
+	if( kTable.Load( szFile, { { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "weight", FLColumn::UINT } } ) == false )
 		return FALSE;
+
+	// the weights are summed in file order
+	DWORD dwTotal	= 0;
+	for( const FLRow& kRow : kTable )
+	{
+		COLLECTING_ITEM item;
+		item.dwItemId	= kRow.Symbol( "item" );
+		dwTotal		+= kRow.UInt( "weight" );
+		item.dwProb	= dwTotal;
+		ptr->push_back( item );
+	}
+	return TRUE;
+}
+
+BOOL	CProject::LoadServerProbability()
+{
+	BOOL bResult	= TRUE;
+
+	// item awakening: probability of the upgrade from `level`, based on 1 / 10000
+	{
+		FLTable kTable;
+		std::vector< int > anProbability;
+		if( kTable.Load( "Probability/AccessoryUpgrade.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "probability", FLColumn::INT } } ) == false
+			|| kTable.ToSeries( "level", "probability", 0, anProbability ) == false )
+			bResult	= FALSE;
+		else
+		{
+			LPDWORD ptr	= CAccessoryProperty::GetInstance()->GetProbabilityPtr();
+			for( size_t i = 0; i < anProbability.size() && i < _MAX_ENCHANT_LEVEL_ACCESSORY; ++i )
+				ptr[i]	= anProbability[i];
+		}
 	}
 
-	s.GetToken();	// subject or FINISHED
-	while( s.tok != FINISHED )
+	// collector: refine probability, 1 / 1000
 	{
-		if( s.Token == _T( "Accessory_Probability" ) )	// item awakening
+		FLTable kTable;
+		std::vector< int > anProbability;
+		if( kTable.Load( "Probability/CollectingEnchant.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "probability", FLColumn::INT } } ) == false
+			|| kTable.ToSeries( "level", "probability", 0, anProbability ) == false )
+			bResult	= FALSE;
+		else
 		{
-			CAccessoryProperty* pProperty	= CAccessoryProperty::GetInstance();
-			LPDWORD ptr	= pProperty->GetProbabilityPtr();
-			int i	= 0;
-			s.GetToken();	// {
-			DWORD	dwProbability	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				ptr[i++]	= dwProbability;
-				dwProbability	= s.GetNumber();
-			}
+			std::vector<int>* ptr	= CCollectingProperty::GetInstance()->GetEnchantProbabilityPtr();
+			ptr->insert( ptr->end(), anProbability.begin(), anProbability.end() );
 		}
-		else if( s.Token == _T( "Collecting_Enchant" ) )
-		{
-			CCollectingProperty* pProperty	= CCollectingProperty::GetInstance();
-			std::vector<int>* ptr	= pProperty->GetEnchantProbabilityPtr();
-			// 1 / 1000
-			s.GetToken();	// {
-			int nProb	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				ptr->push_back( nProb );
-				nProb	= s.GetNumber();
-			}
-		}
-		else if( s.Token == _T( "Collecting_Item" ) )
-		{
-			CCollectingProperty* pProperty	= CCollectingProperty::GetInstance();
-			std::vector<COLLECTING_ITEM>* ptr	= pProperty->GetItemPtr();
-			COLLECTING_ITEM item;
-			DWORD dwTotal	= 0;
-			s.GetToken();	// {
-			item.dwItemId	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				dwTotal		+= s.GetNumber();
-				item.dwProb	= dwTotal;
-				ptr->push_back( item );
-				item.dwItemId	= s.GetNumber();
-			}
-		}
+	}
+
+	// collector: gathered items, weights out of 1000000000
+	if( AddCollectingItems( "Probability/CollectingItem.csv", CCollectingProperty::GetInstance()->GetItemPtr() ) == FALSE )
+		bResult	= FALSE;
 #ifdef BATTERY_PREMIUM
-		else if( s.Token == _T( "Collecting_PremiumItem" ) )
-		{
-			CCollectingProperty* pProperty	= CCollectingProperty::GetInstance();
-			std::vector<COLLECTING_ITEM>* ptr	= pProperty->GetPremiumItemPtr();
-			COLLECTING_ITEM item;
-			DWORD dwTotal	= 0;
-			s.GetToken();	// {
-			item.dwItemId	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				dwTotal		+= s.GetNumber();
-				item.dwProb	= dwTotal;
-				ptr->push_back( item );
-				item.dwItemId	= s.GetNumber();
-			}
-		}
+	if( AddCollectingItems( "Probability/CollectingPremiumItem.csv", CCollectingProperty::GetInstance()->GetPremiumItemPtr() ) == FALSE )
+		bResult	= FALSE;
 #endif
-		else if( s.Token == _T( "Pet_LevelupAvail" ) )
+
+	// pet: probability of each stat increase (p1 ... p9) by pet level 1 = D ... 5 = S
+	{
+		FLTable kTable;
+		if( kTable.Load( "Probability/PetLevelup.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "p1", FLColumn::INT }, { "p2", FLColumn::INT }, { "p3", FLColumn::INT },
+			{ "p4", FLColumn::INT }, { "p5", FLColumn::INT }, { "p6", FLColumn::INT }, { "p7", FLColumn::INT }, { "p8", FLColumn::INT }, { "p9", FLColumn::INT } } ) == false )
+			bResult	= FALSE;
+		else
 		{
+			static const char* const COLUMNS[ MAX_PET_AVAIL_LEVEL ] = { "p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9" };
 			CPetProperty* pProperty		= CPetProperty::GetInstance();
 			LPDWORD ptr1	= pProperty->GetLevelupAvailLevelProbabilityPtr();
 			LPBYTE ptr2		= pProperty->GetLevelupAvailLevelMaxPtr();
-			// 	10000	0	0	0	0	0	0	0	0
-			int	nLevel	= (int)PL_D;
-			s.GetToken();	// {{
-			DWORD	dwProbability	= s.GetNumber();
-			while( *s.token != '}' )
+			for( const FLRow& kRow : kTable )
 			{
-				ptr1[nLevel*MAX_PET_AVAIL_LEVEL]	= dwProbability;
+				const int nLevel	= kRow.Int( "level" );
+				if( nLevel < (int)PL_D || nLevel >= (int)PL_MAX )
+				{
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Probability/PetLevelup.csv row %d: level %d is not a pet level (1 ... %d) ]" ), (int)kRow.Index() + 1, nLevel, (int)PL_MAX - 1 );
+					bResult	= FALSE;
+					continue;
+				}
+				ptr1[nLevel*MAX_PET_AVAIL_LEVEL]	= kRow.Int( COLUMNS[ 0 ] );
 				for( BYTE i = 1; i < MAX_PET_AVAIL_LEVEL; i++ )
 				{
-					ptr1[nLevel*MAX_PET_AVAIL_LEVEL+i]	= s.GetNumber();
+					ptr1[nLevel*MAX_PET_AVAIL_LEVEL+i]	= kRow.Int( COLUMNS[ i ] );
 					if( ptr1[nLevel*MAX_PET_AVAIL_LEVEL+i] > 0 )
 						ptr2[nLevel]	= i;
 				}
-				nLevel++;
-				dwProbability	= s.GetNumber();
 			}
 		}
-		else if( s.Token == _T( "Pet_AddLifeProbability" ) )
-		{
-			CPetProperty* pProperty		= CPetProperty::GetInstance();
-			std::vector<WORD>* ptr	= pProperty->GetAddLifeProbabilityPtr();
-			// lifespan recovery potion probability	// when adding, extend so that the sum is 100
-			// 	50	// +1
-			s.GetToken();	// {
-			WORD wProbability	= static_cast< WORD >( s.GetNumber() );
-			while( *s.token != '}' )
-			{
-				ptr->push_back( wProbability );
-				wProbability	= static_cast< WORD >( s.GetNumber() );
-			}
-		}
-		s.GetToken();
 	}
-	return TRUE;
+
+	// pet: lifespan recovery potion, probability (%) of +1, +2 ...; extend so that the sum is 100
+	{
+		FLTable kTable;
+		std::vector< int > anProbability;
+		if( kTable.Load( "Probability/PetAddLife.csv", { { "plus", FLColumn::INT, FLColumn::UNIQUE }, { "probability", FLColumn::INT } } ) == false
+			|| kTable.ToSeries( "plus", "probability", 1, anProbability ) == false )
+			bResult	= FALSE;
+		else
+		{
+			std::vector<WORD>* ptr	= CPetProperty::GetInstance()->GetAddLifeProbabilityPtr();
+			for( size_t i = 0; i < anProbability.size(); ++i )
+				ptr->push_back( static_cast< WORD >( anProbability[i] ) );
+		}
+	}
+
+	return bResult;
 }
 #endif	// __WORLDSERVER
 

@@ -1,0 +1,23 @@
+// Accessory upgrade (refine) success probability, based on 1 / 10000
+// level = current refine level (0 is the upgrade 0 -> 1)
+level,probability
+0,10000
+1,10000
+2,6300
+3,4500
+4,3300
+5,2600
+6,2100
+7,1700
+8,1400
+9,1100
+10,900
+11,800
+12,600
+13,500
+14,400
+15,300
+16,200
+17,100
+18,70
+19,10

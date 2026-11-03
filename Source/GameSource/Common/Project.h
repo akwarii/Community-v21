@@ -1120,7 +1120,7 @@ public:
 	int		GetGuildMaxSeq( void )	{	return m_nMaxSequence;	}
 	BOOL		LoadGuideMaxSeq();
 
-	BOOL	LoadServerScript( const char* sFile );
+	BOOL	LoadServerProbability();
 #endif	// __WORLDSERVER
 
 #ifdef __CLIENT

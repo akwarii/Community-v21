@@ -1,0 +1,8 @@
+// Collector: seconds to wait between two gatherings, per refine level of the collector
+level,seconds
+0,105
+1,90
+2,75
+3,60
+4,45
+5,30
