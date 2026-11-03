@@ -1,0 +1,3 @@
+// Christmas style item event: how many items drop a day
+key,value
+DROPS_PER_DAY,4200

@@ -188,9 +188,9 @@ BOOL CRunObject::Init( void )
 		g_dpDBClient.SendRainbowRaceReqLoad();
 
 	g_dpDBClient.CalluspXXXMultiServer( g_uIdofMulti, NULL );
-	if( !CXMasEvent::GetInstance()->LoadScript( "Event/spevent.txt" ) )
+	if( !CXMasEvent::GetInstance()->LoadScript() )
 	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "can't read Event/spevent.txt" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "can't read Event/speventSettings.csv or speventHours.csv" ) );
 		return FALSE;
 	}
 	if( g_eLocal.GetState( EVE_SCHOOL ) )

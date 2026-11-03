@@ -15,7 +15,7 @@ class CXMasEvent : public CSPEvent
 public:
 	CXMasEvent();
 	virtual	~CXMasEvent();
-	BOOL	LoadScript( LPCTSTR lpFilename );
+	BOOL	LoadScript();
 	BOOL	IsTimeout( int nHour );
 	void	Skip( LONG lSkip );
 

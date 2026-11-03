@@ -4,10 +4,10 @@
 
 .DESCRIPTION
     Writes status.txt, logs.txt and errors.txt into -Out. Compare two runs with compare-errors.ps1.
-    Takes about 100 seconds. Stop any running Neuz / server process first (they lock Data\Resource\*.h).
+    Takes about 100 seconds. The world server gets -WorldWait seconds (default 40) to start: late loaders (Event/spevent tables, after the core server connection) need about 90. Stop any running Neuz / server process first (they lock Data\Resource\*.h).
     Build first with build.ps1 (it copies the binaries into Data\Program).
 #>
-param([Parameter(Mandatory)][string]$Out)
+param([Parameter(Mandatory)][string]$Out, [int]$WorldWait = 40)
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $program = Join-Path $root 'Data\Program'
@@ -21,7 +21,7 @@ $names = '1. Account.exe', '2. Certifier.exe', '3. Database.exe', '4. Core.exe',
 $procs = @(); $status = @()
 foreach ($n in $names) {
     $p = Start-Process -FilePath (Join-Path $program $n) -WorkingDirectory $program -PassThru
-    Start-Sleep -Seconds $(if ($n -like '7*') { 40 } else { 7 })
+    Start-Sleep -Seconds $(if ($n -like '7*') { $WorldWait } else { 7 })
     $p.Refresh()
     $status += ('{0,-18} exited={1}  title={2}' -f $n, $p.HasExited, $p.MainWindowTitle)
     $procs += $p

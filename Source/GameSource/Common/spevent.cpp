@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "FLTable.h"
 #include "spevent.h"
 #include "Script.h"
 #ifdef __WORLDSERVER
@@ -40,24 +41,39 @@ BOOL CXMasEvent::IsTimeout( int nHour )
 	return FALSE;
 }
 
-BOOL CXMasEvent::LoadScript( LPCTSTR lpFilename )
+BOOL CXMasEvent::LoadScript()
 {
-	CScript s;
-	if( s.Load( lpFilename ) == FALSE )
+	FLSettings kSettings;
+	if( kSettings.Load( "Event/speventSettings.csv" ) == false )
 		return FALSE;
+	const int nMax	= kSettings.Int( "DROPS_PER_DAY" );		// drop num a day
+	kSettings.ReportUnused();
+
+	FLTable kHours;
+	if( kHours.Load( "Event/speventHours.csv", { { "hour", FLColumn::INT, FLColumn::UNIQUE }, { "weight", FLColumn::INT } } ) == false )
+		return FALSE;
+	if( kHours.Size() != 24 )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Event/speventHours.csv: %d rows, expected 24 ]" ), (int)kHours.Size() );
+		return FALSE;
+	}
 
 	int an[24]	= { 0, };
 	int nTotal	= 0;
-
-	int nMax	= s.GetNumber();	// drop num a day
-
-	for( int i = 0; i < 24; i++ )
+	for( const FLRow& kRow : kHours )
 	{
-		an[i]	= s.GetNumber();
-		nTotal	+= an[i];
+		const int nHour	= kRow.Int( "hour" );
+		if( nHour < 0 || nHour >= 24 )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Event/speventHours.csv row %d: hour %d is outside 0 ... 23 ]" ), (int)kRow.Index() + 1, nHour );
+			return FALSE;
+		}
+		an[ nHour ]	= kRow.Int( "weight" );
+		nTotal		+= an[ nHour ];
 	}
 	for( int i = 0; i < 24; i++ )
 		m_adwInterval[i]	= (DWORD)( (float)MIN( 60 ) / ( nMax * (float)an[i] / (float)nTotal ) );
+
 
 	return TRUE;
 }
