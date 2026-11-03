@@ -98,6 +98,7 @@ private:
 	std::vector< FLColumn >					m_columns;
 	std::unordered_map< std::string, int >	m_index;
 	std::vector< std::vector< std::string > >	m_rows;		// per row: the declared columns in declared order
+	mutable std::unordered_map< std::string, int >	m_symbols;	// define symbols already resolved (the same few hundred names fill 14,000 rows)
 };
 
 // `key,value[,comment]` files: settings with typed getters and a default; keys nobody asked for are reported by ReportUnused().

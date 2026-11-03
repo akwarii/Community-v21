@@ -114,7 +114,7 @@ namespace
 	}
 
 	// a number, or a name of the define*.h headers
-	bool ParseSymbol( const std::string& str, const char* szPrefix, int& rValue )
+	bool ParseSymbol( const std::string& str, const char* szPrefix, int& rValue, std::unordered_map< std::string, int >* pCache = NULL )
 	{
 		long nNumber = 0;
 		if( ParseInt( str, nNumber ) )
@@ -125,14 +125,25 @@ namespace
 		if( szPrefix != NULL && str.compare( 0, strlen( szPrefix ), szPrefix ) != 0 )
 			return false;
 		int nValue = 0;
+		if( pCache != NULL )
+		{
+			std::unordered_map< std::string, int >::const_iterator it = pCache->find( str );
+			if( it != pCache->end() )
+			{
+				rValue = it->second;
+				return true;
+			}
+		}
 		if( CScript::LookupDefine( str.c_str(), nValue ) == FALSE )
 			return false;
+		if( pCache != NULL )
+			( *pCache )[ str ] = nValue;
 		rValue = nValue;
 		return true;
 	}
 
 	// message for a cell that does not match its column type, or NULL when it is fine
-	const char* Validate( const FLColumn& rColumn, const std::string& str )
+	const char* Validate( const FLColumn& rColumn, const std::string& str, std::unordered_map< std::string, int >& rSymbols )
 	{
 		long nLong = 0;
 		long long nLong64 = 0;
@@ -147,7 +158,7 @@ namespace
 			case FLColumn::UINT:	return ParseUInt( str, uLong ) ? NULL : "not an unsigned integer";
 			case FLColumn::FLOAT:	return ParseFloat( str, dDouble ) ? NULL : "not a number";
 			case FLColumn::BOOL:	return ParseBool( str, bBool ) ? NULL : "not TRUE/FALSE/1/0";
-			case FLColumn::SYMBOL:	return ParseSymbol( str, rColumn.prefix, nSymbol ) ? NULL : "unknown symbol (or wrong prefix)";
+			case FLColumn::SYMBOL:	return ParseSymbol( str, rColumn.prefix, nSymbol, &rSymbols ) ? NULL : "unknown symbol (or wrong prefix)";
 			default:				return NULL;
 		}
 	}
@@ -174,6 +185,7 @@ int FLTable::Find( const char* szColumn ) const
 
 bool FLTable::Load( const char* szFile, std::initializer_list< FLColumn > columns, bool bAllowExtraColumns )
 {
+	const DWORD dwBegin = ::GetTickCount();
 	m_strFile = szFile;
 	m_columns.assign( columns.begin(), columns.end() );
 	m_index.clear();
@@ -263,10 +275,16 @@ bool FLTable::Load( const char* szFile, std::initializer_list< FLColumn > column
 			{
 				if( fileColumn[ c ] < 0 )
 					continue;
-				cells[ c ] = Trim( row[ fileColumn[ c ] ].get< std::string >() );
-				if( IsUnset( cells[ c ] ) )
+				// look at the cell as a view first: most cells are empty or `=` and need no string at all
+				const csv::string_view sv = row[ fileColumn[ c ] ].get_sv();
+				size_t nFirst = 0;
+				size_t nLast = sv.size();
+				while( nFirst < nLast && ( sv[ nFirst ] == ' ' || sv[ nFirst ] == '\t' || sv[ nFirst ] == '\r' || sv[ nFirst ] == '\n' ) )
+					++nFirst;
+				while( nLast > nFirst && ( sv[ nLast - 1 ] == ' ' || sv[ nLast - 1 ] == '\t' || sv[ nLast - 1 ] == '\r' || sv[ nLast - 1 ] == '\n' ) )
+					--nLast;
+				if( nFirst == nLast || ( nLast - nFirst == 1 && sv[ nFirst ] == '=' ) )
 				{
-					cells[ c ].clear();
 					if( ( m_columns[ c ].flags & FLColumn::NOT_REQUIRED ) == 0 )
 					{
 						Report( nRow, m_columns[ c ].name, "required value is empty" );
@@ -274,7 +292,8 @@ bool FLTable::Load( const char* szFile, std::initializer_list< FLColumn > column
 					}
 					continue;
 				}
-				if( const char* szProblem = Validate( m_columns[ c ], cells[ c ] ) )
+				cells[ c ].assign( sv.data() + nFirst, nLast - nFirst );
+				if( const char* szProblem = Validate( m_columns[ c ], cells[ c ], m_symbols ) )
 				{
 					Report( nRow, m_columns[ c ].name, szProblem );
 					++nErrors;
@@ -304,6 +323,7 @@ bool FLTable::Load( const char* szFile, std::initializer_list< FLColumn > column
 		m_rows.clear();
 		return false;
 	}
+	FLINFO_LOG( PROGRAM_NAME, _T( "[ TABLE %s: %d rows in %u ms ]" ), szFile, (int)m_rows.size(), ::GetTickCount() - dwBegin );
 	return true;
 }
 
@@ -386,7 +406,7 @@ int FLRow::Symbol( const char* szColumn, int nDefault ) const
 {
 	const std::string* pCell = Cell( szColumn );
 	int nValue = 0;
-	return ( pCell != NULL && ParseSymbol( *pCell, NULL, nValue ) ) ? nValue : nDefault;
+	return ( pCell != NULL && ParseSymbol( *pCell, NULL, nValue, &m_pTable->m_symbols ) ) ? nValue : nDefault;
 }
 
 std::string FLRow::Text( const char* szColumn ) const
