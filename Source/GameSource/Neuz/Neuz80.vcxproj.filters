@@ -1423,9 +1423,6 @@
     <ClCompile Include="..\Common\ProjectCmn.cpp">
       <Filter>Source Files\Common\System\Struct</Filter>
     </ClCompile>
-    <ClCompile Include="..\Common\ProjectLux.cpp">
-      <Filter>Source Files\Common\System\Struct</Filter>
-    </ClCompile>
     <ClCompile Include="..\Common\HwOption.cpp">
       <Filter>Source Files\Common\System\Option Setting</Filter>
     </ClCompile>

@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 
 #include "FLLevelDropItem.h"
 
@@ -70,18 +71,15 @@ void FLLevelDropItem_Mng::load_DropLevelSpec()
 	//After items are loaded
 	const TCHAR szFileName[] = _T( "DropItem/propDropMonsterLevel.csv" );
 
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	CScript kScript;
-	if( kScript.Load( szFullPath ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( szFileName, { { "event", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "levelMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "levelMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "startDate", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "endDate", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "kind", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "kindProb", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "item", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "prob", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "quest", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFileName );
 		return;
 	}
 
 
-	if( kScript.tok == FINISHED )
+	if( kTable.Size() == 0 )
 		FLERROR_LOG( PROGRAM_NAME, _T( "ERROR FINISHIED" ) );
 
 
@@ -89,41 +87,37 @@ void FLLevelDropItem_Mng::load_DropLevelSpec()
 	int	nLastDropSet_Index	= -1;
 
 
-	for( int line = 0; kScript.tok != FINISHED; ++line )
+	for( const FLRow& kRow : kTable )
 	{
+		const int line	= static_cast< int >( kRow.Index() );
+
 		//1. preload
-		const DWORD dwCurrEventID	= static_cast< DWORD >(	kScript.GetNumber( TRUE ) );				// ( kScript.GetNumber( TRUE ) );//CScript::GetDefineNum( kScript.Token ) );//( kScript.GetNumber( TRUE ) );//( CScript::GetDefineNum( kScript.Token ) );	//( kScript.GetNumber( TRUE ) );
-		if( kScript.Token == "" )
-			continue;
+		const DWORD dwCurrEventID	= static_cast< DWORD >( kRow.Int( "event" ) );				// the old `-` and an empty cell are 0
 
-		const DWORD dwLevelMin	= static_cast< DWORD >(	kScript.GetNumber( TRUE ) );
-		const DWORD dwLevelMax	= static_cast< DWORD >(	kScript.GetNumber( TRUE ) );
+		const DWORD dwLevelMin	= static_cast< DWORD >( kRow.Int( "levelMin" ) );
+		const DWORD dwLevelMax	= static_cast< DWORD >( kRow.Int( "levelMax" ) );
 
-		kScript.GetToken( TRUE );
-		std::string strStartDate = kScript.Token.GetString();
+		std::string strStartDate = kRow.String( "startDate" );
 		strStartDate.append( _T( ":00" ) );
 		const FLTm kStartDate	= FLStringToFLTm( strStartDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMMSS );
 
-		kScript.GetToken( TRUE );
-		std::string strEndDate	= kScript.Token.GetString();
+		std::string strEndDate	= kRow.String( "endDate" );
 		strEndDate.append( _T( ":00" ) );
 		const FLTm kEndDate		= FLStringToFLTm( strEndDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMMSS );
 
 
-		kScript.GetToken( TRUE );
-		std::string strMainProbName = kScript.Token.GetString();
+		std::string strMainProbName = kRow.String( "kind" );
 		const FLDropSet::E_DROP_SET_KIND eSetKind = FLDropSet::StringToKindEnum( strMainProbName );
 
-		const DWORD dwMainProb	= static_cast< DWORD >( kScript.GetNumber( TRUE ) );
+		const DWORD dwMainProb	= static_cast< DWORD >( kRow.Int( "kindProb" ) );
 
-		kScript.GetToken( TRUE );
-		std::string strItemID = kScript.Token.GetString();
-		const DWORD dwItemID	= ::atoi( kScript.Token );	//const DWORD dwItemID	= CScript::GetDefineNum( kScript.Token );	//		const DWORD dwItemID	= static_cast< DWORD >( kScript.GetNumber( TRUE ) );	//CScript::GetDefineNum( kScript.Token ) )
+		std::string strItemID = kRow.String( "item" );
+		const DWORD dwItemID	= static_cast< DWORD >( kRow.Symbol( "item" ) );	// a define name; NONE (or a name that is no define) reads as 0 like the atoi of the old token
 
-		const DWORD dwProb		= static_cast< DWORD >( kScript.GetNumber( TRUE ) );
-		const int nItemCountMin	= kScript.GetNumber( TRUE );
-		const int nItemCountMax	= kScript.GetNumber( TRUE );
-		const int nQuestID		= kScript.GetNumber( TRUE );
+		const DWORD dwProb		= static_cast< DWORD >( kRow.Int( "prob" ) );
+		const int nItemCountMin	= kRow.Int( "countMin" );
+		const int nItemCountMax	= kRow.Int( "countMax" );
+		const int nQuestID		= kRow.Symbol( "quest" );
 
 
 		//2. insert
@@ -235,6 +229,7 @@ void FLLevelDropItem_Mng::load_DropLevelSpec()
 		}
 	}
 
+
 	FLINFO_LOG( PROGRAM_NAME, _T( "[ LOADED (%s) count(%u) ]" ), szFileName, m_mapDropSetMng.size() );
 }
 
@@ -276,33 +271,29 @@ void FLLevelDropItem_Mng::load_WeekFlagsSpec()
 	//After items are loaded
 	const TCHAR szFileName[] = _T( "DropItem/propDropMonsterLevelSetLang.csv" );
 
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	CScript kScript;
-	if( kScript.Load( szFullPath ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( szFileName, { { "event", FLColumn::INT }, { "lang", FLColumn::SYMBOL, FLColumn::REQUIRED, "LANG_" }, { "sun", FLColumn::INT }, { "mon", FLColumn::INT }, { "tue", FLColumn::INT }, { "wed", FLColumn::INT }, { "thu", FLColumn::INT }, { "fri", FLColumn::INT }, { "sat", FLColumn::INT } } ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFileName );
 		return;
 	}
 
-	if( kScript.tok == FINISHED )
+	if( kTable.Size() == 0 )
 		FLERROR_LOG( PROGRAM_NAME, _T( "ERROR FINISHIED" ) );
 
 	CTime t = CTime::GetCurrentTime();
-	for( int line = 0; kScript.tok != FINISHED; ++line )
+	for( const FLRow& kRow : kTable )
 	{
 		//1. preload
-		const DWORD dwEventID	= static_cast< DWORD >(	kScript.GetNumber( TRUE ) );
-		if( kScript.Token == "" )
-			continue;
+		const DWORD dwEventID	= static_cast< DWORD >( kRow.Int( "event" ) );
 
-		const int nLang			= kScript.GetNumber( TRUE );
+		const int nLang			= kRow.Symbol( "lang" );
 
+		static const char* s_aszDay[ WEEK_MAX ]	= { "sun", "mon", "tue", "wed", "thu", "fri", "sat" };
 		FLWeekFlags flags;
 		for( int i = 0; i < WEEK_MAX; ++i )
 		{
-			flags.arr[ i ]		= static_cast< bool >( kScript.GetNumber( TRUE ) != 0 );
+			flags.arr[ i ]		= static_cast< bool >( kRow.Int( s_aszDay[ i ] ) != 0 );
 		}
 
 		if( g_xFlyffConfig->GetMainLanguage() != nLang )
@@ -313,6 +304,7 @@ void FLLevelDropItem_Mng::load_WeekFlagsSpec()
 			FLERROR_LOG( PROGRAM_NAME, _T("[ DUPLICATE ID lang(%d) id(%u) ]"), nLang, dwEventID );
 		}
 	}
+
 
 	FLINFO_LOG( PROGRAM_NAME, _T( "[ LOADED (%s) count(%u) ]" ), szFileName, m_mapWeekFlags.size() );
 }

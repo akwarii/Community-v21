@@ -1,5 +1,6 @@
 
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 #include "FLFlyffPieceDailyPayment.h"
 #include "post.h"
 
@@ -51,7 +52,7 @@ void	FLFlyffPieceDailyPayment::Init()
 
 void	FLFlyffPieceDailyPayment::Load()
 {
-	const bool bRet = LoadScript( _T( "Event\\FlyffPieceDailyPaymentEvent.csv" ) )
+	const bool bRet = LoadScript( _T( "Event/FlyffPieceDailyPaymentEvent.csv" ) )
 					&& CheckDailySettingData();
 
 	if( bRet == true )
@@ -241,61 +242,53 @@ void	FLFlyffPieceDailyPayment::OnLogOut( const DWORD dwPlayerID )
 
 bool	FLFlyffPieceDailyPayment::LoadScript( const TCHAR* pszFileName )
 {
-	CScript kScanner;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );
-
-	if( kScanner.Load( szFullPath, FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( pszFileName, { { "index", FLColumn::INT }, { "start", FLColumn::STRING }, { "end", FLColumn::STRING }, { "lang", FLColumn::SYMBOL, FLColumn::REQUIRED, "LANG_" }, { "day", FLColumn::STRING }, { "minutes", FLColumn::INT }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "minCount", FLColumn::INT }, { "maxCount", FLColumn::INT }, { "bind", FLColumn::INT }, { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT }, { "minClass", FLColumn::STRING }, { "maxClass", FLColumn::STRING } } ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), pszFileName );
 		return false;
 	}
 
 	DWORD dwLine		= 0;
 	const int nMyLang	= g_xFlyffConfig->GetMainLanguage();
 
-	DWORD dwIndex		= kScanner.GetNumber( TRUE );																		// Index
-
-	while( kScanner.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
+		const DWORD dwIndex					= static_cast<DWORD>( kRow.Int( "index" ) );										// Index
+
 		++dwLine;
 
-		kScanner.GetToken( TRUE );
-		const std::string strStartDate		= kScanner.Token.GetString();
+		const std::string strStartDate		= kRow.String( "start" );
 		const FLTm tmStartDate				= FLStringToFLTm( strStartDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMM );		// Start date
 
-		kScanner.GetToken( TRUE );
-		const std::string strEndDate		= kScanner.Token.GetString();
+		const std::string strEndDate		= kRow.String( "end" );
 		const FLTm tmEndDate				= FLStringToFLTm( strEndDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMM );			// End date
 
-		const int	nLang					= kScanner.GetNumber( TRUE );													// Country setting
+		const int	nLang					= kRow.Symbol( "lang" );													// Country setting
 
-		kScanner.GetToken( TRUE );
-		std::string strDay					= kScanner.Token.GetString();
-		const int	nDay					= DayStringToDefine( strDay );													// Day of week
+		std::string strDay					= kRow.String( "day" );
+		const int	nDay					= DayStringToDefine( strDay );												// Day of week
 
-		const DWORD	dwMinute				= static_cast<DWORD>( kScanner.GetNumber( TRUE ) );								// Connection time (in minutes)
+		const DWORD	dwMinute				= static_cast<DWORD>( kRow.Int( "minutes" ) );								// Connection time (in minutes)
 
-		const DWORD dwItemID				= static_cast<DWORD>( kScanner.GetNumber( TRUE ) );								// Item ID
+		const DWORD dwItemID				= static_cast<DWORD>( kRow.Symbol( "item" ) );								// Item ID
 
-		const int	nMinQuantity			= kScanner.GetNumber( TRUE );													// Minimum give count
+		const int	nMinQuantity			= kRow.Int( "minCount" );												// Minimum give count
 
-		const int	nMaxQuantity			= kScanner.GetNumber( TRUE );													// Maximum give count
+		const int	nMaxQuantity			= kRow.Int( "maxCount" );												// Maximum give count
 
-		const bool	bBind					= kScanner.GetNumber( TRUE ) != 0 ? true : false;								// Whether bound
+		const bool	bBind					= kRow.Int( "bind" ) != 0 ? true : false;								// Whether bound
 
-		const int	nMinLevel				= kScanner.GetNumber( TRUE );													// Minimum give level
+		const int	nMinLevel				= kRow.Int( "minLevel" );												// Minimum give level
 
-		const int	nMaxLevel				= kScanner.GetNumber( TRUE );													// Maximum give level
+		const int	nMaxLevel				= kRow.Int( "maxLevel" );												// Maximum give level
 
-		kScanner.GetToken( TRUE );
-		std::string strMinPlayerGrade		= kScanner.Token.GetString();
-		const DWORD dwMinGrade				= PlayerGradeStringToDefine( strMinPlayerGrade );								// Minimum give class
+		std::string strMinPlayerGrade		= kRow.String( "minClass" );
+		const DWORD dwMinGrade				= PlayerGradeStringToDefine( strMinPlayerGrade );						// Minimum give class
 
-		kScanner.GetToken( TRUE );
-		std::string strMaxPlayerGrade		= kScanner.Token.GetString();
-		const DWORD dwMaxGrade				= PlayerGradeStringToDefine( strMaxPlayerGrade );								// Maximum give class
+		std::string strMaxPlayerGrade		= kRow.String( "maxClass" );
+		const DWORD dwMaxGrade				= PlayerGradeStringToDefine( strMaxPlayerGrade );						// Maximum give class
+
 
 		// Insert only the matching country setting
 		if( nMyLang == nLang )
@@ -343,8 +336,6 @@ bool	FLFlyffPieceDailyPayment::LoadScript( const TCHAR* pszFileName )
 				return false;
 			}
 		}
-
-		dwIndex = kScanner.GetNumber( TRUE );			// Index
 	}
 
 	return dwLine > 0 ? true : false;

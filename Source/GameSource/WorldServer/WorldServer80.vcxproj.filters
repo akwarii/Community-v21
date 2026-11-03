@@ -651,9 +651,6 @@
     <ClCompile Include="..\Common\ProjectCmn.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Common\ProjectLux.cpp">
-      <Filter>Neuz Common Files\Common Files</Filter>
-    </ClCompile>
     <ClCompile Include="..\Common\Quiz.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>

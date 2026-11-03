@@ -1,5 +1,6 @@
 
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 #include "FLMadrigalGift.h"
 #include "../CommonDefine/Packet/FLPacketMadrigalGift.h"
 
@@ -64,14 +65,10 @@ bool	FLMadrigalGift::LoadScript()
 
 bool	FLMadrigalGift::LoadRewardItemScript( const TCHAR* pszFileName )
 {
-	CScript kScanner;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );
-
-	if( kScanner.Load( szFullPath, FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( pszFileName, { { "table", FLColumn::INT }, { "grade", FLColumn::STRING }, { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob", FLColumn::INT }, { "minCount", FLColumn::INT }, { "maxCount", FLColumn::INT } } ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), pszFileName );
 		return false;
 	}
 
@@ -79,17 +76,17 @@ bool	FLMadrigalGift::LoadRewardItemScript( const TCHAR* pszFileName )
 
 	DWORD dwLine = 0;
 
-	DWORD dwIndex = static_cast<DWORD>( kScanner.GetNumber( TRUE ) );
-
-	while( kScanner.tok != FINISHED )
+	for( size_t nRow = 0; nRow < kTable.Size(); ++nRow )
 	{
+		const FLRow kRow = kTable.Row( nRow );
+		DWORD dwIndex = static_cast<DWORD>( kRow.Int( "table" ) );
+
 		++dwLine;
 
-		kScanner.GetToken( TRUE );
-		std::string strPlayerGrade	= kScanner.Token.GetString();
+		std::string strPlayerGrade	= kRow.String( "grade" );
 		const DWORD dwGrade			= PlayerGradeStringToDefine( strPlayerGrade );
-		const int	nMinLevel		= kScanner.GetNumber( TRUE );
-		const int	nMaxLevel		= kScanner.GetNumber( TRUE );
+		const int	nMinLevel		= kRow.Int( "minLevel" );
+		const int	nMaxLevel		= kRow.Int( "maxLevel" );
 
 		nsMadrigalGift::T_GIFT_PLAYER_DATA	kPlayerData( dwGrade, nMinLevel, nMaxLevel );
 
@@ -118,10 +115,11 @@ bool	FLMadrigalGift::LoadRewardItemScript( const TCHAR* pszFileName )
 
 		nsMadrigalGift::T_GIFT_ITEM_DATA		kItemData;
 
-		kItemData.dwItemID			= static_cast<DWORD>( kScanner.GetNumber( TRUE ) );
-		kItemData.dwRewardProb		= static_cast<DWORD>( kScanner.GetNumber( TRUE ) );
-		kItemData.dwMinQuantity		= static_cast<DWORD>( kScanner.GetNumber( TRUE ) );
-		kItemData.dwMaxQuantity		= static_cast<DWORD>( kScanner.GetNumber( TRUE ) );
+		kItemData.dwItemID			= static_cast<DWORD>( kRow.Symbol( "item" ) );
+		kItemData.dwRewardProb		= static_cast<DWORD>( kRow.Int( "prob" ) );
+		kItemData.dwMinQuantity		= static_cast<DWORD>( kRow.Int( "minCount" ) );
+		kItemData.dwMaxQuantity		= static_cast<DWORD>( kRow.Int( "maxCount" ) );
+
 
 		const PT_ITEM_SPEC pItemProp	= g_xSpecManager->GetSpecItem( kItemData.dwItemID );
 		if( pItemProp == NULL )
@@ -171,7 +169,7 @@ bool	FLMadrigalGift::LoadRewardItemScript( const TCHAR* pszFileName )
 			return false;
 		}
 
-		dwIndex = static_cast<DWORD>( kScanner.GetNumber( TRUE ) );
+		dwIndex = ( nRow + 1 < kTable.Size() ) ? static_cast<DWORD>( kTable.Row( nRow + 1 ).Int( "table" ) ) : 0;		// the id of the next row, 0 after the last
 		if( dwIndex > 0 && kItemData.dwRewardProb != nsMadrigalGift::MAX_REWARD_PROB )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "[ ITEM PROB SUM IS NOT MAX VALUE. Line(%d), ItemID(%d), SumProb(%d), MaxProb(%d) ]" )

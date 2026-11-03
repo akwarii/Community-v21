@@ -1,6 +1,7 @@
 
 #include "StdAfx.h"
 #include "WndField2.h"
+#include "FLTable.h"
 #include "party.h"
 
 #include "WndRegVend.h"
@@ -5727,8 +5728,9 @@ void CWndCM_Sub1List::OnPage( BOOL bOn  )
 
 BOOL CWndCM_Sub1List::ReadTreeFile( const char* szFileName )
 {
-	CScript script;
-	if( FALSE == script.Load( _T( szFileName ) ) )
+	FLTable kTable;
+	if( kTable.Load( szFileName, { { "id", FLColumn::UINT, FLColumn::UNIQUE }, { "parent", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "title", FLColumn::STRING },
+		{ "type1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "TYPE1_" }, { "type2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "TYPE2_" } } ) == false )
 		return FALSE;
 
 	if( !m_mapTreeData.empty( ) )
@@ -5743,60 +5745,22 @@ BOOL CWndCM_Sub1List::ReadTreeFile( const char* szFileName )
 	pRootData->_strTitle = prj.GetText( TID_DIAG_0063 ); //All
 	m_mapTreeData.insert( mapTreeDataContainer::value_type( pRootData->_dwKey, pRootData ) );
 
-	DWORD dwKey = script.GetNumber(); // ID;
-
-	while( script.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
-		//Data to be read and filled
+		//Data to fill from the row
 		TREEDATA* pData = new TREEDATA;
-		pData->_dwKey = dwKey; // ID;
+		pData->_dwKey = kRow.UInt( "id" ); // ID;
 		FLASSERT( pData->_dwKey != 0 );
 
-		script.GetToken();	// {
+		if( kRow.IsSet( "parent" ) )
+			pData->_dwParentKey = kRow.UInt( "parent" );
 
-		int nBlock = 1;
+		std::map<std::string, std::string>::const_iterator itText = CScript::m_mapString.find( kRow.String( "title" ) );
+		if( itText != CScript::m_mapString.end() )
+			pData->_strTitle = CString( itText->second.c_str() );
 
-		while( nBlock > 0 && script.tok != FINISHED )
-		{
-			script.GetToken();
-			if( script.Token == _T( "{" ) )
-			{
-				++nBlock;
-			}
-			else if( script.Token == _T( "}" ) )
-			{
-				--nBlock;
-			}
-			else if( script.Token == _T( "parent" ) )
-			{
-				script.GetToken(); // (
-				pData->_dwParentKey = script.GetNumber( );
-				script.GetToken(); // )
-				script.GetToken(); // ;
-			}
-			else if( script.Token == _T( "title" ) )
-			{
-				script.GetToken(); // (
-				CString strTemp = prj.GetLangScript( script );
-				BOOL bOK = script.GetStringByStringKey( std::string( strTemp.GetString() ), strTemp );
-				if( bOK )
-					pData->_strTitle = strTemp;
-			}
-			else if( script.Token == _T( "type1" ) )
-			{
-				script.GetToken(); // (
-				pData->_dwType[0] = script.GetNumber( );
-				script.GetToken(); // )
-				script.GetToken(); // ;
-			}
-			else if( script.Token == _T( "type2" ) )
-			{
-				script.GetToken(); // (
-				pData->_dwType[1] = script.GetNumber( );
-				script.GetToken(); // )
-				script.GetToken(); // ;
-			}
-		}
+		pData->_dwType[0] = kRow.Symbol( "type1" );
+		pData->_dwType[1] = kRow.Symbol( "type2" );
 
 		//ok One data is done
 		std::pair< mapTreeDataIter, bool > rst = m_mapTreeData.insert( mapTreeDataContainer::value_type( pData->_dwKey, pData ) );
@@ -5806,9 +5770,8 @@ BOOL CWndCM_Sub1List::ReadTreeFile( const char* szFileName )
 			FLASSERT( 0 );
 			SAFE_DELETE( pData );
 		}
-
-		dwKey = script.GetNumber(); // ID;
 	}
+
 
 	return TRUE;
 }
@@ -5826,7 +5789,7 @@ void CWndCM_Sub1List::MakeTreeItem( )
 	pWndTree->DeleteAllItems( );
 
 	//Read script fist!!
-	BOOL bReadOK = ReadTreeFile( "ItemData/propMediation.script" );
+	BOOL bReadOK = ReadTreeFile( "ItemData/propMediation.csv" );
 	if( FALSE == bReadOK )
 	{
 		FLERROR_LOG( PROGRAM_NAME, "Read error" );

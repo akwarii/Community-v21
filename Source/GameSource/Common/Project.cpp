@@ -611,7 +611,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 
 	LoadMotionProp( "Character/propMotion.csv" );
-	LoadPropMoverEx( "Mover/propMoverEx.script" );
+	LoadPropMoverEx( "Mover/propMoverEx.csv" );
 	LoadJobItem();
 	LoadEtc();
 
@@ -629,17 +629,17 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
 		LoadDropEvent( "DropItem/propDropEvent.script" );
 
-	LoadGiftbox( "ItemData/propGiftbox.script" );
-	LoadPackItem( "ItemData/propPackItem.script" );
+	LoadGiftbox( "ItemData/propGiftbox.csv" );
+	LoadPackItem( "ItemData/propPackItem.csv" );
 
 	LoadScriptDiePenalty( "Character/DiePenalty.csv" );	//sun: 8,
 
 #endif // __WORLDSERVER
 
 	LoadScriptPK( "Character/PKSetting.csv" );			//sun: 8, // __S8_PK
-	LoadPiercingAvail( "ItemData/PiercingAvail.script" );
-	LoadPiercingAvail( "ItemData/SetItem.script" );
-	LoadPiercingAvail( "ItemData/RandomOptItem.script" );
+	LoadPiercingAvail( "ItemData/PiercingAvail.csv" );
+	LoadSetItem( "ItemData/SetItem.toml" );
+	LoadRandomOptItem( "ItemData/RandomOptItem.toml" );
 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	Load_GemAbility();
@@ -647,12 +647,12 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 #ifdef __EVENT_0117
 #ifdef __WORLDSERVER
-	CEventGeneric::GetInstance()->LoadScript( "Event/propEvent.script" );
+	CEventGeneric::GetInstance()->LoadScript( "Event/propEvent.toml" );
 #endif	// __WORLDSERVER
 #endif	// __EVENT_0117
 
 #ifdef __CLIENT	// load on client only
-	CEventGeneric::GetInstance()->LoadScript( "Event/propEvent.script" );
+	CEventGeneric::GetInstance()->LoadScript( "Event/propEvent.toml" );
 	LoadFilter( GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_FILTER ) );
 #endif	// __CLIENT
 
@@ -667,7 +667,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 	//sun: 11, collecting system
 	CCollectingProperty::GetInstance()->Load();
-	CAccessoryProperty::GetInstance()->LoadScript( "ItemData/accessory.script" );
+	CAccessoryProperty::GetInstance()->LoadScript( "ItemData/accessory.toml" );
 
 	m_aPropQuest.Optimize();
 
@@ -2563,62 +2563,74 @@ const DWORD	dwDefault	= (DWORD)0xFFFFFFFF;
 // must be done after loading SkillData/propSkill.csv.
 BOOL CProject::LoadPropAddSkill( LPCTSTR lpszFileName )
 {
-	CScript script;
-	if( script.Load( lpszFileName ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, {
+		{ "dwID", FLColumn::SYMBOL }, { "dwSkillPropID", FLColumn::SYMBOL }, { "dwSkillLvl", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAbilityMin", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwAbilityMax", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAbilityMinPVP", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAbilityMaxPVP", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAttackSpeed", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwDmgShift", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwProbability", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwProbabilityPVP", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwTaunt", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwDestParam1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDestParam2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAdjParamVal1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAdjParamVal2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwChgParamVal1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwChgParamVal2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "destData1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "destData2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "destData3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwActiveSkill", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwActiveSkillRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwActiveSkillRatePVP", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "nReqMp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nReqFp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwCooldown", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwCastingTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwSkillRange", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwCircleTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwPainTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "nSkillCount", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillExp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwExp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwComboSkillTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 
+	// an unset cell (`=`) is NULL_ID: the PvP columns and the cooldown test for it below
+	const int nUnset	= static_cast<int>( dwDefault );
+
 	AddSkillProp pAddSkillProp;
-	int i = script.GetNumber( TRUE ); // id
-	while ( script.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
+		const int i = kRow.Symbol( "dwID" );
 		if( i == 0 )			// without this, even blanks at the end of the file were read one after another
 			break;
 
 		pAddSkillProp.dwID = i;
-		pAddSkillProp.dwSkillPropID = script.GetNumber( TRUE );
-		pAddSkillProp.dwSkillLvl = script.GetNumber( TRUE );
-		pAddSkillProp.dwAbilityMin = script.GetNumber( TRUE );
-		pAddSkillProp.dwAbilityMax = script.GetNumber( TRUE );
+		pAddSkillProp.dwSkillPropID = static_cast<DWORD>( kRow.Symbol( "dwSkillPropID", nUnset ) );
+		pAddSkillProp.dwSkillLvl = static_cast<DWORD>( kRow.Symbol( "dwSkillLvl", nUnset ) );
+		pAddSkillProp.dwAbilityMin = static_cast<DWORD>( kRow.Symbol( "dwAbilityMin", nUnset ) );
+		pAddSkillProp.dwAbilityMax = static_cast<DWORD>( kRow.Symbol( "dwAbilityMax", nUnset ) );
 
-		pAddSkillProp.dwAbilityMinPVP	= script.GetNumber( TRUE );		// PvP effect minimum
-		pAddSkillProp.dwAbilityMaxPVP	= script.GetNumber( TRUE );		// PvP effect maximum
+		pAddSkillProp.dwAbilityMinPVP	= static_cast<DWORD>( kRow.Symbol( "dwAbilityMinPVP", nUnset ) );		// PvP effect minimum
+		pAddSkillProp.dwAbilityMaxPVP	= static_cast<DWORD>( kRow.Symbol( "dwAbilityMaxPVP", nUnset ) );		// PvP effect maximum
 
-		pAddSkillProp.dwAttackSpeed_ = script.GetNumber( TRUE );
-		pAddSkillProp.dwDmgShift = script.GetNumber( TRUE );
-		pAddSkillProp.dwProbability = script.GetNumber( TRUE );
+		pAddSkillProp.dwAttackSpeed_ = static_cast<DWORD>( kRow.Symbol( "dwAttackSpeed", nUnset ) );
+		pAddSkillProp.dwDmgShift = static_cast<DWORD>( kRow.Symbol( "dwDmgShift", nUnset ) );
+		pAddSkillProp.dwProbability = static_cast<DWORD>( kRow.Symbol( "dwProbability", nUnset ) );
 
-		pAddSkillProp.dwProbabilityPVP	= script.GetNumber( TRUE );
+		pAddSkillProp.dwProbabilityPVP	= static_cast<DWORD>( kRow.Symbol( "dwProbabilityPVP", nUnset ) );
 
-		pAddSkillProp.dwTaunt_ = script.GetNumber( TRUE );
-		pAddSkillProp.dwDestParam[0] = script.GetNumber( TRUE );
-		pAddSkillProp.dwDestParam[1] = script.GetNumber( TRUE );
-		pAddSkillProp.dwAdjParamVal[0] = script.GetNumber( TRUE );
-		pAddSkillProp.dwAdjParamVal[1] = script.GetNumber( TRUE );
-		pAddSkillProp.dwChgParamVal[0] = script.GetNumber( TRUE );
-		pAddSkillProp.dwChgParamVal[1] = script.GetNumber( TRUE );
-		pAddSkillProp.arrAddSkillDestNumData1[0] = script.GetNumber( TRUE );
-		pAddSkillProp.arrAddSkillDestNumData1[1] = script.GetNumber( TRUE );
-		pAddSkillProp.arrAddSkillDestNumData1[2] = script.GetNumber( TRUE );
-		pAddSkillProp.dwActiveSkill = script.GetNumber( TRUE );
-		pAddSkillProp.dwActiveSkillRate = script.GetNumber( TRUE );
+		pAddSkillProp.dwTaunt_ = static_cast<DWORD>( kRow.Symbol( "dwTaunt", nUnset ) );
+		pAddSkillProp.dwDestParam[0] = static_cast<DWORD>( kRow.Symbol( "dwDestParam1", nUnset ) );
+		pAddSkillProp.dwDestParam[1] = static_cast<DWORD>( kRow.Symbol( "dwDestParam2", nUnset ) );
+		pAddSkillProp.dwAdjParamVal[0] = static_cast<DWORD>( kRow.Symbol( "dwAdjParamVal1", nUnset ) );
+		pAddSkillProp.dwAdjParamVal[1] = static_cast<DWORD>( kRow.Symbol( "dwAdjParamVal2", nUnset ) );
+		pAddSkillProp.dwChgParamVal[0] = static_cast<DWORD>( kRow.Symbol( "dwChgParamVal1", nUnset ) );
+		pAddSkillProp.dwChgParamVal[1] = static_cast<DWORD>( kRow.Symbol( "dwChgParamVal2", nUnset ) );
+		pAddSkillProp.arrAddSkillDestNumData1[0] = kRow.Symbol( "destData1", nUnset );
+		pAddSkillProp.arrAddSkillDestNumData1[1] = kRow.Symbol( "destData2", nUnset );
+		pAddSkillProp.arrAddSkillDestNumData1[2] = kRow.Symbol( "destData3", nUnset );
+		pAddSkillProp.dwActiveSkill = static_cast<DWORD>( kRow.Symbol( "dwActiveSkill", nUnset ) );
+		pAddSkillProp.dwActiveSkillRate = static_cast<DWORD>( kRow.Symbol( "dwActiveSkillRate", nUnset ) );
 
-		pAddSkillProp.dwActiveSkillRatePVP	= script.GetNumber( TRUE );
+		pAddSkillProp.dwActiveSkillRatePVP	= static_cast<DWORD>( kRow.Symbol( "dwActiveSkillRatePVP", nUnset ) );
 
-		pAddSkillProp.nReqMp = script.GetNumber( TRUE );
-		pAddSkillProp.nReqFp = script.GetNumber( TRUE );
+		pAddSkillProp.nReqMp = kRow.Symbol( "nReqMp", nUnset );
+		pAddSkillProp.nReqFp = kRow.Symbol( "nReqFp", nUnset );
 
-		pAddSkillProp.dwCooldown		= script.GetNumber( TRUE );
-		pAddSkillProp.dwCastingTime	= script.GetNumber( TRUE );
+		pAddSkillProp.dwCooldown		= static_cast<DWORD>( kRow.Symbol( "dwCooldown", nUnset ) );
+		pAddSkillProp.dwCastingTime	= static_cast<DWORD>( kRow.Symbol( "dwCastingTime", nUnset ) );
 
-		pAddSkillProp.dwSkillRange = script.GetNumber( TRUE );
-		pAddSkillProp.dwCircleTime = script.GetNumber( TRUE );
-		pAddSkillProp.dwPainTime  = script.GetNumber( TRUE );
-		pAddSkillProp.dwSkillTime = script.GetNumber( TRUE );
-		pAddSkillProp.nSkillCount = script.GetNumber( TRUE );
-		pAddSkillProp.dwSkillExp_ = script.GetNumber( TRUE );
+		pAddSkillProp.dwSkillRange = static_cast<DWORD>( kRow.Symbol( "dwSkillRange", nUnset ) );
+		pAddSkillProp.dwCircleTime = static_cast<DWORD>( kRow.Symbol( "dwCircleTime", nUnset ) );
+		pAddSkillProp.dwPainTime  = static_cast<DWORD>( kRow.Symbol( "dwPainTime", nUnset ) );
+		pAddSkillProp.dwSkillTime = static_cast<DWORD>( kRow.Symbol( "dwSkillTime", nUnset ) );
+		pAddSkillProp.nSkillCount = kRow.Symbol( "nSkillCount", nUnset );
+		pAddSkillProp.dwSkillExp_ = static_cast<DWORD>( kRow.Symbol( "dwSkillExp", nUnset ) );
 
-		pAddSkillProp.dwExp__ = script.GetNumber( TRUE );
-		pAddSkillProp.dwComboSkillTime_ = script.GetNumber( TRUE );
+		pAddSkillProp.dwExp__ = static_cast<DWORD>( kRow.Symbol( "dwExp", nUnset ) );
+		pAddSkillProp.dwComboSkillTime_ = static_cast<DWORD>( kRow.Symbol( "dwComboSkillTime", nUnset ) );
 
 		//////////////////////////////////////////////////////////////////////////
 		if( pAddSkillProp.dwAbilityMinPVP == dwDefault )
@@ -2647,678 +2659,491 @@ BOOL CProject::LoadPropAddSkill( LPCTSTR lpszFileName )
 		//////////////////////////////////////////////////////////////////////////
 
 		m_aPropAddSkill.SetAt( i, &pAddSkillProp );
-
-		i = script.GetNumber( TRUE );
 	}
 
 	m_aPropAddSkill.Optimize();
 	return TRUE;
 }
 
+// Mover/propMoverEx.csv has a row per monster; <name>Helper.csv, Summon and Drop list what a monster calls, summons and drops.
 BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 {
-	CScript script;
-
-	if(script.Load(szFileName)==FALSE)
-		return FALSE;
-	CString string;
-	int nVal = script.GetNumber(); // Mover Id
-
-	do
+	const std::string strFileName	= szFileName;
+	if( strFileName.size() < 5 || strFileName.compare( strFileName.size() - 4, 4, ".csv" ) != 0 )
 	{
-		MoverProp* pProp = GetMoverProp( nVal );
-		if(pProp == NULL)
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ LoadPropMoverEx: %s is not a .csv file ]" ), szFileName );
+		return FALSE;
+	}
+
+	FLTable kTable;
+	if( kTable.Load( szFileName, { { "id", FLColumn::SYMBOL, FLColumn::UNIQUE, "MI_" }, { "attack_first_range", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_move_delay", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "runaway_delay", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "evasion_hp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "evasion_sec", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "runaway_hp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "change_target_rand", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item_near", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item_far", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item_sec", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "magic_reflection", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "immortality", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "blow", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "scan_job", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "scan_quest", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "scan_item", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "scan_chao", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "melee_attack", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "level_cond", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "hp_cond", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_cond", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_me", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_how", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_mp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_who", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "range_attack", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "range_keep", FLColumn::BOOL, FLColumn::NOT_REQUIRED }, { "summon_prob", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "summon_num", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "summon_id", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "helper_freq", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "helper_range_mul", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "helper_who", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "berserk_hp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "berserk_dmg_mul", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "loot", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "loot_prob", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "drop_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "drop_ownership_off", FLColumn::BOOL, FLColumn::NOT_REQUIRED }, { "level_drop_penalty_off", FLColumn::BOOL, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+
+	for( const FLRow& kRow : kTable )
+	{
+		MoverProp* pProp	= GetMoverProp( kRow.Symbol( "id" ) );
+		if( pProp == NULL )
 		{
-			FLTRACE_LOG( PROGRAM_NAME, _T( "Base property %s that must exist in MoverAddProp is missing. %s" ), script.Token.GetString() );
-			continue;
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: the monster %s is not in propMover.csv ]" ), szFileName, (int)kRow.Index() + 1, kRow.String( "id" ).c_str() );
+			return FALSE;
 		}
 
-		// initialization
-		pProp->m_nEvasionHP        = 0;
-		pProp->m_nEvasionSec       = 0;
-		pProp->m_nRunawayHP        = -1;
-		pProp->m_nCallHP           = -1;
-		pProp->m_nCallHelperMax    = 0;
-		ZeroMemory( pProp->m_nCallHelperIdx  , sizeof( pProp->m_nCallHelperIdx   ) );
-		ZeroMemory( pProp->m_nCallHelperNum  , sizeof( pProp->m_nCallHelperNum   ) );
+		pProp->m_nCallHP	= -1;
+		pProp->m_nCallHelperMax	= 0;
+		ZeroMemory( pProp->m_nCallHelperIdx, sizeof( pProp->m_nCallHelperIdx ) );
+		ZeroMemory( pProp->m_nCallHelperNum, sizeof( pProp->m_nCallHelperNum ) );
 		ZeroMemory( pProp->m_bCallHelperParty, sizeof( pProp->m_bCallHelperParty ) );
+		pProp->m_bPartyAttack	= 0;
 
-		pProp->m_nChangeTargetRand = 10;
-		pProp->m_dwAttackMoveDelay = 0;
-		pProp->m_bPartyAttack      = 0;
-		pProp->m_dwRunawayDelay    = SEC( 1 );
-		pProp->m_nAttackFirstRange = 10;
+		pProp->m_nAttackFirstRange	= static_cast< short >( kRow.Symbol( "attack_first_range", 10 ) );
+		pProp->m_dwAttackMoveDelay	= static_cast< short >( kRow.Symbol( "attack_move_delay", 0 ) );
+		pProp->m_dwRunawayDelay	= static_cast< short >( kRow.Symbol( "runaway_delay", SEC( 1 ) ) );
+		pProp->m_nEvasionHP	= static_cast< short >( kRow.Symbol( "evasion_hp", 0 ) );
+		pProp->m_nEvasionSec	= static_cast< short >( kRow.Symbol( "evasion_sec", 0 ) );
+		pProp->m_nRunawayHP	= static_cast< short >( kRow.Symbol( "runaway_hp", -1 ) );
+		pProp->m_nChangeTargetRand	= static_cast< short >( kRow.Symbol( "change_target_rand", 10 ) );
+		if( kRow.IsSet( "attack_item_near" ) )
+			pProp->m_nAttackItemNear	= static_cast< short >( kRow.Symbol( "attack_item_near" ) );
+		if( kRow.IsSet( "attack_item_far" ) )
+			pProp->m_nAttackItemFar	= static_cast< short >( kRow.Symbol( "attack_item_far" ) );
+		if( kRow.IsSet( "attack_item1" ) )
+			pProp->m_nAttackItem1	= static_cast< short >( kRow.Symbol( "attack_item1" ) );
+		if( kRow.IsSet( "attack_item2" ) )
+			pProp->m_nAttackItem2	= static_cast< short >( kRow.Symbol( "attack_item2" ) );
+		if( kRow.IsSet( "attack_item3" ) )
+			pProp->m_nAttackItem3	= static_cast< short >( kRow.Symbol( "attack_item3" ) );
+		if( kRow.IsSet( "attack_item4" ) )
+			pProp->m_nAttackItem4	= static_cast< short >( kRow.Symbol( "attack_item4" ) );
+		if( kRow.IsSet( "attack_item_sec" ) )
+			pProp->m_nAttackItemSec	= static_cast< short >( kRow.Symbol( "attack_item_sec" ) );
+		if( kRow.IsSet( "magic_reflection" ) )
+			pProp->m_nMagicReflection	= static_cast< short >( kRow.Symbol( "magic_reflection" ) );
+		if( kRow.IsSet( "immortality" ) )
+			pProp->m_nImmortality	= static_cast< short >( kRow.Symbol( "immortality" ) );
+		if( kRow.IsSet( "blow" ) )
+			pProp->m_bBlow	= static_cast< BOOL >( kRow.Symbol( "blow" ) );
+		if( kRow.IsSet( "scan_job" ) )
+			pProp->m_nScanJob	= static_cast< int >( kRow.Symbol( "scan_job" ) );
+		if( kRow.IsSet( "scan_quest" ) )
+			pProp->m_dwScanQuestId	= static_cast< DWORD >( kRow.Symbol( "scan_quest" ) );
+		if( kRow.IsSet( "scan_item" ) )
+			pProp->m_dwScanItemIdx	= static_cast< DWORD >( kRow.Symbol( "scan_item" ) );
+		if( kRow.IsSet( "scan_chao" ) )
+			pProp->m_nScanChao	= static_cast< int >( kRow.Symbol( "scan_chao" ) );
+		if( kRow.IsSet( "melee_attack" ) )
+			pProp->m_bMeleeAttack	= static_cast< BYTE >( kRow.Symbol( "melee_attack" ) );
+		if( kRow.IsSet( "level_cond" ) )
+			pProp->m_nLvCond	= static_cast< int >( kRow.Symbol( "level_cond" ) );
+		if( kRow.IsSet( "hp_cond" ) )
+			pProp->m_nHPCond	= static_cast< int >( kRow.Symbol( "hp_cond" ) );
+		if( kRow.IsSet( "recovery_cond" ) )
+			pProp->m_bRecvCond	= static_cast< BYTE >( kRow.Symbol( "recovery_cond" ) );
+		if( kRow.IsSet( "recovery_me" ) )
+			pProp->m_nRecvCondMe	= static_cast< int >( kRow.Symbol( "recovery_me" ) );
+		if( kRow.IsSet( "recovery_how" ) )
+			pProp->m_nRecvCondHow	= static_cast< int >( kRow.Symbol( "recovery_how" ) );
+		if( kRow.IsSet( "recovery_mp" ) )
+			pProp->m_nRecvCondMP	= static_cast< int >( kRow.Symbol( "recovery_mp" ) );
+		if( kRow.IsSet( "recovery_who" ) )
+			pProp->m_bRecvCondWho	= static_cast< BYTE >( kRow.Symbol( "recovery_who" ) );
+		if( kRow.IsSet( "summon_prob" ) )
+			pProp->m_nSummProb	= static_cast< int >( kRow.Symbol( "summon_prob" ) );
+		if( kRow.IsSet( "summon_id" ) )
+			pProp->m_nSummID	= static_cast< int >( kRow.Symbol( "summon_id" ) );
+		if( kRow.IsSet( "helper_freq" ) )
+			pProp->m_tmUnitHelp	= static_cast< DWORD >( kRow.Symbol( "helper_freq" ) );
+		if( kRow.IsSet( "helper_range_mul" ) )
+			pProp->m_nHelpRangeMul	= static_cast< int >( kRow.Symbol( "helper_range_mul" ) );
+		if( kRow.IsSet( "helper_who" ) )
+			pProp->m_bHelpWho	= static_cast< BYTE >( kRow.Symbol( "helper_who" ) );
+		if( kRow.IsSet( "berserk_hp" ) )
+			pProp->m_nBerserkHP	= static_cast< int >( kRow.Symbol( "berserk_hp" ) );
+		if( kRow.IsSet( "loot" ) )
+			pProp->m_nLoot	= static_cast< int >( kRow.Symbol( "loot" ) );
+		if( kRow.IsSet( "loot_prob" ) )
+			pProp->m_nLootProb	= static_cast< int >( kRow.Symbol( "loot_prob" ) );
+		if( kRow.IsSet( "attack_first_range" ) && ( pProp->m_nAttackFirstRange > 100 || pProp->m_nAttackFirstRange <= 0 ) )
+			FLERROR_LOG( PROGRAM_NAME, _T( "LoadPropMoverEx::m_nAttackFirstRange exceeded:%d" ), pProp->m_nAttackFirstRange );
 
-		script.GetToken(); // {
-		script.GetToken();
+		if( kRow.IsSet( "range_attack" ) )		// the same distance for every job; the top bit keeps the distance
+			memset( pProp->m_bRangeAttack, kRow.Symbol( "range_attack" ) | ( kRow.Bool( "range_keep", false ) ? 0x80 : 0 ), sizeof( pProp->m_bRangeAttack ) );
 
-		DWORD dwSubMonsterSequence = 0;
-		while( *script.token != '}' )
+		if( kRow.IsSet( "summon_num" ) )
 		{
-			if(script.Token == ";")
+			pProp->m_nSummNum	= kRow.Symbol( "summon_num" );
+			if( pProp->m_nSummNum > MAX_SUMMON )
 			{
-				script.GetToken();
-				continue;
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: too many summonable ]" ), szFileName, (int)kRow.Index() + 1 );
+				pProp->m_nSummNum	= MAX_SUMMON;		//sun: 12, monster summon rule change
 			}
-			if( _strcmpi( script.Token, "AI" ) == 0 )		// AI block
-			{
-				BOOL bRet = LoadPropMoverEx_AI( szFileName, script, nVal );
-				if ( bRet == FALSE )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "%s : failed to read AI{} block of MoverID %s(%d)" ), szFileName, pProp->szName, nVal );
-					return FALSE;
-				}
-			}
+		}
+		if( kRow.IsSet( "summon_id" ) && GetMoverProp( pProp->m_nSummID ) == NULL )
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: the summoned monster is not in the property ]" ), szFileName, (int)kRow.Index() + 1 );
 
-			if( script.Token == "AddSummonMonster" )
-			{
-				script.GetToken();			//"("
-				//@@@@@@@@@@@@@@@@@		after loading everything
-				const DWORD dwMoverIndex		= script.GetNumber();
-				const MoverProp * pSubProp		= GetMoverProp( dwMoverIndex );
-
-				//verification.
-				if( pProp->dwAI != AII_PARTY_AGGRO_LEADER )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID LEADER AI : NOT AII_PARTY_AGGRO_LEADER ][ MI(%u) Sub_MI(%u) ]" ), nVal, dwMoverIndex );
-					RELEASE_BREAK;
-				}
-
-
-				if( pSubProp == NULL )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ NOT EXIST SUB MONSTER : AddSubMonster ][ MI(%u) Sub_MI(%u) ]" ), nVal, dwMoverIndex );
-					RELEASE_BREAK;
-				}
-
-				if( pSubProp->dwAI != AII_PARTY_AGGRO_SUB )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID AI ( NOT AII_PARTY_AGGRO_SUB ) : AddSubMonster ][ MI(%u) Sub_MI(%u) ]" ), nVal, dwMoverIndex );
-					RELEASE_BREAK;
-				}
-
-				if( pSubProp->m_mapSummonMonsters.size() != 0 )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ SUB MONSTER HAS SUMMON MONSTER LIST : AddSubMonster ][ MI(%u) Sub_MI(%u) ]" ), nVal, dwMoverIndex );	//recursive
-					RELEASE_BREAK;
-				}
-
-				MoverProp::FLMonsterKey key;
-				key.dwMoverID			= dwMoverIndex;
-				key.dwSequence			= dwSubMonsterSequence;
-
-				pProp->m_mapSummonMonsters.insert
-					( MoverProp::SummonMonstersMap::value_type( key, dwMoverIndex ) );		//@ must be verified later.
-				script.GetToken();			//")"
-				script.GetToken();			//";"
-
-				++dwSubMonsterSequence;
-			}
-			else if(script.Token == "m_nAttackFirstRange")
-			{
-				script.GetToken(); // skip =
-				pProp->m_nAttackFirstRange  = static_cast< short >( script.GetNumber() );
-
-				if( pProp->m_nAttackFirstRange > 100 || pProp->m_nAttackFirstRange <= 0 )
-					FLERROR_LOG( PROGRAM_NAME, _T( "LoadPropMoverEx::m_nAttackFirstRange exceeded:%d" ), pProp->m_nAttackFirstRange );
-			}
-			else if(script.Token == "SetEvasion")
-			{
-				script.GetToken(); // skip (
-				pProp->m_nEvasionHP  = static_cast< short >( script.GetNumber() );
-				script.GetToken(); // skip ,
-				pProp->m_nEvasionSec = static_cast< short >( script.GetNumber() );
-				script.GetToken(); // skip )
-			}
-			else if(script.Token == "SetRunAway")
-			{
-				script.GetToken(); // skip (
-				pProp->m_nRunawayHP = static_cast< short >( script.GetNumber() );
-				script.GetToken(); // skip ,
-				if( script.Token == "," )
-				{
-					script.GetNumber();
-					script.GetToken(); // skip ,
-					script.GetNumber();
-					script.GetToken(); // skip )
-				}
-			}
-			else if(script.Token == "SetCallHelper")
-			{
-				script.GetToken(); // skip (
-				pProp->m_nCallHP = static_cast< short >( script.GetNumber() );
-				script.GetToken(); // skip ,
-				pProp->m_nCallHelperIdx[ pProp->m_nCallHelperMax ] = static_cast< short >( script.GetNumber() );
-				script.GetToken(); // skip ,
-				pProp->m_nCallHelperNum[ pProp->m_nCallHelperMax ] = static_cast< short >( script.GetNumber() );
-				script.GetToken(); // skip ,
-				pProp->m_bCallHelperParty[ pProp->m_nCallHelperMax ] = static_cast< short >( script.GetNumber() );
-				script.GetToken(); // skip )
-				pProp->m_nCallHelperMax++;
-				if( pProp->m_nCallHelperMax > 5 )
-				{
-					char pszText[100] = { 0, };
-					FLSPrintf( pszText, _countof( pszText ), "ID = %d: helper too many", pProp->dwID );
-					AfxMessageBox( pszText );
-				}
-			}
-			else if(script.Token == "m_nAttackItemNear")
-			{
-				script.GetToken(); // skip =
-				pProp->m_nAttackItemNear  = static_cast< short >( script.GetNumber() );
-			}
-			else if(script.Token == "m_nAttackItemFar")
-			{
-				script.GetToken(); // skip =
-				pProp->m_nAttackItemFar  = static_cast< short >( script.GetNumber() );
-			}
-			else if(script.Token == "m_nAttackItem1")
-			{
-				script.GetToken(); // skip =
-				pProp->m_nAttackItem1  = static_cast< short >( script.GetNumber() );
-			}
-			else if(script.Token == "m_nAttackItem2")
-			{
-				script.GetToken(); // skip =
-				pProp->m_nAttackItem2  = static_cast< short >( script.GetNumber() );
-			}
-			else if(script.Token == "m_nAttackItem3")
-			{
-				script.GetToken(); // skip =
-				pProp->m_nAttackItem3  = static_cast< short >( script.GetNumber() );
-			}
-			else if(script.Token == "m_nAttackItem4")
-			{
-				script.GetToken(); // skip =
-				pProp->m_nAttackItem4  = static_cast< short >( script.GetNumber() );
-			}
-			else if(script.Token == "m_nAttackItemSec")
-			{
-				script.GetToken(); // skip =
-				pProp->m_nAttackItemSec = static_cast< short >( script.GetNumber() );
-			}
-			else if(script.Token == "m_nMagicReflection")
-			{
-				script.GetToken(); // skip =
-				pProp->m_nMagicReflection = static_cast< short >( script.GetNumber() );
-			}
-			else if(script.Token == "m_nImmortality")
-			{
-				script.GetToken(); // skip =
-				pProp->m_nImmortality = static_cast< short >( script.GetNumber() );
-			}
-			else if(script.Token == "m_bBlow")
-			{
-				script.GetToken(); // skip =
-				pProp->m_bBlow = script.GetNumber();
-			}
-			else if(script.Token == "m_nChangeTargetRand")
-			{
-				script.GetToken(); // skip =
-				pProp->m_nChangeTargetRand = static_cast< short >( script.GetNumber() );
-			}
-			else if(script.Token == "m_dwAttackMoveDelay")
-			{
-				script.GetToken(); // skip =
-				pProp->m_dwAttackMoveDelay = static_cast< short >( script.GetNumber() );
-			}
-			else if(script.Token == "m_dwRunawayDelay")
-			{
-				script.GetToken(); // skip =
-				pProp->m_dwRunawayDelay = static_cast< short >( script.GetNumber() );
-			}
-			else if(script.Token == "randomItem")
-				InterpretRandomItem( &pProp->m_randomItem, script );
-			else if( script.Token == "Maxitem" )
-			{
-				script.GetToken();	// =
-				pProp->m_DropItemGenerator.m_dwMax	= script.GetNumber();
-			}
-			else if( script.Token == "DropItem" )
-			{
-				DROPITEM di = { static_cast< DROPTYPE >( 0 ) };
-				di.dtType = DROPTYPE_NORMAL;
-				script.GetToken();	// (
-				di.dwIndex	= script.GetNumber();	// specific item index
-				if( di.dwIndex == 0 )
-					FLERROR_LOG( PROGRAM_NAME, _T( "%s : %s is not defined in defineItem.h" ), szFileName, script.token );
-				FLASSERT( di.dwIndex != 0 );
-				script.GetToken();	// ,
-				di.dwProbability	= script.GetNumber();	// probability
-				script.GetToken();	// ,
-				di.dwLevel	= script.GetNumber();	// level
-				script.GetToken();	// ,
-				di.dwNumber	= script.GetNumber();	// number
-
-				di.dwNumber2 = 0;
-				script.GetToken();
-				if( script.Token == ',' )
-				{
-					di.dwNumber2 = script.GetNumber();	// number min
-					script.GetToken();	// )
-				}
-
-#ifdef __WORLDSERVER
-				{
-					pProp->m_DropItemGenerator.AddTail( di, pProp->szName );	// copy
-				}
-#endif
-			}
-			else if( script.Token == "DropKind" )
-			{
-				DROPKIND dropKind;
-				script.GetToken();	// (
-				dropKind.dwIK3	= script.GetNumber();	//	dwIK3
-				script.GetToken();	// ,
-				int a = script.GetNumber();
-				UNREFERENCED_PARAMETER( a );
-				script.GetToken();	// ,
-				int b = script.GetNumber();
-				UNREFERENCED_PARAMETER( b );
-				dropKind.nMinUniq = (short)( pProp->dwLevel - 5 );		// so that items 2~5 levels lower than own level drop.
-				dropKind.nMaxUniq = (short)( pProp->dwLevel - 2 );
-				if( dropKind.nMinUniq < 1 )
-					dropKind.nMinUniq = 1;
-				if( dropKind.nMaxUniq < 1 )
-					dropKind.nMaxUniq = 1;
-				script.GetToken();	// )
-#ifdef __WORLDSERVER
-				if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
-				{
-					pProp->m_DropKindGenerator.AddTail( dropKind );	// copy
-				}
-#endif
-
-
-			}
-			else if( script.Token == "DropGold" )
-			{
-				DROPITEM di = { static_cast< DROPTYPE >( 0 ) };
-				di.dtType = DROPTYPE_SEED;
-				di.dwProbability = 0xFFFFFFFF;	// force it to always drop.
-				script.GetToken();	// (
-				di.dwNumber = script.GetNumber();	// gold min
-				script.GetToken();	// ,
-				di.dwNumber2 = script.GetNumber();	// gold max
-				script.GetToken();	// )
-#ifdef __WORLDSERVER
-				if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
-				{
-					pProp->m_DropItemGenerator.AddTail( di, pProp->szName );	// copy
-				}
-#endif //__WORLDSERVER
-			}
-			else if( script.Token == "Transform" )
-			{
-				script.GetToken(); // (
-				pProp->m_MonsterTransform.fHPRate = script.GetFloat();
-				script.GetToken(); // ,
-				pProp->m_MonsterTransform.dwMonsterId = script.GetNumber();
-				script.GetToken(); // )
-			}
-#ifdef __WORLDSERVER
-			else if( _GetContentState( CT_DROP_ITEM_REFORM ) == CS_VER1 )
-			{
-				if( script.Token == "SetDropOwnership_Off" )
-				{
-					pProp->m_kDropItemAttr.bDropOwnerShipOff	= TRUE;
-				}
-				else if( script.Token == "SetLevelDropPanalty_Off" )
-				{
-					pProp->m_kDropItemAttr.bLevelDropPanaltyOff = TRUE;
-				}
-			}
-#endif //__WORLDSERVER
-
-			script.GetToken();
+		if( kRow.IsSet( "berserk_dmg_mul" ) )
+		{
+			pProp->m_fBerserkDmgMul	= kRow.Float( "berserk_dmg_mul" );
+			if( pProp->m_fBerserkDmgMul <= 0 || pProp->m_fBerserkDmgMul >= 20.0f )
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: the damage multiplier range of berserk seems wrong? %f ]" ), szFileName, (int)kRow.Index() + 1, pProp->m_fBerserkDmgMul );
 		}
 
-		nVal = script.GetNumber(); // Mover Id
-	} while(script.tok != FINISHED);
+		if( kRow.IsSet( "drop_max" ) )
+			pProp->m_DropItemGenerator.m_dwMax	= static_cast< DWORD >( kRow.Symbol( "drop_max" ) );
+
+#ifdef __WORLDSERVER
+		if( _GetContentState( CT_DROP_ITEM_REFORM ) == CS_VER1 )
+		{
+			if( kRow.Bool( "drop_ownership_off", false ) )
+				pProp->m_kDropItemAttr.bDropOwnerShipOff	= TRUE;
+			if( kRow.Bool( "level_drop_penalty_off", false ) )
+				pProp->m_kDropItemAttr.bLevelDropPanaltyOff	= TRUE;
+		}
+#endif //__WORLDSERVER
+	}
+
+	std::string strFile;
+
+	strFile	= "Mover/propMoverExHelper.csv";
+	FLTable kHelper;
+	if( kHelper.Load( strFile.c_str(), { { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "hp", FLColumn::SYMBOL }, { "helper", FLColumn::SYMBOL }, { "count", FLColumn::SYMBOL }, { "party", FLColumn::SYMBOL } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kHelper )
+	{
+		MoverProp* pProp	= GetMoverProp( kRow.Symbol( "mover" ) );
+		if( pProp == NULL )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: the monster %s is not in propMover.csv ]" ), strFile.c_str(), (int)kRow.Index() + 1, kRow.String( "mover" ).c_str() );
+			return FALSE;
+		}
+		if( (int)pProp->m_nCallHelperMax >= (int)_countof( pProp->m_nCallHelperIdx ) )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: ID = %d: helper too many ]" ), strFile.c_str(), (int)kRow.Index() + 1, pProp->dwID );
+			return FALSE;
+		}
+		pProp->m_nCallHP	= static_cast< short >( kRow.Symbol( "hp" ) );
+		pProp->m_nCallHelperIdx[ pProp->m_nCallHelperMax ]	= static_cast< short >( kRow.Symbol( "helper" ) );
+		pProp->m_nCallHelperNum[ pProp->m_nCallHelperMax ]	= static_cast< short >( kRow.Symbol( "count" ) );
+		pProp->m_bCallHelperParty[ pProp->m_nCallHelperMax ]	= static_cast< short >( kRow.Symbol( "party" ) );
+		pProp->m_nCallHelperMax++;
+	}
+
+	strFile	= "Mover/propMoverExSummon.csv";
+	FLTable kSummon;
+	if( kSummon.Load( strFile.c_str(), { { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "summon", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" } } ) == false )
+		return FALSE;
+	std::map< DWORD, DWORD > mapSequence;		// per leader: how many sub monsters it has so far
+	for( const FLRow& kRow : kSummon )
+	{
+		const DWORD dwLeader	= static_cast< DWORD >( kRow.Symbol( "mover" ) );
+		MoverProp* pProp	= GetMoverProp( dwLeader );
+		const DWORD dwMoverIndex	= static_cast< DWORD >( kRow.Symbol( "summon" ) );
+		const MoverProp* pSubProp	= GetMoverProp( dwMoverIndex );
+		if( pProp == NULL )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: the monster %s is not in propMover.csv ]" ), strFile.c_str(), (int)kRow.Index() + 1, kRow.String( "mover" ).c_str() );
+			return FALSE;
+		}
+
+		//verification.
+		if( pProp->dwAI != AII_PARTY_AGGRO_LEADER )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID LEADER AI : NOT AII_PARTY_AGGRO_LEADER ][ MI(%u) Sub_MI(%u) ]" ), dwLeader, dwMoverIndex );
+			return FALSE;
+		}
+		if( pSubProp == NULL )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ NOT EXIST SUB MONSTER : AddSubMonster ][ MI(%u) Sub_MI(%u) ]" ), dwLeader, dwMoverIndex );
+			return FALSE;
+		}
+		if( pSubProp->dwAI != AII_PARTY_AGGRO_SUB )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID AI ( NOT AII_PARTY_AGGRO_SUB ) : AddSubMonster ][ MI(%u) Sub_MI(%u) ]" ), dwLeader, dwMoverIndex );
+			return FALSE;
+		}
+		if( pSubProp->m_mapSummonMonsters.size() != 0 )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ SUB MONSTER HAS SUMMON MONSTER LIST : AddSubMonster ][ MI(%u) Sub_MI(%u) ]" ), dwLeader, dwMoverIndex );	//recursive
+			return FALSE;
+		}
+
+		MoverProp::FLMonsterKey key;
+		key.dwMoverID	= dwMoverIndex;
+		key.dwSequence	= mapSequence[ dwLeader ]++;
+		pProp->m_mapSummonMonsters.insert( MoverProp::SummonMonstersMap::value_type( key, dwMoverIndex ) );		//@ must be verified later.
+	}
+
+	strFile	= "Mover/propMoverExDrop.csv";
+	FLTable kDrop;
+	if( kDrop.Load( strFile.c_str(), { { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "probability", FLColumn::UINT }, { "level", FLColumn::UINT }, { "number", FLColumn::UINT }, { "number2", FLColumn::UINT, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kDrop )
+	{
+		MoverProp* pProp	= GetMoverProp( kRow.Symbol( "mover" ) );
+		if( pProp == NULL )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: the monster %s is not in propMover.csv ]" ), strFile.c_str(), (int)kRow.Index() + 1, kRow.String( "mover" ).c_str() );
+			return FALSE;
+		}
+		DROPITEM di = { static_cast< DROPTYPE >( 0 ) };
+		di.dtType	= DROPTYPE_NORMAL;
+		di.dwIndex	= static_cast< DWORD >( kRow.Symbol( "item" ) );		// specific item index
+		if( di.dwIndex == 0 )
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: %s is not defined in defineItem.h ]" ), strFile.c_str(), (int)kRow.Index() + 1, kRow.String( "item" ).c_str() );
+		di.dwProbability	= kRow.UInt( "probability" );
+		di.dwLevel	= kRow.UInt( "level" );
+		di.dwNumber	= kRow.UInt( "number" );
+		di.dwNumber2	= kRow.UInt( "number2" );
+#ifdef __WORLDSERVER
+		pProp->m_DropItemGenerator.AddTail( di, pProp->szName );	// copy
+#else
+		UNREFERENCED_PARAMETER( pProp );
+#endif
+	}
 
 	return TRUE;
 }
 
+namespace
+{
+	typedef std::map< std::string, LPCHARACTER >	NpcByKey;
+
+	// the rows of the tables next to character.csv name their NPC by key
+	LPCHARACTER FindNpc( const NpcByKey& rNpcs, const FLRow& rRow, const char* szFile )
+	{
+		const NpcByKey::const_iterator it	= rNpcs.find( rRow.String( "npc" ) );
+		if( it != rNpcs.end() )
+			return it->second;
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d column npc: unknown NPC (%s) ]" ), szFile, (int)rRow.Index() + 1, rRow.String( "npc" ).c_str() );
+		return NULL;
+	}
+
+	// a lang column: empty = every language, else only that language
+	bool ForThisLanguage( const FLRow& rRow )
+	{
+		return rRow.IsSet( "lang" ) == false || rRow.Symbol( "lang" ) == g_xFlyffConfig->GetMainLanguage();
+	}
+
+	bool SlotInRange( const FLRow& rRow, const char* szFile )
+	{
+		const int nSlot	= rRow.Int( "slot" );
+		if( nSlot >= 0 && nSlot < 4 )
+			return true;
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d column slot: %d is outside 0 ... 3 ]" ), szFile, (int)rRow.Index() + 1, nSlot );
+		return false;
+	}
+
+	// a text id column, read like the old scripts read it: the text, and a blank for an empty one
+	CString LangText( const FLRow& rRow, const char* szColumn )
+	{
+		CString str	= rRow.Text( szColumn ).c_str();
+		if( rRow.IsSet( szColumn ) && str.IsEmpty() )
+			str	= _T( " " );
+		return str;
+	}
+}
+
+// Character/character.csv is one row per NPC; <name>Equip.csv, Menu, Lang, Teleport, VendorSlot, VendorItem, VendorFixed and Buff list what an NPC has.
 BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 {
-	CScript script;
+	const std::string strFileName	= szFileName;
+	if( strFileName.size() < 5 || strFileName.compare( strFileName.size() - 4, 4, ".csv" ) != 0 )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ LoadCharacter: %s is not a .csv file ]" ), szFileName );
+		return FALSE;
+	}
+	std::string strFile;
 
-	if(script.Load(szFileName)==FALSE)
+	FLTable kNpc;
+	if( kNpc.Load( szFileName, { { "key", FLColumn::STRING, FLColumn::UNIQUE }, { "name", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "image", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "dialog", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "dlg_quest", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "structure", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "music", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "mover", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "hair_mesh", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "hair_color", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "head_mesh", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "output", FLColumn::BOOL, FLColumn::NOT_REQUIRED }, { "forced_menu", FLColumn::BOOL, FLColumn::NOT_REQUIRED }, { "ignore_purchase_tax", FLColumn::BOOL, FLColumn::NOT_REQUIRED }, { "vendor_type", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 
-	CString strName;
-	LPCHARACTER lpCharacter;
-	script.GetToken(); // Mover name
-	strName = script.Token;
-	while( script.tok != FINISHED)
+	NpcByKey mapNpc;
+	for( const FLRow& kRow : kNpc )
 	{
-		lpCharacter = new CHARACTER;
+		LPCHARACTER lpCharacter	= new CHARACTER;
+		const std::string strKey	= kRow.String( "key" );
 		// What is added to the map is lowercase. However, if the unique key string is added to the map as lowercase,
 		// the original itself gets damaged, and the list also becomes all lowercase when extracted, so the original is
 		// kept in m_szKey.
-		FLStrcpy( lpCharacter->m_szKey, _countof( lpCharacter->m_szKey ), strName );
-		strName.MakeLower();
+		FLStrcpy( lpCharacter->m_szKey, _countof( lpCharacter->m_szKey ), strKey.c_str() );
+		CString strLower	= strKey.c_str();
+		strLower.MakeLower();
 
-		lpCharacter->m_nVenderType = VENDOR_TYPE_PENYA;		//sun: 11, using shops with chips (guild war related)
+		lpCharacter->bOutput	= kRow.Bool( "output", true ) ? TRUE : FALSE;
+		lpCharacter->m_bForcedMenu	= kRow.Bool( "forced_menu", false ) ? TRUE : FALSE;
+		lpCharacter->m_bIgnorePurchaseTax	= kRow.Bool( "ignore_purchase_tax", false );
+		lpCharacter->m_nVenderType	= kRow.Int( "vendor_type", VENDOR_TYPE_PENYA );		//sun: 11, using shops with chips (guild war related)
+		if( lpCharacter->m_nVenderType != VENDOR_TYPE_PENYA && lpCharacter->m_nVenderType != VENDOR_TYPE_CHIP )
+			lpCharacter->m_nVenderType	= VENDOR_TYPE_PENYA;
 
-		lpCharacter->bOutput = TRUE;
+		lpCharacter->m_strName	= LangText( kRow, "name" );
+		FLStrcpy( lpCharacter->m_szChar, _countof( lpCharacter->m_szChar ), LangText( kRow, "image" ).GetString() );
+		FLStrcpy( lpCharacter->m_szDialog, _countof( lpCharacter->m_szDialog ), kRow.String( "dialog" ).c_str() );
+		FLStrcpy( lpCharacter->m_szDlgQuest, _countof( lpCharacter->m_szDlgQuest ), kRow.String( "dlg_quest" ).c_str() );
+		lpCharacter->m_nStructure	= kRow.Symbol( "structure", -1 );
+		lpCharacter->m_dwMusicId	= static_cast< DWORD >( kRow.Symbol( "music" ) );
+		lpCharacter->m_dwMoverIdx	= static_cast< DWORD >( kRow.Symbol( "mover" ) );
+		lpCharacter->m_dwHairMesh	= kRow.UInt( "hair_mesh" );
+		lpCharacter->m_dwHairColor	= kRow.UInt( "hair_color" );
+		lpCharacter->m_dwHeadMesh	= kRow.UInt( "head_mesh" );
 
-#ifdef _DEBUG
-		if( m_mapCharacter.Lookup( strName, (void*&)lpCharacter ) )
-		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Same %s found in %s" ), szFileName, strName );
-		}
-#endif
-		m_mapCharacter.SetAt( strName, lpCharacter);
-		script.GetToken(); // {
-
-		int nBlock = 1;
-		while( nBlock && script.tok != FINISHED )
-		{
-			script.GetToken();
-			if( script.Token == "{" )
-				nBlock++;
-			else if( script.Token == "}" )
-				nBlock--;
-			else if(script.Token == "randomItem")
-			{
-				InterpretRandomItem(&lpCharacter->m_randomItem,script);
-			}
-			else if(script.Token == "SetEquip")
-			{
-				lpCharacter->m_nEquipNum = 0;
-				ZeroMemory( lpCharacter->m_adwEquip, sizeof( lpCharacter->m_adwEquip ) );
-				script.GetToken(); // (
-				while( *script.token != ')' )
-				{
-					DWORD dwEquip = script.GetNumber();
-					if( lpCharacter->m_nEquipNum < MAX_HUMAN_PARTS )
-						lpCharacter->m_adwEquip[ lpCharacter->m_nEquipNum++ ] = dwEquip;
-					script.GetToken(); // ,
-				}
-			}
-			else if(script.Token == "m_szName")
-			{
-				script.GetToken(); // =
-				script.GetToken(); // name
-				lpCharacter->m_strName = script.Token;
-
-			}
-			else if(script.Token == "SetName")
-			{
-				script.GetToken(); // (
-				lpCharacter->m_strName = GetLangScript( script );
-				if( strlen( lpCharacter->m_strName ) == 0 )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Error SetName m_szName Not Data") );
-				}
-			}
-			else if( script.Token == "SetFigure" )
-			{
-				script.GetToken(); // (
-				lpCharacter->m_dwMoverIdx = script.GetNumber();
-				script.GetToken(); // ,
-				lpCharacter->m_dwHairMesh = script.GetNumber();
-				script.GetToken(); // ,
-				lpCharacter->m_dwHairColor = script.GetNumber();
-				script.GetToken(); // ,
-				lpCharacter->m_dwHeadMesh = script.GetNumber();
-			}
-
-			else if( script.Token == "SetMusic" )
-			{
-				script.GetToken(); // (
-				lpCharacter->m_dwMusicId = script.GetNumber();
-			}
-			else if(script.Token == "m_nStructure")
-			{
-				script.GetToken();
-				lpCharacter->m_nStructure = script.GetNumber();
-			}
-			else if(script.Token == "m_szChar") // "SetImage"is the same; to be deleted later
-			{
-				script.GetToken();
-				CString filename = GetLangScript( script );
-				//	100805	CSTRING GETBUFFER
-				FLStrcpy( lpCharacter->m_szChar, _countof( lpCharacter->m_szChar ), filename.GetString() );
-			}
-			else if(script.Token == "m_szDialog")
-			{
-				script.GetToken();
-				script.GetToken();
-				FLStrcpy( lpCharacter->m_szDialog, _countof( lpCharacter->m_szDialog ), script.Token );
-			}
-			else if(script.Token == "m_szDlgQuest")
-			{
-				script.GetToken();
-				script.GetToken();
-				FLStrcpy( lpCharacter->m_szDlgQuest, _countof( lpCharacter->m_szDlgQuest ), script.Token );
-			}
-			else if(script.Token == "SetImage" )
-			{
-				script.GetToken();
-				CString filename = GetLangScript( script );
-				//	100805	CSTRING GETBUFFER
-				FLStrcpy( lpCharacter->m_szChar, _countof( lpCharacter->m_szChar ), filename.GetString() );
-			}
-			else if( script.Token == "AddMenuLang" )
-			{
-				script.GetToken(); // (
-				int nLang	= script.GetNumber();
-				script.GetToken(); // ,
-				int nMMI = script.GetNumber();
-				if( nMMI < 0 || nMMI >= MAX_MOVER_MENU )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ MENU INDEX INVALID. Setting(%d), Max(%d) ]" ), nMMI, MAX_MOVER_MENU );
-					return FALSE;
-				}
-				script.GetToken(); // )
-				if( g_xFlyffConfig->GetMainLanguage() == nLang )
-					lpCharacter->m_abMoverMenu[ nMMI ] = TRUE;
-			}
-			else if(script.Token == "AddMenu" )
-			{
-				script.GetToken(); // (
-				int nMMI = script.GetNumber();
-				if( nMMI < 0 || nMMI >= MAX_MOVER_MENU )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ MENU INDEX INVALID. Setting(%d), Max(%d) ]" ), nMMI, MAX_MOVER_MENU );
-					return FALSE;
-				}
-				script.GetToken(); // )
-
-				// sun: 8th hair shop related fixes and added plastic surgery feature.
-				if( ( g_xFlyffConfig->GetMainLanguage() != LANG_TWN && g_xFlyffConfig->GetMainLanguage() != LANG_HK ) || ( nMMI != MMI_BEAUTYSHOP && nMMI != MMI_BEAUTYSHOP_SKIN ) )
-					lpCharacter->m_abMoverMenu[ nMMI ] = TRUE;
-			}
-			else if( script.Token == CString( "SetForceMenu" ) )
-			{
-				//force the menu to show.
-				lpCharacter->m_bForcedMenu = TRUE;
-
-				script.GetToken();		//(
-				script.GetToken();		//)
-			}
-			else if( script.Token == "AddMenu_Teleport" )
-			{
-				script.GetToken(); // (
-
-				const int nMMI = script.GetNumber();
-				if( nMMI < 0 || nMMI >= MAX_MOVER_MENU )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ MENU INDEX INVALID. Setting(%d), Max(%d) ]" ), nMMI, MAX_MOVER_MENU );
-					return FALSE;
-				}
-
-				//////////////////////////////////////////////////////////////////////////
-				script.GetToken(); // ,
-
-				T_WORLD_POSITION	kPos;
-				kPos.dwWorldID		= script.GetNumber();
-				script.GetToken(); // ,
-				kPos.tPos.x			= script.GetFloat();
-				script.GetToken(); // ,
-				kPos.tPos.z			= script.GetFloat();
-				//////////////////////////////////////////////////////////////////////////
-
-				script.GetToken(); // )
-
-				if( ( g_xFlyffConfig->GetMainLanguage() != LANG_TWN && g_xFlyffConfig->GetMainLanguage() != LANG_HK ) || ( nMMI != MMI_BEAUTYSHOP && nMMI != MMI_BEAUTYSHOP_SKIN ) )
-				{
-					lpCharacter->m_abMoverMenu[ nMMI ] = TRUE;
-					const bool bResult = lpCharacter->m_mapTeleportMenu.insert( std::map< DWORD, T_WORLD_POSITION >::value_type( nMMI, kPos ) ).second;
-					if( bResult == false )
-					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ EXIST MENU INDEX. NPC(%s), MMI_ID(%d) ]" ), strName.GetString(), nMMI );
-						return FALSE;
-					}
-				}
-			}
-			else if(script.Token == "AddVenderSlot" ) // "AddVendorSlot"is the same; to be deleted
-			{
-				script.GetToken(); // (
-				int nSlot = script.GetNumber(); script.GetToken(); //
-				script.GetToken();
-				lpCharacter->m_venderSlot[ nSlot ] = script.token;
-				script.GetToken(); //
-			}
-			else if(script.Token == "AddVendorSlot" )
-			{
-				script.GetToken(); // (
-				int nSlot = script.GetNumber(); // slot
-				script.GetToken(); // ,
-				lpCharacter->m_venderSlot[ nSlot ] = GetLangScript( script );
-			}
-			//sun: 10, __RULE_0615
-			// register items for sale per country
-			else if( script.Token == "AddVendorSlotLang" )
-			{
-				script.GetToken(); // (
-				int nLang	= script.GetNumber();	// lang
-				script.GetToken();	//,
-				int nSlot = script.GetNumber(); // slot
-				script.GetToken(); // ,
-				CString strSlot	= GetLangScript( script );
-				if( nLang == g_xFlyffConfig->GetMainLanguage() )
-					lpCharacter->m_venderSlot[ nSlot ] = strSlot;
-			}
-			else if( script.Token == "AddVendorItemLang" )
-			{
-				script.GetToken();	//(
-				int nLang	= script.GetNumber();
-				script.GetToken();	//,
-				int nSlot	= script.GetNumber(); script.GetToken(); //
-				int nItemKind3	= script.GetNumber(); script.GetToken(); //
-				int	nItemJob	= script.GetNumber(); script.GetToken();	//
-				int nUniqueMin	= script.GetNumber(); script.GetToken(); //
-				int nUniqueMax	= script.GetNumber(); script.GetToken(); //
-				int nTotalNum	= script.GetNumber(); script.GetToken(); //
-				if( nLang == g_xFlyffConfig->GetMainLanguage() )
-				{
-					LPVENDOR_ITEM pVendorItem	= new VENDOR_ITEM;
-					pVendorItem->m_nItemkind3	= nItemKind3;
-					pVendorItem->m_nItemJob		= nItemJob;
-					pVendorItem->m_nUniqueMin	= nUniqueMin;
-					pVendorItem->m_nUniqueMax	= nUniqueMax;
-					pVendorItem->m_nTotalNum	= nTotalNum;
-					lpCharacter->m_venderItemAry[ nSlot ].Add( pVendorItem );
-				}
-			}
-
-			else if( script.Token == "AddVenderItem" || script.Token == "AddVendorItem")
-			{
-				script.GetToken(); // (
-				int nSlot      = script.GetNumber(); script.GetToken(); //
-				int nItemKind3  = script.GetNumber(); script.GetToken(); //
-				int	nItemJob	= script.GetNumber(); script.GetToken();	//
-				int nUniqueMin = script.GetNumber(); script.GetToken(); //
-				int nUniqueMax = script.GetNumber(); script.GetToken(); //
-				int nTotalNum  = script.GetNumber(); script.GetToken(); //
-
-				LPVENDOR_ITEM pVendorItem = new VENDOR_ITEM;
-				pVendorItem->m_nItemkind3  = nItemKind3;
-				pVendorItem->m_nItemJob	= nItemJob;
-				pVendorItem->m_nUniqueMin = nUniqueMin;
-				pVendorItem->m_nUniqueMax = nUniqueMax;
-				pVendorItem->m_nTotalNum  = nTotalNum;
-				lpCharacter->m_venderItemAry[ nSlot ].Add( pVendorItem );
-			}
-			//sun: 11, using shops with chips (guild war related)
-			else if( script.Token == "AddVenderItem2" || script.Token == "AddVendorItem2")
-			{
-				script.GetToken(); // (
-				int nSlot = script.GetNumber(); script.GetToken(); //
-				DWORD dwId = script.GetNumber(); script.GetToken(); //
-
-				LPVENDOR_ITEM pVendorItem = new VENDOR_ITEM;
-				pVendorItem->m_dwItemId = dwId;
-				lpCharacter->m_venderItemAry2[ nSlot ].Add( pVendorItem );
-			}
-			else if( script.Token == "SetVenderType" )
-			{
-				script.GetToken();
-				int nVenderType = script.GetNumber();
-				if( nVenderType != VENDOR_TYPE_PENYA && nVenderType != VENDOR_TYPE_CHIP )
-				{
-					nVenderType = VENDOR_TYPE_PENYA;
-				}
-				lpCharacter->m_nVenderType = nVenderType;
-				script.GetToken();
-			}
-			else if( script.Token == "SetIgnorePurchaseTax" )
-			{
-				script.GetToken();	// (
-				script.GetToken();	// )
-				lpCharacter->m_bIgnorePurchaseTax = true;
-			}
-			else if( script.Token == "SetBuffSkill" )
-			{
-				NPC_BUFF_SKILL NPCBuffSkill;
-				script.GetToken(); // (
-				NPCBuffSkill.dwSkillID = script.GetNumber(); script.GetToken(); //,
-				NPCBuffSkill.dwSkillLV = script.GetNumber(); script.GetToken(); //,
-				NPCBuffSkill.nMinPlayerLV = script.GetNumber(); script.GetToken(); //,
-				NPCBuffSkill.nMaxPlayerLV = script.GetNumber(); script.GetToken(); //,
-				NPCBuffSkill.dwSkillTime = script.GetNumber();
-				script.GetToken(); // )
-				lpCharacter->m_vecNPCBuffSkill.push_back( NPCBuffSkill );
-			}
-			else if( script.Token == "SetLang" )
-			{
-				script.GetToken(); // (
-				DWORD wLang = script.GetNumber();
-				DWORD wSubLang = 0;
-				script.GetToken(); // , or )
-				if( script.Token == "," )
-					wSubLang = script.GetNumber();
-				else
-					script.GetToken(); // )
-
-				lpCharacter->m_vecdwLanguage.push_back( MAKELONG( wSubLang, wLang ) );
-			}
-			else if( script.Token == "SetOutput" )
-			{
-				script.GetToken(); // (
-				script.GetToken();
-				script.Token.MakeUpper();
-				if( script.Token == "FALSE" )
-					lpCharacter->bOutput = FALSE;
-				script.GetToken(); // )
-			}
-			else if( script.Token == "AddTeleport" )
-			{
-				script.GetToken(); // (
-				D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );
-				vPos.x = script.GetFloat();
-				script.GetToken(); // ,
-				vPos.z = script.GetFloat();
-				script.GetToken(); // )
-				lpCharacter->m_vecTeleportPos.push_back( vPos );
-			}
-		}
-		script.GetToken(); // Mover name
-		strName = script.Token;
+		m_mapCharacter.SetAt( strLower, lpCharacter );
+		mapNpc[ strKey ]	= lpCharacter;
 	}
+
+	const int nMainLanguage	= g_xFlyffConfig->GetMainLanguage();
+
+	strFile	= "Character/characterEquip.csv";
+	FLTable kEquip;
+	if( kEquip.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kEquip )
+	{
+		LPCHARACTER lpCharacter	= FindNpc( mapNpc, kRow, strFile.c_str() );
+		if( lpCharacter == NULL )
+			return FALSE;
+		if( lpCharacter->m_nEquipNum < MAX_HUMAN_PARTS )
+			lpCharacter->m_adwEquip[ lpCharacter->m_nEquipNum++ ]	= static_cast< DWORD >( kRow.Symbol( "item" ) );
+	}
+
+	strFile	= "Character/characterMenu.csv";
+	FLTable kMenu;
+	if( kMenu.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "menu", FLColumn::SYMBOL, FLColumn::REQUIRED, "MMI_" }, { "lang", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "world", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kMenu )
+	{
+		LPCHARACTER lpCharacter	= FindNpc( mapNpc, kRow, strFile.c_str() );
+		if( lpCharacter == NULL )
+			return FALSE;
+
+		const int nMMI	= kRow.Symbol( "menu" );
+		if( nMMI < 0 || nMMI >= MAX_MOVER_MENU )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ MENU INDEX INVALID. Setting(%d), Max(%d) ]" ), nMMI, MAX_MOVER_MENU );
+			return FALSE;
+		}
+
+		if( kRow.IsSet( "lang" ) )		// AddMenuLang: only for that language
+		{
+			if( kRow.IsSet( "world" ) )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: a menu with a language can not teleport ]" ), strFile.c_str(), (int)kRow.Index() + 1 );
+				return FALSE;
+			}
+			if( kRow.Symbol( "lang" ) == nMainLanguage )
+				lpCharacter->m_abMoverMenu[ nMMI ]	= TRUE;
+			continue;
+		}
+
+		// sun: 8th hair shop related fixes and added plastic surgery feature.
+		if( ( nMainLanguage == LANG_TWN || nMainLanguage == LANG_HK ) && ( nMMI == MMI_BEAUTYSHOP || nMMI == MMI_BEAUTYSHOP_SKIN ) )
+			continue;
+
+		lpCharacter->m_abMoverMenu[ nMMI ]	= TRUE;
+		if( kRow.IsSet( "world" ) )		// AddMenu_Teleport
+		{
+			T_WORLD_POSITION kPos;
+			kPos.dwWorldID	= static_cast< DWORD >( kRow.Symbol( "world" ) );
+			kPos.tPos.x	= kRow.Float( "x" );
+			kPos.tPos.z	= kRow.Float( "z" );
+			const bool bResult	= lpCharacter->m_mapTeleportMenu.insert( std::map< DWORD, T_WORLD_POSITION >::value_type( nMMI, kPos ) ).second;
+			if( bResult == false )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ EXIST MENU INDEX. NPC(%s), MMI_ID(%d) ]" ), lpCharacter->m_szKey, nMMI );
+				return FALSE;
+			}
+		}
+	}
+
+	strFile	= "Character/characterLang.csv";
+	FLTable kLang;
+	if( kLang.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "lang", FLColumn::SYMBOL }, { "sub_lang", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kLang )
+	{
+		LPCHARACTER lpCharacter	= FindNpc( mapNpc, kRow, strFile.c_str() );
+		if( lpCharacter == NULL )
+			return FALSE;
+		lpCharacter->m_vecdwLanguage.push_back( MAKELONG( kRow.Int( "sub_lang" ), kRow.Symbol( "lang" ) ) );
+	}
+
+	strFile	= "Character/characterTeleport.csv";
+	FLTable kTeleport;
+	if( kTeleport.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "x", FLColumn::FLOAT }, { "z", FLColumn::FLOAT }, { "comment", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kTeleport )
+	{
+		LPCHARACTER lpCharacter	= FindNpc( mapNpc, kRow, strFile.c_str() );
+		if( lpCharacter == NULL )
+			return FALSE;
+		lpCharacter->m_vecTeleportPos.push_back( D3DXVECTOR3( kRow.Float( "x" ), 0.0f, kRow.Float( "z" ) ) );
+	}
+
+	strFile	= "Character/characterVendorSlot.csv";
+	FLTable kVendorSlot;
+	if( kVendorSlot.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "lang", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "slot", FLColumn::INT }, { "name", FLColumn::STRING } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kVendorSlot )
+	{
+		LPCHARACTER lpCharacter	= FindNpc( mapNpc, kRow, strFile.c_str() );
+		if( lpCharacter == NULL || SlotInRange( kRow, strFile.c_str() ) == false )
+			return FALSE;
+		if( ForThisLanguage( kRow ) )
+			lpCharacter->m_venderSlot[ kRow.Int( "slot" ) ]	= LangText( kRow, "name" );
+	}
+
+	strFile	= "Character/characterVendorItem.csv";
+	FLTable kVendorItem;
+	if( kVendorItem.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "lang", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "slot", FLColumn::INT }, { "kind3", FLColumn::SYMBOL }, { "job", FLColumn::SYMBOL }, { "unique_min", FLColumn::INT }, { "unique_max", FLColumn::INT }, { "total", FLColumn::INT } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kVendorItem )
+	{
+		LPCHARACTER lpCharacter	= FindNpc( mapNpc, kRow, strFile.c_str() );
+		if( lpCharacter == NULL || SlotInRange( kRow, strFile.c_str() ) == false )
+			return FALSE;
+		if( ForThisLanguage( kRow ) == false )
+			continue;
+		LPVENDOR_ITEM pVendorItem	= new VENDOR_ITEM;
+		pVendorItem->m_nItemkind3	= kRow.Symbol( "kind3" );
+		pVendorItem->m_nItemJob		= kRow.Symbol( "job" );
+		pVendorItem->m_nUniqueMin	= kRow.Int( "unique_min" );
+		pVendorItem->m_nUniqueMax	= kRow.Int( "unique_max" );
+		pVendorItem->m_nTotalNum	= kRow.Int( "total" );
+		lpCharacter->m_venderItemAry[ kRow.Int( "slot" ) ].Add( pVendorItem );
+	}
+
+	strFile	= "Character/characterVendorFixed.csv";
+	FLTable kVendorFixed;
+	if( kVendorFixed.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "slot", FLColumn::INT }, { "item", FLColumn::SYMBOL } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kVendorFixed )
+	{
+		LPCHARACTER lpCharacter	= FindNpc( mapNpc, kRow, strFile.c_str() );
+		if( lpCharacter == NULL || SlotInRange( kRow, strFile.c_str() ) == false )
+			return FALSE;
+		LPVENDOR_ITEM pVendorItem	= new VENDOR_ITEM;
+		pVendorItem->m_dwItemId	= static_cast< DWORD >( kRow.Symbol( "item" ) );
+		lpCharacter->m_venderItemAry2[ kRow.Int( "slot" ) ].Add( pVendorItem );
+	}
+
+	strFile	= "Character/characterBuff.csv";
+	FLTable kBuff;
+	if( kBuff.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "skill", FLColumn::SYMBOL }, { "level", FLColumn::UINT }, { "min_player_level", FLColumn::INT }, { "max_player_level", FLColumn::INT }, { "time", FLColumn::UINT } } ) == false )
+		return FALSE;
+	for( const FLRow& kRow : kBuff )
+	{
+		LPCHARACTER lpCharacter	= FindNpc( mapNpc, kRow, strFile.c_str() );
+		if( lpCharacter == NULL )
+			return FALSE;
+		NPC_BUFF_SKILL kBuffSkill;
+		kBuffSkill.dwSkillID	= static_cast< DWORD >( kRow.Symbol( "skill" ) );
+		kBuffSkill.dwSkillLV	= kRow.UInt( "level" );
+		kBuffSkill.nMinPlayerLV	= kRow.Int( "min_player_level" );
+		kBuffSkill.nMaxPlayerLV	= kRow.Int( "max_player_level" );
+		kBuffSkill.dwSkillTime	= kRow.UInt( "time" );
+		lpCharacter->m_vecNPCBuffSkill.push_back( kBuffSkill );
+	}
+
 	return TRUE;
 }
 
@@ -3826,99 +3651,23 @@ void CGiftboxMan::Verify( void )
 
 BOOL CProject::LoadGiftbox( LPCTSTR lpszFileName )
 {
-	CScript s;
-	if( s.Load( lpszFileName ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "box", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "probability", FLColumn::UINT },
+		{ "count", FLColumn::INT }, { "flag", FLColumn::INT }, { "period", FLColumn::INT }, { "ability", FLColumn::INT }, { "note", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 
-	DWORD dwGiftbox, dwItem, dwProbability;
-	int	nNum;
-	BYTE	nFlag;
-	int	nSpan;
-	int	nAbilityOption;
-
-	s.GetToken();	// subject or FINISHED
-	while( s.tok != FINISHED )
+	// probability is out of 1000000 (the old script variants scaled it by 100, 10 or 1)
+	for( const FLRow& kRow : kTable )
 	{
-		if( s.Token == _T( "GiftBox" ) )
-		{
-			dwGiftbox	= s.GetNumber();
-			s.GetToken();	// {
-			dwItem	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				dwProbability	= s.GetNumber();
-				nNum	= s.GetNumber();
-				if( !CGiftboxMan::GetInstance()->AddItem( dwGiftbox, dwItem, dwProbability * 100, nNum ) )
-					return FALSE;
-				dwItem	= s.GetNumber();
-			}
-		}
-		else if( s.Token == _T( "GiftBox2" ) )
-		{
-			dwGiftbox	= s.GetNumber();
-			s.GetToken();	// {
-			dwItem	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				dwProbability	= s.GetNumber();
-				nNum	= s.GetNumber();
-				if( !CGiftboxMan::GetInstance()->AddItem( dwGiftbox, dwItem, dwProbability, nNum ) )
-					return FALSE;
-				dwItem	= s.GetNumber();
-			}
-		}
-		else if( s.Token == _T( "GiftBox3" ) )
-		{
-			dwGiftbox	= s.GetNumber();
-			s.GetToken();	// {
-			dwItem	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				dwProbability	= s.GetNumber();
-				nNum	= s.GetNumber();
-				nFlag	= static_cast< BYTE >( s.GetNumber() );
-				if( !CGiftboxMan::GetInstance()->AddItem( dwGiftbox, dwItem, dwProbability * 100, nNum, nFlag ) )
-					return FALSE;
-				dwItem	= s.GetNumber();
-			}
-		}
-		else if( s.Token == _T( "GiftBox4" ) || s.Token == _T( "GiftBox5" ) )
-		{
-			DWORD dwPrecision	= ( s.Token == _T( "GiftBox4" )? 100: 10 );
-			dwGiftbox	= s.GetNumber();
-			s.GetToken();	// {
-			dwItem	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				dwProbability	= s.GetNumber();
-				nNum	= s.GetNumber();
-				nFlag	= static_cast< BYTE >( s.GetNumber() );
-				nSpan	= s.GetNumber();	// period
-
-				if( !CGiftboxMan::GetInstance()->AddItem( dwGiftbox, dwItem, dwProbability * dwPrecision, nNum, nFlag, nSpan ) )
-					return FALSE;
-				dwItem	= s.GetNumber();
-			}
-		}
-		else if( s.Token == _T( "GiftBox6" ) )
-		{
-			dwGiftbox	= s.GetNumber();
-			s.GetToken();	// {
-			dwItem	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				dwProbability	= s.GetNumber();
-				nNum	= s.GetNumber();
-				nFlag	= static_cast< BYTE >( s.GetNumber() );
-				nSpan	= s.GetNumber();	// period
-				nAbilityOption	= s.GetNumber();	// +
-
-				if( !CGiftboxMan::GetInstance()->AddItem( dwGiftbox, dwItem, dwProbability * 10, nNum, nFlag, nSpan, nAbilityOption ) )
-					return FALSE;
-				dwItem	= s.GetNumber();
-			}
-		}
-		s.GetToken();
+		const DWORD dwGiftbox = static_cast< DWORD >( kRow.Symbol( "box" ) );
+		const DWORD dwItem = static_cast< DWORD >( kRow.Symbol( "item" ) );
+		const DWORD dwProbability = kRow.UInt( "probability" );
+		const int nNum = kRow.Int( "count" );
+		const BYTE nFlag = static_cast< BYTE >( kRow.Int( "flag" ) );
+		const int nSpan = kRow.Int( "period" );
+		const int nAbilityOption = kRow.Int( "ability" );
+		if( !CGiftboxMan::GetInstance()->AddItem( dwGiftbox, dwItem, dwProbability, nNum, nFlag, nSpan, nAbilityOption ) )
+			return FALSE;
 	}
 	CGiftboxMan::GetInstance()->Verify();
 	return TRUE;
@@ -4006,42 +3755,26 @@ FLPackItemProp::_T_ELEM * FLPackItemProp::Find( const DWORD dwPackItemID )
 
 BOOL CProject::LoadPackItem( LPCTSTR lpszFileName )
 {
-	CScript s;
-	if( s.Load( lpszFileName ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "pack", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "period", FLColumn::INT }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" },
+		{ "ability", FLColumn::INT }, { "count", FLColumn::INT }, { "note", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
-
-	DWORD dwPackItem, dwItem;
-	int nAbilityOption, nNum;
-	int	nSpan;
 
 	FLTRACE_LOG( PROGRAM_NAME, _T( "packItem" ) );
 	FLTRACE_LOG( PROGRAM_NAME, _T( "----------------------------------------" ) );
-	s.GetToken();	// subject or FINISHED
-	while( s.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
-		if( s.Token == _T( "PackItem" ) )
-		{
-			dwPackItem	= s.GetNumber();
-			nSpan	= s.GetNumber();
-			s.GetToken();	// {
-			dwItem	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				nAbilityOption	= s.GetNumber();
-				nNum	= s.GetNumber();
+		const DWORD dwPackItem = static_cast< DWORD >( kRow.Symbol( "pack" ) );
+		const int nSpan = kRow.Int( "period" );
+		const DWORD dwItem = static_cast< DWORD >( kRow.Symbol( "item" ) );
+		const int nAbilityOption = kRow.Int( "ability" );
+		const int nNum = kRow.Int( "count" );
+		if( PACK_ITEM_PROP().AddItem( dwPackItem, dwItem, nAbilityOption, nNum ) == FALSE )
+			return FALSE;
 
-				FLTRACE_LOG( PROGRAM_NAME, _T( "%d" ), dwPackItem );
-				if( PACK_ITEM_PROP().AddItem( dwPackItem, dwItem, nAbilityOption, nNum ) == FALSE )
-					return FALSE;
-
-				dwItem	= s.GetNumber();
-			}
-			//PPACKITEMELEM pPackItemElem	= CPackItem::GetInstance()->Open( dwPackItem );	->
-			FLPackItemProp::_T_ELEM * pPackItemElem	= PACK_ITEM_PROP().Find( dwPackItem );
-			if( pPackItemElem )
-				pPackItemElem->nSpan	= nSpan;
-		}
-		s.GetToken();
+		FLPackItemProp::_T_ELEM * pPackItemElem = PACK_ITEM_PROP().Find( dwPackItem );
+		if( pPackItemElem )
+			pPackItemElem->nSpan = nSpan;
 	}
 	FLTRACE_LOG( PROGRAM_NAME, _T( "----------------------------------------" ) );
 	return TRUE;
@@ -4062,102 +3795,102 @@ PSETITEMAVAIL CProject::GetSetItemAvail( int nAbilityOption )
 	return &m_aSetItemAvail[nAbilityOption-1];
 }
 
+// A piercing card: the bonus it gives when pierced into an item (one row per bonus, item = the card).
 BOOL CProject::LoadPiercingAvail( LPCTSTR lpszFileName )
 {
-	CScript s;
-	if( s.Load( lpszFileName ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "dst", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "adj", FLColumn::INT } } ) == false )
 		return FALSE;
 
-	DWORD dwItemId;
-	int nDstParam, nAdjParam;
-
-	s.GetToken();	// subject or FINISHED
-	while( s.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
-		if( s.Token == _T( "Piercing" ) )
-		{
-			dwItemId	= s.GetNumber();
-			s.GetToken();	// {
-			nDstParam	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				nAdjParam	= s.GetNumber();
-				if( !CPiercingAvail::GetInstance()->AddPiercingAvail( dwItemId, nDstParam, nAdjParam ) )
-					return FALSE;
-				nDstParam	= s.GetNumber();
-			}
-		}
-		else if( s.Token == _T( "SetItem" ) )
-		{
-			int nId;
-			char pszString[MAX_SETITEM_STRING];
-			nId		= s.GetNumber();
-
-			s.GetToken();
-			FLStrcpy( pszString, _countof( pszString ), s.Token );
-
-			CSetItem* pSetItem	= new CSetItem( nId, pszString );
-
-			s.GetToken();	// {
-			s.GetToken();	// categori
-			while( *s.token != '}' )
-			{
-				if( s.Token == _T( "Elem" ) )
-				{
-					s.GetToken();	// {
-					DWORD dwItemId	= s.GetNumber();
-					int nParts;
-					while( *s.token != '}' )
-					{
-						nParts	= s.GetNumber();
-						pSetItem->AddSetItemElem( dwItemId );
-						dwItemId	= s.GetNumber();
-					}
-					s.GetToken();
-				}
-				else if( s.Token == _T( "Avail" ) )
-				{
-					s.GetToken();	// {
-					int nDstParam	= s.GetNumber();
-					while( *s.token != '}' )
-					{
-						int nAdjParam	= s.GetNumber();
-						int nEquiped	= s.GetNumber();
-						pSetItem->AddItemAvail( nDstParam, nAdjParam, nEquiped );
-						nDstParam	= s.GetNumber();
-					}
-					s.GetToken();
-				}
-			}
-			pSetItem->SortItemAvail();
-			CSetItemFinder::GetInstance()->AddSetItem( pSetItem );
-		}
-
-		else if( s.Token == _T( "RandomOptItem" ) )
-		{
-			RANDOMOPTITEM randomOptItem;
-			randomOptItem.nId	= s.GetNumber();
-			s.GetToken();
-			FLStrcpy( randomOptItem.pszString, _countof( randomOptItem.pszString ), s.Token );
-			randomOptItem.nLevel	= s.GetNumber();
-			randomOptItem.dwProbability		= s.GetNumber();
-			s.GetToken();	// {
-			int nDstParam	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				int nAdjParam	= s.GetNumber();
-				randomOptItem.ia.anDstParam[randomOptItem.ia.nSize]		= nDstParam;
-				randomOptItem.ia.anAdjParam[randomOptItem.ia.nSize]		= nAdjParam;
-				randomOptItem.ia.nSize++;
-				nDstParam	= s.GetNumber();
-			}
-			CRandomOptItemGen::GetInstance()->AddRandomOption( &randomOptItem );
-		}
-		s.GetToken();
+		const DWORD dwItemId = static_cast< DWORD >( kRow.Symbol( "item" ) );
+		const int nDstParam = kRow.Symbol( "dst" );
+		const int nAdjParam = kRow.Int( "adj" );
+		if( !CPiercingAvail::GetInstance()->AddPiercingAvail( dwItemId, nDstParam, nAdjParam ) )
+			return FALSE;
 	}
-	CRandomOptItemGen::GetInstance()->Arrange();
-
 	return TRUE;
+}
+
+// a text id of the text catalog gives its text, anything else stays as it is (what CScript::GetToken did for the names of the old tables)
+static std::string FindCatalogText( const std::string& strId )
+{
+	std::map< std::string, std::string >::const_iterator it = CScript::m_mapString.find( strId );
+	return it != CScript::m_mapString.end() ? it->second : strId;
+}
+
+BOOL CProject::LoadSetItem( LPCTSTR lpszFileName )
+{
+	FLToml kToml;
+	if( kToml.Load( lpszFileName ) == false )
+		return FALSE;
+
+	for( const FLTomlTable& kSet : kToml.Tables( "set_item" ) )
+	{
+		kSet.Need( "id" );
+		kSet.Need( "name" );
+		const int nId = kSet.Int( "id" );
+		char pszString[MAX_SETITEM_STRING];
+		FLStrcpy( pszString, _countof( pszString ), FindCatalogText( kSet.String( "name" ) ).c_str() );
+
+		CSetItem* pSetItem = new CSetItem( nId, pszString );
+
+		for( const FLTomlTable& kElem : kSet.Tables( "elements" ) )
+		{
+			const DWORD dwItemId = static_cast< DWORD >( kElem.Symbol( "item", 0, "II_" ) );
+			kElem.Symbol( "part", 0, "PARTS_" );    // informative: the old reader read it and ignored it (checked here)
+			pSetItem->AddSetItemElem( dwItemId );
+		}
+
+		for( const FLTomlTable& kAvail : kSet.Tables( "avail" ) )
+		{
+			const int nDstParam = kAvail.Symbol( "dst", 0, "DST_" );
+			const int nAdjParam = kAvail.Int( "adj" );
+			const int nEquiped = kAvail.Int( "pieces" );
+			pSetItem->AddItemAvail( nDstParam, nAdjParam, nEquiped );
+		}
+		pSetItem->SortItemAvail();
+		CSetItemFinder::GetInstance()->AddSetItem( pSetItem );
+	}
+	kToml.ReportUnused();
+	return kToml.Ok();
+}
+
+BOOL CProject::LoadRandomOptItem( LPCTSTR lpszFileName )
+{
+	FLToml kToml;
+	if( kToml.Load( lpszFileName ) == false )
+	{
+		CRandomOptItemGen::GetInstance()->Arrange();    // the level index must exist even when the table is missing
+		return FALSE;
+	}
+
+	for( const FLTomlTable& kOption : kToml.Tables( "random_option" ) )
+	{
+		kOption.Need( "id" );
+		kOption.Need( "name" );
+		RANDOMOPTITEM randomOptItem;
+		randomOptItem.nId = kOption.Int( "id" );
+		FLStrcpy( randomOptItem.pszString, _countof( randomOptItem.pszString ), FindCatalogText( kOption.String( "name" ) ).c_str() );
+		randomOptItem.nLevel = kOption.Int( "level" );
+		randomOptItem.dwProbability = kOption.UInt( "probability" );
+		for( const FLTomlTable& kEffect : kOption.Tables( "effects" ) )
+		{
+			if( randomOptItem.ia.nSize >= MAX_ITEMAVAIL )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ random option %d: more than %d effects ]" ), randomOptItem.nId, MAX_ITEMAVAIL );
+				break;
+			}
+			randomOptItem.ia.anDstParam[randomOptItem.ia.nSize] = kEffect.Symbol( "dst", 0, "DST_" );
+			randomOptItem.ia.anAdjParam[randomOptItem.ia.nSize] = kEffect.Int( "adj" );
+			randomOptItem.ia.nSize++;
+		}
+		CRandomOptItemGen::GetInstance()->AddRandomOption( &randomOptItem );
+	}
+	kToml.ReportUnused();
+	CRandomOptItemGen::GetInstance()->Arrange();
+	return kToml.Ok();
 }
 
 CPiercingAvail::CPiercingAvail()
@@ -4609,96 +4342,50 @@ void CProject::OnAfterLoadPropItem()
 		}
 	}
 
-	LoadExcept( "ItemData/except.txt" );
+	LoadExcept( "ItemData/except.csv" );
 }
 
 
 BOOL CProject::LoadExcept( LPCTSTR lpszFilename )
 {
-	CScript s;
-	if( s.Load( lpszFilename ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFilename, { { "language", FLColumn::SYMBOL, FLColumn::REQUIRED, "LANG_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" },
+		{ "flight_speed", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "shop_able", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "circle_time", FLColumn::INT, FLColumn::NOT_REQUIRED },
+		{ "flag", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "min_limit_level", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "skill_ready_type", FLColumn::INT, FLColumn::NOT_REQUIRED },
+		{ "world_drop", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 
-	s.GetToken();	// subject or FINISHED
-	while( s.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
-		int nLang	= atoi( s.token );
-		//	BEGIN110324	needs checking... -_-;;;
+		if( kRow.Symbol( "language" ) != g_xFlyffConfig->GetMainLanguage() )
+			continue;
 
-		s.GetToken();	// {
-		s.GetToken();	// itemProp & moverProp
-		while( *s.token != '}' )
+		const DWORD dwID	= kRow.Symbol( "item" );
+		if( kRow.IsSet( "world_drop" ) && !kRow.Int( "world_drop" ) )
+			m_setExcept.insert( dwID );
+
+		PT_ITEM_SPEC pItemProp	= g_xSpecManager->GetSpecItem( dwID );
+		if( pItemProp == NULL )
 		{
-			if( s.Token == "ItemProp" )
-			{
-				s.GetToken();	// {
-				s.GetToken();	// dwID
-				while( *s.token != '}' )
-				{
-					DWORD dwID	= atoi( s.token );
-					PT_ITEM_SPEC pItemProp	= g_xSpecManager->GetSpecItem( dwID );
-					s.GetToken();	// {
-					s.GetToken();	// attribute
-					while( *s.token != '}' )
-					{
-						if( g_xFlyffConfig->GetMainLanguage() != nLang )
-						{
-							s.GetToken();
-							continue;
-						}
-						if( s.Token == "fFlightSpeed" )
-						{
-							s.GetToken();	// =
-							pItemProp->fFlightSpeed	= s.GetFloat();
-							s.GetToken();	// ;
-						}
-						else if( s.Token == "dwShopAble" )
-						{
-							s.GetToken();	// =
-							pItemProp->dwShopAble	= s.GetNumber();
-							s.GetToken();	// ;
-						}
-						else if( s.Token == "dwCircleTime" )
-						{
-							s.GetToken();	// =
-							pItemProp->dwCircleTime	= s.GetNumber();
-							s.GetToken();	// ;
-						}
-						else if( s.Token == "dwFlag" )
-						{
-							s.GetToken();	// =
-							pItemProp->dwFlag	= s.GetNumber();
-							s.GetToken();	// ;
-						}
-						else if( s.Token == "dwLimitLevel1" )
-						{
-							s.GetToken();	// =
-							pItemProp->nMinLimitLevel	= s.GetNumber();
-							s.GetToken();	// ;
-						}
-						else if( s.Token == "dwSkillReadyType" )
-						{	// Geumranjigyo
-							s.GetToken();	// =
-							pItemProp->dwSkillReadyType		= s.GetNumber();
-							s.GetToken();	// ;
-						}
-						else if( s.Token == "worldDrop" )
-						{
-							s.GetToken();	// =
-							BOOL b	= (BOOL)s.GetNumber();
-							if( !b )
-								m_setExcept.insert( dwID );
-							s.GetToken();	// ;
-						}
-						s.GetToken();	// attribute
-					}
-					s.GetToken();	// dwID
-				}
-			}
-			s.GetToken();	// SkillProp OR moverProp
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %u: ITEM NOT IN THE ITEM SPEC (%u) ]" ), lpszFilename, (unsigned)kRow.Index() + 1, dwID );
+			continue;
 		}
-		s.GetToken();	// lang
+
+		if( kRow.IsSet( "flight_speed" ) )
+			pItemProp->fFlightSpeed	= kRow.Float( "flight_speed" );
+		if( kRow.IsSet( "shop_able" ) )
+			pItemProp->dwShopAble	= kRow.Int( "shop_able" );
+		if( kRow.IsSet( "circle_time" ) )
+			pItemProp->dwCircleTime	= kRow.Int( "circle_time" );
+		if( kRow.IsSet( "flag" ) )
+			pItemProp->dwFlag	= kRow.Int( "flag" );
+		if( kRow.IsSet( "min_limit_level" ) )
+			pItemProp->nMinLimitLevel	= kRow.Int( "min_limit_level" );
+		if( kRow.IsSet( "skill_ready_type" ) )
+			pItemProp->dwSkillReadyType	= kRow.Int( "skill_ready_type" );
 	}
+
+
 	return TRUE;
 }
 

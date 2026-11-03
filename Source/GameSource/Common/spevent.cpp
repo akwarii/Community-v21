@@ -1,5 +1,6 @@
 #include "StdAfx.h"
 #include "FLTable.h"
+#include "FLToml.h"
 #include "spevent.h"
 #include "Script.h"
 #ifdef __WORLDSERVER
@@ -197,198 +198,138 @@ void CEventGeneric::Clear( BOOL bDestructor )
 #endif	// __EVENT_0117
 }
 
+#ifdef __DBSERVER
+namespace
+{
+	// A local date and time of the file as time_t (0 when the date is missing).
+	time_t ReadEventTime( const FLTomlTable& kEvent, const char* szDate, const char* szTime )
+	{
+		int nYear = 0, nMonth = 0, nDay = 0, nHour = 0, nMinute = 0, nSecond = 0;
+		const bool bDate	= kEvent.Date( szDate, nYear, nMonth, nDay );
+		kEvent.Time( szTime, nHour, nMinute, nSecond );
+		if( bDate == false )
+			return 0;
+		return static_cast< time_t >( CTime( nYear, nMonth, nDay, nHour, nMinute, nSecond ).GetTime() );
+	}
+}
+#endif	// __DBSERVER
+
 BOOL CEventGeneric::LoadScript( LPCSTR lpFilename )
 {
-	CScript s;
-	if( s.Load( lpFilename ) == FALSE )
+	FLToml kToml;
+	if( kToml.Load( lpFilename ) == false )
 		return FALSE;
-	s.GetToken();	// subject or FINISHED
 
-
-	while( s.tok != FINISHED )
+	// Every program reads the title; the database server the times, drop items and factors, the world server the limit level, the attendance prizes and the spawn.
+	// What a program does not read is marked as read, so that only real typos are reported.
+	BOOL bValid	= TRUE;
+	for( const FLTomlTable& kEvent : kToml.Tables( "event" ) )
 	{
-		if( s.Token == _T( "Event" ) )
+		if( kEvent.Need( "id" ) == false )
+			continue;
+		const int nId	= kEvent.Int( "id" );
+		if( nId < 500 || nId > 531 )		// the event flag is 1 << ( id - 500 )
 		{
-			PEVENT_GENERIC pEvent	= new EVENT_GENERIC;
-			pEvent->nId		= s.GetNumber();
-			pEvent->nFlag	= 0x00000001 << ( pEvent->nId - 500 );
-			m_lspEvent.push_back( pEvent );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML %s line %d event.id: %d is outside 500 ... 531 ]" ), lpFilename, kEvent.Line( "id" ), nId );
+			bValid	= FALSE;
+			continue;
+		}
 
-			s.GetToken();	// {
-			s.GetToken();
-			while( *s.token != '}' )
+		PEVENT_GENERIC pEvent	= new EVENT_GENERIC;
+		pEvent->nId		= nId;
+		pEvent->nFlag	= 0x00000001 << ( pEvent->nId - 500 );
+		m_lspEvent.push_back( pEvent );
+
+		// the title of the main language of this program (the last entry of a language wins)
+		for( const FLTomlTable& kTitle : kEvent.Tables( "title" ) )
+		{
+			const int nLang	= kTitle.Symbol( "language", LANG_MAX, "LANG_" );
+			const std::string strTitle	= kTitle.String( "text" );
+			if( nLang == g_xFlyffConfig->GetMainLanguage() )
+				FLStrcpy( pEvent->pszTitle, _countof( pEvent->pszTitle ), strTitle.c_str() );
+		}
+
+#ifdef __DBSERVER
+		pEvent->tStart	= ReadEventTime( kEvent, "start_date", "start_time" );
+		pEvent->tEnd	= ReadEventTime( kEvent, "end_date", "end_time" );
+		for( const FLTomlTable& kItem : kEvent.Tables( "item" ) )
+			AddItem( pEvent->nId, static_cast< DWORD >( kItem.Symbol( "item", 0, "II_" ) ), kItem.Int( "max" ), kItem.Int( "count" ) );
+		pEvent->fExpFactor		= kEvent.Float( "exp_factor", pEvent->fExpFactor );
+		pEvent->fItemDropRate	= kEvent.Float( "item_drop_rate", pEvent->fItemDropRate );
+#else	// __DBSERVER
+		kEvent.Has( "start_date" );
+		kEvent.Has( "start_time" );
+		kEvent.Has( "end_date" );
+		kEvent.Has( "end_time" );
+		kEvent.Has( "exp_factor" );
+		kEvent.Has( "item_drop_rate" );
+		for( const FLTomlTable& kItem : kEvent.Tables( "item" ) )
+			kItem.Skip();
+#endif	// __DBSERVER
+
+#ifdef __WORLDSERVER
+		if( kEvent.Has( "limit_level" ) )
+			m_mapEventLimitLevel.insert( std::map<int, int>::value_type( pEvent->nId, kEvent.Int( "limit_level" ) ) );
+
+		for( const FLTomlTable& kRoll : kEvent.Tables( "call_the_roll_items" ) )
+		{
+			kRoll.Need( "day" );
+			kRoll.Need( "item" );
+			kRoll.Need( "count" );
+			kRoll.Need( "flag" );
+			const int nCallTheRollCount	= kRoll.Int( "day" );
+			const DWORD dwItemId	= static_cast< DWORD >( kRoll.Symbol( "item", 0, "II_" ) );
+			const int nItemNum		= kRoll.Int( "count" );
+			const int nBinds		= kRoll.Int( "flag" );
+
+			PT_ITEM_SPEC pItemProp = NULL;
+			pItemProp = g_xSpecManager->GetSpecItem( dwItemId );
+
+			if( nCallTheRollCount < 0 || pItemProp == NULL || nItemNum <= 0 || nBinds < 0 )
 			{
-				if( s.Token == _T( "Title" ) )
-				{
-					s.GetToken();	// {
-					int nLang	= s.GetNumber();
-					while( *s.token != '}' )
-					{
-						s.GetLastFull();
-						CString token	= s.token;
-						token.Replace( "\"", "" );
-						if( nLang == g_xFlyffConfig->GetMainLanguage() )
-						{
-							CString str		= token;
-							FLStrcpy( pEvent->pszTitle, _countof( pEvent->pszTitle ), (LPCSTR)str );
-						}
-						nLang	= s.GetNumber();
-					}
-				}
+				::AfxMessageBox( "CEventGeneric::LoadScript - Invalid Data. Check Event/propEvent.toml call_the_roll_items" );
+				ExitProcess( 0 );
+			}
 
-				else if( s.Token == _T( "Time" ) )
-				{
-#ifdef __DBSERVER
-					s.GetToken();	// {
-					int nYear	= s.GetNumber();
-					int nMonth	= s.GetNumber();
-					int nDay	= s.GetNumber();
-					int nHour	= s.GetNumber();
-					CTime t	= CTime( nYear, nMonth, nDay, nHour, 0, 0 );
-					pEvent->tStart	= (time_t)( t.GetTime() );
-					nYear	= s.GetNumber();
-					nMonth	= s.GetNumber();
-					nDay	= s.GetNumber();
-					nHour	= s.GetNumber();
-					t	= CTime( nYear, nMonth, nDay, nHour, 0, 0 );
-					pEvent->tEnd	= (time_t)( t.GetTime() );
-					s.GetToken();	// }
-#else	// __DBSERVER
-					s.GetToken();
-					s.GetToken();
-					s.GetToken();
-					s.GetToken();
-					s.GetToken();
-					s.GetToken();
-					s.GetToken();
-					s.GetToken();
-					s.GetToken();
-					s.GetToken();
-#endif	// __DBSERVER
-				}
-				else if( s.Token == _T( "Item" ) )
-				{
-#ifdef __DBSERVER
-					s.GetToken();	// {
-					DWORD dwItemId	= s.GetNumber();
-					while( *s.token != '}' )
-					{
-						if( dwItemId == 0 )
-						{
-							//
-						}
-						int nMax	= s.GetNumber();
-						int nNum	= s.GetNumber();
-						if( FALSE == AddItem( pEvent->nId, dwItemId, nMax, nNum ) )
-						{
-							//
-						}
-						dwItemId	= s.GetNumber();
-					}
-#else	// __DBSERVER
-					s.GetToken();
-					s.GetToken();
-					while( *s.token != '}' )
-					{
-						s.GetToken();
-						s.GetToken();
-						s.GetToken();
-					}
-#endif	// __DBSERVER
-				}
-				else if( s.Token == _T( "fExpFactor" ) )
-				{
-#ifdef __DBSERVER
-					pEvent->fExpFactor	= s.GetFloat();
-#else	// __DBSERVER
-					s.GetToken();
-#endif	// __DBSERVER
-				}
-				else if( s.Token == _T( "fItemDropRate" ) )
-				{
-#ifdef __DBSERVER
-					pEvent->fItemDropRate = s.GetFloat();
-#else	// __DBSERVER
-					s.GetToken();
-#endif	// __DBSERVER
-				}
-				else if( s.Token == _T( "Spawn" ) )
-				{
-#if defined(__WORLDSERVER ) && defined(__EVENT_0117)
-					s.GetToken();	// {
-					DWORD dwType	= s.GetNumber();
-					DWORD dwIndex	= s.GetNumber();
-					int nMax	= s.GetNumber();
-					float fRatio	= s.GetFloat();
-					DWORD dwInterval	= 86400000 / nMax;	// 86400000	= 1 day
-					AddSpawn( pEvent->nId, dwType, dwIndex, nMax, fRatio, dwInterval );
-					s.GetToken();	// }
+			AddCallTheRollItem( nCallTheRollCount, dwItemId, nItemNum, nBinds );
+		}
 #else	// __WORLDSERVER
-					s.GetToken();
-					s.GetToken();
-					s.GetToken();
-					s.GetToken();
-					s.GetToken();
-					s.GetToken();
+		kEvent.Has( "limit_level" );
+		for( const FLTomlTable& kRoll : kEvent.Tables( "call_the_roll_items" ) )
+			kRoll.Skip();
 #endif	// __WORLDSERVER
-				}
 
-				else if( s.Token == _T( "EventLimitLevel" ) )
-				{
-#ifdef __WORLDSERVER
-					s.GetToken();	// {
-					int nEventLimitLevel	= s.GetNumber();
-					m_mapEventLimitLevel.insert( std::map<int, int>::value_type( pEvent->nId, nEventLimitLevel ) );
-					s.GetToken();
-#else	// __WORLDSERVER
-					s.GetToken();
-					s.GetToken();
-					s.GetToken();
-#endif	// __WORLDSERVER
-				}
-
-				else if( s.Token == _T( "CallTheRollItem" ) )
-				{
-#ifdef __WORLDSERVER
-					s.GetToken();	// {
-					int nCallTheRollCount	= s.GetNumber();
-					while( *s.token != '}' )
-					{
-						DWORD dwItemId	= s.GetNumber();
-						int nItemNum	= s.GetNumber();
-						int nBinds		= s.GetNumber();
-
-						PT_ITEM_SPEC pItemProp = NULL;
-						pItemProp = g_xSpecManager->GetSpecItem( dwItemId );
-
-						if( nCallTheRollCount < 0 || pItemProp == NULL || nItemNum <= 0 || nBinds < 0 )
-						{
-							::AfxMessageBox( "CEventGeneric::LoadScript - Invalid Data. Check Event/propEvent.script CallTheRollItem" );
-							ExitProcess( 0 );
-						}
-
-						AddCallTheRollItem( nCallTheRollCount, dwItemId, nItemNum, nBinds );
-
-						nCallTheRollCount	= s.GetNumber();
-					}
-#else	// __WORLDSERVER
-					s.GetToken();
-					s.GetToken();
-					while( *s.token != '}' )
-					{
-						s.GetToken();
-						s.GetToken();
-						s.GetToken();
-						s.GetToken();
-					}
-#endif	// __WORLDSERVER
-				}
-				s.GetToken();
+#if defined(__WORLDSERVER) && defined(__EVENT_0117)
+		const FLTomlTable kSpawn	= kEvent.Table( "spawn" );
+		if( kSpawn.Valid() )
+		{
+			kSpawn.Need( "type" );
+			kSpawn.Need( "index" );
+			kSpawn.Need( "max" );
+			kSpawn.Need( "ratio" );
+			const DWORD dwType	= static_cast< DWORD >( kSpawn.Symbol( "type", 0, "OT_" ) );
+			const DWORD dwIndex	= static_cast< DWORD >( kSpawn.Symbol( "index" ) );
+			const int nMax		= kSpawn.Int( "max" );
+			const float fRatio	= kSpawn.Float( "ratio" );
+			if( nMax <= 0 )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML %s line %d event.spawn.max: %d must be positive ]" ), lpFilename, kSpawn.Line( "max" ), nMax );
+				bValid	= FALSE;
+			}
+			else
+			{
+				DWORD dwInterval	= 86400000 / nMax;	// 86400000	= 1 day
+				AddSpawn( pEvent->nId, dwType, dwIndex, nMax, fRatio, dwInterval );
 			}
 		}
-		s.GetToken();
+#else	// __WORLDSERVER
+		kEvent.Table( "spawn" ).Skip();
+#endif	// __WORLDSERVER
 	}
-	return TRUE;
+	kToml.ReportUnused();
+
+
+	return ( kToml.Ok() && bValid ) ? TRUE : FALSE;
 }
 
 BOOL CEventGeneric::AddItem( int nEvent, DWORD dwItemId, int nMax, int nNum )

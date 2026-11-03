@@ -33,9 +33,7 @@ propJob   "Character/propJob.csv"
 propCtrl   "Mover/propCtrl.csv"
 propSkillAdd "SkillData/propSkillAdd.csv"
 
-character "Character/character.script"
-character "Character/character-etc.script"
-character "Character/character-school.script"
+character "Character/character.csv"
 
 propQuest "Quest/propQuest.script"
 propQuest "Quest/propQuest-RequestBox.script"

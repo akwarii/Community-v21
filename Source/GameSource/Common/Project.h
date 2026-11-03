@@ -1064,10 +1064,6 @@ public:
 	BOOL			LoadPropCtrl( LPCTSTR lpszFileName, CIndexArray<CtrlProp>*	apObjProp);
 	BOOL			LoadMotionProp( LPCTSTR lpszFileName );
 	BOOL			LoadExpTable();
-	BOOL			LoadPropMoverEx_AI_SCAN( LPCTSTR szFileName, CScript &script, int nVal );
-	BOOL			LoadPropMoverEx_AI_BATTLE( LPCTSTR szFileName, CScript &script, int nVal );
-	BOOL			LoadPropMoverEx_AI_MOVE( LPCTSTR szFileName, CScript &script, int nVal );
-	BOOL			LoadPropMoverEx_AI( LPCTSTR szFileName, CScript &script, int nVal );
 	BOOL			LoadPropMoverEx( LPCTSTR szFileName );
 	BOOL			LoadJobItem();
 	CString			GetLangScript( CScript& script );
@@ -1087,6 +1083,8 @@ public:
 	BOOL			LoadGiftbox( LPCTSTR lpszFileName );
 	BOOL			LoadPackItem( LPCTSTR lpszFileName );
 	BOOL			LoadPiercingAvail( LPCTSTR lpszFileName );
+	BOOL			LoadSetItem( LPCTSTR lpszFileName );
+	BOOL			LoadRandomOptItem( LPCTSTR lpszFileName );
 	DWORD			GetTextColor( DWORD dwIndex );
 	LPCTSTR			GetText( DWORD dwIndex );
 	LPCTSTR			GetGuildAppell( int nAppell );

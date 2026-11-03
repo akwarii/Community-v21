@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 
 #include "FLDropPenalty_ByLevelDist.h"
 
@@ -26,31 +27,26 @@ void FLDropPenalty_ByLevelDist::Load()
 	//After items are loaded
 	const TCHAR szFileName[] = _T( "DropItem/propDropLevelPenalty.csv" );
 
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	CScript kScript;
-	if( kScript.Load( szFullPath ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( szFileName, { { "levelDifference", FLColumn::STRING }, { "itemRate", FLColumn::FLOAT }, { "goldRate", FLColumn::FLOAT } } ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFileName );
 		return;
 	}
 
 
-	for( int line = 0; kScript.tok != FINISHED; ++line )
+	for( const FLRow& kRow : kTable )
 	{
-		//1. preread
-		kScript.GetToken( TRUE );
-		if( kScript.Token == "" )
-			continue;
+		const int line	= static_cast< int >( kRow.Index() );
 
-		std::string strLevel	= kScript.Token.GetString();
+		//1. preread
+		std::string strLevel	= kRow.String( "levelDifference" );
 		std::transform( strLevel.begin(), strLevel.end(), strLevel.begin(), toupper );
 
-		const int nLevelMax		= ( strLevel == "MAX" ) ? MAX_3RD_LEGEND_LEVEL : atoi( kScript.Token );
+		const int nLevelMax		= ( strLevel == "MAX" ) ? MAX_3RD_LEGEND_LEVEL : atoi( strLevel.c_str() );
 
-		const float fItemRate	= kScript.GetFloat( TRUE );
-		const float fGoldRate	= kScript.GetFloat( TRUE );
+		const float fItemRate	= kRow.Float( "itemRate" );
+		const float fGoldRate	= kRow.Float( "goldRate" );
 
 
 		//2. insert
@@ -76,6 +72,7 @@ void FLDropPenalty_ByLevelDist::Load()
 
 		nOldLevel				= data.nLevelDist;
 	}
+
 }
 
 

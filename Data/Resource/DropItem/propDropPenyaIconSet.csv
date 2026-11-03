@@ -1,5 +1,6 @@
 //When Penya drops from a monster, the Penya seed type is chosen according to the largest value in column A that the selected amount falls into. When a Penya seed is added (such as a bigger pouch), a new item must be created by referring to the existing Penya seeds in ItemData/Spec_Item.txt. Then adjust the index amounts and set the index of the last seed to MAX.,
 //Index,Penya seed type
+gold,item
 20,II_GOLD_SEED1
 50,II_GOLD_SEED2
 100,II_GOLD_SEED3

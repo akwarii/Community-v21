@@ -2,6 +2,7 @@
 #include "StdAfx.h"
 
 #include "WndFlyffPieceSystem.h"
+#include "FLTable.h"
 
 // Included out of necessity because of the 18th update.
 #include "../Neuz/DPClient.h"
@@ -148,7 +149,7 @@ bool CWndFlyffPieceSystem::CreateExchangeItemKindList()
 
 	m_pExchangeItemKindList->DeleteAllItems( );
 
-	if( FALSE == ParsingScript( _T("ItemData/propFlyffpiece.script") ) )
+	if( FALSE == ParsingScript( _T("ItemData/propFlyffpiece.csv") ) )
 		FLERROR_ASSERT_LOG_RETURN( FALSE, false, _T("[Flyff Piece System] Failed to read script.") );
 
 	// Filter out only the top roots that have no parent
@@ -214,67 +215,29 @@ bool CWndFlyffPieceSystem::CreateExchangeItemKindList()
 //---------------------------------------------------------------------------------------------
 bool CWndFlyffPieceSystem::ParsingScript( const char* szFileName )
 {
-	CScript script;
-	if( FALSE == script.Load( _T( szFileName ) ) )
+	FLTable kTable;
+	if( kTable.Load( szFileName, { { "id", FLColumn::UINT, FLColumn::UNIQUE }, { "parent", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "title", FLColumn::STRING },
+		{ "type1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "TYPE1_" }, { "type2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "TYPE2_" } } ) == false )
 		FLERROR_ASSERT_LOG_RETURN( FALSE, false, _T("[Flyff Piece System] Failed to read script file - [ %s ]."), szFileName );
 
 	if( !m_mapTreeData.empty( ) )
 		AssDeleter< mapTreeDataContainer >()( m_mapTreeData );
 
-	DWORD dwKey = script.GetNumber(); // ID;
-
-	UINT nCount( 0 );
-	while( script.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
 		TREEDATA* pData = new WndFlyffPieceSystem::TREEDATA;
-		FLERROR_ASSERT_LOG_DO( pData, continue, _T("[Flyff Piece System] Tree data pointer is invalid.") );
-
-		pData->_dwKey = dwKey;
+		pData->_dwKey = kRow.UInt( "id" );
 		FLERROR_ASSERT_LOG_DO( pData->_dwKey, continue, _T("[Flyff Piece System] Key value is 0!!") );
 
-		int nBlock( 0 );
+		if( kRow.IsSet( "parent" ) )
+			pData->_dwParentKey = kRow.UInt( "parent" );
 
-		do
-		{
-			script.GetToken();
-			if( script.Token == _T( "{" ) )
-			{
-				++nBlock;
-			}
-			else if( script.Token == _T( "}" ) )
-			{
-				--nBlock;
-			}
-			else if( script.Token == _T( "parent" ) )
-			{
-				script.GetToken(); // (
-				pData->_dwParentKey = script.GetNumber( );
-				script.GetToken(); // )
-				script.GetToken(); // ;
-			}
-			else if( script.Token == _T( "title" ) )
-			{
-				script.GetToken(); // (
-				CString strTemp = prj.GetLangScript( script );
-				BOOL bOK = script.GetStringByStringKey( std::string( strTemp.GetString() ), strTemp );
-				if( bOK )
-					pData->_strTitle = strTemp;
-			}
-			else if( script.Token == _T( "type1" ) )
-			{
-				script.GetToken(); // (
-				pData->_dwType[0] = script.GetNumber( );
-				script.GetToken(); // )
-				script.GetToken(); // ;
-			}
-			else if( script.Token == _T( "type2" ) )
-			{
-				script.GetToken(); // (
-				pData->_dwType[1] = script.GetNumber( );
-				script.GetToken(); // )
-				script.GetToken(); // ;
-			}
-		}while( nBlock > 0 && script.tok != FINISHED );
+		std::map<std::string, std::string>::const_iterator itText = CScript::m_mapString.find( kRow.String( "title" ) );
+		if( itText != CScript::m_mapString.end() )
+			pData->_strTitle = CString( itText->second.c_str() );
+
+		pData->_dwType[0] = kRow.Symbol( "type1" );
+		pData->_dwType[1] = kRow.Symbol( "type2" );
 
 		if( pData->_dwType[0] && pData->_dwType[1] )
 		{
@@ -302,9 +265,8 @@ bool CWndFlyffPieceSystem::ParsingScript( const char* szFileName )
 				SAFE_DELETE( pData );
 			}
 		}
-
-		dwKey = script.GetNumber(); // ID;
 	}
+
 
 	return TRUE;
 }

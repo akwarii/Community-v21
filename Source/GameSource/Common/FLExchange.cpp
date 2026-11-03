@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "FLToml.h"
 #include "FLExchange.h"
 #include <defineNeuz.h>
 
@@ -178,654 +179,235 @@ bool	FLExchange::IsPenyaItem(  const DWORD dwItemID  ) const
 }
 
 
-bool	FLExchange::LoadScript()
+bool    FLExchange::LoadScript()
 {
-	CScanner kScanner;
+	FLToml kToml;
 
-	if( kScanner.Load( "ItemData/Exchange_Script.txt" ) == FALSE )
+	if( kToml.Load( "ItemData/Exchange_Script.toml" ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ ItemData/Exchange_Script.txt LOAD FAILED. ]" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ ItemData/Exchange_Script.toml LOAD FAILED. ]" ) );
 		return false;
 	}
 
-	kScanner.GetToken();		// MMI ID
-
-	while( kScanner.tok != FINISHED )
+	// One condition item (bPay false) or payment item of a set, validated like the old script reader did; rdwSumPaymentProb is the running sum of the payment chances.
+	auto ReadItem = [this]( const FLTomlTable& kRow, const BYTE byExchangeType, const bool bPay, const char* szMMIID, DWORD& rdwSumPaymentProb, T_EXCHANGE_ITEM& rItem ) -> bool
 	{
-		DWORD dwMenuID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
+		const char* szWhat = bPay ? "PAY" : "CONDITION";
+
+		kRow.Need( "item" );
+		rItem.dwItemID = static_cast<DWORD>( kRow.Symbol( "item", static_cast<int>( NULL_ID ) ) );
+		if( IsPenyaItem( rItem.dwItemID ) )
+			FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[EXCHANGE SCRIPT] Not Support PENYA Please Fix Script!!") );
+
+		PT_ITEM_SPEC pItemSpec = g_xSpecManager->GetSpecItem( rItem.dwItemID );
+		if( pItemSpec == NULL )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ %s ITEM ID INVALID. MMI_ID:(%s), ITEM_ID:(%d) ]" ), szWhat, szMMIID, rItem.dwItemID );
+			return false;
+		}
+
+		if( byExchangeType == EXCHANGE_TYPE_ENCHANT_MOVE )
+		{
+			rItem.nItemQuantity = 1;
+		}
+		else
+		{
+			rItem.nItemQuantity = kRow.Int( "count" );
+			if( rItem.nItemQuantity <= 0 )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ %s ITEM NUM INVALID. MMI_ID:(%s), ITEM_ID:(%d), ITEM_NUM:(%d) ]" ), szWhat, szMMIID, rItem.dwItemID, rItem.nItemQuantity );
+				return false;
+			}
+
+			if( rItem.nItemQuantity > MAX_ITEMQUANTITYCOUNT )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[EXCHANGE SCRIPT] WARNING!! %s ITEM QUANTITY COUNT TOO MUCH - MAXIMUM [%d]. Maybe UserInterface Clip - MMI_ID:(%s) ]" ), szWhat, MAX_ITEMQUANTITYCOUNT, szMMIID );
+				FLASSERT( NULL );
+			}
+		}
+
+		if( bPay )
+		{
+			if( byExchangeType == EXCHANGE_TYPE_ENCHANT_MOVE )
+			{
+				rItem.dwPaymentProb = MAX_PAYMENT_PROB;
+			}
+			else
+			{
+				kRow.Need( "prob" );
+				rItem.dwPaymentProb = kRow.UInt( "prob" );
+				rdwSumPaymentProb += rItem.dwPaymentProb;
+				rItem.dwPaymentProb = rdwSumPaymentProb;
+				if( rdwSumPaymentProb > MAX_PAYMENT_PROB )
+				{
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ PAYMENT PROB SUM INVALID. MMI_ID:(%s), ITEM_ID:(%d), PROB:(%d) ]" ), szMMIID, rItem.dwItemID, rdwSumPaymentProb );
+					return false;
+				}
+			}
+
+			// the flag of the received item (soulbound...), absent = normal
+			if( kRow.Has( "flag" ) )
+				rItem.byItemFlag = static_cast<BYTE>( kRow.Int( "flag" ) );
+		}
+
+		if( byExchangeType == EXCHANGE_TYPE_ENCHANT_ITEM )
+		{
+			const std::vector<int> anGeneral = kRow.Ints( "general" );
+			const std::vector<int> anAttribute = kRow.Ints( "attribute" );
+			if( anGeneral.size() != 2 || anAttribute.size() != 2 )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ %s ENCHANT LEVEL RANGES MISSING (general and attribute need [min, max]). MMI_ID:(%s), ITEM_ID:(%d) ]" ), szWhat, szMMIID, rItem.dwItemID );
+				return false;
+			}
+
+			rItem.dwMinGeneralEnchant = static_cast<DWORD>( anGeneral[0] );
+			rItem.dwMaxGeneralEnchant = static_cast<DWORD>( anGeneral[1] );
+			if( rItem.dwMinGeneralEnchant > rItem.dwMaxGeneralEnchant )
+			{
+				FLERROR_LOG( PROGDLG_NORMAL, _T( "[ %s GENERAL ENCHANT LEVEL INVALID. MMI_ID:(%s), MIN:(%d), MAX:(%d) ]" ), szWhat, szMMIID, rItem.dwMinGeneralEnchant, rItem.dwMaxGeneralEnchant );
+				return false;
+			}
+
+			rItem.dwMinAttributeEnchant = static_cast<DWORD>( anAttribute[0] );
+			rItem.dwMaxAttributeEnchant = static_cast<DWORD>( anAttribute[1] );
+			if( rItem.dwMinAttributeEnchant > rItem.dwMaxAttributeEnchant )
+			{
+				FLERROR_LOG( PROGDLG_NORMAL, _T( "[ %s ATTRIBUTE ENCHANT LEVEL INVALID. MMI_ID:(%s), MIN:(%d), MAX:(%d) ]" ), szWhat, szMMIID, rItem.dwMinAttributeEnchant, rItem.dwMaxAttributeEnchant );
+				return false;
+			}
+
+			rItem.byAttributeKind = static_cast<BYTE>( kRow.Int( "attribute_kind" ) );
+			rItem.bCheckScriptAttribute = static_cast<bool>( kRow.Int( "check_attribute" ) != 0 );
+			if( rItem.bCheckScriptAttribute == true
+				&& ( rItem.byAttributeKind <= SAI79::NO_PROP || rItem.byAttributeKind >= SAI79::END_PROP ) )
+			{
+				FLERROR_LOG( PROGDLG_NORMAL, _T( "[ %s ATTRIBUTE PROPERTY INVALID. MMI_ID:(%s), PROP:(%d) ]" ), szWhat, szMMIID, rItem.byAttributeKind );
+				return false;
+			}
+		}
+
+		return true;
+	};
+
+	for( const FLTomlTable& kMenu : kToml.Tables( "menu" ) )
+	{
+		kMenu.Need( "id" );
+		const std::string strMMIID = kMenu.String( "id" );
+		const DWORD dwMenuID = static_cast<DWORD>( kMenu.Symbol( "id", static_cast<int>( NULL_ID ) ) );
 		if( dwMenuID == NULL_ID || dwMenuID >= MAX_MOVER_MENU )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ MMI ID INVALID. MMI_ID:(%s) ]" ), kScanner.Token.GetString() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ MMI ID INVALID. MMI_ID:(%s) ]" ), strMMIID.c_str() );
 			return false;
 		}
 
 		TCHAR szMMIID[128] = { 0, };
-		FLStrcpy( szMMIID, _countof( szMMIID ), kScanner.Token );
+		FLStrcpy( szMMIID, _countof( szMMIID ), strMMIID.c_str() );
 
-		kScanner.GetToken();	// {
-		FLASSERT( kScanner.Token == "{" );
-
-		T_EXCHANGE_DATA	kSetList;
+		T_EXCHANGE_DATA kSetList;
 		DWORD dwNth = 0;
 
-		kScanner.GetToken();
-		while( kScanner.Token != "}" )
+		const std::vector<int> anDescription = kMenu.Symbols( "description" );
+		for( size_t i = 0; i < anDescription.size(); ++i )
 		{
-			if( kScanner.Token == "DESCRIPTION" )
+			const DWORD dwTextID = static_cast<DWORD>( anDescription[i] );
+			if( dwTextID == NULL_ID )
 			{
-				kScanner.GetToken();	// {
-				kScanner.GetToken();	// Text ID
-				while( kScanner.Token != "}" )
-				{
-					DWORD dwTextID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
-					if( dwTextID == NULL_ID )
-					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "[ DESCRIPTION TEXT ID INVALID. MMI_ID:(%s), TEXT_ID:(%s) ]" )
-							, szMMIID, kScanner.Token.GetString() );
-						return false;
-					}
-
-					kSetList.vecDesciprtionTextID.push_back( dwTextID );
-
-					kScanner.GetToken();
-				}
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ DESCRIPTION TEXT ID INVALID. MMI_ID:(%s), TEXT_ID:(%d) ]" ), szMMIID, anDescription[i] );
+				return false;
 			}
-			else if( kScanner.Token == "SET" )
-			{
-				T_EXCHANGE_ITEM_LIST kSet;
+			kSetList.vecDesciprtionTextID.push_back( dwTextID );
+		}
+
+		for( const FLTomlTable& kSetTable : kMenu.Tables( "set" ) )
+		{
+			T_EXCHANGE_ITEM_LIST kSet;
+			const std::string strKind = kSetTable.String( "kind" );
+			if( strKind == "set" )
 				kSet.byExchangeType = EXCHANGE_TYPE_NORMAL_ITEM;
-
-				kScanner.GetToken();	// Text ID
-				kSet.dwSetTextID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
-
-				kScanner.GetToken();	// {
-				FLASSERT( kScanner.Token == "{" );
-
-				kScanner.GetToken();
-				while( kScanner.Token != "}" )
-				{
-					if( kScanner.Token == "RESULTMSG" )
-					{
-						kScanner.GetToken();	// {
-						FLASSERT( kScanner.Token == "{" );
-
-						kScanner.GetToken();	// Text ID
-						while( kScanner.Token != "}" )
-						{
-							DWORD dwTextID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
-							if( dwTextID == NULL_ID )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ RESULTMSG TEXT ID INVALID. MMI_ID:(%s), TEXT_ID:(%s) ]" )
-									, szMMIID, kScanner.Token.GetString() );
-								return false;
-							}
-
-							kSet.vecResultMsgTextID.push_back( dwTextID );
-
-							kScanner.GetToken();
-						}
-					}
-					else if( kScanner.Token == "CONDITION" )
-					{
-						kScanner.GetToken();	// {
-						FLASSERT( kScanner.Token == "{" );
-
-						kScanner.GetToken();
-						while( kScanner.Token != "}" )
-						{
-							T_EXCHANGE_ITEM kExchangeItem;
-
-							kExchangeItem.dwItemID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
-							if( IsPenyaItem( kExchangeItem.dwItemID ) )
-								FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[EXCHANGE SCRIPT] Not Support PENYA Please Fix Script!!") );
-
-							PT_ITEM_SPEC pItemSpec = g_xSpecManager->GetSpecItem( kExchangeItem.dwItemID );
-							if( pItemSpec == NULL )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ CONDITION ITEM ID INVALID. MMI_ID:(%s), ITEM_ID:(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID );
-								return false;
-							}
-
-							kExchangeItem.nItemQuantity	= kScanner.GetNumber();
-							if( kExchangeItem.nItemQuantity <= 0 )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ CONDITION ITEM NUM INVALID. MMI_ID:(%s), ITEM_ID:(%d), ITEM_NUM:(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID, kExchangeItem.nItemQuantity );
-								return false;
-							}
-
-							if( kExchangeItem.nItemQuantity > MAX_ITEMQUANTITYCOUNT )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[EXCHANGE SCRIPT] WARNING!! COND ITEM QUANTITY COUNT TOO MUCH - MAXIMUM [%d]. Maybe UserInterface Clip - MMI_ID:(%s) ]" ), MAX_ITEMQUANTITYCOUNT, szMMIID );
-								FLASSERT( NULL );
-							}
-
-							const bool bRet = kSet.mapConditionItem.insert( ExchangeItemMap::value_type( kExchangeItem.dwItemID, kExchangeItem ) ).second;
-							if( bRet == false )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ CONDITION ITEM DUPLICATED. MMI_ID(%s), ITEM_ID(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID );
-								FLASSERT( 0 );
-								return false;
-							}
-
-							kScanner.GetToken();
-						}
-					}
-					else if( kScanner.Token == "REMOVE" )
-					{
-						kScanner.GetToken();	// {
-						FLASSERT( kScanner.Token == "{" );
-
-						kScanner.GetToken();
-						while( kScanner.Token != "}" )
-						{
-							kScanner.GetToken();
-						}
-					}
-					else if( kScanner.Token == "PAY" )
-					{
-						kSet.dwPaymentLimitCount	= static_cast<DWORD>( kScanner.GetNumber() );
-						kScanner.GetToken();	// {
-						FLASSERT( kScanner.Token == "{" );
-
-						DWORD dwSumPaymentProb = 0;
-						kScanner.GetToken();
-						while( kScanner.Token != "}" )
-						{
-							T_EXCHANGE_ITEM kExchangeItem;
-
-							kExchangeItem.dwItemID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
-							if( IsPenyaItem( kExchangeItem.dwItemID ) )
-								FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[EXCHANGE SCRIPT] Not Support PENYA Please Fix Script!!") );
-
-							PT_ITEM_SPEC pItemSpec = g_xSpecManager->GetSpecItem( kExchangeItem.dwItemID );
-							if( pItemSpec == NULL )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ PAY ITEM ID INVALID. MMI_ID:(%s), ITEM_ID:(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID );
-								return false;
-							}
-
-							kExchangeItem.nItemQuantity		= kScanner.GetNumber();
-							if( kExchangeItem.nItemQuantity <= 0 )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ PAY ITEM NUM INVALID. MMI_ID:(%s), ITEM_ID:(%d), ITEM_NUM:(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID, kExchangeItem.nItemQuantity );
-								return false;
-							}
-
-							if( kExchangeItem.nItemQuantity > MAX_ITEMQUANTITYCOUNT )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[EXCHANGE SCRIPT] WARNING!! PAY ITEM QUANTITY COUNT TOO MUCH - MAXIMUM [%d]. Maybe UserInterface Clip - MMI_ID:(%s) ]" ), MAX_ITEMQUANTITYCOUNT, szMMIID );
-								FLASSERT( NULL );
-							}
-
-							kExchangeItem.dwPaymentProb		= static_cast<DWORD>( kScanner.GetNumber() );
-
-							dwSumPaymentProb				+= kExchangeItem.dwPaymentProb;
-							kExchangeItem.dwPaymentProb		= dwSumPaymentProb;
-							if( dwSumPaymentProb > MAX_PAYMENT_PROB )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ PAYMENT PROB SUM INVALID. MMI_ID:(%s), ITEM_ID:(%d), PROB:(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID, dwSumPaymentProb );
-								return false;
-							}
-
-							kScanner.SetMark();
-							kScanner.GetToken();
-							kScanner.GoMark();
-							if( kScanner.tokenType == NUMBER )
-							{
-								kExchangeItem.byItemFlag = static_cast<BYTE>( kScanner.GetNumber() );
-							}
-
-							const bool bRet = kSet.mapPaymentItem.insert( ExchangeItemMap::value_type( kExchangeItem.dwItemID, kExchangeItem ) ).second;
-							if( bRet == false )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ PAY ITEM DUPLICATED. MMI_ID(%s), ITEM_ID(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID );
-								FLASSERT( 0 );
-								return false;
-							}
-
-							kScanner.GetToken();
-						}
-
-						if( dwSumPaymentProb != MAX_PAYMENT_PROB )
-						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "[ PAYMENT PROB SUM INVALID. MMI_ID:(%s), PROB:(%d) ]" )
-								, szMMIID, dwSumPaymentProb );
-							return false;
-						}
-					}
-
-					kScanner.GetToken();
-				}
-
-				if( kSet.mapConditionItem.empty() == true || kSet.mapPaymentItem.empty() == true )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ COND ITEM or PAY ITEM COUNT ZERO. MMI_ID:(%s) ]" ), szMMIID );
-					return false;
-				}
-
-				int nItemTotalCount( kSet.mapConditionItem.size() + kSet.mapPaymentItem.size() );
-				if( nItemTotalCount > MAX_ITEMDRAWCOUNT )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[EXCHANGE SCRIPT] WARNING!!  COND and PAY ITEM TOTAL COUNT MORE THAN [%d]. Maybe UserInterface Clip - MMI_ID:(%s) ]" ), MAX_ITEMDRAWCOUNT, szMMIID );
-					FLASSERT( NULL );
-				}
-
-				kSetList.mapExchangeItemList.insert( ExchangeItemListMap::value_type( dwNth, kSet ) );
-
-				++dwNth;
-			}
-			else if( kScanner.Token == "SET_SMELT" )
-			{
-				T_EXCHANGE_ITEM_LIST kSet;
+			else if( strKind == "smelt" )
 				kSet.byExchangeType = EXCHANGE_TYPE_ENCHANT_ITEM;
-
-				kScanner.GetToken();	// Text ID
-				kSet.dwSetTextID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
-
-				kScanner.GetToken();	// {
-				FLASSERT( kScanner.Token == "{" );
-
-				kScanner.GetToken();
-				while( kScanner.Token != "}" )
-				{
-					if( kScanner.Token == "RESULTMSG" )
-					{
-						kScanner.GetToken();	// {
-						FLASSERT( kScanner.Token == "{" );
-
-						kScanner.GetToken();	// Text ID
-						while( kScanner.Token != "}" )
-						{
-							DWORD dwTextID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
-							if( dwTextID == NULL_ID )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ RESULTMSG TEXT ID INVALID. MMI_ID:(%s), TEXT_ID:(%s) ]" )
-									, szMMIID, kScanner.Token.GetString() );
-								return false;
-							}
-
-							kSet.vecResultMsgTextID.push_back( dwTextID );
-
-							kScanner.GetToken();
-						}
-					}
-					else if( kScanner.Token == "CONDITION" )
-					{
-						kScanner.GetToken();	// {
-						FLASSERT( kScanner.Token == "{" );
-
-						kScanner.GetToken();
-						while( kScanner.Token != "}" )
-						{
-							T_EXCHANGE_ITEM kExchangeItem;
-
-							kExchangeItem.dwItemID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
-							if( IsPenyaItem( kExchangeItem.dwItemID ) )
-								FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[EXCHANGE SCRIPT] Not Support PENYA Please Fix Script!!") );
-
-							PT_ITEM_SPEC pItemSpec = g_xSpecManager->GetSpecItem( kExchangeItem.dwItemID );
-							if( pItemSpec == NULL )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ CONDITION ITEM ID INVALID. MMI_ID:(%s), ITEM_ID:(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID );
-								return false;
-							}
-
-							kExchangeItem.nItemQuantity	= kScanner.GetNumber();
-							if( kExchangeItem.nItemQuantity <= 0 )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ CONDITION ITEM NUM INVALID. MMI_ID:(%s), ITEM_ID:(%d), ITEM_NUM:(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID, kExchangeItem.nItemQuantity );
-								return false;
-							}
-
-							if( kExchangeItem.nItemQuantity > MAX_ITEMQUANTITYCOUNT )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[EXCHANGE SCRIPT] WARNING!! COND ITEM QUANTITY COUNT TOO MUCH - MAXIMUM [%d]. Maybe UserInterface Clip - MMI_ID:(%s) ]" ), MAX_ITEMQUANTITYCOUNT, szMMIID );
-								FLASSERT( NULL );
-							}
-
-							kExchangeItem.dwMinGeneralEnchant = static_cast<DWORD>( kScanner.GetNumber() );
-							kExchangeItem.dwMaxGeneralEnchant = static_cast<DWORD>( kScanner.GetNumber() );
-							if( kExchangeItem.dwMinGeneralEnchant > kExchangeItem.dwMaxGeneralEnchant )
-							{
-								FLERROR_LOG( PROGDLG_NORMAL, _T( "[ CONDITION GENERAL ENCHANT LEVEL INVALID. MMI_ID:(%s), MIN:(%d), MAX:(%d) ]" )
-									, szMMIID, kExchangeItem.dwMinGeneralEnchant, kExchangeItem.dwMaxGeneralEnchant );
-								return false;
-							}
-
-							kExchangeItem.dwMinAttributeEnchant = static_cast<DWORD>( kScanner.GetNumber() );
-							kExchangeItem.dwMaxAttributeEnchant = static_cast<DWORD>( kScanner.GetNumber() );
-							if( kExchangeItem.dwMinAttributeEnchant > kExchangeItem.dwMaxAttributeEnchant )
-							{
-								FLERROR_LOG( PROGDLG_NORMAL, _T( "[ CONDITION ATTRIBUTE ENCHANT LEVEL INVALID. MMI_ID:(%s), MIN:(%d), MAX:(%d) ]" )
-									, szMMIID, kExchangeItem.dwMinAttributeEnchant, kExchangeItem.dwMaxAttributeEnchant );
-								return false;
-							}
-
-							kExchangeItem.byAttributeKind = static_cast<BYTE>( kScanner.GetNumber() );
-							kExchangeItem.bCheckScriptAttribute = static_cast<bool>( kScanner.GetNumber() != 0 );
-							if( kExchangeItem.bCheckScriptAttribute == true
-								&& ( kExchangeItem.byAttributeKind <= SAI79::NO_PROP || kExchangeItem.byAttributeKind >= SAI79::END_PROP ) )
-							{
-								FLERROR_LOG( PROGDLG_NORMAL, _T( "[ CONDITION ATTRIBUTE PROPERTY INVALID. MMI_ID:(%s), PROP:(%d) ]" )
-									, szMMIID, kExchangeItem.byAttributeKind );
-								return false;
-							}
-
-							const bool bRet = kSet.mapConditionItem.insert( ExchangeItemMap::value_type( kExchangeItem.dwItemID, kExchangeItem ) ).second;
-							if( bRet == false )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ CONDITION ITEM DUPLICATED. MMI_ID(%s), ITEM_ID(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID );
-								FLASSERT( 0 );
-								return false;
-							}
-
-							kScanner.GetToken();
-						}
-					}
-					else if( kScanner.Token == "REMOVE" )
-					{
-						kScanner.GetToken();	// {
-						FLASSERT( kScanner.Token == "{" );
-
-						kScanner.GetToken();
-						while( kScanner.Token != "}" )
-						{
-							kScanner.GetToken();
-						}
-					}
-					else if( kScanner.Token == "PAY" )
-					{
-						kSet.dwPaymentLimitCount	= static_cast<DWORD>( kScanner.GetNumber() );
-						kScanner.GetToken();	// {
-						FLASSERT( kScanner.Token == "{" );
-
-						DWORD dwSumPaymentProb = 0;
-						kScanner.GetToken();
-						while( kScanner.Token != "}" )
-						{
-							T_EXCHANGE_ITEM kExchangeItem;
-
-							kExchangeItem.dwItemID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
-							if( IsPenyaItem( kExchangeItem.dwItemID ) )
-								FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[EXCHANGE SCRIPT] Not Support PENYA Please Fix Script!!") );
-
-							PT_ITEM_SPEC pItemSpec = g_xSpecManager->GetSpecItem( kExchangeItem.dwItemID );
-							if( pItemSpec == NULL )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ PAY ITEM ID INVALID. MMI_ID:(%s), ITEM_ID:(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID );
-								return false;
-							}
-
-							kExchangeItem.nItemQuantity		= kScanner.GetNumber();
-							if( kExchangeItem.nItemQuantity <= 0 )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ PAY ITEM NUM INVALID. MMI_ID:(%s), ITEM_ID:(%d), ITEM_NUM:(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID, kExchangeItem.nItemQuantity );
-								return false;
-							}
-
-							if( kExchangeItem.nItemQuantity > MAX_ITEMQUANTITYCOUNT )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[EXCHANGE SCRIPT] WARNING!! PAY ITEM QUANTITY COUNT TOO MUCH - MAXIMUM [%d]. Maybe UserInterface Clip - MMI_ID:(%s) ]" ), MAX_ITEMQUANTITYCOUNT, szMMIID );
-								FLASSERT( NULL );
-							}
-
-							kExchangeItem.dwPaymentProb		= static_cast<DWORD>( kScanner.GetNumber() );
-
-							dwSumPaymentProb				+= kExchangeItem.dwPaymentProb;
-							kExchangeItem.dwPaymentProb		= dwSumPaymentProb;
-							if( dwSumPaymentProb > MAX_PAYMENT_PROB )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ PAYMENT PROB SUM INVALID. MMI_ID:(%s), ITEM_ID:(%d), PROB:(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID, dwSumPaymentProb );
-								return false;
-							}
-
-							kScanner.SetMark();
-							kScanner.GetToken();
-							kScanner.GoMark();
-							if( kScanner.tokenType == NUMBER )
-							{
-								kExchangeItem.byItemFlag = static_cast<BYTE>( kScanner.GetNumber() );
-							}
-
-							kExchangeItem.dwMinGeneralEnchant = static_cast<DWORD>( kScanner.GetNumber() );
-							kExchangeItem.dwMaxGeneralEnchant = static_cast<DWORD>( kScanner.GetNumber() );
-							if( kExchangeItem.dwMinGeneralEnchant > kExchangeItem.dwMaxGeneralEnchant )
-							{
-								FLERROR_LOG( PROGDLG_NORMAL, _T( "[ PAY GENERAL ENCHANT LEVEL INVALID. MMI_ID:(%s), MIN:(%d), MAX:(%d) ]" )
-									, szMMIID, kExchangeItem.dwMinGeneralEnchant, kExchangeItem.dwMaxGeneralEnchant );
-								return false;
-							}
-
-							kExchangeItem.dwMinAttributeEnchant = static_cast<DWORD>( kScanner.GetNumber() );
-							kExchangeItem.dwMaxAttributeEnchant = static_cast<DWORD>( kScanner.GetNumber() );
-							if( kExchangeItem.dwMinAttributeEnchant > kExchangeItem.dwMaxAttributeEnchant )
-							{
-								FLERROR_LOG( PROGDLG_NORMAL, _T( "[ PAY ATTRIBUTE ENCHANT LEVEL INVALID. MMI_ID:(%s), MIN:(%d), MAX:(%d) ]" )
-									, szMMIID, kExchangeItem.dwMinAttributeEnchant, kExchangeItem.dwMaxAttributeEnchant );
-								return false;
-							}
-
-							kExchangeItem.byAttributeKind = static_cast<BYTE>( kScanner.GetNumber() );
-							kExchangeItem.bCheckScriptAttribute = static_cast<bool>( kScanner.GetNumber() != 0 );
-							if( kExchangeItem.bCheckScriptAttribute == true
-								&& ( kExchangeItem.byAttributeKind <= SAI79::NO_PROP || kExchangeItem.byAttributeKind >= SAI79::END_PROP ) )
-							{
-								FLERROR_LOG( PROGDLG_NORMAL, _T( "[ PAY ATTRIBUTE PROPERTY INVALID. MMI_ID:(%s), PROP:(%d) ]" )
-									, szMMIID, kExchangeItem.byAttributeKind );
-								return false;
-							}
-
-							const bool bRet = kSet.mapPaymentItem.insert( ExchangeItemMap::value_type( kExchangeItem.dwItemID, kExchangeItem ) ).second;
-							if( bRet == false )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ PAY ITEM DUPLICATED. MMI_ID(%s), ITEM_ID(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID );
-								FLASSERT( 0 );
-								return false;
-							}
-
-							kScanner.GetToken();
-						}
-
-						if( dwSumPaymentProb != MAX_PAYMENT_PROB )
-						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "[ PAYMENT PROB SUM INVALID. MMI_ID:(%s), PROB:(%d) ]" )
-								, szMMIID, dwSumPaymentProb );
-							return false;
-						}
-					}
-
-					kScanner.GetToken();
-				}
-
-				if( kSet.mapConditionItem.empty() == true || kSet.mapPaymentItem.empty() == true )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ COND ITEM or PAY ITEM COUNT ZERO. MMI_ID:(%s) ]" ), szMMIID );
-					return false;
-				}
-
-				int nItemTotalCount( kSet.mapConditionItem.size() + kSet.mapPaymentItem.size() );
-				if( nItemTotalCount > MAX_ITEMDRAWCOUNT )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[EXCHANGE SCRIPT] WARNING!!  COND and PAY ITEM TOTAL COUNT MORE THAN [%d]. Maybe UserInterface Clip - MMI_ID:(%s) ]" ), MAX_ITEMDRAWCOUNT, szMMIID );
-					FLASSERT( NULL );
-				}
-
-				kSetList.mapExchangeItemList.insert( ExchangeItemListMap::value_type( dwNth, kSet ) );
-
-				++dwNth;
-			}
-			else if( kScanner.Token == "SET_ENCHANT_MOVE" )
-			{
-				T_EXCHANGE_ITEM_LIST kSet;
+			else if( strKind == "enchant_move" )
 				kSet.byExchangeType = EXCHANGE_TYPE_ENCHANT_MOVE;
-
-				kScanner.GetToken();	// Text ID
-				kSet.dwSetTextID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
-
-				kScanner.GetToken();	// {
-				FLASSERT( kScanner.Token == "{" );
-
-				kScanner.GetToken();
-				while( kScanner.Token != "}" )
-				{
-					if( kScanner.Token == "RESULTMSG" )
-					{
-						kScanner.GetToken();	// {
-						FLASSERT( kScanner.Token == "{" );
-
-						kScanner.GetToken();	// Text ID
-						while( kScanner.Token != "}" )
-						{
-							DWORD dwTextID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
-							if( dwTextID == NULL_ID )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ RESULTMSG TEXT ID INVALID. MMI_ID:(%s), TEXT_ID:(%s) ]" )
-									, szMMIID, kScanner.Token.GetString() );
-								return false;
-							}
-
-							kSet.vecResultMsgTextID.push_back( dwTextID );
-
-							kScanner.GetToken();
-						}
-					}
-					else if( kScanner.Token == "CONDITION" )
-					{
-						kScanner.GetToken();	// {
-						FLASSERT( kScanner.Token == "{" );
-
-						kScanner.GetToken();
-						while( kScanner.Token != "}" )
-						{
-							T_EXCHANGE_ITEM kExchangeItem;
-
-							kExchangeItem.dwItemID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
-							if( IsPenyaItem( kExchangeItem.dwItemID ) )
-								FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[EXCHANGE SCRIPT] Not Support PENYA Please Fix Script!!") );
-
-							PT_ITEM_SPEC pItemSpec = g_xSpecManager->GetSpecItem( kExchangeItem.dwItemID );
-							if( pItemSpec == NULL )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ CONDITION ITEM ID INVALID. MMI_ID:(%s), ITEM_ID:(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID );
-								return false;
-							}
-
-							kExchangeItem.nItemQuantity	= 1;
-
-							const bool bRet = kSet.mapConditionItem.insert( ExchangeItemMap::value_type( kExchangeItem.dwItemID, kExchangeItem ) ).second;
-							if( bRet == false )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ CONDITION ITEM DUPLICATED. MMI_ID(%s), ITEM_ID(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID );
-								FLASSERT( 0 );
-								return false;
-							}
-
-							kScanner.GetToken();
-						}
-					}
-					else if( kScanner.Token == "REMOVE" )
-					{
-						kScanner.GetToken();	// {
-						FLASSERT( kScanner.Token == "{" );
-
-						kScanner.GetToken();
-						while( kScanner.Token != "}" )
-						{
-							kScanner.GetToken();
-						}
-					}
-					else if( kScanner.Token == "PAY" )
-					{
-						kSet.dwPaymentLimitCount	= static_cast<DWORD>( kScanner.GetNumber() );
-						kScanner.GetToken();	// {
-						FLASSERT( kScanner.Token == "{" );
-
-						kScanner.GetToken();
-						while( kScanner.Token != "}" )
-						{
-							T_EXCHANGE_ITEM kExchangeItem;
-
-							kExchangeItem.dwItemID = static_cast<DWORD>( CScript::GetDefineNum( kScanner.Token ) );
-							if( IsPenyaItem( kExchangeItem.dwItemID ) )
-								FLERROR_ASSERT_LOG_RETURN( NULL, false, _T("[EXCHANGE SCRIPT] Not Support PENYA Please Fix Script!!") );
-
-							PT_ITEM_SPEC pItemSpec = g_xSpecManager->GetSpecItem( kExchangeItem.dwItemID );
-							if( pItemSpec == NULL )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ PAY ITEM ID INVALID. MMI_ID:(%s), ITEM_ID:(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID );
-								return false;
-							}
-							kExchangeItem.nItemQuantity		= 1;
-							kExchangeItem.dwPaymentProb		= MAX_PAYMENT_PROB;
-
-							kScanner.SetMark();
-							kScanner.GetToken();
-							kScanner.GoMark();
-							if( kScanner.tokenType == NUMBER )
-							{
-								kExchangeItem.byItemFlag = static_cast<BYTE>( kScanner.GetNumber() );
-							}
-
-							const bool bRet = kSet.mapPaymentItem.insert( ExchangeItemMap::value_type( kExchangeItem.dwItemID, kExchangeItem ) ).second;
-							if( bRet == false )
-							{
-								FLERROR_LOG( PROGRAM_NAME, _T( "[ PAY ITEM DUPLICATED. MMI_ID(%s), ITEM_ID(%d) ]" )
-									, szMMIID, kExchangeItem.dwItemID );
-								FLASSERT( 0 );
-								return false;
-							}
-
-							kScanner.GetToken();
-						}
-
-// 							FLERROR_LOG( PROGRAM_NAME, _T( "[ PAYMENT PROB SUM INVALID. MMI_ID:(%s), PROB:(%d) ]" )
-// 								, szMMIID, dwSumPaymentProb );
-					}
-
-					kScanner.GetToken();
-				}
-
-				if( kSet.mapConditionItem.empty() == true || kSet.mapPaymentItem.empty() == true )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ COND ITEM or PAY ITEM COUNT ZERO. MMI_ID:(%s) ]" ), szMMIID );
-					return false;
-				}
-
-				int nItemTotalCount( kSet.mapConditionItem.size() + kSet.mapPaymentItem.size() );
-				if( nItemTotalCount > MAX_ITEMDRAWCOUNT )
-				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[EXCHANGE SCRIPT] WARNING!!  COND and PAY ITEM TOTAL COUNT MORE THAN [%d]. Maybe UserInterface Clip - MMI_ID:(%s) ]" ), MAX_ITEMDRAWCOUNT, szMMIID );
-					FLASSERT( NULL );
-				}
-
-				kSetList.mapExchangeItemList.insert( ExchangeItemListMap::value_type( dwNth, kSet ) );
-
-				++dwNth;
-			}
 			else
 			{
-				FLASSERT( 0 );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ EXCHANGE KIND INVALID (set, smelt or enchant_move). MMI_ID:(%s), KIND:(%s) ]" ), szMMIID, strKind.c_str() );
+				return false;
 			}
 
-			kScanner.GetToken();
-		}	// end - while( kScanner.Token != "}" )
+			// the text of the list entry: a name the define headers lack stays NULL_ID, as it always did (not an error)
+			kSet.dwSetTextID = static_cast<DWORD>( kSetTable.Symbol( "text", static_cast<int>( NULL_ID ) ) );
+
+			const std::vector<int> anResult = kSetTable.Symbols( "result" );
+			for( size_t i = 0; i < anResult.size(); ++i )
+			{
+				const DWORD dwTextID = static_cast<DWORD>( anResult[i] );
+				if( dwTextID == NULL_ID )
+				{
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ RESULTMSG TEXT ID INVALID. MMI_ID:(%s), TEXT_ID:(%d) ]" ), szMMIID, anResult[i] );
+					return false;
+				}
+				kSet.vecResultMsgTextID.push_back( dwTextID );
+			}
+
+			DWORD dwSumConditionUnused = 0;
+			for( const FLTomlTable& kCondition : kSetTable.Tables( "condition" ) )
+			{
+				T_EXCHANGE_ITEM kExchangeItem;
+				if( ReadItem( kCondition, kSet.byExchangeType, false, szMMIID, dwSumConditionUnused, kExchangeItem ) == false )
+					return false;
+
+				const bool bRet = kSet.mapConditionItem.insert( ExchangeItemMap::value_type( kExchangeItem.dwItemID, kExchangeItem ) ).second;
+				if( bRet == false )
+				{
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ CONDITION ITEM DUPLICATED. MMI_ID(%s), ITEM_ID(%d) ]" ), szMMIID, kExchangeItem.dwItemID );
+					FLASSERT( 0 );
+					return false;
+				}
+			}
+
+			kSetTable.Need( "pay_limit" );
+			kSet.dwPaymentLimitCount = static_cast<DWORD>( kSetTable.Int( "pay_limit" ) );
+
+			DWORD dwSumPaymentProb = 0;
+			for( const FLTomlTable& kPay : kSetTable.Tables( "pay" ) )
+			{
+				T_EXCHANGE_ITEM kExchangeItem;
+				if( ReadItem( kPay, kSet.byExchangeType, true, szMMIID, dwSumPaymentProb, kExchangeItem ) == false )
+					return false;
+
+				const bool bRet = kSet.mapPaymentItem.insert( ExchangeItemMap::value_type( kExchangeItem.dwItemID, kExchangeItem ) ).second;
+				if( bRet == false )
+				{
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ PAY ITEM DUPLICATED. MMI_ID(%s), ITEM_ID(%d) ]" ), szMMIID, kExchangeItem.dwItemID );
+					FLASSERT( 0 );
+					return false;
+				}
+			}
+
+			// the chances of a payment list add up to 1000000 (a move of the refine has no chances)
+			if( kSet.byExchangeType != EXCHANGE_TYPE_ENCHANT_MOVE && dwSumPaymentProb != MAX_PAYMENT_PROB )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ PAYMENT PROB SUM INVALID. MMI_ID:(%s), PROB:(%d) ]" ), szMMIID, dwSumPaymentProb );
+				return false;
+			}
+
+			if( kSet.mapConditionItem.empty() == true || kSet.mapPaymentItem.empty() == true )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ COND ITEM or PAY ITEM COUNT ZERO. MMI_ID:(%s) ]" ), szMMIID );
+				return false;
+			}
+
+			int nItemTotalCount( kSet.mapConditionItem.size() + kSet.mapPaymentItem.size() );
+			if( nItemTotalCount > MAX_ITEMDRAWCOUNT )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[EXCHANGE SCRIPT] WARNING!!  COND and PAY ITEM TOTAL COUNT MORE THAN [%d]. Maybe UserInterface Clip - MMI_ID:(%s) ]" ), MAX_ITEMDRAWCOUNT, szMMIID );
+				FLASSERT( NULL );
+			}
+
+			kSetList.mapExchangeItemList.insert( ExchangeItemListMap::value_type( dwNth, kSet ) );
+
+			++dwNth;
+		}
 
 		const bool bRet = m_mapExchange.insert( ExchangeDataMap::value_type( dwMenuID, kSetList ) ).second;
 		if( bRet == false )
@@ -833,17 +415,13 @@ bool	FLExchange::LoadScript()
 			FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATED ]" ) );
 			return false;
 		}
+	}
 
-		kScanner.GetToken();
+	kToml.ReportUnused();
+	if( kToml.Ok() == false )
+		return false;
 
-	}	// end - while( kScanner.tok != FINISHED )
-
-
-	bool	bIsValidExchangeData	= false;
-
-	bIsValidExchangeData = CheckExchangeData();
-
-	return	bIsValidExchangeData;
+	return CheckExchangeData();
 }
 
 const T_EXCHANGE_DATA*	FLExchange::Find( DWORD dwMenuID ) const

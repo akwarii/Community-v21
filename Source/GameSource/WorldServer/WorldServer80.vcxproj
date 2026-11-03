@@ -291,7 +291,6 @@
     <ClCompile Include="..\Common\post.cpp" />
     <ClCompile Include="..\Common\Project.cpp" />
     <ClCompile Include="..\Common\ProjectCmn.cpp" />
-    <ClCompile Include="..\Common\ProjectLux.cpp" />
     <ClCompile Include="..\Common\Quiz.cpp" />
     <ClCompile Include="..\Common\RainbowRace.cpp" />
     <ClCompile Include="..\Common\Respawn.cpp" />

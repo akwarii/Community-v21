@@ -268,9 +268,9 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 
 
 
-	if( !CEventGeneric::GetInstance()->LoadScript( "Event/propEvent.script" ) )
+	if( !CEventGeneric::GetInstance()->LoadScript( "Event/propEvent.toml" ) )
 	{
-		AfxMessageBox( "Event/propEvent.script" );
+		AfxMessageBox( "Event/propEvent.toml" );
 	}
 	SetTimer( hWnd, TIMER_ID_EVENT_GENERIC, MIN( 1 ), NULL );
 

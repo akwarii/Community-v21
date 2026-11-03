@@ -1,0 +1,2641 @@
+# Accessories that can be refined (accessory upgrade): the bonus of each refine level 0..20 (older items stop at level 10).
+# effects: one entry per bonus `dst`; adj = its amount for the levels from `from` (default 0) upward, one value per level.
+# An accessory without effects is still an accessory (it can be refined, but gives nothing).
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_BROKENMOONSTONEBOX"
+effects = []
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_FEELSOGOODOLDRING"
+effects = []
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_STRRING"  # Vigor Ring
+effects = [
+	{ dst = "DST_STR", adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 21, 24, 27, 31, 35, 40] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_STARING"  # Stam Ring
+effects = [
+	{ dst = "DST_STA", adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 21, 24, 27, 31, 35, 40] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_DEXRING"  # Arec Ring
+effects = [
+	{ dst = "DST_DEX", adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 21, 24, 27, 31, 35, 40] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_INTRING"  # Intel Ring
+effects = [
+	{ dst = "DST_INT", adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 21, 24, 27, 31, 35, 40] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_ATTEARRING"  # Dimol Earring
+effects = [
+	{ dst = "DST_CHR_DMG", adj = [10, 15, 20, 25, 30, 35, 41, 48, 56, 66, 77, 90, 105, 125, 150, 170, 200, 235, 275, 320, 375] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_DEFEARRING"  # Fluc Earring
+effects = [
+	{ dst = "DST_ADJDEF", adj = [44, 49, 54, 59, 64, 70, 76, 82, 89, 96, 104, 113, 123, 135, 150, 168, 189, 213, 240, 270, 310] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_HPNECKLACE"  # Gore Necklace
+effects = [
+	{ dst = "DST_HP_MAX", adj = [82, 118, 154, 190, 226, 262, 298, 334, 370, 418, 466, 514, 562, 610, 658, 706, 766, 826, 886, 946, 1018] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_MPNECKLACE"  # Mental Necklace
+effects = [
+	{ dst = "DST_MP_MAX", adj = [57, 65, 73, 81, 89, 97, 105, 113, 121, 129, 137, 146, 155, 164, 173, 182, 191, 200, 209, 218, 227] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_FPNECKLACE"  # Patience Necklace
+effects = [
+	{ dst = "DST_FP_MAX", adj = [57, 65, 73, 81, 89, 97, 105, 113, 121, 129, 137, 146, 155, 164, 173, 182, 191, 200, 209, 218, 227] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_FIRERING"
+effects = [
+	{ dst = "DST_STR", adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 21, 24, 27, 31, 35, 40] },
+	{ dst = "DST_CRITICAL_BONUS", from = 6, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_LANDRING"
+effects = [
+	{ dst = "DST_STA", adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 21, 24, 27, 31, 35, 40] },
+	{ dst = "DST_ADJDEF_RATE", from = 6, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_ELECTRICRING"
+effects = [
+	{ dst = "DST_DEX", adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 21, 24, 27, 31, 35, 40] },
+	{ dst = "DST_PARRY", from = 6, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_WATERRING"
+effects = [
+	{ dst = "DST_INT", adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 21, 24, 27, 31, 35, 40] },
+	{ dst = "DST_SPELL_RATE", from = 6, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_ATTEARRINGEST"
+effects = [
+	{ dst = "DST_CHR_DMG", adj = [10, 17, 22, 28, 33, 39, 45, 53, 62, 73, 85, 99, 116, 138, 165, 187, 220, 259, 303, 352, 413] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_MAGICRINGEST"
+effects = [
+	{ dst = "DST_ADDMAGIC", adj = [10, 17, 22, 28, 33, 39, 45, 53, 62, 73, 85, 99, 116, 138, 165, 187, 220, 259, 303, 352, 413] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_RANGERINGEST"
+effects = [
+	{ dst = "DST_YOY_DMG", adj = [10, 17, 22, 28, 33, 39, 45, 53, 62, 73, 85, 99, 116, 138, 165, 187, 220, 259, 303, 352, 413] },
+	{ dst = "DST_BOW_DMG", adj = [10, 17, 22, 28, 33, 39, 45, 53, 62, 73, 85, 99, 116, 138, 165, 187, 220, 259, 303, 352, 413] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_DEFEARRINGEST"
+effects = [
+	{ dst = "DST_ADJDEF", adj = [54, 59, 65, 70, 77, 84, 90, 98, 106, 114, 124, 135, 149, 165, 185, 208, 234, 264, 297, 341, 370] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_HPNECKLACEMR"
+effects = [
+	{ dst = "DST_HP_MAX", adj = [82, 118, 154, 190, 226, 262, 298, 334, 370, 418, 466, 514, 562, 610, 658, 706, 766, 826, 886, 946, 1018] },
+	{ dst = "DST_RESIST_MAGIC", adj = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 115, 130, 145, 160, 175, 190, 210, 230, 250, 270, 300] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_MPNECKLACEMR"
+effects = [
+	{ dst = "DST_MP_MAX", adj = [57, 65, 73, 81, 89, 97, 105, 113, 121, 129, 137, 146, 155, 164, 173, 182, 191, 200, 209, 218, 227] },
+	{ dst = "DST_RESIST_MAGIC", adj = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 115, 130, 145, 160, 175, 190, 210, 230, 250, 270, 300] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_FPNECKLACEMR"
+effects = [
+	{ dst = "DST_FP_MAX", adj = [57, 65, 73, 81, 89, 97, 105, 113, 121, 129, 137, 146, 155, 164, 173, 182, 191, 200, 209, 218, 227] },
+	{ dst = "DST_RESIST_MAGIC", adj = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 115, 130, 145, 160, 175, 190, 210, 230, 250, 270, 300] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_HPMPNECKLACE"
+effects = [
+	{ dst = "DST_HP_MAX", adj = [82, 118, 154, 190, 226, 262, 298, 334, 370, 418, 466, 514, 562, 610, 658, 706, 766, 826, 886, 946, 1018] },
+	{ dst = "DST_MP_MAX", adj = [57, 65, 73, 81, 89, 97, 105, 113, 121, 129, 137, 146, 155, 164, 173, 182, 191, 200, 209, 218, 227] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_SANTAEVENTRING"  # Mysterious-looking Ring
+effects = []
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_RUDOLPHRING"  # Rudolph Ring
+effects = []
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_RUDOLPHNECKLACE"  # Rudolph Necklace
+effects = []
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_RUDOLPHEARRING"  # Rudolph Earring
+effects = []
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_SUMMEREVENTRING"  # Vega's Light
+effects = []
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_SUMMERSETRING"  # Vega's Ring
+effects = []
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_SUMMERSETNECKLACE"  # Vega's Necklace
+effects = []
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_SUMMERSETEARRING"  # Vega's Earring
+effects = []
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_CHRISTMAS_RING"  # Christmas Ring
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10] },
+	{ dst = "DST_ATTACKSPEED_RATE", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_CHRISTMAS_NECKLACE"  # Christmas Necklace
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+	{ dst = "DST_PVP_DMG", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_CHRISTMAS_EARRING"  # Christmas Earring
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_JESSICA"  # Jessica's Ring
+effects = [
+	{ dst = "DST_CHR_DMG", from = 1, adj = [30, 60, 90, 120, 150, 190, 230, 270, 310, 350, 400, 450, 500, 550, 600, 660, 720, 780, 840, 900] },
+	{ dst = "DST_ADJDEF_RATE", from = 11, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_NANA"  # Nana's Ring
+effects = [
+	{ dst = "DST_ADJDEF", from = 1, adj = [30, 60, 90, 120, 150, 190, 230, 270, 310, 350, 400, 450, 500, 550, 600, 660, 720, 780, 840, 900] },
+	{ dst = "DST_ATKPOWER_RATE", from = 11, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_NEWCHRISTMAS_RING"  # New Christmas Ring
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10] },
+	{ dst = "DST_ATTACKSPEED_RATE", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_NEWCHRISTMAS_NECKLACE"  # New Christmas Necklace
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+	{ dst = "DST_PVP_DMG", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_NEWCHRISTMAS_EARRING"  # New Christmas Earring
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+# Christmas Event
+[[accessory]]
+item = "II_SYS_SYS_CHRISTMAS_EARRING_2014"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_CHRISTMAS_NECKLACE_2014"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+	{ dst = "DST_PVP_DMG", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_CHRISTMAS_RING_2014"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10] },
+	{ dst = "DST_ATTACKSPEED_RATE", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_JESSICAS_RING_2015"  # Jessica's Ring
+effects = [
+	{ dst = "DST_CHR_DMG", from = 1, adj = [30, 60, 90, 120, 150, 190, 230, 270, 310, 350, 400, 450, 500, 550, 600, 660, 720, 780, 840, 900] },
+	{ dst = "DST_ADJDEF_RATE", from = 6, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_NANAS_RING_2015"  # Nana's Ring
+effects = [
+	{ dst = "DST_ADJDEF", from = 1, adj = [30, 60, 90, 120, 150, 190, 230, 270, 310, 350, 400, 450, 500, 550, 600, 660, 720, 780, 840, 900] },
+	{ dst = "DST_ATKPOWER_RATE", from = 6, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_CHRISTMAS_CAKE_RING_2015"  # Christmas Cake Ring
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 25, 30] },
+	{ dst = "DST_BLOCK_RANGE", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_CHRISTMAS_COOKIE_NECKLACE_2015"  # Christmas Roast Chicken Necklace
+effects = [
+	{ dst = "DST_SPELL_RATE", from = 1, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 6, 8] },
+	{ dst = "DST_ATKPOWER_RATE", from = 2, adj = [1, 1, 1, 1, 2, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 6, 8] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_CHRISTMAS_CHICKEN_EARRING_2015"  # Christmas Cookie Earring
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 20, 25, 30] },
+	{ dst = "DST_BLOCK_MELEE", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_FIRERING_EVENT"  # Bound Soul Ruby Ring
+effects = [
+	{ dst = "DST_STR", adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 21, 24, 27, 31, 35, 40] },
+	{ dst = "DST_CRITICAL_BONUS", from = 6, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_LANDRING_EVENT"  # Bound Diamond Ring
+effects = [
+	{ dst = "DST_STA", adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 21, 24, 27, 31, 35, 40] },
+	{ dst = "DST_ADJDEF_RATE", from = 6, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_ELECTRICRING_EVENT"  # Bound Soul Emerald Ring
+effects = [
+	{ dst = "DST_DEX", adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 21, 24, 27, 31, 35, 40] },
+	{ dst = "DST_PARRY", from = 6, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_WATERRING_EVENT"  # Bound Soul Sapphire Ring
+effects = [
+	{ dst = "DST_INT", adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 21, 24, 27, 31, 35, 40] },
+	{ dst = "DST_SPELL_RATE", from = 6, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_ATTEARRINGEST_EVENT"  # Bound Soul Dmol Earring
+effects = [
+	{ dst = "DST_CHR_DMG", adj = [10, 17, 22, 28, 33, 39, 45, 53, 62, 73, 85, 99, 116, 138, 165, 187, 220, 259, 303, 352, 413] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_MAGICRINGEST_EVENT"  # Bound Soul Magic Earring
+effects = [
+	{ dst = "DST_ADDMAGIC", adj = [10, 17, 22, 28, 33, 39, 45, 53, 62, 73, 85, 99, 116, 138, 165, 187, 220, 259, 303, 352, 413] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_RANGERINGEST_EVENT"  # Bound Soul Range Earring
+effects = [
+	{ dst = "DST_YOY_DMG", adj = [10, 17, 22, 28, 33, 39, 45, 53, 62, 73, 85, 99, 116, 138, 165, 187, 220, 259, 303, 352, 413] },
+	{ dst = "DST_BOW_DMG", adj = [10, 17, 22, 28, 33, 39, 45, 53, 62, 73, 85, 99, 116, 138, 165, 187, 220, 259, 303, 352, 413] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_DEFEARRINGEST_EVENT"  # Bound Soul Pluck Earring
+effects = [
+	{ dst = "DST_ADJDEF", adj = [54, 59, 65, 70, 77, 84, 90, 98, 106, 114, 124, 135, 149, 165, 185, 208, 234, 264, 297, 341, 370] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_HPNECKLACEMR_EVENT"  # Bound Soul Gore Necklace
+effects = [
+	{ dst = "DST_HP_MAX", adj = [82, 118, 154, 190, 226, 262, 298, 334, 370, 418, 466, 514, 562, 610, 658, 706, 766, 826, 886, 946, 1018] },
+	{ dst = "DST_RESIST_MAGIC", adj = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 115, 130, 145, 160, 175, 190, 210, 230, 250, 270, 300] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_MPNECKLACEMR_EVENT"  # Bound Soul Mental Necklace
+effects = [
+	{ dst = "DST_MP_MAX", adj = [57, 65, 73, 81, 89, 97, 105, 113, 121, 129, 137, 146, 155, 164, 173, 182, 191, 200, 209, 218, 227] },
+	{ dst = "DST_RESIST_MAGIC", adj = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 115, 130, 145, 160, 175, 190, 210, 230, 250, 270, 300] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_FPNECKLACEMR_EVENT"  # Bound Soul Patience Necklace
+effects = [
+	{ dst = "DST_FP_MAX", adj = [57, 65, 73, 81, 89, 97, 105, 113, 121, 129, 137, 146, 155, 164, 173, 182, 191, 200, 209, 218, 227] },
+	{ dst = "DST_RESIST_MAGIC", adj = [10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 115, 130, 145, 160, 175, 190, 210, 230, 250, 270, 300] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_HPMPNECKLACE_EVENT"  # Bound Soul Gore Mental Necklace
+effects = [
+	{ dst = "DST_HP_MAX", adj = [82, 118, 154, 190, 226, 262, 298, 334, 370, 418, 466, 514, 562, 610, 658, 706, 766, 826, 886, 946, 1018] },
+	{ dst = "DST_MP_MAX", adj = [57, 65, 73, 81, 89, 97, 105, 113, 121, 129, 137, 146, 155, 164, 173, 182, 191, 200, 209, 218, 227] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_CHRISTMAS_WING_RING_2016"  # Christmas Wing Ring
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+	{ dst = "DST_ATKPOWER_RATE", from = 1, adj = [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_CHRISTMAS_HARP_EARRING_2016"  # Christmas Harp Earring
+effects = [
+	{ dst = "DST_MP_MAX", from = 1, adj = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 2000, 3000] },
+	{ dst = "DST_BLOCK_MELEE", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_CHRISTMAS_ANGEL_NECKLACE_2016"  # Christmas Angel Necklace
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10] },
+	{ dst = "DST_PVP_DMG", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_CHRISTMAS_WING_RING_2016_02"  # Christmas Wing Ring
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+	{ dst = "DST_ATKPOWER_RATE", from = 1, adj = [1, 1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_CHRISTMAS_HARP_EARRING_2016_02"  # Christmas Harp Earring
+effects = [
+	{ dst = "DST_MP_RECOVERY", from = 1, adj = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 2000, 3000] },
+	{ dst = "DST_BLOCK_MELEE", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_CHRISTMAS_ANGEL_NECKLACE_2016_02"  # Christmas Angel Necklace
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10] },
+	{ dst = "DST_PVP_DMG", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_CHRISTMAS_WING_RING_2017"  # Christmas Wing Ring 2017
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25] },
+	{ dst = "DST_ATKPOWER_RATE", from = 2, adj = [1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5, 6, 7, 8] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_CHRISTMAS_HARP_EARRING_2017"  # Christmas Harp Earring 2017
+effects = [
+	{ dst = "DST_HP_MAX", from = 1, adj = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 2000, 3000] },
+	{ dst = "DST_BLOCK_RANGE", from = 2, adj = [1, 1, 1, 1, 1, 1, 2, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_CHRISTMAS_ANGEL_NECKLACE_2017"  # Christmas Angel Necklace 2017
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25] },
+	{ dst = "DST_CRITICAL_BONUS", from = 2, adj = [1, 2, 3, 3, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_JESSICAS_RING_2019"  # 2019 jessica's ring
+effects = [
+	{ dst = "DST_CRITICAL_BONUS", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 12] },
+	{ dst = "DST_ADJDEF_RATE", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_NANAS_RING_2019"  # 2019 nana's ring
+effects = [
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 12] },
+	{ dst = "DST_ATKPOWER_RATE", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_JESSICAS_RING_2019_EU"  # 2019 jessica's ring
+effects = [
+	{ dst = "DST_CRITICAL_BONUS", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 12] },
+	{ dst = "DST_ADJDEF_RATE", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_NANAS_RING_2019_EU"  # 2019 nana's ring
+effects = [
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 12] },
+	{ dst = "DST_ATKPOWER_RATE", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_CHRISTMAS_CAKE_RING_2019"  # Strawberry Cake Ring
+effects = [
+	{ dst = "DST_BLOCK_RANGE", from = 2, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5, 6, 7] },
+	{ dst = "DST_BLOCK_MELEE", from = 2, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 5, 6, 7] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_CHRISTMAS_TURKEY_NECKLACE_2019"  # Turkey Necklace
+effects = [
+	{ dst = "DST_ATKPOWER_RATE", from = 2, adj = [4, 5, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 12, 13, 14, 15] },
+	{ dst = "DST_PVP_DMG", from = 2, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_CHRISTMAS_COOKIE_EARRING_2019"  # Cookie Earring
+effects = [
+	{ dst = "DST_STAT_ALLUP", from = 1, adj = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25] },
+	{ dst = "DST_HP_MAX", from = 1, adj = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 2000, 3000] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_REDJEWEL_RING_2020"  # Red Gem Candy
+effects = [
+	{ dst = "DST_BLOCK_RANGE", from = 4, adj = [1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8] },
+	{ dst = "DST_ATKPOWER_RATE", from = 6, adj = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_GREENJEWEL_RING_2020"  # Green Gem Candy
+effects = [
+	{ dst = "DST_BLOCK_MELEE", from = 4, adj = [1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8] },
+	{ dst = "DST_HP_MAX_RATE", from = 6, adj = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20] },
+]
+
+[[accessory]]
+item = "II_ARM_S_CLO_HAT_GREENHAT01"  # Philippines Arbor Day
+effects = [
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [1, 2, 3, 4, 5, 7, 10] },
+	{ dst = "DST_PVP_DMG", from = 10, adj = [10] },
+]
+
+[[accessory]]
+item = "II_ARM_S_CLO_HAT_GREENHAT02"
+effects = [
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [1, 2, 3, 4, 5, 7, 10] },
+	{ dst = "DST_PVP_DMG", from = 10, adj = [10] },
+]
+
+[[accessory]]
+item = "II_ARM_S_CLO_HAT_GREENHAT03"
+effects = [
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [1, 2, 3, 4, 5, 7, 10] },
+	{ dst = "DST_PVP_DMG", from = 10, adj = [10] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_WEDDING_A_RING_2020"  # 2020 Wedding Ring
+effects = [
+	{ dst = "DST_CHR_DMG", from = 1, adj = [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000] },
+	{ dst = "DST_CRITICAL_BONUS", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 12] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_WEDDING_B_RING_2020"  # 2020 Wedding Ring 2
+effects = [
+	{ dst = "DST_HP_MAX", from = 1, adj = [50, 100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 10, 11, 12] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_CHRISTMAS_CAKE_RING_TW"  # Taiwan Strawberry Ring
+effects = [
+	{ dst = "DST_BLOCK_RANGE", from = 2, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 6, 8, 10] },
+	{ dst = "DST_BLOCK_MELEE", from = 2, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_CHRISTMAS_TURKEY_NECKLACE_TW"  # Taiwan Turkey
+effects = [
+	{ dst = "DST_ATKPOWER_RATE", from = 2, adj = [4, 5, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 12, 14, 16, 18, 20] },
+	{ dst = "DST_PVP_DMG", from = 2, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_CHRISTMAS_COOKIE_EARRING_TW"  # Taiwan Cookie Earring
+effects = [
+	{ dst = "DST_STAT_ALLUP", from = 1, adj = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25] },
+	{ dst = "DST_HP_MAX", from = 1, adj = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 2000, 3000] },
+]
+
+[[accessory]]
+item = "II_ARM_S_CLO_HAT_STATHAT01_2020"  # 2020 Qixi Event
+effects = [
+	{ dst = "DST_ADJDEF_RATE", from = 4, adj = [1, 1, 2, 2, 3, 4, 5] },
+	{ dst = "DST_ATKPOWER_RATE", from = 10, adj = [10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_PIRATEKING_HAT_ENH"  # Philippines Pirate Event
+effects = [
+	{ dst = "DST_STA", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_HP_MAX_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_PIRATEKING_HAT_ENH"
+effects = [
+	{ dst = "DST_STA", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_HP_MAX_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_PIRATEKING_SUIT_ENH"
+effects = [
+	{ dst = "DST_DEX", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_CRITICAL_BONUS", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_PIRATEKING_SUIT_ENH"
+effects = [
+	{ dst = "DST_DEX", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_CRITICAL_BONUS", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_PIRATEKING_GLOVE_ENH"
+effects = [
+	{ dst = "DST_INT", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_MP_MAX_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_PIRATEKING_GLOVE_ENH"
+effects = [
+	{ dst = "DST_INT", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_MP_MAX_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_PIRATEKING_SHOES_ENH"
+effects = [
+	{ dst = "DST_STR", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_ATKPOWER_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_PIRATEKING_SHOES_ENH"
+effects = [
+	{ dst = "DST_STR", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_ATKPOWER_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_NINJA01SHOES_2020"
+effects = [
+	{ dst = "DST_STA", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_HP_MAX_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_NINJA01SHOES_2020"
+effects = [
+	{ dst = "DST_STA", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_HP_MAX_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_NINJA01GLOVES_2020"
+effects = [
+	{ dst = "DST_DEX", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_CRITICAL_BONUS", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_NINJA01GLOVES_2020"
+effects = [
+	{ dst = "DST_DEX", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_CRITICAL_BONUS", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_NINJA01SUIT_2020"
+effects = [
+	{ dst = "DST_INT", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_MP_MAX_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_NINJA01SUIT_2020"
+effects = [
+	{ dst = "DST_INT", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_MP_MAX_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_NINJA01HAT_2020"
+effects = [
+	{ dst = "DST_STR", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_ATKPOWER_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_NINJA01HAT_2020"
+effects = [
+	{ dst = "DST_STR", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_ATKPOWER_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_THRILLER"
+effects = [
+	{ dst = "DST_STA", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_HP_MAX_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_THRILLER"
+effects = [
+	{ dst = "DST_STA", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_HP_MAX_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_THRILLER"
+effects = [
+	{ dst = "DST_DEX", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_CRITICAL_BONUS", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_THRILLER"
+effects = [
+	{ dst = "DST_DEX", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_CRITICAL_BONUS", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_THRILLER"
+effects = [
+	{ dst = "DST_INT", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_MP_MAX_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_THRILLER"
+effects = [
+	{ dst = "DST_INT", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_MP_MAX_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_THRILLER"
+effects = [
+	{ dst = "DST_STR", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_ATKPOWER_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_THRILLER"
+effects = [
+	{ dst = "DST_STR", from = 6, adj = [1, 2, 3, 4, 6] },
+	{ dst = "DST_ATKPOWER_RATE", from = 8, adj = [1, 1, 3] },
+]
+
+[[accessory]]
+item = "II_WEA_SWO_WOODEN_CHIRSTMAS"  # Christmas Speed Sword
+effects = [
+	{ dst = "DST_SPEED", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_CHRISTMAS_RING_2020"  # 2020 Christmas Ring
+effects = [
+	{ dst = "DST_PVP_DMG", from = 2, adj = [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5, 5, 6, 7] },
+	{ dst = "DST_BLOCK_RANGE", from = 2, adj = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 7, 7, 8] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_CHRISTMAS_NECKLACE_2020"  # 2020 Christmas Necklace
+effects = [
+	{ dst = "DST_CHR_DMG", from = 2, adj = [1000, 1000, 1000, 1200, 1200, 1400, 1400, 1600, 1600, 1800, 1800, 2000, 2000, 2200, 2400, 2600, 2800, 3000, 3200] },
+	{ dst = "DST_ADJDEF_RATE", from = 2, adj = [4, 5, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 11, 12, 13, 14, 15] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_CHRISTMAS_EARRING_2020"  # 2020 Christmas Earring
+effects = [
+	{ dst = "DST_PVP_DMG_RATE", from = 2, adj = [1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 5, 5, 6, 7] },
+	{ dst = "DST_BLOCK_MELEE", from = 2, adj = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 7, 7, 8] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_BLUEJEWEL_RING_2021"  # 2021 White Day Event Ring
+effects = [
+	{ dst = "DST_BLOCK_RANGE", from = 4, adj = [1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8] },
+	{ dst = "DST_HP_MAX_RATE", from = 6, adj = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_YELLOWJEWEL_RING_2021"
+effects = [
+	{ dst = "DST_BLOCK_MELEE", from = 4, adj = [1, 1, 2, 2, 3, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 7, 8] },
+	{ dst = "DST_MP_MAX_RATE", from = 6, adj = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 20] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_BORA_RING_1"
+effects = [
+	{ dst = "DST_STR", from = 7, adj = [4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, 35, 50, 90] },
+	{ dst = "DST_PVP_DMG", from = 12, adj = [1, 2, 3, 4, 5, 6, 7, 8, 12] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_BORA_RING_2"
+effects = [
+	{ dst = "DST_INT", from = 7, adj = [4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 30, 35, 50, 110] },
+	{ dst = "DST_PVP_DMG", from = 12, adj = [1, 2, 3, 4, 5, 6, 7, 8, 12] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_BORA_NECKLACE"
+effects = [
+	{ dst = "DST_HP_MAX_RATE", from = 12, adj = [2, 3, 4, 5, 6, 7, 8, 10, 25] },
+	{ dst = "DST_PVP_DMG", from = 12, adj = [2, 3, 4, 5, 6, 7, 8, 10, 20] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_BORA_EARRING_1"
+effects = [
+	{ dst = "DST_CRITICAL_BONUS", from = 7, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 7, 8, 12, 18] },
+	{ dst = "DST_ATKPOWER_RATE", from = 12, adj = [1, 2, 3, 4, 5, 6, 7, 8, 15] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_BORA_EARRING_2"
+effects = [
+	{ dst = "DST_SPEED", from = 7, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 6, 7, 8, 9, 12] },
+	{ dst = "DST_ATKPOWER_RATE", from = 12, adj = [1, 2, 3, 4, 5, 6, 7, 8, 15] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_FAIRYROYAL_PRIN"  # Fairy Event Costume
+effects = [
+	{ dst = "DST_STA", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_FAIRYROYAL_PRIN"
+effects = [
+	{ dst = "DST_STA", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_FAIRYROYAL_PRIN"
+effects = [
+	{ dst = "DST_DEX", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_FAIRYROYAL_PRIN"
+effects = [
+	{ dst = "DST_DEX", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_FAIRYROYAL_PRIN"
+effects = [
+	{ dst = "DST_INT", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_FAIRYROYAL_PRIN"
+effects = [
+	{ dst = "DST_INT", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_FAIRYROYAL_PRIN"
+effects = [
+	{ dst = "DST_STR", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_FAIRYROYAL_PRIN"
+effects = [
+	{ dst = "DST_STR", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_FAIRYROYAL_PRIN_EU"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_FAIRYROYAL_PRIN_EU"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_FAIRYROYAL_PRIN_EU"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_FAIRYROYAL_PRIN_EU"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_FAIRYROYAL_PRIN_EU"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_FAIRYROYAL_PRIN_EU"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_FAIRYROYAL_PRIN_EU"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_FAIRYROYAL_PRIN_EU"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_BORA_JP_RING"  # Purple Japan Open Accessory
+effects = [
+	{ dst = "DST_ADJDEF", from = 1, adj = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 75, 75, 75, 75, 75] },
+	{ dst = "DST_REFLECT_DAMAGE", from = 16, adj = [1, 2, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_BORA_JP_EARRING"
+effects = [
+	{ dst = "DST_ATKPOWER", from = 1, adj = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 75, 75, 75, 75, 75] },
+	{ dst = "DST_ATKPOWER_RATE", from = 16, adj = [1, 2, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_BORA_JP_NECKLACE"
+effects = [
+	{ dst = "DST_STAT_ALLUP", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_ELVEN_ENH"  # Elf Event Costume
+effects = [
+	{ dst = "DST_STR", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_ELVEN_ENH"
+effects = [
+	{ dst = "DST_STR", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_ELVEN_ENH"
+effects = [
+	{ dst = "DST_INT", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_ELVEN_ENH"
+effects = [
+	{ dst = "DST_INT", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_ELVEN_ENH"
+effects = [
+	{ dst = "DST_DEX", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_ELVEN_ENH"
+effects = [
+	{ dst = "DST_DEX", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_ELVEN_ENH"
+effects = [
+	{ dst = "DST_STA", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_ELVEN_ENH"
+effects = [
+	{ dst = "DST_STA", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_ELVEN_ENH_EU"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_ELVEN_ENH_EU"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_ELVEN_ENH_EU"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_ELVEN_ENH_EU"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_ELVEN_ENH_EU"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_ELVEN_ENH_EU"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_ELVEN_ENH_EU"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_ELVEN_ENH_EU"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_YELLOWBASKETSHOES_KR"  # 2021 Summer Event Costume
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 3, adj = [1, 1, 2, 2, 3, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_YELLOWCHEERSHOES_KR"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 3, adj = [1, 1, 2, 2, 3, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_YELLOWBASKETGLOVES_KR"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 3, adj = [1, 1, 2, 2, 3, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_YELLOWCHEERGLOVES_KR"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 3, adj = [1, 1, 2, 2, 3, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_YELLOWBASKETHAT_KR"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 3, adj = [1, 1, 2, 2, 3, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_YELLOWCHEERHAT_KR"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 3, adj = [1, 1, 2, 2, 3, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_YELLOWBASKETSUIT_KR"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 3, adj = [1, 1, 2, 2, 3, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_YELLOWCHEERSUIT_KR"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 3, adj = [1, 1, 2, 2, 3, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_YELLOWBASKETSHOES_EU"  # 2021 Summer Event Costume
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_YELLOWCHEERSHOES_EU"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_YELLOWBASKETGLOVES_EU"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_YELLOWCHEERGLOVES_EU"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_YELLOWBASKETHAT_EU"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_YELLOWCHEERHAT_EU"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_YELLOWBASKETSUIT_EU"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_YELLOWCHEERSUIT_EU"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_S_CLO_HAT_STATHAT01_2021_M"  # 2021 Qixi Event
+effects = [
+	{ dst = "DST_ADJDEF_RATE", from = 4, adj = [1, 1, 2, 2, 3, 4, 5] },
+	{ dst = "DST_ATKPOWER_RATE", from = 10, adj = [10] },
+]
+
+[[accessory]]
+item = "II_ARM_S_CLO_HAT_STATHAT01_2021_F"
+effects = [
+	{ dst = "DST_ADJDEF_RATE", from = 4, adj = [1, 1, 2, 2, 3, 4, 5] },
+	{ dst = "DST_ATKPOWER_RATE", from = 10, adj = [10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_UNIFORM01SUIT_2021"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPELL_RATE", from = 3, adj = [1, 1, 2, 2, 3, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_UNIFORM01SUIT_2021"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPELL_RATE", from = 3, adj = [1, 1, 2, 2, 3, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_UNIFORM01SHOES_2021"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 3, adj = [1, 1, 2, 2, 3, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_UNIFORM01SHOES_2021"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 3, adj = [1, 1, 2, 2, 3, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_UNIFORM01GLOVES_2021"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 3, adj = [1, 1, 2, 2, 3, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_UNIFORM01GLOVES_2021"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 3, adj = [1, 1, 2, 2, 3, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_S_CLO_HAT_STATHAT01_2021_M_EU"  # 2021 North America/Europe Qixi Event
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_S_CLO_HAT_STATHAT01_2021_F_EU"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_UNIFORM01SUIT_2021_EU"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_UNIFORM01SUIT_2021_EU"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_UNIFORM01SHOES_2021_EU"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_UNIFORM01SHOES_2021_EU"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_UNIFORM01GLOVES_2021_EU"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_UNIFORM01GLOVES_2021_EU"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_SOL_ENH"
+effects = [
+	{ dst = "DST_STR", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_LUNA_ENH"
+effects = [
+	{ dst = "DST_STR", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_SOL_ENH"
+effects = [
+	{ dst = "DST_INT", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_LUNA_ENH"
+effects = [
+	{ dst = "DST_INT", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_SOL_ENH"
+effects = [
+	{ dst = "DST_DEX", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_LUNA_ENH"
+effects = [
+	{ dst = "DST_DEX", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_SOL_ENH"
+effects = [
+	{ dst = "DST_STA", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_LUNA_ENH"
+effects = [
+	{ dst = "DST_STA", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_S_CLO_HAT_STATHAT01_2021_M_TH"  # 2021 Thailand Qixi Event
+effects = [
+	{ dst = "DST_ADJDEF_RATE", from = 4, adj = [1, 1, 2, 2, 3, 4, 5] },
+	{ dst = "DST_ATKPOWER_RATE", from = 10, adj = [10] },
+]
+
+[[accessory]]
+item = "II_ARM_S_CLO_HAT_STATHAT01_2021_F_TH"
+effects = [
+	{ dst = "DST_ADJDEF_RATE", from = 4, adj = [1, 1, 2, 2, 3, 4, 5] },
+	{ dst = "DST_ATKPOWER_RATE", from = 10, adj = [10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_UNIFORM01SUIT_2021_TH"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPELL_RATE", from = 6, adj = [1, 2, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_UNIFORM01SUIT_2021_TH"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPELL_RATE", from = 6, adj = [1, 2, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_UNIFORM01SHOES_2021_TH"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 6, adj = [1, 2, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_UNIFORM01SHOES_2021_TH"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 6, adj = [1, 2, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_UNIFORM01GLOVES_2021_TH"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 6, adj = [1, 2, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_UNIFORM01GLOVES_2021_TH"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 6, adj = [1, 2, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_SOL_ENH_EU"  # Europe Wind of Love Event
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_LUNA_ENH_EU"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_SOL_ENH_EU"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_LUNA_ENH_EU"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_SOL_ENH_EU"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_LUNA_ENH_EU"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_SOL_ENH_EU"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_LUNA_ENH_EU"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_MDEMONKORDRES_HAT_2021"  # 2021 Chuseok Event
+effects = [
+	{ dst = "DST_STR", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_FDEMONKORDRES_HAT_2021"
+effects = [
+	{ dst = "DST_STR", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_MDEMONKORDRES_UPPER_2021"
+effects = [
+	{ dst = "DST_INT", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_FDEMONKORDRES_UPPER_2021"
+effects = [
+	{ dst = "DST_INT", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_MDEMONKORDRES_FOOT_2021"
+effects = [
+	{ dst = "DST_DEX", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_FDEMONKORDRES_FOOT_2021"
+effects = [
+	{ dst = "DST_DEX", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_MDEMONKORDRES_HAND_2021"
+effects = [
+	{ dst = "DST_STA", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_FDEMONKORDRES_HAND_2021"
+effects = [
+	{ dst = "DST_STA", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_MDEMONKORDRES_HAT_2021_EU"  # 2021 Thanksgiving Event
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_BLOCK_RANGE", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_FDEMONKORDRES_HAT_2021_EU"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_BLOCK_RANGE", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_MDEMONKORDRES_UPPER_2021_EU"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_FDEMONKORDRES_UPPER_2021_EU"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_MDEMONKORDRES_FOOT_2021_EU"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_FDEMONKORDRES_FOOT_2021_EU"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_MDEMONKORDRES_HAND_2021_EU"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_BLOCK_MELEE", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_FDEMONKORDRES_HAND_2021_EU"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_BLOCK_MELEE", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_VANHARLENNECKLACE_2021"  # 2021 Halloween Event
+effects = [
+	{ dst = "DST_STAT_ALLUP", from = 1, adj = [3, 6, 9, 12, 15, 18, 21, 24, 27, 30, 33, 36, 39, 42, 45, 48, 51, 54, 57, 60] },
+	{ dst = "DST_ATKPOWER_RATE", from = 8, adj = [1, 1, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_VANHARLENNECKLACE_2021_EU"
+effects = [
+	{ dst = "DST_STAT_ALLUP", from = 1, adj = [1, 1, 1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 25] },
+	{ dst = "DST_MONSTER_DMG", from = 1, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_JACKET_3RD"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_JACKET_3RD"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_JACKET_3RD"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_JACKET_3RD"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPEED", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_JACKET_3RD"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_JACKET_3RD"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_JACKET_3RD"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_JACKET_3RD"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPEED", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_S_EVEOMGCAMELEONKHATR_2021"
+effects = [
+	{ dst = "DST_ADJDEF_RATE", from = 6, adj = [1, 2, 3, 4, 5] },
+	{ dst = "DST_MONSTER_DMG", from = 6, adj = [1, 2, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_S_EVEOMGCAMELEONKHATB_2021"
+effects = [
+	{ dst = "DST_ADJDEF_RATE", from = 6, adj = [1, 2, 3, 4, 5] },
+	{ dst = "DST_MONSTER_DMG", from = 6, adj = [1, 2, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_S_EVEOMGCAMELEONKHATY_2021"
+effects = [
+	{ dst = "DST_ADJDEF_RATE", from = 6, adj = [1, 2, 3, 4, 5] },
+	{ dst = "DST_MONSTER_DMG", from = 6, adj = [1, 2, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_S_EVEOMGCAMELEONKHATR_2021_EU"
+effects = [
+	{ dst = "DST_ADJDEF_RATE", from = 6, adj = [1, 2, 3, 4, 5] },
+	{ dst = "DST_MONSTER_DMG", from = 6, adj = [1, 2, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_S_EVEOMGCAMELEONKHATB_2021_EU"
+effects = [
+	{ dst = "DST_ADJDEF_RATE", from = 6, adj = [1, 2, 3, 4, 5] },
+	{ dst = "DST_MONSTER_DMG", from = 6, adj = [1, 2, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_S_EVEOMGCAMELEONKHATY_2021_EU"
+effects = [
+	{ dst = "DST_ADJDEF_RATE", from = 6, adj = [1, 2, 3, 4, 5] },
+	{ dst = "DST_MONSTER_DMG", from = 6, adj = [1, 2, 3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_EVE_VANHARLENNECKLACE_2021_PH"
+effects = [
+	{ dst = "DST_STAT_ALLUP", from = 1, adj = [1, 1, 1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20, 25] },
+	{ dst = "DST_MONSTER_DMG", from = 1, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_DREAMWING_EARRING_VER2"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_DREAMWING_NECKLACE_VER2"
+effects = [
+	{ dst = "DST_HP_MAX_RATE", from = 1, adj = [0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10] },
+	{ dst = "DST_ATTACKSPEED", from = 1, adj = [0, 20, 20, 40, 40, 60, 60, 80, 80, 100, 100, 120, 120, 140, 140, 160, 160, 180, 180, 200] },
+]
+
+[[accessory]]
+item = "II_SYS_SYS_DREAMWING_RING_VER2"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_OVERSEER_ENH"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 3, adj = [2, 2, 3, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_OVERSEER_ENH"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ADJDEF_RATE", from = 3, adj = [2, 2, 3, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_OVERSEER_ENH"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 3, adj = [2, 2, 3, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_OVERSEER_ENH"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPELL_RATE", from = 3, adj = [2, 2, 3, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_OVERSEER_ENH"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 3, adj = [2, 2, 3, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_OVERSEER_ENH"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ADJDEF_RATE", from = 3, adj = [2, 2, 3, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_OVERSEER_ENH"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 3, adj = [2, 2, 3, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_OVERSEER_ENH"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPELL_RATE", from = 3, adj = [2, 2, 3, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_WIZZARD_ENH"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 3, adj = [2, 2, 3, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_WIZZARD_ENH"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ADJDEF_RATE", from = 3, adj = [2, 2, 3, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_WIZZARD_ENH"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPELL_RATE", from = 3, adj = [2, 2, 3, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_WIZZARD_ENH"
+effects = [
+	{ dst = "DST_SPEED", from = 4, adj = [1, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_WITCH_ENH"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 3, adj = [2, 2, 3, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_WITCH_ENH"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ADJDEF_RATE", from = 3, adj = [2, 2, 3, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_WITCH_ENH"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPELL_RATE", from = 3, adj = [2, 2, 3, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_WITCH_ENH"
+effects = [
+	{ dst = "DST_SPEED", from = 4, adj = [1, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_ICEKING"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPELL_RATE", from = 8, adj = [3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_ICEKING"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_ICEKING"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_ICEKING"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATTACKSPEED", from = 8, adj = [20, 40, 60] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_ICEQUEEN"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPELL_RATE", from = 8, adj = [3, 4, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_ICEQUEEN"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_ICEQUEEN"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_ICEQUEEN"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATTACKSPEED", from = 8, adj = [20, 40, 60] },
+]
+
+[[accessory]]
+item = "II_WEA_SWO_ICE_CHIRSTMAS"
+effects = [
+	{ dst = "DST_SPEED", from = 6, adj = [2, 4, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_WEA_CHRISTMAS_ICE_SHIELD"
+effects = [
+	{ dst = "DST_SPEED", from = 6, adj = [2, 4, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_RUDOLPHRING_2021"
+effects = [
+	{ dst = "DST_CHR_DMG", from = 2, adj = [100, 150, 200, 250, 300, 350, 400, 450, 500, 550, 600, 650, 700, 750, 800, 850, 900, 950, 1000] },
+	{ dst = "DST_PVP_DMG", from = 2, adj = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 5, 6, 6, 6, 7] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_RUDOLPHNECKLACE_2021"
+effects = [
+	{ dst = "DST_MONSTER_DMG", from = 2, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 8, 8, 9, 10, 12, 14] },
+	{ dst = "DST_MP_MAX_RATE", from = 2, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 22] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_RUDOLPHEARRING_2021"
+effects = [
+	{ dst = "DST_ADJDEF_RATE", from = 2, adj = [1, 1, 1, 2, 2, 2, 3, 3, 3, 4, 4, 4, 5, 5, 6, 6, 7, 7, 8] },
+	{ dst = "DST_HP_MAX_RATE", from = 2, adj = [1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 11] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_ICEKING_PH"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 5, adj = [2, 3, 4, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_ICEKING_PH"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ADJDEF_RATE", from = 5, adj = [2, 3, 4, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_ICEKING_PH"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 5, adj = [2, 3, 4, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_ICEKING_PH"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPEED", from = 5, adj = [2, 2, 2, 2, 2, 2] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_ICEQUEEN_PH"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 5, adj = [2, 3, 4, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_ICEQUEEN_PH"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ADJDEF_RATE", from = 5, adj = [2, 3, 4, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_ICEQUEEN_PH"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 5, adj = [2, 3, 4, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_ICEQUEEN_PH"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPEED", from = 5, adj = [2, 2, 2, 2, 2, 2] },
+]
+
+[[accessory]]
+item = "II_WEA_SWO_ICE_CHIRSTMAS_PH"
+effects = [
+	{ dst = "DST_SPEED", from = 6, adj = [2, 4, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_WEA_CHRISTMAS_ICE_SHIELD_PH"
+effects = [
+	{ dst = "DST_SPEED", from = 6, adj = [2, 4, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_MAJECTICEARRING"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10] },
+	{ dst = "DST_ADJDEF_RATE", from = 2, adj = [1, 1, 2, 3, 4, 4, 5, 5, 5, 6, 6, 6, 7, 7, 7, 8, 8, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_NEWYEARSDRESS_HAT_2022"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ADJDEF_RATE", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_NEWYEARSDRESS_CLOTH_2022"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_NEWYEARSDRESS_GLOVE_2022"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_BLOCK_MELEE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_NEWYEARSDRESS_SHOES_2022"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_BLOCK_RANGE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_NEWYEARSDRESS_HAT_2022"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ADJDEF_RATE", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_NEWYEARSDRESS_CLOTH_2022"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_NEWYEARSDRESS_GLOVE_2022"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_BLOCK_MELEE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_NEWYEARSDRESS_SHOES_2022"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_BLOCK_RANGE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_JESSICAEARRING_2022"  # 2022 Valentine Event
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+	{ dst = "DST_CRITICAL_BONUS", from = 10, adj = [1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_NANAEARRING_2022"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 10, adj = [1, 1, 2, 4, 5, 6, 7, 8, 9, 10, 12] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_SERVANT_VALENTINE"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATTACKSPEED", from = 8, adj = [20, 60, 100] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_SERVANT_VALENTINE"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_SERVANT_VALENTINE"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_PARRY", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_SERVANT_VALENTINE"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPELL_RATE", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_LOLITA_VALENTINE"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATTACKSPEED", from = 8, adj = [20, 60, 100] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_LOLITA_VALENTINE"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_LOLITA_VALENTINE"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_PARRY", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_LOLITA_VALENTINE"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPELL_RATE", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_TIGER_2022"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ADJDEF_RATE", from = 8, adj = [5, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_TIGER_2022"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 8, adj = [5, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_TIGER_2022"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_BLOCK_MELEE", from = 8, adj = [2, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_TIGER_2022"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_BLOCK_RANGE", from = 8, adj = [2, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_TIGER_2022"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ADJDEF_RATE", from = 8, adj = [5, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_TIGER_2022"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 8, adj = [5, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_TIGER_2022"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_BLOCK_MELEE", from = 8, adj = [2, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_TIGER_2022"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_BLOCK_RANGE", from = 8, adj = [2, 3, 5] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_JESSICAEARRING_2022_KR"  # 2022 Valentine Event Korea
+effects = [
+	{ dst = "DST_PVP_DMG", from = 10, adj = [1, 1, 2, 4, 5, 6, 7, 8, 9, 10, 12] },
+	{ dst = "DST_CRITICAL_BONUS", from = 10, adj = [1, 1, 2, 4, 5, 6, 7, 8, 9, 10, 12] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_NANAEARRING_2022_KR"
+effects = [
+	{ dst = "DST_MONSTER_DMG", from = 10, adj = [1, 1, 2, 4, 5, 6, 7, 8, 9, 10, 12] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 10, adj = [1, 1, 2, 4, 5, 6, 7, 8, 9, 10, 12] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_LEPRECHAUN01SUIT_2022"  # 2022 Saint Patrick Event
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_CRITICAL_BONUS", from = 8, adj = [2, 4, 6] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_LEPRECHAUN01GLOVES_2022"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_HP_MAX_RATE", from = 8, adj = [2, 5, 7] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_LEPRECHAUN01HAT_2022"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_LEPRECHAUN01SHOES_2022"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_ATKPOWER_RATE", from = 8, adj = [1, 2, 4] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_LEPRECHAUN01SUIT_2022"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_CRITICAL_BONUS", from = 8, adj = [2, 4, 6] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_LEPRECHAUN01GLOVES_2022"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_HP_MAX_RATE", from = 8, adj = [2, 5, 7] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_LEPRECHAUN01HAT_2022"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_LEPRECHAUN01SHOES_2022"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_ATKPOWER_RATE", from = 8, adj = [1, 2, 4] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RONINHAT_EHN"  # Philippines Ronin Event
+effects = [
+	{ dst = "DST_STR", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RONINGLOVES_EHN"
+effects = [
+	{ dst = "DST_INT", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RONINSUIT_EHN"
+effects = [
+	{ dst = "DST_STA", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RONINSHOES_EHN"
+effects = [
+	{ dst = "DST_DEX", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SAKURAHAT_EHN"
+effects = [
+	{ dst = "DST_STR", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SAKURAGLOVES_EHN"
+effects = [
+	{ dst = "DST_INT", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SAKURASUIT_EHN"
+effects = [
+	{ dst = "DST_STA", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SAKURASHOES_EHN"
+effects = [
+	{ dst = "DST_DEX", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHARK_SHOES_EHN"  # Taiwan Shark Set
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 10, 15] },
+	{ dst = "DST_ATTACKSPEED", from = 7, adj = [20, 60, 100, 140] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHARK_SUIT_EHN"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 10, 15] },
+	{ dst = "DST_ATKPOWER_RATE", from = 7, adj = [2, 5, 7, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHARK_GLOVES_EHN"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 10, 15] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 7, adj = [1, 3, 5, 7] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHARK_HAT_EHN"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 10, 15] },
+	{ dst = "DST_CRITICAL_BONUS", from = 7, adj = [1, 3, 5, 7] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHARK_SHOES_EHN"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 10, 15] },
+	{ dst = "DST_ATTACKSPEED", from = 7, adj = [20, 60, 100, 140] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHARK_SUIT_EHN"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 10, 15] },
+	{ dst = "DST_ATKPOWER_RATE", from = 7, adj = [2, 5, 7, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHARK_GLOVES_EHN"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 10, 15] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 7, adj = [1, 3, 5, 7] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHARK_HAT_EHN"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 10, 15] },
+	{ dst = "DST_CRITICAL_BONUS", from = 7, adj = [1, 3, 5, 7] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RABBIT03GLOVES_2022"  # 2022 Easter Event
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_MP_MAX_RATE", from = 8, adj = [2, 5, 7] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RABBIT03SHOES_2022"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_ADDMAGIC", from = 8, adj = [100, 120, 150] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RABBIT03SUIT_2022"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_CRITICAL_BONUS", from = 8, adj = [2, 4, 6] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RABBIT03HAT_2022"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_RABBIT03GLOVES_2022"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_MP_MAX_RATE", from = 8, adj = [2, 5, 7] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_RABBIT03SHOES_2022"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_ADDMAGIC", from = 8, adj = [100, 120, 150] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_RABBIT03SUIT_2022"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_CRITICAL_BONUS", from = 8, adj = [2, 4, 6] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_RABBIT03HAT_2022"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RABBIT03HAT_2022_PH"
+effects = [
+	{ dst = "DST_INT", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 4, adj = [2, 3, 5, 8, 10, 12, 15] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RABBIT03SUIT_2022_PH"
+effects = [
+	{ dst = "DST_STA", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 4, adj = [2, 3, 5, 8, 10, 12, 15] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RABBIT03GLOVES_2022_PH"
+effects = [
+	{ dst = "DST_DEX", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_PVP_DMG", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RABBIT03SHOES_2022_PH"
+effects = [
+	{ dst = "DST_STR", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_RABBIT03HAT_2022_PH"
+effects = [
+	{ dst = "DST_INT", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_MP_MAX_RATE", from = 4, adj = [2, 3, 5, 8, 10, 12, 15] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_RABBIT03SUIT_2022_PH"
+effects = [
+	{ dst = "DST_STA", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 4, adj = [2, 3, 5, 8, 10, 12, 15] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_RABBIT03GLOVES_2022_PH"
+effects = [
+	{ dst = "DST_DEX", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_PVP_DMG", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_RABBIT03SHOES_2022_PH"
+effects = [
+	{ dst = "DST_STR", from = 4, adj = [1, 2, 3, 4, 6, 8, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 4, adj = [2, 3, 4, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_MSEAKINGLOOKCAP_BLACK_VVIP"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_PVP_DMG", from = 5, adj = [1, 3, 5, 7, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_MSEAKINGLOOKUPPER_BLACK_VVIP"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPELL_RATE", from = 5, adj = [1, 3, 5, 7, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_MSEAKINGLOOKHAND_BLACK_VVIP"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 5, adj = [1, 3, 5, 7, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_MSEAKINGLOOKFOOT_BLACK_VVIP"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 5, adj = [1, 3, 5, 7, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_FSEAKINGLOOKCAP_BLACK_VVIP"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_PVP_DMG", from = 5, adj = [1, 3, 5, 7, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_FSEAKINGLOOKUPPER_BLACK_VVIP"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_SPELL_RATE", from = 5, adj = [1, 3, 5, 7, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_FSEAKINGLOOKHAND_BLACK_VVIP"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_HP_MAX_RATE", from = 5, adj = [1, 3, 5, 7, 9, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_FSEAKINGLOOKFOOT_BLACK_VVIP"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_CRITICAL_BONUS", from = 5, adj = [1, 3, 5, 7, 9, 10] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_CARNATION_ANCIENT"  # Taiwan May Carnation Event
+effects = [
+	{ dst = "DST_HP_MAX_RATE", from = 1, adj = [1, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10] },
+	{ dst = "DST_EXPERIENCE", from = 10, adj = [1, 1, 2, 3, 4, 5, 6, 7, 8, 10, 12] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_CARNATION_SHINE"
+effects = [
+	{ dst = "DST_HP_MAX_RATE", from = 1, adj = [2, 2, 2, 4, 4, 6, 6, 8, 8, 10, 10, 10, 12, 14, 14, 16, 16, 18, 18, 20] },
+	{ dst = "DST_EXPERIENCE", from = 10, adj = [2, 2, 4, 6, 8, 10, 12, 14, 16, 20, 25] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_GLADIATORHRING_PH"
+effects = [
+	{ dst = "DST_PVP_DMG", from = 5, adj = [1, 1, 1, 1, 1, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 5, adj = [4, 4, 4, 4, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_GLADIATORHEARRING_PH"
+effects = [
+	{ dst = "DST_SPELL_RATE", from = 5, adj = [1, 1, 1, 1, 1, 1, 2, 3, 4, 4, 5, 6, 7, 8, 9, 10] },
+	{ dst = "DST_ADDMAGIC", from = 5, adj = [5, 5, 6, 6, 7, 8, 9, 10, 13, 15, 16, 17, 18, 20, 25, 30] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_GLADIATORHNECKLACE_PH"
+effects = [
+	{ dst = "DST_ADJDEF_RATE", from = 5, adj = [1, 1, 1, 1, 1, 1, 1, 2, 3, 4, 5, 6, 7, 9, 12, 15] },
+	{ dst = "DST_HP_MAX_RATE", from = 5, adj = [1, 1, 1, 1, 1, 1, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
+]
+
+[[accessory]]
+item = "II_WEA_SWO_SAKURAWAKIZASHI_EU"
+effects = [
+	{ dst = "DST_SPEED", from = 1, adj = [1, 1, 1, 2, 2, 3, 3, 4, 5, 6] },
+	{ dst = "DST_ATKPOWER_RATE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_WEA_SWT_RONINKATANA_EU"
+effects = [
+	{ dst = "DST_SPEED", from = 1, adj = [1, 1, 1, 2, 2, 3, 3, 4, 5, 6] },
+	{ dst = "DST_ATKPOWER_RATE", from = 8, adj = [1, 2, 3] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RONINHAT_EU_ENH"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_PVP_DMG", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RONINSUIT_EU_ENH"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_MONSTER_DMG", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RONINGLOVES_EU_ENH"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_ADJDEF_RATE", from = 8, adj = [2, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_RONINSHOES_EU_ENH"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_REFLECT_DAMAGE", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SAKURAHAT_EU_ENH"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_PVP_DMG", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SAKURASUIT_EU_ENH"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_MONSTER_DMG", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SAKURAGLOVES_EU_ENH"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_ADJDEF_RATE", from = 8, adj = [2, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SAKURASHOES_EU_ENH"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 15] },
+	{ dst = "DST_REFLECT_DAMAGE", from = 8, adj = [1, 3, 5] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CLO_HAT_JACKET_TW"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 3, 5, 6, 8, 10, 12, 15, 18, 20] },
+	{ dst = "DST_ATTACKSPEED", from = 4, adj = [20, 40, 60, 100, 120, 160, 200] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SUIT_JACKET_TW"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 3, 5, 6, 8, 10, 12, 15, 18, 20] },
+	{ dst = "DST_REFLECT_DAMAGE", from = 4, adj = [1, 2, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_GLOVES_JACKET_TW"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 3, 5, 6, 8, 10, 12, 15, 18, 20] },
+	{ dst = "DST_SPELL_RATE", from = 4, adj = [1, 2, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_M_CHR_SHOES_JACKET_TW"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 3, 5, 6, 8, 10, 12, 15, 18, 20] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 4, adj = [1, 2, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CLO_HAT_JACKET_TW"
+effects = [
+	{ dst = "DST_DEX", from = 1, adj = [1, 3, 5, 6, 8, 10, 12, 15, 18, 20] },
+	{ dst = "DST_ATTACKSPEED", from = 4, adj = [20, 40, 60, 100, 120, 160, 200] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SUIT_JACKET_TW"
+effects = [
+	{ dst = "DST_STA", from = 1, adj = [1, 3, 5, 6, 8, 10, 12, 15, 18, 20] },
+	{ dst = "DST_REFLECT_DAMAGE", from = 4, adj = [1, 2, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_GLOVES_JACKET_TW"
+effects = [
+	{ dst = "DST_INT", from = 1, adj = [1, 3, 5, 6, 8, 10, 12, 15, 18, 20] },
+	{ dst = "DST_SPELL_RATE", from = 4, adj = [1, 2, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_ARM_F_CHR_SHOES_JACKET_TW"
+effects = [
+	{ dst = "DST_STR", from = 1, adj = [1, 3, 5, 6, 8, 10, 12, 15, 18, 20] },
+	{ dst = "DST_CHR_CHANCECRITICAL", from = 4, adj = [1, 2, 3, 5, 6, 8, 10] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_RIN_SUMMER_EVENT_RING"
+effects = [
+	{ dst = "DST_HP_MAX_RATE", from = 2, adj = [1, 2, 2, 3, 3, 4, 5, 5, 6, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20] },
+	{ dst = "DST_REFLECT_DAMAGE", from = 2, adj = [1, 1, 2, 2, 3, 4, 4, 5, 5, 6, 7, 8, 9, 10, 12, 14, 16, 18, 20] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_NEC_SUMMER_EVENT_NECKLACE"
+effects = [
+	{ dst = "DST_PVP_DMG", from = 2, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10] },
+	{ dst = "DST_ATKPOWER_RATE", from = 2, adj = [4, 5, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 12, 14, 16, 18, 20] },
+]
+
+[[accessory]]
+item = "II_GEN_JEW_EAR_SUMMER_EVENT_EARRING"
+effects = [
+	{ dst = "DST_BLOCK_RANGE", from = 2, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 6, 8, 10] },
+	{ dst = "DST_BLOCK_MELEE", from = 2, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 6, 8, 10] },
+]

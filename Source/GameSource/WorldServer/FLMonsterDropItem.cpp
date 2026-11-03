@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 
 #include "FLMonsterDropItem.h"
 
@@ -67,13 +68,10 @@ void FLMonsterDropItem_Mng::Load()
 
 	const TCHAR szFileName[] = _T( "DropItem/propDropMonsterName.csv" );
 
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	CScript kScript;
-	if( kScript.Load( szFullPath ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( szFileName, { { "monster", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "MI_" }, { "goldProb", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "goldMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "goldMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "kind", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "kindProb", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "item", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "prob", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "quest", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFileName );
 		return;
 	}
 
@@ -82,34 +80,32 @@ void FLMonsterDropItem_Mng::Load()
 
 
 
-	if( kScript.tok == FINISHED )
+	if( kTable.Size() == 0 )
 		FLERROR_LOG( PROGRAM_NAME, _T( "ERROR FINISHIED" ) );
 
-	for( int line = 0; kScript.tok != FINISHED; ++line )
+	for( const FLRow& kRow : kTable )
 	{
+		const int line	= static_cast< int >( kRow.Index() );
+
 		//1. preread
-		const DWORD dwCurrMonsterID	= static_cast< DWORD >(	kScript.GetNumber( TRUE ) );				// ( kScript.GetNumber( TRUE ) );//CScript::GetDefineNum( kScript.Token ) );//( kScript.GetNumber( TRUE ) );//( CScript::GetDefineNum( kScript.Token ) );	//( kScript.GetNumber( TRUE ) );
-		if( kScript.Token == "" )
-			continue;
+		const DWORD dwCurrMonsterID	= static_cast< DWORD >( kRow.Symbol( "monster" ) );				// the old `-` and an empty cell are 0
 
-		const DWORD dwGoldMainProb	= static_cast< DWORD >( kScript.GetNumber( TRUE ) );
-		int nGoldMin			= kScript.GetNumber( TRUE );
-		int nGoldMax			= kScript.GetNumber( TRUE );
+		const DWORD dwGoldMainProb	= static_cast< DWORD >( kRow.Int( "goldProb" ) );
+		int nGoldMin			= kRow.Int( "goldMin" );
+		int nGoldMax			= kRow.Int( "goldMax" );
 
-		kScript.GetToken( TRUE );
-		std::string strMainProbName = kScript.Token.GetString();
+		std::string strMainProbName = kRow.String( "kind" );
 		const FLDropSet::E_DROP_SET_KIND eSetKind = FLDropSet::StringToKindEnum( strMainProbName );
 
-		const DWORD dwMainProb	= static_cast< DWORD >( kScript.GetNumber( TRUE ) );
+		const DWORD dwMainProb	= static_cast< DWORD >( kRow.Int( "kindProb" ) );
 
-		kScript.GetToken( TRUE );
-		std::string strItemID = kScript.Token.GetString();
-		const DWORD dwItemID	= ::atoi( kScript.Token );	//= static_cast< DWORD >( kScript.GetNumber( TRUE ) );	//CScript::GetDefineNum( kScript.Token ) )
+		std::string strItemID = kRow.String( "item" );
+		const DWORD dwItemID	= static_cast< DWORD >( kRow.Symbol( "item" ) );	// a define name; NONE (or a name that is no define) reads as 0 like the atoi of the old token
 
-		const DWORD dwProb		= static_cast< DWORD >( kScript.GetNumber( TRUE ) );
-		const int nItemCountMin	= kScript.GetNumber( TRUE );
-		const int nItemCountMax	= kScript.GetNumber( TRUE );
-		const int nQuestID		= kScript.GetNumber( TRUE );
+		const DWORD dwProb		= static_cast< DWORD >( kRow.Int( "prob" ) );
+		const int nItemCountMin	= kRow.Int( "countMin" );
+		const int nItemCountMax	= kRow.Int( "countMax" );
+		const int nQuestID		= kRow.Symbol( "quest" );
 
 
 		//2. insert
@@ -212,6 +208,7 @@ void FLMonsterDropItem_Mng::Load()
 			}
 		}
 	}
+
 
 	FLINFO_LOG( PROGRAM_NAME, _T( "[ LOADED (%s) count(%u) ]" ), szFileName, m_mapDropSetMng.size() );
 }

@@ -1,5 +1,5 @@
 //Item ID | Prerequisite 1 | Prerequisite 2
-//dwID	dwVisCheckList1	dwVisCheckList2
+item,group1,group2
 II_SYS_VIS_LV3_WARRIOR,27,28
 II_SYS_VIS_LV3_KNIGHT,29,30
 II_SYS_VIS_LV3_BUBBLE,=,40

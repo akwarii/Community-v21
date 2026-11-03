@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "FLToml.h"
 #include "accessory.h"
 
 CAccessoryProperty::CAccessoryProperty()
@@ -43,56 +44,44 @@ std::vector<SINGLE_DST>* CAccessoryProperty::GetDst( DWORD dwItemId, int nAbilit
 
 BOOL CAccessoryProperty::LoadScript( LPCTSTR szFile )
 {
-	CScript s;
-	if( s.Load( szFile ) == FALSE )
+	FLToml kToml;
+	if( kToml.Load( szFile ) == false )
 		return FALSE;
 
-	s.GetToken();	// subject or FINISHED
-	while( s.tok != FINISHED )
+	bool bValid = true;
+	for( const FLTomlTable& kAccessory : kToml.Tables( "accessory" ) )
 	{
-		if( s.Token == _T( "Probability" ) )	// Item awakening
+		kAccessory.Need( "item" );
+		const DWORD dwItemId = static_cast< DWORD >( kAccessory.Symbol( "item", 0, "II_" ) );
+		std::vector<SINGLE_DST>* pVector = new std::vector<SINGLE_DST>[_MAX_ENCHANT_LEVEL_ACCESSORY+1];
+
+		// an effect: the bonus dst with one value per refine level, from the level `from` upward
+		for( const FLTomlTable& kEffect : kAccessory.Tables( "effects" ) )
 		{
-			int i	= 0;
-			s.GetToken();	// {
-			DWORD	dwProbability	= s.GetNumber();
-			while( *s.token != '}' )
+			kEffect.Need( "dst" );
+			kEffect.Need( "adj" );
+			SINGLE_DST dst;
+			dst.nDst = kEffect.Symbol( "dst", 0, "DST_" );
+			const int nFrom = kEffect.Int( "from" );
+			const std::vector<int> anAdj = kEffect.Ints( "adj" );
+			if( nFrom < 0 || nFrom + static_cast< int >( anAdj.size() ) - 1 > _MAX_ENCHANT_LEVEL_ACCESSORY )
 			{
-				m_adwProbability[i++]	= dwProbability;		// TODO : @@@@
-				dwProbability	= s.GetNumber();
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ accessory (%s): from %d with %d values is outside the levels 0..%d ]" ), kAccessory.String( "item" ).c_str(), nFrom, static_cast< int >( anAdj.size() ), _MAX_ENCHANT_LEVEL_ACCESSORY );
+				bValid = false;
+				continue;
+			}
+			for( size_t i = 0; i < anAdj.size(); ++i )
+			{
+				dst.nAdj = anAdj[i];
+				pVector[nFrom + i].push_back( dst );
 			}
 		}
-		else if( s.Token == _T( "Accessory" ) )
+		bool b = m_mapAccessory.insert( std::map<DWORD, std::vector<SINGLE_DST>*>::value_type( dwItemId, pVector ) ).second;
+		if( b == false )
 		{
-			s.GetToken();	// {
-			DWORD dwItemId	= s.GetNumber();
-			while( *s.token != '}' )
-			{
-				s.GetToken();	// {
-				std::vector<SINGLE_DST>* pVector	= new std::vector<SINGLE_DST>[_MAX_ENCHANT_LEVEL_ACCESSORY+1];
-				int nAbilityOption	= s.GetNumber();
-				while( *s.token != '}' )
-				{
-					FLASSERT( nAbilityOption >= 0 && nAbilityOption <= _MAX_ENCHANT_LEVEL_ACCESSORY );
-					s.GetToken();	// {
-					SINGLE_DST dst;
-					dst.nDst	= s.GetNumber();
-					while( *s.token != '}' )
-					{
-						dst.nAdj	= s.GetNumber();
-						pVector[nAbilityOption].push_back( dst );
-						dst.nDst	= s.GetNumber();
-					}
-					nAbilityOption	= s.GetNumber();
-				}
-				bool b	= m_mapAccessory.insert( std::map<DWORD, std::vector<SINGLE_DST>*>::value_type( dwItemId, pVector ) ).second;
-				if( b == false )
-				{
-					SAFE_DELETE_ARRAY( pVector );
-				}
-				dwItemId	= s.GetNumber();
-			}
+			SAFE_DELETE_ARRAY( pVector );
 		}
-		s.GetToken();	//
 	}
-	return TRUE;
+	kToml.ReportUnused();
+	return bValid && kToml.Ok();
 }

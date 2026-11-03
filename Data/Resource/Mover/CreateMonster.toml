@@ -1,0 +1,397 @@
+# Monsters that a summoning scroll (item) creates. Each monster has a probability (the monsters of one item are tried in id order; the percents are meant to sum to 100).
+# keep_seconds: how long the summoned monster lives.
+
+# Maximum number of monsters that exist at once.
+max_create = 1000
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LV5"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_AIBATT1", probability = 15 },
+	{ id = "MI_AIBATT2", probability = 15 },
+	{ id = "MI_AIBATT3", probability = 15 },
+	{ id = "MI_AIBATT4", probability = 5 },
+	{ id = "MI_MUSHPANG1", probability = 15 },
+	{ id = "MI_MUSHPANG2", probability = 15 },
+	{ id = "MI_MUSHPANG3", probability = 15 },
+	{ id = "MI_MUSHPANG4", probability = 5 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LV10"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_BURUDENG1", probability = 15 },
+	{ id = "MI_BURUDENG2", probability = 15 },
+	{ id = "MI_BURUDENG3", probability = 15 },
+	{ id = "MI_BURUDENG4", probability = 5 },
+	{ id = "MI_PUKEPUKE1", probability = 15 },
+	{ id = "MI_PUKEPUKE2", probability = 15 },
+	{ id = "MI_PUKEPUKE3", probability = 15 },
+	{ id = "MI_PUKEPUKE4", probability = 5 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LV15"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_PEAKYTURTLE1", probability = 10 },
+	{ id = "MI_PEAKYTURTLE2", probability = 10 },
+	{ id = "MI_PEAKYTURTLE3", probability = 10 },
+	{ id = "MI_PEAKYTURTLE4", probability = 4 },
+	{ id = "MI_DEMIAN1", probability = 10 },
+	{ id = "MI_DEMIAN2", probability = 10 },
+	{ id = "MI_DEMIAN3", probability = 10 },
+	{ id = "MI_DEMIAN4", probability = 3 },
+	{ id = "MI_DORIDOMA1", probability = 10 },
+	{ id = "MI_DORIDOMA2", probability = 10 },
+	{ id = "MI_DORIDOMA3", probability = 10 },
+	{ id = "MI_DORIDOMA4", probability = 3 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LV20"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_LAWOLF1", probability = 10 },
+	{ id = "MI_LAWOLF2", probability = 10 },
+	{ id = "MI_LAWOLF3", probability = 10 },
+	{ id = "MI_LAWOLF4", probability = 4 },
+	{ id = "MI_FEFERN1", probability = 10 },
+	{ id = "MI_FEFERN2", probability = 10 },
+	{ id = "MI_FEFERN3", probability = 10 },
+	{ id = "MI_FEFERN4", probability = 3 },
+	{ id = "MI_NYANGNYANG1", probability = 10 },
+	{ id = "MI_NYANGNYANG2", probability = 10 },
+	{ id = "MI_NYANGNYANG3", probability = 10 },
+	{ id = "MI_NYANGNYANG4", probability = 3 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LV25"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_BANG1", probability = 15 },
+	{ id = "MI_BANG2", probability = 15 },
+	{ id = "MI_BANG3", probability = 15 },
+	{ id = "MI_BANG4", probability = 5 },
+	{ id = "MI_WAGSAAC1", probability = 15 },
+	{ id = "MI_WAGSAAC2", probability = 15 },
+	{ id = "MI_WAGSAAC3", probability = 15 },
+	{ id = "MI_WAGSAAC4", probability = 5 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LV30"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_MIA1", probability = 15 },
+	{ id = "MI_MIA2", probability = 15 },
+	{ id = "MI_MIA3", probability = 15 },
+	{ id = "MI_MIA4", probability = 5 },
+	{ id = "MI_MRPUMPKIN1", probability = 15 },
+	{ id = "MI_MRPUMPKIN2", probability = 15 },
+	{ id = "MI_MRPUMPKIN3", probability = 15 },
+	{ id = "MI_MRPUMPKIN4", probability = 5 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LV35"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_GIGGLEBOX1", probability = 15 },
+	{ id = "MI_GIGGLEBOX2", probability = 15 },
+	{ id = "MI_GIGGLEBOX3", probability = 15 },
+	{ id = "MI_GIGGLEBOX4", probability = 5 },
+	{ id = "MI_ROCKMUSCLE1", probability = 15 },
+	{ id = "MI_ROCKMUSCLE2", probability = 15 },
+	{ id = "MI_ROCKMUSCLE3", probability = 15 },
+	{ id = "MI_ROCKMUSCLE4", probability = 5 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LV40"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_HOBO1", probability = 15 },
+	{ id = "MI_HOBO2", probability = 15 },
+	{ id = "MI_HOBO3", probability = 15 },
+	{ id = "MI_HOBO4", probability = 5 },
+	{ id = "MI_DUMBBULL1", probability = 15 },
+	{ id = "MI_DUMBBULL2", probability = 15 },
+	{ id = "MI_DUMBBULL3", probability = 15 },
+	{ id = "MI_DUMBBULL4", probability = 5 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LV45"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_TOTEMIA1", probability = 15 },
+	{ id = "MI_TOTEMIA2", probability = 15 },
+	{ id = "MI_TOTEMIA3", probability = 15 },
+	{ id = "MI_TOTEMIA4", probability = 5 },
+	{ id = "MI_CARDPUPPET1", probability = 15 },
+	{ id = "MI_CARDPUPPET2", probability = 15 },
+	{ id = "MI_CARDPUPPET3", probability = 15 },
+	{ id = "MI_CARDPUPPET4", probability = 5 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LV50"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_TOMBSTONEBEARER1", probability = 10 },
+	{ id = "MI_TOMBSTONEBEARER2", probability = 10 },
+	{ id = "MI_TOMBSTONEBEARER3", probability = 10 },
+	{ id = "MI_TOMBSTONEBEARER4", probability = 4 },
+	{ id = "MI_BASQUE1", probability = 10 },
+	{ id = "MI_BASQUE2", probability = 10 },
+	{ id = "MI_BASQUE3", probability = 10 },
+	{ id = "MI_BASQUE4", probability = 3 },
+	{ id = "MI_PRANKSTER1", probability = 10 },
+	{ id = "MI_PRANKSTER2", probability = 10 },
+	{ id = "MI_PRANKSTER3", probability = 10 },
+	{ id = "MI_PRANKSTER4", probability = 3 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LV55"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_WHEELEM1", probability = 15 },
+	{ id = "MI_WHEELEM2", probability = 15 },
+	{ id = "MI_WHEELEM3", probability = 15 },
+	{ id = "MI_WHEELEM4", probability = 5 },
+	{ id = "MI_LEYENA1", probability = 15 },
+	{ id = "MI_LEYENA2", probability = 15 },
+	{ id = "MI_LEYENA3", probability = 15 },
+	{ id = "MI_LEYENA4", probability = 5 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LV60"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_STEAMWALKER1", probability = 10 },
+	{ id = "MI_STEAMWALKER2", probability = 10 },
+	{ id = "MI_STEAMWALKER3", probability = 10 },
+	{ id = "MI_STEAMWALKER4", probability = 4 },
+	{ id = "MI_STEELKNIGHT1", probability = 10 },
+	{ id = "MI_STEELKNIGHT2", probability = 10 },
+	{ id = "MI_STEELKNIGHT3", probability = 10 },
+	{ id = "MI_STEELKNIGHT4", probability = 3 },
+	{ id = "MI_NUTTYWHEEL1", probability = 10 },
+	{ id = "MI_NUTTYWHEEL2", probability = 10 },
+	{ id = "MI_NUTTYWHEEL3", probability = 10 },
+	{ id = "MI_NUTTYWHEEL4", probability = 3 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LV65"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_DRILLER1", probability = 15 },
+	{ id = "MI_DRILLER2", probability = 15 },
+	{ id = "MI_DRILLER3", probability = 15 },
+	{ id = "MI_DRILLER4", probability = 5 },
+	{ id = "MI_VOLT1", probability = 15 },
+	{ id = "MI_VOLT2", probability = 15 },
+	{ id = "MI_VOLT3", probability = 15 },
+	{ id = "MI_VOLT4", probability = 5 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LV70"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_ELDERGUARD1", probability = 10 },
+	{ id = "MI_ELDERGUARD2", probability = 10 },
+	{ id = "MI_ELDERGUARD3", probability = 10 },
+	{ id = "MI_ELDERGUARD4", probability = 4 },
+	{ id = "MI_GARBAGEPIDER1", probability = 10 },
+	{ id = "MI_GARBAGEPIDER2", probability = 10 },
+	{ id = "MI_GARBAGEPIDER3", probability = 10 },
+	{ id = "MI_GARBAGEPIDER4", probability = 3 },
+	{ id = "MI_CRANEMACHINERY1", probability = 10 },
+	{ id = "MI_CRANEMACHINERY2", probability = 10 },
+	{ id = "MI_CRANEMACHINERY3", probability = 10 },
+	{ id = "MI_CRANEMACHINERY4", probability = 3 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_01"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_NAUTREPY4", probability = 25 },
+	{ id = "MI_SYLIACA4", probability = 25 },
+	{ id = "MI_GREEMONG4", probability = 25 },
+	{ id = "MI_BOO4", probability = 25 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_02"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_CARRIERBOMB4", probability = 20 },
+	{ id = "MI_HOPPRE4", probability = 20 },
+	{ id = "MI_MUSHPOIE4", probability = 20 },
+	{ id = "MI_IREN4", probability = 20 },
+	{ id = "MI_WATANGKA4", probability = 20 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_03"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_ANTIQUERY4", probability = 20 },
+	{ id = "MI_LUIA4", probability = 20 },
+	{ id = "MI_GONGURY4", probability = 20 },
+	{ id = "MI_SHUHAMMA4", probability = 20 },
+	{ id = "MI_KERN4", probability = 20 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_04"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_GLAPHAN4", probability = 20 },
+	{ id = "MI_KIMERADON5", probability = 20 },
+	{ id = "MI_BEARNUCKY5", probability = 20 },
+	{ id = "MI_MUFFRIN6", probability = 20 },
+	{ id = "MI_POPCRANK5", probability = 20 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_NAUTREPY"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_NAUTREPY4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_SYLIACA"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_SYLIACA4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_GREEMONG"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_GREEMONG4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_BOO"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_BOO4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_CARRIERBOMB"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_CARRIERBOMB4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_HOPPRE"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_HOPPRE4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_MUSHPOIE"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_MUSHPOIE4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_IREN"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_IREN4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_WATANGKA"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_WATANGKA4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_ANTIQUERY"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_ANTIQUERY4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_LUIA"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_LUIA4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_GONGURY"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_GONGURY4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_SHUHAMMA"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_SHUHAMMA4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_KERN"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_KERN4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_GLAPHAN"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_GLAPHAN4", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_KIMERADON"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_KIMERADON5", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_BEARNUCKY"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_BEARNUCKY5", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_MUFFRIN"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_MUFFRIN6", probability = 100 },
+]
+
+[[item]]
+id = "II_CHR_SYS_SCR_CM_POPCRANK"
+keep_seconds = 3600
+monster = [
+	{ id = "MI_POPCRANK5", probability = 100 },
+]

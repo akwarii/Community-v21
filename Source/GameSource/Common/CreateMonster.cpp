@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "FLToml.h"
 #include "CreateMonster.h"
 #include "../WorldServer/User.h"
 
@@ -29,26 +30,20 @@ CCreateMonster* CCreateMonster::GetInstance( void )
 
 void CCreateMonster::LoadScript()
 {
-	CLuaBase lua;
-
-	const TCHAR szFileName[]	= _T( "Lua/CreateMonster.lua" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( lua.RunScript( szFullPath ) != 0 )
+	FLToml kToml;
+	if( kToml.Load( "Mover/CreateMonster.toml" ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(Mover/CreateMonster.toml) ]" ) );
 		exit(0);
 	}
 
-	m_nMaxCreateNum = static_cast<int>( lua.GetGlobalNumber( "m_nMaxCreateNum" ) );
+	m_nMaxCreateNum = kToml.Int( "max_create" );
 
-	lua.GetGloabal( "tCreateMonster" );
-	lua.PushNil();
-	while( lua.TableLoop( -2 ) )
+	for( const FLTomlTable& kItem : kToml.Tables( "item" ) )
 	{
-		DWORD dwItemId = static_cast<DWORD>( CScript::GetDefineNum( lua.GetFieldToString( -1, "strItemId" ) ) );
+		kItem.Need( "id" );
+		kItem.Need( "keep_seconds" );
+		DWORD dwItemId = static_cast<DWORD>( kItem.Symbol( "id", -1, "II_" ) );
 		CREATE_MONSTER_PROP* pCreateMonsterProp = new CREATE_MONSTER_PROP;
 		bool bResult = m_mapCreateMonsterProp.insert( make_pair( dwItemId, pCreateMonsterProp ) ).second;
 		if( bResult == false )
@@ -57,25 +52,29 @@ void CCreateMonster::LoadScript()
 		}
 		else
 		{
-			pCreateMonsterProp->dwKeepTime = static_cast<DWORD>( lua.GetFieldToNumber( -1, "dwKeepTime" ) );
+			pCreateMonsterProp->dwKeepTime = static_cast<DWORD>( kItem.Int( "keep_seconds" ) ) * 1000;
 		}
 
-		lua.GetField( -1, "tMonster" );
-		lua.PushNil();
-		while( lua.TableLoop( -2 ) )
+		for( const FLTomlTable& kMonster : kItem.Tables( "monster" ) )
 		{
-			DWORD dwMonsterId = static_cast<DWORD>( CScript::GetDefineNum( lua.GetFieldToString( -1, "strMonsterId" ) ) );
-			int nProbability = static_cast<int>( lua.GetFieldToNumber( -1, "nProbability" ) );
+			kMonster.Need( "id" );
+			kMonster.Need( "probability" );
+			DWORD dwMonsterId = static_cast<DWORD>( kMonster.Symbol( "id", -1, "MI_" ) );
+			int nProbability = kMonster.Int( "probability" );
 			if( pCreateMonsterProp != NULL )
 			{
 				pCreateMonsterProp->mapMonster.insert( make_pair( dwMonsterId, nProbability ) );
 			}
-			lua.Pop( 1 );
 		}
-		lua.Pop( 2 );
 	}
 
-	lua.Pop( 0 );
+	kToml.ReportUnused();
+	if( kToml.Ok() == false )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(Mover/CreateMonster.toml) ]" ) );
+		exit(0);
+	}
+
 }
 
 void CCreateMonster::SetState( OBJID objId, const char chState )

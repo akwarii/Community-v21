@@ -8,6 +8,7 @@
 #include "defineText.h"
 #include "Continent.h"
 #include "ResData.h"
+#include "FLTable.h"
 //-----------------------------------------------------------------------------
 CMapInformationManager::CMapInformationManager( void ) :
 m_pPCArrowTexture( NULL ),
@@ -344,95 +345,23 @@ BOOL CMapInformationManager::LoadPropMapComboBoxData( void )
 	SeqDeleter< MapComboBoxDataVector > ( ) ( m_MapNameVector );
 	SeqDeleter< MapComboBoxDataVector > ( ) ( m_NPCNameVector );
 
-	CScript script;
-	if( script.Load( _T( "Window/propMapComboBoxData.script" ) ) == FALSE )
-	{
+	FLTable kTable;
+	if( kTable.Load( "Window/propMapComboBoxData.csv", { { "id", FLColumn::SYMBOL, FLColumn::UNIQUE, "MCD_" }, { "category", FLColumn::SYMBOL, FLColumn::REQUIRED, "MCC_" }, { "title", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "picture_file", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "left", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "top", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "right", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "bottom", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "monster_file", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "location_id", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "npc_x", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "npc_y", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "parent_id", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "MCD_" } } ) == false )
 		return FALSE;
-	}
 
-	DWORD dwMapComboBoxDataID = script.GetNumber(); // ID;
-	while( script.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
-		script.GetToken(); // {
-		CMapComboBoxData::Category eMapComboBoxCategory = static_cast< CMapComboBoxData::Category >( MCC_MAP_CATEGORY );
-		CString strMapComboBoxTitle = _T( "" );
-		CString strMapPictureFileName = _T( "" );
-		CRect rectRealPosition( 0, 0, 0, 0 );
-		CPoint pointNPCPosition( -1, -1 );
-		CString strMapMonsterInformationFileName = _T( "" );
-		BYTE byLocationID = CONT_NODATA;
-		DWORD dwMapComboBoxDataParentID = MCD_NONE;
-		int nBlock = 1;
-		while( nBlock > 0 && script.tok != FINISHED )
-		{
-			script.GetToken();
-			if( script.Token == _T( "{" ) )
-			{
-				++nBlock;
-			}
-			else if( script.Token == _T( "}" ) )
-			{
-				--nBlock;
-			}
-			else if( script.Token == _T( "SetCategory" ) )
-			{
-				script.GetToken(); // (
-				eMapComboBoxCategory = static_cast< CMapComboBoxData::Category >( script.GetNumber() );
-				script.GetToken(); // )
-				script.GetToken(); // ;
-			}
-			else if( script.Token == _T( "SetTitle" ) )
-			{
-				script.GetToken(); // (
-				strMapComboBoxTitle = prj.GetLangScript( script );
-			}
-			else if( script.Token == _T( "SetPictureFile" ) )
-			{
-				script.GetToken(); // (
-				strMapPictureFileName = prj.GetLangScript( script );
-			}
-			else if( script.Token == _T( "SetRealPositionRect" ) )
-			{
-				script.GetToken(); // (
-				rectRealPosition.left = script.GetNumber();
-				script.GetToken(); // ,
-				rectRealPosition.top = script.GetNumber();
-				script.GetToken(); // ,
-				rectRealPosition.right = script.GetNumber();
-				script.GetToken(); // ,
-				rectRealPosition.bottom = script.GetNumber();
-				script.GetToken(); // )
-				script.GetToken(); // ;
-			}
-			else if( script.Token == _T( "SetMonsterInformationFile" ) )
-			{
-				script.GetToken(); // (
-				strMapMonsterInformationFileName = prj.GetLangScript( script );
-			}
-			else if( script.Token == _T( "SetLocationID" ) )
-			{
-				script.GetToken(); // (
-				byLocationID = static_cast< BYTE >( script.GetNumber() );
-				script.GetToken(); // )
-				script.GetToken(); // ;
-			}
-			else if( script.Token == _T( "SetNPCPosition" ) )
-			{
-				script.GetToken(); // (
-				pointNPCPosition.x = script.GetNumber();
-				script.GetToken(); // ,
-				pointNPCPosition.y = script.GetNumber();
-				script.GetToken(); // )
-				script.GetToken(); // ;
-			}
-			else if( script.Token == _T( "SetParentID" ) )
-			{
-				script.GetToken(); // (
-				dwMapComboBoxDataParentID = script.GetNumber();
-				script.GetToken(); // )
-				script.GetToken(); // ;
-			}
-		}
+		const DWORD dwMapComboBoxDataID = static_cast< DWORD >( kRow.Symbol( "id" ) );
+		const CMapComboBoxData::Category eMapComboBoxCategory = static_cast< CMapComboBoxData::Category >( kRow.Symbol( "category" ) );
+		CString strMapComboBoxTitle = kRow.Text( "title" ).c_str();
+		if( kRow.IsSet( "title" ) && strMapComboBoxTitle.IsEmpty() )
+			strMapComboBoxTitle = _T( " " );
+		const CString strMapPictureFileName = kRow.String( "picture_file" ).c_str();
+		const CRect rectRealPosition( kRow.Int( "left" ), kRow.Int( "top" ), kRow.Int( "right" ), kRow.Int( "bottom" ) );
+		const CPoint pointNPCPosition( kRow.Int( "npc_x", -1 ), kRow.Int( "npc_y", -1 ) );
+		const CString strMapMonsterInformationFileName = kRow.String( "monster_file" ).c_str();
+		const BYTE byLocationID = static_cast< BYTE >( kRow.Symbol( "location_id", CONT_NODATA ) );
+		const DWORD dwMapComboBoxDataParentID = static_cast< DWORD >( kRow.Symbol( "parent_id", MCD_NONE ) );
 
 		CMapComboBoxData* pMapComboBoxData = new CMapComboBoxData( dwMapComboBoxDataID, eMapComboBoxCategory, strMapComboBoxTitle );
 		pMapComboBoxData->SetPictureFileName( strMapPictureFileName );
@@ -472,8 +401,8 @@ BOOL CMapInformationManager::LoadPropMapComboBoxData( void )
 				break;
 			}
 		}
-		dwMapComboBoxDataID = script.GetNumber(); // ID
 	}
+
 	return TRUE;
 }
 //-----------------------------------------------------------------------------

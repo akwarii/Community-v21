@@ -1,7 +1,7 @@
 //,A file that can control, per country and even by day of the week, items dropped by monster level range.,,,,,,,
 //,"Use it by entering the event number entered in propDropMonsterLevel.csv; drop lists omitted from this file are dropped. For days of the week, 0 is drop off and 1 is drop on",,,,,,,
 //,Country,Sun,Mon,Tue,Wed,Thu,Fri,Sat
-//dwEventID,dwLang,dwSun,dwMon,dwTue,dwWed,dwThu,dwFri,dwSat
+event,lang,sun,mon,tue,wed,thu,fri,sat
 132,LANG_USA,0,0,0,0,0,0,0
 132,LANG_JAP,0,0,0,0,0,0,0
 132,LANG_CHI,0,0,0,0,0,0,0

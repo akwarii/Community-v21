@@ -8,6 +8,7 @@
 // Character class : NORMAL / MASTER / HERO / LEGEND_HERO,,,,,,,,,,,,,
 // Index,Start time,End time,Country,Day of week,Play time (in minutes),Item ID,Min payout count,Max payout count,Soulbound,Min payout level,Max payout level,Min payout class,Max payout class
 //Korea,,,,,,,,,,,,,
+index,start,end,lang,day,minutes,item,minCount,maxCount,bind,minLevel,maxLevel,minClass,maxClass
 1,2012-07-01 00-00,2012-09-30 23-59,LANG_KOR,SUN,30,II_GEN_GEM_GEM_FLYFFPIECE_L_1,1,3,1,60,150,NORMAL,LEGEND_HERO
 2,2012-07-01 00-00,2012-09-30 23-59,LANG_KOR,MON,30,II_GEN_GEM_GEM_FLYFFPIECE_Y_1,1,3,1,60,150,NORMAL,LEGEND_HERO
 3,2012-07-01 00-00,2012-09-30 23-59,LANG_KOR,TUE,30,II_GEN_GEM_GEM_FLYFFPIECE_F_1,1,3,1,60,150,NORMAL,LEGEND_HERO

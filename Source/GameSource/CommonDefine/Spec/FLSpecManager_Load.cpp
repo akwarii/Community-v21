@@ -417,32 +417,31 @@ bool	FLSpecManager::LoadSpecTeleportMap()
 		return true;
 	}
 
-	CScript kScanner( TRUE );
-	if( kScanner.Load( "ItemData/teleportscroll.csv", FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( "ItemData/teleportscroll.csv", { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" }, { "x", FLColumn::FLOAT }, { "y", FLColumn::FLOAT }, { "z", FLColumn::FLOAT }, { "name", FLColumn::STRING }, { "comment", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "TeleportMap Point Property Load Failed." ) );
 		return false;
 	}
 
-	DWORD dwIndex = kScanner.GetNumber();
-
-	while( kScanner.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
 		T_TELEPORTMAP_POINT tSpec = { 0 };
 
-		tSpec.dwIndex = dwIndex;
+		tSpec.dwIndex = static_cast<DWORD>( kRow.Int( "index" ) );
 		tSpec.byType = TELEPORT_MAP_TYPE_SPEC;
 
-		tSpec.tPosition.dwWorldID = kScanner.GetNumber();
+		tSpec.tPosition.dwWorldID = static_cast<DWORD>( kRow.Symbol( "world" ) );
 
-		tSpec.tPosition.tPos.x = kScanner.GetFloat();
-		tSpec.tPosition.tPos.y = kScanner.GetFloat();
-		tSpec.tPosition.tPos.z = kScanner.GetFloat();
+		tSpec.tPosition.tPos.x = kRow.Float( "x" );
+		tSpec.tPosition.tPos.y = kRow.Float( "y" );
+		tSpec.tPosition.tPos.z = kRow.Float( "z" );
 
-		kScanner.GetToken();
-		kScanner.Token.TrimRight();
+		std::string strName = kRow.Text( "name" );		// the text of the id (client text catalog)
+		while( strName.empty() == false && isspace( static_cast<unsigned char>( strName[ strName.size() - 1 ] ) ) )
+			strName.erase( strName.size() - 1 );
 
-		FLStrcpy( tSpec.szName, _countof( tSpec.szName ), kScanner.Token );
+		FLStrcpy( tSpec.szName, _countof( tSpec.szName ), strName.c_str() );
 
 		bool bResult = m_mapTeleportMapPoint.insert( SpecTeleportMapPointMap::value_type( tSpec.dwIndex, tSpec ) ).second;
 		if( bResult == false )
@@ -450,9 +449,8 @@ bool	FLSpecManager::LoadSpecTeleportMap()
 			FLERROR_LOG( PROGRAM_NAME, _T( "TeleportMap Point insert failed. Index: %d" ), tSpec.dwIndex );
 			return false;
 		}
-
-		dwIndex = kScanner.GetNumber();
 	}
+
 
 	return true;
 }
@@ -537,9 +535,8 @@ bool	FLSpecManager::LoadSpecChargeZoneWorld()
 
 bool	FLSpecManager::LoadSpecChargeZoneTicket()
 {
-	CScript kScanner( TRUE );
-
-	if( kScanner.Load( "WorldData/PaidWorldTicket.csv", FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( "WorldData/PaidWorldTicket.csv", { { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "point", FLColumn::INT } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Charge Zone Ticket Property Load Failed." ) );
 		return false;
@@ -547,14 +544,12 @@ bool	FLSpecManager::LoadSpecChargeZoneTicket()
 
 	PT_ITEM_SPEC pItemSpec	= NULL;
 
-	DWORD dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
-
-	while( kScanner.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
 		T_CHARGE_ZONE_TICKET	kTicket = { 0 };
 
-		kTicket.dwItemID	= dwIndex;
-		kTicket.dwPointID	= static_cast<DWORD>( kScanner.GetNumber() );
+		kTicket.dwItemID	= static_cast<DWORD>( kRow.Symbol( "item" ) );
+		kTicket.dwPointID	= static_cast<DWORD>( kRow.Int( "point" ) );
 
 		pItemSpec	= GetSpecItem( kTicket.dwItemID );
 		if( pItemSpec == NULL )
@@ -590,18 +585,16 @@ bool	FLSpecManager::LoadSpecChargeZoneTicket()
 				return false;
 			}
 		}
-
-		dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
 	}
+
 
 	return true;
 }
 
 bool	FLSpecManager::LoadSpecTreasureKey()
 {
-	CScript kScanner( TRUE );
-
-	if( kScanner.Load( "ItemData/TreasureItem.csv", FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( "ItemData/TreasureItem.csv", { { "key", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob", FLColumn::INT }, { "maxQuantity", FLColumn::INT }, { "rollCount", FLColumn::INT }, { "limitCount", FLColumn::INT }, { "notice", FLColumn::INT } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Key Property Load Failed." ) );
 		return false;
@@ -609,19 +602,17 @@ bool	FLSpecManager::LoadSpecTreasureKey()
 
 	PT_ITEM_SPEC pItemSpec	= NULL;
 
-	DWORD dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
-
-	while( kScanner.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
 		T_TREASURE_KEY	kKey = { 0 };
 
-		kKey.dwItemID			= dwIndex;
-		kKey.dwTreasureItemID	= static_cast<DWORD>( kScanner.GetNumber() );
-		kKey.dwProb				= static_cast<DWORD>( kScanner.GetNumber() );
-		kKey.dwMaxQuantity		= static_cast<DWORD>( kScanner.GetNumber() );
-		kKey.dwLoopCount		= static_cast<DWORD>( kScanner.GetNumber() );
-		kKey.dwLimitCount		= static_cast<DWORD>( kScanner.GetNumber() );
-		kKey.bNotice			= static_cast<bool>( kScanner.GetNumber() != 0 );
+		kKey.dwItemID			= static_cast<DWORD>( kRow.Symbol( "key" ) );
+		kKey.dwTreasureItemID	= static_cast<DWORD>( kRow.Symbol( "item" ) );
+		kKey.dwProb				= static_cast<DWORD>( kRow.Int( "prob" ) );
+		kKey.dwMaxQuantity		= static_cast<DWORD>( kRow.Int( "maxQuantity" ) );
+		kKey.dwLoopCount		= static_cast<DWORD>( kRow.Int( "rollCount" ) );
+		kKey.dwLimitCount		= static_cast<DWORD>( kRow.Int( "limitCount" ) );
+		kKey.bNotice			= static_cast<bool>( kRow.Int( "notice" ) != 0 );
 
 		pItemSpec	= GetSpecItem( kKey.dwItemID );
 		if( pItemSpec == NULL )
@@ -702,8 +693,6 @@ bool	FLSpecManager::LoadSpecTreasureKey()
 				return false;
 			}
 		}
-
-		dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
 	}
 
 	// Check the probability
@@ -712,14 +701,14 @@ bool	FLSpecManager::LoadSpecTreasureKey()
 		return false;
 	}
 
+
 	return true;
 }
 
 bool	FLSpecManager::LoadSpecTreasureChest()
 {
-	CScript kScanner( TRUE );
-
-	if( kScanner.Load( "ItemData/TreasureCombine.csv", FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( "ItemData/TreasureCombine.csv", { { "chest", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "keyLow", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "keyMedium", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "keyHigh", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Chest Property Load Failed." ) );
 		return false;
@@ -727,13 +716,14 @@ bool	FLSpecManager::LoadSpecTreasureChest()
 
 	PT_ITEM_SPEC pItemSpec	= NULL;
 
-	DWORD dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
+	static_assert( TREASURE_KEY_MAX == 3, "TreasureCombine.csv has one key column per grade" );
+	static const char* s_aszKey[ TREASURE_KEY_MAX ]	= { "keyLow", "keyMedium", "keyHigh" };
 
-	while( kScanner.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
 		T_TREASURE_CHEST	kChest = { 0 };
 
-		kChest.dwItemID		= dwIndex;
+		kChest.dwItemID		= static_cast<DWORD>( kRow.Symbol( "chest" ) );
 
 		pItemSpec	= GetSpecItem( kChest.dwItemID );
 		if( pItemSpec == NULL )
@@ -746,7 +736,7 @@ bool	FLSpecManager::LoadSpecTreasureChest()
 
 		for( DWORD dwGrade = TREASURE_KEY_LOW_LEVEL; dwGrade < TREASURE_KEY_MAX; ++dwGrade )
 		{
-			kChest.arrKeyItemID[ dwGrade ]	= static_cast<DWORD>( kScanner.GetNumber() );
+			kChest.arrKeyItemID[ dwGrade ]	= static_cast<DWORD>( kRow.Symbol( s_aszKey[ dwGrade ], static_cast<int>( NULL_ID ) ) );	// = : no key of that grade
 
 			// If a key is set
 			if( kChest.arrKeyItemID[ dwGrade ] != NULL_ID )
@@ -791,9 +781,8 @@ bool	FLSpecManager::LoadSpecTreasureChest()
 			FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Chest insert failed. ItemID:[%d]" ), kChest.dwItemID );
 			return false;
 		}
-
-		dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
 	}
+
 
 	return true;
 }
@@ -808,28 +797,30 @@ bool	FLSpecManager::LoadSpecTreasureChest()
 /************************************************************************/
 bool	FLSpecManager::LoadSpecVisGroupList()
 {
-	CScript kScanner( TRUE );
-
-	if( kScanner.Load( "ItemData/VisGroupList.csv", FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( "ItemData/VisGroupList.csv", { { "group", FLColumn::INT, FLColumn::UNIQUE }, { "name", FLColumn::SYMBOL, FLColumn::REQUIRED, "TID_" }, { "vis1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis5", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis6", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis7", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis8", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis9", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis10", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "VisGroupList Property Load Failed." ) );
 		return false;
 	}
 
-	DWORD dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
-	while( kScanner.tok != FINISHED )
+	static_assert( MAX_VIS_GROUP_ITEM_COUNT == 10, "VisGroupList.csv has vis1 ... vis10" );
+
+	for( const FLRow& kRow : kTable )
 	{
+		const DWORD dwIndex = static_cast<DWORD>( kRow.Int( "group" ) );
+
 		T_VIS_GROUP_LIST kVisGroup = { 0, };
 		T_VIS_GROUP_LIST_BY_ITEM_ID kVisItemID = { 0, };
 
 		kVisItemID.dwVisGroupID = dwIndex;
 		kVisGroup.dwVisGroupID = dwIndex;
-		kVisGroup.dwGroupName = static_cast<DWORD>( kScanner.GetNumber() );
+		kVisGroup.dwGroupName = static_cast<DWORD>( kRow.Symbol( "name" ) );
 
 		DWORD dwData = NULL_ID;
 		for( int iIndex = 0; iIndex < MAX_VIS_GROUP_ITEM_COUNT ; ++iIndex )
 		{
-			dwData = static_cast<DWORD>( kScanner.GetNumber() );
+			dwData = static_cast<DWORD>( kRow.Symbol( Col( "vis", iIndex + 1 ).c_str(), static_cast<int>( NULL_ID ) ) );	// = : no item
 			kVisGroup.dwVisID[iIndex] = dwData;
 
 			// If NULL_ID, do not put it in m_mapVisGroupListByVistItemID
@@ -852,9 +843,8 @@ bool	FLSpecManager::LoadSpecVisGroupList()
 			FLERROR_LOG( PROGRAM_NAME, _T( "VisGroupList insert failed. SpecVisGroupMap VisGroupID:[%d]" ), kVisGroup.dwVisGroupID );
 			return false;
 		}
-
-		dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
 	}
+
 
 	return true;
 }
@@ -867,22 +857,22 @@ bool	FLSpecManager::LoadSpecVisGroupList()
 /************************************************************************/
 bool	FLSpecManager::LoadSpecVisCheckList()
 {
-	CScript kScanner( TRUE );
-
-	if( kScanner.Load( "ItemData/VisCheckList.csv", FALSE ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( "ItemData/VisCheckList.csv", { { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "group1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "group2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "VisCheckList Property Load Failed." ) );
 		return false;
 	}
 
-	DWORD dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
-	while( kScanner.tok != FINISHED )
+	static_assert( MAX_VIS_CONDITION_COUNT == 2, "VisCheckList.csv has group1, group2" );
+
+	for( const FLRow& kRow : kTable )
 	{
 		T_VIS_CHECK_LIST kVisCheckList = {0, };
 
-		kVisCheckList.dwVisItemID = dwIndex;
+		kVisCheckList.dwVisItemID = static_cast<DWORD>( kRow.Symbol( "item" ) );
 		for( int iIndex = 0; iIndex < MAX_VIS_CONDITION_COUNT ; ++iIndex )
-			kVisCheckList.dwGroupID[iIndex] = static_cast<DWORD>( kScanner.GetNumber() );
+			kVisCheckList.dwGroupID[iIndex] = static_cast<DWORD>( kRow.Symbol( Col( "group", iIndex + 1 ).c_str(), static_cast<int>( NULL_ID ) ) );	// = : no prerequisite
 
 		bool bResult = m_mapVisCheckList.insert( SpecVisCheckListMap::value_type( kVisCheckList.dwVisItemID, kVisCheckList ) ).second;
 		if( bResult == false )
@@ -890,9 +880,8 @@ bool	FLSpecManager::LoadSpecVisCheckList()
 			FLERROR_LOG( PROGRAM_NAME, _T( "VisCheckList insert failed. VisItemID:[%d]" ), kVisCheckList.dwVisItemID );
 			return false;
 		}
-
-		dwIndex = static_cast<DWORD>( kScanner.GetNumber() );
 	}
+
 
 	return true;
 }

@@ -1,5 +1,5 @@
-//Vis group | Group representative name | Item types by duration									
-//dwVisGroup	szGroupName	dwVisID1	dwVisID2	dwVisID3	dwVisID4	dwVisID5	dwVisID6	dwVisID7	dwVisID8	dwVisID9	dwVisID10
+//Vis group | Group representative name | Item types by duration
+group,name,vis1,vis2,vis3,vis4,vis5,vis6,vis7,vis8,vis9,vis10
 1,TID_MMI_VISGROUP_STR_LV1,II_SYS_VIS_LV1_STR,II_SYS_VIS_LV1_STR7,=,=,=,=,=,=,=,=
 2,TID_MMI_VISGROUP_STR_LV2,II_SYS_VIS_LV2_STR,II_SYS_VIS_LV2_STR_01,II_SYS_VIS_LV2_STR7,=,=,=,=,=,=,=
 3,TID_MMI_VISGROUP_DEX_LV1,II_SYS_VIS_LV1_DEX,II_SYS_VIS_LV1_DEX7,=,=,=,=,=,=,=,=

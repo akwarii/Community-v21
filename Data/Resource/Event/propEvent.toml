@@ -1,0 +1,105 @@
+# Generic events. Read by the database server (times, drop items, factors), the world server (limit level, attendance prizes, spawn) and the client (title only).
+# One [[event]] per event, in this order (the order is sent to the world server).
+#
+#   id                 event number (500 ... 531, the bit of the event flag)
+#   title              titles per language, the program shows the one of its main language ({ language = "LANG_xxx", text = "..." }); none = no title
+#   start_date, start_time, end_date, end_time    local date and time of the event (database server)
+#   item               drop items while the event runs (database server): item = [ { item = "II_...", max = max drops per day, count = max items per drop } ]
+#   exp_factor, item_drop_rate                     rates while the event runs (database server), default 1.0
+#   limit_level        minimum level of the attendance event (world server)
+#   call_the_roll_items   attendance prizes (world server): day = the attendance number (0 = every attendance), flag = item flag (2 = not tradable)
+#   [event.spawn]      item that appears in the world during the event (world server): type = OT_xxx, index = the item, max = spawns per day,
+#                      ratio = spawn probability of the highest level area relative to the lowest level area
+#
+# Disabled example of the old file (Valentine 2007):
+#   [[event]]
+#   id = 500
+#   title = [ { language = "LANG_KOR", text = "Valentine 2007" } ]
+#   start_date = 2007-02-13
+#   start_time = 10:00:00
+#   end_date = 2007-02-27
+#   end_time = 10:00:00
+#   item = [ { item = "II_SYS_SYS_SCR_VALENTINE", max = 10000, count = 1 } ]
+
+[[event]]
+id = 531    # Attendance Check Event
+title = [
+  { language = "LANG_KOR", text = "프리프 8월 출석 이벤트" },
+  { language = "LANG_USA", text = "Lost Warrior's Soul Attendance Event" },
+  { language = "LANG_GER", text = "Seele des verlorenen Kriegers Teilnahme-Event" },
+  { language = "LANG_FRE", text = "Événement de présence de l'âme du guerrier perdu" },
+]
+limit_level = 15
+start_date = 2022-06-02
+start_time = 00:00:00
+end_date = 2022-06-30
+end_time = 07:00:00
+call_the_roll_items = [
+  { day = 1, item = "II_CHR_POT_DRI_VITALX_NOTTRADE", count = 1, flag = 2 },
+  { day = 1, item = "II_CHR_REF_REF_HOLD_NOTTRADE", count = 1, flag = 2 },
+  { day = 2, item = "II_CHR_SYS_SCR_UPCUTSTONE01", count = 1, flag = 2 },
+  { day = 2, item = "II_SYS_SYS_SCR_COTTONCANDYPINK", count = 2, flag = 2 },
+  { day = 3, item = "II_CHR_FOO_COO_BULLHAMS_2019", count = 1, flag = 2 },
+  { day = 3, item = "II_SYS_SYS_SCR_COTTONCANDYYELLOW", count = 2, flag = 2 },
+  { day = 3, item = "II_CHR_FOO_COO_GRILLEDEEL_1", count = 1, flag = 2 },
+  { day = 3, item = "II_SYS_SYS_SCR_COTTONCANDYGRAY", count = 2, flag = 2 },
+  { day = 4, item = "II_SYS_SYS_SCR_AMPES_LINK", count = 1, flag = 2 },
+  { day = 5, item = "II_SYS_SYS_SCR_FRIENDSUMMON_A", count = 3, flag = 2 },
+  { day = 6, item = "II_SYS_SYS_SCR_BXVISMELEE01", count = 1, flag = 2 },
+  { day = 6, item = "II_SYS_SYS_SCR_BXVISMAGIC01", count = 1, flag = 2 },
+  { day = 7, item = "II_SYS_SYS_SCR_ATTENDANCE_EU", count = 3, flag = 2 },
+  { day = 8, item = "II_CHR_POT_DRI_VITALX_NOTTRADE", count = 2, flag = 2 },
+  { day = 8, item = "II_CHR_REF_REF_HOLD_NOTTRADE", count = 2, flag = 2 },
+  { day = 9, item = "II_CHR_SYS_SCR_UPCUTSTONE01", count = 2, flag = 2 },
+  { day = 9, item = "II_SYS_SYS_SCR_COTTONCANDYBLUESKY", count = 2, flag = 2 },
+  { day = 10, item = "II_CHR_FOO_COO_BULLHAMS_2019", count = 2, flag = 2 },
+  { day = 10, item = "II_SYS_SYS_SCR_COTTONCANDYORANGE", count = 2, flag = 2 },
+  { day = 11, item = "II_CHR_FOO_COO_GRILLEDEEL_1", count = 2, flag = 2 },
+  { day = 11, item = "II_SYS_SYS_SCR_COTTONCANDYWHITE", count = 2, flag = 2 },
+  { day = 12, item = "II_SYS_SYS_SCR_AMPES_LINK", count = 2, flag = 2 },
+  { day = 13, item = "II_SYS_SYS_SCR_CUSTODY", count = 3, flag = 2 },
+  { day = 14, item = "II_SYS_SYS_SCR_ATTENDANCE_EU", count = 3, flag = 2 },
+  { day = 15, item = "II_CHR_POT_DRI_VITALX_NOTTRADE", count = 2, flag = 2 },
+  { day = 15, item = "II_CHR_REF_REF_HOLD_NOTTRADE", count = 2, flag = 2 },
+  { day = 15, item = "II_CHR_SYS_SCR_UPCUTSTONE01", count = 2, flag = 2 },
+  { day = 16, item = "II_CHR_FOO_COO_BULLHAMS_2019", count = 2, flag = 2 },
+  { day = 16, item = "II_SYS_SYS_BLUEBARRYJAM", count = 2, flag = 2 },
+  { day = 17, item = "II_CHR_FOO_COO_GRILLEDEEL_1", count = 2, flag = 2 },
+  { day = 17, item = "II_SYS_SYS_EVE_POWERSCROLL01", count = 2, flag = 2 },
+  { day = 18, item = "II_SYS_SYS_SCR_AMPES_LINK", count = 2, flag = 2 },
+  { day = 18, item = "II_SYS_SYS_SCR_RESURRECTION", count = 2, flag = 2 },
+  { day = 19, item = "II_SYS_SYS_SCR_BLESSING", count = 2, flag = 2 },
+  { day = 19, item = "II_SYS_SYS_SCR_BUFF_BOX", count = 2, flag = 2 },
+  { day = 20, item = "II_SYS_SYS_CURSEDFLASK_TIGER", count = 1, flag = 2 },
+  { day = 20, item = "II_SYS_SYS_CURSEDFLASK_RABBIT", count = 1, flag = 2 },
+  { day = 20, item = "II_SYS_SYS_CURSEDFLASK_FOX", count = 1, flag = 2 },
+  { day = 20, item = "II_SYS_SYS_CURSEDFLASK_LION", count = 1, flag = 2 },
+  { day = 21, item = "II_SYS_SYS_SCR_ATTENDANCE_EU", count = 5, flag = 2 },
+]
+
+[[event]]
+id = 501
+title = [
+  { language = "LANG_KOR", text = "찾아라!! 보물지도!!" },
+]
+start_date = 2009-04-03
+start_time = 10:00:00
+end_date = 2009-04-28
+end_time = 00:00:00
+[event.spawn]
+type = "OT_ITEM"
+index = "II_SYS_SYS_EVE_WORLDMAP01"
+max = 2300
+ratio = 1.5
+
+[[event]]
+id = 502
+start_date = 2009-04-03
+start_time = 10:00:00
+end_date = 2009-04-28
+end_time = 00:00:00
+[event.spawn]
+type = "OT_ITEM"
+index = "II_SYS_SYS_EVE_WORLDMAP02"
+max = 2400
+ratio = 1.5

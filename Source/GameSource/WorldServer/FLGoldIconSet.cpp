@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 #include "FLGoldIconSet.h"
 
 
@@ -12,29 +13,24 @@ void FLGoldIconSet::Load()
 {
 	const TCHAR szFileName[] = _T( "DropItem/propDropPenyaIconSet.csv" );
 
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	CScript kScript;
-	if( kScript.Load( szFullPath ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( szFileName, { { "gold", FLColumn::STRING }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" } } ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFileName );
 		return;
 	}
 
-	for( int line = 0; kScript.tok != FINISHED; ++line )
+	for( const FLRow& kRow : kTable )
 	{
-		//1. preread
-		kScript.GetToken( TRUE );
-		if( kScript.Token == "" )
-			continue;
+		const int line	= static_cast< int >( kRow.Index() );
 
-		std::string strGoldRange	= kScript.Token.GetString();
+		//1. preread
+		std::string strGoldRange	= kRow.String( "gold" );
 		std::transform( strGoldRange.begin(), strGoldRange.end(), strGoldRange.begin(), toupper );
 
 #undef max
-		const int nGoldMax		= ( strGoldRange == "MAX" ) ? std::numeric_limits< int >::max() : atoi( kScript.Token );
-		const DWORD dwItemID 	= kScript.GetNumber( TRUE );
+		const int nGoldMax		= ( strGoldRange == "MAX" ) ? std::numeric_limits< int >::max() : atoi( strGoldRange.c_str() );
+		const DWORD dwItemID 	= static_cast< DWORD >( kRow.Symbol( "item" ) );
 
 		//		if( line == 1 )					// Skip title
 
@@ -61,6 +57,7 @@ void FLGoldIconSet::Load()
 
 		nOldGoldMax				= data.nGoldMax;
 	}
+
 
 }
 
