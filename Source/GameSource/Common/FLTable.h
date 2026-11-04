@@ -103,26 +103,3 @@ private:
 	std::vector< std::vector< std::string > >	m_rows;		// per row: the declared columns in declared order
 	mutable std::unordered_map< std::string, int >	m_symbols;	// define symbols already resolved (the same few hundred names fill 14,000 rows)
 };
-
-// `key,value[,comment]` files: settings with typed getters and a default; keys nobody asked for are reported by ReportUnused().
-class FLSettings
-{
-public:
-	bool Load( const char* szFile );
-
-	bool Has( const char* szKey ) const;
-	int Int( const char* szKey, int nDefault = 0 ) const;
-	unsigned int UInt( const char* szKey, unsigned int uDefault = 0 ) const;
-	float Float( const char* szKey, float fDefault = 0.0f ) const;
-	bool Bool( const char* szKey, bool bDefault = false ) const;
-	std::string String( const char* szKey, const char* szDefault = "" ) const;
-	int Symbol( const char* szKey, int nDefault = 0 ) const;
-	void ReportUnused() const;
-
-private:
-	const std::string* Find( const char* szKey ) const;
-
-	std::string								m_strFile;
-	std::map< std::string, std::string >	m_values;
-	mutable std::map< std::string, bool >	m_used;
-};
