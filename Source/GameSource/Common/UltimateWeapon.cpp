@@ -33,7 +33,7 @@ CUltimateWeapon::~CUltimateWeapon()
 BOOL CUltimateWeapon::Load_GemAbility()
 {
 	FLTable kAbilities;
-	if( kAbilities.Load( "ItemData/Ultimate_GemAbility.csv", { { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "gem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" },
+	if( kAbilities.Load( "ItemData/Ultimate/GemAbilities.csv", { { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "gem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" },
 		{ "abilityGem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "level1", FLColumn::INT }, { "level2", FLColumn::INT }, { "level3", FLColumn::INT },
 		{ "level4", FLColumn::INT }, { "level5", FLColumn::INT } } ) == false )
 		return FALSE;
@@ -61,7 +61,7 @@ BOOL CUltimateWeapon::Load_GemAbility()
 	}
 
 	FLTable kLevels;
-	if( kLevels.Load( "ItemData/Ultimate_GemLevel.csv", { { "gem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT } } ) == false )
+	if( kLevels.Load( "ItemData/Ultimate/GemLevels.csv", { { "gem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT } } ) == false )
 		return FALSE;
 	for( const FLRow& kRow : kLevels )
 	{
@@ -93,7 +93,7 @@ DWORD CUltimateWeapon::GetGemKind( DWORD dwLimitLevel )
 BOOL CUltimateWeapon::Load_UltimateWeapon()
 {
 	FLSettings kSettings;
-	if( kSettings.Load( "ItemData/Ultimate_Settings.csv" ) == false )
+	if( kSettings.Load( "ItemData/Ultimate/Settings.csv" ) == false )
 		return FALSE;
 	m_nSetGemProb		= kSettings.Int( "SET_GEM", m_nSetGemProb );
 	m_nRemoveGemProb	= kSettings.Int( "REMOVE_GEM", m_nRemoveGemProb );
@@ -102,7 +102,7 @@ BOOL CUltimateWeapon::Load_UltimateWeapon()
 	kSettings.ReportUnused();
 
 	FLTable kMakeGem;
-	if( kMakeGem.Load( "ItemData/Ultimate_MakeGem.csv", { { "enchant", FLColumn::INT, FLColumn::UNIQUE }, { "generalProb", FLColumn::UINT }, { "generalNum", FLColumn::INT },
+	if( kMakeGem.Load( "ItemData/Ultimate/MakeGem.csv", { { "enchant", FLColumn::INT, FLColumn::UNIQUE }, { "generalProb", FLColumn::UINT }, { "generalNum", FLColumn::INT },
 		{ "uniqueProb", FLColumn::UINT }, { "uniqueNum", FLColumn::INT } } ) == false )
 		return FALSE;
 	for( const FLRow& kRow : kMakeGem )
@@ -116,7 +116,7 @@ BOOL CUltimateWeapon::Load_UltimateWeapon()
 	}
 
 	FLTable kEnchant;
-	if( kEnchant.Load( "ItemData/Ultimate_Enchant.csv", { { "enchant", FLColumn::INT, FLColumn::UNIQUE }, { "prob", FLColumn::INT } } ) == false )
+	if( kEnchant.Load( "ItemData/Ultimate/Enchant.csv", { { "enchant", FLColumn::INT, FLColumn::UNIQUE }, { "prob", FLColumn::INT } } ) == false )
 		return FALSE;
 	for( const FLRow& kRow : kEnchant )
 		m_mapUltimateProb.insert( std::map<int, int>::value_type( kRow.Int( "enchant" ), kRow.Int( "prob" ) ) );
@@ -544,7 +544,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 		strTemp = "ULTIMATE_";
 	}
 	// The value in ItemData/Spec_Item.csv -> dwReferTarget2 (reference target 2) becomes the conversion probability.
-	// If there is no value, the value defined in ItemData/Ultimate_Settings.csv becomes the conversion probability.
+	// If there is no value, the value defined in ItemData/Ultimate/Settings.csv becomes the conversion probability.
 	if( pItemElemWeapon->GetProp()->dwReferTarget2 != NULL_ID )
 		nProb = pItemElemWeapon->GetProp()->dwReferTarget2;
 

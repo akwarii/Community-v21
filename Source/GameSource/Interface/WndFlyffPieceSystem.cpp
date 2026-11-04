@@ -149,7 +149,7 @@ bool CWndFlyffPieceSystem::CreateExchangeItemKindList()
 
 	m_pExchangeItemKindList->DeleteAllItems( );
 
-	if( FALSE == ParsingScript( _T("ItemData/propFlyffpiece.csv") ) )
+	if( FALSE == ParsingScript( _T("ItemData/FlyffPiece/CategoryTree.csv") ) )
 		FLERROR_ASSERT_LOG_RETURN( FALSE, false, _T("[Flyff Piece System] Failed to read script.") );
 
 	// Filter out only the top roots that have no parent

@@ -66,7 +66,7 @@ files = subprocess.check_output(['git', '-C', repo, 'ls-files', 'Source/GameSour
 ext = ('.cpp', '.h', '.hpp', '.c', '.inl', '.inc', '.txt', '.ini', '.lua', '.ps1', '.md', '.script', '.prj', '.py', '.toml', '.csv')
 count = collections.Counter()
 for f in files:
-    if not f or not f.lower().endswith(ext) or f.startswith('Data/Resource/Text/'):
+    if not f or not f.lower().endswith(ext) or f.startswith('Data/Resource/Text/') or f == 'scripts/data/move-data.py':
         continue
     if f.endswith('.csv') and not f.startswith('scripts/'):
         continue                                   # data tables do not name other files

@@ -31,7 +31,7 @@ propJob   "Character/propJob.csv"
 propCtrl   "Mover/propCtrl.csv"
 propSkillAdd "SkillData/propSkillAdd.csv"
 
-character "Character/character.csv"
+character "NPC/Npcs.csv"
 
 
 

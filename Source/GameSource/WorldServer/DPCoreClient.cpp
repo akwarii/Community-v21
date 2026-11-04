@@ -2435,7 +2435,7 @@ void CDPCoreClient::OnGameRate( CAr & ar, DPID, DPID, OBJID )
 
 void CDPCoreClient::OnLoadConstant( CAr & /*ar*/, DPID, DPID, OBJID )
 {
-	CProject::LoadConstant( "Constant.toml" );
+	CProject::LoadConstant( "Settings/GameConstants.toml" );
 	g_xWSUserManager->AddGameSetting();
 }
 

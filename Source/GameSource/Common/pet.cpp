@@ -121,7 +121,7 @@ BOOL CPetProperty::LoadScript()
 {
 	// the pet kinds in the order of the PK_ enum
 	FLTable kAvail;
-	if( kAvail.Load( "Character/Pet_AvailParam.csv", { { "dst", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" },
+	if( kAvail.Load( "Pet/Abilities.csv", { { "dst", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" },
 		{ "level1", FLColumn::INT }, { "level2", FLColumn::INT }, { "level3", FLColumn::INT }, { "level4", FLColumn::INT }, { "level5", FLColumn::INT },
 		{ "level6", FLColumn::INT }, { "level7", FLColumn::INT }, { "level8", FLColumn::INT }, { "level9", FLColumn::INT },
 		{ "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "mover1", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "mover2", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" },
@@ -133,7 +133,7 @@ BOOL CPetProperty::LoadScript()
 	{
 		if( nKind >= PK_MAX )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Character/Pet_AvailParam.csv row %d: more than %d pet kinds ]" ), (int)kRow.Index() + 1, PK_MAX );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Pet/Abilities.csv row %d: more than %d pet kinds ]" ), (int)kRow.Index() + 1, PK_MAX );
 			return FALSE;
 		}
 		m_aPetAvailParam[ nKind ].dwDstParam	= kRow.Symbol( "dst" );
@@ -147,7 +147,7 @@ BOOL CPetProperty::LoadScript()
 	}
 
 	FLTable kFeed;
-	if( kFeed.Load( "Character/Pet_FeedEnergy.csv", { { "kind", FLColumn::INT }, { "costMin", FLColumn::UINT }, { "costMax", FLColumn::UINT },
+	if( kFeed.Load( "Pet/FeedEnergy.csv", { { "kind", FLColumn::INT }, { "costMin", FLColumn::UINT }, { "costMax", FLColumn::UINT },
 		{ "energyMin", FLColumn::INT }, { "energyMax", FLColumn::INT } } ) == false )
 		return FALSE;
 	for( const FLRow& kRow : kFeed )
@@ -155,7 +155,7 @@ BOOL CPetProperty::LoadScript()
 		const int nIndex	= kRow.Int( "kind" );
 		if( nIndex < 0 || nIndex > 1 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Character/Pet_FeedEnergy.csv row %d: kind %d is not 0 or 1 ]" ), (int)kRow.Index() + 1, nIndex );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Pet/FeedEnergy.csv row %d: kind %d is not 0 or 1 ]" ), (int)kRow.Index() + 1, nIndex );
 			return FALSE;
 		}
 		FEEDENERGY	fe;
@@ -168,7 +168,7 @@ BOOL CPetProperty::LoadScript()
 
 	// D, C, B, A, S: the arrays count from the first pet level (PL_D), the penalty from PL_EGG
 	FLTable kLevel;
-	if( kLevel.Load( "Character/Pet_Level.csv", { { "level", FLColumn::STRING, FLColumn::UNIQUE }, { "incrementExp", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "maxEnergy", FLColumn::INT },
+	if( kLevel.Load( "Pet/Levels.csv", { { "level", FLColumn::STRING, FLColumn::UNIQUE }, { "incrementExp", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "maxEnergy", FLColumn::INT },
 		{ "penaltyExp", FLColumn::FLOAT }, { "penaltyEnergy", FLColumn::INT } } ) == false )
 		return FALSE;
 	static const char* s_aszPetLevel[]	= { "D", "C", "B", "A", "S" };
@@ -182,7 +182,7 @@ BOOL CPetProperty::LoadScript()
 		}
 		if( nLevel < 0 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Character/Pet_Level.csv row %d: level %s is not D, C, B, A or S ]" ), (int)kRow.Index() + 1, kRow.String( "level" ).c_str() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Pet/Levels.csv row %d: level %s is not D, C, B, A or S ]" ), (int)kRow.Index() + 1, kRow.String( "level" ).c_str() );
 			return FALSE;
 		}
 		m_adwIncrementExp[ nLevel ]					= kRow.Int( "incrementExp" );
@@ -837,10 +837,10 @@ CTransformItemProperty*	CTransformItemProperty::Instance( void )
 BOOL CTransformItemProperty::LoadScript()
 {
 	FLTable kTransforms;
-	if( kTransforms.Load( "ItemData/transformItem.csv", { { "transform", FLColumn::INT, FLColumn::UNIQUE }, { "stuff", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false )
+	if( kTransforms.Load( "Pet/TransformItems.csv", { { "transform", FLColumn::INT, FLColumn::UNIQUE }, { "stuff", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 	FLTable kElements;
-	if( kElements.Load( "ItemData/transformElement.csv", { { "transform", FLColumn::INT }, { "prob", FLColumn::INT }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "TI_" },
+	if( kElements.Load( "Pet/TransformElements.csv", { { "transform", FLColumn::INT }, { "prob", FLColumn::INT }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "TI_" },
 		{ "item", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "count", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "kind", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "PK_" },
 		{ "stats", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "life", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "exp", FLColumn::FLOAT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
@@ -862,7 +862,7 @@ BOOL CTransformItemProperty::LoadScript()
 		std::map< int, CTransformItemComponent* >::iterator it	= mapComponents.find( nTransform );
 		if( it == mapComponents.end() )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE ItemData/transformElement.csv row %d: transform %d is not in transformItem.csv ]" ), (int)kRow.Index() + 1, nTransform );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Pet/TransformElements.csv row %d: transform %d is not in transformItem.csv ]" ), (int)kRow.Index() + 1, nTransform );
 			return FALSE;
 		}
 		CTransformItemComponent* pComponent	= it->second;
@@ -876,7 +876,7 @@ BOOL CTransformItemProperty::LoadScript()
 			pItem	= CreateItemPet( kRow );
 		if( pItem == NULL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE ItemData/transformElement.csv row %d: the item can not be created ]" ), (int)kRow.Index() + 1 );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Pet/TransformElements.csv row %d: the item can not be created ]" ), (int)kRow.Index() + 1 );
 			return FALSE;
 		}
 		pComponent->AddElement( TransformItemElement( pItem, nProb ) );

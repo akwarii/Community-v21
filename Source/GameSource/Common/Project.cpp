@@ -603,7 +603,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		}
 	} while(scanner.tok!=FINISHED);
 
-	if( !LoadCombatConstants( "Combat.toml" ) )
+	if( !LoadCombatConstants( "Settings/Combat.toml" ) )
 		return FALSE;
 	LoadPropQuests();
 
@@ -622,7 +622,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 
 
-	LoadConstant( "Constant.toml" );
+	LoadConstant( "Settings/GameConstants.toml" );
 	LoadPropGuildQuest( "Quest/propGuildQuest.toml" );
 	LoadPropPartyQuest( "Quest/propPartyQuest.toml" );
 
@@ -2364,7 +2364,7 @@ namespace
 {
 	typedef std::map< std::string, LPCHARACTER >	NpcByKey;
 
-	// the rows of the tables next to character.csv name their NPC by key
+	// the rows of the NPC tables next to NPC/Npcs.csv name their NPC by key
 	LPCHARACTER FindNpc( const NpcByKey& rNpcs, const FLRow& rRow, const char* szFile )
 	{
 		const NpcByKey::const_iterator it	= rNpcs.find( rRow.String( "npc" ) );
@@ -2399,7 +2399,7 @@ namespace
 	}
 }
 
-// Character/character.csv is one row per NPC; <name>Equip.csv, Menu, Lang, Teleport, VendorSlot, VendorItem, VendorFixed and Buff list what an NPC has.
+// NPC/Npcs.csv is one row per NPC; <name>Equip.csv, Menu, Lang, Teleport, VendorSlot, VendorItem, VendorFixed and Buff list what an NPC has.
 BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 {
 	const std::string strFileName	= szFileName;
@@ -2450,7 +2450,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 
 	const int nMainLanguage	= g_xFlyffConfig->GetMainLanguage();
 
-	strFile	= "Character/characterEquip.csv";
+	strFile	= "NPC/NpcEquipment.csv";
 	FLTable kEquip;
 	if( kEquip.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" } } ) == false )
 		return FALSE;
@@ -2463,7 +2463,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 			lpCharacter->m_adwEquip[ lpCharacter->m_nEquipNum++ ]	= static_cast< DWORD >( kRow.Symbol( "item" ) );
 	}
 
-	strFile	= "Character/characterMenu.csv";
+	strFile	= "NPC/NpcMenus.csv";
 	FLTable kMenu;
 	if( kMenu.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "menu", FLColumn::SYMBOL, FLColumn::REQUIRED, "MMI_" }, { "lang", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "world", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
@@ -2512,7 +2512,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 		}
 	}
 
-	strFile	= "Character/characterLang.csv";
+	strFile	= "NPC/NpcLanguages.csv";
 	FLTable kLang;
 	if( kLang.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "lang", FLColumn::SYMBOL }, { "sub_lang", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
@@ -2524,7 +2524,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 		lpCharacter->m_vecdwLanguage.push_back( MAKELONG( kRow.Int( "sub_lang" ), kRow.Symbol( "lang" ) ) );
 	}
 
-	strFile	= "Character/characterTeleport.csv";
+	strFile	= "NPC/NpcTeleports.csv";
 	FLTable kTeleport;
 	if( kTeleport.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "x", FLColumn::FLOAT }, { "z", FLColumn::FLOAT }, { "comment", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
@@ -2536,7 +2536,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 		lpCharacter->m_vecTeleportPos.push_back( D3DXVECTOR3( kRow.Float( "x" ), 0.0f, kRow.Float( "z" ) ) );
 	}
 
-	strFile	= "Character/characterVendorSlot.csv";
+	strFile	= "NPC/NpcShopTabs.csv";
 	FLTable kVendorSlot;
 	if( kVendorSlot.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "lang", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "slot", FLColumn::INT }, { "name", FLColumn::STRING } } ) == false )
 		return FALSE;
@@ -2549,7 +2549,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 			lpCharacter->m_venderSlot[ kRow.Int( "slot" ) ]	= LangText( kRow, "name" );
 	}
 
-	strFile	= "Character/characterVendorItem.csv";
+	strFile	= "NPC/NpcShopItems.csv";
 	FLTable kVendorItem;
 	if( kVendorItem.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "lang", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "slot", FLColumn::INT }, { "kind3", FLColumn::SYMBOL }, { "job", FLColumn::SYMBOL }, { "unique_min", FLColumn::INT }, { "unique_max", FLColumn::INT }, { "total", FLColumn::INT } } ) == false )
 		return FALSE;
@@ -2569,7 +2569,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 		lpCharacter->m_venderItemAry[ kRow.Int( "slot" ) ].Add( pVendorItem );
 	}
 
-	strFile	= "Character/characterVendorFixed.csv";
+	strFile	= "NPC/NpcShopFixedItems.csv";
 	FLTable kVendorFixed;
 	if( kVendorFixed.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "slot", FLColumn::INT }, { "item", FLColumn::SYMBOL } } ) == false )
 		return FALSE;
@@ -2583,7 +2583,7 @@ BOOL CProject::LoadCharacter( LPCTSTR szFileName )
 		lpCharacter->m_venderItemAry2[ kRow.Int( "slot" ) ].Add( pVendorItem );
 	}
 
-	strFile	= "Character/characterBuff.csv";
+	strFile	= "NPC/NpcBuffs.csv";
 	FLTable kBuff;
 	if( kBuff.Load( strFile.c_str(), { { "npc", FLColumn::STRING }, { "skill", FLColumn::SYMBOL }, { "level", FLColumn::UINT }, { "min_player_level", FLColumn::INT }, { "max_player_level", FLColumn::INT }, { "time", FLColumn::UINT } } ) == false )
 		return FALSE;
@@ -2716,10 +2716,10 @@ BOOL CProject::LoadExpTable()
 		m_aAddExpParty[ kRow.Int( "index" ) ].Level	= kRow.UInt( "level" );
 	}
 
-	if( CGuildTable::GetInstance().Load( "Character/Exp/expGuild.csv" ) == FALSE )
+	if( CGuildTable::GetInstance().Load( "Guild/GuildExp.csv" ) == FALSE )
 		return FALSE;
 
-	strFile	= "Character/Exp/expDropLuck.csv";
+	strFile	= "DropItem/DropRefineChance.csv";
 	FLTable kLuck;
 	if( kLuck.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "luck0", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck1", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck2", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck3", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck4", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck5", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck6", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck7", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck8", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck9", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck10", FLColumn::UINT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
@@ -2733,7 +2733,7 @@ BOOL CProject::LoadExpTable()
 			m_adwExpDropLuck[ kRow.Int( "index" ) ][ i ]	= kRow.UInt( s_aszLuck[ i ] );
 	}
 
-	strFile	= "Character/Exp/setItemAvail.csv";
+	strFile	= "ItemData/RefineSetBonus.csv";
 	FLTable kSetItem;
 	if( kSetItem.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "hitRate", FLColumn::INT }, { "block", FLColumn::INT }, { "maxHitPointRate", FLColumn::INT }, { "addMagic", FLColumn::INT }, { "added", FLColumn::INT } } ) == false )
 		return FALSE;
@@ -2749,7 +2749,7 @@ BOOL CProject::LoadExpTable()
 		rAvail.nAdded			= kRow.Int( "added" );
 	}
 
-	strFile	= "Character/Exp/expUpItem.csv";
+	strFile	= "ItemData/RefineChance.csv";
 	FLTable kUpItem;
 	if( kUpItem.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "weapon", FLColumn::INT }, { "helmet", FLColumn::INT }, { "suit", FLColumn::INT },
 		{ "gauntlet", FLColumn::INT }, { "boots", FLColumn::INT }, { "shield", FLColumn::INT }, { "gem", FLColumn::INT } } ) == false )
@@ -3396,7 +3396,7 @@ PPIERCINGAVAIL CPiercingAvail::GetPiercingAvail( DWORD dwItemId  )
 BOOL CProject::Load_GemAbility()
 {
 	FLTable kTable;
-	if( kTable.Load( "ItemData/Costume_GemAbility.csv", { { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "level1", FLColumn::INT }, { "level2", FLColumn::INT },
+	if( kTable.Load( "ItemData/Costume/GemAbilities.csv", { { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "level1", FLColumn::INT }, { "level2", FLColumn::INT },
 		{ "level3", FLColumn::INT }, { "level4", FLColumn::INT } } ) == false )
 		return FALSE;
 
@@ -4218,7 +4218,7 @@ int CProject::GetExpUpItem( FLItemElem* pItemElem, int nOption )
 
 
 #ifdef __WORLDSERVER
-// Probability/*.csv: accessory upgrade, collector refine and items, pet level up and lifespan potion
+// probability tables: accessory refine, collector refine and items, pet level up and lifespan potion
 static BOOL AddCollectingItems( const char* szFile, std::vector<COLLECTING_ITEM>* ptr )
 {
 	FLTable kTable;
@@ -4246,7 +4246,7 @@ BOOL	CProject::LoadServerProbability()
 	{
 		FLTable kTable;
 		std::vector< int > anProbability;
-		if( kTable.Load( "Probability/AccessoryUpgrade.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "probability", FLColumn::INT } } ) == false
+		if( kTable.Load( "ItemData/AccessoryRefineChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "probability", FLColumn::INT } } ) == false
 			|| kTable.ToSeries( "level", "probability", 0, anProbability ) == false )
 			bResult	= FALSE;
 		else
@@ -4261,7 +4261,7 @@ BOOL	CProject::LoadServerProbability()
 	{
 		FLTable kTable;
 		std::vector< int > anProbability;
-		if( kTable.Load( "Probability/CollectingEnchant.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "probability", FLColumn::INT } } ) == false
+		if( kTable.Load( "ItemData/Collecting/EnchantChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "probability", FLColumn::INT } } ) == false
 			|| kTable.ToSeries( "level", "probability", 0, anProbability ) == false )
 			bResult	= FALSE;
 		else
@@ -4272,17 +4272,17 @@ BOOL	CProject::LoadServerProbability()
 	}
 
 	// collector: gathered items, weights out of 1000000000
-	if( AddCollectingItems( "Probability/CollectingItem.csv", CCollectingProperty::GetInstance()->GetItemPtr() ) == FALSE )
+	if( AddCollectingItems( "ItemData/Collecting/Items.csv", CCollectingProperty::GetInstance()->GetItemPtr() ) == FALSE )
 		bResult	= FALSE;
 #ifdef BATTERY_PREMIUM
-	if( AddCollectingItems( "Probability/CollectingPremiumItem.csv", CCollectingProperty::GetInstance()->GetPremiumItemPtr() ) == FALSE )
+	if( AddCollectingItems( "ItemData/Collecting/PremiumItems.csv", CCollectingProperty::GetInstance()->GetPremiumItemPtr() ) == FALSE )
 		bResult	= FALSE;
 #endif
 
 	// pet: probability of each stat increase (p1 ... p9) by pet level 1 = D ... 5 = S
 	{
 		FLTable kTable;
-		if( kTable.Load( "Probability/PetLevelup.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "p1", FLColumn::INT }, { "p2", FLColumn::INT }, { "p3", FLColumn::INT },
+		if( kTable.Load( "Pet/LevelUpChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "p1", FLColumn::INT }, { "p2", FLColumn::INT }, { "p3", FLColumn::INT },
 			{ "p4", FLColumn::INT }, { "p5", FLColumn::INT }, { "p6", FLColumn::INT }, { "p7", FLColumn::INT }, { "p8", FLColumn::INT }, { "p9", FLColumn::INT } } ) == false )
 			bResult	= FALSE;
 		else
@@ -4296,7 +4296,7 @@ BOOL	CProject::LoadServerProbability()
 				const int nLevel	= kRow.Int( "level" );
 				if( nLevel < (int)PL_D || nLevel >= (int)PL_MAX )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Probability/PetLevelup.csv row %d: level %d is not a pet level (1 ... %d) ]" ), (int)kRow.Index() + 1, nLevel, (int)PL_MAX - 1 );
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Pet/LevelUpChance.csv row %d: level %d is not a pet level (1 ... %d) ]" ), (int)kRow.Index() + 1, nLevel, (int)PL_MAX - 1 );
 					bResult	= FALSE;
 					continue;
 				}
@@ -4315,7 +4315,7 @@ BOOL	CProject::LoadServerProbability()
 	{
 		FLTable kTable;
 		std::vector< int > anProbability;
-		if( kTable.Load( "Probability/PetAddLife.csv", { { "plus", FLColumn::INT, FLColumn::UNIQUE }, { "probability", FLColumn::INT } } ) == false
+		if( kTable.Load( "Pet/AddLifeChance.csv", { { "plus", FLColumn::INT, FLColumn::UNIQUE }, { "probability", FLColumn::INT } } ) == false
 			|| kTable.ToSeries( "plus", "probability", 1, anProbability ) == false )
 			bResult	= FALSE;
 		else

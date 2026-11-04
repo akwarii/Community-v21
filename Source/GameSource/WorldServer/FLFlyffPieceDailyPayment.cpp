@@ -52,7 +52,7 @@ void	FLFlyffPieceDailyPayment::Init()
 
 void	FLFlyffPieceDailyPayment::Load()
 {
-	const bool bRet = LoadScript( _T( "Event/FlyffPieceDailyPaymentEvent.csv" ) )
+	const bool bRet = LoadScript( _T( "ItemData/FlyffPiece/DailyPaymentEvent.csv" ) )
 					&& CheckDailySettingData();
 
 	if( bRet == true )

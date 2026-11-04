@@ -12,7 +12,7 @@ Checked (all CSV/TOML/Lua under Data/Resource except the text catalog itself):
   TID_   client texts   -> keys of the text catalog
   WI_    world ids      -> defines of Define/defineWorld.h
   JOB_   job ids        -> defines of Define/defineJob.h
-  NPC keys in the npc / character columns -> keys of Character/character.csv (the game compares them without case,
+  NPC keys in the npc / character columns -> keys of NPC/Npcs.csv (the game compares them without case,
                          but a different case is reported: it breaks greps and the tools)
 Exit code 1 when a reference does not resolve. Run with -I; write files, never pipe a heredoc into python here.
 """
@@ -70,7 +70,7 @@ movers = column('Mover/propMover.csv', 'id')
 quests = column('Quest/quest.csv', 'quest') | defines('Define/defineQuest.h')
 worlds = defines('Define/defineWorld.h')
 jobs = defines('Define/defineJob.h')
-npcs = column('Character/character.csv', 'key')
+npcs = column('NPC/Npcs.csv', 'key')
 npcs_lower = {n.lower(): n for n in npcs}
 texts = set()
 for f in glob.glob(os.path.join(res, 'Text', 'English', '**', '*.csv'), recursive=True):
@@ -113,9 +113,9 @@ def check_npc(src, value):
     if value in ('', '=', '-', '*') or value in npcs:
         return
     if value.lower() in npcs_lower:
-        problems.append(f'{src}: NPC key {value} differs in case from {npcs_lower[value.lower()]} (Character/character.csv)')
+        problems.append(f'{src}: NPC key {value} differs in case from {npcs_lower[value.lower()]} (NPC/Npcs.csv)')
     else:
-        problems.append(f'{src}: NPC key {value} is not in Character/character.csv')
+        problems.append(f'{src}: NPC key {value} is not in NPC/Npcs.csv')
 
 
 # --- what is referenced ----------------------------------------------------------------------------------------

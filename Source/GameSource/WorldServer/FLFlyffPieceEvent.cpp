@@ -49,7 +49,7 @@ void	FLFlyffPieceEvent::SetActivate( const bool bActivate )
 
 bool	FLFlyffPieceEvent::LoadScript()
 {
-	const bool bResult = (		m_kExchangeItem.LoadScript( _T( "Event/Flyffpiece.csv" ), m_mapExchangeItemData )
+	const bool bResult = (		m_kExchangeItem.LoadScript( _T( "ItemData/FlyffPiece/Exchange.csv" ), m_mapExchangeItemData )
 							&& ReprocessLoadData( m_mapExchangeItemData )		);
 
 	SetActivate( bResult );

@@ -707,7 +707,7 @@ DWORD	FLItemUpgradeCostume::DoUpgradeItemRandomOptionInitialize( FLWSUser* pUser
 BOOL FLItemUpgradeCostume::Load_GemProbability()
 {
 	FLTable kTable;
-	if( kTable.Load( "Probability/Costume_GemProbability.csv", { { "part", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK3_" }, { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" },
+	if( kTable.Load( "ItemData/Costume/GemChance.csv", { { "part", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK3_" }, { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" },
 		{ "probability", FLColumn::INT } } ) == false )
 		return FALSE;
 
@@ -771,7 +771,7 @@ BOOL FLItemUpgradeCostume::Load_MixProbability()
 {
 	CScanner s;
 
-	const TCHAR szFileName[]	= _T( "Probability/Costume_MixProbability.txt" );
+	const TCHAR szFileName[]	= _T( "ItemData/Costume/MixChance.txt" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );

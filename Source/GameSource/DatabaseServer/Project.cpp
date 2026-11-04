@@ -368,7 +368,7 @@ BOOL CProject::LoadExpTable()
 {
 #ifdef __DBSERVER
 
-	if( CGuildTable::GetInstance().Load( "Character/Exp/expGuild.csv" ) == FALSE )
+	if( CGuildTable::GetInstance().Load( "Guild/GuildExp.csv" ) == FALSE )
 		return FALSE;
 
 	const std::string strFile	= "Character/Exp/expParty.csv";

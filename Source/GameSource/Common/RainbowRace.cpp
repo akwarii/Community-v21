@@ -784,10 +784,10 @@ std::vector<DWORD>	CRainbowRaceMng::GetPrevRanking()
 
 bool	CRainbowRaceMng::Load()
 {
-	const bool Ret = LoadScript_Time( "RainbowRace\\RainbowRace_Time.csv" )
-		&& LoadScript_NPC( "RainbowRace\\RainbowRace_NPC.csv" )
-		&& LoadScript_Prize( "RainbowRace\\RainbowRace_Prize.csv" )
-		&& LoadScript_MiniGamePrize( "RainbowRace\\RainbowRace_MiniGamePrize.csv" )
+	const bool Ret = LoadScript_Time( "Minigame\\RainbowRace\\Schedule.csv" )
+		&& LoadScript_NPC( "Minigame\\RainbowRace\\Npcs.csv" )
+		&& LoadScript_Prize( "Minigame\\RainbowRace\\Prizes.csv" )
+		&& LoadScript_MiniGamePrize( "Minigame\\RainbowRace\\MiniGamePrizes.csv" )
 		&& CheckLoadScript();
 
 	SetActivate( Ret );

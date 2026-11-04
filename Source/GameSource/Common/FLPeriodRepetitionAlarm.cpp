@@ -591,7 +591,7 @@ namespace
 void					FLPeriodRepetitionAlarm_Mng::LoadRandomRespawn()
 {
 	FLToml kToml;
-	if( kToml.Load( "NPC/PeriodRepetitionEvent.toml" ) == false )
+	if( kToml.Load( "Event/RecurringSpawns.toml" ) == false )
 		return;
 
 	for( const FLTomlTable& kEvent : kToml.Tables( "event" ) )
