@@ -2666,18 +2666,6 @@ BOOL CProject::LoadExpTable()
 		m_aFxpCharacter[ kRow.Int( "index" ) ].dwFxp2	= kRow.UInt( "fxp2" );
 	}
 
-	strFile	= "Character/Exp/expLPPoint.csv";
-	FLTable kLP;
-	if( kLP.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "lp", FLColumn::UINT } } ) == false )
-		return FALSE;
-	ZeroMemory( m_aExpLPPoint, sizeof( m_aExpLPPoint ) );
-	for( const FLRow& kRow : kLP )
-	{
-		if( IndexInRange( kRow, strFile.c_str(), MAX_EXPLPPOINT ) == false )
-			return FALSE;
-		m_aExpLPPoint[ kRow.Int( "index" ) ]	= kRow.UInt( "lp" );
-	}
-
 	strFile	= "Character/Exp/Skill.csv";
 	FLTable kSkill;
 	if( kSkill.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "exp", FLColumn::UINT } } ) == false )

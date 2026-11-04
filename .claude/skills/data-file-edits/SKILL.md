@@ -10,7 +10,7 @@ description: Byte-safe, encoding-aware ways to edit CP949/UTF-8/UTF-16 source an
   edit adds only ASCII. Never use the Edit tool or a text-mode write on them (it re-encodes and CRLF/LF changes sneak in).
 - **UTF-8 BOM tables** (translated data; the text catalog `Text/*/*.csv` is UTF-8 without BOM, LF, written with Python's csv module): `bytes.decode('utf-8-sig')`, write `b'\xef\xbb\xbf' + text.encode('utf-8')`, keep `\r\n`.
 - **Line endings**: LF in the repository and the working tree (`.gitattributes`), CRLF only for `.sln/.bat/.cmd/.rc`. The scanner expands LF-only
-  text to CRLF in memory, so write LF. Exceptions that must keep CRLF line ends with bare LFs inside strings (marked `-text`): `Language/InvalidName_CHI/THA/TWN.txt`. When editing an existing file keep what it has (split on `'\n'`, keep a trailing `\r` if present).
+  text to CRLF in memory, so write LF. Exceptions that must keep CRLF line ends with bare LFs inside strings (marked `-text`): `Language/ForbiddenNames_CHI/THA/TWN.txt`. When editing an existing file keep what it has (split on `'\n'`, keep a trailing `\r` if present).
   `git diff --stat` after the edit must show only the lines you meant (a whole-file diff = line endings or encoding broke).
 - **Scripts, not heredocs**: write the Python to a file (Write tool) and run `py -3 -I file.py`; `py -3 -I -` and heredocs hang or eat backslashes.
   Use `chr(92)` or raw bytes for backslashes in generated scripts. Print with `sys.stdout.reconfigure(encoding='utf-8')`.

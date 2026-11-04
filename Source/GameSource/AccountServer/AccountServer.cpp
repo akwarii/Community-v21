@@ -148,8 +148,8 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 	if (!Script("AccountServer.ini"))
 		return false;
 
-	if (!CConnectionIPCheck::GetInstance()->Load("pmttd.ini"))
-		FLWARNING_LOG(PROGRAM_NAME, _T("FAILED LOAD pmttd.ini"));
+	if (!CConnectionIPCheck::GetInstance()->Load("AllowedIPs.ini"))	// internal addresses allowed to connect
+		FLWARNING_LOG(PROGRAM_NAME, _T("FAILED LOAD AllowedIPs.ini"));
 	g_xASDBManager->CreateDbWorkers();
 
 	if (!g_dpSrvr.LoadIPCut("IPCut.ini"))
@@ -428,7 +428,7 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 					}
 				case IDM_OPT_INTERNAL_IP:
 					{
-						CConnectionIPCheck::GetInstance()->Load( "pmttd.ini" );
+						CConnectionIPCheck::GetInstance()->Load( "AllowedIPs.ini" );
 						g_dpSrvr.LoadIPCut( "IPCut.ini" );
 						break;
 					}

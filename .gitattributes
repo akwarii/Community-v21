@@ -10,6 +10,6 @@
 
 # These resource files contain bare LF characters inside multi-line string entries (CRLF ends the lines).
 # The scanner treats CR as the end of a value, so git must not normalize their line endings.
-Data/Resource/Language/InvalidName_CHI.txt -text
-Data/Resource/Language/InvalidName_THA.txt -text
-Data/Resource/Language/InvalidName_TWN.txt -text
+Data/Resource/Language/ForbiddenNames_CHI.txt -text
+Data/Resource/Language/ForbiddenNames_THA.txt -text
+Data/Resource/Language/ForbiddenNames_TWN.txt -text

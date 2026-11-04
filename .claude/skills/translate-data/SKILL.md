@@ -22,7 +22,7 @@ description: Translate leftover Korean game data (strings, titles, dialogs, noti
      must stay unique, `[button]` tags in dialog lines must equal the key labels, text must fit Windows-1252 (no `♪`, curly quotes). `text-check.py` checks keys, key lines and the code page.
      Another language is `Text/<Language>/dialog.csv` with only the changed `DLG_<n>` rows (the DLL falls back to English).
    - `textClient.csv` rows are `TID_x,text,0xAARRGGBB` (the colour of the text); the TID_ must exist in `defineText.h`.
-   - World region tables `Text/English/World/<world>/*.csv`: ids must match what the world's `.rgn/.wld` reference (`ids-check.py --world`); one table may need two id sets.
+   - World region tables `Text/English/World/<world>.csv`: ids must match what the world's `.rgn/.wld` reference (`ids-check.py --world`); one table may need two id sets.
    - A second language is a folder `Text/<Language>/` with the same `key,text` tables; keys it lacks fall back to English; `text-check.py` compares the format specifiers.
    - Model/terrain group labels are dropped by the loaders and safe to translate; character/NPC names are looked up by id.
 5. **Verify**: `text-check.py`, `ids-check.py`, then `verify-change` (smoke + client). Check the text in the client where it is shown; a raw `IDS_...` on screen means a missing/undefined id.

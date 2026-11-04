@@ -950,7 +950,6 @@ public:
 	EXPCHARACTER				m_aExpCharacter[ MAX_EXPCHARACTER ];
 	FXPCHARACTER				m_aFxpCharacter[ MAX_FXPCHARACTER ];
 
-	DWORD						m_aExpLPPoint[ MAX_EXPLPPOINT ];
 	DWORD						m_aExpSkill[ MAX_EXPSKILL ];
 	EXPPARTY					m_aExpParty[MAX_PARTYLEVEL];
 	ADDEXPPARTY					m_aAddExpParty[ MAX_ADDEXPPARTY ];

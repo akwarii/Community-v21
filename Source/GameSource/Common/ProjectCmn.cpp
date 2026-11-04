@@ -11,7 +11,7 @@
 CString GetLangFileName( int nLang, int nType )
 {
 	char* file[] =
-		{ "Filter", "InvalidName", "Notice", "GuildCombatTEXT_1", "GuildCombatTEXT_2", "GuildCombatTEXT_3", "GuildCombatTEXT_4", "GuildCombatTEXT_5", "GuildCombatTEXT_6"
+		{ "ChatFilter", "ForbiddenNames", "Notice", "GuildCombatTEXT_1", "GuildCombatTEXT_2", "GuildCombatTEXT_3", "GuildCombatTEXT_4", "GuildCombatTEXT_5", "GuildCombatTEXT_6"
 			,"Letter"	//sun: 10, __RULE_0615
 
 //sun: 11, one-on-one guild battle

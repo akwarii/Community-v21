@@ -166,8 +166,8 @@ function Get-IniToken([string]$File, [string]$Key) {
     return $m.Groups[1].Value
 }
 Set-DbLogin 'account'     (Get-IniToken 'Certifier.ini'      'DB_PWD_LOGIN')     @('ACCOUNT_DBF')
-Set-DbLogin 'character01' (Get-IniToken 'databaseserver.ini' 'DB_PWD_CHARACTER') @('CHARACTER_01_DBF', 'RANKING_DBF')
-Set-DbLogin 'log01'       (Get-IniToken 'databaseserver.ini' 'DB_PWD_LOG')       @('LOGGING_01_DBF',   'RANKING_DBF')
+Set-DbLogin 'character01' (Get-IniToken 'DatabaseServer.ini' 'DB_PWD_CHARACTER') @('CHARACTER_01_DBF', 'RANKING_DBF')
+Set-DbLogin 'log01'       (Get-IniToken 'DatabaseServer.ini' 'DB_PWD_LOG')       @('LOGGING_01_DBF',   'RANKING_DBF')
 
 # ---------------------------------------------------------------- 3. ODBC DSNs (32-bit, current user)
 Step 'Creating 32-bit ODBC user DSNs'
@@ -198,8 +198,8 @@ else {
 Step 'Verifying logins over ODBC (32-bit)'
 $tests = @(
     @{ Dsn = 'login';       User = 'account';     Token = (Get-IniToken 'Certifier.ini' 'DB_PWD_LOGIN') },
-    @{ Dsn = 'character01'; User = 'character01'; Token = (Get-IniToken 'databaseserver.ini' 'DB_PWD_CHARACTER') },
-    @{ Dsn = 'log01';       User = 'log01';       Token = (Get-IniToken 'databaseserver.ini' 'DB_PWD_LOG') }
+    @{ Dsn = 'character01'; User = 'character01'; Token = (Get-IniToken 'DatabaseServer.ini' 'DB_PWD_CHARACTER') },
+    @{ Dsn = 'log01';       User = 'log01';       Token = (Get-IniToken 'DatabaseServer.ini' 'DB_PWD_LOG') }
 )
 # the servers are 32-bit, so probe with 32-bit PowerShell (a script file avoids command-line quoting problems)
 $probeFile = Join-Path $env:TEMP 'flyff-odbc-probe.ps1'
