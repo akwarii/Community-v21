@@ -160,7 +160,7 @@ TID_MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015_TEXT_04,1 Weapon Token : 1 A
 TID_MMI_ANNIVERSARY01_02,100 IDS_PROPITEM_TXT_028715 : 1 IDS_PROPITEM_TXT_028725,0xffffffff
 TID_MMI_ANNIVERSARY01_03,60 IDS_PROPITEM_TXT_028715 : 1 Tiny Tanuki,0xffffffff
 TID_MMI_ANNIVERSARY01_04,25 IDS_PROPITEM_TXT_028715 : 1 Scroll of Amplification Q (1 Day),0xffffffff
-TID_MMI_ANNIVERSARY01_05,10 IDS_PROPITEM_TXT_028715 : 1 IDS_PROPITEM_TXT_028739,0xffffffff
+TID_MMI_ANNIVERSARY01_05,10 IDS_PROPITEM_TXT_028715 : 1 Anniversary Box (8),0xffffffff
 TID_MMI_ANNIVERSARY01_08,1 IDS_PROPITEM_TXT_028715 : 1 Potion of Recklessness,0xffffffff
 TID_MMI_ANNIVERSARY01_09,1 IDS_PROPITEM_TXT_028715 : 1 Potion of Swiftness,0xffffffff
 TID_MMI_ANNIVERSARY01_10,1 IDS_PROPITEM_TXT_028715 : 1 Potion of Accuracy,0xffffffff
@@ -183,20 +183,20 @@ TID_MMI_ANNIVERSARY02_10,10 IDS_PROPITEM_TXT_028717 : 1 Lightning Card (7%),0xff
 TID_MMI_ANNIVERSARY02_11,10 IDS_PROPITEM_TXT_028717 : 1 Earthquake Card (7%),0xffffffff
 TID_MMI_ANNIVERSARY02_12,10 IDS_PROPITEM_TXT_028717 : 1 Vacuum Card (7%),0xffffffff
 TID_MMI_ANNIVERSARY03_02,"1 IDS_PROPITEM_TXT_028741, 1 IDS_PROPITEM_TXT_028743, 1 IDS_PROPITEM_TXT_028745 : 1 IDS_PROPITEM_TXT_028747",0xffffffff
-TID_MMI_ANNIVERSARY04_02,1 IDS_PROPITEM_TXT_028735 : 1 Curtana,0xffffffff
-TID_MMI_ANNIVERSARY04_03,1 IDS_PROPITEM_TXT_028735 : 1 Celestial Edge,0xffffffff
-TID_MMI_ANNIVERSARY04_04,1 IDS_PROPITEM_TXT_028735 : 1 Harbinger,0xffffffff
-TID_MMI_ANNIVERSARY04_05,1 IDS_PROPITEM_TXT_028735 : 1 Heavens Gate,0xffffffff
-TID_MMI_ANNIVERSARY04_06,1 IDS_PROPITEM_TXT_028735 : 1 K Fang,0xffffffff
-TID_MMI_ANNIVERSARY04_07,1 IDS_PROPITEM_TXT_028735 : 1 Butcher's Carnage,0xffffffff
-TID_MMI_ANNIVERSARY04_08,1 IDS_PROPITEM_TXT_028735 : 1 Dragon's Rain,0xffffffff
-TID_MMI_ANNIVERSARY04_09,1 IDS_PROPITEM_TXT_028735 : 1 Dementia,0xffffffff
-TID_MMI_ANNIVERSARY04_10,1 IDS_PROPITEM_TXT_028735 : 1 Maw of Judgment,0xffffffff
-TID_MMI_ANNIVERSARY04_11,1 IDS_PROPITEM_TXT_028735 : 1 Heart of Rhisis,0xffffffff
-TID_MMI_ANNIVERSARY04_12,1 IDS_PROPITEM_TXT_028735 : 1 Oracle,0xffffffff
-TID_MMI_ANNIVERSARY04_13,1 IDS_PROPITEM_TXT_028735 : 1 Scepter of Disorder,0xffffffff
-TID_MMI_ANNIVERSARY04_14,1 IDS_PROPITEM_TXT_028735 : 1 Roika's Stave,0xffffffff
-TID_MMI_ANNIVERSARY04_15,1 IDS_PROPITEM_TXT_028735 : 1 Tome of Obeah,0xffffffff
+TID_MMI_ANNIVERSARY04_02,1 Anniversary Ticket : 1 Curtana,0xffffffff
+TID_MMI_ANNIVERSARY04_03,1 Anniversary Ticket : 1 Celestial Edge,0xffffffff
+TID_MMI_ANNIVERSARY04_04,1 Anniversary Ticket : 1 Harbinger,0xffffffff
+TID_MMI_ANNIVERSARY04_05,1 Anniversary Ticket : 1 Heavens Gate,0xffffffff
+TID_MMI_ANNIVERSARY04_06,1 Anniversary Ticket : 1 K Fang,0xffffffff
+TID_MMI_ANNIVERSARY04_07,1 Anniversary Ticket : 1 Butcher's Carnage,0xffffffff
+TID_MMI_ANNIVERSARY04_08,1 Anniversary Ticket : 1 Dragon's Rain,0xffffffff
+TID_MMI_ANNIVERSARY04_09,1 Anniversary Ticket : 1 Dementia,0xffffffff
+TID_MMI_ANNIVERSARY04_10,1 Anniversary Ticket : 1 Maw of Judgment,0xffffffff
+TID_MMI_ANNIVERSARY04_11,1 Anniversary Ticket : 1 Heart of Rhisis,0xffffffff
+TID_MMI_ANNIVERSARY04_12,1 Anniversary Ticket : 1 Oracle,0xffffffff
+TID_MMI_ANNIVERSARY04_13,1 Anniversary Ticket : 1 Scepter of Disorder,0xffffffff
+TID_MMI_ANNIVERSARY04_14,1 Anniversary Ticket : 1 Roika's Stave,0xffffffff
+TID_MMI_ANNIVERSARY04_15,1 Anniversary Ticket : 1 Tome of Obeah,0xffffffff
 TID_MMI_BARUNA_CARD_EXCHANGE_02,20 Volcano Card (12%) : 1 Volcano Baruna Card 15%,0xffffffff
 TID_MMI_BARUNA_CARD_EXCHANGE_03,20 Ocean Card (12%) : 1 Ocean Baruna Card 15%,0xffffffff
 TID_MMI_BARUNA_CARD_EXCHANGE_04,20 Vacuum Card (12%) : 1 Vacuum Baruna Card 15%,0xffffffff
@@ -226,13 +226,13 @@ TID_MMI_CARD_EXCHANGE_08,20 Vacuum Card (10%) : 1 Vacuum Card (12%),0xffffffff
 TID_MMI_CARD_EXCHANGE_09,20 Lightening Card (10%) : 1 Lightning Card (12%),0xffffffff
 TID_MMI_CARD_EXCHANGE_10,20 Earthquake Card (10%) : 1 Earthquake Card (12%),0xffffffff
 TID_MMI_CARNATION_01,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_CARNATION_02,400 IDS_PROPITEM_TXT_028345 : 1 IDS_PROPITEM_TXT_028351,0xffffffff
-TID_MMI_CARNATION_07,30 IDS_PROPITEM_TXT_028345 : 1 Scroll of Selected Party,0xffffffff
-TID_MMI_CARNATION_08,5 IDS_PROPITEM_TXT_028345 : 1 Refresher Hold,0xffffffff
-TID_MMI_CARNATION_09,5 IDS_PROPITEM_TXT_028345 : 1 Vital Drink X,0xffffffff
+TID_MMI_CARNATION_02,400 Carnation : 1 IDS_PROPITEM_TXT_028351,0xffffffff
+TID_MMI_CARNATION_07,30 Carnation : 1 Scroll of Selected Party,0xffffffff
+TID_MMI_CARNATION_08,5 Carnation : 1 Refresher Hold,0xffffffff
+TID_MMI_CARNATION_09,5 Carnation : 1 Vital Drink X,0xffffffff
 TID_MMI_CARNATION_ACCESSORY_01,Choose the exchange you want from the list.,0xffffffff
 TID_MMI_CARNATION_ACCESSORY_02,"1 IDS_PROPITEM_TXT_028351, 1 IDS_PROPITEM_TXT_028349 : 1 IDS_PROPITEM_TXT_028353",0xffffffff
-TID_MMI_CATEVENT_2,"25 IDS_PROPITEM_TXT_027645, 25 IDS_PROPITEM_TXT_027647, 5 IDS_PROPITEM_TXT_027649 : 1 IDS_PROPITEM_TXT_027651",0xffffffff
+TID_MMI_CATEVENT_2,"25 IDS_PROPITEM_TXT_027645, 25 IDS_PROPITEM_TXT_027647, 5 IDS_PROPITEM_TXT_027649 : 1 Cat Event Box",0xffffffff
 TID_MMI_COSTUME_EXCHANGE01_TEXT_01,300 OMG Coupon (Red) : 1 2015 Helmet of the Setting Sun Set (F),0xffffffff
 TID_MMI_COSTUME_EXCHANGE01_TEXT_02,300 OMG Coupon (Red) : 1 2015 Helmet of the Setting Sun (M),0xffffffff
 TID_MMI_COSTUME_EXCHANGE01_TEXT_03,300 OMG Coupon (Red) : 1 2015 Helmet of the Rising Sun (F),0xffffffff
@@ -291,135 +291,135 @@ TID_MMI_DEXBARUNACHANGE_4,50 Enhanced Ancient Rune Piece (Zera) - DEX : 1 Unconf
 TID_MMI_DEXBARUNACHANGE_5,50 Enhanced Ancient Rune Piece (Manaz) - DEX : 1 Unconfirmed Ancient Rune (Manaz) - DEX,0xffffffff
 TID_MMI_DEXBARUNACHANGE_6,50 Enhanced Ancient Rune Piece (Aeo) - DEX : 1 Unconfirmed Ancient Rune (Aeo) - DEX,0xffffffff
 TID_MMI_DEXBARUNACHANGE_7,50 Enhanced Ancient Rune Piece (Tir) - DEX : 1 Unconfirmed Ancient Rune (Tir) - DEX,0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_02,1 Dungeon Weapon Ticket : 1 IDS_PROPITEM_TXT_028003,0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_03,80 IDS_PROPITEM_TXT_028003 : 1 Bileire Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_04,80 IDS_PROPITEM_TXT_028003 : 1 Bileire Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_05,80 IDS_PROPITEM_TXT_028003 : 1 Bileire Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_06,80 IDS_PROPITEM_TXT_028003 : 1 Bileire Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_07,80 IDS_PROPITEM_TXT_028003 : 1 Bilari Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_08,80 IDS_PROPITEM_TXT_028003 : 1 Bilari Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_09,80 IDS_PROPITEM_TXT_028003 : 1 Bilari Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_10,80 IDS_PROPITEM_TXT_028003 : 1 Bilari Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_100,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bilari Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_101,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Heraud Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_102,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Herainn Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_103,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curio Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_104,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curena Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_105,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hainure Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_106,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hanira Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_107,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Reine Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_108,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Rayne Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_109,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roenier Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_11,80 IDS_PROPITEM_TXT_028003 : 1 Heraud Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_110,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roelayne Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_111,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Reffiro Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_112,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Rephira Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_113,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lippin Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_114,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lypine Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_115,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bileire Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_116,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bilari Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_117,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Heraud Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_118,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Herainn Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_119,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curio Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_12,80 IDS_PROPITEM_TXT_028003 : 1 Heraud Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_120,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curena Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_121,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hainure Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_122,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hanira Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_123,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Reine Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_124,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Rayne Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_125,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roenier Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_126,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roelayne Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_127,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Reffiro Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_128,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Rephira Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_129,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lippin Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_13,80 IDS_PROPITEM_TXT_028003 : 1 Heraud Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_130,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lypine Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_14,80 IDS_PROPITEM_TXT_028003 : 1 Heraud Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_15,80 IDS_PROPITEM_TXT_028003 : 1 Herainn Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_16,80 IDS_PROPITEM_TXT_028003 : 1 Herainn Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_17,80 IDS_PROPITEM_TXT_028003 : 1 Herainn Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_18,80 IDS_PROPITEM_TXT_028003 : 1 Herainn Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_19,80 IDS_PROPITEM_TXT_028003 : 1 Curio Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_20,80 IDS_PROPITEM_TXT_028003 : 1 Curio Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_21,80 IDS_PROPITEM_TXT_028003 : 1 Curio Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_22,80 IDS_PROPITEM_TXT_028003 : 1 Curio Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_23,80 IDS_PROPITEM_TXT_028003 : 1 Curena Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_24,80 IDS_PROPITEM_TXT_028003 : 1 Curena Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_25,80 IDS_PROPITEM_TXT_028003 : 1 Curena Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_26,80 IDS_PROPITEM_TXT_028003 : 1 Curena Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_27,80 IDS_PROPITEM_TXT_028003 : 1 Hainure Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_28,80 IDS_PROPITEM_TXT_028003 : 1 Hainure Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_29,80 IDS_PROPITEM_TXT_028003 : 1 Hainure Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_30,80 IDS_PROPITEM_TXT_028003 : 1 Hainure Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_31,80 IDS_PROPITEM_TXT_028003 : 1 Hanira Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_32,80 IDS_PROPITEM_TXT_028003 : 1 Hanira Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_33,80 IDS_PROPITEM_TXT_028003 : 1 Hanira Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_34,80 IDS_PROPITEM_TXT_028003 : 1 Hanira Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_35,80 IDS_PROPITEM_TXT_028003 : 1 Reine Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_36,80 IDS_PROPITEM_TXT_028003 : 1 Reine Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_37,80 IDS_PROPITEM_TXT_028003 : 1 Reine Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_38,80 IDS_PROPITEM_TXT_028003 : 1 Reine Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_39,80 IDS_PROPITEM_TXT_028003 : 1 Rayne Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_40,80 IDS_PROPITEM_TXT_028003 : 1 Rayne Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_41,80 IDS_PROPITEM_TXT_028003 : 1 Rayne Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_42,80 IDS_PROPITEM_TXT_028003 : 1 Rayne Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_43,80 IDS_PROPITEM_TXT_028003 : 1 Roenier Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_44,80 IDS_PROPITEM_TXT_028003 : 1 Roenier Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_45,80 IDS_PROPITEM_TXT_028003 : 1 Roenier Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_46,80 IDS_PROPITEM_TXT_028003 : 1 Roenier Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_47,80 IDS_PROPITEM_TXT_028003 : 1 Roelayne Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_48,80 IDS_PROPITEM_TXT_028003 : 1 Roelayne Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_49,80 IDS_PROPITEM_TXT_028003 : 1 Roelayne Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_50,80 IDS_PROPITEM_TXT_028003 : 1 Roelayne Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_51,80 IDS_PROPITEM_TXT_028003 : 1 Reffiro Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_52,80 IDS_PROPITEM_TXT_028003 : 1 Reffiro Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_53,80 IDS_PROPITEM_TXT_028003 : 1 Reffiro Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_54,80 IDS_PROPITEM_TXT_028003 : 1 Reffiro Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_55,80 IDS_PROPITEM_TXT_028003 : 1 Rephira Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_56,80 IDS_PROPITEM_TXT_028003 : 1 Rephira Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_57,80 IDS_PROPITEM_TXT_028003 : 1 Rephira Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_58,80 IDS_PROPITEM_TXT_028003 : 1 Rephira Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_59,80 IDS_PROPITEM_TXT_028003 : 1 Lippin Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_60,80 IDS_PROPITEM_TXT_028003 : 1 Lippin Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_61,80 IDS_PROPITEM_TXT_028003 : 1 Lippin Gauntlets (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_62,80 IDS_PROPITEM_TXT_028003 : 1 Lippin Boots (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_63,80 IDS_PROPITEM_TXT_028003 : 1 Lypine Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_64,80 IDS_PROPITEM_TXT_028003 : 1 Lypine Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_65,80 IDS_PROPITEM_TXT_028003 : 1 Lypine Gauntlets (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_66,80 IDS_PROPITEM_TXT_028003 : 1 Lypine Boots (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_67,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bileire Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_68,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bilari Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_69,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Heraud Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_70,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Herainn Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_71,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curio Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_72,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curena Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_73,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hainure Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_74,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hanira Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_75,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Reine Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_76,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Rayne Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_77,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roenier Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_78,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roelayne Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_79,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Reffiro Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_80,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Rephira Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_81,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lippin Helmet (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_82,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lypine Helmet (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_83,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bileire Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_84,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bilari Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_85,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Heraud Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_86,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Herainn Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_87,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curio Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_88,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curena Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_89,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hainure Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_90,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hanira Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_91,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Reine Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_92,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Rayne Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_93,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roenier Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_94,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roelayne Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_95,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Reffiro Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_96,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Rephira Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_97,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lippin Suit (M),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_98,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lypine Suit (F),0xffffffff
-TID_MMI_DUNGEONTICKETARMOR_99,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bileire Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_02,1 Dungeon Weapon Ticket : 1 Dungeon Ticket (Armor),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_03,80 Dungeon Ticket (Armor) : 1 Bileire Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_04,80 Dungeon Ticket (Armor) : 1 Bileire Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_05,80 Dungeon Ticket (Armor) : 1 Bileire Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_06,80 Dungeon Ticket (Armor) : 1 Bileire Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_07,80 Dungeon Ticket (Armor) : 1 Bilari Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_08,80 Dungeon Ticket (Armor) : 1 Bilari Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_09,80 Dungeon Ticket (Armor) : 1 Bilari Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_10,80 Dungeon Ticket (Armor) : 1 Bilari Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_100,120 Dungeon Ticket (Armor) : 1 Majestic Bilari Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_101,120 Dungeon Ticket (Armor) : 1 Piercing Heraud Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_102,120 Dungeon Ticket (Armor) : 1 Piercing Herainn Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_103,120 Dungeon Ticket (Armor) : 1 Trickster's Curio Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_104,120 Dungeon Ticket (Armor) : 1 Trickster's Curena Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_105,120 Dungeon Ticket (Armor) : 1 Deadeye's Hainure Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_106,120 Dungeon Ticket (Armor) : 1 Deadeye's Hanira Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_107,120 Dungeon Ticket (Armor) : 1 Purifier's Reine Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_108,120 Dungeon Ticket (Armor) : 1 Purifier's Rayne Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_109,120 Dungeon Ticket (Armor) : 1 Vigorous Roenier Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_11,80 Dungeon Ticket (Armor) : 1 Heraud Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_110,120 Dungeon Ticket (Armor) : 1 Vigorous Roelayne Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_111,120 Dungeon Ticket (Armor) : 1 Cryptic Reffiro Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_112,120 Dungeon Ticket (Armor) : 1 Cryptic Rephira Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_113,120 Dungeon Ticket (Armor) : 1 Mystical Lippin Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_114,120 Dungeon Ticket (Armor) : 1 Mystical Lypine Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_115,120 Dungeon Ticket (Armor) : 1 Majestic Bileire Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_116,120 Dungeon Ticket (Armor) : 1 Majestic Bilari Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_117,120 Dungeon Ticket (Armor) : 1 Piercing Heraud Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_118,120 Dungeon Ticket (Armor) : 1 Piercing Herainn Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_119,120 Dungeon Ticket (Armor) : 1 Trickster's Curio Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_12,80 Dungeon Ticket (Armor) : 1 Heraud Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_120,120 Dungeon Ticket (Armor) : 1 Trickster's Curena Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_121,120 Dungeon Ticket (Armor) : 1 Deadeye's Hainure Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_122,120 Dungeon Ticket (Armor) : 1 Deadeye's Hanira Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_123,120 Dungeon Ticket (Armor) : 1 Purifier's Reine Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_124,120 Dungeon Ticket (Armor) : 1 Purifier's Rayne Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_125,120 Dungeon Ticket (Armor) : 1 Vigorous Roenier Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_126,120 Dungeon Ticket (Armor) : 1 Vigorous Roelayne Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_127,120 Dungeon Ticket (Armor) : 1 Cryptic Reffiro Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_128,120 Dungeon Ticket (Armor) : 1 Cryptic Rephira Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_129,120 Dungeon Ticket (Armor) : 1 Mystical Lippin Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_13,80 Dungeon Ticket (Armor) : 1 Heraud Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_130,120 Dungeon Ticket (Armor) : 1 Mystical Lypine Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_14,80 Dungeon Ticket (Armor) : 1 Heraud Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_15,80 Dungeon Ticket (Armor) : 1 Herainn Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_16,80 Dungeon Ticket (Armor) : 1 Herainn Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_17,80 Dungeon Ticket (Armor) : 1 Herainn Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_18,80 Dungeon Ticket (Armor) : 1 Herainn Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_19,80 Dungeon Ticket (Armor) : 1 Curio Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_20,80 Dungeon Ticket (Armor) : 1 Curio Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_21,80 Dungeon Ticket (Armor) : 1 Curio Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_22,80 Dungeon Ticket (Armor) : 1 Curio Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_23,80 Dungeon Ticket (Armor) : 1 Curena Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_24,80 Dungeon Ticket (Armor) : 1 Curena Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_25,80 Dungeon Ticket (Armor) : 1 Curena Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_26,80 Dungeon Ticket (Armor) : 1 Curena Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_27,80 Dungeon Ticket (Armor) : 1 Hainure Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_28,80 Dungeon Ticket (Armor) : 1 Hainure Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_29,80 Dungeon Ticket (Armor) : 1 Hainure Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_30,80 Dungeon Ticket (Armor) : 1 Hainure Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_31,80 Dungeon Ticket (Armor) : 1 Hanira Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_32,80 Dungeon Ticket (Armor) : 1 Hanira Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_33,80 Dungeon Ticket (Armor) : 1 Hanira Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_34,80 Dungeon Ticket (Armor) : 1 Hanira Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_35,80 Dungeon Ticket (Armor) : 1 Reine Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_36,80 Dungeon Ticket (Armor) : 1 Reine Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_37,80 Dungeon Ticket (Armor) : 1 Reine Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_38,80 Dungeon Ticket (Armor) : 1 Reine Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_39,80 Dungeon Ticket (Armor) : 1 Rayne Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_40,80 Dungeon Ticket (Armor) : 1 Rayne Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_41,80 Dungeon Ticket (Armor) : 1 Rayne Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_42,80 Dungeon Ticket (Armor) : 1 Rayne Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_43,80 Dungeon Ticket (Armor) : 1 Roenier Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_44,80 Dungeon Ticket (Armor) : 1 Roenier Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_45,80 Dungeon Ticket (Armor) : 1 Roenier Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_46,80 Dungeon Ticket (Armor) : 1 Roenier Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_47,80 Dungeon Ticket (Armor) : 1 Roelayne Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_48,80 Dungeon Ticket (Armor) : 1 Roelayne Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_49,80 Dungeon Ticket (Armor) : 1 Roelayne Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_50,80 Dungeon Ticket (Armor) : 1 Roelayne Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_51,80 Dungeon Ticket (Armor) : 1 Reffiro Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_52,80 Dungeon Ticket (Armor) : 1 Reffiro Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_53,80 Dungeon Ticket (Armor) : 1 Reffiro Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_54,80 Dungeon Ticket (Armor) : 1 Reffiro Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_55,80 Dungeon Ticket (Armor) : 1 Rephira Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_56,80 Dungeon Ticket (Armor) : 1 Rephira Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_57,80 Dungeon Ticket (Armor) : 1 Rephira Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_58,80 Dungeon Ticket (Armor) : 1 Rephira Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_59,80 Dungeon Ticket (Armor) : 1 Lippin Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_60,80 Dungeon Ticket (Armor) : 1 Lippin Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_61,80 Dungeon Ticket (Armor) : 1 Lippin Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_62,80 Dungeon Ticket (Armor) : 1 Lippin Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_63,80 Dungeon Ticket (Armor) : 1 Lypine Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_64,80 Dungeon Ticket (Armor) : 1 Lypine Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_65,80 Dungeon Ticket (Armor) : 1 Lypine Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_66,80 Dungeon Ticket (Armor) : 1 Lypine Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_67,120 Dungeon Ticket (Armor) : 1 Majestic Bileire Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_68,120 Dungeon Ticket (Armor) : 1 Majestic Bilari Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_69,120 Dungeon Ticket (Armor) : 1 Piercing Heraud Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_70,120 Dungeon Ticket (Armor) : 1 Piercing Herainn Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_71,120 Dungeon Ticket (Armor) : 1 Trickster's Curio Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_72,120 Dungeon Ticket (Armor) : 1 Trickster's Curena Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_73,120 Dungeon Ticket (Armor) : 1 Deadeye's Hainure Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_74,120 Dungeon Ticket (Armor) : 1 Deadeye's Hanira Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_75,120 Dungeon Ticket (Armor) : 1 Purifier's Reine Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_76,120 Dungeon Ticket (Armor) : 1 Purifier's Rayne Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_77,120 Dungeon Ticket (Armor) : 1 Vigorous Roenier Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_78,120 Dungeon Ticket (Armor) : 1 Vigorous Roelayne Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_79,120 Dungeon Ticket (Armor) : 1 Cryptic Reffiro Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_80,120 Dungeon Ticket (Armor) : 1 Cryptic Rephira Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_81,120 Dungeon Ticket (Armor) : 1 Mystical Lippin Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_82,120 Dungeon Ticket (Armor) : 1 Mystical Lypine Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_83,120 Dungeon Ticket (Armor) : 1 Majestic Bileire Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_84,120 Dungeon Ticket (Armor) : 1 Majestic Bilari Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_85,120 Dungeon Ticket (Armor) : 1 Piercing Heraud Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_86,120 Dungeon Ticket (Armor) : 1 Piercing Herainn Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_87,120 Dungeon Ticket (Armor) : 1 Trickster's Curio Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_88,120 Dungeon Ticket (Armor) : 1 Trickster's Curena Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_89,120 Dungeon Ticket (Armor) : 1 Deadeye's Hainure Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_90,120 Dungeon Ticket (Armor) : 1 Deadeye's Hanira Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_91,120 Dungeon Ticket (Armor) : 1 Purifier's Reine Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_92,120 Dungeon Ticket (Armor) : 1 Purifier's Rayne Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_93,120 Dungeon Ticket (Armor) : 1 Vigorous Roenier Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_94,120 Dungeon Ticket (Armor) : 1 Vigorous Roelayne Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_95,120 Dungeon Ticket (Armor) : 1 Cryptic Reffiro Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_96,120 Dungeon Ticket (Armor) : 1 Cryptic Rephira Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_97,120 Dungeon Ticket (Armor) : 1 Mystical Lippin Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_98,120 Dungeon Ticket (Armor) : 1 Mystical Lypine Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_99,120 Dungeon Ticket (Armor) : 1 Majestic Bileire Gauntlets (M),0xffffffff
 TID_MMI_DUNGEONTICKETONE_02,1 Dungeon Weapon Ticket : 1 Red Pill,0xffffffff
 TID_MMI_DUNGEONTICKETONE_03,3 Dungeon Weapon Ticket : 10 Red Pill,0xffffffff
 TID_MMI_DUNGEONTICKETONE_04,10 Dungeon Weapon Ticket : 1 2022 Valentine Box(Jessica),0xffffffff
@@ -765,31 +765,31 @@ TID_MMI_HOLDEMEVENT04_TEXT_10,5 A Card 2022 : 1 (Event)Scroll of Sprint,0xffffff
 TID_MMI_HOLDEMEVENT04_TEXT_11,10 A Card 2022 : 1 (Event)Grilled Eel,0xffffffff
 TID_MMI_HOLDEMEVENT04_TEXT_12,10 A Card 2022 : 1 (Event)Bull Hamstern,0xffffffff
 TID_MMI_HUNTING_PH_01,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_HUNTING_PH_02,"1 IDS_PROPITEM_TXT_028519, 1 IDS_PROPITEM_TXT_028521, 1 IDS_PROPITEM_TXT_028523, 1 IDS_PROPITEM_TXT_028525, 1 IDS_PROPITEM_TXT_028527 : 1 IDS_PROPITEM_TXT_028505",0xffffffff
+TID_MMI_HUNTING_PH_02,"1 Keakoon Seal, 1 Roach Egg, 1 Trillipy Fossil, 1 IDS_PROPITEM_TXT_028525, 1 IDS_PROPITEM_TXT_028527 : 1 IDS_PROPITEM_TXT_028505",0xffffffff
 TID_MMI_INTBARUNACHANGE_2,50 Enhanced Ancient Rune Piece (Sigel) - INT : 1 Unconfirmed Ancient Rune (Sigel) - INT,0xffffffff
 TID_MMI_INTBARUNACHANGE_3,50 Enhanced Ancient Rune Piece (Berk) - INT : 1 Unconfirmed Ancient Rune (Berk) - INT,0xffffffff
 TID_MMI_INTBARUNACHANGE_4,50 Enhanced Ancient Rune Piece (Zera) - INT : 1 Unconfirmed Ancient Rune (Zera) - INT,0xffffffff
 TID_MMI_INTBARUNACHANGE_5,50 Enhanced Ancient Rune Piece (Manaz) - INT : 1 Unconfirmed Ancient Rune (Manaz) - INT,0xffffffff
 TID_MMI_INTBARUNACHANGE_6,50 Enhanced Ancient Rune Piece (Aeo) - INT : 1 Unconfirmed Ancient Rune (Aeo) - INT,0xffffffff
 TID_MMI_INTBARUNACHANGE_7,50 Enhanced Ancient Rune Piece (Tir) - INT : 1 Unconfirmed Ancient Rune (Tir) - INT,0xffffffff
-TID_MMI_LEAFEXCHANGETW_02,10 IDS_PROPITEM_TXT_026143 : 1 IDS_PROPITEM_TXT_026145,0xffffffff
-TID_MMI_LEAFEXCHANGETW_03,10 IDS_PROPITEM_TXT_026143 : 1 IDS_PROPITEM_TXT_026147,0xffffffff
-TID_MMI_LEAFEXCHANGETW_04,10 IDS_PROPITEM_TXT_026143 : 1 IDS_PROPITEM_TXT_026149,0xffffffff
-TID_MMI_LEAFEXCHANGETW_05,10 IDS_PROPITEM_TXT_026143 : 1 IDS_PROPITEM_TXT_026151,0xffffffff
+TID_MMI_LEAFEXCHANGETW_02,10 Leaf : 1 Fir Tree,0xffffffff
+TID_MMI_LEAFEXCHANGETW_03,10 Leaf : 1 Persimmon Tree,0xffffffff
+TID_MMI_LEAFEXCHANGETW_04,10 Leaf : 1 Pear Tree,0xffffffff
+TID_MMI_LEAFEXCHANGETW_05,10 Leaf : 1 Pine Tree,0xffffffff
 TID_MMI_LOTTOTICKET_01,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_LOTTOTICKET_02,1 IDS_PROPITEM_TXT_026159 : 1 Refresher Hold (Event),0xffffffff
-TID_MMI_LOTTOTICKET_03,1 IDS_PROPITEM_TXT_026159 : 1 Vital Drink X (Event),0xffffffff
-TID_MMI_LOTTOTICKET_04,1 IDS_PROPITEM_TXT_026159 : 1 Bull Hamstern,0xffffffff
-TID_MMI_LOTTOTICKET_05,4 IDS_PROPITEM_TXT_026159 : 1 Pick-up Pet Upgrade,0xffffffff
-TID_MMI_LOTTOTICKET_06,8 IDS_PROPITEM_TXT_026159 : 1 Scroll of Pet Revival (B Class),0xffffffff
-TID_MMI_LOTTOTICKET_07,11 IDS_PROPITEM_TXT_026159 : 1 Scroll of Pet Revival (A Class),0xffffffff
-TID_MMI_LOTTOTICKET_08,15 IDS_PROPITEM_TXT_026159 : 1 Scroll of Pet Revival (S Class),0xffffffff
-TID_MMI_LOTTOTICKET_09,20 IDS_PROPITEM_TXT_026159 : 1 Scroll of Amplification R (1 Day),0xffffffff
-TID_MMI_LOTTOTICKET_10,40 IDS_PROPITEM_TXT_026159 : 1 Scroll of Amplification Q (1 Day),0xffffffff
-TID_MMI_LOTTOTICKET_11,30 IDS_PROPITEM_TXT_026159 : 1 Tommy Toucan,0xffffffff
-TID_MMI_LOTTOTICKET_12,35 IDS_PROPITEM_TXT_026159 : 1 Smart Owl,0xffffffff
-TID_MMI_LOTTOTICKET_13,550 IDS_PROPITEM_TXT_026159 : 1 Detective Box (Male),0xffffffff
-TID_MMI_LOTTOTICKET_14,550 IDS_PROPITEM_TXT_026159 : 1 Detective Box (Female),0xffffffff
+TID_MMI_LOTTOTICKET_02,1 Lotto Ticket : 1 Refresher Hold (Event),0xffffffff
+TID_MMI_LOTTOTICKET_03,1 Lotto Ticket : 1 Vital Drink X (Event),0xffffffff
+TID_MMI_LOTTOTICKET_04,1 Lotto Ticket : 1 Bull Hamstern,0xffffffff
+TID_MMI_LOTTOTICKET_05,4 Lotto Ticket : 1 Pick-up Pet Upgrade,0xffffffff
+TID_MMI_LOTTOTICKET_06,8 Lotto Ticket : 1 Scroll of Pet Revival (B Class),0xffffffff
+TID_MMI_LOTTOTICKET_07,11 Lotto Ticket : 1 Scroll of Pet Revival (A Class),0xffffffff
+TID_MMI_LOTTOTICKET_08,15 Lotto Ticket : 1 Scroll of Pet Revival (S Class),0xffffffff
+TID_MMI_LOTTOTICKET_09,20 Lotto Ticket : 1 Scroll of Amplification R (1 Day),0xffffffff
+TID_MMI_LOTTOTICKET_10,40 Lotto Ticket : 1 Scroll of Amplification Q (1 Day),0xffffffff
+TID_MMI_LOTTOTICKET_11,30 Lotto Ticket : 1 Tommy Toucan,0xffffffff
+TID_MMI_LOTTOTICKET_12,35 Lotto Ticket : 1 Smart Owl,0xffffffff
+TID_MMI_LOTTOTICKET_13,550 Lotto Ticket : 1 Detective Box (Male),0xffffffff
+TID_MMI_LOTTOTICKET_14,550 Lotto Ticket : 1 Detective Box (Female),0xffffffff
 TID_MMI_MAPLE_TRADE_TEXT01,20 Leaf : 1 Flyff Card Box,0xffffffff
 TID_MMI_MAPLE_TRADE_TEXT02,"1,000 Leaf : 1 Green Chameleon Cap Box",0xffffffff
 TID_MMI_MAPLE_TRADE_TEXT03,"5,000 Leaf : 1 Potent Flask Box (1 day)",0xffffffff
@@ -819,23 +819,23 @@ TID_MMI_MAYACCESORY_PH_21,"1 IDS_PROPITEM_TXT_028385, 50 IDS_PROPITEM_TXT_028387
 TID_MMI_MAYACCESORY_PH_22,"1 IDS_PROPITEM_TXT_028385, 50 IDS_PROPITEM_TXT_028387 : 1 IDS_PROPITEM_TXT_028381",0xffffffff
 TID_MMI_MOONCAKE_EVENT_01,Choose the exchange you want from the list.,0xffffffff
 TID_MMI_MOONCAKE_EVENT_05,10 IDS_PROPITEM_TXT_025517 : 1 IDS_PROPITEM_TXT_025519,0xffffffff
-TID_MMI_MOONCAKE_EVENT_06,10 IDS_PROPITEM_TXT_025519 : 1 IDS_PROPITEM_TXT_025553,0xffffffff
-TID_MMI_MOONCAKE_EVENT_07,10 IDS_PROPITEM_TXT_025519 : 1 IDS_PROPITEM_TXT_025555,0xffffffff
-TID_MMI_MOONCAKE_EVENT_08,"5 IDS_PROPITEM_TXT_025517, 15 IDS_PROPITEM_TXT_025519 : 1 IDS_PROPITEM_TXT_025527",0xffffffff
+TID_MMI_MOONCAKE_EVENT_06,10 IDS_PROPITEM_TXT_025519 : 1 Uniform Box (M),0xffffffff
+TID_MMI_MOONCAKE_EVENT_07,10 IDS_PROPITEM_TXT_025519 : 1 Uniform Box (F),0xffffffff
+TID_MMI_MOONCAKE_EVENT_08,"5 IDS_PROPITEM_TXT_025517, 15 IDS_PROPITEM_TXT_025519 : 1 Space Samurai Cloak",0xffffffff
 TID_MMI_MOONCAKE_EVENT_09,"5 IDS_PROPITEM_TXT_025517, 25 IDS_PROPITEM_TXT_025519 : 1 Mocomochi",0xffffffff
-TID_MMI_NEWVVIP_02,4 IDS_PROPITEM_TXT_028125 : 1 IDS_PROPITEM_TXT_028099,0xffffffff
-TID_MMI_NEWVVIP_03,1 IDS_PROPITEM_TXT_028125 : 1 IDS_PROPITEM_TXT_028127,0xffffffff
-TID_MMI_NEWVVIP_04,1 IDS_PROPITEM_TXT_028125 : 1 IDS_PROPITEM_TXT_028129,0xffffffff
-TID_MMI_NEWVVIP_05,2 IDS_PROPITEM_TXT_028125 : 1 IDS_PROPITEM_TXT_028087,0xffffffff
-TID_MMI_NEWVVIP_06,2 IDS_PROPITEM_TXT_028125 : 1 IDS_PROPITEM_TXT_028097,0xffffffff
+TID_MMI_NEWVVIP_02,4 VVIP Ticket : 1 IDS_PROPITEM_TXT_028099,0xffffffff
+TID_MMI_NEWVVIP_03,1 VVIP Ticket : 1 VVIP Box 2022 (12),0xffffffff
+TID_MMI_NEWVVIP_04,1 VVIP Ticket : 1 VVIP Box 2022 (13),0xffffffff
+TID_MMI_NEWVVIP_05,2 VVIP Ticket : 1 IDS_PROPITEM_TXT_028087,0xffffffff
+TID_MMI_NEWVVIP_06,2 VVIP Ticket : 1 IDS_PROPITEM_TXT_028097,0xffffffff
 TID_MMI_NEWYEAR2022_02,20 Fortune Pouch 2022 : 1 New Year Box 2022,0xffffffff
-TID_MMI_NEWYEAR2022_TW_1_02,"10 IDS_PROPITEM_TXT_027299, 10 IDS_PROPITEM_TXT_027301 : one of 1 IDS_PROPITEM_TXT_027339 / 1 Happy New Year Firework Box (1 Day)",0xffffffff
-TID_MMI_NEWYEAR2022_TW_2_02,1 IDS_PROPITEM_TXT_027307 : 1 Refresher Hold (Event),0xffffffff
-TID_MMI_NEWYEAR2022_TW_2_03,1 IDS_PROPITEM_TXT_027307 : 1 Bull Hamstern,0xffffffff
-TID_MMI_NEWYEAR2022_TW_2_04,5 IDS_PROPITEM_TXT_027307 : 1 Scroll of Amplification ES (S),0xffffffff
-TID_MMI_NEWYEAR2022_TW_2_05,12 IDS_PROPITEM_TXT_027307 : 1 +6 Enchant Absolute Scroll,0xffffffff
-TID_MMI_NEWYEAR2022_TW_2_07,75 IDS_PROPITEM_TXT_027307 : 1 2016 Sul Bim Set (M),0xffffffff
-TID_MMI_NEWYEAR2022_TW_2_08,75 IDS_PROPITEM_TXT_027307 : 1 2016 Sul Bim Set (F),0xffffffff
+TID_MMI_NEWYEAR2022_TW_1_02,"10 IDS_PROPITEM_TXT_027299, 10 IDS_PROPITEM_TXT_027301 : one of 1 New Year Box 2022 / 1 Happy New Year Firework Box (1 Day)",0xffffffff
+TID_MMI_NEWYEAR2022_TW_2_02,1 Happy New Year Card 2022 : 1 Refresher Hold (Event),0xffffffff
+TID_MMI_NEWYEAR2022_TW_2_03,1 Happy New Year Card 2022 : 1 Bull Hamstern,0xffffffff
+TID_MMI_NEWYEAR2022_TW_2_04,5 Happy New Year Card 2022 : 1 Scroll of Amplification ES (S),0xffffffff
+TID_MMI_NEWYEAR2022_TW_2_05,12 Happy New Year Card 2022 : 1 +6 Enchant Absolute Scroll,0xffffffff
+TID_MMI_NEWYEAR2022_TW_2_07,75 Happy New Year Card 2022 : 1 2016 Sul Bim Set (M),0xffffffff
+TID_MMI_NEWYEAR2022_TW_2_08,75 Happy New Year Card 2022 : 1 2016 Sul Bim Set (F),0xffffffff
 TID_MMI_OCTORBERPH_1_03,12 Attendance Coupon : 1 Regal Cloak(F),0xffffffff
 TID_MMI_OCTORBERPH_1_04,12 Attendance Coupon : 1 Dark Prince Cloak(M),0xffffffff
 TID_MMI_OCTORBERPH_1_05,12 Attendance Coupon : 1 Dark Princess Cloak(F),0xffffffff
@@ -974,11 +974,11 @@ TID_MMI_TWBOXTRADE_TEXT07,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG C
 TID_MMI_TWBOXTRADE_TEXT08,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG Coupon (Yellow), 20 OMG Coupon (Red) : 1 Amphibian Warrior Gloves (F)",0xffffffff
 TID_MMI_TWBOXTRADE_TEXT09,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG Coupon (Yellow), 20 OMG Coupon (Red) : 1 Amphibian Warrior Shoes (F)",0xffffffff
 TID_MMI_TWBOXTRADE_TEXT10,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG Coupon (Yellow), 20 OMG Coupon (Red) : 1 Amphibian Warrior Hat (F)",0xffffffff
-TID_MMI_VEGALIGHT_02,80 IDS_PROPITEM_TXT_029035 : 1 Vega's Ring,0xffffffff
-TID_MMI_VEGALIGHT_03,80 IDS_PROPITEM_TXT_029035 : 1 Vaga's Necklace,0xffffffff
-TID_MMI_VEGALIGHT_04,80 IDS_PROPITEM_TXT_029035 : 1 Vega's Earring,0xffffffff
-TID_MMI_VEGALIGHT_05,40 IDS_PROPITEM_TXT_029035 : 1 Scroll of Amplification Q (1 Day),0xffffffff
-TID_MMI_VEGALIGHT_07,10 IDS_PROPITEM_TXT_029035 : 1 Scroll of Amplification ES (S),0xffffffff
-TID_MMI_VEGALIGHT_08,5 IDS_PROPITEM_TXT_029035 : 1 Scroll of Pet Recovery,0xffffffff
-TID_MMI_VEGALIGHT_09,5 IDS_PROPITEM_TXT_029035 : 1 Premium Battery (1 Day),0xffffffff
-TID_MMI_VEGALIGHT_10,1 IDS_PROPITEM_TXT_029035 : 1 Saucy Carbonara,0xffffffff
+TID_MMI_VEGALIGHT_02,80 Vega Light : 1 Vega's Ring,0xffffffff
+TID_MMI_VEGALIGHT_03,80 Vega Light : 1 Vaga's Necklace,0xffffffff
+TID_MMI_VEGALIGHT_04,80 Vega Light : 1 Vega's Earring,0xffffffff
+TID_MMI_VEGALIGHT_05,40 Vega Light : 1 Scroll of Amplification Q (1 Day),0xffffffff
+TID_MMI_VEGALIGHT_07,10 Vega Light : 1 Scroll of Amplification ES (S),0xffffffff
+TID_MMI_VEGALIGHT_08,5 Vega Light : 1 Scroll of Pet Recovery,0xffffffff
+TID_MMI_VEGALIGHT_09,5 Vega Light : 1 Premium Battery (1 Day),0xffffffff
+TID_MMI_VEGALIGHT_10,1 Vega Light : 1 Saucy Carbonara,0xffffffff
