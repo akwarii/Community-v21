@@ -196,6 +196,13 @@ std::string FLTomlTable::String( const char* szKey, const char* szDefault ) cons
 	return szDefault;
 }
 
+std::string FLTomlTable::Text( const char* szKey ) const
+{
+	const std::string strId = String( szKey );
+	std::map< std::string, std::string >::const_iterator it = CScript::m_mapString.find( strId );
+	return it != CScript::m_mapString.end() ? it->second : strId;
+}
+
 int FLTomlTable::Symbol( const char* szKey, int nDefault, const char* szPrefix ) const
 {
 	const toml::node* pNode = static_cast< const toml::node* >( Node( szKey ) );

@@ -1,6 +1,6 @@
 //Key item | Item index | Probability | Max quantity | Roll count | Limit quantity | Notice setting | | If max quantity is set to 10, that item drops 1~10 | | | | | | Roll count sets how many slots of the treasure chest the key opens
 //dwKeyID | dwID | nChances | nMaxamount | nRepeat | nLimitamount | bNotice | | Limit quantity sets the maximum number of slots that can contain that item when multiple slots are opened
-key,item,prob,maxQuantity,rollCount,limitCount,notice
+key,item,prob_10k,maxQuantity,rollCount,limitCount,notice
 II_SYS_SYS_SCR_TREASUREKEYLOW15,II_GEN_FOO_INS_LOLLIPOP,2000,10,1,1,0
 II_SYS_SYS_SCR_TREASUREKEYLOW15,II_GEN_FOO_INS_BISCUIT,2000,10,1,1,0
 II_SYS_SYS_SCR_TREASUREKEYLOW15,II_GEN_FOO_ICE_ORANGEJUIICE,2000,10,1,1,0

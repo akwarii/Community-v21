@@ -125,7 +125,7 @@ BOOL CPetProperty::LoadScript()
 		{ "level1", FLColumn::INT }, { "level2", FLColumn::INT }, { "level3", FLColumn::INT }, { "level4", FLColumn::INT }, { "level5", FLColumn::INT },
 		{ "level6", FLColumn::INT }, { "level7", FLColumn::INT }, { "level8", FLColumn::INT }, { "level9", FLColumn::INT },
 		{ "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "mover1", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "mover2", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" },
-		{ "mover3", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "hatchChance", FLColumn::INT } } ) == false )
+		{ "mover3", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "hatch_prob_10k", FLColumn::INT } } ) == false )
 		return FALSE;
 	static const char* s_aszLevel[ MAX_PET_AVAIL_LEVEL ]	= { "level1", "level2", "level3", "level4", "level5", "level6", "level7", "level8", "level9" };
 	int nKind	= 0;
@@ -143,7 +143,7 @@ BOOL CPetProperty::LoadScript()
 		m_aPetAvailParam[ nKind ].m_adwIndex[ 0 ]	= kRow.Symbol( "mover1" );
 		m_aPetAvailParam[ nKind ].m_adwIndex[ 1 ]	= kRow.Symbol( "mover2" );
 		m_aPetAvailParam[ nKind ].m_adwIndex[ 2 ]	= kRow.Symbol( "mover3" );
-		m_aPetAvailParam[ nKind++ ].m_dwProbability	= kRow.Int( "hatchChance" );
+		m_aPetAvailParam[ nKind++ ].m_dwProbability	= kRow.Int( "hatch_prob_10k" );
 	}
 
 	FLTable kFeed;
@@ -840,7 +840,7 @@ BOOL CTransformItemProperty::LoadScript()
 	if( kTransforms.Load( "Pet/TransformItems.csv", { { "transform", FLColumn::INT, FLColumn::UNIQUE }, { "stuff", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 	FLTable kElements;
-	if( kElements.Load( "Pet/TransformElements.csv", { { "transform", FLColumn::INT }, { "prob", FLColumn::INT }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "TI_" },
+	if( kElements.Load( "Pet/TransformElements.csv", { { "transform", FLColumn::INT }, { "prob_1m", FLColumn::INT }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "TI_" },
 		{ "item", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "count", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "kind", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "PK_" },
 		{ "stats", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "life", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "exp", FLColumn::FLOAT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
@@ -867,7 +867,7 @@ BOOL CTransformItemProperty::LoadScript()
 		}
 		CTransformItemComponent* pComponent	= it->second;
 
-		const int nProb		= kRow.Int( "prob" );
+		const int nProb		= kRow.Int( "prob_1m" );
 		const int nType		= kRow.Symbol( "type" );
 		FLItemElem* pItem	= NULL;
 		if( nType == TI_GENERIC )

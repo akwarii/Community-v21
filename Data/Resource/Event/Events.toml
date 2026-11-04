@@ -2,7 +2,7 @@
 # One [[event]] per event, in this order (the order is sent to the world server).
 #
 #   id                 event number (500 ... 531, the bit of the event flag)
-#   title              titles per language, the program shows the one of its main language ({ language = "LANG_xxx", text = "..." }); none = no title
+#   title              text id of the title (Text/<language>/Tables/Events.csv); none = no title
 #   start_date, start_time, end_date, end_time    local date and time of the event (database server)
 #   item               drop items while the event runs (database server): item = [ { item = "II_...", max = max drops per day, count = max items per drop } ]
 #   exp_factor, item_drop_rate                     rates while the event runs (database server), default 1.0
@@ -14,7 +14,7 @@
 # Disabled example of the old file (Valentine 2007):
 #   [[event]]
 #   id = 500
-#   title = [ { language = "LANG_KOR", text = "Valentine 2007" } ]
+#   title = "IDS_EVENT_500_TITLE"
 #   start_date = 2007-02-13
 #   start_time = 10:00:00
 #   end_date = 2007-02-27
@@ -23,12 +23,7 @@
 
 [[event]]
 id = 531    # Attendance Check Event
-title = [
-  { language = "LANG_KOR", text = "프리프 8월 출석 이벤트" },
-  { language = "LANG_USA", text = "Lost Warrior's Soul Attendance Event" },
-  { language = "LANG_GER", text = "Seele des verlorenen Kriegers Teilnahme-Event" },
-  { language = "LANG_FRE", text = "Événement de présence de l'âme du guerrier perdu" },
-]
+title = "IDS_EVENT_531_TITLE"
 limit_level = 15
 start_date = 2022-06-02
 start_time = 00:00:00
@@ -79,9 +74,7 @@ call_the_roll_items = [
 
 [[event]]
 id = 501
-title = [
-  { language = "LANG_KOR", text = "찾아라!! 보물지도!!" },
-]
+title = "IDS_EVENT_501_TITLE"
 start_date = 2009-04-03
 start_time = 10:00:00
 end_date = 2009-04-28

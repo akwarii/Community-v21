@@ -1,5 +1,5 @@
 // Result of a transformation, probability n/1000000 (a miss when the sum is lower). Generic: item and count. Pet: kind, stats (one digit per pet level, 13579 = S pet), life, EXP percent
-transform,prob,type,item,count,kind,stats,life,exp
+transform,prob_1m,type,item,count,kind,stats,life,exp
 0,260000,TI_GENERIC,II_SYS_SYS_FEED_01,500,,,,
 0,220000,TI_GENERIC,II_SYS_SYS_FEED_01,1000,,,,
 0,190000,TI_GENERIC,II_SYS_SYS_FEED_01,1500,,,,

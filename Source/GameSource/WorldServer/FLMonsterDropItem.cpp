@@ -69,7 +69,7 @@ void FLMonsterDropItem_Mng::Load()
 	const TCHAR szFileName[] = _T( "DropItem/ByMonster.csv" );
 
 	FLTable kTable;
-	if( kTable.Load( szFileName, { { "monster", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "MI_" }, { "goldProb", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "goldMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "goldMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "kind", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "kindProb", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "item", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "prob", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "quest", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
+	if( kTable.Load( szFileName, { { "monster", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "MI_" }, { "gold_prob_10k", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "goldMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "goldMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "kind", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "kind_prob_10k", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "item", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "prob_10k", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "quest", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFileName );
 		return;
@@ -90,19 +90,19 @@ void FLMonsterDropItem_Mng::Load()
 		//1. preread
 		const DWORD dwCurrMonsterID	= static_cast< DWORD >( kRow.Symbol( "monster" ) );				// the old `-` and an empty cell are 0
 
-		const DWORD dwGoldMainProb	= static_cast< DWORD >( kRow.Int( "goldProb" ) );
+		const DWORD dwGoldMainProb	= static_cast< DWORD >( kRow.Int( "gold_prob_10k" ) );
 		int nGoldMin			= kRow.Int( "goldMin" );
 		int nGoldMax			= kRow.Int( "goldMax" );
 
 		std::string strMainProbName = kRow.String( "kind" );
 		const FLDropSet::E_DROP_SET_KIND eSetKind = FLDropSet::StringToKindEnum( strMainProbName );
 
-		const DWORD dwMainProb	= static_cast< DWORD >( kRow.Int( "kindProb" ) );
+		const DWORD dwMainProb	= static_cast< DWORD >( kRow.Int( "kind_prob_10k" ) );
 
 		std::string strItemID = kRow.String( "item" );
 		const DWORD dwItemID	= static_cast< DWORD >( kRow.Symbol( "item" ) );	// a define name; NONE (or a name that is no define) reads as 0 like the atoi of the old token
 
-		const DWORD dwProb		= static_cast< DWORD >( kRow.Int( "prob" ) );
+		const DWORD dwProb		= static_cast< DWORD >( kRow.Int( "prob_10k" ) );
 		const int nItemCountMin	= kRow.Int( "countMin" );
 		const int nItemCountMax	= kRow.Int( "countMax" );
 		const int nQuestID		= kRow.Symbol( "quest" );

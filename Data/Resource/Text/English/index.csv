@@ -60,3 +60,4 @@ World/DuContaminatedTrails.csv,CLIENT
 Quest/QuestDestinations.csv,CLIENT
 Quest/PatrolDestinations.csv,CLIENT
 Minigame/Alphabet.csv,COMMON
+Tables/Events.csv,COMMON

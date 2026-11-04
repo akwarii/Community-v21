@@ -1,6 +1,6 @@
 // Collector: refine probability per level, 1 / 1000
 // level = current refine level
-level,probability
+level,prob_1k
 0,100
 1,100
 2,100

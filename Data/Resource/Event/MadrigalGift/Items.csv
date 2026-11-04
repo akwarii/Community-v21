@@ -1,5 +1,5 @@
 //Table number, character transfer(inheritance), character min level, character max level, item name, probability 10000, min quantity, max quantity
-table,grade,minLevel,maxLevel,item,prob,minCount,maxCount
+table,grade,minLevel,maxLevel,item,prob_10k,minCount,maxCount
 1,NORMAL,1,10,II_GOLD_SEED1,10000,100,900
 2,NORMAL,11,20,II_GOLD_SEED1,10000,200,2200
 3,NORMAL,21,30,II_GOLD_SEED1,10000,300,2500

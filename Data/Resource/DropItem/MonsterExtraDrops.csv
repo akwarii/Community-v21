@@ -1,5 +1,5 @@
 // Extra drops of a monster (DropItem). probability is a DWORD out of 4294967295; the old script wrote 3000000000, which its number reader clamped to 2147483647
-mover,item,probability,level,number
+mover,item,prob_3b,level,number
 MI_DU_METEONYKER2,II_GEN_JEW_RIN_INTRING,2147483647,18,1
 MI_DU_METEONYKER2,II_GEN_JEW_RIN_DEXRING,2147483647,18,1
 MI_DU_METEONYKER2,II_GEN_JEW_RIN_STRRING,2147483647,18,1

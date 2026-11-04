@@ -8,11 +8,11 @@ word = "water"
 public = 1
 question = 21
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -20,11 +20,11 @@ word = "apple"
 public = 1
 question = 22
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -32,11 +32,11 @@ word = "thank"
 public = 1
 question = 23
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -44,11 +44,11 @@ word = "money"
 public = 1
 question = 24
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -56,11 +56,11 @@ word = "yahoo"
 public = 1
 question = 25
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -68,11 +68,11 @@ word = "Japan"
 public = 1
 question = 26
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -80,11 +80,11 @@ word = "China"
 public = 1
 question = 27
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -92,11 +92,11 @@ word = "Chile"
 public = 1
 question = 28
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -104,11 +104,11 @@ word = "Ferry"
 public = 1
 question = 29
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -116,11 +116,11 @@ word = "Spice"
 public = 1
 question = 30
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -128,11 +128,11 @@ word = "music"
 public = 1
 question = 31
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -140,11 +140,11 @@ word = "earth"
 public = 1
 question = 32
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -152,11 +152,11 @@ word = "party"
 public = 1
 question = 33
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -164,11 +164,11 @@ word = "PEACE"
 public = 1
 question = 34
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -176,11 +176,11 @@ word = "GREEN"
 public = 1
 question = 35
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -188,11 +188,11 @@ word = "table"
 public = 1
 question = 36
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -200,11 +200,11 @@ word = "chair"
 public = 1
 question = 37
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -212,11 +212,11 @@ word = "class"
 public = 1
 question = 38
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -224,11 +224,11 @@ word = "Venus"
 public = 1
 question = 39
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -236,11 +236,11 @@ word = "march"
 public = 1
 question = 40
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -248,11 +248,11 @@ word = "Egypt"
 public = 1
 question = 41
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -260,11 +260,11 @@ word = "Uncle"
 public = 1
 question = 42
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -272,11 +272,11 @@ word = "Candy"
 public = 1
 question = 43
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -284,11 +284,11 @@ word = "Joker"
 public = 1
 question = 44
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -296,11 +296,11 @@ word = "Booth"
 public = 1
 question = 45
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -308,11 +308,11 @@ word = "Boomy"
 public = 1
 question = 46
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -320,11 +320,11 @@ word = "Bloom"
 public = 1
 question = 47
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -332,11 +332,11 @@ word = "Arrow"
 public = 1
 question = 48
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -344,11 +344,11 @@ word = "Angry"
 public = 1
 question = 49
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -356,11 +356,11 @@ word = "Alien"
 public = 1
 question = 50
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -368,11 +368,11 @@ word = "Hurry"
 public = 1
 question = 51
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -380,11 +380,11 @@ word = "Jelly"
 public = 1
 question = 52
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -392,11 +392,11 @@ word = "Judge"
 public = 1
 question = 53
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -404,11 +404,11 @@ word = "Juice"
 public = 1
 question = 54
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -416,11 +416,11 @@ word = "Legal"
 public = 1
 question = 55
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -428,11 +428,11 @@ word = "Lemon"
 public = 1
 question = 56
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -440,11 +440,11 @@ word = "Level"
 public = 1
 question = 57
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -452,11 +452,11 @@ word = "Curry"
 public = 1
 question = 58
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -464,11 +464,11 @@ word = "HKSAR"
 public = 1
 question = 59
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -476,11 +476,11 @@ word = "Vidic"
 public = 1
 question = 60
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -488,11 +488,11 @@ word = "Salad"
 public = 1
 question = 61
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -500,11 +500,11 @@ word = "Skirt"
 public = 1
 question = 62
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -512,11 +512,11 @@ word = "Right"
 public = 1
 question = 63
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -524,11 +524,11 @@ word = "River"
 public = 1
 question = 64
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -536,11 +536,11 @@ word = "Satan"
 public = 1
 question = 65
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -548,11 +548,11 @@ word = "Surf"
 public = 1
 question = 66
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -560,11 +560,11 @@ word = "Trash"
 public = 1
 question = 67
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -572,11 +572,11 @@ word = "Virus"
 public = 1
 question = 68
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -584,11 +584,11 @@ word = "Whale"
 public = 1
 question = 69
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 
 [[word]]
@@ -596,10 +596,10 @@ word = "Wrong"
 public = 1
 question = 70
 items = [
-  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, chance = 200000 },
-  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, chance = 200000 },
-  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, chance = 200000 },
-  { item = "II_GEN_MAT_MOONSTONE", count = 1, chance = 200000 },
+  { item = "II_CHR_FOO_COO_REMANTIS", count = 1, prob_1m = 200000 },
+  { item = "II_CHR_FOO_COO_GRILLEDEEL", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_A_CARD", count = 1, prob_1m = 200000 },
+  { item = "II_SYS_SYS_EVE_BALLOON02", count = 1, prob_1m = 200000 },
+  { item = "II_GEN_MAT_MOONSTONE", count = 1, prob_1m = 200000 },
 ]
 

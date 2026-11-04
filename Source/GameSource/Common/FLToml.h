@@ -37,6 +37,7 @@ public:
 	float Float( const char* szKey, float fDefault = 0.0f ) const;
 	bool Bool( const char* szKey, bool bDefault = false ) const;
 	std::string String( const char* szKey, const char* szDefault = "" ) const;
+	std::string Text( const char* szKey ) const;			// a string that holds a text id (IDS_xxx): the text of the catalog, else the string itself
 	int Symbol( const char* szKey, int nDefault = 0, const char* szPrefix = NULL ) const;	// a number, or a name of the define*.h headers (optionally with a required prefix)
 
 	bool Date( const char* szKey, int& rnYear, int& rnMonth, int& rnDay ) const;		// a TOML local date (2010-10-10); false when missing (a wrong type is logged)

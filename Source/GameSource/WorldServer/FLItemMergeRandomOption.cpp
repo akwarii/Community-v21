@@ -18,7 +18,7 @@ FLItemMergeRandomOption::~FLItemMergeRandomOption()
 bool	FLItemMergeRandomOption::LoadScript()
 {
 	FLTable kTable;
-	if( kTable.Load( "ItemData/MergeRandomOptionParts.csv", { { "type", FLColumn::STRING }, { "prob", FLColumn::UINT }, { "parts", FLColumn::SYMBOL, FLColumn::REQUIRED, "PARTS_" },
+	if( kTable.Load( "ItemData/MergeRandomOptionParts.csv", { { "type", FLColumn::STRING }, { "prob_10k", FLColumn::UINT }, { "parts", FLColumn::SYMBOL, FLColumn::REQUIRED, "PARTS_" },
 		{ "kind1", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK1_" }, { "kind2", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK2_" }, { "kind3", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK3_" } } ) == false )
 		return false;
 
@@ -31,11 +31,11 @@ bool	FLItemMergeRandomOption::LoadScript()
 			return false;
 		}
 
-		if( m_listItemMergeData.empty() || m_listItemMergeData.back().dwMergeProb != kRow.UInt( "prob" ) )
+		if( m_listItemMergeData.empty() || m_listItemMergeData.back().dwMergeProb != kRow.UInt( "prob_10k" ) )
 		{
 			T_ITEM_MERGE_DATA tItemMergeData;
 			tItemMergeData.dwMergeType	= MERGE_RANDOMOPTION;
-			tItemMergeData.dwMergeProb	= kRow.UInt( "prob" );
+			tItemMergeData.dwMergeProb	= kRow.UInt( "prob_10k" );
 			m_listItemMergeData.push_back( tItemMergeData );
 		}
 		T_ITEM_MERGE_DATA& rMerge	= m_listItemMergeData.back();

@@ -1,5 +1,5 @@
 // Pet kinds in the order of the PK_ enum: stat bonus per pet level, the pet item, the three shapes and the hatch chance (n/10000)
-dst,level1,level2,level3,level4,level5,level6,level7,level8,level9,item,mover1,mover2,mover3,hatchChance
+dst,level1,level2,level3,level4,level5,level6,level7,level8,level9,item,mover1,mover2,mover3,hatch_prob_10k
 DST_STR,1,2,4,7,11,16,22,29,37,II_PET_WHITETIGER01,MI_PET_WHITETIGER01,MI_PET_WHITETIGER01_1,MI_PET_WHITETIGER01_2,900
 DST_STA,1,2,4,7,11,16,22,29,37,II_PET_BARBARYLION01,MI_PET_BARBARYLION01,MI_PET_BARBARYLION01_1,MI_PET_BARBARYLION01_2,1100
 DST_DEX,1,2,4,7,11,16,22,29,37,II_PET_RABBIT02,MI_PET_RABBIT02,MI_PET_RABBIT02_1,MI_PET_RABBIT02_2,1300

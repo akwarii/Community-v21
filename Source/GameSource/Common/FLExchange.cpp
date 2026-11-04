@@ -234,8 +234,8 @@ bool    FLExchange::LoadScript()
 			}
 			else
 			{
-				kRow.Need( "prob" );
-				rItem.dwPaymentProb = kRow.UInt( "prob" );
+				kRow.Need( "prob_1m" );
+				rItem.dwPaymentProb = kRow.UInt( "prob_1m" );
 				rdwSumPaymentProb += rItem.dwPaymentProb;
 				rItem.dwPaymentProb = rdwSumPaymentProb;
 				if( rdwSumPaymentProb > MAX_PAYMENT_PROB )

@@ -14,7 +14,7 @@
 //Monster ID,Gold representative probability,Min gold,Max gold,Representative probability name,Representative probability 10000,Item ID,Probability 10000,Item drop count min,Item drop count max,Quest ID
 // Layout: a row with the entry id in its first columns opens an entry, a row with a representative probability name opens a drop group of it, a row with an item adds that item to the group.
 // An empty cell means "not set" (the cells were written as - before this header row existed).
-monster,goldProb,goldMin,goldMax,kind,kindProb,item,prob,countMin,countMax,quest
+monster,gold_prob_10k,goldMin,goldMax,kind,kind_prob_10k,item,prob_10k,countMin,countMax,quest
 MI_AIBATT1,5000,5,10,,,,,,,
 ,,,,ETC,1250,,,,,
 ,,,,,,II_GEN_GEM_GEM_TWINKLESTONE,10000,1,1,

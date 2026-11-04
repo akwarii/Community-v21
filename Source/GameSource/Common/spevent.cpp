@@ -240,14 +240,9 @@ BOOL CEventGeneric::LoadScript( LPCSTR lpFilename )
 		pEvent->nFlag	= 0x00000001 << ( pEvent->nId - 500 );
 		m_lspEvent.push_back( pEvent );
 
-		// the title of the main language of this program (the last entry of a language wins)
-		for( const FLTomlTable& kTitle : kEvent.Tables( "title" ) )
-		{
-			const int nLang	= kTitle.Symbol( "language", LANG_MAX, "LANG_" );
-			const std::string strTitle	= kTitle.String( "text" );
-			if( nLang == g_xFlyffConfig->GetMainLanguage() )
-				FLStrcpy( pEvent->pszTitle, _countof( pEvent->pszTitle ), strTitle.c_str() );
-		}
+		// the title is a text id of the catalog (Text/<language>/Tables/Events.csv)
+		if( kEvent.Has( "title" ) )
+			FLStrcpy( pEvent->pszTitle, _countof( pEvent->pszTitle ), kEvent.Text( "title" ).c_str() );
 
 #ifdef __DBSERVER
 		pEvent->tStart	= ReadEventTime( kEvent, "start_date", "start_time" );

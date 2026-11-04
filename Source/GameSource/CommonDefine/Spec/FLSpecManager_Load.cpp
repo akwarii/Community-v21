@@ -590,7 +590,7 @@ bool	FLSpecManager::LoadSpecChargeZoneTicket()
 bool	FLSpecManager::LoadSpecTreasureKey()
 {
 	FLTable kTable;
-	if( kTable.Load( "ItemData/TreasureRewards.csv", { { "key", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob", FLColumn::INT }, { "maxQuantity", FLColumn::INT }, { "rollCount", FLColumn::INT }, { "limitCount", FLColumn::INT }, { "notice", FLColumn::INT } } ) == false )
+	if( kTable.Load( "ItemData/TreasureRewards.csv", { { "key", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob_10k", FLColumn::INT }, { "maxQuantity", FLColumn::INT }, { "rollCount", FLColumn::INT }, { "limitCount", FLColumn::INT }, { "notice", FLColumn::INT } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Key Property Load Failed." ) );
 		return false;
@@ -604,7 +604,7 @@ bool	FLSpecManager::LoadSpecTreasureKey()
 
 		kKey.dwItemID			= static_cast<DWORD>( kRow.Symbol( "key" ) );
 		kKey.dwTreasureItemID	= static_cast<DWORD>( kRow.Symbol( "item" ) );
-		kKey.dwProb				= static_cast<DWORD>( kRow.Int( "prob" ) );
+		kKey.dwProb				= static_cast<DWORD>( kRow.Int( "prob_10k" ) );
 		kKey.dwMaxQuantity		= static_cast<DWORD>( kRow.Int( "maxQuantity" ) );
 		kKey.dwLoopCount		= static_cast<DWORD>( kRow.Int( "rollCount" ) );
 		kKey.dwLimitCount		= static_cast<DWORD>( kRow.Int( "limitCount" ) );

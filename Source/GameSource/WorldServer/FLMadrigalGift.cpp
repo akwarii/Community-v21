@@ -66,7 +66,7 @@ bool	FLMadrigalGift::LoadScript()
 bool	FLMadrigalGift::LoadRewardItemScript( const TCHAR* pszFileName )
 {
 	FLTable kTable;
-	if( kTable.Load( pszFileName, { { "table", FLColumn::INT }, { "grade", FLColumn::STRING }, { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob", FLColumn::INT }, { "minCount", FLColumn::INT }, { "maxCount", FLColumn::INT } } ) == false )
+	if( kTable.Load( pszFileName, { { "table", FLColumn::INT }, { "grade", FLColumn::STRING }, { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob_10k", FLColumn::INT }, { "minCount", FLColumn::INT }, { "maxCount", FLColumn::INT } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), pszFileName );
 		return false;
@@ -116,7 +116,7 @@ bool	FLMadrigalGift::LoadRewardItemScript( const TCHAR* pszFileName )
 		nsMadrigalGift::T_GIFT_ITEM_DATA		kItemData;
 
 		kItemData.dwItemID			= static_cast<DWORD>( kRow.Symbol( "item" ) );
-		kItemData.dwRewardProb		= static_cast<DWORD>( kRow.Int( "prob" ) );
+		kItemData.dwRewardProb		= static_cast<DWORD>( kRow.Int( "prob_10k" ) );
 		kItemData.dwMinQuantity		= static_cast<DWORD>( kRow.Int( "minCount" ) );
 		kItemData.dwMaxQuantity		= static_cast<DWORD>( kRow.Int( "maxCount" ) );
 

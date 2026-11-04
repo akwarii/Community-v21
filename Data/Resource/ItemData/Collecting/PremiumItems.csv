@@ -1,2 +1,2 @@
 // Collector (premium battery): items that can be gathered, weight out of 1000000000 (summed in this order). No premium items are defined.
-item,weight
+item,prob_1b

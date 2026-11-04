@@ -708,7 +708,7 @@ BOOL FLItemUpgradeCostume::Load_GemProbability()
 {
 	FLTable kTable;
 	if( kTable.Load( "ItemData/Costume/GemChance.csv", { { "part", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK3_" }, { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" },
-		{ "probability", FLColumn::INT } } ) == false )
+		{ "prob_10k", FLColumn::INT } } ) == false )
 		return FALSE;
 
 	// the rows of one part are next to each other
@@ -724,7 +724,7 @@ BOOL FLItemUpgradeCostume::Load_GemProbability()
 
 		__GEMABILITYPROB GemAbilityProb;
 		GemAbilityProb.nAbility		= kRow.Symbol( "ability" );
-		GemAbilityProb.nProbability	= kRow.Int( "probability" );
+		GemAbilityProb.nProbability	= kRow.Int( "prob_10k" );
 		m_vecPartGemAbilityProb.back().vecAbilityProb.push_back( GemAbilityProb );
 	}
 

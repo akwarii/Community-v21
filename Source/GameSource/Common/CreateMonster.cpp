@@ -58,9 +58,9 @@ void CCreateMonster::LoadScript()
 		for( const FLTomlTable& kMonster : kItem.Tables( "monster" ) )
 		{
 			kMonster.Need( "id" );
-			kMonster.Need( "probability" );
+			kMonster.Need( "prob_100" );
 			DWORD dwMonsterId = static_cast<DWORD>( kMonster.Symbol( "id", -1, "MI_" ) );
-			int nProbability = kMonster.Int( "probability" );
+			int nProbability = kMonster.Int( "prob_100" );
 			if( pCreateMonsterProp != NULL )
 			{
 				pCreateMonsterProp->mapMonster.insert( make_pair( dwMonsterId, nProbability ) );

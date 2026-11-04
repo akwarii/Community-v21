@@ -29,7 +29,7 @@
 //   drop_max: Maxitem: most items dropped at once
 //   level_drop_penalty_off: world server, 18th update drop rules only
 // MonsterHelpers.csv: SetCallHelper rows; MonsterSummons.csv: AddSummonMonster rows (party leaders); DropItem/MonsterExtraDrops.csv: DropItem rows
-id,attack_first_range,attack_move_delay,runaway_delay,runaway_hp,scan_quest,scan_chao,melee_attack,level_cond,hp_cond,recovery_cond,recovery_me,recovery_how,recovery_mp,recovery_who,range_attack,range_keep,summon_prob,summon_num,summon_id,helper_freq,helper_range_mul,helper_who,berserk_hp,berserk_dmg_mul,loot,loot_prob,drop_max,level_drop_penalty_off
+id,attack_first_range,attack_move_delay,runaway_delay,runaway_hp,scan_quest,scan_chao,melee_attack,level_cond,hp_cond,recovery_cond,recovery_me,recovery_how,recovery_mp,recovery_who,range_attack,range_keep,summon_prob_100,summon_num,summon_id,helper_freq,helper_range_mul,helper_who,berserk_hp,berserk_dmg_mul,loot,loot_prob_100,drop_max,level_drop_penalty_off
 MI_AIBATT1,8,2000,3000,,,,1,1,,,,,,,,,,,,,,,,,0,5,,
 MI_AIBATT2,8,,,,,,1,1,,,,,,,,,,,,,,,,,0,5,,
 MI_AIBATT3,8,,,,,,1,1,,,,,,,,,,,,,,,,,,,,

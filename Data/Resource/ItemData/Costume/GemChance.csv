@@ -1,5 +1,5 @@
 // Costume gem fusion: chance (n/10000) of each ability per equip part (rows of one part stay together)
-part,ability,probability
+part,ability,prob_10k
 IK3_HAT,DST_STR,2250
 IK3_HAT,DST_STA,2250
 IK3_HAT,DST_DEX,2250

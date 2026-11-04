@@ -1,5 +1,5 @@
 // Quest items dropped by monsters (QuestItem): state 0 = the whole quest, n = only in state n; probability out of 1,000,000, number per drop. Only used when CT_DROP_ITEM_REFORM is off.
-quest,state,mover,item,probability,number
+quest,state,mover,item,prob_3b,number
 QUEST_CHANGEJOB1,4,MI_LAWOLF3,II_SYS_SYS_QUE_VISIONSTONE,1500000000,1
 QUEST_CHANGEJOB3,3,MI_PUKEPUKE2,II_SYS_SYS_QUE_LUXOSSTONE,1500000000,1
 QUEST_CHANGEJOB3,3,MI_DORIDOMA1,II_SYS_SYS_QUE_LUMIXSTONE,1500000000,1

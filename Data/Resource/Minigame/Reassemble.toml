@@ -5,5 +5,5 @@ cards = ["II_SYS_SYS_QUE_HOLYRED", "II_SYS_SYS_QUE_HOLYRED", "II_SYS_SYS_QUE_HOL
 [[item]]
 item = "II_SYS_SYS_SCR_BXTREASURE03"
 count = 1
-chance = 1000000
+prob_1m = 1000000
 

@@ -1,5 +1,5 @@
 // Item merge that gives a random option: the allowed items (prob = n/1000)
-type,prob,parts,kind1,kind2,kind3
+type,prob_10k,parts,kind1,kind2,kind3
 MERGE_RANDOMOPTION,1000,PARTS_HAT,IK1_ARMOR,IK2_CLOTHETC,IK3_HAT
 MERGE_RANDOMOPTION,1000,PARTS_CLOTH,IK1_ARMOR,IK2_CLOTH,IK3_CLOTH
 MERGE_RANDOMOPTION,1000,PARTS_GLOVE,IK1_ARMOR,IK2_CLOTHETC,IK3_GLOVE

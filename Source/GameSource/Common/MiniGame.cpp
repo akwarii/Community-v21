@@ -668,7 +668,7 @@ BOOL CMiniGame::Load_Alphabet()
 			__ITEMGAME	ItemGame;
 			ItemGame.dwItemId	= kItem.Symbol( "item", -1, "II_" );
 			ItemGame.nItemCount	= kItem.Int( "count" );
-			ItemGame.dwPer		= kItem.Int( "chance" );
+			ItemGame.dwPer		= kItem.Int( "prob_1m" );
 			Alpabet.vecItem.push_back( ItemGame );
 		}
 		m_vecAlphabet.push_back( Alpabet );
@@ -750,7 +750,7 @@ BOOL CMiniGame::Load_Reassemble()
 		__ITEMGAME	ItemGame;
 		ItemGame.dwItemId	= kItem.Symbol( "item", -1, "II_" );
 		ItemGame.nItemCount	= kItem.Int( "count" );
-		ItemGame.dwPer		= kItem.Int( "chance" );
+		ItemGame.dwPer		= kItem.Int( "prob_1m" );
 		m_vecReassembleItem.push_back( ItemGame );
 	}
 	kToml.ReportUnused();

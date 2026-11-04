@@ -859,7 +859,7 @@ BOOL CProject::LoadConstant( LPCTSTR lpszFileName )
 	if( kToml.Load( lpszFileName ) == false )
 		return FALSE;
 
-	// only the formula table of the main language counts; the other languages and the test tables are not read
+	// only the formula table of the main language counts; the other languages are not read
 	for( const FLTomlTable& kLang : kToml.Tables( "lang" ) )
 	{
 		if( kLang.Need( "id" ) == false || kLang.Symbol( "id", 0, "LANG_" ) != g_xFlyffConfig->GetMainLanguage() )
@@ -867,7 +867,6 @@ BOOL CProject::LoadConstant( LPCTSTR lpszFileName )
 			kLang.Skip();
 			continue;
 		}
-		kLang.Table( "test" ).Skip();
 		ReadConstant( kLang.Table( "formula" ) );
 	}
 	kToml.ReportUnused();
@@ -1397,7 +1396,7 @@ BOOL CProject::LoadPropQuests()
 	if( kReward.Load( "Quest/questRewardItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job_or_item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "ability", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "flag", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 	FLTable kDrop;
-	if( kDrop.Load( "Quest/questDrop.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "state", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "probability", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "number", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
+	if( kDrop.Load( "Quest/questDrop.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "state", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "prob_3b", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "number", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
 		return FALSE;
 	FLTable kState;
 	if( kState.Load( "Quest/questState.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "state", FLColumn::INT, FLColumn::REQUIRED }, { "desc", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
@@ -1900,7 +1899,7 @@ BOOL CProject::LoadPropQuests()
 			qi.dwQuest	= nQuest;
 			qi.dwState	= kDropRow.Symbol( "state" );
 			qi.dwIndex	= kDropRow.Symbol( "item" );
-			qi.dwProbability	= kDropRow.Symbol( "probability" );
+			qi.dwProbability	= kDropRow.Symbol( "prob_3b" );
 			qi.dwNumber	= kDropRow.Symbol( "number" );
 			if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
 			{
@@ -2133,7 +2132,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 	}
 
 	FLTable kTable;
-	if( kTable.Load( szFileName, { { "id", FLColumn::SYMBOL, FLColumn::UNIQUE, "MI_" }, { "attack_first_range", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_move_delay", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "runaway_delay", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "evasion_hp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "evasion_sec", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "runaway_hp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "change_target_rand", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item_near", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item_far", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item_sec", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "magic_reflection", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "immortality", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "blow", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "scan_job", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "scan_quest", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "scan_item", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "scan_chao", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "melee_attack", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "level_cond", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "hp_cond", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_cond", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_me", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_how", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_mp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_who", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "range_attack", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "range_keep", FLColumn::BOOL, FLColumn::NOT_REQUIRED }, { "summon_prob", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "summon_num", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "summon_id", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "helper_freq", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "helper_range_mul", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "helper_who", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "berserk_hp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "berserk_dmg_mul", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "loot", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "loot_prob", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "drop_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "drop_ownership_off", FLColumn::BOOL, FLColumn::NOT_REQUIRED }, { "level_drop_penalty_off", FLColumn::BOOL, FLColumn::NOT_REQUIRED } } ) == false )
+	if( kTable.Load( szFileName, { { "id", FLColumn::SYMBOL, FLColumn::UNIQUE, "MI_" }, { "attack_first_range", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_move_delay", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "runaway_delay", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "evasion_hp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "evasion_sec", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "runaway_hp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "change_target_rand", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item_near", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item_far", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item_sec", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "magic_reflection", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "immortality", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "blow", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "scan_job", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "scan_quest", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "scan_item", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "scan_chao", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "melee_attack", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "level_cond", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "hp_cond", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_cond", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_me", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_how", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_mp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "recovery_who", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "range_attack", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "range_keep", FLColumn::BOOL, FLColumn::NOT_REQUIRED }, { "summon_prob_100", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "summon_num", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "summon_id", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "helper_freq", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "helper_range_mul", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "helper_who", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "berserk_hp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "berserk_dmg_mul", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "loot", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "loot_prob_100", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "drop_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "drop_ownership_off", FLColumn::BOOL, FLColumn::NOT_REQUIRED }, { "level_drop_penalty_off", FLColumn::BOOL, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 
 	for( const FLRow& kRow : kTable )
@@ -2203,8 +2202,8 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 			pProp->m_nRecvCondMP	= static_cast< int >( kRow.Symbol( "recovery_mp" ) );
 		if( kRow.IsSet( "recovery_who" ) )
 			pProp->m_bRecvCondWho	= static_cast< BYTE >( kRow.Symbol( "recovery_who" ) );
-		if( kRow.IsSet( "summon_prob" ) )
-			pProp->m_nSummProb	= static_cast< int >( kRow.Symbol( "summon_prob" ) );
+		if( kRow.IsSet( "summon_prob_100" ) )
+			pProp->m_nSummProb	= static_cast< int >( kRow.Symbol( "summon_prob_100" ) );
 		if( kRow.IsSet( "summon_id" ) )
 			pProp->m_nSummID	= static_cast< int >( kRow.Symbol( "summon_id" ) );
 		if( kRow.IsSet( "helper_freq" ) )
@@ -2217,8 +2216,8 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 			pProp->m_nBerserkHP	= static_cast< int >( kRow.Symbol( "berserk_hp" ) );
 		if( kRow.IsSet( "loot" ) )
 			pProp->m_nLoot	= static_cast< int >( kRow.Symbol( "loot" ) );
-		if( kRow.IsSet( "loot_prob" ) )
-			pProp->m_nLootProb	= static_cast< int >( kRow.Symbol( "loot_prob" ) );
+		if( kRow.IsSet( "loot_prob_100" ) )
+			pProp->m_nLootProb	= static_cast< int >( kRow.Symbol( "loot_prob_100" ) );
 		if( kRow.IsSet( "attack_first_range" ) && ( pProp->m_nAttackFirstRange > 100 || pProp->m_nAttackFirstRange <= 0 ) )
 			FLERROR_LOG( PROGRAM_NAME, _T( "LoadPropMoverEx::m_nAttackFirstRange exceeded:%d" ), pProp->m_nAttackFirstRange );
 
@@ -2331,7 +2330,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 
 	strFile	= "DropItem/MonsterExtraDrops.csv";
 	FLTable kDrop;
-	if( kDrop.Load( strFile.c_str(), { { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "probability", FLColumn::UINT }, { "level", FLColumn::UINT }, { "number", FLColumn::UINT }, { "number2", FLColumn::UINT, FLColumn::NOT_REQUIRED } } ) == false )
+	if( kDrop.Load( strFile.c_str(), { { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob_3b", FLColumn::UINT }, { "level", FLColumn::UINT }, { "number", FLColumn::UINT }, { "number2", FLColumn::UINT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 	for( const FLRow& kRow : kDrop )
 	{
@@ -2346,7 +2345,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 		di.dwIndex	= static_cast< DWORD >( kRow.Symbol( "item" ) );		// specific item index
 		if( di.dwIndex == 0 )
 			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: %s is not defined in defineItem.h ]" ), strFile.c_str(), (int)kRow.Index() + 1, kRow.String( "item" ).c_str() );
-		di.dwProbability	= kRow.UInt( "probability" );
+		di.dwProbability	= kRow.UInt( "prob_3b" );
 		di.dwLevel	= kRow.UInt( "level" );
 		di.dwNumber	= kRow.UInt( "number" );
 		di.dwNumber2	= kRow.UInt( "number2" );
@@ -2887,7 +2886,7 @@ void CProject::RemoveMonsterProp( char* lpszMonsterName )
 BOOL CProject::LoadDropEvent( LPCTSTR lpszFileName )
 {
 	FLTable kTable;
-	if( kTable.Load( lpszFileName, { { "item", FLColumn::SYMBOL }, { "probability", FLColumn::INT }, { "level", FLColumn::INT }, { "number", FLColumn::INT },
+	if( kTable.Load( lpszFileName, { { "item", FLColumn::SYMBOL }, { "prob_3b", FLColumn::INT }, { "level", FLColumn::INT }, { "number", FLColumn::INT },
 		{ "min_level", FLColumn::INT }, { "max_level", FLColumn::INT }, { "note", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 
@@ -2896,7 +2895,7 @@ BOOL CProject::LoadDropEvent( LPCTSTR lpszFileName )
 		DROPITEM di = { static_cast< DROPTYPE >( 0 ) };
 		di.dtType	= DROPTYPE_NORMAL;
 		di.dwIndex	= kRow.Symbol( "item" );					// specific item index
-		di.dwProbability	= kRow.Int( "probability" );
+		di.dwProbability	= kRow.Int( "prob_3b" );
 		di.dwLevel	= kRow.Int( "level" );
 		di.dwNumber	= kRow.Int( "number" );
 		const DWORD dwMinLevel	= kRow.Int( "min_level" );
@@ -3087,7 +3086,7 @@ void CGiftboxMan::Verify( void )
 BOOL CProject::LoadGiftbox( LPCTSTR lpszFileName )
 {
 	FLTable kTable;
-	if( kTable.Load( lpszFileName, { { "box", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "probability", FLColumn::UINT },
+	if( kTable.Load( lpszFileName, { { "box", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob_1m", FLColumn::UINT },
 		{ "count", FLColumn::INT }, { "flag", FLColumn::INT }, { "period", FLColumn::INT }, { "ability", FLColumn::INT }, { "note", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 
@@ -3096,7 +3095,7 @@ BOOL CProject::LoadGiftbox( LPCTSTR lpszFileName )
 	{
 		const DWORD dwGiftbox = static_cast< DWORD >( kRow.Symbol( "box" ) );
 		const DWORD dwItem = static_cast< DWORD >( kRow.Symbol( "item" ) );
-		const DWORD dwProbability = kRow.UInt( "probability" );
+		const DWORD dwProbability = kRow.UInt( "prob_1m" );
 		const int nNum = kRow.Int( "count" );
 		const BYTE nFlag = static_cast< BYTE >( kRow.Int( "flag" ) );
 		const int nSpan = kRow.Int( "period" );
@@ -3234,7 +3233,7 @@ PSETITEMAVAIL CProject::GetSetItemAvail( int nAbilityOption )
 BOOL CProject::LoadPiercingAvail( LPCTSTR lpszFileName )
 {
 	FLTable kTable;
-	if( kTable.Load( lpszFileName, { { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "dst", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "adj", FLColumn::INT } } ) == false )
+	if( kTable.Load( lpszFileName, { { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "dst", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "adj", FLColumn::INT }, { "note", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 
 	for( const FLRow& kRow : kTable )
@@ -3309,7 +3308,7 @@ BOOL CProject::LoadRandomOptItem( LPCTSTR lpszFileName )
 		randomOptItem.nId = kOption.Int( "id" );
 		FLStrcpy( randomOptItem.pszString, _countof( randomOptItem.pszString ), FindCatalogText( kOption.String( "name" ) ).c_str() );
 		randomOptItem.nLevel = kOption.Int( "level" );
-		randomOptItem.dwProbability = kOption.UInt( "probability" );
+		randomOptItem.dwProbability = kOption.UInt( "prob_3b" );
 		for( const FLTomlTable& kEffect : kOption.Tables( "effects" ) )
 		{
 			if( randomOptItem.ia.nSize >= MAX_ITEMAVAIL )
@@ -4210,7 +4209,7 @@ int CProject::GetExpUpItem( FLItemElem* pItemElem, int nOption )
 static BOOL AddCollectingItems( const char* szFile, std::vector<COLLECTING_ITEM>* ptr )
 {
 	FLTable kTable;
-	if( kTable.Load( szFile, { { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "weight", FLColumn::UINT } } ) == false )
+	if( kTable.Load( szFile, { { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob_1b", FLColumn::UINT } } ) == false )
 		return FALSE;
 
 	// the weights are summed in file order
@@ -4219,7 +4218,7 @@ static BOOL AddCollectingItems( const char* szFile, std::vector<COLLECTING_ITEM>
 	{
 		COLLECTING_ITEM item;
 		item.dwItemId	= kRow.Symbol( "item" );
-		dwTotal		+= kRow.UInt( "weight" );
+		dwTotal		+= kRow.UInt( "prob_1b" );
 		item.dwProb	= dwTotal;
 		ptr->push_back( item );
 	}
@@ -4234,8 +4233,8 @@ BOOL	CProject::LoadServerProbability()
 	{
 		FLTable kTable;
 		std::vector< int > anProbability;
-		if( kTable.Load( "ItemData/AccessoryRefineChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "probability", FLColumn::INT } } ) == false
-			|| kTable.ToSeries( "level", "probability", 0, anProbability ) == false )
+		if( kTable.Load( "ItemData/AccessoryRefineChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "prob_10k", FLColumn::INT } } ) == false
+			|| kTable.ToSeries( "level", "prob_10k", 0, anProbability ) == false )
 			bResult	= FALSE;
 		else
 		{
@@ -4249,8 +4248,8 @@ BOOL	CProject::LoadServerProbability()
 	{
 		FLTable kTable;
 		std::vector< int > anProbability;
-		if( kTable.Load( "ItemData/Collecting/EnchantChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "probability", FLColumn::INT } } ) == false
-			|| kTable.ToSeries( "level", "probability", 0, anProbability ) == false )
+		if( kTable.Load( "ItemData/Collecting/EnchantChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "prob_1k", FLColumn::INT } } ) == false
+			|| kTable.ToSeries( "level", "prob_1k", 0, anProbability ) == false )
 			bResult	= FALSE;
 		else
 		{
@@ -4303,8 +4302,8 @@ BOOL	CProject::LoadServerProbability()
 	{
 		FLTable kTable;
 		std::vector< int > anProbability;
-		if( kTable.Load( "Pet/AddLifeChance.csv", { { "plus", FLColumn::INT, FLColumn::UNIQUE }, { "probability", FLColumn::INT } } ) == false
-			|| kTable.ToSeries( "plus", "probability", 1, anProbability ) == false )
+		if( kTable.Load( "Pet/AddLifeChance.csv", { { "plus", FLColumn::INT, FLColumn::UNIQUE }, { "prob_100", FLColumn::INT } } ) == false
+			|| kTable.ToSeries( "plus", "prob_100", 1, anProbability ) == false )
 			bResult	= FALSE;
 		else
 		{

@@ -1,6 +1,6 @@
 // Items every monster of a level range drops, added to its normal drops (DropItem of the old script).
 // number -1 = not counted against the monster's maximum drop count, always -1. Lines starting with // are not read.
-item,probability,level,number,min_level,max_level,note
+item,prob_3b,level,number,min_level,max_level,note
 //
 // 
 // /*

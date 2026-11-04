@@ -129,6 +129,8 @@ for f in sorted(data_files):
         for line, row in rows:
             for col, cell in zip(header, row):
                 cell = cell.strip()
+                if col == 'note':      # free text (history of the row), not a reference
+                    continue
                 if col in NPC_COLUMNS and not TOKEN.fullmatch(cell):
                     if not re.fullmatch(r'-?\d+', cell):
                         check_npc(f'{name}:{line} {col}', cell)

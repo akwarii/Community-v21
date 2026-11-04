@@ -1,5 +1,5 @@
 // Collector: items that can be gathered, weight out of 1000000000 (the weights are summed in this order)
-item,weight
+item,prob_1b
 II_SYS_SYS_SCR_MINIWHEEL,144120000
 II_SYS_SYS_SCR_SCRAPBREEZE,98040000
 II_SYS_SYS_SCR_SCRAPRAIN,98040000
