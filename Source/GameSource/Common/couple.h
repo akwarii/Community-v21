@@ -72,8 +72,7 @@ public:
 private:
 	bool	LoadLevel();
 	bool	LoadItem();
-	bool	LoadSkillKind();
-	bool	LoadSkillLevel();
+	bool	LoadSkill();
 	void	AddItem( int nLevel, const COUPLE_ITEM & ci );
 private:
 	VE		m_vExp;

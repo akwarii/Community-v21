@@ -1,0 +1,8 @@
+# Consignment market (player shops), world server
+
+sale_hours = 168              # how long an item stays listed (168 hours = 7 days)
+default_listing_limit = 3     # items a player can list (a buff adds more)
+tax_10k = 400                 # tax on the sale price, out of 10000
+query_interval_ms = 1200      # least time between two searches of one player
+
+worlds = ["WI_WORLD_MARKET", "WI_WORLD_MADRIGAL"]   # the worlds where the market can be used

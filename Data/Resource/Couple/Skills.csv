@@ -1,0 +1,10 @@
+// Couple: buff skills. From couple level `level` on, the couple has the buff `skill` at `skill_level` (its item is skill + skill_level - 1).
+// The couple window shows the buffs in the order of their first row.
+level,skill,skill_level
+6,II_COUPLE_BUFF_POWER_01,1
+11,II_COUPLE_BUFF_POWER_01,2
+11,II_COUPLE_BUFF_BLESS_01,1
+16,II_COUPLE_BUFF_POWER_01,3
+21,II_COUPLE_BUFF_POWER_01,4
+21,II_COUPLE_BUFF_BLESS_01,2
+21,II_COUPLE_BUFF_MIRACLE_01,1

@@ -245,10 +245,10 @@ CCoupleProperty::~CCoupleProperty()
 	m_vSkills.clear();
 }
 
-// Couple/*.csv: CoupleLevel (experience per couple level), CoupleItem (items given at a level), CoupleSkillKind (buff skills), CoupleSkillLevel (their levels per couple level)
+// Couple/*.csv: Levels (experience per couple level), Items (items given at a level), Skills (the buff skills reached at a level)
 BOOL CCoupleProperty::Initialize()
 {
-	if( LoadLevel() == false || LoadItem() == false || LoadSkillKind() == false || LoadSkillLevel() == false )
+	if( LoadLevel() == false || LoadItem() == false || LoadSkill() == false )
 		return FALSE;
 
 	return TRUE;
@@ -292,52 +292,40 @@ bool CCoupleProperty::LoadItem()
 	return true;
 }
 
-bool CCoupleProperty::LoadSkillKind()
+// from couple level `level` on the couple has the buff `skill` at `skill_level` (its item is skill + skill_level - 1);
+// the buffs (m_vSkillKinds, the slots of the couple window) are in the order of their first row
+bool CCoupleProperty::LoadSkill()
 {
-	FLTable kTable;
-	if( kTable.Load( "Couple/SkillKinds.csv", { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "skill", FLColumn::SYMBOL } } ) == false )
-		return false;
-	return kTable.ToSeries( "index", "skill", 0, m_vSkillKinds );
-}
-
-// one row per couple level that changes a buff: skill_N is the level of the skill CoupleSkillKind[N]
-bool CCoupleProperty::LoadSkillLevel()
-{
-	FLASSERT( m_vSkillKinds.size() > 0 );
 	FLASSERT( m_vSkills.size() > 0 );
-	static const char* const COLUMNS[] = { "skill_0", "skill_1", "skill_2", "skill_3" };
-	if( m_vSkillKinds.size() > _countof( COLUMNS ) )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Couple/SkillLevels.csv: %d buff skills but only %d columns ]" ), (int)m_vSkillKinds.size(), (int)_countof( COLUMNS ) );
-		return false;
-	}
-
 	FLTable kTable;
-	if( kTable.Load( "Couple/SkillLevels.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "skill_0", FLColumn::INT }, { "skill_1", FLColumn::INT, FLColumn::NOT_REQUIRED },
-		{ "skill_2", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "skill_3", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false )
+	if( kTable.Load( "Couple/Skills.csv", { { "level", FLColumn::INT }, { "skill", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "skill_level", FLColumn::INT } } ) == false )
 		return false;
 
+	struct T_SKILL_ROW { int nLevel; size_t nKind; int nSkillLevel; };
+	std::vector< T_SKILL_ROW > vRows;
 	for( const FLRow& kRow : kTable )
 	{
 		const int nLevel	= kRow.Int( "level" );
 		if( nLevel < 1 || nLevel > (int)( m_vSkills.size() ) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Couple/SkillLevels.csv row %d: level %d is outside the couple levels ]" ), (int)kRow.Index() + 1, nLevel );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Couple/Skills.csv row %d: level %d is outside the couple levels ]" ), (int)kRow.Index() + 1, nLevel );
 			return false;
 		}
-		for( int i = 0; i < (int)( m_vSkillKinds.size() ); i++ )
-		{
-			const int nSkillLevel	= kRow.Int( COLUMNS[ i ] );
-			int nSkill	= 0;
-			if( nSkillLevel > 0 )
-				nSkill	= m_vSkillKinds.at( i ) + nSkillLevel - 1;
-			m_vSkills.at( nLevel-1 ).push_back( nSkill );
-		}
+		const int nSkill	= kRow.Symbol( "skill" );
+		const size_t nKind	= std::find( m_vSkillKinds.begin(), m_vSkillKinds.end(), nSkill ) - m_vSkillKinds.begin();
+		if( nKind == m_vSkillKinds.size() )
+			m_vSkillKinds.push_back( nSkill );
+		vRows.push_back( { nLevel, nKind, kRow.Int( "skill_level" ) } );
 	}
-	for( int i = 1; i <(int)( m_vSkills.size() ); i++ )
+	std::stable_sort( vRows.begin(), vRows.end(), []( const T_SKILL_ROW& a, const T_SKILL_ROW& b ) { return a.nLevel < b.nLevel; } );
+
+	for( VS& vSkills : m_vSkills )
+		vSkills.assign( m_vSkillKinds.size(), 0 );
+	for( const T_SKILL_ROW& kSkill : vRows )
 	{
-		if( m_vSkills.at( i ).empty() )
-			m_vSkills.at( i ).assign( m_vSkills.at( i-1 ).begin(), m_vSkills.at( i-1 ).end() );
+		const int nItem	= kSkill.nSkillLevel > 0 ? m_vSkillKinds.at( kSkill.nKind ) + kSkill.nSkillLevel - 1 : 0;
+		for( size_t nLevel = kSkill.nLevel; nLevel <= m_vSkills.size(); ++nLevel )
+			m_vSkills.at( nLevel - 1 ).at( kSkill.nKind )	= nItem;
 	}
 	return true;
 }
