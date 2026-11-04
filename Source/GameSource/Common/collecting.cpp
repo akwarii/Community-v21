@@ -1,6 +1,7 @@
 #include "StdAfx.h"
 #include "collecting.h"
 #include "FLTable.h"
+#include "FLToml.h"
 
 CCollectingProperty::CCollectingProperty()
 {
@@ -48,22 +49,16 @@ DWORD CCollectingProperty::GetPremiumItem( void )
 }
 #endif
 
-// ItemData/Collecting/Settings.csv (settings) and ItemData/Collecting/Cooldown.csv (seconds to wait per refine level of the collector)
+// ItemData/Collecting/Settings.toml: battery and seconds to wait per refine level of the collector
 BOOL CCollectingProperty::Load()
 {
-	FLSettings kSettings;
-	if( kSettings.Load( "ItemData/Collecting/Settings.csv" ) == false )
+	FLToml kToml;
+	if( kToml.Load( "ItemData/Collecting/Settings.toml" ) == false )
 		return FALSE;
-	m_nMaxBattery	= kSettings.Int( "nMaxBattery", m_nMaxBattery );
-	kSettings.ReportUnused();
-
-	FLTable kCooldown;
-	if( kCooldown.Load( "ItemData/Collecting/Cooldown.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "seconds", FLColumn::INT } } ) == false )
-		return FALSE;
-	if( kCooldown.ToSeries( "level", "seconds", 0, m_anCool ) == false )
-		return FALSE;
-
-	return TRUE;
+	m_nMaxBattery	= kToml.Int( "max_battery", m_nMaxBattery );
+	m_anCool		= kToml.Ints( "cooldown_seconds" );
+	kToml.ReportUnused();
+	return kToml.Ok() ? TRUE : FALSE;
 }
 
 int CCollectingProperty::GetEnchantProbability( int nAbilityOption )

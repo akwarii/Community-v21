@@ -1,0 +1,4 @@
+# Collector settings. The items found are ItemData/Collecting/Items.csv (PremiumItems.csv), the refine chances EnchantChance.csv.
+
+max_battery = 1800           # maximum battery
+cooldown_seconds = [105, 90, 75, 60, 45, 30]   # seconds to wait between two gatherings, per refine level 0, 1, ... of the collector

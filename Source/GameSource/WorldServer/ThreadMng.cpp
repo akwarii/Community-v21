@@ -186,7 +186,7 @@ BOOL CRunObject::Init( void )
 	g_dpDBClient.CalluspXXXMultiServer( g_uIdofMulti, NULL );
 	if( !CXMasEvent::GetInstance()->LoadScript() )
 	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "can't read Event/DailyEventDropSettings.csv or DailyEventDropHours.csv" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "can't read Event/DailyEventDrop.toml" ) );
 		return FALSE;
 	}
 	if( g_eLocal.GetState( EVE_SCHOOL ) )

@@ -44,34 +44,21 @@ BOOL CXMasEvent::IsTimeout( int nHour )
 
 BOOL CXMasEvent::LoadScript()
 {
-	FLSettings kSettings;
-	if( kSettings.Load( "Event/DailyEventDropSettings.csv" ) == false )
+	FLToml kToml;
+	if( kToml.Load( "Event/DailyEventDrop.toml" ) == false )
 		return FALSE;
-	const int nMax	= kSettings.Int( "DROPS_PER_DAY" );		// drop num a day
-	kSettings.ReportUnused();
-
-	FLTable kHours;
-	if( kHours.Load( "Event/DailyEventDropHours.csv", { { "hour", FLColumn::INT, FLColumn::UNIQUE }, { "weight", FLColumn::INT } } ) == false )
-		return FALSE;
-	if( kHours.Size() != 24 )
+	const int nMax	= kToml.Int( "drops_per_day" );		// drop num a day
+	const std::vector< int > an	= kToml.Ints( "hour_weights" );
+	kToml.ReportUnused();
+	if( kToml.Ok() == false || an.size() != 24 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Event/DailyEventDropHours.csv: %d rows, expected 24 ]" ), (int)kHours.Size() );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML Event/DailyEventDrop.toml: hour_weights needs 24 values (hours 0 ... 23) ]" ) );
 		return FALSE;
 	}
 
-	int an[24]	= { 0, };
 	int nTotal	= 0;
-	for( const FLRow& kRow : kHours )
-	{
-		const int nHour	= kRow.Int( "hour" );
-		if( nHour < 0 || nHour >= 24 )
-		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Event/DailyEventDropHours.csv row %d: hour %d is outside 0 ... 23 ]" ), (int)kRow.Index() + 1, nHour );
-			return FALSE;
-		}
-		an[ nHour ]	= kRow.Int( "weight" );
-		nTotal		+= an[ nHour ];
-	}
+	for( int i = 0; i < 24; i++ )
+		nTotal	+= an[i];
 	for( int i = 0; i < 24; i++ )
 		m_adwInterval[i]	= (DWORD)( (float)MIN( 60 ) / ( nMax * (float)an[i] / (float)nTotal ) );
 

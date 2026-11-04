@@ -1,0 +1,106 @@
+# Ultimate weapons. Every probability is out of 1000000.
+
+set_gem_prob_1m = 900000              # setting a gem into a weapon
+remove_gem_prob_1m = 1000000          # removing a gem
+general_to_unique_prob_1m = 20000    # turning a normal weapon into a unique one
+unique_to_ultimate_prob_1m = 20000   # turning a unique weapon into an ultimate one
+
+# Gems made from a weapon of this refine level: probability and count, for normal and for unique weapons
+[[make_gem]]
+enchant = 0
+general_prob_1m = 50000
+general_count = 1
+unique_prob_1m = 100000
+unique_count = 1
+[[make_gem]]
+enchant = 1
+general_prob_1m = 100000
+general_count = 1
+unique_prob_1m = 200000
+unique_count = 1
+[[make_gem]]
+enchant = 2
+general_prob_1m = 150000
+general_count = 1
+unique_prob_1m = 300000
+unique_count = 1
+[[make_gem]]
+enchant = 3
+general_prob_1m = 200000
+general_count = 1
+unique_prob_1m = 400000
+unique_count = 1
+[[make_gem]]
+enchant = 4
+general_prob_1m = 500000
+general_count = 1
+unique_prob_1m = 1000000
+unique_count = 1
+[[make_gem]]
+enchant = 5
+general_prob_1m = 1000000
+general_count = 1
+unique_prob_1m = 1000000
+unique_count = 2
+[[make_gem]]
+enchant = 6
+general_prob_1m = 1000000
+general_count = 2
+unique_prob_1m = 1000000
+unique_count = 4
+[[make_gem]]
+enchant = 7
+general_prob_1m = 1000000
+general_count = 3
+unique_prob_1m = 1000000
+unique_count = 6
+[[make_gem]]
+enchant = 8
+general_prob_1m = 1000000
+general_count = 5
+unique_prob_1m = 1000000
+unique_count = 10
+[[make_gem]]
+enchant = 9
+general_prob_1m = 1000000
+general_count = 10
+unique_prob_1m = 1000000
+unique_count = 20
+[[make_gem]]
+enchant = 10
+general_prob_1m = 1000000
+general_count = 20
+unique_prob_1m = 1000000
+unique_count = 40
+
+# Probability of the ultimate refine to this level
+[[enchant]]
+enchant = 1
+prob_1m = 111000
+[[enchant]]
+enchant = 2
+prob_1m = 90000
+[[enchant]]
+enchant = 3
+prob_1m = 70000
+[[enchant]]
+enchant = 4
+prob_1m = 50000
+[[enchant]]
+enchant = 5
+prob_1m = 30000
+[[enchant]]
+enchant = 6
+prob_1m = 9000
+[[enchant]]
+enchant = 7
+prob_1m = 7000
+[[enchant]]
+enchant = 8
+prob_1m = 5000
+[[enchant]]
+enchant = 9
+prob_1m = 3000
+[[enchant]]
+enchant = 10
+prob_1m = 1000

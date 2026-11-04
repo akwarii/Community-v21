@@ -616,7 +616,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadEtc();
 
 	//sun: refine effect improvement version
-	LoadPropEnchant( "ItemData/RefineLimit.csv" );
+	LoadPropEnchant( "ItemData/Refine.toml" );
 
 #ifdef __WORLDSERVER
 
@@ -636,7 +636,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 #endif // __WORLDSERVER
 
-	LoadScriptPK( "Character/PkSettings.csv" );			//sun: 8, // __S8_PK
+	LoadScriptPK( "Character/Pk.toml" );			//sun: 8, // __S8_PK
 	LoadPiercingAvail( "ItemData/PiercingCards.csv" );
 	LoadSetItem( "ItemData/ItemSets.toml" );
 	LoadRandomOptItem( "ItemData/RandomOptions.toml" );
@@ -3836,11 +3836,9 @@ JobProp* CProject::GetJobProp( int nIndex )
 //sun:9, refine effect improvement version
 BOOL CProject::LoadPropEnchant( LPCTSTR lpszFileName )
 {
-	// the file name is the limit table (NORMAL / AL / NONE); the scale factors are in RefineScale.csv next to it
-	FLSettings kLimit;
-	FLTable kScale;
-	if( kLimit.Load( lpszFileName ) == false
-		|| kScale.Load( "ItemData/RefineScale.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "normal", FLColumn::FLOAT }, { "all", FLColumn::FLOAT } } ) == false )
+	// ItemData/Refine.toml: refine glow of weapons, the lowest refine level that shows it and its size for the refine levels 1 ... 10
+	FLToml kToml;
+	if( kToml.Load( lpszFileName ) == false )
 	{
 #ifdef __CLIENT
 		MessageBox( g_Neuz.GetSafeHwnd(), "Failed to read property : Enchant", "Flyff", MB_OK );
@@ -3849,25 +3847,24 @@ BOOL CProject::LoadPropEnchant( LPCTSTR lpszFileName )
 		return FALSE;
 	}
 
-	m_nEnchantLimitLevel[0]	= kLimit.Int( "NORMAL", m_nEnchantLimitLevel[0] );
-	m_nEnchantLimitLevel[1]	= kLimit.Int( "AL", m_nEnchantLimitLevel[1] );
-	m_nEnchantLimitLevel[2]	= kLimit.Int( "NONE", m_nEnchantLimitLevel[2] );
-	kLimit.ReportUnused();
+	m_nEnchantLimitLevel[0]	= kToml.Int( "limit_normal", m_nEnchantLimitLevel[0] );
+	m_nEnchantLimitLevel[1]	= kToml.Int( "limit_all", m_nEnchantLimitLevel[1] );
+	m_nEnchantLimitLevel[2]	= kToml.Int( "limit_none", m_nEnchantLimitLevel[2] );
 
-	for( const FLRow& kRow : kScale )
+	const std::vector< float > vNormal	= kToml.Floats( "scale_normal" );
+	const std::vector< float > vAll		= kToml.Floats( "scale_all" );
+	if( vNormal.size() != 10 || vAll.size() != 10 )
 	{
-		const int nLevel	= kRow.Int( "level" );
-		if( nLevel < 0 || nLevel >= 10 )
-		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE ItemData/RefineScale.csv row %d: level %d is outside 0 ... 9 ]" ), (int)kRow.Index() + 1, nLevel );
-			return FALSE;
-		}
-		m_fEnchantLevelScal[0][nLevel]	= kRow.Float( "normal" );
-		m_fEnchantLevelScal[1][nLevel]	= kRow.Float( "all" );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML %s: scale_normal and scale_all need 10 values (refine levels 1 ... 10) ]" ), lpszFileName );
+		return FALSE;
 	}
-
-
-	return TRUE;
+	for( int nLevel = 0; nLevel < 10; ++nLevel )
+	{
+		m_fEnchantLevelScal[0][nLevel]	= vNormal[ nLevel ];
+		m_fEnchantLevelScal[1][nLevel]	= vAll[ nLevel ];
+	}
+	kToml.ReportUnused();
+	return kToml.Ok() ? TRUE : FALSE;
 }
 
 // propJob.incis loaded.
@@ -4002,22 +3999,24 @@ BOOL CProject::LoadScriptDiePenalty( LPCTSTR lpszFileName )
 //sun: 8, // __S8_PK
 BOOL CProject::LoadScriptPK( LPCTSTR lpszFileName )
 {
-	// the file name is the settings table; the penalties and the EXP table sit next to it
-	FLSettings kSettings;
+	// the file name is the settings file (Character/Pk.toml); the penalties and the EXP table sit next to it
+	FLToml kSettings;
 	if( kSettings.Load( lpszFileName ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s not loaded" ), lpszFileName );
 		return FALSE;
 	}
-	m_PKSetting.dwGeneralColor		= kSettings.UInt( "GENERAL_COLOR", m_PKSetting.dwGeneralColor );
-	m_PKSetting.dwReadyColor		= kSettings.UInt( "READY_COLOR", m_PKSetting.dwReadyColor );
-	m_PKSetting.dwChaoColor			= kSettings.UInt( "CHAO_COLOR", m_PKSetting.dwChaoColor );
-	m_PKSetting.nGeneralAttack		= kSettings.Int( "GENERAL_ATTACK_TIME", m_PKSetting.nGeneralAttack );
-	m_PKSetting.nReadyAttack		= kSettings.Int( "READY_ATTACK_TIME", m_PKSetting.nReadyAttack );
-	m_PKSetting.nLimitLevel			= kSettings.Int( "LIMITE_LEVEL", m_PKSetting.nLimitLevel );
-	m_PKSetting.nDiePropensityMin	= kSettings.Int( "DIE_PROPENSITY_MIN", m_PKSetting.nDiePropensityMin );
-	m_PKSetting.nDiePropensityMax	= kSettings.Int( "DIE_PROPENSITY_MAX", m_PKSetting.nDiePropensityMax );
+	m_PKSetting.dwGeneralColor		= kSettings.UInt( "general_color", m_PKSetting.dwGeneralColor );
+	m_PKSetting.dwReadyColor		= kSettings.UInt( "ready_color", m_PKSetting.dwReadyColor );
+	m_PKSetting.dwChaoColor			= kSettings.UInt( "chao_color", m_PKSetting.dwChaoColor );
+	m_PKSetting.nGeneralAttack		= kSettings.Int( "general_attack_time", m_PKSetting.nGeneralAttack );
+	m_PKSetting.nReadyAttack		= kSettings.Int( "ready_attack_time", m_PKSetting.nReadyAttack );
+	m_PKSetting.nLimitLevel			= kSettings.Int( "limit_level", m_PKSetting.nLimitLevel );
+	m_PKSetting.nDiePropensityMin	= kSettings.Int( "die_propensity_min", m_PKSetting.nDiePropensityMin );
+	m_PKSetting.nDiePropensityMax	= kSettings.Int( "die_propensity_max", m_PKSetting.nDiePropensityMax );
 	kSettings.ReportUnused();
+	if( kSettings.Ok() == false )
+		return FALSE;
 
 	FLTable kPropensity;
 	if( kPropensity.Load( "Character/PkPropensity.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "min", FLColumn::UINT }, { "max", FLColumn::UINT },

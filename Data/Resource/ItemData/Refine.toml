@@ -1,0 +1,8 @@
+# Refine glow of weapons (client): the lowest refine level that shows the glow, and the size of the glow for the refine levels 1 ... 10.
+
+limit_normal = 0    # normal and unique weapons
+limit_all = 0       # ultimate weapons
+limit_none = 0      # read, not used by the code
+
+scale_normal = [0.0, 0.0, 0.0, 0.0, 0.0, 0.3, 0.4, 0.5, 0.6, 0.7]
+scale_all = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.1, 1.2]

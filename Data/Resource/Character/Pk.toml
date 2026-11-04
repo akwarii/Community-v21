@@ -1,0 +1,10 @@
+# Player kill (chaos) settings. The penalties per chaos level are Character/PkPropensity.csv, the EXP needed per level Character/PkLevelExp.csv.
+
+general_color = 0xffffffff         # name colour of a normal player (0xAARRGGBB)
+ready_color = 0xffffc0cb           # name colour while ready to fight back
+chao_color = 0xffff0000            # name colour of a chaotic player
+general_attack_time = 16           # seconds
+ready_attack_time = 8              # seconds
+limit_level = 20                   # players at or below this level take no part in PK
+die_propensity_min = 300           # chaos points lost when a chaotic player dies (random in min ... max)
+die_propensity_max = 500

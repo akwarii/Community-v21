@@ -5,6 +5,7 @@
 #include "StdAfx.h"
 #include "UltimateWeapon.h"
 #include "FLTable.h"
+#include "FLToml.h"
 #ifdef __WORLDSERVER
 #include "../WorldServer/User.h"
 #endif // __WORLDSERVER
@@ -92,37 +93,31 @@ DWORD CUltimateWeapon::GetGemKind( DWORD dwLimitLevel )
 #ifdef __WORLDSERVER
 BOOL CUltimateWeapon::Load_UltimateWeapon()
 {
-	FLSettings kSettings;
-	if( kSettings.Load( "ItemData/Ultimate/Settings.csv" ) == false )
+	FLToml kToml;
+	if( kToml.Load( "ItemData/Ultimate/Settings.toml" ) == false )
 		return FALSE;
-	m_nSetGemProb		= kSettings.Int( "SET_GEM", m_nSetGemProb );
-	m_nRemoveGemProb	= kSettings.Int( "REMOVE_GEM", m_nRemoveGemProb );
-	m_nGen2UniProb		= kSettings.Int( "GENERAL2UNIQUE", m_nGen2UniProb );
-	m_nUni2UltiProb		= kSettings.Int( "UNIQUE2ULTIMATE", m_nUni2UltiProb );
-	kSettings.ReportUnused();
+	m_nSetGemProb		= kToml.Int( "set_gem_prob_1m", m_nSetGemProb );
+	m_nRemoveGemProb	= kToml.Int( "remove_gem_prob_1m", m_nRemoveGemProb );
+	m_nGen2UniProb		= kToml.Int( "general_to_unique_prob_1m", m_nGen2UniProb );
+	m_nUni2UltiProb		= kToml.Int( "unique_to_ultimate_prob_1m", m_nUni2UltiProb );
 
-	FLTable kMakeGem;
-	if( kMakeGem.Load( "ItemData/Ultimate/MakeGem.csv", { { "enchant", FLColumn::INT, FLColumn::UNIQUE }, { "generalProb", FLColumn::UINT }, { "generalNum", FLColumn::INT },
-		{ "uniqueProb", FLColumn::UINT }, { "uniqueNum", FLColumn::INT } } ) == false )
-		return FALSE;
-	for( const FLRow& kRow : kMakeGem )
+	for( const FLTomlTable& kMakeGem : kToml.Tables( "make_gem" ) )
 	{
 		__MAKEGEMPROB infoMakeGem;
-		infoMakeGem.dwGeneralProb	= kRow.UInt( "generalProb" );
-		infoMakeGem.nGeneralNum		= kRow.Int( "generalNum" );
-		infoMakeGem.dwUniqueProb	= kRow.UInt( "uniqueProb" );
-		infoMakeGem.nUniqueNum		= kRow.Int( "uniqueNum" );
-		m_mapMakeGemProb.insert( std::map<int, __MAKEGEMPROB>::value_type( kRow.Int( "enchant" ), infoMakeGem ) );
+		infoMakeGem.dwGeneralProb	= kMakeGem.UInt( "general_prob_1m" );
+		infoMakeGem.nGeneralNum		= kMakeGem.Int( "general_count" );
+		infoMakeGem.dwUniqueProb	= kMakeGem.UInt( "unique_prob_1m" );
+		infoMakeGem.nUniqueNum		= kMakeGem.Int( "unique_count" );
+		if( m_mapMakeGemProb.insert( std::map<int, __MAKEGEMPROB>::value_type( kMakeGem.Int( "enchant" ), infoMakeGem ) ).second == false )
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML ItemData/Ultimate/Settings.toml line %d make_gem.enchant: duplicate ]" ), kMakeGem.Line( "enchant" ) );
 	}
-
-	FLTable kEnchant;
-	if( kEnchant.Load( "ItemData/Ultimate/Enchant.csv", { { "enchant", FLColumn::INT, FLColumn::UNIQUE }, { "prob", FLColumn::INT } } ) == false )
-		return FALSE;
-	for( const FLRow& kRow : kEnchant )
-		m_mapUltimateProb.insert( std::map<int, int>::value_type( kRow.Int( "enchant" ), kRow.Int( "prob" ) ) );
-
-
-	return TRUE;
+	for( const FLTomlTable& kEnchant : kToml.Tables( "enchant" ) )
+	{
+		if( m_mapUltimateProb.insert( std::map<int, int>::value_type( kEnchant.Int( "enchant" ), kEnchant.Int( "prob_1m" ) ) ).second == false )
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML ItemData/Ultimate/Settings.toml line %d enchant.enchant: duplicate ]" ), kEnchant.Line( "enchant" ) );
+	}
+	kToml.ReportUnused();
+	return kToml.Ok() ? TRUE : FALSE;
 }
 
 // Ability granted when combining gems (ability)

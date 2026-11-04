@@ -1,0 +1,4 @@
+# Christmas style item event: how many items drop a day and how they are shared over the hours of the day.
+
+drops_per_day = 4200
+hour_weights = [505, 409, 324, 280, 220, 203, 202, 212, 227, 261, 302, 349, 571, 701, 764, 803, 790, 789, 754, 849, 936, 940, 919, 720]   # relative share of the drops for the hours 0 ... 23
