@@ -1,0 +1,2 @@
+﻿#b#cff0000ff- Ultimate Weapon Conversion #nb#nc
+Converts a Unique weapon with a regular refinement of +10 into an Ultimate weapon of the same grade, using 1 Shining Orichalcum and 1 gem. See the window above for the gem required for each level range. On success you get an Ultimate weapon of the same grade; on failure all items used in the conversion are destroyed. Note that if you use the cash item Scroll of Protection (Highest), the weapon is protected even if the conversion fails.

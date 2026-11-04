@@ -14,15 +14,25 @@
 
 # FLYFF V21 - NZERO
 [Bb]ins/
-[Cc]lient/
+/[Cc]lient/
 [Oo]utput/
 [Dd]ata/ResClient/
-[Dd]ata/Resource/Model/
+# Asset folders of Data/Resource are downloads (FlyffPC5 / English release packages) and are not tracked; their atlas
+# files (*.inc next to the images) belong to the art set. Tracked data in them: the music list Music/default.bgm.
+# Data/Resource/Client (window texts and help structure, translated here) is tracked.
+/Data/Resource/Icon/
+/Data/Resource/Item/
+/Data/Resource/Model/
+/Data/Resource/Music/*
+!/Data/Resource/Music/default.bgm
+/Data/Resource/SFX/
+/Data/Resource/Skill/
+/Data/Resource/Sound/
+/Data/Resource/Theme/
+/Data/Resource/Weather/
 [Dd]ata/Resource/World/**
-[Dd]ata/Resource/World/*-bkp/**
 [Dd]ata/*.exe
 [Dd]ata/*.dll
-[Dd]ata/Config/*.exe
 [Dd]ata/Program/*.exe
 [Dd]ata/Program/*.dll
 [Dd]ata/Program/Log/*.txt
@@ -320,4 +330,3 @@ compile_commands.json
 [Dd]ata/Resource/neuz.ini
 [Dd]ata/Resource/regInfo.dat
 [Dd]ata/Resource/resolution
-![Dd]ata/Resource/Text/*/Client/

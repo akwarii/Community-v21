@@ -1765,8 +1765,8 @@ void CWndSecretRoomGuildMember::OnInitialUpdate()
 	if( m_pVBHPGauge == NULL )
 		m_pApp->m_pd3dDevice->CreateVertexBuffer( sizeof( TEXTUREVERTEX2 ) * 3 * 6, D3DUSAGE_WRITEONLY | D3DUSAGE_DYNAMIC, D3DFVF_TEXTUREVERTEX2, D3DPOOL_DEFAULT, &m_pVBHPGauge, NULL );
 
-	m_texGauHPEmptyNormal.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, "GauEmptyNormal.bmp" ), 0xffff00ff, TRUE );
-	m_texGauHPFillNormal.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, "GauFillNormal.bmp" ), 0xffff00ff, TRUE );
+	m_texGauHPEmptyNormal.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "GauEmptyNormal.bmp" ), 0xffff00ff, TRUE );
+	m_texGauHPFillNormal.LoadTexture( m_pApp->m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "GauFillNormal.bmp" ), 0xffff00ff, TRUE );
 
 	if(g_WndMng.m_pWndSecretRoomGuildMemMng)
 	{

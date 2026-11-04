@@ -1,16 +1,16 @@
 key,text
-IDS_CLIENT_TIP_INC_000000,"""카메라 변환은 신버전 인터페이스는 마우스 오른쪽 버튼 클릭 후, 구버전 인터페이스는 휠 버튼 클릭 후 마우스를 움직이거나 화살표 키를 사용합니다."""
-IDS_CLIENT_TIP_INC_000001,"""스페이스바를 누르면 지상에선 점프를 할 수 있고, 비행 시엔 비행체를 움직입니다.."""
-IDS_CLIENT_TIP_INC_000002,비행은 20레벨 이상부터 직업에 관계없이 모두 가능합니다. 비행체는 각 마을의 [스테이션] NPC 로부터 구입할 수 있습니다.
-IDS_CLIENT_TIP_INC_000003,생명력(HP)가 부족하면 모션 인터페이스에서 앉기를 통해서 휴식을 취해 회복을 하세요. 시간은 오래 걸려도 돈을 절약할 수 있어요.
-IDS_CLIENT_TIP_INC_000004,"""죽게 되었을 경우 먼거리에 있고 도시로 갈 필요가 있다면 로드스타로 부활하며, 레저렉션 스킬로 부활을 받거나, 캐시 아이템 '부활의 두루마리'를 소지중이라면 죽은 자리에서 부활이 가능합니다."""
-IDS_CLIENT_TIP_INC_000005,"""음식, 리프레셔, 활력드링크와 같이 HP, MP, FP를 채워주는 아이템은 제한량이 있습니다. 자신의 최대량을 확인하고 거기에 맞는 아이템을 사용하여 효과를 최대화 하는 것이 중요합니다."""
-IDS_CLIENT_TIP_INC_000006,레벨이 15가 되면 최대한 빨리 전직퀘스트를 하셔야 해요. 15레벨에서는 경험치가 쌓이지 않기 때문이지요.
-IDS_CLIENT_TIP_INC_000007,타겟팅을 취소하려면 ESC 키를 눌러서 취소하시기 바랍니다.
-IDS_CLIENT_TIP_INC_000008,게임에서 극단은 파티를 의미합니다.
-IDS_CLIENT_TIP_INC_000009,스킬을 사용하려면 먼저 스킬창(단축키 K)를 열어 스킬을 확인 후 하단에 있는 F1~F10의 단축창에 등록하여 사용하면 됩니다. 연속으로 스킬을 쓰려면 하단 우측에 있는 액션 슬롯에 스킬을 넣은 후 타겟을 지정하여 C키를 누르면 연속으로 스킬을 사용할 수 있습니다.
-IDS_CLIENT_TIP_INC_000010,브랜디쉬 스킬을 쓰려면 ACTION SLOT에 먼저 크린히트 스킬이 있어야 합니다.
-IDS_CLIENT_TIP_INC_000011,상대방을 클릭한 후 Alt 키를 누른 상태에서 마우스 좌클릭을 누르면 나오는 메뉴에서 '따라가기' 메뉴를 선택하여 상대방을 따라갈 수 있습니다. 비행 시에는 Z 키를 누르고 스페이스 키를 누르면 타겟을 따라갑니다.
-IDS_CLIENT_TIP_INC_000012,"""ALT를 누르고 상대를 클릭하면 극단, 매신져, 따라가기 등등의 기능을 사용할 수 있습니다."""
-IDS_CLIENT_TIP_INC_000013,X키를 한번 누르면 걷기 모드로 전환되고 다시 한번 누르면 뛰기 모드로 전환됩니다.
-IDS_CLIENT_TIP_INC_000014,몬스터에게 더블클릭하거나 게임 옵션에서 자동공격 설정을 ON으로 하면 자동으로 공격합니다.
+IDS_CLIENT_TIP_INC_000000,"""To change the camera, click the right mouse button in the new interface or the wheel button in the old interface, then move the mouse or use the arrow keys."""
+IDS_CLIENT_TIP_INC_000001,"""Press the space bar to jump on the ground, or to move your vehicle while flying.."""
+IDS_CLIENT_TIP_INC_000002,You can fly from level 20 regardless of your job. You can buy a flying vehicle from the [Station] NPC in each town.
+IDS_CLIENT_TIP_INC_000003,"When your HP is low, rest by sitting in the Motion interface to recover. It takes a long time, but you save money."
+IDS_CLIENT_TIP_INC_000004,"""If you die far away and need to go to a city, resurrect at the Lodestar. If you receive a Resurrection skill or carry the cash item 'Scroll of Resurrection', you can resurrect where you died."""
+IDS_CLIENT_TIP_INC_000005,"""Items that restore HP, MP and FP, such as food, Refreshers and Vitality Drinks, have limits. It is important to check your maximum and use items that fit it to get the most effect."""
+IDS_CLIENT_TIP_INC_000006,"When you reach level 15, do the job change quest as soon as possible, because you do not gain experience at level 15."
+IDS_CLIENT_TIP_INC_000007,"To cancel targeting, press the ESC key."
+IDS_CLIENT_TIP_INC_000008,"In this game, a party means a party."
+IDS_CLIENT_TIP_INC_000009,"To use a skill, first open the Skill window (shortcut K), check the skill, and register it in the F1-F10 shortcut slots at the bottom. To use skills in succession, place the skills in the action slot at the lower right, select a target and press the C key."
+IDS_CLIENT_TIP_INC_000010,"To use the Flurry skill, the Clean Hit skill must be in the ACTION SLOT first."
+IDS_CLIENT_TIP_INC_000011,"Click another player, then hold Alt and left-click to open a menu; choose 'Follow' to follow that player. While flying, press the Z key and then the Space key to follow the target."
+IDS_CLIENT_TIP_INC_000012,"""Hold ALT and click another player to use functions such as Party, Messenger and Follow."""
+IDS_CLIENT_TIP_INC_000013,"Press the X key once to switch to walk mode, and press it again to switch to run mode."
+IDS_CLIENT_TIP_INC_000014,"Double-click a monster, or turn auto attack ON in the game options, to attack automatically."

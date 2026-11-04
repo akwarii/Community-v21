@@ -1,0 +1,2 @@
+﻿#b#cff0000ff- Gem Combination #nb#nc
+Ultimate weapons refined to +6 or higher can have gems combined into them. The gem combination success rate is 90%, and on success one of 9 kinds of abilities is granted at random. The more gems of the same kind give the same ability, the stronger that ability becomes. On failure only the gem used is destroyed. To remove a gem, double-click a Moonstone; gems are removed with a 100% chance, starting with the one combined last.

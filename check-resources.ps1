@@ -49,12 +49,15 @@ $allow = @(
     'neuz.ini', 'regInfo.dat', 'resolution', 'ToolTip.ini', 'drop.txt',   # written by the client / the servers at run time
     'config.ini', 'Letter1_USA.txt', 'EveSchoolAccount.txt', 'IPCut.ini', 'index.csv', 'dialog.csv',         # optional
     'GameGuard.strings',                                                 # client asset (Client\ is not in the repo)
-    'readme.txt'                                                         # DirectX sample helper (dxutil.cpp), not a resource
+    'readme.txt',                                                        # DirectX sample helper (dxutil.cpp), not a resource
+    # window descriptions of the Baruna / costume jewel and mix windows: in no package (MISSING_ASSETS.md), the window stays empty
+    'Client/SmeltJewelBaruna.inc', 'Client/SmeltJewelCostume.inc', 'Client/SmeltMixCostume.inc', 'Client/SmeltMixMaterial.inc',
+    'Client/SmeltRemoveJewelBaruna.inc', 'Client/SmeltRemoveJewelCostume.inc'
 )
 $dataExt = 'txt|script|csv|strings|lua|ini|toml|inc|fx|vsh|bgm|des'
 $assetExt = 'bmp|tga|dds|jpg|png|o3d|ani|chr|sfx|wav|ogg|mp3|lnd|wld|rgn|dyo'
 # folders that are downloads (git-excluded): a missing file there is an asset gap, not a broken reference
-$assetDirs = @('Icon', 'Item', 'Model', 'Music', 'SFX', 'Skill', 'Sound', 'Theme', 'Weather', 'World', 'Client')
+$assetDirs = @('Icon', 'Item', 'Model', 'Music', 'SFX', 'Skill', 'Sound', 'Theme', 'Weather', 'World')   # Client\ is tracked data
 # DIR_* resource folders, as Common\path.h defines them
 $dirs = @{}
 foreach ($m in [regex]::Matches([System.IO.File]::ReadAllText((Join-Path $Root 'Source\GameSource\Common\path.h')), '#define\s+(DIR_\w+)\s+_T\(\s*"([^"]*)"\s*\)')) {
@@ -74,6 +77,7 @@ Get-ChildItem (Join-Path $Root 'Source\GameSource') -Recurse -Include *.cpp, *.h
     $file = $_.Name
     $text = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::GetEncoding(1252))
     $text = [regex]::Replace($text, '(?m)^\s*//.*$', '')   # commented-out code
+    $text = [regex]::Replace($text, '(?s)/\*.*?\*/', '')    # and commented-out blocks
     # MakePath( DIR_X, "name" ) and MakePath( DIR_THEME, <language>, "name" ): the language is English (the only theme in use)
     $makePathRx = 'MakePath\(\s*(?:_T\(\s*)?(DIR_\w+)\s*\)?\s*,\s*(?:(g_xFlyffConfig->GetMainLanguage\(\s*\))\s*,\s*)?(?:_T\(\s*)?"([^"]+)"'
     foreach ($m in [regex]::Matches($text, $makePathRx)) {

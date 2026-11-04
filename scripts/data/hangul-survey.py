@@ -20,7 +20,10 @@ for f in subprocess.check_output(['git', '-C', repo, 'ls-files', 'Data/Resource'
     if not f.lower().endswith(('.txt', '.script', '.csv', '.strings', '.lua', '.h', '.ini', '.prj')):
         continue
     b = open(os.path.join(repo, f), 'rb').read()
-    s = b.decode('utf-8') if b.startswith(b'\xef\xbb\xbf') else b.decode('cp949', 'replace')
+    try:
+        s = b.decode('utf-8-sig')               # the catalog and new data are UTF-8, with or without a BOM
+    except UnicodeDecodeError:
+        s = b.decode('cp949', 'replace')        # old data
     n = sum(1 for line in s.split('\n') if hangul.search(line.split('//')[0]))
     if n:
         rows.append((n, f))
