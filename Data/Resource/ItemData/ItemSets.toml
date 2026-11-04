@@ -3631,36 +3631,6 @@ avail = [
 ]
 
 [[set_item]]
-id = 281
-name = "IDS_PROPITEMETC_INC_000284"  # Purple Yukata Set (Female)
-elements = [
-	{ item = "II_ARM_F_CHR_YUKATA09CAP_OPTION", part = "PARTS_HAT" },
-	{ item = "II_ARM_F_CHR_YUKATA09SUIT_OPTION", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_CHR_YUKATA09GLOVES_OPTION", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_CHR_YUKATA09SHOES_OPTION", part = "PARTS_BOOTS" },
-]
-avail = [
-	{ dst = "DST_HP_MAX_RATE", adj = 5, pieces = 4 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 5, pieces = 4 },
-]
-
-[[set_item]]
-id = 282
-name = "IDS_PROPITEMETC_INC_000285"  # Blue Yukata Set (Male)
-elements = [
-	{ item = "II_ARM_M_CHR_YUKATA10CAP_OPTION", part = "PARTS_HAT" },
-	{ item = "II_ARM_M_CHR_YUKATA10SUIT_OPTION", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_CHR_YUKATA10GLOVES_OPTION", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_CHR_YUKATA10SHOES_OPTION", part = "PARTS_BOOTS" },
-]
-avail = [
-	{ dst = "DST_HP_MAX_RATE", adj = 5, pieces = 4 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 5, pieces = 4 },
-]
-
-[[set_item]]
 id = 283
 name = "IDS_PROPITEMETC_INC_000286"  # Angel Accessory Set / Angel Accessory Set
 elements = [
@@ -4691,72 +4661,6 @@ avail = [
 ]
 
 [[set_item]]
-id = 345
-name = "IDS_PROPITEMETC_INC_000347"  # Rising Sun (F) Set / Philippines Request March Set
-elements = [
-	{ item = "II_ARM_RISINGSUN_FSUIT", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_RISINGSUN_FHELMET", part = "PARTS_HAT" },
-	{ item = "II_ARM_RISINGSUN_FGAUNTLET", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_RISINGSUN_FBOOTS", part = "PARTS_BOOTS" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 10, pieces = 4 },
-	{ dst = "DST_HP_MAX_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 5, pieces = 4 },
-	{ dst = "DST_BLOCK_MELEE", adj = 5, pieces = 4 },
-	{ dst = "DST_BLOCK_RANGE", adj = 5, pieces = 4 },
-]
-
-[[set_item]]
-id = 346
-name = "IDS_PROPITEMETC_INC_000348"  # Rising Sun (M) Set
-elements = [
-	{ item = "II_ARM_RISINGSUN_MSUIT", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_RISINGSUN_MHELMET", part = "PARTS_HAT" },
-	{ item = "II_ARM_RISINGSUN_MGAUNTLET", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_RISINGSUN_MBOOTS", part = "PARTS_BOOTS" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 10, pieces = 4 },
-	{ dst = "DST_HP_MAX_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 5, pieces = 4 },
-	{ dst = "DST_BLOCK_MELEE", adj = 5, pieces = 4 },
-	{ dst = "DST_BLOCK_RANGE", adj = 5, pieces = 4 },
-]
-
-[[set_item]]
-id = 347
-name = "IDS_PROPITEMETC_INC_000349"  # FPC (F) Set
-elements = [
-	{ item = "II_ARM_FPC_MSUIT", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_FPC_MHELMET", part = "PARTS_HAT" },
-	{ item = "II_ARM_FPC_MGAUNTLET", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_FPC_MBOOTS", part = "PARTS_BOOTS" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 10, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-]
-
-[[set_item]]
-id = 348
-name = "IDS_PROPITEMETC_INC_000350"  # FPC (M) Set
-elements = [
-	{ item = "II_ARM_FPC_FSUIT", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_FPC_FHELMET", part = "PARTS_HAT" },
-	{ item = "II_ARM_FPC_FGAUNTLET", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_FPC_FBOOTS", part = "PARTS_BOOTS" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 10, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-]
-
-[[set_item]]
 id = 349
 name = "IDS_PROPITEMETC_INC_000346"  # 2019 Valentine Set / 2019 valentain EU
 elements = [
@@ -4920,13 +4824,11 @@ elements = [
 	{ item = "II_ARM_M_MFWCWINNERGLOVE_PH30", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_M_MFWCWINNERSHOES_PH30", part = "PARTS_BOOTS" },
 	{ item = "II_ARM_M_MFWCWINNERHAT_PH30", part = "PARTS_HAT" },
-	{ item = "II_ARM_S_CLO_CLO_FWCWINNER_M_PH30", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_ATTACKSPEED_RATE", adj = 10, pieces = 4 },
 	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
 	{ dst = "DST_CRITICAL_BONUS", adj = 10, pieces = 4 },
-	{ dst = "DST_ADJDEF_RATE", adj = 5, pieces = 5 },
 ]
 
 [[set_item]]
@@ -4937,13 +4839,11 @@ elements = [
 	{ item = "II_ARM_F_FFWCWINNERGLOVE_PH30", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_F_FFWCWINNERSHOES_PH30", part = "PARTS_BOOTS" },
 	{ item = "II_ARM_F_FFWCWINNERHAT_PH30", part = "PARTS_HAT" },
-	{ item = "II_ARM_S_CLO_CLO_FWCWINNER_F_PH30", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_ATTACKSPEED_RATE", adj = 10, pieces = 4 },
 	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
 	{ dst = "DST_CRITICAL_BONUS", adj = 10, pieces = 4 },
-	{ dst = "DST_ADJDEF_RATE", adj = 5, pieces = 5 },
 ]
 
 [[set_item]]
@@ -5004,138 +4904,6 @@ avail = [
 	{ dst = "DST_ATKPOWER_RATE", adj = 3, pieces = 3 },
 	{ dst = "DST_CHR_CHANCECRITICAL", adj = 3, pieces = 3 },
 	{ dst = "DST_ADJ_HITRATE", adj = 3, pieces = 3 },
-]
-
-[[set_item]]
-id = 366
-name = "IDS_PROPITEMETC_INC_000367"
-elements = [
-	{ item = "II_ARM_M_MFWCFINAL1CLOTH_PH", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_MFWCFINAL1GLOVE_PH", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_MFWCFINAL1SHOES_PH", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_M_MFWCFINAL1HAT_PH", part = "PARTS_HAT" },
-	{ item = "II_ARM_S_CLO_CLO_FWCFINAL1_M_PH", part = "PARTS_CLOAK" },
-	{ item = "II_ARM_S_CLO_MAS_BALL03_M_PH", part = "PARTS_MASK" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 10, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_ADJDEF_RATE", adj = 10, pieces = 5 },
-	{ dst = "DST_PVP_DMG", adj = 10, pieces = 6 },
-]
-
-[[set_item]]
-id = 367
-name = "IDS_PROPITEMETC_INC_000368"
-elements = [
-	{ item = "II_ARM_F_FFWCFINAL1CLOTH_PH", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_FFWCFINAL1GLOVE_PH", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_FFWCFINAL1SHOES_PH", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_F_FFWCFINAL1HAT_PH", part = "PARTS_HAT" },
-	{ item = "II_ARM_S_CLO_CLO_FWCFINAL1_F_PH", part = "PARTS_CLOAK" },
-	{ item = "II_ARM_S_CLO_MAS_BALL03_F_PH", part = "PARTS_MASK" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 10, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_ADJDEF_RATE", adj = 10, pieces = 5 },
-	{ dst = "DST_PVP_DMG", adj = 10, pieces = 6 },
-]
-
-[[set_item]]
-id = 368
-name = "IDS_PROPITEMETC_INC_000369"
-elements = [
-	{ item = "II_ARM_M_MFWCFINAL2CLOTH_PH", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_MFWCFINAL2GLOVE_PH", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_MFWCFINAL2SHOES_PH", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_M_MFWCFINAL2HAT_PH", part = "PARTS_HAT" },
-	{ item = "II_ARM_S_CLO_CLO_FWCFINAL2_M_PH", part = "PARTS_CLOAK" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 10, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_ADJDEF_RATE", adj = 5, pieces = 5 },
-]
-
-[[set_item]]
-id = 369
-name = "IDS_PROPITEMETC_INC_000370"
-elements = [
-	{ item = "II_ARM_F_FFWCFINAL2CLOTH_PH", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_FFWCFINAL2GLOVE_PH", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_FFWCFINAL2SHOES_PH", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_F_FFWCFINAL2HAT_PH", part = "PARTS_HAT" },
-	{ item = "II_ARM_S_CLO_CLO_FWCFINAL2_F_PH", part = "PARTS_CLOAK" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 10, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_ADJDEF_RATE", adj = 5, pieces = 5 },
-]
-
-[[set_item]]
-id = 370
-name = "IDS_PROPITEMETC_INC_000371"
-elements = [
-	{ item = "II_ARM_M_MFWCFINAL3CLOTH_PH", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_MFWCFINAL3GLOVE_PH", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_MFWCFINAL3SHOES_PH", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_M_MFWCFINAL3HAT_PH", part = "PARTS_HAT" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 10, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-]
-
-[[set_item]]
-id = 371
-name = "IDS_PROPITEMETC_INC_000372"
-elements = [
-	{ item = "II_ARM_F_FFWCFINAL3CLOTH_PH", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_FFWCFINAL3GLOVE_PH", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_FFWCFINAL3SHOES_PH", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_F_FFWCFINAL3HAT_PH", part = "PARTS_HAT" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 10, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-]
-
-[[set_item]]
-id = 372
-name = "IDS_PROPITEMETC_INC_000373"
-elements = [
-	{ item = "II_ARM_M_MEMERALDCLOTH_PH", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_MEMERALDGLOVE_PH", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_MEMERALDSHOES_PH", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_M_MEMERALDHAT_PH", part = "PARTS_HAT" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 5, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 5, pieces = 4 },
-]
-
-[[set_item]]
-id = 373
-name = "IDS_PROPITEMETC_INC_000374"
-elements = [
-	{ item = "II_ARM_F_FEMERALDCLOTH_PH", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_FEMERALDGLOVE_PH", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_FEMERALDSHOES_PH", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_F_FEMERALDHAT_PH", part = "PARTS_HAT" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 5, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 5, pieces = 4 },
 ]
 
 [[set_item]]
@@ -5470,146 +5238,6 @@ avail = [
 	{ dst = "DST_EXPERIENCE", adj = 10, pieces = 3 },
 	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
 	{ dst = "DST_EXPERIENCE", adj = 5, pieces = 4 },
-]
-
-[[set_item]]
-id = 392
-name = "IDS_PROPITEMETC_INC_000393"  # Philippines August tournament
-elements = [
-	{ item = "II_ARM_M_MAZURITENOBLECLOTH_PH", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_MAZURITENOBLEGLOVE_PH", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_MAZURITENOBLESHOES_PH", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_M_MAZURITENOBLEHAT_PH", part = "PARTS_HAT" },
-	{ item = "II_ARM_S_CLO_CLO_MAZURITENOBLE_PH", part = "PARTS_CLOAK" },
-	{ item = "II_ARM_S_CLO_MAS_BALL08_M_PH", part = "PARTS_MASK" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_STAT_ALLUP", adj = 15, pieces = 4 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 15, pieces = 5 },
-	{ dst = "DST_PVP_DMG", adj = 10, pieces = 6 },
-]
-
-[[set_item]]
-id = 393
-name = "IDS_PROPITEMETC_INC_000394"
-elements = [
-	{ item = "II_ARM_F_FAZURITENOBLECLOTH_PH", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_FAZURITENOBLEGLOVE_PH", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_FAZURITENOBLESHOES_PH", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_F_FAZURITENOBLEHAT_PH", part = "PARTS_HAT" },
-	{ item = "II_ARM_S_CLO_CLO_FAZURITENOBLE_PH", part = "PARTS_CLOAK" },
-	{ item = "II_ARM_S_CLO_MAS_BALL08_F_PH", part = "PARTS_MASK" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_STAT_ALLUP", adj = 15, pieces = 4 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 15, pieces = 5 },
-	{ dst = "DST_PVP_DMG", adj = 10, pieces = 6 },
-]
-
-[[set_item]]
-id = 394
-name = "IDS_PROPITEMETC_INC_000395"
-elements = [
-	{ item = "II_ARM_M_MFWCFINAL1CLOTH_AUG", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_MFWCFINAL1GLOVE_AUG", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_MFWCFINAL1SHOES_AUG", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_M_MFWCFINAL1HAT_AUG", part = "PARTS_HAT" },
-	{ item = "II_ARM_S_CLO_CLO_FWCFINAL1_AUG_M", part = "PARTS_CLOAK" },
-	{ item = "II_ARM_S_CLO_MAS_BALL03_AUG_M", part = "PARTS_MASK" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 15, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 15, pieces = 4 },
-	{ dst = "DST_HP_MAX_RATE", adj = 15, pieces = 5 },
-	{ dst = "DST_PVP_DMG", adj = 15, pieces = 6 },
-]
-
-[[set_item]]
-id = 395
-name = "IDS_PROPITEMETC_INC_000396"
-elements = [
-	{ item = "II_ARM_F_FFWCFINAL1CLOTH_AUG", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_FFWCFINAL1GLOVE_AUG", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_FFWCFINAL1SHOES_AUG", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_F_FFWCFINAL1HAT_AUG", part = "PARTS_HAT" },
-	{ item = "II_ARM_S_CLO_CLO_FWCFINAL1_AUG_F", part = "PARTS_CLOAK" },
-	{ item = "II_ARM_S_CLO_MAS_BALL03_AUG_F", part = "PARTS_MASK" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 15, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 15, pieces = 4 },
-	{ dst = "DST_HP_MAX_RATE", adj = 15, pieces = 5 },
-	{ dst = "DST_PVP_DMG", adj = 15, pieces = 6 },
-]
-
-[[set_item]]
-id = 396
-name = "IDS_PROPITEMETC_INC_000397"
-elements = [
-	{ item = "II_ARM_M_MFWCFINAL2CLOTH_AUG", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_MFWCFINAL2GLOVE_AUG", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_MFWCFINAL2SHOES_AUG", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_M_MFWCFINAL2HAT_AUG", part = "PARTS_HAT" },
-	{ item = "II_ARM_S_CLO_CLO_FWCFINAL2_AUG_M", part = "PARTS_CLOAK" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 10, pieces = 4 },
-	{ dst = "DST_ADJDEF_RATE", adj = 10, pieces = 5 },
-]
-
-[[set_item]]
-id = 397
-name = "IDS_PROPITEMETC_INC_000398"
-elements = [
-	{ item = "II_ARM_F_FFWCFINAL2CLOTH_AUG", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_FFWCFINAL2GLOVE_AUG", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_FFWCFINAL2SHOES_AUG", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_F_FFWCFINAL2HAT_AUG", part = "PARTS_HAT" },
-	{ item = "II_ARM_S_CLO_CLO_FWCFINAL2_AUG_F", part = "PARTS_CLOAK" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 10, pieces = 4 },
-	{ dst = "DST_ADJDEF_RATE", adj = 10, pieces = 5 },
-]
-
-[[set_item]]
-id = 398
-name = "IDS_PROPITEMETC_INC_000399"
-elements = [
-	{ item = "II_ARM_M_MFWCFINAL3CLOTH_AUG", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_MFWCFINAL3GLOVE_AUG", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_MFWCFINAL3SHOES_AUG", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_M_MFWCFINAL3HAT_AUG", part = "PARTS_HAT" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 10, pieces = 4 },
-]
-
-[[set_item]]
-id = 399
-name = "IDS_PROPITEMETC_INC_000400"
-elements = [
-	{ item = "II_ARM_F_FFWCFINAL3CLOTH_AUG", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_FFWCFINAL3GLOVE_AUG", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_FFWCFINAL3SHOES_AUG", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_F_FFWCFINAL3HAT_AUG", part = "PARTS_HAT" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 10, pieces = 4 },
 ]
 
 [[set_item]]
@@ -6326,42 +5954,6 @@ avail = [
 ]
 
 [[set_item]]
-id = 445
-name = "IDS_PROPITEMETC_INC_000446"
-elements = [
-	{ item = "II_ARM_M_MOMGWARRIORCLOTH_TW", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_MOMGWARRIORGLOVE_TW", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_MOMGWARRIORSHOES_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_M_MOMGWARRIORHAT_TW", part = "PARTS_HAT" },
-	{ item = "II_ARM_S_CLO_CLO_OMGM_TW", part = "PARTS_CLOAK" },
-]
-avail = [
-	{ dst = "DST_CRITICAL_BONUS", adj = 10, pieces = 2 },
-	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 3 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 15, pieces = 5 },
-	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 5 },
-]
-
-[[set_item]]
-id = 446
-name = "IDS_PROPITEMETC_INC_000447"
-elements = [
-	{ item = "II_ARM_F_FOMGWARRIORCLOTH_TW", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_FOMGWARRIORGLOVE_TW", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_FOMGWARRIORSHOES_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_F_FOMGWARRIORHAT_TW", part = "PARTS_HAT" },
-	{ item = "II_ARM_S_CLO_CLO_OMGF_TW", part = "PARTS_CLOAK" },
-]
-avail = [
-	{ dst = "DST_CRITICAL_BONUS", adj = 10, pieces = 2 },
-	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 3 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 15, pieces = 5 },
-	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 5 },
-]
-
-[[set_item]]
 id = 447
 name = "IDS_PROPITEMETC_INC_000448"
 elements = [
@@ -6416,14 +6008,11 @@ elements = [
 	{ item = "II_ARM_M_CHR_SPY01SUIT_TW", part = "PARTS_CLOTH" },
 	{ item = "II_ARM_M_CHR_SPY01GLOVES_TW", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_M_CHR_SPY01SHOES_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_SPYCLOCK_M", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_EXPERIENCE", adj = 5, pieces = 2 },
 	{ dst = "DST_SPEED", adj = 10, pieces = 3 },
 	{ dst = "DST_STAT_ALLUP", adj = 15, pieces = 4 },
-	{ dst = "DST_EXPERIENCE", adj = 10, pieces = 5 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 5 },
 ]
 
 [[set_item]]
@@ -6434,14 +6023,11 @@ elements = [
 	{ item = "II_ARM_F_CHR_SPY01SUIT_TW", part = "PARTS_CLOTH" },
 	{ item = "II_ARM_F_CHR_SPY01GLOVES_TW", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_F_CHR_SPY01SHOES_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_SPYCLOCK_F", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_EXPERIENCE", adj = 5, pieces = 2 },
 	{ dst = "DST_SPEED", adj = 10, pieces = 3 },
 	{ dst = "DST_STAT_ALLUP", adj = 15, pieces = 4 },
-	{ dst = "DST_EXPERIENCE", adj = 10, pieces = 5 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 5 },
 ]
 
 [[set_item]]
@@ -6452,13 +6038,11 @@ elements = [
 	{ item = "II_ARM_M_CHR_DETECTIVESUIT_TW", part = "PARTS_CLOTH" },
 	{ item = "II_ARM_M_CHR_DETECTIVEGLOVES_TW", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_M_CHR_DETECTIVESHOES_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_DETECTIVECLOCK_M", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_STAT_ALLUP", adj = 15, pieces = 2 },
 	{ dst = "DST_SPEED", adj = 10, pieces = 3 },
 	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 15, pieces = 5 },
 ]
 
 [[set_item]]
@@ -6469,13 +6053,11 @@ elements = [
 	{ item = "II_ARM_F_CHR_DETECTIVESUIT_TW", part = "PARTS_CLOTH" },
 	{ item = "II_ARM_F_CHR_DETECTIVEGLOVES_TW", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_F_CHR_DETECTIVESHOES_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_DETECTIVECLOCK_F", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_STAT_ALLUP", adj = 15, pieces = 2 },
 	{ dst = "DST_SPEED", adj = 10, pieces = 3 },
 	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 15, pieces = 5 },
 ]
 
 [[set_item]]
@@ -6486,14 +6068,11 @@ elements = [
 	{ item = "II_ARM_M_CHR_CHINESE01SUIT_TW", part = "PARTS_CLOTH" },
 	{ item = "II_ARM_M_CHR_CHINESE01GLOVES_TW", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_M_CHR_CHINESE01SHOES_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_CHINESECLOCK_M", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_CRITICAL_BONUS", adj = 10, pieces = 2 },
 	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 3 },
 	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 15, pieces = 5 },
-	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 5 },
 ]
 
 [[set_item]]
@@ -6504,14 +6083,11 @@ elements = [
 	{ item = "II_ARM_F_CHR_MARTIALART01SUIT_TW", part = "PARTS_CLOTH" },
 	{ item = "II_ARM_F_CHR_MARTIALART01GLOVES_TW", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_F_CHR_MARTIALART01SHOES_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_CHINESECLOCK_F", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_CRITICAL_BONUS", adj = 10, pieces = 2 },
 	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 3 },
 	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 15, pieces = 5 },
-	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 5 },
 ]
 
 [[set_item]]
@@ -6522,17 +6098,12 @@ elements = [
 	{ item = "II_ARM_M_CHR_MARTIAL01SUIT_TW", part = "PARTS_CLOTH" },
 	{ item = "II_ARM_M_CHR_MARTIAL01GLOVES_TW", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_M_CHR_MARTIAL01SHOES_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_MARTIALCLOCK_M", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_HP_MAX_RATE", adj = 10, pieces = 2 },
 	{ dst = "DST_BLOCK_RANGE", adj = 10, pieces = 3 },
 	{ dst = "DST_BLOCK_MELEE", adj = 10, pieces = 3 },
 	{ dst = "DST_PARRY", adj = 10, pieces = 4 },
-	{ dst = "DST_HP_MAX_RATE", adj = 5, pieces = 5 },
-	{ dst = "DST_BLOCK_RANGE", adj = 10, pieces = 5 },
-	{ dst = "DST_BLOCK_MELEE", adj = 10, pieces = 5 },
-	{ dst = "DST_PARRY", adj = 10, pieces = 5 },
 ]
 
 [[set_item]]
@@ -6543,17 +6114,12 @@ elements = [
 	{ item = "II_ARM_F_CHR_MARTIAL01SUIT_TW", part = "PARTS_CLOTH" },
 	{ item = "II_ARM_F_CHR_MARTIAL01GLOVES_TW", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_F_CHR_MARTIAL01SHOES_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_MARTIALCLOCK_F", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_HP_MAX_RATE", adj = 10, pieces = 2 },
 	{ dst = "DST_BLOCK_RANGE", adj = 10, pieces = 3 },
 	{ dst = "DST_BLOCK_MELEE", adj = 10, pieces = 3 },
 	{ dst = "DST_PARRY", adj = 10, pieces = 4 },
-	{ dst = "DST_HP_MAX_RATE", adj = 5, pieces = 5 },
-	{ dst = "DST_BLOCK_RANGE", adj = 10, pieces = 5 },
-	{ dst = "DST_BLOCK_MELEE", adj = 10, pieces = 5 },
-	{ dst = "DST_PARRY", adj = 10, pieces = 5 },
 ]
 
 [[set_item]]
@@ -6819,40 +6385,6 @@ avail = [
 ]
 
 [[set_item]]
-id = 474
-name = "IDS_PROPITEMETC_INC_000475"
-elements = [
-	{ item = "II_ARM_F_CLO_MAS_WIG07BR_2020", part = "PARTS_HAT" },
-	{ item = "II_ARM_F_RUSCOST01_CLOTH_2020", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_RUSCOST01_GLOVE_2020", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_RUSCOST01_SHOES_2020", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_FAZURITENOBLE_2020", part = "PARTS_CLOAK" },
-]
-avail = [
-	{ dst = "DST_STAT_ALLUP", adj = 15, pieces = 2 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 3 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 15, pieces = 5 },
-]
-
-[[set_item]]
-id = 475
-name = "IDS_PROPITEMETC_INC_000476"
-elements = [
-	{ item = "II_ARM_M_CLO_MAS_WIG07BR_2020", part = "PARTS_HAT" },
-	{ item = "II_ARM_M_RUSCOST01_CLOTH_2020", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_RUSCOST01_GLOVE_2020", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_RUSCOST01_SHOES_2020", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_MAZURITENOBLE_2020", part = "PARTS_CLOAK" },
-]
-avail = [
-	{ dst = "DST_STAT_ALLUP", adj = 15, pieces = 2 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 3 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 4 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 15, pieces = 5 },
-]
-
-[[set_item]]
 id = 476
 name = "IDS_PROPITEMETC_INC_000477"
 elements = [
@@ -6860,14 +6392,11 @@ elements = [
 	{ item = "II_ARM_F_FDEMONKORDRES_UPPER_2020", part = "PARTS_CLOTH" },
 	{ item = "II_ARM_F_FDEMONKORDRES_HAND_2020", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_F_FDEMONKORDRES_FOOT_2020", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_FDARKPRINCE_2020", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_EXPERIENCE", adj = 5, pieces = 2 },
 	{ dst = "DST_SPEED", adj = 10, pieces = 3 },
 	{ dst = "DST_STAT_ALLUP", adj = 15, pieces = 4 },
-	{ dst = "DST_EXPERIENCE", adj = 10, pieces = 5 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 5 },
 ]
 
 [[set_item]]
@@ -6878,14 +6407,11 @@ elements = [
 	{ item = "II_ARM_M_MDEMONKORDRES_UPPER_2020", part = "PARTS_CLOTH" },
 	{ item = "II_ARM_M_MDEMONKORDRES_HAND_2020", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_M_MDEMONKORDRES_FOOT_2020", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_MDARKPRINCE_2020", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_EXPERIENCE", adj = 5, pieces = 2 },
 	{ dst = "DST_SPEED", adj = 10, pieces = 3 },
 	{ dst = "DST_STAT_ALLUP", adj = 15, pieces = 4 },
-	{ dst = "DST_EXPERIENCE", adj = 10, pieces = 5 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 5 },
 ]
 
 [[set_item]]
@@ -6896,14 +6422,11 @@ elements = [
 	{ item = "II_ARM_F_CHR_GERMAN01SUIT_2020", part = "PARTS_CLOTH" },
 	{ item = "II_ARM_F_CHR_GERMAN01GLOVES_2020", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_F_CHR_GERMAN01SHOES_2020", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_FREGAL_2020", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_CRITICAL_BONUS", adj = 10, pieces = 2 },
 	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 3 },
 	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 15, pieces = 5 },
-	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 5 },
 ]
 
 [[set_item]]
@@ -6914,14 +6437,11 @@ elements = [
 	{ item = "II_ARM_M_CHR_GERMAN01SUIT_2020", part = "PARTS_CLOTH" },
 	{ item = "II_ARM_M_CHR_GERMAN01GLOVES_2020", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_M_CHR_GERMAN01SHOES_2020", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_MREGAL_2020", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_CRITICAL_BONUS", adj = 10, pieces = 2 },
 	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 3 },
 	{ dst = "DST_SPEED", adj = 10, pieces = 4 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 15, pieces = 5 },
-	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 5 },
 ]
 
 [[set_item]]
@@ -6932,17 +6452,12 @@ elements = [
 	{ item = "II_ARM_F_CHR_MUAYTHAI01SUIT_2020", part = "PARTS_CLOTH" },
 	{ item = "II_ARM_F_CHR_MUAYTHAI01GLOVES_2020", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_F_CHR_MUAYTHAI01SHOES_2020", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_FEMERALD_2020", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_HP_MAX_RATE", adj = 10, pieces = 2 },
 	{ dst = "DST_BLOCK_RANGE", adj = 10, pieces = 3 },
 	{ dst = "DST_BLOCK_MELEE", adj = 10, pieces = 3 },
 	{ dst = "DST_PARRY", adj = 10, pieces = 4 },
-	{ dst = "DST_HP_MAX_RATE", adj = 5, pieces = 5 },
-	{ dst = "DST_BLOCK_RANGE", adj = 10, pieces = 5 },
-	{ dst = "DST_BLOCK_MELEE", adj = 10, pieces = 5 },
-	{ dst = "DST_PARRY", adj = 10, pieces = 5 },
 ]
 
 [[set_item]]
@@ -6953,17 +6468,12 @@ elements = [
 	{ item = "II_ARM_M_CHR_MUAYTHAI01SUIT_2020", part = "PARTS_CLOTH" },
 	{ item = "II_ARM_M_CHR_MUAYTHAI01GLOVES_2020", part = "PARTS_GLOVE" },
 	{ item = "II_ARM_M_CHR_MUAYTHAI01SHOES_2020", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_CLO_MEMERALD_2020", part = "PARTS_CLOAK" },
 ]
 avail = [
 	{ dst = "DST_HP_MAX_RATE", adj = 10, pieces = 2 },
 	{ dst = "DST_BLOCK_RANGE", adj = 10, pieces = 3 },
 	{ dst = "DST_BLOCK_MELEE", adj = 10, pieces = 3 },
 	{ dst = "DST_PARRY", adj = 10, pieces = 4 },
-	{ dst = "DST_HP_MAX_RATE", adj = 5, pieces = 5 },
-	{ dst = "DST_BLOCK_RANGE", adj = 10, pieces = 5 },
-	{ dst = "DST_BLOCK_MELEE", adj = 10, pieces = 5 },
-	{ dst = "DST_PARRY", adj = 10, pieces = 5 },
 ]
 
 [[set_item]]
@@ -7172,57 +6682,6 @@ avail = [
 ]
 
 [[set_item]]
-id = 493
-name = "IDS_PROPITEMETC_INC_000494"  # Taiwan Summer Feast Set
-elements = [
-	{ item = "II_GEN_JEW_RIN_CHRISTMAS_CAKE_RING_TW", part = "PARTS_RING1" },
-	{ item = "II_GEN_JEW_RIN_CHRISTMAS_CAKE_RING_TW", part = "PARTS_RING2" },
-	{ item = "II_GEN_JEW_EAR_CHRISTMAS_COOKIE_EARRING_TW", part = "PARTS_EARRING1" },
-	{ item = "II_GEN_JEW_EAR_CHRISTMAS_COOKIE_EARRING_TW", part = "PARTS_EARRING2" },
-	{ item = "II_GEN_JEW_NEC_CHRISTMAS_TURKEY_NECKLACE_TW", part = "PARTS_NECKLACE1" },
-]
-avail = [
-	{ dst = "DST_STAT_ALLUP", adj = 50, pieces = 5 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 30, pieces = 5 },
-	{ dst = "DST_SPELL_RATE", adj = 30, pieces = 5 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 20, pieces = 5 },
-]
-
-[[set_item]]
-id = 494
-name = "IDS_PROPITEMETC_INC_000495"  # Taiwan Rudolph Set
-elements = [
-	{ item = "II_ARM_M_CLO_RUDOLFHAT_TW", part = "PARTS_HAT" },
-	{ item = "II_ARM_M_CLO_RUDOLFSUIT_TW", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_CLO_RUDOLFGLOVES_TW", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_CLO_RUDOLFSHOES_TW", part = "PARTS_BOOTS" },
-]
-avail = [
-	{ dst = "DST_PVP_DMG_RATE", adj = 3, pieces = 2 },
-	{ dst = "DST_PVP_DMG_RATE", adj = 4, pieces = 3 },
-	{ dst = "DST_HP_MAX_RATE", adj = 5, pieces = 3 },
-	{ dst = "DST_PVP_DMG_RATE", adj = 3, pieces = 4 },
-	{ dst = "DST_HP_MAX_RATE", adj = 5, pieces = 4 },
-]
-
-[[set_item]]
-id = 495
-name = "IDS_PROPITEMETC_INC_000496"
-elements = [
-	{ item = "II_ARM_F_CLO_RUDOLFHAT_TW", part = "PARTS_HAT" },
-	{ item = "II_ARM_F_CLO_RUDOLFSUIT_TW", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_CLO_RUDOLFGLOVES_TW", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_CLO_RUDOLFSHOES_TW", part = "PARTS_BOOTS" },
-]
-avail = [
-	{ dst = "DST_PVP_DMG_RATE", adj = 3, pieces = 2 },
-	{ dst = "DST_PVP_DMG_RATE", adj = 4, pieces = 3 },
-	{ dst = "DST_HP_MAX_RATE", adj = 5, pieces = 3 },
-	{ dst = "DST_PVP_DMG_RATE", adj = 3, pieces = 4 },
-	{ dst = "DST_HP_MAX_RATE", adj = 5, pieces = 4 },
-]
-
-[[set_item]]
 id = 496
 name = "IDS_PROPITEMETC_INC_000497"  # 2020 Star Set / 2020 Qixi Event
 elements = [
@@ -7294,32 +6753,6 @@ avail = [
 	{ dst = "DST_CHR_CHANCECRITICAL", adj = 7, pieces = 3 },
 	{ dst = "DST_BLOCK_MELEE", adj = 7, pieces = 3 },
 	{ dst = "DST_BLOCK_RANGE", adj = 7, pieces = 3 },
-]
-
-[[set_item]]
-id = 501
-name = "IDS_PROPITEMETC_INC_000502"
-elements = [
-	{ item = "II_ARM_M_MOMGWARRIORCLOTH_2020", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_MOMGWARRIORGLOVE_2020", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_MOMGWARRIORSHOES_2020", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_M_MOMGWARRIORHAT_2020", part = "PARTS_HAT" },
-]
-avail = [
-	{ dst = "DST_STAT_ALLUP", adj = 20, pieces = 4 },
-]
-
-[[set_item]]
-id = 502
-name = "IDS_PROPITEMETC_INC_000503"
-elements = [
-	{ item = "II_ARM_F_FOMGWARRIORCLOTH_2020", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_FOMGWARRIORGLOVE_2020", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_FOMGWARRIORSHOES_2020", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_F_FOMGWARRIORHAT_2020", part = "PARTS_HAT" },
-]
-avail = [
-	{ dst = "DST_STAT_ALLUP", adj = 20, pieces = 4 },
 ]
 
 [[set_item]]
@@ -8308,21 +7741,6 @@ avail = [
 ]
 
 [[set_item]]
-id = 568
-name = "IDS_PROPITEMETC_INC_000567"  # Bora Japan Event
-elements = [
-	{ item = "II_SYS_SYS_BORA_JP_RING", part = "PARTS_RING1" },
-	{ item = "II_SYS_SYS_BORA_JP_RING", part = "PARTS_RING2" },
-	{ item = "II_SYS_SYS_BORA_JP_EARRING", part = "PARTS_EARRING1" },
-	{ item = "II_SYS_SYS_BORA_JP_EARRING", part = "PARTS_EARRING2" },
-	{ item = "II_SYS_SYS_BORA_JP_NECKLACE", part = "PARTS_NECKLACE1" },
-]
-avail = [
-	{ dst = "DST_EXPERIENCE", adj = 5, pieces = 5 },
-	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 5 },
-]
-
-[[set_item]]
 id = 569
 name = "IDS_PROPITEMETC_INC_000568"
 elements = [
@@ -8388,44 +7806,6 @@ avail = [
 	{ dst = "DST_SPEED", adj = 7, pieces = 3 },
 	{ dst = "DST_CRITICAL_BONUS", adj = 8, pieces = 4 },
 	{ dst = "DST_ADJ_HITRATE", adj = 3, pieces = 4 },
-]
-
-[[set_item]]
-id = 573
-name = "IDS_PROPITEMETC_INC_000570"
-elements = [
-	{ item = "II_ARM_M_CLO_HAT_FRONTHERO_TW", part = "PARTS_HAT" },
-	{ item = "II_ARM_M_CHR_SUIT_FRONTHERO_TW", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_CHR_GLOVES_FRONTHERO_TW", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_CHR_SHOES_FRONTHERO_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_FRONTHERO_M_TW", part = "PARTS_CLOAK" },
-	{ item = "II_ARM_S_CLO_MAS_FRONTHERO_M_TW", part = "PARTS_MASK" },
-]
-avail = [
-	{ dst = "DST_PARRY", adj = 7, pieces = 2 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 7, pieces = 3 },
-	{ dst = "DST_BLOCK_RANGE", adj = 7, pieces = 4 },
-	{ dst = "DST_BLOCK_MELEE", adj = 7, pieces = 5 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 6 },
-]
-
-[[set_item]]
-id = 574
-name = "IDS_PROPITEMETC_INC_000571"
-elements = [
-	{ item = "II_ARM_F_CLO_HAT_FRONTHERO_TW", part = "PARTS_HAT" },
-	{ item = "II_ARM_F_CHR_SUIT_FRONTHERO_TW", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_CHR_GLOVES_FRONTHERO_TW", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_CHR_SHOES_FRONTHERO_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_S_CLO_FRONTHERO_F_TW", part = "PARTS_CLOAK" },
-	{ item = "II_ARM_S_CLO_MAS_FRONTHERO_F_TW", part = "PARTS_MASK" },
-]
-avail = [
-	{ dst = "DST_PARRY", adj = 7, pieces = 2 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 7, pieces = 3 },
-	{ dst = "DST_BLOCK_RANGE", adj = 7, pieces = 4 },
-	{ dst = "DST_BLOCK_MELEE", adj = 7, pieces = 5 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 6 },
 ]
 
 [[set_item]]

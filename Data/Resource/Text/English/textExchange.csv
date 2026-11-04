@@ -9,8 +9,6 @@ TID_GAME_COLLECT_COND37,10 Aquamarine Piece : 1 Aquamarine,0xffffffff
 TID_GAME_COLLECT_COND37_FAIL,You do not have 10 Aquamarine Piece. Check your items and try again when you have enough.,0xffffffff
 TID_GAME_COLLECT_COND37_SUCCESS,"As a reward, 1 Aquamarine was added to your inventory.",0xffffffff
 TID_GAME_COLLECT_COND38,10 Amethyst Piece : 1 Amethyst,0xffffffff
-TID_MMI_12TH_ANNIVERSARY_EXCHANGE01_TEXT,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_12TH_ANNIVERSARY_EXCHANGE02_TEXT,Choose the exchange you want from the list.,0xffffffff
 TID_MMI_155_CRACKS_F_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
 TID_MMI_155_CRACKS_F_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Crackshooter Boots (F)",0xffffffff
 TID_MMI_155_CRACKS_F_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Crackshooter Gauntlets (F)",0xffffffff
@@ -199,8 +197,6 @@ TID_MMI_ANNIVERSARY04_12,1 IDS_PROPITEM_TXT_028735 : 1 Oracle,0xffffffff
 TID_MMI_ANNIVERSARY04_13,1 IDS_PROPITEM_TXT_028735 : 1 Scepter of Disorder,0xffffffff
 TID_MMI_ANNIVERSARY04_14,1 IDS_PROPITEM_TXT_028735 : 1 Roika's Stave,0xffffffff
 TID_MMI_ANNIVERSARY04_15,1 IDS_PROPITEM_TXT_028735 : 1 Tome of Obeah,0xffffffff
-TID_MMI_ARMORBOX_EXCHANGE01_TEXT,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_ARMORBOX_EXCHANGE02_TEXT,Choose the exchange you want from the list.,0xffffffff
 TID_MMI_BARUNA_CARD_EXCHANGE_02,20 Volcano Card (12%) : 1 Volcano Baruna Card 15%,0xffffffff
 TID_MMI_BARUNA_CARD_EXCHANGE_03,20 Ocean Card (12%) : 1 Ocean Baruna Card 15%,0xffffffff
 TID_MMI_BARUNA_CARD_EXCHANGE_04,20 Vacuum Card (12%) : 1 Vacuum Baruna Card 15%,0xffffffff
@@ -295,8 +291,6 @@ TID_MMI_DEXBARUNACHANGE_4,50 Enhanced Ancient Rune Piece (Zera) - DEX : 1 Unconf
 TID_MMI_DEXBARUNACHANGE_5,50 Enhanced Ancient Rune Piece (Manaz) - DEX : 1 Unconfirmed Ancient Rune (Manaz) - DEX,0xffffffff
 TID_MMI_DEXBARUNACHANGE_6,50 Enhanced Ancient Rune Piece (Aeo) - DEX : 1 Unconfirmed Ancient Rune (Aeo) - DEX,0xffffffff
 TID_MMI_DEXBARUNACHANGE_7,50 Enhanced Ancient Rune Piece (Tir) - DEX : 1 Unconfirmed Ancient Rune (Tir) - DEX,0xffffffff
-TID_MMI_DRAGONQUEEN_F_01,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_DRAGONQUEEN_M_01,Choose the exchange you want from the list.,0xffffffff
 TID_MMI_DUNGEONTICKETARMOR_02,1 Dungeon Weapon Ticket : 1 IDS_PROPITEM_TXT_028003,0xffffffff
 TID_MMI_DUNGEONTICKETARMOR_03,80 IDS_PROPITEM_TXT_028003 : 1 Bileire Helmet (M),0xffffffff
 TID_MMI_DUNGEONTICKETARMOR_04,80 IDS_PROPITEM_TXT_028003 : 1 Bileire Suit (M),0xffffffff
@@ -572,15 +566,93 @@ TID_MMI_ELITEWEAPON_PH_10,"1 Qurion Sword, 1 Lusaka's Sword, 1 Sword of Whisper,
 TID_MMI_ELITEWEAPON_PH_11,"1 Guan Yu's Shell, 1 Light Shield, 1 Battle Shield, 1 Fury Shield, 1 Heavy Shield, 1 Avalon Shield, 1 Ancient Shield, 1 Shield of Ivillnes, 1 The Doom Guard, 1 Heavens Gate, 1 Purified Yggdrasil Shield : 1 IDS_PROPITEM_TXT_028503",0xffffffff
 TID_MMI_FLOATINGSEARCH_02,20 Floating Castle Ancient Script : 1 Floating Castle Supply Box,0xffffffff
 TID_MMI_FLYCOIN_CASH_BARUNA_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_02,"1,000,000 Fly Coin : 1 Baruna Twin Blade Box (Male)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_03,"1,000,000 Fly Coin : 1 Baruna Twin Blade Box (Female)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_04,"1,000,000 Fly Coin : 1 Baruna Great Sword Box (Male)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_05,"1,000,000 Fly Coin : 1 Baruna Great Sword Box (Female)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_06,"1,000,000 Fly Coin : 1 Baruna Great Axe Box (Male)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_07,"1,000,000 Fly Coin : 1 Baruna Great Axe Box (Female)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_08,"1,000,000 Fly Coin : 1 Baruna Sword and Shield Box (Male)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_09,"1,000,000 Fly Coin : 1 Baruna Sword and Shield Box (Female)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_10,"1,000,000 Fly Coin : 1 Baruna Bow Box (Male)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_11,"1,000,000 Fly Coin : 1 Baruna Bow Box (Female)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_12,"1,000,000 Fly Coin : 1 Baruna Yoyo Box (Male)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_13,"1,000,000 Fly Coin : 1 Baruna Yoyo Box (Female)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_14,"1,000,000 Fly Coin : 1 Baruna Knuckle Box (Male)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_15,"1,000,000 Fly Coin : 1 Baruna Knuckle Box (Female)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_16,"1,000,000 Fly Coin : 1 Baruna Stick Box (Male)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_17,"1,000,000 Fly Coin : 1 Baruna Stick Box (Female)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_18,"1,000,000 Fly Coin : 1 Baruna Staff Box (Male)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_19,"1,000,000 Fly Coin : 1 Baruna Staff Box (Female)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_20,"1,000,000 Fly Coin : 1 Baruna Wand Box (Male)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_21,"1,000,000 Fly Coin : 1 Baruna Wand Box (Female)",0xffffffff
 TID_MMI_FLYCOIN_CASH_BUFF_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_BUFF_02,"1,500 Fly Coin : 1 Noble Random Box (Male)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BUFF_03,"1,500 Fly Coin : 1 Dark Prince Random Box (Male)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BUFF_04,"1,500 Fly Coin : 1 Regal Random Box (Male)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BUFF_05,"1,500 Fly Coin : 1 Emerald Random Box (Male)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BUFF_06,"1,500 Fly Coin : 1 Azurite Noble Cloak Box(M)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BUFF_07,"1,500 Fly Coin : 1 Dark Prince Cloak Box(M)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BUFF_08,"1,500 Fly Coin : 1 Regal Cloak Box(M)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BUFF_09,"1,500 Fly Coin : 1 Emerald Cloak Box(M)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BUFF_10,"1,500 Fly Coin : 1 Mask of the Wise Dragon King Random Box (M)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BUFF_11,"1,500 Fly Coin : 1 Mask of the Fierce Dragon King Random Box (M)",0xffffffff
+TID_MMI_FLYCOIN_CASH_BUFF_12,"1,500 Fly Coin : 1 Mask of the Almighty Dragon King Random Box (M)",0xffffffff
 TID_MMI_FLYCOIN_CASH_CONVENIENCE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_CONVENIENCE_02,"29,800 Fly Coin : 1 Fire Card (S) Luckybox",0xffffffff
+TID_MMI_FLYCOIN_CASH_CONVENIENCE_03,"29,800 Fly Coin : 1 Water Card (S) Luckybox",0xffffffff
+TID_MMI_FLYCOIN_CASH_CONVENIENCE_04,"29,800 Fly Coin : 1 Land Card (S) Luckybox",0xffffffff
+TID_MMI_FLYCOIN_CASH_CONVENIENCE_05,"29,800 Fly Coin : 1 Wind Card (S) Luckybox",0xffffffff
+TID_MMI_FLYCOIN_CASH_CONVENIENCE_07,"29,800 Fly Coin : 1 Volcano Card (10%) Luckybox",0xffffffff
+TID_MMI_FLYCOIN_CASH_CONVENIENCE_08,"29,800 Fly Coin : 1 Ocean Card (10%) Luckybox",0xffffffff
+TID_MMI_FLYCOIN_CASH_CONVENIENCE_09,"29,800 Fly Coin : 1 Lightning Card (10%) Luckybox",0xffffffff
+TID_MMI_FLYCOIN_CASH_CONVENIENCE_10,"29,800 Fly Coin : 1 Earthquake Card (10%) Luckybox",0xffffffff
+TID_MMI_FLYCOIN_CASH_CONVENIENCE_11,"29,800 Fly Coin : 1 Vacuum Card (10%) Luckybox",0xffffffff
 TID_MMI_FLYCOIN_CASH_COSTUME_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_COSTUME_02,"5,000 Fly Coin : 1 Steam Punk Set (M)",0xffffffff
+TID_MMI_FLYCOIN_CASH_COSTUME_03,"5,000 Fly Coin : 1 Steam Punk Set (F)",0xffffffff
+TID_MMI_FLYCOIN_CASH_COSTUME_04,"5,000 Fly Coin : 1 Armor of the Rising Sun Set (M)",0xffffffff
+TID_MMI_FLYCOIN_CASH_COSTUME_05,"5,000 Fly Coin : 1 Armor of the Rising Sun Set (F)",0xffffffff
+TID_MMI_FLYCOIN_CASH_COSTUME_06,"5,000 Fly Coin : 1 Armor of the Setting Sun Set (M)",0xffffffff
+TID_MMI_FLYCOIN_CASH_COSTUME_07,"5,000 Fly Coin : 1 Armor of the Setting Sun Set (F)",0xffffffff
+TID_MMI_FLYCOIN_CASH_COSTUME_08,"10,000 Fly Coin : 1 Azurite Noble Set Box(M)",0xffffffff
+TID_MMI_FLYCOIN_CASH_COSTUME_09,"10,000 Fly Coin : 1 Azurite Noble Set Box(F)",0xffffffff
 TID_MMI_FLYCOIN_CASH_FECOSTUME_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_FECOSTUME_02,"1,500 Fly Coin : 1 Noble Random Box (Female)",0xffffffff
+TID_MMI_FLYCOIN_CASH_FECOSTUME_03,"1,500 Fly Coin : 1 Dark Princess Random Box (Female)",0xffffffff
+TID_MMI_FLYCOIN_CASH_FECOSTUME_04,"1,500 Fly Coin : 1 Regal Random Box (Female)",0xffffffff
+TID_MMI_FLYCOIN_CASH_FECOSTUME_05,"1,500 Fly Coin : 1 Emerald Random Box (Female)",0xffffffff
+TID_MMI_FLYCOIN_CASH_FECOSTUME_06,"1,500 Fly Coin : 1 Azurite Noble Cloak Box(F)",0xffffffff
+TID_MMI_FLYCOIN_CASH_FECOSTUME_07,"1,500 Fly Coin : 1 Dark Princess Cloak Box(F)",0xffffffff
+TID_MMI_FLYCOIN_CASH_FECOSTUME_08,"1,500 Fly Coin : 1 Regal Cloak Box(F)",0xffffffff
+TID_MMI_FLYCOIN_CASH_FECOSTUME_09,"1,500 Fly Coin : 1 Emerald Cloak Box(F)",0xffffffff
+TID_MMI_FLYCOIN_CASH_FECOSTUME_10,"1,500 Fly Coin : 1 Mask of the Wise Dragon King Box (F)",0xffffffff
+TID_MMI_FLYCOIN_CASH_FECOSTUME_11,"1,500 Fly Coin : 1 Mask of the Fierce Dragon King Random Box (F)",0xffffffff
+TID_MMI_FLYCOIN_CASH_FECOSTUME_12,"1,500 Fly Coin : 1 Mask of the Almighty Dragon King Random Box (F)",0xffffffff
 TID_MMI_FLYCOIN_CASH_PARTY_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_PARTY_02,"19,800 Fly Coin : 1 Bead of Soul Leeching [PERM]",0xffffffff
+TID_MMI_FLYCOIN_CASH_PARTY_03,"29,800 Fly Coin : 1 Precious Bead of Soul Leeching [PERM]",0xffffffff
+TID_MMI_FLYCOIN_CASH_PARTY_04,"49,800 Fly Coin : 1 Sacred Bead of Soul Leeching [PERM]",0xffffffff
 TID_MMI_FLYCOIN_CASH_PET_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_PET_02,"5,000 Fly Coin : 1 Kitty",0xffffffff
+TID_MMI_FLYCOIN_CASH_PET_03,"5,000 Fly Coin : 1 Mocomochi",0xffffffff
+TID_MMI_FLYCOIN_CASH_PET_04,"7,500 Fly Coin : 1 Rudolph",0xffffffff
+TID_MMI_FLYCOIN_CASH_PET_05,"3,000 Fly Coin : 1 Pick-up Pet Upgrade",0xffffffff
+TID_MMI_FLYCOIN_CASH_PET_06,"1,000 Fly Coin : 1 Bead Slot Key",0xffffffff
 TID_MMI_FLYCOIN_CASH_PRIMIUM_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_PRIMIUM_02,"1,000 Fly Coin : 1 1 Day Dark Traseia Ticket",0xffffffff
+TID_MMI_FLYCOIN_CASH_PRIMIUM_03,800 Fly Coin : 1 1 day Traseia Ticket,0xffffffff
+TID_MMI_FLYCOIN_CASH_PRIMIUM_04,500 Fly Coin : 1 1 Day Coral Island Ticket,0xffffffff
+TID_MMI_FLYCOIN_CASH_PRIMIUM_05,400 Fly Coin : 1 1 Day Azria Ticket,0xffffffff
 TID_MMI_FLYCOIN_CASH_RIDE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_RIDE_02,"2,500 Fly Coin : 1 Galaxy Guitar",0xffffffff
+TID_MMI_FLYCOIN_CASH_RIDE_03,"5,000 Fly Coin : 1 Meteonyker's Wings",0xffffffff
+TID_MMI_FLYCOIN_CASH_RIDE_04,"5,000 Fly Coin : 1 Gray Wings of the Divine Prophet",0xffffffff
 TID_MMI_FLYCOIN_CASH_UPGRADE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_UPGRADE_02,150 Fly Coin : 1 Scroll of SProtect,0xffffffff
+TID_MMI_FLYCOIN_CASH_UPGRADE_03,150 Fly Coin : 1 Scroll of AProtect,0xffffffff
+TID_MMI_FLYCOIN_CASH_UPGRADE_04,"1,000 Fly Coin : 1 Blessing of the Goddess",0xffffffff
+TID_MMI_FLYCOIN_CASH_UPGRADE_05,650 Fly Coin : 1 Scroll of Awakening Augmentation,0xffffffff
 TID_MMI_FULLMOON_10,"25 IDS_PROPITEM_TXT_027601, 5 IDS_PROPITEM_TXT_027599 : 1 Soccerball Angel",0xffffffff
 TID_MMI_FULLMOON_11,"70 IDS_PROPITEM_TXT_027601, 5 IDS_PROPITEM_TXT_027599 : 1 Chipao Panda Set (M)",0xffffffff
 TID_MMI_FULLMOON_12,"70 IDS_PROPITEM_TXT_027601, 5 IDS_PROPITEM_TXT_027599 : 1 Chipao Panda Set (F)",0xffffffff
@@ -592,7 +664,6 @@ TID_MMI_FULLMOON_6,5 IDS_PROPITEM_TXT_027599 : 1 Red Macaron,0xffffffff
 TID_MMI_FULLMOON_7,5 IDS_PROPITEM_TXT_027599 : 1 Gold Macaron,0xffffffff
 TID_MMI_FULLMOON_8,5 IDS_PROPITEM_TXT_027599 : 1 Scroll of Selected Party,0xffffffff
 TID_MMI_FULLMOON_9,"25 IDS_PROPITEM_TXT_027601, 5 IDS_PROPITEM_TXT_027599 : 1 +6 Enchant Absolute Scroll",0xffffffff
-TID_MMI_GUILDWIN_COIN_TEXT,Choose the exchange you want from the list.,0xffffffff
 TID_MMI_GUILD_COIN_02,15 Guild Siege Coin : 70 2011 Card (N),0xffffffff
 TID_MMI_GUILD_COIN_03,15 Guild Siege Coin : 70 2011 FWC Card (N),0xffffffff
 TID_MMI_GUILD_COIN_04,5 Guild Siege Coin : 3 1 Day Unstable Flask of the Magician (N),0xffffffff
@@ -717,6 +788,8 @@ TID_MMI_LOTTOTICKET_09,20 IDS_PROPITEM_TXT_026159 : 1 Scroll of Amplification R 
 TID_MMI_LOTTOTICKET_10,40 IDS_PROPITEM_TXT_026159 : 1 Scroll of Amplification Q (1 Day),0xffffffff
 TID_MMI_LOTTOTICKET_11,30 IDS_PROPITEM_TXT_026159 : 1 Tommy Toucan,0xffffffff
 TID_MMI_LOTTOTICKET_12,35 IDS_PROPITEM_TXT_026159 : 1 Smart Owl,0xffffffff
+TID_MMI_LOTTOTICKET_13,550 IDS_PROPITEM_TXT_026159 : 1 Detective Box (Male),0xffffffff
+TID_MMI_LOTTOTICKET_14,550 IDS_PROPITEM_TXT_026159 : 1 Detective Box (Female),0xffffffff
 TID_MMI_MAPLE_TRADE_TEXT01,20 Leaf : 1 Flyff Card Box,0xffffffff
 TID_MMI_MAPLE_TRADE_TEXT02,"1,000 Leaf : 1 Green Chameleon Cap Box",0xffffffff
 TID_MMI_MAPLE_TRADE_TEXT03,"5,000 Leaf : 1 Potent Flask Box (1 day)",0xffffffff
@@ -901,8 +974,6 @@ TID_MMI_TWBOXTRADE_TEXT07,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG C
 TID_MMI_TWBOXTRADE_TEXT08,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG Coupon (Yellow), 20 OMG Coupon (Red) : 1 Amphibian Warrior Gloves (F)",0xffffffff
 TID_MMI_TWBOXTRADE_TEXT09,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG Coupon (Yellow), 20 OMG Coupon (Red) : 1 Amphibian Warrior Shoes (F)",0xffffffff
 TID_MMI_TWBOXTRADE_TEXT10,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG Coupon (Yellow), 20 OMG Coupon (Red) : 1 Amphibian Warrior Hat (F)",0xffffffff
-TID_MMI_TWNEWSERVER1_01,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_TWNEWSERVER2_01,Choose the exchange you want from the list.,0xffffffff
 TID_MMI_VEGALIGHT_02,80 IDS_PROPITEM_TXT_029035 : 1 Vega's Ring,0xffffffff
 TID_MMI_VEGALIGHT_03,80 IDS_PROPITEM_TXT_029035 : 1 Vaga's Necklace,0xffffffff
 TID_MMI_VEGALIGHT_04,80 IDS_PROPITEM_TXT_029035 : 1 Vega's Earring,0xffffffff
@@ -911,4 +982,3 @@ TID_MMI_VEGALIGHT_07,10 IDS_PROPITEM_TXT_029035 : 1 Scroll of Amplification ES (
 TID_MMI_VEGALIGHT_08,5 IDS_PROPITEM_TXT_029035 : 1 Scroll of Pet Recovery,0xffffffff
 TID_MMI_VEGALIGHT_09,5 IDS_PROPITEM_TXT_029035 : 1 Premium Battery (1 Day),0xffffffff
 TID_MMI_VEGALIGHT_10,1 IDS_PROPITEM_TXT_029035 : 1 Saucy Carbonara,0xffffffff
-TID_MMI_WEAPONBOX_EXCHANGE01_TEXT,Choose the exchange you want from the list.,0xffffffff

@@ -533,27 +533,6 @@ effects = [
 ]
 
 [[accessory]]
-item = "II_GEN_JEW_RIN_CHRISTMAS_CAKE_RING_TW"  # Taiwan Strawberry Ring
-effects = [
-	{ dst = "DST_BLOCK_RANGE", from = 2, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 6, 8, 10] },
-	{ dst = "DST_BLOCK_MELEE", from = 2, adj = [1, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 5, 6, 8, 10] },
-]
-
-[[accessory]]
-item = "II_GEN_JEW_NEC_CHRISTMAS_TURKEY_NECKLACE_TW"  # Taiwan Turkey
-effects = [
-	{ dst = "DST_ATKPOWER_RATE", from = 2, adj = [4, 5, 5, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 12, 14, 16, 18, 20] },
-	{ dst = "DST_PVP_DMG", from = 2, adj = [1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10] },
-]
-
-[[accessory]]
-item = "II_GEN_JEW_EAR_CHRISTMAS_COOKIE_EARRING_TW"  # Taiwan Cookie Earring
-effects = [
-	{ dst = "DST_STAT_ALLUP", from = 1, adj = [5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 25] },
-	{ dst = "DST_HP_MAX", from = 1, adj = [100, 200, 300, 400, 500, 600, 700, 800, 900, 1000, 1100, 1200, 1300, 1400, 1500, 1600, 1700, 1800, 2000, 3000] },
-]
-
-[[accessory]]
 item = "II_ARM_S_CLO_HAT_STATHAT01_2020"  # 2020 Qixi Event
 effects = [
 	{ dst = "DST_ADJDEF_RATE", from = 4, adj = [1, 1, 2, 2, 3, 4, 5] },
@@ -906,26 +885,6 @@ effects = [
 item = "II_ARM_F_CHR_SHOES_FAIRYROYAL_PRIN_EU"
 effects = [
 	{ dst = "DST_STR", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10] },
-]
-
-[[accessory]]
-item = "II_SYS_SYS_BORA_JP_RING"  # Purple Japan Open Accessory
-effects = [
-	{ dst = "DST_ADJDEF", from = 1, adj = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 75, 75, 75, 75, 75] },
-	{ dst = "DST_REFLECT_DAMAGE", from = 16, adj = [1, 2, 3, 4, 5] },
-]
-
-[[accessory]]
-item = "II_SYS_SYS_BORA_JP_EARRING"
-effects = [
-	{ dst = "DST_ATKPOWER", from = 1, adj = [5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55, 60, 65, 70, 75, 75, 75, 75, 75, 75] },
-	{ dst = "DST_ATKPOWER_RATE", from = 16, adj = [1, 2, 3, 4, 5] },
-]
-
-[[accessory]]
-item = "II_SYS_SYS_BORA_JP_NECKLACE"
-effects = [
-	{ dst = "DST_STAT_ALLUP", from = 1, adj = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20] },
 ]
 
 [[accessory]]

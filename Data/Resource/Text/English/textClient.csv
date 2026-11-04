@@ -3810,6 +3810,8 @@ TID_MMI_VISGROUP_DEX_LV1,Bead of the Rabbit,0xffff0000
 TID_MMI_VISGROUP_DEX_LV2,Precious Bead of the Rabbit,0xffff0000
 TID_MMI_VISGROUP_INT_LV1,Bead of the Fox,0xffff0000
 TID_MMI_VISGROUP_INT_LV2,Precious Bead of the Fox,0xffff0000
+TID_MMI_VISGROUP_GUILDPVP_LV1,Bead of Guild Battle,0xffff0000
+TID_MMI_VISGROUP_GUILDPVP_LV2,Precious Bead of Guild Battle,0xffff0000
 TID_MMI_VISGROUP_STA_LV1,Bead of the Lion,0xffff0000
 TID_MMI_VISGROUP_STA_LV2,Precious Bead of the Lion,0xffff0000
 TID_MMI_VISGROUP_DMG_LV1,Bead of Relentless Power,0xffff0000

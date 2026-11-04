@@ -9390,14 +9390,6 @@ Flags are Boolean; for the other items see the comments in define.h
 		"SysSysScrBxCom"	II_SYS_SYS_SCR_LEVLEDOWN_HIGH_130		MODELTYPE_MESH "" 0  MD_NEAR 0  0.7f 0 1 ATEX_NONE 1					
 
 		//Taiwan 18th Update Commemorative Event Items
-		"SysSysScrBxCom"	II_SYS_SYS_BX_TWN18UPDATEBX		MODELTYPE_MESH "" 0  MD_NEAR 0  0.7f 0 1 ATEX_NONE 1
-		"SysSysScrBxCom"	II_SYS_SYS_BX_TWNLEVELUP60BX		MODELTYPE_MESH "" 0  MD_NEAR 0  0.7f 0 1 ATEX_NONE 1
-		"SysSysScrBxCom"	II_SYS_SYS_BX_TWNLEVELUP70BX		MODELTYPE_MESH "" 0  MD_NEAR 0  0.7f 0 1 ATEX_NONE 1
-		"SysSysScrBxCom"	II_SYS_SYS_BX_TWNLEVELUP80BX		MODELTYPE_MESH "" 0  MD_NEAR 0  0.7f 0 1 ATEX_NONE 1
-		"SysSysScrBxCom"	II_SYS_SYS_BX_TWNLEVELUP90BX		MODELTYPE_MESH "" 0  MD_NEAR 0  0.7f 0 1 ATEX_NONE 1
-		"SysSysScrBxCom"	II_SYS_SYS_BX_TWNLEVELUP100BX		MODELTYPE_MESH "" 0  MD_NEAR 0  0.7f 0 1 ATEX_NONE 1
-		"SysSysScrBxCom"	II_SYS_SYS_BX_TWNLEVELUP110BX		MODELTYPE_MESH "" 0  MD_NEAR 0  0.7f 0 1 ATEX_NONE 1
-		"SysSysScrBxCom"	II_SYS_SYS_BX_TWNLEVELUP120BX		MODELTYPE_MESH "" 0  MD_NEAR 0  0.7f 0 1 ATEX_NONE 1
 		
 		
 		// ES Amplification QR 1 Day tradable, and Vitality Drink Refresher Hold not tradable
@@ -10653,14 +10645,6 @@ Flags are Boolean; for the other items see the comments in define.h
 		"SysSysScrBxCom"   		II_ARM_M_CHR_YUKATA11GLOVES	MODELTYPE_MESH	"mCloYukata11Hand"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 		"SysSysScrBxCom"   		II_ARM_M_CHR_YUKATA11SHOES	MODELTYPE_MESH	"mCloYukata11foot"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 	// Yukata for sale
-		"SysSysScrBxCom"   		II_ARM_F_CHR_YUKATA09CAP_OPTION	MODELTYPE_MESH	"fCloYukata09Cap"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"SysSysScrBxCom"   		II_ARM_F_CHR_YUKATA09SUIT_OPTION	MODELTYPE_MESH	"fCloYukata09Upper"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"SysSysScrBxCom"   		II_ARM_F_CHR_YUKATA09GLOVES_OPTION	MODELTYPE_MESH	"fCloYukata09Hand"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"SysSysScrBxCom"   		II_ARM_F_CHR_YUKATA09SHOES_OPTION	MODELTYPE_MESH	"fCloYukata09foot"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"SysSysScrBxCom"   		II_ARM_M_CHR_YUKATA10CAP_OPTION	MODELTYPE_MESH	"mCloYukata10Cap"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"SysSysScrBxCom"   		II_ARM_M_CHR_YUKATA10SUIT_OPTION	MODELTYPE_MESH	"mCloYukata10Upper"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"SysSysScrBxCom"   		II_ARM_M_CHR_YUKATA10GLOVES_OPTION	MODELTYPE_MESH	"mCloYukata10Hand"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"SysSysScrBxCom"   		II_ARM_M_CHR_YUKATA10SHOES_OPTION	MODELTYPE_MESH	"mCloYukata10foot"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 	// Kirin Costume
 		"SysSysScrBxCom"   		II_ARM_M_CHR_GIRAFFE01CAP	MODELTYPE_MESH	"mCloGiraffe01Cap"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 		"SysSysScrBxCom"   		II_ARM_M_CHR_GIRAFFE01SUIT	MODELTYPE_MESH	"mCloGiraffe01Upper"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -11112,22 +11096,6 @@ Flags are Boolean; for the other items see the comments in define.h
       "SysSysScrBxCom"		II_ARM_S_CLO_FWCCHAMPION_PH	MODELTYPE_MESH "mCloKoreafwc01/fCloKoreafwc01"	0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
 	//Philippines exclusive March timed items
-	"GenMatSuitbox"           II_ARM_RISINGSUN_FSUIT          MODELTYPE_MESH "fAngelSet01Upper" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_RISINGSUN_FHELMET         MODELTYPE_MESH "fAngelSet01Cap" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_RISINGSUN_FGAUNTLET       MODELTYPE_MESH "fAngelSet01Hand" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_RISINGSUN_FBOOTS          MODELTYPE_MESH "fAngelSet01Foot" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_RISINGSUN_MSUIT          MODELTYPE_MESH "mAngelSet01Upper" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_RISINGSUN_MHELMET         MODELTYPE_MESH "mAngelSet01Cap" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_RISINGSUN_MGAUNTLET       MODELTYPE_MESH "mAngelSet01Hand" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_RISINGSUN_MBOOTS          MODELTYPE_MESH "mAngelSet01Foot" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_FPC_MSUIT          MODELTYPE_MESH "mDevilsSet01Upper" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_FPC_MHELMET        MODELTYPE_MESH "mDevilsSet01Cap" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_FPC_MGAUNTLET       MODELTYPE_MESH "mDevilsSet01Hand" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_FPC_MBOOTS          MODELTYPE_MESH "mDevilsSet01Foot" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_FPC_FSUIT          MODELTYPE_MESH "fDevilsSet01Upper" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_FPC_FHELMET         MODELTYPE_MESH "fDevilsSet01Cap" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_FPC_FGAUNTLET       MODELTYPE_MESH "fDevilsSet01Hand" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"           II_ARM_FPC_FBOOTS           MODELTYPE_MESH "fDevilsSet01Foot" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 	"GenMatSuitbox"		II_ARM_S_CLO_CLO_FPC	    MODELTYPE_MESH "mCloColosseum/fCloColosseum"	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 	"GenMatSuitbox"		II_ARM_S_CLO_MAS_FPC	MODELTYPE_MESH	"mMasCatt/fMasCatt"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 	"RidRidWinFeather02"		II_RID_RID_WIN_FPC	MODELTYPE_ANIMATED_MESH "" 0 MD_FAR 0 1.0f 0 1 ATEX_NONE 1
@@ -11189,13 +11157,11 @@ Flags are Boolean; for the other items see the comments in define.h
 	"GenMatSuitbox"		II_ARM_M_MFWCWINNERGLOVE_PH30	        MODELTYPE_MESH "mFwclook04_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1			
 	"GenMatSuitbox"		II_ARM_M_MFWCWINNERSHOES_PH30	        MODELTYPE_MESH "mFwclook04_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1			
 	"GenMatSuitbox"		II_ARM_M_MFWCWINNERHAT_PH30		        MODELTYPE_MESH "mFwclook04_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1		
-	"GenMatSuitbox"		II_ARM_S_CLO_CLO_FWCWINNER_M_PH30		MODELTYPE_MESH "mClofwc04/fClofwc04" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1	
 							
 	"GenMatSuitbox"		II_ARM_F_FFWCWINNERCLOTH_PH30	        MODELTYPE_MESH "fFwclook04_upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1			
 	"GenMatSuitbox"		II_ARM_F_FFWCWINNERGLOVE_PH30	        MODELTYPE_MESH "fFwclook04_hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1			
 	"GenMatSuitbox"		II_ARM_F_FFWCWINNERSHOES_PH30	        MODELTYPE_MESH "fFwclook04_foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1			
 	"GenMatSuitbox"		II_ARM_F_FFWCWINNERHAT_PH30		        MODELTYPE_MESH "fFwclook04_cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1		
-	"GenMatSuitbox"		II_ARM_S_CLO_CLO_FWCWINNER_F_PH30		MODELTYPE_MESH "mClofwc04/fClofwc04" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1	
 							
 	"GenMatSuitbox"		II_ARM_M_MFWCWINNERCLOTH_PH15	        MODELTYPE_MESH "mFwclook04_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1			
 	"GenMatSuitbox"		II_ARM_M_MFWCWINNERGLOVE_PH15	        MODELTYPE_MESH "mFwclook04_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1			
@@ -11240,51 +11206,15 @@ Flags are Boolean; for the other items see the comments in define.h
     "GenMatSuitbox"		II_ARM_S_CLO_CLO_METEDOR2019		MODELTYPE_MESH "mCloakRedBull/fCloakRedBull"	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1      
 
 // 2019 Philippines July tournament costumes
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL1CLOTH_PH	        MODELTYPE_MESH "mFwclook01_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL1GLOVE_PH	        MODELTYPE_MESH "mFwclook01_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL1SHOES_PH	        MODELTYPE_MESH "mFwclook01_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL1HAT_PH	       		MODELTYPE_MESH "mFwclook01_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_FWCFINAL1_M_PH	MODELTYPE_MESH "mClofwc01/fClofwc01" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMatSuitbox"    II_ARM_S_CLO_MAS_BALL03_M_PH        MODELTYPE_MESH "mMasBall03/fMasBall03"        0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 		
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL1CLOTH_PH	        MODELTYPE_MESH "fFwclook01_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL1GLOVE_PH	        MODELTYPE_MESH "fFwclook01_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL1SHOES_PH	        MODELTYPE_MESH "fFwclook01_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL1HAT_PH	       		MODELTYPE_MESH "fFwclook01_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_FWCFINAL1_F_PH	MODELTYPE_MESH "mClofwc01/fClofwc01" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMatSuitbox"    II_ARM_S_CLO_MAS_BALL03_F_PH        MODELTYPE_MESH "mMasBall03/fMasBall03"        0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL2CLOTH_PH	        MODELTYPE_MESH "mFwclook02_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL2GLOVE_PH	        MODELTYPE_MESH "mFwclook02_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL2SHOES_PH	        MODELTYPE_MESH "mFwclook02_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL2HAT_PH	       		MODELTYPE_MESH "mFwclook02_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_FWCFINAL2_M_PH	MODELTYPE_MESH "mClofwc02/fClofwc02" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1		
 
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL2CLOTH_PH	        MODELTYPE_MESH "fFwclook02_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL2GLOVE_PH	        MODELTYPE_MESH "fFwclook02_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL2SHOES_PH	        MODELTYPE_MESH "fFwclook02_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL2HAT_PH	       		MODELTYPE_MESH "fFwclook02_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_FWCFINAL2_F_PH	MODELTYPE_MESH "mClofwc02/fClofwc02" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL3CLOTH_PH	        MODELTYPE_MESH "mFwclook03_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL3GLOVE_PH	        MODELTYPE_MESH "mFwclook03_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL3SHOES_PH	        MODELTYPE_MESH "mFwclook03_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL3HAT_PH	       		MODELTYPE_MESH "mFwclook03_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 		
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL3CLOTH_PH	        MODELTYPE_MESH "fFwclook03_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL3GLOVE_PH	        MODELTYPE_MESH "fFwclook03_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL3SHOES_PH	        MODELTYPE_MESH "fFwclook03_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL3HAT_PH	       		MODELTYPE_MESH "fFwclook03_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 		
-	"GenMatSuitbox"		II_ARM_M_MEMERALDCLOTH_PH	        MODELTYPE_MESH "mEmerald_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"		II_ARM_M_MEMERALDGLOVE_PH	        MODELTYPE_MESH "mEmerald_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"		II_ARM_M_MEMERALDSHOES_PH	        MODELTYPE_MESH "mEmerald_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"		II_ARM_M_MEMERALDHAT_PH	        MODELTYPE_MESH "mEmerald_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
  				
-	"GenMatSuitbox"		II_ARM_F_FEMERALDCLOTH_PH	        MODELTYPE_MESH "fEmerald_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"		II_ARM_F_FEMERALDGLOVE_PH	        MODELTYPE_MESH "fEmerald_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"		II_ARM_F_FEMERALDSHOES_PH	        MODELTYPE_MESH "fEmerald_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"		II_ARM_F_FEMERALDHAT_PH	        MODELTYPE_MESH "fEmerald_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 	
 	
 	
@@ -11410,65 +11340,27 @@ Flags are Boolean; for the other items see the comments in define.h
 		"SysSysScrBxCom"   		II_ARM_F_CHR_YETI01SHOES_S	MODELTYPE_MESH	"fCloYeti01Foot"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
 // Philippines August tournament
-	"GenMatSuitbox"		II_ARM_M_MAZURITENOBLECLOTH_PH	        MODELTYPE_MESH "mNoble_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"		II_ARM_M_MAZURITENOBLEGLOVE_PH	        MODELTYPE_MESH "mNoble_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"		II_ARM_M_MAZURITENOBLESHOES_PH	        MODELTYPE_MESH "mNoble_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"		II_ARM_M_MAZURITENOBLEHAT_PH	MODELTYPE_MESH "mNoble_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMatSuitbox"    II_ARM_S_CLO_MAS_BALL08_M_PH        MODELTYPE_MESH "mMasBall08/fMasBall08"        0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_MAZURITENOBLE_PH 	            MODELTYPE_MESH "mCloNoble/fCloNoble"		 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 		"RidRidMetonyker01"		II_RID_RID_WIN_METEONYKER01_PH	MODELTYPE_ANIMATED_MESH "" 0 MD_FAR 0 2.0f 0 1 ATEX_NONE 1
 				
-	"GenMatSuitbox"		II_ARM_F_FAZURITENOBLECLOTH_PH	        MODELTYPE_MESH "fNoble_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"		II_ARM_F_FAZURITENOBLEGLOVE_PH	        MODELTYPE_MESH "fNoble_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"		II_ARM_F_FAZURITENOBLESHOES_PH	        MODELTYPE_MESH "fNoble_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"		II_ARM_F_FAZURITENOBLEHAT_PH	MODELTYPE_MESH "fNoble_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMatSuitbox"    II_ARM_S_CLO_MAS_BALL08_F_PH        MODELTYPE_MESH "mMasBall08/fMasBall08"        0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_FAZURITENOBLE_PH 	            MODELTYPE_MESH "mCloNoble/fCloNoble"		 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
 
 
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL1CLOTH_AUG	        MODELTYPE_MESH "mFwclook01_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL1GLOVE_AUG	        MODELTYPE_MESH "mFwclook01_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL1SHOES_AUG	        MODELTYPE_MESH "mFwclook01_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL1HAT_AUG	       		MODELTYPE_MESH "mFwclook01_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_FWCFINAL1_AUG_M	MODELTYPE_MESH "mClofwc01/fClofwc01" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMatSuitbox"    II_ARM_S_CLO_MAS_BALL03_AUG_M        MODELTYPE_MESH "mMasBall03/fMasBall03"        0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
 
 		
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL1CLOTH_AUG	        MODELTYPE_MESH "fFwclook01_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL1GLOVE_AUG	        MODELTYPE_MESH "fFwclook01_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL1SHOES_AUG	        MODELTYPE_MESH "fFwclook01_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL1HAT_AUG	       		MODELTYPE_MESH "fFwclook01_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_FWCFINAL1_AUG_F	MODELTYPE_MESH "mClofwc01/fClofwc01" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "GenMatSuitbox"    II_ARM_S_CLO_MAS_BALL03_AUG_F        MODELTYPE_MESH "mMasBall03/fMasBall03"        0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
 
 
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL2CLOTH_AUG	        MODELTYPE_MESH "mFwclook02_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL2GLOVE_AUG	        MODELTYPE_MESH "mFwclook02_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL2SHOES_AUG	        MODELTYPE_MESH "mFwclook02_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL2HAT_AUG	       		MODELTYPE_MESH "mFwclook02_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_FWCFINAL2_AUG_M	MODELTYPE_MESH "mClofwc02/fClofwc02" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
 
 		
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL2CLOTH_AUG	        MODELTYPE_MESH "fFwclook02_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL2GLOVE_AUG	        MODELTYPE_MESH "fFwclook02_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL2SHOES_AUG	        MODELTYPE_MESH "fFwclook02_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL2HAT_AUG	       		MODELTYPE_MESH "fFwclook02_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_FWCFINAL2_AUG_F	MODELTYPE_MESH "mClofwc02/fClofwc02" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
 
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL3CLOTH_AUG	        MODELTYPE_MESH "mFwclook03_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL3GLOVE_AUG	        MODELTYPE_MESH "mFwclook03_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL3SHOES_AUG	        MODELTYPE_MESH "mFwclook03_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MFWCFINAL3HAT_AUG	       		MODELTYPE_MESH "mFwclook03_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 		
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL3CLOTH_AUG	        MODELTYPE_MESH "fFwclook03_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL3GLOVE_AUG        MODELTYPE_MESH "fFwclook03_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL3SHOES_AUG	        MODELTYPE_MESH "fFwclook03_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FFWCFINAL3HAT_AUG	       		MODELTYPE_MESH "fFwclook03_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
 
 		"GenMatSuitbox"		II_ARM_M_MFWCWINNERCLOTH_AUG	        MODELTYPE_MESH "mFwclook04_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -11848,16 +11740,6 @@ Flags are Boolean; for the other items see the comments in define.h
 		"GenMatSuitbox"		II_ARM_F_FDEMONKORDRES_FOOT_PH_2	        MODELTYPE_MESH "fDemonKorDresSet_Foot"	0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
 // Taiwan new server costumes
-    	"GenMatSuitbox"		II_ARM_M_MOMGWARRIORCLOTH_TW	        MODELTYPE_MESH "mOMGWarrior_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MOMGWARRIORGLOVE_TW	        MODELTYPE_MESH "mOMGWarrior_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MOMGWARRIORSHOES_TW	        MODELTYPE_MESH "mOMGWarrior_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MOMGWARRIORHAT_TW		        MODELTYPE_MESH "mBlueChameleon_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-    "SysSysScrBxCom"         	  II_ARM_S_CLO_CLO_OMGM_TW				MODELTYPE_MESH "mcloAnniversary4omg3/fcloAnniversary4omg3" 				 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1		 
-		"GenMatSuitbox"		II_ARM_F_FOMGWARRIORCLOTH_TW	        MODELTYPE_MESH "fOMGWarrior_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FOMGWARRIORGLOVE_TW	        MODELTYPE_MESH "fOMGWarrior_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FOMGWARRIORSHOES_TW	        MODELTYPE_MESH "fOMGWarrior_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FOMGWARRIORHAT_TW		        MODELTYPE_MESH "fRedChameleon_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-    "SysSysScrBxCom"         	  II_ARM_S_CLO_CLO_OMGF_TW				MODELTYPE_MESH "mcloAnniversary4omg3/fcloAnniversary4omg3" 				 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1	
 
   "SysSysScrBxCom"        	II_ARM_F_CHR_POLICE01HAT_TW	MODELTYPE_MESH "fCloPolice01Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
   "SysSysScrBxCom"        	II_ARM_F_CHR_POLICE01SUIT_TW	MODELTYPE_MESH "fCloPolice01Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -12047,14 +11929,6 @@ Flags are Boolean; for the other items see the comments in define.h
   "SysSysScrBxCom"   		II_ARM_F_CHR_MARTIAL01GLOVES_TW	MODELTYPE_MESH	"fCloMartial01Hand"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
   "SysSysScrBxCom"   		II_ARM_F_CHR_MARTIAL01SHOES_TW	MODELTYPE_MESH	"fCloMartial01Foot"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
-		"GenMatSuitbox"   II_ARM_S_CLO_CLO_SPYCLOCK_M	MODELTYPE_MESH "mCloBatik" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"   II_ARM_S_CLO_CLO_SPYCLOCK_F	MODELTYPE_MESH "fCloBatik" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"   II_ARM_S_CLO_CLO_DETECTIVECLOCK_M	MODELTYPE_MESH "mCloBatik" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"   II_ARM_S_CLO_CLO_DETECTIVECLOCK_F	MODELTYPE_MESH "fCloBatik" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"   II_ARM_S_CLO_CLO_CHINESECLOCK_M	MODELTYPE_MESH "mCloBatik" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"   II_ARM_S_CLO_CLO_CHINESECLOCK_F	MODELTYPE_MESH "fCloBatik" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"   II_ARM_S_CLO_CLO_MARTIALCLOCK_M	MODELTYPE_MESH "mCloBatik" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"   II_ARM_S_CLO_CLO_MARTIALCLOCK_F	MODELTYPE_MESH "fCloBatik" 	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
 // 2020 Thailand April costumes
     "SysSysScrBxCom"		II_ARM_M_MOTERBIKEMSUIT_TH_20           MODELTYPE_MESH "mMotorbikeset01Upper"	0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -12186,12 +12060,6 @@ Flags are Boolean; for the other items see the comments in define.h
 		"GenMatSuitbox"		II_ARM_M_MDEMONKORDRES_HAND_2020	        MODELTYPE_MESH "mDemonKorDresSet_Hand"	0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 		"GenMatSuitbox"		II_ARM_M_MDEMONKORDRES_FOOT_2020	        MODELTYPE_MESH "mDemonKorDresSet_Foot"	0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
-	"SysSysScrBxCom"		II_ARM_M_RUSCOST01_CLOTH_2020       MODELTYPE_MESH "mRusCost01_Upper"		0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"		II_ARM_M_RUSCOST01_GLOVE_2020       MODELTYPE_MESH "mRusCost01_Hand"		0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"		II_ARM_M_RUSCOST01_SHOES_2020       MODELTYPE_MESH "mRusCost01_Foot"		0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"		II_ARM_F_RUSCOST01_CLOTH_2020       MODELTYPE_MESH "fRusCost01_Upper"		0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"		II_ARM_F_RUSCOST01_GLOVE_2020       MODELTYPE_MESH "fRusCost01_Hand"		0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"		II_ARM_F_RUSCOST01_SHOES_2020       MODELTYPE_MESH "fRusCost01_Foot"		0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
   "SysSysScrBxCom"   		II_ARM_M_CHR_MUAYTHAI01SUIT_2020	MODELTYPE_MESH	"mCloMuaythai01Upper"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
   "SysSysScrBxCom"   		II_ARM_M_CHR_MUAYTHAI01GLOVES_2020	MODELTYPE_MESH	"mCloMuaythai01Hand"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -12207,14 +12075,6 @@ Flags are Boolean; for the other items see the comments in define.h
   "SysSysScrBxCom"   		II_ARM_F_CHR_GERMAN01GLOVES_2020	MODELTYPE_MESH	"fCloGerman01Hand"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
   "SysSysScrBxCom"   		II_ARM_F_CHR_GERMAN01SHOES_2020	MODELTYPE_MESH	"fCloGerman01Foot"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_MAZURITENOBLE_2020 	            MODELTYPE_MESH "mCloNoble/fCloNoble"		 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_MDARKPRINCE_2020 	            MODELTYPE_MESH "mCloDarkP/fCloDarkP"		 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_MREGAL_2020 	            MODELTYPE_MESH "mCloRegal/fCloRegal"		 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_MEMERALD_2020 	            MODELTYPE_MESH "mCloEmerald/fCloEmerald"		 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_FAZURITENOBLE_2020 	            MODELTYPE_MESH "mCloNoble/fCloNoble"		 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_FDARKPRINCE_2020 	            MODELTYPE_MESH "mCloDarkP/fCloDarkP"		 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_FREGAL_2020 	            MODELTYPE_MESH "mCloRegal/fCloRegal"		 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"    II_ARM_S_CLO_CLO_FEMERALD_2020 	            MODELTYPE_MESH "mCloEmerald/fCloEmerald"		 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
 // Meteonyker costume
 "SysSysScrBxCom"		II_ARM_M_METEONIKER_UPPER_01	MODELTYPE_MESH		"mCloMeteonyker_Upper"			0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -12406,14 +12266,6 @@ Flags are Boolean; for the other items see the comments in define.h
   "SysSysScrBxCom"    II_ARM_F_CLO_MAS_WIG10G_20TW          MODELTYPE_MESH "fCloWig10G" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1 
   "SysSysScrBxCom"    II_ARM_F_CLO_MAS_WIG10V_20TW          MODELTYPE_MESH "fCloWig10V" 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1 
 
-		"SysSysScrBxCom"		II_ARM_M_CLO_RUDOLFHAT_TW	MODELTYPE_MESH	"mCloWhiteRudolphHat"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-		"SysSysScrBxCom"		II_ARM_M_CLO_RUDOLFSUIT_TW	MODELTYPE_MESH	"mCloWhiteRudolphSuit"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-		"SysSysScrBxCom"		II_ARM_M_CLO_RUDOLFGLOVES_TW	MODELTYPE_MESH	"mCloWhiteRudolphGloves"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-		"SysSysScrBxCom"		II_ARM_M_CLO_RUDOLFSHOES_TW	MODELTYPE_MESH	"mCloWhiteRudolphShoes"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-		"SysSysScrBxCom"		II_ARM_F_CLO_RUDOLFHAT_TW	MODELTYPE_MESH	"fCloWhiteRudolphHat"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-		"SysSysScrBxCom"		II_ARM_F_CLO_RUDOLFSUIT_TW	MODELTYPE_MESH	"fCloWhiteRudolphSuit"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-		"SysSysScrBxCom"		II_ARM_F_CLO_RUDOLFGLOVES_TW	MODELTYPE_MESH	"fCloWhiteRudolphGloves"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
-		"SysSysScrBxCom"		II_ARM_F_CLO_RUDOLFSHOES_TW	MODELTYPE_MESH	"fCloWhiteRudolphShoes"	0	MD_NEAR	0	1.0f	0	1	ATEX_NONE	1
 
     "GenMatSuitbox"    II_ARM_S_CLO_CLO_MOUSE_TW		    MODELTYPE_MESH "mCloakMouse/fCloakMouse"			 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1		
     "GenMatSuitbox"    II_ARM_S_CLO_CLO_COW_TW		    MODELTYPE_MESH "mCloakCow/fCloakCow"			 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1	
@@ -12485,16 +12337,6 @@ Flags are Boolean; for the other items see the comments in define.h
     "SysSysEveBalloon_TWN"	II_SYS_SYS_EVE_BALLOON_TWN_06	MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "SysSysEveBalloon_TWN"	II_SYS_SYS_EVE_BALLOON_TWN_07	MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
     "SysSysEveBalloon_TWN"	II_SYS_SYS_EVE_BALLOON_TWN_08	MODELTYPE_MESH "" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-    "SysSysScrBxCom"         	  II_ARM_S_CLO_CLO_OMGF_TW_2020				MODELTYPE_MESH "mcloAnniversary4omg3/fcloAnniversary4omg3" 				 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1	
-    "SysSysScrBxCom"         	  II_ARM_S_CLO_CLO_OMGM_TW_2020				MODELTYPE_MESH "mcloAnniversary4omg3/fcloAnniversary4omg3" 				 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1		 
-    	"GenMatSuitbox"		II_ARM_M_MOMGWARRIORCLOTH_2020        MODELTYPE_MESH "mOMGWarrior_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MOMGWARRIORGLOVE_2020	        MODELTYPE_MESH "mOMGWarrior_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MOMGWARRIORSHOES_2020	        MODELTYPE_MESH "mOMGWarrior_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_M_MOMGWARRIORHAT_2020		        MODELTYPE_MESH "mBlueChameleon_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FOMGWARRIORCLOTH_2020	        MODELTYPE_MESH "fOMGWarrior_Upper" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FOMGWARRIORGLOVE_2020	        MODELTYPE_MESH "fOMGWarrior_Hand" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FOMGWARRIORSHOES_2020	        MODELTYPE_MESH "fOMGWarrior_Foot" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-		"GenMatSuitbox"		II_ARM_F_FOMGWARRIORHAT_2020		        MODELTYPE_MESH "fRedChameleon_Cap" 0  MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
      "GenMatSuitbox"    II_ARM_S_CLO_MAS_MASKENDBLACK_2020			MODELTYPE_MESH "mMaskEndBlack/fMaskEndBlack"    0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
      "GenMatSuitbox"    II_ARM_S_CLO_MAS_MASKENDRED_2020				MODELTYPE_MESH "mMaskEndRed/fMaskEndRed"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
@@ -13239,18 +13081,6 @@ Flags are Boolean; for the other items see the comments in define.h
 
 // Taiwan OBT related items
 		"GenMatSuitbox"		II_ARM_S_CLO_MAS_NEWGOGLE_TW		MODELTYPE_MESH	"mMasGogle/fMasGogle"		0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"   		II_ARM_M_CLO_HAT_FRONTHERO_TW	MODELTYPE_MESH	"mCloFrontliner_Cap"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"   		II_ARM_M_CHR_SUIT_FRONTHERO_TW	MODELTYPE_MESH	"mCloFrontliner_Upper"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"   		II_ARM_M_CHR_GLOVES_FRONTHERO_TW	MODELTYPE_MESH	"mCloFrontliner_Hand"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"   		II_ARM_M_CHR_SHOES_FRONTHERO_TW	MODELTYPE_MESH	"mCloFrontliner_Foot"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"   		II_ARM_S_CLO_MAS_FRONTHERO_M_TW	MODELTYPE_MESH	"mCloFrontliner_Mask"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"		II_ARM_S_CLO_FRONTHERO_M_TW	MODELTYPE_MESH 	"mCloakFrontliner"	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"   		II_ARM_F_CLO_HAT_FRONTHERO_TW	MODELTYPE_MESH	"fCloFrontliner_Cap"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"   		II_ARM_F_CHR_SUIT_FRONTHERO_TW	MODELTYPE_MESH	"fCloFrontliner_Upper"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"   		II_ARM_F_CHR_GLOVES_FRONTHERO_TW	MODELTYPE_MESH	"fCloFrontliner_Hand"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"   		II_ARM_F_CHR_SHOES_FRONTHERO_TW	MODELTYPE_MESH	"fCloFrontliner_Foot"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"SysSysScrBxCom"   		II_ARM_S_CLO_MAS_FRONTHERO_F_TW	MODELTYPE_MESH	"fCloFrontliner_Mask"	0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
-	"GenMatSuitbox"		II_ARM_S_CLO_FRONTHERO_F_TW	MODELTYPE_MESH 	"fCloakFrontliner"	 0 MD_NEAR 0  1.0f 0 1 ATEX_NONE 1
 
 	"FWCVictoryGolWing"		II_RID_RID_VICTORYWING_GOLD_CLOAK_TW	MODELTYPE_ANIMATED_MESH "" 0 MD_FAR 0 1.0f 0 1 ATEX_NONE 1		
 
