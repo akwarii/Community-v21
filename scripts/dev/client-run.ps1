@@ -18,10 +18,18 @@ $program = Join-Path $root 'Data\Program'
 $act = Join-Path $PSScriptRoot 'client-act.ps1'
 
 Get-Process Neuz -ErrorAction SilentlyContinue | Stop-Process -Force
+$servers = @()
 foreach ($n in '1. Account.exe', '2. Certifier.exe', '3. Database.exe', '4. Core.exe', '5. Login.exe', '6. Cache.exe', '7. World.exe') {
-    Start-Process (Join-Path $program $n) -WorkingDirectory $program
+    $p = Start-Process (Join-Path $program $n) -WorkingDirectory $program -PassThru
+    $servers += [pscustomobject]@{ Name = $n; Process = $p }
+    # a server sets its window title once it is ready (the database server loads all tables first, slower with test dumps):
+    # wait for it, so the next server does not try to connect too early and give up
+    $t0 = Get-Date
+    while (-not $p.HasExited -and [string]::IsNullOrEmpty($p.MainWindowTitle) -and ((Get-Date) - $t0).TotalSeconds -lt 120) { Start-Sleep -Milliseconds 500; $p.Refresh() }
     Start-Sleep -Seconds $(if ($n -like '7*') { 40 } else { 6 })
 }
+$dead = @($servers | Where-Object { $_.Process.HasExited } | ForEach-Object { $_.Name })
+if ($dead.Count -gt 0) { Write-Error "servers exited before the client start: $($dead -join ', ') (see Data\Program\Log)"; exit 1 }
 
 $p = Start-Process (Join-Path $root 'Client\Neuz.exe') -WorkingDirectory (Join-Path $root 'Data\Resource') -PassThru
 $t = 0

@@ -21,6 +21,10 @@ $names = '1. Account.exe', '2. Certifier.exe', '3. Database.exe', '4. Core.exe',
 $procs = @(); $status = @()
 foreach ($n in $names) {
     $p = Start-Process -FilePath (Join-Path $program $n) -WorkingDirectory $program -PassThru
+    # a server sets its window title once it is ready (the database server loads all tables first, slower with test dumps):
+    # wait for it, so the next server does not try to connect too early and give up
+    $t0 = Get-Date
+    while (-not $p.HasExited -and [string]::IsNullOrEmpty($p.MainWindowTitle) -and ((Get-Date) - $t0).TotalSeconds -lt 120) { Start-Sleep -Milliseconds 500; $p.Refresh() }
     Start-Sleep -Seconds $(if ($n -like '7*') { $WorldWait } else { 7 })
     $p.Refresh()
     $status += ('{0,-18} exited={1}  title={2}' -f $n, $p.HasExited, $p.MainWindowTitle)
