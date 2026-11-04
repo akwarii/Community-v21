@@ -11,7 +11,7 @@
 
     Exits with 1 when something is missing, so it can run in CI. Run it after moving or renaming resource files.
 #>
-param([string]$Root = $PSScriptRoot)
+param([string]$Root = $PSScriptRoot, [switch]$Assets)
 
 $res = Join-Path $Root 'Data\Resource'
 $bad = 0
@@ -48,21 +48,54 @@ foreach ($lang in Get-ChildItem (Join-Path $res 'Text') -Directory) {
 $allow = @(
     'neuz.ini', 'regInfo.dat', 'resolution', 'ToolTip.ini', 'drop.txt',   # written by the client / the servers at run time
     'config.ini', 'Letter1_USA.txt', 'EveSchoolAccount.txt', 'IPCut.ini', 'index.csv', 'dialog.csv',         # optional
-    'GameGuard.strings'                                                  # client asset (Client\ is not in the repo)
+    'GameGuard.strings',                                                 # client asset (Client\ is not in the repo)
+    'readme.txt'                                                         # DirectX sample helper (dxutil.cpp), not a resource
 )
-$extRx = '\.(txt|script|csv|strings|lua|ini)$'
+$dataExt = 'txt|script|csv|strings|lua|ini|toml|inc|fx|vsh|bgm|des'
+$assetExt = 'bmp|tga|dds|jpg|png|o3d|ani|chr|sfx|wav|ogg|mp3|lnd|wld|rgn|dyo'
+# folders that are downloads (git-excluded): a missing file there is an asset gap, not a broken reference
+$assetDirs = @('Icon', 'Item', 'Model', 'Music', 'SFX', 'Skill', 'Sound', 'Theme', 'Weather', 'World', 'Client')
+# DIR_* resource folders, as Common\path.h defines them
+$dirs = @{}
+foreach ($m in [regex]::Matches([System.IO.File]::ReadAllText((Join-Path $Root 'Source\GameSource\Common\path.h')), '#define\s+(DIR_\w+)\s+_T\(\s*"([^"]*)"\s*\)')) {
+    $dirs[$m.Groups[1].Value] = $m.Groups[2].Value -replace '\\\\', '/'
+}
 $seen = @{}
+$assetMissing = [System.Collections.Generic.List[string]]::new()
+function Check-Literal($file, $name) {
+    if ($allow -contains $name -or $allow -contains (Split-Path $name -Leaf) -or $seen.ContainsKey($name)) { return }
+    $script:seen[$name] = $true
+    if ((Exists $name) -or (Test-Path -LiteralPath (Join-Path $Root "Data\Program\$name"))) { return }   # server .ini files live in Data\Program
+    $top = ($name -split '/')[0]
+    if ($assetDirs -contains $top -or $name -match "\.($assetExt)$") { $script:assetMissing.Add("${file}: $name"); return }
+    Report $file $name
+}
 Get-ChildItem (Join-Path $Root 'Source\GameSource') -Recurse -Include *.cpp, *.h | ForEach-Object {
     $file = $_.Name
     $text = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::GetEncoding(1252))
     $text = [regex]::Replace($text, '(?m)^\s*//.*$', '')   # commented-out code
-    foreach ($m in [regex]::Matches($text, '"([A-Za-z0-9_\-/]+\.(?:txt|script|csv|strings|lua|ini))"')) {
-        $name = $m.Groups[1].Value
-        if ($allow -contains $name -or $seen.ContainsKey($name)) { continue }
-        $seen[$name] = $true
-        if ((Exists $name) -or (Test-Path -LiteralPath (Join-Path $Root "Data\Program\$name"))) { continue }   # server .ini files live in Data\Program
-        Report $file $name
+    # MakePath( DIR_X, "name" ) and MakePath( DIR_THEME, <language>, "name" ): the language is English (the only theme in use)
+    $makePathRx = 'MakePath\(\s*(?:_T\(\s*)?(DIR_\w+)\s*\)?\s*,\s*(?:(g_xFlyffConfig->GetMainLanguage\(\s*\))\s*,\s*)?(?:_T\(\s*)?"([^"]+)"'
+    foreach ($m in [regex]::Matches($text, $makePathRx)) {
+        $dir = $dirs[$m.Groups[1].Value]
+        if ($null -eq $dir) { continue }
+        $lang = if ($m.Groups[2].Success) { 'English/' } else { '' }
+        $name = $m.Groups[3].Value -replace '\\\\', '/'
+        if ($name -notmatch "\.($dataExt|$assetExt)$") { continue }
+        Check-Literal $file ($dir + $lang + $name)
     }
+    $text = [regex]::Replace($text, $makePathRx, '')
+    # plain literals: "Folder/name.ext" or "Folder\\name.ext"; a bare name of the newer extensions is joined to a folder
+    # elsewhere (a variable, a ternary), so only bare names of the classic table extensions are checked at the root
+    foreach ($m in [regex]::Matches($text, "`"([A-Za-z0-9_\-/\\]+\.(?:$dataExt))`"")) {
+        $name = $m.Groups[1].Value -replace '\\\\', '/'
+        if ($name -notmatch '/' -and $name -notmatch '\.(txt|script|csv|strings|lua|ini|toml)$') { continue }
+        Check-Literal $file $name
+    }
+}
+if ($assetMissing.Count) {
+    Write-Host ("note     {0} files of the asset folders are referenced but missing (downloads; -Assets lists them)" -f $assetMissing.Count)
+    if ($Assets) { $assetMissing | Sort-Object | ForEach-Object { Write-Host "ASSET    $_" } }
 }
 
 # 4. per-language lists

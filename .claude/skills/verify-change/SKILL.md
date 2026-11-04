@@ -12,7 +12,10 @@ Run from the repo root. Stop old processes first: `Get-Process Neuz,'?. *' -EA 0
    `-NoCopy` builds without copying binaries. The normal run also copies `WorldDialog.dll` and the exes to `Data\Program` / `Client`.
    Look for ` error ` lines (`Select-String -Path ... -Pattern ' error '`).
 2. **Static data checks** when data files or their references changed: `powershell -File check-resources.ps1` (exit 1 = something missing);
-   `py -3 -I scripts/data/text-check.py` (catalog format), `py -3 -I scripts/data/ids-check.py` (undefined `IDS_`), `py -3 -I scripts/data/ids-check.py --world` (world region tables).
+   `py -3 -I scripts/data/text-check.py` (catalog format), `py -3 -I scripts/data/ids-check.py` (undefined `IDS_`), `py -3 -I scripts/data/ids-check.py --world` (world region tables),
+   `py -3 -I scripts/data/xref-check.py` (every `II_ MI_ QUEST_ IDS_ TID_ WI_ JOB_` id and NPC key a CSV/TOML/Lua file names exists; known gaps in
+   `scripts/data/xref-known.txt`, `--all` ignores them), `py -3 -I scripts/data/define-check.py` (no macro defined twice, no shared number in an id family).
+   `check-resources.ps1 -Assets` also lists the files of the asset (download) folders the code names but that are missing.
 3. **Smoke test** (about 100 s): `scripts\dev\smoke-servers.ps1 -Out <dir>` starts the 7 servers in order, collects error lines of the new logs
    in `Data\Program\Log`, stops them. Keep the output of the last good run (name dirs after the step).
 4. **Compare**: `scripts\dev\compare-errors.ps1 <old>\errors.txt <new>\errors.txt`. Empty output = same error SET. Known noise that
