@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "FLTable.h"
 #include "worldmng.h"
 #include "World.h"
 #ifdef __CLIENT
@@ -281,8 +282,8 @@ CWorld* CWorldMng::Open( LPDIRECT3DDEVICE9 pd3dDevice, LPCSTR lpszWorld )
 // common
 BOOL CWorldMng::LoadScript( LPCTSTR lpszFileName )
 {
-	CScript scanner;
-	if( scanner.Load( lpszFileName ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "world", FLColumn::SYMBOL }, { "folder", FLColumn::STRING }, { "title", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "loading error : %s" ), lpszFileName );
 		return FALSE;
@@ -291,63 +292,24 @@ BOOL CWorldMng::LoadScript( LPCTSTR lpszFileName )
 	LPWORLD lpWorld;
 
 	m_nSize		= 0;
-	int nBrace	= 1;
-	scanner.SetMark();
-	int i	= scanner.GetNumber();	// folder or id
-	while( nBrace )
+	for( const FLRow& kRow : kTable )
 	{
-		if( *scanner.token == '}' || scanner.tok == FINISHED )
-		{
-			nBrace--;
-			if( nBrace > 0 )
-			{
-				scanner.SetMark();
-				i	= scanner.GetNumber();	// folder or id
-				if( i > m_nSize )	m_nSize	= i;
-				continue;
-			}
-			if( nBrace == 0 )
-				continue;
-		}
-		scanner.GetToken();		// { or filename
-
-		if( scanner.Token == "SetTitle" )
-		{
-			WORLD* pWorld = m_aWorld.GetAt( i );
-			if( pWorld != NULL )
-			{
-				scanner.GetToken(); // (
-				FLStrcpy( pWorld->m_szWorldName, _countof( pWorld->m_szWorldName ), prj.GetLangScript( scanner ) );
-			}
-			else
-			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ WorldName Not found in <WorldData/World.script> (ex : WI_WORLD_TEST   \"WdTest\")]" ) );
-			}
-		}
-		else
-		{
-			scanner.GoMark();
-			i	= scanner.GetNumber(); // id
-			if( i > m_nSize )	m_nSize		= i;
-
-
-			WORLD world = { 0 };
-
-			world.m_dwId = i;
-			scanner.GetToken();		// fileName
-			FLStrcpy( world.m_szFileName, _countof( world.m_szFileName ), scanner.token );
-			FLTRACE_LOG( PROGRAM_NAME, _T( "Load World %s %d" ), world.m_szFileName, i );
-			m_aWorld.SetAt( i, &world );
-		}
-
-		scanner.SetMark();
-		i	= scanner.GetNumber();	// texture fileName
+		const int i	= kRow.Symbol( "world" );
 		if( i > m_nSize )	m_nSize		= i;
+
+		WORLD world = { 0 };
+
+		world.m_dwId = i;
+		FLStrcpy( world.m_szFileName, _countof( world.m_szFileName ), kRow.String( "folder" ).c_str() );
+		if( kRow.IsSet( "title" ) )
+			FLStrcpy( world.m_szWorldName, _countof( world.m_szWorldName ), kRow.Text( "title" ).c_str() );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "Load World %s %d" ), world.m_szFileName, i );
+		m_aWorld.SetAt( i, &world );
 	}
 	m_aWorld.Optimize();
 	m_nSize++;
 
-	for( i = 0; i < m_nSize; i++ )
+	for( int i = 0; i < m_nSize; i++ )
 	{
 		lpWorld	= GetWorldStruct( i );
 		if( lpWorld && lpWorld->IsValid() )

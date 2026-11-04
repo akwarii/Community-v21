@@ -18,7 +18,7 @@ localDef   "defineSound.h"
 
 model      "ModelData/mdlObj.script" 
 model      "ModelData/mdlDyna.script" 
-world      "WorldData/World.script"
+world      "WorldData/World.csv"
 terrain    "ModelData/Terrain.script" 
 
 propMover  "Mover/propMover.csv"

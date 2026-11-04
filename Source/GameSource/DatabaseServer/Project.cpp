@@ -342,51 +342,23 @@ BOOL CProject::GetRandomBeginPos( DWORD dwWorldID, D3DXVECTOR3* pvOut )
 
 BOOL CProject::LoadDefOfWorld( LPCTSTR lpszFileName )
 {
-	CScript s;
-	if( s.Load( lpszFileName ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "world", FLColumn::SYMBOL }, { "folder", FLColumn::STRING }, { "title", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 		return( FALSE );
 
-	int nBrace	= 1;
-	s.SetMark();
-	int i	= s.GetNumber();	// folder or id
-
-	while( nBrace )
+	for( const FLRow& kRow : kTable )
 	{
-		if( MAX_WORLD <= i )
+		const int i	= kRow.Symbol( "world" );
+		if( i < 0 || MAX_WORLD <= i )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "LoadDefOfWorld i = %d exceeds Max" ), i );
 			return FALSE;
 		}
 
-		if( *s.token == '}' || s.tok == FINISHED )
-		{
-			nBrace--;
-			if( nBrace > 0 )
-			{
-				s.SetMark();
-				i	= s.GetNumber();	// folder or id
-				continue;
-			}
-			if( nBrace == 0 )
-				continue;
-		}
-		s.GetToken();		// { or filename
-		if( s.Token == "SetTitle" )
-		{
-			s.GetToken(); // (
-			FLStrcpy( m_apszWorldName[i], _countof( m_apszWorldName[i] ), GetLangScript( s ) );
-		}
-		else
-		{
-			s.GoMark();
-			i	= s.GetNumber(); // id
-
-			s.GetToken();		// filename
-			FLStrcpy( m_apszWorld[i], _countof( m_apszWorld[i] ), s.token );
-			FLStrLowercase( m_apszWorld[i], _countof( m_apszWorld[i] ) );
-		}
-		s.SetMark();
-		i	= s.GetNumber();	// texture fileName
+		FLStrcpy( m_apszWorld[i], _countof( m_apszWorld[i] ), kRow.String( "folder" ).c_str() );
+		FLStrLowercase( m_apszWorld[i], _countof( m_apszWorld[i] ) );
+		if( kRow.IsSet( "title" ) )
+			FLStrcpy( m_apszWorldName[i], _countof( m_apszWorldName[i] ), kRow.Text( "title" ).c_str() );
 	}
 
 	return( TRUE );
