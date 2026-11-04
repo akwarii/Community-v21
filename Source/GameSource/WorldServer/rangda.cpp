@@ -192,7 +192,7 @@ void CRangdaController::OnTimer( void )
 BOOL CRangdaController::LoadScript()
 {
 	FLToml kToml;
-	if( kToml.Load( "Event/randomEventMonster.toml" ) == false )
+	if( kToml.Load( "Event/RandomEventMonsters.toml" ) == false )
 		return FALSE;
 
 

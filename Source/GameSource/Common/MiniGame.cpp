@@ -645,7 +645,7 @@ int CMiniGame::GetKawibawiboYou( int nMy, int nResult )
 BOOL CMiniGame::Load_Alphabet()
 {
 	FLToml kToml;
-	if( kToml.Load( "Minigame/MiniGame_Alphabet.toml" ) == false )
+	if( kToml.Load( "Minigame/Alphabet.toml" ) == false )
 		return FALSE;
 
 	m_nPayPenya	= kToml.Int( "pay_penya", m_nPayPenya );
@@ -683,7 +683,7 @@ BOOL CMiniGame::Load_Alphabet()
 BOOL CMiniGame::Load_KawiBawiBo()
 {
 	FLToml kToml;
-	if( kToml.Load( "Minigame/MiniGame_KawiBawiBo.toml" ) == false )
+	if( kToml.Load( "Minigame/RockPaperScissors.toml" ) == false )
 		return FALSE;
 
 	int nMaxWin = 0;
@@ -713,7 +713,7 @@ BOOL CMiniGame::Load_KawiBawiBo()
 BOOL CMiniGame::Load_FiveSystem()
 {
 	FLToml kToml;
-	if( kToml.Load( "Minigame/MiniGame_FiveSystem.toml" ) == false )
+	if( kToml.Load( "Minigame/FiveBet.toml" ) == false )
 		return FALSE;
 
 	m_nBetMinPenya	= kToml.Int( "min_penya", m_nBetMinPenya );
@@ -736,7 +736,7 @@ BOOL CMiniGame::Load_FiveSystem()
 BOOL CMiniGame::Load_Reassemble()
 {
 	FLToml kToml;
-	if( kToml.Load( "Minigame/MiniGame_Reassemble.toml" ) == false )
+	if( kToml.Load( "Minigame/Reassemble.toml" ) == false )
 		return FALSE;
 
 	for( int nCard : kToml.Symbols( "cards", "II_" ) )

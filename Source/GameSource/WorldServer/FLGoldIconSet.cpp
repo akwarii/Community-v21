@@ -11,7 +11,7 @@ FLGoldIconSet &	FLGoldIconSet::GetInstance()
 
 void FLGoldIconSet::Load()
 {
-	const TCHAR szFileName[] = _T( "DropItem/propDropPenyaIconSet.csv" );
+	const TCHAR szFileName[] = _T( "DropItem/PenyaIcons.csv" );
 
 	FLTable kTable;
 	if( kTable.Load( szFileName, { { "gold", FLColumn::STRING }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" } } ) == false )

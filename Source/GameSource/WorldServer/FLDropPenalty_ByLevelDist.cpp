@@ -25,7 +25,7 @@ FLDropPenalty_ByLevelDist & FLDropPenalty_ByLevelDist::GetInstance()
 void FLDropPenalty_ByLevelDist::Load()
 {
 	//After items are loaded
-	const TCHAR szFileName[] = _T( "DropItem/propDropLevelPenalty.csv" );
+	const TCHAR szFileName[] = _T( "DropItem/LevelPenalty.csv" );
 
 	FLTable kTable;
 	if( kTable.Load( szFileName, { { "levelDifference", FLColumn::STRING }, { "itemRate", FLColumn::FLOAT }, { "goldRate", FLColumn::FLOAT } } ) == false )

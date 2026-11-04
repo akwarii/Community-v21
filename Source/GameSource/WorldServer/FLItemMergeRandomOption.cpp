@@ -18,7 +18,7 @@ FLItemMergeRandomOption::~FLItemMergeRandomOption()
 bool	FLItemMergeRandomOption::LoadScript()
 {
 	FLTable kTable;
-	if( kTable.Load( "ItemData/ItemMergeRandomOption.csv", { { "type", FLColumn::STRING }, { "prob", FLColumn::UINT }, { "parts", FLColumn::SYMBOL, FLColumn::REQUIRED, "PARTS_" },
+	if( kTable.Load( "ItemData/MergeRandomOptionParts.csv", { { "type", FLColumn::STRING }, { "prob", FLColumn::UINT }, { "parts", FLColumn::SYMBOL, FLColumn::REQUIRED, "PARTS_" },
 		{ "kind1", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK1_" }, { "kind2", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK2_" }, { "kind3", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK3_" } } ) == false )
 		return false;
 
@@ -27,7 +27,7 @@ bool	FLItemMergeRandomOption::LoadScript()
 	{
 		if( kRow.String( "type" ) != "MERGE_RANDOMOPTION" )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE ItemData/ItemMergeRandomOption.csv row %d: unknown type %s ]" ), (int)kRow.Index() + 1, kRow.String( "type" ).c_str() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE ItemData/MergeRandomOptionParts.csv row %d: unknown type %s ]" ), (int)kRow.Index() + 1, kRow.String( "type" ).c_str() );
 			return false;
 		}
 

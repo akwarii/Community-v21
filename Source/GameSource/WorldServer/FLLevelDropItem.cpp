@@ -69,7 +69,7 @@ void FLLevelDropItem_Mng::Load()
 void FLLevelDropItem_Mng::load_DropLevelSpec()
 {
 	//After items are loaded
-	const TCHAR szFileName[] = _T( "DropItem/propDropMonsterLevel.csv" );
+	const TCHAR szFileName[] = _T( "DropItem/ByMonsterLevel.csv" );
 
 	FLTable kTable;
 	if( kTable.Load( szFileName, { { "event", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "levelMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "levelMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "startDate", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "endDate", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "kind", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "kindProb", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "item", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "prob", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "quest", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
@@ -269,7 +269,7 @@ void FLLevelDropItem_Mng::DropItem( CMover & kMonster, FLWSUser & kAttacker )
 void FLLevelDropItem_Mng::load_WeekFlagsSpec()
 {
 	//After items are loaded
-	const TCHAR szFileName[] = _T( "DropItem/propDropMonsterLevelSetLang.csv" );
+	const TCHAR szFileName[] = _T( "DropItem/EventLanguageExclusions.csv" );
 
 	FLTable kTable;
 	if( kTable.Load( szFileName, { { "event", FLColumn::INT }, { "lang", FLColumn::SYMBOL, FLColumn::REQUIRED, "LANG_" }, { "sun", FLColumn::INT }, { "mon", FLColumn::INT }, { "tue", FLColumn::INT }, { "wed", FLColumn::INT }, { "thu", FLColumn::INT }, { "fri", FLColumn::INT }, { "sat", FLColumn::INT } } ) == false )

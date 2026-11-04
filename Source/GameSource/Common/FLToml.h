@@ -11,7 +11,7 @@
 // (typo) are logged as `[ TOML file line N section.key: message ]`; Ok() tells the loader whether anything was wrong, so a broken file fails loudly instead of half loading.
 //
 //   FLToml kToml;
-//   if( kToml.Load( "Guild/GuildCombat.toml" ) == false )
+//   if( kToml.Load( "Guild/GuildSiege.toml" ) == false )
 //       return FALSE;
 //   m_nJoinPenya = kToml.Int( "join_penya" );
 //   for( const FLTomlTable& kSend : kToml.Tables( "send_item" ) )

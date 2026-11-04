@@ -2,7 +2,7 @@
 
 usage: py -3 -I scripts/data/exchange-texts.py [--write]
 
-ItemData/Exchange_Script.toml names a text id (TID_) for the menu description, for every list entry and for the
+ItemData/NpcExchanges.toml names a text id (TID_) for the menu description, for every list entry and for the
 success / failure message of each exchange. About 1,150 of them have no text in the catalog, so the client shows
 empty list entries. The texts are generated in the wording of the existing ones:
   entry   "30,000 Happy Money : 1 Syila Hoverbike"
@@ -66,7 +66,7 @@ def pay_text(pay):
     return 'one of ' + ' / '.join('%s %s' % (format(e.get('count', 1), ','), name(e['item'])) for e in pay)
 
 
-menus = tomllib.load(open(os.path.join(res, 'ItemData', 'Exchange_Script.toml'), 'rb'))['menu']
+menus = tomllib.load(open(os.path.join(res, 'ItemData', 'NpcExchanges.toml'), 'rb'))['menu']
 out = {}
 
 

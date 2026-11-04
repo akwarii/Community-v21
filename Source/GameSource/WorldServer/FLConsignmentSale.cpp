@@ -98,7 +98,7 @@ void FLConsignmentSale_Spec::loadConfig()
 		return;
 
 
-	const TCHAR szFileName[] = _T( "ConsignmentMarket\\ConsignmentMarket.ini" );
+	const TCHAR szFileName[] = _T( "ConsignmentMarket\\Settings.ini" );
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
@@ -127,9 +127,9 @@ void FLConsignmentSale_Spec::loadConfig()
 void FLConsignmentSale_Spec::loadVendibleWorldList()
 {
 	FLTable kTable;
-	if( kTable.Load( "ConsignmentMarket/VendibleWorldList.csv", { { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" } } ) == false )
+	if( kTable.Load( "ConsignmentMarket/Worlds.csv", { { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" } } ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), "ConsignmentMarket/VendibleWorldList.csv" );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), "ConsignmentMarket/Worlds.csv" );
 		return;
 	}
 

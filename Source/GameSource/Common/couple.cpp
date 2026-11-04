@@ -257,7 +257,7 @@ BOOL CCoupleProperty::Initialize()
 bool CCoupleProperty::LoadLevel()
 {
 	FLTable kTable;
-	if( kTable.Load( "Couple/CoupleLevel.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "experience", FLColumn::INT } } ) == false )
+	if( kTable.Load( "Couple/Levels.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "experience", FLColumn::INT } } ) == false )
 		return false;
 	if( kTable.ToSeries( "level", "experience", 1, m_vExp ) == false )
 		return false;
@@ -275,7 +275,7 @@ bool CCoupleProperty::LoadItem()
 {
 	FLASSERT( m_vItems.size() > 0 );
 	FLTable kTable;
-	if( kTable.Load( "Couple/CoupleItem.csv", { { "level", FLColumn::INT }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEX_" },
+	if( kTable.Load( "Couple/Items.csv", { { "level", FLColumn::INT }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEX_" },
 		{ "flags", FLColumn::INT }, { "minutes", FLColumn::INT }, { "count", FLColumn::INT } } ) == false )
 		return false;
 
@@ -284,7 +284,7 @@ bool CCoupleProperty::LoadItem()
 		const int nLevel	= kRow.Int( "level" );
 		if( nLevel < 1 || nLevel > (int)( m_vItems.size() ) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Couple/CoupleItem.csv row %d: level %d is outside the couple levels ]" ), (int)kRow.Index() + 1, nLevel );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Couple/Items.csv row %d: level %d is outside the couple levels ]" ), (int)kRow.Index() + 1, nLevel );
 			return false;
 		}
 		AddItem( nLevel, COUPLE_ITEM( kRow.Symbol( "item" ), kRow.Symbol( "sex" ), kRow.Int( "flags" ), kRow.Int( "minutes" ), kRow.Int( "count" ) ) );
@@ -295,7 +295,7 @@ bool CCoupleProperty::LoadItem()
 bool CCoupleProperty::LoadSkillKind()
 {
 	FLTable kTable;
-	if( kTable.Load( "Couple/CoupleSkillKind.csv", { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "skill", FLColumn::SYMBOL } } ) == false )
+	if( kTable.Load( "Couple/SkillKinds.csv", { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "skill", FLColumn::SYMBOL } } ) == false )
 		return false;
 	return kTable.ToSeries( "index", "skill", 0, m_vSkillKinds );
 }
@@ -308,12 +308,12 @@ bool CCoupleProperty::LoadSkillLevel()
 	static const char* const COLUMNS[] = { "skill_0", "skill_1", "skill_2", "skill_3" };
 	if( m_vSkillKinds.size() > _countof( COLUMNS ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Couple/CoupleSkillLevel.csv: %d buff skills but only %d columns ]" ), (int)m_vSkillKinds.size(), (int)_countof( COLUMNS ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Couple/SkillLevels.csv: %d buff skills but only %d columns ]" ), (int)m_vSkillKinds.size(), (int)_countof( COLUMNS ) );
 		return false;
 	}
 
 	FLTable kTable;
-	if( kTable.Load( "Couple/CoupleSkillLevel.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "skill_0", FLColumn::INT }, { "skill_1", FLColumn::INT, FLColumn::NOT_REQUIRED },
+	if( kTable.Load( "Couple/SkillLevels.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "skill_0", FLColumn::INT }, { "skill_1", FLColumn::INT, FLColumn::NOT_REQUIRED },
 		{ "skill_2", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "skill_3", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false )
 		return false;
 
@@ -322,7 +322,7 @@ bool CCoupleProperty::LoadSkillLevel()
 		const int nLevel	= kRow.Int( "level" );
 		if( nLevel < 1 || nLevel > (int)( m_vSkills.size() ) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Couple/CoupleSkillLevel.csv row %d: level %d is outside the couple levels ]" ), (int)kRow.Index() + 1, nLevel );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Couple/SkillLevels.csv row %d: level %d is outside the couple levels ]" ), (int)kRow.Index() + 1, nLevel );
 			return false;
 		}
 		for( int i = 0; i < (int)( m_vSkillKinds.size() ); i++ )

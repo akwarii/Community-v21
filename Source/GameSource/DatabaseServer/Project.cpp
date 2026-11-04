@@ -184,7 +184,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 	CTax::GetInstance()->LoadScript();
 
-	CTitleManager::Instance()->LoadTitle("Character/honorList.csv");
+	CTitleManager::Instance()->LoadTitle("Character/Titles.csv");
 
 	CCoupleHelper::Instance()->Initialize();
 
@@ -371,7 +371,7 @@ BOOL CProject::LoadExpTable()
 	if( CGuildTable::GetInstance().Load( "Guild/GuildExp.csv" ) == FALSE )
 		return FALSE;
 
-	const std::string strFile	= "Character/Exp/expParty.csv";
+	const std::string strFile	= "Character/Exp/Party.csv";
 	FLTable kParty;
 	if( kParty.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "exp", FLColumn::UINT }, { "point", FLColumn::UINT } } ) == false )
 		return FALSE;

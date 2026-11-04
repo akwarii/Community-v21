@@ -1,4 +1,4 @@
-// Couple: buff skills (the index is the column of CoupleSkillLevel.csv)
+// Couple: buff skills (the index is the column of SkillLevels.csv)
 index,skill
 0,II_COUPLE_BUFF_POWER_01
 1,II_COUPLE_BUFF_BLESS_01

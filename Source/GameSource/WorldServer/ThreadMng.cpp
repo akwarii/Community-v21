@@ -186,7 +186,7 @@ BOOL CRunObject::Init( void )
 	g_dpDBClient.CalluspXXXMultiServer( g_uIdofMulti, NULL );
 	if( !CXMasEvent::GetInstance()->LoadScript() )
 	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "can't read Event/speventSettings.csv or speventHours.csv" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "can't read Event/DailyEventDropSettings.csv or DailyEventDropHours.csv" ) );
 		return FALSE;
 	}
 	if( g_eLocal.GetState( EVE_SCHOOL ) )
@@ -194,16 +194,16 @@ BOOL CRunObject::Init( void )
 #ifdef __IDC
 		if( !CEveSchool::GetInstance()->LoadPos( "..\\script\\school.csv" ) )	//
 #else	// __IDC
-		if( !CEveSchool::GetInstance()->LoadPos( "WorldData/school.csv" ) )
+		if( !CEveSchool::GetInstance()->LoadPos( "WorldData/SchoolEventPositions.csv" ) )
 #endif	// __IDC
 		{
-			FLTRACE_LOG( PROGRAM_NAME, _T( "WorldData/school.csv not found" ) );
+			FLTRACE_LOG( PROGRAM_NAME, _T( "WorldData/SchoolEventPositions.csv not found" ) );
 			return FALSE;
 		}
 	}
 	if( g_eLocal.GetState( EVE_GUILDCOMBAT ) && !g_GuildCombatMng.LoadScript() )
 	{
-		FLTRACE_LOG( PROGRAM_NAME, _T( "Guild/GuildCombat.toml not found" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "Guild/GuildSiege.toml not found" ) );
 		return FALSE;
 	}
 

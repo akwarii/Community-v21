@@ -544,7 +544,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		else if( scanner.Token == "propJob" )
 		{
 			scanner.GetToken();
-			LoadPropJob( "Character/propJob.csv" );
+			LoadPropJob( "Character/Jobs.csv" );
 		}
 		else if( scanner.Token == "propSkill" )
 		{
@@ -565,7 +565,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		else if( scanner.Token == "propCtrl" )
 		{
 			scanner.GetToken();
-			LoadPropCtrl( "Mover/propCtrl.csv", &m_aPropCtrl );
+			LoadPropCtrl( "Mover/InteractiveObjects.csv", &m_aPropCtrl );
 		}
 		else if( scanner.Token == "propItem" )
 		{
@@ -610,13 +610,13 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 
 
-	LoadMotionProp( "Character/propMotion.csv" );
-	LoadPropMoverEx( "Mover/propMoverEx.csv" );
+	LoadMotionProp( "Character/Motions.csv" );
+	LoadPropMoverEx( "Mover/MonsterAi.csv" );
 	LoadJobItem();
 	LoadEtc();
 
 	//sun: refine effect improvement version
-	LoadPropEnchant( "ItemData/EnchantLimit.csv" );
+	LoadPropEnchant( "ItemData/RefineLimit.csv" );
 
 #ifdef __WORLDSERVER
 
@@ -627,19 +627,19 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadPropPartyQuest( "Quest/propPartyQuest.toml" );
 
 	if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
-		LoadDropEvent( "DropItem/propDropEvent.csv" );
+		LoadDropEvent( "DropItem/EventDrops.csv" );
 
-	LoadGiftbox( "ItemData/propGiftbox.csv" );
-	LoadPackItem( "ItemData/propPackItem.csv" );
+	LoadGiftbox( "ItemData/GiftBoxes.csv" );
+	LoadPackItem( "ItemData/ItemPacks.csv" );
 
-	LoadScriptDiePenalty( "Character/DiePenalty.csv" );	//sun: 8,
+	LoadScriptDiePenalty( "Character/DeathPenalty.csv" );	//sun: 8,
 
 #endif // __WORLDSERVER
 
-	LoadScriptPK( "Character/PKSetting.csv" );			//sun: 8, // __S8_PK
-	LoadPiercingAvail( "ItemData/PiercingAvail.csv" );
-	LoadSetItem( "ItemData/SetItem.toml" );
-	LoadRandomOptItem( "ItemData/RandomOptItem.toml" );
+	LoadScriptPK( "Character/PkSettings.csv" );			//sun: 8, // __S8_PK
+	LoadPiercingAvail( "ItemData/PiercingCards.csv" );
+	LoadSetItem( "ItemData/ItemSets.toml" );
+	LoadRandomOptItem( "ItemData/RandomOptions.toml" );
 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	Load_GemAbility();
@@ -647,12 +647,12 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 #ifdef __EVENT_0117
 #ifdef __WORLDSERVER
-	CEventGeneric::GetInstance()->LoadScript( "Event/propEvent.toml" );
+	CEventGeneric::GetInstance()->LoadScript( "Event/Events.toml" );
 #endif	// __WORLDSERVER
 #endif	// __EVENT_0117
 
 #ifdef __CLIENT	// load on client only
-	CEventGeneric::GetInstance()->LoadScript( "Event/propEvent.toml" );
+	CEventGeneric::GetInstance()->LoadScript( "Event/Events.toml" );
 	LoadFilter( GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_FILTER ) );
 #endif	// __CLIENT
 
@@ -667,7 +667,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 	//sun: 11, collecting system
 	CCollectingProperty::GetInstance()->Load();
-	CAccessoryProperty::GetInstance()->LoadScript( "ItemData/accessory.toml" );
+	CAccessoryProperty::GetInstance()->LoadScript( "ItemData/AccessoryRefine.toml" );
 
 	m_aPropQuest.Optimize();
 
@@ -753,7 +753,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif	// __WORLDSERVER
 
 	//sun: 13, Master
-	CTitleManager::Instance()->LoadTitle("Character/honorList.csv");
+	CTitleManager::Instance()->LoadTitle("Character/Titles.csv");
 
 #if defined( __CLIENT )
 #endif // defined( __CLIENT )
@@ -951,7 +951,7 @@ AddSkillProp* CProject::GetAddSkillProp( DWORD dwSubDefine )
 	return GetAddSkillProp( dwSubDefine, 1 );
 }
 
-// Character/JobTree.csv, WorldData/StructureType.csv and Guild/GuildRank.csv: display names of jobs, structure types and guild ranks
+// Character/JobTree.csv, WorldData/StructureTypes.csv and Guild/GuildRanks.csv: display names of jobs, structure types and guild ranks
 BOOL CProject::LoadEtc()
 {
 	FLTable kJobs;
@@ -972,28 +972,28 @@ BOOL CProject::LoadEtc()
 	}
 
 	FLTable kStructures;
-	if( kStructures.Load( "WorldData/StructureType.csv", { { "id", FLColumn::SYMBOL, FLColumn::REQUIRED, "SRT_" }, { "name", FLColumn::STRING } } ) == false )
+	if( kStructures.Load( "WorldData/StructureTypes.csv", { { "id", FLColumn::SYMBOL, FLColumn::REQUIRED, "SRT_" }, { "name", FLColumn::STRING } } ) == false )
 		return FALSE;
 	for( const FLRow& kRow : kStructures )
 	{
 		const int id	= kRow.Symbol( "id" );
 		if( id < 0 || id >= MAX_STRUCTURE )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE WorldData/StructureType.csv row %d: id %d is outside 0 ... %d ]" ), (int)kRow.Index() + 1, id, MAX_STRUCTURE - 1 );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE WorldData/StructureTypes.csv row %d: id %d is outside 0 ... %d ]" ), (int)kRow.Index() + 1, id, MAX_STRUCTURE - 1 );
 			return FALSE;
 		}
 		FLStrcpy( m_aStructure[ id ].szName, _countof( m_aStructure[ id ].szName ), kRow.Text( "name" ).c_str() );
 	}
 
 	FLTable kRanks;
-	if( kRanks.Load( "Guild/GuildRank.csv", { { "id", FLColumn::SYMBOL, FLColumn::REQUIRED, "GUD_" }, { "name", FLColumn::STRING } } ) == false )
+	if( kRanks.Load( "Guild/GuildRanks.csv", { { "id", FLColumn::SYMBOL, FLColumn::REQUIRED, "GUD_" }, { "name", FLColumn::STRING } } ) == false )
 		return FALSE;
 	for( const FLRow& kRow : kRanks )
 	{
 		const int id	= kRow.Symbol( "id" );
 		if( id < 0 || id >= MAX_GUILDAPPELL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Guild/GuildRank.csv row %d: id %d is outside 0 ... %d ]" ), (int)kRow.Index() + 1, id, MAX_GUILDAPPELL - 1 );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Guild/GuildRanks.csv row %d: id %d is outside 0 ... %d ]" ), (int)kRow.Index() + 1, id, MAX_GUILDAPPELL - 1 );
 			return FALSE;
 		}
 		FLStrcpy( m_aGuildAppell[ id ].szName, _countof( m_aGuildAppell[ id ].szName ), kRow.Text( "name" ).c_str() );
@@ -2122,7 +2122,7 @@ BOOL CProject::LoadPropAddSkill( LPCTSTR lpszFileName )
 	return TRUE;
 }
 
-// Mover/propMoverEx.csv has a row per monster; <name>Helper.csv, Summon and Drop list what a monster calls, summons and drops.
+// Mover/MonsterAi.csv has a row per monster; <name>Helper.csv, Summon and Drop list what a monster calls, summons and drops.
 BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 {
 	const std::string strFileName	= szFileName;
@@ -2260,7 +2260,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 
 	std::string strFile;
 
-	strFile	= "Mover/propMoverExHelper.csv";
+	strFile	= "Mover/MonsterHelpers.csv";
 	FLTable kHelper;
 	if( kHelper.Load( strFile.c_str(), { { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "hp", FLColumn::SYMBOL }, { "helper", FLColumn::SYMBOL }, { "count", FLColumn::SYMBOL }, { "party", FLColumn::SYMBOL } } ) == false )
 		return FALSE;
@@ -2284,7 +2284,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 		pProp->m_nCallHelperMax++;
 	}
 
-	strFile	= "Mover/propMoverExSummon.csv";
+	strFile	= "Mover/MonsterSummons.csv";
 	FLTable kSummon;
 	if( kSummon.Load( strFile.c_str(), { { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "summon", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" } } ) == false )
 		return FALSE;
@@ -2329,7 +2329,7 @@ BOOL CProject::LoadPropMoverEx( LPCTSTR szFileName )
 		pProp->m_mapSummonMonsters.insert( MoverProp::SummonMonstersMap::value_type( key, dwMoverIndex ) );		//@ must be verified later.
 	}
 
-	strFile	= "Mover/propMoverExDrop.csv";
+	strFile	= "DropItem/MonsterExtraDrops.csv";
 	FLTable kDrop;
 	if( kDrop.Load( strFile.c_str(), { { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "probability", FLColumn::UINT }, { "level", FLColumn::UINT }, { "number", FLColumn::UINT }, { "number2", FLColumn::UINT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
@@ -2637,7 +2637,7 @@ BOOL CProject::LoadExpTable()
 {
 	std::string strFile;
 
-	strFile	= "Character/Exp/expCharacter.csv";
+	strFile	= "Character/Exp/Character.csv";
 	FLTable kCharacter;
 	if( kCharacter.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "exp1", FLColumn::INT64 }, { "exp2", FLColumn::INT64 }, { "lpPoint", FLColumn::UINT }, { "limitExp", FLColumn::INT64 } } ) == false )
 		return FALSE;
@@ -2653,7 +2653,7 @@ BOOL CProject::LoadExpTable()
 		rExp.nLimitExp	= kRow.Int64( "limitExp" );
 	}
 
-	strFile	= "Character/Exp/expFlight.csv";
+	strFile	= "Character/Exp/Flight.csv";
 	FLTable kFlight;
 	if( kFlight.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "fxp", FLColumn::UINT }, { "fxp2", FLColumn::UINT } } ) == false )
 		return FALSE;
@@ -2678,7 +2678,7 @@ BOOL CProject::LoadExpTable()
 		m_aExpLPPoint[ kRow.Int( "index" ) ]	= kRow.UInt( "lp" );
 	}
 
-	strFile	= "Character/Exp/expSkill.csv";
+	strFile	= "Character/Exp/Skill.csv";
 	FLTable kSkill;
 	if( kSkill.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "exp", FLColumn::UINT } } ) == false )
 		return FALSE;
@@ -2690,7 +2690,7 @@ BOOL CProject::LoadExpTable()
 		m_aExpSkill[ kRow.Int( "index" ) ]	= kRow.UInt( "exp" );
 	}
 
-	strFile	= "Character/Exp/expParty.csv";
+	strFile	= "Character/Exp/Party.csv";
 	FLTable kParty;
 	if( kParty.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "exp", FLColumn::UINT }, { "point", FLColumn::UINT } } ) == false )
 		return FALSE;
@@ -2703,7 +2703,7 @@ BOOL CProject::LoadExpTable()
 		m_aExpParty[ kRow.Int( "index" ) ].Point	= kRow.UInt( "point" );
 	}
 
-	strFile	= "Character/Exp/expPartySkill.csv";
+	strFile	= "Character/Exp/PartySkill.csv";
 	FLTable kPartySkill;
 	if( kPartySkill.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "exp", FLColumn::UINT }, { "level", FLColumn::UINT } } ) == false )
 		return FALSE;
@@ -2766,7 +2766,7 @@ BOOL CProject::LoadExpTable()
 	if( kUpItem.Size() != _MAX_ENCHANT_LEVEL + 1 )
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s: %d rows, expected %d ]" ), strFile.c_str(), (int)kUpItem.Size(), _MAX_ENCHANT_LEVEL + 1 );
 
-	strFile	= "Character/Exp/restExpFactor.csv";
+	strFile	= "Character/Exp/RestBonus.csv";
 	FLTable kRest;
 	if( kRest.Load( strFile.c_str(), { { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT }, { "factor", FLColumn::FLOAT } } ) == false )
 		return FALSE;
@@ -3789,7 +3789,7 @@ void CProject::OnAfterLoadPropItem()
 		}
 	}
 
-	LoadExcept( "ItemData/except.csv" );
+	LoadExcept( "ItemData/LanguageOverrides.csv" );
 }
 
 
@@ -3849,11 +3849,11 @@ JobProp* CProject::GetJobProp( int nIndex )
 //sun:9, refine effect improvement version
 BOOL CProject::LoadPropEnchant( LPCTSTR lpszFileName )
 {
-	// the file name is the limit table (NORMAL / AL / NONE); the scale factors are in EnchantScale.csv next to it
+	// the file name is the limit table (NORMAL / AL / NONE); the scale factors are in RefineScale.csv next to it
 	FLSettings kLimit;
 	FLTable kScale;
 	if( kLimit.Load( lpszFileName ) == false
-		|| kScale.Load( "ItemData/EnchantScale.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "normal", FLColumn::FLOAT }, { "all", FLColumn::FLOAT } } ) == false )
+		|| kScale.Load( "ItemData/RefineScale.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "normal", FLColumn::FLOAT }, { "all", FLColumn::FLOAT } } ) == false )
 	{
 #ifdef __CLIENT
 		MessageBox( g_Neuz.GetSafeHwnd(), "Failed to read property : Enchant", "Flyff", MB_OK );
@@ -3872,7 +3872,7 @@ BOOL CProject::LoadPropEnchant( LPCTSTR lpszFileName )
 		const int nLevel	= kRow.Int( "level" );
 		if( nLevel < 0 || nLevel >= 10 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE ItemData/EnchantScale.csv row %d: level %d is outside 0 ... 9 ]" ), (int)kRow.Index() + 1, nLevel );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE ItemData/RefineScale.csv row %d: level %d is outside 0 ... 9 ]" ), (int)kRow.Index() + 1, nLevel );
 			return FALSE;
 		}
 		m_fEnchantLevelScal[0][nLevel]	= kRow.Float( "normal" );
@@ -4033,7 +4033,7 @@ BOOL CProject::LoadScriptPK( LPCTSTR lpszFileName )
 	kSettings.ReportUnused();
 
 	FLTable kPropensity;
-	if( kPropensity.Load( "Character/PKPropensity.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "min", FLColumn::UINT }, { "max", FLColumn::UINT },
+	if( kPropensity.Load( "Character/PkPropensity.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "min", FLColumn::UINT }, { "max", FLColumn::UINT },
 		{ "equip_drop_min", FLColumn::INT }, { "equip_drop_max", FLColumn::INT }, { "inventory_drop_min", FLColumn::INT }, { "inventory_drop_max", FLColumn::INT },
 		{ "shop", FLColumn::INT }, { "bank", FLColumn::INT }, { "fly", FLColumn::INT }, { "guard_attack", FLColumn::INT }, { "vendor", FLColumn::INT } } ) == false )
 		return FALSE;
@@ -4055,7 +4055,7 @@ BOOL CProject::LoadScriptPK( LPCTSTR lpszFileName )
 	}
 
 	FLTable kLevelExp;
-	if( kLevelExp.Load( "Character/PKLevelExp.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "exp", FLColumn::UINT } } ) == false )
+	if( kLevelExp.Load( "Character/PkLevelExp.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "exp", FLColumn::UINT } } ) == false )
 		return FALSE;
 	for( const FLRow& kRow : kLevelExp )
 		m_PKSetting.mapLevelExp.insert( std::map<int,DWORD>::value_type( kRow.Int( "level" ), kRow.UInt( "exp" ) ) );

@@ -45,17 +45,17 @@ BOOL CXMasEvent::IsTimeout( int nHour )
 BOOL CXMasEvent::LoadScript()
 {
 	FLSettings kSettings;
-	if( kSettings.Load( "Event/speventSettings.csv" ) == false )
+	if( kSettings.Load( "Event/DailyEventDropSettings.csv" ) == false )
 		return FALSE;
 	const int nMax	= kSettings.Int( "DROPS_PER_DAY" );		// drop num a day
 	kSettings.ReportUnused();
 
 	FLTable kHours;
-	if( kHours.Load( "Event/speventHours.csv", { { "hour", FLColumn::INT, FLColumn::UNIQUE }, { "weight", FLColumn::INT } } ) == false )
+	if( kHours.Load( "Event/DailyEventDropHours.csv", { { "hour", FLColumn::INT, FLColumn::UNIQUE }, { "weight", FLColumn::INT } } ) == false )
 		return FALSE;
 	if( kHours.Size() != 24 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Event/speventHours.csv: %d rows, expected 24 ]" ), (int)kHours.Size() );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Event/DailyEventDropHours.csv: %d rows, expected 24 ]" ), (int)kHours.Size() );
 		return FALSE;
 	}
 
@@ -66,7 +66,7 @@ BOOL CXMasEvent::LoadScript()
 		const int nHour	= kRow.Int( "hour" );
 		if( nHour < 0 || nHour >= 24 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Event/speventHours.csv row %d: hour %d is outside 0 ... 23 ]" ), (int)kRow.Index() + 1, nHour );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Event/DailyEventDropHours.csv row %d: hour %d is outside 0 ... 23 ]" ), (int)kRow.Index() + 1, nHour );
 			return FALSE;
 		}
 		an[ nHour ]	= kRow.Int( "weight" );
@@ -287,7 +287,7 @@ BOOL CEventGeneric::LoadScript( LPCSTR lpFilename )
 
 			if( nCallTheRollCount < 0 || pItemProp == NULL || nItemNum <= 0 || nBinds < 0 )
 			{
-				::AfxMessageBox( "CEventGeneric::LoadScript - Invalid Data. Check Event/propEvent.toml call_the_roll_items" );
+				::AfxMessageBox( "CEventGeneric::LoadScript - Invalid Data. Check Event/Events.toml call_the_roll_items" );
 				ExitProcess( 0 );
 			}
 

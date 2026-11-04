@@ -1,5 +1,5 @@
 # Known gaps of xref-check.py that are not fixed yet: one id per line. Remove a line when its gap is fixed.
-# Client texts (TID_) the exchange menus (ItemData/Exchange_Script.toml) and VisGroupList.csv name but that have no text:
+# Client texts (TID_) the exchange menus (ItemData/NpcExchanges.toml) and ItemData/VisGroups.csv name but that have no text:
 # the client shows an empty entry. Left: exchanges that name an item without a name (scripts/data/exchange-texts.py
 # writes the others into Text/English/textExchange.csv).
 TID_MMI_12TH_ANNIVERSARY_EXCHANGE01_TEXT_01

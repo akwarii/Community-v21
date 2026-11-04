@@ -31,9 +31,9 @@ CCreateMonster* CCreateMonster::GetInstance( void )
 void CCreateMonster::LoadScript()
 {
 	FLToml kToml;
-	if( kToml.Load( "Mover/CreateMonster.toml" ) == false )
+	if( kToml.Load( "ItemData/MonsterSummonItems.toml" ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(Mover/CreateMonster.toml) ]" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(ItemData/MonsterSummonItems.toml) ]" ) );
 		exit(0);
 	}
 
@@ -71,7 +71,7 @@ void CCreateMonster::LoadScript()
 	kToml.ReportUnused();
 	if( kToml.Ok() == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(Mover/CreateMonster.toml) ]" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(ItemData/MonsterSummonItems.toml) ]" ) );
 		exit(0);
 	}
 

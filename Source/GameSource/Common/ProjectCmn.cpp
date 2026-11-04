@@ -41,7 +41,7 @@ BOOL CProject::LoadJobItem()
 
 	// equipment: the rows of one job and sex give the slots in order
 	FLTable kEquip;
-	if( kEquip.Load( "Character/jobEquip.csv", { { "job", FLColumn::SYMBOL, FLColumn::REQUIRED, "JOB_" }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEX_" },
+	if( kEquip.Load( "Character/StartEquipment.csv", { { "job", FLColumn::SYMBOL, FLColumn::REQUIRED, "JOB_" }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEX_" },
 		{ "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" } } ) == false )
 		return FALSE;
 	int anSlot[ MAX_JOBITEM ][ 2 ]	= { { 0 } };
@@ -51,14 +51,14 @@ BOOL CProject::LoadJobItem()
 		const int nSex	= kRow.Symbol( "sex" );
 		if( nJob < 0 || nJob >= MAX_JOBITEM || nSex < 0 || nSex > 1 || anSlot[ nJob ][ nSex ] >= MAX_BEGINEQUIP )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Character/jobEquip.csv row %d: job %d sex %d is outside the table or has more than %d items ]" ), (int)kRow.Index() + 1, nJob, nSex, MAX_BEGINEQUIP );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Character/StartEquipment.csv row %d: job %d sex %d is outside the table or has more than %d items ]" ), (int)kRow.Index() + 1, nJob, nSex, MAX_BEGINEQUIP );
 			return FALSE;
 		}
 		m_jobItem[ nJob ].adwMale[ anSlot[ nJob ][ nSex ]++ ][ nSex ]	= kRow.Symbol( "item" );
 	}
 
 	FLTable kItems;
-	if( kItems.Load( "Character/jobItem.csv", { { "job", FLColumn::SYMBOL, FLColumn::REQUIRED, "JOB_" }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "ITYPE_" },
+	if( kItems.Load( "Character/StartItems.csv", { { "job", FLColumn::SYMBOL, FLColumn::REQUIRED, "JOB_" }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "ITYPE_" },
 		{ "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "num", FLColumn::INT } } ) == false )
 		return FALSE;
 	int anItem[ MAX_JOBITEM ]	= { 0 };
@@ -67,7 +67,7 @@ BOOL CProject::LoadJobItem()
 		const int nJob	= kRow.Symbol( "job" );
 		if( nJob < 0 || nJob >= MAX_JOBITEM || anItem[ nJob ] >= MAX_BEGINITEM )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Character/jobItem.csv row %d: job %d is outside the table or has more than %d items ]" ), (int)kRow.Index() + 1, nJob, MAX_BEGINITEM );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Character/StartItems.csv row %d: job %d is outside the table or has more than %d items ]" ), (int)kRow.Index() + 1, nJob, MAX_BEGINITEM );
 			return FALSE;
 		}
 		BEGINITEM& rItem	= m_jobItem[ nJob ].beginItem[ anItem[ nJob ]++ ];

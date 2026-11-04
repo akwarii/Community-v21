@@ -852,7 +852,7 @@ void CDialogMsg::RemoveVendorMessage(CObj *pObj)
 bool CDialogMsg::LoadEmotion()
 {
 	FLTable kTable;
-	if( kTable.Load( "Window/textEmotion.csv", { { "index", FLColumn::UINT, FLColumn::REQUIRED }, { "command", FLColumn::STRING, FLColumn::REQUIRED } } ) == false )
+	if( kTable.Load( "Window/ChatEmoticons.csv", { { "index", FLColumn::UINT, FLColumn::REQUIRED }, { "command", FLColumn::STRING, FLColumn::REQUIRED } } ) == false )
 		return FALSE;
 
 	memset( m_EmiticonCmd, 0, sizeof(m_EmiticonCmd) );
@@ -862,7 +862,7 @@ bool CDialogMsg::LoadEmotion()
 	{
 		if( i>=MAX_EMOTICON_NUM )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Window/textEmotion.csv count does not match" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Window/ChatEmoticons.csv count does not match" ) );
 			return FALSE;
 		}
 

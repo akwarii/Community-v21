@@ -66,7 +66,7 @@ void FLMonsterDropItem_Mng::Load()
 {
 	//After monsters and items are loaded
 
-	const TCHAR szFileName[] = _T( "DropItem/propDropMonsterName.csv" );
+	const TCHAR szFileName[] = _T( "DropItem/ByMonster.csv" );
 
 	FLTable kTable;
 	if( kTable.Load( szFileName, { { "monster", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "MI_" }, { "goldProb", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "goldMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "goldMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "kind", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "kindProb", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "item", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "prob", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "quest", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )

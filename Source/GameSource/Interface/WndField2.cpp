@@ -5789,7 +5789,7 @@ void CWndCM_Sub1List::MakeTreeItem( )
 	pWndTree->DeleteAllItems( );
 
 	//Read script fist!!
-	BOOL bReadOK = ReadTreeFile( "ItemData/propMediation.csv" );
+	BOOL bReadOK = ReadTreeFile( "ConsignmentMarket/CategoryTree.csv" );
 	if( FALSE == bReadOK )
 	{
 		FLERROR_LOG( PROGRAM_NAME, "Read error" );

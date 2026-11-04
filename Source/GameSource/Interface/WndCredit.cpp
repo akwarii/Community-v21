@@ -295,7 +295,7 @@ void CWndCredit::OnInitialUpdate()
 		if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR )
 			strfile = MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), _T( "Openning.inc" ) );
 		else
-			strfile = "Window/credit.txt";
+			strfile = "Window/Credits.txt";
 
 		//	100805	CSTRING GETBUFFER
 		if( file.Open( strfile.GetString(), "rb" ) )

@@ -7,7 +7,7 @@ description: Translate leftover Korean game data (strings, titles, dialogs, noti
 
 1. **Survey**: `py -3 -I scripts/data/hangul-survey.py [path-prefix]` lists data lines with Hangul per file. Decide per file:
    user visible (translate), identifier/label that code looks up by value (translate with care, see below), real Korean content that stays
-   (`Language/*KOR*`, `Window/credit.txt`, `Language/propLang.txt` font names, `LANG_KOR` rows, staff names), dead data (delete instead).
+   (`Language/*KOR*`, `Window/Credits.txt`, `Language/propLang.txt` font names, `LANG_KOR` rows, staff names), dead data (delete instead).
 2. **Text catalog tables (`Text/English/*.csv`) and other line based files** (titles, notices, tooltips):
    - `py -3 -I scripts/data/translate-rows.py extract <work-dir> <chunks> <file...>` (files relative to `Data/Resource`)
    - give each agent one `chunk_N.json` (about 200 rows; model `sonnet`) with the instructions: return the SAME whole line with only the Korean

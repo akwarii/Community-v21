@@ -37,7 +37,7 @@ DWORD FLAggroProp::StringToAggroID( const char * szAggroName )
 BOOL FLAggroProp::Load()
 {
 	FLToml kToml;
-	if( kToml.Load( "Mover/propAggro.toml" ) == false )
+	if( kToml.Load( "Mover/AggroSets.toml" ) == false )
 		return FALSE;
 
 	static DWORD s_dwAggroID		= 0;

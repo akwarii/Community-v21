@@ -30,7 +30,7 @@ BOOL FLSpec::Load_CooperativeContributions()
 	if( _GetContentState( CT_DONATION ) != CS_VER1 )
 		return FALSE;
 
-	const char * pszFileName= "Event/propCooperativeContributions_Event.script";
+	const char * pszFileName= "Event/DonationEvent.script";
 
 	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
 	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );

@@ -2173,7 +2173,7 @@ void CGuildCombat::ProcessCommand()
 BOOL CGuildCombat::LoadScript()
 {
 	FLToml kToml;
-	if( kToml.Load( "Guild/GuildCombat.toml" ) == false )
+	if( kToml.Load( "Guild/GuildSiege.toml" ) == false )
 		return FALSE;
 
 	ZeroMemory( m_nProcessCount, sizeof( int ) * 25 );
@@ -2281,7 +2281,7 @@ BOOL CGuildCombat::LoadScript()
 			nCount	= 2;
 		else
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML Guild/GuildCombat.toml line %d process.kind: must be open, maintenance or war ]" ), kProcess.Line( "kind" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML Guild/GuildSiege.toml line %d process.kind: must be open, maintenance or war ]" ), kProcess.Line( "kind" ) );
 			return FALSE;
 		}
 
@@ -2291,7 +2291,7 @@ BOOL CGuildCombat::LoadScript()
 		{
 			if( nSoCount >= 25 )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML Guild/GuildCombat.toml: more than 25 steps in the %s process ]" ), strKind.c_str() );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML Guild/GuildSiege.toml: more than 25 steps in the %s process ]" ), strKind.c_str() );
 				return FALSE;
 			}
 
@@ -2313,7 +2313,7 @@ BOOL CGuildCombat::LoadScript()
 				rStep.nState	= WAIT;
 			else
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML Guild/GuildCombat.toml line %d step.action: unknown action %s ]" ), kStep.Line( "action" ), strAction.c_str() );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML Guild/GuildSiege.toml line %d step.action: unknown action %s ]" ), kStep.Line( "action" ), strAction.c_str() );
 				return FALSE;
 			}
 			rStep.dwTime	= kStep.Int( "time" );

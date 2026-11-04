@@ -17,5 +17,5 @@ description: Byte-safe, encoding-aware ways to edit CP949/UTF-8/UTF-16 source an
 - **Regex on scanner formats**: strings are `"..."` that cannot span lines; `//` comments end at `\r`; `/* */` is supported; ids like `II_...` resolve through
   `Data/Resource/Define/define*.h`. Count `{`/`}` with a scanner that skips strings and comments (see `match_brace` idea in the plan history) instead of naive counting.
 - **Removing entries** (items, quests): touch every place: table row, `defineXXX.h`, `ModelData/mdlDyna.script` model entry, `.strings` text, set/accessory/exchange
-  blocks, `WorldData/PaidWorldTicket.csv`, quests that reward it. Stop servers/client first (the `.h` files are locked), build and smoke test after.
+  blocks, `WorldData/PaidWorldTickets.csv`, quests that reward it. Stop servers/client first (the `.h` files are locked), build and smoke test after.
 - **Commits**: stage explicit paths (`git add -A <folder>`), check `git status --short` for stray files, then commit; a failed `git add` pathspec stages nothing.
