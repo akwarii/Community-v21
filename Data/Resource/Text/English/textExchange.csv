@@ -1,0 +1,914 @@
+key,text,color
+TID_GAME_COLLECT_COND35,10 Garnet Piece : 1 Garnet,0xffffffff
+TID_GAME_COLLECT_COND35_FAIL,You do not have 10 Garnet Piece. Check your items and try again when you have enough.,0xffffffff
+TID_GAME_COLLECT_COND35_SUCCESS,"As a reward, 1 Garnet was added to your inventory.",0xffffffff
+TID_GAME_COLLECT_COND36,10 Turquoise Piece : 1 Turquoise,0xffffffff
+TID_GAME_COLLECT_COND36_FAIL,You do not have 10 Turquoise Piece. Check your items and try again when you have enough.,0xffffffff
+TID_GAME_COLLECT_COND36_SUCCESS,"As a reward, 1 Turquoise was added to your inventory.",0xffffffff
+TID_GAME_COLLECT_COND37,10 Aquamarine Piece : 1 Aquamarine,0xffffffff
+TID_GAME_COLLECT_COND37_FAIL,You do not have 10 Aquamarine Piece. Check your items and try again when you have enough.,0xffffffff
+TID_GAME_COLLECT_COND37_SUCCESS,"As a reward, 1 Aquamarine was added to your inventory.",0xffffffff
+TID_GAME_COLLECT_COND38,10 Amethyst Piece : 1 Amethyst,0xffffffff
+TID_MMI_12TH_ANNIVERSARY_EXCHANGE01_TEXT,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_12TH_ANNIVERSARY_EXCHANGE02_TEXT,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_CRACKS_F_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_CRACKS_F_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Crackshooter Boots (F)",0xffffffff
+TID_MMI_155_CRACKS_F_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Crackshooter Gauntlets (F)",0xffffffff
+TID_MMI_155_CRACKS_F_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Crackshooter Helmet (F)",0xffffffff
+TID_MMI_155_CRACKS_F_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Crackshooter Suit (F)",0xffffffff
+TID_MMI_155_CRACKS_M_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_CRACKS_M_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Crackshooter Boots (M)",0xffffffff
+TID_MMI_155_CRACKS_M_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Crackshooter Gauntlets (M)",0xffffffff
+TID_MMI_155_CRACKS_M_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Crackshooter Helmet (M)",0xffffffff
+TID_MMI_155_CRACKS_M_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Crackshooter Suit (M)",0xffffffff
+TID_MMI_155_ELEL_F_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_ELEL_F_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Arcanist Boots (F)",0xffffffff
+TID_MMI_155_ELEL_F_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Arcanist Gauntlets (F)",0xffffffff
+TID_MMI_155_ELEL_F_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Arcanist Helmet (F)",0xffffffff
+TID_MMI_155_ELEL_F_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Arcanist Suit (F)",0xffffffff
+TID_MMI_155_ELEL_M_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_ELEL_M_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Arcanist Boots (M)",0xffffffff
+TID_MMI_155_ELEL_M_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Arcanist Gauntlets (M)",0xffffffff
+TID_MMI_155_ELEL_M_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Arcanist Helmet (M)",0xffffffff
+TID_MMI_155_ELEL_M_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Arcanist Suit (M)",0xffffffff
+TID_MMI_155_FLOR_F_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_FLOR_F_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Seraph Boots (F)",0xffffffff
+TID_MMI_155_FLOR_F_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Seraph Gauntlets (F)",0xffffffff
+TID_MMI_155_FLOR_F_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Seraph Helmet (F)",0xffffffff
+TID_MMI_155_FLOR_F_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Seraph Suit (F)",0xffffffff
+TID_MMI_155_FLOR_M_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_FLOR_M_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Seraph Boots (M)",0xffffffff
+TID_MMI_155_FLOR_M_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Seraph Gauntlets (M)",0xffffffff
+TID_MMI_155_FLOR_M_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Seraph Helmet (M)",0xffffffff
+TID_MMI_155_FLOR_M_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Seraph Suit (M)",0xffffffff
+TID_MMI_155_FORCEM_F_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_FORCEM_F_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Force Master Boots (F)",0xffffffff
+TID_MMI_155_FORCEM_F_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Force Master Gauntlets (F)",0xffffffff
+TID_MMI_155_FORCEM_F_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Force Master Helmet (F)",0xffffffff
+TID_MMI_155_FORCEM_F_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Force Master Suit (F)",0xffffffff
+TID_MMI_155_FORCEM_M_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_FORCEM_M_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Force Master Boots (M)",0xffffffff
+TID_MMI_155_FORCEM_M_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Force Master Gauntlets (M)",0xffffffff
+TID_MMI_155_FORCEM_M_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Force Master Helmet (M)",0xffffffff
+TID_MMI_155_FORCEM_M_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Force Master Suit (M)",0xffffffff
+TID_MMI_155_LORDK_F_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_LORDK_F_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Templar Boots (F)",0xffffffff
+TID_MMI_155_LORDK_F_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Templar Gauntlets (F)",0xffffffff
+TID_MMI_155_LORDK_F_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Templar Helmet (F)",0xffffffff
+TID_MMI_155_LORDK_F_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Templar Suit (F)",0xffffffff
+TID_MMI_155_LORDK_M_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_LORDK_M_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Templar Boots (M)",0xffffffff
+TID_MMI_155_LORDK_M_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Templar Gauntlets (M)",0xffffffff
+TID_MMI_155_LORDK_M_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Templar Helmet (M)",0xffffffff
+TID_MMI_155_LORDK_M_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Templar Suit (M)",0xffffffff
+TID_MMI_155_MENT_F_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_MENT_F_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Mentalist Boots (F)",0xffffffff
+TID_MMI_155_MENT_F_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Mentalist Gauntlets (F)",0xffffffff
+TID_MMI_155_MENT_F_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Mentalist Helmet (F)",0xffffffff
+TID_MMI_155_MENT_F_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Mentalist Suit (F)",0xffffffff
+TID_MMI_155_MENT_M_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_MENT_M_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Mentalist Boots (M)",0xffffffff
+TID_MMI_155_MENT_M_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Mentalist Gauntlets (M)",0xffffffff
+TID_MMI_155_MENT_M_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Mentalist Helmet (M)",0xffffffff
+TID_MMI_155_MENT_M_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Mentalist Suit (M)",0xffffffff
+TID_MMI_155_STORMB_F_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_STORMB_F_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Slayer Boots (F)",0xffffffff
+TID_MMI_155_STORMB_F_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Slayer Gauntlets (F)",0xffffffff
+TID_MMI_155_STORMB_F_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Slayer Helmet (F)",0xffffffff
+TID_MMI_155_STORMB_F_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Slayer Suit (F)",0xffffffff
+TID_MMI_155_STORMB_M_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_STORMB_M_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Slayer Boots (M)",0xffffffff
+TID_MMI_155_STORMB_M_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Slayer Gauntlets (M)",0xffffffff
+TID_MMI_155_STORMB_M_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Slayer Helmet (M)",0xffffffff
+TID_MMI_155_STORMB_M_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Slayer Suit (M)",0xffffffff
+TID_MMI_155_WINDL_F_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_WINDL_F_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Harlequin Boots (F)",0xffffffff
+TID_MMI_155_WINDL_F_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Harlequin Gauntlets (F)",0xffffffff
+TID_MMI_155_WINDL_F_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Harlequin Helmet (F)",0xffffffff
+TID_MMI_155_WINDL_F_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Harlequin Suit (F)",0xffffffff
+TID_MMI_155_WINDL_M_CHANGE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_155_WINDL_M_CHANGE_02,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Harlequin Boots (M)",0xffffffff
+TID_MMI_155_WINDL_M_CHANGE_03,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Harlequin Gauntlets (M)",0xffffffff
+TID_MMI_155_WINDL_M_CHANGE_04,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Harlequin Helmet (M)",0xffffffff
+TID_MMI_155_WINDL_M_CHANGE_05,"15 Yggdrasil Leaf, 15 Purified Dryad's Spirits, 15 Purified Yggdrasil Tree Branch : 1 Yggdrasil Harlequin Suit (M)",0xffffffff
+TID_MMI_18CARDCHANGE_2,50 High Volcano Card (18%) Piece : 1 Unconfirmed Volcano Card (18%),0xffffffff
+TID_MMI_18CARDCHANGE_3,50 High Ocean Card (18%) Piece : 1 Unconfirmed Ocean Card (18%),0xffffffff
+TID_MMI_18CARDCHANGE_4,50 High Vacuum Card (18%) Piece : 1 Unconfirmed Vacuum Card (18%),0xffffffff
+TID_MMI_18CARDCHANGE_5,50 High Lightning Card (18%) Piece : 1 Unconfirmed Lightning Card (18%),0xffffffff
+TID_MMI_18CARDCHANGE_6,50 High Earthquake Card (18%) Piece : 1 Unconfirmed Earthquake Card (18%),0xffffffff
+TID_MMI_1STANNIVERSARY_02,"1 1 Year Anniversary Letter - 1, 1 1 Year Anniversary Letter - S, 1 1 Year Anniversary Letter - T : 1 1 Year Anniversary 1st Box",0xffffffff
+TID_MMI_1STANNIVERSARY_03,"1 1 Year Anniversary Letter - B, 1 1 Year Anniversary Letter - I, 1 1 Year Anniversary Letter - R, 1 1 Year Anniversary Letter - T, 1 1 Year Anniversary Letter - H : 1 1 Year Anniversary Birth Box",0xffffffff
+TID_MMI_1STANNIVERSARY_04,"1 1 Year Anniversary Letter - D, 1 1 Year Anniversary Letter - A, 1 1 Year Anniversary Letter - Y : 1 1 Year Anniversary Day Box",0xffffffff
+TID_MMI_1STANNIVERSARY_05,"1 1 Year Anniversary 1st Box, 1 1 Year Anniversary Birth Box, 1 1 Year Anniversary Day Box : 1 1 Year Anniversary 1st Birth Day Box",0xffffffff
+TID_MMI_22THUPDATE01_02,1 Compensation coupon : 1 Compensation Box,0xffffffff
+TID_MMI_22THUPDATE02_02,"1 Compensation coupon, 1 Old Azurite Noble Suit(M), 1 Old Azurite Noble Boots(M), 1 Old Azurite Noble Gloves(M), 1 Old Azurite Noble Crown(M), 1 Old Azurite Noble Cloak(M) : 1 Black Azurite Noble Box (M)",0xffffffff
+TID_MMI_22THUPDATE02_03,"1 Compensation coupon, 1 Old Azurite Noble Suit(F), 1 Old Azurite Noble Boots(F), 1 Old Azurite Noble Gloves(F), 1 Old Azurite Noble Crown(F), 1 Old Azurite Noble Cloak(F) : 1 Black Azurite Noble Box (F)",0xffffffff
+TID_MMI_22THWELCOMEBACK_TICKET_02,"1 Returning Warrior's Permanent Costume Ticket, 1 Returning Warrior's Setting Sun Helmet (M) : 1 Returning Warrior's Setting Sun Helmet (M)",0xffffffff
+TID_MMI_22THWELCOMEBACK_TICKET_03,"1 Returning Warrior's Permanent Costume Ticket, 1 Returning Warrior's Setting Sun Suit (M) : 1 Returning Warrior's Setting Sun Suit (M)",0xffffffff
+TID_MMI_22THWELCOMEBACK_TICKET_04,"1 Returning Warrior's Permanent Costume Ticket, 1 Returning Warrior's Setting Sun Gauntlets (M) : 1 Returning Warrior's Setting Sun Gauntlets (M)",0xffffffff
+TID_MMI_22THWELCOMEBACK_TICKET_05,"1 Returning Warrior's Permanent Costume Ticket, 1 Returning Warrior's Setting Sun Boots (M) : 1 Returning Warrior's Setting Sun Boots (M)",0xffffffff
+TID_MMI_22THWELCOMEBACK_TICKET_06,"1 Returning Warrior's Permanent Costume Ticket, 1 Returning Warrior's Setting Sun Cloak (M) : 1 Returning Warrior's Setting Sun Cloak (M)",0xffffffff
+TID_MMI_22THWELCOMEBACK_TICKET_07,"1 Returning Warrior's Permanent Costume Ticket, 1 Returning Warrior's Setting Sun Helmet (F) : 1 Returning Warrior's Setting Sun Helmet (F)",0xffffffff
+TID_MMI_22THWELCOMEBACK_TICKET_08,"1 Returning Warrior's Permanent Costume Ticket, 1 Returning Warrior's Setting Sun Suit (F) : 1 Returning Warrior's Setting Sun Suit (F)",0xffffffff
+TID_MMI_22THWELCOMEBACK_TICKET_09,"1 Returning Warrior's Permanent Costume Ticket, 1 Returning Warrior's Setting Sun Gauntlets (F) : 1 Returning Warrior's Setting Sun Gauntlets (F)",0xffffffff
+TID_MMI_22THWELCOMEBACK_TICKET_10,"1 Returning Warrior's Permanent Costume Ticket, 1 Returning Warrior's Setting Sun Boots (F) : 1 Returning Warrior's Setting Sun Boots (F)",0xffffffff
+TID_MMI_22THWELCOMEBACK_TICKET_11,"1 Returning Warrior's Permanent Costume Ticket, 1 Returning Warrior's Setting Sun Cloak (F) : 1 Returning Warrior's Setting Sun Cloak (F)",0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_02,4 Returning Character Exchange Token : 1 Returning Warrior's Permanent Costume Ticket,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_03,3 Returning Character Exchange Token : 1 Road Templar Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_04,3 Returning Character Exchange Token : 1 Storm Nox Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_05,3 Returning Character Exchange Token : 1 Florist Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_06,3 Returning Character Exchange Token : 1 Postmaster Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_07,3 Returning Character Exchange Token : 1 Nanemvis Rod Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_08,3 Returning Character Exchange Token : 1 Mentalist Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_09,3 Returning Character Exchange Token : 1 Windrocker Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_10,3 Returning Character Exchange Token : 1 Crackshooter Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_11,2 Returning Character Exchange Token : 1 Lv. 105 Cruentus Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_12,2 Returning Character Exchange Token : 1 Lv. 105 Nox Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_13,2 Returning Character Exchange Token : 1 Lv. 105 Revenio Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_14,2 Returning Character Exchange Token : 1 Lv. 105 Grim Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_15,2 Returning Character Exchange Token : 1 Lv. 105 Nanemvis Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_16,2 Returning Character Exchange Token : 1 Lv. 105 Twilight Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_17,2 Returning Character Exchange Token : 1 Lv. 105 Velox Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_18,2 Returning Character Exchange Token : 1 Lv. 105 Acer Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_19,1 Returning Character Exchange Token : 1 Lv. 60 Cruentus Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_20,1 Returning Character Exchange Token : 1 Lv. 60 Nox Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_21,1 Returning Character Exchange Token : 1 Lv. 60 Revenio Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_22,1 Returning Character Exchange Token : 1 Lv. 60 Grim Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_23,1 Returning Character Exchange Token : 1 Lv. 60 Nanemvis Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_24,1 Returning Character Exchange Token : 1 Lv. 60 Twilight Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_25,1 Returning Character Exchange Token : 1 Lv. 60 Velox Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_26,1 Returning Character Exchange Token : 1 Lv. 60 Acer Box,0xffffffff
+TID_MMI_22THWELCOMEBACK_TOKEN_27,1 Returning Character Exchange Token : 1 Power Buff Box,0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_FEMALE_ARMOR_EXCHANGE_2015_TEXT_01,1 Armor Token : 1 Knight Warpon set (F) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_FEMALE_ARMOR_EXCHANGE_2015_TEXT_02,1 Armor Token : 1 Blade Einy set (F) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_FEMALE_ARMOR_EXCHANGE_2015_TEXT_03,1 Armor Token : 1 Psykeeper Ropang set (F) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_FEMALE_ARMOR_EXCHANGE_2015_TEXT_04,1 Armor Token : 1 Elementor Myuran set (F) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_FEMALE_ARMOR_EXCHANGE_2015_TEXT_05,1 Armor Token : 1 Billposter Alext set (F) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_FEMALE_ARMOR_EXCHANGE_2015_TEXT_06,1 Armor Token : 1 Ringmaster Pact set (F) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_FEMALE_ARMOR_EXCHANGE_2015_TEXT_07,1 Armor Token : 1 Jester Katria set (F) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_FEMALE_ARMOR_EXCHANGE_2015_TEXT_08,1 Armor Token : 1 Ranger Oska set (F) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_MALE_ARMOR_EXCHANGE_2015_TEXT_01,1 Armor Token : 1 Knight Warpon set (M) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_MALE_ARMOR_EXCHANGE_2015_TEXT_02,1 Armor Token : 1 Blade Einy set (M) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_MALE_ARMOR_EXCHANGE_2015_TEXT_03,1 Armor Token : 1 Psykeeper Ropang set (M) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_MALE_ARMOR_EXCHANGE_2015_TEXT_04,1 Armor Token : 1 Elementor Myuran set (M) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_MALE_ARMOR_EXCHANGE_2015_TEXT_05,1 Armor Token : 1 Billposter Alext set (M) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_MALE_ARMOR_EXCHANGE_2015_TEXT_06,1 Armor Token : 1 Ringmaster Pact set (M) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_MALE_ARMOR_EXCHANGE_2015_TEXT_07,1 Armor Token : 1 Jester Katria set (M) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_MALE_ARMOR_EXCHANGE_2015_TEXT_08,1 Armor Token : 1 Ranger Oska set (M) (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015_TEXT_01,1 Weapon Token : 1 Magician Historic weapon set (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015_TEXT_02,1 Weapon Token : 1 Mercenary Historic weapon set (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015_TEXT_03,1 Weapon Token : 1 Acrobat Historic weapon set (30 days),0xffffffff
+TID_MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015_TEXT_04,1 Weapon Token : 1 Assist Historic weapon set (30 days),0xffffffff
+TID_MMI_ANNIVERSARY01_02,100 IDS_PROPITEM_TXT_028715 : 1 IDS_PROPITEM_TXT_028725,0xffffffff
+TID_MMI_ANNIVERSARY01_03,60 IDS_PROPITEM_TXT_028715 : 1 Tiny Tanuki,0xffffffff
+TID_MMI_ANNIVERSARY01_04,25 IDS_PROPITEM_TXT_028715 : 1 Scroll of Amplification Q (1 Day),0xffffffff
+TID_MMI_ANNIVERSARY01_05,10 IDS_PROPITEM_TXT_028715 : 1 IDS_PROPITEM_TXT_028739,0xffffffff
+TID_MMI_ANNIVERSARY01_08,1 IDS_PROPITEM_TXT_028715 : 1 Potion of Recklessness,0xffffffff
+TID_MMI_ANNIVERSARY01_09,1 IDS_PROPITEM_TXT_028715 : 1 Potion of Swiftness,0xffffffff
+TID_MMI_ANNIVERSARY01_10,1 IDS_PROPITEM_TXT_028715 : 1 Potion of Accuracy,0xffffffff
+TID_MMI_ANNIVERSARY01_11,1 IDS_PROPITEM_TXT_028715 : 1 Potion of Clarity,0xffffffff
+TID_MMI_ANNIVERSARY01_12,1 IDS_PROPITEM_TXT_028715 : 1 Elixir of Stone,0xffffffff
+TID_MMI_ANNIVERSARY01_13,1 IDS_PROPITEM_TXT_028715 : 1 Elixir of Anti-Magic,0xffffffff
+TID_MMI_ANNIVERSARY01_14,1 IDS_PROPITEM_TXT_028715 : 1 Elixir of Flowing Thought,0xffffffff
+TID_MMI_ANNIVERSARY01_15,1 IDS_PROPITEM_TXT_028715 : 1 Elixir of the Sorceror,0xffffffff
+TID_MMI_ANNIVERSARY01_16,1 IDS_PROPITEM_TXT_028715 : 1 Elixir of Evasion,0xffffffff
+TID_MMI_ANNIVERSARY01_17,1 IDS_PROPITEM_TXT_028715 : 1 Concoction of Profuse Bleeding,0xffffffff
+TID_MMI_ANNIVERSARY02_02,30 IDS_PROPITEM_TXT_028717 : 1 IDS_PROPITEM_TXT_028745,0xffffffff
+TID_MMI_ANNIVERSARY02_03,10 IDS_PROPITEM_TXT_028717 : 1 Fire Card (A),0xffffffff
+TID_MMI_ANNIVERSARY02_04,10 IDS_PROPITEM_TXT_028717 : 1 Water Card (A),0xffffffff
+TID_MMI_ANNIVERSARY02_05,10 IDS_PROPITEM_TXT_028717 : 1 Wind Card (A),0xffffffff
+TID_MMI_ANNIVERSARY02_06,10 IDS_PROPITEM_TXT_028717 : 1 Electric Card (A),0xffffffff
+TID_MMI_ANNIVERSARY02_07,10 IDS_PROPITEM_TXT_028717 : 1 Land Card (A),0xffffffff
+TID_MMI_ANNIVERSARY02_08,10 IDS_PROPITEM_TXT_028717 : 1 Volcano Card (7%),0xffffffff
+TID_MMI_ANNIVERSARY02_09,10 IDS_PROPITEM_TXT_028717 : 1 Ocean Card (7%),0xffffffff
+TID_MMI_ANNIVERSARY02_10,10 IDS_PROPITEM_TXT_028717 : 1 Lightning Card (7%),0xffffffff
+TID_MMI_ANNIVERSARY02_11,10 IDS_PROPITEM_TXT_028717 : 1 Earthquake Card (7%),0xffffffff
+TID_MMI_ANNIVERSARY02_12,10 IDS_PROPITEM_TXT_028717 : 1 Vacuum Card (7%),0xffffffff
+TID_MMI_ANNIVERSARY03_02,"1 IDS_PROPITEM_TXT_028741, 1 IDS_PROPITEM_TXT_028743, 1 IDS_PROPITEM_TXT_028745 : 1 IDS_PROPITEM_TXT_028747",0xffffffff
+TID_MMI_ANNIVERSARY04_02,1 IDS_PROPITEM_TXT_028735 : 1 Curtana,0xffffffff
+TID_MMI_ANNIVERSARY04_03,1 IDS_PROPITEM_TXT_028735 : 1 Celestial Edge,0xffffffff
+TID_MMI_ANNIVERSARY04_04,1 IDS_PROPITEM_TXT_028735 : 1 Harbinger,0xffffffff
+TID_MMI_ANNIVERSARY04_05,1 IDS_PROPITEM_TXT_028735 : 1 Heavens Gate,0xffffffff
+TID_MMI_ANNIVERSARY04_06,1 IDS_PROPITEM_TXT_028735 : 1 K Fang,0xffffffff
+TID_MMI_ANNIVERSARY04_07,1 IDS_PROPITEM_TXT_028735 : 1 Butcher's Carnage,0xffffffff
+TID_MMI_ANNIVERSARY04_08,1 IDS_PROPITEM_TXT_028735 : 1 Dragon's Rain,0xffffffff
+TID_MMI_ANNIVERSARY04_09,1 IDS_PROPITEM_TXT_028735 : 1 Dementia,0xffffffff
+TID_MMI_ANNIVERSARY04_10,1 IDS_PROPITEM_TXT_028735 : 1 Maw of Judgment,0xffffffff
+TID_MMI_ANNIVERSARY04_11,1 IDS_PROPITEM_TXT_028735 : 1 Heart of Rhisis,0xffffffff
+TID_MMI_ANNIVERSARY04_12,1 IDS_PROPITEM_TXT_028735 : 1 Oracle,0xffffffff
+TID_MMI_ANNIVERSARY04_13,1 IDS_PROPITEM_TXT_028735 : 1 Scepter of Disorder,0xffffffff
+TID_MMI_ANNIVERSARY04_14,1 IDS_PROPITEM_TXT_028735 : 1 Roika's Stave,0xffffffff
+TID_MMI_ANNIVERSARY04_15,1 IDS_PROPITEM_TXT_028735 : 1 Tome of Obeah,0xffffffff
+TID_MMI_ARMORBOX_EXCHANGE01_TEXT,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_ARMORBOX_EXCHANGE02_TEXT,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_BARUNA_CARD_EXCHANGE_02,20 Volcano Card (12%) : 1 Volcano Baruna Card 15%,0xffffffff
+TID_MMI_BARUNA_CARD_EXCHANGE_03,20 Ocean Card (12%) : 1 Ocean Baruna Card 15%,0xffffffff
+TID_MMI_BARUNA_CARD_EXCHANGE_04,20 Vacuum Card (12%) : 1 Vacuum Baruna Card 15%,0xffffffff
+TID_MMI_BARUNA_CARD_EXCHANGE_05,20 Lightning Card (12%) : 1 Lightning Baruna Card 15%,0xffffffff
+TID_MMI_BARUNA_CARD_EXCHANGE_06,20 Earthquake Card (12%) : 1 Earthquake Baruna Card 15%,0xffffffff
+TID_MMI_BEHEMOTHSMELTEVENT_10_14_TEXT,1 Old Guardian's Two-Handed Sword : 1 Lucky Glasses Box,0xffffffff
+TID_MMI_BEHEMOTHSMELTEVENT_15_19_TEXT,1 Old Guardian's Two-Handed Sword : 1 Tiny Tanuki,0xffffffff
+TID_MMI_BEHEMOTHSMELTEVENT_20_TEXT,1 Old Guardian's Two-Handed Sword : 1 Celestial Edge,0xffffffff
+TID_MMI_BEHEMOTHSMELTEVENT_5_9_TEXT,1 Old Guardian's Two-Handed Sword : 1 Power Scroll,0xffffffff
+TID_MMI_BEHEMOTHSMELTEVENT_BOW_DESCRIPTION,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_BEHEMOTHSMELTEVENT_KNUCKLE_DESCRIPTION,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_BEHEMOTHSMELTEVENT_ONEAXE_DESCRIPTION,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_BEHEMOTHSMELTEVENT_ONESWORD_DESCRIPTION,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_BEHEMOTHSMELTEVENT_STAFF_DESCRIPTION,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_BEHEMOTHSMELTEVENT_STICK_DESCRIPTION,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_BEHEMOTHSMELTEVENT_TWOAXE_DESCRIPTION,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_BEHEMOTHSMELTEVENT_TWOSWORD_DESCRIPTION,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_BEHEMOTHSMELTEVENT_WAND_DESCRIPTION,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_BEHEMOTHSMELTEVENT_YOYO_DESCRIPTION,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_CARD_EXCHANGE_02,20 Fire Card (S) : 1 Fire Card (R),0xffffffff
+TID_MMI_CARD_EXCHANGE_03,20 Water Card (S) : 1 Water Card (R),0xffffffff
+TID_MMI_CARD_EXCHANGE_04,20 Electric Card (S) : 1 Electric Card (R),0xffffffff
+TID_MMI_CARD_EXCHANGE_05,20 Land Card (S) : 1 Land Card (R),0xffffffff
+TID_MMI_CARD_EXCHANGE_06,20 Volcano Card (10%) : 1 Volcano Card (12%),0xffffffff
+TID_MMI_CARD_EXCHANGE_07,20 Ocean Card (10%) : 1 Ocean Card (12%),0xffffffff
+TID_MMI_CARD_EXCHANGE_08,20 Vacuum Card (10%) : 1 Vacuum Card (12%),0xffffffff
+TID_MMI_CARD_EXCHANGE_09,20 Lightening Card (10%) : 1 Lightning Card (12%),0xffffffff
+TID_MMI_CARD_EXCHANGE_10,20 Earthquake Card (10%) : 1 Earthquake Card (12%),0xffffffff
+TID_MMI_CARNATION_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_CARNATION_02,400 IDS_PROPITEM_TXT_028345 : 1 IDS_PROPITEM_TXT_028351,0xffffffff
+TID_MMI_CARNATION_07,30 IDS_PROPITEM_TXT_028345 : 1 Scroll of Selected Party,0xffffffff
+TID_MMI_CARNATION_08,5 IDS_PROPITEM_TXT_028345 : 1 Refresher Hold,0xffffffff
+TID_MMI_CARNATION_09,5 IDS_PROPITEM_TXT_028345 : 1 Vital Drink X,0xffffffff
+TID_MMI_CARNATION_ACCESSORY_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_CARNATION_ACCESSORY_02,"1 IDS_PROPITEM_TXT_028351, 1 IDS_PROPITEM_TXT_028349 : 1 IDS_PROPITEM_TXT_028353",0xffffffff
+TID_MMI_CATEVENT_2,"25 IDS_PROPITEM_TXT_027645, 25 IDS_PROPITEM_TXT_027647, 5 IDS_PROPITEM_TXT_027649 : 1 IDS_PROPITEM_TXT_027651",0xffffffff
+TID_MMI_COSTUME_EXCHANGE01_TEXT_01,300 OMG Coupon (Red) : 1 2015 Helmet of the Setting Sun Set (F),0xffffffff
+TID_MMI_COSTUME_EXCHANGE01_TEXT_02,300 OMG Coupon (Red) : 1 2015 Helmet of the Setting Sun (M),0xffffffff
+TID_MMI_COSTUME_EXCHANGE01_TEXT_03,300 OMG Coupon (Red) : 1 2015 Helmet of the Rising Sun (F),0xffffffff
+TID_MMI_COSTUME_EXCHANGE01_TEXT_04,300 OMG Coupon (Red) : 1 2015 Helmet of the Rising Sun (M),0xffffffff
+TID_MMI_COSTUME_EXCHANGE01_TEXT_05,300 OMG Coupon (Red) : 1 2016 Ninja Hat (F),0xffffffff
+TID_MMI_COSTUME_EXCHANGE01_TEXT_06,300 OMG Coupon (Red) : 1 2016 Ninja Hat (M),0xffffffff
+TID_MMI_COSTUME_EXCHANGE02_TEXT_01,300 OMG Coupon (Yellow) : 1 2015 Suit of the Setting Sun (F),0xffffffff
+TID_MMI_COSTUME_EXCHANGE02_TEXT_02,300 OMG Coupon (Yellow) : 1 2015 Suit of the Setting Sun (M),0xffffffff
+TID_MMI_COSTUME_EXCHANGE02_TEXT_03,300 OMG Coupon (Yellow) : 1 2015 Suit of the Rising Sun (F),0xffffffff
+TID_MMI_COSTUME_EXCHANGE02_TEXT_04,300 OMG Coupon (Yellow) : 1 2015 Suit of the Rising Sun (M),0xffffffff
+TID_MMI_COSTUME_EXCHANGE02_TEXT_05,300 OMG Coupon (Yellow) : 1 2016 Ninja Suit (F),0xffffffff
+TID_MMI_COSTUME_EXCHANGE02_TEXT_06,300 OMG Coupon (Yellow) : 1 2016 Ninja Suit (M),0xffffffff
+TID_MMI_COSTUME_EXCHANGE03_TEXT_01,300 OMG Coupon (Blue) : 1 2015 Gauntlets of the Setting Sun (F),0xffffffff
+TID_MMI_COSTUME_EXCHANGE03_TEXT_02,300 OMG Coupon (Blue) : 1 2015 Gauntlets of the Setting Sun (M),0xffffffff
+TID_MMI_COSTUME_EXCHANGE03_TEXT_03,300 OMG Coupon (Blue) : 1 2015 Gauntlets of the Rising Sun (F),0xffffffff
+TID_MMI_COSTUME_EXCHANGE03_TEXT_04,300 OMG Coupon (Blue) : 1 2015 Gauntlets of the Rising Sun (M),0xffffffff
+TID_MMI_COSTUME_EXCHANGE03_TEXT_05,300 OMG Coupon (Blue) : 1 2016 Ninja Gloves (F),0xffffffff
+TID_MMI_COSTUME_EXCHANGE03_TEXT_06,300 OMG Coupon (Blue) : 1 2016 Ninja Gloves (M),0xffffffff
+TID_MMI_COSTUME_EXCHANGE04_TEXT_01,300 OMG Coupon (Green) : 1 2015 Boots of the Setting Sun (F),0xffffffff
+TID_MMI_COSTUME_EXCHANGE04_TEXT_02,300 OMG Coupon (Green) : 1 2015 Boots of the Setting Sun (M),0xffffffff
+TID_MMI_COSTUME_EXCHANGE04_TEXT_03,300 OMG Coupon (Green) : 1 2015 Boots of the Rising Sun (F),0xffffffff
+TID_MMI_COSTUME_EXCHANGE04_TEXT_04,300 OMG Coupon (Green) : 1 2015 Boots of the Rising Sun (M),0xffffffff
+TID_MMI_COSTUME_EXCHANGE04_TEXT_05,300 OMG Coupon (Green) : 1 2016 Ninja Shoes (F),0xffffffff
+TID_MMI_COSTUME_EXCHANGE04_TEXT_06,300 OMG Coupon (Green) : 1 2016 Ninja Shoes (M),0xffffffff
+TID_MMI_COSTUME_EXCHANGE05_TEXT_01,"5 OMG Coupon (Red), 5 OMG Coupon (Yellow), 3 OMG Coupon (Blue), 3 OMG Coupon (Green) : 1 FlyForFun Bundle Box",0xffffffff
+TID_MMI_COSTUME_EXCHANGE05_TEXT_02,"5 OMG Coupon (Red), 5 OMG Coupon (Yellow), 3 OMG Coupon (Blue), 3 OMG Coupon (Green) : 1 Morning Coffee Box",0xffffffff
+TID_MMI_COSTUME_EXCHANGE07_TEXT_02,"10 OMG Coupon (Red), 10 OMG Coupon (Yellow), 10 OMG Coupon (Blue), 20 OMG Coupon (Green) : 5 Sun/Moonstone Box",0xffffffff
+TID_MMI_DEVILWEAPON_NEW_02,"350 Meteonyker's Claw, 250 Yggdrasil Leaf, 15 Purified Yggdrasil Tree Branch, 20 Purified Dryad's Spirits, 40 Guild Siege Coin, 1 Ultimate Devil's One-hand Sword Shard : 1 Ultimate Devil's One-hand Sword",0xffffffff
+TID_MMI_DEVILWEAPON_NEW_03,"350 Meteonyker's Claw, 250 Yggdrasil Leaf, 15 Purified Yggdrasil Tree Branch, 20 Purified Dryad's Spirits, 40 Guild Siege Coin, 1 Ultimate Devil's Two-hand Sword Shard : 1 Ultimate Devil's Two-hand Sword",0xffffffff
+TID_MMI_DEVILWEAPON_NEW_04,"350 Meteonyker's Claw, 250 Yggdrasil Leaf, 15 Purified Yggdrasil Tree Branch, 20 Purified Dryad's Spirits, 40 Guild Siege Coin, 1 Ultimate Devil's One-hand Axe Shard : 1 Ultimate Devil's One-hand Axe",0xffffffff
+TID_MMI_DEVILWEAPON_NEW_05,"350 Meteonyker's Claw, 250 Yggdrasil Leaf, 15 Purified Yggdrasil Tree Branch, 20 Purified Dryad's Spirits, 40 Guild Siege Coin, 1 Ultimate Devil's Two-hand Axe Shard : 1 Ultimate Devil's Two-hand Axe",0xffffffff
+TID_MMI_DEVILWEAPON_NEW_06,"350 Meteonyker's Claw, 250 Yggdrasil Leaf, 15 Purified Yggdrasil Tree Branch, 20 Purified Dryad's Spirits, 40 Guild Siege Coin, 1 Ultimate Devil's Knuckle Shard : 1 Ultimate Devil's Knuckle",0xffffffff
+TID_MMI_DEVILWEAPON_NEW_07,"350 Meteonyker's Claw, 250 Yggdrasil Leaf, 15 Purified Yggdrasil Tree Branch, 20 Purified Dryad's Spirits, 40 Guild Siege Coin, 1 Ultimate Devil's Stick Shard : 1 Ultimate Devil's Stick",0xffffffff
+TID_MMI_DEVILWEAPON_NEW_08,"350 Meteonyker's Claw, 250 Yggdrasil Leaf, 15 Purified Yggdrasil Tree Branch, 20 Purified Dryad's Spirits, 40 Guild Siege Coin, 1 Ultimate Devil's Wand Shard : 1 Ultimate Devil's Wand",0xffffffff
+TID_MMI_DEVILWEAPON_NEW_09,"350 Meteonyker's Claw, 250 Yggdrasil Leaf, 15 Purified Yggdrasil Tree Branch, 20 Purified Dryad's Spirits, 40 Guild Siege Coin, 1 Ultimate Devil's Staff Shard : 1 Ultimate Devil's Staff",0xffffffff
+TID_MMI_DEVILWEAPON_NEW_10,"350 Meteonyker's Claw, 250 Yggdrasil Leaf, 15 Purified Yggdrasil Tree Branch, 20 Purified Dryad's Spirits, 40 Guild Siege Coin, 1 Ultimate Devil's Yo-Yo Shard : 1 Ultimate Devil's Yo-Yo",0xffffffff
+TID_MMI_DEVILWEAPON_NEW_11,"350 Meteonyker's Claw, 250 Yggdrasil Leaf, 15 Purified Yggdrasil Tree Branch, 20 Purified Dryad's Spirits, 40 Guild Siege Coin, 1 Ultimate Devil's Bow Shard : 1 Ultimate Devil's Bow",0xffffffff
+TID_MMI_DEVILWEAPON_NEW_12,"350 Meteonyker's Claw, 250 Yggdrasil Leaf, 15 Purified Yggdrasil Tree Branch, 20 Purified Dryad's Spirits, 40 Guild Siege Coin, 1 Devil's Shield Shard : 1 Devil's Shield",0xffffffff
+TID_MMI_DEVILWEAPON_QUE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_DEVILWEAPON_QUE_02,1 Pendant of Eternity : 1 Pendant of Eternity,0xffffffff
+TID_MMI_DEVILWEAPON_QUE_03,1 Strange Fruit : 1 Strange Fruit 2020,0xffffffff
+TID_MMI_DEVILWEAPON_SHARD_02,"350 Blood of Drakul, 250 Cursed Blood of Drakul, 15 Kheldor's Helm, 20 General Razgul's Horn, 40 Heart of Chief Keokuk, 60 Ankou's Scale, 50 Demon Horn, 50 Devil Skull, 40 Strange Fruit, 70 Pendant of Eternity : 1 Ultimate Devil's One-hand Sword Shard",0xffffffff
+TID_MMI_DEVILWEAPON_SHARD_03,"350 Blood of Drakul, 250 Cursed Blood of Drakul, 15 Kheldor's Helm, 20 General Razgul's Horn, 40 Heart of Chief Keokuk, 60 Ankou's Scale, 50 Demon Horn, 50 Devil Skull, 40 Strange Fruit, 70 Pendant of Eternity : 1 Ultimate Devil's Two-hand Sword Shard",0xffffffff
+TID_MMI_DEVILWEAPON_SHARD_04,"350 Blood of Drakul, 250 Cursed Blood of Drakul, 15 Kheldor's Helm, 20 General Razgul's Horn, 40 Heart of Chief Keokuk, 60 Ankou's Scale, 50 Demon Horn, 50 Devil Skull, 40 Strange Fruit, 70 Pendant of Eternity : 1 Ultimate Devil's One-hand Axe Shard",0xffffffff
+TID_MMI_DEVILWEAPON_SHARD_05,"350 Blood of Drakul, 250 Cursed Blood of Drakul, 15 Kheldor's Helm, 20 General Razgul's Horn, 40 Heart of Chief Keokuk, 60 Ankou's Scale, 50 Demon Horn, 50 Devil Skull, 40 Strange Fruit, 70 Pendant of Eternity : 1 Ultimate Devil's Two-hand Axe Shard",0xffffffff
+TID_MMI_DEVILWEAPON_SHARD_06,"350 Blood of Drakul, 250 Cursed Blood of Drakul, 15 Kheldor's Helm, 20 General Razgul's Horn, 40 Heart of Chief Keokuk, 60 Ankou's Scale, 50 Demon Horn, 50 Devil Skull, 40 Strange Fruit, 70 Pendant of Eternity : 1 Ultimate Devil's Knuckle Shard",0xffffffff
+TID_MMI_DEVILWEAPON_SHARD_07,"350 Blood of Drakul, 250 Cursed Blood of Drakul, 15 Kheldor's Helm, 20 General Razgul's Horn, 40 Heart of Chief Keokuk, 60 Ankou's Scale, 50 Demon Horn, 50 Devil Skull, 40 Strange Fruit, 70 Pendant of Eternity : 1 Ultimate Devil's Stick Shard",0xffffffff
+TID_MMI_DEVILWEAPON_SHARD_08,"350 Blood of Drakul, 250 Cursed Blood of Drakul, 15 Kheldor's Helm, 20 General Razgul's Horn, 40 Heart of Chief Keokuk, 60 Ankou's Scale, 50 Demon Horn, 50 Devil Skull, 40 Strange Fruit, 70 Pendant of Eternity : 1 Ultimate Devil's Wand Shard",0xffffffff
+TID_MMI_DEVILWEAPON_SHARD_09,"350 Blood of Drakul, 250 Cursed Blood of Drakul, 15 Kheldor's Helm, 20 General Razgul's Horn, 40 Heart of Chief Keokuk, 60 Ankou's Scale, 50 Demon Horn, 50 Devil Skull, 40 Strange Fruit, 70 Pendant of Eternity : 1 Ultimate Devil's Staff Shard",0xffffffff
+TID_MMI_DEVILWEAPON_SHARD_10,"350 Blood of Drakul, 250 Cursed Blood of Drakul, 15 Kheldor's Helm, 20 General Razgul's Horn, 40 Heart of Chief Keokuk, 60 Ankou's Scale, 50 Demon Horn, 50 Devil Skull, 40 Strange Fruit, 70 Pendant of Eternity : 1 Ultimate Devil's Yo-Yo Shard",0xffffffff
+TID_MMI_DEVILWEAPON_SHARD_11,"350 Blood of Drakul, 250 Cursed Blood of Drakul, 15 Kheldor's Helm, 20 General Razgul's Horn, 40 Heart of Chief Keokuk, 60 Ankou's Scale, 50 Demon Horn, 50 Devil Skull, 40 Strange Fruit, 70 Pendant of Eternity : 1 Ultimate Devil's Bow Shard",0xffffffff
+TID_MMI_DEVILWEAPON_SHARD_12,"350 Blood of Drakul, 250 Cursed Blood of Drakul, 15 Kheldor's Helm, 20 General Razgul's Horn, 40 Heart of Chief Keokuk, 60 Ankou's Scale, 50 Demon Horn, 50 Devil Skull, 40 Strange Fruit, 70 Pendant of Eternity : 1 Devil's Shield Shard",0xffffffff
+TID_MMI_DEXBARUNACHANGE_2,50 Enhanced Ancient Rune Piece (Sigel) - DEX : 1 Unconfirmed Ancient Rune (Sigel) - DEX,0xffffffff
+TID_MMI_DEXBARUNACHANGE_3,50 Enhanced Ancient Rune Piece (Berk) - DEX : 1 Unconfirmed Ancient Rune (Berk) - DEX,0xffffffff
+TID_MMI_DEXBARUNACHANGE_4,50 Enhanced Ancient Rune Piece (Zera) - DEX : 1 Unconfirmed Ancient Rune (Zera) - DEX,0xffffffff
+TID_MMI_DEXBARUNACHANGE_5,50 Enhanced Ancient Rune Piece (Manaz) - DEX : 1 Unconfirmed Ancient Rune (Manaz) - DEX,0xffffffff
+TID_MMI_DEXBARUNACHANGE_6,50 Enhanced Ancient Rune Piece (Aeo) - DEX : 1 Unconfirmed Ancient Rune (Aeo) - DEX,0xffffffff
+TID_MMI_DEXBARUNACHANGE_7,50 Enhanced Ancient Rune Piece (Tir) - DEX : 1 Unconfirmed Ancient Rune (Tir) - DEX,0xffffffff
+TID_MMI_DRAGONQUEEN_F_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_DRAGONQUEEN_M_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_02,1 Dungeon Weapon Ticket : 1 IDS_PROPITEM_TXT_028003,0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_03,80 IDS_PROPITEM_TXT_028003 : 1 Bileire Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_04,80 IDS_PROPITEM_TXT_028003 : 1 Bileire Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_05,80 IDS_PROPITEM_TXT_028003 : 1 Bileire Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_06,80 IDS_PROPITEM_TXT_028003 : 1 Bileire Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_07,80 IDS_PROPITEM_TXT_028003 : 1 Bilari Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_08,80 IDS_PROPITEM_TXT_028003 : 1 Bilari Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_09,80 IDS_PROPITEM_TXT_028003 : 1 Bilari Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_10,80 IDS_PROPITEM_TXT_028003 : 1 Bilari Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_100,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bilari Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_101,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Heraud Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_102,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Herainn Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_103,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curio Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_104,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curena Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_105,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hainure Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_106,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hanira Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_107,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Reine Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_108,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Rayne Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_109,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roenier Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_11,80 IDS_PROPITEM_TXT_028003 : 1 Heraud Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_110,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roelayne Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_111,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Reffiro Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_112,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Rephira Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_113,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lippin Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_114,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lypine Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_115,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bileire Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_116,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bilari Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_117,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Heraud Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_118,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Herainn Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_119,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curio Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_12,80 IDS_PROPITEM_TXT_028003 : 1 Heraud Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_120,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curena Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_121,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hainure Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_122,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hanira Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_123,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Reine Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_124,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Rayne Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_125,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roenier Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_126,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roelayne Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_127,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Reffiro Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_128,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Rephira Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_129,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lippin Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_13,80 IDS_PROPITEM_TXT_028003 : 1 Heraud Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_130,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lypine Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_14,80 IDS_PROPITEM_TXT_028003 : 1 Heraud Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_15,80 IDS_PROPITEM_TXT_028003 : 1 Herainn Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_16,80 IDS_PROPITEM_TXT_028003 : 1 Herainn Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_17,80 IDS_PROPITEM_TXT_028003 : 1 Herainn Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_18,80 IDS_PROPITEM_TXT_028003 : 1 Herainn Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_19,80 IDS_PROPITEM_TXT_028003 : 1 Curio Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_20,80 IDS_PROPITEM_TXT_028003 : 1 Curio Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_21,80 IDS_PROPITEM_TXT_028003 : 1 Curio Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_22,80 IDS_PROPITEM_TXT_028003 : 1 Curio Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_23,80 IDS_PROPITEM_TXT_028003 : 1 Curena Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_24,80 IDS_PROPITEM_TXT_028003 : 1 Curena Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_25,80 IDS_PROPITEM_TXT_028003 : 1 Curena Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_26,80 IDS_PROPITEM_TXT_028003 : 1 Curena Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_27,80 IDS_PROPITEM_TXT_028003 : 1 Hainure Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_28,80 IDS_PROPITEM_TXT_028003 : 1 Hainure Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_29,80 IDS_PROPITEM_TXT_028003 : 1 Hainure Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_30,80 IDS_PROPITEM_TXT_028003 : 1 Hainure Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_31,80 IDS_PROPITEM_TXT_028003 : 1 Hanira Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_32,80 IDS_PROPITEM_TXT_028003 : 1 Hanira Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_33,80 IDS_PROPITEM_TXT_028003 : 1 Hanira Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_34,80 IDS_PROPITEM_TXT_028003 : 1 Hanira Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_35,80 IDS_PROPITEM_TXT_028003 : 1 Reine Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_36,80 IDS_PROPITEM_TXT_028003 : 1 Reine Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_37,80 IDS_PROPITEM_TXT_028003 : 1 Reine Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_38,80 IDS_PROPITEM_TXT_028003 : 1 Reine Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_39,80 IDS_PROPITEM_TXT_028003 : 1 Rayne Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_40,80 IDS_PROPITEM_TXT_028003 : 1 Rayne Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_41,80 IDS_PROPITEM_TXT_028003 : 1 Rayne Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_42,80 IDS_PROPITEM_TXT_028003 : 1 Rayne Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_43,80 IDS_PROPITEM_TXT_028003 : 1 Roenier Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_44,80 IDS_PROPITEM_TXT_028003 : 1 Roenier Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_45,80 IDS_PROPITEM_TXT_028003 : 1 Roenier Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_46,80 IDS_PROPITEM_TXT_028003 : 1 Roenier Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_47,80 IDS_PROPITEM_TXT_028003 : 1 Roelayne Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_48,80 IDS_PROPITEM_TXT_028003 : 1 Roelayne Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_49,80 IDS_PROPITEM_TXT_028003 : 1 Roelayne Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_50,80 IDS_PROPITEM_TXT_028003 : 1 Roelayne Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_51,80 IDS_PROPITEM_TXT_028003 : 1 Reffiro Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_52,80 IDS_PROPITEM_TXT_028003 : 1 Reffiro Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_53,80 IDS_PROPITEM_TXT_028003 : 1 Reffiro Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_54,80 IDS_PROPITEM_TXT_028003 : 1 Reffiro Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_55,80 IDS_PROPITEM_TXT_028003 : 1 Rephira Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_56,80 IDS_PROPITEM_TXT_028003 : 1 Rephira Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_57,80 IDS_PROPITEM_TXT_028003 : 1 Rephira Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_58,80 IDS_PROPITEM_TXT_028003 : 1 Rephira Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_59,80 IDS_PROPITEM_TXT_028003 : 1 Lippin Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_60,80 IDS_PROPITEM_TXT_028003 : 1 Lippin Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_61,80 IDS_PROPITEM_TXT_028003 : 1 Lippin Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_62,80 IDS_PROPITEM_TXT_028003 : 1 Lippin Boots (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_63,80 IDS_PROPITEM_TXT_028003 : 1 Lypine Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_64,80 IDS_PROPITEM_TXT_028003 : 1 Lypine Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_65,80 IDS_PROPITEM_TXT_028003 : 1 Lypine Gauntlets (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_66,80 IDS_PROPITEM_TXT_028003 : 1 Lypine Boots (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_67,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bileire Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_68,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bilari Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_69,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Heraud Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_70,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Herainn Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_71,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curio Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_72,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curena Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_73,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hainure Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_74,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hanira Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_75,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Reine Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_76,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Rayne Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_77,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roenier Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_78,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roelayne Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_79,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Reffiro Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_80,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Rephira Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_81,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lippin Helmet (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_82,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lypine Helmet (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_83,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bileire Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_84,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bilari Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_85,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Heraud Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_86,120 IDS_PROPITEM_TXT_028003 : 1 Piercing Herainn Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_87,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curio Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_88,120 IDS_PROPITEM_TXT_028003 : 1 Trickster's Curena Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_89,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hainure Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_90,120 IDS_PROPITEM_TXT_028003 : 1 Deadeye's Hanira Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_91,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Reine Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_92,120 IDS_PROPITEM_TXT_028003 : 1 Purifier's Rayne Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_93,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roenier Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_94,120 IDS_PROPITEM_TXT_028003 : 1 Vigorous Roelayne Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_95,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Reffiro Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_96,120 IDS_PROPITEM_TXT_028003 : 1 Cryptic Rephira Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_97,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lippin Suit (M),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_98,120 IDS_PROPITEM_TXT_028003 : 1 Mystical Lypine Suit (F),0xffffffff
+TID_MMI_DUNGEONTICKETARMOR_99,120 IDS_PROPITEM_TXT_028003 : 1 Majestic Bileire Gauntlets (M),0xffffffff
+TID_MMI_DUNGEONTICKETONE_02,1 Dungeon Weapon Ticket : 1 Red Pill,0xffffffff
+TID_MMI_DUNGEONTICKETONE_03,3 Dungeon Weapon Ticket : 10 Red Pill,0xffffffff
+TID_MMI_DUNGEONTICKETONE_04,10 Dungeon Weapon Ticket : 1 2022 Valentine Box(Jessica),0xffffffff
+TID_MMI_DUNGEONTICKETONE_05,20 Dungeon Weapon Ticket : 1 Lusaka's Sword,0xffffffff
+TID_MMI_DUNGEONTICKETONE_06,20 Dungeon Weapon Ticket : 1 Lusaka's Axe,0xffffffff
+TID_MMI_DUNGEONTICKETONE_07,20 Dungeon Weapon Ticket : 1 Lusaka's Fist,0xffffffff
+TID_MMI_DUNGEONTICKETONE_08,20 Dungeon Weapon Ticket : 1 Lusaka's Wand,0xffffffff
+TID_MMI_DUNGEONTICKETONE_09,25 Dungeon Weapon Ticket : 1 Sword of Whisper,0xffffffff
+TID_MMI_DUNGEONTICKETONE_10,25 Dungeon Weapon Ticket : 1 Spectre's Axe,0xffffffff
+TID_MMI_DUNGEONTICKETONE_11,25 Dungeon Weapon Ticket : 1 Knuckle of Madness,0xffffffff
+TID_MMI_DUNGEONTICKETONE_12,25 Dungeon Weapon Ticket : 1 Wand of Apparitions,0xffffffff
+TID_MMI_DUNGEONTICKETONE_13,30 Dungeon Weapon Ticket : 1 Coral Cutlass,0xffffffff
+TID_MMI_DUNGEONTICKETONE_14,30 Dungeon Weapon Ticket : 1 Nautilus,0xffffffff
+TID_MMI_DUNGEONTICKETONE_15,30 Dungeon Weapon Ticket : 1 Fist of Tides,0xffffffff
+TID_MMI_DUNGEONTICKETONE_16,30 Dungeon Weapon Ticket : 1 Lamprey's Wand,0xffffffff
+TID_MMI_DUNGEONTICKETONE_17,35 Dungeon Weapon Ticket : 1 Regalia,0xffffffff
+TID_MMI_DUNGEONTICKETONE_18,35 Dungeon Weapon Ticket : 1 Bishop,0xffffffff
+TID_MMI_DUNGEONTICKETONE_19,35 Dungeon Weapon Ticket : 1 Godhand,0xffffffff
+TID_MMI_DUNGEONTICKETONE_20,35 Dungeon Weapon Ticket : 1 Archduke,0xffffffff
+TID_MMI_DUNGEONTICKETONE_21,40 Dungeon Weapon Ticket : 1 Ultimate Vampire Blade,0xffffffff
+TID_MMI_DUNGEONTICKETONE_22,40 Dungeon Weapon Ticket : 1 Ultimate Vampire Axe,0xffffffff
+TID_MMI_DUNGEONTICKETONE_23,40 Dungeon Weapon Ticket : 1 Ultimate Vampire Knuckle,0xffffffff
+TID_MMI_DUNGEONTICKETONE_24,40 Dungeon Weapon Ticket : 1 Ultimate Vampire Wand,0xffffffff
+TID_MMI_DUNGEONTICKETONE_25,45 Dungeon Weapon Ticket : 1 Lusaka's Crystal Sword,0xffffffff
+TID_MMI_DUNGEONTICKETONE_26,45 Dungeon Weapon Ticket : 1 Lusaka's Crystal Axe,0xffffffff
+TID_MMI_DUNGEONTICKETONE_27,45 Dungeon Weapon Ticket : 1 Lusaka's Crystal Fist,0xffffffff
+TID_MMI_DUNGEONTICKETONE_28,45 Dungeon Weapon Ticket : 1 Lusaka's Crystal Wand,0xffffffff
+TID_MMI_DUNGEONTICKETONE_29,100 Dungeon Weapon Ticket : 1 Mystic Sword of Whisper,0xffffffff
+TID_MMI_DUNGEONTICKETONE_30,100 Dungeon Weapon Ticket : 1 Mystic Spectre's Axe,0xffffffff
+TID_MMI_DUNGEONTICKETONE_31,100 Dungeon Weapon Ticket : 1 Mystic Knuckle of Madness,0xffffffff
+TID_MMI_DUNGEONTICKETONE_32,100 Dungeon Weapon Ticket : 1 Mystic Wand of Apparitions,0xffffffff
+TID_MMI_DUNGEONTICKETONE_33,125 Dungeon Weapon Ticket : 1 Majestic Coral Cutlass,0xffffffff
+TID_MMI_DUNGEONTICKETONE_34,125 Dungeon Weapon Ticket : 1 Majestic Nautilus,0xffffffff
+TID_MMI_DUNGEONTICKETONE_35,125 Dungeon Weapon Ticket : 1 Majestic Fist of Tides,0xffffffff
+TID_MMI_DUNGEONTICKETONE_36,125 Dungeon Weapon Ticket : 1 Majestic Lamprey's Wand,0xffffffff
+TID_MMI_DUNGEONTICKETONE_37,150 Dungeon Weapon Ticket : 1 Mastercraft Regalia,0xffffffff
+TID_MMI_DUNGEONTICKETONE_38,150 Dungeon Weapon Ticket : 1 Mastercraft Bishop,0xffffffff
+TID_MMI_DUNGEONTICKETONE_39,150 Dungeon Weapon Ticket : 1 Mastercraft Godhand,0xffffffff
+TID_MMI_DUNGEONTICKETONE_40,150 Dungeon Weapon Ticket : 1 Mastercraft Archduke,0xffffffff
+TID_MMI_DUNGEONTICKETONE_41,200 Dungeon Weapon Ticket : 1 Ultimate Ancient One-hand Sword,0xffffffff
+TID_MMI_DUNGEONTICKETONE_42,200 Dungeon Weapon Ticket : 1 Ultimate Ancient One-hand Axe,0xffffffff
+TID_MMI_DUNGEONTICKETONE_43,200 Dungeon Weapon Ticket : 1 Ultimate Ancient Knuckle,0xffffffff
+TID_MMI_DUNGEONTICKETONE_44,200 Dungeon Weapon Ticket : 1 Ultimate Ancient Wand,0xffffffff
+TID_MMI_DUNGEONTICKETONE_45,250 Dungeon Weapon Ticket : 1 Butcher's Carnage,0xffffffff
+TID_MMI_DUNGEONTICKETONE_46,250 Dungeon Weapon Ticket : 1 Curtana,0xffffffff
+TID_MMI_DUNGEONTICKETONE_47,250 Dungeon Weapon Ticket : 1 Maw of Judgment,0xffffffff
+TID_MMI_DUNGEONTICKETONE_48,250 Dungeon Weapon Ticket : 1 Scepter of Disorder,0xffffffff
+TID_MMI_DUNGEONTICKETONE_49,250 Dungeon Weapon Ticket : 1 Tome of Obeah,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_02,2 Dungeon Weapon Ticket : 1 Gold Pill,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_03,5 Dungeon Weapon Ticket : 10 Gold Pill,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_04,10 Dungeon Weapon Ticket : 1 2022 Valentine Box(Nana),0xffffffff
+TID_MMI_DUNGEONTICKETTWO_05,20 Dungeon Weapon Ticket : 1 Lusaka's Heavy Sword,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_06,20 Dungeon Weapon Ticket : 1 Lusaka's Heavy Axe,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_07,20 Dungeon Weapon Ticket : 1 Lusaka's Stick,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_08,20 Dungeon Weapon Ticket : 1 Lusaka's Staff,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_09,20 Dungeon Weapon Ticket : 1 Lusaka's Bow,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_10,20 Dungeon Weapon Ticket : 1 Lusaka's Yo-Yo,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_11,25 Dungeon Weapon Ticket : 1 Phantasmal Slayer,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_12,25 Dungeon Weapon Ticket : 1 Cleaver of the Mist,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_13,25 Dungeon Weapon Ticket : 1 Mirage,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_14,25 Dungeon Weapon Ticket : 1 Staff of Ethereal Dreams,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_15,25 Dungeon Weapon Ticket : 1 Bow of Echoes,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_16,25 Dungeon Weapon Ticket : 1 Jewel of Nightmares,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_17,30 Dungeon Weapon Ticket : 1 Leviathan,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_18,30 Dungeon Weapon Ticket : 1 Abyss,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_19,30 Dungeon Weapon Ticket : 1 Song of Sirens,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_20,30 Dungeon Weapon Ticket : 1 Conch Stave,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_21,30 Dungeon Weapon Ticket : 1 Nemo's Fury,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_22,30 Dungeon Weapon Ticket : 1 Typhoon,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_23,35 Dungeon Weapon Ticket : 1 Kingslayer,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_24,35 Dungeon Weapon Ticket : 1 Monarch,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_25,35 Dungeon Weapon Ticket : 1 Duchess,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_26,35 Dungeon Weapon Ticket : 1 Queen's Mercy,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_27,35 Dungeon Weapon Ticket : 1 Baroness,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_28,35 Dungeon Weapon Ticket : 1 Viceroy,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_29,40 Dungeon Weapon Ticket : 1 Ultimate Vampire Slayer,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_30,40 Dungeon Weapon Ticket : 1 Ultimate Vampire Two-hand Axe,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_31,40 Dungeon Weapon Ticket : 1 Ultimate Vampire Stick,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_32,40 Dungeon Weapon Ticket : 1 Ultimate Vampire Staff,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_33,40 Dungeon Weapon Ticket : 1 Ultimate Vampire Bow,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_34,40 Dungeon Weapon Ticket : 1 Ultimate Vampire Yo-Yo,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_35,45 Dungeon Weapon Ticket : 1 Lusaka's Heavy Crystal Sword,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_36,45 Dungeon Weapon Ticket : 1 Lusaka's Heavy Crystal Axe,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_37,45 Dungeon Weapon Ticket : 1 Lusaka's Crystal Stick,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_38,45 Dungeon Weapon Ticket : 1 Lusaka's Crystal Staff,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_39,45 Dungeon Weapon Ticket : 1 Lusaka's Crystal Bow,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_40,45 Dungeon Weapon Ticket : 1 Lusaka's Crystal Yo-Yo,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_41,100 Dungeon Weapon Ticket : 1 Mystic Phantasmal Slayer,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_42,100 Dungeon Weapon Ticket : 1 Mystic Cleaver of the Mist,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_43,100 Dungeon Weapon Ticket : 1 Mystic Mirage,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_44,100 Dungeon Weapon Ticket : 1 Mystic Staff of Ethereal Dreams,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_45,100 Dungeon Weapon Ticket : 1 Mystic Bow of Echoes,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_46,100 Dungeon Weapon Ticket : 1 Mystic Jewel of Nightmares,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_47,125 Dungeon Weapon Ticket : 1 Majestic Leviathan,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_48,125 Dungeon Weapon Ticket : 1 Majestic Abyss,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_49,125 Dungeon Weapon Ticket : 1 Majestic Song of Sirens,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_50,125 Dungeon Weapon Ticket : 1 Majestic Conch Stave,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_51,125 Dungeon Weapon Ticket : 1 Majestic Nemo's Fury,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_52,125 Dungeon Weapon Ticket : 1 Majestic Typhoon,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_53,150 Dungeon Weapon Ticket : 1 Mastercraft Kingslayer,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_54,150 Dungeon Weapon Ticket : 1 Mastercraft Monarch,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_55,150 Dungeon Weapon Ticket : 1 Mastercraft Duchess,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_56,150 Dungeon Weapon Ticket : 1 Mastercraft Queen's Mercy,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_57,150 Dungeon Weapon Ticket : 1 Mastercraft Baroness,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_58,150 Dungeon Weapon Ticket : 1 Mastercraft Viceroy,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_59,200 Dungeon Weapon Ticket : 1 Ultimate Ancient Two-hand Sword,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_60,200 Dungeon Weapon Ticket : 1 Ultimate Ancient Two-hand Axe,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_61,200 Dungeon Weapon Ticket : 1 Ultimate Ancient Stick,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_62,200 Dungeon Weapon Ticket : 1 Ultimate Ancient Staff,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_63,200 Dungeon Weapon Ticket : 1 Ultimate Ancient Yo-Yo,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_64,200 Dungeon Weapon Ticket : 1 Ultimate Ancient Bow,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_65,250 Dungeon Weapon Ticket : 1 K Fang,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_66,250 Dungeon Weapon Ticket : 1 Heavens Gate,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_67,250 Dungeon Weapon Ticket : 1 Celestial Edge,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_68,250 Dungeon Weapon Ticket : 1 Harbinger,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_69,250 Dungeon Weapon Ticket : 1 Dragon's Rain,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_70,250 Dungeon Weapon Ticket : 1 Dementia,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_71,250 Dungeon Weapon Ticket : 1 Oracle,0xffffffff
+TID_MMI_DUNGEONTICKETTWO_72,250 Dungeon Weapon Ticket : 1 Roika's Stave,0xffffffff
+TID_MMI_EASTERTICKET_2,6 Easter Certificate 2022 : 1 Chihuahua Costume Box (M),0xffffffff
+TID_MMI_EASTERTICKET_3,6 Easter Certificate 2022 : 1 Chihuahua Costume Box (F),0xffffffff
+TID_MMI_EASTERTICKET_4,3 Easter Certificate 2022 : 1 Baby Rabbit,0xffffffff
+TID_MMI_EASTERTICKET_5,5 Easter Certificate 2022 : 1 Rabbit Cage Gift Box (Grade A),0xffffffff
+TID_MMI_EASTERTICKET_6,1 Easter Certificate 2022 : 1 Egg Basket 2022 (Bound),0xffffffff
+TID_MMI_EASTERTICKET_7,5 Easter Certificate 2022 : 3 Scroll of Reversion Event Box,0xffffffff
+TID_MMI_EASTERTICKET_8,5 Easter Certificate 2022 : 3 Scroll of GProtect Event Box,0xffffffff
+TID_MMI_ELITEACCESORY_PH_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_ELITEACCESORY_PH_02,"1 IDS_PROPITEM_TXT_028461, 1 Speedo+1, 1 Speedo+2, 1 Speedo+3 : 1 IDS_PROPITEM_TXT_028463",0xffffffff
+TID_MMI_ELITEACCESORY_PH_03,"1 IDS_PROPITEM_TXT_028465, 1 Mighteer+1, 1 Mighteer+2, 1 Mighteer+3 : 1 IDS_PROPITEM_TXT_028467",0xffffffff
+TID_MMI_ELITEACCESORY_PH_04,"1 IDS_PROPITEM_TXT_028469, 1 Strente+1, 1 Strente+2, 1 Strente+3 : 1 IDS_PROPITEM_TXT_028471",0xffffffff
+TID_MMI_ELITEACCESORY_PH_05,"1 IDS_PROPITEM_TXT_028473, 1 Intiret+1, 1 Intiret+2, 1 Intiret+3 : 1 IDS_PROPITEM_TXT_028475",0xffffffff
+TID_MMI_ELITEACCESORY_PH_06,"1 IDS_PROPITEM_TXT_028477, 1 Dexion+1, 1 Dexion+2, 1 Dexion+3 : 1 IDS_PROPITEM_TXT_028479",0xffffffff
+TID_MMI_ELITEACCESORY_PH_07,"1 IDS_PROPITEM_TXT_028481, 1 Penzeru+1, 1 Penzeru+2, 1 Penzeru+3 : 1 IDS_PROPITEM_TXT_028483",0xffffffff
+TID_MMI_ELITEWEAPON_PH_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_ELITEWEAPON_PH_02,"1 Qurion Sword, 1 Lusaka's Heavy Sword, 1 Phantasmal Slayer, 1 Leviathan, 1 Kingslayer, 1 Ultimate Vampire Slayer, 1 Lusaka's Heavy Crystal Sword, 1 Mystic Phantasmal Slayer, 1 Majestic Leviathan, 1 Mastercraft Kingslayer, 1 Ultimate Ancient Two-Handed Sword : 1 IDS_PROPITEM_TXT_028485",0xffffffff
+TID_MMI_ELITEWEAPON_PH_03,"1 Qurion Axe, 1 Lusaka's Axe, 1 Spectre's Axe, 1 Nautilus, 1 Bishop, 1 Ultimate Vampire Axe, 1 Lusaka's Crystal Axe, 1 Mystic Spectre's Axe, 1 Majestic Nautilus, 1 Mastercraft Bishop, 1 Ultimate Ancient One-Handed Axe : 1 IDS_PROPITEM_TXT_028489",0xffffffff
+TID_MMI_ELITEWEAPON_PH_04,"1 Qurion Staff, 1 Lusaka's Staff, 1 Staff of Ethereal Dreams, 1 Conch Stave, 1 Queen's Mercy, 1 Ultimate Vampire Staff, 1 Lusaka's Crystal Staff, 1 Mystic Staff of Ethereal Dreams, 1 Majestic Conch Stave, 1 Mastercraft Queen's Mercy, 1 Ultimate Ancient Staff : 1 IDS_PROPITEM_TXT_028501",0xffffffff
+TID_MMI_ELITEWEAPON_PH_05,"1 Qurion Wand, 1 Lusaka's Wand, 1 Wand of Apparitions, 1 Lamprey's Wand, 1 Archduke, 1 Ultimate Vampire Wand, 1 Lusaka's Crystal Wand, 1 Mystic Wand of Apparitions, 1 Majestic Lamprey's Wand, 1 Mastercraft Archduke, 1 Ultimate Ancient Wand : 1 IDS_PROPITEM_TXT_028495",0xffffffff
+TID_MMI_ELITEWEAPON_PH_06,"1 Qurion Knucle, 1 Lusaka's Fist, 1 Knuckle of Madness, 1 Fist of Tides, 1 Godhand, 1 Ultimate Vampire Knuckle, 1 Lusaka's Crystal Fist, 1 Mystic Knuckle of Madness, 1 Majestic Fist of Tides, 1 Mastercraft Godhand, 1 Ultimate Ancient Knuckle : 1 IDS_PROPITEM_TXT_028491",0xffffffff
+TID_MMI_ELITEWEAPON_PH_07,"1 Qurion Stick, 1 Lusaka's Stick, 1 Mirage, 1 Song of Sirens, 1 Duchess, 1 Ultimate Vampire Stick, 1 Lusaka's Crystal Stick, 1 Mystic Mirage, 1 Majestic Song of Sirens, 1 Mastercraft Duchess, 1 Ultimate Ancient Stick : 1 IDS_PROPITEM_TXT_028493",0xffffffff
+TID_MMI_ELITEWEAPON_PH_08,"1 Qurion Bow, 1 Lusaka's Bow, 1 Staff of Ethereal Dreams, 1 Nemo's Fury, 1 Baroness, 1 Ultimate Vampire Bow, 1 Lusaka's Crystal Bow, 1 Mystic Bow of Echoes, 1 Majestic Nemo's Fury, 1 Mastercraft Baroness, 1 Ultimate Ancient Bow : 1 IDS_PROPITEM_TXT_028499",0xffffffff
+TID_MMI_ELITEWEAPON_PH_09,"1 Qurion Yoyo, 1 Lusaka's Yo-Yo, 1 Jewel of Nightmares, 1 Typhoon, 1 Viceroy, 1 Ultimate Vampire Yo-Yo, 1 Lusaka's Crystal Yo-Yo, 1 Mystic Jewel of Nightmares, 1 Majestic Typhoon, 1 Mastercraft Viceroy, 1 Ultimate Ancient Yo-Yo : 1 IDS_PROPITEM_TXT_028497",0xffffffff
+TID_MMI_ELITEWEAPON_PH_10,"1 Qurion Sword, 1 Lusaka's Sword, 1 Sword of Whisper, 1 Coral Cutlass, 1 Regalia, 1 Ultimate Vampire Blade, 1 Lusaka's Crystal Sword, 1 Mystic Sword of Whisper, 1 Majestic Coral Cutlass, 1 Mastercraft Regalia, 1 Ultimate Ancient One-Handed Sword : 1 IDS_PROPITEM_TXT_028487",0xffffffff
+TID_MMI_ELITEWEAPON_PH_11,"1 Guan Yu's Shell, 1 Light Shield, 1 Battle Shield, 1 Fury Shield, 1 Heavy Shield, 1 Avalon Shield, 1 Ancient Shield, 1 Shield of Ivillnes, 1 The Doom Guard, 1 Heavens Gate, 1 Purified Yggdrasil Shield : 1 IDS_PROPITEM_TXT_028503",0xffffffff
+TID_MMI_FLOATINGSEARCH_02,20 Floating Castle Ancient Script : 1 Floating Castle Supply Box,0xffffffff
+TID_MMI_FLYCOIN_CASH_BARUNA_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_BUFF_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_CONVENIENCE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_COSTUME_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_FECOSTUME_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_PARTY_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_PET_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_PRIMIUM_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_RIDE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FLYCOIN_CASH_UPGRADE_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_FULLMOON_10,"25 IDS_PROPITEM_TXT_027601, 5 IDS_PROPITEM_TXT_027599 : 1 Soccerball Angel",0xffffffff
+TID_MMI_FULLMOON_11,"70 IDS_PROPITEM_TXT_027601, 5 IDS_PROPITEM_TXT_027599 : 1 Chipao Panda Set (M)",0xffffffff
+TID_MMI_FULLMOON_12,"70 IDS_PROPITEM_TXT_027601, 5 IDS_PROPITEM_TXT_027599 : 1 Chipao Panda Set (F)",0xffffffff
+TID_MMI_FULLMOON_2,10 IDS_PROPITEM_TXT_027599 : 1 IDS_PROPITEM_TXT_027601,0xffffffff
+TID_MMI_FULLMOON_3,5 IDS_PROPITEM_TXT_027599 : 1 Blue Macaron,0xffffffff
+TID_MMI_FULLMOON_4,5 IDS_PROPITEM_TXT_027599 : 1 Pink Macaron,0xffffffff
+TID_MMI_FULLMOON_5,5 IDS_PROPITEM_TXT_027599 : 1 Green Macaron,0xffffffff
+TID_MMI_FULLMOON_6,5 IDS_PROPITEM_TXT_027599 : 1 Red Macaron,0xffffffff
+TID_MMI_FULLMOON_7,5 IDS_PROPITEM_TXT_027599 : 1 Gold Macaron,0xffffffff
+TID_MMI_FULLMOON_8,5 IDS_PROPITEM_TXT_027599 : 1 Scroll of Selected Party,0xffffffff
+TID_MMI_FULLMOON_9,"25 IDS_PROPITEM_TXT_027601, 5 IDS_PROPITEM_TXT_027599 : 1 +6 Enchant Absolute Scroll",0xffffffff
+TID_MMI_GUILDWIN_COIN_TEXT,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_GUILD_COIN_02,15 Guild Siege Coin : 70 2011 Card (N),0xffffffff
+TID_MMI_GUILD_COIN_03,15 Guild Siege Coin : 70 2011 FWC Card (N),0xffffffff
+TID_MMI_GUILD_COIN_04,5 Guild Siege Coin : 3 1 Day Unstable Flask of the Magician (N),0xffffffff
+TID_MMI_GUILD_COIN_05,5 Guild Siege Coin : 3 1 Day Unstable Flask of the Acrobat (N),0xffffffff
+TID_MMI_GUILD_COIN_06,5 Guild Siege Coin : 3 1 Day Unstable Flask of the Warrior (N),0xffffffff
+TID_MMI_GUILD_COIN_07,10 Guild Siege Coin : 50 Ace Card (N),0xffffffff
+TID_MMI_GUILD_COIN_08,10 Guild Siege Coin : 10 King Card (N),0xffffffff
+TID_MMI_GUILD_COIN_09,10 Guild Siege Coin : 50 Queen Card (N),0xffffffff
+TID_MMI_GUILD_COIN_10,10 Guild Siege Coin : 7 Jack Card (N),0xffffffff
+TID_MMI_GUILD_COIN_11,15 Guild Siege Coin : 70 Super Star Candy (N),0xffffffff
+TID_MMI_GUILD_COIN_12,2 Guild Siege Coin : 35 Regular Teleport Map (N),0xffffffff
+TID_MMI_GUILD_COIN_13,3 Guild Siege Coin : 40 Premium Teleport Map (N),0xffffffff
+TID_MMI_GUILD_COIN_14,3 Guild Siege Coin : 35 Small Valentine Chocolate (N),0xffffffff
+TID_MMI_GUILD_COIN_15,1 Guild Siege Coin : 17 Gingerbread (N),0xffffffff
+TID_MMI_GUILD_COIN_16,1 Guild Siege Coin : 17 Christmas Cake (N),0xffffffff
+TID_MMI_GUILD_COIN_17,25 Guild Siege Coin : 1 Skeleton Devil's Cloak (N),0xffffffff
+TID_MMI_GUILD_COIN_18,13 Guild Siege Coin : 1 Ultimate Ancient One-Handed Sword,0xffffffff
+TID_MMI_GUILD_COIN_19,13 Guild Siege Coin : 1 Ultimate Ancient Two-Handed Sword,0xffffffff
+TID_MMI_GUILD_COIN_20,13 Guild Siege Coin : 1 Ultimate Ancient One-Handed Axe,0xffffffff
+TID_MMI_GUILD_COIN_21,13 Guild Siege Coin : 1 Ultimate Ancient Two-Handed Axe,0xffffffff
+TID_MMI_GUILD_COIN_22,13 Guild Siege Coin : 1 Ultimate Ancient Knuckle,0xffffffff
+TID_MMI_GUILD_COIN_23,13 Guild Siege Coin : 1 Ultimate Ancient Stick,0xffffffff
+TID_MMI_GUILD_COIN_24,13 Guild Siege Coin : 1 Ultimate Ancient Wand,0xffffffff
+TID_MMI_GUILD_COIN_25,13 Guild Siege Coin : 1 Ultimate Ancient Staff,0xffffffff
+TID_MMI_GUILD_COIN_26,13 Guild Siege Coin : 1 Ultimate Ancient Bow,0xffffffff
+TID_MMI_GUILD_COIN_27,13 Guild Siege Coin : 1 Ultimate Ancient Yo-Yo,0xffffffff
+TID_MMI_GUILD_COIN_NEW_TEXT,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_GUILD_COIN_NEW_TEXT01,5 Guild Siege Coin : 1 Scroll of Amplification Q (1 Day),0xffffffff
+TID_MMI_HALLOWEENQUEEN_02,1 Halloween Ticket : 1 Halloween Mask Box,0xffffffff
+TID_MMI_HALLOWEENTW_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_HALLOWEENTW_02,10 IDS_PROPITEM_TXT_025805 : 1 Halloween Ticket,0xffffffff
+TID_MMI_HALLOWEENTW_03,200 Halloween Ticket : 1 Black Pumpkin Mask,0xffffffff
+TID_MMI_HALLOWEENTW_04,30 Halloween Ticket : 1 Pumpkin Mask,0xffffffff
+TID_MMI_HALLOWEENTW_07,5 Halloween Ticket : 1 Giant Mr. Pumpkin Trans,0xffffffff
+TID_MMI_HALLOWEENTW_08,5 Halloween Ticket : 1 Pumpkin Soup,0xffffffff
+TID_MMI_HALLOWEENTW_09,1 Halloween Ticket : 1 Pumpkin Pie,0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_01,10 J Card 2022 : 1 (Event)Vital Drink X,0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_02,10 J Card 2022 : 1 (Event)Refresher Hold,0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_03,10 J Card 2022 : 1 (Event)Upcut Stone,0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_04,10 J Card 2022 : 1 (Event)Power Scroll,0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_05,10 J Card 2022 : 1 (Event)Friendship (B),0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_06,10 J Card 2022 : 1 (Event)Scroll of Private Custody,0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_07,10 J Card 2022 : 1 (Event)1 Day Full Shout,0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_08,5 J Card 2022 : 1 (Event)Scroll of Holy,0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_09,10 J Card 2022 : 1 (Event)Scroll of Blessing,0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_10,5 J Card 2022 : 1 (Event)Scroll of Sprint,0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_11,10 J Card 2022 : 1 (Event)Grilled Eel,0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_12,10 J Card 2022 : 1 (Event)Bull Hamstern,0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_13,300 J Card 2022 : 1 2022 Casino Hat (M) [Grade D],0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_14,300 J Card 2022 : 1 2022 Casino Suit (M) [Grade D],0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_15,300 J Card 2022 : 1 2022 Casino Gloves (M) [Grade D],0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_16,300 J Card 2022 : 1 2022 Casino Shoes (M) [Grade D],0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_17,300 J Card 2022 : 1 2022 Casino Hat (F) [Grade D],0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_18,300 J Card 2022 : 1 2022 Casino Suit (F) [Grade D],0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_19,300 J Card 2022 : 1 2022 Casino Gloves (F) [Grade D],0xffffffff
+TID_MMI_HOLDEMEVENT01_TEXT_20,300 J Card 2022 : 1 2022 Casino Shoes (F) [Grade D],0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_01,10 Q Card 2022 : 1 (Event)Vital Drink X,0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_02,10 Q Card 2022 : 1 (Event)Refresher Hold,0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_03,10 Q Card 2022 : 1 (Event)Upcut Stone,0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_04,10 Q Card 2022 : 1 (Event)Power Scroll,0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_05,10 Q Card 2022 : 1 (Event)Friendship (B),0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_06,10 Q Card 2022 : 1 (Event)Scroll of Private Custody,0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_07,10 Q Card 2022 : 1 (Event)1 Day Full Shout,0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_08,5 Q Card 2022 : 1 (Event)Scroll of Holy,0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_09,10 Q Card 2022 : 1 (Event)Scroll of Blessing,0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_10,5 Q Card 2022 : 1 (Event)Scroll of Sprint,0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_11,10 Q Card 2022 : 1 (Event)Grilled Eel,0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_12,10 Q Card 2022 : 1 (Event)Bull Hamstern,0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_13,300 Q Card 2022 : 1 2022 Casino Hat (M) [Grade C],0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_14,300 Q Card 2022 : 1 2022 Casino Suit (M) [Grade C],0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_15,300 Q Card 2022 : 1 2022 Casino Gloves (M) [Grade C],0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_16,300 Q Card 2022 : 1 2022 Casino Shoes (M) [Grade C],0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_17,300 Q Card 2022 : 1 2022 Casino Hat (F) [Grade C],0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_18,300 Q Card 2022 : 1 2022 Casino Suit (F) [Grade C],0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_19,300 Q Card 2022 : 1 2022 Casino Gloves (F) [Grade C],0xffffffff
+TID_MMI_HOLDEMEVENT02_TEXT_20,300 Q Card 2022 : 1 2022 Casino Shoes (F) [Grade C],0xffffffff
+TID_MMI_HOLDEMEVENT03_TEXT_01,10 K Card 2022 : 1 (Event)Vital Drink X,0xffffffff
+TID_MMI_HOLDEMEVENT03_TEXT_02,10 K Card 2022 : 1 (Event)Refresher Hold,0xffffffff
+TID_MMI_HOLDEMEVENT03_TEXT_03,10 K Card 2022 : 1 (Event)Upcut Stone,0xffffffff
+TID_MMI_HOLDEMEVENT03_TEXT_04,10 K Card 2022 : 1 (Event)Power Scroll,0xffffffff
+TID_MMI_HOLDEMEVENT03_TEXT_05,10 K Card 2022 : 1 (Event)Friendship (B),0xffffffff
+TID_MMI_HOLDEMEVENT03_TEXT_06,10 K Card 2022 : 1 (Event)Scroll of Private Custody,0xffffffff
+TID_MMI_HOLDEMEVENT03_TEXT_07,10 K Card 2022 : 1 (Event)1 Day Full Shout,0xffffffff
+TID_MMI_HOLDEMEVENT03_TEXT_08,5 K Card 2022 : 1 (Event)Scroll of Holy,0xffffffff
+TID_MMI_HOLDEMEVENT03_TEXT_09,10 K Card 2022 : 1 (Event)Scroll of Blessing,0xffffffff
+TID_MMI_HOLDEMEVENT03_TEXT_10,5 K Card 2022 : 1 (Event)Scroll of Sprint,0xffffffff
+TID_MMI_HOLDEMEVENT03_TEXT_11,10 K Card 2022 : 1 (Event)Grilled Eel,0xffffffff
+TID_MMI_HOLDEMEVENT03_TEXT_12,10 K Card 2022 : 1 (Event)Bull Hamstern,0xffffffff
+TID_MMI_HOLDEMEVENT04_TEXT_01,10 A Card 2022 : 1 (Event)Vital Drink X,0xffffffff
+TID_MMI_HOLDEMEVENT04_TEXT_02,10 A Card 2022 : 1 (Event)Refresher Hold,0xffffffff
+TID_MMI_HOLDEMEVENT04_TEXT_03,10 A Card 2022 : 1 (Event)Upcut Stone,0xffffffff
+TID_MMI_HOLDEMEVENT04_TEXT_04,10 A Card 2022 : 1 (Event)Power Scroll,0xffffffff
+TID_MMI_HOLDEMEVENT04_TEXT_05,10 A Card 2022 : 1 (Event)Friendship (B),0xffffffff
+TID_MMI_HOLDEMEVENT04_TEXT_06,10 A Card 2022 : 1 (Event)Scroll of Private Custody,0xffffffff
+TID_MMI_HOLDEMEVENT04_TEXT_07,10 A Card 2022 : 1 (Event)1 Day Full Shout,0xffffffff
+TID_MMI_HOLDEMEVENT04_TEXT_08,5 A Card 2022 : 1 (Event)Scroll of Holy,0xffffffff
+TID_MMI_HOLDEMEVENT04_TEXT_09,10 A Card 2022 : 1 (Event)Scroll of Blessing,0xffffffff
+TID_MMI_HOLDEMEVENT04_TEXT_10,5 A Card 2022 : 1 (Event)Scroll of Sprint,0xffffffff
+TID_MMI_HOLDEMEVENT04_TEXT_11,10 A Card 2022 : 1 (Event)Grilled Eel,0xffffffff
+TID_MMI_HOLDEMEVENT04_TEXT_12,10 A Card 2022 : 1 (Event)Bull Hamstern,0xffffffff
+TID_MMI_HUNTING_PH_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_HUNTING_PH_02,"1 IDS_PROPITEM_TXT_028519, 1 IDS_PROPITEM_TXT_028521, 1 IDS_PROPITEM_TXT_028523, 1 IDS_PROPITEM_TXT_028525, 1 IDS_PROPITEM_TXT_028527 : 1 IDS_PROPITEM_TXT_028505",0xffffffff
+TID_MMI_INTBARUNACHANGE_2,50 Enhanced Ancient Rune Piece (Sigel) - INT : 1 Unconfirmed Ancient Rune (Sigel) - INT,0xffffffff
+TID_MMI_INTBARUNACHANGE_3,50 Enhanced Ancient Rune Piece (Berk) - INT : 1 Unconfirmed Ancient Rune (Berk) - INT,0xffffffff
+TID_MMI_INTBARUNACHANGE_4,50 Enhanced Ancient Rune Piece (Zera) - INT : 1 Unconfirmed Ancient Rune (Zera) - INT,0xffffffff
+TID_MMI_INTBARUNACHANGE_5,50 Enhanced Ancient Rune Piece (Manaz) - INT : 1 Unconfirmed Ancient Rune (Manaz) - INT,0xffffffff
+TID_MMI_INTBARUNACHANGE_6,50 Enhanced Ancient Rune Piece (Aeo) - INT : 1 Unconfirmed Ancient Rune (Aeo) - INT,0xffffffff
+TID_MMI_INTBARUNACHANGE_7,50 Enhanced Ancient Rune Piece (Tir) - INT : 1 Unconfirmed Ancient Rune (Tir) - INT,0xffffffff
+TID_MMI_LEAFEXCHANGETW_02,10 IDS_PROPITEM_TXT_026143 : 1 IDS_PROPITEM_TXT_026145,0xffffffff
+TID_MMI_LEAFEXCHANGETW_03,10 IDS_PROPITEM_TXT_026143 : 1 IDS_PROPITEM_TXT_026147,0xffffffff
+TID_MMI_LEAFEXCHANGETW_04,10 IDS_PROPITEM_TXT_026143 : 1 IDS_PROPITEM_TXT_026149,0xffffffff
+TID_MMI_LEAFEXCHANGETW_05,10 IDS_PROPITEM_TXT_026143 : 1 IDS_PROPITEM_TXT_026151,0xffffffff
+TID_MMI_LOTTOTICKET_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_LOTTOTICKET_02,1 IDS_PROPITEM_TXT_026159 : 1 Refresher Hold (Event),0xffffffff
+TID_MMI_LOTTOTICKET_03,1 IDS_PROPITEM_TXT_026159 : 1 Vital Drink X (Event),0xffffffff
+TID_MMI_LOTTOTICKET_04,1 IDS_PROPITEM_TXT_026159 : 1 Bull Hamstern,0xffffffff
+TID_MMI_LOTTOTICKET_05,4 IDS_PROPITEM_TXT_026159 : 1 Pick-up Pet Upgrade,0xffffffff
+TID_MMI_LOTTOTICKET_06,8 IDS_PROPITEM_TXT_026159 : 1 Scroll of Pet Revival (B Class),0xffffffff
+TID_MMI_LOTTOTICKET_07,11 IDS_PROPITEM_TXT_026159 : 1 Scroll of Pet Revival (A Class),0xffffffff
+TID_MMI_LOTTOTICKET_08,15 IDS_PROPITEM_TXT_026159 : 1 Scroll of Pet Revival (S Class),0xffffffff
+TID_MMI_LOTTOTICKET_09,20 IDS_PROPITEM_TXT_026159 : 1 Scroll of Amplification R (1 Day),0xffffffff
+TID_MMI_LOTTOTICKET_10,40 IDS_PROPITEM_TXT_026159 : 1 Scroll of Amplification Q (1 Day),0xffffffff
+TID_MMI_LOTTOTICKET_11,30 IDS_PROPITEM_TXT_026159 : 1 Tommy Toucan,0xffffffff
+TID_MMI_LOTTOTICKET_12,35 IDS_PROPITEM_TXT_026159 : 1 Smart Owl,0xffffffff
+TID_MMI_MAPLE_TRADE_TEXT01,20 Leaf : 1 Flyff Card Box,0xffffffff
+TID_MMI_MAPLE_TRADE_TEXT02,"1,000 Leaf : 1 Green Chameleon Cap Box",0xffffffff
+TID_MMI_MAPLE_TRADE_TEXT03,"5,000 Leaf : 1 Potent Flask Box (1 day)",0xffffffff
+TID_MMI_MAPLE_TRADE_TEXT04,"7,000 Leaf : 1 Piercing Card Box",0xffffffff
+TID_MMI_MAPLE_TRADE_TEXT05,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_MAYACCESORY_PH_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_MAYACCESORY_PH_02,1 IDS_PROPITEM_TXT_028385 : 10 Remantis Laccotte,0xffffffff
+TID_MMI_MAYACCESORY_PH_03,"1 IDS_PROPITEM_TXT_028385, 1 IDS_PROPITEM_TXT_028387 : 10 Shade Card Chest (Weapon Cards)",0xffffffff
+TID_MMI_MAYACCESORY_PH_04,"1 IDS_PROPITEM_TXT_028385, 1 IDS_PROPITEM_TXT_028387 : 10 Shade Card Chest (Suit Cards)",0xffffffff
+TID_MMI_MAYACCESORY_PH_05,"1 IDS_PROPITEM_TXT_028385, 1 IDS_PROPITEM_TXT_028387 : 10 Upgrading Box",0xffffffff
+TID_MMI_MAYACCESORY_PH_06,"1 IDS_PROPITEM_TXT_028385, 1 IDS_PROPITEM_TXT_028387 : 1 Eldin's Gift (15 Day)",0xffffffff
+TID_MMI_MAYACCESORY_PH_07,"1 IDS_PROPITEM_TXT_028385, 5 IDS_PROPITEM_TXT_028387 : 1 Extra Bag (15 days)",0xffffffff
+TID_MMI_MAYACCESORY_PH_08,"1 IDS_PROPITEM_TXT_028385, 5 IDS_PROPITEM_TXT_028387 : 1 Christmas Dinner Earrings Box",0xffffffff
+TID_MMI_MAYACCESORY_PH_09,"1 IDS_PROPITEM_TXT_028385, 5 IDS_PROPITEM_TXT_028387 : 1 Christmas Dinner Rings and Necklace Box",0xffffffff
+TID_MMI_MAYACCESORY_PH_10,"1 IDS_PROPITEM_TXT_028385, 5 IDS_PROPITEM_TXT_028387 : 1 Snobell's Earrings Box",0xffffffff
+TID_MMI_MAYACCESORY_PH_11,"1 IDS_PROPITEM_TXT_028385, 5 IDS_PROPITEM_TXT_028387 : 1 Snobell's Rings and Necklace Box",0xffffffff
+TID_MMI_MAYACCESORY_PH_12,"1 IDS_PROPITEM_TXT_028385, 10 IDS_PROPITEM_TXT_028387 : 1 VIP Premium Pass (30D)",0xffffffff
+TID_MMI_MAYACCESORY_PH_13,"1 IDS_PROPITEM_TXT_028385, 10 IDS_PROPITEM_TXT_028387 : 1 Scroll of Unbinding",0xffffffff
+TID_MMI_MAYACCESORY_PH_14,"1 IDS_PROPITEM_TXT_028385, 10 IDS_PROPITEM_TXT_028387 : 5 Scroll of Amplification Q (7 Days)",0xffffffff
+TID_MMI_MAYACCESORY_PH_15,"1 IDS_PROPITEM_TXT_028385, 10 IDS_PROPITEM_TXT_028387 : one of 1 Meteonyker Pet Box / 7 Bead Slot Key",0xffffffff
+TID_MMI_MAYACCESORY_PH_16,"1 IDS_PROPITEM_TXT_028385, 10 IDS_PROPITEM_TXT_028387 : 1 2021 Magestic Ice Earrings",0xffffffff
+TID_MMI_MAYACCESORY_PH_17,"1 IDS_PROPITEM_TXT_028385, 20 IDS_PROPITEM_TXT_028387 : 1 White Rudolf Necklace Box",0xffffffff
+TID_MMI_MAYACCESORY_PH_18,"1 IDS_PROPITEM_TXT_028385, 30 IDS_PROPITEM_TXT_028387 : 1 White Rudolf Earring Box",0xffffffff
+TID_MMI_MAYACCESORY_PH_19,"1 IDS_PROPITEM_TXT_028385, 30 IDS_PROPITEM_TXT_028387 : 1 White Rudolf Ring Box",0xffffffff
+TID_MMI_MAYACCESORY_PH_20,"1 IDS_PROPITEM_TXT_028385, 50 IDS_PROPITEM_TXT_028387 : 1 IDS_PROPITEM_TXT_028379",0xffffffff
+TID_MMI_MAYACCESORY_PH_21,"1 IDS_PROPITEM_TXT_028385, 50 IDS_PROPITEM_TXT_028387 : 1 IDS_PROPITEM_TXT_028383",0xffffffff
+TID_MMI_MAYACCESORY_PH_22,"1 IDS_PROPITEM_TXT_028385, 50 IDS_PROPITEM_TXT_028387 : 1 IDS_PROPITEM_TXT_028381",0xffffffff
+TID_MMI_MOONCAKE_EVENT_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_MOONCAKE_EVENT_05,10 IDS_PROPITEM_TXT_025517 : 1 IDS_PROPITEM_TXT_025519,0xffffffff
+TID_MMI_MOONCAKE_EVENT_06,10 IDS_PROPITEM_TXT_025519 : 1 IDS_PROPITEM_TXT_025553,0xffffffff
+TID_MMI_MOONCAKE_EVENT_07,10 IDS_PROPITEM_TXT_025519 : 1 IDS_PROPITEM_TXT_025555,0xffffffff
+TID_MMI_MOONCAKE_EVENT_08,"5 IDS_PROPITEM_TXT_025517, 15 IDS_PROPITEM_TXT_025519 : 1 IDS_PROPITEM_TXT_025527",0xffffffff
+TID_MMI_MOONCAKE_EVENT_09,"5 IDS_PROPITEM_TXT_025517, 25 IDS_PROPITEM_TXT_025519 : 1 Mocomochi",0xffffffff
+TID_MMI_NEWVVIP_02,4 IDS_PROPITEM_TXT_028125 : 1 IDS_PROPITEM_TXT_028099,0xffffffff
+TID_MMI_NEWVVIP_03,1 IDS_PROPITEM_TXT_028125 : 1 IDS_PROPITEM_TXT_028127,0xffffffff
+TID_MMI_NEWVVIP_04,1 IDS_PROPITEM_TXT_028125 : 1 IDS_PROPITEM_TXT_028129,0xffffffff
+TID_MMI_NEWVVIP_05,2 IDS_PROPITEM_TXT_028125 : 1 IDS_PROPITEM_TXT_028087,0xffffffff
+TID_MMI_NEWVVIP_06,2 IDS_PROPITEM_TXT_028125 : 1 IDS_PROPITEM_TXT_028097,0xffffffff
+TID_MMI_NEWYEAR2022_02,20 Fortune Pouch 2022 : 1 New Year Box 2022,0xffffffff
+TID_MMI_NEWYEAR2022_TW_1_02,"10 IDS_PROPITEM_TXT_027299, 10 IDS_PROPITEM_TXT_027301 : one of 1 IDS_PROPITEM_TXT_027339 / 1 Happy New Year Firework Box (1 Day)",0xffffffff
+TID_MMI_NEWYEAR2022_TW_2_02,1 IDS_PROPITEM_TXT_027307 : 1 Refresher Hold (Event),0xffffffff
+TID_MMI_NEWYEAR2022_TW_2_03,1 IDS_PROPITEM_TXT_027307 : 1 Bull Hamstern,0xffffffff
+TID_MMI_NEWYEAR2022_TW_2_04,5 IDS_PROPITEM_TXT_027307 : 1 Scroll of Amplification ES (S),0xffffffff
+TID_MMI_NEWYEAR2022_TW_2_05,12 IDS_PROPITEM_TXT_027307 : 1 +6 Enchant Absolute Scroll,0xffffffff
+TID_MMI_NEWYEAR2022_TW_2_07,75 IDS_PROPITEM_TXT_027307 : 1 2016 Sul Bim Set (M),0xffffffff
+TID_MMI_NEWYEAR2022_TW_2_08,75 IDS_PROPITEM_TXT_027307 : 1 2016 Sul Bim Set (F),0xffffffff
+TID_MMI_OCTORBERPH_1_03,12 Attendance Coupon : 1 Regal Cloak(F),0xffffffff
+TID_MMI_OCTORBERPH_1_04,12 Attendance Coupon : 1 Dark Prince Cloak(M),0xffffffff
+TID_MMI_OCTORBERPH_1_05,12 Attendance Coupon : 1 Dark Princess Cloak(F),0xffffffff
+TID_MMI_OCTORBERPH_1_06,12 Attendance Coupon : 1 Azurite Noble Cloak(M),0xffffffff
+TID_MMI_OCTORBERPH_1_07,12 Attendance Coupon : 1 Azurite Noble Cloak(F),0xffffffff
+TID_MMI_OCTORBERPH_1_08,12 Attendance Coupon : 1 Emerald Cloak(M),0xffffffff
+TID_MMI_OCTORBERPH_1_09,12 Attendance Coupon : 1 Emerald Cloak(F),0xffffffff
+TID_MMI_OCTORBERPH_1_10,12 Attendance Coupon : 1 Azurite Noble Costume Box(M),0xffffffff
+TID_MMI_OCTORBERPH_1_11,12 Attendance Coupon : 1 Azurite Noble Costume Box(F),0xffffffff
+TID_MMI_OCTORBERPH_1_12,12 Attendance Coupon : 1 Regal Costume Box(M),0xffffffff
+TID_MMI_OCTORBERPH_1_13,12 Attendance Coupon : 1 Regal Costume Box(F),0xffffffff
+TID_MMI_OCTORBERPH_1_14,12 Attendance Coupon : 1 Dark Prince Costume Box(M),0xffffffff
+TID_MMI_OCTORBERPH_1_15,12 Attendance Coupon : 1 Dark Princess Costume Box(F),0xffffffff
+TID_MMI_OCTORBERPH_1_16,12 Attendance Coupon : 1 Emerald Costume Box(M),0xffffffff
+TID_MMI_OCTORBERPH_1_17,12 Attendance Coupon : 1 Emerald Costume Box(F),0xffffffff
+TID_MMI_OCTORBERPH_2_03,1 Attendance Coupon : 1 Scroll of XProtect Event Box,0xffffffff
+TID_MMI_OCTORBERPH_2_04,2 Attendance Coupon : 1 Scroll of SProtect Event Box,0xffffffff
+TID_MMI_OCTORBERPH_2_05,4 Attendance Coupon : 1 Scroll of Awakening Augmentation Event Box,0xffffffff
+TID_MMI_OCTORBERPH_2_06,3 Attendance Coupon : 1 Scroll of Amplification R (1 Day),0xffffffff
+TID_MMI_PMCOIN_02,"10,000 mPcoin : 1 pCoin",0xffffffff
+TID_MMI_PMCOIN_03,10 Perin : 1 pCoin,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_02,5 mPcoin : 1 Vital Drink X (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_03,5 mPcoin : 1 Refresher Hold (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_04,1 pCoin : 1 Re-stat (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_05,1 pCoin : 1 Re-Skill (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_06,5 mPcoin : 1 Pink Soccer Ball,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_07,5 mPcoin : 1 Black Soccer Ball,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_08,5 mPcoin : 1 Blue Soccer Ball,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_09,5 mPcoin : 1 Beginner Scroll of Amplification ES,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_10,5 mPcoin : 1 Potion of Recklessness,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_11,5 mPcoin : 1 Potion of Swiftness,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_12,5 mPcoin : 1 Potion of Accuracy,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_13,5 mPcoin : 1 Potion of Clarity,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_14,5 mPcoin : 1 Gray Cotton Candy (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_15,5 mPcoin : 1 Orange Cotton Candy (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_16,1 mPcoin : 1 Pink Balloons (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_17,1 mPcoin : 1 Blue Balloons (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_18,1 mPcoin : 1 Yellow Balloons (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_19,5 mPcoin : 1 Upcut Stone (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_02,5 mPcoin : 1 Vital Drink X (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_03,5 mPcoin : 1 Refresher Hold (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_04,1 pCoin : 1 Re-stat (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_05,1 pCoin : 1 Re-Skill (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_06,5 mPcoin : 1 Pink Soccer Ball,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_07,5 mPcoin : 1 Black Soccer Ball,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_08,5 mPcoin : 1 Blue Soccer Ball,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_09,20 mPcoin : 1 Scroll of Amplification ES,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_10,5 mPcoin : 1 Potion of Recklessness,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_11,5 mPcoin : 1 Potion of Swiftness,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_12,5 mPcoin : 1 Potion of Accuracy,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_13,5 mPcoin : 1 Potion of Clarity,0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_14,1 mPcoin : 1 Gray Cotton Candy (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_15,1 mPcoin : 1 Orange Cotton Candy (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_16,1 mPcoin : 1 Pink Balloons (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_17,1 mPcoin : 1 Blue Balloons (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_18,1 mPcoin : 1 Yellow Balloons (Event),0xffffffff
+TID_MMI_PMCOIN_CONSUMABLE_2_19,10 mPcoin : 1 Upcut Stone (Event),0xffffffff
+TID_MMI_PMCOIN_FASHION_02,10 mPcoin : 1 Mocomochi (3 days),0xffffffff
+TID_MMI_PMCOIN_FASHION_03,20 mPcoin : 1 Baby Panda (7 days),0xffffffff
+TID_MMI_PMCOIN_FASHION_04,20 mPcoin : 1 Red Dragon Pet (7 Days) Box,0xffffffff
+TID_MMI_PMCOIN_FASHION_05,30 mPcoin : 1 Baby Aibatt (15 days),0xffffffff
+TID_MMI_PMCOIN_FASHION_06,50 mPcoin : 1 Pet tamer Box,0xffffffff
+TID_MMI_PMCOIN_FURNITURE_02,1 pCoin : 1 Lovely Bed (7 days),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_03,1 pCoin : 1 Lovely Storage (7 days),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_04,1 pCoin : 1 Lovely Mirror (7 days),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_05,1 pCoin : 1 Lovely Sofa (7 days),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_06,1 pCoin : 1 Lovely Table (7 days),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_07,1 pCoin : 1 Lovely Wardrobe (7 days),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_08,100 mPcoin : 1 Single Bed (Green) (12 hours),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_09,100 mPcoin : 1 Drawer (Green) (12 hours),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_10,100 pCoin : 1 Dresser with mirror (Green) (12 hours),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_11,100 pCoin : 1 Long Chair (Green) (12 hours),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_12,100 pCoin : 1 Table (Green) (12 hours),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_13,100 pCoin : 1 Wardrobe (Green) (12 hours),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_14,1 pCoin : 1 Natural Bed (7 days),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_15,1 pCoin : 1 Natural Shelf (7 days),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_16,1 pCoin : 1 Natural Mirror (7 days),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_17,1 pCoin : 1 Natural Long Chair (7 days),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_18,1 pCoin : 1 Natural Table (7 days),0xffffffff
+TID_MMI_PMCOIN_FURNITURE_19,1 pCoin : 1 Natural Wardrobe (7 days),0xffffffff
+TID_MMI_PMCOIN_GOTCHA_02,5 pCoin : 1 Unbinding Scroll Random Box,0xffffffff
+TID_MMI_RONIN_2,"10 Ronin Cloth, 10 Ronin Scroll, 10 Shogun Medal, 1 Time Travel Ticket : 1 Ronin Shogun Box",0xffffffff
+TID_MMI_SAINT2020_05,1 St.Patrick Certificate 2022 : 1 Green Root Beer 2022,0xffffffff
+TID_MMI_SAKURACLOTH_02,"1 Vagabond Warrior Hat, 1 Awoken Vagabond Warrior Cloth : 1 Awoken Vagabond Warrior Hat",0xffffffff
+TID_MMI_SAKURACLOTH_03,"1 Vagabond Warrior Suit, 1 Awoken Vagabond Warrior Cloth : 1 Awoken Vagabond Warrior Suit",0xffffffff
+TID_MMI_SAKURACLOTH_04,"1 Vagabond Warrior Gloves, 1 Awoken Vagabond Warrior Cloth : 1 Awoken Vagabond Warrior Gloves",0xffffffff
+TID_MMI_SAKURACLOTH_05,"1 Vagabond Warrior Boots, 1 Awoken Vagabond Warrior Cloth : 1 Awoken Vagabond Warrior Boots",0xffffffff
+TID_MMI_SAKURACLOTH_06,"1 Cherry Blossom Warrior Hat, 1 Awoken Cherry Blossom Warrior Cloth : 1 Awoken Cherry Blossom Warrior Hat",0xffffffff
+TID_MMI_SAKURACLOTH_07,"1 Cherry Blossom Warrior Suit, 1 Awoken Cherry Blossom Warrior Cloth : 1 Awoken Cherry Blossom Warrior Suit",0xffffffff
+TID_MMI_SAKURACLOTH_08,"1 Cherry Blossom Warrior Gloves, 1 Awoken Cherry Blossom Warrior Cloth : 1 Awoken Cherry Blossom Warrior Gloves",0xffffffff
+TID_MMI_SAKURACLOTH_09,"1 Cherry Blossom Warrior Boots, 1 Awoken Cherry Blossom Warrior Cloth : 1 Awoken Cherry Blossom Warrior Boots",0xffffffff
+TID_MMI_SAKURACLOTH_10,"2 Awoken Vagabond Warrior Cloth, 1 Shogun Medal : 1 Awoken Vagabond Warrior Katana",0xffffffff
+TID_MMI_SAKURACLOTH_11,"2 Awoken Vagabond Warrior Cloth, 1 Shogun Medal : 1 Awoken Vagabond Warrior Cloak",0xffffffff
+TID_MMI_SAKURACLOTH_12,"2 Awoken Cherry Blossom Warrior Cloth, 1 Shogun Medal : 1 Awoken Cherry Blossom Warrior Petal",0xffffffff
+TID_MMI_SAKURACLOTH_13,"2 Awoken Cherry Blossom Warrior Cloth, 1 Shogun Medal : 1 Awoken Cherry Blossom Warrior Cloak",0xffffffff
+TID_MMI_SAKURACLOTH_14,1 Shogun Medal : 1 Awoken Vagabond Warrior Cloth,0xffffffff
+TID_MMI_SAKURACLOTH_15,1 Shogun Medal : 1 Awoken Cherry Blossom Warrior Cloth,0xffffffff
+TID_MMI_SAKURALETTER_02,6 Cherry Blossom Sibyl's Gratitude : 1 Vagabond Warrior Set (M),0xffffffff
+TID_MMI_SAKURALETTER_03,6 Cherry Blossom Sibyl's Gratitude : 1 Cherry Blossom Warrior Set (F),0xffffffff
+TID_MMI_SAKURALETTER_05,15 Cherry Blossom Sibyl's Gratitude : 1 Shogun Medal,0xffffffff
+TID_MMI_SAKURALETTER_06,1 Cherry Blossom Sibyl's Gratitude : 2 Shogun's Buff Box(Soul Linked),0xffffffff
+TID_MMI_SAKURAPETAL_02,20 Cherry Blossom Petal 2022 : 1 Cherry Blossom Box 2022,0xffffffff
+TID_MMI_SAKURA_2,"10 Sakura Cloth, 10 Sakura Petal, 10 Immortal Petal, 1 Time Travel Ticket : 1 Sakura Shogun Box",0xffffffff
+TID_MMI_SANTA_03,20 Present Box 2021 : 1 Christmas Present Box 2021,0xffffffff
+TID_MMI_SRCARDCHANGE_2,50 Fire Card (SR) Piece : 1 Unconfirmed Fire Card (SR),0xffffffff
+TID_MMI_SRCARDCHANGE_3,50 Water Card (SR) Piece : 1 Unconfirmed Water Card (SR),0xffffffff
+TID_MMI_SRCARDCHANGE_4,50 Electric Card (SR) Piece : 1 Unconfirmed Electric Card (SR),0xffffffff
+TID_MMI_SRCARDCHANGE_5,50 Land Card (SR) Piece : 1 Unconfirmed Land Card (SR),0xffffffff
+TID_MMI_STABARUNACHANGE_2,50 Enhanced Ancient Rune Piece (Sigel) - STA : 1 Unconfirmed Ancient Rune (Sigel) - STA,0xffffffff
+TID_MMI_STABARUNACHANGE_3,50 Enhanced Ancient Rune Piece (Berk) - STA : 1 Unconfirmed Ancient Rune (Berk) - STA,0xffffffff
+TID_MMI_STABARUNACHANGE_4,50 Enhanced Ancient Rune Piece (Zera) - STA : 1 Unconfirmed Ancient Rune (Zera) - STA,0xffffffff
+TID_MMI_STABARUNACHANGE_5,50 Enhanced Ancient Rune Piece (Manaz) - STA : 1 Unconfirmed Ancient Rune (Manaz) - STA,0xffffffff
+TID_MMI_STABARUNACHANGE_6,50 Enhanced Ancient Rune Piece (Aeo) - STA : 1 Unconfirmed Ancient Rune (Aeo) - STA,0xffffffff
+TID_MMI_STABARUNACHANGE_7,50 Enhanced Ancient Rune Piece (Tir) - STA : 1 Unconfirmed Ancient Rune (Tir) - STA,0xffffffff
+TID_MMI_STRBARUNACHANGE_2,50 Enhanced Ancient Rune Piece (Sigel) - STR : 1 Unconfirmed Ancient Rune (Sigel) - STR,0xffffffff
+TID_MMI_STRBARUNACHANGE_3,50 Enhanced Ancient Rune Piece (Berk) - STR : 1 Unconfirmed Ancient Rune (Berk) - STR,0xffffffff
+TID_MMI_STRBARUNACHANGE_4,50 Enhanced Ancient Rune Piece (Zera) - STR : 1 Unconfirmed Ancient Rune (Zera) - STR,0xffffffff
+TID_MMI_STRBARUNACHANGE_5,50 Enhanced Ancient Rune Piece (Manaz) - STR : 1 Unconfirmed Ancient Rune (Manaz) - STR,0xffffffff
+TID_MMI_STRBARUNACHANGE_6,50 Enhanced Ancient Rune Piece (Aeo) - STR : 1 Unconfirmed Ancient Rune (Aeo) - STR,0xffffffff
+TID_MMI_STRBARUNACHANGE_7,50 Enhanced Ancient Rune Piece (Tir) - STR : 1 Unconfirmed Ancient Rune (Tir) - STR,0xffffffff
+TID_MMI_SUNGLASSCHANGE_2,400 Piece of Primordial Glasses : 1 Primordial Templar Glasses Box,0xffffffff
+TID_MMI_SUNGLASSCHANGE_3,400 Piece of Primordial Glasses : 1 Primordial Slayer Glasses Box,0xffffffff
+TID_MMI_SUNGLASSCHANGE_4,400 Piece of Primordial Glasses : 1 Primordial Harlequinn Glasses Box,0xffffffff
+TID_MMI_SUNGLASSCHANGE_5,400 Piece of Primordial Glasses : 1 Primordial Crackshooter Glasses Box,0xffffffff
+TID_MMI_SUNGLASSCHANGE_6,400 Piece of Primordial Glasses : 1 Primordial Seraph Glasses Box,0xffffffff
+TID_MMI_SUNGLASSCHANGE_7,400 Piece of Primordial Glasses : 1 Primordial Forcemaster Glasses Box,0xffffffff
+TID_MMI_SUNGLASSCHANGE_8,400 Piece of Primordial Glasses : 1 Primordial Mentalist Glasses Box,0xffffffff
+TID_MMI_SUNGLASSCHANGE_9,400 Piece of Primordial Glasses : 1 Primordial Arcanist Glasses Box,0xffffffff
+TID_MMI_TIMETICKET_2,"1 North Time Shard, 1 East Time Shard, 1 West Time Shard, 1 South Time Shard, 1 Binding Potion : 1 Time Travel Ticket",0xffffffff
+TID_MMI_TWBOXTRADE,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_TWBOXTRADE_TEXT03,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG Coupon (Yellow), 20 OMG Coupon (Red) : 1 Amphibian Warrior Suit (M)",0xffffffff
+TID_MMI_TWBOXTRADE_TEXT04,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG Coupon (Yellow), 20 OMG Coupon (Red) : 1 Amphibian Warrior Gloves (M)",0xffffffff
+TID_MMI_TWBOXTRADE_TEXT05,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG Coupon (Yellow), 20 OMG Coupon (Red) : 1 Amphibian Warrior Shoes (M)",0xffffffff
+TID_MMI_TWBOXTRADE_TEXT06,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG Coupon (Yellow), 20 OMG Coupon (Red) : 1 Amphibian Warrior Hat (M)",0xffffffff
+TID_MMI_TWBOXTRADE_TEXT07,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG Coupon (Yellow), 20 OMG Coupon (Red) : 1 Amphibian Warrior Suit (F)",0xffffffff
+TID_MMI_TWBOXTRADE_TEXT08,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG Coupon (Yellow), 20 OMG Coupon (Red) : 1 Amphibian Warrior Gloves (F)",0xffffffff
+TID_MMI_TWBOXTRADE_TEXT09,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG Coupon (Yellow), 20 OMG Coupon (Red) : 1 Amphibian Warrior Shoes (F)",0xffffffff
+TID_MMI_TWBOXTRADE_TEXT10,"20 OMG Coupon (Green), 20 OMG Coupon (Blue), 20 OMG Coupon (Yellow), 20 OMG Coupon (Red) : 1 Amphibian Warrior Hat (F)",0xffffffff
+TID_MMI_TWNEWSERVER1_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_TWNEWSERVER2_01,Choose the exchange you want from the list.,0xffffffff
+TID_MMI_VEGALIGHT_02,80 IDS_PROPITEM_TXT_029035 : 1 Vega's Ring,0xffffffff
+TID_MMI_VEGALIGHT_03,80 IDS_PROPITEM_TXT_029035 : 1 Vaga's Necklace,0xffffffff
+TID_MMI_VEGALIGHT_04,80 IDS_PROPITEM_TXT_029035 : 1 Vega's Earring,0xffffffff
+TID_MMI_VEGALIGHT_05,40 IDS_PROPITEM_TXT_029035 : 1 Scroll of Amplification Q (1 Day),0xffffffff
+TID_MMI_VEGALIGHT_07,10 IDS_PROPITEM_TXT_029035 : 1 Scroll of Amplification ES (S),0xffffffff
+TID_MMI_VEGALIGHT_08,5 IDS_PROPITEM_TXT_029035 : 1 Scroll of Pet Recovery,0xffffffff
+TID_MMI_VEGALIGHT_09,5 IDS_PROPITEM_TXT_029035 : 1 Premium Battery (1 Day),0xffffffff
+TID_MMI_VEGALIGHT_10,1 IDS_PROPITEM_TXT_029035 : 1 Saucy Carbonara,0xffffffff
+TID_MMI_WEAPONBOX_EXCHANGE01_TEXT,Choose the exchange you want from the list.,0xffffffff
