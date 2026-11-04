@@ -4,7 +4,7 @@
 #include "DPCertifier.h"
 #include "dpaccountclient.h"
 #include "AccountMgr.h"
-#include <..\Resource\lang.h>
+#include <defineLanguage.h>
 
 #include "FLIDNAuthClient.h"
 #include "FLAuthWait.h"

@@ -1,6 +1,6 @@
 
 #include "StdAfx.h"
-#include "lang.h"
+#include "defineLanguage.h"
 #include "Ship.h"
 #include "guild.h"
 #include "spevent.h"

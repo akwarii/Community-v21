@@ -2,7 +2,7 @@
 
 usage: py -3 -I scripts/data/define-check.py
 
-The loaders resolve the symbols of these headers at run time (PreLoadDefine.txt), and many tables are stored by number
+The loaders resolve the symbols of these headers at run time (Define/DefineList.txt), and many tables are stored by number
 (TID_ texts in CProject::m_colorText, quests, sounds), so a second definition or a shared number silently replaces data.
 Checked:
   - a macro defined more than once (any header; same or different value)
@@ -30,8 +30,7 @@ ALIASES = {
     'WI_INSTANCE_LAST_ID': 'range end', 'WI_DUNGEON_SECRET_L': 'range end', 'WI_WORLD_GUILDWAR1TO1_L': 'range end',
 }
 
-headers = sorted(set(glob.glob(os.path.join(res, 'define*.h')) + glob.glob(os.path.join(res, 'Define', '*.h'))
-                     + [os.path.join(res, n) for n in ('lang.h', 'ContinentDef.h', 'WndStyle.h', 'ResData.h')]))
+headers = sorted(glob.glob(os.path.join(res, 'Define', '*.h')))
 DEFINE = re.compile(r'^\s*#define\s+(\w+)\s+(.+?)\s*(?://.*)?$')
 
 defs = collections.defaultdict(list)          # name -> [(file, line, value)]

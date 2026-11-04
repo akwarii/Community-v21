@@ -3,7 +3,7 @@
 #include "DPCoreClient.h"
 #include "DPCacheSrvr.h"
 #include "Player.h"
-#include "lang.h"
+#include "defineLanguage.h"
 
 #include <logging/FLMyTrace.h>
 extern	FLMyTrace	g_MyTrace;

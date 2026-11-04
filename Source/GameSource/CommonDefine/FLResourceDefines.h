@@ -19,7 +19,7 @@
 #endif
 
 // Not all quest defines have been removed.
-#include "..\..\Data\Resource\definequest.h"
+#include "defineQuest.h"
 
 
 //////////////////////////////////////////////////////////////////////////

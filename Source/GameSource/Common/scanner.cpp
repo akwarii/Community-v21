@@ -20,7 +20,7 @@
 #include "xUtil.h"
 
 
-#include "lang.h"
+#include "defineLanguage.h"
 
 
 inline int iswhite( wchar_t c )

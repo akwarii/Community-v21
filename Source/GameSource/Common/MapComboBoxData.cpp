@@ -2,7 +2,7 @@
 #ifdef __IMPROVE_MAP_SYSTEM
 #ifdef __CLIENT
 #include "MapComboBoxData.h"
-#include "ContinentDef.h"
+#include "defineContinent.h"
 
 //-----------------------------------------------------------------------------
 CMapComboBoxData::CMapComboBoxData( DWORD dwID, Category eCategory, const CString& strTitle ) :

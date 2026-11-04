@@ -4,7 +4,7 @@
 
 #include "AIAggroNormal.h"
 
-#include "lang.h"
+#include "defineLanguage.h"
 #include "DialogMsg.h"
 #include "../WorldServer/User.h"
 #include "../WorldServer/FLMapGrid.h"

@@ -1,6 +1,6 @@
 #include "StdAfx.h"
 #include "AIMonster.h"
-#include "lang.h"
+#include "defineLanguage.h"
 #include "DialogMsg.h"
 #include "../WorldServer/User.h"
 #include "../WorldServer/FLMapGrid.h"

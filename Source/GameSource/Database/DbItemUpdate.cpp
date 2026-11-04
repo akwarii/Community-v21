@@ -6,7 +6,7 @@
 #include "..\Network\Objects\Obj.h"
 #include "Misc.h"
 #include <logging/FLMyTrace.h>
-#include "lang.h"
+#include "defineLanguage.h"
 
 extern  CDPCoreSrvr			g_dpCoreSrvr;
 extern	CDPLoginSrvr		g_dpLoginSrvr;

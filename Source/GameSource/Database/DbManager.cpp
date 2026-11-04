@@ -29,7 +29,7 @@ extern	CDPAccountClient	g_dpAccountClient;
 
 #include "../DatabaseServer/CampusDBCtrl.h"
 
-#include "lang.h"
+#include "defineLanguage.h"
 
 #include "../CommonDefine/FLTm.h"
 #include "../CommonDefine/FLPacketStruct.h"

@@ -16,7 +16,7 @@
 
 #include "account.h"
 #include "dpadbill.h"
-#include <..\Resource\lang.h>
+#include <defineLanguage.h>
 
 
 #include "FLASDBManager.h"

@@ -2,7 +2,7 @@
 #define __RESMANAGER_H
 
 #include "data.h"
-#include "lang.h"
+#include "defineLanguage.h"
 
 #define DEF_CTRL_GROUP 		"WndEditTile200.tga"
 #define DEF_CTRL_TEXT  		"WndEditTile00.tga"

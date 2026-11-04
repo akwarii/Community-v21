@@ -63,7 +63,7 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include <scanner.h>
 #include <ProjectCmn.h>
 #include <timer.h>
-#include <definejob.h>
+#include <defineJob.h>
 #include <defineNeuz.h>
 #include <authorization.h>
 #include <xUtil.h>

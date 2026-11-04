@@ -2,7 +2,7 @@
 #include "dpaccountclient.h"
 #include "DPCertifier.h"
 #include "DBManager.h"
-#include <..\Resource\lang.h>
+#include <defineLanguage.h>
 
 #include "user.h"
 

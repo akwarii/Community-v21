@@ -13,7 +13,7 @@ extern	CWorldMng	g_WorldMng;
 #endif // __EVENTLUA_SPAWN
 #endif // __WORLDSERVER
 #ifdef __DBSERVER
-#include "lang.h"
+#include "defineLanguage.h"
 #endif // __DBSERVER
 //////////////////////////////////////////////////////////////////////
 // Construction/Destruction

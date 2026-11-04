@@ -11,7 +11,7 @@ description: Move or rename files of Data/Resource and fix every reference (code
    instead of a move (prove it with the smoke test and a client session).
 2. **Dry run**: `py -3 -I scripts/data/regroup.py <Folder> <file> [<file> ...]` lists the files whose references would change.
    Read the list: loader strings in `Source/GameSource`, the tool copies in `Source/ToolSource/*` (Beast, Cola, Daisy, Miranda, SfxEditor),
-   `Data/Resource/{resource.txt,Masquerade.prj,PreLoadDefine.txt}`, Lua `dofile`, setup scripts.
+   `Data/Resource/{resource.txt,Masquerade.prj,Define/DefineList.txt}`, Lua `dofile`, setup scripts.
 3. **Apply**: same command with `--apply` (byte safe, `git mv`). Then edit by hand what the script cannot see:
    wildcards in `resource.txt` (`"propQuest*.script"` -> `"Quest/propQuest*.script"`), names assembled in code (e.g. `GetLangFileName` gets a prefix),
    comments that name the file.
@@ -21,5 +21,6 @@ description: Move or rename files of Data/Resource and fix every reference (code
    logs nothing, so also prove loading with a trace or a known value in the client.
 6. Commit with the list of loaders changed; mention that tools were edited but not built.
 
-Do not move `define*.h` headers (C++ includes them by relative path), files that tools read from fixed locations, or world asset folders.
+The define headers stay in `Data/Resource/Define/` (on the include path of the 9 projects and read at run time through `Define/DefineList.txt` and
+`WorldDialog/FLDefinesToString.cpp`): a rename there needs the `#include` lines too. Do not move files that tools read from fixed locations, or world asset folders.
 Dead-file candidates still open and the remaining root groups: `CLEANUP_PLAN.md`.

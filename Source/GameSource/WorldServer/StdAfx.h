@@ -107,12 +107,12 @@ class	FLSpecManager;
 
 #include <define.h>
 #include <defineAttribute.h>
-#include <defineitemkind.h>
-#include <definejob.h>
+#include <defineItemKind.h>
+#include <defineJob.h>
 #include <defineWorld.h>
 #include <defineText.h>
 #include <defineSound.h>
-#include <defineitemgrade.h>
+#include <defineItemGrade.h>
 #include <defineItemType.h>
 
 #include <data.h>

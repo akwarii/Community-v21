@@ -8,7 +8,7 @@
 #include "DPCertifier.h"
 #include "dpaccountclient.h"
 #include "AccountMgr.h"
-#include <..\Resource\lang.h>
+#include <defineLanguage.h>
 
 extern	CDPCertifier		g_dpCertifier;
 extern	CDPAccountClient	g_dpAccountClient;

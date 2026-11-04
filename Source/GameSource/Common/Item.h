@@ -11,7 +11,7 @@
 #include "Ctrl.h"
 #endif
 #include "ProjectCmn.h"
-#include "lang.h"
+#include "defineLanguage.h"
 
 #include "pet.h"		//sun: 9, 9-10th Pet
 #include "accessory.h"	//sun: 11, Gathering system

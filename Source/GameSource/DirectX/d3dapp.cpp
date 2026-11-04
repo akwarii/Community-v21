@@ -19,7 +19,7 @@
 #include "d3dsettings.h"
 #include "d3dapp.h"
 #include "d3dres.h"
-#include "lang.h"
+#include "defineLanguage.h"
 
 #ifdef __Gameguard
 #include "../Neuz/NPGameLib.h"

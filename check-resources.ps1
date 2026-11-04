@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     1. resource.txt (client pack manifest): every file / wildcard must match something.
-    2. Masquerade.prj and PreLoadDefine.txt: every quoted file name must exist; every table of Text\<language>\index.csv must exist.
+    2. Masquerade.prj and Define/DefineList.txt (paths relative to Define/): every quoted file name must exist; every table of Text\<language>\index.csv must exist.
     3. Source\GameSource: every string literal that looks like a data file name (.txt .script .csv .strings .lua .ini)
        must exist, unless it is on the allow list below (runtime output, optional, per-language or built at run time).
     4. Language files: for every language of Language/propLang.txt the Filter / InvalidName files exist.
@@ -28,10 +28,11 @@ foreach ($line in Get-Content (Join-Path $res 'resource.txt')) {
 }
 
 # 2. project and preload lists
-foreach ($f in 'Masquerade.prj', 'PreLoadDefine.txt') {
+foreach ($f in 'Masquerade.prj', 'Define/DefineList.txt') {
+    $base = if ($f -like 'Define/*') { 'Define/' } else { '' }
     foreach ($line in Get-Content (Join-Path $res $f)) {
         if ($line -match '^\s*(//|#)') { continue }
-        if ($line -match '"((?!Client[\\/])[^"]+\.[A-Za-z]+)"' -and -not (Exists $Matches[1])) { Report $f $Matches[1] }   # Client\ assets are not in the repo
+        if ($line -match '"((?!Client[\\/])[^"]+\.[A-Za-z]+)"' -and -not (Exists ($base + $Matches[1]))) { Report $f $Matches[1] }   # Client\ assets are not in the repo
     }
 }
 

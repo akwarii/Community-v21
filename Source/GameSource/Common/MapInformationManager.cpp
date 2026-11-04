@@ -4,7 +4,7 @@
 #include "MapInformationManager.h"
 #include "defineMapComboBoxData.h"
 #include "Project.h"
-#include "ContinentDef.h"
+#include "defineContinent.h"
 #include "defineText.h"
 #include "Continent.h"
 #include "ResData.h"

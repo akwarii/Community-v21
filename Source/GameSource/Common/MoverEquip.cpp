@@ -3,7 +3,7 @@
 #include "ModelObject.h"
 #include "authorization.h"
 #include "CreateObj.h"
-#include "lang.h"
+#include "defineLanguage.h"
 #include "party.h"
 #include "guild.h"
 #include "guildwar.h"

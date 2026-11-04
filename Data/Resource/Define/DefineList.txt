@@ -1,3 +1,4 @@
+// Headers whose symbols the loaders resolve (Data/Resource/Define; CProject::LoadDefines)
 // COMMON - shared by server and client
 // SERVER - used by the server only
 // CLIENT - used by the client only
@@ -7,23 +8,23 @@ COMMON	"defineAttribute.h"
 COMMON	"defineHonor.h"
 COMMON	"defineItem.h"
 COMMON	"defineItemGrade.h"
-COMMON	"defineItemkind.h"
+COMMON	"defineItemKind.h"
 COMMON	"defineItemType.h"
 COMMON	"defineJob.h"
-COMMON	"definelordskill.h"
+COMMON	"defineLordSkill.h"
 COMMON	"defineNeuz.h"
 COMMON	"defineObj.h"
-COMMON	"definequest.h"
+COMMON	"defineQuest.h"
 COMMON	"defineSkill.h"
 COMMON	"defineSound.h"
 COMMON	"defineText.h"
 COMMON	"defineWorld.h"
-COMMON	"lang.h"
+COMMON	"defineLanguage.h"
 
 SERVER	"defineEventArena.h"
 
 
-CLIENT	"ContinentDef.h"
+CLIENT	"defineContinent.h"
 CLIENT	"defineMapComboBoxData.h"
 CLIENT	"ResData.h"
-CLIENT	"WndStyle.h"
+CLIENT	"defineWndStyle.h"

@@ -2,7 +2,7 @@
 #include "..\AIInterface\ActionMover.h"
 #include "Mover.h"
 #include "ModelObject.h"
-#include "lang.h"
+#include "defineLanguage.h"
 #include "ModelObject.h"
 #include "authorization.h"
 #include "CreateObj.h"

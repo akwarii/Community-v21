@@ -75,15 +75,15 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include <path.h>
 #include <define.h>
 #include <defineNeuz.h>
-#include <definejob.h>
+#include <defineJob.h>
 #include <defineAttribute.h>
 #include <defineWorld.h>
 #include <ResData.h>
 
 
 #include <data.h>
-#include <defineitemkind.h>
-#include <defineitemgrade.h>
+#include <defineItemKind.h>
+#include <defineItemGrade.h>
 #include <defineItemType.h>
 #include <file.h>
 #include <authorization.h>
@@ -93,7 +93,7 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include <timer.h>
 #include <d3dfont.h>
 #include <Query.h>
-#include <lang.h>
+#include <defineLanguage.h>
 
 
 //////////////////////////////////////////////////////////////////////////

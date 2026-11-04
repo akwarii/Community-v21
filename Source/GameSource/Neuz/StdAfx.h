@@ -103,15 +103,15 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 // Resource
 #include <define.h>
 #include <defineAttribute.h>
-#include <defineitemkind.h>
+#include <defineItemKind.h>
 #include <defineEventArena.h>
 #include <defineItemType.h>
-#include <defineitemgrade.h>
-#include <definejob.h>
+#include <defineItemGrade.h>
+#include <defineJob.h>
 #include <defineWorld.h>
 #include <defineText.h>
 #include <defineSound.h>
-#include <WndStyle.h>
+#include <defineWndStyle.h>
 #include <ResData.h>
 
 #include "../CommonDefine/FLTm.h"

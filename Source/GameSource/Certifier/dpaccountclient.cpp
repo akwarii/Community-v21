@@ -1,7 +1,7 @@
 #include "StdAfx.h"
 #include "DPCertifier.h"
 #include "dpaccountclient.h"
-#include <lang.h>
+#include <defineLanguage.h>
 
 #include "user.h"
 #include "DBManager.h"

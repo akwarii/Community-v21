@@ -1,7 +1,7 @@
 #include "StdAfx.h"
 
 #include "AIGuard.h"
-#include "lang.h"
+#include "defineLanguage.h"
 #include "DialogMsg.h"
 #include "../WorldServer/User.h"
 #include "party.h"

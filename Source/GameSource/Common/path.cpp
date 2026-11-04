@@ -1,7 +1,7 @@
 // Neuz.cpp : Defines the entry point for the application.
 //
 #include "StdAfx.h"
-#include "lang.h"
+#include "defineLanguage.h"
 
 #include "langman.h"
 

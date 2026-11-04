@@ -65,7 +65,7 @@
     </Midl>
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>../../LibrarySource/;..\..\..\Data\Resource;..\Network\Misc\Include;..\Network;..\DirectX;..\Common;..\Database;..\Interface;..\..\..\ThirdParty;..\..\..\ThirdParty\directX\$(Platform)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>../../LibrarySource/;..\..\..\Data\Resource\Define;..\Network\Misc\Include;..\Network;..\DirectX;..\Common;..\Database;..\Interface;..\..\..\ThirdParty;..\..\..\ThirdParty\directX\$(Platform)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USE_32BIT_TIME_T;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <PreprocessToFile>false</PreprocessToFile>
       <PreprocessSuppressLineNumbers>false</PreprocessSuppressLineNumbers>
@@ -109,7 +109,7 @@
     <ClCompile>
       <Optimization>Disabled</Optimization>
       <InlineFunctionExpansion>Default</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>../../LibrarySource/;..\..\..\Data\Resource;..\Network\Misc\Include;..\Network;..\DirectX;..\Common;..\Database;..\Interface;..\..\..\ThirdParty;..\..\..\ThirdParty\directX\$(Platform)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>../../LibrarySource/;..\..\..\Data\Resource\Define;..\Network\Misc\Include;..\Network;..\DirectX;..\Common;..\Database;..\Interface;..\..\..\ThirdParty;..\..\..\ThirdParty\directX\$(Platform)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USE_32BIT_TIME_T;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>

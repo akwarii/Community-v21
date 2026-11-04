@@ -25,7 +25,7 @@
 #define CONT_ALL			(BYTE)0xff
 */
 
-#include "ContinentDef.h"
+#include "defineContinent.h"
 
 //sun: 12, Secret Room
 

@@ -26,30 +26,30 @@ void FLDefinedsToString::load()
 {
 	const char* pszCDefines[] =
 	{
-		"define.h",
-		"defineNeuz.h",
-		"defineQuest.h",
-		"defineJob.h",
-		"defineItem.h",
-		"defineWorld.h",
-		"defineItemkind.h",
-		"lang.h",
-		"defineObj.h",
-		"defineAttribute.h",
-		"defineSkill.h",
-		"defineText.h",
-		"defineSound.h",
-		"resdata.h",
-		"WndStyle.h",
-		"definelordskill.h"	//sun: 12, ¡¾¨¬??
-		, "defineHonor.h"	//sun: 13, ¢¥¨­??
+		"Define/define.h",
+		"Define/defineNeuz.h",
+		"Define/defineQuest.h",
+		"Define/defineJob.h",
+		"Define/defineItem.h",
+		"Define/defineWorld.h",
+		"Define/defineItemKind.h",
+		"Define/defineLanguage.h",
+		"Define/defineObj.h",
+		"Define/defineAttribute.h",
+		"Define/defineSkill.h",
+		"Define/defineText.h",
+		"Define/defineSound.h",
+		"Define/ResData.h",
+		"Define/defineWndStyle.h",
+		"Define/defineLordSkill.h"	//sun: 12, ¡¾¨¬??
+		, "Define/defineHonor.h"	//sun: 13, ¢¥¨­??
 #ifdef __IMPROVE_MAP_SYSTEM
-		, "ContinentDef.h"
-		, "defineMapComboBoxData.h"
+		, "Define/defineContinent.h"
+		, "Define/defineMapComboBoxData.h"
 #endif // __IMPROVE_MAP_SYSTEM
-		, "defineEventArena.h"
-		, "defineItemGrade.h"
-		, "defineItemType.h"
+		, "Define/defineEventArena.h"
+		, "Define/defineItemGrade.h"
+		, "Define/defineItemType.h"
 	};
 
 	for( size_t i = 0; i < _countof( pszCDefines ); ++i )

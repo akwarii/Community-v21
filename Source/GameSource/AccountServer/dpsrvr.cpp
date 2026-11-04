@@ -2,7 +2,7 @@
 #include "dpdbsrvr.h"
 extern	CDPDBSrvr	g_dpDbSrvr;
 
-#include <lang.h>
+#include <defineLanguage.h>
 
 #include "dpsrvr.h"
 #include "account.h"

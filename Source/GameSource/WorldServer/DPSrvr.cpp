@@ -3,7 +3,7 @@
 #include "User.h"
 #include <worldmng.h>
 #include <Misc.h>
-#include <lang.h>
+#include <defineLanguage.h>
 #include "npchecker.h"
 #include <guild.h>
 #include "..\Common\Ship.h"

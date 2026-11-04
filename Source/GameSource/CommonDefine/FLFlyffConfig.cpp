@@ -3,7 +3,7 @@
 #include "FLFileEncryption.h"
 #include <common/FLStdFile.h>
 #ifdef __CLIENT
-#include <lang.h>
+#include <defineLanguage.h>
 #include <algorithm>
 #endif // __CLIENT
 

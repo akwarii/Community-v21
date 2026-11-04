@@ -7,11 +7,11 @@ usage: py -3 -I scripts/data/xref-check.py [--unused] [--all]
 Checked (all CSV/TOML/Lua under Data/Resource except the text catalog itself):
   II_    item ids       -> rows of ItemData/Spec_Item.csv
   MI_    mover ids      -> rows of Mover/propMover.csv
-  QUEST_ quest ids      -> rows of Quest/quest.csv, or a define of definequest.h (quest folders, removed quests in old saves)
+  QUEST_ quest ids      -> rows of Quest/quest.csv, or a define of Define/defineQuest.h (quest folders, removed quests in old saves)
   IDS_   text ids       -> keys of the text catalog (Text/English)
   TID_   client texts   -> keys of the text catalog
-  WI_    world ids      -> defines of defineWorld.h
-  JOB_   job ids        -> defines of definejob.h
+  WI_    world ids      -> defines of Define/defineWorld.h
+  JOB_   job ids        -> defines of Define/defineJob.h
   NPC keys in the npc / character columns -> keys of Character/character.csv (the game compares them without case,
                          but a different case is reported: it breaks greps and the tools)
 Exit code 1 when a reference does not resolve. Run with -I; write files, never pipe a heredoc into python here.
@@ -67,9 +67,9 @@ def column(path, name):
 # --- what exists ---------------------------------------------------------------------------------------------
 items = column('ItemData/Spec_Item.csv', 'id')
 movers = column('Mover/propMover.csv', 'id')
-quests = column('Quest/quest.csv', 'quest') | defines('definequest.h')
-worlds = defines('defineWorld.h')
-jobs = defines('definejob.h')
+quests = column('Quest/quest.csv', 'quest') | defines('Define/defineQuest.h')
+worlds = defines('Define/defineWorld.h')
+jobs = defines('Define/defineJob.h')
 npcs = column('Character/character.csv', 'key')
 npcs_lower = {n.lower(): n for n in npcs}
 texts = set()
@@ -79,8 +79,8 @@ for f in glob.glob(os.path.join(res, 'Text', 'English', '**', '*.csv'), recursiv
             if row and row[0] not in ('key', 'file'):
                 texts.add(row[0].strip())
 known = {'II': items, 'MI': movers, 'QUEST': quests, 'IDS': texts, 'TID': texts, 'WI': worlds, 'JOB': jobs}
-where = {'II': 'ItemData/Spec_Item.csv', 'MI': 'Mover/propMover.csv', 'QUEST': 'Quest/quest.csv / definequest.h',
-         'IDS': 'the text catalog', 'TID': 'the text catalog', 'WI': 'defineWorld.h', 'JOB': 'definejob.h'}
+where = {'II': 'ItemData/Spec_Item.csv', 'MI': 'Mover/propMover.csv', 'QUEST': 'Quest/quest.csv / defineQuest.h',
+         'IDS': 'the text catalog', 'TID': 'the text catalog', 'WI': 'defineWorld.h', 'JOB': 'defineJob.h'}
 # column values that look like an id but are not one (prefix words of other kinds of value)
 not_ids = {'JOB_MAX'}
 

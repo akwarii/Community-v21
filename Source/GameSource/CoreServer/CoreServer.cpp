@@ -17,7 +17,7 @@
 #include "DPDatabaseClient.h"
 extern	CDPDatabaseClient g_dpDatabaseClient;
 
-#include <lang.h>
+#include <defineLanguage.h>
 
 #include <guild.h>
 extern	CGuildMng	g_GuildMng;

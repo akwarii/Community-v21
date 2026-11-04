@@ -2,7 +2,7 @@
 #include "../Common/FLTable.h"
 #include "project.h"
 //#include "company.h"
-#include <lang.h>
+#include <defineLanguage.h>
 
 #include "couplehelper.h"
 

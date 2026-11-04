@@ -1,7 +1,7 @@
 #include "StdAfx.h"
 #include "Region.h"
 #include "worldmng.h"
-#include "lang.h"
+#include "defineLanguage.h"
 #include "Respawn.h"
 #include "PathObj.h"
 

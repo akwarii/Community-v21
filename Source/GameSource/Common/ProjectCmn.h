@@ -104,9 +104,9 @@ const int	MAX_PROPMOVER =		2000;		// Maximum count of the MoverProp array
 // #define nAdjParamVal3	nAdjParamVal[2]
 // #define dwChgParamVal3	dwChgParamVal[2]
 
-#include <defineitemkind.h>		//sun: 9,
+#include <defineItemKind.h>		//sun: 9,
 #ifdef __DBSERVER
-#include "definejob.h"
+#include "defineJob.h"
 #endif
 
 

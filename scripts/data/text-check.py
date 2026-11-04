@@ -18,7 +18,7 @@ repo = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 root = os.path.join(repo, 'Data', 'Resource', 'Text')
 spec = re.compile(r'%%|%[-+ #0]*\d*(?:\.\d+)?[sdiuxXfcp]')
 problems = 0
-tids = set(re.findall(r'#define\s+(TID_\w+)\s', open(os.path.join(repo, 'Data', 'Resource', 'defineText.h'), encoding='latin1').read()))
+tids = set(re.findall(r'#define\s+(TID_\w+)\s', open(os.path.join(repo, 'Data', 'Resource', 'Define', 'defineText.h'), encoding='latin1').read()))
 
 
 def report(lang, where, msg):

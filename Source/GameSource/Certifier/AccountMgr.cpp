@@ -4,7 +4,7 @@
 
 #include "StdAfx.h"
 #include "AccountMgr.h"
-#include <..\Resource\lang.h>
+#include <defineLanguage.h>
 
 //////////////////////////////////////////////////////////////////////
 

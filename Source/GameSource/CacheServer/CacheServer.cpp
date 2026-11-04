@@ -16,7 +16,7 @@
 #include <ui/FLUIMessageLoop.h>
 
 #include "Player.h"
-#include <..\Resource\lang.h>
+#include <defineLanguage.h>
 
 
 

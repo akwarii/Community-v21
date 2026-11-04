@@ -3,7 +3,7 @@
 
 #include "StdAfx.h"
 #include "AIPet.h"
-#include "lang.h"
+#include "defineLanguage.h"
 #include "../WorldServer/User.h"
 #include "../WorldServer/FLMapGrid.h"
 #include "../WorldServer/LinkMap.h"

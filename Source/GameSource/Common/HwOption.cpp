@@ -4,7 +4,7 @@
 #include <common/FLStdFile.h>
 
 #include "scanner.h"
-#include "lang.h"
+#include "defineLanguage.h"
 
 #include "HwOption.h"
 

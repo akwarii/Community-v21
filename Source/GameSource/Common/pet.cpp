@@ -273,7 +273,7 @@ BYTE CPet::GetAvailLevel( BYTE nLevel )
 }
 
 #ifdef _DEBUG
-#include "defineattribute.h"
+#include "defineAttribute.h"
 #endif	// _DEBUG
 
 void CPet::GetAvailDestParam( DWORD & dwDestParam, int & nParam )

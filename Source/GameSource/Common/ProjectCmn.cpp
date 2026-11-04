@@ -1,5 +1,5 @@
 #include "StdAfx.h"
-#include "lang.h"
+#include "defineLanguage.h"
 #include "langman.h"
 #include "FLTextCatalog.h"
 #include "FLTable.h"
@@ -577,7 +577,7 @@ bool	CProject::LoadDefines()
 {
 	CScript kScanner;
 
-	const TCHAR* pszPreLoadFileName	= _T( "PreLoadDefine.txt" );
+	const TCHAR* pszPreLoadFileName	= _T( "Define/DefineList.txt" );	// the headers it names are in Define/ too
 	if( kScanner.Load( pszPreLoadFileName, FALSE ) == FALSE )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD DEFINE LIST. FileName:(%s) ]" ), pszPreLoadFileName );
@@ -597,7 +597,7 @@ bool	CProject::LoadDefines()
 
 		kScanner.GetToken();	// FILE NAME
 		TCHAR szDefineFileName[ _MAX_PATH + _MAX_FNAME ] = { 0, };
-		FLStrcpy( szDefineFileName, _countof( szDefineFileName ), kScanner.Token );
+		FLSPrintf( szDefineFileName, _countof( szDefineFileName ), _T( "Define/%s" ), kScanner.Token.GetString() );
 
 #ifdef __SERVER
 		if( _tcscmp( szCategory, _T( "CLIENT" ) ) != 0 )

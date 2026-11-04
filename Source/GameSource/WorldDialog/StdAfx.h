@@ -36,15 +36,15 @@ using namespace std;
 #include <define.h>
 //#include "defineFlyffEvent.h"
 #include <defineItem.h>
-#include <defineitemkind.h>
-#include <definejob.h>
+#include <defineItemKind.h>
+#include <defineJob.h>
 #include <defineNeuz.h>
 #include <defineObj.h>
-#include <definequest.h>
+#include <defineQuest.h>
 #include <defineSound.h>
 #include <defineText.h>
 #include <defineWorld.h>
-#include <lang.h>
+#include <defineLanguage.h>
 
 
 #include "FLDefine.h"

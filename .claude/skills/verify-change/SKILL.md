@@ -5,7 +5,7 @@ description: Build, smoke-test the 7 servers, compare error sets and (when the c
 
 # Verify a change
 
-Run from the repo root. Stop old processes first: `Get-Process Neuz,'?. *' -EA 0 | Stop-Process -Force` (they lock `Data\Resource\*.h`).
+Run from the repo root. Stop old processes first: `Get-Process Neuz,'?. *' -EA 0 | Stop-Process -Force` (they lock `Data\Resource\Define\*.h`).
 
 1. **Build** (about 3-5 min, run in the background or with a long timeout):
    `powershell -ExecutionPolicy Bypass -File build.ps1 *> $env:TEMP\build.txt; Get-Content $env:TEMP\build.txt -Tail 2`

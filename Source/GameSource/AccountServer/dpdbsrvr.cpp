@@ -11,7 +11,7 @@
 
 #include "../CommonDefine/Packet/FLPacket_Certify.h"
 
-#include <..\Resource\lang.h>
+#include <defineLanguage.h>
 
 #include "ConnectionIPCheck.h"
 

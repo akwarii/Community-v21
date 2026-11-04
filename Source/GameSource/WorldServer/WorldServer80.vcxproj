@@ -67,7 +67,7 @@
     <ClCompile>
       <AdditionalOptions>/Zm1000 %(AdditionalOptions)</AdditionalOptions>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>..\AIInterface;..\Network\Misc\Include;..\DirectX;..\Common;..\Network;..\Interface;..\AIInterface;..\CommonDefine\Util;..\..\..\ThirdParty\directX\$(Platform)\include;..\..\..\Data\Resource;..\..\..\ThirdParty\;..\..\..\ThirdParty\Lua\Include;..\..\LibrarySource\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\AIInterface;..\Network\Misc\Include;..\DirectX;..\Common;..\Network;..\Interface;..\AIInterface;..\CommonDefine\Util;..\..\..\ThirdParty\directX\$(Platform)\include;..\..\..\Data\Resource\Define;..\..\..\ThirdParty\;..\..\..\ThirdParty\Lua\Include;..\..\LibrarySource\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USE_32BIT_TIME_T;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>true</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -114,7 +114,7 @@
       <Optimization>Disabled</Optimization>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <EnableFiberSafeOptimizations>false</EnableFiberSafeOptimizations>
-      <AdditionalIncludeDirectories>..\AIInterface;..\Network\Misc\Include;..\DirectX;..\Common;..\Network;..\Interface;..\AIInterface;..\CommonDefine\Util;..\..\..\ThirdParty\directX\$(Platform)\include;..\..\..\Data\Resource;..\..\..\ThirdParty\;..\..\..\ThirdParty\Lua\Include;..\..\LibrarySource\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\AIInterface;..\Network\Misc\Include;..\DirectX;..\Common;..\Network;..\Interface;..\AIInterface;..\CommonDefine\Util;..\..\..\ThirdParty\directX\$(Platform)\include;..\..\..\Data\Resource\Define;..\..\..\ThirdParty\;..\..\..\ThirdParty\Lua\Include;..\..\LibrarySource\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USE_32BIT_TIME_T;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>

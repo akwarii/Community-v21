@@ -22,7 +22,7 @@ extern	CPartyMng	g_PartyMng;
 extern	CGuildMng	g_GuildMng;
 extern	CGuildWarMng	g_GuildWarMng;
 
-#include <lang.h>
+#include <defineLanguage.h>
 
 // %Y%m%d%H%M%S
 

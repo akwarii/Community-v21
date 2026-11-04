@@ -67,7 +67,7 @@
     <ClCompile>
       <AdditionalOptions>/Zm1000 %(AdditionalOptions)</AdditionalOptions>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>../../../ThirdParty/;../../LibrarySource;..\Multimedia;..\DirectX;..\Common;..\Interface;..\Network\misc\include;..\Network;..\..\..\ThirdParty\directX\$(Platform)\include;..\..\..\Data\Resource;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>../../../ThirdParty/;../../LibrarySource;..\Multimedia;..\DirectX;..\Common;..\Interface;..\Network\misc\include;..\Network;..\..\..\ThirdParty\directX\$(Platform)\include;..\..\..\Data\Resource\Define;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USE_32BIT_TIME_T;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>true</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -112,7 +112,7 @@
       <AdditionalOptions>/Zm1000 %(AdditionalOptions)</AdditionalOptions>
       <Optimization>MaxSpeed</Optimization>
       <InlineFunctionExpansion>Default</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>../../../ThirdParty/;../../LibrarySource;..\Multimedia;..\DirectX;..\Common;..\Interface;..\Network\misc\include;..\Network;..\..\..\ThirdParty\directX\$(Platform)\include;..\..\..\Data\Resource;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>../../../ThirdParty/;../../LibrarySource;..\Multimedia;..\DirectX;..\Common;..\Interface;..\Network\misc\include;..\Network;..\..\..\ThirdParty\directX\$(Platform)\include;..\..\..\Data\Resource\Define;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USE_32BIT_TIME_T;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>

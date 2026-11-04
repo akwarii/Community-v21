@@ -2,7 +2,7 @@
 #include "FLASDBManager.h"
 #include "account.h"
 #include <afxdisp.h>
-#include <lang.h>
+#include <defineLanguage.h>
 
 
 extern	CAccountMng		g_AccountMng;
