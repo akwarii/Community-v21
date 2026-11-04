@@ -1,0 +1,26 @@
+# Madrigal Gift: points a player collects per minute and the stages they reach. The reward items are Event/MadrigalGift/Items.csv.
+
+logout_points = 1             # points per minute logged out
+keep_connection_points = 250   # points per minute connected
+
+# Stages: a player with min_points ... max_points points is at this stage; add_level is the level bonus of the stage
+[[stage]]
+stage = 0
+min_points = 0
+max_points = 9999
+add_level = 0
+[[stage]]
+stage = 1
+min_points = 10000
+max_points = 22499
+add_level = 0
+[[stage]]
+stage = 2
+min_points = 22500
+max_points = 39999
+add_level = 10
+[[stage]]
+stage = 3
+min_points = 40000
+max_points = 40000
+add_level = 20

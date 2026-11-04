@@ -1,6 +1,8 @@
 
 #include "StdAfx.h"
 #include "SeasonEffect.h"
+#include "FLTable.h"
+#include "FLTable.h"
 
 #ifdef __CORESERVER
 #include "../CoreServer/DPCoreSrvr.h"
@@ -105,34 +107,25 @@ bool	CSeasonEffect::load()
 #endif // __CORESERVER
 
 #ifdef __WORLDSERVER
-	CScript scanner( TRUE );
+	static const char* const MONTHS[ maxMonth ]	= { "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec" };
 
-	const TCHAR szFileName[]	= _T( "WorldData/SeasonsByMonth.csv" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( scanner.Load( szFullPath, FALSE ) == FALSE ) {
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+	FLTable kTable;
+	if( kTable.Load( "WorldData/SeasonsByMonth.csv", { { "lang", FLColumn::SYMBOL, FLColumn::UNIQUE, "LANG_" },
+		{ "jan", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" }, { "feb", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" }, { "mar", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" },
+		{ "apr", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" }, { "may", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" }, { "jun", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" },
+		{ "jul", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" }, { "aug", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" }, { "sep", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" },
+		{ "oct", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" }, { "nov", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" }, { "dec", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" } } ) == false )
 		return false;
-	}
 
 	const CTime currTime	= CTime::GetCurrentTime();
 	const int currMonth		= currTime.GetMonth();
 	const int myLang		= g_xFlyffConfig->GetMainLanguage();
 
-	int lang = scanner.GetNumber();
-
-	while( scanner.tok != FINISHED ) {
-		for( int month = 1; month <= maxMonth; ++month ) {
-			const int season = scanner.GetNumber();
-			if( myLang == lang && currMonth == month ) {
-				m_season	= season;
-				return true;
-			}
+	for( const FLRow& kRow : kTable ) {
+		if( kRow.Symbol( "lang" ) == myLang ) {
+			m_season	= kRow.Symbol( MONTHS[ currMonth - 1 ] );
+			return true;
 		}
-
-		lang = scanner.GetNumber();
 	}
 #endif // __WORLDSERVER
 	return true;

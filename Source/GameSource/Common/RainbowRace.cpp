@@ -3,6 +3,7 @@
 //sun: 13, Rainbow Race
 
 #include "RainbowRace.h"
+#include "FLToml.h"
 #ifdef __CLIENT
 #include "../Neuz/DPClient.h"
 extern CDPClient g_DPlay;
@@ -784,10 +785,13 @@ std::vector<DWORD>	CRainbowRaceMng::GetPrevRanking()
 
 bool	CRainbowRaceMng::Load()
 {
-	const bool Ret = LoadScript_Time( "Minigame\\RainbowRace\\Schedule.csv" )
-		&& LoadScript_NPC( "Minigame\\RainbowRace\\Npcs.csv" )
-		&& LoadScript_Prize( "Minigame\\RainbowRace\\Prizes.csv" )
-		&& LoadScript_MiniGamePrize( "Minigame\\RainbowRace\\MiniGamePrizes.csv" )
+	FLToml kToml;
+	const bool Ret = kToml.Load( "Minigame/RainbowRace.toml" )
+		&& LoadScript_Time( kToml )
+		&& LoadScript_NPC( kToml )
+		&& LoadScript_Prize( kToml )
+		&& LoadScript_MiniGamePrize( kToml )
+		&& ( kToml.ReportUnused(), kToml.Ok() )
 		&& CheckLoadScript();
 
 	SetActivate( Ret );
@@ -797,248 +801,102 @@ bool	CRainbowRaceMng::Load()
 
 #pragma warning( disable : 4482 )
 
-bool	CRainbowRaceMng::LoadScript_Time( const TCHAR* _pFileName )
+// The rows without lang are for every language; the rows of the main language replace them (the first such row clears what the common rows inserted).
+#define RAINBOW_READ_LANGUAGE_ROWS( TABLE, INIT, INSERT_CALL, ERROR_TEXT ) \
+	ReadState LastRead	= ReadState::None; \
+	const int MyLang	= g_xFlyffConfig->GetMainLanguage(); \
+	for( const FLTomlTable& kRow : kToml.Tables( TABLE ) ) \
+	{ \
+		const int Lang	= kRow.Symbol( "lang", nsRainbowRaceData::LANG_COMMON, "LANG_" ); \
+		std::string strDay	= kRow.String( "day" ); \
+		const int	Day		= DayStringToDefine( strDay ); \
+		READ_ROW \
+		if( Lang == nsRainbowRaceData::LANG_COMMON || Lang == MyLang ) \
+		{ \
+			if( LastRead != ReadState::MyLanguage && MyLang == Lang ) \
+				INIT(); \
+			LastRead			= ( Lang == nsRainbowRaceData::LANG_COMMON && LastRead != ReadState::MyLanguage ) ? ReadState::Common : ReadState::MyLanguage; \
+			const bool Insert	= ( Lang == MyLang || ( Lang == nsRainbowRaceData::LANG_COMMON && LastRead == ReadState::Common ) ) ? true : false; \
+			if( Insert == true && INSERT_CALL == false ) \
+			{ \
+				FLASSERT( 0 ); \
+				FLERROR_LOG( PROGRAM_NAME, _T( ERROR_TEXT ) ); \
+				return false; \
+			} \
+		} \
+	}
+
+bool	CRainbowRaceMng::LoadScript_Time( const FLTomlTable & kToml )
 {
-	CScript Scanner;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), _pFileName );
-
-	if( Scanner.Load( szFullPath, FALSE ) == FALSE )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
-		return false;
-	}
-
-	ReadState LastRead	= ReadState::None;		// Variable that checks whether the last inserted data is a common setting or a country-specific setting.
-
-	const int MyLang	= g_xFlyffConfig->GetMainLanguage();
-
-	int	Lang										= Scanner.GetNumber( TRUE );													// Country setting
-
-	while( Scanner.tok != FINISHED )
-	{
-		Scanner.GetToken( TRUE );
-		std::string strDay							= Scanner.Token.GetString();
-		const int	Day								= DayStringToDefine( strDay );													// Day of week
-
-		nsRainbowRaceData::T_RACE_APPLICATION_DATA	ApplicationData;
-
-		Scanner.GetToken( TRUE );
-		const std::string strApplicationStartDate	= Scanner.Token.GetString();
-		ApplicationData.PeriodData.StartTime		= FLStringToFLTm( strApplicationStartDate.c_str(), FLTm::E_FORMAT::HHMMSS );	// Application start time
-
-		Scanner.GetToken( TRUE );
-		const std::string strApplicationEndDate		= Scanner.Token.GetString();
-		ApplicationData.PeriodData.EndTime			= FLStringToFLTm( strApplicationEndDate.c_str(), FLTm::E_FORMAT::HHMMSS );		// Application end time
-
-		Scanner.GetToken( TRUE );
-		const std::string strOpenTime				= Scanner.Token.GetString();
-		ApplicationData.PeriodData.OpenTime			= FLStringToFLTm( strOpenTime.c_str(), FLTm::E_FORMAT::HHMMSS );				// Open time
-
-		const DWORD	WaitingTime						= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Preparation wait time (minutes)
-		ApplicationData.ProgressData.WaitingTick	= MIN( WaitingTime );
-
-		const DWORD ReadyTime						= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Preparation time (minutes)
-		ApplicationData.ProgressData.ReadyTick		= MIN( ReadyTime );
-
-		const DWORD	ProgressTime					= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Progress time (minutes)
-		ApplicationData.ProgressData.ProgressTick	= MIN( ProgressTime );
-
-		ApplicationData.ApplicationPenya			= Scanner.GetNumber( TRUE );													// Penya required to apply
-
-		if( Lang == nsRainbowRaceData::LANG_COMMON || Lang == MyLang )
-		{
-			if( LastRead != ReadState::MyLanguage && MyLang == Lang )
-			{
-				InitializeApplicationData();
-			}
-
-			LastRead			= ( Lang == nsRainbowRaceData::LANG_COMMON && LastRead != ReadState::MyLanguage ) ? ReadState::Common : ReadState::MyLanguage;
-
-			const bool Insert	= ( Lang == MyLang || ( Lang == nsRainbowRaceData::LANG_COMMON && LastRead == ReadState::Common ) ) ? true : false;
-
-			if( Insert == true && InsertApplicationData( Day, ApplicationData ) == false )
-			{
-				FLASSERT( 0 );
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ Rainbow Race time setting is invalid. (%s) ]" ), _pFileName );
-				return false;
-			}
-		}
-
-		Lang										= Scanner.GetNumber( TRUE );													// Country setting
-	}
-
+#define READ_ROW \
+		nsRainbowRaceData::T_RACE_APPLICATION_DATA	ApplicationData; \
+		ApplicationData.PeriodData.StartTime		= FLStringToFLTm( kRow.String( "apply_start" ).c_str(), FLTm::E_FORMAT::HHMMSS ); \
+		ApplicationData.PeriodData.EndTime			= FLStringToFLTm( kRow.String( "apply_end" ).c_str(), FLTm::E_FORMAT::HHMMSS ); \
+		ApplicationData.PeriodData.OpenTime			= FLStringToFLTm( kRow.String( "open" ).c_str(), FLTm::E_FORMAT::HHMMSS ); \
+		ApplicationData.ProgressData.WaitingTick	= MIN( static_cast<DWORD>( kRow.Int( "wait_minutes" ) ) ); \
+		ApplicationData.ProgressData.ReadyTick		= MIN( static_cast<DWORD>( kRow.Int( "ready_minutes" ) ) ); \
+		ApplicationData.ProgressData.ProgressTick	= MIN( static_cast<DWORD>( kRow.Int( "run_minutes" ) ) ); \
+		ApplicationData.ApplicationPenya			= kRow.Int( "apply_penya" );
+	RAINBOW_READ_LANGUAGE_ROWS( "schedule", InitializeApplicationData, InsertApplicationData( Day, ApplicationData ), "[ Rainbow Race time setting is invalid. (Minigame/RainbowRace.toml) ]" )
+#undef READ_ROW
 	return true;
 }
 
-bool	CRainbowRaceMng::LoadScript_NPC( const TCHAR* _pFileName )
+bool	CRainbowRaceMng::LoadScript_NPC( const FLTomlTable & kToml )
 {
-	CScript Scanner;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), _pFileName );
-
-	if( Scanner.Load( szFullPath, FALSE ) == FALSE )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
-		return false;
-	}
-
 	m_NPCData.reserve( RMG_MAX );
 
-	DWORD NPCID										= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// NPC ID
-
-	while( Scanner.tok != FINISHED )
+	for( const FLTomlTable& kRow : kToml.Tables( "npc" ) )
 	{
 		nsRainbowRaceData::T_RACE_NPC_DATA	NPCData;
 
-		NPCData.NPCID								= NPCID;
-
-		Scanner.GetToken( TRUE );
-		std::string NPCKey							= Scanner.Token.GetString();																// NPC Key
-		FLStrcpy( NPCData.NPCKey, _countof( NPCData.NPCKey ), NPCKey.c_str() );
-
-		NPCData.WorldID								= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// World ID
-
-		NPCData.Pos.x								= Scanner.GetFloat( TRUE );														// Coordinates
-		NPCData.Pos.y								= Scanner.GetFloat( TRUE );
-		NPCData.Pos.z								= Scanner.GetFloat( TRUE );
+		NPCData.NPCID		= static_cast<DWORD>( kRow.Symbol( "npc", static_cast< int >( NULL_ID ), "MI_" ) );			// NPC ID
+		FLStrcpy( NPCData.NPCKey, _countof( NPCData.NPCKey ), kRow.String( "key" ).c_str() );						// NPC Key
+		NPCData.WorldID		= static_cast<DWORD>( kRow.Symbol( "world", static_cast< int >( NULL_ID ), "WI_" ) );		// World ID
+		NPCData.Pos.x		= kRow.Float( "x" );
+		NPCData.Pos.y		= kRow.Float( "y" );
+		NPCData.Pos.z		= kRow.Float( "z" );
 
 		if( InsertNPCData( NPCData ) == false )
 		{
 			FLASSERT( 0 );
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ Rainbow Race NPC setting is invalid. (%s) ]" ), _pFileName );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ Rainbow Race NPC setting is invalid. (Minigame/RainbowRace.toml) ]" ) );
 			return false;
 		}
-
-		NPCID										= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// NPC ID
 	}
 
 	return true;
 }
 
-bool	CRainbowRaceMng::LoadScript_Prize( const TCHAR* _pFileName )
+// a prize row without item: item, count and bound read as unset (NULL_ID), like the old `=` cells
+bool	CRainbowRaceMng::LoadScript_Prize( const FLTomlTable & kToml )
 {
-	CScript Scanner;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), _pFileName );
-
-	if( Scanner.Load( szFullPath, FALSE ) == FALSE )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
-		return false;
-	}
-
-	ReadState LastRead	= ReadState::None;		// Variable that checks whether the last inserted data is a common setting or a country-specific setting.
-
-	const int MyLang	= g_xFlyffConfig->GetMainLanguage();
-
-	int	Lang										= Scanner.GetNumber( TRUE );													// Country setting
-
-	while( Scanner.tok != FINISHED )
-	{
-		Scanner.GetToken( TRUE );
-		std::string strDay							= Scanner.Token.GetString();
-		const int	Day								= DayStringToDefine( strDay );													// Day of week
-
-		nsRainbowRaceData::T_RACE_PRIZE_DATA	PrizeData;
-
-		PrizeData.Ranking							= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Rank
-
-		PrizeData.ItemData.ItemID					= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Item ID
-
-		PrizeData.ItemData.Quantity					= Scanner.GetNumber( TRUE );													// Payout count
-
-		PrizeData.ItemData.Bind						= static_cast<bool>( Scanner.GetNumber( TRUE ) != 0 );							// Binding status
-
-		PrizeData.ReturnRate						= Scanner.GetFloat( TRUE );														// Application Penya refund ratio
-
-		if( Lang == nsRainbowRaceData::LANG_COMMON || Lang == MyLang )
-		{
-			if( LastRead != ReadState::MyLanguage && MyLang == Lang )
-			{
-				InitializePrizeData();
-			}
-
-			LastRead			= ( Lang == nsRainbowRaceData::LANG_COMMON && LastRead != ReadState::MyLanguage ) ? ReadState::Common : ReadState::MyLanguage;
-
-			const bool Insert	= ( Lang == MyLang || ( Lang == nsRainbowRaceData::LANG_COMMON && LastRead == ReadState::Common ) ) ? true : false;
-
-			if( Insert == true && InsertPrizeData( Day, PrizeData ) == false )
-			{
-				FLASSERT( 0 );
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ Rainbow Race reward setting by rank is invalid. (%s) ]" ), _pFileName );
-				return false;
-			}
-		}
-
-		Lang										= Scanner.GetNumber( TRUE );													// Country setting
-	}
-
+#define READ_ROW \
+		nsRainbowRaceData::T_RACE_PRIZE_DATA	PrizeData; \
+		PrizeData.Ranking				= static_cast<DWORD>( kRow.Int( "rank" ) ); \
+		PrizeData.ItemData.ItemID		= static_cast<DWORD>( kRow.Symbol( "item", static_cast< int >( NULL_ID ), "II_" ) ); \
+		PrizeData.ItemData.Quantity		= kRow.Int( "count", static_cast< int >( NULL_ID ) ); \
+		PrizeData.ItemData.Bind			= kRow.Int( "bound", static_cast< int >( NULL_ID ) ) != 0; \
+		PrizeData.ReturnRate			= kRow.Float( "refund_rate" );
+	RAINBOW_READ_LANGUAGE_ROWS( "prize", InitializePrizeData, InsertPrizeData( Day, PrizeData ), "[ Rainbow Race reward setting by rank is invalid. (Minigame/RainbowRace.toml) ]" )
+#undef READ_ROW
 	return true;
 }
 
-bool	CRainbowRaceMng::LoadScript_MiniGamePrize( const TCHAR* _pFileName )
+bool	CRainbowRaceMng::LoadScript_MiniGamePrize( const FLTomlTable & kToml )
 {
-	CScript Scanner;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), _pFileName );
-
-	if( Scanner.Load( szFullPath, FALSE ) == FALSE )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
-		return false;
-	}
-
-	ReadState LastRead	= ReadState::None;		// Variable that checks whether the last inserted data is a common setting or a country-specific setting.
-
-	const int MyLang	= g_xFlyffConfig->GetMainLanguage();
-
-	int	Lang										= Scanner.GetNumber( TRUE );													// Country setting
-
-	while( Scanner.tok != FINISHED )
-	{
-		Scanner.GetToken( TRUE );
-		std::string strDay							= Scanner.Token.GetString();
-		const int	Day								= DayStringToDefine( strDay );													// Day of week
-
-		nsRainbowRaceData::T_RACE_MINIGAME_PRIZE_DATA	MiniGameData;
-
-		MiniGameData.CompleteCount					= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Completion count
-
-		MiniGameData.ItemData.ItemID				= static_cast<DWORD>( Scanner.GetNumber( TRUE ) );								// Item ID
-
-		MiniGameData.ItemData.Quantity				= Scanner.GetNumber( TRUE );													// Payout count
-
-		MiniGameData.ItemData.Bind					= static_cast<bool>( Scanner.GetNumber( TRUE ) != 0 );							// Binding status
-
-		if( Lang == nsRainbowRaceData::LANG_COMMON || Lang == MyLang )
-		{
-			if( LastRead != ReadState::MyLanguage && MyLang == Lang )
-			{
-				InitializeMiniGamePrizeData();
-			}
-
-			LastRead			= ( Lang == nsRainbowRaceData::LANG_COMMON && LastRead != ReadState::MyLanguage ) ? ReadState::Common : ReadState::MyLanguage;
-
-			const bool Insert	= ( Lang == MyLang || ( Lang == nsRainbowRaceData::LANG_COMMON && LastRead == ReadState::Common ) ) ? true : false;
-
-			if( Insert == true && InsertMiniGamePrizeData( Day, MiniGameData ) == false )
-			{
-				FLASSERT( 0 );
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ Rainbow Race reward setting by minigame completion count is invalid. (%s) ]" ), _pFileName );
-				return false;
-			}
-		}
-
-		Lang										= Scanner.GetNumber( TRUE );													// Country setting
-	}
-
+#define READ_ROW \
+		nsRainbowRaceData::T_RACE_MINIGAME_PRIZE_DATA	MiniGameData; \
+		MiniGameData.CompleteCount			= static_cast<DWORD>( kRow.Int( "completed" ) ); \
+		MiniGameData.ItemData.ItemID		= static_cast<DWORD>( kRow.Symbol( "item", static_cast< int >( NULL_ID ), "II_" ) ); \
+		MiniGameData.ItemData.Quantity		= kRow.Int( "count", static_cast< int >( NULL_ID ) ); \
+		MiniGameData.ItemData.Bind			= kRow.Int( "bound", static_cast< int >( NULL_ID ) ) != 0;
+	RAINBOW_READ_LANGUAGE_ROWS( "minigame_prize", InitializeMiniGamePrizeData, InsertMiniGamePrizeData( Day, MiniGameData ), "[ Rainbow Race reward setting by minigame completion count is invalid. (Minigame/RainbowRace.toml) ]" )
+#undef READ_ROW
 	return true;
 }
+
+#undef RAINBOW_READ_LANGUAGE_ROWS
 
 bool	CRainbowRaceMng::InsertApplicationData( const int _Day, const nsRainbowRaceData::T_RACE_APPLICATION_DATA & _ApplicationData )
 {

@@ -1,6 +1,7 @@
 
 #include "StdAfx.h"
 #include "../Common/FLTable.h"
+#include "../Common/FLToml.h"
 #include "FLMadrigalGift.h"
 #include "../CommonDefine/Packet/FLPacketMadrigalGift.h"
 
@@ -50,8 +51,7 @@ void	FLMadrigalGift::Init()
 bool	FLMadrigalGift::LoadScript()
 {
 	const bool bRet	= (		LoadRewardItemScript( _T( "Event/MadrigalGift/Items.csv" ) )
-						&& LoadStepPointScript( _T( "Event/MadrigalGift/Sets.csv" ) )
-						&& LoadAddPointScript( _T( "Event/MadrigalGift/Points.csv" ) )		);
+						&& LoadSettingsScript( _T( "Event/MadrigalGift/Settings.toml" ) )		);
 
 	SetActivate( bRet );
 
@@ -182,35 +182,30 @@ bool	FLMadrigalGift::LoadRewardItemScript( const TCHAR* pszFileName )
 	return ( dwLine != 0 ) ? true : false;
 }
 
-bool	FLMadrigalGift::LoadStepPointScript( const TCHAR* pszFileName )
+bool	FLMadrigalGift::LoadSettingsScript( const TCHAR* pszFileName )
 {
-	CScript kScanner( TRUE );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );
-
-	if( kScanner.Load( szFullPath, FALSE ) == FALSE )
+	FLToml kToml;
+	if( kToml.Load( pszFileName ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), pszFileName );
 		return false;
 	}
 
 	DWORD dwLine = 0;
-
-	BYTE byStep = static_cast<BYTE>( kScanner.GetNumber() );
-
-	while( kScanner.tok != FINISHED )
+	for( const FLTomlTable& kStage : kToml.Tables( "stage" ) )
 	{
 		++dwLine;
 
+		const BYTE byStep	= static_cast<BYTE>( kStage.Int( "stage" ) );
+
 		nsMadrigalGift::T_GIFT_POINT	kPoint;
 
-		kPoint.nMinPoint	= kScanner.GetNumber();
-		kPoint.nMaxPoint	= kScanner.GetNumber();
+		kPoint.nMinPoint	= kStage.Int( "min_points" );
+		kPoint.nMaxPoint	= kStage.Int( "max_points" );
 		if( kPoint.nMinPoint > kPoint.nMaxPoint )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "[ POINT SETTING INVALID. Line:(%d), Min:(%d), Max:(%d) ]" )
-				, dwLine, kPoint.nMinPoint, kPoint.nMaxPoint );
+				, kStage.Line( "min_points" ), kPoint.nMinPoint, kPoint.nMaxPoint );
 			FLASSERT( 0 );
 			return false;
 		}
@@ -218,7 +213,7 @@ bool	FLMadrigalGift::LoadStepPointScript( const TCHAR* pszFileName )
 		nsMadrigalGift::T_GIFT_STEP		kStep;
 
 		kStep.byStep		= byStep;
-		kStep.nAddLevel		= kScanner.GetNumber();
+		kStep.nAddLevel		= kStage.Int( "add_level" );
 
 		if( m_mapGiftStepData.insert( nsMadrigalGift::GiftStepDataMap::value_type( kPoint, kStep ) ).second == false )
 		{
@@ -233,29 +228,11 @@ bool	FLMadrigalGift::LoadStepPointScript( const TCHAR* pszFileName )
 		}
 
 		m_nMaxGiftPoint	= ( kPoint.nMaxPoint > m_nMaxGiftPoint ) ? kPoint.nMaxPoint : m_nMaxGiftPoint;
-
-		byStep = static_cast<BYTE>( kScanner.GetNumber() );
 	}
 
-	return ( dwLine != 0 ) ? true : false;
-}
-
-bool	FLMadrigalGift::LoadAddPointScript( const TCHAR* pszFileName )
-{
-	CScript kScanner( TRUE );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );
-
-	if( kScanner.Load( szFullPath, FALSE ) == FALSE )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
-		return false;
-	}
-
-	m_nLogOutPoint			= kScanner.GetNumber();
-
-	m_nKeepConnectionPoint	= kScanner.GetNumber();
+	m_nLogOutPoint			= kToml.Int( "logout_points" );
+	m_nKeepConnectionPoint	= kToml.Int( "keep_connection_points" );
+	kToml.ReportUnused();
 
 	if( m_nLogOutPoint <= 0 || m_nKeepConnectionPoint <= 0 )
 	{
@@ -265,7 +242,7 @@ bool	FLMadrigalGift::LoadAddPointScript( const TCHAR* pszFileName )
 		return false;
 	}
 
-	return true;
+	return ( dwLine != 0 && kToml.Ok() ) ? true : false;
 }
 
 DWORD	FLMadrigalGift::PlayerGradeStringToDefine( std::string & strPlayerGrade ) const

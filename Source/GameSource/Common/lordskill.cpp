@@ -3,6 +3,7 @@
 //sun: 12, Lord
 
 #include "lordskill.h"
+#include "FLTable.h"
 
 #ifdef __WORLDSERVER
 #include "../WorldServer/slord.h"
@@ -120,37 +121,27 @@ void CLordSkill::Reset( void )
 
 BOOL CLordSkill::Initialize( const char* szFile )
 {
-	CScript s( TRUE );
-	if( !s.Load( szFile, FALSE ) )
+	FLTable kTable;
+	if( kTable.Load( szFile, { { "id", FLColumn::SYMBOL, FLColumn::UNIQUE, "LI_" }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "LT_" }, { "name", FLColumn::STRING },
+		{ "description", FLColumn::STRING }, { "target_type", FLColumn::SYMBOL, FLColumn::REQUIRED, "LTT_" }, { "item", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" },
+		{ "cooldown", FLColumn::INT }, { "icon", FLColumn::STRING }, { "passive", FLColumn::INT }, { "cast_sfx", FLColumn::INT, FLColumn::NOT_REQUIRED },
+		{ "target_sfx", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "range", FLColumn::FLOAT } } ) == false )
 		return FALSE;
 
-	int nId		= s.GetNumber();
-	while( s.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
 		char szName[CLordSkillComponent::eMaxName]	= { 0,};
 		char szDesc[CLordSkillComponent::eMaxDesc]	= { 0,};
 		char szIcon[CLordSkillComponent::eMaxIcon]	= { 0,};
-		int nType	= s.GetNumber();
-		s.GetToken();
-		FLStrncpy( szName, _countof( szName ), s.token, CLordSkillComponent::eMaxName );
+		FLStrncpy( szName, _countof( szName ), kRow.Text( "name" ).c_str(), CLordSkillComponent::eMaxName );
+		FLStrncpy( szDesc, _countof( szDesc ), kRow.Text( "description" ).c_str(), CLordSkillComponent::eMaxDesc );
+		FLStrncpy( szIcon, _countof( szIcon ), kRow.String( "icon" ).c_str(), CLordSkillComponent::eMaxIcon );
 
-		s.GetToken();
-		FLStrncpy( szDesc, _countof( szDesc ), s.token, CLordSkillComponent::eMaxDesc );
-
-		int nTargetType		= s.GetNumber();
-		int	nItem	= s.GetNumber();
-		int nCooltime	= s.GetNumber();
-		s.GetToken();
-		FLStrncpy( szIcon, _countof( szIcon ), s.token, CLordSkillComponent::eMaxIcon );
-
-		BOOL bPassive	= static_cast<BOOL>( s.GetNumber() );
-		DWORD dwSrcSfx	= s.GetNumber();
-		DWORD dwDstSfx	= s.GetNumber();
-		FLOAT fRange	= s.GetFloat();
-		CLordSkillComponentExecutable* pComponent		= CreateSkillComponent( nType );
-		pComponent->Initialize( nId, nCooltime, nItem, szName, szDesc, szIcon, bPassive, nTargetType, dwSrcSfx, dwDstSfx, fRange );
+		CLordSkillComponentExecutable* pComponent		= CreateSkillComponent( kRow.Symbol( "type" ) );
+		pComponent->Initialize( kRow.Symbol( "id" ), kRow.Int( "cooldown" ), kRow.Symbol( "item", static_cast< int >( NULL_ID ) ), szName, szDesc, szIcon,
+			static_cast<BOOL>( kRow.Int( "passive" ) ), kRow.Symbol( "target_type" ), static_cast< DWORD >( kRow.Int( "cast_sfx", static_cast< int >( NULL_ID ) ) ),
+			static_cast< DWORD >( kRow.Int( "target_sfx", static_cast< int >( NULL_ID ) ) ), kRow.Float( "range" ) );
 		AddSkillComponent( pComponent );
-		nId		= s.GetNumber();
 	}
 	return TRUE;
 }

@@ -1,0 +1,148 @@
+# Rainbow Race (world server). A row without lang is for every language; once a language has its own rows they replace the common ones.
+# Days are SUN ... SAT, times HH:MM:SS, minutes for the phases.
+
+[[schedule]]
+day = "SAT"
+apply_start = "12:00:00"
+apply_end = "20:00:00"
+open = "20:30:00"
+wait_minutes = 20
+ready_minutes = 10
+run_minutes = 120
+apply_penya = 1000000
+
+[[npc]]
+npc = "MI_NPC_RAINBOWNPC01"
+key = "MaFl_RainbowRed"
+world = "WI_WORLD_MADRIGAL"
+x = 9460.0
+y = 150.0
+z = 4540.0
+
+[[npc]]
+npc = "MI_NPC_RAINBOWNPC02"
+key = "MaFl_RainbowOrange"
+world = "WI_WORLD_MADRIGAL"
+x = 8314.0
+y = 190.0
+z = 1888.0
+
+[[npc]]
+npc = "MI_NPC_RAINBOWNPC03"
+key = "MaFl_RainbowYellow"
+world = "WI_WORLD_MADRIGAL"
+x = 7197.0
+y = 182.0
+z = 4046.0
+
+[[npc]]
+npc = "MI_NPC_RAINBOWNPC04"
+key = "MaFl_RainbowGreen"
+world = "WI_WORLD_MADRIGAL"
+x = 6164.0
+y = 152.0
+z = 3787.0
+
+[[npc]]
+npc = "MI_NPC_RAINBOWNPC05"
+key = "MaFl_RainbowBlue"
+world = "WI_WORLD_MADRIGAL"
+x = 5610.0
+y = 152.0
+z = 3695.0
+
+[[npc]]
+npc = "MI_NPC_RAINBOWNPC06"
+key = "MaFl_RainbowIndogo"
+world = "WI_WORLD_MADRIGAL"
+x = 2922.0
+y = 152.0
+z = 4708.0
+
+[[npc]]
+npc = "MI_NPC_RAINBOWNPC07"
+key = "MaFl_RainbowViolet"
+world = "WI_WORLD_MADRIGAL"
+x = 3102.0
+y = 183.0
+z = 2787.0
+
+# Prizes by rank. A rank without item gives only the refund: refund_rate is the percent of the entry Penya paid back.
+[[prize]]
+day = "SAT"
+rank = 1
+refund_rate = 50.0
+
+[[prize]]
+day = "SAT"
+rank = 2
+refund_rate = 24.0
+
+[[prize]]
+day = "SAT"
+rank = 3
+refund_rate = 12.0
+
+[[prize]]
+day = "SAT"
+rank = 4
+refund_rate = 6.0
+
+[[prize]]
+day = "SAT"
+rank = 5
+refund_rate = 3.0
+
+[[prize]]
+day = "SAT"
+rank = 6
+refund_rate = 1.5
+
+[[prize]]
+day = "SAT"
+rank = 7
+refund_rate = 0.75
+
+[[prize]]
+day = "SAT"
+rank = 8
+refund_rate = 0.375
+
+[[prize]]
+day = "SAT"
+rank = 9
+refund_rate = 0.1875
+
+[[prize]]
+day = "SAT"
+rank = 10
+refund_rate = 0.09375
+
+# Prizes for the number of mini games completed
+[[minigame_prize]]
+day = "sat"
+completed = 4
+item = "II_GEN_MAG_TRI_FIRESHOWER"
+count = 1
+bound = 1
+
+[[minigame_prize]]
+day = "sat"
+completed = 5
+item = "II_SYS_SYS_SCR_BXRAINBOW01"
+count = 1
+bound = 1
+
+[[minigame_prize]]
+day = "sat"
+completed = 6
+item = "II_SYS_SYS_SCR_BXRAINBOW01"
+count = 2
+bound = 1
+
+[[minigame_prize]]
+day = "sat"
+completed = 7
+item = "II_SYS_SYS_SCR_BXRAINBOW01"
+count = 4
+bound = 1

@@ -126,8 +126,7 @@ class FLMadrigalGift
 		void	Init();
 
 		bool	LoadRewardItemScript( const TCHAR* pszFileName );
-		bool	LoadStepPointScript( const TCHAR* pszFileName );
-		bool	LoadAddPointScript( const TCHAR* pszFileName );
+		bool	LoadSettingsScript( const TCHAR* pszFileName );		// stages and points per minute (TOML)
 
 		DWORD	PlayerGradeStringToDefine( std::string & strPlayerGrade ) const;
 

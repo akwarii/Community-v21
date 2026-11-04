@@ -769,41 +769,19 @@ DWORD FLItemUpgradeCostume::GetGemAbilityKindRandom( int nPart ) const
 #ifdef COSTUME_UPGRADE_MIX
 BOOL FLItemUpgradeCostume::Load_MixProbability()
 {
-	CScanner s;
-
-	const TCHAR szFileName[]	= _T( "ItemData/Costume/MixChance.txt" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( !s.Load( szFullPath ) )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+	FLTable kTable;
+	if( kTable.Load( "ItemData/Costume/MixChance.csv", { { "item", FLColumn::SYMBOL, FLColumn::UNIQUE, "II_" },
+		{ "with_3_prob_10k", FLColumn::INT }, { "with_4_prob_10k", FLColumn::INT }, { "with_5_prob_10k", FLColumn::INT } } ) == false )
 		return FALSE;
-	}
 
-
-	s.GetToken();
-	while( s.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
-		if( s.Token == _T( "ITEM_PROB" ) )
-		{
-			s.GetToken(); // {
-			s.GetToken();
-
-			while( *s.token != '}' )
-			{
-
-				__MIXPROB	MixProb;
-				MixProb.dwItemIndex = CScript::GetDefineNum( s.Token );
-				MixProb.nProbability[0] = s.GetNumber();
-				MixProb.nProbability[1] = s.GetNumber();
-				MixProb.nProbability[2] = s.GetNumber();
-				m_vecMixProb.push_back(MixProb);
-				s.GetToken();
-			}
-		}
-		s.GetToken();
+		__MIXPROB	MixProb;
+		MixProb.dwItemIndex		= static_cast< DWORD >( kRow.Symbol( "item" ) );
+		MixProb.nProbability[0]	= kRow.Int( "with_3_prob_10k" );
+		MixProb.nProbability[1]	= kRow.Int( "with_4_prob_10k" );
+		MixProb.nProbability[2]	= kRow.Int( "with_5_prob_10k" );
+		m_vecMixProb.push_back( MixProb );
 	}
 	return TRUE;
 }

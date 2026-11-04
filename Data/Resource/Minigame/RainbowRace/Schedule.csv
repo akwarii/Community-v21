@@ -1,5 +1,0 @@
-// Country : LANG_KOR / LANG_USA / LANG_JAP / LANG_THA / LANG_TWN / LANG_GER / LANG_SPA / LANG_FRE / LANG_POR / LANG_VTN / LANG_RUS / LANG_PHP / LANG_ID,,,,,,,,
-// Day of week : SUN / MON / TUE / WED / THU / FRI / SAT,,,,,,,,
-// Country,Day of week,Application start time,Application end time,Open time,Preparation wait time,Preparation time,Run time,Penya required to apply
-// Common,,,,,,,,
-=,SAT,12-00-00,20-00-00,20-30-00,20,10,120,1000000

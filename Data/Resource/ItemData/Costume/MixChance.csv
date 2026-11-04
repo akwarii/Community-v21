@@ -1,0 +1,4 @@
+// Costume combination: chance of each result item when 3, 4 or 5 costume parts are combined, out of 10000 (cumulative, in this order)
+item,with_3_prob_10k,with_4_prob_10k,with_5_prob_10k
+II_ARM_M_CHR_SAILOR01HAT,1000,2000,3000
+II_ARM_M_CHR_SAILOR01SUIT,1000,2000,3000

@@ -60,6 +60,8 @@ private:
 #ifdef __WORLDSERVER
 typedef std::map<DWORD, CRainbowRace*> MAPRR;
 
+class FLTomlTable;
+
 class CRainbowRaceMng
 {
 public:
@@ -138,10 +140,10 @@ public:
 	int		DayStringToDefine( std::string & _strDay ) const;
 
 private:
-	bool	LoadScript_Time( const TCHAR* _pFileName );
-	bool	LoadScript_NPC( const TCHAR* _pFileName );
-	bool	LoadScript_Prize( const TCHAR* _pFileName );
-	bool	LoadScript_MiniGamePrize( const TCHAR* _pFileName );
+	bool	LoadScript_Time( const FLTomlTable & kToml );				// Minigame/RainbowRace.toml [[schedule]]
+	bool	LoadScript_NPC( const FLTomlTable & kToml );				// [[npc]]
+	bool	LoadScript_Prize( const FLTomlTable & kToml );				// [[prize]]
+	bool	LoadScript_MiniGamePrize( const FLTomlTable & kToml );		// [[minigame_prize]]
 
 	bool	InsertApplicationData( const int _Day, const nsRainbowRaceData::T_RACE_APPLICATION_DATA & _ApplicationData );
 	bool	InsertNPCData( const nsRainbowRaceData::T_RACE_NPC_DATA & _NPCData );
