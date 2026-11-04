@@ -1,8 +1,7 @@
 #include "StdAfx.h"
 
 #include "FLConsignmentSale.h"
-#include "../Common/FLTable.h"
-#include <../../CommonDefine/UTIL/FLIniFile.h>
+#include "../Common/FLToml.h"
 
 //----------------------------------------------------------------------------------------------------------//
 
@@ -79,10 +78,21 @@ FLConsignmentSale_Spec & FLConsignmentSale_Spec::GetInstance()
 	return inst;
 }
 
+// ConsignmentMarket/Settings.toml: the market settings (only when the content is on) and the worlds where it can be used
 void FLConsignmentSale_Spec::Load()
 {
-	loadConfig();
-	loadVendibleWorldList();
+	FLToml kToml;
+	if( kToml.Load( "ConsignmentMarket/Settings.toml" ) == false )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), "ConsignmentMarket/Settings.toml" );
+		if( CS_NOT_SUPPORTED != _GetContentState( CT_CONSIGNMENT_MARKET ) )
+			RELEASE_BREAK;
+		return;
+	}
+	loadConfig( kToml );
+	loadVendibleWorldList( kToml );
+	if( CS_NOT_SUPPORTED != _GetContentState( CT_CONSIGNMENT_MARKET ) )
+		kToml.ReportUnused();
 }
 
 BOOL FLConsignmentSale_Spec::IsVendible( const DWORD dwWorldID ) const
@@ -92,31 +102,17 @@ BOOL FLConsignmentSale_Spec::IsVendible( const DWORD dwWorldID ) const
 }
 
 
-void FLConsignmentSale_Spec::loadConfig()
+void FLConsignmentSale_Spec::loadConfig( const FLTomlTable & kToml )
 {
 	if( CS_NOT_SUPPORTED == _GetContentState( CT_CONSIGNMENT_MARKET ) )
 		return;
 
-
-	const TCHAR szFileName[] = _T( "ConsignmentMarket\\Settings.ini" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	FLIniFile ini;
-	const FLIniFile::E_RESULT eRet = ini.InitializeINIFile( szFullPath, FLIniFile::E_BASE_PATH::ABSOLUTE_PATH );
-	if( eRet != FLIniFile::E_OK )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s), ERROR_CODE:(%d) ]" ), szFullPath, eRet );
+	if( kToml.Need( "sale_hours" ) == false || kToml.Need( "default_listing_limit" ) == false || kToml.Need( "tax_10k" ) == false || kToml.Need( "query_interval_ms" ) == false )
 		RELEASE_BREAK;
-	}
-
-	if( ini.IniReadInt( _T( "CONTENT" ), _T( "SALE_HOUR" ), m_kStock.nSaleHour ) == FALSE ||
-		ini.IniReadInt( _T( "CONTENT" ), _T( "DEFAULT_REGIST_LIMIT" ), m_kStock.nDefaultRegistLimit ) == FALSE ||
-		ini.IniReadInt( _T( "CONTENT" ), _T( "TAX_RATE" ), m_kStock.nTaxRate ) == FALSE ||
-		ini.IniReadInt( _T( "SYSTEM" ), _T( "QUERY_INTERVAL_TICK" ), m_kStock.nQueryIntervalTick ) == FALSE
-		)
-		RELEASE_BREAK;
+	m_kStock.nSaleHour				= kToml.Int( "sale_hours" );
+	m_kStock.nDefaultRegistLimit	= kToml.Int( "default_listing_limit" );
+	m_kStock.nTaxRate				= kToml.Int( "tax_10k" );
+	m_kStock.nQueryIntervalTick		= kToml.Int( "query_interval_ms" );
 
 	RELEASE_ASSERT( m_kStock.nSaleHour > 0 );
 	RELEASE_ASSERT( m_kStock.nDefaultRegistLimit >= 0 );
@@ -124,21 +120,14 @@ void FLConsignmentSale_Spec::loadConfig()
 	RELEASE_ASSERT( m_kStock.nQueryIntervalTick >= 0 );
 }
 
-void FLConsignmentSale_Spec::loadVendibleWorldList()
+void FLConsignmentSale_Spec::loadVendibleWorldList( const FLTomlTable & kToml )
 {
-	FLTable kTable;
-	if( kTable.Load( "ConsignmentMarket/Worlds.csv", { { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" } } ) == false )
+	for( const int nWorld : kToml.Symbols( "worlds", "WI_" ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), "ConsignmentMarket/Worlds.csv" );
-		return;
-	}
-
-	for( const FLRow& kRow : kTable )
-	{
-		const DWORD dwWorldID = static_cast<DWORD>( kRow.Symbol( "world" ) );
+		const DWORD dwWorldID = static_cast<DWORD>( nWorld );
 		if( dwWorldID == WI_WORLD_NONE )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%s) ]" ), kRow.String( "world" ).c_str() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID WORLDID(%d) ]" ), nWorld );
 			continue;
 		}
 

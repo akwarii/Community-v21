@@ -1,5 +1,7 @@
 #pragma once
 
+class FLTomlTable;
+
 class FLConsignmentSale
 {
 public:
@@ -45,8 +47,8 @@ public:
 	BOOL					IsVendible( const DWORD dwWorldID ) const;
 
 private:
-	void					loadConfig();
-	void					loadVendibleWorldList();
+	void					loadConfig( const FLTomlTable & kToml );
+	void					loadVendibleWorldList( const FLTomlTable & kToml );
 
 private:
 	typedef					std::map< DWORD/*WorldID*/, DWORD/*WorldID*/ > WorldIDMap;
