@@ -48,7 +48,7 @@ foreach ($lang in Get-ChildItem (Join-Path $res 'Text') -Directory) {
 # 3. literals in the game source
 $allow = @(
     'neuz.ini', 'regInfo.dat', 'resolution', 'ToolTip.ini', 'drop.txt',   # written by the client / the servers at run time
-    'config.ini', 'Letter1_USA.txt', 'EveSchoolAccount.txt', 'IPCut.ini', 'index.csv', 'dialog.csv',         # optional
+    'config.ini', 'EveSchoolAccount.txt', 'IPCut.ini', 'index.csv', 'dialog.csv',         # optional
     'GameGuard.strings',                                                 # client asset (Client\ is not in the repo)
     'readme.txt',                                                        # DirectX sample helper (dxutil.cpp), not a resource
     # window descriptions of the Baruna / costume jewel and mix windows: in no package (MISSING_ASSETS.md), the window stays empty

@@ -1,0 +1,5 @@
+# Characters allowed in English names (player, guild, party and title names: `name`) and in private shop titles (`shop_title`).
+# Every character of the string is allowed; a missing key means no rule (every character is allowed).
+# A language without its own Letters_<LANG>.toml uses Letters_USA.toml.
+
+name = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz1234567890"

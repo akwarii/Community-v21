@@ -3,6 +3,7 @@
 #include "langman.h"
 #include "FLTextCatalog.h"
 #include "FLTable.h"
+#include "FLToml.h"
 
 #if !( defined(__DBSERVER) )
 	#include "Project.h"
@@ -17,9 +18,6 @@ CString GetLangFileName( int nLang, int nType )
 //sun: 11, one-on-one guild battle
 			,"GuildCombat1to1_TEXT1", "GuildCombat1to1_TEXT2", "GuildCombat1to1_TEXT3", "GuildCombat1to1_TEXT4", "GuildCombat1to1_TEXT5"
 
-#ifdef __VENDOR_1106
-			, "Letter1"
-#endif	// __VENDOR_1106
 		};
 
 	CString fileName = CString( "Language/" ) + file[nType];
@@ -718,43 +716,45 @@ BOOL CProject::IsInvalidName( LPCSTR szName )
 	return FALSE;
 }
 
+// Characters allowed in names (player, guild, party, title) and, with __VENDOR_1106, in private shop titles:
+// Language/Letters_<LANG>.toml, keys `name` and `shop_title` (UTF-8, converted to the code page of the language).
+// A language without its own file uses the English one; a missing key means no rule (every character is allowed).
 #ifdef __VENDOR_1106
 BOOL	CProject::LoadAllowedLetter( BOOL bVendor )
 #else	// __VENDOR_1106
 BOOL	CProject::LoadAllowedLetter( void )
 #endif	// __VENDOR_1106
 {
-	CScanner s;
-	CString strFile;
-
 #ifdef __VENDOR_1106
-	std::set<char>*	ptr	= NULL;
-	if( bVendor )
-	{
-		ptr		= &m_sAllowedLetter2;
-		strFile		= GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_ALLOWED_LETTER2 );
-	}
-	else
-	{
-		ptr		= &m_sAllowedLetter;
-		strFile		= GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_ALLOWED_LETTER );
-	}
+	std::set<char>*	ptr		= bVendor ? &m_sAllowedLetter2 : &m_sAllowedLetter;
+	const char*		szKey	= bVendor ? "shop_title" : "name";
 #else	// __VENDOR_1106
-	strFile		= GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_ALLOWED_LETTER );
-	set<char>*	ptr		= &m_sAllowedLetter;
+	std::set<char>*	ptr		= &m_sAllowedLetter;
+	const char*		szKey	= "name";
 #endif	// __VENDOR_1106
-	if( s.Load( strFile ) )
+
+	CString strFile;
+	for( int nLang : { g_xFlyffConfig->GetMainLanguage(), static_cast< int >( LANG_USA ) } )
 	{
-		s.GetToken();
-		while( s.tok != FINISHED )
+		CString strSuffix	= CLangMan::GetInstance()->GetLangData( nLang )->szFileName;		// the suffix of the language, e.g. _FRE.txt
+		strSuffix.Replace( _T( ".txt" ), _T( ".toml" ) );
+		strFile		= CString( _T( "Language/Letters" ) ) + strSuffix;
+		CResFile kProbe;
+		if( kProbe.Open( strFile, "rb" ) )
 		{
-			if( s.Token.GetLength() )
-				ptr->insert( s.Token.GetAt( 0 ) );
-			s.GetToken();
+			kProbe.Close();
+			break;
 		}
-		return TRUE;
 	}
-	return FALSE;
+
+	FLToml kToml;
+	if( kToml.Load( strFile ) == false )
+		return FALSE;
+	const std::string strLetters	= FLTextCatalog::ToCodePage( kToml.String( szKey ) );
+	for( size_t i = 0; i < strLetters.size(); ++i )
+		ptr->insert( strLetters[ i ] );
+	FLINFO_LOG( PROGRAM_NAME, _T( "[ ALLOWED LETTERS: (%s) %s: %d characters ]" ), strFile.GetString(), szKey, static_cast< int >( ptr->size() ) );
+	return kToml.Ok() ? TRUE : FALSE;
 }
 
 BOOL	CProject::IsAllowedLetter( LPCSTR szName, BOOL bVendor )

@@ -24,6 +24,9 @@ public:
 	// bServer selects the SERVER scope, otherwise the CLIENT scope. Returns false if no index could be read.
 	static bool Load( const char* szLanguage, bool bServer, std::vector< Entry >& rEntries );
 
+	// UTF-8 text in the ANSI code page of the configured language (what the game strings use).
+	static std::string ToCodePage( const std::string& strUtf8 );
+
 	// Folder name of a language (LANG_xxx value, e.g. "English"); "English" if unknown. Same names as the paths in Language/propLang.txt.
 	static std::string LanguageFolder( int nLanguage );
 };

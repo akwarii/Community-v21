@@ -160,6 +160,11 @@ std::string FLTextCatalog::LanguageFolder( int nLanguage )
 	return FOLDERS[ nLanguage ];
 }
 
+std::string FLTextCatalog::ToCodePage( const std::string& strUtf8 )
+{
+	return Utf8ToAnsi( strUtf8, static_cast< UINT >( g_xFlyffConfig->GetCodePage() ) );
+}
+
 bool FLTextCatalog::Load( const char* szLanguage, bool bServer, std::vector< Entry >& rEntries )
 {
 	const UINT uCodePage = static_cast< UINT >( g_xFlyffConfig->GetCodePage() );
