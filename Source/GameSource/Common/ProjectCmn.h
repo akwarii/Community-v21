@@ -768,9 +768,6 @@ struct MoverProp : CtrlProp
 	DWORD	dwAddAbility;	// Additional ability,
 	DWORD	bKillable;	// Dead or not,
 
-	DWORD	dwVirtItem[3];
-	DWORD	bVirtType[3];
-
 	DWORD   dwSndAtk1  ;
 	DWORD   dwSndAtk2  ;
 	DWORD   dwSndDie1  ;
@@ -927,9 +924,6 @@ struct MoverProp : CtrlProp
 		nBodyState			= 0;
 		dwAddAbility		= 0;
 		bKillable			= 0;
-
-		memset( dwVirtItem, 0, sizeof(dwVirtItem) );
-		memset( bVirtType, 0, sizeof(bVirtType) );
 
 		dwSndAtk1			= 0;
 		dwSndAtk2			= 0;

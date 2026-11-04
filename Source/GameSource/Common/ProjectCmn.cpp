@@ -101,8 +101,8 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 		{ "nResistWater", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nResistEarth", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "dwCash", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSourceMaterial", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
 		{ "dwMaterialAmount", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwCohesion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwHoldingTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwCorrectionValue", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
 		{ "nExpValue", FLColumn::INT64, FLColumn::NOT_REQUIRED }, { "nFxpValue", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nBodyState", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAddAbility", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "bKillable", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwVirtItem0", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwVirtItem1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwVirtItem2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "bVirtType0", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bVirtType1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bVirtType2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndAtk1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "bKillable", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dwSndAtk1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
 		{ "dwSndAtk2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDie1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDie2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDmg1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
 		{ "dwSndDmg2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDmg3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndIdle1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndIdle2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
 		{ "comment", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "dwAreaColor", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "szMarkFileName", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "nMadrigalGiftPoint", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
@@ -236,12 +236,6 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 		pProperty->dwAddAbility			= kRow.Symbol( "dwAddAbility", NULL_ID );
 		pProperty->bKillable			= kRow.Symbol( "bKillable", NULL_ID );
 
-		pProperty->dwVirtItem[0]		= kRow.Symbol( "dwVirtItem0", NULL_ID );
-		pProperty->dwVirtItem[1]		= kRow.Symbol( "dwVirtItem1", NULL_ID );
-		pProperty->dwVirtItem[2]		= kRow.Symbol( "dwVirtItem2", NULL_ID );
-		pProperty->bVirtType[0]			= kRow.Symbol( "bVirtType0", NULL_ID );
-		pProperty->bVirtType[1]			= kRow.Symbol( "bVirtType1", NULL_ID );
-		pProperty->bVirtType[2]			= kRow.Symbol( "bVirtType2", NULL_ID );
 
 		pProperty->dwSndAtk1			= kRow.Symbol( "dwSndAtk1", NULL_ID );
 		pProperty->dwSndAtk2 			= kRow.Symbol( "dwSndAtk2", NULL_ID );

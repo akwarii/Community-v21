@@ -3001,7 +3001,7 @@ condition = [
 	{ item = "II_SYS_SYS_EVE_CHRISTMASTOKEN_GOLDEN", count = 150 },
 ]
 pay = [
-	{ item = "RID_RID_STI_WINBLUERAVEN_CLOAK", count = 1, prob = 1000000 },
+	{ item = "II_RID_RID_STI_WINBLUERAVEN_CLOAK", count = 1, prob = 1000000 },
 ]
 
 [[menu]]
@@ -6834,7 +6834,7 @@ condition = [
 	{ item = "II_SYS_SYS_EVE_CHRISTMASTOKEN_GOLDEN", count = 150 },
 ]
 pay = [
-	{ item = "RID_RID_STI_WINBLUERAVEN_CLOAK", count = 1, prob = 1000000 },
+	{ item = "II_RID_RID_STI_WINBLUERAVEN_CLOAK", count = 1, prob = 1000000 },
 ]
 
 [[menu]]
