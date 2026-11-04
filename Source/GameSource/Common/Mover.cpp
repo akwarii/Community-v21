@@ -6334,16 +6334,7 @@ float CMover::GetExperienceReduceFactor( int nLevel, int nMaxLevel )
 	{
 		nDelta = min( nDelta, 9 );	// Max 9
 
-		if( g_xFlyffConfig->GetMainLanguage() == LANG_KOR )
-		{
-			float fFactors[10] = { 0.7f, 0.7f, 0.7f, 0.4f, 0.4f, 0.1f, 0.1f, 0.1f, 0.1f, 0.1f };
-			return fFactors[ nDelta ];
-		}
-		else
-		{
-			float fFactors[10] = { 0.8f, 0.8f, 0.6f, 0.35f, 0.2f, 0.12f, 0.08f, 0.04f, 0.02f, 0.01f };
-			return fFactors[ nDelta ];
-		}
+		return prj.GetExperienceReduceFactor( nDelta );
 	}
 
 	return fFactor;

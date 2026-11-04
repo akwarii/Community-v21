@@ -1027,6 +1027,10 @@ public:
 	BOOL			LoadPropEnchant( LPCTSTR lpszFileName );		//sun: improved refining effect version
 	static void		ReadConstant( const FLTomlTable& kFormula );
 	static BOOL		LoadConstant( LPCTSTR lpszFileName );
+	BOOL			LoadCombatConstants( LPCTSTR lpszFileName );		// Combat.toml: the tuning tables below
+	float			GetAttackSpeedBonus( int n ) const;					// n / 10 picks the entry, limited to the table
+	float			GetChargeMultiplier( int nLevel ) const;
+	float			GetExperienceReduceFactor( int nLevelGap ) const;	// the table of the main language; nLevelGap 1 ... 9
 	static void		SetGlobal( UINT type, float fValue );
 
 	PSETITEMAVAIL	GetSetItemAvail( int nAbilityOption );
@@ -1077,6 +1081,11 @@ public:
 
 	BOOL			LoadPropQuests();
 	BOOL			LoadPropGuildQuest( LPCTSTR szFilename );
+private:
+	std::vector< float >	m_vecAttackSpeedBonus;
+	std::vector< float >	m_vecChargeMultiplier;
+	std::vector< float >	m_vecExperienceReduce;
+public:
 	BOOL			LoadPropPartyQuest( LPCTSTR szFilename );
 	BOOL			LoadDropEvent( LPCTSTR lpszFileName );
 	BOOL			LoadGiftbox( LPCTSTR lpszFileName );

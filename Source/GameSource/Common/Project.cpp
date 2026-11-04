@@ -603,6 +603,8 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		}
 	} while(scanner.tok!=FINISHED);
 
+	if( !LoadCombatConstants( "Combat.toml" ) )
+		return FALSE;
 	LoadPropQuests();
 
 
@@ -874,6 +876,56 @@ BOOL CProject::LoadConstant( LPCTSTR lpszFileName )
 	return kToml.Ok() ? TRUE : FALSE;
 }
 #endif //__WORLDSERVER
+
+BOOL CProject::LoadCombatConstants( LPCTSTR lpszFileName )
+{
+	FLToml kToml;
+	if( kToml.Load( lpszFileName ) == false )
+		return FALSE;
+
+	const bool bKorea	= ( g_xFlyffConfig->GetMainLanguage() == LANG_KOR );
+	kToml.Need( "attack_speed_bonus" );
+	kToml.Need( "charge_multiplier" );
+	kToml.Need( "experience_reduce" );
+	kToml.Need( "experience_reduce_kor" );
+	m_vecAttackSpeedBonus	= kToml.Floats( "attack_speed_bonus" );
+	m_vecChargeMultiplier	= kToml.Floats( "charge_multiplier" );
+	m_vecExperienceReduce	= kToml.Floats( bKorea ? "experience_reduce_kor" : "experience_reduce" );
+	if( bKorea )
+		kToml.Floats( "experience_reduce" );		// read so that ReportUnused() does not flag the table of the other version
+	else
+		kToml.Floats( "experience_reduce_kor" );
+
+	if( m_vecAttackSpeedBonus.empty() || m_vecChargeMultiplier.size() != 5 || m_vecExperienceReduce.size() != 10 )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s: attack_speed_bonus needs entries, charge_multiplier 5 and experience_reduce 10" ), lpszFileName );
+		return FALSE;
+	}
+	kToml.ReportUnused();
+	return kToml.Ok() ? TRUE : FALSE;
+}
+
+float CProject::GetAttackSpeedBonus( int n ) const
+{
+	int nIndex	= n / 10;
+	nIndex	= max( nIndex, 0 );
+	nIndex	= min( nIndex, static_cast< int >( m_vecAttackSpeedBonus.size() ) - 1 );
+	return m_vecAttackSpeedBonus[ nIndex ];
+}
+
+float CProject::GetChargeMultiplier( int nLevel ) const
+{
+	if( 0 <= nLevel && nLevel < static_cast< int >( m_vecChargeMultiplier.size() ) )
+		return m_vecChargeMultiplier[ nLevel ];
+	return 1.0f;
+}
+
+float CProject::GetExperienceReduceFactor( int nLevelGap ) const
+{
+	if( 0 <= nLevelGap && nLevelGap < static_cast< int >( m_vecExperienceReduce.size() ) )
+		return m_vecExperienceReduce[ nLevelGap ];
+	return 1.0f;
+}
 
 AddSkillProp* CProject::GetAddSkillProp( DWORD dwSubDefine, DWORD dwLevel )
 {

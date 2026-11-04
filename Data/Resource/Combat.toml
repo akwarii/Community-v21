@@ -1,0 +1,17 @@
+# Tuning tables of the combat formulas (read by the world server and the client).
+
+# Bonus added to the attack speed of a player: index = A / 10 where A is the attack speed rating (limited to the last entry).
+attack_speed_bonus = [
+	0.08, 0.16, 0.24, 0.32, 0.40,
+	0.48, 0.56, 0.64, 0.72, 0.80,
+	0.88, 0.96, 1.04, 1.12, 1.20,
+	1.30, 1.38, 1.50,
+]
+
+# Attack power multiplier of a charged attack: index = charge level 0 ... 4.
+charge_multiplier = [1.0, 1.2, 1.5, 1.8, 2.2]
+
+# Experience factor when the monster is below the highest party level around it: index = the level difference (1 ... 9, a bigger
+# difference uses 9); entry 0 is never used. The Korean version has its own table.
+experience_reduce = [0.8, 0.8, 0.6, 0.35, 0.2, 0.12, 0.08, 0.04, 0.02, 0.01]
+experience_reduce_kor = [0.7, 0.7, 0.7, 0.4, 0.4, 0.1, 0.1, 0.1, 0.1, 0.1]

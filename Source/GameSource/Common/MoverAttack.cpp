@@ -60,20 +60,7 @@ enum
 // Get the attack speed weight. n - intermediate calculation value for getting the weight
 float GetAttackSpeedPlusValue( int n )
 {
-	const int MAX_ATTACK_SPEED_PLUSVALUE = 18;
-
-	int nIndex = n / 10;
-	nIndex = max( nIndex, 0 );
-	nIndex = min( nIndex, (MAX_ATTACK_SPEED_PLUSVALUE-1) );
-
-	float fPlusValue[MAX_ATTACK_SPEED_PLUSVALUE] = {
-		0.08f, 0.16f, 0.24f, 0.32f,	0.40f,
-		0.48f, 0.56f, 0.64f, 0.72f,	0.80f,
-		0.88f, 0.96f, 1.04f, 1.12f,	1.20f,
-		1.30f, 1.38f, 1.50f
-	};
-
-	return fPlusValue[nIndex];
+	return prj.GetAttackSpeedBonus( n );
 }
 
 // Get the attack power amplification value from the charge level.
@@ -81,11 +68,7 @@ float GetChargeMultiplier( int nLevel )
 {
 	FLASSERT( nLevel <= 4 );
 
-	static float factors[5] = { 1.0f, 1.2f, 1.5f, 1.8f, 2.2f };
-	if( 0 <= nLevel && nLevel <= 4 )
-		return factors[ nLevel ];
-
-	return 1.0f;
+	return prj.GetChargeMultiplier( nLevel );
 }
 
 // Get the wand attack power amplification value from the charge level ( nLevel ).
