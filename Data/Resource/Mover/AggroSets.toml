@@ -1,4 +1,4 @@
-# Aggro correction sets of the monsters. The first set is id 1, the next 2, and so on: do not reorder.
+# Aggro correction sets of the monsters, found by name (the code asks for NORMAL_AGGRO and SINGLE_AGGRO); the order does not matter.
 
 [[aggro]]
 name = "NORMAL_AGGRO"

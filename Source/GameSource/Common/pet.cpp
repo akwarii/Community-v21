@@ -119,21 +119,20 @@ CPetProperty* CPetProperty::GetInstance( void )
 
 BOOL CPetProperty::LoadScript()
 {
-	// the pet kinds in the order of the PK_ enum
 	FLTable kAvail;
-	if( kAvail.Load( "Pet/Abilities.csv", { { "dst", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" },
+	if( kAvail.Load( "Pet/Abilities.csv", { { "kind", FLColumn::SYMBOL, FLColumn::UNIQUE, "PK_" }, { "dst", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" },
 		{ "level1", FLColumn::INT }, { "level2", FLColumn::INT }, { "level3", FLColumn::INT }, { "level4", FLColumn::INT }, { "level5", FLColumn::INT },
 		{ "level6", FLColumn::INT }, { "level7", FLColumn::INT }, { "level8", FLColumn::INT }, { "level9", FLColumn::INT },
 		{ "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "mover1", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "mover2", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" },
 		{ "mover3", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "hatch_prob_10k", FLColumn::INT } } ) == false )
 		return FALSE;
 	static const char* s_aszLevel[ MAX_PET_AVAIL_LEVEL ]	= { "level1", "level2", "level3", "level4", "level5", "level6", "level7", "level8", "level9" };
-	int nKind	= 0;
 	for( const FLRow& kRow : kAvail )
 	{
-		if( nKind >= PK_MAX )
+		const int nKind	= kRow.Symbol( "kind" );
+		if( nKind < 0 || nKind >= PK_MAX )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Pet/Abilities.csv row %d: more than %d pet kinds ]" ), (int)kRow.Index() + 1, PK_MAX );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Pet/Abilities.csv row %d: kind %d is not a pet kind (0 ... %d) ]" ), (int)kRow.Index() + 1, nKind, PK_MAX - 1 );
 			return FALSE;
 		}
 		m_aPetAvailParam[ nKind ].dwDstParam	= kRow.Symbol( "dst" );
@@ -143,7 +142,7 @@ BOOL CPetProperty::LoadScript()
 		m_aPetAvailParam[ nKind ].m_adwIndex[ 0 ]	= kRow.Symbol( "mover1" );
 		m_aPetAvailParam[ nKind ].m_adwIndex[ 1 ]	= kRow.Symbol( "mover2" );
 		m_aPetAvailParam[ nKind ].m_adwIndex[ 2 ]	= kRow.Symbol( "mover3" );
-		m_aPetAvailParam[ nKind++ ].m_dwProbability	= kRow.Int( "hatch_prob_10k" );
+		m_aPetAvailParam[ nKind ].m_dwProbability	= kRow.Int( "hatch_prob_10k" );
 	}
 
 	FLTable kFeed;

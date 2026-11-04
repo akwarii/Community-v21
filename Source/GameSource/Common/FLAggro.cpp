@@ -42,7 +42,7 @@ BOOL FLAggroProp::Load()
 
 	static DWORD s_dwAggroID		= 0;
 
-	// the sets get their id in the order of the file
+	// the sets get their id in the order of the file; the code finds them by name (StringToAggroID)
 	for( const FLTomlTable& kAggro : kToml.Tables( "aggro" ) )
 	{
 		if( kAggro.Need( "name" ) == false )
