@@ -1,6 +1,6 @@
 
 #include "StdAfx.h"
-#include "../Common/FLTable.h"
+#include "../Common/FLToml.h"
 #include "FLFlyffPieceDailyPayment.h"
 #include "post.h"
 
@@ -52,7 +52,7 @@ void	FLFlyffPieceDailyPayment::Init()
 
 void	FLFlyffPieceDailyPayment::Load()
 {
-	const bool bRet = LoadScript( _T( "ItemData/FlyffPiece/DailyPaymentEvent.csv" ) )
+	const bool bRet = LoadScript( _T( "ItemData/FlyffPiece/DailyPayment.toml" ) )
 					&& CheckDailySettingData();
 
 	if( bRet == true )
@@ -240,58 +240,49 @@ void	FLFlyffPieceDailyPayment::OnLogOut( const DWORD dwPlayerID )
 	m_mapPlayerIndex.erase( itr );
 }
 
+// ItemData/FlyffPiece/DailyPayment.toml: the common settings at the top, one [[day]] per day (a day can set any common key again);
+// the index of a day is its position in the file (1, 2 ...)
 bool	FLFlyffPieceDailyPayment::LoadScript( const TCHAR* pszFileName )
 {
-	FLTable kTable;
-	if( kTable.Load( pszFileName, { { "index", FLColumn::INT }, { "start", FLColumn::STRING }, { "end", FLColumn::STRING }, { "lang", FLColumn::SYMBOL, FLColumn::REQUIRED, "LANG_" }, { "day", FLColumn::STRING }, { "minutes", FLColumn::INT }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "minCount", FLColumn::INT }, { "maxCount", FLColumn::INT }, { "bind", FLColumn::INT }, { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT }, { "minClass", FLColumn::STRING }, { "maxClass", FLColumn::STRING } } ) == false )
+	FLToml kToml;
+	if( kToml.Load( pszFileName ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), pszFileName );
 		return false;
 	}
 
-	DWORD dwLine		= 0;
 	const int nMyLang	= g_xFlyffConfig->GetMainLanguage();
+	const std::vector< int > vecLangs	= kToml.Symbols( "langs", "LANG_" );
+	const bool bMyLang	= std::find( vecLangs.begin(), vecLangs.end(), nMyLang ) != vecLangs.end();
 
-	for( const FLRow& kRow : kTable )
+	const std::vector< FLTomlTable > vecDays	= kToml.Tables( "day" );
+	DWORD dwIndex		= 0;
+	for( const FLTomlTable& kDay : vecDays )
 	{
-		const DWORD dwIndex					= static_cast<DWORD>( kRow.Int( "index" ) );										// Index
+		++dwIndex;
+		// the key of the day, else the common one
+		auto Str	= [ & ]( const char* szKey ) { return kDay.Has( szKey ) ? kDay.String( szKey ) : kToml.String( szKey ); };
+		auto Num	= [ & ]( const char* szKey ) { return kDay.Has( szKey ) ? kDay.Int( szKey ) : kToml.Int( szKey ); };
 
-		++dwLine;
+		const FLTm tmStartDate				= FLStringToFLTm( Str( "start" ).c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMM );
+		const FLTm tmEndDate				= FLStringToFLTm( Str( "end" ).c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMM );
+		std::string strDay					= Str( "day" );
+		const int	nDay					= DayStringToDefine( strDay );
+		const DWORD	dwMinute				= static_cast<DWORD>( Num( "minutes" ) );		// online time (minutes)
+		kDay.Need( "item" );
+		const DWORD dwItemID				= static_cast<DWORD>( kDay.Symbol( "item", 0, "II_" ) );
+		const int	nMinQuantity			= Num( "min_count" );
+		const int	nMaxQuantity			= Num( "max_count" );
+		const bool	bBind					= kDay.Has( "bound" ) ? kDay.Bool( "bound" ) : kToml.Bool( "bound" );
+		const int	nMinLevel				= Num( "min_level" );
+		const int	nMaxLevel				= Num( "max_level" );
+		std::string strMinPlayerGrade		= Str( "min_class" );
+		const DWORD dwMinGrade				= PlayerGradeStringToDefine( strMinPlayerGrade );
+		std::string strMaxPlayerGrade		= Str( "max_class" );
+		const DWORD dwMaxGrade				= PlayerGradeStringToDefine( strMaxPlayerGrade );
 
-		const std::string strStartDate		= kRow.String( "start" );
-		const FLTm tmStartDate				= FLStringToFLTm( strStartDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMM );		// Start date
-
-		const std::string strEndDate		= kRow.String( "end" );
-		const FLTm tmEndDate				= FLStringToFLTm( strEndDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMM );			// End date
-
-		const int	nLang					= kRow.Symbol( "lang" );													// Country setting
-
-		std::string strDay					= kRow.String( "day" );
-		const int	nDay					= DayStringToDefine( strDay );												// Day of week
-
-		const DWORD	dwMinute				= static_cast<DWORD>( kRow.Int( "minutes" ) );								// Connection time (in minutes)
-
-		const DWORD dwItemID				= static_cast<DWORD>( kRow.Symbol( "item" ) );								// Item ID
-
-		const int	nMinQuantity			= kRow.Int( "minCount" );												// Minimum give count
-
-		const int	nMaxQuantity			= kRow.Int( "maxCount" );												// Maximum give count
-
-		const bool	bBind					= kRow.Int( "bind" ) != 0 ? true : false;								// Whether bound
-
-		const int	nMinLevel				= kRow.Int( "minLevel" );												// Minimum give level
-
-		const int	nMaxLevel				= kRow.Int( "maxLevel" );												// Maximum give level
-
-		std::string strMinPlayerGrade		= kRow.String( "minClass" );
-		const DWORD dwMinGrade				= PlayerGradeStringToDefine( strMinPlayerGrade );						// Minimum give class
-
-		std::string strMaxPlayerGrade		= kRow.String( "maxClass" );
-		const DWORD dwMaxGrade				= PlayerGradeStringToDefine( strMaxPlayerGrade );						// Maximum give class
-
-
-		// Insert only the matching country setting
-		if( nMyLang == nLang )
+		// only the days of an event that runs for this server language are used
+		if( bMyLang == true )
 		{
 			if( InsertDailyIndex( nDay, dwIndex ) == false )
 			{
@@ -336,9 +327,11 @@ bool	FLFlyffPieceDailyPayment::LoadScript( const TCHAR* pszFileName )
 				return false;
 			}
 		}
+		kDay.ReportUnused();
 	}
+	kToml.ReportUnused();
 
-	return dwLine > 0 ? true : false;
+	return vecDays.empty() == false && kToml.Ok();
 }
 
 bool	FLFlyffPieceDailyPayment::InsertDailyIndex( const int nDay, const DWORD dwIndex )

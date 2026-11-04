@@ -1,0 +1,42 @@
+# Flyff piece daily payment (world server): a player online for `minutes` minutes on a day of the week gets the item of that day,
+# a random count from min_count to max_count. The [[day]] entries are numbered in file order; a day can set any key of the top again.
+
+start = "2012-07-01 00:00"
+end = "2012-09-30 23:59"
+langs = ["LANG_KOR", "LANG_USA", "LANG_JAP", "LANG_GER", "LANG_FRE", "LANG_TWN", "LANG_THA", "LANG_SPA", "LANG_POR", "LANG_PHP", "LANG_RUS", "LANG_ID"]   # the server languages the event runs for
+minutes = 30             # online time needed, at least 30
+min_count = 1           # 1 or 2
+max_count = 3           # 2 or 3
+bound = true
+min_level = 60          # at least 45
+max_level = 150
+min_class = "NORMAL"   # NORMAL, MASTER, HERO or LEGEND_HERO
+max_class = "LEGEND_HERO"
+
+[[day]]
+day = "SUN"
+item = "II_GEN_GEM_GEM_FLYFFPIECE_L_1"
+
+[[day]]
+day = "MON"
+item = "II_GEN_GEM_GEM_FLYFFPIECE_Y_1"
+
+[[day]]
+day = "TUE"
+item = "II_GEN_GEM_GEM_FLYFFPIECE_F_1"
+
+[[day]]
+day = "WED"
+item = "II_GEN_GEM_GEM_FLYFFPIECE_R_1"
+
+[[day]]
+day = "THU"
+item = "II_GEN_GEM_GEM_FLYFFPIECE_N_1"
+
+[[day]]
+day = "FRI"
+item = "II_GEN_GEM_GEM_FLYFFPIECE_O_1"
+
+[[day]]
+day = "SAT"
+item = "II_GEN_GEM_GEM_FLYFFPIECE_U_1"
