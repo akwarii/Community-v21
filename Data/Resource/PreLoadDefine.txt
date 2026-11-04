@@ -4,7 +4,6 @@
 
 COMMON	"define.h"
 COMMON	"defineAttribute.h"
-COMMON	"defineEvent.h"
 COMMON	"defineHonor.h"
 COMMON	"defineItem.h"
 COMMON	"defineItemGrade.h"

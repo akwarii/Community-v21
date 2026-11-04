@@ -33,8 +33,6 @@ function AddDungeon( strWorldId, nDungeonLevel )
 	tDungeon[nIndex].tMonster 			= {}
 	tDungeon[nIndex].tPairMonster 		= {}
 	tDungeon[nIndex].tRandomMonster 		= {}
-	tDungeon[nIndex].tRewardItem 		= {}
-	tDungeon[nIndex].nRewardGold 		= 0
 	tDungeon[nIndex].strMailTitleTID		= 0
 	tDungeon[nIndex].strMailTextTID 		= 0
 	tDungeon[nIndex].nStartPositionX 		= 0
@@ -44,16 +42,7 @@ function AddDungeon( strWorldId, nDungeonLevel )
 end
 
 
-function SetDungeonLevel( nDungeonLevel )
-	local nIndex 	= #tDungeon
-	local dwClass 	= 0
-	if( arg.n > 0 ) then
-		for indx = 1, arg.n do
-			dwClass = dwClass + arg[indx]
-		end
-	end
-	tDungeon[nIndex].dwClass = dwClass
-end
+
 
 
 CLASS_NORMAL		= 1
@@ -176,19 +165,7 @@ function SetMailText( strMailTitleTID, strMailTextTID )
 	tDungeon[nIndex].strMailTextTID 	= strMailTextTID
 end	
 
-function AddRewardItem( strItemID, wCount )
-	local nIndex 	= #tDungeon
-	local nRWIndex 	= #tDungeon[nIndex].tRewardItem + 1
-
-	tDungeon[nIndex].tRewardItem[nRWIndex]		= {}
-	tDungeon[nIndex].tRewardItem[nRWIndex].strItemID	= strItemID
-	tDungeon[nIndex].tRewardItem[nRWIndex].wCount 	= wCount 
-end	
-
-function AddRewardGold( nCount )
-	local nIndex 	= #tDungeon
-	tDungeon[nIndex].nRewardGold	= nCount
-end	
+	
 
 
 -- --------------------------------  time

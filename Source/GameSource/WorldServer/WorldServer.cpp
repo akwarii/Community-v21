@@ -59,7 +59,7 @@ char				g_szCacheBindIP[16] = { 0, };
 char				g_szCoreAddr[16];
 
 //#ifdef __IDC
-static char  		g_szINI[] = "..\\script\\WorldServer.ini";
+static char  		g_szINI[] = "WorldServer.ini";		// Data/Program, the working directory of the servers
 //#else
 //#endif
 

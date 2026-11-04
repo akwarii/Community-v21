@@ -97,7 +97,7 @@ BOOL	Script( LPCSTR lpszFileName );
 #define	TIMER_ID_EVENT_GENERIC	4
 
 //#else
-	static char g_szINI[] = "..\\script\\databaseserver.ini";
+	static char g_szINI[] = "databaseserver.ini";		// Data/Program, the working directory of the servers
 //#endif
 
 

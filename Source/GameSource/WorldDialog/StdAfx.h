@@ -34,7 +34,6 @@
 using namespace std;
 
 #include <define.h>
-#include <defineEvent.h>
 //#include "defineFlyffEvent.h"
 #include <defineItem.h>
 #include <defineitemkind.h>
