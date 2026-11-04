@@ -113,6 +113,20 @@ namespace
 		return false;
 	}
 
+	// the space separated items of a SYMBOLS cell
+	std::vector< std::string > SplitSpaces( const std::string& str )
+	{
+		std::vector< std::string > vItems;
+		size_t nPos = 0;
+		while( ( nPos = str.find_first_not_of( " \t", nPos ) ) != std::string::npos )
+		{
+			const size_t nEnd = str.find_first_of( " \t", nPos );
+			vItems.push_back( str.substr( nPos, nEnd == std::string::npos ? std::string::npos : nEnd - nPos ) );
+			nPos = nEnd;
+		}
+		return vItems;
+	}
+
 	// a number, or a name of the define*.h headers
 	bool ParseSymbol( const std::string& str, const char* szPrefix, int& rValue, std::unordered_map< std::string, int >* pCache = NULL )
 	{
@@ -159,6 +173,11 @@ namespace
 			case FLColumn::FLOAT:	return ParseFloat( str, dDouble ) ? NULL : "not a number";
 			case FLColumn::BOOL:	return ParseBool( str, bBool ) ? NULL : "not TRUE/FALSE/1/0";
 			case FLColumn::SYMBOL:	return ParseSymbol( str, rColumn.prefix, nSymbol, &rSymbols ) ? NULL : "unknown symbol (or wrong prefix)";
+			case FLColumn::SYMBOLS:
+				for( const std::string& strItem : SplitSpaces( str ) )
+					if( ParseSymbol( strItem, rColumn.prefix, nSymbol, &rSymbols ) == false )
+						return "unknown symbol in the list (or wrong prefix)";
+				return NULL;
 			default:				return NULL;
 		}
 	}
@@ -407,6 +426,21 @@ int FLRow::Symbol( const char* szColumn, int nDefault ) const
 	const std::string* pCell = Cell( szColumn );
 	int nValue = 0;
 	return ( pCell != NULL && ParseSymbol( *pCell, NULL, nValue, &m_pTable->m_symbols ) ) ? nValue : nDefault;
+}
+
+std::vector< int > FLRow::Symbols( const char* szColumn ) const
+{
+	std::vector< int > vValues;
+	const std::string* pCell = Cell( szColumn );
+	if( pCell == NULL || *pCell == "=" )
+		return vValues;
+	for( const std::string& strItem : SplitSpaces( *pCell ) )
+	{
+		int nValue = 0;
+		if( ParseSymbol( strItem, NULL, nValue, &m_pTable->m_symbols ) )
+			vValues.push_back( nValue );
+	}
+	return vValues;
 }
 
 std::string FLRow::Text( const char* szColumn ) const

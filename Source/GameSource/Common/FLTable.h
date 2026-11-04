@@ -27,7 +27,7 @@ bool FLReadWholeFile( const char* szFile, std::string& rContent );
 
 struct FLColumn
 {
-	enum Type { INT, INT64, UINT, FLOAT, BOOL, STRING, SYMBOL };
+	enum Type { INT, INT64, UINT, FLOAT, BOOL, STRING, SYMBOL, SYMBOLS };	// SYMBOLS: a space separated list of symbols
 	enum Flags { REQUIRED = 0, NOT_REQUIRED = 1, UNIQUE = 2 };		// a column is required unless NOT_REQUIRED
 
 	FLColumn( const char* szName, Type eType, int nFlags = REQUIRED, const char* szPrefix = NULL )
@@ -36,7 +36,7 @@ struct FLColumn
 	const char*	name;
 	Type		type;
 	int			flags;
-	const char*	prefix;		// SYMBOL: the name must start with it (e.g. "II_"); numbers are always accepted
+	const char*	prefix;		// SYMBOL(S): the name must start with it (e.g. "II_"); numbers are always accepted
 };
 
 class FLTable;
@@ -52,6 +52,7 @@ public:
 	bool Bool( const char* szColumn, bool bDefault = false ) const;
 	std::string String( const char* szColumn, const char* szDefault = "" ) const;
 	int Symbol( const char* szColumn, int nDefault = 0 ) const;		// a SYMBOL (or INT) column as number
+	std::vector< int > Symbols( const char* szColumn ) const;		// a SYMBOLS column as numbers (empty when the cell is empty)
 	std::string Text( const char* szColumn ) const;		// a STRING column that holds a text id (IDS_xxx): the text of the catalog, else the cell itself
 	size_t Index() const { return m_nRow; }				// 0 based data row
 

@@ -3783,7 +3783,7 @@ void CProject::OnAfterLoadPropItem()
 BOOL CProject::LoadExcept( LPCTSTR lpszFilename )
 {
 	FLTable kTable;
-	if( kTable.Load( lpszFilename, { { "language", FLColumn::SYMBOL, FLColumn::REQUIRED, "LANG_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" },
+	if( kTable.Load( lpszFilename, { { "languages", FLColumn::SYMBOLS, FLColumn::REQUIRED, "LANG_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" },
 		{ "flight_speed", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "shop_able", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "circle_time", FLColumn::INT, FLColumn::NOT_REQUIRED },
 		{ "flag", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "min_limit_level", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "skill_ready_type", FLColumn::INT, FLColumn::NOT_REQUIRED },
 		{ "world_drop", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false )
@@ -3791,7 +3791,8 @@ BOOL CProject::LoadExcept( LPCTSTR lpszFilename )
 
 	for( const FLRow& kRow : kTable )
 	{
-		if( kRow.Symbol( "language" ) != g_xFlyffConfig->GetMainLanguage() )
+		const std::vector< int > vecLangs	= kRow.Symbols( "languages" );
+		if( std::find( vecLangs.begin(), vecLangs.end(), g_xFlyffConfig->GetMainLanguage() ) == vecLangs.end() )
 			continue;
 
 		const DWORD dwID	= kRow.Symbol( "item" );
