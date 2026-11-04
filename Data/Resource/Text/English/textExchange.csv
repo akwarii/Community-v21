@@ -157,32 +157,6 @@ TID_MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015_TEXT_01,1 Weapon Token : 1 M
 TID_MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015_TEXT_02,1 Weapon Token : 1 Mercenary Historic weapon set (30 days),0xffffffff
 TID_MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015_TEXT_03,1 Weapon Token : 1 Acrobat Historic weapon set (30 days),0xffffffff
 TID_MMI_6TH_ANNIVERSARY_WEBZEN_WEAPON_EXCHANGE_2015_TEXT_04,1 Weapon Token : 1 Assist Historic weapon set (30 days),0xffffffff
-TID_MMI_ANNIVERSARY01_02,100 IDS_PROPITEM_TXT_028715 : 1 IDS_PROPITEM_TXT_028725,0xffffffff
-TID_MMI_ANNIVERSARY01_03,60 IDS_PROPITEM_TXT_028715 : 1 Tiny Tanuki,0xffffffff
-TID_MMI_ANNIVERSARY01_04,25 IDS_PROPITEM_TXT_028715 : 1 Scroll of Amplification Q (1 Day),0xffffffff
-TID_MMI_ANNIVERSARY01_05,10 IDS_PROPITEM_TXT_028715 : 1 Anniversary Box (8),0xffffffff
-TID_MMI_ANNIVERSARY01_08,1 IDS_PROPITEM_TXT_028715 : 1 Potion of Recklessness,0xffffffff
-TID_MMI_ANNIVERSARY01_09,1 IDS_PROPITEM_TXT_028715 : 1 Potion of Swiftness,0xffffffff
-TID_MMI_ANNIVERSARY01_10,1 IDS_PROPITEM_TXT_028715 : 1 Potion of Accuracy,0xffffffff
-TID_MMI_ANNIVERSARY01_11,1 IDS_PROPITEM_TXT_028715 : 1 Potion of Clarity,0xffffffff
-TID_MMI_ANNIVERSARY01_12,1 IDS_PROPITEM_TXT_028715 : 1 Elixir of Stone,0xffffffff
-TID_MMI_ANNIVERSARY01_13,1 IDS_PROPITEM_TXT_028715 : 1 Elixir of Anti-Magic,0xffffffff
-TID_MMI_ANNIVERSARY01_14,1 IDS_PROPITEM_TXT_028715 : 1 Elixir of Flowing Thought,0xffffffff
-TID_MMI_ANNIVERSARY01_15,1 IDS_PROPITEM_TXT_028715 : 1 Elixir of the Sorceror,0xffffffff
-TID_MMI_ANNIVERSARY01_16,1 IDS_PROPITEM_TXT_028715 : 1 Elixir of Evasion,0xffffffff
-TID_MMI_ANNIVERSARY01_17,1 IDS_PROPITEM_TXT_028715 : 1 Concoction of Profuse Bleeding,0xffffffff
-TID_MMI_ANNIVERSARY02_02,30 IDS_PROPITEM_TXT_028717 : 1 IDS_PROPITEM_TXT_028745,0xffffffff
-TID_MMI_ANNIVERSARY02_03,10 IDS_PROPITEM_TXT_028717 : 1 Fire Card (A),0xffffffff
-TID_MMI_ANNIVERSARY02_04,10 IDS_PROPITEM_TXT_028717 : 1 Water Card (A),0xffffffff
-TID_MMI_ANNIVERSARY02_05,10 IDS_PROPITEM_TXT_028717 : 1 Wind Card (A),0xffffffff
-TID_MMI_ANNIVERSARY02_06,10 IDS_PROPITEM_TXT_028717 : 1 Electric Card (A),0xffffffff
-TID_MMI_ANNIVERSARY02_07,10 IDS_PROPITEM_TXT_028717 : 1 Land Card (A),0xffffffff
-TID_MMI_ANNIVERSARY02_08,10 IDS_PROPITEM_TXT_028717 : 1 Volcano Card (7%),0xffffffff
-TID_MMI_ANNIVERSARY02_09,10 IDS_PROPITEM_TXT_028717 : 1 Ocean Card (7%),0xffffffff
-TID_MMI_ANNIVERSARY02_10,10 IDS_PROPITEM_TXT_028717 : 1 Lightning Card (7%),0xffffffff
-TID_MMI_ANNIVERSARY02_11,10 IDS_PROPITEM_TXT_028717 : 1 Earthquake Card (7%),0xffffffff
-TID_MMI_ANNIVERSARY02_12,10 IDS_PROPITEM_TXT_028717 : 1 Vacuum Card (7%),0xffffffff
-TID_MMI_ANNIVERSARY03_02,"1 IDS_PROPITEM_TXT_028741, 1 IDS_PROPITEM_TXT_028743, 1 IDS_PROPITEM_TXT_028745 : 1 IDS_PROPITEM_TXT_028747",0xffffffff
 TID_MMI_ANNIVERSARY04_02,1 Anniversary Ticket : 1 Curtana,0xffffffff
 TID_MMI_ANNIVERSARY04_03,1 Anniversary Ticket : 1 Celestial Edge,0xffffffff
 TID_MMI_ANNIVERSARY04_04,1 Anniversary Ticket : 1 Harbinger,0xffffffff
@@ -226,13 +200,9 @@ TID_MMI_CARD_EXCHANGE_08,20 Vacuum Card (10%) : 1 Vacuum Card (12%),0xffffffff
 TID_MMI_CARD_EXCHANGE_09,20 Lightening Card (10%) : 1 Lightning Card (12%),0xffffffff
 TID_MMI_CARD_EXCHANGE_10,20 Earthquake Card (10%) : 1 Earthquake Card (12%),0xffffffff
 TID_MMI_CARNATION_01,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_CARNATION_02,400 Carnation : 1 IDS_PROPITEM_TXT_028351,0xffffffff
 TID_MMI_CARNATION_07,30 Carnation : 1 Scroll of Selected Party,0xffffffff
 TID_MMI_CARNATION_08,5 Carnation : 1 Refresher Hold,0xffffffff
 TID_MMI_CARNATION_09,5 Carnation : 1 Vital Drink X,0xffffffff
-TID_MMI_CARNATION_ACCESSORY_01,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_CARNATION_ACCESSORY_02,"1 IDS_PROPITEM_TXT_028351, 1 IDS_PROPITEM_TXT_028349 : 1 IDS_PROPITEM_TXT_028353",0xffffffff
-TID_MMI_CATEVENT_2,"25 IDS_PROPITEM_TXT_027645, 25 IDS_PROPITEM_TXT_027647, 5 IDS_PROPITEM_TXT_027649 : 1 Cat Event Box",0xffffffff
 TID_MMI_COSTUME_EXCHANGE01_TEXT_01,300 OMG Coupon (Red) : 1 2015 Helmet of the Setting Sun Set (F),0xffffffff
 TID_MMI_COSTUME_EXCHANGE01_TEXT_02,300 OMG Coupon (Red) : 1 2015 Helmet of the Setting Sun (M),0xffffffff
 TID_MMI_COSTUME_EXCHANGE01_TEXT_03,300 OMG Coupon (Red) : 1 2015 Helmet of the Rising Sun (F),0xffffffff
@@ -546,24 +516,6 @@ TID_MMI_EASTERTICKET_5,5 Easter Certificate 2022 : 1 Rabbit Cage Gift Box (Grade
 TID_MMI_EASTERTICKET_6,1 Easter Certificate 2022 : 1 Egg Basket 2022 (Bound),0xffffffff
 TID_MMI_EASTERTICKET_7,5 Easter Certificate 2022 : 3 Scroll of Reversion Event Box,0xffffffff
 TID_MMI_EASTERTICKET_8,5 Easter Certificate 2022 : 3 Scroll of GProtect Event Box,0xffffffff
-TID_MMI_ELITEACCESORY_PH_01,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_ELITEACCESORY_PH_02,"1 IDS_PROPITEM_TXT_028461, 1 Speedo+1, 1 Speedo+2, 1 Speedo+3 : 1 IDS_PROPITEM_TXT_028463",0xffffffff
-TID_MMI_ELITEACCESORY_PH_03,"1 IDS_PROPITEM_TXT_028465, 1 Mighteer+1, 1 Mighteer+2, 1 Mighteer+3 : 1 IDS_PROPITEM_TXT_028467",0xffffffff
-TID_MMI_ELITEACCESORY_PH_04,"1 IDS_PROPITEM_TXT_028469, 1 Strente+1, 1 Strente+2, 1 Strente+3 : 1 IDS_PROPITEM_TXT_028471",0xffffffff
-TID_MMI_ELITEACCESORY_PH_05,"1 IDS_PROPITEM_TXT_028473, 1 Intiret+1, 1 Intiret+2, 1 Intiret+3 : 1 IDS_PROPITEM_TXT_028475",0xffffffff
-TID_MMI_ELITEACCESORY_PH_06,"1 IDS_PROPITEM_TXT_028477, 1 Dexion+1, 1 Dexion+2, 1 Dexion+3 : 1 IDS_PROPITEM_TXT_028479",0xffffffff
-TID_MMI_ELITEACCESORY_PH_07,"1 IDS_PROPITEM_TXT_028481, 1 Penzeru+1, 1 Penzeru+2, 1 Penzeru+3 : 1 IDS_PROPITEM_TXT_028483",0xffffffff
-TID_MMI_ELITEWEAPON_PH_01,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_ELITEWEAPON_PH_02,"1 Qurion Sword, 1 Lusaka's Heavy Sword, 1 Phantasmal Slayer, 1 Leviathan, 1 Kingslayer, 1 Ultimate Vampire Slayer, 1 Lusaka's Heavy Crystal Sword, 1 Mystic Phantasmal Slayer, 1 Majestic Leviathan, 1 Mastercraft Kingslayer, 1 Ultimate Ancient Two-Handed Sword : 1 IDS_PROPITEM_TXT_028485",0xffffffff
-TID_MMI_ELITEWEAPON_PH_03,"1 Qurion Axe, 1 Lusaka's Axe, 1 Spectre's Axe, 1 Nautilus, 1 Bishop, 1 Ultimate Vampire Axe, 1 Lusaka's Crystal Axe, 1 Mystic Spectre's Axe, 1 Majestic Nautilus, 1 Mastercraft Bishop, 1 Ultimate Ancient One-Handed Axe : 1 IDS_PROPITEM_TXT_028489",0xffffffff
-TID_MMI_ELITEWEAPON_PH_04,"1 Qurion Staff, 1 Lusaka's Staff, 1 Staff of Ethereal Dreams, 1 Conch Stave, 1 Queen's Mercy, 1 Ultimate Vampire Staff, 1 Lusaka's Crystal Staff, 1 Mystic Staff of Ethereal Dreams, 1 Majestic Conch Stave, 1 Mastercraft Queen's Mercy, 1 Ultimate Ancient Staff : 1 IDS_PROPITEM_TXT_028501",0xffffffff
-TID_MMI_ELITEWEAPON_PH_05,"1 Qurion Wand, 1 Lusaka's Wand, 1 Wand of Apparitions, 1 Lamprey's Wand, 1 Archduke, 1 Ultimate Vampire Wand, 1 Lusaka's Crystal Wand, 1 Mystic Wand of Apparitions, 1 Majestic Lamprey's Wand, 1 Mastercraft Archduke, 1 Ultimate Ancient Wand : 1 IDS_PROPITEM_TXT_028495",0xffffffff
-TID_MMI_ELITEWEAPON_PH_06,"1 Qurion Knucle, 1 Lusaka's Fist, 1 Knuckle of Madness, 1 Fist of Tides, 1 Godhand, 1 Ultimate Vampire Knuckle, 1 Lusaka's Crystal Fist, 1 Mystic Knuckle of Madness, 1 Majestic Fist of Tides, 1 Mastercraft Godhand, 1 Ultimate Ancient Knuckle : 1 IDS_PROPITEM_TXT_028491",0xffffffff
-TID_MMI_ELITEWEAPON_PH_07,"1 Qurion Stick, 1 Lusaka's Stick, 1 Mirage, 1 Song of Sirens, 1 Duchess, 1 Ultimate Vampire Stick, 1 Lusaka's Crystal Stick, 1 Mystic Mirage, 1 Majestic Song of Sirens, 1 Mastercraft Duchess, 1 Ultimate Ancient Stick : 1 IDS_PROPITEM_TXT_028493",0xffffffff
-TID_MMI_ELITEWEAPON_PH_08,"1 Qurion Bow, 1 Lusaka's Bow, 1 Staff of Ethereal Dreams, 1 Nemo's Fury, 1 Baroness, 1 Ultimate Vampire Bow, 1 Lusaka's Crystal Bow, 1 Mystic Bow of Echoes, 1 Majestic Nemo's Fury, 1 Mastercraft Baroness, 1 Ultimate Ancient Bow : 1 IDS_PROPITEM_TXT_028499",0xffffffff
-TID_MMI_ELITEWEAPON_PH_09,"1 Qurion Yoyo, 1 Lusaka's Yo-Yo, 1 Jewel of Nightmares, 1 Typhoon, 1 Viceroy, 1 Ultimate Vampire Yo-Yo, 1 Lusaka's Crystal Yo-Yo, 1 Mystic Jewel of Nightmares, 1 Majestic Typhoon, 1 Mastercraft Viceroy, 1 Ultimate Ancient Yo-Yo : 1 IDS_PROPITEM_TXT_028497",0xffffffff
-TID_MMI_ELITEWEAPON_PH_10,"1 Qurion Sword, 1 Lusaka's Sword, 1 Sword of Whisper, 1 Coral Cutlass, 1 Regalia, 1 Ultimate Vampire Blade, 1 Lusaka's Crystal Sword, 1 Mystic Sword of Whisper, 1 Majestic Coral Cutlass, 1 Mastercraft Regalia, 1 Ultimate Ancient One-Handed Sword : 1 IDS_PROPITEM_TXT_028487",0xffffffff
-TID_MMI_ELITEWEAPON_PH_11,"1 Guan Yu's Shell, 1 Light Shield, 1 Battle Shield, 1 Fury Shield, 1 Heavy Shield, 1 Avalon Shield, 1 Ancient Shield, 1 Shield of Ivillnes, 1 The Doom Guard, 1 Heavens Gate, 1 Purified Yggdrasil Shield : 1 IDS_PROPITEM_TXT_028503",0xffffffff
 TID_MMI_FLOATINGSEARCH_02,20 Floating Castle Ancient Script : 1 Floating Castle Supply Box,0xffffffff
 TID_MMI_FLYCOIN_CASH_BARUNA_01,Choose the exchange you want from the list.,0xffffffff
 TID_MMI_FLYCOIN_CASH_BARUNA_02,"1,000,000 Fly Coin : 1 Baruna Twin Blade Box (Male)",0xffffffff
@@ -653,17 +605,6 @@ TID_MMI_FLYCOIN_CASH_UPGRADE_02,150 Fly Coin : 1 Scroll of SProtect,0xffffffff
 TID_MMI_FLYCOIN_CASH_UPGRADE_03,150 Fly Coin : 1 Scroll of AProtect,0xffffffff
 TID_MMI_FLYCOIN_CASH_UPGRADE_04,"1,000 Fly Coin : 1 Blessing of the Goddess",0xffffffff
 TID_MMI_FLYCOIN_CASH_UPGRADE_05,650 Fly Coin : 1 Scroll of Awakening Augmentation,0xffffffff
-TID_MMI_FULLMOON_10,"25 IDS_PROPITEM_TXT_027601, 5 IDS_PROPITEM_TXT_027599 : 1 Soccerball Angel",0xffffffff
-TID_MMI_FULLMOON_11,"70 IDS_PROPITEM_TXT_027601, 5 IDS_PROPITEM_TXT_027599 : 1 Chipao Panda Set (M)",0xffffffff
-TID_MMI_FULLMOON_12,"70 IDS_PROPITEM_TXT_027601, 5 IDS_PROPITEM_TXT_027599 : 1 Chipao Panda Set (F)",0xffffffff
-TID_MMI_FULLMOON_2,10 IDS_PROPITEM_TXT_027599 : 1 IDS_PROPITEM_TXT_027601,0xffffffff
-TID_MMI_FULLMOON_3,5 IDS_PROPITEM_TXT_027599 : 1 Blue Macaron,0xffffffff
-TID_MMI_FULLMOON_4,5 IDS_PROPITEM_TXT_027599 : 1 Pink Macaron,0xffffffff
-TID_MMI_FULLMOON_5,5 IDS_PROPITEM_TXT_027599 : 1 Green Macaron,0xffffffff
-TID_MMI_FULLMOON_6,5 IDS_PROPITEM_TXT_027599 : 1 Red Macaron,0xffffffff
-TID_MMI_FULLMOON_7,5 IDS_PROPITEM_TXT_027599 : 1 Gold Macaron,0xffffffff
-TID_MMI_FULLMOON_8,5 IDS_PROPITEM_TXT_027599 : 1 Scroll of Selected Party,0xffffffff
-TID_MMI_FULLMOON_9,"25 IDS_PROPITEM_TXT_027601, 5 IDS_PROPITEM_TXT_027599 : 1 +6 Enchant Absolute Scroll",0xffffffff
 TID_MMI_GUILD_COIN_02,15 Guild Siege Coin : 70 2011 Card (N),0xffffffff
 TID_MMI_GUILD_COIN_03,15 Guild Siege Coin : 70 2011 FWC Card (N),0xffffffff
 TID_MMI_GUILD_COIN_04,5 Guild Siege Coin : 3 1 Day Unstable Flask of the Magician (N),0xffffffff
@@ -694,7 +635,6 @@ TID_MMI_GUILD_COIN_NEW_TEXT,Choose the exchange you want from the list.,0xffffff
 TID_MMI_GUILD_COIN_NEW_TEXT01,5 Guild Siege Coin : 1 Scroll of Amplification Q (1 Day),0xffffffff
 TID_MMI_HALLOWEENQUEEN_02,1 Halloween Ticket : 1 Halloween Mask Box,0xffffffff
 TID_MMI_HALLOWEENTW_01,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_HALLOWEENTW_02,10 IDS_PROPITEM_TXT_025805 : 1 Halloween Ticket,0xffffffff
 TID_MMI_HALLOWEENTW_03,200 Halloween Ticket : 1 Black Pumpkin Mask,0xffffffff
 TID_MMI_HALLOWEENTW_04,30 Halloween Ticket : 1 Pumpkin Mask,0xffffffff
 TID_MMI_HALLOWEENTW_07,5 Halloween Ticket : 1 Giant Mr. Pumpkin Trans,0xffffffff
@@ -764,8 +704,6 @@ TID_MMI_HOLDEMEVENT04_TEXT_09,10 A Card 2022 : 1 (Event)Scroll of Blessing,0xfff
 TID_MMI_HOLDEMEVENT04_TEXT_10,5 A Card 2022 : 1 (Event)Scroll of Sprint,0xffffffff
 TID_MMI_HOLDEMEVENT04_TEXT_11,10 A Card 2022 : 1 (Event)Grilled Eel,0xffffffff
 TID_MMI_HOLDEMEVENT04_TEXT_12,10 A Card 2022 : 1 (Event)Bull Hamstern,0xffffffff
-TID_MMI_HUNTING_PH_01,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_HUNTING_PH_02,"1 Keakoon Seal, 1 Roach Egg, 1 Trillipy Fossil, 1 IDS_PROPITEM_TXT_028525, 1 IDS_PROPITEM_TXT_028527 : 1 IDS_PROPITEM_TXT_028505",0xffffffff
 TID_MMI_INTBARUNACHANGE_2,50 Enhanced Ancient Rune Piece (Sigel) - INT : 1 Unconfirmed Ancient Rune (Sigel) - INT,0xffffffff
 TID_MMI_INTBARUNACHANGE_3,50 Enhanced Ancient Rune Piece (Berk) - INT : 1 Unconfirmed Ancient Rune (Berk) - INT,0xffffffff
 TID_MMI_INTBARUNACHANGE_4,50 Enhanced Ancient Rune Piece (Zera) - INT : 1 Unconfirmed Ancient Rune (Zera) - INT,0xffffffff
@@ -795,41 +733,9 @@ TID_MMI_MAPLE_TRADE_TEXT02,"1,000 Leaf : 1 Green Chameleon Cap Box",0xffffffff
 TID_MMI_MAPLE_TRADE_TEXT03,"5,000 Leaf : 1 Potent Flask Box (1 day)",0xffffffff
 TID_MMI_MAPLE_TRADE_TEXT04,"7,000 Leaf : 1 Piercing Card Box",0xffffffff
 TID_MMI_MAPLE_TRADE_TEXT05,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_MAYACCESORY_PH_01,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_MAYACCESORY_PH_02,1 IDS_PROPITEM_TXT_028385 : 10 Remantis Laccotte,0xffffffff
-TID_MMI_MAYACCESORY_PH_03,"1 IDS_PROPITEM_TXT_028385, 1 IDS_PROPITEM_TXT_028387 : 10 Shade Card Chest (Weapon Cards)",0xffffffff
-TID_MMI_MAYACCESORY_PH_04,"1 IDS_PROPITEM_TXT_028385, 1 IDS_PROPITEM_TXT_028387 : 10 Shade Card Chest (Suit Cards)",0xffffffff
-TID_MMI_MAYACCESORY_PH_05,"1 IDS_PROPITEM_TXT_028385, 1 IDS_PROPITEM_TXT_028387 : 10 Upgrading Box",0xffffffff
-TID_MMI_MAYACCESORY_PH_06,"1 IDS_PROPITEM_TXT_028385, 1 IDS_PROPITEM_TXT_028387 : 1 Eldin's Gift (15 Day)",0xffffffff
-TID_MMI_MAYACCESORY_PH_07,"1 IDS_PROPITEM_TXT_028385, 5 IDS_PROPITEM_TXT_028387 : 1 Extra Bag (15 days)",0xffffffff
-TID_MMI_MAYACCESORY_PH_08,"1 IDS_PROPITEM_TXT_028385, 5 IDS_PROPITEM_TXT_028387 : 1 Christmas Dinner Earrings Box",0xffffffff
-TID_MMI_MAYACCESORY_PH_09,"1 IDS_PROPITEM_TXT_028385, 5 IDS_PROPITEM_TXT_028387 : 1 Christmas Dinner Rings and Necklace Box",0xffffffff
-TID_MMI_MAYACCESORY_PH_10,"1 IDS_PROPITEM_TXT_028385, 5 IDS_PROPITEM_TXT_028387 : 1 Snobell's Earrings Box",0xffffffff
-TID_MMI_MAYACCESORY_PH_11,"1 IDS_PROPITEM_TXT_028385, 5 IDS_PROPITEM_TXT_028387 : 1 Snobell's Rings and Necklace Box",0xffffffff
-TID_MMI_MAYACCESORY_PH_12,"1 IDS_PROPITEM_TXT_028385, 10 IDS_PROPITEM_TXT_028387 : 1 VIP Premium Pass (30D)",0xffffffff
-TID_MMI_MAYACCESORY_PH_13,"1 IDS_PROPITEM_TXT_028385, 10 IDS_PROPITEM_TXT_028387 : 1 Scroll of Unbinding",0xffffffff
-TID_MMI_MAYACCESORY_PH_14,"1 IDS_PROPITEM_TXT_028385, 10 IDS_PROPITEM_TXT_028387 : 5 Scroll of Amplification Q (7 Days)",0xffffffff
-TID_MMI_MAYACCESORY_PH_15,"1 IDS_PROPITEM_TXT_028385, 10 IDS_PROPITEM_TXT_028387 : one of 1 Meteonyker Pet Box / 7 Bead Slot Key",0xffffffff
-TID_MMI_MAYACCESORY_PH_16,"1 IDS_PROPITEM_TXT_028385, 10 IDS_PROPITEM_TXT_028387 : 1 2021 Magestic Ice Earrings",0xffffffff
-TID_MMI_MAYACCESORY_PH_17,"1 IDS_PROPITEM_TXT_028385, 20 IDS_PROPITEM_TXT_028387 : 1 White Rudolf Necklace Box",0xffffffff
-TID_MMI_MAYACCESORY_PH_18,"1 IDS_PROPITEM_TXT_028385, 30 IDS_PROPITEM_TXT_028387 : 1 White Rudolf Earring Box",0xffffffff
-TID_MMI_MAYACCESORY_PH_19,"1 IDS_PROPITEM_TXT_028385, 30 IDS_PROPITEM_TXT_028387 : 1 White Rudolf Ring Box",0xffffffff
-TID_MMI_MAYACCESORY_PH_20,"1 IDS_PROPITEM_TXT_028385, 50 IDS_PROPITEM_TXT_028387 : 1 IDS_PROPITEM_TXT_028379",0xffffffff
-TID_MMI_MAYACCESORY_PH_21,"1 IDS_PROPITEM_TXT_028385, 50 IDS_PROPITEM_TXT_028387 : 1 IDS_PROPITEM_TXT_028383",0xffffffff
-TID_MMI_MAYACCESORY_PH_22,"1 IDS_PROPITEM_TXT_028385, 50 IDS_PROPITEM_TXT_028387 : 1 IDS_PROPITEM_TXT_028381",0xffffffff
-TID_MMI_MOONCAKE_EVENT_01,Choose the exchange you want from the list.,0xffffffff
-TID_MMI_MOONCAKE_EVENT_05,10 IDS_PROPITEM_TXT_025517 : 1 IDS_PROPITEM_TXT_025519,0xffffffff
-TID_MMI_MOONCAKE_EVENT_06,10 IDS_PROPITEM_TXT_025519 : 1 Uniform Box (M),0xffffffff
-TID_MMI_MOONCAKE_EVENT_07,10 IDS_PROPITEM_TXT_025519 : 1 Uniform Box (F),0xffffffff
-TID_MMI_MOONCAKE_EVENT_08,"5 IDS_PROPITEM_TXT_025517, 15 IDS_PROPITEM_TXT_025519 : 1 Space Samurai Cloak",0xffffffff
-TID_MMI_MOONCAKE_EVENT_09,"5 IDS_PROPITEM_TXT_025517, 25 IDS_PROPITEM_TXT_025519 : 1 Mocomochi",0xffffffff
-TID_MMI_NEWVVIP_02,4 VVIP Ticket : 1 IDS_PROPITEM_TXT_028099,0xffffffff
 TID_MMI_NEWVVIP_03,1 VVIP Ticket : 1 VVIP Box 2022 (12),0xffffffff
 TID_MMI_NEWVVIP_04,1 VVIP Ticket : 1 VVIP Box 2022 (13),0xffffffff
-TID_MMI_NEWVVIP_05,2 VVIP Ticket : 1 IDS_PROPITEM_TXT_028087,0xffffffff
-TID_MMI_NEWVVIP_06,2 VVIP Ticket : 1 IDS_PROPITEM_TXT_028097,0xffffffff
 TID_MMI_NEWYEAR2022_02,20 Fortune Pouch 2022 : 1 New Year Box 2022,0xffffffff
-TID_MMI_NEWYEAR2022_TW_1_02,"10 IDS_PROPITEM_TXT_027299, 10 IDS_PROPITEM_TXT_027301 : one of 1 New Year Box 2022 / 1 Happy New Year Firework Box (1 Day)",0xffffffff
 TID_MMI_NEWYEAR2022_TW_2_02,1 Happy New Year Card 2022 : 1 Refresher Hold (Event),0xffffffff
 TID_MMI_NEWYEAR2022_TW_2_03,1 Happy New Year Card 2022 : 1 Bull Hamstern,0xffffffff
 TID_MMI_NEWYEAR2022_TW_2_04,5 Happy New Year Card 2022 : 1 Scroll of Amplification ES (S),0xffffffff

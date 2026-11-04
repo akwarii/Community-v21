@@ -8045,25 +8045,6 @@ avail = [
 ]
 
 [[set_item]]
-id = 589
-name = "IDS_PROPITEMETC_INC_000584"  # Taiwan September Event
-elements = [
-	{ item = "II_SYS_SYS_DREAMWING_RING", part = "PARTS_RING1" },
-	{ item = "II_SYS_SYS_DREAMWING_RING", part = "PARTS_RING2" },
-	{ item = "II_SYS_SYS_DREAMWING_EARRING", part = "PARTS_EARRING1" },
-	{ item = "II_SYS_SYS_DREAMWING_EARRING", part = "PARTS_EARRING2" },
-	{ item = "II_SYS_SYS_DREAMWING_NECKLACE", part = "PARTS_NECKLACE1" },
-]
-avail = [
-	{ dst = "DST_HP_MAX_RATE", adj = 7, pieces = 5 },
-	{ dst = "DST_PARRY", adj = 3, pieces = 5 },
-	{ dst = "DST_MONSTER_DMG", adj = 3, pieces = 5 },
-	{ dst = "DST_REFLECT_DAMAGE", adj = 5, pieces = 5 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 5, pieces = 5 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 5, pieces = 5 },
-]
-
-[[set_item]]
 id = 590
 name = "IDS_PROPITEMETC_INC_000585"  # Taiwan October Event
 elements = [
@@ -8095,25 +8076,6 @@ avail = [
 	{ dst = "DST_BLOCK_RANGE", adj = 7, pieces = 4 },
 	{ dst = "DST_BLOCK_MELEE", adj = 7, pieces = 4 },
 	{ dst = "DST_EXPERIENCE", adj = 10, pieces = 4 },
-]
-
-[[set_item]]
-id = 592
-name = "IDS_PROPITEMETC_INC_000587"  # Taiwan November Event
-elements = [
-	{ item = "II_SYS_SYS_DREAMWING_RING_VER2", part = "PARTS_RING1" },
-	{ item = "II_SYS_SYS_DREAMWING_RING_VER2", part = "PARTS_RING2" },
-	{ item = "II_SYS_SYS_DREAMWING_EARRING_VER2", part = "PARTS_EARRING1" },
-	{ item = "II_SYS_SYS_DREAMWING_EARRING_VER2", part = "PARTS_EARRING2" },
-	{ item = "II_SYS_SYS_DREAMWING_NECKLACE_VER2", part = "PARTS_NECKLACE1" },
-]
-avail = [
-	{ dst = "DST_PARRY", adj = 10, pieces = 5 },
-	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 5 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 15, pieces = 5 },
-	{ dst = "DST_REFLECT_DAMAGE", adj = 15, pieces = 5 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 20, pieces = 5 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 20, pieces = 5 },
 ]
 
 [[set_item]]
@@ -8234,36 +8196,6 @@ avail = [
 	{ dst = "DST_ATKPOWER_RATE", adj = 8, pieces = 4 },
 	{ dst = "DST_CHR_CHANCECRITICAL", adj = 8, pieces = 4 },
 	{ dst = "DST_SPEED", adj = 8, pieces = 4 },
-]
-
-[[set_item]]
-id = 599
-name = "IDS_PROPITEMETC_INC_000594"
-elements = [
-	{ item = "II_ARM_M_MEMERALDCLOTH_TW", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_MEMERALDGLOVE_TW", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_MEMERALDSHOES_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_M_MEMERALDHAT_TW", part = "PARTS_HAT" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 5, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 5, pieces = 4 },
-]
-
-[[set_item]]
-id = 600
-name = "IDS_PROPITEMETC_INC_000595"
-elements = [
-	{ item = "II_ARM_F_FEMERALDCLOTH_TW", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_FEMERALDGLOVE_TW", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_FEMERALDSHOES_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_F_FEMERALDHAT_TW", part = "PARTS_HAT" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 4 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 5, pieces = 4 },
-	{ dst = "DST_SPEED", adj = 5, pieces = 4 },
 ]
 
 [[set_item]]
@@ -8488,42 +8420,6 @@ avail = [
 	{ dst = "DST_HP_MAX_RATE", adj = 5, pieces = 4 },
 	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 4 },
 	{ dst = "DST_PVP_DMG", adj = 10, pieces = 4 },
-]
-
-[[set_item]]
-id = 612
-name = "IDS_PROPITEMETC_INC_000607"  # IDS_PROPITEMETC_INC_000607
-elements = [
-	{ item = "II_ARM_M_CLO_HAT_PARTY_TW", part = "PARTS_HAT" },
-	{ item = "II_ARM_M_CHR_SUIT_PARTY_TW", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_CHR_GLOVES_PARTY_TW", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_CHR_SHOES_PARTY_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_M_CLO_MAS_PARTY_TW", part = "PARTS_MASK" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 2 },
-	{ dst = "DST_REFLECT_DAMAGE", adj = 10, pieces = 3 },
-	{ dst = "DST_PARRY", adj = 10, pieces = 4 },
-	{ dst = "DST_STAT_ALLUP", adj = 15, pieces = 5 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 15, pieces = 5 },
-]
-
-[[set_item]]
-id = 613
-name = "IDS_PROPITEMETC_INC_000608"  # IDS_PROPITEMETC_INC_000608
-elements = [
-	{ item = "II_ARM_F_CLO_HAT_PARTY_TW", part = "PARTS_HAT" },
-	{ item = "II_ARM_F_CHR_SUIT_PARTY_TW", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_CHR_GLOVES_PARTY_TW", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_CHR_SHOES_PARTY_TW", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_F_CLO_MAS_PARTY_TW", part = "PARTS_MASK" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 2 },
-	{ dst = "DST_REFLECT_DAMAGE", adj = 10, pieces = 3 },
-	{ dst = "DST_PARRY", adj = 10, pieces = 4 },
-	{ dst = "DST_STAT_ALLUP", adj = 15, pieces = 5 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 15, pieces = 5 },
 ]
 
 [[set_item]]
@@ -8943,42 +8839,6 @@ avail = [
 ]
 
 [[set_item]]
-id = 638
-name = "IDS_PROPITEMETC_INC_000633"  # IDS_PROPITEMETC_INC_000633
-elements = [
-	{ item = "II_ARM_M_CHR_SHARK_HAT_EHN", part = "PARTS_HAT" },
-	{ item = "II_ARM_M_CHR_SHARK_SUIT_EHN", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_CHR_SHARK_GLOVES_EHN", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_CHR_SHARK_SHOES_EHN", part = "PARTS_BOOTS" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 2 },
-	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 2 },
-	{ dst = "DST_BLOCK_MELEE", adj = 10, pieces = 3 },
-	{ dst = "DST_BLOCK_RANGE", adj = 10, pieces = 3 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 15, pieces = 4 },
-	{ dst = "DST_REFLECT_DAMAGE", adj = 10, pieces = 4 },
-]
-
-[[set_item]]
-id = 639
-name = "IDS_PROPITEMETC_INC_000634"  # IDS_PROPITEMETC_INC_000634
-elements = [
-	{ item = "II_ARM_F_CHR_SHARK_HAT_EHN", part = "PARTS_HAT" },
-	{ item = "II_ARM_F_CHR_SHARK_SUIT_EHN", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_CHR_SHARK_GLOVES_EHN", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_CHR_SHARK_SHOES_EHN", part = "PARTS_BOOTS" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 2 },
-	{ dst = "DST_ADJ_HITRATE", adj = 10, pieces = 2 },
-	{ dst = "DST_BLOCK_MELEE", adj = 10, pieces = 3 },
-	{ dst = "DST_BLOCK_RANGE", adj = 10, pieces = 3 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 15, pieces = 4 },
-	{ dst = "DST_REFLECT_DAMAGE", adj = 10, pieces = 4 },
-]
-
-[[set_item]]
 id = 640
 name = "IDS_PROPITEMETC_INC_000635"  # 2022 Black Rabbit Set(M)
 elements = [
@@ -9024,28 +8884,6 @@ avail = [
 	{ dst = "DST_PVP_DMG", adj = 2, pieces = 6 },
 	{ dst = "DST_SPELL_RATE", adj = 3, pieces = 6 },
 	{ dst = "DST_PVP_DMG_RATE", adj = 10, pieces = 6 },
-]
-
-[[set_item]]
-id = 642
-name = "IDS_PROPITEMETC_INC_000637"  # IDS_PROPITEMETC_INC_000637
-elements = [
-	{ item = "II_ARM_S_CLO_DEATHBRINGERCLOCK_VVIP", part = "PARTS_CLOAK" },
-]
-avail = [
-	{ dst = "DST_MONSTER_DMG", adj = 20, pieces = 1 },
-	{ dst = "DST_STAT_ALLUP", adj = 35, pieces = 1 },
-]
-
-[[set_item]]
-id = 643
-name = "IDS_PROPITEMETC_INC_000638"  # IDS_PROPITEMETC_INC_000638
-elements = [
-	{ item = "II_ARM_S_CLO_MAS_MSEAKINGCROWN_BLACK_VVIP", part = "PARTS_MASK" },
-	{ item = "II_ARM_S_CLO_MAS_FSEAKINGCROWN_BLACK_VVIP", part = "PARTS_MASK" },
-]
-avail = [
-	{ dst = "DST_STAT_ALLUP", adj = 15, pieces = 1 },
 ]
 
 [[set_item]]
@@ -9119,171 +8957,6 @@ avail = [
 ]
 
 [[set_item]]
-id = 648
-name = "IDS_PROPITEMETC_INC_000643"  # IDS_PROPITEMETC_INC_000643
-elements = [
-	{ item = "II_GEN_JEW_EAR_CARNATION_SHINE", part = "PARTS_EARRING1" },
-	{ item = "II_GEN_JEW_EAR_CARNATION_SHINE", part = "PARTS_EARRING2" },
-]
-avail = [
-	{ dst = "DST_STAT_ALLUP", adj = 15, pieces = 2 },
-	{ dst = "DST_PVP_DMG", adj = 20, pieces = 2 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 15, pieces = 2 },
-	{ dst = "DST_ATTACKSPEED", adj = 200, pieces = 2 },
-	{ dst = "DST_REFLECT_DAMAGE", adj = 40, pieces = 2 },
-]
-
-[[set_item]]
-id = 649
-name = "IDS_PROPITEMETC_INC_000644"  # IDS_PROPITEMETC_INC_000644
-elements = [
-	{ item = "II_GEN_JEW_RIN_GLADIATORHRING_PH", part = "PARTS_RING1" },
-	{ item = "II_GEN_JEW_RIN_GLADIATORHRING_PH", part = "PARTS_RING2" },
-	{ item = "II_GEN_JEW_EAR_GLADIATORHEARRING_PH", part = "PARTS_EARRING1" },
-	{ item = "II_GEN_JEW_EAR_GLADIATORHEARRING_PH", part = "PARTS_EARRING2" },
-	{ item = "II_GEN_JEW_NEC_GLADIATORHNECKLACE_PH", part = "PARTS_NECKLACE1" },
-]
-avail = [
-	{ dst = "DST_ADJDEF_RATE", adj = 15, pieces = 5 },
-	{ dst = "DST_BLOCK_RANGE", adj = 15, pieces = 5 },
-	{ dst = "DST_BLOCK_MELEE", adj = 15, pieces = 5 },
-	{ dst = "DST_REFLECT_DAMAGE", adj = 20, pieces = 5 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 30, pieces = 5 },
-	{ dst = "DST_PVP_DMG_RATE", adj = 5, pieces = 5 },
-]
-
-[[set_item]]
-id = 650
-name = "IDS_PROPITEMETC_INC_000645"  # IDS_PROPITEMETC_INC_000645
-elements = [
-	{ item = "II_ARM_M_CLO_HAT_SHADE_2022", part = "PARTS_HAT" },
-	{ item = "II_ARM_M_CHR_SUIT_SHADE_2022", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_CHR_GLOVES_SHADE_2022", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_CHR_SHOES_SHADE_2022", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_M_CLO_CLO_SHADE_2022", part = "PARTS_CLOAK" },
-	{ item = "II_ARM_M_CLO_MAS_SHADE_2022", part = "PARTS_MASK" },
-]
-avail = [
-	{ dst = "DST_ADJ_HITRATE", adj = 5, pieces = 4 },
-	{ dst = "DST_ATTACKSPEED", adj = 100, pieces = 4 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 4 },
-	{ dst = "DST_EXPERIENCE", adj = 10, pieces = 4 },
-	{ dst = "DST_MONSTER_DMG", adj = 10, pieces = 5 },
-	{ dst = "DST_ADJ_HITRATE", adj = 2, pieces = 6 },
-	{ dst = "DST_ATTACKSPEED", adj = 40, pieces = 6 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 2, pieces = 6 },
-	{ dst = "DST_EXPERIENCE", adj = 10, pieces = 6 },
-]
-
-[[set_item]]
-id = 651
-name = "IDS_PROPITEMETC_INC_000646"  # IDS_PROPITEMETC_INC_000646
-elements = [
-	{ item = "II_ARM_F_CLO_HAT_SHADE_2022", part = "PARTS_HAT" },
-	{ item = "II_ARM_F_CHR_SUIT_SHADE_2022", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_CHR_GLOVES_SHADE_2022", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_CHR_SHOES_SHADE_2022", part = "PARTS_BOOTS" },
-	{ item = "II_ARM_F_CLO_CLO_SHADE_2022", part = "PARTS_CLOAK" },
-	{ item = "II_ARM_F_CLO_MAS_SHADE_2022", part = "PARTS_MASK" },
-]
-avail = [
-	{ dst = "DST_ADJ_HITRATE", adj = 5, pieces = 4 },
-	{ dst = "DST_ATTACKSPEED", adj = 100, pieces = 4 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 4 },
-	{ dst = "DST_EXPERIENCE", adj = 10, pieces = 4 },
-	{ dst = "DST_MONSTER_DMG", adj = 10, pieces = 5 },
-	{ dst = "DST_ADJ_HITRATE", adj = 2, pieces = 6 },
-	{ dst = "DST_ATTACKSPEED", adj = 40, pieces = 6 },
-	{ dst = "DST_ATKPOWER_RATE", adj = 2, pieces = 6 },
-	{ dst = "DST_EXPERIENCE", adj = 10, pieces = 6 },
-]
-
-[[set_item]]
-id = 652
-name = "IDS_PROPITEMETC_INC_000647"  # IDS_PROPITEMETC_INC_000647
-elements = [
-	{ item = "II_GEN_JEW_RIN_ELITEMETEORING_PH", part = "PARTS_RING1" },
-	{ item = "II_GEN_JEW_RIN_ELITESHURBINRING_PH", part = "PARTS_RING2" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 2 },
-	{ dst = "DST_PVP_DMG", adj = 10, pieces = 2 },
-	{ dst = "DST_MONSTER_DMG", adj = 15, pieces = 2 },
-	{ dst = "DST_MELEE_STEALHP", adj = 5, pieces = 2 },
-]
-
-[[set_item]]
-id = 653
-name = "IDS_PROPITEMETC_INC_000648"  # IDS_PROPITEMETC_INC_000648
-elements = [
-	{ item = "II_GEN_JEW_EAR_SPEEDO_ELITE", part = "PARTS_EARRING1" },
-	{ item = "II_GEN_JEW_EAR_SPEEDO_ELITE", part = "PARTS_EARRING2" },
-]
-avail = [
-	{ dst = "DST_HP_MAX_RATE", adj = 10, pieces = 2 },
-	{ dst = "DST_SPEED", adj = 10, pieces = 2 },
-]
-
-[[set_item]]
-id = 654
-name = "IDS_PROPITEMETC_INC_000649"  # IDS_PROPITEMETC_INC_000649
-elements = [
-	{ item = "II_GEN_JEW_EAR_MIGHTEER_ELITE", part = "PARTS_EARRING1" },
-	{ item = "II_GEN_JEW_EAR_MIGHTEER_ELITE", part = "PARTS_EARRING2" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 2 },
-]
-
-[[set_item]]
-id = 655
-name = "IDS_PROPITEMETC_INC_000650"  # IDS_PROPITEMETC_INC_000650
-elements = [
-	{ item = "II_GEN_JEW_RIN_STRENTE_ELITE", part = "PARTS_RING1" },
-	{ item = "II_GEN_JEW_RIN_STRENTE_ELITE", part = "PARTS_RING2" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 2 },
-	{ dst = "DST_MELEE_STEALHP", adj = 5, pieces = 2 },
-]
-
-[[set_item]]
-id = 656
-name = "IDS_PROPITEMETC_INC_000651"  # IDS_PROPITEMETC_INC_000651
-elements = [
-	{ item = "II_GEN_JEW_RIN_INTIRET_ELITE", part = "PARTS_RING1" },
-	{ item = "II_GEN_JEW_RIN_INTIRET_ELITE", part = "PARTS_RING2" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 2 },
-	{ dst = "DST_SPELL_RATE", adj = 20, pieces = 2 },
-]
-
-[[set_item]]
-id = 657
-name = "IDS_PROPITEMETC_INC_000652"  # IDS_PROPITEMETC_INC_000652
-elements = [
-	{ item = "II_GEN_JEW_RIN_DEXION_ELITE", part = "PARTS_RING1" },
-	{ item = "II_GEN_JEW_RIN_DEXION_ELITE", part = "PARTS_RING2" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 10, pieces = 2 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 10, pieces = 2 },
-]
-
-[[set_item]]
-id = 658
-name = "IDS_PROPITEMETC_INC_000653"  # IDS_PROPITEMETC_INC_000653
-elements = [
-	{ item = "II_GEN_JEW_EAR_PENZERU_ELITE", part = "PARTS_EARRING1" },
-	{ item = "II_GEN_JEW_EAR_PENZERU_ELITE", part = "PARTS_EARRING2" },
-]
-avail = [
-	{ dst = "DST_HP_MAX_RATE", adj = 20, pieces = 2 },
-	{ dst = "DST_HP_RECOVERY", adj = 1000, pieces = 2 },
-]
-
-[[set_item]]
 id = 659
 name = "IDS_PROPITEMETC_INC_000654"  # Awoken Vagabond Warrior Set
 elements = [
@@ -9317,42 +8990,6 @@ avail = [
 	{ dst = "DST_CRITICAL_BONUS", adj = 10, pieces = 4 },
 	{ dst = "DST_PVP_DMG", adj = 5, pieces = 5 },
 	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 6 },
-]
-
-[[set_item]]
-id = 661
-name = "IDS_PROPITEMETC_INC_000656"  # IDS_PROPITEMETC_INC_000656
-elements = [
-	{ item = "II_ARM_M_CLO_HAT_JACKET_TW", part = "PARTS_HAT" },
-	{ item = "II_ARM_M_CHR_SUIT_JACKET_TW", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_M_CHR_GLOVES_JACKET_TW", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_M_CHR_SHOES_JACKET_TW", part = "PARTS_BOOTS" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 2 },
-	{ dst = "DST_HP_MAX_RATE", adj = 5, pieces = 2 },
-	{ dst = "DST_MP_MAX_RATE", adj = 5, pieces = 2 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 5, pieces = 2 },
-	{ dst = "DST_PVP_DMG", adj = 10, pieces = 3 },
-	{ dst = "DST_EXPERIENCE", adj = 20, pieces = 4 },
-]
-
-[[set_item]]
-id = 662
-name = "IDS_PROPITEMETC_INC_000657"  # IDS_PROPITEMETC_INC_000657
-elements = [
-	{ item = "II_ARM_F_CLO_HAT_JACKET_TW", part = "PARTS_HAT" },
-	{ item = "II_ARM_F_CHR_SUIT_JACKET_TW", part = "PARTS_CLOTH" },
-	{ item = "II_ARM_F_CHR_GLOVES_JACKET_TW", part = "PARTS_GLOVE" },
-	{ item = "II_ARM_F_CHR_SHOES_JACKET_TW", part = "PARTS_BOOTS" },
-]
-avail = [
-	{ dst = "DST_ATKPOWER_RATE", adj = 5, pieces = 2 },
-	{ dst = "DST_HP_MAX_RATE", adj = 5, pieces = 2 },
-	{ dst = "DST_MP_MAX_RATE", adj = 5, pieces = 2 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 5, pieces = 2 },
-	{ dst = "DST_PVP_DMG", adj = 10, pieces = 3 },
-	{ dst = "DST_EXPERIENCE", adj = 20, pieces = 4 },
 ]
 
 [[set_item]]
@@ -9457,23 +9094,6 @@ avail = [
 	{ dst = "DST_MONSTER_DMG", adj = 8, pieces = 4 },
 	{ dst = "DST_STAT_ALLUP", adj = 20, pieces = 4 },
 	{ dst = "DST_ATKPOWER", adj = 200, pieces = 4 },
-]
-
-[[set_item]]
-id = 677
-name = "IDS_PROPITEMETC_INC_000672"  # IDS_PROPITEMETC_INC_000672
-elements = [
-	{ item = "II_GEN_JEW_RIN_SUMMER_EVENT_RING", part = "PARTS_RING1" },
-	{ item = "II_GEN_JEW_RIN_SUMMER_EVENT_RING", part = "PARTS_RING2" },
-	{ item = "II_GEN_JEW_EAR_SUMMER_EVENT_EARRING", part = "PARTS_EARRING1" },
-	{ item = "II_GEN_JEW_EAR_SUMMER_EVENT_EARRING", part = "PARTS_EARRING2" },
-	{ item = "II_GEN_JEW_NEC_SUMMER_EVENT_NECKLACE", part = "PARTS_NECKLACE1" },
-]
-avail = [
-	{ dst = "DST_STAT_ALLUP", adj = 50, pieces = 5 },
-	{ dst = "DST_CRITICAL_BONUS", adj = 30, pieces = 5 },
-	{ dst = "DST_SPELL_RATE", adj = 30, pieces = 5 },
-	{ dst = "DST_CHR_CHANCECRITICAL", adj = 20, pieces = 5 },
 ]
 
 [[set_item]]
