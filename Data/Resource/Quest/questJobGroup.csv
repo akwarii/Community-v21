@@ -1,4 +1,4 @@
-﻿// Jobs of questJob.csv that many quests share (a quest row can name a group instead of one job).
+// Jobs of questJob.csv that many quests share (a quest row can name a group instead of one job).
 group,job
 ALL,JOB_VAGRANT
 ALL,JOB_MERCENARY

@@ -1,4 +1,4 @@
-﻿// The NPCs of a quest: character = who gives it (SetCharacter; character_lang: only for that language), begin_* = where the giver is (SetBeginCondCharacter), end_character/end_* = who completes it and where (* = the giver of the quest), dialog_* = the NPC to talk to, patrol_* = the zone to patrol. One row per quest.
+// The NPCs of a quest: character = who gives it (SetCharacter; character_lang: only for that language), begin_* = where the giver is (SetBeginCondCharacter), end_character/end_* = who completes it and where (* = the giver of the quest), dialog_* = the NPC to talk to, patrol_* = the zone to patrol. One row per quest.
 quest,character,character_lang,begin_world,begin_x,begin_z,end_character,end_world,end_x,end_z,end_text,dialog_char,dialog_add,patrol_world,patrol_left,patrol_top,patrol_right,patrol_bottom,patrol_destination,patrol_x,patrol_z,patrol_text
 QUEST_CHANGEJOB1,,,,,,MaFl_Valin,,,,,,,,,,,,,,,
 QUEST_CHANGEJOB3,,,,,,MaFl_Rooney,,,,,,,,,,,,,,,

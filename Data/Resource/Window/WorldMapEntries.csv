@@ -1,4 +1,4 @@
-﻿// Map window combo box entries (world map window): categories, maps and NPC places. One row per entry, in file order.
+// Map window combo box entries (world map window): categories, maps and NPC places. One row per entry, in file order.
 // id, category: MCC_MAP_CATEGORY / MCC_MAP_NAME / MCC_NPC_NAME; title: a text id (Text/<language>/propMapComboBoxData.csv);
 // picture_file: map picture; left..bottom: real position rectangle; monster_file: map monster list; location_id: CONT_*;
 // npc_x, npc_y: NPC position (empty = none); parent_id: the entry it belongs to (empty = none)

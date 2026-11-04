@@ -1,4 +1,4 @@
-﻿// Centre of each school event map. school 0 or beyond the last school = the default position.
+// Centre of each school event map. school 0 or beyond the last school = the default position.
 school,x,y,z,note
 1,1133.4,99.9,1422.0,satelite 1 map center coordinates
 2,1379,99.0,1450.1,satelite 2 map center coordinates

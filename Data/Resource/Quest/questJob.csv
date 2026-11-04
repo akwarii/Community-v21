@@ -1,4 +1,4 @@
-﻿// Jobs that may take the quest (SetBeginCondJob), in this order. `job` is a job or a group of questJobGroup.csv.
+// Jobs that may take the quest (SetBeginCondJob), in this order. `job` is a job or a group of questJobGroup.csv.
 quest,job
 QUEST_CHANGEJOB1,JOB_VAGRANT
 QUEST_CHANGEJOB3,JOB_VAGRANT

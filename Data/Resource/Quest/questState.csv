@@ -1,4 +1,4 @@
-﻿// Quest log text of each quest state (SetDesc of the propQuest scripts; SetCond/SetStatus were read and dropped by the old loader): quest, state 0..15, text id.
+// Quest log text of each quest state (SetDesc of the propQuest scripts; SetCond/SetStatus were read and dropped by the old loader): quest, state 0..15, text id.
 quest,state,desc
 QUEST_CHANGEJOB1,0,IDS_PROPQUEST_INC_000006
 QUEST_CHANGEJOB1,1,IDS_PROPQUEST_INC_000009

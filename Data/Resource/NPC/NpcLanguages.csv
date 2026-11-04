@@ -1,4 +1,4 @@
-﻿// Languages the output flag of an NPC applies to (SetLang: lang, sub_lang); see output in character.csv
+// Languages the output flag of an NPC applies to (SetLang: lang, sub_lang); see output in character.csv
 npc,lang
 MaFl_Iblis01,LANG_USA
 MaFl_Iblis01,LANG_GER

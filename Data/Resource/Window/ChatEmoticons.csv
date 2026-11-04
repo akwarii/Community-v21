@@ -1,4 +1,4 @@
-﻿// Emoticon chat commands: the index of the emoticon and the text id of its command word (Text/<language>/).
+// Emoticon chat commands: the index of the emoticon and the text id of its command word (Text/<language>/).
 index,command
 0,IDS_TEXTEMOTION_TXT_000000
 1,IDS_TEXTEMOTION_TXT_000001

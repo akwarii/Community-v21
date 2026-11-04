@@ -1,4 +1,4 @@
-﻿// Dialog lines of the quests (the SetDialog calls of the propQuest scripts): quest, slot (QSAY_*) and the text id of the line (Text/<language>/).
+// Dialog lines of the quests (the SetDialog calls of the propQuest scripts): quest, slot (QSAY_*) and the text id of the line (Text/<language>/).
 quest,slot,text
 QUEST_MASDU1,0,IDS_PROPQUEST_INC_000427
 QUEST_MASDU1,1,IDS_PROPQUEST_INC_000428

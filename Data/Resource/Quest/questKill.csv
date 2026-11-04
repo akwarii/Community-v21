@@ -1,4 +1,4 @@
-﻿// Monsters to kill (SetEndCondKillNPC): slot 0..1, mover, count; the goal_* columns are the destination shown in the quest window.
+// Monsters to kill (SetEndCondKillNPC): slot 0..1, mover, count; the goal_* columns are the destination shown in the quest window.
 quest,slot,mover,count,goal_x,goal_z,goal_text
 QUEST_HEROJES_TRN1,0,MI_REN,1,8779,2170,1
 QUEST_HEROJES_TRN2,0,MI_TOMBSTONEBEARER2,10,9053,4167,1

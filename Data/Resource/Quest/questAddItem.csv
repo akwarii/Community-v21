@@ -1,4 +1,4 @@
-﻿// Items given when the quest starts (SetBeginSetAddItem): slot 0..3.
+// Items given when the quest starts (SetBeginSetAddItem): slot 0..3.
 quest,slot,item,count
 QUEST_SECDEAL,0,II_SYS_SYS_QUE_PRFMISS,1
 QUEST_HEROFORCEM_TRN2,0,II_SYS_SYS_QUE_LOVELETTER01,1

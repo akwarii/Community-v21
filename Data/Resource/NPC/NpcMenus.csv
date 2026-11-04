@@ -1,4 +1,4 @@
-﻿// Menus of an NPC. lang empty: every language; lang set: only when it is the main language (AddMenuLang). world, x, z set: the menu teleports there.
+// Menus of an NPC. lang empty: every language; lang set: only when it is the main language (AddMenuLang). world, x, z set: the menu teleports there.
 // The beauty shop menus are left out for the TWN and HK languages
 npc,menu,lang,world,x,z
 MaFl_Mikyel,MMI_DIALOG,,,,

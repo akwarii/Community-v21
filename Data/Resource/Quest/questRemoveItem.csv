@@ -1,4 +1,4 @@
-﻿// Items taken when the quest is completed (SetEndRemoveItem): slot 0..7.
+// Items taken when the quest is completed (SetEndRemoveItem): slot 0..7.
 quest,slot,item,count
 QUEST_CHANGEJOB1,0,II_WEA_SWO_SWORDBRAVERY,-1
 QUEST_1,0,II_SYS_SYS_QUE_SBURUDENGTOOTH,-1

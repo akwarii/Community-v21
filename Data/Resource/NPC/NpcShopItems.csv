@@ -1,4 +1,4 @@
-﻿// Items an NPC sells: random items of an item kind and a level range. lang empty: every language
+// Items an NPC sells: random items of an item kind and a level range. lang empty: every language
 npc,lang,slot,kind3,job,unique_min,unique_max,total
 MaFl_Boboku,,0,IK3_SWD,1,15,27,50
 MaFl_Boboku,,0,IK3_AXE,1,15,27,50

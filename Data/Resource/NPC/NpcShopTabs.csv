@@ -1,4 +1,4 @@
-﻿// Names of the shop tabs of an NPC. lang empty: every language
+// Names of the shop tabs of an NPC. lang empty: every language
 npc,lang,slot,name
 MaFl_Boboku,,0,IDS_CHARACTER_INC_000022
 MaFl_Boboku,,1,IDS_CHARACTER_INC_000023

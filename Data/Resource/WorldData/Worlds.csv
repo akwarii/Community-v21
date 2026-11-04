@@ -1,4 +1,4 @@
-﻿// Worlds: id, folder under World/ and the text id of the name shown to players.
+// Worlds: id, folder under World/ and the text id of the name shown to players.
 world,folder,title
 WI_WORLD_TEST,WdTest,IDS_WORLD_INC_000000
 WI_WORLD_MADRIGAL,WdMadrigal,IDS_WORLD_INC_000001

@@ -1,4 +1,4 @@
-﻿// Items of the Flyff piece coupon window: the item paid out and the coupon it costs. Index is the id the client sends.
+// Items of the Flyff piece coupon window: the item paid out and the coupon it costs. Index is the id the client sends.
 index,item,count,coupon,coupon_count,lockdown,name
 1,II_WEA_SWO_SUHO,1,II_GEN_GEM_GEM_FLYFFCOUPON_FLY,30,0,Guardian's Sword
 2,II_WEA_SWT_SUHO,1,II_GEN_GEM_GEM_FLYFFCOUPON_FLY,30,0,Guardian's Greatsword

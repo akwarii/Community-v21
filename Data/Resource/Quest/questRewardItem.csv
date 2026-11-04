@@ -1,4 +1,4 @@
-﻿// Items given when the quest is completed (SetEndRewardItem / WithAbilityOption): sex, type (0 = job, 1 = item), job_or_item, item, count, ability (option), flag (binding).
+// Items given when the quest is completed (SetEndRewardItem / WithAbilityOption): sex, type (0 = job, 1 = item), job_or_item, item, count, ability (option), flag (binding).
 quest,sex,type,job_or_item,item,count,ability,flag
 QUEST_CHANGEJOB1,-1,0,-1,II_WEA_SWO_SWORDBRAVERY,1,,
 QUEST_CHANGEJOB3,-1,0,-1,II_WEA_CHE_DEVOTION,1,,

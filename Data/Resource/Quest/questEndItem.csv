@@ -1,4 +1,4 @@
-﻿// Items needed to complete the quest (SetEndCondItem); goal_x/goal_z/goal_text/own_monster (optional) give the quest window its destination.
+// Items needed to complete the quest (SetEndCondItem); goal_x/goal_z/goal_text/own_monster (optional) give the quest window its destination.
 quest,sex,type,job_or_item,item,count,goal_x,goal_z,goal_text
 QUEST_CHANGEJOB1,-1,0,-1,II_SYS_SYS_QUE_BLADEBRAVERY,1,,,
 QUEST_CHANGEJOB3,-1,0,-1,II_SYS_SYS_QUE_LUXOSSTONE,10,,,

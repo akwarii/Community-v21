@@ -1,4 +1,4 @@
-﻿// Quests that must be done (type 0 = in progress, 1 = completed) before this one starts (SetBeginCondPreviousQuest), at most 6 per quest.
+// Quests that must be done (type 0 = in progress, 1 = completed) before this one starts (SetBeginCondPreviousQuest), at most 6 per quest.
 quest,type,previous
 QUEST_9,1,QUEST_8
 QUEST_28,1,QUEST_27

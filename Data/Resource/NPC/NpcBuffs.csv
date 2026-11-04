@@ -1,4 +1,4 @@
-﻿// Buff skills an NPC casts on players
+// Buff skills an NPC casts on players
 npc,skill,level,min_player_level,max_player_level,time
 MaFl_Helper,SI_GEN_EVE_QUICKSTEP,2,1,30,3600000
 MaFl_Helper,SI_GEN_EVE_HASTE,2,1,30,3600000

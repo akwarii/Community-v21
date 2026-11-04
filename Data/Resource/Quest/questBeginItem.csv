@@ -1,4 +1,4 @@
-﻿// Items the player must have to start the quest (SetBeginCondItem): sex (-1 = any), type (0 = job, 1 = item), job_or_item, item, count.
+// Items the player must have to start the quest (SetBeginCondItem): sex (-1 = any), type (0 = job, 1 = item), job_or_item, item, count.
 quest,sex,type,job_or_item,item,count
 QUEST_VOCACR_TRN2,-1,0,-1,II_SYS_SYS_QUE_NTSKILL,1
 QUEST_HEROJES_TRN3,-1,1,-1,II_SYS_SYS_QUE_HEROMARK,1
