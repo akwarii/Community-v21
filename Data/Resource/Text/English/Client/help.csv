@@ -624,7 +624,7 @@ IDS_CLIENT_HELP_INC_000651,The Auto Guide automatically shows the information yo
 IDS_CLIENT_HELP_INC_000652,Show
 IDS_CLIENT_HELP_INC_000653,"""You can decide whether the Auto Guide is shown or hidden when creating a character, or choose among 'Use all functions', 'Use some functions' and 'Do not use' in Start - Settings - Options."""
 IDS_CLIENT_HELP_INC_000654,Hide
-IDS_CLIENT_HELP_INC_000655,"""To hide the Auto Guide, right-click Infopang and select Hide, or choose 'Use some functions' or 'Do not use' in Start - Settings - Options."""
+IDS_CLIENT_HELP_INC_000655,"""To hide the Auto Guide, right-click Pang and select Hide, or choose 'Use some functions' or 'Do not use' in Start - Settings - Options."""
 IDS_CLIENT_HELP_INC_000656,Combat Between Users
 IDS_CLIENT_HELP_INC_000657,A battle between player characters.
 IDS_CLIENT_HELP_INC_000658,PvP

@@ -24,6 +24,7 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ### Text & translation
 - 5,778 catalog texts that nothing names any more (texts of removed windows, items and quests, the old patch client) were removed;
   the world region tables are kept whole, because their texts are named by world files that may not be downloaded.
+- The guide character is called Pang everywhere (three guide and help texts still said "Infopang").
 
 ### Build & tooling
 - **Breaking:** the old content editors (Beast, Cola, Daisy, Miranda, SfxEditor in `Source/ToolSource`) are removed; use ATools
