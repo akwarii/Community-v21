@@ -9,6 +9,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** the help tips, FAQ, tutorial pages and instant help are `Window/{Tips,Faq,Tutorial,InstantHelp}.csv` (text ids)
+  instead of `*.inc`; the tutorial no longer adds an empty page after the last one.
 - **Breaking:** the 42 plain window info texts (refine, piercing, Rainbow Race, secret room, lord, pet windows ...) are
   `Window/Info/<Name>.txt`, UTF-8 without BOM, instead of `Client/<Name>.inc`; `ServerTransferInfo.txt` joined them (was CP949).
 - **Breaking:** `Client/` (window info texts, help, guide, tutorial) is merged into `Window/`; the sound list is `Audio/sound.inc`,

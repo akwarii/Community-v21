@@ -3,6 +3,7 @@
 #include "party.h"
 
 #include "WndManager.h"
+#include "FLTable.h"
 
 #include "WndChatFilter.h"
 
@@ -345,13 +346,11 @@ void CWndChat::OnInitialUpdate()
 
 	if( g_Option.m_nInstantHelp )
 	{
-		CScript	s;
-		s.Load( MakePath( DIR_CLIENT, "InstantHelp.inc" ) );
-		s.GetToken();
-		while( s.tok != FINISHED )
+		FLTable kTable;
+		if( kTable.Load( MakePath( DIR_CLIENT, _T( "InstantHelp.csv" ) ), { { "text", FLColumn::STRING, FLColumn::REQUIRED } } ) )
 		{
-			m_strArray.Add( s.Token );
-			s.GetToken();
+			for( const FLRow& kRow : kTable )
+				m_strArray.Add( kRow.Text( "text" ).c_str() );
 		}
 	}
 	//m_strArray.

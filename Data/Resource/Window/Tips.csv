@@ -1,7 +1,5 @@
-﻿//Never use EditPlus when editing this file
-//It conflicts with the Unicode parts.
-//Please use Notepad.
-
+// Tips of the help window (APP_HELPER_TIP), in order: text ids of the catalog.
+text
 IDS_CLIENT_TIP_INC_000000
 IDS_CLIENT_TIP_INC_000001
 IDS_CLIENT_TIP_INC_000002
@@ -17,5 +15,3 @@ IDS_CLIENT_TIP_INC_000011
 IDS_CLIENT_TIP_INC_000012
 IDS_CLIENT_TIP_INC_000013
 IDS_CLIENT_TIP_INC_000014
-
-//Text length limit--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------

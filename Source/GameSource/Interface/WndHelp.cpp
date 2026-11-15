@@ -1,5 +1,6 @@
 #include "StdAfx.h"
 #include "WndHelp.h"
+#include "FLTable.h"
 
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
 /////////////////////////////////////////////////////////////////////////////////////////////////////////
@@ -191,7 +192,7 @@ void CWndHelpFAQ::OnInitialUpdate()
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CRect rect( 210, 0, 300, 100 );
 
-	LoadFAQ( MakePath( DIR_CLIENT,  _T( "Faq.inc" ) ) );
+	LoadFAQ( MakePath( DIR_CLIENT, _T( "Faq.csv" ) ) );
 
 
 
@@ -252,25 +253,15 @@ void CWndHelpFAQ::OnLButtonDown(UINT nFlags, CPoint point)
 }
 BOOL CWndHelpFAQ::LoadFAQ( LPCTSTR lpszFileName )
 {
-	CScript s;
-	if( s.Load( lpszFileName ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "question", FLColumn::STRING, FLColumn::REQUIRED }, { "answer", FLColumn::STRING, FLColumn::REQUIRED } } ) == false )
 		return FALSE;
-	CString strKeyword;
-	s.GetToken();	// keyword
-	while( s.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
-		strKeyword	= s.token;
-		s.GetToken();	// {
-		s.GetToken();	//
-		CString string = "    " + s.Token;
-		m_mapFAQ.SetAt( strKeyword, string );
+		const CString strKeyword = kRow.Text( "question" ).c_str();
+		m_mapFAQ.SetAt( strKeyword, CString( "    " ) + kRow.Text( "answer" ).c_str() );
 		CWndListBox* pWndListBox	= (CWndListBox*)GetDlgItem( WIDC_LIST1 );
-		CString strFAQ;
-		strFAQ = "Q.";
-		strFAQ	+= strKeyword;
-		pWndListBox->AddString( strFAQ );
-		s.GetToken();	// }
-		s.GetToken();
+		pWndListBox->AddString( "Q." + strKeyword );
 	}
 	return TRUE;
 }
@@ -436,16 +427,11 @@ void CWndHelpTip::OnInitialUpdate()
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT );
 	pWndText->AddWndStyle( WBS_NOFRAME );
 	pWndText->AddWndStyle( WBS_NODRAWFRAME );
-	CScript s;
-	if( s.Load( MakePath( DIR_CLIENT, _T("tip.inc" ) ) ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( MakePath( DIR_CLIENT, _T( "Tips.csv" ) ), { { "text", FLColumn::STRING, FLColumn::REQUIRED } } ) == false || kTable.Size() == 0 )
 		return;
-	s.GetToken();
-	while( s.tok != FINISHED )
-	{
-		CString string = "    " + s.Token;
-		m_aString.Add( string );
-		s.GetToken();
-	}
+	for( const FLRow& kRow : kTable )
+		m_aString.Add( CString( "    " ) + kRow.Text( "text" ).c_str() );
 	m_nPosString = 0;
 	pWndText->SetString( m_aString.GetAt( 0 ), m_dwColor );
 }

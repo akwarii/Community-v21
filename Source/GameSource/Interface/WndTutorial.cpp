@@ -1,6 +1,7 @@
 
 #include "StdAfx.h"
 #include "WndTutorial.h"
+#include "FLTable.h"
 
 //sun: 12, Tutorial improvements
 /****************************************************
@@ -37,7 +38,7 @@ void CWndTutorial::OnInitialUpdate()
 
 	DWORD dwRight = m_rectClient.Width() * 50 / 100;
 
-	LoadTutorial( MakePath( DIR_CLIENT,  _T( "tutorial.inc" ) ) );
+	LoadTutorial( MakePath( DIR_CLIENT, _T( "Tutorial.csv" ) ) );
 
 	// Part that moves the window to the center.
 	MoveParentCenter();
@@ -98,27 +99,19 @@ BOOL CWndTutorial::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 BOOL CWndTutorial::LoadTutorial(LPCTSTR lpszFileName)
 {
 
-	CScript			s;
 	int				nIndex = 0;
-	CString			strKeyword;
 	TUTORIAL_STRING temp;
 
-	if( s.Load( lpszFileName ) == FALSE )
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "title", FLColumn::STRING, FLColumn::REQUIRED }, { "content", FLColumn::STRING, FLColumn::REQUIRED } } ) == false )
 		return FALSE;
-	s.tok = 0;
 	m_mapTutorial.clear();
 
-	//	Title (string)
-	//	Content (string)
-	while( s.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
-		s.GetToken();	// {
-		s.GetToken();	//
-		temp.strTitle		= s.token;
-		s.GetToken();
-		temp.strContents	= s.token;
+		temp.strTitle		= kRow.Text( "title" ).c_str();
+		temp.strContents	= kRow.Text( "content" ).c_str();
 		m_mapTutorial.insert(std::map<int, TUTORIAL_STRING>::value_type(nIndex, temp));
-		s.GetToken();	// }
 
 		// Add only up to the completed level
 		if(g_Option.m_nTutorialLv >= nIndex + 1)
