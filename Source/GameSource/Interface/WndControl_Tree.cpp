@@ -1,5 +1,6 @@
 
 #include "StdAfx.h"
+#include "FLTable.h"
 #include "WndControl_Tree.h"
 
 #define TREEELEM_DEFAULT_COLOR		D3DCOLOR_ARGB( 255, 64, 64, 64 )
@@ -115,18 +116,30 @@ BOOL CWndTreeCtrl::Create(DWORD dwTextStyle,const RECT& rect,CWndBase* pParentWn
 //---------------------------------------------------------------------------------------------
 void CWndTreeCtrl::LoadTreeScript( LPCTSTR lpFileName )
 {
-	CScript script;
+	// a table of level,keyword rows in tree order (Window/HelpTree.csv): level 0 is a top entry, level n+1 a child of the
+	// last entry of level n
+	FLTable kTable;
+	if( kTable.Load( lpFileName, { { "level", FLColumn::INT, FLColumn::REQUIRED }, { "keyword", FLColumn::STRING, FLColumn::REQUIRED } } ) == false )
+		FLERROR_ASSERT_LOG_RETURN_VOID( FALSE, _T("[Window Tree Control] Failed to load - [ %s ]"), lpFileName );
 
-	if( FALSE == script.Load( lpFileName ) )
-		FLERROR_ASSERT_LOG_RETURN_VOID( FALSE, _T("[Window Tree Control] Failed to load script - [ %s ]"), lpFileName );
-
-	do
+	std::vector< CPtrArray* > vecParents( 1, &m_treeElem.m_ptrArray );
+	for( const FLRow& kRow : kTable )
 	{
-
-		InterpriteScript( script, m_treeElem.m_ptrArray );
-		script.GetToken(); // keyword
-
-	}while( script.tok != FINISHED );
+		const int nLevel = kRow.Int( "level" );
+		if( nLevel < 0 || nLevel >= static_cast< int >( vecParents.size() ) )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %d: level %d has no parent ]" ), lpFileName, static_cast< int >( kRow.Index() ) + 1, nLevel );
+			continue;
+		}
+		vecParents.resize( nLevel + 1 );
+		LPTREEELEM lpTreeElem = new TREEELEM;
+		lpTreeElem->m_strKeyword	= kRow.Text( "keyword" ).c_str();
+		lpTreeElem->m_bOpen			= FALSE;
+		lpTreeElem->m_dwColor		= m_dwColor;
+		lpTreeElem->m_dwData		= 0;
+		vecParents.back()->Add( lpTreeElem );
+		vecParents.push_back( &lpTreeElem->m_ptrArray );
+	}
 }
 
 

@@ -11,7 +11,7 @@ The working branch is `main`. `CHANGELOG.md` is the high-level record of what ch
 - `Data/Resource`: all game data, one folder per feature: `Define/` (the define headers + `DefineList.txt`), `Settings/` (`Combat.toml`, `GameConstants.toml`, `ClientOptionsDefault.ini`),
   `Character/` (jobs, motions, titles, PK, `Exp/`), `NPC/` (the NPC tables `Npcs.csv` + `Npc*.csv`, the dialog script), `Pet/`, `Mover/` (monsters, AI, ctrl objects),
   `Item/` (+ `Collecting/`, `Costume/`, `Ultimate/`, `FlyffPiece/`), `DropItem/`, `Skill/`, `Quest/`, `Event/`, `Guild/`, `Lord/`, `Couple/`, `Minigame/`,
-  `World/`, `Model/`, `Window/` (resdata, tooltips, help and guide `*.inc`, the tips/FAQ/tutorial tables (`DIR_CLIENT`); `Info/`: the plain window info texts, UTF-8 `.txt` read with `CScanner::LoadUtf8Text`), `Language/`, `Shader/`, `Lua/` (+`Func/`),
+  `World/`, `Model/`, `Window/` (resdata, tooltips, `Guide.inc`, the help/tips/FAQ/tutorial tables (`DIR_CLIENT`); `Info/`: the plain window info texts, UTF-8 `.txt` read with `CScanner::LoadUtf8Text`), `Language/`, `Shader/`, `Lua/` (+`Func/`),
   `Text/<language>/` (the text catalog), `Audio/` (the music and sound lists); `Assets/` holds the git-ignored downloaded asset folders (`Model`, `Icon`, `Item`, `Theme`, `World` binaries...; `Common/path.h` `DIR_*`), `migrate-assets.ps1` moves an old flat download there. `Data/Program` holds the
   server binaries and all seven server ini files.
 - `scripts/dev` (PowerShell: smoke test, client driver, error comparison; `parity/`: the before/after dump tools for data migrations), `scripts/data` (Python: move-data, translate, checks).

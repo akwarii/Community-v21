@@ -9,6 +9,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** the help texts and the help tree are `Window/Help.csv` (keyword,text: one row per paragraph) and
+  `Window/HelpTree.csv` (level,keyword) instead of `help.inc` / `treeHelp.inc`.
 - **Breaking:** the help tips, FAQ, tutorial pages and instant help are `Window/{Tips,Faq,Tutorial,InstantHelp}.csv` (text ids)
   instead of `*.inc`; the tutorial no longer adds an empty page after the last one.
 - **Breaking:** the 42 plain window info texts (refine, piercing, Rainbow Race, secret room, lord, pet windows ...) are

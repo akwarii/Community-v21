@@ -1117,26 +1117,28 @@ BOOL CProject::LoadGuideMaxSeq()
 #ifdef __CLIENT
 BOOL CProject::LoadHelp( LPCTSTR lpszFileName )
 {
-	CScript s;
-	if( s.Load( lpszFileName ) == FALSE )
+	// Window/Help.csv: one row per paragraph, the rows of a keyword id together; its paragraphs are joined with blank lines.
+	// The map is keyed by the keyword TEXT: a later keyword with the same text replaces an earlier one.
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "keyword", FLColumn::STRING, FLColumn::REQUIRED }, { "text", FLColumn::STRING, FLColumn::REQUIRED } } ) == false )
 		return FALSE;
-	CString strKeyword;
-	s.GetToken();
-	while( s.tok != FINISHED )
+	std::string strId;
+	CString strKeyword, string;
+	for( const FLRow& kRow : kTable )
 	{
-		strKeyword	= s.token;
-		s.GetToken();	// {
-		s.GetToken();
-		CString string = "   ";
-		while( *s.token != '}' )
+		if( kRow.String( "keyword" ) != strId )
 		{
-			string		+= s.Token;
-			string		+= "\n\n   ";
-			s.GetToken();
+			if( strId.empty() == false )
+				m_mapHelp.SetAt( strKeyword, string );
+			strId		= kRow.String( "keyword" );
+			strKeyword	= kRow.Text( "keyword" ).c_str();
+			string		= "   ";
 		}
-		m_mapHelp.SetAt( strKeyword, string );
-		s.GetToken();
+		string += kRow.Text( "text" ).c_str();
+		string += "\n\n   ";
 	}
+	if( strId.empty() == false )
+		m_mapHelp.SetAt( strKeyword, string );
 	return TRUE;
 }
 CString CProject::GetHelp( LPCTSTR lpStr )

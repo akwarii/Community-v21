@@ -40,7 +40,7 @@ void CWndHelp::OnInitialUpdate()
 	CWndTreeCtrl* pWndTreeCtrl = (CWndTreeCtrl*)GetDlgItem( WIDC_TREE1 );
 	CWndText* pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	pWndText->AddWndStyle( WBS_VSCROLL );
-	pWndTreeCtrl->LoadTreeScript( MakePath( DIR_CLIENT,  _T( "treeHelp.inc" ) ) );
+	pWndTreeCtrl->LoadTreeScript( MakePath( DIR_CLIENT, _T( "HelpTree.csv" ) ) );
 	CRect rect( 210, 0, 300, 100 );
 	MoveParentCenter();
 }
@@ -360,7 +360,7 @@ void CWndHelp::OnInitialUpdate()
 	CRect rect = GetClientRect();
 	m_wndViewCtrl.Create(WBS_CHILD,CRect(40,60,210,rect.bottom-55),this,1005,m_pSprPack,-1);//m_pSprPack,16);
 	m_wndViewCtrl.SetFont(&g_pMainFrame->m_fontStatus);
-	m_wndViewCtrl.LoadTreeScript( MakePath( DIR_CLIENT, _T( "treeHelp.inc" ) ) );
+	m_wndViewCtrl.LoadTreeScript( MakePath( DIR_CLIENT, _T( "HelpTree.csv" ) ) );
 	rect = GetClientRect();
 	rect.top = rect.bottom - 63;
 	m_wndButton.MoveRectCenter(rect);
