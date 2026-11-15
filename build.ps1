@@ -143,6 +143,9 @@ $extras = @(
     @{ From = 'Bins\ServerBins\Win32\Release\WorldDialog.dll'; To = @($program) },
     @{ From = 'ThirdParty\BugTrap\libs\BugTrap.dll';           To = @($program, $client) },
     @{ From = 'ThirdParty\miles\mss32.dll';                     To = @($client) },
+    # Miles loads its codec plugins from the exe folder: without them no background music plays
+    @{ From = 'ThirdParty\miles\mssogg.asi';                    To = @($client) },
+    @{ From = 'ThirdParty\miles\mssmp3.asi';                    To = @($client) },
     @{ From = 'Source\GameSource\Neuz\NeuzD.dll';               To = @($client) }
 )
 foreach ($e in $extras) {

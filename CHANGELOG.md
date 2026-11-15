@@ -27,6 +27,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `ItemData/Upgrade/` (refine groups and levels, piercing, random options and their stat values, combination), each row naming its module.
 
 ### Content
+- Background music plays again: Miles loads its OGG/MP3 plugins from the client folder, where they never were;
+  `mssogg.asi`/`mssmp3.asi` moved from `Data/Resource` to `ThirdParty/miles` and `build.ps1` copies them next to `Neuz.exe`.
+  (The asset move had also left the music list without its folder in the loader that v21 compiles; fixed.)
 - Card combination works again for its one card, `II_GEN_MAT_ELE_LIGHTING3`: the old Lua named it without quotes, so the item id was 0
   and nothing ever matched.
 - `textClient.csv`: the colour column is optional (empty = white); the 68 plain strings moved to their own tables.

@@ -505,7 +505,7 @@ BOOL CMusicMng::LoadScript( LPCTSTR lpszFileName )
 	do
 	{
 		script.GetToken(); // fileName
-		FLStrcpy( music.szMusicFileName, _countof( music.szMusicFileName ), script.token );
+		FLStrcpy( music.szMusicFileName, _countof( music.szMusicFileName ), MakePath( DIR_MUSIC, script.token ) );	// Audio/default.bgm names files of Assets\Music
 		m_aMusic.SetAt( id, &music );
 		id = script.GetNumber();
 	} while( script.tok != FINISHED );

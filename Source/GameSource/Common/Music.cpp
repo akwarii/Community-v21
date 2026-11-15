@@ -1438,7 +1438,7 @@ BOOL CMusicMng::LoadScript( LPCTSTR lpszFileName )
 	do
 	{
 		script.GetToken(); // fileName
-		_tcscpy( music.szMusicFileName, MakePath( DIR_MUSIC, script.token ) );	// the list names files of Assets\Music
+		_tcscpy( music.szMusicFileName, script.token );
 		m_aMusic.SetAtGrow( id, &music );
 		id = script.GetNumber();
 	} while( script.tok != FINISHED );
