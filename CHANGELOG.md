@@ -27,6 +27,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - The guide character is called Pang everywhere (three guide and help texts still said "Infopang").
 
 ### Build & tooling
+- **Breaking:** the downloaded asset folders (Icon, Item, Model, Music, SFX, Skill, Sound, Theme, Weather, World) live in
+  `Data/Resource/Assets/`; everything else in `Data/Resource` is tracked data. Run `migrate-assets.ps1` once on an existing
+  download. The music list moved to `Audio/default.bgm` and names bare file names.
 - `scripts/dev/parity/`: the before/after dump tools that prove a data migration changes nothing (hook header, run scripts,
   `compare_dumps.py`, Lua call reader), with the steps in its README.
 - **Breaking:** the old content editors (Beast, Cola, Daisy, Miranda, SfxEditor in `Source/ToolSource`) are removed; use ATools

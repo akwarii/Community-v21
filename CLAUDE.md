@@ -12,7 +12,7 @@ The working branch is `main`. `CHANGELOG.md` is the high-level record of what ch
   `Character/` (jobs, motions, titles, PK, `Exp/`), `NPC/` (the NPC tables `Npcs.csv` + `Npc*.csv`, the dialog script), `Pet/`, `Mover/` (monsters, AI, ctrl objects),
   `ItemData/` (+ `Collecting/`, `Costume/`, `Ultimate/`, `FlyffPiece/`), `DropItem/`, `SkillData/`, `Quest/`, `Event/`, `Guild/`, `Lord/`, `Couple/`, `Minigame/`,
   `WorldData/`, `ModelData/`, `Window/` (resdata, tooltips, window texts), `Language/`, `Shader/`, `Lua/` (+`Func/`), `Client/` (window texts and help structure *.inc),
-  `Text/<language>/` (the text catalog); asset folders (`Model`, `Icon`, `Item`, `Theme`, `World` binaries...) are git-ignored downloads. `Data/Program` holds the
+  `Text/<language>/` (the text catalog), `Audio/` (the music list); `Assets/` holds the git-ignored downloaded asset folders (`Model`, `Icon`, `Item`, `Theme`, `World` binaries...; `Common/path.h` `DIR_*`), `migrate-assets.ps1` moves an old flat download there. `Data/Program` holds the
   server binaries and all seven server ini files.
 - `scripts/dev` (PowerShell: smoke test, client driver, error comparison; `parity/`: the before/after dump tools for data migrations), `scripts/data` (Python: move-data, translate, checks).
 - Root scripts: `build.ps1` (builds everything and copies the binaries), `setup-server.ps1` (database/logins/start),
@@ -39,7 +39,7 @@ session. See the `verify-change` skill. A green build proves little for data; a 
 - Small, sectioned or per-language data (settings, schedules, named sets, records with lists) is TOML, read by `FLToml` (`Common/FLToml.h`, toml++ in `ThirdParty/tomlplusplus`, snake_case keys, UTF-8): typed accessors with defaults, `Need()` for required keys, `ReportUnused()` flags typo keys, errors are logged as `[ TOML file line N section.key: message ]`. A TOML table is sorted by key: where the file order matters use an array of tables (`[[aggro]]`). Examples: `Settings/{Combat,GameConstants}.toml`, `Character/Pk.toml`, `ItemData/Refine.toml`, `Minigame/RainbowRace.toml`, `ConsignmentMarket/Settings.toml`, `ItemData/FlyffPiece/DailyPayment.toml`, `Event/Events.toml`, `ItemData/{ItemSets,NpcExchanges}.toml`, `Minigame/*.toml`. CSV stays for big uniform tables (`PROPOSAL_SCRIPTS.md` section 9).
 - A language without its own `Language/<name>_<LANG>.txt` (or `Letters_<LANG>.toml`, the allowed name and shop title characters) falls back to the English file (`GetLangFileName`); `FLYFF_LANGUAGE`/`FLYFF_CODEPAGE` env vars select another language when there is no config.ini (tests).
 - Data tables are loaded by name: move or rename them with the `move-resources` skill (`scripts/data/move-data.py`), grep the old stem, then run `check-resources.ps1`.
-- The v21 client runs the new UI (`CT_NEWUI_19 = CS_VER2`): `Data/Resource/Theme/English` must be the new-UI theme (`scripts/dev/build-english-theme.ps1`);
+- The v21 client runs the new UI (`CT_NEWUI_19 = CS_VER2`): `Data/Resource/Assets/Theme/English` must be the new-UI theme (`scripts/dev/build-english-theme.ps1`);
   the old light English theme gives white-on-white text. Asset folders are git-ignored downloads.
 - Texts live in the CSV catalog `Data/Resource/Text/<language>/*.csv` (`key,text`, UTF-8, listed in `index.csv`; English is the base, another language
   only overrides). `FLTextCatalog` loads it into `CScript::m_mapString`; there is no `PreLoadText.txt` or `.strings` table for those texts any more

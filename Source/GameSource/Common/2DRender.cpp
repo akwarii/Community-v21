@@ -1937,7 +1937,7 @@ BOOL CTexturePack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileName
 			}
 			else
 			{
-				LoadTextureFromRes( pd3dDevice, strFileName,
+				LoadTextureFromRes( pd3dDevice, MakePath( DIR_ASSETS, strFileName ),	// the atlas names the texture from the asset root ("Theme\\Default\\x.tga")
 					D3DX_DEFAULT, D3DX_DEFAULT, D3DX_DEFAULT, 0, D3DFMT_UNKNOWN, //D3DFMT_A4R4G4B4,
 					D3DPOOL_MANAGED, D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR,
 					D3DX_FILTER_TRIANGLE|D3DX_FILTER_MIRROR, d3dKeyColor, &imageInfo, NULL, &m_pTexture );

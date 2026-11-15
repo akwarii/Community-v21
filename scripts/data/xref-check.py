@@ -121,7 +121,7 @@ def check_npc(src, value):
 # --- what is referenced ----------------------------------------------------------------------------------------
 data_files = [f for f in glob.glob(os.path.join(res, '**', '*.*'), recursive=True)
               if f.lower().endswith(('.csv', '.toml', '.lua'))
-              and not rel(f).startswith(('Text/', 'Model/', 'World/', 'Theme/', 'SFX/'))]
+              and not rel(f).startswith(('Text/', 'Assets/'))]
 for f in sorted(data_files):
     name = rel(f)
     if f.endswith('.csv'):

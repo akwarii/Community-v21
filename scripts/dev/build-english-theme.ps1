@@ -1,6 +1,6 @@
 <#
 .SYNOPSIS
-    Builds Data\Resource\Theme\English from the FlyffPC5 Korean theme (the new "NEWUI_19" art the v21 code expects).
+    Builds Data\Resource\Assets\Theme\English from the FlyffPC5 Korean theme (the new "NEWUI_19" art the v21 code expects).
 
 .DESCRIPTION
     The v21 client runs with CT_NEWUI_19 = CS_VER2 (FLContentSwitch.cpp): dark windows with WHITE text and the new inventory
@@ -24,7 +24,7 @@ param([string]$Source = 'C:\Users\gaelh\Downloads\FlyffPCSource\FlyffPC5\Resourc
       [string]$Base = (Join-Path $PSScriptRoot '..\..\..\AssetSources\Theme-English-base'))
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
-$theme = Join-Path $root 'Data\Resource\Theme'
+$theme = Join-Path $root 'Data\Resource\Assets\Theme'
 $en = Join-Path $theme 'English'
 $skip = 'Daisy_Log.txt', 'ResData.txt.txt'   # editor leftovers of the Korean package, not theme files
 

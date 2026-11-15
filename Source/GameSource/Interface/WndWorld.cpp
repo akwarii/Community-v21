@@ -3536,12 +3536,12 @@ void CWndWorld::OnInitialUpdate()
 	}
 #endif
 
-	m_texMsgIcon.LoadScript( m_pApp->m_pd3dDevice, "icon\\icon_IconMessenger.inc" );
+	m_texMsgIcon.LoadScript( m_pApp->m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_IconMessenger.inc" ) ) );
 
-	m_texAttrIcon.LoadScript( m_pApp->m_pd3dDevice, "icon\\Icon_MonElemantkind.inc" );
+	m_texAttrIcon.LoadScript( m_pApp->m_pd3dDevice, MakePath( DIR_ICON, _T( "Icon_MonElemantkind.inc" ) ) );
 
 //sun: 11, Messenger window improvements
-	m_texPlayerDataIcon.LoadScript( m_pApp->m_pd3dDevice, "icon\\icon_PlayerData.inc" );
+	m_texPlayerDataIcon.LoadScript( m_pApp->m_pd3dDevice, MakePath( DIR_ICON, _T( "icon_PlayerData.inc" ) ) );
 	for( int j = 0 ; j < SM_MAX ; ++j )
 	{
 		if( j != SM_RESIST_ATTACK_LEFT && j != SM_RESIST_ATTACK_RIGHT && j != SM_RESIST_DEFENSE )

@@ -14492,7 +14492,7 @@ void CWndPostReceive::OnInitialUpdate()
 
 	m_Texture[0].LoadTexture(g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(), "WndPostTable.tga" ), 0xffff00ff );
 	m_Texture[1].LoadTexture(g_Neuz.m_pd3dDevice, MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),"WndNotUse.tga" ), 0xffff00ff );
-	m_Texture[2].LoadTexture(g_Neuz.m_pd3dDevice, MakePath( "item\\", "itm_GolGolSeed.dds" ), 0xffff00ff );
+	m_Texture[2].LoadTexture(g_Neuz.m_pd3dDevice, MakePath( DIR_ITEM, "itm_GolGolSeed.dds" ), 0xffff00ff );
 
 }
 // Calling this function for the first time opens the window.
@@ -27775,7 +27775,7 @@ void CRenderStatDice::Init( )
 		CString strTexture;
 
 		strTexture.Format( "WndStatDiceRoulette_%.2d.tga", i );
-		BOOL bResult = m_StatDiceTexture[i].LoadTexture( g_Neuz.GetDevice(), MakePath( "Theme\\Default\\", strTexture ), dwTextureKeyColor, TRUE );
+		BOOL bResult = m_StatDiceTexture[i].LoadTexture( g_Neuz.GetDevice(), MakePath( "Assets\\Theme\\Default\\", strTexture ), dwTextureKeyColor, TRUE );
 		FLASSERT(bResult);
 	}
 

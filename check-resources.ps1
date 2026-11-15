@@ -58,7 +58,7 @@ $allow = @(
 $dataExt = 'txt|script|csv|strings|lua|ini|toml|inc|fx|vsh|bgm|des'
 $assetExt = 'bmp|tga|dds|jpg|png|o3d|ani|chr|sfx|wav|ogg|mp3|lnd|wld|rgn|dyo'
 # folders that are downloads (git-excluded): a missing file there is an asset gap, not a broken reference
-$assetDirs = @('Icon', 'Item', 'Model', 'Music', 'SFX', 'Skill', 'Sound', 'Theme', 'Weather', 'World')   # Client\ is tracked data
+$assetDirs = @('Assets')   # Data\Resource\Assets holds the downloaded asset folders
 # DIR_* resource folders, as Common\path.h defines them
 $dirs = @{}
 foreach ($m in [regex]::Matches([System.IO.File]::ReadAllText((Join-Path $Root 'Source\GameSource\Common\path.h')), '#define\s+(DIR_\w+)\s+_T\(\s*"([^"]*)"\s*\)')) {

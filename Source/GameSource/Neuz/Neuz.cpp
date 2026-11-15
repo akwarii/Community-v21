@@ -1862,7 +1862,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 
 	SetMouseCursor( CUR_DELAY );
 
-	g_MusicMng.LoadScript( MakePath( DIR_MUSIC, _T( "default.bgm" ) ) );
+	g_MusicMng.LoadScript( MakePath( DIR_AUDIO, _T( "default.bgm" ) ) );
 	g_SoundMng.LoadScript( MakePath( DIR_CLIENT, _T( "sound.inc" ) ) );
 
 #ifndef _DEBUG

@@ -17,20 +17,10 @@
 /[Cc]lient/
 [Oo]utput/
 [Dd]ata/ResClient/
-# Asset folders of Data/Resource are downloads (FlyffPC5 / English release packages) and are not tracked; their atlas
-# files (*.inc next to the images) belong to the art set. Tracked data in them: the music list Music/default.bgm.
-# Data/Resource/Client (window texts and help structure, translated here) is tracked.
-/Data/Resource/Icon/
-/Data/Resource/Item/
-/Data/Resource/Model/
-/Data/Resource/Music/*
-!/Data/Resource/Music/default.bgm
-/Data/Resource/SFX/
-/Data/Resource/Skill/
-/Data/Resource/Sound/
-/Data/Resource/Theme/
-/Data/Resource/Weather/
-[Dd]ata/Resource/World/**
+# The asset folders (Icon, Item, Model, Music, SFX, Skill, Sound, Theme, Weather, World) are downloads (FlyffPC5 / English
+# release packages) in Data/Resource/Assets and are not tracked; their atlas files (*.inc next to the images) belong to the
+# art set. Everything else in Data/Resource is tracked data. migrate-assets.ps1 moves an old flat download into Assets.
+/Data/Resource/Assets/
 [Dd]ata/*.exe
 [Dd]ata/*.dll
 [Dd]ata/Program/*.exe

@@ -1,7 +1,7 @@
 """List IDS_* names that are referenced in the data / source but defined in no .strings file.
 
 usage: py -3 -I scripts/data/ids-check.py [--world]
-  --world  instead check the ids a world's .rgn/.wld/.dyo file refers to (Data/Resource/World/*)
+  --world  instead check the ids a world's .rgn/.wld/.dyo file refers to (Data/Resource/Assets/World/*)
 Run with -I (isolated) and never pipe a heredoc into python on this machine (it hangs): use files.
 """
 import collections
@@ -49,7 +49,7 @@ print(len(defined), 'ids defined')
 if '--world' in sys.argv:
     rx16 = re.compile(rb'I\x00D\x00S\x00_\x00(?:[A-Za-z0-9_]\x00)+')
     rx8 = re.compile(rb'IDS_[A-Za-z0-9_]+')
-    for d in sorted(glob.glob(res + '/World/*')):
+    for d in sorted(glob.glob(res + '/Assets/World/*')):
         if not os.path.isdir(d) or d.endswith('-bkp'):
             continue
         refs = set()
