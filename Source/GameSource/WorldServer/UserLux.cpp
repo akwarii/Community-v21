@@ -120,7 +120,7 @@ int		FLWSUser::OnActCollecting( void )
 				FLERROR_LOG( PROGRAM_NAME, _T( "%s has dwSourceMaterial of -1" ), pTarget->GetName() );
 
 			FLOAT fResRatio = (float)pTarget->m_nResource / pTarget->GetProp()->dwMaterialAmount;		// How many percent remain ...
-			FLOAT fScale = pTarget->m_pModel->m_pModelElem->m_fScale;		// The scale value from mdlDyna is 100%
+			FLOAT fScale = pTarget->m_pModel->m_pModelElem->m_fScale;		// The scale value from Models.csv is 100%
 			if( fResRatio > 1.0f )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "%f %d %d" ), fResRatio, pTarget->m_nResource, (int)pTarget->GetProp()->dwMaterialAmount );

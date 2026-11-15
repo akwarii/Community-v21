@@ -519,9 +519,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif // __WORLDSERVER
 
 
-	const std::vector< std::string > vecModels = kProject.Strings( "models" );
-	for( size_t i = 0; i < vecModels.size(); ++i )
-		m_modelMng.LoadScript( vecModels[ i ].c_str() );
+	m_modelMng.LoadScript( kProject.String( "models" ).c_str(), kProject.String( "model_motions" ).c_str() );
 	g_WorldMng.LoadScript( kProject.String( "worlds" ).c_str() );
 	{
 		const std::string strTerrain = kProject.String( "terrain" );

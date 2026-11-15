@@ -23,7 +23,7 @@ Run from the repo root. Stop old processes first: `Get-Process Neuz,'?. *' -EA 0
    Any new message needs an explanation before committing.
 5. **Client session** when the client shows the result (UI text, models, shaders, quests, dialogs): see the `drive-client` skill.
    Compare the client log the same way: `compare-errors.ps1 Client\Log\Neuz_A.log Client\Log\Neuz_B.log -ClientLog`.
-   Expected leftovers: missing icons listed in `MISSING_ASSETS.md`, `char\char_Rhine.tga`, `mdlObj/mdlDyna objtype=3 index=1000`.
+   Expected leftovers: missing icons listed in `MISSING_ASSETS.md`, `char\char_Rhine.tga`, `Models.csv objtype=3 index=1000`.
    A full rebuild after mass changes may fail with `C1090`/`C1041` PDB errors: delete the ignored `Output\Win32`, then `build.ps1 -MaxCpu 4`.
 6. **Commit** only verified work; the message states what changed and why, and what was not verified.
 

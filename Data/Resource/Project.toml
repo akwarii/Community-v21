@@ -3,7 +3,8 @@
 # skill levels, characters, experience tables, help (client). Only the paths below are read from here; the other tables
 # are named in the loaders themselves.
 
-models = ["Model/mdlObj.script", "Model/mdlDyna.script"]
+models = "Model/Models.csv"
+model_motions = "Model/ModelMotions.csv"
 worlds = "World/Worlds.csv"
 terrain = "Model/Terrains.csv"
 movers = "Mover/propMover.csv"

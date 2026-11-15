@@ -13283,7 +13283,7 @@ void CDPClient::OnSetScale( OBJID objid, CAr & ar )
 	CMover* pMover	= prj.GetMover( objid );
 	if( TRUE == IsValidObj( pMover ) )
 	{
-		FLOAT fScale = pMover->m_pModel->m_pModelElem->m_fScale;		// The scale value in mdlDyna was 100%
+		FLOAT fScale = pMover->m_pModel->m_pModelElem->m_fScale;		// The scale value in Models.csv was 100%
 		fScale *= fScalePerscale;										// Shrinks.
 		pMover->m_fDestScale = fScale;
 		pMover->m_fDestScaleSlerp = 1.0f;

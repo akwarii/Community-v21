@@ -2465,7 +2465,7 @@ void CWndBuffPetStatus::OnInitialUpdate()
 //
 //	//CModelObject has no event coordinates but CObject3D does?
 //
-//	// When the scale is adjusted in Model/mdlDyna.script it is corrected accordingly; I wrote it but I don't get how it works. Maybe get it exactly right later?
+//	// When the scale is adjusted in Model/Models.csv it is corrected accordingly; I wrote it but I don't get how it works. Maybe get it exactly right later?
 ////	float fModelScale = pModel->m_pModelElem->m_fScale;
 ////	if( fModelScale < 1.0f && fModelScale > 0.001f )
 ////		vecPos *= ( fModelScale - fModelScale * (0.5f + ( 1.0f - fModelScale ) * 0.01f ) );	//the larger the scale change,

@@ -72,7 +72,7 @@ public:
 	CModel* LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, int nType, int nIndex, BOOL bParts = FALSE );
 	CModel* LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, TCHAR* lpszFileName, LPMODELELEM lpModelElem, int nType, BOOL bParts = FALSE ); //int nModelType, LPCTSTR lpszTexture = NULL );
 
-	BOOL LoadScript( LPCTSTR lpszFileName );
+	BOOL LoadScript( LPCTSTR lpszFileName, LPCTSTR lpszMotionFileName );	// Model/Models.csv, Model/ModelMotions.csv
 
 	// dx initialization related
 	HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );

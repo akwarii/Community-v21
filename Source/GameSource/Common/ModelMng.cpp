@@ -1,5 +1,6 @@
 #include "StdAfx.h"
 #include "ModelMng.h"
+#include "FLTable.h"
 #include "SeasonEffect.h"
 
 
@@ -204,7 +205,7 @@ CModel* CModelMng::LoadModel( LPDIRECT3DDEVICE9 pd3dDevice, int nType, int nInde
 	LPMODELELEM lpModelElem = GetModelElem( nType, nIndex );
 	if( lpModelElem == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "No info in mdlObj/mdlDyna for objtype=%d index=%d bpart=%d." ), nType, nIndex, bParts );
+		FLERROR_LOG( PROGRAM_NAME, _T( "No info in Models.csv for objtype=%d index=%d bpart=%d." ), nType, nIndex, bParts );
 		return NULL;
 	}
 
@@ -355,162 +356,90 @@ HRESULT CModelMng::DeleteDeviceObjects()
 	m_mapFileToMesh.clear();
 	return hr;
 }
-BOOL CModelMng::LoadScript( LPCTSTR lpszFileName )
+BOOL CModelMng::LoadScript( LPCTSTR lpszFileName, LPCTSTR lpszMotionFileName )
 {
-	CScript script;
-	if( script.Load( lpszFileName, FALSE ) == FALSE )
+	// Model/ModelMotions.csv: the motions of a model (type, index), read first
+	FLTable kMotions;
+	if( kMotions.Load( lpszMotionFileName, { { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "OT_" }, { "index", FLColumn::SYMBOL },
+		{ "motion", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "id", FLColumn::SYMBOL } } ) == false )
+		return FALSE;
+	std::map< std::pair< int, int >, std::vector< std::pair< int, std::string > > > mapMotions;
+	for( const FLRow& kRow : kMotions )
+		mapMotions[ std::make_pair( kRow.Symbol( "type" ), kRow.Symbol( "index" ) ) ].push_back( std::make_pair( kRow.Symbol( "id" ), kRow.String( "motion" ) ) );
+
+	// Model/Models.csv: one row per model
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "OT_" }, { "group", FLColumn::STRING, FLColumn::NOT_REQUIRED },
+		{ "name", FLColumn::STRING }, { "index", FLColumn::SYMBOL }, { "model_type", FLColumn::SYMBOL, FLColumn::REQUIRED, "MODELTYPE_" },
+		{ "part", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "fly", FLColumn::INT }, { "distant", FLColumn::SYMBOL }, { "pick", FLColumn::INT },
+		{ "scale", FLColumn::FLOAT }, { "trans", FLColumn::INT }, { "shadow", FLColumn::INT }, { "texture_ex", FLColumn::SYMBOL },
+		{ "render_flag", FLColumn::INT } } ) == false )
 		return FALSE;
 
-	CIndexArray< tagMODELELEM >* apModelElem;
-	TCHAR szObject[48];
-	TCHAR szMotion[48];
-	UINT iType, iObject, iMotion;
 	MODELELEM modelElem;
-	script.GetToken(); // subject or FINISHED
-	while( script.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
-		iType = script.GetNumber();
-
-		apModelElem = &m_aaModelElem[ iType ];
-		script.GetToken(); // {
-		script.GetToken(); // object name or }
-		int nBrace = 1;
-		// From here, per-object units: obj, ctrl, item, sfx, mover
-		while( nBrace )
+		const int iType = kRow.Symbol( "type" );
+		const int iObject = kRow.Symbol( "index" );
+		if( iType < 0 || iType >= MAX_OBJTYPE )
 		{
-			ZeroMemory( &modelElem, sizeof( modelElem ) );
-			if( *script.token == '}' )
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %d: type %d is out of range ]" ), lpszFileName, static_cast< int >( kRow.Index() ) + 1, iType );
+			continue;
+		}
+		if( iObject == 0 )
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %d: index 0 (%s) ]" ), lpszFileName, static_cast< int >( kRow.Index() ) + 1, kRow.String( "name" ).c_str() );
+		CIndexArray< tagMODELELEM >* apModelElem = &m_aaModelElem[ iType ];
+
+		ZeroMemory( &modelElem, sizeof( modelElem ) );
+		modelElem.m_dwType		= iType;
+		modelElem.m_dwIndex		= iObject;
+		modelElem.setName( kRow.String( "name" ).c_str() );
+		modelElem.m_dwModelType	= kRow.Symbol( "model_type" );
+		FLStrcpy( modelElem.m_szPart, _countof( modelElem.m_szPart ), kRow.String( "part" ).c_str() );
+		modelElem.m_bFly		= kRow.Int( "fly" );
+		modelElem.m_dwDistant	= kRow.Symbol( "distant" );
+		modelElem.m_bPick		= kRow.Int( "pick" );
+		modelElem.m_fScale		= kRow.Float( "scale" );
+		modelElem.m_bTrans		= kRow.Int( "trans" );
+		modelElem.m_bShadow		= kRow.Int( "shadow" );
+		modelElem.m_bReserved	= 0;
+		modelElem.m_nTextureEx	= kRow.Symbol( "texture_ex" );
+		modelElem.m_bRenderFlag	= kRow.Int( "render_flag" );
+
+		std::map< std::pair< int, int >, std::vector< std::pair< int, std::string > > >::const_iterator itMotions = mapMotions.find( std::make_pair( iType, iObject ) );
+		if( itMotions != mapMotions.end() )
+		{
+			int nMax = 0;
+			for( size_t k = 0; k < itMotions->second.size(); ++k )
+				nMax = max( nMax, itMotions->second[ k ].first );
+			nMax++;
+			modelElem.m_apszMotion = new TCHAR[ nMax * 32 ];
+			modelElem.m_nMax = nMax;
+			ZeroMemory( modelElem.m_apszMotion, sizeof( TCHAR ) * nMax * 32 );
+			for( size_t k = 0; k < itMotions->second.size(); ++k )
 			{
-				nBrace--;
-				if( nBrace > 0 )
-				{
-					script.GetToken(); // object name or }
-					continue;
-				}
-				if( nBrace == 0 )
-					continue;
+				if( itMotions->second[ k ].second.empty() )
+					continue;	// an empty motion list: the slot stays empty
+				TCHAR* lpszMotion = modelElem.GetMotion( itMotions->second[ k ].first );
+				if( lpszMotion[ 0 ] )
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ %s: %s duplicate motion id %d ]" ), lpszMotionFileName, modelElem.getName(), itMotions->second[ k ].first );
+				FLStrcpy( lpszMotion, 32, itMotions->second[ k ].second.c_str() );
 			}
-		#ifdef _DEBUG
-			if( _countof(szObject) <= strlen(script.token) + 1 )
-				FLERROR_LOG( PROGRAM_NAME, _T( "String %s is too long. %d" ), lpszFileName, strlen(script.token) );
-		#endif
-
-			FLStrcpy( szObject, _countof( szObject ), script.token ); // folder or object name
-
-			script.SetMark();
-			// Script mistake detection routine needed. - xuzhu -
-			script.GetToken(); // {
-			if( *script.token == '{' )
-			{
-				nBrace++;
-				script.GetToken(); // object name or }
-			#ifdef _DEBUG
-				if( _countof(szObject) <= strlen(script.token) + 1 )
-					FLERROR_LOG( PROGRAM_NAME, _T( "String %s is too long. %d" ), lpszFileName, strlen(script.token) );
-			#endif
-
-				FLStrcpy( szObject, _countof( szObject ), script.token ); // folder or object name
-				continue;
-			}
-			else
-				script.GoMark();
-			iObject = script.GetNumber();
-			if( iObject == 0 )
-			{
-				CString str;
-				str.Format( "CModelMng::LoadScript(%d) Motion ID specified as 0 : %s, %s", script.GetLineNum(), szObject, script.token );
-				AfxMessageBox( str );
-			}
-			modelElem.m_dwType = iType;
-			modelElem.m_dwIndex = iObject;
-		#ifdef _DEBUG
-			if( maxFileNameLength <= strlen(szObject) + 1 )
-				FLERROR_LOG( PROGRAM_NAME, _T( "String %s is too long. %d" ), lpszFileName, strlen(szObject) );
-		#endif
-			modelElem.setName( szObject );
-			modelElem.m_dwModelType = script.GetNumber();
-			script.GetToken();
-		#ifdef _DEBUG
-			if( maxFileNameLength <= strlen(script.token) + 1 )
-				FLERROR_LOG( PROGRAM_NAME, _T( "String %s is too long. %d" ), lpszFileName, strlen(script.token) );
-		#endif
-			FLStrcpy( modelElem.m_szPart, _countof( modelElem.m_szPart ), script.Token );
-			modelElem.m_bFly = script.GetNumber();
-			modelElem.m_dwDistant = script.GetNumber();
-			modelElem.m_bPick = script.GetNumber();
-			modelElem.m_fScale = script.GetFloat();
-			modelElem.m_bTrans = script.GetNumber();
-			modelElem.m_bShadow = script.GetNumber();
-			modelElem.m_bReserved = 0;
-			modelElem.m_nTextureEx = script.GetNumber();
-			modelElem.m_bRenderFlag = script.GetNumber();
-
-			script.GetToken(); // object name or { or }
-			// From here, animation
-			if( *script.token == '{' )
-			{
-				script.SetMark();
-				script.GetToken(); // motion name or }
-				int nMax = 0;
-				// Motion list count
-				while( *script.token != '}' )
-				{
-					if( _countof(szMotion) <= strlen(script.token) + 1 )
-						FLERROR_LOG( PROGRAM_NAME, _T( "String %s is too long. %d" ), lpszFileName, strlen(script.token) );
-					FLStrcpy( szMotion, _countof( szMotion ), script.token );
-					iMotion = script.GetNumber();
-					if( (int)( iMotion ) > nMax )
-						nMax = iMotion;
-					script.GetToken(); // motion name or }
-				}
-				nMax++;
-				script.GoMark();
-				// Set the actual motion list
-				script.GetToken(); // motion name or }
-				modelElem.m_apszMotion = new TCHAR[ nMax * 32 ];
-				modelElem.m_nMax = nMax;
-				ZeroMemory( modelElem.m_apszMotion, sizeof( TCHAR ) * nMax * 32 );
-				while( *script.token != '}' )
-				{
-					if( _countof(szMotion) <= strlen(script.token) + 1 )
-						FLERROR_LOG( PROGRAM_NAME, _T( "String %s is too long. %d" ), lpszFileName, strlen(script.token) );
-					FLStrcpy( szMotion, _countof( szMotion ), script.token );
-					iMotion = script.GetNumber();
-					TCHAR* lpszMotion = modelElem.GetMotion( iMotion );
-					if( lpszMotion[0] )
-					{
-						CString str;
-						str.Format( "CModelMng::LoadScript(%d) %s duplicate motion ID : %s", script.GetLineNum(), lpszFileName, lpszMotion );
-						AfxMessageBox( str );
-					}
-					FLStrcpy( lpszMotion, 32, szMotion );
-					script.GetToken(); // motion name or }
-				}
-				script.GetToken(); // object name or }
-			}
-			if( apModelElem->GetAt( iObject ) )
-			{
-				CString str;
-				str.Format( "CModelMng::LoadScript(%d) %s duplicate ID : type = %d, idx = %d, name = %s", script.GetLineNum(), lpszFileName, iType, iObject, modelElem.getName() );
-				AfxMessageBox( str );
-			}
-
-//////////////////////////////////////////////////////////
-
-//////////////////////////////////////////////////////////
+		}
+		if( apModelElem->GetAt( iObject ) )
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %d: duplicate type %d index %d (%s) ]" ), lpszFileName, static_cast< int >( kRow.Index() ) + 1, iType, iObject, kRow.String( "name" ).c_str() );
 
 #ifdef __WORLDSERVER
-			if( iType != OT_SFX )	// sfx is skipped on the server
-				apModelElem->SetAt( iObject, &modelElem );
-#else
+		if( iType != OT_SFX )	// sfx is skipped on the server
 			apModelElem->SetAt( iObject, &modelElem );
+		else
+			SAFE_DELETE_ARRAY( modelElem.m_apszMotion );
+#else
+		apModelElem->SetAt( iObject, &modelElem );
 #endif
-
-		} // while( nBrace )
-
-		script.GetToken(); // type name or }
-		apModelElem->Optimize();
-	}	// while( script.tok != FINISHED )
+	}
+	for( int t = 0; t < MAX_OBJTYPE; ++t )
+		m_aaModelElem[ t ].Optimize();
 
 	return TRUE;
 }
