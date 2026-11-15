@@ -35,7 +35,8 @@ memory need of the client today. Recommendation: do this now, independently of t
 **Update 2026-11-15: the ThirdParty cleanup session takes most of this table** (approved by the user, branch `thirdparty-cleanup`):
 - Phase 1 removes the dead libs (Lua, Sqlite3, wxsqlite3, Public, hook).
 - Phase 2 replaces `ThirdParty/directX` with the Windows SDK plus the Microsoft.DXSDK.D3DX package in `ThirdParty/d3dx9/{include,x86,x64}`. `D3DX9_43.dll` is shipped next to the exes and dxerr9 is dropped, so no `directX/x64` folder is needed.
-- Phase 3 moves to Lua 5.5.1, built by `LibrarySource/lua/lua80.vcxproj` with Win32 and x64 configurations; the library becomes `lua55.lib`.
+- Phase 3 moves to Lua 5.5.1, built from `ThirdParty/Lua/src` by `LibrarySource/lua/lua80.vcxproj` (x64 listed first, Win32 too). The output is `Bins\LibraryBins\$(Platform)\$(Configuration)\FLLua.lib`, linked from `Common/LuaBase.h`. `lua53.lib` and `ThirdParty/Lua/Include` are gone, so the port needs no Lua work.
+- DirectX (user decision): first the x64 port, then the DirectX upgrade. For the port, only the Microsoft.DXSDK.D3DX 9.29.952.8 package is vendored, with no D3DX changes. After the port, as separate projects: D3DX math -> DirectXMath, then D3D9 -> D3D11. Neither is part of this plan.
 - Phase 4 replaces Miles with miniaudio (`mss32` removed; the FMOD switch is kept).
 - BugTrap's `libs/` (with the x64 lib) and the x64 configurations of `LibrarySource` are kept.
 
