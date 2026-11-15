@@ -87,7 +87,7 @@
     <Link>
       <AdditionalDependencies>ws2_32.lib;winmm.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>..\..\..\Bins\ServerBins\$(Platform)\$(Configuration)\3. $(ProjectName).exe</OutputFile>
-      <AdditionalLibraryDirectories>..\..\..\Bins\LibraryBins\$(Platform)\;..\..\..\ThirdParty\BugTrap\libs;..\..\..\ThirdParty\lua\lib\$(Platform)\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\..\..\Bins\LibraryBins\$(Platform)\;..\..\..\ThirdParty\BugTrap\libs;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <MapFileName>..\..\..\Bins\ServerBins\$(Platform)\$(Configuration)\$(TargetName).map</MapFileName>
       <SubSystem>Windows</SubSystem>
@@ -133,7 +133,7 @@
     <Link>
       <AdditionalDependencies>ws2_32.lib;winmm.lib;odbc32.lib;odbccp32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>..\..\..\Bins\ServerBins\$(Platform)\$(Configuration)\3. $(ProjectName).exe</OutputFile>
-      <AdditionalLibraryDirectories>..\..\..\Bins\LibraryBins\$(Platform)\;..\..\..\ThirdParty\BugTrap\libs;..\..\..\ThirdParty\lua\lib\$(Platform)\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\..\..\Bins\LibraryBins\$(Platform)\;..\..\..\ThirdParty\BugTrap\libs;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <GenerateMapFile>true</GenerateMapFile>
       <MapFileName>..\..\..\Bins\ServerBins\$(Platform)\$(Configuration)\$(TargetName).map</MapFileName>

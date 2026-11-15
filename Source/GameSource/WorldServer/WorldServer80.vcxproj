@@ -67,7 +67,7 @@
     <ClCompile>
       <AdditionalOptions>/Zm1000 %(AdditionalOptions)</AdditionalOptions>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>..\AIInterface;..\Network\Misc\Include;..\DirectX;..\Common;..\Network;..\Interface;..\AIInterface;..\CommonDefine\Util;..\..\..\ThirdParty\directX\$(Platform)\include;..\..\..\Data\Resource\Define;..\..\..\ThirdParty\;..\..\..\ThirdParty\Lua\Include;..\..\LibrarySource\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\AIInterface;..\Network\Misc\Include;..\DirectX;..\Common;..\Network;..\Interface;..\AIInterface;..\CommonDefine\Util;..\..\..\ThirdParty\directX\$(Platform)\include;..\..\..\Data\Resource\Define;..\..\..\ThirdParty\;..\..\LibrarySource\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USE_32BIT_TIME_T;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>true</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -87,7 +87,7 @@
     <Link>
       <AdditionalDependencies>winmm.lib;ws2_32.lib;VERSION.LIB;d3dx9dt.lib;Dxerr9.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>..\..\..\Bins\ServerBins\$(Platform)\$(Configuration)\7. $(ProjectName).exe</OutputFile>
-      <AdditionalLibraryDirectories>..\..\..\ThirdParty\BugTrap\libs;..\..\..\ThirdParty\Lua\Lib\$(Platform)\;..\..\..\ThirdParty\directX\$(Platform)\lib;..\..\..\Bins\LibraryBins\$(Platform)\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\..\..\ThirdParty\BugTrap\libs;..\..\..\ThirdParty\directX\$(Platform)\lib;..\..\..\Bins\LibraryBins\$(Platform)\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <IgnoreSpecificDefaultLibraries>libcp.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
@@ -114,7 +114,7 @@
       <Optimization>Disabled</Optimization>
       <FavorSizeOrSpeed>Speed</FavorSizeOrSpeed>
       <EnableFiberSafeOptimizations>false</EnableFiberSafeOptimizations>
-      <AdditionalIncludeDirectories>..\AIInterface;..\Network\Misc\Include;..\DirectX;..\Common;..\Network;..\Interface;..\AIInterface;..\CommonDefine\Util;..\..\..\ThirdParty\directX\$(Platform)\include;..\..\..\Data\Resource\Define;..\..\..\ThirdParty\;..\..\..\ThirdParty\Lua\Include;..\..\LibrarySource\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\AIInterface;..\Network\Misc\Include;..\DirectX;..\Common;..\Network;..\Interface;..\AIInterface;..\CommonDefine\Util;..\..\..\ThirdParty\directX\$(Platform)\include;..\..\..\Data\Resource\Define;..\..\..\ThirdParty\;..\..\LibrarySource\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USE_32BIT_TIME_T;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <BasicRuntimeChecks>Default</BasicRuntimeChecks>
@@ -134,9 +134,9 @@
       <Culture>0x0412</Culture>
     </ResourceCompile>
     <Link>
-      <AdditionalDependencies>winmm.lib;ws2_32.lib;VERSION.LIB;d3dx9.lib;lua53.lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>winmm.lib;ws2_32.lib;VERSION.LIB;d3dx9.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>..\..\..\Bins\ServerBins\$(Platform)\$(Configuration)\7. $(ProjectName).exe</OutputFile>
-      <AdditionalLibraryDirectories>..\..\..\ThirdParty\BugTrap\libs;..\..\..\ThirdParty\Lua\Lib\$(Platform)\;..\..\..\ThirdParty\directX\$(Platform)\lib;..\..\..\Bins\LibraryBins\$(Platform)\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\..\..\ThirdParty\BugTrap\libs;..\..\..\ThirdParty\directX\$(Platform)\lib;..\..\..\Bins\LibraryBins\$(Platform)\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <IgnoreSpecificDefaultLibraries>libcp.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <GenerateMapFile>true</GenerateMapFile>
@@ -422,7 +422,6 @@
     <ClCompile Include="WorldServer.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="..\Lua\lua.hpp" />
     <ClInclude Include="..\AIInterface\action.h" />
     <ClInclude Include="..\AIInterface\actionmover.h" />
     <ClInclude Include="..\AIInterface\ActionShip.h" />

@@ -1238,9 +1238,6 @@
     <ClInclude Include="lordskillexecutable.h">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\Lua\lua.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
     <ClInclude Include="MiniGameArithmetic.h">
       <Filter>Header Files</Filter>
     </ClInclude>

@@ -315,10 +315,11 @@ function GetTimeToNumber( strTime )
 	local j = 0
 	for i in string.gmatch( strTime, "%d+" ) do
 		j = j + 1
+		local strPart = i
 		if( (j~=1) and (tonumber(i)<10) ) then
-			i = "0"..tonumber(i)
+			strPart = "0"..tonumber(i)
 		end
-		strTemp = strTemp..i
+		strTemp = strTemp..strPart
 	end
 	return tonumber( strTemp )
 end

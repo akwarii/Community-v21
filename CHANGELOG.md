@@ -57,6 +57,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `merge2`, `ScriptConvert`, `FileEncryption_API`, `ProfileView`; `LibrarySource/database`, `resource`, `ui/FLCmdOption`; the
   unbuilt BugTrap source (headers and prebuilt x86/x64 libs kept); five unused libs in `ThirdParty/directX`; `Flyff File Mover.exe`
   and `Newtonsoft.Json.dll` (`build.ps1` does the copy); stale VS2005 project files and include/library paths to missing folders.
+- Lua 5.5.1 (was 5.3.4 with a prebuilt `lua53.lib`): built from `ThirdParty/Lua/src` by `Source/LibrarySource/lua` into
+  `FLLua.lib`, for x64 and Win32. Lua 5.5 makes `for` loop variables read-only: `GetTimeToNumber` in
+  `Lua/Func/EventFunc.lua` and `GuildHouseFunc.lua` no longer assigns to its loop variable (same result).
 
 ### Server setup
 - The character PIN (second password after the character selection) is off when there is no `config.ini`; set

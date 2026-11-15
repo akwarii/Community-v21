@@ -87,7 +87,7 @@
     <Link>
       <AdditionalDependencies>winmm.lib;ws2_32.lib;imm32.lib;VERSION.LIB;d3dx9dt.lib;d3d9.lib;d3dxof.lib;dxerr9.lib;dsound.lib;dxguid.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>..\..\..\Bins\ClientBins\$(Platform)\$(Configuration)\$(ProjectName).exe</OutputFile>
-      <AdditionalLibraryDirectories>..\..\..\ThirdParty\BugTrap\libs;..\..\..\Bins\LibraryBins\$(Platform)\;..\..\..\ThirdParty\directX\$(Platform)\lib;..\..\..\ThirdParty\lua\lib\$(Platform)\;..\..\..\ThirdParty\Miles\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\..\..\ThirdParty\BugTrap\libs;..\..\..\Bins\LibraryBins\$(Platform)\;..\..\..\ThirdParty\directX\$(Platform)\lib;..\..\..\ThirdParty\Miles\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <IgnoreSpecificDefaultLibraries>libcp.lib;libcmt.lib;libcpmt.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
@@ -133,7 +133,7 @@
     <Link>
       <AdditionalDependencies>winmm.lib;ws2_32.lib;imm32.lib;VERSION.LIB;d3dx9.lib;d3d9.lib;d3dxof.lib;dxerr9.lib;dsound.lib;dxguid.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>..\..\..\Bins\ClientBins\$(Platform)\$(Configuration)\$(ProjectName).exe</OutputFile>
-      <AdditionalLibraryDirectories>..\..\..\ThirdParty\BugTrap\libs;..\..\..\Bins\LibraryBins\$(Platform)\;..\..\..\ThirdParty\directX\$(Platform)\lib;..\..\..\ThirdParty\lua\lib\$(Platform)\;..\..\..\ThirdParty\Miles\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\..\..\ThirdParty\BugTrap\libs;..\..\..\Bins\LibraryBins\$(Platform)\;..\..\..\ThirdParty\directX\$(Platform)\lib;..\..\..\ThirdParty\Miles\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <IgnoreSpecificDefaultLibraries>libcp.lib;libcmt.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <GenerateMapFile>true</GenerateMapFile>

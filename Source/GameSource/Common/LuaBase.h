@@ -9,13 +9,14 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-#ifdef	_DLL
-		#pragma comment( lib, "lua53.lib" )
+// Lua 5.5 (ThirdParty/Lua/src), built by Source/LibrarySource/lua into Bins/LibraryBins/<Platform>/<Configuration>/FLLua.lib
+#ifdef	_DEBUG
+	#pragma comment( lib, "DebugDll/FLLua.lib" )
 #else
-		#pragma comment( lib, "lua53.lib" )
+	#pragma comment( lib, "ReleaseDll/FLLua.lib" )
 #endif
 
-#include <Lua/Include/lua.hpp>
+#include <Lua/src/lua.hpp>
 
 class CLuaBase
 {
