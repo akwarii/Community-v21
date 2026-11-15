@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "FLTable.h"
 
 
 
@@ -72,124 +73,57 @@ BOOL CTerrainMng::LoadTexture( DWORD dwId )
 }
 BOOL CTerrainMng::LoadScript( LPCTSTR lpszFileName )
 {
-	CScanner scanner;
-	if(scanner.Load(lpszFileName, FALSE )==FALSE)
+	// Model/Terrains.csv: one row per terrain; the rows of a water list (water column) are its animation frames, in order
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "group", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "id", FLColumn::INT, FLColumn::UNIQUE },
+		{ "texture", FLColumn::STRING }, { "block", FLColumn::INT }, { "sound", FLColumn::STRING, FLColumn::NOT_REQUIRED },
+		{ "water", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 
-	LPTERRAIN lpTerrain;
 	m_nSize = 0;
-	int nBrace = 1;
-	scanner.SetMark();
-	int i = scanner.GetNumber(); // folder or id
-
-	//	Assuming that only water will use this type of frame for now,
-	//	there is only one, but when using several this part will have to be remade as a struct or
-	//	class.
-	int FrameCnt = 0, ImageCnt = 0, IdCnt = 0;
-	FrameCnt = scanner.GetNumber();
-	if ( nBrace == 1 && FrameCnt )
+	std::vector< std::string > vecWaterNames;
+	std::vector< std::vector< int > > vecWaterLists;
+	for( const FLRow& kRow : kTable )
 	{
-		m_nWaterFrame = FrameCnt;
-		m_pWaterIndexList = new WaterTexList[ m_nWaterFrame ];
-		ZeroMemory( m_pWaterIndexList, m_nWaterFrame * sizeof( WaterTexList ) );
-	}
-
-	while( nBrace )
-	{
-		if( *scanner.token == '}' || scanner.tok == FINISHED )
+		const int nId = kRow.Int( "id" );
+		if( nId < 0 || nId >= MAX_TERRAIN )
 		{
-			nBrace--;
-			if( nBrace > 0 )
-			{
-				scanner.SetMark();
-				i = scanner.GetNumber();  // folder or id
-				if( i > m_nSize ) m_nSize = i;
-
-				FrameCnt = scanner.GetNumber();
-				IdCnt = 0;
-				if ( nBrace == 1 && FrameCnt )
-				{
-					m_nWaterFrame = FrameCnt;
-					m_pWaterIndexList = new WaterTexList[ m_nWaterFrame ];
-					ZeroMemory( m_pWaterIndexList, m_nWaterFrame * sizeof( WaterTexList ) );
-					ImageCnt = 0;
-				}
-				else if ( nBrace == 2 && FrameCnt )
-				{
-					m_pWaterIndexList[ImageCnt].ListCnt = FrameCnt;
-					m_pWaterIndexList[ImageCnt].fWaterFrame = 0.15f;
-					m_pWaterIndexList[ImageCnt].pList = new int[ FrameCnt ];
-					ZeroMemory( m_pWaterIndexList[ImageCnt].pList, FrameCnt * sizeof(int) );
-					ImageCnt++;
-				}
-				continue;
-			}
-			if( nBrace == 0 )
-				continue;
-		}
-		scanner.GetToken(); // { or filename
-
-		if( *scanner.token == '{' )
-		{
-			nBrace++;
-			scanner.SetMark();
-			i = scanner.GetNumber(); // id
-			//	The only way to add here seems to be preventing a string from coming right after the parenthesis.
-			//	Fortunately the default is a state that does not come after a parenthesis, so it is possible.
-			FrameCnt = scanner.GetNumber();	//	Count
-			if ( i == 0 )
-			{
-				if ( nBrace == 2 && FrameCnt )
-				{
-					m_pWaterIndexList[ImageCnt].ListCnt = FrameCnt;
-					m_pWaterIndexList[ImageCnt].fWaterFrame = 0.15f;
-					m_pWaterIndexList[ImageCnt].pList = new int[ FrameCnt ];
-					ImageCnt++;
-				}
-			}
-
-			if( i > m_nSize ) m_nSize = i;
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %d: id %d is out of 0..%d ]" ), lpszFileName, static_cast< int >( kRow.Index() ) + 1, nId, MAX_TERRAIN - 1 );
 			continue;
 		}
-		else
-		{
-			scanner.GoMark();
-			i = scanner.GetNumber(); // id
-			if( i > m_nSize ) m_nSize = i;
-			FrameCnt = scanner.GetNumber();	//	Count
-			if ( nBrace == 3 )
-			{
-				m_pWaterIndexList[ImageCnt - 1].pList[IdCnt] = i;
-				IdCnt++;
-			}
-		}
-		lpTerrain = &m_aTerrain[ i ];
-		lpTerrain->m_dwId = i;
-		scanner.GetToken();  // texture fileName
-		FLStrcpy( lpTerrain->m_szTextureFileName, _countof( lpTerrain->m_szTextureFileName ), scanner.token );
-		lpTerrain->m_bBlock = scanner.GetNumber(); // block
-		scanner.GetToken(); // sound
-		FLStrcpy( lpTerrain->m_szSoundFileName, _countof( lpTerrain->m_szSoundFileName ), scanner.token );
-		scanner.SetMark();
-		i = scanner.GetNumber();  // texture fileName
-		if( i > m_nSize ) m_nSize = i;
-	}
-/*
+		LPTERRAIN lpTerrain = &m_aTerrain[ nId ];
+		lpTerrain->m_dwId = nId;
+		FLStrcpy( lpTerrain->m_szTextureFileName, _countof( lpTerrain->m_szTextureFileName ), kRow.String( "texture" ).c_str() );
+		lpTerrain->m_bBlock = kRow.Int( "block" );
+		FLStrcpy( lpTerrain->m_szSoundFileName, _countof( lpTerrain->m_szSoundFileName ), kRow.String( "sound" ).c_str() );
+		if( nId > m_nSize )
+			m_nSize = nId;
 
-	int i = scanner.GetNumber( TRUE );  // id
-	while( scanner.tok != FINISHED )
-	{
-		lpTerrain = &m_aTerrain[ i ];
-		lpTerrain->m_dwId = i;
-		scanner.GetToken( TRUE );  // texture fileName
-		strcpy( lpTerrain->m_szTextureFileName, scanner.token );
-		lpTerrain->m_bBlock = scanner.GetNumber( TRUE ); // block
-		scanner.GetToken( TRUE ); // sound
-		strcpy( lpTerrain->m_szSoundFileName, scanner.token );
-		i = scanner.GetNumber( TRUE );  // texture fileName
-		if( i > m_nSize ) m_nSize = i;
+		const std::string strWater = kRow.String( "water" );
+		if( strWater.empty() == false )
+		{
+			if( vecWaterNames.empty() || vecWaterNames.back() != strWater )
+			{
+				vecWaterNames.push_back( strWater );
+				vecWaterLists.push_back( std::vector< int >() );
+			}
+			vecWaterLists.back().push_back( nId );
+		}
 	}
-*/
+
+	if( vecWaterLists.empty() == false )
+	{
+		m_nWaterFrame = static_cast< int >( vecWaterLists.size() );
+		m_pWaterIndexList = new WaterTexList[ m_nWaterFrame ];
+		for( int w = 0; w < m_nWaterFrame; ++w )
+		{
+			m_pWaterIndexList[ w ].ListCnt = static_cast< int >( vecWaterLists[ w ].size() );
+			m_pWaterIndexList[ w ].fWaterFrame = 0.15f;
+			m_pWaterIndexList[ w ].pList = new int[ vecWaterLists[ w ].size() ];
+			for( size_t k = 0; k < vecWaterLists[ w ].size(); ++k )
+				m_pWaterIndexList[ w ].pList[ k ] = vecWaterLists[ w ][ k ];
+		}
+	}
 	m_nSize++;
 	return TRUE;
 }

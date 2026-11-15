@@ -1,0 +1,263 @@
+// Terrain textures (the id the world files use), in groups for the editor. block: 1 = cannot be walked on; sound: the
+// step sound (empty = none). water: the water animation list a frame belongs to (its rows in order are the frames).
+group,id,texture,block,sound,water
+Dark Rartesia,259,DarkRartesiaBossTile_02.dds,0,,
+Dark Rartesia,258,DarkRartesiaBossTile_01.dds,0,,
+Dark Rartesia,257,DarkRartesiaGrass_01.dds,0,,
+Dark Rartesia,256,DarkRartesiaRock_01.dds,0,,
+Flaris_2011,255,NewFlrock01.dds,0,,
+Flaris_2011,254,Obj_FLGR01.dds,0,,
+Herneos,253,Herneos_inground01_01.dds,0,,
+Herneos,252,Herneos_SandGround05.dds,0,,
+Herneos,251,Herneos_SandGround04.dds,0,,
+Herneos,249,Herneos_SandGround03.dds,0,,
+Herneos,250,Herneos_SandGround02.dds,0,,
+Herneos,248,Herneos_SandGround01.dds,0,,
+Eupresia,247,Upresia_Ground01_01.dds,0,,
+Eupresia,246,Upresia_Ground01.dds,0,,
+World Cup Colosseum,245,Colosseum_Ground01_01.dds,0,,
+World Cup Colosseum,244,Colosseum_Ground02.dds,0,,
+World Cup Colosseum,243,Colosseum_Ground01.dds,0,,
+Kalgas,242,Kalgas_rockground03.dds,0,,
+Kalgas,241,Kalgas_rockground02.dds,0,,
+Kalgas,240,Kalgas_rockground01.dds,0,,
+Bahara Desert,238,Bahara_Rockwall03.dds,0,,
+Bahara Desert,233,Bahara_Rockwall01.dds,0,,
+Bahara Desert,237,Bahara_Rockwall02.dds,0,,
+Bahara Desert,239,Bahara_Sand01_03.dds,0,,
+Bahara Desert,236,Bahara_Sand01_02.dds,0,,
+Bahara Desert,235,Bahara_Sand01_01.dds,0,,
+World Cup Event,228,soccer_tile01.dds,0,,
+Behemoth,232,Behe_Ground05.DDS,0,,
+Behemoth,231,Behe_Ground04.dds,0,,
+Behemoth,230,Behe_Ground03.dds,0,,
+Behemoth,229,Behe_Ground02.dds,0,,
+Behemoth,227,Behe_Ground01.dds,0,,
+Kailun,234,Bahara_Rockwall01.dds,0,,
+Kailun,224,Kalilun_Grass01.dds,0,,
+Kailun,225,Kalilun_Grass02.dds,0,,
+Kailun,223,Kalilun_Ground01.dds,0,,
+Kailun,226,Kalilun_Ground02.dds,0,,
+Rartesia,220,Rartesia_BossGround02.dds,0,,
+Rartesia,219,Rartesia_BossGround01.dds,0,,
+Rartesia,217,Rartesia_Bossgate01.dds,0,,
+Rartesia,216,Rartesia_sand02.dds,0,,
+Rartesia,213,Rartesia_sand01.dds,0,,
+Rartesia,222,Rartesia_Grass04.dds,0,,
+Rartesia,221,Rartesia_Grass03.dds,0,,
+Rartesia,214,Rartesia_Grass02.dds,0,,
+Rartesia,212,Rartesia_Grass01.dds,0,,
+Rustia,211,rustia_ground02.dds,0,,
+Rustia,209,rustia_ground01.dds,0,,
+Rustia,210,rustia_lawn01.dds,0,,
+DreadfulCave,208,Dread_Wall01.dds,0,,
+DreadfulCave,207,Dread_Floor01.dds,0,,
+Ominous Dungeon,206,Ominous_boRo_04.dds,0,,
+Ominous Dungeon,205,Ominous_Room_03.dds,0,,
+Ominous Dungeon,204,Ominous_Room_01.dds,0,,
+Ominous Dungeon,203,obj_Ominous_corr_01.dds,0,,
+Harmonin,202,Harmonin_sand02.dds,0,,
+Harmonin,201,Harmonin_sand01.dds,0,,
+Harmonin,146,HarRuin_Ruin02.dds,0,,
+Harmonin,145,HarRuin_Ruin01.dds,0,,
+Housing,144,Miniroom_floor01.dds,0,,
+Cisland,143,Cisland_sand_09.dds,0,,
+Cisland,142,Cisland_sand_08.dds,0,,
+Cisland,218,Cisland_sand_07.dds,0,,
+Cisland,140,Cisland_sand_06.dds,0,,
+Cisland,141,Cisland_sand_05.dds,0,,
+Cisland,139,Cisland_sand_02.dds,0,,
+Cisland,138,Cisland_sand_01.dds,0,,
+Cisland,137,Cisland_sand.dds,0,,
+Abyss Tower,136,Heaven_Tile10.dds,0,,
+Abyss Tower,135,Heaven_Tile09.dds,0,,
+Abyss Tower,134,Heaven_Tile08.dds,0,,
+Abyss Tower,133,Heaven_Tile07.dds,0,,
+Abyss Tower,132,Heaven_Tile06.dds,0,,
+Abyss Tower,131,Heaven_Tile05.dds,0,,
+Abyss Tower,130,Heaven_Tile04.dds,0,,
+Abyss Tower,128,Heaven_Tile01.dds,0,,
+Abyss Tower,127,Heaven_Tile02.dds,0,,
+Abyss Tower,129,Heaven_Tile03.dds,0,,
+Azria,126,ground_n_ice05.dds,0,,
+Azria,125,ground_n_ice04.dds,0,,
+Azria,124,ground_n_ice03.dds,0,,
+Azria,123,ground_n_ice02.dds,0,,
+Azria,122,ground_n_ice01.dds,0,,
+Volcane,121,rock_volvic06.dds,0,,
+Volcane,120,rock_volvic05.dds,0,,
+Volcane,118,ground_n_volvic02.dds,0,,
+Volcane,119,ground_n_volvic03.dds,0,,
+Volcane,117,ground_n_volvic01.dds,0,,
+Dakon Dungeon,116,DuDkPrStone01.dds,0,,
+Flaris Dungeon,93,MaFlPrStone02.dds,0,,
+Flaris Dungeon,92,MaFlPrStone01.dds,0,,
+Darkon_2,82,Darkon2_Cave03.dds,0,,
+Darkon_2,81,Darkon2_Cave02.dds,0,,
+Darkon_2,80,Darkon2_Cave01.dds,0,,
+n Soil,91,ground_n_clay008.dds,0,,
+n Soil,87,ground_n_clay007.dds,0,,
+n Soil,79,ground_n_clay.dds,0,,
+n Soil,78,ground_n_clay006.dds,0,,
+n Soil,68,ground_n_clay004.dds,0,,
+n Soil,69,ground_n_clay005.dds,0,,
+n Soil,67,ground_n_clay003.dds,0,,
+n Soil,66,ground_n_clay002.dds,0,,
+n Soil,65,ground_n_clay001.dds,0,,
+n Soil,64,ground_n_lay_lawn002.dds,0,,
+n Soil,57,ground_n_lawn002.dds,0,,
+Dakon,95,Darkon_magma01.dds,0,,
+Dakon,94,Darkon_magma02.dds,0,,
+Dakon,56,Darkon_GravelRail01.dds,0,,
+Dakon,70,darkon_GravelRail.dds,0,,
+Dakon,71,darkon_iron03.dds,0,,
+Dakon,72,darkon_iron02.dds,0,,
+Dakon,73,darkon_iron01.dds,0,,
+Dakon,74,darkon_Tree01.dds,0,,
+Dakon,75,darkon_Tree02.dds,0,,
+Dakon,77,darkon_ClayUp.dds,0,,
+Dakon,76,darkon_ClayDown.dds,0,,
+Grass,86,ground_lawn008.dds,0,,
+Grass,85,ground_lawn0071.dds,0,,
+Grass,84,ground_lawn007.dds,0,,
+Grass,83,ground_lawn006.dds,0,,
+Grass,16,ground_lawn002.dds,0,,
+Grass,7,ground_lawn001.dds,0,,
+Grass,15,ground_lawn003.dds,0,,
+Grass,14,ground_lawn004.dds,0,,
+Grass,55,ground_lawn005.dds,0,,
+Rock,88,rock-brown01.dds,0,,
+Rock,89,rock-brown02.dds,0,,
+Rock,13,ground_precipice01.dds,0,,
+Rock,54,rock_FlGray01.dds,0,,
+Rock,18,rock_FlGray02.dds,0,,
+Rock,17,rock10M.dds,0,,
+Rock,19,rock12M.dds,0,,
+Etc,9,sky_cloud01.dds,0,,
+Etc,10,sky_cloud02.dds,0,,
+Water/Water1,20,water_riverAni0001.dds,0,,Water1
+Water/Water1,21,water_riverAni0002.dds,0,,Water1
+Water/Water1,22,water_riverAni0003.dds,0,,Water1
+Water/Water1,23,water_riverAni0004.dds,0,,Water1
+Water/Water1,24,water_riverAni0005.dds,0,,Water1
+Water/Water1,25,water_riverAni0006.dds,0,,Water1
+Water/Water1,26,water_riverAni0007.dds,0,,Water1
+Water/Water1,27,water_riverAni0008.dds,0,,Water1
+Water/Water1,28,water_riverAni0009.dds,0,,Water1
+Water/Water1,29,water_riverAni0010.dds,0,,Water1
+Water/Water1,30,water_riverAni0011.dds,0,,Water1
+Water/Water1,31,water_riverAni0012.dds,0,,Water1
+Water/Water1,32,water_riverAni0013.dds,0,,Water1
+Water/Water1,33,water_riverAni0014.dds,0,,Water1
+Water/Water1,34,water_riverAni0015.dds,0,,Water1
+Water/Water1,35,water_riverAni0016.dds,0,,Water1
+Water/Water1,36,water_riverAni0017.dds,0,,Water1
+Water/Water1,37,water_riverAni0018.dds,0,,Water1
+Water/Water1,38,water_riverAni0019.dds,0,,Water1
+Water/Water1,39,water_riverAni0020.dds,0,,Water1
+Water/Water1,40,water_riverAni0021.dds,0,,Water1
+Water/Water1,41,water_riverAni0022.dds,0,,Water1
+Water/Water1,42,water_riverAni0023.dds,0,,Water1
+Water/Water1,43,water_riverAni0024.dds,0,,Water1
+Water/Water1,44,water_riverAni0025.dds,0,,Water1
+Water/Water1,45,water_riverAni0026.dds,0,,Water1
+Water/Water1,46,water_riverAni0027.dds,0,,Water1
+Water/Water1,47,water_riverAni0028.dds,0,,Water1
+Water/Water1,48,water_riverAni0029.dds,0,,Water1
+Water/Water1,49,water_riverAni0030.dds,0,,Water1
+Water/Water1,50,water_riverAni0031.dds,0,,Water1
+Water/Water1,51,water_riverAni0032.dds,0,,Water1
+Water/Water1,52,water_riverAni0033.dds,0,,Water1
+Water/Water1,53,water_riverAni0034.dds,0,,Water1
+Water/Water1,96,water_riverAni0035.dds,0,,Water1
+Water/Water1,97,water_riverAni0036.dds,0,,Water1
+Water/Water1,98,water_riverAni0037.dds,0,,Water1
+Water/Water1,99,water_riverAni0038.dds,0,,Water1
+Water/Water1,100,water_riverAni0039.dds,0,,Water1
+Water/Water1,101,water_riverAni0040.dds,0,,Water1
+Water/Water1,102,water_riverAni0041.dds,0,,Water1
+Water/Water1,103,water_riverAni0042.dds,0,,Water1
+Water/Water1,104,water_riverAni0043.dds,0,,Water1
+Water/Water1,105,water_riverAni0044.dds,0,,Water1
+Water/Water1,106,water_riverAni0045.dds,0,,Water1
+Water/Water1,107,water_riverAni0046.dds,0,,Water1
+Water/Water1,108,water_riverAni0047.dds,0,,Water1
+Water/Water1,109,water_riverAni0048.dds,0,,Water1
+Water/Water1,110,water_riverAni0049.dds,0,,Water1
+Water/Water1,111,water_riverAni0050.dds,0,,Water1
+Water/Water1,112,water_riverAni0051.dds,0,,Water1
+Water/Water1,113,water_riverAni0052.dds,0,,Water1
+Water/Water1,114,water_riverAni0053.dds,0,,Water1
+Water/Water1,115,water_riverAni0054.dds,0,,Water1
+Water/Water2,147,water_HarAni0001.dds,0,,Water2
+Water/Water2,148,water_HarAni0002.dds,0,,Water2
+Water/Water2,149,water_HarAni0003.dds,0,,Water2
+Water/Water2,150,water_HarAni0004.dds,0,,Water2
+Water/Water2,151,water_HarAni0005.dds,0,,Water2
+Water/Water2,152,water_HarAni0006.dds,0,,Water2
+Water/Water2,153,water_HarAni0007.dds,0,,Water2
+Water/Water2,154,water_HarAni0008.dds,0,,Water2
+Water/Water2,155,water_HarAni0009.dds,0,,Water2
+Water/Water2,156,water_HarAni0010.dds,0,,Water2
+Water/Water2,157,water_HarAni0011.dds,0,,Water2
+Water/Water2,158,water_HarAni0012.dds,0,,Water2
+Water/Water2,159,water_HarAni0013.dds,0,,Water2
+Water/Water2,160,water_HarAni0014.dds,0,,Water2
+Water/Water2,161,water_HarAni0015.dds,0,,Water2
+Water/Water2,162,water_HarAni0016.dds,0,,Water2
+Water/Water2,163,water_HarAni0017.dds,0,,Water2
+Water/Water2,164,water_HarAni0018.dds,0,,Water2
+Water/Water2,165,water_HarAni0019.dds,0,,Water2
+Water/Water2,166,water_HarAni0020.dds,0,,Water2
+Water/Water2,167,water_HarAni0021.dds,0,,Water2
+Water/Water2,168,water_HarAni0022.dds,0,,Water2
+Water/Water2,169,water_HarAni0023.dds,0,,Water2
+Water/Water2,170,water_HarAni0024.dds,0,,Water2
+Water/Water2,171,water_HarAni0025.dds,0,,Water2
+Water/Water2,172,water_HarAni0026.dds,0,,Water2
+Water/Water2,173,water_HarAni0027.dds,0,,Water2
+Water/Water2,174,water_HarAni0028.dds,0,,Water2
+Water/Water2,175,water_HarAni0029.dds,0,,Water2
+Water/Water2,176,water_HarAni0030.dds,0,,Water2
+Water/Water2,177,water_HarAni0031.dds,0,,Water2
+Water/Water2,178,water_HarAni0032.dds,0,,Water2
+Water/Water2,179,water_HarAni0033.dds,0,,Water2
+Water/Water2,180,water_HarAni0034.dds,0,,Water2
+Water/Water2,181,water_HarAni0035.dds,0,,Water2
+Water/Water2,182,water_HarAni0036.dds,0,,Water2
+Water/Water2,183,water_HarAni0037.dds,0,,Water2
+Water/Water2,184,water_HarAni0038.dds,0,,Water2
+Water/Water2,185,water_HarAni0039.dds,0,,Water2
+Water/Water2,186,water_HarAni0040.dds,0,,Water2
+Water/Water2,187,water_HarAni0041.dds,0,,Water2
+Water/Water2,188,water_HarAni0042.dds,0,,Water2
+Water/Water2,189,water_HarAni0043.dds,0,,Water2
+Water/Water2,190,water_HarAni0044.dds,0,,Water2
+Water/Water2,191,water_HarAni0045.dds,0,,Water2
+Water/Water2,192,water_HarAni0046.dds,0,,Water2
+Water/Water2,193,water_HarAni0047.dds,0,,Water2
+Water/Water2,194,water_HarAni0048.dds,0,,Water2
+Water/Water2,195,water_HarAni0049.dds,0,,Water2
+Water/Water2,196,water_HarAni0050.dds,0,,Water2
+Water/Water2,197,water_HarAni0051.dds,0,,Water2
+Water/Water2,198,water_HarAni0052.dds,0,,Water2
+Water/Water2,199,water_HarAni0053.dds,0,,Water2
+Water/Water2,200,water_HarAni0054.dds,0,,Water2
+Water,11,water_riverAni.dds,0,,
+Soil,3,ground_clay001.dds,0,,
+Soil,4,ground_clay002.dds,0,,
+Soil,5,ground_clay003.dds,0,,
+Soil,6,ground_clay004.dds,0,,
+Soil,12,ground_clay005.dds,0,,
+Soil,58,ground_clay009.dds,0,,
+Soil,59,ground_clay006.dds,0,,
+Soil,60,ground_clay007.dds,0,,
+Field,62,ground_farm01.dds,0,,
+Field,63,ground_farm02.dds,0,,
+Paving Block,215,brick_MaFl01_new.dds,0,,
+Paving Block,90,brick-MaMa01.dds,0,,
+Paving Block,1,brick_MaSa01.dds,0,,
+Paving Block,2,brick_MaSa02.dds,0,,
+Paving Block,8,brick_MaFl01.dds,0,,
+Paving Block,61,brick_RiGarden01.dds,0,,
+,0,default.dds,0,,

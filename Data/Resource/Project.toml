@@ -5,7 +5,7 @@
 
 models = ["Model/mdlObj.script", "Model/mdlDyna.script"]
 worlds = "World/Worlds.csv"
-terrain = "Model/Terrain.script"
+terrain = "Model/Terrains.csv"
 movers = "Mover/propMover.csv"
 skills = "Skill/propSkill.csv"          # read by the database server (the others load Skill/propSkill.csv themselves)
 skill_levels = "Skill/propSkillAdd.csv"

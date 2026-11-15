@@ -9,6 +9,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** the terrain textures are `Model/Terrains.csv` (group,id,texture,block,sound,water) instead of
+  `Model/Terrain.script`; the water animation frames are the rows of a `water` list.
 - **Breaking:** `Masquerade.prj` is `Project.toml`: the table paths the project loaders read (models, worlds, terrain,
   movers, skills, skill levels, characters, help); the load order is fixed in the code, the unused entries are gone.
 - **Breaking:** the list of define headers is `Define/DefineList.csv` (scope,file) instead of `DefineList.txt`.
