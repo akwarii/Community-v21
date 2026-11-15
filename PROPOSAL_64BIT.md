@@ -89,7 +89,15 @@ readable; a 64-bit time needs a one-time DB conversion.
 4. **Add the x64 platform** to the 19 `.vcxproj` and the solutions (library projects already list x64 configurations; the 9 game projects do
    not), `build.ps1 -Platform x64`, output to `Bins/*/x64/`, smoke scripts and `setup-server.ps1` paths parameterized.
 5. **Servers on x64** one at a time (World last), mixed with 32-bit peers thanks to step 2; then the client.
-6. Decide whether Win32 stays a supported build (recommended for a while: CI builds both) or is dropped.
+6. **Drop Win32 (user decision 2026-11-15: no legacy 32-bit build once the port is finished).** Win32 is only kept as long as steps 2-5
+   need it (to prove the wire bytes and to mix 32/64-bit peers). Once every server and the client run on x64:
+   - Remove the Win32 configurations from all `.vcxproj`/`.sln`, including the new `lua80.vcxproj` and the launcher.
+   - Remove the x86 libraries (BugTrap x86, `ThirdParty/d3dx9/x86`) and the `Win32` paths in `build.ps1`, the smoke and client scripts and the skills.
+   - Switch `GenCompileCommands.py` to x64 only.
+   - Add a CHANGELOG **Breaking:** line.
+   Consequence: the 32-bit-only switches (GameGuard `__gameguard`, X-Trap `_xtrap`, nProtect, FMOD `__USE_SOUND_LIB_FMOD`) can no longer be
+   built. They stay in the code as documented switches (rule: not dead code), guarded with `#error "32-bit only"` under `_WIN64`; the user decides
+   later whether to remove them.
 
 ## 4. Effort (rough, before step 0)
 
@@ -99,6 +107,7 @@ readable; a 64-bit time needs a one-time DB conversion.
 | Step 2 code fixes (wire format is the bulk; ~400-800 sites to look at, most mechanical) | 4-8 days |
 | Step 3 dependencies: now only the crash handler (the rest is in the ThirdParty cleanup) | ~1 day |
 | Step 4 projects/build/scripts | 1-2 days |
+| Step 6 Win32 removal (projects, libs, scripts, docs) | ~1 day |
 | Step 5 bring-up and debugging (stack corruption from ODBC/IOCP/serialization shows only at run time; client rendering paths) | 3-6 days |
 | **Total** | **~2-3 weeks of focused sessions** (after the ThirdParty cleanup) |
 
