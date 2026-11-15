@@ -2,7 +2,7 @@
 
 usage: py -3 -I scripts/data/text-check.py [language ...]       (default: every language folder)
 
-Checks per language: the index lists only existing tables, every table has the header `key,text` (`key,text,color` for textClient.csv: its TID_ keys exist in defineText.h and carry a colour), no duplicate key (within a
+Checks per language: the index lists only existing tables, every table has the header `key,text` (`key,text,color` for textClient.csv: its TID_ keys exist in defineText.h; an empty colour is white), no duplicate key (within a
 language, across tables), no control characters, no leading/trailing white space (a no-break space counts), no tab. For a
 language other than English it also compares with English: missing keys, keys that English does not have, and different
 format specifiers (%s %d %u %x %f %c, %%) or `\\n` counts. Exit code 1 when something is wrong.
@@ -56,8 +56,8 @@ def load(lang):
                     continue
                 key, text = row[0], row[1]
                 if key.startswith('TID_'):
-                    if len(row) < 3 or not re.fullmatch(r'0x[0-9a-fA-F]{8}', row[2]):
-                        report(lang, '%s:%d' % (r['file'], n), 'TID row %s needs a colour 0xAARRGGBB' % key)
+                    if len(row) > 2 and row[2] != '' and not re.fullmatch(r'0x[0-9a-f]{8}', row[2]):
+                        report(lang, '%s:%d' % (r['file'], n), 'TID row %s: the colour must be empty (white) or 0xaarrggbb in lower case' % key)
                     if key not in tids:
                         report(lang, '%s:%d' % (r['file'], n), '%s is not defined in defineText.h' % key)
                 elif len(row) > 2 and row[2]:

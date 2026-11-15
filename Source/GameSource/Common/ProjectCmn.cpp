@@ -562,7 +562,7 @@ bool CProject::LoadStrings()
 		tagColorText colorText;
 		m_colorText.SetAt( nId, &colorText );
 		tagColorText* pColorText = m_colorText.GetAt( nId );
-		pColorText->dwColor = strtoul( rEntry.color.c_str(), NULL, 0 );
+		pColorText->dwColor = rEntry.color.empty() ? 0xffffffff : strtoul( rEntry.color.c_str(), NULL, 0 );		// no colour: white
 		pColorText->lpszData = _strdup( rEntry.text.c_str() );
 	}
 	m_colorText.Optimize();

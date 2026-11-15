@@ -48,7 +48,7 @@ session. See the `verify-change` skill. A green build proves little for data; a 
   loaded string map per program (parity tests).
 - A missing text makes the client print the raw `IDS_...`/`TID_...` id. NPC dialog texts are `Text/<language>/dialog.csv`
   (`DLG_<n>` = the number a script gives to `Say(n)`; read by `WorldDialog.dll`, not by the catalog index); its 46 key lines must stay unique.
-  `textClient.csv` has a third column `color` for its `TID_` keys (the numbered client texts; numbers come from `defineText.h`).
+  `textClient.csv` has a third column `color` for its `TID_` keys (the numbered client texts; numbers come from `defineText.h`; empty = white, else `0xaarrggbb` in lower case).
 - The define headers live in `Data/Resource/Define/` (`define*.h`, `ResData.h`; the projects add that folder to the include path, the loaders
   read the headers named in `Define/DefineList.txt`). Stop all Neuz/server processes before scripted edits of them (they hold them open).
 - Formatting: `.clang-format` is plain LLVM (only `SortIncludes: Never` and `LineEnding: DeriveCRLF` differ). New and rewritten code follows it

@@ -16,6 +16,8 @@ Tables/Skills.csv,COMMON
 Tables/PartySkills.csv,COMMON
 Tables/Titles.csv,COMMON
 textClient.csv,COMMON
+Tables/TeleportScrollDestinations.csv,COMMON
+Tables/ItemCategories.csv,COMMON
 textExchange.csv,COMMON
 Tables/ChatEmoticons.csv,COMMON
 Tables/Worlds.csv,COMMON

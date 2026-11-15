@@ -24,7 +24,7 @@ repo = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 res = os.path.join(repo, 'Data', 'Resource')
 eng = os.path.join(res, 'Text', 'English')
 OUT = 'textExchange.csv'
-WHITE = '0xffffffff'
+WHITE = ''		# the catalog default colour
 
 
 def rows(path):

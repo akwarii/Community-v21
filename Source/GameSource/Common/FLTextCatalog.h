@@ -17,7 +17,7 @@ public:
 	{
 		std::string	key;
 		std::string	text;		// ANSI (code page of the language)
-		std::string	color;		// optional third column (textClient.csv: text colour of a TID_ key, e.g. 0xffff0000)
+		std::string	color;		// optional third column (textClient.csv: text colour of a TID_ key, e.g. 0xffff0000; empty = white)
 	};
 
 	// Loads the tables of `szLanguage` (a folder below Text/) that this program uses, in index order.
