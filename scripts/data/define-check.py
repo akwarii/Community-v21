@@ -2,7 +2,7 @@
 
 usage: py -3 -I scripts/data/define-check.py
 
-The loaders resolve the symbols of these headers at run time (Define/DefineList.txt), and many tables are stored by number
+The loaders resolve the symbols of these headers at run time (Define/DefineList.csv), and many tables are stored by number
 (TID_ texts in CProject::m_colorText, quests, sounds), so a second definition or a shared number silently replaces data.
 Checked:
   - a macro defined more than once (any header; same or different value)

@@ -90,7 +90,7 @@ resource 1 "..\ResClient\data.res"
 	file	"Item/FlyffPiece/CategoryTree.csv"
 	wildcard	"Text/English/*.csv"
 	wildcard	"Text/English/*/*.csv"
-	file	"Define/DefineList.txt"
+	file	"Define/DefineList.csv"
 	file	"Item/VisRequirements.csv"
 	file	"Item/VisGroups.csv"
 }

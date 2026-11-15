@@ -1,0 +1,25 @@
+// Headers whose symbols the loaders resolve at start (CProject::LoadDefines), in load order; the files are in Define/.
+// scope: common (server and client), server (servers only) or client (client only).
+scope,file
+common,define.h
+common,defineAttribute.h
+common,defineHonor.h
+common,defineItem.h
+common,defineItemGrade.h
+common,defineItemKind.h
+common,defineItemType.h
+common,defineJob.h
+common,defineLordSkill.h
+common,defineNeuz.h
+common,defineObj.h
+common,defineQuest.h
+common,defineSkill.h
+common,defineSound.h
+common,defineText.h
+common,defineWorld.h
+common,defineLanguage.h
+server,defineEventArena.h
+client,defineContinent.h
+client,defineMapComboBoxData.h
+client,ResData.h
+client,defineWndStyle.h

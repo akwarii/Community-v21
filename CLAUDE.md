@@ -8,7 +8,7 @@ The working branch is `main`. `CHANGELOG.md` is the high-level record of what ch
 ## Layout
 
 - `Source/GameSource/<Project>`: server/client code; `Common` is shared. `Source/LibrarySource`, `ThirdParty`.
-- `Data/Resource`: all game data, one folder per feature: `Define/` (the define headers + `DefineList.txt`), `Settings/` (`Combat.toml`, `GameConstants.toml`, `ClientOptionsDefault.ini`),
+- `Data/Resource`: all game data, one folder per feature: `Define/` (the define headers + `DefineList.csv`), `Settings/` (`Combat.toml`, `GameConstants.toml`, `ClientOptionsDefault.ini`),
   `Character/` (jobs, motions, titles, PK, `Exp/`), `NPC/` (the NPC tables `Npcs.csv` + `Npc*.csv`, the dialog script), `Pet/`, `Mover/` (monsters, AI, ctrl objects),
   `Item/` (+ `Collecting/`, `Costume/`, `Ultimate/`, `FlyffPiece/`), `DropItem/`, `Skill/`, `Quest/`, `Event/`, `Guild/`, `Lord/`, `Couple/`, `Minigame/`,
   `World/`, `Model/`, `Window/` (resdata, tooltips, the guide/help/tips/FAQ/tutorial tables (`DIR_CLIENT`); `Info/`: the plain window info texts, UTF-8 `.txt` read with `CScanner::LoadUtf8Text`), `Language/`, `Shader/`, `Lua/` (+`Func/`),
@@ -50,7 +50,7 @@ session. See the `verify-change` skill. A green build proves little for data; a 
   (`DLG_<n>` = the number a script gives to `Say(n)`; read by `WorldDialog.dll`, not by the catalog index); its 46 key lines must stay unique.
   `textClient.csv` has a third column `color` for its `TID_` keys (the numbered client texts; numbers come from `defineText.h`; empty = white, else `0xaarrggbb` in lower case).
 - The define headers live in `Data/Resource/Define/` (`define*.h`, `ResData.h`; the projects add that folder to the include path, the loaders
-  read the headers named in `Define/DefineList.txt`). Stop all Neuz/server processes before scripted edits of them (they hold them open).
+  read the headers named in `Define/DefineList.csv`). Stop all Neuz/server processes before scripted edits of them (they hold them open).
 - Formatting: `.clang-format` is plain LLVM (only `SortIncludes: Never` and `LineEnding: DeriveCRLF` differ). New and rewritten code follows it
   (`clang-format.exe` is in `C:\Program Files\Microsoft Visual Studio8\Community\VC\Tools\Llvmdin`); do not mass-reformat old code (tabs, Allman).
 - Say plainly when a mistake of mine caused a problem, fix it, and note the lesson in the plan.

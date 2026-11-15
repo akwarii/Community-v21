@@ -573,34 +573,32 @@ bool CProject::LoadStrings()
 
 bool	CProject::LoadDefines()
 {
-	CScript kScanner;
-
-	const TCHAR* pszPreLoadFileName	= _T( "Define/DefineList.txt" );	// the headers it names are in Define/ too
-	if( kScanner.Load( pszPreLoadFileName, FALSE ) == FALSE )
+	const TCHAR* pszPreLoadFileName	= _T( "Define/DefineList.csv" );	// the headers it names are in Define/ too
+	FLTable kTable;
+	if( kTable.Load( pszPreLoadFileName, { { "scope", FLColumn::STRING }, { "file", FLColumn::STRING } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD DEFINE LIST. FileName:(%s) ]" ), pszPreLoadFileName );
 		return false;
 	}
 
 	DWORD dwLine	= 0;
-
-	kScanner.GetToken();	// COMMON, SERVER, CLIENT
-
-	while( kScanner.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
 		++dwLine;
 
-		TCHAR szCategory[ 32 ] = { 0, };
-		FLStrcpy( szCategory, _countof( szCategory ), kScanner.Token );
-
-		kScanner.GetToken();	// FILE NAME
+		const std::string strScope = kRow.String( "scope" );
+		if( strScope != "common" && strScope != "server" && strScope != "client" )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %u: scope must be common, server or client, not (%s) ]" ), pszPreLoadFileName, dwLine, strScope.c_str() );
+			return false;
+		}
 		TCHAR szDefineFileName[ _MAX_PATH + _MAX_FNAME ] = { 0, };
-		FLSPrintf( szDefineFileName, _countof( szDefineFileName ), _T( "Define/%s" ), kScanner.Token.GetString() );
+		FLSPrintf( szDefineFileName, _countof( szDefineFileName ), _T( "Define/%s" ), kRow.String( "file" ).c_str() );
 
 #ifdef __SERVER
-		if( _tcscmp( szCategory, _T( "CLIENT" ) ) != 0 )
+		if( strScope != "client" )
 #else	// !__SERVER
-		if( _tcscmp( szCategory, _T( "SERVER" ) ) != 0 )
+		if( strScope != "server" )
 #endif // __SERVER
 		{
 			CScript kScript;
@@ -613,8 +611,6 @@ bool	CProject::LoadDefines()
 
 			kScript.PreScan();
 		}
-
-		kScanner.GetToken();	// COMMON, SERVER, CLIENT
 	}
 
 	return ( dwLine > 0 ) ? true : false;

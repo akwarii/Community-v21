@@ -9,6 +9,7 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** the list of define headers is `Define/DefineList.csv` (scope,file) instead of `DefineList.txt`.
 - **Breaking:** the languages (folder, file suffix, code page, fonts) are `Language/Languages.toml` instead of
   `Language/propLang.txt`.
 - **Breaking:** the guide (Pang) steps are `Window/Guide.csv` (one row per step or event guide) instead of `Guide.inc`.

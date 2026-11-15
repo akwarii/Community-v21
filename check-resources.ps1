@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     1. resource.txt (client pack manifest): every file / wildcard must match something.
-    2. Masquerade.prj and Define/DefineList.txt (paths relative to Define/): every quoted file name must exist; every table of Text\<language>\index.csv must exist.
+    2. Masquerade.prj and Define/DefineList.csv (paths relative to Define/): every quoted file name must exist; every table of Text\<language>\index.csv must exist.
     3. Source\GameSource: every string literal that looks like a data file name (.txt .script .csv .strings .lua .ini)
        must exist, unless it is on the allow list below (runtime output, optional, per-language or built at run time).
     4. Language files: for every language of Language/Languages.toml the ChatFilter / ForbiddenNames files exist.
@@ -28,12 +28,16 @@ foreach ($line in Get-Content (Join-Path $res 'resource.txt')) {
 }
 
 # 2. project and preload lists
-foreach ($f in 'Masquerade.prj', 'Define/DefineList.txt') {
+foreach ($f in 'Masquerade.prj') {
     $base = if ($f -like 'Define/*') { 'Define/' } else { '' }
     foreach ($line in Get-Content (Join-Path $res $f)) {
         if ($line -match '^\s*(//|#)') { continue }
         if ($line -match '"((?!Client[\\/])[^"]+\.[A-Za-z]+)"' -and -not (Exists ($base + $Matches[1]))) { Report $f $Matches[1] }   # Client\ assets are not in the repo
     }
+}
+
+foreach ($row in (Get-Content (Join-Path $res 'Define/DefineList.csv') | Where-Object { $_ -notmatch '^\s*(//|#)' } | ConvertFrom-Csv)) {
+    if (-not (Exists ('Define/' + $row.file))) { Report 'Define/DefineList.csv' $row.file }
 }
 
 # 2b. text catalog: every table of Text\<language>\index.csv exists
