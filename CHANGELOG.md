@@ -9,6 +9,7 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** the guide (Pang) steps are `Window/Guide.csv` (one row per step or event guide) instead of `Guide.inc`.
 - **Breaking:** the sound and music lists are `Audio/Sounds.csv` and `Audio/Music.csv` (id,file,note) instead of
   `sound.inc` / `default.bgm`.
 - **Breaking:** the help texts and the help tree are `Window/Help.csv` (keyword,text: one row per paragraph) and

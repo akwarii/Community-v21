@@ -1047,68 +1047,15 @@ BOOL CProject::LoadMotionProp( LPCTSTR lpszFileName )
 //sun: 12, tutorial improvement
 BOOL CProject::LoadGuideMaxSeq()
 {
-
-	CScript script;
-	if( script.Load(MakePath(DIR_CLIENT, "Guide.inc")) == FALSE )
-		return FALSE;
-
-	script.tok = 0;
+	// the highest guide level of Window/Guide.csv (the other columns are the client's)
 	m_nMaxSequence = 0;
-
-	while( script.tok != FINISHED )
-	{
-		script.GetNumber();
-
-		script.GetToken(); // {
-		if( *script.token  == '{' )
-		{
-			script.GetToken(); // BEGINNER
-			script.GetNumber();
-			script.GetToken(); // SHOWLEVEL
-			script.GetNumber();
-			script.GetToken(); // FLAG
-			script.GetNumber();
-			script.GetToken(); // KEY
-			script.GetNumber();
-			script.GetToken();
-
-			script.GetToken();
-			if( _strcmpi( script.token, "SEQUENCE" ) == 0 )
-			{
-				script.GetNumber();
-				script.GetToken();
-			}
-			if( _strcmpi( script.token, "LEVEL" ) == 0 )
-			{
-				int	nCurSeq = script.GetNumber();
-				if(m_nMaxSequence < nCurSeq) m_nMaxSequence = nCurSeq;
-				script.GetToken();
-			}
-			if( _strcmpi( script.token, "CONDITION" ) == 0 )
-			{
-				script.GetNumber();
-				script.GetToken();
-			}
-			if( _strcmpi( script.token, "INPUTCHAR" ) == 0 )
-			{
-				script.GetNumber();
-				script.GetToken();
-			}
-			if( _strcmpi( script.token, "INPUTSTR" ) == 0 )
-			{
-				script.GetToken();
-				script.GetToken();	// }
-				while(*script.token  != '}')
-				{
-					script.GetToken();	// }
-				}
-			}
-
-		}
-		else
-			script.GetToken();
-	}
-
+	FLTable kTable;
+	if( kTable.Load( MakePath( DIR_CLIENT, "Guide.csv" ), { { "level", FLColumn::INT } }, true ) == false )
+		return FALSE;
+	int nMax = 0;
+	for( const FLRow& kRow : kTable )
+		nMax = max( nMax, kRow.Int( "level" ) );
+	m_nMaxSequence = nMax;
 	return TRUE;
 }
 

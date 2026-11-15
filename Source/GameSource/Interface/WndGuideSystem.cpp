@@ -2,6 +2,7 @@
 //
 //////////////////////////////////////////////////////////////////////
 #include "StdAfx.h"
+#include "FLTable.h"
 #include "WndGuideSystem.h"
 
 //////////////////////////////////////////////////////////////////////
@@ -426,7 +427,7 @@ void CWndGuideSystem::OnInitialUpdate()
 	CPoint point( x, y );
 	Move( point );
 
-	LoadGuide( MakePath( DIR_CLIENT, "Guide.inc" ) );
+	LoadGuide( MakePath( DIR_CLIENT, "Guide.csv" ) );
 	//*
 	//Output text window
 	SAFE_DELETE(m_wndGuideText);
@@ -656,74 +657,35 @@ BOOL CWndGuideSystem::CheckCompletion(GUIDE_STRUCT Guide)
 
 BOOL CWndGuideSystem::LoadGuide( LPCTSTR lpszFileName )
 {
-	CScript script;
-	if( script.Load( lpszFileName ) == FALSE )
-		return FALSE;
-
 	if(m_mapGuide.size() || m_vecEventGuide.size()) return FALSE;
 
+	// Window/Guide.csv: one row per guide entry, in order
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "event", FLColumn::SYMBOL }, { "beginner", FLColumn::INT }, { "show_level", FLColumn::INT },
+		{ "flag", FLColumn::INT }, { "key", FLColumn::INT }, { "text", FLColumn::STRING }, { "sequence", FLColumn::INT },
+		{ "level", FLColumn::INT }, { "condition", FLColumn::INT }, { "input_char", FLColumn::INT },
+		{ "input_str", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "note", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
+		return FALSE;
+
 	GUIDE_STRUCT guidestruct;
-
-	script.tok = 0;
-
-	while( script.tok != FINISHED )
+	for( const FLRow& kRow : kTable )
 	{
 		guidestruct.init();
-		guidestruct.m_nEventMsg = script.GetNumber();
-
-		script.GetToken(); // {
-		if( *script.token  == '{' )
-		{
-			script.GetToken(); // BEGINNER
-			guidestruct.m_bBeginner = script.GetNumber();
-			script.GetToken(); // SHOWLEVEL
-			guidestruct.m_nShowLevel = script.GetNumber();
-			script.GetToken(); // FLAG
-			guidestruct.m_bFlag      = script.GetNumber();
-			script.GetToken(); // KEY
-			guidestruct.m_nkey = script.GetNumber();
-			guidestruct.m_str = "";
-			script.GetToken();
-			guidestruct.m_str	= script.Token;
-			script.GetToken();
-			if( _strcmpi( script.token, "SEQUENCE" ) == 0 )
-			{
-				guidestruct.m_nSequence = script.GetNumber();
-				script.GetToken();
-			}
-			if( _strcmpi( script.token, "LEVEL" ) == 0 )
-			{
-				guidestruct.m_nLevel = script.GetNumber();
-				script.GetToken();
-			}
-			if( _strcmpi( script.token, "CONDITION" ) == 0 )
-			{
-				guidestruct.m_nVicCondition = script.GetNumber();
-				script.GetToken();
-			}
-			if( _strcmpi( script.token, "INPUTCHAR" ) == 0 )
-			{
-				guidestruct.m_nInput = script.GetNumber();
-				script.GetToken();
-			}
-			if( _strcmpi( script.token, "INPUTSTR" ) == 0 )
-			{
-				script.GetToken();
-				guidestruct.m_strInput = script.Token;
-				script.GetToken();	// }
-				while(*script.token  != '}')
-				{
-					guidestruct.m_strInput.Format("%s%s", guidestruct.m_strInput.GetString(), script.token);
-					script.GetToken();	// }
-				}
-			}
-			if(guidestruct.m_nSequence != 0)
-				m_mapGuide.insert(mgValType(guidestruct.m_nSequence, guidestruct));
-			else
-				m_vecEventGuide.push_back(guidestruct);
-		}
+		guidestruct.m_nEventMsg		= kRow.Symbol( "event" );
+		guidestruct.m_bBeginner		= kRow.Int( "beginner" );
+		guidestruct.m_nShowLevel	= kRow.Int( "show_level" );
+		guidestruct.m_bFlag			= kRow.Int( "flag" );
+		guidestruct.m_nkey			= kRow.Int( "key" );
+		guidestruct.m_str			= kRow.Text( "text" ).c_str();
+		guidestruct.m_nSequence		= kRow.Int( "sequence" );
+		guidestruct.m_nLevel		= kRow.Int( "level" );
+		guidestruct.m_nVicCondition	= kRow.Int( "condition" );
+		guidestruct.m_nInput		= static_cast< UINT >( kRow.Int( "input_char" ) );
+		guidestruct.m_strInput		= kRow.String( "input_str" ).c_str();
+		if(guidestruct.m_nSequence != 0)
+			m_mapGuide.insert(mgValType(guidestruct.m_nSequence, guidestruct));	// a repeated sequence keeps its first entry
 		else
-			script.GetToken();
+			m_vecEventGuide.push_back(guidestruct);
 	}
 
 	m_bIsLoad = TRUE;
