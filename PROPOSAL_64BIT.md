@@ -86,8 +86,8 @@ readable; a 64-bit time needs a one-time DB conversion.
    change today's behaviour: prove the wire bytes with a packet dump before/after (same method as the data parity dumps).
 3. **Dependencies:** x64 DirectX SDK libs, x64 Lua lib, BugTrap x64, drop the dead libs, replace Miles and the Bugslayer handler
    (both also improve the 32-bit build: the replacements go in first on Win32).
-4. **Add the x64 platform** to the 19 `.vcxproj` and the solutions (library projects already list x64 configurations; the 9 game projects do
-   not), `build.ps1 -Platform x64`, output to `Bins/*/x64/`, smoke scripts and `setup-server.ps1` paths parameterized.
+4. **Add the x64 platform** to the `.vcxproj` and the solutions (the library projects already list x64 configurations, except
+   `bugtrap80.vcxproj`; the 9 game projects do not), `build.ps1 -Platform x64`, output to `Bins/*/x64/`, smoke scripts and `setup-server.ps1` paths parameterized.
 5. **Servers on x64** one at a time (World last), mixed with 32-bit peers thanks to step 2; then the client.
 6. **Drop Win32 (user decision 2026-11-15: no legacy 32-bit build once the port is finished).** Win32 is only kept as long as steps 2-5
    need it (to prove the wire bytes and to mix 32/64-bit peers). Once every server and the client run on x64:
