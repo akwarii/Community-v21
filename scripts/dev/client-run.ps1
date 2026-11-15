@@ -36,7 +36,7 @@ if ($dead.Count -gt 0) { Write-Error "servers exited before the client start: $(
 # (a fresh checkout or worktree has none: copy it from the main checkout)
 $ini = Join-Path $root 'Data\Resource\neuz.ini'
 if (-not (Test-Path $ini) -or -not (Select-String -Path $ini -Pattern '^account "' -Quiet)) {
-    Write-Warning "no saved account in $ini: the login will stop at the account field (copy neuz.ini from a checkout that has one)"
+    Write-Warning "no saved account in ${ini}: the login will stop at the account field (copy neuz.ini from a checkout that has one)"
 }
 
 $p = Start-Process (Join-Path $root 'Client\Neuz.exe') -WorkingDirectory (Join-Path $root 'Data\Resource') -PassThru
