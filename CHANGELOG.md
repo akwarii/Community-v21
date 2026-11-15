@@ -19,6 +19,11 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - 5,778 catalog texts that nothing names any more (texts of removed windows, items and quests, the old patch client) were removed;
   the world region tables are kept whole, because their texts are named by world files that may not be downloaded.
 
+### Build & tooling
+- **Breaking:** the old content editors (Beast, Cola, Daisy, Miranda, SfxEditor in `Source/ToolSource`) are removed; use ATools
+  (WorldEditor, ModelEditor, GUIEditor, SfxEditor). ATools reads the original resource formats: the conversion from this tree's
+  tables comes after the data rework, until then it cannot open this tree's data.
+
 ### Server setup
 - The character PIN (second password after the character selection) is off when there is no `config.ini`; set
   `FLYFF_2ND_PASSWORD=1` for the servers and the client to turn it on. `scripts/dev/client-run.ps1` now logs in with the keyboard and enters the world.

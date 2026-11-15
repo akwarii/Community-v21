@@ -18,8 +18,13 @@ Solutions actually used: `LibrarySource/library80.sln`, `GameSource/all/all80.sl
 | `UnhandledException` | Crash handling |
 | `all` | Aggregate solution and `Dekane.hpp` (global config/includes) |
 
-## ToolSource — content and patch tools
-Only tools with a modern `.vcxproj` or an actively useful editor are kept. `Document/` holds the original (Korean) manuals.
+## ToolSource — patch and support tools
+The content editors are not here: world, model, SFX and window editing is done with [ATools](https://github.com/Trobiun/ATools)
+(WorldEditor, ModelEditor, SfxEditor, GUIEditor), which replaces the old Beast, Cola, SfxEditor and Daisy; Miranda (the
+text/item property editor) has no replacement, the data is plain CSV/TOML now. ATools reads the original resource formats: a
+conversion between those and this tree's tables comes after the data rework. Until then ATools cannot open this tree's data.
+Only tools with a modern `.vcxproj` or an actively useful editor are kept. `Document/` holds the original (Korean) manuals,
+including those of the removed editors (ATools works the same way).
 Removed as obsolete: Max5/8/9 exporters (Max2009 kept) and PatchClient v1 (superseded by `PatchClient_V2`),
 plus all VS2003/VS2005 `.vcproj` and `*71.sln` files that have a `.vcxproj` replacement.
 Everything removed is recoverable from git history.
