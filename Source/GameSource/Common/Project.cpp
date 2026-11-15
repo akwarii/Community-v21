@@ -476,8 +476,9 @@ BOOL CProject::LoadUltimateWeapon()
 
 BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 {
-	CScanner scanner;
-	if(scanner.Load( lpszFileName )==FALSE)
+	// Project.toml: the paths of the tables below; the order is fixed here (the old Masquerade.prj order)
+	FLToml kProject;
+	if( kProject.Load( lpszFileName ) == false )
 		return FALSE;
 
 #if !defined(__CLIENT)
@@ -518,90 +519,39 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 #endif // __WORLDSERVER
 
 
-	do
+	const std::vector< std::string > vecModels = kProject.Strings( "models" );
+	for( size_t i = 0; i < vecModels.size(); ++i )
+		m_modelMng.LoadScript( vecModels[ i ].c_str() );
+	g_WorldMng.LoadScript( kProject.String( "worlds" ).c_str() );
 	{
-		scanner.GetToken();
-		if( scanner.Token == "propTroupeSkill" )
-		{
-			scanner.GetToken();
-			LoadPropSkill( "Skill/propTroupeSkill.csv", &m_aPartySkill );
-		}
-		else if( scanner.Token == "propSkillAdd" )
-		{
-			scanner.GetToken();
-			LoadPropAddSkill( scanner.token );
-		}
-		else if( scanner.Token == "expTable" )
-		{
-			scanner.GetToken();
-			LoadExpTable();
-		}
-		else if( scanner.Token == "MotionProp" )
-		{
-			scanner.GetToken();
-			LoadMotionProp( scanner.token );
-		}
-		else if( scanner.Token == "propJob" )
-		{
-			scanner.GetToken();
-			LoadPropJob( "Character/Jobs.csv" );
-		}
-		else if( scanner.Token == "propSkill" )
-		{
-			scanner.GetToken();
-			LoadSkill();
-		}
-		else if( scanner.Token == "model" )
-		{
-			scanner.GetToken();
-			m_modelMng.LoadScript( scanner.token );
-		}
-		else if( scanner.Token == "propMover" )
-		{
-			scanner.GetToken();
-			if( !LoadPropMover( "Mover/propMover.csv" ) )
-				return FALSE;
-		}
-		else if( scanner.Token == "propCtrl" )
-		{
-			scanner.GetToken();
-			LoadPropCtrl( "Mover/InteractiveObjects.csv", &m_aPropCtrl );
-		}
-		else if( scanner.Token == "propItem" )
-		{
-			scanner.GetToken();
-			OnAfterLoadPropItem();
-		}
-		else if( scanner.Token == "character" )
-		{
-			scanner.GetToken();
-			LoadCharacter( scanner.token );
-		}
-		else if( scanner.Token == "world" )
-		{
-			scanner.GetToken();
-			g_WorldMng.LoadScript( scanner.token );
-		}
-		else if( scanner.Token == "terrain" )
-		{
-			scanner.GetToken();
+		const std::string strTerrain = kProject.String( "terrain" );
 #ifdef __CLIENT
 #ifdef __FLYFF_INITPAGE_EXT
-			if(!CWndBase::m_Theme.m_bLoadTerrainScript)
-				m_terrainMng.LoadScript( scanner.token );
+		if(!CWndBase::m_Theme.m_bLoadTerrainScript)
+			m_terrainMng.LoadScript( strTerrain.c_str() );
 #else //__FLYFF_INITPAGE_EXT
-			m_terrainMng.LoadScript( scanner.token );
+		m_terrainMng.LoadScript( strTerrain.c_str() );
 #endif //__FLYFF_INITPAGE_EXT
 #endif
-		}
-		else if( scanner.Token == "help" )
-		{
-			scanner.GetToken();
+	}
+	if( !LoadPropMover( kProject.String( "movers" ).c_str() ) )
+		return FALSE;
+	OnAfterLoadPropItem();
+	kProject.String( "skills" );	// read by the database server; LoadSkill names its tables itself
+	LoadSkill();
+	LoadPropSkill( "Skill/propTroupeSkill.csv", &m_aPartySkill );
+	LoadPropJob( "Character/Jobs.csv" );
+	LoadPropCtrl( "Mover/InteractiveObjects.csv", &m_aPropCtrl );
+	LoadPropAddSkill( kProject.String( "skill_levels" ).c_str() );
+	LoadCharacter( kProject.String( "characters" ).c_str() );
+	LoadExpTable();
+	{
+		const std::string strHelp = kProject.String( "help" );
 #ifdef __CLIENT
-			LoadHelp( scanner.token );
+		LoadHelp( strHelp.c_str() );
 #endif
-		}
-	} while(scanner.tok!=FINISHED);
+	}
+	kProject.ReportUnused();
 
 	if( !LoadCombatConstants( "Settings/Combat.toml" ) )
 		return FALSE;

@@ -1672,7 +1672,7 @@ BOOL CNeuzApp::KillWindow( int wParam )
 
 unsigned int __stdcall LoadProperty( void* p )
 {
-	BOOL bOK = prj.OpenProject( "Masquerade.prj" );
+	BOOL bOK = prj.OpenProject( "Project.toml" );
 	if( FALSE == bOK )
 	{
 		//Per the spec manager's problem-occurrence system, the client is killed too.

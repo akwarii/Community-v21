@@ -664,7 +664,7 @@ BOOL Script( LPCSTR lpszFileName )
 		}
 		//////////////////////////////////////////////////////////////////////////
 
-		if( !prj.OpenProject( "masquerade.prj" ) )
+		if( !prj.OpenProject( "Project.toml" ) )
 		{
 			g_MyTrace.Add( FLMyTrace::Key( "status" ), FALSE, "Fail to open project" );
 			return FALSE;

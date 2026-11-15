@@ -1,0 +1,13 @@
+# The tables the project loaders (CProject::OpenProject of the client, the world and the database server) read at start,
+# in this order: models, worlds, terrain (client), movers, items, skills, party skills, jobs, interactive objects,
+# skill levels, characters, experience tables, help (client). Only the paths below are read from here; the other tables
+# are named in the loaders themselves.
+
+models = ["Model/mdlObj.script", "Model/mdlDyna.script"]
+worlds = "World/Worlds.csv"
+terrain = "Model/Terrain.script"
+movers = "Mover/propMover.csv"
+skills = "Skill/propSkill.csv"          # read by the database server (the others load Skill/propSkill.csv themselves)
+skill_levels = "Skill/propSkillAdd.csv"
+characters = "NPC/Npcs.csv"
+help = "Window/Help.csv"

@@ -342,11 +342,11 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 		}
 		//////////////////////////////////////////////////////////////////////////
 
-		if( !prj.OpenProject( "Masquerade.prj" ) )
+		if( !prj.OpenProject( "Project.toml" ) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "OpenProject ERROR check Masquerade.prj" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "OpenProject ERROR check Project.toml" ) );
 			TCHAR szMsg[256] = { 0, };
-			FLSPrintf( szMsg, _countof( szMsg ), "Read Failed. - %s", "Masquerade.prj" );
+			FLSPrintf( szMsg, _countof( szMsg ), "Read Failed. - %s", "Project.toml" );
 			AfxMessageBox( szMsg, MB_OK );
 			return FALSE;
 		}

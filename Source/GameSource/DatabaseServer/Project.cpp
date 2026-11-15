@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "FLToml.h"
 #include "../Common/FLTable.h"
 #include "project.h"
 //#include "company.h"
@@ -91,8 +92,9 @@ int SortJobSkill( const void *arg1, const void *arg2 )
 
 BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 {
-	CScanner s;
-	if( s.Load( lpszFileName )	== FALSE )
+	// Project.toml: the worlds, movers and skills tables (the other keys are the client's and the world server's)
+	FLToml kProject;
+	if( kProject.Load( lpszFileName ) == false )
 		return FALSE;
 
 	if( LoadPreFiles() == false )
@@ -112,18 +114,11 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	//////////////////////////////////////////////////////////////////////////
 
 
-	do {
-		s.GetToken();
-
-		if( s.Token == _T( "propMover" ) )
-		{
-			s.GetToken();
-			LoadPropMover( s.token );
-		}
-		else if( s.Token == _T( "propSkill" ) )
-		{
-			s.GetToken();
-			LoadPropSkill( s.token, &m_aPropSkill );
+	// the old Masquerade.prj order: worlds, movers, skills, experience tables
+	LoadDefOfWorld( kProject.String( "worlds" ).c_str() );
+	LoadPropMover( kProject.String( "movers" ).c_str() );
+	{
+			LoadPropSkill( kProject.String( "skills" ).c_str(), &m_aPropSkill );
 			memset( m_aJobSkillNum, 0, sizeof(m_aJobSkillNum ) );
 			for( int i = 1; i < m_aPropSkill.GetSize(); i++ )
 			{
@@ -153,18 +148,8 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 				SkillProp** apJobSkill	= m_aJobSkill[i];
 				qsort( (void*)apJobSkill, (size_t)m_aJobSkillNum[i], sizeof(SkillProp*), SortJobSkill );
 			}
-		}
-		else if( s.Token == _T( "world" ) )
-		{
-			s.GetToken();
-			LoadDefOfWorld( s.token );
-		}
-		else if( s.Token == _T( "expTable" ) )
-		{
-			s.GetToken();
-			LoadExpTable();
-		}
-	}	while( s.tok != FINISHED );
+	}
+	LoadExpTable();
 
 	LoadBeginPos();
 	LoadJobItem();
