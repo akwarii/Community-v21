@@ -11,7 +11,10 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ### Data
 - Quest items are one `Quest/questItem.csv` with a `role` column instead of five item tables.
 - The data-only Lua scripts (PC bang, master/pupil, event monsters, quiz event) are TOML/CSV now; Lua stays for real logic only.
+- **Breaking:** `Lua/ItemExtract.lua`, `Lua/BarunaNpc.lua` and `Lua/MonsterSkill.lua` are replaced by `ItemData/ExtractChance.csv`,
+  `ItemData/BarunaNpcLevels.csv` + `BarunaNpcExp.csv` and `Mover/MonsterSkills.csv`; the Baruna NPC levels are no longer repeated in `Lua/ItemUpgrade.lua`.
 - `textClient.csv`: the colour column is optional (empty = white); the 68 plain strings moved to their own tables.
+
 
 ## 2026-11-04: Data conventions and feature folders
 

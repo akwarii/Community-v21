@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 #include ".\ItemUpgrade.h"
 #include <collecting.h>
 #include "User.h"
@@ -116,18 +117,19 @@ void CItemUpgrade::LoadScript()
 	lua.Pop(0);
 #ifdef BARUNA_UPGRADE_SMELT_SAFETY
 	// Varuna refine
-	lua.GetGloabal( "tBarunaNPCLevel" );
- 	lua.PushNil();
- 	while( lua.TableLoop( -2 ) )
- 	{
- 		__BARUNA_NPC_LEVEL barunaNPCLevel;
-		barunaNPCLevel.dwExpRequired = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwExpRequired" ));
-		barunaNPCLevel.dwAdditionalSuccessProp = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwAdditionalSuccessProp" ));
-
-		m_mapBarunaNPCLevel.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), barunaNPCLevel ) );
-		lua.Pop( 1 );
-  	}
-	lua.Pop(0);
+	{	// the Baruna NPC levels (also read by FLBarunaUpgradeNpc)
+		FLTable kLevels;
+		if( kLevels.Load( "ItemData/BarunaNpcLevels.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "exp_required", FLColumn::UINT }, { "success_bonus_10k", FLColumn::UINT } } ) )
+		{
+			for( const FLRow& kRow : kLevels )
+			{
+				__BARUNA_NPC_LEVEL barunaNPCLevel;
+				barunaNPCLevel.dwExpRequired			= kRow.UInt( "exp_required" );
+				barunaNPCLevel.dwAdditionalSuccessProp	= kRow.UInt( "success_bonus_10k" );
+				m_mapBarunaNPCLevel.insert( make_pair( kRow.Int( "level" ), barunaNPCLevel ) );
+			}
+		}
+	}
 
 	lua.GetGloabal( "tBarunaWeaponEnchant" );
  	lua.PushNil();

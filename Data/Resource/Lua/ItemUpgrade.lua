@@ -54,18 +54,7 @@ AddAttribute(	20,		100,		3000,			3000,			3500		)
 ----------------------------------------------------------
 -- Baruna refine -------------------------------------------
 ----------------------------------------------------------
-tBarunaNPCLevel = {}
-function AddBarunaLevel( dwNum, dwExpRequired, dwAdditionalSuccessProp )
-	tBarunaNPCLevel[dwNum] 				= {}
-	tBarunaNPCLevel[dwNum].dwExpRequired		= dwExpRequired
-	tBarunaNPCLevel[dwNum].dwAdditionalSuccessProp  = dwAdditionalSuccessProp
-end
---			Level, Cumulative EXP, Additional refine success rate % (the % value is n/10000)
-AddBarunaLevel( 	1,	100,		50	)	
-AddBarunaLevel(		2,	350,		100	)
-AddBarunaLevel(		3,	900,		250	)
-AddBarunaLevel(		4,	2050,		400	)
-AddBarunaLevel(		5,	4400,		500	)
+-- the Baruna NPC levels are ItemData/BarunaNpcLevels.csv
 
 
 

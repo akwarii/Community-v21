@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 #include "FLBarunaUpgradeNpc.h"
 
 
@@ -28,113 +29,60 @@ void	FLBarunaUpgradeNpc::Clear()
 	m_mapBarunaNPCExpRandomOption.clear();
 }
 
+// ItemData/BarunaNpcLevels.csv (levels 1, 2 ... with a rising exp_required) and ItemData/BarunaNpcExp.csv
 bool	FLBarunaUpgradeNpc::LoadScript()
 {
-	CLuaBase kLua;
-
-	const TCHAR szFileName[]	= _T( "Lua/BarunaNpc.lua" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( kLua.RunScript( szFullPath ) != 0 )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+	FLTable kLevels;
+	if( kLevels.Load( "ItemData/BarunaNpcLevels.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "exp_required", FLColumn::UINT }, { "success_bonus_10k", FLColumn::UINT } } ) == false )
 		return false;
-	}
-
-	//Level
-	char * szBarunaNPCLevel = "tBarunaNPCLevel";
-	kLua.GetGloabal( szBarunaNPCLevel );
-	kLua.PushNil();
 
 	DWORD dwExpRequiredOld	= 0;
-	for( DWORD dwValidLevel = 1; kLua.TableLoop( -2 ); ++dwValidLevel )
+	DWORD dwValidLevel		= 0;
+	for( const FLRow& kRow : kLevels )
 	{
-		const DWORD dwLevel			= static_cast< DWORD >( kLua.ToNumber( -2 ) );
+		++dwValidLevel;
+		const DWORD dwLevel			= static_cast< DWORD >( kRow.Int( "level" ) );
 		if( dwValidLevel != dwLevel )			//Check for missing level values
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ MISSING LEVEL : ItemKind(%s) Level(%d) ]" ), szBarunaNPCLevel, dwValidLevel );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ MISSING LEVEL : ItemData/BarunaNpcLevels.csv Level(%d) ]" ), dwValidLevel );
 			RELEASE_BREAK;
 			return false;
 		}
 
 		T_BARUNA_NPC_LEVEL LevelElem = { 0 };
-
-		LevelElem.dwExpRequired	= static_cast< DWORD >( kLua.GetFieldToNumber( -1, "dwExpRequired" ) );
+		LevelElem.dwExpRequired	= kRow.UInt( "exp_required" );
 		if( LevelElem.dwExpRequired <= dwExpRequiredOld )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID dwExpRequired : ItemKind(%s) Level(%u) dwExpRequired(%u) OldExpRequired(%u) ]" ), szBarunaNPCLevel, dwValidLevel, LevelElem.dwExpRequired, dwExpRequiredOld );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID exp_required : ItemData/BarunaNpcLevels.csv Level(%u) exp_required(%u) previous(%u) ]" ), dwValidLevel, LevelElem.dwExpRequired, dwExpRequiredOld );
 			RELEASE_BREAK;
 			return false;
 		}
-
-		LevelElem.dwEachExp			= LevelElem.dwExpRequired - dwExpRequiredOld;
-		dwExpRequiredOld				= LevelElem.dwExpRequired;
+		LevelElem.dwEachExp					= LevelElem.dwExpRequired - dwExpRequiredOld;
+		dwExpRequiredOld					= LevelElem.dwExpRequired;
 		m_dwExpLimit						= LevelElem.dwExpRequired;
-
-		LevelElem.dwAdditionalSuccessProp= static_cast< DWORD >( kLua.GetFieldToNumber( -1, "dwAdditionalSuccessProp" ) );
-
-		kLua.Pop( 1 );
-
+		LevelElem.dwAdditionalSuccessProp	= kRow.UInt( "success_bonus_10k" );
 		m_tblBarunaNPCLevel.insert( MapBarunaNPCLevelTbl::value_type( dwLevel, LevelElem ) );
-
 	}
-	kLua.Pop( 0 );
 
-	//////////////////////////////////////////////////////////////////////////
-	// Acquired experience
-	kLua.GetGloabal( "tBarunaNPCExpEnchantGeneral" );
-	kLua.PushNil();
-	while( kLua.TableLoop( -2 ) )
+	FLTable kExp;
+	if( kExp.Load( "ItemData/BarunaNpcExp.csv", { { "upgrade", FLColumn::STRING }, { "upgrade_level", FLColumn::UINT }, { "success_exp", FLColumn::UINT }, { "fail_exp", FLColumn::UINT }, { "minus_exp", FLColumn::UINT } } ) == false )
+		return false;
+	for( const FLRow& kRow : kExp )
 	{
+		const std::string strUpgrade	= kRow.String( "upgrade" );
+		MapBarunaNPCExp* pMap	= strUpgrade == "enchant_general" ? &m_mapBarunaNPCExpEnchantGeneral : strUpgrade == "enchant_attribute" ? &m_mapBarunaNPCExpEnchantAttribute
+			: strUpgrade == "random_option" ? &m_mapBarunaNPCExpRandomOption : NULL;
+		if( pMap == NULL )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE ItemData/BarunaNpcExp.csv row %d upgrade: %s is not enchant_general, enchant_attribute or random_option ]" ), (int)kRow.Index() + 1, strUpgrade.c_str() );
+			return false;
+		}
 		T_BARUNA_NPC_EXP kBarunaNPCExp;
-
-		DWORD dwUpgradeLevel			= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwUpgradeLevel" ) );
-		kBarunaNPCExp.dwSuccessExp		= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwSuccessExp" ) );
-		kBarunaNPCExp.dwFailExp			= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwFailExp" ) );
-		kBarunaNPCExp.dwMinusExp		= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwMinusExp" ) );
-
-		m_mapBarunaNPCExpEnchantGeneral.insert( MapBarunaNPCExp::value_type( dwUpgradeLevel, kBarunaNPCExp ) );
-
-		kLua.Pop( 1 );
+		kBarunaNPCExp.dwSuccessExp		= kRow.UInt( "success_exp" );
+		kBarunaNPCExp.dwFailExp			= kRow.UInt( "fail_exp" );
+		kBarunaNPCExp.dwMinusExp		= kRow.UInt( "minus_exp" );
+		pMap->insert( MapBarunaNPCExp::value_type( kRow.UInt( "upgrade_level" ), kBarunaNPCExp ) );
 	}
-	kLua.Pop( 0 );
-
-	kLua.GetGloabal( "tBarunaNPCExpEnchantAttribute" );
-	kLua.PushNil();
-	while( kLua.TableLoop( -2 ) )
-	{
-		T_BARUNA_NPC_EXP kBarunaNPCExp;
-
-		DWORD dwUpgradeLevel			= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwUpgradeLevel" ) );
-		kBarunaNPCExp.dwSuccessExp		= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwSuccessExp" ) );
-		kBarunaNPCExp.dwFailExp			= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwFailExp" ) );
-		kBarunaNPCExp.dwMinusExp		= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwMinusExp" ) );
-
-		m_mapBarunaNPCExpEnchantAttribute.insert( MapBarunaNPCExp::value_type( dwUpgradeLevel, kBarunaNPCExp ) );
-
-		kLua.Pop( 1 );
-	}
-	kLua.Pop( 0 );
-
-	kLua.GetGloabal( "tBarunaNPCExpRandomOption" );
-	kLua.PushNil();
-	while( kLua.TableLoop( -2 ) )
-	{
-		T_BARUNA_NPC_EXP kBarunaNPCExp;
-
-		DWORD dwUpgradeLevel			= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwUpgradeLevel" ) );
-		kBarunaNPCExp.dwSuccessExp		= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwSuccessExp" ) );
-		kBarunaNPCExp.dwFailExp			= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwFailExp" ) );
-		kBarunaNPCExp.dwMinusExp		= static_cast<DWORD>( kLua.GetFieldToNumber( -1, "dwMinusExp" ) );
-
-		m_mapBarunaNPCExpRandomOption.insert( MapBarunaNPCExp::value_type( dwUpgradeLevel, kBarunaNPCExp ) );
-
-		kLua.Pop( 1 );
-	}
-	kLua.Pop( 0 );
-	//////////////////////////////////////////////////////////////////////////
 
 	return true;
 }

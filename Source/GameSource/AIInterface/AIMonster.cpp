@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 #include "AIMonster.h"
 #include "defineLanguage.h"
 #include "DialogMsg.h"
@@ -2094,58 +2095,41 @@ CMonsterSkill* CMonsterSkill::GetInstance( void )
 	return &sMonsterSkill;
 }
 
+// Mover/MonsterSkills.csv
 void CMonsterSkill::LoadScript()
 {
-	CLuaBase Lua;
-
-	const TCHAR szFileName[]	= _T( "Lua/MonsterSkill.lua" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( Lua.RunScript( szFullPath ) != 0 )
+	FLTable kTable;
+	if( kTable.Load( "Mover/MonsterSkills.csv", { { "monster", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "attack", FLColumn::STRING }, { "skill", FLColumn::SYMBOL, FLColumn::REQUIRED, "SI_" },
+		{ "skill_level", FLColumn::UINT }, { "hits", FLColumn::INT }, { "range", FLColumn::INT }, { "prob_100", FLColumn::INT }, { "seconds", FLColumn::UINT }, { "ignore_prob", FLColumn::BOOL } } ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), "Mover/MonsterSkills.csv" );
 		exit(0);
 	}
 
-	Lua.GetGloabal( "tMonsterSkill" );
-	Lua.PushNil();
-	while( Lua.TableLoop( -2 ) )
+	for( const FLRow& kRow : kTable )
 	{
-		DWORD dwMonsterId = CScript::GetDefineNum( Lua.GetFieldToString( -1, "strMonsterId" ) );
-		std::vector<__MONSTERSKILL> vecMonsterSkill;
+		const DWORD dwMonsterId	= static_cast<DWORD>( kRow.Symbol( "monster" ) );
+		const std::string strAttack	= kRow.String( "attack" );
+		__MONSTERSKILL monsterSkill;
+		monsterSkill.dwAtkMethod	= strAttack == "MELEE" ? 1 : strAttack == "RANGE" ? 2 : 0;
+		if( monsterSkill.dwAtkMethod == 0 )
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Mover/MonsterSkills.csv row %d attack: %s is not MELEE or RANGE ]" ), (int)kRow.Index() + 1, strAttack.c_str() );
+		monsterSkill.dwSkillID			= static_cast<DWORD>( kRow.Symbol( "skill" ) );
+		monsterSkill.dwSkillLV			= kRow.UInt( "skill_level" );
+		monsterSkill.nHitCount			= kRow.Int( "hits" ) - 1;
+		monsterSkill.nRange				= kRow.Int( "range" );
+		monsterSkill.nApplyProbabilty	= kRow.Int( "prob_100" );
+		monsterSkill.dwSkillTime		= static_cast<DWORD>( SEC( kRow.UInt( "seconds" ) ) );
+		monsterSkill.bIgnoreSkillProb	= kRow.Bool( "ignore_prob" );
 
-		Lua.GetField( -1, "tSkill" );
-		Lua.PushNil();
-		while( Lua.TableLoop( -2 ) )
+		SkillProp* pSkillProp = prj.GetSkillProp( monsterSkill.dwSkillID );
+		if( !pSkillProp || monsterSkill.dwSkillLV < 1	|| monsterSkill.dwSkillLV > pSkillProp->dwExpertMax )
 		{
-			__MONSTERSKILL monsterSkill;
-			monsterSkill.dwAtkMethod	= static_cast<DWORD>( Lua.GetFieldToNumber( -1, "nAtkMethod" ) );
-			monsterSkill.dwSkillID	= CScript::GetDefineNum( Lua.GetFieldToString( -1, "strSkillId" ) );
-			monsterSkill.dwSkillLV	= static_cast<DWORD>( Lua.GetFieldToNumber( -1, "dwSkillLv" ) );
-			monsterSkill.nHitCount	= static_cast<int>( Lua.GetFieldToNumber( -1, "nHitCount" ) );
-			monsterSkill.nRange = static_cast<int>( Lua.GetFieldToNumber( -1, "nRange" ) );
-			monsterSkill.nApplyProbabilty = static_cast<int>( Lua.GetFieldToNumber( -1, "nProb" ) );
-			monsterSkill.dwSkillTime = static_cast<DWORD>( Lua.GetFieldToNumber( -1, "dwSkillTime" ) );
-			monsterSkill.bIgnoreSkillProb = Lua.GetFieldToBool( -1, "bIgnore" ) ? true : false;
-
-			SkillProp* pSkillProp = prj.GetSkillProp( monsterSkill.dwSkillID );
-			if( !pSkillProp || monsterSkill.dwSkillLV < 1	|| monsterSkill.dwSkillLV > pSkillProp->dwExpertMax )
-			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Out of Skill Level Range -> CMonsterSkill::LoadScript() - %d, %s, %d" ), dwMonsterId, Lua.GetFieldToString( -1, "strSkillId" ), monsterSkill.dwSkillLV );
-				FLASSERT(0);
-			}
-
-			vecMonsterSkill.push_back( monsterSkill );
-			Lua.Pop( 1 );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Out of Skill Level Range -> CMonsterSkill::LoadScript() - %d, %s, %d" ), dwMonsterId, kRow.String( "skill" ).c_str(), monsterSkill.dwSkillLV );
+			FLASSERT(0);
 		}
-
-		m_mapMonsterSkill.insert( make_pair( dwMonsterId, vecMonsterSkill ) );
-		Lua.Pop( 2 );
+		m_mapMonsterSkill[ dwMonsterId ].push_back( monsterSkill );
 	}
-
-	Lua.Pop(0);
 }
 
 DWORD CMonsterSkill::GetMonsterSkillLevel( CMover* pAttacker, DWORD dwSkillId )

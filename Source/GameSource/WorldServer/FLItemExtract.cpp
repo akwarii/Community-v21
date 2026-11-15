@@ -1,5 +1,6 @@
 
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 #include "FLItemExtract.h"
 
 
@@ -25,64 +26,27 @@ void	FLItemExtract::Clear()
 	m_mapOperExtractProb.clear();
 }
 
+// ItemData/ExtractChance.csv: per item kind and item level range the chance (n/10000) and count of Oper and Oper pieces
 bool	FLItemExtract::LoadScript()
 {
-	CLuaBase kLua;
-
-	const TCHAR szFileName[]	= _T( "Lua/ItemExtract.lua" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( kLua.RunScript( szFullPath ) != 0 )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+	FLTable kTable;
+	if( kTable.Load( "ItemData/ExtractChance.csv", { { "item_kind", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK" }, { "min_level", FLColumn::INT }, { "max_level", FLColumn::INT },
+		{ "oper_prob_10k", FLColumn::INT }, { "oper_min", FLColumn::INT }, { "oper_max", FLColumn::INT }, { "piece_prob_10k", FLColumn::INT }, { "piece_min", FLColumn::INT }, { "piece_max", FLColumn::INT } } ) == false )
 		return false;
-	}
 
-	//////////////////////////////////////////////////////////////////////////
-	// Offer extraction probability
-	kLua.GetGloabal( "tOperExtract" );
-	kLua.PushNil();
-	while( kLua.TableLoop( -2 ) )
+	for( const FLRow& kRow : kTable )
 	{
 		T_OPER_EXTRACT_PROB tOperExtractProb;
-
-		int	nItemKind	= static_cast<int>( CScript::GetDefineNum( kLua.GetFieldToString( -1, "strItemKind" ) ) );
-
-		kLua.GetField( -1, "tOperProb" );
-		kLua.PushNil();
-		while( kLua.TableLoop( -2 ) )
-		{
-			tOperExtractProb.nItemMinLevel			= static_cast<int>( kLua.GetFieldToNumber( -1, "dwItemMinLevel" ) );
-			tOperExtractProb.nItemMaxLevel			= static_cast<int>( kLua.GetFieldToNumber( -1, "dwItemMaxLevel" ) );
-			tOperExtractProb.nOperExtractProb		= static_cast<int>( kLua.GetFieldToNumber( -1, "nOperProb" ) );
-			tOperExtractProb.nOperMinNum			= static_cast<int>( kLua.GetFieldToNumber( -1, "nOperMinNum" ) );
-			tOperExtractProb.nOperMaxNum			= static_cast<int>( kLua.GetFieldToNumber( -1, "nOperMaxNum" ) );
-			tOperExtractProb.nOperPieceExtractProb	= static_cast<int>( kLua.GetFieldToNumber( -1, "nOperPieceProb" ) );
-			tOperExtractProb.nOperPieceMinNum		= static_cast<int>( kLua.GetFieldToNumber( -1, "nOperPieceMinNum" ) );
-			tOperExtractProb.nOperPieceMaxNum		= static_cast<int>( kLua.GetFieldToNumber( -1, "nOperPieceMaxNum" ) );
-
-			MAP_OPER_EXTRACT_PROB::iterator it = m_mapOperExtractProb.find( nItemKind );
-			if( it != m_mapOperExtractProb.end() )
-			{
-				it->second.push_back( tOperExtractProb );
-			}
-			else
-			{
-				std::vector<T_OPER_EXTRACT_PROB>		vectOperExtractProb;
-				vectOperExtractProb.push_back( tOperExtractProb );
-				m_mapOperExtractProb.insert( MAP_OPER_EXTRACT_PROB::value_type( nItemKind, vectOperExtractProb ) );
-			}
-
-			kLua.Pop( 1 );
-		}
-		kLua.Pop( 1 );
-
-		kLua.Pop( 1 );
+		tOperExtractProb.nItemMinLevel			= kRow.Int( "min_level" );
+		tOperExtractProb.nItemMaxLevel			= kRow.Int( "max_level" );
+		tOperExtractProb.nOperExtractProb		= kRow.Int( "oper_prob_10k" );
+		tOperExtractProb.nOperMinNum			= kRow.Int( "oper_min" );
+		tOperExtractProb.nOperMaxNum			= kRow.Int( "oper_max" );
+		tOperExtractProb.nOperPieceExtractProb	= kRow.Int( "piece_prob_10k" );
+		tOperExtractProb.nOperPieceMinNum		= kRow.Int( "piece_min" );
+		tOperExtractProb.nOperPieceMaxNum		= kRow.Int( "piece_max" );
+		m_mapOperExtractProb[ static_cast<DWORD>( kRow.Symbol( "item_kind" ) ) ].push_back( tOperExtractProb );
 	}
-	kLua.Pop( 0 );
-	//////////////////////////////////////////////////////////////////////////
 
 	return true;
 }

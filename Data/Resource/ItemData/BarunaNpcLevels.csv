@@ -1,0 +1,7 @@
+// Baruna NPC (the refine helper): experience needed for each level and the bonus it adds to the refine success chance (n/10000)
+level,exp_required,success_bonus_10k
+1,100,50
+2,350,100
+3,900,250
+4,2050,400
+5,4400,500
