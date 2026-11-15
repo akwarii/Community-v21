@@ -15,6 +15,10 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `ItemData/BarunaNpcLevels.csv` + `BarunaNpcExp.csv` and `Mover/MonsterSkills.csv`; the Baruna NPC levels are no longer repeated in `Lua/ItemUpgrade.lua`.
 - **Breaking:** the six `Lua/ItemUpgrade<Module>.lua` scripts (accessory, general, Baruna, costume, system pet, eat pet) are one set of tables in
   `ItemData/Upgrade/` (refine groups and levels, piercing, random options and their stat values, combination), each row naming its module.
+
+### Content
+- Card combination works again for its one card, `II_GEN_MAT_ELE_LIGHTING3`: the old Lua named it without quotes, so the item id was 0
+  and nothing ever matched.
 - `textClient.csv`: the colour column is optional (empty = white); the 68 plain strings moved to their own tables.
 
 ### Text & translation
