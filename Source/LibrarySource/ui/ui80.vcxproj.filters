@@ -11,9 +11,6 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="FLCmdOption.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
     <ClCompile Include="FLComboBox.cpp">
       <Filter>Source</Filter>
     </ClCompile>
@@ -28,9 +25,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="FLCmdOption.h">
-      <Filter>Header</Filter>
-    </ClInclude>
     <ClInclude Include="FLComboBox.h">
       <Filter>Header</Filter>
     </ClInclude>

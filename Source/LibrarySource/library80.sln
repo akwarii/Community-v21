@@ -16,8 +16,6 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "thread", "thread\thread80.v
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "crypto", "crypto\crypto80.vcxproj", "{D7BAED1B-C987-41DD-9692-F495257AA812}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "database", "database\database80.vcxproj", "{3973F325-5262-4F97-B3C5-4C7EE29EE1CF}"
-EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ui", "ui\ui80.vcxproj", "{78C8187A-FD6E-4F46-BF19-3526F660AFB7}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "bugtrap", "bugtrap\bugtrap80.vcxproj", "{C82BB1A2-CB43-4C22-B2B0-50C177DD9CC2}"
@@ -56,10 +54,6 @@ Global
 		{D7BAED1B-C987-41DD-9692-F495257AA812}.ReleaseDll|Win32.Build.0 = ReleaseDll|Win32
 		{D7BAED1B-C987-41DD-9692-F495257AA812}.ReleaseDll|x64.ActiveCfg = ReleaseDll|x64
 		{D7BAED1B-C987-41DD-9692-F495257AA812}.ReleaseDll|x64.Build.0 = ReleaseDll|x64
-		{3973F325-5262-4F97-B3C5-4C7EE29EE1CF}.ReleaseDll|Win32.ActiveCfg = ReleaseDll|Win32
-		{3973F325-5262-4F97-B3C5-4C7EE29EE1CF}.ReleaseDll|Win32.Build.0 = ReleaseDll|Win32
-		{3973F325-5262-4F97-B3C5-4C7EE29EE1CF}.ReleaseDll|x64.ActiveCfg = ReleaseDll|x64
-		{3973F325-5262-4F97-B3C5-4C7EE29EE1CF}.ReleaseDll|x64.Build.0 = ReleaseDll|x64
 		{78C8187A-FD6E-4F46-BF19-3526F660AFB7}.ReleaseDll|Win32.ActiveCfg = ReleaseDll|Win32
 		{78C8187A-FD6E-4F46-BF19-3526F660AFB7}.ReleaseDll|Win32.Build.0 = ReleaseDll|Win32
 		{78C8187A-FD6E-4F46-BF19-3526F660AFB7}.ReleaseDll|x64.ActiveCfg = ReleaseDll|x64

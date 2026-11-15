@@ -2,8 +2,8 @@
 #include "FLLogPubLoggingDialog.h"
 
 #include "../common/FLStringFunction.h"
-#include "../resource/FLCommonResourceIDs.h"
-#include "../resource/FLCommonResourceDefine.h"
+#include "FLCommonResourceIDs.h"
+#include "FLCommonResourceDefine.h"
 #include "../thread/FLAutoLock.h"
 
 
