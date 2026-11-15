@@ -3877,7 +3877,7 @@ void CDPDatabaseClient::OnQuizEventChanged( CAr & /*ar*/, DPID, DPID )
 	CQuiz::GetInstance()->LoadScript();
 	if( !CQuiz::GetInstance()->IsRun() )
 	{
-		FLINFO_LOG( PROGRAM_NAME, _T( "Lua/QuizEvent.lua reload complete!!!" ) );
+		FLINFO_LOG( PROGRAM_NAME, _T( "Event/QuizEvent.toml reload complete!!!" ) );
 	}
 }
 

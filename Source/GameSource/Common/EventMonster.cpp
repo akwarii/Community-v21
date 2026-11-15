@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "StdAfx.h"
+#include "FLTable.h"
 #include "EventMonster.h"
 
 //////////////////////////////////////////////////////////////////////
@@ -27,43 +28,29 @@ CEventMonster* CEventMonster::GetInstance( void )
 	return &sEventMonster;
 }
 
+// Mover/EventMonsters.csv
 void CEventMonster::LoadScript()
 {
 	if( _GetContentState( CT_DROP_ITEM_REFORM ) == CS_VER1 )
 		return;
 
-
-	CLuaBase lua;
-
-	const TCHAR szFileName[]	= _T( "Lua/EventMonster.lua" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( lua.RunScript( szFullPath ) != 0 )
+	FLTable kTable;
+	if( kTable.Load( "Mover/EventMonsters.csv", { { "monster", FLColumn::SYMBOL, FLColumn::UNIQUE, "MI_" }, { "level", FLColumn::INT }, { "loot_seconds", FLColumn::UINT },
+		{ "drop_range", FLColumn::FLOAT }, { "pet", FLColumn::BOOL }, { "gift_box", FLColumn::BOOL } } ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
 		FLASSERT(0);
+		return;
 	}
-
-	lua.GetGloabal( "tEventMonster" );
-	lua.PushNil();
-	while( lua.TableLoop( -2 ) )
+	for( const FLRow& kRow : kTable )
 	{
 		__EVENTMONSTER EventMonster;
-
-		DWORD	dwId = CScript::GetDefineNum( lua.GetFieldToString( -1, "strMonsterId" ) );
-		EventMonster.nLevel = static_cast<int>( lua.GetFieldToNumber( -1, "nLevel" ) );
-		EventMonster.dwLootTime = static_cast<DWORD>( lua.GetFieldToNumber( -1, "nLootTime" ) );
-		EventMonster.fItemDropRange = static_cast<float>( lua.GetFieldToNumber( -1, "fItemDropRange" ) );
-		EventMonster.bPet = lua.GetFieldToBool( -1, "bPet" );
-		EventMonster.bGiftBox = lua.GetFieldToBool( -1, "bGiftBox" );
-
-		m_mapEventMonster.insert( make_pair( dwId, EventMonster ) );
-		lua.Pop( 1 );
+		EventMonster.nLevel			= kRow.Int( "level" );
+		EventMonster.dwLootTime		= kRow.UInt( "loot_seconds" );
+		EventMonster.fItemDropRange	= kRow.Float( "drop_range" );
+		EventMonster.bPet			= kRow.Bool( "pet" );
+		EventMonster.bGiftBox		= kRow.Bool( "gift_box" );
+		m_mapEventMonster.insert( make_pair( static_cast<DWORD>( kRow.Symbol( "monster" ) ), EventMonster ) );
 	}
-
-	lua.Pop(0);
 }
 
 BOOL CEventMonster::IsEventMonster( DWORD dwId )

@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "StdAfx.h"
+#include "../Common/FLToml.h"
 #include "CampusHelper.h"
 
 #include "User.h"
@@ -192,57 +193,29 @@ void CCampusHelper::OnUpdatePlayerData( u_long idPlayer, PlayerData* pPlayerData
 	}
 }
 
+// Character/MasterPupil.toml
 void CCampusHelper::LoadScript()
 {
-	CLuaBase Lua;
-
-	const TCHAR szFileName[]	= _T( "Lua/Campus.lua" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( Lua.RunScript( szFullPath ) != 0 )
+	FLToml kToml;
+	if( kToml.Load( "Character/MasterPupil.toml" ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), "Character/MasterPupil.toml" );
 		exit(0);
 	}
-	m_dwRecoveryTime		=	static_cast<DWORD>( Lua.GetGlobalNumber( "RecoveryTime" ) );
-	m_nRecoveryPoint		=	static_cast<int>( Lua.GetGlobalNumber( "RecoveryPoint" ) );
-
-	Lua.GetGloabal( "tCampusQuest" );
-	Lua.PushNil();
-	while( Lua.TableLoop( -2 ) )
-	{
-		int nQuestId		=	static_cast<int>( CScript::GetDefineNum( Lua.GetFieldToString( -1, "strQuestId" ) ) );
-		m_vecCQuest.push_back( nQuestId );
-		Lua.Pop( 1 );
-	}
-	Lua.Pop( 0 );
-
-	Lua.GetGloabal( "tCampusBuff" );
-	Lua.PushNil();
-	while( Lua.TableLoop( -2 ) )
-	{
-		int nLevel			=	static_cast<int>( Lua.GetFieldToNumber( -1, "nLevel" ) );
-		DWORD dwBuffId		=	static_cast<DWORD>( CScript::GetDefineNum( Lua.GetFieldToString( -1, "strBuffId" ) ) );
-		m_mapCBuff.insert( MAP_CBUFF::value_type( nLevel, dwBuffId ) );
-		Lua.Pop( 1 );
-	}
-	Lua.Pop( 0 );
-
-	Lua.GetGloabal( "tCampusReward" );
-	Lua.PushNil();
-	while( Lua.TableLoop( -2 ) )
+	m_dwRecoveryTime	= static_cast<DWORD>( MIN( kToml.Int( "recovery_minutes" ) ) );
+	m_nRecoveryPoint	= kToml.Int( "recovery_points" );
+	for( const int nQuest : kToml.Symbols( "quests", "QUEST_" ) )
+		m_vecCQuest.push_back( nQuest );
+	for( const FLTomlTable& kBuff : kToml.Tables( "buff" ) )
+		m_mapCBuff.insert( MAP_CBUFF::value_type( kBuff.Int( "level" ), static_cast<DWORD>( kBuff.Symbol( "item", 0, "II_" ) ) ) );
+	for( const FLTomlTable& kReward : kToml.Tables( "reward" ) )
 	{
 		REWARD reward;
-		int nLevel				=	static_cast<int>( Lua.GetFieldToNumber( -1, "nLevel" ) );
-		reward.nMasterReward	=	static_cast<int>( Lua.GetFieldToNumber( -1, "nMasterReward" ) );
-		reward.nPupilReward		=	static_cast<int>( Lua.GetFieldToNumber( -1, "nPupilReward" ) );
-
-		m_mapCReward.insert( MAP_CREWORD::value_type( nLevel, reward ) );
-		Lua.Pop( 1 );
+		reward.nMasterReward	= kReward.Int( "master" );
+		reward.nPupilReward		= kReward.Int( "pupil" );
+		m_mapCReward.insert( MAP_CREWORD::value_type( kReward.Int( "level" ), reward ) );
 	}
-	Lua.Pop( 0 );
+	kToml.ReportUnused();
 }
 
 BOOL CCampusHelper::IsInviteAble( FLWSUser* pRequest, FLWSUser* pTarget )

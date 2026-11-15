@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "StdAfx.h"
+#include "FLToml.h"
 #include "PCBang.h"
 
 
@@ -103,40 +104,18 @@ CPCBang* CPCBang::GetInstance()
 	return & sPCBang;
 }
 
+// Character/InternetCafeBonus.toml: the exp and drop factors per hour played
 BOOL CPCBang::LoadScript()
 {
-	CLuaBase lua;
-
-	const TCHAR szFileName[]	= _T( "Lua/PCBang.lua" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( lua.RunScript( szFullPath ) != 0 )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+	FLToml kToml;
+	if( kToml.Load( "Character/InternetCafeBonus.toml" ) == false )
 		return FALSE;
-	}
-
-	lua.GetGloabal( "tExp" );
-	lua.PushNil();
-	while( lua.TableLoop( -2 ) )
-	{
-		m_vecfExp.push_back( static_cast<float>( lua.ToNumber( -1 ) ) );
-		lua.Pop( 1 );
-	}
-	lua.Pop( 0 );
-
-	lua.GetGloabal( "tDropRate" );
-	lua.PushNil();
-	while( lua.TableLoop( -2 ) )
-	{
-		m_vecfDropRate.push_back( static_cast<float>( lua.ToNumber( -1 ) ) );
-		lua.Pop( 1 );
-	}
-	lua.Pop( 0 );
-
-	return TRUE;
+	for( const float fFactor : kToml.Floats( "exp_by_hour" ) )
+		m_vecfExp.push_back( fFactor );
+	for( const float fFactor : kToml.Floats( "drop_rate_by_hour" ) )
+		m_vecfDropRate.push_back( fFactor );
+	kToml.ReportUnused();
+	return kToml.Ok() ? TRUE : FALSE;
 }
 
 

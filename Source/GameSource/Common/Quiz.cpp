@@ -3,6 +3,7 @@
 //////////////////////////////////////////////////////////////////////
 
 #include "StdAfx.h"
+#include "FLToml.h"
 #include "Quiz.h"
 
 #ifdef __WORLDSERVER
@@ -60,46 +61,41 @@ void CQuiz::LoadScript()
 	if( IsRun() )
 		return;
 
-	CLuaBase Lua;
-
-	const TCHAR szFileName[]	= _T( "Lua/QuizEvent.lua" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( Lua.RunScript( szFullPath ) != 0 )
+	// Event/QuizEvent.toml (times in seconds)
+	FLToml kToml;
+	if( kToml.Load( "Event/QuizEvent.toml" ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), "Event/QuizEvent.toml" );
 		return;
 	}
-	m_bAuto						= static_cast<BOOL>( Lua.GetGlobalBool( "AutoMode" ) );
-	m_nType						= static_cast<int>( Lua.GetGlobalNumber( "QuizType" ) );
-	m_dwEntranceTime			= static_cast<DWORD>( Lua.GetGlobalNumber( "EntranceTime" ) );
+	const std::string strType	= kToml.String( "type" );
+	m_bAuto						= kToml.Bool( "auto" ) ? TRUE : FALSE;
+	m_nType						= strType == "OX" ? TYPE_OX : strType == "4C" ? TYPE_4C : 0;
+	if( m_nType == 0 )
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ Event/QuizEvent.toml: type %s is not OX or 4C ]" ), strType.c_str() );
+	m_dwEntranceTime			= static_cast<DWORD>( SEC( kToml.Int( "entrance_seconds" ) ) );
 #ifdef __WORLDSERVER
-	m_nChannel					= static_cast<int>( Lua.GetGlobalNumber( "QuizChannel" ) );
+	m_nChannel					= kToml.Int( "channel" );
 	if( !m_nChannel )
 		m_nChannel = g_uIdofMulti;
 
-	Lua.GetGloabal( "tNPC" );
-	Lua.PushNil();
-	while( Lua.TableLoop( -2 ) )
+	for( const FLTomlTable& kNpc : kToml.Tables( "npc" ) )
 	{
-		m_sNPC.dwNPCId			= static_cast<DWORD>( CScript::GetDefineNum( Lua.GetFieldToString( -1, "strNPCId" ) ) );
-		m_sNPC.strCharKey		= Lua.GetFieldToString( -1, "strCharKey" );
-		m_sNPC.vPos.x			= static_cast<float>( Lua.GetFieldToNumber( -1, "xPos" ) );
-		m_sNPC.vPos.y			= static_cast<float>( Lua.GetFieldToNumber( -1, "yPos" ) );
-		m_sNPC.vPos.z			= static_cast<float>( Lua.GetFieldToNumber( -1, "zPos" ) );
-		Lua.Pop( 1 );
+		m_sNPC.dwNPCId			= static_cast<DWORD>( kNpc.Symbol( "mover", 0, "MI_" ) );
+		m_sNPC.strCharKey		= kNpc.String( "character" );
+		m_sNPC.vPos.x			= kNpc.Float( "x" );
+		m_sNPC.vPos.y			= kNpc.Float( "y" );
+		m_sNPC.vPos.z			= kNpc.Float( "z" );
 	}
-	Lua.Pop( 0 );
 
-	m_dwWaitTime				= static_cast<DWORD>( Lua.GetGlobalNumber( "WaitTime" ) );
-	m_dwQuestionTime			= static_cast<DWORD>( Lua.GetGlobalNumber( "QuestionTime" ) );
-	m_dwAnswerTime				= static_cast<DWORD>( Lua.GetGlobalNumber( "AnswerTime" ) );
-	m_dwWatchingZoneOpenTime	= static_cast<DWORD>( Lua.GetGlobalNumber( "WatchingZoneOpenTime" ) );
-	m_dwCloseWaitTime			= static_cast<DWORD>( Lua.GetGlobalNumber( "CloseWaitTime" ) );
-	m_dwPrizeItemId				= static_cast<DWORD>( CScript::GetDefineNum( Lua.GetGlobalString( "PrizeItemId" ) ) );
-	m_nPrizeItemNum				= static_cast<int>( Lua.GetGlobalNumber( "PrizeItemNum" ) );
+	m_dwWaitTime				= static_cast<DWORD>( SEC( kToml.Int( "wait_seconds" ) ) );
+	m_dwQuestionTime			= static_cast<DWORD>( SEC( kToml.Int( "question_seconds" ) ) );
+	m_dwAnswerTime				= static_cast<DWORD>( SEC( kToml.Int( "answer_seconds" ) ) );
+	m_dwWatchingZoneOpenTime	= static_cast<DWORD>( SEC( kToml.Int( "watching_zone_open_seconds" ) ) );
+	m_dwCloseWaitTime			= static_cast<DWORD>( SEC( kToml.Int( "close_wait_seconds" ) ) );
+	m_dwPrizeItemId				= static_cast<DWORD>( kToml.Symbol( "prize_item", 0, "II_" ) );
+	m_nPrizeItemNum				= kToml.Int( "prize_count" );
+	kToml.ReportUnused();
 #endif // __WORLDSERVER
 }
 #endif // defined(__DBSERVER) || defined(__WORLDSERVER)
