@@ -1,0 +1,1265 @@
+# Languages of the client: the LANG_ value (id), the folder (path) and file suffix of the per-language files, the
+# caption fonts, the GDI charset and ANSI code page, the face names, and the fonts of the client (font: name, size,
+# text colour and background colour as [A, R, G, B], outline, flags). Read by CLangMan::Load; strings are UTF-8 and
+# converted to the code page of the configured language. Some face names of the Japanese and Taiwan rows were
+# already garbled in the original file; they are kept as they were.
+
+[[language]]
+id = 0
+path = "Korean\\"
+file = "_KOR.txt"
+title = "Korean"
+font_first = "휴먼매직체"
+font_second = "굴림"
+div_title = 20
+div_caption = 50
+charset = 129
+code_page = 949
+face_nt = "Gulim"
+face_9x = "굴림"
+[[language.font]]
+name = "gulim"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "gulim"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "gulim"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Arial Black"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 1
+[[language.font]]
+name = "Arial Black"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "가을체"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 220]
+outline = 2
+flags = 8
+[[language.font]]
+name = "gulim"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "gulim"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "gulim"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "gulim"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+
+[[language]]
+id = 1
+path = "English\\"
+file = "_USA.txt"
+title = "English"
+font_first = "Verdana"
+font_second = "Verdana"
+div_title = 20
+div_caption = 50
+charset = 0
+code_page = 1252
+face_nt = "Verdana"
+face_9x = "Verdana"
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 220]
+outline = 2
+flags = 8
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+
+[[language]]
+id = 2
+path = "Japanese\\"
+file = "_JAP.txt"
+title = "Japanese"
+font_first = "MS Gothic"
+font_second = "MS Gothic"
+div_title = 40
+div_caption = 100
+charset = 128
+code_page = 932
+face_nt = "MS Gothic"
+face_9x = "굃굍 굊긕긘긞긏"
+[[language.font]]
+name = "MS Gothic"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "MS Gothic"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "gulim"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "MS Gothic"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 0
+[[language.font]]
+name = "MS Gothic"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "MS Gothic"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 220]
+outline = 2
+flags = 8
+[[language.font]]
+name = "MS Gothic"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "gulim"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "gulim"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "gulim"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+
+[[language]]
+id = 3
+path = "Chinese\\"
+file = "_CHI.txt"
+title = "Chinese"
+font_first = "MS Sans Serif"
+font_second = "MS Sans Serif"
+div_title = 20
+div_caption = 50
+charset = 136
+code_page = 950
+face_nt = "MingLiU"
+face_9x = "꾄ⁿ톱"
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 250]
+outline = 2
+flags = 8
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "MingLiU"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "MingLiU"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+
+[[language]]
+id = 4
+path = "Thailand\\"
+file = "_THA.txt"
+title = "Thailand"
+font_first = "MingLiU"
+font_second = "MingLiU"
+div_title = 20
+div_caption = 50
+charset = 222
+code_page = 874
+face_nt = "Microsoft Sans Serif"
+face_9x = "Microsoft Sans Serif"
+[[language.font]]
+name = "MS Sans Serif"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "MS Sans Serif"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "MS Sans Serif"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "MS Sans Serif"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 0
+[[language.font]]
+name = "MS Sans Serif"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "MS Sans Serif"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 250]
+outline = 2
+flags = 8
+[[language.font]]
+name = "MS Sans Serif"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "MS Sans Serif"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "MS Sans Serif"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "MS Sans Serif"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+
+[[language]]
+id = 5
+path = "Taiwan\\"
+file = "_TWN.txt"
+title = "Taiwan"
+font_first = "SimSun"
+font_second = "SimSun"
+div_title = 20
+div_caption = 50
+charset = 136
+code_page = 950
+face_nt = "MingLiU"
+face_9x = "꾄ⁿ톱"
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 250]
+outline = 2
+flags = 8
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "MingLiU"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "MingLiU"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+
+[[language]]
+id = 6
+path = "German\\"
+file = "_GER.txt"
+title = "German"
+font_first = "Trebuchet MS"
+font_second = "Trebuchet MS"
+div_title = 20
+div_caption = 50
+charset = 0
+code_page = 1252
+face_nt = "Trebuchet MS"
+face_9x = "Trebuchet MS"
+[[language.font]]
+name = "Trebuchet MS"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Trebuchet MS"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Trebuchet MS"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Trebuchet MS"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Trebuchet MS"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Trebuchet MS"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 220]
+outline = 2
+flags = 8
+[[language.font]]
+name = "Trebuchet MS"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "Trebuchet MS"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Trebuchet MS"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Trebuchet MS"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+
+[[language]]
+id = 7
+path = "Spanish\\"
+file = "_SPA.txt"
+title = "Spanish"
+font_first = "Verdana"
+font_second = "Verdana"
+div_title = 20
+div_caption = 50
+charset = 0
+code_page = 1252
+face_nt = "Verdana"
+face_9x = "Verdana"
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 220]
+outline = 2
+flags = 8
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+
+[[language]]
+id = 8
+path = "French\\"
+file = "_FRE.txt"
+title = "French"
+font_first = "Trebuchet MS"
+font_second = "Trebuchet MS"
+div_title = 20
+div_caption = 50
+charset = 0
+code_page = 1252
+face_nt = "Trebuchet MS"
+face_9x = "Trebuchet MS"
+[[language.font]]
+name = "Trebuchet MS"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Trebuchet MS"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Trebuchet MS"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Trebuchet MS"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Trebuchet MS"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Trebuchet MS"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 220]
+outline = 2
+flags = 8
+[[language.font]]
+name = "Trebuchet MS"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "Trebuchet MS"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Trebuchet MS"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Trebuchet MS"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+
+[[language]]
+id = 9
+path = "HongKong\\"
+file = "_HOK.txt"
+title = "Hongkong"
+font_first = "SimSun"
+font_second = "SimSun"
+div_title = 20
+div_caption = 50
+charset = 136
+code_page = 950
+face_nt = "MingLiU"
+face_9x = "꾄ⁿ톱"
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "MingLiU"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 250]
+outline = 2
+flags = 8
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "MingLiU"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "MingLiU"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "MingLiU"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+
+[[language]]
+id = 10
+path = "Portuguese\\"
+file = "_POR.txt"
+title = "Portuguese"
+font_first = "Verdana"
+font_second = "Verdana"
+div_title = 20
+div_caption = 50
+charset = 0
+code_page = 1252
+face_nt = "Verdana"
+face_9x = "Verdana"
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 220]
+outline = 2
+flags = 8
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+
+[[language]]
+id = 11
+path = "Vietnam\\"
+file = "_VTN.txt"
+title = "Vietnam"
+font_first = "Verdana"
+font_second = "Verdana"
+div_title = 20
+div_caption = 50
+charset = 0
+code_page = 1258
+face_nt = "Verdana"
+face_9x = "Verdana"
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 220]
+outline = 2
+flags = 8
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+
+[[language]]
+id = 12
+path = "Russian\\"
+file = "_RUS.txt"
+title = "Russian"
+font_first = "Tahoma"
+font_second = "Tahoma"
+div_title = 20
+div_caption = 50
+charset = 0
+code_page = 1251
+face_nt = "Tahoma"
+face_9x = "Tahoma"
+[[language.font]]
+name = "Tahoma"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Tahoma"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Tahoma"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Tahoma"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Tahoma"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Tahoma"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 220]
+outline = 2
+flags = 8
+[[language.font]]
+name = "Tahoma"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "Tahoma"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Tahoma"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Tahoma"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+
+[[language]]
+id = 13
+path = "Philippines\\"
+file = "_PHP.txt"
+title = "English"
+font_first = "Verdana"
+font_second = "Verdana"
+div_title = 20
+div_caption = 50
+charset = 0
+code_page = 1252
+face_nt = "Verdana"
+face_9x = "Verdana"
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 220]
+outline = 2
+flags = 8
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+
+[[language]]
+id = 14
+path = "Indonesia\\"
+file = "_ID.txt"
+title = "English"
+font_first = "Verdana"
+font_second = "Verdana"
+div_title = 20
+div_caption = 50
+charset = 0
+code_page = 1252
+face_nt = "Verdana"
+face_9x = "Verdana"
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 8
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 219, 111]
+bg_color = [255, 28, 28, 28]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 60, 60, 60]
+outline = 2
+flags = 0
+[[language.font]]
+name = "Verdana"
+size = 15
+color = [255, 255, 255, 255]
+bg_color = [255, 40, 100, 220]
+outline = 2
+flags = 8
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 11
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 9
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 1
+flags = 1
+[[language.font]]
+name = "Verdana"
+size = 13
+color = [255, 255, 255, 255]
+bg_color = [255, 0, 0, 0]
+outline = 0
+flags = 0

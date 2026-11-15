@@ -27,6 +27,6 @@ public:
 	// UTF-8 text in the ANSI code page of the configured language (what the game strings use).
 	static std::string ToCodePage( const std::string& strUtf8 );
 
-	// Folder name of a language (LANG_xxx value, e.g. "English"); "English" if unknown. Same names as the paths in Language/propLang.txt.
+	// Folder name of a language (LANG_xxx value, e.g. "English"); "English" if unknown. Same names as the paths in Language/Languages.toml.
 	static std::string LanguageFolder( int nLanguage );
 };

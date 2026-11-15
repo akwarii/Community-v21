@@ -1,6 +1,8 @@
 
 #include "StdAfx.h"
 #include "langman.h"
+#include "FLTextCatalog.h"
+#include "FLToml.h"
 
 
 //---------------------------------------------------------------------------------------------
@@ -30,100 +32,66 @@ CLangMan::~CLangMan()
 
 //---------------------------------------------------------------------------------------------
 // Load
-// param	: lpszFileName ( currently : Language/propLang.txt )
+// param	: lpszFileName ( currently : Language/Languages.toml )
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CLangMan::Load( LPCTSTR lpszFileName )
 {
 	FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[Language Manager] Cannot load file.") );
 
-	CScanner s;
-	if( FALSE == s.Load( lpszFileName, TRUE ) )
-		FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[Language Manager] Failed to read with scanner.") );
+	// Language/Languages.toml: one [[language]] per LANG_ value, its fonts as [[language.font]]; strings are UTF-8 and are
+	// converted to the code page of the configured language (as the scanner did)
+	FLToml kToml;
+	if( kToml.Load( lpszFileName ) == false )
+		FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[Language Manager] Failed to read [ %s ]."), lpszFileName );
 
-	DWORD dwLang( s.GetNumber() );	// dwLang
-
-	while( s.tok != FINISHED )
+	const std::vector< FLTomlTable > vecLanguages = kToml.Tables( "language" );
+	for( size_t nLang = 0; nLang < vecLanguages.size(); ++nLang )
 	{
+		const FLTomlTable& kLang = vecLanguages[ nLang ];
+		if( kLang.Need( "id" ) == false )
+			continue;
+		const DWORD dwLang = static_cast< DWORD >( kLang.Int( "id" ) );
+
 		PLANG_DATA	pData = new LANG_DATA();
-		FLERROR_ASSERT_LOG_DO( pData, continue, _T("[Language Manager] Failed to create language data - language number : [%u]."), dwLang );
+		FLStrcpy( pData->szPath, _countof( pData->szPath ), FLTextCatalog::ToCodePage( kLang.String( "path" ) ).c_str() );
+		FLStrcpy( pData->szFileName, _countof( pData->szFileName ), FLTextCatalog::ToCodePage( kLang.String( "file" ) ).c_str() );
+		FLStrcpy( pData->szTitle, _countof( pData->szTitle ), FLTextCatalog::ToCodePage( kLang.String( "title" ) ).c_str() );
+		FLStrcpy( pData->stFont.lfCaption.szFontFirst, _countof( pData->stFont.lfCaption.szFontFirst ), FLTextCatalog::ToCodePage( kLang.String( "font_first" ) ).c_str() );
+		FLStrcpy( pData->stFont.lfCaption.szFontSecond, _countof( pData->stFont.lfCaption.szFontSecond ), FLTextCatalog::ToCodePage( kLang.String( "font_second" ) ).c_str() );
+		pData->stFont.lfCaption.nDivTitle	= static_cast< CHAR >( kLang.Int( "div_title" ) );
+		pData->stFont.lfCaption.nDivCaption	= static_cast< CHAR >( kLang.Int( "div_caption" ) );
+		pData->stFont.fdLang.charset		= kLang.Int( "charset" );
+		pData->stFont.fdLang.wCodePage		= static_cast< WORD >( kLang.Int( "code_page" ) );
+		FLStrcpy( pData->stFont.fdLang.faceNT, _countof( pData->stFont.fdLang.faceNT ), FLTextCatalog::ToCodePage( kLang.String( "face_nt" ) ).c_str() );
+		FLStrcpy( pData->stFont.fdLang.face9x, _countof( pData->stFont.fdLang.face9x ), FLTextCatalog::ToCodePage( kLang.String( "face_9x" ) ).c_str() );
 
-		s.GetToken();
-		s.GetToken();	// szPath
-		FLStrcpy( pData->szPath, _countof( pData->szPath ), s.token );
-		s.GetToken();
-
-		s.GetToken();	//	szFileName
-		FLStrcpy( pData->szFileName, _countof( pData->szFileName ), s.token );
-
-		s.GetToken();	//	szTitle
-		FLStrcpy( pData->szTitle, _countof( pData->szTitle ), s.token );
-
-		s.GetToken();
-		s.GetToken();	//	szFontFirst
-		FLStrcpy( pData->stFont.lfCaption.szFontFirst, _countof( pData->stFont.lfCaption.szFontFirst ), s.token );
-		s.GetToken();
-
-		s.GetToken();
-		s.GetToken();	//	szFontSecond
-		FLStrcpy( pData->stFont.lfCaption.szFontSecond, _countof( pData->stFont.lfCaption.szFontSecond ), s.token );
-		s.GetToken();
-
-		pData->stFont.lfCaption.nDivTitle	= static_cast< CHAR >( s.GetNumber() );				// nDivTitle
-		pData->stFont.lfCaption.nDivCaption	= static_cast< CHAR >( s.GetNumber() );				// nDivCaption
-		pData->stFont.fdLang.charset		= s.GetNumber();									// charset
-		pData->stFont.fdLang.wCodePage		= static_cast< WORD >( s.GetNumber() );				// wCodePage
-
-		s.GetToken();
-		s.GetToken();
-		FLStrcpy( pData->stFont.fdLang.faceNT, _countof( pData->stFont.fdLang.faceNT ), s.token );	// faceNT
-		s.GetToken();
-
-		s.GetToken();
-		s.GetToken();
-		FLStrcpy( pData->stFont.fdLang.face9x, _countof( pData->stFont.fdLang.face9x ), s.token );	// face9x
-		s.GetToken();
-
-
-		UINT uiFontCount( s.GetNumber() );
-
-		for( UINT nCount = 0; nCount < uiFontCount; nCount++ )
+		const std::vector< FLTomlTable > vecFonts = kLang.Tables( "font" );
+		for( size_t nFont = 0; nFont < vecFonts.size(); ++nFont )
 		{
+			const FLTomlTable& kFont = vecFonts[ nFont ];
 			FONT_INFO	stFontInfo;
-
-			DWORD		dwColorA( NULL ),
-						dwColorR( NULL ),
-						dwColorG( NULL ),
-						dwColorB( NULL );
-
-			s.GetToken();
-			s.GetToken();									// szFont
-			FLStrcpy( stFontInfo.szFont, _countof( stFontInfo.szFont ), s.token );
-			s.GetToken();
-
-			stFontInfo.dwFontSize	= s.GetNumber();		// dwFontSize
-
-			dwColorA = s.GetNumber();						// dwColor_A
-			dwColorR = s.GetNumber();						// dwColor_R
-			dwColorG = s.GetNumber();						// dwColor_G
-			dwColorB = s.GetNumber();						// dwColor_B
-			stFontInfo.dwColor = D3DCOLOR_ARGB( dwColorA, dwColorR, dwColorG, dwColorB );
-
-			dwColorA = s.GetNumber();						// dwBgColor6_A
-			dwColorR = s.GetNumber();						// dwBgColor6_R
-			dwColorG = s.GetNumber();						// dwBgColor6_G
-			dwColorB = s.GetNumber();						// dwBgColor6_B
-			stFontInfo.dwBgColor = D3DCOLOR_ARGB( dwColorA, dwColorR, dwColorG, dwColorB );
-
-			stFontInfo.nOutLine		= s.GetNumber();		// nOutLine
-			stFontInfo.dwFlags		= s.GetNumber();		// dwFlags
+			FLStrcpy( stFontInfo.szFont, _countof( stFontInfo.szFont ), FLTextCatalog::ToCodePage( kFont.String( "name" ) ).c_str() );
+			stFontInfo.dwFontSize	= static_cast< DWORD >( kFont.Int( "size" ) );
+			const std::vector< int > vecColor = kFont.Ints( "color" );
+			const std::vector< int > vecBgColor = kFont.Ints( "bg_color" );
+			if( vecColor.size() == 4 )
+				stFontInfo.dwColor = D3DCOLOR_ARGB( vecColor[ 0 ], vecColor[ 1 ], vecColor[ 2 ], vecColor[ 3 ] );
+			else
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ %s language %u font %u: color needs 4 values (A, R, G, B) ]" ), lpszFileName, dwLang, static_cast< UINT >( nFont ) );
+			if( vecBgColor.size() == 4 )
+				stFontInfo.dwBgColor = D3DCOLOR_ARGB( vecBgColor[ 0 ], vecBgColor[ 1 ], vecBgColor[ 2 ], vecBgColor[ 3 ] );
+			else
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ %s language %u font %u: bg_color needs 4 values (A, R, G, B) ]" ), lpszFileName, dwLang, static_cast< UINT >( nFont ) );
+			stFontInfo.nOutLine		= static_cast< DWORD >( kFont.Int( "outline" ) );
+			stFontInfo.dwFlags		= static_cast< DWORD >( kFont.Int( "flags" ) );
+			kFont.ReportUnused();
 
 			pData->stFont.vecFontInfo.push_back( stFontInfo );
 		}
+		kLang.ReportUnused();
 
 		m_mapLanguageData.insert(std::pair<DWORD, PLANG_DATA>( dwLang, pData ) );
-
-		dwLang	= s.GetNumber();
 	}
 
 	return TRUE;
