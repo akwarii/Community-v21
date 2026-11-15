@@ -27,6 +27,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - The guide character is called Pang everywhere (three guide and help texts still said "Infopang").
 
 ### Build & tooling
+- `scripts/dev/parity/`: the before/after dump tools that prove a data migration changes nothing (hook header, run scripts,
+  `compare_dumps.py`, Lua call reader), with the steps in its README.
 - **Breaking:** the old content editors (Beast, Cola, Daisy, Miranda, SfxEditor in `Source/ToolSource`) are removed; use ATools
   (WorldEditor, ModelEditor, GUIEditor, SfxEditor). ATools reads the original resource formats: the conversion from this tree's
   tables comes after the data rework, until then it cannot open this tree's data.
