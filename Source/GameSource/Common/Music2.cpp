@@ -1,135 +1,56 @@
 
-// author : gmpbigsun
-// date : 2009_11_02
-// music player for ogg and mp3 ( use miles lib )
+// Background music player (ogg and mp3). Default backend: miniaudio (ThirdParty/miniaudio, implementation in
+// FLMiniaudio.cpp); it replaced the Miles Sound System (32-bit only, proprietary). The FMOD backend stays a switch.
 
 #include "StdAfx.h"
 #include "FLTable.h"
 
-#define _MUSIC_LIB_MILES	0		//use Miles lib
+#define _MUSIC_LIB_MINIAUDIO	0		//use miniaudio
 #define _MUSiC_LIB_FMOD		1		//use FMod Lib
 
 #ifdef  __USE_SOUND_LIB_FMOD
 #define __MUSIC_LIB  ( _MUSiC_LIB_FMOD )
 #else
-#define __MUSIC_LIB  ( _MUSIC_LIB_MILES )
+#define __MUSIC_LIB  ( _MUSIC_LIB_MINIAUDIO )
 #endif
 
 //-------------------------------------------------------------------------------------------
-// Miles
+// miniaudio
 //-------------------------------------------------------------------------------------------
-#if ( __MUSIC_LIB == _MUSIC_LIB_MILES )
+#if ( __MUSIC_LIB == _MUSIC_LIB_MINIAUDIO )
 
 #include "Music.h"
-#include <miles/mss.h>
-
-#pragma comment( lib, "mss32.lib" )
+#include <miniaudio/miniaudio.h>
 
 CMusicMng g_MusicMng;
 
 static BOOL g_bEnableMusic = TRUE;
-static BOOL g_bFadeOutMusic = FALSE;
 static TCHAR g_filename[128];
-HSTREAM  g_Stream = NULL;
-HDIGDRIVER  g_Dig = NULL;
-TCHAR g_szFileName[64];
-
 static float g_fMusicVolume = 1.0f;
-static float g_fCurrVolume = 1.0f;
 
-//BEGIN=================================================================================================
-//The 4 CALLBACK functions below are for reading packed audio sources.
-#if 0
-CResFile g_kResfile_music;
+static ma_engine g_Engine;			// the playback device and mixer
+static bool g_bEngine = false;		// false: no audio device, music stays silent
+static ma_sound g_Sound;			// the current track, streamed from its file
+static bool g_bSound = false;
 
-U32 AILCALLBACK Miles_File_Open( const char* pFileName, U32* pFileHandle )
+static void CloseMusicStream()
 {
-	g_kResfile_music.Close( );
-
-	if( TRUE == g_kResfile_music.Open(pFileName, "rb" ) )
+	if( g_bSound )
 	{
-		if( g_kResfile_music.fp )
-			pFileHandle = (U32*)&g_kResfile_music;
+		ma_sound_uninit( &g_Sound );
+		g_bSound = false;
 	}
-
-	return TRUE;
 }
-
-void AILCALLBACK Miles_File_Close( U32 FileHandle )
-{
-	CResFile* pHandle = NULL;
-	pHandle = ( CResFile* ) &FileHandle;
-
-	if( NULL == pHandle )
-		return;
-
-	pHandle->Close( );
-}
-
-S32 AILCALLBACK Miles_File_Seek( U32 FileHandle, S32 offset, U32 type )
-{
-	CResFile* pHandle = NULL;
-	pHandle = ( CResFile* )&FileHandle;
-
-	if( !pHandle )
-		return -1;
-
-	U32 nNewPos = (U32)offset;
-	switch( type )
-	{
-	case AIL_FILE_SEEK_BEGIN:
-		nNewPos = offset;
-		break;
-
-	case AIL_FILE_SEEK_CURRENT:
-		nNewPos += pHandle->GetCurrPos( );
-		break;
-
-	case AIL_FILE_SEEK_END:
-		break;
-
-	default:
-		nNewPos += pHandle->GetCurrPos( );
-		break;
-
-	}
-
-	pHandle->Seek( nNewPos, 0 );
-	return pHandle->GetCurrPos();
-}
-
-U32 AILCALLBACK Miles_File_Read( U32 FileHandle, void* buffer, U32 bytes )
-{
-	CResFile* pHandle = NULL;
-	pHandle = ( CResFile* ) &FileHandle;
-
-	if( NULL == pHandle )
-		return -1;
-
-	uint32 nBeRead = bytes;
-
-	if( pHandle->GetCurrPos() + (DWORD)bytes > (DWORD)pHandle->GetLength() )
-	{
-		nBeRead = pHandle->GetLength() - pHandle->GetCurrPos( );
-	}
-
-	size_t readok = pHandle->Read( buffer, nBeRead );
-	if( readok == 0 )
-		return -1;
-
-	return nBeRead;
-}
-#endif
-//END=================================================================================================
 
 BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 {
+	// as with Miles: once a file failed to open, music stays off for the session
 	static BOOL sFORCELOCK = FALSE;
 
 	if( sFORCELOCK )
 		return FALSE;
 
-	if( !g_Dig )
+	if( !g_bEngine )
 		return FALSE;
 
 	if( g_bEnableMusic == FALSE )		// when there is no sound card or it is turned off
@@ -138,41 +59,22 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 	if( _tcscmp( lpszFileName, g_filename ) == 0 && IsPlayingMusic() )
 		return FALSE;
 
-	// if music is still playing, set it up to fade the volume down gradually.
-//
-
-	// remove!
-	if( g_Stream )
-		AIL_close_stream( g_Stream );
+	CloseMusicStream();
 
 	FLStrcpy( g_filename, _countof( g_filename ), lpszFileName );
 
-	// switch to the new stream!
-	g_Stream = AIL_open_stream( g_Dig, g_filename, 0 );
-
-#if 0 //suntodo : working
-	if( !g_Stream )
+	const ma_result eResult = ma_sound_init_from_file( &g_Engine, g_filename, MA_SOUND_FLAG_STREAM | MA_SOUND_FLAG_NO_SPATIALIZATION, NULL, NULL, &g_Sound );
+	if( eResult != MA_SUCCESS )
 	{
-
-		//when packed...
-		AIL_set_file_callbacks( Miles_File_Open, Miles_File_Close, Miles_File_Seek, Miles_File_Read );
-
-		g_Stream = AIL_open_stream( g_Dig, g_filename, 0 );
-	}
-#endif
-
-	if( !g_Stream )
-	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "Music: cannot open %s (%s), music is off for this session" ), g_filename, ma_result_description( eResult ) );
 		sFORCELOCK = TRUE;
 		return FALSE;
 	}
+	g_bSound = true;
 
-	if( nLoopCount < 0 )
-		nLoopCount = 0;
-
-	AIL_set_stream_loop_count( g_Stream, nLoopCount );
-	AIL_start_stream( g_Stream );
-	AIL_service_stream( g_Stream, 0 );
+	// loop count as Miles counted it: 0 (or less) = endless, otherwise the track plays once (every caller passes 1)
+	ma_sound_set_looping( &g_Sound, nLoopCount <= 0 ? MA_TRUE : MA_FALSE );
+	ma_sound_start( &g_Sound );
 
 	// volume back to original
 	SetVolume( g_fMusicVolume );
@@ -183,21 +85,6 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 
 void ProcessFadeMusic()
 {
-	/*if( g_bFadeOutMusic )
-	{
-		g_fCurrVolume -= 0.01f;
-		if( g_Dig )
-			AIL_set_digital_master_volume_level( g_Dig, g_fCurrVolume );
-		if( g_fMusicVolume < 0.0f )
-		{
-		    StopMusic();
-			g_bFadeOutMusic = FALSE;
-			g_bLockMusic = FALSE;
-			if( PlayMusic_( g_szFileName, 0 ) )
-				g_bLockMusic = TRUE;
-
-		}
-	}*/
 }
 
 BOOL PlayMusic( LPCTSTR lpszFileName, int nLoopCount )
@@ -235,17 +122,19 @@ void LockMusic()
 
 void StopMusic()
 {
-	if( !g_Stream )
+	if( !g_bSound )
 		return;
 
-	AIL_pause_stream( g_Stream, 1 );		//1 pause, 0 palyback
+	ma_sound_stop( &g_Sound );		// pauses; the next PlayMusic reopens the track
 }
 
 void SetVolume( FLOAT fVolume )
 {
 	g_fMusicVolume = fVolume;
 
-	AIL_set_digital_master_volume_level( g_Dig, g_fMusicVolume );
+	// the master volume of the music device (sound effects use DirectSound), linear 0.0 ~ 1.0 like Miles
+	if( g_bEngine )
+		ma_engine_set_volume( &g_Engine, g_fMusicVolume );
 }
 
 FLOAT GetVolume()
@@ -255,47 +144,44 @@ FLOAT GetVolume()
 
 BOOL IsPlayingMusic()
 {
-///	HSAMPLE hs = AIL_stream_sample_handle( g_Stream );
-	if( !g_Stream )
+	if( !g_bSound )
 		return FALSE;
 
-	U32 status = AIL_stream_status( g_Stream );
-	return ( SMP_PLAYING == status );
+	return ma_sound_is_playing( &g_Sound ) ? TRUE : FALSE;
 }
 
 BOOL IsStopMusic()
 {
-	if( !g_Stream )
+	if( !g_bSound )
 		return TRUE;
 
-	U32 status = AIL_stream_status( g_Stream );
-	return ( SMP_PLAYING != status );
-
+	return ma_sound_is_playing( &g_Sound ) ? FALSE : TRUE;
 }
 
 void InitCustomSound( BOOL bEnable )
 {
-	AIL_startup();
-
 	g_bEnableMusic = bEnable;
 
-	g_Dig = AIL_open_digital_driver( 44100, 16, MSS_MC_USE_SYSTEM_CONFIG, 0 );
-	if( !g_Dig )
+	const ma_result eResult = ma_engine_init( NULL, &g_Engine );
+	g_bEngine = ( eResult == MA_SUCCESS );
+	if( !g_bEngine )
 	{
 #ifdef __BUILD_FOR_MSGBOX
 #else
-		MessageBox(0,AIL_last_error(),"Music initialize error",MB_OK);
+		MessageBox( 0, ma_result_description( eResult ), "Music initialize error", MB_OK );
 #endif
-		FLERROR_LOG( PROGRAM_NAME, _T( "AIL_open_digital_driver error, Music init error" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "ma_engine_init error (%s), Music init error" ), ma_result_description( eResult ) );
 	}
-
 }
 
 void UnInitCustomSound()
 {
-	AIL_close_stream( g_Stream );
-	AIL_close_digital_driver( g_Dig );
-	AIL_shutdown();
+	CloseMusicStream();
+	if( g_bEngine )
+	{
+		ma_engine_uninit( &g_Engine );
+		g_bEngine = false;
+	}
 }
 
 #elif ( __MUSIC_LIB == _MUSiC_LIB_FMOD )

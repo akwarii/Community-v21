@@ -87,7 +87,7 @@
     <Link>
       <AdditionalDependencies>winmm.lib;ws2_32.lib;imm32.lib;VERSION.LIB;d3dx9dt.lib;d3d9.lib;d3dxof.lib;dxerr9.lib;dsound.lib;dxguid.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>..\..\..\Bins\ClientBins\$(Platform)\$(Configuration)\$(ProjectName).exe</OutputFile>
-      <AdditionalLibraryDirectories>..\..\..\ThirdParty\BugTrap\libs;..\..\..\Bins\LibraryBins\$(Platform)\;..\..\..\ThirdParty\directX\$(Platform)\lib;..\..\..\ThirdParty\Miles\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\..\..\ThirdParty\BugTrap\libs;..\..\..\Bins\LibraryBins\$(Platform)\;..\..\..\ThirdParty\directX\$(Platform)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <IgnoreSpecificDefaultLibraries>libcp.lib;libcmt.lib;libcpmt.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <SubSystem>Windows</SubSystem>
@@ -133,7 +133,7 @@
     <Link>
       <AdditionalDependencies>winmm.lib;ws2_32.lib;imm32.lib;VERSION.LIB;d3dx9.lib;d3d9.lib;d3dxof.lib;dxerr9.lib;dsound.lib;dxguid.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <OutputFile>..\..\..\Bins\ClientBins\$(Platform)\$(Configuration)\$(ProjectName).exe</OutputFile>
-      <AdditionalLibraryDirectories>..\..\..\ThirdParty\BugTrap\libs;..\..\..\Bins\LibraryBins\$(Platform)\;..\..\..\ThirdParty\directX\$(Platform)\lib;..\..\..\ThirdParty\Miles\;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+      <AdditionalLibraryDirectories>..\..\..\ThirdParty\BugTrap\libs;..\..\..\Bins\LibraryBins\$(Platform)\;..\..\..\ThirdParty\directX\$(Platform)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
       <IgnoreSpecificDefaultLibraries>libcp.lib;libcmt.lib;%(IgnoreSpecificDefaultLibraries)</IgnoreSpecificDefaultLibraries>
       <GenerateDebugInformation>true</GenerateDebugInformation>
       <GenerateMapFile>true</GenerateMapFile>
@@ -265,6 +265,10 @@
     <ClCompile Include="..\Common\MoverSkill.cpp" />
     <ClCompile Include="..\Common\Music.cpp" />
     <ClCompile Include="..\Common\Music2.cpp" />
+    <ClCompile Include="..\Common\FLMiniaudio.cpp">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <WarningLevel>TurnOffAllWarnings</WarningLevel>
+    </ClCompile>
     <ClCompile Include="..\Common\Obj.cpp" />
     <ClCompile Include="..\Common\Object3D.cpp" />
     <ClCompile Include="..\Common\ObjSerialize.cpp" />
@@ -865,8 +869,6 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\resource\Masquerade.prj" />
-    <None Include="..\..\resource\mss32.dll" />
-    <None Include="..\..\resource\mssmp3.asi" />
     <None Include="..\..\resource\Music\default.bgm" />
     <None Include="..\..\resource\neuz.ini" />
     <None Include="res\anvil.cur" />

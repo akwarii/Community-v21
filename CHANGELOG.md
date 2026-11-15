@@ -63,6 +63,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - Lua 5.5.1 (was 5.3.4 with a prebuilt `lua53.lib`): built from `ThirdParty/Lua/src` by `Source/LibrarySource/lua` into
   `FLLua.lib`, for x64 and Win32. Lua 5.5 makes `for` loop variables read-only: `GetTimeToNumber` in
   `Lua/Func/EventFunc.lua` and `GuildHouseFunc.lua` no longer assigns to its loop variable (same result).
+- **Breaking:** the background music plays through miniaudio 0.11.26 (`ThirdParty/miniaudio`, linked into `Neuz.exe`) instead
+  of the Miles Sound System: `mss32.dll` and the `.asi` codec plugins are gone (`build.ps1` removes old copies from `Client`).
 
 ### Server setup
 - The character PIN (second password after the character selection) is off when there is no `config.ini`; set

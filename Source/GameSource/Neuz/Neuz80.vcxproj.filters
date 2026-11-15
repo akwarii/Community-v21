@@ -1489,6 +1489,9 @@
     <ClCompile Include="..\Common\Music2.cpp">
       <Filter>Source Files\Common\LOW</Filter>
     </ClCompile>
+    <ClCompile Include="..\Common\FLMiniaudio.cpp">
+      <Filter>Source Files\Common\LOW</Filter>
+    </ClCompile>
     <ClCompile Include="..\Common\path.cpp">
       <Filter>Source Files\Common\LOW</Filter>
     </ClCompile>
@@ -2780,12 +2783,6 @@
       <Filter>Resource Data</Filter>
     </None>
     <None Include="..\..\resource\Masquerade.prj">
-      <Filter>Resource Data</Filter>
-    </None>
-    <None Include="..\..\resource\mss32.dll">
-      <Filter>Resource Data</Filter>
-    </None>
-    <None Include="..\..\resource\mssmp3.asi">
       <Filter>Resource Data</Filter>
     </None>
     <None Include="res\resize_h.cur">

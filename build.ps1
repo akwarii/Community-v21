@@ -142,10 +142,6 @@ foreach ($f in $map.files) {
 $extras = @(
     @{ From = 'Bins\ServerBins\Win32\Release\WorldDialog.dll'; To = @($program) },
     @{ From = 'ThirdParty\BugTrap\libs\BugTrap.dll';           To = @($program, $client) },
-    @{ From = 'ThirdParty\miles\mss32.dll';                     To = @($client) },
-    # Miles loads its codec plugins from the exe folder: without them no background music plays
-    @{ From = 'ThirdParty\miles\mssogg.asi';                    To = @($client) },
-    @{ From = 'ThirdParty\miles\mssmp3.asi';                    To = @($client) },
     @{ From = 'Source\GameSource\Neuz\NeuzD.dll';               To = @($client) }
 )
 foreach ($e in $extras) {
@@ -153,6 +149,12 @@ foreach ($e in $extras) {
         Copy-Item (Join-Path $root $e.From) $to -Force
         Write-Host ("    {0} -> {1}" -f (Split-Path $e.From -Leaf), $to.Replace("$root\", ''))
     }
+}
+
+# runtime files of libraries that are gone (Miles: the music plays through miniaudio, linked into Neuz.exe)
+foreach ($old in 'mss32.dll', 'mssogg.asi', 'mssmp3.asi') {
+    $p = Join-Path $client $old
+    if (Test-Path $p) { Remove-Item $p -Force; Write-Host "    removed old $old from Client" }
 }
 
 Step 'Done. Next: .\setup-server.ps1 -Start   (database + start servers), or start them yourself in numeric order.'
