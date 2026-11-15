@@ -67,6 +67,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `Lua/Func/EventFunc.lua` and `GuildHouseFunc.lua` no longer assigns to its loop variable (same result).
 - **Breaking:** the background music plays through miniaudio 0.11.26 (`ThirdParty/miniaudio`, linked into `Neuz.exe`) instead
   of the Miles Sound System: `mss32.dll` and the `.asi` codec plugins are gone (`build.ps1` removes old copies from `Client`).
+  The player of the older versions (`Music.cpp`, `__VER < 15`) uses it too, with its fade-out between tracks.
+- A music file that cannot be opened is skipped (logged once) and the current track keeps playing; before, one missing
+  file turned the music off for the whole session.
 
 ### Server setup
 - The character PIN (second password after the character selection) is off when there is no `config.ini`; set

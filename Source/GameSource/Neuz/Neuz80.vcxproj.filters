@@ -1489,6 +1489,9 @@
     <ClCompile Include="..\Common\Music2.cpp">
       <Filter>Source Files\Common\LOW</Filter>
     </ClCompile>
+    <ClCompile Include="..\Common\FLMusicPlayer.cpp">
+      <Filter>Source Files\Common\LOW</Filter>
+    </ClCompile>
     <ClCompile Include="..\Common\FLMiniaudio.cpp">
       <Filter>Source Files\Common\LOW</Filter>
     </ClCompile>
@@ -2509,6 +2512,9 @@
       <Filter>Source Files\Common\LOW</Filter>
     </ClInclude>
     <ClInclude Include="..\Common\Music.h">
+      <Filter>Source Files\Common\LOW</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Common\FLMusicPlayer.h">
       <Filter>Source Files\Common\LOW</Filter>
     </ClInclude>
     <ClInclude Include="..\Common\path.h">

@@ -1,9 +1,10 @@
 
-// Background music player (ogg and mp3). Default backend: miniaudio (ThirdParty/miniaudio, implementation in
-// FLMiniaudio.cpp); it replaced the Miles Sound System (32-bit only, proprietary). The FMOD backend stays a switch.
+// Background music player (ogg and mp3) for __VER >= 15; older versions use Music.cpp. Default backend: miniaudio
+// through FLMusicPlayer (it replaced the Miles Sound System, 32-bit only and proprietary). The FMOD backend stays a switch.
 
 #include "StdAfx.h"
-#include "FLTable.h"
+
+#if __VER >= 15	// Music.cpp is the player of the older versions
 
 #define _MUSIC_LIB_MINIAUDIO	0		//use miniaudio
 #define _MUSiC_LIB_FMOD		1		//use FMod Lib
@@ -20,7 +21,7 @@
 #if ( __MUSIC_LIB == _MUSIC_LIB_MINIAUDIO )
 
 #include "Music.h"
-#include <miniaudio/miniaudio.h>
+#include "FLMusicPlayer.h"
 
 CMusicMng g_MusicMng;
 
@@ -28,29 +29,9 @@ static BOOL g_bEnableMusic = TRUE;
 static TCHAR g_filename[128];
 static float g_fMusicVolume = 1.0f;
 
-static ma_engine g_Engine;			// the playback device and mixer
-static bool g_bEngine = false;		// false: no audio device, music stays silent
-static ma_sound g_Sound;			// the current track, streamed from its file
-static bool g_bSound = false;
-
-static void CloseMusicStream()
-{
-	if( g_bSound )
-	{
-		ma_sound_uninit( &g_Sound );
-		g_bSound = false;
-	}
-}
-
 BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 {
-	// as with Miles: once a file failed to open, music stays off for the session
-	static BOOL sFORCELOCK = FALSE;
-
-	if( sFORCELOCK )
-		return FALSE;
-
-	if( !g_bEngine )
+	if( !FLMusicPlayer::IsReady() )
 		return FALSE;
 
 	if( g_bEnableMusic == FALSE )		// when there is no sound card or it is turned off
@@ -59,22 +40,11 @@ BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 	if( _tcscmp( lpszFileName, g_filename ) == 0 && IsPlayingMusic() )
 		return FALSE;
 
-	CloseMusicStream();
+	// a file that cannot be opened is skipped and the current track keeps playing (Miles muted the music for the session)
+	if( !FLMusicPlayer::Play( lpszFileName, nLoopCount ) )
+		return FALSE;
 
 	FLStrcpy( g_filename, _countof( g_filename ), lpszFileName );
-
-	const ma_result eResult = ma_sound_init_from_file( &g_Engine, g_filename, MA_SOUND_FLAG_STREAM | MA_SOUND_FLAG_NO_SPATIALIZATION, NULL, NULL, &g_Sound );
-	if( eResult != MA_SUCCESS )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Music: cannot open %s (%s), music is off for this session" ), g_filename, ma_result_description( eResult ) );
-		sFORCELOCK = TRUE;
-		return FALSE;
-	}
-	g_bSound = true;
-
-	// loop count as Miles counted it: 0 (or less) = endless, otherwise the track plays once (every caller passes 1)
-	ma_sound_set_looping( &g_Sound, nLoopCount <= 0 ? MA_TRUE : MA_FALSE );
-	ma_sound_start( &g_Sound );
 
 	// volume back to original
 	SetVolume( g_fMusicVolume );
@@ -122,19 +92,13 @@ void LockMusic()
 
 void StopMusic()
 {
-	if( !g_bSound )
-		return;
-
-	ma_sound_stop( &g_Sound );		// pauses; the next PlayMusic reopens the track
+	FLMusicPlayer::Stop();		// pauses; the next PlayMusic reopens the track
 }
 
 void SetVolume( FLOAT fVolume )
 {
 	g_fMusicVolume = fVolume;
-
-	// the master volume of the music device (sound effects use DirectSound), linear 0.0 ~ 1.0 like Miles
-	if( g_bEngine )
-		ma_engine_set_volume( &g_Engine, g_fMusicVolume );
+	FLMusicPlayer::SetVolume( g_fMusicVolume );
 }
 
 FLOAT GetVolume()
@@ -144,44 +108,23 @@ FLOAT GetVolume()
 
 BOOL IsPlayingMusic()
 {
-	if( !g_bSound )
-		return FALSE;
-
-	return ma_sound_is_playing( &g_Sound ) ? TRUE : FALSE;
+	return FLMusicPlayer::IsPlaying() ? TRUE : FALSE;
 }
 
 BOOL IsStopMusic()
 {
-	if( !g_bSound )
-		return TRUE;
-
-	return ma_sound_is_playing( &g_Sound ) ? FALSE : TRUE;
+	return FLMusicPlayer::IsPlaying() ? FALSE : TRUE;
 }
 
 void InitCustomSound( BOOL bEnable )
 {
 	g_bEnableMusic = bEnable;
-
-	const ma_result eResult = ma_engine_init( NULL, &g_Engine );
-	g_bEngine = ( eResult == MA_SUCCESS );
-	if( !g_bEngine )
-	{
-#ifdef __BUILD_FOR_MSGBOX
-#else
-		MessageBox( 0, ma_result_description( eResult ), "Music initialize error", MB_OK );
-#endif
-		FLERROR_LOG( PROGRAM_NAME, _T( "ma_engine_init error (%s), Music init error" ), ma_result_description( eResult ) );
-	}
+	FLMusicPlayer::Init();
 }
 
 void UnInitCustomSound()
 {
-	CloseMusicStream();
-	if( g_bEngine )
-	{
-		ma_engine_uninit( &g_Engine );
-		g_bEngine = false;
-	}
+	FLMusicPlayer::Uninit();
 }
 
 #elif ( __MUSIC_LIB == _MUSiC_LIB_FMOD )
@@ -381,27 +324,6 @@ void UnInitCustomSound()
 
 #endif
 
-BOOL CMusicMng::LoadScript( LPCTSTR lpszFileName )
-{
-	// Audio/Music.csv: id (BGM_ symbol), file in Assets/Music
-	FLTable kTable;
-	if( kTable.Load( lpszFileName, { { "id", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "file", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "note", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
-		return FALSE;
-	MUSIC music;
-	for( const FLRow& kRow : kTable )
-	{
-		FLStrcpy( music.szMusicFileName, _countof( music.szMusicFileName ), MakePath( DIR_MUSIC, kRow.String( "file" ).c_str() ) );
-		m_aMusic.SetAt( kRow.Symbol( "id" ), &music );
-	}
-	m_aMusic.Optimize();
+// CMusicMng (the music list, Audio/Music.csv) is in FLMusicPlayer.cpp, shared with Music.cpp
 
-	return TRUE;
-}
-
-LPTSTR CMusicMng::GetFileName( DWORD dwId )
-{
-	MUSIC* pMusic = m_aMusic.GetAt( dwId );
-	if( pMusic )
-		return (LPTSTR)pMusic->szMusicFileName;
-	return "";
-}
+#endif // __VER >= 15

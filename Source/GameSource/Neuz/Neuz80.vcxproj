@@ -265,6 +265,7 @@
     <ClCompile Include="..\Common\MoverSkill.cpp" />
     <ClCompile Include="..\Common\Music.cpp" />
     <ClCompile Include="..\Common\Music2.cpp" />
+    <ClCompile Include="..\Common\FLMusicPlayer.cpp" />
     <ClCompile Include="..\Common\FLMiniaudio.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>
       <WarningLevel>TurnOffAllWarnings</WarningLevel>
@@ -621,6 +622,7 @@
     <ClInclude Include="..\Common\Mover.h" />
     <ClInclude Include="..\Common\MoverMsg.h" />
     <ClInclude Include="..\Common\Music.h" />
+    <ClInclude Include="..\Common\FLMusicPlayer.h" />
     <ClInclude Include="..\Common\Obj.h" />
     <ClInclude Include="..\Common\Object3D.h" />
     <ClInclude Include="..\Common\Particle.h" />
