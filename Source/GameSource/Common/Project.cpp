@@ -1298,12 +1298,12 @@ BOOL CProject::LoadPropPartyQuest( LPCTSTR lpszFilename )
 }
 
 
-// Fills one QuestPropItem of the item lists of a quest (the same five columns in every item table).
+// Fills one QuestPropItem of the item lists of a quest (Quest/questItem.csv; empty sex/type/job_or_item: -1, 0, -1).
 static void ReadQuestItem( const FLRow& kItem, const char* szTable, QuestPropItem& rItem )
 {
-	const int nSex = kItem.Symbol( "sex" );
-	const int nType = kItem.Symbol( "type" );
-	int nJobOrItem = kItem.Symbol( "job_or_item" );
+	const int nSex = kItem.Symbol( "sex", -1 );
+	const int nType = kItem.Symbol( "type", 0 );
+	int nJobOrItem = kItem.Symbol( "job_or_item", -1 );
 	if( nType == 0 && nJobOrItem >= MAX_QUESTCONDITEM )
 	{
 		nJobOrItem = -1;
@@ -1371,20 +1371,8 @@ BOOL CProject::LoadPropQuests()
 	FLTable kJob;
 	if( kJob.Load( "Quest/questJob.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job", FLColumn::STRING, FLColumn::REQUIRED } } ) == false )
 		return FALSE;
-	FLTable kBeginItem;
-	if( kBeginItem.Load( "Quest/questBeginItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job_or_item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
-		return FALSE;
-	FLTable kBeginNotItem;
-	if( kBeginNotItem.Load( "Quest/questBeginNotItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job_or_item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
-		return FALSE;
 	FLTable kAddItem;
 	if( kAddItem.Load( "Quest/questAddItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "slot", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
-		return FALSE;
-	FLTable kEndOneItem;
-	if( kEndOneItem.Load( "Quest/questEndOneItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job_or_item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
-		return FALSE;
-	FLTable kEndItem;
-	if( kEndItem.Load( "Quest/questEndItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job_or_item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "goal_x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "goal_z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "goal_text", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "own_monster", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 	FLTable kKill;
 	if( kKill.Load( "Quest/questKill.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "slot", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "goal_x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "goal_z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "goal_text", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
@@ -1392,11 +1380,14 @@ BOOL CProject::LoadPropQuests()
 	FLTable kRemoveItem;
 	if( kRemoveItem.Load( "Quest/questRemoveItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "slot", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
 		return FALSE;
-	FLTable kReward;
-	if( kReward.Load( "Quest/questRewardItem.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "job_or_item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "count", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "ability", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "flag", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
+	FLTable kItem;		// the item lists of the quests, one role per list
+	if( kItem.Load( "Quest/questItem.csv", { { "role", FLColumn::STRING }, { "quest", FLColumn::SYMBOL }, { "sex", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "type", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "job_or_item", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "item", FLColumn::SYMBOL }, { "count", FLColumn::SYMBOL },
+		{ "goal_x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "goal_z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "goal_text", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "own_monster", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "ability", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "flag", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 	FLTable kDrop;
-	if( kDrop.Load( "Quest/questDrop.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "state", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "prob_3b", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "number", FLColumn::SYMBOL, FLColumn::REQUIRED } } ) == false )
+	if( kDrop.Load( "Quest/questDrop.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "state", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "mover", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "prob_3b", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "number", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 	FLTable kState;
 	if( kState.Load( "Quest/questState.csv", { { "quest", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "state", FLColumn::INT, FLColumn::REQUIRED }, { "desc", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
@@ -1409,12 +1400,24 @@ BOOL CProject::LoadPropQuests()
 
 	typedef std::map< int, std::vector< FLRow > > RowMap;
 	RowMap mapNpc, mapPrevious, mapComplete, mapJob, mapBeginItem, mapBeginNotItem, mapAddItem, mapEndOneItem, mapEndItem, mapKill, mapRemoveItem, mapReward, mapDrop, mapState;
-	const FLTable* apTable[] = { &kNpc, &kPrevious, &kComplete, &kJob, &kBeginItem, &kBeginNotItem, &kAddItem, &kEndOneItem, &kEndItem, &kKill, &kRemoveItem, &kReward, &kDrop, &kState };
-	RowMap* apMap[] = { &mapNpc, &mapPrevious, &mapComplete, &mapJob, &mapBeginItem, &mapBeginNotItem, &mapAddItem, &mapEndOneItem, &mapEndItem, &mapKill, &mapRemoveItem, &mapReward, &mapDrop, &mapState };
+	const FLTable* apTable[] = { &kNpc, &kPrevious, &kComplete, &kJob, &kAddItem, &kKill, &kRemoveItem, &kDrop, &kState };
+	RowMap* apMap[] = { &mapNpc, &mapPrevious, &mapComplete, &mapJob, &mapAddItem, &mapKill, &mapRemoveItem, &mapDrop, &mapState };
 	for( size_t i = 0; i < _countof( apTable ); ++i )
 	{
 		for( const FLRow& kRow : *apTable[ i ] )
 			( *apMap[ i ] )[ kRow.Symbol( "quest" ) ].push_back( kRow );
+	}
+	for( const FLRow& kRow : kItem )
+	{
+		const std::string strRole = kRow.String( "role" );
+		RowMap* pMap = strRole == "begin" ? &mapBeginItem : strRole == "begin_not" ? &mapBeginNotItem : strRole == "end_one" ? &mapEndOneItem
+			: strRole == "end" ? &mapEndItem : strRole == "reward" ? &mapReward : NULL;
+		if( pMap == NULL )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Quest/questItem.csv row %d role: unknown role %s (begin, begin_not, end_one, end, reward) ]" ), (int)kRow.Index() + 1, strRole.c_str() );
+			return FALSE;
+		}
+		( *pMap )[ kRow.Symbol( "quest" ) ].push_back( kRow );
 	}
 #ifdef __WORLDSERVER
 	RowMap mapDialog;
@@ -1771,7 +1774,7 @@ BOOL CProject::LoadPropQuests()
 		// begin conditions and what is given at the start
 		for( const FLRow& kItem : Rows::Of( mapBeginItem, nQuest ) )
 		{
-			ReadQuestItem( kItem, "Quest/questBeginItem.csv", aBeginCondItem[ nBeginCondItemNum ] );
+			ReadQuestItem( kItem, "Quest/questItem.csv", aBeginCondItem[ nBeginCondItemNum ] );
 			if( ++nBeginCondItemNum >= MAX_QUESTCONDITEM )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "[ BEGIN COND ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
@@ -1780,7 +1783,7 @@ BOOL CProject::LoadPropQuests()
 		}
 		for( const FLRow& kItem : Rows::Of( mapBeginNotItem, nQuest ) )
 		{
-			ReadQuestItem( kItem, "Quest/questBeginNotItem.csv", aBeginCondNotItem[ nBeginCondNotItemNum ] );
+			ReadQuestItem( kItem, "Quest/questItem.csv", aBeginCondNotItem[ nBeginCondNotItemNum ] );
 			if( ++nBeginCondNotItemNum >= MAX_QUESTCONDITEM )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "[ BEGIN COND NOT ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
@@ -1802,7 +1805,7 @@ BOOL CProject::LoadPropQuests()
 		// end conditions
 		for( const FLRow& kItem : Rows::Of( mapEndOneItem, nQuest ) )
 		{
-			ReadQuestItem( kItem, "Quest/questEndOneItem.csv", aEndCondOneItem[ nEndCondOneItemNum ] );
+			ReadQuestItem( kItem, "Quest/questItem.csv", aEndCondOneItem[ nEndCondOneItemNum ] );
 			if( ++nEndCondOneItemNum >= MAX_QUESTCONDITEM )
 			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "[ END COND ONE ITEM COUNT OVERFLOW. Max(%d) ]" ), MAX_QUESTCONDITEM );
@@ -1812,7 +1815,7 @@ BOOL CProject::LoadPropQuests()
 		for( const FLRow& kItem : Rows::Of( mapEndItem, nQuest ) )
 		{
 			QuestPropItem& rItem = aEndCondItem[ nEndCondItemNum ];
-			ReadQuestItem( kItem, "Quest/questEndItem.csv", rItem );
+			ReadQuestItem( kItem, "Quest/questItem.csv", rItem );
 			if( kItem.IsSet( "goal_x" ) )
 			{
 				rItem.m_ItemGoalData.m_dwGoalIndex = ++dwGoalIndex;
@@ -1862,22 +1865,22 @@ BOOL CProject::LoadPropQuests()
 		}
 		for( const FLRow& kItem : Rows::Of( mapReward, nQuest ) )
 		{
-			const int nType = kItem.Symbol( "type" );
-			const int nJobOrItem = kItem.Symbol( "job_or_item" );
+			const int nType = kItem.Symbol( "type", 0 );
+			const int nJobOrItem = kItem.Symbol( "job_or_item", -1 );
 			if( nType == 0 && nJobOrItem >= MAX_JOB )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Quest/questRewardItem.csv row %d: Job Invalid:[%d]" ), (int)kItem.Index() + 1, nJobOrItem );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Quest/questItem.csv row %d: Job Invalid:[%d]" ), (int)kItem.Index() + 1, nJobOrItem );
 			}
 			else if( nType == 1 )
 			{
 				PT_ITEM_SPEC pItemProp = g_xSpecManager->GetSpecItem( nJobOrItem );
 				if( pItemProp == NULL )
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "Quest/questRewardItem.csv row %d: ItemId Invalid:[%d]" ), (int)kItem.Index() + 1, nJobOrItem );
+					FLERROR_LOG( PROGRAM_NAME, _T( "Quest/questItem.csv row %d: ItemId Invalid:[%d]" ), (int)kItem.Index() + 1, nJobOrItem );
 				}
 			}
 			QuestPropItem& rItem = aEndRewardItem[ nEndRewardItemNum ];
-			rItem.m_nSex = static_cast< char >( kItem.Symbol( "sex" ) );
+			rItem.m_nSex = static_cast< char >( kItem.Symbol( "sex", -1 ) );
 			rItem.m_nType = static_cast< char >( nType );
 			rItem.m_nJobOrItem = nJobOrItem;
 			rItem.m_nItemIdx = kItem.Symbol( "item" );
@@ -1900,7 +1903,7 @@ BOOL CProject::LoadPropQuests()
 			qi.dwState	= kDropRow.Symbol( "state" );
 			qi.dwIndex	= kDropRow.Symbol( "item" );
 			qi.dwProbability	= kDropRow.Symbol( "prob_3b" );
-			qi.dwNumber	= kDropRow.Symbol( "number" );
+			qi.dwNumber	= kDropRow.Symbol( "number", 1 );		// empty: 1
 			if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
 			{
 				MoverProp* pMoverProp = GetMoverProp( kDropRow.Symbol( "mover" ) );

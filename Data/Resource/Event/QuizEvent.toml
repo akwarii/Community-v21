@@ -1,0 +1,20 @@
+# Quiz event (world and database server; a GM can reload it while no quiz runs). Times are in seconds.
+
+auto = false                 # opens by itself on `channel`
+type = "4C"                # OX (true/false) or 4C (four choices)
+channel = 1                  # 0: the channel of the server that reads it
+entrance_seconds = 600       # entry time
+wait_seconds = 5
+question_seconds = 15       # time to answer a question
+answer_seconds = 5           # time the answer is shown
+watching_zone_open_seconds = 180
+close_wait_seconds = 180    # wait before the quiz event ends
+prize_item = "II_SYS_SYS_SCR_BXLEAGENDG01"
+prize_count = 1
+
+[[npc]]
+mover = "MI_MAFL_ETE"
+character = "MaFl_Ete"
+x = 6960.0
+y = 100.0
+z = 3320.0

@@ -1,0 +1,5 @@
+# Internet cafe (PC bang) bonus of the world server: the factor for each hour played there (index 0 = the first hour);
+# after the last entry the last factor stays.
+
+exp_by_hour = [1.5]
+drop_rate_by_hour = [1.2]

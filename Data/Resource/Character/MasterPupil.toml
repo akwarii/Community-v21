@@ -1,0 +1,39 @@
+# Master and pupil system (world server)
+
+recovery_minutes = 60   # every this many minutes a master gets recovery_points back
+recovery_points = 1
+quests = ["QUEST_SCE_MDRIGALTEACHER5"]   # quests that count for the master and pupil system
+
+# buff of a master and pupil pair of this level
+[[buff]]
+level = 1
+item = "II_TS_BUFF_POWER_LOVE01"
+
+[[buff]]
+level = 2
+item = "II_TS_BUFF_POWER_LOVE02"
+
+[[buff]]
+level = 3
+item = "II_TS_BUFF_POWER_LOVE03"
+
+# points the master and the pupil get when the pupil reaches this level (75: graduation)
+[[reward]]
+level = 15
+master = 1
+pupil = 1
+
+[[reward]]
+level = 40
+master = 1
+pupil = 2
+
+[[reward]]
+level = 60
+master = 1
+pupil = 2
+
+[[reward]]
+level = 75
+master = 2
+pupil = 5

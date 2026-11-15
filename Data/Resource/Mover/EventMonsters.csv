@@ -1,0 +1,7 @@
+// Event monsters (when the drop item reform content is off): level, loot_seconds = how long only the killer can take the drop,
+// drop_range = the drop spread, pet = a pet may pick it up, gift_box = the drop is a gift box
+monster,level,loot_seconds,drop_range,pet,gift_box
+MI_EVENT01,20,3,10,0,0
+MI_EVENT02,20,3,10,0,0
+MI_EVENT03,20,3,10,0,0
+MI_EVENT04,20,3,10,0,0

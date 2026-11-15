@@ -1,6 +1,0 @@
-// Items the player must NOT have to start the quest (SetBeginCondNotItem): same columns as questBeginItem.
-quest,sex,type,job_or_item,item,count
-QUEST_PKMINUS,-1,0,-1,II_SYS_SYS_QUE_ANGEL_RED100,1
-QUEST_PKMINUS,-1,0,-1,II_SYS_SYS_QUE_ANGEL_BLUE100,1
-QUEST_PKMINUS,-1,0,-1,II_SYS_SYS_QUE_ANGEL_GREEN100,1
-QUEST_PKMINUS,-1,0,-1,II_SYS_SYS_QUE_ANGEL_WHITE100,1
