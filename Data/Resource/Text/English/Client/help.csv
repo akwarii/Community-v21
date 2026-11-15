@@ -8,7 +8,6 @@ IDS_CLIENT_HELP_INC_000005,Movement
 IDS_CLIENT_HELP_INC_000006,"Place the mouse cursor on the spot you want to go to and left-click to move there automatically. You can also hold the left mouse button on the destination, and your character will move automatically in the direction of the cursor."
 IDS_CLIENT_HELP_INC_000007,"""If you prefer the keyboard, you can also move with the 'W', 'A', 'S' and 'D' keys. To jump, press the Space bar or press both mouse buttons at the same time."""
 IDS_CLIENT_HELP_INC_000008,Camera
-IDS_CLIENT_HELP_INC_000009,"""You can control the camera with the mouse wheel or the right mouse button. Roll the wheel up and down to zoom in and out. To rotate the camera, hold the right mouse button and move the mouse with the new interface, or hold the mouse wheel button and move the mouse with the old interface."""
 IDS_CLIENT_HELP_INC_000010,You can also rotate the camera with the arrow keys.
 IDS_CLIENT_HELP_INC_000011,Flying
 IDS_CLIENT_HELP_INC_000012,"""Press the Space bar to speed up your flying vehicle and start moving. Press it again to slow down and stop."""
@@ -22,11 +21,6 @@ IDS_CLIENT_HELP_INC_000019,Flying Vehicle
 IDS_CLIENT_HELP_INC_000020,Flying vehicles come in two types: brooms and boards.
 IDS_CLIENT_HELP_INC_000021,Only characters of level 20 or higher can ride them.
 IDS_CLIENT_HELP_INC_000022,Flying vehicles can be bought at the Station.
-IDS_CLIENT_HELP_INC_000023,
-IDS_CLIENT_HELP_INC_000024,
-IDS_CLIENT_HELP_INC_000025,
-IDS_CLIENT_HELP_INC_000026,
-IDS_CLIENT_HELP_INC_000027,
 IDS_CLIENT_HELP_INC_000028,Combat
 IDS_CLIENT_HELP_INC_000029,"This explains the basics of combat and the types of pattern attacks, which are the normal attacks. To fight, place the mouse cursor over the target and left-click; a cross-shaped marker shows the target is selected."
 IDS_CLIENT_HELP_INC_000030,"To attack, left-click the mouse while a target is selected."
@@ -157,8 +151,6 @@ IDS_CLIENT_HELP_INC_000154,Creating a Advanced Party
 IDS_CLIENT_HELP_INC_000155,"""A Advanced Party is created when the Normal Party leader decides to change the party at Normal Party level 10. You can set its name when you change, and the Advanced Party leader can rename it later. A Advanced Party can have up to 8 members."""
 IDS_CLIENT_HELP_INC_000156,Inviting to a Advanced Party
 IDS_CLIENT_HELP_INC_000157,Select the Invite to Party command that appears when you 'Alt + left-click' the player you want to invite to the Advanced Party.
-IDS_CLIENT_HELP_INC_000158,Joining a Advanced Party
-IDS_CLIENT_HELP_INC_000159,Select the Join Party command that appears when you 'Alt + left-click' a member of the party you want to join.
 IDS_CLIENT_HELP_INC_000160,Advanced Party Growth
 IDS_CLIENT_HELP_INC_000161,"A Advanced Party grows as it earns party experience. As it grows you gain points, which are spent when you use party skills. The skills and points available depend on the party level."
 IDS_CLIENT_HELP_INC_000162,Leaving a Advanced Party
@@ -177,8 +169,6 @@ IDS_CLIENT_HELP_INC_000174,Blitz
 IDS_CLIENT_HELP_INC_000175,"""Can be used as soon as the Advanced Party is created. A skill that sends out a signal asking everyone to focus their attacks on the target (character or NPC) the leader has selected. It does not consume party points."""
 IDS_CLIENT_HELP_INC_000176,Retreat
 IDS_CLIENT_HELP_INC_000177,"""Can be used as soon as the Advanced Party is created. A skill that sends out a signal for everyone to run away. It does not consume party points."""
-IDS_CLIENT_HELP_INC_000178,
-IDS_CLIENT_HELP_INC_000179,
 IDS_CLIENT_HELP_INC_000180,Precision
 IDS_CLIENT_HELP_INC_000181,"""Can be used at Advanced Party level 17. For a set time, when the leader attacks a target, the critical chance increases according to the number of members. Consumes 1 party point."""
 IDS_CLIENT_HELP_INC_000182,Link Attack
@@ -519,10 +509,6 @@ IDS_CLIENT_HELP_INC_000516,Job
 IDS_CLIENT_HELP_INC_000517,Shows the job the character currently has.
 IDS_CLIENT_HELP_INC_000518,Level
 IDS_CLIENT_HELP_INC_000519,"Rises with accumulated EXP (character experience). Each time you level up, you gain GP (growth points), which you can use to raise your stats."
-IDS_CLIENT_HELP_INC_000520,
-IDS_CLIENT_HELP_INC_000521,
-IDS_CLIENT_HELP_INC_000522,
-IDS_CLIENT_HELP_INC_000523,
 IDS_CLIENT_HELP_INC_000524,STR
 IDS_CLIENT_HELP_INC_000525,"Increases weapon attack power, except for wands."
 IDS_CLIENT_HELP_INC_000526,STA
@@ -539,8 +525,6 @@ IDS_CLIENT_HELP_INC_000536,FP (Stamina)
 IDS_CLIENT_HELP_INC_000537,"A value showing the fatigue that comes after using skills. It recovers gradually by resting, or instantly by drinking a Vitality Drink."
 IDS_CLIENT_HELP_INC_000538,EXP (Experience)
 IDS_CLIENT_HELP_INC_000539,"The experience needed to raise your character level, gained through combat and quests."
-IDS_CLIENT_HELP_INC_000540,SXP (Skill Experience)
-IDS_CLIENT_HELP_INC_000541,"A storage gauge that supplies the experience needed for skills. It fills together with EXP, and when SXP reaches 100% you gain 1 skill point."
 IDS_CLIENT_HELP_INC_000542,GP (Growth Points)
 IDS_CLIENT_HELP_INC_000543,"""Points that can raise stats such as STR, STA, DEX and INT. You gain a certain amount each time you level up."""
 IDS_CLIENT_HELP_INC_000544,Additional Stats
@@ -553,8 +537,6 @@ IDS_CLIENT_HELP_INC_000550,Critical Rate
 IDS_CLIENT_HELP_INC_000551,A value showing how likely you are to land a more deadly attack in combat.
 IDS_CLIENT_HELP_INC_000552,Attack Speed
 IDS_CLIENT_HELP_INC_000553,A value showing how often you attack in combat.
-IDS_CLIENT_HELP_INC_000554,Resistance
-IDS_CLIENT_HELP_INC_000555,A value showing how much you can reduce damage from magic.
 IDS_CLIENT_HELP_INC_000556,Attribute
 IDS_CLIENT_HELP_INC_000557,"""There are 5 attributes in Flyff, and each attribute is strong against one and weak against another. Attacking a weaker attribute with a given attribute increases damage, while attacking a stronger one decreases damage."""
 IDS_CLIENT_HELP_INC_000558,Fire Attribute
@@ -585,22 +567,10 @@ IDS_CLIENT_HELP_INC_000582,Normal Refining
 IDS_CLIENT_HELP_INC_000583,Normal refining raises the base stats of an item. You can refine up to +10 using the refining item 'Oricalcum'. Weapons and armor can be refined.
 IDS_CLIENT_HELP_INC_000584,Ultimate Weapon Refining
 IDS_CLIENT_HELP_INC_000585,"A Unique weapon refined to +10 can be converted into a much stronger Ultimate Weapon. An Ultimate Weapon can also be refined up to +10, using the refining item 'Shining Oricalcum'. Only weapons can be refined, and if refining fails the item is destroyed regardless of its refining level. At +6 or higher, sockets are created into which jewels with various stats can be combined. Up to 5 jewels can be combined into the sockets."
-IDS_CLIENT_HELP_INC_000586,
-IDS_CLIENT_HELP_INC_000587,
-IDS_CLIENT_HELP_INC_000588,
-IDS_CLIENT_HELP_INC_000589,
-IDS_CLIENT_HELP_INC_000590,
-IDS_CLIENT_HELP_INC_000591,
-IDS_CLIENT_HELP_INC_000592,
-IDS_CLIENT_HELP_INC_000593,
-IDS_CLIENT_HELP_INC_000594,
-IDS_CLIENT_HELP_INC_000595,
 IDS_CLIENT_HELP_INC_000596,Buildings
 IDS_CLIENT_HELP_INC_000597,"""This explains the buildings in Flyff that provide and process the various items you need and support various functions."""
 IDS_CLIENT_HELP_INC_000598,Lodestar
 IDS_CLIENT_HELP_INC_000599,"A structure found in cities and large areas that gathers life energy in one place to resurrect characters. It cannot be set as a return point; when you die, you are moved to the nearest Lodestar."
-IDS_CLIENT_HELP_INC_000600,Lodelight
-IDS_CLIENT_HELP_INC_000601,"Similar to a Lodestar, but spread widely across the continent. You can set it as the place where you return when you die."
 IDS_CLIENT_HELP_INC_000602,Weapon Shop
 IDS_CLIENT_HELP_INC_000603,"""Sells weapons for the first-class jobs such as Vagrant, Mercenary, Assist and Acrobat, and for the second-class jobs such as Knight, Blade, Ringmaster, Billposter, Jester and Ranger."""
 IDS_CLIENT_HELP_INC_000604,Armor Shop
@@ -661,7 +631,6 @@ IDS_CLIENT_HELP_INC_000658,PvP
 IDS_CLIENT_HELP_INC_000659,A battle between player characters carried out by mutual agreement. It affects PvP fame and PvP points.
 IDS_CLIENT_HELP_INC_000660,PvP Request
 IDS_CLIENT_HELP_INC_000661,"""To request PvP, click the user you want to fight, ALT+left-click, and select the Duel Request menu. If the other user accepts, you can start PvP with that user."""
-IDS_CLIENT_HELP_INC_000662,
 IDS_CLIENT_HELP_INC_000663,PvP Results and Fame
 IDS_CLIENT_HELP_INC_000664,PvP fame and PvP points change according to your PvP record.
 IDS_CLIENT_HELP_INC_000665,

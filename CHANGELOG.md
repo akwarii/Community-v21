@@ -15,6 +15,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `ItemData/BarunaNpcLevels.csv` + `BarunaNpcExp.csv` and `Mover/MonsterSkills.csv`; the Baruna NPC levels are no longer repeated in `Lua/ItemUpgrade.lua`.
 - `textClient.csv`: the colour column is optional (empty = white); the 68 plain strings moved to their own tables.
 
+### Text & translation
+- 5,778 catalog texts that nothing names any more (texts of removed windows, items and quests, the old patch client) were removed;
+  the world region tables are kept whole, because their texts are named by world files that may not be downloaded.
 
 ## 2026-11-04: Data conventions and feature folders
 
