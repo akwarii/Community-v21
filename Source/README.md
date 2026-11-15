@@ -4,8 +4,8 @@ Build everything with `build.ps1` at the repo root (libraries -> servers + clien
 Solutions actually used: `LibrarySource/library80.sln`, `GameSource/all/all80.sln`, `GameSource/WorldDialog/WorldDialog80.sln`.
 
 ## LibrarySource — static/shared libraries
-`common`, `crypto`, `database`, `dump`, `logging`, `memory`, `network`, `thread`, `ui`, `bugtrap`.
-`resource` holds the legacy resource DLL projects (VS2005 format only, not part of `library80.sln`).
+`common`, `crypto`, `dump`, `logging`, `memory`, `network`, `thread`, `ui`, `bugtrap` (wrapper of the prebuilt BugTrap in
+`ThirdParty/BugTrap`, linked but not installed today).
 
 ## GameSource — game code
 | Folder | Role |
@@ -26,8 +26,10 @@ public domain (`ATools/LICENSE`); line endings normalised to LF like the rest of
 `ATools.sln`: Visual Studio 2019 or later, Qt 5.13.1 with the Qt VS add-in, the DirectX SDK and Assimp (see `ATools/README.md`);
 it is not part of `build.ps1` and is not built here. ATools reads the original resource formats: a conversion between those and
 this tree's tables comes after the data rework. Until then ATools cannot open this tree's data.
-Only tools with a modern `.vcxproj` or an actively useful editor are kept. `Document/` holds the original (Korean) manuals,
-including those of the removed editors (ATools works the same way).
-Removed as obsolete: Max5/8/9 exporters (Max2009 kept) and PatchClient v1 (superseded by `PatchClient_V2`),
-plus all VS2003/VS2005 `.vcproj` and `*71.sln` files that have a `.vcxproj` replacement.
+Other tools kept: `FileEncryption_MFC` (encrypts the config files Neuz decrypts with `CommonDefine/FLFileEncryption`),
+`Des3Encrypter` (encrypted database passwords, read by `Database/Query.cpp`), and the old patch pipeline (`PatchClient_V2`,
+`Updater`, `ClientPatchList`) plus the server watchdog `Launcher`, until the new launcher/patcher replaces them.
+Removed as obsolete: the 3ds Max exporters, PatchClient v1, `Document/` (the original Korean manuals), `Flyff Update Tool`
+(third-party executables only), `st`, `sExt`, `merge2`, `ScriptConvert` (tools for the old text/script formats),
+`FileEncryption_API` and `ProfileView` (VS2005 projects only), plus all VS2003/VS2005 `.vcproj`/`.dsp` and `*71.sln` files.
 Everything removed is recoverable from git history.

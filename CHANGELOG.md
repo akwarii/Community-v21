@@ -32,6 +32,10 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   tables comes after the data rework, until then it cannot open this tree's data.
 - The ATools source is in `Source/ToolSource/ATools` (upstream commit `36a3433`, public domain), built separately with its own
   `ATools.sln` (Qt 5.13, DirectX SDK, Assimp).
+- Dead tools, libraries and binaries removed: `ToolSource` `Document/`, `Flyff Update Tool`, `Max2009Exporter`, `st`, `sExt`,
+  `merge2`, `ScriptConvert`, `FileEncryption_API`, `ProfileView`; `LibrarySource/database`, `resource`, `ui/FLCmdOption`; the
+  unbuilt BugTrap source (headers and prebuilt x86/x64 libs kept); five unused libs in `ThirdParty/directX`; `Flyff File Mover.exe`
+  and `Newtonsoft.Json.dll` (`build.ps1` does the copy); stale VS2005 project files and include/library paths to missing folders.
 
 ### Server setup
 - The character PIN (second password after the character selection) is off when there is no `config.ini`; set
