@@ -32,6 +32,13 @@ foreach ($n in '1. Account.exe', '2. Certifier.exe', '3. Database.exe', '4. Core
 $dead = @($servers | Where-Object { $_.Process.HasExited } | ForEach-Object { $_.Name })
 if ($dead.Count -gt 0) { Write-Error "servers exited before the client start: $($dead -join ', ') (see Data\Program\Log)"; exit 1 }
 
+# the login is keyboard only and relies on the account saved in the git-ignored Data\Resource\neuz.ini
+# (a fresh checkout or worktree has none: copy it from the main checkout)
+$ini = Join-Path $root 'Data\Resource\neuz.ini'
+if (-not (Test-Path $ini) -or -not (Select-String -Path $ini -Pattern '^account "' -Quiet)) {
+    Write-Warning "no saved account in $ini: the login will stop at the account field (copy neuz.ini from a checkout that has one)"
+}
+
 $p = Start-Process (Join-Path $root 'Client\Neuz.exe') -WorkingDirectory (Join-Path $root 'Data\Resource') -PassThru
 $t = 0
 while ($t -lt 60) {
