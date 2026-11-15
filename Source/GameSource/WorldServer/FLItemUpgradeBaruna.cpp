@@ -46,7 +46,7 @@ void	FLItemUpgradeBaruna::Clear()
 	m_mapDstParameterData.clear();
 }
 
-// ItemData/Upgrade/*.csv, the rows of this module ("baruna")
+// Item/Upgrade/*.csv, the rows of this module ("baruna")
 bool	FLItemUpgradeBaruna::LoadScript( const char* szModule )
 {
 	// Load General Enchant Data
@@ -1658,11 +1658,11 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemUltimateTrans( FLWSUser* pUser, const FL
 	return dwResult;
 }
 
-// ItemData/Upgrade/UltimateTransfers.csv (only with BARUNA_ULTIMATE_UPDATE)
+// Item/Upgrade/UltimateTransfers.csv (only with BARUNA_ULTIMATE_UPDATE)
 bool	FLItemUpgradeBaruna::LoadUltimateTransData( const char* szModule, UltimateTransDataVec & vecUltimateTransData ) const
 {
 	FLTable kTable;
-	if( kTable.Load( "ItemData/Upgrade/UltimateTransfers.csv", { { "module", FLColumn::STRING }, { "item_kind1", FLColumn::SYMBOL }, { "item_kind2", FLColumn::SYMBOL }, { "item_kind3", FLColumn::SYMBOL },
+	if( kTable.Load( "Item/Upgrade/UltimateTransfers.csv", { { "module", FLColumn::STRING }, { "item_kind1", FLColumn::SYMBOL }, { "item_kind2", FLColumn::SYMBOL }, { "item_kind3", FLColumn::SYMBOL },
 		{ "material1_kind1", FLColumn::SYMBOL }, { "material1_kind2", FLColumn::SYMBOL }, { "material1_kind3", FLColumn::SYMBOL },
 		{ "material2_kind1", FLColumn::SYMBOL }, { "material2_kind2", FLColumn::SYMBOL }, { "material2_kind3", FLColumn::SYMBOL }, { "initialize_penya", FLColumn::INT } } ) == false )
 	{

@@ -16,20 +16,20 @@ localDef   "Define/defineSkill.h"
 localDef   "Define/defineText.h"
 localDef   "Define/defineSound.h"
 
-model      "ModelData/mdlObj.script" 
-model      "ModelData/mdlDyna.script" 
-world      "WorldData/Worlds.csv"
-terrain    "ModelData/Terrain.script" 
+model      "Model/mdlObj.script" 
+model      "Model/mdlDyna.script" 
+world      "World/Worlds.csv"
+terrain    "Model/Terrain.script" 
 
 propMover  "Mover/propMover.csv"
-propItem   "ItemData/Spec_Item.csv"
-propSkill  "SkillData/propSkill.csv"
-propTroupeSkill "SkillData/propTroupeSkill.csv"
+propItem   "Item/Spec_Item.csv"
+propSkill  "Skill/propSkill.csv"
+propTroupeSkill "Skill/propTroupeSkill.csv"
 
 
 propJob   "Character/Jobs.csv"
 propCtrl   "Mover/InteractiveObjects.csv"
-propSkillAdd "SkillData/propSkillAdd.csv"
+propSkillAdd "Skill/propSkillAdd.csv"
 
 character "NPC/Npcs.csv"
 

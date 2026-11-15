@@ -44,7 +44,7 @@ class FLItemUpgradeCostume : public FLItemUpgradeBase
 
 		static FLItemUpgradeCostume*	GetInstance();
 
-		bool			LoadScript( const char* szModule );	// the module name of the ItemData/Upgrade/*.csv rows
+		bool			LoadScript( const char* szModule );	// the module name of the Item/Upgrade/*.csv rows
 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 		BOOL			Load_GemProbability();

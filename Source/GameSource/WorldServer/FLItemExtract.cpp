@@ -26,11 +26,11 @@ void	FLItemExtract::Clear()
 	m_mapOperExtractProb.clear();
 }
 
-// ItemData/ExtractChance.csv: per item kind and item level range the chance (n/10000) and count of Oper and Oper pieces
+// Item/ExtractChance.csv: per item kind and item level range the chance (n/10000) and count of Oper and Oper pieces
 bool	FLItemExtract::LoadScript()
 {
 	FLTable kTable;
-	if( kTable.Load( "ItemData/ExtractChance.csv", { { "item_kind", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK" }, { "min_level", FLColumn::INT }, { "max_level", FLColumn::INT },
+	if( kTable.Load( "Item/ExtractChance.csv", { { "item_kind", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK" }, { "min_level", FLColumn::INT }, { "max_level", FLColumn::INT },
 		{ "oper_prob_10k", FLColumn::INT }, { "oper_min", FLColumn::INT }, { "oper_max", FLColumn::INT }, { "piece_prob_10k", FLColumn::INT }, { "piece_min", FLColumn::INT }, { "piece_max", FLColumn::INT } } ) == false )
 		return false;
 

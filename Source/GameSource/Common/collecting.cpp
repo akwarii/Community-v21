@@ -49,11 +49,11 @@ DWORD CCollectingProperty::GetPremiumItem( void )
 }
 #endif
 
-// ItemData/Collecting/Settings.toml: battery and seconds to wait per refine level of the collector
+// Item/Collecting/Settings.toml: battery and seconds to wait per refine level of the collector
 BOOL CCollectingProperty::Load()
 {
 	FLToml kToml;
-	if( kToml.Load( "ItemData/Collecting/Settings.toml" ) == false )
+	if( kToml.Load( "Item/Collecting/Settings.toml" ) == false )
 		return FALSE;
 	m_nMaxBattery	= kToml.Int( "max_battery", m_nMaxBattery );
 	m_anCool		= kToml.Ints( "cooldown_seconds" );

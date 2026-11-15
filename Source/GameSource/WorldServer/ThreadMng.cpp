@@ -194,10 +194,10 @@ BOOL CRunObject::Init( void )
 #ifdef __IDC
 		if( !CEveSchool::GetInstance()->LoadPos( "..\\script\\school.csv" ) )	//
 #else	// __IDC
-		if( !CEveSchool::GetInstance()->LoadPos( "WorldData/SchoolEventPositions.csv" ) )
+		if( !CEveSchool::GetInstance()->LoadPos( "World/SchoolEventPositions.csv" ) )
 #endif	// __IDC
 		{
-			FLTRACE_LOG( PROGRAM_NAME, _T( "WorldData/SchoolEventPositions.csv not found" ) );
+			FLTRACE_LOG( PROGRAM_NAME, _T( "World/SchoolEventPositions.csv not found" ) );
 			return FALSE;
 		}
 	}

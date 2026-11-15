@@ -404,7 +404,7 @@ int SortJobSkill( const void *arg1, const void *arg2 )
 
 void CProject::LoadSkill()
 {
-	LoadPropSkill( "SkillData/propSkill.csv", &m_aPropSkill );
+	LoadPropSkill( "Skill/propSkill.csv", &m_aPropSkill );
 	ZeroMemory( m_aJobSkillNum, sizeof( m_aJobSkillNum ) );
 	// sort each skill and put them in the array
 	for( int i = 1; i < m_aPropSkill.GetSize(); i++ )
@@ -524,7 +524,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 		if( scanner.Token == "propTroupeSkill" )
 		{
 			scanner.GetToken();
-			LoadPropSkill( "SkillData/propTroupeSkill.csv", &m_aPartySkill );
+			LoadPropSkill( "Skill/propTroupeSkill.csv", &m_aPartySkill );
 		}
 		else if( scanner.Token == "propSkillAdd" )
 		{
@@ -616,7 +616,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadEtc();
 
 	//sun: refine effect improvement version
-	LoadPropEnchant( "ItemData/Refine.toml" );
+	LoadPropEnchant( "Item/Refine.toml" );
 
 #ifdef __WORLDSERVER
 
@@ -629,17 +629,17 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	if( _GetContentState( CT_DROP_ITEM_REFORM ) != CS_VER1 )
 		LoadDropEvent( "DropItem/EventDrops.csv" );
 
-	LoadGiftbox( "ItemData/GiftBoxes.csv" );
-	LoadPackItem( "ItemData/ItemPacks.csv" );
+	LoadGiftbox( "Item/GiftBoxes.csv" );
+	LoadPackItem( "Item/ItemPacks.csv" );
 
 	LoadScriptDiePenalty( "Character/DeathPenalty.csv" );	//sun: 8,
 
 #endif // __WORLDSERVER
 
 	LoadScriptPK( "Character/Pk.toml" );			//sun: 8, // __S8_PK
-	LoadPiercingAvail( "ItemData/PiercingCards.csv" );
-	LoadSetItem( "ItemData/ItemSets.toml" );
-	LoadRandomOptItem( "ItemData/RandomOptions.toml" );
+	LoadPiercingAvail( "Item/PiercingCards.csv" );
+	LoadSetItem( "Item/ItemSets.toml" );
+	LoadRandomOptItem( "Item/RandomOptions.toml" );
 
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	Load_GemAbility();
@@ -667,7 +667,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 	//sun: 11, collecting system
 	CCollectingProperty::GetInstance()->Load();
-	CAccessoryProperty::GetInstance()->LoadScript( "ItemData/AccessoryRefine.toml" );
+	CAccessoryProperty::GetInstance()->LoadScript( "Item/AccessoryRefine.toml" );
 
 	m_aPropQuest.Optimize();
 
@@ -950,7 +950,7 @@ AddSkillProp* CProject::GetAddSkillProp( DWORD dwSubDefine )
 	return GetAddSkillProp( dwSubDefine, 1 );
 }
 
-// Character/JobTree.csv, WorldData/StructureTypes.csv and Guild/GuildRanks.csv: display names of jobs, structure types and guild ranks
+// Character/JobTree.csv, World/StructureTypes.csv and Guild/GuildRanks.csv: display names of jobs, structure types and guild ranks
 BOOL CProject::LoadEtc()
 {
 	FLTable kJobs;
@@ -971,14 +971,14 @@ BOOL CProject::LoadEtc()
 	}
 
 	FLTable kStructures;
-	if( kStructures.Load( "WorldData/StructureTypes.csv", { { "id", FLColumn::SYMBOL, FLColumn::REQUIRED, "SRT_" }, { "name", FLColumn::STRING } } ) == false )
+	if( kStructures.Load( "World/StructureTypes.csv", { { "id", FLColumn::SYMBOL, FLColumn::REQUIRED, "SRT_" }, { "name", FLColumn::STRING } } ) == false )
 		return FALSE;
 	for( const FLRow& kRow : kStructures )
 	{
 		const int id	= kRow.Symbol( "id" );
 		if( id < 0 || id >= MAX_STRUCTURE )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE WorldData/StructureTypes.csv row %d: id %d is outside 0 ... %d ]" ), (int)kRow.Index() + 1, id, MAX_STRUCTURE - 1 );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE World/StructureTypes.csv row %d: id %d is outside 0 ... %d ]" ), (int)kRow.Index() + 1, id, MAX_STRUCTURE - 1 );
 			return FALSE;
 		}
 		FLStrcpy( m_aStructure[ id ].szName, _countof( m_aStructure[ id ].szName ), kRow.Text( "name" ).c_str() );
@@ -2019,7 +2019,7 @@ BOOL CProject::LoadPropQuests()
 }
 
 const DWORD	dwDefault	= (DWORD)0xFFFFFFFF;
-// must be done after loading SkillData/propSkill.csv.
+// must be done after loading Skill/propSkill.csv.
 BOOL CProject::LoadPropAddSkill( LPCTSTR lpszFileName )
 {
 	FLTable kTable;
@@ -2723,7 +2723,7 @@ BOOL CProject::LoadExpTable()
 			m_adwExpDropLuck[ kRow.Int( "index" ) ][ i ]	= kRow.UInt( s_aszLuck[ i ] );
 	}
 
-	strFile	= "ItemData/RefineSetBonus.csv";
+	strFile	= "Item/RefineSetBonus.csv";
 	FLTable kSetItem;
 	if( kSetItem.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "hitRate", FLColumn::INT }, { "block", FLColumn::INT }, { "maxHitPointRate", FLColumn::INT }, { "addMagic", FLColumn::INT }, { "added", FLColumn::INT } } ) == false )
 		return FALSE;
@@ -2739,7 +2739,7 @@ BOOL CProject::LoadExpTable()
 		rAvail.nAdded			= kRow.Int( "added" );
 	}
 
-	strFile	= "ItemData/RefineChance.csv";
+	strFile	= "Item/RefineChance.csv";
 	FLTable kUpItem;
 	if( kUpItem.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "weapon", FLColumn::INT }, { "helmet", FLColumn::INT }, { "suit", FLColumn::INT },
 		{ "gauntlet", FLColumn::INT }, { "boots", FLColumn::INT }, { "shield", FLColumn::INT }, { "gem", FLColumn::INT } } ) == false )
@@ -3386,7 +3386,7 @@ PPIERCINGAVAIL CPiercingAvail::GetPiercingAvail( DWORD dwItemId  )
 BOOL CProject::Load_GemAbility()
 {
 	FLTable kTable;
-	if( kTable.Load( "ItemData/Costume/GemAbilities.csv", { { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "level1", FLColumn::INT }, { "level2", FLColumn::INT },
+	if( kTable.Load( "Item/Costume/GemAbilities.csv", { { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "level1", FLColumn::INT }, { "level2", FLColumn::INT },
 		{ "level3", FLColumn::INT }, { "level4", FLColumn::INT } } ) == false )
 		return FALSE;
 
@@ -3779,7 +3779,7 @@ void CProject::OnAfterLoadPropItem()
 		}
 	}
 
-	LoadExcept( "ItemData/LanguageOverrides.csv" );
+	LoadExcept( "Item/LanguageOverrides.csv" );
 }
 
 
@@ -3840,7 +3840,7 @@ JobProp* CProject::GetJobProp( int nIndex )
 //sun:9, refine effect improvement version
 BOOL CProject::LoadPropEnchant( LPCTSTR lpszFileName )
 {
-	// ItemData/Refine.toml: refine glow of weapons, the lowest refine level that shows it and its size for the refine levels 1 ... 10
+	// Item/Refine.toml: refine glow of weapons, the lowest refine level that shows it and its size for the refine levels 1 ... 10
 	FLToml kToml;
 	if( kToml.Load( lpszFileName ) == false )
 	{
@@ -4236,7 +4236,7 @@ BOOL	CProject::LoadServerProbability()
 	{
 		FLTable kTable;
 		std::vector< int > anProbability;
-		if( kTable.Load( "ItemData/AccessoryRefineChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "prob_10k", FLColumn::INT } } ) == false
+		if( kTable.Load( "Item/AccessoryRefineChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "prob_10k", FLColumn::INT } } ) == false
 			|| kTable.ToSeries( "level", "prob_10k", 0, anProbability ) == false )
 			bResult	= FALSE;
 		else
@@ -4251,7 +4251,7 @@ BOOL	CProject::LoadServerProbability()
 	{
 		FLTable kTable;
 		std::vector< int > anProbability;
-		if( kTable.Load( "ItemData/Collecting/EnchantChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "prob_1k", FLColumn::INT } } ) == false
+		if( kTable.Load( "Item/Collecting/EnchantChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "prob_1k", FLColumn::INT } } ) == false
 			|| kTable.ToSeries( "level", "prob_1k", 0, anProbability ) == false )
 			bResult	= FALSE;
 		else
@@ -4262,10 +4262,10 @@ BOOL	CProject::LoadServerProbability()
 	}
 
 	// collector: gathered items, weights out of 1000000000
-	if( AddCollectingItems( "ItemData/Collecting/Items.csv", CCollectingProperty::GetInstance()->GetItemPtr() ) == FALSE )
+	if( AddCollectingItems( "Item/Collecting/Items.csv", CCollectingProperty::GetInstance()->GetItemPtr() ) == FALSE )
 		bResult	= FALSE;
 #ifdef BATTERY_PREMIUM
-	if( AddCollectingItems( "ItemData/Collecting/PremiumItems.csv", CCollectingProperty::GetInstance()->GetPremiumItemPtr() ) == FALSE )
+	if( AddCollectingItems( "Item/Collecting/PremiumItems.csv", CCollectingProperty::GetInstance()->GetPremiumItemPtr() ) == FALSE )
 		bResult	= FALSE;
 #endif
 

@@ -54,7 +54,7 @@ AddAttribute(	20,		100,		3000,			3000,			3500		)
 ----------------------------------------------------------
 -- Baruna refine -------------------------------------------
 ----------------------------------------------------------
--- the Baruna NPC levels are ItemData/BarunaNpcLevels.csv
+-- the Baruna NPC levels are Item/BarunaNpcLevels.csv
 
 
 

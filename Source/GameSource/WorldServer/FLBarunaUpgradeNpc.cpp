@@ -29,11 +29,11 @@ void	FLBarunaUpgradeNpc::Clear()
 	m_mapBarunaNPCExpRandomOption.clear();
 }
 
-// ItemData/BarunaNpcLevels.csv (levels 1, 2 ... with a rising exp_required) and ItemData/BarunaNpcExp.csv
+// Item/BarunaNpcLevels.csv (levels 1, 2 ... with a rising exp_required) and Item/BarunaNpcExp.csv
 bool	FLBarunaUpgradeNpc::LoadScript()
 {
 	FLTable kLevels;
-	if( kLevels.Load( "ItemData/BarunaNpcLevels.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "exp_required", FLColumn::UINT }, { "success_bonus_10k", FLColumn::UINT } } ) == false )
+	if( kLevels.Load( "Item/BarunaNpcLevels.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "exp_required", FLColumn::UINT }, { "success_bonus_10k", FLColumn::UINT } } ) == false )
 		return false;
 
 	DWORD dwExpRequiredOld	= 0;
@@ -44,7 +44,7 @@ bool	FLBarunaUpgradeNpc::LoadScript()
 		const DWORD dwLevel			= static_cast< DWORD >( kRow.Int( "level" ) );
 		if( dwValidLevel != dwLevel )			//Check for missing level values
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ MISSING LEVEL : ItemData/BarunaNpcLevels.csv Level(%d) ]" ), dwValidLevel );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ MISSING LEVEL : Item/BarunaNpcLevels.csv Level(%d) ]" ), dwValidLevel );
 			RELEASE_BREAK;
 			return false;
 		}
@@ -53,7 +53,7 @@ bool	FLBarunaUpgradeNpc::LoadScript()
 		LevelElem.dwExpRequired	= kRow.UInt( "exp_required" );
 		if( LevelElem.dwExpRequired <= dwExpRequiredOld )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID exp_required : ItemData/BarunaNpcLevels.csv Level(%u) exp_required(%u) previous(%u) ]" ), dwValidLevel, LevelElem.dwExpRequired, dwExpRequiredOld );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID exp_required : Item/BarunaNpcLevels.csv Level(%u) exp_required(%u) previous(%u) ]" ), dwValidLevel, LevelElem.dwExpRequired, dwExpRequiredOld );
 			RELEASE_BREAK;
 			return false;
 		}
@@ -65,7 +65,7 @@ bool	FLBarunaUpgradeNpc::LoadScript()
 	}
 
 	FLTable kExp;
-	if( kExp.Load( "ItemData/BarunaNpcExp.csv", { { "upgrade", FLColumn::STRING }, { "upgrade_level", FLColumn::UINT }, { "success_exp", FLColumn::UINT }, { "fail_exp", FLColumn::UINT }, { "minus_exp", FLColumn::UINT } } ) == false )
+	if( kExp.Load( "Item/BarunaNpcExp.csv", { { "upgrade", FLColumn::STRING }, { "upgrade_level", FLColumn::UINT }, { "success_exp", FLColumn::UINT }, { "fail_exp", FLColumn::UINT }, { "minus_exp", FLColumn::UINT } } ) == false )
 		return false;
 	for( const FLRow& kRow : kExp )
 	{
@@ -74,7 +74,7 @@ bool	FLBarunaUpgradeNpc::LoadScript()
 			: strUpgrade == "random_option" ? &m_mapBarunaNPCExpRandomOption : NULL;
 		if( pMap == NULL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE ItemData/BarunaNpcExp.csv row %d upgrade: %s is not enchant_general, enchant_attribute or random_option ]" ), (int)kRow.Index() + 1, strUpgrade.c_str() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Item/BarunaNpcExp.csv row %d upgrade: %s is not enchant_general, enchant_attribute or random_option ]" ), (int)kRow.Index() + 1, strUpgrade.c_str() );
 			return false;
 		}
 		T_BARUNA_NPC_EXP kBarunaNPCExp;

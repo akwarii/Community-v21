@@ -26,7 +26,7 @@ void	FLItemUpgradeAccessory::Clear()
 	m_vecGeneralEnchantData.clear();
 }
 
-// ItemData/Upgrade/*.csv, the rows of this module ("accessory")
+// Item/Upgrade/*.csv, the rows of this module ("accessory")
 bool	FLItemUpgradeAccessory::LoadScript( const char* szModule )
 {
 	// Load General Enchant Data

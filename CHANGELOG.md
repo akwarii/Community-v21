@@ -9,6 +9,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** the data folders lost their `Data` suffix now that the assets live in `Assets/`: `ItemData/` -> `Item/`,
+  `SkillData/` -> `Skill/`, `ModelData/` -> `Model/`, `WorldData/` -> `World/` (older entries below use the old names).
 - Quest items are one `Quest/questItem.csv` with a `role` column instead of five item tables.
 - The data-only Lua scripts (PC bang, master/pupil, event monsters, quiz event) are TOML/CSV now; Lua stays for real logic only.
 - **Breaking:** `Lua/ItemExtract.lua`, `Lua/BarunaNpc.lua` and `Lua/MonsterSkill.lua` are replaced by `ItemData/ExtractChance.csv`,

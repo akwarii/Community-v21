@@ -184,14 +184,14 @@ namespace
 	#define UPGRADE_KIND_COLUMNS( prefix )	{ prefix "1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "IK1_" }, { prefix "2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "IK2_" }, { prefix "3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "IK3_" }
 }
 
-// ItemData/Upgrade/Enchants.csv (groups of a module and type) + EnchantLevels.csv (their levels 1, 2 ... in order)
+// Item/Upgrade/Enchants.csv (groups of a module and type) + EnchantLevels.csv (their levels 1, 2 ... in order)
 bool	FLItemUpgradeBase::LoadEnchantData( const char* szModule, const char* szType, EnchantDataVec & vecEnchantData ) const
 {
 	FLTable kGroups;
 	FLTable kLevels;
-	if( kGroups.Load( "ItemData/Upgrade/Enchants.csv", { { "id", FLColumn::INT, FLColumn::UNIQUE }, { "module", FLColumn::STRING }, { "type", FLColumn::STRING },
+	if( kGroups.Load( "Item/Upgrade/Enchants.csv", { { "id", FLColumn::INT, FLColumn::UNIQUE }, { "module", FLColumn::STRING }, { "type", FLColumn::STRING },
 			UPGRADE_KIND_COLUMNS( "item_kind" ), UPGRADE_KIND_COLUMNS( "material_kind" ), { "remove_penya", FLColumn::INT, FLColumn::NOT_REQUIRED } } ) == false
-		|| kLevels.Load( "ItemData/Upgrade/EnchantLevels.csv", { { "enchant", FLColumn::INT }, { "level", FLColumn::UINT }, { "success_prob_10k", FLColumn::UINT }, { "fail_prob_10k", FLColumn::UINT },
+		|| kLevels.Load( "Item/Upgrade/EnchantLevels.csv", { { "enchant", FLColumn::INT }, { "level", FLColumn::UINT }, { "success_prob_10k", FLColumn::UINT }, { "fail_prob_10k", FLColumn::UINT },
 			{ "add_damage_rate", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "add_defense_rate", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "add_atk_dmg_rate", FLColumn::UINT, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 		RELEASE_BREAK;
@@ -219,7 +219,7 @@ bool	FLItemUpgradeBase::LoadEnchantData( const char* szModule, const char* szTyp
 			const DWORD dwLevel	= kLevel.UInt( "level" );
 			if( ++dwValidLevel != dwLevel )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ ItemData/Upgrade/EnchantLevels.csv row %d: enchant %d level %u, expected %u (levels 1, 2 ... in order) ]" ), (int)kLevel.Index() + 1, nGroup, dwLevel, dwValidLevel );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ Item/Upgrade/EnchantLevels.csv row %d: enchant %d level %u, expected %u (levels 1, 2 ... in order) ]" ), (int)kLevel.Index() + 1, nGroup, dwLevel, dwValidLevel );
 				RELEASE_BREAK;
 				return false;
 			}
@@ -230,7 +230,7 @@ bool	FLItemUpgradeBase::LoadEnchantData( const char* szModule, const char* szTyp
 			kProb.dwMinusProb		= MAX_UPGRADE_PROB - kProb.dwSuccessProb - kProb.dwFailProb;
 			if( kProb.dwSuccessProb + kProb.dwFailProb > MAX_UPGRADE_PROB )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ ItemData/Upgrade/EnchantLevels.csv row %d: success + fail > %u ]" ), (int)kLevel.Index() + 1, MAX_UPGRADE_PROB );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ Item/Upgrade/EnchantLevels.csv row %d: success + fail > %u ]" ), (int)kLevel.Index() + 1, MAX_UPGRADE_PROB );
 				RELEASE_BREAK;
 				return false;
 			}
@@ -267,15 +267,15 @@ bool	FLItemUpgradeBase::LoadAttributeEnchantData( const char* szModule, EnchantD
 	return LoadEnchantData( szModule, "attribute", vecAttributeEnchantData );
 }
 
-// ItemData/Upgrade/Piercings.csv + PiercingSizes.csv (sockets 1, 2 ... in order)
+// Item/Upgrade/Piercings.csv + PiercingSizes.csv (sockets 1, 2 ... in order)
 bool	FLItemUpgradeBase::LoadPiercingData( const char* szModule, PiercingDataVec & vecPiercingData ) const
 {
 	FLTable kGroups;
 	FLTable kSizes;
-	if( kGroups.Load( "ItemData/Upgrade/Piercings.csv", { { "id", FLColumn::INT, FLColumn::UNIQUE }, { "module", FLColumn::STRING },
+	if( kGroups.Load( "Item/Upgrade/Piercings.csv", { { "id", FLColumn::INT, FLColumn::UNIQUE }, { "module", FLColumn::STRING },
 			UPGRADE_KIND_COLUMNS( "item_kind" ), UPGRADE_KIND_COLUMNS( "material_kind" ), UPGRADE_KIND_COLUMNS( "pierced_kind" ),
 			{ "size_increase_penya", FLColumn::INT }, { "item_remove_penya", FLColumn::INT } } ) == false
-		|| kSizes.Load( "ItemData/Upgrade/PiercingSizes.csv", { { "piercing", FLColumn::INT }, { "size", FLColumn::UINT }, { "prob_10k", FLColumn::UINT } } ) == false )
+		|| kSizes.Load( "Item/Upgrade/PiercingSizes.csv", { { "piercing", FLColumn::INT }, { "size", FLColumn::UINT }, { "prob_10k", FLColumn::UINT } } ) == false )
 	{
 		RELEASE_BREAK;
 		return false;
@@ -304,7 +304,7 @@ bool	FLItemUpgradeBase::LoadPiercingData( const char* szModule, PiercingDataVec 
 			kProb.dwSuccessProb	= kSize.UInt( "prob_10k" );
 			if( ++dwValidSize != dwSize || kProb.dwSuccessProb > MAX_UPGRADE_PROB )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ ItemData/Upgrade/PiercingSizes.csv row %d: piercing %d size %u (sizes 1, 2 ... in order, prob_10k up to %u) ]" ), (int)kSize.Index() + 1, nGroup, dwSize, MAX_UPGRADE_PROB );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ Item/Upgrade/PiercingSizes.csv row %d: piercing %d size %u (sizes 1, 2 ... in order, prob_10k up to %u) ]" ), (int)kSize.Index() + 1, nGroup, dwSize, MAX_UPGRADE_PROB );
 				RELEASE_BREAK;
 				return false;
 			}
@@ -322,19 +322,19 @@ bool	FLItemUpgradeBase::LoadPiercingData( const char* szModule, PiercingDataVec 
 	return true;
 }
 
-// ItemData/Upgrade/DstValues.csv (the values of each stat) + RandomOptions.csv, RandomOptionSizes.csv, RandomOptionDsts.csv
+// Item/Upgrade/DstValues.csv (the values of each stat) + RandomOptions.csv, RandomOptionSizes.csv, RandomOptionDsts.csv
 bool	FLItemUpgradeBase::LoadRandomOptionExtensionData( const char* szModule, DstParameterDataMap & mapDstParameterData, RandomOptionDataVec & vecRandomOptionData ) const
 {
 	FLTable kValues;
 	FLTable kGroups;
 	FLTable kSizes;
 	FLTable kDsts;
-	if( kValues.Load( "ItemData/Upgrade/DstValues.csv", { { "module", FLColumn::STRING }, { "dst", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "value", FLColumn::INT },
+	if( kValues.Load( "Item/Upgrade/DstValues.csv", { { "module", FLColumn::STRING }, { "dst", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "value", FLColumn::INT },
 			{ "prob_1b", FLColumn::UINT }, { "retry_prob_1b", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "dummy_prob_1b", FLColumn::UINT, FLColumn::NOT_REQUIRED } } ) == false
-		|| kGroups.Load( "ItemData/Upgrade/RandomOptions.csv", { { "id", FLColumn::INT, FLColumn::UNIQUE }, { "module", FLColumn::STRING },
+		|| kGroups.Load( "Item/Upgrade/RandomOptions.csv", { { "id", FLColumn::INT, FLColumn::UNIQUE }, { "module", FLColumn::STRING },
 			UPGRADE_KIND_COLUMNS( "item_kind" ), UPGRADE_KIND_COLUMNS( "material_kind" ), { "generate_penya", FLColumn::INT }, { "dummy_size", FLColumn::UINT } } ) == false
-		|| kSizes.Load( "ItemData/Upgrade/RandomOptionSizes.csv", { { "random_option", FLColumn::INT }, { "size", FLColumn::UINT }, { "prob_10k", FLColumn::UINT } } ) == false
-		|| kDsts.Load( "ItemData/Upgrade/RandomOptionDsts.csv", { { "random_option", FLColumn::INT }, { "dst", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" },
+		|| kSizes.Load( "Item/Upgrade/RandomOptionSizes.csv", { { "random_option", FLColumn::INT }, { "size", FLColumn::UINT }, { "prob_10k", FLColumn::UINT } } ) == false
+		|| kDsts.Load( "Item/Upgrade/RandomOptionDsts.csv", { { "random_option", FLColumn::INT }, { "dst", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" },
 			{ "prob_10k", FLColumn::UINT }, { "retry_prob_10k", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "dummy_prob_10k", FLColumn::UINT, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 		RELEASE_BREAK;
@@ -353,7 +353,7 @@ bool	FLItemUpgradeBase::LoadRandomOptionExtensionData( const char* szModule, Dst
 		if( nDstID <= 0 || nDstID >= std::numeric_limits<WORD>::max() || nAdjValue == 0 || nAdjValue >= std::numeric_limits<short>::max()
 			|| dwProb > MAX_RANDOMOPTION_PROB || dwRetryProb > MAX_RANDOMOPTION_PROB || dwDummyProb > MAX_RANDOMOPTION_PROB )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ ItemData/Upgrade/DstValues.csv row %d: invalid dst, value (not 0) or chance (up to %u) ]" ), (int)kValue.Index() + 1, MAX_RANDOMOPTION_PROB );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ Item/Upgrade/DstValues.csv row %d: invalid dst, value (not 0) or chance (up to %u) ]" ), (int)kValue.Index() + 1, MAX_RANDOMOPTION_PROB );
 			RELEASE_BREAK;
 			return false;
 		}
@@ -398,7 +398,7 @@ bool	FLItemUpgradeBase::LoadRandomOptionExtensionData( const char* szModule, Dst
 			kProb.dwSuccessProb	= kSize.UInt( "prob_10k" );
 			if( ++dwValidSize != dwSize || dwSize > MAX_RANDOMOPTION_GENERAL_GENERATE_SIZE || kProb.dwSuccessProb > MAX_UPGRADE_PROB )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ ItemData/Upgrade/RandomOptionSizes.csv row %d: random option %d size %u (sizes 1, 2 ... in order up to %u, prob_10k up to %u) ]" ),
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ Item/Upgrade/RandomOptionSizes.csv row %d: random option %d size %u (sizes 1, 2 ... in order up to %u, prob_10k up to %u) ]" ),
 					(int)kSize.Index() + 1, nGroup, dwSize, MAX_RANDOMOPTION_GENERAL_GENERATE_SIZE, MAX_UPGRADE_PROB );
 				RELEASE_BREAK;
 				return false;
@@ -417,7 +417,7 @@ bool	FLItemUpgradeBase::LoadRandomOptionExtensionData( const char* szModule, Dst
 			if( nDstID <= 0 || nDstID >= std::numeric_limits<WORD>::max() || mapDstParameterData.find( static_cast<WORD>( nDstID ) ) == mapDstParameterData.end()
 				|| dwProb > MAX_UPGRADE_PROB || dwRetryProb > MAX_UPGRADE_PROB || dwDummyProb > MAX_UPGRADE_PROB )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ ItemData/Upgrade/RandomOptionDsts.csv row %d: dst without values in DstValues.csv for %s, or chance over %u ]" ), (int)kDst.Index() + 1, szModule, MAX_UPGRADE_PROB );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ Item/Upgrade/RandomOptionDsts.csv row %d: dst without values in DstValues.csv for %s, or chance over %u ]" ), (int)kDst.Index() + 1, szModule, MAX_UPGRADE_PROB );
 				RELEASE_BREAK;
 				return false;
 			}
@@ -433,7 +433,7 @@ bool	FLItemUpgradeBase::LoadRandomOptionExtensionData( const char* szModule, Dst
 
 		if( kRandomOptionData.mapSizeProb.empty() == true || kRandomOptionData.vecDstProb.empty() == true )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ ItemData/Upgrade/RandomOptions.csv: random option %d of %s has no sizes or no dsts ]" ), nGroup, szModule );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ Item/Upgrade/RandomOptions.csv: random option %d of %s has no sizes or no dsts ]" ), nGroup, szModule );
 			RELEASE_BREAK;
 			return false;
 		}
@@ -449,7 +449,7 @@ bool	FLItemUpgradeBase::LoadRandomOptionExtensionData( const char* szModule, Dst
 	return true;
 }
 
-// ItemData/Upgrade/Combines.csv: options = names of what is carried over
+// Item/Upgrade/Combines.csv: options = names of what is carried over
 bool	FLItemUpgradeBase::LoadCombineData( const char* szModule, CombineDataVec & vecCombineData ) const
 {
 	if( _GetContentState( CT_COMPOSE_TWOWEAPON19 ) == CS_NOT_SUPPORTED )
@@ -458,7 +458,7 @@ bool	FLItemUpgradeBase::LoadCombineData( const char* szModule, CombineDataVec & 
 	}
 
 	FLTable kTable;
-	if( kTable.Load( "ItemData/Upgrade/Combines.csv", { { "module", FLColumn::STRING }, UPGRADE_KIND_COLUMNS( "item_kind" ), { "options", FLColumn::STRING },
+	if( kTable.Load( "Item/Upgrade/Combines.csv", { { "module", FLColumn::STRING }, UPGRADE_KIND_COLUMNS( "item_kind" ), { "options", FLColumn::STRING },
 		{ "success_prob_10k", FLColumn::UINT }, { "initialize_penya", FLColumn::INT } } ) == false )
 	{
 		RELEASE_BREAK;
@@ -482,7 +482,7 @@ bool	FLItemUpgradeBase::LoadCombineData( const char* szModule, CombineDataVec & 
 				++i;
 			if( i == _countof( s_aOption ) )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ ItemData/Upgrade/Combines.csv row %d options: unknown %s ]" ), (int)kRow.Index() + 1, strOption.c_str() );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ Item/Upgrade/Combines.csv row %d options: unknown %s ]" ), (int)kRow.Index() + 1, strOption.c_str() );
 				RELEASE_BREAK;
 				return false;
 			}
@@ -492,7 +492,7 @@ bool	FLItemUpgradeBase::LoadCombineData( const char* szModule, CombineDataVec & 
 		kCombineData.nInitializePenya	= kRow.Int( "initialize_penya" );
 		if( kCombineData.dwCombineOption == 0 || kCombineData.dwSuccessProb > MAX_UPGRADE_PROB || kCombineData.nInitializePenya < 0 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ ItemData/Upgrade/Combines.csv row %d: no option, chance over %u or a negative cost ]" ), (int)kRow.Index() + 1, MAX_UPGRADE_PROB );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ Item/Upgrade/Combines.csv row %d: no option, chance over %u or a negative cost ]" ), (int)kRow.Index() + 1, MAX_UPGRADE_PROB );
 			RELEASE_BREAK;
 			return false;
 		}
@@ -509,7 +509,7 @@ bool	FLItemUpgradeBase::LoadCombineData( const char* szModule, CombineDataVec & 
 }
 
 #ifdef CARD_UPGRADE_SYSTEM
-// ItemData/Upgrade/CardCombines.csv
+// Item/Upgrade/CardCombines.csv
 bool	FLItemUpgradeBase::LoadCardCombineData( const char* szModule, CardCombineDataVec & vecCardCombineData ) const
 {
 	if( _GetContentState( CT_COMPOSE_TWOWEAPON19 ) == CS_NOT_SUPPORTED )
@@ -518,7 +518,7 @@ bool	FLItemUpgradeBase::LoadCardCombineData( const char* szModule, CardCombineDa
 	}
 
 	FLTable kTable;
-	if( kTable.Load( "ItemData/Upgrade/CardCombines.csv", { { "module", FLColumn::STRING }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "success_prob_10k", FLColumn::UINT },
+	if( kTable.Load( "Item/Upgrade/CardCombines.csv", { { "module", FLColumn::STRING }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "success_prob_10k", FLColumn::UINT },
 		{ "note", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 		RELEASE_BREAK;

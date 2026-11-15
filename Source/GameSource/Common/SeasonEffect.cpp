@@ -110,7 +110,7 @@ bool	CSeasonEffect::load()
 	static const char* const MONTHS[ maxMonth ]	= { "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec" };
 
 	FLTable kTable;
-	if( kTable.Load( "WorldData/SeasonsByMonth.csv", { { "lang", FLColumn::SYMBOL, FLColumn::UNIQUE, "LANG_" },
+	if( kTable.Load( "World/SeasonsByMonth.csv", { { "lang", FLColumn::SYMBOL, FLColumn::UNIQUE, "LANG_" },
 		{ "jan", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" }, { "feb", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" }, { "mar", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" },
 		{ "apr", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" }, { "may", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" }, { "jun", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" },
 		{ "jul", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" }, { "aug", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" }, { "sep", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEASON_" },

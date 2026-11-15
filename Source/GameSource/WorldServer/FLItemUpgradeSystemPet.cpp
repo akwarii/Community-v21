@@ -41,7 +41,7 @@ void	FLItemUpgradeSystemPet::Clear()
 	m_mapDstParameterData.clear();
 }
 
-// ItemData/Upgrade/*.csv, the rows of this module ("system_pet")
+// Item/Upgrade/*.csv, the rows of this module ("system_pet")
 bool	FLItemUpgradeSystemPet::LoadScript( const char* szModule )
 {
 	// Load RandomOption Data

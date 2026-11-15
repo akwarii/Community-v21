@@ -34,7 +34,7 @@ CUltimateWeapon::~CUltimateWeapon()
 BOOL CUltimateWeapon::Load_GemAbility()
 {
 	FLTable kAbilities;
-	if( kAbilities.Load( "ItemData/Ultimate/GemAbilities.csv", { { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "gem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" },
+	if( kAbilities.Load( "Item/Ultimate/GemAbilities.csv", { { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "gem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" },
 		{ "abilityGem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "level1", FLColumn::INT }, { "level2", FLColumn::INT }, { "level3", FLColumn::INT },
 		{ "level4", FLColumn::INT }, { "level5", FLColumn::INT } } ) == false )
 		return FALSE;
@@ -62,7 +62,7 @@ BOOL CUltimateWeapon::Load_GemAbility()
 	}
 
 	FLTable kLevels;
-	if( kLevels.Load( "ItemData/Ultimate/GemLevels.csv", { { "gem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT } } ) == false )
+	if( kLevels.Load( "Item/Ultimate/GemLevels.csv", { { "gem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT } } ) == false )
 		return FALSE;
 	for( const FLRow& kRow : kLevels )
 	{
@@ -94,7 +94,7 @@ DWORD CUltimateWeapon::GetGemKind( DWORD dwLimitLevel )
 BOOL CUltimateWeapon::Load_UltimateWeapon()
 {
 	FLToml kToml;
-	if( kToml.Load( "ItemData/Ultimate/Settings.toml" ) == false )
+	if( kToml.Load( "Item/Ultimate/Settings.toml" ) == false )
 		return FALSE;
 	m_nSetGemProb		= kToml.Int( "set_gem_prob_1m", m_nSetGemProb );
 	m_nRemoveGemProb	= kToml.Int( "remove_gem_prob_1m", m_nRemoveGemProb );
@@ -109,12 +109,12 @@ BOOL CUltimateWeapon::Load_UltimateWeapon()
 		infoMakeGem.dwUniqueProb	= kMakeGem.UInt( "unique_prob_1m" );
 		infoMakeGem.nUniqueNum		= kMakeGem.Int( "unique_count" );
 		if( m_mapMakeGemProb.insert( std::map<int, __MAKEGEMPROB>::value_type( kMakeGem.Int( "enchant" ), infoMakeGem ) ).second == false )
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML ItemData/Ultimate/Settings.toml line %d make_gem.enchant: duplicate ]" ), kMakeGem.Line( "enchant" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML Item/Ultimate/Settings.toml line %d make_gem.enchant: duplicate ]" ), kMakeGem.Line( "enchant" ) );
 	}
 	for( const FLTomlTable& kEnchant : kToml.Tables( "enchant" ) )
 	{
 		if( m_mapUltimateProb.insert( std::map<int, int>::value_type( kEnchant.Int( "enchant" ), kEnchant.Int( "prob_1m" ) ) ).second == false )
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML ItemData/Ultimate/Settings.toml line %d enchant.enchant: duplicate ]" ), kEnchant.Line( "enchant" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML Item/Ultimate/Settings.toml line %d enchant.enchant: duplicate ]" ), kEnchant.Line( "enchant" ) );
 	}
 	kToml.ReportUnused();
 	return kToml.Ok() ? TRUE : FALSE;
@@ -538,8 +538,8 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 		nProb = m_nUni2UltiProb;
 		strTemp = "ULTIMATE_";
 	}
-	// The value in ItemData/Spec_Item.csv -> dwReferTarget2 (reference target 2) becomes the conversion probability.
-	// If there is no value, the value defined in ItemData/Ultimate/Settings.csv becomes the conversion probability.
+	// The value in Item/Spec_Item.csv -> dwReferTarget2 (reference target 2) becomes the conversion probability.
+	// If there is no value, the value defined in Item/Ultimate/Settings.csv becomes the conversion probability.
 	if( pItemElemWeapon->GetProp()->dwReferTarget2 != NULL_ID )
 		nProb = pItemElemWeapon->GetProp()->dwReferTarget2;
 

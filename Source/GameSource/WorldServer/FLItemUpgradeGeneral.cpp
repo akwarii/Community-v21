@@ -50,7 +50,7 @@ void	FLItemUpgradeGeneral::Clear()
 #endif	// CARD_UPGRADE_SYSTEM
 }
 
-// ItemData/Upgrade/*.csv, the rows of this module ("general")
+// Item/Upgrade/*.csv, the rows of this module ("general")
 bool	FLItemUpgradeGeneral::LoadScript( const char* szModule )
 {
 	// Load General Enchant Data

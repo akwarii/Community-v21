@@ -41,7 +41,7 @@ void	FLItemUpgradeEatPet::Clear()
 	m_mapDstParameterData.clear();
 }
 
-// ItemData/Upgrade/*.csv, the rows of this module ("eat_pet")
+// Item/Upgrade/*.csv, the rows of this module ("eat_pet")
 bool	FLItemUpgradeEatPet::LoadScript( const char* szModule )
 {
 	// Load RandomOption Data

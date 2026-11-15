@@ -52,7 +52,7 @@ void	FLFlyffPieceDailyPayment::Init()
 
 void	FLFlyffPieceDailyPayment::Load()
 {
-	const bool bRet = LoadScript( _T( "ItemData/FlyffPiece/DailyPayment.toml" ) )
+	const bool bRet = LoadScript( _T( "Item/FlyffPiece/DailyPayment.toml" ) )
 					&& CheckDailySettingData();
 
 	if( bRet == true )
@@ -240,7 +240,7 @@ void	FLFlyffPieceDailyPayment::OnLogOut( const DWORD dwPlayerID )
 	m_mapPlayerIndex.erase( itr );
 }
 
-// ItemData/FlyffPiece/DailyPayment.toml: the common settings at the top, one [[day]] per day (a day can set any common key again);
+// Item/FlyffPiece/DailyPayment.toml: the common settings at the top, one [[day]] per day (a day can set any common key again);
 // the index of a day is its position in the file (1, 2 ...)
 bool	FLFlyffPieceDailyPayment::LoadScript( const TCHAR* pszFileName )
 {

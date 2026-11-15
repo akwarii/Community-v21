@@ -183,9 +183,9 @@ bool    FLExchange::LoadScript()
 {
 	FLToml kToml;
 
-	if( kToml.Load( "ItemData/NpcExchanges.toml" ) == false )
+	if( kToml.Load( "Item/NpcExchanges.toml" ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ ItemData/NpcExchanges.toml LOAD FAILED. ]" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ Item/NpcExchanges.toml LOAD FAILED. ]" ) );
 		return false;
 	}
 

@@ -13,7 +13,7 @@ static std::string Col( const char* szName, size_t nIndex )
 bool	FLSpecManager::LoadSpecItem()
 {
 	FLTable kTable;
-	if( kTable.Load( "ItemData/Spec_Item.csv", {
+	if( kTable.Load( "Item/Spec_Item.csv", {
 		{ "version", FLColumn::INT }, { "id", FLColumn::SYMBOL }, { "name", FLColumn::STRING }, { "dwNum", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
 		{ "dwPackMax", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemKind1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemKind2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemKind3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
 		{ "dwItemJob", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bPermanence", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwUseable", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemSex", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
@@ -418,7 +418,7 @@ bool	FLSpecManager::LoadSpecTeleportMap()
 	}
 
 	FLTable kTable;
-	if( kTable.Load( "ItemData/TeleportScrollDestinations.csv", { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" }, { "x", FLColumn::FLOAT }, { "y", FLColumn::FLOAT }, { "z", FLColumn::FLOAT }, { "name", FLColumn::STRING }, { "comment", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
+	if( kTable.Load( "Item/TeleportScrollDestinations.csv", { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" }, { "x", FLColumn::FLOAT }, { "y", FLColumn::FLOAT }, { "z", FLColumn::FLOAT }, { "name", FLColumn::STRING }, { "comment", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "TeleportMap Point Property Load Failed." ) );
 		return false;
@@ -458,7 +458,7 @@ bool	FLSpecManager::LoadSpecTeleportMap()
 bool	FLSpecManager::LoadSpecWorldExpandLayer()
 {
 	FLTable kTable;
-	if( kTable.Load( "WorldData/WorldLayers.csv", { { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" }, { "expand", FLColumn::UINT, FLColumn::REQUIRED } } ) == false )
+	if( kTable.Load( "World/WorldLayers.csv", { { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" }, { "expand", FLColumn::UINT, FLColumn::REQUIRED } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "World Expand Layer Property Load Failed." ) );
 		return false;
@@ -486,7 +486,7 @@ bool	FLSpecManager::LoadSpecWorldExpandLayer()
 bool	FLSpecManager::LoadSpecChargeZoneWorld()
 {
 	FLTable kTable;
-	if( kTable.Load( "WorldData/PaidWorlds.csv", { { "index", FLColumn::UINT, FLColumn::UNIQUE }, { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" }, { "x", FLColumn::FLOAT },
+	if( kTable.Load( "World/PaidWorlds.csv", { { "index", FLColumn::UINT, FLColumn::UNIQUE }, { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" }, { "x", FLColumn::FLOAT },
 		{ "y", FLColumn::FLOAT }, { "z", FLColumn::FLOAT }, { "name", FLColumn::STRING } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Charge Zone World Property Load Failed." ) );
@@ -532,7 +532,7 @@ bool	FLSpecManager::LoadSpecChargeZoneWorld()
 bool	FLSpecManager::LoadSpecChargeZoneTicket()
 {
 	FLTable kTable;
-	if( kTable.Load( "WorldData/PaidWorldTickets.csv", { { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "point", FLColumn::INT } } ) == false )
+	if( kTable.Load( "World/PaidWorldTickets.csv", { { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "point", FLColumn::INT } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Charge Zone Ticket Property Load Failed." ) );
 		return false;
@@ -590,7 +590,7 @@ bool	FLSpecManager::LoadSpecChargeZoneTicket()
 bool	FLSpecManager::LoadSpecTreasureKey()
 {
 	FLTable kTable;
-	if( kTable.Load( "ItemData/TreasureRewards.csv", { { "key", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob_10k", FLColumn::INT }, { "maxQuantity", FLColumn::INT }, { "rollCount", FLColumn::INT }, { "limitCount", FLColumn::INT }, { "notice", FLColumn::INT } } ) == false )
+	if( kTable.Load( "Item/TreasureRewards.csv", { { "key", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob_10k", FLColumn::INT }, { "maxQuantity", FLColumn::INT }, { "rollCount", FLColumn::INT }, { "limitCount", FLColumn::INT }, { "notice", FLColumn::INT } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Key Property Load Failed." ) );
 		return false;
@@ -704,7 +704,7 @@ bool	FLSpecManager::LoadSpecTreasureKey()
 bool	FLSpecManager::LoadSpecTreasureChest()
 {
 	FLTable kTable;
-	if( kTable.Load( "ItemData/TreasureKeys.csv", { { "chest", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "keyLow", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "keyMedium", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "keyHigh", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" } } ) == false )
+	if( kTable.Load( "Item/TreasureKeys.csv", { { "chest", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "keyLow", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "keyMedium", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "keyHigh", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Chest Property Load Failed." ) );
 		return false;
@@ -789,12 +789,12 @@ bool	FLSpecManager::LoadSpecTreasureChest()
 /************************************************************************/
 // Date    : 2012. 05. 17
 // Author  : imParkth
-// Description : Load the ItemData/VisGroups.csv file
+// Description : Load the Item/VisGroups.csv file
 /************************************************************************/
 bool	FLSpecManager::LoadSpecVisGroupList()
 {
 	FLTable kTable;
-	if( kTable.Load( "ItemData/VisGroups.csv", { { "group", FLColumn::INT, FLColumn::UNIQUE }, { "name", FLColumn::SYMBOL, FLColumn::REQUIRED, "TID_" }, { "vis1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis5", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis6", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis7", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis8", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis9", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis10", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" } } ) == false )
+	if( kTable.Load( "Item/VisGroups.csv", { { "group", FLColumn::INT, FLColumn::UNIQUE }, { "name", FLColumn::SYMBOL, FLColumn::REQUIRED, "TID_" }, { "vis1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis5", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis6", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis7", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis8", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis9", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "vis10", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "VisGroupList Property Load Failed." ) );
 		return false;
@@ -849,12 +849,12 @@ bool	FLSpecManager::LoadSpecVisGroupList()
 /************************************************************************/
 // Date    : 2012. 05. 17
 // Author  : imParkth
-// Description : Load the ItemData/VisRequirements.csv file
+// Description : Load the Item/VisRequirements.csv file
 /************************************************************************/
 bool	FLSpecManager::LoadSpecVisCheckList()
 {
 	FLTable kTable;
-	if( kTable.Load( "ItemData/VisRequirements.csv", { { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "group1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "group2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
+	if( kTable.Load( "Item/VisRequirements.csv", { { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "group1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "group2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "VisCheckList Property Load Failed." ) );
 		return false;

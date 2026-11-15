@@ -119,7 +119,7 @@ void CItemUpgrade::LoadScript()
 	// Varuna refine
 	{	// the Baruna NPC levels (also read by FLBarunaUpgradeNpc)
 		FLTable kLevels;
-		if( kLevels.Load( "ItemData/BarunaNpcLevels.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "exp_required", FLColumn::UINT }, { "success_bonus_10k", FLColumn::UINT } } ) )
+		if( kLevels.Load( "Item/BarunaNpcLevels.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "exp_required", FLColumn::UINT }, { "success_bonus_10k", FLColumn::UINT } } ) )
 		{
 			for( const FLRow& kRow : kLevels )
 			{

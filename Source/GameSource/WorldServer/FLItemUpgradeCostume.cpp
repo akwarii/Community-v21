@@ -41,7 +41,7 @@ void	FLItemUpgradeCostume::Clear()
 	m_mapDstParameterData.clear();
 }
 
-// ItemData/Upgrade/*.csv, the rows of this module ("costume")
+// Item/Upgrade/*.csv, the rows of this module ("costume")
 bool	FLItemUpgradeCostume::LoadScript( const char* szModule )
 {
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
@@ -697,7 +697,7 @@ DWORD	FLItemUpgradeCostume::DoUpgradeItemRandomOptionInitialize( FLWSUser* pUser
 BOOL FLItemUpgradeCostume::Load_GemProbability()
 {
 	FLTable kTable;
-	if( kTable.Load( "ItemData/Costume/GemChance.csv", { { "part", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK3_" }, { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" },
+	if( kTable.Load( "Item/Costume/GemChance.csv", { { "part", FLColumn::SYMBOL, FLColumn::REQUIRED, "IK3_" }, { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" },
 		{ "prob_10k", FLColumn::INT } } ) == false )
 		return FALSE;
 
@@ -760,7 +760,7 @@ DWORD FLItemUpgradeCostume::GetGemAbilityKindRandom( int nPart ) const
 BOOL FLItemUpgradeCostume::Load_MixProbability()
 {
 	FLTable kTable;
-	if( kTable.Load( "ItemData/Costume/MixChance.csv", { { "item", FLColumn::SYMBOL, FLColumn::UNIQUE, "II_" },
+	if( kTable.Load( "Item/Costume/MixChance.csv", { { "item", FLColumn::SYMBOL, FLColumn::UNIQUE, "II_" },
 		{ "with_3_prob_10k", FLColumn::INT }, { "with_4_prob_10k", FLColumn::INT }, { "with_5_prob_10k", FLColumn::INT } } ) == false )
 		return FALSE;
 

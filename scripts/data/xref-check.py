@@ -5,7 +5,7 @@ usage: py -3 -I scripts/data/xref-check.py [--unused] [--all]
   --all     ignore the baseline of known gaps (scripts/data/xref-known.txt)
 
 Checked (all CSV/TOML/Lua under Data/Resource except the text catalog itself):
-  II_    item ids       -> rows of ItemData/Spec_Item.csv
+  II_    item ids       -> rows of Item/Spec_Item.csv
   MI_    mover ids      -> rows of Mover/propMover.csv
   QUEST_ quest ids      -> rows of Quest/quest.csv, or a define of Define/defineQuest.h (quest folders, removed quests in old saves)
   IDS_   text ids       -> keys of the text catalog (Text/English)
@@ -65,7 +65,7 @@ def column(path, name):
 
 
 # --- what exists ---------------------------------------------------------------------------------------------
-items = column('ItemData/Spec_Item.csv', 'id')
+items = column('Item/Spec_Item.csv', 'id')
 movers = column('Mover/propMover.csv', 'id')
 quests = column('Quest/quest.csv', 'quest') | defines('Define/defineQuest.h')
 worlds = defines('Define/defineWorld.h')
@@ -79,7 +79,7 @@ for f in glob.glob(os.path.join(res, 'Text', 'English', '**', '*.csv'), recursiv
             if row and row[0] not in ('key', 'file'):
                 texts.add(row[0].strip())
 known = {'II': items, 'MI': movers, 'QUEST': quests, 'IDS': texts, 'TID': texts, 'WI': worlds, 'JOB': jobs}
-where = {'II': 'ItemData/Spec_Item.csv', 'MI': 'Mover/propMover.csv', 'QUEST': 'Quest/quest.csv / defineQuest.h',
+where = {'II': 'Item/Spec_Item.csv', 'MI': 'Mover/propMover.csv', 'QUEST': 'Quest/quest.csv / defineQuest.h',
          'IDS': 'the text catalog', 'TID': 'the text catalog', 'WI': 'defineWorld.h', 'JOB': 'defineJob.h'}
 # column values that look like an id but are not one (prefix words of other kinds of value)
 not_ids = {'JOB_MAX'}

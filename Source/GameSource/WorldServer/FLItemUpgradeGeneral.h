@@ -15,7 +15,7 @@ class FLItemUpgradeGeneral : public FLItemUpgradeBase
 		virtual ~FLItemUpgradeGeneral();
 
 
-		bool			LoadScript( const char* szModule );	// the module name of the ItemData/Upgrade/*.csv rows
+		bool			LoadScript( const char* szModule );	// the module name of the Item/Upgrade/*.csv rows
 
 		virtual DWORD	OnDoUpgradeItemGeneralEnchant( FLWSUser* pUser, const FLPacketItemUpgradeGeneralEnchantReq* pMsg ) const;
 		virtual DWORD	OnDoUpgradeItemAttributeEnchant( FLWSUser* pUser, const FLPacketItemUpgradeAttributeEnchantReq* pMsg ) const;

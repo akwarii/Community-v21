@@ -384,7 +384,7 @@ void CDPCoreClient::OnLoadWorld( CAr & ar, DPID, DPID, OBJID )
 
 		if( lpWorld == NULL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ LOAD WORLD FAILED. Check WorldData/Worlds.csv file. WORLD_ID(%d) ]" ), pJurisdiction->m_dwWorldID);
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ LOAD WORLD FAILED. Check World/Worlds.csv file. WORLD_ID(%d) ]" ), pJurisdiction->m_dwWorldID);
 			continue;
 		}
 

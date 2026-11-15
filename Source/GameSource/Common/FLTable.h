@@ -17,7 +17,7 @@
 // Symbol columns hold a number or a name from the define*.h headers ("II_xxx", "SEX_MALE"), optionally restricted to a prefix.
 //
 //   FLTable kTable;
-//   if( kTable.Load( "ItemData/AccessoryRefineChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "probability", FLColumn::INT } } ) == false )
+//   if( kTable.Load( "Item/AccessoryRefineChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "probability", FLColumn::INT } } ) == false )
 //       return FALSE;
 //   for( const FLRow& kRow : kTable )
 //       pProb[ kRow.Int( "level" ) ] = kRow.Int( "probability" );
