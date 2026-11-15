@@ -46,7 +46,7 @@ void CWndInfoNotice::OnInitialUpdate()
  	strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_NOTICE );
 
 	CScript scanner;
-	if( scanner.Load( "Client\\"+strnotice ) == FALSE )
+	if( scanner.Load( DIR_CLIENT+strnotice ) == FALSE )
 		return;
 
 	pWndText->m_string.AddParsingString( scanner.m_pProg, pWndText->GetFontColor() );
@@ -57,7 +57,7 @@ void CWndInfoNotice::OnInitialUpdate()
 	CString strnotice;
 	strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_NOTICE );
 
-	if( CFile::GetStatus( "Client\\"+strnotice, fileStatus ) == TRUE )
+	if( CFile::GetStatus( DIR_CLIENT+strnotice, fileStatus ) == TRUE )
 	{
 		if( g_Option.m_tNoticeTime != fileStatus.m_mtime.GetTime() )
 			g_Option.m_tNoticeTime = static_cast< time_t >( fileStatus.m_mtime.GetTime() );
@@ -68,7 +68,7 @@ void CWndInfoNotice::OnInitialUpdate()
 
 		if(g_xFlyffConfig->GetMainLanguage() == LANG_VTN)
 		{
-			if( file.Open( "Client\\"+strnotice, "rb" ) )
+			if( file.Open( DIR_CLIENT+strnotice, "rb" ) )
 			{
 				int nLength = file.GetLength();
 				TCHAR* pChar = new TCHAR[ nLength + 2 ];
@@ -95,7 +95,7 @@ void CWndInfoNotice::OnInitialUpdate()
 		}
 		else
 		{
-			if( file.Open( "Client\\"+strnotice, "rb" ) )
+			if( file.Open( DIR_CLIENT+strnotice, "rb" ) )
 			{
 				int nLength = file.GetLength();
 				TCHAR* pChar = new TCHAR[ nLength + 1];

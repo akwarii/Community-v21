@@ -8,11 +8,11 @@ The working branch is `main`. `CHANGELOG.md` is the high-level record of what ch
 ## Layout
 
 - `Source/GameSource/<Project>`: server/client code; `Common` is shared. `Source/LibrarySource`, `ThirdParty`.
-- `Data/Resource`: all game data, one folder per feature: `Define/` (the define headers + `DefineList.txt`), `Settings/` (`Combat.toml`, `GameConstants.toml`),
+- `Data/Resource`: all game data, one folder per feature: `Define/` (the define headers + `DefineList.txt`), `Settings/` (`Combat.toml`, `GameConstants.toml`, `ClientOptionsDefault.ini`),
   `Character/` (jobs, motions, titles, PK, `Exp/`), `NPC/` (the NPC tables `Npcs.csv` + `Npc*.csv`, the dialog script), `Pet/`, `Mover/` (monsters, AI, ctrl objects),
   `Item/` (+ `Collecting/`, `Costume/`, `Ultimate/`, `FlyffPiece/`), `DropItem/`, `Skill/`, `Quest/`, `Event/`, `Guild/`, `Lord/`, `Couple/`, `Minigame/`,
-  `World/`, `Model/`, `Window/` (resdata, tooltips, window texts), `Language/`, `Shader/`, `Lua/` (+`Func/`), `Client/` (window texts and help structure *.inc),
-  `Text/<language>/` (the text catalog), `Audio/` (the music list); `Assets/` holds the git-ignored downloaded asset folders (`Model`, `Icon`, `Item`, `Theme`, `World` binaries...; `Common/path.h` `DIR_*`), `migrate-assets.ps1` moves an old flat download there. `Data/Program` holds the
+  `World/`, `Model/`, `Window/` (resdata, tooltips, the window info texts, help, guide and tutorial `*.inc`, `DIR_CLIENT`), `Language/`, `Shader/`, `Lua/` (+`Func/`),
+  `Text/<language>/` (the text catalog), `Audio/` (the music and sound lists); `Assets/` holds the git-ignored downloaded asset folders (`Model`, `Icon`, `Item`, `Theme`, `World` binaries...; `Common/path.h` `DIR_*`), `migrate-assets.ps1` moves an old flat download there. `Data/Program` holds the
   server binaries and all seven server ini files.
 - `scripts/dev` (PowerShell: smoke test, client driver, error comparison; `parity/`: the before/after dump tools for data migrations), `scripts/data` (Python: move-data, translate, checks).
 - Root scripts: `build.ps1` (builds everything and copies the binaries), `setup-server.ps1` (database/logins/start),

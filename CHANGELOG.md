@@ -9,6 +9,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** `Client/` (window info texts, help, guide, tutorial) is merged into `Window/`; the sound list is `Audio/sound.inc`,
+  `ClientOptionsDefault.ini` is in `Settings/`.
 - **Breaking:** the data folders lost their `Data` suffix now that the assets live in `Assets/`: `ItemData/` -> `Item/`,
   `SkillData/` -> `Skill/`, `ModelData/` -> `Model/`, `WorldData/` -> `World/` (older entries below use the old names).
 - Quest items are one `Quest/questItem.csv` with a `role` column instead of five item tables.

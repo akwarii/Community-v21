@@ -369,7 +369,7 @@ void CWndHelp::OnInitialUpdate()
 	CRect rect = GetClientRect();
 	m_wndViewCtrl.Create(WBS_CHILD,CRect(40,60,210,rect.bottom-55),this,1005,m_pSprPack,-1);//m_pSprPack,16);
 	m_wndViewCtrl.SetFont(&g_pMainFrame->m_fontStatus);
-	m_wndViewCtrl.LoadTreeScript("Client\\treeHelp.inc");
+	m_wndViewCtrl.LoadTreeScript( MakePath( DIR_CLIENT, _T( "treeHelp.inc" ) ) );
 	rect = GetClientRect();
 	rect.top = rect.bottom - 63;
 	m_wndButton.MoveRectCenter(rect);

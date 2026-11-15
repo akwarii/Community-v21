@@ -36,6 +36,6 @@ character "NPC/Npcs.csv"
 
 
 expTable   "Character/Exp"
-help       "Client\help.inc"
+help       "Window\help.inc"
 
 // Event

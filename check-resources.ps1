@@ -49,11 +49,11 @@ foreach ($lang in Get-ChildItem (Join-Path $res 'Text') -Directory) {
 $allow = @(
     'neuz.ini', 'regInfo.dat', 'resolution', 'ToolTip.ini', 'drop.txt',   # written by the client / the servers at run time
     'config.ini', 'EveSchoolAccount.txt', 'IPCut.ini', 'index.csv', 'dialog.csv',         # optional
-    'GameGuard.strings',                                                 # client asset (Client\ is not in the repo)
+    'GameGuard.strings',                                                 # GameGuard asset (GameGuard is off), in no package
     'readme.txt',                                                        # DirectX sample helper (dxutil.cpp), not a resource
     # window descriptions of the Baruna / costume jewel and mix windows: in no package (MISSING_ASSETS.md), the window stays empty
-    'Client/SmeltJewelBaruna.inc', 'Client/SmeltJewelCostume.inc', 'Client/SmeltMixCostume.inc', 'Client/SmeltMixMaterial.inc',
-    'Client/SmeltRemoveJewelBaruna.inc', 'Client/SmeltRemoveJewelCostume.inc'
+    'Window/SmeltJewelBaruna.inc', 'Window/SmeltJewelCostume.inc', 'Window/SmeltMixCostume.inc', 'Window/SmeltMixMaterial.inc',
+    'Window/SmeltRemoveJewelBaruna.inc', 'Window/SmeltRemoveJewelCostume.inc'
 )
 $dataExt = 'txt|script|csv|strings|lua|ini|toml|inc|fx|vsh|bgm|des'
 $assetExt = 'bmp|tga|dds|jpg|png|o3d|ani|chr|sfx|wav|ogg|mp3|lnd|wld|rgn|dyo'

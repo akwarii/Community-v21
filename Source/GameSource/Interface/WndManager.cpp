@@ -997,7 +997,7 @@ void CWndMgr::OpenField()
 		CString strFilter;
 		strFilter = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_NOTICE );
 
-		if( CFile::GetStatus( "Client\\"+strFilter, fileStatus ) == TRUE )
+		if( CFile::GetStatus( DIR_CLIENT+strFilter, fileStatus ) == TRUE )
 		{
 			if( g_Option.m_tNoticeTime != fileStatus.m_mtime.GetTime() )
 			{
