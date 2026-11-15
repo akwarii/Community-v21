@@ -2,7 +2,7 @@
 
 C++ game (MSBuild, Visual Studio 2022 toolset), seven servers (Account, Certifier, Database, Core, Login, Cache, World), the
 Neuz client, tools under `Source/ToolSource` (not buildable here), data under `Data/Resource`, SQL Server 2019 database.
-The working branch is `main`. The state of the long running cleanup and its to-do list is in `CLEANUP_PLAN.md`
+The working branch is `main`. `CHANGELOG.md` is the high-level record of what changed. The state of the long running cleanup and its to-do list is in `CLEANUP_PLAN.md`
 (local file, git-excluded): read it first when asked to continue the cleanup.
 
 ## Layout
@@ -58,7 +58,8 @@ session. See the `verify-change` skill. A green build proves little for data; a 
 ## Working style
 
 Work autonomously through the plan: commit each verified step (small, one topic, message explains the why), ask only for real
-decisions. Do not claim something works that was not run; say what was not verified (e.g. tools that cannot be built here).
+decisions. A change a user of the source would notice (new format, moved/renamed files, removed content, new script, behaviour fix)
+also gets one line under `## Unreleased` in `CHANGELOG.md`, in the same commit; mark setup-breaking changes with **Breaking:**. Do not claim something works that was not run; say what was not verified (e.g. tools that cannot be built here).
 Use subagents for bulk translation (see `translate-data`), not for searches you can do directly.
 
 ## Machine gotchas (Windows, git-bash + PowerShell)
