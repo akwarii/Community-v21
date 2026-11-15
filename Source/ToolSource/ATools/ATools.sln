@@ -1,0 +1,50 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 16
+VisualStudioVersion = 16.0.37530.7
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ModelEditor", "ModelEditor\ModelEditor.vcxproj", "{B12702AD-ABFB-343A-A199-8E24837244A3}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "SfxEditor", "SfxEditor\SfxEditor.vcxproj", "{7467D2DB-76B2-42B5-A0FB-88801AB8A22A}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "GUIEditor", "GUIEditor\GUIEditor.vcxproj", "{652CCDA7-73EC-4C53-9695-2794835FCDF1}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "WorldEditor", "WorldEditor\WorldEditor.vcxproj", "{3DBBE15D-7969-4CBD-884D-76A05F77E93D}"
+EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ResEditor", "ResEditor\ResEditor.vcxproj", "{CDB6071F-5A69-41C9-AFFA-E8D33405BC2A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|x64 = Debug|x64
+		Release|x64 = Release|x64
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{B12702AD-ABFB-343A-A199-8E24837244A3}.Debug|x64.ActiveCfg = Debug|x64
+		{B12702AD-ABFB-343A-A199-8E24837244A3}.Debug|x64.Build.0 = Debug|x64
+		{B12702AD-ABFB-343A-A199-8E24837244A3}.Release|x64.ActiveCfg = Release|x64
+		{B12702AD-ABFB-343A-A199-8E24837244A3}.Release|x64.Build.0 = Release|x64
+		{7467D2DB-76B2-42B5-A0FB-88801AB8A22A}.Debug|x64.ActiveCfg = Debug|x64
+		{7467D2DB-76B2-42B5-A0FB-88801AB8A22A}.Debug|x64.Build.0 = Debug|x64
+		{7467D2DB-76B2-42B5-A0FB-88801AB8A22A}.Release|x64.ActiveCfg = Release|x64
+		{7467D2DB-76B2-42B5-A0FB-88801AB8A22A}.Release|x64.Build.0 = Release|x64
+		{652CCDA7-73EC-4C53-9695-2794835FCDF1}.Debug|x64.ActiveCfg = Debug|x64
+		{652CCDA7-73EC-4C53-9695-2794835FCDF1}.Debug|x64.Build.0 = Debug|x64
+		{652CCDA7-73EC-4C53-9695-2794835FCDF1}.Release|x64.ActiveCfg = Release|x64
+		{652CCDA7-73EC-4C53-9695-2794835FCDF1}.Release|x64.Build.0 = Release|x64
+		{3DBBE15D-7969-4CBD-884D-76A05F77E93D}.Debug|x64.ActiveCfg = Debug|x64
+		{3DBBE15D-7969-4CBD-884D-76A05F77E93D}.Debug|x64.Build.0 = Debug|x64
+		{3DBBE15D-7969-4CBD-884D-76A05F77E93D}.Release|x64.ActiveCfg = Release|x64
+		{3DBBE15D-7969-4CBD-884D-76A05F77E93D}.Release|x64.Build.0 = Release|x64
+		{CDB6071F-5A69-41C9-AFFA-E8D33405BC2A}.Debug|x64.ActiveCfg = Debug|x64
+		{CDB6071F-5A69-41C9-AFFA-E8D33405BC2A}.Debug|x64.Build.0 = Debug|x64
+		{CDB6071F-5A69-41C9-AFFA-E8D33405BC2A}.Release|x64.ActiveCfg = Release|x64
+		{CDB6071F-5A69-41C9-AFFA-E8D33405BC2A}.Release|x64.Build.0 = Release|x64
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		Qt5Version = 5.4 msvc2013
+		SolutionGuid = {45167063-7971-4CFC-A3B2-75446242955D}
+	EndGlobalSection
+EndGlobal

@@ -1,7 +1,7 @@
 # Flyff v21 community source
 
 C++ game (MSBuild, Visual Studio 2022 toolset), seven servers (Account, Certifier, Database, Core, Login, Cache, World), the
-Neuz client, patch/support tools under `Source/ToolSource` (not buildable here; the content editors are replaced by ATools), data under `Data/Resource`, SQL Server 2019 database.
+Neuz client, tools under `Source/ToolSource` (not buildable here; the content editors are ATools, an upstream copy in `ToolSource/ATools`), data under `Data/Resource`, SQL Server 2019 database.
 The working branch is `main`. `CHANGELOG.md` is the high-level record of what changed. The state of the long running cleanup and its to-do list is in `CLEANUP_PLAN.md`
 (local file, git-excluded): read it first when asked to continue the cleanup.
 

@@ -25,6 +25,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - **Breaking:** the old content editors (Beast, Cola, Daisy, Miranda, SfxEditor in `Source/ToolSource`) are removed; use ATools
   (WorldEditor, ModelEditor, GUIEditor, SfxEditor). ATools reads the original resource formats: the conversion from this tree's
   tables comes after the data rework, until then it cannot open this tree's data.
+- The ATools source is in `Source/ToolSource/ATools` (upstream commit `36a3433`, public domain), built separately with its own
+  `ATools.sln` (Qt 5.13, DirectX SDK, Assimp).
 
 ### Server setup
 - The character PIN (second password after the character selection) is off when there is no `config.ini`; set
