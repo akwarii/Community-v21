@@ -370,7 +370,7 @@ void CWndLordTender::OnInitialUpdate()
 	CWndText*	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CScript		scanner;
 
-	if(scanner.Load( MakePath( DIR_CLIENT,  _T( "lordcandidate.inc" ) )))
+	if(scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "lordcandidate.txt" ) )))
 		pWndText->SetString(scanner.m_pProg);
 
 	CWndEdit* pWndEdit = (CWndEdit*)GetDlgItem( WIDC_EDIT1 );
@@ -1114,7 +1114,7 @@ void CWndLordInfo::OnInitialUpdate()
 	CWndText*	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CScript		scanner;
 
-	if(scanner.Load( MakePath( DIR_CLIENT,  _T( "lordInfo.inc" ) )))
+	if(scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "lordInfo.txt" ) )))
 		pWndText->SetString(scanner.m_pProg);
 
 	// Part that moves the window to the center.
@@ -1164,7 +1164,7 @@ void CWndLordRPInfo::OnInitialUpdate()
 	CWndText*	pWndText = (CWndText*)GetDlgItem( WIDC_TEXT1 );
 	CScript		scanner;
 
-	if(scanner.Load( MakePath( DIR_CLIENT,  _T( "lordrpInfo.inc" ) )))
+	if(scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "lordrpInfo.txt" ) )))
 		pWndText->SetString(scanner.m_pProg);
 
 	// Part that moves the window to the center.

@@ -51,9 +51,12 @@ $allow = @(
     'config.ini', 'EveSchoolAccount.txt', 'IPCut.ini', 'index.csv', 'dialog.csv',         # optional
     'GameGuard.strings',                                                 # GameGuard asset (GameGuard is off), in no package
     'readme.txt',                                                        # DirectX sample helper (dxutil.cpp), not a resource
+    # Rainbow Race minigame descriptions: bare names joined to DIR_INFO (Window/Info/) at run time
+    'RRMinigameKawiBawiBo.txt', 'RRMinigameDice.txt', 'RRMinigameArithmetic.txt', 'RRMinigameStopwatch.txt', 'RRMinigameTyping.txt',
+    'RRMinigameCard.txt', 'RRMinigameLadder.txt',
     # window descriptions of the Baruna / costume jewel and mix windows: in no package (MISSING_ASSETS.md), the window stays empty
-    'Window/SmeltJewelBaruna.inc', 'Window/SmeltJewelCostume.inc', 'Window/SmeltMixCostume.inc', 'Window/SmeltMixMaterial.inc',
-    'Window/SmeltRemoveJewelBaruna.inc', 'Window/SmeltRemoveJewelCostume.inc'
+    'Window/Info/SmeltJewelBaruna.txt', 'Window/Info/SmeltJewelCostume.txt', 'Window/Info/SmeltMixCostume.txt', 'Window/Info/SmeltMixMaterial.txt',
+    'Window/Info/SmeltRemoveJewelBaruna.txt', 'Window/Info/SmeltRemoveJewelCostume.txt'
 )
 $dataExt = 'txt|script|csv|strings|lua|ini|toml|inc|fx|vsh|bgm|des'
 $assetExt = 'bmp|tga|dds|jpg|png|o3d|ani|chr|sfx|wav|ogg|mp3|lnd|wld|rgn|dyo'

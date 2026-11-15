@@ -9,6 +9,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** the 42 plain window info texts (refine, piercing, Rainbow Race, secret room, lord, pet windows ...) are
+  `Window/Info/<Name>.txt`, UTF-8 without BOM, instead of `Client/<Name>.inc`; `ServerTransferInfo.txt` joined them (was CP949).
 - **Breaking:** `Client/` (window info texts, help, guide, tutorial) is merged into `Window/`; the sound list is `Audio/sound.inc`,
   `ClientOptionsDefault.ini` is in `Settings/`.
 - **Breaking:** the data folders lost their `Data` suffix now that the assets live in `Assets/`: `ItemData/` -> `Item/`,

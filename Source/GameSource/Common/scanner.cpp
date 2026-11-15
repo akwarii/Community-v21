@@ -607,6 +607,29 @@ BOOL CScanner::LoadMemory( const BYTE * pBuffer, const int nBufferSize )
 }
 
 
+// Text files written as UTF-8 without BOM (Window/Info/*.txt): Read() converts UTF-8 only after a BOM, so one is put in
+// front when the file has none.
+BOOL CScanner::LoadUtf8Text( LPCTSTR lpszFileName )
+{
+	CResFile file;
+	if( !file.Open( lpszFileName, "rb" ) )
+		return FALSE;
+	const long nLength = file.GetLength();
+	std::vector< BYTE > kBuffer( 3 + ( nLength > 0 ? nLength : 0 ) );
+	kBuffer[ 0 ] = 0xef;
+	kBuffer[ 1 ] = 0xbb;
+	kBuffer[ 2 ] = 0xbf;
+	if( nLength > 0 )
+		file.Read( &kBuffer[ 3 ], nLength );
+	size_t nStart = 0;
+	if( kBuffer.size() >= 6 && kBuffer[ 3 ] == 0xef && kBuffer[ 4 ] == 0xbb && kBuffer[ 5 ] == 0xbf )
+		nStart = 3; // the file has its own BOM
+	m_strFileName = lpszFileName;
+	tok = NONE_;
+	Read( &kBuffer[ nStart ], static_cast< int >( kBuffer.size() - nStart ) );
+	return TRUE;
+}
+
 BOOL CScanner::Load( LPCTSTR lpszFileName, BOOL bMultiByte )
 {
 	CResFile file;

@@ -18240,7 +18240,7 @@ void CWndMixJewel::SetDescription( CHAR* szChar )
 {
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SmeltMixJewel.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SmeltMixJewel.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -18784,9 +18784,9 @@ void CWndItemMix::SetDescription( CHAR* szChar )
 	CScript scanner;
 	BOOL checkflag;
 	if( m_eWndMode == WND_COSTUME )
-		checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SmeltMixCostume.inc" ) ));
+		checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SmeltMixCostume.txt" ) ));
 	else if( m_eWndMode == WND_MATERIAL )
-		checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SmeltMixMaterial.inc" ) ));
+		checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SmeltMixMaterial.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -19308,7 +19308,7 @@ void CWndExtraction::SetDescription( CHAR* szChar )
 {
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SmeltExtraction.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SmeltExtraction.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -19971,10 +19971,10 @@ void CWndSmeltJewel::SetDescription( CHAR* szChar )
 	CScript scanner;
 	BOOL checkflag;
 	if(m_eWndMode == WND_ULTIMATE)
-		checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SmeltJewel.inc" ) ));
+		checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SmeltJewel.txt" ) ));
 #ifdef BARUNA_UPGRADE_ENHANCEMENT_GEM
 	else if (m_eWndMode == WND_BARUNA)
-		checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SmeltJewelBaruna.inc" ) ));
+		checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SmeltJewelBaruna.txt" ) ));
 #endif
 
 	szChar = scanner.m_pProg;
@@ -20428,7 +20428,7 @@ void CWndNewSmeltJewel::SetDescription( CHAR* szChar )
 	CScript scanner;
 	BOOL checkflag;
 	if ( m_eWndMode == WND_COSTUME )
-		checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SmeltJewelCostume.inc" ) ));
+		checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SmeltJewelCostume.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -20899,13 +20899,13 @@ void CWndChangeWeapon::SetDescription( CHAR* szChar )
 
 	if(m_nWeaponType == WEAPON_GENERAL)
 	{
-		checkflag = scanner1.Load( MakePath( DIR_CLIENT,  _T( "SmeltChangeUniqueWeapon.inc" ) ));
-		checkflag = scanner2.Load( MakePath( DIR_CLIENT,  _T( "ChangeUniqueWeaponInfo.inc" ) ));
+		checkflag = scanner1.LoadUtf8Text( MakePath( DIR_INFO, _T( "SmeltChangeUniqueWeapon.txt" ) ));
+		checkflag = scanner2.LoadUtf8Text( MakePath( DIR_INFO, _T( "ChangeUniqueWeaponInfo.txt" ) ));
 	}
 	else if(m_nWeaponType == WEAPON_UNIQUE)
 	{
-		checkflag = scanner1.Load( MakePath( DIR_CLIENT,  _T( "SmeltChangeUltimateWeapon.inc" ) ));
-		checkflag = scanner2.Load( MakePath( DIR_CLIENT,  _T( "ChangeUltimateWeaponInfo.inc" ) ));
+		checkflag = scanner1.LoadUtf8Text( MakePath( DIR_INFO, _T( "SmeltChangeUltimateWeapon.txt" ) ));
+		checkflag = scanner2.LoadUtf8Text( MakePath( DIR_INFO, _T( "ChangeUltimateWeaponInfo.txt" ) ));
 	}
 
 	szChar = scanner1.m_pProg;
@@ -21288,7 +21288,7 @@ void CWndHeroSkillUp::SetDescription( CHAR* szChar )
 {
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "HeroSkillUp.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "HeroSkillUp.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -21810,7 +21810,7 @@ void CWndRemoveAttribute::SetDescription( CHAR* szChar )
 {
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RemoveAttribute.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "RemoveAttribute.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -22345,7 +22345,7 @@ void CWndRemovePiercing::SetDescription( CHAR* szChar )
 {
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SmeltRemovePiercing.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SmeltRemovePiercing.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -23056,14 +23056,14 @@ void CWndRemoveJewel::SetDescription( CHAR* szChar )
 	BOOL checkflag;
 
 	if( m_eWndMode == WND_ULTIMATE )
-		checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SmeltRemoveJewel.inc" ) ));
+		checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SmeltRemoveJewel.txt" ) ));
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	else if( m_eWndMode == WND_COSTUME )
-		checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SmeltRemoveJewelCostume.inc" ) ));
+		checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SmeltRemoveJewelCostume.txt" ) ));
 #endif
 #ifdef BARUNA_UPGRADE_ENHANCEMENT_GEM
 	else if( m_eWndMode == WND_BARUNA )
-		checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SmeltRemoveJewelBaruna.inc" ) ));
+		checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SmeltRemoveJewelBaruna.txt" ) ));
 #endif
 	szChar = scanner.m_pProg;
 
@@ -23125,7 +23125,7 @@ void CWndChangeAttribute::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "ChangeAttribute.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "ChangeAttribute.txt" ) ));
 	CHAR* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -23675,7 +23675,7 @@ void CWndCoupleTabSkill::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "CoupleSkillInfo.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "CoupleSkillInfo.txt" ) ));
 	CHAR* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)

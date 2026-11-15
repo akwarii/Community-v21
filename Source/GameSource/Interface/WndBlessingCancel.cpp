@@ -187,7 +187,7 @@ void  CWndBlessingCancel::SetDescription()
 	CHAR* szChar;
 
 
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "ItemBlessingCancel.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "ItemBlessingCancel.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)

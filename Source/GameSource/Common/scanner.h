@@ -86,6 +86,7 @@ public:
 	BOOL			LoadMemory( const BYTE * pBuffer, const int nBufferSize );
 	BOOL			Load( LPCTSTR lpszFileName, BOOL bMultiByte = TRUE );
 	BOOL			Load_FileIO( LPCTSTR lpszFileName, BOOL bMultiByte = TRUE );
+	BOOL			LoadUtf8Text( LPCTSTR lpszFileName );	// a UTF-8 text file, with or without BOM, converted to the client code page
 	void			SetProg( LPVOID pProg );
 	int				GetNumber( BOOL bComma = FALSE );
 	__int64			GetInt64( BOOL bComma = FALSE );

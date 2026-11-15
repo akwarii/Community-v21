@@ -41,9 +41,9 @@ void CFLWndCharServerMovement_Warning::OnInitialUpdate()
 	}
 
 	CScript scanner;
-	if( scanner.Load( "Window/ServerTransferInfo.txt" ) == FALSE )
+	if( scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "ServerTransferInfo.txt" ) ) ) == FALSE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "NoFile : [Window/ServerTransferInfo.txt]" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "NoFile : [Window/Info/ServerTransferInfo.txt]" ) );
 		return;
 	}
 

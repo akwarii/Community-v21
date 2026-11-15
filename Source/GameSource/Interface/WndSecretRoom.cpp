@@ -427,7 +427,7 @@ void CWndSecretRoomOffer::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SecretRoomDesc.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SecretRoomDesc.txt" ) ));
 	char* szChar = scanner.m_pProg;
 
 	if(pText != NULL && checkflag)
@@ -586,7 +586,7 @@ void CWndSecretRoomChangeTaxRate::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SecretRoomChangeTaxRate.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SecretRoomChangeTaxRate.txt" ) ));
 	char* szChar = scanner.m_pProg;
 
 	if(pText != NULL && checkflag)
@@ -816,7 +816,7 @@ void CWndSecretRoomCheckTaxRate::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SecretRoomCheckTaxRate.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SecretRoomCheckTaxRate.txt" ) ));
 	char* szChar = scanner.m_pProg;
 
 	if(pText != NULL && checkflag)
@@ -1306,7 +1306,7 @@ void CWndSecretRoomBoard::SetString()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "SecretRoomBoard.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "SecretRoomBoard.txt" ) ));
 	char* szChar = scanner.m_pProg;
 
 	if(pText != NULL && checkflag)

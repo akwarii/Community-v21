@@ -33,6 +33,7 @@ void MakePath( TCHAR* lpszFullPath, size_t cchFullPath, LPCTSTR lpszDirName, LPC
 #define DIR_ITEM         _T( "Assets\\Item\\" )
 #define DIR_EFFECT       _T( "Assets\\Effect\\" )
 #define DIR_WEATHER      _T( "Assets\\Weather\\"   )
+#define DIR_INFO         _T( "Window\\Info\\"   )	// the window info texts (UTF-8 .txt, CScanner::LoadUtf8Text)
 #define DIR_CLIENT       _T( "Window\\"   )	// window texts, help and guide data (the old Client folder)
 #define DIR_SFX          _T( "Assets\\Sfx\\"   )
 #define DIR_SFXTEX       _T( "Assets\\Sfx\\Texture\\"   )

@@ -879,7 +879,7 @@ void CWndFindWordGame::SetDescription( CHAR* szChar )
 	BOOL checkflag;
 	if( szChar == NULL )
 	{
-		checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "MiniGameFindWordDesc.inc" ) ));
+		checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "MiniGameFindWordDesc.txt" ) ));
 		szChar = scanner.m_pProg;
 	}
 	else
@@ -1376,7 +1376,7 @@ void CWndDiceGame::SetDescription( CHAR* szChar )
 {
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "MiniGameDiceDesc.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "MiniGameDiceDesc.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -1953,7 +1953,7 @@ void CWndPuzzleGame::SetDescription( CHAR* szChar )
 {
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "MiniGamePuzzleDesc.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "MiniGamePuzzleDesc.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)

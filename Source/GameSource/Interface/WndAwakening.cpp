@@ -208,7 +208,7 @@ void CWndAwakening::SetDescription()
 	CHAR* szChar;
 
 
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "ItemAwakening.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "ItemAwakening.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)

@@ -200,7 +200,7 @@ void CWndLvReqDown::SetDescription()
 	CHAR* szChar;
 
 
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "ReqLvDown.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "ReqLvDown.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)

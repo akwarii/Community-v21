@@ -153,7 +153,7 @@ void CWndPetAwakCancel::SetDescription()
 	CHAR* szChar;
 
 
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "PetAwakCancel.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "PetAwakCancel.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -1706,7 +1706,7 @@ void CWndPetMiracle::SetDescription( CHAR* szChar )
 {
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "PetMiracle.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "PetMiracle.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -2225,7 +2225,7 @@ void CWndPetTransEggs::SetDescription( CHAR* szChar )
 {
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "PetTransEggs.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "PetTransEggs.txt" ) ));
 	szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)

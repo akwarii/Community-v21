@@ -561,7 +561,7 @@ void CWndGuildCombat1to1Offer::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "GuildCombatRedChipGuild.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "GuildCombatRedChipGuild.txt" ) ));
 	char* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)

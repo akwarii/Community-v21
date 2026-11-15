@@ -26,7 +26,7 @@ void CWndRainbowRaceOffer::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RainbowRaceOffer.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "RainbowRaceOffer.txt" ) ));
 	CHAR* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -82,7 +82,7 @@ void CWndRainbowRaceInfo::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RainbowRaceInfo.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "RainbowRaceInfo.txt" ) ));
 	CHAR* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -129,7 +129,7 @@ void CWndRainbowRaceRule::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RainbowRaceRule.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "RainbowRaceRule.txt" ) ));
 	CHAR* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -282,7 +282,7 @@ void CWndRainbowRacePrize::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RainbowRacePrize.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "RainbowRacePrize.txt" ) ));
 	CHAR* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -335,13 +335,13 @@ void CWndRainbowRaceMiniGame::OnInitialUpdate()
 {
 	CWndNeuz::OnInitialUpdate();
 	// Code here
-	m_strMiniGameInfo[0] = "RRMinigameKawiBawiBo.inc";
-	m_strMiniGameInfo[1] = "RRMinigameDice.inc";
-	m_strMiniGameInfo[2] = "RRMinigameArithmetic.inc";
-	m_strMiniGameInfo[3] = "RRMinigameStopwatch.inc";
-	m_strMiniGameInfo[4] = "RRMinigameTyping.inc";
-	m_strMiniGameInfo[5] = "RRMinigameCard.inc";
-	m_strMiniGameInfo[6] = "RRMinigameLadder.inc";
+	m_strMiniGameInfo[0] = "RRMinigameKawiBawiBo.txt";
+	m_strMiniGameInfo[1] = "RRMinigameDice.txt";
+	m_strMiniGameInfo[2] = "RRMinigameArithmetic.txt";
+	m_strMiniGameInfo[3] = "RRMinigameStopwatch.txt";
+	m_strMiniGameInfo[4] = "RRMinigameTyping.txt";
+	m_strMiniGameInfo[5] = "RRMinigameCard.txt";
+	m_strMiniGameInfo[6] = "RRMinigameLadder.txt";
 
 	m_strPathCheck[0] = "CheckRed.bmp";
 	m_strPathCheck[1] = "CheckOrange.bmp";
@@ -618,7 +618,7 @@ void CWndRainbowRaceMiniGameInfo::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  m_strFileName ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, m_strFileName ));
 	CHAR* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -1145,7 +1145,7 @@ void CWndRRMiniGameKawiBawiBo::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RRMinigameKawiBawiBo.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "RRMinigameKawiBawiBo.txt" ) ));
 	CHAR* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -1260,7 +1260,7 @@ void CWndRRMiniGameDice::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RRMinigameDice.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "RRMinigameDice.txt" ) ));
 	CHAR* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -1556,7 +1556,7 @@ void CWndRRMiniGameArithmetic::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RRMinigameArithmetic.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "RRMinigameArithmetic.txt" ) ));
 	CHAR* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -1690,7 +1690,7 @@ void CWndRRMiniGameStopWatch::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RRMinigameStopwatch.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "RRMinigameStopwatch.txt" ) ));
 	CHAR* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -1889,7 +1889,7 @@ void CWndRRMiniGameTyping::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RRMinigameTyping.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "RRMinigameTyping.txt" ) ));
 	CHAR* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -1983,7 +1983,7 @@ void CWndRRMiniGameCard::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RRMinigameCard.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "RRMinigameCard.txt" ) ));
 	CHAR* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)
@@ -2252,7 +2252,7 @@ void CWndRRMiniGameLadder::OnInitialUpdate()
 
 	CScript scanner;
 	BOOL checkflag;
-	checkflag = scanner.Load( MakePath( DIR_CLIENT,  _T( "RRMinigameLadder.inc" ) ));
+	checkflag = scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "RRMinigameLadder.txt" ) ));
 	CHAR* szChar = scanner.m_pProg;
 
 	if(m_pText != NULL && checkflag)

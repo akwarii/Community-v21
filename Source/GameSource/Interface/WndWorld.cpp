@@ -4731,7 +4731,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					CScript scanner;
 
 					g_WndMng.m_pWndSummonAngel->Initialize();
-					if( scanner.Load( MakePath( DIR_CLIENT,  _T( "summonAngelQuest.inc" ) ) ) == FALSE )
+					if( scanner.LoadUtf8Text( MakePath( DIR_INFO, _T( "summonAngelQuest.txt" ) ) ) == FALSE )
 					{
 						SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 						break;
