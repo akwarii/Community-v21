@@ -1,5 +1,6 @@
 
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 #include "FLItemUpgradeBaruna.h"
 #include "FLBarunaUpgradeNpc.h"
 #include "FLItemUsing.h"
@@ -45,46 +46,36 @@ void	FLItemUpgradeBaruna::Clear()
 	m_mapDstParameterData.clear();
 }
 
-bool	FLItemUpgradeBaruna::LoadScript( const TCHAR* pszFileName )
+// ItemData/Upgrade/*.csv, the rows of this module ("baruna")
+bool	FLItemUpgradeBaruna::LoadScript( const char* szModule )
 {
-	CLuaBase kLua;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );
-
-	if( kLua.RunScript( szFullPath ) != 0 )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
-		return false;
-	}
-
 	// Load General Enchant Data
-	if( LoadGeneralEnchantData( kLua, m_vecGeneralEnchantData ) == false )
+	if( LoadGeneralEnchantData( szModule, m_vecGeneralEnchantData ) == false )
 	{
 		return false;
 	}
 
 	// Load Attribute Enchant Data
-	if( LoadAttributeEnchantData( kLua, m_vecAttributeEnchantData ) == false )
+	if( LoadAttributeEnchantData( szModule, m_vecAttributeEnchantData ) == false )
 	{
 		return false;
 	}
 
 	// Load Piercing Data
-	if( LoadPiercingData( kLua, m_vecPiercingData ) == false )
+	if( LoadPiercingData( szModule, m_vecPiercingData ) == false )
 	{
 		return false;
 	}
 
 	// Load RandomOption Data
-	if( LoadRandomOptionExtensionData( kLua, m_mapDstParameterData, m_vecRandomOptionData ) == false )
+	if( LoadRandomOptionExtensionData( szModule, m_mapDstParameterData, m_vecRandomOptionData ) == false )
 	{
 		return false;
 	}
 
 #ifdef BARUNA_ULTIMATE_UPDATE
 	// Load UltimateTrans Data
-	if( LoadUltimateTransData( kLua, m_vecUltimateTransData ) == false )
+	if( LoadUltimateTransData( szModule, m_vecUltimateTransData ) == false )
 	{
 		return false;
 	}
@@ -1667,66 +1658,42 @@ DWORD	FLItemUpgradeBaruna::DoUpgradeItemUltimateTrans( FLWSUser* pUser, const FL
 	return dwResult;
 }
 
-bool	FLItemUpgradeBaruna::LoadUltimateTransData( CLuaBase & kLua, UltimateTransDataVec & vecUltimateTransData ) const
+// ItemData/Upgrade/UltimateTransfers.csv (only with BARUNA_ULTIMATE_UPDATE)
+bool	FLItemUpgradeBaruna::LoadUltimateTransData( const char* szModule, UltimateTransDataVec & vecUltimateTransData ) const
 {
-	kLua.GetGloabal( _T( "tUltimate" ) );
-	kLua.PushNil();
-	while( kLua.TableLoop( -2 ) )
+	FLTable kTable;
+	if( kTable.Load( "ItemData/Upgrade/UltimateTransfers.csv", { { "module", FLColumn::STRING }, { "item_kind1", FLColumn::SYMBOL }, { "item_kind2", FLColumn::SYMBOL }, { "item_kind3", FLColumn::SYMBOL },
+		{ "material1_kind1", FLColumn::SYMBOL }, { "material1_kind2", FLColumn::SYMBOL }, { "material1_kind3", FLColumn::SYMBOL },
+		{ "material2_kind1", FLColumn::SYMBOL }, { "material2_kind2", FLColumn::SYMBOL }, { "material2_kind3", FLColumn::SYMBOL }, { "initialize_penya", FLColumn::INT } } ) == false )
 	{
-		T_ULTIMATETRANS_DATA kUltimateData;
-
-		kUltimateData.dwItemKind1	= static_cast<DWORD>( CScript::GetDefineNum( kLua.GetFieldToString( -1, "strItemKind1" ) ) );
-		kUltimateData.dwItemKind2	= static_cast<DWORD>( CScript::GetDefineNum( kLua.GetFieldToString( -1, "strItemKind2" ) ) );
-		kUltimateData.dwItemKind3	= static_cast<DWORD>( CScript::GetDefineNum( kLua.GetFieldToString( -1, "strItemKind3" ) ) );
-
-		if( kUltimateData.dwItemKind1 == NULL_ID || kUltimateData.dwItemKind2 == NULL_ID || kUltimateData.dwItemKind3 == NULL_ID )
-		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID ITEM KIND : Kind1(%d), Kind2(%d), Kind3(%d) ]" )
-				, kUltimateData.dwItemKind1, kUltimateData.dwItemKind2, kUltimateData.dwItemKind3 );
-			RELEASE_BREAK;
-			return false;
-		}
-
-		kUltimateData.kMaterialKind1.dwItemKind1	= static_cast<DWORD>( CScript::GetDefineNum( kLua.GetFieldToString( -1, "strMaterialItemKind1_1" ) ) );
-		kUltimateData.kMaterialKind1.dwItemKind2	= static_cast<DWORD>( CScript::GetDefineNum( kLua.GetFieldToString( -1, "strMaterialItemKind1_2" ) ) );
-		kUltimateData.kMaterialKind1.dwItemKind3	= static_cast<DWORD>( CScript::GetDefineNum( kLua.GetFieldToString( -1, "strMaterialItemKind1_3" ) ) );
-
-		if( kUltimateData.kMaterialKind1.dwItemKind1 == NULL_ID || kUltimateData.kMaterialKind1.dwItemKind2 == NULL_ID || kUltimateData.kMaterialKind1.dwItemKind3 == NULL_ID )
-		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID MATERIAL1 ITEM KIND : Kind1(%d), Kind2(%d), Kind3(%d) ]" )
-				, kUltimateData.kMaterialKind1.dwItemKind1, kUltimateData.kMaterialKind1.dwItemKind2, kUltimateData.kMaterialKind1.dwItemKind3 );
-			RELEASE_BREAK;
-			return false;
-		}
-
-		kUltimateData.kMaterialKind2.dwItemKind1	= static_cast<DWORD>( CScript::GetDefineNum( kLua.GetFieldToString( -1, "strMaterialItemKind2_1" ) ) );
-		kUltimateData.kMaterialKind2.dwItemKind2	= static_cast<DWORD>( CScript::GetDefineNum( kLua.GetFieldToString( -1, "strMaterialItemKind2_2" ) ) );
-		kUltimateData.kMaterialKind2.dwItemKind3	= static_cast<DWORD>( CScript::GetDefineNum( kLua.GetFieldToString( -1, "strMaterialItemKind2_3" ) ) );
-
-		if( kUltimateData.kMaterialKind2.dwItemKind1 == NULL_ID || kUltimateData.kMaterialKind2.dwItemKind2 == NULL_ID || kUltimateData.kMaterialKind2.dwItemKind3 == NULL_ID )
-		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID MATERIAL2 ITEM KIND : Kind1(%d), Kind2(%d), Kind3(%d) ]" )
-				, kUltimateData.kMaterialKind2.dwItemKind1, kUltimateData.kMaterialKind2.dwItemKind2, kUltimateData.kMaterialKind2.dwItemKind3 );
-			RELEASE_BREAK;
-			return false;
-		}
-		kUltimateData.nInitializePenya	= static_cast<int>( kLua.GetFieldToNumber( -1, "nInitializePenya" ) );
-
-
-
-		vecUltimateTransData.push_back( kUltimateData );
-
-		kLua.Pop( 1 );
-	}
-	kLua.Pop( 0 );
-
-	if( vecUltimateTransData.empty() == true )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ EMPTY GENERAL ENCHANT DATA ]" ) );
 		RELEASE_BREAK;
 		return false;
 	}
 
+	for( const FLRow& kRow : kTable )
+	{
+		if( kRow.String( "module" ) != szModule )
+			continue;
+		T_ULTIMATETRANS_DATA kUltimateData;
+		kUltimateData.dwItemKind1	= static_cast<DWORD>( kRow.Symbol( "item_kind1" ) );
+		kUltimateData.dwItemKind2	= static_cast<DWORD>( kRow.Symbol( "item_kind2" ) );
+		kUltimateData.dwItemKind3	= static_cast<DWORD>( kRow.Symbol( "item_kind3" ) );
+		kUltimateData.kMaterialKind1.dwItemKind1	= static_cast<DWORD>( kRow.Symbol( "material1_kind1" ) );
+		kUltimateData.kMaterialKind1.dwItemKind2	= static_cast<DWORD>( kRow.Symbol( "material1_kind2" ) );
+		kUltimateData.kMaterialKind1.dwItemKind3	= static_cast<DWORD>( kRow.Symbol( "material1_kind3" ) );
+		kUltimateData.kMaterialKind2.dwItemKind1	= static_cast<DWORD>( kRow.Symbol( "material2_kind1" ) );
+		kUltimateData.kMaterialKind2.dwItemKind2	= static_cast<DWORD>( kRow.Symbol( "material2_kind2" ) );
+		kUltimateData.kMaterialKind2.dwItemKind3	= static_cast<DWORD>( kRow.Symbol( "material2_kind3" ) );
+		kUltimateData.nInitializePenya	= kRow.Int( "initialize_penya" );
+		vecUltimateTransData.push_back( kUltimateData );
+	}
+
+	if( vecUltimateTransData.empty() == true )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ EMPTY ULTIMATE TRANS DATA ]" ) );
+		RELEASE_BREAK;
+		return false;
+	}
 	return true;
 }
 

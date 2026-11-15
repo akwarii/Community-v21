@@ -41,29 +41,19 @@ void	FLItemUpgradeCostume::Clear()
 	m_mapDstParameterData.clear();
 }
 
-bool	FLItemUpgradeCostume::LoadScript( const TCHAR* pszFileName )
+// ItemData/Upgrade/*.csv, the rows of this module ("costume")
+bool	FLItemUpgradeCostume::LoadScript( const char* szModule )
 {
-	CLuaBase kLua;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );
-
-	if( kLua.RunScript( szFullPath ) != 0 )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
-		return false;
-	}
-
 #ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
 	// Load General Enchant Data
-	if( LoadGeneralEnchantData( kLua, m_vecGeneralEnchantData ) == false )
+	if( LoadGeneralEnchantData( szModule, m_vecGeneralEnchantData ) == false )
 	{
 		return false;
 	}
 #endif
 
 	// Load RandomOption Data
-	if( LoadRandomOptionExtensionData( kLua, m_mapDstParameterData, m_vecRandomOptionData ) == false )
+	if( LoadRandomOptionExtensionData( szModule, m_mapDstParameterData, m_vecRandomOptionData ) == false )
 	{
 		return false;
 	}

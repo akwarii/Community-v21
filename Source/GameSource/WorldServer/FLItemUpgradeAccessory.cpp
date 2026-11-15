@@ -1,5 +1,6 @@
 
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 #include "FLItemUpgradeAccessory.h"
 #include "FLItemUsing.h"
 #include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
@@ -25,22 +26,11 @@ void	FLItemUpgradeAccessory::Clear()
 	m_vecGeneralEnchantData.clear();
 }
 
-bool	FLItemUpgradeAccessory::LoadScript( const TCHAR* pszFileName )
+// ItemData/Upgrade/*.csv, the rows of this module ("accessory")
+bool	FLItemUpgradeAccessory::LoadScript( const char* szModule )
 {
-	CLuaBase kLua;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );
-
-	if( kLua.RunScript( szFullPath ) != 0 )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
-		RELEASE_BREAK;
-		return false;
-	}
-
 	// Load General Enchant Data
-	if( LoadGeneralEnchantData( kLua, m_vecGeneralEnchantData ) == false )
+	if( LoadGeneralEnchantData( szModule, m_vecGeneralEnchantData ) == false )
 	{
 		return false;
 	}

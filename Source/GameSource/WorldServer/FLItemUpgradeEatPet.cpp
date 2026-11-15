@@ -1,5 +1,6 @@
 
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 #include "FLItemUpgradeEatPet.h"
 #include "FLItemUsing.h"
 #include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
@@ -40,21 +41,11 @@ void	FLItemUpgradeEatPet::Clear()
 	m_mapDstParameterData.clear();
 }
 
-bool	FLItemUpgradeEatPet::LoadScript( const TCHAR* pszFileName )
+// ItemData/Upgrade/*.csv, the rows of this module ("eat_pet")
+bool	FLItemUpgradeEatPet::LoadScript( const char* szModule )
 {
-	CLuaBase kLua;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );
-
-	if( kLua.RunScript( szFullPath ) != 0 )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
-		return false;
-	}
-
 	// Load RandomOption Data
-	if( LoadRandomOptionExtensionData( kLua, m_mapDstParameterData, m_vecRandomOptionData ) == false )
+	if( LoadRandomOptionExtensionData( szModule, m_mapDstParameterData, m_vecRandomOptionData ) == false )
 	{
 		return false;
 	}

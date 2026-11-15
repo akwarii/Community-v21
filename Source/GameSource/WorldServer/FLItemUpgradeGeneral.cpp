@@ -1,5 +1,6 @@
 
 #include "StdAfx.h"
+#include "../Common/FLTable.h"
 #include "FLItemUpgradeGeneral.h"
 #include "FLItemUsing.h"
 #include "../CommonDefine/Packet/FLPacketItemUpgrade.h"
@@ -49,51 +50,41 @@ void	FLItemUpgradeGeneral::Clear()
 #endif	// CARD_UPGRADE_SYSTEM
 }
 
-bool	FLItemUpgradeGeneral::LoadScript( const TCHAR* pszFileName )
+// ItemData/Upgrade/*.csv, the rows of this module ("general")
+bool	FLItemUpgradeGeneral::LoadScript( const char* szModule )
 {
-	CLuaBase kLua;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), pszFileName );
-
-	if( kLua.RunScript( szFullPath ) != 0 )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
-		return false;
-	}
-
 	// Load General Enchant Data
-	if( LoadGeneralEnchantData( kLua, m_vecGeneralEnchantData ) == false )
+	if( LoadGeneralEnchantData( szModule, m_vecGeneralEnchantData ) == false )
 	{
 		return false;
 	}
 
 	// Load Attribute Enchant Data
-	if( LoadAttributeEnchantData( kLua, m_vecAttributeEnchantData ) == false )
+	if( LoadAttributeEnchantData( szModule, m_vecAttributeEnchantData ) == false )
 	{
 		return false;
 	}
 
 	// Load Piercing Data
-	if( LoadPiercingData( kLua, m_vecPiercingData ) == false )
+	if( LoadPiercingData( szModule, m_vecPiercingData ) == false )
 	{
 		return false;
 	}
 
 	// Load RandomOption Data
-	if( LoadRandomOptionExtensionData( kLua, m_mapDstParameterData, m_vecRandomOptionData ) == false )
+	if( LoadRandomOptionExtensionData( szModule, m_mapDstParameterData, m_vecRandomOptionData ) == false )
 	{
 		return false;
 	}
 
 	// Load Combine Data
-	if( LoadCombineData( kLua, m_vecCombineData ) == false )
+	if( LoadCombineData( szModule, m_vecCombineData ) == false )
 	{
 		return false;
 	}
 #ifdef CARD_UPGRADE_SYSTEM
 	// Load CardCombine Data
-	if( LoadCardCombineData( kLua, m_vecCardCombineData ) == false )
+	if( LoadCardCombineData( szModule, m_vecCardCombineData ) == false )
 	{
 		return false;
 	}

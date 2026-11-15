@@ -13,6 +13,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - The data-only Lua scripts (PC bang, master/pupil, event monsters, quiz event) are TOML/CSV now; Lua stays for real logic only.
 - **Breaking:** `Lua/ItemExtract.lua`, `Lua/BarunaNpc.lua` and `Lua/MonsterSkill.lua` are replaced by `ItemData/ExtractChance.csv`,
   `ItemData/BarunaNpcLevels.csv` + `BarunaNpcExp.csv` and `Mover/MonsterSkills.csv`; the Baruna NPC levels are no longer repeated in `Lua/ItemUpgrade.lua`.
+- **Breaking:** the six `Lua/ItemUpgrade<Module>.lua` scripts (accessory, general, Baruna, costume, system pet, eat pet) are one set of tables in
+  `ItemData/Upgrade/` (refine groups and levels, piercing, random options and their stat values, combination), each row naming its module.
 - `textClient.csv`: the colour column is optional (empty = white); the 68 plain strings moved to their own tables.
 
 ### Text & translation

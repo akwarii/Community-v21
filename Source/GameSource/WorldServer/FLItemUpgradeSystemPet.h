@@ -14,7 +14,7 @@ class FLItemUpgradeSystemPet : public FLItemUpgradeBase
 
 		static FLItemUpgradeSystemPet*	GetInstance();
 
-		bool			LoadScript( const TCHAR* pszFileName );
+		bool			LoadScript( const char* szModule );	// the module name of the ItemData/Upgrade/*.csv rows
 
 		virtual DWORD	OnDoUpgradeItemRandomOptionGenerate( FLWSUser* pUser, const FLPacketItemUpgradeRandomOptionGenerateReq* pMsg ) const;
 		virtual DWORD	OnDoUpgradeItemRandomOptionGenerateRetry( FLWSUser* pUser, const FLPacketItemUpgradeRandomOptionGenerateRetryReq* pMsg ) const;

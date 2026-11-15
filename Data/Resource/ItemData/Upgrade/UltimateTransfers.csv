@@ -1,0 +1,2 @@
+// Ultimate weapon transfer (Baruna), read only with BARUNA_ULTIMATE_UPDATE (off): item kinds, the kinds of the two materials, the cost.
+module,item_kind1,item_kind2,item_kind3,material1_kind1,material1_kind2,material1_kind3,material2_kind1,material2_kind2,material2_kind3,initialize_penya

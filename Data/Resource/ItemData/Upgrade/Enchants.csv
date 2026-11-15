@@ -1,0 +1,21 @@
+// Item refining (enchant) groups. type: general (refine level) or attribute (element).
+// module: accessory, general, baruna, costume, system_pet or eat_pet (the upgrade window that uses the row).
+// The first row whose item kinds match the item applies (IK2_NONE / IK3_NONE match any).
+// material_kind: the kinds of the refining material; remove_penya: the cost of removing an element (attribute only).
+// The chances per level are EnchantLevels.csv.
+id,module,type,item_kind1,item_kind2,item_kind3,material_kind1,material_kind2,material_kind3,remove_penya
+1,accessory,general,IK1_GENERAL,IK2_JEWELRY,IK3_NONE,IK1_GENERAL,IK2_MATERIAL,IK3_SMELT_ACCESSORY_MATERIAL,
+2,general,general,IK1_WEAPON,IK2_NONE,IK3_NONE,IK1_GENERAL,IK2_MATERIAL,IK3_SMELT_GENERAL_MATERIAL,
+3,general,general,IK1_ARMOR,IK2_ARMOR,IK3_NONE,IK1_GENERAL,IK2_MATERIAL,IK3_SMELT_GENERAL_MATERIAL,
+4,general,general,IK1_ARMOR,IK2_ARMORETC,IK3_NONE,IK1_GENERAL,IK2_MATERIAL,IK3_SMELT_GENERAL_MATERIAL,
+5,general,attribute,IK1_WEAPON,IK2_NONE,IK3_NONE,IK1_GENERAL,IK2_MATERIAL,IK3_ELECARD,100000
+6,general,attribute,IK1_ARMOR,IK2_ARMOR,IK3_SUIT,IK1_GENERAL,IK2_MATERIAL,IK3_ELECARD,100000
+7,baruna,general,IK1_WEAPON,IK2_NONE,IK3_NONE,IK1_PASSIVE,IK2_MATERIAL,IK3_OPERCID,
+8,baruna,general,IK1_ARMOR,IK2_ARMOR,IK3_NONE,IK1_PASSIVE,IK2_MATERIAL,IK3_OPERCID,
+9,baruna,general,IK1_ARMOR,IK2_ARMORETC,IK3_NONE,IK1_PASSIVE,IK2_MATERIAL,IK3_OPERCID,
+10,baruna,attribute,IK1_WEAPON,IK2_NONE,IK3_NONE,IK1_PASSIVE,IK2_BARUNA,IK3_ELEORB,100000
+11,baruna,attribute,IK1_ARMOR,IK2_ARMOR,IK3_SUIT,IK1_PASSIVE,IK2_BARUNA,IK3_ELEORB,100000
+12,costume,general,IK1_ARMOR,IK2_CLOTH,IK3_CLOTH,IK1_GENERAL,IK2_MATERIAL,IK3_SMELT_COSTUME_MATERIAL,
+13,costume,general,IK1_ARMOR,IK2_CLOTHETC,IK3_HAT,IK1_GENERAL,IK2_MATERIAL,IK3_SMELT_COSTUME_MATERIAL,
+14,costume,general,IK1_ARMOR,IK2_CLOTHETC,IK3_GLOVE,IK1_GENERAL,IK2_MATERIAL,IK3_SMELT_COSTUME_MATERIAL,
+15,costume,general,IK1_ARMOR,IK2_CLOTHETC,IK3_SHOES,IK1_GENERAL,IK2_MATERIAL,IK3_SMELT_COSTUME_MATERIAL,

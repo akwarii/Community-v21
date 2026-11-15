@@ -14,7 +14,7 @@ class FLItemUpgradeBaruna : public FLItemUpgradeBase
 
 		static FLItemUpgradeBaruna*	GetInstance();
 
-		bool			LoadScript( const TCHAR* pFileName );
+		bool			LoadScript( const char* szModule );	// the module name of the ItemData/Upgrade/*.csv rows
 
 		virtual DWORD	OnDoUpgradeItemGeneralEnchant( FLWSUser* pUser, const FLPacketItemUpgradeGeneralEnchantReq* pMsg ) const;
 		virtual DWORD	OnDoUpgradeItemAttributeEnchant( FLWSUser* pUser, const FLPacketItemUpgradeAttributeEnchantReq* pMsg ) const;
@@ -86,7 +86,7 @@ class FLItemUpgradeBaruna : public FLItemUpgradeBase
 #ifdef BARUNA_ULTIMATE_UPDATE
 		bool			CanUpgradeItemUltimateTrans( FLWSUser* pUser, const FLPacketItemUpgradeUltimateTransReq* pMsg ) const;
 		DWORD			DoUpgradeItemUltimateTrans( FLWSUser* pUser, const FLPacketItemUpgradeUltimateTransReq* pMsg ) const;
-		bool			LoadUltimateTransData( CLuaBase & kLua, UltimateTransDataVec & vecUltimateTransData ) const;
+		bool			LoadUltimateTransData( const char* szModule, UltimateTransDataVec & vecUltimateTransData ) const;
 		const			T_ULTIMATETRANS_DATA*		GetUltimateData( const T_ITEM_SPEC* pItemSpec, const UltimateTransDataVec & vecUltimateTransData ) const;
 #endif
 	private:

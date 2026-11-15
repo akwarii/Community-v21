@@ -32,32 +32,32 @@ FLItemUpgradeManager* FLItemUpgradeManager::GetInstance()
 
 void	FLItemUpgradeManager::Load()
 {
-	if( FLItemUpgradeAccessory::GetInstance()->LoadScript( "Lua/ItemUpgradeAccessory.lua" ) == true )
+	if( FLItemUpgradeAccessory::GetInstance()->LoadScript( "accessory" ) == true )
 	{
 		// set
 	}
 
-	if( FLItemUpgradeGeneral::GetInstance()->LoadScript( "Lua/ItemUpgradeGeneral.lua" ) == true )
+	if( FLItemUpgradeGeneral::GetInstance()->LoadScript( "general" ) == true )
 	{
 		// set
 	}
 
-	if( FLItemUpgradeBaruna::GetInstance()->LoadScript( "Lua/ItemUpgradeBaruna.lua" ) == true )
+	if( FLItemUpgradeBaruna::GetInstance()->LoadScript( "baruna" ) == true )
 	{
 		// set
 	}
 
-	if( FLItemUpgradeCostume::GetInstance()->LoadScript( "Lua/ItemUpgradeCostume.lua" ) == true )
+	if( FLItemUpgradeCostume::GetInstance()->LoadScript( "costume" ) == true )
 	{
 		// set
 	}
 
-	if( FLItemUpgradeSystemPet::GetInstance()->LoadScript( "Lua/ItemUpgradeSystemPet.lua" ) == true )
+	if( FLItemUpgradeSystemPet::GetInstance()->LoadScript( "system_pet" ) == true )
 	{
 		// set
 	}
 
-	if( FLItemUpgradeEatPet::GetInstance()->LoadScript( "Lua/ItemUpgradeEatPet.lua" ) == true )
+	if( FLItemUpgradeEatPet::GetInstance()->LoadScript( "eat_pet" ) == true )
 	{
 		// set
 	}

@@ -1,0 +1,3 @@
+// Card combination: the card item and its success chance (n/10000).
+module,item,success_prob_10k,note
+general,0,10000,"the Lua named II_GEN_MAT_ELE_LIGHTING3 without quotes, which Lua read as nil, so the item id was 0 and the row never matched; put the item here to enable it"

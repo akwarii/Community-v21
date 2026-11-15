@@ -1,0 +1,4 @@
+// Weapon combination (two weapons into one): what is carried over (options: enchant_general piercing_general random_option_origin
+// random_option_extension), the success chance (n/10000) and the cost of undoing it.
+module,item_kind1,item_kind2,item_kind3,options,success_prob_10k,initialize_penya
+general,IK1_WEAPON,IK2_NONE,IK3_NONE,enchant_general piercing_general random_option_origin random_option_extension,2500,1000000

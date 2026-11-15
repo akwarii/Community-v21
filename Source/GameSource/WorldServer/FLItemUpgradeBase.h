@@ -106,13 +106,14 @@ class FLItemUpgradeBase
 
 
 
-		bool							LoadGeneralEnchantData( CLuaBase & kLua, EnchantDataVec & vecGeneralEnchantData ) const;
-		bool							LoadAttributeEnchantData( CLuaBase & kLua, EnchantDataVec & vecAttributeEnchantData ) const;
-		bool							LoadPiercingData( CLuaBase & kLua, PiercingDataVec & vecPiercingData ) const;
-		bool							LoadRandomOptionExtensionData( CLuaBase & kLua, DstParameterDataMap & mapDstParameterData, RandomOptionDataVec & vecRandomOptionData ) const;
-		bool							LoadCombineData( CLuaBase & kLua, CombineDataVec & vecCombineData ) const;
+		bool							LoadEnchantData( const char* szModule, const char* szType, EnchantDataVec & vecEnchantData ) const;	// type: general or attribute
+		bool							LoadGeneralEnchantData( const char* szModule, EnchantDataVec & vecGeneralEnchantData ) const;
+		bool							LoadAttributeEnchantData( const char* szModule, EnchantDataVec & vecAttributeEnchantData ) const;
+		bool							LoadPiercingData( const char* szModule, PiercingDataVec & vecPiercingData ) const;
+		bool							LoadRandomOptionExtensionData( const char* szModule, DstParameterDataMap & mapDstParameterData, RandomOptionDataVec & vecRandomOptionData ) const;
+		bool							LoadCombineData( const char* szModule, CombineDataVec & vecCombineData ) const;
 #ifdef CARD_UPGRADE_SYSTEM
-		bool							LoadCardCombineData( CLuaBase & kLua, CardCombineDataVec & vecCombineData ) const;
+		bool							LoadCardCombineData( const char* szModule, CardCombineDataVec & vecCombineData ) const;
 #endif	// CARD_UPGRADE_SYSTEM
 
 		const T_ENCHANT_DATA*			GetEnchantData( const T_ITEM_SPEC* pItemSpec, const EnchantDataVec & vecEnchantData ) const;

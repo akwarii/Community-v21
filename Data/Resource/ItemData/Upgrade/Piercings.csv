@@ -1,0 +1,13 @@
+// Piercing groups. module: accessory, general, baruna, costume, system_pet or eat_pet (the upgrade window that uses the row).
+// The first row whose item kinds match the item applies (IK2_NONE / IK3_NONE match any).
+// pierced_kind: the kinds of the item that goes into a socket; size_increase_penya: cost of a new socket;
+// item_remove_penya: cost of removing a socketed item. The chance per socket is PiercingSizes.csv.
+id,module,item_kind1,item_kind2,item_kind3,material_kind1,material_kind2,material_kind3,pierced_kind1,pierced_kind2,pierced_kind3,size_increase_penya,item_remove_penya
+1,general,IK1_WEAPON,IK2_NONE,IK3_NONE,IK1_GENERAL,IK2_MATERIAL,IK3_SMELT_ACCESSORY_MATERIAL,IK1_GENERAL,IK2_MATERIAL,IK3_SOCKETCARD2,100000,1000000
+2,general,IK1_ARMOR,IK2_ARMOR,IK3_SHIELD,IK1_GENERAL,IK2_MATERIAL,IK3_SMELT_ACCESSORY_MATERIAL,IK1_GENERAL,IK2_MATERIAL,IK3_SOCKETCARD,100000,1000000
+3,general,IK1_ARMOR,IK2_ARMOR,IK3_SUIT,IK1_GENERAL,IK2_MATERIAL,IK3_SMELT_ACCESSORY_MATERIAL,IK1_GENERAL,IK2_MATERIAL,IK3_SOCKETCARD,100000,1000000
+4,baruna,IK1_WEAPON,IK2_NONE,IK3_NONE,IK1_NONE,IK2_NONE,IK3_NONE,IK1_ACTIVE,IK2_ONCE,IK3_BARUNAWEA_PIERCE_RUNE,0,0
+5,baruna,IK1_ARMOR,IK2_ARMOR,IK3_SHIELD,IK1_NONE,IK2_NONE,IK3_NONE,IK1_ACTIVE,IK2_ONCE,IK3_BARUNAWEA_PIERCE_RUNE,0,0
+6,baruna,IK1_ARMOR,IK2_ARMOR,IK3_ZEMBARUNA,IK1_NONE,IK2_NONE,IK3_NONE,IK1_ACTIVE,IK2_ONCE,IK3_BARUNAWEA_PIERCE_RUNE,0,0
+7,baruna,IK1_ARMOR,IK2_ARMOR,IK3_MAGICBARUNA,IK1_NONE,IK2_NONE,IK3_NONE,IK1_ACTIVE,IK2_ONCE,IK3_BARUNAWEA_PIERCE_RUNE,0,0
+8,baruna,IK1_ARMOR,IK2_ARMOR,IK3_SUIT,IK1_NONE,IK2_NONE,IK3_NONE,IK1_ACTIVE,IK2_ONCE,IK3_BARUNAWEA_PIERCE_RUNE,0,0
