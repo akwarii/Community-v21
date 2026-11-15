@@ -9,7 +9,6 @@
     only the untracked files (the downloaded art) move; the tracked tables stay. A folder without tracked files moves whole.
     A folder that already exists in Assets is merged (files of the flat folder win).
     Data\Resource\Music\default.bgm, if an old checkout left it there, is not an asset: it is deleted (the list is Audio\Music.csv now).
-    Also renames the four Obj_ AzriaThicket0N.o3d model files (no space after Obj_).
     Needs git (to tell tracked data from downloads). Stop the servers and the client first (they hold files open). Safe to run twice.
 #>
 param([string]$Resource = (Join-Path $PSScriptRoot 'Data\Resource'))
@@ -60,8 +59,3 @@ foreach ($name in 'Icon', 'Item', 'Model', 'Music', 'SFX', 'Skill', 'Sound', 'Th
     if ($n) { "moved $n downloaded file(s) of $name (its tracked tables stay)"; $moved++ }
 }
 "$moved folder(s) moved into $assets"
-# four model files whose name starts with a space (the model table cannot hold a leading space): Obj_ AzriaThicket0N.o3d
-foreach ($n in 1..4) {
-    $old = Join-Path $assets "Model\Obj_ AzriaThicket0$n.o3d"
-    if (Test-Path -LiteralPath $old) { Rename-Item -LiteralPath $old -NewName "Obj_AzriaThicket0$n.o3d"; "renamed Obj_ AzriaThicket0$n.o3d" }
-}

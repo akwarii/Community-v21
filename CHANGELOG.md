@@ -10,8 +10,7 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 
 ### Data
 - **Breaking:** the models are `Model/Models.csv` (type, index, file name, flags) and `Model/ModelMotions.csv` instead of
-  `mdlObj.script` / `mdlDyna.script`. Four model files lose the space after `Obj_` (`Obj_AzriaThicket01..04.o3d`):
-  run `migrate-assets.ps1` on an existing download.
+  `mdlObj.script` / `mdlDyna.script`.
 - **Breaking:** the terrain textures are `Model/Terrains.csv` (group,id,texture,block,sound,water) instead of
   `Model/Terrain.script`; the water animation frames are the rows of a `water` list.
 - **Breaking:** `Masquerade.prj` is `Project.toml`: the table paths the project loaders read (models, worlds, terrain,

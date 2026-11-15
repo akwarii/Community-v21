@@ -28,7 +28,8 @@ bool FLReadWholeFile( const char* szFile, std::string& rContent );
 struct FLColumn
 {
 	enum Type { INT, INT64, UINT, FLOAT, BOOL, STRING, SYMBOL, SYMBOLS };	// SYMBOLS: a space separated list of symbols
-	enum Flags { REQUIRED = 0, NOT_REQUIRED = 1, UNIQUE = 2 };		// a column is required unless NOT_REQUIRED
+	enum Flags { REQUIRED = 0, NOT_REQUIRED = 1, UNIQUE = 2, KEEP_SPACES = 4 };	// a column is required unless NOT_REQUIRED;
+																				// KEEP_SPACES: leading/trailing spaces of a (quoted) cell are kept
 
 	FLColumn( const char* szName, Type eType, int nFlags = REQUIRED, const char* szPrefix = NULL )
 		: name( szName ), type( eType ), flags( nFlags ), prefix( szPrefix ) {}

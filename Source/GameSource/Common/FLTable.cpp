@@ -311,7 +311,10 @@ bool FLTable::Load( const char* szFile, std::initializer_list< FLColumn > column
 					}
 					continue;
 				}
-				cells[ c ].assign( sv.data() + nFirst, nLast - nFirst );
+				if( m_columns[ c ].flags & FLColumn::KEEP_SPACES )
+					cells[ c ].assign( sv.data(), sv.size() );	// e.g. a model file name that begins with a space
+				else
+					cells[ c ].assign( sv.data() + nFirst, nLast - nFirst );
 				if( const char* szProblem = Validate( m_columns[ c ], cells[ c ], m_symbols ) )
 				{
 					Report( nRow, m_columns[ c ].name, szProblem );
