@@ -1,0 +1,48 @@
+// Background music: the BGM_ id (defineSound.h) and the file in Assets/Music; note: the file it used before.
+id,file,note
+BGM_TITLE,BgmDu1Mystery.ogg,BgmTitle.ogg
+BGM_TO_FLARIS,BgmTo1Flaris.ogg,BgmTo1Flaris.ogg
+BGM_TO_SAINTMORNING,BgmTo2Music.ogg,saintmonring
+BGM_TO_DARKON,BgmFi4Darkon2.ogg,
+BGM_DU_MYSTERY,BgmDu1Mystery.ogg,
+BGM_DU_CREEP,BgmDu2Creep.ogg,
+BGM_DU_TERROR,BgmDu3Terror.ogg,
+BGM_TH_GENERAL,BgmTh1General.ogg,
+BGM_TH_LACHRYMOSE,BgmTh2Lachrymose.ogg,
+BGM_TH_RETURN,BgmTh3Return.ogg,
+BGM_TH_TEMPLE,BgmTh4Temple.ogg,
+BGM_TH_PLAYGROUND,BgmTh5Playground.ogg,
+BGM_TH_FLYING,BgmTh6Flying.ogg,
+BGM_TH_MASKBALL,BgmTh7Maskball.ogg,
+BGM_BA_FLARIS,BgmBaGeneral.ogg,
+BGM_BA_CRISIS,BgmBaCrisis.ogg,
+BGM_EV_LIGHTWING,BgmEvLightwing.ogg,
+BGM_EV_HEAVYWING,BgmEvHeavywing.ogg,
+BGM_EV_START,BgmEvStart.ogg,
+BGM_EV_END,BgmEvEnd.ogg,
+BGM_IN_BOSS,BgmInBoss.ogg,
+BGM_IN_DEATH,BgmInDeath.ogg,
+BGM_IN_LEVELUP,BgmInLevelUp.ogg,
+BGM_IN_LEVEL,BgmInLevelUp.ogg,BgmInProfession.ogg
+BGM_IN_FITUP,BgmInFitup.ogg,
+BGM_IN_COMPANY,BgmInCompany.ogg,
+// additional battle music
+BGM_BA_SAINTMORNING,BgmBa3Saintmorning.mp3,
+BGM_BA_DARKON,BgmBa4Darkon.ogg,
+// additional dungeon music
+BGM_DU_INVISIBLE,BgmDu4Invisible.ogg,
+// additional field music
+BGM_FI_FLARIS,BgmFi1Flaris.ogg,
+BGM_FI_SAINTMORNING,BgmTh3Return.ogg,
+BGM_FI_DARKON1,BgmFi3Darkon1.ogg,
+BGM_FI_DARKON2,BgmFi4Darkon2.ogg,
+BGM_FI_DARKON3,BgmFiDarkon.ogg,
+// additional NPC music
+BGM_NPC_HORROR,BgmNPCHorror.ogg,
+BGM_NPC_HORROR2,BgmNPCHorror2.ogg,
+BGM_NPC_MILD,BgmNPCMild.ogg,
+BGM_NPC_SAD,BgmNPCSad.ogg,
+BGM_NPC_SECRET,BgmNPCFiSecret.ogg,
+BGM_NPC_SOLEMN,BgmNPCFiSolemn.ogg,
+BGM_NPC_SOLEMN2,BgmNPCFiSolemn2.ogg,
+BGM_NPC_ACCOMPLISH,BgmNPCAccomplish.ogg,

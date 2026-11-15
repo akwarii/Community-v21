@@ -9,13 +9,15 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** the sound and music lists are `Audio/Sounds.csv` and `Audio/Music.csv` (id,file,note) instead of
+  `sound.inc` / `default.bgm`.
 - **Breaking:** the help texts and the help tree are `Window/Help.csv` (keyword,text: one row per paragraph) and
   `Window/HelpTree.csv` (level,keyword) instead of `help.inc` / `treeHelp.inc`.
 - **Breaking:** the help tips, FAQ, tutorial pages and instant help are `Window/{Tips,Faq,Tutorial,InstantHelp}.csv` (text ids)
   instead of `*.inc`; the tutorial no longer adds an empty page after the last one.
 - **Breaking:** the 42 plain window info texts (refine, piercing, Rainbow Race, secret room, lord, pet windows ...) are
   `Window/Info/<Name>.txt`, UTF-8 without BOM, instead of `Client/<Name>.inc`; `ServerTransferInfo.txt` joined them (was CP949).
-- **Breaking:** `Client/` (window info texts, help, guide, tutorial) is merged into `Window/`; the sound list is `Audio/sound.inc`,
+- **Breaking:** `Client/` (window info texts, help, guide, tutorial) is merged into `Window/`; the sound list is in `Audio/`,
   `ClientOptionsDefault.ini` is in `Settings/`.
 - **Breaking:** the data folders lost their `Data` suffix now that the assets live in `Assets/`: `ItemData/` -> `Item/`,
   `SkillData/` -> `Skill/`, `ModelData/` -> `Model/`, `WorldData/` -> `World/` (older entries below use the old names).
@@ -42,7 +44,7 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ### Build & tooling
 - **Breaking:** the downloaded asset folders (Icon, Item, Model, Music, SFX, Skill, Sound, Theme, Weather, World) live in
   `Data/Resource/Assets/`; everything else in `Data/Resource` is tracked data. Run `migrate-assets.ps1` once on an existing
-  download. The music list moved to `Audio/default.bgm` and names bare file names.
+  download. The music list moved to `Audio/` and names bare file names.
 - `scripts/dev/parity/`: the before/after dump tools that prove a data migration changes nothing (hook header, run scripts,
   `compare_dumps.py`, Lua call reader), with the steps in its README.
 - **Breaking:** the old content editors (Beast, Cola, Daisy, Miranda, SfxEditor in `Source/ToolSource`) are removed; use ATools

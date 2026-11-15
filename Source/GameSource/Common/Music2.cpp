@@ -4,6 +4,7 @@
 // music player for ogg and mp3 ( use miles lib )
 
 #include "StdAfx.h"
+#include "FLTable.h"
 
 #define _MUSIC_LIB_MILES	0		//use Miles lib
 #define _MUSiC_LIB_FMOD		1		//use FMod Lib
@@ -496,19 +497,16 @@ void UnInitCustomSound()
 
 BOOL CMusicMng::LoadScript( LPCTSTR lpszFileName )
 {
-	CScript script;
-	if( script.Load( lpszFileName ) == FALSE )
+	// Audio/Music.csv: id (BGM_ symbol), file in Assets/Music
+	FLTable kTable;
+	if( kTable.Load( lpszFileName, { { "id", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "file", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "note", FLColumn::STRING, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
-	CString string;
 	MUSIC music;
-	int id = script.GetNumber();
-	do
+	for( const FLRow& kRow : kTable )
 	{
-		script.GetToken(); // fileName
-		FLStrcpy( music.szMusicFileName, _countof( music.szMusicFileName ), MakePath( DIR_MUSIC, script.token ) );	// Audio/default.bgm names files of Assets\Music
-		m_aMusic.SetAt( id, &music );
-		id = script.GetNumber();
-	} while( script.tok != FINISHED );
+		FLStrcpy( music.szMusicFileName, _countof( music.szMusicFileName ), MakePath( DIR_MUSIC, kRow.String( "file" ).c_str() ) );
+		m_aMusic.SetAt( kRow.Symbol( "id" ), &music );
+	}
 	m_aMusic.Optimize();
 
 	return TRUE;
