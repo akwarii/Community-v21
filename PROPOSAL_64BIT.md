@@ -1,0 +1,112 @@
+# Proposal: building the servers and the client as 64-bit (x64)
+
+Status: DRAFT (2026-11-15), nothing changed yet. Figures come from a grep survey of `Source/GameSource` and `Source/LibrarySource`
+(650 `.cpp`, ~590k lines with headers), not from a 64-bit compile: step 0 below replaces them with real compiler counts.
+
+## 1. Why, and the cheaper alternative
+
+What 64-bit buys:
+- Address space. A 32-bit process gets 2 GB, or 4 GB with `/LARGEADDRESSAWARE` on 64-bit Windows. WorldServer already links with
+  `LargeAddressAware`; **Neuz does not**. The world server is the only program here that could plausibly outgrow 4 GB (many channels, maps, users).
+- Modern dependencies: current vcpkg/NuGet packages, sanitizers (ASan x64 is the mature one), debuggers and profilers are x64-first; Windows
+  security mitigations (high-entropy ASLR, CFG) are stronger.
+- Long-term health: Microsoft no longer ships new 32-bit-only things, but it still supports Win32 builds fully in VS 2022, so nothing forces this.
+
+What it does not buy: speed (Flyff is not compute bound; x64 code is about as fast, memory use grows ~10-30% from pointer sizes).
+
+**Cheap alternative, one line:** add `/LARGEADDRESSAWARE` to `Neuz80.vcxproj` (client gets 4 GB on 64-bit Windows). That covers the realistic
+memory need of the client today. Recommendation: do this now, independently of the rest.
+
+## 2. What blocks an x64 build today
+
+### 2.1 Binary-only 32-bit dependencies (the hard blockers: no source, no x64 version in the repo)
+
+| Dependency | Used by | x64 path |
+|---|---|---|
+| Miles Sound System `ThirdParty/miles/mss32.lib/.dll` (`Common/Music.cpp`, `Music2.cpp`) | Neuz music | No x64 binary here (Miles x64 is commercial). Replace the music backend: XAudio2/DirectSound already linked, or a small vendored library (miniaudio, header-only). ~1 module. |
+| `UnhandledException/neuzd.lib` + `Client/NeuzD.dll` (Bugslayer crash handler, `DiagAssert`, `CreateCurrentProcessMiniDump`) | Neuz | No source. Replace with BugTrap (repo has `BugTrap-x64.lib`) or plain `MiniDumpWriteDump` (dbghelp). |
+| `UnhandledException/CrashHandlerLib6.lib` | (check which project) | Same as above. |
+| DirectX SDK (June 2010) libs `ThirdParty/directX/win32/lib` (d3d9, **d3dx9** 2,463 `D3DX*` calls, dxerr9, d3dxof, dsound) | Neuz, WorldServer (math) | The June 2010 SDK has x64 libs: add `ThirdParty/directX/x64/lib`. Keeping D3DX9 is fine for the port; leaving D3DX is a separate, much bigger project. |
+| Lua `ThirdParty/Lua/lib/win32/lua53.lib` | servers, Neuz | Source is vendored (`ThirdParty/Lua/src`): build an x64 lib (or compile Lua into the projects). |
+| `Lua.lib`, `Sqlite3.lib`, `wxsqlite3.lib`, `Public.lib`, `hook.lib` in `ThirdParty/directX/win32/lib` | check if anything links them | Probably dead: remove rather than port. |
+| GameGuard `ggsrv30lib_x86_*`, X-Trap, nProtect (`Neuz/NPGameLib.h`, `_emit` asm) | behind `__gameguard`, `_xtrap`, nProtect switches | Not defined in this build. They are documented switches (rule: keep them), so they stay 32-bit only: guard them with `#error "not available on x64"` under `_WIN64`. |
+| fmod (`fmodvc.lib`) | behind `__USE_SOUND_LIB_FMOD` (commented out) | Same as above. |
+
+### 2.2 Code that assumes 32-bit
+
+| Hazard | Count (grep) | Notes |
+|---|---|---|
+| `_USE_32BIT_TIME_T` in every server project | 9 projects | **Not allowed on x64** (CRT `#error`). Removing it makes `time_t` 8 bytes, which changes the wire format and saved data, see 2.3. |
+| `CAr` serializes with `sizeof(value)` (`LibrarySource/network/FLAr.h`) | every packet | Any type whose size differs between x86 and x64 changes the protocol: `time_t`, `size_t`, pointers, `*_PTR`, structs containing them or with different padding. `long`/`DWORD` stay 4 bytes on Windows (LLP64). |
+| `ar << / >>` on time values | ~90 sites | e.g. `buff.cpp:233 ar << tmTotal`, `Certifier/dpaccountclient.cpp:66`. |
+| `ar << x.size()` (size_t) | ~75 sites | Must become a fixed `u_long`/`uint32_t` on the wire. |
+| `ar.Write(&struct, sizeof(struct))` / raw struct reads | ~63 + ~80 | Each struct must be checked for pointers, `size_t`, `time_t`, padding. Model/SFX loaders read field by field (`D3DXVECTOR3`, `FLOAT`, `WORD`, enums): safe. |
+| Pointer to `DWORD`/`int` casts | ~240 (70 `(DWORD)this`/`(DWORD)pX`) | Many are harmless (logging `%u` of `this`), some may store pointers in DWORD ids, `lParam`s or map keys: real truncation bugs. |
+| `(LPDWORD)&lpCompletionKey` in IOCP loops | ~6 (Account, Certifier DB managers) | The cast hides the `PULONG_PTR` type; correct only if the variable is pointer-sized. Fix the type, drop the cast. |
+| `Set/GetWindowLong`, `GWL_WNDPROC` | 9 + 1 | → `Set/GetWindowLongPtr`, `GWLP_*`. |
+| ODBC `SQLBindCol/SQLBindParameter` | 31 calls, 5 `SQLLEN` | Length/indicator arguments must be `SQLLEN*` (8 bytes on x64): writing into an `SQLINTEGER`/`long` corrupts the stack. Silent, high impact (database server). |
+| Inline asm | 3 real (`__asm int 3` in `Project.h`, `DiagAssert.h`; `_emit` in `NPGameLib.h`) | x64 MSVC has no inline asm: `__debugbreak()`; NPGameLib is behind its switch. |
+| `printf` formats `%d/%u` for `size_t`/pointers | unknown | `%zu`, `%p`; the clang format warnings find them. |
+| `--target=i686-pc-windows-msvc` in `Source/GenCompileCommands.py` | 1 | Parameterize: this is also how step 0 measures the work. |
+
+### 2.3 Wire format and stored data (the design decision)
+
+Because `CAr` writes `sizeof(T)`, x86 and x64 builds of the same code speak **different protocols** as soon as one `time_t`/`size_t`/pointer-sized
+value is in a packet. Two ways:
+
+- **A. Fixed-width wire (recommended).** Make the protocol independent of the platform: `CAr` gets explicit overloads/static_asserts so only
+  fixed-size types are accepted (`static_assert(std::is_trivially_copyable_v<T> && !std::is_pointer_v<T>)`, deleted overloads for `time_t`,
+  `size_t`, `long`; callers write `static_cast<uint32_t>(…)` / `int64_t`). Then a 32-bit client can talk to 64-bit servers and vice versa,
+  servers can be moved one by one, and the change can be **verified on the 32-bit build first** (same bytes on the wire as today if the chosen
+  widths keep 32-bit time values; or a single deliberate protocol bump to 64-bit times, which also fixes the year-2038 limit).
+- B. Switch everything at once and accept that x86 and x64 do not interoperate. Simpler code change, but every server and the client must flip
+  together and nothing can be tested in pieces. Not recommended.
+
+Stored data: check the database for binary columns filled from structs (inventory/buff/mail blobs written with `ar.Write`) and the client's
+local binary files (`neuz.ini` is text; check `regInfo.dat`, caches). If a blob contains `time_t`, option A with 32-bit time keeps it
+readable; a 64-bit time needs a one-time DB conversion.
+
+## 3. Plan, in steps (each one ends with build + 7-server smoke + error-set compare, client world session where the client is touched)
+
+0. **Measure (0.5 day).** `GenCompileCommands.py --target x64` (`x86_64-pc-windows-msvc`, `_WIN64`, no `_USE_32BIT_TIME_T`) and a clang-tidy run
+   with `-Wshorten-64-to-32 -Wpointer-to-int-cast -Wint-to-pointer-cast -Wformat` over all TUs; plus a `static_assert` probe on every type that
+   goes through `CAr`. Output: the real list, which replaces the grep counts above and fixes the estimate.
+1. **Neuz `/LARGEADDRESSAWARE`** (independent, 1 hour).
+2. **Platform-neutral fixes on the 32-bit build** (bulk of the work): `CAr` fixed-width (option A), `size_t`/`time_t` on the wire, ODBC
+   `SQLLEN`, IOCP key types, `*LongPtr`, pointer casts, `__debugbreak`, printf formats. All of these compile and run on Win32 and must not
+   change today's behaviour: prove the wire bytes with a packet dump before/after (same method as the data parity dumps).
+3. **Dependencies:** x64 DirectX SDK libs, x64 Lua lib, BugTrap x64, drop the dead libs, replace Miles and the Bugslayer handler
+   (both also improve the 32-bit build: the replacements go in first on Win32).
+4. **Add the x64 platform** to the 19 `.vcxproj` and the solutions (library projects already list x64 configurations; the 9 game projects do
+   not), `build.ps1 -Platform x64`, output to `Bins/*/x64/`, smoke scripts and `setup-server.ps1` paths parameterized.
+5. **Servers on x64** one at a time (World last), mixed with 32-bit peers thanks to step 2; then the client.
+6. Decide whether Win32 stays a supported build (recommended for a while: CI builds both) or is dropped.
+
+## 4. Effort (rough, before step 0)
+
+| Part | Estimate |
+|---|---|
+| Step 0 measurement | 0.5 day |
+| Step 2 code fixes (wire format is the bulk; ~400-800 sites to look at, most mechanical) | 4-8 days |
+| Step 3 dependencies (Miles replacement ~1-2 days, crash handler ~1 day, libs ~0.5 day) | 3-4 days |
+| Step 4 projects/build/scripts | 1-2 days |
+| Step 5 bring-up and debugging (stack corruption from ODBC/IOCP/serialization shows only at run time; client rendering paths) | 3-6 days |
+| **Total** | **~2-4 weeks of focused sessions** |
+
+Risk is concentrated in silent run-time bugs (packet desync, ODBC length writes, truncated pointers in ids), not in compile errors; the
+per-step smoke test and a packet byte dump are what keep it safe. Not verifiable here: the 64-bit behaviour of the removed anti-cheat switches.
+
+## 5. Interaction with the other ongoing work
+
+| Session / work | Effect |
+|---|---|
+| **ToolSource, LibrarySource, ThirdParty cleanup** | Direct overlap. Must not delete `ThirdParty/BugTrap/libs/BugTrap-x64.lib` or the x64 configurations of the `LibrarySource` projects; the dead libs in `ThirdParty/directX/win32/lib` (Lua.lib, Sqlite3, wxsqlite3, Public, hook) are a good candidate for that cleanup either way. Any vendoring of a new library (miniaudio, etc.) should be agreed there. Best: that session finishes before step 3 starts. |
+| **Data directory audit / data rework** (FLTable/FLToml/catalog) | Little overlap: the loaders are new, modern C++. Only point: keep new code free of `size_t`→`int` truncation and of `sizeof`-based binary dumps. New wire messages must use fixed widths (add the rule to `CLAUDE.md` once step 2 lands). |
+| **ATools migration** | ATools is a separate tool chain; it reads the data files, not the game binaries. No effect, except that it may itself be 32-bit only (check its project before planning a shared library). |
+| **Game client login simplification** | Touches the same packet code (`DPClient`, login/certifier packets) that step 2 rewrites for fixed widths: sequence them, not in parallel. |
+| **Clang warning long tail** (plan item 7) | Step 0's warnings feed the same list; doing step 2 also closes many of those warnings. |
+| `Output/`, `Bins/` paths in `build.ps1`, `smoke-servers.ps1`, `client-run.ps1`, `verify-change` skill | Step 4 adds a platform parameter: tell the other sessions before it lands, their scripts will keep using Win32 by default. |
+
+Recommended order relative to the others: do step 1 now; step 0 any time (read-only); start step 2 after the login simplification has merged and
+the ThirdParty cleanup has settled; steps 3-5 after the data rework stops touching the server projects heavily, so no session rebases across
+project-file changes.
