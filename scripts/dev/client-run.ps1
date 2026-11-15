@@ -1,17 +1,18 @@
 <#
 .SYNOPSIS
-    Starts the 7 servers and the client, logs in as test/test and stops at the character PIN pad (screenshot).
+    Starts the 7 servers and the client, logs in as test/test and enters the world (screenshot).
 
 .DESCRIPTION
-    The client must run with Data\Resource as working directory. The account field is prefilled from neuz.ini, so
-    only the password is typed. The PIN pad is shuffled: read <Out>-pin.png, find the digit button and click it with
-    client-act.ps1 (PIN of the test character 'Tester' is 7777; press the button with the arrow at the end to enter).
-    Needs the 1600x1200 client window of this machine's neuz.ini; the click coordinates below assume it.
+    The client must run with Data\Resource as working directory. The account field is prefilled from neuz.ini and the
+    password field has the focus, so the login is keyboard only: type the password, Enter (login), Enter (default
+    server and channel), Enter (leftmost character). The character PIN is off (FLFlyffConfig without config.ini; set
+    FLYFF_2ND_PASSWORD=1 for the servers and the client to get the PIN pad back).
+    -WorldWaitMs: wait after the last Enter before the screenshot; short (3500) to catch the area banner.
 
 .EXAMPLE
-    .\client-run.ps1 -Out C:\Temp\run          # writes C:\Temp\run-pin.png
+    .\client-run.ps1 -Out C:\Temp\run          # writes C:\Temp\run-world.png
 #>
-param([string]$Out = (Join-Path $env:TEMP 'neuz'))
+param([string]$Out = (Join-Path $env:TEMP 'neuz'), [int]$WorldWaitMs = 35000)
 
 $root = (Resolve-Path (Join-Path $PSScriptRoot '..\..')).Path
 $program = Join-Path $root 'Data\Program'
@@ -40,6 +41,6 @@ while ($t -lt 60) {
 }
 Start-Sleep -Seconds 6
 
-# password field, login button, then the server / character screens
-& $act -Steps 't:test;c:797,614;w:9000;c:856,732;w:9000;c:972,767;w:3000' -Out "$Out-pin.png" -After 2 | Out-Null
-"at pin pad: $Out-pin.png"
+# password, login, default server, leftmost character
+& $act -Steps "t:test;k:0D;w:2000;k:0D;w:2000;k:0D;w:$WorldWaitMs" -Out "$Out-world.png" -After 0 | Out-Null
+"in world: $Out-world.png"

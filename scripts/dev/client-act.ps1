@@ -9,8 +9,8 @@
         k:HEX   key press by virtual-key code (hex)
         w:MS    wait
     -Out saves a PNG of the client area (read it to see the screen). Coordinates come from such a screenshot.
-    The login PIN pad only accepts clicks and re-shuffles after every failed try: take a screenshot, find the
-    button with the wanted digit, click it, repeat.
+    The character PIN pad (only with FLYFF_2ND_PASSWORD=1) only accepts clicks and re-shuffles after every failed
+    try: take a screenshot, find the button with the wanted digit, click it, repeat.
 #>
 param([Parameter(Mandatory)][string]$Steps, [string]$Out = '', [int]$After = 4)
 

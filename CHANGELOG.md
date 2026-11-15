@@ -19,6 +19,10 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - 5,778 catalog texts that nothing names any more (texts of removed windows, items and quests, the old patch client) were removed;
   the world region tables are kept whole, because their texts are named by world files that may not be downloaded.
 
+### Server setup
+- The character PIN (second password after the character selection) is off when there is no `config.ini`; set
+  `FLYFF_2ND_PASSWORD=1` for the servers and the client to turn it on. `scripts/dev/client-run.ps1` now logs in with the keyboard and enters the world.
+
 ## 2026-11-04: Data conventions and feature folders
 
 ### Data

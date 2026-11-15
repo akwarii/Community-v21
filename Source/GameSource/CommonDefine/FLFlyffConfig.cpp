@@ -41,7 +41,10 @@ bool FLFlyffConfig::LoadFlyffConfig(const TCHAR* pFileName)
 			m_language = atoi(pLanguage);
 		if (const char* pCodePage = getenv("FLYFF_CODEPAGE"))
 			m_code_page = static_cast<WORD>(atoi(pCodePage));
-		m_use_bank_password_at_login = true;
+		// The character PIN (second password, shuffled number pad after the character selection) is off without config.ini;
+		// FLYFF_2ND_PASSWORD=1 turns it on. The client and the login server must agree, so set it for both.
+		const char* p2ndPassword = getenv("FLYFF_2ND_PASSWORD");
+		m_use_bank_password_at_login = p2ndPassword != NULL && atoi(p2ndPassword) != 0;
 
 		m_main_server_certifier_ip = Settings::NEUZ_IPSET;//"127.0.0.1"; //NEUZ_IP;
 		m_certifier_ip = Settings::NEUZ_IPSET;
