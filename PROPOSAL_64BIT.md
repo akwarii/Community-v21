@@ -32,6 +32,15 @@ memory need of the client today. Recommendation: do this now, independently of t
 | GameGuard `ggsrv30lib_x86_*`, X-Trap, nProtect (`Neuz/NPGameLib.h`, `_emit` asm) | behind `__gameguard`, `_xtrap`, nProtect switches | Not defined in this build. They are documented switches (rule: keep them), so they stay 32-bit only: guard them with `#error "not available on x64"` under `_WIN64`. |
 | fmod (`fmodvc.lib`) | behind `__USE_SOUND_LIB_FMOD` (commented out) | Same as above. |
 
+**Update 2026-11-15: the ThirdParty cleanup session takes most of this table** (approved by the user, branch `thirdparty-cleanup`):
+- Phase 1 removes the dead libs (Lua, Sqlite3, wxsqlite3, Public, hook).
+- Phase 2 replaces `ThirdParty/directX` with the Windows SDK plus the Microsoft.DXSDK.D3DX package in `ThirdParty/d3dx9/{include,x86,x64}`. `D3DX9_43.dll` is shipped next to the exes and dxerr9 is dropped, so no `directX/x64` folder is needed.
+- Phase 3 moves to Lua 5.5.1, built by `LibrarySource/lua/lua80.vcxproj` with Win32 and x64 configurations; the library becomes `lua55.lib`.
+- Phase 4 replaces Miles with miniaudio (`mss32` removed; the FMOD switch is kept).
+- BugTrap's `libs/` (with the x64 lib) and the x64 configurations of `LibrarySource` are kept.
+
+Left for this plan: the Bugslayer handler (`neuzd.lib`/`NeuzD.dll`) and `CrashHandlerLib6.lib`. When the crash handler moves to BugTrap, fix the old studio report server and e-mail that `FLBugTrapper::Install` hardcodes. Step 3 starts after the cleanup's phases 1-4 are merged.
+
 ### 2.2 Code that assumes 32-bit
 
 | Hazard | Count (grep) | Notes |
@@ -88,10 +97,10 @@ readable; a 64-bit time needs a one-time DB conversion.
 |---|---|
 | Step 0 measurement | 0.5 day |
 | Step 2 code fixes (wire format is the bulk; ~400-800 sites to look at, most mechanical) | 4-8 days |
-| Step 3 dependencies (Miles replacement ~1-2 days, crash handler ~1 day, libs ~0.5 day) | 3-4 days |
+| Step 3 dependencies: now only the crash handler (the rest is in the ThirdParty cleanup) | ~1 day |
 | Step 4 projects/build/scripts | 1-2 days |
 | Step 5 bring-up and debugging (stack corruption from ODBC/IOCP/serialization shows only at run time; client rendering paths) | 3-6 days |
-| **Total** | **~2-4 weeks of focused sessions** |
+| **Total** | **~2-3 weeks of focused sessions** (after the ThirdParty cleanup) |
 
 Risk is concentrated in silent run-time bugs (packet desync, ODBC length writes, truncated pointers in ids), not in compile errors; the
 per-step smoke test and a packet byte dump are what keep it safe. Not verifiable here: the 64-bit behaviour of the removed anti-cheat switches.
@@ -100,7 +109,7 @@ per-step smoke test and a packet byte dump are what keep it safe. Not verifiable
 
 | Session / work | Effect |
 |---|---|
-| **ToolSource, LibrarySource, ThirdParty cleanup** | Direct overlap. Must not delete `ThirdParty/BugTrap/libs/BugTrap-x64.lib` or the x64 configurations of the `LibrarySource` projects; the dead libs in `ThirdParty/directX/win32/lib` (Lua.lib, Sqlite3, wxsqlite3, Public, hook) are a good candidate for that cleanup either way. Any vendoring of a new library (miniaudio, etc.) should be agreed there. Best: that session finishes before step 3 starts. |
+| **ToolSource, LibrarySource, ThirdParty cleanup** | Agreed (see the update in 2.1). Its phases 1-4 (dead libs, D3DX package with x64, Lua 5.5 with x64, miniaudio) do most of step 3. Its phase 5 (a new launcher/patcher) and phase 6 (`thread/` -> `std::mutex`) are built Win32 + x64 from the start. Lua 5.5 may change how the remaining scripts behave; that session checks it, not a 64-bit issue. |
 | **Data directory audit / data rework** (FLTable/FLToml/catalog) | Little overlap: the loaders are new, modern C++. Only point: keep new code free of `size_t`→`int` truncation and of `sizeof`-based binary dumps. New wire messages must use fixed widths (add the rule to `CLAUDE.md` once step 2 lands). |
 | **ATools migration** | ATools is a separate tool chain; it reads the data files, not the game binaries. No effect, except that it may itself be 32-bit only (check its project before planning a shared library). |
 | **Game client login simplification** | Touches the same packet code (`DPClient`, login/certifier packets) that step 2 rewrites for fixed widths: sequence them, not in parallel. |
