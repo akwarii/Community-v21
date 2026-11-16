@@ -9,6 +9,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** the window layouts are `Window/Windows.csv` + `Window/Controls.csv` (one row per window / control, in order)
+  instead of `Window/resdata.script`.
 - **Breaking:** the models are `Model/Models.csv` (type, index, file name, flags) and `Model/ModelMotions.csv` instead of
   `mdlObj.script` / `mdlDyna.script`.
 - **Breaking:** the terrain textures are `Model/Terrains.csv` (group,id,texture,block,sound,water) instead of

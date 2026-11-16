@@ -1,5 +1,6 @@
 #include "StdAfx.h"
 #include "ResManager.h"
+#include "FLTable.h"
 
 LPWNDCTRL WNDAPPLET::GetAt( DWORD dwWndId )
 {
@@ -73,87 +74,79 @@ CString CResManager::GetLangCtrl( CScript& scanner, LPWNDCTRL lpWndCtrl, BOOL bT
 	return string;
 }
 
-BOOL CResManager::Load( LPCTSTR lpszName )
+BOOL CResManager::Load( LPCTSTR lpszWindows, LPCTSTR lpszControls )
 {
-	CScript scanner;
-	if( scanner.Load( lpszName, FALSE ) == FALSE )
+	// Window/Windows.csv: one row per window; Window/Controls.csv: its controls in order
+	FLTable kWindows;
+	if( kWindows.Load( lpszWindows, { { "id", FLColumn::STRING, FLColumn::UNIQUE }, { "texture", FLColumn::STRING, FLColumn::NOT_REQUIRED },
+		{ "default_image", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "tile", FLColumn::INT }, { "width", FLColumn::INT },
+		{ "height", FLColumn::INT }, { "style", FLColumn::UINT }, { "d3d_format", FLColumn::INT }, { "title", FLColumn::STRING },
+		{ "help", FLColumn::STRING } } ) == false )
+		return FALSE;
+	FLTable kControls;
+	if( kControls.Load( lpszControls, { { "window", FLColumn::STRING }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "WTYPE_" },
+		{ "id", FLColumn::STRING }, { "texture", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "tile", FLColumn::INT },
+		{ "left", FLColumn::INT }, { "top", FLColumn::INT }, { "right", FLColumn::INT }, { "bottom", FLColumn::INT },
+		{ "style", FLColumn::UINT }, { "visible", FLColumn::INT }, { "group", FLColumn::INT }, { "disabled", FLColumn::INT },
+		{ "tab_stop", FLColumn::INT }, { "color_r", FLColumn::INT }, { "color_g", FLColumn::INT }, { "color_b", FLColumn::INT },
+		{ "title", FLColumn::STRING }, { "tooltip", FLColumn::STRING } } ) == false )
 		return FALSE;
 
-	DWORD dwWndType;
-	scanner.GetToken_NoDef();
-
-	while( scanner.tok != FINISHED )
+	std::map< std::string, LPWNDAPPLET > mapByName;
+	for( const FLRow& kRow : kWindows )
 	{
 		LPWNDAPPLET pWndApplet = new WNDAPPLET;
-		pWndApplet->pWndBase = NULL;
-		pWndApplet->strDefine = scanner.token;
-		pWndApplet->dwWndId = CScript::GetDefineNum( scanner.token );
-
-		scanner.GetToken();
-		pWndApplet->strTexture = scanner.token;
-		scanner.GetToken();
-		pWndApplet->strDefaultImg = scanner.token;
-		pWndApplet->bTile = scanner.GetNumber();
-		CSize size;
-		pWndApplet->size.cx = scanner.GetNumber();
-		pWndApplet->size.cy = scanner.GetNumber();
-		pWndApplet->dwWndStyle = scanner.GetNumber();
-		pWndApplet->d3dFormat = (D3DFORMAT)scanner.GetNumber();
-
-		// Title
-		pWndApplet->strTitle = GetLangApplet( scanner, pWndApplet, FALSE );
-		// Help key
-		pWndApplet->strToolTip = GetLangApplet( scanner, pWndApplet, TRUE );
-
-
-		// HelpKey
+		pWndApplet->pWndBase		= NULL;
+		pWndApplet->strDefine		= kRow.String( "id" ).c_str();
+		pWndApplet->dwWndId			= CScript::GetDefineNum( pWndApplet->strDefine );
+		pWndApplet->strTexture		= kRow.String( "texture" ).c_str();
+		pWndApplet->strDefaultImg	= kRow.String( "default_image" ).c_str();
+		pWndApplet->bTile			= kRow.Int( "tile" );
+		pWndApplet->size.cx			= kRow.Int( "width" );
+		pWndApplet->size.cy			= kRow.Int( "height" );
+		pWndApplet->dwWndStyle		= kRow.UInt( "style" );
+		pWndApplet->d3dFormat		= (D3DFORMAT)kRow.Int( "d3d_format" );
+		pWndApplet->strTitle		= kRow.Text( "title" ).c_str();
+		pWndApplet->strToolTip		= kRow.Text( "help" ).c_str();
 		m_mapWndApplet.SetAt( (void*)pWndApplet->dwWndId, pWndApplet );
-		scanner.GetToken(); // skip {
-		dwWndType = scanner.GetNumber();
-		while( *scanner.token != '}' )
+		mapByName[ kRow.String( "id" ) ] = pWndApplet;
+	}
+
+	for( const FLRow& kRow : kControls )
+	{
+		std::map< std::string, LPWNDAPPLET >::const_iterator it = mapByName.find( kRow.String( "window" ) );
+		if( it == mapByName.end() )
 		{
-			LPWNDCTRL pWndCtrl = new WNDCTRL;
-			pWndCtrl->dwWndType = dwWndType;
-			scanner.GetToken_NoDef();
-			pWndCtrl->strDefine = scanner.token;///Char;
-			for( int z = 0; z < pWndApplet->ptrCtrlArray.GetSize(); z++ )
-			{
-				if( ((LPWNDCTRL)pWndApplet->ptrCtrlArray.GetAt( z ) )->strDefine == pWndCtrl->strDefine )
-				{
-					CString string;
-					string.Format( "ID conflict in %s %s ", pWndApplet->strDefine.GetString(), pWndCtrl->strDefine.GetString() );
-					AfxMessageBox( string );
-				}
-			}
-			pWndCtrl->dwWndId = CScript::GetDefineNum( scanner.token );
-			scanner.GetToken();
-			pWndCtrl->strTexture = scanner.token;//token;
-			pWndCtrl->bTile = scanner.GetNumber();
-			pWndCtrl->rect.left = scanner.GetNumber();
-			pWndCtrl->rect.top = scanner.GetNumber();
-			pWndCtrl->rect.right = scanner.GetNumber();
-			pWndCtrl->rect.bottom = scanner.GetNumber();
-			pWndCtrl->dwWndStyle = scanner.GetNumber();
-
-			// visible, Group, Disabled, TabStop
-			pWndCtrl->m_bVisible = scanner.GetNumber();
-			pWndCtrl->m_bGroup = scanner.GetNumber();
-			pWndCtrl->m_bDisabled = scanner.GetNumber();
-			pWndCtrl->m_bTabStop = scanner.GetNumber();
-
-			pWndCtrl->m_nFontColorR = scanner.GetNumber();
-			pWndCtrl->m_nFontColorG = scanner.GetNumber();
-			pWndCtrl->m_nFontColorB = scanner.GetNumber();
-
-			// Title
-			pWndCtrl->strTitle = GetLangCtrl( scanner, pWndCtrl, FALSE );
-			// Help key
-			pWndCtrl->strToolTip = GetLangCtrl( scanner, pWndCtrl, TRUE );
-
-			pWndApplet->ptrCtrlArray.Add( pWndCtrl );
-			dwWndType = scanner.GetNumber();
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %d: window %s is not in %s ]" ), lpszControls, static_cast< int >( kRow.Index() ) + 1, kRow.String( "window" ).c_str(), lpszWindows );
+			continue;
 		}
-		scanner.GetToken_NoDef();
+		LPWNDAPPLET pWndApplet = it->second;
+		LPWNDCTRL pWndCtrl = new WNDCTRL;
+		pWndCtrl->dwWndType		= kRow.Symbol( "type" );
+		pWndCtrl->strDefine		= kRow.String( "id" ).c_str();
+		for( int z = 0; z < pWndApplet->ptrCtrlArray.GetSize(); z++ )
+		{
+			if( ((LPWNDCTRL)pWndApplet->ptrCtrlArray.GetAt( z ) )->strDefine == pWndCtrl->strDefine )
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %d: control %s appears twice in %s ]" ), lpszControls, static_cast< int >( kRow.Index() ) + 1, pWndCtrl->strDefine.GetString(), pWndApplet->strDefine.GetString() );
+		}
+		pWndCtrl->dwWndId		= CScript::GetDefineNum( pWndCtrl->strDefine );
+		pWndCtrl->strTexture	= kRow.String( "texture" ).c_str();
+		pWndCtrl->bTile			= kRow.Int( "tile" );
+		pWndCtrl->rect.left		= kRow.Int( "left" );
+		pWndCtrl->rect.top		= kRow.Int( "top" );
+		pWndCtrl->rect.right	= kRow.Int( "right" );
+		pWndCtrl->rect.bottom	= kRow.Int( "bottom" );
+		pWndCtrl->dwWndStyle	= kRow.UInt( "style" );
+		pWndCtrl->m_bVisible	= kRow.Int( "visible" );
+		pWndCtrl->m_bGroup		= kRow.Int( "group" );
+		pWndCtrl->m_bDisabled	= kRow.Int( "disabled" );
+		pWndCtrl->m_bTabStop	= kRow.Int( "tab_stop" );
+		pWndCtrl->m_nFontColorR	= kRow.Int( "color_r" );
+		pWndCtrl->m_nFontColorG	= kRow.Int( "color_g" );
+		pWndCtrl->m_nFontColorB	= kRow.Int( "color_b" );
+		pWndCtrl->strTitle		= kRow.Text( "title" ).c_str();
+		pWndCtrl->strToolTip	= kRow.Text( "tooltip" ).c_str();
+		pWndApplet->ptrCtrlArray.Add( pWndCtrl );
 	}
 
 	return TRUE;

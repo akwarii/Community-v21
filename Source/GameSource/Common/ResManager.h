@@ -110,7 +110,7 @@ public:
 					~CResManager();
 
 	void			Free( void );
-	BOOL			Load( LPCTSTR lpszName );
+	BOOL			Load( LPCTSTR lpszWindows, LPCTSTR lpszControls );	// Window/Windows.csv, Window/Controls.csv
 	LPWNDAPPLET		GetAt( DWORD dwAppletId );
 	LPWNDCTRL		GetAtControl( DWORD dwAppletId, DWORD dwCtrlId );
 

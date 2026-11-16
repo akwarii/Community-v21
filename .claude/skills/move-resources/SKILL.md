@@ -22,8 +22,9 @@ description: Move or rename files of Data/Resource and fix every reference (code
    back to the disk. The packer is not in the repo and reads `resource.txt` by that name; keep manifest entries and paths in sync.
 6. **Verify**: `check-resources.ps1`, build, smoke test + compare, client session (see `verify-change`). A loader that cannot find its file often
    logs nothing, so also look at the window or value that uses it in the client.
-7. Commit with the list of moves. The content editors are ATools (`Source/ToolSource/ATools`, upstream copy: do not edit it for a move); the files ATools reads by name (`Masquerade.prj`,
-   `propMover`, `Spec_Item`, `propSkill*`, the model/terrain scripts, `resdata`) are renamed only together with the legacy export for ATools.
+7. Commit with the list of moves. The content editors are ATools (`Source/ToolSource/ATools`, upstream copy: do not edit it for a move); ATools reads the old formats (`Masquerade.prj`, the model/terrain scripts,
+   `resdata.script`, `propMover`, `Spec_Item`, `propSkill*`): this tree has `Project.toml`, `Model/*.csv`, `Window/Windows.csv` + `Controls.csv` instead,
+   so ATools needs the legacy export (still to be written) before it can open this tree.
 
 The define headers are in `Data/Resource/Define/` (on the include path of the 9 projects and read at run time through `Define/DefineList.csv` and
 `WorldDialog/FLDefinesToString.cpp`): a rename there needs the `#include` lines too.
