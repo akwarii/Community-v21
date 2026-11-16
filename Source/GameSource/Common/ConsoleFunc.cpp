@@ -100,11 +100,7 @@ void _volum( std::vector< string >& arg )
 
 void _show_music_info( std::vector< string >& arg )
 {
-#if ( __USE_FMOD_MUSIC == ML_MILES )
-	gConsole()->Log( "FMOD Music, Current Volum is : %f", GetVolume( ) );
-#else
-	gConsole()->Log( "Miles Music or ..., Current Volum is :%f", GetVolum( ) );
-#endif
+	gConsole()->Log( "Music volume: %f", GetVolume( ) );
 }
 
 void _play_music( std::vector< string >& arg )

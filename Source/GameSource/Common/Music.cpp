@@ -1,327 +1,162 @@
-// Background music player of the versions before __VER 15 (Music2.cpp is the player from __VER 15 on).
-// It started as the Miles sample player (MilesPly.C); the music now plays through miniaudio (FLMusicPlayer).
-// The FMOD backend stays a switch.
+// Background music of the client (ogg and mp3 from Assets/Music, list in Audio/Music.csv): the Music.h interface on
+// top of FLMusicPlayer (miniaudio). Before __VER 15 the player also fades the current track out before the next one
+// and locks a track started by id until it ends; from __VER 15 on a new track replaces the current one at once.
 
 #include "StdAfx.h"
-
-#if __VER < 15 // __MUSIC2		//only when it is not music2
-
-#define _MUSIC_LIB_MINIAUDIO	0		//use miniaudio
-#define _MUSiC_LIB_FMOD		1		//use FMod Lib
-
-#ifdef  __USE_SOUND_LIB_FMOD
-#define __MUSIC_LIB  ( _MUSiC_LIB_FMOD )
-#else
-#define __MUSIC_LIB  ( _MUSIC_LIB_MINIAUDIO )
-#endif
-
-//-------------------------------------------------------------------------------------------
-// miniaudio (FLMusicPlayer): the behaviour of the old Miles player is kept: a new track fades the current one out
-// first (ProcessFadeMusic, called every frame), and a track started by id is locked until it ends.
-//-------------------------------------------------------------------------------------------
-#if ( __MUSIC_LIB == _MUSIC_LIB_MINIAUDIO )
-
-#include "music.h"
+#include "Music.h"
 #include "FLMusicPlayer.h"
 
 CMusicMng g_MusicMng;
 
-static BOOL g_bLockMusic;
 static BOOL g_bEnableMusic = TRUE;
-static TCHAR filename[128];
+static TCHAR g_szCurrent[128];		// file of the current track
+static float g_fMusicVolume = 1.0f;
 
-float g_fMusicVolume = 1.0f;
-float g_fCurrentVolume;
-BOOL g_bFadeOutMusic = FALSE;
-int  g_nLoopCount;
-TCHAR g_szFileName[64];
+#if __VER < 15
+static BOOL g_bLockMusic = FALSE;		// the current track plays to its end, other requests are ignored
+static BOOL g_bFadeOutMusic = FALSE;	// the current track is fading out before g_szNext starts
+static float g_fCurrentVolume = 1.0f;
+static TCHAR g_szNext[128];
+static int g_nNextLoopCount = 1;
+#endif
 
-// starts lpszFileName, or the current track again when it is the same file (the Miles player replayed it)
-static BOOL open_file( LPCTSTR lpszFileName, int nLoopCount )
+// starts a track; a file that cannot be opened is skipped and the current track keeps playing
+static BOOL StartTrack( LPCTSTR lpszFileName, int nLoopCount )
 {
-	if( _tcscmp( lpszFileName, filename ) == 0 && FLMusicPlayer::HasTrack() )
-		return FLMusicPlayer::Restart( nLoopCount ) ? TRUE : FALSE;
-
-	// a file that cannot be opened is skipped and the current track keeps playing
+#if __VER < 15
+	if( _tcscmp( lpszFileName, g_szCurrent ) == 0 && FLMusicPlayer::HasTrack() )
+		return FLMusicPlayer::Restart( nLoopCount ) ? TRUE : FALSE;		// the same file plays again from its start
+#endif
 	if( !FLMusicPlayer::Play( lpszFileName, nLoopCount ) )
 		return FALSE;
 
-	FLStrcpy( filename, _countof( filename ), lpszFileName );
+	FLStrcpy( g_szCurrent, _countof( g_szCurrent ), lpszFileName );
 	return TRUE;
 }
 
-void InitCustomSound( BOOL bEnable )
+static BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
 {
-	g_bEnableMusic = bEnable;
-	FLMusicPlayer::Init();
-}
-void UnInitCustomSound()
-{
-	FLMusicPlayer::Uninit();
-}
-BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
-{
-	if( g_bEnableMusic == FALSE )		// when there is no sound card or it is turned off
-		return FALSE;
-	// if music is playing and a request comes to play the same file as the one playing, cancel
-	if( _tcscmp( lpszFileName, filename ) == 0 && IsPlayingMusic() )
+	if( !FLMusicPlayer::IsReady() )
 		return FALSE;
 
-	// if music is still playing, set it up to fade the volume down gradually.
+	if( g_bEnableMusic == FALSE )		// when there is no sound card or it is turned off
+		return FALSE;
+
+	// the requested file is the one playing
+	if( _tcscmp( lpszFileName, g_szCurrent ) == 0 && IsPlayingMusic() )
+		return FALSE;
+
+#if __VER < 15
+	// a track is playing: fade it out first, ProcessFadeMusic starts the new one
 	if( IsPlayingMusic() )
 	{
-		FLStrcpy( g_szFileName, _countof( g_szFileName ), lpszFileName );
-		g_nLoopCount = nLoopCount;
+		FLStrcpy( g_szNext, _countof( g_szNext ), lpszFileName );
+		g_nNextLoopCount = nLoopCount;
 		g_bFadeOutMusic = TRUE;
+		return FALSE;
 	}
-	else
-	if( open_file( lpszFileName, nLoopCount ) )
+#endif
+
+	if( !StartTrack( lpszFileName, nLoopCount ) )
+		return FALSE;
+
+#if __VER < 15
+	g_fCurrentVolume = g_fMusicVolume;
+	g_bFadeOutMusic = FALSE;
+#endif
+	FLMusicPlayer::SetVolume( g_fMusicVolume );		// volume back to original
+	return TRUE;
+}
+
+BOOL PlayMusic( LPCTSTR lpszFileName, int nLoopCount )
+{
+#if __VER < 15
+	if( g_bLockMusic )
+		return FALSE;
+#endif
+	return PlayMusic_( lpszFileName, nLoopCount );
+}
+
+BOOL PlayMusic( DWORD dwIdMusic, int nLoopCount )
+{
+	if( dwIdMusic == NULL_ID || dwIdMusic == 0 ) //BGM_NONE )
+		return FALSE;
+	LPTSTR lpFileName = g_MusicMng.GetFileName( dwIdMusic );
+	if( lpFileName[ 0 ] == 0 )
+		return FALSE;
+
+#if __VER < 15
+	g_bLockMusic = FALSE;
+	if( PlayMusic( lpFileName, nLoopCount ) )
 	{
-		g_fCurrentVolume = g_fMusicVolume;
-		FLMusicPlayer::SetVolume( g_fMusicVolume );
-		g_bFadeOutMusic = FALSE;
+		g_bLockMusic = TRUE;
 		return TRUE;
 	}
 	return FALSE;
+#else
+	return PlayMusic( lpFileName, nLoopCount );
+#endif
 }
-BOOL PlayMusic( LPCTSTR lpszFileName, int nLoopCount )
+
+BOOL PlayBGM( DWORD dwIdMusic )
 {
-	if( g_bLockMusic )
+	if( dwIdMusic == NULL_ID || dwIdMusic == 0 ) //BGM_NONE )
 		return FALSE;
-	return PlayMusic_( lpszFileName, nLoopCount );
+	LPTSTR lpFileName = g_MusicMng.GetFileName( dwIdMusic );
+	if( lpFileName[ 0 ] )
+		return PlayMusic( lpFileName, 1 );
+	return FALSE;
 }
-// mainly to cut off a track smoothly when it is interrupted midway.
+
+// called every frame
 void ProcessFadeMusic()
 {
+#if __VER < 15
 	if( g_bFadeOutMusic )
 	{
 		g_fCurrentVolume -= 0.01f;
 		FLMusicPlayer::SetVolume( g_fCurrentVolume > 0.0f ? g_fCurrentVolume : 0.0f );
 		if( g_fCurrentVolume < 0.0f )
 		{
-		    StopMusic();
+			StopMusic();
 			g_bFadeOutMusic = FALSE;
 			g_bLockMusic = FALSE;
-			if( PlayMusic_( g_szFileName, g_nLoopCount ) )
+			if( PlayMusic_( g_szNext, g_nNextLoopCount ) )
 				g_bLockMusic = TRUE;
 			else
 				FLMusicPlayer::SetVolume( g_fMusicVolume );		// skipped track: the next one plays at the normal volume
 		}
 	}
-	else
-	{
-		if( !FLMusicPlayer::IsPlaying() )
-			g_bLockMusic = FALSE;
-	}
-}
-// once this function is called, any attempt to play other music is ignored.
-// i.e. it guarantees the track plays to the end.
-void LockMusic()
-{
-	g_bLockMusic = TRUE;
-}
-BOOL PlayMusic( DWORD dwIdMusic, int nLoopCount )
-{
-	if( dwIdMusic == NULL_ID || dwIdMusic == 0 ) //BGM_NONE )
-		return FALSE;
-	LPTSTR lpFileName = g_MusicMng.GetFileName( dwIdMusic );
-	if( lpFileName[ 0 ] )
+	else if( !FLMusicPlayer::IsPlaying() )
 	{
 		g_bLockMusic = FALSE;
-		if( PlayMusic( lpFileName, nLoopCount ) )
-		{
-			g_bLockMusic = TRUE;
-			return TRUE;
-		}
 	}
-	return FALSE;
+#endif
 }
-BOOL PlayBGM( DWORD dwIdMusic )
+
+// once called, other music requests are ignored until the current track ends (before __VER 15 only)
+void LockMusic()
 {
-	if( dwIdMusic == NULL_ID || dwIdMusic == 0 ) //BGM_NONE )
-		return FALSE;
-	LPTSTR lpFileName = g_MusicMng.GetFileName( dwIdMusic );
-	if( lpFileName[ 0 ] )
-		return PlayMusic( lpFileName, 1 );
-	return FALSE;
+#if __VER < 15
+	g_bLockMusic = TRUE;
+#endif
 }
+
 void StopMusic()
 {
-	FLMusicPlayer::Stop();
+	FLMusicPlayer::Stop();		// pauses; the next PlayMusic starts a track again
 }
+
 void SetVolume( FLOAT fVolume )
 {
 	if( fVolume > 1.0f )
 		fVolume = 1.0f;
 
 	g_fMusicVolume = fVolume;
+#if __VER < 15
 	g_fCurrentVolume = fVolume;
+#endif
 	FLMusicPlayer::SetVolume( fVolume );
-}
-FLOAT GetVolume()
-{
-	return FLMusicPlayer::GetVolume();
-}
-BOOL IsPlayingMusic()
-{
-	if( g_bLockMusic )
-		return TRUE;
-	return FLMusicPlayer::IsPlaying() ? TRUE : FALSE;
-}
-BOOL IsStopMusic()
-{
-	if( g_bLockMusic )
-		return FALSE;
-	return FLMusicPlayer::IsPlaying() ? FALSE : TRUE;
-}
-
-#elif ( __MUSIC_LIB == _MUSiC_LIB_FMOD )
-
-//------------------------------------------------------------------------------------------------------------------------------
-// FMOD here
-// gmpbigsun : FMOD , keep the existing Sound Interface as is
-//------------------------------------------------------------------------------------------------------------------------------
-
-#include <fmod/fmod.h>
-#include <fmod/fmoddyn.h>
-#include <fmod/fmod_errors.h>
-
-#pragma comment ( lib, "fmodvc.lib" )
-
-CMusicMng g_MusicMng;
-
-static BOOL g_bLockMusic = FALSE;
-static BOOL g_bEnableMusic = TRUE;
-static BOOL g_bFadeOutMusic = FALSE;
-static float g_fMusicVolume = 1.0f;
-
-struct FModData
-{
-	FModData( ) { _stream = NULL; _iChannel = -1; }
-	FSOUND_STREAM* _stream;
-	std::string _filename;
-	int _iChannel;
-};
-
-FModData g_FModData;		// since there is no need to play 2 or more BGM tracks at the same time...
-
-
-void ProcessFadeMusic()
-{
-	// is this feature needed?
-/*	static CTime kOldTime;
-	static bool bFirst = true;
-	if( g_bFadeOutMusic )
-	{
-		if( bFirst )
-		{
-			kOldTime = CTime::GetCurrentTime( );
-			bFirst = false;
-		}
-
-		CTime kCurTime = CTime::GetCurrentTime( );
-		CTime kDelta = kCurTime - kOldTime;
-
-		FLOAT fVol = GetVolume( );
-		fVol -= ( kDelta * kDelta.GetSecond( ) );
-
-		if( fVol <= 0.0f )
-		{
-			//ok finished the processing
-			g_bFadeOutMusic = FALSE
-			bFirst = true;
-		}else
-	} */
-}
-
-BOOL PlayMusic_( LPCTSTR lpszFileName, int nLoopCount )
-{
-	if( g_bEnableMusic == FALSE )		// when there is no sound card or it is turned off
-		return FALSE;
-
-	// if a Stream is already loaded..
-	if( g_FModData._stream )
-	{
-		if( g_FModData._filename == string( lpszFileName ) && IsPlayingMusic( ) )
-			return FALSE;
-	}
-
-	// remove!
-	FSOUND_Stream_Close( g_FModData._stream );
-
-	// switch to the new stream!
-	g_FModData._stream = FSOUND_Stream_Open( lpszFileName,  FSOUND_NORMAL | FSOUND_MPEGACCURATE, 0, 0);
-	if( !g_FModData._stream )
-	{
-		FLASSERT( g_FModData._stream && "cannot find music file!!" );
-		return FALSE;
-	}
-
-	g_FModData._filename = string( lpszFileName );
-
-	// Loop!
-	FLASSERT( nLoopCount > -1 );
-	if( nLoopCount > 0 )
-		FSOUND_Stream_SetLoopCount( g_FModData._stream, nLoopCount );
-
-	g_FModData._iChannel = FSOUND_Stream_Play( FSOUND_FREE, g_FModData._stream );
-
-	// volume back to original
-	SetVolume( g_fMusicVolume );
-
-	return FALSE;
-}
-
-BOOL PlayMusic( LPCTSTR lpszFileName, int nLoopCount )
-{
-	if( g_bLockMusic )
-		return FALSE;
-	return PlayMusic_( lpszFileName, nLoopCount );
-}
-
-BOOL PlayMusic( DWORD dwIdMusic, int nLoopCount )
-{
-	if( dwIdMusic == NULL_ID || dwIdMusic == 0 ) //BGM_NONE )
-		return FALSE;
-	LPTSTR lpFileName = g_MusicMng.GetFileName( dwIdMusic );
-	if( lpFileName[ 0 ] )
-	{
-		g_bLockMusic = FALSE;
-		if( PlayMusic( lpFileName, nLoopCount ) )
-		{
-			g_bLockMusic = TRUE;
-			return TRUE;
-		}
-	}
-	return FALSE;
-}
-
-BOOL PlayBGM( DWORD dwIdMusic )
-{
-	if( dwIdMusic == NULL_ID || dwIdMusic == 0 ) //BGM_NONE )
-		return FALSE;
-	LPTSTR lpFileName = g_MusicMng.GetFileName( dwIdMusic );
-	if( lpFileName[ 0 ] )
-		return PlayMusic( lpFileName, 1 );
-
-	return FALSE;
-}
-
-void LockMusic()
-{
-	g_bLockMusic = TRUE;
-}
-
-void StopMusic()
-{
-	FSOUND_StopSound( g_FModData._iChannel );
-}
-
-void SetVolume( FLOAT fVolume )
-{
-	g_fMusicVolume = fVolume;	//Miles uses 0.0 ~ 1.0f, so this value must be multiplied by 255 to get the actual FMOD volume value.
-	int iFModVolum = g_fMusicVolume * 255.0f;
-	FSOUND_SetVolume( g_FModData._iChannel, iFModVolum );
 }
 
 FLOAT GetVolume()
@@ -331,47 +166,27 @@ FLOAT GetVolume()
 
 BOOL IsPlayingMusic()
 {
-	return FSOUND_IsPlaying( g_FModData._iChannel );
+#if __VER < 15
+	if( g_bLockMusic )
+		return TRUE;
+#endif
+	return FLMusicPlayer::IsPlaying() ? TRUE : FALSE;
 }
 
 BOOL IsStopMusic()
 {
-	if( g_FModData._iChannel == -1 )
-		return TRUE;
-
-	return ( !FSOUND_IsPlaying( g_FModData._iChannel ) );
+	return IsPlayingMusic() ? FALSE : TRUE;
 }
 
 void InitCustomSound( BOOL bEnable )
 {
 	g_bEnableMusic = bEnable;
-
-	if (FSOUND_GetVersion() < FMOD_VERSION)
-	{
-		FLASSERT( 0 );
-		UnInitCustomSound( );
-		return;
-	}
-
-	if (!FSOUND_Init(44100, 32, FSOUND_NONBLOCKING ))
-    {
-		FLASSERT( 0 && "FSOUNT_Init failed" );
-		UnInitCustomSound( );
-		return;
-    }
-
-	FSOUND_Stream_SetBufferSize(1000);
+	FLMusicPlayer::Init();
 }
 
 void UnInitCustomSound()
 {
-	FSOUND_Stream_Close( g_FModData._stream );
-
-	FSOUND_Close();
+	FLMusicPlayer::Uninit();
 }
 
-#endif
-
-// CMusicMng (the music list, Audio/Music.csv) is in FLMusicPlayer.cpp, shared with Music2.cpp
-
-#endif //#ifndef __MUSIC2
+// CMusicMng (the music list, Audio/Music.csv) is in FLMusicPlayer.cpp

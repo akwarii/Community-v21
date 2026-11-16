@@ -264,7 +264,6 @@
     <ClCompile Include="..\Common\MoverRender.cpp" />
     <ClCompile Include="..\Common\MoverSkill.cpp" />
     <ClCompile Include="..\Common\Music.cpp" />
-    <ClCompile Include="..\Common\Music2.cpp" />
     <ClCompile Include="..\Common\FLMusicPlayer.cpp" />
     <ClCompile Include="..\Common\FLMiniaudio.cpp">
       <PrecompiledHeader>NotUsing</PrecompiledHeader>

@@ -2,7 +2,7 @@
 #define __FLMUSICPLAYER_H__
 
 // The background music device of the client (miniaudio, ThirdParty/miniaudio): one streamed track at a time.
-// Used by the two music front ends, Music2.cpp (__VER >= 15) and Music.cpp (older versions).
+// Used by Music.cpp (the Music.h interface).
 namespace FLMusicPlayer {
 
 bool Init();     // opens the default playback device; false: no device, music stays silent

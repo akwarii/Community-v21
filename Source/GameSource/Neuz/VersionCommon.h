@@ -106,8 +106,6 @@
 
 	#define		__BS_ADJUST_COLLISION		// Collision routine improvement ( 2009. 07. 28 )
 
-//	#define		__USE_SOUND_LIB_FMOD		// change the FMOD
-
 //	#define		__BS_TEST_MTE
 
 #elif defined(__MAINSERVER)  // External live server

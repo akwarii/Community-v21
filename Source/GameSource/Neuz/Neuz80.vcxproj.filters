@@ -1486,9 +1486,6 @@
     <ClCompile Include="..\Common\Music.cpp">
       <Filter>Source Files\Common\LOW</Filter>
     </ClCompile>
-    <ClCompile Include="..\Common\Music2.cpp">
-      <Filter>Source Files\Common\LOW</Filter>
-    </ClCompile>
     <ClCompile Include="..\Common\FLMusicPlayer.cpp">
       <Filter>Source Files\Common\LOW</Filter>
     </ClCompile>
