@@ -78,13 +78,13 @@ FLConsignmentSale_Spec & FLConsignmentSale_Spec::GetInstance()
 	return inst;
 }
 
-// ConsignmentMarket/Settings.toml: the market settings (only when the content is on) and the worlds where it can be used
+// PlayerMarket/Settings.toml: the market settings (only when the content is on) and the worlds where it can be used
 void FLConsignmentSale_Spec::Load()
 {
 	FLToml kToml;
-	if( kToml.Load( "ConsignmentMarket/Settings.toml" ) == false )
+	if( kToml.Load( "PlayerMarket/Settings.toml" ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), "ConsignmentMarket/Settings.toml" );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), "PlayerMarket/Settings.toml" );
 		if( CS_NOT_SUPPORTED != _GetContentState( CT_CONSIGNMENT_MARKET ) )
 			RELEASE_BREAK;
 		return;

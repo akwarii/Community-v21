@@ -9,6 +9,7 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** the data folder `ConsignmentMarket/` is renamed `PlayerMarket/` (`CategoryTree.csv`, `Settings.toml`).
 - **Breaking:** `Language/` is merged into `Text/`: `Text/Languages.toml`, and per language folder `Text/<language>/ChatFilter.txt`,
   `ForbiddenNames.txt`, `Letters.toml` (was `Language/ChatFilter_USA.txt`, `Letters_USA.toml`, ...); the `file` suffix key of
   `Languages.toml` is gone. `Settings/` is dropped: `Combat.toml`, `GameConstants.toml`, `ClientOptionsDefault.ini` sit in
