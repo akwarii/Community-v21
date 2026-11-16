@@ -1,4 +1,4 @@
-# Languages of the client: the LANG_ value (id), the folder (path) and file suffix of the per-language files, the
+# Languages of the client: the LANG_ value (id), the folder (path, also the Text/<folder>/ of its texts and word lists), the
 # caption fonts, the GDI charset and ANSI code page, the face names, and the fonts of the client (font: name, size,
 # text colour and background colour as [A, R, G, B], outline, flags). Read by CLangMan::Load; strings are UTF-8 and
 # converted to the code page of the configured language. Some face names of the Japanese and Taiwan rows were
@@ -7,7 +7,6 @@
 [[language]]
 id = 0
 path = "Korean\\"
-file = "_KOR.txt"
 title = "Korean"
 font_first = "휴먼매직체"
 font_second = "굴림"
@@ -91,7 +90,6 @@ flags = 0
 [[language]]
 id = 1
 path = "English\\"
-file = "_USA.txt"
 title = "English"
 font_first = "Verdana"
 font_second = "Verdana"
@@ -175,7 +173,6 @@ flags = 0
 [[language]]
 id = 2
 path = "Japanese\\"
-file = "_JAP.txt"
 title = "Japanese"
 font_first = "MS Gothic"
 font_second = "MS Gothic"
@@ -259,7 +256,6 @@ flags = 0
 [[language]]
 id = 3
 path = "Chinese\\"
-file = "_CHI.txt"
 title = "Chinese"
 font_first = "MS Sans Serif"
 font_second = "MS Sans Serif"
@@ -343,7 +339,6 @@ flags = 0
 [[language]]
 id = 4
 path = "Thailand\\"
-file = "_THA.txt"
 title = "Thailand"
 font_first = "MingLiU"
 font_second = "MingLiU"
@@ -427,7 +422,6 @@ flags = 0
 [[language]]
 id = 5
 path = "Taiwan\\"
-file = "_TWN.txt"
 title = "Taiwan"
 font_first = "SimSun"
 font_second = "SimSun"
@@ -511,7 +505,6 @@ flags = 0
 [[language]]
 id = 6
 path = "German\\"
-file = "_GER.txt"
 title = "German"
 font_first = "Trebuchet MS"
 font_second = "Trebuchet MS"
@@ -595,7 +588,6 @@ flags = 0
 [[language]]
 id = 7
 path = "Spanish\\"
-file = "_SPA.txt"
 title = "Spanish"
 font_first = "Verdana"
 font_second = "Verdana"
@@ -679,7 +671,6 @@ flags = 0
 [[language]]
 id = 8
 path = "French\\"
-file = "_FRE.txt"
 title = "French"
 font_first = "Trebuchet MS"
 font_second = "Trebuchet MS"
@@ -763,7 +754,6 @@ flags = 0
 [[language]]
 id = 9
 path = "HongKong\\"
-file = "_HOK.txt"
 title = "Hongkong"
 font_first = "SimSun"
 font_second = "SimSun"
@@ -847,7 +837,6 @@ flags = 0
 [[language]]
 id = 10
 path = "Portuguese\\"
-file = "_POR.txt"
 title = "Portuguese"
 font_first = "Verdana"
 font_second = "Verdana"
@@ -931,7 +920,6 @@ flags = 0
 [[language]]
 id = 11
 path = "Vietnam\\"
-file = "_VTN.txt"
 title = "Vietnam"
 font_first = "Verdana"
 font_second = "Verdana"
@@ -1015,7 +1003,6 @@ flags = 0
 [[language]]
 id = 12
 path = "Russian\\"
-file = "_RUS.txt"
 title = "Russian"
 font_first = "Tahoma"
 font_second = "Tahoma"
@@ -1099,7 +1086,6 @@ flags = 0
 [[language]]
 id = 13
 path = "Philippines\\"
-file = "_PHP.txt"
 title = "English"
 font_first = "Verdana"
 font_second = "Verdana"
@@ -1183,7 +1169,6 @@ flags = 0
 [[language]]
 id = 14
 path = "Indonesia\\"
-file = "_ID.txt"
 title = "English"
 font_first = "Verdana"
 font_second = "Verdana"

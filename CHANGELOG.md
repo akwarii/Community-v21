@@ -9,6 +9,10 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** `Language/` is merged into `Text/`: `Text/Languages.toml`, and per language folder `Text/<language>/ChatFilter.txt`,
+  `ForbiddenNames.txt`, `Letters.toml` (was `Language/ChatFilter_USA.txt`, `Letters_USA.toml`, ...); the `file` suffix key of
+  `Languages.toml` is gone. `Settings/` is dropped: `Combat.toml`, `GameConstants.toml`, `ClientOptionsDefault.ini` sit in
+  `Data/Resource` next to `Project.toml`.
 - **Breaking:** asset files whose name had a space at the edge of a name part (`Obj_ AzriaThicket01.o3d`, `mvr_PetOwl .dds`,
   `MapLoading_ herneos.tga`, ...) lose the space; `migrate-assets.ps1` renames them in a download and rewrites the names a
   model file stores (its own and its textures'). The `Theme/Default/BuffpetStatusBg.tga` pet window background now loads.

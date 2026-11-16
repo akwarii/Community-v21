@@ -32,14 +32,14 @@ CLangMan::~CLangMan()
 
 //---------------------------------------------------------------------------------------------
 // Load
-// param	: lpszFileName ( currently : Language/Languages.toml )
+// param	: lpszFileName ( currently : Text/Languages.toml )
 // return	: BOOL
 //---------------------------------------------------------------------------------------------
 BOOL CLangMan::Load( LPCTSTR lpszFileName )
 {
 	FLERROR_ASSERT_LOG_RETURN( lpszFileName, FALSE, _T("[Language Manager] Cannot load file.") );
 
-	// Language/Languages.toml: one [[language]] per LANG_ value, its fonts as [[language.font]]; strings are UTF-8 and are
+	// Text/Languages.toml: one [[language]] per LANG_ value, its fonts as [[language.font]]; strings are UTF-8 and are
 	// converted to the code page of the configured language (as the scanner did)
 	FLToml kToml;
 	if( kToml.Load( lpszFileName ) == false )
@@ -55,7 +55,6 @@ BOOL CLangMan::Load( LPCTSTR lpszFileName )
 
 		PLANG_DATA	pData = new LANG_DATA();
 		FLStrcpy( pData->szPath, _countof( pData->szPath ), FLTextCatalog::ToCodePage( kLang.String( "path" ) ).c_str() );
-		FLStrcpy( pData->szFileName, _countof( pData->szFileName ), FLTextCatalog::ToCodePage( kLang.String( "file" ) ).c_str() );
 		FLStrcpy( pData->szTitle, _countof( pData->szTitle ), FLTextCatalog::ToCodePage( kLang.String( "title" ) ).c_str() );
 		FLStrcpy( pData->stFont.lfCaption.szFontFirst, _countof( pData->stFont.lfCaption.szFontFirst ), FLTextCatalog::ToCodePage( kLang.String( "font_first" ) ).c_str() );
 		FLStrcpy( pData->stFont.lfCaption.szFontSecond, _countof( pData->stFont.lfCaption.szFontSecond ), FLTextCatalog::ToCodePage( kLang.String( "font_second" ) ).c_str() );

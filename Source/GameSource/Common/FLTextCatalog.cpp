@@ -148,7 +148,7 @@ namespace
 
 std::string FLTextCatalog::LanguageFolder( int nLanguage )
 {
-	// Same folder names as the paths in Language/Languages.toml. A fixed table: this runs before the language manager is loaded on some servers.
+	// Same folder names as the paths in Text/Languages.toml. A fixed table: this runs before the language manager is loaded on some servers.
 	static const char* const FOLDERS[] =
 	{
 		"Korean", "English", "Japanese", "Chinese", "Thailand", "Taiwan", "German", "Spanish",

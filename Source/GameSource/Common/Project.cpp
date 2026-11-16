@@ -551,7 +551,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	}
 	kProject.ReportUnused();
 
-	if( !LoadCombatConstants( "Settings/Combat.toml" ) )
+	if( !LoadCombatConstants( "Combat.toml" ) )
 		return FALSE;
 	LoadPropQuests();
 
@@ -570,7 +570,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 
 
-	LoadConstant( "Settings/GameConstants.toml" );
+	LoadConstant( "GameConstants.toml" );
 	LoadPropGuildQuest( "Quest/propGuildQuest.toml" );
 	LoadPropPartyQuest( "Quest/propPartyQuest.toml" );
 

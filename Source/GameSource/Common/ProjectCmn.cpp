@@ -20,14 +20,13 @@ CString GetLangFileName( int nLang, int nType )
 
 		};
 
-	CString fileName = CString( "Language/" ) + file[nType];
+	// Text/<language>/<name>.txt; a language without its own file uses the English one (same fallback as the text catalog)
+	const CString strName	= CString( "/" ) + file[nType] + ".txt";
+	CString strLanguageFile	= CString( "Text/" ) + FLTextCatalog::LanguageFolder( nLang ).c_str() + strName;
 
-	CString strLanguageFile	= fileName + CLangMan::GetInstance()->GetLangData( nLang )->szFileName;
-
-	// a language without its own file uses the English one (same fallback as the text catalog)
 	CResFile kProbe;
 	if( kProbe.Open( strLanguageFile, "rb" ) == FALSE )
-		return fileName + CLangMan::GetInstance()->GetLangData( LANG_USA )->szFileName;
+		return CString( "Text/" ) + FLTextCatalog::LanguageFolder( LANG_USA ).c_str() + strName;
 
 	kProbe.Close();
 	return strLanguageFile;
@@ -665,7 +664,7 @@ bool CProject::LoadPreFiles()
 {
 	const bool bRet = ( LoadDefines()
 						&& LoadStrings()
-						&& CLangMan::GetInstance()->Load( "Language/Languages.toml" ) );
+						&& CLangMan::GetInstance()->Load( "Text/Languages.toml" ) );
 
 	return bRet;
 }
@@ -713,7 +712,7 @@ BOOL CProject::IsInvalidName( LPCSTR szName )
 }
 
 // Characters allowed in names (player, guild, party, title) and, with __VENDOR_1106, in private shop titles:
-// Language/Letters_<LANG>.toml, keys `name` and `shop_title` (UTF-8, converted to the code page of the language).
+// Text/<language>/Letters.toml, keys `name` and `shop_title` (UTF-8, converted to the code page of the language).
 // A language without its own file uses the English one; a missing key means no rule (every character is allowed).
 #ifdef __VENDOR_1106
 BOOL	CProject::LoadAllowedLetter( BOOL bVendor )
@@ -732,9 +731,7 @@ BOOL	CProject::LoadAllowedLetter( void )
 	CString strFile;
 	for( int nLang : { g_xFlyffConfig->GetMainLanguage(), static_cast< int >( LANG_USA ) } )
 	{
-		CString strSuffix	= CLangMan::GetInstance()->GetLangData( nLang )->szFileName;		// the suffix of the language, e.g. _FRE.txt
-		strSuffix.Replace( _T( ".txt" ), _T( ".toml" ) );
-		strFile		= CString( _T( "Language/Letters" ) ) + strSuffix;
+		strFile		= CString( _T( "Text/" ) ) + FLTextCatalog::LanguageFolder( nLang ).c_str() + _T( "/Letters.toml" );
 		CResFile kProbe;
 		if( kProbe.Open( strFile, "rb" ) )
 		{

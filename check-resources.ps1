@@ -7,7 +7,7 @@
     2. Project.toml and Define/DefineList.csv (paths relative to Define/): every quoted file name must exist; every table of Text\<language>\index.csv must exist.
     3. Source\GameSource: every string literal that looks like a data file name (.txt .script .csv .strings .lua .ini)
        must exist, unless it is on the allow list below (runtime output, optional, per-language or built at run time).
-    4. Language files: for every language of Language/Languages.toml the ChatFilter / ForbiddenNames files exist.
+    4. Language files: for every language of Text/Languages.toml the ChatFilter / ForbiddenNames files exist.
 
     Exits with 1 when something is missing, so it can run in CI. Run it after moving or renaming resource files.
 #>
@@ -111,12 +111,12 @@ if ($assetMissing.Count) {
 }
 
 # 4. per-language lists
-$lang = Get-Content (Join-Path $res 'Language/Languages.toml') -Encoding UTF8 | Where-Object { $_ -match '^file\s*=' }
+$lang = Get-Content (Join-Path $res 'Text/Languages.toml') -Encoding UTF8 | Where-Object { $_ -match '^path\s*=' }
 foreach ($l in $lang) {
-    if ($l -match '"(_[A-Z]{2,3}\.txt)"') {
-        $suffix = $Matches[1]
+    if ($l -match '"(\w+)') {
+        $folder = $Matches[1]
         foreach ($base in 'ChatFilter', 'ForbiddenNames') {
-            if (-not (Exists "Language/$base$suffix")) { Write-Host "note     language list Language/$base$suffix does not exist (language unused?)" }
+            if (-not (Exists "Text/$folder/$base.txt")) { Write-Host "note     language list Text/$folder/$base.txt does not exist (the English one is used)" }
         }
     }
 }

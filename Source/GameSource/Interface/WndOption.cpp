@@ -167,7 +167,7 @@ BOOL CWndTotalOption::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 			break;
 
 		case WIDC_BUT_RESET:
-			g_Option.Load( "Settings/ClientOptionsDefault.ini" );
+			g_Option.Load( "ClientOptionsDefault.ini" );
 			UpdateDataAll( );
 			break;
 	}

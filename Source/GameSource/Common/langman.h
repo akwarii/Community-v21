@@ -95,17 +95,14 @@ typedef	struct	_LANG_DATA
 {
 	NEUZ_FONT	stFont;
 	char		szPath[MAX_PATH];		// "Korean\\"
-	char		szFileName[MAX_PATH];	// "_TWN.inc"
 	char		szTitle[32];			// worldserver
 
 	_LANG_DATA()
 	{
 		ZeroMemory( szPath,		sizeof(char) * MAX_PATH );
-		ZeroMemory( szFileName, sizeof(char) * MAX_PATH );
 		ZeroMemory( szTitle,	sizeof(char) * 32		);
 
 		szPath[0]		= '\0';
-		szFileName[0]	= '\0';
 		szTitle[0]		= '\0';
 	}
 }LANG_DATA,	*PLANG_DATA;
