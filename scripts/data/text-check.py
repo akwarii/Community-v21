@@ -73,7 +73,8 @@ def load(lang):
     return texts
 
 
-languages = sys.argv[1:] or sorted(d for d in os.listdir(root) if os.path.isdir(os.path.join(root, d)))
+# a language folder without index.csv holds only the word lists (ChatFilter/ForbiddenNames), no catalog
+languages = sys.argv[1:] or sorted(d for d in os.listdir(root) if os.path.isfile(os.path.join(root, d, 'index.csv')))
 data = {lang: load(lang) for lang in languages}
 for lang in languages:
     print('%s: %d texts' % (lang, len(data[lang])))

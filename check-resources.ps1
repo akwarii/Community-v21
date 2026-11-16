@@ -40,10 +40,10 @@ foreach ($row in (Get-Content (Join-Path $res 'Define/DefineList.csv') | Where-O
     if (-not (Exists ('Define/' + $row.file))) { Report 'Define/DefineList.csv' $row.file }
 }
 
-# 2b. text catalog: every table of Text\<language>\index.csv exists
+# 2b. text catalog: every table of Text\<language>\index.csv exists (a language folder without index.csv holds only word lists)
 foreach ($lang in Get-ChildItem (Join-Path $res 'Text') -Directory) {
     $index = Join-Path $lang.FullName 'index.csv'
-    if (-not (Test-Path $index)) { Report 'Text' "$($lang.Name)\index.csv"; continue }
+    if (-not (Test-Path $index)) { if ($lang.Name -eq 'English') { Report 'Text' 'English\index.csv' }; continue }
     foreach ($row in Import-Csv $index) {
         if (-not (Exists ("Text/$($lang.Name)/" + $row.file))) { Report "Text/$($lang.Name)/index.csv" $row.file }
     }
@@ -53,6 +53,7 @@ foreach ($lang in Get-ChildItem (Join-Path $res 'Text') -Directory) {
 $allow = @(
     'neuz.ini', 'regInfo.dat', 'resolution', 'ToolTip.ini', 'drop.txt',   # written by the client / the servers at run time
     'config.ini', 'EveSchoolAccount.txt', 'IPCut.ini', 'index.csv', 'dialog.csv',         # optional
+    '/Letters.toml',                                                     # Text/<language>/Letters.toml, folder joined at run time
     'GameGuard.strings',                                                 # GameGuard asset (GameGuard is off), in no package
     'readme.txt',                                                        # DirectX sample helper (dxutil.cpp), not a resource
     # Rainbow Race minigame descriptions: bare names joined to DIR_INFO (Window/Info/) at run time
