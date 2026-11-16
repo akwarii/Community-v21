@@ -9,6 +9,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** asset files whose name had a space at the edge of a name part (`Obj_ AzriaThicket01.o3d`, `mvr_PetOwl .dds`,
+  `MapLoading_ herneos.tga`, ...) lose the space; `migrate-assets.ps1` renames them in a download and rewrites the names a
+  model file stores (its own and its textures'). The `Theme/Default/BuffpetStatusBg.tga` pet window background now loads.
 - **Breaking:** the window layouts are `Window/Windows.csv` + `Window/Controls.csv` (one row per window / control, in order)
   instead of `Window/resdata.script`.
 - **Breaking:** the models are `Model/Models.csv` (type, index, file name, flags) and `Model/ModelMotions.csv` instead of

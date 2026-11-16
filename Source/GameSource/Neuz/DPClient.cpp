@@ -2277,7 +2277,7 @@ void CDPClient::OnReplace( CAr & ar )
 	}
 	else if( WI_INSTANCE_HERNEOS == dwWorldID || WI_INSTANCE_HERNEOS_1 == dwWorldID )
 	{
-		strPath = MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), "MapLoading_ herneos.tga" );
+		strPath = MakePath( DIR_THEME , g_xFlyffConfig->GetMainLanguage(), "MapLoading_herneos.tga" );
 	}
 	else if( WI_INSTANCE_SANPRES == dwWorldID || WI_INSTANCE_SANPRES_1 == dwWorldID )
 	{

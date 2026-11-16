@@ -59,3 +59,64 @@ foreach ($name in 'Icon', 'Item', 'Model', 'Music', 'SFX', 'Skill', 'Sound', 'Th
     if ($n) { "moved $n downloaded file(s) of $name (its tracked tables stay)"; $moved++ }
 }
 "$moved folder(s) moved into $assets"
+
+# Asset names with a space at the edge of a name part ("Obj_ AzriaThicket01.o3d", "mvr_PetOwl .dds") lose the space; the tables
+# and the code name them without it. An .o3d stores its own file name (a length byte + the name XOR 0xCD) and the names of its
+# textures (an int32 length + the name, null included): those strings are rewritten in place, padded with nulls to the same
+# length, so nothing else in the file moves. A target that already exists with other content is left alone (reported).
+$latin1 = [System.Text.Encoding]::GetEncoding(28591)
+$spaced = [ordered]@{
+    'Model\Obj_ AzriaThicket01.o3d' = 'Obj_AzriaThicket01.o3d'; 'Model\Obj_ AzriaThicket02.o3d' = 'Obj_AzriaThicket02.o3d'
+    'Model\Obj_ AzriaThicket03.o3d' = 'Obj_AzriaThicket03.o3d'; 'Model\Obj_ AzriaThicket04.o3d' = 'Obj_AzriaThicket04.o3d'
+    'Model\Texture\Obj_ AzriaThicket01.dds' = 'Obj_AzriaThicket01.dds'; 'Model\Texture\Obj_ AzriaThicket011.dds' = 'Obj_AzriaThicket011.dds'
+    'Model\Texture\Obj_ AzriaThicket012.dds' = 'Obj_AzriaThicket012.dds'; 'Model\Texture\Obj_ AzriaThicket04.dds' = 'Obj_AzriaThicket04.dds'
+    'Model\Texture\mvr_PetOwl .dds' = 'mvr_PetOwl.dds'; 'Model\Texture\Obj_MaCoPrGr07-02 .dds' = 'Obj_MaCoPrGr07-02.dds'
+    'Model\Texture\Part_mVag03Foot .dds' = 'Part_mVag03Foot.dds'; 'Theme\Default\BuffpetStatusBg .tga' = 'BuffpetStatusBg.tga'
+    'Theme\English\APP_NEWCOLOSTART .tga' = 'APP_NEWCOLOSTART.tga'; 'Theme\English\MapLoading_ herneos.tga' = 'MapLoading_herneos.tga'
+    'Theme\English\BuffpetStatusBg .tga' = 'BuffpetStatusBg.tga'; 'Theme\English\WORLD_Rartesia .dds' = 'WORLD_Rartesia.dds'
+}
+$textureRenames = @{}
+foreach ($rel in $spaced.Keys) {
+    $old = Join-Path $assets $rel
+    if (-not (Test-Path -LiteralPath $old)) { continue }
+    $new = Join-Path (Split-Path $old) $spaced[$rel]
+    if (Test-Path -LiteralPath $new) { "kept $rel : $($spaced[$rel]) exists already with other content (the game uses that one)"; continue }
+    if ($rel -like '*.o3d') {
+        # the header name
+        $b = [System.IO.File]::ReadAllBytes($old)
+        $len = $b[0]
+        $stored = -join ($b[1..$len] | ForEach-Object { [char]($_ -bxor 0xCD) })
+        $target = $spaced[$rel]
+        if ($stored -ine (Split-Path $rel -Leaf)) { throw "$rel stores the name '$stored', not its file name" }
+        if ($target.Length -gt $len) { throw "$target is longer than the stored name of $rel" }
+        for ($i = 0; $i -lt $len; $i++) { $c = if ($i -lt $target.Length) { [byte][char]$target[$i] } else { 0 }; $b[1 + $i] = $c -bxor 0xCD }
+        [System.IO.File]::WriteAllBytes($old, $b)
+    }
+    Rename-Item -LiteralPath $old -NewName $spaced[$rel]
+    "renamed $rel -> $($spaced[$rel])"
+    if ($rel -like 'Model\Texture\*') { $textureRenames[(Split-Path $rel -Leaf)] = $spaced[$rel] }
+}
+if ($textureRenames.Count) {
+    # the .o3d files that name a renamed texture
+    $n = 0
+    foreach ($f in Get-ChildItem -LiteralPath (Join-Path $assets 'Model') -Filter *.o3d -File) {
+        $b = [System.IO.File]::ReadAllBytes($f.FullName)
+        $text = $latin1.GetString($b).ToLowerInvariant()
+        $changed = $false
+        foreach ($old in $textureRenames.Keys) {
+            $needle = $old.ToLowerInvariant() + [char]0
+            $at = $text.IndexOf($needle, [System.StringComparison]::Ordinal)
+            while ($at -ge 4) {
+                $stored = [System.BitConverter]::ToInt32($b, $at - 4)
+                if ($stored -eq $needle.Length) {
+                    $target = $textureRenames[$old]
+                    for ($i = 0; $i -lt $needle.Length; $i++) { $b[$at + $i] = if ($i -lt $target.Length) { [byte][char]$target[$i] } else { 0 } }
+                    $changed = $true
+                }
+                $at = $text.IndexOf($needle, $at + 1, [System.StringComparison]::Ordinal)
+            }
+        }
+        if ($changed) { [System.IO.File]::WriteAllBytes($f.FullName, $b); $n++ }
+    }
+    "updated the texture names in $n model file(s)"
+}

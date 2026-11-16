@@ -370,7 +370,7 @@ BOOL CModelMng::LoadScript( LPCTSTR lpszFileName, LPCTSTR lpszMotionFileName )
 	// Model/Models.csv: one row per model
 	FLTable kTable;
 	if( kTable.Load( lpszFileName, { { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "OT_" }, { "group", FLColumn::STRING, FLColumn::NOT_REQUIRED },
-		{ "name", FLColumn::STRING, FLColumn::KEEP_SPACES }, { "index", FLColumn::SYMBOL }, { "model_type", FLColumn::SYMBOL, FLColumn::REQUIRED, "MODELTYPE_" },
+		{ "name", FLColumn::STRING }, { "index", FLColumn::SYMBOL }, { "model_type", FLColumn::SYMBOL, FLColumn::REQUIRED, "MODELTYPE_" },
 		{ "part", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "fly", FLColumn::INT }, { "distant", FLColumn::SYMBOL }, { "pick", FLColumn::INT },
 		{ "scale", FLColumn::FLOAT }, { "trans", FLColumn::INT }, { "shadow", FLColumn::INT }, { "texture_ex", FLColumn::SYMBOL },
 		{ "render_flag", FLColumn::INT } } ) == false )
