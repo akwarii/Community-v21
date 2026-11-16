@@ -65,7 +65,7 @@
     <ClCompile>
       <Optimization>Disabled</Optimization>
       <InlineFunctionExpansion>Default</InlineFunctionExpansion>
-      <AdditionalIncludeDirectories>..\Network\Misc\Include;..\Network;..\DirectX;..\Common;..\..\..\Data\Resource\Define;..\Interface;..\..\..\ThirdParty\directX\$(Platform)\include;..\..\LibrarySource\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\Network\Misc\Include;..\Network;..\DirectX;..\Common;..\..\..\Data\Resource\Define;..\Interface;..\..\..\ThirdParty\d3dx9\include;..\..\LibrarySource\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;NDEBUG;_WINDOWS;_USE_32BIT_TIME_T;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <StringPooling>true</StringPooling>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>
@@ -108,7 +108,7 @@
     </Midl>
     <ClCompile>
       <Optimization>Disabled</Optimization>
-      <AdditionalIncludeDirectories>..\Network\Misc\Include;..\Network;..\DirectX;..\Common;..\..\..\Data\Resource\Define;..\Interface;..\..\..\ThirdParty\directX\$(Platform)\include;..\..\LibrarySource\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>..\Network\Misc\Include;..\Network;..\DirectX;..\Common;..\..\..\Data\Resource\Define;..\Interface;..\..\..\ThirdParty\d3dx9\include;..\..\LibrarySource\;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <PreprocessorDefinitions>WIN32;_DEBUG;_WINDOWS;_USE_32BIT_TIME_T;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <MinimalRebuild>true</MinimalRebuild>
       <BasicRuntimeChecks>EnableFastChecks</BasicRuntimeChecks>

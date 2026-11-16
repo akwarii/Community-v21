@@ -1,7 +1,6 @@
 #include "StdAfx.h"
 
 #include <stdio.h>
-#include <dxerr9.h>
 #include "Object3D.h"
 #include "Material.h"
 //#include "..\DirectX\dxutil.h"
@@ -648,8 +647,8 @@ HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFF
 
 			if( FAILED(hr) )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "1 %s Object3D vertex buffer creation failed (%s) : m_nMaxVB=%d, nVertexSize=%d, dwFVF=%d, dwUsage=%d, pool=%d %08x" ),
-																		  m_szFileName, DXGetErrorString9(hr), pObject->m_nMaxVB,
+				FLERROR_LOG( PROGRAM_NAME, _T( "1 %s Object3D vertex buffer creation failed (0x%08X) : m_nMaxVB=%d, nVertexSize=%d, dwFVF=%d, dwUsage=%d, pool=%d %08x" ),
+																		  m_szFileName, static_cast<unsigned int>( hr ), pObject->m_nMaxVB,
 																		  nVertexSize, dwFVF, dwUsage, (int)pool, (int)m_pd3dDevice );
 
 				// load the mesh through the Object3D manager and get its pointer.
@@ -682,8 +681,8 @@ HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFF
 
 			if( FAILED(hr) )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "2 %s Object3D vertex buffer creation failed (%s) : m_nMaxVB=%d, nVertexSize=%d, dwFVF=%d, dwUsage=%d, pool=%d %08x" ),
-																		  m_szFileName, DXGetErrorString9(hr), pObject->m_nMaxVB,
+				FLERROR_LOG( PROGRAM_NAME, _T( "2 %s Object3D vertex buffer creation failed (0x%08X) : m_nMaxVB=%d, nVertexSize=%d, dwFVF=%d, dwUsage=%d, pool=%d %08x" ),
+																		  m_szFileName, static_cast<unsigned int>( hr ), pObject->m_nMaxVB,
 																		  nVertexSize, dwFVF, dwUsage, (int)pool, (int)m_pd3dDevice );
 
 				if( FAILED( hr = m_pd3dDevice->TestCooperativeLevel() ) )		// log an error if the device is poor.
@@ -708,8 +707,8 @@ HRESULT	CObject3D :: CreateDeviceBuffer( GMOBJECT *pObject, LPDIRECT3DVERTEXBUFF
 												D3DPOOL_MANAGED, &pObject->m_pd3d_IB, NULL );
 		if( FAILED(hr) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "%s Object3D index buffer creation failed (%s) : m_nMaxIB=%d" ),
-													m_szFileName, DXGetErrorString9(hr), pObject->m_nMaxIB );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s Object3D index buffer creation failed (0x%08X) : m_nMaxIB=%d" ),
+													m_szFileName, static_cast<unsigned int>( hr ), pObject->m_nMaxIB );
 			int *p = NULL;
 			*p = 1;
 			return E_FAIL;

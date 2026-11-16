@@ -142,7 +142,10 @@ foreach ($f in $map.files) {
 $extras = @(
     @{ From = 'Bins\ServerBins\Win32\Release\WorldDialog.dll'; To = @($program) },
     @{ From = 'ThirdParty\BugTrap\libs\BugTrap.dll';           To = @($program, $client) },
-    @{ From = 'Source\GameSource\Neuz\NeuzD.dll';               To = @($client) }
+    @{ From = 'Source\GameSource\Neuz\NeuzD.dll';               To = @($client) },
+    # D3DX9 (Neuz, WorldServer) and the HLSL compiler it loads for the .fx effects: no DirectX End-User Runtime needed
+    @{ From = 'ThirdParty\d3dx9\x86\D3DX9_43.dll';              To = @($program, $client) },
+    @{ From = 'ThirdParty\d3dx9\x86\D3DCompiler_43.dll';        To = @($program, $client) }
 )
 foreach ($e in $extras) {
     foreach ($to in $e.To) {

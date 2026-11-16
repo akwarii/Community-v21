@@ -37,6 +37,9 @@
 [Rr]eleases/
 x64/
 x86/
+# vendored per-architecture libraries, not build output
+!ThirdParty/d3dx9/x64/
+!ThirdParty/d3dx9/x86/
 bld/
 [Bb]in/
 [Oo]bj/

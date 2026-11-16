@@ -80,6 +80,10 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   fade-out between tracks. The unused FMOD backend and its `__USE_SOUND_LIB_FMOD` switch are removed.
 - A music file that cannot be opened is skipped (logged once) and the current track keeps playing; before, one missing
   file turned the music off for the whole session.
+- **Breaking:** the 39 MB DirectX SDK copy `ThirdParty/directX` is gone: d3d9, DirectSound and DirectShow come from the
+  Windows SDK, D3DX9 from Microsoft's `Microsoft.DXSDK.D3DX` package (`ThirdParty/d3dx9`, x86 and x64). `build.ps1` copies
+  `D3DX9_43.dll` and `D3DCompiler_43.dll` next to `Neuz.exe` and the servers, so the DirectX End-User Runtime is no longer
+  needed. Direct3D error logs show the HRESULT in hex instead of its name (`dxerr9` is gone).
 
 ### Server setup
 - The character PIN (second password after the character selection) is off when there is no `config.ini`; set

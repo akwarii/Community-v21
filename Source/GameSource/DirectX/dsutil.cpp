@@ -12,8 +12,11 @@
 
 #include <windows.h>
 #include <mmsystem.h>
-#include <dxerr9.h>
 #include <dsound.h>
+
+// were DirectX SDK dxerr9.h macros (a trace or a message box in debug builds); only the HRESULT is used
+#define DXTRACE_ERR( str, hr )			( hr )
+#define DXTRACE_ERR_MSGBOX( str, hr )	( hr )
 #include "dsutil.h"
 #include "dxutil.h"
 

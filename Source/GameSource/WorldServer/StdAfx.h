@@ -40,7 +40,6 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #pragma	warning( push )
 #pragma warning( disable : 4819 )
 #include <d3d9.h>
-#include <dxerr9.h>
 #include <DShow.h>
 #pragma	warning( pop )
 
@@ -97,7 +96,6 @@ class	FLSpecManager;
 
 #pragma	warning( push )
 #pragma warning( disable : 4819 )
-#include <d3dfile.h>
 #include <d3dfont.h>
 #include <d3dutil.h>
 #include <dxutil.h>

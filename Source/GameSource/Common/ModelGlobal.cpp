@@ -1,5 +1,4 @@
 #include "StdAfx.h"
-#include <dxerr9.h>
 #include "path.h"
 #include "ModelGlobal.h"
 #ifdef __CLIENT
@@ -194,7 +193,7 @@ BOOL CreateShadowMap( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBufferFormat )
 	}
 	if( FAILED( hr ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Shadow map creation error %s, %d, %d" ), DXGetErrorString9(hr), g_Option.m_nShadow, g_Option.m_nTextureQuality );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Shadow map creation error 0x%08X, %d, %d" ), static_cast<unsigned int>( hr ), g_Option.m_nShadow, g_Option.m_nTextureQuality );
 		DeleteShadowMap( pd3dDevice );
 		return FALSE;
 	}
@@ -1270,7 +1269,7 @@ HRESULT CTextureSurface::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBuf
 	}
 	if( FAILED( hr ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Create TextureSurface Error %s" ), DXGetErrorString9(hr) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Create TextureSurface Error 0x%08X" ), static_cast<unsigned int>( hr ) );
 		Destroy();
 		return E_FAIL;
 	}
@@ -1346,7 +1345,7 @@ void CTextureSurface::BeginScene( void )
 {
 	HRESULT hr = m_pRenderToSurface->BeginScene( m_pSurface, NULL );
 	if( FAILED(hr) )
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), DXGetErrorString9(hr) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "BeginScene error 0x%08X" ), static_cast<unsigned int>( hr ) );
 }
 
 void CTextureSurface::EndScene( void )
