@@ -776,6 +776,7 @@ struct MoverProp : CtrlProp
 	TCHAR	szMarkFileName[32];
 
 	int		nMadrigalGiftPoint;
+	DWORD	dwFlags;			// MPF_ flags (define.h), the flags column of Mover/propMover.csv
 
 	short   m_nEvasionHP;
 	short	m_nEvasionSec;
@@ -917,6 +918,7 @@ struct MoverProp : CtrlProp
 		nBodyState			= 0;
 		dwAddAbility		= 0;
 		bKillable			= 0;
+		dwFlags				= 0;
 
 		dwSndAtk1			= 0;
 		dwSndAtk2			= 0;

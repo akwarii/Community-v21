@@ -98,7 +98,8 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 		{ "dwSndAtk1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
 		{ "dwSndAtk2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDie1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDie2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDmg1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
 		{ "dwSndDmg2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDmg3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndIdle1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndIdle2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "comment", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "dwAreaColor", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "szMarkFileName", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "nMadrigalGiftPoint", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
+		{ "comment", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "dwAreaColor", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "szMarkFileName", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "nMadrigalGiftPoint", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "flags", FLColumn::SYMBOLS, FLColumn::NOT_REQUIRED, "MPF_" } } ) == false )
 	{
 #ifdef __CLIENT
 		MessageBox( g_Neuz.GetSafeHwnd(), "Failed to read property : Mover", "Flyff", MB_OK );
@@ -249,6 +250,10 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 		FLStrcpy( pProperty->szMarkFileName, _countof( pProperty->szMarkFileName ), kRow.String( "szMarkFileName", "=" ).c_str() );
 
 		pProperty->nMadrigalGiftPoint	= kRow.Symbol( "nMadrigalGiftPoint", NULL_ID );
+
+		pProperty->dwFlags	= 0;
+		for( int nFlag : kRow.Symbols( "flags" ) )
+			pProperty->dwFlags	|= static_cast< DWORD >( nFlag );
 
 #ifdef __S1108_BACK_END_SYSTEM
 		pProperty->m_fHitPoint_Rate = 1.0f;

@@ -70,6 +70,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   (was a copy of the same 24 numbers in the code); every hour weight must be above 0.
 - `Item/BuffGroups.csv`: the EXP amplification scroll families (a buff of a member scroll is shown and saved as its group
   scroll) and the EXP scroll buffs that share one buff icon (was three lists in the client and database server code).
+- `Mover/propMover.csv` has a last column `flags` (`MPF_FORCE_DROP`, `MPF_SHARED_EXP`, `MPF_STEAL_FREE`, `Define/define.h`): the
+  Colosseum/event monsters without a level drop penalty, the dungeon bosses that share their EXP, the event monsters anyone may
+  fight (were monster lists in the code). The Thailand-only rule for `MI_MRPUMPKIN5` stays in the code.
 
 ### Content
 - Automatic notices (`Lua/Event.lua`, off by default): the maintenance notice "Thu 8:50" never matched the clock text

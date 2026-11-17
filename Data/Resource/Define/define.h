@@ -77,6 +77,11 @@
 #define SEX_FEMALE           1
 #define SEX_SEXLESS          2
 
+// Monster flags: the flags column of Mover/propMover.csv (MoverProp::dwFlags)
+#define MPF_FORCE_DROP       0x00000001 // a player's kill has no drop penalty for the level difference (Colosseum and event monsters)
+#define MPF_SHARED_EXP       0x00000002 // the EXP of the kill goes to everyone around it (50 m) instead of the killer
+#define MPF_STEAL_FREE       0x00000004 // anyone may join the fight: no kill steal check (event monsters)
+
 // Object Type
 
 #define OT_OBJ          0 // Background object 

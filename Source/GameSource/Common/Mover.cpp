@@ -6859,8 +6859,8 @@ int CMover::IsSteal( CMover *pTarget )
 	if( g_xFlyffConfig->GetMainLanguage() == LANG_THA && pTarget->GetIndex() == OBJECT_INDEX( 199, MI_MRPUMPKIN5 ) )	// In Thailand, the monster Mr. Pumpkin is allowed to be stolen.
 		return 0;
 
-	if( pTarget->GetIndex() == OBJECT_INDEX( 196, MI_DEMIAN5 ) || pTarget->GetIndex() == OBJECT_INDEX( 197, MI_KEAKOON5 ) || pTarget->GetIndex() == OBJECT_INDEX( 198, MI_MUFFRIN5 ) )
-		return 0;		// These are event mobs, so anyone can steal
+	if( pTarget->GetProp() != NULL && ( pTarget->GetProp()->dwFlags & MPF_STEAL_FREE ) != 0 )
+		return 0;		// event monsters (Mover/propMover.csv flags), so anyone can steal
 
 	// Only players come in here.
 	//sun: 8, // __S8_PK
@@ -7090,59 +7090,8 @@ bool	CMover::IsForceItemDropMonster( CMover* pAttacker )
 	{
 // 		// mirchang_110628 Patch job so monsters killed in the Colosseum have no drop-rate reduction due to level difference..
 
-		DWORD dwIndex = GetIndex();
-
-		if( dwIndex == OBJECT_INDEX( 164, MI_CLOCKWORK1 )
-			|| dwIndex == OBJECT_INDEX( 196, MI_DEMIAN5 )
-			|| dwIndex == OBJECT_INDEX( 197, MI_KEAKOON5 )
-			|| dwIndex == OBJECT_INDEX( 198, MI_MUFFRIN5 )
-			|| dwIndex == OBJECT_INDEX( 1391, MI_COLOBANG_1 )
-			|| dwIndex == OBJECT_INDEX( 1392, MI_COLOWAGJAK_1 )
-			|| dwIndex == OBJECT_INDEX( 1393, MI_COLOREDMANTIS_1 )
-			|| dwIndex == OBJECT_INDEX( 1394, MI_COLOJACKTHEHAMMER_1 )
-			|| dwIndex == OBJECT_INDEX( 1395, MI_COLOBERKRO_1 )
-			|| dwIndex == OBJECT_INDEX( 1396, MI_COLOHOWBOW_1 )
-			|| dwIndex == OBJECT_INDEX( 1397, MI_COLOROKEPELER_1 )
-			|| dwIndex == OBJECT_INDEX( 1398, MI_COLOSTIMEWORK_1 )
-			|| dwIndex == OBJECT_INDEX( 1400, MI_COLOGRIMONG_1 )
-			|| dwIndex == OBJECT_INDEX( 1399, MI_COLOGRREUNG_1 )
-			|| dwIndex == OBJECT_INDEX( 1401, MI_COLOLUIA_1 )
-			|| dwIndex == OBJECT_INDEX( 1402, MI_COLOGONGRI_1 )
-			|| dwIndex == OBJECT_INDEX( 1403, MI_COLOKEREUN_1 )
-			|| dwIndex == OBJECT_INDEX( 1436, MI_GPOTATO02 )
-			|| dwIndex == OBJECT_INDEX( 1410, MI_COLOBIGFOOT_1 )
-			|| dwIndex == OBJECT_INDEX( 1412, MI_COLOLYCANOS_1 )
-			|| dwIndex == OBJECT_INDEX( 1411, MI_COLOLUCIFER_1 )
-			|| dwIndex == OBJECT_INDEX( 1413, MI_COLOSOULVAMPAIN_1 )
-			|| dwIndex == OBJECT_INDEX( 1415, MI_COLOTUTTLEKING_1 )
-			|| dwIndex == OBJECT_INDEX( 1414, MI_COLOSKELGENERAL_1 )
-			|| dwIndex == OBJECT_INDEX( 1420, MI_COLOSKELDEVIL_1 )
-			|| dwIndex == OBJECT_INDEX( 1416, MI_COLORYCANBARGA_1 )
-			|| dwIndex == OBJECT_INDEX( 1417, MI_COLOANGRYBEHEMOTH_1 )
-			|| dwIndex == OBJECT_INDEX( 1432, MI_GPOTATO01 )
-			|| dwIndex == OBJECT_INDEX( 1359, MI_COLOBANG )
-			|| dwIndex == OBJECT_INDEX( 1360, MI_COLOWAGJAK )
-			|| dwIndex == OBJECT_INDEX( 1361, MI_COLOREDMANTIS )
-			|| dwIndex == OBJECT_INDEX( 1362, MI_COLOJACKTHEHAMMER )
-			|| dwIndex == OBJECT_INDEX( 1363, MI_COLOBERKRO )
-			|| dwIndex == OBJECT_INDEX( 1364, MI_COLOHOWBOW )
-			|| dwIndex == OBJECT_INDEX( 1365, MI_COLOROKEPELER )
-			|| dwIndex == OBJECT_INDEX( 1366, MI_COLOSTIMEWORK )
-			|| dwIndex == OBJECT_INDEX( 1368, MI_COLOGRIMONG )
-			|| dwIndex == OBJECT_INDEX( 1367, MI_COLOGRREUNG )
-			|| dwIndex == OBJECT_INDEX( 1369, MI_COLOLUIA )
-			|| dwIndex == OBJECT_INDEX( 1370, MI_COLOGONGRI )
-			|| dwIndex == OBJECT_INDEX( 1371, MI_COLOKEREUN )
-			|| dwIndex == OBJECT_INDEX( 1378, MI_COLOBIGFOOT )
-			|| dwIndex == OBJECT_INDEX( 1380, MI_COLOLYCANOS )
-			|| dwIndex == OBJECT_INDEX( 1379, MI_COLOLUCIFER )
-			|| dwIndex == OBJECT_INDEX( 1381, MI_COLOSOULVAMPAIN )
-			|| dwIndex == OBJECT_INDEX( 1383, MI_COLOTUTTLEKING )
-			|| dwIndex == OBJECT_INDEX( 1382, MI_COLOSKELGENERAL )
-			|| dwIndex == OBJECT_INDEX( 1388, MI_COLOSKELDEVIL )
-			|| dwIndex == OBJECT_INDEX( 1384, MI_COLORYCANBARGA )
-			|| dwIndex == OBJECT_INDEX( 1385, MI_COLOANGRYBEHEMOTH )
-			)
+		const MoverProp* pProp = GetProp();
+		if( pProp != NULL && ( pProp->dwFlags & MPF_FORCE_DROP ) != 0 )	// Mover/propMover.csv flags
 		{
 			return true;
 		}

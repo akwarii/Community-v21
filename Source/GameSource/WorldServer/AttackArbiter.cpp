@@ -809,7 +809,7 @@ void CAttackArbiter::OnDied()
 		return;
 	}
 
-	if( m_pDefender->m_dwIndex == OBJECT_INDEX( 164, MI_CLOCKWORK1 ) || m_pDefender->m_dwIndex == OBJECT_INDEX( 165, MI_BIGMUSCLE ) || m_pDefender->m_dwIndex == OBJECT_INDEX( 166, MI_KRRR ) )
+	if( m_pDefender->GetProp() != NULL && ( m_pDefender->GetProp()->dwFlags & MPF_SHARED_EXP ) != 0 )	// Mover/propMover.csv flags
 		m_pDefender->SubAroundExp( m_pAttacker, 50.0f );		// EXP is shared among everyone within a 50 meter radius.
 	else
 		m_pAttacker->SubExperience( m_pDefender );		// EXP handling for m_pAttacker after killing m_pDefender.
