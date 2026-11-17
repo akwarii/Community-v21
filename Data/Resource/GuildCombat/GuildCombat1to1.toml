@@ -1,0 +1,40 @@
+# 1:1 guild combat (world and database server, CGuildCombat1to1Mng): guilds bid, each guild master lines up members,
+# then two guilds fight in an arena one member against one member.
+#
+# min_join_penya: the lowest bid; min_guild_level: guild level to bid; min_join_guilds, max_join_guilds: guilds per combat
+# min_join_players, max_join_players: members a guild lines up (a server built without __MAINSERVER allows 1)
+# min_join_player_level: level of a member who takes part; player_life: lives of a member in a fight
+# cancel_return_rate: percent of the bid paid back when a guild cancels; fail_return_rate: when its bid fails
+# reward_item: the II_ item a winner gets (win_chips of them)
+# the durations, in seconds: member_lineup (the guild masters line up their members), entrance_wait (before the
+#   fights start), war_wait (before each fight), war (a fight), war_close_wait (after the last fight of an arena)
+# [[open]]: when the combat opens (the database server checks once a minute: the minute must match). Several may be
+#   listed, in week order from Sunday: the time shown to the players is the first one later this week.
+
+min_join_penya = 110000000
+min_guild_level = 20
+min_join_guilds = 2
+max_join_guilds = 8
+min_join_players = 6
+max_join_players = 11
+min_join_player_level = 30
+player_life = 1
+
+cancel_return_rate = 80
+fail_return_rate = 98
+
+reward_item = "II_CHP_RED"
+
+member_lineup_seconds = 3600
+
+# never set by the old script (Lua/GuildCombat1TO1.lua), so they were 0: no waits, a fight ends at once (a draw), and the
+# winner message says 0 chips (1 is given). Kept at the values the game used.
+win_chips = 0
+entrance_wait_seconds = 0
+war_wait_seconds = 0
+war_seconds = 0
+war_close_wait_seconds = 0
+
+[[open]]
+day = "SAT"
+time = 17:00:00

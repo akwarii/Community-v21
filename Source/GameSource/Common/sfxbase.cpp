@@ -1,6 +1,7 @@
 #include "StdAfx.h"
 #include "Model.h"
 #include "sfxbase.h"
+#include "LuaBase.h"		// the Lua sfx scripts
 #include "..\Common\ParticleMng.h"
 
 

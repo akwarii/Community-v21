@@ -4,6 +4,7 @@
 
 #include "StdAfx.h"
 #include "GuildCombat1to1.h"
+#include "FLToml.h"
 
 //////////////////////////////////////////////////////////////////////
 // Construction/Destruction
@@ -235,7 +236,7 @@ BOOL	CGuildCombat1to1::IsPossibleUser( FLWSUser* pUser )
 // Number of chips rewarded on victory (via Lua script)
 int		CGuildCombat1to1::GetChipNum()
 {
-	return (int)g_GuildCombat1to1Mng.m_Lua.GetGlobalNumber( "WinChipNum" );
+	return g_GuildCombat1to1Mng.m_nWinChipNum;
 }
 
 // Give chips to the winner and output message (loser only gets the message)
@@ -311,7 +312,7 @@ void	CGuildCombat1to1::GuildCombat1to1CloseWait()
 {
 	ClearTime();
 	m_nState = GC1TO1WAR_CLOSEWAIT;
-	m_nWaitTime = (int)( g_GuildCombat1to1Mng.m_Lua.GetGlobalNumber( "WarCloseWaitTime" ) );
+	m_nWaitTime = g_GuildCombat1to1Mng.m_nWarCloseWaitTime;
 	m_dwTime = GetTickCount();
 	SendNowStateAllPlayer();
 
@@ -408,7 +409,7 @@ void	CGuildCombat1to1::GuildCombat1to1WarWait()
 	if( IsPossibleUser( pUser0 ) && IsPossibleUser( pUser1 ) )
 	{
 		m_nState = GC1TO1WAR_WAIT;
-		m_nWaitTime = (int)g_GuildCombat1to1Mng.m_Lua.GetGlobalNumber( "WarWaitTime" );
+		m_nWaitTime = g_GuildCombat1to1Mng.m_nWarWaitTime;
 		m_dwTime	= GetTickCount();
 		SendNowStateAllPlayer();
 	}
@@ -436,7 +437,7 @@ void	CGuildCombat1to1::GuildCombat1to1War()
 		SetTeleportToWarStage( pUser1 );	// Teleport to the arena
 
 		m_nState = GC1TO1WAR_WAR;
-		m_nWaitTime = (int)g_GuildCombat1to1Mng.m_Lua.GetGlobalNumber( "WarTime" );
+		m_nWaitTime = g_GuildCombat1to1Mng.m_nWarTime;
 		m_dwTime = GetTickCount();
 		SendNowStateAllPlayer();
 		SendWarResultAllPlayer();	// Notify combat start
@@ -671,6 +672,7 @@ CGuildCombat1to1Mng::CGuildCombat1to1Mng()
 	m_nCombatId = 0;
 #endif // __DBSERVER
 #if defined(__WORLDSERVER) || defined(__DBSERVER)
+	m_nMemberLineUpTime = m_nEntranceWaitTime = m_nWarWaitTime = m_nWarTime = m_nWarCloseWaitTime = m_nWinChipNum = 0;
 	m_nGuildLevel = 0;
 	m_nPlayerLife = 0;
 	m_nMaxJoinGuild = 0;
@@ -758,31 +760,28 @@ void	CGuildCombat1to1Mng::ClearTime()
 // Check guild combat open time
 int		CGuildCombat1to1Mng::CheckOpenTIme()
 {
-	int nReturnValue = 0;
-	if( m_Lua.GetLuaFunction( "CheckOpenTime" ) )
+	const time_t tNow = time( NULL );
+	for( const FLWeeklyTime& kOpen : m_vecOpenTimes )
 	{
-		m_Lua.CallLuaFunction( 0, 1 );
-
-		nReturnValue = (int)( m_Lua.ToNumber( -1 ) );
+		if( kOpen.IsNowMinute( tNow ) )
+			return 1;
 	}
-	m_Lua.Pop(0);
-
-	return nReturnValue;
+	return 0;
 }
 #endif // __DBSERVER
 
 #include "defineItem.h"
 #if defined(__WORLDSERVER) || defined(__DBSERVER)
-// Script loading (world, database)
+// Settings of the 1:1 guild combat (world, database): GuildCombat/GuildCombat1to1.toml.
+// A file that does not load is logged and asserts, and the defaults below are used (as with the old script).
 BOOL CGuildCombat1to1Mng::LoadScript()
 {
-	const TCHAR szFileName[]	= _T( "Lua/GuildCombat1TO1.lua" );
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
+	const char szFile[]	= "GuildCombat/GuildCombat1to1.toml";
 
-	if (m_Lua.RunScript(szFullPath) != 0)
+	FLToml kToml;
+	if( kToml.Load( szFile ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s), Defaults loaded.]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s), Defaults loaded.]" ), szFile );
 		FLASSERT(0);
 
 		// force defaults
@@ -803,20 +802,51 @@ BOOL CGuildCombat1to1Mng::LoadScript()
 	}
 	else
 	{
-		m_nJoinPenya = (int)m_Lua.GetGlobalNumber( "MinJoinPenya" );
-		m_nGuildLevel = (int)m_Lua.GetGlobalNumber( "MinGuildLevel" );
-		m_nMinJoinGuild = (int)m_Lua.GetGlobalNumber( "MinJoinGuild" );
-		m_nMaxJoinGuild = (int)m_Lua.GetGlobalNumber( "MaxJoinGuild" );
-		m_nMinJoinPlayer = (int)m_Lua.GetGlobalNumber( "MinJoinPlayer" );
+		const char* const aszNeed[] = { "min_join_penya", "min_guild_level", "min_join_guilds", "max_join_guilds", "min_join_players", "max_join_players",
+			"min_join_player_level", "player_life", "cancel_return_rate", "fail_return_rate", "reward_item", "member_lineup_seconds" };
+		for( const char* szKey : aszNeed )
+			kToml.Need( szKey );
+
+		m_nJoinPenya = kToml.Int( "min_join_penya" );
+		m_nGuildLevel = kToml.Int( "min_guild_level" );
+		m_nMinJoinGuild = kToml.Int( "min_join_guilds" );
+		m_nMaxJoinGuild = kToml.Int( "max_join_guilds" );
+		m_nMinJoinPlayer = kToml.Int( "min_join_players" );
 #ifndef __MAINSERVER
 		m_nMinJoinPlayer = 1;
 #endif
-		m_nMaxJoinPlayer = (int)m_Lua.GetGlobalNumber( "MaxJoinPlayer" );
-		m_nMinJoinPlayerLevel = (int)m_Lua.GetGlobalNumber( "MinJoinPlayerLevel" );
-		m_nCancelReturnRate = (int)m_Lua.GetGlobalNumber( "CancelReturnRate" );
-		m_nFailReturnRate = (int)m_Lua.GetGlobalNumber( "FailReturnRate" );
-		m_nPlayerLife = (int)m_Lua.GetGlobalNumber( "PlayerLife" );
-		const DWORD dwRewardItemID = static_cast<DWORD>(CScript::GetDefineNum(m_Lua.GetGlobalString("REWARD_ITEM")));
+		m_nMaxJoinPlayer = kToml.Int( "max_join_players" );
+		m_nMinJoinPlayerLevel = kToml.Int( "min_join_player_level" );
+		m_nCancelReturnRate = kToml.Int( "cancel_return_rate" );
+		m_nFailReturnRate = kToml.Int( "fail_return_rate" );
+		m_nPlayerLife = kToml.Int( "player_life" );
+
+		m_nMemberLineUpTime		= kToml.Int( "member_lineup_seconds" ) * 1000;
+		m_nEntranceWaitTime		= kToml.Int( "entrance_wait_seconds" ) * 1000;
+		m_nWarWaitTime			= kToml.Int( "war_wait_seconds" ) * 1000;
+		m_nWarTime				= kToml.Int( "war_seconds" ) * 1000;
+		m_nWarCloseWaitTime		= kToml.Int( "war_close_wait_seconds" ) * 1000;
+		m_nWinChipNum			= kToml.Int( "win_chips" );
+
+		const DWORD dwRewardItemID = static_cast<DWORD>( kToml.Symbol( "reward_item", static_cast<int>( NULL_ID ), "II_" ) );
+
+		bool bOk = true;
+		m_vecOpenTimes.clear();
+		for( const FLTomlTable& kOpen : kToml.Tables( "open" ) )
+		{
+			FLWeeklyTime kTime;
+			if( kTime.Read( kOpen, szFile ) )
+				m_vecOpenTimes.push_back( kTime );
+			else
+				bOk = false;
+		}
+		kToml.ReportUnused();
+		if( kToml.Ok() == false || bOk == false )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ BAD VALUES IN %s ]" ), szFile );
+			FLASSERT(0);
+		}
+
 		const T_ITEM_SPEC* pItemSpec = g_xSpecManager->GetSpecItem(dwRewardItemID);
 		if (pItemSpec == nullptr)
 		{
@@ -827,6 +857,12 @@ BOOL CGuildCombat1to1Mng::LoadScript()
 	}
 	return true;
 }
+
+int CGuildCombat1to1Mng::GetSecondsToOpen( time_t tNow ) const
+{
+	return FLWeeklySchedule::SecondsUntil( m_vecOpenTimes, tNow );
+}
+
 #endif // __WORLDSERVER || __DBSERVER
 
 #ifdef __WORLDSERVER
@@ -1076,7 +1112,7 @@ void	CGuildCombat1to1Mng::GuildCombat1to1Open( BOOL bGMText )
 
 	// Set participant composition time
 	m_nState = GC1TO1_OPEN;
-	m_nWaitTime = (int)m_Lua.GetGlobalNumber( "MemberLineUpTime" );
+	m_nWaitTime = m_nMemberLineUpTime;
 	m_dwTime = GetTickCount();
 
 	// Remove guilds that did not make the bid ranking
@@ -1250,13 +1286,7 @@ void	CGuildCombat1to1Mng::SendTenderGuildView( FLWSUser* pUser )
 		nTenderRanking = nIndex+1;
 	}
 
-	time_t t = 0;
-	if( m_Lua.GetLuaFunction( "GetRemainNextTime" ) )	// Get the time remaining until open (Lua)
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		t = (time_t)( m_Lua.ToNumber( -1 ) );
-	}
-	m_Lua.Pop(0);
+	const time_t t = static_cast<time_t>( GetSecondsToOpen( time( NULL ) ) );	// the time remaining until open
 
 	pUser->AddGC1to1TenderGuildView( nTenderPenya, nTenderRanking, t, m_vecTenderGuild );
 }
@@ -1610,7 +1640,7 @@ void	CGuildCombat1to1Mng::SetMemberLineUp( FLWSUser* pUser, std::vector<u_long>&
 void	CGuildCombat1to1Mng::GuildCombat1to1EntranceWait()
 {
 	m_nState = GC1TO1_ENTRANCE;
-	m_nWaitTime = (int)m_Lua.GetGlobalNumber( "EntranceWaitTime" );
+	m_nWaitTime = m_nEntranceWaitTime;
 	m_dwTime = GetTickCount();
 
 	for( int i=0; i<(int)( m_vecTenderGuild.size() ); i++ )

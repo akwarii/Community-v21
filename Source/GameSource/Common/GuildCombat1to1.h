@@ -11,7 +11,7 @@
 
 //sun: 11, 1:1 guild combat
 
-#include "LuaBase.h"
+#include "FLWeeklySchedule.h"
 
 //////////////////////////////////////////////////////////////////////
 //// CGuildCombat1To1Mng /////////////////////////////////////////////
@@ -51,8 +51,16 @@ public:
 
 	void	ClearTime();
 #if defined(__WORLDSERVER) || defined(__DBSERVER)
-	CLuaBase	m_Lua;
 	BOOL	LoadScript();
+	int		GetSecondsToOpen( time_t tNow ) const;	// seconds until the next opening (the old GetRemainNextTime)
+
+	std::vector<FLWeeklyTime>	m_vecOpenTimes;	// when the combat opens (GuildCombat/GuildCombat1to1.toml [[open]], in list order)
+	int	m_nMemberLineUpTime;		// durations in milliseconds: the guild masters line up their members
+	int	m_nEntranceWaitTime;		// before the fights start
+	int	m_nWarWaitTime;			// before each fight
+	int	m_nWarTime;				// a fight
+	int	m_nWarCloseWaitTime;		// after the last fight of an arena
+	int	m_nWinChipNum;			// reward items a winner gets
 
 	int	m_nGuildLevel;			// Minimum bidding guild level
 	int	m_nPlayerLife;			// Guild member life count
