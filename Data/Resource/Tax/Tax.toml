@@ -1,0 +1,33 @@
+# Taxes of the continents and of the lord (database server, CTax). Rates are percents.
+#
+# min_rate, max_rate: the sales and purchase tax rate the occupying guild may set; min_rate also applies when it sets none
+# secret_room_rate, lord_rate: the share of the sales and purchase tax paid to the guild that occupies the continent
+#   (through the secret room war) and to the lord
+# admission_secret_room_rate, admission_lord_rate: the share of the entrance fees paid to them
+# db_save_count: the collected tax is saved to the database every N taxes (at least 1)
+# occupation_shop_items: II_ items only the members of the occupying guild may buy
+# [pay]: when the collected tax is mailed (day = "ANY": every day). Checked once a minute: the minute must match;
+#   a payout missed while the server was down is made with the next one.
+# [rate_change]: when the next tax rates and the newly elected lord take over (weekly; checked once a minute). A change
+#   missed while the server was down is made at the first check after that time.
+
+min_rate = 5
+max_rate = 20
+
+secret_room_rate = 45
+lord_rate = 45
+
+admission_secret_room_rate = 45
+admission_lord_rate = 45
+
+db_save_count = 10
+
+occupation_shop_items = ["II_CHP_RED"]
+
+[pay]
+day = "ANY"
+time = 00:00:00
+
+[rate_change]
+day = "MON"
+time = 00:00:00

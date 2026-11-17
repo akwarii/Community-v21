@@ -1,5 +1,6 @@
 #include "StdAfx.h"
 #include "Tax.h"
+#include "FLToml.h"
 
 //sun: 12, Tax
 
@@ -173,40 +174,77 @@ bool CTax::IsApplyTaxRate( CMover* pMover, FLItemElem* pItemElem )
 #endif // !__DBSERVER
 
 #ifdef __DBSERVER
+// The tax settings (Tax/Tax.toml). A file that does not load or a bad value is logged and asserts, as the old script did.
 void CTax::LoadScript()
 {
-	const TCHAR szFileName[]	= _T( "Lua/Tax.lua" );
+	const char szFile[]	= "Tax/Tax.toml";
 
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( m_Lua.RunScript( szFullPath ) != 0 )
+	FLToml kToml;
+	bool bOk = kToml.Load( szFile );
+	if( bOk )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		const char* const aszNeed[] = { "min_rate", "max_rate", "secret_room_rate", "lord_rate", "admission_secret_room_rate", "admission_lord_rate",
+			"db_save_count", "pay", "rate_change" };
+		for( const char* szKey : aszNeed )
+			kToml.Need( szKey );
+
+		m_nMinTaxRate				= kToml.Int( "min_rate" );
+		m_nMaxTaxRate				= kToml.Int( "max_rate" );
+		m_nTaxSecretRoomRate		= kToml.Int( "secret_room_rate" );
+		m_nTaxLordRate				= kToml.Int( "lord_rate" );
+		m_nAdmissionSecretRoomRate	= kToml.Int( "admission_secret_room_rate" );
+		m_nAdmissionLordRate		= kToml.Int( "admission_lord_rate" );
+		m_nDBSaveCount				= kToml.Int( "db_save_count", 1 );
+		if( m_nDBSaveCount < 1 )
+			m_nDBSaveCount = 1;
+
+		for( int nItem : kToml.Symbols( "occupation_shop_items", "II_" ) )
+			m_vecdwOccupationShopItem.push_back( static_cast<DWORD>( nItem ) );
+
+		if( kToml.Has( "pay" ) )
+			bOk = m_kPayTime.Read( kToml.Table( "pay" ), szFile, true ) && bOk;
+		if( kToml.Has( "rate_change" ) )
+			bOk = m_kChangeTime.Read( kToml.Table( "rate_change" ), szFile ) && bOk;
+
+		kToml.ReportUnused();
+		bOk = kToml.Ok() && bOk;
+	}
+	if( bOk == false )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD THE TAX SETTINGS. FILE_NAME:(%s) ]" ), szFile );
 		FLASSERT(0);
 	}
 
-	m_nMinTaxRate =					static_cast<int>( m_Lua.GetGlobalNumber( "MinTaxRate" ) );
-	m_nMaxTaxRate =					static_cast<int>( m_Lua.GetGlobalNumber( "MaxTaxRate" ) );
-	m_nTaxSecretRoomRate =			static_cast<int>( m_Lua.GetGlobalNumber( "TaxSecretRoomRate" ) );
-	m_nTaxLordRate =				static_cast<int>( m_Lua.GetGlobalNumber( "TaxLordRate" ) );
-	m_nAdmissionSecretRoomRate =	static_cast<int>( m_Lua.GetGlobalNumber( "AdmissionSecretRoomRate" ) );
-	m_nAdmissionLordRate =			static_cast<int>( m_Lua.GetGlobalNumber( "AdmissionLordRate" ) );
-	m_nDBSaveCount =				static_cast<int>( m_Lua.GetGlobalNumber( "DBSaveCount" ) );
-	if( m_nDBSaveCount < 1 )
-		m_nDBSaveCount = 1;
-// #ifndef __MAINSERVER
-// #endif // __MAINSERVER
-	//m_Lua.GetGlobalString("tOccupationShopItem")
-	m_Lua.GetGloabal( "tOccupationShopItem" );
-	m_Lua.PushNil();
-	while( m_Lua.TableLoop( -2 ) )
-	{
-		m_vecdwOccupationShopItem.push_back( CScript::GetDefineNum( m_Lua.ToString( -1 ) ) );
-		m_Lua.Pop( 1 );
-	}
-
 	LoadTaxInfo( DPID_ALLPLAYERS );
+}
+
+std::string CTax::DateText( time_t t )
+{
+	tm kTime = {};
+	localtime_s( &kTime, &t );
+	char szDate[ 32 ] = { 0, };
+	strftime( szDate, _countof( szDate ), "%Y%m%d%H%M", &kTime );
+	return szDate;
+}
+
+// Is it time to apply the next tax rates? At the change time itself, or once the first change time on a day after the
+// last change (strChangedDate) has passed (a change missed while the server was down). Same answers as the old
+// Lua/Func/TaxFunc.lua CheckChangeTime. A date that is not one (not loaded yet) only lets the change time itself through
+// (the old script stopped the server).
+bool CTax::IsChangeTime( const std::string& strChangedDate, time_t tNow, std::string& rstrNowDate ) const
+{
+	rstrNowDate = DateText( tNow );
+	if( m_kChangeTime.IsNowMinute( tNow ) )
+		return true;
+
+	int nYear = 0, nMonth = 0, nDay = 0;
+	if( strChangedDate.size() < 8 || sscanf_s( strChangedDate.substr( 0, 8 ).c_str(), "%4d%2d%2d", &nYear, &nMonth, &nDay ) != 3 )
+		return false;
+	const time_t tNext = m_kChangeTime.NextAfterDate( nYear, nMonth, nDay );
+	if( tNext == static_cast<time_t>( -1 ) )
+		return false;
+
+	return _atoi64( rstrNowDate.c_str() ) >= _atoi64( DateText( tNext ).c_str() );
 }
 
 void CTax::CheckChangeTime( BOOL bPay, BOOL bGameMaster )
@@ -220,25 +258,20 @@ void CTax::CheckChangeTime( BOOL bPay, BOOL bGameMaster )
 	if( pElection->GetState() == IElection::eVote ) // In voting state
 		return;	// The lord has not been elected yet, so check again at the next TimeOut.
 
-	if( m_Lua.GetLuaFunction( "CheckChangeTime" ) )
+	std::string strNowDate;
+	if( IsChangeTime( m_strChangedDate, time( NULL ), strNowDate ) || bGameMaster )		// If it is time for the tax rate to change...
 	{
-		m_Lua.PushString( m_strChangedDate.c_str() );
-		m_Lua.CallLuaFunction( 1, 2 );
-		if( m_Lua.ToBool( -2 ) || bGameMaster )		// If it is time for the tax rate to change...
-		{
-			// If payment was not made due to a reason such as a server crash, pay out first.
-			if( !bPay )
-				m_taxDBController.PostRequest( QUERY_TAX_PAY, 0, 0, 0 );
+		// If payment was not made due to a reason such as a server crash, pay out first.
+		if( !bPay )
+			m_taxDBController.PostRequest( QUERY_TAX_PAY, 0, 0, 0 );
 
-			// Set the current or newly elected lord.
-			m_taxDBController.PostRequest( QUERY_TAX_SETNEXT_LORD, 0, 0, CTLord::Instance()->Get() );
+		// Set the current or newly elected lord.
+		m_taxDBController.PostRequest( QUERY_TAX_SETNEXT_LORD, 0, 0, CTLord::Instance()->Get() );
 
-			// Set the change time to the current time and apply the changed tax rate.
-			m_strChangedDate = m_Lua.ToString( -1 );
-			m_taxDBController.PostRequest( QUERY_TAX_CHANGENEXT, 0, 0, 0 );
-		}
+		// Set the change time to the current time and apply the changed tax rate.
+		m_strChangedDate = strNowDate;
+		m_taxDBController.PostRequest( QUERY_TAX_CHANGENEXT, 0, 0, 0 );
 	}
-	m_Lua.Pop(0);
 }
 
 void CTax::SetChangeNextTax()	// Apply the tax rate to be changed
@@ -312,16 +345,11 @@ BOOL CTax::CheckPayTime()	// Send the day's tax income by mail.
 	//					If the payout was missed because the time passed, check again the next day and pay it together.
 	//					If it is time to change to the next tax rate, refer to bPay and if FALSE, pay out before the change.
 	BOOL bPay = FALSE;
-	if( m_Lua.GetLuaFunction( "CheckPayTime" ) )
+	if( m_kPayTime.IsNowMinute( time( NULL ) ) )
 	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		if( m_Lua.ToBool( -1 ) )
-		{
-			bPay = TRUE;
-			m_taxDBController.PostRequest( QUERY_TAX_PAY, 0, 0, 0 );
-		}
+		bPay = TRUE;
+		m_taxDBController.PostRequest( QUERY_TAX_PAY, 0, 0, 0 );
 	}
-	m_Lua.Pop(0);
 
 	return bPay;
 }
@@ -786,12 +814,7 @@ void CTaxDBController::LoadTaxInfo()
 	if( m_nTimes <= 0 ) // If nothing is saved in the DB
 	{
 		// Get the current time.
-		if( tax->m_Lua.GetLuaFunction( "GetNowDate" ) )
-		{
-			tax->m_Lua.CallLuaFunction( 0, 1 );
-			tax->m_strChangedDate = tax->m_Lua.ToString( -1 );
-		}
-		tax->m_Lua.Pop(0);
+		tax->m_strChangedDate = CTax::DateText( time( NULL ) );
 
 		InsertToDB();	// Insert a dummy value (initial value).
 		return;

@@ -9,6 +9,7 @@
 
 #ifdef __DBSERVER
 #include "../DatabaseServer/dbcontroller.h"
+#include "FLWeeklySchedule.h"
 
 enum {	QUERY_TAX_LOAD,
 		QUERY_TAX_PAY,
@@ -115,6 +116,8 @@ public:
 	void LoadScript();
 	BOOL CheckPayTime();		// Check tax income payout time
 	void CheckChangeTime( BOOL bPay, BOOL bGameMaster = FALSE );		// Check next tax rate change time
+	bool IsChangeTime( const std::string& strChangedDate, time_t tNow, std::string& rstrNowDate ) const;	// rstrNowDate: tNow as the database stores it
+	static std::string DateText( time_t t );	// "%Y%m%d%H%M" of the local time, the change date format of the database
 	void SetChangeNextTax();	// Change to next tax rate
 	float GetEarningRate( BYTE nCont, BYTE nTaxKind ); // Profit rate
 	void LoadTaxInfo( DWORD dpId );
@@ -127,7 +130,8 @@ public:
 	int m_nAdmissionLordRate;		// Lord entrance fee profit rate
 	int m_nDBSaveCount;				// Frequency of saving to DB (number of entries)
 
-	CLuaBase m_Lua;
+	FLWeeklyTime m_kPayTime;		// when the collected tax is mailed (Tax/Tax.toml [pay])
+	FLWeeklyTime m_kChangeTime;		// when the next tax rates apply (Tax/Tax.toml [rate_change])
 	CTaxDBController m_taxDBController;
 	std::string	m_strChangedDate;		// Time the tax rate was last changed
 #endif // __DBSERVER
