@@ -1,0 +1,77 @@
+# Scheduled events: rates, drops, gifts and spawns that run between dates. Read by the database server (it switches the
+# events on and off by their times and tells the world servers) and the world servers (what an event does).
+# Reload while running: GM command `/lua event` (both servers re-read this file, Event/Notices.toml and the hour weights);
+# every event then starts switched off and is switched on again within a minute if it runs.
+# (Was Lua/Event.lua; the automatic notices of that file are Event/Notices.toml. Not the generic events: Event/Events.toml.)
+#
+# vietnam_play_time_limit   Vietnam only (database server): count the daily play time of the accounts (default false)
+#
+# One [[event]] per event; the events are numbered from 1 in this order (/eventlist, /eventinfo <number>).
+#   title                 shown to the players when the event starts and ends
+#   time                  the time windows: [ { start_date, start_time, end_date, end_time } ] (local time, the seconds must be 0).
+#                         The windows are checked in order once a minute: a window that has begun switches the event on
+#                         until its end and off after it, so list them in time order.
+#   exp_factor, item_drop_rate, piece_item_drop_rate (drop rate of a monster's own items), gold_drop_factor,
+#   cheer_exp_factor, shop_buy_factor, shop_sell_factor     multipliers (default 1); running events multiply theirs
+#   weather_exp_factor, weather_title    exp multiplier and its title (the title of the first running event above 1 is shown)
+#   attack_power, defense_power          added attack / defense (running events add theirs)
+#   coupon_minutes or coupon_seconds     play time for one coupon (the first running event that has one)
+#   drop_item             items monsters drop: [ { item, per_day, max_count, min_level, max_level } ]. per_day drops a day are
+#                         shared over the hours by hour_weights of Event/DailyEventDrop.toml; a drop gives 1 ... max_count
+#                         items (random) to a monster of level min_level ... max_level, and a drop of n items skips the
+#                         next n - 1 drop times.
+#   level_up_gift         [ { level, account, item, count, bound, legend_class, job } ]: given on reaching the level.
+#                         account: "all" (default) or a part of the account name (e.g. "__bu"); legend_class: NORMAL,
+#                         MASTER, HERO or LEGEND_HERO; job: a JOB_ name (none: every job); bound: not tradable.
+#   spawn                 [ { item, per_day, bound } ] or [ { monster, per_day, aggressive } ]: spawned in the respawn
+#                         areas, per_day a day.
+#   keep_connect          [ { minutes or seconds, item, count, bound } ]: mailed for each such play time (the time of the
+#                         first running event's first entry above 0; the items of all entries).
+#   troupe_exp            [ { members, exp_factor } ]: exp multiplier for a party of at least members (at most 8; the last
+#                         matching entry wins; below 1 counts as 1).
+#   daily_keep_connect    [ { day, minutes or seconds, item, min_count, max_count, bound } ] (day SUN ... SAT): read and
+#                         checked, but no server code uses it.
+#
+# Example (switched off):
+#   [[event]]
+#   title = "EVENT TEST 01"
+#   time = [
+#     { start_date = 2007-06-08, start_time = 14:23:00, end_date = 2007-06-08, end_time = 16:11:00 },
+#     { start_date = 2007-06-09, start_time = 14:23:00, end_date = 2007-06-10, end_time = 00:00:00 },
+#   ]
+#   drop_item = [
+#     { item = "II_SYS_SYS_EVE_HAPPYMONEY01", per_day = 30000, max_count = 5, min_level = 15, max_level = 80 },
+#     { item = "II_SYS_SYS_EVE_PUMPKIN01", per_day = 2000, max_count = 3, min_level = 81, max_level = 150 },
+#   ]
+#   exp_factor = 2
+#   item_drop_rate = 2
+#   piece_item_drop_rate = 2
+#   gold_drop_factor = 2
+#   attack_power = 150
+#   defense_power = 100
+#   coupon_minutes = 120
+#   level_up_gift = [
+#     { level = 60, item = "II_SYS_SYS_SCR_BX_PET_LAWOLF7", count = 1, bound = true, legend_class = "NORMAL", job = "JOB_KNIGHT" },
+#     { level = 80, item = "II_SYS_SYS_SCR_BX_PET_LAWOLF7", count = 1, bound = true, legend_class = "MASTER", job = "JOB_KNIGHT_MASTER" },
+#     { level = 125, item = "II_SYS_SYS_SCR_BX_PET_LAWOLF7", count = 1, bound = true, legend_class = "HERO", job = "JOB_KNIGHT_HERO" },
+#     { level = 140, item = "II_SYS_SYS_SCR_BX_PET_LAWOLF7", count = 1, bound = true, legend_class = "LEGEND_HERO", job = "JOB_LORDTEMPLER_HERO" },
+#   ]
+#   cheer_exp_factor = 1.3
+#   spawn = [
+#     { item = "II_SYS_SYS_EVE_HAPPYMONEY01", per_day = 10000 },
+#     { item = "II_SYS_SYS_EVE_HAPPYMONEY01", per_day = 10000, bound = true },
+#     { monster = "MI_AIBATT1", per_day = 2000 },
+#     { monster = "MI_AIBATT4", per_day = 2000, aggressive = true },
+#   ]
+#   keep_connect = [ { minutes = 60, item = "II_SYS_SYS_SCR_BXTREASURE01", count = 1, bound = true } ]
+#   weather_exp_factor = 2
+#   weather_title = "EXP is doubled when it rains~!"
+#   shop_buy_factor = 1.5
+#   shop_sell_factor = 0.5
+#   troupe_exp = [ { members = 8, exp_factor = 1.2 } ]
+#   daily_keep_connect = [
+#     { day = "SUN", minutes = 60, item = "II_SYS_SYS_SCR_BXTREASURE01", min_count = 1, max_count = 3, bound = true },
+#     { day = "MON", minutes = 60, item = "II_SYS_SYS_SCR_BXTREASURE01", min_count = 1, max_count = 3, bound = true },
+#   ]
+
+vietnam_play_time_limit = false

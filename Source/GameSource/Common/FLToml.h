@@ -35,6 +35,7 @@ public:
 	long long Int64( const char* szKey, long long nDefault = 0 ) const;
 	unsigned int UInt( const char* szKey, unsigned int uDefault = 0 ) const;
 	float Float( const char* szKey, float fDefault = 0.0f ) const;
+	double Double( const char* szKey, double dDefault = 0.0 ) const;		// a number in full precision (Float rounds to float)
 	bool Bool( const char* szKey, bool bDefault = false ) const;
 	std::string String( const char* szKey, const char* szDefault = "" ) const;
 	std::string Text( const char* szKey ) const;			// a string that holds a text id (IDS_xxx): the text of the catalog, else the string itself

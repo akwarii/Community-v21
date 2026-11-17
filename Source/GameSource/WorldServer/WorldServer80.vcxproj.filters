@@ -534,6 +534,9 @@
     <ClCompile Include="..\Common\DefineCommon.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\Common\FLScheduledEvents.cpp">
+      <Filter>Neuz Common Files\Common Files</Filter>
+    </ClCompile>
     <ClCompile Include="..\Common\EventLua.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
@@ -1383,6 +1386,9 @@
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
     <ClInclude Include="..\Common\dialogmsg.h">
+      <Filter>Neuz Common Files\Common Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Common\FLScheduledEvents.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
     <ClInclude Include="..\Common\EventLua.h">

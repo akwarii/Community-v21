@@ -1,0 +1,58 @@
+# Automatic notices, shown to all players by the database server (only the database server of each server group reads
+# this file). Reloaded with Event/ScheduledEvents.toml (GM command `/lua event`). (Was the notice part of Lua/Event.lua.)
+#
+# enabled             false: no notice is shown
+# [[notice]]          checked in this order once a minute; at most one notice is shown a minute
+#   day, time         the first showing: day SUN ... SAT, or ANY = today, or tomorrow when the time has passed at load;
+#                     time hh:mm:00 (local time, the seconds are not used)
+#   interval_minutes  later showings come this many minutes after the previous one
+#   count             number of showings (0: never)
+#   messages          the lines of the notice
+
+enabled = false
+
+[[notice]]
+day = "THU"
+time = 08:50:00
+interval_minutes = 3
+count = 3
+messages = [
+  "Hello. This is Flyff.",
+  "Regular maintenance will begin at 9 o'clock shortly, so ",
+  "please log out in a safe place.",
+]
+
+[[notice]]
+day = "THU"
+time = 10:00:00
+interval_minutes = 120
+count = 99
+messages = [
+  "Hello. This is Flyff.",
+  "Lending or loaning items to others cannot be restored or compensated.",
+  "Please never lend your items to others.",
+]
+
+[[notice]]
+day = "ANY"
+time = 23:00:00
+interval_minutes = 1440
+count = 99
+messages = [
+  "Hello. This is Flyff.",
+  "Under the youth protection system, customers under the age of 16",
+  "are restricted from logging in from 12 PM to 6 AM, so please note this and",
+  "log out in a safe place.",
+]
+
+[[notice]]
+day = "ANY"
+time = 23:50:00
+interval_minutes = 1440
+count = 99
+messages = [
+  "Hello. This is Flyff.",
+  "Under the youth protection system, customers under the age of 16",
+  "are restricted from logging in from 12 PM to 6 AM, so please note this and",
+  "log out in a safe place.",
+]

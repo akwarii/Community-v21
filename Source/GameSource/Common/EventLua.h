@@ -1,5 +1,8 @@
 // EventLua.h: interface for the CEventLua class.
 //
+// The scheduled events (Event/ScheduledEvents.toml) and the automatic notices (Event/Notices.toml) on the database and
+// world servers. The name stays from the Lua scripts they replaced (Lua/Event.lua); FLScheduledEvents holds the data and
+// answers the questions, this class does the game side.
 //////////////////////////////////////////////////////////////////////
 
 #if !defined(AFX_EVENTLUA_H__CB7F2A4F_B0F3_47A4_BC55_55047E95D5D2__INCLUDED_)
@@ -9,7 +12,7 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
-#include "LuaBase.h"
+#include "FLScheduledEvents.h"
 
 // #ifdef __WORLDSERVER
 // #include "FLFlyffPieceDailyPayment.h"
@@ -104,7 +107,9 @@ public:
 	void			LoadScript();
 	BOOL			IsPossible() { return m_bRun; }
 	BOOL			m_bRun;
-	CLuaBase m_Lua;
+private:
+	FLScheduledEvents	m_kEvents;
+public:
 #endif // __WORLDSERVER, __DBSERVER
 
 #ifdef __WORLDSERVER

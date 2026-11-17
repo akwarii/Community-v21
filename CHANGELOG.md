@@ -9,6 +9,10 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** the scheduled events are `Event/ScheduledEvents.toml` (rates, drops, gifts, spawns, keep-connect rewards;
+  shipped without events, an example in its header) and the automatic notices `Event/Notices.toml` (was `Lua/Event.lua` +
+  `Lua/Func/EventFunc.lua`, now gone with the `Lua/` folder); the drops use `hour_weights` of `Event/DailyEventDrop.toml`.
+  `/lua event` reloads them. The servers no longer run any Lua script.
 - **Breaking:** the item upgrade chances are `Item/Upgrade/PiercingChance.csv`, `RefineChance.csv`, `AttributeRefine.csv` and
   `BarunaRefine.csv` (was `Lua/ItemUpgrade.lua`); `/ReloadConstant` reloads them on the world server.
 - **Breaking:** the party dungeons are `Dungeon/PartyDungeons.toml` + `Dungeon/PartyDungeonMonsters.csv` (was `Lua/PartyDungeon.lua`).

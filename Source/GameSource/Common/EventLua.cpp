@@ -15,6 +15,7 @@ extern	CWorldMng	g_WorldMng;
 #ifdef __DBSERVER
 #include "defineLanguage.h"
 #endif // __DBSERVER
+#include <ctime>
 //////////////////////////////////////////////////////////////////////
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
@@ -58,41 +59,15 @@ BOOL CEventLua::IsNoticeTime()
 	if( !IsPossible() )
 		return FALSE;
 
-	BOOL bIsNoticeTime = FALSE;
-	if( m_Lua.GetLuaFunction("IsNoticeTime") )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		bIsNoticeTime = static_cast<BOOL>( m_Lua.ToBool( -1 ) );
-	}
-	m_Lua.Pop(0);
-
-	return bIsNoticeTime;
+	return m_kEvents.IsNoticeTime( time( NULL ) ) ? TRUE : FALSE;
 }
 
 std::vector<std::string> CEventLua::GetNoticeMessage()
 {
-	std::vector<std::string> vecstrMessage;
-
 	if( !IsPossible() )
-		return vecstrMessage;
+		return std::vector<std::string>();
 
-	if( m_Lua.GetLuaFunction( "GetNoticeMessage" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-
-		m_Lua.PushNil();
-		while( m_Lua.TableLoop( -2 ) )
-		{
-			std::string strMessage;
-			strMessage = m_Lua.ToString( -1 );
-			vecstrMessage.push_back( strMessage );
-
-			m_Lua.Pop( 1 );
-		}
-	}
-	m_Lua.Pop( 0 );
-
-	return vecstrMessage;
+	return m_kEvents.NoticeMessages();
 }
 
 BOOL CEventLua::CheckEventState()
@@ -100,34 +75,12 @@ BOOL CEventLua::CheckEventState()
 	if( !IsPossible() )
 		return FALSE;
 
-	if( m_Lua.GetLuaFunction("GetEventState") )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		if( m_Lua.IsNil( -1 ) )
-		{
-			m_Lua.Pop(0);
-			return FALSE;
-		}
+	const std::vector< std::pair<int, int> > vecChanged = m_kEvents.UpdateStates( time( NULL ) );
+	m_mapState.clear();
+	for( size_t i = 0; i < vecChanged.size(); ++i )
+		m_mapState.insert( std::make_pair( static_cast<BYTE>( vecChanged[i].first ), static_cast<BOOL>( vecChanged[i].second ) ) );
 
-		m_mapState.clear();
-		m_Lua.PushNil();
-		while( m_Lua.TableLoop(-2) )
-		{
-			BYTE nId = (BYTE)m_Lua.GetFieldToNumber( -1, "nId" );
-			BOOL bState = (BOOL)m_Lua.GetFieldToNumber( -1, "State" );
-			m_mapState.insert(std::make_pair( nId, bState ) );
-			m_Lua.Pop( 1 );
-		}
-
-		if( m_mapState.empty() )
-		{
-			m_Lua.Pop(0);
-			return FALSE;
-		}
-	}
-	m_Lua.Pop(0);
-
-	return TRUE;
+	return m_mapState.empty() ? FALSE : TRUE;
 }
 #endif // __DBSERVER
 
@@ -146,23 +99,9 @@ std::vector<BYTE> CEventLua::GetEventList( BOOL bProxy )
 	UNREFERENCED_PARAMETER( bProxy );
 #endif // __WORLDSERVER
 
-	if( m_Lua.GetLuaFunction( "GetEventList" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		if( lua_isnil( m_Lua.GetLuaState(), -1 ) )
-		{
-			m_Lua.Pop(0);
-			return vecList;
-		}
-
-		m_Lua.PushNil();
-		while( m_Lua.TableLoop(-2) )
-		{
-			vecList.push_back( (BYTE)m_Lua.ToNumber(-1) );
-			m_Lua.Pop(1);
-		}
-	}
-	m_Lua.Pop(0);
+	const std::vector<int> vecIds = m_kEvents.ActiveEvents();
+	for( size_t i = 0; i < vecIds.size(); ++i )
+		vecList.push_back( static_cast<BYTE>( vecIds[i] ) );
 
 	return vecList;
 }
@@ -171,9 +110,13 @@ void CEventLua::LoadScript()
 {
 	m_bRun = FALSE;
 
-	const TCHAR szFileName[]	= _T( "Lua/Event.lua" );
+	BOOL bLoaded = m_kEvents.LoadEvents( "Event/ScheduledEvents.toml", "Event/DailyEventDrop.toml" ) ? TRUE : FALSE;
+#ifdef __DBSERVER
+	if( bLoaded && m_kEvents.LoadNotices( "Event/Notices.toml", time( NULL ) ) == false )
+		bLoaded = FALSE;
+#endif // __DBSERVER
 
-	if( m_Lua.RunScript( szFileName ) == 0 )
+	if( bLoaded )
 	{
 		m_bRun = TRUE;
 #ifdef __WORLDSERVER
@@ -188,12 +131,13 @@ void CEventLua::LoadScript()
 
 #ifdef __DBSERVER
 		if( g_xFlyffConfig->GetMainLanguage() == LANG_VTN )
-			m_bTimeLimit = m_Lua.GetGlobalBool( "bTimeLimit" );
+			m_bTimeLimit = m_kEvents.VietnamPlayTimeLimit() ? TRUE : FALSE;
 #endif // __DBSERVER
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFileName );
+		m_kEvents.Clear();
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD Event/ScheduledEvents.toml, Event/DailyEventDrop.toml or Event/Notices.toml: the scheduled events are off ]" ) );
 	}
 }
 #endif // __WORLDSERVER, __DBSERVER
@@ -204,15 +148,12 @@ void CEventLua::SetState( BYTE nId, BOOL bState )
 	if( !IsPossible() )
 		return;
 
-	if( m_Lua.GetLuaFunction( "SetState" ) )
+	if( m_kEvents.SetState( nId, bState ? 1 : 0 ) == false )
 	{
-		m_Lua.PushNumber( nId );
-		m_Lua.PushNumber( bState ? 1 : 0 );
-		m_Lua.CallLuaFunction( 2, 1 );
-		m_bRun = m_Lua.ToBool( -1 );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Have Not Event - ID:%d" ), nId );
+		return;
 	}
-
-	m_Lua.Pop(0);
+	FLINFO_LOG( PROGRAM_NAME, _T( "Event - ID:%d,  Title:%s,  State:%d" ), nId, GetDesc( nId ).c_str(), bState ? 1 : 0 );
 #ifdef __EVENTLUA_SPAWN
 	SetSpawnEvent( nId, bState );
 #endif // __EVENTLUA_SPAWN
@@ -220,139 +161,71 @@ void CEventLua::SetState( BYTE nId, BOOL bState )
 
 string CEventLua::GetDesc( BYTE nId )
 {
-	string strDesc;
-
-	if( !IsPossible() )
-		return strDesc;
-
-	if( m_Lua.GetLuaFunction( "GetDesc" ) )
-	{
-		m_Lua.PushNumber( nId );
-		m_Lua.CallLuaFunction( 1, 1 );
-
-		strDesc = m_Lua.ToString( -1 );
-	}
-	m_Lua.Pop( 0 );
-
-	return strDesc;
+	const FLScheduledEvents::Event* pEvent = IsPossible() ? m_kEvents.Find( nId ) : NULL;
+	return pEvent != NULL ? pEvent->title : string();
 }
 
 std::map<DWORD, int> CEventLua::GetItem( DWORD dwLevel )
 {
 	std::map<DWORD, int> mapItem;
 
-
 	if( !IsPossible() )
 		return mapItem;
 
-	DWORD dwTickCount	= GetTickCount();
-	if( m_Lua.GetLuaFunction( "GetItem" ) )
-	{
-		m_Lua.PushNumber( dwTickCount );
-		m_Lua.PushNumber( dwLevel );
-		m_Lua.CallLuaFunction( 2, 1 );
-		if( m_Lua.IsNil( -1 ) )
-		{
-			m_Lua.Pop(0);
-			return mapItem;
-		}
-
-		m_Lua.PushNil();
-		while( m_Lua.TableLoop(-2) )
-		{
-			DWORD dwItem = CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "ItemId" ) );
-			int	nNum = (int)m_Lua.GetFieldToNumber( -1, "ItemNum" );
-			mapItem.insert( make_pair( dwItem, nNum ) );
-			m_Lua.Pop(1);
-		}
-	}
-	m_Lua.Pop(0);
+	const time_t tNow = time( NULL );
+	tm kNow = {};
+	localtime_s( &kNow, &tNow );
+	const std::vector< std::pair<const FLScheduledEvents::DropItem*, int> > vecDrops
+		= m_kEvents.DropItems( static_cast<double>( GetTickCount() ), static_cast<int>( dwLevel ), kNow.tm_hour,
+			[]( int nMax ) { return static_cast<int>( xRandom( static_cast<DWORD>( nMax ) + 1 ) ); } );
+	for( size_t i = 0; i < vecDrops.size(); ++i )
+		mapItem.insert( make_pair( static_cast<DWORD>( vecDrops[i].first->itemId ), vecDrops[i].second ) );
 
 	return mapItem;
 }
 
 float CEventLua::GetExpFactor( BOOL bProxy )
 {
-	float fFactor = 1;
-
 	if( !IsPossible() )
-		return fFactor;
+		return 1.0f;
 
 	if( bProxy )
 		return m_proxy.GetExpFactor();
 
-	if( m_Lua.GetLuaFunction( "GetExpFactor" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-
-		fFactor = (float)m_Lua.ToNumber( -1 );
-	}
-	m_Lua.Pop(0);
-
-	return fFactor;
+	return static_cast<float>( m_kEvents.ExpFactor() );
 }
 
 float CEventLua::GetItemDropRate( BOOL bProxy )
 {
-	float fFactor = 1;
-
 	if( !IsPossible() )
-		return fFactor;
+		return 1.0f;
 
 	if( bProxy )
 		return m_proxy.GetItemDropRate();
 
-	if( m_Lua.GetLuaFunction( "GetItemDropRate" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-
-		fFactor = (float)m_Lua.ToNumber( -1 );
-	}
-	m_Lua.Pop(0);
-
-	return fFactor;
+	return static_cast<float>( m_kEvents.ItemDropRate() );
 }
 
 float CEventLua::GetPieceItemDropRate( BOOL bProxy )
 {
-	float fFactor = 1;
-
 	if( !IsPossible() )
-		return fFactor;
+		return 1.0f;
 
 	if( bProxy )
 		return m_proxy.GetPieceItemDropRate();
 
-	if( m_Lua.GetLuaFunction( "GetPieceItemDropRate" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-
-		fFactor = (float)m_Lua.ToNumber( -1 );
-	}
-	m_Lua.Pop(0);
-
-	return fFactor;
+	return static_cast<float>( m_kEvents.PieceItemDropRate() );
 }
 
 float CEventLua::GetGoldDropFactor( BOOL bProxy )
 {
-	float fFactor = 1;
-
 	if( !IsPossible() )
-		return fFactor;
+		return 1.0f;
 
 	if( bProxy )
 		return m_proxy.GetGoldDropFactor();
 
-	if( m_Lua.GetLuaFunction( "GetGoldDropFactor" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-
-		fFactor = (float)m_Lua.ToNumber( -1 );
-	}
-	m_Lua.Pop(0);
-
-	return fFactor;
+	return static_cast<float>( m_kEvents.GoldDropFactor() );
 }
 
 void CEventLua::GetAllEventList( FLWSUser* pUser )
@@ -360,95 +233,41 @@ void CEventLua::GetAllEventList( FLWSUser* pUser )
 	if( !IsPossible() )
 		return;
 
-	if( m_Lua.GetLuaFunction( "GetAllEventList" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		if( m_Lua.IsNil( -1 ) )
-		{
-			m_Lua.Pop(0);
-			return;
-		}
-
-		m_Lua.PushNil();
-		while( m_Lua.TableLoop(-2) )
-		{
-			int nId = (int)m_Lua.GetFieldToNumber( -1, "nId" );
-			string strTitle = m_Lua.GetFieldToString( -1, "strTitle" );
-			int nState = (int)m_Lua.GetFieldToNumber( -1, "nState" );
-
-			CString strTemp;
-			strTemp.Format("ID : %d,  Title : %s,  State : %d", nId, strTitle.c_str(), nState );
-			pUser->AddText( strTemp );
-
-			m_Lua.Pop(1);
-		}
-	}
-	m_Lua.Pop(0);
+	const std::vector<std::string> vecLines = m_kEvents.EventListText();
+	for( size_t i = 0; i < vecLines.size(); ++i )
+		pUser->AddText( vecLines[i].c_str() );
 }
+
 void CEventLua::GetEventInfo( FLWSUser* pUser, int nId )
 {
 	if( !IsPossible() )
 		return;
 
-	if( m_Lua.GetLuaFunction( "GetEventInfo" ) )
-	{
-		m_Lua.PushNumber( nId );
-		m_Lua.CallLuaFunction( 1, 1 );
-		if( m_Lua.IsNil( -1 ) )
-		{
-			m_Lua.Pop(0);
-			return;
-		}
-
-		m_Lua.PushNil();
-		while( m_Lua.TableLoop(-2) )
-		{
-			CString strTemp = m_Lua.ToString(-1);
-			pUser->AddText( strTemp );
-
-			m_Lua.Pop(1);
-		}
-	}
-	m_Lua.Pop(0);
+	const std::vector<std::string> vecLines = m_kEvents.EventInfoText( nId );
+	for( size_t i = 0; i < vecLines.size(); ++i )
+		pUser->AddText( vecLines[i].c_str() );
 }
 
 int CEventLua::GetAttackPower( BOOL bProxy )
 {
-	int nAttackPower = 0;
 	if( !IsPossible() )
-		return nAttackPower;
+		return 0;
 
 	if( bProxy )
 		return m_proxy.GetAttackPower();
 
-	if( m_Lua.GetLuaFunction( "GetAttackPower" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		nAttackPower = (int)m_Lua.ToNumber( -1 );
-	}
-	m_Lua.Pop(0);
-
-	return nAttackPower;
+	return m_kEvents.AttackPower();
 }
 
 int CEventLua::GetDefensePower( BOOL bProxy )
 {
-	int nDefensePower = 0;
-
 	if( !IsPossible() )
-		return nDefensePower;
+		return 0;
 
 	if( bProxy )
 		return m_proxy.GetDefensePower();
 
-	if( m_Lua.GetLuaFunction( "GetDefensePower" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		nDefensePower = (int)m_Lua.ToNumber( -1 );
-	}
-	m_Lua.Pop(0);
-
-	return nDefensePower;
+	return m_kEvents.DefensePower();
 }
 
 DWORD CEventLua::GetCouponEvent( BOOL bProxy )
@@ -459,14 +278,7 @@ DWORD CEventLua::GetCouponEvent( BOOL bProxy )
 	if( bProxy )
 		return m_proxy.GetCouponEvent();
 
-	DWORD dwCouponEvent	= 0;
-	if( m_Lua.GetLuaFunction( "GetCouponEvent" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		dwCouponEvent	= (DWORD)m_Lua.ToNumber( -1 );
-	}
-	m_Lua.Pop(0);
-	return dwCouponEvent;
+	return m_kEvents.CouponMs();
 }
 
 void CEventLua::SetCoupon( FLWSUser* pUser, DWORD dwTick )
@@ -498,172 +310,138 @@ void CEventLua::SetLevelUpGift( FLWSUser* pUser, int nLevel )
 	if( !IsPossible() )
 		return;
 
-	if( m_Lua.GetLuaFunction( "GetLevelUpGift" ) )
+	const std::vector<const FLScheduledEvents::Gift*> vecGifts
+		= m_kEvents.LevelUpGifts( nLevel, pUser->m_playAccount.lpszAccount, pUser->GetLegendChar(), pUser->GetJob() );
+	for( size_t i = 0; i < vecGifts.size(); ++i )
 	{
-		m_Lua.PushNumber( nLevel );
-		m_Lua.PushString( pUser->m_playAccount.lpszAccount );
-		m_Lua.PushNumber( pUser->GetLegendChar() );
-		m_Lua.PushNumber( pUser->GetJob() );
-		m_Lua.CallLuaFunction( 4, 1 );
-		if( m_Lua.IsNil( -1 ) )
+		const FLScheduledEvents::Gift& kGift = *vecGifts[i];
+		const DWORD dwItemId = kGift.itemId;
+		const int nItemNum = kGift.count;
+
+		if( !g_xSpecManager->GetSpecItem( dwItemId ) )
 		{
-			m_Lua.Pop(0);
-			return;
+			FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL. ItemId = \"%s\"" ), kGift.item.c_str() );
+			continue;
 		}
 
-		m_Lua.PushNil();
-		while( m_Lua.TableLoop(-2) )
+		FLItemElem itemElem;
+		itemElem.m_dwItemId = dwItemId;
+		itemElem.m_nItemNum	= nItemNum;
+		BYTE byFlag = static_cast<BYTE>( kGift.flag );
+		if( byFlag != FLItemElem::normal )
 		{
-			DWORD dwItemId = CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strItemId" ) );
-			int	nItemNum = (int)m_Lua.GetFieldToNumber( -1, "nItemNum" );
-
-			if( !g_xSpecManager->GetSpecItem( dwItemId ) )
-			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL. ItemId = \"%s\"" ), m_Lua.GetFieldToString( -1, "strItemId" ) );
-				m_Lua.Pop( 1 );
-				continue;
-			}
-
-			FLItemElem itemElem;
-			itemElem.m_dwItemId = dwItemId;
-			itemElem.m_nItemNum	= nItemNum;
-			BYTE byFlag = static_cast<BYTE>( m_Lua.GetFieldToNumber( -1, "byFlag" ) );
-			if( byFlag != FLItemElem::normal )
-			{
-				byFlag = FLItemElem::binds;
-			}
-			itemElem.SetFlag( byFlag );
-			itemElem.SetSerialNumber();
-
-			LogItemInfo aLogItem;
-			FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "E" );
-			FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
-			aLogItem.WorldId = pUser->GetWorld()->GetID();
-			aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
-
-
-			if( pUser->CreateItem( &itemElem ) )
-			{	// Write log
-				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "EVENT_LEVELUP_GIFT" );
-				g_DPSrvr.OnLogItem( aLogItem, &itemElem, nItemNum );
-			}
-			else
-			{	// Pay by mail
-				g_dpDBClient.SendQueryPostMail( pUser->m_idPlayer, 0, itemElem, 0, "", "" );
-				FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "EVENT_LEVELUP_GIFT_POST" );
-				g_DPSrvr.OnLogItem( aLogItem, &itemElem, nItemNum );
-			}
-
-			pUser->AddDefinedText( TID_GAME_EVENT_LEVELUP_GIFT, "\"%s\"", (LPCTSTR)( itemElem.GetName() ) );
-
-			m_Lua.Pop(1);
+			byFlag = FLItemElem::binds;
 		}
+		itemElem.SetFlag( byFlag );
+		itemElem.SetSerialNumber();
+
+		LogItemInfo aLogItem;
+		FLStrcpy( aLogItem.Action, _countof( aLogItem.Action ), "E" );
+		FLStrcpy( aLogItem.SendName, _countof( aLogItem.SendName ), pUser->GetName() );
+		aLogItem.WorldId = pUser->GetWorld()->GetID();
+		aLogItem.Gold = aLogItem.Gold2 = pUser->GetGold();
+
+
+		if( pUser->CreateItem( &itemElem ) )
+		{	// Write log
+			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "EVENT_LEVELUP_GIFT" );
+			g_DPSrvr.OnLogItem( aLogItem, &itemElem, nItemNum );
+		}
+		else
+		{	// Pay by mail
+			g_dpDBClient.SendQueryPostMail( pUser->m_idPlayer, 0, itemElem, 0, "", "" );
+			FLStrcpy( aLogItem.RecvName, _countof( aLogItem.RecvName ), "EVENT_LEVELUP_GIFT_POST" );
+			g_DPSrvr.OnLogItem( aLogItem, &itemElem, nItemNum );
+		}
+
+		pUser->AddDefinedText( TID_GAME_EVENT_LEVELUP_GIFT, "\"%s\"", (LPCTSTR)( itemElem.GetName() ) );
 	}
-	m_Lua.Pop(0);
 }
 #endif // __EVENTLUA_GIFT
 
 #ifdef __EVENTLUA_CHEEREXP
 float CEventLua::GetCheerExpFactor( BOOL bProxy )
 {
-	float fFactor = 1;
-
 	if( !IsPossible() )
-		return fFactor;
+		return 1.0f;
 
 	if( bProxy )
 		return m_proxy.GetCheerExpFactor();
 
-	if( m_Lua.GetLuaFunction( "GetCheerExpFactor" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-
-		fFactor = (float)m_Lua.ToNumber( -1 );
-	}
-	m_Lua.Pop(0);
-
-	return fFactor;
+	return static_cast<float>( m_kEvents.CheerExpFactor() );
 }
 #endif // __EVENTLUA_CHEEREXP
 
 #ifdef __EVENTLUA_SPAWN
 void CEventLua::SetSpawnEvent( BYTE nId, BOOL bState )
 {
-	if( m_Lua.GetLuaFunction( "GetSpawn" ) )
+	const FLScheduledEvents::Event* pEvent = m_kEvents.Find( nId );
+	const size_t nSize = pEvent != NULL ? pEvent->spawns.size() : 0;
+
+	if( bState && nSize > 0 )
 	{
-		m_Lua.PushNumber( nId );
-		m_Lua.CallLuaFunction( 1, 2 );
-		int nSize = static_cast<int>( m_Lua.ToNumber( -1 ) );	m_Lua.Pop( 1 );
-
-		if( bState && nSize > 0 )
+		VECSPAWNINFO vecTemp;
+		for( size_t i = 0; i < nSize; ++i )
 		{
-			VECSPAWNINFO vecTemp;
-			m_Lua.PushNil();
-			while( m_Lua.TableLoop( -2 ) )
+			const FLScheduledEvents::Spawn& kSpawn = pEvent->spawns[i];
+			int nType = kSpawn.type;
+			DWORD dwId = kSpawn.objId;
+			DWORD dwInterval = static_cast<DWORD>( kSpawn.perDay );
+
+			//////////////////////////////////////////////////////////////////////////
+			// mirchang_101012 Added setup according to type
+			BYTE byFlag = static_cast<BYTE>( kSpawn.flag );
+			if( nType == OT_ITEM )
 			{
-				int nType = static_cast<int>( m_Lua.GetFieldToNumber( -1, "nType" ) );
-				DWORD dwId = CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strId" ) );
-				DWORD dwInterval = static_cast<DWORD>( m_Lua.GetFieldToNumber( -1, "nDayNum" ) );
-
-				//////////////////////////////////////////////////////////////////////////
-				// mirchang_101012 Added setup according to type
-				BYTE byFlag = static_cast<BYTE>( m_Lua.GetFieldToNumber( -1, "byFlag" ) );
-				if( nType == OT_ITEM )
+				if( byFlag != FLItemElem::normal )
 				{
-					if( byFlag != FLItemElem::normal )
-					{
-						byFlag = FLItemElem::binds;
-					}
+					byFlag = FLItemElem::binds;
 				}
-				else if( nType == OT_MOVER )
-				{
-					if( byFlag != 0 )
-					{
-						byFlag = 1;
-					}
-				}
-				//////////////////////////////////////////////////////////////////////////
-
-				dwInterval = 86400000 / dwInterval;
-
-				//////////////////////////////////////////////////////////////////////////
-				// mirchang_101012 Added setup according to type
-				vecTemp.push_back( __SPAWNINFO( nType, dwId, dwInterval, byFlag ) );
-				//////////////////////////////////////////////////////////////////////////
-
-				if( nType == OT_MOVER )
-					m_mapMonsterId.insert( make_pair( dwId, nId ) );
-
-				m_Lua.Pop( 1 );
 			}
-
-			std::map<BYTE, VECSPAWNINFO>::iterator it = m_mapSpawnList.find( nId );
-			if( it == m_mapSpawnList.end() )
-				m_mapSpawnList.insert( make_pair( nId, vecTemp ) );
-			else
-				it->second.assign( vecTemp.begin(), vecTemp.end() );
-
-			// Remove the re-applied event from the completed list.
-			for( std::vector<BYTE>::iterator itVec=m_vecEndSpawnEvent.begin(); itVec!=m_vecEndSpawnEvent.end(); )
+			else if( nType == OT_MOVER )
 			{
-				if( (*itVec) == nId )
-					itVec = m_vecEndSpawnEvent.erase( itVec );
-				else
-					itVec++;
+				if( byFlag != 0 )
+				{
+					byFlag = 1;
+				}
 			}
+			//////////////////////////////////////////////////////////////////////////
+
+			dwInterval = 86400000 / dwInterval;
+
+			//////////////////////////////////////////////////////////////////////////
+			// mirchang_101012 Added setup according to type
+			vecTemp.push_back( __SPAWNINFO( nType, dwId, dwInterval, byFlag ) );
+			//////////////////////////////////////////////////////////////////////////
+
+			if( nType == OT_MOVER )
+				m_mapMonsterId.insert( make_pair( dwId, nId ) );
 		}
+
+		std::map<BYTE, VECSPAWNINFO>::iterator it = m_mapSpawnList.find( nId );
+		if( it == m_mapSpawnList.end() )
+			m_mapSpawnList.insert( make_pair( nId, vecTemp ) );
 		else
+			it->second.assign( vecTemp.begin(), vecTemp.end() );
+
+		// Remove the re-applied event from the completed list.
+		for( std::vector<BYTE>::iterator itVec=m_vecEndSpawnEvent.begin(); itVec!=m_vecEndSpawnEvent.end(); )
 		{
-			std::map<BYTE, VECSPAWNINFO>::iterator it = m_mapSpawnList.find( nId );
-			if( it != m_mapSpawnList.end() )
-			{
-				m_vecEndSpawnEvent.push_back( it->first );	// Add the event ID to the completed list. Needed to remove the spawned monsters.
-				m_mapSpawnList.erase( it );
-			}
+			if( (*itVec) == nId )
+				itVec = m_vecEndSpawnEvent.erase( itVec );
+			else
+				itVec++;
 		}
 	}
-
-	m_Lua.Pop(0);
+	else
+	{
+		std::map<BYTE, VECSPAWNINFO>::iterator it = m_mapSpawnList.find( nId );
+		if( it != m_mapSpawnList.end() )
+		{
+			m_vecEndSpawnEvent.push_back( it->first );	// Add the event ID to the completed list. Needed to remove the spawned monsters.
+			m_mapSpawnList.erase( it );
+		}
+	}
 }
 
 void CEventLua::EventSpawnProcess()
@@ -846,15 +624,7 @@ DWORD CEventLua::GetKeepConnectTime( BOOL bProxy )
 	if( bProxy )
 		return m_proxy.GetKeepConnectTime();
 
-	DWORD dwKeepConnect	= 0;
-	if( m_Lua.GetLuaFunction( "GetKeepConnectTime" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		dwKeepConnect	= (DWORD)m_Lua.ToNumber( -1 );
-	}
-	m_Lua.Pop(0);
-
-	return dwKeepConnect;
+	return m_kEvents.KeepConnectMs();
 }
 
 void CEventLua::GetKeepConnectItem()
@@ -862,32 +632,21 @@ void CEventLua::GetKeepConnectItem()
 	if( !IsPossible() )
 		return;
 
-	if( m_Lua.GetLuaFunction( "GetKeepConnectItem" ) )
+	m_vecKeepConnectItem.clear();
+	const std::vector<const FLScheduledEvents::KeepConnect*> vecItems = m_kEvents.KeepConnectItems();
+	for( size_t i = 0; i < vecItems.size(); ++i )
 	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		if( m_Lua.IsNil( -1 ) )
-		{
-			m_Lua.Pop(0);
-			return;
-		}
-		m_vecKeepConnectItem.clear();
-		m_Lua.PushNil();
-		while( m_Lua.TableLoop(-2) )
-		{
-			T_KEEP_CONNECT_ITEM tKeepConnectItem = { 0 };
+		T_KEEP_CONNECT_ITEM tKeepConnectItem = { 0 };
 
-			tKeepConnectItem.dwItemId	= CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strItemId" ) );
-			tKeepConnectItem.nItemNum	= (int)m_Lua.GetFieldToNumber( -1, "nItemNum" );
-			tKeepConnectItem.byFlag		= (BYTE)m_Lua.GetFieldToNumber( -1, "byFlag" );
-			if( tKeepConnectItem.byFlag != FLItemElem::normal )
-			{
-				tKeepConnectItem.byFlag = FLItemElem::binds;
-			}
-			m_vecKeepConnectItem.push_back( tKeepConnectItem );
-			m_Lua.Pop(1);
+		tKeepConnectItem.dwItemId	= vecItems[i]->itemId;
+		tKeepConnectItem.nItemNum	= vecItems[i]->count;
+		tKeepConnectItem.byFlag		= static_cast<BYTE>( vecItems[i]->flag );
+		if( tKeepConnectItem.byFlag != FLItemElem::normal )
+		{
+			tKeepConnectItem.byFlag = FLItemElem::binds;
 		}
+		m_vecKeepConnectItem.push_back( tKeepConnectItem );
 	}
-	m_Lua.Pop(0);
 }
 
 void CEventLua::KeepConnectEventProcess()
@@ -929,85 +688,43 @@ void CEventLua::KeepConnectEventProcess()
 
 float CEventLua::GetWeatherEventExpFactor( BOOL bProxy )
 {
-	float fFactor = 1.0f;
-
 	if( !IsPossible() )
-		return fFactor;
+		return 1.0f;
 
 	if( bProxy )
 		return m_proxy.GetWeatherEventExpFactor();
 
-	if( m_Lua.GetLuaFunction( "GetWeatherEventExpFactor" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-
-		fFactor = (float)m_Lua.ToNumber( -1 );
-	}
-	m_Lua.Pop(0);
-
-	return fFactor;
+	return static_cast<float>( m_kEvents.WeatherExpFactor() );
 }
 
 string CEventLua::GetWeatherEventTitle()
 {
-	string strTitle("");
-
 	if( !IsPossible() )
-		return strTitle;
+		return string();
 
-	if( m_Lua.GetLuaFunction( "GetWeatherEventTitle" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-
-		if( m_Lua.IsNil( -1 ) )
-			return strTitle;
-		strTitle = m_Lua.ToString( -1 );
-	}
-	m_Lua.Pop( 0 );
-
-	return strTitle;
+	return m_kEvents.WeatherTitle();
 }
 
 float CEventLua::GetShopBuyFactor( BOOL bProxy )
 {
-	float fFactor = 1.0f;
-
 	if( !IsPossible() )
-		return fFactor;
+		return 1.0f;
 
 	if( bProxy )
 		return m_proxy.GetShopBuyFactor();
 
-	if( m_Lua.GetLuaFunction( "GetShopBuyFactor" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-
-		fFactor = (float)m_Lua.ToNumber( -1 );
-	}
-	m_Lua.Pop(0);
-
-	return fFactor;
+	return static_cast<float>( m_kEvents.ShopBuyFactor() );
 }
 
 float CEventLua::GetShopSellFactor( BOOL bProxy )
 {
-	float fFactor = 1.0f;
-
 	if( !IsPossible() )
-		return fFactor;
+		return 1.0f;
 
 	if( bProxy )
 		return m_proxy.GetShopSellFactor();
 
-	if( m_Lua.GetLuaFunction( "GetShopSellFactor" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-
-		fFactor = (float)m_Lua.ToNumber( -1 );
-	}
-	m_Lua.Pop(0);
-
-	return fFactor;
+	return static_cast<float>( m_kEvents.ShopSellFactor() );
 }
 
 void CEventLua::GetTroupeExpUpEvent()
@@ -1017,41 +734,29 @@ void CEventLua::GetTroupeExpUpEvent()
 		return;
 	}
 
-	if( m_Lua.GetLuaFunction( "GetTroupeExpUpEvent" ) )
+	m_vecTroupeExpUpData.clear();
+
+	const std::vector<const FLScheduledEvents::TroupeExp*> vecTroupes = m_kEvents.TroupeExps();
+	for( size_t i = 0; i < vecTroupes.size(); ++i )
 	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		if( m_Lua.IsNil( -1 ) )
+		T_TROUPE_EXPUP_DATA kTroupeExpUpData;
+
+		kTroupeExpUpData.dwTroupeMemberCount	= static_cast<DWORD>( vecTroupes[i]->members );
+		if( kTroupeExpUpData.dwTroupeMemberCount > MAX_PTMEMBER_SIZE )
 		{
-			m_Lua.Pop(0);
-			return;
+			kTroupeExpUpData.dwTroupeMemberCount = MAX_PTMEMBER_SIZE;
 		}
 
-		m_vecTroupeExpUpData.clear();
-
-		m_Lua.PushNil();
-		while( m_Lua.TableLoop(-2) )
+		kTroupeExpUpData.fTroupeExpUpFactor		= static_cast<float>( vecTroupes[i]->factor );
+		if( kTroupeExpUpData.fTroupeExpUpFactor < 1.0f )
 		{
-			T_TROUPE_EXPUP_DATA kTroupeExpUpData;
-
-			kTroupeExpUpData.dwTroupeMemberCount	= static_cast<DWORD>( m_Lua.GetFieldToNumber( -1, "nTroupeMemberCount" ) );
-			if( kTroupeExpUpData.dwTroupeMemberCount > MAX_PTMEMBER_SIZE )
-			{
-				kTroupeExpUpData.dwTroupeMemberCount = MAX_PTMEMBER_SIZE;
-			}
-
-			kTroupeExpUpData.fTroupeExpUpFactor		= static_cast<float>( m_Lua.GetFieldToNumber( -1, "fTroupeExpUpFactor" ) );
-			if( kTroupeExpUpData.fTroupeExpUpFactor < 1.0f )
-			{
-				kTroupeExpUpData.fTroupeExpUpFactor = 1.0f;
-			}
-
-			m_vecTroupeExpUpData.push_back( kTroupeExpUpData );
-
-			m_Lua.Pop(1);
+			kTroupeExpUpData.fTroupeExpUpFactor = 1.0f;
 		}
+
+		m_vecTroupeExpUpData.push_back( kTroupeExpUpData );
 	}
-	m_Lua.Pop(0);
 }
+
 
 float CEventLua::GetTroupeExpUpFactor( DWORD dwTroupeMemberCount )
 {

@@ -2855,7 +2855,7 @@ void CDPDatabaseClient::OnEventLuaChanged( CAr & /*ar*/, DPID, DPID )
 	prj.m_EventLua.LoadScript();
 	if( prj.m_EventLua.m_bRun )
 	{
-		FLINFO_LOG( PROGRAM_NAME, _T( "Lua/Event.lua reload complete!!!" ) );
+		FLINFO_LOG( PROGRAM_NAME, _T( "Event/ScheduledEvents.toml reload complete" ) );
 	}
 }
 

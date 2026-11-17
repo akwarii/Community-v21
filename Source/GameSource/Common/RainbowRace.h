@@ -120,7 +120,6 @@ private:
 
 	MAPRR					m_mapRainbowRace;	// State list for each player
 	std::vector<CMiniGameBase*>	m_vecMiniGame;		// Mini-game list
-	CLuaBase				m_Lua;
 
 	int			m_nState;					// Current state
 	DWORD		m_dwNextTime;				// Time to move to the next state

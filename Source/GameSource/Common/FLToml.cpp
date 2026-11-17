@@ -174,6 +174,19 @@ float FLTomlTable::Float( const char* szKey, float fDefault ) const
 	return fDefault;
 }
 
+double FLTomlTable::Double( const char* szKey, double dDefault ) const
+{
+	const toml::node* pNode = static_cast< const toml::node* >( Node( szKey ) );
+	if( pNode == NULL )
+		return dDefault;
+	if( const toml::value< double >* pFloat = pNode->as_floating_point() )
+		return pFloat->get();
+	if( const toml::value< int64_t >* pInt = pNode->as_integer() )
+		return static_cast< double >( pInt->get() );
+	Fail( pNode, szKey, "not a number" );
+	return dDefault;
+}
+
 bool FLTomlTable::Bool( const char* szKey, bool bDefault ) const
 {
 	const toml::node* pNode = static_cast< const toml::node* >( Node( szKey ) );

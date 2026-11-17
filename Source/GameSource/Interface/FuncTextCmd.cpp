@@ -2829,8 +2829,8 @@ BOOL TextCmd_Lua( CScanner& s )
 
 	if( s.Token == "event" )
 	{
-		pUser->AddText( "Event.lua Reload..." );
-		FLINFO_LOG( PROGRAM_NAME, _T( "Event.lua Reload... - %s" ), pUser->GetName() );
+		pUser->AddText( "Scheduled events reload (Event/ScheduledEvents.toml, Event/Notices.toml)..." );
+		FLINFO_LOG( PROGRAM_NAME, _T( "Scheduled events reload... - %s" ), pUser->GetName() );
 		g_dpDBClient.SendEventLuaChanged();
 	}
 #endif // __WORLDSERVER

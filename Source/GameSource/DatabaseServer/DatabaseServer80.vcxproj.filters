@@ -201,6 +201,9 @@
     <ClCompile Include="..\Common\couple.cpp">
       <Filter>Neuz Files\Common Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\Common\FLScheduledEvents.cpp">
+      <Filter>Neuz Files\Common Files</Filter>
+    </ClCompile>
     <ClCompile Include="..\Common\EventLua.cpp">
       <Filter>Neuz Files\Common Files</Filter>
     </ClCompile>
@@ -543,6 +546,9 @@
       <Filter>Neuz Files\Common Files</Filter>
     </ClInclude>
     <ClInclude Include="..\Common\data.h">
+      <Filter>Neuz Files\Common Files</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Common\FLScheduledEvents.h">
       <Filter>Neuz Files\Common Files</Filter>
     </ClInclude>
     <ClInclude Include="..\Common\EventLua.h">
