@@ -730,7 +730,7 @@ void CInstanceDungeonBase::Load( const char* szDungeonFile, const char* szMonste
 		{
 			const int nStage	= kTeleport.Int( "stage" );
 			D3DXVECTOR3 vPos( kTeleport.Float( "x" ), kTeleport.Float( "y" ), kTeleport.Float( "z" ) );
-			if( !pWorld && pWorld->VecInWorld( vPos ) == FALSE )
+			if( pWorld && pWorld->VecInWorld( vPos ) == FALSE )
 				FLERROR_LOG( PROGRAM_NAME, _T( "Invalid World Pos! WorldId : %d, x : %f, y : %f, z : %f" ), dwWorldId, vPos.x, vPos.y, vPos.z );
 			realData.mapTeleportPos.insert( std::map<int, D3DXVECTOR3>::value_type( nStage, vPos ) );
 		}
