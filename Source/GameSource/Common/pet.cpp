@@ -146,8 +146,8 @@ BOOL CPetProperty::LoadScript()
 	}
 
 	FLTable kFeed;
-	if( kFeed.Load( "Pet/FeedEnergy.csv", { { "kind", FLColumn::INT }, { "costMin", FLColumn::UINT }, { "costMax", FLColumn::UINT },
-		{ "energyMin", FLColumn::INT }, { "energyMax", FLColumn::INT } } ) == false )
+	if( kFeed.Load( "Pet/FeedEnergy.csv", { { "kind", FLColumn::INT }, { "cost_min", FLColumn::UINT }, { "cost_max", FLColumn::UINT },
+		{ "energy_min", FLColumn::INT }, { "energy_max", FLColumn::INT } } ) == false )
 		return FALSE;
 	for( const FLRow& kRow : kFeed )
 	{
@@ -158,17 +158,17 @@ BOOL CPetProperty::LoadScript()
 			return FALSE;
 		}
 		FEEDENERGY	fe;
-		fe.dwCostMin	= kRow.UInt( "costMin" );
-		fe.dwCostMax	= kRow.UInt( "costMax" );
-		fe.wEnergyMin	= static_cast< WORD >( kRow.Int( "energyMin" ) );
-		fe.wEnergyMax	= static_cast< WORD >( kRow.Int( "energyMax" ) );
+		fe.dwCostMin	= kRow.UInt( "cost_min" );
+		fe.dwCostMax	= kRow.UInt( "cost_max" );
+		fe.wEnergyMin	= static_cast< WORD >( kRow.Int( "energy_min" ) );
+		fe.wEnergyMax	= static_cast< WORD >( kRow.Int( "energy_max" ) );
 		m_aFeedEnergy[ nIndex ].push_back( fe );
 	}
 
 	// D, C, B, A, S: the arrays count from the first pet level (PL_D), the penalty from PL_EGG
 	FLTable kLevel;
-	if( kLevel.Load( "Pet/Levels.csv", { { "level", FLColumn::STRING, FLColumn::UNIQUE }, { "incrementExp", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "maxEnergy", FLColumn::INT },
-		{ "penaltyExp", FLColumn::FLOAT }, { "penaltyEnergy", FLColumn::INT } } ) == false )
+	if( kLevel.Load( "Pet/Levels.csv", { { "level", FLColumn::STRING, FLColumn::UNIQUE }, { "increment_exp", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "max_energy", FLColumn::INT },
+		{ "penalty_exp", FLColumn::FLOAT }, { "penalty_energy", FLColumn::INT } } ) == false )
 		return FALSE;
 	static const char* s_aszPetLevel[]	= { "D", "C", "B", "A", "S" };
 	for( const FLRow& kRow : kLevel )
@@ -184,10 +184,10 @@ BOOL CPetProperty::LoadScript()
 			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE Pet/Levels.csv row %d: level %s is not D, C, B, A or S ]" ), (int)kRow.Index() + 1, kRow.String( "level" ).c_str() );
 			return FALSE;
 		}
-		m_adwIncrementExp[ nLevel ]					= kRow.Int( "incrementExp" );
-		m_awMaxEnergy[ nLevel ]						= static_cast< WORD >( kRow.Int( "maxEnergy" ) );
-		m_aPenalty[ PL_D + nLevel ].fExp			= kRow.Float( "penaltyExp" );
-		m_aPenalty[ PL_D + nLevel ].wEnergy			= static_cast< WORD >( kRow.Int( "penaltyEnergy" ) );
+		m_adwIncrementExp[ nLevel ]					= kRow.Int( "increment_exp" );
+		m_awMaxEnergy[ nLevel ]						= static_cast< WORD >( kRow.Int( "max_energy" ) );
+		m_aPenalty[ PL_D + nLevel ].fExp			= kRow.Float( "penalty_exp" );
+		m_aPenalty[ PL_D + nLevel ].wEnergy			= static_cast< WORD >( kRow.Int( "penalty_energy" ) );
 	}
 
 

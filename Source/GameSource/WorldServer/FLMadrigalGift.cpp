@@ -66,7 +66,7 @@ bool	FLMadrigalGift::LoadScript()
 bool	FLMadrigalGift::LoadRewardItemScript( const TCHAR* pszFileName )
 {
 	FLTable kTable;
-	if( kTable.Load( pszFileName, { { "table", FLColumn::INT }, { "grade", FLColumn::STRING }, { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob_10k", FLColumn::INT }, { "minCount", FLColumn::INT }, { "maxCount", FLColumn::INT } } ) == false )
+	if( kTable.Load( pszFileName, { { "table", FLColumn::INT }, { "grade", FLColumn::STRING }, { "min_level", FLColumn::INT }, { "max_level", FLColumn::INT }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob_10k", FLColumn::INT }, { "min_count", FLColumn::INT }, { "max_count", FLColumn::INT } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), pszFileName );
 		return false;
@@ -85,8 +85,8 @@ bool	FLMadrigalGift::LoadRewardItemScript( const TCHAR* pszFileName )
 
 		std::string strPlayerGrade	= kRow.String( "grade" );
 		const DWORD dwGrade			= PlayerGradeStringToDefine( strPlayerGrade );
-		const int	nMinLevel		= kRow.Int( "minLevel" );
-		const int	nMaxLevel		= kRow.Int( "maxLevel" );
+		const int	nMinLevel		= kRow.Int( "min_level" );
+		const int	nMaxLevel		= kRow.Int( "max_level" );
 
 		nsMadrigalGift::T_GIFT_PLAYER_DATA	kPlayerData( dwGrade, nMinLevel, nMaxLevel );
 
@@ -117,8 +117,8 @@ bool	FLMadrigalGift::LoadRewardItemScript( const TCHAR* pszFileName )
 
 		kItemData.dwItemID			= static_cast<DWORD>( kRow.Symbol( "item" ) );
 		kItemData.dwRewardProb		= static_cast<DWORD>( kRow.Int( "prob_10k" ) );
-		kItemData.dwMinQuantity		= static_cast<DWORD>( kRow.Int( "minCount" ) );
-		kItemData.dwMaxQuantity		= static_cast<DWORD>( kRow.Int( "maxCount" ) );
+		kItemData.dwMinQuantity		= static_cast<DWORD>( kRow.Int( "min_count" ) );
+		kItemData.dwMaxQuantity		= static_cast<DWORD>( kRow.Int( "max_count" ) );
 
 
 		const PT_ITEM_SPEC pItemProp	= g_xSpecManager->GetSpecItem( kItemData.dwItemID );

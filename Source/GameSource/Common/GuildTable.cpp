@@ -6,7 +6,7 @@
 BOOL CGuildTable::Load( const char* szFile )
 {
 	FLTable kTable;
-	if( kTable.Load( szFile, { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "pxp", FLColumn::UINT }, { "penya", FLColumn::UINT }, { "maxMember", FLColumn::INT } } ) == false )
+	if( kTable.Load( szFile, { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "pxp", FLColumn::UINT }, { "penya", FLColumn::UINT }, { "max_members", FLColumn::INT } } ) == false )
 		return FALSE;
 
 	int i	= 0;
@@ -19,7 +19,7 @@ BOOL CGuildTable::Load( const char* szFile )
 		}
 		m_table[ i ].dwPxpCount	= kRow.UInt( "pxp" );
 		m_table[ i ].dwPenya	= kRow.UInt( "penya" );
-		m_table[ i ].nMaxMember	= static_cast< WORD >( kRow.Int( "maxMember" ) );
+		m_table[ i ].nMaxMember	= static_cast< WORD >( kRow.Int( "max_members" ) );
 		++i;
 	}
 	m_nCount	= i;

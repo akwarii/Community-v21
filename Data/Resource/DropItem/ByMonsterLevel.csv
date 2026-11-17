@@ -1,10 +1,10 @@
-//The event ID is an index number and cannot be duplicated. Min level and max level are the level range of the monsters that will drop the item.,,,,,,,,,,,
-//For an item that should drop permanently, set the end time to 3000-01-01 12:00 .,,,,,,,,,,,
-// For the rest, see the explanation in propDropMonsterName.,,,,,,,,,,,
+//The event ID is an index number and cannot be duplicated. Min level and max level are the level range of the monsters that will drop the item.
+//For an item that should drop permanently, set the end time to 3000-01-01 12:00 .
+// For the rest, see the explanation in propDropMonsterName.
 //Event ID,Min level,Max level,Start time,End time,Representative probability name,Representative probability 10000,Item ID,Probability 10000,Item drop count min,Item drop count max,Quest ID
 // Layout: a row with the entry id in its first columns opens an entry, a row with a representative probability name opens a drop group of it, a row with an item adds that item to the group.
 // An empty cell means "not set" (the cells were written as - before this header row existed).
-event,levelMin,levelMax,startDate,endDate,kind,kind_prob_10k,item,prob_10k,countMin,countMax,quest
+event,level_min,level_max,start_date,end_date,kind,kind_prob_10k,item,prob_10k,count_min,count_max,quest
 1,10,20,2010-03-03 10:00,3000-01-01 12:00,,,,,,,
 ,,,,,WEAPON,1,,,,,
 ,,,,,,,II_WEA_SWO_BOBOKU,5000,1,1,

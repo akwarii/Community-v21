@@ -1,5 +1,5 @@
 // Feed made by a pet: kind 0 = through the NPC, 1 = through an item; item price range -> recovered energy range
-kind,costMin,costMax,energyMin,energyMax
+kind,cost_min,cost_max,energy_min,energy_max
 0,1,575,7,14
 0,576,823,18,35
 0,824,1175,25,50

@@ -590,7 +590,7 @@ bool	FLSpecManager::LoadSpecChargeZoneTicket()
 bool	FLSpecManager::LoadSpecTreasureKey()
 {
 	FLTable kTable;
-	if( kTable.Load( "Item/TreasureRewards.csv", { { "key", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob_10k", FLColumn::INT }, { "maxQuantity", FLColumn::INT }, { "rollCount", FLColumn::INT }, { "limitCount", FLColumn::INT }, { "notice", FLColumn::INT } } ) == false )
+	if( kTable.Load( "Item/TreasureRewards.csv", { { "key", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "prob_10k", FLColumn::INT }, { "max_quantity", FLColumn::INT }, { "roll_count", FLColumn::INT }, { "limit_count", FLColumn::INT }, { "notice", FLColumn::INT } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Key Property Load Failed." ) );
 		return false;
@@ -605,9 +605,9 @@ bool	FLSpecManager::LoadSpecTreasureKey()
 		kKey.dwItemID			= static_cast<DWORD>( kRow.Symbol( "key" ) );
 		kKey.dwTreasureItemID	= static_cast<DWORD>( kRow.Symbol( "item" ) );
 		kKey.dwProb				= static_cast<DWORD>( kRow.Int( "prob_10k" ) );
-		kKey.dwMaxQuantity		= static_cast<DWORD>( kRow.Int( "maxQuantity" ) );
-		kKey.dwLoopCount		= static_cast<DWORD>( kRow.Int( "rollCount" ) );
-		kKey.dwLimitCount		= static_cast<DWORD>( kRow.Int( "limitCount" ) );
+		kKey.dwMaxQuantity		= static_cast<DWORD>( kRow.Int( "max_quantity" ) );
+		kKey.dwLoopCount		= static_cast<DWORD>( kRow.Int( "roll_count" ) );
+		kKey.dwLimitCount		= static_cast<DWORD>( kRow.Int( "limit_count" ) );
 		kKey.bNotice			= static_cast<bool>( kRow.Int( "notice" ) != 0 );
 
 		pItemSpec	= GetSpecItem( kKey.dwItemID );
@@ -704,7 +704,7 @@ bool	FLSpecManager::LoadSpecTreasureKey()
 bool	FLSpecManager::LoadSpecTreasureChest()
 {
 	FLTable kTable;
-	if( kTable.Load( "Item/TreasureKeys.csv", { { "chest", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "keyLow", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "keyMedium", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "keyHigh", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" } } ) == false )
+	if( kTable.Load( "Item/TreasureKeys.csv", { { "chest", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "key_low", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "key_medium", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" }, { "key_high", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Treasure Chest Property Load Failed." ) );
 		return false;
@@ -713,7 +713,7 @@ bool	FLSpecManager::LoadSpecTreasureChest()
 	PT_ITEM_SPEC pItemSpec	= NULL;
 
 	static_assert( TREASURE_KEY_MAX == 3, "TreasureKeys.csv has one key column per grade" );
-	static const char* s_aszKey[ TREASURE_KEY_MAX ]	= { "keyLow", "keyMedium", "keyHigh" };
+	static const char* s_aszKey[ TREASURE_KEY_MAX ]	= { "key_low", "key_medium", "key_high" };
 
 	for( const FLRow& kRow : kTable )
 	{

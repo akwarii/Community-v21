@@ -1,20 +1,20 @@
-// For the monster ID, enter the monster define name.,,,,,,,,,,
-// For the gold representative probability, enter the probability that Penya itself drops.,,,,,,,,,,
-// Min gold and max gold set the range of the dropped Penya amount,,,,,,,,,,
-// For the representative probability name, use WEAPON ARMOR MATERIAL QUEST ACCESSORY ETC RARE depending on the item type. ETC and RARE have no ITEMKIND restriction on the item properties, but the others do. See the monster distribution system overhaul design document for details. RARE is affected by the party skill Fortune Circle (doubles the unique item drop rate).,,,,,,,,,,
-// A representative probability name sets one item group. For example, Aibatt 1's II_SYS_SYS_QUE_SAIBATTWING ~II_SYS_SYS_QUE_GRPFLARIS belong to QUEST in column E23, and if the representative probability roll succeeds, 1 item from the group is dropped. ,,,,,,,,,,
-// Enter a representative probability from 1 to 10000. 10000 = 100.00%.,,,,,,,,,,
-// For the item ID, enter the define name of the item to drop. A drop item group belongs to the topmost representative probability name.,,,,,,,,,,
-// Enter a probability from 1 to 10000, but the sum of the probabilities of the drop item group belonging to one representative probability name must be 10000.,,,,,,,,,,
-// The min and max of a drop item specify the range of the number of items dropped. If they are equal, it is a fixed value.,,,,,,,,,,
-// The quest ID can only be used in the QUEST group; enter the quest name defined in definequest.,,,,,,,,,,
-// One monster can have several entries of the same category and there is no limit on the number of contents. (the Giant Tombstone Bearer has two ETC entries),,,,,,,,,,
-// Usage example) For MI_AIBATT1, II_SYS_SYS_EVE_FLOWER is dropped as follows: the QUEST representative category roll set at 50% succeeds, then the inner roll set in the probability decides the drop at 25%, and 1 is dropped only while the quest QUEST_VALENTINE is in progress.,,,,,,,,,,
-// Therefore the actual drop probability of II_SYS_SYS_EVE_FLOWER is 12.5% while the character has QUEST_VALENTINE in progress.,,,,,,,,,,
+// For the monster ID, enter the monster define name.
+// For the gold representative probability, enter the probability that Penya itself drops.
+// Min gold and max gold set the range of the dropped Penya amount
+// For the representative probability name, use WEAPON ARMOR MATERIAL QUEST ACCESSORY ETC RARE depending on the item type. ETC and RARE have no ITEMKIND restriction on the item properties, but the others do. See the monster distribution system overhaul design document for details. RARE is affected by the party skill Fortune Circle (doubles the unique item drop rate).
+// A representative probability name sets one item group. For example, Aibatt 1's II_SYS_SYS_QUE_SAIBATTWING ~II_SYS_SYS_QUE_GRPFLARIS belong to QUEST in column E23, and if the representative probability roll succeeds, 1 item from the group is dropped. 
+// Enter a representative probability from 1 to 10000. 10000 = 100.00%.
+// For the item ID, enter the define name of the item to drop. A drop item group belongs to the topmost representative probability name.
+// Enter a probability from 1 to 10000, but the sum of the probabilities of the drop item group belonging to one representative probability name must be 10000.
+// The min and max of a drop item specify the range of the number of items dropped. If they are equal, it is a fixed value.
+// The quest ID can only be used in the QUEST group; enter the quest name defined in definequest.
+// One monster can have several entries of the same category and there is no limit on the number of contents. (the Giant Tombstone Bearer has two ETC entries)
+// Usage example) For MI_AIBATT1, II_SYS_SYS_EVE_FLOWER is dropped as follows: the QUEST representative category roll set at 50% succeeds, then the inner roll set in the probability decides the drop at 25%, and 1 is dropped only while the quest QUEST_VALENTINE is in progress.
+// Therefore the actual drop probability of II_SYS_SYS_EVE_FLOWER is 12.5% while the character has QUEST_VALENTINE in progress.
 //Monster ID,Gold representative probability,Min gold,Max gold,Representative probability name,Representative probability 10000,Item ID,Probability 10000,Item drop count min,Item drop count max,Quest ID
 // Layout: a row with the entry id in its first columns opens an entry, a row with a representative probability name opens a drop group of it, a row with an item adds that item to the group.
 // An empty cell means "not set" (the cells were written as - before this header row existed).
-monster,gold_prob_10k,goldMin,goldMax,kind,kind_prob_10k,item,prob_10k,countMin,countMax,quest
+monster,gold_prob_10k,gold_min,gold_max,kind,kind_prob_10k,item,prob_10k,count_min,count_max,quest
 MI_AIBATT1,5000,5,10,,,,,,,
 ,,,,ETC,1250,,,,,
 ,,,,,,II_GEN_GEM_GEM_TWINKLESTONE,10000,1,1,

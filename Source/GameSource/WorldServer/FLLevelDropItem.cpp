@@ -72,7 +72,7 @@ void FLLevelDropItem_Mng::load_DropLevelSpec()
 	const TCHAR szFileName[] = _T( "DropItem/ByMonsterLevel.csv" );
 
 	FLTable kTable;
-	if( kTable.Load( szFileName, { { "event", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "levelMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "levelMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "startDate", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "endDate", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "kind", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "kind_prob_10k", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "item", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "prob_10k", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "quest", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
+	if( kTable.Load( szFileName, { { "event", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "level_min", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "level_max", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "start_date", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "end_date", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "kind", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "kind_prob_10k", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "item", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "prob_10k", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "count_min", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "count_max", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "quest", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFileName );
 		return;
@@ -94,14 +94,14 @@ void FLLevelDropItem_Mng::load_DropLevelSpec()
 		//1. preload
 		const DWORD dwCurrEventID	= static_cast< DWORD >( kRow.Int( "event" ) );				// the old `-` and an empty cell are 0
 
-		const DWORD dwLevelMin	= static_cast< DWORD >( kRow.Int( "levelMin" ) );
-		const DWORD dwLevelMax	= static_cast< DWORD >( kRow.Int( "levelMax" ) );
+		const DWORD dwLevelMin	= static_cast< DWORD >( kRow.Int( "level_min" ) );
+		const DWORD dwLevelMax	= static_cast< DWORD >( kRow.Int( "level_max" ) );
 
-		std::string strStartDate = kRow.String( "startDate" );
+		std::string strStartDate = kRow.String( "start_date" );
 		strStartDate.append( _T( ":00" ) );
 		const FLTm kStartDate	= FLStringToFLTm( strStartDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMMSS );
 
-		std::string strEndDate	= kRow.String( "endDate" );
+		std::string strEndDate	= kRow.String( "end_date" );
 		strEndDate.append( _T( ":00" ) );
 		const FLTm kEndDate		= FLStringToFLTm( strEndDate.c_str(), FLTm::E_FORMAT::YYYYMMDD_HHMMSS );
 
@@ -115,8 +115,8 @@ void FLLevelDropItem_Mng::load_DropLevelSpec()
 		const DWORD dwItemID	= static_cast< DWORD >( kRow.Symbol( "item" ) );	// a define name; NONE (or a name that is no define) reads as 0 like the atoi of the old token
 
 		const DWORD dwProb		= static_cast< DWORD >( kRow.Int( "prob_10k" ) );
-		const int nItemCountMin	= kRow.Int( "countMin" );
-		const int nItemCountMax	= kRow.Int( "countMax" );
+		const int nItemCountMin	= kRow.Int( "count_min" );
+		const int nItemCountMax	= kRow.Int( "count_max" );
 		const int nQuestID		= kRow.Symbol( "quest" );
 
 

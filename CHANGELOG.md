@@ -9,6 +9,10 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** the columns of 16 tables are snake_case and name their scale: e.g. `DropItem/ByMonster.csv` `gold_min`, `count_max`,
+  `Character/Exp/Character.csv` `stat_points`, `max_exp_gain`, `DropItem/DropRefineChance.csv` `luck0_prob_3b` (3,000,000,000 = 100%),
+  `Pet/LevelUpChance.csv` `p1_prob_10k`, `DropItem/LevelPenalty.csv` `level_difference`, `item_factor`, `gold_factor` (multipliers).
+  Comment lines lost their spreadsheet comma runs. `scripts/data/convention-check.py` checks the table conventions.
 - **Breaking:** the data folder `ConsignmentMarket/` is renamed `PlayerMarket/` (`CategoryTree.csv`, `Settings.toml`).
 - **Breaking:** `Language/` is merged into `Text/`: `Text/Languages.toml`, and per language folder `Text/<language>/ChatFilter.txt`,
   `ForbiddenNames.txt`, `Letters.toml` (was `Language/ChatFilter_USA.txt`, `Letters_USA.toml`, ...); the `file` suffix key of

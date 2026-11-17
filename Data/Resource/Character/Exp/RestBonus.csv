@@ -1,5 +1,5 @@
 // Rest experience factor of the guild house by character level range
-minLevel,maxLevel,factor
+min_level,max_level,factor
 1,20,1.0
 21,40,0.8
 41,60,0.6

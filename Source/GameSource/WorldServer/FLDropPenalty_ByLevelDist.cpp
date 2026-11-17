@@ -28,7 +28,7 @@ void FLDropPenalty_ByLevelDist::Load()
 	const TCHAR szFileName[] = _T( "DropItem/LevelPenalty.csv" );
 
 	FLTable kTable;
-	if( kTable.Load( szFileName, { { "levelDifference", FLColumn::STRING }, { "itemRate", FLColumn::FLOAT }, { "goldRate", FLColumn::FLOAT } } ) == false )
+	if( kTable.Load( szFileName, { { "level_difference", FLColumn::STRING }, { "item_factor", FLColumn::FLOAT }, { "gold_factor", FLColumn::FLOAT } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFileName );
 		return;
@@ -40,13 +40,13 @@ void FLDropPenalty_ByLevelDist::Load()
 		const int line	= static_cast< int >( kRow.Index() );
 
 		//1. preread
-		std::string strLevel	= kRow.String( "levelDifference" );
+		std::string strLevel	= kRow.String( "level_difference" );
 		std::transform( strLevel.begin(), strLevel.end(), strLevel.begin(), toupper );
 
 		const int nLevelMax		= ( strLevel == "MAX" ) ? MAX_3RD_LEGEND_LEVEL : atoi( strLevel.c_str() );
 
-		const float fItemRate	= kRow.Float( "itemRate" );
-		const float fGoldRate	= kRow.Float( "goldRate" );
+		const float fItemRate	= kRow.Float( "item_factor" );
+		const float fGoldRate	= kRow.Float( "gold_factor" );
 
 
 		//2. insert

@@ -1,5 +1,5 @@
 // Ultimate weapon gems: bonus of an applied DST per base gem, for gem levels 1-5 (rows of one ability stay together)
-ability,gem,abilityGem,level1,level2,level3,level4,level5
+ability,gem,ability_gem,level1,level2,level3,level4,level5
 DST_HP_MAX,II_GEN_MAT_TOPAZ,II_GEN_MAT_TOPAZ01,228,455,683,910,1365
 DST_HP_MAX,II_GEN_MAT_RUBY,II_GEN_MAT_RUBY01,455,910,1365,1820,2730
 DST_HP_MAX,II_GEN_MAT_SAPPHIRE,II_GEN_MAT_SAPPHIRE01,683,1365,2048,2730,4095

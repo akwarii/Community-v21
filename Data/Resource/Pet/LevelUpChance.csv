@@ -1,6 +1,6 @@
-// Pet: probability of each stat increase on level up (p1 ... p9)
+// Pet: probability of each stat increase on level up (p1_prob_10k ... p9_prob_10k, 10000 = 100%)
 // level = pet level: 1 = D, 2 = C, 3 = B, 4 = A, 5 = S
-level,p1,p2,p3,p4,p5,p6,p7,p8,p9
+level,p1_prob_10k,p2_prob_10k,p3_prob_10k,p4_prob_10k,p5_prob_10k,p6_prob_10k,p7_prob_10k,p8_prob_10k,p9_prob_10k
 1,10000,0,0,0,0,0,0,0,0
 2,5100,3100,1800,0,0,0,0,0,0
 3,4000,2800,1800,1000,400,0,0,0,0

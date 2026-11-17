@@ -69,7 +69,7 @@ void FLMonsterDropItem_Mng::Load()
 	const TCHAR szFileName[] = _T( "DropItem/ByMonster.csv" );
 
 	FLTable kTable;
-	if( kTable.Load( szFileName, { { "monster", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "MI_" }, { "gold_prob_10k", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "goldMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "goldMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "kind", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "kind_prob_10k", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "item", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "prob_10k", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMin", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "countMax", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "quest", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
+	if( kTable.Load( szFileName, { { "monster", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "MI_" }, { "gold_prob_10k", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "gold_min", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "gold_max", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "kind", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "kind_prob_10k", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "item", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "prob_10k", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "count_min", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "count_max", FLColumn::INT, FLColumn::NOT_REQUIRED }, { "quest", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFileName );
 		return;
@@ -91,8 +91,8 @@ void FLMonsterDropItem_Mng::Load()
 		const DWORD dwCurrMonsterID	= static_cast< DWORD >( kRow.Symbol( "monster" ) );				// the old `-` and an empty cell are 0
 
 		const DWORD dwGoldMainProb	= static_cast< DWORD >( kRow.Int( "gold_prob_10k" ) );
-		int nGoldMin			= kRow.Int( "goldMin" );
-		int nGoldMax			= kRow.Int( "goldMax" );
+		int nGoldMin			= kRow.Int( "gold_min" );
+		int nGoldMax			= kRow.Int( "gold_max" );
 
 		std::string strMainProbName = kRow.String( "kind" );
 		const FLDropSet::E_DROP_SET_KIND eSetKind = FLDropSet::StringToKindEnum( strMainProbName );
@@ -103,8 +103,8 @@ void FLMonsterDropItem_Mng::Load()
 		const DWORD dwItemID	= static_cast< DWORD >( kRow.Symbol( "item" ) );	// a define name; NONE (or a name that is no define) reads as 0 like the atoi of the old token
 
 		const DWORD dwProb		= static_cast< DWORD >( kRow.Int( "prob_10k" ) );
-		const int nItemCountMin	= kRow.Int( "countMin" );
-		const int nItemCountMax	= kRow.Int( "countMax" );
+		const int nItemCountMin	= kRow.Int( "count_min" );
+		const int nItemCountMax	= kRow.Int( "count_max" );
 		const int nQuestID		= kRow.Symbol( "quest" );
 
 

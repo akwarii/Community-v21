@@ -2538,7 +2538,7 @@ BOOL CProject::LoadExpTable()
 
 	strFile	= "Character/Exp/Character.csv";
 	FLTable kCharacter;
-	if( kCharacter.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "exp1", FLColumn::INT64 }, { "exp2", FLColumn::INT64 }, { "lpPoint", FLColumn::UINT }, { "limitExp", FLColumn::INT64 } } ) == false )
+	if( kCharacter.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "exp1", FLColumn::INT64 }, { "exp2", FLColumn::INT64 }, { "stat_points", FLColumn::UINT }, { "max_exp_gain", FLColumn::INT64 } } ) == false )
 		return FALSE;
 	ZeroMemory( m_aExpCharacter, sizeof( m_aExpCharacter ) );
 	for( const FLRow& kRow : kCharacter )
@@ -2548,8 +2548,8 @@ BOOL CProject::LoadExpTable()
 		EXPCHARACTER& rExp	= m_aExpCharacter[ kRow.Int( "index" ) ];
 		rExp.nExp1		= kRow.Int64( "exp1" );
 		rExp.nExp2		= kRow.Int64( "exp2" );
-		rExp.dwLPPoint	= kRow.UInt( "lpPoint" );
-		rExp.nLimitExp	= kRow.Int64( "limitExp" );
+		rExp.dwLPPoint	= kRow.UInt( "stat_points" );
+		rExp.nLimitExp	= kRow.Int64( "max_exp_gain" );
 	}
 
 	strFile	= "Character/Exp/Flight.csv";
@@ -2608,9 +2608,9 @@ BOOL CProject::LoadExpTable()
 
 	strFile	= "DropItem/DropRefineChance.csv";
 	FLTable kLuck;
-	if( kLuck.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "luck0", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck1", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck2", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck3", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck4", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck5", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck6", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck7", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck8", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck9", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck10", FLColumn::UINT, FLColumn::NOT_REQUIRED } } ) == false )
+	if( kLuck.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "luck0_prob_3b", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck1_prob_3b", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck2_prob_3b", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck3_prob_3b", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck4_prob_3b", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck5_prob_3b", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck6_prob_3b", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck7_prob_3b", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck8_prob_3b", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck9_prob_3b", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "luck10_prob_3b", FLColumn::UINT, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
-	static const char* s_aszLuck[ 11 ]	= { "luck0", "luck1", "luck2", "luck3", "luck4", "luck5", "luck6", "luck7", "luck8", "luck9", "luck10" };
+	static const char* s_aszLuck[ 11 ]	= { "luck0_prob_3b", "luck1_prob_3b", "luck2_prob_3b", "luck3_prob_3b", "luck4_prob_3b", "luck5_prob_3b", "luck6_prob_3b", "luck7_prob_3b", "luck8_prob_3b", "luck9_prob_3b", "luck10_prob_3b" };
 	memset( m_adwExpDropLuck, 0, sizeof( m_adwExpDropLuck ) );
 	for( const FLRow& kRow : kLuck )
 	{
@@ -2622,17 +2622,17 @@ BOOL CProject::LoadExpTable()
 
 	strFile	= "Item/RefineSetBonus.csv";
 	FLTable kSetItem;
-	if( kSetItem.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "hitRate", FLColumn::INT }, { "block", FLColumn::INT }, { "maxHitPointRate", FLColumn::INT }, { "addMagic", FLColumn::INT }, { "added", FLColumn::INT } } ) == false )
+	if( kSetItem.Load( strFile.c_str(), { { "index", FLColumn::INT, FLColumn::UNIQUE }, { "hit_rate", FLColumn::INT }, { "block", FLColumn::INT }, { "max_hp_rate", FLColumn::INT }, { "add_magic", FLColumn::INT }, { "added", FLColumn::INT } } ) == false )
 		return FALSE;
 	for( const FLRow& kRow : kSetItem )
 	{
 		if( IndexInRange( kRow, strFile.c_str(), 11 ) == false )
 			return FALSE;
 		SETITEMAVAIL& rAvail	= m_aSetItemAvail[ kRow.Int( "index" ) ];
-		rAvail.nHitRate			= kRow.Int( "hitRate" );
+		rAvail.nHitRate			= kRow.Int( "hit_rate" );
 		rAvail.nBlock			= kRow.Int( "block" );
-		rAvail.nMaxHitPointRate	= kRow.Int( "maxHitPointRate" );
-		rAvail.nAddMagic		= kRow.Int( "addMagic" );
+		rAvail.nMaxHitPointRate	= kRow.Int( "max_hp_rate" );
+		rAvail.nAddMagic		= kRow.Int( "add_magic" );
 		rAvail.nAdded			= kRow.Int( "added" );
 	}
 
@@ -2655,12 +2655,12 @@ BOOL CProject::LoadExpTable()
 
 	strFile	= "Character/Exp/RestBonus.csv";
 	FLTable kRest;
-	if( kRest.Load( strFile.c_str(), { { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT }, { "factor", FLColumn::FLOAT } } ) == false )
+	if( kRest.Load( strFile.c_str(), { { "min_level", FLColumn::INT }, { "max_level", FLColumn::INT }, { "factor", FLColumn::FLOAT } } ) == false )
 		return FALSE;
 	for( const FLRow& kRow : kRest )
 	{
-		const int nMinLevel		= kRow.Int( "minLevel" );
-		const int nMaxLevel		= kRow.Int( "maxLevel" );
+		const int nMinLevel		= kRow.Int( "min_level" );
+		const int nMaxLevel		= kRow.Int( "max_level" );
 		const float fFactor		= kRow.Float( "factor" );
 #ifdef __WORLDSERVER
 		GuildHouseMng->AddRestExpFactorTable( nMinLevel, nMaxLevel, fFactor );
@@ -4169,12 +4169,12 @@ BOOL	CProject::LoadServerProbability()
 	// pet: probability of each stat increase (p1 ... p9) by pet level 1 = D ... 5 = S
 	{
 		FLTable kTable;
-		if( kTable.Load( "Pet/LevelUpChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "p1", FLColumn::INT }, { "p2", FLColumn::INT }, { "p3", FLColumn::INT },
-			{ "p4", FLColumn::INT }, { "p5", FLColumn::INT }, { "p6", FLColumn::INT }, { "p7", FLColumn::INT }, { "p8", FLColumn::INT }, { "p9", FLColumn::INT } } ) == false )
+		if( kTable.Load( "Pet/LevelUpChance.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "p1_prob_10k", FLColumn::INT }, { "p2_prob_10k", FLColumn::INT }, { "p3_prob_10k", FLColumn::INT },
+			{ "p4_prob_10k", FLColumn::INT }, { "p5_prob_10k", FLColumn::INT }, { "p6_prob_10k", FLColumn::INT }, { "p7_prob_10k", FLColumn::INT }, { "p8_prob_10k", FLColumn::INT }, { "p9_prob_10k", FLColumn::INT } } ) == false )
 			bResult	= FALSE;
 		else
 		{
-			static const char* const COLUMNS[ MAX_PET_AVAIL_LEVEL ] = { "p1", "p2", "p3", "p4", "p5", "p6", "p7", "p8", "p9" };
+			static const char* const COLUMNS[ MAX_PET_AVAIL_LEVEL ] = { "p1_prob_10k", "p2_prob_10k", "p3_prob_10k", "p4_prob_10k", "p5_prob_10k", "p6_prob_10k", "p7_prob_10k", "p8_prob_10k", "p9_prob_10k" };
 			CPetProperty* pProperty		= CPetProperty::GetInstance();
 			LPDWORD ptr1	= pProperty->GetLevelupAvailLevelProbabilityPtr();
 			LPBYTE ptr2		= pProperty->GetLevelupAvailLevelMaxPtr();

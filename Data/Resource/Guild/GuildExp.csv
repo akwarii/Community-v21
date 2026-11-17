@@ -1,5 +1,5 @@
 // Guild levels (row 0 = level 1): PXP contributions, penya and max members
-index,pxp,penya,maxMember
+index,pxp,penya,max_members
 0,0,0,30
 1,24,5200,30
 2,205,14625,32

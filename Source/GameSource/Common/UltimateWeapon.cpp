@@ -35,7 +35,7 @@ BOOL CUltimateWeapon::Load_GemAbility()
 {
 	FLTable kAbilities;
 	if( kAbilities.Load( "Item/Ultimate/GemAbilities.csv", { { "ability", FLColumn::SYMBOL, FLColumn::REQUIRED, "DST_" }, { "gem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" },
-		{ "abilityGem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "level1", FLColumn::INT }, { "level2", FLColumn::INT }, { "level3", FLColumn::INT },
+		{ "ability_gem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "level1", FLColumn::INT }, { "level2", FLColumn::INT }, { "level3", FLColumn::INT },
 		{ "level4", FLColumn::INT }, { "level5", FLColumn::INT } } ) == false )
 		return FALSE;
 
@@ -52,7 +52,7 @@ BOOL CUltimateWeapon::Load_GemAbility()
 
 		__GEMABILITY GemAbility;
 		GemAbility.dwGemItemId		= kRow.Symbol( "gem" );
-		GemAbility.dwAbilityItemId	= kRow.Symbol( "abilityGem" );
+		GemAbility.dwAbilityItemId	= kRow.Symbol( "ability_gem" );
 		GemAbility.vecAbility.push_back( kRow.Int( "level1" ) );
 		GemAbility.vecAbility.push_back( kRow.Int( "level2" ) );
 		GemAbility.vecAbility.push_back( kRow.Int( "level3" ) );
@@ -62,14 +62,14 @@ BOOL CUltimateWeapon::Load_GemAbility()
 	}
 
 	FLTable kLevels;
-	if( kLevels.Load( "Item/Ultimate/GemLevels.csv", { { "gem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "minLevel", FLColumn::INT }, { "maxLevel", FLColumn::INT } } ) == false )
+	if( kLevels.Load( "Item/Ultimate/GemLevels.csv", { { "gem", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" }, { "min_level", FLColumn::INT }, { "max_level", FLColumn::INT } } ) == false )
 		return FALSE;
 	for( const FLRow& kRow : kLevels )
 	{
 		__MAKEGEMITEM MakeGemItem;
 		MakeGemItem.dwItemID	= kRow.Symbol( "gem" );
-		MakeGemItem.nMinLevel	= kRow.Int( "minLevel" );
-		MakeGemItem.nMaxLevel	= kRow.Int( "maxLevel" );
+		MakeGemItem.nMinLevel	= kRow.Int( "min_level" );
+		MakeGemItem.nMaxLevel	= kRow.Int( "max_level" );
 		m_vecMakeGemItem.push_back( MakeGemItem );
 	}
 
