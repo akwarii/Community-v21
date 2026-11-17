@@ -194,7 +194,6 @@
     <ClCompile Include="..\Common\langman.cpp" />
     <ClCompile Include="..\Common\lord.cpp" />
     <ClCompile Include="..\Common\lordskill.cpp" />
-    <ClCompile Include="..\Common\LuaBase.cpp" />
     <ClCompile Include="..\Common\FLTable.cpp" />
     <ClCompile Include="..\Common\FLToml.cpp" />
     <ClCompile Include="..\Common\GuildTable.cpp" />
@@ -323,7 +322,6 @@
     <ClInclude Include="..\Common\langman.h" />
     <ClInclude Include="..\Common\lord.h" />
     <ClInclude Include="..\Common\lordskill.h" />
-    <ClInclude Include="..\Common\LuaBase.h" />
     <ClInclude Include="..\Common\party.h" />
     <ClInclude Include="..\Common\patch.h" />
     <ClInclude Include="..\Common\path.h" />

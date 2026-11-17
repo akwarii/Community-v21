@@ -90,6 +90,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - The guide character is called Pang everywhere (three guide and help texts still said "Infopang").
 
 ### Build & tooling
+- The servers no longer contain Lua: every server script is data now (`Lua/` is gone). Only the client keeps the Lua host, for
+  the optional per-model effect scripts of the `__BS_EFFECT_LUA` switch (`Assets/SFX/Scripts/<model>.lua`; none ship).
 - **Breaking:** the downloaded asset folders (Icon, Item, Model, Music, SFX, Skill, Sound, Theme, Weather, World) live in
   `Data/Resource/Assets/`; everything else in `Data/Resource` is tracked data. Run `migrate-assets.ps1` once on an existing
   download. The music list moved to `Audio/` and names bare file names.

@@ -615,9 +615,6 @@
     <ClCompile Include="..\Common\lordskill.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Common\LuaBase.cpp">
-      <Filter>Neuz Common Files\Common Files</Filter>
-    </ClCompile>
     <ClCompile Include="..\Common\MiniGame.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
@@ -1470,9 +1467,6 @@
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
     <ClInclude Include="..\Common\lordskill.h">
-      <Filter>Neuz Common Files\Common Files</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Common\LuaBase.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
     <ClInclude Include="..\Common\MiniGame.h">
