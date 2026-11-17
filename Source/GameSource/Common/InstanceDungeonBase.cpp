@@ -4,6 +4,9 @@
 
 #include "StdAfx.h"
 #include "InstanceDungeonBase.h"
+#include <set>
+#include "FLTable.h"
+#include "FLToml.h"
 
 #ifdef __WORLDSERVER
 #include "../WorldServer/User.h"
@@ -633,199 +636,178 @@ void CInstanceDungeonBase::UpdateDungeonCoolTimeInfo()
 #endif // __CORESERVER
 
 #ifdef __WORLDSERVER
-void CInstanceDungeonBase::LoadScript( const char* szFilename )
+// The dungeons (szDungeonFile: Dungeon/PartyDungeons.toml, one [[dungeon]] per world and level) and their monsters
+// (szMonsterFile: Dungeon/PartyDungeonMonsters.csv). A file that does not load or a bad value stops the server, as the old script did.
+void CInstanceDungeonBase::Load( const char* szDungeonFile, const char* szMonsterFile )
 {
-	CLuaBase Lua;
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFilename );
-
-	if( Lua.RunScript( szFullPath ) != 0 )
+	FLToml kToml;
+	FLTable kMonsters;
+	if( kToml.Load( szDungeonFile ) == false
+		|| kMonsters.Load( szMonsterFile, { { "world", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" }, { "level", FLColumn::STRING }, { "stage", FLColumn::INT, FLColumn::NOT_REQUIRED },
+			{ "kind", FLColumn::STRING }, { "monster", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "real_monster", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "MI_" },
+			{ "real_rate_10k", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "time_limit_seconds", FLColumn::UINT, FLColumn::NOT_REQUIRED }, { "aggressive", FLColumn::BOOL },
+			{ "x", FLColumn::FLOAT }, { "y", FLColumn::FLOAT }, { "z", FLColumn::FLOAT } } ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD THE DUNGEONS. FILE_NAME:(%s, %s) ]" ), szDungeonFile, szMonsterFile );
 		exit( 0 );
 	}
 
-	m_nMaxInstanceDungeon = static_cast<BYTE>( Lua.GetGlobalNumber( "nMaxInstanceDungeon" ) );
+	bool bOk = true;
+	const char* const aLevelNames[ DUNGEON_LEVEL_MAX ] = { "NORMAL", "HARD" };
+	std::vector< bool > vecRowUsed( kMonsters.Size(), false );
+	std::set< std::pair< DWORD, DWORD > > setLoaded;	// world and level of the dungeons read so far
 
-	Lua.GetGloabal( "tDungeon" );
-	Lua.PushNil();
-	while( Lua.TableLoop( -2 ) )
+	kToml.Need( "max_instances" );
+	m_nMaxInstanceDungeon = static_cast<BYTE>( kToml.Int( "max_instances" ) );
+
+	for( const FLTomlTable& kDungeon : kToml.Tables( "dungeon" ) )
 	{
-		DUNGEON_DATA null_data;// = { 0 };
-		DWORD dwWorldId	= static_cast<DWORD>( CScript::GetDefineNum( Lua.GetFieldToString( -1, "strWorldId" ) ) );
-		MAP_IDDATA::iterator it = m_mapDungeonData.insert( MAP_IDDATA::value_type( dwWorldId, null_data ) ).first;
-		if( it == m_mapDungeonData.end() )
-		{
-			it					= m_mapDungeonData.find( dwWorldId );
-			if( it != m_mapDungeonData.end() )
-				FLERROR_LOG( PROGRAM_NAME, _T( "[ CRITICAL ERROR : WorldID(%u) ]" ), dwWorldId );
-		}
-
-		const DWORD eDungeonLevel	= static_cast<DWORD> ( Lua.GetFieldToNumber( -1, "nDungeonLevel" ) );
+		kDungeon.Need( "world" );
+		kDungeon.Need( "level" );
+		const DWORD dwWorldId	= static_cast<DWORD>( kDungeon.Symbol( "world", static_cast<int>( NULL_ID ), "WI_" ) );
+		const std::string strLevel = kDungeon.String( "level" );
+		DWORD eDungeonLevel = 0;
+		while( eDungeonLevel < DUNGEON_LEVEL_MAX && strLevel != aLevelNames[ eDungeonLevel ] )
+			++eDungeonLevel;
 		if( eDungeonLevel >= DUNGEON_LEVEL_MAX )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DUNGEON LEVEL (%u) ]" ), eDungeonLevel );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ %s line %d: INVALID DUNGEON LEVEL (%s) ]" ), szDungeonFile, kDungeon.Line( "level" ), strLevel.c_str() );
 			RELEASE_BREAK;
+			bOk = false;
+			continue;
+		}
+		if( setLoaded.insert( std::make_pair( dwWorldId, eDungeonLevel ) ).second == false )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ %s line %d: the dungeon of this world and level is already listed ]" ), szDungeonFile, kDungeon.Line( "world" ) );
+			bOk = false;
+			continue;
 		}
 
-		DUNGEON_DATA & realData	= it->second;
+		// a world listed with two levels shares the values outside arrLevelProp: the last [[dungeon]] wins
+		DUNGEON_DATA & realData	= m_mapDungeonData[ dwWorldId ];
 
-		realData.dwClass	= static_cast<DWORD>( Lua.GetFieldToNumber( -1, "dwClass" ) );
-		realData.dwCoolTime	= static_cast<DWORD>( Lua.GetFieldToNumber( -1, "dwCoolTime" ) );
-
-		realData.vStartPos.x	= static_cast< FLOAT >( Lua.GetFieldToNumber( -1, "nStartPositionX" ) );
-		realData.vStartPos.y	= 0;
-		realData.vStartPos.z	= static_cast< FLOAT >( Lua.GetFieldToNumber( -1, "nStartPositionZ" ) );
-
-		realData.arrLevelProp[ eDungeonLevel ].nMinLevel	= static_cast<int>( Lua.GetFieldToNumber( -1, "nMinLevel" ) );
-		realData.arrLevelProp[ eDungeonLevel ].nMaxLevel	= static_cast<int>( Lua.GetFieldToNumber( -1, "nMaxLevel" ) );
-		realData.arrLevelProp[ eDungeonLevel ].dwAutoStart_WaitingTick	= static_cast<int>( Lua.GetFieldToNumber( -1, "dwAutoStart_WaitingTick" ) );
-		realData.arrLevelProp[ eDungeonLevel ].dwStartStage_WaitingTick	= static_cast<int>( Lua.GetFieldToNumber( -1, "dwStartStage_WaitingTick" ) );
-		realData.arrLevelProp[ eDungeonLevel ].dwComplete_WaitingTick	= static_cast<int>( Lua.GetFieldToNumber( -1, "dwComplete_WaitingTick" ) );
-		realData.arrLevelProp[ eDungeonLevel ].dwRetry_WaitingTick		= static_cast<int>( Lua.GetFieldToNumber( -1, "dwRetry_WaitingTick" ) );
-		realData.arrLevelProp[ eDungeonLevel ].dwRetryStartStage_WaitingTick	= static_cast<int>( Lua.GetFieldToNumber( -1, "dwRetryStartStage_WaitingTick" ) );
-
-		realData.arrLevelProp[ eDungeonLevel ].dwMailTitleTID	= static_cast<int>( CScript::GetDefineNum( Lua.GetFieldToString( -1, "strMailTitleTID" ) ) );
-		realData.arrLevelProp[ eDungeonLevel ].dwMailTextTID	= static_cast<int>( CScript::GetDefineNum( Lua.GetFieldToString( -1, "strMailTextTID" ) ) );
-#ifdef PARTY_WARP
-		realData.bPartyWarp	= static_cast<int>( Lua.GetFieldToNumber( -1, "bPartyWarp" ) );
-		realData.nTicketIndex	= static_cast<int>( CScript::GetDefineNum( Lua.GetFieldToString( -1, "strTicketIndex" ) ) );
-#endif // PARTY_WARP
-		Lua.GetField( -1, "tTeleport" );
-		Lua.PushNil();
-		CWorld* pWorld = g_WorldMng.GetWorld( dwWorldId );
-		while( Lua.TableLoop( -2 ) )
+		realData.dwClass	= 65535;
+		if( kDungeon.Has( "classes" ) )
 		{
-			int	nStage		= static_cast<int>( Lua.GetFieldToNumber( -1, "nType" ) );
-			D3DXVECTOR3 vPos;
-			vPos.x			= static_cast<float>( Lua.GetFieldToNumber( -1, "x" ) );
-			vPos.y			= static_cast<float>( Lua.GetFieldToNumber( -1, "y" ) );
-			vPos.z			= static_cast<float>( Lua.GetFieldToNumber( -1, "z" ) );
+			realData.dwClass	= 0;
+			for( const std::string& strClass : kDungeon.Strings( "classes" ) )
+			{
+				if( strClass == "NORMAL" )				realData.dwClass	|= CLASS_NORMAL;
+				else if( strClass == "MASTER" )			realData.dwClass	|= CLASS_MASTER;
+				else if( strClass == "HERO" )			realData.dwClass	|= CLASS_HERO;
+				else if( strClass == "LEGEND_HERO" )	realData.dwClass	|= CLASS_LEGEND_HERO;
+				else
+				{
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ %s line %d: unknown class (%s) ]" ), szDungeonFile, kDungeon.Line( "classes" ), strClass.c_str() );
+					bOk = false;
+				}
+			}
+		}
+		realData.dwCoolTime	= static_cast<DWORD>( kDungeon.Int( "cooldown_minutes", 30 ) ) * 60 * 1000;
+
+		realData.vStartPos.x	= kDungeon.Float( "start_x" );
+		realData.vStartPos.y	= 0;
+		realData.vStartPos.z	= kDungeon.Float( "start_z" );
+
+		DUNGEON_DATA::FLLevelProp & kLevelProp = realData.arrLevelProp[ eDungeonLevel ];
+		kLevelProp.nMinLevel	= kDungeon.Int( "min_level", 1 );
+		kLevelProp.nMaxLevel	= kDungeon.Int( "max_level", 120 );
+		kLevelProp.dwAutoStart_WaitingTick			= static_cast<DWORD>( kDungeon.Int( "auto_start_wait_seconds" ) ) * 1000;
+		kLevelProp.dwStartStage_WaitingTick			= static_cast<DWORD>( kDungeon.Int( "start_stage_wait_seconds" ) ) * 1000;
+		kLevelProp.dwComplete_WaitingTick			= static_cast<DWORD>( kDungeon.Int( "complete_wait_seconds" ) ) * 1000;
+		kLevelProp.dwRetry_WaitingTick				= static_cast<DWORD>( kDungeon.Int( "retry_wait_seconds" ) ) * 1000;
+		kLevelProp.dwRetryStartStage_WaitingTick	= static_cast<DWORD>( kDungeon.Int( "retry_start_stage_wait_seconds" ) ) * 1000;
+
+		kLevelProp.dwMailTitleTID	= static_cast<DWORD>( kDungeon.Symbol( "mail_title", static_cast<int>( NULL_ID ), "TID_" ) );
+		kLevelProp.dwMailTextTID	= static_cast<DWORD>( kDungeon.Symbol( "mail_text", static_cast<int>( NULL_ID ), "TID_" ) );
+#ifdef PARTY_WARP
+		realData.bPartyWarp		= kDungeon.Bool( "party_warp" ) ? TRUE : FALSE;
+		realData.nTicketIndex	= kDungeon.Symbol( "ticket", static_cast<int>( NULL_ID ), "II_" );
+#endif // PARTY_WARP
+
+		CWorld* pWorld = g_WorldMng.GetWorld( dwWorldId );
+		for( const FLTomlTable& kTeleport : kDungeon.Tables( "teleports" ) )
+		{
+			const int nStage	= kTeleport.Int( "stage" );
+			D3DXVECTOR3 vPos( kTeleport.Float( "x" ), kTeleport.Float( "y" ), kTeleport.Float( "z" ) );
 			if( !pWorld && pWorld->VecInWorld( vPos ) == FALSE )
 				FLERROR_LOG( PROGRAM_NAME, _T( "Invalid World Pos! WorldId : %d, x : %f, y : %f, z : %f" ), dwWorldId, vPos.x, vPos.y, vPos.z );
 			realData.mapTeleportPos.insert( std::map<int, D3DXVECTOR3>::value_type( nStage, vPos ) );
-			Lua.Pop( 1 );
 		}
-		Lua.Pop( 1 ); // Remove tTeleport from the stack
 
-		//-------------------------- start Monster --------------------------------------//
-		Lua.GetField( -1, "tMonster" );
-		Lua.PushNil();
-
-		while( Lua.TableLoop( -2 ) )
+		// the monsters of this world and level: the NORMAL rows, then the PAIR rows, then the RANDOM rows, each in file order
+		const char* const aKinds[] = { "NORMAL", "PAIR", "RANDOM" };
+		for( int nKind = 0; nKind < 3; ++nKind )
 		{
-			PAIR_MONSTER monster = { 0 };
-			const int nStage			= static_cast<int>( Lua.GetFieldToNumber( -1, "nStage" ) );
-			monster.dwFakeMonsterID		= static_cast<DWORD>( CScript::GetDefineNum( Lua.GetFieldToString( -1, "strMonsterId" ) ) );
-			monster.dwRealMonsterID		= NULL_ID;
-			if( !prj.GetMoverProp( monster.dwFakeMonsterID ) )
-				FLERROR_LOG( PROGRAM_NAME, _T( "Invalid FAKE Monster! MonsterId : %d" ), monster.dwFakeMonsterID );
-
-			monster.dw10000RealMonsterRate	= 0;
-
-			monster.dwLimitTime			= static_cast<DWORD>( Lua.GetFieldToNumber( -1, "dwTimeLimit" ) );
-			monster.bRed				= static_cast<BOOL>( Lua.GetFieldToBool( -1, "bRed" ) );
-			monster.vPos.x				= static_cast<float>( Lua.GetFieldToNumber( -1, "x" ) );
-			monster.vPos.y				= static_cast<float>( Lua.GetFieldToNumber( -1, "y" ) );
-			monster.vPos.z				= static_cast<float>( Lua.GetFieldToNumber( -1, "z" ) );
-
-			monster.bRandomMonster		= FALSE;
-
-			for( ;; )
+			for( const FLRow& kRow : kMonsters )
 			{
-				if( nStage >= ( int )realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster.size() )
-					realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster.push_back( PairMonsterVec() );
-				else
-					break;
+				if( static_cast<DWORD>( kRow.Symbol( "world" ) ) != dwWorldId || kRow.String( "level" ) != strLevel || kRow.String( "kind" ) != aKinds[ nKind ] )
+					continue;
+				vecRowUsed[ kRow.Index() ] = true;
+
+				PAIR_MONSTER monster = { 0 };
+				monster.dwFakeMonsterID			= static_cast<DWORD>( kRow.Symbol( "monster" ) );
+				monster.dwRealMonsterID			= NULL_ID;
+				monster.dw10000RealMonsterRate	= 0;
+				monster.dwLimitTime				= kRow.UInt( "time_limit_seconds" ) * 1000;
+				monster.bRed					= kRow.Bool( "aggressive" ) ? TRUE : FALSE;
+				monster.vPos					= D3DXVECTOR3( kRow.Float( "x" ), kRow.Float( "y" ), kRow.Float( "z" ) );
+				monster.bRandomMonster			= FALSE;
+
+				if( nKind == 2 )	// RANDOM: the extra stage after the last pair
+				{
+					monster.dwRealMonsterID		= monster.dwFakeMonsterID;
+					monster.bRandomMonster		= TRUE;
+					kLevelProp.vecRandomMonster.push_back( monster );
+					realData.bColosseumStyle	= TRUE;
+					continue;
+				}
+
+				if( !prj.GetMoverProp( monster.dwFakeMonsterID ) )
+					FLERROR_LOG( PROGRAM_NAME, _T( "Invalid FAKE Monster! MonsterId : %d" ), monster.dwFakeMonsterID );
+				if( nKind == 1 )	// PAIR
+				{
+					monster.dwRealMonsterID			= static_cast<DWORD>( kRow.Symbol( "real_monster", static_cast<int>( NULL_ID ) ) );
+					monster.dw10000RealMonsterRate	= kRow.UInt( "real_rate_10k" );
+					if( !prj.GetMoverProp( monster.dwRealMonsterID ) )
+						FLERROR_LOG( PROGRAM_NAME, _T( "Invalid Real Monster! MonsterId : %d" ), monster.dwRealMonsterID );
+					realData.bColosseumStyle	= TRUE;
+				}
+
+				const int nStage	= kRow.Int( "stage", -1 );
+				if( nStage < 0 )
+				{
+					FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %d stage: a %s monster needs a stage (0 or more) ]" ), szMonsterFile, static_cast<int>( kRow.Index() ) + 1, aKinds[ nKind ] );
+					bOk = false;
+					continue;
+				}
+				while( nStage >= static_cast<int>( kLevelProp.vec2DPairMonster.size() ) )
+					kLevelProp.vec2DPairMonster.push_back( PairMonsterVec() );
+				kLevelProp.vec2DPairMonster[ nStage ].push_back( monster );
 			}
-			realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster[ nStage ].push_back( monster );
-
-			Lua.Pop( 1 );
 		}
-		Lua.Pop( 1 ); // Remove tMonster from the stack
-		//-------------------------- end Monster --------------------------------------//
-
-		Lua.GetField( -1, "tPairMonster" );
-		Lua.PushNil();
-
-		while( Lua.TableLoop( -2 ) )
-		{
-			PAIR_MONSTER monster = { 0 };
-			const int nStage			= static_cast<int>( Lua.GetFieldToNumber( -1, "nStage" ) );
-			monster.dwFakeMonsterID		= static_cast<DWORD>( CScript::GetDefineNum( Lua.GetFieldToString( -1, "strFakeMonsterId" ) ) );
-			monster.dwRealMonsterID		= static_cast<DWORD>( CScript::GetDefineNum( Lua.GetFieldToString( -1, "strRealMonsterId" ) ) );
-			if( !prj.GetMoverProp( monster.dwFakeMonsterID ) )
-				FLERROR_LOG( PROGRAM_NAME, _T( "Invalid FAKE Monster! MonsterId : %d" ), monster.dwFakeMonsterID );
-			if( !prj.GetMoverProp( monster.dwRealMonsterID ) )
-				FLERROR_LOG( PROGRAM_NAME, _T( "Invalid Real Monster! MonsterId : %d" ), monster.dwRealMonsterID );
-
-			monster.dw10000RealMonsterRate = static_cast<DWORD>( Lua.GetFieldToNumber( -1, "dw10000RealMonsterRate" ) );
-			monster.dwLimitTime			= static_cast<DWORD>( Lua.GetFieldToNumber( -1, "dwTimeLimit" ) );
-			monster.bRed				= static_cast<BOOL>( Lua.GetFieldToBool( -1, "bRed" ) );
-			monster.vPos.x				= static_cast<float>( Lua.GetFieldToNumber( -1, "x" ) );
-			monster.vPos.y				= static_cast<float>( Lua.GetFieldToNumber( -1, "y" ) );
-			monster.vPos.z				= static_cast<float>( Lua.GetFieldToNumber( -1, "z" ) );
-
-			monster.bRandomMonster		= FALSE;
-
-			for( ;; )
-			{
-				if( nStage >= ( int )realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster.size() )
-					realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster.push_back( PairMonsterVec() );
-				else
-					break;
-			}
-			realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster[ nStage ].push_back( monster );
-			realData.bColosseumStyle	= TRUE;
-
-
-			Lua.Pop( 1 );
-		}
-		Lua.Pop( 1 ); // Remove tPairMonster from the stack
-
-
-
-		Lua.GetField( -1, "tRandomMonster" );
-		Lua.PushNil();
-
-		while( Lua.TableLoop( -2 ) )
-		{
-			PAIR_MONSTER monster = { 0 };
-			monster.dwFakeMonsterID		= static_cast<DWORD>( CScript::GetDefineNum( Lua.GetFieldToString( -1, "strMonsterId" ) ) );
-			monster.dwRealMonsterID		= static_cast<DWORD>( CScript::GetDefineNum( Lua.GetFieldToString( -1, "strMonsterId" ) ) );
-			monster.dw10000RealMonsterRate	= 0;
-			monster.dwLimitTime			= static_cast<DWORD>( Lua.GetFieldToNumber( -1, "dwTimeLimit" ) );
-			monster.bRed				= static_cast<BOOL>( Lua.GetFieldToBool( -1, "bRed" ) );
-			monster.vPos.x				= static_cast<float>( Lua.GetFieldToNumber( -1, "x" ) );
-			monster.vPos.y				= static_cast<float>( Lua.GetFieldToNumber( -1, "y" ) );
-			monster.vPos.z				= static_cast<float>( Lua.GetFieldToNumber( -1, "z" ) );
-
-			monster.bRandomMonster		= TRUE;
-
-			realData.arrLevelProp[ eDungeonLevel ].vecRandomMonster.push_back( monster );
-			realData.bColosseumStyle	= TRUE;
-
-
-			Lua.Pop( 1 );
-		}
-		Lua.Pop( 1 ); // Remove tRandomMonster from the stack
-
-		//---------------------------------- Reward -----------------------------------------------------------//
-
-
-
-
-
-		Lua.Pop( 1 );
 
 		//------- Set number of stages -------//
-		realData.arrLevelProp[ eDungeonLevel ].nMaxStage
-			= realData.arrLevelProp[ eDungeonLevel ].vec2DPairMonster.size() + realData.arrLevelProp[ eDungeonLevel ].vecRandomMonster.size();
+		kLevelProp.nMaxStage	= kLevelProp.vec2DPairMonster.size() + kLevelProp.vecRandomMonster.size();
 
 		CInstanceDungeonHelper::GetInstance()->SetDungeonType( dwWorldId, GetType() );
 	}
-	Lua.Pop( 0 );
+
+	for( const FLRow& kRow : kMonsters )
+	{
+		if( vecRowUsed[ kRow.Index() ] == false )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %d: no dungeon of this world and level, or an unknown kind (NORMAL, PAIR, RANDOM) ]" ), szMonsterFile, static_cast<int>( kRow.Index() ) + 1 );
+			bOk = false;
+		}
+	}
+
+	kToml.ReportUnused();
+	if( kToml.Ok() == false || bOk == false )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD THE DUNGEONS. FILE_NAME:(%s, %s) ]" ), szDungeonFile, szMonsterFile );
+		exit( 0 );
+	}
 }
 
 int	CInstanceDungeonBase::GetCurrStage( DWORD dwWorldId, DWORD dwDungeonId )

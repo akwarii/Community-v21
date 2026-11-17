@@ -739,7 +739,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	using namespace nsFlyffPieceDailyPayment;
 	g_pFlyffPieceDailyPayment->Load();
 
-	CInstanceDungeonParty::GetInstance()->LoadScript("Lua/PartyDungeon.lua");
+	CInstanceDungeonParty::GetInstance()->Load( "Dungeon/PartyDungeons.toml", "Dungeon/PartyDungeonMonsters.csv" );
 #endif //__WORLDSERVER
 
 	return TRUE;

@@ -1,0 +1,150 @@
+# Party instance dungeons (world server, CInstanceDungeonParty). One [[dungeon]] per world and level (NORMAL or HARD);
+# the monsters are Dungeon/PartyDungeonMonsters.csv (same world and level).
+#
+# classes: who may enter, NORMAL, MASTER, HERO, LEGEND_HERO (default: every class)
+# min_level, max_level: character levels (default 1 and 120); cooldown_minutes: wait before the next entry (default 30)
+# start_x, start_z: where a colosseum style dungeon (one with PAIR or RANDOM monsters) puts the party
+# teleports = [ { stage = 0, x = 0.0, y = 0.0, z = 0.0 } ]: where the party enters at that stage and is moved
+#   to when the stage starts (default: the destination of the portal, not moved between stages)
+# mail_title, mail_text: TID_ text ids of the reward mail (default: none)
+# the waiting times of a colosseum style dungeon, in seconds (default 0): auto_start_wait_seconds (after the first teleport),
+#   start_stage_wait_seconds (between stages), complete_wait_seconds (after the last stage), retry_wait_seconds (after a failed stage),
+#   retry_start_stage_wait_seconds (before a retried stage)
+# party_warp (true/false) and ticket (II_ item) are read only when the server is built with PARTY_WARP.
+# A world listed twice (the colosseum, NORMAL and HARD) shares classes, cooldown and start position: the last [[dungeon]] of that world wins.
+
+max_instances = 20
+
+[[dungeon]]
+world = "WI_INSTANCE_OMINOUS"
+level = "NORMAL"
+classes = ["NORMAL", "MASTER", "HERO", "LEGEND_HERO"]
+min_level = 80
+max_level = 300
+cooldown_minutes = 120
+
+[[dungeon]]
+world = "WI_INSTANCE_OMINOUS_1"
+level = "NORMAL"
+classes = ["MASTER", "HERO", "LEGEND_HERO"]
+min_level = 1
+max_level = 300
+cooldown_minutes = 120
+
+[[dungeon]]
+world = "WI_INSTANCE_DREADFULCAVE"
+level = "NORMAL"
+classes = ["HERO", "LEGEND_HERO"]
+min_level = 121
+max_level = 300
+cooldown_minutes = 180
+
+[[dungeon]]
+world = "WI_INSTANCE_RUSTIA"
+level = "NORMAL"
+classes = ["NORMAL", "MASTER", "HERO", "LEGEND_HERO"]
+min_level = 60
+max_level = 300
+cooldown_minutes = 60
+
+[[dungeon]]
+world = "WI_INSTANCE_RUSTIA_1"
+level = "NORMAL"
+classes = ["MASTER", "HERO", "LEGEND_HERO"]
+min_level = 60
+max_level = 300
+cooldown_minutes = 60
+
+[[dungeon]]
+world = "WI_INSTANCE_BEHAMAH"
+level = "NORMAL"
+classes = ["LEGEND_HERO"]
+min_level = 130
+max_level = 300
+cooldown_minutes = 360
+
+[[dungeon]]
+world = "WI_INSTANCE_KALGAS"
+level = "NORMAL"
+classes = ["LEGEND_HERO"]
+min_level = 135
+max_level = 300
+cooldown_minutes = 360
+
+[[dungeon]]
+world = "WI_WORLD_COLOSSEUM"
+level = "NORMAL"
+classes = ["NORMAL"]
+min_level = 1
+max_level = 90
+cooldown_minutes = 30
+start_x = 1446
+start_z = 1219
+auto_start_wait_seconds = 180
+start_stage_wait_seconds = 30
+complete_wait_seconds = 300
+retry_wait_seconds = 300
+retry_start_stage_wait_seconds = 60
+
+[[dungeon]]
+world = "WI_WORLD_COLOSSEUM"
+level = "HARD"
+classes = ["NORMAL", "MASTER", "HERO", "LEGEND_HERO"]
+min_level = 1
+max_level = 150
+cooldown_minutes = 60
+start_x = 1446
+start_z = 1219
+auto_start_wait_seconds = 180
+start_stage_wait_seconds = 30
+complete_wait_seconds = 300
+retry_wait_seconds = 300
+retry_start_stage_wait_seconds = 60
+
+[[dungeon]]
+world = "WI_INSTANCE_UPRESIA"
+level = "NORMAL"
+classes = ["NORMAL", "MASTER", "HERO", "LEGEND_HERO"]
+min_level = 75
+max_level = 300
+cooldown_minutes = 90
+
+[[dungeon]]
+world = "WI_INSTANCE_UPRESIA_1"
+level = "NORMAL"
+classes = ["MASTER", "HERO", "LEGEND_HERO"]
+min_level = 75
+max_level = 300
+cooldown_minutes = 90
+
+[[dungeon]]
+world = "WI_INSTANCE_HERNEOS"
+level = "NORMAL"
+classes = ["NORMAL", "MASTER", "HERO", "LEGEND_HERO"]
+min_level = 90
+max_level = 300
+cooldown_minutes = 90
+
+[[dungeon]]
+world = "WI_INSTANCE_HERNEOS_1"
+level = "NORMAL"
+classes = ["MASTER", "HERO", "LEGEND_HERO"]
+min_level = 90
+max_level = 300
+cooldown_minutes = 90
+
+[[dungeon]]
+world = "WI_INSTANCE_SANPRES"
+level = "NORMAL"
+classes = ["NORMAL", "MASTER", "HERO", "LEGEND_HERO"]
+min_level = 105
+max_level = 300
+cooldown_minutes = 90
+
+[[dungeon]]
+world = "WI_INSTANCE_SANPRES_1"
+level = "NORMAL"
+classes = ["MASTER", "HERO", "LEGEND_HERO"]
+min_level = 105
+max_level = 300
+cooldown_minutes = 90

@@ -423,7 +423,7 @@ public:
 	BOOL		IncreasePlayerCount( DWORD dwDungeonId, DWORD dwWorldId );
 	BOOL		DecreasePlayerCount( FLWSUser* pUser, DWORD dwDungeonId, DWORD dwWorldId );
 
-	void	LoadScript( const char* szFileName );
+	void	Load( const char* szDungeonFile, const char* szMonsterFile );	// a TOML file of [[dungeon]] and a CSV file of their monsters
 	virtual BOOL EnteranceDungeon( FLWSUser* pUser, DWORD dwWorldId, const DWORD dwGuildID, DWORD eDungeonLevel ) = FALSE;
 	virtual BOOL LeaveDungeon( FLWSUser* pUser, DWORD dwWorldId ) = FALSE;
 	virtual	int	GetDungeonKind( FLWSUser* pUser ) = 0;

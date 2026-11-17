@@ -57,7 +57,7 @@
 #if __VER >= 20
 
 #define METEONYKER_SUBSUMMON		// Can summon server monsters of meteonyker monsters
-#define	PARTY_WARP			// Party-wide warp is possible when set with SetPartyWarp( 1 ) in PartyDungeon.lua
+#define	PARTY_WARP			// Party-wide warp is possible when set with party_warp = true in Dungeon/PartyDungeons.toml
 #define SCRIPT_ENTER_INSTANCEDUNGEON	// Enter dungeon from script
 #define	DAILY_QUEST			// Daily quest related
 #define	INVENTORY_GENERAL54		// Inventory 42->54
