@@ -98,7 +98,7 @@ float FLDropPenalty_ByLevelDist::GetDeclineProb_Gold( const int nAttackerLevel, 
 	for( FLPenaltyRateVec::const_iterator it = m_vecPenaltyRate.begin(); it != m_vecPenaltyRate.end(); ++it )
 	{
 		const FLPenaltyRate_Data & data = *it;
-		if( data.nLevelDist <= nLevelDist )
+		if( nLevelDist <= data.nLevelDist )		// the first row whose maximum difference is not exceeded (was reversed: the gold factor of the first row, 1, always applied)
 			return data.fGoldRate;
 	}
 

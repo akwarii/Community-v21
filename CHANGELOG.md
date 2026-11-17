@@ -53,6 +53,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `ItemData/Upgrade/` (refine groups and levels, piercing, random options and their stat values, combination), each row naming its module.
 
 ### Content
+- The gold drop penalty by level difference (`DropItem/LevelPenalty.csv` `gold_factor`) applies: a reversed comparison
+  always used the first row (factor 1), so killing far weaker monsters never reduced the dropped Penya.
 - Background music plays again: Miles loads its OGG/MP3 plugins from the client folder, where they never were;
   `mssogg.asi`/`mssmp3.asi` moved from `Data/Resource` to `ThirdParty/miles` and `build.ps1` copies them next to `Neuz.exe`.
   (The asset move had also left the music list without its folder in the loader that v21 compiles; fixed.)
