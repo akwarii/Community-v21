@@ -804,3 +804,62 @@ void	CProject::Formalize( LPSTR szName, size_t cchName )
 			}
 	}
 }
+
+FLBuffGroups& FLBuffGroups::GetInstance()
+{
+	static FLBuffGroups kInstance;
+	return kInstance;
+}
+
+BOOL FLBuffGroups::Load( const char* szFile )
+{
+	m_mapGroup.clear();
+	m_setExpIcon.clear();
+
+	FLTable kTable;
+	if( kTable.Load( szFile, { { "item", FLColumn::SYMBOL, FLColumn::UNIQUE, "II_" }, { "group", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "II_" },
+		{ "exp_icon", FLColumn::BOOL, FLColumn::NOT_REQUIRED } } ) == false )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD %s: no buff groups ]" ), szFile );
+		return FALSE;
+	}
+
+	std::map< DWORD, DWORD > mapGroup;
+	std::set< DWORD > setItems, setExpIcon;
+	for( const FLRow& kRow : kTable )
+	{
+		const DWORD dwItem	= static_cast< DWORD >( kRow.Symbol( "item" ) );
+		setItems.insert( dwItem );
+		if( kRow.IsSet( "group" ) )
+			mapGroup[ dwItem ]	= static_cast< DWORD >( kRow.Symbol( "group" ) );
+		if( kRow.Bool( "exp_icon" ) )
+			setExpIcon.insert( dwItem );
+	}
+
+	BOOL bOk	= TRUE;
+	for( std::map< DWORD, DWORD >::const_iterator it = mapGroup.begin(); it != mapGroup.end(); ++it )
+	{
+		if( setItems.count( it->second ) == 0 || mapGroup.count( it->second ) != 0 )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s: item %u: the group %u must be a row without a group ]" ), szFile, it->first, it->second );
+			bOk	= FALSE;
+		}
+	}
+	if( bOk == FALSE )
+		return FALSE;
+
+	m_mapGroup.swap( mapGroup );
+	m_setExpIcon.swap( setExpIcon );
+	return TRUE;
+}
+
+DWORD FLBuffGroups::Group( DWORD dwItemId ) const
+{
+	std::map< DWORD, DWORD >::const_iterator it	= m_mapGroup.find( dwItemId );
+	return it != m_mapGroup.end() ? it->second : dwItemId;
+}
+
+bool FLBuffGroups::IsExpIcon( DWORD dwItemId ) const
+{
+	return m_setExpIcon.count( dwItemId ) != 0;
+}

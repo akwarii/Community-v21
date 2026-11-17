@@ -68,6 +68,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `ItemData/Upgrade/` (refine groups and levels, piercing, random options and their stat values, combination), each row naming its module.
 - The item drops of `Event/Events.toml` share their drops over the hours by `hour_weights` of `Event/DailyEventDrop.toml`
   (was a copy of the same 24 numbers in the code); every hour weight must be above 0.
+- `Item/BuffGroups.csv`: the EXP amplification scroll families (a buff of a member scroll is shown and saved as its group
+  scroll) and the EXP scroll buffs that share one buff icon (was three lists in the client and database server code).
 
 ### Content
 - Automatic notices (`Lua/Event.lua`, off by default): the maintenance notice "Thu 8:50" never matched the clock text
@@ -85,6 +87,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - Card combination works again for its one card, `II_GEN_MAT_ELE_LIGHTING3`: the old Lua named it without quotes, so the item id was 0
   and nothing ever matched.
 - `textClient.csv`: the colour column is optional (empty = white); the 68 plain strings moved to their own tables.
+- The client buff bar now treats the scrolls A3/A4, B3/B4 and S3/S4 like the rest of their family (one EXP icon and tooltip, the
+  group scroll's icon), as the database server already did when it loads a saved buff (`Item/BuffGroups.csv`).
 
 ### Text & translation
 - 5,778 catalog texts that nothing names any more (texts of removed windows, items and quests, the old patch client) were removed;

@@ -49,26 +49,7 @@ bool	FLSkillStringParsing::GetDataFromString( TCHAR* pszSkillString, std::vector
 
 		if( tSkillData.wType == BUFF_ITEM )
 		{
-			if( tSkillData.wId == ITEM_INDEX( 26206, II_SYS_SYS_SCR_AMPESA1 ) || tSkillData.wId == ITEM_INDEX( 26207, II_SYS_SYS_SCR_AMPESA2 ) || tSkillData.wId == ITEM_INDEX( 20659, II_SYS_SYS_SCR_AMPESA3 ) || tSkillData.wId == ITEM_INDEX( 20660, II_SYS_SYS_SCR_AMPESA4 ) )
-			{
-				tSkillData.wId = ITEM_INDEX( 26205, II_SYS_SYS_SCR_AMPESA );
-			}
-			else if( tSkillData.wId == ITEM_INDEX( 26209, II_SYS_SYS_SCR_AMPESB1 ) || tSkillData.wId == ITEM_INDEX( 26210, II_SYS_SYS_SCR_AMPESB2 ) || tSkillData.wId == ITEM_INDEX( 20661, II_SYS_SYS_SCR_AMPESB3 ) || tSkillData.wId == ITEM_INDEX( 20662, II_SYS_SYS_SCR_AMPESB4 ) )
-			{
-				tSkillData.wId = ITEM_INDEX( 26208, II_SYS_SYS_SCR_AMPESB );
-			}
-			else if( tSkillData.wId == ITEM_INDEX( 26211, II_SYS_SYS_SCR_AMPESC ) || tSkillData.wId == ITEM_INDEX( 26212, II_SYS_SYS_SCR_AMPESC1 ) || tSkillData.wId == ITEM_INDEX( 26213, II_SYS_SYS_SCR_AMPESC2 ) )
-			{
-				tSkillData.wId = ITEM_INDEX( 26211, II_SYS_SYS_SCR_AMPESC );
-			}
-			else if( tSkillData.wId == ITEM_INDEX( 26215, II_SYS_SYS_SCR_AMPESD1 ) || tSkillData.wId == ITEM_INDEX( 26216, II_SYS_SYS_SCR_AMPESD2 ) )
-			{
-				tSkillData.wId = ITEM_INDEX( 26214, II_SYS_SYS_SCR_AMPESD );
-			}
-			else if( tSkillData.wId == ITEM_INDEX( 30149, II_SYS_SYS_SCR_AMPESS1 ) || tSkillData.wId == ITEM_INDEX( 30150, II_SYS_SYS_SCR_AMPESS2 ) || tSkillData.wId == ITEM_INDEX( 20663, II_SYS_SYS_SCR_AMPESS3 ) || tSkillData.wId == ITEM_INDEX( 20664, II_SYS_SYS_SCR_AMPESS4 ) )
-			{
-				tSkillData.wId = ITEM_INDEX( 30148, II_SYS_SYS_SCR_AMPESS );
-			}
+			tSkillData.wId = static_cast< WORD >( FLBuffGroups::GetInstance().Group( tSkillData.wId ) );	// Item/BuffGroups.csv
 		}
 		//////////////////////////////////////////////////////////////////////////
 		// BEGIN110217 Removed absolute-time buff type. Use bAbsoluteTime of item spec.

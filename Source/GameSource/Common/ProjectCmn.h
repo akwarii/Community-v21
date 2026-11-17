@@ -1,6 +1,9 @@
 #ifndef __PROJECTCMN_H__
 #define	__PROJECTCMN_H__
 
+#include <map>
+#include <set>
+
 #define	MAX_OBJARRAY			8
 #define	MAX_QUICKSLOT			21
 #define	MAX_EQUIPMENT			18
@@ -1203,5 +1206,21 @@ typedef struct tagExpCharacter
 	EXPINTEGER	nLimitExp;
 }
 EXPCHARACTER, *LPEXPCHARACTER;
+
+// Item/BuffGroups.csv: item buffs that the game keeps and shows as one buff (the EXP amplification scroll families).
+// Loaded by the database server (a saved buff of a member item becomes its group item) and by the client (buff icons).
+class FLBuffGroups
+{
+public:
+	static FLBuffGroups&	GetInstance();
+
+	BOOL	Load( const char* szFile );					// logged; FALSE leaves the groups empty
+	DWORD	Group( DWORD dwItemId ) const;				// the group item of dwItemId, or dwItemId when it is in no group
+	bool	IsExpIcon( DWORD dwItemId ) const;			// an EXP scroll buff: one icon and one tooltip for all of them (client)
+
+private:
+	std::map< DWORD, DWORD >	m_mapGroup;				// member item -> group item
+	std::set< DWORD >			m_setExpIcon;
+};
 
 #endif	// __PROJECTCMN_H__

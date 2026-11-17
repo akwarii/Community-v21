@@ -10448,17 +10448,8 @@ void CWndWorld::RenderMoverBuff( CMover* pMover, C2DRender *p2DRender)
 		if( dwSkillID == ITEM_INDEX( 26790, II_PCBANG_BUFF01 ) )	// Hide PC room buffs
 			continue;
 
-		if( dwSkillID == ITEM_INDEX( 26205, II_SYS_SYS_SCR_AMPESA ) || dwSkillID == ITEM_INDEX( 26206, II_SYS_SYS_SCR_AMPESA1 ) || dwSkillID == ITEM_INDEX( 26207, II_SYS_SYS_SCR_AMPESA2 ) )
-			dwSkillID = ITEM_INDEX( 26205, II_SYS_SYS_SCR_AMPESA );
-		else if( dwSkillID == ITEM_INDEX( 26208, II_SYS_SYS_SCR_AMPESB ) || dwSkillID == ITEM_INDEX( 26209, II_SYS_SYS_SCR_AMPESB1 ) || dwSkillID == ITEM_INDEX( 26210, II_SYS_SYS_SCR_AMPESB2 ) )
-			dwSkillID = ITEM_INDEX( 26208, II_SYS_SYS_SCR_AMPESB );
-		else if( dwSkillID == ITEM_INDEX( 26211, II_SYS_SYS_SCR_AMPESC ) || dwSkillID == ITEM_INDEX( 26212, II_SYS_SYS_SCR_AMPESC1 ) || dwSkillID == ITEM_INDEX( 26213, II_SYS_SYS_SCR_AMPESC2 ) )
-			dwSkillID = ITEM_INDEX( 26211, II_SYS_SYS_SCR_AMPESC );
-		else if( dwSkillID == ITEM_INDEX( 26214, II_SYS_SYS_SCR_AMPESD ) || dwSkillID == ITEM_INDEX( 26215, II_SYS_SYS_SCR_AMPESD1 ) || dwSkillID == ITEM_INDEX( 26216, II_SYS_SYS_SCR_AMPESD2 ) )
-			dwSkillID = ITEM_INDEX( 26214, II_SYS_SYS_SCR_AMPESD );
-//sun: 10, __S_ADD_EXP
-		else if( dwSkillID == ITEM_INDEX( 30148, II_SYS_SYS_SCR_AMPESS ) || dwSkillID == ITEM_INDEX( 30149, II_SYS_SYS_SCR_AMPESS1 ) || dwSkillID == ITEM_INDEX( 30150, II_SYS_SYS_SCR_AMPESS2 ) )
-			dwSkillID = ITEM_INDEX( 30148, II_SYS_SYS_SCR_AMPESS );
+		if( wType != BUFF_SKILL )
+			dwSkillID = FLBuffGroups::GetInstance().Group( dwSkillID );		// Item/BuffGroups.csv: one icon for a scroll family
 
 		SkillProp*		pSkillProp	= NULL;
 		PT_ITEM_SPEC	pItemProp	= NULL;
@@ -10520,14 +10511,7 @@ void CWndWorld::RenderMoverBuff( CMover* pMover, C2DRender *p2DRender)
 		if( pp != NULL && pp->second.m_pTexture != NULL && bCharged == FALSE )
 		{
 			DWORD dwOddTime = pBuff->GetTotal() - ( g_tmCurrent - pBuff->GetInst() );
-			if( dwSkillID == ITEM_INDEX( 26205, II_SYS_SYS_SCR_AMPESA ) || dwSkillID == ITEM_INDEX( 26206, II_SYS_SYS_SCR_AMPESA1 ) || dwSkillID == ITEM_INDEX( 26207, II_SYS_SYS_SCR_AMPESA2 )
-				|| dwSkillID == ITEM_INDEX( 26208, II_SYS_SYS_SCR_AMPESB ) || dwSkillID == ITEM_INDEX( 26209, II_SYS_SYS_SCR_AMPESB1 ) || dwSkillID == ITEM_INDEX( 26210, II_SYS_SYS_SCR_AMPESB2 )
-				|| dwSkillID == ITEM_INDEX( 26211, II_SYS_SYS_SCR_AMPESC ) || dwSkillID == ITEM_INDEX( 26212, II_SYS_SYS_SCR_AMPESC1 ) || dwSkillID == ITEM_INDEX( 26213, II_SYS_SYS_SCR_AMPESC2 )
-				|| dwSkillID == ITEM_INDEX( 26214, II_SYS_SYS_SCR_AMPESD ) || dwSkillID == ITEM_INDEX( 26215, II_SYS_SYS_SCR_AMPESD1 ) || dwSkillID == ITEM_INDEX( 26216, II_SYS_SYS_SCR_AMPESD2 )
-				|| dwSkillID == ITEM_INDEX( 30148, II_SYS_SYS_SCR_AMPESS ) || dwSkillID == ITEM_INDEX( 30149, II_SYS_SYS_SCR_AMPESS1 ) || dwSkillID == ITEM_INDEX( 30150, II_SYS_SYS_SCR_AMPESS2 )		//sun: 10, __S_ADD_EXP
-				|| dwSkillID == ITEM_INDEX( 26219, II_SYS_SYS_SCR_AMPESE ) || dwSkillID == ITEM_INDEX( 20621, II_SYS_SYS_SCR_SPAMPESE )
-				)
-
+			if( wType != BUFF_SKILL && FLBuffGroups::GetInstance().IsExpIcon( dwSkillID ) )
 			{
 				if( bExpRander == FALSE )
 				{
@@ -10572,13 +10556,7 @@ void CWndWorld::RenderMoverBuff( CMover* pMover, C2DRender *p2DRender)
 			}
 
 			BOOL bExpMsg = TRUE;
-			if( dwSkillID == ITEM_INDEX( 26205, II_SYS_SYS_SCR_AMPESA ) || dwSkillID == ITEM_INDEX( 26206, II_SYS_SYS_SCR_AMPESA1 ) || dwSkillID == ITEM_INDEX( 26207, II_SYS_SYS_SCR_AMPESA2 )
-				|| dwSkillID == ITEM_INDEX( 26208, II_SYS_SYS_SCR_AMPESB ) || dwSkillID == ITEM_INDEX( 26209, II_SYS_SYS_SCR_AMPESB1 ) || dwSkillID == ITEM_INDEX( 26210, II_SYS_SYS_SCR_AMPESB2 )
-				|| dwSkillID == ITEM_INDEX( 26211, II_SYS_SYS_SCR_AMPESC ) || dwSkillID == ITEM_INDEX( 26212, II_SYS_SYS_SCR_AMPESC1 ) || dwSkillID == ITEM_INDEX( 26213, II_SYS_SYS_SCR_AMPESC2 )
-				|| dwSkillID == ITEM_INDEX( 26214, II_SYS_SYS_SCR_AMPESD ) || dwSkillID == ITEM_INDEX( 26215, II_SYS_SYS_SCR_AMPESD1 ) || dwSkillID == ITEM_INDEX( 26216, II_SYS_SYS_SCR_AMPESD2 )
-				|| dwSkillID == ITEM_INDEX( 30148, II_SYS_SYS_SCR_AMPESS ) || dwSkillID == ITEM_INDEX( 30149, II_SYS_SYS_SCR_AMPESS1 ) || dwSkillID == ITEM_INDEX( 30150, II_SYS_SYS_SCR_AMPESS2 )		//sun: 10, __S_ADD_EXP
-				|| dwSkillID == ITEM_INDEX( 26219, II_SYS_SYS_SCR_AMPESE ) || dwSkillID == ITEM_INDEX( 20621, II_SYS_SYS_SCR_SPAMPESE )
-				)
+			if( wType != BUFF_SKILL && FLBuffGroups::GetInstance().IsExpIcon( dwSkillID ) )
 			{
 				if( bExpRander )
 					bExpMsg = FALSE;

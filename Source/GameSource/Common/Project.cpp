@@ -601,6 +601,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 #ifdef __CLIENT	// load on client only
 	CEventGeneric::GetInstance()->LoadScript( "Event/Events.toml" );
+	FLBuffGroups::GetInstance().Load( "Item/BuffGroups.csv" );	// the buff icons of the scroll families
 	LoadFilter( GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_FILTER ) );
 #endif	// __CLIENT
 

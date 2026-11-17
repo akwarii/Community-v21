@@ -153,6 +153,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 	LoadBeginPos();
 	LoadJobItem();
+	FLBuffGroups::GetInstance().Load( "Item/BuffGroups.csv" );	// the scroll families a saved buff is folded into
 
 	m_ScheduledEvents.LoadScript();
 	m_ScheduledEvents.CheckEventState();
