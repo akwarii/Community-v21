@@ -40,7 +40,16 @@ memory need of the client today. Recommendation: do this now, independently of t
 - Phase 4 replaces Miles with miniaudio (`mss32` removed; the FMOD switch is kept).
 - BugTrap's `libs/` (with the x64 lib) and the x64 configurations of `LibrarySource` are kept.
 
-Left for this plan: the Bugslayer handler (`neuzd.lib`/`NeuzD.dll`) and `CrashHandlerLib6.lib`. When the crash handler moves to BugTrap, fix the old studio report server and e-mail that `FLBugTrapper::Install` hardcodes. Step 3 starts after the cleanup's phases 1-4 are merged.
+**State 2026-11-17: phases 1-4 are merged into main** (checked):
+- `ThirdParty/directX` and `ThirdParty/miles` are gone.
+- `ThirdParty/d3dx9/x64` holds `d3dx9.lib`, `D3DX9_43.dll` and `D3DCompiler_43.dll`. The projects use `ThirdParty\d3dx9\$(PlatformTarget)`, so the x64 configurations need nothing more.
+- Music plays through miniaudio (`Common/FLMiniaudio.cpp`, `FLMusicPlayer.cpp`). The FMOD backend is removed, so its switch is no longer a 32-bit-only item.
+
+Left for step 3:
+- The Bugslayer handler: `Neuz80.vcxproj` still links `UnhandledException/neuzd.lib`, and `NeuzD.dll` ships with the client. `CrashHandlerLib6.lib` is not linked by any project. When the crash handler moves to BugTrap, fix the old studio report server and e-mail that `FLBugTrapper::Install` hardcodes.
+- `build.ps1` copies the x86 D3DX DLLs (lines 147-148): switch it to x64 in step 4.
+
+The cleanup session is now writing a new launcher/patcher (`Source/GameSource/Launcher`, x64 primary). After that it moves `LibrarySource/thread` to `std::mutex`.
 
 ### 2.2 Code that assumes 32-bit
 
@@ -85,8 +94,8 @@ readable; a 64-bit time needs a one-time DB conversion.
 2. **Platform-neutral fixes on the 32-bit build** (bulk of the work): `CAr` fixed-width (option A), `size_t`/`time_t` on the wire, ODBC
    `SQLLEN`, IOCP key types, `*LongPtr`, pointer casts, `__debugbreak`, printf formats. All of these compile and run on Win32 and must not
    change today's behaviour: prove the wire bytes with a packet dump before/after (same method as the data parity dumps).
-3. **Dependencies:** x64 DirectX SDK libs, x64 Lua lib, BugTrap x64, drop the dead libs, replace Miles and the Bugslayer handler
-   (both also improve the 32-bit build: the replacements go in first on Win32).
+3. **Dependencies:** done by the ThirdParty cleanup (D3DX x64, Lua x64, miniaudio, dead libs) except the Bugslayer handler: replace it with
+   BugTrap or `MiniDumpWriteDump`, first on Win32.
 4. **Add the x64 platform** to the `.vcxproj` and the solutions (the library projects already list x64 configurations, except
    `bugtrap80.vcxproj`; the 9 game projects do not), `build.ps1 -Platform x64`, output to `Bins/*/x64/`, smoke scripts and `setup-server.ps1` paths parameterized.
 5. **Servers on x64** one at a time (World last), mixed with 32-bit peers thanks to step 2; then the client.
