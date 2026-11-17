@@ -170,7 +170,7 @@
     <ClCompile Include="..\Common\Continent.cpp" />
     <ClCompile Include="..\Common\couple.cpp" />
     <ClCompile Include="..\Common\FLScheduledEvents.cpp" />
-    <ClCompile Include="..\Common\EventLua.cpp" />
+    <ClCompile Include="..\Common\ScheduledEventMng.cpp" />
     <ClCompile Include="..\Common\eveschool.cpp" />
     <ClCompile Include="..\Common\file.cpp" />
     <ClCompile Include="..\Common\FLCommonCheck.cpp" />
@@ -299,7 +299,7 @@
     <ClInclude Include="..\Common\data.h" />
     <ClInclude Include="..\Common\DefineCommon.h" />
     <ClInclude Include="..\Common\FLScheduledEvents.h" />
-    <ClInclude Include="..\Common\EventLua.h" />
+    <ClInclude Include="..\Common\ScheduledEventMng.h" />
     <ClInclude Include="..\Common\eveschool.h" />
     <ClInclude Include="..\Common\file.h" />
     <ClInclude Include="..\Common\FLCommonCheck.h" />

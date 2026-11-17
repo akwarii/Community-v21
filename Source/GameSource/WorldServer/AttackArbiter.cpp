@@ -140,17 +140,17 @@ int CAttackArbiter::OnDamageMsgW()
 		if( cbHandFlag & cbFlag )
 		{
 			info.nParts = (cbFlag & 0x01) ? PARTS_RWEAPON : PARTS_LWEAPON;
-#ifdef __EVENTLUA_SPAWN
+#ifdef __SCHEDULED_EVENT_SPAWN
 			const BOOL bAIOnekillMode	= m_pAttacker->m_pFSM != NULL && ( m_pAttacker->m_pFSM->GetOptionalFlags().bOneKillMode == TRUE );
 
-			if( m_pDefender->IsNPC() && (prj.m_EventLua.IsEventSpawnMonster( m_pDefender->GetIndex() ) && ( !m_pDefender->IsRank( RANK_SUPER ) && !m_pDefender->IsRank( RANK_MIDBOSS ) && !m_pDefender->IsRank( RANK_MIDBOSS )))
+			if( m_pDefender->IsNPC() && (prj.m_ScheduledEvents.IsEventSpawnMonster( m_pDefender->GetIndex() ) && ( !m_pDefender->IsRank( RANK_SUPER ) && !m_pDefender->IsRank( RANK_MIDBOSS ) && !m_pDefender->IsRank( RANK_MIDBOSS )))
 				&& !m_pAttacker->IsMode( ONEKILL_MODE )
 				&& bAIOnekillMode == FALSE )
 			{
 				nDamage = 1;
 				continue;
 			}
-#endif // __EVENTLUA_SPAWN
+#endif // __SCHEDULED_EVENT_SPAWN
 			int n = CalcDamage( &info );					// Calculate the damage. (m_dwAtkFlags may also change)
 			if( n > 0 )
 			{
@@ -355,7 +355,7 @@ int CAttackArbiter::CalcATK( ATTACK_INFO* pInfo )
 
 	if( m_pAttacker->IsPlayer() )
 	{
-		nATK += prj.m_EventLua.GetAttackPower() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_ATTACK_POWER().GetRewardValue();
+		nATK += prj.m_ScheduledEvents.GetAttackPower() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_ATTACK_POWER().GetRewardValue();
 	}
 
 	if( nATK < 0 )

@@ -2484,7 +2484,7 @@ void CDPSrvr::OnBuyItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf
 			return;
 		}
 
-		////nCost = (int)( nCost * ( prj.m_EventLua.GetShopBuyFactor() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_SHOP_BUY_FACTOR().GetRewardValue() ) );
+		////nCost = (int)( nCost * ( prj.m_ScheduledEvents.GetShopBuyFactor() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_SHOP_BUY_FACTOR().GetRewardValue() ) );
 
 
 		__int64 n64Cost	= pItemElem->GetCost();

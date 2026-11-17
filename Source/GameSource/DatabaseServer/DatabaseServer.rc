@@ -84,7 +84,7 @@ BEGIN
     END
     POPUP "Event"
     BEGIN
-        MENUITEM "LuaEvent -> Apply Now",       IDM_EVENTLUA_APPLYNOW
+        MENUITEM "Scheduled events -> Apply Now",       IDM_SCHEDULED_EVENTS_APPLYNOW
         MENUITEM SEPARATOR
         MENUITEM "PCBang -> ON",                IDM_PCBANG_ON, CHECKED
         MENUITEM "PCBang -> OFF",               IDM_PCBANG_OFF

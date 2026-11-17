@@ -105,7 +105,7 @@ public:
 
 	void	CalluspPetLog( u_long idPlayer, SERIALNUMBER iSerial, DWORD dwData, int nType, CPet* pPet );
 
-	void	SendEventLuaChanged( void );
+	void	SendScheduledEventsChanged( void );
 
 	void	SendGC1to1StateToDBSrvr( void );
 	void	SendGC1to1Tender( char cGU, u_long uGuildId, int nPenya, char cState );
@@ -156,7 +156,7 @@ private:
 	void	OnEventFlag( CAr & ar, DPID, DPID );
 
 	void	OnEventStateLua( CAr & ar, DPID, DPID );
-	void	OnEventLuaChanged( CAr & ar, DPID, DPID );
+	void	OnScheduledEventsChanged( CAr & ar, DPID, DPID );
 
 	void	OnGC1to1Open( CAr & ar, DPID, DPID );
 	void	OnGC1to1TenderGuildFromDB( CAr & ar, DPID, DPID );

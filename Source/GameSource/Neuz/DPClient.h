@@ -652,7 +652,7 @@ public:
 	void	OnGameRate( CAr & ar );
 	void	OnClearTarget( CAr & ar );
 
-	void	OnEventLuaDesc( CAr & ar );					//sun: 9, Event (Lua script applied)
+	void	OnScheduledEventDesc( CAr & ar );					//sun: 9, Event (Lua script applied)
 	void	OnRemoveAttributeResult( CAr & ar );		//sun: 10, Remove attribute refining (changed to 10th)
 
 	void    OnMotionArrive( OBJID objid, CAr & ar );

@@ -310,7 +310,7 @@ float FLDoDrop::GetItemDropRateFactor( CMover * pMonster, FLWSUser & kAttacker, 
 	float fFactor			= 1.0f;
 	fFactor					+= prj.m_fItemDropRate - 1.0f;
 	fFactor					+= CEventGeneric::GetInstance()->GetItemDropRateFactor() - 1.0f;
-	fFactor					+= prj.m_EventLua.GetItemDropRate() - 1.0f;
+	fFactor					+= prj.m_ScheduledEvents.GetItemDropRate() - 1.0f;
 	fFactor					+= ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_DROP_RATE().GetRewardValue() / ( float )REWARD_PRECISION ) - 1.0f;
 	fFactor					+= CPCBang::GetInstance()->GetPieceItemDropFactor( static_cast< FLWSUser * >( &kAttacker ) ) - 1.0f;
 
@@ -379,7 +379,7 @@ float FLDoDrop::GetItemDropRateFactor( CMover * pMonster, FLWSUser & kAttacker, 
 //
 //
 //
-//	fFactor					*= prj.m_EventLua.GetPieceItemDropRate();		//sun: 9, Event (Lua script applied)
+//	fFactor					*= prj.m_ScheduledEvents.GetPieceItemDropRate();		//sun: 9, Event (Lua script applied)
 //
 //	//sun: 12, Lord
 //
@@ -396,7 +396,7 @@ float FLDoDrop::GetItemDropRateFactor( CMover * pMonster, FLWSUser & kAttacker, 
 //
 //
 //
-//	fFactor					*= prj.m_EventLua.GetPieceItemDropRate();		//sun: 9, Event (Lua script applied)
+//	fFactor					*= prj.m_ScheduledEvents.GetPieceItemDropRate();		//sun: 9, Event (Lua script applied)
 //
 //	//sun: 12, Lord
 //
@@ -461,13 +461,13 @@ float FLDoDrop::GetGoldDropRateFactor( CMover & kMonster, FLWSUser & kAttacker )
 	nNumGold	*= prj.m_fGoldDropRate;
 	#endif // __S1108_BACK_END_SYSTEM
 
-	nNumGold	= (int)( nNumGold * prj.m_EventLua.GetGoldDropFactor() );	//sun: 9, Event (Lua script applied)
+	nNumGold	= (int)( nNumGold * prj.m_ScheduledEvents.GetGoldDropFactor() );	//sun: 9, Event (Lua script applied)
 	*/
 
 	//@@@@@@@@ Correction value
 	float fFactor			= 1.0f;
 	fFactor					+= prj.m_fGoldDropRate - 1.0f;
-	fFactor					+= prj.m_EventLua.GetGoldDropFactor() - 1.0f;
+	fFactor					+= prj.m_ScheduledEvents.GetGoldDropFactor() - 1.0f;
 
 	if( kMonster.GetProp() != NULL && kMonster.GetProp()->m_kDropItemAttr.bLevelDropPanaltyOff == FALSE )
 		fFactor				*= FLDropPenalty_ByLevelDist::GetInstance().GetDeclineProb_Gold( kAttacker.GetLevel(), kMonster.GetLevel() );
@@ -647,7 +647,7 @@ void FLDoDrop::DropGold( CMover & kMonster, FLWSUser & kAttacker, const DWORD dw
 //#else // __S1108_BACK_END_SYSTEM
 //#endif // __S1108_BACK_END_SYSTEM
 //
-//	nNumGold	= (int)( nNumGold * prj.m_EventLua.GetGoldDropFactor() );	//sun: 9, Event (Lua script applied)
+//	nNumGold	= (int)( nNumGold * prj.m_ScheduledEvents.GetGoldDropFactor() );	//sun: 9, Event (Lua script applied)
 //
 //		// Decide which seed shape to use depending on the money amount.
 //

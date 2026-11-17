@@ -5473,10 +5473,10 @@ int CMover::DoDie( CCtrl *pAttackCtrl, DWORD dwMsg )
 		if( !IsPlayer() && IsValidObj( pAttacker ) == TRUE && pAttacker->IsPlayer() )
 			CInstanceDungeonHelper::GetInstance()->SetInstanceDungeonKill( GetWorld()->GetID(), static_cast<DWORD>( this->GetLayer() ), GetProp()->dwID );
 	}
-#ifdef __EVENTLUA_SPAWN
+#ifdef __SCHEDULED_EVENT_SPAWN
 	if( IsNPC() )
-		prj.m_EventLua.RemoveSpawnedMonster( GetId() );
-#endif // __EVENTLUA_SPAWN
+		prj.m_ScheduledEvents.RemoveSpawnedMonster( GetId() );
+#endif // __SCHEDULED_EVENT_SPAWN
 
 #endif //__WORLDSERVER
 
@@ -6259,7 +6259,7 @@ void CMover::AddExperiencePartyContribution( CMover *pDead, FLWSUser* apMember[]
 
 	float fAddEventExp = 0.0f;	// Party experience event
 
-	fAddEventExp = static_cast<float>( static_cast<float>( fExpValue ) * ( prj.m_EventLua.GetTroupeExpUpFactor( static_cast<DWORD>( nMemberSize ) ) - 1.0f ) );
+	fAddEventExp = static_cast<float>( static_cast<float>( fExpValue ) * ( prj.m_ScheduledEvents.GetTroupeExpUpFactor( static_cast<DWORD>( nMemberSize ) ) - 1.0f ) );
 
 	if( fAddEventExp < 0.0f )
 	{
@@ -7264,7 +7264,7 @@ BOOL CMover::DropItem( CMover* pAttacker )
 				pEventItem	= CEventGeneric::GetInstance()->GetItem( &nNum );
 			}
 			//sun: 9, event (Lua script applied)
-			std::map<DWORD, int> mapItemList = prj.m_EventLua.GetItem( lpMoverProp->dwLevel );
+			std::map<DWORD, int> mapItemList = prj.m_ScheduledEvents.GetItem( lpMoverProp->dwLevel );
 
 			for( std::map<DWORD, int>::iterator it=mapItemList.begin(); it!=mapItemList.end(); it++ )
 			{
@@ -7532,10 +7532,10 @@ BOOL CMover::DropItem( CMover* pAttacker )
 			if( CEventMonster::GetInstance()->SetEventMonster( lpMoverProp->dwID ) )
 				bAdjDropRate = FALSE;
 #endif // __EVENT_MONSTER
-#ifdef __EVENTLUA_SPAWN
-			if( prj.m_EventLua.IsEventSpawnMonster( lpMoverProp->dwID ) )
+#ifdef __SCHEDULED_EVENT_SPAWN
+			if( prj.m_ScheduledEvents.IsEventSpawnMonster( lpMoverProp->dwID ) )
 				bAdjDropRate = FALSE;
-#endif // __EVENTLUA_SPAWN
+#endif // __SCHEDULED_EVENT_SPAWN
 			if( bAdjDropRate )
 			{
 				int d	= pAttacker->m_nLevel - (int)lpMoverProp->dwLevel;
@@ -7696,7 +7696,7 @@ BOOL CMover::DropItem( CMover* pAttacker )
 							nNumGold	*= prj.m_fGoldDropRate;
 #endif // __S1108_BACK_END_SYSTEM
 
-							nNumGold	= (int)( nNumGold * prj.m_EventLua.GetGoldDropFactor() );	//sun: 9, event (Lua script applied)
+							nNumGold	= (int)( nNumGold * prj.m_ScheduledEvents.GetGoldDropFactor() );	//sun: 9, event (Lua script applied)
 
 							if( lpMoverProp->dwFlying )
 							{

@@ -105,7 +105,7 @@ CDPTrans::CDPTrans()
 
 	ON_MSG( PACKETTYPE_CALL_USP_PET_LOG, OnCalluspPetLog );
 
-	ON_MSG( PACKETTYPE_EVENTLUA_CHANGED, OnEventLuaChanged);
+	ON_MSG( PACKETTYPE_SCHEDULED_EVENTS_CHANGED, OnScheduledEventsChanged);
 
 	ON_MSG( PACKETTYPE_EVE_RECOMMEND, OnEveRecommend );
 
@@ -331,15 +331,15 @@ void CDPTrans::OnAddConnection( DPID dpid )
 	PostQueuedCompletionStatus( g_DbManager.m_hIOCPGuild, 1, dpid, NULL );
 
 	SendEventGeneric( dpid );
-	prj.m_EventLua.m_Access.Enter();
-	std::vector<BYTE> vecEventList = prj.m_EventLua.GetEventList();
-	prj.m_EventLua.m_Access.Leave();
+	prj.m_ScheduledEvents.m_Access.Enter();
+	std::vector<BYTE> vecEventList = prj.m_ScheduledEvents.GetEventList();
+	prj.m_ScheduledEvents.m_Access.Leave();
 	if( !vecEventList.empty() )
 	{
 		std::map<BYTE, BOOL> mapEventList;
 		for( DWORD i=0; i<vecEventList.size(); i++ )
 			mapEventList.insert(std::make_pair( vecEventList.at( i ), TRUE ) );
-		SendEventLuaState( mapEventList, FALSE, dpid );
+		SendScheduledEventState( mapEventList, FALSE, dpid );
 	}
 
 	LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus		= g_DbManager.AllocRequest();
@@ -1341,9 +1341,9 @@ void CDPTrans::SendEventFlag( DWORD dwFlag )
 	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
-void CDPTrans::SendEventLuaState( std::map<BYTE, BOOL> mapState, BOOL bTextOut, DPID dpId )
+void CDPTrans::SendScheduledEventState( std::map<BYTE, BOOL> mapState, BOOL bTextOut, DPID dpId )
 {
-	BEFORESENDDUAL( ar, PACKETTYPE_EVENTLUA_STATE, DPID_UNKNOWN, DPID_UNKNOWN );
+	BEFORESENDDUAL( ar, PACKETTYPE_SCHEDULED_EVENT_STATE, DPID_UNKNOWN, DPID_UNKNOWN );
 	ar << bTextOut;
 	ar << mapState.size();
 	for( std::map<BYTE, BOOL>::iterator it = mapState.begin(); it != mapState.end(); ++it )
@@ -1351,20 +1351,20 @@ void CDPTrans::SendEventLuaState( std::map<BYTE, BOOL> mapState, BOOL bTextOut, 
 	SEND( ar, this, dpId );
 }
 
-void CDPTrans::SendEventLuaChanged( void )
+void CDPTrans::SendScheduledEventsChanged( void )
 {
-	BEFORESENDDUAL( ar, PACKETTYPE_EVENTLUA_CHANGED, DPID_UNKNOWN, DPID_UNKNOWN );
+	BEFORESENDDUAL( ar, PACKETTYPE_SCHEDULED_EVENTS_CHANGED, DPID_UNKNOWN, DPID_UNKNOWN );
 	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
-void CDPTrans::OnEventLuaChanged( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
+void CDPTrans::OnScheduledEventsChanged( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
-	prj.m_EventLua.m_Access.Enter();
-	prj.m_EventLua.LoadScript();
-	SendEventLuaChanged();
-	if( prj.m_EventLua.CheckEventState() )
-		SendEventLuaState( prj.m_EventLua.m_mapState, FALSE );
-	prj.m_EventLua.m_Access.Leave();
+	prj.m_ScheduledEvents.m_Access.Enter();
+	prj.m_ScheduledEvents.LoadScript();
+	SendScheduledEventsChanged();
+	if( prj.m_ScheduledEvents.CheckEventState() )
+		SendScheduledEventState( prj.m_ScheduledEvents.m_mapState, FALSE );
+	prj.m_ScheduledEvents.m_Access.Leave();
 }
 
 void CDPTrans::OnEveRecommend( CAr & /*ar*/, DPID /*dpid*/, DPID /*dpidCache*/, DPID /*dpidUser*/, LPBYTE lpBuf, u_long uBufSize )

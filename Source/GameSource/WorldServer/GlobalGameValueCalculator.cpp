@@ -13,7 +13,7 @@ BOOL 						FLGetGlobalBuyFactor( __int64 & io_n64Gold )
 
 	// 100% - ( discount rate 1 + discount rate 2 )
 	const int nTotRate	= REWARD_PRECISION
-		- ( ( REWARD_PRECISION - ( int )( prj.m_EventLua.GetShopBuyFactor() * REWARD_PRECISION ) )
+		- ( ( REWARD_PRECISION - ( int )( prj.m_ScheduledEvents.GetShopBuyFactor() * REWARD_PRECISION ) )
 		+ ( REWARD_PRECISION - GLOBAL_REWARD_ALARM_SHOP_BUY_FACTOR().GetRewardValue() ) );
 
 	io_n64Gold			= ( __int64 )( ( io_n64Gold * ( __int64 )nTotRate ) / REWARD_PRECISION );
@@ -31,7 +31,7 @@ BOOL 						FLGetGlobalSellFactor( int & io_nGold )
 
 	// 100% - ( discount rate 1 + discount rate 2 )
 	const int nTotRate	= REWARD_PRECISION
-		- ( ( REWARD_PRECISION - ( int )( prj.m_EventLua.GetShopSellFactor() * REWARD_PRECISION ) )
+		- ( ( REWARD_PRECISION - ( int )( prj.m_ScheduledEvents.GetShopSellFactor() * REWARD_PRECISION ) )
 		+ ( REWARD_PRECISION - GLOBAL_REWARD_ALARM_SHOP_SELL_FACTOR().GetRewardValue() ) );
 
 	const __int64 n64Gold		= ( __int64 )( ( ( __int64 )io_nGold * ( __int64 )nTotRate ) / REWARD_PRECISION );

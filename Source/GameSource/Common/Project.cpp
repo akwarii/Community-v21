@@ -632,7 +632,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	}
 
 #if defined(__WORLDSERVER) // __WORLDSERVER
-	prj.m_EventLua.LoadScript();
+	prj.m_ScheduledEvents.LoadScript();
 #endif // __WORLDSERVER
 
 	//sun: 11, one-on-one guild war

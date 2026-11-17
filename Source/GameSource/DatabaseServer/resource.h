@@ -29,7 +29,7 @@
 #define ID_MENUITEM32774                32774
 #define ID_MENUITEM_ACCOUNT_CREATE      32774
 #define IDM_TEST                        32775
-#define IDM_EVENTLUA_APPLYNOW           32778
+#define IDM_SCHEDULED_EVENTS_APPLYNOW           32778
 #define IDM_PCBANG_ON                   32779
 #define IDM_PCBANG_OFF                  32780
 #define IDM_QUIZEVENT_APPLYNOW          32781

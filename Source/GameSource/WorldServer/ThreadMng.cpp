@@ -278,10 +278,10 @@ void CRunObject::Run( void )
 				g_dpDBClient.ReceiveMessage();
 			}
 
-		#ifdef __EVENTLUA_KEEPCONNECT
+		#ifdef __SCHEDULED_EVENT_KEEPCONNECT
 			if( timeoutReadAccount.TimeoutReset( g_tmCurrent ) )
-				prj.m_EventLua.KeepConnectEventProcess();
-		#endif // __EVENTLUA_KEEPCONNECT
+				prj.m_ScheduledEvents.KeepConnectEventProcess();
+		#endif // __SCHEDULED_EVENT_KEEPCONNECT
 
 			if( timeoutRespawn.TimeoutReset( g_tmCurrent ) )
 			{
@@ -334,9 +334,9 @@ void CRunObject::Run( void )
 				// Random event monster, ticks once per second
 				CRangdaController::Instance()->OnTimer();
 
-	#ifdef __EVENTLUA_SPAWN
-				prj.m_EventLua.EventSpawnProcess();
-	#endif // __EVENTLUA_SPAWN
+	#ifdef __SCHEDULED_EVENT_SPAWN
+				prj.m_ScheduledEvents.EventSpawnProcess();
+	#endif // __SCHEDULED_EVENT_SPAWN
 			}
 
 			if( timeoutCallTheRoll.TimeoutReset( g_tmCurrent ) )	// Per minute

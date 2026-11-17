@@ -178,9 +178,9 @@ void FLWSUser::Init( DPID dpidCache, DPID dpidUser )
 	m_idProposer	= 0;
 	m_cbProcessCouple	= 0;
 
-#ifdef __EVENTLUA_KEEPCONNECT
+#ifdef __SCHEDULED_EVENT_KEEPCONNECT
 	m_dwTickKeepConnect = GetTickCount();
-#endif // __EVENTLUA_KEEPCONNECT
+#endif // __SCHEDULED_EVENT_KEEPCONNECT
 
 	m_nRestPoint = 0;
 	m_nPrevRestPoint = 0;
@@ -430,11 +430,11 @@ void FLWSUser::Process()
 		m_dwTickSFS	+= 1000;	// Error per second is 33 ms on average	- Kang
 		CheckFiniteItem();
 
-		prj.m_EventLua.SetCoupon( this, dwTick );
+		prj.m_ScheduledEvents.SetCoupon( this, dwTick );
 
-#ifdef __EVENTLUA_KEEPCONNECT
-		prj.m_EventLua.SetKeepConnectEvent( this, dwTick );
-#endif // __EVENTLUA_KEEPCONNECT
+#ifdef __SCHEDULED_EVENT_KEEPCONNECT
+		prj.m_ScheduledEvents.SetKeepConnectEvent( this, dwTick );
+#endif // __SCHEDULED_EVENT_KEEPCONNECT
 
 		g_pMadrigalGift->OnKeepConnection( this, dwTick );
 
@@ -454,7 +454,7 @@ void FLWSUser::Process()
 #else	// __LAYER_1015
 				g_dpDBClient.SavePlayer( this, pWorld->GetID(), GetPos() );
 #endif	// __LAYER_1015
-				AddEventLuaDesc();
+				AddScheduledEventDesc();
 			}
 
 			if( GuildHouseMng->IsGuildHouse( pWorld->GetID() ) && static_cast< u_long >( GetLayer() ) == m_idGuild )
@@ -1499,7 +1499,7 @@ void FLWSUser::AddSeasonEffect()
 
 	g_pSeasonEffect->serializeEffect( m_Snapshot.ar );
 
-	m_Snapshot.ar.WriteString( prj.m_EventLua.GetWeatherEventTitle().c_str() );
+	m_Snapshot.ar.WriteString( prj.m_ScheduledEvents.GetWeatherEventTitle().c_str() );
 }
 
 void FLWSUser::AddPartyChat( const CHAR* lpName, const CHAR* lpString, OBJID objid )
@@ -1971,14 +1971,14 @@ void FLWSUser::AddFlyffEvent( void )
 
 }
 
-void FLWSUser::AddEventLuaDesc( int nState, string strDesc )
+void FLWSUser::AddScheduledEventDesc( int nState, string strDesc )
 {
 	if( strDesc.length() == 0 ) return;
 	if( IsDelete() )	return;
 
 	m_Snapshot.cb++;
 	m_Snapshot.ar << GetId();
-	m_Snapshot.ar << SNAPSHOTTYPE_EVENTLUA_DESC;
+	m_Snapshot.ar << SNAPSHOTTYPE_SCHEDULED_EVENT_DESC;
 	m_Snapshot.ar << nState;
 	m_Snapshot.ar.WriteString( strDesc.c_str() );
 }
@@ -2999,11 +2999,11 @@ void FLWSUser::AdjustMailboxState( void )
 		SetNotMode( MODE_MAILBOX );
 }
 
-void FLWSUser::AddEventLuaDesc( void )
+void FLWSUser::AddScheduledEventDesc( void )
 {
-	std::vector<BYTE> vecList	= prj.m_EventLua.GetEventList();
+	std::vector<BYTE> vecList	= prj.m_ScheduledEvents.GetEventList();
 	for( int it = 0; it < (int)( vecList.size() ); it++ )
-		AddEventLuaDesc( 2, prj.m_EventLua.GetDesc( vecList.at( it ) ) );
+		AddScheduledEventDesc( 2, prj.m_ScheduledEvents.GetDesc( vecList.at( it ) ) );
 }
 
 void FLWSUser::AdjustPartyQuest( DWORD dwWorldId )
@@ -6094,8 +6094,8 @@ void FLWSUser::AddGameSetting()
 	AddGameRate( (float)( prj.m_dwVagSP ), GAME_SKILL_VAGSP );
 	AddGameRate( (float)( prj.m_dwExpertSP ), GAME_SKILL_EXPERTSP );
 	AddGameRate( (float)( prj.m_dwProSP ), GAME_SKILL_PROSP );
-	AddGameRate( prj.m_EventLua.GetShopBuyFactor(), GAME_RATE_SHOP_BUY );
-	AddGameRate( prj.m_EventLua.GetShopSellFactor(), GAME_RATE_SHOP_SELL );
+	AddGameRate( prj.m_ScheduledEvents.GetShopBuyFactor(), GAME_RATE_SHOP_BUY );
+	AddGameRate( prj.m_ScheduledEvents.GetShopSellFactor(), GAME_RATE_SHOP_SELL );
 	if( ((CMover*)this)->IsAuthHigher( AUTH_GAMEMASTER ) )
 	{
 		AddGameRate( prj.m_fItemDropRate, GAME_RATE_ITEMDROP );
@@ -7528,9 +7528,9 @@ void FLWSUser::AddLegendSkillResult( int nResult )
 }
 
 
-void FLWSUserManager::AddEventLua( BYTE nId, BOOL bState )
+void FLWSUserManager::AddScheduledEventState( BYTE nId, BOOL bState )
 {
-	string strDesc = prj.m_EventLua.GetDesc( nId );
+	string strDesc = prj.m_ScheduledEvents.GetDesc( nId );
 
 	std::map<DWORD, FLWSUser*>::iterator it;
 	for( it = m_users.begin(); it != m_users.end(); ++it )
@@ -7538,7 +7538,7 @@ void FLWSUserManager::AddEventLua( BYTE nId, BOOL bState )
 		FLWSUser* pUser = it->second;
 		if( pUser->IsValid() == FALSE )
 			continue;
-		pUser->AddEventLuaDesc( (int)bState, strDesc );
+		pUser->AddScheduledEventDesc( (int)bState, strDesc );
 	}
 }
 

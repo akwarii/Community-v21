@@ -32,7 +32,7 @@ public:
 	void	SendCloseExistingConnection( const char* lpszAccount, LONG lError );
 
 	void	SendUpdatePlayerData( u_long idPlayer, PlayerData* pPlayerData );
-	void	SendEventLuaNotice();
+	void	SendScheduledEventNotice();
 
 #ifdef __GUILD_HOUSE_MIDDLE
 	void	SendNoticeMessage( const TCHAR* szNotice );

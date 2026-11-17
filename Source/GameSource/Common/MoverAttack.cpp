@@ -261,11 +261,11 @@ bool CMover::isUnconditionedHit( CMover* pDefender ) const
 #endif //__WORLDSERVER
 
 
-#ifdef __EVENTLUA_SPAWN
-	if( IsPlayer() && pDefender->IsNPC() && prj.m_EventLua.IsEventSpawnMonster( pDefender->GetIndex() ) ) {
+#ifdef __SCHEDULED_EVENT_SPAWN
+	if( IsPlayer() && pDefender->IsNPC() && prj.m_ScheduledEvents.IsEventSpawnMonster( pDefender->GetIndex() ) ) {
 		return true;
 	}
-#endif // __EVENTLUA_SPAWN
+#endif // __SCHEDULED_EVENT_SPAWN
 
 	return false;
 }
@@ -554,7 +554,7 @@ int CMover::CalcDefense( ATTACK_INFO* pInfo, BOOL bRandom )
 #if defined(__WORLDSERVER)
 	if( IsPlayer() )
 	{
-		nDefense += prj.m_EventLua.GetDefensePower() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_DEFENCE_POWER().GetRewardValue();
+		nDefense += prj.m_ScheduledEvents.GetDefensePower() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_DEFENCE_POWER().GetRewardValue();
 	}
 #endif
 

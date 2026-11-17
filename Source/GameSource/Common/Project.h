@@ -24,7 +24,7 @@ class FLTomlTable;
 #include "UltimateWeapon.h"	//sun: 9th/10th refining __ULTIMATE
 
 #if defined(__WORLDSERVER) // __WORLDSERVER
-#include "EventLua.h"
+#include "ScheduledEventMng.h"
 #endif // __WORLDSERVER
 
 #ifdef __IMPROVE_MAP_SYSTEM
@@ -1001,7 +1001,7 @@ public:
 	CUltimateWeapon	m_UltimateWeapon;	//sun: 9th/10th refining __ULTIMATE
 
 #if defined(__WORLDSERVER) // __WORLDSERVER
-	CEventLua m_EventLua;
+	CScheduledEventMng m_ScheduledEvents;
 #endif // __WORLDSERVER
 
 #ifdef __CLIENT

@@ -73,9 +73,9 @@ public:
 	void	SendEventFlag( DWORD dwFlag );
 	void	SendEventGeneric( DPID dpid );
 
-	void	SendEventLuaState( std::map<BYTE, BOOL> mapState, BOOL bLuaChanged, DPID dpid = DPID_ALLPLAYERS );
-	void	SendEventLuaChanged( void );
-	void	OnEventLuaChanged( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
+	void	SendScheduledEventState( std::map<BYTE, BOOL> mapState, BOOL bLuaChanged, DPID dpid = DPID_ALLPLAYERS );
+	void	SendScheduledEventsChanged( void );
+	void	OnScheduledEventsChanged( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 
 	void	OnEveRecommend( CAr & ar, DPID dpid, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 

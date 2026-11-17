@@ -10,7 +10,7 @@
 // (Event/Notices.toml). They were the Lua scripts Lua/Event.lua and
 // Lua/Func/EventFunc.lua; this class gives the answers their functions gave
 // (GetEventState, IsNoticeTime, GetExpFactor, GetItem, GetLevelUpGift, ...).
-// CEventLua (EventLua.cpp) asks it and does the game side (the proxy of the
+// CScheduledEventMng (ScheduledEventMng.cpp) asks it and does the game side (the proxy of the
 // world server, drops, gifts, spawns, mails, packets).
 //
 // An event is numbered from 1 in file order. Its state (0 or 1) is set by

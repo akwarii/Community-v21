@@ -392,14 +392,14 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 						CDPTrans::GetInstance()->OnSaveConcurrentUserNumber( ar, DPID_UNKNOWN, DPID_UNKNOWN, DPID_UNKNOWN, lpBuf, nBufSize );
 						break;
 					}
-				case IDM_EVENTLUA_APPLYNOW:
+				case IDM_SCHEDULED_EVENTS_APPLYNOW:
 					{
-						prj.m_EventLua.m_Access.Enter();
-						prj.m_EventLua.LoadScript();
-						CDPTrans::GetInstance()->SendEventLuaChanged();
-						if( prj.m_EventLua.CheckEventState() )
-							CDPTrans::GetInstance()->SendEventLuaState( prj.m_EventLua.m_mapState, FALSE );
-						prj.m_EventLua.m_Access.Leave();
+						prj.m_ScheduledEvents.m_Access.Enter();
+						prj.m_ScheduledEvents.LoadScript();
+						CDPTrans::GetInstance()->SendScheduledEventsChanged();
+						if( prj.m_ScheduledEvents.CheckEventState() )
+							CDPTrans::GetInstance()->SendScheduledEventState( prj.m_ScheduledEvents.m_mapState, FALSE );
+						prj.m_ScheduledEvents.m_Access.Leave();
 					}
 					break;
 				case IDM_PCBANG_ON:
@@ -448,14 +448,14 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 						{
 							if( CEventGeneric::GetInstance()->Run() )
 							CDPTrans::GetInstance()->SendEventFlag( CEventGeneric::GetInstance()->GetFlag() );
-							prj.m_EventLua.m_Access.Enter();
+							prj.m_ScheduledEvents.m_Access.Enter();
 
-							if( prj.m_EventLua.IsNoticeTime() )
-								g_dpCoreSrvr.SendEventLuaNotice();
+							if( prj.m_ScheduledEvents.IsNoticeTime() )
+								g_dpCoreSrvr.SendScheduledEventNotice();
 
-							if( prj.m_EventLua.CheckEventState() )
-								CDPTrans::GetInstance()->SendEventLuaState( prj.m_EventLua.m_mapState, TRUE );
-							prj.m_EventLua.m_Access.Leave();
+							if( prj.m_ScheduledEvents.CheckEventState() )
+								CDPTrans::GetInstance()->SendScheduledEventState( prj.m_ScheduledEvents.m_mapState, TRUE );
+							prj.m_ScheduledEvents.m_Access.Leave();
 
 							if( prj.m_GuildCombat1to1.CheckOpenTIme() == 1
 								&& prj.m_GuildCombat1to1.m_nState == CGuildCombat1to1Mng::GC1TO1_CLOSE )

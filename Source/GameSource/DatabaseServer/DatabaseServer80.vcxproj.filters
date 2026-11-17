@@ -204,7 +204,7 @@
     <ClCompile Include="..\Common\FLScheduledEvents.cpp">
       <Filter>Neuz Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Common\EventLua.cpp">
+    <ClCompile Include="..\Common\ScheduledEventMng.cpp">
       <Filter>Neuz Files\Common Files</Filter>
     </ClCompile>
     <ClCompile Include="..\Common\eveschool.cpp">
@@ -548,7 +548,7 @@
     <ClInclude Include="..\Common\FLScheduledEvents.h">
       <Filter>Neuz Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\Common\EventLua.h">
+    <ClInclude Include="..\Common\ScheduledEventMng.h">
       <Filter>Neuz Files\Common Files</Filter>
     </ClInclude>
     <ClInclude Include="..\Common\eveschool.h">

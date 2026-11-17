@@ -467,11 +467,11 @@ void CDPCoreSrvr::SendRemovePlayerFriend( u_long uPlayerId, u_long uFriendId )
 	SEND( ar, this, DPID_ALLPLAYERS );
 }
 
-void CDPCoreSrvr::SendEventLuaNotice()
+void CDPCoreSrvr::SendScheduledEventNotice()
 {
-	BEFORESEND( ar, PACKETTYPE_EVENTLUA_NOTICE );
+	BEFORESEND( ar, PACKETTYPE_SCHEDULED_EVENT_NOTICE );
 	std::vector<std::string> vecstrMessage;
-	vecstrMessage = prj.m_EventLua.GetNoticeMessage();
+	vecstrMessage = prj.m_ScheduledEvents.GetNoticeMessage();
 	ar << vecstrMessage.size();
 	for( DWORD i=0; i<vecstrMessage.size(); i++ )
 	{
@@ -485,7 +485,7 @@ void CDPCoreSrvr::SendNoticeMessage( const TCHAR* szNotice )
 {
 	if( _tcslen( szNotice ) > 0 )
 	{
-		BEFORESEND( ar, PACKETTYPE_EVENTLUA_NOTICE );
+		BEFORESEND( ar, PACKETTYPE_SCHEDULED_EVENT_NOTICE );
 		ar << 1;
 		ar.WriteString( szNotice );
 		SEND( ar, this, DPID_ALLPLAYERS );

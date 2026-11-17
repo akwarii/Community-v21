@@ -34,7 +34,7 @@ CDPDatabaseClient::CDPDatabaseClient()
 
 	ON_MSG( PACKETTYPE_UPDATE_PLAYER_DATA, OnUpdatePlayerData );
 
-	ON_MSG( PACKETTYPE_EVENTLUA_NOTICE, OnEventNotice );
+	ON_MSG( PACKETTYPE_SCHEDULED_EVENT_NOTICE, OnEventNotice );
 
 	ON_MSG( PACKETTYPE_REMOVEFRIEND, OnRemovePlayerFriend );
 

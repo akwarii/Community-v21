@@ -289,7 +289,7 @@ int		FLItemShopping::CreateItemFromNPC( FLWSUser* pUser, const PT_PACKET_SHOPPIN
 							return ERR_SUMCOST_OVERFLOW;
 						}
 
-						////n64Cost = (__int64)( (float)n64Cost * ( prj.m_EventLua.GetShopBuyFactor() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_SHOP_BUY_FACTOR().GetRewardValue() ) );
+						////n64Cost = (__int64)( (float)n64Cost * ( prj.m_ScheduledEvents.GetShopBuyFactor() + nsCooperativeContributions::GLOBAL_REWARD_ALARM_SHOP_BUY_FACTOR().GetRewardValue() ) );
 
 						if( pItemElem->IsPerin() == TRUE )
 						{

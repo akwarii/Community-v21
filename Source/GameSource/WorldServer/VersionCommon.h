@@ -24,10 +24,10 @@
 
 #define		__VENDOR_1106				// Characters allowed in private shops
 
-#define		__EVENTLUA_GIFT				// Give item on level-up to a specific level TODO defined only in worldserver
-#define		__EVENTLUA_CHEEREXP			// Lua event - cheer experience setting TODO defined only in worldserver
-#define		__EVENTLUA_SPAWN			// Item and monster spawn event
-#define		__EVENTLUA_KEEPCONNECT		// Cumulative login item reward event
+#define		__SCHEDULED_EVENT_GIFT				// Give item on level-up to a specific level TODO defined only in worldserver
+#define		__SCHEDULED_EVENT_CHEEREXP			// Lua event - cheer experience setting TODO defined only in worldserver
+#define		__SCHEDULED_EVENT_SPAWN			// Item and monster spawn event
+#define		__SCHEDULED_EVENT_KEEPCONNECT		// Cumulative login item reward event
 
 
 #define		__EVENT_MONSTER				// Event monster (WorldServer) TODO defined only in worldserver

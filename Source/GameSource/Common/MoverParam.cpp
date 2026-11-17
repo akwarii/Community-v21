@@ -1166,9 +1166,9 @@ BOOL CMover::AddExperience( EXPINTEGER nExp, BOOL bFirstCall, BOOL bMultiPly, BO
 					}
 
 					((FLWSUser*)this)->m_nExpLog = 0;
-#ifdef __EVENTLUA_GIFT
-					prj.m_EventLua.SetLevelUpGift( (FLWSUser*)this, m_nLevel );
-#endif // __EVENTLUA_GIFT
+#ifdef __SCHEDULED_EVENT_GIFT
+					prj.m_ScheduledEvents.SetLevelUpGift( (FLWSUser*)this, m_nLevel );
+#endif // __SCHEDULED_EVENT_GIFT
 					CCampusHelper::GetInstance()->SetLevelUpReward( (FLWSUser*)this );
 				}
 
@@ -3541,7 +3541,7 @@ float CMover::GetItemDropRateFactor( CMover* /*pAttacker*/ )
 
 	fFactor		*= CEventGeneric::GetInstance()->GetItemDropRateFactor();
 
-	const float fMulRate = ( prj.m_EventLua.GetItemDropRate() - 1.0f ) + ( ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_DROP_RATE().GetRewardValue() / ( float )REWARD_PRECISION ) - 1.0f ) + 1.0f;
+	const float fMulRate = ( prj.m_ScheduledEvents.GetItemDropRate() - 1.0f ) + ( ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_DROP_RATE().GetRewardValue() / ( float )REWARD_PRECISION ) - 1.0f ) + 1.0f;
 	fFactor			*= fMulRate;
 
 #endif	// __WORLDSERVER
@@ -3553,7 +3553,7 @@ float CMover::GetPieceItemDropRateFactor( CMover* pAttacker )
 	float fFactor	= 1.0F;
 
 #ifdef __WORLDSERVER
-	fFactor		*= prj.m_EventLua.GetPieceItemDropRate();		//sun: 9, event (Lua script applied)
+	fFactor		*= prj.m_ScheduledEvents.GetPieceItemDropRate();		//sun: 9, event (Lua script applied)
 
 //sun: 12, lord
 	ILordEvent* pEvent		= CSLord::Instance()->GetEvent();
@@ -3597,18 +3597,18 @@ float CMover::GetExpFactor( void )
 
 	if( !bGlvCheer && HasBuff( BUFF_ITEM, ITEM_INDEX( 10445, II_CHEERUP ) ) )
 	{
-#ifdef __EVENTLUA_CHEEREXP
-		if( prj.m_EventLua.GetCheerExpFactor() > 1.05f )
-			fFactor *= prj.m_EventLua.GetCheerExpFactor();
+#ifdef __SCHEDULED_EVENT_CHEEREXP
+		if( prj.m_ScheduledEvents.GetCheerExpFactor() > 1.05f )
+			fFactor *= prj.m_ScheduledEvents.GetCheerExpFactor();
 		else
-#endif // __EVENTLUA_CHEEREXP
+#endif // __SCHEDULED_EVENT_CHEEREXP
 			fFactor	*= 1.05f;
 	}
 
 #ifdef __WORLDSERVER
 
 	fFactor	*= CEventGeneric::GetInstance()->GetExpFactor();
-	const float fMulRate	= ( prj.m_EventLua.GetExpFactor() - 1.0f ) + ( ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_EXP_FACTOR().GetRewardValue() / ( float )REWARD_PRECISION ) - 1.0f ) + 1.0f;
+	const float fMulRate	= ( prj.m_ScheduledEvents.GetExpFactor() - 1.0f ) + ( ( nsCooperativeContributions::GLOBAL_REWARD_ALARM_EXP_FACTOR().GetRewardValue() / ( float )REWARD_PRECISION ) - 1.0f ) + 1.0f;
 	fFactor			*= fMulRate;
 
 	fFactor	*= prj.m_fMonsterExpRate;
@@ -3628,7 +3628,7 @@ float CMover::GetExpFactor( void )
 
 	if( g_pSeasonEffect->getEffect() == true && g_pSeasonEffect->getSeason() != SEASON_NONE )
 	{
-		fFactor *= prj.m_EventLua.GetWeatherEventExpFactor();
+		fFactor *= prj.m_ScheduledEvents.GetWeatherEventExpFactor();
 	}
 
 #endif	// __WORLDSERVER

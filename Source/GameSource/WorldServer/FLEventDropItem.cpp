@@ -65,7 +65,7 @@ void	FLEventDropItem_Mng::DropItem( CMover & kMonster, FLWSUser & kUser )
 		return;
 	}
 
-	std::map< DWORD, int > eventItem( prj.m_EventLua.GetItem( kMonster.GetLevel() ) );
+	std::map< DWORD, int > eventItem( prj.m_ScheduledEvents.GetItem( kMonster.GetLevel() ) );
 	if( eventItem.empty() ) {
 		return;
 	}

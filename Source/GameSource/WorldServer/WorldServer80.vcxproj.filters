@@ -537,7 +537,7 @@
     <ClCompile Include="..\Common\FLScheduledEvents.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
-    <ClCompile Include="..\Common\EventLua.cpp">
+    <ClCompile Include="..\Common\ScheduledEventMng.cpp">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClCompile>
     <ClCompile Include="..\Common\EventMonster.cpp">
@@ -1388,7 +1388,7 @@
     <ClInclude Include="..\Common\FLScheduledEvents.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
-    <ClInclude Include="..\Common\EventLua.h">
+    <ClInclude Include="..\Common\ScheduledEventMng.h">
       <Filter>Neuz Common Files\Common Files</Filter>
     </ClInclude>
     <ClInclude Include="..\Common\EventMonster.h">

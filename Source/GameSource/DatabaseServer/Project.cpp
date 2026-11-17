@@ -154,8 +154,8 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadBeginPos();
 	LoadJobItem();
 
-	m_EventLua.LoadScript();
-	m_EventLua.CheckEventState();
+	m_ScheduledEvents.LoadScript();
+	m_ScheduledEvents.CheckEventState();
 
 	m_GuildCombat1to1.LoadScript();
 

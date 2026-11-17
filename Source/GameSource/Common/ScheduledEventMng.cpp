@@ -1,16 +1,16 @@
-// EventLua.cpp: implementation of the CEventLua class.
+// ScheduledEventMng.cpp: the scheduled events (CScheduledEventMng): game side of FLScheduledEvents.
 //
 //////////////////////////////////////////////////////////////////////
 
 
 #include "StdAfx.h"
-#include "EventLua.h"
+#include "ScheduledEventMng.h"
 #ifdef __WORLDSERVER
 #include "../WorldServer/User.h"
-#ifdef __EVENTLUA_SPAWN
+#ifdef __SCHEDULED_EVENT_SPAWN
 #include "worldmng.h"
 extern	CWorldMng	g_WorldMng;
-#endif // __EVENTLUA_SPAWN
+#endif // __SCHEDULED_EVENT_SPAWN
 #endif // __WORLDSERVER
 #ifdef __DBSERVER
 #include "defineLanguage.h"
@@ -20,7 +20,7 @@ extern	CWorldMng	g_WorldMng;
 // Construction/Destruction
 //////////////////////////////////////////////////////////////////////
 
-CEventLua::CEventLua()
+CScheduledEventMng::CScheduledEventMng()
 {
 	Clear();
 
@@ -30,31 +30,31 @@ CEventLua::CEventLua()
 #endif // __DBSERVER
 }
 
-CEventLua::~CEventLua()
+CScheduledEventMng::~CScheduledEventMng()
 {
 	Clear();
 }
 
-void	CEventLua::Clear()
+void	CScheduledEventMng::Clear()
 {
 #ifdef __WORLDSERVER
-#ifdef __EVENTLUA_SPAWN
+#ifdef __SCHEDULED_EVENT_SPAWN
 	m_mapSpawnList.clear();			// Item and monster info to be created during a spawn event
 	m_mapMonsterId.clear();			// Needed to check whether a monster created during a spawn event is for the event
 	m_vecSpawnRegion.clear();		// Creation position (world and coordinates) info of items and monsters during a spawn event
 	m_mapSpawnedMonster.clear();	// Stores the list of monsters actually created during a spawn event (needed to delete them when the event ends)
 	m_vecEndSpawnEvent.clear();		// List of ended event IDs ( if spawn monsters remain, delete them all and then remove the ID )
-#endif // __EVENTLUA_SPAWN
-#ifdef __EVENTLUA_KEEPCONNECT
+#endif // __SCHEDULED_EVENT_SPAWN
+#ifdef __SCHEDULED_EVENT_KEEPCONNECT
 	m_vecKeepConnectUser.clear();
 	m_vecKeepConnectItem.clear();
-#endif // __EVENTLUA_KEEPCONNECT
+#endif // __SCHEDULED_EVENT_KEEPCONNECT
 	m_vecTroupeExpUpData.clear();
 #endif // __WORLDSERVER
 }
 
 #ifdef __DBSERVER
-BOOL CEventLua::IsNoticeTime()
+BOOL CScheduledEventMng::IsNoticeTime()
 {
 	if( !IsPossible() )
 		return FALSE;
@@ -62,7 +62,7 @@ BOOL CEventLua::IsNoticeTime()
 	return m_kEvents.IsNoticeTime( time( NULL ) ) ? TRUE : FALSE;
 }
 
-std::vector<std::string> CEventLua::GetNoticeMessage()
+std::vector<std::string> CScheduledEventMng::GetNoticeMessage()
 {
 	if( !IsPossible() )
 		return std::vector<std::string>();
@@ -70,7 +70,7 @@ std::vector<std::string> CEventLua::GetNoticeMessage()
 	return m_kEvents.NoticeMessages();
 }
 
-BOOL CEventLua::CheckEventState()
+BOOL CScheduledEventMng::CheckEventState()
 {
 	if( !IsPossible() )
 		return FALSE;
@@ -85,7 +85,7 @@ BOOL CEventLua::CheckEventState()
 #endif // __DBSERVER
 
 #if defined(__WORLDSERVER) || defined(__DBSERVER)
-std::vector<BYTE> CEventLua::GetEventList( BOOL bProxy )
+std::vector<BYTE> CScheduledEventMng::GetEventList( BOOL bProxy )
 {
 	std::vector<BYTE> vecList;
 
@@ -106,7 +106,7 @@ std::vector<BYTE> CEventLua::GetEventList( BOOL bProxy )
 	return vecList;
 }
 
-void CEventLua::LoadScript()
+void CScheduledEventMng::LoadScript()
 {
 	m_bRun = FALSE;
 
@@ -122,11 +122,11 @@ void CEventLua::LoadScript()
 #ifdef __WORLDSERVER
 		PrepareProxy();
 
-#ifdef __EVENTLUA_SPAWN
+#ifdef __SCHEDULED_EVENT_SPAWN
 		for( std::map<BYTE, VECSPAWNINFO>::iterator it=m_mapSpawnList.begin(); it!=m_mapSpawnList.end(); it++ )
 			m_vecEndSpawnEvent.push_back( it->first );
 		m_mapSpawnList.clear();
-#endif // __EVENTLUA_SPAWN
+#endif // __SCHEDULED_EVENT_SPAWN
 #endif // __WORLDSERVER
 
 #ifdef __DBSERVER
@@ -143,7 +143,7 @@ void CEventLua::LoadScript()
 #endif // __WORLDSERVER, __DBSERVER
 
 #ifdef __WORLDSERVER
-void CEventLua::SetState( BYTE nId, BOOL bState )
+void CScheduledEventMng::SetState( BYTE nId, BOOL bState )
 {
 	if( !IsPossible() )
 		return;
@@ -154,18 +154,18 @@ void CEventLua::SetState( BYTE nId, BOOL bState )
 		return;
 	}
 	FLINFO_LOG( PROGRAM_NAME, _T( "Event - ID:%d,  Title:%s,  State:%d" ), nId, GetDesc( nId ).c_str(), bState ? 1 : 0 );
-#ifdef __EVENTLUA_SPAWN
+#ifdef __SCHEDULED_EVENT_SPAWN
 	SetSpawnEvent( nId, bState );
-#endif // __EVENTLUA_SPAWN
+#endif // __SCHEDULED_EVENT_SPAWN
 }
 
-string CEventLua::GetDesc( BYTE nId )
+string CScheduledEventMng::GetDesc( BYTE nId )
 {
 	const FLScheduledEvents::Event* pEvent = IsPossible() ? m_kEvents.Find( nId ) : NULL;
 	return pEvent != NULL ? pEvent->title : string();
 }
 
-std::map<DWORD, int> CEventLua::GetItem( DWORD dwLevel )
+std::map<DWORD, int> CScheduledEventMng::GetItem( DWORD dwLevel )
 {
 	std::map<DWORD, int> mapItem;
 
@@ -184,7 +184,7 @@ std::map<DWORD, int> CEventLua::GetItem( DWORD dwLevel )
 	return mapItem;
 }
 
-float CEventLua::GetExpFactor( BOOL bProxy )
+float CScheduledEventMng::GetExpFactor( BOOL bProxy )
 {
 	if( !IsPossible() )
 		return 1.0f;
@@ -195,7 +195,7 @@ float CEventLua::GetExpFactor( BOOL bProxy )
 	return static_cast<float>( m_kEvents.ExpFactor() );
 }
 
-float CEventLua::GetItemDropRate( BOOL bProxy )
+float CScheduledEventMng::GetItemDropRate( BOOL bProxy )
 {
 	if( !IsPossible() )
 		return 1.0f;
@@ -206,7 +206,7 @@ float CEventLua::GetItemDropRate( BOOL bProxy )
 	return static_cast<float>( m_kEvents.ItemDropRate() );
 }
 
-float CEventLua::GetPieceItemDropRate( BOOL bProxy )
+float CScheduledEventMng::GetPieceItemDropRate( BOOL bProxy )
 {
 	if( !IsPossible() )
 		return 1.0f;
@@ -217,7 +217,7 @@ float CEventLua::GetPieceItemDropRate( BOOL bProxy )
 	return static_cast<float>( m_kEvents.PieceItemDropRate() );
 }
 
-float CEventLua::GetGoldDropFactor( BOOL bProxy )
+float CScheduledEventMng::GetGoldDropFactor( BOOL bProxy )
 {
 	if( !IsPossible() )
 		return 1.0f;
@@ -228,7 +228,7 @@ float CEventLua::GetGoldDropFactor( BOOL bProxy )
 	return static_cast<float>( m_kEvents.GoldDropFactor() );
 }
 
-void CEventLua::GetAllEventList( FLWSUser* pUser )
+void CScheduledEventMng::GetAllEventList( FLWSUser* pUser )
 {
 	if( !IsPossible() )
 		return;
@@ -238,7 +238,7 @@ void CEventLua::GetAllEventList( FLWSUser* pUser )
 		pUser->AddText( vecLines[i].c_str() );
 }
 
-void CEventLua::GetEventInfo( FLWSUser* pUser, int nId )
+void CScheduledEventMng::GetEventInfo( FLWSUser* pUser, int nId )
 {
 	if( !IsPossible() )
 		return;
@@ -248,7 +248,7 @@ void CEventLua::GetEventInfo( FLWSUser* pUser, int nId )
 		pUser->AddText( vecLines[i].c_str() );
 }
 
-int CEventLua::GetAttackPower( BOOL bProxy )
+int CScheduledEventMng::GetAttackPower( BOOL bProxy )
 {
 	if( !IsPossible() )
 		return 0;
@@ -259,7 +259,7 @@ int CEventLua::GetAttackPower( BOOL bProxy )
 	return m_kEvents.AttackPower();
 }
 
-int CEventLua::GetDefensePower( BOOL bProxy )
+int CScheduledEventMng::GetDefensePower( BOOL bProxy )
 {
 	if( !IsPossible() )
 		return 0;
@@ -270,7 +270,7 @@ int CEventLua::GetDefensePower( BOOL bProxy )
 	return m_kEvents.DefensePower();
 }
 
-DWORD CEventLua::GetCouponEvent( BOOL bProxy )
+DWORD CScheduledEventMng::GetCouponEvent( BOOL bProxy )
 {
 	if( !IsPossible() )
 		return 0;
@@ -281,7 +281,7 @@ DWORD CEventLua::GetCouponEvent( BOOL bProxy )
 	return m_kEvents.CouponMs();
 }
 
-void CEventLua::SetCoupon( FLWSUser* pUser, DWORD dwTick )
+void CScheduledEventMng::SetCoupon( FLWSUser* pUser, DWORD dwTick )
 {
 	if( !IsPossible() )
 		return;
@@ -304,8 +304,8 @@ void CEventLua::SetCoupon( FLWSUser* pUser, DWORD dwTick )
 		pUser->m_dwTickCoupon	= dwTick;
 }
 
-#ifdef __EVENTLUA_GIFT
-void CEventLua::SetLevelUpGift( FLWSUser* pUser, int nLevel )
+#ifdef __SCHEDULED_EVENT_GIFT
+void CScheduledEventMng::SetLevelUpGift( FLWSUser* pUser, int nLevel )
 {
 	if( !IsPossible() )
 		return;
@@ -357,10 +357,10 @@ void CEventLua::SetLevelUpGift( FLWSUser* pUser, int nLevel )
 		pUser->AddDefinedText( TID_GAME_EVENT_LEVELUP_GIFT, "\"%s\"", (LPCTSTR)( itemElem.GetName() ) );
 	}
 }
-#endif // __EVENTLUA_GIFT
+#endif // __SCHEDULED_EVENT_GIFT
 
-#ifdef __EVENTLUA_CHEEREXP
-float CEventLua::GetCheerExpFactor( BOOL bProxy )
+#ifdef __SCHEDULED_EVENT_CHEEREXP
+float CScheduledEventMng::GetCheerExpFactor( BOOL bProxy )
 {
 	if( !IsPossible() )
 		return 1.0f;
@@ -370,10 +370,10 @@ float CEventLua::GetCheerExpFactor( BOOL bProxy )
 
 	return static_cast<float>( m_kEvents.CheerExpFactor() );
 }
-#endif // __EVENTLUA_CHEEREXP
+#endif // __SCHEDULED_EVENT_CHEEREXP
 
-#ifdef __EVENTLUA_SPAWN
-void CEventLua::SetSpawnEvent( BYTE nId, BOOL bState )
+#ifdef __SCHEDULED_EVENT_SPAWN
+void CScheduledEventMng::SetSpawnEvent( BYTE nId, BOOL bState )
 {
 	const FLScheduledEvents::Event* pEvent = m_kEvents.Find( nId );
 	const size_t nSize = pEvent != NULL ? pEvent->spawns.size() : 0;
@@ -444,7 +444,7 @@ void CEventLua::SetSpawnEvent( BYTE nId, BOOL bState )
 	}
 }
 
-void CEventLua::EventSpawnProcess()
+void CScheduledEventMng::EventSpawnProcess()
 {
 	if( m_vecSpawnRegion.empty() == true )
 	{
@@ -493,7 +493,7 @@ void CEventLua::EventSpawnProcess()
 
 							if( pWorld->ADDOBJ( pObj, TRUE, nDefaultLayer ) == TRUE )
 							{
-								FLTRACE_LOG( PROGRAM_NAME, _T( "Lua Spawn: type = ITEM, index = %d, world = %d, x = %f, z = %f" )
+								FLTRACE_LOG( PROGRAM_NAME, _T( "Scheduled event spawn: type = ITEM, index = %d, world = %d, x = %f, z = %f" )
 									, pItemElem->m_dwItemId, pWorld->GetID(), pObj->GetPos().x, pObj->GetPos().z );
 							}
 							else
@@ -527,7 +527,7 @@ void CEventLua::EventSpawnProcess()
 							if( pWorld->ADDOBJ( pMover, FALSE, nDefaultLayer ) == TRUE )
 							{
 								m_mapSpawnedMonster.insert( make_pair( pMover->GetId(), itMap->first ) );
-								FLTRACE_LOG( PROGRAM_NAME, _T( "Lua Spawn: type = MONSTER, index = %d, world = %d, x = %f, z = %f" )
+								FLTRACE_LOG( PROGRAM_NAME, _T( "Scheduled event spawn: type = MONSTER, index = %d, world = %d, x = %f, z = %f" )
 									, pSI->dwId, pWorld->GetID(), pMover->GetPos().x, pMover->GetPos().z );
 							}
 							else
@@ -545,7 +545,7 @@ void CEventLua::EventSpawnProcess()
 	DeleteEndEventProcess();
 }
 
-void CEventLua::DeleteEndEventProcess()
+void CScheduledEventMng::DeleteEndEventProcess()
 {
 	if( m_vecEndSpawnEvent.empty() == true )
 	{
@@ -591,10 +591,10 @@ void CEventLua::DeleteEndEventProcess()
 			itVec++;
 	}
 }
-#endif // __EVENTLUA_SPAWN
+#endif // __SCHEDULED_EVENT_SPAWN
 
-#ifdef __EVENTLUA_KEEPCONNECT
-void CEventLua::SetKeepConnectEvent( FLWSUser* pUser, DWORD dwTick )
+#ifdef __SCHEDULED_EVENT_KEEPCONNECT
+void CScheduledEventMng::SetKeepConnectEvent( FLWSUser* pUser, DWORD dwTick )
 {
 	if( !IsPossible() )
 		return;
@@ -616,7 +616,7 @@ void CEventLua::SetKeepConnectEvent( FLWSUser* pUser, DWORD dwTick )
 		pUser->m_dwTickKeepConnect	= dwTick;
 }
 
-DWORD CEventLua::GetKeepConnectTime( BOOL bProxy )
+DWORD CScheduledEventMng::GetKeepConnectTime( BOOL bProxy )
 {
 	if( !IsPossible() )
 		return 0;
@@ -627,7 +627,7 @@ DWORD CEventLua::GetKeepConnectTime( BOOL bProxy )
 	return m_kEvents.KeepConnectMs();
 }
 
-void CEventLua::GetKeepConnectItem()
+void CScheduledEventMng::GetKeepConnectItem()
 {
 	if( !IsPossible() )
 		return;
@@ -649,7 +649,7 @@ void CEventLua::GetKeepConnectItem()
 	}
 }
 
-void CEventLua::KeepConnectEventProcess()
+void CScheduledEventMng::KeepConnectEventProcess()
 {
 	if( !IsPossible() )
 		return;
@@ -684,9 +684,9 @@ void CEventLua::KeepConnectEventProcess()
 		++nCount;
 	}
 }
-#endif // __EVENTLUA_KEEPCONNECT
+#endif // __SCHEDULED_EVENT_KEEPCONNECT
 
-float CEventLua::GetWeatherEventExpFactor( BOOL bProxy )
+float CScheduledEventMng::GetWeatherEventExpFactor( BOOL bProxy )
 {
 	if( !IsPossible() )
 		return 1.0f;
@@ -697,7 +697,7 @@ float CEventLua::GetWeatherEventExpFactor( BOOL bProxy )
 	return static_cast<float>( m_kEvents.WeatherExpFactor() );
 }
 
-string CEventLua::GetWeatherEventTitle()
+string CScheduledEventMng::GetWeatherEventTitle()
 {
 	if( !IsPossible() )
 		return string();
@@ -705,7 +705,7 @@ string CEventLua::GetWeatherEventTitle()
 	return m_kEvents.WeatherTitle();
 }
 
-float CEventLua::GetShopBuyFactor( BOOL bProxy )
+float CScheduledEventMng::GetShopBuyFactor( BOOL bProxy )
 {
 	if( !IsPossible() )
 		return 1.0f;
@@ -716,7 +716,7 @@ float CEventLua::GetShopBuyFactor( BOOL bProxy )
 	return static_cast<float>( m_kEvents.ShopBuyFactor() );
 }
 
-float CEventLua::GetShopSellFactor( BOOL bProxy )
+float CScheduledEventMng::GetShopSellFactor( BOOL bProxy )
 {
 	if( !IsPossible() )
 		return 1.0f;
@@ -727,7 +727,7 @@ float CEventLua::GetShopSellFactor( BOOL bProxy )
 	return static_cast<float>( m_kEvents.ShopSellFactor() );
 }
 
-void CEventLua::GetTroupeExpUpEvent()
+void CScheduledEventMng::GetTroupeExpUpEvent()
 {
 	if( IsPossible() == FALSE )
 	{
@@ -758,7 +758,7 @@ void CEventLua::GetTroupeExpUpEvent()
 }
 
 
-float CEventLua::GetTroupeExpUpFactor( DWORD dwTroupeMemberCount )
+float CScheduledEventMng::GetTroupeExpUpFactor( DWORD dwTroupeMemberCount )
 {
 	float fFactor = 1.0f;
 
@@ -789,7 +789,7 @@ float CEventLua::GetTroupeExpUpFactor( DWORD dwTroupeMemberCount )
 }
 
 //////////////////////////////////////////////////////////////////////////
-// void	CEventLua::GetDailyKeepConnectEvent()
+// void	CScheduledEventMng::GetDailyKeepConnectEvent()
 //
 //
 //
@@ -799,13 +799,13 @@ float CEventLua::GetTroupeExpUpFactor( DWORD dwTroupeMemberCount )
 //
 //
 //
-// void	CEventLua::OnDailyKeepConnection( FLWSUser* pUser, const DWORD dwTick ) const
+// void	CScheduledEventMng::OnDailyKeepConnection( FLWSUser* pUser, const DWORD dwTick ) const
 //
-// bool	CEventLua::StartBurningMode( const T_BURNING_MODE & kMode )
+// bool	CScheduledEventMng::StartBurningMode( const T_BURNING_MODE & kMode )
 //
-// bool	CEventLua::EndBurningMode()
+// bool	CScheduledEventMng::EndBurningMode()
 //
-// void	CEventLua::ProcessCheckBurningMode( const time_t time )
+// void	CScheduledEventMng::ProcessCheckBurningMode( const time_t time )
 //
 // // 		FLPacketBroadCastMessageNoti toCoreSrvr;
 // // 		toCoreSrvr.byBroadCastType	= BROADCAST_TYPE_PUTSTRING;
@@ -818,7 +818,7 @@ float CEventLua::GetTroupeExpUpFactor( DWORD dwTroupeMemberCount )
 #endif // __WORLDSERVER
 
 #ifdef __WORLDSERVER
-CEventLuaProxy::CEventLuaProxy()
+CScheduledEventProxy::CScheduledEventProxy()
 :
 m_fExpFactor( 1.0f ),
 m_fItemDropRate( 1.0f ),
@@ -827,48 +827,48 @@ m_fGoldDropFactor( 1.0f ),
 m_nAttackPower( 0 ),
 m_fDefensePower( 0 ),
 m_dwCouponEvent( 0 )
-#ifdef __EVENTLUA_CHEEREXP
+#ifdef __SCHEDULED_EVENT_CHEEREXP
 ,m_fCheerExpFactor( 1.0f )
-#endif // __EVENTLUA_CHEEREXP
-#ifdef __EVENTLUA_KEEPCONNECT
+#endif // __SCHEDULED_EVENT_CHEEREXP
+#ifdef __SCHEDULED_EVENT_KEEPCONNECT
 , m_dwKeepConnect( 0 )
-#endif // __EVENTLUA_KEEPCONNECT
+#endif // __SCHEDULED_EVENT_KEEPCONNECT
 , m_fWeatherEventExpFactor( 1.0f )
 , m_fShopBuyFactor( 1.0f )
 , m_fShopSellFactor( 1.0f )
 {
 }
 
-CEventLuaProxy::~CEventLuaProxy()
+CScheduledEventProxy::~CScheduledEventProxy()
 {
 }
 
-void CEventLuaProxy::Initialize( CEventLua* pEventLua )
+void CScheduledEventProxy::Initialize( CScheduledEventMng* pScheduledEvents )
 {
-	FLTRACE_LOG( PROGRAM_NAME, _T( "CEventLuaProxy::Initialize" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "CScheduledEventProxy::Initialize" ) );
 
-	SetEventList( pEventLua->GetEventList( FALSE ) );
-	SetExpFactor( pEventLua->GetExpFactor( FALSE ) );
-	SetItemDropRate( pEventLua->GetItemDropRate( FALSE ) );
-	SetPieceItemDropRate( pEventLua->GetPieceItemDropRate( FALSE ) );
-	SetGoldDropFactor( pEventLua->GetGoldDropFactor( FALSE ) );
-	SetAttackPower( pEventLua->GetAttackPower( FALSE ) );
-	SetDefensePower( pEventLua->GetDefensePower( FALSE ) );
-	SetCouponEvent( pEventLua->GetCouponEvent( FALSE ) );
-#ifdef __EVENTLUA_CHEEREXP
-	SetCheerExpFactor( pEventLua->GetCheerExpFactor( FALSE ) );
-#endif // __EVENTLUA_CHEEREXP
-#ifdef __EVENTLUA_KEEPCONNECT
-	SetKeepConnectTime( pEventLua->GetKeepConnectTime( FALSE ) );
-	pEventLua->GetKeepConnectItem();
-#endif // __EVENTLUA_KEEPCONNECT
+	SetEventList( pScheduledEvents->GetEventList( FALSE ) );
+	SetExpFactor( pScheduledEvents->GetExpFactor( FALSE ) );
+	SetItemDropRate( pScheduledEvents->GetItemDropRate( FALSE ) );
+	SetPieceItemDropRate( pScheduledEvents->GetPieceItemDropRate( FALSE ) );
+	SetGoldDropFactor( pScheduledEvents->GetGoldDropFactor( FALSE ) );
+	SetAttackPower( pScheduledEvents->GetAttackPower( FALSE ) );
+	SetDefensePower( pScheduledEvents->GetDefensePower( FALSE ) );
+	SetCouponEvent( pScheduledEvents->GetCouponEvent( FALSE ) );
+#ifdef __SCHEDULED_EVENT_CHEEREXP
+	SetCheerExpFactor( pScheduledEvents->GetCheerExpFactor( FALSE ) );
+#endif // __SCHEDULED_EVENT_CHEEREXP
+#ifdef __SCHEDULED_EVENT_KEEPCONNECT
+	SetKeepConnectTime( pScheduledEvents->GetKeepConnectTime( FALSE ) );
+	pScheduledEvents->GetKeepConnectItem();
+#endif // __SCHEDULED_EVENT_KEEPCONNECT
 
-	SetWeatherEventExpFactor( pEventLua->GetWeatherEventExpFactor( FALSE ) );
+	SetWeatherEventExpFactor( pScheduledEvents->GetWeatherEventExpFactor( FALSE ) );
 
-	SetShopBuyFactor( pEventLua->GetShopBuyFactor( FALSE ) );
-	SetShopSellFactor( pEventLua->GetShopSellFactor( FALSE ) );
+	SetShopBuyFactor( pScheduledEvents->GetShopBuyFactor( FALSE ) );
+	SetShopSellFactor( pScheduledEvents->GetShopSellFactor( FALSE ) );
 
-	pEventLua->GetTroupeExpUpEvent();
+	pScheduledEvents->GetTroupeExpUpEvent();
 
 	//////////////////////////////////////////////////////////////////////////
 	//////////////////////////////////////////////////////////////////////////

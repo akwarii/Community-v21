@@ -2820,7 +2820,7 @@ BOOL TextCmd_GetMailGold( CScanner & /*s*/ )		{	return TRUE; }
 #endif	// __CLIENT
 
 //sun: 9, Event (Lua script applied)
-BOOL TextCmd_Lua( CScanner& s )
+BOOL TextCmd_ReloadScheduledEvents( CScanner& s )
 {
 #ifdef __WORLDSERVER
 	FLWSUser* pUser	= (FLWSUser*)s.dwValue;
@@ -2831,7 +2831,7 @@ BOOL TextCmd_Lua( CScanner& s )
 	{
 		pUser->AddText( "Scheduled events reload (Event/ScheduledEvents.toml, Event/Notices.toml)..." );
 		FLINFO_LOG( PROGRAM_NAME, _T( "Scheduled events reload... - %s" ), pUser->GetName() );
-		g_dpDBClient.SendEventLuaChanged();
+		g_dpDBClient.SendScheduledEventsChanged();
 	}
 #endif // __WORLDSERVER
 	return TRUE;
@@ -2841,7 +2841,7 @@ BOOL TextCmd_LuaEventList( CScanner& s )
 {
 #ifdef __WORLDSERVER
 	FLWSUser* pUser	= (FLWSUser*)s.dwValue;
-	prj.m_EventLua.GetAllEventList( pUser );
+	prj.m_ScheduledEvents.GetAllEventList( pUser );
 #endif // __WORLDSERVER
 	return TRUE;
 }
@@ -2850,7 +2850,7 @@ BOOL TextCmd_LuaEventInfo( CScanner& s )
 {
 #ifdef __WORLDSERVER
 	FLWSUser* pUser	= (FLWSUser*)s.dwValue;
-	prj.m_EventLua.GetEventInfo( pUser, s.GetNumber() );
+	prj.m_ScheduledEvents.GetEventInfo( pUser, s.GetNumber() );
 #endif // __WORLDSERVER
 	return TRUE;
 }
@@ -5783,7 +5783,7 @@ BEGINE_TEXTCMDFUNC_MAP
 	ON_TEXTCMDFUNC( TextCmd_Pet,					"Pet",         "pet",          "펫",     "Pet",    TCM_BOTH,  AUTH_ADMINISTRATOR, "" )
 
 //sun: 9, Event (Lua script applied)
-	ON_TEXTCMDFUNC( TextCmd_Lua,					"Lua",         "lua",          "루아",     "Lua",    TCM_SERVER,  AUTH_ADMINISTRATOR, "" )
+	ON_TEXTCMDFUNC( TextCmd_ReloadScheduledEvents,					"Lua",         "lua",          "루아",     "Lua",    TCM_SERVER,  AUTH_ADMINISTRATOR, "Reload the scheduled events: /lua event" )
 
 //sun: 11, One-on-one guild battle
 	ON_TEXTCMDFUNC( TextCmd_GC1to1Open,				"GC1TO1OPEN",		"gc1to1open",			"일대일대전오픈", "1:1 open",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )

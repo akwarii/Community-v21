@@ -119,8 +119,8 @@ CDPDatabaseClient::CDPDatabaseClient()
 	ON_MSG( PACKETTYPE_EVENT_GENERIC, OnEventGeneric );
 	ON_MSG( PACKETTYPE_EVENT_FLAG, OnEventFlag );
 
-	ON_MSG( PACKETTYPE_EVENTLUA_STATE, OnEventStateLua );
-	ON_MSG( PACKETTYPE_EVENTLUA_CHANGED, OnEventLuaChanged );
+	ON_MSG( PACKETTYPE_SCHEDULED_EVENT_STATE, OnEventStateLua );
+	ON_MSG( PACKETTYPE_SCHEDULED_EVENTS_CHANGED, OnScheduledEventsChanged );
 
 	ON_MSG( PACKETTYPE_GC1TO1_OPEN, OnGC1to1Open );
 	ON_MSG( PACKETTYPE_GC1TO1_TENDERTOSRVR, OnGC1to1TenderGuildFromDB );
@@ -879,7 +879,7 @@ void CDPDatabaseClient::OnJoin( CAr & ar, DPID dpidCache, DPID dpidUser )
 		nOnError	= 704;
 #endif	// __ON_ERROR
 
-		pUser->AddEventLuaDesc();
+		pUser->AddScheduledEventDesc();
 
 #ifdef __ON_ERROR
 		nOnError	= 705;
@@ -1556,10 +1556,10 @@ void CDPDatabaseClient::OnBaseGameSetting( CAr & ar, DPID, DPID )
 						FLTRACE_LOG( PROGRAM_NAME, _T( "%d, (%d, %d, %d, %d)" ), pRespawnInfo->m_dwIndex, pRespawnInfo->m_rect.left, pRespawnInfo->m_rect.top, pRespawnInfo->m_rect.right, pRespawnInfo->m_rect.bottom );
 #endif	// _DEBUG
 						CEventGeneric::GetInstance()->AddRegionGeneric( pMoverProp->dwLevel, pWorld->GetID(), pRespawnInfo );
-#ifdef __EVENTLUA_SPAWN
+#ifdef __SCHEDULED_EVENT_SPAWN
 						if( pWorld->GetID() == WI_WORLD_MADRIGAL )	// For now, it appears only on the Madrigal continent.
-							prj.m_EventLua.SetAddSpawnRegion( pWorld->GetID(), pRespawnInfo->m_rect );
-#endif // __EVENTLUA_SPAWN
+							prj.m_ScheduledEvents.SetAddSpawnRegion( pWorld->GetID(), pRespawnInfo->m_rect );
+#endif // __SCHEDULED_EVENT_SPAWN
 					}	// if
 				}	// if
 			}	// for
@@ -2843,17 +2843,17 @@ void CDPDatabaseClient::OnEventStateLua( CAr & ar, DPID, DPID )
 	{
 		ar >> nId;
 		ar >> bState;
-		prj.m_EventLua.SetState( nId, bState );
+		prj.m_ScheduledEvents.SetState( nId, bState );
 		if( bTextOut )
-			g_xWSUserManager->AddEventLua( nId, bState );
+			g_xWSUserManager->AddScheduledEventState( nId, bState );
 	}
-	prj.m_EventLua.PrepareProxy();
+	prj.m_ScheduledEvents.PrepareProxy();
 }
 
-void CDPDatabaseClient::OnEventLuaChanged( CAr & /*ar*/, DPID, DPID )
+void CDPDatabaseClient::OnScheduledEventsChanged( CAr & /*ar*/, DPID, DPID )
 {
-	prj.m_EventLua.LoadScript();
-	if( prj.m_EventLua.m_bRun )
+	prj.m_ScheduledEvents.LoadScript();
+	if( prj.m_ScheduledEvents.m_bRun )
 	{
 		FLINFO_LOG( PROGRAM_NAME, _T( "Event/ScheduledEvents.toml reload complete" ) );
 	}
@@ -2937,9 +2937,9 @@ void CDPDatabaseClient::CalluspPetLog( u_long idPlayer, SERIALNUMBER iSerial, DW
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-void CDPDatabaseClient::SendEventLuaChanged( void )
+void CDPDatabaseClient::SendScheduledEventsChanged( void )
 {
-	BEFORESENDDUAL( ar, PACKETTYPE_EVENTLUA_CHANGED, DPID_UNKNOWN, DPID_UNKNOWN );
+	BEFORESENDDUAL( ar, PACKETTYPE_SCHEDULED_EVENTS_CHANGED, DPID_UNKNOWN, DPID_UNKNOWN );
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 

@@ -1,12 +1,12 @@
-// EventLua.h: interface for the CEventLua class.
+// ScheduledEventMng.h: the scheduled events (CScheduledEventMng): game side of FLScheduledEvents.
 //
 // The scheduled events (Event/ScheduledEvents.toml) and the automatic notices (Event/Notices.toml) on the database and
-// world servers. The name stays from the Lua scripts they replaced (Lua/Event.lua); FLScheduledEvents holds the data and
+// world servers (they replaced the Lua scripts Lua/Event.lua + Lua/Func/EventFunc.lua); FLScheduledEvents holds the data and
 // answers the questions, this class does the game side.
 //////////////////////////////////////////////////////////////////////
 
-#if !defined(AFX_EVENTLUA_H__CB7F2A4F_B0F3_47A4_BC55_55047E95D5D2__INCLUDED_)
-#define AFX_EVENTLUA_H__CB7F2A4F_B0F3_47A4_BC55_55047E95D5D2__INCLUDED_
+#if !defined(SCHEDULEDEVENTMNG_H)
+#define SCHEDULEDEVENTMNG_H
 
 #if _MSC_VER > 1000
 #pragma once
@@ -19,12 +19,12 @@
 // #endif // __WORLDSERVER
 
 #ifdef __WORLDSERVER
-class CEventLua;
-class CEventLuaProxy
+class CScheduledEventMng;
+class CScheduledEventProxy
 {
 public:
-	CEventLuaProxy();
-	virtual	~CEventLuaProxy();
+	CScheduledEventProxy();
+	virtual	~CScheduledEventProxy();
 public:
 	std::vector<BYTE>	GetEventList()	{	return m_vEventLists;	}
 	void	SetEventList( const std::vector<BYTE> & vEventLists )	{	m_vEventLists.assign( vEventLists.begin(), vEventLists.end() );	}
@@ -42,14 +42,14 @@ public:
 	void	SetDefensePower( int fDefensePower )	{	m_fDefensePower	= fDefensePower;	}
 	DWORD	GetCouponEvent()	{	return m_dwCouponEvent;	}
 	void	SetCouponEvent( DWORD dwCouponEvent )	{	m_dwCouponEvent	= dwCouponEvent;	}
-#ifdef __EVENTLUA_CHEEREXP
+#ifdef __SCHEDULED_EVENT_CHEEREXP
 	void	SetCheerExpFactor( float fCheerExpFactor ) { m_fCheerExpFactor = fCheerExpFactor; }
 	float	GetCheerExpFactor() { return m_fCheerExpFactor; }
-#endif // __EVENTLUA_CHEEREXP
-#ifdef __EVENTLUA_KEEPCONNECT
+#endif // __SCHEDULED_EVENT_CHEEREXP
+#ifdef __SCHEDULED_EVENT_KEEPCONNECT
 	DWORD	GetKeepConnectTime()	{	return m_dwKeepConnect;	}
 	void	SetKeepConnectTime( DWORD dwKeepConnect )	{	m_dwKeepConnect	= dwKeepConnect;	}
-#endif // __EVENTLUA_KEEPCONNECT
+#endif // __SCHEDULED_EVENT_KEEPCONNECT
 
 	void	SetWeatherEventExpFactor( float fWeatherEventExpFactor )	{ m_fWeatherEventExpFactor = fWeatherEventExpFactor; }
 	float	GetWeatherEventExpFactor()	{ return m_fWeatherEventExpFactor; }
@@ -59,7 +59,7 @@ public:
 	void	SetShopSellFactor( float fShopSellFactor )	{	m_fShopSellFactor = fShopSellFactor;	}
 	float	GetShopSellFactor()	{	return m_fShopSellFactor;	}
 
-	void	Initialize( CEventLua* pEventLua );
+	void	Initialize( CScheduledEventMng* pScheduledEvents );
 private:
 	std::vector<BYTE>	m_vEventLists;
 	float	m_fExpFactor;
@@ -69,12 +69,12 @@ private:
 	int		m_nAttackPower;
 	int		m_fDefensePower;
 	DWORD	m_dwCouponEvent;
-#ifdef __EVENTLUA_CHEEREXP
+#ifdef __SCHEDULED_EVENT_CHEEREXP
 	float	m_fCheerExpFactor;
-#endif // __EVENTLUA_CHEEREXP
-#ifdef __EVENTLUA_KEEPCONNECT
+#endif // __SCHEDULED_EVENT_CHEEREXP
+#ifdef __SCHEDULED_EVENT_KEEPCONNECT
 	DWORD	m_dwKeepConnect;
-#endif // __EVENTLUA_KEEPCONNECT
+#endif // __SCHEDULED_EVENT_KEEPCONNECT
 	float	m_fWeatherEventExpFactor;
 	float	m_fShopBuyFactor;
 	float	m_fShopSellFactor;
@@ -82,11 +82,11 @@ private:
 
 #endif // __WORLDSERVER
 
-class CEventLua
+class CScheduledEventMng
 {
 public:
-	CEventLua();
-	virtual ~CEventLua();
+	CScheduledEventMng();
+	virtual ~CScheduledEventMng();
 
 	void			Clear();
 
@@ -124,15 +124,15 @@ public:
 	void			SetCoupon( FLWSUser* pUser, DWORD dwTick );
 
 	std::string			GetDesc( BYTE nId );	// x
-#ifdef __EVENTLUA_GIFT
+#ifdef __SCHEDULED_EVENT_GIFT
 	void			SetLevelUpGift( FLWSUser* pUser, int nLevel );		// x
-#endif // __EVENTLUA_GIFT
+#endif // __SCHEDULED_EVENT_GIFT
 	std::map<DWORD, int>	GetItem( DWORD dwLevel );	// x
 	void GetAllEventList( FLWSUser* pUser );	// x
 	void GetEventInfo( FLWSUser* pUser, int nId );	// x
-#ifdef __EVENTLUA_CHEEREXP
+#ifdef __SCHEDULED_EVENT_CHEEREXP
 	float GetCheerExpFactor( BOOL bProxy = TRUE );
-#endif // __EVENTLUA_CHEEREXP
+#endif // __SCHEDULED_EVENT_CHEEREXP
 
 	float			GetWeatherEventExpFactor( BOOL bProxy = TRUE );
 	std::string			GetWeatherEventTitle();
@@ -146,9 +146,9 @@ public:
 #ifdef __WORLDSERVER
 	void	PrepareProxy()	{	m_proxy.Initialize( this );	}
 private:
-	CEventLuaProxy	m_proxy;
+	CScheduledEventProxy	m_proxy;
 
-#ifdef __EVENTLUA_SPAWN
+#ifdef __SCHEDULED_EVENT_SPAWN
 private:
 	struct __SPAWNINFO
 	{
@@ -196,9 +196,9 @@ public:
 	void	EventSpawnProcess();
 	void	DeleteEndEventProcess();
 	void	RemoveSpawnedMonster( OBJID objId ) { m_mapSpawnedMonster.erase( objId ); }
-#endif // __EVENTLUA_SPAWN
+#endif // __SCHEDULED_EVENT_SPAWN
 
-#ifdef __EVENTLUA_KEEPCONNECT
+#ifdef __SCHEDULED_EVENT_KEEPCONNECT
 private:
 
 	typedef struct _T_KEEP_CONNECT_ITEM
@@ -217,7 +217,7 @@ public:
 	DWORD			GetKeepConnectTime( BOOL bProxy = TRUE );
 	void			GetKeepConnectItem();
 	void			KeepConnectEventProcess();
-#endif // __EVENTLUA_KEEPCONNECT
+#endif // __SCHEDULED_EVENT_KEEPCONNECT
 
 	private:
 
@@ -254,4 +254,4 @@ public:
 #endif // __WORLDSERVER
 };
 
-#endif // !defined(AFX_EVENTLUA_H__CB7F2A4F_B0F3_47A4_BC55_55047E95D5D2__INCLUDED_)
+#endif // !defined(SCHEDULEDEVENTMNG_H)

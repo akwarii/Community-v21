@@ -155,9 +155,9 @@ public:
 	int		m_nCoupon;
 	DWORD	m_dwTickCoupon;
 
-#ifdef __EVENTLUA_KEEPCONNECT
+#ifdef __SCHEDULED_EVENT_KEEPCONNECT
 	DWORD	m_dwTickKeepConnect;
-#endif // __EVENTLUA_KEEPCONNECT
+#endif // __SCHEDULED_EVENT_KEEPCONNECT
 
 #ifdef __PERIN_BUY_BUG
 	DWORD	m_dwLastTryBuyItem;
@@ -374,7 +374,7 @@ public:
 	void			AddCommercialElem( DWORD dwItemId, int nResistSMItemId );
 	void			AddFlyffEvent();
 
-	void			AddEventLuaDesc( int nState, string strDesc );
+	void			AddScheduledEventDesc( int nState, string strDesc );
 
 	void			AddQueryGetDestObj( OBJID objid );
 	void			AddGetDestObj( OBJID objid, OBJID objidDest, FLOAT fRange );
@@ -524,7 +524,7 @@ public:
 	void	ValidateItem( void );
 	void	AdjustGuildQuest( DWORD dwWorldId );
 	void	AdjustMailboxState( void );
-	void	AddEventLuaDesc( void );
+	void	AddScheduledEventDesc( void );
 	void	AdjustPartyQuest( DWORD dwWorldId );
 
 public:
@@ -935,7 +935,7 @@ class FLWSUserManager
 
 		void	AddSetSpeedFactor( CMover* pMover, FLOAT fSpeedFactor );
 
-		void	AddEventLua( BYTE nId, BOOL bState );
+		void	AddScheduledEventState( BYTE nId, BOOL bState );
 
 		void	AddElectionBeginCandidacy( void );
 		void	AddElectionBeginVote( int nRequirement );

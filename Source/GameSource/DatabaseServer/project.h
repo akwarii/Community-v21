@@ -5,7 +5,7 @@
 
 #include <vector>
 #include <map>
-#include <EventLua.h>
+#include <ScheduledEventMng.h>
 #include <GuildCombat1to1.h>
 
 
@@ -80,7 +80,7 @@ public:
 	MoverProp*				m_pPropMover;	// Fixed because of a memory overrun in the m_aPropMover array. 04.10.14
 	CIndexArray< tagColorText >	m_colorText;
 
-	CEventLua	m_EventLua;
+	CScheduledEventMng	m_ScheduledEvents;
 
 	CGuildCombat1to1Mng m_GuildCombat1to1;
 

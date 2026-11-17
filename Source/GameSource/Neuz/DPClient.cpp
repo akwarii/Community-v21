@@ -404,7 +404,7 @@ void CDPClient::OnSnapshot( CAr & ar )
 			case SNAPSHOTTYPE_SET_LOCAL_EVENT:			OnSetLocalEvent( ar );			break;
 			case SNAPSHOTTYPE_GAMERATE:					OnGameRate( ar );				break;
 
-			case SNAPSHOTTYPE_EVENTLUA_DESC:			OnEventLuaDesc( ar );			break;	//sun: Event (Lua script applied) - World, Trans, Neuz
+			case SNAPSHOTTYPE_SCHEDULED_EVENT_DESC:			OnScheduledEventDesc( ar );			break;	//sun: Event (Lua script applied) - World, Trans, Neuz
 			case SNAPSHOTTYPE_REMOVE_ATTRIBUTE:			OnRemoveAttributeResult( ar );	break;	//sun: Attribute refine removal (changed to 10th)
 
 			case SNAPSHOTTYPE_MOTION_ARRIVE:	OnMotionArrive( objid, ar );	break;
@@ -5886,7 +5886,7 @@ void CDPClient::OnSetLocalEvent( CAr & ar )
 }
 
 //sun: 9, Event (Lua script applied)
-void CDPClient::OnEventLuaDesc( CAr & ar )
+void CDPClient::OnScheduledEventDesc( CAr & ar )
 {
 	int nState;
 	char lpString[200];

@@ -90,6 +90,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - The guide character is called Pang everywhere (three guide and help texts still said "Infopang").
 
 ### Build & tooling
+- The scheduled event manager is named after what it does, not after Lua: `Common/ScheduledEventMng.{h,cpp}` (`CScheduledEventMng`,
+  was `EventLua.{h,cpp}` / `CEventLua`); the switches are `__SCHEDULED_EVENT_GIFT/CHEEREXP/SPAWN/KEEPCONNECT` (were `__EVENTLUA_*`).
+  The GM command stays `/lua event`.
 - The servers no longer contain Lua: every server script is data now (`Lua/` is gone). Only the client keeps the Lua host, for
   the optional per-model effect scripts of the `__BS_EFFECT_LUA` switch (`Assets/SFX/Scripts/<model>.lua`; none ship).
 - **Breaking:** the downloaded asset folders (Icon, Item, Model, Music, SFX, Skill, Sound, Theme, Weather, World) live in
