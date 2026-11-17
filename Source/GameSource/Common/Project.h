@@ -927,6 +927,7 @@ public:
 	CModelMng					m_modelMng;
 	int							m_nMoverPropSize;
 	MoverProp*					m_pPropMover;				// m_aPropMover array had a memory overrun, so it was fixed.04.10.14
+	BYTE						m_aHairColor[2][MAX_HAIR][3];	// [sex][hair mesh][r, g, b]: Character/HairColors.csv
 	CIndexArray< SkillProp >	m_aPartySkill;
 	CIndexArray< CtrlProp >		m_aPropCtrl;
 	CIndexArray< MotionProp >	m_aPropMotion;
@@ -1070,6 +1071,7 @@ public:
 	BOOL			LoadJobItem();
 	CString			GetLangScript( CScript& script );
 	BOOL			LoadCharacter( LPCTSTR szFileName );
+	BOOL			LoadHairColors( LPCTSTR szFileName );
 	BOOL			LoadEtc();
 	BOOL			LoadPropAddSkill( LPCTSTR lpszFileName );
 	void			InterpretRandomItem( LPRANDOM_ITEM pRandomItem, CScript& script );

@@ -78,6 +78,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   world ids in the code.
 - `Item/AngelSummon.toml`: the angel creation materials (Orichalcum, Moonstone), the result angels and their percent per
   material (was code in the world server).
+- `Character/HairColors.csv`: the default hair colour of each sex and hair mesh, shown for a white hair colour (was two arrays
+  in the code).
 
 ### Content
 - Automatic notices (`Lua/Event.lua`, off by default): the maintenance notice "Thu 8:50" never matched the clock text

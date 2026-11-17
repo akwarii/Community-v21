@@ -20,8 +20,6 @@ extern	CDPCertified	g_dpCertified;
 #include "../Neuz/NPGameLib.h"
 extern CNPGameLib* GetNProtect();
 
-extern BYTE  nMaleHairColor[10][3];
-extern BYTE  nFeMaleHairColor[10][3];
 
 #include "../Common/FLServerDescription.h"
 
@@ -2622,15 +2620,15 @@ void CWndCreateChar::OnDraw( C2DRender* p2DRender )
 	{
 		if( m_Player.m_bySex == SEX_MALE )
 		{
-			pElem->m_pObject3D->m_fAmbient[0] = (nMaleHairColor[m_Player.m_byHairMesh][0])/255.f;
-			pElem->m_pObject3D->m_fAmbient[1] = (nMaleHairColor[m_Player.m_byHairMesh][1])/255.f;
-			pElem->m_pObject3D->m_fAmbient[2] = (nMaleHairColor[m_Player.m_byHairMesh][2])/255.f;
+			pElem->m_pObject3D->m_fAmbient[0] = (prj.m_aHairColor[SEX_MALE][m_Player.m_byHairMesh][0])/255.f;
+			pElem->m_pObject3D->m_fAmbient[1] = (prj.m_aHairColor[SEX_MALE][m_Player.m_byHairMesh][1])/255.f;
+			pElem->m_pObject3D->m_fAmbient[2] = (prj.m_aHairColor[SEX_MALE][m_Player.m_byHairMesh][2])/255.f;
 		}
 		else
 		{
-			pElem->m_pObject3D->m_fAmbient[0] = (nFeMaleHairColor[m_Player.m_byHairMesh][0])/255.f;
-			pElem->m_pObject3D->m_fAmbient[1] = (nFeMaleHairColor[m_Player.m_byHairMesh][1])/255.f;
-			pElem->m_pObject3D->m_fAmbient[2] = (nFeMaleHairColor[m_Player.m_byHairMesh][2])/255.f;
+			pElem->m_pObject3D->m_fAmbient[0] = (prj.m_aHairColor[SEX_FEMALE][m_Player.m_byHairMesh][0])/255.f;
+			pElem->m_pObject3D->m_fAmbient[1] = (prj.m_aHairColor[SEX_FEMALE][m_Player.m_byHairMesh][1])/255.f;
+			pElem->m_pObject3D->m_fAmbient[2] = (prj.m_aHairColor[SEX_FEMALE][m_Player.m_byHairMesh][2])/255.f;
 		}
 	}
 
@@ -2946,15 +2944,15 @@ BOOL CWndCreateChar::OnChildNotify( UINT message, UINT nID, LRESULT* pLResult )
 
 				if( m_Player.m_bySex == SEX_MALE )
 				{
-					dwHairColor = D3DCOLOR_ARGB( 255, nMaleHairColor[m_Player.m_byHairMesh][0],
-													nMaleHairColor[m_Player.m_byHairMesh][1],
-													nMaleHairColor[m_Player.m_byHairMesh][2] );
+					dwHairColor = D3DCOLOR_ARGB( 255, prj.m_aHairColor[SEX_MALE][m_Player.m_byHairMesh][0],
+													prj.m_aHairColor[SEX_MALE][m_Player.m_byHairMesh][1],
+													prj.m_aHairColor[SEX_MALE][m_Player.m_byHairMesh][2] );
 				}
 				else
 				{
-					dwHairColor = D3DCOLOR_ARGB( 255, nFeMaleHairColor[m_Player.m_byHairMesh][0],
-													nFeMaleHairColor[m_Player.m_byHairMesh][1],
-													nFeMaleHairColor[m_Player.m_byHairMesh][2] );
+					dwHairColor = D3DCOLOR_ARGB( 255, prj.m_aHairColor[SEX_FEMALE][m_Player.m_byHairMesh][0],
+													prj.m_aHairColor[SEX_FEMALE][m_Player.m_byHairMesh][1],
+													prj.m_aHairColor[SEX_FEMALE][m_Player.m_byHairMesh][2] );
 				}
 
 				g_dpLoginClient.SendCreatePlayer( (BYTE)( m_Player.m_uSlot ), string, m_Player.m_byFace, m_Player.m_byCostume, m_Player.m_bySkinSet, m_Player.m_byHairMesh, dwHairColor, m_Player.m_bySex, m_Player.m_byJob, m_Player.m_byHeadMesh, atoi( pWnd2ndPassword->GetString() ) );

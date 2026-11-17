@@ -1,0 +1,24 @@
+// The default hair colour of each hair mesh (client and world server, CMover::SetHairColor; not used when __Y_HAIR_BUG_FIX is defined):
+// a character whose hair colour is white (1, 1, 1) shows this colour instead. One row per sex and hair mesh.
+// sex: SEX_MALE or SEX_FEMALE; hair: the hair mesh 0 ... 9 (MAX_HAIR - 1); r, g, b: 0 ... 255.
+sex,hair,r,g,b
+SEX_MALE,0,144,99,101
+SEX_MALE,1,100,107,125
+SEX_MALE,2,158,119,109
+SEX_MALE,3,199,156,100
+SEX_MALE,4,100,123,117
+SEX_MALE,5,100,100,100
+SEX_MALE,6,100,100,100
+SEX_MALE,7,100,100,100
+SEX_MALE,8,100,100,100
+SEX_MALE,9,100,100,100
+SEX_FEMALE,0,250,250,90
+SEX_FEMALE,1,250,250,90
+SEX_FEMALE,2,147,118,103
+SEX_FEMALE,3,150,100,85
+SEX_FEMALE,4,213,130,100
+SEX_FEMALE,5,100,100,100
+SEX_FEMALE,6,100,100,100
+SEX_FEMALE,7,100,100,100
+SEX_FEMALE,8,100,100,100
+SEX_FEMALE,9,100,100,100

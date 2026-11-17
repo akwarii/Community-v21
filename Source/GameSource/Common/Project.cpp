@@ -543,6 +543,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 	LoadPropCtrl( "Mover/InteractiveObjects.csv", &m_aPropCtrl );
 	LoadPropAddSkill( kProject.String( "skill_levels" ).c_str() );
 	LoadCharacter( kProject.String( "characters" ).c_str() );
+	LoadHairColors( "Character/HairColors.csv" );
 	LoadExpTable();
 	{
 		const std::string strHelp = kProject.String( "help" );
@@ -2299,6 +2300,47 @@ namespace
 			str	= _T( " " );
 		return str;
 	}
+}
+
+// The default hair colour of each sex and hair mesh (CMover::SetHairColor). Every sex and hair mesh needs a row.
+BOOL CProject::LoadHairColors( LPCTSTR szFileName )
+{
+	memset( m_aHairColor, 0, sizeof( m_aHairColor ) );
+	FLTable kTable;
+	if( kTable.Load( szFileName, { { "sex", FLColumn::SYMBOL, FLColumn::REQUIRED, "SEX_" }, { "hair", FLColumn::INT },
+		{ "r", FLColumn::INT }, { "g", FLColumn::INT }, { "b", FLColumn::INT } } ) == false )
+		return FALSE;
+
+	BOOL bOk	= TRUE;
+	bool abSet[2][MAX_HAIR] = {};
+	for( const FLRow& kRow : kTable )
+	{
+		const int nSex	= kRow.Symbol( "sex" );
+		const int nHair	= kRow.Int( "hair" );
+		const int anColor[3]	= { kRow.Int( "r" ), kRow.Int( "g" ), kRow.Int( "b" ) };
+		bool bValid	= ( nSex == SEX_MALE || nSex == SEX_FEMALE ) && nHair >= 0 && nHair < MAX_HAIR;	// SEX_MALE 0, SEX_FEMALE 1
+		if( bValid )
+			bValid	= abSet[nSex][nHair] == false;
+		for( int i = 0; i < 3; ++i )
+			bValid	&= anColor[i] >= 0 && anColor[i] <= 255;
+		if( bValid == false )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s row %d: sex %d hair %d: a second row, or outside SEX_MALE/SEX_FEMALE, 0 ... %d, colours 0 ... 255 ]" ), szFileName, (int)kRow.Index() + 1, nSex, nHair, MAX_HAIR - 1 );
+			bOk	= FALSE;
+			continue;
+		}
+		abSet[nSex][nHair]	= true;
+		for( int i = 0; i < 3; ++i )
+			m_aHairColor[nSex][nHair][i]	= static_cast< BYTE >( anColor[i] );
+	}
+	for( int nSex = 0; nSex < 2; ++nSex )
+		for( int nHair = 0; nHair < MAX_HAIR; ++nHair )
+			if( abSet[nSex][nHair] == false )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s: no row for sex %d hair %d ]" ), szFileName, nSex, nHair );
+				bOk	= FALSE;
+			}
+	return bOk;
 }
 
 // NPC/Npcs.csv is one row per NPC; <name>Equip.csv, Menu, Lang, Teleport, VendorSlot, VendorItem, VendorFixed and Buff list what an NPC has.

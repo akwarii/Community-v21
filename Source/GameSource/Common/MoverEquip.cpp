@@ -32,32 +32,6 @@ extern	CGuildWarMng	g_GuildWarMng;
 static const TCHAR	LOG_PARTY_ERROR[]	= _T( "PartyError" );
 
 
-BYTE  nMaleHairColor[10][3] = {
-	{ 144,  99,  101 },
-	{ 100, 107, 125 },
-	{ 158,119,109 },
-	{ 199,156,100 },
-	{ 100,123,117 },
-	{ 100,100,100 },
-	{ 100,100,100 },
-	{ 100,100,100 },
-	{ 100,100,100 },
-	{ 100,100,100 }
-};
-
-BYTE  nFeMaleHairColor[10][3] = {
-	{ 250,250,90 },
-	{ 250,250,90 },
-	{ 147,118,103 },
-	{ 150, 100, 85 },
-	{ 213,130,100 },
-	{ 100,100,100 },
-	{ 100,100,100 },
-	{ 100,100,100 },
-	{ 100,100,100 },
-	{ 100,100,100 }
-};
-
 #define TEX_PART_HAIR( nSex )  ( nSex == SEX_MALE ? _T( "Part_maleHair01.dds"  ) : _T( "Part_femaleHair01.dds"  ) )
 #define TEX_PART_UPPER( nSex ) ( nSex == SEX_MALE ? _T( "Part_maleUpper01.dds" ) : _T( "Part_femaleUpper01.dds" ) )
 #define TEX_PART_LOWER( nSex ) ( nSex == SEX_MALE ? _T( "Part_maleLower01.dds" ) : _T( "Part_femaleLower01.dds" ) )
@@ -148,20 +122,21 @@ void CMover::SetHair( int nHair )
 void  CMover::SetHairColor( FLOAT r, FLOAT g, FLOAT b )
 {
 #ifndef __Y_HAIR_BUG_FIX
+	// white hair shows the default colour of the hair mesh (Character/HairColors.csv)
 	if( ( r == 1.0f && g == 1.0f && b == 1.0f ) ||
 		( fabs( r - 1.0f ) < 0.001f && fabs( g - 1.0f ) < 0.001f && fabs( b - 1.0f ) < 0.001f ) )
 	{
 		if( GetSex() == SEX_MALE )
 		{
-			m_fHairColorR = (nMaleHairColor[m_dwHairMesh][0])/255.f;
-			m_fHairColorG = (nMaleHairColor[m_dwHairMesh][1])/255.f;
-			m_fHairColorB = (nMaleHairColor[m_dwHairMesh][2])/255.f;
+			m_fHairColorR = (prj.m_aHairColor[SEX_MALE][m_dwHairMesh][0])/255.f;
+			m_fHairColorG = (prj.m_aHairColor[SEX_MALE][m_dwHairMesh][1])/255.f;
+			m_fHairColorB = (prj.m_aHairColor[SEX_MALE][m_dwHairMesh][2])/255.f;
 		}
 		else
 		{
-			m_fHairColorR = (nFeMaleHairColor[m_dwHairMesh][0])/255.f;
-			m_fHairColorG = (nFeMaleHairColor[m_dwHairMesh][1])/255.f;
-			m_fHairColorB = (nFeMaleHairColor[m_dwHairMesh][2])/255.f;
+			m_fHairColorR = (prj.m_aHairColor[SEX_FEMALE][m_dwHairMesh][0])/255.f;
+			m_fHairColorG = (prj.m_aHairColor[SEX_FEMALE][m_dwHairMesh][1])/255.f;
+			m_fHairColorB = (prj.m_aHairColor[SEX_FEMALE][m_dwHairMesh][2])/255.f;
 		}
 	}
 	else
@@ -195,15 +170,15 @@ void CMover::SetHairColor( DWORD dwHairColor )
 	{
 		if( GetSex() == SEX_MALE )
 		{
-			m_fHairColorR = (nMaleHairColor[m_dwHairMesh][0])/255.f;
-			m_fHairColorG = (nMaleHairColor[m_dwHairMesh][1])/255.f;
-			m_fHairColorB = (nMaleHairColor[m_dwHairMesh][2])/255.f;
+			m_fHairColorR = (prj.m_aHairColor[SEX_MALE][m_dwHairMesh][0])/255.f;
+			m_fHairColorG = (prj.m_aHairColor[SEX_MALE][m_dwHairMesh][1])/255.f;
+			m_fHairColorB = (prj.m_aHairColor[SEX_MALE][m_dwHairMesh][2])/255.f;
 		}
 		else
 		{
-			m_fHairColorR = (nFeMaleHairColor[m_dwHairMesh][0])/255.f;
-			m_fHairColorG = (nFeMaleHairColor[m_dwHairMesh][1])/255.f;
-			m_fHairColorB = (nFeMaleHairColor[m_dwHairMesh][2])/255.f;
+			m_fHairColorR = (prj.m_aHairColor[SEX_FEMALE][m_dwHairMesh][0])/255.f;
+			m_fHairColorG = (prj.m_aHairColor[SEX_FEMALE][m_dwHairMesh][1])/255.f;
+			m_fHairColorB = (prj.m_aHairColor[SEX_FEMALE][m_dwHairMesh][2])/255.f;
 		}
 
 	}
