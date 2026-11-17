@@ -1,0 +1,18 @@
+# Launcher settings for the development layout (build.ps1 copies this file to Client/ when Client has none):
+# Launcher.exe and Neuz.exe in Client/, the game data in Data/Resource. A client package made by
+# scripts/data/make-manifest.py gets its own launcher.toml (everything in one folder, base_url set).
+# Paths are relative to the folder of Launcher.exe.
+
+[game]
+exe = "Neuz.exe"
+working_dir = "../Data/Resource"   # Neuz reads its data and neuz.ini from here
+arguments = ""
+
+[patch]
+base_url = ""   # URL of the package folder (manifest.txt + files/); empty: no patching
+
+[news]
+url = ""        # URL of a news.toml ([[news]] date, title, text, link); empty: no news
+
+[window]
+title = "Flyff"

@@ -89,6 +89,11 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   Windows SDK, D3DX9 from Microsoft's `Microsoft.DXSDK.D3DX` package (`ThirdParty/d3dx9`, x86 and x64). `build.ps1` copies
   `D3DX9_43.dll` and `D3DCompiler_43.dll` next to `Neuz.exe` and the servers, so the DirectX End-User Runtime is no longer
   needed. Direct3D error logs show the HRESULT in hex instead of its name (`dxerr9` is gone).
+- **Breaking:** a new player launcher (`Source/GameSource/Launcher`, `Client/Launcher.exe` + `launcher.toml`) replaces the
+  old patch pipeline (`ToolSource/PatchClient_V2`, `Updater`, `ClientPatchList`, removed with the server watchdog
+  `ToolSource/Launcher`): it patches from a static HTTP(S) host (SHA-256 manifest, resumable parallel downloads,
+  self-update), shows news from a `news.toml`, edits the graphics settings of `neuz.ini` and starts the game.
+  `scripts/data/make-manifest.py` builds the package to upload (see `Source/GameSource/Launcher/README.md`).
 
 ### Server setup
 - The character PIN (second password after the character selection) is off when there is no `config.ini`; set

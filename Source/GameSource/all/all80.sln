@@ -18,6 +18,8 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Neuz", "..\Neuz\Neuz80.vcxp
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "WorldServer", "..\WorldServer\WorldServer80.vcxproj", "{A64D197A-67C7-4F5D-A4E4-0CFC499FC645}"
 EndProject
+Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "Launcher", "..\Launcher\Launcher80.vcxproj", "{D86CCF33-B030-454F-8B3D-5C586A7EFE9A}"
+EndProject
 Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Main", "Main", "{45DFDD8E-5377-471C-821E-86FEA3A84E44}"
 	ProjectSection(SolutionItems) = preProject
 		Dekane.hpp = Dekane.hpp
@@ -45,6 +47,8 @@ Global
 		{4C758B03-22AF-4006-ACCE-99B6681C0D38}.Release|Win32.Build.0 = Release|Win32
 		{A64D197A-67C7-4F5D-A4E4-0CFC499FC645}.Release|Win32.ActiveCfg = Release|Win32
 		{A64D197A-67C7-4F5D-A4E4-0CFC499FC645}.Release|Win32.Build.0 = Release|Win32
+		{D86CCF33-B030-454F-8B3D-5C586A7EFE9A}.Release|Win32.ActiveCfg = Release|x64
+		{D86CCF33-B030-454F-8B3D-5C586A7EFE9A}.Release|Win32.Build.0 = Release|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

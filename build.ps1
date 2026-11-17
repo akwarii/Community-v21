@@ -154,6 +154,13 @@ foreach ($e in $extras) {
     }
 }
 
+# launcher settings for this layout (Client + Data\Resource); kept when it exists, it is the user's to edit
+$launcherToml = Join-Path $client 'launcher.toml'
+if (-not (Test-Path $launcherToml)) {
+    Copy-Item (Join-Path $root 'Source\GameSource\Launcher\launcher.toml') $launcherToml
+    Write-Host "    launcher.toml -> Client"
+}
+
 # runtime files of libraries that are gone (Miles: the music plays through miniaudio, linked into Neuz.exe)
 foreach ($old in 'mss32.dll', 'mssogg.asi', 'mssmp3.asi') {
     $p = Join-Path $client $old

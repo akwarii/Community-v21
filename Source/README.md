@@ -13,6 +13,7 @@ Solutions actually used: `LibrarySource/library80.sln`, `GameSource/all/all80.sl
 |---|---|
 | `AccountServer`, `Certifier`, `DatabaseServer`, `CoreServer`, `LoginServer`, `CacheServer`, `WorldServer` | Server executables, numbered 1–7 in start order |
 | `Neuz` | Game client |
+| `Launcher` | Player launcher and patcher (`Launcher.exe`, see `Launcher/README.md`) |
 | `WorldDialog` | DLL loaded by the World server (NPC dialog) |
 | `Common`, `CommonDefine`, `AIInterface`, `Database`, `Network` | Code shared by servers and client |
 | `Interface`, `DirectX`, `Multimedia` | Client-only UI, rendering, sound |
@@ -28,9 +29,10 @@ public domain (`ATools/LICENSE`); line endings normalised to LF like the rest of
 it is not part of `build.ps1` and is not built here. ATools reads the original resource formats: a conversion between those and
 this tree's tables comes after the data rework. Until then ATools cannot open this tree's data.
 Other tools kept: `FileEncryption_MFC` (encrypts the config files Neuz decrypts with `CommonDefine/FLFileEncryption`),
-`Des3Encrypter` (encrypted database passwords, read by `Database/Query.cpp`), and the old patch pipeline (`PatchClient_V2`,
-`Updater`, `ClientPatchList`) plus the server watchdog `Launcher`, until the new launcher/patcher replaces them.
-Removed as obsolete: the 3ds Max exporters, PatchClient v1, `Document/` (the original Korean manuals), `Flyff Update Tool`
+`Des3Encrypter` (encrypted database passwords, read by `Database/Query.cpp`).
+Removed as obsolete: the old patch pipeline (`PatchClient_V2`, `Updater`, `ClientPatchList`, replaced by `GameSource/Launcher`
+and `scripts/data/make-manifest.py`), the server watchdog `Launcher` (`setup-server.ps1` starts the servers), the 3ds Max
+exporters, PatchClient v1, `Document/` (the original Korean manuals), `Flyff Update Tool`
 (third-party executables only), `st`, `sExt`, `merge2`, `ScriptConvert` (tools for the old text/script formats),
 `FileEncryption_API` and `ProfileView` (VS2005 projects only), plus all VS2003/VS2005 `.vcproj`/`.dsp` and `*71.sln` files.
 Everything removed is recoverable from git history.

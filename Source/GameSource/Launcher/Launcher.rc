@@ -1,0 +1,70 @@
+#include "resource.h"
+#include <winres.h>
+
+LANGUAGE LANG_ENGLISH, SUBLANG_ENGLISH_US
+
+IDI_LAUNCHER ICON "..\\Neuz\\res\\main_ico.ico"
+
+IDD_MAIN DIALOGEX 0, 0, 440, 270
+STYLE DS_SHELLFONT | DS_CENTER | WS_MINIMIZEBOX | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Flyff"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "News", IDC_STATIC, 7, 7, 150, 9
+    LISTBOX         IDC_NEWSLIST, 7, 18, 150, 186, LBS_NOTIFY | LBS_NOINTEGRALHEIGHT | WS_VSCROLL | WS_TABSTOP
+    EDITTEXT        IDC_NEWSTEXT, 163, 18, 270, 167, ES_MULTILINE | ES_READONLY | ES_AUTOVSCROLL | WS_VSCROLL
+    PUSHBUTTON      "Open link", IDC_NEWSLINK, 363, 190, 70, 14, WS_DISABLED
+    LTEXT           "", IDC_STATUS, 7, 212, 426, 18, SS_NOPREFIX | SS_ENDELLIPSIS
+    CONTROL         "", IDC_PROGRESS, "msctls_progress32", WS_BORDER, 7, 231, 426, 10
+    PUSHBUTTON      "Graphics...", IDC_SETTINGS, 7, 249, 65, 14
+    PUSHBUTTON      "Check files", IDC_REPAIR, 77, 249, 65, 14, WS_DISABLED
+    DEFPUSHBUTTON   "Play", IDC_PLAY, 368, 249, 65, 14, WS_DISABLED
+END
+
+IDD_SETTINGS DIALOGEX 0, 0, 220, 170
+STYLE DS_SHELLFONT | DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
+CAPTION "Graphics settings"
+FONT 9, "Segoe UI", 400, 0, 0x1
+BEGIN
+    LTEXT           "Resolution", IDC_STATIC, 7, 9, 80, 9
+    COMBOBOX        IDC_RESOLUTION, 95, 7, 118, 120, CBS_DROPDOWNLIST | WS_VSCROLL | WS_TABSTOP
+    CONTROL         "Full screen", IDC_FULLSCREEN, "Button", BS_AUTOCHECKBOX | WS_TABSTOP, 95, 25, 118, 10
+    LTEXT           "Texture quality", IDC_STATIC, 7, 44, 80, 9
+    COMBOBOX        IDC_TEXTURE, 95, 42, 118, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "Terrain detail", IDC_STATIC, 7, 62, 80, 9
+    COMBOBOX        IDC_VIEW, 95, 60, 118, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "Object detail", IDC_STATIC, 7, 80, 80, 9
+    COMBOBOX        IDC_DETAIL, 95, 78, 118, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "Object view distance", IDC_STATIC, 7, 98, 80, 9
+    COMBOBOX        IDC_DISTANT, 95, 96, 118, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "Shadows", IDC_STATIC, 7, 116, 80, 9
+    COMBOBOX        IDC_SHADOW, 95, 114, 118, 60, CBS_DROPDOWNLIST | WS_TABSTOP
+    LTEXT           "", IDC_SETTINGS_NOTE, 7, 133, 206, 10, SS_NOPREFIX | SS_PATHELLIPSIS
+    DEFPUSHBUTTON   "OK", IDOK, 107, 149, 50, 14
+    PUSHBUTTON      "Cancel", IDCANCEL, 163, 149, 50, 14
+END
+
+VS_VERSION_INFO VERSIONINFO
+ FILEVERSION 1,0,0,0
+ PRODUCTVERSION 1,0,0,0
+ FILEFLAGSMASK 0x3fL
+ FILEOS 0x40004L
+ FILETYPE 0x1L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "FileDescription", "Flyff launcher and patcher"
+            VALUE "FileVersion", "1.0.0.0"
+            VALUE "InternalName", "Launcher"
+            VALUE "OriginalFilename", "Launcher.exe"
+            VALUE "ProductName", "Flyff"
+            VALUE "ProductVersion", "1.0.0.0"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END

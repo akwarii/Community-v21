@@ -31,6 +31,10 @@
     {
       "source": "Bins/ClientBins/Win32/Release/Neuz.exe",
       "destination": "Client/Neuz.exe"
+    },
+    {
+      "source": "Bins/ClientBins/x64/Release/Launcher.exe",
+      "destination": "Client/Launcher.exe"
     }
   ]
 }
