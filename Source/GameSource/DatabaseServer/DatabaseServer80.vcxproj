@@ -213,6 +213,7 @@
     <ClCompile Include="..\Common\serialnumber.cpp" />
     <ClCompile Include="..\Common\spevent.cpp" />
     <ClCompile Include="..\Common\Stat.cpp" />
+    <ClCompile Include="..\Common\FLWeeklySchedule.cpp" />
     <ClCompile Include="..\Common\Tax.cpp" />
     <ClCompile Include="..\Common\timer.cpp" />
     <ClCompile Include="..\Common\vutil.cpp" />
@@ -262,6 +263,7 @@
     <ClCompile Include="tlord.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="..\Common\FLWeeklySchedule.h" />
     <ClInclude Include="..\CommonDefine\FLCommonDumper.h" />
     <ClInclude Include="..\CommonDefine\FLFileEncryption.h" />
     <ClInclude Include="..\CommonDefine\FLFlyffConfig.h" />

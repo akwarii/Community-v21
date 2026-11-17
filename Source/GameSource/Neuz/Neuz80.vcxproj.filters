@@ -1339,6 +1339,9 @@
     <ClCompile Include="..\Common\Quiz.cpp">
       <Filter>Source Files\Common\Contents\퀴즈</Filter>
     </ClCompile>
+    <ClCompile Include="..\Common\FLWeeklySchedule.cpp">
+      <Filter>Source Files\Common\Contents\세금</Filter>
+    </ClCompile>
     <ClCompile Include="..\Common\Tax.cpp">
       <Filter>Source Files\Common\Contents\세금</Filter>
     </ClCompile>
@@ -2369,6 +2372,9 @@
     </ClInclude>
     <ClInclude Include="..\Common\lordskill.h">
       <Filter>Source Files\Common\Contents\Lord</Filter>
+    </ClInclude>
+    <ClInclude Include="..\Common\FLWeeklySchedule.h">
+      <Filter>Source Files\Common\Contents\세금</Filter>
     </ClInclude>
     <ClInclude Include="..\Common\Tax.h">
       <Filter>Source Files\Common\Contents\세금</Filter>

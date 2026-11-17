@@ -279,6 +279,9 @@
     <ClCompile Include="..\Common\spevent.cpp">
       <Filter>Neuz Files\Common Files</Filter>
     </ClCompile>
+    <ClCompile Include="..\Common\FLWeeklySchedule.cpp">
+      <Filter>Neuz Files\Common Files</Filter>
+    </ClCompile>
     <ClCompile Include="..\Common\Tax.cpp">
       <Filter>Neuz Files\Common Files</Filter>
     </ClCompile>

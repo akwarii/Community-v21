@@ -308,6 +308,7 @@
     <ClCompile Include="..\Common\spevent.cpp" />
     <ClCompile Include="..\Common\Stat.cpp" />
     <ClCompile Include="..\Common\Synchronizer.cpp" />
+    <ClCompile Include="..\Common\FLWeeklySchedule.cpp" />
     <ClCompile Include="..\Common\Tax.cpp" />
     <ClCompile Include="..\Common\testcase.cpp" />
     <ClCompile Include="..\Common\timer.cpp" />
@@ -587,6 +588,7 @@
     <ClInclude Include="..\Common\spevent.h" />
     <ClInclude Include="..\Common\Stat.h" />
     <ClInclude Include="..\Common\Synchronizer.h" />
+    <ClInclude Include="..\Common\FLWeeklySchedule.h" />
     <ClInclude Include="..\Common\Tax.h" />
     <ClInclude Include="..\Common\testcase.h" />
     <ClInclude Include="..\Common\timer.h" />

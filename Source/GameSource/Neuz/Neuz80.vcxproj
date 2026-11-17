@@ -310,6 +310,7 @@
     <ClCompile Include="..\Common\Synchronizer.cpp" />
     <ClCompile Include="..\Common\TailEffectMng.cpp" />
     <ClCompile Include="..\Common\targa.cpp" />
+    <ClCompile Include="..\Common\FLWeeklySchedule.cpp" />
     <ClCompile Include="..\Common\Tax.cpp" />
     <ClCompile Include="..\Common\TeleportationIconInfo.cpp" />
     <ClCompile Include="..\Common\TerrainMng.cpp" />
@@ -659,6 +660,7 @@
     <ClInclude Include="..\Common\Synchronizer.h" />
     <ClInclude Include="..\Common\TailEffectMng.h" />
     <ClInclude Include="..\Common\targa.h" />
+    <ClInclude Include="..\Common\FLWeeklySchedule.h" />
     <ClInclude Include="..\Common\Tax.h" />
     <ClInclude Include="..\Common\TeleportationIconInfo.h" />
     <ClInclude Include="..\Common\TerrainMng.h" />
