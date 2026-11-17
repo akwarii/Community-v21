@@ -64,6 +64,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `ItemData/Upgrade/` (refine groups and levels, piercing, random options and their stat values, combination), each row naming its module.
 
 ### Content
+- The 1:1 guild combat win message names the 1 chip a winner gets (`win_chips = 1`; it said 0). Its waits and fight time
+  (`entrance_wait_seconds`, `war_wait_seconds`, `war_seconds`, `war_close_wait_seconds` in `GuildCombat/GuildCombat1to1.toml`)
+  were never set and are still 0, so every fight ends at once as a draw: set them before using it.
 - The gold drop penalty by level difference (`DropItem/LevelPenalty.csv` `gold_factor`) applies: a reversed comparison
   always used the first row (factor 1), so killing far weaker monsters never reduced the dropped Penya.
 - Background music plays again: Miles loads its OGG/MP3 plugins from the client folder, where they never were;

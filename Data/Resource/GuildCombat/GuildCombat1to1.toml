@@ -27,9 +27,12 @@ reward_item = "II_CHP_RED"
 
 member_lineup_seconds = 3600
 
-# never set by the old script (Lua/GuildCombat1TO1.lua), so they were 0: no waits, a fight ends at once (a draw), and the
-# winner message says 0 chips (1 is given). Kept at the values the game used.
-win_chips = 0
+# win_chips: a winner always got 1 (0 or less counts as 1), but the old script never set it, so the message said 0
+win_chips = 1
+
+# NOT SET YET: the old script (Lua/GuildCombat1TO1.lua) never had these, so they were always 0 and no source of this tree
+# has official values: no waits, and a fight ends at once as a draw (unless a fighter dies within the first second).
+# Set them before running the 1:1 guild combat.
 entrance_wait_seconds = 0
 war_wait_seconds = 0
 war_seconds = 0
