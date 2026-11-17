@@ -77,7 +77,7 @@ function SetNoticeTime( strTime, nInterval, nNoticeCount )
 		local tTime = os.date( "*t" )
 		local nHour = tonumber( string.sub( strTime, 5, 6 ) )
 		local nMin = tonumber( string.sub( strTime, 8, 9 ) )
-		if( nHour..nMin <= tTime.hour..tTime.min ) then
+		if( nHour * 60 + nMin <= tTime.hour * 60 + tTime.min ) then	-- compare the times, not the digit strings ("23".."0" <= "9".."5")
 			tTime.day = tTime.day + 1
 		end
 		tTime.hour = nHour

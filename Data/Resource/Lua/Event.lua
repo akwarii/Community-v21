@@ -9,7 +9,7 @@ dofile(".\\Lua\\Func\\EventFunc.lua")
 bNotice = false		-- Whether to run the auto announcement (true or false)
 Notice( 1 )
 --{
-	SetNoticeTime( "Thu 8:50", 3 , 3 )	-- Auto announcement time, announcement interval (MIN), number of announcements
+	SetNoticeTime( "Thu 08:50", 3 , 3 )	-- Auto announcement time, announcement interval (MIN), number of announcements
 	AddMessage( "Hello. This is Flyff." )
 	AddMessage( "Regular maintenance will begin at 9 o'clock shortly, so " )
 	AddMessage( "please log out in a safe place." )	

@@ -64,6 +64,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `ItemData/Upgrade/` (refine groups and levels, piercing, random options and their stat values, combination), each row naming its module.
 
 ### Content
+- Automatic notices (`Lua/Event.lua`, off by default): the maintenance notice "Thu 8:50" never matched the clock text
+  "Thu 08:50" and never ran; an "Any HH:MM" notice compared digit strings ("23".."0" <= "9".."5") and was often first
+  shown a day or a week late. Both fixed.
 - The guild house quests (`Guild/HouseQuests.csv`) keep their house type (it was always read as 0; nothing uses it yet).
 - The 1:1 guild combat win message names the 1 chip a winner gets (`win_chips = 1`; it said 0). Its waits and fight time
   (`entrance_wait_seconds`, `war_wait_seconds`, `war_seconds`, `war_close_wait_seconds` in `Guild/Combat1to1.toml`)
