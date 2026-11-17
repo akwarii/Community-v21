@@ -127,6 +127,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `ToolSource/Launcher`): it patches from a static HTTP(S) host (SHA-256 manifest, resumable parallel downloads,
   self-update), shows news from a `news.toml`, edits the graphics settings of `neuz.ini` and starts the game.
   `scripts/data/make-manifest.py` builds the package to upload (see `Source/GameSource/Launcher/README.md`).
+- The lock of the servers and the client (`LibrarySource/thread` `CMclCritSec`/`CMclAutoLock`) is a `std::recursive_mutex` /
+  `std::lock_guard` instead of a Win32 `CRITICAL_SECTION` wrapper; same names, still recursive, usable with the std lock types.
 
 ### Server setup
 - The servers no longer read `MoveScript.inc` (a Release-only file mover that deleted the script after moving the listed

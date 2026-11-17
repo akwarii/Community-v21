@@ -1,54 +1,20 @@
-//
-// FILE: CMclCritSec.h
-//
-// Copyright (c) 1997 by Aaron Michael Cohen and Mike Woodring
-//
-/////////////////////////////////////////////////////////////////////////
 #ifndef __FLCRITICALSECTION_H__
 #define __FLCRITICALSECTION_H__
 
-
 #include "FLThreadCommon.h"
 
+#include <mutex>
 
-class	CMclCritSec
-{
-private:
-
-    CRITICAL_SECTION	m_CritSec;
-
+// The lock of the servers and the client: a std::recursive_mutex (the Win32
+// CRITICAL_SECTION it replaces is recursive too, and several call paths
+// re-enter a lock they already hold). It is a standard Lockable, so new code
+// can use std::lock_guard / std::scoped_lock / std::unique_lock on it; Enter()
+// and Leave() are the old names. Not copyable: keep it out of anything that is
+// memcpy'd, zeroed or serialized.
+class CMclCritSec : public std::recursive_mutex {
 public:
-
-	CMclCritSec()
-    {
-		try
-		{
-			::InitializeCriticalSection( &m_CritSec );
-		}
-		catch (std::exception& e)
-		{
-			OutputDebugString(e.what());
-			int* ptr = nullptr;
-			*ptr = 0;
-		}
-	}
-    ~CMclCritSec()
-	{
-		::DeleteCriticalSection( &m_CritSec );
-	}
-
-    // enter the critical section...
-    void	Enter()
-	{
-		::EnterCriticalSection( &m_CritSec );
-	}
-
-    // leave the critical section...
-    void	Leave()
-	{
-		::LeaveCriticalSection( &m_CritSec );
-	}
-
+  void Enter() { lock(); }
+  void Leave() { unlock(); }
 };
 
 #endif

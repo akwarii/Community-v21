@@ -1,35 +1,18 @@
-//
-// FILE: CMclAutoLock.h
-//
-// Copyright (c) 1997 by Aaron Michael Cohen and Mike Woodring
-//
-/////////////////////////////////////////////////////////////////////////
 #ifndef __FLAUTOLOCK_H__
 #define __FLAUTOLOCK_H__
 
-
-#include "FLThreadCommon.h"
 #include "FLCriticalSection.h"
 
-
-class	CMclAutoLock
-{
-private:
-
-    CMclCritSec*	m_pcCritSec;
-
+// Holds a CMclCritSec for the scope it lives in (a std::lock_guard).
+class CMclAutoLock {
 public:
+  explicit CMclAutoLock(CMclCritSec &lock) : m_guard(lock) {}
 
-    CMclAutoLock( CMclCritSec& rCMclCritSec )
-	{
-		m_pcCritSec = &rCMclCritSec;
-		m_pcCritSec->Enter();
-	}
+  CMclAutoLock(const CMclAutoLock &) = delete;
+  CMclAutoLock &operator=(const CMclAutoLock &) = delete;
 
-    ~CMclAutoLock()
-	{
-		m_pcCritSec->Leave();
-	}
+private:
+  std::lock_guard<std::recursive_mutex> m_guard;
 };
 
 #endif
