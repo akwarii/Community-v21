@@ -8,8 +8,7 @@
  - no comment line ends in a run of commas (a spreadsheet leftover).
 
 usage: py -3 -I scripts/data/convention-check.py      (exit 1 when something is reported)
-The text catalog (Text/) is checked by text-check.py. The big tables named in LEGACY_HEADERS keep the struct member names
-of their loaders until they are renamed.
+The text catalog (Text/) is checked by text-check.py.
 """
 import csv
 import glob
@@ -21,7 +20,6 @@ import sys
 repo = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 res = os.path.join(repo, 'Data', 'Resource')
 
-LEGACY_HEADERS = {'Item/Spec_Item.csv'}
 SNAKE = re.compile(r'^[a-z0-9]+(_[a-z0-9]+)*$')
 SCALE = re.compile(r'(^|_)prob_(100|1k|10k|1m|1b|3b)$')
 PROBLIKE = re.compile(r'(^|_)(prob|probability|chance)(_|$)')
@@ -58,12 +56,11 @@ for path in sorted(glob.glob(os.path.join(res, '**', '*.csv'), recursive=True)):
         continue
     rows = list(csv.reader(io.StringIO('\n'.join(l for _, l in data_lines))))
     header = rows[0]
-    if rel not in LEGACY_HEADERS:
-        for name in header:
-            if not SNAKE.match(name):
-                report(rel, 'header', 'column %r is not snake_case' % name)
-            elif PROBLIKE.search(name) and not SCALE.search(name) and rel + ':' + name not in NOT_A_PROBABILITY:
-                report(rel, 'header', 'probability column %r does not name its scale (_prob_10k ...)' % name)
+    for name in header:
+        if not SNAKE.match(name):
+            report(rel, 'header', 'column %r is not snake_case' % name)
+        elif PROBLIKE.search(name) and not SCALE.search(name) and rel + ':' + name not in NOT_A_PROBABILITY:
+            report(rel, 'header', 'probability column %r does not name its scale (_prob_10k ...)' % name)
     for (n, _), row in zip(data_lines[1:], rows[1:]):
         for c, cell in enumerate(row):
             if cell.strip() == '=':

@@ -74,14 +74,80 @@ def read_catalog(language):
     return texts
 
 
-def spec_item_columns():
-    """The Spec_Item columns in the order of the old Spec_Item.txt: the loader declares them in that order."""
-    path = os.path.join(REPO, 'Source', 'GameSource', 'CommonDefine', 'Spec', 'FLSpecManager_Load.cpp')
-    with open(path, 'rb') as f:
-        text = f.read().decode('cp949', 'replace')
-    start = text.index('"Item/Spec_Item.csv"')
-    end = text.index('} } )', start)
-    return re.findall(r'\{\s*"(\w+)",\s*FLColumn::(\w+)', text[start:end])
+# The columns of the old Spec_Item.txt in their order: (old name, FLTable type, Item/Spec_Item.csv column or None).
+# None: the column is gone from the CSV; it is written as "=" (no row had a value), or as the one value every row had
+# (SPEC_ITEM_CONST, set by the loader).
+SPEC_ITEM_LEGACY = [
+    ('version', 'INT', 'version'), ('id', 'SYMBOL', 'id'), ('name', 'STRING', 'name'), ('dwNum', 'SYMBOL', None),
+    ('dwPackMax', 'SYMBOL', 'pack_max'), ('dwItemKind1', 'SYMBOL', 'item_kind1'), ('dwItemKind2', 'SYMBOL', 'item_kind2'),
+    ('dwItemKind3', 'SYMBOL', 'item_kind3'), ('dwItemJob', 'SYMBOL', 'job'), ('bPermanence', 'SYMBOL', 'permanent'),
+    ('dwUseable', 'SYMBOL', 'usable'), ('dwItemSex', 'SYMBOL', 'sex'), ('dwCost', 'SYMBOL', 'cost'),
+    ('dwEndurance', 'SYMBOL', 'endurance'), ('nAbrasion', 'SYMBOL', 'abrasion'), ('nMaxRepair', 'SYMBOL', 'max_repair'),
+    ('dwHanded', 'SYMBOL', 'handed'), ('dwFlag', 'SYMBOL', 'flag'), ('dwParts', 'SYMBOL', 'parts'),
+    ('dwPartsub', 'SYMBOL', 'parts_sub'), ('bPartsFile', 'SYMBOL', 'parts_file'), ('dwExclusive', 'SYMBOL', 'exclusive'),
+    ('dwBasePartsIgnore', 'SYMBOL', 'base_parts_ignore'), ('dwItemLV', 'SYMBOL', 'item_level'), ('dwItemRare', 'SYMBOL', 'rare'),
+    ('dwShopAble', 'SYMBOL', 'shop_able'), ('nLog', 'SYMBOL', 'log'), ('bCharged', 'SYMBOL', 'charged'),
+    ('dwLinkKindBullet', 'SYMBOL', 'link_kind_bullet'), ('dwLinkKind', 'SYMBOL', 'link_kind'),
+    ('dwAbilityMin', 'SYMBOL', 'ability_min'), ('dwAbilityMax', 'SYMBOL', 'ability_max'), ('eItemType', 'SYMBOL', 'element'),
+    ('wItemEatk', 'SYMBOL', 'element_atk'), ('dwParry', 'SYMBOL', 'parry'), ('dwblockRating', 'SYMBOL', 'block_rating'),
+    ('nAddSkillMin', 'SYMBOL', 'add_skill_min'), ('nAddSkillMax', 'SYMBOL', 'add_skill_max'), ('dwAtkStyle', 'SYMBOL', None),
+    ('dwWeaponType', 'SYMBOL', 'weapon_type'), ('dwItemAtkOrder1', 'SYMBOL', 'attack_order1'),
+    ('dwItemAtkOrder2', 'SYMBOL', 'attack_order2'), ('dwItemAtkOrder3', 'SYMBOL', 'attack_order3'),
+    ('dwItemAtkOrder4', 'SYMBOL', 'attack_order4'), ('tmContinuousPain', 'SYMBOL', None),
+    ('nShellQuantity', 'SYMBOL', 'shell_quantity'), ('dwRecoil', 'SYMBOL', None), ('dwLoadingTime', 'SYMBOL', 'loading_time'),
+    ('nAdjHitRate', 'SYMBOL', None), ('fAttackSpeed', 'FLOAT', 'attack_speed'), ('dwDmgShift', 'SYMBOL', None),
+    ('dwAttackRange', 'SYMBOL', 'attack_range'), ('nProbability', 'SYMBOL', 'apply_prob_100'),
+    ('dwDestParam0', 'SYMBOL', 'dest_param0'), ('dwDestParam1', 'SYMBOL', 'dest_param1'),
+    ('dwDestParam2', 'SYMBOL', 'dest_param2'), ('dwDestParam3', 'SYMBOL', 'dest_param3'),
+    ('dwDestParam4', 'SYMBOL', 'dest_param4'), ('dwDestParam5', 'SYMBOL', 'dest_param5'),
+    ('nAdjParamVal0', 'SYMBOL', 'adj_param_val0'), ('nAdjParamVal1', 'SYMBOL', 'adj_param_val1'),
+    ('nAdjParamVal2', 'SYMBOL', 'adj_param_val2'), ('nAdjParamVal3', 'SYMBOL', 'adj_param_val3'),
+    ('nAdjParamVal4', 'SYMBOL', 'adj_param_val4'), ('nAdjParamVal5', 'SYMBOL', 'adj_param_val5'),
+    ('dwChgParamVal0', 'SYMBOL', None), ('dwChgParamVal1', 'SYMBOL', None), ('dwChgParamVal2', 'SYMBOL', None),
+    ('dwChgParamVal3', 'SYMBOL', None), ('dwChgParamVal4', 'SYMBOL', None), ('dwChgParamVal5', 'SYMBOL', None),
+    ('nDestData10', 'SYMBOL', 'dest_data0'), ('nDestData11', 'SYMBOL', None), ('nDestData12', 'SYMBOL', None),
+    ('nDestData13', 'SYMBOL', None), ('nDestData14', 'SYMBOL', None), ('nDestData15', 'SYMBOL', None),
+    ('dwActiveSkill', 'SYMBOL', 'active_skill'), ('dwActiveSkillLv', 'SYMBOL', 'active_skill_level'),
+    ('dwActiveSkillRate', 'SYMBOL', 'active_skill_prob_100'), ('dwReqMp', 'SYMBOL', 'req_mp'), ('dwReqFp', 'SYMBOL', None),
+    ('dwReqDisLV', 'SYMBOL', None), ('dwReSkill1', 'SYMBOL', None), ('dwReSkillLevel1', 'SYMBOL', None),
+    ('dwReSkill2', 'SYMBOL', None), ('dwReSkillLevel2', 'SYMBOL', None), ('dwSkillReadyType', 'SYMBOL', 'skill_ready_type'),
+    ('dwSkillReady', 'SYMBOL', 'skill_ready'), ('_dwSkillRange', 'SYMBOL', 'skill_range'),
+    ('dwSfxElemental', 'SYMBOL', 'sfx_elemental'), ('dwSfxObj', 'SYMBOL', 'sfx_obj'), ('dwSfxObj2', 'SYMBOL', 'sfx_obj2'),
+    ('dwSfxObj3', 'SYMBOL', 'sfx_obj3'), ('dwSfxObj4', 'SYMBOL', None), ('dwSfxObj5', 'SYMBOL', 'sfx_obj5'),
+    ('dwUseMotion', 'SYMBOL', 'use_motion'), ('dwCircleTime', 'SYMBOL', 'circle_time'), ('dwSkillTime', 'SYMBOL', 'skill_time'),
+    ('dwExeTarget', 'SYMBOL', 'exe_target'), ('dwUseChance', 'SYMBOL', 'use_when'), ('dwSpellRegion', 'SYMBOL', 'spell_region'),
+    ('dwSpellType', 'SYMBOL', None), ('dwReferStat1', 'SYMBOL', 'refer_stat1'), ('dwReferStat2', 'SYMBOL', 'refer_stat2'),
+    ('dwReferTarget1', 'SYMBOL', 'refer_target1'), ('dwReferTarget2', 'SYMBOL', 'refer_target2'),
+    ('dwReferValue1', 'SYMBOL', 'refer_value1'), ('dwReferValue2', 'SYMBOL', None), ('dwSkillType', 'SYMBOL', None),
+    ('nItemResistElecricity', 'FLOAT', 'resist_electricity'), ('nItemResistFire', 'FLOAT', 'resist_fire'),
+    ('nItemResistWind', 'FLOAT', None), ('nItemResistWater', 'FLOAT', 'resist_water'), ('nItemResistEarth', 'FLOAT', None),
+    ('nEvildoing', 'SYMBOL', 'evildoing'), ('dwExpertLV', 'SYMBOL', None), ('dwExpertMax', 'SYMBOL', None),
+    ('dwSubDefine', 'SYMBOL', 'sub_define'), ('dwExp', 'SYMBOL', None), ('dwComboStyle', 'SYMBOL', 'combo_style'),
+    ('fFlightSpeed', 'FLOAT', 'flight_speed'), ('fFlightLRAngle', 'FLOAT', 'flight_lr_angle'),
+    ('fFlightTBAngle', 'FLOAT', 'flight_tb_angle'), ('dwFlightLimit', 'SYMBOL', 'flight_limit'),
+    ('dwFFuelReMax', 'SYMBOL', 'flight_fuel_max'), ('dwAFuelReMax', 'SYMBOL', 'accel_fuel_max'),
+    ('dwFuelRe', 'SYMBOL', 'fuel_recharge'), ('dwLimitLevel1', 'SYMBOL', 'limit_level1'), ('nReflect', 'SYMBOL', 'reflect'),
+    ('dwSndAttack1', 'SYMBOL', 'sound_attack1'), ('dwSndAttack2', 'SYMBOL', 'sound_attack2'), ('szIcon', 'STRING', 'icon'),
+    ('dwQuestId', 'SYMBOL', 'quest_id'), ('szTextFileName', 'STRING', 'text_file'), ('szCommand', 'STRING', 'description'),
+    ('nMinLimitLevel', 'SYMBOL', 'min_level'), ('nMaxLimitLevel', 'SYMBOL', 'max_level'), ('nItemGroup', 'SYMBOL', 'item_group'),
+    ('nUseLimitGroup', 'SYMBOL', 'use_limit_group'), ('nMaxDuplication', 'SYMBOL', 'max_duplication'),
+    ('nEffectValue', 'SYMBOL', 'effect_value'), ('nTargetMinEnchant', 'SYMBOL', 'target_min_enchant'),
+    ('nTargetMaxEnchant', 'SYMBOL', 'target_max_enchant'), ('bResetBind', 'SYMBOL', 'reset_bind'),
+    ('nBindCondition', 'SYMBOL', 'bind_condition'), ('nResetBindCondition', 'SYMBOL', 'reset_bind_condition'),
+    ('dwHitActiveSkillId', 'SYMBOL', 'hit_skill'), ('dwHitActiveSkillLv', 'SYMBOL', 'hit_skill_level'),
+    ('dwHitActiveSkillProb', 'SYMBOL', 'hit_skill_prob_10k'), ('dwHitActiveSkillTarget', 'SYMBOL', 'hit_skill_target'),
+    ('dwDamageActiveSkillId', 'SYMBOL', 'damage_skill'), ('dwDamageActiveSkillLv', 'SYMBOL', 'damage_skill_level'),
+    ('dwDamageActiveSkillProb', 'SYMBOL', 'damage_skill_prob_10k'),
+    ('dwDamageActiveSkillTarget', 'SYMBOL', 'damage_skill_target'), ('dwEquipActiveSkillId', 'SYMBOL', None),
+    ('dwEquipActiveSkillLv', 'SYMBOL', None), ('dwGeneralEnchantMode', 'SYMBOL', 'general_enchant_mode'),
+    ('dwAttributeEnchantMode', 'SYMBOL', 'attribute_enchant_mode'), ('dwGemEnchantMode', 'SYMBOL', 'gem_enchant_mode'),
+    ('dwPiercingMode', 'SYMBOL', 'piercing_mode'), ('dwRandomOptionMode', 'SYMBOL', 'random_option_mode'),
+    ('bAbsoluteTime', 'SYMBOL', 'absolute_time'), ('dwItemGrade', 'SYMBOL', 'grade'), ('bCanTrade', 'SYMBOL', 'can_trade'),
+    ('dwMainCategory', 'SYMBOL', 'main_category'), ('dwSubCategory', 'SYMBOL', 'sub_category'),
+    ('bCanHaveServerTransform', 'SYMBOL', 'can_have_server_transform'), ('bCanSavePotion', 'SYMBOL', 'can_save_potion'),
+    ('bCanLooksChange', 'SYMBOL', 'can_looks_change'), ('bIsLooksChangeMaterial', 'SYMBOL', 'is_looks_change_material'),
+]
+SPEC_ITEM_CONST = {'dwNum': '1', 'nItemResistWind': '0', 'nItemResistEarth': '0'}
 
 
 # ---------------------------------------------------------------- writing
@@ -254,17 +320,17 @@ def prop_mover():
 
 def prop_item():
     header, rows = read_csv('Item/Spec_Item.csv')
-    cols = spec_item_columns()
-    missing = [c for c in header if c not in [n for n, _ in cols]]
+    known = {new for _, _, new in SPEC_ITEM_LEGACY if new}
+    missing = [c for c in header if c not in known]
     if missing:
-        sys.exit('Spec_Item.csv columns the loader does not declare: %s' % missing)
+        sys.exit('Spec_Item.csv columns export-legacy.py does not map: %s' % missing)
     lines = ['// propItem (written by scripts/data/export-legacy.py from Item/Spec_Item.csv, old Spec_Item.txt column order; "=" = not set)',
-             '//' + '\t'.join(n for n, _ in cols)]
+             '//' + '\t'.join(old for old, _, _ in SPEC_ITEM_LEGACY)]
     for r in rows:
         out = []
-        for n, typ in cols:
-            v = r.get(n, '')
-            if typ == 'STRING' and n not in ('name', 'szCommand'):
+        for old, typ, new in SPEC_ITEM_LEGACY:
+            v = r.get(new, '') if new else SPEC_ITEM_CONST.get(old, '')
+            if typ == 'STRING' and old not in ('name', 'szCommand'):
                 out.append(q(v))            # file names (szIcon, szTextFileName)
             else:
                 out.append(cell(v))

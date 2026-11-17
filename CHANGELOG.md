@@ -9,6 +9,11 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** `Item/Spec_Item.csv` has snake_case columns (`pack_max`, `item_kind1`, `parts`, `item_level`, `dest_param0`,
+  `adj_param_val0`, `hit_skill_prob_10k`, `min_level`, `grade`, `description`, `icon` ...); `dwNum`, `nItemResistWind` and
+  `nItemResistEarth` (one value in every row) are gone and the loader no longer accepts the 31 columns no row has.
+  `export-legacy.py` still writes the old Spec_Item.txt order and names for ATools.
+  `convention-check.py` now checks every data table (no table keeps the struct member names).
 - **Breaking:** `Skill/propSkill.csv`, `Skill/propTroupeSkill.csv` and `Skill/propSkillAdd.csv` have snake_case columns (`skill_kind1`,
   `req_level`, `skill_ready`, `use_when`, `description`, `apply_prob_100` ...); the item leftover columns that hold one value in
   every row (`dwNum_`, `dwPackMax_`, `wItemEatk_`, `dwParry_`, `dwblockRating_`, the five `nItemResist*_`, `dwExpertLV_`,

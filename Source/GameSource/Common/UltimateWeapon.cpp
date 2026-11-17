@@ -538,7 +538,7 @@ int CUltimateWeapon::TransWeapon( FLWSUser* pUser, OBJID objItem, OBJID objGem1,
 		nProb = m_nUni2UltiProb;
 		strTemp = "ULTIMATE_";
 	}
-	// The value in Item/Spec_Item.csv -> dwReferTarget2 (reference target 2) becomes the conversion probability.
+	// The value in Item/Spec_Item.csv -> refer_target2 (reference target 2) becomes the conversion probability.
 	// If there is no value, the value defined in Item/Ultimate/Settings.csv becomes the conversion probability.
 	if( pItemElemWeapon->GetProp()->dwReferTarget2 != NULL_ID )
 		nProb = pItemElemWeapon->GetProp()->dwReferTarget2;

@@ -14,49 +14,34 @@ bool	FLSpecManager::LoadSpecItem()
 {
 	FLTable kTable;
 	if( kTable.Load( "Item/Spec_Item.csv", {
-		{ "version", FLColumn::INT }, { "id", FLColumn::SYMBOL }, { "name", FLColumn::STRING }, { "dwNum", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwPackMax", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemKind1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemKind2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemKind3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwItemJob", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bPermanence", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwUseable", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemSex", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwCost", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwEndurance", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nAbrasion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nMaxRepair", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwHanded", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwFlag", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwParts", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwPartsub", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "bPartsFile", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwExclusive", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwBasePartsIgnore", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemLV", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwItemRare", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwShopAble", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nLog", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bCharged", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwLinkKindBullet", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwLinkKind", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAbilityMin", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAbilityMax", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "eItemType", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "wItemEatk", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwParry", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwblockRating", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "nAddSkillMin", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nAddSkillMax", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAtkStyle", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwWeaponType", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwItemAtkOrder1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemAtkOrder2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemAtkOrder3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemAtkOrder4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "tmContinuousPain", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nShellQuantity", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwRecoil", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwLoadingTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "nAdjHitRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "fAttackSpeed", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "dwDmgShift", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAttackRange", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "nProbability", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDestParam0", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDestParam1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDestParam2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwDestParam3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDestParam4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDestParam5", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nAdjParamVal0", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "nAdjParamVal1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nAdjParamVal2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nAdjParamVal3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nAdjParamVal4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "nAdjParamVal5", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwChgParamVal0", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwChgParamVal1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwChgParamVal2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwChgParamVal3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwChgParamVal4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwChgParamVal5", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nDestData10", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "nDestData11", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nDestData12", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nDestData13", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nDestData14", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "nDestData15", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwActiveSkill", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwActiveSkillLv", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwActiveSkillRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwReqMp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReqFp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReqDisLV", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReSkill1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwReSkillLevel1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReSkill2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReSkillLevel2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillReadyType", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwSkillReady", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "_dwSkillRange", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSfxElemental", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSfxObj", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwSfxObj2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSfxObj3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSfxObj4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSfxObj5", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwUseMotion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwCircleTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwExeTarget", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwUseChance", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSpellRegion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSpellType", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReferStat1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwReferStat2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReferTarget1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReferTarget2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwReferValue1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwReferValue2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillType", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nItemResistElecricity", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nItemResistFire", FLColumn::FLOAT, FLColumn::NOT_REQUIRED },
-		{ "nItemResistWind", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nItemResistWater", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nItemResistEarth", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nEvildoing", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwExpertLV", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwExpertMax", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSubDefine", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwExp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwComboStyle", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "fFlightSpeed", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "fFlightLRAngle", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "fFlightTBAngle", FLColumn::FLOAT, FLColumn::NOT_REQUIRED },
-		{ "dwFlightLimit", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwFFuelReMax", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAFuelReMax", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwFuelRe", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwLimitLevel1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nReflect", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndAttack1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndAttack2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "szIcon", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "dwQuestId", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "szTextFileName", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "szCommand", FLColumn::STRING, FLColumn::NOT_REQUIRED },
-		{ "nMinLimitLevel", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nMaxLimitLevel", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nItemGroup", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nUseLimitGroup", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "nMaxDuplication", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nEffectValue", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nTargetMinEnchant", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nTargetMaxEnchant", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "bResetBind", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nBindCondition", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nResetBindCondition", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwHitActiveSkillId", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwHitActiveSkillLv", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwHitActiveSkillProb", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwHitActiveSkillTarget", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDamageActiveSkillId", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwDamageActiveSkillLv", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDamageActiveSkillProb", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDamageActiveSkillTarget", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwEquipActiveSkillId", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwEquipActiveSkillLv", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwGeneralEnchantMode", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAttributeEnchantMode", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwGemEnchantMode", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwPiercingMode", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwRandomOptionMode", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bAbsoluteTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwItemGrade", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "bCanTrade", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwMainCategory", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSubCategory", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bCanHaveServerTransform", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "bCanSavePotion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bCanLooksChange", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bIsLooksChangeMaterial", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
+		{ "version", FLColumn::INT }, { "id", FLColumn::SYMBOL }, { "name", FLColumn::STRING }, { "pack_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "item_kind1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "item_kind2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "item_kind3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "job", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "permanent", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "usable", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "sex", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "cost", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "endurance", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "abrasion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "max_repair", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "handed", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "flag", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "parts", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "parts_sub", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "parts_file", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "exclusive", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "base_parts_ignore", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "item_level", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "rare", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "shop_able", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "log", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "charged", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "link_kind_bullet", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "link_kind", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "ability_min", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "ability_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "element", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "element_atk", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "parry", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "block_rating", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "add_skill_min", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "add_skill_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "weapon_type", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_order1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_order2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "attack_order3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_order4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "shell_quantity", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "loading_time", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_speed", FLColumn::FLOAT, FLColumn::NOT_REQUIRED },
+		{ "attack_range", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "apply_prob_100", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dest_param0", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dest_param1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dest_param2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "dest_param3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dest_param4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dest_param5", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "adj_param_val0", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "adj_param_val1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "adj_param_val2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "adj_param_val3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "adj_param_val4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "adj_param_val5", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dest_data0", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "active_skill", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "active_skill_level", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "active_skill_prob_100", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "req_mp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "skill_ready_type", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "skill_ready", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "skill_range", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "sfx_elemental", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "sfx_obj", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "sfx_obj2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "sfx_obj3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "sfx_obj5", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "use_motion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "circle_time", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "skill_time", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "exe_target", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "use_when", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "spell_region", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "refer_stat1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "refer_stat2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "refer_target1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "refer_target2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "refer_value1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "resist_electricity", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "resist_fire", FLColumn::FLOAT, FLColumn::NOT_REQUIRED },
+		{ "resist_water", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "evildoing", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "sub_define", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "combo_style", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "flight_speed", FLColumn::FLOAT, FLColumn::NOT_REQUIRED },
+		{ "flight_lr_angle", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "flight_tb_angle", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "flight_limit", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "flight_fuel_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "accel_fuel_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "fuel_recharge", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "limit_level1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "reflect", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "sound_attack1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "sound_attack2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "icon", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "quest_id", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "text_file", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "description", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "min_level", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "max_level", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "item_group", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "use_limit_group", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "max_duplication", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "effect_value", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "target_min_enchant", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "target_max_enchant", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "reset_bind", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bind_condition", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "reset_bind_condition", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "hit_skill", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "hit_skill_level", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "hit_skill_prob_10k", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "hit_skill_target", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "damage_skill", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "damage_skill_level", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "damage_skill_prob_10k", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "damage_skill_target", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "general_enchant_mode", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attribute_enchant_mode", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "gem_enchant_mode", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "piercing_mode", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "random_option_mode", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "absolute_time", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "grade", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "can_trade", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "main_category", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "sub_category", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "can_have_server_transform", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "can_save_potion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "can_looks_change", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "is_looks_change_material", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "Item Property Load Failed." ) );
 		return false;
@@ -75,6 +60,7 @@ bool	FLSpecManager::LoadSpecItem()
 
 		memset( &tItemSpec, 0, sizeof( tItemSpec ) );
 
+		// the members without a column get the value the old empty cell (NULL_ID, -1.0) or the one value of every row gave them
 		tItemSpec.nVer	= nVer;
 		tItemSpec.dwID	= dwID;
 
@@ -83,238 +69,239 @@ bool	FLSpecManager::LoadSpecItem()
 
 		FLStrcpy( tItemSpec.szName, _countof( tItemSpec.szName ), (LPCSTR)strName );
 
-		tItemSpec.dwNum							= static_cast<DWORD>( kRow.Symbol( "dwNum", NULL_ID ) );
-		tItemSpec.dwPackMax						= static_cast<DWORD>( kRow.Symbol( "dwPackMax", NULL_ID ) );
+		tItemSpec.dwNum							= 1;
+		tItemSpec.dwPackMax						= static_cast<DWORD>( kRow.Symbol( "pack_max", NULL_ID ) );
 		if( static_cast<int>( tItemSpec.dwPackMax ) <= 0 )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID ITEM PACK MAX. ITEM_ID(%u), dwPackMax(%u) ]" ), tItemSpec.dwID, tItemSpec.dwPackMax );
 			return false;
 		}
-		tItemSpec.dwItemKind1					= static_cast<DWORD>( kRow.Symbol( "dwItemKind1", NULL_ID ) );
-		tItemSpec.dwItemKind2					= static_cast<DWORD>( kRow.Symbol( "dwItemKind2", NULL_ID ) );
-		tItemSpec.dwItemKind3					= static_cast<DWORD>( kRow.Symbol( "dwItemKind3", NULL_ID ) );
+		tItemSpec.dwItemKind1					= static_cast<DWORD>( kRow.Symbol( "item_kind1", NULL_ID ) );
+		tItemSpec.dwItemKind2					= static_cast<DWORD>( kRow.Symbol( "item_kind2", NULL_ID ) );
+		tItemSpec.dwItemKind3					= static_cast<DWORD>( kRow.Symbol( "item_kind3", NULL_ID ) );
 
-		tItemSpec.dwItemJob						= static_cast<DWORD>( kRow.Symbol( "dwItemJob", NULL_ID ) );
-		tItemSpec.bPermanence					= static_cast<BOOL>( kRow.Symbol( "bPermanence", NULL_ID ) != 0 );
+		tItemSpec.dwItemJob						= static_cast<DWORD>( kRow.Symbol( "job", NULL_ID ) );
+		tItemSpec.bPermanence					= static_cast<BOOL>( kRow.Symbol( "permanent", NULL_ID ) != 0 );
 
-		tItemSpec.dwUseable						= static_cast<DWORD>( kRow.Symbol( "dwUseable", NULL_ID ) );
-		tItemSpec.dwItemSex						= static_cast<DWORD>( kRow.Symbol( "dwItemSex", NULL_ID ) );
-		tItemSpec.dwCost						= static_cast<DWORD>( kRow.Symbol( "dwCost", NULL_ID ) );
+		tItemSpec.dwUseable						= static_cast<DWORD>( kRow.Symbol( "usable", NULL_ID ) );
+		tItemSpec.dwItemSex						= static_cast<DWORD>( kRow.Symbol( "sex", NULL_ID ) );
+		tItemSpec.dwCost						= static_cast<DWORD>( kRow.Symbol( "cost", NULL_ID ) );
 
-		tItemSpec.dwEndurance					= static_cast<DWORD>( kRow.Symbol( "dwEndurance", NULL_ID ) );
-		tItemSpec.nAbrasion						= kRow.Symbol( "nAbrasion", NULL_ID );
-		tItemSpec.nMaxRepair					= kRow.Symbol( "nMaxRepair", NULL_ID );
-		tItemSpec.dwHanded						= static_cast<DWORD>( kRow.Symbol( "dwHanded", NULL_ID ) );
-		tItemSpec.dwFlag						= static_cast<DWORD>( kRow.Symbol( "dwFlag", NULL_ID ) );
+		tItemSpec.dwEndurance					= static_cast<DWORD>( kRow.Symbol( "endurance", NULL_ID ) );
+		tItemSpec.nAbrasion						= kRow.Symbol( "abrasion", NULL_ID );
+		tItemSpec.nMaxRepair					= kRow.Symbol( "max_repair", NULL_ID );
+		tItemSpec.dwHanded						= static_cast<DWORD>( kRow.Symbol( "handed", NULL_ID ) );
+		tItemSpec.dwFlag						= static_cast<DWORD>( kRow.Symbol( "flag", NULL_ID ) );
 		if( tItemSpec.dwFlag == NULL_ID )
 		{
 			tItemSpec.dwFlag = 0;
 		}
 
-		tItemSpec.dwParts						= static_cast<DWORD>( kRow.Symbol( "dwParts", NULL_ID ) );
-		tItemSpec.dwPartsub						= static_cast<DWORD>( kRow.Symbol( "dwPartsub", NULL_ID ) );
-		tItemSpec.bPartsFile					= static_cast<BOOL>( kRow.Symbol( "bPartsFile", NULL_ID ) != 0 );
+		tItemSpec.dwParts						= static_cast<DWORD>( kRow.Symbol( "parts", NULL_ID ) );
+		tItemSpec.dwPartsub						= static_cast<DWORD>( kRow.Symbol( "parts_sub", NULL_ID ) );
+		tItemSpec.bPartsFile					= static_cast<BOOL>( kRow.Symbol( "parts_file", NULL_ID ) != 0 );
 
-		tItemSpec.dwExclusive					= static_cast<DWORD>( kRow.Symbol( "dwExclusive", NULL_ID ) );
-		tItemSpec.dwBasePartsIgnore				= static_cast<DWORD>( kRow.Symbol( "dwBasePartsIgnore", NULL_ID ) );
+		tItemSpec.dwExclusive					= static_cast<DWORD>( kRow.Symbol( "exclusive", NULL_ID ) );
+		tItemSpec.dwBasePartsIgnore				= static_cast<DWORD>( kRow.Symbol( "base_parts_ignore", NULL_ID ) );
 
-		tItemSpec.dwItemLV						= static_cast<DWORD>( kRow.Symbol( "dwItemLV", NULL_ID ) );
-		tItemSpec.dwItemRare					= static_cast<DWORD>( kRow.Symbol( "dwItemRare", NULL_ID ) );
-		tItemSpec.dwShopAble					= static_cast<DWORD>( kRow.Symbol( "dwShopAble", NULL_ID ) );
-		tItemSpec.nLog							= kRow.Symbol( "nLog", NULL_ID );
-		tItemSpec.bCharged						= static_cast<BOOL>( kRow.Symbol( "bCharged", NULL_ID ) != 0 );
+		tItemSpec.dwItemLV						= static_cast<DWORD>( kRow.Symbol( "item_level", NULL_ID ) );
+		tItemSpec.dwItemRare					= static_cast<DWORD>( kRow.Symbol( "rare", NULL_ID ) );
+		tItemSpec.dwShopAble					= static_cast<DWORD>( kRow.Symbol( "shop_able", NULL_ID ) );
+		tItemSpec.nLog							= kRow.Symbol( "log", NULL_ID );
+		tItemSpec.bCharged						= static_cast<BOOL>( kRow.Symbol( "charged", NULL_ID ) != 0 );
 
-		tItemSpec.dwLinkKindBullet				= static_cast<DWORD>( kRow.Symbol( "dwLinkKindBullet", NULL_ID ) );
-		tItemSpec.dwLinkKind					= static_cast<DWORD>( kRow.Symbol( "dwLinkKind", NULL_ID ) );
-		tItemSpec.dwAbilityMin					= static_cast<DWORD>( kRow.Symbol( "dwAbilityMin", NULL_ID ) );
-		tItemSpec.dwAbilityMax					= static_cast<DWORD>( kRow.Symbol( "dwAbilityMax", NULL_ID ) );
+		tItemSpec.dwLinkKindBullet				= static_cast<DWORD>( kRow.Symbol( "link_kind_bullet", NULL_ID ) );
+		tItemSpec.dwLinkKind					= static_cast<DWORD>( kRow.Symbol( "link_kind", NULL_ID ) );
+		tItemSpec.dwAbilityMin					= static_cast<DWORD>( kRow.Symbol( "ability_min", NULL_ID ) );
+		tItemSpec.dwAbilityMax					= static_cast<DWORD>( kRow.Symbol( "ability_max", NULL_ID ) );
 
-		tItemSpec.eItemType						= static_cast<SAI79::ePropType>(kRow.Symbol( "eItemType", NULL_ID ));
-		tItemSpec.wItemEatk						= static_cast<short>(kRow.Symbol( "wItemEatk", NULL_ID ));
-		tItemSpec.dwParry						= static_cast<DWORD>( kRow.Symbol( "dwParry", NULL_ID ) );
-		tItemSpec.dwblockRating					= static_cast<DWORD>( kRow.Symbol( "dwblockRating", NULL_ID ) );
-		tItemSpec.nAddSkillMin					= kRow.Symbol( "nAddSkillMin", NULL_ID );
+		tItemSpec.eItemType						= static_cast<SAI79::ePropType>(kRow.Symbol( "element", NULL_ID ));
+		tItemSpec.wItemEatk						= static_cast<short>(kRow.Symbol( "element_atk", NULL_ID ));
+		tItemSpec.dwParry						= static_cast<DWORD>( kRow.Symbol( "parry", NULL_ID ) );
+		tItemSpec.dwblockRating					= static_cast<DWORD>( kRow.Symbol( "block_rating", NULL_ID ) );
+		tItemSpec.nAddSkillMin					= kRow.Symbol( "add_skill_min", NULL_ID );
 
-		tItemSpec.nAddSkillMax					= kRow.Symbol( "nAddSkillMax", NULL_ID );
-		tItemSpec.dwAtkStyle					= static_cast<DWORD>( kRow.Symbol( "dwAtkStyle", NULL_ID ) );
-		tItemSpec.dwWeaponType					= static_cast<DWORD>( kRow.Symbol( "dwWeaponType", NULL_ID ) );
-		tItemSpec.dwItemAtkOrder1				= static_cast<DWORD>( kRow.Symbol( "dwItemAtkOrder1", NULL_ID ) );
-		tItemSpec.dwItemAtkOrder2				= static_cast<DWORD>( kRow.Symbol( "dwItemAtkOrder2", NULL_ID ) );
+		tItemSpec.nAddSkillMax					= kRow.Symbol( "add_skill_max", NULL_ID );
+		tItemSpec.dwAtkStyle					= NULL_ID;
+		tItemSpec.dwWeaponType					= static_cast<DWORD>( kRow.Symbol( "weapon_type", NULL_ID ) );
+		tItemSpec.dwItemAtkOrder1				= static_cast<DWORD>( kRow.Symbol( "attack_order1", NULL_ID ) );
+		tItemSpec.dwItemAtkOrder2				= static_cast<DWORD>( kRow.Symbol( "attack_order2", NULL_ID ) );
 
-		tItemSpec.dwItemAtkOrder3				= static_cast<DWORD>( kRow.Symbol( "dwItemAtkOrder3", NULL_ID ) );
-		tItemSpec.dwItemAtkOrder4				= static_cast<DWORD>( kRow.Symbol( "dwItemAtkOrder4", NULL_ID ) );
-		tItemSpec.tmContinuousPain				= kRow.Symbol( "tmContinuousPain", NULL_ID );
-		tItemSpec.nShellQuantity				= kRow.Symbol( "nShellQuantity", NULL_ID );
-		tItemSpec.dwRecoil						= static_cast<DWORD>( kRow.Symbol( "dwRecoil", NULL_ID ) );
+		tItemSpec.dwItemAtkOrder3				= static_cast<DWORD>( kRow.Symbol( "attack_order3", NULL_ID ) );
+		tItemSpec.dwItemAtkOrder4				= static_cast<DWORD>( kRow.Symbol( "attack_order4", NULL_ID ) );
+		tItemSpec.tmContinuousPain				= NULL_ID;
+		tItemSpec.nShellQuantity				= kRow.Symbol( "shell_quantity", NULL_ID );
+		tItemSpec.dwRecoil						= NULL_ID;
 
-		tItemSpec.dwLoadingTime					= static_cast<DWORD>( kRow.Symbol( "dwLoadingTime", NULL_ID ) );
-		tItemSpec.nAdjHitRate					= kRow.Symbol( "nAdjHitRate", NULL_ID );
-		tItemSpec.fAttackSpeed					= kRow.Float( "fAttackSpeed", -1.0f );
-		tItemSpec.dwDmgShift					= static_cast<DWORD>( kRow.Symbol( "dwDmgShift", NULL_ID ) );
-		tItemSpec.dwAttackRange					= static_cast<DWORD>( kRow.Symbol( "dwAttackRange", NULL_ID ) );
+		tItemSpec.dwLoadingTime					= static_cast<DWORD>( kRow.Symbol( "loading_time", NULL_ID ) );
+		tItemSpec.nAdjHitRate					= NULL_ID;
+		tItemSpec.fAttackSpeed					= kRow.Float( "attack_speed", -1.0f );
+		tItemSpec.dwDmgShift					= NULL_ID;
+		tItemSpec.dwAttackRange					= static_cast<DWORD>( kRow.Symbol( "attack_range", NULL_ID ) );
 
-		tItemSpec.nProbability					= kRow.Symbol( "nProbability", NULL_ID );
+		tItemSpec.nProbability					= kRow.Symbol( "apply_prob_100", NULL_ID );
 
 		for( size_t Nth = 0; Nth < MAX_ITEM_PARAM; ++Nth )
 		{
-			tItemSpec.dwDestParam[ Nth ]		= static_cast<DWORD>( kRow.Symbol( Col( "dwDestParam", Nth ).c_str(), NULL_ID ) );
+			tItemSpec.dwDestParam[ Nth ]		= static_cast<DWORD>( kRow.Symbol( Col( "dest_param", Nth ).c_str(), NULL_ID ) );
 		}
 
 		for( size_t Nth = 0; Nth < MAX_ITEM_PARAM; ++Nth )
 		{
-			tItemSpec.nAdjParamVal[ Nth ]		= kRow.Symbol( Col( "nAdjParamVal", Nth ).c_str(), NULL_ID );
+			tItemSpec.nAdjParamVal[ Nth ]		= kRow.Symbol( Col( "adj_param_val", Nth ).c_str(), NULL_ID );
 		}
 
 		for( size_t Nth = 0; Nth < MAX_ITEM_PARAM; ++Nth )
 		{
-			tItemSpec.dwChgParamVal[ Nth ]		= static_cast<DWORD>( kRow.Symbol( Col( "dwChgParamVal", Nth ).c_str(), NULL_ID ) );
+			tItemSpec.dwChgParamVal[ Nth ]		= NULL_ID;
 		}
 
-		for( size_t Nth = 0; Nth < MAX_ITEM_PARAM; ++Nth )
+		tItemSpec.nDestData1[ 0 ]			= kRow.Symbol( "dest_data0", NULL_ID );
+		for( size_t Nth = 1; Nth < MAX_ITEM_PARAM; ++Nth )
 		{
-			tItemSpec.nDestData1[ Nth ]			= kRow.Symbol( Col( "nDestData1", Nth ).c_str(), NULL_ID );
+			tItemSpec.nDestData1[ Nth ]			= NULL_ID;
 		}
 
 //
 //
 //
 
-		tItemSpec.dwActiveSkill					= static_cast<DWORD>( kRow.Symbol( "dwActiveSkill", NULL_ID ) );
-		tItemSpec.dwActiveSkillLv				= static_cast<DWORD>( kRow.Symbol( "dwActiveSkillLv", NULL_ID ) );
-		tItemSpec.dwActiveSkillRate				= static_cast<DWORD>( kRow.Symbol( "dwActiveSkillRate", NULL_ID ) );
-		tItemSpec.dwReqMp						= static_cast<DWORD>( kRow.Symbol( "dwReqMp", NULL_ID ) );
-		tItemSpec.dwReqFp						= static_cast<DWORD>( kRow.Symbol( "dwReqFp", NULL_ID ) );
+		tItemSpec.dwActiveSkill					= static_cast<DWORD>( kRow.Symbol( "active_skill", NULL_ID ) );
+		tItemSpec.dwActiveSkillLv				= static_cast<DWORD>( kRow.Symbol( "active_skill_level", NULL_ID ) );
+		tItemSpec.dwActiveSkillRate				= static_cast<DWORD>( kRow.Symbol( "active_skill_prob_100", NULL_ID ) );
+		tItemSpec.dwReqMp						= static_cast<DWORD>( kRow.Symbol( "req_mp", NULL_ID ) );
+		tItemSpec.dwReqFp						= NULL_ID;
 
-		tItemSpec.dwReqDisLV					= static_cast<DWORD>( kRow.Symbol( "dwReqDisLV", NULL_ID ) );
-		tItemSpec.dwReSkill1					= static_cast<DWORD>( kRow.Symbol( "dwReSkill1", NULL_ID ) );
-		tItemSpec.dwReSkillLevel1				= static_cast<DWORD>( kRow.Symbol( "dwReSkillLevel1", NULL_ID ) );
-		tItemSpec.dwReSkill2					= static_cast<DWORD>( kRow.Symbol( "dwReSkill2", NULL_ID ) );
-		tItemSpec.dwReSkillLevel2				= static_cast<DWORD>( kRow.Symbol( "dwReSkillLevel2", NULL_ID ) );
+		tItemSpec.dwReqDisLV					= NULL_ID;
+		tItemSpec.dwReSkill1					= NULL_ID;
+		tItemSpec.dwReSkillLevel1				= NULL_ID;
+		tItemSpec.dwReSkill2					= NULL_ID;
+		tItemSpec.dwReSkillLevel2				= NULL_ID;
 
-		tItemSpec.dwSkillReadyType				= static_cast<DWORD>( kRow.Symbol( "dwSkillReadyType", NULL_ID ) );
-		tItemSpec.dwSkillReady					= static_cast<DWORD>( kRow.Symbol( "dwSkillReady", NULL_ID ) );
-		tItemSpec._dwSkillRange					= static_cast<DWORD>( kRow.Symbol( "_dwSkillRange", NULL_ID ) );
-		tItemSpec.dwSfxElemental				= static_cast<DWORD>( kRow.Symbol( "dwSfxElemental", NULL_ID ) );
-		tItemSpec.dwSfxObj						= static_cast<DWORD>( kRow.Symbol( "dwSfxObj", NULL_ID ) );
+		tItemSpec.dwSkillReadyType				= static_cast<DWORD>( kRow.Symbol( "skill_ready_type", NULL_ID ) );
+		tItemSpec.dwSkillReady					= static_cast<DWORD>( kRow.Symbol( "skill_ready", NULL_ID ) );
+		tItemSpec._dwSkillRange					= static_cast<DWORD>( kRow.Symbol( "skill_range", NULL_ID ) );
+		tItemSpec.dwSfxElemental				= static_cast<DWORD>( kRow.Symbol( "sfx_elemental", NULL_ID ) );
+		tItemSpec.dwSfxObj						= static_cast<DWORD>( kRow.Symbol( "sfx_obj", NULL_ID ) );
 
-		tItemSpec.dwSfxObj2						= static_cast<DWORD>( kRow.Symbol( "dwSfxObj2", NULL_ID ) );
-		tItemSpec.dwSfxObj3						= static_cast<DWORD>( kRow.Symbol( "dwSfxObj3", NULL_ID ) );
-		tItemSpec.dwSfxObj4						= static_cast<DWORD>( kRow.Symbol( "dwSfxObj4", NULL_ID ) );
-		tItemSpec.dwSfxObj5						= static_cast<DWORD>( kRow.Symbol( "dwSfxObj5", NULL_ID ) );
-		tItemSpec.dwUseMotion					= static_cast<DWORD>( kRow.Symbol( "dwUseMotion", NULL_ID ) );
+		tItemSpec.dwSfxObj2						= static_cast<DWORD>( kRow.Symbol( "sfx_obj2", NULL_ID ) );
+		tItemSpec.dwSfxObj3						= static_cast<DWORD>( kRow.Symbol( "sfx_obj3", NULL_ID ) );
+		tItemSpec.dwSfxObj4						= NULL_ID;
+		tItemSpec.dwSfxObj5						= static_cast<DWORD>( kRow.Symbol( "sfx_obj5", NULL_ID ) );
+		tItemSpec.dwUseMotion					= static_cast<DWORD>( kRow.Symbol( "use_motion", NULL_ID ) );
 
-		tItemSpec.dwCircleTime					= static_cast<DWORD>( kRow.Symbol( "dwCircleTime", NULL_ID ) );
-		tItemSpec.dwSkillTime					= static_cast<DWORD>( kRow.Symbol( "dwSkillTime", NULL_ID ) );
-		tItemSpec.dwExeTarget					= static_cast<DWORD>( kRow.Symbol( "dwExeTarget", NULL_ID ) );
-		tItemSpec.dwUseChance					= static_cast<DWORD>( kRow.Symbol( "dwUseChance", NULL_ID ) );
-		tItemSpec.dwSpellRegion					= static_cast<DWORD>( kRow.Symbol( "dwSpellRegion", NULL_ID ) );
+		tItemSpec.dwCircleTime					= static_cast<DWORD>( kRow.Symbol( "circle_time", NULL_ID ) );
+		tItemSpec.dwSkillTime					= static_cast<DWORD>( kRow.Symbol( "skill_time", NULL_ID ) );
+		tItemSpec.dwExeTarget					= static_cast<DWORD>( kRow.Symbol( "exe_target", NULL_ID ) );
+		tItemSpec.dwUseChance					= static_cast<DWORD>( kRow.Symbol( "use_when", NULL_ID ) );
+		tItemSpec.dwSpellRegion					= static_cast<DWORD>( kRow.Symbol( "spell_region", NULL_ID ) );
 
-		tItemSpec.dwSpellType					= static_cast<DWORD>( kRow.Symbol( "dwSpellType", NULL_ID ) );
-		tItemSpec.dwReferStat1					= static_cast<DWORD>( kRow.Symbol( "dwReferStat1", NULL_ID ) );
-		tItemSpec.dwReferStat2					= static_cast<DWORD>( kRow.Symbol( "dwReferStat2", NULL_ID ) );
-		tItemSpec.dwReferTarget1				= static_cast<DWORD>( kRow.Symbol( "dwReferTarget1", NULL_ID ) );
-		tItemSpec.dwReferTarget2				= static_cast<DWORD>( kRow.Symbol( "dwReferTarget2", NULL_ID ) );
+		tItemSpec.dwSpellType					= NULL_ID;
+		tItemSpec.dwReferStat1					= static_cast<DWORD>( kRow.Symbol( "refer_stat1", NULL_ID ) );
+		tItemSpec.dwReferStat2					= static_cast<DWORD>( kRow.Symbol( "refer_stat2", NULL_ID ) );
+		tItemSpec.dwReferTarget1				= static_cast<DWORD>( kRow.Symbol( "refer_target1", NULL_ID ) );
+		tItemSpec.dwReferTarget2				= static_cast<DWORD>( kRow.Symbol( "refer_target2", NULL_ID ) );
 
-		tItemSpec.dwReferValue1					= static_cast<DWORD>( kRow.Symbol( "dwReferValue1", NULL_ID ) );
-		tItemSpec.dwReferValue2					= static_cast<DWORD>( kRow.Symbol( "dwReferValue2", NULL_ID ) );
-		tItemSpec.dwSkillType					= static_cast<DWORD>( kRow.Symbol( "dwSkillType", NULL_ID ) );
-		tItemSpec.nItemResistElecricity			= static_cast<int>( kRow.Float( "nItemResistElecricity", -1.0f ) * 100.0f );
-		tItemSpec.nItemResistFire	    		= static_cast<int>( kRow.Float( "nItemResistFire", -1.0f ) * 100.0f );
+		tItemSpec.dwReferValue1					= static_cast<DWORD>( kRow.Symbol( "refer_value1", NULL_ID ) );
+		tItemSpec.dwReferValue2					= NULL_ID;
+		tItemSpec.dwSkillType					= NULL_ID;
+		tItemSpec.nItemResistElecricity			= static_cast<int>( kRow.Float( "resist_electricity", -1.0f ) * 100.0f );
+		tItemSpec.nItemResistFire	    		= static_cast<int>( kRow.Float( "resist_fire", -1.0f ) * 100.0f );
 
-		tItemSpec.nItemResistWind	    		= static_cast<int>( kRow.Float( "nItemResistWind", -1.0f ) * 100.0f );
-		tItemSpec.nItemResistWater	    		= static_cast<int>( kRow.Float( "nItemResistWater", -1.0f ) * 100.0f );
-		tItemSpec.nItemResistEarth	    		= static_cast<int>( kRow.Float( "nItemResistEarth", -1.0f ) * 100.0f );
-		tItemSpec.nEvildoing					= kRow.Symbol( "nEvildoing", NULL_ID );
-		tItemSpec.dwExpertLV					= static_cast<DWORD>( kRow.Symbol( "dwExpertLV", NULL_ID ) );
+		tItemSpec.nItemResistWind	    		= 0;
+		tItemSpec.nItemResistWater	    		= static_cast<int>( kRow.Float( "resist_water", -1.0f ) * 100.0f );
+		tItemSpec.nItemResistEarth	    		= 0;
+		tItemSpec.nEvildoing					= kRow.Symbol( "evildoing", NULL_ID );
+		tItemSpec.dwExpertLV					= NULL_ID;
 
-		tItemSpec.dwExpertMax					= static_cast<DWORD>( kRow.Symbol( "dwExpertMax", NULL_ID ) );
-		tItemSpec.dwSubDefine					= static_cast<DWORD>( kRow.Symbol( "dwSubDefine", NULL_ID ) );
-		tItemSpec.dwExp							= static_cast<DWORD>( kRow.Symbol( "dwExp", NULL_ID ) );
-		tItemSpec.dwComboStyle					= static_cast<DWORD>( kRow.Symbol( "dwComboStyle", NULL_ID ) );
-		tItemSpec.fFlightSpeed					= kRow.Float( "fFlightSpeed", -1.0f );
+		tItemSpec.dwExpertMax					= NULL_ID;
+		tItemSpec.dwSubDefine					= static_cast<DWORD>( kRow.Symbol( "sub_define", NULL_ID ) );
+		tItemSpec.dwExp							= NULL_ID;
+		tItemSpec.dwComboStyle					= static_cast<DWORD>( kRow.Symbol( "combo_style", NULL_ID ) );
+		tItemSpec.fFlightSpeed					= kRow.Float( "flight_speed", -1.0f );
 
-		tItemSpec.fFlightLRAngle				= kRow.Float( "fFlightLRAngle", -1.0f );
-		tItemSpec.fFlightTBAngle				= kRow.Float( "fFlightTBAngle", -1.0f );
-		tItemSpec.dwFlightLimit					= static_cast<DWORD>( kRow.Symbol( "dwFlightLimit", NULL_ID ) );
-		tItemSpec.dwFFuelReMax					= static_cast<DWORD>( kRow.Symbol( "dwFFuelReMax", NULL_ID ) );
-		tItemSpec.dwAFuelReMax					= static_cast<DWORD>( kRow.Symbol( "dwAFuelReMax", NULL_ID ) );
+		tItemSpec.fFlightLRAngle				= kRow.Float( "flight_lr_angle", -1.0f );
+		tItemSpec.fFlightTBAngle				= kRow.Float( "flight_tb_angle", -1.0f );
+		tItemSpec.dwFlightLimit					= static_cast<DWORD>( kRow.Symbol( "flight_limit", NULL_ID ) );
+		tItemSpec.dwFFuelReMax					= static_cast<DWORD>( kRow.Symbol( "flight_fuel_max", NULL_ID ) );
+		tItemSpec.dwAFuelReMax					= static_cast<DWORD>( kRow.Symbol( "accel_fuel_max", NULL_ID ) );
 
-		tItemSpec.dwFuelRe						= static_cast<DWORD>( kRow.Symbol( "dwFuelRe", NULL_ID ) );
-		tItemSpec.dwLimitLevel1					= static_cast<DWORD>( kRow.Symbol( "dwLimitLevel1", NULL_ID ) );
-		tItemSpec.nReflect						= kRow.Symbol( "nReflect", NULL_ID );
-		tItemSpec.dwSndAttack1					= static_cast<DWORD>( kRow.Symbol( "dwSndAttack1", NULL_ID ) );
-		tItemSpec.dwSndAttack2					= static_cast<DWORD>( kRow.Symbol( "dwSndAttack2", NULL_ID ) );
+		tItemSpec.dwFuelRe						= static_cast<DWORD>( kRow.Symbol( "fuel_recharge", NULL_ID ) );
+		tItemSpec.dwLimitLevel1					= static_cast<DWORD>( kRow.Symbol( "limit_level1", NULL_ID ) );
+		tItemSpec.nReflect						= kRow.Symbol( "reflect", NULL_ID );
+		tItemSpec.dwSndAttack1					= static_cast<DWORD>( kRow.Symbol( "sound_attack1", NULL_ID ) );
+		tItemSpec.dwSndAttack2					= static_cast<DWORD>( kRow.Symbol( "sound_attack2", NULL_ID ) );
 
 		// szIcon
-		FLStrncpy( tItemSpec.szIcon, _countof( tItemSpec.szIcon ), kRow.String( "szIcon" ).c_str(), _countof(tItemSpec.szIcon)-1 );
+		FLStrncpy( tItemSpec.szIcon, _countof( tItemSpec.szIcon ), kRow.String( "icon" ).c_str(), _countof(tItemSpec.szIcon)-1 );
 		tItemSpec.szCommand[sizeof(tItemSpec.szIcon)-1] = 0;
 
 		// dwQuestId
-		tItemSpec.dwQuestId						= static_cast<DWORD>( kRow.Symbol( "dwQuestId", NULL_ID ) );
+		tItemSpec.dwQuestId						= static_cast<DWORD>( kRow.Symbol( "quest_id", NULL_ID ) );
 
 		// szTextFileName
-		FLStrcpy( tItemSpec.szTextFileName, _countof( tItemSpec.szTextFileName ), kRow.String( "szTextFileName" ).c_str() );
+		FLStrcpy( tItemSpec.szTextFileName, _countof( tItemSpec.szTextFileName ), kRow.String( "text_file" ).c_str() );
 
 		// szCommand
-		FLStrncpy( tItemSpec.szCommand, _countof( tItemSpec.szCommand ), kRow.Text( "szCommand" ).c_str(), _countof( tItemSpec.szCommand )-1 );
+		FLStrncpy( tItemSpec.szCommand, _countof( tItemSpec.szCommand ), kRow.Text( "description" ).c_str(), _countof( tItemSpec.szCommand )-1 );
 		tItemSpec.szCommand[ _countof(tItemSpec.szCommand)-1 ] = 0;
 
 
-		tItemSpec.nMinLimitLevel				= kRow.Symbol( "nMinLimitLevel", NULL_ID );
+		tItemSpec.nMinLimitLevel				= kRow.Symbol( "min_level", NULL_ID );
 		if( tItemSpec.nMinLimitLevel <= 0 )
 		{
 			tItemSpec.nMinLimitLevel = 1;
 		}
-		tItemSpec.nMaxLimitLevel				= kRow.Symbol( "nMaxLimitLevel", NULL_ID );
+		tItemSpec.nMaxLimitLevel				= kRow.Symbol( "max_level", NULL_ID );
 		if( tItemSpec.nMaxLimitLevel > MAX_CHARACTER_LEVEL )
 		{
 			tItemSpec.nMaxLimitLevel = MAX_CHARACTER_LEVEL;
 		}
 
-		tItemSpec.nItemGroup					= kRow.Symbol( "nItemGroup", NULL_ID );
-		tItemSpec.nUseLimitGroup				= kRow.Symbol( "nUseLimitGroup", NULL_ID );
+		tItemSpec.nItemGroup					= kRow.Symbol( "item_group", NULL_ID );
+		tItemSpec.nUseLimitGroup				= kRow.Symbol( "use_limit_group", NULL_ID );
 
-		tItemSpec.nMaxDuplication				= kRow.Symbol( "nMaxDuplication", NULL_ID );
-		tItemSpec.nEffectValue					= kRow.Symbol( "nEffectValue", NULL_ID );
-		tItemSpec.nTargetMinEnchant				= kRow.Symbol( "nTargetMinEnchant", NULL_ID );
-		tItemSpec.nTargetMaxEnchant				= kRow.Symbol( "nTargetMaxEnchant", NULL_ID );
-
-
-		tItemSpec.bResetBind					= static_cast<BOOL>( kRow.Symbol( "bResetBind", NULL_ID ) != 0 );
-		tItemSpec.nBindCondition				= kRow.Symbol( "nBindCondition", NULL_ID );
-		tItemSpec.nResetBindCondition			= kRow.Symbol( "nResetBindCondition", NULL_ID );
+		tItemSpec.nMaxDuplication				= kRow.Symbol( "max_duplication", NULL_ID );
+		tItemSpec.nEffectValue					= kRow.Symbol( "effect_value", NULL_ID );
+		tItemSpec.nTargetMinEnchant				= kRow.Symbol( "target_min_enchant", NULL_ID );
+		tItemSpec.nTargetMaxEnchant				= kRow.Symbol( "target_max_enchant", NULL_ID );
 
 
-		tItemSpec.dwHitActiveSkillId			= static_cast<DWORD>( kRow.Symbol( "dwHitActiveSkillId", NULL_ID ) );
-		tItemSpec.dwHitActiveSkillLv			= static_cast<DWORD>( kRow.Symbol( "dwHitActiveSkillLv", NULL_ID ) );
-		tItemSpec.dwHitActiveSkillProb			= static_cast<DWORD>( kRow.Symbol( "dwHitActiveSkillProb", NULL_ID ) );
-		tItemSpec.dwHitActiveSkillTarget		= static_cast<DWORD>( kRow.Symbol( "dwHitActiveSkillTarget", NULL_ID ) );
+		tItemSpec.bResetBind					= static_cast<BOOL>( kRow.Symbol( "reset_bind", NULL_ID ) != 0 );
+		tItemSpec.nBindCondition				= kRow.Symbol( "bind_condition", NULL_ID );
+		tItemSpec.nResetBindCondition			= kRow.Symbol( "reset_bind_condition", NULL_ID );
 
-		tItemSpec.dwDamageActiveSkillId			= static_cast<DWORD>( kRow.Symbol( "dwDamageActiveSkillId", NULL_ID ) );
-		tItemSpec.dwDamageActiveSkillLv			= static_cast<DWORD>( kRow.Symbol( "dwDamageActiveSkillLv", NULL_ID ) );
-		tItemSpec.dwDamageActiveSkillProb		= static_cast<DWORD>( kRow.Symbol( "dwDamageActiveSkillProb", NULL_ID ) );
-		tItemSpec.dwDamageActiveSkillTarget		= static_cast<DWORD>( kRow.Symbol( "dwDamageActiveSkillTarget", NULL_ID ) );
 
-		tItemSpec.dwEquipActiveSkillId			= static_cast<DWORD>( kRow.Symbol( "dwEquipActiveSkillId", NULL_ID ) );
-		tItemSpec.dwEquipActiveSkillLv			= static_cast<DWORD>( kRow.Symbol( "dwEquipActiveSkillLv", NULL_ID ) );
+		tItemSpec.dwHitActiveSkillId			= static_cast<DWORD>( kRow.Symbol( "hit_skill", NULL_ID ) );
+		tItemSpec.dwHitActiveSkillLv			= static_cast<DWORD>( kRow.Symbol( "hit_skill_level", NULL_ID ) );
+		tItemSpec.dwHitActiveSkillProb			= static_cast<DWORD>( kRow.Symbol( "hit_skill_prob_10k", NULL_ID ) );
+		tItemSpec.dwHitActiveSkillTarget		= static_cast<DWORD>( kRow.Symbol( "hit_skill_target", NULL_ID ) );
 
-		tItemSpec.dwGeneralEnchantMode			= static_cast<DWORD>( kRow.Symbol( "dwGeneralEnchantMode", NULL_ID ) );
-		tItemSpec.dwAttributeEnchantMode		= static_cast<DWORD>( kRow.Symbol( "dwAttributeEnchantMode", NULL_ID ) );
-		tItemSpec.dwGemEnchantMode				= static_cast<DWORD>( kRow.Symbol( "dwGemEnchantMode", NULL_ID ) );
-		tItemSpec.dwPiercingMode				= static_cast<DWORD>( kRow.Symbol( "dwPiercingMode", NULL_ID ) );
-		tItemSpec.dwRandomOptionMode			= static_cast<DWORD>( kRow.Symbol( "dwRandomOptionMode", NULL_ID ) );
+		tItemSpec.dwDamageActiveSkillId			= static_cast<DWORD>( kRow.Symbol( "damage_skill", NULL_ID ) );
+		tItemSpec.dwDamageActiveSkillLv			= static_cast<DWORD>( kRow.Symbol( "damage_skill_level", NULL_ID ) );
+		tItemSpec.dwDamageActiveSkillProb		= static_cast<DWORD>( kRow.Symbol( "damage_skill_prob_10k", NULL_ID ) );
+		tItemSpec.dwDamageActiveSkillTarget		= static_cast<DWORD>( kRow.Symbol( "damage_skill_target", NULL_ID ) );
 
-		tItemSpec.bAbsoluteTime					= static_cast<BOOL>( kRow.Symbol( "bAbsoluteTime", NULL_ID ) != 0 );
+		tItemSpec.dwEquipActiveSkillId			= NULL_ID;
+		tItemSpec.dwEquipActiveSkillLv			= NULL_ID;
 
-		tItemSpec.dwItemGrade					= static_cast<DWORD>( kRow.Symbol( "dwItemGrade", NULL_ID ) );
+		tItemSpec.dwGeneralEnchantMode			= static_cast<DWORD>( kRow.Symbol( "general_enchant_mode", NULL_ID ) );
+		tItemSpec.dwAttributeEnchantMode		= static_cast<DWORD>( kRow.Symbol( "attribute_enchant_mode", NULL_ID ) );
+		tItemSpec.dwGemEnchantMode				= static_cast<DWORD>( kRow.Symbol( "gem_enchant_mode", NULL_ID ) );
+		tItemSpec.dwPiercingMode				= static_cast<DWORD>( kRow.Symbol( "piercing_mode", NULL_ID ) );
+		tItemSpec.dwRandomOptionMode			= static_cast<DWORD>( kRow.Symbol( "random_option_mode", NULL_ID ) );
+
+		tItemSpec.bAbsoluteTime					= static_cast<BOOL>( kRow.Symbol( "absolute_time", NULL_ID ) != 0 );
+
+		tItemSpec.dwItemGrade					= static_cast<DWORD>( kRow.Symbol( "grade", NULL_ID ) );
 		if( tItemSpec.dwItemGrade == ITEM_GRADE_NONE )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "ItemGrade is None. ItemID:[%d], Name:[%s]" ), tItemSpec.dwID, tItemSpec.szName );
 			return false;
 		}
-		tItemSpec.bCanTrade						= static_cast<BOOL>( kRow.Symbol( "bCanTrade", NULL_ID ) != 0 );
-		tItemSpec.dwMainCategory				= static_cast<DWORD>( kRow.Symbol( "dwMainCategory", NULL_ID ) );
-		tItemSpec.dwSubCategory					= static_cast<DWORD>( kRow.Symbol( "dwSubCategory", NULL_ID ) );
+		tItemSpec.bCanTrade						= static_cast<BOOL>( kRow.Symbol( "can_trade", NULL_ID ) != 0 );
+		tItemSpec.dwMainCategory				= static_cast<DWORD>( kRow.Symbol( "main_category", NULL_ID ) );
+		tItemSpec.dwSubCategory					= static_cast<DWORD>( kRow.Symbol( "sub_category", NULL_ID ) );
 		if( tItemSpec.dwMainCategory == TYPE1_NONE || tItemSpec.dwSubCategory == TYPE2_NONE )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "Category Value Invalid. ItemID:[%d], Name:[%s], Main:[%d], Sub:[%d]" )
@@ -322,12 +309,12 @@ bool	FLSpecManager::LoadSpecItem()
 			return false;
 		}
 
-		tItemSpec.bCanHaveServerTransform		= static_cast<BOOL>( kRow.Symbol( "bCanHaveServerTransform", NULL_ID ) != 0 );
+		tItemSpec.bCanHaveServerTransform		= static_cast<BOOL>( kRow.Symbol( "can_have_server_transform", NULL_ID ) != 0 );
 
-		tItemSpec.bCanSavePotion				= static_cast<BOOL>( kRow.Symbol( "bCanSavePotion", NULL_ID ) != 0 );
+		tItemSpec.bCanSavePotion				= static_cast<BOOL>( kRow.Symbol( "can_save_potion", NULL_ID ) != 0 );
 
-		tItemSpec.bCanLooksChange				= static_cast<BOOL>( kRow.Symbol( "bCanLooksChange", NULL_ID ) != 0 );
-		tItemSpec.bIsLooksChangeMaterial		= static_cast<BOOL>( kRow.Symbol( "bIsLooksChangeMaterial", NULL_ID ) != 0 );
+		tItemSpec.bCanLooksChange				= static_cast<BOOL>( kRow.Symbol( "can_looks_change", NULL_ID ) != 0 );
+		tItemSpec.bIsLooksChangeMaterial		= static_cast<BOOL>( kRow.Symbol( "is_looks_change_material", NULL_ID ) != 0 );
 
 
 //////////////////////////////////////////////////////////////////////////
