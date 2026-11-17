@@ -17,8 +17,6 @@ IDS_CLIENT_FAQ_INC_000014,How do I change jobs?
 IDS_CLIENT_FAQ_INC_000015,"""When you reach level 15, you can receive the job change quest from the training instructor in each town. Mercenaries and Assists receive their quest from Eastple of Flarine in Flaris, Magicians from Seincity in Saint Morning, and Acrobats from Darken in Darkon."""
 IDS_CLIENT_FAQ_INC_000016,I do not gain experience at level 15.
 IDS_CLIENT_FAQ_INC_000017,"At level 15 you no longer gain experience. You must complete the 1st job change quest and change jobs to gain experience again. When you reach level 15, be sure to find the training instructor of the job you want and complete the quest."
-IDS_CLIENT_FAQ_INC_000018,I cannot get skills from level 15.
-IDS_CLIENT_FAQ_INC_000019,"Skills require a certain character level and prerequisite skills. If you cannot learn a skill, first check whether you meet those conditions."
 IDS_CLIENT_FAQ_INC_000020,How do I fly?
 IDS_CLIENT_FAQ_INC_000021,"When you reach level 20, you become flying level 1. You can fly from flying level 1, and you need a flying vehicle (broom or board) to fly. Buy one by talking to the NPC near the Station. In Flaris, buy a flying vehicle from the NPC named Dior."
 IDS_CLIENT_FAQ_INC_000022,I want to control the camera.

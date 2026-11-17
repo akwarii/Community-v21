@@ -9,6 +9,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- 1,407 `IDS_` texts that nothing names are removed from the English catalog (1,210 old propMover comment ids in
+  `Tables/Movers.csv`, 181 unused region texts in `World/WdMadrigal.csv`, a few world, FAQ, guide and tutorial texts).
+  `TID_` texts and the texts of worlds whose files are not in the asset download are kept.
 - **Breaking:** `Item/Spec_Item.csv` has snake_case columns (`pack_max`, `item_kind1`, `parts`, `item_level`, `dest_param0`,
   `adj_param_val0`, `hit_skill_prob_10k`, `min_level`, `grade`, `description`, `icon` ...); `dwNum`, `nItemResistWind` and
   `nItemResistEarth` (one value in every row) are gone and the loader no longer accepts the 31 columns no row has.
