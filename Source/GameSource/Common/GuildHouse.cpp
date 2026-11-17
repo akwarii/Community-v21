@@ -3179,8 +3179,7 @@ void CGuildHouseMng::LoadScript()
 	{
 		const int nQuestId		= kRow.Symbol( "quest", static_cast<int>( NULL_ID ) );
 		T_GUILDHOUSE_QUEST tGHQuest;
-		// the old loader read a field the script never set (dwGHType, the script stored strGHType): the type stayed 0
-		tGHQuest.dwGHType		= 0;
+		tGHQuest.dwGHType		= static_cast<DWORD>( kRow.Symbol( "type", static_cast<int>( NULL_ID ) ) );
 		tGHQuest.nLevel			= kRow.Int( "level" );
 		tGHQuest.dwDoorIndex	= static_cast<DWORD>( kRow.Symbol( "door", static_cast<int>( NULL_ID ) ) );
 		m_mapGHQuest.insert( MAP_T_GUILDHOUSE_QUEST::value_type( nQuestId, tGHQuest ) );

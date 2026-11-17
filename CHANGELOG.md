@@ -64,6 +64,7 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `ItemData/Upgrade/` (refine groups and levels, piercing, random options and their stat values, combination), each row naming its module.
 
 ### Content
+- The guild house quests (`GuildHouse/Quests.csv`) keep their house type (it was always read as 0; nothing uses it yet).
 - The 1:1 guild combat win message names the 1 chip a winner gets (`win_chips = 1`; it said 0). Its waits and fight time
   (`entrance_wait_seconds`, `war_wait_seconds`, `war_seconds`, `war_close_wait_seconds` in `GuildCombat/GuildCombat1to1.toml`)
   were never set and are still 0, so every fight ends at once as a draw: set them before using it.
