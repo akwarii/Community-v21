@@ -344,6 +344,7 @@
     <ClCompile Include="FLCooperativeContributions.cpp" />
     <ClCompile Include="FLDPServer_MSGHandler.cpp" />
     <ClCompile Include="FLDropItemCommon.cpp" />
+    <ClCompile Include="FLAngelSummon.cpp" />
     <ClCompile Include="FLDropPenalty_ByLevelDist.cpp" />
     <ClCompile Include="FLEventArena.cpp" />
     <ClCompile Include="FLEventArenaAlarm.cpp" />
@@ -629,6 +630,7 @@
     <ClInclude Include="FLConsignmentSale.h" />
     <ClInclude Include="FLCooperativeContributions.h" />
     <ClInclude Include="FLDropItemCommon.h" />
+    <ClInclude Include="FLAngelSummon.h" />
     <ClInclude Include="FLDropPenalty_ByLevelDist.h" />
     <ClInclude Include="FLEventArena.h" />
     <ClInclude Include="FLEventArenaAlarm.h" />

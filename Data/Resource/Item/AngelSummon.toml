@@ -1,0 +1,22 @@
+# Angel creation (the angel window; world server, CDPSrvr::OnCreateAngel).
+# The player gives up to two stacks of items, which are used up; n = the number of given items that are listed in `materials`.
+# The result is rolled 0.0 ... 99.9 against the results in this order: every result after the first has
+# n * percent_per_material percent, the first result the rest of 100 (no result when the roll is above them all).
+# `/ReloadConstant` reloads this file on the world server.
+
+materials = ["II_GEN_MAT_ORICHALCUM01", "II_GEN_MAT_ORICHALCUM01_1", "II_GEN_MAT_MOONSTONE", "II_GEN_MAT_MOONSTONE_1"]
+
+[[result]]
+item = "II_SYS_SYS_QUE_ANGEL_RED"           # the rest of 100
+
+[[result]]
+item = "II_SYS_SYS_QUE_ANGEL_BLUE"
+percent_per_material = 2.0
+
+[[result]]
+item = "II_SYS_SYS_QUE_ANGEL_GREEN"
+percent_per_material = 1.0
+
+[[result]]
+item = "II_SYS_SYS_QUE_ANGEL_WHITE"
+percent_per_material = 0.1

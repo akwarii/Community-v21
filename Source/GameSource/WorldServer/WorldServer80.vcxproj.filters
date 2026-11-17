@@ -339,6 +339,9 @@
     <ClCompile Include="FLDropItemCommon.cpp">
       <Filter>_Content\DropItem</Filter>
     </ClCompile>
+    <ClCompile Include="FLAngelSummon.cpp">
+      <Filter>_Content\DropItem</Filter>
+    </ClCompile>
     <ClCompile Include="FLDropPenalty_ByLevelDist.cpp">
       <Filter>_Content\DropItem</Filter>
     </ClCompile>
@@ -1131,6 +1134,9 @@
       <Filter>_Content\이벤트용 아레나\Util</Filter>
     </ClInclude>
     <ClInclude Include="FLDropItemCommon.h">
+      <Filter>_Content\DropItem</Filter>
+    </ClInclude>
+    <ClInclude Include="FLAngelSummon.h">
       <Filter>_Content\DropItem</Filter>
     </ClInclude>
     <ClInclude Include="FLDropPenalty_ByLevelDist.h">

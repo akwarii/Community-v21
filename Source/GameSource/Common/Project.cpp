@@ -40,6 +40,7 @@
 #include "../WorldServer/FLLevelDropItem.h"
 #include "../WorldServer/FLEventDropItem.h"
 #include "../WorldServer/FLDropPenalty_ByLevelDist.h"
+#include "../WorldServer/FLAngelSummon.h"
 #include "../WorldServer/rangda.h"		//sun: 12, // __RANGDA_0521
 #include "worldmng.h"
 #include "guildquest.h"
@@ -716,6 +717,7 @@ BOOL CProject::OpenProject( LPCTSTR lpszFileName )
 
 #ifdef __WORLDSERVER
 	CONSIGNMENT_SALE_SPEC().Load();
+	FLAngelSummon::GetInstance().Load();		// Item/AngelSummon.toml
 
 	switch( _GetContentState( CT_DROP_ITEM_REFORM ) )
 	{

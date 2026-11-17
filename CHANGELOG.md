@@ -76,6 +76,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - `World/Worlds.csv` has the optional columns `battle_bgm` (0 = no battle music, client) and `revival_world`, `revival_x/y/z`
   (a fixed revival position, before the revival region of the world file): the boss dungeons and the guild war world were
   world ids in the code.
+- `Item/AngelSummon.toml`: the angel creation materials (Orichalcum, Moonstone), the result angels and their percent per
+  material (was code in the world server).
 
 ### Content
 - Automatic notices (`Lua/Event.lua`, off by default): the maintenance notice "Thu 8:50" never matched the clock text

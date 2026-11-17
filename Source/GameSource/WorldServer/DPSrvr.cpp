@@ -1,4 +1,5 @@
 #include "StdAfx.h"
+#include "FLAngelSummon.h"
 #include "DPSrvr.h"
 #include "User.h"
 #include <worldmng.h>
@@ -8848,9 +8849,9 @@ void CDPSrvr::OnCreateAngel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	{	return;
 	}
 
-	// check matr. count.
-	int nOrichalcum = 0;
-	int nMoonstone = 0;
+	// check matr. count. (Item/AngelSummon.toml materials)
+	const FLAngelSummon& kAngel = FLAngelSummon::GetInstance();
+	int nMaterials = 0;
 
 	char str1[1024];
 	ar.ReadString( str1, _countof( str1 ) );
@@ -8863,9 +8864,8 @@ void CDPSrvr::OnCreateAngel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 	int cnt1 = atoi(split1);
 	FLItemElem* pItemElem1 = (FLItemElem*)pUser->GetItemId( id1 );
 	if( pItemElem1==NULL || !IsUsableItem( pItemElem1 ) ) 	return;
-	int dwid1 = pItemElem1->GetProp()->dwID;
-	if (dwid1 == ITEM_INDEX(2035,II_GEN_MAT_ORICHALCUM01)	|| (dwid1 == ITEM_INDEX(2082,II_GEN_MAT_ORICHALCUM01_1) ) )	nOrichalcum+= cnt1;
-	if (dwid1 == ITEM_INDEX(2036,II_GEN_MAT_MOONSTONE)		|| (dwid1 == ITEM_INDEX(2083,II_GEN_MAT_MOONSTONE_1) ) )		nMoonstone += cnt1;
+	if( kAngel.IsMaterial( pItemElem1->GetProp()->dwID ) )
+		nMaterials += cnt1;
 
 
 	FLItemElem* pItemElem2 =NULL;
@@ -8880,37 +8880,16 @@ void CDPSrvr::OnCreateAngel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*l
 		cnt2 = atoi(split2);
 		pItemElem2 = (FLItemElem*)pUser->GetItemId( id2 );
 		if(pItemElem2==NULL || !IsUsableItem( pItemElem2 ) ) 		return;
-		int dwid2 = pItemElem2->GetProp()->dwID;
-		if (dwid2 == ITEM_INDEX(2035,II_GEN_MAT_ORICHALCUM01)	|| (dwid2 == ITEM_INDEX(2082,II_GEN_MAT_ORICHALCUM01_1) ) )	nOrichalcum+= cnt2;
-		if (dwid2 == ITEM_INDEX(2036,II_GEN_MAT_MOONSTONE)		|| (dwid2 == ITEM_INDEX(2083,II_GEN_MAT_MOONSTONE_1) ) )		nMoonstone += cnt2;
+		if( kAngel.IsMaterial( pItemElem2->GetProp()->dwID ) )
+			nMaterials += cnt2;
 	}
 
 
 ///////////////////////////////////////////////////////
 
-	// R/B/G/W
-	float greenAngelRate = (float) (nOrichalcum + nMoonstone);
-	float blueAngelRate  = greenAngelRate * 2.0f;
-	float whiteAngelRate = greenAngelRate * 0.1f;
-	float redAngelRate   = 100.0f - ( whiteAngelRate + greenAngelRate + blueAngelRate );
-	//  30035, II_SYS_SYS_QUE_ANGEL_RED
-	//  30036, II_SYS_SYS_QUE_ANGEL_BLUE
-	//  30037, II_SYS_SYS_QUE_ANGEL_GREEN
-	//  30038, II_SYS_SYS_QUE_ANGEL_WHITE
-	static DWORD adwItemId[4]	= { 30035, 30036,  30037, 30038};
-	FLOAT fRate[4];
-	fRate[0]	= redAngelRate;
-	fRate[1]	= fRate[0] + blueAngelRate;
-	fRate[2]	= fRate[1] + greenAngelRate;
-	fRate[3]	= fRate[2] + whiteAngelRate;
+	// the result by the rates of Item/AngelSummon.toml
 	float rand = xRandom(1000) / 10.0f;
-	DWORD dwItemId	= 0;
-	for( int i = 0; i < 4; i++ )
-	{	if( rand <= fRate[i] )
-		{	dwItemId = adwItemId[i];
-			break;
-		}
-	}
+	DWORD dwItemId	= kAngel.Result( nMaterials, rand );
 
 	if( dwItemId <= 0 )
 		return;
