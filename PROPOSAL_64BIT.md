@@ -105,7 +105,7 @@ readable; a 64-bit time needs a one-time DB conversion.
    - Remove the x86 libraries (BugTrap x86, `ThirdParty/d3dx9/x86`) and the `Win32` paths in `build.ps1`, the smoke and client scripts and the skills.
    - Switch `GenCompileCommands.py` to x64 only.
    - Add a CHANGELOG **Breaking:** line.
-   Consequence: the 32-bit-only switches (GameGuard `__gameguard`, X-Trap `_xtrap`, nProtect, FMOD `__USE_SOUND_LIB_FMOD`) can no longer be
+   Consequence: the 32-bit-only switches (GameGuard `__gameguard`, X-Trap `_xtrap`, nProtect; FMOD is already removed) can no longer be
    built. They stay in the code as documented switches (rule: not dead code), guarded with `#error "32-bit only"` under `_WIN64`; the user decides
    later whether to remove them.
 
