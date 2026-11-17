@@ -15,17 +15,12 @@ class FLScriptFileManager
 
 		void	SetScriptPath( /*const TCHAR* pszResourcePath*/ );
 
-		bool	LoadMoveFileList( const TCHAR* pszFileName ) const;
-
-
 		void	GetScriptFileFullPath( TCHAR* pszFullPath, size_t size, const TCHAR* pszFileName ) const;
 
 
 	private:
 		bool	CreateDir( const TCHAR* pszPath, const TCHAR* pszDirName ) const;
 
-		bool	Move( const TCHAR* pszFileName/*, const TCHAR* pszDestPath*/ ) const;
-		bool	Delete( const TCHAR* pszFileName ) const;
 
 
 

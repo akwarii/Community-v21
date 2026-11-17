@@ -40,42 +40,6 @@ void	FLScriptFileManager::SetScriptPath( /*const TCHAR* pszResourcePath*/ )
 	CreateDir( m_szResourcePath, szScriptDirName );
 }
 
-bool	FLScriptFileManager::LoadMoveFileList( const TCHAR* pszFileName ) const
-{
-#ifdef __MAINSERVER
-	CScript kScript;
-
-	if( kScript.Load( pszFileName ) == FALSE )
-	{
-		FLINFO_LOG( PROGRAM_NAME, _T( "[ NOT EXIST SCRIPT FILE. FILE_NAME:(%s) ]" ), pszFileName );
-		return true;
-	}
-
-	kScript.GetToken();		// move file name
-
-	while( kScript.tok != FINISHED )
-	{
-		TCHAR szFileName[ _MAX_PATH ]	= { 0, };
-		FLStrcpy( szFileName, _countof( szFileName ), kScript.Token );
-
-		const bool bret = Move( szFileName );
-		if( bret == false )
-		{
-			FLASSERT( 0 );
-			return false;
-		}
-
-		kScript.GetToken();
-	}
-
-	::DeleteFile( pszFileName );
-#else	// !__MAINSERVER
-	UNREFERENCED_PARAMETER( pszFileName );
-#endif // __MAINSERVER
-
-	return true;
-}
-
 // DWORD	FLScriptFileManager::GetOrder( const TCHAR* pszKey ) const
 //
 
@@ -125,54 +89,6 @@ bool	FLScriptFileManager::CreateDir( const TCHAR* pszPath, const TCHAR* pszDirNa
 	}
 
 	return true;
-}
-
-bool	FLScriptFileManager::Move( const TCHAR* pszFileName/*, const TCHAR* pszDestPath*/ ) const
-{
-	TCHAR szDirName[ _MAX_PATH ]	= { 0, };
-
-	_splitpath_s( pszFileName, NULL, 0, szDirName, _countof( szDirName ), NULL, 0, NULL, 0 );
-
-	const bool bCreate	= CreateDir( m_szScriptPath, szDirName );
-	if( bCreate == false )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED CREATE DIRECTORY. FILE_NAME:(%s) ]" ), pszFileName );
-		return false;
-	}
-
-	TCHAR szFullPath[ _MAX_PATH ]	= { 0, };
-	FLSPrintf( szFullPath, _countof( szFullPath ), "%s\\%s", m_szScriptPath, pszFileName );
-
-	if( ::MoveFile( pszFileName, szFullPath ) == FALSE )
-	{
-		const DWORD dwError	= ::GetLastError();
-		if( dwError == ERROR_FILE_NOT_FOUND )
-		{
-			FLINFO_LOG( PROGRAM_NAME, _T( "[ DON'T MOVE FILE. FILE NOT FOUND. FILE_NAME:(%s) ]" ), pszFileName );
-		}
-		else if( dwError == ERROR_ALREADY_EXISTS )
-		{
-			FLINFO_LOG( PROGRAM_NAME, _T( "[ DON'T MOVE FILE. FILE ALREADY EXISTS. FILE_NAME:(%s) ]" ), pszFileName );
-		}
-		else
-		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ DON'T MOVE FILE. CHECK MOVE SCRIPT. FILE_NAME:(%s), ERROR_CODE:(%u) ]" ), pszFileName, dwError );
-			return false;
-		}
-	}
-
-	::DeleteFile( pszFileName );
-
-	return true;
-}
-
-bool	FLScriptFileManager::Delete( const TCHAR* pszFileName ) const
-{
-	TCHAR szSrcFullPath[ _MAX_PATH ]	= { 0, };
-
-	FLSPrintf( szSrcFullPath, _countof( szSrcFullPath ), "%s\\%s", m_szResourcePath, pszFileName );
-
-	return ::DeleteFile( szSrcFullPath ) == TRUE ? true : false;
 }
 
 void	FLScriptFileManager::GetScriptFileFullPath( TCHAR* pszFullPath, size_t size, const TCHAR* pszFileName ) const

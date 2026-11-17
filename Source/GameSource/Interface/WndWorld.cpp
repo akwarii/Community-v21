@@ -3862,7 +3862,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_GUILDCOMBAT_TEXT_6 );
 
 					CScript scanner;
-					if( scanner.Load( DIR_CLIENT+strnotice ) == FALSE )
+					if( scanner.Load( strnotice ) == FALSE )
 					{
 						SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 						break;
@@ -3905,7 +3905,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_GUILDCOMBAT_TEXT_5 );
 
 					CScript scanner;
-					if( scanner.Load( DIR_CLIENT+strnotice ) == FALSE )
+					if( scanner.Load( strnotice ) == FALSE )
 					{
 						SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 						break;
@@ -3937,7 +3937,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_GUILDCOMBAT_TEXT_1 );
 
 					CScript scanner;
-					if( scanner.Load( DIR_CLIENT+strnotice ) == FALSE )
+					if( scanner.Load( strnotice ) == FALSE )
 					{
 						SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 						break;
@@ -3963,7 +3963,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_GUILDCOMBAT_TEXT_2 );
 
 					CScript scanner;
-					if( scanner.Load( DIR_CLIENT+strnotice ) == FALSE )
+					if( scanner.Load( strnotice ) == FALSE )
 					{
 						SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 						break;
@@ -3989,7 +3989,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_GUILDCOMBAT_TEXT_3 );
 
 					CScript scanner;
-					if( scanner.Load( DIR_CLIENT+strnotice ) == FALSE )
+					if( scanner.Load( strnotice ) == FALSE )
 					{
 						SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 						break;
@@ -4038,7 +4038,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_GUILDCOMBAT_1TO1_TEXT_4 );
 
 					CScript scanner;
-					if( scanner.Load( DIR_CLIENT+strnotice ) == FALSE )
+					if( scanner.Load( strnotice ) == FALSE )
 					{
 						SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 						break;
@@ -4061,7 +4061,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_GUILDCOMBAT_1TO1_TEXT_5 );
 
 					CScript scanner;
-					if( scanner.Load( DIR_CLIENT+strnotice ) == FALSE )
+					if( scanner.Load( strnotice ) == FALSE )
 					{
 						SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 						break;
@@ -4084,7 +4084,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_GUILDCOMBAT_1TO1_TEXT_1 );
 
 					CScript scanner;
-					if( scanner.Load( DIR_CLIENT+strnotice ) == FALSE )
+					if( scanner.Load( strnotice ) == FALSE )
 					{
 						SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 						break;
@@ -4107,7 +4107,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_GUILDCOMBAT_1TO1_TEXT_2 );
 
 					CScript scanner;
-					if( scanner.Load( DIR_CLIENT+strnotice ) == FALSE )
+					if( scanner.Load( strnotice ) == FALSE )
 					{
 						SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 						break;
@@ -4130,7 +4130,7 @@ BOOL CWndWorld::OnCommand( UINT nID, DWORD dwMessage, CWndBase* pWndBase )
 					strnotice = GetLangFileName( g_xFlyffConfig->GetMainLanguage(), FILE_GUILDCOMBAT_1TO1_TEXT_3 );
 
 					CScript scanner;
-					if( scanner.Load( DIR_CLIENT+strnotice ) == FALSE )
+					if( scanner.Load( strnotice ) == FALSE )
 					{
 						SAFE_DELETE(g_WndMng.m_pWndGuildCombatBoard);
 						break;

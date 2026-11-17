@@ -96,6 +96,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `scripts/data/make-manifest.py` builds the package to upload (see `Source/GameSource/Launcher/README.md`).
 
 ### Server setup
+- The servers no longer read `MoveScript.inc` (a Release-only file mover that deleted the script after moving the listed
+  files; the file never existed). The notice and the guild combat board texts are looked up in `Text/<language>/` (the code
+  put `Window\` in front of that path, so they could never load); the files are in no package (`MISSING_ASSETS.md`).
 - The character PIN (second password after the character selection) is off when there is no `config.ini`; set
   `FLYFF_2ND_PASSWORD=1` for the servers and the client to turn it on. `scripts/dev/client-run.ps1` now logs in with the keyboard and enters the world.
 

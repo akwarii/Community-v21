@@ -333,15 +333,6 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 			g_cLogPubDialog.Show();
 		}
 #endif
-		//////////////////////////////////////////////////////////////////////////
-		const TCHAR szFileName[]	= _T( "MoveScript.inc" );
-		if( g_pScriptFileManager->LoadMoveFileList( szFileName ) == false )
-		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED MOVE SCRIPT FILE. PLEASE CHECK:(%s) ]" ), szFileName );
-			return FALSE;
-		}
-		//////////////////////////////////////////////////////////////////////////
-
 		if( !prj.OpenProject( "Project.toml" ) )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "OpenProject ERROR check Project.toml" ) );

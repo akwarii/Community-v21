@@ -655,15 +655,6 @@ BOOL Script( LPCSTR lpszFileName )
 			s.GetToken();
 		}
 
-		//////////////////////////////////////////////////////////////////////////
-		const TCHAR szFileName[]	= _T( "MoveScript.inc" );
-		if( g_pScriptFileManager->LoadMoveFileList( szFileName ) == false )
-		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED MOVE SCRIPT FILE. PLEASE CHECK:(%s) ]" ), szFileName );
-			return FALSE;
-		}
-		//////////////////////////////////////////////////////////////////////////
-
 		if( !prj.OpenProject( "Project.toml" ) )
 		{
 			g_MyTrace.Add( FLMyTrace::Key( "status" ), FALSE, "Fail to open project" );

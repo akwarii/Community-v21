@@ -11,14 +11,10 @@
 
 CString GetLangFileName( int nLang, int nType )
 {
-	char* file[] =
-		{ "ChatFilter", "ForbiddenNames", "Notice", "GuildCombatTEXT_1", "GuildCombatTEXT_2", "GuildCombatTEXT_3", "GuildCombatTEXT_4", "GuildCombatTEXT_5", "GuildCombatTEXT_6"
-			,"Letter"	//sun: 10, __RULE_0615
-
-//sun: 11, one-on-one guild battle
-			,"GuildCombat1to1_TEXT1", "GuildCombat1to1_TEXT2", "GuildCombat1to1_TEXT3", "GuildCombat1to1_TEXT4", "GuildCombat1to1_TEXT5"
-
-		};
+	// the order of the FILE_ enum (ProjectCmn.h); the notice and the guild combat board texts are in no package (MISSING_ASSETS.md)
+	static const char* const file[] =
+		{ "ChatFilter", "ForbiddenNames", "Notice", "GuildCombatTEXT_1", "GuildCombatTEXT_2", "GuildCombatTEXT_3", "GuildCombatTEXT_5", "GuildCombatTEXT_6",
+		  "GuildCombat1to1_TEXT1", "GuildCombat1to1_TEXT2", "GuildCombat1to1_TEXT3", "GuildCombat1to1_TEXT4", "GuildCombat1to1_TEXT5" };
 
 	// Text/<language>/<name>.txt; a language without its own file uses the English one (same fallback as the text catalog)
 	const CString strName	= CString( "/" ) + file[nType] + ".txt";

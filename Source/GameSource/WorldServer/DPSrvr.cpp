@@ -5113,23 +5113,6 @@ void CDPSrvr::OnCreateSfxObj( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 	}
 }
 
-// Pass a percentage in units of 1000.
-// dwID - smelting item ID, n - smelting level
-int GetEnchantPercent( DWORD dwID, int n )
-{
-	static int nPersent1[10] = { 1000, 1000, 700, 500, 400, 300, 200, 100, 50, 20 };
-	static int nPersent2[10] = { 1000, 1000, 900, 750, 550, 400, 250, 150, 80, 40 };
-
-	float fFactor = 1.0f;
-	if( g_xFlyffConfig->GetMainLanguage() != LANG_KOR && n >= 3 )	// From smelting 4, the probability decreases by 10%
-		fFactor = 0.9f;
-
-	if( dwID == ITEM_INDEX( 3233, II_GEN_MAT_DIE_TWELVE ) )
-		return	( (int)( nPersent2[n] * fFactor ) );
-	else
-		return	( (int)( nPersent1[n] * fFactor ) );
-}
-
 // void CDPSrvr::OnRemoveItemLevelDown( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize)
 // 	ar >> dwId;
 //
