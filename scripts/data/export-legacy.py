@@ -1,0 +1,491 @@
+"""Write the old file formats the content editors (ATools: WorldEditor, GUIEditor, ModelEditor) read, from today's data.
+
+usage: py -3 -I scripts/data/export-legacy.py [--out DIR] [--language English] [--encoding utf-16|cp949]
+
+ATools (upstream copy in Source/ToolSource/ATools) still reads the pre-CSV formats: Masquerade.prj, the model and terrain
+scripts, propMover/propItem as positional tab separated rows, character scripts, a 'IDS_ text' string file, and for the
+GUIEditor resData.inc/resData.txt.txt/resData.h. This script writes all of them into one folder (default Output/atools,
+git-ignored), together with copies of the define headers, so the folder is a complete ATools working set. What is
+written, what is approximate and how to use it is in the README.txt it writes. Proof: scripts/data/export-legacy-check.py.
+
+Encodings: ATools reads a file that starts with the UTF-16LE BOM as UTF-16 and any other file in the system ANSI code page
+(QString::fromLocal8Bit). The default writes the text files (scripts, strings) as UTF-16LE with BOM, the encoding of the
+original .inc/.txt.txt files and of what the GUIEditor saves, so they read the same on any Windows locale; the tables
+that hold only ASCII (prj, propMover, propItem) are written as plain ASCII. --encoding cp949 writes every file as CP949
+instead (reads right only on a Korean locale) and reports the characters CP949 cannot hold. Lines end with CRLF (the
+ATools tokenizer skips a // comment up to '\r' and then two characters).
+"""
+import argparse
+import collections
+import csv
+import io
+import os
+import re
+import shutil
+import sys
+
+sys.stdout.reconfigure(encoding='utf-8')
+REPO = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+RES = os.path.join(REPO, 'Data', 'Resource')
+
+EMPTY = '='          # the old tables' "not set" cell (the ATools tokenizer cannot see an empty cell)
+unencodable = collections.Counter()
+
+
+# ---------------------------------------------------------------- reading
+
+def read_csv(rel):
+    """Rows (dicts) of a FLTable CSV: '//' and '#' lines are comments, the first other line is the header."""
+    with open(os.path.join(RES, rel), encoding='utf-8-sig', newline='') as f:
+        text = f.read()
+    lines = [l for l in text.splitlines() if not (l.startswith('//') or l.startswith('#'))]
+    reader = csv.reader(io.StringIO('\n'.join(lines)))
+    header = next(reader)
+    return header, [dict(zip(header, r + [''] * (len(header) - len(r)))) for r in reader if any(c != '' for c in r)]
+
+
+def read_defines():
+    """NAME -> int of the define headers of Define/DefineList.csv (only plain number / hex values)."""
+    d = {}
+    _, rows = read_csv('Define/DefineList.csv')
+    for r in rows:
+        with open(os.path.join(RES, 'Define', r['file']), 'rb') as f:
+            text = f.read().decode('cp949', 'replace')
+        for m in re.finditer(r'^\s*#define\s+(\w+)\s+(0x[0-9A-Fa-f]+|\d+)\b', text, re.M):
+            d[m.group(1)] = int(m.group(2), 0)
+    return d
+
+
+def read_catalog(language):
+    """key -> text of the text catalog: English is the base, another language overrides it."""
+    texts = {}
+    langs = ['English'] if language == 'English' else ['English', language]
+    for lang in langs:
+        base = os.path.join('Text', lang)
+        if not os.path.exists(os.path.join(RES, base, 'index.csv')):
+            continue
+        _, idx = read_csv(base + '/index.csv')
+        for r in idx:
+            if not os.path.exists(os.path.join(RES, base, r['file'])):
+                continue
+            _, rows = read_csv(base + '/' + r['file'])
+            for t in rows:
+                texts[t['key']] = t['text']
+    return texts
+
+
+def spec_item_columns():
+    """The Spec_Item columns in the order of the old Spec_Item.txt: the loader declares them in that order."""
+    path = os.path.join(REPO, 'Source', 'GameSource', 'CommonDefine', 'Spec', 'FLSpecManager_Load.cpp')
+    with open(path, 'rb') as f:
+        text = f.read().decode('cp949', 'replace')
+    start = text.index('"Item/Spec_Item.csv"')
+    end = text.index('} } )', start)
+    return re.findall(r'\{\s*"(\w+)",\s*FLColumn::(\w+)', text[start:end])
+
+
+# ---------------------------------------------------------------- writing
+
+def write(out, name, lines, encoding):
+    """Write lines with CRLF; encoding 'utf-16' (BOM), 'ascii' (falls back to cp949) or 'cp949'."""
+    text = '\r\n'.join(lines) + '\r\n'
+    path = os.path.join(out, name)
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    if encoding == 'utf-16':
+        data = b'\xff\xfe' + text.encode('utf-16-le')
+    else:
+        for ch in set(text):
+            try:
+                ch.encode('cp949')
+            except UnicodeEncodeError:
+                unencodable[(name, ch)] += text.count(ch)
+        data = text.encode('cp949', 'replace')
+    with open(path, 'wb') as f:
+        f.write(data)
+    return name
+
+
+def q(s):
+    return '"' + s.replace('"', "'") + '"'
+
+
+def cell(v):
+    return v if v != '' else EMPTY
+
+
+# ---------------------------------------------------------------- the files
+
+TYPE_NAMES = {'OT_OBJ': 'obj', 'OT_CTRL': 'ctrl', 'OT_SFX': 'sfx', 'OT_ITEM': 'item', 'OT_MOVER': 'mvr',
+              'OT_REGION': 'region', 'OT_SHIP': 'ship', 'OT_PATH': 'Path'}
+
+
+def nest(lines, stack, path, indent0):
+    """Close and open the folder blocks so that stack becomes path."""
+    common = 0
+    while common < len(stack) and common < len(path) and stack[common] == path[common]:
+        common += 1
+    while len(stack) > common:
+        stack.pop()
+        lines.append('\t' * (indent0 + len(stack)) + '}')
+    for name in path[common:]:
+        lines.append('\t' * (indent0 + len(stack)) + q(name))
+        lines.append('\t' * (indent0 + len(stack)) + '{')
+        stack.append(name)
+
+
+def model_scripts(defines):
+    """mdlObj.inc (the OT_OBJ background objects) and mdlDyna.inc (every other type), as the runtime had them split."""
+    _, models = read_csv('Model/Models.csv')
+    _, motions = read_csv('Model/ModelMotions.csv')
+
+    def key(t, index):
+        return (t, defines.get(index, int(index) if re.fullmatch(r'-?\d+', index) else index))
+    mot = collections.defaultdict(list)
+    for m in motions:
+        mot[key(m['type'], m['index'])].append(m)
+
+    files = {}
+    by_type = collections.OrderedDict()
+    for r in models:
+        by_type.setdefault(r['type'], []).append(r)
+    for t, rows in by_type.items():
+        lines = files.setdefault('mdlObj.inc' if t == 'OT_OBJ' else 'mdlDyna.inc', [
+            '// Model Script (written by scripts/data/export-legacy.py from Model/Models.csv and Model/ModelMotions.csv)',
+            '// szName, iObject, dwModelType, szPart, bFly, dwDistant, bPick, fScale, bTrans, bShadow, nTextureEx, bRenderFlag',
+            ''])
+        lines.append('%s %d' % (q(TYPE_NAMES.get(t, t)), defines[t]))
+        lines.append('{')
+        stack = []
+        for r in rows:
+            nest(lines, stack, [g for g in r['group'].split('/') if g] if r['group'] else [], 1)
+            ind = '\t' * (1 + len(stack))
+            vals = [r['index'], r['model_type'], q(r['part']), r['fly'], r['distant'], r['pick'], r['scale'],
+                    r['trans'], r['shadow'], r['texture_ex'], r['render_flag']]
+            lines.append(ind + q(r['name']) + ' ' + ' '.join(v if v != '' else '0' for v in vals))
+            ms = mot.get(key(t, r['index']))
+            if ms is not None:
+                lines.append(ind + '{')
+                for m in ms:
+                    if m['motion'] == '' and m['id'] in ('', '0'):
+                        continue                    # the one empty motion list (an empty block)
+                    lines.append(ind + '\t' + q(m['motion']) + ' ' + m['id'])
+                lines.append(ind + '}')
+        nest(lines, stack, [], 1)
+        lines.append('}')
+    return files
+
+
+def terrain_script():
+    _, rows = read_csv('Model/Terrains.csv')
+    lines = ['// Terrain Script (written by scripts/data/export-legacy.py from Model/Terrains.csv)',
+             '// a group is "name" <number of water lists>, a water list "name" <number of frames>, a terrain id 0 "texture" block "sound"',
+             '']
+    water_lists = collections.OrderedDict()          # top group -> water list -> frame count
+    for r in rows:
+        if r['water']:
+            top = r['group'].split('/')[0]
+            water_lists.setdefault(top, collections.OrderedDict())
+            water_lists[top][r['water']] = water_lists[top].get(r['water'], 0) + 1
+    # The ATools parser (like the old game one) reads a block's sub groups before its terrains: a terrain line followed by
+    # a group header is misread. So each block is written as its groups first, then its terrains (the order of the old file).
+    def node():
+        return {'groups': collections.OrderedDict(), 'rows': []}
+    root = node()
+    for r in rows:
+        n = root
+        for g in [g for g in r['group'].split('/') if g] if r['group'] else []:
+            n = n['groups'].setdefault(g, node())
+        n['rows'].append(r)
+
+    def emit(n, path):
+        ind = '  ' * len(path)
+        for name, child in n['groups'].items():
+            count = len(water_lists.get(name, {})) if not path else water_lists.get(path[0], {}).get(name, 0)
+            lines.append(ind + '%s %d' % (q(name), count))
+            lines.append(ind + '{')
+            emit(child, path + [name])
+            lines.append(ind + '}')
+        for r in n['rows']:
+            lines.append(ind + '%s 0 %s %s %s' % (r['id'], q(r['texture']), r['block'] or '0', q(r['sound'])))
+    emit(root, [])
+    return lines
+
+
+# propMover.txt: the CSV columns in the old order; the old file had six virtual item columns after bKillable that the
+# game never read (dropped in d2682874), and the CSV gained 'flags' at the end (not in the old file).
+MOVER_VIRTUAL_AFTER = 'bKillable'
+MOVER_VIRTUAL = ['dwVirtItem1', 'dwVirtType1', 'dwVirtItem2', 'dwVirtType2', 'dwVirtItem3', 'dwVirtType3']
+MOVER_NEW = ['flags']
+
+
+def prop_mover():
+    header, rows = read_csv('Mover/propMover.csv')
+    cols = []
+    for c in header:
+        if c in MOVER_NEW:
+            continue
+        cols.append(c)
+        if c == MOVER_VIRTUAL_AFTER:
+            cols.extend(MOVER_VIRTUAL)
+    lines = ['// propMover (written by scripts/data/export-legacy.py from Mover/propMover.csv; "=" = not set)',
+             '//' + '\t'.join(cols)]
+    for r in rows:
+        lines.append('\t'.join(cell(r.get(c, '')) for c in cols))
+    return lines
+
+
+def prop_item():
+    header, rows = read_csv('Item/Spec_Item.csv')
+    cols = spec_item_columns()
+    missing = [c for c in header if c not in [n for n, _ in cols]]
+    if missing:
+        sys.exit('Spec_Item.csv columns the loader does not declare: %s' % missing)
+    lines = ['// propItem (written by scripts/data/export-legacy.py from Item/Spec_Item.csv, old Spec_Item.txt column order; "=" = not set)',
+             '//' + '\t'.join(n for n, _ in cols)]
+    for r in rows:
+        out = []
+        for n, typ in cols:
+            v = r.get(n, '')
+            if typ == 'STRING' and n not in ('name', 'szCommand'):
+                out.append(q(v))            # file names (szIcon, szTextFileName)
+            else:
+                out.append(cell(v))
+        lines.append('\t'.join(out))
+    return lines
+
+
+def character_script():
+    _, npcs = read_csv('NPC/Npcs.csv')
+    linked = {}
+    for name in ('NpcEquipment', 'NpcLanguages', 'NpcMenus', 'NpcShopTabs', 'NpcShopItems', 'NpcShopFixedItems',
+                 'NpcBuffs', 'NpcTeleports'):
+        d = collections.defaultdict(list)
+        for r in read_csv('NPC/%s.csv' % name)[1]:
+            d[r['npc']].append(r)
+        linked[name] = d
+    lines = ['// NPC script (written by scripts/data/export-legacy.py from NPC/Npcs.csv and the NPC/Npc*.csv tables)',
+             '// Only SetEquip, SetFigure and SetName (or m_szName) are read by ATools; the rest is kept for reference.',
+             '']
+    for n in npcs:
+        k = n['key']
+        body = []
+        eq = [r['item'] for r in linked['NpcEquipment'][k]]
+        if eq:
+            body.append('SetEquip( %s );' % ', '.join(eq))
+        if n['mover']:
+            body.append('SetFigure( %s, %s, %s, %s );' % (n['mover'], n['hair_mesh'] or '0', n['hair_color'] or '0', n['head_mesh'] or '0'))
+        if n['structure']:
+            body.append('m_nStructure= %s;' % n['structure'])
+        if n['music']:
+            body.append('SetMusic( %s );' % n['music'])
+        if n['forced_menu'] == '1':
+            body.append('SetForceMenu();')
+        if n['ignore_purchase_tax'] == '1':
+            body.append('SetIgnorePurchaseTax();')
+        if n['vendor_type']:
+            body.append('SetVenderType(%s);' % n['vendor_type'])
+        for r in linked['NpcLanguages'][k]:
+            body.append('SetLang( %s );' % r['lang'])
+        if n['output'] != '':
+            body.append('SetOutput( %s );' % ('true' if n['output'] == '1' else 'false'))
+        for r in linked['NpcMenus'][k]:
+            note = ' // teleports to %s %s %s' % (r['world'], r['x'], r['z']) if r['world'] else ''
+            if r['lang']:
+                body.append('AddMenuLang( %s, 0, %s );%s' % (r['lang'], r['menu'], note))
+            else:
+                body.append('AddMenu( %s );%s' % (r['menu'], note))
+        for r in linked['NpcShopTabs'][k]:
+            if r['lang']:
+                body.append('AddVendorSlotLang( %s, 0, %s, %s );' % (r['lang'], r['slot'], r['name']))
+            else:
+                body.append('AddVendorSlot( %s, %s );' % (r['slot'], r['name']))
+        for r in linked['NpcShopItems'][k]:
+            args = ', '.join(r[c] or '0' for c in ('slot', 'kind3', 'job', 'unique_min', 'unique_max', 'total'))
+            if r['lang']:
+                body.append('AddVendorItemLang( %s, 0, %s );' % (r['lang'], args))
+            else:
+                body.append('AddVendorItem( %s );' % args)
+        for r in linked['NpcShopFixedItems'][k]:
+            body.append('AddVenderItem2( %s, %s );' % (r['slot'], r['item']))
+        for r in linked['NpcBuffs'][k]:
+            body.append('SetBuffSkill( %s );' % ', '.join(r[c] for c in ('skill', 'level', 'min_player_level', 'max_player_level', 'time')))
+        for r in linked['NpcTeleports'][k]:
+            body.append('AddTeleport( %s, %s );%s' % (r['x'], r['z'], ' //' + r['comment'] if r['comment'] else ''))
+        if n['image']:
+            body.append('SetImage( %s );' % n['image'])
+        if n['dialog']:
+            body.append('m_szDialog= %s;' % q(n['dialog']))
+        lines.append(k)
+        lines.append('{')
+        lines.append('\tsetting')
+        lines.append('\t{')
+        lines.extend('\t\t' + b for b in body)
+        lines.append('\t}')
+        if n['name']:
+            lines.append('\tSetName( %s );' % n['name'])
+        lines.append('}')
+        lines.append('')
+    return lines
+
+
+def strings_file(texts):
+    lines = ['// IDS_ texts for ATools (written by scripts/data/export-legacy.py from the text catalog Text/<language>/*.csv)']
+    for k, v in texts.items():
+        if len(k) > 3 and k.startswith('IDS'):
+            lines.append('%s\t%s' % (k, v))
+    return lines
+
+
+def resdata(texts):
+    """resData.inc and resData.txt.txt in the v21 (__VER >= 19) shape: window icon field and control RGB colours."""
+    _, windows = read_csv('Window/Windows.csv')
+    _, controls = read_csv('Window/Controls.csv')
+    by_win = collections.defaultdict(list)
+    for c in controls:
+        by_win[c['window']].append(c)
+    inc = ['// window resource script']
+    used = []
+    for w in windows:
+        inc.append('%s %s %s %s %s %s %s %s' % (w['id'], q(w['texture']), q(w['default_image']), w['tile'] or '0',
+                                                w['width'] or '0', w['height'] or '0', w['style'] or '0', w['d3d_format'] or '0'))
+        inc += ['{', '// Title String', w['title'], '}', '{', '// Help Key', w['help'], '}', '{']
+        used += [w['title'], w['help']]
+        for c in by_win.get(w['id'], []):
+            vals = [c[x] or '0' for x in ('tile', 'left', 'top', 'right', 'bottom', 'style', 'visible', 'group',
+                                           'disabled', 'tab_stop', 'color_r', 'color_g', 'color_b')]
+            inc.append('    %s %s %s %s' % (c['type'], c['id'], q(c['texture']), ' '.join(vals)))
+            inc += ['    {', '    // Title String', c['title'], '    }', '    {', '    // ToolTip', c['tooltip'], '    }']
+            used += [c['title'], c['tooltip']]
+        inc += ['', '}']
+    txt = []
+    seen = set()
+    for k in used:                      # the window texts in script order, as the GUIEditor writes them
+        if k and k not in seen:
+            seen.add(k)
+            txt.append('%s\t%s' % (k, texts.get(k, '')))
+    for k, v in texts.items():          # texts of the window table no window uses any more
+        if k.startswith('IDS_RESDATA_') and k not in seen:
+            seen.add(k)
+            txt.append('%s\t%s' % (k, v))
+    return inc, txt
+
+
+def sound_script():
+    _, rows = read_csv('Audio/Sounds.csv')
+    return ['%-32s %s' % (r['id'], q(r['file'])) for r in rows]
+
+
+README = r"""ATools working set (written by scripts/data/export-legacy.py; do not edit here, it is overwritten)
+=================================================================================================
+
+ATools (Source/ToolSource/ATools, built elsewhere: VS 2019 + Qt 5.13.1 + DirectX SDK) reads the old pre-CSV formats from
+the folder its executable is in. This folder holds every such table, written from today's data:
+
+  Masquerade.prj      the project file of the WorldEditor (define headers, strings.txt, the files below)
+  *.h                 copies of the define headers of Data/Resource/Define (DefineList.csv); WndStyle.h = defineWndStyle.h,
+                      resData.h = ResData.h (the GUIEditor and the ModelEditor load them by these names)
+  strings.txt         every IDS_ text of the text catalog (Text/%(language)s + English), "IDS_x<tab>text"
+  mdlObj.inc          background object models (Model/Models.csv, type OT_OBJ)
+  mdlDyna.inc         all other models with their motions (Model/Models.csv + Model/ModelMotions.csv)
+  Terrain.inc         terrain textures and the water animation lists (Model/Terrains.csv)
+  propMover.txt       Mover/propMover.csv in the old column order (positional, "=" = not set)
+  propItem.txt        Item/Spec_Item.csv in the old Spec_Item.txt column order (positional, "=" = not set)
+  character.inc       the NPCs (NPC/Npcs.csv and the NPC/Npc*.csv tables)
+  resData.inc         window layouts for the GUIEditor (Window/Windows.csv + Window/Controls.csv)
+  resData.txt.txt     the window texts (Text/%(language)s/Tables/Windows.csv)
+  Client/sound.inc    the sound list of the ModelEditor (Audio/Sounds.csv)
+
+How to use it
+-------------
+1. Put the ATools executables (WorldEditor.exe, GUIEditor.exe, ModelEditor.exe, their Qt DLLs and Plugins folder) in
+   Data/Resource/Assets (git-ignored; it holds the asset folders Model, World, Theme, Weather, Sound, SFX ... ATools
+   loads by relative path), or in any folder that has those asset folders (copies or directory junctions).
+2. Copy the content of this folder next to them.
+3. Start the editor. The WorldEditor reads Masquerade.prj, the GUIEditor resData.*, WndStyle.h, the ModelEditor
+   defineSound.h and Client/sound.inc.
+
+What is approximate / one way
+-----------------------------
+- Nothing written by ATools flows back into the CSV/TOML data: a world the WorldEditor saves (.wld/.rgn/.dyo) is an asset
+  and is used as is; a model the ModelEditor saves likewise. A window edited in the GUIEditor (resData.inc,
+  resData.txt.txt, resData.h) has to be moved back into Window/Windows.csv, Window/Controls.csv, the catalog
+  (Text/<language>/Tables/Windows.csv) and Define/ResData.h by hand: there is no import yet.
+- resData.inc is written in the v21 shape (the window icon field after the texture and the RGB colour of each
+  control), which the GUIEditor reads only when built with __VER >= 19 (ATools Common/Common.h defines __VER 15). Build
+  the GUIEditor with __VER 19 or newer to edit these windows.
+- The define headers are copies: edit the ones in Data/Resource/Define, then export again.
+- propMover.txt: the six virtual item columns (dwVirtItem1..3, dwVirtType1..3) the game dropped are written as "=";
+  the CSV's flags column is left out (the old file had none). ATools reads id, name, AI, belligerence and the fly flag.
+- propItem.txt: every item of Spec_Item.csv, also those whose version is above the game version. ATools reads
+  version, id, name and the equip part.
+- character.inc: one file for the NPCs of the three old character*.inc files. Menus with a teleport target and other
+  settings that the old scripts never had are written with a comment; ATools reads only the name, the figure and the
+  equipment.
+- Folders of the model and terrain trees come from the group column; an empty folder of the old scripts is gone.
+- Encoding: %(encoding_note)s
+"""
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
+    ap.add_argument('--out', default=os.path.join(REPO, 'Output', 'atools'))
+    ap.add_argument('--language', default='English')
+    ap.add_argument('--encoding', choices=('utf-16', 'cp949'), default='utf-16')
+    a = ap.parse_args()
+    out = os.path.abspath(a.out)
+    os.makedirs(out, exist_ok=True)
+    text_enc = a.encoding
+    table_enc = 'ascii' if a.encoding == 'utf-16' else 'cp949'
+
+    defines = read_defines()
+    texts = read_catalog(a.language)
+    written = []
+
+    # define headers, as they are (ATools reads '#define NAME number|0xhex')
+    _, deflist = read_csv('Define/DefineList.csv')
+    alias = {'defineWndStyle.h': 'WndStyle.h', 'ResData.h': 'resData.h'}
+    for r in deflist:
+        src = os.path.join(RES, 'Define', r['file'])
+        shutil.copyfile(src, os.path.join(out, alias.get(r['file'], r['file'])))
+        written.append(alias.get(r['file'], r['file']))
+
+    prj = ['// ATools project file (written by scripts/data/export-legacy.py; the define headers are those of Define/DefineList.csv)',
+           'project    "MUDRA"', '']
+    prj += ['define     %s' % q(alias.get(r['file'], r['file'])) for r in deflist]
+    prj += ['', 'string     "strings.txt"', '',
+            'model      "mdlObj.inc"', 'model      "mdlDyna.inc"', 'terrain    "Terrain.inc"', '',
+            'propMover  "propMover.txt"', 'propItem   "propItem.txt"', '', 'character  "character.inc"']
+    written.append(write(out, 'Masquerade.prj', prj, table_enc))
+
+    written.append(write(out, 'strings.txt', strings_file(texts), text_enc))
+    for name, lines in model_scripts(defines).items():
+        written.append(write(out, name, lines, text_enc))
+    written.append(write(out, 'Terrain.inc', terrain_script(), text_enc))
+    written.append(write(out, 'propMover.txt', prop_mover(), table_enc))
+    written.append(write(out, 'propItem.txt', prop_item(), table_enc))
+    written.append(write(out, 'character.inc', character_script(), text_enc))
+    inc, txt = resdata(texts)
+    written.append(write(out, 'resData.inc', inc, text_enc))
+    written.append(write(out, 'resData.txt.txt', txt, text_enc))
+    written.append(write(out, os.path.join('Client', 'sound.inc'), sound_script(), text_enc))
+
+    note = ('UTF-16LE with BOM for the scripts and texts (locale independent), ASCII for the prj and prop tables.'
+            if a.encoding == 'utf-16' else
+            'CP949 (written with --encoding cp949): ATools decodes it with the system code page, so it reads right only '
+            'on a Korean Windows locale; %d characters could not be encoded and are "?".' % sum(unencodable.values()))
+    readme = README % {'language': a.language, 'encoding_note': note}
+    with open(os.path.join(out, 'README.txt'), 'wb') as f:
+        f.write(readme.replace('\n', '\r\n').encode('utf-8'))
+    written.append('README.txt')
+
+    print('wrote %d files to %s' % (len(written), out))
+    for w in written:
+        print('  ' + w)
+    if unencodable:
+        print('characters CP949 cannot hold (written as ?): %d' % sum(unencodable.values()))
+        for (name, ch), n in sorted(unencodable.items()):
+            print('  %s U+%04X %r x%d' % (name, ord(ch), ch, n))
+
+
+if __name__ == '__main__':
+    main()

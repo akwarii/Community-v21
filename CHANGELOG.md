@@ -108,6 +108,10 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - The guide character is called Pang everywhere (three guide and help texts still said "Infopang").
 
 ### Build & tooling
+- New `scripts/data/export-legacy.py`: writes the old formats the ATools editors read (`Masquerade.prj`, model, terrain and
+  character scripts, positional `propMover.txt`/`propItem.txt`, an `IDS_` string file, `resData.inc`/`resData.txt.txt`,
+  `Client/sound.inc`, the define headers) from today's CSV/TOML data into `Output/atools/` (see its `README.txt`);
+  `export-legacy-check.py` reads them the way ATools does and compares with the originals from git history.
 - The scheduled event manager is named after what it does, not after Lua: `Common/ScheduledEventMng.{h,cpp}` (`CScheduledEventMng`,
   was `EventLua.{h,cpp}` / `CEventLua`); the switches are `__SCHEDULED_EVENT_GIFT/CHEEREXP/SPAWN/KEEPCONNECT` (were `__EVENTLUA_*`).
   The GM command is `/event reload` (was `/lua event`).
