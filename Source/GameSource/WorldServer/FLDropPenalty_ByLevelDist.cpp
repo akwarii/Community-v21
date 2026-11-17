@@ -24,7 +24,7 @@ FLDropPenalty_ByLevelDist & FLDropPenalty_ByLevelDist::GetInstance()
 
 void FLDropPenalty_ByLevelDist::Load()
 {
-	//After items are loaded
+	//After items are loaded; also called again by /ReloadConstant: the rows replace the previous ones (kept when the file does not load)
 	const TCHAR szFileName[] = _T( "DropItem/LevelPenalty.csv" );
 
 	FLTable kTable;
@@ -34,7 +34,7 @@ void FLDropPenalty_ByLevelDist::Load()
 		return;
 	}
 
-
+	FLPenaltyRateVec vecPenaltyRate;
 	for( const FLRow& kRow : kTable )
 	{
 		const int line	= static_cast< int >( kRow.Index() );
@@ -56,12 +56,12 @@ void FLDropPenalty_ByLevelDist::Load()
 			break;
 		}
 
-		m_vecPenaltyRate.push_back( FLPenaltyRate_Data( nLevelMax, fItemRate, fGoldRate ) );
+		vecPenaltyRate.push_back( FLPenaltyRate_Data( nLevelMax, fItemRate, fGoldRate ) );
 	}
 
 	//Validation
 	int nOldLevel				= 0;
-	for( FLPenaltyRateVec::const_iterator it = m_vecPenaltyRate.begin(); it != m_vecPenaltyRate.end(); ++it )
+	for( FLPenaltyRateVec::const_iterator it = vecPenaltyRate.begin(); it != vecPenaltyRate.end(); ++it )
 	{
 		const FLPenaltyRate_Data & data	= *it;
 		if( nOldLevel >= data.nLevelDist )
@@ -73,6 +73,7 @@ void FLDropPenalty_ByLevelDist::Load()
 		nOldLevel				= data.nLevelDist;
 	}
 
+	m_vecPenaltyRate.swap( vecPenaltyRate );
 }
 
 

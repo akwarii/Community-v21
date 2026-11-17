@@ -97,6 +97,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - `textClient.csv`: the colour column is optional (empty = white); the 68 plain strings moved to their own tables.
 - The client buff bar now treats the scrolls A3/A4, B3/B4 and S3/S4 like the rest of their family (one EXP icon and tooltip, the
   group scroll's icon), as the database server already did when it loads a saved buff (`Item/BuffGroups.csv`).
+- `/ReloadConstant` also reloads `Item/AngelSummon.toml` and `DropItem/LevelPenalty.csv` on the world server (the level
+  penalty rows are replaced, no longer appended to on a second load).
 
 ### Text & translation
 - 5,778 catalog texts that nothing names any more (texts of removed windows, items and quests, the old patch client) were removed;

@@ -33,6 +33,8 @@ extern	CGuildWarMng	g_GuildWarMng;
 
 #include "../Common/SeasonEffect.h"
 #include "ItemUpgrade.h"
+#include "FLAngelSummon.h"
+#include "FLDropPenalty_ByLevelDist.h"
 
 
 #ifndef GETBLOCK
@@ -2440,6 +2442,9 @@ void CDPCoreClient::OnLoadConstant( CAr & /*ar*/, DPID, DPID, OBJID )
 #ifdef __ENCHANT_BARUNA16
 	CItemUpgrade::GetInstance()->Load();		// the upgrade chances (Item/Upgrade/)
 #endif // __ENCHANT_BARUNA16
+	FLAngelSummon::GetInstance().Load();		// Item/AngelSummon.toml
+	if( _GetContentState( CT_DROP_ITEM_REFORM ) == CS_VER1 )
+		DROPPENALTY_BYLEVELDIST().Load();		// DropItem/LevelPenalty.csv
 	g_xWSUserManager->AddGameSetting();
 }
 

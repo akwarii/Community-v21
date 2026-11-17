@@ -1,5 +1,6 @@
 //Max level difference,Applied item drop rate,Applied gold drop rate
 // This is the level penalty calculated as (level of the character who landed the last hit) - (monster level). The correction value is multiplied with the representative probability of the drop table. For finer control, add more entries and set the last entry to MAX.
+// /ReloadConstant reloads this table on the world server.
 level_difference,item_factor,gold_factor
 1,1,1
 2,0.8,1
