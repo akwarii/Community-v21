@@ -1925,72 +1925,71 @@ BOOL CProject::LoadPropAddSkill( LPCTSTR lpszFileName )
 {
 	FLTable kTable;
 	if( kTable.Load( lpszFileName, {
-		{ "dwID", FLColumn::SYMBOL }, { "dwSkillPropID", FLColumn::SYMBOL }, { "dwSkillLvl", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAbilityMin", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwAbilityMax", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAbilityMinPVP", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAbilityMaxPVP", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAttackSpeed", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwDmgShift", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwProbability", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwProbabilityPVP", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwTaunt", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwDestParam1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDestParam2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAdjParamVal1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAdjParamVal2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwChgParamVal1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwChgParamVal2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "destData1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "destData2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "destData3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwActiveSkill", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwActiveSkillRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwActiveSkillRatePVP", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "nReqMp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nReqFp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwCooldown", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwCastingTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwSkillRange", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwCircleTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwPainTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "nSkillCount", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSkillExp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwExp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwComboSkillTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
+		{ "id", FLColumn::SYMBOL }, { "skill", FLColumn::SYMBOL }, { "level", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "ability_min", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "ability_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "ability_min_pvp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "ability_max_pvp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_speed", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dmg_shift", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "apply_prob_100", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "apply_pvp_prob_100", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "taunt", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dest_param1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dest_param2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "adj_param_val1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "adj_param_val2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "chg_param_val1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dest_data1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dest_data2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dest_data3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "req_mp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "req_fp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "cooldown", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "casting_time", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "skill_range", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "circle_time", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "pain_time", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "skill_time", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "skill_count", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "skill_exp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "exp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "combo_skill_time", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED } } ) == false )
 		return FALSE;
 
-	// an unset cell (`=`) is NULL_ID: the PvP columns and the cooldown test for it below
+	// an empty cell is NULL_ID: the PvP columns and the cooldown test for it below; dwChgParamVal[1] and the active skill
+	// members have no column (no row set them): NULL_ID
 	const int nUnset	= static_cast<int>( dwDefault );
 
 	AddSkillProp pAddSkillProp;
 	for( const FLRow& kRow : kTable )
 	{
-		const int i = kRow.Symbol( "dwID" );
+		const int i = kRow.Symbol( "id" );
 		if( i == 0 )			// without this, even blanks at the end of the file were read one after another
 			break;
 
 		pAddSkillProp.dwID = i;
-		pAddSkillProp.dwSkillPropID = static_cast<DWORD>( kRow.Symbol( "dwSkillPropID", nUnset ) );
-		pAddSkillProp.dwSkillLvl = static_cast<DWORD>( kRow.Symbol( "dwSkillLvl", nUnset ) );
-		pAddSkillProp.dwAbilityMin = static_cast<DWORD>( kRow.Symbol( "dwAbilityMin", nUnset ) );
-		pAddSkillProp.dwAbilityMax = static_cast<DWORD>( kRow.Symbol( "dwAbilityMax", nUnset ) );
+		pAddSkillProp.dwSkillPropID = static_cast<DWORD>( kRow.Symbol( "skill", nUnset ) );
+		pAddSkillProp.dwSkillLvl = static_cast<DWORD>( kRow.Symbol( "level", nUnset ) );
+		pAddSkillProp.dwAbilityMin = static_cast<DWORD>( kRow.Symbol( "ability_min", nUnset ) );
+		pAddSkillProp.dwAbilityMax = static_cast<DWORD>( kRow.Symbol( "ability_max", nUnset ) );
 
-		pAddSkillProp.dwAbilityMinPVP	= static_cast<DWORD>( kRow.Symbol( "dwAbilityMinPVP", nUnset ) );		// PvP effect minimum
-		pAddSkillProp.dwAbilityMaxPVP	= static_cast<DWORD>( kRow.Symbol( "dwAbilityMaxPVP", nUnset ) );		// PvP effect maximum
+		pAddSkillProp.dwAbilityMinPVP	= static_cast<DWORD>( kRow.Symbol( "ability_min_pvp", nUnset ) );		// PvP effect minimum
+		pAddSkillProp.dwAbilityMaxPVP	= static_cast<DWORD>( kRow.Symbol( "ability_max_pvp", nUnset ) );		// PvP effect maximum
 
-		pAddSkillProp.dwAttackSpeed_ = static_cast<DWORD>( kRow.Symbol( "dwAttackSpeed", nUnset ) );
-		pAddSkillProp.dwDmgShift = static_cast<DWORD>( kRow.Symbol( "dwDmgShift", nUnset ) );
-		pAddSkillProp.dwProbability = static_cast<DWORD>( kRow.Symbol( "dwProbability", nUnset ) );
+		pAddSkillProp.dwAttackSpeed_ = static_cast<DWORD>( kRow.Symbol( "attack_speed", nUnset ) );
+		pAddSkillProp.dwDmgShift = static_cast<DWORD>( kRow.Symbol( "dmg_shift", nUnset ) );
+		pAddSkillProp.dwProbability = static_cast<DWORD>( kRow.Symbol( "apply_prob_100", nUnset ) );
 
-		pAddSkillProp.dwProbabilityPVP	= static_cast<DWORD>( kRow.Symbol( "dwProbabilityPVP", nUnset ) );
+		pAddSkillProp.dwProbabilityPVP	= static_cast<DWORD>( kRow.Symbol( "apply_pvp_prob_100", nUnset ) );
 
-		pAddSkillProp.dwTaunt_ = static_cast<DWORD>( kRow.Symbol( "dwTaunt", nUnset ) );
-		pAddSkillProp.dwDestParam[0] = static_cast<DWORD>( kRow.Symbol( "dwDestParam1", nUnset ) );
-		pAddSkillProp.dwDestParam[1] = static_cast<DWORD>( kRow.Symbol( "dwDestParam2", nUnset ) );
-		pAddSkillProp.dwAdjParamVal[0] = static_cast<DWORD>( kRow.Symbol( "dwAdjParamVal1", nUnset ) );
-		pAddSkillProp.dwAdjParamVal[1] = static_cast<DWORD>( kRow.Symbol( "dwAdjParamVal2", nUnset ) );
-		pAddSkillProp.dwChgParamVal[0] = static_cast<DWORD>( kRow.Symbol( "dwChgParamVal1", nUnset ) );
-		pAddSkillProp.dwChgParamVal[1] = static_cast<DWORD>( kRow.Symbol( "dwChgParamVal2", nUnset ) );
-		pAddSkillProp.arrAddSkillDestNumData1[0] = kRow.Symbol( "destData1", nUnset );
-		pAddSkillProp.arrAddSkillDestNumData1[1] = kRow.Symbol( "destData2", nUnset );
-		pAddSkillProp.arrAddSkillDestNumData1[2] = kRow.Symbol( "destData3", nUnset );
-		pAddSkillProp.dwActiveSkill = static_cast<DWORD>( kRow.Symbol( "dwActiveSkill", nUnset ) );
-		pAddSkillProp.dwActiveSkillRate = static_cast<DWORD>( kRow.Symbol( "dwActiveSkillRate", nUnset ) );
+		pAddSkillProp.dwTaunt_ = static_cast<DWORD>( kRow.Symbol( "taunt", nUnset ) );
+		pAddSkillProp.dwDestParam[0] = static_cast<DWORD>( kRow.Symbol( "dest_param1", nUnset ) );
+		pAddSkillProp.dwDestParam[1] = static_cast<DWORD>( kRow.Symbol( "dest_param2", nUnset ) );
+		pAddSkillProp.dwAdjParamVal[0] = static_cast<DWORD>( kRow.Symbol( "adj_param_val1", nUnset ) );
+		pAddSkillProp.dwAdjParamVal[1] = static_cast<DWORD>( kRow.Symbol( "adj_param_val2", nUnset ) );
+		pAddSkillProp.dwChgParamVal[0] = static_cast<DWORD>( kRow.Symbol( "chg_param_val1", nUnset ) );
+		pAddSkillProp.dwChgParamVal[1] = dwDefault;
+		pAddSkillProp.arrAddSkillDestNumData1[0] = kRow.Symbol( "dest_data1", nUnset );
+		pAddSkillProp.arrAddSkillDestNumData1[1] = kRow.Symbol( "dest_data2", nUnset );
+		pAddSkillProp.arrAddSkillDestNumData1[2] = kRow.Symbol( "dest_data3", nUnset );
+		pAddSkillProp.dwActiveSkill = dwDefault;
+		pAddSkillProp.dwActiveSkillRate = dwDefault;
 
-		pAddSkillProp.dwActiveSkillRatePVP	= static_cast<DWORD>( kRow.Symbol( "dwActiveSkillRatePVP", nUnset ) );
+		pAddSkillProp.dwActiveSkillRatePVP	= dwDefault;
 
-		pAddSkillProp.nReqMp = kRow.Symbol( "nReqMp", nUnset );
-		pAddSkillProp.nReqFp = kRow.Symbol( "nReqFp", nUnset );
+		pAddSkillProp.nReqMp = kRow.Symbol( "req_mp", nUnset );
+		pAddSkillProp.nReqFp = kRow.Symbol( "req_fp", nUnset );
 
-		pAddSkillProp.dwCooldown		= static_cast<DWORD>( kRow.Symbol( "dwCooldown", nUnset ) );
-		pAddSkillProp.dwCastingTime	= static_cast<DWORD>( kRow.Symbol( "dwCastingTime", nUnset ) );
+		pAddSkillProp.dwCooldown		= static_cast<DWORD>( kRow.Symbol( "cooldown", nUnset ) );
+		pAddSkillProp.dwCastingTime	= static_cast<DWORD>( kRow.Symbol( "casting_time", nUnset ) );
 
-		pAddSkillProp.dwSkillRange = static_cast<DWORD>( kRow.Symbol( "dwSkillRange", nUnset ) );
-		pAddSkillProp.dwCircleTime = static_cast<DWORD>( kRow.Symbol( "dwCircleTime", nUnset ) );
-		pAddSkillProp.dwPainTime  = static_cast<DWORD>( kRow.Symbol( "dwPainTime", nUnset ) );
-		pAddSkillProp.dwSkillTime = static_cast<DWORD>( kRow.Symbol( "dwSkillTime", nUnset ) );
-		pAddSkillProp.nSkillCount = kRow.Symbol( "nSkillCount", nUnset );
-		pAddSkillProp.dwSkillExp_ = static_cast<DWORD>( kRow.Symbol( "dwSkillExp", nUnset ) );
+		pAddSkillProp.dwSkillRange = static_cast<DWORD>( kRow.Symbol( "skill_range", nUnset ) );
+		pAddSkillProp.dwCircleTime = static_cast<DWORD>( kRow.Symbol( "circle_time", nUnset ) );
+		pAddSkillProp.dwPainTime  = static_cast<DWORD>( kRow.Symbol( "pain_time", nUnset ) );
+		pAddSkillProp.dwSkillTime = static_cast<DWORD>( kRow.Symbol( "skill_time", nUnset ) );
+		pAddSkillProp.nSkillCount = kRow.Symbol( "skill_count", nUnset );
+		pAddSkillProp.dwSkillExp_ = static_cast<DWORD>( kRow.Symbol( "skill_exp", nUnset ) );
 
-		pAddSkillProp.dwExp__ = static_cast<DWORD>( kRow.Symbol( "dwExp", nUnset ) );
-		pAddSkillProp.dwComboSkillTime_ = static_cast<DWORD>( kRow.Symbol( "dwComboSkillTime", nUnset ) );
+		pAddSkillProp.dwExp__ = static_cast<DWORD>( kRow.Symbol( "exp", nUnset ) );
+		pAddSkillProp.dwComboSkillTime_ = static_cast<DWORD>( kRow.Symbol( "combo_skill_time", nUnset ) );
 
 		//////////////////////////////////////////////////////////////////////////
 		if( pAddSkillProp.dwAbilityMinPVP == dwDefault )

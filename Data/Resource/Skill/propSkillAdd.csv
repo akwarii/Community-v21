@@ -1,5 +1,11 @@
-//VariableName,Name(MainSkillDefine),SkillLevel,MinAbility,MaxAbility,MaxAbilityVsPlayer,MaxAbilityVsPlayer,AttackSpeed,HitRecoil,ApplyChance,ApplyChanceVsPlayer,Count,ApplyTarget1,ApplyTarget2,ApplyValue1,ApplyValue2,ApplyChangeValue1,ApplyChangeValue2,ReferenceValue 1,ReferenceValue 2,ReferenceValue 3,TriggerMagic,MagicChance,MagicChanceVsPlayer,RequiredMP,RequiredFP,Cooldown,SkillPreparationTime,SkillCastRange,SustainTime,DamageOverTimeInterval(how often damage is taken, in seconds?),Duration,SkillTriggerCount,SkillExp,CurrentExp,ComboSkillTime
-dwID,dwSkillPropID,dwSkillLvl,dwAbilityMin,dwAbilityMax,dwAbilityMinPVP,dwAbilityMaxPVP,dwAttackSpeed,dwDmgShift,dwProbability,dwProbabilityPVP,dwTaunt,dwDestParam1,dwDestParam2,dwAdjParamVal1,dwAdjParamVal2,dwChgParamVal1,destData1,destData2,destData3,nReqMp,nReqFp,dwCooldown,dwCastingTime,dwSkillRange,dwCircleTime,dwPainTime,dwSkillTime,nSkillCount,dwSkillExp,dwExp,dwComboSkillTime
+// Skill levels (struct AddSkillProp, Common/ProjectCmn.h; loader CProject::LoadPropAddSkill), one row per skill and level; read after Skill/propSkill.csv.
+// id: the SA_ define of the level; skill: its SI_ skill; level: the skill level. An empty cell means not set.
+// ability_min/max (+ _pvp: against players, empty = the same): the effect; attack_speed, taunt, skill_exp, exp, combo_skill_time: not used by the game;
+// dmg_shift: knockback; apply_prob_100 (+ apply_pvp_prob_100, empty = the same): chance to apply the effect, 100 = 100%, empty = always;
+// dest_param1/2 + adj_param_val1/2 + chg_param_val1: the effects (DST_ + value); dest_data1..3: extra data of dest_param1;
+// req_mp, req_fp: the cost; cooldown (ms, empty = skill_ready of propSkill.csv), casting_time (ms), skill_range, circle_time,
+// pain_time: the damage over time duration, skill_time: the effect duration (ms); skill_count: the number of projectiles.
+id,skill,level,ability_min,ability_max,ability_min_pvp,ability_max_pvp,attack_speed,dmg_shift,apply_prob_100,apply_pvp_prob_100,taunt,dest_param1,dest_param2,adj_param_val1,adj_param_val2,chg_param_val1,dest_data1,dest_data2,dest_data3,req_mp,req_fp,cooldown,casting_time,skill_range,circle_time,pain_time,skill_time,skill_count,skill_exp,exp,combo_skill_time
 SA_CLEANHIT_L01,SI_VAG_ONE_CLEANHIT,1,10,11,,,150,,,,,,,,,,,,,,5,,,,,,,,4,0,600
 SA_CLEANHIT_L02,SI_VAG_ONE_CLEANHIT,2,10,11,,,150,,,,,,,,,,,,,,5,,,,,,,,3,0,600
 SA_CLEANHIT_L03,SI_VAG_ONE_CLEANHIT,3,10,11,,,150,,,,,,,,,,,,,,5,,,,,,,,3,0,600

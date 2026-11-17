@@ -9,6 +9,10 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** `Skill/propSkill.csv`, `Skill/propTroupeSkill.csv` and `Skill/propSkillAdd.csv` have snake_case columns (`skill_kind1`,
+  `req_level`, `skill_ready`, `use_when`, `description`, `apply_prob_100` ...); the item leftover columns that hold one value in
+  every row (`dwNum_`, `dwPackMax_`, `wItemEatk_`, `dwParry_`, `dwblockRating_`, the five `nItemResist*_`, `dwExpertLV_`,
+  `dwQuestId_`) are gone (the loader sets that value) and the loaders no longer accept the 55 columns no file has.
 - **Breaking:** `Mover/propMover.csv` has snake_case columns (`ai`, `hit_rate`, `evasion_rate`, `rank`, `attack_item1`, `add_hp`,
   `exp`, `mark_file` ...); the 22 columns empty in every row (`dwRace`, `dwSize`, `dwThrustRate`, `dwSndAtk1` ...) are gone and
   `comment` (a text id nothing read) is `note`, a plain remark. `export-legacy.py` still writes the old column order for ATools.
