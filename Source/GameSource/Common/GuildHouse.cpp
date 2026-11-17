@@ -5,6 +5,8 @@
 #include "StdAfx.h"
 
 #include "GuildHouse.h"
+#include "FLTable.h"
+#include "FLToml.h"
 #include "defineText.h"
 
 #ifdef __CLIENT
@@ -1898,30 +1900,12 @@ void CGuildHouseMng::CloseTender( DWORD dwGHType )
 #ifdef __DBSERVER
 BOOL CGuildHouseMng::IsNoticeTime( DWORD /*dwGHType*/ )
 {
-	BOOL bIsNoticeTime = FALSE;
-
-	if( m_Lua.GetLuaFunction( "IsNoticeTime" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		bIsNoticeTime = static_cast<BOOL>( m_Lua.ToBool( -1 ) );
-	}
-	m_Lua.Pop( 0 );
-
-	return bIsNoticeTime;
+	return FLWeeklySchedule::IsInWeekRange( m_kNoticeBegin, m_kNoticeEnd, time( NULL ) ) ? TRUE : FALSE;
 }
 
 BOOL CGuildHouseMng::IsTenderTime( DWORD /*dwGHType*/ )
 {
-	BOOL bIsTenderTime = FALSE;
-
-	if( m_Lua.GetLuaFunction( "IsTenderTime" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		bIsTenderTime = static_cast<BOOL>( m_Lua.ToBool( -1 ) );
-	}
-	m_Lua.Pop( 0 );
-
-	return bIsTenderTime;
+	return FLWeeklySchedule::IsInWeekRange( m_kTenderBegin, m_kTenderEnd, time( NULL ) ) ? TRUE : FALSE;
 }
 
 void CGuildHouseMng::UpdateGuildHouseTender( DWORD dwGHType, CQuery* pQuery )
@@ -3096,82 +3080,118 @@ void CGuildHouseMng::CheckGuildHouseQuest( FLWSUser* pUser )
 
 #endif // __WORLDSERVER
 
+namespace
+{
+	// FLARIS, SAINTMORNING, ELIUN -> GH_AREA_*; GH_AREA_NONE for anything else
+	int GuildHouseArea( const std::string& strArea )
+	{
+		if( strArea == "FLARIS" )		return GH_AREA_FLARIS;
+		if( strArea == "SAINTMORNING" )	return GH_AREA_SAINTMORNING;
+		if( strArea == "ELIUN" )		return GH_AREA_ELIUN;
+		return GH_AREA_NONE;
+	}
+
+	bool ReadWindow( const FLTomlTable& kToml, const char* szKey, const char* szFile, FLWeeklyTime& rkBegin, FLWeeklyTime& rkEnd )
+	{
+		if( kToml.Need( szKey ) == false )
+			return false;
+		const FLTomlTable kWindow = kToml.Table( szKey );
+		kWindow.Need( "begin" );
+		kWindow.Need( "end" );
+		if( kWindow.Has( "begin" ) == false || kWindow.Has( "end" ) == false )
+			return false;
+		const bool bBegin = rkBegin.Read( kWindow.Table( "begin" ), szFile );
+		const bool bEnd = rkEnd.Read( kWindow.Table( "end" ), szFile );
+		return bBegin && bEnd;
+	}
+}
+
+// The guild house tender (GuildHouse/Tender.toml), the houses (GuildHouse/Houses.csv) and their quests (GuildHouse/Quests.csv).
+// A file that does not load or a bad value stops the server, as the old script did.
 void CGuildHouseMng::LoadScript()
 {
-	const TCHAR szFileName[]	= _T( "Lua/GuildHouseTender.lua" );
+	const char szTenderFile[]	= "GuildHouse/Tender.toml";
+	const char szHouseFile[]	= "GuildHouse/Houses.csv";
+	const char szQuestFile[]	= "GuildHouse/Quests.csv";
 
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( m_Lua.RunScript( szFullPath ) != 0 )
+	FLToml kToml;
+	FLTable kHouses;
+	FLTable kQuests;
+	bool bOk = kToml.Load( szTenderFile )
+		&& kHouses.Load( szHouseFile, { { "house", FLColumn::SYMBOL, FLColumn::UNIQUE, "MI_" }, { "notice_npc", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" },
+			{ "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" }, { "area", FLColumn::STRING }, { "title", FLColumn::SYMBOL, FLColumn::REQUIRED, "TID_" } } )
+		&& kQuests.Load( szQuestFile, { { "quest", FLColumn::SYMBOL, FLColumn::UNIQUE, "QUEST_" }, { "type", FLColumn::SYMBOL, FLColumn::REQUIRED, "WI_" },
+			{ "level", FLColumn::INT }, { "door", FLColumn::SYMBOL, FLColumn::REQUIRED, "CI_" } } );
+	if( bOk == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD THE GUILD HOUSE TENDER. FILE_NAME:(%s, %s, %s) ]" ), szTenderFile, szHouseFile, szQuestFile );
 		exit(0);
 	}
 
-	m_Lua.GetGloabal( "tTender" );
-	m_Lua.PushNil();
-	while( m_Lua.TableLoop( -2 ) )
+	bOk = ReadWindow( kToml, "notice_window", szTenderFile, m_kNoticeBegin, m_kNoticeEnd ) && bOk;
+	bOk = ReadWindow( kToml, "tender_window", szTenderFile, m_kTenderBegin, m_kTenderEnd ) && bOk;
+
+	for( const FLTomlTable& kTender : kToml.Tables( "tender" ) )
 	{
-		DWORD dwGHType				= static_cast<DWORD>( CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strGHType" ) ) );
+		kTender.Need( "type" );
+		const DWORD dwGHType			= static_cast<DWORD>( kTender.Symbol( "type", static_cast<int>( NULL_ID ), "WI_" ) );
 		T_TENDER_DATA tTenderData;
-		tTenderData.nMaxHouse		= static_cast<int>( m_Lua.GetFieldToNumber( -1, "nMaxHouse" ) );
-		tTenderData.nMinPenya		= static_cast<int>( m_Lua.GetFieldToNumber( -1, "nMinPenya" ) );
-		tTenderData.nChargeRate		= static_cast<int>( m_Lua.GetFieldToNumber( -1, "nChargeRate" ) );
-		tTenderData.dwPrevNoticeTick = static_cast<DWORD>( m_Lua.GetFieldToNumber( -1, "nPrevNoticeTick" ) );
-		tTenderData.dwTenderNoticeTick = static_cast<DWORD>( m_Lua.GetFieldToNumber( -1, "nTenderNoticeTick" ) );
+		tTenderData.nMaxHouse			= kTender.Int( "max_houses", 1 );
+		tTenderData.nMinPenya			= kTender.Int( "min_penya", 1 );
+		tTenderData.nChargeRate			= kTender.Int( "charge_rate", 1 );
+		tTenderData.dwPrevNoticeTick	= static_cast<DWORD>( kTender.Int( "prev_notice_minutes" ) ) * 60 * 1000;
+		tTenderData.dwTenderNoticeTick	= static_cast<DWORD>( kTender.Int( "tender_notice_minutes" ) ) * 60 * 1000;
 		MAP_T_TENDER_DATA::iterator it = m_mapTenderData.insert( MAP_T_TENDER_DATA::value_type( dwGHType, tTenderData ) ).first;
 
-		m_Lua.GetField( -1, "tNpc" );
-		m_Lua.PushNil();
-		while( m_Lua.TableLoop( -2 ) )
+		for( const FLTomlTable& kNpc : kTender.Tables( "npcs" ) )
 		{
-			DWORD dwNpcIndex	= static_cast<DWORD>( CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strNpcId" ) ) );
-			int nAreaIndex	= static_cast<int>( m_Lua.GetFieldToNumber( -1, "nAreaIndex" ) );
-			if( prj.GetMoverProp( dwNpcIndex ) == NULL )
+			const DWORD dwNpcIndex	= static_cast<DWORD>( kNpc.Symbol( "npc", static_cast<int>( NULL_ID ), "MI_" ) );
+			const int nAreaIndex	= GuildHouseArea( kNpc.String( "area" ) );
+			if( prj.GetMoverProp( dwNpcIndex ) == NULL || nAreaIndex == GH_AREA_NONE )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Invalid GuildHouse NpcId : %d" ), dwNpcIndex );
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ %s line %d: Invalid GuildHouse NpcId : %d or area (%s) ]" ), szTenderFile, kNpc.Line( "npc" ), dwNpcIndex, kNpc.String( "area" ).c_str() );
 				FLLOG_FLUSH();
 				ExitProcess( 0 );
 			}
 			it->second.mapNpc.insert( std::map<DWORD, int>::value_type( dwNpcIndex, nAreaIndex ) );
-
-			m_Lua.Pop( 1 );
 		}
-		m_Lua.Pop( 1 );
-
-		m_Lua.Pop( 1 );
 	}
+	kToml.ReportUnused();
+	bOk = kToml.Ok() && bOk;
 
-	m_Lua.GetGloabal( "tGHInfo" );
-	m_Lua.PushNil();
-	while( m_Lua.TableLoop( -2 ) )
+	for( const FLRow& kRow : kHouses )
 	{
 		T_GUILDHOUSE_DATA tGHData;
-		tGHData.dwGHIndex		= static_cast<DWORD>( CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strGHId" ) ) );
-		tGHData.dwNpcIndex		= static_cast<DWORD>( CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strNpcId" ) ) );
-		tGHData.dwGHType		= static_cast<DWORD>( CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strGHType" ) ) );
-		tGHData.nTenderArea		= static_cast<int>( m_Lua.GetFieldToNumber( -1, "nAreaIndex" ) );
-		tGHData.dwGHTitleIndex	= static_cast<DWORD>( CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strTitle" ) ) );
+		tGHData.dwGHIndex		= static_cast<DWORD>( kRow.Symbol( "house", static_cast<int>( NULL_ID ) ) );
+		tGHData.dwNpcIndex		= static_cast<DWORD>( kRow.Symbol( "notice_npc", static_cast<int>( NULL_ID ) ) );
+		tGHData.dwGHType		= static_cast<DWORD>( kRow.Symbol( "type", static_cast<int>( NULL_ID ) ) );
+		tGHData.nTenderArea		= GuildHouseArea( kRow.String( "area" ) );
+		tGHData.dwGHTitleIndex	= static_cast<DWORD>( kRow.Symbol( "title", static_cast<int>( NULL_ID ) ) );
+		if( tGHData.nTenderArea == GH_AREA_NONE )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %d area: unknown area (%s), expected FLARIS, SAINTMORNING or ELIUN ]" ), szHouseFile, static_cast<int>( kRow.Index() ) + 1, kRow.String( "area" ).c_str() );
+			bOk = false;
+		}
 		m_mapGuildHouseData.insert( MAP_T_GUILDHOUSE_DATA::value_type( tGHData.dwGHIndex, tGHData ) );
-		m_Lua.Pop( 1 );
 	}
 #ifdef __WORLDSERVER
-	m_Lua.GetGloabal( "tGHQuest" );
-	m_Lua.PushNil();
-	while( m_Lua.TableLoop( -2 ) )
+	for( const FLRow& kRow : kQuests )
 	{
-		int nQuestId			= static_cast<OBJID>( CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strQuestId" ) ) );
+		const int nQuestId		= kRow.Symbol( "quest", static_cast<int>( NULL_ID ) );
 		T_GUILDHOUSE_QUEST tGHQuest;
-		tGHQuest.dwGHType		= static_cast<DWORD>( m_Lua.GetFieldToNumber( -1, "dwGHType" ) );
-		tGHQuest.nLevel			= static_cast<int>( m_Lua.GetFieldToNumber( -1, "nLevel" ) );
-		tGHQuest.dwDoorIndex	= static_cast<DWORD>( CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "strDoorId" ) ) );
+		// the old loader read a field the script never set (dwGHType, the script stored strGHType): the type stayed 0
+		tGHQuest.dwGHType		= 0;
+		tGHQuest.nLevel			= kRow.Int( "level" );
+		tGHQuest.dwDoorIndex	= static_cast<DWORD>( kRow.Symbol( "door", static_cast<int>( NULL_ID ) ) );
 		m_mapGHQuest.insert( MAP_T_GUILDHOUSE_QUEST::value_type( nQuestId, tGHQuest ) );
-		m_Lua.Pop( 1 );
 	}
 #endif // __WORLDSERVER
 
-	m_Lua.Pop( 0 );
+	if( bOk == false )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD THE GUILD HOUSE TENDER. FILE_NAME:(%s, %s, %s) ]" ), szTenderFile, szHouseFile, szQuestFile );
+		exit(0);
+	}
 }
 
 void CGuildHouseMng::SetTenderInfo( DWORD dwGHType, int nTenderId, int nTenderArea )

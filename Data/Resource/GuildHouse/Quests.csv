@@ -1,0 +1,6 @@
+// Quests of the guild houses: a member can take the quest when the guild house of that type has at least that level.
+// quest: the QUEST_ id; type: the guild house world (WI_); level: the guild house level; door: the CI_ door it opens
+quest,type,level,door
+QUEST_GUILDHOUSE_TRN1,WI_GUILDHOUSE_MIDDLE,1,CI_MIDDLE_GUILDHOUSE_DOOR_01
+QUEST_GUILDHOUSE_TRN2,WI_GUILDHOUSE_MIDDLE,2,CI_MIDDLE_GUILDHOUSE_DOOR_02
+QUEST_GUILDHOUSE_TRN3,WI_GUILDHOUSE_MIDDLE,3,CI_MIDDLE_GUILDHOUSE_DOOR_03

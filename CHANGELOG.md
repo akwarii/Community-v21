@@ -18,6 +18,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `Lua/Func/SecretRoomFunc.lua`).
 - **Breaking:** the 1:1 guild combat is `GuildCombat/GuildCombat1to1.toml` (was `Lua/GuildCombat1TO1.lua`); the open times are
   `[[open]]` `day` + `time`.
+- **Breaking:** the guild house tender is `GuildHouse/Tender.toml` + `GuildHouse/Houses.csv` + `GuildHouse/Quests.csv` (was
+  `Lua/GuildHouseTender.lua` + `Lua/Func/GuildHouseFunc.lua`).
 - **Breaking:** the columns of 16 tables are snake_case and name their scale: e.g. `DropItem/ByMonster.csv` `gold_min`, `count_max`,
   `Character/Exp/Character.csv` `stat_points`, `max_exp_gain`, `DropItem/DropRefineChance.csv` `luck0_prob_3b` (3,000,000,000 = 100%),
   `Pet/LevelUpChance.csv` `p1_prob_10k`, `DropItem/LevelPenalty.csv` `level_difference`, `item_factor`, `gold_factor` (multipliers).

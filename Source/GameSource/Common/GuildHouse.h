@@ -9,6 +9,8 @@
 #pragma once
 #endif // _MSC_VER > 1000
 
+#include "FLWeeklySchedule.h"
+
 enum
 {
 	GUILDHOUSE_PCKTTYPE_LISTUP = 0,
@@ -469,7 +471,9 @@ public:
 
 	void	CloseTender( DWORD dwGHType );
 
-	CLuaBase	m_Lua;
+	// the weekly windows of the tender (GuildHouse/Tender.toml [notice], [tender])
+	FLWeeklyTime	m_kNoticeBegin, m_kNoticeEnd;
+	FLWeeklyTime	m_kTenderBegin, m_kTenderEnd;
 
 private:
 	void	SetTenderInfo( DWORD dwGHType, int nTenderId, int nTenderArea );

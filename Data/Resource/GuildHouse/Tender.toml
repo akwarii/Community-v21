@@ -1,0 +1,30 @@
+# Guild house tender (world and database server, CGuildHouseMng, __GUILD_HOUSE_MIDDLE). The houses are GuildHouse/Houses.csv,
+# their quests GuildHouse/Quests.csv.
+#
+# [notice_window] and [tender_window]: the weekly windows (begin and end included, days SUN ... SAT, minute resolution) in which the tender
+#   is announced and in which guilds bid. A window may end on an earlier weekday: it then runs over Saturday into the next week.
+# [[tender]] one per guild house type (WI_ world):
+#   max_houses: houses put up per tender; min_penya: the lowest bid; charge_rate: percent kept from a returned bid
+#   prev_notice_minutes: how often the coming tender is announced; tender_notice_minutes: how often a running tender is announced
+#   npcs: the NPCs (MI_) that take the bids, with the area (FLARIS, SAINTMORNING, ELIUN) of their houses
+
+[notice_window]
+begin = { day = "TUE", time = 15:00:00 }
+end = { day = "THU", time = 15:00:00 }
+
+[tender_window]
+begin = { day = "THU", time = 15:00:00 }
+end = { day = "SUN", time = 14:00:00 }
+
+[[tender]]
+type = "WI_GUILDHOUSE_MIDDLE"
+max_houses = 5
+min_penya = 100000000
+charge_rate = 1
+prev_notice_minutes = 60
+tender_notice_minutes = 60
+npcs = [
+	{ npc = "MI_MAFL_GUILDWAR04", area = "FLARIS" },
+	{ npc = "MI_MaSa_ROA", area = "SAINTMORNING" },
+	{ npc = "MI_MaEw_RODELLA", area = "ELIUN" },
+]
