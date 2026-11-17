@@ -73,6 +73,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - `Mover/propMover.csv` has a last column `flags` (`MPF_FORCE_DROP`, `MPF_SHARED_EXP`, `MPF_STEAL_FREE`, `Define/define.h`): the
   Colosseum/event monsters without a level drop penalty, the dungeon bosses that share their EXP, the event monsters anyone may
   fight (were monster lists in the code). The Thailand-only rule for `MI_MRPUMPKIN5` stays in the code.
+- `World/Worlds.csv` has the optional columns `battle_bgm` (0 = no battle music, client) and `revival_world`, `revival_x/y/z`
+  (a fixed revival position, before the revival region of the world file): the boss dungeons and the guild war world were
+  world ids in the code.
 
 ### Content
 - Automatic notices (`Lua/Event.lua`, off by default): the maintenance notice "Thu 8:50" never matched the clock text

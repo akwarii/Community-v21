@@ -9486,9 +9486,10 @@ bool	FLWSUser::GetRevivalPos( T_WORLD_POSITION& pos )
 		pos.tPos			= CSecretRoomMng::GetInstance()->GetRevivalPos( this );
 		pos.layer			= nDefaultLayer;
 	}
-	else if( pWorld->GetID() == WI_DUNGEON_MUSCLE || pWorld->GetID() == WI_DUNGEON_KRRR || pWorld->GetID() == WI_DUNGEON_BEAR ) {
-		pos.dwWorldID		= WI_WORLD_MADRIGAL;
-		pos.tPos			= D3DXVECTOR3( 6968.0f, 0.0f, 3328.8f );
+	else if( g_WorldMng.GetWorldStruct( pWorld->GetID() ) != NULL && g_WorldMng.GetWorldStruct( pWorld->GetID() )->m_dwRevivalWorld != 0 ) {
+		const LPWORLD lpWorld	= g_WorldMng.GetWorldStruct( pWorld->GetID() );	// World/Worlds.csv revival_world, revival_x/y/z
+		pos.dwWorldID		= lpWorld->m_dwRevivalWorld;
+		pos.tPos			= D3DXVECTOR3( lpWorld->m_fRevivalX, lpWorld->m_fRevivalY, lpWorld->m_fRevivalZ );
 		pos.layer			= nDefaultLayer;
 	}
 	else {

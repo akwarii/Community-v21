@@ -28,10 +28,8 @@ void CMover::PlayCombatMusic()
 	if( g_Option.m_bBattleBGM == FALSE )
 		return;
 
-	if( GetWorld()->GetID() == WI_WORLD_GUILDWAR )
-		return;
-
-	if( GetWorld()->GetID() == WI_DUNGEON_MUSCLE || GetWorld()->GetID() == WI_DUNGEON_KRRR || GetWorld()->GetID() == WI_DUNGEON_BEAR )
+	const LPWORLD lpWorld	= g_WorldMng.GetWorldStruct( GetWorld()->GetID() );
+	if( lpWorld != NULL && lpWorld->m_bBattleBgm == FALSE )		// World/Worlds.csv battle_bgm
 		return;
 
 	if( GetWorld()->m_bIsIndoor == FALSE )

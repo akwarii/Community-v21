@@ -10,6 +10,11 @@ typedef struct tagWORLD
 	TCHAR	m_szFileName[128];
 	TCHAR	m_szWorldName[128];
 	DWORD	m_dwId;
+	BOOL	m_bBattleBgm;			// battle_bgm: the client plays the battle music in a fight
+	DWORD	m_dwRevivalWorld;		// revival_world: a player revives there at m_fRevival* (0 = the normal revival)
+	float	m_fRevivalX;
+	float	m_fRevivalY;
+	float	m_fRevivalZ;
 	BOOL	IsValid()	{	return( m_szFileName[0] != '\0' );	}
 }
 WORLD,* LPWORLD;
