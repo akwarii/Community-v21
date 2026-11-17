@@ -14,6 +14,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - **Breaking:** the party dungeons are `Dungeon/PartyDungeons.toml` + `Dungeon/PartyDungeonMonsters.csv` (was `Lua/PartyDungeon.lua`).
 - **Breaking:** the tax settings are `Tax/Tax.toml` (was `Lua/Tax.lua` + `Lua/Func/TaxFunc.lua`); the payout and rate change
   times are `[pay]` / `[rate_change]` `day` + `time`.
+- **Breaking:** the secret room is `SecretRoom/SecretRoom.toml` + `SecretRoom/Monsters.csv` (was `Lua/SecretRoom.lua` +
+  `Lua/Func/SecretRoomFunc.lua`).
 - **Breaking:** the columns of 16 tables are snake_case and name their scale: e.g. `DropItem/ByMonster.csv` `gold_min`, `count_max`,
   `Character/Exp/Character.csv` `stat_points`, `max_exp_gain`, `DropItem/DropRefineChance.csv` `luck0_prob_3b` (3,000,000,000 = 100%),
   `Pet/LevelUpChance.csv` `p1_prob_10k`, `DropItem/LevelPenalty.csv` `level_difference`, `item_factor`, `gold_factor` (multipliers).

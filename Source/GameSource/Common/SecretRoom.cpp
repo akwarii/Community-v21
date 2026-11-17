@@ -4,6 +4,8 @@
 
 #include "StdAfx.h"
 #include "SecretRoom.h"
+#include "FLTable.h"
+#include "FLToml.h"
 
 #ifdef __WORLDSERVER
 #include "../WorldServer/User.h"
@@ -29,6 +31,9 @@ CSecretRoomMng::CSecretRoomMng()
 #ifdef __CLIENT
 	m_pSRCont = NULL;
 #endif // __CLIENT
+#ifdef __WORLDSERVER
+	m_dwLineUpTime = m_dwEntranceTime = m_dwWarWaitTime = m_dwWarTime = m_dwCloseWaitTime = 0;
+#endif // __WORLDSERVER
 }
 
 CSecretRoomMng::~CSecretRoomMng()
@@ -62,61 +67,95 @@ BOOL CSecretRoomMng::IsInTheSecretRoom( CMover* pMover )
 }
 
 #ifdef __WORLDSERVER
+// The secret room settings (SecretRoom/SecretRoom.toml) and monsters (SecretRoom/Monsters.csv: NORMAL, MIDBOSS, BOSS rows, in spawn order).
+// A file that does not load or a bad value is logged and asserts, as the old script did.
 BOOL CSecretRoomMng::LoadScript()
 {
-	const TCHAR szFileName[]	= _T( "Lua/SecretRoom.lua" );
-
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
-
-	if( m_Lua.RunScript( szFullPath ) != 0 )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
-		FLASSERT(0);
-	}
-
-	m_nMinGuildLevel		= static_cast<int>( m_Lua.GetGlobalNumber( "MinGuildLevel" ) );
-	m_nMinGuildMemberLevel	= static_cast<int>( m_Lua.GetGlobalNumber( "MinGuildMemberLevel" ) );
-	m_nMinPenya				= static_cast<int>( m_Lua.GetGlobalNumber( "MinPenya" ) );
-	m_nMinGuildMemberNum	= static_cast<int>( m_Lua.GetGlobalNumber( "MinGuildMemberNum" ) );
-	m_nMaxGuildMemberNum	= static_cast<int>( m_Lua.GetGlobalNumber( "MaxGuildMemberNum" ) );
-	m_nMinGuildNum			= static_cast<int>( m_Lua.GetGlobalNumber( "MinGuildNum" ) );
-	m_nMaxGuildNum			= static_cast<int>( m_Lua.GetGlobalNumber( "MaxGuildNum" ) );
-	m_nMonsterGenNum		= static_cast<int>( m_Lua.GetGlobalNumber( "MonsterGenNum" ) );
-	m_nCancelReturnRate		= static_cast<int>( m_Lua.GetGlobalNumber( "CancelReturnRate" ) );
-	m_nDropoutReturnRate	= static_cast<int>( m_Lua.GetGlobalNumber( "DropoutReturnRate" ) );
+	const char szFile[]			= "SecretRoom/SecretRoom.toml";
+	const char szMonsterFile[]	= "SecretRoom/Monsters.csv";
 
 	m_mapMonsterNum.insert( make_pair( MONSTER_NORMAL, 0 ) );
 	m_mapMonsterNum.insert( make_pair( MONSTER_MIDBOSS, 0 ) );
 	m_mapMonsterNum.insert( make_pair( MONSTER_BOSS, 0 ) );
 
-	m_Lua.GetGloabal( "tMonster" );
-	m_Lua.PushNil();
-	while( m_Lua.TableLoop( -2 ) )
+	FLToml kToml;
+	bool bOk = kToml.Load( szFile );
+	if( bOk )
 	{
-		__SECRETROOM_MONSTER srMonster;
-		srMonster.dwId = CScript::GetDefineNum( m_Lua.GetFieldToString( -1, "dwId" ) );
-		srMonster.nNum = static_cast<int>( m_Lua.GetFieldToNumber( -1, "nNum" ) );
-		srMonster.bRed = static_cast<BOOL>( m_Lua.GetFieldToBool( -1, "bRed" ) );
-		srMonster.x1 = static_cast<int>( m_Lua.GetFieldToNumber( -1, "x1" ) );
-		srMonster.z1 = static_cast<int>( m_Lua.GetFieldToNumber( -1, "z1" ) );
-		srMonster.x2 = static_cast<int>( m_Lua.GetFieldToNumber( -1, "x2" ) );
-		srMonster.z2 = static_cast<int>( m_Lua.GetFieldToNumber( -1, "z2" ) );
-		srMonster.y = static_cast<int>( m_Lua.GetFieldToNumber( -1, "y" ) );
+		const char* const aszNeed[] = { "min_guild_level", "min_member_level", "min_penya", "min_guilds", "max_guilds", "min_members", "max_members",
+			"cancel_return_rate", "dropout_return_rate", "monsters_per_second", "line_up_minutes", "entrance_seconds", "war_wait_minutes", "war_minutes",
+			"close_wait_seconds", "open" };
+		for( const char* szKey : aszNeed )
+			kToml.Need( szKey );
 
-		int nType = static_cast<int>( m_Lua.GetFieldToNumber(-1, "nType" ) );
-		m_mapMonsterNum.find(nType)->second += srMonster.nNum;
-		switch( nType )
-		{
-			case MONSTER_NORMAL : m_vecNormalMonster.push_back( srMonster ); break;
-			case MONSTER_MIDBOSS : m_vecMidBossMonster.push_back( srMonster ); break;
-			case MONSTER_BOSS : m_vecBossMonster.push_back( srMonster ); break;
-		}
-		m_Lua.Pop(1);
+		m_nMinGuildLevel		= kToml.Int( "min_guild_level" );
+		m_nMinGuildMemberLevel	= kToml.Int( "min_member_level" );
+		m_nMinPenya				= kToml.Int( "min_penya" );
+		m_nMinGuildNum			= kToml.Int( "min_guilds" );
+		m_nMaxGuildNum			= kToml.Int( "max_guilds" );
+		m_nMinGuildMemberNum	= kToml.Int( "min_members" );
+		m_nMaxGuildMemberNum	= kToml.Int( "max_members" );
+		m_nCancelReturnRate		= kToml.Int( "cancel_return_rate" );
+		m_nDropoutReturnRate	= kToml.Int( "dropout_return_rate" );
+		m_nMonsterGenNum		= kToml.Int( "monsters_per_second" );
+
+		m_dwLineUpTime		= static_cast<DWORD>( kToml.Int( "line_up_minutes" ) ) * 60 * 1000;
+		m_dwEntranceTime	= static_cast<DWORD>( kToml.Int( "entrance_seconds" ) ) * 1000;
+		m_dwWarWaitTime		= static_cast<DWORD>( kToml.Int( "war_wait_minutes" ) ) * 60 * 1000;
+		m_dwWarTime			= static_cast<DWORD>( kToml.Int( "war_minutes" ) ) * 60 * 1000;
+		m_dwCloseWaitTime	= static_cast<DWORD>( kToml.Int( "close_wait_seconds" ) ) * 1000;
+
+		if( kToml.Has( "open" ) )
+			bOk = m_kOpenTime.Read( kToml.Table( "open" ), szFile ) && bOk;
+
+		kToml.ReportUnused();
+		bOk = kToml.Ok() && bOk;
 	}
-	m_Lua.Pop(0);
 
-	return TRUE;
+	FLTable kMonsters;
+	if( kMonsters.Load( szMonsterFile, { { "type", FLColumn::STRING }, { "monster", FLColumn::SYMBOL, FLColumn::REQUIRED, "MI_" }, { "count", FLColumn::INT },
+		{ "aggressive", FLColumn::BOOL }, { "x1", FLColumn::INT }, { "z1", FLColumn::INT }, { "x2", FLColumn::INT }, { "z2", FLColumn::INT }, { "y", FLColumn::INT } } ) )
+	{
+		for( const FLRow& kRow : kMonsters )
+		{
+			__SECRETROOM_MONSTER srMonster;
+			srMonster.dwId	= static_cast<DWORD>( kRow.Symbol( "monster", static_cast<int>( NULL_ID ) ) );
+			srMonster.nNum	= kRow.Int( "count" );
+			srMonster.bRed	= kRow.Bool( "aggressive" ) ? TRUE : FALSE;
+			srMonster.x1	= kRow.Int( "x1" );
+			srMonster.z1	= kRow.Int( "z1" );
+			srMonster.x2	= kRow.Int( "x2" );
+			srMonster.z2	= kRow.Int( "z2" );
+			srMonster.y		= kRow.Int( "y" );
+
+			const std::string strType = kRow.String( "type" );
+			int nType = 0;
+			if( strType == "NORMAL" )			{ nType = MONSTER_NORMAL;	m_vecNormalMonster.push_back( srMonster ); }
+			else if( strType == "MIDBOSS" )		{ nType = MONSTER_MIDBOSS;	m_vecMidBossMonster.push_back( srMonster ); }
+			else if( strType == "BOSS" )		{ nType = MONSTER_BOSS;		m_vecBossMonster.push_back( srMonster ); }
+			else
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %d type: unknown type (%s), expected NORMAL, MIDBOSS or BOSS ]" ), szMonsterFile, static_cast<int>( kRow.Index() ) + 1, strType.c_str() );
+				bOk = false;
+				continue;
+			}
+			m_mapMonsterNum.find( nType )->second += srMonster.nNum;
+		}
+	}
+	else
+		bOk = false;
+
+	if( bOk == false )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD THE SECRET ROOM. FILE_NAME:(%s, %s) ]" ), szFile, szMonsterFile );
+		FLASSERT(0);
+	}
+	return bOk ? TRUE : FALSE;
+}
+
+int CSecretRoomMng::GetSecondsToOpen( time_t tNow ) const
+{
+	return FLWeeklySchedule::SecondsUntil( std::vector<FLWeeklyTime>( 1, m_kOpenTime ), tNow );
 }
 
 void CSecretRoomMng::Process()
@@ -135,7 +174,7 @@ void CSecretRoomMng::Process()
 		case SRMNG_OPEN :
 			{
 				m_nState = SRMNG_LINEUP;
-				m_dwRemainTime = dwTick + (DWORD)m_Lua.GetGlobalNumber( "LineUpTime" );
+				m_dwRemainTime = dwTick + m_dwLineUpTime;
 
 				std::map<BYTE, CSecretRoomContinent*>::iterator it = m_mapSecretRoomContinent.begin();
 				for( ; it!=m_mapSecretRoomContinent.end(); it++ )
@@ -181,7 +220,7 @@ void CSecretRoomMng::Process()
 				if( m_dwRemainTime < dwTick )
 				{
 					m_nState = SRMNG_ENTRANCE;
-					m_dwRemainTime = dwTick + (DWORD)m_Lua.GetGlobalNumber( "EntranceTime" );
+					m_dwRemainTime = dwTick + m_dwEntranceTime;
 
 					std::map<BYTE, CSecretRoomContinent*>::iterator it = m_mapSecretRoomContinent.begin();
 					for( int nContCount=0; it!=m_mapSecretRoomContinent.end(); it++, nContCount++ )
@@ -201,7 +240,7 @@ void CSecretRoomMng::Process()
 				if( m_dwRemainTime < dwTick )
 				{
 					m_nState = SRMNG_WARWAIT;
-					m_dwRemainTime = dwTick + (DWORD)m_Lua.GetGlobalNumber( "WarWaitTime" );
+					m_dwRemainTime = dwTick + m_dwWarWaitTime;
 					SendNowStateAllMember();
 				}
 			}
@@ -359,15 +398,7 @@ void CSecretRoomMng::GetAllInfo( FLWSUser* pUser )
 // Is it open time?
 BOOL CSecretRoomMng::CheckOpenTime()
 {
-	BOOL bOpen = FALSE;
-	if( m_Lua.GetLuaFunction( "CheckOpenTime" ) )
-	{
-		m_Lua.CallLuaFunction( 0, 1 );
-		bOpen = static_cast<BOOL>( m_Lua.ToBool( -1 ) );
-	}
-	m_Lua.Pop(0);
-
-	return bOpen;
+	return m_kOpenTime.IsNowSecond( time( NULL ) ) ? TRUE : FALSE;
 }
 
 // Open the Secret Room of every continent.
@@ -580,13 +611,7 @@ void CSecretRoomMng::GetTenderView( FLWSUser* pUser )
 			nRanking = nIndex + 1;
 		}
 
-		time_t t = 0;
-		if( m_Lua.GetLuaFunction( "GetNextOpenTime" ) )
-		{
-			m_Lua.CallLuaFunction( 0, 1 );
-			t = static_cast<time_t>(m_Lua.ToNumber( -1 ) );
-		}
-		m_Lua.Pop(0);
+		const time_t t = static_cast<time_t>( GetSecondsToOpen( time( NULL ) ) );
 
 		pUser->AddSecretRoomTenderView( nTenderPenya, nRanking, t, pSRCont->m_vecSecretRoomTender );
 	}
@@ -703,7 +728,7 @@ void CSecretRoomContinent::Process( DWORD dwTick )
 			{
 				UpdateInfoToAllMember( SECRETROOM_GUILDLIST );
 				m_nState = SRCONT_WAR;
-				m_dwRemainTime = dwTick + (DWORD)CSecretRoomMng::GetInstance()->m_Lua.GetGlobalNumber( "WarTime" );
+				m_dwRemainTime = dwTick + CSecretRoomMng::GetInstance()->m_dwWarTime;
 				CSecretRoomMng::GetInstance()->SendNowStateAllMember( m_nContinent, m_nState, m_dwRemainTime - dwTick );
 
 				// Eliminate guilds whose guild master has not entered.
@@ -1215,7 +1240,7 @@ void CSecretRoomContinent::SetSecretRoomContKill( DWORD dwWorldId, DWORD dwMonst
 void CSecretRoomContinent::SetContCloseWait()
 {
 	m_nState = SRCONT_CLOSEWAIT;
-	m_dwRemainTime = (DWORD)CSecretRoomMng::GetInstance()->m_Lua.GetGlobalNumber( "CloseWaitTime" ) + GetTickCount();
+	m_dwRemainTime = CSecretRoomMng::GetInstance()->m_dwCloseWaitTime + GetTickCount();
 	m_nFailedGuild = 0;
 	CSecretRoomMng::GetInstance()->SendNowStateAllMember( m_nContinent, m_nState, m_dwRemainTime - GetTickCount() );
 	for( DWORD i=0; i<m_vecSecretRoomTender.size(); i++ )

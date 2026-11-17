@@ -11,6 +11,7 @@
 
 //sun: 12, Secret Room
 #include "Continent.h"
+#include "FLWeeklySchedule.h"
 ////////////////////////////////////////////////////////////////
 
 enum { SRMNG_CLOSE = 1, SRMNG_OPEN, SRMNG_LINEUP, SRMNG_ENTRANCE, SRMNG_WARWAIT, SRMNG_WAR };
@@ -120,7 +121,14 @@ public:
 	void SetFailGuild( FLWSUser* pUser );				// Treat as defeat when the guild master dies or logs out
 	D3DXVECTOR3 GetRevivalPos( FLWSUser* pUser );		// Revive position of each character on death, end, or logout
 
-	CLuaBase m_Lua;
+	int  GetSecondsToOpen( time_t tNow ) const;			// seconds until the next opening (the old GetNextOpenTime)
+
+	FLWeeklyTime m_kOpenTime;		// when the war opens (SecretRoom/SecretRoom.toml [open], to the second)
+	DWORD	m_dwLineUpTime;			// durations of the steps, in milliseconds
+	DWORD	m_dwEntranceTime;
+	DWORD	m_dwWarWaitTime;
+	DWORD	m_dwWarTime;
+	DWORD	m_dwCloseWaitTime;
 
 	std::vector<__SECRETROOM_MONSTER> m_vecNormalMonster;	// Normal monster type, position, count, aggressive attribute
 	std::vector<__SECRETROOM_MONSTER> m_vecMidBossMonster;	// Mid-boss monster type, position, count, aggressive attribute
