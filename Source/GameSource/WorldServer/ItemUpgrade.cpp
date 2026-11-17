@@ -8,7 +8,7 @@
 
 CItemUpgrade::CItemUpgrade(void)
 {
-	LoadScript();
+	Load();
 }
 
 CItemUpgrade::~CItemUpgrade(void)
@@ -36,87 +36,68 @@ CItemUpgrade* CItemUpgrade::GetInstance( void )
 	return &sItemUpgrade;
 }
 
-void CItemUpgrade::LoadScript()
+// The upgrade chances: Item/Upgrade/{PiercingChance,RefineChance,AttributeRefine,BarunaRefine}.csv and Item/BarunaNpcLevels.csv.
+// Callable again at run time (/ReloadConstant): the tables are read into new maps that replace the current ones only when every table loaded.
+bool CItemUpgrade::Load()
 {
-	CLuaBase	lua;
-	const char * szFileName = "Lua/ItemUpgrade.lua";
+	bool bOk = true;
 
-	TCHAR szFullPath[ MAX_PATH ]	= { 0, };
-	g_pScriptFileManager->GetScriptFileFullPath( szFullPath, _countof( szFullPath ), szFileName );
+	std::map<int, int> mapSuitProb, mapBarunaSuitProb, mapWeaponProb;
+	FLTable kPiercing;
+	if( kPiercing.Load( "Item/Upgrade/PiercingChance.csv", { { "kind", FLColumn::STRING }, { "slot", FLColumn::INT }, { "prob_10k", FLColumn::INT } } ) )
+	{
+		for( const FLRow& kRow : kPiercing )
+		{
+			const std::string strKind = kRow.String( "kind" );
+			std::map<int, int>* pMap = strKind == "SUIT" ? &mapSuitProb : strKind == "WEAPON" ? &mapWeaponProb : strKind == "BARUNA_SUIT" ? &mapBarunaSuitProb : NULL;
+			if( pMap == NULL || pMap->insert( make_pair( kRow.Int( "slot" ), kRow.Int( "prob_10k" ) ) ).second == false )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %d: unknown kind or repeated slot (%s, %d) ]" ), kPiercing.File().c_str(), static_cast<int>( kRow.Index() ) + 1, strKind.c_str(), kRow.Int( "slot" ) );
+				bOk = false;
+			}
+		}
+	}
+	else
+		bOk = false;
 
-	if( lua.RunScript( szFullPath ) != 0 )
+	std::map<int, int> mapGeneralEnchant, mapCostumeEnchant;
+	FLTable kRefine;
+	if( kRefine.Load( "Item/Upgrade/RefineChance.csv", { { "kind", FLColumn::STRING }, { "level", FLColumn::INT }, { "prob_10k", FLColumn::INT } } ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD SCRIPT. FILE_NAME:(%s) ]" ), szFullPath );
-		FLASSERT(0);
+		for( const FLRow& kRow : kRefine )
+		{
+			const std::string strKind = kRow.String( "kind" );
+			std::map<int, int>* pMap = strKind == "GENERAL" ? &mapGeneralEnchant : strKind == "COSTUME" ? &mapCostumeEnchant : NULL;
+			if( pMap == NULL || pMap->insert( make_pair( kRow.Int( "level" ), kRow.Int( "prob_10k" ) ) ).second == false )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %d: unknown kind or repeated level (%s, %d) ]" ), kRefine.File().c_str(), static_cast<int>( kRow.Index() ) + 1, strKind.c_str(), kRow.Int( "level" ) );
+				bOk = false;
+			}
+		}
 	}
+	else
+		bOk = false;
 
-	// Armor piercing
-	lua.GetGloabal( "tSuitProb" );
-	lua.PushNil();
-	while( lua.TableLoop( -2 ) )
+	std::map<int, __ATTRIBUTE_ENCHANT> mapAttributeEnchant;
+	FLTable kAttribute;
+	if( kAttribute.Load( "Item/Upgrade/AttributeRefine.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "prob_10k", FLColumn::INT }, { "damage_rate", FLColumn::INT }, { "defense_rate", FLColumn::INT }, { "add_atk_dmg_rate", FLColumn::INT } } ) )
 	{
-		m_mapSuitProb.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), static_cast<int>(lua.ToNumber(-1)) ) );
-		lua.Pop( 1 );
+		for( const FLRow& kRow : kAttribute )
+		{
+			__ATTRIBUTE_ENCHANT attrEnchant;
+			attrEnchant.nProb			= kRow.Int( "prob_10k" );
+			attrEnchant.nAddDamageRate	= kRow.Int( "damage_rate" );
+			attrEnchant.nDefenseRate	= kRow.Int( "defense_rate" );
+			attrEnchant.nAddAtkDmgRate	= kRow.Int( "add_atk_dmg_rate" );
+			mapAttributeEnchant.insert( make_pair( kRow.Int( "level" ), attrEnchant ) );
+		}
 	}
-	lua.Pop(0);
+	else
+		bOk = false;
 
-#ifdef BARUNA_UPGRADE_SUIT_PIERCING
-	// Varuna armor piercing
-	lua.GetGloabal( "tBarunaSuitProb" );
-	lua.PushNil();
-	while( lua.TableLoop( -2 ) )
-	{
-		m_mapBarunaSuitProb.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), static_cast<int>(lua.ToNumber(-1)) ) );
-		lua.Pop( 1 );
-	}
-	lua.Pop(0);
-#endif
-	// Weapon piercing
-	lua.GetGloabal( "tWeaponProb" );
-	lua.PushNil();
-	while( lua.TableLoop( -2 ) )
-	{
-		m_mapWeaponProb.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), static_cast<int>(lua.ToNumber(-1)) ) );
-		lua.Pop( 1 );
-	}
-	lua.Pop(0);
-
-	// Normal refine
-	lua.GetGloabal( "tGeneral" );
-	lua.PushNil();
-	while( lua.TableLoop( -2 ) )
-	{
-		m_mapGeneralEnchant.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), static_cast<int>(lua.ToNumber(-1)) ) );
-		lua.Pop( 1 );
-	}
-	lua.Pop(0);
-#ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-	// Costume refine
-	lua.GetGloabal( "tCostumeEnhance" );
-	lua.PushNil();
-	while( lua.TableLoop( -2 ) )
-	{
-		m_mapCostumeEnchant.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), static_cast<int>(lua.ToNumber(-1)) ) );
-		lua.Pop( 1 );
-	}
-	lua.Pop(0);
-#endif
- 	// Attribute refine
-	lua.GetGloabal( "tAttribute" );
- 	lua.PushNil();
- 	while( lua.TableLoop( -2 ) )
- 	{
- 		__ATTRIBUTE_ENCHANT attrEnchant;
-		attrEnchant.nProb = static_cast<int>(lua.GetFieldToNumber( -1, "nProb" ));
-		attrEnchant.nAddDamageRate = static_cast<int>(lua.GetFieldToNumber( -1, "nDamageRate" ));
-		attrEnchant.nDefenseRate = static_cast<int>(lua.GetFieldToNumber( -1, "nDefenseRate" ));
-		attrEnchant.nAddAtkDmgRate = static_cast<int>(lua.GetFieldToNumber( -1, "nAddAtkDmgRate" ));
-		m_mapAttributeEnchant.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), attrEnchant ) );
-		lua.Pop( 1 );
-  	}
-	lua.Pop(0);
 #ifdef BARUNA_UPGRADE_SMELT_SAFETY
 	// Varuna refine
+	std::map<int, __BARUNA_NPC_LEVEL> mapBarunaNPCLevel;
 	{	// the Baruna NPC levels (also read by FLBarunaUpgradeNpc)
 		FLTable kLevels;
 		if( kLevels.Load( "Item/BarunaNpcLevels.csv", { { "level", FLColumn::INT, FLColumn::UNIQUE }, { "exp_required", FLColumn::UINT }, { "success_bonus_10k", FLColumn::UINT } } ) )
@@ -126,43 +107,63 @@ void CItemUpgrade::LoadScript()
 				__BARUNA_NPC_LEVEL barunaNPCLevel;
 				barunaNPCLevel.dwExpRequired			= kRow.UInt( "exp_required" );
 				barunaNPCLevel.dwAdditionalSuccessProp	= kRow.UInt( "success_bonus_10k" );
-				m_mapBarunaNPCLevel.insert( make_pair( kRow.Int( "level" ), barunaNPCLevel ) );
+				mapBarunaNPCLevel.insert( make_pair( kRow.Int( "level" ), barunaNPCLevel ) );
+			}
+		}
+		else
+			bOk = false;
+	}
+
+	std::map<int, __BARUNA_ENCHANT> mapBarunaWeaponEnchant, mapBarunaArmorEnchant;
+	FLTable kBaruna;
+	if( kBaruna.Load( "Item/Upgrade/BarunaRefine.csv", { { "kind", FLColumn::STRING }, { "level", FLColumn::INT }, { "success_exp", FLColumn::UINT }, { "fail_exp", FLColumn::UINT }, { "minus_exp", FLColumn::UINT },
+		{ "success_prob_10k", FLColumn::UINT }, { "fail_prob_10k", FLColumn::UINT } } ) )
+	{
+		for( const FLRow& kRow : kBaruna )
+		{
+			__BARUNA_ENCHANT barunaEnchant;
+			barunaEnchant.dwSuccessAdditionalExp	= kRow.UInt( "success_exp" );
+			barunaEnchant.dwFailAddtionalExp		= kRow.UInt( "fail_exp" );
+			barunaEnchant.dwMinusAdditionalExp		= kRow.UInt( "minus_exp" );
+			barunaEnchant.dwSuccessProb				= kRow.UInt( "success_prob_10k" );
+			barunaEnchant.dwFailProb				= kRow.UInt( "fail_prob_10k" );
+			barunaEnchant.dwMinusProb				= 10000 - barunaEnchant.dwSuccessProb - barunaEnchant.dwFailProb;
+			const std::string strKind = kRow.String( "kind" );
+			std::map<int, __BARUNA_ENCHANT>* pMap = strKind == "WEAPON" ? &mapBarunaWeaponEnchant : strKind == "ARMOR" ? &mapBarunaArmorEnchant : NULL;
+			if( pMap == NULL || pMap->insert( make_pair( kRow.Int( "level" ), barunaEnchant ) ).second == false )
+			{
+				FLERROR_LOG( PROGRAM_NAME, _T( "[ %s row %d: unknown kind or repeated level (%s, %d) ]" ), kBaruna.File().c_str(), static_cast<int>( kRow.Index() ) + 1, strKind.c_str(), kRow.Int( "level" ) );
+				bOk = false;
 			}
 		}
 	}
-
-	lua.GetGloabal( "tBarunaWeaponEnchant" );
- 	lua.PushNil();
- 	while( lua.TableLoop( -2 ) )
- 	{
- 		__BARUNA_ENCHANT barunaWeaponEnchant;
-		barunaWeaponEnchant.dwSuccessAdditionalExp = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwSuccessAdditionalExp" ));
-		barunaWeaponEnchant.dwFailAddtionalExp = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwFailAddtionalExp" ));
-		barunaWeaponEnchant.dwMinusAdditionalExp = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwMinusAdditionalExp" ));
-		barunaWeaponEnchant.dwSuccessProb = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwSuccessProb" ));
-		barunaWeaponEnchant.dwFailProb = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwFailProb" ));
-		barunaWeaponEnchant.dwMinusProb = 10000 - barunaWeaponEnchant.dwSuccessProb - barunaWeaponEnchant.dwFailProb;
-		m_mapBarunaWeaponEnchant.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), barunaWeaponEnchant ) );
-		lua.Pop( 1 );
-  	}
-	lua.Pop(0);
-
-	lua.GetGloabal( "tBarunaArmorEnchant" );
- 	lua.PushNil();
- 	while( lua.TableLoop( -2 ) )
- 	{
- 		__BARUNA_ENCHANT barunaArmorEnchant;
-		barunaArmorEnchant.dwSuccessAdditionalExp = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwSuccessAdditionalExp" ));
-		barunaArmorEnchant.dwFailAddtionalExp = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwFailAddtionalExp" ));
-		barunaArmorEnchant.dwMinusAdditionalExp = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwMinusAdditionalExp" ));
-		barunaArmorEnchant.dwSuccessProb = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwSuccessProb" ));
-		barunaArmorEnchant.dwFailProb = static_cast<DWORD>(lua.GetFieldToNumber( -1, "dwFailProb" ));
-		barunaArmorEnchant.dwMinusProb = 10000 - barunaArmorEnchant.dwSuccessProb - barunaArmorEnchant.dwFailProb;
-		m_mapBarunaArmorEnchant.insert( make_pair( static_cast<int>(lua.ToNumber(-2)), barunaArmorEnchant ) );
-		lua.Pop( 1 );
-  	}
-	lua.Pop(0);
+	else
+		bOk = false;
 #endif
+
+	if( bOk == false )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD THE ITEM UPGRADE TABLES (Item/Upgrade/): the previous values stay ]" ) );
+		FLASSERT( 0 );
+		return false;
+	}
+
+	m_mapSuitProb.swap( mapSuitProb );
+#ifdef BARUNA_UPGRADE_SUIT_PIERCING
+	m_mapBarunaSuitProb.swap( mapBarunaSuitProb );
+#endif
+	m_mapWeaponProb.swap( mapWeaponProb );
+	m_mapGeneralEnchant.swap( mapGeneralEnchant );
+#ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
+	m_mapCostumeEnchant.swap( mapCostumeEnchant );
+#endif
+	m_mapAttributeEnchant.swap( mapAttributeEnchant );
+#ifdef BARUNA_UPGRADE_SMELT_SAFETY
+	m_mapBarunaNPCLevel.swap( mapBarunaNPCLevel );
+	m_mapBarunaWeaponEnchant.swap( mapBarunaWeaponEnchant );
+	m_mapBarunaArmorEnchant.swap( mapBarunaArmorEnchant );
+#endif
+	return true;
 }
 
 

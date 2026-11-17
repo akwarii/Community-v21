@@ -1,0 +1,21 @@
+// Piercing: chance to add a socket, per item kind and socket number (slot 1 = the first socket)
+// kind: SUIT (armor), WEAPON, BARUNA_SUIT (Baruna armor)
+kind,slot,prob_10k
+SUIT,1,8000
+SUIT,2,5000
+SUIT,3,2000
+SUIT,4,500
+WEAPON,1,5000
+WEAPON,2,2500
+WEAPON,3,1250
+WEAPON,4,625
+WEAPON,5,313
+WEAPON,6,156
+WEAPON,7,78
+WEAPON,8,39
+WEAPON,9,20
+WEAPON,10,10
+BARUNA_SUIT,1,8000
+BARUNA_SUIT,2,5000
+BARUNA_SUIT,3,2000
+BARUNA_SUIT,4,500

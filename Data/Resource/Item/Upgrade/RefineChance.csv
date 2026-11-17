@@ -1,0 +1,24 @@
+// Refine (+1 to +10 with a moonstone or a costume gem): chance to reach each level
+// kind: GENERAL (weapons and armor), COSTUME (costume enhancement gem)
+// GENERAL outside Korea: the code multiplies the chance from level 4 on by 0.9 (CItemUpgrade::GetGeneralEnchantProb); COSTUME is not reduced
+kind,level,prob_10k
+GENERAL,1,10000
+GENERAL,2,10000
+GENERAL,3,7000
+GENERAL,4,5000
+GENERAL,5,4000
+GENERAL,6,3000
+GENERAL,7,2000
+GENERAL,8,1000
+GENERAL,9,500
+GENERAL,10,200
+COSTUME,1,10000
+COSTUME,2,10000
+COSTUME,3,7000
+COSTUME,4,5000
+COSTUME,5,4000
+COSTUME,6,3000
+COSTUME,7,2000
+COSTUME,8,1000
+COSTUME,9,500
+COSTUME,10,200

@@ -56,7 +56,7 @@ public:
 	~CItemUpgrade(void);
 	static CItemUpgrade*	GetInstance( void );
 
-	void	LoadScript();
+	bool	Load();		// the Item/Upgrade/ tables (also at run time: /ReloadConstant)
 	void	OnPiercingSize( FLWSUser* pUser, DWORD dwId1, DWORD dwId2, DWORD dwId3 );
 	int		GetSizeProb( FLItemElem* pItemElem );
 	void	OnPiercing( FLWSUser* pUser, DWORD dwItemId, DWORD dwSocketCard );

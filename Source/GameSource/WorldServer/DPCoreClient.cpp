@@ -32,6 +32,7 @@ extern	CGuildWarMng	g_GuildWarMng;
 #include "FLFlyffPieceDailyPayment.h"
 
 #include "../Common/SeasonEffect.h"
+#include "ItemUpgrade.h"
 
 
 #ifndef GETBLOCK
@@ -2436,6 +2437,9 @@ void CDPCoreClient::OnGameRate( CAr & ar, DPID, DPID, OBJID )
 void CDPCoreClient::OnLoadConstant( CAr & /*ar*/, DPID, DPID, OBJID )
 {
 	CProject::LoadConstant( "GameConstants.toml" );
+#ifdef __ENCHANT_BARUNA16
+	CItemUpgrade::GetInstance()->Load();		// the upgrade chances (Item/Upgrade/)
+#endif // __ENCHANT_BARUNA16
 	g_xWSUserManager->AddGameSetting();
 }
 
