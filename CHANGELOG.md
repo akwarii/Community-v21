@@ -16,9 +16,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   times are `[pay]` / `[rate_change]` `day` + `time`.
 - **Breaking:** the secret room is `SecretRoom/SecretRoom.toml` + `SecretRoom/Monsters.csv` (was `Lua/SecretRoom.lua` +
   `Lua/Func/SecretRoomFunc.lua`).
-- **Breaking:** the 1:1 guild combat is `GuildCombat/GuildCombat1to1.toml` (was `Lua/GuildCombat1TO1.lua`); the open times are
+- **Breaking:** the 1:1 guild combat is `Guild/Combat1to1.toml` (was `Lua/GuildCombat1TO1.lua`); the open times are
   `[[open]]` `day` + `time`.
-- **Breaking:** the guild house tender is `GuildHouse/Tender.toml` + `GuildHouse/Houses.csv` + `GuildHouse/Quests.csv` (was
+- **Breaking:** the guild house tender is `Guild/HouseTender.toml` + `Guild/Houses.csv` + `Guild/HouseQuests.csv` (was
   `Lua/GuildHouseTender.lua` + `Lua/Func/GuildHouseFunc.lua`).
 - **Breaking:** the columns of 16 tables are snake_case and name their scale: e.g. `DropItem/ByMonster.csv` `gold_min`, `count_max`,
   `Character/Exp/Character.csv` `stat_points`, `max_exp_gain`, `DropItem/DropRefineChance.csv` `luck0_prob_3b` (3,000,000,000 = 100%),
@@ -64,9 +64,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `ItemData/Upgrade/` (refine groups and levels, piercing, random options and their stat values, combination), each row naming its module.
 
 ### Content
-- The guild house quests (`GuildHouse/Quests.csv`) keep their house type (it was always read as 0; nothing uses it yet).
+- The guild house quests (`Guild/HouseQuests.csv`) keep their house type (it was always read as 0; nothing uses it yet).
 - The 1:1 guild combat win message names the 1 chip a winner gets (`win_chips = 1`; it said 0). Its waits and fight time
-  (`entrance_wait_seconds`, `war_wait_seconds`, `war_seconds`, `war_close_wait_seconds` in `GuildCombat/GuildCombat1to1.toml`)
+  (`entrance_wait_seconds`, `war_wait_seconds`, `war_seconds`, `war_close_wait_seconds` in `Guild/Combat1to1.toml`)
   were never set and are still 0, so every fight ends at once as a draw: set them before using it.
 - The gold drop penalty by level difference (`DropItem/LevelPenalty.csv` `gold_factor`) applies: a reversed comparison
   always used the first row (factor 1), so killing far weaker monsters never reduced the dropped Penya.

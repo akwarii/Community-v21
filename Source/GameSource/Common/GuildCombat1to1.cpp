@@ -772,11 +772,11 @@ int		CGuildCombat1to1Mng::CheckOpenTIme()
 
 #include "defineItem.h"
 #if defined(__WORLDSERVER) || defined(__DBSERVER)
-// Settings of the 1:1 guild combat (world, database): GuildCombat/GuildCombat1to1.toml.
+// Settings of the 1:1 guild combat (world, database): Guild/Combat1to1.toml.
 // A file that does not load is logged and asserts, and the defaults below are used (as with the old script).
 BOOL CGuildCombat1to1Mng::LoadScript()
 {
-	const char szFile[]	= "GuildCombat/GuildCombat1to1.toml";
+	const char szFile[]	= "Guild/Combat1to1.toml";
 
 	FLToml kToml;
 	if( kToml.Load( szFile ) == false )

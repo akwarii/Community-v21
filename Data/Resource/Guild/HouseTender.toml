@@ -1,5 +1,5 @@
-# Guild house tender (world and database server, CGuildHouseMng, __GUILD_HOUSE_MIDDLE). The houses are GuildHouse/Houses.csv,
-# their quests GuildHouse/Quests.csv.
+# Guild house tender (world and database server, CGuildHouseMng, __GUILD_HOUSE_MIDDLE). The houses are Guild/Houses.csv,
+# their quests Guild/HouseQuests.csv.
 #
 # [notice_window] and [tender_window]: the weekly windows (begin and end included, days SUN ... SAT, minute resolution) in which the tender
 #   is announced and in which guilds bid. A window may end on an earlier weekday: it then runs over Saturday into the next week.

@@ -54,7 +54,7 @@ public:
 	BOOL	LoadScript();
 	int		GetSecondsToOpen( time_t tNow ) const;	// seconds until the next opening (the old GetRemainNextTime)
 
-	std::vector<FLWeeklyTime>	m_vecOpenTimes;	// when the combat opens (GuildCombat/GuildCombat1to1.toml [[open]], in list order)
+	std::vector<FLWeeklyTime>	m_vecOpenTimes;	// when the combat opens (Guild/Combat1to1.toml [[open]], in list order)
 	int	m_nMemberLineUpTime;		// durations in milliseconds: the guild masters line up their members
 	int	m_nEntranceWaitTime;		// before the fights start
 	int	m_nWarWaitTime;			// before each fight

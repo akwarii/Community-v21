@@ -471,7 +471,7 @@ public:
 
 	void	CloseTender( DWORD dwGHType );
 
-	// the weekly windows of the tender (GuildHouse/Tender.toml [notice], [tender])
+	// the weekly windows of the tender (Guild/HouseTender.toml [notice], [tender])
 	FLWeeklyTime	m_kNoticeBegin, m_kNoticeEnd;
 	FLWeeklyTime	m_kTenderBegin, m_kTenderEnd;
 

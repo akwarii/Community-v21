@@ -3106,13 +3106,13 @@ namespace
 	}
 }
 
-// The guild house tender (GuildHouse/Tender.toml), the houses (GuildHouse/Houses.csv) and their quests (GuildHouse/Quests.csv).
+// The guild house tender (Guild/HouseTender.toml), the houses (Guild/Houses.csv) and their quests (Guild/HouseQuests.csv).
 // A file that does not load or a bad value stops the server, as the old script did.
 void CGuildHouseMng::LoadScript()
 {
-	const char szTenderFile[]	= "GuildHouse/Tender.toml";
-	const char szHouseFile[]	= "GuildHouse/Houses.csv";
-	const char szQuestFile[]	= "GuildHouse/Quests.csv";
+	const char szTenderFile[]	= "Guild/HouseTender.toml";
+	const char szHouseFile[]	= "Guild/Houses.csv";
+	const char szQuestFile[]	= "Guild/HouseQuests.csv";
 
 	FLToml kToml;
 	FLTable kHouses;

@@ -1,4 +1,4 @@
-// The guild houses that can be bid for (GuildHouse/Tender.toml).
+// The guild houses that can be bid for (Guild/HouseTender.toml).
 // house: the door (MI_) that is the house; notice_npc: its notice board (MI_); type: the guild house world (WI_)
 // area: FLARIS, SAINTMORNING or ELIUN; title: the TID_ text of its name
 house,notice_npc,type,area,title
