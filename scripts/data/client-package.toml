@@ -1,8 +1,9 @@
 # What make-manifest.py puts into the client package (the files the launcher keeps up to date on the players' machines).
 # The package is one folder: Launcher.exe, Neuz.exe and its DLLs next to the game data, which is the working directory
 # of Neuz. Paths are relative to the repository root; "to" is the folder inside the package ("" = the package root).
-# exclude: patterns matched against the path relative to "from" with forward slashes (fnmatch: * also crosses folders);
-# a pattern ending in "/" excludes a whole folder.
+# exclude: patterns matched against the path relative to "from" with forward slashes (fnmatch: * also crosses folders;
+# a pattern without "/" also matches the file name alone); a pattern ending in "/" excludes a folder of that name at any
+# depth, so name a top-level folder with "Folder/*" instead when the name also occurs deeper (Text/<language>/Minigame/).
 
 [[source]]
 from = "Client"
@@ -26,4 +27,71 @@ exclude = [
     "regInfo.dat",
     "resource.txt",         # list of the old packer (data.res), not read by the client
     "*.part",
+
+    # Server-only data: read by the World/Database servers (and WorldDialog.dll) only, never by Neuz. Players do not
+    # need it and it would show them drop rates, upgrade chances and event settings. Found 2026-11-17 by logging every
+    # file each program opened up to a client in the world, then checking that each loader the client did not run is
+    # compiled for the servers only (#ifdef __WORLDSERVER / __DBSERVER or WorldServer/ sources).
+    # A new data file is shipped unless it is listed here: add it when only a server reads it.
+    "GameConstants.toml",
+    "Character/DeathPenalty.csv",
+    "Character/InternetCafeBonus.toml",
+    "Character/MasterPupil.toml",
+    "DropItem/ByMonster.csv",
+    "DropItem/ByMonsterLevel.csv",
+    "DropItem/EventDrops.csv",
+    "DropItem/EventLanguageExclusions.csv",
+    "DropItem/LevelPenalty.csv",
+    "DropItem/PenyaIcons.csv",
+    "Dungeon/*",
+    "Event/DailyEventDrop.toml",
+    "Event/DonationEvent.script",
+    "Event/EventArena.toml",
+    "Event/MadrigalGift/*",
+    "Event/Notices.toml",
+    "Event/QuizEvent.toml",
+    "Event/RandomEventMonsters.toml",
+    "Event/RecurringSpawns.toml",
+    "Event/ScheduledEvents.toml",
+    "Guild/Combat1to1.toml",
+    "Guild/GuildSiege.toml",
+    "Guild/HouseQuests.csv",
+    "Guild/HouseTender.toml",
+    "Guild/Houses.csv",
+    "Item/AccessoryRefineChance.csv",
+    "Item/AngelSummon.toml",
+    "Item/BarunaNpcExp.csv",
+    "Item/BarunaNpcLevels.csv",
+    "Item/Collecting/EnchantChance.csv",
+    "Item/Collecting/Items.csv",
+    "Item/Collecting/PremiumItems.csv",
+    "Item/Costume/GemChance.csv",
+    "Item/Costume/MixChance.csv",
+    "Item/ExtractChance.csv",
+    "Item/FlyffPiece/DailyPayment.toml",
+    "Item/FlyffPiece/Exchange.csv",
+    "Item/GiftBoxes.csv",
+    "Item/ItemPacks.csv",
+    "Item/MergeRandomOptionParts.csv",
+    "Item/MonsterSummonItems.toml",
+    "Item/Ultimate/Settings.toml",
+    "Item/Upgrade/*",
+    "Lord/Election.toml",
+    "Minigame/*.toml",
+    "Mover/AggroSets.toml",
+    "Mover/MonsterSkills.csv",
+    "NPC/NpcDialogScript.txt",
+    "Pet/AddLifeChance.csv",
+    "Pet/LevelUpChance.csv",
+    "Pet/TransformElements.csv",
+    "Pet/TransformItems.csv",
+    "PlayerMarket/Settings.toml",
+    "Quest/propGuildQuest.toml",
+    "Quest/propPartyQuest.toml",
+    "Quest/questDialog.csv",
+    "SecretRoom/*",
+    "Tax/*",
+    "Text/*/dialog.csv",    # the NPC dialog texts (WorldDialog.dll)
+    "World/SchoolEventPositions.csv",
+    "World/SeasonsByMonth.csv",
 ]

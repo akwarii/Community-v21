@@ -146,6 +146,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `ToolSource/Launcher`): it patches from a static HTTP(S) host (SHA-256 manifest, resumable parallel downloads,
   self-update), shows news from a `news.toml`, edits the graphics settings of `neuz.ini` and starts the game.
   `scripts/data/make-manifest.py` builds the package to upload (see `Source/GameSource/Launcher/README.md`).
+  The package leaves out the server-only data (`scripts/data/client-package.toml`: drop and upgrade chances, event, dungeon,
+  tax, guild siege and house settings, NPC dialogs): players never get the files only the World/Database servers read.
 - The lock of the servers and the client (`LibrarySource/thread` `CMclCritSec`/`CMclAutoLock`) is a `std::recursive_mutex` /
   `std::lock_guard` instead of a Win32 `CRITICAL_SECTION` wrapper; same names, still recursive, usable with the std lock types.
 

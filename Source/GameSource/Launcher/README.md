@@ -16,7 +16,8 @@ default (`build.ps1` copies it to `Client/`). It replaces the old `PatchClient_V
    one folder; the player's `neuz.ini`, logs and other local files are left out) to `<folder>/files/`, writes
    `<folder>/manifest.txt` (`<sha256> <size> <path>` per file) and a `launcher.toml` for players that points at
    `--base-url`. Run it again after every build or data change: only changed files are copied. Review the exclude list
-   before publishing: everything not excluded is downloadable by anyone.
+   before publishing: everything not excluded is downloadable by anyone; a new data file that only a server reads must be
+   added to it.
 2. Optional: put a `news.toml` in `<folder>`:
 
    ```toml
