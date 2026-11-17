@@ -389,11 +389,6 @@ void	CObject3D :: Init( void )
 	m_pNormalDecl	= NULL;
 #endif //__YENV
 
-#ifdef __BS_EFFECT_LUA
-	m_dwEffect_EX = 0;
-
-	m_pMteData = NULL;
-#endif
 }
 
 // The vertex buffers are allocated as arrays of several vertex structures (trivially destructible) and stored as void*.
@@ -475,11 +470,6 @@ void	CObject3D :: Destroy( void )
 	SAFE_DELETE_ARRAY( m_pBaseBone );
 	SAFE_DELETE( m_pMotion );
 
-#ifdef __BS_EFFECT_LUA
-	m_dwEffect_EX = 0;
-
-	SAFE_DELETE( m_pMteData );
-#endif
 
 	Init();
 }
@@ -2669,100 +2659,6 @@ void CObject3D::SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFact
 
 	}
 
-#ifdef __BS_EFFECT_LUA
-	if( nEffect & XE_MTE )
-	{
-		if( m_nNoEffect )
-			return;
-
-		//animated texcoord ( alpha map - subtract )
-
-		//check data
-		if( !m_pMteData )
-			return;
-
-		m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
-		m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
-
-		//D3DRS_ALPHATESTENABLE must be turned off to expect the blending effect.
-		m_pd3dDevice->SetRenderState( D3DRS_ALPHATESTENABLE, FALSE );
-		m_pd3dDevice->SetRenderState( D3DRS_ALPHABLENDENABLE, TRUE );
-
-		m_pd3dDevice->SetTexture( 0, m_pMteData->_pTex[0] );
-
-
-		m_pd3dDevice->SetTexture( 1, m_pMteData->_pTex[1] );
-
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLORARG1, D3DTA_TEXTURE );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_ADDSIGNED2X );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLORARG2, D3DTA_CURRENT );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_SUBTRACT );
-
-		// 20sec : 1.0f
-		// The below differs from what is implemented in the tool, because the actual game decides that value by time.
-		// the tool does not need to show multiple instances, so a constant was used instead of time.
-
-		extern DWORD g_timeMTE;	// timer for 20-second refresh
-		float fUV = (float)(g_timeMTE * 0.00005f);
-		m_pMteData->_kUV[0].x = fUV;
-		m_pMteData->_kUV[0].y = fUV;
-
-		if( m_pMteData->_kUV[0].x > 1.0f )
-			m_pMteData->_kUV[0] = D3DXVECTOR3( 0.0f, 0.0f, 0.0f );
-		m_pd3dDevice->SetVertexShaderConstantF( 91, (float*)&m_pMteData->_kUV[0], 1 );		//texture uv ( skinning2.vsh )
-
-
-		if( g_timeMTE < 11000 ) // let it brighten gradually
-		{
-			float v = (float)(g_timeMTE * 0.0001f);
-			m_pMteData->_kUV[1] = D3DXVECTOR3( v, v, v );
-		}
-		else
-		{
-			float v = (float)( ( 22000 - g_timeMTE ) * 0.0001f );
-			m_pMteData->_kUV[1] = D3DXVECTOR3( v, v, v );
-		}
-
-		////light
-		m_pd3dDevice->SetVertexShaderConstantF( 93, (float*)&m_pMteData->_kUV[1], 1 );
-		m_pd3dDevice->SetVertexShaderConstantF( 94, (float*)&m_pMteData->_kUV[1], 1 );
-	}
-	else if( nEffect & XE_MTE_NOSKIN )
-	{
-		if( m_nNoEffect )
-			return;
-
-		m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
-		m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
-
-		//D3DRS_ALPHATESTENABLE must be turned off to expect the blending effect.
-
-		m_pd3dDevice->SetTransform( D3DTS_TEXTURE1, &g_mReflect );
-		extern LPDIRECT3DTEXTURE9 g_pReflectMap;
-		m_pd3dDevice->SetTexture( 1, g_pReflectMap );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2 );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_TEXCOORDINDEX, D3DTSS_TCI_CAMERASPACENORMAL );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLORARG1, D3DTA_TEXTURE );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_ADDSIGNED2X );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLORARG2, D3DTA_CURRENT );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE );
-
-		g_mReflect._41 += 0.004f;
-		g_mReflect._42 += 0.004f;
-
-
-		if( g_mReflect._41 > 1.0f )
-			g_mReflect._41 = 0.0f;
-
-		if( g_mReflect._42 > 1.0f )
-			g_mReflect._42 = 0.0f;
-
-	}
-	else
-
-#endif //__BS_EFFECT_LUA
 
 	// Set Reflection
 	if( (pBlock->m_dwEffect & XE_REFLECT) || (nEffect & XE_REFLECT) )
@@ -2874,29 +2770,6 @@ void CObject3D::ResetState( MATERIAL_BLOCK* pBlock,  int nEffect, DWORD dwBlendF
 		int a = 0;
 	}
 
-#ifdef __BS_EFFECT_LUA
-	if( nEffect & XE_MTE )
-	{
-		if( m_nNoEffect )
-			return;
-
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_TEXCOORDINDEX, 1 );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP, D3DTOP_DISABLE );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
-	}
-
-	if( nEffect & XE_MTE_NOSKIN )
-	{
-		if( m_nNoEffect )
-			return;
-
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_TEXCOORDINDEX, 1 );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP, D3DTOP_DISABLE );
-		m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
-	}
-#endif //__BS_EFFECT_LUA
 
 	m_pd3dDevice->SetTexture( 0, NULL );
 }
@@ -3012,9 +2885,6 @@ void	CObject3D::RenderSkin( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER
 		}
 		// state setup
 		SetState( pBlock, nEffect, dwBlendFactor );
-#ifdef __BS_EFFECT_LUA
-		if( XE_MTE != nEffect)
-#endif //__BS_EFFECT_LUA
 		{
 			LPDIRECT3DTEXTURE9 pCloakTexture = g_ModelGlobal.GetTexture();
 			if( pCloakTexture )		// when there is an externally specified texture.
@@ -3561,10 +3431,6 @@ void	CObject3D::Render( LPDIRECT3DDEVICE9 pd3dDevice, LPDIRECT3DVERTEXBUFFER9 *p
 
 			RenderSkin( pd3dDevice, ppd3d_VB[i], pObj, mWorld, nEffect, dwBlendFactor );
 
-#ifdef __BS_EFFECT_LUA
-			if( m_dwEffect_EX & XE_MTE )
-				RenderSkin( pd3dDevice, ppd3d_VB[i], pObj, mWorld, XE_MTE, dwBlendFactor );
-#endif //__BS_EFFECT_LUA
 
 		} else
 		{

@@ -17,8 +17,6 @@ and comparing the two. A green build or a passing smoke test does not show that 
 
 Text catalog changes: `textdump_run.ps1 -Out ...` sets `FLYFF_TEXT_DUMP` (the loaded string map of World and Neuz); compare the same way.
 
-Lua data scripts: `luacalls.py` reads the top-level calls of a Lua file (`calls(path)` -> `[(name, [args])]`, comments removed)
-for a conversion script. Remember Lua semantics: a bare identifier is nil, a missing argument reads as 0 in the C++ bindings.
 
 `Output\` is git-ignored: keep dumps and smoke baselines there (e.g. `scripts\dev\smoke-servers.ps1 -Out Output\smoke\<name>`),
 not in `%TEMP%`, which gets cleaned.

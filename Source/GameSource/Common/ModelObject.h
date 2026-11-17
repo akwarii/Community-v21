@@ -451,9 +451,6 @@ public:
 	// virtual
 	int LoadModel( LPCTSTR szFileName ) { return LoadElement( szFileName, 0 ); }
 
-#ifdef __BS_EFFECT_LUA
-	BOOL CModelObject::GetPosBone( D3DXVECTOR3* pOut, const char* bonename );
-#endif
 
 	// Device initialization and deletion
 	HRESULT InitDeviceObjects( LPDIRECT3DDEVICE9 pd3dDevice );

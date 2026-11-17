@@ -50,7 +50,7 @@ void CAccountTimeLimitDBCtrl::Handler( LPDB_OVERLAPPED_PLUS pov, ULONG_PTR dwCom
 					if( time < CTime::GetCurrentTime() )
 						nPlayTime = 0;
 
-					if( !prj.m_ScheduledEvents.IsTimeLimit() )		// Set the Vietnam restriction flag in the Lua event script
+					if( !prj.m_ScheduledEvents.IsTimeLimit() )		// the Vietnam play time limit (Event/ScheduledEvents.toml vietnam_play_time_limit)
 						nPlayTime = 0;
 				}
 			}

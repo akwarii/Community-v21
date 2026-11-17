@@ -241,9 +241,6 @@ void CWorld::Render( LPDIRECT3DDEVICE9 pd3dDevice, CD3DFont* pFont )
 		// Render objects
 		RenderObject( pFont );
 
-#ifdef __BS_EFFECT_LUA
-		CSfxModelMng::GetThis()->Render( m_pd3dDevice );
-#endif //__BS_EFFECT_LUA
 	}
 
 

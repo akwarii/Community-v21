@@ -4,7 +4,7 @@ Build everything with `build.ps1` at the repo root (libraries -> servers + clien
 Solutions actually used: `LibrarySource/library80.sln`, `GameSource/all/all80.sln`, `GameSource/WorldDialog/WorldDialog80.sln`.
 
 ## LibrarySource — static/shared libraries
-`common`, `crypto`, `dump`, `logging`, `memory`, `network`, `thread`, `ui`, `lua` (Lua 5.5 from `ThirdParty/Lua/src`, x64 first),
+`common`, `crypto`, `dump`, `logging`, `memory`, `network`, `thread`, `ui`,
 `bugtrap` (wrapper of the prebuilt BugTrap in
 `ThirdParty/BugTrap`, linked but not installed today).
 

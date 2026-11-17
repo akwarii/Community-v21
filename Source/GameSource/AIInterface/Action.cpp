@@ -28,28 +28,11 @@ void CAction::Init( void )
 
 void	CAction::AddStateFlag( DWORD dwFlag )
 {
-#ifdef __BS_EFFECT_LUA
-	//When a state is added, trigger the effect the first time.
-	if( dwFlag & OBJSTAF_COMBAT && !IsStateFlag( OBJSTAF_COMBAT ) )
-	{
-		// If entering combat state for the first time, call per-state effects. Only NPC types for now
-		if( m_pMover->IsNPC( ) )
-			run_lua_sfx( OBJSTAF_COMBAT, m_pMover->GetId(), m_pMover->GetNameO3D() );
-	}
-#endif //__BS_EFFECT_LUA
 	m_dwStateFlag |= dwFlag;
 }
 
 void	CAction::RemoveStateFlag( DWORD dwFlag )
 {
-#ifdef __BS_EFFECT_LUA
-	// When the state is released, release all state effects called from lua.
-	if( dwFlag & OBJSTAF_COMBAT )
-	{
-		//Release combat state effects
-		CSfxModelMng::GetThis()->SubData( m_pMover->GetId(), OBJSTAF_COMBAT );
-	}
-#endif //__BS_EFFECT_LUA
 	m_dwStateFlag &= (~dwFlag);
 }
 

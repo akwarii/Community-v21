@@ -245,10 +245,6 @@ extern	TCHAR	NETWORK_LOG_NAME[128];
 #include "Console.h"
 #endif
 
-#ifdef __BS_EFFECT_LUA
-//#include "BsCommon.h"
-#include "../CommonDefine/FLDeleter.h"
-#endif
 
 #include "GlobalTickManager.h"		//gmpbigsun( 20100713 )
 

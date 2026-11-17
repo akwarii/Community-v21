@@ -240,17 +240,6 @@ public:
 
 	FLOAT	m_fAmbient[3];
 
-#ifdef __BS_EFFECT_LUA
-	DWORD m_dwEffect_EX;	// Render effect extension
-
-	struct MTE_DATA	// Multi Texturing Effect
-	{
-		MTE_DATA() { _pTex[ 0 ] = NULL; _pTex[ 1 ] = NULL; _kUV[0] = D3DXVECTOR3( 0.f, 0.f, 0.f ); _kUV[1] = D3DXVECTOR3( 0.f, 0.f, 0.f ); }
-		LPDIRECT3DTEXTURE9 _pTex[2];
-		D3DXVECTOR3 _kUV[2];
-	};
-	MTE_DATA* m_pMteData;
-#endif //__BS_EFFECT_LUA
 
 private:
 	void	Init( void );

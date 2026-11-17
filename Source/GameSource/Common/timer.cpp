@@ -477,9 +477,6 @@ void CDate::Process()
 ///////////////////////////////////////////////
 DWORD	m_lTime, m_dwOldTime;
 
-#ifdef __BS_EFFECT_LUA
-DWORD g_timeMTE = 0;
-#endif
 
 
 static BOOL	s_bFrameSkip = TRUE;
@@ -511,11 +508,6 @@ static void UpdateTime( void )
 	m_lTime += (dwTime - m_dwOldTime);	// Add the elapsed time
 	if( m_lTime > 1000 )	m_lTime = 1000;
 
-#ifdef __BS_EFFECT_LUA
-	g_timeMTE += ( dwTime - m_dwOldTime );
-	if( g_timeMTE > 20000 )	//Update every 20 seconds
-		g_timeMTE = 0;
-#endif //__BS_EFFECT_LUA
 	m_dwOldTime = dwTime;
 }
 

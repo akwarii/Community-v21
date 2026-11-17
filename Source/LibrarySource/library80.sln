@@ -20,8 +20,6 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "ui", "ui\ui80.vcxproj", "{7
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "bugtrap", "bugtrap\bugtrap80.vcxproj", "{C82BB1A2-CB43-4C22-B2B0-50C177DD9CC2}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "lua", "lua\lua80.vcxproj", "{10EC4C9E-CF5E-4BAE-81DB-BDA9692ED703}"
-EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		ReleaseDll|Win32 = ReleaseDll|Win32
@@ -63,10 +61,6 @@ Global
 		{C82BB1A2-CB43-4C22-B2B0-50C177DD9CC2}.ReleaseDll|Win32.ActiveCfg = ReleaseDll|Win32
 		{C82BB1A2-CB43-4C22-B2B0-50C177DD9CC2}.ReleaseDll|Win32.Build.0 = ReleaseDll|Win32
 		{C82BB1A2-CB43-4C22-B2B0-50C177DD9CC2}.ReleaseDll|x64.ActiveCfg = ReleaseDll|Win32
-		{10EC4C9E-CF5E-4BAE-81DB-BDA9692ED703}.ReleaseDll|Win32.ActiveCfg = ReleaseDll|Win32
-		{10EC4C9E-CF5E-4BAE-81DB-BDA9692ED703}.ReleaseDll|Win32.Build.0 = ReleaseDll|Win32
-		{10EC4C9E-CF5E-4BAE-81DB-BDA9692ED703}.ReleaseDll|x64.ActiveCfg = ReleaseDll|x64
-		{10EC4C9E-CF5E-4BAE-81DB-BDA9692ED703}.ReleaseDll|x64.Build.0 = ReleaseDll|x64
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

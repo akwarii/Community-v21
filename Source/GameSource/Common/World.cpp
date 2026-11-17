@@ -238,9 +238,6 @@ void CWorld::Free()
 
 	m_strCurContName = "";
 
-#ifdef __BS_EFFECT_LUA
-	CSfxModelMng::Free( );
-#endif	//__BS_EFFECT_LUA
 
 #endif	// __WORLDSERVER
 }
@@ -512,18 +509,6 @@ BOOL CWorld::AddObj( CObj* pObj, BOOL bAddItToGlobalId )
 		}
 	}
 
-#ifdef __BS_EFFECT_LUA
-
-	// At creation time, handle creation-related Effect ( NPC only!! )
-	if( OT_MOVER == pObj->GetType() )
-	{
-		CMover* pMover = static_cast< CMover* > ( pObj );
-
-		if( pMover->IsNPC() )
-			run_lua_sfx( OBJSTA_NONE, pMover->GetId(), pMover->GetNameO3D() );
-	}
-
-#endif //__MOVER_STATE_EFFECT
 
 #endif //__CLIENT
 
@@ -930,9 +915,6 @@ void CWorld::Process()
 		}
 	}
 
-#ifdef __BS_EFFECT_LUA
-	CSfxModelMng::GetThis()->Update();
-#endif	//__BS_EFFECT_LUA
 
 }
 #endif	// not __WORLDSERVER

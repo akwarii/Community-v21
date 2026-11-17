@@ -237,7 +237,6 @@
     <ClCompile Include="..\Common\lod.cpp" />
     <ClCompile Include="..\Common\lord.cpp" />
     <ClCompile Include="..\Common\lordskill.cpp" />
-    <ClCompile Include="..\Common\LuaBase.cpp" />
     <ClCompile Include="..\Common\FLTable.cpp" />
     <ClCompile Include="..\Common\FLToml.cpp" />
     <ClCompile Include="..\Common\GuildTable.cpp" />
@@ -608,7 +607,6 @@
     <ClInclude Include="..\Common\Light.h" />
     <ClInclude Include="..\Common\lord.h" />
     <ClInclude Include="..\Common\lordskill.h" />
-    <ClInclude Include="..\Common\LuaBase.h" />
     <ClInclude Include="..\Common\MapComboBoxData.h" />
     <ClInclude Include="..\Common\MapInformationManager.h" />
     <ClInclude Include="..\Common\MapMonsterInformation.h" />

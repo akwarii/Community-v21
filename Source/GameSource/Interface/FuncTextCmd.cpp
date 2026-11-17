@@ -2819,7 +2819,7 @@ BOOL TextCmd_GetMailGold( CScanner & s )
 BOOL TextCmd_GetMailGold( CScanner & /*s*/ )		{	return TRUE; }
 #endif	// __CLIENT
 
-//sun: 9, Event (Lua script applied)
+// /event reload: the database server re-reads Event/ScheduledEvents.toml and Event/Notices.toml and sends the result to the world servers
 BOOL TextCmd_ReloadScheduledEvents( CScanner& s )
 {
 #ifdef __WORLDSERVER
@@ -2827,7 +2827,7 @@ BOOL TextCmd_ReloadScheduledEvents( CScanner& s )
 	s.GetToken();
 	s.Token.MakeLower();
 
-	if( s.Token == "event" )
+	if( s.Token == "reload" )
 	{
 		pUser->AddText( "Scheduled events reload (Event/ScheduledEvents.toml, Event/Notices.toml)..." );
 		FLINFO_LOG( PROGRAM_NAME, _T( "Scheduled events reload... - %s" ), pUser->GetName() );
@@ -2837,7 +2837,7 @@ BOOL TextCmd_ReloadScheduledEvents( CScanner& s )
 	return TRUE;
 }
 
-BOOL TextCmd_LuaEventList( CScanner& s )
+BOOL TextCmd_EventList( CScanner& s )
 {
 #ifdef __WORLDSERVER
 	FLWSUser* pUser	= (FLWSUser*)s.dwValue;
@@ -2846,7 +2846,7 @@ BOOL TextCmd_LuaEventList( CScanner& s )
 	return TRUE;
 }
 
-BOOL TextCmd_LuaEventInfo( CScanner& s )
+BOOL TextCmd_EventInfo( CScanner& s )
 {
 #ifdef __WORLDSERVER
 	FLWSUser* pUser	= (FLWSUser*)s.dwValue;
@@ -5757,8 +5757,8 @@ BEGINE_TEXTCMDFUNC_MAP
 	ON_TEXTCMDFUNC( TextCmd_indirect,              "indirect",           "id",             "간접",           "간접",    TCM_BOTH  , AUTH_GAMEMASTER3   , "Make target speak indirectly" )
 	ON_TEXTCMDFUNC( TextCmd_CreateNPC,             "createnpc",          "cn",             "엔피씨생성",     "엔생",    TCM_SERVER, AUTH_GAMEMASTER3   , "Create NPC" )
 //sun: 9, Event (Lua script applied)
-	ON_TEXTCMDFUNC( TextCmd_LuaEventList,     "EVENTLIST",         "eventlist",          "이벤트목록",     "Event list",    TCM_SERVER,  AUTH_GAMEMASTER3, "" )
-	ON_TEXTCMDFUNC( TextCmd_LuaEventInfo,     "EVENTINFO",         "eventinfo",          "이벤트정보",     "Event info",    TCM_SERVER,  AUTH_GAMEMASTER3, "" )
+	ON_TEXTCMDFUNC( TextCmd_EventList,     "EVENTLIST",         "eventlist",          "이벤트목록",     "Event list",    TCM_SERVER,  AUTH_GAMEMASTER3, "" )
+	ON_TEXTCMDFUNC( TextCmd_EventInfo,     "EVENTINFO",         "eventinfo",          "이벤트정보",     "Event info",    TCM_SERVER,  AUTH_GAMEMASTER3, "" )
 
 	ON_TEXTCMDFUNC( TextCmd_GameSetting,           "gamesetting",        "gs",             "게임설정",       "게설",    TCM_SERVER, AUTH_GAMEMASTER3   , "View game settings" )
 	ON_TEXTCMDFUNC( TextCmd_RemoveNpc,             "rmvnpc",             "rn",             "삭제",           "삭",      TCM_SERVER, AUTH_GAMEMASTER3, "Delete NPC" )
@@ -5783,7 +5783,7 @@ BEGINE_TEXTCMDFUNC_MAP
 	ON_TEXTCMDFUNC( TextCmd_Pet,					"Pet",         "pet",          "펫",     "Pet",    TCM_BOTH,  AUTH_ADMINISTRATOR, "" )
 
 //sun: 9, Event (Lua script applied)
-	ON_TEXTCMDFUNC( TextCmd_ReloadScheduledEvents,					"Lua",         "lua",          "루아",     "Lua",    TCM_SERVER,  AUTH_ADMINISTRATOR, "Reload the scheduled events: /lua event" )
+	ON_TEXTCMDFUNC( TextCmd_ReloadScheduledEvents,					"Event",         "event",          "이벤트",     "Event",    TCM_SERVER,  AUTH_ADMINISTRATOR, "Reload the scheduled events and notices: /event reload" )
 
 //sun: 11, One-on-one guild battle
 	ON_TEXTCMDFUNC( TextCmd_GC1to1Open,				"GC1TO1OPEN",		"gc1to1open",			"일대일대전오픈", "1:1 open",	TCM_BOTH, AUTH_ADMINISTRATOR, "" )

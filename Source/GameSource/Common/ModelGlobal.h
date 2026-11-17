@@ -27,10 +27,6 @@
 #define XE_ITEM_EARTH_AL	(0x00080000)		// For Ultimate
 #define XE_ITEM_GEN_AL		(0x00100000)		// For Ultimate
 
-#ifdef __BS_EFFECT_LUA
-#define XE_MTE				(0x00200000)		// multi texturing effect
-#define XE_MTE_NOSKIN		(0x00400000)
-#endif //__BS_EFFECT_LUA
 
 // Do not use the upper 8 bits.  They will be used for element level. Range 0 ~ 5.
 

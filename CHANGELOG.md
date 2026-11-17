@@ -12,7 +12,7 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - **Breaking:** the scheduled events are `Event/ScheduledEvents.toml` (rates, drops, gifts, spawns, keep-connect rewards;
   shipped without events, an example in its header) and the automatic notices `Event/Notices.toml` (was `Lua/Event.lua` +
   `Lua/Func/EventFunc.lua`, now gone with the `Lua/` folder); the drops use `hour_weights` of `Event/DailyEventDrop.toml`.
-  `/lua event` reloads them. The servers no longer run any Lua script.
+  `/event reload` (was `/lua event`) reloads them.
 - **Breaking:** the item upgrade chances are `Item/Upgrade/PiercingChance.csv`, `RefineChance.csv`, `AttributeRefine.csv` and
   `BarunaRefine.csv` (was `Lua/ItemUpgrade.lua`); `/ReloadConstant` reloads them on the world server.
 - **Breaking:** the party dungeons are `Dungeon/PartyDungeons.toml` + `Dungeon/PartyDungeonMonsters.csv` (was `Lua/PartyDungeon.lua`).
@@ -92,9 +92,10 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ### Build & tooling
 - The scheduled event manager is named after what it does, not after Lua: `Common/ScheduledEventMng.{h,cpp}` (`CScheduledEventMng`,
   was `EventLua.{h,cpp}` / `CEventLua`); the switches are `__SCHEDULED_EVENT_GIFT/CHEEREXP/SPAWN/KEEPCONNECT` (were `__EVENTLUA_*`).
-  The GM command stays `/lua event`.
-- The servers no longer contain Lua: every server script is data now (`Lua/` is gone). Only the client keeps the Lua host, for
-  the optional per-model effect scripts of the `__BS_EFFECT_LUA` switch (`Assets/SFX/Scripts/<model>.lua`; none ship).
+  The GM command is `/event reload` (was `/lua event`).
+- Lua is gone: every script was data and is a TOML/CSV table now (`Lua/` is gone), and the client's per-model effect
+  scripts (`__BS_EFFECT_LUA`, `Assets/SFX/Scripts/<model>.lua`, none ever shipped) are removed with `Common/LuaBase.*`,
+  the `lua` library project and `ThirdParty/Lua`.
 - **Breaking:** the downloaded asset folders (Icon, Item, Model, Music, SFX, Skill, Sound, Theme, Weather, World) live in
   `Data/Resource/Assets/`; everything else in `Data/Resource` is tracked data. Run `migrate-assets.ps1` once on an existing
   download. The music list moved to `Audio/` and names bare file names.

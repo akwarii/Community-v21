@@ -209,9 +209,6 @@ CMover::~CMover()
 #ifdef __CLIENT
 	m_pSfxWing = NULL;
 	m_pSfxBuffPet = NULL;
-#ifdef __BS_EFFECT_LUA
-	CSfxModelMng::GetThis()->SubData( GetId() );
-#endif //__BS_EFFECT_LUA
 
 #endif	// __CLIENT
 }
@@ -11611,57 +11608,6 @@ BOOL CMover::IsCommBank( void )
 	return	( IsSMMode( SM_BANK15 ) || IsSMMode( SM_BANK30 ) || IsSMMode( SM_BANK001 ) );
 }
 
-#ifdef __BS_EFFECT_LUA
-const char* CMover::GetNameO3D( )
-{
-	CObject3D* pObj = ((CModelObject*)m_pModel)->GetObject3D( );
-	if( !pObj )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "pObj == NULL" ) );
-		return NULL;
-	}
-
-	return pObj->m_szFileName;
-}
-
-//Naming rule : the naming rule appended to the end of the mover name for the mover's UV Texture animation.
-static const char* STR_EFF_MOVERALPHATEX_TAIL = "-ef01.tga";
-
-BOOL CMover::SetDataMTE( const char* alphaTex, const char* eff2ndTex )
-{
-	// Called when it is really needed.
-	// Only then is m_pMteData allocated.
-
-	CObject3D* pObj = ((CModelObject*)m_pModel)->GetObject3D( );
-	if( !pObj )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "pObj == NULL" ) );
-		return FALSE;
-	}
-
-	if( NULL == pObj->m_pMteData )
-		pObj->m_pMteData = new CObject3D::MTE_DATA;
-
-	CObject3D::MTE_DATA* pData = pObj->m_pMteData;
-
-	char	szAlphaTexture[MAX_PATH];
-	GetFileTitle( alphaTex, szAlphaTexture, _countof( szAlphaTexture ) );
-	FLStrcat( szAlphaTexture, _countof( szAlphaTexture ), STR_EFF_MOVERALPHATEX_TAIL );
-
-	pData->_pTex[ 0 ] = TexturePool::Get()->GetTexture( DIR_SFXTEX, std::string(szAlphaTexture) );
-	pData->_pTex[ 1 ] = TexturePool::Get()->GetTexture( DIR_SFXTEX, std::string(eff2ndTex) );
-
-	if( NULL == pData->_pTex[ 0 ] || NULL == pData->_pTex[ 1 ] )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Failed loading MTE texture %s or %s" ), szAlphaTexture, eff2ndTex );
-		return FALSE;
-	}
-
-	//ok... now you can use this data
-	return TRUE;
-}
-
-#endif //__BS_EFFECT_LUA
 
 //sun: 12, Lord
 int CMover::GetPerinNum( void )

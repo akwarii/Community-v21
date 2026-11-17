@@ -1114,9 +1114,6 @@
     <ClCompile Include="..\Common\playerdata.cpp">
       <Filter>Source Files\_Common</Filter>
     </ClCompile>
-    <ClCompile Include="..\Common\LuaBase.cpp">
-      <Filter>Source Files\Common\Utility\Lua</Filter>
-    </ClCompile>
     <ClCompile Include="..\Common\Console.cpp">
       <Filter>Source Files\Common\Utility\Console</Filter>
     </ClCompile>
@@ -2183,9 +2180,6 @@
     </ClInclude>
     <ClInclude Include="..\Common\xuzhu.h">
       <Filter>Source Files\_Common</Filter>
-    </ClInclude>
-    <ClInclude Include="..\Common\LuaBase.h">
-      <Filter>Source Files\Common\Utility\Lua</Filter>
     </ClInclude>
     <ClInclude Include="..\Common\BsCommon.h">
       <Filter>Source Files\Common\Utility\Console</Filter>

@@ -1639,10 +1639,6 @@ public:
 	void			WingMotionSetting( const CModelObject* pModel );
 	float			GetRideFrameSpeed( void );
 
-#ifdef __BS_EFFECT_LUA
-	const char*		GetNameO3D( );
-	BOOL			SetDataMTE( const char* fname1, const char* fname2 );
-#endif
 
 	void			SetAngle( FLOAT fAngle );
 

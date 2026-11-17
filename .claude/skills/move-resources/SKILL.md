@@ -13,7 +13,7 @@ description: Move or rename files of Data/Resource and fix every reference (code
 2. **Mapping file**: one `<old path> <new path>` per line, relative to `Data/Resource` (a text catalog table with its `Text/English/` path: its
    `index.csv` row follows).
 3. **Dry run**: `py -3 -I scripts/data/move-data.py <mapping>` lists the files whose references would change: loader strings in `Source/GameSource`,
-   `Data/Resource/{resource.txt,Project.toml,Define/DefineList.csv}`, Lua `dofile`, server ini files, scripts, `CLAUDE.md`, the skills.
+   `Data/Resource/{resource.txt,Project.toml,Define/DefineList.csv}`, server ini files, scripts, `CLAUDE.md`, the skills.
    Every moved file should appear at least once; one that does not is opened by a name built at run time.
 4. **Apply**: same command with `--apply` (byte safe, `git mv` in two steps so case-only renames work). Then fix by hand what it cannot see:
    wildcards in `resource.txt`, names assembled in code (`GetLangFileName` prefixes, `os.path.join(folder, name)` in scripts), comments that name

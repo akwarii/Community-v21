@@ -4369,9 +4369,6 @@ void CSfxUnion::Process( )
 		if( !pModel )
 			return;
 
-#ifdef __BS_EFFECT_LUA
-		pModel->GetPosBone( &kPos, m_strBone.GetString() );
-#endif // __BS_EFFECT_LUA
 	}
 
 	switch( m_ePattern )

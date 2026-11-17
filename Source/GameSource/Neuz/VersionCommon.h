@@ -24,7 +24,6 @@
 #define		__IMPROVE_MAP_SYSTEM			// Improved map system
 #define		__GUILD_HOUSE_MIDDLE			// Guild house medium
 #define		__BS_ADDOBJATTR_INVISIBLE		// Added attribute for CObj Invisible   --> planned for 16th
-#define		__BS_EFFECT_LUA					// Per-object-state effect presentation ( Lua base ) : CLIENT ONLY!!!!! EVER!!! ABSOLUTE!!!
 #define		__BS_ADD_CONTINENT_WEATHER		// Added continent weather ( sunny weather due to global warming, does not change for any other reason )
 #define		__BS_CHANGEABLE_WORLD_SEACLOUD	// Changeable world sea clouds
 #define		__ADDWEAPON_CROSSBOW16			// 16th additional weapon: crossbow

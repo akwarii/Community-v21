@@ -2602,40 +2602,6 @@ void	CModelObject::GetHandPos( D3DXVECTOR3 *vOut, int nParts, const D3DXMATRIX &
 
 }
 
-#ifdef __BS_EFFECT_LUA
-BOOL CModelObject::GetPosBone( D3DXVECTOR3* pOut, const char* bonename )
-{
-	//gmpbigsun : Extract bone coordinates by bone name
-	for( int i =0; i < m_pBone->m_nMaxBone; ++i )
-	{
-		BONE* pUnitBone = m_pBone->GetBone( i );
-		if( !pUnitBone )
-		{
-			FLASSERT( 0 );
-			continue;
-		}
-
-		if( strcmp( bonename, pUnitBone->m_szName ) == 0 )
-		{
-			D3DXMATRIX matTemp;
-			if( pUnitBone->m_pParent )
-				D3DXMatrixMultiply( &matTemp, &pUnitBone->m_mLocalTM, &m_mUpdateBone[ pUnitBone->m_nParentIdx ] );
-			else
-				D3DXMatrixMultiply( &matTemp, &pUnitBone->m_mLocalTM, &m_mUpdateBone[ i ] );
-
-			pOut->x = matTemp._41;
-			pOut->y = matTemp._42;
-			pOut->z = matTemp._43;
-
-			return TRUE;
-		}
-	}
-
-	return FALSE;
-
-}
-
-#endif //__BS_EFFECT_LUA
 
 
 

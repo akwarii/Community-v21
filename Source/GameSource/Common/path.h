@@ -38,7 +38,4 @@ void MakePath( TCHAR* lpszFullPath, size_t cchFullPath, LPCTSTR lpszDirName, LPC
 #define DIR_SFX          _T( "Assets\\Sfx\\"   )
 #define DIR_SFXTEX       _T( "Assets\\Sfx\\Texture\\"   )
 #define DIR_LOGO         _T( "Assets\\Model\\Logo\\"   )
-#ifdef __BS_EFFECT_LUA
-#define DIR_SFXLUA		 _T( "Assets\\Sfx\\Scripts\\" )
-#endif //__BS_EFFECT_LUA
 #endif
