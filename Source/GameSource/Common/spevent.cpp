@@ -42,27 +42,49 @@ BOOL CXMasEvent::IsTimeout( int nHour )
 	return FALSE;
 }
 
-BOOL CXMasEvent::LoadScript()
+CDailyEventDrop* CDailyEventDrop::GetInstance( void )
+{
+	static	CDailyEventDrop	sDailyEventDrop;
+	return	&sDailyEventDrop;
+}
+
+BOOL CDailyEventDrop::Load( const char* szFile )
 {
 	FLToml kToml;
-	if( kToml.Load( "Event/DailyEventDrop.toml" ) == false )
+	if( kToml.Load( szFile ) == false )
 		return FALSE;
-	const int nMax	= kToml.Int( "drops_per_day" );		// drop num a day
-	const std::vector< int > an	= kToml.Ints( "hour_weights" );
+	const int nDropsPerDay	= kToml.Int( "drops_per_day" );		// drop num a day
+	const std::vector< int > vecWeights	= kToml.Ints( "hour_weights" );
 	kToml.ReportUnused();
-	if( kToml.Ok() == false || an.size() != 24 )
+	bool bOk	= kToml.Ok() && vecWeights.size() == HOURS;
+	for( int nWeight : vecWeights )
+		bOk	&= nWeight > 0;
+	if( bOk == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML Event/DailyEventDrop.toml: hour_weights needs 24 values (hours 0 ... 23) ]" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ TOML %s: hour_weights needs 24 values above 0 (hours 0 ... 23) ]" ), szFile );
 		return FALSE;
 	}
+	m_nDropsPerDay		= nDropsPerDay;
+	m_vecHourWeights	= vecWeights;
+	m_bLoaded			= TRUE;
+	return TRUE;
+}
 
+void CDailyEventDrop::Intervals( int nPerDay, DWORD adwInterval[ HOURS ] ) const
+{
 	int nTotal	= 0;
-	for( int i = 0; i < 24; i++ )
-		nTotal	+= an[i];
-	for( int i = 0; i < 24; i++ )
-		m_adwInterval[i]	= (DWORD)( (float)MIN( 60 ) / ( nMax * (float)an[i] / (float)nTotal ) );
+	for( int i = 0; i < HOURS; i++ )
+		nTotal	+= m_vecHourWeights[i];
+	for( int i = 0; i < HOURS; i++ )
+		adwInterval[i]	= (DWORD)( (float)MIN( 60 ) / ( nPerDay * (float)m_vecHourWeights[i] / (float)nTotal ) );
+}
 
-
+BOOL CXMasEvent::LoadScript()
+{
+	CDailyEventDrop* pDrop	= CDailyEventDrop::GetInstance();
+	if( pDrop->Load() == FALSE )
+		return FALSE;
+	pDrop->Intervals( pDrop->DropsPerDay(), m_adwInterval );
 	return TRUE;
 }
 
@@ -95,16 +117,10 @@ CEventItem::CEventItem( DWORD dwItemId, int nMax, int nNum )
 	m_dwTimeout	= GetTickCount();
 	m_lSkip	= 0;
 
-	static const int	s_anHour[24]	=
-		{	505, 409, 324, 280, 220, 203, 202, 212,
-			227, 261, 302, 349, 571, 701, 764, 803,
-			790, 789, 754, 849, 936, 940, 919, 720	};
-	int nTotal	= 0;
-
-	for( int i = 0; i < 24; i++ )
-		nTotal	+= s_anHour[i];
-	for( int i = 0; i < 24; i++ )
-		m_adwInterval[i]	= (DWORD)( (float)MIN( 60 ) / ( nMax * (float)s_anHour[i] / (float)nTotal ) );
+	memset( m_adwInterval, 0, sizeof(m_adwInterval) );
+	CDailyEventDrop* pDrop	= CDailyEventDrop::GetInstance();
+	if( pDrop->IsLoaded() )
+		pDrop->Intervals( nMax, m_adwInterval );		// the hour weights of Event/DailyEventDrop.toml
 }
 
 BOOL CEventItem::IsTimeout( int nHour )
@@ -210,6 +226,11 @@ BOOL CEventGeneric::LoadScript( LPCSTR lpFilename )
 	// Every program reads the title; the database server the times, drop items and factors, the world server the limit level, the attendance prizes and the spawn.
 	// What a program does not read is marked as read, so that only real typos are reported.
 	BOOL bValid	= TRUE;
+#ifdef __DBSERVER
+	// the drop items share their drops over the hours by the hour weights
+	if( CDailyEventDrop::GetInstance()->IsLoaded() == FALSE && CDailyEventDrop::GetInstance()->Load() == FALSE )
+		bValid	= FALSE;
+#endif	// __DBSERVER
 	for( const FLTomlTable& kEvent : kToml.Tables( "event" ) )
 	{
 		if( kEvent.Need( "id" ) == false )

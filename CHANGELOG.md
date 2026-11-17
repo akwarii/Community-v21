@@ -66,6 +66,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   `ItemData/BarunaNpcLevels.csv` + `BarunaNpcExp.csv` and `Mover/MonsterSkills.csv`; the Baruna NPC levels are no longer repeated in `Lua/ItemUpgrade.lua`.
 - **Breaking:** the six `Lua/ItemUpgrade<Module>.lua` scripts (accessory, general, Baruna, costume, system pet, eat pet) are one set of tables in
   `ItemData/Upgrade/` (refine groups and levels, piercing, random options and their stat values, combination), each row naming its module.
+- The item drops of `Event/Events.toml` share their drops over the hours by `hour_weights` of `Event/DailyEventDrop.toml`
+  (was a copy of the same 24 numbers in the code); every hour weight must be above 0.
 
 ### Content
 - Automatic notices (`Lua/Event.lua`, off by default): the maintenance notice "Thu 8:50" never matched the clock text

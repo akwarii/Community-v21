@@ -1,6 +1,31 @@
 #ifndef __SPEVENT_H__
 #define	__SPEVENT_H__
 
+// Event/DailyEventDrop.toml, loaded once per program: drops_per_day of the Christmas style event (CXMasEvent) and
+// hour_weights, the relative share of the drops of each hour 0 ... 23. The hour weights share the drops of CXMasEvent,
+// of the CEventGeneric items (Event/Events.toml) and of the drop_item of the scheduled events (FLScheduledEvents) over the day.
+class CDailyEventDrop
+{
+public:
+	enum { HOURS = 24 };
+
+	static	CDailyEventDrop*	GetInstance( void );
+
+	// (Re)reads the file; logs and keeps the previous values on failure.
+	BOOL	Load( const char* szFile = "Event/DailyEventDrop.toml" );
+	BOOL	IsLoaded() const	{	return m_bLoaded;	}
+	int		DropsPerDay() const	{	return m_nDropsPerDay;	}
+	const std::vector< int >&	HourWeights() const	{	return m_vecHourWeights;	}
+	// adwInterval[ h ]: milliseconds between two drops in the hour h when nPerDay drops a day are shared by the hour weights
+	void	Intervals( int nPerDay, DWORD adwInterval[ HOURS ] ) const;
+
+private:
+	CDailyEventDrop() : m_bLoaded( FALSE ), m_nDropsPerDay( 0 )	{}
+	BOOL	m_bLoaded;
+	int		m_nDropsPerDay;
+	std::vector< int >	m_vecHourWeights;
+};
+
 class CSPEvent
 {
 private:

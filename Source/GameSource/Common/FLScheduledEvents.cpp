@@ -3,6 +3,7 @@
 #include "FLScheduledEvents.h"
 #include "FLToml.h"
 #include "FLWeeklySchedule.h"
+#include "spevent.h"
 
 #include <cmath>
 #include <cstdlib>
@@ -287,20 +288,12 @@ bool FLScheduledEvents::LoadEvents(const char *szFile,
   m_vecEvents.clear();
   m_bVietnamPlayTimeLimit = false;
 
-  FLToml kWeights;
-  if (!kWeights.Load(szHourWeightsFile))
+  // the one loaded copy of the hour weights (CDailyEventDrop, spevent.h)
+  CDailyEventDrop *pDrop = CDailyEventDrop::GetInstance();
+  if (!pDrop->Load(szHourWeightsFile))
     return false;
-  const std::vector<int> vecWeights = kWeights.Ints("hour_weights");
-  bool bOk = kWeights.Ok() && vecWeights.size() == kHours;
-  for (int nWeight : vecWeights)
-    bOk &= nWeight > 0;
-  if (!bOk) {
-    FLERROR_LOG(PROGRAM_NAME,
-                _T("[ TOML %s: hour_weights needs 24 values above 0 (hours ")
-                _T("0 ... 23) ]"),
-                szHourWeightsFile);
-    return false;
-  }
+  const std::vector<int> &vecWeights = pDrop->HourWeights();
+  bool bOk = true;
 
   FLToml kToml;
   if (!kToml.Load(szFile))
