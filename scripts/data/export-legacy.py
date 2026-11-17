@@ -211,26 +211,44 @@ def terrain_script():
     return lines
 
 
-# propMover.txt: the CSV columns in the old order; the old file had six virtual item columns after bKillable that the
-# game never read (dropped in d2682874), and the CSV gained 'flags' at the end (not in the old file).
-MOVER_VIRTUAL_AFTER = 'bKillable'
-MOVER_VIRTUAL = ['dwVirtItem1', 'dwVirtType1', 'dwVirtItem2', 'dwVirtType2', 'dwVirtItem3', 'dwVirtType3']
-MOVER_NEW = ['flags']
+# propMover.txt: the old columns in their order -> the propMover.csv column (None: no column any more, written as "=").
+# The old file had six virtual item columns after bKillable that the game never read (dropped in d2682874); the columns
+# that were empty in every row were dropped from the CSV, and 'comment' (a text id nothing read) became 'note' (a remark,
+# not written here). The CSV's 'flags' (last column) is not in the old file.
+MOVER_LEGACY = [
+    ('id', 'id'), ('name', 'name'), ('dwAI', 'ai'), ('dwStr', 'str'), ('dwSta', 'sta'), ('dwDex', 'dex'), ('dwInt', 'int'),
+    ('dwHR', 'hit_rate'), ('dwER', 'evasion_rate'), ('dwRace', None), ('dwBelligerence', 'belligerence'), ('dwGender', None),
+    ('dwLevel', 'level'), ('dwFlightLevel', 'flight_level'), ('dwSize', None), ('dwClass', 'rank'), ('bIfParts', 'has_parts'),
+    ('nChaotic', 'chaotic'), ('dwUseable', 'usable'), ('dwActionRadius', None), ('dwAtkMin', 'atk_min'), ('dwAtkMax', 'atk_max'),
+    ('dwAtk1', 'attack_item1'), ('dwAtk2', 'attack_item2'), ('dwAtk3', 'attack_item3'), ('dwAtk4', 'attack_item4'), ('fFrame', 'frame'),
+    ('dwOrthograde', 'orthograde'), ('dwThrustRate', None), ('dwChestRate', None), ('dwHeadRate', None), ('dwArmRate', None),
+    ('dwLegRate', None), ('dwAttackSpeed', 'attack_speed'), ('dwReAttackDelay', 'reattack_delay'), ('dwAddHp', 'add_hp'),
+    ('dwAddMp', 'add_mp'), ('dwNaturalArmor', 'natural_armor'), ('nAbrasion', 'abrasion'), ('nHardness', 'hardness'),
+    ('dwAdjAtkDelay', None), ('eElementType', 'element_type'), ('wElementAtk', 'element_atk'), ('dwHideLevel', 'hide_level'),
+    ('fSpeed', 'speed'), ('dwShelter', None), ('dwFlying', 'flying'), ('dwJumpIng', None), ('dwAirJump', None), ('bTaming', None),
+    ('dwResisMgic', 'resist_magic'), ('nResistElecricity', 'resist_electricity'), ('nResistFire', 'resist_fire'),
+    ('nResistWind', 'resist_wind'), ('nResistWater', 'resist_water'), ('nResistEarth', 'resist_earth'), ('dwCash', 'cash'),
+    ('dwSourceMaterial', 'source_material'), ('dwMaterialAmount', 'material_amount'), ('dwCohesion', None),
+    ('dwHoldingTime', 'holding_time'), ('dwCorrectionValue', 'correction_value'), ('nExpValue', 'exp'), ('nFxpValue', 'fxp'),
+    ('nBodyState', 'body_state'), ('dwAddAbility', None), ('bKillable', 'killable'),
+    ('dwVirtItem1', None), ('dwVirtType1', None), ('dwVirtItem2', None), ('dwVirtType2', None), ('dwVirtItem3', None), ('dwVirtType3', None),
+    ('dwSndAtk1', None), ('dwSndAtk2', None), ('dwSndDie1', None), ('dwSndDie2', None), ('dwSndDmg1', 'sound_damage1'),
+    ('dwSndDmg2', 'sound_damage2'), ('dwSndDmg3', None), ('dwSndIdle1', 'sound_idle1'), ('dwSndIdle2', None), ('comment', None),
+    ('dwAreaColor', 'area_color'), ('szMarkFileName', 'mark_file'), ('nMadrigalGiftPoint', 'madrigal_gift_point'),
+]
+MOVER_NEW = ['flags', 'note']
 
 
 def prop_mover():
     header, rows = read_csv('Mover/propMover.csv')
-    cols = []
-    for c in header:
-        if c in MOVER_NEW:
-            continue
-        cols.append(c)
-        if c == MOVER_VIRTUAL_AFTER:
-            cols.extend(MOVER_VIRTUAL)
+    known = {n for _, n in MOVER_LEGACY if n} | set(MOVER_NEW)
+    unknown = [c for c in header if c not in known]
+    if unknown:
+        sys.exit('propMover.csv columns export-legacy.py does not map: %s' % unknown)
     lines = ['// propMover (written by scripts/data/export-legacy.py from Mover/propMover.csv; "=" = not set)',
-             '//' + '\t'.join(cols)]
+             '//' + '\t'.join(old for old, _ in MOVER_LEGACY)]
     for r in rows:
-        lines.append('\t'.join(cell(r.get(c, '')) for c in cols))
+        lines.append('\t'.join(cell(r.get(new, '')) if new else EMPTY for _, new in MOVER_LEGACY))
     return lines
 
 
@@ -414,8 +432,9 @@ What is approximate / one way
   control), which the GUIEditor reads only when built with __VER >= 19 (ATools Common/Common.h defines __VER 15). Build
   the GUIEditor with __VER 19 or newer to edit these windows.
 - The define headers are copies: edit the ones in Data/Resource/Define, then export again.
-- propMover.txt: the six virtual item columns (dwVirtItem1..3, dwVirtType1..3) the game dropped are written as "=";
-  the CSV's flags column is left out (the old file had none). ATools reads id, name, AI, belligerence and the fly flag.
+- propMover.txt: the old columns in the old order and with the old names; the columns the game dropped (the six virtual
+  item columns, those empty in every row, the comment text id) are written as "="; the CSV's flags and note columns are
+  left out (the old file had none). ATools reads id, name, AI, belligerence and the fly flag.
 - propItem.txt: every item of Spec_Item.csv, also those whose version is above the game version. ATools reads
   version, id, name and the equip part.
 - character.inc: one file for the NPCs of the three old character*.inc files. Menus with a teleport target and other

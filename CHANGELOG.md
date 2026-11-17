@@ -9,6 +9,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- **Breaking:** `Mover/propMover.csv` has snake_case columns (`ai`, `hit_rate`, `evasion_rate`, `rank`, `attack_item1`, `add_hp`,
+  `exp`, `mark_file` ...); the 22 columns empty in every row (`dwRace`, `dwSize`, `dwThrustRate`, `dwSndAtk1` ...) are gone and
+  `comment` (a text id nothing read) is `note`, a plain remark. `export-legacy.py` still writes the old column order for ATools.
 - **Breaking:** the scheduled events are `Event/ScheduledEvents.toml` (rates, drops, gifts, spawns, keep-connect rewards;
   shipped without events, an example in its header) and the automatic notices `Event/Notices.toml` (was `Lua/Event.lua` +
   `Lua/Func/EventFunc.lua`, now gone with the `Lua/` folder); the drops use `hour_weights` of `Event/DailyEventDrop.toml`.

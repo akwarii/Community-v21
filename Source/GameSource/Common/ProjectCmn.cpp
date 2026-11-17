@@ -77,28 +77,18 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 {
 	FLTable kTable;
 	if( kTable.Load( lpszFileName, {
-		{ "id", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "name", FLColumn::STRING },
-		{ "dwAI", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwStr", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSta", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwDex", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwInt", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwHR", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwER", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwRace", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwBelligerence", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwGender", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwLevel", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwFlightLevel", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwSize", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwClass", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bIfParts", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nChaotic", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwUseable", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwActionRadius", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAtkMin", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAtkMax", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwAtk1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAtk2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAtk3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAtk4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "fFrame", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "dwOrthograde", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwThrustRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwChestRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwHeadRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwArmRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwLegRate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAttackSpeed", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwReAttackDelay", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAddHp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAddMp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwNaturalArmor", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "nAbrasion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nHardness", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAdjAtkDelay", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "eElementType", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "wElementAtk", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwHideLevel", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "fSpeed", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "dwShelter", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwFlying", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwJumpIng", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAirJump", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "bTaming", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwResisMgic", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nResistElecricity", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nResistFire", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nResistWind", FLColumn::FLOAT, FLColumn::NOT_REQUIRED },
-		{ "nResistWater", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "nResistEarth", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "dwCash", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSourceMaterial", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwMaterialAmount", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwCohesion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwHoldingTime", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwCorrectionValue", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "nExpValue", FLColumn::INT64, FLColumn::NOT_REQUIRED }, { "nFxpValue", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "nBodyState", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwAddAbility", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "bKillable", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwSndAtk1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwSndAtk2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDie1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDie2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDmg1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "dwSndDmg2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndDmg3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndIdle1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dwSndIdle2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
-		{ "comment", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "dwAreaColor", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "szMarkFileName", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "nMadrigalGiftPoint", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "id", FLColumn::SYMBOL, FLColumn::REQUIRED }, { "name", FLColumn::STRING }, { "note", FLColumn::STRING, FLColumn::NOT_REQUIRED },
+		{ "ai", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "str", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "sta", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "dex", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "int", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "hit_rate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "evasion_rate", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "belligerence", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "level", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "flight_level", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "rank", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "has_parts", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "chaotic", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "usable", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "atk_min", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "atk_max", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item3", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_item4", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "frame", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "orthograde", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "attack_speed", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "reattack_delay", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "add_hp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "add_mp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "natural_armor", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "abrasion", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "hardness", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "element_type", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "element_atk", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "hide_level", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "speed", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "flying", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "resist_magic", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "resist_electricity", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "resist_fire", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "resist_wind", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "resist_water", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "resist_earth", FLColumn::FLOAT, FLColumn::NOT_REQUIRED },
+		{ "cash", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "source_material", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "material_amount", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "holding_time", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "correction_value", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "exp", FLColumn::INT64, FLColumn::NOT_REQUIRED }, { "fxp", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "body_state", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "killable", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "sound_damage1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
+		{ "sound_damage2", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "sound_idle1", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "area_color", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED }, { "mark_file", FLColumn::STRING, FLColumn::NOT_REQUIRED }, { "madrigal_gift_point", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED },
 		{ "flags", FLColumn::SYMBOLS, FLColumn::NOT_REQUIRED, "MPF_" } } ) == false )
 	{
 #ifdef __CLIENT
@@ -145,111 +135,112 @@ BOOL CProject::LoadPropMover( LPCTSTR lpszFileName )
 		m_mapMVI.insert( std::map<std::string, DWORD>::value_type( pProperty->szName, pProperty->dwID ) );
 #endif	// __DBSERVER
 
-		pProperty->dwAI					= kRow.Symbol( "dwAI", NULL_ID );
-		pProperty->dwStr				= kRow.Symbol( "dwStr", NULL_ID );
-		pProperty->dwSta				= kRow.Symbol( "dwSta", NULL_ID );
-		pProperty->dwDex				= kRow.Symbol( "dwDex", NULL_ID );
-		pProperty->dwInt				= kRow.Symbol( "dwInt", NULL_ID );
-		pProperty->dwHR					= kRow.Symbol( "dwHR", NULL_ID );
-		pProperty->dwER					= kRow.Symbol( "dwER", NULL_ID );
-		pProperty->dwRace				= kRow.Symbol( "dwRace", NULL_ID );
-		pProperty->dwBelligerence		= kRow.Symbol( "dwBelligerence", NULL_ID );
-		pProperty->dwGender				= kRow.Symbol( "dwGender", NULL_ID );
-		pProperty->dwLevel				= kRow.Symbol( "dwLevel", NULL_ID );
-		pProperty->dwFlightLevel		= kRow.Symbol( "dwFlightLevel", NULL_ID );
-		pProperty->dwSize				= kRow.Symbol( "dwSize", NULL_ID );
-		pProperty->dwClass				= kRow.Symbol( "dwClass", NULL_ID );
-		pProperty->bIfParts				= kRow.Symbol( "bIfParts", NULL_ID );
+		// the members set to NULL_ID below lost their column (empty in every row): they keep the old "not set" value
+		pProperty->dwAI					= kRow.Symbol( "ai", NULL_ID );
+		pProperty->dwStr				= kRow.Symbol( "str", NULL_ID );
+		pProperty->dwSta				= kRow.Symbol( "sta", NULL_ID );
+		pProperty->dwDex				= kRow.Symbol( "dex", NULL_ID );
+		pProperty->dwInt				= kRow.Symbol( "int", NULL_ID );
+		pProperty->dwHR					= kRow.Symbol( "hit_rate", NULL_ID );
+		pProperty->dwER					= kRow.Symbol( "evasion_rate", NULL_ID );
+		pProperty->dwRace				= NULL_ID;
+		pProperty->dwBelligerence		= kRow.Symbol( "belligerence", NULL_ID );
+		pProperty->dwGender				= NULL_ID;
+		pProperty->dwLevel				= kRow.Symbol( "level", NULL_ID );
+		pProperty->dwFlightLevel		= kRow.Symbol( "flight_level", NULL_ID );
+		pProperty->dwSize				= NULL_ID;
+		pProperty->dwClass				= kRow.Symbol( "rank", NULL_ID );
+		pProperty->bIfParts				= kRow.Symbol( "has_parts", NULL_ID );
 
 		if( pProperty->bIfParts == NULL_ID )
 			FLERROR_LOG( PROGRAM_NAME, _T( "-1 must not be put in bIfParts. %s Columns may be shifted or the working folder may be wrong" ), pProperty->szName );
 
-		pProperty->nChaotic				= kRow.Symbol( "nChaotic", NULL_ID );
+		pProperty->nChaotic				= kRow.Symbol( "chaotic", NULL_ID );
 #ifdef __S1108_BACK_END_SYSTEM
-		pProperty->dwUseable			= kRow.Symbol( "dwUseable", NULL_ID );
+		pProperty->dwUseable			= kRow.Symbol( "usable", NULL_ID );
 #else // __S1108_BACK_END_SYSTEM
 		pProperty->dwDefExtent			= kRow.Symbol( "dwDefExtent", NULL_ID );
 #endif // __S1108_BACK_END_SYSTEM
-		pProperty->dwActionRadius		= kRow.Symbol( "dwActionRadius", NULL_ID );
-		pProperty->dwAtkMin				= kRow.Symbol( "dwAtkMin", NULL_ID );
-		pProperty->dwAtkMax				= kRow.Symbol( "dwAtkMax", NULL_ID );
-		pProperty->dwAtk1				= kRow.Symbol( "dwAtk1", NULL_ID );
-		pProperty->dwAtk2				= kRow.Symbol( "dwAtk2", NULL_ID );
-		pProperty->dwAtk3				= kRow.Symbol( "dwAtk3", NULL_ID );
-		pProperty->dwAtk4				= kRow.Symbol( "dwAtk4", NULL_ID );
+		pProperty->dwActionRadius		= NULL_ID;
+		pProperty->dwAtkMin				= kRow.Symbol( "atk_min", NULL_ID );
+		pProperty->dwAtkMax				= kRow.Symbol( "atk_max", NULL_ID );
+		pProperty->dwAtk1				= kRow.Symbol( "attack_item1", NULL_ID );
+		pProperty->dwAtk2				= kRow.Symbol( "attack_item2", NULL_ID );
+		pProperty->dwAtk3				= kRow.Symbol( "attack_item3", NULL_ID );
+		pProperty->dwAtk4				= kRow.Symbol( "attack_item4", NULL_ID );
 //sun: 9,	//__AI_0509
-		pProperty->fFrame	= kRow.Float( "fFrame", -1.0f );	// If -1, no weight effect. Default value is 1.0
+		pProperty->fFrame	= kRow.Float( "frame", -1.0f );	// If -1, no weight effect. Default value is 1.0
 		if( abs( -1.0F  - pProperty->fFrame ) < 0.000001F )
 			pProperty->fFrame	= 1.0F;
-		pProperty->dwOrthograde	= kRow.Symbol( "dwOrthograde", NULL_ID );
-		pProperty->dwThrustRate			= kRow.Symbol( "dwThrustRate", NULL_ID );
+		pProperty->dwOrthograde	= kRow.Symbol( "orthograde", NULL_ID );
+		pProperty->dwThrustRate			= NULL_ID;
 
-		pProperty->dwChestRate			= kRow.Symbol( "dwChestRate", NULL_ID );
-		pProperty->dwHeadRate			= kRow.Symbol( "dwHeadRate", NULL_ID );
-		pProperty->dwArmRate			= kRow.Symbol( "dwArmRate", NULL_ID );
-		pProperty->dwLegRate			= kRow.Symbol( "dwLegRate", NULL_ID );
+		pProperty->dwChestRate			= NULL_ID;
+		pProperty->dwHeadRate			= NULL_ID;
+		pProperty->dwArmRate			= NULL_ID;
+		pProperty->dwLegRate			= NULL_ID;
 
-		pProperty->dwAttackSpeed		= kRow.Symbol( "dwAttackSpeed", NULL_ID );
-		pProperty->dwReAttackDelay		= kRow.Symbol( "dwReAttackDelay", NULL_ID );
-		pProperty->dwAddHp				= kRow.Symbol( "dwAddHp", NULL_ID );
-		pProperty->dwAddMp				= kRow.Symbol( "dwAddMp", NULL_ID );
-		pProperty->dwNaturalArmor		= kRow.Symbol( "dwNaturalArmor", NULL_ID );
-		pProperty->nAbrasion			= kRow.Symbol( "nAbrasion", NULL_ID );
-		pProperty->nHardness			= kRow.Symbol( "nHardness", NULL_ID );
-		pProperty->dwAdjAtkDelay		= kRow.Symbol( "dwAdjAtkDelay", NULL_ID );
+		pProperty->dwAttackSpeed		= kRow.Symbol( "attack_speed", NULL_ID );
+		pProperty->dwReAttackDelay		= kRow.Symbol( "reattack_delay", NULL_ID );
+		pProperty->dwAddHp				= kRow.Symbol( "add_hp", NULL_ID );
+		pProperty->dwAddMp				= kRow.Symbol( "add_mp", NULL_ID );
+		pProperty->dwNaturalArmor		= kRow.Symbol( "natural_armor", NULL_ID );
+		pProperty->nAbrasion			= kRow.Symbol( "abrasion", NULL_ID );
+		pProperty->nHardness			= kRow.Symbol( "hardness", NULL_ID );
+		pProperty->dwAdjAtkDelay		= NULL_ID;
 
-		pProperty->eElementType			= static_cast<SAI79::ePropType>(kRow.Symbol( "eElementType", NULL_ID ));	// Integer type and enum type differ, so type conversion is allowed.
-		pProperty->wElementAtk			= static_cast<short>(kRow.Symbol( "wElementAtk", NULL_ID ));				// Integer type and short type differ, so type conversion is allowed.
+		pProperty->eElementType			= static_cast<SAI79::ePropType>(kRow.Symbol( "element_type", NULL_ID ));	// Integer type and enum type differ, so type conversion is allowed.
+		pProperty->wElementAtk			= static_cast<short>(kRow.Symbol( "element_atk", NULL_ID ));				// Integer type and short type differ, so type conversion is allowed.
 
-		pProperty->dwHideLevel			= kRow.Symbol( "dwHideLevel", NULL_ID );
-		pProperty->fSpeed				= kRow.Float( "fSpeed", -1.0f );
+		pProperty->dwHideLevel			= kRow.Symbol( "hide_level", NULL_ID );
+		pProperty->fSpeed				= kRow.Float( "speed", -1.0f );
 		if ( pProperty->dwID == OBJECT_INDEX( 12, MI_FEMALE ) || pProperty->dwID == OBJECT_INDEX( 11, MI_MALE ) )
 			pProperty->fSpeed = 0.1f;
-		pProperty->dwShelter			= kRow.Symbol( "dwShelter", NULL_ID );
-		pProperty->dwFlying				= kRow.Symbol( "dwFlying", NULL_ID );
-		pProperty->dwJumpIng			= kRow.Symbol( "dwJumpIng", NULL_ID );
-		pProperty->dwAirJump			= kRow.Symbol( "dwAirJump", NULL_ID );
-		pProperty->bTaming				= kRow.Symbol( "bTaming", NULL_ID );
-		pProperty->dwResisMgic			= kRow.Symbol( "dwResisMgic", NULL_ID );
+		pProperty->dwShelter			= NULL_ID;
+		pProperty->dwFlying				= kRow.Symbol( "flying", NULL_ID );
+		pProperty->dwJumpIng			= NULL_ID;
+		pProperty->dwAirJump			= NULL_ID;
+		pProperty->bTaming				= NULL_ID;
+		pProperty->dwResisMgic			= kRow.Symbol( "resist_magic", NULL_ID );
 
-		pProperty->nResistElecricity	= (int)(kRow.Float( "nResistElecricity", -1.0f ) * 100.0f);
-		pProperty->nResistFire			= (int)(kRow.Float( "nResistFire", -1.0f ) * 100.0f);
-		pProperty->nResistWind			= (int)(kRow.Float( "nResistWind", -1.0f ) * 100.0f);
-		pProperty->nResistWater			= (int)(kRow.Float( "nResistWater", -1.0f ) * 100.0f);
-		pProperty->nResistEarth			= (int)(kRow.Float( "nResistEarth", -1.0f ) * 100.0f);
+		pProperty->nResistElecricity	= (int)(kRow.Float( "resist_electricity", -1.0f ) * 100.0f);
+		pProperty->nResistFire			= (int)(kRow.Float( "resist_fire", -1.0f ) * 100.0f);
+		pProperty->nResistWind			= (int)(kRow.Float( "resist_wind", -1.0f ) * 100.0f);
+		pProperty->nResistWater			= (int)(kRow.Float( "resist_water", -1.0f ) * 100.0f);
+		pProperty->nResistEarth			= (int)(kRow.Float( "resist_earth", -1.0f ) * 100.0f);
 
-		pProperty->dwCash				= kRow.Symbol( "dwCash", NULL_ID );
-		pProperty->dwSourceMaterial		= kRow.Symbol( "dwSourceMaterial", NULL_ID );
-		pProperty->dwMaterialAmount		= kRow.Symbol( "dwMaterialAmount", NULL_ID );
-		pProperty->dwCohesion			= kRow.Symbol( "dwCohesion", NULL_ID );
-		pProperty->dwHoldingTime		= kRow.Symbol( "dwHoldingTime", NULL_ID );
-		pProperty->dwCorrectionValue	= kRow.Symbol( "dwCorrectionValue", NULL_ID );
-		pProperty->nExpValue			= kRow.Int64( "nExpValue", NULL_ID );
-		pProperty->nFxpValue			= kRow.Symbol( "nFxpValue", NULL_ID );
-		pProperty->nBodyState			= kRow.Symbol( "nBodyState", NULL_ID );
-		pProperty->dwAddAbility			= kRow.Symbol( "dwAddAbility", NULL_ID );
-		pProperty->bKillable			= kRow.Symbol( "bKillable", NULL_ID );
-
-
-		pProperty->dwSndAtk1			= kRow.Symbol( "dwSndAtk1", NULL_ID );
-		pProperty->dwSndAtk2 			= kRow.Symbol( "dwSndAtk2", NULL_ID );
-
-		pProperty->dwSndDie1 			= kRow.Symbol( "dwSndDie1", NULL_ID );
-		pProperty->dwSndDie2 			= kRow.Symbol( "dwSndDie2", NULL_ID );
-
-		pProperty->dwSndDmg1 			= kRow.Symbol( "dwSndDmg1", NULL_ID );
-		pProperty->dwSndDmg2 			= kRow.Symbol( "dwSndDmg2", NULL_ID );
-		pProperty->dwSndDmg3 			= kRow.Symbol( "dwSndDmg3", NULL_ID );
-
-		pProperty->dwSndIdle1 			= kRow.Symbol( "dwSndIdle1", NULL_ID );
-		pProperty->dwSndIdle2 			= kRow.Symbol( "dwSndIdle2", NULL_ID );
-
-		pProperty->dwAreaColor			= kRow.Symbol( "dwAreaColor", NULL_ID );
+		pProperty->dwCash				= kRow.Symbol( "cash", NULL_ID );
+		pProperty->dwSourceMaterial		= kRow.Symbol( "source_material", NULL_ID );
+		pProperty->dwMaterialAmount		= kRow.Symbol( "material_amount", NULL_ID );
+		pProperty->dwCohesion			= NULL_ID;
+		pProperty->dwHoldingTime		= kRow.Symbol( "holding_time", NULL_ID );
+		pProperty->dwCorrectionValue	= kRow.Symbol( "correction_value", NULL_ID );
+		pProperty->nExpValue			= kRow.Int64( "exp", NULL_ID );
+		pProperty->nFxpValue			= kRow.Symbol( "fxp", NULL_ID );
+		pProperty->nBodyState			= kRow.Symbol( "body_state", NULL_ID );
+		pProperty->dwAddAbility			= NULL_ID;
+		pProperty->bKillable			= kRow.Symbol( "killable", NULL_ID );
 
 
-		FLStrcpy( pProperty->szMarkFileName, _countof( pProperty->szMarkFileName ), kRow.String( "szMarkFileName", "=" ).c_str() );
+		pProperty->dwSndAtk1			= NULL_ID;
+		pProperty->dwSndAtk2 			= NULL_ID;
 
-		pProperty->nMadrigalGiftPoint	= kRow.Symbol( "nMadrigalGiftPoint", NULL_ID );
+		pProperty->dwSndDie1 			= NULL_ID;
+		pProperty->dwSndDie2 			= NULL_ID;
+
+		pProperty->dwSndDmg1 			= kRow.Symbol( "sound_damage1", NULL_ID );
+		pProperty->dwSndDmg2 			= kRow.Symbol( "sound_damage2", NULL_ID );
+		pProperty->dwSndDmg3 			= NULL_ID;
+
+		pProperty->dwSndIdle1 			= kRow.Symbol( "sound_idle1", NULL_ID );
+		pProperty->dwSndIdle2 			= NULL_ID;
+
+		pProperty->dwAreaColor			= kRow.Symbol( "area_color", NULL_ID );
+
+
+		FLStrcpy( pProperty->szMarkFileName, _countof( pProperty->szMarkFileName ), kRow.String( "mark_file", "=" ).c_str() );
+
+		pProperty->nMadrigalGiftPoint	= kRow.Symbol( "madrigal_gift_point", NULL_ID );
 
 		pProperty->dwFlags	= 0;
 		for( int nFlag : kRow.Symbols( "flags" ) )

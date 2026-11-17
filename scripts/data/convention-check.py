@@ -21,7 +21,7 @@ import sys
 repo = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 res = os.path.join(repo, 'Data', 'Resource')
 
-LEGACY_HEADERS = {'Item/Spec_Item.csv', 'Mover/propMover.csv', 'Skill/propSkill.csv', 'Skill/propSkillAdd.csv', 'Skill/propTroupeSkill.csv'}
+LEGACY_HEADERS = {'Item/Spec_Item.csv', 'Skill/propSkill.csv', 'Skill/propSkillAdd.csv', 'Skill/propTroupeSkill.csv'}
 SNAKE = re.compile(r'^[a-z0-9]+(_[a-z0-9]+)*$')
 SCALE = re.compile(r'(^|_)prob_(100|1k|10k|1m|1b|3b)$')
 PROBLIKE = re.compile(r'(^|_)(prob|probability|chance)(_|$)')
