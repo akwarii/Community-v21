@@ -95,14 +95,14 @@ readable; a 64-bit time needs a one-time DB conversion.
 2. **Platform-neutral fixes on the 32-bit build** (bulk of the work): `CAr` fixed-width (option A), `size_t`/`time_t` on the wire, ODBC
    `SQLLEN`, IOCP key types, `*LongPtr`, pointer casts, `__debugbreak`, printf formats. All of these compile and run on Win32 and must not
    change today's behaviour: prove the wire bytes with a packet dump before/after (same method as the data parity dumps).
-3. **Dependencies:** done by the ThirdParty cleanup (D3DX x64, Lua x64, miniaudio, dead libs) except the Bugslayer handler: replace it with
+3. **Dependencies:** done by the ThirdParty cleanup (D3DX x64, miniaudio, dead libs; Lua was removed) except the Bugslayer handler: replace it with
    BugTrap or `MiniDumpWriteDump`, first on Win32.
 4. **Add the x64 platform** to the `.vcxproj` and the solutions (the library projects already list x64 configurations, except
    `bugtrap80.vcxproj`; the 9 game projects do not), `build.ps1 -Platform x64`, output to `Bins/*/x64/`, smoke scripts and `setup-server.ps1` paths parameterized.
 5. **Servers on x64** one at a time (World last), mixed with 32-bit peers thanks to step 2; then the client.
 6. **Drop Win32 (user decision 2026-11-15: no legacy 32-bit build once the port is finished).** Win32 is only kept as long as steps 2-5
    need it (to prove the wire bytes and to mix 32/64-bit peers). Once every server and the client run on x64:
-   - Remove the Win32 configurations from all `.vcxproj`/`.sln`, including the new `lua80.vcxproj` and the launcher.
+   - Remove the Win32 configurations from all `.vcxproj`/`.sln`, including the launcher.
    - Remove the x86 libraries (BugTrap x86, `ThirdParty/d3dx9/x86`) and the `Win32` paths in `build.ps1`, the smoke and client scripts and the skills.
    - Switch `GenCompileCommands.py` to x64 only.
    - Add a CHANGELOG **Breaking:** line.
@@ -129,7 +129,7 @@ per-step smoke test and a packet byte dump are what keep it safe. Not verifiable
 
 | Session / work | Effect |
 |---|---|
-| **ToolSource, LibrarySource, ThirdParty cleanup** | Agreed (see the update in 2.1). Its phases 1-4 (dead libs, D3DX package with x64, Lua 5.5 with x64, miniaudio) do most of step 3. Its phase 5 (a new launcher/patcher) and phase 6 (`thread/` -> `std::mutex`) are built Win32 + x64 from the start. Lua 5.5 may change how the remaining scripts behave; that session checks it, not a 64-bit issue. |
+| **ToolSource, LibrarySource, ThirdParty cleanup** | Agreed (see the update in 2.1). Its phases 1-4 (dead libs, D3DX package with x64, miniaudio; Lua later removed entirely) do most of step 3. Its phase 5 (a new launcher/patcher) and phase 6 (`thread/` -> `std::mutex`) are built Win32 + x64 from the start. |
 | **Data directory audit / data rework** (FLTable/FLToml/catalog) | Little overlap: the loaders are new, modern C++. Only point: keep new code free of `size_t`→`int` truncation and of `sizeof`-based binary dumps. New wire messages must use fixed widths (add the rule to `CLAUDE.md` once step 2 lands). |
 | **ATools migration** | ATools is a separate tool chain; it reads the data files, not the game binaries. No effect, except that it may itself be 32-bit only (check its project before planning a shared library). |
 | **Game client login simplification** | Touches the same packet code (`DPClient`, login/certifier packets) that step 2 rewrites for fixed widths: sequence them, not in parallel. |
