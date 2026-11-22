@@ -40,7 +40,7 @@ for f in glob.glob(os.path.join(eng, '**', '*.csv'), recursive=True):
     for r in csv.reader(open(f, encoding='utf-8-sig')):
         if len(r) > 1 and r[0] not in ('key', 'file'):
             catalog[r[0]] = r[1]
-spec = rows(os.path.join(res, 'ItemData', 'Spec_Item.csv'))
+spec = rows(os.path.join(res, 'Item', 'Spec_Item.csv'))
 hdr = spec[0]
 iid, iname = hdr.index('id'), hdr.index('name')
 item_name = {r[iid]: catalog.get(r[iname], '') for r in spec[1:] if len(r) > iname}
@@ -66,7 +66,7 @@ def pay_text(pay):
     return 'one of ' + ' / '.join('%s %s' % (format(e.get('count', 1), ','), name(e['item'])) for e in pay)
 
 
-menus = tomllib.load(open(os.path.join(res, 'ItemData', 'NpcExchanges.toml'), 'rb'))['menu']
+menus = tomllib.load(open(os.path.join(res, 'Item', 'NpcExchanges.toml'), 'rb'))['menu']
 out = {}
 
 
