@@ -50,7 +50,7 @@ public:
 		{
 			CMclAutoLock Lock( m_AccessLock );
 			if( IsEmpty() )
-				FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "the id stack is empty" ) );
 			FLASSERT( !IsEmpty() );
 			return Pop();
 		}

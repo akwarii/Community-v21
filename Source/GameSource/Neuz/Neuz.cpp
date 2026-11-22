@@ -363,14 +363,14 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 	}
 #endif //__YENV
 
-	FLERROR_LOG( PROGRAM_NAME, _T( "RestoreDeviceObjects BEGIN" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "RestoreDeviceObjects BEGIN" ) );
 
 
 	if( ( m_dwCreateFlags & D3DCREATE_SOFTWARE_VERTEXPROCESSING ) || ( m_dwCreateFlags & D3DCREATE_MIXED_VERTEXPROCESSING ) ||
 		m_d3dCaps.VertexShaderVersion >= D3DVS_VERSION(1,1) )
 	{
 		CreateSkinningVS( m_pd3dDevice, _T("Shader/Skinning.vsh") );
-		FLERROR_LOG( PROGRAM_NAME, _T( "CreateSkinningVS OK" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "CreateSkinningVS OK" ) );
 	}
 
 	if( m_d3dCaps.RasterCaps & D3DPRASTERCAPS_DEPTHBIAS )	// A new feature in d3d9.0 that some cards do not support. So check it like this.
@@ -418,7 +418,7 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 		if( m_d3dCaps.PixelShaderVersion >= D3DPS_VERSION(1,1) )
 		{
 			g_Glare.Create( m_pd3dDevice, D3DFMT_R5G6B5, g_Option.m_nResWidth, g_Option.m_nResHeight - 48 );
-			FLERROR_LOG( PROGRAM_NAME, _T( "g_Glare.Create OK" ) );
+			FLTRACE_LOG( PROGRAM_NAME, _T( "g_Glare.Create OK" ) );
 		}
 		else
 			g_Option.m_nBloom = 0;
@@ -463,7 +463,7 @@ HRESULT CNeuzApp::RestoreDeviceObjects()
 	CWorldMap* pWorldMap = CWorldMap::GetInstance();
 	pWorldMap->RestoreDeviceObjects();
 
-	FLERROR_LOG( PROGRAM_NAME, _T( "RestoreDeviceObjects END" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "RestoreDeviceObjects END" ) );
 
 	return S_OK;
 }
@@ -1869,7 +1869,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	{
 		UINT nMem = m_pd3dDevice->GetAvailableTextureMem();
 		int nVersion = LOWORD(m_d3dSettings.pWindowed_AdapterInfo->AdapterIdentifier.DriverVersion.u.LowPart);
-		FLERROR_LOG( PROGRAM_NAME, _T( "%s, %d(%d)" ), m_d3dSettings.pWindowed_AdapterInfo->AdapterIdentifier.Description, nMem, nVersion );
+		FLINFO_LOG( PROGRAM_NAME, _T( "graphics: %s, %u MB texture memory, driver build %d" ), m_d3dSettings.pWindowed_AdapterInfo->AdapterIdentifier.Description, nMem / ( 1024 * 1024 ), nVersion );
 	}
 #endif
 
@@ -2004,7 +2004,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	CWndBase::m_Theme.LoadTheme( m_pd3dDevice, "Default.thm" );
 	CWndBase::m_Theme.InitDeviceObjects( m_pd3dDevice );
 
-	FLERROR_LOG( PROGRAM_NAME, "m_Theme.InitDeviceObjects() OK" );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "m_Theme.InitDeviceObjects() OK" ) );
 
 	// CWndBase setting
 	g_WndMng.m_pApp = this;
@@ -2012,13 +2012,13 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	g_WndMng.m_pFont = CWndBase::m_Theme.m_pFontText;
 	g_WndMng.Initialize();
 	g_WndMng.InitDeviceObjects();
-	FLERROR_LOG( PROGRAM_NAME, "g_WndMng.InitDeviceObjects OK" );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "g_WndMng.InitDeviceObjects OK" ) );
 	CWndBase::m_hWnd = GetSafeHwnd();
 	CWndBase::SetForbidTexture( m_pd3dDevice, MakePath( DIR_ICON, "icon_forbid.dds" ) );
 
 	// Dialog message setting
 	g_DialogMsg.InitDeviceObjects( m_pd3dDevice );
-	FLERROR_LOG( PROGRAM_NAME, "g_DialogMsg.InitDeviceObjects OK" );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "g_DialogMsg.InitDeviceObjects OK" ) );
 
 
 	// 2DRender setting
@@ -2026,7 +2026,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	m_2DRender.m_pFont = CWndBase::m_Theme.m_pFontText;
 
 	g_WndMng.OpenTitle( TRUE );
-	FLERROR_LOG( PROGRAM_NAME, "g_WndMng.OpenTitle OK" );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "g_WndMng.OpenTitle OK" ) );
 
 	InitFST();		// init frame skipping time
 
@@ -2037,7 +2037,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 
 	PlayMusic( BGM_TITLE, 0 );
 
-	FLERROR_LOG( PROGRAM_NAME, "InitDeviceObjects OK" );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "InitDeviceObjects OK" ) );
 
 	return S_OK;
 }

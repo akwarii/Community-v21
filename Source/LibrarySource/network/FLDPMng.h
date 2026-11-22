@@ -8,6 +8,8 @@
 
 #include "FLAr.h"
 
+#include <atomic>
+
 
 extern	BOOL	InitializeNetLib();
 extern	void	UninitializeNetLib();
@@ -65,6 +67,11 @@ private:
 
 	FLStreamProtocol*	m_pProtocol;
 
+	// the server this object connected to (ConnectToServer); its loss is logged as an ERROR
+	char				m_szPeer[64];
+	WORD				m_wPeerPort;
+	std::atomic< bool >	m_bWatchLink;
+
 public:
 //	Constructions
 	CDPMng();
@@ -92,6 +99,10 @@ public:
 	void	GetPlayerAddr( DPID dpid, char* lpAddr, size_t cchAddr );
 	DWORD	GetPlayerAddr( DPID dpid );
 
+	// logs a listen (StartServer) or a connection (ConnectToServer) in the network log:
+	// "CDPCoreSrvr listening on 127.0.0.1:28000", "CDPDatabaseClient cannot connect to ..."
+	void	LogSession( BOOL bOk, BOOL bConnect, const char* szAddr, WORD wPort, BOOL bWatchLink );
+
 
 //	Override
 	virtual	void	SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID idFrom )		= 0;
@@ -110,30 +121,33 @@ inline HANDLE CDPMng::GetCloseHandle( void )
 
 inline BOOL	CDPMng::ConnectToServer( LPCSTR lpConnection, WORD wPort, FLStreamProtocol* pProtocol, BOOL bSingleThreaded, u_long uWaitingTime )
 {
+	BOOL bOk = FALSE;
 	if( CreateDPObject( pProtocol, bSingleThreaded ) == TRUE )
 	{
 		SetConnectionInfo( lpConnection, wPort );
-		if( JoinSession( pProtocol, uWaitingTime ) == TRUE )
-		{
-			return TRUE;
-		}
+		bOk = JoinSession( pProtocol, uWaitingTime );
 	}
 
-	return FALSE;
+	// the client reports its own connections (Neuz CNetwork::OnEvent); a server watches its links to the other servers
+#ifdef __CLIENT
+	LogSession( bOk, TRUE, lpConnection, wPort, FALSE );
+#else
+	LogSession( bOk, TRUE, lpConnection, wPort, TRUE );
+#endif
+	return bOk;
 }
 
 inline BOOL CDPMng::StartServer( const char* szIP, WORD wPort, FLStreamProtocol* pProtocol, BOOL bSingleThreaded )
 {
+	BOOL bOk = FALSE;
 	if( CreateDPObject( pProtocol, bSingleThreaded ) == TRUE )
 	{
 		SetConnectionInfo( szIP, wPort );
-		if( CreateSession( pProtocol ) == TRUE )
-		{
-			return TRUE;
-		}
+		bOk = CreateSession( pProtocol );
 	}
 
-	return FALSE;
+	LogSession( bOk, FALSE, szIP, wPort, FALSE );
+	return bOk;
 }
 
 inline BOOL CDPMng::Send( LPVOID lpData, DWORD dwDataSize, DPID dpidTo )

@@ -244,7 +244,7 @@ BOOL CWorldMng::CheckWorldData( CWorld* pWorld )
 
 CWorld* CWorldMng::Open( LPDIRECT3DDEVICE9 pd3dDevice, LPCSTR lpszWorld )
 {
-	FLINFO_LOG( PROGRAM_NAME, _T( "BEGIN" ) );
+	FLINFO_LOG( PROGRAM_NAME, _T( "opening the world %s" ), lpszWorld );
 	if( m_pWorld != NULL )
 	{
 		DestroyCurrentWorld();
@@ -273,7 +273,7 @@ CWorld* CWorldMng::Open( LPDIRECT3DDEVICE9 pd3dDevice, LPCSTR lpszWorld )
 	CheckWorldData( pWorld );	//gmpbigsun(20100610) :  Data verification
 #endif
 
-	FLINFO_LOG( PROGRAM_NAME, _T( "END" ) );
+	FLINFO_LOG( PROGRAM_NAME, _T( "world %s opened" ), lpszWorld );
 
 	return( m_pWorld = pWorld );
 }

@@ -1071,7 +1071,7 @@ void CDPCoreSrvr::OnCreateGuild( CAr & ar, DPID, DPID, DPID, u_long )
 	//	BEGIN100708
 	if( nSize < 0 || nSize > MAX_PTMEMBER_SIZE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Error" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "party member count %d out of range (max %d)" ), nSize, MAX_PTMEMBER_SIZE );
 		return;
 	}
 	//	END100708

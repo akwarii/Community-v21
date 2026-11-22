@@ -79,7 +79,7 @@ void CDPCertifier::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 
 	if( dwMsgSize < 4 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "PACKET//0" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "message too short (%u bytes)" ), dwMsgSize );
 		return;
 	}
 

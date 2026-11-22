@@ -2178,7 +2178,7 @@ void CDPClient::OnSetPosAngle( OBJID objid, CAr & ar )
 
 void CDPClient::OnReplace( CAr & ar )
 {
-	FLINFO_LOG( PROGRAM_NAME, _T( "BEGIN" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "BEGIN" ) );
 
 	DWORD dwWorldID( NULL );
 	D3DXVECTOR3 vPos( 0.0f, 0.0f, 0.0f );
@@ -10595,7 +10595,7 @@ void CDPClient::OnGetCorePlayer( CAr & ar )
 // Operator notification message
 void CDPClient::OnSystem( CAr & ar )
 {
-	FLINFO_LOG( PROGRAM_NAME, _T( "BEGIN" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "BEGIN" ) );
 	CHAR	lpString[512];
 
 	ar.ReadString( lpString, _countof( lpString ) );
@@ -10609,7 +10609,7 @@ void CDPClient::OnSystem( CAr & ar )
 		if( pWndWorld )
 			g_Caption1.AddCaption( str, pWndWorld->m_pFontAPITitle, FALSE, D3DCOLOR_ARGB( 255, 255, 255, 153 ) );
 	}
-	FLINFO_LOG( PROGRAM_NAME, _T( "END" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "END" ) );
 }
 
 void CDPClient::OnCaption( CAr & ar )

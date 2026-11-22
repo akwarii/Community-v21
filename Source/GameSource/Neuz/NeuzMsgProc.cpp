@@ -113,7 +113,7 @@ BOOL InitApp()
 #ifndef _DEBUG
 	InitEH();
 	const char* szCPU = GetCPUInfo();
-	FLERROR_LOG(PROGRAM_NAME, szCPU);
+	FLINFO_LOG(PROGRAM_NAME, _T("processor: %s"), szCPU);
 #endif
 
 	return true;

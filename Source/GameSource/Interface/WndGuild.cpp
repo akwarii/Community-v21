@@ -35,7 +35,7 @@ void CWndGuild::UpdateDataAll()
 
 void CWndGuild::OnInitialUpdate()
 {
-	FLINFO_LOG( PROGRAM_NAME, _T( "IN" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "IN" ) );
 	FLINFO_LOG( PROGRAM_NAME, _T( "(CWndNeuz::OnInitialUpdate()) - IN" ) );
 	CWndNeuz::OnInitialUpdate();
 	FLINFO_LOG( PROGRAM_NAME, _T( "(CWndNeuz::OnInitialUpdate()) - OUT" ) );
@@ -95,7 +95,7 @@ void CWndGuild::OnInitialUpdate()
 		m_WndGuildTabMember.m_rectParent = r;
 	}
 
-	FLINFO_LOG( PROGRAM_NAME, _T( "OUT" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "OUT" ) );
 }
 // Calling this function for the first time opens the window.
 BOOL CWndGuild::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
@@ -104,9 +104,9 @@ BOOL CWndGuild::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 		return FALSE;
 
 	// Opens the window with the resource set in Daisy.
-	FLINFO_LOG( PROGRAM_NAME, _T( "IN" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "IN" ) );
 	BOOL bFlag = CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_GUILD, 0, CPoint( 0, 0 ), pWndParent );
-	FLINFO_LOG( PROGRAM_NAME, _T( "OUT" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "OUT" ) );
 
 	return bFlag;
 }

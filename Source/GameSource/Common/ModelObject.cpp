@@ -517,7 +517,7 @@ void	CModelObject::TakeOffParts( int nParts )
 int		CModelObject::LoadBone( LPCTSTR szFileName )
 {
 	if( m_pBone )
-		FLERROR_LOG( PROGRAM_NAME, _T( "Bone is already loaded. 0x%08x" ), (int)m_pBone );
+		FLWARNING_LOG( PROGRAM_NAME, _T( "the bones are already loaded (%p)" ), m_pBone );
 
 	// Load the bone through the Bone manager and get its pointer.
 	m_pBone = g_BonesMng.LoadBone( szFileName );

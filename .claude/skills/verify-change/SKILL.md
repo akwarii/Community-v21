@@ -24,6 +24,9 @@ Run from the repo root. Stop old processes first: `Get-Process Neuz,'?. *' -EA 0
 5. **Client session** when the client shows the result (UI text, models, shaders, quests, dialogs): see the `drive-client` skill.
    Compare the client log the same way: `compare-errors.ps1 Client\Log\Neuz_A.log Client\Log\Neuz_B.log -ClientLog`.
    Expected leftovers: missing icons listed in `MISSING_ASSETS.md`, `char\char_Rhine.tga`, `Models.csv objtype=3 index=1000`.
+   The client's start-up progress lines (`InitDeviceObjects OK`, `Creat BEGIN`, the GPU and CPU names, the `CNetwork::OnEvent`
+   login steps) are INFO/TRACE since the log message cleanup (Nov 2026): compare against a client log written after it.
+   The network logs (`*Network_*.log`) have INFO lines for each listen/connect and an ERROR when a server loses its link to another.
    A full rebuild after mass changes may fail with `C1090`/`C1041` PDB errors: delete the ignored `Output\Win32`, then `build.ps1 -MaxCpu 4`.
 6. **Commit** only verified work; the message states what changed and why, and what was not verified.
 

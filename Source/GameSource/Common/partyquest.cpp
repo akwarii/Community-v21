@@ -262,13 +262,13 @@ void CPartyQuestProcessor::SetPartyQuest( int nQuestId, int nState, int ns, int 
 {
 	if( nQuestId >= MAX_PARTY_QUEST )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "party quest %d out of range (max %d)" ), nQuestId, MAX_PARTY_QUEST );
 		return;
 	}
 	PARTYQUESTPROP* pProp	= prj.GetPartyQuestProp( nQuestId );
 	if( !pProp )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "party quest %d has no properties (Quest/propPartyQuest.toml)" ), nQuestId );
 		return;
 	}
 
@@ -335,7 +335,7 @@ PPARTYQUESTELEM CPartyQuestProcessor::GetPartyQuest( int nQuestId )
 {
 	if( nQuestId >= MAX_PARTY_QUEST )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "party quest %d out of range (max %d)" ), nQuestId, MAX_PARTY_QUEST );
 		return NULL;
 	}
 	if( m_pElem[nQuestId].nId == -1 )
@@ -364,7 +364,7 @@ void CPartyQuestProcessor::RemovePartyQuest( int nQuestId )
 {
 	if( nQuestId >= MAX_PARTY_QUEST )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "party quest %d out of range (max %d)" ), nQuestId, MAX_PARTY_QUEST );
 		return;
 	}
 
@@ -383,7 +383,7 @@ BOOL CPartyQuestProcessor::IsQuesting( int nQuestId )
 {
 	if( nQuestId >= MAX_PARTY_QUEST )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "party quest %d out of range (max %d)" ), nQuestId, MAX_PARTY_QUEST );
 		return FALSE;
 	}
 

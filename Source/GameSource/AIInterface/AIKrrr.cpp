@@ -86,7 +86,7 @@ void CAIKrrr::InitAI()
 	m_vPosBegin = GetMover()->GetPos();
 	PostAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );	// Initialize to the initial idle state.
 #ifdef __INTERNALSERVER
-	FLERROR_LOG( LOG_BOSS_AI_CAIKRRR, _T( "CAIKrrr start" ) );
+	FLTRACE_LOG( LOG_BOSS_AI_CAIKRRR, _T( "CAIKrrr start" ) );
 #endif
 }
 

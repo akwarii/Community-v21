@@ -56,49 +56,44 @@ CNetwork::~CNetwork()
 
 void CNetwork::OnEvent( NETWORK_EVENT event )
 {
-	time_t	tmCur = time_null();
-	TCHAR szTimeString[64] = { 0, };
-	FLTimeToString( szTimeString, _countof( szTimeString ), &tmCur );
-	FLERROR_LOG( NETWORK_LOG_NAME, _T( "%s%d - %s" ), szTimeString, event, g_szText[event] );
-
-	LONG lError = 0;
+	// the steps of a login (certifier -> login server -> cache/world server) are INFO; failures are ERROR.
+	// The certifier closes its connection once it sent the server list, so CERT_DISCONNECT is normal.
 	switch( event )
 	{
 	case CERT_ERROR:
-		lError = g_dpCertified.GetErrorCode();
-		FLERROR_LOG( NETWORK_LOG_NAME, _T( "protocol error:%d" ), lError );
+		FLERROR_LOG( NETWORK_LOG_NAME, _T( "%s: the certifier refused the login, error code %d" ), g_szText[event], g_dpCertified.GetErrorCode() );
 		break;
 	case LOGIN_ERROR:
-		lError = g_dpLoginClient.GetErrorCode();
-		FLERROR_LOG( NETWORK_LOG_NAME, _T( "protocol error:%d" ), lError );
+		FLERROR_LOG( NETWORK_LOG_NAME, _T( "%s: the login server answered with error code %d" ), g_szText[event], g_dpLoginClient.GetErrorCode() );
 		break;
 	case CACHE_ERROR:
-		lError = g_DPlay.GetErrorCode();
-		FLERROR_LOG( NETWORK_LOG_NAME, _T( "protocol error:%d" ), lError );
+		FLERROR_LOG( NETWORK_LOG_NAME, _T( "%s: the game server answered with error code %d" ), g_szText[event], g_DPlay.GetErrorCode() );
 		break;
 	case CERT_CONNECT_FAIL:
-		lError = g_dpCertified.GetDebugInfo( DPID_UNKNOWN );
-		FLERROR_LOG( NETWORK_LOG_NAME, _T( "network error:%d" ), lError );
+		FLERROR_LOG( NETWORK_LOG_NAME, _T( "%s: cannot connect to the certifier, network error %d" ), g_szText[event], g_dpCertified.GetDebugInfo( DPID_UNKNOWN ) );
 		break;
 	case CERT_DISCONNECT:
-		lError = g_dpCertified.GetNetError();
-		FLERROR_LOG( NETWORK_LOG_NAME, _T( "network error:%d" ), lError );
+		FLINFO_LOG( NETWORK_LOG_NAME, _T( "%s: the certifier closed the connection (network code %d)" ), g_szText[event], g_dpCertified.GetNetError() );
 		break;
 	case LOGIN_CONNECT_FAIL:
-		lError = g_dpLoginClient.GetDebugInfo( DPID_UNKNOWN );
-		FLERROR_LOG( NETWORK_LOG_NAME, _T( "network error:%d" ), lError );
+		FLERROR_LOG( NETWORK_LOG_NAME, _T( "%s: cannot connect to the login server, network error %d" ), g_szText[event], g_dpLoginClient.GetDebugInfo( DPID_UNKNOWN ) );
 		break;
 	case LOGIN_DISCONNECT:
-		lError = g_dpLoginClient.GetNetError();
-		FLERROR_LOG( NETWORK_LOG_NAME, _T( "network error:%d" ), lError );
+		FLWARNING_LOG( NETWORK_LOG_NAME, _T( "%s: the login server closed the connection (network code %d)" ), g_szText[event], g_dpLoginClient.GetNetError() );
 		break;
 	case CACHE_CONNECT_FAIL:
-		lError = g_DPlay.GetDebugInfo( DPID_UNKNOWN );
-		FLERROR_LOG( NETWORK_LOG_NAME, _T( "network error:%d" ), lError );
+		FLERROR_LOG( NETWORK_LOG_NAME, _T( "%s: cannot connect to the game server, network error %d" ), g_szText[event], g_DPlay.GetDebugInfo( DPID_UNKNOWN ) );
 		break;
 	case CACHE_DISCONNECT:
-		lError = g_DPlay.GetNetError();
-		FLERROR_LOG( NETWORK_LOG_NAME, _T( "network error:%d" ), lError );
+		FLERROR_LOG( NETWORK_LOG_NAME, _T( "%s: lost the connection to the game server, network error %d" ), g_szText[event], g_DPlay.GetNetError() );
+		break;
+	case LOGIN_AUTHKEY_ERROR:
+	case LOGIN_CONNECT_STEP_ERROR:
+	case CACHE_CONNECT_STEP_ERROR:
+		FLERROR_LOG( NETWORK_LOG_NAME, _T( "%s" ), g_szText[event] );
+		break;
+	default:
+		FLINFO_LOG( NETWORK_LOG_NAME, _T( "%s" ), g_szText[event] );
 		break;
 	}
 }

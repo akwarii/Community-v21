@@ -26,7 +26,7 @@ CWndParty::~CWndParty()
 }
 void CWndParty::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 {
-	FLINFO_LOG( PROGRAM_NAME, _T( "IN" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "IN" ) );
 
 	CWndNeuz::SerializeRegInfo( ar, dwVersion );
 	CWndTabCtrl* lpTabCtrl = (CWndTabCtrl*)GetDlgItem( WIDC_TABCTRL1 );
@@ -49,7 +49,7 @@ void CWndParty::SerializeRegInfo( CAr& ar, DWORD& dwVersion )
 		ar << lpTabCtrl->GetCurSel();
 	}
 
-	FLINFO_LOG( PROGRAM_NAME, _T( "OUT" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "OUT" ) );
 }
 void CWndParty::OnDraw( C2DRender* p2DRender )
 {
@@ -199,7 +199,7 @@ void CWndParty::OnDraw( C2DRender* p2DRender )
 }
 void CWndParty::OnInitialUpdate()
 {
-	FLINFO_LOG( PROGRAM_NAME, _T( "IN" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "IN" ) );
 
 	CWndNeuz::OnInitialUpdate();
 	// Code here
@@ -250,14 +250,14 @@ void CWndParty::OnInitialUpdate()
 
 	MoveParentCenter();
 
-	FLINFO_LOG( PROGRAM_NAME, _T( "OUT" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "OUT" ) );
 }
 // The window opens when this function is called for the first time.
 BOOL CWndParty::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 {
-	FLINFO_LOG( PROGRAM_NAME, _T( "IN" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "IN" ) );
 	BOOL bFlag = CWndNeuz::InitDialog( g_Neuz.GetSafeHwnd(), APP_PARTY, 0, CPoint( 0, 0 ), pWndParent );
-	FLINFO_LOG( PROGRAM_NAME, _T( "OUT" ) );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "OUT" ) );
 
 	// Open the window with the resource set in Daisy.
 	return bFlag;

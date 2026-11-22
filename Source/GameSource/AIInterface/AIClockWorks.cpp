@@ -81,7 +81,7 @@ void CAIClockWorks::InitAI()
 	m_vPosBegin = GetMover()->GetPos();
 	PostAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );	// Initialize to the initial idle state.
 #ifdef __INTERNALSERVER
-	FLERROR_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "ClockWorks start" ) );
+	FLTRACE_LOG( LOG_BOSS_AI_CLOCKWORKS, _T( "CAIClockWorks start" ) );
 #endif
 }
 

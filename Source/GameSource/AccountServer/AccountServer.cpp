@@ -89,8 +89,14 @@ int APIENTRY WinMain(HINSTANCE hInstance, HINSTANCE hPrevInstance, LPSTR lpCmdLi
 	int nRet = 0;
 	if (InitInstance(hInstance, nCmdShow))
 	{
+		FLINFO_LOG( PROGRAM_NAME, _T( "started" ) );
 		FLUIMessageLoop kMessageLoop;
 		nRet = kMessageLoop.Run();
+		FLINFO_LOG( PROGRAM_NAME, _T( "stopping" ) );
+	}
+	else
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "start failed (see the errors above and the network log)" ) );
 	}
 	ExitInstance();
 #if	defined(FLASSERT_ENABLE) && defined(FLASSERT_HOOKER_ENABLE)

@@ -182,7 +182,7 @@ bool CD3DApplication::ConfirmDeviceHelper( D3DCAPS9* pCaps, VertexProcessingType
 
 HRESULT CD3DApplication::Create( HINSTANCE hInstance )
 {
-	FLERROR_LOG( PROGRAM_NAME, _T( "CD3DApplication::Creat BEGIN" ) );
+	FLINFO_LOG( PROGRAM_NAME, _T( "creating the 3D device" ) );
     HRESULT hr;
 
 	m_hInstance = hInstance;
@@ -304,7 +304,7 @@ HRESULT CD3DApplication::Create( HINSTANCE hInstance )
 	gConsole()->Init( m_hWnd );
 #endif
 
-	FLERROR_LOG( PROGRAM_NAME, _T( "CD3DApplication::Creat END" ) );
+	FLINFO_LOG( PROGRAM_NAME, _T( "3D device created" ) );
     return S_OK;
 }
 
@@ -952,7 +952,7 @@ HRESULT CD3DApplication::Initialize3DEnvironment()
         }
         else
         {
-			FLERROR_LOG( PROGRAM_NAME, "InitDeviceObjects OK" );
+			FLTRACE_LOG( PROGRAM_NAME, _T( "InitDeviceObjects OK" ) );
 
             m_bDeviceObjectsInited = true;
             hr = RestoreDeviceObjects();
@@ -963,7 +963,7 @@ HRESULT CD3DApplication::Initialize3DEnvironment()
             }
             else
             {
-				FLERROR_LOG( PROGRAM_NAME, "RestoreDeviceObjects OK" );
+				FLTRACE_LOG( PROGRAM_NAME, _T( "RestoreDeviceObjects OK" ) );
                 m_bDeviceObjectsRestored = true;
                 return S_OK;
             }
@@ -1658,7 +1658,7 @@ void CD3DApplication::Pause( bool bPause )
 //-----------------------------------------------------------------------------
 void CD3DApplication::Cleanup3DEnvironment()
 {
-	FLERROR_LOG( PROGRAM_NAME, "Cleanup3DEnvironment BEGIN" );
+	FLINFO_LOG( PROGRAM_NAME, _T( "releasing the 3D device" ) );
     if( m_pd3dDevice != NULL )
     {
         if( m_bDeviceObjectsRestored )
@@ -1683,7 +1683,7 @@ void CD3DApplication::Cleanup3DEnvironment()
         m_pd3dDevice = NULL;
     }
 
-	FLERROR_LOG( PROGRAM_NAME, "Cleanup3DEnvironment END" );
+	FLINFO_LOG( PROGRAM_NAME, _T( "3D device released" ) );
 }
 
 

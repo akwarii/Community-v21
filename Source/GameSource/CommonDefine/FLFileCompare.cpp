@@ -114,7 +114,7 @@ bool	FLFileCompare::DeleteWrongFile( TCHAR *pszDeleteFileFullPath )
 	BOOL bResult( ::DeleteFile( pszDeleteFileFullPath ) );
 
 	if( bResult )
-		FLERROR_LOG( PROGRAM_NAME, _T("[File Compare] Success Delete File ( %s ) "), pszDeleteFileFullPath );
+		FLINFO_LOG( PROGRAM_NAME, _T("[File Compare] deleted %s"), pszDeleteFileFullPath );
 	else
 		FLERROR_ASSERT_LOG_RETURN( pszDeleteFileFullPath, false, _T("[File Compare] Delete File Pointer is Invalid ( %s )" ), pszDeleteFileFullPath );
 

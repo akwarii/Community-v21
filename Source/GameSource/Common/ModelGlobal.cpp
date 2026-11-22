@@ -1316,7 +1316,7 @@ HRESULT CTextureSurface::Create( LPDIRECT3DDEVICE9 pd3dDevice, D3DFORMAT backBuf
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Lock failed" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "vertex buffer Lock failed: 0x%08X" ), static_cast< unsigned int >( hr ) );
 			return E_FAIL;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );
@@ -1480,7 +1480,7 @@ void CTextureSurface::RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurfac
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Lock failed" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "vertex buffer Lock failed: 0x%08X" ), static_cast< unsigned int >( hr ) );
 			return;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );
@@ -1579,7 +1579,7 @@ void CTextureSurface::RenderTargetBlur( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSu
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Lock failed" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "vertex buffer Lock failed: 0x%08X" ), static_cast< unsigned int >( hr ) );
 			return;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );
@@ -1685,7 +1685,7 @@ void CTextureSurface::RenderTargetBlurH( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Lock failed" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "vertex buffer Lock failed: 0x%08X" ), static_cast< unsigned int >( hr ) );
 			return;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );
@@ -1808,7 +1808,7 @@ void CTextureSurface::RenderTargetBlurV( LPDIRECT3DDEVICE9 pd3dDevice, CTextureS
 		hr = m_pd3dVB->Lock(0, 4 * sizeof(SURFACE_VERTEX), (void **)&pVertex, 0);
 		if( FAILED(hr) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Lock failed" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "vertex buffer Lock failed: 0x%08X" ), static_cast< unsigned int >( hr ) );
 			return;
 		}
 		memcpy( pVertex, vTris, sizeof(SURFACE_VERTEX) * 4 );

@@ -146,7 +146,7 @@ void CDPLoginSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 
 	if( dwMsgSize < 8 )		// INVALID PACKET
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "PACKET//0" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "message too short (%u bytes)" ), dwMsgSize );
 		return;
 	}
 
@@ -238,7 +238,7 @@ void CDPLoginSrvr::OnAddConnection( CAr & ar, DPID dpid )
 
 	if( pUser && pUser->m_dpid != dpid)
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "dpid Error" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "account %s is already connected on another connection: closing this one" ), lpszAccount );
 		DestroyPlayer( dpid );
 		return;
 	}

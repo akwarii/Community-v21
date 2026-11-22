@@ -897,7 +897,7 @@ void CD3DFont::CopyToTexture( LPDIRECT3DTEXTURE9 pTex, CSize size, DWORD dwBgCol
     HRESULT hr = pTex->LockRect( 0, &d3dlr, NULL, 0 );
 	if( hr == D3DERR_INVALIDCALL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Lock failed" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "font texture LockRect failed: 0x%08X" ), static_cast< unsigned int >( hr ) );
 		return;
 	}
     BYTE* pDstRow = (BYTE*)d3dlr.pBits;

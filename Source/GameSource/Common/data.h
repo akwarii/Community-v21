@@ -46,7 +46,7 @@ template <class T> inline void CStack<T>::Push( T data )
 {
 	if( m_nTop >= m_nSize )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "stack full (%d entries)" ), m_nSize );
 		return;
 	}
 	m_pBlock[m_nTop++]	= data;
@@ -65,7 +65,7 @@ template <class T> inline T CStack<T>::Pop( void )
 {
 	if( m_nTop < 1 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "pop from an empty stack" ) );
 	}
 	return m_pBlock[--m_nTop];
 }
@@ -74,7 +74,7 @@ template <class T> inline T CStack<T>::Peek( void )
 {
 	if( m_nTop < 1 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "top of an empty stack" ) );
 	}
 	return m_pBlock[m_nTop - 1];
 }
@@ -177,7 +177,7 @@ template <class T> inline T CQueue<T>::Pop()
 	T *p;
 	if( IsEmpty() )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "pop from an empty queue" ) );
 	}
 	p =  m_pData[m_nTail];
 	IncreaseIndex(m_nTail);
@@ -188,7 +188,7 @@ template <class T> inline T CQueue<T>::GetPop()
 {
 	if( IsEmpty() )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "front of an empty queue" ) );
 	}
 	return m_pData[m_nTail];
 }

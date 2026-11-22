@@ -11923,7 +11923,7 @@ void CWndWanted::InsertWanted( const char szName[], __int64 nGold, int nTime, co
 {
 	if( m_nMax >= MAX_WANTED_LIST )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "range over" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "the wanted list is full (%d entries)" ), MAX_WANTED_LIST );
 		return;
 	}
 
@@ -11963,7 +11963,7 @@ void CWndWanted::OnDraw( C2DRender* p2DRender )
 	if( nBase < 0 )
 	{
 		nBase = 0;
-		FLTRACE_LOG( PROGRAM_NAME, _T( "aa" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "negative scroll position" ) );
 	}
 
 	for( int i=nBase; i<nBase + MAX_WANTED_PER_PAGE; ++i )
@@ -14222,7 +14222,7 @@ void CWndPostReceive::OnDraw( C2DRender* p2DRender )
 	if( nBase < 0 )
 	{
 		nBase = 0;
-		FLTRACE_LOG( PROGRAM_NAME, _T( "aa" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "negative scroll position" ) );
 	}
 
 	TCHAR szTemp[32];
@@ -14386,7 +14386,7 @@ void CWndPostReceive::OnMouseWndSurface( CPoint point )
 	if( nBase < 0 )
 	{
 		nBase = 0;
-		FLTRACE_LOG( PROGRAM_NAME, _T( "aa" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "negative scroll position" ) );
 	}
 
 	CMailBox* pMailBox	= CMailBox::GetInstance();
@@ -16294,7 +16294,7 @@ void CWndGuildWarState::InsertGuild( const char szGuild[], const char szName[], 
 {
 	if( m_nMax >= MAX_GUILDCOMBAT_LIST )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "range over" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "the guild combat list is full (%d entries)" ), MAX_GUILDCOMBAT_LIST );
 		return;
 	}
 
@@ -16337,7 +16337,7 @@ void CWndGuildWarState::OnDraw( C2DRender* p2DRender )
 	if( nBase < 0 )
 	{
 		nBase = 0;
-		FLTRACE_LOG( PROGRAM_NAME, _T( "aa" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "negative scroll position" ) );
 	}
 
 	for( int i=nBase; i<nBase + MAX_GUILDCOMBAT_LIST_PER_PAGE; ++i )
@@ -16506,7 +16506,7 @@ void CWndGuildCombatRanking::InsertGuild( const char szGuild[], int nWinCount )
 {
 	if( m_nMax >= MAX_GUILDCOMBAT_LIST )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "range over" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "the guild combat list is full (%d entries)" ), MAX_GUILDCOMBAT_LIST );
 		return;
 	}
 
@@ -16546,7 +16546,7 @@ void CWndGuildCombatRanking::OnDraw( C2DRender* p2DRender )
 	if( nBase < 0 )
 	{
 		nBase = 0;
-		FLTRACE_LOG( PROGRAM_NAME, _T( "aa" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "negative scroll position" ) );
 	}
 
 	int nRanking = 0;
@@ -17057,7 +17057,7 @@ void CWndGuildCombatRank_Class::OnDraw( C2DRender* p2DRender )
 	if( nBase < 0 )
 	{
 		nBase = 0;
-		FLTRACE_LOG( PROGRAM_NAME, _T( "aa" ) );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "negative scroll position" ) );
 	}
 
 	int nRanking = 0;
@@ -17263,7 +17263,7 @@ void CWndGuildCombatRank_Class::InsertRank( int nJob, u_long uidPlayer, int nPoi
 {
 	if( m_nMax >= MAX_GUILDCOMBAT_RANK )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "range over" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "the guild combat rank list is full (%d entries)" ), MAX_GUILDCOMBAT_RANK );
 		return;
 	}
 

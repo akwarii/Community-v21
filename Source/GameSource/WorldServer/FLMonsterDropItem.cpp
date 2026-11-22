@@ -81,7 +81,7 @@ void FLMonsterDropItem_Mng::Load()
 
 
 	if( kTable.Size() == 0 )
-		FLERROR_LOG( PROGRAM_NAME, _T( "ERROR FINISHIED" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s has no rows" ), szFileName );
 
 	for( const FLRow& kRow : kTable )
 	{

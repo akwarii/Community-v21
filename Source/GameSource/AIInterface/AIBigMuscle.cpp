@@ -88,7 +88,7 @@ void CAIBigMuscle::InitAI()
 	PostAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );	// Initialize to the initial idle state.
 
 #ifdef __INTERNALSERVER
-	FLERROR_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "ClockWorks start" ) );
+	FLTRACE_LOG( LOG_BOSS_AI_BIGMUSCLE, _T( "CAIBigMuscle start" ) );
 #endif
 }
 

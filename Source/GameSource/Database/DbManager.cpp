@@ -848,7 +848,7 @@ BOOL CDbManager::OpenGuildCombat( void )
 	if( qry.Connect( 3, DSN_NAME_CHARACTER01, DB_ADMIN_ID_CHARACTER01, DB_ADMIN_PASS_CHARACTER01 ) == FALSE )
 #endif
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "cannot connect to the character database" ) );
 		AfxMessageBox( "Error : Not Connect Character DB" );
 		return FALSE;
 	}
@@ -1027,7 +1027,7 @@ BOOL CDbManager::GetPartyName( void )
 	if( qry.Connect( 3, DSN_NAME_CHARACTER01, DB_ADMIN_ID_CHARACTER01, DB_ADMIN_PASS_CHARACTER01 ) == FALSE )
 #endif
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "cannot connect to the character database" ) );
 		return FALSE;
 	}
 

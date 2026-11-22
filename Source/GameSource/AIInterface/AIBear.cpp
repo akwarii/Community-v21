@@ -86,7 +86,7 @@ void CAIBear::InitAI()
 	m_vPosBegin = GetMover()->GetPos();
 	PostAIMsg( AIMSG_SETSTATE, STATE_RAGE, NULL_ID );	// Initialize to the initial idle state.
 #ifdef __INTERNALSERVER
-	FLERROR_LOG( LOG_BOSS_AI_BEAR, _T( "CAIBear start" ) );
+	FLTRACE_LOG( LOG_BOSS_AI_BEAR, _T( "CAIBear start" ) );
 #endif
 }
 

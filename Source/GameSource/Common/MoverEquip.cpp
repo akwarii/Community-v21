@@ -775,7 +775,7 @@ BOOL CMover::DoEquip( int nSex, int nSkinSet,
 			}
 			else
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "DoEquip failed: inventory slot %u, part %u" ), dwIndex, dwParts );
 				return FALSE;
 			}
 		} // not Fake

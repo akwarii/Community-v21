@@ -1,15 +1,54 @@
 
 #include "FLDPMng.h"
+#include "FLNetworkLogAdapter.h"
 #include "../common/FLSystemUtil.h"
+#include "../common/FLStringFunction.h"
+
+#include <cstring>
+#include <typeinfo>
 
 
 unsigned int	__stdcall ReceiveThread( LPVOID lpvThreadParameter );
 
 CDPMng::CDPMng()
+	: m_bWatchLink( false )
 {
 	m_pDPSock	= NULL;
 	m_hRecvThread	= m_hClose	= (HANDLE)NULL;
 	m_pProtocol = NULL;
+	m_szPeer[0] = '\0';
+	m_wPeerPort = 0;
+}
+
+void	CDPMng::LogSession( BOOL bOk, BOOL bConnect, const char* szAddr, WORD wPort, BOOL bWatchLink )
+{
+	const char* szClass = typeid( *this ).name();		// "class CDPCoreSrvr"
+	if( ::strncmp( szClass, "class ", 6 ) == 0 )
+		szClass += 6;
+	const char* szShown = ( szAddr != NULL && szAddr[0] != '\0' ) ? szAddr : "*";
+	const unsigned int uPort = wPort;
+
+	if( bConnect )
+	{
+		if( bOk )
+			FLINFO_LOG( GetNetworkLogName(), _T( "%s connected to %s:%u" ), szClass, szShown, uPort );
+		else
+			FLERROR_LOG( GetNetworkLogName(), _T( "%s cannot connect to %s:%u" ), szClass, szShown, uPort );
+	}
+	else
+	{
+		if( bOk )
+			FLINFO_LOG( GetNetworkLogName(), _T( "%s listening on %s:%u" ), szClass, szShown, uPort );
+		else
+			FLERROR_LOG( GetNetworkLogName(), _T( "%s cannot listen on %s:%u" ), szClass, szShown, uPort );
+	}
+
+	if( bOk && bWatchLink )
+	{
+		FLStrcpy( m_szPeer, _countof( m_szPeer ), szShown );
+		m_wPeerPort = wPort;
+		m_bWatchLink = true;
+	}
 }
 
 CDPMng::~CDPMng()
@@ -48,6 +87,8 @@ BOOL	CDPMng::CreateDPObject( FLStreamProtocol* pProtocol, BOOL bSingleThreaded )
 
 BOOL	CDPMng::DeleteDPObject()
 {
+	m_bWatchLink = false;		// closed on purpose: not a lost link
+
 	// Wake up receive thread and wait for it to quit
 	CLOSE_THREAD( m_hRecvThread, m_hClose );
 	if( m_pDPSock )
@@ -166,6 +207,15 @@ BOOL CDPMng::ReceiveMessage()
 
 				if( pBuffer->GetDPID() == DPID_SYSMSG )
 				{
+					if( m_bWatchLink && pData != NULL && nDataSize >= sizeof( DWORD )
+						&& static_cast< LPDPMSG_GENERIC >( pData )->dwType == DPSYS_DESTROYPLAYERORGROUP )
+					{
+						m_bWatchLink = false;
+						const char* szClass = typeid( *this ).name();
+						if( ::strncmp( szClass, "class ", 6 ) == 0 )
+							szClass += 6;
+						FLERROR_LOG( GetNetworkLogName(), _T( "%s lost the connection to %s:%u" ), szClass, m_szPeer, static_cast< unsigned int >( m_wPeerPort ) );
+					}
 					SysMessageHandler( (LPDPMSG_GENERIC)pData, nDataSize, pBuffer->GetDPID() );
 				}
 				else

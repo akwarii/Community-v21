@@ -177,6 +177,11 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - The logs of the servers and the client are written by spdlog 1.17 (`ThirdParty/spdlog`, header-only) instead of the old
   `LibrarySource/logging` writer thread and file classes: same `FLERROR_LOG`/`FLINFO_LOG` macros, file names and line
   format; warnings and errors reach the file at once (a crash or a killed server no longer loses its last lines).
+- Log messages: the client's start-up progress lines, its GPU/CPU lines and the login steps are INFO/TRACE instead of ERROR
+  (the client error log now holds real problems only); every server logs `started`/`stopping` (or `start failed`), and
+  its network log names each listen and connection (`CDPCoreSrvr listening on 127.0.0.1:4000`) and reports a lost link to
+  another server as an ERROR; about 50 messages that said nothing (`""`, `aa`, `Error`, `range over`, `Lock failed` ...) now
+  give the values. The CPU name is no longer used as a printf format.
 
 ### Server setup
 - The servers no longer read `MoveScript.inc` (a Release-only file mover that deleted the script after moving the listed

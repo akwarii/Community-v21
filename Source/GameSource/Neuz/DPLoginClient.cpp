@@ -685,7 +685,7 @@ void	CDPLoginClient::OnXTrapCommandRequest( CAr & ar )
 	sendAr.Write( arrPacketDataOUT, sizeof( arrPacketDataOUT ) );
 	SEND( sendAr, this, DPID_SERVERPLAYER );
 
-	FLERROR_LOG( PROGRAM_NAME, _T( "XTRAP Request OK" ) );
+	FLINFO_LOG( PROGRAM_NAME, _T( "XTRAP Request OK" ) );
 }
 
 #endif //_USE_XTRAP
