@@ -5,7 +5,7 @@
 #include "../DatabaseServer/dptrans.h"
 #include "..\Network\Objects\Obj.h"
 #include "Misc.h"
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 
 extern  CDPCoreSrvr			g_dpCoreSrvr;
 extern	CDPLoginSrvr		g_dpLoginSrvr;

@@ -13,7 +13,7 @@
 #include "dptrans.h"
 #include "dpaccountclient.h"
 
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 #include <ui/FLUIMessageLoop.h>
 
 #include "..\Network\Objects\Obj.h"

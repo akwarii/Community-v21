@@ -4,7 +4,7 @@
 #include "DPCoreSrvr.h"
 #include <msghdr.h>
 #include "Player.h"
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 #include <Misc.h>
 #include <defineText.h>
 #include <party.h>

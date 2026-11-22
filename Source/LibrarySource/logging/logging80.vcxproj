@@ -447,19 +447,11 @@
     <ClCompile Include="FLLogCommon.cpp" />
     <ClCompile Include="FLLogFacade.cpp" />
     <ClCompile Include="FLLogPoster.cpp" />
-    <ClCompile Include="FLLogPublisher.cpp" />
-    <ClCompile Include="FLLogPubLoggingDialog.cpp" />
-    <ClCompile Include="FLMyTrace.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="FLLogCommon.h" />
-    <ClInclude Include="FLLogEvent.h" />
     <ClInclude Include="FLLogFacade.h" />
-    <ClInclude Include="FLLogLevelFilter.h" />
     <ClInclude Include="FLLogPoster.h" />
-    <ClInclude Include="FLLogPublisher.h" />
-    <ClInclude Include="FLLogPubLoggingDialog.h" />
-    <ClInclude Include="FLMyTrace.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

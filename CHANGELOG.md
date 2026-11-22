@@ -182,6 +182,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   its network log names each listen and connection (`CDPCoreSrvr listening on 127.0.0.1:4000`) and reports a lost link to
   another server as an ERROR; about 50 messages that said nothing (`""`, `aa`, `Error`, `range over`, `Lock failed` ...) now
   give the values. The CPU name is no longer used as a printf format.
+- `LibrarySource/logging` is only the log macros over spdlog now (3 files): the debug-build log window, which needed an
+  `FLResCommon.dll` that nothing builds, is removed with the Win32 dialog, list and combo box classes of `LibrarySource/ui`;
+  `FLMyTrace` (the status text of the server windows) moved from `logging/` to `ui/`.
 
 ### Server setup
 - The servers no longer read `MoveScript.inc` (a Release-only file mover that deleted the script after moving the listed

@@ -1,7 +1,7 @@
 #include "StdAfx.h"
 #include "dpaccountclient.h"
 #include "DPLoginSrvr.h"
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 #include "..\Network\Objects\Obj.h"
 #include <Misc.h>
 #include <mmsystem.h>

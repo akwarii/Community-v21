@@ -4,7 +4,7 @@
 
 
 #ifdef __CLIENT
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 #endif
 #ifndef __WORLDSERVER
 #include "EditString.h"

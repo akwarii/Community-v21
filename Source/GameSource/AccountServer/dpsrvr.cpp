@@ -7,7 +7,7 @@ extern	CDPDBSrvr	g_dpDbSrvr;
 #include "dpsrvr.h"
 #include "account.h"
 
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 
 #include "FLASDBManager.h"
 #include "../Common/FLServerDescription.h"

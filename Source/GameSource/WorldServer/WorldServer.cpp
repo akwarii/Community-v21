@@ -74,8 +74,6 @@ extern CGuildCombat			g_GuildCombatMng;
 
 
 #ifdef	_DEBUG
-#include <logging/FLLogPubLoggingDialog.h>
-FLLogPubLoggingDialog	g_cLogPubDialog;
 #endif
 
 //////////////////////////////////////////////////////////////////////////
@@ -261,9 +259,6 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
 			EndPaint( hWnd, &ps );
 			break;
 		case WM_LBUTTONDOWN:
-#ifdef	_DEBUG
-			g_cLogPubDialog.Show();
-#endif
 			break;
 		case WM_RBUTTONDOWN:
 			break;
@@ -329,16 +324,6 @@ BOOL InitInstance(HINSTANCE hInstance, int nCmdShow)
 
 	if( Script( g_szINI ) == TRUE )
 	{
-#ifdef	_DEBUG
-		TCHAR szResDllPath[MAX_PATH] = { 0, };
-		::GetCurrentDirectory( _countof( szResDllPath ), szResDllPath );
-		FLStrcat( szResDllPath, _countof( szResDllPath ), _T( "\\FLResCommon.dll" ) );
-		if( g_cLogPubDialog.Create( PROGRAM_NAME, g_hMainWnd, szResDllPath ) == true )
-		{
-			FLLOG_ADD_PUBLISHER( PROGRAM_NAME, &g_cLogPubDialog );
-			g_cLogPubDialog.Show();
-		}
-#endif
 		if( !prj.OpenProject( "Project.toml" ) )
 		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "OpenProject ERROR check Project.toml" ) );
@@ -438,10 +423,6 @@ void ExitInstance( void )
 
 	CSLord::Instance()->DestroyColleagues();
 
-#ifdef	_DEBUG
-	FLLOG_DEL_PUBLISHER( PROGRAM_NAME, &g_cLogPubDialog );
-	g_cLogPubDialog.Destroy();
-#endif
 }
 
 

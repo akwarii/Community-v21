@@ -444,16 +444,12 @@
     </Lib>
   </ItemDefinitionGroup>
   <ItemGroup>
-    <ClCompile Include="FLComboBox.cpp" />
-    <ClCompile Include="FLDialog.cpp" />
-    <ClCompile Include="FLListView.cpp" />
     <ClCompile Include="FLUIMessageLoop.cpp" />
+    <ClCompile Include="FLMyTrace.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="FLComboBox.h" />
-    <ClInclude Include="FLDialog.h" />
-    <ClInclude Include="FLListView.h" />
     <ClInclude Include="FLUICommon.h" />
+    <ClInclude Include="FLMyTrace.h" />
     <ClInclude Include="FLUIMessageLoop.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />

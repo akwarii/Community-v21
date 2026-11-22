@@ -2,7 +2,7 @@
 #include "DPCoreClient.h"
 #include "DPLoginSrvr.h"
 #include "DPDatabaseClient.h"
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 #include "User.h"
 #include "LoginProtect.h"
 extern	CDPCoreClient	g_dpCoreClient;

@@ -6,8 +6,6 @@
 #include "WndDebugInfo.h"
 
 #ifdef	_DEBUG
-#include <logging/FLLogPubLoggingDialog.h>
-extern FLLogPubLoggingDialog	g_cLogPubDialog;
 #endif
 
 /////////////////////////////////////////////////////////////////////////////////////
@@ -273,15 +271,6 @@ BOOL CWndDebugInfo::OnChildNotify(UINT message,UINT nID,LRESULT* pLResult)
 			{
 #ifdef _DEBUG
 				g_WorldMng()->m_bViewDebugDialog = !g_WorldMng()->m_bViewDebugDialog;
-				if( g_WorldMng()->m_bViewDebugDialog == TRUE )
-				{
-					g_cLogPubDialog.MoveUnderOfParent();
-					g_cLogPubDialog.Show();
-				}
-				else
-				{
-					g_cLogPubDialog.Hide();
-				}
 #endif // _DEBUG
 			}
 			break;

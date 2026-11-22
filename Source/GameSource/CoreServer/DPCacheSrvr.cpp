@@ -5,7 +5,7 @@
 extern	CDPLoginSrvr	g_dpLoginSrvr;
 #include "DPCacheSrvr.h"
 #include <msghdr.h>
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 #include "Player.h"
 #include <Misc.h>
 #include <party.h>

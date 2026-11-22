@@ -6,7 +6,7 @@
 #include "DPClient.h"
 #include "Player.h"
 #include <serverdesc.h>
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 
 extern	CDPCoreClient	g_DPCoreClient;
 extern	CDPCacheSrvr	g_DPCacheSrvr;

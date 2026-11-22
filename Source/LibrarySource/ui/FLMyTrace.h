@@ -2,7 +2,7 @@
 #define __FLMYTRACE_H__
 
 
-#include "FLLogCommon.h"
+#include "FLUICommon.h"
 
 #include "../thread/FLCriticalSection.h"
 

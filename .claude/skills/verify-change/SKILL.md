@@ -19,7 +19,8 @@ Run from the repo root. Stop old processes first: `Get-Process Neuz,'?. *' -EA 0
 3. **Smoke test** (about 100 s): `scripts\dev\smoke-servers.ps1 -Out <dir>` starts the 7 servers in order, collects error lines of the new logs
    in `Data\Program\Log`, stops them. Keep the output of the last good run (name dirs after the step).
 4. **Compare**: `scripts\dev\compare-errors.ps1 <old>\errors.txt <new>\errors.txt`. Empty output = same error SET. Known noise that
-   is fine: Gigaka model errors, duplicate `TID_MMI_*` defines, `CooperativeContributions` load failure, time-of-day alarms.
+   is fine: Gigaka model errors (present only while the game clock is between 18:00 and 06:00: the NPC of
+   `Event/RecurringSpawns.toml`, so a run without them is not a fix), duplicate `TID_MMI_*` defines, `CooperativeContributions` load failure, time-of-day alarms.
    Any new message needs an explanation before committing.
 5. **Client session** when the client shows the result (UI text, models, shaders, quests, dialogs): see the `drive-client` skill.
    Compare the client log the same way: `compare-errors.ps1 Client\Log\Neuz_A.log Client\Log\Neuz_B.log -ClientLog`.

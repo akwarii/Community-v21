@@ -2,7 +2,7 @@
 #include "user.h"
 #include <msghdr.h>
 #ifdef _DEBUG
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 extern	FLMyTrace	g_MyTrace;
 #endif	// _DEBUG
 

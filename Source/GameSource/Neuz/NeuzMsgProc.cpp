@@ -10,8 +10,6 @@ extern LPTSTR WEB_ADDRESS_DEFAULT;
 extern LPTSTR WEB_POSTDATA;
 
 #ifdef	_DEBUG
-#include <logging/FLLogPubLoggingDialog.h>
-FLLogPubLoggingDialog g_cLogPubDialog;
 #endif
 #include <FLIncludeAllLibrary.h>
 #ifdef _USE_XTRAP
@@ -174,17 +172,7 @@ int APIENTRY WinMain(HINSTANCE__* hInstance, [[maybe_unused]] HINSTANCE__* hPrev
 	XTrap_C_KeepAlive( );
 #endif
 
-#ifdef	_DEBUG
-	if (g_cLogPubDialog.Create(PROGRAM_NAME, g_Neuz.GetSafeHwnd(), _T("FLResCommon.dll")) == true)
-		FLLOG_ADD_PUBLISHER(PROGRAM_NAME, &g_cLogPubDialog);
-#endif
-
 	const INT nResult = g_Neuz.Run();
-
-#ifdef	_DEBUG
-	g_cLogPubDialog.Destroy();
-	FLLOG_DEL_PUBLISHER( PROGRAM_NAME, &g_cLogPubDialog );
-#endif
 
 	FLLOG_FLUSH();
 

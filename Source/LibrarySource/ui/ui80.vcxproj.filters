@@ -11,33 +11,21 @@
     </Filter>
   </ItemGroup>
   <ItemGroup>
-    <ClCompile Include="FLComboBox.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLDialog.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLListView.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
     <ClCompile Include="FLUIMessageLoop.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
+    <ClCompile Include="FLMyTrace.cpp">
       <Filter>Source</Filter>
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="FLComboBox.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLDialog.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLListView.h">
-      <Filter>Header</Filter>
-    </ClInclude>
     <ClInclude Include="FLUICommon.h">
       <Filter>Header</Filter>
     </ClInclude>
     <ClInclude Include="FLUIMessageLoop.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="FLMyTrace.h">
       <Filter>Header</Filter>
     </ClInclude>
   </ItemGroup>

@@ -14,18 +14,12 @@
 // debugger output. Lines of level WARNING and above are flushed at once, the
 // others within a second, so a crash loses at most a second of INFO lines.
 
-class FLLogPublisher;
-
 class FLLogFacade {
 public:
   static FLLogFacade *GetInstance();
 
   bool AddNetworkLog(const TCHAR *szName);
   bool Add(const TCHAR *szName);
-  // a publisher also receives every line of that log (the log window of the
-  // client and the world server); it must be deleted before it is destroyed
-  void AddPublisher(const TCHAR *szName, FLLogPublisher *pPublisher);
-  void DeletePublisher(const TCHAR *szName, FLLogPublisher *pPublisher);
   // returns the previous level (FLLOG_*)
   int ChangeLevel(const TCHAR *szName, int nLevel);
   void Push(const TCHAR *szName, int nLevel, const TCHAR *szFunction,
@@ -52,8 +46,6 @@ private:
 #ifdef __FLLOG_NOT_LOGGING
 #define FLLOG_ADD(szName) __noop
 #define FLLOG_ADD_NETWORK(szName) __noop
-#define FLLOG_ADD_PUBLISHER(szName, pPublisher) __noop
-#define FLLOG_DEL_PUBLISHER(szName, pPublisher) __noop
 #define FLLOG_LEVEL(szName, nLevel) __noop
 #define FLLOG_FLUSH() __noop
 #define FLLOG_IMPL(nLevel, szFunction, szFile, nLine) __noop
@@ -61,10 +53,6 @@ private:
 #else
 #define FLLOG_ADD(szName) g_cLogFacade->Add(szName)
 #define FLLOG_ADD_NETWORK(szName) g_cLogFacade->AddNetworkLog(szName)
-#define FLLOG_ADD_PUBLISHER(szName, pPublisher)                                \
-  g_cLogFacade->AddPublisher(szName, pPublisher)
-#define FLLOG_DEL_PUBLISHER(szName, pPublisher)                                \
-  g_cLogFacade->DeletePublisher(szName, pPublisher)
 #define FLLOG_LEVEL(szName, nLevel) g_cLogFacade->ChangeLevel(szName, nLevel)
 #define FLLOG_FLUSH() g_cLogFacade->Flush()
 #define FLLOG_IMPL(nLevel, szFunction, szFile, nLine)                          \

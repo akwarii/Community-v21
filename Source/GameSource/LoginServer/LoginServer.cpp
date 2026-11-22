@@ -10,7 +10,7 @@
 #include "DPDatabaseClient.h"
 #include "DPCoreClient.h"
 
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 #include <ui/FLUIMessageLoop.h>
 
 #include "User.h"

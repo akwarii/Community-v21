@@ -11,7 +11,7 @@
 #include "dpsrvr.h"
 #include "dpdbsrvr.h"
 
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 #include <ui/FLUIMessageLoop.h>
 
 #include "account.h"

@@ -10,7 +10,7 @@
 #include "dploginsrvr.h"
 #include <msghdr.h>
 
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 #include <ui/FLUIMessageLoop.h>
 
 #include <xUtil.h>

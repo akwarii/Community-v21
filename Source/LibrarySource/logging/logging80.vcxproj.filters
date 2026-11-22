@@ -20,19 +20,10 @@
     <ClCompile Include="FLLogCommon.cpp">
       <Filter>Source</Filter>
     </ClCompile>
-    <ClCompile Include="FLLogPublisher.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLMyTrace.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
     <ClCompile Include="FLLogFacade.cpp">
       <Filter>Source\Facade</Filter>
     </ClCompile>
     <ClCompile Include="FLLogPoster.cpp">
-      <Filter>Source\Facade</Filter>
-    </ClCompile>
-    <ClCompile Include="FLLogPubLoggingDialog.cpp">
       <Filter>Source\Facade</Filter>
     </ClCompile>
   </ItemGroup>
@@ -40,26 +31,11 @@
     <ClInclude Include="FLLogCommon.h">
       <Filter>Header</Filter>
     </ClInclude>
-    <ClInclude Include="FLLogEvent.h">
-      <Filter>Header</Filter>
-    </ClInclude>
     <ClInclude Include="FLLogFacade.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLLogLevelFilter.h">
       <Filter>Header</Filter>
     </ClInclude>
     <ClInclude Include="FLLogPoster.h">
       <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLMyTrace.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLLogPublisher.h">
-      <Filter>Header\Facade</Filter>
-    </ClInclude>
-    <ClInclude Include="FLLogPubLoggingDialog.h">
-      <Filter>Header\Facade</Filter>
     </ClInclude>
   </ItemGroup>
 </Project>

@@ -12,7 +12,7 @@
 #include "DPClient.h"
 #include "DPCacheSrvr.h"
 
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 #include <ui/FLUIMessageLoop.h>
 
 #include "Player.h"

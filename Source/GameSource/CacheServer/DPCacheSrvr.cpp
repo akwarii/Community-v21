@@ -5,7 +5,7 @@
 #include "Player.h"
 #include "defineLanguage.h"
 
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 extern	FLMyTrace	g_MyTrace;
 
 extern	CDPClientArray	g_DPClientArray;

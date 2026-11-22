@@ -9,7 +9,7 @@
 #include "DPCertifier.h"
 #include "dpaccountclient.h"
 
-#include <logging/FLMyTrace.h>
+#include <ui/FLMyTrace.h>
 #include <ui/FLUIMessageLoop.h>
 
 #include "DBManager.h"
