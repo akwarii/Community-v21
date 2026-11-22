@@ -20,39 +20,6 @@
     <ClCompile Include="FLLogCommon.cpp">
       <Filter>Source</Filter>
     </ClCompile>
-    <ClCompile Include="FLLogContext.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLLogEvent.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLLogFileName.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLLogFilter.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLLogFlush.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLLogFormat.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLLogFormatEtc.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLLogLevelFilter.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLLogModule.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLLogPubEtc.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLLogPubFile.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
     <ClCompile Include="FLLogPublisher.cpp">
       <Filter>Source</Filter>
     </ClCompile>
@@ -62,13 +29,7 @@
     <ClCompile Include="FLLogFacade.cpp">
       <Filter>Source\Facade</Filter>
     </ClCompile>
-    <ClCompile Include="FLLogGenericPubFactory.cpp">
-      <Filter>Source\Facade</Filter>
-    </ClCompile>
     <ClCompile Include="FLLogPoster.cpp">
-      <Filter>Source\Facade</Filter>
-    </ClCompile>
-    <ClCompile Include="FLLogPubFactory.cpp">
       <Filter>Source\Facade</Filter>
     </ClCompile>
     <ClCompile Include="FLLogPubLoggingDialog.cpp">
@@ -79,40 +40,13 @@
     <ClInclude Include="FLLogCommon.h">
       <Filter>Header</Filter>
     </ClInclude>
-    <ClInclude Include="FLLogContext.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLLogDefine.h">
-      <Filter>Header</Filter>
-    </ClInclude>
     <ClInclude Include="FLLogEvent.h">
       <Filter>Header</Filter>
     </ClInclude>
     <ClInclude Include="FLLogFacade.h">
       <Filter>Header</Filter>
     </ClInclude>
-    <ClInclude Include="FLLogFileName.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLLogFilter.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLLogFlush.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLLogFormat.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLLogFormatEtc.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLLogGenericPubFactory.h">
-      <Filter>Header</Filter>
-    </ClInclude>
     <ClInclude Include="FLLogLevelFilter.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLLogModule.h">
       <Filter>Header</Filter>
     </ClInclude>
     <ClInclude Include="FLLogPoster.h">
@@ -120,15 +54,6 @@
     </ClInclude>
     <ClInclude Include="FLMyTrace.h">
       <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLLogPubEtc.h">
-      <Filter>Header\Facade</Filter>
-    </ClInclude>
-    <ClInclude Include="FLLogPubFactory.h">
-      <Filter>Header\Facade</Filter>
-    </ClInclude>
-    <ClInclude Include="FLLogPubFile.h">
-      <Filter>Header\Facade</Filter>
     </ClInclude>
     <ClInclude Include="FLLogPublisher.h">
       <Filter>Header\Facade</Filter>

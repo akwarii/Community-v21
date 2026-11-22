@@ -1,21 +1,8 @@
-
 #include "FLLogPublisher.h"
 
+FLLogPublisher::~FLLogPublisher() {}
 
-FLLogPublisher::~FLLogPublisher()
-{
-}
-
-void	FLLogPublisher::Publish( const FLLogEvent* pEvent )
-{
-	DoPublish( pEvent );
-}
-
-void	FLLogPublisher::DoneTick()
-{
-	DoDoneTick();
-}
-
-void	FLLogPublisher::DoDoneTick()
-{
+void FLLogPublisher::Publish(const FLLogEvent *pEvent) {
+  if (pEvent != NULL)
+    DoPublish(pEvent);
 }

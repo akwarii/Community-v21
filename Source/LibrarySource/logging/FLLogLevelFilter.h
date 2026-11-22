@@ -1,35 +1,27 @@
-
-#ifndef	__FLLOGLEVELFILTER_H__
-#define	__FLLOGLEVELFILTER_H__
-
+#ifndef __FLLOGLEVELFILTER_H__
+#define __FLLOGLEVELFILTER_H__
 
 #include "FLLogCommon.h"
-#include "FLLogFilter.h"
+#include "FLLogEvent.h"
 
-
-
-class	FLLogLevelFilter : public FLLogFilter
-{
+// Passes the lines of a level (FLLOG_*) and above.
+class FLLogLevelFilter {
 public:
+  FLLogLevelFilter() : m_nLevel(FLLOG_ALL) {}
 
-	FLLogLevelFilter();
-	~FLLogLevelFilter();
+  // returns the previous level
+  int SetLevel(int nLevel) {
+    const int nOldLevel = m_nLevel;
+    m_nLevel = nLevel;
+    return nOldLevel;
+  }
 
-	int		SetLevel( int nLevel );
+  bool IsPublish(const FLLogEvent *pEvent) const {
+    return pEvent != NULL && pEvent->nLevel >= m_nLevel;
+  }
 
 private:
-
-	bool	DoIsPublish( const FLLogEvent* pEvent );
-
-private:
-
-	int		m_nLevel;
-
+  int m_nLevel;
 };
-
-
-
-
-
 
 #endif

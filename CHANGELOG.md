@@ -174,6 +174,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   tax, guild siege and house settings, NPC dialogs): players never get the files only the World/Database servers read.
 - The lock of the servers and the client (`LibrarySource/thread` `CMclCritSec`/`CMclAutoLock`) is a `std::recursive_mutex` /
   `std::lock_guard` instead of a Win32 `CRITICAL_SECTION` wrapper; same names, still recursive, usable with the std lock types.
+- The logs of the servers and the client are written by spdlog 1.17 (`ThirdParty/spdlog`, header-only) instead of the old
+  `LibrarySource/logging` writer thread and file classes: same `FLERROR_LOG`/`FLINFO_LOG` macros, file names and line
+  format; warnings and errors reach the file at once (a crash or a killed server no longer loses its last lines).
 
 ### Server setup
 - The servers no longer read `MoveScript.inc` (a Release-only file mover that deleted the script after moving the listed

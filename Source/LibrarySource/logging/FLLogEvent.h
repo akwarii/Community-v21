@@ -1,51 +1,17 @@
-
-#ifndef	__FLLOGEVENT_H__
-#define	__FLLOGEVENT_H__
-
+#ifndef __FLLOGEVENT_H__
+#define __FLLOGEVENT_H__
 
 #include "FLLogCommon.h"
-#include "../memory/FLMemPooler.h"
 
-
-class	FLLogEvent
-{
-public:
-
-	static	FLLogEvent*	Alloc();
-	static	void		Free( FLLogEvent* pEvent );
-
-private:
-
-	FLLogEvent();
-	~FLLogEvent();
-
-public:
-
-	void	Set( int nLevel, const TCHAR* szFunction, const TCHAR* szFile, int nLine );
-
-	void	Format( const TCHAR* szFormat, ... );
-	void	FormatV( const TCHAR* szFormat, va_list args );
-
-	void	Clear();
-
-	MEMPOOLER_DECLARE( FLLogEvent );
-
-public:
-
-	FLLogEvent*		pNext;
-
-	int				nLevel;
-	const TCHAR *	szFunction;
-	const TCHAR *	szFile;
-	int				nLine;
-	SYSTEMTIME		tTime;
-	TCHAR			szText[FLLOG_MAX_LOG_STRING];
-
+// One log line as a publisher (the log window) sees it. The strings live only
+// for the call of FLLogPublisher::Publish: copy what you keep.
+struct FLLogEvent {
+  int nLevel;                // FLLOG_*
+  const TCHAR *szFunction;   // may be empty
+  const TCHAR *szFile;       // may be empty
+  int nLine;
+  SYSTEMTIME tTime;          // local time
+  const TCHAR *szText;
 };
-
-
-void	FLLogEventPoolDestroy();
-
-
 
 #endif
