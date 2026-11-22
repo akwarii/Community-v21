@@ -14,7 +14,7 @@ The working branch is `main`. `CHANGELOG.md` is the high-level record of what ch
   `World/`, `Model/`, `Window/` (the window layouts `Windows.csv` + `Controls.csv`, tooltips, the guide/help/tips/FAQ/tutorial tables (`DIR_CLIENT`); `Info/`: the plain window info texts, UTF-8 `.txt` read with `CScanner::LoadUtf8Text`), `Shader/`,
   `Text/` (`Languages.toml`: languages and fonts; `<language>/`: the text catalog, the `ChatFilter.txt`/`ForbiddenNames.txt` word lists and `Letters.toml`), `Audio/` (`Sounds.csv`, `Music.csv`); `Assets/` holds the git-ignored downloaded asset folders (`Model`, `Icon`, `Item`, `Theme`, `World` binaries...; `Common/path.h` `DIR_*`), `migrate-assets.ps1` moves an old flat download there. `Data/Program` holds the
   server binaries and all seven server ini files.
-- `scripts/dev` (PowerShell: smoke test, client driver, error comparison; `parity/`: the before/after dump tools for data migrations), `scripts/data` (Python: move-data, translate, checks, `export-legacy.py`: the old formats ATools reads, into `Output/atools/`).
+- `scripts/dev` (PowerShell: smoke test, client driver, error comparison; `parity/`: the before/after dump tools for data migrations), `scripts/data` (Python: move-data, translate, checks, `export-legacy.py`: the old formats ATools reads, into `Output/atools/`; `import-legacy.py`: what the GUIEditor and the WorldEditor save, back into the tables and the catalog).
 - Root scripts: `build.ps1` (builds everything and copies the binaries), `setup-server.ps1` (database/logins/start),
   `check-resources.ps1` (every referenced resource file exists), `migrate-assets.ps1`.
 - `.claude/skills`: `verify-change`, `drive-client`, `move-resources`, `translate-data`, `data-file-edits`.

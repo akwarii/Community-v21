@@ -454,6 +454,27 @@ def resdata(texts):
     return inc, txt
 
 
+def world_texts(language):
+    """world -> lines of its <world>.txt.txt (the region texts the WorldEditor reads next to the .rgn), in catalog order."""
+    worlds = {}
+    langs = ['English'] if language == 'English' else ['English', language]
+    for lang in langs:
+        base = os.path.join('Text', lang)
+        if not os.path.exists(os.path.join(RES, base, 'index.csv')):
+            continue
+        _, idx = read_csv(base + '/index.csv')
+        for r in idx:
+            m = re.fullmatch(r'World/(\w+)\.csv', r['file'])
+            if not m or not os.path.exists(os.path.join(RES, base, r['file'])):
+                continue
+            _, rows = read_csv(base + '/' + r['file'])
+            texts = worlds.setdefault(m.group(1), {})
+            for t in rows:
+                if lang == 'English' or t['key'] in texts:
+                    texts[t['key']] = t['text']
+    return {w: ['%s\t%s' % kv for kv in t.items()] for w, t in worlds.items()}
+
+
 def sound_script():
     _, rows = read_csv('Audio/Sounds.csv')
     return ['%-32s %s' % (r['id'], q(r['file'])) for r in rows]
@@ -478,22 +499,33 @@ the folder its executable is in. This folder holds every such table, written fro
   resData.inc         window layouts for the GUIEditor (Window/Windows.csv + Window/Controls.csv)
   resData.txt.txt     the window texts (Text/%(language)s/Tables/Windows.csv)
   Client/sound.inc    the sound list of the ModelEditor (Audio/Sounds.csv)
+  World/<w>/<w>.txt.txt  the region titles and descriptions of each world that has texts (Text/%(language)s/World/<w>.csv);
+                      copied over Assets/World they sit next to the world files, where the WorldEditor reads them
 
 How to use it
 -------------
 1. Put the ATools executables (WorldEditor.exe, GUIEditor.exe, ModelEditor.exe, their Qt DLLs and Plugins folder) in
    Data/Resource/Assets (git-ignored; it holds the asset folders Model, World, Theme, Weather, Sound, SFX ... ATools
    loads by relative path), or in any folder that has those asset folders (copies or directory junctions).
-2. Copy the content of this folder next to them.
+2. Copy the content of this folder next to them (World/ merges into the World asset folder).
 3. Start the editor. The WorldEditor reads Masquerade.prj, the GUIEditor resData.*, WndStyle.h, the ModelEditor
    defineSound.h and Client/sound.inc.
+4. After editing, bring the saved files back into the data:
+       py -3 -I scripts/data/import-legacy.py --dry-run      (shows what would change)
+       py -3 -I scripts/data/import-legacy.py                (writes it; --from DIR if ATools is not in Data/Resource/Assets)
+   It reads the GUIEditor files (resData.inc, resData.txt.txt, resData.h) into Window/Windows.csv, Window/Controls.csv,
+   Text/<language>/Tables/Windows.csv and Define/ResData.h, and each World/<w>/<w>.txt.txt into Text/<language>/World/<w>.csv.
+   Then export again, so this folder matches the data.
 
 What is approximate / one way
 -----------------------------
-- Nothing written by ATools flows back into the CSV/TOML data: a world the WorldEditor saves (.wld/.rgn/.dyo) is an asset
-  and is used as is; a model the ModelEditor saves likewise. A window edited in the GUIEditor (resData.inc,
-  resData.txt.txt, resData.h) has to be moved back into Window/Windows.csv, Window/Controls.csv, the catalog
-  (Text/<language>/Tables/Windows.csv) and Define/ResData.h by hand: there is no import yet.
+- Only the GUIEditor files and the world texts flow back (import-legacy.py). Everything else ATools saves is an asset the
+  game reads as it is: a world (.wld/.rgn/.dyo/.pat/.cnt/.lnd), a model (.o3d/.ani/.chr), an effect (.sfx). The tables
+  exported for display only (propMover, propItem, character, models, terrains, sounds, strings) are not read back: the
+  editors do not save them; change those in the CSV files and export again.
+- The WorldEditor renumbers the region texts of a world when it saves it (IDS_<WORLD>_WLD_000000 ... in region order, the
+  world name without its digits) and writes the new keys into the .rgn: the import replaces the world's text file with
+  the saved keys and stops if one of them is used by another file of the catalog.
 - resData.inc is written in the v21 shape (the window icon field after the texture and the RGB colour of each
   control), which the GUIEditor reads only when built with __VER >= 19 (ATools Common/Common.h defines __VER 15). Build
   the GUIEditor with __VER 19 or newer to edit these windows.
@@ -512,11 +544,14 @@ What is approximate / one way
 
 
 def main():
+    global RES
     ap = argparse.ArgumentParser(description=__doc__.split('\n')[0])
     ap.add_argument('--out', default=os.path.join(REPO, 'Output', 'atools'))
     ap.add_argument('--language', default='English')
     ap.add_argument('--encoding', choices=('utf-16', 'cp949'), default='utf-16')
+    ap.add_argument('--res', default=RES, help='the data folder to read (default Data/Resource; tests use a copy)')
     a = ap.parse_args()
+    RES = os.path.abspath(a.res)
     out = os.path.abspath(a.out)
     os.makedirs(out, exist_ok=True)
     text_enc = a.encoding
@@ -553,6 +588,10 @@ def main():
     written.append(write(out, 'resData.inc', inc, text_enc))
     written.append(write(out, 'resData.txt.txt', txt, text_enc))
     written.append(write(out, os.path.join('Client', 'sound.inc'), sound_script(), text_enc))
+    worlds = world_texts(a.language)
+    for name, lines in worlds.items():
+        write(out, os.path.join('World', name, name + '.txt.txt'), lines, text_enc)
+    written.append('World/<w>/<w>.txt.txt (%d worlds)' % len(worlds))
 
     note = ('UTF-16LE with BOM for the scripts and texts (locale independent), ASCII for the prj and prop tables.'
             if a.encoding == 'utf-16' else

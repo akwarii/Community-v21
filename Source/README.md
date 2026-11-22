@@ -26,8 +26,9 @@ GUIEditor, GUIEditor_v19, ResEditor), which replaces the old Beast, Cola, SfxEdi
 editor) has no replacement, the data is plain CSV/TOML now. It is an unmodified copy of upstream commit `36a3433` (2026-08-29),
 public domain (`ATools/LICENSE`); line endings normalised to LF like the rest of the repository. Build it with its own
 `ATools.sln`: Visual Studio 2019 or later, Qt 5.13.1 with the Qt VS add-in, the DirectX SDK and Assimp (see `ATools/README.md`);
-it is not part of `build.ps1` and is not built here. ATools reads the original resource formats: a conversion between those and
-this tree's tables comes after the data rework. Until then ATools cannot open this tree's data.
+it is not part of `build.ps1` and is not built here. ATools reads the original resource formats: `scripts/data/export-legacy.py`
+writes them from this tree's tables, and `scripts/data/import-legacy.py` brings back what the GUIEditor (windows) and the
+WorldEditor (region texts) save; the README.txt of the export explains the setup.
 Other tools kept: `FileEncryption_MFC` (encrypts the config files Neuz decrypts with `CommonDefine/FLFileEncryption`),
 `Des3Encrypter` (encrypted database passwords, read by `Database/Query.cpp`).
 Removed as obsolete: the old patch pipeline (`PatchClient_V2`, `Updater`, `ClientPatchList`, replaced by `GameSource/Launcher`

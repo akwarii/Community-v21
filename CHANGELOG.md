@@ -127,6 +127,11 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   character scripts, positional `propMover.txt`/`propItem.txt`, an `IDS_` string file, `resData.inc`/`resData.txt.txt`,
   `Client/sound.inc`, the define headers) from today's CSV/TOML data into `Output/atools/` (see its `README.txt`);
   `export-legacy-check.py` reads them the way ATools does and compares with the originals from git history.
+- New `scripts/data/import-legacy.py`: brings what the ATools editors save back into the data: GUIEditor windows
+  (`resData.inc`/`resData.txt.txt`/`resData.h` -> `Window/Windows.csv`, `Controls.csv`, the window texts, `Define/ResData.h`)
+  and the WorldEditor's region texts (`World/<w>/<w>.txt.txt` -> `Text/<language>/World/<w>.csv`). The export now also writes
+  those `.txt.txt` files: without them a WorldEditor save wrote every region without its title. A save without edits imports
+  as no change; `import-legacy-check.py` proves it by emulating the editors' saves.
 - The scheduled event manager is named after what it does, not after Lua: `Common/ScheduledEventMng.{h,cpp}` (`CScheduledEventMng`,
   was `EventLua.{h,cpp}` / `CEventLua`); the switches are `__SCHEDULED_EVENT_GIFT/CHEEREXP/SPAWN/KEEPCONNECT` (were `__EVENTLUA_*`).
   The GM command is `/event reload` (was `/lua event`).
@@ -139,8 +144,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - `scripts/dev/parity/`: the before/after dump tools that prove a data migration changes nothing (hook header, run scripts,
   `compare_dumps.py`, Lua call reader), with the steps in its README.
 - **Breaking:** the old content editors (Beast, Cola, Daisy, Miranda, SfxEditor in `Source/ToolSource`) are removed; use ATools
-  (WorldEditor, ModelEditor, GUIEditor, SfxEditor). ATools reads the original resource formats: the conversion from this tree's
-  tables comes after the data rework, until then it cannot open this tree's data.
+  (WorldEditor, ModelEditor, GUIEditor, SfxEditor). ATools reads the original resource formats: `export-legacy.py` writes them
+  from this tree's tables and `import-legacy.py` reads the edits back.
 - The ATools source is in `Source/ToolSource/ATools` (upstream commit `36a3433`, public domain), built separately with its own
   `ATools.sln` (Qt 5.13, DirectX SDK, Assimp).
 - Dead tools, libraries and binaries removed: `ToolSource` `Document/`, `Flyff Update Tool`, `Max2009Exporter`, `st`, `sExt`,
