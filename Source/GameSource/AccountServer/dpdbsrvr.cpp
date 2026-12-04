@@ -408,7 +408,7 @@ void CDPDBSrvr::OnBuyingInfo( CAr & ar, DPID /*dpid*/, LPBYTE lpBuf, u_long uBuf
 			iSerialNumber		// Serial number
 			*/
 
-			PT_AS_DBOVERLAPPED lpDbOverlappedPlus = g_xASDBManager->m_pDbIOData->Alloc();
+			PT_AS_DBOVERLAPPED lpDbOverlappedPlus = new T_AS_DBOVERLAPPED;
 			::memcpy( lpDbOverlappedPlus->lpBuf, lpBuf + sizeof(DWORD), uBufSize - sizeof(DWORD) );
 			lpDbOverlappedPlus->dwBufSize	= uBufSize - sizeof(DWORD);
 			lpDbOverlappedPlus->nQueryMode	= LOG_SM_ITEM;

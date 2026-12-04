@@ -528,7 +528,6 @@ public:
 	void	AdjustPartyQuest( DWORD dwWorldId );
 
 public:
-	MEMPOOLER_DECLARE( FLWSUser );
 
 	void AddRainbowRacePrevRankingOpenWnd();
 	void AddRainbowRaceApplicationOpenWnd();

@@ -10,7 +10,6 @@
 //#include "User.h"
 //#endif // worldserver
 
-#include <memory/FLMemPooler.h>
 #include <map>
 
 // Mode (damage increase, unique, rest, item)
@@ -207,7 +206,6 @@ private:
 
 
 public:
-	MEMPOOLER_DECLARE( CParty );
 };
 
 typedef	std::map< u_long, CParty*>	C2PartyPtr;

@@ -135,7 +135,7 @@ class CBuyingInfoManager
 							FLERROR_LOG( PROGRAM_NAME, _T( "nBufSize < 0" ) );
 						}
 
-						PT_AS_DBOVERLAPPED lpDbOverlappedPlus		= g_xASDBManager->m_pDbIOData->Alloc();
+						PT_AS_DBOVERLAPPED lpDbOverlappedPlus		= new T_AS_DBOVERLAPPED;
 						memcpy( lpDbOverlappedPlus->lpBuf, lpData, nBufSize );
 						lpDbOverlappedPlus->dwBufSize	= (DWORD)( nBufSize );
 						lpDbOverlappedPlus->nQueryMode	= LOG_SM_ITEM;

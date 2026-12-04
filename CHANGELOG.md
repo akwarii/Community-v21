@@ -185,6 +185,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - `LibrarySource/logging` is only the log macros over spdlog now (3 files): the debug-build log window, which needed an
   `FLResCommon.dll` that nothing builds, is removed with the Win32 dialog, list and combo box classes of `LibrarySource/ui`;
   `FLMyTrace` (the status text of the server windows) moved from `logging/` to `ui/`.
+- `LibrarySource/memory` is removed: its object pools (`MEMPOOLER_*` macros, `FLMemPooler`, `FLLowBufferPool`) were switched off
+  long ago and only called `new`/`delete`; the code allocates directly now (the network buffers were freed with `delete`
+  instead of `delete[]`, fixed). One project less in `library80.sln` and `FLMemory.lib` is no longer linked.
 
 ### Server setup
 - The servers no longer read `MoveScript.inc` (a Release-only file mover that deleted the script after moving the listed

@@ -12,7 +12,6 @@
 #include "..\AIInterface\ActionMover.h"
 #include "SkillInfluence.h"
 #include "CooltimeMgr.h"
-#include <memory/FLMemPooler.h>
 
 #ifdef __WORLDSERVER
 	#include "NpcProperty.h"
@@ -1686,7 +1685,6 @@ public:
 
 	bool	CheckAttackDistance( CObj* pTarget, const DWORD AttackRangeType );
 
-	MEMPOOLER_DECLARE( CMover );
 
 
 #ifdef __CLIENT

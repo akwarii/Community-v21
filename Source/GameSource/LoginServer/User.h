@@ -6,7 +6,6 @@
 #include <map>
 #include <string>
 
-#include <memory/FLMemPooler.h>
 #include <network/FLDPMng.h>
 
 //	mulcom	BEGIN100409	NPROTECT
@@ -64,7 +63,6 @@ public:
 	BOOL	GetAuth() { return m_bAuth; }
 
 public:
-	MEMPOOLER_DECLARE( CUser );
 };
 
 typedef std::map<DPID, CUser*>	C2User;

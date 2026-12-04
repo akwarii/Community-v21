@@ -110,7 +110,6 @@ CDbManager::CDbManager()
 
 	m_idPlayer	= 0;
 	//	mulcom	BEGIN100415	Use memory pool for DB_OVERLAPPED_PLUS.
-	m_pDbIOData		= new FLMemPooler<DB_OVERLAPPED_PLUS>( 1024 );
 	//	mulcom	END100415	Use memory pool for DB_OVERLAPPED_PLUS.
 
 
@@ -145,7 +144,6 @@ void CDbManager::Clear( void )
 
 	m_AccountCacheMgr.Clear();
 
-	SAFE_DELETE( m_pDbIOData );
 }
 
 void CDbManager::CreatePlayer( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
@@ -7217,14 +7215,14 @@ void CDbManager::call_uspXXXMultiServer( CQuery* pQuery, LPDB_OVERLAPPED_PLUS po
 
 DB_OVERLAPPED_PLUS*		CDbManager::AllocRequest( void )
 {
-	DB_OVERLAPPED_PLUS* ptr	= m_pDbIOData->Alloc();
+	DB_OVERLAPPED_PLUS* ptr	= new DB_OVERLAPPED_PLUS;
 	memset( ptr, 0, sizeof(*ptr) );
 	return ptr;
 }
 void	CDbManager::FreeRequest( DB_OVERLAPPED_PLUS* pOverlappedPlus )
 {
 	SAFE_DELETE_ARRAY( pOverlappedPlus->lpBuf );
-	m_pDbIOData->Free( pOverlappedPlus );
+	delete pOverlappedPlus;
 }
 
 void	CDbManager::MakeRequest( DB_OVERLAPPED_PLUS* pOverlappedPlus,  LPBYTE lpBuf, u_long uBufSize )

@@ -4,7 +4,6 @@
 #include "../thread/FLAutoLock.h"
 
 
-MEMPOOLER_IMPLEMENT( CClientSockE, 128 );
 
 
 CClientSockE::CClientSockE( FLStreamProtocol* pProtocol )

@@ -41,7 +41,6 @@ class	FLASDBManager
 		HANDLE							m_hDbWorkerThreadTerminate[DEFAULT_DB_WORKER_THREAD_NUM];
 
 	public:
-		FLMemPooler<T_AS_DBOVERLAPPED>*	m_pDbIOData;
 		HANDLE							m_hDbCompletionPort;
 		char							m_szLoginPWD[256];
 		char							m_szLogPWD[256];

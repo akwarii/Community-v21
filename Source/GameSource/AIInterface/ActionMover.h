@@ -8,7 +8,6 @@
 #ifdef __CLIENT
 #include <TailEffectMng.h>
 #endif
-#include <memory/FLMemPooler.h>
 
 #ifdef __CLIENT
 extern CDamageNumMng g_DamageNumMng;
@@ -156,7 +155,6 @@ public:
 	DWORD			OnDamageMsgC( DWORD dwMsg, CMover* pAttacker, DWORD dwAtkFlags, int nParam );
 #endif	// __CLIENT
 
-	MEMPOOLER_DECLARE( CActionMover );
 
 protected:
 	void			Init();

@@ -66,9 +66,7 @@ extern	CWorldMng	g_WorldMng;
 /*----------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
 #ifdef __INTERNALSERVER
-	MEMPOOLER_IMPLEMENT( FLWSUser, 5 );
 #else	// __INTERNALSERVER
-	MEMPOOLER_IMPLEMENT( FLWSUser, 512 );
 #endif	// __INTERNALSERVER
 
 

@@ -6,7 +6,6 @@ class CAccountCacheMgr
 {
 private:
 	std::map<std::string, ACCOUNT_CACHE*>	m_2Account;
-	FLMemPooler<ACCOUNT_CACHE>*	m_pAccountMemPooler;
 	std::list< ACCOUNT_CACHE* >		m_list;
 	int							m_nAlloc;
 public:

@@ -175,7 +175,6 @@ void*	FLNormalProtocol::GetNextStream( void* pStream )
 #include "../crypto/FLCRC32.h"
 #include "../crypto/FLXOR.h"
 
-MEMPOOLER_IMPLEMENT( FLXORProtocol, 512 );
 
 
 

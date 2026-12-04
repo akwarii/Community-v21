@@ -8,6 +8,8 @@
 #include "FLServerSockE.h"
 #include "FLClientSockE.h"
 
+#include <list>
+
 #define	NEWSOCKETMSG	(DWORD)-3
 #define	CLOSEIOWORKERMSG	(DWORD)-2
 #define	INVALIDSOCKMSG	(DWORD)-4

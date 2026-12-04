@@ -1845,7 +1845,6 @@ HRESULT CSfxMng::DeleteDeviceObjects()
 }
 
 #ifdef __CLIENT
-MEMPOOLER_IMPLEMENT( CSfxModel, 256 );
 #endif	// __CLIENT
 CSfxModel::CSfxModel()
 {

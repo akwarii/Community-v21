@@ -2103,7 +2103,6 @@ BOOL CTexturePack::LoadScript( LPDIRECT3DDEVICE9 pd3dDevice, LPCTSTR pszFileName
 
 
 #ifdef __CLIENT
-MEMPOOLER_IMPLEMENT( CDamageNum, 32 );
 
 void CDamageNum::Process()
 {

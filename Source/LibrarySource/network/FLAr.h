@@ -4,7 +4,6 @@
 #pragma once
 
 #include "FLNetworkCommon.h"
-#include "../memory/FLLowBufferPool.h"
 
 
 class CAr
@@ -65,7 +64,6 @@ public:
 
 private:
 
-	static FLLowBufferPool< nGrowSize, 128 >	m_cLowPool;
 
 	// For pointers, use the Write*(), Read*() family of functions.
 	template< typename T >

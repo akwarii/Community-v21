@@ -9,7 +9,6 @@
 #include "../dump/FLDumpCommon.h"
 
 
-FLLowBufferPool< CAr::nGrowSize, 128 >	CAr::m_cLowPool;
 
 
 CAr::CAr( void* lpBuf, u_long nBufSize )
@@ -23,7 +22,7 @@ CAr::CAr( void* lpBuf, u_long nBufSize )
 	else
 	{
 		m_nMode			= store;
-		m_lpBufStart	= m_cLowPool.Alloc( nGrowSize );
+		m_lpBufStart	= new BYTE[ nGrowSize ];
 		m_nBufSize		= nGrowSize;
 	}
 
@@ -39,7 +38,7 @@ CAr::CAr( u_long nBufSize )
 	}
 
 	m_nMode = store;
-	m_lpBufStart = m_cLowPool.Alloc( nBufSize );
+	m_lpBufStart = new BYTE[ nBufSize ];
 
 	FLASSERT( m_lpBufStart );
 	m_nBufSize	= nBufSize;
@@ -51,7 +50,7 @@ CAr::~CAr()
 {
 	if( IsStoring() )
 	{
-		m_cLowPool.Free( m_lpBufStart, m_nBufSize );
+		delete[] m_lpBufStart;
 	}
 }
 
@@ -259,9 +258,9 @@ void CAr::Grow()
 	{
 		u_long nExtension	= m_nBufSize * 2;
 
-		LPBYTE pTemp = m_cLowPool.Alloc( nExtension );
+		LPBYTE pTemp = new BYTE[ nExtension ];
 		memcpy( pTemp, m_lpBufStart, uOffset );
-		m_cLowPool.Free( m_lpBufStart, m_nBufSize );
+		delete[] m_lpBufStart;
 
 		m_lpBufStart	= pTemp;
 		m_nBufSize		= nExtension;
@@ -301,9 +300,9 @@ void CAr::ReelIn( u_long uOffset )
 
 	if( m_nBufSize > nGrowSize )
 	{
-		LPBYTE pTemp = m_cLowPool.Alloc( nGrowSize );
+		LPBYTE pTemp = new BYTE[ nGrowSize ];
 		::memcpy( pTemp, m_lpBufStart, uOffset );
-		m_cLowPool.Free( m_lpBufStart, m_nBufSize );
+		delete[] m_lpBufStart;
 
 		m_lpBufStart	= pTemp;
 		m_nBufSize		= nGrowSize;

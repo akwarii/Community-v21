@@ -219,7 +219,6 @@ WORD CGuildTable::GetMaxMemeber( int nLevel) const
 
 //________________________________________________________________________________
 
-MEMPOOLER_IMPLEMENT( CGuildMember, 512 );
 
 
 CGuildMember::CGuildMember()
@@ -270,7 +269,6 @@ CGuildMember & CGuildMember::operator = ( CGuildMember & source )
 }
 
 //________________________________________________________________________________
-MEMPOOLER_IMPLEMENT( CGuild, 128 );
 
 int	CGuild::sm_anMaxMemberSize[MAX_GUILD_LEVEL]	=
 	{	30, 30, 32, 32, 34, 34, 36, 36, 38, 38, 40, 40, 42, 42, 44, 44, 46, 46, 48, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60, 61, 62, 63, 64, 65, 66, 67, 68, 69, 70, 71, 72, 73, 74, 75, 76, 77, 80 };

@@ -358,9 +358,6 @@ void ExitInstance( void )
 	g_DbManager.Clear();
 	g_GuildMng.Clear();
 
-	MEMPOOLER_DESTROY( CGuildMember );
-	MEMPOOLER_DESTROY( CGuild );
-	MEMPOOLER_DESTROY( CMover );
 
 	CDbControllerTimer::GetInstance()->Destroy();
 	// Remove the lord system collaborating objects

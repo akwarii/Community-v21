@@ -1,7 +1,6 @@
 #ifndef __AI_KRRR_H
 #define __AI_KRRR_H
 
-#include <memory/FLMemPooler.h>
 
 class CAIKrrr : public CAIInterface
 {
@@ -52,7 +51,6 @@ public:
 	virtual BOOL			IsIdleMode();
 
 public:
-	MEMPOOLER_DECLARE( CAIKrrr );
 
 	DECLARE_AISTATE( CAIKrrr )
 };

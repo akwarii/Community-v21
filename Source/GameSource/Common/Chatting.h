@@ -1,7 +1,6 @@
 #ifndef __CHATTING_H__
 #define	__CHATTING_H__
 
-#include <memory/FLMemPooler.h>
 #include <map>
 
 #define MAX_CHATTINGMEMBER	512
@@ -36,7 +35,6 @@ public:
 	void	Serialize( CAr & ar );
 	int		GetChattingMember() { return m_nSizeofMember; }
 public:
-	MEMPOOLER_DECLARE( CChatting );
 };
 
 typedef	std::map< u_long, CChatting*>	C2CharttingPtr;

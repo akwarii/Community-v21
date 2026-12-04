@@ -252,7 +252,7 @@ void CDPCertifier::OnCertify( CAr & ar, DPID dpid, LPBYTE /*lpBuf*/, u_long /*uB
 		}
 	}
 
-	LPDB_OVERLAPPED_PLUS pData	= g_DbManager.m_pDbIOData->Alloc();
+	LPDB_OVERLAPPED_PLUS pData	= new DB_OVERLAPPED_PLUS;
 	memset( &pData->AuthInfo.AccountInfo, 0, sizeof(pData->AuthInfo.AccountInfo) );
 
 	FLStrcpy( pData->AuthInfo.AccountInfo.szAccount, _countof( pData->AuthInfo.AccountInfo.szAccount ), pszAccount );
@@ -295,7 +295,7 @@ void CDPCertifier::OnCloseExistingConnection( CAr & ar, DPID dpid, LPBYTE /*lpBu
 	if( pszAccount[0] == '\0' )
 		return;
 
-	LPDB_OVERLAPPED_PLUS pData	= g_DbManager.m_pDbIOData->Alloc();
+	LPDB_OVERLAPPED_PLUS pData	= new DB_OVERLAPPED_PLUS;
 	FLStrcpy( pData->AuthInfo.AccountInfo.szAccount, _countof( pData->AuthInfo.AccountInfo.szAccount ), pszAccount );
 	FLStrLowercase( pData->AuthInfo.AccountInfo.szAccount, _countof( pData->AuthInfo.AccountInfo.szAccount ) );
 	FLStrcpy( pData->AuthInfo.AccountInfo.szPassword, _countof( pData->AuthInfo.AccountInfo.szPassword ), pszPwd );

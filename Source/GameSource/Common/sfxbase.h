@@ -301,7 +301,6 @@ public:
 	BOOL Process(void);
 	BOOL SetFrame( int nFrame );
 #ifdef __CLIENT
-	MEMPOOLER_DECLARE( CSfxModel );
 #endif	// __CLIENT
 };
 

@@ -11,7 +11,6 @@ extern	CDPLoginSrvr		g_dpLoginSrvr;
 extern	CDPDatabaseClient	g_dpDBClient;
 extern	CDPCoreClient		g_dpCoreClient;
 
-MEMPOOLER_IMPLEMENT( CUser, 1024 );
 
 CUser::CUser( DPID dpid )
 {

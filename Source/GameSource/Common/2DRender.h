@@ -305,7 +305,6 @@ public:
 	void Process();
 	void Render(CTexturePack *textPackNum);
 #ifdef __CLIENT
-	MEMPOOLER_DECLARE( CDamageNum );
 #endif	// __CLIENT
 };
 

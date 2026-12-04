@@ -6,7 +6,6 @@
 #include "FLNetworkCommon.h"
 
 #include <map>
-#include "../memory/FLMemPooler.h"
 
 typedef struct	_CONNECTIONREQUEST
 {
@@ -47,12 +46,10 @@ private:
 
 private:
 
-	typedef	FLMemPooler< CONNECTIONREQUEST >	CONNECTION_REQUEST_POOL;
 
 	DWORD						m_dwStartTick;
 	DWORD						m_adwAddr[MAX_ADDR];
 	int							m_nAddr;
-	CONNECTION_REQUEST_POOL*	m_pPool;
 
 };
 

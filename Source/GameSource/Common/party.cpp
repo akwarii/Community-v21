@@ -25,7 +25,6 @@ extern CWorldMng   g_WorldMng;
 
 #include "playerdata.h"	//sun: 11, Character info integration
 
-MEMPOOLER_IMPLEMENT( CParty, 512 );
 
 #include "InstanceDungeonParty.h"
 

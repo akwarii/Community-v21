@@ -1,7 +1,6 @@
 #ifndef __ACCOUNT_H__
 #define	__ACCOUNT_H__
 
-#include <memory/FLMemPooler.h>
 #include <map>
 #include <string>
 
@@ -69,7 +68,6 @@ public:
 
 public:
 
-	MEMPOOLER_DECLARE( CAccount );
 
 };
 

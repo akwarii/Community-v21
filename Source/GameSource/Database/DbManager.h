@@ -16,7 +16,6 @@
 #include "Query.h"
 #include <network/FLAr.h>
 #include <network/FLDPMng.h>
-#include <memory/FLMemPooler.h>
 #include <Misc.h>
 #include "..\Network\Objects\Obj.h"
 #include "AccountCacheMgr.h"
@@ -1505,7 +1504,6 @@ public:
 	void	FreeRequest( DB_OVERLAPPED_PLUS* pOverlappedPlus );
 	void	MakeRequest( DB_OVERLAPPED_PLUS* pOverlappedPlus,  LPBYTE lpBuf, u_long uBufSize );
 
-	FLMemPooler<DB_OVERLAPPED_PLUS>*	m_pDbIOData;
 
 	std::vector<__GCRESULTVALUEGUILD>			m_GCResultValueGuild;		// Guild war result value
 	std::vector<__GCRESULTVALUEPLAYER>			m_GCResultValuePlayer;		// Guild war result value

@@ -59,7 +59,6 @@ private:
 
 public:
 
-	MEMPOOLER_DECLARE( CClientSockE );
 
 };
 

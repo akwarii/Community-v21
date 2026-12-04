@@ -75,7 +75,7 @@ u_int __stdcall GPotatoAuthWorker( LPVOID pParam )
 
 		if( pov != NULL )
 		{
-			g_DbManager.m_pDbIOData->Free( pov );
+			delete pov;
 			pov = NULL;
 		}
 	}

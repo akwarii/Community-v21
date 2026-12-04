@@ -217,7 +217,7 @@ void CDPAccountClient::OnAddAccount( CAr & ar, DPID dpid )
 		CUser* pUser	= CUserMng::GetInstance()->GetUser( dpid );
 		if( pUser )
 		{
-			LPDB_OVERLAPPED_PLUS pData	= g_DbManager.m_pDbIOData->Alloc();
+			LPDB_OVERLAPPED_PLUS pData	= new DB_OVERLAPPED_PLUS;
 			memset( &pData->AuthInfo, 0, sizeof( pData->AuthInfo ) );
 			FLStrcpy( pData->AuthInfo.AccountInfo.szAccount, _countof( pData->AuthInfo.AccountInfo.szAccount ), pUser->GetAccount() );
 			pData->nQueryMode		= ACCOUNT_LOGOUT;
@@ -268,7 +268,7 @@ void	CDPAccountClient::OnLogoutAccount( CAr & ar, DPID /*dpid*/ )
 	char szAccount[MAX_ACCOUNT] = { 0, };
 	ar.ReadString( szAccount, _countof( szAccount ) );
 
-	LPDB_OVERLAPPED_PLUS pData	= g_DbManager.m_pDbIOData->Alloc();
+	LPDB_OVERLAPPED_PLUS pData	= new DB_OVERLAPPED_PLUS;
 	memset( &pData->AuthInfo, 0, sizeof( pData->AuthInfo ) );
 	FLStrcpy( pData->AuthInfo.AccountInfo.szAccount, _countof( pData->AuthInfo.AccountInfo.szAccount ), szAccount );
 	pData->nQueryMode		= ACCOUNT_LOGOUT;

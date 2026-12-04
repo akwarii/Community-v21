@@ -383,19 +383,12 @@ void ExitInstance( void )
 
 	g_WorldMng.Free();
 
-	MEMPOOLER_DESTROY( FLWSUser );
-	MEMPOOLER_DESTROY( CMover );
-	MEMPOOLER_DESTROY( CActionMover );
-	MEMPOOLER_DESTROY( CAIMonster );
-	MEMPOOLER_DESTROY( CItem );
 
 	g_PartyMng.Clear();
 
-	MEMPOOLER_DESTROY( CParty );
 
 	g_ChattingMng.Clear();
 
-	MEMPOOLER_DESTROY( CChatting );
 
 	g_GuildWarMng.Clear();
 
@@ -403,19 +396,9 @@ void ExitInstance( void )
 
 	CHousingMng::GetInstance()->Clear();
 
-	MEMPOOLER_DESTROY( CGuildMember );
-	MEMPOOLER_DESTROY( CGuild );
-	MEMPOOLER_DESTROY( CAIPet );
-	MEMPOOLER_DESTROY( CAIKrrr );
-	MEMPOOLER_DESTROY( CAIGuard );
-	MEMPOOLER_DESTROY( CAIClockWorks );
-	MEMPOOLER_DESTROY( CAIBigMuscle );
-	MEMPOOLER_DESTROY( CAIBear );
 
 	UninitializeNetLib();
 
-	MEMPOOLER_DESTROY( CAIPet );
-	MEMPOOLER_DESTROY( CAIAggroNormal );
 	g_pTeleportMapUserPointMng->Shutdown();
 
 	g_Object3DMng.Destroy();

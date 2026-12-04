@@ -8,8 +8,6 @@ Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "dump", "dump\dump80.vcxproj
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "logging", "logging\logging80.vcxproj", "{A68E9161-DB03-41F4-B913-8D73A559047E}"
 EndProject
-Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "memory", "memory\memory80.vcxproj", "{A51D6169-3337-4313-88DF-26A60DA48B32}"
-EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "network", "network\network80.vcxproj", "{E8BE6FC6-BEB9-488A-A8EC-DCB236EB3479}"
 EndProject
 Project("{8BC9CEB8-8B4A-11D0-8D11-00A0C91BC942}") = "thread", "thread\thread80.vcxproj", "{3F4AA711-B716-4E05-A96C-C48F197847BD}"
@@ -38,10 +36,6 @@ Global
 		{A68E9161-DB03-41F4-B913-8D73A559047E}.ReleaseDll|Win32.Build.0 = ReleaseDll|Win32
 		{A68E9161-DB03-41F4-B913-8D73A559047E}.ReleaseDll|x64.ActiveCfg = ReleaseDll|x64
 		{A68E9161-DB03-41F4-B913-8D73A559047E}.ReleaseDll|x64.Build.0 = ReleaseDll|x64
-		{A51D6169-3337-4313-88DF-26A60DA48B32}.ReleaseDll|Win32.ActiveCfg = ReleaseDll|Win32
-		{A51D6169-3337-4313-88DF-26A60DA48B32}.ReleaseDll|Win32.Build.0 = ReleaseDll|Win32
-		{A51D6169-3337-4313-88DF-26A60DA48B32}.ReleaseDll|x64.ActiveCfg = ReleaseDll|x64
-		{A51D6169-3337-4313-88DF-26A60DA48B32}.ReleaseDll|x64.Build.0 = ReleaseDll|x64
 		{E8BE6FC6-BEB9-488A-A8EC-DCB236EB3479}.ReleaseDll|Win32.ActiveCfg = ReleaseDll|Win32
 		{E8BE6FC6-BEB9-488A-A8EC-DCB236EB3479}.ReleaseDll|Win32.Build.0 = ReleaseDll|Win32
 		{E8BE6FC6-BEB9-488A-A8EC-DCB236EB3479}.ReleaseDll|x64.ActiveCfg = ReleaseDll|x64

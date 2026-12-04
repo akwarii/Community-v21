@@ -3,7 +3,6 @@
 #include "FLTeleportMapUserPoints.h"
 
 
-MEMPOOLER_IMPLEMENT( FLTeleportMapUserPoints, 512 );
 
 FLTeleportMapUserPoints::FLTeleportMapUserPoints()
 {

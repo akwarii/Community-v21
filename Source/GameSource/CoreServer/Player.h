@@ -3,7 +3,6 @@
 
 #pragma once
 
-#include <memory/FLMemPooler.h>
 #include <rtmessenger.h>
 
 enum TAG_RESULT
@@ -43,7 +42,6 @@ public:
 
 public:
 
-	MEMPOOLER_DECLARE( CPlayer );
 
 };
 

@@ -621,19 +621,6 @@ HRESULT CNeuzApp::FinalCleanup()
 	g_GuildWarMng.Clear();
 	g_GuildMng.Clear();
 
-	MEMPOOLER_DESTROY( CParty );
-	MEMPOOLER_DESTROY( CChatting );
-	MEMPOOLER_DESTROY( CGuildMember );
-	MEMPOOLER_DESTROY( CGuild );
-	MEMPOOLER_DESTROY( CMover );
-	MEMPOOLER_DESTROY( CActionMover );
-	MEMPOOLER_DESTROY( CItem );
-	MEMPOOLER_DESTROY( CDamageNum );
-	MEMPOOLER_DESTROY( CSfxGenMoveMark );
-	MEMPOOLER_DESTROY( CSfxGenWaterCircle );
-	MEMPOOLER_DESTROY( CSfxGenNormalDmg01 );
-	MEMPOOLER_DESTROY( CSfxModel );
-	MEMPOOLER_DESTROY( CSfxGenRainCircle );
 
 	// Remove lord cooperation objects
 	CCLord::Instance()->DestroyColleagues();		//sun: 12, Lord

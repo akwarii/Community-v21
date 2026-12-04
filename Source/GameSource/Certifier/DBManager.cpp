@@ -36,7 +36,6 @@ extern	int		PHILIPPINES_AUTH_PORT_IPBONUS;
 /////////////////////////////////////////////////////////////////////////////////////////////////
 CDbManager::CDbManager()
 {
-	m_pDbIOData		= new FLMemPooler<DB_OVERLAPPED_PLUS>(512);
 	for( int i = 0; i < DEFAULT_DB_WORKER_THREAD_NUM; i++ )
 	{
 		m_hIOCP[i]	= NULL;
@@ -50,7 +49,6 @@ CDbManager::CDbManager()
 
 CDbManager::~CDbManager()
 {
-	SAFE_DELETE( m_pDbIOData );
 }
 
 TCHAR*	CDbManager::GetDBConnectString( DB_CONNECT_TYPE nType )
@@ -556,7 +554,7 @@ u_int __stdcall DbWorkerThread( LPVOID nIndex )
 
 		if( pData != NULL )
 		{
-			g_DbManager.m_pDbIOData->Free( pData );
+			delete pData;
 			pData = NULL;
 		}
 	}

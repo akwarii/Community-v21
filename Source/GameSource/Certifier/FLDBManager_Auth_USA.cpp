@@ -80,7 +80,7 @@ u_int __stdcall USAAuthWorker( LPVOID pParam )
 
 		if( pov != NULL )
 		{
-			g_DbManager.m_pDbIOData->Free( pov );
+			delete pov;
 			pov = NULL;
 		}
 	}

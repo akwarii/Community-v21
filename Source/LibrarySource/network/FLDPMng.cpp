@@ -282,12 +282,8 @@ BOOL InitializeNetLib()
 
 void UninitializeNetLib()
 {
-	MEMPOOLER_DESTROY( CClientSock );
-	MEMPOOLER_DESTROY( CClientSockE );
 
-	MEMPOOLER_DESTROY( CBuffer );
 
-	MEMPOOLER_DESTROY( FLXORProtocol );
 
 	WSACleanup();
 }

@@ -16,7 +16,6 @@ extern	CDPDatabaseClient	g_dpDatabaseClient;
 extern CDPCoreSrvr			g_dpCoreSrvr;
 CPlayerMng	g_PlayerMng;
 
-MEMPOOLER_IMPLEMENT( CPlayer, 512 );
 
 CPlayer::CPlayer( u_long idPlayer, const CHAR* pszPlayer, const CHAR* pszAccount )
 {

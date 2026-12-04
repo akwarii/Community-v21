@@ -3,7 +3,6 @@
 
 
 #include "FLNetworkCommon.h"
-#include "../memory/FLLowBufferPool.h"
 
 
 
@@ -60,9 +59,7 @@ public:
 
 public:
 
-	static	FLLowBufferPool< MAX_BUFFER, 512 >	m_cLowPool;
 
-	MEMPOOLER_DECLARE( CBuffer );
 
 };
 

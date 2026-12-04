@@ -79,9 +79,7 @@ extern	CGuildWarMng	g_GuildWarMng;
 extern	BOOL CanAdd( DWORD dwGold, int nPlus );
 
 #ifdef __WORLDSERVER
-MEMPOOLER_IMPLEMENT( CMover, 1024 );
 #else	// __WORLDSERVER
-MEMPOOLER_IMPLEMENT( CMover, 128 );
 #endif	// __WORLDSERVER
 
 

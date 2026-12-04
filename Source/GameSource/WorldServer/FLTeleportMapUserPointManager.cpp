@@ -106,7 +106,6 @@ void	FLTeleportMapUserPointManager::Clear()
 
 	m_mapUserPoints.clear();
 
-	MEMPOOLER_DESTROY( FLTeleportMapUserPoints );
 }
 
 bool	FLTeleportMapUserPointManager::CanUseTeleportMapItem( FLWSUser* pUser, DWORD /*dwItemObjID*/ )

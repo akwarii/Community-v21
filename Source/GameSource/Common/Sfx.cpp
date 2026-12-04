@@ -12,10 +12,6 @@ extern	CDPClient	g_DPlay;
 extern	CParty g_Party;
 
 
-MEMPOOLER_IMPLEMENT( CSfxGenNormalDmg01, 128 );
-MEMPOOLER_IMPLEMENT( CSfxGenMoveMark, 4 );
-MEMPOOLER_IMPLEMENT( CSfxGenWaterCircle, 64 );
-MEMPOOLER_IMPLEMENT( CSfxGenRainCircle, 64 );
 
 
 CSfxGenMoveMark* g_pMoveMark=NULL;
