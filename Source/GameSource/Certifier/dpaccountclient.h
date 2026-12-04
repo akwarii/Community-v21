@@ -19,7 +19,6 @@ public:
 	void SendAddAccount( char* lpAddr, LPCTSTR lpszAccount, BYTE cbAccountFlag, DPID idFrom, int fCheck, const char* szCheck, const char* szBak, DWORD dwPCBangClass, const CTime tmBirthDate );
 
 	void	SendRemoveAccount( DPID idFrom );
-	void	SendRoute( DWORD dwIdofServer, u_long uIdofMulti, DPID idFrom );
 	void	SendPing( DPID idFrom );
 	void	SendCloseExistingConnection( const char* lpszAccount );
 	void	SendPacket( DWORD dwDPID, const FLPacket* pPacket );

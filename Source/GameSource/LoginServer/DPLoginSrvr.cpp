@@ -49,12 +49,6 @@ void	CDPLoginSrvr::SetUseGameGuard()
 	m_bUseGameGuard	= true;
 }
 
-void	CDPLoginSrvr::ResetUseGameGuard()
-{
-	m_bUseGameGuard	= false;
-
-	return;
-}
 
 bool	CDPLoginSrvr::IsUseGameGuard()
 {

@@ -28,7 +28,6 @@ class CUser
 		BYTE	m_byConnectLevel;		//	( ref. _CONNECT_LEVEL )
 
 	public:
-		BYTE	SetConnectLevel( BYTE byConnectLevel );
 		BYTE	GetConnectLevel();
 	//	END100616	WARNINGCODE
 	//////////////////////////////////////////////////////////////////////////

@@ -102,15 +102,6 @@ void CDPCacheSrvr::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 	}
 }
 
-bool	CDPCacheSrvr::IsEmptyConnectedClient()
-{
-	if( m_apServer.empty() == false )
-	{
-		return false;
-	}
-
-	return true;
-}
 
 void CDPCacheSrvr::SendProcServerList( DPID dpid )
 {
@@ -449,12 +440,6 @@ void CDPCacheSrvr::SendFriendIntercept( CPlayer* pPlayer, u_long uFriendid )
 	SEND( ar, this, pPlayer->dpidCache );
 }
 
-void CDPCacheSrvr::SendOneFriendState( CPlayer* pTo, u_long uidPlayer, DWORD dwState )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_ONEFRIEMDSTATE, pTo->dpidUser );
-	ar << uidPlayer << dwState;
-	SEND( ar, this, pTo->dpidCache );
-}
 
 void CDPCacheSrvr::SendModifyMode( DWORD dwMode, BYTE f, u_long idFrom, CPlayer* pTo )
 {

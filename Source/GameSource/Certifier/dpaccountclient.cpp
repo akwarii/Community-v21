@@ -75,13 +75,6 @@ void CDPAccountClient::SendRemoveAccount( DPID idFrom )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-void CDPAccountClient::SendRoute( DWORD dwIdofServer, u_long uIdofMulti, DPID idFrom )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_ROUTE, idFrom );
-	ar << dwIdofServer;
-	ar << uIdofMulti;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
 void CDPAccountClient::SendPing( DPID idFrom )
 {
