@@ -52,6 +52,10 @@ Left for step 3:
 
 The cleanup session is now writing a new launcher/patcher (`Source/GameSource/Launcher`, x64 primary). After that it moves `LibrarySource/thread` to `std::mutex`.
 
+State 2026-12-04: `thread` is header-only (`std::recursive_mutex`); `LibrarySource/memory` is removed (fec63128); `logging` sits on spdlog
+(`ThirdParty/spdlog`, header-only, x86 + x64); `ui` is only `FLUIMessageLoop` + `FLMyTrace`. The library projects left for step 4:
+`bugtrap`, `common`, `crypto`, `dump`, `logging`, `network`, `ui`.
+
 ### 2.2 Code that assumes 32-bit
 
 | Hazard | Count (grep) | Notes |
