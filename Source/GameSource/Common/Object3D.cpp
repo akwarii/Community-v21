@@ -2541,30 +2541,6 @@ void	CObject3D::Skining( GMOBJECT * /*pObj*/, const D3DXMATRIX * /*mBones*/ )
 */
 }
 
-// executed after all bone transformations are done.
-// recalculate physique vertices according to the bones and generate world coordinates
-// copy the vertices generated in world coordinates into the vertex buffer
-HRESULT		CObject3D::SetVertexBuffer( GMOBJECT * /*pObj*/ )
-{
-/*
-	CUSTOMVERTEX	*_pVB = pObj->_pVB;			// temporary buffer for skinning
-	WORD			*pIB;
-	D3DXVECTOR3		*pVList;
-	int				nMax = pObj->m_nMaxVB;		//
-
-	// only the WorldPos value needs to be updated, so
-	// copy only the WorldPos value calculated in Skining().
-	pIB    = pObj->m_pIIB;
-	pVList = pObj->_pVertexUpdate;
-	while( nMax-- )
-	{
-		_pVB->position = pVList[ *pIB ];
-		_pVB ++;
-		pIB ++;
-	}
-*/
-	return S_OK;
-}
 
 // send the vertex buffer updated by skinning to the d3d vertex buffer.
 //

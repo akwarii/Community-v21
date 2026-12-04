@@ -226,7 +226,6 @@ public:
 	BOOL			IsInterpriterMode() { return process == INTERPRITER; }
 	int				GetProcessMode() { return process; }
 	int				GetToken( BOOL bComma = FALSE );
-	int				GetToken_NoDef( BOOL bComma = FALSE );
 	void			GetLastFull();
 	void			LoadString();
 

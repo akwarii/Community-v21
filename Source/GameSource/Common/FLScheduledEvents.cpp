@@ -574,15 +574,6 @@ FLScheduledEvents::TroupeExps() const {
   return vecTroupes;
 }
 
-std::vector<const FLScheduledEvents::DailyKeepConnect *>
-FLScheduledEvents::DailyKeepConnects() const {
-  std::vector<const DailyKeepConnect *> vecDailies;
-  for (const Event &rEvent : m_vecEvents)
-    if (rEvent.state == 1)
-      for (const DailyKeepConnect &kDaily : rEvent.dailyKeepConnects)
-        vecDailies.push_back(&kDaily);
-  return vecDailies;
-}
 
 std::vector<std::string> FLScheduledEvents::EventListText() const {
   std::vector<std::string> vecLines;

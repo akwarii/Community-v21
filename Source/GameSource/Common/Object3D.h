@@ -348,7 +348,6 @@ static 	BOOL IsAnimateFile( LPCTSTR szFileName );		// does szFileName have an an
 	void	ComputeInterval(float fVV0,float fVV1,float fVV2,float fD0,float fD1,float fD2,float fD0D1,float fD0D2,float &fA,float &fB,float &fC,float &fX0,float &fX1);
 
 	void	Skining( GMOBJECT *pObj, const D3DXMATRIX *mBones );
-	HRESULT	SetVertexBuffer( GMOBJECT *pObj );
 	void	Animate( FLOAT fFrameCurrent, int nNextFrame );
 #ifndef __WORLDSERVER
 	void    SetState( MATERIAL_BLOCK* pBlock, int nEffect, DWORD dwBlendFactor );

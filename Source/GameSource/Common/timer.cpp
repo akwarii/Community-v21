@@ -70,10 +70,6 @@ double CTimer::GetLeftTime( void )
 	return ( GetTime() - m_curTime );
 }
 
-float CTimer::GetInterval( void )
-{
-	return m_fInterval;
-}
 
 void CTimer::operator()( void )
 {
@@ -304,38 +300,12 @@ BOOL CSkipTimer::Over( void )
 	return FALSE;
 }
 
-BOOL CSkipTimer::IsNeedSkip( void )
-{
-	if (GetTime() > m_curTime+m_fInterval)
-		return TRUE;
-	return FALSE;
-}
 
 void CSkipTimer::Skip( void )
 {
 	m_curTime	+= m_fInterval;
 }
 
-BOOL CSkipTimer::IsMaxSkip( void )
-{
-	double time = GetTime();
-
-	time	= ( time - m_curTime ) / m_fInterval;
-
-	if( m_bMaxSkip == 0 )
-	{
-		m_bMaxSkip = (int)( time / SKIPPING_PARAM );
-	}
-	else
-	{
-		m_bMaxSkip --;
-	}
-
-	if( m_bMaxSkip == 0 )
-		return TRUE;
-
-	return FALSE;
-}
 
 ////////////////////////////////////////////////////////////////////
 
@@ -373,12 +343,6 @@ CDate::CDate(int nYear,int nMonth,int nDay,int nHour,int nMinute,int nSecond,int
 CDate::~CDate()
 {
 }
-BOOL CDate::IsNight()
-{
-	if(m_nHour < 6 || m_nHour >= 19)
-		return TRUE;
-	return FALSE;
-}
 
 // Convert the current date to days and return it
 int		CDate :: GetDay( void )
@@ -386,59 +350,6 @@ int		CDate :: GetDay( void )
 	int		nDay = (m_nYear * 365) + (m_nMonth * 30) + m_nDay;
 
 	return	nDay;
-}
-int CDate::ComputeShade(int nMax)
-{
-	int nResult = 0;
-	if(m_nHour >= 21 || m_nHour <= 4)
-		return nMax-1;
-	if(m_nHour >= 19) // 19, 20
-	{
-		nResult = (((m_nHour - 19) * 60) + m_nMinute) / 16;
-	}
-	if(m_nHour <= 6) // 5, 6
-	{
-		nResult = (((6 - m_nHour) * 60) + (60-m_nMinute)) / 16;
-	}
-	if(nResult == nMax)
-		nResult--;
-	return nResult;
-}
-void CDate::GetTimeColor(LPTIMECOLOR pTimeColor)
-{
-	int nTime;
-	// Night is falling
-	if(m_nHour >= 18)
-	{
-		nTime = (m_nHour - 18) * 60 + m_nMinute; // Get the minute unit (maximum 360 + 59 = 419)
-		// 419 : 0x0f = nTime = x
-		pTimeColor->m_nDarkAlpha = nTime * 0x0f / 359;
-		if(pTimeColor->m_nDarkAlpha > 0x0f)
-			pTimeColor->m_nDarkAlpha = 0x0f;
-		pTimeColor->m_nR = -3;
-		pTimeColor->m_nG = -3;
-		pTimeColor->m_nB = 0;
-	}
-	else
-	// Morning is coming
-	if(m_nHour <= 5)
-	{
-		nTime = (8 - m_nHour) * 60 - m_nMinute; // 420 - 1 = 419) (matches the time the night ends)
-		// 419 : 0x0f = nTime = x
-		pTimeColor->m_nDarkAlpha = nTime * 0x0f / 359;
-		if(pTimeColor->m_nDarkAlpha > 0x0f)
-			pTimeColor->m_nDarkAlpha = 0x0f;
-		pTimeColor->m_nR = 0;
-		pTimeColor->m_nG = 0;
-		pTimeColor->m_nB = 0;
-	}
-	else
-	{
-		pTimeColor->m_nDarkAlpha = 0;
-		pTimeColor->m_nR = 0;
-		pTimeColor->m_nG = 0;
-		pTimeColor->m_nB = 0;
-	}
 }
 void CDate::Process()
 {

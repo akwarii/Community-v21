@@ -224,7 +224,6 @@ public:
 class CSfxBase
 {
 public:
-	BOOL    LoadMerge();
 	CString m_strName; // Name of the sfx. The file name without the extension
 
 	CPtrArray m_apParts; // Array of parts

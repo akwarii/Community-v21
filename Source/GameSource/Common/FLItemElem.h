@@ -146,11 +146,6 @@ class FLItemElem : public FLItemBase
 		void		DeserializePiercingOption( CAr & ar );
 		void		DeserializeCombinedPiercingOption( CAr & ar );
 
-		void		CopyPiercingOption( const FLPiercingOption & kPiercingOption );
-		void		GetPiercingOption( FLPiercingOption & kPiercingOption );
-
-
-		void		InitializeRandomOptionOriginID();
 		void		InitializeCombinedRandomOptionOriginID();
 
 		WORD		GetRandomOptionOriginID() const;
@@ -212,8 +207,6 @@ class FLItemElem : public FLItemBase
 
 		DWORD		GetCoupleId() const;
 		void		SetCoupleId( const DWORD dwPlayerId );
-		void		InitializeCoupleId();
-
 		void		LogItemElem( TCHAR* pszLog, size_t nSize ) const;
 
 		bool		CanSellNPC() const;

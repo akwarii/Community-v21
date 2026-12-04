@@ -392,14 +392,6 @@ void CGuildCombat::AddvecGCGetPoint( u_long uidGuildAttack, u_long uidGuildDefen
 #endif // __WORLDSERVER
 }
 
-void CGuildCombat::AddvecGCPlayerPoint( u_long uidPlayer, int nJob, int nPoint )
-{
-	__GCPLAYERPOINT GCPlayerPoint;
-	GCPlayerPoint.uidPlayer = uidPlayer;
-	GCPlayerPoint.nJob = nJob;
-	GCPlayerPoint.nPoint = nPoint;
-	m_vecGCPlayerPoint.push_back( GCPlayerPoint );
-}
 
 #ifdef __WORLDSERVER
 void CGuildCombat::SelectPlayerClear( u_long uidGuild )

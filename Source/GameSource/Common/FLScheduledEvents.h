@@ -165,8 +165,6 @@ public:
                                          int nLegendClass, int nJob) const;
   std::vector<const KeepConnect *> KeepConnectItems() const;
   std::vector<const TroupeExp *> TroupeExps() const;
-  std::vector<const DailyKeepConnect *> DailyKeepConnects() const;
-
   // The texts of the GM commands /EventList and /EventInfo.
   std::vector<std::string> EventListText() const;
   std::vector<std::string> EventInfoText(int nId) const;

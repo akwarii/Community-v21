@@ -209,49 +209,6 @@ HRESULT CParticles::Update( void )
     return S_OK;
 }
 
-HRESULT CParticles::Update2( void )
-{
-	if( m_bActive == FALSE )	return S_OK;
-#ifdef __WORLDSERVER
-	return S_OK;
-#endif
-	if( m_pParticleTexture == NULL )	return S_OK;
-
-    PARTICLE *pParticle, **ppParticle;
-
-    ppParticle = &m_pParticles;
-
-    while( *ppParticle )
-    {
-        pParticle = *ppParticle;
-
-        // Calculate new position
-		pParticle->m_fFade -= 0.015f;
-
-		pParticle->m_vPos	+= pParticle->m_vVel;
-
-        if( pParticle->m_fFade < 0 )
-            pParticle->m_fFade = 0;
-
-        // Kill old particles
-        if( pParticle->m_fFade <= 0 )
-        {
-            // Kill particle
-            *ppParticle = pParticle->m_pNext;
-            pParticle->m_pNext = m_pParticlesFree;
-            m_pParticlesFree = pParticle;
-
-                m_dwParticles--;
-        }
-        else
-        {
-            ppParticle = &pParticle->m_pNext;
-        }
-    }
-
-
-    return S_OK;
-}
 
 
 // create one particle object.

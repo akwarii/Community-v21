@@ -369,7 +369,6 @@ public:
 	int		LoadElement( LPCTSTR szFileName, int nParts = 0 );
 	void	SetParent( int nParts, int nBoneIdx );
 	void	SetTextureMulti( LPCTSTR szBitmap, int nParts );
-	void	ClearTextureEx( int nParts );
 	void	ChangeTexture( int nParts, LPCTSTR szSrc, LPCTSTR szDest );
 
 //_SUN_ENCHANT_EFFECT17  *BEGIN=======================================================================================================

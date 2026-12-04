@@ -126,8 +126,6 @@ public:
 	BOOL ResizeRectVB( CRect* pRect, DWORD dwColorLT, DWORD dwColorRT, DWORD dwColorLB, DWORD dwColorRB, LPDIRECT3DVERTEXBUFFER9 pVB );
 	BOOL RenderRect  ( CRect rect, DWORD dwColorLT, DWORD dwColorRT, DWORD dwColorLB, DWORD dwColorRB );
 	BOOL RenderRect  ( CRect rect, DWORD dwColor ) { return RenderRect( rect, dwColor, dwColor, dwColor, dwColor); }
-	BOOL RenderResizeRect( CRect rect, int nThick );
-
 	BOOL ResizeFillRectVB( CRect* pRect, DWORD dwColorLT, DWORD dwColorRT, DWORD dwColorLB, DWORD dwColorRB, LPDIRECT3DVERTEXBUFFER9 pVB, LPDIRECT3DTEXTURE9 m_pTexture = NULL );
 	BOOL RenderFillRect  ( CRect rect, DWORD dwColorLT, DWORD dwColorRT, DWORD dwColorLB, DWORD dwColorRB, LPDIRECT3DTEXTURE9 m_pTexture = NULL );
 	BOOL RenderFillRect  ( CRect rect, DWORD dwColor, LPDIRECT3DTEXTURE9 m_pTexture = NULL ) { return RenderFillRect( rect, dwColor, dwColor, dwColor, dwColor, m_pTexture); }
@@ -156,8 +154,6 @@ public:
 	BOOL RenderTextureUV( CPoint pt, CPoint size, CTexture* pSrcTex, float l, float t, float r, float b );
 	BOOL RenderTextureUVEx( CPoint ptStart, CPoint ptOffset, CTexture* pTexture, float l, float t, float r, float b );
 	BOOL RenderTextureWithEffect1( CPoint pt, CTexture* pSrc, DWORD dwBlendFactorAlhpa = 255, float fScaleX = 1.0f, float fScaleY = 1.0f );
-	BOOL RenderTextureWithEffect2( CPoint pt, CTexture* pSrc, CTexture* pEff, D3DXMATRIX* pMat, DWORD dwBlendFactorAlhpa = 255 );
-
 	//added by gmpbigsun: change rotation axis
 	BOOL RenderTextureRotate( CPoint pt, CTexture* pTexture, DWORD dwBlendFactorAlhpa, FLOAT fRadian, BOOL bCenter, FLOAT fScaleX, FLOAT fScaleY );
 

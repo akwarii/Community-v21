@@ -194,8 +194,6 @@ public:
 	bool	ForceTurnOverLeader();
 	void	InitializeSkillMode();
 
-	bool	CanChangePartyKind( const DWORD dwPartyType ) const;
-
 #ifdef __WORLDSERVER
 	int		GetReqPointByUseSkill( const int nSkillID );
 	bool	CanApplySkillMode( const u_long uPlayerID, const int nSkillMode ) const;

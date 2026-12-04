@@ -118,10 +118,6 @@ public:
 private:
 
 
-	CString			GetLangApplet( CScript& scanner, LPWNDAPPLET lpWndApplet, BOOL bToolTip );
-	CString			GetLangCtrl( CScript& scanner, LPWNDCTRL lpWndCtrl, BOOL bToolTip );
-
-
 private:
 
 	CMapPtrToPtr	m_mapWndApplet;

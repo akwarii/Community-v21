@@ -256,7 +256,6 @@ public:
 	void	SelectPlayerClear( u_long uidGuild );
 	void	AddvecGCGetPoint( u_long uidGuildAttack, u_long uidGuildDefence, u_long uidPlayerAttack, u_long uidPlayerDefence, int nPoint,
 							BOOL bKillDiffernceGuild, BOOL bMaster, BOOL bDefender, BOOL bLastLife );
-	void	AddvecGCPlayerPoint( u_long uidPlayer, int nJob, int nPoint );
 #ifdef __WORLDSERVER
 	BOOL	LoadScript();
 	void	JoinGuildCombat( u_long idGuild, DWORD dwPenya, BOOL bRequest );
