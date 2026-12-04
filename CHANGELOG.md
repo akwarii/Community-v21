@@ -188,6 +188,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - `LibrarySource/memory` is removed: its object pools (`MEMPOOLER_*` macros, `FLMemPooler`, `FLLowBufferPool`) were switched off
   long ago and only called `new`/`delete`; the code allocates directly now (the network buffers were freed with `delete`
   instead of `delete[]`, fixed). One project less in `library80.sln` and `FLMemory.lib` is no longer linked.
+- `LibrarySource/crypto`: Triple DES, the login password's AES-128 ("Rijndael") and MD5 are done by Windows CNG (bcrypt)
+  instead of ~1,900 lines of hand-written ciphers; same functions, same bytes (proven on test vectors: the game keys,
+  random keys and data, chained CBC calls). The single-key DES and the unused Rijndael modes are gone. CRC32 and XOR stay.
 
 ### Server setup
 - The servers no longer read `MoveScript.inc` (a Release-only file mover that deleted the script after moving the listed
