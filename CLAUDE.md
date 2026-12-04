@@ -24,6 +24,20 @@ The working branch is `main`. `CHANGELOG.md` is the high-level record of what ch
 Build, 7-server smoke test, compare the error SET with the previous run, and for anything the client shows a client world
 session. See the `verify-change` skill. A green build proves little for data; a passing smoke test proves little for the client.
 
+## Bug-finding tools (opt-in, `scripts/dev`; none changes the default build or the game)
+
+- `build.ps1 -Asan` builds everything with AddressSanitizer (`scripts/dev/Asan.targets`, outputs in `Output/Asan`, `Bins/Asan`; the exes and runtime DLLs in `Bins/Asan/Run`);
+  `scripts/dev/smoke-asan.ps1 -Out <dir>` runs the 7-server smoke test on it and writes `asan.txt` (report per crashed server; a heap error ends that process:
+  fix or list it in `scripts/dev/asan-known.txt`, rerun for the next). Leak detection does not exist on Windows ASan.
+- `build.ps1 -LeakCheck` + `scripts/dev/leakcheck.ps1 -Out <dir>`: the Release code on the debug CRT heap (`Leak.targets`, `LeakCheck.h` force-included),
+  the servers are closed with WM_CLOSE and write a leak list at exit. No call stacks; use it to compare runs, not as an absolute count. A Debug configuration
+  cannot be linked (`CMover::GetSkillLevel( SKILL* )` is called from `_DEBUG` code and defined nowhere).
+- `scripts/dev/static-analysis.ps1`: clang-tidy (bugprone + analyzer) over `compile_commands.json` (made on first use by a full ASan-flavour rebuild, about 4 min), findings
+  reduced to `file | check | message` and compared with `Output/analysis/baseline.txt` (git-ignored): a new finding exits 1, `-UpdateBaseline` accepts the current state.
+  Translation units that rely on the precompiled header give clang parse errors (`StdAfx.h`, `g_Neuz` ...): they are only partly analyzed.
+- `scripts/dev/soak.ps1 -Minutes 10 [-Asan] [-Client]`: starts the servers, samples working set, private bytes and handles per process and prints the growth per hour after a warm-up.
+- `smoke-asan.ps1`, `leakcheck.ps1` and `soak.ps1` take `Output/smoke/servers.lock` of the main checkout (`server-lock.ps1`, shared by all worktrees); the older scripts (`smoke-servers.ps1`, `client-run.ps1`) do not, so other sessions agree to use the same lock file by hand before starting servers or the client.
+
 ## Rules that are easy to break
 
 - Do not touch `#if __VER` blocks. Never-defined macros that are commented-out or documented switches are not dead code.

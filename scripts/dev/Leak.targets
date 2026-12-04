@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Opt-in leak check build, used by `build.ps1 -LeakCheck`: the Release code with the debug CRT heap (/MDd) and a leak dump at exit
+  (LeakCheck.h is force-included into every C++ file; no game file is edited). Outputs go to Output\Leak and Bins\Leak.
+  /MDd defines _DEBUG, which switches on the game's own `#ifdef _DEBUG` code. That code does not link as it is (CMover::GetSkillLevel( SKILL* )
+  is called from it and defined nowhere), so the linker is told to accept that one undefined symbol (/FORCE:UNRESOLVED): never call it.
+  _ITERATOR_DEBUG_LEVEL=0 keeps the STL as fast as Release.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <FlavorName>Leak</FlavorName>
+  </PropertyGroup>
+  <Import Project="$(MSBuildThisFileDirectory)Asan.targets" />
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <BasicRuntimeChecks>Default</BasicRuntimeChecks>
+      <PreprocessorDefinitions>_ITERATOR_DEBUG_LEVEL=0;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ForcedIncludeFiles>$(MSBuildThisFileDirectory)LeakCheck.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+    </ClCompile>
+    <Lib>
+      <!-- _DEBUG makes FLIncludeAllLibrary.h look for DebugDll/FL*.lib: the libraries of this flavour are written there -->
+      <OutputFile>$([System.String]::new('%(OutputFile)').Replace('ReleaseDll', 'DebugDll'))</OutputFile>
+    </Lib>
+    <Link>
+      <ForceFileOutput>UndefinedSymbolOnly</ForceFileOutput>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

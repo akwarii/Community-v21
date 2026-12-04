@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Opt-in AddressSanitizer build, used by `build.ps1 -Asan` (passed as /p:ForceImportAfterCppTargets=<this file>).
+
+  It is imported after the project's own settings, so no .vcxproj is touched and the normal Release build is unchanged:
+    * /fsanitize=address on every compile (EnableASAN also turns incremental linking off and links the ASan runtime),
+    * every output moves: Output\ -> Output\Asan\, Bins\ -> Bins\Asan\ (objects, libraries, exes, pdb, map),
+    * the exes look for the FL*.lib libraries in Bins\Asan\LibraryBins first (the #pragma comment( lib, "ReleaseDll/FLx.lib" ) names stay).
+  Leak.targets sets FlavorName=Leak and imports this file: same output redirection (Output\Leak, Bins\Leak), other compiler settings.
+  Architecture neutral: nothing here names Win32; it works the same for a future x64 platform (Bins\Asan\...\x64).
+  Needs the dynamic runtime (/MD, the projects' Release setting): clang_rt.asan_dynamic-<arch>.dll must sit next to the exes.
+-->
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <FlavorName Condition="'$(FlavorName)'==''">Asan</FlavorName>
+    <OutDir>$([System.String]::new('$(OutDir)').Replace('/', '\').Replace('\Output\', '\Output\$(FlavorName)\'))</OutDir>
+    <IntDir>$([System.String]::new('$(IntDir)').Replace('/', '\').Replace('\Output\', '\Output\$(FlavorName)\'))</IntDir>
+    <AsanLibDir>$([System.IO.Path]::GetFullPath('$(MSBuildThisFileDirectory)..\..\Bins\$(FlavorName)\LibraryBins\$(Platform)\'))</AsanLibDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <ProgramDataBaseFileName>$([System.String]::new('%(ProgramDataBaseFileName)').Replace('\Bins\', '\Bins\$(FlavorName)\'))</ProgramDataBaseFileName>
+      <AdditionalOptions Condition="'$(FlavorName)'=='Asan'">%(AdditionalOptions) /fsanitize=address</AdditionalOptions>
+    </ClCompile>
+    <Lib>
+      <OutputFile>$([System.String]::new('%(OutputFile)').Replace('\Bins\', '\Bins\$(FlavorName)\'))</OutputFile>
+    </Lib>
+    <Link>
+      <OutputFile>$([System.String]::new('%(OutputFile)').Replace('\Bins\', '\Bins\$(FlavorName)\'))</OutputFile>
+      <ProgramDatabaseFile>$([System.String]::new('%(ProgramDatabaseFile)').Replace('\Bins\', '\Bins\$(FlavorName)\'))</ProgramDatabaseFile>
+      <MapFileName>$([System.String]::new('%(MapFileName)').Replace('\Bins\', '\Bins\$(FlavorName)\'))</MapFileName>
+      <AdditionalLibraryDirectories>$(AsanLibDir);%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories>
+    </Link>
+  </ItemDefinitionGroup>
+</Project>

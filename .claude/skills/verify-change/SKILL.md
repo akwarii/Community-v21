@@ -29,7 +29,11 @@ Run from the repo root. Stop old processes first: `Get-Process Neuz,'?. *' -EA 0
    login steps) are INFO/TRACE since the log message cleanup (Nov 2026): compare against a client log written after it.
    The network logs (`*Network_*.log`) have INFO lines for each listen/connect and an ERROR when a server loses its link to another.
    A full rebuild after mass changes may fail with `C1090`/`C1041` PDB errors: delete the ignored `Output\Win32`, then `build.ps1 -MaxCpu 4`.
-6. **Commit** only verified work; the message states what changed and why, and what was not verified.
+6. **Memory and static checks** (opt-in, for C++ changes that touch memory, containers, string buffers or lifetimes; see "Bug-finding tools" in CLAUDE.md):
+   `build.ps1 -Asan` + `scripts\dev\smoke-asan.ps1 -Out <dir>` (a report = a real heap error, or add it to `scripts/dev/asan-known.txt`),
+   `scripts\dev\static-analysis.ps1` (exit 1 = new clang-tidy findings against `Output/analysis/baseline.txt`), `scripts\dev\soak.ps1 -Minutes 10` (growth per process).
+   The ones that start servers (`smoke-asan`, `leakcheck`, `soak`) take the shared `Output/smoke/servers.lock` (see CLAUDE.md); `static-analysis` starts none.
+7. **Commit** only verified work; the message states what changed and why, and what was not verified.
 
 Tool projects (`Source/ToolSource`) cannot be built here: say so in the commit message when they were edited.
 For a temporary trace of file accesses add `#ifdef __CLIENT` code to `CFileIO::Open` (file.cpp), write to `C:/Temp`, and revert it before committing.
