@@ -260,19 +260,6 @@ BOOL CQuery::Connect(int Type, char *ConStr, char *UID, const char *PWD)
 }
 #endif
 
-BOOL	CQuery::BindParameterByte( SQLSMALLINT ParamType, SQLPOINTER ParameterValuePtr )
-{
-	SQLRETURN ret = ::SQLBindParameter( hStmt, ++ParameterNumber, ParamType, SQL_C_UTINYINT, SQL_TINYINT, 0,
-		0, ParameterValuePtr, 0, &ValueLength );
-
-	if( ret != SQL_SUCCESS )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ BIND FALIED. Result(%d), ThreadID(%d) ]" ), ret, ::GetCurrentThreadId() );
-		return FALSE;
-	}
-
-	return TRUE;
-}
 
 BOOL	CQuery::BindParameterShort( SQLSMALLINT ParamType, SQLPOINTER ParameterValuePtr )
 {
@@ -288,19 +275,6 @@ BOOL	CQuery::BindParameterShort( SQLSMALLINT ParamType, SQLPOINTER ParameterValu
 	return TRUE;
 }
 
-BOOL	CQuery::BindParameterUShort( SQLSMALLINT ParamType, SQLPOINTER ParameterValuePtr )
-{
-	SQLRETURN ret = ::SQLBindParameter( hStmt, ++ParameterNumber, ParamType, SQL_C_USHORT, SQL_SMALLINT, 0,
-		0, ParameterValuePtr, 0, &ValueLength );
-
-	if( ret != SQL_SUCCESS )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ BIND FALIED. Result(%d), ThreadID(%d) ]" ), ret, ::GetCurrentThreadId() );
-		return FALSE;
-	}
-
-	return TRUE;
-}
 
 BOOL	CQuery::BindParameterInt( SQLSMALLINT ParamType, SQLPOINTER ParameterValuePtr )
 {
@@ -316,19 +290,6 @@ BOOL	CQuery::BindParameterInt( SQLSMALLINT ParamType, SQLPOINTER ParameterValueP
 	return TRUE;
 }
 
-BOOL	CQuery::BindParameterUInt( SQLSMALLINT ParamType, SQLPOINTER ParameterValuePtr )
-{
-	SQLRETURN ret = ::SQLBindParameter( hStmt, ++ParameterNumber, ParamType, SQL_C_ULONG, SQL_INTEGER, 0,
-		0, ParameterValuePtr, 0, &ValueLength );
-
-	if( ret != SQL_SUCCESS )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ BIND FALIED. Result(%d), ThreadID(%d) ]" ), ret, ::GetCurrentThreadId() );
-		return FALSE;
-	}
-
-	return TRUE;
-}
 
 BOOL	CQuery::BindParameterInt64( SQLSMALLINT ParamType, SQLPOINTER ParameterValuePtr )
 {
@@ -721,78 +682,7 @@ void CQuery::PrintDiag( LPCTSTR szSQL, SQLSMALLINT type )
 	}
 }
 
-// Fill buf with BLOB data. buf must have enough memory allocated in advance.
-// Returns 0 if NULL and -1 on error. On success returns the total number of bytes read.
-// szSQL must be a Select SQL statement that reads one BLOB field.
-int CQuery::ReadBlob(LPCTSTR szSQL, void *buf)
-{
-	SQLCHAR BinaryPtr[BLOBBATCH];
-	SQLINTEGER LenBin;
-	char *p;
-	int nGet;
-	int TotalGet=0;
 
-	SQLRETURN ret=SQLExecDirect(hStmt,(SQLCHAR *)szSQL,SQL_NTS);
-	if (ret!=SQL_SUCCESS) {
-		PrintDiag( szSQL );
-		return -1;
-	}
-
-	while ((ret=SQLFetch(hStmt)) != SQL_NO_DATA)
-	{
-		p=(char *)buf;
-		while ((ret=SQLGetData(hStmt,1,SQL_C_BINARY,BinaryPtr,sizeof(BinaryPtr),
-			&LenBin))!=SQL_NO_DATA) {
-			if (LenBin==SQL_NULL_DATA)
-			{
-				Clear();
-				return 0;
-			}
-			if (ret==SQL_SUCCESS)
-				nGet=LenBin;
-			else
-				nGet=BLOBBATCH;
-			TotalGet+=nGet;
-			memcpy(p,BinaryPtr,nGet);
-			p+=nGet;
-		}
-	}
-	Clear();
-	return TotalGet;
-}
-
-// Save the BLOB data of buf. szSQL must be an Update or Insert
-// SQL statement that saves one BLOB data.
-void CQuery::WriteBlob(LPCTSTR szSQL, void *buf, int size)
-{
-	SQLINTEGER cbBlob;
-	char tmp[BLOBBATCH],*p;
-	SQLPOINTER pToken;
-	int nPut;
-
-	cbBlob=SQL_LEN_DATA_AT_EXEC(size);
-	SQLBindParameter(hStmt,1,SQL_PARAM_INPUT,SQL_C_BINARY,SQL_LONGVARBINARY,
-		size,0,(SQLPOINTER)1,0,&cbBlob);
-	SQLExecDirect(hStmt,(SQLCHAR *)szSQL,SQL_NTS);
-	SQLRETURN ret=SQLParamData(hStmt, &pToken);
-	while (ret==SQL_NEED_DATA)
-	{
-		if (ret==SQL_NEED_DATA)
-		{
-			if ((int)pToken==1)
-			{
-				for (p=(char *)buf;p<(char *)buf+size;p+=BLOBBATCH)
-				{
-					nPut=min(BLOBBATCH,(char *)buf+size-p);
-					memcpy(tmp,p,nPut);
-					SQLPutData(hStmt,(PTR)tmp,nPut);
-				}
-			}
-		}
-		ret=SQLParamData(hStmt, &pToken);
-	}
-	Clear();
-}
 
 void CQuery::WriteLogFile(const char* lpszFormat,...)
 {
@@ -868,79 +758,6 @@ BOOL CQuery::Execute( LPCTSTR lpszFormat, ... )
 	return n > 0 && Exec( szQuery );
 }
 
-BOOL CQuery::GetColumns( SQLCHAR * szTable, ColumnInfoVec & o_vecColumnInfo )
-{
-	const SQLRETURN ret = ::SQLColumns( hStmt, NULL, 0, NULL, 0, szTable, SQL_NTS, NULL, 0 );
-	if( ret != SQL_SUCCESS )
-	{
-		PrintDiag( NULL, SQL_HANDLE_STMT );
-		return FALSE;
-	}
-
-	o_vecColumnInfo.clear();
-
-	SQLLEN len;
-
-	FLColumnInfo col;
-	::SQLBindCol( hStmt, 1, SQL_C_CHAR, col.szCatalog, _countof( col.szCatalog ), &len );
-	::SQLBindCol( hStmt, 2, SQL_C_CHAR, col.szSchema, _countof( col.szSchema ), &len );
-	::SQLBindCol( hStmt, 3, SQL_C_CHAR, col.szTableName, _countof( col.szTableName ), &len );
-	::SQLBindCol( hStmt, 4, SQL_C_CHAR, col.szColumnName, _countof( col.szColumnName ), &len );
-	::SQLBindCol( hStmt, 5, SQL_C_SSHORT, &col.shDataType, 0, &len );
-	::SQLBindCol( hStmt, 6, SQL_C_CHAR, col.szDataTypeName, _countof( col.szDataTypeName ), &len );
-	::SQLBindCol( hStmt, 7, SQL_C_SLONG, &col.nColSize, 0, &len );
-	::SQLBindCol( hStmt, 8, SQL_C_SLONG, &col.nBufferLen, 0, &len );
-	::SQLBindCol( hStmt, 9, SQL_C_SSHORT, &col.shDecimalDigits, 0, &len );
-	::SQLBindCol( hStmt, 10, SQL_C_SSHORT, &col.shNumPrecRadix, 0, &len );
-	::SQLBindCol( hStmt, 11, SQL_C_SSHORT, &col.shNullAble, 0, &len );
-	::SQLBindCol( hStmt, 12, SQL_C_CHAR, col.szRemark, _countof( col.szRemark ), &len );
-	::SQLBindCol( hStmt, 13, SQL_C_CHAR, col.szColumnDefault, _countof( col.szColumnDefault ), &len );
-	::SQLBindCol( hStmt, 14, SQL_C_SSHORT, &col.shSqlDataType, 0, &len );
-	::SQLBindCol( hStmt, 15, SQL_C_SSHORT, &col.shSqlDataTypeSub, 0, &len );
-	::SQLBindCol( hStmt, 16, SQL_C_SSHORT, &col.shCharOctetLen, 0, &len );
-	::SQLBindCol( hStmt, 17, SQL_C_SSHORT, &col.shOrdinalPosition, 0, &len );
-	::SQLBindCol( hStmt, 18, SQL_C_CHAR, col.szIsNullAble, _countof( col.szIsNullAble ), &len );
-
-
-	for( ;; )
-	{
-		const SQLRETURN retValue		= ::SQLFetch( hStmt );
-		if( retValue == SQL_ERROR )
-		{
-			PrintDiag( NULL, SQL_HANDLE_STMT );
-			return FALSE;
-		}
-
-		if( retValue == SQL_NO_DATA )
-			break;
-
-		o_vecColumnInfo.push_back( col );
-	}
-
-
-
-
-	//SQLLEN len;
-
-
-
-
-	//	FLSPrintf( szOut, _countof( szOut ), "[ szCatalog(%s) szSchema(%s) szTableName(%s) szColumnName(%s)\
-	//		shDataType(%d) szDataTypeName(%s) nColSize(%d) nBufferLen(%d) shDecimalDigits(%d)\
-	//		shNumPrecRadix(%d) shNullAble(%d) szRemark(%s) szColumDefault(%s) shSqlDataType(%d)\
-	//		shSqlDataTypeSub(%d) shCharOctetLen(%d) shOrdinalPosition(%d) szIsNullAble(%s) ]\r\n"
-	//		, szCatalog, szSchema, szTableName, szColumnName
-	//		, shDataType, szDataTypeName, nColSize, nBufferLen, shDecimalDigits
-	//		, shNumPrecRadix, shNullAble, szRemark, szColumnDefault, shSqlDataType
-	//		, shSqlDataTypeSub, shCharOctetLen, shOrdinalPosition, szIsNullAble );
-
-
-
-
-
-
-	return TRUE;
-}
 
 //void CQuery::SetTable( const char * szTableName )
 //
@@ -988,29 +805,8 @@ int CQuery::GetIntFromTbl( char *sCol )
 	return GetInt( sCol );
 }
 
-__int64 CQuery::GetInt64FromTbl( char* sCol )
-{
-	char szFullColName[ MAX_FULL_COL ] = { 0 };
-	makeFullColName( szFullColName, _countof( szFullColName ), sCol );
 
-	return GetInt64( sCol );
-}
 
-EXPINTEGER CQuery::GetExpIntegerFromTbl( char* sCol )
-{
-	char szFullColName[ MAX_FULL_COL ] = { 0 };
-	makeFullColName( szFullColName, _countof( szFullColName ), sCol );
-
-	return GetExpInteger( sCol );
-}
-
-SERIALNUMBER CQuery::GetSerialNumberFromTbl( char* sCol )
-{
-	char szFullColName[ MAX_FULL_COL ] = { 0 };
-	makeFullColName( szFullColName, _countof( szFullColName ), sCol );
-
-	return GetSerialNumber( sCol );
-}
 
 float CQuery::GetFloatFromTbl( char *sCol )
 {

@@ -101,25 +101,13 @@ public:
 
 
 	int						GetIntFromTbl(char *sCol);					// Read integer column
-	__int64					GetInt64FromTbl( char* sCol );
-	EXPINTEGER				GetExpIntegerFromTbl( char* sCol );
-	SERIALNUMBER			GetSerialNumberFromTbl( char* sCol );
 	float					GetFloatFromTbl(char *sCol);				// Read real-number column
 	char					GetCharFromTbl(char *sCol);				// Read real-number column
 	void					GetStrFromTbl(char *sCol, char *buf, size_t cchBuf);	// Read string column
 
 
-	int ReadBlob(LPCTSTR szSQL, void *buf);
-	void WriteBlob(LPCTSTR szSQL, void *buf, int size);
-
-	BOOL	BindParameterByte( SQLSMALLINT ParamType, SQLPOINTER ParameterValuePtr );
-
 	BOOL	BindParameterShort( SQLSMALLINT ParamType, SQLPOINTER ParameterValuePtr );
-	BOOL	BindParameterUShort( SQLSMALLINT ParamType, SQLPOINTER ParameterValuePtr );
-
 	BOOL	BindParameterInt( SQLSMALLINT ParamType, SQLPOINTER ParameterValuePtr );
-	BOOL	BindParameterUInt( SQLSMALLINT ParamType, SQLPOINTER ParameterValuePtr );
-
 	BOOL	BindParameterInt64( SQLSMALLINT ParamType, SQLPOINTER ParameterValuePtr );
 	BOOL	BindParameterUInt64( SQLSMALLINT ParamType, SQLPOINTER ParameterValuePtr );
 
@@ -174,7 +162,6 @@ public:
 
 
 	typedef					std::vector< FLColumnInfo >		ColumnInfoVec;
-	BOOL					GetColumns( SQLCHAR * szTable, ColumnInfoVec & o_vecColumnInfo );
 };
 // TODO: Separate the module
 // Decrypt the encrypted token to get the password.

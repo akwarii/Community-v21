@@ -1608,7 +1608,6 @@ public:
 
 	static BOOL	GetMyPartyName( CQuery* qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus, u_long uidPlayer, char * szPartyName, size_t cchPartyName );
 
-	CQuery*		CreateCharQuery( void );
 	BOOL	ConvertPocket( MDC & mConv );
 
 	void	CreateGuild( CQuery* pQuery, CQuery* pQueryLog, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
@@ -1728,7 +1727,6 @@ public:
 	static void	WriteLogItem( const LogItemInfo & kLogItemInfo );
 
 	static int		GetOneItem( FLItemElem* pItemElem, char* pstrItem, int *pLocation );
-	void	GetOneSkill( LPSKILL pSkill, char* pstrSkill, int *pLocation );
 	static void	GetOneQuest( LPQUEST pQuest, char* pstrQuest, int *pLocation );
 
 	static BOOL	GetSerialNumberStatus( char* pstrInven, int* pLocation );
@@ -1760,8 +1758,6 @@ public:
 	BOOL 	RemoveInventoryBankList( char* pszSQL, CMover* pMover, int* nCountItem0, int* nCountItem1 );
 
 	BOOL	OpenWanted( CAr& ar );
-
-	static void	MakeQuery_CooperativeContributionsRewardItemMail( const u_long idPlayer, const DWORD dwContributionID, const FLTm tExpire, char * o_szSql, const size_t cchSql, const CMail * pMail, const u_long idReceiver );
 
 	//////////////////////////////////////////////////////////////////////////
 	// BEGIN110119
@@ -1914,8 +1910,6 @@ private:
 	static void	GetStrFromDBFormat( char* szDst, const char* szSrc, int& n );
 	static void	SetStrDBFormat( char* szDst, size_t cchDst, const char* szSrc );
 
-	void	SetDBFormatStr( char* szDst, size_t cchDst, const char* szSrc );
-
 	void	LoginProtectCert( CQuery *qry, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus );
 
 	//////////////////////////////////////////////////////////////////////////
@@ -2003,7 +1997,6 @@ public:
 	bool	SaveGuildBank( DWORD dwGuildId, CItemContainer<FLItemElem>* pGuildBank, CQuery* pQuery );
 
 public:
-	static void	LoadOneSaleInfoHeader( CQuery & kQuery/*, const char * pszTableName*/, nsConsignmentSale::FLOneSaleInfo & o_kOneSaleInfo );
 	static void LoadOneSaleInfo_ForServer( CQuery & kQuery/*, const char * pszTableName*/, FLDBConsignmentSale::FLSaleInfo & o_kSaleInfo );
 	static void	LoadOneItemCommon( CQuery & kQuery/*, const char * pszTableName*/, const DWORD dwObjID, const DWORD dwCurrObjIndex, FLItemElem & o_kItemElem, int & o_nSerialNumberStatus );
 	static bool	ModifyItemElem( const CMover & kMover, FLItemElem & kItemElem );
