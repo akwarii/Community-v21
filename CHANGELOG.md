@@ -191,6 +191,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - `LibrarySource/crypto`: Triple DES, the login password's AES-128 ("Rijndael") and MD5 are done by Windows CNG (bcrypt)
   instead of ~1,900 lines of hand-written ciphers; same functions, same bytes (proven on test vectors: the game keys,
   random keys and data, chained CBC calls). The single-key DES and the unused Rijndael modes are gone. CRC32 and XOR stay.
+- `PROPOSAL_SECURITY.md`: how the login, the stored passwords and the server secrets are protected today (weakly: the
+  stored value is what the client sends, built-in keys, the hash re-sent in clear, no guessing limit, shared SQL passwords)
+  and a step plan to fix it; nothing changed yet.
 
 ### Server setup
 - The servers no longer read `MoveScript.inc` (a Release-only file mover that deleted the script after moving the listed
