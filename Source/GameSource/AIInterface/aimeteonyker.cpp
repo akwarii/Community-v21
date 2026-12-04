@@ -685,8 +685,6 @@ BOOL	CAIMeteonyker::ProcessBurn( BOOL bUnconditional )
 	return FALSE;
 }
 
-/*
-*/
 void	CAIMeteonyker::ProcessRecovery( void )
 {
 // Works only in idle state

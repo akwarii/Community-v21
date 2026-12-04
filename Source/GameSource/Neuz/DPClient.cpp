@@ -2628,8 +2628,6 @@ void CDPClient::OnTradePutGold( OBJID objid, CAr & ar )
 	}
 }
 //raiders.2006.11.28
-/*
-*/
 
 void CDPClient::SendTradeOk( void )
 {
@@ -13427,8 +13425,6 @@ void CDPClient::SendSetNaviPoint( const D3DXVECTOR3 & Pos, OBJID objidTarget )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-
-// CreateSfx
 
 // Place bounty packet
 // dwGold: Bounty to place
