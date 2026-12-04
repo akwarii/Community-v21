@@ -15,9 +15,7 @@ class FLExchangeEvent
 
 		bool						LoadScript( void );
 
-		bool						GetSetTextID( DWORD dwMenuID, TextIDVec* pTextID );
 		bool						GetDescriptionTextID( DWORD dwMenuID, TextIDVec* pTextID );
-		bool						GetResultMsgTextID( DWORD dwMenuID, DWORD dwListNth, TextIDVec* pTextID );
 		bool						GetExchangeItemList( const DWORD dwMenuID, OUT ExchangeItemListMap& mapExchangeItemList );
 
 

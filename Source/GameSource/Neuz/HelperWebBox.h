@@ -32,7 +32,6 @@ public:
 	void GoFirstPage( void );
 
 public:
-	const CString& GetHelperWebAddress( void ) const;
 	const HWND& GetParentHandle( void ) const;
 	const HWND& GetDialogHandle( void ) const;
 	const HWND& GetDialogBoxHandle( void ) const;
