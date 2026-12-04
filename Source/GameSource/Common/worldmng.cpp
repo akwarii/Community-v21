@@ -285,7 +285,8 @@ BOOL CWorldMng::LoadScript( LPCTSTR lpszFileName )
 	FLTable kTable;
 	if( kTable.Load( lpszFileName, { { "world", FLColumn::SYMBOL }, { "folder", FLColumn::STRING }, { "title", FLColumn::STRING, FLColumn::NOT_REQUIRED },
 		{ "battle_bgm", FLColumn::BOOL, FLColumn::NOT_REQUIRED }, { "revival_world", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "WI_" },
-		{ "revival_x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "revival_y", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "revival_z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED } } ) == false )
+		{ "revival_x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "revival_y", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "revival_z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED },
+		{ "teleport", FLColumn::BOOL, FLColumn::NOT_REQUIRED } } ) == false )
 	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "loading error : %s" ), lpszFileName );
 		return FALSE;
@@ -310,6 +311,7 @@ BOOL CWorldMng::LoadScript( LPCTSTR lpszFileName )
 		world.m_fRevivalX		= kRow.Float( "revival_x" );
 		world.m_fRevivalY		= kRow.Float( "revival_y" );
 		world.m_fRevivalZ		= kRow.Float( "revival_z" );
+		world.m_bTeleport		= kRow.Bool( "teleport", true ) ? TRUE : FALSE;
 		FLTRACE_LOG( PROGRAM_NAME, _T( "Load World %s %d" ), world.m_szFileName, i );
 		m_aWorld.SetAt( i, &world );
 	}
