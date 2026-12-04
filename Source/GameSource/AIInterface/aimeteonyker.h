@@ -29,7 +29,6 @@ class CAIMeteonyker : public CAIInterface
 	int		m_nSPAttackType;
 	BOOL	ProcessSPAttack( void );
 
-	BOOL	ProcessHeal( void );
 	time_t	m_tmRecovery;
 	void	ProcessRecovery( void );
 //	5. When own HP reaches 2%, all attack power increases 2x

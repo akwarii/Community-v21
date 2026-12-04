@@ -76,7 +76,6 @@ class FLFlyffPieceEvent
 		DWORD	GetBaseJob( const DWORD dwJob ) const;
 		DWORD	GetSexType( const DWORD dwSex ) const;
 
-		bool	GetExchangeItemData( const DWORD dwIndex, T_EXCHANGE_ITEM_DATA & kExchangeItemData ) const;
 		bool	GetExchangeCategoryData( const T_CATEGORY_KEY kCategoryKey, ExchangeItemDataVec & vecExchangeItemData ) const;
 
 		bool	DoExchangeItem( FLWSUser* pUser, const FLPacketExchangeFlyffPieceItemReq* pMsg ) const;

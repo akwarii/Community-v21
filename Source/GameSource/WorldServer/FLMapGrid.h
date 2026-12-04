@@ -93,8 +93,6 @@ private:
 	bool					validY( const int y ) const;
 	bool					validX( const int x ) const;
 	bool					validPos( const FLTilePos & pos ) const;
-	bool					validPixel( const D3DXVECTOR3 & vPixelPos ) const;
-
 private:
 	FLTile *				m_pTiles;
 

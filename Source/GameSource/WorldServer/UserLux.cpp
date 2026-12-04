@@ -150,16 +150,6 @@ int		FLWSUser::OnActCollecting( void )
 }
 */
 
-// tmMaxEscape : escape cooldown
-void FLWSUser::AddEscape( DWORD tmMaxEscape )
-{
-	if( IsDelete() )	return;
-
-	m_Snapshot.cb++;
-	m_Snapshot.ar << NULL_ID;
-	m_Snapshot.ar << SNAPSHOTTYPE_DO_ESCAPE;
-	m_Snapshot.ar << tmMaxEscape;
-}
 
 // Update action points.
 void FLWSUser::AddSetActionPoint( int nAP )
@@ -201,30 +191,6 @@ void	FLWSUserManager::AddDoCollect( FLWSUser* pUser, OBJID idTarget )
 }
 */
 
-void	FLWSUserManager::AddCreateSkillEffect( CMover *pAttacker, OBJID idTarget, DWORD dwSkill, DWORD dwLevel )
-{
-	if( pAttacker == NULL )
-	{
-		return;
-	}
-
-	CAr ar;
-	ar << GETID( pAttacker ) << SNAPSHOTTYPE_ACTIVESKILL;
-	ar << idTarget << dwSkill << dwLevel;
-	GETBLOCK( ar, lpBuf, nBufSize );
-
-	if( pAttacker->IsPlayer() == TRUE )
-	{
-		static_cast<FLWSUser*>( pAttacker )->AddBlock( lpBuf, nBufSize );
-	}
-
-	FOR_VISIBILITYRANGE( pAttacker )
-		if( pAttacker->m_idPlayer != USERPTR->m_idPlayer )
-		{
-			USERPTR->AddBlock( lpBuf, nBufSize );
-		}
-	NEXT_VISIBILITYRANGE( pAttacker )
-}
 
 // Notify nearby user clients that pMover has been stunned.
 void	FLWSUserManager::AddSetStun( CMover *pMover, int nMaxTime )

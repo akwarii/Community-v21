@@ -165,16 +165,6 @@ void	FLEventArenaTeamMember::EndGame( const FLEventArenaSpec* pSpec, DWORD dwTra
 	}
 }
 
-OBJID	FLEventArenaTeamMember::GetObjID()	const
-{
-	OBJID dwOjbID = 0;
-	if( IsValidObj( m_pUser ) )
-	{
-		dwOjbID = m_pUser->GetId();
-	}
-
-	return dwOjbID;
-}
 
 const T_EVENT_ARENA_TEAM_MEMBER_INFO&	FLEventArenaTeamMember::GetInfo()	const
 {

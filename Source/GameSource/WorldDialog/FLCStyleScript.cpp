@@ -515,10 +515,6 @@ FLCStyleScript::new_Funtion( const string & name, vector< FLCStyleReader::FLToke
 }
 
 
-bool FLCStyleScript::FindFunction( const string & func )
-{
-	return FindNPCFunction( func );
-}
 
 bool FLCStyleScript::CallFunction( const string & func )
 {

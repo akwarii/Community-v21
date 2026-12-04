@@ -11096,26 +11096,6 @@ void	CDPSrvr::SendPutItemLog( FLWSUser* pUser, const TCHAR* pszAction, const TCH
 	OnLogItem( kLogItem, pItemElem, nQuantity );
 }
 
-void	CDPSrvr::SendPutPenyaLog( FLWSUser* pUser, const TCHAR* pszAction, const TCHAR* pszSendName, const TCHAR* pszRecvName, const int nPenya )
-{
-	if( IsValidObj( pUser ) == FALSE )
-	{
-		return;
-	}
-
-	LogItemInfo	kLogItem;
-	FLStrcpy( kLogItem.Action, _countof( kLogItem.Action ), pszAction );
-	FLStrcpy( kLogItem.SendName, _countof( kLogItem.SendName ), pszSendName );
-	FLStrcpy( kLogItem.RecvName, _countof( kLogItem.RecvName ), pszRecvName );
-	FLSPrintf( kLogItem.kLogItem.szItemName, _countof( kLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
-
-	kLogItem.WorldId		= pUser->GetWorld() ? pUser->GetWorld()->GetID() : WI_WORLD_NONE;
-	kLogItem.Gold			= pUser->GetGold() + nPenya;
-	kLogItem.Gold2			= pUser->GetGold();
-	kLogItem.Gold_1			= -nPenya;
-
-	OnLogItem( kLogItem );
-}
 
 void CDPSrvr::OnElectionSetPledge( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {

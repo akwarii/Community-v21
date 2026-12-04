@@ -686,19 +686,6 @@ BOOL	CAIMeteonyker::ProcessBurn( BOOL bUnconditional )
 }
 
 /*
-BOOL	CAIMeteonyker::ProcessHeal( void )
-{
-	CMover* pMover	= GetMover();
-	// When own HP drops to 30% or below, recover 50% HP once only.
-	if( m_bHeal	== FALSE && pMover->GetHitPointPercent() <= 30 )
-	{
-		m_bHeal	= TRUE;
-		int nHeal	= pMover->GetMaxHitPoint() / 2;
-		pMover->IncHitPoint( nHeal );
-		return TRUE;
-	}
-	return FALSE;
-}
 */
 void	CAIMeteonyker::ProcessRecovery( void )
 {
