@@ -195,6 +195,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 - `PROPOSAL_SECURITY.md`: how the login, the stored passwords and the server secrets are protected today (weakly: the
   stored value is what the client sends, built-in keys, the hash re-sent in clear, no guessing limit, shared SQL passwords)
   and a step plan to fix it; nothing changed yet.
+- `LibrarySource/common` trimmed: `FLArray`, `FLFileUtil`, `FLFindFile` and the unused string helpers (`FLTokenize`,
+  `FLTrim*`, `FLTimeToString`, `FLEnumStringsIntoCharBuffer`, `FLMultiByteToWideCharWithAlloc`) are removed; nothing called them.
 
 ### Server setup
 - The servers no longer read `MoveScript.inc` (a Release-only file mover that deleted the script after moving the listed
