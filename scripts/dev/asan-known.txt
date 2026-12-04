@@ -1,0 +1,2 @@
+# Known, accepted AddressSanitizer reports for scripts/dev/smoke-asan.ps1: one regex per line, matched against
+# "<ERROR line without pid and addresses> @ <top frame>". Empty = every report is new. Prefer fixing the bug to listing it.
