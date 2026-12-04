@@ -21,12 +21,6 @@ CClientMsg::~CClientMsg()
 	for(int i = 0; i < m_textArray.GetSize(); i++)
 		SAFE_DELETE_CONST( (LPCLIENTMSG)m_textArray.GetAt(i) );
 }
-void CClientMsg::SetClientMessage( int nSize, int nLineSpace )
-{
-	m_nLineSpace = nLineSpace;
-	m_nBeginLine =  0;
-	m_timer.Set(3000);
-}
 void CClientMsg::ClearAllMessage()
 {
 	LPCLIENTMSG lpClientMsg;

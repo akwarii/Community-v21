@@ -457,18 +457,6 @@ int CTitleManager::GetIdxByName(LPCTSTR chName)		//
 	return -1;
 
 }
-int     CTitleManager::GetIdxByGroup(int nLarge,int nSmall)
-{
-	std::map<int, HonorData>::iterator iter;
-
-	for( iter = m_mapEtc.begin(); iter != m_mapEtc.end(); ++iter )
-	{
-		HonorData	TempData = iter->second;
-		if( TempData.nLGrouping == nLarge && TempData.nSGrouping == nSmall  )
-			return TempData.nID;
-	}
-	return -1;
-}
 #ifdef __CLIENT
 BOOL	CTitleManager::IsEarned(int nId)
 {

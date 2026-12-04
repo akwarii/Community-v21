@@ -2947,14 +2947,6 @@ void CWndBuffPetStatus::OnLButtonDblClk( UINT nFlags, CPoint point)
 	DoModal_ConfirmQuestion( 0, 0, dwItemIndex, selectedSlot, CWndConfirmVis::CVS_UNEQUIP_VIS );
 }
 
-BOOL CWndBuffPetStatus::IsVisItem( DWORD index )
-{
-	PT_ITEM_SPEC pProp = g_xSpecManager->GetSpecItem( index );
-	if( !pProp )
-		return FALSE;
-
-	return pProp->IsVis();
-}
 
 BOOL CWndBuffPetStatus::IsFreeSlot( const int index )
 {

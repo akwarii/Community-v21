@@ -901,20 +901,12 @@ void CToolTip::InsertMonsterID( DWORD dwMonsterID )
 #endif // __IMPROVE_MAP_SYSTEM
 
 //-----------------------------------------------------------------------------
-const CPoint& CToolTip::GetPointToolTip( void ) const
-{
-	return m_ptToolTip;
-}
 //-----------------------------------------------------------------------------
 const CRect& CToolTip::GetRect( void ) const
 {
 	return m_rect;
 }
 //-----------------------------------------------------------------------------
-void CToolTip::SetRenderRect( const CRect& rectRender )
-{
-	m_rectRender = rectRender;
-}
 //-----------------------------------------------------------------------------
 const CRect& CToolTip::GetRenderRect( void ) const
 {
@@ -931,10 +923,6 @@ void CToolTip::SetSubToolTipNumber( int nSubToolTipNumber )
 	m_nSubToolTipNumber = nSubToolTipNumber;
 }
 //-----------------------------------------------------------------------------
-int CToolTip::GetSubToolTipNumber( void ) const
-{
-	return m_nSubToolTipNumber;
-}
 //-----------------------------------------------------------------------------
 BOOL CToolTip::GetReadyToolTipSwitch( void ) const
 {

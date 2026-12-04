@@ -253,17 +253,6 @@ int CScript::GetToken( BOOL bComma )
 	return tokenType;
 }
 
-int CScript::GetToken_NoDef( BOOL bComma )
-{
-	GetTkn( bComma );
-	if( tok == FINISHED && m_pOldProg )
-	{
-		m_pProg = m_pOldProg;
-		m_pOldProg = 0;
-		return GetTkn( bComma );
-	}
-	return tokenType;
-}
 
 void CScript::SetMark()
 {

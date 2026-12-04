@@ -173,14 +173,6 @@ void CWndInputNumCommon::OnOK( )
 	}
 }
 
-int CWndInputNumCommon::GetNumeric( )
-{
-	CWndEdit* pEdit = (CWndEdit*) GetDlgItem( WIDC_EDIT1 );
-	int nCount = 0;
-	pEdit->GetEditNum( nCount );
-
-	return nCount;
-}
 
 //----------------------------------------------------------------------------------------------------------
 //CWndDoanationItem
@@ -440,11 +432,6 @@ void CWndDonation::OnInitialUpdate()
 	MoveParentCenter();
 }
 
-void CWndDonation::SetEnableButtonOK( BOOL bEnable )
-{
-	CWndButton* pWndBtnOK = (CWndButton*)GetDlgItem(WIDC_BUTTON1);
-	pWndBtnOK->EnableWindow( bEnable );
-}
 
 BOOL CWndDonation::Process( void )
 {
@@ -5975,11 +5962,6 @@ void CWndCM_Sub1List::UpdateCheckButton_Grade( )
 		pCheck->GetCheck( ) ? m_dwSearchGrade |= GT_BARUNA : 0;
 }
 
-int CWndCM_Sub1List::GetLastPageSet( )
-{
-	int nSet = m_nPageMax / MAX_PAGE;
-	return nSet;
-}
 
 int CWndCM_Sub1List::PageIdToIndex( )
 {
@@ -10285,55 +10267,6 @@ void CWndTargetInfo_HUD::DrawMoverBuff( C2DRender* p2DRender, CMover* pMover )
 	g_WndMng.m_pWndWorld->RenderMoverBuff( pMover, p2DRender );
 }
 
-void CWndTargetInfo_HUD::DrawNoMover( C2DRender* p2DRender, CObj* pObj )
-{
-	if( NULL == pObj )
-		return;
-
-	if( pObj->GetType() != OT_CTRL )
-		return;
-
-	if( NULL == g_WndMng.m_pWndWorld )
-		return;
-
-	// For the OT_CTRL type I carried over the old code as is but don't know what it does. No design spec.
-	BOOL& rCtrlInfo = g_WndMng.m_pWndWorld->m_bCtrlInfo;
-
-	CCommonCtrl* pCtrl = (CCommonCtrl*)pObj;
-	if( pCtrl && rCtrlInfo == FALSE )
-	{
-		if( pCtrl->m_dwDelete == 0xffffffff )
-		{
-			g_DPlay.SendExpBoxInfo( pCtrl->GetId() );
-		}
-
-		rCtrlInfo = TRUE;
-	}
-
-	if( pCtrl && rCtrlInfo )
-	{
-		if( pCtrl->m_dwDelete != 0xffffffff )
-		{
-			CString str,strTemp,strTime;
-			CTimeSpan ct( (pCtrl->m_dwDelete - GetTickCount()) / 1000 );
-
-			if( pCtrl->m_CtrlElem.m_dwSet & UA_PLAYER_ID )
-			{
-				CString strName;
-
-				strName		= CPlayerDataCenter::GetInstance()->GetPlayerString( pCtrl->m_idExpPlayer );	//sun: 11, Character info integration
-
-				str.Format( prj.GetText(TID_GAME_EXPBOX_INFO), strName.GetString() );
-
-				DrawObjectName( p2DRender, strName, COLOR_MONSTER );
-			}
-		}
-	}
-	else
-	{
-		rCtrlInfo = FALSE;
-	}
-}
 
 HRESULT CWndTargetInfo_HUD::RestoreDeviceObjects()
 {

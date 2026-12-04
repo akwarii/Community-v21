@@ -70,7 +70,6 @@ public:
 	BOOL					GetItem( int nItem, WTCITEM* pTabCtrlItem ) const;
 	LPWTCITEM				GetTabItem( int nItemNumber ) const;
 	LPWTCITEM				GetSelectedTab( void ) const;
-	const TabTitleAlign		GetTabTitleAlign( void ) const;
 	int						GetCurSel( void ) const;
 	int						GetSize( void )					{	return m_aTab.size();				}
 
@@ -96,8 +95,6 @@ protected:
 	void					LoadInventoryTabTexture( void );
 
 	void					AdditionalSkinTexture_Background( CRect rtRect, LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat );
-	void					AdditionalSkinTexture_TabImage( CRect rtRect, LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat );
-
 	void					DrawTab( C2DRender* p2DRender );
 	void					DrawTabSelect( C2DRender* p2DRender );
 	void					DrawTabInventory( C2DRender* p2DRender );

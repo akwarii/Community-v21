@@ -22,7 +22,6 @@ class CDPLoginSrvr : public CDPMng
 
 	public:
 		void	SetUseGameGuard();
-		void	ResetUseGameGuard();
 		bool	IsUseGameGuard();
 	//	END100616
 	//////////////////////////////////////////////////////////////////////////

@@ -139,13 +139,6 @@ int IElection::GetOrder( u_long idPlayer )
 	return -1;
 }
 
-void IElection::SetProperty( int nDayOfWeek, int nHour, time_t tCandidacy, time_t tVote )
-{
-	property.nDayOfWeek	= nDayOfWeek;
-	property.nHour	= nHour;
-	property.tCandidacy	= tCandidacy;
-	property.tVote	= tVote;
-}
 
 void IElection::Serialize( CAr & ar )
 {

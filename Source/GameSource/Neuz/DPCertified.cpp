@@ -114,13 +114,6 @@ void CDPCertified::UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, D
 	}
 }
 
-void CDPCertified::SendNewAccount( LPCSTR lpszAccount, LPCSTR lpszpw )
-{
-	BEFORESEND( ar, PACKETTYPE_NEW_ACCOUNT );
-	ar.WriteString( lpszAccount );
-	ar.WriteString( lpszpw );
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
 void CDPCertified::SendCertify()
 {

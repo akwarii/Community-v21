@@ -3,7 +3,6 @@
 
 class CWndCredit : public CWndNeuz
 {
-	void LoadScreenShot();
 public:
 	float   m_fOldMusicVolume;
 	CTimer m_Starttimer;

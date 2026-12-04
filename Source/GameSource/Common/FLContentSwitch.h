@@ -39,8 +39,6 @@ private:
 	CSContainer m_cUserData;
 
 	BOOL IsValidUserKey( ContentType eType );
-	BOOL SetupAllUserState( ContentState eState );
-
 public:
 	size_t GetSize_UserContent( ) { return m_cUserData.size(); }
 	size_t GetSize_BaseContent( ) { return m_cBaseData.size(); }
@@ -53,9 +51,6 @@ public:
 
 	//Gets the content state of the user currently in use.
 	DWORD GetUserContent( ContentType eType );
-
-	//Gets the Default state of that content.
-	DWORD GetDefaultContentState( ContentType eType );
 
 	//Checks that UserContent has no errors based on BaseContent.
 	BOOL CheckUserContent( );

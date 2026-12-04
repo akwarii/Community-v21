@@ -61,16 +61,6 @@ int CWndScrollBar::GetScrollAbiliableRange()
 	// Compute backwards to adjust the length.
 	return nHeight * m_nScrollPage / nPadHeight;
 }
-int CWndScrollBar::GetScrollAbiliablePos()
-{
-	// Range : pos = AbiliableRange : AbiliablePos
-	return m_nScrollPos * GetScrollAbiliableRange() / GetScrollRange();
-}
-int CWndScrollBar::GetScrollAbiliablePage()
-{
-	// Range : page = AbiliableRange : AbiliablePage
-	return m_nScrollPage * GetScrollAbiliableRange() / GetScrollRange();
-}
 void CWndScrollBar::GetScrollRange(LPINT lpMinPos, LPINT lpMaxPos) const // Retrieves the current minimum and maximum scroll-bar positions for the given scroll bar.
 {
 	*lpMinPos = m_nScrollMinPos;

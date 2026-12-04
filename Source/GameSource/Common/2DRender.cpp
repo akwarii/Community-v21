@@ -268,28 +268,6 @@ BOOL C2DRender::RenderFillRect( CRect rect, DWORD dwColorLT, DWORD dwColorRT, DW
 	m_pd3dDevice->DrawPrimitive( D3DPT_TRIANGLESTRIP, 0, 2);
 	return TRUE;
 }
-BOOL C2DRender::RenderResizeRect( CRect rect, int nThick )
-{
-	CRect rectT( rect.left, rect.top - nThick, rect.right, rect.top );
-	CRect rectB( rect.left, rect.bottom, rect.right, rect.bottom + nThick );
-	CRect rectL( rect.left - nThick, rect.top, rect.left, rect.bottom );
-	CRect rectR( rect.right, rect.top, rect.right + nThick, rect.bottom );
-	CRect rectLT( rect.left  - nThick, rect.top - nThick, rect.left, rect.top );
-	CRect rectRT( rect.right, rect.top - nThick, rect.right + nThick, rect.top );
-	CRect rectLB( rect.left - nThick, rect.bottom, rect.left, rect.bottom + nThick );
-	CRect rectRB( rect.right, rect.bottom, rect.right + nThick, rect.bottom + nThick );
-
-	RenderFillRect( rectT, 0xafff8080 );
-	RenderFillRect( rectB, 0xafff8080 );
-	RenderFillRect( rectL, 0xafff8080 );
-	RenderFillRect( rectR, 0xafff8080 );
-	RenderFillRect( rectLT, 0xff8080ff );
-	RenderFillRect( rectRT, 0xff8080ff );
-	RenderFillRect( rectLB, 0xff8080ff );
-	RenderFillRect( rectRB, 0xff8080ff );
-
-	return TRUE;
-}
 /*
 		CRect rect = m_pWndFocusChild->GetWindowRect( TRUE );
 		rect.InflateRect( 1, 1 );
@@ -1336,89 +1314,6 @@ BOOL C2DRender::RenderTextureWithEffect1( CPoint pt, CTexture* pTexture, DWORD d
 }
 
 extern D3DXMATRIX	g_mReflect;
-BOOL C2DRender::RenderTextureWithEffect2( CPoint pt, CTexture* pTexture, CTexture* pEff, D3DXMATRIX* pMat, DWORD dwBlendFactorAlhpa )
-{
-	pt += m_ptOrigin;
-	CPoint ptCenter = pTexture->m_ptCenter;
-
-	float fScaleX = 1.0f;
-	float fScaleY = 1.0f;
-	ptCenter.x	= (LONG)( ptCenter.x * fScaleX );
-	ptCenter.y	= (LONG)( ptCenter.y * fScaleY );
-	pt -= ptCenter;
-
-	FLOAT left   = (FLOAT)( pt.x );
-	FLOAT top    = (FLOAT)( pt.y );
-	FLOAT right  = pt.x + ( fScaleX * pTexture->m_size.cx );
-	FLOAT bottom = pt.y + ( fScaleY * pTexture->m_size.cy );
-
-	TEXTUREVERTEX vertex[ 4 ];
-	TEXTUREVERTEX* pVertices = vertex;
-
-	SetTextureVertex( pVertices, left, top, pTexture->m_fuLT, pTexture->m_fvLT );
-	pVertices++;
-	SetTextureVertex( pVertices, right, top, pTexture->m_fuRT, pTexture->m_fvRT);
-	pVertices++;
-	SetTextureVertex( pVertices, left, bottom, pTexture->m_fuLB, pTexture->m_fvLB);
-	pVertices++;
-	SetTextureVertex( pVertices, right, bottom, pTexture->m_fuRB, pTexture->m_fvRB);
-	pVertices++;
-
-//
-	m_pd3dDevice->SetVertexShader( NULL );
-
-	m_pd3dDevice->SetTexture(0, pTexture->m_pTexture);
-
-	m_pd3dDevice->SetRenderState(D3DRS_ALPHABLENDENABLE, TRUE);
-
-	m_pd3dDevice->SetSamplerState( 1, D3DSAMP_ADDRESSU, D3DTADDRESS_CLAMP);
-	m_pd3dDevice->SetSamplerState( 1, D3DSAMP_ADDRESSV, D3DTADDRESS_CLAMP);
-	m_pd3dDevice->SetSamplerState( 1, D3DSAMP_ADDRESSW, D3DTADDRESS_CLAMP);
-
-	m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
-	m_pd3dDevice->SetSamplerState( 0, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
-	m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MINFILTER, D3DTEXF_LINEAR );
-	m_pd3dDevice->SetSamplerState( 1, D3DSAMP_MAGFILTER, D3DTEXF_LINEAR );
-
-	//color is from texture
-	m_pd3dDevice->SetRenderState( D3DRS_TEXTUREFACTOR, D3DCOLOR_ARGB( dwBlendFactorAlhpa, 0, 0, 0 ) );
-
-	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLOROP,   D3DTOP_SELECTARG1 );
-	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_COLORARG1, D3DTA_TEXTURE );
-	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAOP,   D3DTOP_MODULATE );
-	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
-	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_ALPHAARG2, D3DTA_TFACTOR  );
-	m_pd3dDevice->SetTextureStageState( 0, D3DTSS_TEXCOORDINDEX, 0);
-
-	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_COUNT2 );
-	m_pd3dDevice->SetTransform( D3DTS_TEXTURE1, pMat );
-	m_pd3dDevice->SetTexture( 1, g_pReflectMap  ); //pEff->m_pTexture );
-	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_TEXCOORDINDEX, D3DTSS_TCI_CAMERASPACENORMAL );
-
-	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLORARG1, D3DTA_TEXTURE );
-	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP,   D3DTOP_ADDSIGNED2X );
-	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLORARG2, D3DTA_CURRENT );
-	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAARG1, D3DTA_TEXTURE );
-	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP,   D3DTOP_DISABLE );
-
-	m_pd3dDevice->SetFVF(D3DFVF_TEXTUREVERTEX);
-	m_pd3dDevice->DrawPrimitiveUP( D3DPT_TRIANGLESTRIP, 2, vertex, sizeof( TEXTUREVERTEX ) );
-
-	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_COLOROP, D3DTOP_DISABLE );
-	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_ALPHAOP, D3DTOP_DISABLE );
-
-	m_pd3dDevice->SetTextureStageState(0, D3DTSS_TEXCOORDINDEX, 0);
-	m_pd3dDevice->SetTextureStageState(1, D3DTSS_TEXCOORDINDEX, 1);
-
-	m_pd3dDevice->SetRenderState(D3DRS_ALPHABLENDENABLE, FALSE);
-
-	m_pd3dDevice->SetTexture(0, NULL);
-	m_pd3dDevice->SetTexture(1, NULL);
-
-	m_pd3dDevice->SetTextureStageState( 1, D3DTSS_TEXTURETRANSFORMFLAGS, D3DTTFF_DISABLE );
-
-	return TRUE;
-}
 
 BOOL C2DRender::RenderFillTriangle( CPoint pt1, CPoint pt2, CPoint pt3, DWORD dwColor1, DWORD dwColor2, DWORD dwColor3 )
 {

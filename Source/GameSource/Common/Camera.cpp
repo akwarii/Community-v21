@@ -139,32 +139,6 @@ void CBackCamera::ControlCamera( DWORD dwStyle )
 	}
 }
 
-int  CBackCamera::GetAnglePie( FLOAT fAngle )
-{
-	FLOAT fAngTemp = fabs(fAngle);
-
-	if( fAngTemp > 0.0f && fAngTemp <= 90.0f )
-	{
-		return 4;
-	}
-
-	if( fAngTemp > 90.0f && fAngTemp <= 180.0f )
-	{
-		return 3;
-	}
-
-	if( fAngTemp > 180.0f && fAngTemp <= 270.0f )
-	{
-		return 2;
-	}
-
-	if( fAngTemp > 270.0f && fAngTemp <= 360.0f )
-	{
-		return 1;
-	}
-
-	return 0;
-}
 
 BOOL CBackCamera::SetCamMode(int nType)
 {

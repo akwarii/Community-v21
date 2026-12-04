@@ -205,18 +205,6 @@ DWORD	FLFlyffPieceEvent::GetSexType( const DWORD dwSex ) const
 	return dwSexType;
 }
 
-bool	FLFlyffPieceEvent::GetExchangeItemData( const DWORD dwIndex, T_EXCHANGE_ITEM_DATA & kExchangeItemData ) const
-{
-	ExchangeItemDataMap::const_iterator itr = m_mapExchangeItemData.find( dwIndex );
-	if( itr == m_mapExchangeItemData.end() )
-	{
-		return false;
-	}
-
-	kExchangeItemData = itr->second;
-
-	return true;
-}
 
 bool	FLFlyffPieceEvent::GetExchangeCategoryData( const T_CATEGORY_KEY kKey, ExchangeItemDataVec & vecExchangeItemData ) const
 {

@@ -4536,27 +4536,6 @@ void	CDbManager::WriteFileLogCharacter( const TCHAR* _pFileName, const TCHAR* _p
 // END110119
 //////////////////////////////////////////////////////////////////////////
 
-void CDbManager::MakeQuery_CooperativeContributionsRewardItemMail( const u_long idPlayer, const DWORD dwContributionID, const FLTm tExpire
-														 ,  char * o_szSql, const size_t cchSql, const CMail * pMail, const u_long /*idReceiver*/ )
-{
-	if( pMail == NULL || pMail->m_pItemElem == NULL )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID ARGUMENT" ) );
-		return;
-	}
-
-	FLSPrintf( o_szSql, cchSql, "{call test_uspCooperativeContributions_TryRewardItemByMail( '%07d', %u, '%s', '%s', %u, "
-					, idPlayer, dwContributionID, FLTmToString( tExpire, FLTm::E_FORMAT::YYYYMMDD_HHMMSS ).c_str(), "ITEM", pMail->m_pItemElem->m_dwItemId );
-	const size_t size		= FLStrlen( o_szSql, cchSql );
-	UNREFERENCED_PARAMETER( size );
-
-	//////////////////////////////////////////////////////////////////////////
-	// BEGIN110119
-
-
-	// END110119
-	//////////////////////////////////////////////////////////////////////////
-}
 
 
 //////////////////////////////////////////////////////////////////////////
@@ -6991,18 +6970,6 @@ int	CDbManager::GetTradeNo( void )
 	return (int)( t + lCount );
 }
 
-CQuery* CDbManager::CreateCharQuery( void )
-{
-	CQuery* pQuery	= new CQuery;
-#ifdef __DbStuff
-	if (!pQuery->Connect(CQuery::SqlDatabase::CHARACTER))
-#else
-	if( pQuery->Connect( 3, DSN_NAME_CHARACTER01, DB_ADMIN_ID_CHARACTER01, DB_ADMIN_PASS_CHARACTER01 ) )
-#endif
-		return pQuery;
-	SAFE_DELETE( pQuery );
-	return NULL;
-}
 
 BOOL CDbManager::QueryGetMailRealTime( CQuery* pQuery )
 {
@@ -10083,20 +10050,6 @@ void	CDbManager::RefreshTaskBar( CMover* pMover )
 
 
 
-void CDbManager::LoadOneSaleInfoHeader( CQuery & kQuery/*, const char * pszTableName*/, nsConsignmentSale::FLOneSaleInfo & o_kOneSaleInfo )
-{
-
-	o_kOneSaleInfo.u64SaleSRL		= kQuery.GetInt64( "u64ItemInstanceSRL" );
-	o_kOneSaleInfo.nItemCostTot		= kQuery.GetInt( "nPrice" );
-
-	kQuery.GetStr( "szItemName", o_kOneSaleInfo.szItemName, _countof( o_kOneSaleInfo.szItemName ) );
-	kQuery.GetStr( "szPlayerName", o_kOneSaleInfo.szPlayerName, _countof( o_kOneSaleInfo.szPlayerName ) );
-
-	char szExpiredDate[ DB_DATETIME_BUFFER_LEN ] = { 0 };
-	kQuery.GetStr( "tExpiredDate", szExpiredDate, _countof( szExpiredDate ) );
-	szExpiredDate[ _countof( szExpiredDate ) - DB_DATETIME_MILLISECOND_LEN - 1 ] = '\0';
-	o_kOneSaleInfo.tmExpiredDate	= FLStringToFLTm( szExpiredDate, FLTm::E_FORMAT::YYYYMMDD_HHMMSS );
-}
 
 void CDbManager::LoadOneSaleInfo_ForServer( CQuery & kQuery, FLDBConsignmentSale::FLSaleInfo & o_kSaleInfo )
 {

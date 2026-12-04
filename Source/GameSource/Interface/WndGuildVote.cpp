@@ -461,26 +461,6 @@ BOOL CWndGuildVoteSeting::OnChildNotify( UINT message, UINT nID, LRESULT* pLResu
 }
 
 
-void CWndGuildVote::SetRadioGroup(int ncount)
-{
-	CWndButton* pWndButton[4] = { NULL };
-
-	if( ncount == 1 )
-	{
-		pWndButton[ 2 ] = (CWndButton*)GetDlgItem( WIDC_RADIO3 );
-		pWndButton[ 3 ] = (CWndButton*)GetDlgItem( WIDC_RADIO4 );
-
-		pWndButton[ 2 ]->EnableWindow( FALSE );
-		pWndButton[ 3 ]->EnableWindow( FALSE );
-	}
-
-	if( ncount == 2 )
-	{
-		pWndButton[ 3 ] = (CWndButton*)GetDlgItem( WIDC_RADIO4 );
-
-		pWndButton[ 3 ]->EnableWindow( FALSE );
-	}
-}
 
 
 

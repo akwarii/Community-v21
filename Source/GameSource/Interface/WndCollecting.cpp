@@ -229,23 +229,6 @@ void CCollectingWnd::OnDestroy()
 }
 
 
-void CCollectingWnd::AddSfx()
-{
-	/*
-	if( !m_pSfx )
-	{
-		m_pSfx = new CSfxModel;
-
-		if(!m_pSfxBase)
-		{
-			m_pSfxBase = new CSfxBase;
-			m_pSfxBase->m_strName = "sfx_collect";
-			m_pSfxBase->Load();
-		}
-		m_pSfx->SetSfx(m_pSfxBase);
-		m_pSfx->m_vPos = D3DXVECTOR3(0.0f, 0.0f, 0.0f);
-	}*/
-}
 
 void CCollectingWnd::DeleteSfx()
 {

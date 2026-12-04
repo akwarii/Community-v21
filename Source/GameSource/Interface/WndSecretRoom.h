@@ -178,7 +178,6 @@ public:
 	BOOL IsSelect(CWndSecretRoomGuildMember* pWndMember);
 	void DestroyMemberWnd(u_long uMember);
 	CWndSecretRoomGuildMember* GetBeforeWnd();
-	void SetVisibleMng(BOOL bVisible);
 };
 */
 

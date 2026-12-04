@@ -71,26 +71,17 @@ public:
 	int   SetItemDataPtr(int nIndex,void* pData);
 
 	DWORD GetItemData2( int nIndex ) const;
-	void* GetItemData2Ptr( int nIndex ) const;
 	BOOL GetItemValidity( int nIndex );
-	BOOL GetItemVisibility( int nIndex );
 	int SetItemData2( int nIndex,DWORD dwItemData );
-	int SetItemData2Ptr( int nIndex,void* pData );
 	int SetItemValidity( int nIndex, BOOL bValidity );
-	int SetItemVisibility( int nIndex, BOOL bIsVisible );
-
 	const CRect& GetItemRect( int nIndex ) const;
 
-	int   GetSel(int nIndex) const;
 	int   GetText(int nIndex,LPSTR lpszBuffer) const;
 	void  GetText(int nIndex,CString& rString) const;
 	int   GetTextLen(int nIndex) const;
 
 	int   GetCurSel() const;
 	int   SetCurSel(int nSelect);
-	int   SetSel(int nIndex,BOOL bSelect = TRUE);
-	int   GetSelCount() const;
-	int   GetSelItems(int nMaxItems,LPINT rgIndex) const;
 	int		GetScrollWidth( void );
 
 	int   GetScrollPos() {return m_wndScrollBar.GetScrollPos();};
@@ -98,30 +89,23 @@ public:
 	int   AddString(LPCTSTR lpszItem);
 	int   AddString(LPCTSTR lpszItem, DWORD color, DWORD style );
 	int   DeleteString(UINT nIndex);
-	int   InsertString(int nIndex,LPCTSTR lpszItem);
 	void	SetString( int nIndex, LPCTSTR lpszItem );
 
 	void  SetStyleState(BOOL bState,DWORD dwStyle = ESSTY_BOLD); //When you want to change the font style
 
 	const CString& GetString( int nIndex ) const;
-	void SetListStringAlpha( int nIndex, BYTE byAlpha );
 	void SetKeyString( int nIndex, LPCTSTR lpszItem );
 	const CString& GetKeyString( int nIndex ) const;
 	void SetOnMouseColor( DWORD dwOnMouseColor );
 	void SetOnSelectColor( DWORD dwOnSelectColor );
-	DWORD GetOnMouseColor( void ) const;
 	void SetInvalidColor( DWORD dwInvalidColor );
-	DWORD GetInvalidColor( void ) const;
 	void SetLeftMargin( int nLeftMargin );
-	int GetLeftMargin( void ) const;
-
 #ifdef __IMPROVE_MAP_SYSTEM
 	int GetItemIndex( const CString& strItem ) const;
 	int GetItemIndex( DWORD dwItem ) const;
 #endif // __IMPROVE_MAP_SYSTEM
 	void  ResetContent();
 	int   FindString(int nStartAfter,LPCTSTR lpszItem) const;
-	int   FindStringExact(int nIndexStart,LPCTSTR lpszItem) const;
 	int   SelectString(int nStartAfter,LPCTSTR lpszItem);
 	void  SortListBox();
 	BOOL IsInValidArea( CPoint point );		//Is there an item where the mouse pointer is?

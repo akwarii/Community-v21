@@ -73,8 +73,6 @@ public:
 	void Lock();
 	void Unlock();
 
-	int  GetAnglePie( FLOAT fAngle );
-
 	virtual	void Process( LPDIRECT3DDEVICE9 pd3dDevice, float fFactor=15.0f );
 	virtual void ControlCamera( DWORD dwStyle );
 };

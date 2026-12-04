@@ -170,7 +170,6 @@ public:
 public:
 	void SetAni(int nJob, int nAniKind);
 	void ChangeModel( int nJob );
-	void CreateGuideSelection();
 	void GuideStart(BOOL ischart = FALSE);
 	void PushBack( GUIDE_STRUCT guide );
 	BOOL	m_bIsGuideChart[2];

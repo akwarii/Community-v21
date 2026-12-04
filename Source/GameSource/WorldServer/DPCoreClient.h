@@ -79,8 +79,6 @@ public:
 
 	void	SendCaption( const CHAR* lpString, DWORD dwWorldId = 0, BOOL bSmall = FALSE, DWORD dwPartyId = 0 );
 
-	void	SendEventRealItem( u_long uIdPlayer, int nRealItemIndex, int nRealItemCount );
-
 	void	SendPartyLevel( FLWSUser* pUser, DWORD dwLevel, DWORD dwPoint, DWORD dwExp );
 	void	SendPartyMemberFlightLevel( FLWSUser* pUser );
 	void	SendAddPartyExp( u_long uPartyId, int nMonLv, BOOL bSuperLeader , BOOL bLeaderSMExpUp );
@@ -103,7 +101,6 @@ public:
 	void	SendGuildChat( FLWSUser* pUser, const char* sChat );
 	BOOL	SendGuildStat(  FLWSUser* pUser, GUILD_STAT stat, DWORD data );
 	void	SendGuildGetPay( u_long uGuildId, DWORD nGoldGuild );
-	void	SendGuildMsgControl_Bank_Item( FLWSUser* pUser, FLItemElem* pItemElem, BYTE p_Mode );
 	void	SendGuildMsgControl_Bank_Penya( FLWSUser* pUser, DWORD p_Penya, BYTE p_Mode, BYTE cbCloak );
 	void	SendWarDead( u_long idPlayer );
 	void	SendWarMasterAbsent( u_long idWar, BOOL bDecl );

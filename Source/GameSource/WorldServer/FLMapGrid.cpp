@@ -611,16 +611,6 @@ bool FLMapGrid::validPos(const FLTilePos& pos) const
 	return (validX(pos.x) == true && validY(pos.y) == true);
 }
 
-bool FLMapGrid::validPixel(const D3DXVECTOR3& vPixelPos) const
-{
-	if (0 > vPixelPos.x || vPixelPos.x > (m_dwWidth * m_nTileSize))
-		return false;
-
-	if (0 > vPixelPos.z || vPixelPos.z > (m_dwHeight * m_nTileSize))
-		return false;
-
-	return true;
-}
 
 
 void FLMapGrid::onEnter(CCtrl* pSrcCtrl, FLTile& kTile)

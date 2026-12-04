@@ -118,8 +118,6 @@ public:
 
 	int GetWeather( )	{ return m_nWeather; }
 
-	IDirect3DTexture9* GetCurrSkyTexture( SKY_TYPE eType );
-
 	// Direct3D-related object initialization, removal, and reset
 	HRESULT InitDeviceObjects(LPDIRECT3DDEVICE9 pd3dDevice);
 	HRESULT RestoreDeviceObjects(LPDIRECT3DDEVICE9 pd3dDevice);

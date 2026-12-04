@@ -235,10 +235,3 @@ void CFLWndCharServerMovement_Select::ReceivedPacket( FLSnapshotCharacterServerT
 }
 
 //---------------------------------------------------------------------------------------------------------
-void CFLWndCharServerMovement_Select::ReceivedPacket_LogOut( FLPacketCharacterServerTransformAck *pkPacketLogOut )
-{
-	g_dpLoginClient.RemoteShowDisconnectMsg( FALSE );
-	//Go to the login screen with a confirmation message
-	g_WndMng.OpenCustomBox( NULL, new CWndLogOut(pkPacketLogOut->szMessage,CWndLogOut::LOGOUT_TYPE2) );
-
-}

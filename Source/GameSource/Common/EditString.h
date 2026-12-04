@@ -132,8 +132,6 @@ public:
 protected:
 
 
-	void				InitWordAlignment( void );
-
 
 public:
 

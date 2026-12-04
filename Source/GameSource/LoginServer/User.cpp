@@ -61,19 +61,6 @@ CUser::~CUser()
 
 //////////////////////////////////////////////////////////////////////////
 //	BEGIN100616	WARNINGCODE
-BYTE	CUser::SetConnectLevel( BYTE byConnectLevel )
-{
-	if( byConnectLevel < CL_MAXVALUE )
-	{
-		m_byConnectLevel	= byConnectLevel;
-	}
-	else
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "byConnectLevel [%d] is invalid." ), (int)( byConnectLevel ) );
-	}
-
-	return	m_byConnectLevel;
-}
 
 BYTE	CUser::GetConnectLevel()
 {

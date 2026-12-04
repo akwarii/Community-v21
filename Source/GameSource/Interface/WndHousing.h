@@ -106,8 +106,6 @@ public:
 	void SetSection( GH_SECTION eSection )		{ m_eSection = eSection; }
 	BOOL IsSection( GH_SECTION eSection )		{ return ( eSection == m_eSection ); }
 	BOOL InitBySection( GH_SECTION eSection );
-	int  GetWndItemIndexByObjID( OBJID objID );
-
 protected:
 	void UpdateIRButton( );			//IR: Install/Recall
 	void UpdateSortTextColor( int oldType, int newType );

@@ -28,7 +28,6 @@ public:
 	BOOL	IsTimeOut( void )	{	return Over();	}
 	BOOL	TimeOut( void )		{	return Over();	}
 
-	float	GetInterval( void );
 	double	GetLeftTime( void );
 	double	GetTime( void );
 	double	GetRemain();
@@ -53,9 +52,6 @@ public:
 	void	Set( float fInterval );
 
 	virtual	BOOL	Over( void );
-
-	BOOL	IsNeedSkip( void );
-	BOOL	IsMaxSkip( void );
 
 	void	Skip( void );
 };
@@ -111,11 +107,7 @@ public:
 	CDate();
 	CDate(int nYear,int nMonth,int nData,int nHour,int nMinute = 0,int nSecond = 0,int m_nDelay = 125);
 	~CDate();
-	BOOL IsNight();
 	int	 GetDay( void );
-	int  ComputeShade(int nMax = 8);
-	void GetTimeColor(LPTIMECOLOR lpTileColor);
-
 	void SetDelay(int nDelay);
 	void SetDate(int nYear,int nMonth,int nDay);
 	void SetTime(int nHour,int nMinute,int nSecond);

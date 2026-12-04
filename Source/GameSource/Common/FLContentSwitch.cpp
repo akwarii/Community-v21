@@ -12,13 +12,6 @@ BOOL FLContentData::IsValidUserKey( ContentType eType )
 	return ( m_cUserData.find( eType ) != m_cUserData.end() );
 }
 
-BOOL FLContentData::SetupAllUserState( ContentState eState )
-{
-	for( CSIter iter = m_cUserData.begin(); iter != m_cUserData.end(); ++iter )
-		iter->second = eState;
-
-	return TRUE;
-}
 
 BOOL FLContentData::RegisterBaseContent( ContentType eType, DWORD dwBitCombination, ContentState eDefaultType )
 {
@@ -89,18 +82,6 @@ DWORD FLContentData::GetUserContent( ContentType eType )
 	return m_cUserData[ eType ];
 }
 
-DWORD FLContentData::GetDefaultContentState( ContentType eType )
-{
-	CSIter finder = m_cBaseData.find( eType );
-	if( finder == m_cBaseData.end() )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "error, %d" ), eType );
-		return CS_ERROR;
-	}
-
-	DWORD dwVal = m_cBaseData[ eType ];
-	return ( dwVal >> 16 );
-}
 
 
 BOOL IsInclusion(std::pair< DWORD, DWORD > nBase, std::pair< DWORD, DWORD > nElem )

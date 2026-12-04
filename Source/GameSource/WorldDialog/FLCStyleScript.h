@@ -45,7 +45,6 @@ public:
 		return ( ::strcmp( op.c_str(), ")" ) == 0 || ::strcmp( op.c_str(), ";" ) == 0 || ::strcmp( op.c_str(), "," ) == 0 );
 	}
 
-	bool					FindFunction( const string & func );
 	static bool				CallFunction( const string & func );
 
 private:

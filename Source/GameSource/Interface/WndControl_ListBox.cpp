@@ -408,11 +408,6 @@ DWORD CWndListBox::GetItemData2( int nIndex ) const
 	return lpListItem->m_dwData2;
 }
 
-void* CWndListBox::GetItemData2Ptr( int nIndex ) const
-{
-	LPLISTITEM lpListItem = ( LPLISTITEM )m_listItemArray.GetAt( nIndex );
-	return ( void* )lpListItem->m_dwData2;
-}
 
 BOOL CWndListBox::GetItemValidity( int nIndex )
 {
@@ -420,11 +415,6 @@ BOOL CWndListBox::GetItemValidity( int nIndex )
 	return lpListItem->m_bIsValid;
 }
 
-BOOL CWndListBox::GetItemVisibility( int nIndex )
-{
-	LPLISTITEM lpListItem = ( LPLISTITEM )m_listItemArray.GetAt( nIndex );
-	return lpListItem->m_bIsVisible;
-}
 
 int CWndListBox::SetItemData2( int nIndex,DWORD dwItemData )
 {
@@ -435,14 +425,6 @@ int CWndListBox::SetItemData2( int nIndex,DWORD dwItemData )
 	return 0;
 }
 
-int CWndListBox::SetItemData2Ptr( int nIndex,void* pData )
-{
-	if( nIndex < 0 || nIndex >= m_listItemArray.GetSize() )
-		return LB_ERR;
-	LPLISTITEM lpListItem = ( LPLISTITEM )m_listItemArray.GetAt( nIndex );
-	lpListItem->m_dwData2 = ( DWORD )pData;
-	return 0;
-}
 
 int CWndListBox::SetItemValidity( int nIndex, BOOL bValidity )
 {
@@ -453,14 +435,6 @@ int CWndListBox::SetItemValidity( int nIndex, BOOL bValidity )
 	return 0;
 }
 
-int CWndListBox::SetItemVisibility( int nIndex, BOOL bIsVisible )
-{
-	if( nIndex < 0 || nIndex >= m_listItemArray.GetSize() )
-		return LB_ERR;
-	LPLISTITEM lpListItem = ( LPLISTITEM )m_listItemArray.GetAt( nIndex );
-	lpListItem->m_bIsVisible = bIsVisible;
-	return 0;
-}
 
 const CRect& CWndListBox::GetItemRect( int nIndex ) const
 {
@@ -468,10 +442,6 @@ const CRect& CWndListBox::GetItemRect( int nIndex ) const
 	return lpListItem->m_rect;
 }
 
-int CWndListBox::GetSel(int nIndex) const
-{
-		return 1;
-}
 
 int CWndListBox::GetText(int nIndex,LPSTR lpszBuffer) const
 {
@@ -530,20 +500,8 @@ int CWndListBox::SetCurSel(int nSelect)
 	return 0;
 }
 
-int CWndListBox::SetSel(int nIndex,BOOL bSelect)
-{
-		return 1;
-}
 
-int CWndListBox::GetSelCount() const
-{
-		return 1;
-}
 
-int CWndListBox::GetSelItems(int nMaxItems,LPINT rgIndex) const
-{
-		return 1;
-}
 
 
 int CWndListBox::AddString(LPCTSTR lpszItem)
@@ -590,11 +548,6 @@ const CString& CWndListBox::GetString( int nIndex ) const
 	return lpListItem->m_strWord;
 }
 
-void CWndListBox::SetListStringAlpha( int nIndex, BYTE byAlpha )
-{
-	LPLISTITEM lpListItem	= ( LPLISTITEM )m_listItemArray.GetAt( nIndex );
-	lpListItem->m_strWord.SetAlpha( byAlpha );
-}
 
 void CWndListBox::SetKeyString( int nIndex, LPCTSTR lpszItem )
 {
@@ -613,10 +566,6 @@ void CWndListBox::SetOnMouseColor( DWORD dwOnMouseColor )
 	m_dwOnMouseColor = dwOnMouseColor;
 }
 
-DWORD CWndListBox::GetOnMouseColor( void ) const
-{
-	return m_dwOnMouseColor;
-}
 
 void CWndListBox::SetOnSelectColor( DWORD dwOnSelectColor )
 {
@@ -627,20 +576,12 @@ void CWndListBox::SetInvalidColor( DWORD dwInvalidColor )
 	m_dwInvalidColor = dwInvalidColor;
 }
 
-DWORD CWndListBox::GetInvalidColor( void ) const
-{
-	return m_dwInvalidColor;
-}
 
 void CWndListBox::SetLeftMargin( int nLeftMargin )
 {
 	m_nLeftMargin = nLeftMargin;
 }
 
-int CWndListBox::GetLeftMargin( void ) const
-{
-	return m_nLeftMargin;
-}
 
 #ifdef __IMPROVE_MAP_SYSTEM
 int CWndListBox::GetItemIndex( const CString& strItem ) const
@@ -682,11 +623,6 @@ int CWndListBox::GetItemIndex( DWORD dwItem ) const
 }
 #endif // __IMPROVE_MAP_SYSTEM
 
-int CWndListBox::InsertString(int nIndex,LPCTSTR lpszItem)
-{
-	FLASSERT( 0 && "Not supported yet" );
-	return 1;
-}
 
 void CWndListBox::ResetContent()
 {
@@ -791,10 +727,6 @@ BOOL CWndListBox::IsInValidArea( CPoint point )
 }
 
 
-int CWndListBox::FindStringExact(int nIndexStart,LPCTSTR lpszItem) const
-{
-	return 1;
-}
 
 int CWndListBox::SelectString(int nStartAfter,LPCTSTR lpszItem)
 {

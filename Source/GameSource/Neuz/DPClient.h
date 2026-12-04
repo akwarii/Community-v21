@@ -144,7 +144,6 @@ public:
 	void	SendConfirmTradeCancel( OBJID objid );
 	void	SendTrade( CMover* pTrader );
 	void	SendTradePut( BYTE i, BYTE ItemType, DWORD dwItemObjID, int ItemNum = 1 );
-	void	SendTradePull( BYTE byNth );
 	void	SendTradeOk( void );//	{	SendHdr( PACKETTYPE_TRADEOK );	}
 	void	SendTradeCancel( int nMode = 0 );
 	void	SendTradeConfirm( void );
@@ -171,7 +170,6 @@ public:
 	void	SendChangeShareExp( int nExpMode );
 	void	SendExpBoxInfo( OBJID objid );
 	void	SendChangeTroup( BOOL bSendName, const char * szPartyName = "" );
-	void	SendChangePartyName( const char * szPartyName );
 	void	SendDuelRequest( CMover* pSrc, CMover* pDst );
 	void	SendDuelYes( CMover* pSrc, CMover* pDst );
 	void	SendDuelNo( CMover* pSrc );
@@ -208,8 +206,6 @@ public:
 
 	void	SendOpenBankWnd( DWORD dwId, DWORD dwItemId );
 
-	void	SendFocusObj();
-
 	void	SendOpenGuildBankWnd();
 	void	SendCloseGuildBankWnd();
 	void	SendCloseBankWnd( void );
@@ -238,23 +234,12 @@ public:
 
 	void	SendCorrReq( CObj *pObj );
 	void	SendCorrReq( OBJID idObj );
-	void	SendCommandPlace( BYTE nType );
-	void	SendScriptRemoveAllItem( DWORD dwItemId );
-	void	SendScriptEquipItem( DWORD dwItemId, int nOption );
-	void	SendScriptCreateItem( BYTE nItemType, DWORD dwItemId, int nNum, int nOption );
-	void	SendScriptAddGold( int nGold );
-	void	SendScriptRemoveQuest( int nQuestId );
-	void	SendSetQuest( int nQuestIdx, int nQuest );
-	void	SendScriptReplace( DWORD dwWorld, D3DXVECTOR3 vPos );
-	void	SendScriptReplaceKey( DWORD dwWorld, LPCSTR lpszKey );
-	void    SendScriptAddExp( int nExp );
 	void	SendCreateGuildCloak( void );
 //________________________________________________________________________________
 	void	SendPlayerBehavior( void );
 
 	void	SendPlayerDestObj( OBJID objid, float fRange = 0.0f );
 	void	SendCtrlCoolTimeCancel();
-	void	SendQueryGetDestObj( CMover* pMover );
 	void	SendGetDestObj( OBJID objid, OBJID objidDest );
 	void	SendSkillTaskBar( void );
 	void	SendRemoveAppletTaskBar( BYTE nIndex );
@@ -295,11 +280,9 @@ public:
 	void	SendPiercingRemove( OBJID objid1, OBJID objid2 );		//sun: 11, Remove piercing option
 
 	void	SendCommercialElem( DWORD dwItemId, DWORD dwItemId1 );
-	void	SendCreateSfxObj( DWORD dwSfxId, u_long idPlayer = NULL_ID, BOOL bFlag = FALSE );
 	void	SendSetNaviPoint( const D3DXVECTOR3 & Pos, OBJID objidTarget );
 	void	OnSetNaviPoint( OBJID objid, CAr & ar );
 	void	SendGuildInvite( OBJID objid );
-	void	SendIgnoreGuildInvite( u_long idPlayer );
 	void	SendCreateGuild( const char* szGuild );
 	void	SendDestroyGuild( u_long idMaster );
 	void	SendAddGuildMember( u_long idMaster, const GUILD_MEMBER_INFO & info, BOOL bGM );
@@ -341,25 +324,18 @@ public:
 	void	OnRemoveAllSkillInfluence( OBJID objid, CAr & ar );
 
 	void	OnRequestGuildRank( CAr & ar );
-	void	SendActionPoint( int nAP );
-
 //________________________________________________________________________________
 
 	void	SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart = -1 , BOOL bResult = TRUE );
 //sun: 11, Awakening, blessing
 	void	SendDoUseItemTarget( DWORD dwMaterial, DWORD dwTarget );
-	void	SendRemoveItemLevelDown( DWORD dwId );
 	void	SendAwakening( int nItem );
-	void	SendBlessednessCancel( int nItem );
-
 	void	SendSnapshot( BOOL fUnconditional = FALSE );
 #ifdef __IAOBJ0622
 	void	PutPlayerDestPos( CONST D3DXVECTOR3 & vPos, bool bForward, BYTE f = 0, OBJID objidIAObj = NULL_ID );
 #else	// __IAOBJ0622
 	void	PutPlayerDestPos( CONST D3DXVECTOR3 & vPos, bool bForward, BYTE f = 0 );
 #endif	// __IAOBJ0622
-	void	PutPlayerDestAngle( float fAnlge, BYTE fLeft, BYTE f = 0 );
-	void	ClearPlayerDestPos( void );
 	void	SendSfxHit( int idSfxHit, int nMagicPower, DWORD dwSkill = NULL_ID, OBJID idAttacker = NULL_ID, int nDmgCnt = 0, float fDmgAngle = 0, float fDmgPower = 0 );
 	void	SendSfxClear( int idSfxHit, OBJID idMover = NULL_ID );
 	void	SendQuerySetPlayerName( DWORD dwData, const char* lpszPlayer );
@@ -470,8 +446,6 @@ public:
 	void	OnSealCharGet( CAr & ar );
 	void	SendSealCharSet( DWORD dwData );
 
-//sun: 13, Master
-	void	SendReqHonorList();
 	void	SendReqHonorTitleChange( int nChange );
 	void	OnHonorListAck( CAr & ar );
 	void	OnHonorChangeAck( OBJID objid,CAr & ar );
@@ -1008,8 +982,6 @@ public:
 private:
 	void	OnNPCPos( CAr & ar );
 public:
-	void	SendReqNPCPos( const char* szCharKey );
-
 	void	OnPCBangInfo( CAr & ar );
 	void	OnAccountPlayTime( CAr & ar );
 

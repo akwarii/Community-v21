@@ -383,9 +383,6 @@ void CWndCredit::OnInitialUpdate()
 		m_bPlayVoice = FALSE;
 	}
 }
-void CWndCredit::LoadScreenShot()
-{
-}
 // Calling this function for the first time opens the window.
 BOOL CWndCredit::Initialize( CWndBase* pWndParent, DWORD /*dwWndId*/ )
 {

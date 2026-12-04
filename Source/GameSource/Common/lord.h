@@ -67,7 +67,6 @@ public:
 	u_long	GetId( void )	{	return m_idElection;	}
 	CCandidate*		GetCandidate( u_long idPlayer );
 	int		GetOrder( u_long idPlayer );
-	void	SetProperty( int nDayOfWeek, int nHour, time_t tCandidacy, time_t tVote );
 	void	Serialize( CAr & ar );
 
 	void	SetState( ELECTION_STATE eState )	{	m_eState	= eState;	}

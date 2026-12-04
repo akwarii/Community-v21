@@ -930,20 +930,6 @@ void	CParty::InitializeSkillMode()
 
 // void	CParty::InitializeEffectMode()
 
-bool	CParty::CanChangePartyKind( const DWORD dwPartyKind ) const
-{
-	if( m_dwKind >= dwPartyKind )
-	{
-		return false;
-	}
-
-	if( GetLevel() < GetMinLevel( dwPartyKind ) )
-	{
-		return false;
-	}
-
-	return true;
-}
 
 //////////////////////////////////////////////////////////////////////////
 #ifdef __WORLDSERVER

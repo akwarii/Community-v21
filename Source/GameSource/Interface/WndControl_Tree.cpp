@@ -265,16 +265,6 @@ LPTREEELEM CWndTreeCtrl::GetRootElem()
 {
 	return &m_treeElem;
 }
-LPTREEELEM CWndTreeCtrl::GetNextElem( LPTREEELEM pElem, int& nPos )
-{
-	LPTREEELEM pGetElem = NULL;
-	if( nPos < pElem->m_ptrArray.GetSize() )
-	{
-		pGetElem = (LPTREEELEM)pElem->m_ptrArray.GetAt( nPos );
-		nPos++;
-	}
-	return pGetElem;
-}
 LPTREEELEM CWndTreeCtrl::FindTreeElem( DWORD dwData )
 {
 	return FindTreeElem( m_treeElem.m_ptrArray, dwData );
@@ -438,14 +428,6 @@ const LPTREEELEM CWndTreeCtrl::GetFocusElem( void ) const
 {
 	return m_pFocusElem;
 }
-void CWndTreeCtrl::SetLineSpace( int nLineSpace )
-{
-	m_nLineSpace = nLineSpace;
-}
-int CWndTreeCtrl::GetLineSpace( void ) const
-{
-	return m_nLineSpace;
-}
 void CWndTreeCtrl::SetMemberCheckingMode( BOOL bMemberCheckingMode )
 {
 	m_bMemberCheckingMode = bMemberCheckingMode;
@@ -470,12 +452,6 @@ void CWndTreeCtrl::SetCategoryTextSpace( int nCategoryTextSpace )
 int CWndTreeCtrl::GetCategoryTextSpace( void ) const
 {
 	return m_nCategoryTextSpace;
-}
-int CWndTreeCtrl::GetTreeItemsNumber( void ) const
-{
-	int nTreeItemsNumber = 0;
-	CalculateTreeItemsNumber( nTreeItemsNumber, m_treeElem.m_ptrArray );
-	return nTreeItemsNumber;
 }
 void CWndTreeCtrl::SetTreeItemsMaxWidth( int nTreeItemsMaxWidth )
 {

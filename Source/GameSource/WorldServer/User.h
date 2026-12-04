@@ -250,8 +250,6 @@ public:
 
 	void			AddUpdateItem( CHAR cType, DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime );
 
-	void			AddUpdateItemEx( unsigned char id, char cParam, __int64 iValue );
-
 	void			AddQuePetResurrectionResult( BOOL bResult );
 
 	void			AddPocketAttribute( int nAttribute, int nPocket, int nData );
@@ -261,7 +259,6 @@ public:
 
 	void			AddSetFxp( int nFxp, int nFlightLv );
 	void			AddSetGrowthLearningPoint( long nRemainGP );
-	void			AddSetStatLevel( CHAR chID, long nValue, long nRemainGP );
 	void			AddDefinedText( int dwText, LPCSTR lpszFormat, ... );
 	void			AddChatText( int dwText, LPCSTR lpszFormat, ... );
 	void			AddDefinedText( int dwText );
@@ -270,7 +267,6 @@ public:
 	void			AddExpBoxInfo( OBJID objid, DWORD dwSet, DWORD dwTime, u_long idPlayer );
 	void			AddSetQuest( LPQUEST lpQuest );
 	void			AddSetGuildQuest( int nQuestId, int nState );
-	void			AddRemoveGuildQuest( int nQuestId );
 	void			AddSetChangeJob( int nJob );
 	void			AddReturnSay( int ReturnFlag, const CHAR* lpszPlayer );
 	void			AddGameTimer( double dCurrentTime );
@@ -281,7 +277,6 @@ public:
 	void			AddRemoveAllQuest();
 	void			AddRemoveCompleteQuest();
 	void			AddGetItemBank( FLItemElem* pItemElem );
-	void			AddMoveBankItem( BYTE nSrcIndex, BYTE nDestIndex );
 	void			AddBankIsFull();
 	void			AddRemoveGuildBankItem( u_long idGuild, DWORD dwId, DWORD dwItemNum );
 	void			AddChangeBankPass( int nMode, DWORD dwId, DWORD dwItemId );
@@ -334,7 +329,6 @@ public:
 	void			AddPlayerData( void );
 
 	void			AddSetSkill( DWORD dwSkill, DWORD dwSkillLevel );
-	void			AddGetPos( OBJID objid, const D3DXVECTOR3 & vPos, float fAngle );
 	void			AddRevivalBySkillMessage();
 	void			AddCorrReq( CMover *pMover );
 	void			AddSetFuel( int nFuel, DWORD tmAccFuel );
@@ -342,7 +336,6 @@ public:
 	void			AddSetSkillState( CMover *pMover, DWORD dwSkill, DWORD dwLevel, DWORD dwTime );
 	void			AddPlaySound( u_long idSound );
 	void			AddMoverFocus( CMover *pMover );
-	void			AddPlayMusic( u_long idMusic );
 	void			AddRegisterPVendorItem( BYTE byNth, BYTE byType, DWORD dwItemObjID, int nNum, int nCost );
 	void			AddUnregisterPVendorItem( BYTE byNth );
 	void			AddPVendorItem( FLWSUser* pUser, BOOL bState );	// locked
@@ -376,7 +369,6 @@ public:
 
 	void			AddScheduledEventDesc( int nState, string strDesc );
 
-	void			AddQueryGetDestObj( OBJID objid );
 	void			AddGetDestObj( OBJID objid, OBJID objidDest, FLOAT fRange );
 	void			AddCommonSkill( DWORD dwSkill, DWORD dwLevel );
 	void			AddExpBoxCoolTime( OBJID objid, DWORD dwTime );
@@ -413,7 +405,6 @@ public:
 	void			AddGameSetting();
 	void			AddInitSkill();
 	void			AddSetNaviPoint( const NaviPoint & nv, OBJID objid, const char* Name );
-	void			AddEscape( DWORD tmMaxEscape );
 	void			AddSetActionPoint( int nAP );
 	void			AddSetTarget( OBJID idTarget );
 	void			AddSetDuel( CMover* pMover );
@@ -453,8 +444,6 @@ public:
 	void			AddUltimateMakeItem( BOOL bResult );
 	void			AddUltimateMakeGem( int nResult, int nNum );
 	void			AddUltimateWeapon( BYTE state, int nResult );
-
-	void			AddExchangeResult( BYTE state, int nResult );
 
 	void	AddPet( CPet* pPet, BYTE nPetLevelup = PF_PET );
 	void	AddPetState( DWORD dwPetId, WORD wLife, WORD wEnergy, DWORD dwExp );
@@ -687,7 +676,6 @@ public:
 	void	AddColosseum_StageWaitingTick( const int nStage, const DWORD dwRemainTick );
 
 	void	AddColosseum_StatedStage( const int nStage, const DWORD dwTimeLimitRemainTick );
-	void	AddColosseum_ClearedStage( const int nStage );
 	void	AddColosseum_StageTimeLimit( const int nStage, const DWORD dwRetryRemainTick );
 	void	AddColosseum_AllDie( const int nStage, const DWORD dwRetryRemainTick );
 
@@ -721,7 +709,6 @@ public:
 
 	BOOL	ReallocSerialNumber();
 
-	void	RegisterItemSerialNumber();
 	void	UnregisterItemSerialNumber();
 
 
@@ -787,7 +774,6 @@ class FLWSUserManager
 		void			AddDisguise( CMover* pMover, DWORD dwMoverIdx );
 		void			AddNoDisguise( CMover* pMover );
 		void			AddSetState( CMover* pMover, BYTE statDice = Stat::StatDice_None );
-		void			AddSetStateLevel( CMover* pMover, CHAR chID, long nValue );
 		void			AddHdr( CCtrl* pCtrl, int nPacketType );
 		void			AddChat( CCtrl* pCtrl, const TCHAR* szChat );
 
@@ -810,7 +796,6 @@ class FLWSUserManager
 		void			AddSetPosAngle( CCtrl* pCtrl, const D3DXVECTOR3 &vPos, FLOAT fAngle );
 		void			AddSetLevel( CMover* pMover, WORD wLevel );
 		void			AddSetFlightLevel( CMover* pMover, int nFlightLv );
-		void			AddSetSkillLevel( CMover* pMover, DWORD dwSkill, DWORD dwLevel );
 		void			AddSetScale( CMover* pMover, float fScalePercent );
 		void			AddWorldShout( const TCHAR* szName, const TCHAR* szShout, D3DXVECTOR3 vPos, CWorld* pWorld );
 		void			AddSetSkillState( CMover* pCenter, CMover *pTarget, WORD wType, WORD wID, DWORD dwLevel, DWORD dwTime  );
@@ -845,7 +830,6 @@ class FLWSUserManager
 
 		void			AddSetHair( FLWSUser* pUser, BYTE nHair, BYTE r, BYTE g, BYTE b );
 
-		void			AddCreateSkillEffect( CMover *pAttacker, OBJID idTarget, DWORD dwSkill, DWORD dwLevel );
 		void			AddSetStun( CMover *pMover, int nMaxTime );
 		void			AddSendActMsg( CMover *pMover, OBJMSG dwMsg, int nParam1 = 0, int nParam2 = 0, int nParam3 = 0 );
 		void			AddPushPower( CMover *pMover, D3DXVECTOR3 vPos, FLOAT fAngle, FLOAT fPushAngle, FLOAT fPower );
@@ -878,7 +862,6 @@ class FLWSUserManager
 		void			AddWorldMsg( const CRect* pRect, LPCTSTR lpszString );
 		void			AddGameSetting();
 		void			AddCommonPlace( CCtrl* pCtrl, BYTE nType );
-		void			OutputStatistics( void );
 		void			AddGuildCombatNextTimeWorld( DWORD dwTime, DWORD dwState );
 		void			AddGuildCombatState( void );
 		void			AddGuildCombatUserState( CMover* pMover );
