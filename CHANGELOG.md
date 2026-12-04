@@ -30,6 +30,7 @@ Only high and medium level changes are listed while the cleanup is in progress; 
 - Log messages have real levels; servers log start, stop and network links.
 - `scripts/dev/parity/` proves a data migration changes nothing.
 - New plans, nothing done yet: `PROPOSAL_SECURITY.md` (login and secrets), `PROPOSAL_64BIT.md` (x64).
+- Opt-in bug-finding tools in `scripts/dev` (default build unchanged): `build.ps1 -Asan` + `smoke-asan.ps1` (AddressSanitizer), `build.ps1 -LeakCheck` + `leakcheck.ps1` (leaks at exit), `static-analysis.ps1` (clang-tidy against a baseline), `soak.ps1` (memory and handle growth).
 
 ### Server setup
 - The character PIN is off without a `config.ini`; set `FLYFF_2ND_PASSWORD=1` to turn it on.
