@@ -24,6 +24,7 @@ $program = Join-Path $root 'Data\Program'
 if (-not (Test-Path (Join-Path $run '7. World.exe'))) { throw "no leak check build in ${run}: run  build.ps1 -LeakCheck  first" }
 New-Item -ItemType Directory -Force $Out | Out-Null
 $Out = (Resolve-Path $Out).Path
+Get-ChildItem $Out -Filter 'leaks*' -File -ErrorAction SilentlyContinue | Remove-Item -Force   # reports of an earlier run
 . (Join-Path $PSScriptRoot 'server-lock.ps1')
 
 $names = '1. Account', '2. Certifier', '3. Database', '4. Core', '5. Login', '6. Cache', '7. World'

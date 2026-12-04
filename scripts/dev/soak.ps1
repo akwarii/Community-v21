@@ -72,7 +72,7 @@ try {
     $died = @($procs | Where-Object { $_.Process.HasExited } | ForEach-Object { "$($_.Name) (exit $($_.Process.ExitCode))" })
     $report = foreach ($e in $procs) {
         $priv = Get-Series $rows $e.Name 'Priv'
-        if ($priv.Count -lt 3) { [pscustomobject]@{ Process = $e.Name; 'priv MB start' = 'too few samples (exited?)' }; continue }
+        if ($priv.Count -lt 3) { [pscustomobject]@{ Process = $e.Name; 'priv MB start' = 'too few'; 'priv MB end' = 'samples'; 'priv MB/h' = '(exited?)'; 'ws MB/h' = $null; 'handles start' = $null; 'handles end' = $null; 'handles/h' = $null; 'threads end' = $null }; continue }
         $hnd = Get-Series $rows $e.Name 'H'
         [pscustomobject]@{
             Process = $e.Name
@@ -89,6 +89,7 @@ try {
     Write-Host "Growth is measured after a $WarmupMinutes min warm-up. A few MB/h is allocator and log noise; steady tens of MB/h or rising handles are worth chasing."
 } finally {
     foreach ($e in $procs) { try { if (-not $e.Process.HasExited) { Stop-Process -Id $e.Process.Id -Force } } catch {} }
+    Remove-Item Env:\ASAN_OPTIONS -ErrorAction SilentlyContinue
     Start-Sleep -Seconds 3
     Exit-ServerLock
 }

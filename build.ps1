@@ -145,9 +145,9 @@ if ($flavor) {
         if (Test-Path $p) { Copy-Item $p $run -Force } else { Warn "$d not found" }
     }
     # the ASan runtime DLL of the toolset that built it (it must match the instrumented code)
+    if ($Asan) {
     $vcTools = Get-ChildItem (Join-Path $vsPath 'VC\Tools\MSVC') -Directory | Sort-Object Name -Descending
     $dll = $vcTools | ForEach-Object { Get-ChildItem (Join-Path $_.FullName 'bin') -Recurse -Filter 'clang_rt.asan_dynamic-i386.dll' -ErrorAction SilentlyContinue | Where-Object { $_.FullName -match 'Hostx86' } } | Select-Object -First 1
-    if ($Asan) {
     if ($dll) { Copy-Item $dll.FullName $run -Force; Copy-Item ([IO.Path]::ChangeExtension($dll.FullName, '.pdb')) $run -Force -ErrorAction SilentlyContinue } else { Warn 'clang_rt.asan_dynamic-i386.dll not found: install the "C++ AddressSanitizer" component' }
     }
     Step "$flavor build finished: $run"

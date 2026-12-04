@@ -36,7 +36,7 @@ session. See the `verify-change` skill. A green build proves little for data; a 
   reduced to `file | check | message` and compared with `Output/analysis/baseline.txt` (git-ignored): a new finding exits 1, `-UpdateBaseline` accepts the current state.
   Translation units that rely on the precompiled header give clang parse errors (`StdAfx.h`, `g_Neuz` ...): they are only partly analyzed.
 - `scripts/dev/soak.ps1 -Minutes 10 [-Asan] [-Client]`: starts the servers, samples working set, private bytes and handles per process and prints the growth per hour after a warm-up.
-- All scripts that start servers take `Output/smoke/servers.lock` of the main checkout (`server-lock.ps1`, shared by all worktrees): never start servers or the client without it.
+- `smoke-asan.ps1`, `leakcheck.ps1` and `soak.ps1` take `Output/smoke/servers.lock` of the main checkout (`server-lock.ps1`, shared by all worktrees); the older scripts (`smoke-servers.ps1`, `client-run.ps1`) do not, so other sessions agree to use the same lock file by hand before starting servers or the client.
 
 ## Rules that are easy to break
 

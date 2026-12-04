@@ -31,8 +31,11 @@ Enter-ServerLock 'smoke-asan.ps1'
 try {
     # log_path: one file per process (asan.<pid>); symbolize with the pdb next to the exes. Defaults otherwise.
     $env:ASAN_OPTIONS = "log_path='$Out\asan' print_summary=1 symbolize=1"   # space separated + quoted: ':' would clash with the drive letter
+    Get-ChildItem $Out -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^asan\.(\d+|txt)$' } | Remove-Item -Force   # reports of an earlier run
     & (Join-Path $PSScriptRoot 'smoke-servers.ps1') -Out $Out -WorldWait $WorldWait -ExeDir $run
 } finally {
+    # smoke-servers.ps1 stops its servers itself; after an error in it some may still run: leave none behind
+    Get-Process -ErrorAction SilentlyContinue | Where-Object { $_.Path -and $_.Path -like "$run\*" } | Stop-Process -Force -ErrorAction SilentlyContinue
     Remove-Item Env:\ASAN_OPTIONS -ErrorAction SilentlyContinue
     Exit-ServerLock
 }
@@ -41,7 +44,7 @@ $known = @()
 $knownFile = Join-Path $PSScriptRoot 'asan-known.txt'
 if (Test-Path $knownFile) { $known = @(Get-Content $knownFile | Where-Object { $_ -and $_ -notmatch '^\s*#' }) }
 $blocks = @(); $unknown = 0
-foreach ($f in Get-ChildItem $Out -Filter 'asan.*' -File -ErrorAction SilentlyContinue) {
+foreach ($f in Get-ChildItem $Out -File -ErrorAction SilentlyContinue | Where-Object { $_.Name -match '^asan\.\d+$' }) {
     $lines = @(Get-Content $f.FullName)
     $i = ($lines | Select-String -Pattern 'ERROR: AddressSanitizer' | Select-Object -First 1)
     if (-not $i) { continue }
