@@ -9,6 +9,7 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- `World/Worlds.csv` has the optional column `teleport` (0 = a player there cannot be teleported to or summoned by the lord skills): the list of arenas, dungeons and secret rooms moves out of `FLWSUser::IsTeleportable`.
 - 1,407 `IDS_` texts that nothing names are removed from the English catalog (1,210 old propMover comment ids in
   `Tables/Movers.csv`, 181 unused region texts in `World/WdMadrigal.csv`, a few world, FAQ, guide and tutorial texts).
   `TID_` texts and the texts of worlds whose files are not in the asset download are kept.

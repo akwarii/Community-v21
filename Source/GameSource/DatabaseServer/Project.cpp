@@ -331,7 +331,8 @@ BOOL CProject::LoadDefOfWorld( LPCTSTR lpszFileName )
 	FLTable kTable;
 	if( kTable.Load( lpszFileName, { { "world", FLColumn::SYMBOL }, { "folder", FLColumn::STRING }, { "title", FLColumn::STRING, FLColumn::NOT_REQUIRED },
 		{ "battle_bgm", FLColumn::BOOL, FLColumn::NOT_REQUIRED }, { "revival_world", FLColumn::SYMBOL, FLColumn::NOT_REQUIRED, "WI_" },
-		{ "revival_x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "revival_y", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "revival_z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED } } ) == false )
+		{ "revival_x", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "revival_y", FLColumn::FLOAT, FLColumn::NOT_REQUIRED }, { "revival_z", FLColumn::FLOAT, FLColumn::NOT_REQUIRED },
+		{ "teleport", FLColumn::BOOL, FLColumn::NOT_REQUIRED } } ) == false )
 		return( FALSE );
 
 	for( const FLRow& kRow : kTable )

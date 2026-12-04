@@ -7754,19 +7754,11 @@ void FLWSUser::AddLordSkillTick( CLordSkill* pSkills )
 BOOL FLWSUser::IsTeleportable( void )
 {
 	DWORD dwWorld	= GetWorld()->GetID();
-	if( dwWorld == WI_WORLD_GUILDWAR
-		|| ( dwWorld >= WI_WORLD_GUILDWAR1TO1_0 &&  dwWorld <= WI_WORLD_GUILDWAR1TO1_L )
-		|| dwWorld == WI_DUNGEON_MUSCLE
-		|| dwWorld == WI_DUNGEON_KRRR
-		|| dwWorld == WI_DUNGEON_BEAR
-		|| dwWorld == WI_WORLD_KEBARAS
+	const LPWORLD lpWorld	= g_WorldMng.GetWorldStruct( dwWorld );
+	if( ( lpWorld != NULL && lpWorld->m_bTeleport == FALSE )		// World/Worlds.csv teleport
 		|| ( dwWorld == WI_WORLD_MADRIGAL && prj.IsGuildQuestRegion( dwWorld, GetPos() ) )
-		|| dwWorld == WI_DUNGEON_SECRET_0
-		|| ( dwWorld >= WI_DUNGEON_SECRET_1 && dwWorld <= WI_DUNGEON_SECRET_L )
-		|| dwWorld == WI_WORLD_CISLAND	// 2008.01.21 Added Coral Island check
 //		|| ( dwWorld >= WI_WORLD_HEAVEN01 && dwWorld <= WI_WORLD_HEAVEN05 )
 		|| CInstanceDungeonHelper::GetInstance()->IsInstanceDungeon( dwWorld )
-		|| dwWorld == WI_WORLD_QUIZ
 	)
 		return FALSE;
 	return ( GetSummonState() == 0 );
