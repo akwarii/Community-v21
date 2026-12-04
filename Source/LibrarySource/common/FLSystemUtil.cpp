@@ -36,12 +36,6 @@ FLOSInfo::FLOSInfo()
 	}
 }
 
-bool	FLIsWindows9x()
-{
-	FLOSInfo cOSInfo;
-	return (cOSInfo.dwPlatformId != VER_PLATFORM_WIN32_NT);
-}
-
 bool	FLIsWow64()
 {
 	typedef BOOL (WINAPI *PIS_WOW64_PROCESS)( HANDLE, PBOOL );

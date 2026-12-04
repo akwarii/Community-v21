@@ -113,19 +113,9 @@ void	CDPMng::SetConnectionInfo( const char* szIP, WORD wPort )
 
 BOOL	CDPMng::JoinSession( FLStreamProtocol* pProtocol, u_long uWaitingTime )
 {
-	if( FLIsWindows9x() == TRUE )
+	if( m_pDPSock->JoinToServer( pProtocol, uWaitingTime ) == FALSE )
 	{
-		if( m_pDPSock->JoinToServerE( pProtocol, uWaitingTime ) == FALSE )
-		{
-			return FALSE;
-		}
-	}
-	else
-	{
-		if( m_pDPSock->JoinToServer( pProtocol, uWaitingTime ) == FALSE )
-		{
-			return FALSE;
-		}
+		return FALSE;
 	}
 
 	return TRUE;
@@ -133,19 +123,9 @@ BOOL	CDPMng::JoinSession( FLStreamProtocol* pProtocol, u_long uWaitingTime )
 
 BOOL	CDPMng::CreateSession( FLStreamProtocol* pProtocol )
 {
-	if( FLIsWindows9x() == TRUE )
+	if( m_pDPSock->CreateServer( pProtocol ) == FALSE )
 	{
-		if( m_pDPSock->CreateServerE( pProtocol ) == FALSE )
-		{
-			return FALSE;
-		}
-	}
-	else
-	{
-		if( m_pDPSock->CreateServer( pProtocol ) == FALSE )
-		{
-			return FALSE;
-		}
+		return FALSE;
 	}
 
 	return TRUE;

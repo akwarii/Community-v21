@@ -448,14 +448,12 @@
     <ClCompile Include="FLAr.cpp" />
     <ClCompile Include="FLBuffer.cpp" />
     <ClCompile Include="FLClientSock.cpp" />
-    <ClCompile Include="FLClientSockE.cpp" />
     <ClCompile Include="FLConnecter.cpp" />
     <ClCompile Include="FLDOS.cpp" />
     <ClCompile Include="FLDPMng.cpp" />
     <ClCompile Include="FLDPSock.cpp" />
     <ClCompile Include="FLNetworkLogAdapter.cpp" />
     <ClCompile Include="FLServerSock.cpp" />
-    <ClCompile Include="FLServerSockE.cpp" />
     <ClCompile Include="FLSock.cpp" />
     <ClCompile Include="FLStreamProtocol.cpp" />
   </ItemGroup>
@@ -464,7 +462,6 @@
     <ClInclude Include="FLAr.h" />
     <ClInclude Include="FLBuffer.h" />
     <ClInclude Include="FLClientSock.h" />
-    <ClInclude Include="FLClientSockE.h" />
     <ClInclude Include="FLConnecter.h" />
     <ClInclude Include="FLDOS.h" />
     <ClInclude Include="FLDPMng.h" />
@@ -473,7 +470,6 @@
     <ClInclude Include="FLNetworkLogAdapter.h" />
     <ClInclude Include="FLServerSock.h" />
     <ClInclude Include="FLServerSockBase.h" />
-    <ClInclude Include="FLServerSockE.h" />
     <ClInclude Include="FLSock.h" />
     <ClInclude Include="FLStreamProtocol.h" />
   </ItemGroup>

@@ -197,6 +197,8 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
   and a step plan to fix it; nothing changed yet.
 - `LibrarySource/common` trimmed: `FLArray`, `FLFileUtil`, `FLFindFile` and the unused string helpers (`FLTokenize`,
   `FLTrim*`, `FLTimeToString`, `FLEnumStringsIntoCharBuffer`, `FLMultiByteToWideCharWithAlloc`) are removed; nothing called them.
+- `LibrarySource/network`: the Windows 95/98 socket path (event-select sockets `FLClientSockE`/`FLServerSockE`, chosen
+  when `FLIsWindows9x()` was true) is removed; servers and client always use the I/O completion port sockets, as before.
 
 ### Server setup
 - The servers no longer read `MoveScript.inc` (a Release-only file mover that deleted the script after moving the listed
