@@ -68,8 +68,6 @@ public:
 
 	LPTREEELEM 					GetCurSel( void );
 	LPTREEELEM 					GetRootElem( void );
-	LPTREEELEM 					GetNextElem( LPTREEELEM pElem, int& nPos );
-
 	LPTREEELEM 					SetCurSel( DWORD dwData );
 	LPTREEELEM 					SetCurSel( LPCTSTR lpszKeyword );
 
@@ -78,10 +76,8 @@ public:
 
 	CPtrArray*					GetTreeItemArray( void );
 	const LPTREEELEM			GetFocusElem( void ) const;
-	int							GetLineSpace( void ) const;
 	int							GetTreeTabWidth( void ) const;
 	int							GetMaxCheckNumber( void ) const;
-	int							GetTreeItemsNumber( void ) const;
 	int 						GetTreeItemsMaxWidth( void ) const;
 	int							GetCategoryTextSpace( void ) const;
 	int 						GetTreeItemsMaxHeight( void );
@@ -89,7 +85,6 @@ public:
 	int							GetFontHeight( void )					{ return m_pFont->GetMaxHeight() + m_nLineSpace;	}
 
 
-	void						SetLineSpace( int nLineSpace );
 	void						SetTreeTabWidth( int nTreeTabWidth );
 	void 						SetMaxCheckNumber( int nMaxCheckNumber );
 	void						SetFocusElem( const LPTREEELEM pFocusElem );

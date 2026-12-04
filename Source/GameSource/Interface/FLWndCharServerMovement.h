@@ -33,8 +33,6 @@ public:
 	virtual void OnDraw( C2DRender* p2DRender );
 	virtual void OnLButtonUp(UINT nFlags, CPoint point);
 	void ReceivedPacket( FLSnapshotCharacterServerTransformNoti* pkcharServer);
-	void ReceivedPacket_LogOut( FLPacketCharacterServerTransformAck *pkPacketLogOut );
-
 private:
 	std::vector< T_SERVER_DESC > m_vecServerDesc;
 

@@ -813,12 +813,6 @@ void CWndGuideSystem::OnRButtonDown( UINT nFlags, CPoint point )
 
 
 
-void CWndGuideSystem::CreateGuideSelection()
-{
-	SAFE_DELETE(m_wndGuideSelection);
-	m_wndGuideSelection = new CWndGuideSelection;
-	m_wndGuideSelection->Initialize( this );
-}
 
 
 

@@ -215,7 +215,6 @@ public:
 	void				UpdateVisState( void );
 	BOOL				DoModal_ConfirmQuestion( DWORD dwItemId, OBJID objid, DWORD dwIndex, int nSlot = 0,  CWndConfirmVis::ConfirmVisSection eSection = CWndConfirmVis::CVS_EQUIP_VIS );			//OK => SendDoUseItem
 
-	BOOL				IsVisItem( DWORD index );
 	BOOL				IsFreeSlot( const int index );
 
 	FLItemElem*			GetItemElemByIndex( const int index );

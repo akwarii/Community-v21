@@ -1180,20 +1180,6 @@ void CWndGuildHousing::FixScrollBar( const int nSelected )
 	pWndListBox->SetScrollPos( nDis );
 }
 
-int CWndGuildHousing::GetWndItemIndexByObjID( OBJID objID )
-{
-	int totalSize = m_cWndItems.size();
-	for( int i = 0; i < totalSize; ++i )
-	{
-		HOUSING_ITEM& kItem = m_cWndItems[ i ];
-		if( kItem.dwItemId == objID )
-		{
-			return i;
-		}
-	}
-
-	return -1;
-}
 
 void CWndGuildHousing::OnLButtonUp( UINT nFlags, CPoint point )
 {

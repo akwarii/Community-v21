@@ -229,7 +229,6 @@ public:
 		MODE_NORMAL,
 		MODE_TARNSPARENT,
 	};
-	void SwitchMode( int nMode );
 	int m_nMode;
 };
 

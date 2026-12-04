@@ -413,10 +413,6 @@ void CWndGuildMeritCtrl::ClearItem()
 	m_pItemContainer.clear();
 }
 
-int CWndGuildMeritCtrl::GetItemSize()
-{
-	return m_pItemContainer.size();
-}
 
 void CWndGuildMeritCtrl::RestoreItem()
 {

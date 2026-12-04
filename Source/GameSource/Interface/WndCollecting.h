@@ -47,7 +47,6 @@ public:
 	BOOL	SetButtonCaption(bool bIsStart);
 	bool	IsChangeState();
 
-	void	AddSfx();
 	void	DeleteSfx();
 
 };

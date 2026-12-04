@@ -13,7 +13,6 @@ public:
 	void SetCount(int ncount1, int ncount2, int ncount3, int ncount4 );
 
 	void SetQuestion( const char* question );
-	void SetRadioGroup( int ncount );
 	CWndGuildVoteSeting* m_pWndGuildVoteSeting;
 
 	CWndGuildVote();

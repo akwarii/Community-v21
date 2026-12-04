@@ -1569,17 +1569,6 @@ CWndSecretRoomGuildMember* CWndSecretRoomGuildMemMng::GetBeforeWnd()
 	return m_pWndLastMember;
 }
 
-void CWndSecretRoomGuildMemMng::SetVisibleMng(BOOL bVisible)
-{
-	CWndSecretRoomGuildMember* pWndSecretRoomGuildMember;
-	for(int i=0; i<m_vecGuildMember.size(); i++)
-	{
-		pWndSecretRoomGuildMember = m_vecGuildMember[i].m_pWndGuildMember;
-
-		if(pWndSecretRoomGuildMember)
-			pWndSecretRoomGuildMember->SetVisible(bVisible);
-	}
-}
 //////////////////////////////////////////////////////////////////////////
 // Secret Room guild member info window
 //////////////////////////////////////////////////////////////////////////

@@ -548,20 +548,6 @@ void CWndInventoryWear::OnLButtonDblClk( UINT nFlags, CPoint point )
 // param	: void
 // return	: yes / no
 //---------------------------------------------------------------------------------------------
-bool CWndInventoryWear::IsOpenTradeWindows()
-{
-	if( g_WndMng.GetWndBase( APP_SHOP_ )	||
-		g_WndMng.GetWndBase( APP_BANK )		||
-		g_WndMng.GetWndBase( APP_TRADE )	||
-		g_WndMng.GetWndBase( APP_SHOP_CART_ ) )	/// Shouldn't the guild bank also be filtered out?
-	{
-		SetForbid( TRUE );
-		g_WndMng.PutString( prj.GetText(TID_GAME_TRADELIMITUSING), NULL, prj.GetTextColor(TID_GAME_TRADELIMITUSING) );
-		return true;
-	}
-
-	return false;
-}
 
 
 //---------------------------------------------------------------------------------------------
@@ -569,18 +555,6 @@ bool CWndInventoryWear::IsOpenTradeWindows()
 // param	: void
 // return	: yes / no
 //---------------------------------------------------------------------------------------------
-bool CWndInventoryWear::IsOpenRepairWindows()
-{
-	if( g_WndMng.GetWndBase( APP_REPAIR ) )
-	{
-		SetForbid( TRUE );
-		g_WndMng.PutString( prj.GetText(TID_GAME_REPAIR_NOTUSE), NULL, prj.GetTextColor(TID_GAME_TRADELIMITUSING) );
-
-		return true;
-	}
-
-	return false;
-}
 
 
 //---------------------------------------------------------------------------------------------

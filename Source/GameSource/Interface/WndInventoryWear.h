@@ -66,8 +66,4 @@ private:
 	void										DrawEmptySlotToolTip( UINT nPartsIndex, CPoint ptConvert, CRect rtConvert );
 
 	bool										IsValidShortCutInfo( LPSHORTCUT pShortcut );
-	bool										IsOpenTradeWindows( void );
-	bool										IsOpenRepairWindows( void );
-
-
 };

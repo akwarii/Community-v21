@@ -636,67 +636,6 @@ void CWndTabCtrl::AdditionalSkinTexture_Background( CRect rtRect, LPWORD pDest, 
 // param	: window tab area ...
 // return	: void
 //---------------------------------------------------------------------------------------------
-void CWndTabCtrl::AdditionalSkinTexture_TabImage( CRect rtRect, LPWORD pDest, CSize sizeSurface, D3DFORMAT d3dFormat )
-{
-	FLERROR_ASSERT_LOG_RETURN_VOID( pDest,	_T("[Window Tab Control] Target pointer is invalid.") );
-
-	const UINT			nTabButtonImageCount = 6;
-	LPIMAGE				lpImage[nTabButtonImageCount] = { NULL, };
-
-	CString				strFileName( _T("") );
-	int					nImageWidth( NULL );
-	int					nImageHeight( NULL );
-
-	for( UINT nIndex = 0; nIndex < nTabButtonImageCount; nIndex++ )
-	{
-		strFileName.Format( "WndTabTile%02d.bmp", nIndex );
-		if( m_strWndTileMap.Lookup( strFileName, (void*&)lpImage[nIndex] ) == FALSE )
-		{
-			lpImage[nIndex] = new IMAGE;
-			FLERROR_ASSERT_LOG_DO( lpImage[nIndex], continue, _T("[Window Tab Control] Failed to create tab button image [ %s ]."), strFileName.GetString() );
-
-			if( LoadImage( MakePath( DIR_THEME, g_xFlyffConfig->GetMainLanguage(),strFileName ), lpImage[nIndex] ) == FALSE )
-				FLERROR_ASSERT_LOG_DO( FALSE, continue, _T("[Window Tab Control] Failed to load tab button image [ %s ]."), strFileName.GetString() );
-
-			m_strWndTileMap.SetAt( strFileName, lpImage[nIndex] );
-		}
-
-		if( NULL == nIndex)
-		{
-			nImageWidth		= lpImage[nIndex]->size.cx;
-			nImageHeight	= lpImage[nIndex]->size.cy;
-		}
-
-		strFileName = _T("");
-	}
-
-	int nWidth = rtRect.Width() / nImageWidth;
-	int nHeight = ( rtRect.Height() / nImageHeight );
-
-	CRect rtTabRect = rtRect;
-	rtTabRect.top +=  (nImageHeight * (nHeight - 1));
-
-	if( m_aTab.empty() )
-		return ;
-
-	UINT nOneTabBlockCount( nWidth / m_aTab.size() );
-
-	CPoint ptLeftTop( rtTabRect.left, rtTabRect.top );
-	for( UINT nCount = 0; nCount < m_aTab.size(); nCount++ )
-	{
-		for( UINT nBlockCount = 0; nBlockCount < nOneTabBlockCount; nBlockCount++ )
-		{
-			if( 0 == nBlockCount )	// Left end
-				PaintTexture( pDest, lpImage[ 0 ], ptLeftTop, sizeSurface, d3dFormat );
-			else if( (nOneTabBlockCount - 1) == nBlockCount )	// Right end
-				PaintTexture( pDest, lpImage[ 5 ], ptLeftTop, sizeSurface, d3dFormat );
-			else
-				PaintTexture( pDest, lpImage[ 1 ], ptLeftTop, sizeSurface, d3dFormat );
-
-			ptLeftTop.x += nImageWidth;
-		}
-	}
-}
 
 
 //---------------------------------------------------------------------------------------------
@@ -845,10 +784,6 @@ void CWndTabCtrl::SetTabTitleAlign( const CWndTabCtrl::TabTitleAlign eTabTitleAl
 }
 
 
-const CWndTabCtrl::TabTitleAlign CWndTabCtrl::GetTabTitleAlign( void ) const
-{
-	return m_eTabTitleAlign;
-}
 
 
 int CWndTabCtrl::GetCurSel() const

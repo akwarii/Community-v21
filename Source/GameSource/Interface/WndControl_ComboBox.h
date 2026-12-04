@@ -40,12 +40,10 @@ public:
 	DWORD					GetEditSel( void ) const;
 	int						GetTopIndex( void ) const;
 	DWORD					GetItemData( int nIndex ) const;
-	int						GetComboListBoxMaxLine( void ) const;
 	CWndComboListBox*		GetListBox( void )		{	return &m_wndListBox;			}
 
 	int						SetCurSel( int nSelect );
 	int 					SetItemData(int nIndex, DWORD dwItemData);
-	void					SetComboListBoxMaxLine( int nComboListBoxMaxLine );
 	void					SetDrawCallFromOutSide( BOOL bKeepDraw );
 
 	virtual	void			OnInitialUpdate( void );
