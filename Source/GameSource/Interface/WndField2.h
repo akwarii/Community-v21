@@ -56,9 +56,6 @@ public:
 	//message
 	virtual BOOL OnChildNotify(UINT message,UINT nID,LRESULT* pLResult);
 
-	//Gets the edit box text as a number, -1 if it is not a number
-	int GetNumeric();
-
 	void OnOK( );
 };
 
@@ -128,7 +125,6 @@ public:
 	virtual HRESULT InvalidateDeviceObjects();
 	virtual HRESULT DeleteDeviceObjects();
 
-	void SetEnableButtonOK( BOOL bEnable );
 	void CreateSubWindow_Item( const DWORD dwIndex, const int nCount );
 	void CreateSubWindow_Penya( const int nCount );
 
@@ -983,7 +979,6 @@ protected:
 	void UpdatePageButton( );
 	void UpdateCheckButton_Grade( );		//Update grade check box buttons
 
-	int GetLastPageSet( );
 	int PageIdToIndex( );		//Get a 0-based index from the Button ID
 	void SetPage( const int nPage );
 
@@ -1423,7 +1418,6 @@ protected:
 	void DrawPlayerMark( C2DRender* p2DRender, CMover* pMover );
 	void DrawMoverBuff( C2DRender* p2DRender, CMover* pMover );		//not used, it is done in wndWorld. To do it here the buff area must be extended in daisy.
 
-	void DrawNoMover( C2DRender* p2DRender, CObj* pObj );
 	void DrawObjectName( C2DRender* p2DRender, const CString strName, const DWORD dwFontColor = C_NORMAL );
 
 protected:

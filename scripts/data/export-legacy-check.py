@@ -8,7 +8,7 @@ CDataManager::_loadDefine/_loadText/_loadScript, Common/SoundMng.cpp CSoundMng::
 statement, so the comparison is between what ATools would hold in memory after reading the old file and after reading
 the new one. Records are keyed by the raw symbol of their id (MI_x, II_x ...), so an id whose define is gone since
 still lines up. Every difference is listed; run export-legacy.py first. Exit code 0 when the check ran (differences are
-reported, not failed: they are explained in the commit and in PROPOSAL_SCRIPTS.md section 8).
+reported, not failed: they are explained in the commit message of the export).
 """
 import argparse
 import collections

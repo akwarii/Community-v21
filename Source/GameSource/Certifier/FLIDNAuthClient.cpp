@@ -138,7 +138,7 @@ void	FLIDNAuthClient::OnLoginACK( CAr & ar, DPID /*idFrom*/ )
 		return;
 	}
 
-	LPDB_OVERLAPPED_PLUS pData	= g_DbManager.m_pDbIOData->Alloc();
+	LPDB_OVERLAPPED_PLUS pData	= new DB_OVERLAPPED_PLUS;
 	memset( pData, 0, sizeof( *pData ) );
 
 	pData->nQueryMode = CERTIFY_ACK;
@@ -157,7 +157,7 @@ void	FLIDNAuthClient::OnAccountTerminateNTY( CAr & ar, DPID /*idFrom*/ )
 		return;
 	}
 
-	LPDB_OVERLAPPED_PLUS pData	= g_DbManager.m_pDbIOData->Alloc();
+	LPDB_OVERLAPPED_PLUS pData	= new DB_OVERLAPPED_PLUS;
 	FLStrcpy( pData->AuthInfo.AccountInfo.szAccount, _countof( pData->AuthInfo.AccountInfo.szAccount ), cMsg.szAccount );
 	FLStrLowercase( pData->AuthInfo.AccountInfo.szAccount, _countof( pData->AuthInfo.AccountInfo.szAccount ) );
 	pData->AuthInfo.dwIP	= 0;		// don't use

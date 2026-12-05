@@ -27032,7 +27032,10 @@ void CWndSkill_16::OnDraw(C2DRender* p2DRender)
 
 		SkillProp* pSkillProp = prj.GetSkillProp( dwSkill );
 		if( !pSkillProp )
+		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "pSkillProp is NULL, dwSkill %d" ), dwSkill );
+			continue;
+		}
 
 		//Output the background of the selected skill
 		BOOL bDrawSelectedIcon = FALSE;
@@ -27098,7 +27101,7 @@ void CWndSkill_16::OnDraw(C2DRender* p2DRender)
 		{
 			CString str;
 			str.Format( "Skill user job %d\nSkill index value of %d found: level %d, CurSelect %d", g_pPlayer->GetJob(), m_pFocusItem->dwSkill, m_pFocusItem->dwLevel, g_nSkillCurSelect );
-			FLERROR_LOG( PROGRAM_NAME, str );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), (LPCTSTR)str );
 		}
 
 		//Slot that shows the selected skill
@@ -27490,7 +27493,7 @@ int CWndSkill_16::GetJobByJobLevel( int jobLevel )
 			return JOB_MAGICIAN;
 
 		default:
-			FLERROR_LOG( PROGRAM_NAME, _T( "m_nJob error" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "m_nJob error, job=%d" ), m_nJob );
 			return -1;
 			break;
 
@@ -27706,7 +27709,7 @@ BOOL CWndSkill_16::GetFileNameClassBtn( const int nJobLevel, OUT CString& strBuf
 	case JOB_MENTALIST_HERO:		strBuffer = "SlotMent.bmp";		break;
 	case JOB_ELEMENTORLORD_HERO:	strBuffer = "SlotElel.bmp";		break;
 
-	default: FLERROR_LOG( PROGRAM_NAME, _T( "unknown job" ) );  break;
+	default: FLERROR_LOG( PROGRAM_NAME, _T( "unknown job, job=%d" ), nJob );  break;
 	}
 
 	return TRUE;

@@ -229,7 +229,6 @@ void ExitInstance(void)
 	g_dpCoreClient.DeleteDPObject();
 	g_dpDBClient.DeleteDPObject();
 	g_UserMng.Free();
-	MEMPOOLER_DESTROY(CUser);
 
 	UninitializeNetLib();
 }

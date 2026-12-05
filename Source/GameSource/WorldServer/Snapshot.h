@@ -5,7 +5,6 @@
 
 #include <network/FLAr.h>
 //#include "BLQueue.h"
-#include <memory/FLMemPooler.h>
 
 class CSnapshot
 {

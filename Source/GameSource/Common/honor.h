@@ -51,8 +51,6 @@ public:
 	int		GetIdx(int nId,int nGroup);
 	HonorData*		GetHonorDataByID(int nId,int nGroup);
 	int     GetIdxByName(LPCTSTR chName);
-	int     GetIdxByGroup(int nLarge,int nSmall);
-
 #ifdef __CLIENT
 	// Acquired title index
 	std::vector<EarnedTitle>	m_vecEarned;

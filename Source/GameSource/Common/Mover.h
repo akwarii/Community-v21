@@ -12,7 +12,6 @@
 #include "..\AIInterface\ActionMover.h"
 #include "SkillInfluence.h"
 #include "CooltimeMgr.h"
-#include <memory/FLMemPooler.h>
 
 #ifdef __WORLDSERVER
 	#include "NpcProperty.h"
@@ -1581,7 +1580,8 @@ public:
 
 #endif	// __CLIENT
 
-	int				GetSkillLevel( SKILL* pSkill );
+	// Used where __SKILL0517 is defined (internal/Debug builds): same value as the non-__SKILL0517 branches (pSkill->dwLevel)
+	int				GetSkillLevel( SKILL* pSkill ) { return pSkill ? static_cast<int>( pSkill->dwLevel ) : 0; }
 	BOOL			SetExperience( EXPINTEGER nExp1, int nLevel );
 
 	BOOL	IsUsing( FLItemElem* pItemElem );
@@ -1686,7 +1686,6 @@ public:
 
 	bool	CheckAttackDistance( CObj* pTarget, const DWORD AttackRangeType );
 
-	MEMPOOLER_DECLARE( CMover );
 
 
 #ifdef __CLIENT

@@ -430,7 +430,6 @@ public:
 	char	m_szAccount[MAX_ACCOUNT];
 
 public:
-	MEMPOOLER_DECLARE( CMover );
 #endif	// __DBSERVER
 
 

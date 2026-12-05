@@ -28,7 +28,6 @@ public:
 	void	NextBattle( const T_WORLD_POSITION* pPos );
 	void	EndGame( const FLEventArenaSpec* pSpec, DWORD dwTransformMoverID );
 
-	OBJID	GetObjID()	const;
 	const T_EVENT_ARENA_TEAM_MEMBER_INFO&	GetInfo()	const;
 
 	bool	IsEqualName( const TCHAR* pszName )	const;

@@ -5,8 +5,8 @@
 #include "FLNetworkCommon.h"
 #include "FLServerSock.h"
 #include "FLClientSock.h"
-#include "FLServerSockE.h"
-#include "FLClientSockE.h"
+
+#include <list>
 
 #define	NEWSOCKETMSG	(DWORD)-3
 #define	CLOSEIOWORKERMSG	(DWORD)-2
@@ -63,16 +63,12 @@ public:
 	CSock*	GetSockThreaded();
 	int		GetIoWorkerCount();
 
-	BOOL	CreateEventWorker( CSock* pSock );
-	void	RemoveThread( HANDLE hThread );
 	CClientSock*	Get( SOCKET hSocket );
 
 	void	SetConnectionInfo( const char* szIP, WORD wPort );
 
 	BOOL	JoinToServer( FLStreamProtocol* pProtocol, u_long uWaitingTime = 10000 );
-	BOOL	JoinToServerE( FLStreamProtocol* pProtocol, u_long uWaitingTime = 10000 );
 	BOOL	CreateServer( FLStreamProtocol* pProtocol );
-	BOOL	CreateServerE( FLStreamProtocol* pProtocol );
 
 	BOOL	Send( char* lpData, DWORD dwDataSize, DPID dpidTo );
 

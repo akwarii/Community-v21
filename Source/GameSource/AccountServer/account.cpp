@@ -11,7 +11,6 @@ extern	CDPDBSrvr	g_dpDbSrvr;
 
 CAccountMng			g_AccountMng;
 //----------------------------------------------------------------------------------------------------------------------------------------------------------------
-MEMPOOLER_IMPLEMENT( CAccount, 1024 );
 
 CAccount::CAccount( LPCTSTR lpszAccount, DWORD dpid1, DWORD dpid2, BYTE cbAccountFlag, int fCheck, const CTime & tmBirthDate, const TCHAR* pAddress )
 : m_tmBirthDate( tmBirthDate )

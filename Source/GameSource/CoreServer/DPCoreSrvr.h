@@ -30,7 +30,6 @@ public:
 	virtual void	UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID idFrom );
 
 	void	SendRecharge( u_long uBlockSize, DPID dpid );
-	void	SendDuplicate( u_long uWorldSrvr );
 	void	SendUnify( u_long uWorldSrvr );
 	void	SendQueryTickCount( DWORD dwTime, DPID dpid, double dCurrentTime );
 //	Operator commands

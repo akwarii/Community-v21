@@ -154,15 +154,6 @@ void CWndQuest::Update( int nNewQuestId )
 	RemoveQuest();
 }
 
-CString CWndQuest::MakeQuestString( CString& string, BOOL bCond )
-{
-	CString strResult;
-	if( bCond )
-		strResult = "#s#cffa0a0a0" + string + "#ns#nc\n";
-	else
-		strResult = string + "\n";
-	return strResult;
-}
 
 void CWndQuest::RemoveQuest( void )
 {
@@ -934,10 +925,6 @@ void CWndQuestDetail::UpdateQuestDetailText( DWORD dwQuestID, LPQUEST lpQuest, B
 	pTextReward->SetString( strReward );
 }
 //-----------------------------------------------------------------------------
-void CWndQuestDetail::SetQuestID( DWORD dwQuestID )
-{
-	m_dwQuestID = dwQuestID;
-}
 //-----------------------------------------------------------------------------
 DWORD CWndQuestDetail::GetQuestID( void ) const
 {

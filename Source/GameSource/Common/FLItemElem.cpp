@@ -998,22 +998,10 @@ void	FLItemElem::DeserializeCombinedPiercingOption( CAr & ar )
 	m_kPiercingOption.DeserializeCombinedPiercingOption( ar );
 }
 
-void	FLItemElem::CopyPiercingOption( const FLPiercingOption & kPiercingOption )
-{
-	m_kPiercingOption = kPiercingOption;
-}
 
-void	FLItemElem::GetPiercingOption( FLPiercingOption & kPiercingOption )
-{
-	kPiercingOption = m_kPiercingOption;
-}
 //////////////////////////////////////////////////////////////////////////
 
 //////////////////////////////////////////////////////////////////////////
-void	FLItemElem::InitializeRandomOptionOriginID()
-{
-	m_wRandomOptionOriginID	= 0;
-}
 
 void	FLItemElem::InitializeCombinedRandomOptionOriginID()
 {
@@ -1323,10 +1311,6 @@ void	FLItemElem::SetCoupleId( const DWORD dwPlayerId )
 	m_dwCouplePlayerId = dwPlayerId;
 }
 
-void	FLItemElem::InitializeCoupleId()
-{
-	m_dwCouplePlayerId = 0;
-}
 
 void	FLItemElem::LogItemElem( TCHAR* pszLog, size_t nSize ) const
 {

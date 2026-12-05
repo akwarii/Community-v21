@@ -2,7 +2,6 @@
 #define __AI_PET_H
 
 #include "..\AIInterface\AIInterface.h"
-#include <memory/FLMemPooler.h>
 #include <Mover.h>
 
 class CAIPet : public CAIInterface
@@ -60,7 +59,6 @@ private:
 	BOOL	NotOwnedPetInactivated();
 
 public:
-	MEMPOOLER_DECLARE( CAIPet );
 
 	DECLARE_AISTATE( CAIPet )
 };

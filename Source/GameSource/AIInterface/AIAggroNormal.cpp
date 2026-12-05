@@ -60,7 +60,6 @@ END_AISTATE_MAP()
 	const int INITIAL_AI_MONSTER = 128 * 5;
 #endif
 
-MEMPOOLER_IMPLEMENT( CAIAggroNormal, INITIAL_AI_MONSTER );
 
 static DWORD s_tmAttack = SEC(15);		//  m_tmAttack 20 sec
 

@@ -7,7 +7,6 @@
 #include <string>
 #include <set>
 
-#include <memory/FLMemPooler.h>
 #include "FLDBOverlappedPlus.h"
 
 #include "FLIDNAuthClient.h"
@@ -123,7 +122,6 @@ protected:
 	HANDLE	m_hIOCP[DEFAULT_DB_WORKER_THREAD_NUM];
 
 public:
-	FLMemPooler<DB_OVERLAPPED_PLUS>*	m_pDbIOData;
 	std::set<std::string>							m_eveSchoolAccount;
 
 private:

@@ -655,8 +655,8 @@ void CMover::Render( LPDIRECT3DDEVICE9 pd3dDevice )
 			m_pRide->m_nNoEffect = 0;
 
 			// In the Japanese version it is not single-use... in other countries it is single-use~
-			if( pRideProp && pRideProp->dwID == ITEM_INDEX( 5801, II_RID_RID_BOR_LADOLF ) || pRideProp->dwID == ITEM_INDEX( 5802, II_RID_RID_BOR_JLADOLF )
-				|| pRideProp->dwID == ITEM_INDEX( 30125, II_RID_RID_BOR_JLADOLF_S ) || pRideProp->dwID == ITEM_INDEX( 30124, II_RID_RID_BOR_LADOLF_S ) )	//sun: 9,
+			if( pRideProp && ( pRideProp->dwID == ITEM_INDEX( 5801, II_RID_RID_BOR_LADOLF ) || pRideProp->dwID == ITEM_INDEX( 5802, II_RID_RID_BOR_JLADOLF )
+				|| pRideProp->dwID == ITEM_INDEX( 30125, II_RID_RID_BOR_JLADOLF_S ) || pRideProp->dwID == ITEM_INDEX( 30124, II_RID_RID_BOR_LADOLF_S ) ) )	//sun: 9,
 			{
 				if( m_pLadolf == NULL )
 				{

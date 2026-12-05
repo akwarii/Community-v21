@@ -1771,7 +1771,7 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 					}
 					else
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "II_SYS_SYS_SCR_RETURN selected village is NULL" ) );
+						FLERROR_LOG( PROGRAM_NAME, _T( "II_SYS_SYS_SCR_RETURN selected village is NULL, player=%u" ), pUser->m_idPlayer );
 					}
 
 // 							FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED GET RETURN REGION. USER:(%07d), WORLD_ID:(%d), RETURN_REGION:(%s) ]" )

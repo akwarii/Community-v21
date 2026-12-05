@@ -43,7 +43,6 @@ public:
 
 	void TreeOpen();
 	virtual void SerializeRegInfo( CAr& ar, DWORD& dwVersion );
-	CString MakeQuestString( CString& string, BOOL bCond );
 	virtual BOOL Initialize( CWndBase* pWndParent = NULL, DWORD nType = MB_OK );
 	virtual BOOL OnChildNotify( UINT message, UINT nID, LRESULT* pLResult );
 	virtual void OnDraw( C2DRender* p2DRender );
@@ -95,7 +94,6 @@ public:
 public:
 	void UpdateQuestText( BOOL bClick = FALSE );
 	void UpdateQuestDetailText( DWORD dwQuestID, LPQUEST lpQuest, BOOL bComplete, BOOL bClick = FALSE );
-	void SetQuestID( DWORD dwQuestID );
 	DWORD GetQuestID( void ) const;
 
 private:

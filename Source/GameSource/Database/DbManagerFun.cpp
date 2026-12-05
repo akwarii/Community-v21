@@ -138,26 +138,6 @@ void CDbManager::GetDBFormatStr( char* szDst, size_t cchDst, const char* szSrc )
 	*szDst	= '\0';
 }
 
-void CDbManager::SetDBFormatStr( char* szDst, size_t cchDst, const char* szSrc )
-{
-	size_t nLen	= strlen( szSrc );
-	if( cchDst < nLen * 2 + 1 )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "nLen = %d, nMaxLen = %d" ), nLen, cchDst );
-		*szDst	= '\0';
-		return;
-	}
-
-	char* pCur	= szDst;
-	while( *szSrc && cchDst >= 3 )
-	{
-		FLSPrintf( pCur, cchDst, "%2X",  (BYTE)*szSrc );
-		pCur	+= 2;
-		cchDst -= 2;
-		szSrc++;
-	}
-	*pCur	= '\0';
-}
 
 
 // szSrc - string converted to hexadecimal, szDst - ascii string, n - current work index in szSrc
@@ -1317,15 +1297,6 @@ int CDbManager::GetOneItem( FLItemElem* pItemElem, char* pstrItem, int *pLocatio
 	return IndexItem;
 }
 
-void CDbManager::GetOneSkill( LPSKILL pSkill, char* pstrSkill, int *pLocation )
-{
-	(DWORD)GetIntPaFromStr( pstrSkill, pLocation );
-	pSkill->dwLevel	= (DWORD)GetIntPaFromStr( pstrSkill, pLocation );
-	pSkill->dwSkill	= (DWORD)GetIntPaFromStr( pstrSkill, pLocation );
-	(BOOL)GetIntPaFromStr( pstrSkill, pLocation );
-
-	++*pLocation;
-}
 
 void CDbManager::GetOneQuest( LPQUEST pQuest, char* pstrQuest, int *pLocation )
 {

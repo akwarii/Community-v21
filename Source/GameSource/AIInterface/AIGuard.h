@@ -1,7 +1,6 @@
 #ifndef __AI_GUARD_H
 #define __AI_GUARD_H
 
-#include <memory/FLMemPooler.h>
 //#include "Mover.h"
 
 class CObj;
@@ -29,7 +28,6 @@ public:
 	virtual BOOL			IsIdleMode();
 
 public:
-	MEMPOOLER_DECLARE( CAIGuard );
 
 	DECLARE_AISTATE( CAIGuard )
 };

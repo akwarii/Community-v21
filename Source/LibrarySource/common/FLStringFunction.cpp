@@ -303,35 +303,6 @@ void	FLInt64ToString( __int64 n64Value, char* szString, size_t cchString, int nR
 	}
 }
 
-void	FLTimeToString( char* szString, size_t cchString, const __time32_t* pTime )
-{
-	FLASSERT( szString != NULL );
-	FLASSERT( pTime != NULL );
-	if( szString != NULL && cchString > 0 && pTime != NULL )
-	{
-#if	defined(_MSC_VER) && (_MSC_VER >= 1400)
-		FLVERIFY( ::_ctime32_s( szString, cchString, pTime ) == 0 );
-#else
-		FLStrcpy( szString, cchString, ::ctime( pTime ) );
-#endif
-	}
-}
-
-void	FLTimeToString( char* szString, size_t cchString, const __time64_t* pTime )
-{
-	FLASSERT( szString != NULL );
-	FLASSERT( pTime != NULL );
-	if( szString != NULL && cchString > 0 && pTime != NULL )
-	{
-#if	defined(_MSC_VER) && (_MSC_VER >= 1400)
-		FLVERIFY( ::_ctime64_s( szString, cchString, pTime ) == 0 );
-#else
-		FLStrcpy( szString, cchString, ::_ctime64( pTime ) );
-#endif
-	}
-}
-
-
 void	FLSystemTimeToDBDateTimeString( const SYSTEMTIME* pSystemTime, char* szOutput, size_t cchOutput )
 {
 	FLASSERT( pSystemTime != NULL );
@@ -344,34 +315,6 @@ void	FLSystemTimeToDBDateTimeString( const SYSTEMTIME* pSystemTime, char* szOutp
 		FLSPrintf( szOutput, cchOutput, szDBTimeFormat,
 			pSystemTime->wYear, pSystemTime->wMonth, pSystemTime->wDay,
 			pSystemTime->wHour, pSystemTime->wMinute, pSystemTime->wSecond );
-	}
-}
-
-void	FLEnumStringsIntoCharBuffer( const std::vector< std::string >& vecStrings, char* szOutput, size_t cchOutput, const char* szMarker )
-{
-	FLASSERT( szOutput != NULL );
-	FLASSERT( cchOutput > 0 );
-	if( szOutput != NULL && cchOutput > 0 )
-	{
-		if( !vecStrings.empty() )
-		{
-			std::vector< std::string >::const_iterator pos = vecStrings.begin();
-			std::vector< std::string >::const_iterator end = vecStrings.end();
-			const std::string& strEnd = vecStrings.back();
-
-			while( pos != end )
-			{
-				const std::string& strName = (*pos);
-				FLStrcat( szOutput, cchOutput, strName.c_str() );
-
-				if( *pos != strEnd && szMarker != NULL )
-				{
-					FLStrcat( szOutput, cchOutput, szMarker );
-				}
-
-				++pos;
-			}
-		}
 	}
 }
 
@@ -431,125 +374,6 @@ int		FLMultiByteToWideChar( UINT dwCodePage, const char* szMultiByteString, int 
 
 	FLASSERT( nResult > 0 );
 	return nResult;
-}
-
-wchar_t*	FLMultiByteToWideCharWithAlloc( UINT dwCodePage, const char* szMultiByteString, int nMultiBytes )
-{
-	FLASSERT( szMultiByteString != NULL );
-
-	wchar_t* pWideChar = NULL;
-	if( szMultiByteString != NULL )
-	{
-		int nLen = FLMultiByteToWideChar( dwCodePage, szMultiByteString, nMultiBytes, NULL, 0 );
-		if( nLen > 0 )
-		{
-			pWideChar = new wchar_t[nLen];
-			if( pWideChar != NULL )
-			{
-				if( FLMultiByteToWideChar( dwCodePage, szMultiByteString, nMultiBytes, pWideChar, nLen ) <= 0 )
-				{
-					delete [] pWideChar;
-					pWideChar = NULL;
-				}
-			}
-		}
-	}
-
-	FLASSERT( pWideChar != NULL );
-	return pWideChar;
-}
-
-char*	FLTrimLeft( char* szString, size_t cchString )
-{
-	if( szString && cchString )
-	{
-		const char* pBuf = szString;
-		const char* pEnd = szString + cchString;
-		while( pBuf != pEnd && *pBuf && ::isspace( *pBuf ) )
-		{
-			++pBuf;
-		}
-
-		if( szString != pBuf && pBuf != pEnd )
-		{
-			size_t nLen = FLStrlen( szString, cchString );
-			nLen -= (pBuf - szString);
-			::memmove( szString, pBuf, nLen*sizeof( char ) );
-			szString[nLen] = '\0';
-		}
-	}
-
-	return szString;
-}
-
-char*	FLTrimRight( char* szString, size_t cchString )
-{
-	if( szString && cchString )
-	{
-		size_t nLen = FLStrlen( szString, cchString );
-		if( nLen < cchString )
-		{
-			while( nLen && ::isspace( szString[nLen-1] ) )
-			{
-				--nLen;
-			}
-
-			szString[nLen] = '\0';
-		}
-	}
-
-	return szString;
-}
-
-char*	FLTrim( char* szString, size_t cchString )
-{
-	return FLTrimLeft( FLTrimRight( szString, cchString ), cchString );
-}
-
-std::string	FLTrimLeft(const std::string& strString)
-{
-	std::string cpy = strString;
-	cpy.erase(cpy.begin(), std::find_if(cpy.begin(), cpy.end(), [](int c) {return !std::isspace(c); }));
-	return cpy;
-}
-
-
-std::string	FLTrimRight(const std::string& strString)
-{
-	std::string s = strString;
-	s.erase(std::find_if(s.rbegin(), s.rend(), [](unsigned char ch) { return !std::isspace(ch); }).base(), s.end());
-	return s;
-
-}
-
-std::string	FLTrim( const std::string& strString )
-{
-	return FLTrimLeft( FLTrimRight( strString ) );
-}
-
-void	FLTokenize( const std::string& strString, std::vector< std::string >& vecTokens, const std::string& strDelimiters )
-{
-	std::string::size_type nPos = 0;
-	std::string::size_type nStart = 0;
-
-	do
-	{
-		nPos = strString.find_first_of( strDelimiters, nStart );
-
-		std::string::size_type nLen = 0;
-		if( nPos == std::string::npos )
-		{
-			nLen = nPos;
-		}
-		else
-		{
-			nLen = nPos - nStart;
-		}
-
-		vecTokens.push_back( strString.substr( nStart, nLen ) );
-		nStart += (nLen + 1);
-
-	} while( nPos != std::string::npos );
 }
 
 //////////////////////////////////////////////////////////////////////////
@@ -847,34 +671,6 @@ void	FLInt64ToString( __int64 n64Value, wchar_t* szString, size_t cchString, int
 	}
 }
 
-void	FLTimeToString( wchar_t* szString, size_t cchString, const __time32_t* pTime )
-{
-	FLASSERT( szString != NULL );
-	FLASSERT( pTime != NULL );
-	if( szString != NULL && cchString > 0 && pTime != NULL )
-	{
-#if	defined(_MSC_VER) && (_MSC_VER >= 1400)
-		FLVERIFY( ::_wctime32_s( szString, cchString, pTime ) == 0 );
-#else
-		FLStrcpy( szString, cchString, ::_wctime( pTime ) );
-#endif
-	}
-}
-
-void	FLTimeToString( wchar_t* szString, size_t cchString, const __time64_t* pTime )
-{
-	FLASSERT( szString != NULL );
-	FLASSERT( pTime != NULL );
-	if( szString != NULL && cchString > 0 && pTime != NULL )
-	{
-#if	defined(_MSC_VER) && (_MSC_VER >= 1400)
-		FLVERIFY( ::_wctime64_s( szString, cchString, pTime ) == 0 );
-#else
-		FLStrcpy( szString, cchString, ::_wctime64( pTime ) );
-#endif
-	}
-}
-
 void	FLSystemTimeToDBDateTimeString( const SYSTEMTIME* pSystemTime, wchar_t* szOutput, size_t cchOutput )
 {
 	FLASSERT( pSystemTime != NULL );
@@ -887,34 +683,6 @@ void	FLSystemTimeToDBDateTimeString( const SYSTEMTIME* pSystemTime, wchar_t* szO
 		FLSPrintf( szOutput, cchOutput, szDBTimeFormat,
 			pSystemTime->wYear, pSystemTime->wMonth, pSystemTime->wDay,
 			pSystemTime->wHour, pSystemTime->wMinute, pSystemTime->wSecond );
-	}
-}
-
-void	FLEnumStringsIntoCharBuffer( const std::vector< std::wstring >& vecStrings, wchar_t* szOutput, size_t cchOutput, const wchar_t* szMarker )
-{
-	FLASSERT( szOutput != NULL );
-	FLASSERT( cchOutput > 0 );
-	if( szOutput != NULL && cchOutput > 0 )
-	{
-		if( !vecStrings.empty() )
-		{
-			std::vector< std::wstring >::const_iterator pos = vecStrings.begin();
-			std::vector< std::wstring >::const_iterator end = vecStrings.end();
-			const std::wstring& strEnd = vecStrings.back();
-
-			while( pos != end )
-			{
-				const std::wstring& strName = (*pos);
-				FLStrcat( szOutput, cchOutput, strName.c_str() );
-
-				if( *pos != strEnd && szMarker != NULL )
-				{
-					FLStrcat( szOutput, cchOutput, szMarker );
-				}
-
-				++pos;
-			}
-		}
 	}
 }
 
@@ -974,121 +742,4 @@ int		FLWideCharToMultByte( UINT dwCodePage, const wchar_t* szWideCharString, int
 
 	FLASSERT( nResult > 0 );
 	return nResult;
-}
-
-char*	FLMultiByteToWideCharWithAlloc( UINT dwCodePage, const wchar_t* szWideCharString, int cchWideChar )
-{
-	FLASSERT( szWideCharString != NULL );
-
-	char* pMultiChar = NULL;
-	if( szWideCharString != NULL )
-	{
-		int nLen = FLWideCharToMultByte( dwCodePage, szWideCharString, cchWideChar, NULL, 0 );
-		if( nLen > 0 )
-		{
-			pMultiChar = new char[nLen];
-			if( pMultiChar != NULL )
-			{
-				if( FLWideCharToMultByte( dwCodePage, szWideCharString, cchWideChar, pMultiChar, nLen ) <= 0 )
-				{
-					delete [] pMultiChar;
-					pMultiChar = NULL;
-				}
-			}
-		}
-	}
-
-	FLASSERT( pMultiChar != NULL );
-	return pMultiChar;
-}
-
-wchar_t*	FLTrimLeft( wchar_t* szString, size_t cchString )
-{
-	if( szString && cchString )
-	{
-		const wchar_t* pBuf = szString;
-		const wchar_t* pEnd = szString + cchString;
-		while( pBuf != pEnd && *pBuf && ::isspace( *pBuf ) )
-		{
-			++pBuf;
-		}
-
-		if( szString != pBuf && pBuf != pEnd )
-		{
-			size_t nLen = FLStrlen( szString, cchString );
-			nLen -= (pBuf - szString);
-			::memmove( szString, pBuf, nLen*sizeof( wchar_t ) );
-			szString[nLen] = L'\0';
-		}
-	}
-
-	return szString;
-}
-
-wchar_t*	FLTrimRight( wchar_t* szString, size_t cchString )
-{
-	if( szString && cchString )
-	{
-		size_t nLen = FLStrlen( szString, cchString );
-		if( nLen < cchString )
-		{
-			while( nLen && ::iswspace( szString[nLen-1] ) )
-			{
-				--nLen;
-			}
-
-			szString[nLen] = L'\0';
-		}
-	}
-
-	return szString;
-}
-
-wchar_t*	FLTrim( wchar_t* szString, size_t cchString )
-{
-	return FLTrimLeft( FLTrimRight( szString, cchString ), cchString );
-}
-
-std::wstring	FLTrimLeft( const std::wstring& strString )
-{
-	std::wstring cpy = strString;
-	cpy.erase(cpy.begin(), std::find_if(cpy.begin(), cpy.end(), [](int c) {return !::iswspace(c); }));
-	return cpy;
-}
-
-std::wstring	FLTrimRight( const std::wstring& strString )
-{
-	std::wstring s = strString;
-	s.erase(std::find_if(s.rbegin(), s.rend(), [](unsigned char ch) { return !::iswspace(ch); }).base(), s.end());
-	return s;
-}
-
-std::wstring	FLTrim( const std::wstring& strString )
-{
-	return FLTrimLeft( FLTrimRight( strString ) );
-}
-
-void	FLTokenize( const std::wstring& strString, std::vector< std::wstring >& vecTokens, const std::wstring& strDelimiters )
-{
-	std::wstring::size_type nPos = 0;
-	std::wstring::size_type nStart = 0;
-
-	do
-	{
-		nPos = strString.find_first_of( strDelimiters, nStart );
-
-		std::wstring::size_type nLen = 0;
-		if( nPos == std::wstring::npos )
-		{
-			nLen = nPos;
-		}
-		else
-		{
-			nLen = nPos - nStart;
-		}
-
-		vecTokens.push_back( strString.substr( nStart, nLen ) );
-		nStart += (nLen + 1);
-
-	} while( nPos != std::wstring::npos );
 }

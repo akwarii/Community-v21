@@ -3,7 +3,6 @@
 
 CDos2::CDos2()
 {
-	m_pPool		= new FLMemPooler< CONNECTIONREQUEST >( 128 );
 	m_nAddr		= 0;
 	m_dwStartTick = 0;
 }
@@ -12,11 +11,10 @@ CDos2::~CDos2()
 {
 	for( std::map< u_long, PCONNECTIONREQUEST >::iterator i = begin(); i != end(); ++i )
 	{
-		m_pPool->Free( i->second );
+		delete i->second;
 	}
 
 	clear();
-	SAFE_DELETE( m_pPool );
 }
 
 PCONNECTIONREQUEST	CDos2::Get( u_long addr )
@@ -32,7 +30,7 @@ PCONNECTIONREQUEST	CDos2::Get( u_long addr )
 
 void	CDos2::Add( u_long addr )
 {
-	PCONNECTIONREQUEST ptrtmp	= (PCONNECTIONREQUEST)m_pPool->Alloc();	// add
+	PCONNECTIONREQUEST ptrtmp	= new CONNECTIONREQUEST;	// add
 	memset( ptrtmp, 0, sizeof(*ptrtmp ) );
 	ptrtmp->ip		= addr;
 	ptrtmp->dwHit	= GetTickCount();

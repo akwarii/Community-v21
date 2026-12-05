@@ -60,7 +60,6 @@ protected:
 	CMover *				ScanTargetAndSetTarget( int nRangeMeter = 5, int nJobCond = 0, DWORD dwQuest = 0, DWORD dwItem = 0, int nChao = 0 );
 
 public:
-	MEMPOOLER_DECLARE( CAIAggroNormal );
 
 	DECLARE_AISTATE( CAIAggroNormal )
 

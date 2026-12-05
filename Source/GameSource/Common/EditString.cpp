@@ -1468,7 +1468,3 @@ const CEditString& CEditString::operator=( const CEditString& stringSrc )
 }
 
 
-void CEditString::InitWordAlignment()
-{
-	m_bWordAlign = TRUE;
-}

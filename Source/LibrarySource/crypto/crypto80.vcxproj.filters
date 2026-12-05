@@ -26,6 +26,9 @@
     <ClCompile Include="FLXOR.cpp">
       <Filter>Source</Filter>
     </ClCompile>
+    <ClCompile Include="FLCng.cpp">
+      <Filter>Source</Filter>
+    </ClCompile>
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="FLCRC32.h">
@@ -44,6 +47,9 @@
       <Filter>Header</Filter>
     </ClInclude>
     <ClInclude Include="FLXOR.h">
+      <Filter>Header</Filter>
+    </ClInclude>
+    <ClInclude Include="FLCng.h">
       <Filter>Header</Filter>
     </ClInclude>
   </ItemGroup>

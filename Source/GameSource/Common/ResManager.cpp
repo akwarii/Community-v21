@@ -52,27 +52,6 @@ LPWNDCTRL CResManager::GetAtControl( DWORD dwAppletId, DWORD dwCtrlId )
 	return NULL;
 }
 
-CString CResManager::GetLangApplet( CScript& scanner, LPWNDAPPLET lpWndApplet, BOOL bToolTip )
-{
-	CString string;
-	scanner.GetToken();	// {
-	scanner.GetToken();
-	string	= scanner.token;
-	scanner.GetToken();	// }
-
-	return string;
-}
-CString CResManager::GetLangCtrl( CScript& scanner, LPWNDCTRL lpWndCtrl, BOOL bToolTip )
-{
-
-	CString string;
-	scanner.GetToken();	// {
-	scanner.GetToken();
-	string	= scanner.token;
-	scanner.GetToken();	// }
-
-	return string;
-}
 
 BOOL CResManager::Load( LPCTSTR lpszWindows, LPCTSTR lpszControls )
 {

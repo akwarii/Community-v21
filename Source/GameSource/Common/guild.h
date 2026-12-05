@@ -1,7 +1,6 @@
 #ifndef __GUILD_H__
 #define	__GUILD_H__
 
-#include <memory/FLMemPooler.h>
 #include <map>
 #include <string>
 #include <network/FLAr.h>
@@ -208,7 +207,6 @@ public:
 	CMover *GetMover( void ) { return prj.GetUserByID( m_idPlayer ); }
 #endif // client
 public:
-	MEMPOOLER_DECLARE( CGuildMember );
 };
 
 ////////////////////////////////////////////////////////////////////////////////
@@ -344,7 +342,6 @@ public:
 	static	int	sm_anMaxMemberSize[MAX_GUILD_LEVEL];
 	static	int	sm_anMaxMemberLvSize[MAX_GM_LEVEL];
 public:
-	MEMPOOLER_DECLARE( CGuild );
 };
 
 ////////////////////////////////////////////////////////////////////////////////

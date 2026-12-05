@@ -58,7 +58,6 @@ END_AISTATE_MAP()
 	const int INITIAL_AI_MONSTER = 1024*5;
 #endif
 
-MEMPOOLER_IMPLEMENT( CAIMonster, INITIAL_AI_MONSTER );
 
 static DWORD s_tmAttack = SEC(15);		//  m_tmAttack 20 seconds
 

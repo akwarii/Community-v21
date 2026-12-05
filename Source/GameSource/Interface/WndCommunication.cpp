@@ -559,57 +559,6 @@ BOOL CWndChat::Process ()
 	return CWndBase::Process();
 }
 
-void CWndChat::SwitchMode( int nMode )
-{
-	if( m_nMode == nMode )
-		return;
-
-	m_nMode = nMode;
-
-	CWndButton* pWndRadio1 = (CWndButton*)GetDlgItem( WIDC_RADIO1 );
-	CWndButton* pWndRadio2 = (CWndButton*)GetDlgItem( WIDC_RADIO2 );
-	CWndButton* pWndRadio3 = (CWndButton*)GetDlgItem( WIDC_RADIO3 );
-	CWndButton* pWndRadio4 = (CWndButton*)GetDlgItem( WIDC_RADIO4 );
-	CWndButton* pWndRadio5 = (CWndButton*)GetDlgItem( WIDC_RADIO5 );
-	CWndButton* pWndRadio6 = (CWndButton*)GetDlgItem( WIDC_RADIO6 );
-
-	CWndButton* pWndCheck  = (CWndButton*)GetDlgItem( WIDC_CHECK1 );
-	CWndButton* pWndCheck2  = (CWndButton*)GetDlgItem( WIDC_MOVELOCK );
-	CWndButton* pWndButton1 = (CWndButton*)GetDlgItem( WIDC_BUTTON1 );
-	CWndButton* pWndButton2 = (CWndButton*)GetDlgItem( WIDC_HELP   );
-	CWndButton* pWndButton3 = (CWndButton*)GetDlgItem( WIDC_CLOSE  );
-
-	if( MODE_TARNSPARENT == m_nMode )
-	{
-		pWndRadio1->SetVisible( FALSE );
-		pWndRadio2->SetVisible( FALSE );
-		pWndRadio3->SetVisible( FALSE );
-		pWndRadio4->SetVisible( FALSE );
-		pWndRadio5->SetVisible( FALSE );
-		pWndRadio6->SetVisible( FALSE );
-
-		pWndCheck->SetVisible( FALSE );
-		pWndCheck2->SetVisible( FALSE );
-		pWndButton1->SetVisible( FALSE );
-		pWndButton2->SetVisible( FALSE );
-		pWndButton3->SetVisible( FALSE );
-	}
-	else if( MODE_NORMAL == m_nMode )
-	{
-		pWndRadio1->SetVisible( TRUE );
-		pWndRadio2->SetVisible( TRUE );
-		pWndRadio3->SetVisible( TRUE );
-		pWndRadio4->SetVisible( TRUE );
-		pWndRadio5->SetVisible( TRUE );
-		pWndRadio6->SetVisible( TRUE );
-
-		pWndCheck->SetVisible( TRUE );
-		pWndCheck2->SetVisible( TRUE );
-		pWndButton1->SetVisible( TRUE );
-		pWndButton2->SetVisible( TRUE );
-		pWndButton3->SetVisible( TRUE );
-	}
-}
 
 void CWndChat::SetChannel( BOOL bForced )
 {

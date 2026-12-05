@@ -44,7 +44,6 @@ public:
 
 	void Render( CPoint point, C2DRender* p2DRender );
 
-	void SetClientMessage(int nSize,int nLineSpace);
 	void ClearAllMessage();
 	void SetLinePos(C2DRender* p2DRender,int nLinePos);
 	void SetRectPage(C2DRender* p2DRender,CRect rect);

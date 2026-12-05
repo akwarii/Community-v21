@@ -471,7 +471,6 @@ void ExitInstance( void )
 	CDPAdbill::GetInstance()->DeleteDPObject();
 
 	g_AccountMng.Clear();
-	MEMPOOLER_DESTROY( CAccount );
 
 	g_xASDBManager->CloseDbWorkers();
 

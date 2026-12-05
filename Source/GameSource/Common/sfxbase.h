@@ -224,7 +224,6 @@ public:
 class CSfxBase
 {
 public:
-	BOOL    LoadMerge();
 	CString m_strName; // Name of the sfx. The file name without the extension
 
 	CPtrArray m_apParts; // Array of parts
@@ -301,7 +300,6 @@ public:
 	BOOL Process(void);
 	BOOL SetFrame( int nFrame );
 #ifdef __CLIENT
-	MEMPOOLER_DECLARE( CSfxModel );
 #endif	// __CLIENT
 };
 

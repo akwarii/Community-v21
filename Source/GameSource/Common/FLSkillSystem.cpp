@@ -2043,7 +2043,10 @@ void	FLSkillSystem::ApplySkillRegion( CCtrl* pUseCtrl, const D3DXVECTOR3 &vPos, 
 	D3DXVECTOR3 vDist;
 
 	if( pSkillProp == NULL )
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "pSkillProp == NULL A:%d-%d" ), pSrc->GetType(), pSrc->GetIndex() );
+		return;
+	}
 
 	FLOAT fRange = 4.0f;
 	if( pAddSkillProp )										// If there is an AddSkill, take it from there

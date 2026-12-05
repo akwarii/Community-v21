@@ -14,7 +14,6 @@ class CSfxGenMoveMark;
 extern CSfxGenMoveMark* g_pMoveMark;
 
 #ifdef __CLIENT
-#include <memory/FLMemPooler.h>
 #endif	// __CLIENT
 
 class CSfxModel;
@@ -206,7 +205,6 @@ public:
 #endif	// __WORLDSERVER
 #ifdef __CLIENT
 public:
-	MEMPOOLER_DECLARE( CSfxGenNormalDmg01 );
 #endif	// __CLIENT
 };
 
@@ -377,7 +375,6 @@ public:
 #endif	// __WORLDSERVER
 #ifdef __CLIENT
 public:
-	MEMPOOLER_DECLARE( CSfxGenMoveMark );
 #endif	// __CLIENT
 	int nRemove;
 };
@@ -393,7 +390,6 @@ public:
 #endif	// __WORLDSERVER
 #ifdef __CLIENT
 public:
-	MEMPOOLER_DECLARE( CSfxGenWaterCircle );
 #endif	// __CLIENT
 };
 
@@ -409,7 +405,6 @@ public:
 #endif	// __WORLDSERVER
 #ifdef __CLIENT
 public:
-	MEMPOOLER_DECLARE( CSfxGenRainCircle );
 #endif	// __CLIENT
 };
 

@@ -1,7 +1,6 @@
 #ifndef __AI_BEAR_H
 #define __AI_BEAR_H
 
-#include <memory/FLMemPooler.h>
 
 class CAIBear : public CAIInterface
 {
@@ -53,7 +52,6 @@ public:
 	BOOL	StateRage( const AIMSG & msg );
 
 public:
-	MEMPOOLER_DECLARE( CAIBear );
 
 	DECLARE_AISTATE( CAIBear )
 };

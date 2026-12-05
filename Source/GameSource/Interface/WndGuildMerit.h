@@ -34,7 +34,6 @@ public:
 //	Overridables
 	int				GetTotalCount();
 	void			RestoreItem();
-	int				GetItemSize();
 	virtual	void	SetWndRect( CRect rectWnd, BOOL bOnSize = TRUE );
 	virtual	void	OnInitialUpdate( void );
 	virtual	void	OnDraw( C2DRender* p2DRender );

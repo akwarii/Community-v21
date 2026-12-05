@@ -49,12 +49,6 @@ void	CDPLoginSrvr::SetUseGameGuard()
 	m_bUseGameGuard	= true;
 }
 
-void	CDPLoginSrvr::ResetUseGameGuard()
-{
-	m_bUseGameGuard	= false;
-
-	return;
-}
 
 bool	CDPLoginSrvr::IsUseGameGuard()
 {
@@ -227,7 +221,7 @@ void CDPLoginSrvr::OnAddConnection( CAr & ar, DPID dpid )
 
 	if( dwAuthKey == 0 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "dwAuthKey == 0" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "dwAuthKey == 0, dpid=%u" ), dpid );
 		DestroyPlayer( dpid );
 		return;
 	}
@@ -246,13 +240,13 @@ void CDPLoginSrvr::OnAddConnection( CAr & ar, DPID dpid )
 	pUser = g_UserMng.GetUser( dpid );
 	if( pUser == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "pUser == NULL" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "pUser == NULL, dpid=%u" ), dpid );
 		return;
 	}
 
 	if( pUser->GetAuth() == FALSE )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "pUser->GetAuth() == FALSE" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "pUser->GetAuth() == FALSE, dpid=%u" ), dpid );
 		return;
 	}
 

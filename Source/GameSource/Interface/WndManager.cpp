@@ -594,7 +594,7 @@ void CWndMgr::Free()
 	while( pos )
 	{
 		m_mapWndRegInfo.GetNextAssoc( pos, dwWndId, (void*&)pWndRegInfo );
-		SAFE_DELETE( pWndRegInfo->lpArchive );
+		SAFE_DELETE_ARRAY( pWndRegInfo->lpArchive );
 		SAFE_DELETE( pWndRegInfo );
 	}
 	m_mapWndRegInfo.RemoveAll();
@@ -6399,7 +6399,7 @@ BOOL CWndMgr::PutRegInfo( CWndNeuz* pWndNeuz, BOOL bOpen )
 	BOOL bLookup = FALSE;
 	if( m_mapWndRegInfo.Lookup( pWndNeuz->GetWndId(), (void*&)pWndRegInfo ) == TRUE )
 	{
-		SAFE_DELETE( pWndRegInfo->lpArchive );
+		SAFE_DELETE_ARRAY( pWndRegInfo->lpArchive );
 		pWndRegInfo->dwSize = 0;
 		bLookup = TRUE;
 	}
@@ -6438,7 +6438,7 @@ BOOL CWndMgr::PutRegInfo( LPWNDREGINFO lpRegInfo )
 	if( m_mapWndRegInfo.Lookup( lpRegInfo->dwWndId, (void*&)pWndRegInfo ) == TRUE )
 	{
 		// Refresh
-		SAFE_DELETE( pWndRegInfo->lpArchive );
+		SAFE_DELETE_ARRAY( pWndRegInfo->lpArchive );
 		memcpy( pWndRegInfo, lpRegInfo, sizeof( WNDREGINFO ) );
 		if( lpRegInfo->dwSize )
 		{
@@ -6571,7 +6571,7 @@ BOOL CWndMgr::LoadRegInfo( LPCTSTR lpszFileName )
 					}
 				}*/
 				PutRegInfo( &wndRegInfo );//.dwWndId, wndRegInfo.rect, wndRegInfo.bOpen );
-				SAFE_DELETE( wndRegInfo.lpArchive );
+				SAFE_DELETE_ARRAY( wndRegInfo.lpArchive );
 			}
 			file.Close();
 		}

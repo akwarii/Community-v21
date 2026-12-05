@@ -1484,28 +1484,3 @@ HRESULT CSkyBox::DeleteDeviceObjects()
 	return S_OK;
 }
 
-IDirect3DTexture9* CSkyBox::GetCurrSkyTexture( SKY_TYPE eType )
-{
-	if(g_GameTimer.m_nHour<=6 || g_GameTimer.m_nHour > 19 )
-	{
-		if( SKY_SIDE == eType )
-			return m_pSkyBoxTexture3;
-		else return m_pCloudTexture3;
-	}
-	else
-	if(g_GameTimer.m_nHour < 17)
-	{
-		if( SKY_SIDE == eType )
-			return m_pSkyBoxTexture;
-		else return m_pCloudTexture;
-	}
-	else
-	if(g_GameTimer.m_nHour >= 17 && g_GameTimer.m_nHour <=  19 )
-	{
-		if( SKY_SIDE == eType )
-			return m_pSkyBoxTexture2;
-		else return m_pCloudTexture2;
-	}
-
-	return m_pSkyBoxTexture3;
-}

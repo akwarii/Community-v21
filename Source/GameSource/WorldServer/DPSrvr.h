@@ -41,7 +41,6 @@ public:
 	void	OnTradePut( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnTradePull( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnTradePutGold( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
-	void	OnTradeClearGold( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnTradeCancel( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnTradeOk( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnTradelastConfrim( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
@@ -324,8 +323,6 @@ public:
 	static void	PutPenyaLog( FLWSUser* pUser, const char* szAction, const char* szContext, int nCost );
 
 	static void	SendPutItemLog( FLWSUser* pUser, const TCHAR* pszAction, const TCHAR* pszSendName, const TCHAR* pszRecvName, FLItemElem* pItemElem, const int nQuantity );
-	static void	SendPutPenyaLog( FLWSUser* pUser, const TCHAR* pszAction, const TCHAR* pszSendName, const TCHAR* pszRecvName, const int nPenya );
-
 private:
 	void	OnElectionAddDeposit( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );
 	void	OnElectionSetPledge( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE lpBuf, u_long uBufSize );

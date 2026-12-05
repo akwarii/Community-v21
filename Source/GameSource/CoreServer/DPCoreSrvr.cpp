@@ -305,11 +305,6 @@ void CDPCoreSrvr::OnJoin( CAr & ar, DPID dpid, DPID, DPID, u_long )
 
 }
 
-void CDPCoreSrvr::SendDuplicate( u_long uWorldSrvr )
-{
-	BEFORESENDDUAL( ar, PACKETTYPE_DUPLICATE, DPID_UNKNOWN, (DPID)uWorldSrvr );
-	SEND( ar, this, DPID_ALLPLAYERS );
-}
 
 void CDPCoreSrvr::OnWhisper( CAr & ar, DPID /*dpidFrom*/, DPID /*dpidCache*/, DPID /*dpidUser*/, u_long /*uBufSize*/ )
 {

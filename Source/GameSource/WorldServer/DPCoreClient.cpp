@@ -249,12 +249,6 @@ void CDPCoreClient::SendToServer( LPBYTE lpBuffer, u_long uBufSize, DPID dpidCac
 	Send( (LPVOID)lpBuf, nBufSize, DPID_SERVERPLAYER );
 }
 
-void CDPCoreClient::SendEventRealItem( u_long uIdPlayer, int nRealItemIndex, int nRealItemCount )
-{
-	BEFORESENDDUAL( ar, PACKETTYPE_RENEWEVNET, DPID_UNKNOWN, DPID_UNKNOWN );
-	ar << uIdPlayer << nRealItemIndex << nRealItemCount;
-	PASS( ar );
-}
 
 void CDPCoreClient::SendPartyLevel( FLWSUser* pUser, DWORD dwLevel, DWORD dwPoint, DWORD dwExp )
 {
@@ -305,24 +299,6 @@ void CDPCoreClient::SendSetMonsterRespawn( u_long uidPlayer, DWORD dwMonsterID, 
 	PASS( ar );
 }
 
-void CDPCoreClient::SendGuildMsgControl_Bank_Item( FLWSUser* pUser, FLItemElem* pItemElem, BYTE p_Mode )
-{
-	BEFORESENDDUAL( ar, PACKETTYPE_GUILD_MSG_CONTROL, DPID_UNKNOWN, DPID_UNKNOWN );
-
-	GUILD_MSG_HEADER	Header;
-	Header.HeadAMain	= p_Mode;
-	Header.HeadASub		= (WORD)( pUser->m_idGuild );
-	Header.HeadBMain	= GUILD_MSG_HEADER::GUILD_BANK;
-	Header.HeadBSub		= GUILD_MSG_HEADER::ITEM;
-
-	if (pUser->GetGuild())
-	{
-		ar.Write(&Header, sizeof(GUILD_MSG_HEADER));
-		pItemElem->Serialize( ar );
-	}
-
-	PASS( ar );
-}
 
 void CDPCoreClient::SendGuildMsgControl_Bank_Penya( FLWSUser* pUser, DWORD p_Penya, BYTE p_Mode, BYTE cbCloak )
 {
@@ -849,12 +825,12 @@ void CDPCoreClient::OnRemovePartyMember( CAr & ar, DPID, DPID, OBJID )
 		}
 		else
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Not DeleteMember" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Not DeleteMember, party=%u, member=%u" ), idParty, idMember );
 		}
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Not Party" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Not Party, party=%u" ), idParty );
 	}
 }
 
@@ -1812,7 +1788,7 @@ void CDPCoreClient::OnAcptWar( CAr & ar, DPID, DPID, OBJID )
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "OnAcptWar()" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "OnAcptWar(): AddWar failed, declaring guild=%u, accepting guild=%u" ), pDecl->m_idGuild, pAcpt->m_idGuild );
 		SAFE_DELETE( pWar );
 	}
 }

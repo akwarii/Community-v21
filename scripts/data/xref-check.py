@@ -4,7 +4,7 @@ usage: py -3 -I scripts/data/xref-check.py [--unused] [--all]
   --unused  also list ids that are defined but that no data file or source file names (information only)
   --all     ignore the baseline of known gaps (scripts/data/xref-known.txt)
 
-Checked (all CSV/TOML/Lua under Data/Resource except the text catalog itself):
+Checked (all CSV/TOML under Data/Resource except the text catalog itself):
   II_    item ids       -> rows of Item/Spec_Item.csv
   MI_    mover ids      -> rows of Mover/propMover.csv
   QUEST_ quest ids      -> rows of Quest/quest.csv, or a define of Define/defineQuest.h (quest folders, removed quests in old saves)

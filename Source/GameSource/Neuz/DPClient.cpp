@@ -1116,7 +1116,7 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 		{
 			if( ( (CMover*)pObj )->m_idPlayer != g_Neuz.m_idPlayer )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "error - 0" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "error - 0, object player=%u, own player=%u" ), ( (CMover*)pObj )->m_idPlayer, g_Neuz.m_idPlayer );
 				::PostMessage( g_Neuz.GetSafeHwnd(), WM_CLOSE, TRUE, 0 );
 			}
 			CMover::SetActiveObj( pObj );
@@ -2628,28 +2628,6 @@ void CDPClient::OnTradePutGold( OBJID objid, CAr & ar )
 	}
 }
 //raiders.2006.11.28
-/*
-void CDPClient::OnTradeClearGold( OBJID objid )
-{
-	CMover* pTrader	= g_pPlayer->m_vtInfo.GetOther();
-	FLASSERT( pTrader );
-
-	CWndTrade* pWndTrade = (CWndTrade*)g_WndMng.GetApplet( APP_TRADE );
-	if( pWndTrade )
-	{
-		if( g_pPlayer->GetId() == objid )
-		{
-			g_pPlayer->m_vtInfo.TradeSetGold( 0 );
-			pWndTrade->m_nGoldI	= 0;
-		}
-		else
-		{
-			pTrader->m_vtInfo.TradeSetGold( 0 );
-			pWndTrade->m_nGoldYou = 0;
-		}
-	}
-}
-*/
 
 void CDPClient::SendTradeOk( void )
 {
@@ -8224,12 +8202,6 @@ void CDPClient::SendTradePut( BYTE i, BYTE nItemType, DWORD dwItemObjID, int Ite
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-void CDPClient::SendTradePull( BYTE byNth )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_TRADEPULL, DPID_UNKNOWN );
-	ar << byNth;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
 void CDPClient::SendTradePutGold( DWORD dwGold )
 {
@@ -8335,13 +8307,6 @@ void CDPClient::SendChangeTroup( BOOL bSendName, const char * szPartyName )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-void CDPClient::SendChangePartyName( const char * szPartyName )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_CHANPARTYNAME, DPID_UNKNOWN );
-	ar << g_pPlayer->m_idPlayer;
-	ar.WriteString( szPartyName );
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
 void CDPClient::SendPartyChangeLeader( u_long uLeaderId, u_long uChangerLeaderid )
 {
@@ -8376,20 +8341,6 @@ void CDPClient::SendDuelNo( CMover* pSrc )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-void CDPClient::SendFocusObj()
-{
-	CObj* pFocusObj = g_WorldMng()->GetObjFocus();
-	if( pFocusObj && IsValidObj(pFocusObj) && pFocusObj->GetType() == OT_MOVER )
-	{
-		CMover* pMover = ((CMover*)pFocusObj);
-		if( pMover->GetWorld() && pMover->GetWorld()->GetObjFocus() )
-		{
-			BEFORESENDSOLE( ar, PACKETTYPE_FOCUSOBJ, DPID_UNKNOWN );
-			ar << ((CMover*)pMover->GetWorld()->GetObjFocus())->GetId();
-			SEND( ar, this, DPID_SERVERPLAYER );
-		}
-	}
-}
 
 void CDPClient::OnFocusObj( CAr & ar )
 {
@@ -8853,61 +8804,11 @@ void CDPClient::OnCorrReq( OBJID objid, CAr & ar )
 	}
 }
 
-void CDPClient::SendScriptRemoveAllItem( DWORD dwItemId )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_SCRIPT_REMOVE_ALL_ITEM, DPID_UNKNOWN );
-	ar << dwItemId;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
-void CDPClient::SendScriptEquipItem( DWORD dwItemId, int nOption )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_SCRIPT_EQUIP_ITEM, DPID_UNKNOWN );
-	ar << dwItemId << nOption;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
-void CDPClient::SendScriptCreateItem( BYTE nItemType, DWORD dwItemId, int nNum, int nOption )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_SCRIPT_CREATE_ITEM, DPID_UNKNOWN );
-	ar << nItemType << dwItemId << nNum << nOption;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
-void CDPClient::SendScriptAddGold( int nGold )
-{
-	//_SUN_CHECKDATA_
-	DWORD dwCheckGold = nGold;
-	if( dwCheckGold > MAX_PEYNA_PERSON )
-	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "penya %x" ), dwCheckGold );
-		return;
-	}
 
-	BEFORESENDSOLE( ar, PACKETTYPE_SCRIPT_ADD_GOLD, DPID_UNKNOWN );
-	ar << nGold;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
-void CDPClient::SendScriptRemoveQuest( int nQuestId )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_SCRIPT_REMOVE_QUEST, DPID_UNKNOWN );
-	ar << nQuestId;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
-
-void CDPClient::SendSetQuest( int nQuestIdx, int nState )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_SETQUEST, DPID_UNKNOWN );
-	ar << nQuestIdx << nState;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
-void CDPClient::SendScriptAddExp( int nExp )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_SCRIPT_ADD_EXP, DPID_UNKNOWN );
-	ar << nExp;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
 void CDPClient::SendPlayerBehavior( void )
 {
@@ -8922,13 +8823,6 @@ void CDPClient::SendPlayerBehavior( void )
 
 int		g_nItemDelay = 0;		// Stopgap.
 
-//sun: 11, Awakening, Blessing
-void CDPClient::SendRemoveItemLevelDown( DWORD dwId )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_REMOVE_ITEM_LEVEL_DOWN, DPID_UNKNOWN );
-	ar << dwId;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
 void CDPClient::SendDoUseItemTarget( DWORD dwMaterial, DWORD dwTarget )
 {
@@ -8944,12 +8838,6 @@ void CDPClient::SendAwakening( int nItem )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-void CDPClient::SendBlessednessCancel( int nItem )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_BLESSEDNESS_CANCEL, DPID_UNKNOWN );
-	ar << nItem;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
 void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bResult )
 {
@@ -9533,12 +9421,6 @@ void CDPClient::SendPlayerDestObj( OBJID objid, float fRange )
 	}
 }
 
-void CDPClient::SendQueryGetDestObj( CMover* pMover )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_QUERYGETDESTOBJ, DPID_UNKNOWN );
-	ar << pMover->GetId();
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
 void CDPClient::SendGetDestObj( OBJID objid, OBJID objidDest )
 {
@@ -9726,18 +9608,7 @@ void CDPClient::PutPlayerDestPos( CONST D3DXVECTOR3 & vPos, bool bForward, BYTE 
 #endif	// __IAOBJ0622
 }
 
-void CDPClient::PutPlayerDestAngle( float fAngle, BYTE fLeft, BYTE f )
-{
-	m_ss.playerdestangle.fValid	= TRUE;
-	m_ss.playerdestangle.fLeft	= fLeft;
-	m_ss.playerdestangle.fAngle	= fAngle;
-	if( f )	m_ss.uFrameMove		= 1;
-}
 
-void CDPClient::ClearPlayerDestPos( void )
-{
-	memset( &m_ss.playerdestpos, 0, sizeof(m_ss.playerdestpos) );
-}
 
 void CDPClient::SendSnapshot( BOOL fUnconditional )
 {
@@ -9806,19 +9677,6 @@ void CDPClient::SendRemoveQuest( DWORD dwQuest )
 void CDPClient::SendHdr( DWORD dwHdr )
 {
 	BEFORESENDSOLE( ar, dwHdr, DPID_UNKNOWN );
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
-void CDPClient::SendScriptReplace( DWORD dwWorld, D3DXVECTOR3 vPos )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_SCRIPT_REPLACE, DPID_UNKNOWN );
-	ar << dwWorld << vPos;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
-void CDPClient::SendScriptReplaceKey( DWORD dwWorld, LPCSTR lpszKey )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_SCRIPT_REPLACE_KEY, DPID_UNKNOWN );
-	ar << dwWorld;
-	ar.WriteString( lpszKey );
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
@@ -10262,7 +10120,7 @@ CHAR	lpszPlayer[MAX_PLAYER], lpString[260];
 		str.Format( "[%s] %s", lpszPlayer, lpString );
 		g_WndMng.PutString( str, NULL, dwColor, CHATSTY_SHOUT );
 		if( g_pPlayer && g_pPlayer->m_dwAuthorization >= AUTH_GAMEMASTER )
-			FLINFO_LOG( LOG_CHAT, (LPCSTR)str );
+			FLINFO_LOG( LOG_CHAT, _T( "%s" ), (LPCSTR)str );
 
 		if( IsValidObj( pMover ) )
 		{
@@ -10925,12 +10783,6 @@ void CDPClient::SendGuildInvite( OBJID objid )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-void CDPClient::SendIgnoreGuildInvite( u_long idPlayer )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_IGNORE_GUILD_INVITE, DPID_UNKNOWN );
-	ar << idPlayer;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
 void CDPClient::SendCreateGuild( const char* szGuild )
 {
@@ -12015,13 +11867,6 @@ void CDPClient::OnQueryPlayerData( CAr & ar )
 
 }
 
-void CDPClient::SendActionPoint( int nAP )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_SEND_TO_SERVER_AP, DPID_UNKNOWN );
-	if( nAP < 0 )	nAP = 0;
-	ar << nAP;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 void CDPClient::OnDisguise( OBJID objid, CAr & ar )
 {
 	DWORD dwMoverIdx;
@@ -13421,12 +13266,6 @@ void CDPClient::OnChatting( OBJID objid, CAr & ar )
 	}
 }
 
-void CDPClient::SendCommandPlace( BYTE nType )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_COMMONPLACE, DPID_UNKNOWN );
-	ar << nType;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
 
 void CDPClient::OnCommonPlace( OBJID objid, CAr & ar )
@@ -13578,19 +13417,6 @@ void CDPClient::SendSetNaviPoint( const D3DXVECTOR3 & Pos, OBJID objidTarget )
 	SEND( ar, this, DPID_SERVERPLAYER );
 }
 
-
-// CreateSfx
-// If idPlayer is not NULL_ID, to the Mover
-// bFlag :	FALSE : appear in place
-//			TRUE  : make it follow
-void CDPClient::SendCreateSfxObj( DWORD dwSfxId, u_long idPlayer, BOOL bFlag )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_CREATESFXOBJ, DPID_UNKNOWN );
-	ar << dwSfxId;
-	ar << idPlayer;
-	ar << bFlag;
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
 // Place bounty packet
 // dwGold: Bounty to place
@@ -15310,12 +15136,6 @@ void CDPClient::SendSealCharSet( DWORD dwData )
 }
 
 
-//sun: 13, Master
-void CDPClient::SendReqHonorList()
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_HONOR_LIST_REQ, DPID_UNKNOWN );
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 void CDPClient::SendReqHonorTitleChange( int nChange )
 {
 	BEFORESENDSOLE( ar, PACKETTYPE_HONOR_CHANGE_REQ, DPID_UNKNOWN );
@@ -16662,13 +16482,6 @@ void CDPClient::SendHousingGoOut()
 }
 
 
-//sun: 13, Quest NPC location notification
-void CDPClient::SendReqNPCPos( const char* szCharKey )
-{
-	BEFORESENDSOLE( ar, PACKETTYPE_QUESTHELPER_REQNPCPOS, DPID_UNKNOWN );
-	ar.WriteString( szCharKey );
-	SEND( ar, this, DPID_SERVERPLAYER );
-}
 
 void CDPClient::OnNPCPos( CAr & ar )
 {

@@ -2314,7 +2314,7 @@ void CDPSrvr::OnPlayerBehavior( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 
 	if( pUser->GetIndex() == 0 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_PLAYERBEHAVIOR" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_PLAYERBEHAVIOR: object index 0, playerId=%u" ), pUser->m_idPlayer );
 		return;
 	}
 
@@ -3347,7 +3347,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 		{
 			if( pGuild->m_GuildBank.GetAllocedSerialNumber() == FALSE )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Guild bank item serial number is not initialized" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Guild bank item serial number is not initialized, player=%u, guild=%u" ), pUser->m_idPlayer, pGuild->m_idGuild );
 				return;
 			}
 
@@ -3647,7 +3647,7 @@ void CDPSrvr::OnGuildBankMoveItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 		{
 			if( pGuild->m_GuildBank.GetAllocedSerialNumber() == FALSE )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Guild bank item serial number is not initialized" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Guild bank item serial number is not initialized, player=%u, guild=%u" ), pUser->m_idPlayer, pGuild->m_idGuild );
 				return;
 			}
 
@@ -4195,7 +4195,7 @@ void CDPSrvr::OnMeleeAttack2( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 	{
 		if( pUser->GetIndex() == 0 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_MELEE_ATTACK2" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_MELEE_ATTACK2: object index 0, playerId=%u" ), pUser->m_idPlayer );
 			return;
 		}
 
@@ -4463,7 +4463,7 @@ void CDPSrvr::OnPlayerDestPos( CAr & ar, FLWSUser* pUser )
 		pIAObj	= (CShip*)prj.GetCtrl( objidIAObj );
 		if( IsValidObj( pIAObj ) == FALSE )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "CShip object not found" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "CShip object not found, objid=%u" ), objidIAObj );
 			return;
 		}
 	}
@@ -4807,7 +4807,7 @@ void CDPSrvr::OnMotion( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*
 
 		if( pUser->GetIndex() == 0 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_MOTION" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_MOTION: object index 0, playerId=%u" ), pUser->m_idPlayer );
 			return;
 		}
 
@@ -9569,7 +9569,7 @@ BOOL CDPSrvr::IsInviteAbleGuild( FLWSUser* pUser )
 
 	if( g_pEventArenaGlobal->IsArenaChannel() )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Cannot invite to a guild in the Event Arena." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Cannot invite to a guild in the Event Arena, player=%u" ), pUser->m_idPlayer );
 		return FALSE;
 	}
 
@@ -11096,26 +11096,6 @@ void	CDPSrvr::SendPutItemLog( FLWSUser* pUser, const TCHAR* pszAction, const TCH
 	OnLogItem( kLogItem, pItemElem, nQuantity );
 }
 
-void	CDPSrvr::SendPutPenyaLog( FLWSUser* pUser, const TCHAR* pszAction, const TCHAR* pszSendName, const TCHAR* pszRecvName, const int nPenya )
-{
-	if( IsValidObj( pUser ) == FALSE )
-	{
-		return;
-	}
-
-	LogItemInfo	kLogItem;
-	FLStrcpy( kLogItem.Action, _countof( kLogItem.Action ), pszAction );
-	FLStrcpy( kLogItem.SendName, _countof( kLogItem.SendName ), pszSendName );
-	FLStrcpy( kLogItem.RecvName, _countof( kLogItem.RecvName ), pszRecvName );
-	FLSPrintf( kLogItem.kLogItem.szItemName, _countof( kLogItem.kLogItem.szItemName ), "%d", ITEM_INDEX( 12, II_GOLD_SEED1 ) );
-
-	kLogItem.WorldId		= pUser->GetWorld() ? pUser->GetWorld()->GetID() : WI_WORLD_NONE;
-	kLogItem.Gold			= pUser->GetGold() + nPenya;
-	kLogItem.Gold2			= pUser->GetGold();
-	kLogItem.Gold_1			= -nPenya;
-
-	OnLogItem( kLogItem );
-}
 
 void CDPSrvr::OnElectionSetPledge( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*/, u_long /*uBufSize*/ )
 {
@@ -11798,7 +11778,7 @@ void	CDPSrvr::OnItemSelectAwakeningValue( CAr & ar, DPID dpidCache, DPID dpidUse
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "pUser is invalid in OnItemSelectAwakeningValue function." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "pUser is invalid in OnItemSelectAwakeningValue function, dpid=%u" ), dpidUser );
 	}
 }
 //  mulcom  END100405  Scroll of Awakening Protection

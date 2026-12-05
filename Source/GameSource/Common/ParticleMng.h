@@ -62,8 +62,6 @@ public:
 
 	HRESULT CreateParticle( int nType, const D3DXVECTOR3 &vPos, const D3DXVECTOR3 &vVel, FLOAT fGroundY );
 	HRESULT Update( void );
-	HRESULT Update2( void );
-
     HRESULT Render( LPDIRECT3DDEVICE9 pd3dDevice );
 };
 

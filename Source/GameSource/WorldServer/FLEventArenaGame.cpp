@@ -629,7 +629,7 @@ void	FLEventArenaGame::GameResultLog( const TCHAR* szCode, const TCHAR* szReason
 	T_GAME_RESULT_INFO tGameResultInfo = { 0 };
 	if( GetGameResultInfo( szCode, szReason, nWinTeam, &tGameResultInfo ) == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Game Result Info failed." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Game Result Info failed, nWinTeam=%d" ), nWinTeam );
 		return;
 	}
 
@@ -1321,7 +1321,7 @@ void	FLEventArenaGame::CallDeathNPC()
 		if( m_pRedTeam->CallDeathNPC( dwDeathNPC, m_pSpec, m_vecDeathNPCs ) == false ||
 			m_pBlueTeam->CallDeathNPC( dwDeathNPC, m_pSpec, m_vecDeathNPCs ) == false )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Not all Grim Reapers were summoned." ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Not all Grim Reapers were summoned, npc=%u" ), dwDeathNPC );
 		}
 	}
 }

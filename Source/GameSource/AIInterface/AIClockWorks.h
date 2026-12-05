@@ -1,7 +1,6 @@
 #ifndef __AI_CLOCKWORKS_H
 #define __AI_CLOCKWORKS_H
 
-#include <memory/FLMemPooler.h>
 
 class CAIClockWorks : public CAIInterface
 {
@@ -50,7 +49,6 @@ public:
 	BOOL	StateRage( const AIMSG & msg );
 
 public:
-	MEMPOOLER_DECLARE( CAIClockWorks );
 
 	DECLARE_AISTATE( CAIClockWorks )
 };

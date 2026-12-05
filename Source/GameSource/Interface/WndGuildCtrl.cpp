@@ -314,7 +314,7 @@ void CWndGuildCtrl::OnSize( UINT nType, int cx, int cy )
 	rect.left = rect.right - 15;
 	m_wndScrollBar.SetWndRect( rect );
 
-	int nPage, nRange;
+	int nPage, nRange = 0;
 	nPage = GetClientRect().Height() / m_nFontHeight;
 	CGuild * pGuild = g_pPlayer->GetGuild();
 	if( pGuild )
@@ -347,7 +347,7 @@ void CWndGuildCtrl::PaintFrame( C2DRender* p2DRender )
 	rect.DeflateRect( 1 , 1 );
 	p2DRender->RenderRect( rect, dwColor3 );
 
-	int nPage, nRange;
+	int nPage, nRange = 0;
 	if( 1 ) //m_dwListCtrlStyle == WLVS_REPORT )
 	{
 		m_nFontHeight = 20;//GetFontHeight( &g_2DRender );

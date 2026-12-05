@@ -2,8 +2,6 @@
 #include "FLBuffer.h"
 
 
-FLLowBufferPool< MAX_BUFFER, 512 >	CBuffer::m_cLowPool;
-MEMPOOLER_IMPLEMENT( CBuffer, 512 );
 
 
 CBuffer::CBuffer( u_long uBufSize )
@@ -13,7 +11,7 @@ CBuffer::CBuffer( u_long uBufSize )
 		uBufSize = MAX_BUFFER;
 	}
 
-	m_lpBufStart = m_cLowPool.Alloc( uBufSize );
+	m_lpBufStart = new BYTE[ uBufSize ];
 	if( m_lpBufStart == NULL )
 	{
 		FLERROR_LOG( GetNetworkLogName(), _T( "Failed to allocate buffer. BufSize: %d" ), uBufSize );
@@ -32,7 +30,7 @@ CBuffer::~CBuffer()
 {
 	if( m_lpBufStart )
 	{
-		m_cLowPool.Free( m_lpBufStart, GetSize() );
+		delete[] m_lpBufStart;
 	}
 }
 

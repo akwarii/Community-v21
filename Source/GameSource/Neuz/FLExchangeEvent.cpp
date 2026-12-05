@@ -24,24 +24,6 @@ bool	FLExchangeEvent::LoadScript()
 	return m_kExchange.LoadScript();
 }
 
-bool	FLExchangeEvent::GetSetTextID( DWORD dwMenuID, TextIDVec* pTextID )
-{
- 	const T_EXCHANGE_DATA* pSetList = m_kExchange.Find( dwMenuID );
- 	if( pSetList != NULL )
- 	{
-		for( ExchangeItemListCItr kCItr = pSetList->mapExchangeItemList.begin(); kCItr != pSetList->mapExchangeItemList.end(); ++kCItr )
-		{
-			pTextID->push_back( kCItr->second.dwSetTextID );
-		}
-	}
-
-	if( pTextID->empty() == false )
-	{
-		return true;
-	}
-
-	return false;
-}
 
 bool	FLExchangeEvent::GetDescriptionTextID( DWORD dwMenuID, TextIDVec* pTextID )
 {
@@ -59,23 +41,6 @@ bool	FLExchangeEvent::GetDescriptionTextID( DWORD dwMenuID, TextIDVec* pTextID )
 	return false;
 }
 
-bool	FLExchangeEvent::GetResultMsgTextID( DWORD dwMenuID, DWORD dwListNth, TextIDVec* pTextID )
-{
-	const T_EXCHANGE_DATA* pSetList = m_kExchange.Find( dwMenuID );
-
-	ExchangeItemListCItr kCItr = pSetList->mapExchangeItemList.find( dwListNth );
-	if( kCItr == pSetList->mapExchangeItemList.end() )
-	{
-		pTextID->assign( kCItr->second.vecResultMsgTextID.begin(), kCItr->second.vecResultMsgTextID.begin() );
-	}
-
-	if( pTextID->empty() == false )
-	{
-		return true;
-	}
-
-	return false;
-}
 
 
 bool	FLExchangeEvent::GetExchangeItemList( const DWORD dwMenuID, OUT ExchangeItemListMap& mapExchangeItemList )

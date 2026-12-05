@@ -7,7 +7,6 @@
 
 
 unsigned int	__stdcall	IoWorkerThread( LPVOID lpvThreadParameter );
-unsigned int	__stdcall	EventWorkerThread( LPVOID lpvThreadParameter );
 
 CDPSock::CDPSock()
 {
@@ -107,14 +106,8 @@ BOOL CDPSock::CloseIoWorker()
 		{
 			lphThread[i]	= m_listthread.front();
 			m_listthread.pop_front();
-			if( !FLIsWindows9x() )
-			{
-				PostQueuedCompletionStatus( m_phCompletionPort[i], CLOSEIOWORKERMSG, TRUE, NULL );
-			}
+			PostQueuedCompletionStatus( m_phCompletionPort[i], CLOSEIOWORKERMSG, TRUE, NULL );
 		}
-
-		if( FLIsWindows9x() )
-			WSASetEvent( m_hClose );
 
 		WaitForMultipleObjects( cbThread, lphThread, TRUE, INFINITE );
 
@@ -135,46 +128,6 @@ BOOL CDPSock::CloseIoWorker()
 	return TRUE;
 }
 
-BOOL CDPSock::CreateEventWorker( CSock* pSock )
-{
-	HANDLE hThread;
-	m_uIoWorker++;
-	m_pSockThreaded	= pSock;
-	AddCreatePlayerOrGroupMsg( (DPID)pSock->GetHandle() );
-
-	DWORD dwThreadId;
-	hThread		= chBEGINTHREADEX( NULL, 0, EventWorkerThread, this, 0, &dwThreadId );
-	FLASSERT( hThread );
-	SetThreadPriority( hThread, THREAD_PRIORITY_NORMAL );
-
-	( (CClientSockE*)pSock )->m_hWorker	= hThread;
-	m_locklistthread.Enter();
-	m_listthread.push_back( hThread );
-	m_locklistthread.Leave();
-	return TRUE;
-}
-
-void CDPSock::RemoveThread( HANDLE hThread )
-{
-	HANDLE h;
-	m_locklistthread.Enter();
-
-	if( m_listthread.size() > 0 )
-	{
-		for( std::list<HANDLE>::iterator i = m_listthread.begin(); i != m_listthread.end(); ++i )
-		{
-			h	= *i;
-			if( h == hThread )
-			{
-				m_listthread.erase( i );
-				m_uIoWorker--;
-				break;
-			}
-		}
-	}
-	m_locklistthread.Leave();
-}
-
 BOOL	CDPSock::CreateServer( FLStreamProtocol* pProtocol )
 {
 	Close();
@@ -191,28 +144,6 @@ BOOL	CDPSock::CreateServer( FLStreamProtocol* pProtocol )
 	pSock->SetID( DPID_SERVERPLAYER );
 
 	if( pSock->StartServer( m_lpAddr, m_wPort, m_phCompletionPort, m_uIoWorker ) == false )
-	{
-		SAFE_DELETE( pSock );
-		m_pSock = NULL;
-		return FALSE;
-	}
-
-	return TRUE;
-}
-
-BOOL	CDPSock::CreateServerE( FLStreamProtocol* pProtocol )
-{
-	Close();
-
-	m_pProtocol = pProtocol->Clone();
-
-	CServerSockE* pSock		= new CServerSockE( pProtocol );
-
-	m_fServer	= TRUE;
-	m_pSock		= pSock;
-	pSock->SetID( DPID_SERVERPLAYER );
-
-	if( pSock->StartServer( m_lpAddr, NULL, this ) == false )
 	{
 		SAFE_DELETE( pSock );
 		m_pSock = NULL;
@@ -263,51 +194,6 @@ BOOL	CDPSock::JoinToServer( FLStreamProtocol* pProtocol, u_long uWaitingTime )
 	if( pSock->WaitSyncProtocol( uWaitingTime ) == false )
 	{
 		PostQueuedCompletionStatus( m_phCompletionPort[iIoWorker], (DWORD)-4, pSock->GetHandle(), NULL );
-		return FALSE;
-	}
-
-	return TRUE;
-}
-
-BOOL	CDPSock::JoinToServerE( FLStreamProtocol* pProtocol, u_long uWaitingTime )
-{
-	Close();
-
-	m_pProtocol = pProtocol->Clone();
-
-	m_fServer	= FALSE;
-
-	CClientSockE* pSock	= new CClientSockE( pProtocol );
-	if( pSock->Connect( m_lpAddr, m_wPort ) == false )
-	{
-		SAFE_DELETE( pSock );
-		return FALSE;
-	}
-
-	m_pSock		= pSock;
-	pSock->SetID( pSock->GetHandle() );
-	pSock->SetPeerID( DPID_SERVERPLAYER );
-
-	if( pSock->ReadySyncProtocol() == false )
-	{
-		SAFE_DELETE( pSock );
-		m_pSock = NULL;
-		return FALSE;
-	}
-
-	CreateEventWorker( (CClientSockE*)pSock );
-
-	if( pSock->Recv() == false )
-	{
-		RemoveThread( pSock->m_hWorker );
-		CloseConnection( pSock->GetID() );
-		return FALSE;
-	}
-
-	if( pSock->WaitSyncProtocol( uWaitingTime ) == false )
-	{
-		RemoveThread( pSock->m_hWorker );
-		CloseConnection( pSock->GetID() );
 		return FALSE;
 	}
 
@@ -499,7 +385,11 @@ unsigned int	__stdcall IoWorkerThread( LPVOID lpvThreadParameter )
 				case WSAENOTSOCK:	//10038
 				default:
 					{
-						FLERROR_LOG( GetNetworkLogName(), _T( "OnError() Socket: %d, Error: %d, fOk: %d, dwBytes: %d" ), pClientSock->GetHandle(), err, fOk, dwBytes );
+						// the peer closing or resetting the connection is a normal end of a session, not an error
+						if( err == ERROR_NETNAME_DELETED || err == ERROR_OPERATION_ABORTED )
+							FLINFO_LOG( GetNetworkLogName(), _T( "connection closed by the peer, Socket: %d, Error: %d, fOk: %d, dwBytes: %d" ), pClientSock->GetHandle(), err, fOk, dwBytes );
+						else
+							FLERROR_LOG( GetNetworkLogName(), _T( "OnError() Socket: %d, Error: %d, fOk: %d, dwBytes: %d" ), pClientSock->GetHandle(), err, fOk, dwBytes );
 
 						pClientSock->m_AccessLock.Enter();
 						pClientSock->m_bDoNotWrite	= TRUE;
@@ -573,127 +463,4 @@ unsigned int	__stdcall IoWorkerThread( LPVOID lpvThreadParameter )
 			}
 		}
 	}
-}
-
-unsigned int	__stdcall	EventWorkerThread( LPVOID lpvThreadParameter )
-{
-	CDPSock* pDPSock	= (CDPSock*)lpvThreadParameter;
-	CClientSockE* pClientSock	= (CClientSockE*)pDPSock->GetSockThreaded();
-	SOCKET hSocket	= pClientSock->GetHandle();
-
-	WSAEVENT aEvent[4];
-	aEvent[0]	= pClientSock->GetRecvEvent();
-	aEvent[1]	= pClientSock->GetSendEvent();
-	aEvent[2]	= pDPSock->GetCloseHandle();
-	aEvent[3]	= NULL;
-
-	DWORD dwBytes	= 0, dw;
-	BOOL fOk;
-
-#pragma	warning( push )
-#pragma warning( disable : 4127 )	// The conditional expression is constant.
-	while( 1 )
-#pragma	warning( pop )
-	{
-		dw	= WSAWaitForMultipleEvents( 3, aEvent, FALSE, INFINITE, FALSE );
-		switch( dw )
-		{
-			case WSA_WAIT_EVENT_0+2:	// close event
-				return 0;
-			case WSA_WAIT_FAILED:
-				FLERROR_LOG( GetNetworkLogName(), _T( "WSA_WAIT_FAILED with error %d\n" ), WSAGetLastError() );
-				continue;
-				break;
-			case WSA_WAIT_EVENT_0:	// recv event
-				{
-					fOk		= GetOverlappedResult( (HANDLE)hSocket, &pClientSock->m_ovRecv, &dwBytes, TRUE );
-					if( !fOk || dwBytes == 0 )	// When Connection Closed by peer gracefully or because of error
-					{
-						int err		= WSAGetLastError();
-						switch( err )
-						{
-							case ERROR_NETNAME_DELETED:
-							case ERROR_OPERATION_ABORTED:
-							case 0:
-							case WSAENOTSOCK:
-							default:
-								{
-									FLERROR_LOG( GetNetworkLogName(), _T( "OnRecvError() Socket: %d, Error: %d" ), pClientSock->GetHandle(), err );
-
-									pDPSock->CloseConnection( hSocket );
-									return 0;
-									break;
-								}
-						}
-					}
-
-					CBufferQueue cQueue;
-					if( pClientSock->Fetch( dwBytes, &cQueue ) == true )
-					{
-						if( cQueue.IsEmpty() == FALSE )
-						{
-							cQueue.SetDPID( hSocket );
-
-							{
-								CMclAutoLock	Lock( pDPSock->m_csRecvBuffer );
-								pDPSock->m_lspRecvBuffer.AddTail( &cQueue );
-							}
-
-							SetEvent( pDPSock->GetRecvHandle() );
-						}
-					}
-					else
-					{
-						FLERROR_LOG( GetNetworkLogName(), _T( "pClientSock->Fetch() Socket: %d" ), pClientSock->GetHandle() );
-
-						pDPSock->CloseConnection( hSocket );
-						return 0;
-					}
-
-					if( pClientSock->Recv() == false )	// i/o error
-					{
-						FLERROR_LOG( GetNetworkLogName(), _T( "pClientSock->Recv() Socket: %d, Err: %d" ), pClientSock->GetHandle(), WSAGetLastError() );
-
-						pDPSock->RemoveThread( pClientSock->m_hWorker );
-						pDPSock->CloseConnection( hSocket );
-						return 0;
-					}
-					break;
-				}
-			case WSA_WAIT_EVENT_0+1:	// send event
-				{
-					fOk		= GetOverlappedResult( (HANDLE)hSocket, &pClientSock->m_ovSend, &dwBytes, TRUE );
-					WSAResetEvent( aEvent[1] );
-					if( !fOk || dwBytes == 0 )	// When Connection Closed by peer gracefully or because of error
-					{
-						int err		= WSAGetLastError();
-						switch( err )
-						{
-							case ERROR_NETNAME_DELETED:
-							case ERROR_OPERATION_ABORTED:
-							case 0:
-							case WSAENOTSOCK:
-							default:
-								{
-									FLERROR_LOG( GetNetworkLogName(), _T( "OnSendError() Socket: %d, Error: %d" ), pClientSock->GetHandle(), err );
-
-									pDPSock->RemoveThread( pClientSock->m_hWorker );
-									pDPSock->CloseConnection( hSocket );
-									return 0;
-									break;
-								}
-						}
-					}
-
-					if( pClientSock->SendRemnant( dwBytes ) == false )
-					{
-						pDPSock->RemoveThread( pClientSock->m_hWorker );
-						pDPSock->CloseConnection( hSocket );
-						return 0;
-					}
-					break;
-				}
-		}
-	}
-	return 0;
 }

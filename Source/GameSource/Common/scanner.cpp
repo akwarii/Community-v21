@@ -918,7 +918,7 @@ int CScanner::GetToken( BOOL bComma )
 				else
 					string.Format( "line(%d) in file %s : string \"%s\" does not end with a quotation mark.", GetLineNum(), m_strFileName.GetString(), token );
 
-				FLERROR_LOG( PROGRAM_NAME, string );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), (LPCTSTR)string );
 			}
 		}
 		goto EXIT;

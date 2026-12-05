@@ -24,7 +24,6 @@ public:
 	void SetDelAllUserPoint();
 	void SetChangeUserPointName(T_TELEPORTMAP_POINT tUsePoint);
 	void OpenChangeName();
-	T_TELEPORTMAP_POINT GetetAddUserPoint();
 	void SendPacket_AddPoint();
 	void RenderAddUserPoint( C2DRender* p2DRender,
   							BYTE BySelMapLocationID,

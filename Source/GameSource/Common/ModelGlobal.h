@@ -363,11 +363,7 @@ public:
 	void SetTexture( void );
 
 	void	RenderNormal( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pDst = NULL, BOOL bBlend = FALSE );
-	void	DownSampling( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pDst, float fOffsetU, float fOffsetV );
 	void	RenderTargetBlur( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pDst );
-	void	RenderTargetBlurH( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pDst );
-	void	RenderTargetBlurV( LPDIRECT3DDEVICE9 pd3dDevice, CTextureSurface *pDst );
-
 };
 
 
@@ -395,7 +391,6 @@ public:
 	void DeleteDeviceObjects( void );
 	void SetState( LPDIRECT3DDEVICE9 pd3dDevice );
 	void ResetState( LPDIRECT3DDEVICE9 pd3dDevice );
-	void RenderWorld( LPDIRECT3DDEVICE9 pd3dDevice, CObj **pList, int nMax );
 	void RenderGlareEffect( LPDIRECT3DDEVICE9 pd3dDevice );
 	void Blur( LPDIRECT3DDEVICE9 pd3dDevice );
 

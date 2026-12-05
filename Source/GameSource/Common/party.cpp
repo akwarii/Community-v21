@@ -25,7 +25,6 @@ extern CWorldMng   g_WorldMng;
 
 #include "playerdata.h"	//sun: 11, Character info integration
 
-MEMPOOLER_IMPLEMENT( CParty, 512 );
 
 #include "InstanceDungeonParty.h"
 
@@ -547,7 +546,7 @@ void CParty::DoDuelPartyStart( CParty *pDst )
 
 	if( !pszLeader )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Party PVP 1" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Party PVP 1, party=%u" ), pDst->m_uPartyId );
 		return;
 	}
 
@@ -931,20 +930,6 @@ void	CParty::InitializeSkillMode()
 
 // void	CParty::InitializeEffectMode()
 
-bool	CParty::CanChangePartyKind( const DWORD dwPartyKind ) const
-{
-	if( m_dwKind >= dwPartyKind )
-	{
-		return false;
-	}
-
-	if( GetLevel() < GetMinLevel( dwPartyKind ) )
-	{
-		return false;
-	}
-
-	return true;
-}
 
 //////////////////////////////////////////////////////////////////////////
 #ifdef __WORLDSERVER

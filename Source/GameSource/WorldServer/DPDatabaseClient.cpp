@@ -2288,7 +2288,7 @@ void CDPDatabaseClient::OnMailBoxReq( CAr & ar, DPID, DPID )
 			}
 			else
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "MailBox Create Failed" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "MailBox Create Failed, idReceiver=%u" ), idReceiver );
 			}
 		}
 		else

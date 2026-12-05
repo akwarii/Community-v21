@@ -80,7 +80,7 @@ u_int __stdcall USAAuthWorker( LPVOID pParam )
 
 		if( pov != NULL )
 		{
-			g_DbManager.m_pDbIOData->Free( pov );
+			delete pov;
 			pov = NULL;
 		}
 	}
@@ -267,7 +267,7 @@ DONE:
 		{
 			result.nResult	= -1;
 			*result.szResult	= '\0';
-			FLERROR_LOG( PROGRAM_NAME, (LPCTSTR)strResult );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), (LPCTSTR)strResult );
 			return;
 		}
 
@@ -284,7 +284,7 @@ DONE:
 		{
 			result.nResult	= -1;
 			*result.szResult	= '\0';
-			FLERROR_LOG( PROGRAM_NAME, (LPCTSTR)strResult );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), (LPCTSTR)strResult );
 			return;
 		}
 
@@ -308,7 +308,7 @@ DONE:
 		{
 			result.nResult	= -1;
 			*result.szResult	= '\0';
-			FLERROR_LOG( PROGRAM_NAME, (LPCTSTR)strResult );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), (LPCTSTR)strResult );
 			return;
 		}
 
@@ -328,7 +328,7 @@ DONE:
 		{
 			result.nResult	= -1;
 			*result.szResult	= '\0';
-			FLERROR_LOG( PROGRAM_NAME, (LPCTSTR)strResult );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), (LPCTSTR)strResult );
 			return;
 		}
 
@@ -348,7 +348,7 @@ DONE:
 		{
 			result.nResult	= -1;
 			*result.szResult	= '\0';
-			FLERROR_LOG( PROGRAM_NAME, (LPCTSTR)strResult );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), (LPCTSTR)strResult );
 			return;
 		}
 
@@ -371,7 +371,7 @@ DONE:
 		{
 			result.nResult	= -1;
 			*result.szResult	= '\0';
-			FLERROR_LOG( PROGRAM_NAME, (LPCTSTR)strResult );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), (LPCTSTR)strResult );
 			return;
 		}
 

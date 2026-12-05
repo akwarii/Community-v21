@@ -23,9 +23,6 @@
     <ClCompile Include="FLClientSock.cpp">
       <Filter>Source</Filter>
     </ClCompile>
-    <ClCompile Include="FLClientSockE.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
     <ClCompile Include="FLConnecter.cpp">
       <Filter>Source</Filter>
     </ClCompile>
@@ -42,9 +39,6 @@
       <Filter>Source</Filter>
     </ClCompile>
     <ClCompile Include="FLServerSock.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLServerSockE.cpp">
       <Filter>Source</Filter>
     </ClCompile>
     <ClCompile Include="FLSock.cpp">
@@ -65,9 +59,6 @@
       <Filter>Header</Filter>
     </ClInclude>
     <ClInclude Include="FLClientSock.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLClientSockE.h">
       <Filter>Header</Filter>
     </ClInclude>
     <ClInclude Include="FLConnecter.h">
@@ -92,9 +83,6 @@
       <Filter>Header</Filter>
     </ClInclude>
     <ClInclude Include="FLServerSockBase.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLServerSockE.h">
       <Filter>Header</Filter>
     </ClInclude>
     <ClInclude Include="FLSock.h">

@@ -84,7 +84,6 @@ class FLXORProtocol : public FLStreamProtocol
 		void* GetNextStream(void* pStream) override;
 
 		static FLStreamProtocol* GetInstance();
-		MEMPOOLER_DECLARE( FLXORProtocol );
 
 };
 

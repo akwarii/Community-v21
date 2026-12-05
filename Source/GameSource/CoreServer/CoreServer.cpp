@@ -257,15 +257,11 @@ void ExitInstance( void )
 
 	g_PlayerMng.Free();
 
-	MEMPOOLER_DESTROY( CParty );
-	MEMPOOLER_DESTROY( CPlayer );
 	g_GuildMng.m_AddRemoveLock.Enter();
 	g_GuildWarMng.Clear();
 	g_GuildMng.m_AddRemoveLock.Leave();
 
 	g_GuildMng.Clear();
-	MEMPOOLER_DESTROY( CGuildMember );
-	MEMPOOLER_DESTROY( CGuild );
 
 	UninitializeNetLib();
 }

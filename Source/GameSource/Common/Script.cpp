@@ -150,7 +150,7 @@ void CScript::SntxErr( LPCTSTR lpszHeader, int /*error*/)
 	else
 		string.Format( "FileName %s(%d) : %s", m_strFileName.GetString(), GetLineNum(), str );
 
-	FLERROR_LOG( PROGRAM_NAME, string );
+	FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), (LPCTSTR)string );
 	GoMark();
 }
 int CScript::GetLineNum( LPTSTR /*lpProg*/ )
@@ -253,17 +253,6 @@ int CScript::GetToken( BOOL bComma )
 	return tokenType;
 }
 
-int CScript::GetToken_NoDef( BOOL bComma )
-{
-	GetTkn( bComma );
-	if( tok == FINISHED && m_pOldProg )
-	{
-		m_pProg = m_pOldProg;
-		m_pOldProg = 0;
-		return GetTkn( bComma );
-	}
-	return tokenType;
-}
 
 void CScript::SetMark()
 {

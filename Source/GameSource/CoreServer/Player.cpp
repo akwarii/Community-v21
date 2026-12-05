@@ -16,7 +16,6 @@ extern	CDPDatabaseClient	g_dpDatabaseClient;
 extern CDPCoreSrvr			g_dpCoreSrvr;
 CPlayerMng	g_PlayerMng;
 
-MEMPOOLER_IMPLEMENT( CPlayer, 512 );
 
 CPlayer::CPlayer( u_long idPlayer, const CHAR* pszPlayer, const CHAR* pszAccount )
 {
@@ -91,7 +90,7 @@ BOOL CPlayerMng::RemoveCache( DPID /*dpidCache*/ )
 		if( *pPlayer->lpszAccount != '\0' )
 			g_dpLoginSrvr.SendQueryRemovePlayer( pPlayer->lpszAccount );
 		else
-			FLERROR_LOG( PROGRAM_NAME, _T( "*pPlayer->lpszAccount == '\0'" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "the account of the player is empty, playerId=%u" ), pPlayer->uKey );
 	}
 
 	m_uCount = 0;

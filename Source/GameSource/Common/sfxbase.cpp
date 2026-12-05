@@ -1609,83 +1609,6 @@ void CSfxBase::DeletePart(BYTE nIndex)
 
 
 
-BOOL CSfxBase::LoadMerge()
-{
-	CString strFilename= MakePath( DIR_SFX, LPCTSTR(m_strName+".sfx") );
-	int i;
-	CResFile file;
-	if(file.Open(strFilename,"rb"))
-	{
-		char strTemp[9];
-		file.Read(strTemp,8);
-		strTemp[8]=0;
-		CString strTemp2(strTemp);
-		if(strTemp2.Left(6)=="SFX0.1") { // Version check. Currently only checks old vs. new version and loads accordingly.
-			int nPart;
-			file.Read(&nPart,sizeof(int));
-			for(i=0;i<nPart;i++)
-			{
-				CSfxPart* pPart;
-				SFXPARTTYPE nType;
-				file.Read(&nType,sizeof(SFXPARTTYPE));
-				pPart=AddPart(nType);
-				pPart->Load(file);
-			}
-		}
-		else
-			if(strTemp2.Left(6)=="SFX0.2") { // Version check. Currently only checks old vs. new version and loads accordingly.
-				// New version. Currently SFX0.2
-				int nPart;
-				file.Read(&nPart,sizeof(int));
-				for(i=0;i<nPart;i++)
-				{
-					CSfxPart* pPart;
-					SFXPARTTYPE nType;
-					file.Read(&nType,sizeof(SFXPARTTYPE));
-					pPart=AddPart(nType);
-					pPart->Load2(file);
-				}
-			}
-			else
-			if(strTemp2.Left(6)=="SFX0.3") { // Version check. Currently only checks old vs. new version and loads accordingly.
-				// New version. Currently SFX0.3
-				int nPart;
-				file.Read(&nPart,sizeof(int));
-				for(i=0;i<nPart;i++)
-				{
-					CSfxPart* pPart;
-					SFXPARTTYPE nType;
-					file.Read(&nType,sizeof(SFXPARTTYPE));
-					pPart=AddPart(nType);
-					if( nType == SFXPARTTYPE_PARTICLE )
-						pPart->Load3(file);
-					else
-						pPart->Load2(file);
-				}
-			}
-			else
-			{
-				// Old version if there is no version info
-				file.Seek(0,SEEK_SET); // Restore the position and load
-				int nPart;
-				file.Read(&nPart,sizeof(int));
-				for(i=0;i<nPart;i++)
-				{
-					CSfxPart* pPart;
-					SFXPARTTYPE nType;
-					file.Read(&nType,sizeof(SFXPARTTYPE));
-					pPart=AddPart(nType);
-					pPart->OldLoad(file);
-				}
-			}
-	}
-	else
-	{
-		return FALSE;
-	}
-	file.Close();
-	return TRUE;
-}
 
 BOOL CSfxBase::Load(void)
 {
@@ -1845,7 +1768,6 @@ HRESULT CSfxMng::DeleteDeviceObjects()
 }
 
 #ifdef __CLIENT
-MEMPOOLER_IMPLEMENT( CSfxModel, 256 );
 #endif	// __CLIENT
 CSfxModel::CSfxModel()
 {

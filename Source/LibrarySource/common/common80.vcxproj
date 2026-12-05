@@ -450,8 +450,6 @@
     <ClCompile Include="FLEnumProcess.cpp" />
     <ClCompile Include="FLEnumThread.cpp" />
     <ClCompile Include="FLFile.cpp" />
-    <ClCompile Include="FLFileUtil.cpp" />
-    <ClCompile Include="FLFindFile.cpp" />
     <ClCompile Include="FLModuleInfo.cpp" />
     <ClCompile Include="FLStdFile.cpp" />
     <ClCompile Include="FLStringFunction.cpp" />
@@ -460,7 +458,6 @@
     <ClCompile Include="FLTickCount.cpp" />
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="FLArray.h" />
     <ClInclude Include="FLAssert.h" />
     <ClInclude Include="FLCommon.h" />
     <ClInclude Include="FLCommonTypes.h" />
@@ -468,8 +465,6 @@
     <ClInclude Include="FLEnumProcess.h" />
     <ClInclude Include="FLEnumThread.h" />
     <ClInclude Include="FLFile.h" />
-    <ClInclude Include="FLFileUtil.h" />
-    <ClInclude Include="FLFindFile.h" />
     <ClInclude Include="FLModuleInfo.h" />
     <ClInclude Include="FLStdFile.h" />
     <ClInclude Include="FLStringFunction.h" />

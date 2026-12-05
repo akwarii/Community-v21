@@ -547,6 +547,7 @@ FLScheduledEvents::TroupeExps() const {
   return vecTroupes;
 }
 
+
 std::vector<std::string> FLScheduledEvents::EventListText() const {
   std::vector<std::string> vecLines;
   for (size_t i = 0; i < m_vecEvents.size(); ++i) {

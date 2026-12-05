@@ -398,15 +398,7 @@ int CWndComboBox::GetListBoxSize( void ) const
 }
 #endif // __IMPROVE_MAP_SYSTEM
 
-void CWndComboBox::SetComboListBoxMaxLine( int nComboListBoxMaxLine )
-{
-	m_nComboListBoxMaxLine = nComboListBoxMaxLine;
-}
 
-int CWndComboBox::GetComboListBoxMaxLine( void ) const
-{
-	return m_nComboListBoxMaxLine;
-}
 
 
 void CWndComboBox::OnLButtonDown( UINT nFlags, CPoint point )

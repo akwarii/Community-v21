@@ -50,8 +50,6 @@ public:
 	void SetScrollPage(int nPage);
 	int  GetScrollPage() const;
 	int  GetScrollAbiliableRange();
-	int  GetScrollAbiliablePos();
-	int  GetScrollAbiliablePage();
 	void ShowScrollBar(BOOL bShow = TRUE); // Shows or hides a scroll bar.
 	BOOL EnableScrollBar(UINT nArrowFlags = ESB_ENABLE_BOTH); // Enables or disables one or both arrows of a scroll bar.
 	BOOL SetScrollInfo(LPSCROLLINFO lpScrollInfo, BOOL bRedraw = TRUE); // Sets information about the scroll bar.

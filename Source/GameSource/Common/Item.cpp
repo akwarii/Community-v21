@@ -161,7 +161,5 @@ void CItem::RenderName( LPDIRECT3DDEVICE9 /*pd3dDevice*/, CD3DFont* /*pFont*/, D
 #endif	// __WORLDSERVER
 
 #ifdef __WORLDSERVER
-MEMPOOLER_IMPLEMENT( CItem, 512 );
 #else	// __WORLDSERVER
-MEMPOOLER_IMPLEMENT( CItem, 128 );
 #endif	// __WORLDSERVER

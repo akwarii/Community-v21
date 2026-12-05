@@ -38,15 +38,12 @@ public:
 	void 				SetEnable( BOOL bEnable )						{	m_bEnable = bEnable;		}
 	void 				SetPosition( int nPos )							{	m_nPosition = nPos;			}
 	void 				SetVal_m_nAdded_( int val )						{	m_nAdded = val;				}
-	void				SetRenderRect( const CRect& rectRender );
 	void 				SetUltimateToolTip(FLItemBase* pItemBase);		//sun: 9th Succession-related Client
 	void				SetSubToolTipNumber( int nSubToolTipNumber );
 
 
 	BOOL 				GetEnable( void )								{	return m_bEnable;			}
 	BOOL				GetReadyToolTipSwitch( void ) const;
-	int					GetSubToolTipNumber( void ) const;
-	const CPoint&		GetPointToolTip( void ) const;
 	const CRect&		GetRevisedRect( void ) const;
 	const CRect&		GetRenderRect( void ) const;
 	const CRect&		GetRect( void ) const;

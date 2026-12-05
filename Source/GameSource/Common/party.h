@@ -10,7 +10,6 @@
 //#include "User.h"
 //#endif // worldserver
 
-#include <memory/FLMemPooler.h>
 #include <map>
 
 // Mode (damage increase, unique, rest, item)
@@ -195,8 +194,6 @@ public:
 	bool	ForceTurnOverLeader();
 	void	InitializeSkillMode();
 
-	bool	CanChangePartyKind( const DWORD dwPartyType ) const;
-
 #ifdef __WORLDSERVER
 	int		GetReqPointByUseSkill( const int nSkillID );
 	bool	CanApplySkillMode( const u_long uPlayerID, const int nSkillMode ) const;
@@ -207,7 +204,6 @@ private:
 
 
 public:
-	MEMPOOLER_DECLARE( CParty );
 };
 
 typedef	std::map< u_long, CParty*>	C2PartyPtr;

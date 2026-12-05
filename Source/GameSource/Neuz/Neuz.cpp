@@ -621,19 +621,6 @@ HRESULT CNeuzApp::FinalCleanup()
 	g_GuildWarMng.Clear();
 	g_GuildMng.Clear();
 
-	MEMPOOLER_DESTROY( CParty );
-	MEMPOOLER_DESTROY( CChatting );
-	MEMPOOLER_DESTROY( CGuildMember );
-	MEMPOOLER_DESTROY( CGuild );
-	MEMPOOLER_DESTROY( CMover );
-	MEMPOOLER_DESTROY( CActionMover );
-	MEMPOOLER_DESTROY( CItem );
-	MEMPOOLER_DESTROY( CDamageNum );
-	MEMPOOLER_DESTROY( CSfxGenMoveMark );
-	MEMPOOLER_DESTROY( CSfxGenWaterCircle );
-	MEMPOOLER_DESTROY( CSfxGenNormalDmg01 );
-	MEMPOOLER_DESTROY( CSfxModel );
-	MEMPOOLER_DESTROY( CSfxGenRainCircle );
 
 	// Remove lord cooperation objects
 	CCLord::Instance()->DestroyColleagues();		//sun: 12, Lord
@@ -1184,7 +1171,7 @@ BOOL CALLBACK NPGameMonCallback( DWORD dwMsg, DWORD dwArg )
 	if( lpszMsg )
 	{
 #ifdef __BUILD_FOR_MSGBOX
-		FLERROR_LOG( PROGRAM_NAME, _T( lpszMsg ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), lpszMsg );
 #else // __BUILD_FOR_MSGBOX
 		MessageBox( g_Neuz.GetSafeHwnd(), lpszMsg, "nProtect GameGuard", MB_OK );
 #endif	// __BUILD_FOR_MSGBOX
@@ -1885,7 +1872,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	if( m_d3dCaps.TextureCaps & D3DPTEXTURECAPS_SQUAREONLY )	// Cards or drivers that only support square textures will fail.
 	{
 		MessageBox( GetSafeHwnd(), m_strArray.GetAt(12), m_strArray.GetAt(11), MB_OK );
-		FLERROR_LOG( PROGRAM_NAME, m_strArray.GetAt(12) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), (LPCTSTR)m_strArray.GetAt(12) );
 		int *p = NULL;
 		*p = 1;
 	}

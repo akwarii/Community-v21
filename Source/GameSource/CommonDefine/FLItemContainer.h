@@ -328,7 +328,7 @@ template <class T> BOOL CItemContainer<T>::IsEquip( DWORD dwObjId )
 {
 	if( !m_apItem )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "CONTAINER//0" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "CONTAINER//0, objid=%u" ), dwObjId );
 		return FALSE;
 	}
 
@@ -990,7 +990,7 @@ template <class T> bool CItemContainer<T>::Swap( DWORD dwSrcObjIndex, DWORD dwDe
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "SrcItem is Invalid" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "SrcItem is Invalid, src=%u, dest=%u" ), dwSrcObjIndex, dwDestObjIndex );
 		return false;
 	}
 

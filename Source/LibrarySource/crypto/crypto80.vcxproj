@@ -444,6 +444,7 @@
     </Lib>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="FLCng.cpp" />
     <ClCompile Include="FLCRC32.cpp" />
     <ClCompile Include="FLDes.cpp" />
     <ClCompile Include="FLMD5.cpp" />
@@ -451,6 +452,7 @@
     <ClCompile Include="FLXOR.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="FLCng.h" />
     <ClInclude Include="FLCRC32.h" />
     <ClInclude Include="FLCryptoCommon.h" />
     <ClInclude Include="FLDes.h" />

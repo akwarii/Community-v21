@@ -15,6 +15,7 @@ typedef struct tagWORLD
 	float	m_fRevivalX;
 	float	m_fRevivalY;
 	float	m_fRevivalZ;
+	BOOL	m_bTeleport;			// teleport: 0 = nobody can teleport to or summon a player there
 	BOOL	IsValid()	{	return( m_szFileName[0] != '\0' );	}
 }
 WORLD,* LPWORLD;

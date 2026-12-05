@@ -28,7 +28,6 @@ public:
 	BOOL	IsDestroyed( void );
 	BOOL	IsConnected( void );
 	void	Ping( void );
-	void	SendNewAccount( LPCSTR lpszAccount, LPCSTR lpszpw );
 	void	SendHdr( DWORD dwHdr );
 	void	SendCloseExistingConnection();
 	BOOL	CheckNofityDisconnected();

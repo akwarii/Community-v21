@@ -1,7 +1,6 @@
 #ifndef __AI_MONSTER_H
 #define __AI_MONSTER_H
 
-#include <memory/FLMemPooler.h>
 #include <Mover.h>
 #include <PathObj.h>
 
@@ -91,7 +90,6 @@ public:
 	virtual void	InitAI();
 	virtual BOOL	IsIdleMode();
 
-	MEMPOOLER_DECLARE( CAIMonster );
 
 	DECLARE_AISTATE( CAIMonster )
 };

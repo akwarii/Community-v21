@@ -26,12 +26,6 @@
     <ClCompile Include="FLFile.cpp">
       <Filter>Source</Filter>
     </ClCompile>
-    <ClCompile Include="FLFileUtil.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
-    <ClCompile Include="FLFindFile.cpp">
-      <Filter>Source</Filter>
-    </ClCompile>
     <ClCompile Include="FLModuleInfo.cpp">
       <Filter>Source</Filter>
     </ClCompile>
@@ -52,9 +46,6 @@
     </ClCompile>
   </ItemGroup>
   <ItemGroup>
-    <ClInclude Include="FLArray.h">
-      <Filter>Header</Filter>
-    </ClInclude>
     <ClInclude Include="FLAssert.h">
       <Filter>Header</Filter>
     </ClInclude>
@@ -74,12 +65,6 @@
       <Filter>Header</Filter>
     </ClInclude>
     <ClInclude Include="FLFile.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLFileUtil.h">
-      <Filter>Header</Filter>
-    </ClInclude>
-    <ClInclude Include="FLFindFile.h">
       <Filter>Header</Filter>
     </ClInclude>
     <ClInclude Include="FLModuleInfo.h">

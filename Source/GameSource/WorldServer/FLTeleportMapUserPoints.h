@@ -27,7 +27,6 @@ public:
 
 	const T_TELEPORTMAP_POINT*	Find( DWORD dwPointID )	const;
 
-	MEMPOOLER_DECLARE( FLTeleportMapUserPoints );
 
 private:
 

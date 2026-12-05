@@ -31,9 +31,6 @@ public:
 	void 				BlockSetColor( DWORD dwColor );
 	void 				BlockSetStyle( DWORD dwStyle );
 	void 				BlockClearStyle( DWORD dwStyle );
-	void 				BlockDelete( LPCTSTR pstr, LPCTSTR pstr2 );
-	void 				BlockInsert( LPCTSTR pstr, LPCTSTR pstr2 );
-
 	CPoint				OffsetToPoint( DWORD dwOffset, TCHAR* pszStr, size_t cchStr );
 	virtual void 		SetWndRect( CRect rectWnd, BOOL bOnSize = TRUE );
 

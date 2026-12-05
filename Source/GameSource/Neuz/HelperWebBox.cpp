@@ -177,10 +177,6 @@ void CHelperWebBox::GoFirstPage( void )
 	SendMessage( m_hDialogBox, WEB_CTRL_NAVIGATE, 0, 0 );
 }
 //-----------------------------------------------------------------------------
-const CString& CHelperWebBox::GetHelperWebAddress( void ) const
-{
-	return m_strHelperWebAddress;
-}
 //-----------------------------------------------------------------------------
 const HWND& CHelperWebBox::GetParentHandle( void ) const
 {

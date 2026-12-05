@@ -28,7 +28,6 @@ public:
 
 //////////////////////////////////////////////////////////////////////////
 
-bool	FLIsWindows9x();
 bool	FLIsWow64();
 void	FLGetWinVersion( TCHAR* szVersion, size_t cchVersion, TCHAR* szBuildNum, size_t cchBuildNum );
 

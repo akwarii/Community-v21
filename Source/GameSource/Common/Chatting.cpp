@@ -1,7 +1,6 @@
 #include "StdAfx.h"
 #include "Chatting.h"
 
-MEMPOOLER_IMPLEMENT( CChatting, 512 );
 
 CChatting::CChatting()
 {

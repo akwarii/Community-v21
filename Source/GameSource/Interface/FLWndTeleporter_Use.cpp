@@ -388,10 +388,6 @@ void CFLWndTeleporter_Use::SetAddUserPoint(T_TELEPORTMAP_POINT tUsePoint)
 }
 
 //-------------------------------------------------------------------------------------------------
-T_TELEPORTMAP_POINT CFLWndTeleporter_Use::GetetAddUserPoint()
-{
-	return m_tUserPoint;
-}
 
 CFLWndChangeName::CFLWndChangeName()
 {

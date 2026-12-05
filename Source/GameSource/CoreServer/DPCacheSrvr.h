@@ -25,8 +25,6 @@ public:
 	virtual void	SysMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID idFrom );
 	virtual void	UserMessageHandler( LPDPMSG_GENERIC lpMsg, DWORD dwMsgSize, DPID idFrom );
 //	Operations
-	bool	IsEmptyConnectedClient();
-
 	void	SendProcServerList( DPID dpid );
 
 	void	SendHdr( DWORD dwHdr, DPID dpidCache, DPID dpidUser );
@@ -41,7 +39,6 @@ public:
 	void	SendFriendIntercept( CPlayer* pPlayer, CPlayer* pFriend );
 	void	SendFriendIntercept( CPlayer* pPlayer, u_long uFriendid );
 	void	SendFriendNoIntercept( CPlayer* pTo, u_long uFriendid, int state );
-	void	SendOneFriendState( CPlayer* pTo, u_long uidPlayer, DWORD dwState );
 	void	SendModifyMode( DWORD dwMode, BYTE f, u_long idFrom, CPlayer* pTo );
 // #ifdef __LAYER_1015
 // #else	// __LAYER_1015

@@ -22,14 +22,12 @@ FLASDBManager*	FLASDBManager::GetInstance()
 
 FLASDBManager::FLASDBManager()
 {
-	m_pDbIOData	= new FLMemPooler<T_AS_DBOVERLAPPED>(512);
 
 	m_szLoginPWD[0] = '\0';
 }
 
 FLASDBManager::~FLASDBManager()
 {
-	SAFE_DELETE( m_pDbIOData );
 }
 
 HANDLE s_hHandle	= (HANDLE)NULL;
@@ -68,7 +66,6 @@ void	FLASDBManager::CloseDbWorkers( void )
 		CLOSE_HANDLE( m_hDbWorkerThreadTerminate[i] );
 	}
 
-	SAFE_DELETE( m_pDbIOData );
 
 	return;
 }
@@ -147,7 +144,7 @@ void	FLASDBManager::UpdateTracking( BOOL bON, LPCTSTR lpszAccount )
 		return;
 	}
 
-	PT_AS_DBOVERLAPPED lpDbOverlappedPlus		= m_pDbIOData->Alloc();
+	PT_AS_DBOVERLAPPED lpDbOverlappedPlus		= new T_AS_DBOVERLAPPED;
 	FLStrcpy( lpDbOverlappedPlus->szAccount, _countof( lpDbOverlappedPlus->szAccount ), lpszAccount );
 
 	if( bON )
@@ -343,7 +340,7 @@ u_int __stdcall	DbWorkerThread( LPVOID lpvDbManager )
 			FLASSERT( 0 );
 			if( lpDbOverlappedPlus != NULL )
 			{
-				g_xASDBManager->m_pDbIOData->Free( lpDbOverlappedPlus );
+				delete lpDbOverlappedPlus;
 				lpDbOverlappedPlus = NULL;
 			}
 			continue;
@@ -353,7 +350,7 @@ u_int __stdcall	DbWorkerThread( LPVOID lpvDbManager )
 		{
 			if( lpDbOverlappedPlus != NULL )
 			{
-				g_xASDBManager->m_pDbIOData->Free( lpDbOverlappedPlus );
+				delete lpDbOverlappedPlus;
 				lpDbOverlappedPlus = NULL;
 			}
 
@@ -387,7 +384,7 @@ u_int __stdcall	DbWorkerThread( LPVOID lpvDbManager )
 
 		if( lpDbOverlappedPlus != NULL )
 		{
-			g_xASDBManager->m_pDbIOData->Free( lpDbOverlappedPlus );
+			delete lpDbOverlappedPlus;
 			lpDbOverlappedPlus = NULL;
 		}
 	}

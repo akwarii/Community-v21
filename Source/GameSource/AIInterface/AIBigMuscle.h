@@ -1,7 +1,6 @@
 #ifndef __AI_BIGMUSCLE_H
 #define __AI_BIGMUSCLE_H
 
-#include <memory/FLMemPooler.h>
 
 class CAIBigMuscle : public CAIInterface
 {
@@ -50,7 +49,6 @@ public:
 	BOOL	StateRage( const AIMSG & msg );
 
 public:
-	MEMPOOLER_DECLARE( CAIBigMuscle );
 
 	DECLARE_AISTATE( CAIBigMuscle )
 };

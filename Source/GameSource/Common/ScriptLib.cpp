@@ -887,23 +887,23 @@ int APIENTRY ChangeJob( NPCDIALOG_INFO* pInfo, int nJob )
 	FLWSUser* pUser	= prj.GetUser( pInfo->GetPcId() );
 	if( pUser->IsBaseJob() && pUser->GetLevel() != MAX_JOB_LEVEL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : 1" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : 1, player=%u, job=%d" ), pUser->m_idPlayer, v1 );
 		return 0;
 	}
 	if( pUser->IsExpert() && pUser->GetLevel() < MAX_JOB_LEVEL + MAX_EXP_LEVEL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : 2" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : 2, player=%u, job=%d" ), pUser->m_idPlayer, v1 );
 		return 0;
 	}
 	if( pUser->IsPro() && pUser->GetLevel() < MAX_GENERAL_LEVEL && pUser->GetExpPercent() < 9999 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : 3" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : 3, player=%u, job=%d" ), pUser->m_idPlayer, v1 );
 		return 0;
 	}
 
 	if( pUser->IsHero() == TRUE && pUser->GetLevel() < MAX_LEGEND_LEVEL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : 4" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : 4, player=%u, job=%d" ), pUser->m_idPlayer, v1 );
 		return 0;
 	}
 
@@ -921,7 +921,7 @@ int APIENTRY ChangeJob( NPCDIALOG_INFO* pInfo, int nJob )
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : CMover::AddChangeJob" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : CMover::AddChangeJob, player=%u, job=%d" ), pUser->m_idPlayer, v1 );
 	}
 	return 1;
 }
@@ -2688,17 +2688,17 @@ int ChangeJob( CScript* pScript )
 	FLWSUser* pUser	= prj.GetUser( pScript->GetPcId() );
 	if( pUser->IsBaseJob() && pUser->GetLevel() != MAX_JOB_LEVEL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : 1" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : 1, player=%u, job=%d" ), pUser->m_idPlayer, v1 );
 		return 0;
 	}
 	if( pUser->IsExpert() && pUser->GetLevel() < MAX_JOB_LEVEL + MAX_EXP_LEVEL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : 2" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : 2, player=%u, job=%d" ), pUser->m_idPlayer, v1 );
 		return 0;
 	}
 	if( pUser->IsPro()  && pUser->GetLevel() < MAX_CHARACTER_LEVEL && pUser->GetExpPercent() < 9999 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : 3" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : 3, player=%u, job=%d" ), pUser->m_idPlayer, v1 );
 		return 0;
 	}
 	if( pUser->AddChangeJob( v1 ) )
@@ -2713,7 +2713,7 @@ int ChangeJob( CScript* pScript )
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : CMover::AddChangeJob" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Error ChangeJob : CMover::AddChangeJob, player=%u, job=%d" ), pUser->m_idPlayer, v1 );
 	}
 	return 1;
 }
