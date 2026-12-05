@@ -150,7 +150,7 @@ void CScript::SntxErr( LPCTSTR lpszHeader, int /*error*/)
 	else
 		string.Format( "FileName %s(%d) : %s", m_strFileName.GetString(), GetLineNum(), str );
 
-	FLERROR_LOG( PROGRAM_NAME, string );
+	FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), (LPCTSTR)string );
 	GoMark();
 }
 int CScript::GetLineNum( LPTSTR /*lpProg*/ )
