@@ -7,14 +7,19 @@ The working branch is `main`. `CHANGELOG.md` is the high-level record of what ch
 
 ## Layout
 
-- `Source/GameSource/<Project>`: server/client code; `Common` is shared. `Source/LibrarySource`, `ThirdParty`.
-- `Data/Resource`: all game data, one folder per feature: `Define/` (the define headers + `DefineList.csv`); the root holds `Project.toml` (the load manifest) and the settings `Combat.toml`, `GameConstants.toml`, `ClientOptionsDefault.ini`;
-  `Character/` (jobs, motions, titles, PK, `Exp/`), `NPC/` (the NPC tables `Npcs.csv` + `Npc*.csv`, the dialog script), `Pet/`, `Mover/` (monsters, AI, ctrl objects),
-  `Item/` (+ `Collecting/`, `Costume/`, `Ultimate/`, `FlyffPiece/`), `DropItem/`, `Skill/`, `Quest/`, `Event/`, `Guild/`, `Lord/`, `Couple/`, `Minigame/`,
-  `World/`, `Model/`, `Window/` (the window layouts `Windows.csv` + `Controls.csv`, tooltips, the guide/help/tips/FAQ/tutorial tables (`DIR_CLIENT`); `Info/`: the plain window info texts, UTF-8 `.txt` read with `CScanner::LoadUtf8Text`), `Shader/`,
-  `Text/` (`Languages.toml`: languages and fonts; `<language>/`: the text catalog, the `ChatFilter.txt`/`ForbiddenNames.txt` word lists and `Letters.toml`), `Audio/` (`Sounds.csv`, `Music.csv`); `Assets/` holds the git-ignored downloaded asset folders (`Model`, `Icon`, `Item`, `Theme`, `World` binaries...; `Common/path.h` `DIR_*`), `migrate-assets.ps1` moves an old flat download there. `Data/Program` holds the
-  server binaries and all seven server ini files.
-- `scripts/dev` (PowerShell: smoke test, client driver, error comparison; `parity/`: the before/after dump tools for data migrations), `scripts/data` (Python: move-data, translate, checks, `export-legacy.py`: the old formats ATools reads, into `Output/atools/`; `import-legacy.py`: what the GUIEditor and the WorldEditor save, back into the tables and the catalog).
+- `Source/GameSource/<Project>`: server/client code; `Common` is shared; `Launcher` is the player launcher/patcher. `Source/LibrarySource`, `ThirdParty`.
+- `Data/Resource`: all game data, one folder per feature. The root holds `Project.toml` (the load manifest), the settings `Combat.toml`, `GameConstants.toml`,
+  `ClientOptionsDefault.ini`, `resource.txt` (the client pack manifest; the packer is not in the repo) and `GameGuard.des` (disabled switch). Folders:
+  `Define/` (the define headers + `DefineList.csv`), `Character/` (jobs, titles, PK, start items; `Exp/` the experience tables), `NPC/` (`Npcs.csv` + `Npc*.csv`, the dialog script `NpcDialogScript.txt`),
+  `Mover/` (monsters `propMover.csv`, AI, summons, `AggroSets.toml`), `Skill/`, `Quest/`, `DropItem/`, `Pet/`, `Couple/`, `Guild/` (guild combat, siege, houses, tender), `Lord/`, `Tax/`,
+  `Dungeon/` (party dungeons), `SecretRoom/`, `PlayerMarket/`, `Minigame/`, `Event/` (+ `MadrigalGift/`), `World/` (world tables), `Model/` (`Models.csv`, `Terrains.csv`, motions),
+  `Item/` (`Spec_Item.csv`, refine, sets, exchanges, gift boxes; `Upgrade/` the upgrade chances, `Collecting/`, `Costume/`, `Ultimate/`, `FlyffPiece/`),
+  `Window/` (`Windows.csv` + `Controls.csv` the window layouts, tooltips, the guide/help/tips/FAQ/tutorial tables (`DIR_CLIENT`); `Info/`: the plain window info texts, UTF-8 `.txt` read with `CScanner::LoadUtf8Text`),
+  `Shader/`, `Audio/` (`Sounds.csv`, `Music.csv`),
+  `Text/` (`Languages.toml`: languages and fonts; `<language>/`: the text catalog, the `ChatFilter.txt`/`ForbiddenNames.txt` word lists and `Letters.toml`).
+  `Assets/` holds the git-ignored downloaded asset folders (`Icon`, `Item`, `Model`, `Music`, `SFX`, `Skill`, `Sound`, `Theme`, `Weather`, `World`; `Common/path.h` `DIR_*`);
+  `migrate-assets.ps1` moves an old flat download there. `Data/Program` holds the server binaries and all seven server ini files (+ `AllowedIPs.ini`).
+- `scripts/dev` (PowerShell: smoke test, client driver, error comparison; `parity/`: the before/after dump tools for data migrations), `scripts/data` (Python: move-data, translate, the checks, `make-manifest.py` + `client-package.toml` (the player package), `export-legacy.py`: the old formats ATools reads, into `Output/atools/`; `import-legacy.py`: what the GUIEditor and the WorldEditor save, back into the tables and the catalog).
 - Root scripts: `build.ps1` (builds everything and copies the binaries), `setup-server.ps1` (database/logins/start),
   `check-resources.ps1` (every referenced resource file exists), `migrate-assets.ps1`.
 - `.claude/skills`: `verify-change`, `drive-client`, `move-resources`, `translate-data`, `data-file-edits`.
@@ -68,7 +73,7 @@ session. See the `verify-change` skill. A green build proves little for data; a 
 - The define headers live in `Data/Resource/Define/` (`define*.h`, `ResData.h`; the projects add that folder to the include path, the loaders
   read the headers named in `Define/DefineList.csv`). Stop all Neuz/server processes before scripted edits of them (they hold them open).
 - Formatting: `.clang-format` is plain LLVM (only `SortIncludes: Never` and `LineEnding: DeriveCRLF` differ). New and rewritten code follows it
-  (`clang-format.exe` is in `C:\Program Files\Microsoft Visual Studio8\Community\VC\Tools\Llvmdin`); do not mass-reformat old code (tabs, Allman).
+  (`clang-format.exe`: `C:\Program Files\Microsoft Visual Studio\18\Community\VC\Tools\Llvm\x64\bin`); do not mass-reformat old code (tabs, Allman).
 - Say plainly when a mistake of mine caused a problem, fix it, and note the lesson in the plan.
 
 ## Working style
