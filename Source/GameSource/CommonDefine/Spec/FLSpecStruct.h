@@ -276,7 +276,7 @@ typedef	struct	_T_TELEPORTMAP_POINT
 
 	T_WORLD_POSITION	tPosition;		// Position
 
-	TCHAR				szName[32+1];	// Name (description) // Caution: MAX_TELEPORT_MAP_USER_POINT_NAME
+	TCHAR				szName[64+1];	// Name (description); fixed points use catalog texts (English up to 36 characters), user points MAX_TELEPORT_MAP_USER_POINT_NAME
 
 } T_TELEPORTMAP_POINT, * PT_TELEPORTMAP_POINT;
 
