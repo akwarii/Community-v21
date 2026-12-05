@@ -6,7 +6,7 @@ description: Start the servers and the Neuz client, log in, reach the world and 
 # Drive the client
 
 Prerequisites: a successful `build.ps1` (binaries copied), the SQL Server database set up (`setup-server.ps1`), the git-ignored asset folders in
-`Data\Resource`. Test account `test` / `test`, character `Tester`. The client needs `Data\Resource` as working directory.
+`Data\Resource\Assets`. Test account `test` / `test`, character `Tester`. The client needs `Data\Resource` as working directory.
 
 1. `scripts\dev\client-run.ps1 -Out <prefix>` stops old processes, starts the 7 servers (about 80 s), starts `Client\Neuz.exe` and logs in
    with the keyboard only: type the password (the account is prefilled from `neuz.ini`, the password field has the focus), Enter, wait 2 s,
@@ -18,6 +18,7 @@ Prerequisites: a successful `build.ps1` (binaries copied), the SQL Server databa
 2. In the world: `scripts\dev\client-act.ps1 -Steps 'c:850,640;w:3000' -Out x.png` clicks the NPC next to the spawn (Public Official of Flarine).
    Steps: `c:X,Y` click, `t:text` type, `k:HEX` key, `w:MS` wait. A screenshot is taken after `-After` seconds (default 4).
    Click coordinates assume the 1600x1200 window of this machine (`Data\Resource\neuz.ini`); without `neuz.ini` the client starts at 1024x768.
+   `neuz.ini` and `regInfo.dat` are git-ignored runtime state: a fresh checkout or worktree has none (the login then stops at the empty account field), copy both from a checkout that has them.
 3. Read `Client\Log\Neuz_*.log` (newest) for errors; compare with the previous session using `scripts\dev\compare-errors.ps1 ... -ClientLog`.
 4. Finish with `Get-Process Neuz,'?. *' -EA 0 | Stop-Process -Force`.
 

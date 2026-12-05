@@ -5,7 +5,7 @@ description: Build, smoke-test the 7 servers, compare error sets and (when the c
 
 # Verify a change
 
-Run from the repo root. Stop old processes first: `Get-Process Neuz,'?. *' -EA 0 | Stop-Process -Force` (they lock `Data\Resource\Define\*.h`).
+Run from the repo root. Servers and the client are shared machine state (ports, SQL databases, locked files): when another session may be running them, agree first; sessions have used a lock file `Output/smoke/servers.lock` in the main checkout. Stop old processes first: `Get-Process Neuz,'?. *' -EA 0 | Stop-Process -Force` (they lock `Data\Resource\Define\*.h`).
 
 1. **Build** (about 3-5 min, run in the background or with a long timeout):
    `powershell -ExecutionPolicy Bypass -File build.ps1 *> $env:TEMP\build.txt; Get-Content $env:TEMP\build.txt -Tail 2`
@@ -13,14 +13,15 @@ Run from the repo root. Stop old processes first: `Get-Process Neuz,'?. *' -EA 0
    Look for ` error ` lines (`Select-String -Path ... -Pattern ' error '`).
 2. **Static data checks** when data files or their references changed: `powershell -File check-resources.ps1` (exit 1 = something missing);
    `py -3 -I scripts/data/text-check.py` (catalog format), `py -3 -I scripts/data/ids-check.py` (undefined `IDS_`), `py -3 -I scripts/data/ids-check.py --world` (world region tables),
-   `py -3 -I scripts/data/xref-check.py` (every `II_ MI_ QUEST_ IDS_ TID_ WI_ JOB_` id and NPC key a CSV/TOML/Lua file names exists; known gaps in
+   `py -3 -I scripts/data/xref-check.py` (every `II_ MI_ QUEST_ IDS_ TID_ WI_ JOB_` id and NPC key a CSV/TOML file names exists; known gaps in
    `scripts/data/xref-known.txt`, `--all` ignores them), `py -3 -I scripts/data/define-check.py` (no macro defined twice, no shared number in an id family), `py -3 -I scripts/data/convention-check.py` (snake_case headers, probability columns name their scale, no `=` cells, no BOM).
-   `check-resources.ps1 -Assets` also lists the files of the asset (download) folders the code names but that are missing.
+   `check-resources.ps1 -Assets` also lists the files of the asset (download) folders the code names but that are missing (not the icons named by `Item/Spec_Item.csv`).
+   The checks need no server: run them from a worktree too (the asset checks need the downloads, which a worktree lacks).
 3. **Smoke test** (about 100 s): `scripts\dev\smoke-servers.ps1 -Out <dir>` starts the 7 servers in order, collects error lines of the new logs
    in `Data\Program\Log`, stops them. Keep the output of the last good run (name dirs after the step).
 4. **Compare**: `scripts\dev\compare-errors.ps1 <old>\errors.txt <new>\errors.txt`. Empty output = same error SET. Known noise that
    is fine: Gigaka model errors (present only while the game clock is between 18:00 and 06:00: the NPC of
-   `Event/RecurringSpawns.toml`, so a run without them is not a fix), duplicate `TID_MMI_*` defines, `CooperativeContributions` load failure, time-of-day alarms.
+   `Event/RecurringSpawns.toml`, so a run without them is not a fix), `CooperativeContributions` load failure, time-of-day alarms.
    Any new message needs an explanation before committing.
 5. **Client session** when the client shows the result (UI text, models, shaders, quests, dialogs): see the `drive-client` skill.
    Compare the client log the same way: `compare-errors.ps1 Client\Log\Neuz_A.log Client\Log\Neuz_B.log -ClientLog`.
