@@ -21,6 +21,7 @@ Only high and medium level changes are listed while the cleanup is in progress; 
 ### Content
 - Fixed: gold drop penalty by level, card combination, event notice times, guild house quest type, 1:1 guild combat win message. Its durations are still unset (0): set them before use.
 - Background music plays again and skips a missing file; the guide character is called Pang everywhere.
+- Fixed: the long English teleport destination names (e.g. Catacombs of Anguish) were cut at 32 characters; the teleport map packets grew by 32 bytes per point, so rebuild servers and client together.
 
 ### Build & tooling
 - **Breaking:** downloaded asset folders live in `Data/Resource/Assets/`; run `migrate-assets.ps1` once on an existing download.
