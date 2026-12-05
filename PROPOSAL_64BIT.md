@@ -1,6 +1,6 @@
 # Proposal: building the servers and the client as 64-bit (x64)
 
-Status (2026-12-05): the dependency groundwork is merged, the port itself has not started (no step 0-2 or 4-6 work: the game projects have no x64 configuration).
+Status (2026-12-05): the dependency groundwork is merged, the port itself has not started (no step 0-2 or 4-6 work: the servers, Neuz and WorldDialog have no x64 configuration; only the Launcher has one).
 The text below is the plan of 2026-11-15; its figures come from a grep survey of `Source/GameSource` and `Source/LibrarySource`
 (650 `.cpp`, ~590k lines with headers), not from a 64-bit compile: step 0 replaces them with real compiler counts.
 
