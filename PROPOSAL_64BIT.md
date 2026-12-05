@@ -1,7 +1,18 @@
 # Proposal: building the servers and the client as 64-bit (x64)
 
-Status: DRAFT (2026-11-15), nothing changed yet. Figures come from a grep survey of `Source/GameSource` and `Source/LibrarySource`
-(650 `.cpp`, ~590k lines with headers), not from a 64-bit compile: step 0 below replaces them with real compiler counts.
+Status (2026-12-05): the dependency groundwork is merged, the port itself has not started (no step 0-2 or 4-6 work: the game projects have no x64 configuration).
+The text below is the plan of 2026-11-15; its figures come from a grep survey of `Source/GameSource` and `Source/LibrarySource`
+(650 `.cpp`, ~590k lines with headers), not from a 64-bit compile: step 0 replaces them with real compiler counts.
+
+Merged into main since the draft (the ThirdParty/LibrarySource cleanup, section 2.1 and step 3 say which blockers it took):
+Lua removed entirely, D3DX as a package (`ThirdParty/d3dx9`, x86 + x64), miniaudio instead of Miles/FMOD, the new launcher (`Source/GameSource/Launcher`),
+locks on `std::recursive_mutex` (`LibrarySource/thread`), logging on spdlog, crypto on CNG (`LibrarySource/crypto/FLCng.h`),
+and the dead `LibrarySource` code removed (`memory/`, unused `common/` helpers, the Windows 9x socket path, the log window).
+Also new, Win32 only: an opt-in AddressSanitizer build (`build.ps1 -Asan`, `CLAUDE.md`), which helps step 2.
+
+Still open: step 0 (measure; `Source/GenCompileCommands.py` still targets i686), step 1 (`/LARGEADDRESSAWARE`: only `WorldServer80.vcxproj` has it, not `Neuz80.vcxproj`),
+step 2 (fixed-width wire format; `_USE_32BIT_TIME_T` is still in 9 game projects), step 3 (only the Bugslayer crash handler: `Neuz80.vcxproj` still links `neuzd.lib`, `build.ps1` still copies `NeuzD.dll` and the x86 D3DX DLLs),
+steps 4-6 (x64 platform, servers and client on x64, dropping Win32).
 
 ## 1. Why, and the cheaper alternative
 
