@@ -1224,11 +1224,11 @@ BOOL CLandscape::LoadLandscape( LPCTSTR lpszFileName, int xx, int yy )
 	{
 		file.Read( m_aLandAttr, sizeof( BYTE ), NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE );
 		if( m_dwVersion == 2 )
-			ZeroMemory( m_aLandAttr, sizeof( NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE ) );
+			ZeroMemory( m_aLandAttr, sizeof( m_aLandAttr ) );
 	}
 	else
 	{
-		ZeroMemory( m_aLandAttr, sizeof( NUM_PATCHES_PER_SIDE * NUM_PATCHES_PER_SIDE ) );
+		ZeroMemory( m_aLandAttr, sizeof( m_aLandAttr ) );
 	}
 	BYTE nLayer;
 	file.Read( &nLayer, sizeof(BYTE) , 1 );

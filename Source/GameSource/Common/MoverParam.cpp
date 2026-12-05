@@ -2773,7 +2773,10 @@ int CMover::GetResistSpell( int nDestParam )
 {
 	MoverProp *pProp = GetProp();
 	if( pProp == NULL )
-		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read property %d" ), GetName() );
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "Failed to read property %s" ), GetName() );
+		return 0;
+	}
 
 	int		nResist = 0;
 

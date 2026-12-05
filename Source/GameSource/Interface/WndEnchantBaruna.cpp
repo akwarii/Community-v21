@@ -1363,7 +1363,10 @@ BOOL CWndProduceSeed::SendPacket( )
 
 	PT_ITEM_SPEC pProp = m_pItem[N_CID]->GetProp();
 	if( !pProp )
+	{
 		FLERROR_LOG( PROGRAM_NAME, _T( "CWndProduceSeed::SendPacket" ) );
+		return FALSE;
+	}
 
 	//If the item level is greater than 1, request an upgrade to the next tier
 	if( pProp->dwItemLV > 1 )

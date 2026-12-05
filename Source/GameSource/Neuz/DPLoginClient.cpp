@@ -465,7 +465,10 @@ void CDPLoginClient::OnPlayerList( CAr & ar )
 			ar >> dwItemId;
 			pItemProp	= g_xSpecManager->GetSpecItem( dwItemId );
 			if( pItemProp == NULL)
+			{
 				FLERROR_LOG( PROGRAM_NAME, _T( "%d item has no property" ), dwItemId );
+				continue;
+			}
 
 			nParts = (int)pItemProp->dwParts;
 			// If it is time to equip the right-hand weapon but something is already equipped in the right hand

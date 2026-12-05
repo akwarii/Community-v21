@@ -27032,7 +27032,10 @@ void CWndSkill_16::OnDraw(C2DRender* p2DRender)
 
 		SkillProp* pSkillProp = prj.GetSkillProp( dwSkill );
 		if( !pSkillProp )
+		{
 			FLERROR_LOG( PROGRAM_NAME, _T( "pSkillProp is NULL, dwSkill %d" ), dwSkill );
+			continue;
+		}
 
 		//Output the background of the selected skill
 		BOOL bDrawSelectedIcon = FALSE;

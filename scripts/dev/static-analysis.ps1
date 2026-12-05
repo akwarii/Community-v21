@@ -23,6 +23,10 @@
 .PARAMETER Checks
     clang-tidy -checks value. Default: bug finding only (clang-analyzer-*, a bugprone-* subset without the style noise).
 
+.PARAMETER ExtraArgs
+    Compiler arguments added to every translation unit (default: -Wno-everything, so only the checks count). For a survey of compiler warnings:
+    -Checks '-*,bugprone-lambda-function-name,clang-diagnostic-*' -ExtraArgs '-Wformat','-Wparentheses','-Wdangling-else'  (clang-tidy needs one real check enabled).
+
 .PARAMETER Jobs
     Parallel clang-tidy processes (default 4; the machine is shared with builds and servers).
 
@@ -40,6 +44,7 @@ param(
     [string]$Filter = '',
     [string]$Checks = '-*,clang-analyzer-*,-clang-analyzer-optin.performance.Padding,-clang-analyzer-security.insecureAPI.*,bugprone-*,-bugprone-easily-swappable-parameters,-bugprone-derived-method-shadowing-base-method,-bugprone-reserved-identifier,-bugprone-macro-parentheses,-bugprone-narrowing-conversions,-bugprone-implicit-widening-of-multiplication-result,-bugprone-branch-clone,-bugprone-multi-level-implicit-pointer-conversion,-bugprone-switch-missing-default-case,-bugprone-empty-catch,-bugprone-unchecked-optional-access',
     [int]$Jobs = 4,
+    [string[]]$ExtraArgs = @('-Wno-everything'),
     [switch]$UpdateBaseline
 )
 
@@ -110,7 +115,7 @@ foreach ($c in $chunks) {
     $n++
     $list = Join-Path $Out ("chunk{0:D3}.files" -f $n)
     $c | Set-Content $list -Encoding ASCII
-    $tidyArgs = @('-p', "`"$root`"", "`"-checks=$Checks`"", '--quiet', '"--header-filter=.*[\\/](GameSource|LibrarySource)[\\/].*"', '--extra-arg=-Wno-everything') + ($c | ForEach-Object { "`"$_`"" })
+    $tidyArgs = @('-p', "`"$root`"", "`"-checks=$Checks`"", '--quiet', '"--header-filter=.*[\\/](GameSource|LibrarySource)[\\/].*"', ($ExtraArgs | ForEach-Object { "--extra-arg=$_" })) + ($c | ForEach-Object { "`"$_`"" })
     $running += Start-Process -FilePath $tidy -ArgumentList $tidyArgs -WorkingDirectory $root -NoNewWindow -PassThru `
         -RedirectStandardOutput (Join-Path $Out ("chunk{0:D3}.out" -f $n)) -RedirectStandardError (Join-Path $Out ("chunk{0:D3}.err" -f $n))
 }
