@@ -1872,7 +1872,7 @@ HRESULT CNeuzApp::InitDeviceObjects()
 	if( m_d3dCaps.TextureCaps & D3DPTEXTURECAPS_SQUAREONLY )	// Cards or drivers that only support square textures will fail.
 	{
 		MessageBox( GetSafeHwnd(), m_strArray.GetAt(12), m_strArray.GetAt(11), MB_OK );
-		FLERROR_LOG( PROGRAM_NAME, m_strArray.GetAt(12) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), (LPCTSTR)m_strArray.GetAt(12) );
 		int *p = NULL;
 		*p = 1;
 	}

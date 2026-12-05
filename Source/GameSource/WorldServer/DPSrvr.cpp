@@ -2314,7 +2314,7 @@ void CDPSrvr::OnPlayerBehavior( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE 
 
 	if( pUser->GetIndex() == 0 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_PLAYERBEHAVIOR" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_PLAYERBEHAVIOR: object index 0, playerId=%u" ), pUser->m_idPlayer );
 		return;
 	}
 
@@ -4195,7 +4195,7 @@ void CDPSrvr::OnMeleeAttack2( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*
 	{
 		if( pUser->GetIndex() == 0 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_MELEE_ATTACK2" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_MELEE_ATTACK2: object index 0, playerId=%u" ), pUser->m_idPlayer );
 			return;
 		}
 
@@ -4463,7 +4463,7 @@ void CDPSrvr::OnPlayerDestPos( CAr & ar, FLWSUser* pUser )
 		pIAObj	= (CShip*)prj.GetCtrl( objidIAObj );
 		if( IsValidObj( pIAObj ) == FALSE )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "CShip object not found" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "CShip object not found, objid=%u" ), objidIAObj );
 			return;
 		}
 	}
@@ -4807,7 +4807,7 @@ void CDPSrvr::OnMotion( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYTE /*lpBuf*
 
 		if( pUser->GetIndex() == 0 )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_MOTION" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "PACKETTYPE_MOTION: object index 0, playerId=%u" ), pUser->m_idPlayer );
 			return;
 		}
 

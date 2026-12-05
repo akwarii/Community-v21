@@ -5741,7 +5741,7 @@ void CDbManager::SetPlayerName( CQuery* pQueryChar, CQuery* pQueryLog, LPDB_OVER
 		FLSPrintf( szQuery, _countof( szQuery ), "uspChangeNameLog @pserverindex = '%02d', @pidPlayer = '%07d', @pOldName='%s', @pNewName='%s'",
 			g_appInfo.dwSys, idPlayer, szOldName, szCurrName );
 #ifdef _DEBUG
-		FLTRACE_LOG( PROGRAM_NAME, szQuery );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 #endif	// _DEBUG
 		if( pQueryLog->Exec( szQuery ) == FALSE )
 			FLERROR_LOG( PROGRAM_NAME, _T( "query failed: %s" ), szQuery );
@@ -7119,7 +7119,7 @@ void CDbManager::DeleteRemoveGuildBankTbl( CQuery* pQueryChar, LPDB_OVERLAPPED_P
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 	FLSPrintf( szQuery, _countof( szQuery ), "uspRemoveItemFromGuildBank @pserverindex = '%02d', @pNum = %d, @pDeleteCnt=%d", g_appInfo.dwSys, nNo, dwRemoved );
 
-	FLTRACE_LOG( PROGRAM_NAME, szQuery );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 
 	if( FALSE == pQueryChar->Exec( szQuery ) )
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
@@ -7146,7 +7146,7 @@ void CDbManager::call_uspLoggingQuest( CQuery* pQuery, LPDB_OVERLAPPED_PLUS pov 
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 	FLSPrintf( szQuery, _countof( szQuery ), "uspLoggingQuest @pserverindex='%02d', @pidPlayer='%07d', @pQuestIndex=%d, @pState=%d, @pComment='%s'", g_appInfo.dwSys, idPlayer, nQuest, nState, pszComment );
 
-	FLTRACE_LOG( PROGRAM_NAME, szQuery );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 
 	if( FALSE == pQuery->Exec( szQuery ) )
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
@@ -7174,7 +7174,7 @@ void CDbManager::call_uspXXXMultiServer( CQuery* pQuery, LPDB_OVERLAPPED_PLUS po
 			FLSPrintf( szQuery, _countof( szQuery ), "uspChangeMultiServer @pserverindex='%02d', @pidPlayer='%07d', @pMultiServer=%d", g_appInfo.dwSys, idPlayer, 0 );
 	}
 
-	FLTRACE_LOG( PROGRAM_NAME, szQuery );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );
 
 	if( FALSE == pQuery->Exec( szQuery ) )
 		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szQuery );

@@ -186,7 +186,7 @@ BOOL CUserMng::RemoveUser( DPID dpid )
 				g_dpDBClient.SendLeave( pUser->m_pKey, pUser->m_idPlayer, timeGetTime() - pUser->m_dwTime );
 			}
 			else
-				FLERROR_LOG( PROGRAM_NAME, _T( "*pUser->m_pKey is '\\0'" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "the account key of the user is empty, playerId=%u" ), pUser->m_idPlayer );
 
 			if( pUser->m_idPlayer > 0 )
 				g_dpCoreClient.SendLeave( pUser->m_idPlayer );
@@ -201,7 +201,7 @@ BOOL CUserMng::RemoveUser( DPID dpid )
 		m_uCount--;
 		return TRUE;
 	}
-	FLERROR_LOG( PROGRAM_NAME, _T( "dpid not found" ) );
+	FLERROR_LOG( PROGRAM_NAME, _T( "dpid not found: %u" ), dpid );
 	return FALSE;
 }
 

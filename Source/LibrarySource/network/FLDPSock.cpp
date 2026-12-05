@@ -385,7 +385,11 @@ unsigned int	__stdcall IoWorkerThread( LPVOID lpvThreadParameter )
 				case WSAENOTSOCK:	//10038
 				default:
 					{
-						FLERROR_LOG( GetNetworkLogName(), _T( "OnError() Socket: %d, Error: %d, fOk: %d, dwBytes: %d" ), pClientSock->GetHandle(), err, fOk, dwBytes );
+						// the peer closing or resetting the connection is a normal end of a session, not an error
+						if( err == ERROR_NETNAME_DELETED || err == ERROR_OPERATION_ABORTED )
+							FLINFO_LOG( GetNetworkLogName(), _T( "connection closed by the peer, Socket: %d, Error: %d, fOk: %d, dwBytes: %d" ), pClientSock->GetHandle(), err, fOk, dwBytes );
+						else
+							FLERROR_LOG( GetNetworkLogName(), _T( "OnError() Socket: %d, Error: %d, fOk: %d, dwBytes: %d" ), pClientSock->GetHandle(), err, fOk, dwBytes );
 
 						pClientSock->m_AccessLock.Enter();
 						pClientSock->m_bDoNotWrite	= TRUE;

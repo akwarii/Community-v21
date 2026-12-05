@@ -56,7 +56,7 @@ BOOL CScriptDialog::InterpretScript( CScript& smc )
 			{
 				CString string;
 				string.Format( "%s(%d) : CScriptDialog::InterpretScript found a Key(%s) that is not a string.", smc.m_strFileName, smc.GetLineNum(), smc.token );
-				FLERROR_LOG( PROGRAM_NAME, string );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), (LPCTSTR)string );
 			}
 			_tcscpy( szSubKey, smc.token );
 			pProg = smc.m_pProg;

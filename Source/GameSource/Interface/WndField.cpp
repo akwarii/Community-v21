@@ -27098,7 +27098,7 @@ void CWndSkill_16::OnDraw(C2DRender* p2DRender)
 		{
 			CString str;
 			str.Format( "Skill user job %d\nSkill index value of %d found: level %d, CurSelect %d", g_pPlayer->GetJob(), m_pFocusItem->dwSkill, m_pFocusItem->dwLevel, g_nSkillCurSelect );
-			FLERROR_LOG( PROGRAM_NAME, str );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), (LPCTSTR)str );
 		}
 
 		//Slot that shows the selected skill

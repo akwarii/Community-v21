@@ -109,7 +109,7 @@ void CDPCoreClient::OnPreJoin( CAr & ar )
 		}
 		else
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Different dwAuthKey" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Different dwAuthKey, account=%s" ), lpszAccount );
 			g_dpLoginSrvr.DestroyPlayer( pUser->m_dpid );
 		}
 	}

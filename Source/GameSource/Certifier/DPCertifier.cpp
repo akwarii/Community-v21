@@ -226,7 +226,7 @@ void CDPCertifier::OnCertify( CAr & ar, DPID dpid, LPBYTE /*lpBuf*/, u_long /*uB
 	if( pszAccount[0] == '\0' )
 	{
 		DestroyPlayer( dpid );
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ ACCOUNT IS NULL ]" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ ACCOUNT IS NULL, dpid=%u ]" ), dpid );
 		return;
 	}
 	/************************************************************************/

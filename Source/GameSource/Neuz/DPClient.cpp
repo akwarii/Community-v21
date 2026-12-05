@@ -10128,7 +10128,7 @@ CHAR	lpszPlayer[MAX_PLAYER], lpString[260];
 		str.Format( "[%s] %s", lpszPlayer, lpString );
 		g_WndMng.PutString( str, NULL, dwColor, CHATSTY_SHOUT );
 		if( g_pPlayer && g_pPlayer->m_dwAuthorization >= AUTH_GAMEMASTER )
-			FLINFO_LOG( LOG_CHAT, (LPCSTR)str );
+			FLINFO_LOG( LOG_CHAT, _T( "%s" ), (LPCSTR)str );
 
 		if( IsValidObj( pMover ) )
 		{

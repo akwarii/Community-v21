@@ -49,7 +49,7 @@ void CCoupleHelper::OnProposeResult( CAr & ar )
 	char szText[200]	= { 0,};
 	FLSPrintf( szText, _countof( szText ), prj.GetText( TID_GAME_RECEIVEPROPOSAL ), szProposer );
 	CPlayerDataCenter::GetInstance()->GetPlayerString( idProposer );
-	FLTRACE_LOG( PROGRAM_NAME, szText );
+	FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), szText );
 
 	// Show the proposal-received message window
 	if(g_WndMng.m_pWndCoupleMessage)

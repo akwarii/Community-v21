@@ -133,7 +133,7 @@ BOOL LoadTextureSet( TextureSet* pSet )
 			CString tmp;
 			tmp.Format( "LoadTextureSet: pSet->_pTexture is NULL, filename : %s", pSet->_strFileName.c_str() );
 			//	100805	CSTRING GETBUFFER
-			FLERROR_LOG( PROGRAM_NAME, tmp.GetString() );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), tmp.GetString() );
 			return FALSE;
 		}
 	}

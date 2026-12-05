@@ -105,12 +105,12 @@ void CDPLoginSrvr::OnPreJoin( CAr & ar )
 			if( *pPlayer->lpszAccount != '\0' )
 				SendQueryRemovePlayer( pPlayer->lpszAccount );
 			else
-				FLERROR_LOG( PROGRAM_NAME, _T( "lpszAccount == '\0'" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "the account of the player is empty, playerId=%u" ), idPlayer );
 
 			g_PlayerMng.RemovePlayer( pPlayer );
 		}
 		else
-			FLERROR_LOG( PROGRAM_NAME, _T( "Player not found" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Player not found, playerId=%u" ), idPlayer );
 	}
 
 	BEFORESEND( ar1, PACKETTYPE_PRE_JOIN );	// result
