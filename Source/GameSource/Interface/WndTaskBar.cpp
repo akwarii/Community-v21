@@ -1906,7 +1906,7 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 			}
 			if( pShortcut->m_dwShortcut == SHORTCUT_SKILL )
 			{
-				SkillProp* pProp;
+				SkillProp* pProp = NULL;
 				if( pShortcut->m_dwType == 2 )
 					pProp =  prj.GetPartySkill( pShortcut->m_dwId );
 				else
@@ -1916,7 +1916,7 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					if( pSkill )
 						pProp = prj.GetSkillProp( pSkill->dwSkill );
 				}
-				if( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL )
+				if( pProp == NULL || ( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL ) )
 				{
 					SetForbid( TRUE );
 					return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
@@ -1974,7 +1974,7 @@ BOOL CWndTaskBar::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 					if( pSkill )
 						pProp = prj.GetSkillProp( pSkill->dwSkill );
 				}
-				if( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL )
+				if( pProp == NULL || ( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL ) )
 				{
 					SetForbid( TRUE );
 					return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
@@ -4514,7 +4514,7 @@ BOOL CWndTaskBar_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		}
 		else if( pShortcut->m_dwShortcut == SHORTCUT_SKILL )
 		{
-			SkillProp* pProp;
+			SkillProp* pProp = NULL;
 			if( pShortcut->m_dwType == 2 )
 				pProp =  prj.GetPartySkill( pShortcut->m_dwId );
 			else
@@ -4524,7 +4524,7 @@ BOOL CWndTaskBar_HUD::OnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				if( pSkill )
 					pProp = prj.GetSkillProp( pSkill->dwSkill );
 			}
-			if( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL )
+			if( pProp == NULL || ( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL ) )
 			{
 				SetForbid( TRUE );
 				return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
@@ -5545,7 +5545,7 @@ BOOL CWndTaskBar_HUD_EX1::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		}
 		else if( pShortcut->m_dwShortcut == SHORTCUT_SKILL )
 		{
-			SkillProp* pProp;
+			SkillProp* pProp = NULL;
 			if( pShortcut->m_dwType == 2 )
 				pProp =  prj.GetPartySkill( pShortcut->m_dwId );
 			else
@@ -5555,7 +5555,7 @@ BOOL CWndTaskBar_HUD_EX1::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				if( pSkill )
 					pProp = prj.GetSkillProp( pSkill->dwSkill );
 			}
-			if( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL )
+			if( pProp == NULL || ( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL ) )
 			{
 				SetForbid( TRUE );
 				return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
@@ -6148,7 +6148,7 @@ BOOL CWndTaskBar_HUD_EX2::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		}
 		else if( pShortcut->m_dwShortcut == SHORTCUT_SKILL )
 		{
-			SkillProp* pProp;
+			SkillProp* pProp = NULL;
 			if( pShortcut->m_dwType == 2 )
 				pProp =  prj.GetPartySkill( pShortcut->m_dwId );
 			else
@@ -6158,7 +6158,7 @@ BOOL CWndTaskBar_HUD_EX2::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				if( pSkill )
 					pProp = prj.GetSkillProp( pSkill->dwSkill );
 			}
-			if( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL )
+			if( pProp == NULL || ( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL ) )
 			{
 				SetForbid( TRUE );
 				return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
@@ -6677,7 +6677,7 @@ BOOL CWndTaskBar_HUD_EX3::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 		}
 		else if( pShortcut->m_dwShortcut == SHORTCUT_SKILL )
 		{
-			SkillProp* pProp;
+			SkillProp* pProp = NULL;
 			if( pShortcut->m_dwType == 2 )
 				pProp =  prj.GetPartySkill( pShortcut->m_dwId );
 			else
@@ -6687,7 +6687,7 @@ BOOL CWndTaskBar_HUD_EX3::SubOnDropIcon( LPSHORTCUT pShortcut, CPoint point )
 				if( pSkill )
 					pProp = prj.GetSkillProp( pSkill->dwSkill );
 			}
-			if( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL )
+			if( pProp == NULL || ( pProp->dwComboStyle != CT_STEP && pProp->dwComboStyle != CT_GENERAL ) )
 			{
 				SetForbid( TRUE );
 				return FALSE;	// A skill that is not a Step technique cannot be registered in the quick slot.
