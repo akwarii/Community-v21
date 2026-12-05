@@ -5,7 +5,7 @@ description: Build, smoke-test the 7 servers, compare error sets and (when the c
 
 # Verify a change
 
-Run from the repo root. Servers and the client are shared machine state (ports, SQL databases, locked files): when another session may be running them, agree first; sessions have used a lock file `Output/smoke/servers.lock` in the main checkout. Stop old processes first: `Get-Process Neuz,'?. *' -EA 0 | Stop-Process -Force` (they lock `Data\Resource\Define\*.h`).
+Run from the repo root. Servers and the client are shared machine state (ports, SQL databases, locked files): other sessions may hold them: the lock is `Output/smoke/servers.lock` of the main checkout (`scripts/dev/server-lock.ps1`, see CLAUDE.md); `smoke-servers.ps1` and `client-run.ps1` do not take it, so run them only while nobody holds it. Stop old processes first: `Get-Process Neuz,'?. *' -EA 0 | Stop-Process -Force` (they lock `Data\Resource\Define\*.h`).
 
 1. **Build** (about 3-5 min, run in the background or with a long timeout):
    `powershell -ExecutionPolicy Bypass -File build.ps1 *> $env:TEMP\build.txt; Get-Content $env:TEMP\build.txt -Tail 2`
