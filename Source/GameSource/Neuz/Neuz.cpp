@@ -1171,7 +1171,7 @@ BOOL CALLBACK NPGameMonCallback( DWORD dwMsg, DWORD dwArg )
 	if( lpszMsg )
 	{
 #ifdef __BUILD_FOR_MSGBOX
-		FLERROR_LOG( PROGRAM_NAME, _T( lpszMsg ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), lpszMsg );
 #else // __BUILD_FOR_MSGBOX
 		MessageBox( g_Neuz.GetSafeHwnd(), lpszMsg, "nProtect GameGuard", MB_OK );
 #endif	// __BUILD_FOR_MSGBOX
