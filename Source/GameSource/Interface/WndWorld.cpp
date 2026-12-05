@@ -2403,7 +2403,7 @@ void CWndWorld::RenderArrow()
 void CWndWorld::RenderArrow_Text( LPDIRECT3DDEVICE9 pd3dDevice, const D3DXVECTOR3& vDest, const D3DXMATRIX& matWorld  )
 {
 	// Project world coordinates to screen coordinates.
-	D3DXVECTOR3 vOut, vPos, vPosHeight;
+	D3DXVECTOR3 vOut( 0.0f, 0.0f, 0.0f ), vPos, vPosHeight;
 	D3DVIEWPORT9 vp;
 	const BOUND_BOX* pBB = m_meshArrow.GetBBVector();
 
