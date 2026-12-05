@@ -1932,7 +1932,7 @@ void CGuildHouseMng::ReturnPenyaTenderGuild( DWORD dwGHType, CQuery* pQuery )
 	PT_TENDER_DATA ptTenderData = GetTenderData( dwGHType );
 	if( ptTenderData == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "ptTenderData is NULL" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "ptTenderData is NULL, GHType=%u" ), dwGHType );
 		return;
 	}
 
@@ -1972,7 +1972,7 @@ void CGuildHouseMng::ReturnPenyaTenderGuild( DWORD dwGHType, CQuery* pQuery )
 					}
 					else
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "Tender Success Guild ID is zero" ) );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Tender Success Guild ID is zero, Player=%u" ), it2->dwPlayerId );
 					}
 				}
 				else if( it2->chState == 'L' )
@@ -2011,7 +2011,7 @@ void CGuildHouseMng::ReturnPenyaTenderGuild( DWORD dwGHType, CQuery* pQuery )
 					}
 					else
 					{
-						FLERROR_LOG( PROGRAM_NAME, _T( "Tender Failed Guild ID is zero" ) );
+						FLERROR_LOG( PROGRAM_NAME, _T( "Tender Failed Guild ID is zero, Player=%u" ), it2->dwPlayerId );
 					}
 				}
 				else
@@ -2474,7 +2474,7 @@ void CGuildHouseMng::ReqTenderGuildHouseInfo( FLWSUser* pUser, DWORD dwGHIndex )
 			}
 			else
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Invalid Tender Data" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Invalid Tender Data, GHType=%u, GHIndex=%u" ), ptGHData->dwGHType, dwGHIndex );
 			}
 		}
 		else

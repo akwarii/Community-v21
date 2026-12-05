@@ -3256,7 +3256,7 @@ void CMover::UpdateItem( DWORD dwId, CHAR cParam, DWORD dwValue, DWORD dwTime )
 	FLItemBase* pItemBase = GetItemId( dwId );
 	if( pItemBase == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ pItemBase is NULL ]" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ pItemBase is NULL, itemObjId=%u ]" ), dwId );
 		return;
 	}
 

@@ -859,7 +859,7 @@ void CGuild::SetQuest( int nQuestId, int nState )
 	{
 		if( m_nQuestSize >= MAX_GUILD_QUEST - 1 )	// m_nQuestSize is a BYTE: it cannot count to 256
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "OVER MAX_GUILD_QUEST" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "OVER MAX_GUILD_QUEST, guild=%u, quest=%d" ), m_idGuild, nQuestId );
 			return;
 		}
 		for( int i = 0; i < m_nQuestSize; i++ )

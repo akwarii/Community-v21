@@ -5684,7 +5684,7 @@ int	CMover::SubPK( CMover *pAttacker, int nReflect )
 		//sun: 13, Master
 #ifndef __MAINSERVER
 		if(!pAttacker->IsPlayer())
-			FLERROR_LOG( PROGRAM_NAME, _T( "subpk()AddHonorListAck()" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "subpk()AddHonorListAck(): attacker is not a player, objid=%u" ), pAttacker->GetId() );
 #endif // __MAINSERVER
 		((FLWSUser*)pAttacker)->SetHonorAdd(HS_PK_COUNT,HI_COUNT_CHECK);
 
@@ -6054,7 +6054,7 @@ void CMover::AddExperienceKillMember( CMover *pDead, EXPFLOAT fExpValue, MoverPr
 
 	if( adwEnemy.size() > 1024 )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "enemy size is too big" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "enemy size is too big: %d, dead=%s" ), static_cast<int>( adwEnemy.size() ), pDead->GetName() );
 	}
 
 	if( dwMaxEnemyHit == 0 )		//
@@ -7988,7 +7988,7 @@ void CMover::ProcessRecovery()
 
 						if( !pszPartyName )
 						{
-							FLERROR_LOG( PROGRAM_NAME, _T( "Error Party PVP 2" ) );
+							FLERROR_LOG( PROGRAM_NAME, _T( "Error Party PVP 2, party=%u" ), m_idDuelParty );
 						}
 						else
 						{

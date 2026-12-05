@@ -412,7 +412,7 @@ bool    FLExchange::LoadScript()
 		const bool bRet = m_mapExchange.insert( ExchangeDataMap::value_type( dwMenuID, kSetList ) ).second;
 		if( bRet == false )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATED ]" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ DUPLICATED. MMI_ID(%u) ]" ), dwMenuID );
 			return false;
 		}
 	}

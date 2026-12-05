@@ -430,7 +430,7 @@ BOOL CWorld::AddObj( CObj* pObj, BOOL bAddItToGlobalId )
 {
 	if( pObj->GetWorld() )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "obj's world is NOT NULL." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "obj's world is NOT NULL, type=%u, index=%u" ), pObj->GetType(), pObj->GetIndex() );
 		return FALSE;
 	}
 
@@ -549,7 +549,7 @@ void CWorld::DeleteObj( CObj* pObj )
 		}
 
 		if( m_nDeleteObjs >= MAX_DELETEOBJS )
-			FLERROR_LOG( PROGRAM_NAME, _T( "MAX_DELETEOBJS" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "MAX_DELETEOBJS, count=%d" ), m_nDeleteObjs );
 		m_apDeleteObjs[ m_nDeleteObjs++ ] = pObj;
 #else
 
@@ -621,7 +621,7 @@ void CWorld::RemoveObjArray( CObj* pObj )
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "m_apObject[pObj->m_dwObjAryIdx] != pObj" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "m_apObject[pObj->m_dwObjAryIdx] != pObj, type=%u, index=%u, arrayIndex=%u" ), pObj->GetType(), pObj->GetIndex(), pObj->m_dwObjAryIdx );
 	}
 	m_cbRunnableObject--;
 #else	// __WORLDSERVER
@@ -1423,7 +1423,7 @@ void CWorld::_modifylink( void )
 
 		if( pObj->GetWorld() != this )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "LINKMAP world different" ) );	// temp
+			FLERROR_LOG( PROGRAM_NAME, _T( "LINKMAP world different, type=%u, index=%u" ), pObj->GetType(), pObj->GetIndex() );	// temp
 			continue;
 		}
 
