@@ -2023,7 +2023,7 @@ void CWndEdit::OnChar_(UINT nChar)
 
 			m_dwOffset += dwSize - 1;
 			m_pParentWnd->OnChildNotify( EN_CHANGE, m_nIdWnd, (LRESULT*)this );
-			SAFE_DELETE( buf );
+			SAFE_DELETE_ARRAY( buf );
 		}
 		return;
 	}
