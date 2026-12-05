@@ -4,7 +4,7 @@
 
 .DESCRIPTION
     Writes status.txt, logs.txt and errors.txt into -Out. Compare two runs with compare-errors.ps1.
-    Takes about 100 seconds. The world server gets -WorldWait seconds (default 40) to start: late loaders (Event/spevent tables, after the core server connection) need about 90. Stop any running Neuz / server process first (they lock Data\Resource\*.h).
+    Takes about 100 seconds. The world server gets -WorldWait seconds (default 40) to start: late loaders (the scheduled event tables of Event/, after the core server connection) need about 90. Stop any running Neuz / server process first (they lock Data\Resource\Define\*.h).
     Build first with build.ps1 (it copies the binaries into Data\Program).
 #>
 param([Parameter(Mandatory)][string]$Out, [int]$WorldWait = 40, [string]$ExeDir = '')

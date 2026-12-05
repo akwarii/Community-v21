@@ -9,12 +9,27 @@ This Flyff source is the **flagship open-source release** of the **NukeZero** de
 ### 💻 Core Technologies
 This project relies on the following core technologies. We encourage contributors to familiarize themselves with these platforms.
 
-![Cplus](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=C%2B%2B&logoColor=white) ![Lua](https://img.shields.io/badge/Lua-2C2D72?style=for-the-badge&logo=lua&logoColor=white) ![MSSQL](https://img.shields.io/badge/Microsoft_SQL_Server-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)
+![Cplus](https://img.shields.io/badge/C++-00599C?style=for-the-badge&logo=C%2B%2B&logoColor=white) ![MSSQL](https://img.shields.io/badge/Microsoft_SQL_Server-CC2927?style=for-the-badge&logo=microsoft-sql-server&logoColor=white)
 
 ### ⚠️Required Development Environment
 To compile and run this source, you will need the following specific versions:
 * **Compiler:** **Visual Studio 2022 Community**
 * **Database:** **Microsoft SQL Server 2019**
+
+### 🛠️ Build and Run
+All scripts are PowerShell, run from the repository root (`powershell -ExecutionPolicy Bypass -File .\<script>`):
+1. **Assets.** The art (icons, models, music, themes, worlds) is not in the repository. Put the asset download into `Data/Resource/Assets/`
+   (an older flat download: run `migrate-assets.ps1`). The client needs the new-UI theme as `Assets/Theme/English`
+   (`scripts/dev/build-english-theme.ps1` builds it); `check-resources.ps1 -Assets` lists the asset files the code names that are missing.
+2. **Database:** `setup-server.ps1` restores the databases from `sql/*.bak`, creates the logins and ODBC data sources and the game account `test` / `test`
+   (secrets go to the git-ignored `.env`).
+3. **Build:** `build.ps1` builds the libraries, the seven servers, `WorldDialog.dll`, the client and the launcher (Win32 toolset v143) and copies the
+   binaries to `Data/Program` (servers) and `Client` (Neuz, Launcher).
+4. **Start:** `setup-server.ps1 -Start` starts the servers in order (or run `Data/Program/1. Account.exe` ... `7. World.exe` yourself), then `Client/Launcher.exe`
+   (settings in `Client/launcher.toml`) or `Client/Neuz.exe` with `Data/Resource` as the working directory.
+5. **Data and tools:** the game data is typed CSV/TOML under `Data/Resource` (layout and conventions: `CLAUDE.md`), the text catalog is `Data/Resource/Text/<language>/`.
+   The content editors are [ATools](Source/ToolSource/ATools) (`scripts/data/export-legacy.py` writes the formats they read, `import-legacy.py` brings back what they save).
+   `Source/README.md` describes the source layout, `Source/GameSource/Launcher/README.md` how to publish a client package, `CHANGELOG.md` what changed.
 
 ### 🤝 Contributions: Get Involved!
 This isn't just our project—it's yours! Community contributions will be the **backbone** of this source.
