@@ -506,7 +506,7 @@ void	CActionMover::ProcessState( CMover* pMover,  DWORD dwState, float fSpeed )
 #ifdef __WORLDSERVER
 #ifndef __MAINSERVER
 		if(!pMover->IsPlayer())
-			FLERROR_LOG( PROGRAM_NAME, _T( "processstate1()AddHonorListAck()" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "processstate1()AddHonorListAck(): mover is not a player, objid=%u" ), pMover->GetId() );
 #endif // __MAINSERVER
 		if(pMover->IsPlayer() )
 			((FLWSUser*)pMover)->SetHonorAdd(HS_JUMP,HI_COUNT_CHECK);

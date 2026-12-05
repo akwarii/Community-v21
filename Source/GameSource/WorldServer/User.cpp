@@ -8277,7 +8277,7 @@ void	FLWSUser::SelectAwakeningValue( DWORD dwItemObjID, SERIALNUMBER iSerialNumb
 
 	if( pItem->IsSetNewRandomOptionExtension() == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "This item have not new random option." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "This item have not new random option. player=%u, item=%u" ), m_idPlayer, pItem->m_dwItemId );
 
 		return;
 	}

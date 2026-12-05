@@ -3347,7 +3347,7 @@ void CDPSrvr::OnPutItemGuildBank( CAr & ar, DPID dpidCache, DPID dpidUser, LPBYT
 		{
 			if( pGuild->m_GuildBank.GetAllocedSerialNumber() == FALSE )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Guild bank item serial number is not initialized" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Guild bank item serial number is not initialized, player=%u, guild=%u" ), pUser->m_idPlayer, pGuild->m_idGuild );
 				return;
 			}
 
@@ -3647,7 +3647,7 @@ void CDPSrvr::OnGuildBankMoveItem( CAr & ar, DPID dpidCache, DPID dpidUser, LPBY
 		{
 			if( pGuild->m_GuildBank.GetAllocedSerialNumber() == FALSE )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Guild bank item serial number is not initialized" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Guild bank item serial number is not initialized, player=%u, guild=%u" ), pUser->m_idPlayer, pGuild->m_idGuild );
 				return;
 			}
 
@@ -9569,7 +9569,7 @@ BOOL CDPSrvr::IsInviteAbleGuild( FLWSUser* pUser )
 
 	if( g_pEventArenaGlobal->IsArenaChannel() )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Cannot invite to a guild in the Event Arena." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Cannot invite to a guild in the Event Arena, player=%u" ), pUser->m_idPlayer );
 		return FALSE;
 	}
 
@@ -11778,7 +11778,7 @@ void	CDPSrvr::OnItemSelectAwakeningValue( CAr & ar, DPID dpidCache, DPID dpidUse
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "pUser is invalid in OnItemSelectAwakeningValue function." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "pUser is invalid in OnItemSelectAwakeningValue function, dpid=%u" ), dpidUser );
 	}
 }
 //  mulcom  END100405  Scroll of Awakening Protection

@@ -66,7 +66,7 @@ void CCampusHelper::OnAddCampusMember( CAr & ar )
 			}
 			else
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Add Pupil failed!" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Add Pupil failed! campus=%u, master=%u, pupil=%u" ), idCampus, idMaster, idPupil );
 				SAFE_DELETE( pCMPupil );
 				return;
 			}
@@ -101,7 +101,7 @@ void CCampusHelper::OnAddCampusMember( CAr & ar )
 			}
 			else
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "Add Master & Pupil failed!" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "Add Master & Pupil failed! campus=%u, master=%u, pupil=%u" ), idCampus, idMaster, idPupil );
 				SAFE_DELETE( pCMMaster );
 				SAFE_DELETE( pCMPupil );
 				RemoveCampus( idCampus );
