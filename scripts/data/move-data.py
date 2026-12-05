@@ -7,9 +7,9 @@ A file of the text catalog is given with its Text/English/ path; its index.csv r
 
  - Without --apply it prints the references it would change (dry run).
  - A reference is the whole old path, with / or \\ (or \\\\ inside a C string) as separator, not preceded by a path
-   character: "Character/character.csv" in code is rewritten, "Text/English/Character/character.csv" is not.
+   character: "Character/Titles.csv" in code is rewritten, "Text/English/Tables/Titles.csv" is not.
    The match ignores case; the new path is written as given.
- - Searched: Source/GameSource (not the unbuilt Source/ToolSource), Data/Resource (manifests, Lua dofile, scripts),
+ - Searched: Source/GameSource (not the unbuilt Source/ToolSource), Data/Resource (manifests, tables, scripts),
    scripts/, the root *.ps1, CLAUDE.md, .claude/skills. Byte safe (latin-1 round trip): CP949 files keep their bytes.
  - Not seen: names built at run time (a folder joined with a name, a printf pattern), wildcards in resource.txt.
    Grep the stem of every moved file afterwards, then run check-resources.ps1, build, smoke.

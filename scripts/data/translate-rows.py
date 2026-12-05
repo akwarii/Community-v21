@@ -12,8 +12,8 @@ usage:
           CP949), line endings and every other line. Checks per line: no Hangul left, the same number of tabs,
           double quotes, literal \\n, %s and %d, and an unchanged leading IDS_ id.
 
-Line level translation keeps ids, tabs and quoting intact. For tables where texts are looked up by value (WorldDialog.txt
-key lines, see the translate-data skill) use a dedicated script instead.
+Line level translation keeps ids, tabs and quoting intact. For tables where texts are looked up by value (the key lines of
+Text/<language>/dialog.csv, see the translate-data skill) use a dedicated script instead.
 """
 import csv
 import glob

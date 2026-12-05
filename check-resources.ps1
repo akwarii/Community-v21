@@ -5,8 +5,9 @@
 .DESCRIPTION
     1. resource.txt (client pack manifest): every file / wildcard must match something.
     2. Project.toml and Define/DefineList.csv (paths relative to Define/): every quoted file name must exist; every table of Text\<language>\index.csv must exist.
-    3. Source\GameSource: every string literal that looks like a data file name (.txt .script .csv .strings .lua .ini)
+    3. Source\GameSource: every string literal that looks like a data file name (.txt .script .csv .strings .ini .toml ...)
        must exist, unless it is on the allow list below (runtime output, optional, per-language or built at run time).
+       The Launcher sources are skipped: they name files next to Launcher.exe (launcher.toml, news.toml, manifest.txt), not Data\Resource files.
     4. Language files: for every language of Text/Languages.toml the ChatFilter / ForbiddenNames files exist.
 
     Exits with 1 when something is missing, so it can run in CI. Run it after moving or renaming resource files.
@@ -63,7 +64,7 @@ $allow = @(
     'Window/Info/SmeltJewelBaruna.txt', 'Window/Info/SmeltJewelCostume.txt', 'Window/Info/SmeltMixCostume.txt', 'Window/Info/SmeltMixMaterial.txt',
     'Window/Info/SmeltRemoveJewelBaruna.txt', 'Window/Info/SmeltRemoveJewelCostume.txt'
 )
-$dataExt = 'txt|script|csv|strings|lua|ini|toml|inc|fx|vsh|bgm|des'
+$dataExt = 'txt|script|csv|strings|ini|toml|inc|fx|vsh|bgm|des'
 $assetExt = 'bmp|tga|dds|jpg|png|o3d|ani|chr|sfx|wav|ogg|mp3|lnd|wld|rgn|dyo'
 # folders that are downloads (git-excluded): a missing file there is an asset gap, not a broken reference
 $assetDirs = @('Assets')   # Data\Resource\Assets holds the downloaded asset folders
@@ -82,7 +83,7 @@ function Check-Literal($file, $name) {
     if ($assetDirs -contains $top -or $name -match "\.($assetExt)$") { $script:assetMissing.Add("${file}: $name"); return }
     Report $file $name
 }
-Get-ChildItem (Join-Path $Root 'Source\GameSource') -Recurse -Include *.cpp, *.h | ForEach-Object {
+Get-ChildItem (Join-Path $Root 'Source\GameSource') -Recurse -Include *.cpp, *.h | Where-Object { $_.FullName -notmatch '\\Launcher\\' } | ForEach-Object {
     $file = $_.Name
     $text = [System.IO.File]::ReadAllText($_.FullName, [System.Text.Encoding]::GetEncoding(1252))
     $text = [regex]::Replace($text, '(?m)^\s*//.*$', '')   # commented-out code
@@ -102,7 +103,7 @@ Get-ChildItem (Join-Path $Root 'Source\GameSource') -Recurse -Include *.cpp, *.h
     # elsewhere (a variable, a ternary), so only bare names of the classic table extensions are checked at the root
     foreach ($m in [regex]::Matches($text, "`"([A-Za-z0-9_\-/\\]+\.(?:$dataExt))`"")) {
         $name = $m.Groups[1].Value -replace '\\\\', '/'
-        if ($name -notmatch '/' -and $name -notmatch '\.(txt|script|csv|strings|lua|ini|toml)$') { continue }
+        if ($name -notmatch '/' -and $name -notmatch '\.(txt|script|csv|strings|ini|toml)$') { continue }
         Check-Literal $file $name
     }
 }

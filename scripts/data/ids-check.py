@@ -1,4 +1,4 @@
-"""List IDS_* names that are referenced in the data / source but defined in no .strings file.
+"""List IDS_* names that are referenced in the data / source but defined in no table of the text catalog (Text/<language>/*.csv).
 
 usage: py -3 -I scripts/data/ids-check.py [--world]
   --world  instead check the ids a world's .rgn/.wld/.dyo file refers to (Data/Resource/Assets/World/*)
@@ -17,26 +17,7 @@ repo = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
 res = os.path.join(repo, 'Data', 'Resource')
 
 
-def parse_strings(path):
-    b = open(path, 'rb').read()
-    if b[:2] == b'\xff\xfe':
-        s = b.decode('utf-16')
-    else:
-        try:
-            s = b.decode('utf-8-sig')
-        except UnicodeDecodeError:
-            s = b.decode('cp949', 'replace')
-    d = {}
-    for line in s.replace('\r', '').split('\n'):
-        m = re.match(r'(IDS_\w+)\s*(.*)$', line)      # "ID<tab>text", "ID text" (no tab) or a bare ID (empty text)
-        if m:
-            d[m.group(1)] = m.group(2)
-    return d
-
-
 defined = {}
-for f in glob.glob(res + '/**/*.strings', recursive=True):      # tables that are still *.strings (QuestDestination, MiniGame_Alphabet, ...)
-    defined.update(parse_strings(f))
 for f in glob.glob(res + '/Text/**/*.csv', recursive=True):                 # the text catalog
     if os.path.basename(f) == 'index.csv':
         continue
