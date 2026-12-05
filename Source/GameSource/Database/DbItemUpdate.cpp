@@ -61,7 +61,7 @@ void CDbManager::ChangeItemUpdate( CQuery* pQuery )
 
 	if( FALSE == pQuery->Exec( szSQL ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, szSQL );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szSQL );
 		return;
 	}
 
@@ -122,7 +122,7 @@ void CDbManager::ChangeItemUpdate( CQuery* pQuery )
 				);
 			if( FALSE == pQuery->Exec( szSQL ) )
 			{
-				FLERROR_LOG( PROGRAM_NAME, szSQL );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szSQL );
 				return;
 			}
 		}	// if
@@ -138,7 +138,7 @@ void CDbManager::ChangeSkillUpdate( CQuery* pQuery )
 
 	if( FALSE == pQuery->Exec( szSQL ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, szSQL );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szSQL );
 		return;
 	}
 
@@ -155,7 +155,7 @@ void CDbManager::ChangeSkillUpdate( CQuery* pQuery )
 				pSkillProp->dwID, szSkillName, pSkillProp->dwSkillKind2 );
 			if( FALSE == pQuery->Exec( szSQL ) )
 			{
-				FLERROR_LOG( PROGRAM_NAME, szSQL );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szSQL );
 				return;
 			}
 		}
@@ -172,7 +172,7 @@ void CDbManager::ChangeMonsterUpdate( CQuery* pQuery )
 
 	if( FALSE == pQuery->Exec( szSQL ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, szSQL );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szSQL );
 		return;
 	}
 
@@ -193,7 +193,7 @@ void CDbManager::ChangeMonsterUpdate( CQuery* pQuery )
 
 			if( FALSE == pQuery->Exec( szSQL ) )
 			{
-				FLERROR_LOG( PROGRAM_NAME, szSQL );
+				FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szSQL );
 				return ;
 			}
 		}
@@ -211,7 +211,7 @@ void CDbManager::ChangeQuestUpdate( CQuery* pQuery )
 
 	if( FALSE == pQuery->Exec( szSQL ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, szSQL );
+		FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szSQL );
 		return ;
 	}
 
@@ -224,7 +224,7 @@ void CDbManager::ChangeQuestUpdate( CQuery* pQuery )
 
 		if( FALSE == pQuery->Exec( szSQL ) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, szSQL );
+			FLERROR_LOG( PROGRAM_NAME, _T( "%s" ), szSQL );
 			return ;
 		}
 	}

@@ -72,7 +72,7 @@ BOOL GetPWDFromToken( const char* szToken, char* szPWD )
 		for( i=0; i<24; i++ )
 			sprintf( szBuffer+i*2, "%02X", output[i] );
 
-		FLTRACE_LOG( PROGRAM_NAME, szBuffer );
+		FLTRACE_LOG( PROGRAM_NAME, _T( "%s" ), szBuffer );
 
 	}
 
@@ -694,7 +694,7 @@ void CQuery::WriteLogFile(const char* lpszFormat,...)
 	FLVSPrintf( szBuffer, _countof(szBuffer), lpszFormat, args );
 	va_end( args );
 
-	FLERROR_LOG( LOG_CQUERY_LOG_FILE, szBuffer );
+	FLERROR_LOG( LOG_CQUERY_LOG_FILE, _T( "%s" ), szBuffer );
 }
 
 
