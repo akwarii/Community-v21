@@ -757,7 +757,7 @@ void CDPCacheSrvr::OnRemovePartyMember( CAr & ar, DPID /*dpidCache*/, DPID /*dpi
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Not DeleteMember" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Not DeleteMember, party=%u, member=%u" ), pParty->m_uPartyId, idMember );
 	}
 }
 

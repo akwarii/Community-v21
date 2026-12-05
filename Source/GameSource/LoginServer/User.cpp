@@ -193,7 +193,7 @@ BOOL CUserMng::RemoveUser( DPID dpid )
 		}
 		else
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Illegal" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Illegal, dpid=%u" ), dpid );
 		}
 		g_dpLoginSrvr.CacheOut( pUser->m_nIndexOfCache );
 
