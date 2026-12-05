@@ -174,7 +174,7 @@ void CDPCacheSrvr::OnRemoveConnection( DPID dpid )
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "GetPlayer return NULL." ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "GetPlayer return NULL, dpid=%u" ), dpid );
 	}
 }
 

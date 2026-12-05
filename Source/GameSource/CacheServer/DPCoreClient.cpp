@@ -137,7 +137,7 @@ void CDPCoreClient::OnJoin( CAr & ar, DPID dpid )
 	CPlayer* pPlayer	= CPlayerMng::Instance()->GetPlayerBySerial( dwSerial );
 	if( pPlayer == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "player not found" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "player not found, serial=%u" ), dwSerial );
 		return;
 	}
 

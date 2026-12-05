@@ -162,7 +162,7 @@ void CDPDatabaseClient::OnPlayerList( CAr & ar, DPID dpid, LPBYTE lpBuf, u_long 
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Send Player List Failed. pUser is NULL or dwAuthKey Different" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Send Player List Failed. pUser is NULL or dwAuthKey Different, dpid=%u" ), dpid );
 	}
 }
 

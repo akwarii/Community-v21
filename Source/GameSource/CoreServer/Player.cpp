@@ -90,7 +90,7 @@ BOOL CPlayerMng::RemoveCache( DPID /*dpidCache*/ )
 		if( *pPlayer->lpszAccount != '\0' )
 			g_dpLoginSrvr.SendQueryRemovePlayer( pPlayer->lpszAccount );
 		else
-			FLERROR_LOG( PROGRAM_NAME, _T( "*pPlayer->lpszAccount == '\0'" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "the account of the player is empty, playerId=%u" ), pPlayer->uKey );
 	}
 
 	m_uCount = 0;

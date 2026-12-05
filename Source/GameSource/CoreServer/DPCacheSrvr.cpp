@@ -215,7 +215,7 @@ void CDPCacheSrvr::OnQueryRemovePlayer( CAr & /*ar*/, DPID /*dpidCache*/, DPID d
 		if( *pPlayer->lpszAccount != '\0' )
 			g_dpLoginSrvr.SendQueryRemovePlayer( pPlayer->lpszAccount );
 		else
-			FLERROR_LOG( PROGRAM_NAME, _T( "lpszAccount == '\0'" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "the account of the player is empty, dpid=%u, playerId=%u" ), dpidUser, pPlayer->uKey );
 
 		g_PlayerMng.RemovePlayer( pPlayer );
 	}
@@ -699,7 +699,7 @@ void CDPCacheSrvr::OnRemovePartyMember( CAr & ar, DPID /*dpidCache*/, DPID /*dpi
 	{
 		// leader's party not found
 		// OR is not party member
-		FLERROR_LOG( PROGRAM_NAME, _T( "Party Not Found OR IsMember Not Found" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Party Not Found OR IsMember Not Found, leader=%u, party=%u" ), pLeader->uKey, pLeader->m_uPartyId );
 		pLeader->m_uPartyId		= 0;
 		return;
 	}
@@ -713,13 +713,13 @@ void CDPCacheSrvr::OnRemovePartyMember( CAr & ar, DPID /*dpidCache*/, DPID /*dpi
 		if( FALSE == pParty->IsLeader( pLeader->uKey ) )
 		{
 			// is not leader
-			FLERROR_LOG( PROGRAM_NAME, _T( "Not IsLeader" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Not IsLeader, player=%u, party=%u, member=%u" ), pLeader->uKey, pParty->m_uPartyId, idMember );
 			return;
 		}
 		if( !pParty->IsMember( idMember ) )
 		{
 			// pMember is not pLeader's party member
-			FLERROR_LOG( PROGRAM_NAME, _T( "Not IsMember" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Not IsMember, party=%u, member=%u" ), pParty->m_uPartyId, idMember );
 			SendErrorParty( ERROR_DIFFRENTPARTY, pLeader );
 			return;
 		}
