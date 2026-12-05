@@ -1,0 +1,33 @@
+// Groups of the smelting, protection and amplification scrolls that the client and the world server treat alike.
+// The code asks for a group by name (FLScrollGroups); all four groups below are required, a group not named here is an error.
+// use_hint:             the scroll that is used by dragging it on the item to refine; its buff and inventory tooltip show the "use" hint (client)
+// no_buff_time:         the buff of this scroll shows no remaining time (client buff bar)
+// protection_confirm:   using the protection scroll from the inventory opens the "use regardless" dialog (client)
+// accessory_protection: the protection scrolls of accessory refining (client window, world server: protection check, buff use and removal)
+group,item
+use_hint,II_SYS_SYS_SCR_SMELPROT
+use_hint,II_SYS_SYS_SCR_SMELPROT3
+use_hint,II_SYS_SYS_SCR_SMELPROT4
+use_hint,II_SYS_SYS_SCR_SMELPROT6
+use_hint,II_SYS_SYS_SCR_SMELTING
+use_hint,II_SYS_SYS_SCR_SMELTING2
+use_hint,II_SYS_SYS_SCR_SUPERSMELTING
+use_hint,II_SYS_SYS_SCR_COSTUMEPROT
+no_buff_time,II_SYS_SYS_SCR_AMPES
+no_buff_time,II_SYS_SYS_SCR_SMELPROT
+no_buff_time,II_SYS_SYS_SCR_SMELPROT2
+no_buff_time,II_SYS_SYS_SCR_SMELTING
+no_buff_time,II_SYS_SYS_SCR_RETURN
+no_buff_time,II_SYS_SYS_SCR_SUPERSMELTING
+no_buff_time,II_SYS_SYS_SCR_SMELPROT3
+no_buff_time,II_SYS_SYS_SCR_SMELPROT4
+no_buff_time,II_SYS_SYS_SCR_SMELPROT6
+no_buff_time,II_SYS_SYS_SCR_SMELTING2
+no_buff_time,II_SYS_SYS_SCR_COSTUMEPROT
+protection_confirm,II_SYS_SYS_SCR_SMELPROT
+protection_confirm,II_SYS_SYS_SCR_SMELPROT3
+protection_confirm,II_SYS_SYS_SCR_SMELPROT4
+protection_confirm,II_SYS_SYS_SCR_SMELPROT6
+protection_confirm,II_SYS_SYS_SCR_COSTUMEPROT
+accessory_protection,II_SYS_SYS_SCR_SMELPROT4
+accessory_protection,II_SYS_SYS_SCR_SMELPROT6

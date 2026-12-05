@@ -29,8 +29,6 @@
 #                         first running event's first entry above 0; the items of all entries).
 #   troupe_exp            [ { members, exp_factor } ]: exp multiplier for a party of at least members (at most 8; the last
 #                         matching entry wins; below 1 counts as 1).
-#   daily_keep_connect    [ { day, minutes or seconds, item, min_count, max_count, bound } ] (day SUN ... SAT): read and
-#                         checked, but no server code uses it.
 #
 # Example (switched off):
 #   [[event]]
@@ -69,9 +67,5 @@
 #   shop_buy_factor = 1.5
 #   shop_sell_factor = 0.5
 #   troupe_exp = [ { members = 8, exp_factor = 1.2 } ]
-#   daily_keep_connect = [
-#     { day = "SUN", minutes = 60, item = "II_SYS_SYS_SCR_BXTREASURE01", min_count = 1, max_count = 3, bound = true },
-#     { day = "MON", minutes = 60, item = "II_SYS_SYS_SCR_BXTREASURE01", min_count = 1, max_count = 3, bound = true },
-#   ]
 
 vietnam_play_time_limit = false

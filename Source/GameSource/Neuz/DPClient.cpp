@@ -9127,15 +9127,7 @@ void CDPClient::SendDoUseItem( DWORD dwItemId, OBJID objid, int nPart, BOOL bRes
 		return;
 	}
 
-	if( bResult && ( pItemProp->dwID == ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) 		// Protection Scroll (Low)
-		|| pItemProp->dwID == ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 )		//sun: 9,10th refine __ULTIMATE
-//sun: 11, Gathering system
-		|| pItemProp->dwID == ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 )
-		|| pItemProp->dwID == ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 )
-#ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-		|| pItemProp->dwID == ITEM_INDEX( 25336, II_SYS_SYS_SCR_COSTUMEPROT )
-#endif
-		))
+	if( bResult && FLScrollGroups::GetInstance().Has( FLScrollGroups::PROTECTION_CONFIRM, pItemProp->dwID ) )
 	{
 		SAFE_DELETE( g_WndMng.m_pWndCommItemDlg );
 		g_WndMng.m_pWndCommItemDlg	= new CWndCommItemDlg;

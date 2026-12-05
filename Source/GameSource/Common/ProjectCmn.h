@@ -3,6 +3,8 @@
 
 #include <map>
 #include <set>
+#include <string>
+#include <vector>
 
 #define	MAX_OBJARRAY			8
 #define	MAX_QUICKSLOT			21
@@ -1223,6 +1225,56 @@ public:
 private:
 	std::map< DWORD, DWORD >	m_mapGroup;				// member item -> group item
 	std::set< DWORD >			m_setExpIcon;
+};
+
+// Item/ScrollGroups.csv: the groups of smelting, protection and amplification scrolls that the client and the world server treat alike.
+// Loaded by the client and the world server; the groups are looked up by the names below.
+class FLScrollGroups
+{
+public:
+	static const char* const	USE_HINT;				// scrolls whose buff and tooltip show the "use" hint
+	static const char* const	NO_BUFF_TIME;			// buffs shown without a remaining time
+	static const char* const	PROTECTION_CONFIRM;		// protection scrolls that open the "use regardless" dialog
+	static const char* const	ACCESSORY_PROTECTION;	// the accessory protection scrolls
+
+	static FLScrollGroups&	GetInstance();
+
+	BOOL	Load( const char* szFile );		// logged; FALSE leaves the groups empty
+	bool	Has( const char* szGroup, DWORD dwItemId ) const;
+	const std::vector< DWORD >&	Items( const char* szGroup ) const;		// in table order
+
+	// true when pMover has the buff of any item of the group
+	template< class T >
+	bool	HasAnyBuff( T* pMover, WORD wType, const char* szGroup ) const
+	{
+		const std::vector< DWORD >& vecItems	= Items( szGroup );
+		for( size_t i = 0; i < vecItems.size(); ++i )
+		{
+			if( pMover->HasBuff( wType, static_cast< WORD >( vecItems[ i ] ) ) )
+				return true;
+		}
+		return false;
+	}
+
+	// removes the buff of every item of the group pMover has; true when there was one
+	template< class T >
+	bool	RemoveBuffs( T* pMover, WORD wType, const char* szGroup ) const
+	{
+		bool bRemoved	= false;
+		const std::vector< DWORD >& vecItems	= Items( szGroup );
+		for( size_t i = 0; i < vecItems.size(); ++i )
+		{
+			if( pMover->HasBuff( wType, static_cast< WORD >( vecItems[ i ] ) ) )
+			{
+				bRemoved	= true;
+				pMover->RemoveBuff( wType, static_cast< WORD >( vecItems[ i ] ) );
+			}
+		}
+		return bRemoved;
+	}
+
+private:
+	std::map< std::string, std::vector< DWORD > >	m_mapGroup;
 };
 
 #endif	// __PROJECTCMN_H__

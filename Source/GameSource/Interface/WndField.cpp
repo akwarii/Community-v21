@@ -25459,7 +25459,7 @@ BOOL CWndSmeltSafety::IsAcceptableScroll1(PT_ITEM_SPEC pItemProp)
 		}
 	case WND_ACCESSARY:
 		{
-			if(pItemProp->dwID == ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ) || pItemProp->dwID == ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ))
+			if( FLScrollGroups::GetInstance().Has( FLScrollGroups::ACCESSORY_PROTECTION, pItemProp->dwID ) )
 				bAcceptableItem = TRUE;
 			break;
 		}

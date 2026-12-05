@@ -484,16 +484,7 @@ void CWndCommItemCtrl::DrawSkill( C2DRender* p2DRender, CPoint* pPoint, int x, i
 
 		CString string( _T("") );
 
-		if( pMainProp->dwID == ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) || pMainProp->dwID == ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING )
-			|| pMainProp->dwID == ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING )
-			|| pMainProp->dwID == ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 )
-			|| pMainProp->dwID == ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 )
-			|| pMainProp->dwID == ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 )
-			|| pMainProp->dwID == ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 )
-#ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-			|| pMainProp->dwID == ITEM_INDEX( 25336, II_SYS_SYS_SCR_COSTUMEPROT )
-#endif
-		)
+		if( FLScrollGroups::GetInstance().Has( FLScrollGroups::USE_HINT, pMainProp->dwID ) )
 		{
 			string.Format( "%s", prj.GetText( TID_GAME_DEMOL_USE ) );
 		}

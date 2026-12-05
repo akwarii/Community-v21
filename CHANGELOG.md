@@ -9,6 +9,9 @@ Mark anything that breaks an existing setup (renamed files, new formats, removed
 ## Unreleased
 
 ### Data
+- `Item/ScrollGroups.csv`: the smelting, protection and amplification scrolls the client and the world server treat alike (use hint,
+  buff time, protection dialog, accessory protection); was the same item lists copied in ten places.
+- **Breaking:** `daily_keep_connect` is gone from `Event/ScheduledEvents.toml`: it was read but nothing used it (the daily play-time gifts are `FlyffPiece/DailyPayment.toml`).
 - 1,407 `IDS_` texts that nothing names are removed from the English catalog (1,210 old propMover comment ids in
   `Tables/Movers.csv`, 181 unused region texts in `World/WdMadrigal.csv`, a few world, FAQ, guide and tutorial texts).
   `TID_` texts and the texts of worlds whose files are not in the asset download are kept.
