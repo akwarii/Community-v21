@@ -156,7 +156,7 @@ void CCampusDBCtrl::AddCampusMember( CAr & ar )
 			}
 			else
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "AddPlayerId2CampusId() fail" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "AddPlayerId2CampusId() fail, campus=%u, pupil=%u" ), pCampus->GetCampusId(), idPupil );
 				pCampus->RemoveMember( pCM->GetPlayerId() );
 				SAFE_DELETE( pCM );
 				return;
@@ -200,7 +200,7 @@ void CCampusDBCtrl::AddCampusMember( CAr & ar )
 				}
 				else
 				{
-					FLERROR_LOG( PROGRAM_NAME, _T( "AddMember failed!" ) );
+					FLERROR_LOG( PROGRAM_NAME, _T( "AddMember failed! campus=%u, master=%u, pupil=%u" ), idCampus, idMaster, idPupil );
 					SAFE_DELETE( pMaster );
 					SAFE_DELETE( pPupil );
 					CCampusHelper::GetInstance()->RemoveCampus( idCampus );
@@ -266,7 +266,7 @@ void CCampusDBCtrl::RemoveCampusMember( CAr & ar )
 		CDPTrans::GetInstance()->SendRemoveCampusMember( idCampus, idPlayer );
 	}
 	else
-		FLERROR_LOG( PROGRAM_NAME, _T( "RemoveCampusMember fail" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "RemoveCampusMember fail, campus=%u, player=%u" ), idCampus, idPlayer );
 }
 
 void CCampusDBCtrl::UpdateCampusPoint( CAr & ar )

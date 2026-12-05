@@ -59,7 +59,7 @@ BOOL CCoupleController::Propose( u_long idProposer, time_t t )
 {
 	if( !GetQueryObject()->Execute( "uspAddPropose %d, %d, %d", g_appInfo.dwSys, idProposer, t ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspAddPropose" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspAddPropose, proposer=%u" ), idProposer );
 		return FALSE;
 	}
 	return TRUE;
@@ -69,7 +69,7 @@ BOOL CCoupleController::DeletePropose( time_t t )
 {
 	if( !GetQueryObject()->Execute( "uspDeletePropose %d, %d", g_appInfo.dwSys, t ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspDeletePropose" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspDeletePropose, time=%I64d" ), static_cast<__int64>( t ) );
 		return FALSE;
 	}
 	return TRUE;
@@ -79,7 +79,7 @@ BOOL CCoupleController::Couple( u_long idProposer, u_long idTarget )
 {
 	if( !GetQueryObject()->Execute( "uspAddCouple %d, %d, %d", g_appInfo.dwSys, idProposer, idTarget ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspAddCouple" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspAddCouple, proposer=%u, target=%u" ), idProposer, idTarget );
 		return FALSE;
 	}
 	return TRUE;
@@ -89,7 +89,7 @@ BOOL CCoupleController::Decouple( u_long idPlayer )
 {
 	if( !GetQueryObject()->Execute( "uspDeleteCouple %d, %d", g_appInfo.dwSys, idPlayer ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspDeleteCouple" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspDeleteCouple, player=%u" ), idPlayer );
 		return FALSE;
 	}
 	return TRUE;
@@ -99,7 +99,7 @@ BOOL CCoupleController::AddExperience( u_long idPlayer, int nExperience )
 {
 	if( !GetQueryObject()->Execute( "uspAddCoupleExperience %d, %d, %d", g_appInfo.dwSys, idPlayer, nExperience ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspAddCoupleExperience" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspAddCoupleExperience, player=%u, experience=%d" ), idPlayer, nExperience );
 		return FALSE;
 	}
 	return TRUE;
