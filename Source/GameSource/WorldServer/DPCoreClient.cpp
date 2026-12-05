@@ -825,12 +825,12 @@ void CDPCoreClient::OnRemovePartyMember( CAr & ar, DPID, DPID, OBJID )
 		}
 		else
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Not DeleteMember" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Not DeleteMember, party=%u, member=%u" ), idParty, idMember );
 		}
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Not Party" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Not Party, party=%u" ), idParty );
 	}
 }
 
@@ -1788,7 +1788,7 @@ void CDPCoreClient::OnAcptWar( CAr & ar, DPID, DPID, OBJID )
 	}
 	else
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "OnAcptWar()" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "OnAcptWar(): AddWar failed, declaring guild=%u, accepting guild=%u" ), pDecl->m_idGuild, pAcpt->m_idGuild );
 		SAFE_DELETE( pWar );
 	}
 }

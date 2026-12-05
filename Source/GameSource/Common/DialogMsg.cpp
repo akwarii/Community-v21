@@ -862,7 +862,7 @@ bool CDialogMsg::LoadEmotion()
 	{
 		if( i>=MAX_EMOTICON_NUM )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "Window/ChatEmoticons.csv count does not match" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "Window/ChatEmoticons.csv count does not match, max=%d" ), MAX_EMOTICON_NUM );
 			return FALSE;
 		}
 

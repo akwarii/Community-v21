@@ -82,7 +82,7 @@ int		FLWSUser::OnActCollecting( void )
 		SkillProp *pHandProp = GetActiveHandItemProp();
 		if( pHandProp == NULL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "pHandProp==NULL" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "pHandProp==NULL, player=%u" ), m_idPlayer );
 			return TRUE;
 		}
 		if( pHandProp->dwItemKind3 != IK3_COLLECTER )		// Gathering is canceled if the tool is removed during gathering.

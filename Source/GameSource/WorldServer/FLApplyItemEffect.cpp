@@ -487,7 +487,7 @@ void	FLApplyItemEffect::ApplyEffect( CMover* pSrc, CMover* pDest, PT_ITEM_SPEC p
 			if( pItemProp->dwSkillType == BUFF_SKILL )
 			{
 				// Why is the skill coming in here..
-				FLERROR_LOG( PROGRAM_NAME, _T( "FLApplyItemEffect::ApplyEffect." ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "FLApplyItemEffect::ApplyEffect: buff skill item with a duration, item=%u" ), pItemProp->dwID );
 				return;
 			}
 
@@ -689,7 +689,7 @@ void	FLApplyItemEffect::SetDestParameter( CMover* pMover, int nIdx, PT_ITEM_SPEC
 {
 	if( pMover == NULL || pItemProp == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA. pMover is NULL or pItemProp is NULL ]" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA. pMover is NULL or pItemProp is NULL. nIdx(%d) ]" ), nIdx );
 
 		return;
 	}
@@ -709,7 +709,7 @@ void	FLApplyItemEffect::ResetDestParameter( CMover* pMover, int nIdx, PT_ITEM_SP
 {
 	if( pMover == NULL || pItemProp == NULL )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA. pMover is NULL or pItemProp is NULL ]" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ INVALID DATA. pMover is NULL or pItemProp is NULL. nIdx(%d) ]" ), nIdx );
 
 		return;
 	}

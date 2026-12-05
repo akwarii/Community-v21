@@ -502,14 +502,14 @@ void ILordEvent::AddComponent( u_long idPlayer, int iEEvent, int iIEvent )
 	if( iEEvent == 0 && iIEvent == 0 )
 	{
 #ifdef __DBSERVER
-		FLERROR_LOG( PROGRAM_NAME, _T( "iEEvent == 0 && iIEvent == 0" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "iEEvent == 0 && iIEvent == 0, player=%u" ), idPlayer );
 #endif	// __DBSERVER
 		return;
 	}
 	if( iEEvent >= (int)( m_vEFactor.size() ) || iIEvent >= (int)( m_vIFactor.size() ) )
 	{
 #ifdef __DBSERVER
-		FLERROR_LOG( PROGRAM_NAME, _T( "iEEvent >= m_vEFactor.size() || iIEvent >= m_vIFactor.size()" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "iEEvent >= m_vEFactor.size() || iIEvent >= m_vIFactor.size(), player=%u, iEEvent=%d, iIEvent=%d" ), idPlayer, iEEvent, iIEvent );
 #endif	// __DBSERVER
 		return;
 	}

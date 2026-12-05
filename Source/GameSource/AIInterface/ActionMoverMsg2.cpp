@@ -91,7 +91,7 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 
 		if( pItemProp == NULL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL in ProcessActMsgFly()" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL in ProcessActMsgFly() %u" ), m_pMover->m_dwRideItemIdx );
 		}
 
 		else
@@ -112,7 +112,7 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 
 			if( pItemProp == NULL )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL in ProcessActMsgFly()" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL in ProcessActMsgFly() %u" ), m_pMover->m_dwRideItemIdx );
 			}
 
 			else if( pItemProp != NULL && fTurnAngle > 1.0f )
@@ -131,7 +131,7 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 			if( GetState() & OBJSTA_ATK_ALL )	return 0;	// No turn motion while attacking.
 			if( pItemProp == NULL )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL in ProcessActMsgFly()" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL in ProcessActMsgFly() %u" ), m_pMover->m_dwRideItemIdx );
 			}
 			else if( pItemProp != NULL && fTurnAngle > 1.0f )
 			{
@@ -146,7 +146,7 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 		if( GetState() & OBJSTA_ATK_ALL )	return 0;
 		if( pItemProp == NULL )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL in ProcessActMsgFly()" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL in ProcessActMsgFly() %u" ), m_pMover->m_dwRideItemIdx );
 		}
 		else
 		{
@@ -203,7 +203,7 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 			}
 			else
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL in ProcessActMsgFly()" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL in ProcessActMsgFly() %u" ), m_pMover->m_dwRideItemIdx );
 			}
 			pHitObj->SetJJim( pMover );
 			pMover->RemoveInvisible();
@@ -220,7 +220,7 @@ int		CActionMover::ProcessActMsgFly(  CMover* pMover, OBJMSG dwMsg, int nParam1,
 			if( IsAction() )	return 0;
 			if( GetState() & OBJSTA_ATK_ALL )	return 0;		// Cancel if already performing an attack motion.
 			if( pItemProp == NULL )
-				FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL in ProcessActMsgFly()" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "ItemProp is NULL in ProcessActMsgFly() %u" ), m_pMover->m_dwRideItemIdx );
 			CMover* pHitObj		= prj.GetMover( nParam1 );
 			if( IsInvalidObj( pHitObj ) )	return -1;
 

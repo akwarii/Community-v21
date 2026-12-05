@@ -546,7 +546,7 @@ void CParty::DoDuelPartyStart( CParty *pDst )
 
 	if( !pszLeader )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "Party PVP 1" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "Party PVP 1, party=%u" ), pDst->m_uPartyId );
 		return;
 	}
 

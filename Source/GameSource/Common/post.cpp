@@ -388,7 +388,7 @@ CMail* CMailBox::GetMail( u_long nMail )
 		return *i;
 
 #ifdef __CLIENT
-	FLERROR_LOG( PROGRAM_NAME, _T( "failed!!!!" ) );
+	FLERROR_LOG( PROGRAM_NAME, _T( "mail not found, nMail=%u" ), nMail );
 #endif
 	return NULL;
 }

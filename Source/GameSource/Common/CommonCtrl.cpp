@@ -737,7 +737,7 @@ void CCommonCtrl::DropItem()
 				pItem->m_dwDropTime		= timeGetTime();
 			}
 			pItem->m_bDropMob	= FALSE;
-			if( pItem->m_pItemBase->m_dwItemId == 0 ) FLERROR_LOG( PROGRAM_NAME, _T( "SetIndex" ) );
+			if( pItem->m_pItemBase->m_dwItemId == 0 ) FLERROR_LOG( PROGRAM_NAME, _T( "SetIndex: item id is 0, ctrl index=%u" ), GetIndex() );
 			pItem->SetIndex( D3DDEVICE, pItem->m_pItemBase->m_dwItemId );
 
 			D3DXVECTOR3	v3Pos = GetPos();

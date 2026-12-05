@@ -322,7 +322,7 @@ BOOL CTElection::Restore( CQuery* pQuery )
 	}
 	if( !pQuery->Execute( "uspRestoreCandidates %d, %d", g_appInfo.dwSys, GetId() ) )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspRestoreCandidates" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspRestoreCandidates, election=%d" ), GetId() );
 		return FALSE;
 	}
 	while( pQuery->Fetch() )
@@ -345,7 +345,7 @@ BOOL CTElection::Restore( CQuery* pQuery )
 		PrepareNext();
 		if( !pQuery->Execute( "uspElectionInitialize %d, %d, %s", g_appInfo.dwSys, GetId(), (LPCTSTR)( CTElection::ttos( GetBegin() ) ) ) )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspElectionInitialize" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspElectionInitialize, election=%d" ), GetId() );
 			return FALSE;
 		}
 	}
@@ -409,7 +409,7 @@ void PostDeposit::operator ()( const SPC & lhs )	const
 			static_cast<__int64>( iDeposit ) );
 
 		if( !m_pQuery->Execute( "uspElectionLeaveOut %d, %d, %d", g_appInfo.dwSys, pElection->GetId(), idReceiver ) )
-			FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspElectionLeaveOut" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "couldn't execute uspElectionLeaveOut, election=%d, player=%u" ), pElection->GetId(), idReceiver );
 	}
 
 	// Attach the refund split into Perin and Penya
@@ -470,7 +470,7 @@ void CTElection::DoReturnDeposit( void )
 					static_cast<__int64>(iDeposit));
 
 				if (!m_pQuery->Execute("uspElectionLeaveOut %d, %d, %d", g_appInfo.dwSys, pElection->GetId(), idReceiver))
-					FLERROR_LOG(PROGRAM_NAME, _T("couldn't execute uspElectionLeaveOut"));
+					FLERROR_LOG(PROGRAM_NAME, _T("couldn't execute uspElectionLeaveOut, election=%d, player=%u"), pElection->GetId(), idReceiver);
 			}
 
 			// Attach the refund split into Perin and Penya
@@ -559,7 +559,7 @@ void CTElection::PostDepositToAllCandidate( void )
 					static_cast<__int64>(iDeposit));
 
 				if (!m_pQuery->Execute("uspElectionLeaveOut %d, %d, %d", g_appInfo.dwSys, pElection->GetId(), idReceiver))
-					FLERROR_LOG(PROGRAM_NAME, _T("couldn't execute uspElectionLeaveOut"));
+					FLERROR_LOG(PROGRAM_NAME, _T("couldn't execute uspElectionLeaveOut, election=%d, player=%u"), pElection->GetId(), idReceiver);
 			}
 
 			// Attach the refund split into Perin and Penya

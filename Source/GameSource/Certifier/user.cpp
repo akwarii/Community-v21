@@ -57,7 +57,7 @@ BOOL CUserMng::AddUser( DPID dpid )
 	bool bResult	= insert( std::map<DPID, CUser*>::value_type( dpid, pUser ) ).second;
 	if( bResult == false )
 	{
-		FLERROR_LOG( PROGRAM_NAME, _T( "ADD//0" ) );
+		FLERROR_LOG( PROGRAM_NAME, _T( "ADD//0, dpid=%u" ), dpid );
 		SAFE_DELETE( pUser );
 		return FALSE;
 	}
@@ -85,7 +85,7 @@ BOOL CUserMng::RemoveUser( DPID dpid )
 		return TRUE;
 	}
 
-	FLERROR_LOG( PROGRAM_NAME, _T( "REMOVE//0" ) );
+	FLERROR_LOG( PROGRAM_NAME, _T( "REMOVE//0, dpid=%u" ), dpid );
 	return FALSE;
 }
 

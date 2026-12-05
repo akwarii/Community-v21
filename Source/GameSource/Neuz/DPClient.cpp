@@ -1116,7 +1116,7 @@ void CDPClient::OnAddObj( OBJID objid, CAr & ar )
 		{
 			if( ( (CMover*)pObj )->m_idPlayer != g_Neuz.m_idPlayer )
 			{
-				FLERROR_LOG( PROGRAM_NAME, _T( "error - 0" ) );
+				FLERROR_LOG( PROGRAM_NAME, _T( "error - 0, object player=%u, own player=%u" ), ( (CMover*)pObj )->m_idPlayer, g_Neuz.m_idPlayer );
 				::PostMessage( g_Neuz.GetSafeHwnd(), WM_CLOSE, TRUE, 0 );
 			}
 			CMover::SetActiveObj( pObj );

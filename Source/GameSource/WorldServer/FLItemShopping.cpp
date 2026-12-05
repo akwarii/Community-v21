@@ -60,7 +60,7 @@ int		FLItemShopping::BuyItemFromNPC( FLWSUser* pUser, const PT_PACKET_SHOPPING_B
 		nResult = CreateItemFromNPC( pUser, ptShoppingBasket );
 		if( nResult != ERR_SUCCESS )
 		{
-			FLERROR_LOG( PROGRAM_NAME, _T( "[ERROR] FLItemShopping::BuyItemFromNPC..." ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ERROR] FLItemShopping::BuyItemFromNPC... player=%u, result=%d" ), pUser->m_idPlayer, nResult );
 		}
 	}
 

@@ -5338,7 +5338,7 @@ void CDbManager::InGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlap
 		CDPTrans::GetInstance()->SendInGuildCombat( idGuild, dwPenya, dwExistingPenya );
 	}
 	else
-	{	FLERROR_LOG( PROGRAM_NAME, _T( "InGuildCombat()" ) ); }
+	{	FLERROR_LOG( PROGRAM_NAME, _T( "InGuildCombat(), guild=%u" ), idGuild ); }
 }
 
 void CDbManager::OutGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
@@ -5367,7 +5367,7 @@ void CDbManager::OutGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverla
 		CDPTrans::GetInstance()->SendOutGuildCombat( idGuild );
 	}
 	else
-	{	FLERROR_LOG( PROGRAM_NAME, _T( "OutGuildCombat()" ) );	}
+	{	FLERROR_LOG( PROGRAM_NAME, _T( "OutGuildCombat(), guild=%u" ), idGuild );	}
 }
 void CDbManager::StartGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
@@ -5381,7 +5381,7 @@ void CDbManager::StartGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOver
 		FLSPrintf( szQuery, _countof( szQuery ), "uspExpireCombatReward %d,'%02d','%06d','%07d'",
 			ResultValueGuild.nCombatID, g_appInfo.dwSys, ResultValueGuild.uidGuild, 0 );
 		if( FALSE == pQuery->Exec( szQuery ) )
-		{	FLERROR_LOG( PROGRAM_NAME, _T( "StartGuildCombat()" ) );	}
+		{	FLERROR_LOG( PROGRAM_NAME, _T( "StartGuildCombat(), combat=%d, guild=%u" ), ResultValueGuild.nCombatID, ResultValueGuild.uidGuild );	}
 	}
 	m_GCResultValueGuild.clear();
 
@@ -5393,7 +5393,7 @@ void CDbManager::StartGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOver
 		FLSPrintf( szQuery, _countof( szQuery ), "uspExpireCombatReward %d,'%02d','%06d','%07d'",
 			ResultValuePlayer.nCombatID, g_appInfo.dwSys, ResultValuePlayer.uidGuild, ResultValuePlayer.uidPlayer );
 		if( FALSE == pQuery->Exec( szQuery ) )
-		{	FLERROR_LOG( PROGRAM_NAME, _T( "StartGuildCombat()" ) );	}
+		{	FLERROR_LOG( PROGRAM_NAME, _T( "StartGuildCombat(), combat=%d, guild=%u, player=%u" ), ResultValuePlayer.nCombatID, ResultValuePlayer.uidGuild, ResultValuePlayer.uidPlayer );	}
 	}
 	m_GCResultValueGuild.clear();
 
@@ -5401,7 +5401,7 @@ void CDbManager::StartGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOver
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 	FLSPrintf( szQuery, _countof( szQuery ), "uspStartCombat %d,'%02d'", m_nGuildCombatIndex, g_appInfo.dwSys );
 	if( FALSE == pQuery->Exec( szQuery ) )
-	{	FLERROR_LOG( PROGRAM_NAME, _T( "StartGuildCombat()" ) );	}
+	{	FLERROR_LOG( PROGRAM_NAME, _T( "StartGuildCombat(), combat=%d" ), m_nGuildCombatIndex );	}
 }
 void CDbManager::ResultGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverlappedPlus )
 {
@@ -5411,7 +5411,7 @@ void CDbManager::ResultGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOve
 	char szQuery[MAX_QUERY_SIZE]	= { 0,};
 	FLSPrintf( szQuery, _countof( szQuery ), "uspEndCombat %d,'%02d'", m_nGuildCombatIndex, g_appInfo.dwSys );
 	if( FALSE == pQuery->Exec( szQuery ) )
-	{	FLERROR_LOG( PROGRAM_NAME, _T( "ResultGuildCombat()" ) );	}
+	{	FLERROR_LOG( PROGRAM_NAME, _T( "ResultGuildCombat(), combat=%d" ), m_nGuildCombatIndex );	}
 
 /*	// Save best player
 	u_long uBestPlayer;
@@ -5426,7 +5426,7 @@ void CDbManager::ResultGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOve
 	sprintf( lpDbOverlappedPlus->szQuery, "uspGradeCombatPlayer %d,'%02d','%06d','%06d',%d, %d",
 		m_nGuildCombatIndex, g_appInfo.dwSys, uBestPlayerGuild, uBestPlayer, nGetPoint, dwBestPlayerPrize );
 	if( FALSE == pQuery->Exec( lpDbOverlappedPlus->szQuery ) )
-	{	FLERROR_LOG( PROGRAM_NAME, _T( "ResultGuildCombat()" ) );	}
+	{	FLERROR_LOG( PROGRAM_NAME, _T( "ResultGuildCombat(), combat=%d, guild=%u, player=%u" ), m_nGuildCombatIndex, uBestPlayerGuild, uBestPlayer );	}
 
 */
 	ar >> m_uWinGuildId;
@@ -5450,7 +5450,7 @@ void CDbManager::ResultGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOve
 		FLSPrintf( szQuery, _countof( szQuery ), "uspGradeCombatGuild %d,'%02d','%06d',%d,%d,%I64d,%d",
 			m_nGuildCombatIndex, g_appInfo.dwSys, uidGuild, nGuildPoint, dwReturnPenya, nPrize, nWinCount );
 		if( FALSE == pQuery->Exec( szQuery ) )
-		{	FLERROR_LOG( PROGRAM_NAME, _T( "ResultGuildCombat()" ) );	}
+		{	FLERROR_LOG( PROGRAM_NAME, _T( "ResultGuildCombat(), combat=%d, guild=%u" ), m_nGuildCombatIndex, uidGuild );	}
 
 		// Save player
 		u_long uSizePlayer;
@@ -5470,7 +5470,7 @@ void CDbManager::ResultGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOve
 			FLSPrintf( szQuery, _countof( szQuery ), "uspGradeCombatPlayer %d,'%02d','%06d','%07d',%d,%I64d",
 				m_nGuildCombatIndex, g_appInfo.dwSys, uidGuild, uidPlayer, nPlayerPoint, nPrizePlyaer );
 			if( FALSE == pQuery->Exec( szQuery ) )
-			{	FLERROR_LOG( PROGRAM_NAME, _T( "ResultGuildCombat()" ) );	}
+			{	FLERROR_LOG( PROGRAM_NAME, _T( "ResultGuildCombat(), combat=%d, guild=%u, player=%u" ), m_nGuildCombatIndex, uidGuild, uidPlayer );	}
 		}
 	}
 
@@ -5481,7 +5481,7 @@ void CDbManager::ResultGuildCombat( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOve
 	memset( szQuery, 0, sizeof( szQuery ) );
 	FLSPrintf( szQuery, _countof( szQuery ), "uspAddNewCombat %d,'%02d'", m_nGuildCombatIndex, g_appInfo.dwSys );
 	if( FALSE == pQuery->Exec( szQuery ) )
-	{	FLERROR_LOG( PROGRAM_NAME, _T( "ResultGuildCombat()" ) );	}
+	{	FLERROR_LOG( PROGRAM_NAME, _T( "ResultGuildCombat(), combat=%d" ), m_nGuildCombatIndex );	}
 
 	// Get guilds and best players that have not received rewards and participation fees
 	m_GCResultValueGuild.clear();
@@ -5560,7 +5560,7 @@ void CDbManager::GetPenyaGuildGC( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOverl
 		char szQuery[MAX_QUERY_SIZE]	= { 0,};
 		FLSPrintf( szQuery, _countof( szQuery ), "uspRewardCombatGuild %d,'%02d','%06d'", ResultValuetmp.nCombatID, g_appInfo.dwSys, ResultValuetmp.uidGuild );
 		if( FALSE == pQuery->Exec( szQuery ) )
-		{	FLERROR_LOG( PROGRAM_NAME, _T( "GetPenyaGuildGuildCombat()" ) );	}
+		{	FLERROR_LOG( PROGRAM_NAME, _T( "GetPenyaGuildGuildCombat(), combat=%d, guild=%u" ), ResultValuetmp.nCombatID, ResultValuetmp.uidGuild );	}
 
 		CDPTrans::GetInstance()->SendGetPenyaGuildGC( uidPlayer, nGuildCombatID, uidGuild );
 		m_GCResultValueGuild.erase( erase_pos );
@@ -5595,7 +5595,7 @@ void CDbManager::GetPenyaPlayerGC( CQuery* pQuery, LPDB_OVERLAPPED_PLUS lpDbOver
 		FLSPrintf( szQuery, _countof( szQuery ), "uspRewardCombatPlayer %d,'%02d','%06d','%07d'"
 			, ResultValuetmp.nCombatID, g_appInfo.dwSys, uidGuild, ResultValuetmp.uidPlayer );
 		if( FALSE == pQuery->Exec( szQuery ) )
-		{	FLERROR_LOG( PROGRAM_NAME, _T( "GetPenyaGuildGuildCombat()" ) );	}
+		{	FLERROR_LOG( PROGRAM_NAME, _T( "GetPenyaGuildGuildCombat(), combat=%d, guild=%u, player=%u" ), ResultValuetmp.nCombatID, uidGuild, ResultValuetmp.uidPlayer );	}
 
 		CDPTrans::GetInstance()->SendGetPenyaPlayerGC( uidPlayer, nGuildCombatID, uidGuild );
 		m_GCResultValuePlayer.erase( erase_pos );

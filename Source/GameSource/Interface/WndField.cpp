@@ -27493,7 +27493,7 @@ int CWndSkill_16::GetJobByJobLevel( int jobLevel )
 			return JOB_MAGICIAN;
 
 		default:
-			FLERROR_LOG( PROGRAM_NAME, _T( "m_nJob error" ) );
+			FLERROR_LOG( PROGRAM_NAME, _T( "m_nJob error, job=%d" ), m_nJob );
 			return -1;
 			break;
 
@@ -27709,7 +27709,7 @@ BOOL CWndSkill_16::GetFileNameClassBtn( const int nJobLevel, OUT CString& strBuf
 	case JOB_MENTALIST_HERO:		strBuffer = "SlotMent.bmp";		break;
 	case JOB_ELEMENTORLORD_HERO:	strBuffer = "SlotElel.bmp";		break;
 
-	default: FLERROR_LOG( PROGRAM_NAME, _T( "unknown job" ) );  break;
+	default: FLERROR_LOG( PROGRAM_NAME, _T( "unknown job, job=%d" ), nJob );  break;
 	}
 
 	return TRUE;
