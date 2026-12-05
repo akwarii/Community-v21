@@ -17,6 +17,8 @@ Only high and medium level changes are listed while the cleanup is in progress; 
 - **Breaking:** folders moved: no `Data` suffix (`Item/`, `Skill/`, `Model/`, `World/`), `Client/` into `Window/`, `Language/` into `Text/`, `Settings/` into the data root, `PlayerMarket/`.
 - Hard-coded lists moved into data: worlds (teleport, battle music, revival), monster flags, angel summon rates, hair colours, buff groups, event drop hours.
 - About 7,000 unused texts removed from the catalog; world region tables and `TID_` texts are kept.
+- `Item/ScrollGroups.csv`: the smelting, protection and amplification scroll lists of the client and the world server (was copied in ten places).
+- **Breaking:** `daily_keep_connect` is gone from `Event/ScheduledEvents.toml` (nothing used it; the daily play-time gifts are `FlyffPiece/DailyPayment.toml`): a file that still has the key logs "unknown key" and the whole file fails to load, so delete the key.
 
 ### Content
 - Fixed: gold drop penalty by level, card combination, event notice times, guild house quest type, 1:1 guild combat win message. Its durations are still unset (0): set them before use.

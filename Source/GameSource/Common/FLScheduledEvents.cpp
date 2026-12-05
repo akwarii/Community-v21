@@ -109,8 +109,6 @@ int Flag(const FLTomlTable &kTable, const char *szKey, int nOn) {
 
 const char *const kLegendClasses[] = {"NORMAL", "MASTER", "HERO",
                                       "LEGEND_HERO"};
-const char *const kDayNames[7] = {"SUN", "MON", "TUE", "WED",
-                                  "THU", "FRI", "SAT"};
 
 bool ReadEvent(const FLTomlTable &kEvent, const char *szFile,
                const std::vector<int> &vecWeights,
@@ -246,31 +244,6 @@ bool ReadEvent(const FLTomlTable &kEvent, const char *szFile,
       bOk = false;
   }
 
-  for (const FLTomlTable &kDaily : kEvent.Tables("daily_keep_connect")) {
-    FLScheduledEvents::DailyKeepConnect kEntry;
-    bool bDaily = kDaily.Need("day");
-    const std::string strDay = kDaily.String("day");
-    kEntry.weekday = -1;
-    for (int i = 0; i < 7; ++i)
-      if (strDay == kDayNames[i])
-        kEntry.weekday = i;
-    if (bDaily && kEntry.weekday < 0) {
-      LogError(szFile, kDaily, "day",
-               "expected SUN, MON, TUE, WED, THU, FRI or SAT");
-      bDaily = false;
-    }
-    bDaily &= ReadMs(kDaily, szFile, "minutes", "seconds", true, kEntry.ms);
-    bDaily &= kDaily.Need("item");
-    kEntry.itemId = static_cast<unsigned int>(kDaily.Symbol("item", 0, "II_"));
-    kEntry.item = kDaily.String("item");
-    bDaily &= ReadInt(kDaily, szFile, "min_count", 1, kEntry.minCount);
-    bDaily &= ReadInt(kDaily, szFile, "max_count", 1, kEntry.maxCount);
-    kEntry.flag = Flag(kDaily, "bound", 2);
-    if (bDaily)
-      rEvent.dailyKeepConnects.push_back(kEntry);
-    else
-      bOk = false;
-  }
   return bOk;
 }
 } // namespace

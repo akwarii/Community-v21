@@ -130,8 +130,7 @@ bool	FLItemUpgradeAccessory::CanUpgradeItemGeneralEnchant( FLWSUser* pUser, cons
 			return false;
 		}
 
-		if( pProtectionProp->dwID != ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 )
-			&& pProtectionProp->dwID != ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ))
+		if( FLScrollGroups::GetInstance().Has( FLScrollGroups::ACCESSORY_PROTECTION, pProtectionProp->dwID ) == false )
 		{
 			pUser->AddDefinedText( TID_GAME_SMELT_SAFETY_ERROR08 );
 			return false;
@@ -174,17 +173,8 @@ DWORD	FLItemUpgradeAccessory::DoUpgradeItemGeneralEnchant( FLWSUser* pUser, cons
 	{
 		FLStrcpy( szConText, _countof( szConText ), "UPGRADEITEM" );
 
-		if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ) ) )
-		{
+		if( FLScrollGroups::GetInstance().RemoveBuffs( pUser, BUFF_ITEM, FLScrollGroups::ACCESSORY_PROTECTION ) )
 			bDestroyProtect		= true;
-			pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ) );
-		}
-
-		if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ) ) )
-		{
-			bDestroyProtect		= true;
-			pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ) );
-		}
 	}
 	//////////////////////////////////////////////////////////////////////////
 

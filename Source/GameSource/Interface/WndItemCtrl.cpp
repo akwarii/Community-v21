@@ -1361,7 +1361,7 @@ void CWndItemCtrl::OnLButtonDown( UINT nFlags, CPoint point )
 						g_WndMng.m_pWndSmeltSafetyConfirm->Initialize(NULL);
 					}
 				}
-				else if(!g_pPlayer->HasBuff(BUFF_ITEM, ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 )) && !g_pPlayer->HasBuff(BUFF_ITEM, ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 )) && m_pFocusItem->GetAbilityOption() >= 3 &&
+				else if(!FLScrollGroups::GetInstance().HasAnyBuff( g_pPlayer, BUFF_ITEM, FLScrollGroups::ACCESSORY_PROTECTION ) && m_pFocusItem->GetAbilityOption() >= 3 &&
 						(pWndInventory->m_pUpgradeMaterialItem->m_dwItemId == ITEM_INDEX( 2036, II_GEN_MAT_MOONSTONE ) || pWndInventory->m_pUpgradeMaterialItem->m_dwItemId == ITEM_INDEX( 2083, II_GEN_MAT_MOONSTONE_1 )) &&
 						m_pFocusItem->GetProp()->dwItemKind2 == IK2_JEWELRY)
 				{

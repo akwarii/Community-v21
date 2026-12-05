@@ -841,3 +841,76 @@ bool FLBuffGroups::IsExpIcon( DWORD dwItemId ) const
 {
 	return m_setExpIcon.count( dwItemId ) != 0;
 }
+
+const char* const FLScrollGroups::USE_HINT				= "use_hint";
+const char* const FLScrollGroups::NO_BUFF_TIME			= "no_buff_time";
+const char* const FLScrollGroups::PROTECTION_CONFIRM	= "protection_confirm";
+const char* const FLScrollGroups::ACCESSORY_PROTECTION	= "accessory_protection";
+
+FLScrollGroups& FLScrollGroups::GetInstance()
+{
+	static FLScrollGroups kInstance;
+	return kInstance;
+}
+
+BOOL FLScrollGroups::Load( const char* szFile )
+{
+	m_mapGroup.clear();
+
+	FLTable kTable;
+	if( kTable.Load( szFile, { { "group", FLColumn::STRING, FLColumn::REQUIRED }, { "item", FLColumn::SYMBOL, FLColumn::REQUIRED, "II_" } } ) == false )
+	{
+		FLERROR_LOG( PROGRAM_NAME, _T( "[ FAILED LOAD %s: no scroll groups ]" ), szFile );
+		return FALSE;
+	}
+
+	std::map< std::string, std::vector< DWORD > > mapGroup;
+	for( const FLRow& kRow : kTable )
+	{
+		const std::string strGroup	= kRow.String( "group" );
+		const DWORD dwItem	= static_cast< DWORD >( kRow.Symbol( "item" ) );
+		std::vector< DWORD >& vecItems	= mapGroup[ strGroup ];
+		if( std::find( vecItems.begin(), vecItems.end(), dwItem ) == vecItems.end() )
+			vecItems.push_back( dwItem );
+	}
+
+	const char* const aszKnown[]	= { USE_HINT, NO_BUFF_TIME, PROTECTION_CONFIRM, ACCESSORY_PROTECTION };
+	BOOL bOk	= TRUE;
+	for( const char* szKnown : aszKnown )
+	{
+		if( mapGroup.count( szKnown ) == 0 )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s: the group %s has no item ]" ), szFile, szKnown );
+			bOk	= FALSE;
+		}
+	}
+	for( std::map< std::string, std::vector< DWORD > >::const_iterator it = mapGroup.begin(); it != mapGroup.end(); ++it )
+	{
+		bool bKnown	= false;
+		for( const char* szKnown : aszKnown )
+			bKnown	= bKnown || it->first == szKnown;
+		if( bKnown == false )
+		{
+			FLERROR_LOG( PROGRAM_NAME, _T( "[ TABLE %s: unknown group %s ]" ), szFile, it->first.c_str() );
+			bOk	= FALSE;
+		}
+	}
+	if( bOk == FALSE )
+		return FALSE;
+
+	m_mapGroup.swap( mapGroup );
+	return TRUE;
+}
+
+const std::vector< DWORD >& FLScrollGroups::Items( const char* szGroup ) const
+{
+	static const std::vector< DWORD > s_vecEmpty;
+	std::map< std::string, std::vector< DWORD > >::const_iterator it	= m_mapGroup.find( szGroup );
+	return it != m_mapGroup.end() ? it->second : s_vecEmpty;
+}
+
+bool FLScrollGroups::Has( const char* szGroup, DWORD dwItemId ) const
+{
+	const std::vector< DWORD >& vecItems	= Items( szGroup );
+	return std::find( vecItems.begin(), vecItems.end(), dwItemId ) != vecItems.end();
+}

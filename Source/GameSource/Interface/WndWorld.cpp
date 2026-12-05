@@ -9475,19 +9475,11 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 				__noop;
 			}
 
+			if( FLScrollGroups::GetInstance().Has( FLScrollGroups::USE_HINT, pItemProp->dwID ) )
+				str.Format( "\n%s", prj.GetText( TID_GAME_DEMOL_USE ) );
+
 			switch( pItemProp->dwID )
 			{
-			case ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ):
-			case ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 ):
-			case ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ):
-			case ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ):
-			case ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ):
-			case ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 ):
-#ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-			case ITEM_INDEX( 25336, II_SYS_SYS_SCR_COSTUMEPROT ):
-#endif
-				str.Format( "\n%s", prj.GetText( TID_GAME_DEMOL_USE ) );
-				break;
 			case ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ):
 				{
 					BUFFICONRECT_INFO info;
@@ -9495,9 +9487,6 @@ void CWndWorld::RenderBuffIcon( C2DRender *p2DRender, IBuff* pBuff, BOOL bPlayer
 					info.dwID = pItemProp->dwID;
 					m_rcCheck.push_back( info );
 				}
-				break;
-			case ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING ):
-				str.Format( "\n%s", prj.GetText( TID_GAME_DEMOL_USE ) );
 				break;
 			case ITEM_INDEX( 26202, II_SYS_SYS_SCR_PARTYSUMMON ):
 				{
@@ -10600,16 +10589,7 @@ void CWndWorld::RenderMoverBuff( CMover* pMover, C2DRender *p2DRender)
 				strEdit += str;
 
 				BOOL bTime = TRUE;
-				if( dwSkillID == ITEM_INDEX( 10473, II_SYS_SYS_SCR_AMPES ) || dwSkillID == ITEM_INDEX( 10464, II_SYS_SYS_SCR_SMELPROT ) || dwSkillID == ITEM_INDEX( 10487, II_SYS_SYS_SCR_SMELPROT2 )
-					|| dwSkillID == ITEM_INDEX( 10468, II_SYS_SYS_SCR_SMELTING ) || dwSkillID == ITEM_INDEX( 10469, II_SYS_SYS_SCR_RETURN ) || dwSkillID == ITEM_INDEX( 26203, II_SYS_SYS_SCR_SUPERSMELTING )
-					|| dwSkillID == ITEM_INDEX( 10488, II_SYS_SYS_SCR_SMELPROT3 )	//sun: 9,10th refine __ULTIMATE
-//sun: 11, Gathering system
-					|| dwSkillID == ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 )
-					|| dwSkillID == ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 )
-					|| dwSkillID == ITEM_INDEX( 10489, II_SYS_SYS_SCR_SMELTING2 )
-#ifdef COSTUME_UPGRADE_ENHANCEMENT_GEM
-					|| dwSkillID == ITEM_INDEX( 25336, II_SYS_SYS_SCR_COSTUMEPROT )
-#endif
+				if( FLScrollGroups::GetInstance().Has( FLScrollGroups::NO_BUFF_TIME, dwSkillID )
 					|| wType == BUFF_EQUIP
 					)
 					bTime = FALSE;

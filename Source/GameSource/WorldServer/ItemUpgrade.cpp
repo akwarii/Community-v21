@@ -1011,7 +1011,7 @@ BYTE	CItemUpgrade::SmeltSafetyAccessory(FLWSUser* pUser, FLItemElem* pItemMain, 
 		return 0;
 	}
 	//	Return if it is not an accessory protection scroll
-	if( pProtScrProp->dwID != ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ) && pProtScrProp->dwID != ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ))
+	if( FLScrollGroups::GetInstance().Has( FLScrollGroups::ACCESSORY_PROTECTION, pProtScrProp->dwID ) == false )
 	{
 		return 0;
 	}
@@ -1363,17 +1363,8 @@ void	CItemUpgrade::RefineAccessory( FLWSUser* pUser, FLItemElem* pItemMain, FLIt
 	DWORD dwProbability		= CAccessoryProperty::GetInstance()->GetProbability( pItemMain->GetAbilityOption() );
 	// Accessory protection scroll
 	BOOL bSmelprot	= FALSE;
-	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ) ) )
-	{
+	if( FLScrollGroups::GetInstance().RemoveBuffs( pUser, BUFF_ITEM, FLScrollGroups::ACCESSORY_PROTECTION ) )
 		bSmelprot	= TRUE;
-		pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ) );
-	}
-
-	if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ) ) )
-	{
-		bSmelprot	= TRUE;
-		pUser->RemoveBuff( BUFF_ITEM, ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ) );
-	}
 
 	if( xRandom( 10000 ) < dwProbability )	// Success
 	{

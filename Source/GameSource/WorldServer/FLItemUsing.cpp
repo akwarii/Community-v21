@@ -1925,11 +1925,10 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 				pUser->ReStateOneLow( 3 );
 		}
 		break;
-	case ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ):	// Accessory protection scroll
-	case ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ):	// Accessory protection scroll
+	default:
+		if( FLScrollGroups::GetInstance().Has( FLScrollGroups::ACCESSORY_PROTECTION, pItemProp->dwID ) )		// Accessory protection scroll
 		{
-			if( pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 26473, II_SYS_SYS_SCR_SMELPROT4 ) ) ||
-				pUser->HasBuff( BUFF_ITEM, ITEM_INDEX( 25233, II_SYS_SYS_SCR_SMELPROT6 ) ) )
+			if( FLScrollGroups::GetInstance().HasAnyBuff( pUser, BUFF_ITEM, FLScrollGroups::ACCESSORY_PROTECTION ) )
 			{
 				nResult = 2;
 			}
@@ -1938,9 +1937,10 @@ int		FLItemUsing::DoUseItemSystem( FLWSUser* pUser, PT_ITEM_SPEC pItemProp, FLIt
 				g_xApplyItemEffect->DoApplyEffect( pUser, pUser, pItemProp );
 			}
 		}
-		break;
-	default:
-		nResult = 1;
+		else
+		{
+			nResult = 1;
+		}
 		break;
 	}
 

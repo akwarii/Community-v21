@@ -62,15 +62,6 @@ public:
     int members = 0;
     double factor = 1.0;
   };
-  struct DailyKeepConnect {
-    int weekday = 0; // 0 = Sunday
-    unsigned int ms = 0;
-    std::string item;
-    unsigned int itemId = 0;
-    int minCount = 0;
-    int maxCount = 0;
-    int flag = 0;
-  };
   struct Event {
     std::string title;
     int state = 0;
@@ -92,7 +83,6 @@ public:
     double shopBuyFactor = 1.0;
     double shopSellFactor = 1.0;
     std::vector<TroupeExp> troupeExps;
-    std::vector<DailyKeepConnect> dailyKeepConnects;
   };
   struct Notice {
     int weekday = 0; // next showing: weekday (0 = Sunday), hour, minute
@@ -165,6 +155,7 @@ public:
                                          int nLegendClass, int nJob) const;
   std::vector<const KeepConnect *> KeepConnectItems() const;
   std::vector<const TroupeExp *> TroupeExps() const;
+
   // The texts of the GM commands /EventList and /EventInfo.
   std::vector<std::string> EventListText() const;
   std::vector<std::string> EventInfoText(int nId) const;
